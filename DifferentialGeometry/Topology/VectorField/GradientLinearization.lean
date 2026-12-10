@@ -69,7 +69,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSp
 
 theorem chartHessianAt_eq_operatorForm (hf : ContDiffAt ℝ 2 f x) :
     DifferentialGeometry.Topology.Morse.chartHessianAt f x =
-      DifferentialGeometry.QuadraticForm.operatorForm (fderiv ℝ (gradient f) x).toLinearMap := by
+      DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.operatorForm (fderiv ℝ (gradient f) x).toLinearMap := by
   ext v
   exact (inner_fderiv_gradient hf v v).symm
 
@@ -80,7 +80,7 @@ theorem det_fderiv_gradient_ne_zero (hf : ContDiffAt ℝ 2 f x)
       (DifferentialGeometry.Topology.Morse.chartHessianAt f x)).SeparatingLeft) :
     LinearMap.det (fderiv ℝ (gradient f) x).toLinearMap ≠ 0 := by
   rw [chartHessianAt_eq_operatorForm hf] at hnd
-  exact (DifferentialGeometry.QuadraticForm.operatorForm_separatingLeft_iff
+  exact (DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.operatorForm_separatingLeft_iff
     (isSymmetric_fderiv_gradient hf)).mp hnd
 
 theorem sign_det_fderiv_gradient (hf : ContDiffAt ℝ 2 f x)
@@ -89,7 +89,7 @@ theorem sign_det_fderiv_gradient (hf : ContDiffAt ℝ 2 f x)
     (SignType.sign (LinearMap.det (fderiv ℝ (gradient f) x).toLinearMap) : ℤ) =
       (-1 : ℤ) ^ sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt f x) := by
   rw [chartHessianAt_eq_operatorForm hf]
-  exact DifferentialGeometry.QuadraticForm.sign_det_eq_neg_one_pow_sigNeg
+  exact DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sign_det_eq_neg_one_pow_sigNeg
     (isSymmetric_fderiv_gradient hf) (det_fderiv_gradient_ne_zero hf hnd)
 
 end Hessian

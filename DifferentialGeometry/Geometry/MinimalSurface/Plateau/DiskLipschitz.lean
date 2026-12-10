@@ -69,8 +69,8 @@ section Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_local_riemannianEDistOf_comparison [T3Space Y]
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) Y) (p : Y) :
     ∃ s ∈ 𝓝 p, ∃ K : ℝ≥0, ∀ y ∈ s, ∀ y' ∈ s,
@@ -79,7 +79,7 @@ theorem exists_local_riemannianEDistOf_comparison [T3Space Y]
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : Y → Type _) :=
     ⟨g₁.inner, g₁.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : PseudoEMetricSpace Y := .ofRiemannianMetric 𝓘(ℝ, E) Y
-  obtain ⟨K₁, s₁, hs₁, hK₁⟩ := Riemannian.exists_lipschitzOnWith_extChartAt (I := 𝓘(ℝ, E)) p
+  obtain ⟨K₁, s₁, hs₁, hK₁⟩ := DifferentialGeometry.Geometry.Metric.exists_lipschitzOnWith_extChartAt (I := 𝓘(ℝ, E)) p
   obtain ⟨C, S, hS, hC⟩ := exists_local_source_riemannian_lipschitz g₂
     (isOpen_extChartAt_target p) (contMDiffOn_extChartAt_symm p) (mem_extChartAt_target p)
   refine ⟨s₁ ∩ (extChartAt 𝓘(ℝ, E) p).source ∩ (extChartAt 𝓘(ℝ, E) p) ⁻¹' S,
@@ -94,8 +94,8 @@ theorem exists_local_riemannianEDistOf_comparison [T3Space Y]
   rw [ENNReal.coe_mul, mul_assoc]
   gcongr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitz_change_metric [T3Space Y] (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
     {w : closedDisk → Y} {L : ℝ≥0}
     (hw : ∀ z z', riemannianEDistOf g₁ (w z) (w z') ≤ (L : ℝ≥0∞) * edist z z') :

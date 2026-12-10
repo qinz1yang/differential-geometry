@@ -28,33 +28,33 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H)
 
 local instance TruncationInterior.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Δ
 
 private local instance (Δ : Subgroup (PO 3 1)) : ContinuousConstSMul Δ (HUpper 3) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
 
 variable {Γ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
-  {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
+  {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
 
 local notation "QΓ" => MulAction.orbitRel.Quotient Γ (HUpper 3)
 local notation "πΓ" => Quotient.mk (MulAction.orbitRel Γ (HUpper 3))
 
 theorem exists_diffeomorph_interior_of_truncated_image
     (e : QΓ ≃ₜ H.Carrier) (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ πΓ))
-    (hcore : range Tr.inclusion = (e ∘ πΓ) '' CuspTruncation.truncatedSet
+    (hcore : range Tr.inclusion = (e ∘ πΓ) '' LorentzModel.Cusps.truncatedSet
       (Nat.le_add_left 1 2) Γ D.centers D.level) :
     ∃ ψ : Tr.core.interior ≃ₘ⟮Tr.core.model, 𝓡 3⟯ H.Carrier,
       (∀ x, (∀ ξ : D.centers, Tr.inclusion x.val ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
+        (LorentzModel.Orbifolds.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
           ψ x = Tr.inclusion x.val) ∧
       ∀ y, (∀ ξ : D.centers, y ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
+        (LorentzModel.Orbifolds.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
           Tr.inclusion ((ψ.symm y).val) = y := by
   let A : Tr.core.interior ≃ₘ⟮Tr.core.model, 𝓡 3⟯
       (⟨interior (range Tr.inclusion), isOpen_interior⟩ : TopologicalSpace.Opens H.Carrier) :=
@@ -65,7 +65,7 @@ theorem exists_diffeomorph_interior_of_truncated_image
       TopologicalSpace.Opens H.Carrier)) : Tr.inclusion ((A.symm y).val) = y.val :=
     Tr.embedding.interiorDiffeomorph_symm_apply rfl y
   have hU : (⟨interior (range Tr.inclusion), isOpen_interior⟩ : TopologicalSpace.Opens H.Carrier) =
-      ⟨interior ((e ∘ πΓ) '' CuspTruncation.truncatedSet
+      ⟨interior ((e ∘ πΓ) '' LorentzModel.Cusps.truncatedSet
         (Nat.le_add_left 1 2) Γ D.centers D.level), isOpen_interior⟩ := by
     apply SetLike.coe_injective
     exact congrArg interior hcore
@@ -86,23 +86,23 @@ theorem exists_diffeomorph_interior_of_truncated_image
 
 theorem exists_complete_metric_interior_of_truncated_image
     (e : QΓ ≃ₜ H.Carrier) (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ πΓ))
-    (hcore : range Tr.inclusion = (e ∘ πΓ) '' CuspTruncation.truncatedSet
+    (hcore : range Tr.inclusion = (e ∘ πΓ) '' LorentzModel.Cusps.truncatedSet
       (Nat.le_add_left 1 2) Γ D.centers D.level) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace Tr.core.model ∞ (M := Tr.core.interior)
     let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
     ∃ ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
-      let g := Diffeomorph.pullbackMetric H.metric ψ
+      let g := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H.metric ψ
       DifferentialGeometry.RiemannianMetricComplete g ∧
       hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
       (∀ x y : Tr.core.interior,
         riemannianEDistOf g x y = riemannianEDistOf H.metric (ψ x) (ψ y)) ∧
       (∀ x, (∀ ξ : D.centers, Tr.inclusion x.val ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
+        (LorentzModel.Orbifolds.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
           ψ x = Tr.inclusion x.val) ∧
       ∀ y, (∀ ξ : D.centers, y ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
+        (LorentzModel.Orbifolds.thinRegion (Nat.le_add_left 1 2) Γ r {ξ.val})) →
           Tr.inclusion ((ψ.symm y).val) = y := by
   obtain ⟨f, hf, hfi⟩ := Tr.exists_diffeomorph_interior_of_truncated_image D e he hcore
   let A := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph Tr.core.model ∞ (M := Tr.core.interior)
@@ -110,10 +110,10 @@ theorem exists_complete_metric_interior_of_truncated_image
   let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
   let ψ := A.symm.trans f
   refine ⟨ψ, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
+  · simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
       Metric.riemannianMetricComplete_pullbackMetricCross H.complete ψ
   · intro x v w hvw
-    rw [Riemannian.sectionalCurvature_pullback]
+    rw [Curvature.Riemann.sectionalCurvature_pullback]
     apply H.curvature
     let L := ψ.mfderivToContinuousLinearEquiv (by simp) x
     have hL : LinearIndependent ℝ (L.toLinearMap ∘ ![v, w]) :=
@@ -125,11 +125,11 @@ theorem exists_complete_metric_interior_of_truncated_image
     let : BorelSpace H.Carrier := ⟨rfl⟩
     let : MeasurableSpace Tr.core.interior := borel Tr.core.interior
     let : BorelSpace Tr.core.interior := ⟨rfl⟩
-    rw [Integral.Measure.riemannianVolumeMeasure_pullback]
+    rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback]
     exact MeasureTheory.Measure.map_apply_of_aemeasurable ψ.symm.continuous.measurable.aemeasurable
       MeasurableSet.univ |>.trans (by rw [preimage_univ])
   · intro x y
-    simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
       Metric.edistOf_pullbackMetricCross H.metric ψ x y
   · exact hf
   · exact hfi

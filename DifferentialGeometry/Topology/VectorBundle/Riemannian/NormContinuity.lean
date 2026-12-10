@@ -15,7 +15,7 @@ variable {V : B → Type*} [∀ x, NormedAddCommGroup (V x)]
   [∀ x, InnerProductSpace ℝ (V x)] [TopologicalSpace (Bundle.TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [IsContinuousRiemannianBundle F V]
 
-theorem DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+theorem DifferentialGeometry.Topology.VectorBundle.Riemannian.continuous_norm_of_continuous_section
     {σ : ∀ x : B, V x}
     (hσ : Continuous (fun x : B => Bundle.TotalSpace.mk' F (E := V) x (σ x))) :
     Continuous (fun x : B => ‖σ x‖) := by

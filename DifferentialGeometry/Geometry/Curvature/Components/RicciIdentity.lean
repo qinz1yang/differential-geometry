@@ -5,9 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 set_option autoImplicit false
 
@@ -16,7 +15,7 @@ noncomputable section
 open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,7 +28,7 @@ variable {x : M}
 
 section CoordinateChristoffelCurvature
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 def tensor0SRicciIdentityCoordInput {s : ℕ}
     (i j : CoordinateIdx (𝕜 := Real) E)
@@ -58,7 +57,7 @@ theorem curvatureAction0SAt_coordFrame_of_christoffelCurv
         (fun q : Fin s => coordinateFrameAt (I := I) x0 (ks q) x0)
       =
         -∑ q : Fin s, ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
             coordComponent0SAt (I := I) alpha (Function.update ks q m) := by
   let := _h
   classical
@@ -82,7 +81,7 @@ theorem curvatureAction0SAt_coordFrame_of_christoffelCurv
           (coordinateFrameAt (I := I) x0 j x0) (slots q))
       =
         -∑ q : Fin s, ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
             coordComponent0SAt (I := I) alpha (Function.update ks q m)
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
@@ -117,7 +116,7 @@ theorem tensor0S_ricciIdentity_coordFrame_of_christoffelCurv
         (tensor0SRicciIdentityCoordInput (E := E) j i ks)
       =
         -∑ q : Fin s, ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
             coordComponent0SAt (I := I) alpha (Function.update ks q m) := by
   let := _h
   classical
@@ -171,7 +170,7 @@ theorem tensor0S_ricciIdentity_coordFrame_of_christoffelCurv
           exact hRicci (coordinateFrameAt (I := I) x0 i x0)
             (coordinateFrameAt (I := I) x0 j x0) slots
     _ = -∑ q : Fin s, ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x0 i j (ks q) m *
             coordComponent0SAt (I := I) alpha (Function.update ks q m) := by
           simpa [slots] using
             curvatureAction0SAt_coordFrame_of_christoffelCurv
@@ -195,7 +194,7 @@ def OneFormThirdCommChristoffelCoordAt
           (coordinateFrameAt (I := I) x₀ i x₀)
           (coordinateFrameAt (I := I) x₀ j x₀)) =
         -∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
             alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀)
 
 omit [FiniteDimensional ℝ E] in

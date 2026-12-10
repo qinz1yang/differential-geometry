@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Manifold Filter Set
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,13 +22,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_bump_metric_time_jets_of_tower
     (R : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U] [SigmaCompactSpace U]
     (g : ℝ → SmoothRiemannianMetric I U)
-    (A : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) 2)
+    (A : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) 2)
     (hzero : ∀ t, A 0 t = metricTensorField (g t))
     (J : Set ℝ) (hA : ∀ q t, t ∈ J → ∀ x : U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) J t)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     (hsupp : tsupport χ ⊆ (U : Set M)) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
+    ∃ B : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2,
       (∀ t, B 0 t = metricTensorField (R.bumpExtendOpen U (g t) χ hχ hχ01 hsupp)) ∧
       ∀ q t, t ∈ J → ∀ x : M,
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) J t := by
@@ -39,9 +39,9 @@ theorem exists_bump_metric_time_jets_of_tower
     fun t => R.bumpExtendOpen U (g t) χ hχ hχ01 hsupp
   have hmetric (t : ℝ) (x : M) : metricTensorField (G t) x =
       C 0 t x + (1 - χ x) • metricTensorField R x := by
-    apply tensor0SSpace_ext 2 x
+    apply TensorField.tensor0SSpace_ext 2 x
     intro v
-    simp only [metricTensorField_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    simp only [metricTensorField_apply, add_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
     by_cases hx : x ∈ U
     · rw [bumpExtendOpen_inner_of_mem R U (g t) χ hχ hχ01 hsupp x hx,
         hCvalue 0 t x hx v, hzero t]
@@ -51,8 +51,8 @@ theorem exists_bump_metric_time_jets_of_tower
       have hχzero : χ x = 0 := image_eq_zero_of_notMem_tsupport hxSupp
       rw [bumpExtendOpen_inner_of_notMem_tsupport R U (g t) χ hχ hχ01 hsupp x hxSupp,
         hCout 0 t x hx]
-      simp only [hχzero, Tensor0SSpace.zero_apply, sub_zero, one_mul, zero_add]
-  let B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
+      simp only [hχzero, TensorField.Tensor0SSpace.zero_apply, sub_zero, one_mul, zero_add]
+  let B : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
     match q with
     | 0 => metricTensorField (G t)
     | q + 1 => C (q + 1) t

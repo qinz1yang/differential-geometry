@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection
 open Set MeasureTheory
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
@@ -36,12 +36,12 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       ((3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
           (2 * Real.sqrt ((2 : ℝ) ^ 1 *
-      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.Bernstein.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2))) (fun t _ => Real.sqrt t) := by
   have hcurvNorm : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K := by
     intro t ht x
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero]
       using hcurv t ht x
   have hinitial : ∀ (x : M) (u w v : TangentSpace I x),
       ContinuousWithinAt
@@ -53,7 +53,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
     continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvature
       S hS hT hcarrier hregular hcomplete hK hcurvNorm
   let A : ℝ := ((2 : ℝ) ^ 1 *
-      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.Bernstein.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2)
   have hweighted := time_weighted_curvature_derivative_bound_of_complete
     S hS hcarrier hregular hcomplete hK hcurvNorm 1
@@ -101,7 +101,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
   ring
 
 theorem exists_initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
@@ -114,7 +114,7 @@ theorem exists_initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvatu
   refine ⟨(3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
           (2 * Real.sqrt ((2 : ℝ) ^ 1 *
-      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.Bernstein.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2)), by positivity, ?_⟩
   exact initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
     S hS hT hcarrier hregular hcomplete hK hcurv
@@ -129,7 +129,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection
 open Set
 open scoped _root_.Manifold ContDiff
 
@@ -139,7 +139,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem InitialConnectionDifferenceBound.timeShift
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {a b C : ℝ} {B : Set M} {Theta : ℝ → M → ℝ}
     (h : InitialConnectionDifferenceBound (S.timeShift a) (b - a) B C Theta) :
     ∀ t ∈ Ioc a b, ∀ x ∈ B, ∀ u w : TangentSpace I x,
@@ -155,7 +155,7 @@ theorem InitialConnectionDifferenceBound.timeShift
   have htshift : t - a ∈ Ioc (0 : ℝ) (b - a) := by
     constructor <;> linarith [ht.1, ht.2]
   have hbound := h (t - a) htshift x hx u w
-  simpa only [SolutionFamily.timeShift_metric, zero_add, sub_add_cancel] using hbound
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add, sub_add_cancel] using hbound
 
 end DifferentialGeometry.RicciFlow
 
@@ -167,7 +167,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection
 open Set
 open scoped _root_.Manifold ContDiff
 
@@ -178,7 +178,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b K : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioc a b ⊆ D.regular)
@@ -205,7 +205,7 @@ theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
     apply hregular
     constructor <;> linarith [hs.1, hs.2]
   have hcomplete' : RiemannianMetricComplete (I := I) ((S.timeShift a).metric 0) := by
-    simpa only [SolutionFamily.timeShift_metric, zero_add] using hcomplete
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add] using hcomplete
   have hcurv' : ∀ s ∈ Icc (0 : ℝ) (b - a), ∀ x : M,
       nablaKRm04NormSqIntrinsic (S.timeShift a) 0 s x ≤ K := by
     intro s hs x

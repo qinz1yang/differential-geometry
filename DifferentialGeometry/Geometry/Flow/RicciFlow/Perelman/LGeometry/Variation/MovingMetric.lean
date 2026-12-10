@@ -12,17 +12,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -33,7 +27,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
@@ -98,7 +92,7 @@ private lemma hasDerivAt_diag
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lInner_deriv_chart
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (V W : ∀ tau, TangentSpace I (gamma tau)) (tau0 : Real)
     (ht : T - tau0 ∈ D.regular)
@@ -128,9 +122,9 @@ theorem lInner_deriv_chart
       (T - tau0) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).differentiableAt
-  have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
+  have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
     (D := D) (g := S.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
     gamma V W hgamma_cont hgamma_chart hV hW hmetric
   have hderiv : deriv
@@ -140,7 +134,7 @@ theorem lInner_deriv_chart
         (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).deriv
   convert h using 1
   · simp only [φ, hderiv]
@@ -148,7 +142,7 @@ theorem lInner_deriv_chart
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lInner_deriv
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (V W : ∀ tau, TangentSpace I (gamma tau)) (tau0 : Real)
     (ht : T - tau0 ∈ D.regular)
@@ -181,9 +175,9 @@ theorem lInner_deriv
       (T - tau0) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).differentiableAt
-  have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve
+  have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.hasDerivAt_inner_along_curve
     (D := D) (g := S.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
     hgamma hV hW hmetric
   have hderiv : deriv
@@ -193,7 +187,7 @@ theorem lInner_deriv
         (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).deriv
   convert h using 1
   · simp only [φ, hderiv]
@@ -202,7 +196,7 @@ theorem lInner_deriv
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedInner_deriv
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (V W : ∀ s, TangentSpace I (alpha s)) (s : Real)
     (ht : T - s ^ 2 ∈ D.regular)
@@ -231,9 +225,9 @@ theorem lRegularizedInner_deriv
         (S.metric u).inner (alpha s) (V s) (W s)) (T - s ^ 2) :=
     (metricDerivAt (I := I) S hS
       (⟨T - s ^ 2, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (alpha s) (V s) (W s)).differentiableAt
-  have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve
+  have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.hasDerivAt_inner_along_curve
     (D := D) (g := S.metric) (φ := φ) (c := -2 * s)
     hS.smoothMetric hφ ht halpha hV hW hmetric
   have hderiv : deriv
@@ -243,7 +237,7 @@ theorem lRegularizedInner_deriv
         (DifferentialGeometry.Geometry.Curvature.vec2 (V s) (W s)) :=
     (metricDerivAt (I := I) S hS
       (⟨T - s ^ 2, ht⟩ :
-        DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+        DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (alpha s) (V s) (W s)).deriv
   convert h using 1
   · simp only [φ, hderiv]

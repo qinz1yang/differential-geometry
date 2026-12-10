@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 open scoped BigOperators
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertData
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
 private theorem closedTriangle_sum_cones_of_equiv (d : SeifertData)
     (e : Fin 3 ≃ Fin d.cones.length) (f : ℕ × ℤ → ℚ) :
@@ -59,4 +59,4 @@ theorem closedTriangle_arithmetic_of_equiv (d : SeifertData) (hc : d.ports = 0)
   simp only [Fin.sum_univ_three, neg_eq_zero]
   exact hfrac
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertData
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

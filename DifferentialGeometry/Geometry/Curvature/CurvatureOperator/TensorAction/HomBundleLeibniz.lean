@@ -5,15 +5,14 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
 
-namespace DifferentialGeometry
-namespace HomConnection
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction
+
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,7 +46,7 @@ omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [∀ (x : M), IsTopo
     pairedSection (M := M) (U := U) (V := V) τ Y b = τ b (Y b) := rfl
 
 local notation "covHom" =>
-  homBundleCovariantDerivative I M E_U U F V
+  Connection.HomBundle.Basic.homBundleCovariantDerivative I M E_U U F V
 
 omit [BoundarylessManifold I M] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] [FiniteDimensional ℝ F]
@@ -76,7 +75,7 @@ lemma covApply_cov_V_pairedSection_eq
       (fun y => TotalSpace.mk' E_U (E := U) y (Y y)) b :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hkey :=
-    homBundleCovariantDerivative_apply_of_mdifferentiableAt I M E_U U F V cov_U cov_V
+    Connection.HomBundle.Basic.homBundleCovariantDerivative_apply_of_mdifferentiableAt I M E_U U F V cov_U cov_V
       (fun y : M => τ y) hτ hZ hY
   simp only [Pi.add_apply, pairedSection, covApply_apply]
   rw [hkey]
@@ -106,7 +105,7 @@ lemma cov_V_toFun_pairedSection_apply
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (X y)) x :=
     (hX_smooth x).mdifferentiableAt (by simp)
   have hkey :=
-    homBundleCovariantDerivative_apply_of_mdifferentiableAt I M E_U U F V cov_U cov_V
+    Connection.HomBundle.Basic.homBundleCovariantDerivative_apply_of_mdifferentiableAt I M E_U U F V cov_U cov_V
       σ hσ hX_at hY
   rw [hXx] at hkey
   rw [show cov_V.toFun (pairedSection (M := M) (U := U) (V := V) σ Y) x v =
@@ -220,7 +219,7 @@ theorem riemannSec_homBundle_apply_eq
   rw [riemannSec_cov_V_pairedSection_eq I M E_U U F V cov_U cov_V X W τ Y x]
   abel
 
-end HomConnection
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction
 end

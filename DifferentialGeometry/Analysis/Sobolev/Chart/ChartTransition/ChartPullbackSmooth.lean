@@ -39,7 +39,7 @@ private theorem isCompact_chartInverse_prod_image
     ((toEuclidean (E := E)).symm.continuous.comp continuous_snd).continuousOn
   intro p hp
   have ht := (hKt hp).2
-  rwa [chartTargetEuclid_eq_preimage_symm] at ht
+  rwa [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm] at ht
 
 omit [IsManifold I ∞ M] in
 theorem tsupport_chartPullback_prod_subset
@@ -129,7 +129,7 @@ private lemma tsupport_chartPullback_image_subset_chartAt_source
   rcases hx with ⟨z, hz, hxz⟩
   rcases hz with ⟨y, hy_in, hyz⟩
   have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := hψ_support hy_in
-  rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+  rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
   have hz_target : z ∈ (extChartAt I α).target := by
     rw [← hyz]; exact hy_target
   have hx_in_source : x ∈ (extChartAt I α).source := by
@@ -173,7 +173,7 @@ theorem chartPullback_contMDiff_prod
   have hEt : e.symm '' K ⊆ (extChartAt I α).target := by
     rintro z ⟨y, hy, rfl⟩
     have hy' := hKt hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy'
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy'
     exact hy'
   have hKM : IsCompact K_M :=
     (hK.image e.symm.continuous).image_of_continuousOn
@@ -612,7 +612,7 @@ lemma chartTransitionExtended_iter_deriv_bound
       (fun y => chartTransitionExtended (I := I) (M := M) γ α η c y - c) :=
     chartTransitionExtended_hasCompactSupport_sub (I := I) (M := M) γ α hη_compact c
   exact
-    Analysis.Sobolev.Euclidean.iter_deriv_bound_of_eq_const_offCompactSupport_atOrder
+    Sobolev.Chart.ChartTransition.iter_deriv_bound_of_eq_const_offCompactSupport_atOrder
     (d := Module.finrank ℝ E) hT_smooth hT_diff_compact kmax
 
 omit [IsManifold I ∞ M] in
@@ -718,7 +718,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder
     ∃ (Ω_γα Ω_αγ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
       (_hΩ_γα : IsOpen Ω_γα) (_hΩ_αγ : IsOpen Ω_αγ),
       ((toEuclidean : E ≃L[ℝ] _) ∘ extChartAt I γ) '' K ⊆ Ω_γα ∧
-      ∃ (Φ : DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder
+      ∃ (Φ : DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder
           (Module.finrank ℝ E) Ω_γα Ω_αγ kmax),
         ∀ x ∈ K,
           Φ.toFun ((toEuclidean ∘ extChartAt I γ) x) =
@@ -727,7 +727,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder
   set K_E_γ : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K with hKEγ_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hK_compact hK_γ
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hK_compact hK_γ
   have hKEγ_subset_overlap_γα : K_E_γ ⊆ chartOverlapEuclid (I := I) (M := M) γ α :=
     kEuclid_subset_overlap (I := I) (M := M) γ α hK_γ hK_α
   obtain ⟨Ω_γα, Ω_αγ, hΩ_γα, hΩ_αγ, Φ, hK_sub, -, hEqOn⟩ :=

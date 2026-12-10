@@ -9,39 +9,38 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Limits.StaticTerminalLimit
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-theorem StaticTerminalLimit.exists_bumpMetricConvergence_on_window
-    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+theorem exists_bumpMetricConvergence_on_window
+    {X : Foundations.FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
     {width : ℝ} (hw : 0 < width) (hwd : width < depthBound) :
     let Y := L.windowSequence (hw.le.trans hwd.le)
-    let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
-    ∃ (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-      (_ : TargetIsSigmaCompact Phi) (rho : ℕ → ℕ), StrictMono rho ∧
-      ∃ gInf : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
-        BumpMetricConvergence Phi L.space.metric bf hsrc rho gInf (-width) 0 := by
+    let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold Y L.space L.subseq L.maps
+    ∃ (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Phi) (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Phi)
+      (_ : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Phi) (rho : ℕ → ℕ), StrictMono rho ∧
+      ∃ gInf : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M,
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.BumpMetricConvergence Phi L.space.metric bf hsrc rho gInf (-width) 0 := by
   classical
   let Y := L.windowSequence (hw.le.trans hwd.le)
-  let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
+  let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold Y L.space L.subseq L.maps
   obtain ⟨bf, hsrc, htgt, hG, hind⟩ := L.exists_metric_extensions_on_window hw hwd
-  let G := gSeqExt Phi L.space.metric bf hsrc
+  let G := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt Phi L.space.metric bf hsrc
   obtain ⟨rho, hrho, gInf, hconv⟩ :=
-    exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual_pointwise_lower
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual_pointwise_lower
       (neg_nonpos.mpr hw.le) L.space.metric G hind
       (L.eventually_metric_time_lipschitz_of_local_pullbacks hw hwd G hG)
       (by
@@ -58,7 +57,7 @@ theorem StaticTerminalLimit.exists_bumpMetricConvergence_on_window
   intro K hK p epsilon hepsilon
   obtain ⟨N, hN⟩ := hconv K hK p epsilon hepsilon
   exact ⟨N, fun i hi t ht q hq x hx =>
-    (derivNorm_le_sup hK hq (G (rho i) t) (gInf t) L.space.metric hx).trans_lt
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK hq (G (rho i) t) (gInf t) L.space.metric hx).trans_lt
       (hN i hi t ht)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Compactness.Limits.StaticTerminalLimit

@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma four_right {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (A B : Fin n → Fin n → Fin n → ℝ)
@@ -86,7 +86,7 @@ theorem background_deTurck_connection_block_normal_form {n : ℕ} (ig f : Fin n 
     four_left ig f ga0 gbg hga0s i j]
   ring
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 end
 
 section
@@ -95,7 +95,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 lemma connectionSquareBlock_quadratic_term_eq {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga1 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
@@ -160,7 +160,7 @@ theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     p2_h3 ig f ga0 ga1 hfs i j, connectionSquareBlock_quadratic_term_eq ig f ga0 hfs i j]
   ring
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 end
 
 section
@@ -169,7 +169,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma six_reindex {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (A B : Fin n → Fin n → Fin n → ℝ)
@@ -267,7 +267,7 @@ theorem mixed_background_connection_block_normal_form_swap {n : ℕ} (ig cg f : 
         cg i a * f b c * ga1 j d b * gbg e r a * ig c e * ig d r)) :=
   mixed_background_connection_block_normal_form ig cg f ga0 ga1 gbg higs hcgs hga1s hgbgs j i
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 end
 
 section
@@ -276,7 +276,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma triple_right {n : ℕ} (f P : Fin n → Fin n → ℝ)
     (Q : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
@@ -392,14 +392,14 @@ theorem metric_derivative_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     metric_derivative_four_left ig f ga0 ga0 i j]
   ring
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 end
 
 noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma rz1_h1' {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
@@ -6056,4 +6056,4 @@ theorem lie_correction_zero_normal_form {n : ℕ} (ig cg f : Fin n → Fin n →
     + (1 / 2 : ℝ) * (rz61 ig f dg gb higs hdgs2 hgbs hgbe i j)
     + (1 / 2 : ℝ) * (rz64 ig f dg gb higs hdgs2 hgbs hgbe i j)
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm

@@ -6,11 +6,11 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X C : Type*} [MetricSpace X] [MetricSpace C] {p q : X} {o : C} {δ : ℝ}
 
-theorem KleinerLottApprox.exists_outward_point_on_annulus_lt_mul
+theorem exists_outward_point_on_annulus_lt_mul
     (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
     (hsegments : ∀ a b : X, ∃ c : Set.Icc (0 : ℝ) 1 → X,
       Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
@@ -28,4 +28,4 @@ theorem KleinerLottApprox.exists_outward_point_on_annulus_lt_mul
   have hμr : μ * a ≤ μ * dist p q := mul_le_mul_of_nonneg_left hq.1 hμpos.le
   exact ⟨q', h1, h2, h3, by linarith⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

@@ -10,14 +10,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open Matrix
 
-namespace DifferentialGeometry.MobiusBoundary
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicBoundary
 
 variable {m : ℕ}
 
@@ -113,33 +111,33 @@ theorem normSq_inv_smul (x : Fin m → ℝ) (hx : x ≠ 0) :
   field_simp
 
 noncomputable def dilateLor (lam : ℝ) (hlam : 0 < lam) : LorGrp (m+1) :=
-  ⟨DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMatM (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2),
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat_mem (Fin.last m) (by
+  ⟨DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMatM (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2),
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat_mem (Fin.last m) (by
       have h0 : lam ≠ 0 := ne_of_gt hlam
       field_simp; ring)⟩
 
 theorem dilateLor_matOf (lam : ℝ) (hlam : 0 < lam) :
     matOf (dilateLor lam hlam)
-      = DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2) :=
+      = DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2) :=
   rfl
 
 theorem boostMat_last_mulVec_horoVec (lam : ℝ) (hlam : lam ≠ 0) (x : Fin m → ℝ) :
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2) *ᵥ horoVec x
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat (Fin.last m) ((lam + lam⁻¹)/2) ((lam - lam⁻¹)/2) *ᵥ horoVec x
       = lam⁻¹ • horoVec (lam • x) := by
   funext a
   rcases a with j | k
   · by_cases hj : j = Fin.last m
     · subst hj
-      rw [HyperbolicTransitive.boostMat_mulVec_inl_self, horoVec_last, horoVec_time,
+      rw [LorentzModel.boostMat_mulVec_inl_self, horoVec_last, horoVec_time,
         Pi.smul_apply, smul_eq_mul, horoVec_last, normSq_smul]
       field_simp; ring
     · obtain ⟨i, rfl⟩ := Fin.eq_castSucc_of_ne_last hj
-      rw [HyperbolicTransitive.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last i),
+      rw [LorentzModel.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last i),
         horoVec_castSucc, Pi.smul_apply, smul_eq_mul, horoVec_castSucc, Pi.smul_apply,
         smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hlam, one_mul]
   · have hk0 : k = 0 := Subsingleton.elim k 0
     subst hk0
-    rw [HyperbolicTransitive.boostMat_mulVec_inr, horoVec_last, horoVec_time,
+    rw [LorentzModel.boostMat_mulVec_inr, horoVec_last, horoVec_time,
       Pi.smul_apply, smul_eq_mul, horoVec_time, normSq_smul]
     field_simp; ring
 
@@ -151,19 +149,19 @@ theorem dilate_po_smul_horo (lam : ℝ) (hlam : 0 < lam) (x : Fin m → ℝ) :
     exact boostMat_last_mulVec_horoVec lam (ne_of_gt hlam) x)
 
 noncomputable def invertLor : LorGrp (m+1) :=
-  ⟨DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMatM (Fin.last m), DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat_mem (Fin.last m)⟩
+  ⟨DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMatM (Fin.last m), DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat_mem (Fin.last m)⟩
 
 theorem invertLor_matOf :
-    matOf (invertLor : LorGrp (m+1)) = DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat (Fin.last m) :=
+    matOf (invertLor : LorGrp (m+1)) = DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat (Fin.last m) :=
   rfl
 
 theorem signMat_mulVec_apply (k : Fin (m + 1)) (w : LorVec (m + 1)) (a : Fin (m + 1) ⊕ Fin 1) :
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat k *ᵥ w) a
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat k *ᵥ w) a
       = (Sum.elim (fun j => if j = k then -1 else 1) (fun _ => (1 : ℝ)) a) * w a := by
-  rw [DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat, Matrix.mulVec_diagonal]
+  rw [DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat, Matrix.mulVec_diagonal]
 
 theorem signMat_last_mulVec_horoVec (x : Fin m → ℝ) (hx : x ≠ 0) :
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat (Fin.last m) *ᵥ horoVec x
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat (Fin.last m) *ᵥ horoVec x
       = normSq x • horoVec ((normSq x)⁻¹ • x) := by
   have hu : normSq x ≠ 0 := fun hh => hx (normSq_eq_zero hh)
   funext a
@@ -756,7 +754,7 @@ theorem tendsto_horiz_horoSeq (hm : 1 ≤ m) (i : Fin m) :
 
 theorem tendsto_horo_horoSeq (hm : 1 ≤ m) :
     Filter.Tendsto (fun k : ℕ => horo (horoSeq hm k)) Filter.atTop (nhds ptInfty) := by
-  rw [DifferentialGeometry.BoundaryTopology.isEmbedding_val.isInducing.tendsto_nhds_iff,
+  rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology.isEmbedding_val.isInducing.tendsto_nhds_iff,
     tendsto_pi_nhds]
   intro a
   simp only [Function.comp_apply]
@@ -811,6 +809,6 @@ theorem eq_on_boundary_of_eq_on_horo {F G : BoundaryH (m + 1) → BoundaryH (m +
   · obtain ⟨x, rfl⟩ := exists_horo_eq_of_ne_ptInfty v hv
     exact h x
 
-end MobiusBoundary
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations

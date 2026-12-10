@@ -15,7 +15,7 @@ noncomputable section
 open Complex Set Function Module
 open scoped Manifold ContDiff Topology ComplexConjugate Real
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -117,7 +117,7 @@ theorem kleinT_inv (u : ℂ) : kleinT u⁻¹ = -kleinT u := by
   ring
 
 theorem norm_joukowski_le_three_iff {u : ℂ} (hu : u ≠ 0) :
-    ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski u‖ ≤ 3 ↔ |kleinT u| ≤ 1 := by
+    ‖DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.joukowski u‖ ≤ 3 ↔ |kleinT u| ≤ 1 := by
   set s := normSq u with hsdef
   have hs : 0 < s := normSq_pos.mpr hu
   set c := kleinC u with hcdef
@@ -131,8 +131,8 @@ theorem norm_joukowski_le_three_iff {u : ℂ} (hu : u ≠ 0) :
     field_simp
     rw [hs']
     ring
-  have key1 : ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski u‖ ≤ 3 ↔ s + s⁻¹ ≤ 2 * c := by
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski, norm_mul, show ‖(3 / 4 : ℂ)‖ = 3 / 4 by norm_num]
+  have key1 : ‖DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.joukowski u‖ ≤ 3 ↔ s + s⁻¹ ≤ 2 * c := by
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.joukowski, norm_mul, show ‖(3 / 4 : ℂ)‖ = 3 / 4 by norm_num]
     have h4 : ‖u + u⁻¹‖ ≤ 4 ↔ normSq (u + u⁻¹) ≤ 16 := by
       rw [normSq_eq_norm_sq]
       constructor
@@ -262,21 +262,21 @@ theorem kleinW_sq_sub_sq_ne_zero (x y t : ℝ) :
   positivity
 
 theorem modelFibrePoint_kleinW (x y t : ℝ) :
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelFibrePoint (kleinW x y t) = kleinAngle x := by
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.modelFibrePoint (kleinW x y t) = kleinAngle x := by
   have h1 := Real.sqrt_pos.mpr (kleinRho_pos (kleinAngle y) t)
   have h2 : 0 < (√(2 * (1 + kleinRho (kleinAngle y) t)))⁻¹ :=
     inv_pos.mpr (Real.sqrt_pos.mpr (by linarith [kleinRho_pos (kleinAngle y) t]))
   set r : ℝ := 4 * √(kleinRho (kleinAngle y) t) * (√(2 * (1 + kleinRho (kleinAngle y) t)))⁻¹ ^ 2
   have hr : 0 < r := by positivity
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.modelFibrePoint, kleinW_sq_sub_sq, norm_mul, norm_kleinAngle, mul_one,
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.modelFibrePoint, kleinW_sq_sub_sq, norm_mul, norm_kleinAngle, mul_one,
     Complex.norm_real, Real.norm_of_nonneg hr.le]
   have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
   exact mul_div_cancel_left₀ _ hr'
 
 theorem modelAnnulusPoint_kleinW (x y t : ℝ) :
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelAnnulusPoint (kleinW x y t) = kleinU (kleinAngle y) t := by
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.modelAnnulusPoint (kleinW x y t) = kleinU (kleinAngle y) t := by
   have hl := kleinLam_ne_zero x y t
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.modelAnnulusPoint, kleinW]
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.modelAnnulusPoint, kleinW]
   dsimp only
   have h2 : kleinLam x y t * (kleinU (kleinAngle y) t - 1) -
       kleinLam x y t * (kleinU (kleinAngle y) t + 1) = -2 * kleinLam x y t := by ring
@@ -284,7 +284,7 @@ theorem modelAnnulusPoint_kleinW (x y t : ℝ) :
   ring
 
 theorem modelPoint_kleinW (x y t : ℝ) :
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelPoint (kleinW x y t) = (kleinAngle x, kleinU (kleinAngle y) t) :=
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.modelPoint (kleinW x y t) = (kleinAngle x, kleinU (kleinAngle y) t) :=
   Prod.ext (modelFibrePoint_kleinW x y t) (modelAnnulusPoint_kleinW x y t)
 
 theorem contDiff_kleinW :
@@ -322,4 +322,4 @@ theorem contDiff_kleinW :
     · exact (Real.sqrt_pos.mpr (by linarith [kleinRho_pos (kleinAngle q.1.2) q.2])).ne'
   exact (hLam.mul (hU.sub contDiff_const)).prodMk (hLam.mul (hU.add contDiff_const))
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+end DifferentialGeometry.Geometry.Collapse.ZeroModel

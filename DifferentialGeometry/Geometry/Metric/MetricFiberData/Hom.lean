@@ -7,13 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.MetricFiberData
 
 noncomputable section
 
 open scoped BigOperators
 
-namespace MetricFiberData
+
 
 variable {V W : Type*}
 
@@ -445,8 +445,8 @@ theorem hom_inner_eq_sum_orthonormalBasis {ι : Type*} [Fintype ι]
 
 end InnerProductSpace
 
-end MetricFiberData
+
 
 end
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.MetricFiberData

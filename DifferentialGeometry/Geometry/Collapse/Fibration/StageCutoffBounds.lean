@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -90,7 +90,7 @@ theorem stage_shift
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f₁ f₂ : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (f₁ f₂ : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert₁ : ∀ p, ‖f₁ p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 4 * gafKappa / 5 * ρ p)
     (hZM₁ : ∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
       |gafEdgeMarker P.toLocalChartFamily P.zero j (f₁ p)| ≤ ρ j.1 / 32)
@@ -108,8 +108,8 @@ theorem stage_shift
   obtain ⟨l1, -, -, -, l5⟩ := h3 f₂ hpert₂ hZM₂
   have hC : 0 ≤ gafCutoffConstant := by unfold gafCutoffConstant; positivity
   have hρp := hρ p
-  have key : ∀ (ψ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-      (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+  have key : ∀ (ψ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+      (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       (∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ ψ
         ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • z)) →
       (∀ t ∈ Icc (0 : ℝ) 1, ‖fderiv ℝ ψ

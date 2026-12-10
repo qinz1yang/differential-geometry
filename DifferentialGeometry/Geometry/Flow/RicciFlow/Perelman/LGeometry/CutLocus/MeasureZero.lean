@@ -17,8 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle _root_.Manifold MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -28,7 +27,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,7 +35,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCutMulti_null
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
       (lCutMulti S D T x tau) = 0 := by
@@ -70,7 +69,7 @@ theorem lCutMulti_null
         riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | ¬ MDifferentiableAt I (modelWithCornersSelf Real Real)
             (fun z : M ↦ lCost S T x z tau) y} = 0 :=
-      nondiff_null (I := I) (M := M) g
+      Analysis.Integration.Measure.Differentiation.nondiff_null (I := I) (M := M) g
         (fun z : M ↦ lCost S T x z tau)
         (fun p ↦ lCost_chart_lip (I := I) S hS T x tau htau hslab p)
     refine measure_mono_null ?_
@@ -89,7 +88,7 @@ theorem lCutMulti_null
           hZmin hWmin hZconj hWconj hWne.symm hend.symm
 
 theorem lCut_null
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
       (lCutImage S D T x tau) = 0 := by

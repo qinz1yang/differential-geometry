@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ClosedBall
 
 theorem isConnected_openDisk_diff_countable {S : Set ℂ} (hS : S.Countable) :
     IsConnected (ball (0 : ℂ) 1 \ S) := by
@@ -34,4 +34,4 @@ theorem isConnected_openDisk_diff_countable {S : Set ℂ} (hS : S.Countable) :
   rw [← himage]
   exact hplane.image f (continuous_subtype_val.comp e.continuous).continuousOn
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ClosedBall

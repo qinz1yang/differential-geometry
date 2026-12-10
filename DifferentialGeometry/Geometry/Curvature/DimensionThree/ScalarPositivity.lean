@@ -9,7 +9,6 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Tensor0SBundle
 open Bundle
 open scoped Manifold ContDiff RealInnerProductSpace
 

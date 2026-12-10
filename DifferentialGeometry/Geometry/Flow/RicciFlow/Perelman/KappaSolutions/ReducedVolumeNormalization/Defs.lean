@@ -12,7 +12,7 @@ open _root_.MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 section Intrinsic
@@ -27,7 +27,7 @@ private local instance defsMeasurableSpace : MeasurableSpace M := borel M
 private local instance defsBorelSpace : BorelSpace M := ⟨rfl⟩
 
 def intrinsicReducedVolume
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
   ∫⁻ x, ENNReal.ofReal (Real.exp
     (-(lCost S T p x tau / (2 * Real.sqrt tau)) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -

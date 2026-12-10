@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 noncomputable section
 
 open Set MeasureTheory Bundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Measure

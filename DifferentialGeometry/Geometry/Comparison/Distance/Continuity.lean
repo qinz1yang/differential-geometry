@@ -23,9 +23,9 @@ open scoped Topology Manifold ContDiff ENNReal NNReal Uniformity
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
+
+
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -388,7 +388,7 @@ theorem dist_lt_riedist_compact
   have hM : PseudoMetricSpace.toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace K) := rfl
   obtain ⟨δ, hδ, hδsub⟩ :=
-    @DifferentialGeometry.Topology.Metric.exists_pos_forall_dist_lt_of_edist_lt_of_compact
+    @DifferentialGeometry.Topology.MetricSpace.exists_pos_forall_dist_lt_of_edist_lt_of_compact
       K _ _ _ krdist hE hM ε hε
   let δr : ℝ := (min δ 1).toReal
   have hminpos : 0 < min δ 1 := lt_min hδ zero_lt_one
@@ -431,7 +431,7 @@ theorem dist_lt_of_riedist
   have hM : PseudoMetricSpace.toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace N) := rfl
   obtain ⟨δ, hδ, hδsub⟩ :=
-    @DifferentialGeometry.Topology.Metric.exists_pos_forall_dist_lt_of_edist_lt_of_compact
+    @DifferentialGeometry.Topology.MetricSpace.exists_pos_forall_dist_lt_of_edist_lt_of_compact
       N _ _ _ rdist hE hM ε hε
   let δr : ℝ := (min δ 1).toReal
   have hminpos : 0 < min δ 1 := lt_min hδ zero_lt_one
@@ -449,8 +449,8 @@ theorem dist_lt_of_riedist
 
 end CompactMetric
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 end

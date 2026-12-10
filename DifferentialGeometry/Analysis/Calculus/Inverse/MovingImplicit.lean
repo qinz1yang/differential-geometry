@@ -81,7 +81,7 @@ open scoped ContDiff Topology
 namespace DifferentialGeometry
 namespace Analysis
 
-open CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem approx_of_fderiv_le
     {E F : Type*}

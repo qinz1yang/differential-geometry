@@ -8,7 +8,7 @@ open Set
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -48,7 +48,7 @@ theorem matched_sides_equal (P : TorusPairing C) (j : Fin P.count) (t : Torus) :
 theorem mdifferentiableAt_leftCollar (P : TorusPairing C) (i : Fin P.count) (t : Torus) :
     MDifferentiableAt halfCollarModel C.model (P.leftCollar i) (t, halfZero) :=
   (P.leftCollar i).mdifferentiableAt (by simp)
-    (by rw [P.left_source]; exact zero_mem_halfCollarSource t)
+    (by rw [P.left_source]; exact GraphManifold.zero_mem_halfCollarSource t)
 
 theorem mdifferentiableAt_matchedRight (P : TorusPairing C) (i : Fin P.count) (t : Torus) :
     MDifferentiableAt halfCollarModel C.model
@@ -56,7 +56,7 @@ theorem mdifferentiableAt_matchedRight (P : TorusPairing C) (i : Fin P.count) (t
       (t, halfZero) := by
   have hm : (P.matching i t, halfZero) ∈ (P.rightCollar i).source := by
     rw [P.right_source]
-    exact zero_mem_halfCollarSource _
+    exact GraphManifold.zero_mem_halfCollarSource _
   exact MDifferentiableAt.comp (I' := halfCollarModel) (t, halfZero)
     ((P.rightCollar i).mdifferentiableAt (by simp) hm)
     (((P.matching i).contMDiff.prodMap contMDiff_id).mdifferentiableAt (by simp)
@@ -95,4 +95,4 @@ theorem gluing_rel_iff (P : TorusPairing C) (x y : C.Carrier) :
       have h := P.gluing.rel_of_mem_left (P.leftParam k t).property
       exact P.gluing.isEquivalence_rel.symm (by simpa only [P.matching_eq] using h)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

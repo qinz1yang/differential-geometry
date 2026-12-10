@@ -9,9 +9,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.Unif
 set_option autoImplicit false
 
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -23,22 +23,22 @@ def rescaledMetric (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (ht : 0 < 
     SmoothRiemannianMetric I M :=
   scaleMetric (max s t)⁻¹ (inv_pos.2 (lt_max_of_lt_right ht)) (g s)
 
-def defectJet (S : SolutionFamily (I := I) (M := M))
+def defectJet (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) (N : ℕ) (r : ℝ) (x : M) :
-    Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
   metricCovDeriv (S.metric r) h N x +
-    (2 * r) • nablaRicReal (fun _ s => S.metric s) h N 0 r x
+    (2 * r) • DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal (fun _ s => S.metric s) h N 0 r x
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
 theorem rescaled_hgram (g : ℝ → SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (g p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (rescaledMetric g t ht p.1) x₀ p.2 i j)
       (Icc t u ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   have hinv : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => (p.1)⁻¹)
@@ -52,26 +52,26 @@ theorem rescaled_hgram (g : ℝ → SmoothRiemannianMetric I M) {t u : ℝ} (ht 
   refine (hinv.mul (hgram x₀ i j)).congr ?_
   intro p hp
   have hmax : max p.1 t = p.1 := max_eq_left hp.1.1
-  simp only [rescaledMetric, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+  simp only [rescaledMetric, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
     scaleMetric_inner, hmax]
   rfl
 
-theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem rescaled_metricDerivNorm_duhamel {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (h : SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (N : ℕ) (K : Set M) {η : ℝ} (hη : 0 ≤ η)
     (hdef : ∀ x ∈ K, ∀ r ∈ Ioo t u,
       Real.sqrt (normSq0S h x (N + 2) (defectJet S h N r x)) ≤ η * r) :
     ∀ s ∈ Icc t u, ∀ x ∈ K,
-      metricDerivNorm N (rescaledMetric S.metric t ht s)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (rescaledMetric S.metric t ht s)
         (rescaledMetric S.metric t ht t) h x ≤ (η / t) * |s - t| := by
-  let Ev : ℝ → (x : M) → Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
+  let Ev : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
     fun r x => (-(r⁻¹ ^ 2)) • defectJet S h N r x
   have hev : ∀ x ∈ K, ∀ s ∈ Ioo t u, ∀ v : Fin (N + 2) → TangentSpace I x,
       HasDerivAt (fun r => metricCovDeriv (rescaledMetric S.metric t ht r) h N x v)
@@ -103,7 +103,7 @@ theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
     have hs0 : 0 < s := lt_trans ht hs.1
     have hd := hdef x hx s hs
     simp only [Ev]
-    rw [sqrt_normSq0S_smul, abs_neg, abs_of_nonneg (by positivity)]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.sqrt_normSq0S_smul, abs_neg, abs_of_nonneg (by positivity)]
     calc (s⁻¹ ^ 2) * Real.sqrt (normSq0S h x (N + 2) (defectJet S h N s x))
         ≤ (s⁻¹ ^ 2) * (η * s) := mul_le_mul_of_nonneg_left hd (by positivity)
       _ = η / s := by field_simp
@@ -113,21 +113,21 @@ theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
     (rescaled_hgram S.metric ht hgram) h N Ev K (η / t) (div_nonneg hη ht.le)
     hev hb s hs t ⟨le_rfl, htu⟩ x hx
 
-theorem rescaled_metricDerivNorm_window {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem rescaled_metricDerivNorm_window {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (h : SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t)
     (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (N : ℕ) (K : Set M) {η : ℝ} (hη : 0 ≤ η)
     (hdef : ∀ x ∈ K, ∀ r ∈ Ioo t u,
       Real.sqrt (normSq0S h x (N + 2) (defectJet S h N r x)) ≤ η * r) :
     ∀ s ∈ Icc t u, ∀ x ∈ K,
-      metricDerivNorm N (rescaledMetric S.metric t ht s) h h x ≤
-        metricDerivNorm N (rescaledMetric S.metric t ht t) h h x + η := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (rescaledMetric S.metric t ht s) h h x ≤
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (rescaledMetric S.metric t ht t) h h x + η := by
   intro s hs x hx
   have h1 := rescaled_metricDerivNorm_duhamel S hS h ht htu hreg hgram N K hη hdef s hs x hx
   have h2 := metricDerivNorm_triangle N (rescaledMetric S.metric t ht s)

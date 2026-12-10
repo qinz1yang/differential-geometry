@@ -11,8 +11,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open scoped Manifold ContDiff
 
@@ -65,5 +65,5 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] in
     (f : ℕ → ℕ) : (pointedMetricSeq p gSeq).subseq f = pointedMetricSeq p (gSeq ∘ f) :=
   rfl
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

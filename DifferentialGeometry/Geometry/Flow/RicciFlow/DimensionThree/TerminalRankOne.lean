@@ -35,7 +35,7 @@ public section
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow
 
@@ -70,7 +70,7 @@ private theorem riemannOp_eq_zero_of_metricRm04At_zero
   linarith
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_terminal_rank_one
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a b : ℝ}
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,

@@ -48,29 +48,23 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,8 +73,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
@@ -344,26 +338,25 @@ private theorem integral_diagonalProductGrid_cell_le
                       mul_le_mul_of_nonneg_left hNT_sum (sq_nonneg _)
               exact add_le_add harm1 harm2
 
-open DifferentialGeometry.Analysis.Sobolev.Tensor in
 omit [BoundarylessManifold I M] in
 theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     (g : SmoothRiemannianMetric I M) (r s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : Integral.L2.SmoothCcTensor g r s₁) (T : Integral.L2.SmoothCcTensor g 0 s₂)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s₁) (T : Integration.L2.SmoothSections.SmoothCcTensor g 0 s₂)
         (ΛS ΛT : ℝ), 0 ≤ ΛS → 0 ≤ ΛT →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g r s₁ x (S.toSection x) ≤ ΛS ^ 2) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 s₂ x (T.toSection x) ≤ ΛT ^ 2) →
         (∫ x, (∑ i ∈ Finset.range (k + 1),
             riemannianFiberNormSq (I := I) (M := M) g r (s₁ + i) x
-                ((iteratedCovGrad (I := I) g r s₁ i S).toSection x)
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ i S).toSection x)
               * ∑ l ∈ Finset.range (k + 1 - i),
                   riemannianFiberNormSq (I := I) (M := M) g 0 (s₂ + l) x
-                    ((iteratedCovGrad (I := I) g 0 s₂ l T).toSection x))
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ l T).toSection x))
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
           C * (ΛT ^ 2 * ∑ i ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g r s₁ i S‖ ^ 2
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ i S‖ ^ 2
               + ΛS ^ 2 * ∑ l ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g 0 s₂ l T‖ ^ 2) := by
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ l T‖ ^ 2) := by
   classical
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -373,24 +366,24 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   set CSf : ℕ → ℝ := fun m =>
     if h : 1 ≤ m then
-      (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs (I := I) (M := M) g r s₁ m
+      (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs (I := I) (M := M) g r s₁ m
         h).choose
     else 0 with hCSf
   set CTf : ℕ → ℝ := fun m =>
     if h : 1 ≤ m then
-      (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs (I := I) (M := M) g 0 s₂ m
+      (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs (I := I) (M := M) g 0 s₂ m
         h).choose
     else 0 with hCTf
   have hCSf_nn : ∀ m, 0 ≤ CSf m := by
     intro m; rw [hCSf]; dsimp only; split
     · rename_i h
-      exact (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+      exact (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g r s₁ m h).choose_spec.1
     · exact le_refl 0
   have hCTf_nn : ∀ m, 0 ≤ CTf m := by
     intro m; rw [hCTf]; dsimp only; split
     · rename_i h
-      exact (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+      exact (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g 0 s₂ m h).choose_spec.1
     · exact le_refl 0
   set Cbig : ℝ := 1 + ∑ m ∈ Finset.range (k + 1), CSf m * CTf m with hCbig
@@ -412,26 +405,26 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ
   set Sj : ℕ → M → ℝ := fun a x =>
     riemannianFiberNormSq (I := I) (M := M) g r (s₁ + a) x
-      ((iteratedCovGrad (I := I) g r s₁ a S).toSection x) with hSj
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ a S).toSection x) with hSj
   set Tj : ℕ → M → ℝ := fun b x =>
     riemannianFiberNormSq (I := I) (M := M) g 0 (s₂ + b) x
-      ((iteratedCovGrad (I := I) g 0 s₂ b T).toSection x) with hTj
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ b T).toSection x) with hTj
   have hSnorm : ∀ a, ∫ x, Sj a x ∂μ =
-      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 := by
     intro a
-    rw [hSj, hμ, Integral.L2.SmoothCcTensor.norm_def]
-    exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+    rw [hSj, hμ, Integration.L2.SmoothSections.SmoothCcTensor.norm_def]
+    exact (Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
       (I := I) (M := M) g r (s₁ + a) _).symm
   have hTnorm : ∀ b, ∫ x, Tj b x ∂μ =
-      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 := by
     intro b
-    rw [hTj, hμ, Integral.L2.SmoothCcTensor.norm_def]
-    exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+    rw [hTj, hμ, Integration.L2.SmoothSections.SmoothCcTensor.norm_def]
+    exact (Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
       (I := I) (M := M) g 0 (s₂ + b) _).symm
   have hSj_cont : ∀ a, Continuous (Sj a) := fun a => by
-    rw [hSj]; exact continuous_riemannianFiberNormSq_section g r (s₁ + a) _
+    rw [hSj]; exact GagliardoNirenberg.FiberNorm.continuous_riemannianFiberNormSq_section g r (s₁ + a) _
   have hTj_cont : ∀ b, Continuous (Tj b) := fun b => by
-    rw [hTj]; exact continuous_riemannianFiberNormSq_section g 0 (s₂ + b) _
+    rw [hTj]; exact GagliardoNirenberg.FiberNorm.continuous_riemannianFiberNormSq_section g 0 (s₂ + b) _
   have hSj_nn : ∀ a x, 0 ≤ Sj a x := fun a x => by
     rw [hSj]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r (s₁ + a) x _
   have hTj_nn : ∀ b x, 0 ≤ Tj b x := fun b x => by
@@ -448,14 +441,14 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
       (HasCompactSupport.of_compactSpace _)
   have hSsup0 : ∀ x, Sj 0 x ≤ ΛS ^ 2 := by
     intro x; rw [hSj]; dsimp only
-    rw [iteratedCovGrad_zero (I := I) g r s₁ S]
+    rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero (I := I) g r s₁ S]
     exact hSsup x
   have hTsup0 : ∀ x, Tj 0 x ≤ ΛT ^ 2 := by
     intro x; rw [hTj]; dsimp only
-    rw [iteratedCovGrad_zero (I := I) g 0 s₂ T]
+    rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero (I := I) g 0 s₂ T]
     exact hTsup x
-  let NS : ℕ → ℝ := fun a => ‖iteratedCovGrad (I := I) g r s₁ a S‖
-  let NT : ℕ → ℝ := fun b => ‖iteratedCovGrad (I := I) g 0 s₂ b T‖
+  let NS : ℕ → ℝ := fun a => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ a S‖
+  let NT : ℕ → ℝ := fun b => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ b T‖
   have hAS_nn : 0 ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
       NS a ^ 2 :=
     mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
@@ -466,31 +459,31 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
       (∫ x, Sj i x ^ ((m : ℝ) / i) ∂μ) ^ ((i : ℝ) / m) ≤
         CSf m * ΛS ^ (2 * (1 - (i : ℝ) / m)) * NS m ^ (2 * (i : ℝ) / m) := by
     intro m hm i hi him
-    have h := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    have h := (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
       (I := I) (M := M) g r s₁ m hm).choose_spec.2 S ΛS hΛS hSsup i hi him
-    have hCSf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    have hCSf_m : (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g r s₁ m hm).choose = CSf m := by
       simp only [hCSf, dite_eq_left hm]
     rw [hCSf_m] at h
-    rw [show Integral.L2.tensorL2Norm (I := I) g r (s₁ + m)
-        (iteratedCovGrad (I := I) g r s₁ m S).toFun = NS m from
-      (Integral.L2.SmoothCcTensor.norm_def
-        (iteratedCovGrad (I := I) g r s₁ m S)).symm] at h
+    rw [show Integration.L2.Pairing.tensorL2Norm (I := I) g r (s₁ + m)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ m S).toFun = NS m from
+      (Integration.L2.SmoothSections.SmoothCcTensor.norm_def
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s₁ m S)).symm] at h
     exact h
   have hTgn : ∀ m, 1 ≤ m → ∀ l, 0 < l → l < m →
       (∫ x, Tj l x ^ ((m : ℝ) / l) ∂μ) ^ ((l : ℝ) / m) ≤
         CTf m * ΛT ^ (2 * (1 - (l : ℝ) / m)) * NT m ^ (2 * (l : ℝ) / m) := by
     intro m hm l hl hlm
-    have h := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    have h := (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
       (I := I) (M := M) g 0 s₂ m hm).choose_spec.2 T ΛT hΛT hTsup l hl hlm
-    have hCTf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    have hCTf_m : (GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g 0 s₂ m hm).choose = CTf m := by
       simp only [hCTf, dite_eq_left hm]
     rw [hCTf_m] at h
-    rw [show Integral.L2.tensorL2Norm (I := I) g 0 (s₂ + m)
-        (iteratedCovGrad (I := I) g 0 s₂ m T).toFun = NT m from
-      (Integral.L2.SmoothCcTensor.norm_def
-        (iteratedCovGrad (I := I) g 0 s₂ m T)).symm] at h
+    rw [show Integration.L2.Pairing.tensorL2Norm (I := I) g 0 (s₂ + m)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ m T).toFun = NT m from
+      (Integration.L2.SmoothSections.SmoothCcTensor.norm_def
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s₂ m T)).symm] at h
     exact h
   have hcell := integral_diagonalProductGrid_cell_le μ Sj Tj NS NT CSf CTf k ΛS ΛT Cbig
     (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hΛS hΛT hCSf_nn hCTf_nn hCbig1
@@ -554,12 +547,12 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
         0 ≤ ΛΦ → 0 ≤ ΛW →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ b₀ s₀ x (Φ.toSection x) ≤ ΛΦ ^ 2) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 b₀ x (W.toSection x) ≤ ΛW ^ 2) →
-        ‖iteratedCovGrad (I := I) g₀ 0 s₀ q
-            (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
           C * (ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
               + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by
   classical
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -574,38 +567,38 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
   refine ⟨Gk * Cgrid, by positivity, ?_⟩
   intro Φ W ΛΦ ΛW hΛΦ hΛW hΦsup hWsup
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g₀ with hμ
-  set P : SmoothCcTensor g₀ 0 s₀ := operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W with hP
-  have hLHS_eq : ‖iteratedCovGrad (I := I) g₀ 0 s₀ q P‖ ^ 2 =
+  set P : SmoothCcTensor g₀ 0 s₀ := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W with hP
+  have hLHS_eq : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P‖ ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ := by
-    rw [hμ, Integral.L2.SmoothCcTensor.norm_def
-        (iteratedCovGrad (I := I) g₀ 0 s₀ q P)]
-    have hfun : (iteratedCovGrad (I := I) g₀ 0 s₀ q P).toFun =
-        fun x => Tensor0SBundle.TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ := by
+    rw [hμ, Integration.L2.SmoothSections.SmoothCcTensor.norm_def
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P)]
+    have hfun : (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toFun =
+        fun x => DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I)
           (M := M) (r := 0) (s := s₀ + q) (x := x)
-          ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) := rfl
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) := rfl
     rw [hfun]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) _
+    exact Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) _
   set grid : M → ℝ := fun x => ∑ i ∈ Finset.range (q + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ b₀ (s₀ + i) x
-          ((iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ).toSection x)
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ).toSection x)
         * ∑ l ∈ Finset.range (q + 1 - i),
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (b₀ + l) x
-              ((iteratedCovGrad (I := I) g₀ 0 b₀ l W).toSection x) with hgrid
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 b₀ l W).toSection x) with hgrid
   have hptwise : ∀ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ≤ Gk * grid x := by
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ≤ Gk * grid x := by
     intro x
     rw [hGk, hgrid, hP]
     exact DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) g₀ b₀ s₀ Φ W q
       x
   have hgrid_cont : Continuous grid := by
     rw [hgrid]
-    refine continuous_finsetSum _ (fun i _ => (Tensor.continuous_riemannianFiberNormSq_section g₀ b₀ (s₀ + i) _).mul ?_)
-    exact continuous_finsetSum _ (fun l _ => Tensor.continuous_riemannianFiberNormSq_section g₀ 0 (b₀ + l) _)
+    refine continuous_finsetSum _ (fun i _ => (GagliardoNirenberg.FiberNorm.continuous_riemannianFiberNormSq_section g₀ b₀ (s₀ + i) _).mul ?_)
+    exact continuous_finsetSum _ (fun l _ => GagliardoNirenberg.FiberNorm.continuous_riemannianFiberNormSq_section g₀ 0 (b₀ + l) _)
   have hgrid_int : Integrable grid μ := by
     rw [hμ]; exact hgrid_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hmono : ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ ≤
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ ≤
       Gk * ∫ x, grid x ∂μ := by
     rw [← integral_const_mul]
     refine integral_mono_of_nonneg (Eventually.of_forall (fun x =>
@@ -615,21 +608,21 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
   have hgrid_bound := hCgrid Φ W ΛΦ ΛW hΛΦ hΛW hΦsup hWsup
   rw [hLHS_eq]
   calc ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ∂μ
       ≤ Gk * ∫ x, grid x ∂μ := hmono
     _ ≤ Gk * (Cgrid * (ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
           + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2)) := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2)) := by
         apply mul_le_mul_of_nonneg_left _ hGk_nn
         rw [hgrid]; exact hgrid_bound
     _ = Gk * Cgrid * (ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
           + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by ring
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -638,9 +631,9 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
       ∀ (W : SmoothCcTensor g₀ 0 2) (x : M),
         (∑ m ∈ Finset.range 3,
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 m W).toSection x)) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W).toSection x)) ≤
           Cemb ^ 2 * ∑ i ∈ Finset.range (a + 1 + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
   classical
   obtain ⟨C0, hC0_nn, hC0⟩ :=
     exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
@@ -666,7 +659,7 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
     rw [hD_def]
     exact le_trans (le_max_right _ _) (le_max_right _ _)
   refine ⟨Real.sqrt (3 * D ^ 2), Real.sqrt_nonneg _, fun W x => ?_⟩
-  set F : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hF_def
+  set F : ℕ → ℝ := fun i => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hF_def
   have hF_nn : ∀ i, 0 ≤ F i := fun i => by rw [hF_def]; exact sq_nonneg _
   set S : ℝ := ∑ i ∈ Finset.range (a + 1 + 1), F i with hS_def
   have hS_nn : 0 ≤ S := by
@@ -674,8 +667,8 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
     exact Finset.sum_nonneg (fun i _ => hF_nn i)
   have hcomp_sum : ∀ q : ℕ,
       (∑ j ∈ Finset.range J,
-        ‖iteratedCovGrad (I := I) g₀ 0 (2 + q) j
-          (iteratedCovGrad (I := I) g₀ 0 2 q W)‖ ^ 2) =
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + q) j
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 q W)‖ ^ 2) =
         ∑ j ∈ Finset.range J, F (q + j) := by
     intro q
     refine Finset.sum_congr rfl (fun j _ => ?_)
@@ -703,31 +696,31 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
           Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => hF_nn i)
   have hterm : ∀ q ≤ 2,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x) ≤ D ^ 2 * S := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x) ≤ D ^ 2 * S := by
     intro q hq
     interval_cases q
-    · have h := hC0 (iteratedCovGrad (I := I) g₀ 0 2 0 W) x
+    · have h := hC0 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 W) x
       rw [hcomp_sum 0] at h
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x)
           ≤ C0 ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) := h
         _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) :=
             mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC0_nn hC0D 2)
               (Finset.sum_nonneg (fun j _ => hF_nn (0 + j)))
         _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 0 (by norm_num)) (sq_nonneg D)
-    · have h := hC1 (iteratedCovGrad (I := I) g₀ 0 2 1 W) x
+    · have h := hC1 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 W) x
       rw [hcomp_sum 1] at h
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x)
           ≤ C1 ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) := h
         _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) :=
             mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC1_nn hC1D 2)
               (Finset.sum_nonneg (fun j _ => hF_nn (1 + j)))
         _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 1 (by norm_num)) (sq_nonneg D)
-    · have h := hC2 (iteratedCovGrad (I := I) g₀ 0 2 2 W) x
+    · have h := hC2 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W) x
       rw [hcomp_sum 2] at h
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x)
           ≤ C2 ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) := h
         _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) :=
             mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC2_nn hC2D 2)
@@ -735,12 +728,12 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
         _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 2 (by norm_num)) (sq_nonneg D)
   have hcol : (∑ q ∈ Finset.range 3,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤ 3 * D ^ 2 * S := by
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤ 3 * D ^ 2 * S := by
     have h := Finset.sum_le_sum (fun q hq =>
       hterm q (Nat.le_of_lt_succ (Finset.mem_range.mp hq)))
     calc (∑ q ∈ Finset.range 3,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x))
         ≤ ∑ q ∈ Finset.range 3, D ^ 2 * S := h
       _ = 3 * D ^ 2 * S := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
@@ -753,27 +746,27 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem normSq_iteratedCovGrad_iteratedCovGrad_eq
     (g₀ : SmoothRiemannianMetric I M) (m l : ℕ) (W : SmoothCcTensor g₀ 0 2) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 := by
-  have hbridgeL : ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-        (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 := by
+  have hbridgeL : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + m) + l) x
-        ((iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-          (iteratedCovGrad (I := I) g₀ 0 2 m W)).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W)).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     rw [SmoothCcTensor.norm_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ ((2 + m) + l)
-      (iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W))
-  have hbridgeR : ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 =
+    exact Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ ((2 + m) + l)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W))
+  have hbridgeR : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + l)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (m + l) W).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (m + l) W).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     rw [SmoothCcTensor.norm_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ (2 + (m + l))
-      (iteratedCovGrad (I := I) g₀ 0 2 (m + l) W)
+    exact Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ (2 + (m + l))
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (m + l) W)
   rw [hbridgeL, hbridgeR]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  have hrw := riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l W x
+  have hrw := Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l W x
   simpa only [Nat.add_assoc] using hrw
 
 omit [CompactSpace M] in
@@ -782,14 +775,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem jetSum_iteratedCovGrad_iteratedCovGrad_le
     (g₀ : SmoothRiemannianMetric I M) (q m : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     (∑ l ∈ Finset.range (q + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) ≤
-      ∑ i ∈ Finset.range (q + m + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) ≤
+      ∑ i ∈ Finset.range (q + m + 1), ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
   rw [show (∑ l ∈ Finset.range (q + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) =
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + m) l (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) =
       ∑ l ∈ Finset.range (q + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 from
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 from
     Finset.sum_congr rfl (fun l _ => normSq_iteratedCovGrad_iteratedCovGrad_eq (I := I) g₀ m l W)]
-  set f : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hf_def
+  set f : ℕ → ℝ := fun i => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hf_def
   have hf_nn : ∀ i, 0 ≤ f i := fun i => sq_nonneg _
   have himg : (Finset.range (q + 1)).image (fun l => m + l) ⊆ Finset.range (q + m + 1) := by
     intro i hi

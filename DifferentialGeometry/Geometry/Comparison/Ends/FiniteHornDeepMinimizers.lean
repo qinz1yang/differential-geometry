@@ -15,33 +15,32 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Filter Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (gamma : ℝ → W) {a s b : ℝ} (has : a ≤ s) (hsb : s ≤ b) :
     metricPathELength g gamma a s + metricPathELength g gamma s b =
       metricPathELength g gamma a b := by
-  let : RiemannianBundle (fun x : W => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : W => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (H : Geometry.Neck.FiniteHorn g) (i : ℕ) {z : UniformSpace.Completion W}
+private theorem FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
+    (H : Comparison.Ends.FiniteHorn g) (i : ℕ) {z : UniformSpace.Completion W}
     (hz : z ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i))
     (hne : z ≠ H.endpoint) : z ∈ range (fun x : W => (x : UniformSpace.Completion W)) := by
   have hd : 0 < dist z H.endpoint := dist_pos.mpr hne
-  obtain ⟨j, hsmall⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (half_pos hd)
+  obtain ⟨j, hsmall⟩ := Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H (half_pos hd)
   let K : Set W := H.tube.map '' (univ ×ˢ Icc (H.cutHeight j) (H.cutHeight i))
   have hK : IsCompact K := H.tube.isCompact_slab (H.cut_height_mem j).1 (H.cut_height_mem i).2
   have hKC : IsCompact ((fun x : W => (x : UniformSpace.Completion W)) '' K) :=
@@ -72,8 +71,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   · change dist z H.endpoint ≤ dist z H.endpoint / 2 at hzball
     linarith
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (H : Geometry.Neck.FiniteHorn g) (i : ℕ) {a : ℝ} (ha : 0 < a) :
+private theorem FiniteHorn.finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
+    (H : Comparison.Ends.FiniteHorn g) (i : ℕ) {a : ℝ} (ha : 0 < a) :
     IsCompact {x : W |
       (x : UniformSpace.Completion W) ∈
         closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend i) ∧
@@ -83,10 +82,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
       {z | a ≤ dist z H.endpoint}
   have hclosed : IsClosed {z : UniformSpace.Completion W | a ≤ dist z H.endpoint} :=
     isClosed_le continuous_const (continuous_id.dist continuous_const)
-  have hA : IsCompact A := (Geometry.Neck.FiniteHorn.finiteHorn_isCompact_closure_subend g H i).inter_right hclosed
+  have hA : IsCompact A := (Comparison.Ends.FiniteHorn.finiteHorn_isCompact_closure_subend g H i).inter_right hclosed
   have hArange : A ⊆ range (fun x : W => (x : UniformSpace.Completion W)) := by
     intro z hz
-    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend g H i hz.1
+    apply _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend g H i hz.1
     intro heq
     have hlow : a ≤ dist z H.endpoint := hz.2
     rw [heq, dist_self] at hlow
@@ -98,8 +97,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
 variable [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_compact_near_minimizing_hull
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
+theorem FiniteHorn.exists_compact_near_minimizing_hull
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g) (i : ℕ)
     {A B : Set W} (hA : IsCompact A) (hB : IsCompact B)
     (hgap : ∀ x ∈ A, ∀ y ∈ B,
       dist x y < dist (x : UniformSpace.Completion W) H.endpoint +
@@ -110,26 +109,26 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_compact_near
   exact DifferentialGeometry.Topology.exists_compact_near_minimizing_hull
     H.endpoint (H.subend i) (fun a ha => by
       simpa only [DifferentialGeometry.Topology.completion_coe_mem_closure_image_iff]
-        using Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i ha)
+        using Comparison.Ends.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i ha)
     hA hB hgap
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+theorem exists_finiteHorn_deep_minimizer_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend i) ∧
           ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
             dist (gamma s) (gamma t) = |s - t| * dist x y := by
   obtain ⟨H₀, hH₀, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth i
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
-  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) := inferInstance
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨delta, hdelta, hball⟩ := Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H i
+  obtain ⟨j, hj⟩ := Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
   have hkbuffer : closure (H.subend k) ⊆ H.subend i := by
     have hclosed : IsClosed {z : W | H.tube.height z ≤ H.cutHeight k} :=
@@ -171,12 +170,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
   let K : Set W := {z | (z : UniformSpace.Completion W) ∈
     closure ((fun w : W => (w : UniformSpace.Completion W)) '' H.subend i) ∧
     low ≤ dist (z : UniformSpace.Completion W) H.endpoint}
-  have hK : IsCompact K := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
+  have hK : IsCompact K := Comparison.Ends.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
   have hfinite : riemannianEDistOf g x y ≠ ⊤ := by
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
   have htrap : ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ K := by
     intro gamma hsmooth hstart hend hnear s hs
@@ -218,7 +217,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
     apply Geometry.lipschitzOnWith_of_subinterval_lengths (L := L) g
-      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
+      (fun x y => (edist_dist x y).trans (Comparison.Ends.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
       (hsmooth.of_le (by decide)).contMDiffOn dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht
@@ -252,14 +251,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
   linarith
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem FiniteHorn.deep_minimizers_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend i) ∧
           ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
             dist (gamma s) (gamma t) = |s - t| * dist x y := by
@@ -270,11 +269,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_
   rw [H.tube.map.toPartialEquiv.image_source_eq_target, H.tube.target_eq] at himage
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   intro i
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
-  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) := inferInstance
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨delta, hdelta, hball⟩ := Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H i
+  obtain ⟨j, hj⟩ := Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
   have hkbuffer : closure (H.subend k) ⊆ H.subend i := by
     have hclosed : IsClosed {z : W | H.tube.height z ≤ H.cutHeight k} :=
@@ -316,12 +315,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_
   let K : Set W := {z | (z : UniformSpace.Completion W) ∈
     closure ((fun w : W => (w : UniformSpace.Completion W)) '' H.subend i) ∧
     low ≤ dist (z : UniformSpace.Completion W) H.endpoint}
-  have hK : IsCompact K := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
+  have hK : IsCompact K := Comparison.Ends.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
   have hfinite : riemannianEDistOf g x y ≠ ⊤ := by
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
   have htrap : ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ K := by
     intro gamma hsmooth hstart hend hnear s hs
@@ -363,7 +362,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
     apply Geometry.lipschitzOnWith_of_subinterval_lengths (L := L) g
-      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
+      (fun x y => (edist_dist x y).trans (Comparison.Ends.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
       (hsmooth.of_le (by decide)).contMDiffOn dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht
@@ -396,4 +395,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_
   change dist (gamma s : UniformSpace.Completion W) H.endpoint ≤ dist (gamma s) x + rx at htri
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Ends

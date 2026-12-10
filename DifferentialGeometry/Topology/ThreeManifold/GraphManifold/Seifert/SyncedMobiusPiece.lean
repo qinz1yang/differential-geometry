@@ -47,14 +47,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-namespace MobiusPiece
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace PieceData
 
+
+
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-  {F : CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M) (L : LiftedBicollar F D.c)
+  {F : Geometrization.GraphPresentation.CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M) (L : LiftedBicollar F D.c)
 
 private def sg (s : ℝ) : ℝ := (if D.b then (1 : ℝ) else -1) * s
 
@@ -230,9 +230,9 @@ private theorem contMDiff_bd : ContMDiff torusModel C.model ∞ D.bd :=
 
 private theorem contMDiffOn_sc : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ D.sc (D.collarTarget L) := by
   intro x hx
-  have h1 : ContMDiffAt (𝓡∂ 3) (SurfaceModel.model F.base.kind) ∞
+  have h1 : ContMDiffAt (𝓡∂ 3) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
       (fun x => F.projection (D.χ₀ x)) x := (F.smooth.comp D.contMDiff_χ₀U) x
-  have h2 : ContMDiffAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ D.c.symm
+  have h2 : ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ D.c.symm
       (F.projection (D.χ₀ x)) :=
     D.c.contMDiffOn_invFun.contMDiffAt (D.c.open_target.mem_nhds hx.1)
   exact (contMDiff_snd.contMDiffAt.comp x (h2.comp x h1)).contMDiffWithinAt
@@ -340,20 +340,20 @@ private def flowCollar :
 private theorem flowCollar_apply (p : Torus × EuclideanHalfSpace 1) :
     D.flowCollar L p = D.χinv (L.flow (D.sg (p.2.1 0)) (D.bd p.1)) := rfl
 
+
+
 end PieceData
 
-end MobiusPiece
-
 theorem exists_syncedMobiusPiece {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-    (F : CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
-    (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model M.surface.kind)
-      (SurfaceModel.model F.base.kind) ∞ ι)
-    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+    (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
+    (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
       F.base.Carrier ∞)
     (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
       ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
-    (hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q)) (L : LiftedBicollar F c) :
+    (hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q)) (L : LiftedBicollar F c) :
     ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
       Function.Injective χ ∧
       (∀ q, Function.Bijective (mfderiv (𝓡∂ 3) C.model (fun q => (χ q).val) q)) ∧
@@ -362,7 +362,7 @@ theorem exists_syncedMobiusPiece {C : CompactCarrier.{u}} {U : TopologicalSpace.
         F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
       ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
         L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero))) := by
-  let D : MobiusPiece.PieceData F M := ⟨ι, hι, c, hc, b, σ, hcol, hint⟩
+  let D : Seifert.PieceData F M := ⟨ι, hι, c, hc, b, σ, hcol, hint⟩
   have hsrc : ∀ p, (p, halfZero) ∈ mobiusExternalCollar.{u}.source ∩ (D.flowCollar L).source := by
     intro p
     refine ⟨?_, ?_⟩
@@ -374,11 +374,11 @@ theorem exists_syncedMobiusPiece {C : CompactCarrier.{u}} {U : TopologicalSpace.
     intro p
     rw [D.flowCollar_apply]
     change D.χinv (L.flow (D.sg 0) (D.bd p)) = _
-    rw [show D.sg 0 = 0 by simp [MobiusPiece.PieceData.sg], L.flow_zero]
+    rw [show D.sg 0 = 0 by simp [Seifert.PieceData.sg], L.flow_zero]
     exact D.χinv_χ₀ _
   obtain ⟨δ, hδ, Φ, hΦ, -⟩ := exists_torusCollar_straightening (C := mobiusBundleCarrier.{u})
     mobiusExternalCollar (D.flowCollar L) hsrc (fun p => (h0 p).symm)
-    (fun p => MobiusPiece.PieceData.isBoundaryPoint_externalCollar p) isOpen_univ (subset_univ _)
+    (fun p => Seifert.PieceData.isBoundaryPoint_externalCollar p) isOpen_univ (subset_univ _)
   have hΦ0 : ∀ t, Φ (mobiusExternalCollar (t, halfZero)) = mobiusExternalCollar (t, halfZero) := by
     intro t
     rw [hΦ t halfZero (by change (0 : ℝ) < δ; exact hδ), h0]
@@ -401,7 +401,7 @@ theorem exists_syncedMobiusPiece {C : CompactCarrier.{u}} {U : TopologicalSpace.
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact (D.mem_zero_iff _).mpr (MobiusPiece.PieceData.isBoundaryPoint_externalCollar t)
+      exact (D.mem_zero_iff _).mpr (Seifert.PieceData.isBoundaryPoint_externalCollar t)
     · intro hy
       have hyK : y ∈ range D.χ₀ := by
         rw [D.range_χ₀]
@@ -422,4 +422,4 @@ theorem exists_syncedMobiusPiece {C : CompactCarrier.{u}} {U : TopologicalSpace.
     rw [D.χ₀_χinv (D.flow_bd_mem L t hs hsw), D.sg_eq]
     rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

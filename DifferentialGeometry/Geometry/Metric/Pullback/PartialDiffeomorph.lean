@@ -46,7 +46,7 @@ theorem mfderiv_inner_eq_of_eventually_isometry
     hF (φ x) hx (mfderiv IX I φ x v) (mfderiv IX I φ x w)
 
 
-namespace PartialDiffeomorph
+namespace Geometry.Metric.Pullback.PartialDiffeomorph
 
 theorem inner_symm_of_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -71,6 +71,6 @@ theorem inner_symm_of_inner
   rw [hd v, hd w] at hh
   exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
 
-end PartialDiffeomorph
+end Geometry.Metric.Pullback.PartialDiffeomorph
 
 end DifferentialGeometry

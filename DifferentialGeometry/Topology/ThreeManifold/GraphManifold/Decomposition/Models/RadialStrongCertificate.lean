@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def radialStrongCertificate : StrongCertificate carrier boundary :=
   strongCertificateOfLayersWithCorners radialPrepared radialSafe radialAdapted radialVertices
@@ -33,11 +33,11 @@ theorem radialStrongCertificate_counts :
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem radial_rawGraphPresentation_or_empty_boundary_sectional_nonneg :
-    Nonempty (RawGraphPresentation carrier) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation carrier) ∨
       (carrier.model.boundary carrier.Carrier = ∅ ∧
         ∃ g : SmoothRiemannianMetric carrier.model carrier.Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
+          DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g 0) :=
   GraphManifold.exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
     carrier radialStrongCertificate.val radialStrongCertificate.property
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

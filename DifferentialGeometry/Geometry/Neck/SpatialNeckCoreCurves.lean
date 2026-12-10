@@ -17,7 +17,7 @@ open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -28,26 +28,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance coreCurveC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
 theorem lift_core_curve {γ : ℝ → N} {a b : ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
     (hcore : ∀ t ∈ Icc a b, γ t ∈ W.core) :
     ∃ β : ℝ → spatialNeckBuffer epsilon,
-      ContMDiffOn 𝓘(ℝ, ℝ) SpatialNeckCylinderModel 1 β (Icc a b) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel 1 β (Icc a b) ∧
       (∀ t ∈ Icc a b, β t ∈ spatialNeckClosedCore epsilon) ∧
       (∀ t ∈ Icc a b, W.embedding (β t) = γ t) := by
   let _ : Nonempty (spatialNeckBuffer epsilon) :=
     ⟨spatialNeckCentralPoint epsilon W.epsilon_pos yStar⟩
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = Module.finrank ℝ E := by
     simpa [Module.finrank_prod] using W.dimension_three.symm
-  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
     DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
   let F := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
@@ -63,7 +63,7 @@ theorem lift_core_curve {γ : ℝ → N} {a b : ℝ}
     obtain ⟨x, _hx, heq⟩ := hcore t ht
     exact ⟨x, heq⟩
   let β : ℝ → spatialNeckBuffer epsilon := (F.symm : N → spatialNeckBuffer epsilon) ∘ γ
-  have hβ : ContMDiffOn 𝓘(ℝ, ℝ) SpatialNeckCylinderModel 1 β (Icc a b) :=
+  have hβ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel 1 β (Icc a b) :=
     (F.contMDiffOn_invFun.of_le (by decide)).comp hγ htarget_curve
   refine ⟨β, hβ, ?_, ?_⟩
   · intro t ht
@@ -85,7 +85,7 @@ theorem exists_core_connector (hsmall : epsilon ≤ spatialNeckControlEpsilon)
         ENNReal.ofReal ((13 / 12 * spatialNeckScale h p) *
           Real.sqrt (Real.pi ^ 2 + (y.val.2 - x.val.2) ^ 2)) := by
   obtain ⟨β, hβ, hβ0, hβ1, hβcore, hβlength⟩ :=
-    Geometry.Neck.unitCylinder_exists_short_core_connector epsilon x y hx hy
+    DifferentialGeometry.Geometry.Metric.Product.unitCylinder_exists_short_core_connector epsilon x y hx hy
   let γ : ℝ → N := (W.embedding : spatialNeckBuffer epsilon → N) ∘ β
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
     (W.smooth_embedding.contMDiff.of_le (by decide)).comp_contMDiffOn hβ
@@ -108,7 +108,7 @@ theorem core_edist_upper (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   let _ : RiemannianBundle (fun q : N => TangentSpace I q) := ⟨h.toRiemannianMetric⟩
   exact (Manifold.riemannianEDist_le_pathELength hγ hγ0 hγ1 zero_le_one).trans hlength
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.mem_spatialNeckClosedCore_of_abs_second_le (hepsilon : 0 < epsilon)
+theorem _root_.DifferentialGeometry.Geometry.Neck.mem_spatialNeckClosedCore_of_abs_second_le (hepsilon : 0 < epsilon)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x : spatialNeckBuffer epsilon) (hx : |x.val.2| ≤ 5 * Real.pi) :
     x ∈ spatialNeckClosedCore epsilon := by
@@ -159,6 +159,6 @@ theorem minimizing_curve_stays_core (hsmall : epsilon ≤ spatialNeckControlEpsi
   rw [hmin]
   exact (W.band_edist_lt hsmall x y hx hy).le
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

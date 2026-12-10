@@ -12,18 +12,15 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem BoundaryParameterThresholds.chain (Θ : BoundaryParameterThresholds) :
     ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ Θ.a₂ ∧ (β₀ = Θ.betaTwoUpperBound γ ∧

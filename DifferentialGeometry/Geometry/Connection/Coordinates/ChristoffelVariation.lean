@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped _root_.Manifold BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -77,10 +77,8 @@ end DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Connection
 
 open Set Filter _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped _root_.Topology _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -98,7 +96,7 @@ theorem hasDerivWithinAt_chartChristoffelContraction
     (hP : HasDerivWithinAt P P' J t) (hQ : HasDerivWithinAt Q Q' J t)
     (hy : HasDerivWithinAt y y' J t)
     (hjoint : ∀ i j k, ContDiffWithinAt ℝ 2
-        (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
+        (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) β i j k p.2)
         (J ×ˢ interior (extChartAt I β).target) (t, y t)) :
     HasDerivWithinAt (fun r => chartChristoffelContraction (I := I) (g r) β (P r) (Q r) (y r))
       (chartChristoffelContraction (I := I) (g t) β P' (Q t) (y t)
@@ -106,9 +104,9 @@ theorem hasDerivWithinAt_chartChristoffelContraction
        + fderiv ℝ (chartChristoffelContraction (I := I) (g t) β (P t) (Q t)) (y t) y'
        + (∑ k : Fin (Module.finrank ℝ E),
             (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              (derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t)
+              (derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t)
                 * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) J t := by
+            • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) J t := by
   classical
   have huniqJt : UniqueDiffWithinAt ℝ J t := huniqJ t htJ
   have hy₀' : y t ∈ interior (extChartAt I β).target := hy₀
@@ -116,19 +114,19 @@ theorem hasDerivWithinAt_chartChristoffelContraction
     isOpen_interior.mem_nhds hy₀'
   have hterm : ∀ i j k : Fin (Module.finrank ℝ E),
       HasDerivWithinAt
-        (fun r => chartChristoffel (I := I) (g r) β i j k (y r))
-        (derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-          + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y') J t := by
+        (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y r))
+        (derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t
+          + fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) y') J t := by
     intro i j k
     set L : (ℝ × E) →L[ℝ] ℝ := fderivWithin ℝ
-      (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
+      (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) β i j k p.2)
       (J ×ˢ interior (extChartAt I β).target) (t, y t) with hLdef
     have hΘ : HasFDerivWithinAt
-        (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2) L
+        (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) β i j k p.2) L
         (J ×ˢ interior (extChartAt I β).target) (t, y t) :=
       (hjoint i j k).differentiableWithinAt (by norm_num) |>.hasFDerivWithinAt
     have hchain : HasDerivWithinAt
-        (fun r => (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2) (r, y r))
+        (fun r => (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) β i j k p.2) (r, y r))
         (L (1, 0) + L (0, y')) J t := by
       have htend : Filter.Tendsto (fun r : ℝ => (r, y r)) (𝓝[J] t)
           (𝓝[J ×ˢ interior (extChartAt I β).target] (t, y t)) := by
@@ -142,55 +140,55 @@ theorem hasDerivWithinAt_chartChristoffelContraction
       rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply_one]
       rw [show (((1 : ℝ), y') : ℝ × E) = ((1 : ℝ), (0 : E)) + ((0 : ℝ), y') by simp, map_add]
     have hslice1 : HasDerivWithinAt
-        (fun r : ℝ => chartChristoffel (I := I) (g r) β i j k (y t)) (L (1, 0)) J t := by
+        (fun r : ℝ => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) (L (1, 0)) J t := by
       have hφ : HasDerivWithinAt (fun r : ℝ => (r, y t)) (((1 : ℝ), (0 : E))) J t :=
         (hasDerivWithinAt_id t J).prodMk ((hasDerivAt_const t (y t)).hasDerivWithinAt)
       exact hΘ.comp_hasDerivWithinAt t hφ (fun s hs => Set.mk_mem_prod hs hy₀')
     have hL10 : L (1, 0) =
-        derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t :=
+        derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t :=
       (hslice1.derivWithin huniqJt).symm
     have hslice2 : HasFDerivWithinAt
-        (fun u : E => chartChristoffel (I := I) (g t) β i j k u)
+        (fun u : E => ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k u)
         (L.comp (ContinuousLinearMap.inr ℝ ℝ E)) (interior (extChartAt I β).target) (y t) := by
       have hφ : HasFDerivWithinAt (fun u : E => (t, u))
           (ContinuousLinearMap.inr ℝ ℝ E) (interior (extChartAt I β).target) (y t) :=
         (hasFDerivAt_prodMk_right (𝕜 := ℝ) t (y t)).hasFDerivWithinAt
       exact hΘ.comp (y t) hφ (fun u hu => ⟨htJ, hu⟩)
-    have hfd : fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) =
+    have hfd : fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) =
         L.comp (ContinuousLinearMap.inr ℝ ℝ E) :=
       ((hasFDerivWithinAt_of_mem_nhds hS).mp hslice2).fderiv
     have hL0 : L (0, y') =
-        fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y' := by
+        fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) y' := by
       rw [hfd, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
     refine hchain.congr_deriv ?_
     rw [hL10, hL0]
   have hsumk : ∀ k : Fin (Module.finrank ℝ E),
       HasDerivWithinAt
         (fun r => (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (g r) β i j k (y r) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y r) *
               chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-          • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+          • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
         ((∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-              + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
+            ((derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t
+              + fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) y')
               * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
+              + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
                 * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
+              + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
                 * chartCoord (E := E) j Q'))
-          • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) J t := by
+          • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k) J t := by
     intro k
     have hinner : HasDerivWithinAt
         (fun r => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (g r) β i j k (y r) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y r) *
               chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-              + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
+            ((derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t
+              + fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) y')
               * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
+              + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
                 * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
+              + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
                 * chartCoord (E := E) j Q')) J t := by
       refine HasDerivWithinAt.fun_sum (fun i _ => ?_)
       refine HasDerivWithinAt.fun_sum (fun j _ => ?_)
@@ -199,31 +197,31 @@ theorem hasDerivWithinAt_chartChristoffelContraction
       simp only [Pi.mul_apply]
       ring
     simpa only [Finset.sum_apply] using
-      hinner.smul_const (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+      hinner.smul_const (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
   have hsum : HasDerivWithinAt
       (fun r => ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (g r) β i j k (y r) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y r) *
                 chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+            • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
       (∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-                + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
+              ((derivWithin (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y t)) J t
+                + fderiv ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k) (y t) y')
                 * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-                + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
+                + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
                   * chartCoord (E := E) j (Q t)
-                + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
+                + ChartBridge.Christoffel.chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
                   * chartCoord (E := E) j Q'))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) J t := by
+            • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k) J t := by
     refine HasDerivWithinAt.fun_sum (fun k _ => ?_)
     exact hsumk k
   have hfuneq : (fun r => chartChristoffelContraction (I := I) (g r) β (P r) (Q r) (y r))
       = fun r => ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (g r) β i j k (y r) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (g r) β i j k (y r) *
                 chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+            • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     funext r
     rw [chartChristoffelContraction_def]
   rw [hfuneq]

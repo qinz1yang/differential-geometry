@@ -9,9 +9,8 @@ public import Mathlib.MeasureTheory.Function.L2Space
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -52,6 +51,6 @@ variable [SigmaCompactSpace M] [t2M : T2Space M]
 
 variable [compactM : CompactSpace M] [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

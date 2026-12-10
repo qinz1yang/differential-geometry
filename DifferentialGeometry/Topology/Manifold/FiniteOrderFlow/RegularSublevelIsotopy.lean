@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,21 +24,21 @@ def finiteOrderFlowDiffeomorphENat {n : ℕ∞} (hn : 1 ≤ n) (V : ℝ → (x :
       (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)))
     {K : Set M} (hK : IsCompact K) (hsupp : ∀ t x, x ∉ K → V t x = 0) (s t : ℝ) :
     M ≃ₘ^n⟮I, I⟯ M where
-  toFun := finiteOrderFlow V s t
-  invFun := finiteOrderFlow V t s
+  toFun := Analysis.ODE.finiteOrderFlow V s t
+  invFun := Analysis.ODE.finiteOrderFlow V t s
   left_inv x := by
-    have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le
+    have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le
       (show (1 : WithTop ℕ∞) ≤ n by exact_mod_cast hn)
-    rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+    rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
   right_inv x := by
-    have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le
+    have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le
       (show (1 : WithTop ℕ∞) ≤ n by exact_mod_cast hn)
-    rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+    rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
   contMDiff_toFun :=
-    (contMDiff_finiteOrderFlow hn V hV hK hsupp).comp
+    (Analysis.ODE.contMDiff_finiteOrderFlow hn V hV hK hsupp).comp
       ((contMDiff_const (c := ((s, t) : ℝ × ℝ))).prodMk contMDiff_id)
   contMDiff_invFun :=
-    (contMDiff_finiteOrderFlow hn V hV hK hsupp).comp
+    (Analysis.ODE.contMDiff_finiteOrderFlow hn V hV hK hsupp).comp
       ((contMDiff_const (c := ((t, s) : ℝ × ℝ))).prodMk contMDiff_id)
 
 section API
@@ -49,26 +49,26 @@ variable {n : ℕ∞} (hn : 1 ≤ n) (V : ℝ → (x : M) → TangentSpace I x)
   {K : Set M} (hK : IsCompact K) (hsupp : ∀ t x, x ∉ K → V t x = 0)
 
 @[simp] theorem finiteOrderFlowDiffeomorphENat_apply (s t : ℝ) (x : M) :
-    finiteOrderFlowDiffeomorphENat hn V hV hK hsupp s t x = finiteOrderFlow V s t x :=
+    finiteOrderFlowDiffeomorphENat hn V hV hK hsupp s t x = Analysis.ODE.finiteOrderFlow V s t x :=
   rfl
 
 theorem finiteOrderFlowDiffeomorphENat_self (s : ℝ) :
     finiteOrderFlowDiffeomorphENat hn V hV hK hsupp s s = Diffeomorph.refl I M n := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le
     (show (1 : WithTop ℕ∞) ≤ n by exact_mod_cast hn)
   ext x
-  exact finiteOrderFlow_self V hW hK hsupp s x
+  exact Analysis.ODE.finiteOrderFlow_self V hW hK hsupp s x
 
 theorem finiteOrderFlowDiffeomorphENat_eq_self_of_not_mem (s t : ℝ) {x : M} (hx : x ∉ K) :
     finiteOrderFlowDiffeomorphENat hn V hV hK hsupp s t x = x := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le
     (show (1 : WithTop ℕ∞) ≤ n by exact_mod_cast hn)
-  exact finiteOrderFlow_eq_self_of_forall_eq_zero V hW (fun t => hsupp t x hx) s t
+  exact Analysis.ODE.finiteOrderFlow_eq_self_of_forall_eq_zero V hW (fun t => hsupp t x hx) s t
 
 theorem contMDiff_finiteOrderFlowDiffeomorphENat :
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I n
       (fun q : (ℝ × ℝ) × M => finiteOrderFlowDiffeomorphENat hn V hV hK hsupp q.1.1 q.1.2 q.2) :=
-  contMDiff_finiteOrderFlow hn V hV hK hsupp
+  Analysis.ODE.contMDiff_finiteOrderFlow hn V hV hK hsupp
 
 end API
 
@@ -148,4 +148,4 @@ theorem exists_isotopy_regularSublevel_smooth
   exists_isotopy_regularSublevel_ENat (n := ⊤) le_top (by simp) hΨ hB htrans htransb hS hWS hN
     hSN
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

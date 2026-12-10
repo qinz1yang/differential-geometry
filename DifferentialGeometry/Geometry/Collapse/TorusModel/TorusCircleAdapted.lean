@@ -13,8 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open Set Function _root_.Metric Bundle DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff Topology ENNReal
 
 open DifferentialGeometry.FlatTorus
@@ -24,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
@@ -39,7 +38,7 @@ def torusPlaneKleinerLottAtPoint (Λ : DifferentialGeometry.FlatTorus.LatticePer
   have hbase : ell Λ (torLift Λ j) j = 0 := by
     have h := ell_base Λ (torLift Λ j)
     rwa [torPi_torLift] at h
-  refine kleinerLottApproxOfThinChart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ (torLift Λ j))
+  refine DifferentialGeometry.Geometry.Metric.Approximation.kleinerLottApproxOfThinChart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ (torLift Λ j))
     hbase (fun q hq q' hq' => ?_) (by linarith) (fun u hu => ?_)
   · refine ell_dist_bounds Λ (torLift Λ j) q q' (r := R * δ⁻¹) (by linarith) ?_ ?_
     · rw [torPi_torLift, dist_comm]; exact hq

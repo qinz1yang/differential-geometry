@@ -77,7 +77,7 @@ theorem exists_levelSet_inward_curve_of_gradient_ne_zero
         -gradientFun (I := I) g rho p := by
   let v : TangentSpace I p := -gradientFun (I := I) g rho p
   obtain ⟨gamma, hgamma_smooth, hgamma0, hgamma_deriv⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiffAt_hasMFDerivAt_of_tangent
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_contMDiffAt_hasMFDerivAt_of_tangent
       (I := I) p v
   have hgamma_mdiff :
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma 0 :=

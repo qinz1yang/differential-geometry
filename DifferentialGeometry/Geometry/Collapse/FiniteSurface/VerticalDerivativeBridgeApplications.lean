@@ -33,14 +33,14 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Collapse.FiniteSurface
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -132,4 +132,4 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth [∀ i, Complet
     nlinarith
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Collapse.FiniteSurface

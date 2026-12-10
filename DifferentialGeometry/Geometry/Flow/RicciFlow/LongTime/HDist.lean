@@ -20,10 +20,10 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+theorem hdist_of_static {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
-    ∀ c : neckRetainedCollar S.delta, c.1.2 ≤ 1 →
+    ∀ c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar S.delta, c.1.2 ≤ 1 →
       ∃ z : Manifold.ThreeBall, riemannianEDistOf E.outputMetric (S.inclusion (S.witness.cap z))
         (S.inclusion (S.witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt S.neck.scale)) := by
@@ -38,22 +38,22 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
   have hbd := S.witness.boundary_eq (S.witness.attaching.symm y)
   rw [S.witness.attaching.apply_symm_apply] at hbd
   rw [hbd]
-  set γ := collarCurve S.delta hδ y z' hzδ' with hγ
+  set γ := DifferentialGeometry.Geometry.Neck.collarCurve S.delta hδ y z' hzδ' with hγ
   have hret : ∀ t (ht : t ∈ Icc 0 z'), S.witness.collapse (γ t) =
       S.witness.retained ⟨(y, t), ht.1, lt_of_le_of_lt ht.2 hzδ'⟩ := by
     intro t ht
-    have h0 : 0 ≤ ((γ t).1 : NeckCylinder).2 := by
-      rw [hγ, collarCurve_val_of_mem S.delta hδ y hzδ' ht]; exact ht.1
+    have h0 : 0 ≤ ((γ t).1 : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder).2 := by
+      rw [hγ, DifferentialGeometry.Geometry.Neck.collarCurve_val_of_mem S.delta hδ y hzδ' ht]; exact ht.1
     rw [S.witness.collapse_retained (γ t) h0]
     congr 1
-    exact Subtype.ext (collarCurve_val_of_mem S.delta hδ y hzδ' ht)
+    exact Subtype.ext (DifferentialGeometry.Geometry.Neck.collarCurve_val_of_mem S.delta hδ y hzδ' ht)
   have h0mem : (0 : ℝ) ∈ Icc 0 z' := ⟨le_rfl, hz0'⟩
   have hzmem : z' ∈ Icc 0 z' := ⟨hz0', le_rfl⟩
-  have hlen := collar_length_le S.neck y hzδ'
+  have hlen := DifferentialGeometry.Geometry.Neck.collar_length_le S.neck y hzδ'
   have hfin : Geometry.Metric.CurveVariation.riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hlen
   have hcont : ContinuousOn γ (Icc 0 z') := by
-    have hc : Continuous (collarCurve S.delta hδ y z' hzδ') :=
+    have hc : Continuous (DifferentialGeometry.Geometry.Neck.collarCurve S.delta hδ y z' hzδ') :=
       Continuous.subtype_mk (Continuous.subtype_mk
         (continuous_const.prodMk (continuous_const.max (continuous_id.min continuous_const))) _) _
     simpa only [hγ] using hc.continuousOn
@@ -63,7 +63,7 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
     Geometry.Metric.CurveVariation.riemannianEDistOf_le_riemannianCurveLength S.witness.metric
       (fun t => S.witness.collapse (γ t)) hz0'
   rw [hret 0 h0mem, hret z' hzmem] at hedO
-  have hloc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ S.inclusion :=
+  have hloc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ S.inclusion :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv S.inclusion
       S.inclusion_smooth.contMDiff
       (fun p => (S.inclusion_smooth.isImmersion.isImmersionAt p).mfderiv_injective (by simp)) rfl
@@ -87,23 +87,23 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
     nlinarith [hs2, hsq]
   exact h1.trans_lt h2
 
-theorem geometric_cutoff_record_collar_point_edist_le {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
+theorem geometric_cutoff_record_collar_point_edist_le {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
     (R : GeometricCutoffRecord H i pp) (b : (H.event i).RetainedBoundaryIndex) :
-    ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
+    ∀ c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
       ∃ z : Manifold.ThreeBall, riemannianEDistOf (H.event i).outputMetric
         ((R.static b).inclusion ((R.static b).witness.cap z))
         ((R.static b).inclusion ((R.static b).witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt (R.static b).neck.scale)) :=
   hdist_of_static (R.static b)
 
-theorem rfcB {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem rfcB {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
     (hlink : LongTime.linkedCanonicalWindow (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
-    (hDc : StandardCap.transitionEnd + 2 ≤ Dc)
-    (hD : StandardCap.transitionEnd + 3 < pp.modelRadius) :
-    ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
-      ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
+    (hDc : DifferentialGeometry.Geometry.Neck.transitionEnd + 2 ≤ Dc)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < pp.modelRadius) :
+    ∀ c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
+      ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.retained c) :=
   rfcB_of_collar_dist R b hlink hacc hDc hD (geometric_cutoff_record_collar_point_edist_le R b)
 

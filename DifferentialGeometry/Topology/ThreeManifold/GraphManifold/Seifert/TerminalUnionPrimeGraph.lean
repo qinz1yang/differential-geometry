@@ -12,14 +12,14 @@ set_option autoImplicit false
 
 noncomputable section
 open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace TorusPresentation
+
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -259,7 +259,7 @@ def cutOpenHomeoInterior (hext : G.externalCount = 0) :
 theorem bijective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Bijective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
-  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.TorusPresentation.pieceInteriorHomotopyEquiv G i)
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.pieceInteriorHomotopyEquiv G i)
   have hb : Function.Bijective (E.functor.map :
     (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
       (E.functor.obj (FundamentalGroupoid.mk y) ⟶
@@ -322,6 +322,6 @@ theorem indecomposableNoncyclic_of_vertex (hext : G.externalCount = 0)
     (bijective_fundamentalGroupMap_homeomorph (Homeomorph.Set.univ W.Carrier) ⟨y, Set.mem_univ y⟩)).mp
     (h ⟨y, Set.mem_univ y⟩)
 
-end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

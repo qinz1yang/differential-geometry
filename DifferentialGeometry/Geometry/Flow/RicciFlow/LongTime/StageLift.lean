@@ -9,11 +9,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 
@@ -21,25 +20,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
-theorem ckErr_cast (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
+theorem ckErr_cast (H : FiniteVolumeHyperbolicModel.{u}) {A B : ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : A = B) (gA : A.Metric) (gB : B.Metric) (hg : HEq gA gB) (c : ℝ)
     (f : H.Carrier → A.Carrier) (k : ℕ) (p : H.Carrier) :
     Geometry.Hyperbolic.ckErr H gA c f k p =
-      Geometry.Hyperbolic.ckErr H gB c (fun q => cast (congrArg OrientedThreeStage.Carrier h) (f q)) k p := by
+      Geometry.Hyperbolic.ckErr H gB c (fun q => cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier h) (f q)) k p := by
   subst h
   rw [eq_of_heq hg]
   rfl
 
-theorem contMDiffOn_cast {A B : OrientedThreeStage.{u}} (h : A = B) {X : Type u}
+theorem contMDiffOn_cast {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) {X : Type u}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (f : X → A.Carrier)
     (s : Set X) (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f s) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => cast (congrArg OrientedThreeStage.Carrier h) (f x)) s := by
+    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier h) (f x)) s := by
   subst h
   exact hf
 
-theorem cast_injective {A B : OrientedThreeStage.{u}} (h : A = B) {x y : A.Carrier}
-    (hxy : cast (congrArg OrientedThreeStage.Carrier h) x =
-      cast (congrArg OrientedThreeStage.Carrier h) y) : x = y := by
+theorem cast_injective {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) {x y : A.Carrier}
+    (hxy : cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier h) x =
+      cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier h) y) : x = y := by
   subst h
   exact hxy
 
@@ -47,9 +46,9 @@ end Generic
 
 section Bridge
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-private theorem stageMetric_index_heq (H : ObservedHistory.{u}) {j j' : Fin (H.eventCount + 1)}
+private theorem stageMetric_index_heq (H : EventData.ObservedHistory.{u}) {j j' : Fin (H.eventCount + 1)}
     (hj : j = j') (τ : ℝ) : HEq (H.stageMetric j τ) (H.stageMetric j' τ) := by
   subst hj
   rfl
@@ -63,7 +62,7 @@ theorem postMetric_heq_stageMetric (T : ObservationTower P g) (n : ℕ)
   have R := T.observe_eq_atIndex n (t : ℝ) hb0 hbn
   have hdom : (t : ℝ) ∈ (T.observe (t : ℝ) hb0).stageDomain
       (Fin.last (T.observe (t : ℝ) hb0).eventCount) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
     exact ⟨(T.observe (t : ℝ) hb0).time_le_horizon, le_rfl⟩
   have h2 := R.metric_heq _ _ hdom
   have hdom2 : (t : ℝ) ∈ (T.atIndex n (t : ℝ) hb0 hbn).stageDomain
@@ -71,9 +70,9 @@ theorem postMetric_heq_stageMetric (T : ObservationTower P g) (n : ℕ)
     have hcast : Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (T.observe (t : ℝ) hb0).eventCount)
         = Fin.last (T.atIndex n (t : ℝ) hb0 hbn).eventCount := Fin.ext R.count_eq
     rw [hcast]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
     exact ⟨(T.atIndex n (t : ℝ) hb0 hbn).time_le_horizon, le_rfl⟩
-  have h3 := ObservedHistory.restrict_stageMetric (T.history n) t
+  have h3 := EventData.ObservedHistory.restrict_stageMetric (T.history n) t
     (Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (T.observe (t : ℝ) hb0).eventCount)) (t : ℝ) hdom2
   have hfin : Fin.castLE (Nat.add_le_add_right
       (Nat.le_of_lt_succ ((T.history n).activeStage t).isLt) 1)
@@ -85,7 +84,7 @@ end Bridge
 
 section Lift
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 def liftMap (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : first ≤ last) (r : Icc (0 : ℝ) (F.tower.history n).horizon)
@@ -93,7 +92,7 @@ def liftMap (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
     (hl : (F.tower.history n).toHistory.activeStage r ≤ last)
     (x : (F.tower.history n).toHistory.backwardSurvivorDomain first last ordered) :
     (postStage F.observation (r : ℝ)).Carrier :=
-  cast (congrArg OrientedThreeStage.Carrier
+  cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier
     (postStage_eq_stage_active F.observation n r).symm)
     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
       ((F.tower.history n).toHistory.activeStage r) hf hl x)

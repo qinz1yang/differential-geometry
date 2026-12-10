@@ -15,13 +15,9 @@ open scoped ENNReal
 open Bundle Manifold Set
 open scoped ContDiff Manifold NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -47,8 +43,8 @@ theorem weightedInvGramOnEuclid_div_density_ratio
 
 theorem exists_local_dirichlet_bilinear_form_family
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -75,7 +71,7 @@ theorem exists_local_dirichlet_bilinear_form_family
   have hcmeas (i j) : AEStronglyMeasurable (fun p : ℝ × EuStd => c p.1 i j p.2)
       ((volume.restrict J).prod (volume.restrict Ω)) := by
     have h := (hcjoint i j).memLp_top_of_subset_isCompact (hJc.prod hΩc)
-      (hJc.measurableSet.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)
+      (hJc.measurableSet.prod hΩ.measurableSet) (_root_.Set.prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at h
     exact h.aestronglyMeasurable
@@ -103,8 +99,8 @@ theorem exists_local_dirichlet_bilinear_form_family
 omit [T2Space M] [CompactSpace M] in
 private theorem exists_uniform_density_inv_gram_sum_lower_bound
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {K : Set EuStd} (hKc : IsCompact K)
     (hKs : K ⊆ chartTargetEuclid (I := I_hs) α) :
@@ -118,7 +114,7 @@ private theorem exists_uniform_density_inv_gram_sum_lower_bound
     exact (((densityOnEuclid_contDiffOn q α).continuousOn.comp
       continuous_snd.continuousOn (fun p hp => by exact hKs hp.2)).mul
       ((invGramOnEuclid_family_continuousOn hG hJ α i j).mono
-        (prod_mono Subset.rfl hKs)))
+        (_root_.Set.prod_mono Subset.rfl hKs)))
   have hApos (p : ℝ × EuStd) (hp : p ∈ J ×ˢ K) : (A p).PosDef :=
     (invGramOnEuclid_posDef (G.metric p.1) α (hKs hp.2)).smul
       (densityOnEuclid_pos q α (hKs hp.2))
@@ -160,8 +156,8 @@ private theorem integral_bilinear_weight_lower_bound
 
 theorem exists_local_dirichlet_integral_lower_bound
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -189,8 +185,8 @@ theorem exists_local_dirichlet_integral_lower_bound
 
 theorem exists_local_dirichlet_bilinear_form_lower_bound
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -204,4 +200,4 @@ theorem exists_local_dirichlet_bilinear_form_lower_bound
   obtain ⟨c, hc, hb⟩ := exists_local_dirichlet_integral_lower_bound q hG hJc hJ α hΩ hΩc hΩs
   exact ⟨c, hc, fun t ht v => (hb t ht v).trans_eq (hF t v).symm⟩
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

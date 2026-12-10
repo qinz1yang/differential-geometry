@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Hyperbolic
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Filter DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
@@ -26,8 +26,8 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem edist_cusp_ray_le (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz : 0 ≤ z) :
     riemannianEDistOf H.metric (T.cuspMap i (θ, halfSpaceOneLift 0))
@@ -91,7 +91,7 @@ theorem exists_edist_core_le (x : H.Carrier) :
     ∃ D : ℝ, ∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal D := by
   have hK : IsCompact (range T.inclusion) := isCompact_range T.inclusion.continuous
   have hcont : Continuous fun p => (riemannianEDistOf H.metric x p).toReal :=
-    ENNReal.continuousOn_toReal.comp_continuous (Riemannian.continuous_riemannianEDist H.metric x)
+    ENNReal.continuousOn_toReal.comp_continuous (Comparison.Distance.continuous_riemannianEDist H.metric x)
       (fun p => riemannianEDistOf_ne_top H.metric x p)
   obtain ⟨D, hD⟩ := (hK.image hcont).bddAbove
   refine ⟨D, fun p hp => ?_⟩

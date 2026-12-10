@@ -26,12 +26,12 @@ theorem pullback_metric_inner_eq_sub_two_mul_ricci
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : N, ∀ v w : TangentSpace J x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w)
     (d : M ≃ₘ⟮I, J⟯ N) (h : SmoothRiemannianMetric I M)
-    (hd : Diffeomorph.pullbackMetricCross (g 0) d = h)
+    (hd : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d = h)
     (t : ℝ) (ht : t ≤ 0) (x : M) (v w : TangentSpace I x) :
-    (Diffeomorph.pullbackMetricCross (g t) d).inner x v w =
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d).inner x v w =
       h.inner x v w - 2 * t * ricciTensor h x v w := by
-  rw [Diffeomorph.pullbackMetricCross_inner, hflow t ht]
-  rw [← Diffeomorph.pullbackMetricCross_inner (g 0) d,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hflow t ht]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g 0) d,
     ← ricciTensor_pullbackCross (g 0) d, hd]
 
 end DifferentialGeometry.Geometry.Curvature
@@ -58,24 +58,24 @@ theorem metric_inner_eq_affine_ricci_of_pullback
     (g : ℝ → SmoothRiemannianMetric J N) (d : M ≃ₘ⟮I, J⟯ N)
     {A : Set ℝ} {b : ℝ}
     (hflow : ∀ t ∈ A, ∀ x : M, ∀ v w : TangentSpace I x,
-      (Diffeomorph.pullbackMetricCross (g t) d).inner x v w =
-        (Diffeomorph.pullbackMetricCross (g b) d).inner x v w +
-          2 * (b - t) * ricciTensor (Diffeomorph.pullbackMetricCross (g b) d) x v w) :
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d).inner x v w =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g b) d).inner x v w +
+          2 * (b - t) * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g b) d) x v w) :
     ∀ t ∈ A, ∀ x : N, ∀ v w : TangentSpace J x,
       (g t).inner x v w =
         (g b).inner x v w + 2 * (b - t) * ricciTensor (g b) x v w := by
   have hdouble (t : ℝ) :
-      Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross (g t) d) d.symm = g t :=
-    Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d) d.symm = g t :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
   intro t ht x v w
   calc
     (g t).inner x v w =
-        (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross (g t) d) d.symm).inner
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d) d.symm).inner
           x v w := by rw [hdouble]
     _ = (g b).inner x v w + 2 * (b - t) * ricciTensor (g b) x v w := by
-      rw [Diffeomorph.pullbackMetricCross_inner, hflow t ht,
-        ← Diffeomorph.pullbackMetricCross_inner (Diffeomorph.pullbackMetricCross (g b) d) d.symm,
-        ← ricciTensor_pullbackCross (Diffeomorph.pullbackMetricCross (g b) d) d.symm,
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hflow t ht,
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g b) d) d.symm,
+        ← ricciTensor_pullbackCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g b) d) d.symm,
         hdouble]
 
 end DifferentialGeometry.Geometry.Curvature

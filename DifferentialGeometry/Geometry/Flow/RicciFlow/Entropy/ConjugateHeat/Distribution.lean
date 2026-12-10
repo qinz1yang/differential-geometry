@@ -11,18 +11,18 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Entropy
 
 open _root_.Bundle Set _root_.MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ s ∈ J, T - s ∈ D.regular)
     (a : M) {μ : Measure (ℝ × E)} [μ.IsAddHaarMeasure]
     {u : ℝ × E → ℝ} (hu : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) u)
@@ -32,7 +32,7 @@ theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
     let A := fun p : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
       chartInvGramOnE (S.metric (T - p.1)) a i j p.2
     let beta := fun p : ℝ × E => fun k : Fin (Module.finrank ℝ E) =>
-      ∑ i, ∑ j, A p i j * chartChristoffel (S.metric (T - p.1)) a i j k p.2;
+      ∑ i, ∑ j, A p i j * DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (S.metric (T - p.1)) a i j k p.2;
     -(∑ i, ∑ j, ∫ p, u p * fderiv ℝ (fderiv ℝ (fun q => A q i j * (ρ q * φ q)))
       p (0, chartModelBasis E j) (0, chartModelBasis E i) ∂μ) -
       (∫ p, u p * fderiv ℝ (fun q => ρ q * φ q) p (1, 0) ∂μ) -
@@ -49,21 +49,21 @@ theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
   have hm : MapsTo (fun p : ℝ × E => (T - p.1, p.2)) Ω
       (D.regular ×ˢ interior (extChartAt I a).target) := fun p hp => ⟨hreg p.1 hp.1, hp.2⟩
   have hρ : ContDiffOn ℝ ∞ ρ Ω := by
-    have h := chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
+    have h := Analysis.Integration.Measure.chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
     have hh := h.comp (s := Ω) hmap.contDiffOn (fun p hp => ⟨hreg p.1 hp.1, interior_subset hp.2⟩)
     exact hh
   have hA (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (fun p => A p i j) Ω := by
-    have h := MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
+    have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
       (D := D) (g_fam := S.metric) hS.smoothMetric Subset.rfl a i j
     have hh := h.comp hmap.contDiffOn hm
     exact hh
   have hρpos (p : ℝ × E) (hp : p ∈ Ω) : 0 < ρ p :=
     chartDensity_pos (S.metric (T - p.1)) a
-      (extChartAt_symm_mem_trivializationAt_baseSet a (interior_subset hp.2))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a (interior_subset hp.2))
   have ht (p : ℝ × E) (hp : p ∈ Ω) :
       fderiv ℝ ρ p (1, 0) = S.scalar (T - p.1) ((extChartAt I a).symm p.2) * ρ p := by
     have h₁ := hasDerivAt_chartDensity_of_isSolutionOn S hS (hreg p.1 hp.1) a
-      (extChartAt_symm_mem_trivializationAt_baseSet a (interior_subset hp.2))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a (interior_subset hp.2))
     have h₂ := h₁.comp p.1 ((hasDerivAt_id p.1).const_sub T)
     have h₃ := ((hρ.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt
       p.1 ((hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2))

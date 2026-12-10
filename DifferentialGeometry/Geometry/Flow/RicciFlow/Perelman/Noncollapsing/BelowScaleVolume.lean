@@ -20,21 +20,21 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem kappaNoncollapsedBelowScale_of_kappa_le
-    (S : SolutionFamily (I := I) (M := M)) {kappa kappa' rho : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {kappa kappa' rho : Real}
     (hkappa : 0 < kappa) (hle : kappa ≤ kappa')
-    (h : KappaNoncollapsedBelowScale S D kappa' rho) :
-    KappaNoncollapsedBelowScale S D kappa rho :=
+    (h : Noncollapsing.KappaNoncollapsedBelowScale S D kappa' rho) :
+    Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho :=
   ⟨h.1, fun t B hr hB =>
     ⟨hkappa,
       (mul_le_mul' (ENNReal.ofReal_le_ofReal hle) le_rfl).trans (h.2 t B hr hB).2⟩⟩
 
 theorem mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale
-    (S : SolutionFamily (I := I) (M := M)) {kappa rho : Real}
-    (h : KappaNoncollapsedBelowScale S D kappa rho) {t : D.FlowTime}
-    (B : FlowMetricBall S t) (hr : B.radius ≤ rho) (hB : B.IsRmControlled)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {kappa rho : Real}
+    (h : Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho) {t : D.FlowTime}
+    (B : Noncollapsing.FlowMetricBall S t) (hr : B.radius ≤ rho) (hB : B.IsRmControlled)
     (hvol : B.volume ≠ ⊤) :
     kappa * B.radius ^ Module.finrank Real E ≤ (B.volume).toReal := by
   obtain ⟨hkappa, hle⟩ := h.2 t B hr hB

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem boundaryImage_nonempty_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall) :
     (D.vertex k).boundaryImage.Nonempty :=

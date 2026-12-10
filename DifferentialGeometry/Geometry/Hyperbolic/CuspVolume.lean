@@ -16,9 +16,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory Module
 open scoped Manifold ContDiff ENNReal Matrix
-open DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry
 
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -47,7 +47,7 @@ theorem HyperbolicCusp.volume_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a)
       riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ENNReal.ofReal (Real.exp (-a)) := by
   rw [H.metric_eq_exponentialWarpedEnd]
-  convert DifferentialGeometry.Geometry.Metric.Cusp.volume_tail
+  convert DifferentialGeometry.Geometry.Metric.WarpedProduct.volume_tail
     H.torusMetric (1 / 2) (by norm_num) (by norm_num [Module.finrank_prod])
     (a := a) ha using 1
   norm_num [Module.finrank_prod]
@@ -57,13 +57,13 @@ theorem HyperbolicCusp.volume_closed_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0
       {p | a ≤ p.2.val 0} =
       riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ENNReal.ofReal (Real.exp (-a)) := by
-  have h := riemannianVolumeMeasure_exponentialWarpedEnd_prod
+  have h := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_exponentialWarpedEnd_prod
     (I := torusModel) (M := Topology.Torus)
     (E := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))
     H.torusMetric (1 / 2) (T := Set.Ici a) measurableSet_Ici
   rw [H.metric_eq_exponentialWarpedEnd]
   simp only [halfCollarModel, CuspHalfSpace, Set.mem_Ici] at h ⊢
-  rw [h, cusp_exponential_integrand, lintegral_exp_neg_halfLine_closed_tail ha]
+  rw [h, cusp_exponential_integrand, Analysis.Integration.Measure.lintegral_exp_neg_halfLine_closed_tail ha]
 
 theorem HyperbolicCusp.volume_univ (H : HyperbolicCusp) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric Set.univ =
@@ -109,7 +109,7 @@ theorem measurableSet_halfEllipsoid (gT : SmoothRiemannianMetric torusModel Topo
   have : BorelSpace (Topology.Torus × ℝ) := ⟨rfl⟩
   have hD : Continuous fun t : Topology.Torus => (riemannianEDistOf gT x t).toReal :=
     ENNReal.continuousOn_toReal.comp_continuous
-      (Geometry.Riemannian.continuous_riemannianEDist gT x) fun t => riemannianEDistOf_ne_top gT x t
+      (Comparison.Distance.continuous_riemannianEDist gT x) fun t => riemannianEDistOf_ne_top gT x t
   exact (isClosed_le continuous_const continuous_snd).measurableSet.inter
     (isOpen_lt (((continuous_snd.sub continuous_const).pow 2).add ((hD.comp continuous_fst).pow 2))
       continuous_const).measurableSet
@@ -164,7 +164,7 @@ theorem cusp_measure_le_torusArea_mul (Hc : HyperbolicCusp) {S : Set (Topology.T
         exact (measure_mono inter_subset_left).trans (Real.volume_Ioo).le
 
 theorem torus_halfProduct_volume_eq (Hc : HyperbolicCusp) (x : Topology.Torus) {z₁ r : ℝ} (hr : 0 ≤ r) :
-    let A : ℝ → ℝ := fun s => (Geometry.Collapse.ballVolume Hc.torusMetric x s).toReal
+    let A : ℝ → ℝ := fun s => (DifferentialGeometry.Geometry.Measure.ballVolume Hc.torusMetric x s).toReal
     let μ₀ := @Measure.prod Topology.Torus ℝ (borel Topology.Torus) _
       (riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric) volume
     (μ₀ {p : Topology.Torus × ℝ | 0 ≤ p.2 ∧
@@ -179,8 +179,8 @@ theorem torus_halfProduct_volume_eq (Hc : HyperbolicCusp) (x : Topology.Torus) {
   have : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel)
       (M := Topology.Torus) Hc.torusMetric
-  have hball (s : ℝ) : Geometry.Collapse.ballVolume Hc.torusMetric x s = μ (Metric.ball x s) := by
-    rw [Geometry.Collapse.ballVolume]
+  have hball (s : ℝ) : DifferentialGeometry.Geometry.Measure.ballVolume Hc.torusMetric x s = μ (Metric.ball x s) := by
+    rw [DifferentialGeometry.Geometry.Measure.ballVolume]
     congr 1
     ext t
     simp only [riemannianBallOf, mem_ofPred_eq, Metric.mem_ball']

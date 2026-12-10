@@ -13,7 +13,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 universe u
 
@@ -41,4 +41,4 @@ theorem exists_euclidean_finiteTorusQuotient (P : ConnectedClosedOrientedManifol
   exact ⟨p, hp, hs, hl, hIso, b, hb, hf, hfree, e, he,
     isometricDeckAffineGroup_det_pos P.orientation p hl hIso⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

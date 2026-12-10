@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -19,12 +19,12 @@ universe u
 
 section Interior
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable (W : CompactCarrier.{u})
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable (g : SmoothRiemannianMetric W.model W.Carrier)
 
@@ -43,9 +43,9 @@ theorem exists_interior_completion :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),
       RiemannianMetricComplete (I := 𝓡 3) ĝ ∧
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
   obtain ⟨ĝ, hcomplete, heq, -, hle, -⟩ :=
     DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_distanceToBoundary W g
       (a := 5) (by norm_num)
@@ -61,8 +61,8 @@ theorem ofReal_five_lt_distanceToBoundary {p x : W.Carrier} {r : ℝ} (hr : 0 �
 theorem exists_interior_completion_metric [ConnectedSpace W.Carrier] :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
-      have := Seifert.connectedSpace_pieceInterior_top W
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
+      have := GraphManifold.Seifert.connectedSpace_pieceInterior_top W
       letI := inducedMetricSpace ĝ
       CompleteSpace (W.pieceInterior ⊤) ∧
         (∀ a b : W.pieceInterior ⊤, riemannianEDistOf ĝ a b = ENNReal.ofReal (dist a b)) ∧

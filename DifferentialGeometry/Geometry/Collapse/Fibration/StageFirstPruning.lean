@@ -15,7 +15,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Family
 
@@ -67,18 +66,18 @@ theorem firstKeep_marker {r : ℝ} (a : RetainedMarkerIndex L)
 
 open Classical in
 theorem firstPrune_marker {r : ℝ} (a : RetainedMarkerIndex L)
-    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
-    blockMarkerCLM (cgpMarkerTag L Z a) (blockRestrict (firstKeepTags L Z r) y) = 0 := by
-  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (firstKeep_marker L Z a ha)]
+    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    blockMarkerCLM (cgpMarkerTag L Z a) (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) y) = 0 := by
+  rw [blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_right (firstKeep_marker L Z a ha)]
   rfl
 
 open Classical in
 theorem firstPrune_globalMap (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) :
-    blockRestrict (firstKeepTags L Z (ρ i)) (cgpGlobalMap L Z x) = cgpGlobalMap L Z x := by
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ i)) (cgpGlobalMap L Z x) = cgpGlobalMap L Z x := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · rw [firstKeepTags, Finset.mem_filter] at ht
@@ -102,7 +101,7 @@ open Classical in
 theorem firstPrune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockRestrict (firstKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w) =
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w :=
   DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq _
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
@@ -125,7 +124,7 @@ theorem pruned
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ}
     (hTCP : ∀ i (hi : i ∈ P.circle.centres),
-      ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      ∃ Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiff ℝ ∞ Φ ∧
         (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a,
           Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
@@ -139,7 +138,7 @@ theorem pruned
                   (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
               eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
     ∀ i (hi : i ∈ P.circle.centres),
-      ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      ∃ Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiff ℝ ∞ Φ ∧
         (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a,
           Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
@@ -161,19 +160,19 @@ theorem pruned
   have hsm : ContDiff ℝ ∞ Φ := hΦ.1
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
-  let Kp := blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+  let Kp := DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
     (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
     fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
   refine ⟨Kp ∘ Φ, Kp.contDiff.comp hsm, fun j hj a => ?_,
-    fun a => clm_comp_bounds Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
+    fun a => clm_comp_bounds Kp (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
       (fun y => (hΦ.2.2.1 y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_⟩
-  · change blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
+  · change DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
     have hk : (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈
         firstKeepTags P.toLocalChartFamily P.zero (ρ i) := by
       rw [← hj]
       exact firstKeep_own P.toLocalChartFamily P.zero j
-    rw [blockRestrict_apply, ite_eq_left hk]
+    rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_left hk]
     exact hΦ.2.1 j hj a
   · have hfix := firstPrune_globalMap P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
     have h1 : (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
@@ -181,12 +180,12 @@ theorem pruned
         Kp ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
           Φ (cgpCircleCoord P.toLocalChartFamily i hi x)) := by
       rw [map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
+      change _ = (ρ i)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
         (cgpGlobalMap P.toLocalChartFamily P.zero x) - _
       rw [hfix]
       rfl
     rw [h1]
-    exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hΦ.2.2.2 x hx hx8).1
+    exact lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_apply_le _ _) (hΦ.2.2.2 x hx hx8).1
   · have hfix := firstPrune_mvfderiv P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
     have h1 : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
         fderiv ℝ (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x)
@@ -195,12 +194,12 @@ theorem pruned
           fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)) := by
       rw [hD, map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
+      change _ = (ρ i)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
         (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w) - _
       rw [hfix]
       rfl
     rw [h1]
-    exact (norm_blockRestrict_apply_le _ _).trans ((hΦ.2.2.2 x hx hx8).2 w)
+    exact (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_apply_le _ _).trans ((hΦ.2.2.2 x hx hx8).2 w)
   · rw [hD]
     exact firstPrune_marker P.toLocalChartFamily P.zero a ha _
 

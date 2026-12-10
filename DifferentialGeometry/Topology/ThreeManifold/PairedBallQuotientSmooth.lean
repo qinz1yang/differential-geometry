@@ -13,11 +13,11 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 
-abbrev PairedBallSeamFibers.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallQuotientSmooth.PairedBallSeamFibers.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -25,33 +25,33 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallSeamFibers.E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : PairedBallSeamFibers.E3) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 2))
 
 theorem radialPoint_sigma_ne_boundaryPoint
     {s e : E} (b c : Bool) (hflags : (s, b) ≠ (e, c))
-    (z y : sphere (0 : PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+    (z y : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     (⟨endpoint s b, radialPoint N endpoint chart hdisj s b z r hr⟩ :
-      Σ v, PuncturedFactor N endpoint chart v) ≠
+      Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) ≠
       ⟨endpoint e c, boundaryPoint N endpoint chart hdisj e c y⟩ := by
   intro heq
-  have hflag : flagMap N endpoint chart (s, b) (r • z.val) =
-      flagMap N endpoint chart (e, c) y.val :=
-    congrArg (fun x : Σ v, PuncturedFactor N endpoint chart v =>
+  have hflag : PairedBallGluing.flagMap N endpoint chart (s, b) (r • z.val) =
+      PairedBallGluing.flagMap N endpoint chart (e, c) y.val :=
+    congrArg (fun x : Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v =>
       (⟨x.fst, x.snd.val⟩ : Σ v, (N v).Carrier)) heq
-  have hrad : r • z.val ∈ closedBall (0 : PairedBallSeamFibers.E3) 2 := by
+  have hrad : r • z.val ∈ closedBall (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 2 := by
     rw [mem_closedBall, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])]
     exact hr.2
-  have hy : y.val ∈ closedBall (0 : PairedBallSeamFibers.E3) 2 :=
+  have hy : y.val ∈ closedBall (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 2 :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))
       (sphere_subset_closedBall y.property)
   exact disjoint_left.mp (hdisj hflags)
     ⟨r • z.val, hrad, hflag⟩ ⟨y.val, hy, rfl⟩
 
 theorem boundaryPoint_mem_seamCore_of_ne
-    {s e : E} (hse : s ≠ e) (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
+    {s e : E} (hse : s ≠ e) (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1) :
     (⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ :
-      Σ v, PuncturedFactor N endpoint chart v) ∈ seamCore N endpoint chart hdisj s := by
+      Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) ∈ seamCore N endpoint chart hdisj s := by
   rintro (⟨y, hy⟩ | ⟨y, hy⟩)
   · have hne := radialPoint_sigma_ne_boundaryPoint N endpoint chart hdisj
       false b (fun h => hse (congrArg Prod.fst h)) y z 1 (by norm_num)
@@ -64,21 +64,21 @@ theorem boundaryPoint_mem_seamCore_of_ne
 
 theorem quot_mk_eq_iff_of_mem_seamCore
     (s : E) (a : BoundaryAttachment)
-    (x y : Σ v, PuncturedFactor N endpoint chart v)
+    (x y : Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v)
     (hy : y ∈ seamCore N endpoint chart hdisj s) :
     Quot.mk (seamRel N endpoint chart hdisj s a) x = Quot.mk _ y ↔ x = y := by
-  have hyb (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
+  have hyb (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1) :
       y ≠ ⟨endpoint s b, boundaryPoint N endpoint chart hdisj s b z⟩ := by
     intro heq
     cases b with
     | false => exact hy (Or.inl ⟨z, heq.symm⟩)
     | true => exact hy (Or.inr ⟨z, heq.symm⟩)
-  have hl (z : Σ v, PuncturedFactor N endpoint chart v) :
+  have hl (z : Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) :
       ¬ seamRel N endpoint chart hdisj s a y z := by
     rintro ⟨p, h | h⟩
     · exact hyb false p h.1
     · exact hyb true (a.val p) h.2
-  have hr (z : Σ v, PuncturedFactor N endpoint chart v) :
+  have hr (z : Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) :
       ¬ seamRel N endpoint chart hdisj s a z y := by
     rintro ⟨p, h | h⟩
     · exact hyb true (a.val p) h.2
@@ -91,8 +91,8 @@ theorem quot_mk_eq_iff_of_mem_seamCore
 
 theorem quot_mk_eq_boundaryPoint_iff_of_ne
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1)
-    (x : Σ v, PuncturedFactor N endpoint chart v) :
+    (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1)
+    (x : Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) :
     Quot.mk (seamRel N endpoint chart hdisj s a) x =
         Quot.mk _ ⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ ↔
       x = ⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ :=
@@ -101,7 +101,7 @@ theorem quot_mk_eq_boundaryPoint_iff_of_ne
 
 theorem quot_mk_radialPoint_ne_boundaryPoint
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (b c : Bool) (z y : sphere (0 : PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+    (b c : Bool) (z y : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     Quot.mk (seamRel N endpoint chart hdisj s a)
         ⟨endpoint s b, radialPoint N endpoint chart hdisj s b z r hr⟩ ≠
       Quot.mk _ ⟨endpoint e c, boundaryPoint N endpoint chart hdisj e c y⟩ := by
@@ -112,7 +112,7 @@ theorem quot_mk_radialPoint_ne_boundaryPoint
 
 theorem seamChart_ne_quot_mk_boundaryPoint
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (p : SelfAttachment.directSeamDomain) (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
+    (p : SelfAttachment.directSeamDomain) (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.PairedBallSeamFibers.E3) 1) :
     seamChart N endpoint chart hdisj s a p ≠
       Quot.mk _ ⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ := by
   unfold seamChart
@@ -122,7 +122,7 @@ theorem seamChart_ne_quot_mk_boundaryPoint
   · exact quot_mk_radialPoint_ne_boundaryPoint N endpoint chart hdisj s a hse
       true b (a.val p.val.1) z (1 - p.val.2) _
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -131,7 +131,7 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w u' v'
 abbrev PairedBallQuotientSmooth.E3 := EuclideanSpace ℝ (Fin 3)
@@ -142,18 +142,18 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallQuotientSmooth.E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : PairedBallQuotientSmooth.E3) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : PairedBallQuotientSmooth.E3) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : PairedBallQuotientSmooth.E3) 2))
   (a : E → BoundaryAttachment) (s : E)
   {V' : Type v'} (N' : V' → ConnectedClosedOrientedManifold.{u'} 3)
   (endpoint' : {e // e ≠ s} → Bool → V')
   (chart' : (e : {e // e ≠ s}) → (b : Bool) →
     OrientedBallChart (N' (endpoint' e b)).toClosedOrientedManifold)
   (hdisj' : Pairwise fun p q =>
-    Disjoint (flagMap N' endpoint' chart' p '' closedBall (0 : PairedBallQuotientSmooth.E3) 2)
-      (flagMap N' endpoint' chart' q '' closedBall (0 : PairedBallQuotientSmooth.E3) 2))
+    Disjoint (PairedBallGluing.flagMap N' endpoint' chart' p '' closedBall (0 : PairedBallQuotientSmooth.E3) 2)
+      (PairedBallGluing.flagMap N' endpoint' chart' q '' closedBall (0 : PairedBallQuotientSmooth.E3) 2))
   (H : Quot (seamRel N endpoint chart hdisj s (a s)) ≃ₜ
-    (Σ v, PuncturedFactor N' endpoint' chart' v))
+    (Σ v, PairedBallGluing.PuncturedFactor N' endpoint' chart' v))
   (J : Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y) ≃ₜ
     Quot (fun x y => ∃ e : {e // e ≠ s},
       seamRel N' endpoint' chart' hdisj' e (a e.val) x y))
@@ -161,12 +161,12 @@ variable {V : Type v} {E : Type w}
 
 include hJ in
 theorem quotient_step_selected_seam (p : SelfAttachment.directSeamDomain) :
-    J (allSeamChart N endpoint chart hdisj a s p) =
+    J (Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a s p) =
       Quot.mk _ (H (seamChart N endpoint chart hdisj s (a s) p)) := by
   by_cases ht : 0 ≤ p.val.2
-  · rw [allSeamChart_nonneg N endpoint chart hdisj a s p ht, hJ]
+  · rw [Surgery.FiniteCap.allSeamChart_nonneg N endpoint chart hdisj a s p ht, hJ]
     rw [seamChart, dite_eq_left ht]
-  · rw [allSeamChart_neg N endpoint chart hdisj a s p (lt_of_not_ge ht), hJ]
+  · rw [Surgery.FiniteCap.allSeamChart_neg N endpoint chart hdisj a s p (lt_of_not_ge ht), hJ]
     rw [seamChart, dite_eq_right ht]
 
 include hJ in
@@ -177,20 +177,20 @@ theorem quotient_step_surviving_seam
         radialPoint N endpoint chart hdisj e.val b z r hr⟩) =
       ⟨endpoint' e b, radialPoint N' endpoint' chart' hdisj' e b z r hr⟩)
     (e : {e // e ≠ s}) (p : SelfAttachment.directSeamDomain) :
-    J (allSeamChart N endpoint chart hdisj a e.val p) =
-      allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) e p := by
+    J (Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a e.val p) =
+      Surgery.FiniteCap.allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) e p := by
   by_cases ht : 0 ≤ p.val.2
-  · rw [allSeamChart_nonneg N endpoint chart hdisj a e.val p ht, hJ,
-      allSeamChart_nonneg N' endpoint' chart' hdisj' (fun e => a e.val) e p ht]
+  · rw [Surgery.FiniteCap.allSeamChart_nonneg N endpoint chart hdisj a e.val p ht, hJ,
+      Surgery.FiniteCap.allSeamChart_nonneg N' endpoint' chart' hdisj' (fun e => a e.val) e p ht]
     exact congrArg (Quot.mk _) (hrad e false p.val.1 (1 + p.val.2) _)
-  · rw [allSeamChart_neg N endpoint chart hdisj a e.val p (lt_of_not_ge ht), hJ,
-      allSeamChart_neg N' endpoint' chart' hdisj' (fun e => a e.val) e p (lt_of_not_ge ht)]
+  · rw [Surgery.FiniteCap.allSeamChart_neg N endpoint chart hdisj a e.val p (lt_of_not_ge ht), hJ,
+      Surgery.FiniteCap.allSeamChart_neg N' endpoint' chart' hdisj' (fun e => a e.val) e p (lt_of_not_ge ht)]
     exact congrArg (Quot.mk _) (hrad e true ((a e.val).val p.val.1) (1 - p.val.2) _)
 
 variable [Finite E]
 
 theorem allCore_subset_seamCore :
-    (allCore N endpoint chart hdisj : Set (Σ v, PuncturedFactor N endpoint chart v)) ⊆
+    (Surgery.FiniteCap.allCore N endpoint chart hdisj : Set (Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v)) ⊆
       seamCore N endpoint chart hdisj s := by
   intro x hx hx'
   rcases hx' with hx' | hx'
@@ -213,8 +213,8 @@ theorem quotient_step_core_mem
     (hboundary : ∀ (e : {e // e ≠ s}) (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.E3) 1),
       H (Quot.mk _ ⟨endpoint e.val b, boundaryPoint N endpoint chart hdisj e.val b z⟩) =
         ⟨endpoint' e b, boundaryPoint N' endpoint' chart' hdisj' e b z⟩)
-    (x : allCore N endpoint chart hdisj) :
-    H (Quot.mk _ x.val) ∈ allCore N' endpoint' chart' hdisj' := by
+    (x : Surgery.FiniteCap.allCore N endpoint chart hdisj) :
+    H (Quot.mk _ x.val) ∈ Surgery.FiniteCap.allCore N' endpoint' chart' hdisj' := by
   intro hx
   obtain ⟨e, hx⟩ := mem_iUnion.mp hx
   obtain ⟨b, z, hz⟩ := mem_iUnion.mp hx
@@ -231,7 +231,7 @@ theorem quotient_step_seam_mem
         ⟨endpoint' e b, boundaryPoint N' endpoint' chart' hdisj' e b z⟩)
     (p : SelfAttachment.directSeamDomain) :
     H (seamChart N endpoint chart hdisj s (a s) p) ∈
-      allCore N' endpoint' chart' hdisj' := by
+      Surgery.FiniteCap.allCore N' endpoint' chart' hdisj' := by
   intro hx
   obtain ⟨e, hx⟩ := mem_iUnion.mp hx
   obtain ⟨b, z, hz⟩ := mem_iUnion.mp hx
@@ -240,8 +240,8 @@ theorem quotient_step_seam_mem
 
 variable {F K : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace K] (I : ModelWithCorners ℝ F K)
-  [∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v)]
-  [∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N' endpoint' chart' v)]
+  [∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v)]
+  [∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N' endpoint' chart' v)]
   [ChartedSpace K
     (Quot (fun x y => ∃ e : {e // e ≠ s},
       seamRel N' endpoint' chart' hdisj' e (a e.val) x y))]
@@ -261,16 +261,16 @@ theorem exists_smooth_quotient_step_atlas
         radialPoint N endpoint chart hdisj e.val b z r hr⟩) =
       ⟨endpoint' e b, radialPoint N' endpoint' chart' hdisj' e b z r hr⟩)
     (htargetcore : IsLocalDiffeomorph (𝓡∂ 3) I ∞
-      (allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val)))
+      (Surgery.FiniteCap.allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val)))
     (htargetseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞
-      (allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) e)) :
+      (Surgery.FiniteCap.allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) e)) :
     ∃ C : ChartedSpace K
       (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y)),
       let _ := C
       IsManifold I ∞
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y)) ∧
-      IsLocalDiffeomorph (𝓡∂ 3) I ∞ (allCoreInclusion N endpoint chart hdisj a) ∧
-      (∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞ (allSeamChart N endpoint chart hdisj a e)) ∧
+      IsLocalDiffeomorph (𝓡∂ 3) I ∞ (Surgery.FiniteCap.allCoreInclusion N endpoint chart hdisj a) ∧
+      (∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞ (Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a e)) ∧
       ∃ D : Diffeomorph I I
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y))
         (Quot (fun x y => ∃ e : {e // e ≠ s},
@@ -283,46 +283,46 @@ theorem exists_smooth_quotient_step_atlas
   have hseammem := quotient_step_seam_mem N endpoint chart hdisj a s
     N' endpoint' chart' hdisj' H hboundary
   have hcore : IsLocalDiffeomorph (𝓡∂ 3) I ∞
-      (J ∘ allCoreInclusion N endpoint chart hdisj a) := by
-    let i : allCore N endpoint chart hdisj → seamCore N endpoint chart hdisj s :=
+      (J ∘ Surgery.FiniteCap.allCoreInclusion N endpoint chart hdisj a) := by
+    let i : Surgery.FiniteCap.allCore N endpoint chart hdisj → seamCore N endpoint chart hdisj s :=
       fun x => ⟨x.val, allCore_subset_seamCore N endpoint chart hdisj s x.property⟩
     have hi : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ i := fun x =>
       DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
         (fun y => allCore_subset_seamCore N endpoint chart hdisj s y.property)
         (DifferentialGeometry.isLocalDiffeomorph_subtype_val
-          (I := 𝓡∂ 3) (allCore N endpoint chart hdisj) x)
+          (I := 𝓡∂ 3) (Surgery.FiniteCap.allCore N endpoint chart hdisj) x)
     have hcomp : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
-        (fun x : allCore N endpoint chart hdisj => H (Quot.mk _ x.val)) :=
+        (fun x : Surgery.FiniteCap.allCore N endpoint chart hdisj => H (Quot.mk _ x.val)) :=
       DifferentialGeometry.isLocalDiffeomorph_comp (f := i)
         (g := H ∘ seamCoreInclusion N endpoint chart hdisj s (a s)) hhcore hi
-    let g : allCore N endpoint chart hdisj → allCore N' endpoint' chart' hdisj' :=
+    let g : Surgery.FiniteCap.allCore N endpoint chart hdisj → Surgery.FiniteCap.allCore N' endpoint' chart' hdisj' :=
       fun x => ⟨H (Quot.mk _ x.val), hcoremem x⟩
     have hg : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ g := fun x =>
       DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hcoremem (hcomp x)
     have h := DifferentialGeometry.isLocalDiffeomorph_comp htargetcore hg
-    have heq : allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val) ∘ g =
-        J ∘ allCoreInclusion N endpoint chart hdisj a := by
+    have heq : Surgery.FiniteCap.allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val) ∘ g =
+        J ∘ Surgery.FiniteCap.allCoreInclusion N endpoint chart hdisj a := by
       funext x
       exact (hJ x.val).symm
     rwa [heq] at h
   have hseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞
-      (J ∘ allSeamChart N endpoint chart hdisj a e) := by
+      (J ∘ Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a e) := by
     intro e
     by_cases he : e = s
     · subst e
-      let g : SelfAttachment.directSeamDomain → allCore N' endpoint' chart' hdisj' :=
+      let g : SelfAttachment.directSeamDomain → Surgery.FiniteCap.allCore N' endpoint' chart' hdisj' :=
         fun p => ⟨H (seamChart N endpoint chart hdisj s (a s) p), hseammem p⟩
       have hg : IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel (𝓡∂ 3) ∞ g := fun p =>
         DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hseammem (hhseam p)
       have h := DifferentialGeometry.isLocalDiffeomorph_comp htargetcore hg
-      have heq : allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val) ∘ g =
-          J ∘ allSeamChart N endpoint chart hdisj a s := by
+      have heq : Surgery.FiniteCap.allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val) ∘ g =
+          J ∘ Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a s := by
         funext p
         exact (quotient_step_selected_seam N endpoint chart hdisj a s
           N' endpoint' chart' hdisj' H J hJ p).symm
       rwa [heq] at h
-    · have heq : J ∘ allSeamChart N endpoint chart hdisj a e =
-          allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) ⟨e, he⟩ := by
+    · have heq : J ∘ Surgery.FiniteCap.allSeamChart N endpoint chart hdisj a e =
+          Surgery.FiniteCap.allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) ⟨e, he⟩ := by
         funext p
         exact quotient_step_surviving_seam N endpoint chart hdisj a s
           N' endpoint' chart' hdisj' H J hJ hrad ⟨e, he⟩ p
@@ -340,4 +340,4 @@ theorem exists_smooth_quotient_step_atlas
   · intro e
     exact isLocalDiffeomorph_pullback_of_comp J _ (hseam e)
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold

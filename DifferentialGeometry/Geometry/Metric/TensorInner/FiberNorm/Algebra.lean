@@ -6,11 +6,11 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -24,7 +24,7 @@ lemma riemannianFiberNormSq_add_expand
     (a b : TensorRSSpace r s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x (a + b) =
       riemannianFiberNormSq (I := I) (M := M) g r s x a +
-        2 * tensorInnerPointwise (I := I) (M := M) g r s x
+        2 * PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x
             (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s)
               (x := x) a)
             (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s)
@@ -35,9 +35,9 @@ lemma riemannianFiberNormSq_add_expand
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x a,
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x b]
   rw [TensorRSSpace.toModel_add]
-  rw [tensorInnerPointwise_add_left, tensorInnerPointwise_add_right,
-    tensorInnerPointwise_add_right]
-  have hsymm := tensorInnerPointwise_symm (I := I) (M := M) g r s x
+  rw [PointwiseInner.tensorInnerPointwise_add_left, PointwiseInner.tensorInnerPointwise_add_right,
+    PointwiseInner.tensorInnerPointwise_add_right]
+  have hsymm := PointwiseInner.tensorInnerPointwise_symm (I := I) (M := M) g r s x
     (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := x) b)
     (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := x) a)
   rw [hsymm]
@@ -60,20 +60,20 @@ theorem riemannianFiberNormSq_add_le
   set bm := TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s)
     (x := x) b with hbm
   have haa : riemannianFiberNormSq (I := I) (M := M) g r s x a =
-      tensorInnerPointwise (I := I) (M := M) g r s x am am := by
+      PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x am am := by
     rw [ham]; exact riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x a
   have hbb : riemannianFiberNormSq (I := I) (M := M) g r s x b =
-      tensorInnerPointwise (I := I) (M := M) g r s x bm bm := by
+      PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x bm bm := by
     rw [hbm]; exact riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x b
   rw [riemannianFiberNormSq_add_expand (I := I) (M := M) g r s x a b, ← ham, ← hbm]
   set A : ℝ := riemannianFiberNormSq (I := I) (M := M) g r s x a with hA
   set B : ℝ := riemannianFiberNormSq (I := I) (M := M) g r s x b with hB
-  set C : ℝ := tensorInnerPointwise (I := I) (M := M) g r s x am bm with hC
+  set C : ℝ := PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x am bm with hC
   have hA_nn : 0 ≤ A := by rw [hA]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x a
   have hB_nn : 0 ≤ B := by rw [hB]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x b
   have hCS : C ^ 2 ≤ A * B := by
     rw [haa, hbb]
-    exact tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s x am bm
+    exact PointwiseInner.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s x am bm
   exact real_add_two_mul_le_of_sq_le hA_nn hB_nn hCS
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -87,22 +87,22 @@ theorem riemannianFiberNormSq_add_le_sq_sqrt
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x a,
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x b]
   rw [TensorRSSpace.toModel_add]
-  rw [tensorInnerPointwise_add_left, tensorInnerPointwise_add_right,
-    tensorInnerPointwise_add_right]
-  set A := tensorInnerPointwise (I := I) (M := M) g r s x
+  rw [PointwiseInner.tensorInnerPointwise_add_left, PointwiseInner.tensorInnerPointwise_add_right,
+    PointwiseInner.tensorInnerPointwise_add_right]
+  set A := PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x
     (TensorRSSpace.toModel (𝕜 := ℝ) a) (TensorRSSpace.toModel (𝕜 := ℝ) a) with hA
-  set B := tensorInnerPointwise (I := I) (M := M) g r s x
+  set B := PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x
     (TensorRSSpace.toModel (𝕜 := ℝ) b) (TensorRSSpace.toModel (𝕜 := ℝ) b) with hB
-  set C := tensorInnerPointwise (I := I) (M := M) g r s x
+  set C := PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x
     (TensorRSSpace.toModel (𝕜 := ℝ) a) (TensorRSSpace.toModel (𝕜 := ℝ) b) with hC
-  have hsymm : tensorInnerPointwise (I := I) (M := M) g r s x
+  have hsymm : PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s x
       (TensorRSSpace.toModel (𝕜 := ℝ) b) (TensorRSSpace.toModel (𝕜 := ℝ) a) = C := by
-    rw [hC, tensorInnerPointwise_symm]
+    rw [hC, PointwiseInner.tensorInnerPointwise_symm]
   rw [hsymm]
-  have hA0 : 0 ≤ A := tensorInnerPointwise_nonneg (I := I) (M := M) g r s x _
-  have hB0 : 0 ≤ B := tensorInnerPointwise_nonneg (I := I) (M := M) g r s x _
+  have hA0 : 0 ≤ A := PointwiseInner.tensorInnerPointwise_nonneg (I := I) (M := M) g r s x _
+  have hB0 : 0 ≤ B := PointwiseInner.tensorInnerPointwise_nonneg (I := I) (M := M) g r s x _
   have hC2 : C ^ 2 ≤ A * B :=
-    tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s x _ _
+    PointwiseInner.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s x _ _
   have hCle : C ≤ Real.sqrt A * Real.sqrt B := by
     calc C ≤ |C| := le_abs_self C
       _ = Real.sqrt (C ^ 2) := (Real.sqrt_sq_eq_abs C).symm
@@ -138,7 +138,7 @@ theorem riemannianFiberNormSq_sub_le
     rw [TensorRSSpace.toModel_neg]
     rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r)
           (s := s) (x := x) b)]
-    rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
+    rw [PointwiseInner.tensorInnerPointwise_smul_left, PointwiseInner.tensorInnerPointwise_smul_right]
     ring
   rw [sub_eq_add_neg]
   calc riemannianFiberNormSq (I := I) (M := M) g r s x (a + (-b))
@@ -152,32 +152,32 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorInnerPointwise_plain_sum_left
     {ι : Type*} (g : SmoothRiemannianMetric I M) (r s' : ℕ) (x : M)
     (s : Finset ι) (A : ι → TensorRSModel r s' ℝ E) (B : TensorRSModel r s' ℝ E) :
-    tensorInnerPointwise (I := I) (M := M) g r s' x (∑ k ∈ s, A k) B =
-      ∑ k ∈ s, tensorInnerPointwise (I := I) (M := M) g r s' x (A k) B := by
+    PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (∑ k ∈ s, A k) B =
+      ∑ k ∈ s, PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (A k) B := by
   classical
   induction s using Finset.induction with
-  | empty => simp [tensorInnerPointwise_zero_left]
+  | empty => simp [PointwiseInner.tensorInnerPointwise_zero_left]
   | insert i₀ s'' hi₀ ih =>
-      rw [Finset.sum_insert hi₀, tensorInnerPointwise_add_left, ih, Finset.sum_insert hi₀]
+      rw [Finset.sum_insert hi₀, PointwiseInner.tensorInnerPointwise_add_left, ih, Finset.sum_insert hi₀]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorInnerPointwise_plain_sum_right
     {ι : Type*} (g : SmoothRiemannianMetric I M) (r s' : ℕ) (x : M)
     (A : TensorRSModel r s' ℝ E) (s : Finset ι) (B : ι → TensorRSModel r s' ℝ E) :
-    tensorInnerPointwise (I := I) (M := M) g r s' x A (∑ l ∈ s, B l) =
-      ∑ l ∈ s, tensorInnerPointwise (I := I) (M := M) g r s' x A (B l) := by
+    PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x A (∑ l ∈ s, B l) =
+      ∑ l ∈ s, PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x A (B l) := by
   classical
   induction s using Finset.induction with
-  | empty => simp [tensorInnerPointwise_zero_right]
+  | empty => simp [PointwiseInner.tensorInnerPointwise_zero_right]
   | insert j₀ s'' hj₀ ih =>
-      rw [Finset.sum_insert hj₀, tensorInnerPointwise_add_right, ih, Finset.sum_insert hj₀]
+      rw [Finset.sum_insert hj₀, PointwiseInner.tensorInnerPointwise_add_right, ih, Finset.sum_insert hj₀]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma riemannianFiberNormSq_sum_eq_double_sum
     {ι : Type*} (g : SmoothRiemannianMetric I M) (r s' : ℕ) (x : M)
     (s : Finset ι) (F : ι → TensorRSSpace r s' I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s' x (∑ i ∈ s, F i) =
-      ∑ i ∈ s, ∑ j ∈ s, tensorInnerPointwise (I := I) (M := M) g r s' x
+      ∑ i ∈ s, ∑ j ∈ s, PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x
           (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s')
             (x := x) (F i))
           (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s')
@@ -207,20 +207,20 @@ theorem riemannianFiberNormSq_sum_le_card_mul
     with hfm
   have hriemannianFiberNormSq_eq : ∀ i,
       riemannianFiberNormSq (I := I) (M := M) g r s' x (F i) =
-        tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm i) := by
+        PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm i) := by
     intro i; rw [hfm]
     exact riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s' x (F i)
   have hpair : ∀ i ∈ s, ∀ j ∈ s,
-      tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j) ≤
+      PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j) ≤
         (1 / 2 : ℝ) * (riemannianFiberNormSq (I := I) (M := M) g r s' x (F i) +
           riemannianFiberNormSq (I := I) (M := M) g r s' x (F j)) := by
     intro i _ j _
-    set bij : ℝ := tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j) with hbij
+    set bij : ℝ := PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j) with hbij
     have hsq : bij ^ 2 ≤
         riemannianFiberNormSq (I := I) (M := M) g r s' x (F i) *
           riemannianFiberNormSq (I := I) (M := M) g r s' x (F j) := by
       rw [hbij, hriemannianFiberNormSq_eq i, hriemannianFiberNormSq_eq j]
-      exact tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s' x (fm i) (fm j)
+      exact PointwiseInner.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r s' x (fm i) (fm j)
     have hi_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g r s' x (F i) :=
       riemannianFiberNormSq_nonneg (I := I) (M := M) g r s' x (F i)
     have hj_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g r s' x (F j) :=
@@ -243,7 +243,7 @@ theorem riemannianFiberNormSq_sum_le_card_mul
               riemannianFiberNormSq (I := I) (M := M) g r s' x (F j))) ^ 2 := by ring
     exact le_of_sq_le_sq (hsq.trans hprod)
       (mul_nonneg (by norm_num) (add_nonneg hi_nn hj_nn))
-  calc (∑ i ∈ s, ∑ j ∈ s, tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j))
+  calc (∑ i ∈ s, ∑ j ∈ s, PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s' x (fm i) (fm j))
       ≤ ∑ i ∈ s, ∑ j ∈ s, (1 / 2 : ℝ) *
           (riemannianFiberNormSq (I := I) (M := M) g r s' x (F i) +
             riemannianFiberNormSq (I := I) (M := M) g r s' x (F j)) := by
@@ -266,7 +266,7 @@ theorem riemannianFiberNormSq_sum_le_card_mul
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
         ring
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 end

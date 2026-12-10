@@ -15,9 +15,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
 
 section Euclidean
 
@@ -90,9 +90,9 @@ theorem raisedKoszulOp_add_raisedKoszulOp_flip {B : E →L[ℝ] E →L[ℝ] ℝ}
     (hBsymm : ∀ u v : E, B u v = B v u) (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
     (hDsymm : ∀ a u v : E, D a u v = D a v u) (u v w : E) :
     B (raisedKoszulOp B D u v) w + B v (raisedKoszulOp B D u w) = D u v w := by
-  rw [hBsymm v, MetricKoszul.raisedKoszulOp_eq hB, MetricKoszul.raisedKoszulOp_eq hB,
-    MetricKoszul.apply_koszul_vec, MetricKoszul.apply_koszul_vec, MetricKoszul.koszul_cov_apply,
-    MetricKoszul.koszul_cov_apply, hDsymm u w v]
+  rw [hBsymm v, Geodesic.Equation.raisedKoszulOp_eq hB, Geodesic.Equation.raisedKoszulOp_eq hB,
+    Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.koszul_cov_apply,
+    Geodesic.Equation.koszul_cov_apply, hDsymm u w v]
   ring
 
 theorem hasDerivWithinAt_fderiv_apply_of_pullback {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
@@ -112,7 +112,7 @@ theorem hasDerivWithinAt_fderiv_apply_of_pullback {U V : Set E} (hU : IsOpen U) 
   have hDx : HasDerivAt (fun τ => fderiv ℝ Φ (x τ)) (fderiv ℝ (fderiv ℝ Φ) (x t) u) t :=
     hD.comp_hasDerivAt t hx
   have h := hDx.hasDerivWithinAt.clm_apply hW
-  have hkey := DifferentialGeometry.Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback hU hV hc
+  have hkey := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.fderiv_fderiv_eq_raisedKoszulOp_of_pullback hU hV hc
     hcsymm hcco hΦ hΦUV hΦinv hpull hxU u (W t)
   convert h using 1
   rw [hkey, map_neg]
@@ -220,7 +220,7 @@ omit [FiniteDimensional ℝ E] in
 theorem inner_eq_chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q x : M}
     (hx : x ∈ (chartAt H q).source) (v w : E) :
-    g.inner x v w = DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q x)
+    g.inner x v w = DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w) := by
   have hl : (extChartAt I q).symm (extChartAt I q x) = x :=
     (extChartAt I q).left_inv (by rwa [extChartAt_source])
@@ -235,8 +235,8 @@ omit [FiniteDimensional ℝ E] in
 theorem chartCoeffFinite_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q₁ q₂ : M} {y : E}
     (hy : y ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source) (u v : E) :
-    DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁ y u v =
-      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₂ ((extChartAt I q₂ ∘ (extChartAt I q₁).symm) y)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q₁ y u v =
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q₂ ((extChartAt I q₂ ∘ (extChartAt I q₁).symm) y)
         (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y u)
         (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y v) := by
   have hy' := hy
@@ -244,7 +244,7 @@ theorem chartCoeffFinite_transition {n : ℕ∞ω}
   have h₂ : (extChartAt I q₁).symm y ∈ (chartAt H q₂).source := by
     rw [← extChartAt_source (I := I)]; exact hy'.2
   rw [fderiv_transition_apply hy, fderiv_transition_apply hy]
-  calc DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁ y u v
+  calc DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q₁ y u v
       = g.inner ((extChartAt I q₁).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y u)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y v) := rfl
     _ = _ := inner_eq_chartCoeffFinite g h₂ _ _
@@ -253,7 +253,7 @@ omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_chartCoeffFinite {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     (hm : m + 1 ≤ ((⊤ : ℕ∞) : ℕ∞ω)) (q : M) :
-    ContDiffOn ℝ m (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q).target :=
+    ContDiffOn ℝ m (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q).target :=
   g.contDiffOn_pullback_inner hmn hm (isOpen_extChartAt_target q)
     (contMDiffOn_extChartAt_symm q)
 
@@ -270,7 +270,7 @@ omit [I.Boundaryless] in
 def chartChristoffelFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (y : E) :
     E →L[ℝ] E →L[ℝ] E :=
-  raisedKoszulOp (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) (fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y)
+  raisedKoszulOp (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q y) (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) y)
 
 end Chart
 
@@ -429,11 +429,11 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
       (-(chartChristoffelFinite g q₂ (T (x t))
         (fderiv ℝ T (x t) u₁) (fderiv ℝ T (x t) (W₁ t)))) s t :=
     hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_transition_source (I := I) q₁ q₂)
-      (isOpen_extChartAt_target q₂) (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁) (c := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₂)
+      (isOpen_extChartAt_target q₂) (b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q₁) (c := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q₂)
       (Φ := T)
       (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
-      (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q₂ z u v)
-      (fun z hz => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q₂ hz)
+      (fun z _ u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q₂ z u v)
+      (fun z hz => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q₂ hz)
       ((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 2)
         (by simp)) hmaps
       (fun y hy => isInvertible_fderiv_transition (I := I) hy)
@@ -482,8 +482,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] {r : ℕ∞}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem isParallelAlongFinite_geodesicFlow_velocity
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -509,4 +509,4 @@ theorem isParallelAlongFinite_Icc_self
 
 end Parallel
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -11,8 +11,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
@@ -25,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem solution_field_smul (hT : 0 ≤ T) (c : ℝ)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionField a hT (c • f) =
       c • maximalRegularitySolutionField a hT f := by
   have hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
@@ -35,8 +33,8 @@ theorem solution_field_smul (hT : 0 ≤ T) (c : ℝ)
   rw [solutionModeCoeff, solutionModeCoeff, timeModeCoeff_smul, map_smul]
 
 def maximalRegularitySolutionFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T →L[ℝ]
-      timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T :=
+    timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T →L[ℝ]
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T :=
   LinearMap.mkContinuous
     { toFun := maximalRegularitySolutionField a hT
       map_add' := maximalRegularitySolutionField_add hT
@@ -46,18 +44,18 @@ def maximalRegularitySolutionFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) hT)
 
 @[simp] theorem maximalRegularitySolutionFieldL_apply (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionFieldL a hT f = maximalRegularitySolutionField a hT f :=
   rfl
 
 theorem maximalRegularitySolutionFieldL_eq_duhamel (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionFieldL a hT.le f =
       maximalRegularityDuhamelSolutionField a hT 0 f := by
   have hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
   have hzero := maximalRegularityHomogeneousSolutionField_norm_le
     (I := I) (M := M) (h_compact := hc) (a := a)
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) hT.le
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) hT.le
   simp only [norm_zero, mul_zero] at hzero
   rw [maximalRegularitySolutionFieldL_apply, maximalRegularityDuhamelSolutionField,
     norm_le_zero_iff.mp hzero, zero_add]

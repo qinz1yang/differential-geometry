@@ -12,13 +12,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.De
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryTripleCompactness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary BoundaryTopology
-open BoundaryHomeomorph BoundaryVisual
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
 variable {n : ℕ}
 
@@ -68,7 +67,7 @@ theorem continuous_bratioB : Continuous (fun p : BoundaryH n × BoundaryH n => b
       (isEmbedding_val.continuous.comp continuous_snd))).neg
 
 theorem continuous_center : Continuous (center : Triple n → HUpper n) := by
-  apply StratumDeformation.continuous_of_val
+  apply Orbifolds.continuous_of_val
   have hab := (continuous_bratioB (n := n)).comp (continuous_first.prodMk continuous_second)
   have hac := (continuous_bratioB (n := n)).comp (continuous_first.prodMk continuous_third)
   have hbc := (continuous_bratioB (n := n)).comp (continuous_second.prodMk continuous_third)
@@ -155,7 +154,7 @@ theorem exists_subsequence_of_triples {g : ℕ → PO n 1} {t : ℕ → Triple n
     (hg : Tendsto (fun j => act hn (g j) (t j)) atTop (𝓝 q)) :
     ∃ (a : PO n 1) (r : ℕ → ℕ), StrictMono r ∧ Tendsto (g ∘ r) atTop (𝓝 a) := by
   let := poMulAction hn
-  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space hn
+  let : T3Space (PO n 1) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t3Space hn
   let o : HUpper n := basepointH
   let B : ℝ := dist o (center p) + dist (center q) o
   have hlim : Tendsto (fun j => dist o (center (t j)) + dist (center (act hn (g j) (t j))) o)
@@ -176,4 +175,4 @@ theorem exists_subsequence_of_triples {g : ℕ → PO n 1} {t : ℕ → Triple n
 
 end Projective
 
-end DifferentialGeometry.BoundaryTripleCompactness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

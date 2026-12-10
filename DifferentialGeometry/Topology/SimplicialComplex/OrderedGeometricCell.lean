@@ -65,7 +65,7 @@ theorem orderedFaceCellMap_geometricRealizationMap :
     SSet.toTop.map (orderedFaceCellMap K.toPreAbstractSimplicialComplex s hs hn) ≫
         geometricRealizationMap K =
       (TopCat.isoOfHomeo (orderedFaceRealizationHomeomorph K s hs hn)).hom ≫
-        DifferentialGeometry.TopCat.subspaceInclusion
+        DifferentialGeometry.Topology.Category.TopCat.subspaceInclusion
           (Geometry.SimplicialComplex.convexHull_subset_space hs) := by
   apply TopCat.ext
   intro x
@@ -94,7 +94,7 @@ theorem orderedFaceRealizationHomeomorph_mem_costar_iff_mem_boundary_range
     (orderedFaceRealizationHomeomorph K s hs hn x : E) ∈ (geometricFaceCostar K s).space ↔
       x ∈ Set.range (SSet.toTop.map (SSet.boundary n).ι) := by
   rw [orderedFaceRealizationHomeomorph_mem_costar_iff]
-  have hr := DifferentialGeometry.SSet.range_toTopHomeo_boundary.{u} n
+  have hr := DifferentialGeometry.Topology.SimplicialSet.SSet.range_toTopHomeo_boundary.{u} n
   constructor
   · intro hx
     have hx' : SimplexCategory.toTopHomeo ⦋n⦌ x ∈ Set.range

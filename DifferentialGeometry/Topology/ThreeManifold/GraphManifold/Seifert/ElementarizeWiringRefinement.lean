@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem sideCollar_shrink_reparam {W : CompactCarrier.{u}} (T : TorusPresentation W) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (s : T.Side) (p : Torus × EuclideanHalfSpace 1) :
@@ -40,7 +40,7 @@ def portEquiv {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.comp
     exact Iff.rfl
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {i : Fin T.components.count}
-  {F : CircleFibration T.cutCarrier (T.components.piece i)} {D : BaseMorseData F.base}
+  {F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)} {D : BaseMorseData F.base}
   {P : PlanarCore D} [Fact (0 < D.level 0)] (Wd : WiringData T i F P) {δ : ℝ} (hδ : 0 < δ)
   (hδ1 : δ ≤ 1) (hδ0 : δ ≤ Wd.δ₀)
 
@@ -112,14 +112,14 @@ theorem kind_mem (x : Fin P.pieceCount ⊕ T.OwnedSide i) :
     decide
 
 theorem smooth_map (x : Fin P.pieceCount ⊕ T.OwnedSide i) :
-    ContMDiff ((SurfaceModel.model (Wd.base hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (Wd.base hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
       T.cutCarrier.model ∞ (Wd.map hδ hδ1 hδ0 x) := by
   rcases x with j | s
   · exact Wd.smoothΦ j
   · exact contMDiff_collarPieceMap (D.level 0) (Wd.smoothK s)
 
 theorem bijective_map (x : Fin P.pieceCount ⊕ T.OwnedSide i) (q) :
-    Bijective (mfderiv ((SurfaceModel.model (Wd.base hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (Wd.base hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
       T.cutCarrier.model (Wd.map hδ hδ1 hδ0 x) q) := by
   rcases x with j | s
   · exact Wd.bijΦ j q
@@ -361,7 +361,7 @@ theorem port_collar (e : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1)
 
 include hδ1 in
 theorem external_local (e : T.OwnedSide i) (t : Torus) :
-    IsLocalDiffeomorphAt ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+    IsLocalDiffeomorphAt ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
       (𝓡 1)) T.cutCarrier.model ∞
       (collarPieceMap (D.level 0) (Wd.K e))
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (eta_pos_of D hδ) (Wd.eta_le hδ0)).collar 0
@@ -377,12 +377,12 @@ theorem external_local (e : T.OwnedSide i) (t : Torus) :
   refine DifferentialGeometry.isLocalDiffeomorphAt_of_partialDiffeomorph_comp_eq (collarPieceMap (D.level 0) (Wd.K e))
     (trivCollar (S := (planarBase.{u} 2 (Or.inl rfl)).surface)
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (eta_pos_of D hδ) (Wd.eta_le hδ0)).collar 0)
-      (Diffeomorph.refl ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+      (Diffeomorph.refl ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
         (𝓡 1)) ((planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) ∞))
     c (p := (t, halfZero)) ?_ ?_ ?_
   · have hA := trivCollar_source (S := (planarBase.{u} 2 (Or.inl rfl)).surface)
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (eta_pos_of D hδ) (Wd.eta_le hδ0)).source_eq 0)
-      (Diffeomorph.refl ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+      (Diffeomorph.refl ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
         (𝓡 1)) ((planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) ∞)
     rw [hA]
     exact zero_mem_halfCollarSource t
@@ -427,7 +427,7 @@ def syncedData :
 end WiringData
 
 theorem exists_componentRefinement (T : TorusPresentation W) (i : Fin T.components.count)
-    (F : CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
+    (F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
     (P : PlanarCore D) :
     ∃ δ₀ > 0, ∀ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1), δ ≤ δ₀ →
       Nonempty (((T.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).shrink hδ hδ1)
@@ -438,14 +438,14 @@ theorem exists_componentRefinement (T : TorusPresentation W) (i : Fin T.componen
     ⟨(Wd.syncedData hδ hδ1 hδ0).toComponentRefinement (portEquiv T i hδ hδ1)
       fun e p hp => Wd.port_collar hδ hδ1 hδ0 e p hp⟩⟩
 
-theorem exists_componentRefinement_of_orientable (G : RawGraphPresentation W)
+theorem exists_componentRefinement_of_orientable (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (i : Fin G.components.count)
-    (o : ManifoldOrientation (SurfaceModel.model (G.fibration i).base.kind)
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model (G.fibration i).base.kind)
       (G.fibration i).base.Carrier 2) :
     ∃ δ₀ > 0, ∀ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1), δ ≤ δ₀ →
       Nonempty (((G.toTorusPresentation.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).shrink
         hδ hδ1).ComponentRefinement i) := by
-  obtain ⟨D, ⟨P⟩⟩ := CoreDecomposition.exists_planarCore_of_orientable o
+  obtain ⟨D, ⟨P⟩⟩ := Seifert.exists_planarCore_of_orientable o
   exact exists_componentRefinement G.toTorusPresentation i (G.fibration i) P
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

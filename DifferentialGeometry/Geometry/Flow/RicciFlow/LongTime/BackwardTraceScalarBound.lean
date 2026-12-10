@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_backwardTrace_of_step (H : ObservedHistory.{u})
+theorem exists_backwardTrace_of_step (H : EventData.ObservedHistory.{u})
     (Good : ∀ j : Fin (H.eventCount + 1), (H.stage j).Carrier → Prop)
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {y : (H.stage last).Carrier}
     (hy : Good last y)
@@ -82,7 +82,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_trace_scalar_bound (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem exists_trace_scalar_bound (H : EventData.ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {C₁ r0 M β C : ℝ} {θ : ℝ → ℝ} (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1) (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
@@ -134,14 +134,14 @@ theorem exists_trace_scalar_bound (H : ObservedHistory.{u}) {p : CutoffParameter
       exact absurd (hf.trans_lt (Fin.castSucc_lt_succ (i := i))) (not_lt.mpr h1)
     have hq0 : metricScalarAt (H.initialMetric i.succ) q ≤
         (β - 2 * C * ((u : ℝ) - H.time i.succ))⁻¹ := by
-      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.time_mem_stageDomain H i.succ) hlt.le hlast
+      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.EventData.ObservedHistory.time_mem_stageDomain H i.succ) hlt.le hlast
       rwa [H.stageMetric_initial] at this
     obtain ⟨p', hp', hbd⟩ := event_step_backward_trace i (records i) (M := M) (β := β) (C := C) (u := u)
       (a0 := (a : ℝ)) (θ := θ) hC hβ hβM hC₁ hr0 (hscale i) (hrc i hf hl) (hnom i hf hl)
       (fun t ht => hθ t (ht.2.le.trans hlast)) (hP2e i) hlast hlt hden hcapB q hq0
     refine ⟨p', hp', fun t ht hat _ => ?_⟩
     have ht' : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
-      simpa [ObservedHistory.stageDomain] using ht
+      simpa [EventData.ObservedHistory.stageDomain] using ht
     exact hbd t ht' hat
   obtain ⟨X, hX⟩ := exists_backwardTrace_of_step H Good (H.activeStage_mono hau) hy hstep
   refine ⟨X, fun w haw hwu => ?_⟩

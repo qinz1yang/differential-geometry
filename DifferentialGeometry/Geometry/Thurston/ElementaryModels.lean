@@ -13,7 +13,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 noncomputable section

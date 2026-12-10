@@ -5,25 +5,21 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -55,12 +51,12 @@ private theorem homFieldAction_sum_range_step {A : Type*} [AddCommMonoid A]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M) (r m c : ℕ)
-    (Q : HomTensorRSField (E := E) (M := M) r m c I) (k : ℕ) :
-    ∃ D : (i : ℕ) → HomTensorRSField (E := E) (M := M) r (m + i) (c + k) I,
+    (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) r m c I) (k : ℕ) :
+    ∃ D : (i : ℕ) → DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) r (m + i) (c + k) I,
       ∀ W : SmoothCcTensor g r m,
-        iteratedCovGrad g r c k (homTensorRSFieldApply (I := I) (M := M) g r m c Q W) =
+        iteratedCovGrad g r c k (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r m c Q W) =
           ∑ i ∈ Finset.range (k + 1),
-            homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D i)
+            DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D i)
               (iteratedCovGrad g r m i W) := by
   classical
   induction k with
@@ -71,38 +67,38 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
   | succ k ih =>
       obtain ⟨D, hD⟩ := ih
       refine ⟨fun i => match i with
-        | 0 => homTensorRSCovGradSec (I := I) (M := M) g r (m + 0) (c + k) (D 0)
+        | 0 => DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSCovGradSec (I := I) (M := M) g r (m + 0) (c + k) (D 0)
         | (i + 1) =>
             (if i + 1 < k + 1 then
-                homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
+                DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
               else 0) +
-              slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i), fun W => ?_⟩
-      rw [show iteratedCovGrad g r c (k + 1) (homTensorRSFieldApply (I := I) (M := M) g r m c Q W) =
+              DifferentialGeometry.Geometry.Operator.TensorHom.slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i), fun W => ?_⟩
+      rw [show iteratedCovGrad g r c (k + 1) (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r m c Q W) =
           covGrad (I := I) (M := M) g r (c + k)
-            (iteratedCovGrad g r c k (homTensorRSFieldApply (I := I) (M := M) g r m c Q W)) from
+            (iteratedCovGrad g r c k (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r m c Q W)) from
               rfl,
-        hD W, covGrad_finset_sum]
-      simp only [covGrad_homTensorRSFieldApply_eq]
+        hD W, OperatorField.covGrad_finset_sum]
+      simp only [DifferentialGeometry.Geometry.Operator.TensorHom.covGrad_homTensorRSFieldApply_eq]
       rw [Finset.sum_add_distrib]
       apply SmoothCcTensor.ext
       apply ContMDiffSection.ext
       intro x
       let a : ℕ → TensorRSSpace r (c + (k + 1)) I x := fun i =>
-        (homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
-          (homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
+          (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
           (iteratedCovGrad g r m i W)).toSection x
       let b : ℕ → TensorRSSpace r (c + (k + 1)) I x := fun i =>
-        (homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-          (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
+          (DifferentialGeometry.Geometry.Operator.TensorHom.slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
           (iteratedCovGrad g r m (i + 1) W)).toSection x
       change
         (∑ i ∈ Finset.range (k + 1),
-          homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
-            (homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
+          DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
+            (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
             (iteratedCovGrad g r m i W)).toSection x +
         (∑ i ∈ Finset.range (k + 1),
-          homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-            (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
+          DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
+            (DifferentialGeometry.Geometry.Operator.TensorHom.slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
             (iteratedCovGrad g r m (i + 1) W)).toSection x = _
       rw [SmoothCcTensor.toSection_sum_apply, SmoothCcTensor.toSection_sum_apply,
         SmoothCcTensor.toSection_sum_apply]
@@ -120,19 +116,19 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
           cases j with
           | zero => rfl
           | succ i =>
-              rw [homTensorRSFieldApply_add_left]
+              rw [DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply_add_left]
               by_cases h : i + 1 < k + 1
               · (simp only [ite_eq_left h]; rfl)
-              · (simp only [ite_eq_right h, homTensorRSFieldApply_zero_left]; rfl)
+              · (simp only [ite_eq_right h, DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply_zero_left]; rfl)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (g : SmoothRiemannianMetric I M)
-    (r m c : ℕ) (Q : HomTensorRSField (E := E) (M := M) r m c I) :
+    (r m c : ℕ) (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) r m c I) :
     ∃ cc : ℕ → ℝ, (∀ k, 0 ≤ cc k) ∧
       ∀ (W : SmoothCcTensor g r m) (k : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g r (c + k) x
             ((iteratedCovGrad g r c k
-              (homTensorRSFieldApply (I := I) (M := M) g r m c Q W)).toSection x) ≤
+              (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r m c Q W)).toSection x) ≤
           cc k * ∑ i ∈ Finset.range (k + 1),
             riemannianFiberNormSq (I := I) (M := M) g r (m + i) x
               ((iteratedCovGrad g r m i W).toSection x) := by
@@ -140,18 +136,18 @@ theorem exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (g : SmoothRie
   choose D hD using fun k =>
     homFieldAction_iteratedCovGrad_expansion (I := I) (M := M) g r m c Q k
   set C : ℕ → ℕ → ℝ := fun k i =>
-    (exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
+    (DifferentialGeometry.Geometry.Operator.TensorHom.exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
       (fun x : M => D k i x) (D k i).contMDiff).choose with hC_def
   have hC_nn : ∀ k i, 0 ≤ C k i := fun k i =>
-    (exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
+    (DifferentialGeometry.Geometry.Operator.TensorHom.exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
       (fun x : M => D k i x) (D k i).contMDiff).choose_spec.1
   have hC_bound : ∀ (k i : ℕ) (V : SmoothCcTensor g r (m + i)) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g r (c + k) x
-          ((homTensorRSApply (I := I) (M := M) g r (m + i) (c + k) (fun x : M => D k i x)
+          ((DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSApply (I := I) (M := M) g r (m + i) (c + k) (fun x : M => D k i x)
             (D k i).contMDiff V).toSection x) ≤
         C k i * riemannianFiberNormSq (I := I) (M := M) g r (m + i) x (V.toSection x) :=
     fun k i V x =>
-      (exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
+      (DifferentialGeometry.Geometry.Operator.TensorHom.exists_uniform_riemannianFiberNormSq_homTensorRSApply_le (I := I) (M := M) g r (m + i) (c + k)
         (fun x : M => D k i x) (D k i).contMDiff).choose_spec.2 V x
   refine ⟨fun k => ((k + 1 : ℕ) : ℝ) * ∑ i ∈ Finset.range (k + 1), C k i,
     fun k => mul_nonneg (Nat.cast_nonneg _) (Finset.sum_nonneg fun i _ => hC_nn k i),
@@ -163,12 +159,12 @@ theorem exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (g : SmoothRie
   rw [hD k W, SmoothCcTensor.toSection_sum_apply]
   refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g r (c + k) x
     (Finset.range (k + 1))
-    (fun i => (homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D k i)
+    (fun i => (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D k i)
       (iteratedCovGrad g r m i W)).toSection x)) ?_
   rw [Finset.card_range]
   have hsummand : ∀ i ∈ Finset.range (k + 1),
       riemannianFiberNormSq (I := I) (M := M) g r (c + k) x
-          ((homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D k i)
+          ((DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D k i)
             (iteratedCovGrad g r m i W)).toSection x) ≤ C k i * a i :=
     fun i _ => hC_bound k i (iteratedCovGrad g r m i W) x
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hsummand) (by positivity)) ?_
@@ -240,12 +236,12 @@ end NormedIteratedCovGrad
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_homTensorRSFieldApply_on_jet_iteratedCovGrad_window_bound (g : SmoothRiemannianMetric I M)
-    (r s j c : ℕ) (Q : HomTensorRSField (E := E) (M := M) r (s + j) c I) :
+    (r s j c : ℕ) (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) r (s + j) c I) :
     ∃ cc : ℕ → ℝ, (∀ k, 0 ≤ cc k) ∧
       ∀ (S : SmoothCcTensor g r s) (k : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g r (c + k) x
             ((iteratedCovGrad g r c k
-              (homTensorRSFieldApply (I := I) (M := M) g r (s + j) c Q
+              (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (s + j) c Q
                 (iteratedCovGrad g r s j S))).toSection x) ≤
           cc k * ∑ i ∈ Finset.range (1 + k),
             riemannianFiberNormSq (I := I) (M := M) g r (s + (i + j)) x
@@ -262,8 +258,8 @@ theorem exists_homTensorRSFieldApply_on_jet_iteratedCovGrad_window_bound (g : Sm
   exact riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g r s
     (by omega : j + i = i + j) S x
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
 end

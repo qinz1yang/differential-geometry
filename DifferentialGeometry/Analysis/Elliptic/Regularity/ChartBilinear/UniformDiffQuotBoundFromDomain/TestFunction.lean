@@ -15,30 +15,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischarge
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -228,7 +217,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem integral_sq_nirenbergTestFunction_le
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_support : HasCompactSupport η)
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
@@ -240,7 +229,7 @@ theorem integral_sq_nirenbergTestFunction_le
       Metric.cthickening |h| (tsupport η) ⊆ Ω') :
     ∀ (k : Fin (Module.finrank ℝ E)), ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       ∫ x,
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x)^2
         ∂(volume : Measure EuclN) ≤
         8 * N^2 *
@@ -476,7 +465,7 @@ theorem integral_sq_nirenbergTestFunction_le
   have h_eta_sq_fderiv_bound : ∀ y : EuclN,
       |(fderiv ℝ (fun z : EuclN => (η z)^2) y) (EuclideanSpace.single k 1)| ≤ 2 * N := by
     intro y
-    rw [DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.fderiv_cutoff_sq_apply hη,
+    rw [DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.fderiv_cutoff_sq_apply hη,
       abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     have hcoord : |(fderiv ℝ η y) (EuclideanSpace.single k 1)| ≤ N := by
       calc
@@ -518,7 +507,7 @@ theorem integral_sq_nirenbergTestFunction_le
         (fun y => (η y)^2 * DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := Module.finrank ℝ E) k h u_g y) x) =
       fun x : EuclN =>
-        DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart x := by
     funext x
     rw [hprod_u_eq]
@@ -552,7 +541,7 @@ theorem integral_sq_nirenbergTestFunction_le
         (fun y => (η y)^2 * DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := Module.finrank ℝ E) k h u_g y) x)^2) =
       ∫ x : EuclN,
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart x)^2 := by
     apply integral_congr_ae
     filter_upwards with x
@@ -560,8 +549,8 @@ theorem integral_sq_nirenbergTestFunction_le
   rw [hLHS_int, hRHS1, hRHS2] at hgen
   exact hgen
 
-end ChartBilinearH1Compl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain

@@ -288,7 +288,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Metric MeasureTheory DifferentialGeometry.Analysis
+open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis

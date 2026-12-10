@@ -25,25 +25,23 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace Geometry.Operator
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-export DifferentialGeometry.Tensor.Coordinates
-  (chartCoeff chartCoeff_contMDiffOn chartCoeff_def chartCoeff_recompose chartCoeffOnE
-    chartCoeffOnE_contDiffOn extChartAt_source_eq_chartAt_source scalarOnE scalarOnE_contDiffOn
-    scalarOnE_contDiffWithinAt scalarOnE_def scalarOnE_extChartAt
-    trivializationAt_baseSet_eq_chartAt_source)
+export DifferentialGeometry.Geometry.Coordinates.Fields.Vector (chartCoeff chartCoeffOnE)
+export DifferentialGeometry.Geometry.Coordinates.Fields (chartCoeff_contMDiffOn chartCoeff_def chartCoeff_recompose chartCoeffOnE_contDiffOn scalarOnE scalarOnE_contDiffOn scalarOnE_contDiffWithinAt scalarOnE_def scalarOnE_extChartAt)
+export DifferentialGeometry.Geometry.Coordinates.Frame (extChartAt_source_eq_chartAt_source trivializationAt_baseSet_eq_chartAt_source)
 
 
 omit [Module.Finite ℝ E] in
 lemma tsupport_tangentSectionAction_subset_right
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : M → ℝ) :
-    tsupport (tangentSectionAction (I := I) X f) ⊆ tsupport f := by
+    tsupport (DirectionalDerivative.tangentSectionAction (I := I) X f) ⊆ tsupport f := by
   refine closure_minimal ?_ (isClosed_tsupport f)
   intro x hx
   by_contra hnot
@@ -53,25 +51,25 @@ lemma tsupport_tangentSectionAction_subset_right
     rw [Filter.EventuallyEq.mfderiv_eq hev, mfderiv_const]
     rfl
   apply hx
-  unfold tangentSectionAction
+  unfold DirectionalDerivative.tangentSectionAction
   rw [hmfderiv]
   rfl
 
 omit [Module.Finite ℝ E] in
 @[simp] lemma tangentSectionAction_def
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : M → ℝ) (x : M) :
-    tangentSectionAction (I := I) X f x = mfderiv I 𝓘(ℝ) f x (X x) := rfl
+    DirectionalDerivative.tangentSectionAction (I := I) X f x = mfderiv I 𝓘(ℝ) f x (X x) := rfl
 omit [Module.Finite ℝ E] in
 theorem tangent_mul
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f h : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h x) :
-    tangentSectionAction (I := I) X (fun y => f y * h y) x =
-      f x * tangentSectionAction (I := I) X h x +
-        h x * tangentSectionAction (I := I) X f x := by
+    DirectionalDerivative.tangentSectionAction (I := I) X (fun y => f y * h y) x =
+      f x * DirectionalDerivative.tangentSectionAction (I := I) X h x +
+        h x * DirectionalDerivative.tangentSectionAction (I := I) X f x := by
   have hmul := (hf.hasMFDerivAt.mul hh.hasMFDerivAt).mfderiv
-  unfold tangentSectionAction
+  unfold DirectionalDerivative.tangentSectionAction
   change (mfderiv I 𝓘(ℝ, ℝ) (f * h) x) (X x) = _
   rw [hmul]
   rfl
@@ -79,19 +77,19 @@ theorem tangent_mul
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma chartPullZero_mem (α : M) (f : M → ℝ) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    chartPullZero (I := I) α f y = scalarOnE (I := I) α f y :=
+    DirectionalDerivative.chartPullZero (I := I) α f y = scalarOnE (I := I) α f y :=
   Set.indicator_of_mem hy _
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma chartPullZero_nmem (α : M) (f : M → ℝ) {y : E}
     (hy : y ∉ (extChartAt I α).target) :
-    chartPullZero (I := I) α f y = 0 :=
+    DirectionalDerivative.chartPullZero (I := I) α f y = 0 :=
   Set.indicator_of_notMem hy _
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem tsupport_chartPullZero_subset_image
     (α : M) {f : M → ℝ} (hc : HasCompactSupport f)
     (hs : tsupport f ⊆ (chartAt H α).source) :
-    tsupport (chartPullZero (I := I) α f) ⊆ (extChartAt I α) '' tsupport f := by
+    tsupport (DirectionalDerivative.chartPullZero (I := I) α f) ⊆ (extChartAt I α) '' tsupport f := by
   have hcompact : IsCompact ((extChartAt I α) '' tsupport f) :=
     hc.image_of_continuousOn ((continuousOn_extChartAt α).mono
       (by simpa only [extChartAt_source] using hs))
@@ -107,7 +105,7 @@ omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem hasCompactSupport_chartPullZero
     (α : M) {f : M → ℝ} (hc : HasCompactSupport f)
     (hs : tsupport f ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPullZero (I := I) α f) := by
+    HasCompactSupport (DirectionalDerivative.chartPullZero (I := I) α f) := by
   have hcompact : IsCompact ((extChartAt I α) '' tsupport f) :=
     hc.image_of_continuousOn ((continuousOn_extChartAt α).mono
       (by simpa only [extChartAt_source] using hs))
@@ -118,7 +116,7 @@ omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem tsupport_chartPullZero_subset_target
     (α : M) {f : M → ℝ} (hc : HasCompactSupport f)
     (hs : tsupport f ⊆ (chartAt H α).source) :
-    tsupport (chartPullZero (I := I) α f) ⊆ (extChartAt I α).target := by
+    tsupport (DirectionalDerivative.chartPullZero (I := I) α f) ⊆ (extChartAt I α).target := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := tsupport_chartPullZero_subset_image α hc hs hy
   exact (extChartAt I α).map_source (by simpa only [extChartAt_source] using hs hx)
@@ -127,7 +125,7 @@ omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem chartPullZero_contDiffOn
     {k : WithTop ℕ∞} [IsManifold I k M]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) :
-    ContDiffOn ℝ k (chartPullZero (I := I) α f) (extChartAt I α).target := by
+    ContDiffOn ℝ k (DirectionalDerivative.chartPullZero (I := I) α f) (extChartAt I α).target := by
   have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) k
       (f ∘ (extChartAt I α).symm) (extChartAt I α).target :=
     (hf.contMDiffOn (s := univ)).comp
@@ -139,7 +137,7 @@ theorem chartPullZero_contDiffOn_range
     {k : WithTop ℕ∞} [IsManifold I k M]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f)
     (hc : HasCompactSupport f) (hs : tsupport f ⊆ (chartAt H α).source) :
-    ContDiffOn ℝ k (chartPullZero (I := I) α f) (Set.range I) := by
+    ContDiffOn ℝ k (DirectionalDerivative.chartPullZero (I := I) α f) (Set.range I) := by
   apply ContDiffOn.contDiffOn_of_tsupport_subset
     (s := I.symm ⁻¹' (chartAt H α).target)
   · simpa only [← extChartAt_target] using chartPullZero_contDiffOn α hf
@@ -153,8 +151,8 @@ lemma mfderiv_chart_diff (α : M)
     {f : M → ℝ} {x : M} (hx : x ∈ (chartAt H α).source)
     (hf : DifferentiableAt ℝ (scalarOnE (I := I) α f) (extChartAt I α x))
     (i : Fin (Module.finrank ℝ E)) :
-    mfderiv I 𝓘(ℝ) f x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
+    mfderiv I 𝓘(ℝ) f x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
   set φ := extChartAt I α
   have hxsrc : x ∈ φ.source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
@@ -179,26 +177,26 @@ lemma mfderiv_chart_diff (α : M)
         mfderiv_eq_fderiv (𝕜 := ℝ) (f := scalarOnE (I := I) α f)]
   have hmfderiv_chartBasis :
       mfderiv I 𝓘(ℝ, E) (extChartAt I α) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
     rw [← TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)
       (x₀ := α) (x := x) hx]
     set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
       trivializationAt E (TangentSpace I) α
-    have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x =
-        T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
-      rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, T.symmL_apply hbase]
+    have heq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x =
+        T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber, T.symmL_apply hbase]
     rw [heq]
     have h_apply :
-        T.continuousLinearMapAt ℝ x (T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) =
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-      have : T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-          T.symmL ℝ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+        T.continuousLinearMapAt ℝ x (T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+      have : T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+          T.symmL ℝ x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         rw [Bundle.Trivialization.symmL_apply T hbase]
       rw [this, Bundle.Trivialization.continuousLinearMapAt_symmL T (b := x) hbase]
     exact h_apply
   change fderiv ℝ (scalarOnE (I := I) α f) (φ x)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I α) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) = _
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) = _
   rw [hmfderiv_chartBasis]
   rfl
 
@@ -208,8 +206,8 @@ lemma mfderiv_chartBasisVecFiber (α : M)
     (hx_int : extChartAt I α x ∈ interior (extChartAt I α).target)
     (i : Fin (Module.finrank ℝ E)) :
     mfderiv I 𝓘(ℝ) f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-      = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
   classical
   set φ := extChartAt I α
   have hxsrc : x ∈ φ.source := by
@@ -254,26 +252,26 @@ lemma mfderiv_chartBasisVecFiber (α : M)
         mfderiv_eq_fderiv (𝕜 := ℝ) (f := scalarOnE (I := I) α f)]
   have hmfderiv_chartBasis :
       mfderiv I 𝓘(ℝ, E) (extChartAt I α) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+        = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
     rw [← TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)
       (x₀ := α) (x := x) hx]
     set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
       trivializationAt E (TangentSpace I) α
-    have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x = T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-      by rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, T.symmL_apply hbase]
+    have heq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x = T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) :=
+      by rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber, T.symmL_apply hbase]
     rw [heq]
     have h_apply :
-        T.continuousLinearMapAt ℝ x (T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-          = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-      have : T.symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            = T.symmL ℝ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+        T.continuousLinearMapAt ℝ x (T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+          = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+      have : T.symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+            = T.symmL ℝ x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         rw [Bundle.Trivialization.symmL_apply T hbase]
       rw [this, Bundle.Trivialization.continuousLinearMapAt_symmL T (b := x) hbase]
     exact h_apply
   change fderiv ℝ (scalarOnE (I := I) α f) (φ x)
-        (mfderiv I 𝓘(ℝ, E) (extChartAt I α) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
-      = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (φ x)
+        (mfderiv I 𝓘(ℝ, E) (extChartAt I α) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (φ x)
   rw [hmfderiv_chartBasis]
   rfl
 
@@ -283,15 +281,15 @@ theorem tangentSectionAction_chartLocal
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source)
     (hx_int : extChartAt I α x ∈ interior (extChartAt I α).target) :
-    tangentSectionAction (I := I) X f x =
+    DirectionalDerivative.tangentSectionAction (I := I) X f x =
       ∑ i : Fin (Module.finrank ℝ E),
         chartCoeff (I := I) α X i x *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [trivializationAt_baseSet_eq_chartAt_source]; exact hx
   have hXrecomp : X x = ∑ i, chartCoeff (I := I) α X i x •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x :=
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x :=
     chartCoeff_recompose (I := I) α X hbase
   rw [tangentSectionAction_def, hXrecomp]
   rw [map_sum]
@@ -311,20 +309,20 @@ theorem tangent_chart_diff [I.Boundaryless]
     (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} {x : M} (hx : x ∈ (chartAt H α).source)
-    (hf : DifferentiableAt ℝ (chartPullZero (I := I) α f)
+    (hf : DifferentiableAt ℝ (DirectionalDerivative.chartPullZero (I := I) α f)
       (extChartAt I α x)) :
-    tangentSectionAction (I := I) X f x =
+    DirectionalDerivative.tangentSectionAction (I := I) X f x =
       ∑ i : Fin (Module.finrank ℝ E),
         chartCoeff (I := I) α X i x *
-          lineDeriv ℝ (chartPullZero (I := I) α f) (extChartAt I α x)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+          lineDeriv ℝ (DirectionalDerivative.chartPullZero (I := I) α f) (extChartAt I α x)
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
   classical
   have hxsrc : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
     exact hx
   have hxy : extChartAt I α x ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hxsrc
-  have heq : chartPullZero (I := I) α f =ᶠ[𝓝 (extChartAt I α x)]
+  have heq : DirectionalDerivative.chartPullZero (I := I) α f =ᶠ[𝓝 (extChartAt I α x)]
       scalarOnE (I := I) α f := by
     filter_upwards [(isOpen_extChartAt_target (I := I) α).mem_nhds hxy] with y hy
     exact chartPullZero_mem (I := I) α f hy
@@ -334,13 +332,13 @@ theorem tangent_chart_diff [I.Boundaryless]
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hx
   have hXrecomp : X x = ∑ i, chartCoeff (I := I) α X i x •
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x :=
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x :=
     chartCoeff_recompose (I := I) α X hbase
   rw [tangentSectionAction_def, hXrecomp, map_sum]
   refine Finset.sum_congr rfl ?_
   intro i _
   rw [map_smul, mfderiv_chart_diff (I := I) α hx hscalar i]
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [← heq.fderiv_eq, ← hf.lineDeriv_eq_fderiv]
   exact smul_eq_mul ..
 
@@ -349,10 +347,10 @@ theorem tangentSectionAction_chartLocal_of_boundaryless [I.Boundaryless]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source) :
-    tangentSectionAction (I := I) X f x =
+    DirectionalDerivative.tangentSectionAction (I := I) X f x =
       ∑ i : Fin (Module.finrank ℝ E),
         chartCoeff (I := I) α X i x *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
   have hxsrc : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
   have hx_target : extChartAt I α x ∈ (extChartAt I α).target :=
@@ -361,11 +359,11 @@ theorem tangentSectionAction_chartLocal_of_boundaryless [I.Boundaryless]
     extChartAt_target_subset_interior_of_boundaryless (I := I) α hx_target
   exact tangentSectionAction_chartLocal (I := I) α X hf hx hx_int
 
-lemma _root_.DifferentialGeometry.Geometry.Operator.contDiffOn_partialDeriv_scalarOnE_interior
+lemma contDiffOn_partialDeriv_scalarOnE_interior
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) := by
   have hbase : ContDiffOn ℝ ∞
       (scalarOnE (I := I) α f) (extChartAt I α).target :=
@@ -375,7 +373,7 @@ lemma _root_.DifferentialGeometry.Geometry.Operator.contDiffOn_partialDeriv_scal
   have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) :=
     hbase_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       (interior (extChartAt I α).target) := contDiffOn_const
   exact hfderiv.clm_apply hconst
 
@@ -384,16 +382,16 @@ private lemma partialDeriv_scalarOnE_comp_extChartAt_contMDiffOn
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x))
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x))
       ((extChartAt I α).source ∩
         (extChartAt I α) ⁻¹' interior (extChartAt I α).target) := by
   classical
   have hpartial : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) :=
     Geometry.Operator.contDiffOn_partialDeriv_scalarOnE_interior (I := I) α hf i
   have hpartialM : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) := hpartial.contMDiffOn
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
       (chartAt H α).source := contMDiffOn_extChartAt
@@ -415,16 +413,16 @@ theorem tangentSectionAction_contMDiffOn
     (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (tangentSectionAction (I := I) X f)
+    ContMDiffOn I 𝓘(ℝ) ∞ (DirectionalDerivative.tangentSectionAction (I := I) X f)
       ((extChartAt I α).source ∩
         (extChartAt I α) ⁻¹' interior (extChartAt I α).target) := by
   set U : Set M := (extChartAt I α).source ∩
       (extChartAt I α) ⁻¹' interior (extChartAt I α).target with hU_def
   have hcongr : ∀ x ∈ U,
-      tangentSectionAction (I := I) X f x =
+      DirectionalDerivative.tangentSectionAction (I := I) X f x =
         ∑ i : Fin (Module.finrank ℝ E),
           chartCoeff (I := I) α X i x *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) := by
     intro x hx
     have hx_chart : x ∈ (chartAt H α).source := by
       have := hx.1
@@ -449,7 +447,7 @@ theorem tangentSectionAction_contMDiffOn_baseSet [I.Boundaryless]
     (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (tangentSectionAction (I := I) X f)
+    ContMDiffOn I 𝓘(ℝ) ∞ (DirectionalDerivative.tangentSectionAction (I := I) X f)
       (chartAt H α).source := by
   refine (tangentSectionAction_contMDiffOn (I := I) α X hf).mono ?_
   intro x hx
@@ -466,7 +464,7 @@ omit [Module.Finite ℝ E] in
 theorem tangentSectionAction_contMDiff
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) :
-    ContMDiff I 𝓘(ℝ) ∞ (tangentSectionAction (I := I) X f) := by
+    ContMDiff I 𝓘(ℝ) ∞ (DirectionalDerivative.tangentSectionAction (I := I) X f) := by
   intro x₀
   let e₀ := trivializationAt E (TangentSpace I) x₀
   have hdf : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] ℝ) (∞ : WithTop ℕ∞)
@@ -526,7 +524,7 @@ theorem tangentSectionAction_eq_fderivWithin_scalarOnE
     (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} {x : M} (hx : x ∈ (chartAt H α).source)
     (hf : MDifferentiableAt I 𝓘(ℝ) f x) :
-    tangentSectionAction X f x =
+    DirectionalDerivative.tangentSectionAction X f x =
       fderivWithin ℝ (scalarOnE (I := I) α f) (extChartAt I α).target (extChartAt I α x)
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x (X x)) :=
   mfderiv_eq_fderivWithin_scalarOnE α hx hf (X x)
@@ -537,14 +535,14 @@ theorem sum_tangentSectionAction_eq_zero_of_sum_eq_const
     {s : Finset ι} {f : ι → M → ℝ} {c : ℝ} {x : M}
     (hf : ∀ i ∈ s, ContMDiffAt I 𝓘(ℝ) ∞ (f i) x)
     (hconst : ∀ᶠ y in 𝓝 x, ∑ i ∈ s, f i y = c) :
-    ∑ i ∈ s, tangentSectionAction (I := I) X (f i) x = 0 := by
+    ∑ i ∈ s, DirectionalDerivative.tangentSectionAction (I := I) X (f i) x = 0 := by
   classical
   have hdiff : ∀ i ∈ s, MDifferentiableAt I 𝓘(ℝ) (f i) x :=
     fun i hi => (hf i hi).mdifferentiableAt (by simp)
   have hsum_all : ∀ (t : Finset ι),
       (∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) →
-        tangentSectionAction (I := I) X (∑ i ∈ t, f i) x =
-          ∑ i ∈ t, tangentSectionAction (I := I) X (f i) x := by
+        DirectionalDerivative.tangentSectionAction (I := I) X (∑ i ∈ t, f i) x =
+          ∑ i ∈ t, DirectionalDerivative.tangentSectionAction (I := I) X (f i) x := by
     intro t ht
     classical
     have heq : ∀ g : M → ℝ, ∀ y : M, ∀ v : TangentSpace I y,
@@ -588,18 +586,18 @@ theorem sum_tangentSectionAction_eq_zero_of_sum_eq_const
         rw [add_apply]
         rw [ih_eq]
   have hsum := hsum_all s hdiff
-  have hzero : tangentSectionAction (I := I) X (∑ i ∈ s, f i) x = 0 := by
+  have hzero : DirectionalDerivative.tangentSectionAction (I := I) X (∑ i ∈ s, f i) x = 0 := by
     have h_fun_eq : (∑ i ∈ s, f i) = fun y : M => ∑ i ∈ s, f i y := by
       funext y
       rw [Finset.sum_apply]
     have hconst' : (fun y : M => ∑ i ∈ s, f i y) =ᶠ[𝓝 x]
         (fun _ : M => c) := hconst
-    unfold tangentSectionAction
+    unfold DirectionalDerivative.tangentSectionAction
     rw [h_fun_eq, Filter.EventuallyEq.mfderiv_eq hconst', mfderiv_const]
     rfl
   rw [← hsum]
   exact hzero
 
-end DivergenceTheorem
-end Integral
+
+end Geometry.Operator
 end DifferentialGeometry

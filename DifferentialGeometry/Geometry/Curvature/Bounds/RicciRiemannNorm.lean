@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -17,7 +16,6 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,11 +30,11 @@ theorem abs_ricciTensor_apply_le_finrank_mul_norm
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
     |ricciTensor (I := I) g x w w| ≤
       (Module.finrank ℝ E : ℝ) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
           (metricRm04At (I := I) (M := M) g x)) * g.inner x w w := by
   classical
-  obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g b hb
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g b hb
   let A := ricciEndo (I := I) g x w w
   have htrace : ricciTensor (I := I) g x w w = ∑ i, b.repr (A (b i)) i := by
     rw [ricciTensor_apply, LinearMap.trace_eq_matrix_trace ℝ b]
@@ -46,22 +44,22 @@ theorem abs_ricciTensor_apply_le_finrank_mul_norm
   calc
     _ ≤ ∑ i, |b.repr (A (b i)) i| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
           (metricRm04At (I := I) (M := M) g x)) * g.inner x w w := by
       apply Finset.sum_le_sum
       intro i _
       have hu : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
       have hrepr : b.repr (A (b i)) i = g.inner x (A (b i)) (b i) := by
-        rw [Tensor0SBundle.basis_repr_eq_sum_inv_inner (I := I) g x b _ hinv]
-        simp [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric]
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x b _ hinv]
+        simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
       have heval : b.repr (A (b i)) i =
           metricRm04At (I := I) (M := M) g x
             (vec4 (I := I) (b i) w w (b i)) := by
         rw [hrepr]
         change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (b i) w w) (b i) = _
-        rw [g.symm, ← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_apply]
+        rw [g.symm, ← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_apply]
       rw [heval]
-      have h := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 4
+      have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x) (vec4 (I := I) (b i) w w (b i))
       have hprod : (∏ a : Fin 4,
           Real.sqrt (g.inner x ((vec4 (I := I) (b i) w w (b i)) a)
@@ -76,7 +74,7 @@ theorem abs_ricciTensor_apply_le_finrank_mul_norm
 
 theorem abs_ricciTensor_le_of_riemann_tensor_norm_le
     [I.Boundaryless] [T2Space M] (g : SmoothRiemannianMetric I M) {Rm : ℝ}
-    (hRm : ∀ x, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+    (hRm : ∀ x, Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x)) ≤ Rm)
     (x : M) (v : TangentSpace I x) :
     |ricciTensor (I := I) g x v v| ≤
@@ -90,11 +88,11 @@ theorem abs_ricciTensor_le_of_riemann_tensor_norm_le
     · exact (g.pos x v hv).le
   have hn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   have hcoef : (Module.finrank ℝ E : ℝ) *
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * Rm := by
     have h1 : (Module.finrank ℝ E : ℝ) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
           (metricRm04At (I := I) (M := M) g x)) ≤
         (Module.finrank ℝ E : ℝ) * Rm :=
       mul_le_mul_of_nonneg_left (hRm x) hn
@@ -118,7 +116,7 @@ theorem ricEndoRaisedFib_gQuadratic_le_of_riemannOp_bound
     g.inner x (ricEndoRaisedFib (I := I) g x v) (ricEndoRaisedFib (I := I) g x v) ≤
       ((Module.finrank ℝ E : ℝ) * C) ^ 2 * g.inner x v v := by
   classical
-  obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   let bE : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i => b (Fin.cast (show Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I x) from rfl) i)
   have hbE : ∀ i j : Fin (Module.finrank ℝ E),

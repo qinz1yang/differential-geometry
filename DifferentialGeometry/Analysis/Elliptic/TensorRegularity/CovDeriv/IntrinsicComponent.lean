@@ -12,16 +12,15 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -74,7 +73,7 @@ theorem tensorRSIntrinsicChartCLM_proj_eq_fderiv_component
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt_symmL
       (R := ℝ) hb_baseRS]
   rw [tensorRSChartE_section_repr_eq_tensorTrivProj (I := I) (M := M) g r s S α]
-  rw [tensorChartComponentRaw_partial_decomp (I := I) (M := M) g r s α S
+  rw [Spectral.Tensor.ChartTensor.Components.tensorChartComponentRaw_partial_decomp (I := I) (M := M) g r s α S
     hb_chart hb_int Idx Jdx (trivToE (I := I) α b v)]
 
 omit [CompleteSpace E] in
@@ -93,18 +92,18 @@ theorem tensorRSIntrinsicChartCLM_component_eq_euclidPartial
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           (tensorRSIntrinsicChartCLM (I := I) r s α S.toSection
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))) =
-      euclidPartial (E := E) k
-        (chartPushedRaw I α
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) k
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
     rw [hb_def]
     exact (extChartAt I α).right_inv hy_pre
@@ -116,24 +115,24 @@ theorem tensorRSIntrinsicChartCLM_component_eq_euclidPartial
     rw [TangentBundle.trivializationAt_baseSet]
     exact hb_chart
   rw [tensorRSIntrinsicChartCLM_proj_eq_fderiv_component (I := I) (M := M)
-    g r s S α Idx Jdx hb_chart hb_int (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)]
+    g r s S α Idx Jdx hb_chart hb_int (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)]
   have htriv_basis :
-      trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+      trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     change trivToE (I := I) α b
-        (trivFromE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) = _
-    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-  rw [htriv_basis, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply, hphi_b]
-  rw [euclidPartial_def]
+        (trivFromE (I := I) α b (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) = _
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
+  rw [htriv_basis, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply, hphi_b]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def]
   have hpushed_eq :
-      chartPushedRaw I α
+      Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) =ᶠ[𝓝 y]
         ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
             (extChartAt I α).symm) ∘ (toEuclidean (E := E)).symm) := by
     have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
     filter_upwards [hopen.mem_nhds hy] with z hz
-    exact chartPushedRaw_apply_of_mem (I := I) (M := M) α
+    exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
       (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) hz
   rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
   rw [(toEuclidean (E := E)).symm.comp_right_fderiv
@@ -141,7 +140,7 @@ theorem tensorRSIntrinsicChartCLM_component_eq_euclidPartial
       (extChartAt I α).symm) (x := y)]
   rfl
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv

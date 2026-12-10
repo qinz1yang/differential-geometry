@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Basic
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 @[expose] public section
 
 section
@@ -16,7 +18,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff
@@ -26,10 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lHamilton_ge_neg_scalar_div_of_ancient
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
@@ -54,7 +56,7 @@ theorem lHamilton_ge_neg_scalar_div_of_ancient
   linarith
 
 theorem lHamSq_ge_neg_sq_mul_scalar_of_ancient
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
@@ -66,8 +68,8 @@ theorem lHamSq_ge_neg_sq_mul_scalar_of_ancient
     (T : ℝ) (alpha : ℝ → M) {s : ℝ} (hs : s ≠ 0)
     (hregular : Iic (T - s ^ 2) ⊆ D.regular) :
     -(s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) ≤ lHamSq S T alpha s := by
-  let V : TangentSpace I (alpha s) := (2 * s)⁻¹ • lVelocity (I := I) alpha s
-  have hV : lVelocity (I := I) alpha s = (2 * s) • V := by
+  let V : TangentSpace I (alpha s) := (2 * s)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
+  have hV : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = (2 * s) • V := by
     dsimp only [V]
     rw [smul_smul, mul_inv_cancel₀ (mul_ne_zero (by norm_num) hs), one_smul]
   have h := mul_le_mul_of_nonneg_left
@@ -82,7 +84,7 @@ theorem lHamSq_ge_neg_sq_mul_scalar_of_ancient
     _ = s ^ 4 * lHamilton S T (s ^ 2) (alpha s) V := by ring
 
 theorem lK_ge_neg_lRegularizedAction_of_ancient
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
@@ -102,14 +104,14 @@ theorem lK_ge_neg_lRegularizedAction_of_ancient
     by_cases hs0 : s = 0
     · subst s
       have hspeed := metric_inner_self_nonneg (S.metric T) (alpha 0)
-        (lVelocity (I := I) alpha 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0)
       norm_num [lRegularizedLagrangian, lHamSq]
       exact hspeed
     have hspos : 0 < s := lt_of_le_of_ne hs.1 (Ne.symm hs0)
     have hbound := lHamSq_ge_neg_sq_mul_scalar_of_ancient S hS hcomplete hcurv hR T
       alpha hs0 (hregular s ⟨hspos, hs.2⟩)
     have hspeed : 0 ≤ (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) :=
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) :=
       metric_inner_self_nonneg _ _ _
     dsimp only [lRegularizedLagrangian]
     linarith
@@ -119,7 +121,7 @@ theorem lK_ge_neg_lRegularizedAction_of_ancient
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lK_energy_eq_of_geodesic
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (alpha : ℝ → M) {b : ℝ} (hb : 0 ≤ b)
     (hgeo : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b))
     (hcont : ContinuousOn (lRegularizedLagrangian S T alpha) (Icc 0 b))
@@ -132,7 +134,7 @@ theorem lK_energy_eq_of_geodesic
   linarith only [h]
 
 theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
@@ -156,7 +158,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
   have hGcont : ContinuousOn G (Icc 0 b) :=
     (continuousOn_id.mul hcont).sub (continuousOn_const.mul hactionCont)
   have hcurve : IsLRegularizedCurveOn S D T alpha (Ioo 0 b) (alpha 0)
-      ((1 / 2 : ℝ) • lVelocity (I := I) alpha 0) := by
+      ((1 / 2 : ℝ) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
     norm_num
@@ -182,7 +184,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
     have hHam := lHamSq_ge_neg_sq_mul_scalar_of_ancient S hS hcomplete hcurv hR T
       alpha (ne_of_gt hs.1) (hregular s hs)
     have hspeed := metric_inner_self_nonneg (S.metric (T - s ^ 2)) (alpha s)
-      (lVelocity (I := I) alpha s)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
     dsimp only [lRegularizedLagrangian]
     linarith
   have hanti : AntitoneOn G (Icc 0 b) := by
@@ -213,8 +215,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Set MeasureTheory Filter Function
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
@@ -224,7 +226,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientEndpointTopology : TopologicalSpace F.M := F.topology
 local instance ancientEndpointCharted : ChartedSpace H F.M := F.charted
@@ -237,35 +239,35 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {b : ℝ} (hb : 0 ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 b)) :
     b * lRegularizedLagrangian F.S 0 alpha b ≤ 3 * lRegularizedAction F.S 0 alpha 0 b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
     exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.metric t) x (by norm_num : 0 < 4)
       (F.S.rm04 t x) hx⟩
-  have hcomplete : ∀ t ∈ ancientTimeInterval.regular,
+  have hcomplete : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular,
       RiemannianMetricComplete (I := I) (F.S.metric t) :=
-    fun t ht => ⟨hF.complete t (ancientTimeInterval.regular_subset ht)⟩
-  have hR : ∀ t ∈ ancientTimeInterval.regular, ∀ x : F.M,
+    fun t ht => ⟨hF.complete t (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset ht)⟩
+  have hR : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular, ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro t ht x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
-    have h := hF.nonnegativeCurvatureOperator t (ancientTimeInterval.regular_subset ht) x n c v w
+    have h := hF.nonnegativeCurvatureOperator t (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset ht) x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
-  have hregular : ∀ s ∈ Ioo 0 b, Iic ((0 : ℝ) - s ^ 2) ⊆ ancientTimeInterval.regular := by
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
+  have hregular : ∀ s ∈ Ioo 0 b, Iic ((0 : ℝ) - s ^ 2) ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
     intro s hs t ht
-    rw [ancientTimeInterval_regular]
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular]
     exact lt_of_le_of_lt (mem_Iic.mp ht) (by nlinarith [sq_pos_of_pos hs.1])
   have hLag := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
   have hcont : ContinuousOn (lRegularizedLagrangian F.S 0 alpha) (Icc 0 b) := by
     apply hLag.comp (continuous_const.prodMk continuous_id).continuousOn
     intro r hr
-    change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr (sq_nonneg r)
+    change (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr (sq_nonneg r)
   exact lRegularizedLagrangian_mul_le_three_mul_action_of_ancient F.S F.isSolution hcomplete
     (ancientKappa_regularSlabBound_finrank F hF) hR 0 alpha hb hregular hgeo hcont
 
@@ -280,7 +282,7 @@ theorem scalar_le_three_mul_redLength_div_of_ancient
   have henergy := lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa F hF alpha
     halpha hsqrt.le (fun s hs => hgeo s ⟨hs.1, hs.2.le⟩)
   have hspeed := metric_inner_self_nonneg (F.S.metric (-tau)) (alpha (Real.sqrt tau))
-    (lVelocity (I := I) alpha (Real.sqrt tau))
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (Real.sqrt tau))
   rw [hcost] at henergy
   dsimp only [lRegularizedLagrangian] at henergy
   rw [Real.sq_sqrt htau.le, zero_sub] at henergy
@@ -299,7 +301,7 @@ section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood Set MeasureTheory
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood Set MeasureTheory
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -307,7 +309,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance tailScalarTopology : TopologicalSpace F.M := F.topology
 local instance tailScalarCharted : ChartedSpace H F.M := F.charted
@@ -319,7 +321,7 @@ theorem scalar_le_three_mul_action_div_cube_on_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {c s b : ℝ} (hc : 0 < c) (hcs : c ≤ s) (hsb : s ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 b)) :
     F.S.scalar (-(s ^ 2)) (alpha s) ≤
       3 * lRegularizedAction F.S 0 alpha 0 b / (2 * c ^ 3) := by
   have hs : 0 < s := hc.trans_le hcs
@@ -328,7 +330,7 @@ theorem scalar_le_three_mul_action_div_cube_on_tail_of_ancient
   have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     exact (hC (0 - r ^ 2) (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr (sq_nonneg r)) (alpha r)).1
   have hlag (r : ℝ) : 0 ≤ lRegularizedLagrangian F.S 0 alpha r := by
     change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
@@ -339,8 +341,8 @@ theorem scalar_le_three_mul_action_div_cube_on_tail_of_ancient
     apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
       (continuous_const.prodMk continuous_id).continuousOn
     intro r _
-    change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+    change (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   have hint : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
     hcont.intervalIntegrable_of_Icc (hs.le.trans hsb)
@@ -372,7 +374,7 @@ theorem scalar_le_twenty_four_mul_redLength_div_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau) :
     F.S.scalar (-(s ^ 2)) (alpha s) ≤

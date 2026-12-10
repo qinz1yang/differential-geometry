@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
@@ -20,7 +20,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} I ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} I DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -37,11 +37,11 @@ theorem AncientCylinderBranch.not_compactSpace
     exact (not_compactSpace_iff.mpr
       (inferInstance : NoncompactSpace ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ))) hc
   · obtain ⟨e, _⟩ := hantipodal.1
-    let _ : Nonempty SphereAntipodalQuotient :=
-      ⟨SphereAntipodalQuotient.proj (ProjectiveSpace.sphereEquator 0)⟩
+    let _ : Nonempty DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient :=
+      ⟨DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj (ProjectiveSpace.sphereEquator 0)⟩
     have hc := e.toHomeomorph.symm.compactSpace
     exact (not_compactSpace_iff.mpr
-      (inferInstance : NoncompactSpace (SphereAntipodalQuotient × ℝ))) hc
+      (inferInstance : NoncompactSpace (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ))) hc
   · obtain ⟨e, _⟩ := hdiagonal.1
     have hc := e.toHomeomorph.symm.compactSpace
     exact (not_compactSpace_iff.mpr
@@ -60,7 +60,6 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 section x_descaf_design_111_22
 
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -68,31 +67,30 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
 theorem euclideanFlatFlow_scalarBounded :
-    PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow 0 := by
+    PointedFlowScalarBounded (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow 0 := by
   intro t _ht x
   have h : euclideanFlatFlow.S.scalar t x = 0 := by
-    simp only [euclideanFlatFlow, SolutionFamily.const, SolutionFamily.scalar]
+    simp only [euclideanFlatFlow, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     exact DifferentialGeometry.Geometry.euclideanMetric_scalarCurvature x
   rw [h]
   exact ⟨le_rfl, le_rfl⟩
 
 theorem euclideanFlatFlow_scalarBounded_and_nonnegativeCurvatureOperator :
-    PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow 0 ∧
-      ∀ t : ℝ, PointedFlowNonnegativeCurvatureOperator (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow t :=
+    PointedFlowScalarBounded (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow 0 ∧
+      ∀ t : ℝ, PointedFlowNonnegativeCurvatureOperator (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow t :=
   ⟨euclideanFlatFlow_scalarBounded, euclideanFlatFlow_nonnegativeCurvatureOperator⟩
 
 theorem exists_scalarBounded_and_nonnegativeCurvatureOperator_of_isAncientKappaSolution
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) :
     (∃ C : ℝ, PointedFlowScalarBounded (I := I) F C) ∧

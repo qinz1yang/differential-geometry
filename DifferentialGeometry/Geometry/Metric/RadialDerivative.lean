@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -87,4 +87,4 @@ theorem fderiv_radialBilinearField_apply {a : ℝ → ℝ} {a' : ℝ} {x : E}
   rw [real_inner_comm v u, real_inner_comm w u]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

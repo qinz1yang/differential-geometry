@@ -12,7 +12,8 @@ noncomputable section
 open Set Function
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [TopologicalSpace Y]
@@ -55,7 +56,7 @@ theorem discarded_map_ext {Z : Type*} {f g : D → Z}
 
 variable (fCore : C({x : E.tubes.core // x ∉ E.retainedCore}, Y))
   (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(Manifold.ThreeBall, Y))
-  (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : Sphere 2),
+  (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
     fCap b (Manifold.sphereToThreeBall y) = fCore
       ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 y),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
@@ -288,9 +289,10 @@ theorem exists_unique_continuousMap_discarded_of_compact_core
     isCompact_iff_compactSpace.mp E.isClopen_retainedCore.isOpen.isClosed_compl.isCompact
   exact E.exists_unique_continuousMap_discarded_of_boundary_eq fCore fCap hboundary
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [TopologicalSpace Y]
@@ -298,7 +300,7 @@ variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D]
   (fCore : C({x : E.tubes.core // x ∉ E.retainedCore}, Y))
   (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(Manifold.ThreeBall, Y))
-  (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (s : Sphere 2),
+  (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
     fCap b (Manifold.sphereToThreeBall s) = fCore
       ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 s),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
@@ -353,4 +355,4 @@ theorem discardedDesc_surjective_of_cover
   · obtain ⟨b, x, rfl⟩ := mem_iUnion.mp hy
     exact ⟨E.discardedCap b.1 b.2 x, E.discardedDesc_cap fCore fCap hboundary b x⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.Topology.ThreeManifold.CutCapTopology

@@ -13,13 +13,13 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentif
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Bundle MeasureTheory
 open DifferentialGeometry.Geometry (IsConformalVectorField isConformalVectorField_conformalMetric_iff)
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,28 +36,28 @@ private theorem integral_laplacian_mul_divergence_eq_integral_scalarCurv_mul_act
     (u : C^∞⟮I, M; Real⟯)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : IsConformalVectorField g X) :
-    (∫ x, ΔG g u x * divergenceG g X x ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, scalarCurv g x * tangentSectionAction X u x
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, divergence_g_contMDiff g X⟩
+    (∫ x, ΔG g u x * divergenceG g X x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∫ x, scalarCurv g x * DirectionalDerivative.tangentSectionAction X u x
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
+  let μ := Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, DivergenceTheorem.Local.divergence_g_contMDiff g X⟩
   let R : C^∞⟮I, M; Real⟯ := ⟨scalarCurv g, scalarCurv_contMDiff g⟩
-  let a := tangentSectionAction X u
+  let a := DirectionalDerivative.tangentSectionAction X u
   let L := ΔG g u
-  let b := tangentSectionAction X R
+  let b := DirectionalDerivative.tangentSectionAction X R
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have ha : Continuous a := (tangentSectionAction_contMDiff X u.contMDiff).continuous
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
   have hb : Continuous b := (tangentSectionAction_contMDiff X R.contMDiff).continuous
-  have hP := integral_tangentSectionAction_mul_add_eq_neg g R.contMDiff u.contMDiff X
+  have hP := DivergenceTheorem.Global.integral_tangentSectionAction_mul_add_eq_neg g R.contMDiff u.contMDiff X
     (HasCompactSupport.of_compactSpace X)
   change (∫ x, b x * u x + R x * a x ∂μ) = -∫ x, R x * u x * d x ∂μ at hP
   have hPadd := integral_add (hi (hb.mul u.contMDiff.continuous)) (hi (R.contMDiff.continuous.mul ha))
   simp only [Pi.mul_apply] at hPadd
   rw [hPadd] at hP
-  have hgreen := green_second_integral_smul_laplacian_sub_eq_zero g u.contMDiff d.contMDiff
+  have hgreen := DivergenceTheorem.Green.green_second_integral_smul_laplacian_sub_eq_zero g u.contMDiff d.contMDiff
   change (∫ x, u x * ΔG g d x - d x * L x ∂μ) = 0 at hgreen
   have hde (x : M) : ΔG g d x = -(R x * d x) - b x := by
     have h := IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergence_of_finrank_eq_two g hn X hX x
@@ -89,23 +89,23 @@ private theorem integral_scalarCurv_mul_divergence_conformalMetric
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     (∫ x, Real.exp (2 * u x) *
       (scalarCurv (conformalMetric g u) x * divergenceG (conformalMetric g u) X x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      (∫ x, scalarCurv g x * divergenceG g X x ∂riemannianVolumeMeasure (I := I) (M := M) g) +
-      2 * (∫ x, scalarCurv g x * tangentSectionAction X u x ∂riemannianVolumeMeasure (I := I) (M := M) g) -
-      2 * (∫ x, ΔG g u x * divergenceG g X x ∂riemannianVolumeMeasure (I := I) (M := M) g) -
-      4 * ∫ x, ΔG g u x * tangentSectionAction X u x ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, divergence_g_contMDiff g X⟩
+      ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
+      (∫ x, scalarCurv g x * divergenceG g X x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) +
+      2 * (∫ x, scalarCurv g x * DirectionalDerivative.tangentSectionAction X u x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) -
+      2 * (∫ x, ΔG g u x * divergenceG g X x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) -
+      4 * ∫ x, ΔG g u x * DirectionalDerivative.tangentSectionAction X u x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
+  let μ := Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, DivergenceTheorem.Local.divergence_g_contMDiff g X⟩
   let R : C^∞⟮I, M; Real⟯ := ⟨scalarCurv g, scalarCurv_contMDiff g⟩
-  let a := tangentSectionAction X u
+  let a := DirectionalDerivative.tangentSectionAction X u
   let L := ΔG g u
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have ha : Continuous a := (tangentSectionAction_contMDiff X u.contMDiff).continuous
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
   have hdiv (x : M) : divergenceG (conformalMetric g u) X x = d x + 2 * a x := by
-    have h := divergence_conformalMetric g u (X := (X : (y : M) → TangentSpace I y)) (x := x) X.mdifferentiableAt
+    have h := DifferentialGeometry.Geometry.Metric.Conformal.divergence_conformalMetric g u (X := (X : (y : M) → TangentSpace I y)) (x := x) X.mdifferentiableAt
     change divergence (leviCivitaConnection (conformalMetric g u)) X.toFun x =
       divergence (leviCivitaConnection g) X.toFun x + (Module.finrank Real E : Real) *
         mvfderiv I (u : M → Real) x (X x) at h
@@ -122,7 +122,7 @@ private theorem integral_scalarCurv_mul_divergence_conformalMetric
     norm_num only [hn, Nat.cast_ofNat] at h
     exact h
   have hRu (x : M) : scalarCurv (conformalMetric g u) x * Real.exp (2 * u x) = R x - 2 * L x := by
-    rw [scalarCurv_conformalMetric_of_finrank_eq_two g u hn, laplacian_levi_eq g u.contMDiff x]
+    rw [DifferentialGeometry.Geometry.Metric.Conformal.scalarCurv_conformalMetric_of_finrank_eq_two g u hn, laplacian_levi_eq g u.contMDiff x]
     have hu : (⟨(u : M → Real), u.contMDiff⟩ : C^∞⟮I, M; Real⟯) = u := rfl
     rw [hu]
     have hexp : Real.exp (-(2 * u x)) * Real.exp (2 * u x) = 1 := by
@@ -161,26 +161,26 @@ theorem integral_inner_gradientFun_scalarCurv_conformalMetric
     (hX : IsConformalVectorField g X) :
     (∫ x, (conformalMetric g u).inner x
       (gradientFun (conformalMetric g u) (scalarCurv (conformalMetric g u)) x) (X x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
+      ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
       ∫ x, g.inner x (gradientFun g (scalarCurv g) x) (X x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, divergence_g_contMDiff g X⟩
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
+  let μ := Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, DivergenceTheorem.Local.divergence_g_contMDiff g X⟩
   let R : C^∞⟮I, M; Real⟯ := ⟨scalarCurv g, scalarCurv_contMDiff g⟩
-  let a := tangentSectionAction X u
+  let a := DirectionalDerivative.tangentSectionAction X u
   let L := ΔG g u
   have hbalance : (∫ x, L x * d x ∂μ) = ∫ x, R x * a x ∂μ :=
     integral_laplacian_mul_divergence_eq_integral_scalarCurv_mul_action g hn u X hX
   have hLa : (∫ x, L x * a x ∂μ) = 0 :=
-    integral_laplacian_mul_tangentSectionAction_eq_zero_of_conformal_of_finrank_eq_two hn g u X hX
-  have hIBP := integral_tangentSectionAction_eq_neg_integral_smul_divergence
+    DivergenceTheorem.integral_laplacian_mul_tangentSectionAction_eq_zero_of_conformal_of_finrank_eq_two hn g u X hX
+  have hIBP := DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (conformalMetric g u) (scalarCurv_contMDiff (conformalMetric g u)) X
     (HasCompactSupport.of_compactSpace X)
-  have hIBPg := integral_tangentSectionAction_eq_neg_integral_smul_divergence
+  have hIBPg := DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     g R.contMDiff X (HasCompactSupport.of_compactSpace X)
   simp_rw [inner_gradientFun]
-  change (∫ x, tangentSectionAction X (scalarCurv (conformalMetric g u)) x
-    ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) = ∫ x, tangentSectionAction X R x ∂μ
+  change (∫ x, DirectionalDerivative.tangentSectionAction X (scalarCurv (conformalMetric g u)) x
+    ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) = ∫ x, DirectionalDerivative.tangentSectionAction X R x ∂μ
   rw [hIBP, hIBPg, integral_conformalMetric_eq_integral_smul_exp]
   simp only [hn, Nat.cast_ofNat, smul_eq_mul]
   apply congrArg Neg.neg
@@ -193,4 +193,4 @@ theorem integral_inner_gradientFun_scalarCurv_conformalMetric
   simp only [mul_zero, sub_zero, add_sub_cancel_right]
   rfl
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

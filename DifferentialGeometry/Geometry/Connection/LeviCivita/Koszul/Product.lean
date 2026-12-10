@@ -97,9 +97,9 @@ theorem lineProductMetricForm_isCoercive
 
 theorem koszulCov_lineProduct
     (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (c : ℝ) (u v w : E × ℝ) :
-    MetricKoszul.koszulCov (lineProductMetricDerivative D c) v w u =
-      c * MetricKoszul.koszulCov D v.1 w.1 u.1 := by
-  simp only [MetricKoszul.koszul_cov_apply, lineProductMetricDerivative_apply]
+    Geodesic.Equation.koszulCov (lineProductMetricDerivative D c) v w u =
+      c * Geodesic.Equation.koszulCov D v.1 w.1 u.1 := by
+  simp only [Geodesic.Equation.koszul_cov_apply, lineProductMetricDerivative_apply]
   ring
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -107,30 +107,30 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
 theorem koszulVec_lineProduct
     (B : E →L[ℝ] E →L[ℝ] ℝ) (hB : IsCoercive B)
     (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (c : ℝ) (hc : 0 < c) (v w : E × ℝ) :
-    MetricKoszul.koszulVec (lineProductMetricForm_isCoercive B hB c hc)
+    Geodesic.Equation.koszulVec (lineProductMetricForm_isCoercive B hB c hc)
         (lineProductMetricDerivative D c) v w =
-      (MetricKoszul.koszulVec hB D v.1 w.1, 0) := by
+      (Geodesic.Equation.koszulVec hB D v.1 w.1, 0) := by
   apply (lineProductMetricForm_isCoercive B hB c hc).bilin_injective
   apply ContinuousLinearMap.ext
   intro u
   calc
-    _ = MetricKoszul.koszulCov (lineProductMetricDerivative D c) v w u :=
-      DFunLike.congr_fun (MetricKoszul.apply_koszul_vec
+    _ = Geodesic.Equation.koszulCov (lineProductMetricDerivative D c) v w u :=
+      DFunLike.congr_fun (Geodesic.Equation.apply_koszul_vec
         (lineProductMetricForm_isCoercive B hB c hc) (lineProductMetricDerivative D c) v w) u
-    _ = c * MetricKoszul.koszulCov D v.1 w.1 u.1 := koszulCov_lineProduct D c u v w
-    _ = c * B (MetricKoszul.koszulVec hB D v.1 w.1) u.1 :=
+    _ = c * Geodesic.Equation.koszulCov D v.1 w.1 u.1 := koszulCov_lineProduct D c u v w
+    _ = c * B (Geodesic.Equation.koszulVec hB D v.1 w.1) u.1 :=
       congrArg (fun a : ℝ => c * a)
-        (DFunLike.congr_fun (MetricKoszul.apply_koszul_vec hB D v.1 w.1) u.1).symm
-    _ = lineProductMetricForm B c (MetricKoszul.koszulVec hB D v.1 w.1, 0) u := by
+        (DFunLike.congr_fun (Geodesic.Equation.apply_koszul_vec hB D v.1 w.1) u.1).symm
+    _ = lineProductMetricForm B c (Geodesic.Equation.koszulVec hB D v.1 w.1, 0) u := by
       simp only [lineProductMetricForm_apply, zero_mul, add_zero]
 
 theorem koszulVec_lineProduct_scale_independent
     (B : E →L[ℝ] E →L[ℝ] ℝ) (hB : IsCoercive B)
     (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
     (c d : ℝ) (hc : 0 < c) (hd : 0 < d) (v w : E × ℝ) :
-    MetricKoszul.koszulVec (lineProductMetricForm_isCoercive B hB c hc)
+    Geodesic.Equation.koszulVec (lineProductMetricForm_isCoercive B hB c hc)
         (lineProductMetricDerivative D c) v w =
-      MetricKoszul.koszulVec (lineProductMetricForm_isCoercive B hB d hd)
+      Geodesic.Equation.koszulVec (lineProductMetricForm_isCoercive B hB d hd)
         (lineProductMetricDerivative D d) v w :=
   (koszulVec_lineProduct B hB D c hc v w).trans (koszulVec_lineProduct B hB D d hd v w).symm
 

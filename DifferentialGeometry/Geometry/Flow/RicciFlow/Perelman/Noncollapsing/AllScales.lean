@@ -26,19 +26,19 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def KappaNoncollapsedOnAllScales
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa : Real) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (kappa : Real) : Prop :=
   0 < kappa ∧
-    ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
-      (B : FlowMetricBall S t), B.IsRmControlled → B.IsKappaNoncollapsed kappa
+    ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D)
+      (B : Noncollapsing.FlowMetricBall S t), B.IsRmControlled → B.IsKappaNoncollapsed kappa
 
 theorem kappa_noncollapsed_on_all_scales_iff
-    {S : SolutionFamily (I := I) (M := M)} {kappa : Real} :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {kappa : Real} :
   KappaNoncollapsedOnAllScales S D kappa ↔
       0 < kappa ∧
-        ∀ rho : Real, 0 < rho → KappaNoncollapsedBelowScale S D kappa rho := by
+        ∀ rho : Real, 0 < rho → Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho := by
   constructor
   · rintro ⟨hkappa, hS⟩
     refine ⟨hkappa, ?_⟩
@@ -59,7 +59,7 @@ theorem kappa_noncollapsed_on_all_scales_iff
       linarith) hB
 
 theorem kappa_noncollapsed_on_all_scales_of_kappa_le
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {kappa kappa' : Real}
     (hS : KappaNoncollapsedOnAllScales S D kappa')
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
@@ -71,7 +71,7 @@ theorem kappa_noncollapsed_on_all_scales_of_kappa_le
   exact (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans hvol
 
 theorem parabolic_noncollapse_all_scales
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     {kappa : Real} (hS : KappaNoncollapsedOnAllScales S D kappa) :
     KappaNoncollapsedOnAllScales
@@ -102,11 +102,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -115,13 +115,13 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem SpatiallyKappaNoncollapsedBelowScale.restrictOpen
-    {S : SolutionFamily (I := I) (M := M)} {kappa rho : ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {kappa rho : ℝ}
     (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) (U : TopologicalSpace.Opens M)
     (hU : IsClosed (U : Set M)) :
     letI : SigmaCompactSpace U := hU.sigmaCompactSpace
@@ -129,7 +129,7 @@ theorem SpatiallyKappaNoncollapsedBelowScale.restrictOpen
   let : SigmaCompactSpace U := hU.sigmaCompactSpace
   refine ⟨h.1, ?_⟩
   intro t B hr hRm
-  let B' : FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
+  let B' : Noncollapsing.FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
   have hset : B'.set = (Subtype.val : U → M) '' B.set :=
     riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.metric t) U hU B.center B.radius
   have hpre : B.set = (Subtype.val : U → M) ⁻¹' B'.set := by
@@ -145,15 +145,15 @@ theorem SpatiallyKappaNoncollapsedBelowScale.restrictOpen
     have hsec : metricRm04 (I := I) (M := U) ((S.metric t).restrictOpen U) x =
         metricRm04 (I := I) (M := M) (S.metric t) x.val := by
       ext slots
-      have heq := metricRm04_restrictOpen_eval (I := I) (S.metric t) U x slots
+      have heq := RicciRestriction.metricRm04_restrictOpen_eval (I := I) (S.metric t) U x slots
       simp only [mfderiv_subtype_val_apply] at heq
       exact heq
-    have hnorm : FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) t x =
-        FlowMetricBall.rmNormSq S t x.val := by
+    have hnorm : Noncollapsing.FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) t x =
+        Noncollapsing.FlowMetricBall.rmNormSq S t x.val := by
       change normSq0S ((S.metric t).restrictOpen U) x 4
           (metricRm04 ((S.metric t).restrictOpen U) x) =
         normSq0S (S.metric t) x.val 4 (metricRm04 (S.metric t) x.val)
-      rw [normSq0S_restrictOpen_apply, hsec]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, hsec]
     simpa only [hnorm] using hRm x hx
   have hvol : B.volume = B'.volume := by
     have hmeas : MeasurableSet B'.set := by

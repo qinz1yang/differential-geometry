@@ -42,10 +42,8 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq_eq_tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -54,13 +52,12 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (eigenvectorSmooth)
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative (eigenvectorSmooth)
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -71,21 +68,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private noncomputable def scalarCombo
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ) :
     SmoothCcTensor g 0 0 :=
   ∑ i ∈ F, c i • eigenvectorSmooth (I := I) (M := M) g 0 0 i
 
 omit [BoundarylessManifold I M] in
 private lemma combo_hs
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
     (σ : ℝ) (hσ : 0 ≤ σ) :
-    ccTensorToHs (I := I) (M := M) g 0 σ
+    Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 σ
         (scalarCombo (I := I) (M := M) g F c) =
       ∑ i ∈ F, c i •
-        tensorHsBasisVec (I := I) (M := M)
+        Tensor.SobolevScale.tensorHsBasisVec (I := I) (M := M)
           (g := g) (r := 0) (s := 0) σ i := by
   rw [← ccToHsLin_apply]
   simp only [scalarCombo, map_sum, map_smul, ccToHsLin_apply,
@@ -94,8 +91,8 @@ private lemma combo_hs
 omit [BoundarylessManifold I M] in
 private lemma combo_val
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
     (x : M) :
     TensorRSField.scalar0
         (scalarCombo (I := I) (M := M) g F c).toSection x =
@@ -113,11 +110,11 @@ omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 open scoped Classical in
 private lemma basis_sum_coeff
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
-    (σ : ℝ) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
+    (σ : ℝ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :
     (∑ j ∈ F, c j •
-      tensorHsBasisVec (I := I) (M := M)
+      Tensor.SobolevScale.tensorHsBasisVec (I := I) (M := M)
         (g := g) (r := 0) (s := 0) σ j).coeff i =
       if i ∈ F then c i else 0 := by
   classical
@@ -126,8 +123,8 @@ private lemma basis_sum_coeff
       simp
   | @insert j F hj ih =>
       rw [Finset.sum_insert hj]
-      simp only [TensorHs.add_coeff, TensorHs.smul_coeff,
-        tensorHsBasisVec_coeff]
+      simp only [Tensor.SobolevScale.TensorHs.add_coeff, Tensor.SobolevScale.TensorHs.smul_coeff,
+        Tensor.SobolevScale.tensorHsBasisVec_coeff]
       by_cases hij : i = j
       · subst i
         rw [ih, ite_eq_right hj]
@@ -137,25 +134,25 @@ private lemma basis_sum_coeff
 omit [BoundarylessManifold I M] in
 private lemma combo_norm_sq
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
     (σ : ℝ) (hσ : 0 ≤ σ) :
-    ‖ccTensorToHs (I := I) (M := M) g 0 σ
+    ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 σ
         (scalarCombo (I := I) (M := M) g F c)‖ ^ 2 =
-      ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2 := by
+      ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2 := by
   rw [combo_hs (I := I) (M := M) g F c σ hσ,
-    TensorHs.norm_sq_eq_tsum]
+    Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
   rw [tsum_eq_sum (s := F) (f := fun i =>
-    tensorSobolevWeight (I := I) (M := M) i σ *
+    Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
       ((∑ j ∈ F, c j •
-        tensorHsBasisVec (I := I) (M := M)
+        Tensor.SobolevScale.tensorHsBasisVec (I := I) (M := M)
           (g := g) (r := 0) (s := 0) σ j).coeff i) ^ 2) ?_]
   · refine Finset.sum_congr rfl (fun i hi => ?_)
     rw [basis_sum_coeff (I := I) (M := M), ite_eq_left hi]
   · intro i hi
-    change tensorSobolevWeight (I := I) (M := M) i σ *
+    change Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
       ((∑ j ∈ F, c j •
-        tensorHsBasisVec (I := I) (M := M)
+        Tensor.SobolevScale.tensorHsBasisVec (I := I) (M := M)
           (g := g) (r := 0) (s := 0) σ j).coeff i) ^ 2 = 0
     rw [basis_sum_coeff (I := I) (M := M), ite_eq_right hi]
     ring
@@ -164,31 +161,31 @@ omit [BoundarylessManifold I M] in
 theorem scalar_diag_le
     (g : SmoothRiemannianMetric I M) :
     ∃ (q : ℕ) (B : ℝ), 0 ≤ B ∧
-      ∃ count : ℝ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0),
-        (∀ (Λ : ℝ) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0),
-          1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ →
+      ∃ count : ℝ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0),
+        (∀ (Λ : ℝ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0),
+          1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ →
             i ∈ count Λ) ∧
         (∀ (Λ : ℝ) (x : M),
           diagonalKernel (I := I) (M := M) g 0 0 (count Λ) x ≤
             B * Λ ^ q) := by
   classical
   let k : ℕ := Module.finrank ℝ E / 2 + 1
-  let count : ℝ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :=
+  let count : ℝ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :=
     fun Λ =>
-      (tensorEigenIdx_one_add_lambda_lt_finite
+      (Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite
         (I := I) (M := M) g 0 0 Λ).toFinset
   obtain ⟨C, hC, hpoint⟩ := scalar0_abs_le_hs (I := I) (M := M) g
   refine ⟨2 * k, C ^ 2, sq_nonneg C, count, ?_, ?_⟩
   · intro Λ i hi
-    change i ∈ (tensorEigenIdx_one_add_lambda_lt_finite
+    change i ∈ (Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite
       (I := I) (M := M) g 0 0 Λ).toFinset
-    rw [(tensorEigenIdx_one_add_lambda_lt_finite
+    rw [(Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite
       (I := I) (M := M) g 0 0 Λ).mem_toFinset]
     exact hi
   · intro Λ x
     by_cases hΛ : 1 < Λ
     · let F := count Λ
-      let c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ :=
+      let c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ :=
         fun i => TensorRSField.scalar0
           (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
       let S : ℝ := ∑ i ∈ F, (c i) ^ 2
@@ -212,47 +209,47 @@ theorem scalar_diag_le
         ring
       have hk_nonneg : (0 : ℝ) ≤ (k : ℝ) := by positivity
       have hpoint' :
-          S ≤ C * ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
+          S ≤ C * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
             (scalarCombo (I := I) (M := M) g F c)‖ := by
         have h := hpoint (scalarCombo (I := I) (M := M) g F c) x
         rw [hvalue, abs_of_nonneg hS] at h
         exact h
       have hpoint_sq :
           S ^ 2 ≤ C ^ 2 *
-            ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
+            ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
               (scalarCombo (I := I) (M := M) g F c)‖ ^ 2 := by
         have hright : 0 ≤ C *
-            ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
+            ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
               (scalarCombo (I := I) (M := M) g F c)‖ :=
           mul_nonneg hC (norm_nonneg _)
         have hsquare := pow_le_pow_left₀ hS hpoint' 2
         nlinarith
       have hnorm :
-          ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
+          ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
               (scalarCombo (I := I) (M := M) g F c)‖ ^ 2 ≤
             Λ ^ k * S := by
         rw [combo_norm_sq (I := I) (M := M) g F c (k : ℝ) hk_nonneg]
         unfold S
         calc
-          ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (k : ℝ) *
+          ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (k : ℝ) *
                 (c i) ^ 2 ≤
               ∑ i ∈ F, Λ ^ k * (c i) ^ 2 := by
             refine Finset.sum_le_sum (fun i hi => ?_)
             have hi_lt :
-                1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
-              change i ∈ (tensorEigenIdx_one_add_lambda_lt_finite
+                1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+              change i ∈ (Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite
                 (I := I) (M := M) g 0 0 Λ).toFinset at hi
-              rw [(tensorEigenIdx_one_add_lambda_lt_finite
+              rw [(Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite
                 (I := I) (M := M) g 0 0 Λ).mem_toFinset] at hi
               exact hi
             have hbase :
-                0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
+                0 ≤ 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by
               linarith [tensor_lambda_nonneg (I := I) (M := M) i]
             calc
-              tensorSobolevWeight (I := I) (M := M) i (k : ℝ) * (c i) ^ 2 =
-                  (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ k *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (k : ℝ) * (c i) ^ 2 =
+                  (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ k *
                     (c i) ^ 2 := by
-                      unfold tensorSobolevWeight
+                      unfold Tensor.SobolevScale.tensorSobolevWeight
                       rw [Real.rpow_natCast]
               _ ≤ Λ ^ k * (c i) ^ 2 :=
                 mul_le_mul_of_nonneg_right
@@ -278,7 +275,7 @@ theorem scalar_diag_le
         apply Finset.eq_empty_iff_forall_notMem.mpr
         intro i hi
         have hi_lt :
-            1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+            1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
           simpa only [count, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using hi
         exact (not_lt_of_ge
           (by linarith [tensor_lambda_nonneg (I := I) (M := M) i])) hi_lt
@@ -292,7 +289,7 @@ theorem scalar_diag_le
 omit [BoundarylessManifold I M] in
 theorem scalar_eigen_tail
     (g : SmoothRiemannianMetric I M) :
-    EigenvalueTailSummable (I := I) (M := M) g 0 0 := by
+    Intrinsic.MetricRealization.Reconstruction.EigenvalueTailSummable (I := I) (M := M) g 0 0 := by
   obtain ⟨q, B, hB, count, hmem, hkernel⟩ :=
     scalar_diag_le (I := I) (M := M) g
   exact eigenvalueTailSummable_of_countingBound (I := I) (M := M) g 0 0

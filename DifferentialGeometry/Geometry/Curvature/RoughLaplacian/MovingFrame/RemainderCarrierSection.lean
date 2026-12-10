@@ -6,24 +6,20 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
   (tensor0S_uncurry_cons_eval_orthonormal)
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -94,7 +90,7 @@ theorem pointwiseTensorCurv_toSection_eq_genuine_add_bracket_ofOrthonormal
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
       genuineThirdCurvFieldFib (I := I) (M := M) g s S x e w m +
         bracketThirdCurvFieldFib (I := I) (M := M) g s S x e w m := by
@@ -105,7 +101,7 @@ theorem pointwiseTensorCurv_toSection_eq_genuine_add_bracket_ofOrthonormal
   rw [tensor0S_uncurry_cons_eval_orthonormal (I := I) (M := M) g
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) e hexp w m]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) e hexp w m]
   rw [genuineThirdCurvFieldFib, bracketThirdCurvFieldFib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [tensor0S_curry_pointwiseTensorCurv_eq_genuine_add_obstruction
@@ -135,7 +131,7 @@ theorem genuineCurvPureRSubtracted_toSection_eq_covDeriv_add_bracket
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
               (genuineCurvPureRSubtracted (I := I) (M := M) g s S).toSection x)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
           genuineThirdCurvFieldFibCovDeriv (I := I) (M := M) g s S x e w m +
             bracketThirdCurvFieldFib (I := I) (M := M) g s S x e w m := by
@@ -146,17 +142,17 @@ theorem genuineCurvPureRSubtracted_toSection_eq_covDeriv_add_bracket
   have hsub : Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (genuineCurvPureRSubtracted (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-            (unitZeroSec (I := I) (M := M) x))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (genuineCurvatureOnlySection (I := I) (M := M) g s S).toSection x)
-            (unitZeroSec (I := I) (M := M) x))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) := by
     rw [genuineCurvPureRSubtracted_toSection]
     rw [show ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection -
@@ -166,13 +162,13 @@ theorem genuineCurvPureRSubtracted_toSection_eq_covDeriv_add_bracket
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x -
             (genuineCurvatureOnlySection (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x) -
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (genuineCurvatureOnlySection (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x) from
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from
       sub_apply _ _ _]
     rw [Tensor0SSpace.toModel_sub, sub_apply]
   rw [hsub]

@@ -15,11 +15,10 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -76,9 +75,9 @@ private theorem exists_lp_h1_hessian_cutoff_of_joint_partials
 
 theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -92,7 +91,7 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
     {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+      |Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
@@ -156,11 +155,10 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -176,9 +174,9 @@ private local instance : MeasurableSpace EuStd :=
 
 theorem IsWeakEvolutionSolution.exists_timeH1_weighted_hessian_dual
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -192,7 +190,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_weighted_hessian_dual
     {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+      |Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
@@ -253,9 +251,9 @@ theorem IsWeakEvolutionSolution.exists_timeH1_weighted_hessian_dual
 
 theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_mass_dual
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -269,7 +267,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_mass_dual
     {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+      |Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}

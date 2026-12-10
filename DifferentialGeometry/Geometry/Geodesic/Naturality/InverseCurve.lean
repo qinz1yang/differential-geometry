@@ -25,7 +25,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality
 
 variable {E F H H' M N X Q : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -68,7 +68,7 @@ theorem exists_inverse_curve_lift
     (hcusp : ∀ t, Φ.symm (γ t) ∈ χ.target)
     (z₀ : X) (hz₀ : cover z₀ = χ.symm (Φ.symm (γ 0))) (s : Set ℝ)
     (hγ : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : IsGeodesicOn gTarget γ s)
+    (hgeo : Equation.IsGeodesicOn gTarget γ s)
     (hunit : ∀ t ∈ s,
       gTarget.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1) :
     let S : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
@@ -77,13 +77,13 @@ theorem exists_inverse_curve_lift
     let hqU : IsLocalDiffeomorph J I ∞ qU := fun x =>
       isLocalDiffeomorphAt_subtypeCodRestrict (fun y => y.property)
         ((isLocalDiffeomorph_comp hq (isLocalDiffeomorph_subtype_val U)) x)
-    let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+    let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
     ∃ ℓ : C(ℝ, U),
       (ℓ 0 : X) = z₀ ∧
       (∀ t, cover (ℓ t) = χ.symm (Φ.symm (γ t))) ∧
       (∀ t, q (ℓ t) = Φ.symm (γ t)) ∧
       (∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ) J ∞ ℓ t) ∧
-      IsGeodesicOn h ℓ s ∧
+      Equation.IsGeodesicOn h ℓ s ∧
       (∀ t ∈ s, h.inner (ℓ t) (mfderiv 𝓘(ℝ, ℝ) J ℓ t 1)
         (mfderiv 𝓘(ℝ, ℝ) J ℓ t 1) = 1) := by
   let β : C(ℝ, M) := ⟨fun t => Φ.symm (γ t), by
@@ -117,7 +117,7 @@ theorem exists_inverse_curve_lift
   have hqU : IsLocalDiffeomorph J I ∞ qU := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun y => y.property)
       ((isLocalDiffeomorph_comp hq (isLocalDiffeomorph_subtype_val U)) x)
-  let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+  let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
   have hzU (t : ℝ) : z t ∈ U := by
     change q (z t) ∈ Φ.source
     rw [hqz]
@@ -144,16 +144,16 @@ theorem exists_inverse_curve_lift
       rw [mfderiv_comp_apply x (hfS.contMDiff.mdifferentiableAt (by simp))
         (hqU.contMDiff.mdifferentiableAt (by simp)), hfSderiv]
     change (localPullMetric _ qU hqU).inner x v w = _
-    rw [localPullMetric_inner, PartialDiffeomorph.pullbackMetricOn_inner, hd, hd]
+    rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, hd, hd]
     rfl
   have hFℓ : (fun t => F (ℓ t)) = γ := by
     funext t
     change Φ (q (z t)) = γ t
     rw [hqz]
     exact Φ.right_inv (htarget t)
-  have hgeolift : IsGeodesicOn h ℓ (s) := by
+  have hgeolift : Equation.IsGeodesicOn h ℓ (s) := by
     intro t ht
-    apply geoEq_of_map_localIso h gTarget hF hmetric ℓ t (hℓsm t ht)
+    apply LocalIsometry.geoEq_of_map_localIso h gTarget hF hmetric ℓ t (hℓsm t ht)
     simpa only [hFℓ] using hgeo t ht
   have hunitlift (t : ℝ) (ht : t ∈ s) :
       h.inner (ℓ t) (mfderiv 𝓘(ℝ, ℝ) J ℓ t 1) (mfderiv 𝓘(ℝ, ℝ) J ℓ t 1) = 1 := by
@@ -173,4 +173,4 @@ theorem exists_inverse_curve_lift
           (hunit t ht))
   exact ⟨ℓ, hzbase, hzpoint, hqz, hℓsm, hgeolift, hunitlift⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Naturality

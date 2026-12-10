@@ -233,13 +233,12 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-local instance WeakEquation.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance ClosedCell.WeakEquation.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -255,7 +254,7 @@ local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
 theorem exists_closedCell_lp_weighted_weak_equation
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -290,11 +289,11 @@ theorem exists_closedCell_lp_weighted_weak_equation
           ((fun x => b + r • x) ⁻¹' Ω)) ∧
         ∀ φ : ℝ × W → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
           HasCompactSupport φ → tsupport φ ⊆ J ×ˢ ((fun x => b + r • x) ⁻¹' Ω) →
-          (∫ q, MetricExtension.densityOnEuclid
-              ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 *
+          (∫ q, Elliptic.densityOnEuclid
+              ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 *
             Uh q * fderiv ℝ φ q (1, 0) ∂ν) =
-            (∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
-                ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 *
+            (∑ j, ∫ q, (∑ i, Elliptic.weightedInvGramOnEuclid
+                ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 *
               Kh i q) * fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν) -
             ∫ q, Fh q * φ q ∂ν := by
   intro b Ψ Q hΩ p U F K hspatial hweak ν
@@ -310,16 +309,16 @@ theorem exists_closedCell_lp_weighted_weak_equation
   · simpa only [abs_of_pos (pow_pos hr _)] using hF
   · intro φ hφ hφc hφs
     have hρ (q : ℝ × W) (hq : q.2 ∈ (fun x => b + r • x) ⁻¹' Ω) :
-        MetricExtension.densityOnEuclid
-            ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 =
+        Elliptic.densityOnEuclid
+            ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 =
           δ * ρ (S q) := by
       rw [hδ]
       exact MetricExtension.densityOnEuclid_closedCellPullbackMetricFamily_affine
         D g Φ c hr hsource q.1 α hα (hΩ hq)
     have hA (q : ℝ × W) (hq : q.2 ∈ (fun x => b + r • x) ⁻¹' Ω)
         (i j : Fin (Module.finrank ℝ V)) :
-        MetricExtension.weightedInvGramOnEuclid
-            ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 =
+        Elliptic.weightedInvGramOnEuclid
+            ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 =
           (δ / r ^ 2) * A i j (S q) := by
       rw [hδ]
       exact MetricExtension.weightedInvGramOnEuclid_closedCellPullbackMetricFamily_affine
@@ -329,8 +328,8 @@ theorem exists_closedCell_lp_weighted_weak_equation
       image_eq_zero_of_notMem_tsupport (f := fun x : ℝ × W => fderiv ℝ φ x v)
         (fun h => hq (hφs ((tsupport_fderiv_apply_subset ℝ v) h)).2)
     have hleft :
-        (∫ q, MetricExtension.densityOnEuclid
-            ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 *
+        (∫ q, Elliptic.densityOnEuclid
+            ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α q.2 *
           Uh q * fderiv ℝ φ q (1, 0) ∂ν) =
           ∫ q, (δ * ρ (S q)) * Uh q * fderiv ℝ φ q (1, 0) ∂ν := by
       apply integral_congr_ae
@@ -340,8 +339,8 @@ theorem exists_closedCell_lp_weighted_weak_equation
       · rw [hρ q hq]
       · simp only [hzero q hq (1, 0), mul_zero]
     have hright (j : Fin (Module.finrank ℝ V)) :
-        (∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
-            ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 *
+        (∫ q, (∑ i, Elliptic.weightedInvGramOnEuclid
+            ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric q.1) α i j q.2 *
           Kh i q) * fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν) =
           ∫ q, (∑ i, (δ / r ^ 2 * A i j (S q)) * Kh i q) *
             fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν := by

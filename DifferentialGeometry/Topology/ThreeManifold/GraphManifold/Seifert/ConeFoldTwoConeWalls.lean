@@ -12,9 +12,9 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -272,7 +272,7 @@ theorem mem_wallSetOneC_of_wall {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.re = 
   have hd := σ.mem_domOne_of_mem_triangle hz hzv
   refine Or.inr ⟨hd, ?_, ?_⟩
   · rw [σ.discOne_of_wallOne hx hz.1]
-    simp only [discAngle, ofReal_im, halfArg_zero, abs_zero]
+    simp only [discAngle, ofReal_im, Analysis.Complex.halfArg_zero, abs_zero]
     exact σ.foldPhiA_pos h₁ h₂
   · by_cases h1 : σ.etaOne z < σ.foldH
     · exact Or.inl h1
@@ -364,7 +364,7 @@ theorem foldE₂_wall_one_re {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ
       rw [he]; exact σ.im_le_etaTwoC hθ hd0)
     linarith
   rw [σ.foldE₂_of_inf hθ h2.le h1 hL, cornerInfC, angleInfC, σ.blendWeight_eq_one hb,
-    angleOneInf, σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
+    angleOneInf, σ.bridgeOne_im_of_wallOne hwall, Analysis.Complex.negHalfArg_zero]
   simp only [sub_self, zero_mul, one_mul, zero_add, Complex.exp_pi_mul_I, mul_neg, mul_one,
     neg_re, ofReal_re]
   linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -398,7 +398,7 @@ theorem foldE₂_wall_zero_re {p q : ℕ} (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ �
       rw [σ.etaTwo_eq_of_cone hθ, he]; exact σ.im_le_etaOne hd1)
     linarith
   rw [σ.foldE₂_of_inf hθ h2 h1.le hL, cornerInfC, angleInfC, σ.blendWeight_eq_zero hb,
-    angleZeroInfC, σ.bridgeZeroC_im_of_wallZero hθ hz.1 hx, halfArg_zero]
+    angleZeroInfC, σ.bridgeZeroC_im_of_wallZero hθ hz.1 hx, Analysis.Complex.halfArg_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, ofReal_zero, Complex.exp_zero, mul_one,
     ofReal_re]
   linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -449,6 +449,6 @@ theorem foldE₂_wall_two_re {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ : �
 
 end Values
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

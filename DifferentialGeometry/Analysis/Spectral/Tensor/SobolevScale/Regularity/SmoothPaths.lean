@@ -23,19 +23,15 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators RealInnerProductSpace InnerProductSpace
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,22 +50,22 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem oneCc_apply (g : SmoothRiemannianMetric I M)
     (x : M) (A : Tensor0SSpace 0 I x) :
     (oneCc (I := I) (M := M) g).toSection x A = A := by
-  simp only [oneCc, scalarCc, tensorRSField_smulByFun_apply]
+  simp only [oneCc, scalarCc, Coordinates.tensorRSField_smulByFun_apply]
   change
     (((1 : ℝ) •
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x) A) = A
   rw [one_smul]
-  rw [Tensor0SField.toRS0_apply, tensor0SSpaceEvalScalar_smul_one0 (I := I) (M := M)]
+  rw [Coordinates.Field.Tensor0SField.toRS0_apply, tensor0SSpaceEvalScalar_smul_one0 (I := I) (M := M)]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c : ℕ)
     (Phi : SmoothCcTensor g 0 c) :
-    operatorFieldApply (I := I) (M := M) g 0 c Phi (oneCc (I := I) (M := M) g) = Phi := by
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 0 c Phi (oneCc (I := I) (M := M) g) = Phi := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldApplication_toSection]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
   apply ContinuousLinearMap.ext
   intro A
   rw [ContinuousLinearMap.comp_apply, oneCc_apply (I := I) (M := M)]
@@ -77,9 +73,9 @@ private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c
 omit [BoundarylessManifold I M] in
 theorem ccHs_eq_smoothHs (g : SmoothRiemannianMetric I M) (sigma : ℝ)
     (Phi : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 sigma Phi =
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 sigma Phi =
       smoothCcToTensorHs (I := I) (M := M) g sigma Phi := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rfl
 
@@ -94,8 +90,8 @@ theorem smoothHs_path_cd
       ((Set.univ : Set M) ×ˢ S)) :
     ContDiffOn ℝ ∞
       (fun t => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)) S := by
-  let U : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
-    ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
+  let U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
       (oneCc (I := I) (M := M) g)
   have h := appHs_path_cd (I := I) (M := M) g 0 2 n Phi hS hPhi U
   have hpath :
@@ -134,8 +130,8 @@ theorem smoothHs_deriv
     exists_timeDerivative_appHs (I := I) (M := M) g 0 2 Phi hS hPhi
   refine ⟨dPhi, hdPhi, hcomp, ?_⟩
   intro n t ht
-  let U : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
-    ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
+  let U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
       (oneCc (I := I) (M := M) g)
   have happ := hderiv n t ht U
   have hpath :

@@ -42,9 +42,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.DimensionTwo
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -57,14 +57,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_tensor_evolution
     [CompactSpace M] [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
       ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
       (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
-    (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Mf : ℝ → Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) :
     ∀ t ∈ Ioo 0 T, ∀ x (v : Fin 2 → TangentSpace I x),
@@ -82,7 +82,7 @@ theorem surfaceFlow_tracelessHess_tensor_evolution
   set a1 := v 1
   have hv : v = ![a0, a1] := by funext i; fin_cases i <;> rfl
   have hv2 : v = vec2 a0 a1 := by funext i; fin_cases i <;> rfl
-  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
   have hMform : ∀ s ∈ Ioo 0 T, Mf s x v =
       hessFun (S.metric s) (f s) x a0 a1 -
         (S.scalar s x - 1 / (Tst - s)) / 2 * (S.metric s).inner x a0 a1 := by
@@ -136,7 +136,7 @@ theorem surfaceFlow_tracelessHess_tensor_evolution
     funext y
     rw [hfeq t ht y]
     ring
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
   have hin : ∀ i, metricTraceInput (b i) (b i) v = ![b i, b i, a0, a1] := by
     intro i; rw [hv]; funext k; fin_cases k <;> rfl
   have hin' : ∀ i, metricTraceInput (b i) (b i) ![a0, a1] = ![b i, b i, a0, a1] := by
@@ -165,8 +165,8 @@ theorem surfaceFlow_tracelessHess_tensor_evolution
     funext y; ring
   rw [hftfun, hessFun_add_mul_add_const g hRsm (f t).contMDiff]
   have hric : S.ricciAt t x (vec2 a0 a1) = S.scalar t x / 2 * g.inner x a0 a1 := by
-    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
-      SolutionFamily.scalar, SolutionFamily.scalar, hgdef]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hgdef]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim _ _ _
   rw [hric]
   have hRf : (fun y => metricScalarAt (S.metric t) y) = S.scalar t := rfl

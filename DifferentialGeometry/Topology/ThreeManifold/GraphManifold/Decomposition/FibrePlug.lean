@@ -16,8 +16,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -38,7 +38,7 @@ private theorem plugMatching_apply (t : Torus) : plugMatching t = (t.2, t.1) := 
   change linearTorusMap !![0, 1; 1, 0] t = _
   simp [linearTorusMap]
 
-abbrev plugCone : ConeFilling := Merge.sectionFilling 0
+abbrev plugCone : ConeFilling := Seifert.sectionFilling 0
 
 def plugRightMatched :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3)
@@ -59,15 +59,15 @@ private theorem collarReversing_of_base {C : CompactCarrier.{u}}
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
     (h0 : Orientation.map (Fin 3)
-      (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource torusBase)).symm
-      (C.orientation.orientation (l (torusBase, halfZero))) =
+      (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)).symm
+      (C.orientation.orientation (l (DehnFilling.torusBase, halfZero))) =
       -Orientation.map (Fin 3)
-        (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource torusBase)).symm
-        (C.orientation.orientation (r (torusBase, halfZero)))) :
+        (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)).symm
+        (C.orientation.orientation (r (DehnFilling.torusBase, halfZero)))) :
     ReversesBoundaryOrientation C l r := by
   obtain ⟨OL, hOL⟩ := exists_surgeryHalfCollarOrientation l hl
   obtain ⟨OR, hOR⟩ := exists_surgeryHalfCollarOrientation r hr
-  let p0 : surgeryHalfDomain := ⟨(torusBase, halfZero), zero_mem_halfCollarSource torusBase⟩
+  let p0 : surgeryHalfDomain := ⟨(DehnFilling.torusBase, halfZero), zero_mem_halfCollarSource DehnFilling.torusBase⟩
   have he0 : OL.orientation p0 = OR.opposite.orientation p0 := by
     change OL.orientation p0 = -OR.orientation p0
     rw [← boundaryPort_orientation_symm l hl OL hOL p0,
@@ -109,7 +109,7 @@ abbrev plugComponents (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
   interior_connected := plugCone.filledComponents.{u}.interior_connected
 
 def plugExternal (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
-    BoundaryTori (plugCutCarrier O) 2 where
+    Geometrization.GraphPresentation.BoundaryTori (plugCutCarrier O) 2 where
   collar := plugCone.cutExternal.collar
   source_eq := plugCone.cutExternal.source_eq
   boundary_zero := plugCone.cutExternal.boundary_zero
@@ -119,11 +119,11 @@ private theorem exists_plugCutOrientation :
     ∃ O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3,
       ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar plugRightMatched := by
   let C := plugCutCarrier plugSolidOrientation
-  let p := (torusBase, halfZero)
+  let p := (DehnFilling.torusBase, halfZero)
   let L := carrierSurgeryPatchTangentEquiv plugCone.leftCollar
-    (plugCone.leftCollar_source.symm ▸ zero_mem_halfCollarSource torusBase)
+    (plugCone.leftCollar_source.symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)
   let R := carrierSurgeryPatchTangentEquiv plugRightMatched
-    (plugRightMatched_source.symm ▸ zero_mem_halfCollarSource torusBase)
+    (plugRightMatched_source.symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)
   let a := Orientation.map (Fin 3) L.symm (C.orientation.orientation (plugCone.leftCollar p))
   let b := -Orientation.map (Fin 3) R.symm (C.orientation.orientation (plugRightMatched p))
   rcases a.eq_or_eq_neg b (by
@@ -150,7 +150,7 @@ def plugGluing : BoundaryGluing ConeFilling.FilledCut.{u} (Fin 1) :=
 
 def plugPairing (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
-      plugRightMatched) : TorusPairing (plugCutCarrier O) where
+      plugRightMatched) : Geometrization.GraphPresentation.TorusPairing (plugCutCarrier O) where
   count := 1
   gluing := plugGluing
   leftParam j := plugCone.leftParam
@@ -251,7 +251,7 @@ def plugTorus : TorusPresentation (((plugShrunkPairing OC hOC hδ hδ1)).surgery
     (Function.const (Fin ((plugShrunkPairing OC hOC hδ hδ1)).count) 1) (Function.const (Fin
       ((plugShrunkPairing OC hOC hδ hδ1)).count) 0)
     (Function.const (Fin 2) 0) (plugLeft_owned OC hOC) (plugRight_owned OC hOC)
-    (TorusPairing.surgeryShrink_external_owned (plugExternal OC) hδ hδ1 (plugComponents OC)
+    (Geometrization.GraphPresentation.TorusPairing.surgeryShrink_external_owned (plugExternal OC) hδ hδ1 (plugComponents OC)
       (Function.const (Fin 2) 0) plugExternal_owned)
 
 def plugHostPortFun (j : Fin 3) : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide
@@ -344,7 +344,7 @@ theorem exists_fibrePlug :
   let C := plugCutCarrier OC
   let D : C.Components := plugComponents OC
   let P := plugPairing OC hOC
-  let E0 : BoundaryTori C 2 := plugExternal OC
+  let E0 : Geometrization.GraphPresentation.BoundaryTori C 2 := plugExternal OC
   obtain ⟨δ, hδ, hδ1, hs, hex⟩ :=
     P.exists_surgeryCommonShrink E0 (plugBoundary_disjoint OC hOC)
   let S := P.shrink hδ hδ1
@@ -360,10 +360,10 @@ theorem exists_fibrePlug :
   let E := plugElementary OC hOC hδ hδ1 hs hex hpatch O ho
   refine ⟨W, E, ⟨0, by change 0 < 1; decide⟩, rfl, rfl, rfl, rfl, ?_, ?_⟩
   · refine ⟨rfl, rfl, ?_⟩
-    change PrimitiveSlope.delta (torusUnit plugMatching • meridianSlope) fiberSlope = 0
+    change DehnFilling.PrimitiveSlope.delta (torusUnit plugMatching • meridianSlope) fiberSlope = 0
     rw [plugMatching, torusUnit_linearTorusDiffeomorph]
-    change (slopeDet (smulVec !![0, 1; 1, 0] (1, 0)) (0, 1)).natAbs = 0
-    norm_num [smulVec, slopeDet]
+    change (DifferentialGeometry.Topology.FundamentalGroup.slopeDet (DehnFilling.smulVec !![0, 1; 1, 0] (1, 0)) (0, 1)).natAbs = 0
+    norm_num [DehnFilling.smulVec, DifferentialGeometry.Topology.FundamentalGroup.slopeDet]
   · change plugMatching = linearTorusDiffeomorph (torusUnit plugMatching)
     rw [plugMatching, torusUnit_linearTorusDiffeomorph]
 

@@ -11,16 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -54,7 +52,7 @@ theorem gafCloudEnlarged_fullMarker_two (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   exact ⟨.inr (.inl j), hj⟩
 
 theorem gafStage_select (hΔ : 0 ≤ Δ) (st : Fin 3)
-    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x) :
     ∀ x ∈ gafCloud L Z st, (gafStageQ L Z st).starProjection (cgpGlobalMap L Z (sel x)) = x := by
   intro x hx

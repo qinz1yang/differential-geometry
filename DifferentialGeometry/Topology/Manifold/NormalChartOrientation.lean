@@ -129,7 +129,7 @@ theorem det_fderiv_mul_pos_of_hasNormalSideFlipAt
     rw [hx, PartialDiffeomorph.symm_apply_apply φ₁ hxs, L.apply_symm_apply]
   have hlocal : IsLocalDiffeomorphAt 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E × ℝ) 1
       ψ.toOpenPartialHomeomorph (0, 0) :=
-    (DifferentialGeometry.PartialDiffeomorph.ofLE ψ (by simp : (1 : ℕ∞ω) ≤ ∞)).isLocalDiffeomorphAt
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE ψ (by simp : (1 : ℕ∞ω) ≤ ∞)).isLocalDiffeomorphAt
       _ _ _ hψ0
   have hψpos := OpenPartialHomeomorph.det_fderiv_pos_of_hasNormalSideFlipAt
     ψ.toOpenPartialHomeomorph hlocal hfix hside

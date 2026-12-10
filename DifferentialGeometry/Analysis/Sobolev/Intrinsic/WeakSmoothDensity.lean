@@ -17,9 +17,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -50,7 +50,7 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
   simpa only [neg_one_mul, eNorm_neg, eNorm_one, one_mul] using
     (congrArg (fun a => a + Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x)) hneg).le
 
-theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
+theorem Lp.HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     [NeZero (Module.finrank ℝ E)] {g : SmoothRiemannianMetric I M}
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -84,7 +84,7 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     pow_le_pow_of_le_one (by positivity) (by norm_num) h
   have hex (n : ℕ) : ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ v ∧
       Chart.wkpNormChart (I := I) 1 2 (fun x => u₀ x - v x) ≤ δ n := by
-    obtain ⟨v, hv, hbound⟩ := Chart.contMDiff_dense_in_WkpChart hp hp_top hu₀chart
+    obtain ⟨v, hv, hbound⟩ := Approximation.Density.contMDiff_dense_in_WkpChart hp hp_top hu₀chart
       (show 0 < (2 : ℝ)⁻¹ ^ n by positivity)
     refine ⟨v, hv, ?_⟩
     simpa only [δ, ENNReal.ofReal_pow (by positivity : (0 : ℝ) ≤ 2⁻¹),
@@ -178,4 +178,4 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     filter_upwards [heq] with x hx
     rw [hV, hx]
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

@@ -11,10 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Noncollapsing
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -26,11 +25,11 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem fixed_ball_moving_rm_control
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
@@ -38,7 +37,7 @@ theorem fixed_ball_moving_rm_control
     (y : M)
     (hy : riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center y <
       ENNReal.ofReal (B.radius / 2))
-    (t : RealTimeInterval.FlowTime D)
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (ht : (t : ℝ) ∈ Icc ((time : ℝ) - B.radius ^ 2 / 2) (time : ℝ)) :
     ∃ C : FlowMetricBall S t,
       C.center = y ∧

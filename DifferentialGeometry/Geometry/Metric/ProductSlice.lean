@@ -169,8 +169,8 @@ theorem riemannianEDistOf_sliceFst_le
 
 namespace RiemannianMetricComplete
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem sliceFst
     [SigmaCompactSpace M] [SigmaCompactSpace N]
     (g : SmoothRiemannianMetric (I.prod J) (M × N)) (y : N)

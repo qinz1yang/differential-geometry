@@ -152,7 +152,7 @@ theorem dist_coe_eq_norm (a b : ℝ) :
   congr 2
   ring
 
-theorem wmo_oscillation {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+theorem wmo_oscillation {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     {x : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
     (hx : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |x i - x j - m|)
     (hfix : ∀ j, σ ((x j : ℝ) : loopCircle) = ((x j : ℝ) : loopCircle))

@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingRea
 
 open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -22,7 +21,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped BigOperators Manifold ContDiff
 
 def ricciSq3 (Ric : Fin 3 -> Fin 3 -> Real) (i j : Fin 3) : Real :=
@@ -345,7 +344,7 @@ theorem exists_nullOrthonormalBasis3At
     (hdim : Module.finrank Real (TangentSpace I x) = 3) (hv : v ≠ 0) :
     Nonempty (NullOrthonormalBasis3At (I := I) g x v) := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let core : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let _ := core
   let normedAddCommGroup : NormedAddCommGroup (TangentSpace I x) :=
@@ -366,9 +365,9 @@ theorem exists_nullOrthonormalBasis3At
     intro i j
     have hinner :
         Inner.inner Real (e i) (e j) = D.inner (e i) (e j) :=
-      MetricFiberData.toCore_inner D (e i) (e j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (e i) (e j)
     change g.inner x (basis i) (basis j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (e i) (e j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
     rw [← hinner]
@@ -406,7 +405,7 @@ theorem metricTrace_metric3
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis) :
     metricTracePair0SAt (I := I) g
         (metricTensorField (I := I) g x) = 3 := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   have horth' :
@@ -428,7 +427,7 @@ theorem shiftScalar_add_g
         (A + c • metricTensorField (I := I) g x) =
       shiftScalar3At (I := I) (M := M) δ g A +
         (3 * c) / (1 - 3 * δ) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   have horth' :
@@ -443,7 +442,7 @@ theorem shiftScalar_add_g
   norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3,
     metricTensorField_apply,
     horth', vec2, DifferentialGeometry.Geometry.Curvature.vec2,
-    add_apply, Tensor0SBundle.Tensor0SSpace.smul_apply,
+    add_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul]
   ring
 
@@ -462,7 +461,7 @@ theorem shiftRic_add_g
     intro h'
     apply hden
     nlinarith
-  apply ext0S_basis (I := I) basis
+  apply DifferentialGeometry.Geometry.TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   simp [shiftRic3At, shiftScalar_add_g (I := I) (M := M) basis horth A]
   field_simp [hden, hden']
@@ -480,7 +479,7 @@ theorem shiftScalar3At_pinch
           metricTensorField (I := I) g x) =
       metricTracePair0SAt (I := I) g Ric := by
   let R : Real := metricTracePair0SAt (I := I) g Ric
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   have hR :
@@ -503,7 +502,7 @@ theorem shiftScalar3At_pinch
   norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3,
     metricTensorField_apply,
     horth', vec2, DifferentialGeometry.Geometry.Curvature.vec2,
-    Tensor0SBundle.Tensor0SSpace.sub_apply, Tensor0SBundle.Tensor0SSpace.smul_apply,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul]
   field_simp [hden]
 
@@ -534,7 +533,7 @@ theorem shiftScalar3At_of_shiftBlock
     (hreal : Tensor02RealizesRawAt (I := I) (M := M) Araw x A)
     (hblock : ShiftBlockAt (I := I) (M := M) g Araw x basis a b c) :
     shiftScalar3At (I := I) (M := M) δ g A = shiftScal3 δ a b := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis
       hblock.orthonormal
@@ -742,7 +741,7 @@ theorem rm04OfRic3At_comp_orthonormal
         (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) =
       standardRmOfRic3 (fun a b : Fin 3 => Ric (vec2 (I := I) (basis a) (basis b)))
         i j k l := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   have htrace :
@@ -815,8 +814,8 @@ def riemannCurvatureMiddleAt
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     Tensor02At (I := I) (M := M) x :=
-  (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x
+  (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+    ((DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x
       (Rm04.domDomCongr tensorPairPermutationZeroTwoOneThree)) X)) Y
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
@@ -828,9 +827,9 @@ theorem riemannCurvatureMiddleAt_apply
         (vec2 (I := I) K L) =
       Rm04 (vec4 (I := I) X K Y L) := by
   unfold riemannCurvatureMiddleAt
-  rw [Tensor0SBundle.tensor0S_curry_apply_cons]
-  rw [Tensor0SBundle.tensor0S_curry_apply_cons]
-  rw [Tensor0SSpace.domDomCongr_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.domDomCongr_apply]
   congr 1
   funext i
   fin_cases i <;> rfl
@@ -839,9 +838,9 @@ def rm04MidCLMAt
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x) :
     TangentSpace I x →L[Real]
       TangentSpace I x →L[Real]
-        Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-  ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x).toContinuousLinearMap).comp
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x)
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+  ((DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x).toContinuousLinearMap).comp
+    ((DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x)
       (Rm04.domDomCongr tensorPairPermutationZeroTwoOneThree))
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
@@ -859,7 +858,7 @@ def inner02RightCLM
     (A : Tensor02At (I := I) (M := M) x) :
     Tensor02At (I := I) (M := M) x →L[Real] Real :=
   LinearMap.toContinuousLinearMap
-    ((flat0S (I := I) g x 2) A)
+    ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.flat0S (I := I) g x 2) A)
 
 omit [IsManifold I 2 M] in
 @[simp]
@@ -867,7 +866,7 @@ theorem inner02RightCLM_apply
     (g : SmoothRiemannianMetric I M) {x : M}
     (A B : Tensor02At (I := I) (M := M) x) :
     inner02RightCLM (I := I) (M := M) g A B =
-      inner0S (I := I) g x 2 A B := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 A B := by
   rfl
 
 def rm04ContrRightCLM
@@ -915,7 +914,7 @@ theorem rm04ContrRightCLM_apply
     (Ric : Tensor02At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     rm04ContrRightCLM (I := I) (M := M) g Rm04 Ric X Y =
-      inner0S (I := I) g x 2 Ric
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric
         (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) := by
   rfl
 
@@ -988,7 +987,7 @@ theorem rm04RicciContrAt_apply
     (X Y : TangentSpace I x) :
     rm04RicciContrAt (I := I) (M := M) g Rm04 Ric
         (vec2 (I := I) X Y) =
-      inner0S (I := I) g x 2 Ric
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric
         (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) := by
   unfold rm04RicciContrAt
   change
@@ -997,13 +996,13 @@ theorem rm04RicciContrAt_apply
       (rm04ContrCurried (I := I) (M := M) g Rm04 Ric) :
         ContinuousMultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real)
       (vec2 (I := I) X Y) =
-    inner0S (I := I) g x 2 Ric
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric
       (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   rw [ContinuousLinearMap.uncurryLeft_apply]
   change
     (rm04ContrCurried (I := I) (M := M) g Rm04 Ric X)
         (Fin.tail (vec2 (I := I) X Y)) =
-      inner0S (I := I) g x 2 Ric
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric
         (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   have htail :
       Fin.tail (vec2 (I := I) X Y) = fun _ : Fin 1 => Y := by
@@ -1013,7 +1012,7 @@ theorem rm04RicciContrAt_apply
   rw [htail]
   change
     rm04ContrRightCLM (I := I) (M := M) g Rm04 Ric X Y =
-      inner0S (I := I) g x 2 Ric
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric
         (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   rfl
 
@@ -1029,7 +1028,7 @@ def shiftNAt (delta : Real) : Tensor02ReactionAt (I := I) (M := M) :=
   fun _t g x A =>
     let Ric := shiftRic3At (I := I) (M := M) delta g A
     let R := metricTracePair0SAt (I := I) g Ric
-    let RicNormSq := inner0S (I := I) g x 2 Ric Ric
+    let RicNormSq := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric
     ricciReaction3At (I := I) (M := M) g Ric -
       (2 * delta) •
         (RicNormSq • metricTensorField (I := I) g x - R • Ric)
@@ -1058,7 +1057,7 @@ theorem shiftNAt_pinch
           metricTensorField (I := I) g x) =
       ricciReaction3At (I := I) (M := M) g Ric -
         (2 * δ) •
-          (inner0S (I := I) g x 2 Ric Ric •
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric •
               metricTensorField (I := I) g x -
             metricTracePair0SAt (I := I) g Ric • Ric) := by
   rw [shiftNAt, shiftRic3At_pinch (I := I) (M := M) basis horth hden Ric]
@@ -1093,10 +1092,10 @@ theorem ricciEnd_repr_orthonormal
     (i k : Fin 3) :
     basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k =
       Ric (vec2 (I := I) (basis i) (basis k)) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
-  rw [basis_repr_eq_sum_inv_inner (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3
     hinv]
   fin_cases k <;>
     simp [DifferentialGeometry.Geometry.Curvature.delta3,
@@ -1138,7 +1137,7 @@ theorem ricciQuadAt_comp_orthonormal
           (fun _ : Fin 1 => basis j) by
     funext q
     fin_cases q <;> rfl]
-  rw [← Tensor0SBundle.tensor0S_curry_apply_cons
+  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons
     (I := I) (M := M) (s := 1) Ric
       (∑ k : Fin 3,
         basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k
@@ -1146,7 +1145,7 @@ theorem ricciQuadAt_comp_orthonormal
           basis k)
       (fun _ : Fin 1 => basis j)]
   change
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric)
+    ((DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric)
         (∑ k : Fin 3,
           basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i))
             k •
@@ -1155,7 +1154,7 @@ theorem ricciQuadAt_comp_orthonormal
       ricciSq3
         (fun a b : Fin 3 => Ric (vec2 (I := I) (basis a) (basis b))) i j
   rw [map_sum]
-  simp [Tensor0SBundle.tensor0S_curry_apply_cons, finCons1_eq_vec2, smul_eq_mul]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons, finCons1_eq_vec2, smul_eq_mul]
   simp [ricciEnd_repr_orthonormal (I := I) (M := M) basis horth Ric,
     ricciSq3]
 
@@ -1165,13 +1164,13 @@ theorem ricciNorm3_comp_orthonormal
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis)
     (Ric : Tensor02At (I := I) (M := M) x) :
-    inner0S (I := I) g x 2 Ric Ric =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric =
       ricciNorm3 (fun a b : Fin 3 =>
         Ric (vec2 (I := I) (basis a) (basis b))) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
-  rw [inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
   norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, ricciNorm3,
     vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   simp [fin2_const_eq_vec2, fin2_if_eq_vec2]
@@ -1185,7 +1184,7 @@ theorem metricTrace_comp_orthonormal
     metricTracePair0SAt (I := I) g Ric =
       ricciScal3 (fun a b : Fin 3 =>
         Ric (vec2 (I := I) (basis a) (basis b))) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
@@ -1205,11 +1204,11 @@ theorem rm04Contr_comp_orthonormal
       ∑ k : Fin 3, ∑ l : Fin 3,
         Rm04 (vec4 (I := I) (basis i) (basis k) (basis j) (basis l)) *
           Ric (vec2 (I := I) (basis k) (basis l)) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   rw [rm04RicciContrAt_apply]
-  rw [inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
   norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, riemannCurvatureMiddleAt_apply,
     vec2, vec4, DifferentialGeometry.Geometry.Curvature.vec2,
       DifferentialGeometry.Geometry.Curvature.vec4]
@@ -1237,11 +1236,11 @@ theorem ricciReaction3At_comp_orthonormal
     funext q
     fin_cases q <;> simp [slots, vec2]
   rw [← hslots]
-  change component0S (I := I) basis
+  change DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis
       (ricciReaction3At (I := I) (M := M) g Ric) slots = _
   unfold ricciReaction3At ricciPresReact
-  rw [component0S_sub_field, component0S_nsmul, component0S_nsmul]
-  simp only [component0S_apply, hslots]
+  rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_sub_field, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_nsmul, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_nsmul]
+  simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hslots]
   rw [rm04Contr_comp_orthonormal (I := I) (M := M) basis horth,
     ricciQuadAt_comp_orthonormal (I := I) (M := M) basis horth]
   simp only [nsmul_eq_mul, Nat.cast_ofNat]
@@ -1535,7 +1534,7 @@ def tensor02FromBasis
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (C : Fin 3 -> Fin 3 -> Real) :
     Tensor02At (I := I) (M := M) x :=
-  (coordEquiv0S (I := I) basis 2).symm
+  (DifferentialGeometry.Geometry.TensorField.Coordinates.coordEquiv0S (I := I) basis 2).symm
     (fun slots : Fin 2 -> Fin 3 => C (slots 0) (slots 1))
 
 omit [IsManifold I 2 M] [IsManifold I ∞ M] [IsManifold I 1 M] in
@@ -1543,10 +1542,10 @@ theorem tensor02FromBasis_component
     {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (C : Fin 3 -> Fin 3 -> Real) (i j : Fin 3) :
-    component0S (I := I) basis
+    DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis
         (tensor02FromBasis (I := I) (M := M) basis C) (slots2 i j) =
       C i j := by
-  rw [← coordEquiv0S_apply (I := I) basis
+  rw [← DifferentialGeometry.Geometry.TensorField.Coordinates.coordEquiv0S_apply (I := I) basis
     (tensor02FromBasis (I := I) (M := M) basis C)]
   simp [tensor02FromBasis, slots2]
 
@@ -1564,7 +1563,7 @@ theorem tensor02FromBasis_apply
     funext q
     fin_cases q <;> rfl
   rw [heq]
-  change component0S (I := I) basis
+  change DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis
     (tensor02FromBasis (I := I) (M := M) basis C) (slots2 i j) = C i j
   exact tensor02FromBasis_component (I := I) (M := M) basis C i j
 

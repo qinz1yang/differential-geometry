@@ -13,16 +13,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Marker
 
@@ -148,7 +147,7 @@ theorem cgpMarkerCore_subset
 
 theorem exhaustion_cgpRetainedCloud
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {p : X}
-    (hp : p ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0) : p ∈ cgpRetainedCloud L := by
+    (hp : p ∉ Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 0) : p ∈ cgpRetainedCloud L := by
   rcases L.exhaustion p with h0 | ⟨j, hj, hpj⟩ | ⟨j, hj, hpj⟩ | ⟨j, hj, hpj⟩
   · exact absurd h0 hp
   · exact ⟨.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩, hpj⟩

@@ -50,7 +50,7 @@ theorem isCompact_riemannianClosedBallOf_localPullMetric
   have hclosed : IsClosed (riemannianClosedBallOf (localPullMetric g f hf) p r) :=
     isClosed_le (by
       unfold riemannianEDistOf
-      exact Riemannian.continuous_riemannianEDist _ p) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist _ p) continuous_const
   apply hK.of_isClosed_subset hclosed
   intro x hx
   have hambient := edistOf_le_of_quad_of_localDiffeomorph
@@ -82,7 +82,7 @@ theorem exists_lift_isCompact_riemannianClosedBallOf_localPullMetric
   have hclosed : IsClosed (riemannianClosedBallOf g x r) :=
     isClosed_le (by
       unfold riemannianEDistOf
-      exact Riemannian.continuous_riemannianEDist g x) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist g x) continuous_const
   apply isCompact_riemannianClosedBallOf_localPullMetric g f hf hinj p r
   · rw [hp]
     exact hcompact.of_isClosed_subset hclosed (riemannianClosedBallOf_mono g x hr.le)
@@ -121,7 +121,7 @@ theorem image_riemannianBallOf_localPullMetric
     ext x
     change (x ∈ (univ : Set M) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set M)
     simp only [mem_univ, and_self]
-  exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
+  exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
     (localPullMetric g f hf) g Φ p hr hrR hcpt
     (by rw [hsource]; exact subset_univ _)
     (fun x _ v => (localPullMetric_inner g f hf x v v).symm)
@@ -140,7 +140,7 @@ theorem image_riemannianClosedBallOf_localPullMetric
     ext x
     change (x ∈ (univ : Set M) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set M)
     simp only [mem_univ, and_self]
-  exact DifferentialGeometry.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
+  exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
     (localPullMetric g f hf) g Φ p hr hrR hcpt
     (by rw [hsource]; exact subset_univ _)
     (fun x _ v => (localPullMetric_inner g f hf x v v).symm)

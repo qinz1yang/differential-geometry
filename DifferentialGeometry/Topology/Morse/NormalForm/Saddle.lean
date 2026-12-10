@@ -53,11 +53,11 @@ theorem norm_saddleBandChart_sq {s : ℝ} (hs : 0 < s) (z : ℝ × ℝ) :
   ring
 
 theorem morseNormalForm_saddleBandChart {s : ℝ} (hs : 0 < s) (c : ℝ) (z : ℝ × ℝ) :
-    CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s - c =
         (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 := by
-  simp only [CellAttachment.morseNormalForm, Nat.reduceSub, Finset.univ_unique, Fin.default_eq_zero,
-    Finset.sum_singleton, CellAttachment.negIdx, CellAttachment.posIdx]
+  simp only [Attachment.ModelCell.morseNormalForm, Nat.reduceSub, Finset.univ_unique, Fin.default_eq_zero,
+    Finset.sum_singleton, Attachment.ModelCell.negIdx, Attachment.ModelCell.posIdx]
   change c + 1 / 2 * (-(saddleBandChart hs z 0) ^ 2 +
     (saddleBandChart hs z 1) ^ 2) + s - c = _
   rw [saddleBandChart_apply_zero, saddleBandChart_apply_one]
@@ -66,7 +66,7 @@ theorem morseNormalForm_saddleBandChart {s : ℝ} (hs : 0 < s) (c : ℝ) (z : �
 
 theorem morseNormalForm_saddleBandChart_eq_iff {s : ℝ} (hs : 0 < s)
     (c : ℝ) (z : ℝ × ℝ) :
-    CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s = c ↔
       z.1 = -1 ∨ z.1 = 1 := by
   have heq := morseNormalForm_saddleBandChart hs c z
@@ -79,7 +79,7 @@ theorem morseNormalForm_saddleBandChart_eq_iff {s : ℝ} (hs : 0 < s)
 
 theorem morseNormalForm_saddleBandChart_gt {s : ℝ} (hs : 0 < s)
     (c : ℝ) (z : ℝ × ℝ) (hz : z.1 ∈ Ioo (-1 : ℝ) 1) :
-    c < CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    c < Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s := by
   have heq := morseNormalForm_saddleBandChart hs c z
   have ht : 0 < 1 - z.1 ^ 2 := by
@@ -103,7 +103,7 @@ theorem mapsTo_saddleBandChart_ball {s R h : ℝ} (hs : 0 < s) (hR : 0 < R)
 
 theorem exists_saddle_band_of_eqOn {s R c : ℝ} (hs : 0 < s) (hR : 0 < R)
     (hsmall : 2 * s < R ^ 2) {g : EuclideanSpace ℝ (Fin 2) → ℝ}
-    (hg : EqOn g (fun y => CellAttachment.morseNormalForm (n := 2) (k := 1)
+    (hg : EqOn g (fun y => Attachment.ModelCell.morseNormalForm (n := 2) (k := 1)
       (by omega) c (EuclideanSpace.equiv (Fin 2) ℝ y) + s) (ball 0 R)) :
     ∃ h > 0,
       MapsTo (saddleBandChart hs) (Icc (-1 : ℝ) 1 ×ˢ Icc (-h) h) (ball 0 R) ∧

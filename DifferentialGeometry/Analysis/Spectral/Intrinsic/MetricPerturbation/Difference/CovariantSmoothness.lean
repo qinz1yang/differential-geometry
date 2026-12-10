@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -17,10 +16,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

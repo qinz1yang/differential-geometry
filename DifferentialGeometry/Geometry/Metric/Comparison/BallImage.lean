@@ -10,7 +10,7 @@ public section
 open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 theorem eball_subset_image_closedEBall_of_enorm_mfderiv_symm_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -391,4 +391,4 @@ theorem image_eball_subset_closedEBall_of_quad_le
     _ ≤ ENNReal.ofReal (Real.sqrt C) * ENNReal.ofReal r := by
       gcongr
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

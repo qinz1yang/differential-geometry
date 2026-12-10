@@ -5,25 +5,19 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -71,7 +65,7 @@ lemma abs_sum_coeff_kronecker_le
     rw [abs_mul]
     calc |f i| * |if P i then (1 : ℝ) else 0|
         ≤ Cχ * 1 :=
-          mul_le_mul (hf i hi) abs_kronecker_le_one (abs_nonneg _) hCχ_nn
+          mul_le_mul (hf i hi) LowerOrder.abs_kronecker_le_one (abs_nonneg _) hCχ_nn
       _ = Cχ := mul_one _
   calc |∑ i ∈ t, f i * (if P i then (1 : ℝ) else 0)|
       ≤ ∑ i ∈ t, |f i * (if P i then (1 : ℝ) else 0)| :=
@@ -79,9 +73,9 @@ lemma abs_sum_coeff_kronecker_le
     _ ≤ ∑ _i ∈ t, Cχ := Finset.sum_le_sum hbound
     _ = t.card * Cχ := by rw [Finset.sum_const, nsmul_eq_mul]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound
 
 end

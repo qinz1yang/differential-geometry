@@ -13,7 +13,7 @@ open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,7 +28,7 @@ theorem metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two
       (metricScalarAt (I := I) g x / 2) • metricTensor0S (I := I) g x := by
   classical
   have hdimT : Module.finrank Real (TangentSpace I x) = 2 := hdim
-  have hb := exists_orthonormal_basis (I := I) g x
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   rw [hdimT] at hb
   obtain ⟨basis, hON⟩ := hb
   let curvature := metricCurvatureSections (I := I) g
@@ -81,7 +81,7 @@ theorem metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two
         vec2 (basis (slots 0)) (basis (slots 1)) := by
       funext a
       fin_cases a <;> rfl
-    rw [Tensor0SSpace.smul_apply, metricTensor0S_apply]
+    rw [TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply]
     calc
       metricRicciAt (I := I) g x (fun a => basis (slots a)) =
           K * (if slots 0 = slots 1 then (1 : Real) else 0) := by
@@ -107,7 +107,7 @@ theorem metricRicciAt_apply_of_finrank_two
       (metricScalarAt (I := I) g x / 2) * g.inner x v w := by
   have h := congrArg (fun T : Tensor02At (I := I) (M := M) x => T (vec2 v w))
     (metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two g hdim x)
-  norm_num only [Tensor0SSpace.smul_apply, metricTensor0S_apply, vec2, smul_eq_mul] at h
+  norm_num only [TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply, vec2, smul_eq_mul] at h
   exact h
 
 theorem ricciTensor_apply_of_finrank_two [BoundarylessManifold I M]
@@ -120,13 +120,13 @@ theorem ricciTensor_apply_of_finrank_two [BoundarylessManifold I M]
 
 theorem two_mul_metricRicci_normSq_eq_scalar_sq_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank Real E = 2) (x : M) :
-    2 * normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) =
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) =
       metricScalarAt (I := I) g x ^ 2 := by
-  have hmetric : normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) = 2 := by
+  have hmetric : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) = 2 := by
     change metricTracePair0SAt (I := I) g (metricTensor0S (I := I) g x) = 2
     simpa only [hdim, Nat.cast_ofNat] using metricTracePair0SAt_metric (I := I) g x
   rw [metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two g hdim x,
-    normSq0S_smul, hmetric]
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, hmetric]
   ring
 
 end

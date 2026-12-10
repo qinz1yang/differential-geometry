@@ -18,12 +18,12 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Energy
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -251,7 +251,7 @@ theorem contDiff_localizedDirichletEnergy
     dsimp only [μ]
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
       connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ => by
@@ -260,12 +260,12 @@ theorem contDiff_localizedDirichletEnergy
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    have hspace := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
+    have hspace := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
     change ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      ((fun x => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x i j) ∘ Prod.snd)
+      ((fun x => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x₀ x i j) ∘ Prod.snd)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
     exact hspace.comp contMDiffOn_snd (fun p hp => hp.2)
   have hgrad_joint : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

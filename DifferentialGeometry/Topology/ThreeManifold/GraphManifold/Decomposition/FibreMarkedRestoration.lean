@@ -12,8 +12,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -23,7 +23,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private theorem markedPort_relation {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
     [Nonempty C.Carrier] [Nonempty D.Carrier]
-    {E : BoundaryTori C 1} {F : BoundaryTori D 1}
+    {E : Geometrization.GraphPresentation.BoundaryTori C 1} {F : Geometrization.GraphPresentation.BoundaryTori D 1}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     (hr : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -33,7 +33,7 @@ private theorem markedPort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (f t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (f t))) := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -45,7 +45,7 @@ private theorem markedPort_relation {C D : CompactCarrier.{u}}
 variable (K S : CompactCarrier.{u})
 variable (hK : K.kind = .withBoundary) (hS : S.kind = .withBoundary)
 variable [Nonempty K.Carrier] [Nonempty S.Carrier]
-variable (Γ : BoundaryTori K 1) (E : BoundaryTori S 1)
+variable (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
 variable (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
 variable (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 variable (hz : ∀ t, g (solidCollar 1 (t, halfZero)) = E.torusMap 0 (ψ t))
@@ -258,7 +258,7 @@ set_option backward.isDefEq.respectTransparency false in
 include hz h3 hι hr hΓ hb hbij hO in
 omit hbij in
 theorem exists_rawMarkedRegularFibreRestoration
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) :
     ∃ ε : Bool,
     let f := markedRestorationMatching ψ ε
     ∃ hrev : ReversesBoundaryOrientation (withBoundarySum K S hK hS)
@@ -269,7 +269,7 @@ theorem exists_rawMarkedRegularFibreRestoration
       (ρ : P.QuotientSpace ≃ₜ Q.Carrier)
       (e : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier),
       e.preservesOrientation Q.orientation M.orientation ∧
-      Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
       ContMDiff (withBoundarySum K S hK hS).model (𝓡 3) ∞ (ρ ∘ P.quotientMap) ∧
       (∀ x : K.Carrier, e (ρ (P.quotientMap (Sum.inl x))) = ι x) ∧
       (∀ y : S.Carrier, e (ρ (P.quotientMap (Sum.inr y))) =
@@ -280,7 +280,7 @@ theorem exists_rawMarkedRegularFibreRestoration
   exact ⟨ε, hrev, Q, ρ, e, he,
     ⟨G.transport e.symm (Diffeomorph.preservesOrientation_symm he)⟩, hq, hl, hr, hm⟩
 
-def markedSolidBoundary : BoundaryTori S 1 :=
+def markedSolidBoundary : Geometrization.GraphPresentation.BoundaryTori S 1 :=
   ((regularFibreRestorationBoundary (solidAtlas.orientation planeCircleOrientation)).transport
     (W' := S) g).reparam (Function.const (Fin 1) ψ.symm)
 
@@ -299,7 +299,7 @@ set_option backward.isDefEq.respectTransparency false in
 include h3 hι hr hΓ hb hbij hO in
 omit hbij in
 theorem exists_modelMarkedRegularFibreRestoration
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) :
     let E := markedSolidBoundary S g ψ
     ∃ ε : Bool,
     let f := markedRestorationMatching ψ ε
@@ -311,7 +311,7 @@ theorem exists_modelMarkedRegularFibreRestoration
       (ρ : P.QuotientSpace ≃ₜ Q.Carrier)
       (e : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier),
       e.preservesOrientation Q.orientation M.orientation ∧
-      Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
       ContMDiff (withBoundarySum K S hK hS).model (𝓡 3) ∞ (ρ ∘ P.quotientMap) ∧
       (∀ x : K.Carrier, e (ρ (P.quotientMap (Sum.inl x))) = ι x) ∧
       (∀ y : S.Carrier, e (ρ (P.quotientMap (Sum.inr y))) =

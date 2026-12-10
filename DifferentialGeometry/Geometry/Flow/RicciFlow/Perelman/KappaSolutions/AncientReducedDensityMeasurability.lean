@@ -45,16 +45,15 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  [PreconnectedSpace M] {D : RealTimeInterval}
+  [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem upperSemicontinuous_lCost_of_scalar_nonneg
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau : ℝ} (htau : 0 < tau) (x : M)
     {K : Set ℝ} (hK : IsOpen K) (hslab : [[0, Real.sqrt tau]] ⊆ K)
     (hcarrier : ∀ s ∈ K, T - s ^ 2 ∈ D.carrier)
@@ -64,7 +63,7 @@ theorem upperSemicontinuous_lCost_of_scalar_nonneg
   obtain ⟨gamma, hgamma, hstart, hend, hact⟩ :=
     exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected S T x y tau htau A hA
   obtain ⟨V, hV, hqV, alpha, halpha, hslices, hstartAlpha, hendAlpha, hcenter⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_endpoint_perturbation gamma hgamma
+    DifferentialGeometry.Topology.Manifold.exists_contMDiff_endpoint_perturbation gamma hgamma
       (Real.sqrt_pos.mpr htau : 0 < Real.sqrt tau)
   let p := gamma (Real.sqrt tau)
   let q : E := extChartAt I p p
@@ -115,8 +114,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped ContDiff _root_.Manifold
 
 universe u uE uH
@@ -124,7 +122,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance terminalMeasurableTopology : TopologicalSpace F.M := F.topology
 local instance terminalMeasurableCharted : ChartedSpace H F.M := F.charted

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Filter Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.VectorField
 namespace DifferentialGeometry.Homology
 
@@ -22,10 +22,10 @@ theorem eulerChar_intrinsicBoundary_eq_of_dimension_one
     eulerChar K (TopCat.of ((𝓡∂ 1).boundary M)) =
       (1 - (-1 : ℤ) ^ 1) * eulerChar K (TopCat.of M) := by
   let I := 𝓡∂ 1
-  let B := BoundaryManifold I M
+  let B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M
   let J := HasSmoothBoundary.boundaryModel I
   let _ : J.Boundaryless := HasSmoothBoundary.boundaryIBoundaryless
-  let _ : IsManifold J ∞ B := BoundaryManifold.isManifold (I := I)
+  let _ : IsManifold J ∞ B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isManifold (I := I)
   have hK : IsCompact (I.boundary M) := (I.isClosed_boundary (n := ∞) (by simp)).isCompact
   let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
   obtain ⟨V, hV, hout, hVf, hVi, hVI, _⟩ :=

@@ -44,7 +44,7 @@ private theorem translate_of_tube_aux (N : ℕ) :
         rw [pow_zero, one_mul] at hlen
         linarith
       obtain ⟨T, hT, hfix⟩ :=
-        DifferentialGeometry.Analysis.exists_compact_diffeomorph_translate_on_closedBall
+        DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_translate_on_closedBall
           p q hρ hR
       refine ⟨T, hT, closedBall p δ, isCompact_closedBall _ _, ?_, hfix⟩
       simpa using htube 0 ⟨le_refl 0, zero_le_one⟩
@@ -453,7 +453,7 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_sub
     rw [h2]
     nlinarith [hε₀μ, hμδ, hε₀, hbpos]
   obtain ⟨Θ, hΘexact, hΘfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_diffeomorph_scale_at (φ₁ 0)
+    DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_scale_at (φ₁ 0)
       (r := 2 * ε₁ * b) (R := δ) (c := c) hrpos hcpos hrδ hcrδ
   have hF₁'' : ∀ x ∈ closedBall (0 : AffineBallTransport.Euc n) 2,
       (F₁.trans Θ) (φ₁ x) = ε₀ • A₁ x + φ₁ 0 := by

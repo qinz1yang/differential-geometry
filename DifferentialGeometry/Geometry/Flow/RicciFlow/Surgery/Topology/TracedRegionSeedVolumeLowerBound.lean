@@ -19,11 +19,11 @@ namespace FILL910
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
+theorem hvol_of_traced_seed (H : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (y : ∀ n, ((H n).stageAt (t n)).Carrier)
     (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n) (τ K : ℕ → ℝ)
     (htraced : ∀ k : ℕ, ∀ᶠ n in atTop,
@@ -32,7 +32,7 @@ theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
     {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hseed : ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (lam n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
           ((H n).stageMetric ((H n).activeStage (t n)) (t n))
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (r₀ / Real.sqrt (lam n)))) :
@@ -41,8 +41,8 @@ theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf
           (scaleMetric (lam n) (hlam n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)))
           (y n) r,
-        ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
             (scaleMetric (lam n) (hlam n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)))
             (riemannianBallOf
               (scaleMetric (lam n) (hlam n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)))
@@ -57,7 +57,7 @@ theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
   set g := (H n).stageMetric ((H n).activeStage (t n)) (t n) with hg
   refine hall ((H n).stageAt (t n)).Carrier (scaleMetric (lam n) (hlam n) g) (y n)
     (by
-      have hfr : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+      have hfr : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       have hsq : Real.sqrt (lam n) ≠ 0 := (Real.sqrt_pos.mpr (hlam n)).ne'
       have key := (Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff g (lam n) (hlam n) (y n)
         (r₀ / Real.sqrt (lam n)) (ENNReal.ofReal w)).mpr (by
@@ -90,26 +90,26 @@ theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
           mul_le_mul_of_nonneg_left h1 (pow_nonneg (inv_nonneg.mpr hl.le) _)
       _ = K j ^ 2 * ((lam n)⁻¹ * lam n) ^ 2 := by ring
       _ = K j ^ 2 := by rw [inv_mul_cancel₀ hl.ne', one_pow, mul_one]
-  have hsec := sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le _ x hnorm
+  have hsec := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le _ x hnorm
   rw [Real.sqrt_sq_eq_abs] at hsec
   exact hsec
 
-theorem hvol_of_traced_seed_unscaled (H : ℕ → ObservedHistory.{u})
+theorem hvol_of_traced_seed_unscaled (H : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (y : ∀ n, ((H n).stageAt (t n)).Carrier) (τ K : ℕ → ℝ)
     (htraced : ∀ k : ℕ, ∀ᶠ n in atTop,
       (H n).isTracedRegion (t n) (y n) ((k + 3 : ℕ) : ℝ) (τ k) (K k))
     {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hseed : ∀ᶠ n in atTop,
       ENNReal.ofReal (w * r₀ ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
           ((H n).stageMetric ((H n).activeStage (t n)) (t n))
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) r₀)) :
     ∀ r R : ℝ, 0 < r → r < R → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf
           ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) r,
-        ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
             ((H n).stageMetric ((H n).activeStage (t n)) (t n))
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) x a) := by
   have hone : ∀ n, scaleMetric 1 one_pos ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =

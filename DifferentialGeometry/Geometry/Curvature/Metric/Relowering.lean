@@ -25,10 +25,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric (reLower reLowerPair sharpFlat)
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower reLowerPair sharpFlat)
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
@@ -41,7 +41,7 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
     (g₁ g₂ : SmoothRiemannianMetric I M)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {x : M}
     (basis : Module.Basis Idx ℝ (TangentSpace I x)) (gInv : Idx → Idx → ℝ)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
     (v : Fin 4 → TangentSpace I x) :
     CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
         (metricCov_smooth (I := I) g₂) x v =
@@ -50,9 +50,9 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
         g₁.inner x (basis j) (v (Fin.last 3))) := by
   classical
   let R := connectionRiemannCurvatureField (metricCov (I := I) g₂)
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 0)))
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 1)))
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 2))) x
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 0)))
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 1)))
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 2))) x
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v (Fin.last 3)) := by
     funext k
     fin_cases k <;> rfl
@@ -83,13 +83,13 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
       simp only [map_smul, smul_apply, smul_eq_mul]
     _ = ∑ j, ∑ i, gInv j i * g₂.inner x R (basis i) *
         g₁.inner x (basis j) (v (Fin.last 3)) := by
-      simp_rw [basis_repr_eq_sum_inv_inner (I := I) g₂ x basis gInv hinv R,
+      simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g₂ x basis gInv hinv R,
         Finset.sum_mul]
     _ = ∑ i, ∑ j, gInv i j * (g₂.inner x (basis i) R *
         g₁.inner x (basis j) (v (Fin.last 3))) := by
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      rw [MetricInverseInBasis.symmetric (I := I) g₂ x basis gInv hinv j i,
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) g₂ x basis gInv hinv j i,
         g₂.symm x R (basis i), mul_assoc]
 
 
@@ -98,38 +98,38 @@ section MovedLowering
 variable [T2Space M] [I.Boundaryless]
 
 theorem lowerTri_riemannOp_self_eq_metricRm04At (g : SmoothRiemannianMetric I M) (x : M) :
-    lowerTri (I := I) (metricTensorField (I := I) g x)
+    TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (riemannOp (metricCov (I := I) g) x) =
       metricRm04At (I := I) g x := by
-  refine tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
-  change Tensor0SSpace.eval
-      (lowerTri (I := I) (metricTensorField (I := I) g x)
+  refine TensorField.tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
+  change TensorField.Tensor0SSpace.eval
+      (TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (riemannOp (metricCov (I := I) g) x)) v =
-    Tensor0SSpace.eval (metricRm04At (I := I) g x) v
+    TensorField.Tensor0SSpace.eval (metricRm04At (I := I) g x) v
   have hv : vec4 (I := I) (v 0) (v 1) (v 2) (v 3) = v := by
     funext a
     fin_cases a <;> simp [vec4]
   have hleft :
-      Tensor0SSpace.eval
-          (lowerTri (I := I) (metricTensorField (I := I) g x)
+      TensorField.Tensor0SSpace.eval
+          (TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
             (riemannOp (metricCov (I := I) g) x)) v =
         g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := by
-    rw [lowerTri_apply, metricTensorField_eval]
+    rw [TensorField.lowerTri_apply, MetricCompatibility.Tensor.metricTensorField_eval]
     simp
   calc
-    Tensor0SSpace.eval
-        (lowerTri (I := I) (metricTensorField (I := I) g x)
+    TensorField.Tensor0SSpace.eval
+        (TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (riemannOp (metricCov (I := I) g) x)) v =
         g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := hleft
-    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x)
+    _ = TensorField.Tensor0SSpace.eval (metricRm04At (I := I) g x)
         (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) :=
       (metricRm04At_inner (I := I) g x (v 0) (v 1) (v 2) (v 3)).symm
-    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x) v :=
-      congrArg (Tensor0SSpace.eval (metricRm04At (I := I) g x)) hv
+    _ = TensorField.Tensor0SSpace.eval (metricRm04At (I := I) g x) v :=
+      congrArg (TensorField.Tensor0SSpace.eval (metricRm04At (I := I) g x)) hv
 
 theorem lowerTri_riemannOp_eq_riemannCurvature04At
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+    TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x) =
       CovariantDerivative.riemannCurvature04At (I := I) g₁
         (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x := by
@@ -139,20 +139,20 @@ theorem lowerTri_riemannOp_eq_riemannCurvature04At
     fin_cases i <;> rfl
   rw [hv]
   calc
-    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+    TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x)
         (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) =
-      metricTensorField (I := I) g₁ x
+      MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x
         (fun a : Fin 2 =>
           if a = 0 then
             riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2)
           else v 3) :=
-      lowerTri_apply (I := I) (metricTensorField (I := I) g₁ x)
+      TensorField.lowerTri_apply (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x)
         (vec4 (I := I) (v 0) (v 1) (v 2) (v 3))
     _ = g₁.inner x (riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2))
         (v 3) := by
-      rw [metricTensorField_apply]
+      rw [MetricCompatibility.Tensor.metricTensorField_apply]
       simp
     _ = CovariantDerivative.riemannCurvature04At (I := I) g₁
         (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
@@ -242,7 +242,7 @@ private theorem lapCommFlux_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k 
       (n := (∞ : WithTop ℕ∞)) (k + 1)) :
     lapCommFlux (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T =
       reLowerPair (I := I) g₂ T
-        (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁)) := by
+        (metricNabla0S (I := I) g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₁)) := by
   rw [lapCommFlux, reLowerOp_succ, reLowerOp_succ, nabla_reLower]
   abel
 
@@ -254,7 +254,7 @@ private theorem lapComm_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : �
         reLower (I := I) g₁ g₂ (roughLap0SField (I := I) g₂ T) =
       covDiv0SField (I := I) g₂
           (reLowerPair (I := I) g₂ T
-            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) +
+            (metricNabla0S (I := I) g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₁))) +
         lapCommRem (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T := by
   have h := lapComm_eq_div_flux (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T
   rw [lapCommFlux_reLower (I := I) g₁ g₂ T] at h
@@ -267,7 +267,7 @@ private theorem lapCommRem_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k :
     lapCommRem (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T =
       metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂
         (reLowerPair (I := I) g₂ (metricNabla0S (I := I) g₂ T)
-          (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) := by
+          (metricNabla0S (I := I) g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₁))) := by
   rw [lapCommRem, reLowerOp_succ, reLowerOp_succ, covDiv0SField, covDiv0SField,
     nabla_reLower, metricTraceFirstTwoField_add, trace_reLower]
   abel
@@ -280,10 +280,10 @@ theorem lapComm_reLower_eq (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
         reLower (I := I) g₁ g₂ (roughLap0SField (I := I) g₂ T) =
       covDiv0SField (I := I) g₂
           (reLowerPair (I := I) g₂ T
-            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) +
+            (metricNabla0S (I := I) g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₁))) +
         metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂
           (reLowerPair (I := I) g₂ (metricNabla0S (I := I) g₂ T)
-            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) := by
+            (metricNabla0S (I := I) g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₁))) := by
   rw [lapComm_reLower (I := I) g₁ g₂ T, lapCommRem_reLower (I := I) g₁ g₂ T]
 
 end LapComm
@@ -301,20 +301,20 @@ theorem mixLow_eq_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
   set V : TangentSpace I x :=
     DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x X Y Z with hV
   set S : TangentSpace I x := sharpFlat (I := I) g₁ g₂ x W with hSdef
-  have hflat : tangentFlatEquiv (I := I) g₂ x S = tangentFlatEquiv (I := I) g₁ x W := by
+  have hflat : DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x S = DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₁ x W := by
     rw [hSdef]
-    change tangentFlatEquiv (I := I) g₂ x
-      ((tangentFlatEquiv (I := I) g₂ x).symm
-        ((tangentFlatEquiv (I := I) g₁ x) W)) = _
-    exact (tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x
+      ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₁ x) W)) = _
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
   calc metricRm04At (I := I) g₂ x
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z S)
       = g₂.inner x V S := metricRm04At_inner (I := I) g₂ x X Y Z S
     _ = g₂.inner x S V := g₂.symm x V S
-    _ = tangentFlatEquiv (I := I) g₂ x S V :=
-        (tangentFlatEquiv_apply (I := I) g₂ x S V).symm
-    _ = tangentFlatEquiv (I := I) g₁ x W V := by rw [hflat]
-    _ = g₁.inner x W V := tangentFlatEquiv_apply (I := I) g₁ x W V
+    _ = DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x S V :=
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv_apply (I := I) g₂ x S V).symm
+    _ = DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₁ x W V := by rw [hflat]
+    _ = g₁.inner x W V := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv_apply (I := I) g₁ x W V
     _ = g₁.inner x V W := g₁.symm x W V
 
 end DifferentialGeometry.Geometry.Curvature

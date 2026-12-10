@@ -13,8 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -232,9 +232,9 @@ end General
 
 section ThreeModel
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
 theorem normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper
@@ -255,7 +255,7 @@ theorem normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper
     linarith [not_le.mp h0]
 
 theorem metricScalar_eq_two_mul_sum_ordered {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (x : X)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
     (horth : OrthonormalBasisAt (I := ThreeModel) g x basis) :
@@ -263,7 +263,7 @@ theorem metricScalar_eq_two_mul_sum_ordered {X : Type*} [TopologicalSpace X]
       (metricAlgebraicCurvatureTensorAt g x) i := by
   have h := metricScalarAt_eq_two_mul_sum_orderedSectional (I := ThreeModel) (M := X)
     g x basis horth
-  simpa only [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace] using h
+  simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using h
 
 theorem _root_.DifferentialGeometry.Geometry.Curvature.standardRmNormSq3_roundCylinder_scalar_one :
     standardRmNormSq3 (standardRmDiag3 (1 / 2) (1 / 2) 0) = 1 := by

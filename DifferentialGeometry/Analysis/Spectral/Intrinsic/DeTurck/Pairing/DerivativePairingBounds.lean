@@ -11,15 +11,15 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -41,12 +41,12 @@ theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
         (∀ (y : M) (v w : TangentSpace I y),
           gU.inner y v w =
             g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCoefficient (I := I) g gT -
-              ricciCometricFourTraceCoefficient (I := I) g gU) ≤
-          (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+            (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gT -
+              TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gU) ≤
+          (C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (T - U)‖) ^ 2 := by
   obtain ⟨ρ, C0, hρ, hC0, hlip⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
@@ -58,31 +58,31 @@ theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
   have hF : covariantJetNormSq (I := I) (M := M) g 2
       (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
         cometricDoubleTraceCoefficient (I := I) (M := M) g gU) ≤
-      (C0 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      (C0 * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (T - U)‖) ^ 2 := by
     rw [pure_eq, pure_eq]
     exact hlip T U gT gU hTtie hUtie hTn hUn
   have heq :
-      ricciCometricFourTraceCoefficient (I := I) g gT -
-          ricciCometricFourTraceCoefficient (I := I) g gU =
+      TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gT -
+          TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gU =
         ((1 : ℝ) / 2) •
-          (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+          (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
                   cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm0231 +
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+                TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.fourTraceArgPerm0231 +
+            DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
                   cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm0321 -
+                TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.fourTraceArgPerm0321 -
             (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
               cometricDoubleTraceCoefficient (I := I) (M := M) g gU) -
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+            DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
                   cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgumentDoubleTransposition) := by
-    rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
+                TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.fourTraceArgumentDoubleTransposition) := by
+    rw [TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gT,
-      ricciCometricFourTraceCoefficient_eq_reindex_combination
+      TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gU,
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
@@ -93,10 +93,10 @@ theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
     22 * covariantJetNormSq (I := I) (M := M) g 2
         (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
           cometricDoubleTraceCoefficient (I := I) (M := M) g gU) ≤
-      22 * (C0 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      22 * (C0 * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (T - U)‖) ^ 2 :=
       mul_le_mul_of_nonneg_left hF (by norm_num)
-    _ = (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    _ = (C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (T - U)‖) ^ 2 := by
       simp only [C, mul_pow]
       rw [Real.sq_sqrt hL]

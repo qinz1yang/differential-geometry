@@ -11,8 +11,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Operator
 
 open Set Filter
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.Analysis.Calculus
   (sum_mul_iteratedFDeriv_two_diagonal_eq_sum_coordinates)
 open scoped ContDiff Manifold _root_.Topology
@@ -48,7 +48,7 @@ theorem exists_affine_line_upper_supports_of_contMDiffOn
                   (fun _ => chartModelBasis E ij.2) := by
   let ψ : κ → ℝ → ℝ := fun k t => scalarOnE (I := I) a phi (y + t • v k)
   have hp : ContDiffAt ℝ 2 (scalarOnE (I := I) a phi) y :=
-    (scalarOnE_contDiffAt_of_contMDiffOn a hphi hU hy hyU).of_le
+    (Coordinates.Fields.scalarOnE_contDiffAt_of_contMDiffOn a hphi hU hy hyU).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
   have hline (k : κ) : ContDiffAt ℝ 2 (fun t : ℝ => y + t • v k) 0 :=
     contDiffAt_const.add (contDiffAt_id.smul_const (v k))

@@ -11,13 +11,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -403,9 +401,9 @@ lemma nirenbergTestFunction_tsupport_subset_of_thickening
     (hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ R₀ →
       Metric.cthickening |h| (tsupport η) ⊆ Ω')
     (k : Fin d) {h : ℝ} (hh_le : |h| ≤ R₀) :
-    tsupport (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    tsupport (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u) ⊆ Ω' :=
-  (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.tsupport_nirenbergTestFunction_subset
+  (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.tsupport_nirenbergTestFunction_subset
     (d := d) η u k h).trans (hh_support_in_Ω' hh_le)
 
 omit [NeZero d] in
@@ -413,9 +411,9 @@ lemma hasCompactSupport_v_test
     {u : E → ℝ} {η : E → ℝ} (hη_support : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
     HasCompactSupport
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u) :=
   hasCompactSupport_nirenbergTestFunction
     hη_support k h
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

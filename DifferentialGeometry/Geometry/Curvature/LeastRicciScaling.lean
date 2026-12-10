@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.LinearAlgebra
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -60,7 +60,7 @@ theorem least_ricci_eigenpair_of_scaleMetric
     intro v
     change ricciSharp (scaleMetric c hc g) x ((Real.sqrt c)⁻¹ • v) =
       (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
-    rw [RicciFlow.Perelman.KappaSolutions.ricciSharp_scaleMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Variation.ricciSharp_scaleMetric]
     change c⁻¹ • ricciSharp g x ((Real.sqrt c)⁻¹ • v) =
       (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
     rw [map_smul, smul_smul, smul_smul]

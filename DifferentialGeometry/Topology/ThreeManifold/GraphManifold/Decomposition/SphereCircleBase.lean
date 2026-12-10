@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
@@ -34,7 +34,7 @@ def sphereCircleDomain : TopologicalSpace.Opens sphereW.Carrier :=
 
 def sphereCircleChartDiffeo :
     sphereCircleSource ≃ₘ⟮(𝓡 2).prod (𝓡 1), 𝓡 3⟯ sphereCircleDomain :=
-  DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo sphereCircleChart
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo sphereCircleChart
     (U := sphereCircleSource) subset_rfl
 
 def sphereCircleTriv :

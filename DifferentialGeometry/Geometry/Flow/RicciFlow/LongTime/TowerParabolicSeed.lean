@@ -13,8 +13,8 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Curvature.DimensionThree
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tower_pinching {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (m : ℕ) (v : Icc (0 : ℝ) (F.tower.history m).toHistory.horizon), ∀ x,
@@ -45,9 +45,9 @@ theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h := v.2.2
     have e : ((F.tower.history m).toHistory).horizon = (m : ℝ) := F.tower.horizon_eq m
     exact h.trans (le_of_eq e)
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
   have hreg := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm
     (Hp.pinchingShift + v) x).mp (history_region Hp m v v.2.1 hvm _ rfl x)
@@ -56,7 +56,7 @@ theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin gm x basis horth] at hb
   exact (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le gm basis horth).mpr (by linarith)
 
-theorem hSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hSeed {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
@@ -67,7 +67,7 @@ theorem hSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ z ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v) y r',
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
         (∃ (a : Icc (0 : ℝ) N.horizon) (hav : a ≤ v)
           (X : BackwardPointTrace N (N.activeStage a) (N.activeStage v) (N.activeStage_mono hav) y),
           (a : ℝ) = v - τ₁ * r' ^ 2 ∧
@@ -83,7 +83,7 @@ theorem hSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
               (σ * r') ∧
             ENNReal.ofReal (wst * (σ * r') ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
                 (σ * r') := by
   obtain ⟨Phi, hPhi, hpin⟩ := tower_pinching Hp

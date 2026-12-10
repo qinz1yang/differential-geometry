@@ -15,35 +15,33 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 
 private theorem end_neck_raw_metric_eq_reference
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
-    (hr : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool) :
-    let d := StandardCap.endNeckDatum r δ hδ hδ1 hr k side
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool) :
+    let d := Neck.endNeckDatum r δ hδ hδ1 hr k side
     let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
-    pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric d.map hd d.injective = referenceMetric δ := by
-  let d := StandardCap.endNeckDatum r δ hδ hδ1 hr k side
+    pullbackMetricOfInjectiveLocalDiffeomorph Neck.metric d.map hd d.injective = referenceMetric δ := by
+  let d := Neck.endNeckDatum r δ hδ hδ1 hr k side
   let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
-  have hscalar : metricScalarAt StandardCap.metric (r • (spherePoint : (EuclideanSpace ℝ (Fin 3)))) = 1 := by
-    have hcenter : StandardCap.endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : (EuclideanSpace ℝ (Fin 3))) := by
-      rw [StandardCap.endNeckMap_apply]
+  have hscalar : metricScalarAt Neck.metric (r • (spherePoint : (EuclideanSpace ℝ (Fin 3)))) = 1 := by
+    have hcenter : Neck.endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : (EuclideanSpace ℝ (Fin 3))) := by
+      rw [Neck.endNeckMap_apply]
       simp only [cylinderCenter, add_zero]
     rw [← hcenter]
-    exact StandardCap.endNeckMap_scalar hr _
-  apply (show pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric d.map hd d.injective =
-      d.normalizedMetric from ?_).trans (StandardCap.endNeckDatum_normalizedMetric r δ hδ hδ1 hr k side)
+    exact Neck.endNeckMap_scalar hr _
+  apply (show pullbackMetricOfInjectiveLocalDiffeomorph Neck.metric d.map hd d.injective =
+      d.normalizedMetric from ?_).trans (Neck.endNeckDatum_normalizedMetric r δ hδ hδ1 hr k side)
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner, d.normalizedMetric_inner,
@@ -51,35 +49,35 @@ private theorem end_neck_raw_metric_eq_reference
 
 theorem endNeckDatum_metric_derivative_error
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
-    (hr : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool)
     (g : SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3))) :
-    let d := StandardCap.endNeckDatum r δ hδ hδ1 hr k side
+    let d := Neck.endNeckDatum r δ hδ hδ1 hr k side
     let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
     metricDerivENormSupOn (controlledCylinder δ) k
       (pullbackMetricOfInjectiveLocalDiffeomorph g d.map hd d.injective)
       (referenceMetric δ) (referenceMetric δ) =
-      metricDerivENormSupOn (StandardCap.endNeckMap r δ '' controlledCylinder δ) k g StandardCap.metric StandardCap.metric := by
-  let d := StandardCap.endNeckDatum r δ hδ hδ1 hr k side
+      metricDerivENormSupOn (Neck.endNeckMap r δ '' controlledCylinder δ) k g Neck.metric Neck.metric := by
+  let d := Neck.endNeckDatum r δ hδ hδ1 hr k side
   let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
   have href := end_neck_raw_metric_eq_reference r δ hδ hδ1 hr k side
   let : SigmaCompactSpace (bufferedCylinder δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC (bufferedCylinder δ).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen IC (bufferedCylinder δ).isOpen)
   have hnorm := metricDerivENormSupOn_pullbackMetricOfInjectiveLocalDiffeomorph
-    (controlledCylinder δ) k g StandardCap.metric StandardCap.metric d.map hd d.injective
+    (controlledCylinder δ) k g Neck.metric Neck.metric d.map hd d.injective
   rw [href] at hnorm
   exact hnorm
 
 theorem exists_end_normalizedDatum_of_metric_close
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
-    (hr : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (hk : 2 ≤ k)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (hk : 2 ≤ k)
     (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηδ : 20000 * η ≤ δ)
-    (hclose : metricDerivENormSupOn (StandardCap.endNeckMap r δ '' controlledCylinder δ) k
-      g StandardCap.metric StandardCap.metric < ENNReal.ofReal η) :
+    (hclose : metricDerivENormSupOn (Neck.endNeckMap r δ '' controlledCylinder δ) k
+      g Neck.metric Neck.metric < ENNReal.ofReal η) :
     ∃ d : normalizedDatum g (r • (spherePoint : ThreeSpace)) δ k,
-      d.map = StandardCap.endNeckMap r δ ∧ d.retainedSide = true ∧
+      d.map = Neck.endNeckMap r δ ∧ d.retainedSide = true ∧
       |metricScalarAt g (r • (spherePoint : ThreeSpace)) - 1| ≤ 4323 * η := by
-  let old := StandardCap.endNeckDatum r δ hδ hδ1 hr k true
+  let old := Neck.endNeckDatum r δ hδ hδ1 hr k true
   let hlocal := isLocalDiffeomorph_of_injective_mfderiv old.map old.smooth old.immersion (by simp)
   have hraw : metricDerivENormSupOn (controlledCylinder δ) k
       (pullbackMetricOfInjectiveLocalDiffeomorph g old.map hlocal old.injective)
@@ -93,17 +91,17 @@ theorem exists_end_normalizedDatum_of_metric_close
     (by rwa [hscale])
   have hcenter : old.map (cylinderCenter δ hδ) = r • (spherePoint : ThreeSpace) := old.center_eq
   rw [hcenter] at hresult
-  simpa only [div_one,old,StandardCap.endNeckDatum_map] using hresult
+  simpa only [div_one,old,Neck.endNeckDatum_map] using hresult
 
 theorem exists_end_spatialNeck_of_metric_close
     (r eps : ℝ) (heps : 0 < eps) (hsmall : eps < 1 / 11)
-    (hr : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
-    (hclose : metricDerivENormSupOn (StandardCap.endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
-      g StandardCap.metric StandardCap.metric < ENNReal.ofReal η) :
+    (hclose : metricDerivENormSupOn (Neck.endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
+      g Neck.metric Neck.metric < ENNReal.ofReal η) :
     ∃ nk : SpatialNeck g eps (r • (spherePoint : ThreeSpace)),
-      (∀ z : neckBuffer eps, nk.map z.val = (r+z.val.2) • (z.val.1 : ThreeSpace)) ∧
+      (∀ z : StaticCap.neckBuffer eps, nk.map z.val = (r+z.val.2) • (z.val.1 : ThreeSpace)) ∧
       |metricScalarAt g (r • (spherePoint : ThreeSpace)) - 1| ≤ 4323 * η := by
   have hk : 2 ≤ ⌈eps⁻¹⌉₊ := by
     have hi : (2:ℝ) ≤ eps⁻¹ := by
@@ -117,23 +115,23 @@ theorem exists_end_spatialNeck_of_metric_close
   change SpatialNeck g eps (r • (spherePoint : ThreeSpace)) at nk
   refine ⟨nk,?_,hscalar⟩
   intro z
-  exact (hmap z).trans ((congrFun hd z).trans (StandardCap.endNeckMap_apply r eps z))
+  exact (hmap z).trans ((congrFun hd z).trans (Neck.endNeckMap_apply r eps z))
 
 theorem exists_spatial_cap_frontier_of_metric_close
     {eps r : ℝ} (heps : 0 < eps) (hepssmall : eps < 1 / 11)
-    (hr : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + eps⁻¹ + 1 < r) {s : ℝ}
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r) {s : ℝ}
     (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
-    (hclose : metricDerivENormSupOn (StandardCap.endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
-      g StandardCap.metric StandardCap.metric < ENNReal.ofReal η) :
+    (hclose : metricDerivENormSupOn (Neck.endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
+      g Neck.metric Neck.metric < ENNReal.ofReal η) :
     ∃ nk : SpatialNeck g eps (r • (spherePoint : ThreeSpace)),
-      (∀ z : neckBuffer eps, nk.map z.val = (r + z.val.2) • (z.val.1 : ThreeSpace)) ∧
+      (∀ z : StaticCap.neckBuffer eps, nk.map z.val = (r + z.val.2) • (z.val.1 : ThreeSpace)) ∧
       ∃ K : CompactDomain ThreeSpace,
-        K.carrier = Metric.closedBall (0 : ThreeSpace) (r+s) ∧ Nonempty (CapCore K.carrier) ∧
+        K.carrier = Metric.closedBall (0 : ThreeSpace) (r+s) ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧
         (0 : ThreeSpace) ∈ interior K.carrier ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+        IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
         |metricScalarAt g (r • (spherePoint : ThreeSpace)) - 1| ≤ 4323 * η := by
@@ -143,7 +141,7 @@ theorem exists_spatial_cap_frontier_of_metric_close
     hr g hη hηsmall hηeps hclose
   have hmap (q : Sphere 2) (t : ℝ) (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
       nk.map (q,t) = old.map (q,t) := by
-    let z : neckBuffer eps := ⟨(q,t),by constructor <;> linarith only [ht.1,ht.2]⟩
+    let z : StaticCap.neckBuffer eps := ⟨(q,t),by constructor <;> linarith only [ht.1,ht.2]⟩
     exact (hnk z).trans (hold z).symm
   refine ⟨nk,hnk,K,hK,hmodel,hzero,?_,?_,?_,hcenter⟩
   · exact hfront.trans (congrArg range (funext (fun q => (hmap q s hs).symm)))

@@ -24,28 +24,29 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 private theorem hasDerivWithinAt_inner (G : P.IncomingSlab a s)
-    {t : ℝ} (ht : t ∈ Ico a s) (x : P.Carrier) (v w : TangentSpace ThreeModel x) :
+    {t : ℝ} (ht : t ∈ Ico a s) (x : P.Carrier) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivWithinAt (fun r => (G.flow.metric r).inner x v w)
       (-2 * ricciTensor (G.flow.metric t) x v w) (Ici a) t := by
   rcases eq_or_lt_of_le ht.1 with rfl | hat
-  · simpa only [SolutionFamily.ricciAt,
+  · simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using G.hasDerivWithinAt_inner_at_start x v w
-  · simpa only [SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
-      (metricDerivAt G.flow G.equation ⟨t, hat, ht.2⟩ x v w).hasDerivWithinAt (s := Ici a)
+  · simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
+      (RicciFlow.metricDerivAt G.flow G.equation ⟨t, hat, ht.2⟩ x v w).hasDerivWithinAt (s := Ici a)
 
 theorem metric_eq_on_Ico_of_initial {b : ℝ}
     (G : P.IncomingSlab a s) (F : P.IncomingSlab a b)
     (hinit : G.flow.metric a = F.flow.metric a) :
     ∀ t ∈ Ico a (min s b), G.flow.metric t = F.flow.metric t := by
-  apply ricci_flow_forward_unique_of_joint_contMDiffOn
+  apply RicciFlow.ricci_flow_forward_unique_of_joint_contMDiffOn
     G.flow.metric F.flow.metric (lt_min G.lt F.lt)
   · exact G.smoothUpTo.jointContMDiffOn.mono
       (prod_mono (fun _ ht => ⟨ht.1, ht.2.trans_le (min_le_left s b)⟩) subset_rfl)
@@ -57,4 +58,4 @@ theorem metric_eq_on_Ico_of_initial {b : ℝ}
     exact hasDerivWithinAt_inner F ⟨ht.1, ht.2.trans_le (min_le_right s b)⟩ x v w
   · exact hinit
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

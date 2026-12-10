@@ -17,25 +17,26 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem CutoffParameters.model_rescale (p : CutoffParameters) {c : ℝ} (hc : 0 < c) :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.CutoffParameters.model_rescale (p : Surgery.Topology.CutoffParameters) {c : ℝ} (hc : 0 < c) :
     (p.rescale c hc).modelAccuracy = p.modelAccuracy ∧
       (p.rescale c hc).modelRadius = p.modelRadius ∧
       (p.rescale c hc).modelOrder = p.modelOrder :=
   ⟨rfl, rfl, rfl⟩
 
-theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_rescale
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_rescale
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
     {Ctime : ℝ≥0} {qcan t₀ : ℝ} (h : G.DerivativeBoundBefore Ctime qcan t₀) :
     (G.rescale c hc).DerivativeBoundBefore Ctime (c * qcan) (t₀ / c) := by
   intro y t ht hq
   let f : ℝ → ℝ := fun u => G.flow.scalar u y
   have hs : ∀ v, (G.rescale c hc).flow.scalar v y = c * f (c * v) := by
     intro v
-    exact RetainedCoreHistory.rescale_scalar G c hc v y
+    exact Surgery.Topology.RetainedCoreHistory.rescale_scalar G c hc v y
   have hct : c * t ∈ Ioo a t₀ := by
     obtain ⟨h1, h2⟩ := ht
     rw [div_lt_iff₀ hc] at h1
@@ -92,28 +93,29 @@ theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_rescale
       _ = (Ctime : ℝ) * (c ^ 2 * f (c * t) ^ 2) := by ring_nf
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+variable (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-def recordsKRescale {p : CutoffParameters} {T₀ : ℝ}
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.recordsKRescale {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
     (i : Fin (K.rescale c hc).eventCount)
     (hi : max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ) :
-    GeometricCutoffRecord (K.rescale c hc).toHistory i (p.rescale c hc) :=
+    Surgery.Topology.GeometricCutoffRecord (K.rescale c hc).toHistory i (p.rescale c hc) :=
   (recordsK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi)).rescale c hc
 
-theorem inFixedHamiltonIveyRegion_rescale {a₀ : ℝ}
-    (hHI : ∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.inFixedHamiltonIveyRegion_rescale {a₀ : ℝ}
+    (hHI : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (K.initialMetric 0) x) :
-    ∀ x, InFixedHamiltonIveyRegion ((K.rescale c hc).initialMetric 0) (a₀ / c) x ∧
+    ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion ((K.rescale c hc).initialMetric 0) (a₀ / c) x ∧
       -3 / (a₀ / c) ≤ metricScalarAt ((K.rescale c hc).initialMetric 0) x := by
   have key : ∀ x : (K.stage 0).Carrier,
-      InFixedHamiltonIveyRegion (scaleMetric c⁻¹ (inv_pos.mpr hc) (K.initialMetric 0))
+      Surgery.Topology.InFixedHamiltonIveyRegion (scaleMetric c⁻¹ (inv_pos.mpr hc) (K.initialMetric 0))
         (a₀ / c) x ∧
       -3 / (a₀ / c) ≤ metricScalarAt (scaleMetric c⁻¹ (inv_pos.mpr hc) (K.initialMetric 0)) x := by
     intro x
-    rw [inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc, metricScalarAt_scaleMetric, inv_inv,
+    rw [Local.inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc, metricScalarAt_scaleMetric, inv_inv,
       mul_div_cancel₀ a₀ hc.ne']
     refine ⟨(hHI x).1, ?_⟩
     have h := mul_le_mul_of_nonneg_left (hHI x).2 hc.le
@@ -121,14 +123,14 @@ theorem inFixedHamiltonIveyRegion_rescale {a₀ : ℝ}
       _ ≤ _ := h
   exact key
 
-theorem hcanK_rescale {p : CutoffParameters} {T₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hcanK_rescale {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
     (hcanK : ∀ i hi b, ((recordsK i hi).static b).hasCanonicalWindow) :
     ∀ i hi b, ((K.recordsKRescale hc recordsK i hi).static b).hasCanonicalWindow :=
   fun i _ b => ((recordsK i _).static b).hasCanonicalWindow_rescale (hcanK i _ b) c hc
 
-theorem hδF_rescale {pF : CutoffParameters} {T₀ δ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hδF_rescale {pF : Surgery.Topology.CutoffParameters} {T₀ δ : ℝ}
     (hδF : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → pF.delta (K.time i.succ) ≤ δ) :
     ∀ i : Fin (K.rescale c hc).eventCount,
       max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ →
@@ -136,9 +138,9 @@ theorem hδF_rescale {pF : CutoffParameters} {T₀ δ : ℝ}
   fun i hi => ((pF.rescale_eval c hc (K.time i.succ)).1).trans_le
     (hδF i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi))
 
-theorem hscaleK_rescale {p : CutoffParameters} {T₀ A B Q : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hscaleK_rescale {p : Surgery.Topology.CutoffParameters} {T₀ A B Q : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
     (hscaleK : ∀ i hi b, A * max (B / c) Q ≤ ((recordsK i hi).static b).neck.scale) :
     ∀ i hi b, A * max B (c * Q) ≤
       ((K.recordsKRescale hc recordsK i hi).static b).neck.scale := by
@@ -153,9 +155,9 @@ theorem hscaleK_rescale {p : CutoffParameters} {T₀ A B Q : ℝ}
       _ ≤ _ := h
   exact h'.trans_eq (((recordsK i _).static b).rescale_scale c hc).symm
 
-theorem hbirthA_rescale {p : CutoffParameters} {T₀ a₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hbirthA_rescale {p : Surgery.Topology.CutoffParameters} {T₀ a₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
     (hbirthA : ∀ i hi b, 1 ≤ a₀ * ((recordsK i hi).static b).neck.scale) :
     ∀ i hi b, 1 ≤ a₀ / c * ((K.recordsKRescale hc recordsK i hi).static b).neck.scale := by
   intro i hi b
@@ -168,7 +170,7 @@ theorem hbirthA_rescale {p : CutoffParameters} {T₀ a₀ : ℝ}
   refine h.trans_eq (he.symm.trans ?_)
   exact congrArg (fun z => a₀ / c * z) (((recordsK i _).static b).rescale_scale c hc).symm
 
-theorem eventSlabsDerivative_rescale {Ctime : ℝ≥0} {Q : ℝ} {k : Fin (K.eventCount + 1)}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_rescale {Ctime : ℝ≥0} {Q : ℝ} {k : Fin (K.eventCount + 1)}
     (h : K.EventSlabsDerivative Ctime Q k) :
     (K.rescale c hc).EventSlabsDerivative Ctime (c * Q) k :=
   fun j hj => (K.toHistory.event j).incoming.derivativeBoundBefore_rescale hc (h j hj)
@@ -177,14 +179,14 @@ end RetainedCoreHistory
 
 theorem KdataRescale :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-    ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-      (Ctime₀ : ℝ≥0) (Q T₀ : ℕ → ℝ) (p pF : ℕ → CutoffParameters)
+    ∀ (Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+      (Ctime₀ : ℝ≥0) (Q T₀ : ℕ → ℝ) (p pF : ℕ → Surgery.Topology.CutoffParameters)
       (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-        GeometricCutoffRecord (Ko n).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
-      (∀ n i, GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
       (∀ n, 0 < a₀ n) →
-      (∀ n x, InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((Ko n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
@@ -193,7 +195,7 @@ theorem KdataRescale :
         ((recordsK n i hi).static b).neck.scale) →
       (∀ᶠ n in atTop, ∀ i hi b, 1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale) →
       (∀ n, (Ko n).EventSlabsDerivative Ctime₀ (Q n) (Fin.last (Ko n).eventCount)) →
-      (∀ n x, InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
           (a₀ n / c n) x ∧
         -3 / (a₀ n / c n) ≤
           metricScalarAt (((Ko n).rescale (c n) (hc n)).initialMetric 0) x) ∧
@@ -225,13 +227,13 @@ theorem KdataRescale :
       (le_max_left _ _) i,
     fun n => (Ko n).eventSlabsDerivative_rescale (hc n) (hslabK n)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Collapse
+open Set DifferentialGeometry
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -245,12 +247,12 @@ theorem tested_kappa_rescale_iff {H : RetainedCoreHistory.{u}}
       (H.rescale c hc).toHistory.isParabolicallyRmControlledBall
         (H.rescaleTime hc t) (H.castRescale hc t p) b →
       ENNReal.ofReal (κ * b ^ 3) ≤
-        ballVolume ((H.rescale c hc).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H.rescale c hc).toHistory.stageMetric
           ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
           (H.rescaleTime hc t)) (H.castRescale hc t p) b) ↔
     (∀ r : ℝ, 0 < r → r ≤ σ → H.toHistory.isParabolicallyRmControlledBall t p r →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
   have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   constructor
   · intro hN r hr hrσ hball
@@ -280,7 +282,7 @@ theorem traced_kappa_rescale (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c
       ∀ r : ℝ, 0 < r → r ≤ ρ → H.toHistory.isParabolicallyRmControlledBall v
         (A.point (H.toHistory.activeStage v) le_rfl (H.toHistory.activeStage_mono hvt)) r →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
           (A.point (H.toHistory.activeStage v) le_rfl (H.toHistory.activeStage_mono hvt)) r) :
     let H' := (H.rescale c hc).toHistory
     let t' := H.rescaleTime hc t
@@ -291,7 +293,7 @@ theorem traced_kappa_rescale (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c
         (H'.activeStage_mono hvt) x,
       ∀ r : ℝ, 0 < r → r ≤ ρ / Real.sqrt c → H'.isParabolicallyRmControlledBall v
         (B.point (H'.activeStage v) le_rfl (H'.activeStage_mono hvt)) r →
-      ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume (H'.stageMetric (H'.activeStage v) v)
+      ENNReal.ofReal (κ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H'.stageMetric (H'.activeStage v) v)
         (B.point (H'.activeStage v) le_rfl (H'.activeStage_mono hvt)) r := by
   intro H' t' x' hx' v' hvt' htime' B
   obtain ⟨x, rfl⟩ := H.castRescale_surjective hc t x'

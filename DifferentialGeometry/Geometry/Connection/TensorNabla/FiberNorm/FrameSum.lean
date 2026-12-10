@@ -7,31 +7,21 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise tensorInnerPointwise
-  lowerAllUpperIndices lowerAllUpperIndices_apply fiberNormSqComponent
-  fiberNormSqSummand_eq_component_sq fiberNormSqSummand riemannianFiberNormSq
-  tensorInnerPointwise_0s_eq_diag_sum_orthoFrame riemannianFiberNormSq_eq_tensorInnerPointwise
-  tensor00Scalar tensor00Scalar_apply coframeS coframeS_apply
-  riemannianFiberNormSq_eq_sum_componentS_sq riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame
-  riemannianFiberNormSq_slot0Curry_le_of_frame slot0Curry tensor0SToTensorRS tensor0SAsRS_apply
-  riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame riemannianFiberNormSq_eq_sum_sliceNormSq
-  riemannianFiberNormSq_nonneg
-  coframeS_zero_eq_unitZeroSec slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec)
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise tensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand_eq_component_sq fiberNormSqSummand riemannianFiberNormSq tensorInnerPointwise_0s_eq_diag_sum_orthoFrame riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (tensor00Scalar tensor00Scalar_apply coframeS coframeS_apply riemannianFiberNormSq_eq_sum_componentS_sq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame riemannianFiberNormSq_slot0Curry_le_of_frame slot0Curry tensor0SToTensorRS tensor0SAsRS_apply riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame riemannianFiberNormSq_eq_sum_sliceNormSq coframeS_zero_eq_unitZeroSec slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec)
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,7 +40,7 @@ lemma riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
     riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
       ∑ K : Fin 0 → Fin n, ∑ J : Fin s → Fin n,
         fiberNormSqSummand (I := I) (M := M) g x 0 s S n e K J := by
-  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
     (I := I) (M := M) g s x S e hn horth
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -60,31 +50,31 @@ private lemma curry_covGradBundleEquiv_unit
     (v : TangentSpace I x) :
     tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v =
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ v)
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   classical
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   rw [show Tensor0SSpace.toModel
       (tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v) m =
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v) m =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x))
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m) by
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-      TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+      Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x))
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m]
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 s x Φ
-    (unitZeroSec (I := I) (M := M) x)
+  rw [Reindexing.covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 s x Φ
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
     (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m)]
   simp only [Fin.cons_zero, Matrix.vecTail, ContinuousLinearEquiv.symm_apply_apply]
   rw [show (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m ∘
@@ -103,7 +93,7 @@ lemma riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq
     (a : Fin n) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (slot0Curry (I := I) (M := M) g x s e K₀
-          (covGradBundleEquiv (I := I) (M := M) 0 s x Φ) a) =
+          (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ) a) =
       riemannianFiberNormSq (I := I) (M := M) g 0 s x (Φ (e a)) := by
   classical
   rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS _ K₀,
@@ -114,7 +104,7 @@ lemma riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         slot0Curry (I := I) (M := M) g x s e K₀
-          (covGradBundleEquiv (I := I) (M := M) 0 s x Φ) a)
+          (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ) a)
         (coframeS (I := I) (M := M) g x 0 e K₀))
       (fun k => e (J k)) =
     Tensor0SSpace.eval
@@ -146,11 +136,11 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame
         ∑ K : Fin 0 → Fin n, ∑ J : Fin (s + 1) → Fin n,
           fiberNormSqSummand (I := I) (M := M) g x 0 (s + 1) S n e K J) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-        (covGradBundleEquiv (I := I) (M := M) 0 s x Φ) =
+        (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ) =
       ∑ a : Fin n, riemannianFiberNormSq (I := I) (M := M) g 0 s x (Φ (e a)) := by
   classical
   rw [riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame (I := I) (M := M) g s x e K₀
-    hreprS hreprSucc (covGradBundleEquiv (I := I) (M := M) 0 s x Φ)]
+    hreprS hreprSucc (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ)]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   exact riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq (I := I) (M := M) g s x Φ e K₀
     hreprS a
@@ -163,7 +153,7 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_le_card_mul
     (hbound : ∀ v : TangentSpace I x, g.inner x v v = 1 →
       riemannianFiberNormSq (I := I) (M := M) g 0 s x (Φ v) ≤ b) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-        (covGradBundleEquiv (I := I) (M := M) 0 s x Φ) ≤
+        (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x Φ) ≤
       (Module.finrank ℝ E : ℝ) * b := by
   classical
   let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
@@ -223,11 +213,11 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_symm_reading_eq_slot0Curry
           fiberNormSqSummand (I := I) (M := M) g x 0 s S n e K J)
     (a : Fin n) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((covGradBundleEquiv (I := I) (M := M) 0 s x).symm T (e a)) =
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x).symm T (e a)) =
       riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (slot0Curry (I := I) (M := M) g x s e K₀ T a) := by
   have h := riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq (I := I) (M := M)
-    g s x ((covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) e K₀ hreprS a
+    g s x ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) e K₀ hreprS a
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact h.symm
 
@@ -241,7 +231,7 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_symm_reading_le
       g.inner x (B i x) (B j x) = if i = j then (1 : ℝ) else 0)
     (i : Fin (Module.finrank ℝ E)) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((covGradBundleEquiv (I := I) (M := M) 0 s x).symm T (B i x)) ≤
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x).symm T (B i x)) ≤
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x T := by
   classical
   set eC : Fin (Module.finrank ℝ E) → TangentSpace I x := fun j => B j x with heC_def
@@ -264,7 +254,7 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_symm_reading_le
       (tensor0SToTensorRS (I := I) (M := M) x
         (tensor0SCurry (I := I) (M := M) s x
           ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-            (unitZeroSec (I := I) (M := M) x)) (eC a))))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (eC a))))
     (fun b _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 s x _)
     (Finset.mem_univ i)
 
@@ -282,11 +272,11 @@ lemma riemannianFiberNormSq_succ_eq_sum_tensor0SCurry_of_orthoFrame
           (tensor0SToTensorRS (I := I) (M := M) x
             (tensor0SCurry (I := I) (M := M) s x
               ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-                (unitZeroSec (I := I) (M := M) x)) (e a))) := by
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (e a))) := by
   exact riemannianFiberNormSq_eq_sum_sliceNormSq (I := I) (M := M) g s x T e hn horth
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm
 
 end

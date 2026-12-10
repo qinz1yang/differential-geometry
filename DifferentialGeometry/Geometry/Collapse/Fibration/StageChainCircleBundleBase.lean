@@ -14,8 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -42,22 +41,22 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 
 theorem circle_contMDiff_of_val (A : SmoothStageBasis C) (F : M → C.finalBase 0)
     (hF : ContMDiff I
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
-      (fun z => (F z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) :
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      (fun z => (F z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) :
     let _ := A.circleChartedSpace
     ContMDiff I 𝓘(ℝ, ℝ²) ∞ F :=
   contMDiff_of_val _ _ _ _ _ _ _ _ _ _ F hF
 
 theorem circle_surjective_mfderiv (A : SmoothStageBasis C) (F : M → C.finalBase 0)
     (x : M) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
-    (hx : (F x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈
+    (hx : (F x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈
       markedCondition (gafCircleVector P.toLocalChartAtlas j)
         (gafCircleMarker P.toLocalChartAtlas j) (ρ j.1) 1)
     (hFs : let _ := A.circleChartedSpace
       ContMDiffAt I 𝓘(ℝ, ℝ²) ∞ F x)
     (hsur : Surjective (mfderiv I 𝓘(ℝ, ℝ²) (fun z =>
       ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
-        (F z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) x)) :
+        (F z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) x)) :
     let _ := A.circleChartedSpace
     Surjective (mfderiv I 𝓘(ℝ, ℝ²) F x) :=
   by
@@ -109,7 +108,7 @@ def circleProj (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
 
 theorem circleProj_val (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (x : C.circleDomain) :
     (((C.circleProj x : C.circleBaseOpens) : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x.1) :=
   rfl
 
@@ -127,7 +126,7 @@ theorem circleBaseOpens_eq (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c 
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
     (C.circleBaseOpens : Set (C.toChain.finalBase 0)) =
       (Subtype.val : C.toChain.finalBase 0 →
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ⁻¹'
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ⁻¹'
         C.toChain.circleBase := by
   obtain ⟨⟨hB1, -⟩, -⟩ := C.circle_row hβ hd
   rw [hB1]
@@ -140,10 +139,10 @@ theorem circleProjW_contMDiff (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg
       ((C.circleProj z : C.circleBaseOpens) : C.toChain.finalBase 0)) := by
   intro _
   have hFval : ContMDiff 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (fun z : C.circleDomain => (((C.circleProj z : C.circleBaseOpens) :
         C.toChain.finalBase 0) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :=
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :=
     (A.proj.contMDiff_stageProjection 0).comp (contMDiff_subtype_val (I := 𝓘(ℝ, E3)))
   exact A.circle_contMDiff_of_val _ hFval
 
@@ -197,11 +196,11 @@ theorem circleProj_isProper (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c
   rw [_root_.isProperMap_iff_isCompact_preimage]
   refine ⟨C.circleProj_continuous, fun Kc hKc => ?_⟩
   have hK' : IsCompact ((fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) '' Kc) :=
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) '' Kc) :=
     hKc.image (continuous_subtype_val.comp continuous_subtype_val)
   have hcl : IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
       (C.toChain.E p)) ⁻¹' ((fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) '' Kc)) :=
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) '' Kc)) :=
     (hK'.isClosed.preimage hπc).isCompact
   rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
   convert hcl using 1
@@ -211,7 +210,7 @@ theorem circleProj_isProper (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c
     exact ⟨C.circleProj y, hy, rfl⟩
   · rintro ⟨v, hv, hvx⟩
     have hvx' : ((v : C.toChain.finalBase 0) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) := hvx
     have hxD : x ∈ C.circleDomain :=
       C.mem_circleDomain_of_projection_mem_base_and_circleRatio (hvx' ▸ v.1.2) (hvx' ▸ v.2)
@@ -232,16 +231,16 @@ theorem circleProj_fibre (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw
     Subtype.val '' {x : C.circleDomain | C.circleProj x = cc} =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
         {((cc : C.toChain.finalBase 0) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} := by
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} := by
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
     exact congrArg (fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) hx
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) hx
   · intro hp
     have hp' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) =
         ((cc : C.toChain.finalBase 0) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := hp
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := hp
     have hpD : p ∈ C.circleDomain := C.mem_circleDomain_of_projection_mem_base_and_circleRatio (hp' ▸ cc.1.2) (hp' ▸ cc.2)
     exact ⟨⟨p, hpD⟩, Subtype.ext (Subtype.ext hp'), rfl⟩
 

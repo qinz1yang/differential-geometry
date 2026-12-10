@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regular
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open Manifold MeasureTheory Set Filter
 open scoped Topology ContDiff
 
@@ -19,13 +18,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 variable (u : CrossScaleField (I := I) (M := M) g r s a T)
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private theorem coeffFun_sq_le_initial_add_integral_norm (hT : 0 < T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ} (ht : t ∈ Icc 0 T) :
-    tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 ≤
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2 +
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 ≤
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2 +
         ∫ τ in Ioc 0 T, ‖u.energyIntegrand i τ‖ := by
   rw [u.perMode_energyIdentity i ht]
   gcongr
@@ -39,9 +37,9 @@ theorem continuousOn_repr : ContinuousOn u.repr (Icc 0 T) := by
   swap
   · exact (subsingleton_Icc_of_ge hT).continuousOn _
   have hzero : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
-  refine TensorHs.continuousOn_of_coeff_of_summable_bound
+  refine Spectral.Tensor.SobolevScale.TensorHs.continuousOn_of_coeff_of_summable_bound
     (f := u.repr) (σ := a + 1) (K := Icc (0 : ℝ) T)
-    (B := fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    (B := fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
       (u.coeffFun i 0) ^ 2 + ∫ τ in Ioc 0 T, ‖u.energyIntegrand i τ‖) ?_ ?_ ?_
   · intro i
     refine (u.continuousOn_coeffFun i).congr ?_

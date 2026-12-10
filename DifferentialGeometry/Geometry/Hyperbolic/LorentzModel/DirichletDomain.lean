@@ -11,14 +11,14 @@ public import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.DirichletDomain
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.StabilizerCompact
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 open DifferentialGeometry.ContinuousAction
 open Matrix
 
@@ -263,7 +263,7 @@ theorem finite_setOf_coe_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   let : ProperSMul (PO n 1) (HUpper n) := properSMul_po hn
   let : DiscreteTopology Γ := SetLike.isDiscrete_iff_discreteTopology.mp disc
   let : IsClosed (Γ : Set (PO n 1)) :=
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.isClosed_of_discrete hn Γ disc
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.isClosed_of_discrete hn Γ disc
   let : ProperSMul Γ (HUpper n) := inferInstance
   let : ProperlyDiscontinuousSMul Γ (HUpper n) :=
     properlyDiscontinuousSMul_iff_properSMul.mpr inferInstance

@@ -27,7 +27,7 @@ open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry Differenti
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
 theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
@@ -37,7 +37,7 @@ theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
   have : Nonempty (TorusIdx E.truncation) := ⟨⟨i, q⟩⟩
   obtain ⟨σ, hsrc, hzero, hside, hclosed, hint⟩ := exists_bicollar_of_exterior E t ht
   set S := (postStage F.observation t).Carrier
-  have hSl : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace ThreeSpace S
+  have hSl : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace S
   set W : Set S := E.region t with hW
   set ι := TorusIdx E.truncation
   let σ0 : ι × Torus → S := fun x => σ (x, 0)
@@ -135,7 +135,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hresLeft {L : LateCutFamily F K slices}

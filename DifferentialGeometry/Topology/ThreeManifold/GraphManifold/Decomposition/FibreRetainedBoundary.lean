@@ -127,15 +127,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
-variable (G : RawGraphPresentation (NoCuts.carrier M))
+variable (G : RawGraphPresentation (Geometrization.carrier M))
 
 private theorem fibreClosedCut_boundary :
     G.cutCarrier.model.boundary G.cutCarrier.Carrier = ⋃ j, G.pairing.gluing.block j := by
@@ -178,14 +178,14 @@ theorem fibreRetainedBoundary_exhausted
       apply mem_iUnion.mpr
       exact ⟨j, hj⟩
     · right
-      exact ⟨t, hι.injective ((radialCollar_zero φ ι Γ hΓrad t).trans ht)⟩
+      exact ⟨t, hι.injective ((GraphManifold.radialCollar_zero φ ι Γ hΓrad t).trans ht)⟩
   · intro hx
     have hi : ι x ∈ ι '' K.model.boundary K.Carrier := by
       rw [hb, G.fibreClosedCut_boundary]
       rcases hx with hx | ⟨t, rfl⟩
       · obtain ⟨j, hj⟩ := mem_iUnion.mp hx
         exact Or.inl (mem_iUnion.mpr ⟨j, hj⟩)
-      · exact Or.inr ⟨t, (radialCollar_zero φ ι Γ hΓrad t).symm⟩
+      · exact Or.inr ⟨t, (GraphManifold.radialCollar_zero φ ι Γ hΓrad t).symm⟩
     obtain ⟨y, hy, he⟩ := hi
     exact hι.injective he ▸ hy
 
@@ -200,7 +200,7 @@ theorem fibreRetainedBoundary_disjoint :
     change ι (Γ (t, halfZero)) ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier
     rw [G.fibreClosedCut_boundary]
     exact mem_iUnion.mpr ⟨j, hj⟩
-  rw [radialCollar_zero φ ι Γ hΓrad t] at hb
+  rw [GraphManifold.radialCollar_zero φ ι Γ hΓrad t] at hb
   have hs : (ULift.up (t.1 : ℂ), t.2) ∈ φ.source := h3 (by simp [Circle.norm_coe])
   exact (G.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp
     (hI (φ.map_source hs)) hb
@@ -213,7 +213,7 @@ theorem fibreRetainedBoundary_owned (i : Fin G.components.count)
     range (fun t : Torus => Γ (t, halfZero)) ⊆ D.piece (Fin.cast hc.symm i) := by
   rintro x ⟨t, rfl⟩
   apply (hm i _).mpr
-  rw [radialCollar_zero φ ι Γ hΓrad t]
+  rw [GraphManifold.radialCollar_zero φ ι Γ hΓrad t]
   exact hUi (φ.map_source (h3 (by simp [Circle.norm_coe])))
 
 include h3 hΓrad in
@@ -245,14 +245,14 @@ theorem fibreAmbientRadialBoundary_exhausted (L : CompactCarrier.{u})
       η (ΓL p) = G.transportRegularFibreTube φ h3 hI
         (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (hbL : η '' L.model.boundary L.Carrier =
-      (NoCuts.carrier M).model.boundary M.Carrier ∪
+      (Geometrization.carrier M).model.boundary M.Carrier ∪
         range (fun t : Torus => G.transportRegularFibreTube φ h3 hI
           (ULift.up (t.1 : ℂ), t.2))) :
     L.model.boundary L.Carrier = range (fun t : Torus => ΓL (t, halfZero)) := by
   have hz (t : Torus) : η (ΓL (t, halfZero)) =
       G.transportRegularFibreTube φ h3 hI (ULift.up (t.1 : ℂ), t.2) :=
-    radialCollar_zero (G.transportRegularFibreTube φ h3 hI) η ΓL hΓLrad t
-  rw [show (NoCuts.carrier M).model.boundary M.Carrier = ∅ from ModelWithCorners.Boundaryless.boundary_eq_empty, empty_union] at hbL
+    GraphManifold.radialCollar_zero (G.transportRegularFibreTube φ h3 hI) η ΓL hΓLrad t
+  rw [show (Geometrization.carrier M).model.boundary M.Carrier = ∅ from ModelWithCorners.Boundaryless.boundary_eq_empty, empty_union] at hbL
   ext x
   constructor
   · intro hx
@@ -267,4 +267,4 @@ theorem fibreAmbientRadialBoundary_exhausted (L : CompactCarrier.{u})
     obtain ⟨y, hy, he⟩ := hi
     simpa only [hη.injective he] using hy
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.SlotContraction
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -19,8 +19,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -34,7 +34,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 private local instance tensor0SModelNormedSpace_local {s : ℕ} :
     NormedSpace Real (Tensor0SModel s Real E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace s
+  DifferentialGeometry.Geometry.TensorField.tensor0SModelNormedSpace s
 
 private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
     NormedAddCommGroup (Tensor0SModel s Real E) := inferInstance
@@ -108,7 +108,7 @@ theorem nabla3InnerSlots_eq_tail_slotFields
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla3Rm04Field_eval_expand
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (a d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     nabla3Rm04Field (I := I) S t x₀
         (nabla3FrameTuple (I := I) (coordinateFrameAt (I := I) x₀) x₀ a d₁ d₂ m) =
@@ -174,9 +174,9 @@ theorem nabla3SlotFields_eq_metricTraceInput
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     (fun p : M =>
@@ -202,9 +202,9 @@ theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_sub_swap_eq_curvatureActionAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M) (W : Fin 6 → TangentSpace I x₀) :
     nabla2Rm04Field (I := I) S (t : Real) x₀ W -
         nabla2Rm04Field (I := I) S (t : Real) x₀ (W ∘ Equiv.swap (0 : Fin 6) 1) =
@@ -219,7 +219,7 @@ theorem nabla2Rm04Field_sub_swap_eq_curvatureActionAt
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_slotFields_mdifferentiableAt
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M =>
@@ -247,12 +247,12 @@ theorem nabla2Rm04Field_slotFields_mdifferentiableAt
     · refine Fin.cases ?_ (fun q => ?_) q
       · simpa [hV_def, nabla3SlotFields] using hbase d₂
       · simpa [hV_def, nabla3SlotFields] using hbase (m q)
-  exact tensor0SField_eval_C1_slots_mdiffAt
+  exact TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (nabla2Rm04Field (I := I) S t) V x₀ hV_at
 
 def nabla3CorrectedSlots
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E)
     (q : Fin 6) : Fin 6 → TangentSpace I x₀ :=
   Function.update
@@ -264,9 +264,9 @@ def nabla3CorrectedSlots
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     nabla3Rm04Field (I := I) S (t : Real) x₀
@@ -329,9 +329,9 @@ theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapCommReactionTerm_eq_covDeriv_curvatureAction_add_curvatureAction
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     nablaLapCommReactionTerm (I := I) S (t : Real) x₀ a b c m =

@@ -25,11 +25,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set TopologicalSpace
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -85,7 +85,7 @@ private lemma paramGramMatrix_pullback_trans
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {w : E} (hw : w ∈ Ψ.source) :
-    paramGramMatrix (I := I) (Diffeomorph.pullbackMetric g Φ) Ψ w =
+    paramGramMatrix (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) Ψ w =
       paramGramMatrix (I := I) g
         (Ψ.trans (diffeomorphPartialOne Φ)) w := by
   have hΨdiff : MDifferentiableAt 𝓘(ℝ, E) I Ψ w :=
@@ -94,7 +94,7 @@ private lemma paramGramMatrix_pullback_trans
     Φ.contMDiff.mdifferentiableAt (by norm_num)
   ext i j
   rw [paramGramMatrix_apply, paramGramMatrix_apply,
-    Diffeomorph.pullbackMetric_inner]
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   have hi := mfderiv_comp_apply
     (I := 𝓘(ℝ, E)) (I' := I) (I'' := I)
     (f := (Ψ : E → M)) (g := (Φ : M → N)) (x := w)
@@ -123,7 +123,7 @@ private lemma paramDensity_pullback_trans
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {w : E} (hw : w ∈ Ψ.source) :
-    paramDensity (I := I) (Diffeomorph.pullbackMetric g Φ) Ψ w =
+    paramDensity (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) Ψ w =
       paramDensity (I := I) g
         (Ψ.trans (diffeomorphPartialOne Φ)) w := by
   unfold paramDensity
@@ -159,9 +159,9 @@ private theorem map_restrict_param_target
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1) :
     (Measure.map Φ
-        (riemannianVolumeMeasure (I := I) (M := M)
-          (Diffeomorph.pullbackMetric g Φ))).restrict (Φ '' Ψ.target) =
-      (riemannianVolumeMeasure (I := I) (M := N) g).restrict (Φ '' Ψ.target) := by
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ))).restrict (Φ '' Ψ.target) =
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := N) g).restrict (Φ '' Ψ.target) := by
   let Θ : PartialDiffeomorph 𝓘(ℝ, E) I E N 1 :=
     Ψ.trans (diffeomorphPartialOne Φ)
   have hΘsource : Θ.source = Ψ.source :=
@@ -203,12 +203,12 @@ private theorem map_restrict_param_target
     · rintro ⟨w, hwB, rfl⟩
       refine ⟨w, hwB, ?_⟩
       rfl
-  change riemannianVolumeMeasure (I := I) (M := M)
-      (Diffeomorph.pullbackMetric g Φ) (Φ ⁻¹' S) =
-    riemannianVolumeMeasure (I := I) (M := N) g S
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) (Φ ⁻¹' S) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := N) g S
   rw [hpreimage, ← hΘimage]
   rw [riemannianVolumeMeasure_image_param_eq
-      (I := I) (Diffeomorph.pullbackMetric g Φ) Ψ hBmeas hBΨsource,
+      (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) Ψ hBmeas hBΨsource,
     riemannianVolumeMeasure_image_param_eq (I := I) g Θ hBmeas hBΘsource]
   exact MeasureTheory.setLIntegral_congr_fun hBmeas fun w hw ↦ by
     rw [paramDensity_pullback_trans (I := I) g Φ Ψ (hBΨsource hw)]
@@ -216,9 +216,9 @@ private theorem map_restrict_param_target
 theorem riemannianVolumeMeasure_map_pullback
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
     Measure.map Φ
-        (riemannianVolumeMeasure (I := I) (M := M)
-          (Diffeomorph.pullbackMetric g Φ)) =
-      riemannianVolumeMeasure (I := I) (M := N) g := by
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)) =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := N) g := by
   obtain ⟨s, hs_countable, hs_cover⟩ :=
     countable_cover_nhds_of_sigmaCompact
       (fun x : M ↦ chart_source_mem_nhds H x)
@@ -239,9 +239,9 @@ theorem riemannianVolumeMeasure_map_pullback
 theorem measurePreserving_riemannianVolume_pullback
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
     MeasurePreserving Φ
-      (riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetric g Φ))
-      (riemannianVolumeMeasure (I := I) (M := N) g) := by
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ))
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := N) g) := by
   exact ⟨Φ.continuous.measurable,
     riemannianVolumeMeasure_map_pullback (I := I) g Φ⟩
 
@@ -362,10 +362,10 @@ private theorem map_restrictOpen_restrict_param_target
     (hU : Nonempty U)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E U 1) :
     (Measure.map (Subtype.val : U → M)
-        (riemannianVolumeMeasure (I := I) (M := U)
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
           (g.restrictOpen (I := I) U))).restrict
             ((Subtype.val : U → M) '' Ψ.target) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict
         ((Subtype.val : U → M) '' Ψ.target) := by
   let Θ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     Ψ.trans (opensInclusionPartial (I := I) U hU)
@@ -408,9 +408,9 @@ private theorem map_restrictOpen_restrict_param_target
       exact hw
     · rintro ⟨w, hwB, rfl⟩
       exact ⟨w, hwB, rfl⟩
-  change riemannianVolumeMeasure (I := I) (M := U)
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
       (g.restrictOpen (I := I) U) ((Subtype.val : U → M) ⁻¹' S) =
-    riemannianVolumeMeasure (I := I) (M := M) g S
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g S
   rw [hpreimage, ← hΘimage]
   rw [riemannianVolumeMeasure_image_param_eq
       (I := I) (g.restrictOpen (I := I) U) Ψ hBmeas hBΨsource,
@@ -421,9 +421,9 @@ private theorem map_restrictOpen_restrict_param_target
 theorem riemannianVolumeMeasure_map_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U] :
     Measure.map (Subtype.val : U → M)
-        (riemannianVolumeMeasure (I := I) (M := U)
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
           (g.restrictOpen (I := I) U)) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict U := by
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U := by
   cases isEmpty_or_nonempty U with
   | inl hUempty =>
       ext A hA
@@ -435,15 +435,15 @@ theorem riemannianVolumeMeasure_map_restrictOpen
         apply Set.eq_empty_iff_forall_notMem.mpr
         rintro x ⟨_, hxU⟩
         exact hUempty.false ⟨x, hxU⟩
-      change (riemannianVolumeMeasure (I := I) (M := U)
+      change (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
           (g.restrictOpen (I := I) U)) ((Subtype.val : U → M) ⁻¹' A) =
-        riemannianVolumeMeasure (I := I) (M := M) g (A ∩ (U : Set M))
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (A ∩ (U : Set M))
       rw [hpre, hinter, measure_empty, measure_empty]
   | inr hUnonempty =>
       let μU : Measure U :=
-        riemannianVolumeMeasure (I := I) (M := U)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
           (g.restrictOpen (I := I) U)
-      let μM : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
+      let μM : Measure M := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
       let incl : U → M := Subtype.val
       obtain ⟨s, hs_countable, hs_cover⟩ :=
         countable_cover_nhds_of_sigmaCompact
@@ -501,10 +501,10 @@ theorem riemannianVolumeMeasure_map_restrictOpen
 theorem measurePreserving_riemannianVolume_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U] :
     MeasurePreserving (Subtype.val : U → M)
-      (riemannianVolumeMeasure (I := I) (M := U)
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U)
         (g.restrictOpen (I := I) U))
-      ((riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
+      ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
   exact ⟨continuous_subtype_val.measurable,
     riemannianVolumeMeasure_map_restrictOpen (I := I) g U⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

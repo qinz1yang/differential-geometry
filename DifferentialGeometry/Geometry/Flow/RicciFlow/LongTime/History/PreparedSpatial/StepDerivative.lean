@@ -16,14 +16,14 @@ open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology Pointwise
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 theorem event_samePresentation_of_prefix
-    {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
+    {H J : EventData.ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
     (J.event (i.castLE hn)).SamePresentation (H.event i) := by
   let a : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩
@@ -56,7 +56,7 @@ private theorem derivative_bound_of_translated_germ
 private theorem native_stage_derivative_bound
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
-    (hEst : NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad)
+    (hEst : Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad)
     (j : Fin (K.eventCount + 1)) (x : (K.stage j).Carrier) (t : ℝ)
     (ht : t ∈ Ioo (K.time j) (K.toHistory.stageEndTime j))
     (hR : qcan < metricScalarAt (K.toHistory.stageMetric j t) x) :
@@ -66,16 +66,16 @@ private theorem native_stage_derivative_bound
   | last =>
     rw [K.toHistory.stageEndTime_last] at ht
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := ht.1.trans ht.2
-    simp only [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal)] at hR ⊢
+    simp only [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal)] at hR ⊢
     exact (hEst.2 hfinal).1 x t ht hR
   | cast i =>
     rw [K.toHistory.stageEndTime_castSucc] at ht
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hR ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hR ⊢
     exact (hEst.1 i).1 x t ht hR
 
 theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -110,7 +110,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
     let iK : Fin W.oldNative.eventCount := i.castLE W.oldNativeRawPrefix.count_le
     have hPresent := event_samePresentation_of_prefix hLR.initial_prefix.1 hLR.count_le iOld
     have hAffStage := L.affine.stageIndex_stage i.castSucc
-    rw [AffineEventPrefix.stageIndex_castSucc, hiOld] at hAffStage
+    rw [Surgery.AffineEventPrefix.stageIndex_castSucc, hiOld] at hAffStage
     have hRawStage := W.oldNativeRawPrefix.stage_eq i.castSucc
     change W.oldNative.stage iK.castSucc = L.native.stage i.castSucc at hRawStage
     have hStage : R.history.stage j = W.oldNative.stage iK.castSucc :=
@@ -118,7 +118,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
         (hPresent.incomingStage_eq.trans (hAffStage.trans hRawStage.symm))
     have hTime : R.history.time j = W.oldNative.time iK.castSucc + L.shift := by
       have hAff := L.affine.stageIndex_time i.castSucc
-      rw [AffineEventPrefix.stageIndex_castSucc, hiOld] at hAff
+      rw [Surgery.AffineEventPrefix.stageIndex_castSucc, hiOld] at hAff
       have hRaw := W.oldNativeRawPrefix.time_eq i.castSucc
       change W.oldNative.time iK.castSucc = L.native.time i.castSucc at hRaw
       rw [hjFull]
@@ -129,7 +129,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
     have hEnd : R.history.toHistory.stageEndTime j =
         W.oldNative.time iK.succ + L.shift := by
       have hAff := L.affine.stageIndex_time i.succ
-      rw [AffineEventPrefix.stageIndex_succ, hiOld] at hAff
+      rw [Surgery.AffineEventPrefix.stageIndex_succ, hiOld] at hAff
       have hRaw := W.oldNativeRawPrefix.time_eq i.succ
       change W.oldNative.time iK.succ = L.native.time i.succ at hRaw
       rw [hjFull, R.history.toHistory.stageEndTime_castSucc, hPresent.eventTime_eq]
@@ -163,7 +163,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
         ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hRaw
       have hFull : HEq (R.history.toHistory.stageMetric j u)
           ((R.history.toHistory.event iFull).incoming.flow.metric u) := by
-        rw [hjFull, ObservedHistory.stageMetric_castSucc_apply]
+        rw [hjFull, EventData.ObservedHistory.stageMetric_castSucc_apply]
       exact hFull.trans (hPrefix.trans (hAff.trans hRaw.symm))
     have hGerm : f =ᶠ[𝓝 s] (fun u => gK (u - L.shift)) := by
       filter_upwards [Ioo_mem_nhds hs.1 hs.2] with u hu
@@ -251,4 +251,4 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
       (s - L.shift) hTimeK hScalarK
     exact derivative_bound_of_translated_germ hGerm hBound
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

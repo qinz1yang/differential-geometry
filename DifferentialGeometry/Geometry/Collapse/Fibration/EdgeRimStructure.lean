@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -65,8 +64,8 @@ theorem edge_corner_rank_raw (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) (x : Ĉ.edgeSource) (hxN : Ĉ.edgeBlockProj x.1 ∈ N)
     (hT : Ĉ.edgeHeight x = 4 * Δ) :
     let _ := A.edgeChartedSpace1
@@ -155,7 +154,7 @@ theorem circle_fibre_saturation
   have hE : C.toChain.E y.1 = C.toChain.E z.1 := by
     have h1 : C.circleProj y = C.circleProj z := hxy.trans hz.symm
     have h2 := congrArg (fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) h1
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) h1
     change (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y.1) =
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E z.1) at h2
     rwa [hπ0, hπ0] at h2
@@ -172,8 +171,8 @@ theorem circle_fibre_saturation
 theorem circle_descent
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasis C.toChain)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) (x₀ : C.circleDomain)
     (hx₀N : C.edgeBlockProj x₀.1 ∈ N)
     (hfib : ∀ y : C.circleDomain, C.circleProj y = C.circleProj x₀ →
@@ -192,17 +191,17 @@ theorem circle_descent
   have hπ0 : ∀ w, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection w = w :=
     gafStageQ_zero_starProjection P.toLocalChartAtlas
   let valB1 : C.circleBaseOpens →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     fun cc => ((cc : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
   have hval : ContMDiff 𝓘(ℝ, ℝ²)
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞ valB1 :=
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞ valB1 :=
     (A.circle_isManifold.2.1).comp (contMDiff_subtype_val (I := 𝓘(ℝ, ℝ²)))
   have hvc : ∀ y : C.circleDomain, valB1 (C.circleProj y) = C.toChain.E y.1 := fun y =>
     (hπ0 _)
   let sc := gafScaleMarker P.toLocalChartFamily P.zero
   let Q2 := (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
-  let O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+  let O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     {w | sc w ≠ 0} ∩ Q2 ⁻¹' N
   have hOo : IsOpen O :=
     (isOpen_ne_fun sc.continuous continuous_const).inter (hN.preimage Q2.continuous)
@@ -215,7 +214,7 @@ theorem circle_descent
     C.edgeSource.isOpen.preimage continuous_subtype_val
   obtain ⟨U, hU, hxU, hUV, hUN⟩ := exists_open_tube_subset hfc hN' (c₀ :=
     C.circleProj x₀) (fun y hy => hfib y hy) hV₀ hx₀O
-  have hTsm : ContDiffOn ℝ ∞ (fun w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
+  have hTsm : ContDiffOn ℝ ∞ (fun w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²) => EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero w) /
         sc w) {w | sc w ≠ 0} :=
     ((((EuclideanSpace.proj (0 : Fin 2)).comp
@@ -276,7 +275,7 @@ theorem edge_rim_fibre_in_source
           P.toLocalChartFamily P.zero (C.toChain.E x)) / C.toChain.scale x = 4 * Δ} := by
     rw [hfib]
     exact congrArg (fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) hy
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) hy
   have hR : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E y.1) ∈
       edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by
     rw [hyF.1]
@@ -316,9 +315,9 @@ theorem corner_data
     (hX₁ : (q₀ : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.edgeBlockProj q₀.1 ∈ N ∧
-      ∃ hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      ∃ hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeBlockProj q₀.1) = 0 ∧
         (∀ y : X, C.edgeBlockProj y ∈ N →
           (y ∈ edgeCarrier C K₃ ↔ 0 ≤ hh (C.edgeBlockProj y))) ∧
@@ -354,8 +353,8 @@ theorem corner_data
 theorem base_chart
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasis C.toChain)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) (x₀ : C.circleDomain)
     (hx₀N : C.edgeBlockProj x₀.1 ∈ N)
     (V : TopologicalSpace.Opens C.circleBaseOpens) (hxV : C.circleProj x₀ ∈ V)

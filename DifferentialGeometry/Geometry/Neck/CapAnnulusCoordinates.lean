@@ -59,48 +59,48 @@ open scoped Manifold ContDiff NNReal
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinder :=
-  inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) NeckCylinder)
+private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) StaticCap.NeckCylinder :=
+  inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) StaticCap.NeckCylinder)
 
 private local instance :
-    IsManifold (H := EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinderModel ∞ NeckCylinder :=
+    IsManifold (H := EuclideanSpace ℝ (Fin 2) × ℝ) StaticCap.NeckCylinderModel ∞ StaticCap.NeckCylinder :=
   IsManifold.prod (Sphere 2) ℝ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-def capSeamWidth : ℝ := min (Neck.StandardCap.standardCapL / 8) (1 / 8)
+def capSeamWidth : ℝ := min (DifferentialGeometry.Geometry.Neck.standardCapL / 8) (1 / 8)
 
 theorem capSeamWidth_pos : 0 < capSeamWidth := by
   apply lt_min
   · exact div_pos (by
-      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-      exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos) (by norm_num)
+      rw [DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd]
+      exact DifferentialGeometry.Geometry.Neck.transitionEnd_pos) (by norm_num)
   · norm_num
 
-theorem capSeamWidth_le_radius : capSeamWidth ≤ Neck.StandardCap.standardCapL / 8 := min_le_left _ _
+theorem capSeamWidth_le_radius : capSeamWidth ≤ DifferentialGeometry.Geometry.Neck.standardCapL / 8 := min_le_left _ _
 
 theorem capSeamWidth_le_one : capSeamWidth ≤ 1 / 8 := min_le_right _ _
 
 def capSeamAnnulus : Set ThreeSpace :=
-  {x | Neck.StandardCap.standardCapL - 2 * capSeamWidth ≤ ‖x‖ ∧
-    ‖x‖ ≤ Neck.StandardCap.standardCapL + 2 * capSeamWidth}
+  {x | DifferentialGeometry.Geometry.Neck.standardCapL - 2 * capSeamWidth ≤ ‖x‖ ∧
+    ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.standardCapL + 2 * capSeamWidth}
 
-def capRadialCoordinates (x : ThreeSpace) : NeckCylinder :=
+def capRadialCoordinates (x : ThreeSpace) : StaticCap.NeckCylinder :=
   (sphereDirection (Classical.choice (inferInstance : Nonempty (Sphere 2))) x,
-    ‖x‖ - Neck.StandardCap.standardCapL)
+    ‖x‖ - DifferentialGeometry.Geometry.Neck.standardCapL)
 
 theorem capRadialCoordinates_pos_smul (y : Sphere 2) {r : ℝ} (hr : 0 < r) :
-    capRadialCoordinates (r • (y : ThreeSpace)) = (y, r - Neck.StandardCap.standardCapL) := by
+    capRadialCoordinates (r • (y : ThreeSpace)) = (y, r - DifferentialGeometry.Geometry.Neck.standardCapL) := by
   simp only [capRadialCoordinates, sphereDirection_pos_smul _ _ hr,
     norm_smul, Real.norm_eq_abs, abs_of_pos hr, norm_eq_of_mem_sphere, mul_one]
 
 theorem capSeamAnnulus_ne_zero {x : ThreeSpace} (hx : x ∈ capSeamAnnulus) : x ≠ 0 := by
-  have hL : 0 < Neck.StandardCap.standardCapL := by
-    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-    exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+  have hL : 0 < DifferentialGeometry.Geometry.Neck.standardCapL := by
+    rw [DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd]
+    exact DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   apply norm_pos_iff.mp
   have ha := capSeamWidth_le_radius
   have hlo := hx.1
@@ -108,16 +108,16 @@ theorem capSeamAnnulus_ne_zero {x : ThreeSpace} (hx : x ∈ capSeamAnnulus) : x 
 
 theorem isCompact_capSeamAnnulus : IsCompact capSeamAnnulus := by
   apply (isCompact_closedBall (0 : ThreeSpace)
-    (Neck.StandardCap.standardCapL + 2 * capSeamWidth)).of_isClosed_subset
+    (DifferentialGeometry.Geometry.Neck.standardCapL + 2 * capSeamWidth)).of_isClosed_subset
   · exact (isClosed_le continuous_const continuous_norm).inter
       (isClosed_le continuous_norm continuous_const)
   · intro x hx
     exact Metric.mem_closedBall.mpr (by simpa only [dist_zero_right] using hx.2)
 
 theorem capRadialCoordinates_smooth :
-    ContMDiffOn ThreeModel NeckCylinderModel ∞ capRadialCoordinates ({0}ᶜ : Set ThreeSpace) := by
-  have hn : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞
-      (fun x : ThreeSpace => ‖x‖ - Neck.StandardCap.standardCapL) ({0}ᶜ : Set ThreeSpace) := by
+    ContMDiffOn Background.ThreeModel StaticCap.NeckCylinderModel ∞ capRadialCoordinates ({0}ᶜ : Set ThreeSpace) := by
+  have hn : ContMDiffOn Background.ThreeModel 𝓘(ℝ, ℝ) ∞
+      (fun x : ThreeSpace => ‖x‖ - DifferentialGeometry.Geometry.Neck.standardCapL) ({0}ᶜ : Set ThreeSpace) := by
     intro x hx
     exact ((contDiffAt_norm ℝ (show x ≠ 0 from hx)).sub contDiffAt_const).contMDiffAt.contMDiffWithinAt
   exact (contMDiffOn_sphereDirection (E := ThreeSpace) (n := 2)
@@ -126,27 +126,27 @@ theorem capRadialCoordinates_smooth :
 private theorem compact_bound_of_self_model
     (J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
       (EuclideanSpace ℝ (Fin 2) × ℝ))
-    [IsManifold J ∞ NeckCylinder]
+    [IsManifold J ∞ StaticCap.NeckCylinder]
     (hJ : J = 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ))
-    (g : SmoothRiemannianMetric J NeckCylinder)
-    {f : ThreeSpace → NeckCylinder} {U K : Set ThreeSpace}
-    (hU : IsOpen U) (hf : ContMDiffOn ThreeModel J 1 f U)
+    (g : SmoothRiemannianMetric J StaticCap.NeckCylinder)
+    {f : ThreeSpace → StaticCap.NeckCylinder} {U K : Set ThreeSpace}
+    (hU : IsOpen U) (hf : ContMDiffOn Background.ThreeModel J 1 f U)
     (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ B : ℝ≥0, ∀ x ∈ K, ∀ v : ThreeSpace,
-      Real.sqrt (g.inner (f x) (mfderiv ThreeModel J f x v)
-        (mfderiv ThreeModel J f x v)) ≤ B * ‖v‖ := by
+      Real.sqrt (g.inner (f x) (mfderiv Background.ThreeModel J f x v)
+        (mfderiv Background.ThreeModel J f x v)) ≤ B * ‖v‖ := by
   cases hJ
   exact exists_compact_source_mfderiv_bound g hU hf hK hKU
 
 theorem exists_capRadialCoordinates_bound :
     ∃ B : ℝ≥0, 1 ≤ B ∧ ∀ x ∈ capSeamAnnulus, ∀ v : ThreeSpace,
-      Real.sqrt (roundCylinderMetric.inner (capRadialCoordinates x)
-        (mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x v)
-        (mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x v)) ≤ B * ‖v‖ := by
-  have hmodel : NeckCylinderModel = 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) :=
+      Real.sqrt (StaticCap.roundCylinderMetric.inner (capRadialCoordinates x)
+        (mfderiv Background.ThreeModel StaticCap.NeckCylinderModel capRadialCoordinates x v)
+        (mfderiv Background.ThreeModel StaticCap.NeckCylinderModel capRadialCoordinates x v)) ≤ B * ‖v‖ := by
+  have hmodel : StaticCap.NeckCylinderModel = 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) :=
     modelWithCornersSelf_prod.symm
-  obtain ⟨B, hB⟩ := compact_bound_of_self_model NeckCylinderModel hmodel
-    roundCylinderMetric isOpen_compl_singleton
+  obtain ⟨B, hB⟩ := compact_bound_of_self_model StaticCap.NeckCylinderModel hmodel
+    StaticCap.roundCylinderMetric isOpen_compl_singleton
     (capRadialCoordinates_smooth.of_le (by decide)) isCompact_capSeamAnnulus
     (fun _ hx => capSeamAnnulus_ne_zero hx)
   refine ⟨max B 1, le_max_right _ _, fun x hx v => (hB x hx v).trans ?_⟩

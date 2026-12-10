@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm
 
 variable {K L I J M I' J' : Type*}
 
@@ -120,4 +120,4 @@ theorem single_eq_sum_diracPair
           refine Finset.sum_congr rfl (fun i' _ => ?_)
           exact (hJ i').symm
 
-end DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm

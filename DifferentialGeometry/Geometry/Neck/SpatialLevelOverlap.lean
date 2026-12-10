@@ -12,10 +12,9 @@ open Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -57,8 +56,8 @@ theorem exists_spatial_neck_level_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b s₀ s₁ : ℝ),
           |a| ≤ 3 → |b| ≤ 3 → |s₀| ≤ 1 / 8 → |s₁| ≤ 1 / 8 →
@@ -228,8 +227,8 @@ theorem exists_spatial_neck_thin_level_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b s₀ : ℝ),
           |a| ≤ 3 → |b| ≤ 3 → |s₀| ≤ 1 / 100 →

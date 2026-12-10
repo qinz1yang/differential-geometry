@@ -40,11 +40,10 @@ import all Mathlib.Topology.UniformSpace.Pi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -52,9 +51,9 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -418,7 +417,7 @@ private theorem chartMul_mem
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one, hb_support⟩ :=
-    Chart.exists_chart_cutoff (I := I) (M := M) α
+    Sobolev.Manifold.Algebra.exists_chart_cutoff (I := I) (M := M) α
   have hbφ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => b x * (φ : M → ℝ) x) :=
     hb_smooth.mul φ.contMDiff
@@ -432,17 +431,17 @@ private theorem chartMul_mem
     exact (tsupport_smul_subset_left (f := b)
       (g := (φ : M → ℝ))).trans hb_support
   obtain ⟨C, _hC, hC⟩ :=
-    Chart.smoothExtension_iteratedFDeriv_bound
+    Sobolev.Manifold.Algebra.smoothExtension_iteratedFDeriv_bound
       (I := I) (M := M) α hbφ_smooth hbφ_support k
   let Ω : Set EuclN :=
     Chart.chartTargetEuclid (I := I) (M := M) α
   let Λ : EuclN → ℝ :=
-    Chart.smoothExtension (I := I) (M := M) α
+    Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
       (fun x : M => b x * (φ : M → ℝ) x)
   have hΩ : IsOpen Ω :=
     Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΛ : ContDiff ℝ (⊤ : ℕ∞) Λ := by
-    exact Chart.contDiff_smoothExtension
+    exact Sobolev.Manifold.Algebra.contDiff_smoothExtension
       (I := I) (M := M) α hbφ_smooth hbφ_support
   have hfactor :
       Chart.chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
@@ -451,7 +450,7 @@ private theorem chartMul_mem
           Chart.chartPushed (I := I) (M := M)
             (chartAtlasPOU I M) α u y) := by
     refine (MeasureTheory.ae_restrict_iff'
-      (Chart.chartTargetEuclid_measurableSet
+      (Integration.Measure.Chart.chartTargetEuclid_measurableSet
         (I := I) (M := M) α)).mpr ?_
     refine Filter.Eventually.of_forall (fun y hy => ?_)
     exact Chart.chartPushed_mul_eq_smoothExtension_mul_chartPushed
@@ -473,7 +472,7 @@ noncomputable def fineLocalComp
     (r s : ℕ) (φ : C^∞⟮I, M; ℝ⟯)
     (S : RSTensorSection I M r s) (α : M)
     (P : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
-  Chart.chartPushedRaw (I := I) (M := M) α
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (fun x =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         ((φ : M → ℝ) x *
@@ -490,7 +489,7 @@ theorem fineLocal_apply
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
         secChartComp (I := I) (M := M) r s S α P.1 P.2 y := by
   rw [fineLocalComp,
-    Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
+    Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
     secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2 hy]
   unfold secCompPou
   ring
@@ -503,7 +502,7 @@ theorem fineLocal_apply_off
     (hy : y ∉ Chart.chartTargetEuclid (I := I) (M := M) α) :
     fineLocalComp (I := I) (M := M) r s φ S α P y = 0 := by
   unfold fineLocalComp
-  exact Chart.chartPushedRaw_apply_of_notMem
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
     (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -561,7 +560,7 @@ theorem fineLocal_support
     tsupport (fineLocalComp (I := I) (M := M) r s φ S α P) ⊆
       Chart.chartTargetEuclid (I := I) (M := M) α := by
   unfold fineLocalComp
-  exact Sobolev.Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid
+  exact Sobolev.Manifold.Embedding.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)
@@ -574,7 +573,7 @@ theorem fineLocal_compact
     HasCompactSupport
       (fineLocalComp (I := I) (M := M) r s φ S α P) := by
   unfold fineLocalComp
-  exact Sobolev.Chart.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
+  exact Sobolev.Manifold.Embedding.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)
@@ -742,13 +741,13 @@ theorem fineLocal_ae
   apply MeasureTheory.ae_of_ae_restrict_of_ae_restrict_compl Ω
   · have hmem : ∀ᵐ y ∂(volume : Measure EuclN).restrict Ω, y ∈ Ω :=
       ae_restrict_mem
-        (Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
+        (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
     filter_upwards [hST α P.1 P.2, hmem] with y hSy hy
     rw [fineLocal_apply (I := I) (M := M) r s φ S α P hy,
       fineLocal_apply (I := I) (M := M) r s φ T α P hy, hSy]
   · have hmem : ∀ᵐ y ∂(volume : Measure EuclN).restrict Ωᶜ, y ∈ Ωᶜ :=
       ae_restrict_mem
-        (Chart.chartTargetEuclid_measurableSet
+        (Integration.Measure.Chart.chartTargetEuclid_measurableSet
           (I := I) (M := M) α).compl
     filter_upwards [hmem] with y hy
     rw [fineLocal_apply_off (I := I) (M := M) r s φ S α P hy,

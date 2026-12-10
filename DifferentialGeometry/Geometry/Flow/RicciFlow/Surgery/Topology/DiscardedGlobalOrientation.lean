@@ -27,70 +27,70 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem isClosed_diffeomorph_orientation_locus
-    {M Y : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-    [IsManifold ThreeModel ∞ Y]
-    (e : Diffeomorph ThreeModel ThreeModel M Y ∞)
-    (oM : TangentOrientationSection M) (oY : TangentOrientationSection Y) :
+    {M Y : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [TopologicalSpace Y] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Y]
+    (e : Diffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel M Y ∞)
+    (oM : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (oY : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection Y) :
     IsClosed {x : M | Orientation.map (Fin 3)
       (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (oM.orientation x) =
       oY.orientation (e x)} :=
   DifferentialGeometry.Topology.Manifold.isClosed_setOf_preservesOrientation e
-    ⟨by simp [ThreeSpace], oM.orientation, oM.locally_constant⟩
-    ⟨by simp [ThreeSpace], oY.orientation, oY.locally_constant⟩
+    ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], oM.orientation, oM.locally_constant⟩
+    ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], oY.orientation, oY.locally_constant⟩
 
 namespace SmoothCutCapTransition
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
 
-theorem discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
     ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
-      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
-      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x),
+      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x),
+      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedCap b hb) x),
         Orientation.map (Fin 3)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi).symm.trans
             (LinearEquiv.ofBijective
-              (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x).toLinearMap hj))
+              (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedCap b hb) x).toLinearMap hj))
           ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
             (if b.2 then (1 : ℝˣ) else -1) • D.orientation.orientation (E.trace.discardedCap b hb x) := by
   let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   intro x hx
   obtain ⟨hi, hk, hcap⟩ := E.cap_positive b x hx
   obtain ⟨hp, hpres⟩ := E.presentation_positive (E.trace.capping.cap b x)
-  have hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x) :=
+  have hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedCap b hb) x) :=
     DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt
-      (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedCap b hb) x
       ((E.discardedCap_isSmoothEmbedding b hb).isImmersion.isImmersionAt x)
-      (by simp [ThreeSpace])
+      (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   have hcomp : (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCap b hb =
       E.presentation ∘ E.trace.capping.cap b := by
     funext y
     rw [Function.comp_apply, Function.comp_apply, E.trace.inr_discardedCap, E.presentation_eq]
-  have hd : (mfderiv (𝓡∂ 3) ThreeModel
+  have hd : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCap b hb) x :
-      ThreeSpace →L[ℝ] ThreeSpace) =
-      mfderiv (𝓡∂ 3) ThreeModel (E.presentation ∘ E.trace.capping.cap b) x := by rw [hcomp]
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.presentation ∘ E.trace.capping.cap b) x := by rw [hcomp]
   rw [mfderiv_comp x ((ContMDiff.inr (n := ∞)).mdifferentiable (by simp) _)
     ((E.discardedCap_contMDiff b hb).mdifferentiable (by simp) x), mfderiv_sumInr,
     mfderiv_comp x (E.presentation.contMDiff.mdifferentiable (by simp) _)
       ((E.cap_smooth b).contMDiff.mdifferentiable (by simp) x)] at hd
-  let A : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi
-  let B : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (E.trace.capping.cap b) x).toLinearMap hk
-  let C : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv ThreeModel ThreeModel E.presentation (E.trace.capping.cap b x)).toLinearMap hp
-  let J : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x).toLinearMap hj
+  let A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi
+  let B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.capping.cap b) x).toLinearMap hk
+  let C : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.presentation (E.trace.capping.cap b x)).toLinearMap hp
+  let J : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedCap b hb) x).toLinearMap hj
   have hJ : J = B.trans C := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace => L v) hd
+    exact congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L v) hd
   have hcap' : Orientation.map (Fin 3) (A.symm.trans B)
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
       (if b.2 then (1 : ℝˣ) else -1) • N.orientation.orientation (E.trace.capping.cap b x) := hcap
@@ -111,25 +111,25 @@ theorem discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDisc
   change Orientation.map (Fin 3) (A.symm.trans J) _ = _
   rw [hJ]
   change Orientation.map (Fin 3) ((A.symm.trans B).trans C) _ = _
-  rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between, hcap']
+  rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hcap']
   cases hside : b.2
   · simp only [Bool.false_eq_true, ite_false, Module.Ray.neg_units_smul, one_smul]
     exact (Orientation.map_neg C (N.orientation.orientation (E.trace.capping.cap b x))).trans
       (congrArg Neg.neg hpres')
   · simpa only [hside, ite_true, one_smul] using hpres'
 
-theorem discardedCoreInclusion_positive :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedCoreInclusion_positive :
     letI : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
       E.coreOpensCharts E.trace.discardedCoreOpen
     ∀ x : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, (𝓡∂ 3).IsInteriorPoint x →
-      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
+      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x),
-      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel E.trace.discardedCoreInclusion x),
+      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.discardedCoreInclusion x),
         Orientation.map (Fin 3)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x).toLinearMap hi).symm.trans
             (LinearEquiv.ofBijective
-              (mfderiv (𝓡∂ 3) ThreeModel E.trace.discardedCoreInclusion x).toLinearMap hj))
+              (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.discardedCoreInclusion x).toLinearMap hj))
           (P.orientation.orientation x.val.val) =
             D.orientation.orientation (E.trace.discardedCoreInclusion x) := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.trace.tubes.core := E.coreCharts
@@ -144,57 +144,57 @@ theorem discardedCoreInclusion_positive :
   obtain ⟨hp, hpres⟩ := E.presentation_positive (E.trace.capping.coreInclusion x.val)
   let a : U → P.Carrier := fun z => z.val.val
   let k : U → N.Carrier := fun z => E.trace.capping.coreInclusion z.val
-  have ha' : (mfderiv (𝓡∂ 3) ThreeModel a x : ThreeSpace →L[ℝ] ThreeSpace) =
-      mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : E.trace.tubes.core → P.Carrier) x.val := by
-    change mfderiv (𝓡∂ 3) ThreeModel
+  have ha' : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel a x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : E.trace.tubes.core → P.Carrier) x.val := by
+    change mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Subtype.val : E.trace.tubes.core → P.Carrier) ∘ (Subtype.val : U → E.trace.tubes.core)) x = _
     rw [mfderiv_comp x (E.core_induced.contMDiff.mdifferentiable (by simp) _)
       ((contMDiff_subtype_val (I := 𝓡∂ 3) (U := U) (n := ∞)).mdifferentiable (by simp) x),
       mfderiv_subtype_val]
     rfl
-  have hk' : (mfderiv (𝓡∂ 3) ThreeModel k x : ThreeSpace →L[ℝ] ThreeSpace) =
-      mfderiv (𝓡∂ 3) ThreeModel E.trace.capping.coreInclusion x.val := by
-    change mfderiv (𝓡∂ 3) ThreeModel
+  have hk' : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel k x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.capping.coreInclusion x.val := by
+    change mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (E.trace.capping.coreInclusion ∘ (Subtype.val : U → E.trace.tubes.core)) x = _
     rw [mfderiv_comp x (E.core_inclusion_smooth.contMDiff.mdifferentiable (by simp) _)
       ((contMDiff_subtype_val (I := 𝓡∂ 3) (U := U) (n := ∞)).mdifferentiable (by simp) x),
       mfderiv_subtype_val]
     rfl
-  have hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel a x) := ha' ▸ ha
-  have hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel E.trace.discardedCoreInclusion x) :=
+  have hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel a x) := ha' ▸ ha
+  have hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.discardedCoreInclusion x) :=
     DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt
-      (𝓡∂ 3) ThreeModel E.trace.discardedCoreInclusion x
-      (E.discardedCoreInclusion_isSmoothEmbedding.isImmersion.isImmersionAt x) (by simp [ThreeSpace])
-  have hksmooth : ContMDiff (𝓡∂ 3) ThreeModel ∞ k :=
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.discardedCoreInclusion x
+      (E.discardedCoreInclusion_isSmoothEmbedding.isImmersion.isImmersionAt x) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
+  have hksmooth : ContMDiff (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ k :=
     E.core_inclusion_smooth.contMDiff.comp contMDiff_subtype_val
   have hcomp : (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCoreInclusion =
       E.presentation ∘ k := by
     funext z
     rw [Function.comp_apply, Function.comp_apply, E.trace.inr_discardedCoreInclusion, E.presentation_eq]
-  have hd : (mfderiv (𝓡∂ 3) ThreeModel
+  have hd : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCoreInclusion) x :
-      ThreeSpace →L[ℝ] ThreeSpace) =
-      mfderiv (𝓡∂ 3) ThreeModel (E.presentation ∘ k) x := by rw [hcomp]
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.presentation ∘ k) x := by rw [hcomp]
   rw [mfderiv_comp x ((ContMDiff.inr (n := ∞)).mdifferentiable (by simp) _)
     (E.discardedCoreInclusion_isSmoothEmbedding.contMDiff.mdifferentiable (by simp) x), mfderiv_sumInr,
     mfderiv_comp x (E.presentation.contMDiff.mdifferentiable (by simp) _) (hksmooth.mdifferentiable (by simp) x),
     hk'] at hd
-  let A : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : E.trace.tubes.core → P.Carrier) x.val).toLinearMap ha
-  let B : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel E.trace.capping.coreInclusion x.val).toLinearMap hk
-  let C : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv ThreeModel ThreeModel E.presentation (E.trace.capping.coreInclusion x.val)).toLinearMap hp
-  let J : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel E.trace.discardedCoreInclusion x).toLinearMap hj
-  have hA : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel a x).toLinearMap hi = A := by
+  let A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : E.trace.tubes.core → P.Carrier) x.val).toLinearMap ha
+  let B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.capping.coreInclusion x.val).toLinearMap hk
+  let C : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.presentation (E.trace.capping.coreInclusion x.val)).toLinearMap hp
+  let J : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.discardedCoreInclusion x).toLinearMap hj
+  have hA : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel a x).toLinearMap hi = A := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace => L v) ha'
+    exact congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L v) ha'
   have hJ : J = B.trans C := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace => L v) hd
+    exact congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L v) hd
   have hcore' : Orientation.map (Fin 3) (A.symm.trans B) (P.orientation.orientation x.val.val) =
       N.orientation.orientation (E.trace.capping.coreInclusion x.val) := hcore
   have hpres' : Orientation.map (Fin 3) C (N.orientation.orientation (E.trace.capping.coreInclusion x.val)) =
@@ -210,40 +210,40 @@ theorem discardedCoreInclusion_positive :
     exact hpres
   refine ⟨hi, hj, ?_⟩
   change Orientation.map (Fin 3)
-    ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel a x).toLinearMap hi).symm.trans J) _ = _
+    ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel a x).toLinearMap hi).symm.trans J) _ = _
   rw [hA, hJ]
   change Orientation.map (Fin 3) ((A.symm.trans B).trans C) _ = _
-  exact (DifferentialGeometry.VectorBundle.map_orientation_trans_between (A.symm.trans B) C
+  exact (DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between (A.symm.trans B) C
     (P.orientation.orientation x.val.val)).symm.trans
     ((congrArg (Orientation.map (Fin 3) C) hcore').trans hpres')
 
-variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y] [IsManifold ThreeModel ∞ Y]
-  (oY : TangentOrientationSection Y)
+variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Y]
+  (oY : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection Y)
   [hCompact : CompactSpace {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}]
   (fCore : C({x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, Y))
   (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
-  (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (s : Sphere 2),
+  (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
     fCap b (Topology.Manifold.sphereToThreeBall s) = fCore
       ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 s),
         E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
 include hCompact in
-theorem discardedDesc_preservesTangentOrientationAt_core :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedDesc_preservesTangentOrientationAt_core :
     letI : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
       E.coreOpensCharts E.trace.discardedCoreOpen
     ∀ x : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore},
-      (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) ThreeModel ∞ fCore x →
-      (∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
+      (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ fCore x →
+      (∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x),
-       ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel fCore x),
+       ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x),
         Orientation.map (Fin 3)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x).toLinearMap hi).symm.trans
-            (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel fCore x).toLinearMap hk))
+            (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x).toLinearMap hk))
           (P.orientation.orientation x.val.val) = oY.orientation (fCore x)) →
-      ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (E.trace.discardedDesc fCore fCap hboundary) (E.trace.discardedCoreInclusion x)),
-        PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary)
+        DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary)
           (E.trace.discardedCoreInclusion x) hf := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.trace.tubes.core := E.coreCharts
   let : IsManifold (𝓡∂ 3) ∞ E.trace.tubes.core := E.coreSmooth
@@ -254,40 +254,40 @@ theorem discardedDesc_preservesTangentOrientationAt_core :
   obtain ⟨hi', hk, htarget⟩ := htarget
   let f := E.trace.discardedDesc fCore fCap hboundary
   let j := E.trace.discardedCoreInclusion
-  have hfAt : ContMDiffAt ThreeModel ThreeModel ∞ f (j x) :=
-    E.discardedDesc_contMDiffAt_core_of_isInteriorPoint ThreeModel fCore fCap hboundary
+  have hfAt : ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f (j x) :=
+    E.discardedDesc_contMDiffAt_core_of_isInteriorPoint DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore fCap hboundary
       le_rfl x hx hCore
   have hjAt := E.discardedCoreInclusion_isSmoothEmbedding.contMDiff.contMDiffAt (x := x)
   have hcomp : (f : D.Carrier → Y) ∘ j = fCore :=
     funext (E.trace.discardedDesc_core fCore fCap hboundary)
-  have hd : (mfderiv (𝓡∂ 3) ThreeModel ((f : D.Carrier → Y) ∘ j) x :
-      ThreeSpace →L[ℝ] ThreeSpace) = mfderiv (𝓡∂ 3) ThreeModel fCore x := by rw [hcomp]
+  have hd : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((f : D.Carrier → Y) ∘ j) x :
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x := by rw [hcomp]
   rw [mfderiv_comp x (hfAt.mdifferentiableAt (by simp)) (hjAt.mdifferentiableAt (by simp))] at hd
-  let A : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel
+  let A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x).toLinearMap hi
-  let J : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel j x).toLinearMap hj
-  let K : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel fCore x).toLinearMap hk
+  let J : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel j x).toLinearMap hj
+  let K : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x).toLinearMap hk
   let L := J.symm.trans K
-  have hdL : (mfderiv ThreeModel ThreeModel f (j x) : ThreeSpace →L[ℝ] ThreeSpace) =
+  have hdL : (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
       L.toContinuousLinearEquiv.toContinuousLinearMap := by
     apply ContinuousLinearMap.ext
     intro v
     obtain ⟨w, rfl⟩ := J.surjective v
-    have hv := congrArg (fun B : ThreeSpace →L[ℝ] ThreeSpace => B w) hd
-    change mfderiv ThreeModel ThreeModel f (j x) (J w) = K w at hv
-    change mfderiv ThreeModel ThreeModel f (j x) (J w) = K (J.symm (J w))
+    have hv := congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => B w) hd
+    change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) (J w) = K w at hv
+    change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) (J w) = K (J.symm (J w))
     rw [J.symm_apply_apply]
     exact hv
-  have hbij : Function.Bijective (mfderiv ThreeModel ThreeModel f (j x)) := by
+  have hbij : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)) := by
     rw [hdL]
     exact L.bijective
-  have heq : LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f (j x)).toLinearMap hbij = L := by
+  have heq : LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)).toLinearMap hbij = L := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun B : ThreeSpace →L[ℝ] ThreeSpace => B v) hdL
+    exact congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => B v) hdL
   have hlin : (A.symm.trans J).trans L = A.symm.trans K := by
     apply LinearEquiv.ext
     intro v
@@ -297,36 +297,36 @@ theorem discardedDesc_preservesTangentOrientationAt_core :
   have htarget' : Orientation.map (Fin 3) (A.symm.trans K) (P.orientation.orientation x.val.val) =
       oY.orientation (fCore x) := htarget
   refine ⟨hbij, ?_⟩
-  unfold PreservesTangentOrientationAt
+  unfold DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt
   change Orientation.map (Fin 3)
-    (LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f (j x)).toLinearMap hbij)
+    (LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)).toLinearMap hbij)
       (D.orientation.orientation (j x)) = oY.orientation (f (j x))
   rw [heq]
   have hor := congrArg (Orientation.map (Fin 3) L) hsource'.symm
-  have hm := DifferentialGeometry.VectorBundle.map_orientation_trans_between (A.symm.trans J) L
+  have hm := DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between (A.symm.trans J) L
     (P.orientation.orientation x.val.val)
-  have hres := hor.trans (hm.trans ((congrArg (fun B : ThreeSpace ≃ₗ[ℝ] ThreeSpace =>
+  have hres := hor.trans (hm.trans ((congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
     Orientation.map (Fin 3) B (P.orientation.orientation x.val.val)) hlin).trans htarget'))
   have hvalue : f (j x) = fCore x := E.trace.discardedDesc_core fCore fCap hboundary x
   erw [hvalue]
   exact hres
 
 include hCompact in
-theorem discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
     ∀ x : Topology.Manifold.ThreeBall,
-      (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) ThreeModel ∞ (fCap b) x →
-      (∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
-       ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x),
+      (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fCap b) x →
+      (∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x),
+       ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x),
         Orientation.map (Fin 3)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
-            (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x).toLinearMap hk))
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi).symm.trans
+            (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x).toLinearMap hk))
           ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) = (if b.1.2 then (1 : ℝˣ) else -1) • oY.orientation (fCap b x)) →
-      ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (E.trace.discardedDesc fCore fCap hboundary) (E.trace.discardedCap b.1 b.2 x)),
-        PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary)
+        DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary)
           (E.trace.discardedCap b.1 b.2 x) hf := by
   let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   intro x hx hCore htarget
@@ -334,40 +334,40 @@ theorem discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.
   obtain ⟨hi', hk, htarget⟩ := htarget
   let f := E.trace.discardedDesc fCore fCap hboundary
   let j := E.trace.discardedCap b.1 b.2
-  have hfAt : ContMDiffAt ThreeModel ThreeModel ∞ f (j x) :=
-    E.discardedDesc_contMDiffAt_cap_of_isInteriorPoint ThreeModel fCore fCap hboundary
+  have hfAt : ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f (j x) :=
+    E.discardedDesc_contMDiffAt_cap_of_isInteriorPoint DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore fCap hboundary
       le_rfl b x hx hCore
   have hjAt := (E.discardedCap_isSmoothEmbedding b.1 b.2).contMDiff.contMDiffAt (x := x)
   have hcomp : (f : D.Carrier → Y) ∘ j = fCap b :=
     funext (E.trace.discardedDesc_cap fCore fCap hboundary b)
-  have hd : (mfderiv (𝓡∂ 3) ThreeModel ((f : D.Carrier → Y) ∘ j) x :
-      ThreeSpace →L[ℝ] ThreeSpace) = mfderiv (𝓡∂ 3) ThreeModel (fCap b) x := by rw [hcomp]
+  have hd : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((f : D.Carrier → Y) ∘ j) x :
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x := by rw [hcomp]
   rw [mfderiv_comp x (hfAt.mdifferentiableAt (by simp)) (hjAt.mdifferentiableAt (by simp))] at hd
-  let A : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi
-  let J : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel j x).toLinearMap hj
-  let K : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x).toLinearMap hk
+  let A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi
+  let J : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel j x).toLinearMap hj
+  let K : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
+    (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x).toLinearMap hk
   let L := J.symm.trans K
-  have hdL : (mfderiv ThreeModel ThreeModel f (j x) : ThreeSpace →L[ℝ] ThreeSpace) =
+  have hdL : (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
       L.toContinuousLinearEquiv.toContinuousLinearMap := by
     apply ContinuousLinearMap.ext
     intro v
     obtain ⟨w, rfl⟩ := J.surjective v
-    have hv := congrArg (fun B : ThreeSpace →L[ℝ] ThreeSpace => B w) hd
-    change mfderiv ThreeModel ThreeModel f (j x) (J w) = K w at hv
-    change mfderiv ThreeModel ThreeModel f (j x) (J w) = K (J.symm (J w))
+    have hv := congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => B w) hd
+    change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) (J w) = K w at hv
+    change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x) (J w) = K (J.symm (J w))
     rw [J.symm_apply_apply]
     exact hv
-  have hbij : Function.Bijective (mfderiv ThreeModel ThreeModel f (j x)) := by
+  have hbij : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)) := by
     rw [hdL]
     exact L.bijective
-  have heq : LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f (j x)).toLinearMap hbij = L := by
+  have heq : LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)).toLinearMap hbij = L := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun B : ThreeSpace →L[ℝ] ThreeSpace => B v) hdL
+    exact congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => B v) hdL
   have hlin : (A.symm.trans J).trans L = A.symm.trans K := by
     apply LinearEquiv.ext
     intro v
@@ -377,15 +377,15 @@ theorem discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.
   have htarget' : Orientation.map (Fin 3) (A.symm.trans K) ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
       (if b.1.2 then (1 : ℝˣ) else -1) • oY.orientation (fCap b x) := htarget
   refine ⟨hbij, ?_⟩
-  unfold PreservesTangentOrientationAt
+  unfold DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt
   change Orientation.map (Fin 3)
-    (LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f (j x)).toLinearMap hbij)
+    (LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f (j x)).toLinearMap hbij)
       (D.orientation.orientation (j x)) = oY.orientation (f (j x))
   rw [heq]
   have hor := congrArg (Orientation.map (Fin 3) L) hsource'.symm
-  have hm := DifferentialGeometry.VectorBundle.map_orientation_trans_between (A.symm.trans J) L
+  have hm := DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between (A.symm.trans J) L
     ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)
-  have hres := hor.trans (hm.trans ((congrArg (fun B : ThreeSpace ≃ₗ[ℝ] ThreeSpace =>
+  have hres := hor.trans (hm.trans ((congrArg (fun B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
     Orientation.map (Fin 3) B ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)) hlin).trans htarget'))
   have hvalue : f (j x) = fCap b x := E.trace.discardedDesc_cap fCore fCap hboundary b x
   erw [hvalue]
@@ -397,33 +397,33 @@ theorem discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.
     exact hres
 
 include hCompact in
-theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
-    (e : Diffeomorph ThreeModel ThreeModel D.Carrier Y ∞)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedDesc_preservesTangentOrientation_of_piece_orientations
+    (e : Diffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.Carrier Y ∞)
     (heq : (e : D.Carrier → Y) = E.trace.discardedDesc fCore fCap hboundary)
     (hcore : letI : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
         E.coreOpensCharts E.trace.discardedCoreOpen
       ∀ x : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, (𝓡∂ 3).IsInteriorPoint x →
-        ContMDiffAt (𝓡∂ 3) ThreeModel ∞ fCore x ∧
-        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
+        ContMDiffAt (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ fCore x ∧
+        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x),
-        ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel fCore x),
+        ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x),
           Orientation.map (Fin 3)
-            ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
+            ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
               (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x).toLinearMap hi).symm.trans
-              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel fCore x).toLinearMap hk))
+              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCore x).toLinearMap hk))
             (P.orientation.orientation x.val.val) = oY.orientation (fCore x))
     (hcap : letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
       ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (x : Topology.Manifold.ThreeBall),
-        (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) ThreeModel ∞ (fCap b) x ∧
-        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
-        ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x),
+        (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fCap b) x ∧
+        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x),
+        ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x),
           Orientation.map (Fin 3)
-            ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-              (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
-              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x).toLinearMap hk))
+            ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+              (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi).symm.trans
+              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fCap b) x).toLinearMap hk))
             ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
               (if b.1.2 then (1 : ℝˣ) else -1) • oY.orientation (fCap b x)) :
-    PreservesTangentOrientation D.orientation oY (E.trace.discardedDesc fCore fCap hboundary) := by
+    DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation D.orientation oY (E.trace.discardedDesc fCore fCap hboundary) := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.trace.tubes.core := E.coreCharts
   let : IsManifold (𝓡∂ 3) ∞ E.trace.tubes.core := E.coreSmooth
   let : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
@@ -435,22 +435,22 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
   let A : Set D.Carrier := {y | Orientation.map (Fin 3)
     (e.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv (D.orientation.orientation y) =
       oY.orientation (e y)}
-  let OM : DifferentialGeometry.ManifoldOrientation ThreeModel D.Carrier 3 :=
-    ⟨by simp [ThreeSpace], D.orientation.orientation, D.orientation.locally_constant⟩
-  let OY : DifferentialGeometry.ManifoldOrientation ThreeModel Y 3 :=
-    ⟨by simp [ThreeSpace], oY.orientation, oY.locally_constant⟩
+  let OM : DifferentialGeometry.ManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.Carrier 3 :=
+    ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], D.orientation.orientation, D.orientation.locally_constant⟩
+  let OY : DifferentialGeometry.ManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel Y 3 :=
+    ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], oY.orientation, oY.locally_constant⟩
   have hfrom (y : D.Carrier)
-      (hp : ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel
+      (hp : ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (E.trace.discardedDesc fCore fCap hboundary) y),
-        PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary) y hf) :
+        DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt D.orientation oY (E.trace.discardedDesc fCore fCap hboundary) y hf) :
       y ∈ A := by
     obtain ⟨hf, hp⟩ := hp
     have hlin : (e.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv =
         LinearEquiv.ofBijective
-          (mfderiv ThreeModel ThreeModel (E.trace.discardedDesc fCore fCap hboundary) y).toLinearMap hf := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.trace.discardedDesc fCore fCap hboundary) y).toLinearMap hf := by
       apply LinearEquiv.ext
       intro v
-      change mfderiv ThreeModel ThreeModel (e : D.Carrier → Y) y v = _
+      change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (e : D.Carrier → Y) y v = _
       rw [heq]
       rfl
     change Orientation.map (Fin 3) _ _ = _
@@ -489,13 +489,13 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
     Diffeomorph.preservesOrientation_of_dense e OM OY hdense
   rw [← heq]
   refine ⟨e.contMDiff, fun y => ⟨(e.mfderivToContinuousLinearEquiv (by simp) y).bijective, ?_⟩⟩
-  have hlin : LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel (e : D.Carrier → Y) y).toLinearMap
+  have hlin : LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (e : D.Carrier → Y) y).toLinearMap
       (e.mfderivToContinuousLinearEquiv (by simp) y).bijective =
       (e.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
     rfl
-  unfold PreservesTangentOrientationAt
+  unfold DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt
   rw [hlin]
   exact hpres y
 

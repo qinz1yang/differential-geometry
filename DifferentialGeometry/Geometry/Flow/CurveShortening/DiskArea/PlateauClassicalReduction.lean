@@ -13,35 +13,34 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 def HasMinimizingSpanningConformalDisk (g : SmoothRiemannianMetric I Q)
-    (γ : RegularLoop I Q) : Prop :=
-  ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) : Prop :=
+  ∃ u : MinimalSurface.Plateau.PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
-      IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
+      MinimalSurface.Plateau.IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
       IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
       (∀ w : LipschitzDisk g,
-        IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
+        MinimalSurface.Plateau.IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
           diskArea g u.map ≤ diskArea g w.map) ∧
-      ∀ w : SmoothDisk (I := I) (Q := Q),
-        IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
+      ∀ w : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
+        MinimalSurface.Plateau.IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
           diskArea g u.map ≤ diskArea g w.map
 
 theorem hasConformalMinimizingInteriorDisk_of_hasMinimizingSpanningConformalDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : HasMinimizingSpanningConformalDisk (I := I) (Q := Q) g γ) :
-    HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
+    MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hminL, hminS⟩ := h
   exact ⟨u, hconf, hharm, htrace, hfinite,
-    fun w hw => hminL w (isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw),
-    fun w hw => hminS w (isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw)⟩
+    fun w hw => hminL w (MinimalSurface.Plateau.isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw),
+    fun w hw => hminS w (MinimalSurface.Plateau.isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw)⟩
 
 theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q : Q) :
     (interiorSmoothDiskConst (I := I) (Q := Q) q).IsHarmonic g := by
@@ -51,8 +50,8 @@ theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q :
       Metric.isOpen_ball.mem_nhds hz] with w hwd hwb
     rw [F.agrees ⟨hwd, Metric.ball_subset_closedBall hwb⟩]
     exact congrFun (interiorSmoothDiskConst_diskExtension (I := I) (Q := Q) q) w
-  exact (diskLocalTension_congr_germ g F.map (fun _ : ℂ => q) (z : ℂ) hgerm).trans
-    (diskLocalTension_const (I := I) (Q := Q) g q (z : ℂ))
+  exact (MinimalSurface.Plateau.diskLocalTension_congr_germ g F.map (fun _ : ℂ => q) (z : ℂ) hgerm).trans
+    (MinimalSurface.Plateau.diskLocalTension_const (I := I) (Q := Q) g q (z : ℂ))
 
 theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetric I Q)
     (q : Q) :
@@ -78,4 +77,4 @@ theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetri
     rw [hmap, hzero]
     exact diskArea_nonneg g w.map
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

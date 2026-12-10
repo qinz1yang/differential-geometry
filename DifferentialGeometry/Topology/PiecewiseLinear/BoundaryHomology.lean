@@ -23,15 +23,15 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
-namespace DifferentialGeometry.Topology.SimplicialComplex
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 variable {k ι : Type u} [Field k]
 
 def faceSubtypeEquivFacesOfCard (K : PreAbstractSimplicialComplex ι) [Finite K.faces] (m : ℕ) :
-    {s : Finset ι // s ∈ K ∧ s.card = m} ≃ {s : Finset ι // s ∈ facesOfCard K m} where
-  toFun s := ⟨s.1, (mem_facesOfCard K).mpr s.2⟩
-  invFun s := ⟨s.1, (mem_facesOfCard K).mp s.2⟩
+    {s : Finset ι // s ∈ K ∧ s.card = m} ≃ {s : Finset ι // s ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K m} where
+  toFun s := ⟨s.1, (DifferentialGeometry.Topology.SimplicialComplex.mem_facesOfCard K).mpr s.2⟩
+  invFun s := ⟨s.1, (DifferentialGeometry.Topology.SimplicialComplex.mem_facesOfCard K).mp s.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -40,7 +40,7 @@ theorem orderedNormalizedBoundary_boundary [LinearOrder ι]
     (c : {s : Finset ι // s ∈ K ∧ s.card = n + 3} → k) :
     orderedNormalizedBoundary (k := k) K n
       (orderedNormalizedBoundary (k := k) K (n + 1) c) = 0 := by
-  let C := (orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)
+  let C := (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)
   let x := (orderedNormalizedChainEquiv (k := k) K (n + 2)).symm c
   have hdd : C.d (n + 1) n (C.d (n + 2) (n + 1) x) = 0 :=
     congrArg (fun f : C.X (n + 2) ⟶ C.X n => f x)
@@ -48,9 +48,9 @@ theorem orderedNormalizedBoundary_boundary [LinearOrder ι]
   simpa [orderedNormalizedBoundary, C, x] using
     congrArg (orderedNormalizedChainEquiv (k := k) K n) hdd
 
-end DifferentialGeometry.Topology.SimplicialComplex
+end DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.ShortComplex
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe v
 variable {k : Type} [Field k]
@@ -59,11 +59,11 @@ theorem finrank_ker_eq_homology_add_range
     (S : CategoryTheory.ShortComplex (ModuleCat.{v} k)) [FiniteDimensional k S.X₂] :
     Module.finrank k (LinearMap.ker S.g.hom) = Module.finrank k S.homology +
       Module.finrank k (LinearMap.range S.f.hom) := by
-  have h := finrank_eq_homology_add_range S
+  have h := Homology.Algebra.finrank_eq_homology_add_range S
   have hr := S.g.hom.finrank_range_add_finrank_ker
   omega
 
-end DifferentialGeometry.ShortComplex
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -244,7 +244,7 @@ theorem orderedNormalizedBoundary_intCast_apply
     (n : ℕ) (c : Finset E → ℤ)
     (t : {t : Finset E // t ∈ K.faces ∧ t.card = n + 1}) :
     let _ := r
-    SimplicialComplex.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
         (fun s => (c s.1 : k)) t =
       (orientedBoundary r K (n + 1) c t.1 : k) := by
   dsimp
@@ -255,36 +255,36 @@ theorem orderedNormalizedBoundary_intCast_apply
       (fun s => (⟨s.1, s.2.1⟩ : K.faces))
       (fun _ _ h => Subtype.ext (congrArg (fun x : K.faces => x.1) h))
   let _ : Fintype {s : Finset E // s ∈ K.faces ∧ s.card = n + 2} := Fintype.ofFinite _
-  rw [SimplicialComplex.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype,
+  rw [PiecewiseLinear.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype,
     orientedBoundary]
   push_cast
-  let e := SimplicialComplex.faceSubtypeEquivFacesOfCard
+  let e := PiecewiseLinear.faceSubtypeEquivFacesOfCard
     K.toPreAbstractSimplicialComplex (n + 2)
   calc
     (∑ s : {s : Finset E // s ∈ K.faces ∧ s.card = n + 2},
-        (c s.1 : k) * (simplexBoundaryCoefficient r s.1 t.1 : k)) =
+        (c s.1 : k) * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k)) =
       ∑ s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)},
-        (c s.1 : k) * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+        (c s.1 : k) * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
       exact e.sum_comp
         (fun s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)} =>
-          (c s.1 : k) * (simplexBoundaryCoefficient r s.1 t.1 : k))
+          (c s.1 : k) * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k))
     _ = ∑ s ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2),
-        (c s : k) * (simplexBoundaryCoefficient r s t.1 : k) := by
+        (c s : k) * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
       exact Finset.sum_coe_sort
         (SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2))
-        (fun s : Finset E => (c s : k) * (simplexBoundaryCoefficient r s t.1 : k))
+        (fun s : Finset E => (c s : k) * (Homology.simplexBoundaryCoefficient r s t.1 : k))
 
 theorem orderedNormalizedBoundary_apply_eq_sum_faceCofaces
     (r : LinearOrder E) (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (n : ℕ) (c : Finset E → k)
     (t : {t : Finset E // t ∈ K.faces ∧ t.card = n + 1}) :
     let _ := r
-    SimplicialComplex.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
         (fun s => c s.1) t =
       ∑ s ∈ faceCofaces K t.1 (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
   dsimp
   let _ := r
   classical
@@ -293,34 +293,34 @@ theorem orderedNormalizedBoundary_apply_eq_sum_faceCofaces
       (fun s => (⟨s.1, s.2.1⟩ : K.faces))
       (fun _ _ h => Subtype.ext (congrArg (fun x : K.faces => x.1) h))
   let _ : Fintype {s : Finset E // s ∈ K.faces ∧ s.card = n + 2} := Fintype.ofFinite _
-  rw [SimplicialComplex.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype]
-  let e := SimplicialComplex.faceSubtypeEquivFacesOfCard
+  rw [PiecewiseLinear.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype]
+  let e := PiecewiseLinear.faceSubtypeEquivFacesOfCard
     K.toPreAbstractSimplicialComplex (n + 2)
   calc
     (∑ s : {s : Finset E // s ∈ K.faces ∧ s.card = n + 2},
-        c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k)) =
+        c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k)) =
       ∑ s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)},
-        c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+        c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
       exact e.sum_comp
         (fun s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)} =>
-          c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k))
+          c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k))
     _ = ∑ s ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
       exact Finset.sum_coe_sort
         (SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2))
-        (fun s : Finset E => c s * (simplexBoundaryCoefficient r s t.1 : k))
+        (fun s : Finset E => c s * (Homology.simplexBoundaryCoefficient r s t.1 : k))
     _ = ∑ s ∈ faceCofaces K t.1 (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
       symm
       apply Finset.sum_subset
       · intro s hs
         exact (SimplicialComplex.mem_facesOfCard K.toPreAbstractSimplicialComplex).mpr
           ⟨((mem_faceCofaces K).mp hs).1, ((mem_faceCofaces K).mp hs).2.1⟩
       · intro s hs hst
-        suffices simplexBoundaryCoefficient r s t.1 = 0 by rw [this, Int.cast_zero, mul_zero]
-        rw [simplexBoundaryCoefficient]
+        suffices Homology.simplexBoundaryCoefficient r s t.1 = 0 by rw [this, Int.cast_zero, mul_zero]
+        rw [Homology.simplexBoundaryCoefficient]
         apply Finset.sum_eq_zero
         intro v hv
         rw [ite_eq_right]
@@ -382,14 +382,14 @@ theorem orderedNormalizedBoundary_boundaryComponentCycle
     (hB : IsCombinatorialManifold 2 B) (o : CoherentOrientation 2 B)
     (c : ConnectedComponents B.space) :
     let _ := o.vertexOrder
-    SimplicialComplex.orderedNormalizedBoundary (k := k) B.toPreAbstractSimplicialComplex 1
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) B.toPreAbstractSimplicialComplex 1
       (boundaryComponentCycle B o c) = 0 := by
   dsimp
   let _ := o.vertexOrder
   ext t
   rw [show boundaryComponentCycle B o c =
       fun s => (componentOrientationChain B o c s.1 : k) from rfl]
-  change SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := k)
     B.toPreAbstractSimplicialComplex 1
       (fun s => (componentOrientationChain B o c s.1 : k)) t = 0
   rw [orderedNormalizedBoundary_intCast_apply o.vertexOrder B 1
@@ -448,12 +448,12 @@ theorem orderedNormalizedBoundary_boundaryComponentCombination
     (hB : IsCombinatorialManifold 2 B) (o : CoherentOrientation 2 B)
     (c₀ : ConnectedComponents B.space) (a : OtherBoundaryComponent B c₀ → k) :
     let _ := o.vertexOrder
-    SimplicialComplex.orderedNormalizedBoundary (k := k) B.toPreAbstractSimplicialComplex 1
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) B.toPreAbstractSimplicialComplex 1
       (boundaryComponentCombination B o c₀ a) = 0 := by
   dsimp
   let _ := o.vertexOrder
   ext t
-  change SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := k)
     B.toPreAbstractSimplicialComplex 1
       (fun s => boundaryComponentCombinationCoeff B o c₀ a s.1) t = 0
   rw [orderedNormalizedBoundary_apply_eq_sum_faceCofaces o.vertexOrder B 1
@@ -476,10 +476,10 @@ theorem orderedNormalizedBoundary_boundaryComponentCombination
     calc
       (∑ s ∈ faceCofaces B t.1 (1 + 2),
           boundaryComponentCombinationCoeff B o c₀ a s *
-            (simplexBoundaryCoefficient o.vertexOrder s t.1 : k)) =
+            (Homology.simplexBoundaryCoefficient o.vertexOrder s t.1 : k)) =
         ∑ s ∈ faceCofaces B t.1 3,
           a d' * ((o.sign s : k) *
-            (simplexBoundaryCoefficient o.vertexOrder s t.1 : k)) := by
+            (Homology.simplexBoundaryCoefficient o.vertexOrder s t.1 : k)) := by
           apply Finset.sum_congr rfl
           intro s hs
           obtain ⟨hsB, hscard, hts⟩ := (mem_faceCofaces B).mp hs
@@ -493,7 +493,7 @@ theorem orderedNormalizedBoundary_boundaryComponentCombination
             dite_eq_left hsnot, hsub, mul_assoc]
       _ = a d' * ∑ s ∈ faceCofaces B t.1 3,
           (o.sign s : k) *
-            (simplexBoundaryCoefficient o.vertexOrder s t.1 : k) := by
+            (Homology.simplexBoundaryCoefficient o.vertexOrder s t.1 : k) := by
           rw [Finset.mul_sum]
       _ = a d' * (orientedBoundary o.vertexOrder B 2 o.sign t.1 : k) := by
           rw [orientedBoundary_eq_sum_faceCofaces, Int.cast_sum]
@@ -547,7 +547,7 @@ theorem orderedNormalizedBoundary_boundaryComponentCombinationIn
     (c₀ : ConnectedComponents (boundaryComplex 3 K).space)
     (a : OtherBoundaryComponent (boundaryComplex 3 K) c₀ → k) :
     let _ := o.vertexOrder
-    SimplicialComplex.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex 1
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex 1
       (boundaryComponentCombinationIn K hK o c₀ a) = 0 := by
   dsimp
   let B : Geometry.SimplicialComplex ℝ E := boundaryComplex 3 K
@@ -558,7 +558,7 @@ theorem orderedNormalizedBoundary_boundaryComponentCombinationIn
     simpa only [B] using boundaryComplex_faces_subset 3 K
   let _ := o.vertexOrder
   ext t
-  change SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := k)
     K.toPreAbstractSimplicialComplex 1
       (fun s => boundaryComponentCombinationCoeff B oB c₀ a s.1) t = 0
   rw [orderedNormalizedBoundary_apply_eq_sum_faceCofaces o.vertexOrder K 1
@@ -567,7 +567,7 @@ theorem orderedNormalizedBoundary_boundaryComponentCombinationIn
   · let tB : {t : Finset E // t ∈ B.faces ∧ t.card = 2} := ⟨t.1, htB, t.2.2⟩
     have hcycle := congrFun
       (orderedNormalizedBoundary_boundaryComponentCombination B hB oB c₀ a) tB
-    change SimplicialComplex.orderedNormalizedBoundary (k := k)
+    change PiecewiseLinear.orderedNormalizedBoundary (k := k)
       B.toPreAbstractSimplicialComplex 1
         (fun s => boundaryComponentCombinationCoeff B oB c₀ a s.1) tB = 0 at hcycle
     rw [orderedNormalizedBoundary_apply_eq_sum_faceCofaces o.vertexOrder B 1
@@ -625,14 +625,14 @@ theorem orderedNormalizedBoundary_orientedTopChain_apply_of_faceCofaces_eq_singl
     (s : {s : Finset E // s ∈ K.faces ∧ s.card = 4}) :
     let _ := r
     faceCofaces K t.1 4 = {s.1} →
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o x) t =
       x s * (o.sign s.1 : k) *
-        (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+        (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
   dsimp
   let _ := r
   intro hcofaces
-  change SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2
         (fun s => orientedTopChainCoeff K o x s.1) t = _
   rw [orderedNormalizedBoundary_apply_eq_sum_faceCofaces r K 2
@@ -647,16 +647,16 @@ theorem orderedNormalizedBoundary_orientedTopChain_apply_of_faceCofaces_eq_pair
     (s t : {s : Finset E // s ∈ K.faces ∧ s.card = 4}) (hst : s.1 ≠ t.1) :
     let _ := r
     faceCofaces K f.1 4 = {s.1, t.1} →
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o x) f =
       x s * (o.sign s.1 : k) *
-          (simplexBoundaryCoefficient r s.1 f.1 : k) +
+          (Homology.simplexBoundaryCoefficient r s.1 f.1 : k) +
         x t * (o.sign t.1 : k) *
-          (simplexBoundaryCoefficient r t.1 f.1 : k) := by
+          (Homology.simplexBoundaryCoefficient r t.1 f.1 : k) := by
   dsimp
   let _ := r
   intro hcofaces
-  change SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2
         (fun s => orientedTopChainCoeff K o x s.1) f = _
   rw [orderedNormalizedBoundary_apply_eq_sum_faceCofaces r K 2
@@ -674,7 +674,7 @@ theorem orientedTopChain_coeff_eq_of_boundary_apply_eq_zero
     (s t : {s : Finset E // s ∈ K.faces ∧ s.card = 4}) (hst : s.1 ≠ t.1)
     (hcofaces : faceCofaces K f.1 4 = {s.1, t.1})
     (hzero : let _ := o.vertexOrder
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o x) f = 0) :
     x s = x t := by
   have hsco : s.1 ∈ faceCofaces K f.1 4 := by
@@ -708,15 +708,15 @@ theorem orientedTopChain_coeff_eq_of_boundary_apply_eq_zero
     o.vertexOrder K o x f s t hst hcofaces'
   dsimp at hzero hvalue
   have hcancelQ :
-      (o.sign s.1 : k) * (simplexBoundaryCoefficient o.vertexOrder s.1 f.1 : k) +
-        (o.sign t.1 : k) * (simplexBoundaryCoefficient o.vertexOrder t.1 f.1 : k) = 0 := by
+      (o.sign s.1 : k) * (Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f.1 : k) +
+        (o.sign t.1 : k) * (Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f.1 : k) = 0 := by
     simpa only [Int.cast_add, Int.cast_mul, Int.cast_zero] using
       congrArg (fun z : ℤ => (z : k)) hcancel
   rw [hvalue] at hzero
   let A : k := (o.sign s.1 : k) *
-    (simplexBoundaryCoefficient o.vertexOrder s.1 f.1 : k)
+    (Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f.1 : k)
   let B : k := (o.sign t.1 : k) *
-    (simplexBoundaryCoefficient o.vertexOrder t.1 f.1 : k)
+    (Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f.1 : k)
   have hAne : A ≠ 0 := by
     apply mul_ne_zero
     · rcases o.sign_top s.1 s.2.1 s.2.2 with h | h <;> simp [h]
@@ -743,7 +743,7 @@ noncomputable def topBoundaryAndBoundaryComponents
   let _ := o.vertexOrder
   exact {
     toFun := fun z =>
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) +
         boundaryComponentCombinationIn K hK o c₀ z.2
     map_add' := by
@@ -764,15 +764,15 @@ theorem orderedNormalizedBoundary_topBoundaryAndBoundaryComponents
     (z : ({s : Finset E // s ∈ K.faces ∧ s.card = 4} → k) ×
       (OtherBoundaryComponent (boundaryComplex 3 K) c₀ → k)) :
     let _ := o.vertexOrder
-    SimplicialComplex.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex 1
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex 1
       (topBoundaryAndBoundaryComponents K hK o c₀ z) = 0 := by
   dsimp
   let _ := o.vertexOrder
   rw [show topBoundaryAndBoundaryComponents K hK o c₀ z =
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) +
       boundaryComponentCombinationIn K hK o c₀ z.2 from rfl]
-  rw [map_add, SimplicialComplex.orderedNormalizedBoundary_boundary,
+  rw [map_add, PiecewiseLinear.orderedNormalizedBoundary_boundary,
     orderedNormalizedBoundary_boundaryComponentCombinationIn, zero_add]
 
 open Classical in
@@ -814,7 +814,7 @@ theorem topBoundaryAndBoundaryComponents_fst_eq_of_dualGraph_adj
     omega
   let f' : {f : Finset E // f ∈ K.faces ∧ f.card = 3} := ⟨f, hf, hfcard⟩
   have hD : let _ := o.vertexOrder
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) f' = 0 := by
     dsimp
     let B : Geometry.SimplicialComplex ℝ E := boundaryComplex 3 K
@@ -825,7 +825,7 @@ theorem topBoundaryAndBoundaryComponents_fst_eq_of_dualGraph_adj
       simp [boundaryComponentCombinationCoeff, B, hfnot]
     have hzval := congrFun hz f'
     rw [show topBoundaryAndBoundaryComponents K hK o c₀ z =
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) +
         boundaryComponentCombinationIn K hK o c₀ z.2 from rfl] at hzval
     simpa only [Pi.add_apply, hb, add_zero, Pi.zero_apply] using hzval
@@ -890,11 +890,11 @@ theorem topBoundaryAndBoundaryComponents_fst_eq_zero_of_base_boundary_face
   have hb : boundaryComponentCombinationIn K hK o c₀ z.2 t = 0 := by
     change boundaryComponentCombinationCoeff B oB c₀ z.2 t.1 = 0
     simp [boundaryComponentCombinationCoeff, B, htB, t.2.2, hcomp]
-  have hD : SimplicialComplex.orderedNormalizedBoundary (k := k)
+  have hD : PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) t = 0 := by
     have hzval := congrFun hz t
     rw [show topBoundaryAndBoundaryComponents K hK o c₀ z =
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) +
         boundaryComponentCombinationIn K hK o c₀ z.2 from rfl] at hzval
     simpa only [Pi.add_apply, hb, add_zero, Pi.zero_apply] using hzval
@@ -904,11 +904,11 @@ theorem topBoundaryAndBoundaryComponents_fst_eq_zero_of_base_boundary_face
   rw [hvalue] at hD
   have hsign : (o.sign s.1 : k) ≠ 0 := by
     rcases o.sign_top s.1 s.2.1 s.2.2 with h | h <;> simp [h]
-  have hcoefficient : (simplexBoundaryCoefficient o.vertexOrder s.1 t.1 : k) ≠ 0 := by
+  have hcoefficient : (Homology.simplexBoundaryCoefficient o.vertexOrder s.1 t.1 : k) ≠ 0 := by
     rcases simplexBoundaryCoefficient_eq_one_or_neg_one o.vertexOrder hts
       (by omega) with h | h <;> simp [h]
   have hprod : z.1 s * ((o.sign s.1 : k) *
-      (simplexBoundaryCoefficient o.vertexOrder s.1 t.1 : k)) = 0 := by
+      (Homology.simplexBoundaryCoefficient o.vertexOrder s.1 t.1 : k)) = 0 := by
     simpa only [mul_assoc] using hD
   exact (mul_eq_zero.mp hprod).resolve_right (mul_ne_zero hsign hcoefficient)
 
@@ -966,7 +966,7 @@ theorem topBoundaryAndBoundaryComponents_snd_apply_eq_zero_of_fst_eq_zero
   let t : {t : Finset E // t ∈ K.faces ∧ t.card = 3} :=
     ⟨tB.1, boundaryComplex_faces_subset 3 K tB.2.1, tB.2.2⟩
   have htop : let _ := o.vertexOrder
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) t = 0 := by
     dsimp
     let _ := o.vertexOrder
@@ -976,7 +976,7 @@ theorem topBoundaryAndBoundaryComponents_snd_apply_eq_zero_of_fst_eq_zero
     let _ := o.vertexOrder
     have hzval := congrFun hz t
     rw [show topBoundaryAndBoundaryComponents K hK o c₀ z =
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o z.1) +
         boundaryComponentCombinationIn K hK o c₀ z.2 from rfl] at hzval
     dsimp at htop
@@ -1043,9 +1043,9 @@ noncomputable def topBoundaryAndBoundaryComponentsToCycles
   let _ := o.vertexOrder
   let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
   let C := X.normalizedChainComplex (ModuleCat.of k k)
-  let e₁ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₁ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 1
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 2
   let L := topBoundaryAndBoundaryComponents (k := k) K hK o c₀
   exact {
@@ -1054,7 +1054,7 @@ noncomputable def topBoundaryAndBoundaryComponentsToCycles
         (k := k) K hK o c₀ z
       dsimp at hcoord
       have heq : e₁ (C.d 2 1 (e₂.symm (L z))) = 0 := by
-        simpa [SimplicialComplex.orderedNormalizedBoundary, X, C, e₁, e₂, L] using hcoord
+        simpa [PiecewiseLinear.orderedNormalizedBoundary, X, C, e₁, e₂, L] using hcoord
       exact e₁.injective (by simpa using heq)⟩
     map_add' := by
       intro z w
@@ -1076,7 +1076,7 @@ theorem topBoundaryAndBoundaryComponentsToCycles_injective
     Function.Injective (topBoundaryAndBoundaryComponentsToCycles (k := k) K hK o c₀) := by
   dsimp
   let _ := o.vertexOrder
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 2
   intro z w hzw
   apply topBoundaryAndBoundaryComponents_injective (k := k) K hK hconn o c₀
@@ -1107,9 +1107,9 @@ theorem card_otherBoundaryComponent_le_bettiNumber_two
   let R := ModuleCat.of k k
   let C := X.normalizedChainComplex R
   let _ : FiniteDimensional k (C.X 2) :=
-    DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R 2
+    DifferentialGeometry.Topology.SimplicialSet.SSet.finiteDimensional_normalizedChainComplex_X X R 2
   let _ : FiniteDimensional k (C.X 3) :=
-    DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R 3
+    DifferentialGeometry.Topology.SimplicialSet.SSet.finiteDimensional_normalizedChainComplex_X X R 3
   let _ : FiniteDimensional k (C.sc' 3 2 1).X₂ := by
     change FiniteDimensional k (C.X 2)
     infer_instance
@@ -1121,7 +1121,7 @@ theorem card_otherBoundaryComponent_le_bettiNumber_two
       Module.finrank k (OtherBoundaryComponent B c₀ → k) ≤
       Module.finrank k (LinearMap.ker (C.d 2 1).hom) := by
     simpa [J, Top, B, C, X, R, Module.finrank_prod] using hinj
-  have hker := DifferentialGeometry.ShortComplex.finrank_ker_eq_homology_add_range
+  have hker := DifferentialGeometry.Topology.PiecewiseLinear.finrank_ker_eq_homology_add_range
     (C.sc' 3 2 1)
   change Module.finrank k (LinearMap.ker (C.d 2 1).hom) =
     Module.finrank k (C.sc' 3 2 1).homology +
@@ -1131,7 +1131,7 @@ theorem card_otherBoundaryComponent_le_bettiNumber_two
   change Module.finrank k (C.homology 2) =
     Module.finrank k (C.sc' 3 2 1).homology at hsc
   have hrange := LinearMap.finrank_range_le (C.d 3 2).hom
-  let e₃ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₃ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 3
   have hC3 : Module.finrank k (C.X 3) = Fintype.card Top := by
     have he := e₃.finrank_eq
@@ -1141,7 +1141,7 @@ theorem card_otherBoundaryComponent_le_bettiNumber_two
   have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) 2).toLinearEquiv.finrank_eq
   change Module.finrank k ((X.chainComplex R).homology 2) =
     Module.finrank k (C.homology 2) at hnorm
-  have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X 2).toLinearEquiv.finrank_eq
+  have hreal := (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X 2).toLinearEquiv.finrank_eq
   let F := (singularHomologyFunctor (ModuleCat k) 2).obj R
   let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
     TopCat.isoOfHomeo (by simpa [X] using
@@ -1196,7 +1196,7 @@ theorem orderedNormalizedBoundary_two_injective
     (c₀ : ConnectedComponents (boundaryComplex 3 K).space) :
     let _ := o.vertexOrder
     Function.Injective
-      (SimplicialComplex.orderedNormalizedBoundary (k := k)
+      (PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2) := by
   dsimp
   let B := boundaryComplex 3 K
@@ -1211,7 +1211,7 @@ theorem orderedNormalizedBoundary_two_injective
   let z : ({s : Finset E // s ∈ K.faces ∧ s.card = 4} → k) ×
       (OtherBoundaryComponent B c₀ → k) := (a, 0)
   have hz : L z = 0 := by
-    change SimplicialComplex.orderedNormalizedBoundary (k := k)
+    change PiecewiseLinear.orderedNormalizedBoundary (k := k)
           K.toPreAbstractSimplicialComplex 2 (orientedTopChain K o a) +
         Q 0 = 0
     rw [orientedTopChain_involutive]
@@ -1239,15 +1239,15 @@ theorem normalizedChainDifferential_three_two_injective
   let _ := o.vertexOrder
   let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
   let C := X.normalizedChainComplex (ModuleCat.of k k)
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 2
-  let e₃ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₃ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 3
   intro x y hxy
   apply e₃.injective
   apply hcoord
   have heq := congrArg e₂ hxy
-  simpa [SimplicialComplex.orderedNormalizedBoundary, X, C, e₂, e₃] using heq
+  simpa [PiecewiseLinear.orderedNormalizedBoundary, X, C, e₂, e₃] using heq
 
 open Classical in
 theorem bettiNumber_three_eq_zero_of_coherentOrientation

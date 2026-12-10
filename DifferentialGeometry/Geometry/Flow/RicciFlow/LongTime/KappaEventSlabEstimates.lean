@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowM
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -17,13 +16,15 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
 
-theorem hOldX_kernel (K : ℕ → RetainedCoreHistory.{u}) (T₀X : ℕ → ℝ) :
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem hOldX_kernel (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (T₀X : ℕ → ℝ) :
     ∀ n (e : Fin (K n).toHistory.eventCount), T₀X n ≤ (K n).toHistory.time e.succ →
       ((K n).toHistory.event e).old = ((K n).toHistory.event e).transition.trace.retainedCore :=
   fun _ _ _ => rfl
@@ -32,13 +33,13 @@ theorem hT₀X_zero {Kh : ℕ → ObservedHistory.{u}} (aSeed : ∀ n, Icc (0 : 
     ∀ n, (fun _ : ℕ => (0 : ℝ)) n ≤ aSeed n :=
   fun n => (aSeed n).2.1
 
-theorem hpin_kernel (K : ℕ → RetainedCoreHistory.{u}) {pF : ℕ → CutoffParameters}
-    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) {a₀ : ℕ → ℝ}
+theorem hpin_kernel (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) {pF : ℕ → Surgery.Topology.CutoffParameters}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) {a₀ : ℕ → ℝ}
     (ha₀ : ∀ n, 0 < a₀ n)
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) :
     ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon) (x : ((K n).toHistory.stageAt s).Carrier),
-      InFixedHamiltonIveyRegion
+      Surgery.Topology.InFixedHamiltonIveyRegion
         ((K n).toHistory.stageMetric ((K n).toHistory.activeStage s) s) (a₀ n + s) x :=
   fun n s x =>
     ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n) s x
@@ -71,18 +72,18 @@ theorem hwinF_of_room_one {Kh : ℕ → ObservedHistory.{u}}
       (T := fun n => (Tn n : ℝ)) (s := fun n => (σ n : ℝ)) (r := fun _ => 1) (Q := R) (L := L)
       (Eventually.of_forall hRpos) (Eventually.of_forall hroom) hL)
 
-theorem hDm_ev_of_rad {p : ℕ → CutoffParameters}
+theorem hDm_ev_of_rad {p : ℕ → Surgery.Topology.CutoffParameters}
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) :
-    ∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (p n).modelRadius := by
-  obtain ⟨N, hN⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
+    ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius := by
+  obtain ⟨N, hN⟩ := exists_nat_gt (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
   filter_upwards [eventually_ge_atTop N] with n hn
   have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
   linarith [hrad n]
 
-theorem hsep_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem hsep_of_scaleK {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {T₀ Q : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
       ((recordsK n i hi).static b).neck.scale)
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRQ : ∀ᶠ n in atTop, R n ≤ Q n) :
@@ -95,10 +96,10 @@ theorem hsep_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q : ℕ → �
   intro i hi b
   exact lt_of_lt_of_le hn (hscaleK n i hi b)
 
-theorem hsepX_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem hsepX_of_scaleK {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {T₀ Q : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
       ((recordsK n i hi).static b).neck.scale)
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRQ : ∀ᶠ n in atTop, R n ≤ Q n) (aS : ℕ → ℝ) :
@@ -106,6 +107,6 @@ theorem hsepX_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q : ℕ → 
       aS n < (K n).time i.succ → M * R n < ((recordsK n i hi).static b).neck.scale :=
   fun M => (hsep_of_scaleK hscaleK R hRpos hRQ M).mono fun _ hn i hi b _ => hn i hi b
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

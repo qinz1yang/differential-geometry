@@ -12,19 +12,19 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
 theorem rawGraphPresentation_of_sphere_summand_of_structure_of_unique
-    (hS : GraphPrimeStructure.{u}) (hU : PrimeDecompositionUnique.{u})
-    (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
+    (hS : GraphManifold.GraphPrimeStructure.{u}) (hU : GraphManifold.PrimeDecompositionUnique.{u})
+    (G₀ : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
     (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P)) := by
   by_cases hsph :
       Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
   · obtain ⟨f⟩ := hsph
@@ -39,7 +39,7 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_unique
     (finiteConnectedSum (S.factors.get S.index :: R)).toClosedOrientedManifold
     M.toClosedOrientedManifold at e₀
   rw [S.factor_eq] at e₀
-  obtain ⟨D⟩ := exists_primeDecomposition (finiteConnectedSum R)
+  obtain ⟨D⟩ := PrimeDecomposition.exists_primeDecomposition (finiteConnectedSum R)
   obtain ⟨K, hK, ⟨fK⟩⟩ := exists_nonsphere_finiteConnectedSum D.factors
   obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: K)).toClosedOrientedManifold
@@ -64,4 +64,4 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_unique
   obtain ⟨GQ⟩ := (hL Q (hL' Q hQ).1).2
   exact ⟨GQ.transport g.1 g.2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold

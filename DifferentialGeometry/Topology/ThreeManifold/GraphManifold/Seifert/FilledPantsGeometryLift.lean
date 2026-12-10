@@ -65,18 +65,18 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
+
 
 def eC (t : ℝ) : Circle := Circle.exp (2 * Real.pi * t)
 
 def conjPair (y : ℂ × Circle) : ℂ × Circle := (conj y.1, y.2⁻¹)
 
-def zOf (p : ModelCoordinates) : ℂ := (logPoint p : ℂ)
+def zOf (p : ModelCoordinates) : ℂ := (Hyperbolic.logPoint p : ℂ)
 
 theorem eC_add (s t : ℝ) : eC (s + t) = eC s * eC t := by
   rw [eC, mul_add, Circle.exp_add]
@@ -129,7 +129,7 @@ theorem seamBwd_conjPair (c : ℝ) (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle)
 
 theorem coe_logPoint_flipMap (c : ℝ) (p : ModelCoordinates) :
     zOf (flipMap c p) = -conj (zOf p) := by
-  apply Complex.ext <;> simp [zOf, logPoint, UpperHalfPlane.coe_mk, flipMap_zero, flipMap_one]
+  apply Complex.ext <;> simp [zOf, Hyperbolic.logPoint, UpperHalfPlane.coe_mk, flipMap_zero, flipMap_one]
 
 theorem isLocalDiffeomorphAt_of_plane {G : ModelCoordinates → ℂ × Circle}
     {U : Set ModelCoordinates} (hU : IsOpen U) {p : ModelCoordinates} (hp : p ∈ U)
@@ -211,10 +211,10 @@ theorem hasFDerivAt_eC_comp {g : ModelCoordinates → ℝ} {g' : ModelCoordinate
   push_cast
   ring
 
-theorem hasFDerivAt_zOf (p : ModelCoordinates) : HasFDerivAt zOf (logPointDeriv p) p :=
-  hasFDerivAt_logPoint p
+theorem hasFDerivAt_zOf (p : ModelCoordinates) : HasFDerivAt zOf (Hyperbolic.logPointDeriv p) p :=
+  Hyperbolic.hasFDerivAt_logPoint p
 
-theorem contDiff_zOf : ContDiff ℝ ∞ zOf := contDiff_coe_logPoint
+theorem contDiff_zOf : ContDiff ℝ ∞ zOf := Hyperbolic.contDiff_coe_logPoint
 
 theorem eq_zero_of_coords {v : ModelCoordinates} (h0 : v 0 = 0) (h1 : v 1 = 0) (h2 : v 2 = 0) :
     v = 0 := by
@@ -258,10 +258,10 @@ theorem isLocalDiffeomorphAt_baseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle} {O
   rw [ContinuousLinearMap.prod_apply, Prod.mk_eq_zero] at hv
   obtain ⟨hv1, hv2⟩ := hv
   rw [ContinuousLinearMap.comp_apply] at hv1
-  have hz0 : logPointDeriv p v = 0 :=
-    DifferentialGeometry.Geometry.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
-  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hz0
-  have key : (eC (p 2) : ℂ) * fderiv ℝ (fun z => (Ψ z : ℂ)) (zOf p) (logPointDeriv p v) +
+  have hz0 : Hyperbolic.logPointDeriv p v = 0 :=
+    DifferentialGeometry.Analysis.LinearAlgebra.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
+  obtain ⟨h0, h1'⟩ := Hyperbolic.eq_zero_of_logPointDeriv_eq_zero hz0
+  have key : (eC (p 2) : ℂ) * fderiv ℝ (fun z => (Ψ z : ℂ)) (zOf p) (Hyperbolic.logPointDeriv p v) +
       (Ψ (zOf p) : ℂ) * Le v = 0 := hv2
   rw [hz0, map_zero, mul_zero, zero_add, hLe] at key
   have hne : ((2 * Real.pi : ℝ) : ℂ) * I * (eC (p 2) : ℂ) * (Ψ (zOf p) : ℂ) ≠ 0 := by
@@ -314,7 +314,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
   have hβd : HasFDerivAt β (fderiv ℝ β (zOf p)) (zOf p) :=
     ((hβ.contDiffAt (hO.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
   have htd : HasFDerivAt (fun x : ModelCoordinates => x 2 + β (zOf x))
-      (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) + fderiv ℝ β (zOf p) ∘L logPointDeriv p) p :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) + fderiv ℝ β (zOf p) ∘L Hyperbolic.logPointDeriv p) p :=
     (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt.add (hβd.comp p (hasFDerivAt_zOf p))
   obtain ⟨L₁, hL₁, hL₁v⟩ := hasFDerivAt_eC_comp (htd.const_mul (a : ℝ))
   obtain ⟨L₂, hL₂, hL₂v⟩ := hasFDerivAt_eC_comp (htd.const_mul (P : ℝ))
@@ -324,7 +324,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
   intro w hw
   rw [ContinuousLinearMap.prod_apply, Prod.mk_eq_zero] at hw
   obtain ⟨hw1, hw2⟩ := hw
-  set tw := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) + fderiv ℝ β (zOf p) ∘L logPointDeriv p) w
+  set tw := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) + fderiv ℝ β (zOf p) ∘L Hyperbolic.logPointDeriv p) w
     with htw
   have h2 : L₂ w = 0 := hw2
   rw [hL₂v] at h2
@@ -336,29 +336,29 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
     change (P : ℝ) * tw = 0 at hPt
     exact (mul_eq_zero.mp hPt).resolve_left (by exact_mod_cast hP)
   have h1 : (μ * Hyperbolic.coneDisc v (zOf p)) * L₁ w +
-      (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 := by
+      (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (Hyperbolic.logPointDeriv p w * d)) = 0 := by
     change (μ * Hyperbolic.coneDisc v (zOf p)) * L₁ w +
-      (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 at hw1
+      (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (Hyperbolic.logPointDeriv p w * d)) = 0 at hw1
     exact hw1
   rw [hL₁v] at h1
-  have hzw : logPointDeriv p w = 0 := by
+  have hzw : Hyperbolic.logPointDeriv p w = 0 := by
     have hat : ((((a : ℝ) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) +
-        fderiv ℝ β (zOf p) ∘L logPointDeriv p)) w : ℝ) : ℂ) = 0 := by
+        fderiv ℝ β (zOf p) ∘L Hyperbolic.logPointDeriv p)) w : ℝ) : ℂ) = 0 := by
       have e : (((a : ℝ) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) +
-          fderiv ℝ β (zOf p) ∘L logPointDeriv p)) w) = (a : ℝ) * tw := rfl
+          fderiv ℝ β (zOf p) ∘L Hyperbolic.logPointDeriv p)) w) = (a : ℝ) * tw := rfl
       rw [e, htw0, mul_zero, ofReal_zero]
     rw [hat, mul_zero, mul_zero, zero_add] at h1
-    have hzmul : logPointDeriv p w * d = 0 :=
+    have hzmul : Hyperbolic.logPointDeriv p w * d = 0 :=
       (mul_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left (Circle.coe_ne_zero _))).resolve_left hμ
     exact (mul_eq_zero.mp hzmul).resolve_right hdne
-  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hzw
+  obtain ⟨h0, h1'⟩ := Hyperbolic.eq_zero_of_logPointDeriv_eq_zero hzw
   have h2' : w 2 = 0 := by
     have := htw0
     rw [htw] at this
-    change w 2 + fderiv ℝ β (zOf p) (logPointDeriv p w) = 0 at this
+    change w 2 + fderiv ℝ β (zOf p) (Hyperbolic.logPointDeriv p w) = 0 at this
     simpa only [hzw, map_zero, add_zero] using this
   exact eq_zero_of_coords h0 h1' h2'
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

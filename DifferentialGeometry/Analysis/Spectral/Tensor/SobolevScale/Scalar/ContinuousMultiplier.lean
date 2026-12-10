@@ -14,36 +14,34 @@ open scoped ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.HeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-local instance ContinuousMultiplier.instMeasurableSpaceBorel : MeasurableSpace M := borel M
-local instance ContinuousMultiplier.instBorelSpace_differentialGeometry : BorelSpace M := ⟨rfl⟩
+local instance Tensor.SobolevScale.Scalar.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance Tensor.SobolevScale.Scalar.instBorelSpace_differentialGeometry : BorelSpace M := ⟨rfl⟩
 
-local instance ContinuousMultiplier.instIsFiniteMeasureRiemannianVolumeMeasure (g : SmoothRiemannianMetric I M) :
+local instance Tensor.SobolevScale.Scalar.instIsFiniteMeasureRiemannianVolumeMeasure (g : SmoothRiemannianMetric I M) :
     IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
   riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
 
 def scalarH0EquivLp (g : SmoothRiemannianMetric I M) :
-    TensorHs g 0 0 0 ≃ₗᵢ[ℝ] Lp ℝ 2 (riemannianVolumeMeasure I M g) :=
-  (tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)).trans
+    Tensor.SobolevScale.TensorHs g 0 0 0 ≃ₗᵢ[ℝ] Lp ℝ 2 (riemannianVolumeMeasure I M g) :=
+  (Tensor.SobolevScale.tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)).trans
     (tensor00ScalarL2Equiv g)
 
 def scalarH0ContinuousMul (g : SmoothRiemannianMetric I M) :
-    C(M, ℝ) →L[ℝ] TensorHs g 0 0 0 →L[ℝ] TensorHs g 0 0 0 :=
+    C(M, ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 0 →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 0 :=
   let e := (scalarH0EquivLp g).symm.toContinuousLinearEquiv
   (ContinuousLinearEquiv.arrowCongr e e).toContinuousLinearMap.comp
     ((ContinuousLinearMap.holderL (riemannianVolumeMeasure I M g) ∞ 2 2 (ContinuousLinearMap.mul ℝ ℝ)).comp
       (ContinuousMap.toLp ∞ (riemannianVolumeMeasure I M g) ℝ))
 
 theorem scalarH0EquivLp_scalarH0ContinuousMul (g : SmoothRiemannianMetric I M)
-    (a : C(M, ℝ)) (u : TensorHs g 0 0 0) :
+    (a : C(M, ℝ)) (u : Tensor.SobolevScale.TensorHs g 0 0 0) :
     scalarH0EquivLp g (scalarH0ContinuousMul g a u) =ᵐ[riemannianVolumeMeasure I M g]
       fun x => a x * scalarH0EquivLp g u x := by
   change (scalarH0EquivLp g)
@@ -58,7 +56,7 @@ theorem scalarH0EquivLp_scalarH0ContinuousMul (g : SmoothRiemannianMetric I M)
   simpa only [ContinuousLinearMap.mul_apply', ha] using hx
 
 theorem norm_scalarH0ContinuousMul_apply_le (g : SmoothRiemannianMetric I M)
-    (a : C(M, ℝ)) (u : TensorHs g 0 0 0) :
+    (a : C(M, ℝ)) (u : Tensor.SobolevScale.TensorHs g 0 0 0) :
     ‖scalarH0ContinuousMul g a u‖ ≤ ‖a‖ * ‖u‖ := by
   rw [← (scalarH0EquivLp g).norm_map (scalarH0ContinuousMul g a u),
     ← (scalarH0EquivLp g).norm_map u]
@@ -76,36 +74,36 @@ theorem norm_scalarH0ContinuousMul_le (g : SmoothRiemannianMetric I M) :
   simpa only [one_mul] using norm_scalarH0ContinuousMul_apply_le g a u
 
 theorem scalarH0EquivLp_ccTensorToHs (g : SmoothRiemannianMetric I M)
-    (S : DifferentialGeometry.Integral.L2.SmoothCcTensor g 0 0) :
-    scalarH0EquivLp g (ccTensorToHs g 0 0 S) =ᵐ[riemannianVolumeMeasure I M g]
-      DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0 S.toSection := by
-  have h : tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)
-      (ccTensorToHs g 0 0 S) = DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 S := by
-    apply (tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)).symm.injective
+    (S : DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 0) :
+    scalarH0EquivLp g (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S) =ᵐ[riemannianVolumeMeasure I M g]
+      DifferentialGeometry.Geometry.TensorField.Coordinates.Field.TensorRSField.scalar0 S.toSection := by
+  have h : Tensor.SobolevScale.tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)
+      (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S) = DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 S := by
+    apply (Tensor.SobolevScale.tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)).symm.injective
     rw [LinearIsometryEquiv.symm_apply_apply]
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    rw [tensorHsZeroEquivL2_symm_coeff, ccTensorToHs_coeff]
+    rw [Tensor.SobolevScale.tensorHsZeroEquivL2_symm_coeff, Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   change (tensor00ScalarL2Equiv g
-    (tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)
-      (ccTensorToHs g 0 0 S)) : M → ℝ) =ᵐ[_] _
+    (Tensor.SobolevScale.tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)
+      (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S)) : M → ℝ) =ᵐ[_] _
   rw [h]
   change (tensor00ToScalarL2 g
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 S) : M → ℝ) =ᵐ[_] _
+    (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 S) : M → ℝ) =ᵐ[_] _
   rw [tensor00ToScalarL2_toL2]
   exact (scalar0Cc g S).memLp_two.coeFn_toLp
 
 theorem scalarH0ContinuousMul_ccTensorToHs (g : SmoothRiemannianMetric I M)
-    (a : C^∞⟮I, M; ℝ⟯) (S : DifferentialGeometry.Integral.L2.SmoothCcTensor g 0 0) :
-    scalarH0ContinuousMul g ⟨a, a.2.continuous⟩ (ccTensorToHs g 0 0 S) =
-      ccTensorToHs g 0 0
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul g 0 0 a S) := by
+    (a : C^∞⟮I, M; ℝ⟯) (S : DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 0) :
+    scalarH0ContinuousMul g ⟨a, a.2.continuous⟩ (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S) =
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0
+        (DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.scalarSmul g 0 0 a S) := by
   apply (scalarH0EquivLp g).injective
   apply Lp.ext
   filter_upwards [scalarH0EquivLp_scalarH0ContinuousMul g ⟨a, a.2.continuous⟩
-      (ccTensorToHs g 0 0 S), scalarH0EquivLp_ccTensorToHs g S,
+      (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S), scalarH0EquivLp_ccTensorToHs g S,
     scalarH0EquivLp_ccTensorToHs g
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul g 0 0 a S)]
+      (DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.scalarSmul g 0 0 a S)]
       with x hx hu hv
   rw [hx, hu, hv]
   exact (DifferentialGeometry.Analysis.Sobolev.scalar0_smul_cc g a S x).symm
@@ -117,8 +115,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
@@ -130,7 +127,7 @@ private local instance (g : SmoothRiemannianMetric I M) :
   riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
 
 theorem scalarH0ContinuousMul_const (g : SmoothRiemannianMetric I M)
-    (c : ℝ) (u : TensorHs g 0 0 0) :
+    (c : ℝ) (u : Tensor.SobolevScale.TensorHs g 0 0 0) :
     scalarH0ContinuousMul g (ContinuousMap.const M c) u = c • u := by
   apply (scalarH0EquivLp g).injective
   rw [map_smul]

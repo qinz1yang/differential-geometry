@@ -34,13 +34,11 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -283,7 +281,7 @@ theorem chartTransitionAt_reverse_comp [I.Boundaryless]
   rw [hback] at h
   exact h
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Chart

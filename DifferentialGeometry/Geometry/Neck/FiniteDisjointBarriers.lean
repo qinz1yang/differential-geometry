@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetr
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -16,10 +15,10 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 private def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart (nk : SpatialNeck g eps p)
     (a ν : ℝ) (hν : ν = 1 ∨ ν = -1) : OpenPartialHomeomorph Cylinder M :=
@@ -80,8 +79,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_co
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) [Finite ι] (p : ι → M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) [Finite ι] (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ),
           (∀ i, |a i| ≤ 3) →
           Pairwise (fun i j => Disjoint (range (fun q : Sphere 2 => (nk i).map (q, a i)))
@@ -253,8 +252,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_disjoint_spatial
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∀ (A : ℝ) (P : Set M), (∀ i ∈ s, A < (1 - 4323 * eps) * metricScalarAt g (p i)) →

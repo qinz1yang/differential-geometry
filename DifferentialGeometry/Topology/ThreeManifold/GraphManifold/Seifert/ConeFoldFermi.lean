@@ -12,9 +12,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -427,6 +427,6 @@ theorem cuspZeroHeight_lt_iff (hθ : σ.θ₂ = 0) {lam : ℝ} (hlam : 0 < lam) 
         _ = (σ.fermiChart z).im * √σ.constK := mul_comm _ _
     exact lt_of_mul_lt_mul_left h' hY.le
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

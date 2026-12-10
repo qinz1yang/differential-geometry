@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric Topology
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section TrivialHom
 
@@ -139,16 +139,16 @@ theorem exists_soulNormalBundle
     obtain ⟨s, w, hw, rfl⟩ := hιonto v hv
     exact ⟨⟨s, ⟨w, ⟨w, hw⟩⟩⟩, rfl⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section NormalParamBundleApplications
 
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (embeddedSliceChartedSpace)
+open DifferentialGeometry.Geometry.Comparison.Soul (embeddedSliceChartedSpace)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -156,8 +156,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -201,6 +201,6 @@ theorem exists_soulNormalBundle_surface [NeZero (Module.finrank ℝ E)]
     exists_soulNormalBundle (EB := Fin 2 → ℝ) g hr hS b hb hbS ⟨R, hRb, hR⟩
   exact ⟨hc, ht, hm, b, hb, hbinj, hbS, V, i1, i2, i3, i4, i5, i6, i7, ιE, h1, h2, h3, h4, h5, h6⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end NormalParamBundleApplications

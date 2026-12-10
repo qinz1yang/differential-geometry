@@ -19,11 +19,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric WithLp
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.ExactSplitting
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Metric.Splitting
 
 namespace DifferentialGeometry.Geometry
 
@@ -39,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -98,9 +97,9 @@ theorem exists_unit_lt_mvfderiv_of_rank_one (g : SmoothRiemannianMetric I M)
     rw [dist_comm x' x] at this
     linarith [mem_ball.mp hx]
   have hdpos : 0 < dist x x' := by linarith
-  obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x x'
-    (by rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hdpos)
-  rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
+  obtain ⟨w, hw, hwend⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x x'
+    (by rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hdpos)
+  rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
   have h := h19 x (_root_.Metric.ball_subset_ball hrL hx) x' hx'T hdlo w hw hwend
   refine ⟨w, hw, ?_⟩
   have hratio : (2 * L - 2 * β) / (2 * L + 3 * β) ≤
@@ -133,7 +132,7 @@ theorem mvfderiv_splitting_fst_vertical
   have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
       {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
     refine ⟨hw1, ?_⟩
-    rw [infDist_singleton, DifferentialGeometry.Geometry.Collapse.dist_splitting_shift Φ x hℓ.le]
+    rw [infDist_singleton, DifferentialGeometry.Geometry.Metric.Splitting.dist_splitting_shift Φ x hℓ.le]
     erw [hline ℓ hℓ.le]
     rw [smul_eq_mul, mul_one]
     exact mem_singleton _

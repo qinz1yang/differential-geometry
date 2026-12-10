@@ -16,7 +16,7 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,7 +24,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) (hconnected : ConnectedSpace M)
     {a b : ℝ} (hcarrier : Ioc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ r ∈ Ioc a b, RiemannianMetricComplete (S.metric r))
@@ -44,7 +44,7 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
         (Real.sqrt (b - a) - Real.sqrt (t - a)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  let D' := RealTimeInterval.openClosed a b b ⟨ht.1.trans_le ht.2, le_rfl⟩
+  let D' := Analysis.TimeInterval.RealTimeInterval.openClosed a b b ⟨ht.1.trans_le ht.2, le_rfl⟩
   let T := S
   have hT : IsSolutionOn T D' := isSolutionOn_timeRestrict hS hcarrier hregular
   have hscalar (r : ℝ) (hr : r ∈ Ioc a b) (z : M) :
@@ -114,7 +114,7 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -122,7 +122,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_terminal_scalar
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) (hconnected : ConnectedSpace M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)

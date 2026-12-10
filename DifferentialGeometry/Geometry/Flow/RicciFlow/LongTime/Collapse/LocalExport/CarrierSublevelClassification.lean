@@ -12,17 +12,14 @@ noncomputable section
 open Set Filter Bundle Metric Function Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -74,8 +71,8 @@ theorem sublevel_types_of_carrier
     {A : Set M} (hAc : IsClosed A) (hAne : A.Nonempty) {T₀ : ℝ} (hT₀ : 0 < T₀)
     (Ψ : PartialDiffeomorph I3 I3 M Ns ∞) (hΨs : A ⊆ Ψ.source)
     (hΨi : Ψ '' A = {y | u y ≤ T₀}) :
-    CompactModelSublevel oM Ns A ∨ PointSoulCoreSublevel Ns A ∨ CircleSoulCoreSublevel Ns A ∨
-      ProjectiveSoulCoreSublevel Ns A ∨ KleinSoulCoreSublevel Ns A := by
+    Collapse.CompactModelSublevel oM Ns A ∨ Collapse.PointSoulCoreSublevel Ns A ∨ Collapse.CircleSoulCoreSublevel Ns A ∨
+      Collapse.ProjectiveSoulCoreSublevel Ns A ∨ Collapse.KleinSoulCoreSublevel Ns A := by
   have hLFR54 := ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}
   rcases hcases with ⟨hcpt, hu, Gc, hGc⟩ | ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF3, hu⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF2, hu⟩ |
@@ -104,7 +101,7 @@ theorem sublevel_types_of_carrier
     have instCpt_BFZD : CompactSpace Ns := hcpt
     let Φ := Manifold.globalDiffeomorphOfUniv Ψ
       (hsrc.trans hunivA) htgt
-    exact ⟨hunivA, hcpt, ⟨Φ⟩, exists_compactNonnegativeType_of_diffeomorph oM Φ
+    exact ⟨hunivA, hcpt, ⟨Φ⟩, FiniteZeroCore.exists_compactNonnegativeType_of_diffeomorph oM Φ
       (by exact_mod_cast (show 2 ≤ K - 1 by omega)) Gc hGc⟩
   · right; left
     have hd : Module.finrank ℝ ((Fin 0 → ℝ) × F) = 2 + 1 := by
@@ -141,4 +138,4 @@ theorem sublevel_types_of_carrier
       exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,
         hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

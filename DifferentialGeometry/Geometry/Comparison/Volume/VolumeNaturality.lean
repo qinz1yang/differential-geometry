@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -36,12 +36,12 @@ private lemma chartLIntegral_indicator_le
     ∫⁻ x,
         ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) *
           A.indicator (1 : M → ℝ≥0∞) x
-        ∂(chartLocalMeasure (I := I) h x₀) ≤
+        ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) h x₀) ≤
       ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         ∫⁻ x,
           ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) *
             A.indicator (1 : M → ℝ≥0∞) x
-          ∂(chartLocalMeasure (I := I) g x₀) := by
+          ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g x₀) := by
   let ρ : M → ℝ := fun x ↦ (chartAtlasPOU I M x₀ : M → ℝ) x
   let F : M → ℝ≥0∞ := A.indicator 1
   have hF : Measurable F := measurable_const.indicator hA
@@ -56,14 +56,14 @@ private lemma chartLIntegral_indicator_le
   let symm : E → M := fun y ↦ (extChartAt I x₀).symm y
   calc
     ∫⁻ y in target,
-        ENNReal.ofReal (chartDensity (I := I) h x₀ (symm y)) *
+        ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) h x₀ (symm y)) *
           (ENNReal.ofReal (ρ (symm y)) * F (symm y))
-        ∂(modelHaar (E := E)) ≤
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) ≤
       ∫⁻ y in target,
         ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
-          (ENNReal.ofReal (chartDensity (I := I) g x₀ (symm y)) *
+          (ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) g x₀ (symm y)) *
             (ENNReal.ofReal (ρ (symm y)) * F (symm y)))
-        ∂(modelHaar (E := E)) := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       refine lintegral_mono fun y ↦ ?_
       by_cases hyA : symm y ∈ A
       · by_cases hρy : ρ (symm y) = 0
@@ -76,9 +76,9 @@ private lemma chartLIntegral_indicator_le
           have hdensity := chartDensity_le (I := I) g h hQ x₀ hsource
             (hcomp (symm y) hyA)
           have hdensity' :
-              ENNReal.ofReal (chartDensity (I := I) h x₀ (symm y)) ≤
+              ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) h x₀ (symm y)) ≤
                 ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
-                  ENNReal.ofReal (chartDensity (I := I) g x₀ (symm y)) := by
+                  ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) g x₀ (symm y)) := by
             have := ENNReal.ofReal_le_ofReal hdensity
             rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at this
             exact this
@@ -88,11 +88,11 @@ private lemma chartLIntegral_indicator_le
       · simp [F, Set.indicator_of_notMem hyA]
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         ∫⁻ y in target,
-          ENNReal.ofReal (chartDensity (I := I) g x₀ (symm y)) *
+          ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) g x₀ (symm y)) *
             (ENNReal.ofReal (ρ (symm y)) * F (symm y))
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       rw [lintegral_const_mul'
-        (μ := (modelHaar (E := E)).restrict target)
+        (μ := (Analysis.Integration.Measure.Chart.modelHaar (E := E)).restrict target)
         (ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E))) _
         ENNReal.ofReal_ne_top]
 
@@ -118,18 +118,18 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le_on
     calc
       (∑' x₀ : M, ∫⁻ x,
           ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) * F x
-            ∂(chartLocalMeasure (I := I) h x₀)) ≤
+            ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) h x₀)) ≤
         ∑' x₀ : M,
           ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
             ∫⁻ x,
               ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) * F x
-                ∂(chartLocalMeasure (I := I) g x₀) := by
+                ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g x₀) := by
           refine tsum_le_tsum fun x₀ ↦ ?_
           exact chartLIntegral_indicator_le (I := I) g h x₀ hA hQ hcomp
       _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
           ∑' x₀ : M, ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) g x₀) := ENNReal.tsum_mul_left
+              ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g x₀) := ENNReal.tsum_mul_left
   simpa only [F, lintegral_indicator_one hA] using hlin
 
 theorem riemannianVolumeMeasure_apply_eq_of_inner_eqOn
@@ -148,4 +148,4 @@ theorem riemannianVolumeMeasure_apply_eq_of_inner_eqOn
         (I := I) g h hA (Q := 1) zero_lt_one
         (fun x hx v ↦ by simpa using (heq x hx v).ge))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

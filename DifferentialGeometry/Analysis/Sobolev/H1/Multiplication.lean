@@ -21,8 +21,8 @@ namespace Analysis
 namespace Sobolev
 namespace H1
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.Regularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -604,27 +604,27 @@ private lemma H1ComplToLp_smoothMulH1OfBound
     (C : ℝ)
     (hbound : ∀ v : SmoothScalar g,
       ‖smoothMulH1Fun (I := I) (M := M) g φ v‖ ≤ C * ‖v‖) :
-    (H1ComplToLp (I := I) (M := M) g).comp
+    (LaplacianDomain.H1ComplToLp (I := I) (M := M) g).comp
         (smoothMulH1OfBound (I := I) (M := M) g φ C hbound) =
-      (smoothMulLp (I := I) (M := M) g φ).comp
-        (H1ComplToLp (I := I) (M := M) g) := by
+      (SmoothScalar.smoothMulLp (I := I) (M := M) g φ).comp
+        (LaplacianDomain.H1ComplToLp (I := I) (M := M) g) := by
   apply ContinuousLinearMap.ext
   intro u
   refine (denseRange_smoothToH1Compl (I := I) (M := M) g).induction_on
-    (p := fun u => H1ComplToLp (I := I) (M := M) g
+    (p := fun u => LaplacianDomain.H1ComplToLp (I := I) (M := M) g
       (smoothMulH1OfBound (I := I) (M := M) g φ C hbound u) =
-      smoothMulLp (I := I) (M := M) g φ
-        (H1ComplToLp (I := I) (M := M) g u)) u ?_ ?_
+      SmoothScalar.smoothMulLp (I := I) (M := M) g φ
+        (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u)) u ?_ ?_
   · exact isClosed_eq
-      (((H1ComplToLp (I := I) (M := M) g).comp
+      (((LaplacianDomain.H1ComplToLp (I := I) (M := M) g).comp
         (smoothMulH1OfBound (I := I) (M := M) g φ C hbound)).continuous)
-      (((smoothMulLp (I := I) (M := M) g φ).comp
-        (H1ComplToLp (I := I) (M := M) g)).continuous)
+      (((SmoothScalar.smoothMulLp (I := I) (M := M) g φ).comp
+        (LaplacianDomain.H1ComplToLp (I := I) (M := M) g)).continuous)
   · intro v
-    rw [smoothMulH1OfBound_smoothToH1Compl, H1ComplToLp_smoothToH1Compl,
-      H1ComplToLp_smoothToH1Compl]
+    rw [smoothMulH1OfBound_smoothToH1Compl, LaplacianDomain.H1ComplToLp_smoothToH1Compl,
+      LaplacianDomain.H1ComplToLp_smoothToH1Compl]
     apply MeasureTheory.Lp.ext
-    have h_lhs : (smoothToLp (I := I) (M := M) g
+    have h_lhs : (LaplacianDomain.smoothToLp (I := I) (M := M) g
           (smoothMulH1Fun (I := I) (M := M) g φ v) :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
           riemannianVolumeMeasure (I := I) (M := M) g]
@@ -633,13 +633,13 @@ private lemma H1ComplToLp_smoothMulH1OfBound
         (smoothMulH1Fun (I := I) (M := M) g φ v).memLp_two
       refine h.trans ?_
       exact Filter.Eventually.of_forall fun x => by rw [smoothMulH1Fun_toFun]
-    have h_rhs : (smoothMulLp (I := I) (M := M) g φ
-          (smoothToLp (I := I) (M := M) g v) :
+    have h_rhs : (SmoothScalar.smoothMulLp (I := I) (M := M) g φ
+          (LaplacianDomain.smoothToLp (I := I) (M := M) g v) :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
           riemannianVolumeMeasure (I := I) (M := M) g]
         fun x : M => (φ : M → ℝ) x * v.toFun x := by
-      rw [smoothToLp_apply]
-      filter_upwards [smoothMulLp_apply_coeFn (I := I) (M := M) g φ
+      rw [LaplacianDomain.smoothToLp_apply]
+      filter_upwards [SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g φ
           (v.memLp_two.toLp v.toFun),
         MemLp.coeFn_toLp v.memLp_two] with x hx hx'
       rw [hx, hx']
@@ -654,9 +654,9 @@ theorem exists_norm_smoothMulH1_le
       (gradFun (I := I) g (φ : M → ℝ) x) ≤ C₁) :
     ∃ T : H1Compl g →L[ℝ] H1Compl g,
       (∀ u : H1Compl g,
-        H1ComplToLp (I := I) (M := M) g (T u) =
-          smoothMulLp (I := I) (M := M) g φ
-            (H1ComplToLp (I := I) (M := M) g u)) ∧
+        LaplacianDomain.H1ComplToLp (I := I) (M := M) g (T u) =
+          SmoothScalar.smoothMulLp (I := I) (M := M) g φ
+            (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u)) ∧
       ‖T‖ ≤ Real.sqrt (2 * (C₀ + C₁)) := by
   let C : ℝ := Real.sqrt (2 * (C₀ + C₁))
   have hC : 0 ≤ C := Real.sqrt_nonneg _

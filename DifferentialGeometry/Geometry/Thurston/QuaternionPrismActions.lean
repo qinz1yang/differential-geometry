@@ -37,7 +37,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Real
 
-namespace DifferentialGeometry.Geometry.QuaternionPrism
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -376,4 +376,4 @@ instance instFiniteHomRange (n : ℕ) [NeZero n] :
 def spaceForm (n : ℕ) [NeZero n] : SphericalSpaceFormGroup :=
   quaternionLeftSpaceForm (hom n).range
 
-end DifferentialGeometry.Geometry.QuaternionPrism
+end DifferentialGeometry.Geometry.Thurston

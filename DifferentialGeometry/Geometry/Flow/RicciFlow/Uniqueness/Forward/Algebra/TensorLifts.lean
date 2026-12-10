@@ -17,11 +17,10 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (raiseAt)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (raiseAt)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 section NormedBase
@@ -150,7 +149,7 @@ def uhlRmDiffSpeed (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
 
 omit [IsManifold I 2 M] [SigmaCompactSpace M] in
 theorem rm_of_uhlenbeck
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (basisAt : (y : M) -> Module.Basis Idx Real (TangentSpace I y))
     (Rm04₁ roughLapRm04₁ B₁ : FourComp M Idx) (ricciOneUp₁ : MatrixComp M Idx)
@@ -221,7 +220,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
 
 def solutionOfMetric
-    (g : Real -> SmoothRiemannianMetric I M) : SolutionFamily (I := I) (M := M) :=
+    (g : Real -> SmoothRiemannianMetric I M) : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   ⟨g⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -237,14 +236,14 @@ theorem christoffel_symbol_in_frame_eq_solution_metric_christoffel
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (s : Real) (x : M) (i j k : Idx) :
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         ((solutionOfMetric (I := I) g).connection s) frame hframe x i j k =
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (metricCov (I := I) (g s)) frame hframe x i j k := rfl
 
 def christoffelDiffSpeed
     (gInv₁ gInv₂ : M -> Real ->
-      DifferentialGeometry.Integral.Connection.InverseMetricComponents M
+      DifferentialGeometry.Geometry.Curvature.Riemann.InverseMetricComponents M
         (Fin (Module.finrank Real E)))
     (nablaRic₁ nablaRic₂ : M -> Real -> M -> Fin (Module.finrank Real E) ->
       Fin (Module.finrank Real E) -> Fin (Module.finrank Real E) -> Real)
@@ -257,10 +256,10 @@ def christoffelDiffSpeed
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [CompleteSpace E] in
 theorem gamma_of_fields
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (gInv₁ gInv₂ : M -> Real ->
-      DifferentialGeometry.Integral.Connection.InverseMetricComponents M
+      DifferentialGeometry.Geometry.Curvature.Riemann.InverseMetricComponents M
         (Fin (Module.finrank Real E)))
     (nablaRic₁ nablaRic₂ : M -> Real -> M -> Fin (Module.finrank Real E) ->
       Fin (Module.finrank Real E) -> Fin (Module.finrank Real E) -> Real)
@@ -274,9 +273,9 @@ theorem gamma_of_fields
     ∀ t ∈ Set.Ioo a b, ∀ x : M, ∀ i j k : Fin (Module.finrank Real E),
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) (chartFrame I x) (chartFrame_isFrame I x) x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) (chartFrame I x) (chartFrame_isFrame I x) x i j k)
         ((chartFrame_isFrame I x).coeff k x
           ((christoffelDiffSpeed (I := I) gInv₁ gInv₂ nablaRic₁ nablaRic₂ t x
@@ -304,13 +303,13 @@ theorem chartFrame_isFrameTop (x₀ : M) :
     IsLocalFrameOn I E (∞ : WithTop ℕ∞) (chartFrame I x₀)
       (trivializationAt E (TangentSpace I) x₀).baseSet :=
   (trivializationAt E (TangentSpace I) x₀).isLocalFrameOn_localFrame_baseSet I ∞
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
 
-def refInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
-  DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0
+def refInterval : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval :=
+  DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.univ 0
 
 def chartFrameInv (g : Real -> SmoothRiemannianMetric I M) (x₀ : M) :
-    Real -> DifferentialGeometry.Integral.Connection.InverseMetricComponents M
+    Real -> DifferentialGeometry.Geometry.Curvature.Riemann.InverseMetricComponents M
       (Fin (Module.finrank Real E)) :=
   localFrameInv (E := E) (I := I) (solutionOfMetric (I := I) g)
     (chartFrame I x₀) (chartFrame_isFrameTop I x₀)
@@ -327,7 +326,7 @@ theorem chrEvo_of_gram [FiniteDimensional ℝ E] (g : Real -> SmoothRiemannianMe
     (hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde : ∀ t ∈ Set.Ico a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : Real => (g s).inner x v w)
@@ -335,12 +334,12 @@ theorem chrEvo_of_gram [FiniteDimensional ℝ E] (g : Real -> SmoothRiemannianMe
         (Set.Ici a) t)
     (x₀ : M) {t₀ : Real} (ha : a < t₀) (hb : t₀ < b) :
     ChristoffelEvolutionEquationInFrameOn (I := I)
-      (solutionOfMetric (I := I) g) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ b hb)
+      (solutionOfMetric (I := I) g) (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen t₀ b hb)
       (chartFrameInv (I := I) g x₀) (chartFrame I x₀)
       (chartFrame_isFrame I x₀) (chartNablaRic (I := I) g x₀) := by
   have hS : IsSolutionOn (I := I)
       (solutionOfMetric (I := I)
-         g) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen a b hab) :=
+         g) (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) :=
     solutionOn_of_joint (I := I) hab g hjoint hpde
   obtain ⟨_, h⟩ := tailChristoffel (I := I) (Idx := Fin (Module.finrank Real E)) hS ha hb
     (chartFrame I x₀) (chartFrame_isFrameTop I x₀)
@@ -352,12 +351,12 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
     (hjoint₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hjoint₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde₁ : ∀ t ∈ Set.Ico a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : Real => (g₁ s).inner x v w)
@@ -370,9 +369,9 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
     ∀ t ∈ Set.Ioo a b, ∀ x : M, ∀ i j k : Fin (Module.finrank Real E),
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) (chartFrame I x) (chartFrame_isFrame I x) x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) (chartFrame I x) (chartFrame_isFrame I x) x i j k)
         ((chartFrame_isFrame I x).coeff k x
           ((christoffelDiffSpeed (I := I) (chartFrameInv (I := I) g₁)
@@ -396,7 +395,7 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
       i j k
   rw [hval]
   have hdiff := christoffelEvolutionDiffInFrameOn (I := I)
-    (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+    (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
       ((a + t) / 2) b hb)
     (solutionOfMetric (I := I) g₁) (solutionOfMetric (I := I) g₂)
     (chartFrameInv (I := I) g₁ x) (chartFrameInv (I := I) g₂ x)
@@ -406,8 +405,8 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
     (chrEvo_of_gram (I := I) g₂ hab hjoint₂ hpde₂ x ha hb)
     ⟨t, ⟨htt₀, ht.2⟩⟩ x (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) i j k
   exact hdiff.hasDerivAt
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regular_mem_nhds _
-      (⟨htt₀, ht.2⟩ : t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+    (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.regular_mem_nhds _
+      (⟨htt₀, ht.2⟩ : t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         ((a + t) / 2) b hb).regular))
 
 end Gamma

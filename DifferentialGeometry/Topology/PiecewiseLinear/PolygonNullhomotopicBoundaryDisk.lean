@@ -100,7 +100,7 @@ private theorem nonempty_firstHomology_interior_equiv_int {S : Set E3}
   let p : D := ⟨0, by simp [D]⟩
   let e : S ≃ₕ C2 := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D C2).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C2 (convex_closedBall _ _) p))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex C2 (convex_closedBall _ _) p))
   let i : C(interior S, S) := ⟨inclusion interior_subset, continuous_inclusion interior_subset⟩
   let q : C(interior S, C2) := e.toFun.comp i
   let j : C(C2, interior S) :=
@@ -139,7 +139,7 @@ private theorem nonempty_firstHomology_frontier_equiv_int_prod {S : Set E3}
     integralSingularHomologyOneProdEquiv.toAddEquiv).trans
       (q.toAddEquiv.prodCongr q.toAddEquiv)).toIntLinearEquiv⟩
 
-namespace TorusLinking
+
 
 theorem nonempty_firstHomology_complement_addEquiv_int
     {G : Set (EuclideanSpace ℝ (Fin 3))} (hG : IsPLSphere 1 G) :
@@ -149,7 +149,7 @@ theorem nonempty_firstHomology_complement_addEquiv_int
   obtain ⟨eT⟩ := nonempty_firstHomology_frontier_equiv_int_prod hN hNc
   let p : Ioo (0 : ℝ) 1 := ⟨1 / 2, by norm_num⟩
   let q : (interior N ∩ Gᶜ : Set E3) ≃ₕ frontier N := e.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex (frontier N) (convex_Ioo 0 1) p)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex (frontier N) (convex_Ioo 0 1) p)
   let eQ : integralSingularHomology 1 (interior N ∩ Gᶜ : Set E3) ≃ₗ[ℤ] (ℤ × ℤ) :=
     (integralSingularHomologyHomotopyEquiv 1 q).trans eT
   have hcover : interior N ∪ Gᶜ = univ := by
@@ -178,7 +178,7 @@ theorem nonempty_firstHomology_complement_addEquiv_int
     (R := ℤ) (M := ℤ) (P := ℤ) eProd.toAddEquiv.toIntLinearEquiv
   exact ⟨eH.toAddEquiv⟩
 
-end TorusLinking
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -210,7 +210,7 @@ private theorem not_isPreconnected_of_disjoint_disk_firstHomology_carrier
     (hS : IsCombinatorialSolidTorus S) (hG : IsPLSphere 1 G)
     (hGS : G ⊆ frontier S) (hΔ : IsPLBall 2 Δ) (hGΔ : G ⊆ Δ)
     (hΔZ : Disjoint Δ Z) (hZ : Z.Nonempty) (hZS : Z ⊆ interior S)
-    (hZgen : CarriesFundamentalGroupOnto Z S)
+    (hZgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z S)
     (htriv : ∀ (hsub : G ⊆ S) (x : G) (g : FundamentalGroup G x),
       FundamentalGroup.map (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, S)) x g = 1) :
     ¬ IsPreconnected (frontier S \ G) := by
@@ -229,16 +229,16 @@ private theorem not_isPreconnected_of_disjoint_disk_firstHomology_carrier
     rw [diskExclusionInclusion_comp]
     exact hz
   have hIC : Function.Surjective (diskExclusionInclusion hIG) :=
-    TorusLinking.surjective_firstHomologyInclusion_of_nullhomotopic_meridian
+    NullMeridianComplementHomology.surjective_firstHomologyInclusion_of_nullhomotopic_meridian
       hS hG hGS hIG hnonsep htriv
-  obtain ⟨ℓ⟩ := TorusLinking.nonempty_firstHomology_complement_addEquiv_int hG
+  obtain ⟨ℓ⟩ := PiecewiseLinear.nonempty_firstHomology_complement_addEquiv_int hG
   obtain ⟨a, ha⟩ := hIC (ℓ.symm 1)
   obtain ⟨z, hz⟩ := hZI a
   have hzero : diskExclusionInclusion (hZS.trans hIG) z = 0 := by
     change diskExclusionInclusion (hZD.trans hDG) z = 0
     rw [← diskExclusionInclusion_comp hZD hDG]
     have hD : diskExclusionInclusion hZD z = 0 :=
-      (TorusLinking.subsingleton_firstHomology_complement_of_isPLDisk hΔ).elim _ _
+      (PiecewiseLinear.subsingleton_firstHomology_complement_of_isPLDisk hΔ).elim _ _
     rw [hD, map_zero]
   have hvalue : diskExclusionInclusion (hZS.trans hIG) z = ℓ.symm 1 := by
     rw [← diskExclusionInclusion_comp hZS hIG, hz, ha]
@@ -252,7 +252,7 @@ theorem exists_isPLCell_frontier_of_polygon_nullhomotopic
     (hS : IsCombinatorialSolidTorus S) (hGS : G ⊆ frontier S)
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ) (hGΔ : G = r '' stdSimplexBoundary 2)
     (hΔZ : Disjoint Δ Z) (hZ : Z.Nonempty) (hZS : Z ⊆ interior S)
-    (hZgen : CarriesFundamentalGroupOnto Z S)
+    (hZgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z S)
     (htriv : ∀ (hsub : G ⊆ S) (x : G) (g : FundamentalGroup G x),
       FundamentalGroup.map (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, S)) x g = 1) :
     ∃ (Δ' : Set (EuclideanSpace ℝ (Fin 3))) (r' : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)),

@@ -20,9 +20,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -34,7 +34,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
 
-theorem HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
+theorem Lp.HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -94,7 +94,7 @@ theorem HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
   exact ⟨fun n => f (s n), fun n => hf (s n), hmass.comp hs.tendsto_atTop,
     henergy.comp hs.tendsto_atTop, hweighted.comp hs.tendsto_atTop, hentropy⟩
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 end
 end
 
@@ -107,9 +107,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -120,7 +120,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
 
-theorem MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
+theorem Lp.MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
     {g : SmoothRiemannianMetric I M} {p : ℝ} (hp : 1 ≤ p)
     (hpdim : p < (Module.finrank ℝ E : ℝ)) {u : M → ℝ}
     (hu : MemW1pIntrinsicLp g (ENNReal.ofReal p) u) :
@@ -136,7 +136,7 @@ theorem MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
   have hv : MemW1pIntrinsicLp g (ENNReal.ofReal p) v :=
     ⟨hu.ae_eq huv, G, hG.congr_fun_ae huv, hGn⟩
   have hchart := hv.memWkpChart hpE
-  obtain ⟨C, _hC, hbound⟩ := Chart.sobolev_closed g hp hpdim
+  obtain ⟨C, _hC, hbound⟩ := Sobolev.Manifold.Embedding.sobolev_closed g hp hpdim
   have hvLp : MemLp v (ENNReal.ofReal
       ((Module.finrank ℝ E : ℝ) * p / ((Module.finrank ℝ E : ℝ) - p)))
       (riemannianVolumeMeasure I M g) := by
@@ -144,7 +144,7 @@ theorem MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Chart.wkpNormChart_lt_top_of_memWkpChart hpE hchart))
   exact hvLp.ae_eq huv.symm
 
-theorem MemW1pIntrinsicLp.exists_memLp_gt_two
+theorem Lp.MemW1pIntrinsicLp.exists_memLp_gt_two
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
     {u : M → ℝ} (hu : MemW1pIntrinsicLp g 2 u) :
     ∃ q : ℝ, 2 < q ∧ MemLp u (ENNReal.ofReal q) (riemannianVolumeMeasure I M g) := by
@@ -176,7 +176,7 @@ theorem MemW1pIntrinsicLp.exists_memLp_gt_two
     ⟨hu.mono_exponent hpE, G, hG, hGn.mono_exponent hpE⟩
   exact ⟨_, hq, hup.memLp_subcritical hp hpdim⟩
 
-theorem MemW1pIntrinsicLp.integrable_sq_mul_log_sq
+theorem Lp.MemW1pIntrinsicLp.integrable_sq_mul_log_sq
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
     {u : M → ℝ} (hu : MemW1pIntrinsicLp g 2 u) :
     Integrable (fun x => u x ^ 2 * Real.log (u x ^ 2)) (riemannianVolumeMeasure I M g) := by
@@ -185,7 +185,7 @@ theorem MemW1pIntrinsicLp.integrable_sq_mul_log_sq
   obtain ⟨q, hq, huq⟩ := hu.exists_memLp_gt_two hdim
   exact Integration.integrable_sq_mul_log_sq_of_memLp hq huq
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 end
 end
 
@@ -199,10 +199,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -271,7 +271,7 @@ theorem integral_wform_const_smul (g : SmoothRiemannianMetric I M)
         c ^ 2 * Real.log (c ^ 2) * (∫ x, f x ^ 2 ∂riemannianVolumeMeasure I M g) := by
   let μ := riemannianVolumeMeasure I M g
   have hmass : Integrable (fun x => f x ^ 2) μ :=
-    (MemW1pIntrinsicLp_of_contMDiff g 2 hf).1.integrable_sq
+    (Intrinsic.Lp.MemW1pIntrinsicLp_of_contMDiff g 2 hf).1.integrable_sq
   calc
     _ = ∫ x, c ^ 2 * (4 * tau * g.inner x (gradFun g f x) (gradFun g f x) +
         tau * R x * f x ^ 2 - f x ^ 2 * Real.log (f x ^ 2)) -
@@ -286,7 +286,7 @@ theorem integral_wform_const_smul (g : SmoothRiemannianMetric I M)
           (hmass.const_mul (c ^ 2 * Real.log (c ^ 2))),
         integral_const_mul, integral_const_mul]
 
-theorem HasWeakRiemannianGradLp.exists_smooth_normalized_wform_le
+theorem Lp.HasWeakRiemannianGradLp.exists_smooth_normalized_wform_le
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -363,4 +363,4 @@ theorem HasWeakRiemannianGradLp.exists_smooth_normalized_wform_le
   rw [integral_wform_const_smul g (hf n) hR tau (c n)]
   exact hnW.le
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

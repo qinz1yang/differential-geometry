@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.ProductBoundary
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -13,11 +15,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand
 
 structure BandRadii where
   r0 : ℝ
@@ -29,7 +31,7 @@ structure BandRadii where
   r1_le : r1 ≤ 3
   ne : r0 ≠ r1
 
-variable (B : ExternalPort.BandRadii)
+variable (B : ExternalPortBand.BandRadii)
 
 theorem BandRadii.r0_pos : 0 < B.r0 := by linarith [B.r0_ge]
 
@@ -590,4 +592,4 @@ theorem range_bandEnd_map (b : Bool) :
     rw [ht]
     exact Subtype.ext rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand

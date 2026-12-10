@@ -10,7 +10,7 @@ public section
 
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

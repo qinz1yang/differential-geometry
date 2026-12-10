@@ -11,7 +11,7 @@ noncomputable section
 open Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section ScalarInverse
 
@@ -75,7 +75,7 @@ private theorem exists_smooth_scalar_root
     rw [hdG.fderiv]
     exact ⟨scalarGraphEquiv D hD, rfl⟩
   have hl : IsLocalDiffeomorphAt 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E × ℝ) ∞ G u := by
-    apply isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible hU hu hG.contMDiffOn
+    apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible hU hu hG.contMDiffOn
     simpa only [writtenInExtChartAt_model_space, extChartAt_self_apply,
       modelWithCornersSelf_coe, Function.id_def] using hinv
   let e := hl.localInverse
@@ -214,4 +214,4 @@ theorem contMDiffWithinAt_unique_flow_levelTime
 
 end Manifold
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

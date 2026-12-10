@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Deriv
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,8 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,8 +28,8 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem rm13Deriv_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
@@ -57,11 +56,11 @@ theorem rm13Deriv_of_solution
       (christoffelEvolutionRHSInFrame (M := M) (coordInv (I := I) S x₀)
         (fun t x d a b => ricciCovDerivCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x d
           a b)))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (i k j m : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
           (S.connection s) x₀ i k j m)
       (christoffelVariationCovDerivCoordAt (I := I)
           (S.connection (t : Real))

@@ -54,7 +54,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -62,7 +62,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 def rowsOfDecompositionGeometry (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (H : CutGeometry A D) : Rows W E where
@@ -144,12 +144,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def slimLoopProjection (x : slimWc.Carrier) : Circle :=
   slimProjection (slimLoopDiffeomorph x)
@@ -210,7 +210,7 @@ def slimLoopExit : SphereLoopExit slimWc where
   region :=
     { O := univ
       isClopen := isClopen_univ
-      interior := fun x _ => ((NoCuts.interiorDiffeomorph sphereTwoTimesCircleLift).symm x).property
+      interior := fun x _ => ((Geometrization.interiorDiffeomorph sphereTwoTimesCircleLift).symm x).property
       connected := isPreconnected_univ }
   p := slimLoopProjection
   fibre := slimLoopFibre
@@ -261,14 +261,14 @@ def slimLoopCutGeometryOfExit :
     (fun x _ => slim_zeroCuspComplement_eq_univ ▸ mem_univ x)
     (fun i _ => i.elim0) slimLoopOfExit_residual_isEmpty slimLoopOfExit_shared_isEmpty
 
-def slimLoopRowsOfExit : Rows slimWc (BoundaryTori.empty slimWc) :=
+def slimLoopRowsOfExit : Rows slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc) :=
   rowsOfDecompositionGeometry slimLoopDecompositionGeometry slimLoopCutChoice slimLoopCutGeometryOfExit
 
 theorem slimLoopRowsOfExit_slim :
     slimLoopRowsOfExit.slim.count = 1 ∧ slimLoopRowsOfExit.slim.union = univ :=
   ⟨rfl, slimLoopSlimCutOfExit_union⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 end
 
 end

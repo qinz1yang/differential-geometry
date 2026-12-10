@@ -12,9 +12,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +21,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem negative_modelVolume_ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
     modelVolume (-(1 ^ 2)) 3 r / modelVolume (-(1 ^ 2)) 3 (1 / 3) ≤
@@ -133,7 +132,7 @@ theorem whole_count_of_buffer
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := hΔc.trans_le hQΔ
   have hcore : ∀ x : X, 1 / 3 * Δc * ρ x = Δc * ρ x / 3 := fun x => by ring
-  have h := VolumeComparison.ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound g hEnorm
+  have h := Comparison.Volume.ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound g hEnorm
     hJ.toFinset id S L.lipschitz_scale hρ (R := R) (C := C) (a := 1 / 3) (q := 1) hΔc hR hC
     (by norm_num) zero_le_one (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget)
     (fun j hj => hS j (hJ.mem_toFinset.mp hj))
@@ -147,7 +146,7 @@ theorem whole_count_of_buffer
       have hsub : ball j (4 * (R + 2 * C + 1 / 3) * Δc * ρ j) ⊆ ball j (Q * ρ j) := by
         rw [hQdef]
       have hsec := L.sectional_buffer Q hQpos hL j x (hsub hx)
-      have hlow := ricci_lower_of_sectionalBoundedBelowAt g x hsec v
+      have hlow := Comparison.ricci_lower_of_sectionalBoundedBelowAt g x hsec v
       have hgv : 0 ≤ (g.inner x v v : ℝ) := by
         by_cases hv : v = 0
         · subst hv

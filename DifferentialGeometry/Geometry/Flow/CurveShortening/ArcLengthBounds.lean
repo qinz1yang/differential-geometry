@@ -7,10 +7,8 @@ public section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -138,6 +136,6 @@ theorem exists_iterated_ds_curvatureSq_bounds
     (fun t ht => c.curvatureVector_contMDiff g J hc hi t ht)
     (fun t ht => c.curvatureVector_contMDiff g J hc hi t ht) hbound hbound
 
-variable [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+variable [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

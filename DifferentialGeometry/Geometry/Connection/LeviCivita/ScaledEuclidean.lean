@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -42,12 +41,12 @@ theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     rw [hcst, fderiv_const]
     rfl
   rw [hfderiv] at hkey
-  have hzero : MetricKoszul.koszulVec hco
+  have hzero : Geodesic.Equation.koszulVec hco
       (0 : ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ) u a = 0 := by
-    rw [MetricKoszul.koszulVec]
-    have h0 : MetricKoszul.koszulCov
+    rw [Geodesic.Equation.koszulVec]
+    have h0 : Geodesic.Equation.koszulCov
         (0 : ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ) u a = 0 := by
-      simp [MetricKoszul.koszulCov]
+      simp [Geodesic.Equation.koszulCov]
     rw [h0, ← map_zero (B y)]
     exact IsCoercive.sharp_apply hco 0
   rw [hzero] at hkey

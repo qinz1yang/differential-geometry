@@ -10,12 +10,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation
   (SphereSides smoothSphereSidesOpenThreeSpace)
 
@@ -34,9 +32,9 @@ theorem nonempty_sphereSides_range_coe_sphere :
     (Diffeomorph.refl (𝓘(ℝ, ThreeSpace)) ThreeSpace ∞)).toSphereSides⟩
 
 theorem sphere_separation_of_diffeomorph_euclidean
-    (P : PointedRiemannianManifold.{u, 0, 0} Manifold.ThreeSpaceModel)
-    (ψ : Diffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel P.M ThreeSpace ∞)
-    (f : Sphere 2 → P.M) (he : Manifold.IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ f) :
+    (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M ThreeSpace ∞)
+    (f : Sphere 2 → P.M) (he : Manifold.IsSmoothEmbedding Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f) :
     ¬ IsPreconnected (Set.range f)ᶜ ∧
       ∀ p z : P.M, p ∉ Set.range f → z ∉ Set.range f →
         ∀ c : TransversePath p z (Set.range f),
@@ -44,4 +42,4 @@ theorem sphere_separation_of_diffeomorph_euclidean
             z ∉ connectedComponentIn (Set.range f)ᶜ p :=
   open_nonnegative_sphere_separation P f (smoothSphereSidesOpenThreeSpace f he ψ).toTwoSidedSeparation
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

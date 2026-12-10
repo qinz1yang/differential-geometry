@@ -28,44 +28,44 @@ private theorem cutCapVertex_ne_aux
   let ch := fun a t => E.capComponentBallChart (a, t)
   let hd := E.pairwise_disjoint_capComponentBallChart_image
   let C := fun K =>
-    (PairedBallGluing.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K).choose
+    (ThreeManifold.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K).choose
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
     (PairedBallGluing.PuncturedFactor N ep ch v) := fun v => (C v).toChartedSpace
   obtain ⟨b, hbL, hbR, hd', H, hfirst, hsecond, hu, -, J, hJ⟩ :=
-    PairedBallGluing.exists_quotient_homeomorph_merge N ep ch a hd
+    ThreeManifold.exists_quotient_homeomorph_merge N ep ch a hd
       (fun e => boundaryAttachment) hsep
-  let N' := PairedBallGluing.mergeFactor N ep ch a boundaryAttachment
-  let ep' := fun e t => (PairedBallGluing.mergeFlag N ep ch a boundaryAttachment b e t).fst
-  let ch' := fun e t => (PairedBallGluing.mergeFlag N ep ch a boundaryAttachment b e t).snd
+  let N' := ThreeManifold.mergeFactor N ep ch a boundaryAttachment
+  let ep' := fun e t => (ThreeManifold.mergeFlag N ep ch a boundaryAttachment b e t).fst
+  let ch' := fun e t => (ThreeManifold.mergeFlag N ep ch a boundaryAttachment b e t).snd
   let C' := fun v =>
-    (PairedBallGluing.exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd' v).choose
+    (ThreeManifold.exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd' v).choose
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
     (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
   have : IsEmpty {e : E.tubes.Index // e ≠ a} :=
     ⟨fun e => e.property (Subsingleton.elim _ _)⟩
   obtain ⟨Qcharts', _hm', hc', hs', D', -⟩ :=
-    PairedBallGluing.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
+    ThreeManifold.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
       (fun e => boundaryAttachment) C'
   let _ := Qcharts'
-  have hbd := PairedBallGluing.pairwise_disjoint_survivorChart_of_mergeFlag N ep ch a
+  have hbd := ThreeManifold.pairwise_disjoint_survivorChart_of_mergeFlag N ep ch a
     boundaryAttachment hsep b hd'
   obtain ⟨A, -, hcH, hsH, G, hG⟩ :=
-    PairedBallGluing.exists_smooth_distinct_merge_of_factor_representatives N ep ch hd a
+    ThreeManifold.exists_smooth_distinct_merge_of_factor_representatives N ep ch hd a
       boundaryAttachment hsep b C C' H hfirst hsecond hu hbd hbL hbR
   let _ := A
   have hGc : (fun q => G q) = H := funext hG
   have hcoreH : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
-      (H ∘ PairedBallGluing.seamCoreInclusion N ep ch hd a boundaryAttachment) := by
+      (H ∘ ThreeManifold.seamCoreInclusion N ep ch hd a boundaryAttachment) := by
     have hh := DifferentialGeometry.isLocalDiffeomorph_comp G.isLocalDiffeomorph hcH
     simpa only [hGc] using hh
   have hseamH : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞
-      (H ∘ PairedBallGluing.seamChart N ep ch hd a boundaryAttachment) := by
+      (H ∘ ThreeManifold.seamChart N ep ch hd a boundaryAttachment) := by
     have hh := DifferentialGeometry.isLocalDiffeomorph_comp G.isLocalDiffeomorph hsH
     simpa only [hGc] using hh
-  have hrad := PairedBallGluing.merge_homeomorph_radialPoint N ep ch hd a boundaryAttachment
+  have hrad := ThreeManifold.merge_homeomorph_radialPoint N ep ch hd a boundaryAttachment
     hsep b H hfirst hsecond hu hbL hbR hd'
   obtain ⟨Qcharts, -, hc, hs, D, -⟩ :=
-    PairedBallGluing.exists_smooth_quotient_step_atlas N ep ch hd (fun e => boundaryAttachment) a
+    ThreeManifold.exists_smooth_quotient_step_atlas N ep ch hd (fun e => boundaryAttachment) a
       N' ep' ch' hd' H J hJ (𝓡 3) hcoreH hseamH hrad hc' hs'
   let _ := Qcharts
   obtain ⟨U⟩ := E.exists_pairedBallQuotient_diffeomorph C Qcharts hc

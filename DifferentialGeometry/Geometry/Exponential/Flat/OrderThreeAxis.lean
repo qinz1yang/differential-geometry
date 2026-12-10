@@ -15,7 +15,7 @@ noncomputable section
 open Module
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -74,4 +74,4 @@ theorem exists_orderThree_normalizerDeck_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E
   exact orderThree_normalizer_preserves_axis g.val.linearIsometryEquiv
     γ.val.linearIsometryEquiv hp hne (hpos g) (hconj γ) q hq hfixed
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

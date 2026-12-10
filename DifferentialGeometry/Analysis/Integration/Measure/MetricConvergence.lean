@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace MeasureTheory
@@ -95,7 +95,7 @@ theorem tendsto_integral_of_quadratic_close (k : ℕ → SmoothRiemannianMetric 
   set η₂ : ℝ := min (1 / 2) (ε / (4 * (A + 1))) with hη₂
   have hη₂0 : 0 < η₂ := lt_min (by norm_num) (by positivity)
   obtain ⟨δ, hδ0, -, hδρ⟩ :=
-    DifferentialGeometry.Geometry.Metric.riemannianVolumeDensity_close (I := I) kInf η₂ hη₂0
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeDensity_close (I := I) kInf η₂ hη₂0
   obtain ⟨j₁, hj₁⟩ := hclose δ hδ0
   obtain ⟨j₂, hj₂⟩ := hφ η₁ hη₁0
   refine ⟨max j₁ j₂, fun j hj => ?_⟩

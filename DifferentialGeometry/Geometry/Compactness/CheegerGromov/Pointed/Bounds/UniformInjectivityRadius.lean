@@ -12,15 +12,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
-open Bundle Set _root_.Manifold MeasureTheory
+open _root_.Bundle Set _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -37,7 +36,7 @@ private local instance uniformInjBorelE : BorelSpace E := ⟨rfl⟩
 omit [SigmaCompactSpace M] in
 theorem ricciBoundedBelow_of_riemann_norm_le (g : SmoothRiemannianMetric I M) {B : ℝ}
     (hB : 0 ≤ B)
-    (hRm : ∀ x : M, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+    (hRm : ∀ x : M, Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x)) ≤ B) :
     RicciBoundedBelow (I := I) g
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * ((Module.finrank ℝ E : ℝ) ^ 2 * B + 1) ^ 2)) := by
@@ -66,12 +65,12 @@ theorem ricciBoundedBelow_of_riemann_norm_le (g : SmoothRiemannianMetric I M) {B
       · exact (g.pos x v hv).le
     exact le_trans (mul_le_mul_of_nonneg_right (neg_le_neg hsq) hinner) hbase
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [ConnectedSpace M]
     {B d v : ℝ} (hB : 0 < B) (hv : 0 < v) :
     ∃ ι : ℝ, 0 < ι ∧ ∀ (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M),
-      (∀ n x, Real.sqrt (Tensor0SBundle.normSq0S (gSeq n) x 4
+      (∀ n x, Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (gSeq n) x 4
         (metricRm04 (gSeq n) x)) ≤ B) →
       (∀ n x y, riemannianEDistOf (gSeq n) x y ≤ ENNReal.ofReal d) →
       (∀ n, ENNReal.ofReal v ≤ riemannianVolumeMeasure I M (gSeq n) Set.univ) →
@@ -80,7 +79,7 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
   let q : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * B + 1
   have hq : 0 ≤ q := by positivity
   obtain ⟨R, hR, hR1, -, hCGT⟩ :=
-    exists_local_volume_inj_radius_scale (I := I) (M := M) (ρ := 1) (K := B) one_pos hB
+    Comparison.CheegerGromovTaylor.InjectivityRadius.exists_local_volume_inj_radius_scale (I := I) (M := M) (ρ := 1) (K := B) one_pos hB
   let D : ℝ := max d 0 + 1
   have hD : 0 < D := by positivity
   have hsD : R / 8 ≤ D := by
@@ -99,9 +98,9 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
   let vs : ℝ := v * modelVolume K (Module.finrank ℝ E) (R / 8) /
     modelVolume K (Module.finrank ℝ E) D
   have hvs : 0 < vs := by positivity
-  refine ⟨cgtVolumeInjRadius E q R vs, cgtVolumeInjRadius_pos hq hR hvs, ?_⟩
+  refine ⟨Comparison.CheegerGromovTaylor.InjectivityRadius.cgtVolumeInjRadius E q R vs, Comparison.CheegerGromovTaylor.InjectivityRadius.cgtVolumeInjRadius_pos hq hR hvs, ?_⟩
   intro p gSeq hRm hdiam hvol n
-  refine ⟨cgtVolumeInjRadius_pos hq hR hvs, fun hcomplete => ?_⟩
+  refine ⟨Comparison.CheegerGromovTaylor.InjectivityRadius.cgtVolumeInjRadius_pos hq hR hvs, fun hcomplete => ?_⟩
   let g : SmoothRiemannianMetric I M := gSeq n
   have : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
@@ -111,7 +110,7 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
     Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : CompleteSpace M := complete_of_compact
   have hEnorm : IsMetricNorm (I := I) g := isMetricNorm_of_smoothRiemannianMetric g
-  have hRmAt : ∀ y : M, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+  have hRmAt : ∀ y : M, Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04At (I := I) g y)) ≤ B := by
     intro y
     rw [← metricRm04_apply]
@@ -128,7 +127,7 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
       ring
     rw [hK]
     exact h
-  have hBG := modelVolume_cross_of_ricciBoundedBelowOn (I := I) g hEnorm p
+  have hBG := Comparison.Volume.modelVolume_cross_of_ricciBoundedBelowOn (I := I) g hEnorm p
     (K := K) (s := R / 8) (R := D) (R₀ := D + 1) (by positivity) hsD
     (fun hK => absurd hK hKnot) (by linarith) hRicOn
   have hball : {y : M | riemannianEDist I p y < ENNReal.ofReal D} = Set.univ := by
@@ -155,6 +154,6 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
     exact hvol n
   have hcgt := hCGT g hEnorm q hq hRic p (ENNReal.ofReal vs)
     (fun y _ => hRmAt y) hsmall
-  have hmain := (ofReal_cgtVolumeInjRadius_le (E := E) hq hR).trans hcgt
+  have hmain := (Comparison.CheegerGromovTaylor.InjectivityRadius.ofReal_cgtVolumeInjRadius_le (E := E) hq hR).trans hcgt
   exact hmain
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

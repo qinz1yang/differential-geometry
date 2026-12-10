@@ -6,9 +6,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 theorem θ₂_pos_of_mul_eq_pi (σ : ConeShape) {q : ℕ} (hqθ : σ.θ₂ * q = Real.pi) : 0 < σ.θ₂ := by
   rcases σ.θ₂_nonneg.lt_or_eq with h | h
@@ -16,6 +16,6 @@ theorem θ₂_pos_of_mul_eq_pi (σ : ConeShape) {q : ℕ} (hqθ : σ.θ₂ * q =
   · rw [← h, zero_mul] at hqθ
     exact absurd hqθ Real.pi_pos.ne
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

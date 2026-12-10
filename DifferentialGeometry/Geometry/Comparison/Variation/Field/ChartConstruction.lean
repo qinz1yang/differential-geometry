@@ -12,10 +12,10 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -53,7 +53,7 @@ private theorem chartVar_velocity
     simp only [hζ, hη0, zero_smul, add_zero]
     exact hbase
   have hbridge :=
-    MFDerivAlongCurve.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
+    Connection.ParallelTransport.Derivative.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
       (I := I) (M := M)
       (hζsmooth.contMDiffAt.mdifferentiableAt (by norm_num)) c hζ0
   rw [hbridge]
@@ -97,7 +97,7 @@ private theorem chartVar_smooth
     (hf_in : ∀ u t, t ∈ U → f u t = (extChartAt I c).symm
       (extChartAt I c (γ t) + η u • V t))
     (hf_out : ∀ u t, t ∉ tsupport V → f u t = γ t) :
-    IsSmoothVariation (I := I) f := by
+    Coordinates.IsSmoothVariation (I := I) f := by
   apply contMDiff_of_locally_contMDiffOn
   intro p
   by_cases hp : p.2 ∈ U
@@ -152,7 +152,7 @@ theorem exists_chartVar
     (hV : ContDiff Real (8 : Nat) V) (hVc : HasCompactSupport V)
     (hsrc : ∀ t ∈ tsupport V, γ t ∈ (chartAt H c).source) :
     ∃ f : Real → Real → M,
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t, f 0 t = γ t) ∧
       (∀ t, ((mfderiv 𝓘(Real, Real) I
           (fun u : Real => f u t) 0 (1 : Real)) : E) =
@@ -262,7 +262,7 @@ theorem exists_chartVar
   have hηM : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) (8 : Nat) η := by
     rw [contMDiff_iff_contDiff]
     exact hηsmooth
-  have hfsmooth : IsSmoothVariation (I := I) f :=
+  have hfsmooth : Coordinates.IsSmoothVariation (I := I) f :=
     chartVar_smooth c γ V η hγ hVM hηM U hUopen
       (fun t ht => ht) hKsub (fun p hp => hmem p.1 p.2 hp)
       f hf_in hf_out
@@ -310,7 +310,7 @@ theorem exists_chartVar
       exact htU
     · simp only [f, ite_eq_right htU]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

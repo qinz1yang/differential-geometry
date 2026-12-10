@@ -21,12 +21,12 @@ structure SmoothSpherePuncture (n : ℕ) (M : Type u) [TopologicalSpace M]
   chartDisk : isChartDisk e
   smooth : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ g
   regular_zero : ∀ x, g x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) g x
-  base_eq_compl : RoundedDouble.base g = (e '' diskInterior n)ᶜ
+  base_eq_compl : Double.Rounded.base g = (e '' diskInterior n)ᶜ
   zero_eq_boundary : g ⁻¹' {0} = e '' diskSphere n
   positive_eq_range : g ⁻¹' Ici 0 = range e
   negative_nonempty : (g ⁻¹' Iio 0).Nonempty
-  simplyConnected_base : SimplyConnectedSpace (RoundedDouble.base g)
-  acyclic_base : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (RoundedDouble.base g))
+  simplyConnected_base : SimplyConnectedSpace (Double.Rounded.base g)
+  acyclic_base : Homology.Punctures.acyclic Homology.integerCoefficients.{u} (TopCat.of (Double.Rounded.base g))
   levelHomeomorph : (g ⁻¹' {0}) ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin n)) 1
 
 theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
@@ -41,10 +41,10 @@ theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
     exists_chartDisks_and_strip (M := M) (by omega : 1 ≤ n)
   let g : M → ℝ := fun x => f x - 1 / 2
   have hg : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ g := hf.sub contMDiff_const
-  have hbase : RoundedDouble.base g = (e '' diskInterior n)ᶜ := by
+  have hbase : Double.Rounded.base g = (e '' diskInterior n)ᶜ := by
     rw [← hfi]
     ext x
-    simp only [RoundedDouble.base, mem_ofPred_eq, mem_compl_iff, mem_preimage, mem_Ioi,
+    simp only [Double.Rounded.base, mem_ofPred_eq, mem_compl_iff, mem_preimage, mem_Ioi,
       not_lt, g]
     constructor <;> intro h <;> linarith
   have hzero : g ⁻¹' {0} = e '' diskSphere n := by
@@ -69,7 +69,7 @@ theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
     levelHomeomorph := (Homeomorph.setCongr hzero).trans φ }⟩
   · intro x hx hcrit
     apply hreg x (Or.inr (by dsimp [g] at hx; linarith))
-    rw [RoundedDouble.isCriticalPointAt_iff_mvfderiv_eq_zero] at hcrit ⊢
+    rw [Morse.RoundedSublevel.isCriticalPointAt_iff_mvfderiv_eq_zero] at hcrit ⊢
     dsimp [g] at hcrit
     rw [mvfderiv_fun_sub (hf.mdifferentiable (by simp) x) mdifferentiableAt_const,
       mvfderiv_const, sub_zero] at hcrit

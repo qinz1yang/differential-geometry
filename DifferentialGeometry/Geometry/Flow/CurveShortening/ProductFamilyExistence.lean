@@ -15,7 +15,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -24,16 +24,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_continuous_product_solution_lifts
     (A : QuotientProductAtlas I M) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
     {s u : ℝ} (hsu : s < u) {P : Type*} [TopologicalSpace P]
-    (c : P → CurveMap (M × Surgery.Topology.Circle))
+    (c : P → CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     (hc : letI := A.charts
       letI := A.smoothManifold
       ∀ p, (c p).IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
         (fun t => quotientProductMetric A (g t) lambda hlambda) (Icc s u))
     (hcontinuous : letI := A.charts
-      @Continuous P (CurveMap (M × Surgery.Topology.Circle)) inferInstance
+      @Continuous P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) inferInstance
         (smoothCylinderTopology (A.smoothLoopEmbedding e) (Icc s u)) c) :
     ∃ lifts : P → ProductCurve M,
       @Continuous P (ProductCurve M) inferInstance
@@ -46,20 +46,20 @@ theorem exists_continuous_product_solution_lifts
   have hexists := fun p => product_solution_lift A g lambda hlambda (c p) hsu
     (Icc s u) (Or.inr rfl) (hc p)
   choose lifts hlifts hmap using hexists
-  have hmapcont : @Continuous P (CurveMap (M × Surgery.Topology.Circle)) inferInstance
+  have hmapcont : @Continuous P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) inferInstance
       (smoothCylinderTopology (A.smoothLoopEmbedding e) (Icc s u))
       (fun p => (lifts p).map) := by
-    apply (@continuous_iff_continuousAt P (CurveMap (M × Surgery.Topology.Circle))
+    apply (@continuous_iff_continuousAt P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       inferInstance (smoothCylinderTopology (A.smoothLoopEmbedding e) (Icc s u))).mpr
     intro p
     exact smoothCylinderTopology_continuousAt_congr (A.smoothLoopEmbedding e)
       (fun p z t ht => (hmap p z t ht).symm)
-      (@Continuous.continuousAt P (CurveMap (M × Surgery.Topology.Circle)) inferInstance
+      (@Continuous.continuousAt P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) inferInstance
         (smoothCylinderTopology (A.smoothLoopEmbedding e) (Icc s u)) c p hcontinuous)
   exact ⟨lifts, continuous_productCurve_of_continuous_map A e
     (uniqueDiffOn_Icc hsu) lifts hmapcont, fun p => ⟨hlifts p, hmap p⟩⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end
@@ -70,19 +70,18 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_continuous_product_solution_family_of_compact
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] [CompactSpace P]
     (initial : P → ProductCurve M)
     (hs : ∀ p, (initial p).SmoothOn (I := I) {a})
@@ -104,7 +103,7 @@ theorem exists_continuous_product_solution_family_of_compact
       Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv).trans
         (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := N) (m := 2)).symm
   let initialImmersion : P → SmoothImmersion (I := I.prod 𝓘(ℝ, ℝ))
-      (M := M × Surgery.Topology.Circle) := fun p =>
+      (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := fun p =>
     SmoothImmersion.slice (initial p).map ((initial p).smoothOn_map A (hs p))
       (((initial p).map_immersedOn_iff A (hs p)).mpr (hi p)) a (mem_singleton a)
   have hjetsP : ∀ m : ℕ, Continuous (fun q : P × ℝ => iteratedDeriv m
@@ -133,7 +132,7 @@ theorem exists_continuous_product_solution_family_of_compact
   exact ⟨d, had, hdb, lifts, hlifts, fun p => ⟨(hmaps p).1,
     fun z => ((hmaps p).2 z a ⟨le_rfl, had.le⟩).trans ((hcurves p).2 z)⟩⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end

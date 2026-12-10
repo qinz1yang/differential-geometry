@@ -14,13 +14,14 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem incoming_riemannNorm_le_of_scalar_le_window
-    {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
     {Q t : ℝ} (hQ : 0 < Q) (ht : t ∈ Ico a s) (hct : c ≤ t) (x : P.Carrier)
@@ -32,19 +33,20 @@ private theorem incoming_riemannNorm_le_of_scalar_le_window
         G.flow t y basis horth ha
   have h := Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_scalar_le
     (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi hpinch
-    (by simp [ThreeSpace] : Module.finrank ℝ ThreeSpace = 3) (show t ∈ Ico a s ∩ Ici c from
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) (show t ∈ Ico a s ∩ Ici c from
       ⟨ht, hct⟩) x hQ hscalar
   exact h.trans_eq (by ring)
 
 namespace BackwardPointTrace
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.riemannNorm_le_of_incoming_terminal_scalar_le_window
+    {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.metric (H.time last) = H.initialMetric last)
-    (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
+    (x : G.terminalRegularOpen) (A : Surgery.Topology.BackwardPointTrace H first last hle x.val)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), c ≤ t →
@@ -77,7 +79,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
 end BackwardPointTrace
 
 private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window
-    {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) (hcs : c < s) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hfinal : ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x.val →
       |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
@@ -110,12 +112,13 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window
     exact hpast u ⟨hu.1.le, hu.2⟩ hcu.1.le htimeu
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+variable (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private theorem exists_old_stage_at_time_window
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_old_stage_at_time_window
     {t : ℝ} (ht : H.time first ≤ t) (htlast : t < H.time last) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.succ ≤ last ∧
       t ∈ Ico (H.time j.castSucc) (H.time j.succ) := by
@@ -132,13 +135,13 @@ private theorem exists_old_stage_at_time_window
   change k.val + 1 ≤ last.val
   exact hk
 
-theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardSurvivorIncomingFootprint_curvature_bound_window
     (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ z ∈ U, ∀ A : Surgery.Topology.BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), c ≤ t →
       q < (H.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -153,11 +156,11 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
         (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici c) Phi)
     (hpinchFinal : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s ∩ Ici c) Phi)
     (hscalar : ∀ x ∈ K, metricScalarAt L.metric x ≤ 2 * Q)
-    (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val))
+    (htrace : ∀ x ∈ K, Nonempty (Surgery.Topology.BackwardPointTrace H first last hle x.val))
     (hc : H.time first ≤ c) (hcs : c < s)
     (htime : 6 * C * (s - c) * Q ≤ 1) :
     range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-    ∃ gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    ∃ gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorIncomingFootprint first last hle G K),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -171,7 +174,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
       IsSolutionOn ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs.le) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed c s hcs.le) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -208,7 +211,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
-        let A : BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
+        let A : Surgery.Topology.BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
         let y := H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val
         have hy : y.val = A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl) :=
           H.backwardSurvivorMap_eq_point first last hle j.castSucc hf
@@ -223,4 +226,4 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

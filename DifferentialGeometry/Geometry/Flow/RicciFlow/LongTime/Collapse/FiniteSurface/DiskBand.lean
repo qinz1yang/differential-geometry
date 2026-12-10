@@ -17,6 +17,9 @@ public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 set_option autoImplicit false
@@ -26,15 +29,15 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Kernels
 
@@ -153,4 +156,4 @@ theorem finiteSurface_disk_band (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ�
     hUo (by norm_num : (0 : ℝ) < 3 / 4) hbandU hrate hcont
     ⟨by linarith [ha.1], by linarith [ha.2]⟩ ⟨by linarith [hb.1], by linarith [hb.2]⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

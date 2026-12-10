@@ -14,8 +14,8 @@ noncomputable section
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold _root_.ContDiff _root_.Topology
 
@@ -28,7 +28,7 @@ variable [T2Space M]
 
 private theorem scalar_trace_norm_bound
     [NeZero (Module.finrank ℝ E)]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M) :
     (1 / (Module.finrank ℝ E : ℝ)) * S.scalar t x ^ 2 ≤
       normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) := by
@@ -36,23 +36,23 @@ private theorem scalar_trace_norm_bound
   let : Nonempty (CoordinateIdx (𝕜 := ℝ) E) :=
     ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   let basis := coordinateFrameAtToBasis (I := I) x
-  let gInv := fun k l => inverseMetricFlatModelInChartComponent
+  let gInv := fun k l => MetricCompatibility.inverseMetricFlatModelInChartComponent
     (I := I) (S.metric t) x k l (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv :=
-    inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) (S.metric t) x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv :=
+    MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) (S.metric t) x
   have h := metricTracePair_sq_div_finrank_le_normSq
     (I := I) (S.metric t) basis gInv hinv (S.ricci t x)
-  rw [SolutionFamily.scalar_apply]
-  simpa only [CoordinateIdx, Fintype.card_fin, SolutionFamily.family_metric, SolutionFamily.ricci_apply, SolutionFamily.ricciAt] using h
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
+  simpa only [CoordinateIdx, Fintype.card_fin, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using h
 
 theorem scalar_parabolic_inequality_of_isSolution
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t : ℝ} (ht : 0 < t) (hregular : t ∈ D.regular)
     (hslab : Icc 0 t ⊆ D.carrier) (x : M) :
     (2 / (Module.finrank ℝ E : ℝ)) * S.scalar t x ^ 2 ≤
-      parabolicOperatorWithDrift (I := I) (flowG (I := I) S) t
+      parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (fun _ y => (0 : TangentSpace I y)) S.scalar t x := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
@@ -61,23 +61,23 @@ theorem scalar_parabolic_inequality_of_isSolution
     (⟨t, hregular⟩ : D.RegularTime) x).mono hslab).derivWithin
       ((uniqueDiffOn_Icc ht) t ⟨ht.le, le_rfl⟩)
   have htrace := scalar_trace_norm_bound S t x
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
   rw [hderiv]
-  have hzero : driftTerm (I := I) (flowG (I := I) S) t
+  have hzero : Family.driftTerm (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
       (fun y => (0 : TangentSpace I y)) (S.scalar t) x = 0 := by
-    simp [driftTerm]
+    simp [Family.driftTerm]
   rw [hzero]
   have hscaled := mul_le_mul_of_nonneg_left htrace (show (0 : ℝ) ≤ 2 by norm_num)
-  change _ ≤ laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
+  change _ ≤ Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x +
     2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) -
-    (laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x + 0)
+    (Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x + 0)
   rw [show (2 : ℝ) / (Module.finrank ℝ E : ℝ) =
     2 * (1 / (Module.finrank ℝ E : ℝ)) by ring]
   nlinarith only [hscaled]
 
 private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T δ ε : ℝ} (hT : 0 ≤ T) (herror : 0 ≤ δ + 2 * ε)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioc 0 T ⊆ D.regular)
@@ -92,7 +92,7 @@ private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
         DifferentiableWithinAt ℝ (fun s => φ s x) (Icc 0 t) t ∧
         (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y) ∧
         MDiffAt (T% fun y => gradientFun (I := I) (S.metric t) (φ t) y) x ∧
-        parabolicOperatorWithDrift (I := I) (flowG (I := I) S) t
+        parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
           (fun _ y => (0 : TangentSpace I y)) φ t x ≤ δ ∧
         (S.metric t).inner x (gradientFun (I := I) (S.metric t) (φ t) x)
           (gradientFun (I := I) (S.metric t) (φ t) x) ≤ ε * φ t x) :
@@ -114,7 +114,7 @@ private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
     intro t ht s hs
     exact hslab ⟨hs.1, hs.2.trans ht.2⟩
   have hbound := cutoff_quadratic_lower_bound_on_compact_support
-    (flowG (I := I) S) (fun _ y => (0 : TangentSpace I y)) hT (div_pos two_pos hn)
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (fun _ y => (0 : TangentSpace I y)) hT (div_pos two_pos hn)
     herror χ S.scalar K hK hχ hsupport hcontprod hucont
     (fun t ht x => hureg.scalar_time_within (K := Icc 0 t) (show t ∈ Icc 0 t from ⟨ht.1.le, le_rfl⟩) (hsmall t (show t ∈ Icc 0 T from ⟨ht.1.le, ht.2⟩)) x)
     (fun t ht x => hureg.scalar_space t (hslab ⟨ht.1.le, ht.2⟩) x)
@@ -136,9 +136,8 @@ noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold _root_.ContDiff _root_.Topology
 
@@ -151,7 +150,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 private theorem scalar_curvature_distance_cutoff_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T R K C a : ℝ} (hT : 0 ≤ T)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -161,21 +160,21 @@ private theorem scalar_curvature_distance_cutoff_bound
       ∀ v : TangentSpace I y, ricciTensor (I := I) (S.metric t) y v v ≤
         K * (S.metric t).inner y v v)
     (ha : 0 < a) (haR : a * R < 1) (hC : 0 ≤ C)
-    (hprofile : ∀ s : ℝ, (deriv Analysis.CutoffProfile.value s) ^ 2 ≤ C * Analysis.CutoffProfile.value s) :
+    (hprofile : ∀ s : ℝ, (deriv Analysis.Calculus.Cutoff.Profile.value s) ^ 2 ≤ C * Analysis.Calculus.Cutoff.Profile.value s) :
     -((Module.finrank ℝ E : ℝ) / 2) *
-      (1 + T * (Analysis.CutoffProfile.derivBound *
-        (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
+      (1 + T * (Analysis.Calculus.Cutoff.Profile.derivBound *
+        (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 / R +
           K * R) + a ^ 2) + 2 * (C * a ^ 2))) ≤ T * S.scalar T O := by
-  let χ : ℝ → M → ℝ := fun s y => Analysis.CutoffProfile.evalue
+  let χ : ℝ → M → ℝ := fun s y => Analysis.Calculus.Cutoff.Profile.evalue
     (ENNReal.ofReal a * riemannianEDistOf (I := I) (S.metric s) O y)
-  let δ := Analysis.CutoffProfile.derivBound *
-    (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
+  let δ := Analysis.Calculus.Cutoff.Profile.derivBound *
+    (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 / R +
       K * R) + a ^ 2)
   let ε := C * a ^ 2
   have hn : (1 : ℝ) ≤ Module.finrank ℝ E := by
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Module.finrank ℝ E))
   have hδ : 0 ≤ δ := by
-    apply mul_nonneg Analysis.CutoffProfile.derivBound_nonneg
+    apply mul_nonneg Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
     apply add_nonneg _ (sq_nonneg a)
     exact mul_nonneg ha.le (add_nonneg
       (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hn))
@@ -187,17 +186,17 @@ private theorem scalar_curvature_distance_cutoff_bound
     (hS.smoothMetric.metricTensor_cont.mono hslab) hcomplete O a
   have hbound := scalar_curvature_lower_bound_of_compactly_supported_cutoff S hS hT
     (show 0 ≤ δ + 2 * ε from add_nonneg hδ (mul_nonneg (by norm_num) hε))
-    hslab hregular χ L hL (fun s hs y => Analysis.CutoffProfile.evalue_mem_Icc _)
+    hslab hregular χ L hL (fun s hs y => Analysis.Calculus.Cutoff.Profile.evalue_mem_Icc _)
     hsupport (hcont.mono (Set.prod_mono Set.Subset.rfl (Set.subset_univ L)))
     (fun s hs y _ _ => distance_cutoff_lower_support_with_gradient_ratio S hS (hregular hs)
       hs.1 (hcomplete s ⟨hs.1.le, hs.2⟩) O hR hK (hRic s hs) ha.le haR hprofile y)
   have hself : χ T O = 1 := by
     simp only [χ, riemannianEDistOf_self, mul_zero]
-    exact Analysis.CutoffProfile.evalue_one_of_le (by norm_num)
+    exact Analysis.Calculus.Cutoff.Profile.evalue_one_of_le (by norm_num)
   simpa only [hself, one_mul, δ, ε] using hbound T ⟨hT, le_rfl⟩ O
 
 private theorem scalar_curvature_lower_bound_of_local_ricci_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T R K : ℝ} (hT : 0 ≤ T)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -207,10 +206,10 @@ private theorem scalar_curvature_lower_bound_of_local_ricci_bound
       ∀ v : TangentSpace I y, ricciTensor (I := I) (S.metric t) y v v ≤
         K * (S.metric t).inner y v v) :
     -((Module.finrank ℝ E : ℝ) / 2) ≤ T * S.scalar T O := by
-  obtain ⟨C, hC, hprofile⟩ := Analysis.CutoffProfile.exists_deriv_sq
+  obtain ⟨C, hC, hprofile⟩ := Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
   let F : ℝ → ℝ := fun a => -((Module.finrank ℝ E : ℝ) / 2) *
-    (1 + T * (Analysis.CutoffProfile.derivBound *
-      (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
+    (1 + T * (Analysis.Calculus.Cutoff.Profile.derivBound *
+      (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 / R +
         K * R) + a ^ 2) + 2 * (C * a ^ 2)))
   have hF : Continuous F := by dsimp only [F]; fun_prop
   have hsmall : ∀ᶠ a : ℝ in 𝓝[>] 0, 0 < a ∧ a * R < 1 := by
@@ -231,7 +230,7 @@ private theorem scalar_curvature_lower_bound_of_local_ricci_bound
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem scalar_curvature_lower_bound_of_regular_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T : ℝ} (hT : 0 ≤ T)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -270,7 +269,7 @@ private theorem scalar_product_bound_at_right_endpoint
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_curvature_lower_bound_of_complete
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T : ℝ} (hT : 0 ≤ T)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -291,7 +290,7 @@ theorem scalar_curvature_lower_bound_of_complete
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_curvature_lower_bound_on_interval_of_complete
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {a b : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (I := I) (S.metric t))
@@ -310,13 +309,13 @@ theorem scalar_curvature_lower_bound_on_interval_of_complete
     intro t ht
     apply hcomplete
     constructor <;> linarith [ht.1, ht.2]
-  simpa only [SolutionFamily.timeShift_scalar, sub_add_cancel] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar, sub_add_cancel] using
     scalar_curvature_lower_bound_of_complete (S.timeShift a) (isSolutionOn_timeShift hS a)
       (sub_nonneg.mpr hab) hslab' hreg' hcomplete' x
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_curvature_ge_neg_dim_div_two_time_of_complete
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (I := I) (S.metric t))
@@ -333,9 +332,8 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold _root_.ContDiff _root_.Topology
 
@@ -359,8 +357,8 @@ private theorem scalarLowerBarrier_neg_finrank
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_of_initial_scalar_ge_on_Ico
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     {T c : ℝ} (hc : 0 < c)
     (hslab : Set.Ico 0 T ⊆ D.carrier) (hregular : Set.Ioo 0 T ⊆ D.regular)
@@ -424,29 +422,29 @@ theorem scalar_ge_of_initial_scalar_ge_on_Ico
   have hsm : DifferentialGeometry.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S D :=
     DifferentialGeometry.RicciFlow.smoothOfSolution (I := I) (M := M) S hS
   have hreg : DifferentialGeometry.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
-      (I := I) (G := DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       t₁ n c0 S.scalar K :=
     DifferentialGeometry.RicciFlow.scalarRegularityOfSmooth
-      (I := I) (M := M) S hsm (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (I := I) (M := M) S hsm (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       t₁ n c0 K hslab₁ (fun _ _ => rfl) (fun s hs => (hden s hs).ne')
   have hevol : DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
       (D := D) S.scalar
-      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (fun s y => Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         s (S.scalar s) y)
-      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) S) := by
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) := by
     intro s y
-    simpa only [DifferentialGeometry.RicciFlow.ricciNorm] using
-      hsm.scalarEvolution (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+    simpa only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm] using
+      hsm.scalarEvolution (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         (fun _ => rfl) (fun _ => rfl) s y
   have hlap : DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
-      (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S) t₁ S.scalar
-      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t₁ S.scalar
+      (fun s y => Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         s (S.scalar s) y) :=
     DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn.of_laplacianAt
       (I := I) (M := M) (fun _ _ _ => rfl)
   have hricci : ∀ s : ℝ, s ∈ Set.Icc 0 t₁ → ∀ y : M,
       (1 / n) * S.scalar s y ^ 2 ≤
-        DifferentialGeometry.RicciFlow.ricciNorm (I := I) S s y := by
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S s y := by
     intro s _ y
     have h := DifferentialGeometry.RicciFlow.ricciNorm_ge_scalar_sq_div_finrank
       (I := I) (M := M) S s y
@@ -460,11 +458,11 @@ theorem scalar_ge_of_initial_scalar_ge_on_Ico
   have hmain :=
     DifferentialGeometry.RicciFlow.scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
       (I := I) (M := M) (D := D)
-      (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       t₁ n c0 ht₁pos hn S.scalar
-      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      (fun s y => Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         s (S.scalar s) y)
-      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) S) K
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) K
       hslab₁ hregular₁ hden hreg hevol hlap hricci hinit' hF_lip
   have hb := hmain t ⟨ht.1, le_of_lt htt₁⟩ x
   have hbar := scalarLowerBarrier_neg_finrank
@@ -474,8 +472,8 @@ theorem scalar_ge_of_initial_scalar_ge_on_Ico
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_of_initial_scalar_ge
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     {T c : ℝ} (hT : 0 ≤ T) (hc : 0 < c)
     (hslab : Set.Icc 0 T ⊆ D.carrier) (hregular : Set.Ioo 0 T ⊆ D.regular)

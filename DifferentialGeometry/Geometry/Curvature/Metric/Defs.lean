@@ -24,8 +24,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 section General
 
@@ -226,8 +225,8 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 noncomputable def tensorThirdOrderCurvatureDefect
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    TensorRSSpace r s I x :=
+    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorField.TensorRSSpace r s I b) (x : M) :
+    TensorField.TensorRSSpace r s I x :=
   ∑ i : Fin (Module.finrank ℝ E),
     ((tensorCov (I := I) g r s).toFun
         (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x
@@ -248,7 +247,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
 lemma Tensor3rdCurv_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
+    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorField.TensorRSSpace r s I b) (x : M) :
     tensorThirdOrderCurvatureDefect (I := I) g r s W T x =
       ∑ i : Fin (Module.finrank ℝ E),
         ((tensorCov (I := I) g r s).toFun
@@ -270,27 +269,27 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
 theorem covApplyRS_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {T : Π b : M, TensorRSSpace r s I b}
-    (hT : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (T y)))
+    {T : Π b : M, TensorField.TensorRSSpace r s I b}
+    (hT : ContMDiff I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorField.TensorRSSpace r s I z) y (T y)))
     {X : Π b : M, TangentSpace I b}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X)) :
-    ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y
+    ContMDiff I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorField.TensorRSSpace r s I z) y
         (covApply (tensorCov (I := I) g r s) X T y)) := by
   classical
-  have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
+  have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E))
       ((∞ : WithTop ℕ∞) + 1)
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (T y)) := by
+      (fun y : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorField.TensorRSSpace r s I z) y (T y)) := by
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
     exact hT
   have hOn :
-      ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun z : M => TensorRSSpace r s I z) y
+      ContMDiffOn I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E)) ∞
+        (fun y : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+          (E := fun z : M => TensorField.TensorRSSpace r s I z) y
           (covApply (tensorCov (I := I) g r s) X T y)) Set.univ :=
     covApply_contMDiffOn (cov := tensorCov (I := I) g r s) hX hT_plus
   intro b
@@ -299,11 +298,11 @@ theorem covApplyRS_contMDiff
 omit [BoundarylessManifold I M] in
 theorem frame_trace_thirdCovDeriv_swap
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {W : Π b : M, TangentSpace I b} {T : Π b : M, TensorRSSpace r s I b} {x : M}
+    {W : Π b : M, TangentSpace I b} {T : Π b : M, TensorField.TensorRSSpace r s I b} {x : M}
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
-    (hT : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun b : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) b (T b))) :
+    (hT : ContMDiff I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorField.TensorRSSpace r s I z) b (T b))) :
     ∑ i : Fin (Module.finrank ℝ E),
         (tensorCov (I := I) g r s).toFun
           (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i)
@@ -328,12 +327,12 @@ theorem frame_trace_thirdCovDeriv_swap
 omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannSec_eq_riemannOp_tensorCov
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {X W : Π b : M, TangentSpace I b} {Z : Π b : M, TensorRSSpace r s I b} {x : M}
+    {X W : Π b : M, TangentSpace I b} {Z : Π b : M, TensorField.TensorRSSpace r s I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
-    (hZ : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun b : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) b (Z b))) :
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, TensorField.TensorRSModel r s ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (TensorField.TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorField.TensorRSSpace r s I z) b (Z b))) :
     riemannSec (tensorCov (I := I) g r s) X W Z x =
       riemannOp (tensorCov (I := I) g r s) x (X x) (W x) (Z x) :=
   riemannSec_eq_riemannOp_smooth (cov := tensorCov (I := I) g r s) hX hW hZ
@@ -794,7 +793,7 @@ end DifferentialGeometry
 
 end
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Curvature
 
 
@@ -802,9 +801,9 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Curvature.Metric
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -824,7 +823,7 @@ theorem scalar_curvature_differential_eq_ricci_trace
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -867,7 +866,7 @@ theorem scalar_curvature_hessian_trace_symmetric
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (i j : Idx) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
@@ -878,7 +877,7 @@ theorem scalar_curvature_hessian_trace_symmetric
         cov hcov
     let nablaRic :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov Ric)
     let nabla2Ric :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -903,7 +902,7 @@ theorem scalar_curvature_hessian_trace_symmetric
   let Hess := hessianSec (I := I) cov hcov scalar hscalar
   let nablaRic :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov Ric)
   let nabla2Ric :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -943,7 +942,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 
     [SigmaCompactSpace M] [T2Space M] in
 omit [IsManifold I 1 M] in
 private theorem tensor0S_update_zero {s : ℕ} {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> TangentSpace I x) (a : Fin s) :
     A (Function.update slots a 0) = 0 := by
   exact A.map_coord_zero a (by simp)
@@ -954,28 +953,28 @@ private theorem nabla0SFun_perm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (σ : Equiv.Perm (Fin s)) (c : Real) (hc : c ≠ 0)
     (hperm : ∀ y : M, ∀ slots : Fin s -> TangentSpace I y,
       A y slots = c * A y (fun q : Fin s => slots (σ q)))
     (slots : Fin s -> TangentSpace I x) :
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov X A x) slots =
-      c * (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      c * (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X A x) (fun q : Fin s => slots (σ q)) := by
   classical
-  have hdom : Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ A = c⁻¹ • A := by
+  have hdom : TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ A = c⁻¹ • A := by
     apply DFunLike.ext _ _
     intro y
-    apply tensor0SSpace_ext (I := I) s y
+    apply TensorField.tensor0SSpace_ext (I := I) s y
     intro slots
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
+    rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply]
     change (A y) (fun i => slots (σ i)) = c⁻¹ * (A y) slots
     rw [hperm y slots, inv_mul_cancel_left₀ hc]
-  have h := nabla0SFun_domDomCongr (I := I) cov X σ A x slots
+  have h := TensorNabla.Naturality.nabla0SFun_domDomCongr (I := I) cov X σ A x slots
   rw [hdom, nabla0SFun_smul] at h
-  rw [Tensor0SSpace.smul_apply, smul_eq_mul] at h
+  rw [TensorField.Tensor0SSpace.smul_apply, smul_eq_mul] at h
   have hmul := congrArg (fun t : Real => c * t) h
   rw [← mul_assoc, mul_inv_cancel₀ hc, one_mul] at hmul
   exact hmul
@@ -1014,9 +1013,9 @@ theorem covariant_derivative_preserves_output_skew
     (x : M)
     (hskew : ∀ y : M, Rm04OutputSkewAt (I := I) (Rm04 y)) :
     ∀ W Y Z U : TangentSpace I x,
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X Rm04 x) (vec4 (I := I) W Y Z U) =
-        - (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        - (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           4 cov X Rm04 x) (vec4 (I := I) W Y U Z) := by
   intro W Y Z U
   let σ : Equiv.Perm (Fin 4) := Equiv.swap 2 3
@@ -1043,9 +1042,9 @@ theorem covariant_derivative_preserves_input_skew
       Rm04 y (vec4 (I := I) Y W Z U) =
         -Rm04 y (vec4 (I := I) W Y Z U)) :
     ∀ W Y Z U : TangentSpace I x,
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X Rm04 x) (vec4 (I := I) Y W Z U) =
-        - (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        - (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           4 cov X Rm04 x) (vec4 (I := I) W Y Z U) := by
   intro W Y Z U
   let σ : Equiv.Perm (Fin 4) := Equiv.swap 0 1
@@ -1072,9 +1071,9 @@ theorem covariant_derivative_preserves_pair_symmetry
       Rm04 y (vec4 (I := I) W Y Z U) =
         Rm04 y (vec4 (I := I) Z U W Y)) :
     ∀ W Y Z U : TangentSpace I x,
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X Rm04 x) (vec4 (I := I) W Y Z U) =
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           4 cov X Rm04 x) (vec4 (I := I) Z U W Y) := by
   intro W Y Z U
   let σ : Equiv.Perm (Fin 4) := (Equiv.swap 0 2).trans (Equiv.swap 1 3)
@@ -1255,15 +1254,15 @@ theorem levi_civita_second_bianchi
   dsimp [SecondBianchiAt]
   intro A X Y Z W
   obtain ⟨Asec, hAsec, hcovA⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x A
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x A
   obtain ⟨Xsec, hXsec, hcovX⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x X
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x X
   obtain ⟨Ysec, hYsec, hcovY⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Y
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x Y
   obtain ⟨Zsec, hZsec, hcovZ⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Z
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x Z
   obtain ⟨Wsec, hWsec, hcovW⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x W
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x W
   let Rsec : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
     ⟨fun p : M =>
@@ -1306,7 +1305,7 @@ theorem levi_civita_second_bianchi
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov D Rm04 x (vec4 (I := I) (P x) (Q x) (R x) W)
     have heval :=
-      nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+      TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) cov D
         (fun a : Fin 4 =>
           match a with
@@ -1543,7 +1542,7 @@ theorem levi_civita_second_bianchi
     calc
       nablaRm04 (vec5 (I := I) D0 (P x) (Q x) (R x) W)
           =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           4 cov D Rm04 x (vec4 (I := I) (P x) (Q x) (R x) W) := by
             rw [← hD]
             rw [show vec5 (I := I) (D x) (P x) (Q x) (R x) W =
@@ -1551,7 +1550,7 @@ theorem levi_civita_second_bianchi
                 rw [finCons_vec4_eq_vec5]]
             exact htotal
       _ =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           4 cov D Rm04 x
             (fun a : Fin 4 =>
               (match a with
@@ -1673,21 +1672,21 @@ theorem levi_civita_ricci_section_eq_riemann_trace
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
     simpa [Rm04] using
       (rm04Section_realizes (I := I) (M := M) g (cov := cov) (hcov := hcov))
-  let _ := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
+  let _ := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
   dsimp
   apply ContMDiffSection.ext
   intro y
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) y
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+  let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) y
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g y k
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g y k
         l (extChartAt I y y)
   have hinv :
-      MetricInverseInBasis (I := I) (M := M) g y basis gInv := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g y basis gInv := by
     simpa [basis, gInv] using
-      (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+      (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
         (I := I) g y)
   have hLower :
       Rm04LowersRm13At (I := I) g y (Rm13 y) (Rm04 y) :=
@@ -1696,20 +1695,20 @@ theorem levi_civita_ricci_section_eq_riemann_trace
       RicciRealizesRm04FirstTraceAt (I := I) (Ric y) (Rm04 y) gInv basis := by
     exact ricciFirstTraceAt_of_curvatureTensor_section (I := I) g basis gInv hinv
       Ric Rm13 Rm04 hRic13 hLower
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
     funext a
     fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2]
-  rw [component0S_apply, component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply]
   rw [hslots]
   calc
     Ric y (vec2 (I := I) (basis (slots 0)) (basis (slots 1)))
         =
-      ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
           gInv i j *
             Rm04 y (vec4 (I := I) (basis i) (basis (slots 0))
               (basis (slots 1)) (basis j)) := by
@@ -1735,7 +1734,7 @@ theorem levi_civita_covariant_ricci_eq_riemann_trace
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -1787,7 +1786,7 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (A B C D : TangentSpace I x) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
@@ -1800,14 +1799,14 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
         (M := M) cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         5 cov nablaRm04 x
     let nablaRic :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov Ric)
     let nabla2Ric :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1828,29 +1827,29 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
       (M := M) cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       5 cov nablaRm04 x
   let nablaRic :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov Ric)
   let nabla2Ric :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       3 cov nablaRic x
-  let rmPerm : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let rmPerm : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) covariantFourTracePerm Rm04
-  let nablaRmPerm : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) covariantFourTracePerm Rm04
+  let nablaRmPerm : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv covariantFourTracePerm) nablaRm04
-  let traceInput : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+      (TensorNabla.Naturality.frontExtendEquiv covariantFourTracePerm) nablaRm04
+  let traceInput : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (3 + 2) :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 2) nablaRmPerm
-  let traceNablaRm : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 2) nablaRmPerm
+  let traceNablaRm : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
     metricTraceFirstTwoField (I := I) (M := M) g traceInput
   have hRm : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
@@ -1859,7 +1858,7 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
       (M := M) 4 cov Rm04 _
   have hRmPerm : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 4 cov rmPerm nablaRmPerm := by
-    exact totalNabla0SRealizes_domDomCongr (I := I) cov covariantFourTracePerm
+    exact TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I) cov covariantFourTracePerm
       Rm04 nablaRm04 hRm
   have hTrace : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov
@@ -1886,7 +1885,7 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
     exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov Ric _
   have hnablaRic : nablaRic = traceNablaRm :=
-    totalNabla0SRealizes_unique (I := I) hCanRic hTraceRic
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hCanRic hTraceRic
   have hmain :
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           3 cov nablaRic x (Fin.cons A (vec3 (I := I) B C D)) =
@@ -1903,14 +1902,14 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     apply congrArg (fun z : Real => gInv i j * z)
     dsimp [traceInput]
-    rw [totalNabla0SFun_domDomCongr (I := I)]
-    rw [Tensor0SSpace.domDomCongr_apply]
+    rw [TensorNabla.Naturality.totalNabla0SFun_domDomCongr (I := I)]
+    rw [TensorField.Tensor0SSpace.domDomCongr_apply]
     dsimp [nablaRmPerm]
-    rw [totalNabla0SFun_domDomCongr (I := I)]
-    rw [Tensor0SSpace.domDomCongr_apply]
+    rw [TensorNabla.Naturality.totalNabla0SFun_domDomCongr (I := I)]
+    rw [TensorField.Tensor0SSpace.domDomCongr_apply]
     let e : Equiv.Perm (Fin 6) :=
-      (frontExtendEquiv (frontExtendEquiv covariantFourTracePerm)).trans
-        (frontExtendEquiv (traceNablaShuffle 2))
+      (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv covariantFourTracePerm)).trans
+        (TensorNabla.Naturality.frontExtendEquiv (traceNablaShuffle 2))
     change nabla2Rm04
         ((Fin.cons A (metricTraceInput (I := I) (basis i) (basis j)
           (vec3 (I := I) B C D))) ∘ e) = _
@@ -1950,7 +1949,7 @@ theorem levi_civita_second_covariant_riemann_symmetries
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1973,7 +1972,7 @@ theorem levi_civita_second_covariant_riemann_symmetries
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -2078,7 +2077,7 @@ theorem levi_civita_bianchi_trace_identities
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -2130,7 +2129,7 @@ theorem levi_civita_bianchi_scalar_trace_identities
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -2190,7 +2189,7 @@ theorem exists_levi_civita_bianchi_trace_identities
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
     let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -2205,7 +2204,7 @@ theorem exists_levi_civita_bianchi_trace_identities
         2 cov Ric x
     let dScalar := differential1FormFun (I := I) scalar x
     ∃ nablaRm04 :
-        Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x,
+        TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x,
       SecondBianchiAt (I := I) nablaRm04 ∧
         NablaRmSymmAt (I := I) nablaRm04 ∧
           NablaRicTraceAt (I := I) basis gInv nablaRm04 nablaRic ∧
@@ -2229,11 +2228,11 @@ theorem exists_levi_civita_bianchi_trace_identities
   simpa [cov, hcov, Rm04, Ric, scalar, nablaRm04] using
     levi_civita_bianchi_scalar_trace_identities (I := I) (M := M) g basis gInv hinv
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Curvature.Metric
 
 end
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -2244,7 +2243,7 @@ noncomputable section
 open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -2343,21 +2342,21 @@ noncomputable def metricRicci (g : SmoothRiemannianMetric I M) :
     (metricCov_smooth (I := I) (M := M) g)
 
 noncomputable def metricNablaRic (g : SmoothRiemannianMetric I M) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (metricCov (I := I) (M := M) g) (metricRicci (I := I) (M := M) g)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g)
       (metricRicci (I := I) (M := M) g))
 
 noncomputable def metricNabla2Ric (g : SmoothRiemannianMetric I M) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     3 (metricCov (I := I) (M := M) g) (metricNablaRic (I := I) (M := M) g)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       3 (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g)
       (metricNablaRic (I := I) (M := M) g))
@@ -2467,7 +2466,7 @@ theorem metricScalar_smooth
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (fun x : M => metricScalarAt (I := I) (M := M) g x) := by
   simpa [metricScalarAt] using
-    DifferentialGeometry.Tensor.RSTensor.trace02_smooth (I := I) (M := M) g
+    DifferentialGeometry.Geometry.Connection.MetricTrace.trace02_smooth (I := I) (M := M) g
       (metricRicci (I := I) (M := M) g)
 
 omit [SigmaCompactSpace M] in
@@ -2478,13 +2477,13 @@ theorem metricRicci_divergence
       (1 / 2 : Real) * differential1FormFun (I := I) (metricScalarAt g) x
         (fun _ : Fin 1 => Y) := by
   classical
-  let b := Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv := fun i j => Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv := fun i j => Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
     (I := I) g x i j (extChartAt I x x)
-  have hinv := Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv := Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
     (I := I) g x
   obtain ⟨nRm, hsecond, hsymm, hRic, hscalar⟩ :=
-    exists_levi_civita_bianchi_trace_identities (I := I) g b gInv hinv
+    Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) g b gInv hinv
   have hcontract := contractOfSecond (I := I) b gInv nRm _ _ hsymm hRic hscalar
     (hinv.symmetric (I := I) g x b gInv)
   have hbianchi := contracted_bianchi_of_second (I := I) b gInv nRm _ _
@@ -2495,7 +2494,7 @@ theorem metricRicci_divergence
     rw [metricRicci_apply, metricScalarAt_def]
   rw [hScalar, metricTraceFirstTwo0SAt_eq_sum_basis g b gInv hinv]
   simpa only [metricTrace0S2InBasis,
-    Tensor.RicciIdentity.metricTraceInput_one_eq_vec3,
+    RicciIdentity.OneForm.metricTraceInput_one_eq_vec3,
     metricNablaRic, metricRicci, metricCov, totalNabla0S_apply] using hbianchi Y
 
 omit [SigmaCompactSpace M] in
@@ -2559,22 +2558,22 @@ theorem nablaRic_ein3
     metricScalar_smooth (I := I) (M := M) g
   have hf3 : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f3 := by
     exact contMDiff_const.mul hscalar
-  let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 1)
-  let dScalarSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let dScalarSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
     DifferentialGeometry.Geometry.Operator.duSec (I := I) scalar hscalar
-  let df3 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let df3 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
-    tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 1)
       (fun _ : M => (1 / 3 : Real)) contMDiff_const dScalarSec
-  let metricSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let metricSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    metricTensorField (I := I) g
-  let smulSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+    MetricCompatibility.Tensor.metricTensorField (I := I) g
+  let smulSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
       f3 hf3 metricSec
   have hdf3 : ∀ y : M, ∀ v : TangentSpace I y,
@@ -2611,16 +2610,16 @@ theorem nablaRic_ein3
       f3 y * metricSec y
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (slots 0) (slots 1))
     simpa [Ric, smulSec, metricSec, f3, scalar, metricRicci_apply,
-      smul_eq_mul, metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2,
+      smul_eq_mul, MetricCompatibility.Tensor.metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2,
         div_eq_mul_inv,
       mul_assoc, mul_comm, mul_left_comm] using hEin_y
-  let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundleFiber (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleFiber (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundle_vector (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundle_vector (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundle_smooth (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundle_smooth (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -2631,7 +2630,7 @@ theorem nablaRic_ein3
   let slots : Fin 2 -> TangentSpace I x := DifferentialGeometry.Geometry.Curvature.vec2 (I := I) B
     C
   have hreal :=
-    nabla_smul_metric (I := I) (M := M) cov g
+    MetricCompatibility.Tensor.nabla_smul_metric (I := I) (M := M) cov g
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       f3 hf3 df3 hdf3
@@ -2651,7 +2650,7 @@ theorem nablaRic_ein3
           (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := 1) (q := 2)
           df3 metricSec) x (Fin.cons (X x) slots)
           =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 cov X smulSec x slots := by
           exact happly
       _ =
@@ -2673,8 +2672,8 @@ theorem nablaRic_ein3
           DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
             (fun _ : Fin 1 => A) * g.inner x B C := by
     change (Bundle.continuousMultilinearMap.productFun
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df3 x))
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df3 x))
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
         (Fin.cons (X x) slots) =
       (1 / 3 : Real) *
         DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
@@ -2691,7 +2690,7 @@ theorem nablaRic_ein3
       funext i
       fin_cases i <;> rfl
     rw [hleft, hright]
-    simp only [df3, tensor0SField_smulByFun_apply]
+    simp only [df3, TensorField.Coordinates.tensor0SField_smulByFun_apply]
     change ((1 / 3 : Real) * dScalarSec x (fun _ : Fin 1 => A)) * metricSec x slots = _
     simp [dScalarSec, metricSec, slots, DifferentialGeometry.Geometry.Curvature.vec2, mul_assoc]
   calc
@@ -2717,7 +2716,7 @@ theorem dScalar_zero_ein3_at
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (gInv : Fin 3 -> Fin 3 -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (hEin : ∀ y : M, ∀ v w : TangentSpace I y,
       metricRicciAt (I := I) (M := M) g y
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) =
@@ -2742,9 +2741,9 @@ theorem dScalar_zero_ein3_at
       2 cov Ric x
   let dScalar := DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
   obtain ⟨nablaRm04, hsecond, hRmSymm, hRicTrace, hScalar⟩ :=
-    DifferentialGeometry.Geometry.Connection.exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis gInv hinv
+    DifferentialGeometry.Geometry.Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis gInv hinv
   have hInv : ∀ i j : Fin 3, gInv i j = gInv j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
   have hEinNabla : ∀ A B C : TangentSpace I x,
       nablaRic (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) A B C) =
         (1 / 3 : Real) * dScalar (fun _ : Fin 1 => A) * g.inner x B C := by
@@ -2783,7 +2782,7 @@ theorem metricRicciSymm
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (i j : Idx) :
     metricRicciAt (I := I) (M := M) g x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) =
@@ -2850,7 +2849,7 @@ theorem metricRicciSymm
       (metricRicciAt (I := I) (M := M) g x)
       (metricRm04At (I := I) (M := M) g x)
       hTrace hPair hOutput hInput
-      (MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv) i j
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv) i j
 
 omit [SigmaCompactSpace M] in
 theorem metricRicciAt_symm
@@ -2859,25 +2858,25 @@ theorem metricRicciAt_symm
     metricRicciAt (I := I) (M := M) g x (vec2 U V) =
       metricRicciAt (I := I) (M := M) g x (vec2 V U) := by
   classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+  let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
     (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x i j (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
     simpa [basis, gInv] using
-      (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+      (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
         (I := I) g x)
   have hcomp :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         metricRicciAt (I := I) (M := M) g x (vec2 (basis i) (basis j)) =
           metricRicciAt (I := I) (M := M) g x (vec2 (basis j) (basis i)) := by
     intro i j
     exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
   exact
-    DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_symm_of_coordFrame
       (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp U V
 
 omit [SigmaCompactSpace M] in
@@ -2899,19 +2898,19 @@ theorem metricNablaSymm
           metricRicci (I := I) (M := M) g y
             (fun q : Fin 2 => if q = 0 then V else U) := by
     intro y U V
-    let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+    let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
       (I := I) y
-    let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+    let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
       fun i j =>
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
           (I := I) g y i j (extChartAt I y y)
-    have hinv : MetricInverseInBasis (I := I) (M := M) g y basis gInv := by
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g y basis gInv := by
       simpa [basis, gInv] using
-        (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
           (I := I) g y)
     have hcomp :
-        ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
           metricRicci (I := I) (M := M) g y
               (fun q : Fin 2 => if q = 0 then basis i else basis j) =
             metricRicci (I := I) (M := M) g y
@@ -2923,10 +2922,10 @@ theorem metricNablaSymm
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis j) (basis i))
       exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
     exact
-      DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_symm_of_coordFrame
         (I := I) basis (metricRicci (I := I) (M := M) g y) hcomp U V
   have hsymm :=
-    DifferentialGeometry.Tensor.Coordinates.nabla0SFun_two_symm_of_symm
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.nabla0SFun_two_symm_of_symm
       (I := I) (metricCov (I := I) (M := M) g) X
       (metricRicci (I := I) (M := M) g) x hRicSymm B C
   have hleft :=
@@ -2973,14 +2972,14 @@ theorem metricNabla2Ric_last_two_symm
   classical
   let e : Equiv.Perm (Fin 3) := Equiv.swap 1 2
   have hfield :
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
           (metricNablaRic (I := I) (M := M) g) =
         metricNablaRic (I := I) (M := M) g := by
     apply DFunLike.ext _ _
     intro y
-    apply tensor0SSpace_ext (I := I) 3 y
+    apply TensorField.tensor0SSpace_ext (I := I) 3 y
     intro slots
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
+    rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply]
     change metricNablaRic (I := I) (M := M) g y (slots ∘ e) =
       metricNablaRic (I := I) (M := M) g y slots
     have hleft : slots ∘ e = vec3 (slots 0) (slots 2) (slots 1) := by
@@ -2992,7 +2991,7 @@ theorem metricNabla2Ric_last_two_symm
     rw [hleft, hright]
     exact (metricNablaRic_last_two_symm (I := I) (M := M) g y
       (slots 0) (slots 1) (slots 2)).symm
-  have hcongr := totalNabla0SFun_domDomCongr
+  have hcongr := TensorNabla.Naturality.totalNabla0SFun_domDomCongr
     (I := I) (metricCov (I := I) (M := M) g) e
     (metricNablaRic (I := I) (M := M) g) x
   rw [hfield] at hcongr
@@ -3003,10 +3002,10 @@ theorem metricNabla2Ric_last_two_symm
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 (metricCov (I := I) (M := M) g)
           (metricNablaRic (I := I) (M := M) g) x (vec4 A B D C)
-  have happly := congrArg (fun T : Tensor0SSpace 4 I x => T (vec4 A B C D)) hcongr
-  rw [Tensor0SSpace.domDomCongr_apply] at happly
+  have happly := congrArg (fun T : TensorField.Tensor0SSpace 4 I x => T (vec4 A B C D)) hcongr
+  rw [TensorField.Tensor0SSpace.domDomCongr_apply] at happly
   have hslots :
-      (fun q => vec4 A B C D (frontExtendEquiv e q)) = vec4 A B D C := by
+      (fun q => vec4 A B C D (TensorNabla.Naturality.frontExtendEquiv e q)) = vec4 A B D C := by
     funext q
     fin_cases q <;> rfl
   rw [hslots] at happly
@@ -3100,14 +3099,14 @@ theorem metricRicci_velocity_eq_sum_inner_curv_frame
     (hSucc : forall i : Fin m, basis i.succ = E i) :
     metricRicci (I := I) (M := M) g x (vec2 (I := I) T T) =
       ∑ i, g.inner x
-        (DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g x
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
           (metricRm04LastDualAt (I := I) (M := M) g x (E i) T T))
         (E i) := by
   rw [metricRicci_apply_eq_sum_metricRm04StandardAt_of_orthonormal_basis
     (I := I) (M := M) g basis hON h0 hSucc]
   refine Finset.sum_congr rfl ?_
   intro i _
-  rw [DifferentialGeometry.Geometry.Operator.inner_metricSharp]
+  rw [DifferentialGeometry.Geometry.Metric.inner_metricSharp]
   rfl
 
 end DifferentialGeometry.Geometry.Curvature

@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Basic
 
 public section
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 theorem map_orientation_trans_between {n : ℕ} {A B C : Type*}
     [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
@@ -16,4 +16,4 @@ theorem map_orientation_trans_between {n : ℕ} {A B C : Type*}
   induction o using Module.Ray.ind with
   | h v hv => rfl
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

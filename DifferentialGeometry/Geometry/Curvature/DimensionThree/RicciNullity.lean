@@ -67,12 +67,12 @@ theorem traceNormalizedMetricCurvatureOperatorMatrixAt_eq_diagonal_of_curvature_
       ricciTensor_eq_half_scalar_sub_of_unit_curvature_nullity hdim g x (basis 2) he hunit,
       horth, horth, horth]
   ext i j
-  change 2 * metricRm04StandardAt g x (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-    (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) = _
+  change 2 * metricRm04StandardAt g x (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+    (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) = _
   rw [metricRm04StdAt_eq_ricci3 g x hdim]
   simp only [hric]
   simp_rw [show ∀ i j, g.inner x (basis i) (basis j) = delta3 i j from horth]
-  fin_cases i <;> fin_cases j <;> simp [delta3, Tensor.LinearAlgebra.bivectorIndex3, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [delta3, Analysis.LinearAlgebra.bivectorIndex3, Matrix.diagonal]
   ring
 
 theorem sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity
@@ -81,9 +81,9 @@ theorem sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity
     (horth : OrthonormalBasisAt g x basis)
     (he : basis 2 ∈ curvatureOperatorImageAnnihilatorAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) :
-    Riemannian.sectionalCurvature g x (basis 0) (basis 1) = metricScalarAt g x / 2 ∧
-      Riemannian.sectionalCurvature g x (basis 0) (basis 2) = 0 ∧
-      Riemannian.sectionalCurvature g x (basis 1) (basis 2) = 0 := by
+    Riemann.SectionalCurvature.sectionalCurvature g x (basis 0) (basis 1) = metricScalarAt g x / 2 ∧
+      Riemann.SectionalCurvature.sectionalCurvature g x (basis 0) (basis 2) = 0 ∧
+      Riemann.SectionalCurvature.sectionalCurvature g x (basis 1) (basis 2) = 0 := by
   have hm := traceNormalizedMetricCurvatureOperatorMatrixAt_eq_diagonal_of_curvature_nullity
     g x basis horth he
   have hm0 := congrArg (fun A : Matrix (Fin 3) (Fin 3) ℝ => A 0 0) hm
@@ -92,9 +92,9 @@ theorem sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity
   change 2 * metricRm04StandardAt g x (basis 0) (basis 1) (basis 1) (basis 0) = metricScalarAt g x at hm0
   change 2 * metricRm04StandardAt g x (basis 0) (basis 2) (basis 2) (basis 0) = 0 at hm1
   change 2 * metricRm04StandardAt g x (basis 1) (basis 2) (basis 2) (basis 1) = 0 at hm2
-  simp only [Riemannian.sectionalCurvature_def,
-    Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-    Riemannian.sectionalCurvatureDenominator_def]
+  simp only [Riemann.sectionalCurvature_def,
+    Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+    Riemann.sectionalCurvatureDenominator_def]
   simp_rw [show ∀ i j, g.inner x (basis i) (basis j) = delta3 i j from horth]
   norm_num [delta3]
   change 2 * metricRm04At g x (vec4 (basis 0) (basis 1) (basis 1) (basis 0)) = _ at hm0
@@ -115,9 +115,9 @@ theorem traceNormalizedCurvatureEndomorphism_apply_of_curvature_nullity
       b 2 ∈ curvatureOperatorImageAnnihilatorAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ →
       ∀ i : Fin 3, exteriorPower.traceNormalizedCurvatureEndomorphism T hT
-        (exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2]) =
+        (exteriorPower.ιMulti ℝ 2 ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2]) =
         (if i = 0 then metricScalarAt g x else 0) •
-          exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2] := by
+          exteriorPower.ιMulti ℝ 2 ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2] := by
   intro T hT
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let _ : NormedAddCommGroup (TangentSpace I x) :=
@@ -174,7 +174,7 @@ theorem sectionalCurvature_pos_of_curvatureOperator_rank_one_of_curvature_nullit
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (hrank : Module.finrank ℝ (curvatureOperatorImageAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 1) :
-    0 < Riemannian.sectionalCurvature g x (basis 0) (basis 1) := by
+    0 < Riemann.SectionalCurvature.sectionalCurvature g x (basis 0) (basis 1) := by
   rw [(sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity g x basis horth he).1]
   have hdim : Module.finrank ℝ E = 3 := Module.finrank_eq_card_basis basis
   exact div_pos (metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one

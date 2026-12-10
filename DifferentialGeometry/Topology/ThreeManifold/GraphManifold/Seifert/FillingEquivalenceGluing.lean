@@ -17,7 +17,7 @@ open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
 
 theorem fillingContMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrier → W'.Carrier)
@@ -97,8 +97,8 @@ theorem fillingCutRelation_iff_of_params (T : TorusPresentation W) (D : TorusPre
       (D.pairing.rightParam (e k) (D.pairing.matching (e k) (A k t))).val)
     (x y : T.cutCarrier.Carrier) :
     T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y) := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff T.pairing,
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff D.pairing]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff T.pairing,
+    DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff D.pairing]
   constructor
   · rintro (rfl | ⟨k, t, ht | ht⟩)
     · exact Or.inl rfl
@@ -377,4 +377,4 @@ theorem fillingComparisonDiffeomorph_free_germ
 
 end CollarGerms
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

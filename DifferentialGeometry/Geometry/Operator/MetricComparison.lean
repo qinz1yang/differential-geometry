@@ -9,8 +9,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
@@ -21,15 +21,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem dualNormSq_metricFlatLinear_gradFun
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (x : M) :
-    dualNormSq (metricFlatLinear g x) (mfderiv I 𝓘(ℝ, ℝ) F x).toLinearMap =
+    dualNormSq (DifferentialGeometry.Geometry.Metric.metricFlatLinear g x) (mfderiv I 𝓘(ℝ, ℝ) F x).toLinearMap =
       g.inner x (gradFun g F x) (gradFun g F x) := by
-  have hgN : (metricFlatLinear g x).Nondegenerate :=
-    nondegenerate_of_symm_of_pos (g := metricFlatLinear g x)
+  have hgN : (DifferentialGeometry.Geometry.Metric.metricFlatLinear g x).Nondegenerate :=
+    nondegenerate_of_symm_of_pos (g := DifferentialGeometry.Geometry.Metric.metricFlatLinear g x)
       (fun v w => g.symm x v w)
-      (fun v hv => by simpa only [metricFlatLinear_apply] using g.pos x v hv)
+      (fun v hv => by simpa only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using g.pos x v hv)
   exact dualNormSq_eq_of_forall_apply_eq (w := gradFun g F x) hgN (by
     intro v
-    rw [metricFlatLinear_apply]
+    rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
     exact inner_gradFun g F x v)
 
 theorem inner_gradFun_le_of_metric_lower_bound
@@ -38,11 +38,11 @@ theorem inner_gradFun_le_of_metric_lower_bound
     h.inner x (gradFun h F x) (gradFun h F x) ≤
       C * g.inner x (gradFun g F x) (gradFun g F x) := by
   have hle : ∀ v : TangentSpace I x,
-      metricFlatLinear g x v v ≤ C * metricFlatLinear h x v v := by
+      DifferentialGeometry.Geometry.Metric.metricFlatLinear g x v v ≤ C * DifferentialGeometry.Geometry.Metric.metricFlatLinear h x v v := by
     intro v
-    simpa only [metricFlatLinear_apply] using hbound v
+    simpa only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using hbound v
   have h := dualNormSq_le_of_forall_apply_self_le
-    (g := metricFlatLinear g x) (h := metricFlatLinear h x)
+    (g := DifferentialGeometry.Geometry.Metric.metricFlatLinear g x) (h := DifferentialGeometry.Geometry.Metric.metricFlatLinear h x)
     (fun v w => g.symm x v w) (fun v w => h.symm x v w)
     (fun v hv => g.pos x v hv) (fun v hv => h.pos x v hv) hle
     (mfderiv I 𝓘(ℝ, ℝ) F x).toLinearMap
@@ -54,7 +54,7 @@ theorem inner_gradFun_le_of_metricUniformEquivalentOn
     h.inner x (gradFun h F x) (gradFun h F x) ≤
       C * g.inner x (gradFun g F x) (gradFun g F x) := by
   apply inner_gradFun_le_of_metric_lower_bound
-  exact fun v => ((metricUniformEquivalentOn_symm heq).2 x hx v).2
+  exact fun v => ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x hx v).2
 
 variable [T2Space M] [I.Boundaryless] [BoundarylessManifold I M]
 
@@ -62,23 +62,23 @@ theorem hessFun_sub_eq_connectionDifference
     (g h : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (v w : TangentSpace I x) :
     hessFun h F x v w - hessFun g F x v w =
-      -mvfderiv I F x (RicciFlow.DeTurck.connectionDifference h g x w v) := by
-  simpa only [RicciFlow.DeTurck.connectionDifference] using
+      -mvfderiv I F x (Connection.ConnectionDifference.connectionDifference h g x w v) := by
+  simpa only [Connection.ConnectionDifference.connectionDifference] using
     DifferentialGeometry.Geometry.Connection.hessFun_sub_eq_neg_mvfderiv_connectionDifference
       (I := I) h g isOpen_univ hF.contMDiffOn (Set.mem_univ x) v w
 
 theorem abs_hessFun_sub_le_of_connectionDifference_bound
     (g h : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (v w : TangentSpace I x) (C : ℝ)
-    (hbound : let A := RicciFlow.DeTurck.connectionDifference h g x w v
+    (hbound : let A := Connection.ConnectionDifference.connectionDifference h g x w v
       Real.sqrt (g.inner x A A) ≤
         C * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :
     |hessFun h F x v w - hessFun g F x v w| ≤
       C * Real.sqrt (g.inner x (gradFun g F x) (gradFun g F x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have hdual : g.inner x (gradFun g F x)
-      (RicciFlow.DeTurck.connectionDifference h g x w v) =
-      mvfderiv I F x (RicciFlow.DeTurck.connectionDifference h g x w v) :=
+      (Connection.ConnectionDifference.connectionDifference h g x w v) =
+      mvfderiv I F x (Connection.ConnectionDifference.connectionDifference h g x w v) :=
     inner_gradFun g F x _
   rw [hessFun_sub_eq_connectionDifference g h F hF x v w, abs_neg, ← hdual]
   apply (DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x _ _).trans
@@ -121,12 +121,12 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
     exact Real.sqrt_le_sqrt hnorm
   refine ⟨hgradient, ?_⟩
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gt x
-  have hinv : DifferentialGeometry.Tensor0SBundle.MetricInverseInBasis (I := I) gt x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gt x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) gt x
       basis
-      (DifferentialGeometry.Tensor0SBundle.identityInvMetric
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) gt basis hON
   have hlap :
       laplacian (I := I) (leviCivitaConnection (I := I) gt) gt f x =
@@ -135,12 +135,12 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
     rw [DifferentialGeometry.Geometry.Connection.lap_eq_hess_on (I := I) gt hU hf hx,
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) gt
         basis
-        (DifferentialGeometry.Tensor0SBundle.identityInvMetric
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank ℝ (TangentSpace I x))))
         hinv (DifferentialGeometry.Geometry.Connection.hessTensorAt (I := I) gt f x)]
     simp only [DifferentialGeometry.Geometry.Connection.hessTensorAt_apply,
-      DifferentialGeometry.Tensor0SBundle.identityInvMetric,
-      DifferentialGeometry.Tensor0SBundle.diagonalInvMetric]
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
     refine Finset.sum_congr rfl ?_
     intro i _
     rw [Finset.sum_eq_single i]
@@ -154,7 +154,7 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
     dsimp only [A]
     positivity
   have hsymm : MetricUniformEquivalentOn (I := I) Set.univ gt g0 Lambda :=
-    metricUniformEquivalentOn_symm (I := I) hequiv
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm (I := I) hequiv
   have hone (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       gt.inner x (basis i) (basis i) = 1 := by
     simpa using hON i i
@@ -172,7 +172,7 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
       rw [show gt.inner x e e = 1 by simpa [e] using hone i, mul_one] at h
       exact h
     have hD : Real.sqrt (g0.inner x Dv Dv) ≤ A * Lambda := by
-      have h := DifferentialGeometry.Geometry.Curvature.connectionDifference_gJet_le
+      have h := DifferentialGeometry.Geometry.Connection.Convergence.connectionDifference_gJet_le
         (I := I) hequiv hjet (Set.mem_univ x) e e
       change Real.sqrt (g0.inner x Dv Dv) ≤ _ at h
       calc

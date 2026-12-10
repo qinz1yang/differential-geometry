@@ -13,7 +13,7 @@ public section
 set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 theorem exists_margulis_constant_three :
     ∃ ε : ℝ, 0 < ε ∧ ∀ Γ : Subgroup (PO 3 1), IsDiscrete (SetLike.coe Γ) →

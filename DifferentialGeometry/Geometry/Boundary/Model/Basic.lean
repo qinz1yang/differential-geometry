@@ -18,14 +18,14 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary
+
+
+
 
 universe uE uH
 
-namespace HasSmoothBoundary
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -182,9 +182,9 @@ theorem boundaryH_isEmpty_of_boundaryless [I.Boundaryless] :
 
 end Boundaryless
 
-end HasSmoothBoundary
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary

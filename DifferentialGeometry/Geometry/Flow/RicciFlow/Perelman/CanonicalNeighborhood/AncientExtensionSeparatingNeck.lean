@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -12,29 +11,25 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.start_not_mem {p z : M} {sphere : Set M}
-    (c : TransversePath p z sphere) : p ∉ sphere := by
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath.start_not_mem {p z : M} {sphere : Set M}
+    (c : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath p z sphere) : p ∉ sphere := by
   intro hp
   have h0 : (0 : ℝ) ∈ c.crossings :=
     (c.crossings_eq 0 ⟨le_rfl, zero_le_one⟩).mp (by rw [c.start]; exact hp)
   exact absurd (c.crossings_interior 0 h0).1 (lt_irrefl 0)
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.finish_not_mem {p z : M} {sphere : Set M}
-    (c : TransversePath p z sphere) : z ∉ sphere := by
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath.finish_not_mem {p z : M} {sphere : Set M}
+    (c : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath p z sphere) : z ∉ sphere := by
   intro hz
   have h1 : (1 : ℝ) ∈ c.crossings :=
     (c.crossings_eq 1 ⟨zero_le_one, le_rfl⟩).mp (by rw [c.finish]; exact hz)

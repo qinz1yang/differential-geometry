@@ -14,7 +14,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Relative
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -126,6 +126,6 @@ theorem relHomologyVanishes_of_isIso_inclMap {X : Type u} [TopologicalSpace X] {
     exact IsZero.of_epi_eq_zero _ (hπ 0)
   | succ n => exact (les_exact₃ integerCoefficients _ _ n).isZero_X₂ (hπ (n + 1)) (hδ n)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Relative
 
 end

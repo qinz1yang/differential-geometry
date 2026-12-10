@@ -19,7 +19,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section Kernel
 
@@ -73,7 +73,7 @@ theorem eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn
       (L.symm : F →L[ℝ] E).comp (fderiv ℝ (G i) y) := fun y hy =>
     ((L.symm : F →L[ℝ] E).hasFDerivAt.comp y (hdi y hy).hasFDerivAt).fderiv
   refine ⟨?_, fun y hy => ?_⟩
-  · have hinj := DifferentialGeometry.Coordinates.injOn_of_fderiv_near_id hs
+  · have hinj := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id hs
       (G := fun z => L.symm (G i z)) (ε := 1 / 2) (by norm_num) hdiff'
       (fun y hy => by rw [hfd' y hy]; exact hT y hy)
     exact InjOn.of_comp (f := G i) (g := L.symm) hinj

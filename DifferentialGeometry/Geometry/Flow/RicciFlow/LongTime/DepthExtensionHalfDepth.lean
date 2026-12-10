@@ -12,8 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -22,13 +21,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem earlier_seed_on_half_depth_of_two_mul_sq_le
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ))
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage T) T) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage T) T) p r)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvT : v ≤ T)
@@ -38,7 +37,7 @@ theorem earlier_seed_on_half_depth_of_two_mul_sq_le
     let R := r / 100
     hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
       2 * R ^ 2 < (v : ℝ) := by
   classical
   intro O R
@@ -143,12 +142,12 @@ theorem earlier_seed_on_half_depth_of_two_mul_sq_le
     nlinarith [sq_nonneg r, mul_pos hr hr]
 
 theorem earlier_seed_on_half_depth_le
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage T) T) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage T) T) p r)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvT : v ≤ T)
@@ -162,7 +161,7 @@ theorem earlier_seed_on_half_depth_le
       (a' : ℝ) = (v : ℝ) - R ^ 2 ∧
       hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
       2 * R ^ 2 < (v : ℝ) ∧
       ∀ (u : Icc (0 : ℝ) H.horizon) (hau : a' ≤ u) (huv : u ≤ v),
         seedTrace'.point (H.activeStage u) (H.activeStage_mono hau) (H.activeStage_mono huv) =
@@ -171,7 +170,7 @@ theorem earlier_seed_on_half_depth_le
   intro O R
   have h : hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
     earlier_seed_on_half_depth_of_two_mul_sq_le haT p r A htime hclock hseed hvolume seedTrace v hav
       hvT hv
   obtain ⟨hsmall, hvol, hR2⟩ := h
@@ -194,7 +193,7 @@ theorem earlier_seed_on_half_depth_le
       (H.activeStage_mono hvT), rfl, hsmall, hvol, hR2, fun u hau huv => rfl⟩
 
 theorem earlier_seed_small_on_half_depth_le
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
@@ -224,18 +223,18 @@ end DifferentialGeometry.RicciFlow.LongTime
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem hdistC_anyPos_le :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
-    let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
+    let Kh : ℕ → EventData.ObservedHistory.{u} := fun n => (K n).toHistory
     ∀ (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -256,7 +255,7 @@ theorem hdistC_anyPos_le :
       (∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n, (q n).modelAccuracy ≤ ε₀) → (∀ n, 2 ≤ (q n).modelOrder) →
-      (∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
           (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -326,7 +325,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}),
-    let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
+    let Kh : ℕ → EventData.ObservedHistory.{u} := fun n => (K n).toHistory
     ∀ (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -353,7 +352,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) → (∀ᶠ n in atTop, 2 ≤ (q n).modelOrder) →
-      (∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
           (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -383,7 +382,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -407,7 +406,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
   intro eps C1' C2' Ctime' K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
+  refine EventData.ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
   obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hhalf.and (htime.and (hsmall.and
@@ -427,4 +426,4 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

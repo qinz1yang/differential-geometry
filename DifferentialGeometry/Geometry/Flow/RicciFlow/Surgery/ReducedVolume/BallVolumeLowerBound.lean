@@ -9,19 +9,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.ReducedVolume
+namespace DifferentialGeometry.RicciFlow.Surgery.ReducedVolume
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
+theorem exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
     Real.exp (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi)) * (κ₀ * v ^ 3) =
       κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ)) := by
@@ -44,7 +44,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exp_density
   have he2 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (4 * Real.pi))).ne'
   field_simp
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball_volume_lower_of_regular_endpoint_block
+theorem exists_ball_volume_lower_of_regular_endpoint_block
     (κ₀ C : ℝ) (hκ₀ : 0 < κ₀) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (H : RetainedCoreHistory.{u}) (Bf : ℝ),
@@ -61,14 +61,14 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
       ∀ (hle : first ≤ last) (U : Set (H.stage first).Carrier),
         IsOpen U →
         ENNReal.ofReal (κ₀ * v ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
             (H.toHistory.stageMetric first ((t : ℝ) - v ^ 2)) U →
         (∀ q ∈ U,
           q ∈ H.toHistory.regularMinimizerEndpoints first last hle t Bf v x ∧
           H.toHistory.regularizedCost first last hle t Bf 0 v x q ≤
             ((2 * C * v : ℝ) : WithTop ℝ)) →
         ENNReal.ofReal (κ * ρ ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric last t)
             (riemannianBallOf (H.toHistory.stageMetric last t) x ρ) := by
   classical
@@ -81,7 +81,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
   have hRV : ENNReal.ofReal c ≤ H.reducedVolume last x t v := by
     rw [RetainedCoreHistory.reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor
       last x t v le_rfl hle]
-    let μ := riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+    let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
       (H.toHistory.stageMetric first ((t : ℝ) - v ^ 2))
     set densityLower := ENNReal.ofReal (Real.exp
       (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
@@ -110,7 +110,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
     calc
       ENNReal.ofReal c = densityLower * ENNReal.ofReal (κ₀ * v ^ 3) := by
         rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-          DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hv]
+          DifferentialGeometry.RicciFlow.Surgery.ReducedVolume.exp_density_mul_clock_volume_eq hv]
       _ ≤ densityLower * μ U := mul_le_mul' le_rfl hvol
       _ = ∫⁻ _ in U, densityLower ∂μ := (setLIntegral_const U densityLower).symm
       _ ≤ ∫⁻ q in U, H.toHistory.regularizedDensity first last hle t Bf v x q ∂μ :=
@@ -124,7 +124,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
   have hmon := historyReducedVolumeMonotone_holds H last x t (θ * (ρ / 2)) v
     (H.toHistory.activeStage_mem t) hθρ hθρv hvT
   have hchain := (hRV.trans hmon).trans (hupperθ H t x (ρ / 2) hhalfBall)
-  let V := riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+  let V := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
     (H.toHistory.stageMetric last t)
     (riemannianBallOf (H.toHistory.stageMetric last t) x (ρ / 2))
   have hsplit : ENNReal.ofReal c = ENNReal.ofReal (c / 2) + ENNReal.ofReal (c / 2) := by
@@ -154,4 +154,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
         ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
     _ ≤ _ := measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
 
-end DifferentialGeometry.RicciFlow.Perelman.ReducedVolume
+end DifferentialGeometry.RicciFlow.Surgery.ReducedVolume

@@ -12,10 +12,10 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -79,12 +79,12 @@ theorem exactSplitting_regularity
   have hregularZero := splitting_regularZero_input g hr hnorm e
   refine ⟨contMDiff_splitting_fst g hr hnorm e, splittingFactor_isManifold g hr hnorm e,
     contMDiff_splittingFactor_val g hr hnorm e, fun z => ?_, fun z => ?_,
-    inducedMetric_inner g hr hnorm e, zero_isRiemannianManifold_inducedMetric g hr hnorm e,
+    inducedMetric_inner g hr hnorm e, Comparison.Splitting.zero_isRiemannianManifold_inducedMetric g hr hnorm e,
     completeSpace_splittingFactor e, fun hM => connectedSpace_splittingFactor e,
     splittingFactorEquiv_apply e, (splittingProductDiffeomorph g hr hnorm e).contMDiff,
     (splittingProductDiffeomorph g hr hnorm e).symm.contMDiff, fun p => ?_,
-    splittingProductDiffeomorph_metric g hr hnorm e, inducedMetric_sectionalCurvature_eq g hr hnorm e,
-    inducedMetric_sectionalCurvature_nonneg g hr hnorm e⟩
+    splittingProductDiffeomorph_metric g hr hnorm e, Curvature.inducedMetric_sectionalCurvature_eq g hr hnorm e,
+    Curvature.inducedMetric_sectionalCurvature_nonneg g hr hnorm e⟩
   · exact Manifold.RegularZero.injective_mfderiv_manifold_val (by simp) (fun x => (e x).fst)
       hregularZero.1 hregularZero.2 z
   · exact Manifold.RegularZero.range_mfderiv_manifold_val (by simp) (fun x => (e x).fst)
@@ -93,4 +93,4 @@ theorem exactSplitting_regularity
     rw [splittingProductDiffeomorph_toEquiv]
     rfl
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

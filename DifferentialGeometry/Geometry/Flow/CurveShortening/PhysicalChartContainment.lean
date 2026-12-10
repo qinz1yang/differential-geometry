@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -240,4 +240,4 @@ theorem physicalLift_arc_mem_chart_closedBall_and_time_displacement_le (c : Prod
   · intro τ hτ y hy
     exact (hpoint y hy).2 τ hτ
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

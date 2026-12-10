@@ -65,7 +65,7 @@ theorem eulerChar_eq_faceEulerChar_of_geometric_homeomorphism [Finite K.faces]
 
 theorem finiteHomologyType_relativeBoundary_of_geometric_pair
     [Finite K.faces] [Finite L.faces] (k : Type) [Field k] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) ((𝓡∂ n).boundary M) (ModuleCat.of k k)) :=
   finiteHomologyType_relativeChainComplex (TopCat.of M) ((𝓡∂ n).boundary M) k
     (finiteHomologyType_boundary_of_geometric_pair hLK e hboundary k)

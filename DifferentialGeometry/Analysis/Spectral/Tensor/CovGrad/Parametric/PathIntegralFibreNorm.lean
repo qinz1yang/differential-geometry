@@ -13,26 +13,19 @@ public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise
-  tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_nonneg
-  tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right tensorInnerPointwise_symm
-  tensorPointwiseNorm)
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (abs_tensorInnerPointwise_le_mul tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right tensorInnerPointwise_symm tensorPointwiseNorm)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
-open MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (pathIntegralCoeffField
+
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField
   pathIntegralCoeffField_toSection pathIntegralFib pathIntegralFib_toModel)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -86,7 +79,7 @@ theorem tensorPointwiseNorm_smul
     tensorPointwiseNorm (I := I) (M := M) g r s x (a • S) =
       |a| * tensorPointwiseNorm (I := I) (M := M) g r s x S := by
   have : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedSpace r s
+    DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
   unfold tensorPointwiseNorm
   rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
   rw [show a * (a * tensorInnerPointwise (I := I) (M := M) g r s x S S) =
@@ -115,9 +108,9 @@ theorem tensorPointwiseNorm_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     Continuous (tensorPointwiseNorm (I := I) (M := M) g r s x) := by
   have : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedSpace r s
+    DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
   have : FiniteDimensional ℝ (TensorRSModel r s ℝ E) :=
-    Tensor0SBundle.tensorRSModel_finiteDimensional r s
+    DifferentialGeometry.Geometry.TensorField.tensorRSModel_finiteDimensional r s
   set b : TensorRSModel r s ℝ E → TensorRSModel r s ℝ E → ℝ :=
     fun S T => tensorInnerPointwise (I := I) (M := M) g r s x S T with hb
   have : IsModuleTopology ℝ (TensorRSModel r s ℝ E) := isModuleTopologyOfFiniteDimensional
@@ -178,7 +171,7 @@ theorem tensorPointwiseNorm_intervalIntegral_le
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_pathIntegralCoeffField_le_sq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
+    (Φ : ℝ → Integration.L2.SmoothSections.SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -250,7 +243,7 @@ private theorem sq_intervalIntegral_le_intervalIntegral_sq
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_pathIntegralCoeffField_le_intervalIntegral
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
+    (Φ : ℝ → Integration.L2.SmoothSections.SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -312,11 +305,11 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_intervalIntegral
     _ = ∫ t in (0 : ℝ)..1,
           riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((Φ t).toSection x) := heqint
 
-open DifferentialGeometry.Integral.Measure in
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem tensorL2NormSq_pathIntegralCoeffField_le_intervalIntegral_normSq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
+    (Φ : ℝ → Integration.L2.SmoothSections.SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -343,15 +336,15 @@ theorem tensorL2NormSq_pathIntegralCoeffField_le_intervalIntegral_normSq
     fun t x => riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((Φ t).toSection x) with hF
   have hΞnormsq : ‖Ξ‖ ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (Ξ.toSection x) ∂μ := by
-    rw [SmoothCcTensor.norm_def]
-    have hbridge := tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+    rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def]
+    have hbridge := Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
       (I := I) (M := M) g₀ r s (fun x => Ξ.toSection x)
     rw [show Ξ.toFun = fun x => TensorRSSpace.toModel (Ξ.toSection x) from rfl]
     exact hbridge
   have hΦnormsq : ∀ t : ℝ, ‖Φ t‖ ^ 2 = ∫ x, F t x ∂μ := by
     intro t
-    rw [SmoothCcTensor.norm_def]
-    have hbridge := tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+    rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def]
+    have hbridge := Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
       (I := I) (M := M) g₀ r s (fun x => (Φ t).toSection x)
     rw [show (Φ t).toFun = fun x => TensorRSSpace.toModel ((Φ t).toSection x) from rfl]
     exact hbridge
@@ -428,13 +421,13 @@ theorem tensorL2NormSq_pathIntegralCoeffField_le_intervalIntegral_normSq
         refine intervalIntegral.integral_congr (fun t _ => ?_)
         rw [hΦnormsq t]
 
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem iteratedCovGrad_pathIntegralCoeffField_jetL2_le
     (g₀ : SmoothRiemannianMetric I M) (r sIdx a : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r sIdx) (B : ℝ)
+    (Φ : ℝ → Integration.L2.SmoothSections.SmoothCcTensor g₀ r sIdx) (B : ℝ)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r sIdx ℝ E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r sIdx ℝ E)
@@ -524,8 +517,8 @@ theorem iteratedCovGrad_pathIntegralCoeffField_jetL2_le
     _ ≤ ∫ _t in (0 : ℝ)..1, B ^ 2 := hintsumle
     _ = B ^ 2 := hconst
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 end

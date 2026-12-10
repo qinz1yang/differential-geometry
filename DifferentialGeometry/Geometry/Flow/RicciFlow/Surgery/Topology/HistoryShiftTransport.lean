@@ -10,17 +10,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery (castPoint)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def shiftIndex {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount) (j : Fin (K.eventCount + 1)) :
@@ -73,7 +75,7 @@ private theorem sourceIndex_shiftIndex {K J : ObservedHistory.{u}} {off : ℕ}
   change off + j.val - off = j.val
   omega
 
-theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
+theorem castPoint_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : HEq (castPoint h p) p := by
   cases h
   exact HEq.rfl
@@ -216,7 +218,7 @@ def backwardPointTraceShiftEquiv {K J : ObservedHistory.{u}} {off : ℕ}
       left_inv := fun _ => Subsingleton.elim _ _
       right_inv := fun _ => Subsingleton.elim _ _ }
 
-private theorem normSq_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
+private theorem normSq_eq_of_metric_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
     normSq0S g x 4 (metricRm04At g x) =
@@ -505,7 +507,7 @@ theorem isParabolicallyRmControlledBall_shift {K J : ObservedHistory.{u}} {c : �
   · intro y hy
     let x : (K.stageAt t).Carrier := castPoint (stageAt_shift_eq hcount htime hstage hhor t) y
     have hx : x ∈ riemannianBallOf (K.stageMetric (K.activeStage t) t) p r :=
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq
         (stageAt_shift_eq hcount htime hstage hhor t)
         (sliceMetric_shift_heq hcount htime hmetric hhor t)
         (castPoint_heq _ p) (castPoint_heq _ y).symm r).mp hy
@@ -518,6 +520,6 @@ theorem isParabolicallyRmControlledBall_shift {K J : ObservedHistory.{u}} {c : �
       backwardPointTraceShiftTimeEquiv_isRmControlled hcount htime hstage hmetric hcross
         hhor B r hB⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

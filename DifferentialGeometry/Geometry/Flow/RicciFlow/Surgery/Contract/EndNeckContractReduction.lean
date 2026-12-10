@@ -14,40 +14,39 @@ open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ :=
-  cylinderAxialReflection.trans (cylinderAxialShift c)
+def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞ :=
+  Neck.cylinderAxialReflection.trans (Perelman.CanonicalNeighborhood.cylinderAxialShift c)
 
 theorem cylinderAxialReflectionShift_source (c : ℝ) :
     (cylinderAxialReflectionShift c).source = Set.univ := by
   rw [cylinderAxialReflectionShift, _root_.PartialDiffeomorph.trans_source]
-  simp [cylinderAxialReflection, cylinderAxialShift]
+  simp [Neck.cylinderAxialReflection, Perelman.CanonicalNeighborhood.cylinderAxialShift]
 
 @[simp]
-theorem cylinderAxialReflectionShift_apply (c : ℝ) (y : Cylinder) :
+theorem cylinderAxialReflectionShift_apply (c : ℝ) (y : Neck.Cylinder) :
     cylinderAxialReflectionShift c y = (y.1, c - y.2) := by
   rw [cylinderAxialReflectionShift, _root_.PartialDiffeomorph.trans_apply,
-    cylinderAxialReflection_apply]
-  simp only [cylinderAxialShift, sub_eq_add_neg, add_comm]
+    Neck.cylinderAxialReflection_apply]
+  simp only [Perelman.CanonicalNeighborhood.cylinderAxialShift, sub_eq_add_neg, add_comm]
 
-theorem cylinderAxialReflectionShift_symm_apply (c : ℝ) (y : Cylinder) :
+theorem cylinderAxialReflectionShift_symm_apply (c : ℝ) (y : Neck.Cylinder) :
     (cylinderAxialReflectionShift c).symm y = (y.1, c - y.2) := by
-  have hy : (y.1, y.2 - c) ∈ (cylinderAxialShift c).source := trivial
-  have h := PartialDiffeomorph.trans_symm_apply cylinderAxialReflection
-    (cylinderAxialShift c) hy
-  have hshift : (cylinderAxialShift c) (y.1, y.2 - c) = y := by
+  have hy : (y.1, y.2 - c) ∈ (Perelman.CanonicalNeighborhood.cylinderAxialShift c).source := trivial
+  have h := PartialDiffeomorph.trans_symm_apply Neck.cylinderAxialReflection
+    (Perelman.CanonicalNeighborhood.cylinderAxialShift c) hy
+  have hshift : (Perelman.CanonicalNeighborhood.cylinderAxialShift c) (y.1, y.2 - c) = y := by
     apply Prod.ext
     · rfl
-    · simp only [cylinderAxialShift]
+    · simp only [Perelman.CanonicalNeighborhood.cylinderAxialShift]
       ring
-  have hrefl : cylinderAxialReflection.symm (y.1, y.2 - c) = (y.1, c - y.2) := by
-    rw [cylinderAxialReflection_symm_apply]
+  have hrefl : Neck.cylinderAxialReflection.symm (y.1, y.2 - c) = (y.1, c - y.2) := by
+    rw [Neck.cylinderAxialReflection_symm_apply]
     apply Prod.ext
     · rfl
     · ring
@@ -55,16 +54,16 @@ theorem cylinderAxialReflectionShift_symm_apply (c : ℝ) (y : Cylinder) :
   simpa [cylinderAxialReflectionShift] using h
 
 theorem cylinderAxialReflectionShift_fiberPreserving (c : ℝ) :
-    CylinderFiberPreserving (cylinderAxialReflectionShift c) := by
+    Neck.CylinderFiberPreserving (cylinderAxialReflectionShift c) := by
   intro y a
   rw [cylinderAxialReflectionShift_apply, cylinderAxialReflectionShift_apply]
 
 theorem cylinderAxialReflectionShift_symm_fiberPreserving (c : ℝ) :
-    CylinderFiberPreserving (cylinderAxialReflectionShift c).symm := by
+    Neck.CylinderFiberPreserving (cylinderAxialReflectionShift c).symm := by
   intro y a
   rw [cylinderAxialReflectionShift_symm_apply, cylinderAxialReflectionShift_symm_apply]
 
-theorem cylinderAxialReflectionShift_axial_fderiv (c : ℝ) (y : Cylinder) :
+theorem cylinderAxialReflectionShift_axial_fderiv (c : ℝ) (y : Neck.Cylinder) :
     fderiv ℝ (fun a : ℝ => (cylinderAxialReflectionShift c (y.1, a)).2) y.2 1 = -1 := by
   have h : (fun a : ℝ => (cylinderAxialReflectionShift c (y.1, a)).2) = fun a : ℝ => c - a := by
     funext a
@@ -73,7 +72,7 @@ theorem cylinderAxialReflectionShift_axial_fderiv (c : ℝ) (y : Cylinder) :
   simp
 
 theorem not_cylinderAxiallyIncreasing_cylinderAxialReflectionShift (c : ℝ) :
-    ¬ CylinderAxiallyIncreasing (cylinderAxialReflectionShift c) := by
+    ¬ Neck.CylinderAxiallyIncreasing (cylinderAxialReflectionShift c) := by
   intro h
   have hpos := h (DifferentialGeometry.Topology.sphereTwoNorth, (0 : ℝ))
     (by rw [cylinderAxialReflectionShift_source]; exact Set.mem_univ _)
@@ -81,30 +80,30 @@ theorem not_cylinderAxiallyIncreasing_cylinderAxialReflectionShift (c : ℝ) :
   norm_num at hpos
 
 theorem not_cylinderCoOriented_cylinderAxialReflectionShift (c : ℝ) :
-    ¬ CylinderCoOriented (cylinderAxialReflectionShift c) :=
+    ¬ Neck.CylinderCoOriented (cylinderAxialReflectionShift c) :=
   fun h => not_cylinderAxiallyIncreasing_cylinderAxialReflectionShift c h.2.2
 
-theorem cylinderAxialReflectionShift_trans_reflection_apply (c : ℝ) (y : Cylinder) :
-    (cylinderAxialReflectionShift c).trans cylinderAxialReflection y =
-      cylinderAxialShift (-c) y := by
+theorem cylinderAxialReflectionShift_trans_reflection_apply (c : ℝ) (y : Neck.Cylinder) :
+    (cylinderAxialReflectionShift c).trans Neck.cylinderAxialReflection y =
+      Perelman.CanonicalNeighborhood.cylinderAxialShift (-c) y := by
   rw [_root_.PartialDiffeomorph.trans_apply, cylinderAxialReflectionShift_apply,
-    cylinderAxialReflection_apply]
+    Neck.cylinderAxialReflection_apply]
   apply Prod.ext
   · rfl
-  · simp only [cylinderAxialShift]
+  · simp only [Perelman.CanonicalNeighborhood.cylinderAxialShift]
     ring
 
-theorem cylinderAxialReflectionShift_zero (y : Cylinder) :
-    cylinderAxialReflectionShift 0 y = cylinderAxialReflection y := by
-  rw [cylinderAxialReflectionShift_apply, cylinderAxialReflection_apply]
+theorem cylinderAxialReflectionShift_zero (y : Neck.Cylinder) :
+    cylinderAxialReflectionShift 0 y = Neck.cylinderAxialReflection y := by
+  rw [cylinderAxialReflectionShift_apply, Neck.cylinderAxialReflection_apply]
   simp
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 universe u
@@ -148,10 +147,10 @@ theorem TerminalCorePresentation.horn_range_not_isCompact {ε Λ : ℝ}
   exact not_isCompact_univ_halfNeckCylinder hpre
 
 theorem AdaptedHistoricalNeck.chart_apply_reflectionShift
-    {horn : NeckCylinder → ↥D.slab.terminalRegularOpen} {d h : ℝ} {k : ℕ}
-    (A : AdaptedHistoricalNeck D horn d h k) (p : neckBuffer d) :
-    A.chart (cylinderAxialReflectionShift A.shift p.1) = A.neck.chart p := by
-  rw [cylinderAxialReflectionShift_apply]
+    {horn : StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen} {d h : ℝ} {k : ℕ}
+    (A : AdaptedHistoricalNeck D horn d h k) (p : StaticCap.neckBuffer d) :
+    A.chart (DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.cylinderAxialReflectionShift A.shift p.1) = A.neck.chart p := by
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.cylinderAxialReflectionShift_apply]
   exact A.chart_eq_neck p
 
 theorem TerminalCorePresentation.component_eq_empty_of_forall_not_low {ε Λ : ℝ}
@@ -193,4 +192,4 @@ theorem TerminalCorePresentation.coreRadius_inv_sq_lt_scalar_of_not_mem_core {ε
   intro h
   exact hx (interior_subset (P.low_mem_interior_core c hc x hxc h))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

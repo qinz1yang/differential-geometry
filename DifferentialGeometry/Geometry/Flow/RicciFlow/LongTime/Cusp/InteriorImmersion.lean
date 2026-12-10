@@ -13,9 +13,7 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -24,7 +22,7 @@ universe u
 
 
 theorem hessian_clauses_of_hcvx
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t).Carrier → ℝ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
       mfderiv (𝓡 3) 𝓘(ℝ) ρ x ≠ 0 ∧
@@ -42,7 +40,7 @@ theorem hessian_clauses_of_hcvx
   · exact ((hcvx x h0.le h1).2 v hv).le
 
 theorem interior_immersion_of_strictly_convex_barrier
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -80,7 +78,7 @@ theorem interior_immersion_of_strictly_convex_barrier
     exact ⟨Q, hQ⟩
   · exact key γU q hsm hMor hγzero Q hQ z hz
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.exists_eventual_confined_morrey_disk_interior_immersion

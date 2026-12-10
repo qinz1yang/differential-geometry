@@ -12,9 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Operator
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -34,16 +33,16 @@ theorem laplacian_eq_sum_hess_of_orthonormal
       ∑ i, hessFun (I := I) g f x (e i) (e i) := by
   classical
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+    DifferentialGeometry.Geometry.Metric.exists_basis_of_metric_orthonormal
       (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
     rw [hbasis i, hbasis j]
     exact hON i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) g basis hONbasis
   rw [DifferentialGeometry.Geometry.Connection.lap_eq_hess_on
     (I := I) g hU hf hx]

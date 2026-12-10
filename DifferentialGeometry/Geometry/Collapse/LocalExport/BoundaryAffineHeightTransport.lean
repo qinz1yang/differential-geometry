@@ -29,23 +29,23 @@ noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem pieceInteriorMetric_eq_pullback :
-    pieceInteriorMetric W g ⊤ = Diffeomorph.pullbackMetricCross
+    Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (g.restrictOpen (W.pieceInterior ⊤))
       (Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.pieceInterior ⊤)).symm := by
   let U := W.pieceInterior ⊤
@@ -68,9 +68,9 @@ theorem pieceInteriorMetric_eq_pullback :
     mfderiv (𝓡 3) W.model Φ.symm x v at hcompV
   change mfderiv (𝓡 3) W.model (Subtype.val : U → W.Carrier) x w =
     mfderiv (𝓡 3) W.model Φ.symm x w at hcompW
-  have hpull := Diffeomorph.pullbackMetricCross_inner (g.restrictOpen U) Φ.symm x v w
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen U) Φ.symm x v w
   rw [SmoothRiemannianMetric.restrictOpen_inner] at hpull
-  rw [pieceInteriorMetric_inner W g ⊤ x v w, hpull]
+  rw [Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric_inner W g ⊤ x v w, hpull]
   change g.inner (x : W.Carrier) (mfderiv (𝓡 3) W.model Subtype.val x v)
     (mfderiv (𝓡 3) W.model Subtype.val x w) = g.inner (x : W.Carrier)
       (mfderiv (𝓡 3) W.model Φ.symm x v) (mfderiv (𝓡 3) W.model Φ.symm x w)
@@ -78,14 +78,14 @@ theorem pieceInteriorMetric_eq_pullback :
 
 theorem hasGeodesicEquationAt_val (γ : ℝ → W.pieceInterior ⊤) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ t)
-    (hgeo : HasGeodesicEquationAt (pieceInteriorMetric W g ⊤) γ t) :
+    (hgeo : HasGeodesicEquationAt (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) γ t) :
     HasGeodesicEquationAt g (fun s => (γ s).val) t := by
   let U := W.pieceInterior ⊤
   let Φ := Manifold.interiorAtlasDiffeomorph W.model ∞ (M := U)
   rw [pieceInteriorMetric_eq_pullback] at hgeo
-  have hmapped := geoEq_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hgeo
+  have hmapped := Geodesic.Naturality.geoEq_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hgeo
   change HasGeodesicEquationAt (g.restrictOpen U) γ t at hmapped
-  exact (VolumeComparison.boundaryOpen_geodesicEquation_iff (g := g) (U := U)
+  exact (Comparison.Volume.boundaryOpen_geodesicEquation_iff (g := g) (U := U)
     (γ := γ) (t := t) (W.model.isInteriorPoint_iff_isInteriorPoint_val.mp
       BoundarylessManifold.isInteriorPoint)).mp hmapped
 
@@ -93,7 +93,7 @@ variable (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 theorem hasGeodesicEquationAt_val_of_completion
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (γ : ℝ → W.pieceInterior ⊤) (t : ℝ) (hγ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ t)
     (hgeo : HasGeodesicEquationAt ĝ γ t)
     (hD : ENNReal.ofReal 4 < distanceToBoundary W g (γ t)) :
@@ -101,16 +101,16 @@ theorem hasGeodesicEquationAt_val_of_completion
   have hO : IsOpen {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} :=
     (isOpen_lt_distanceToBoundary W g 4).preimage continuous_subtype_val
   have hev : ∀ᶠ x in 𝓝 (γ t), ∀ v w : TangentSpace (𝓡 3) x,
-      ĝ.inner x v w = (pieceInteriorMetric W g ⊤).inner x v w := by
+      ĝ.inner x v w = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v w := by
     filter_upwards [hO.mem_nhds hD] with x hx v w
     rw [heq x (le_of_lt hx)]
   exact hasGeodesicEquationAt_val W g γ t hγ
-    ((hasGeodesicEquationAt_iff_of_metric_eventuallyEq ĝ (pieceInteriorMetric W g ⊤) hev).mp hgeo)
+    ((Geodesic.Naturality.hasGeodesicEquationAt_iff_of_metric_eventuallyEq ĝ (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) hev).mp hgeo)
 
 omit g in
 theorem mdifferentiableAt_val (x : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x :=
-  ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff x).mdifferentiableAt (by simp)
+  ((Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff x).mdifferentiableAt (by simp)
 
 omit g in
 theorem mvfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -123,19 +123,19 @@ theorem mvfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 theorem inner_mfderiv_val
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (x : W.pieceInterior ⊤) (hx : ENNReal.ofReal 4 ≤ distanceToBoundary W g x)
     (u w : TangentSpace (𝓡 3) x) :
     g.inner x (mfderiv (𝓡 3) W.model Subtype.val x u) (mfderiv (𝓡 3) W.model Subtype.val x w) =
       ĝ.inner x u w := by
-  rw [heq x hx, pieceInteriorMetric_inner W g ⊤ x u w]
+  rw [heq x hx, Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric_inner W g ⊤ x u w]
 
 variable {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem abs_mvfderiv_height_completion_le (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (i : Fin P.cusp.count) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0)
     (h98 : p.2.val 0 ≤ 98) (x : W.pieceInterior ⊤) (hx : x.val = (P.cusp.collar i).toFun p)
     (hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x) (u : TangentSpace (𝓡 3) x) :
@@ -151,7 +151,7 @@ theorem abs_mvfderiv_height_completion_le (P : BoundaryCollar W g K A w₀ ε)
 theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (i : Fin P.cusp.count) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0)
     (h98 : p.2.val 0 ≤ 98) (x : W.pieceInterior ⊤) (hx : x.val = (P.cusp.collar i).toFun p)
     (hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x) (a : ℝ) {R : ℝ} (hR : 0 < R)
@@ -169,7 +169,7 @@ theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollar W g K A w₀
 theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (i : Fin P.cusp.count) {R a : ℝ} (hR : 0 < R) (c : ℝ → W.pieceInterior ⊤) (ℓ : ℝ)
     (hℓ : 0 < ℓ) (hc : ∀ t ∈ Icc 0 ℓ, ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ c t)
     (hgeo : ∀ t ∈ Icc 0 ℓ, HasGeodesicEquationAt ĝ c t)
@@ -195,7 +195,7 @@ theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ 
     hp.trans (congrArg (fun y : W.pieceInterior ⊤ => y.val) hx0).symm
   have hIcc : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), t ∈ Icc 0 ℓ := fun t ht => by rwa [zero_add] at ht
   have hvalc : ContMDiff (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
-    (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
+    (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
   have hc' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 cW t := fun t ht =>
     ((hvalc (c t)).comp t (hc t (hIcc t ht))).of_le (by simp)
   have hgeo' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), HasGeodesicEquationAt g cW t :=
@@ -243,7 +243,7 @@ theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ 
 
 theorem distanceToBoundary_gt_of_metric_eq_on_ge_four [ConnectedSpace W.Carrier]
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -313,7 +313,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     intrinsicGeodesic_mfderiv_zero gR hnR x w, fun t => ?_, fun t ht => ?_⟩
   · exact (DifferentialGeometry.Geometry.isGeodesic_scaleMetric_iff (R⁻¹ ^ 2) (pow_pos hRi 2)).mp
       (intrinsicGeodesic_isGeodesic gR hnR x w) t
-  · have h := intrinsicGeodesic_speedSq_eq gR hnR x w t
+  · have h := Exponential.intrinsicGeodesic_speedSq_eq gR hnR x w t
     change R⁻¹ ^ 2 * g.inner _ _ _ = R⁻¹ ^ 2 * g.inner x w w at h
     have hw' : R⁻¹ ^ 2 * g.inner x w w = 1 := hw
     rw [hw'] at h
@@ -324,7 +324,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) (intrinsicGeodesic gR hnR x w) t 1)) := by
             rw [← mul_assoc, hR2, one_mul]
       _ = R ^ 2 := by rw [h, mul_one]
-  · have h := intrinsicGeodesic_riemannianEDist_le gR hnR x w ht
+  · have h := Exponential.intrinsicGeodesic_riemannianEDist_le gR hnR x w ht
     rw [intrinsicGeodesic_zero, ← IsRiemannianManifold.out, hw, Real.sqrt_one, one_mul,
       sub_zero, @edist_dist X mR.toPseudoMetricSpace] at h
     have h' := (ENNReal.ofReal_le_ofReal_iff ht).mp h
@@ -337,7 +337,7 @@ end Rescaled
 theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <

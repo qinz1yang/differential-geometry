@@ -30,21 +30,22 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
 public section
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -62,7 +63,7 @@ theorem exists_minimal_twisted_geodesic_with_return_det_eq
       IsGeodesic (I := I) g γ ∧ γ L = F (γ 0) ∧
       (∀ t, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1) ∧
       curveEnergy (I := I) g γ 0 L = L ∧
-      (∀ c, SmoothNearInterval (I := I) c L → IsTwistedPath F L c →
+      (∀ c, Comparison.SmoothNearInterval (I := I) c L → Comparison.IsTwistedPath F L c →
         L ≤ curveEnergy (I := I) g c 0 L) ∧
       (((F.mfderivToContinuousLinearEquiv (by decide) (γ 0)).toLinearEquiv.trans
         (parallelTransportLinearEquivOnIcc (I := I) g γ (hγ.of_le (by decide)) hL).symm).toLinearMap.det =
@@ -92,11 +93,11 @@ theorem exists_minimal_twisted_geodesic_with_return_det_eq
     filter_upwards [Ioo_mem_nhds (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num)] with s hs
     change curveEnergy (I := I) g (fun t => f (0, t)) 0 L ≤ _
     rw [hc, hE]
-    exact hmin _ (smoothNearInterval_slice (isOpen_univ.prod isOpen_Ioo) hstrip hf hs) (ht s)
+    exact hmin _ (Comparison.smoothNearInterval_slice (isOpen_univ.prod isOpen_Ioo) hstrip hf hs) (ht s)
   have hsmooth := curveEnergy_contDiffOn_of_smooth_near_strip g f hL.le
     (isOpen_univ.prod isOpen_Ioo) hstrip hf
   have hcont := hsmooth.continuousOn.continuousAt
     (Ioo_mem_nhds (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num))
   exact (not_lt_of_ge (DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin hlocal hcont)) hneg
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic

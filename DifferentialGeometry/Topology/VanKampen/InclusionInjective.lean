@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Topology ContinuousMap
 
 universe u v

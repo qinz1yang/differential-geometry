@@ -17,26 +17,16 @@ import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Re
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
+open Bundle Manifold Set Filter MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -55,55 +45,55 @@ theorem lowerScaleZerothSecondOrderTerms_eq_raw_commutator_decomposition
       ccTensorBilin (I := I) g T x v w =
         ccTensorBilin (I := I) g T x w v)
     {delta : Real} (hdelta_lt : delta < 1)
-    (hdelta : gFibreOpBound (I := I) (M := M) g
+    (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+    (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) delta) :
     let P0 := ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g g_bg T 0
       hdelta_lt hdelta hdelta_lt hdeltaZ
     let P2 := rhsTopPathIntegral (I := I) (M := M) g T 0
       hdelta_lt hdelta hdelta_lt hdeltaZ
-    let R0 := rhsDecomposition0Int (I := I) (M := M) g g_bg T
+    let R0 := Intrinsic.DeTurck.RHS.Decomposition.rhsDecomposition0Int (I := I) (M := M) g g_bg T
       hdelta_lt hdelta hdeltaZ
     let Q := fun U : SmoothCcTensor g 0 2 =>
-      ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T U hdelta_lt
-        hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
+      Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T U hdelta_lt
+        hdelta hdeltaZ Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps
     let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
     let B02 :=
       oneMinusConnLapSmooth (I := I) g 0 2
-          (operatorFieldApply (I := I) (M := M) g 2 2 P0 T) +
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 P0 T) +
         (oneMinusConnLapSmooth (I := I) g 0 2
-            (operatorFieldApply (I := I) (M := M) g 4 2 P2
-              (iteratedCovGrad (I := I) g 0 2 2 T)) -
-          operatorFieldApply (I := I) (M := M) g 4 2 P2
-            (iteratedCovGrad (I := I) g 0 2 2 LT))
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 P2
+              (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T)) -
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 P2
+            (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 LT))
     let PairComm :=
       oneMinusConnLapSmooth (I := I) g 0 2
-          (operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T) -
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T -
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT +
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T) -
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T -
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT +
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
     let RawComm :=
       oneMinusConnLapSmooth (I := I) g 0 2
-          (operatorFieldApply (I := I) (M := M) g 2 2 R0 T) + PairComm
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 R0 T) + PairComm
     let TopComm :=
       oneMinusConnLapSmooth (I := I) g 0 2
-          (operatorFieldApply (I := I) (M := M) g 4 2 P2
-            (iteratedCovGrad (I := I) g 0 2 2 T)) -
-        operatorFieldApply (I := I) (M := M) g 4 2 P2
-          (iteratedCovGrad (I := I) g 0 2 2 LT)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 P2
+            (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T)) -
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 P2
+          (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 LT)
     B02 =
       RawComm + TopComm +
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT -
-        operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T := by
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT -
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T := by
   classical
   dsimp only
-  rw [low_order_path_integral_eq_decomposition_add_edge_pairing (I := I) (M := M) g g_bg T hTsymm
+  rw [Intrinsic.DeTurck.RHS.Decomposition.low_order_path_integral_eq_decomposition_add_edge_pairing (I := I) (M := M) g g_bg T hTsymm
     hdelta_lt hdelta hdeltaZ]
   rw [oneMinusConn_add (I := I) (M := M) g 0 2]
   module
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 
 end

@@ -14,9 +14,8 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Toponogov
 
 private theorem sqrt_mul_gt_fourteen {a d : ℝ} (ha : 0 < a) (hd : 0 ≤ d)
@@ -40,9 +39,9 @@ private theorem side_le_of_scaled_separation {Q s a b c : ℝ} (hQ : 0 < Q)
   have hh := mul_le_mul_of_nonneg_left hmin (mul_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hs)
   linarith only [hh, hgap]
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M]
-  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
   (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
   (hsec : HasNonnegativeSectionalCurvature g)
   {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))
@@ -182,14 +181,13 @@ theorem exists_card_bound_of_separated_radial_segments
 end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Toponogov
 
 theorem totallyBounded_limiting_directions_of_convergent_neck_separators
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    [SigmaCompactSpace M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     (hsec : HasNonnegativeSectionalCurvature g)
     {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))
@@ -210,7 +208,7 @@ theorem totallyBounded_limiting_directions_of_convergent_neck_separators
     {ι : Type*} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M))
     (hL : ∀ i, 0 < L i) (hLr : ∀ i, L i < r / 3) (hzero : ∀ i, gamma i 0 = q)
     (hdist : ∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
-    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) :
+    (K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) :
     let _ := K.metricSpace
     TotallyBounded (univ : Set (Quotient K.setoid)) := by
   classical

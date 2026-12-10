@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff ENNReal
 
@@ -24,8 +23,7 @@ open scoped NNReal Manifold ContDiff ENNReal
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff ENNReal
 
@@ -33,7 +31,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem exists_backwardPointTrace_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+private theorem exists_backwardPointTrace_of_scalarBound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -166,7 +164,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_backwardPointTrace_isTracedRegion_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardPointTrace_isTracedRegion_of_scalarBound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)

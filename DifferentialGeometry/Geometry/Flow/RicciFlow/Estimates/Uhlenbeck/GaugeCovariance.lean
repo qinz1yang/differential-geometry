@@ -35,8 +35,8 @@ theorem ricci_ode_inner_self_eq_initial
     (x : M) (Z : ℝ → TangentSpace I x)
     (hZ : ∀ t ∈ J, HasDerivWithinAt Z (ricciSharp (I := I) (g t) x (Z t)) J t) :
     ∀ t ∈ J, (g t).inner x (Z t) (Z t) = (g t₀).inner x (Z t₀) (Z t₀) := by
-  let _ : NormedAddCommGroup (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedAddCommGroup x
-  let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
+  let _ : NormedAddCommGroup (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
+  let _ : NormedSpace ℝ (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   exact DifferentialGeometry.Analysis.ODE.inner_eq_initial_of_hasDerivWithinAt_selfAdjoint
     hJ ht₀ (fun t ht v w => by
       have hricci : ((g t).inner x) (ricciSharp (I := I) (g t) x v) w =
@@ -54,8 +54,8 @@ theorem ricci_ode_unique_on_interval
     (hZ : ∀ t ∈ J, HasDerivWithinAt Z (ricciSharp (I := I) (g t) x (Z t)) J t)
     (hW : ∀ t ∈ J, HasDerivWithinAt W (ricciSharp (I := I) (g t) x (W t)) J t)
     (hinit : Z t₀ = W t₀) : Set.EqOn Z W J := by
-  let _ : NormedAddCommGroup (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedAddCommGroup x
-  let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
+  let _ : NormedAddCommGroup (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
+  let _ : NormedSpace ℝ (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   exact DifferentialGeometry.Analysis.ODE.eqOn_of_hasDerivWithinAt_selfAdjoint
     hJ ht₀ (fun t ht v hv => (g t).pos x v hv)
     (fun t ht v w => by

@@ -14,9 +14,9 @@ noncomputable section
 open Bundle Set Function Module Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u
@@ -66,7 +66,7 @@ theorem kleinTheta_coords_eq {x : S3}
         (kleinT (modelAnnulusPoint (lensPair x)))) =
     (modelFibrePoint (lensPair x), modelAnnulusPoint (lensPair x))
   rw [Complex.coe_toCircle_circleArg hz, Complex.coe_toCircle_circleArg hu, kleinU_kleinT hu,
-    DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein.norm_modelFibrePoint hx, Complex.ofReal_one, div_one]
+    DifferentialGeometry.Geometry.Collapse.ZeroModel.norm_modelFibrePoint hx, Complex.ofReal_one, div_one]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
@@ -87,12 +87,11 @@ theorem abs_kleinT_le_one {x : S3} (hq : bundleQuartic (lensPair x) ≤ 0) :
   rw [joukowski_modelAnnulusPoint hab]
   exact (bundleQuartic_nonpos_iff hab).mp hq
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+end DifferentialGeometry.Geometry.Collapse.ZeroModel
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.VectorBundle
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u
@@ -115,10 +114,10 @@ theorem nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map
     (hνneg : ∀ x y : AddCircle (1 : ℝ),
       ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) :
-    letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-    Nonempty (Diffeomorph DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.model (morseModelWithCornersHalfSpace 2)
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.Carrier {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞) := by
-  let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    letI := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    Nonempty (Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleCarrier.{u}.model (morseModelWithCornersHalfSpace 2)
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleCarrier.{u}.Carrier {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞) := by
+  let := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   have hF := Module.finrank_eq_one_of_finrank_prod_eq_three hd
   have hneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩ := fun p => hνneg p.1 p.2
   obtain ⟨φ, hφ, hφs⟩ := exists_contMDiff_rankOneDescend hF ν hν hνS hνinj hνsurj kleinDeck hneg
@@ -181,20 +180,20 @@ theorem exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map
     (hνneg : ∀ x y : AddCircle (1 : ℝ),
       ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) :
-    letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    letI := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ z).val = 0 := by
-  let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-  let := normClosedDiscBundle_isManifold (IB := 𝓡 2) (V := V) hd 1 one_pos
+        {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ z).val = 0 := by
+  let := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundle_isManifold (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨D⟩ := nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map.{u} hd ν hν hνS hνinj
     hνsurj hνneg hνloc
   let Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-      {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞ := D.symm
+      {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞ := D.symm
   refine ⟨Φ, fun z => ?_⟩
   have h1 : (morseModelWithCornersHalfSpace 2).IsBoundaryPoint z ↔ ‖z.val.2‖ = 1 :=
-    normClosedDiscBundle_boundary_iff (IB := 𝓡 2) hd 1 one_pos z
-  rw [← h1, ← DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
+    DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundle_boundary_iff (IB := 𝓡 2) hd 1 one_pos z
+  rw [← h1, ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
   exact (Φ.isLocalDiffeomorph z).isBoundaryPoint_iff (by simp)
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Collapse.ZeroModel.VectorBundle

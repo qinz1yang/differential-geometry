@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -2124,14 +2124,14 @@ private def sphereCutKernelQuotientHomeomorph (c : SphereCutSignedCollars W)
 def sphereCutRetainedCollar (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    {n : ℕ} (E : BoundaryTori W n) (i : Fin n) :
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (i : Fin n) :
     PartialDiffeomorph halfCollarModel (sphereCutCarrier c hs hd).model
       (Torus × EuclideanHalfSpace 1) (sphereCutCarrier c hs hd).Carrier ∞ :=
   (E.collar i).trans (sphereCutAmbientPartialDiffeomorph c hs hd)
 
 theorem sphereCutOldPoint_offZero (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target)
     (i : Fin n) {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ (E.collar i).source) :
     E.collar i p ∉ sphereCutAmbientZero c := by
@@ -2146,7 +2146,7 @@ theorem sphereCutOldPoint_offZero (c : SphereCutSignedCollars W)
 theorem sphereCutRetainedCollar_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n) :
     (sphereCutRetainedCollar c hs hd E i).source = halfCollarSource := by
   ext p
@@ -2161,7 +2161,7 @@ theorem sphereCutRetainedCollar_source (c : SphereCutSignedCollars W)
 theorem sphereCutRetainedCollar_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     sphereCutFold c (sphereCutRetainedCollar c hs hd E i p) = E.collar i p :=
@@ -2171,9 +2171,9 @@ theorem sphereCutRetainedCollar_fold (c : SphereCutSignedCollars W)
 def sphereCutRetainedTori (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) :
-    BoundaryTori (sphereCutCarrier c hs hd) n where
+    Geometrization.GraphPresentation.BoundaryTori (sphereCutCarrier c hs hd) n where
   collar := sphereCutRetainedCollar c hs hd E
   source_eq := sphereCutRetainedCollar_source c hs hd E havoid
   boundary_zero i t := by
@@ -2246,7 +2246,7 @@ private theorem sphereCutFullCollar_opposite_disjoint (c : SphereCutSignedCollar
 theorem sphereCutRetained_full_disjoint (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n)
     (j : Fin 1) (b : Bool) :
     Disjoint (sphereCutRetainedCollar c hs hd E i).target
@@ -2278,7 +2278,7 @@ theorem sphereCutRetainedTori_exhaust (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (hI : ∀ j, (c j).target ⊆ W.interior)
-    {n : ℕ} (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) :
     (sphereCutCarrier c hs hd).model.boundary (sphereCutCarrier c hs hd).Carrier =
       (sphereCutRetainedTori c hs hd E havoid).image ∪
@@ -2336,7 +2336,7 @@ def sphereCutMixedBoundary (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (hI : ∀ j, (c j).target ⊆ W.interior)
-    {n : ℕ} (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) :
     MixedBoundaryCertificate (sphereCutCarrier c hs hd) where
   torusCount := n
@@ -2364,7 +2364,7 @@ theorem exists_sphereCutCarrier
     (d : PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
     (hs : d.source = sphereSignedCollarSource) (hI : d.target ⊆ W.interior)
-    {n : ℕ} (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (havoid : ∀ i, Disjoint (E.collar i).target d.target) :
     ∃ (C : CompactCarrier.{u}) (B : MixedBoundaryCertificate C)
       (hn : B.torusCount = n) (h2 : B.sphereCount = 2) (fold : C.Carrier → W.Carrier),

@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 section General
 
@@ -24,20 +24,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem SmoothDisk.contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
+theorem contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => u.map (diskBoundary (t : Surgery.Topology.Circle))) := by
+      (fun t : ℝ => u.map (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
   have h := (u.contMDiffOn_extension).comp_contMDiff contMDiff_diskBoundary_coe
-    (fun t => (diskBoundary (t : Surgery.Topology.Circle)).property)
+    (fun t => (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).property)
   exact h.congr fun t =>
-    (diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
+    (DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).symm
 
 end General
 
 section EuclideanLine
 
-open Surgery.Topology
 
 end EuclideanLine
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk

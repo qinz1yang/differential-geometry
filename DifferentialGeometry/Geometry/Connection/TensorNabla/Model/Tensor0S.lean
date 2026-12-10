@@ -23,14 +23,14 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnec
 
 public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Model
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -54,7 +54,7 @@ theorem covariantDeriv_tensor0SModelAt_apply_slots {s : ℕ}
       dα_X slots -
         ∑ a : Fin s, α (Function.update slots a (ΓX (slots a))) := by
   classical
-  unfold covariantDerivTensor0SModelAt lieDerivCorrection substituteArg
+  unfold covariantDerivTensor0SModelAt LieDerivative.lieDerivCorrection LieDerivative.substituteArg
   simp only [sub_apply, sum_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
   congr 1
@@ -82,11 +82,11 @@ theorem lieDeriv_correctionL_apply_slots {s : ℕ}
     (ΓX : E →L[𝕜] E)
     (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
     (slots : Fin s → E) :
-    (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α) slots =
+    (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α) slots =
       ∑ a : Fin s, α (Function.update slots a (ΓX (slots a))) := by
   classical
-  rw [lieDeriv_correctionL_apply]
-  unfold lieDerivCorrection substituteArg
+  rw [LieDerivative.lieDeriv_correctionL_apply]
+  unfold LieDerivative.lieDerivCorrection LieDerivative.substituteArg
   simp only [sum_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -215,5 +215,5 @@ end ModelCovariantDerivative
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Model

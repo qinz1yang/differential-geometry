@@ -15,8 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -99,7 +98,7 @@ theorem tensor0S_eq_zero_iff_vec2 {x : M}
     rw [h]
     simp
   · intro h
-    refine ext0S_basis (I := I) (𝕜 := Real) (s := 2) (x := x)
+    refine Coordinates.ext0S_basis (I := I) (𝕜 := Real) (s := 2) (x := x)
       (Module.finBasis Real (TangentSpace I x)) ?_
     intro slots
     have hslots :
@@ -108,7 +107,7 @@ theorem tensor0S_eq_zero_iff_vec2 {x : M}
             (Module.finBasis Real (TangentSpace I x) (slots 1)) := by
       funext a
       fin_cases a <;> rfl
-    rw [component0S_apply, hslots, h]
+    rw [Coordinates.component0S_apply, hslots, h]
     simp
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in

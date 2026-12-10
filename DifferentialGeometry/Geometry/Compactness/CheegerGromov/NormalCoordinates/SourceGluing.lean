@@ -14,7 +14,7 @@ universe u uE uH
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -24,15 +24,15 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-namespace IntrinsicBallChart
+
 
 variable {ι : Type uE} (g : SmoothRiemannianMetric I M)
   (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -146,9 +146,9 @@ theorem coreHomeomorphUnion_symm_apply (i : ι) (z : Metric.ball (0 : E) (ρ / 1
   rw [Homeomorph.apply_symm_apply]
   exact Subtype.ext (coreHomeomorphUnion_ι g hEnorm x hρ c near hnear i z).symm
 
-end IntrinsicBallChart
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 

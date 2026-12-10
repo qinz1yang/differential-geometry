@@ -10,28 +10,23 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices
-  lowerAllUpperIndices_apply riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
-  tensorInnerPointwise_0s_domDomCongr)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise_0s_domDomCongr)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 section NormedSpaceModel
 
@@ -94,15 +89,15 @@ def covDerivUnitModel (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) (v : TangentSpace I x) : Tensor0SModel s ℝ E :=
   Tensor0SSpace.toModel
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-      tensorCovDerivAt (I := I) (M := M) g 0 s W x
+      CovariantGradient.tensorCovDerivAt (I := I) (M := M) g 0 s W x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v))
-      (unitTensor (I := I) (M := M) x))
+      (UnitModel.unitTensor (I := I) (M := M) x))
 
 private def unitEvalSection (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) : Π y : M, Tensor0SSpace s I y :=
   fun y =>
     (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from W.toSection y)
-      (unitTensor (I := I) (M := M) y)
+      (UnitModel.unitTensor (I := I) (M := M) y)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -112,10 +107,10 @@ private lemma covDerivUnitModel_eq_tensor0SCovariantDerivative
     (W : SmoothCcTensor g 0 s) (x : M) (v : TangentSpace I x) :
     covDerivUnitModel (I := I) (M := M) g s W x v =
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (unitEvalSection (I := I) (M := M) g s W) x v) := by
-  rw [covDerivUnitModel, tensorCovDerivAt_def,
+  rw [covDerivUnitModel, CovariantGradient.tensorCovDerivAt_def,
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
   congr 1
   exact DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq
@@ -383,7 +378,7 @@ private lemma unitEvalSection_tensorSectionMDiffAt
     (W.toSection.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
   have hv : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
       (fun z : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun w : M => Tensor0SSpace 0 I w) z (unitTensor (I := I) (M := M) z)) x :=
+        (E := fun w : M => Tensor0SSpace 0 I w) z (UnitModel.unitTensor (I := I) (M := M) z)) x :=
     (DifferentialGeometry.Geometry.Connection.contMDiff_unitZeroSection
       (I := I) (M := M)).contMDiffAt.mdifferentiableAt (by simp)
   exact MDifferentiableAt.clm_bundle_apply (b := id) hHom hv
@@ -434,10 +429,10 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     (hŝ' : DifferentialGeometry.Geometry.Connection.TensorSectionMDiffAt (I := I) (s + 1) ŝ' x)
     (hrel : ∀ y : M, ŝ' y = permuteTensor0S (I := I) (M := M) σ (ŝ y)) :
     (show Tensor0SSpace (s + 1) I x from
-        Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+        TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ' x v) =
       permuteTensor0S (I := I) (M := M) σ
-        (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x v) := by
   classical
   have hx_good : x ∈ DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet (I := I) x :=
@@ -445,29 +440,29 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
   have hxE : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_mem_baseSet hx_good
   have hframe : ∀ i : Fin (Module.finrank ℝ E),
-      (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ' x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) =
         permuteTensor0S (I := I) (M := M) σ
-          ((Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+          ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)) := by
     intro i
     have hXi_at := DifferentialGeometry.Geometry.Connection.chartBasisVec_alpha_mdifferentiableAt
         (I := I) x i hx_good
     rw [←
       DifferentialGeometry.Geometry.Connection.chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       (I := I) (M := M) g x s ŝ'
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i)
       hx_good hŝ' hXi_at]
     rw [show ŝ' = (fun y => permuteTensor0S (I := I) (M := M) σ (ŝ y))
         from funext hrel]
     rw [chartTensor0SCovariantDerivative_succ_domDomCongr (I := I) s g σ x ŝ
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i) hx_good]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i) hx_good]
     rw
       [chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       (I := I) (M := M) g x s ŝ
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i)
       hx_good hŝ hXi_at]
   conv_lhs => rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_recompose
     (I := I) x hxE v, map_sum]
@@ -475,11 +470,11 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     (I := I) x hxE v, map_sum]
   simp_rw [map_smul]
   rw [permuteTensor0S_finsum_smul σ
-    (fun i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    (fun i => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x v)) i)
-    (fun i => (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+    (fun i => (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x))]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x))]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe i]
 
@@ -489,8 +484,8 @@ omit [I.Boundaryless] in
 theorem tensorCovDerivAt_unit_toModel_domDomCongr_of_section
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
-    (hSS' : ∀ y : M, unitModel (I := I) (M := M) g s S' y =
-      ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g s S y))
+    (hSS' : ∀ y : M, UnitModel.unitModel (I := I) (M := M) g s S' y =
+      ContinuousMultilinearMap.domDomCongr σ (UnitModel.unitModel (I := I) (M := M) g s S y))
     (x : M) (v : TangentSpace I x) :
     covDerivUnitModel (I := I) (M := M) g s S' x v =
       ContinuousMultilinearMap.domDomCongr σ
@@ -503,7 +498,7 @@ theorem tensorCovDerivAt_unit_toModel_domDomCongr_of_section
         (unitEvalSection (I := I) (M := M) g s S y) := by
     intro y
     have h := hSS' y
-    rw [unitModel, unitModel] at h
+    rw [UnitModel.unitModel, UnitModel.unitModel] at h
     apply Tensor0SSpace.toModel_injective
     change Tensor0SSpace.toModel (unitEvalSection (I := I) (M := M) g s S' y) =
       Tensor0SSpace.toModel (permuteTensor0S (I := I) (M := M) σ
@@ -524,12 +519,12 @@ theorem tensorCovDerivAt_unit_toModel_domDomCongr_of_section
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     exact congrArg _ (Subsingleton.elim _ _)
   · change (show Tensor0SSpace (s + 1) I x from
-        Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+        TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (unitEvalSection (I := I) (M := M) g (s + 1) S') x v) =
       ContinuousMultilinearMap.domDomCongr σ
         (show Tensor0SSpace (s + 1) I x from
-          Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
+          TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (unitEvalSection (I := I) (M := M) g (s + 1) S) x v)
     exact tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) s g σ
@@ -544,27 +539,27 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.B
 private lemma unitModel_covGrad_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → TangentSpace I x) :
-    unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =
+    UnitModel.unitModel (I := I) (M := M) g (s + 1) (CovariantGradient.covGrad (I := I) (M := M) g 0 s W) x v =
       covDerivUnitModel (I := I) (M := M) g s W x (v 0) (Matrix.vecTail v) := by
-  rw [unitModel, covDerivUnitModel]
-  exact covGrad_toSection_apply_eval (I := I) (M := M) g 0 s W x
-    (unitTensor (I := I) (M := M) x) v
+  rw [UnitModel.unitModel, covDerivUnitModel]
+  exact CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g 0 s W x
+    (UnitModel.unitTensor (I := I) (M := M) x) v
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_iteratedCovGrad_unit_toModel_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
-    (hSS' : ∀ y : M, unitModel (I := I) (M := M) g s S' y =
-      ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g s S y))
+    (hSS' : ∀ y : M, UnitModel.unitModel (I := I) (M := M) g s S' y =
+      ContinuousMultilinearMap.domDomCongr σ (UnitModel.unitModel (I := I) (M := M) g s S y))
     (i : ℕ) :
     ∃ σ' : Equiv.Perm (Fin (s + i)),
-      ∀ x : M, unitModel (I := I) (M := M) g (s + i)
+      ∀ x : M, UnitModel.unitModel (I := I) (M := M) g (s + i)
           (show SmoothCcTensor g 0 (s + i) from
-            iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') x =
+            CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') x =
         ContinuousMultilinearMap.domDomCongr σ'
-          (unitModel (I := I) (M := M) g (s + i)
+          (UnitModel.unitModel (I := I) (M := M) g (s + i)
             (show SmoothCcTensor g 0 (s + i) from
-              iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S) x) := by
+              CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S) x) := by
   induction i with
   | zero => exact ⟨σ, hSS'⟩
   | succ i ih =>
@@ -572,22 +567,22 @@ theorem exists_iteratedCovGrad_unit_toModel_domDomCongr
     refine ⟨Equiv.Perm.decomposeFin.symm (0, σ'), fun x => ?_⟩
     apply ContinuousMultilinearMap.ext
     intro v
-    change unitModel (I := I) (M := M) g (s + i + 1)
-        (covGrad (I := I) (M := M) g 0 (s + i)
-          (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S')) x v =
+    change UnitModel.unitModel (I := I) (M := M) g (s + i + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 (s + i)
+          (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S')) x v =
       ContinuousMultilinearMap.domDomCongr (Equiv.Perm.decomposeFin.symm (0, σ'))
-        (unitModel (I := I) (M := M) g (s + i + 1)
-          (covGrad (I := I) (M := M) g 0 (s + i)
-            (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)) x) v
+        (UnitModel.unitModel (I := I) (M := M) g (s + i + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 (s + i)
+            (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)) x) v
     rw [unitModel_covGrad_apply (I := I) (M := M) g (s + i)
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') x v]
+      (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') x v]
     rw [ContinuousMultilinearMap.domDomCongr_apply,
       unitModel_covGrad_apply (I := I) (M := M) g (s + i)
-        (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S) x
+        (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S) x
         (fun k => v ((Equiv.Perm.decomposeFin.symm (0, σ')) k))]
     rw [tensorCovDerivAt_unit_toModel_domDomCongr_of_section (I := I) (M := M) g (s + i) σ'
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') hσ' x (v 0)]
+      (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)
+      (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') hσ' x (v 0)]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     have hzero : v ((Equiv.Perm.decomposeFin.symm (0, σ')) (0 : Fin (s + i + 1))) = v 0 := by
       rw [Equiv.Perm.decomposeFin_symm_apply_zero]
@@ -635,12 +630,12 @@ theorem tensorCovDerivAt_rs_toModel_domDomCongr
     (x : M) (v : TangentSpace I x) (D : Tensor0SSpace r I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          tensorCovDerivAt (I := I) (M := M) g r s Φ' x
+          CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s Φ' x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) D) =
       ContinuousMultilinearMap.domDomCongr σ
         (Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-            tensorCovDerivAt (I := I) (M := M) g r s Φ x
+            CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s Φ x
               (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) D)) := by
   classical
   obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at (I := I)
@@ -664,29 +659,29 @@ theorem tensorCovDerivAt_rs_toModel_domDomCongr
   have hurel : ∀ y : M, u' y = permuteTensor0S (I := I) (M := M) σ (u y) :=
     fun y => hrelFiber y (w y)
   have htarget :
-      Tensor0SNabla.tensor0SCovariantDerivative I M s
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) u' x v =
         permuteTensor0S (I := I) (M := M) σ
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) u x v) := by
     rcases s with _ | s'
     · have hsec : u' = u := funext fun y =>
         (hurel y).trans (permuteTensor0S_zero σ (u y))
-      exact (congrArg (fun U => Tensor0SNabla.tensor0SCovariantDerivative I M 0
+      exact (congrArg (fun U => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) U x v) hsec).trans
         (permuteTensor0S_zero σ _).symm
     · exact tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) s' g σ
         u u' x v hu_at hu'_at hurel
-  rw [tensorCovDerivAt_def (I := I) (M := M) g r s Φ' x
+  rw [CovariantGradient.tensorCovDerivAt_def (I := I) (M := M) g r s Φ' x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v),
-    tensorCovDerivAt_def (I := I) (M := M) g r s Φ x
+    CovariantGradient.tensorCovDerivAt_def (I := I) (M := M) g r s Φ x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v)]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
-  have hHL' := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
+  have hHL' := TensorNabla.TensorRS.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Φ'.toSection w x v
-  have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
+  have hHL := TensorNabla.TensorRS.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Φ.toSection w x v
-  have hsource := hrelFiber x (Tensor0SNabla.tensor0SCovariantDerivative I M r
+  have hsource := hrelFiber x (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) w x v)
   have hdiff := hHL'.trans
     ((congrArg₂ (fun a b : Tensor0SSpace s I x => a - b) htarget hsource).trans
@@ -707,18 +702,18 @@ theorem covGrad_rs_toModel_domDomCongr
     (x : M) (d : Tensor0SSpace r I x) (v : Fin (s + 1) → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (covGrad (I := I) (M := M) g r s Φ').toSection x) d)
+          (CovariantGradient.covGrad (I := I) (M := M) g r s Φ').toSection x) d)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
       ContinuousMultilinearMap.domDomCongr (Equiv.Perm.decomposeFin.symm (0, σ))
         (Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-            (covGrad (I := I) (M := M) g r s Φ).toSection x) d))
+            (CovariantGradient.covGrad (I := I) (M := M) g r s Φ).toSection x) d))
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) := by
   classical
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ' x d
+  rw [CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ' x d
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))]
   rw [ContinuousMultilinearMap.domDomCongr_apply,
-    covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ x d
+    CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ x d
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
         (v ((Equiv.Perm.decomposeFin.symm (0, σ)) k)))]
   rw [tensorCovDerivAt_rs_toModel_domDomCongr (I := I) (M := M) g r s σ Φ Φ' hrel x (v 0) d]
@@ -749,9 +744,9 @@ private lemma lowerAllUpperIndices_zero_apply_unitModel
     (lowerAllUpperIndices (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x))) u =
-      (unitModel (I := I) (M := M) g s W x) (fun j => u (Fin.natAdd 0 j)) := by
+      (UnitModel.unitModel (I := I) (M := M) g s W x) (fun j => u (Fin.natAdd 0 j)) := by
   rw [lowerAllUpperIndices_apply, separableFormAt_zero]
-  rw [unitModel, unitTensor]
+  rw [UnitModel.unitModel, UnitModel.unitTensor]
   rw [toModel_tensorRS_apply (I := I) (M := M) 0 s x (W.toSection x)
     (Tensor0SSpace.ofModel
       (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))]
@@ -762,8 +757,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma lowerAllUpperIndices_zero_domDomCongr_of_unitModel
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
-    (hSS' : ∀ y : M, unitModel (I := I) (M := M) g s S' y =
-      ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g s S y))
+    (hSS' : ∀ y : M, UnitModel.unitModel (I := I) (M := M) g s S' y =
+      ContinuousMultilinearMap.domDomCongr σ (UnitModel.unitModel (I := I) (M := M) g s S y))
     (x : M) :
     lowerAllUpperIndices (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel
@@ -790,49 +785,49 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.B
 theorem riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
-    (hSS' : ∀ y : M, unitModel (I := I) (M := M) g s S' y =
-      ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g s S y))
+    (hSS' : ∀ y : M, UnitModel.unitModel (I := I) (M := M) g s S' y =
+      ContinuousMultilinearMap.domDomCongr σ (UnitModel.unitModel (I := I) (M := M) g s S y))
     (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + i) x
         ((show SmoothCcTensor g 0 (s + i) from
-          iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x) =
+          CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + i) x
         ((show SmoothCcTensor g 0 (s + i) from
-          iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x) := by
+          CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x) := by
   obtain ⟨σ', hσ'⟩ :=
     exists_iteratedCovGrad_unit_toModel_domDomCongr (I := I) (M := M) g s σ S S' hSS' i
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 (s + i) x
-      ((iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x),
+      ((CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x),
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 (s + i) x
-      ((iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)]
+      ((CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)]
   change covariantTensorInnerPointwise (I := I) (M := M) (0 + (s + i)) g x
         (lowerAllUpperIndices (I := I) (M := M) g 0 (s + i) x
           (TensorRSSpace.toModel
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + i) I x from
-              (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x)))
+              (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x)))
         (lowerAllUpperIndices (I := I) (M := M) g 0 (s + i) x
           (TensorRSSpace.toModel
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + i) I x from
-              (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x))) =
+              (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S').toSection x))) =
       covariantTensorInnerPointwise (I := I) (M := M) (0 + (s + i)) g x
         (lowerAllUpperIndices (I := I) (M := M) g 0 (s + i) x
           (TensorRSSpace.toModel
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + i) I x from
-              (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)))
+              (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)))
         (lowerAllUpperIndices (I := I) (M := M) g 0 (s + i) x
           (TensorRSSpace.toModel
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + i) I x from
-              (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)))
+              (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S).toSection x)))
   rw [lowerAllUpperIndices_zero_domDomCongr_of_unitModel (I := I) (M := M) g (s + i) σ'
-    (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)
-    (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') hσ' x]
+    (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)
+    (CovariantGradient.iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') hσ' x]
   rw [tensorInnerPointwise_0s_domDomCongr]
 
 end NormedSpaceModel
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
 end

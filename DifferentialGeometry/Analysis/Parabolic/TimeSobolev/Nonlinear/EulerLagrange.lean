@@ -75,34 +75,34 @@ theorem timeCoeff_line
     (u v : timeH1 X T)
     (bound : ℝ → ℝ)
     (hmeas : ∀ᶠ c in nhds (0 : ℝ),
-      AEStronglyMeasurable (coeffLineLag B u v c)
+      AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineLag B u v c)
         (volume.restrict (uIoc (0 : ℝ) T)))
-    (hint : IntervalIntegrable (coeffLineLag B u v 0) volume 0 T)
-    (hdmeas : AEStronglyMeasurable (coeffLineDeriv B DB u v 0)
+    (hint : IntervalIntegrable (Calculus.Variation.EulerLagrange.coeffLineLag B u v 0) volume 0 T)
+    (hdmeas : AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0)
       (volume.restrict (uIoc (0 : ℝ) T)))
     (hbound : ∀ᵐ t ∂volume, t ∈ uIoc (0 : ℝ) T →
-      ∀ c ∈ Icc (-1 : ℝ) 1, ‖coeffLineDeriv B DB u v c t‖ ≤ bound t)
+      ∀ c ∈ Icc (-1 : ℝ) 1, ‖Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v c t‖ ≤ bound t)
     (hboundInt : IntervalIntegrable bound volume 0 T) :
-    IntervalIntegrable (coeffLineDeriv B DB u v 0) volume 0 T ∧
-      HasDerivAt (fun c : ℝ ↦ timeCoeffAction B (u + c • v))
-        (∫ t in (0 : ℝ)..T, coeffLineDeriv B DB u v 0 t) 0 := by
+    IntervalIntegrable (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0) volume 0 T ∧
+      HasDerivAt (fun c : ℝ ↦ Calculus.Variation.EulerLagrange.timeCoeffAction B (u + c • v))
+        (∫ t in (0 : ℝ)..T, Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0 t) 0 := by
   have hslice (c t : ℝ) :
-      HasDerivAt (fun z : ℝ ↦ coeffLineLag B u v z t)
-        (coeffLineDeriv B DB u v c t) c := by
+      HasDerivAt (fun z : ℝ ↦ Calculus.Variation.EulerLagrange.coeffLineLag B u v z t)
+        (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v c t) c := by
     have h := coeffQuad_line (B t) (DB t) (hB t) (hself t)
       (u.toFun t) (u.deriv t) (v.toFun t) (v.deriv t) c
-    simpa only [coeffLineLag, coeffLineDeriv, coeffForce_apply] using h
+    simpa only [Calculus.Variation.EulerLagrange.coeffLineLag, Calculus.Variation.EulerLagrange.coeffLineDeriv, Calculus.Variation.EulerLagrange.coeffForce_apply] using h
   have hparam :=
     intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
-      (F := coeffLineLag B u v) (F' := coeffLineDeriv B DB u v)
+      (F := Calculus.Variation.EulerLagrange.coeffLineLag B u v) (F' := Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v)
       (x₀ := (0 : ℝ)) (μ := volume) (s := Icc (-1 : ℝ) 1)
       (a := (0 : ℝ)) (b := T) (bound := bound)
       (Icc_mem_nhds (by norm_num) (by norm_num)) hmeas hint hdmeas hbound
       hboundInt (Eventually.of_forall fun t _ c _ ↦ hslice c t)
   refine ⟨hparam.1, ?_⟩
-  have hlineEq (c : ℝ) : timeCoeffAction B (u + c • v) =
-      ∫ t in (0 : ℝ)..T, coeffLineLag B u v c t := by
-    unfold timeCoeffAction
+  have hlineEq (c : ℝ) : Calculus.Variation.EulerLagrange.timeCoeffAction B (u + c • v) =
+      ∫ t in (0 : ℝ)..T, Calculus.Variation.EulerLagrange.coeffLineLag B u v c t := by
+    unfold Calculus.Variation.EulerLagrange.timeCoeffAction
     have hderiv : ⇑((u + c • v).deriv) =ᵐ[timeMeasure T]
         fun t ↦ u.deriv t + c • v.deriv t := by
       have hdadd : (u + c • v).deriv = u.deriv + (c • v).deriv :=
@@ -131,7 +131,7 @@ theorem timeCoeff_line
     have ht' : t ∈ Icc (0 : ℝ) T :=
       by simpa only [uIcc_of_le hT] using uIoc_subset_uIcc ht
     change inner ℝ (B t ((u + c • v).toFun t) ((u + c • v).deriv t))
-      ((u + c • v).deriv t) = coeffLineLag B u v c t
+      ((u + c • v).deriv t) = Calculus.Variation.EulerLagrange.coeffLineLag B u v c t
     rw [timeH1.toFun_add u (c • v) ht',
       timeH1.toFun_smul c v ht', hd]
     rfl
@@ -235,7 +235,7 @@ theorem timeNlin_euler
     (hgrad : ∀ t x, HasFDerivAt (V t) (innerSL ℝ (G t x)) x)
     (u : timeH1 X T)
     (hmin : IsLocalMinOn (timeNlinAction A hA C hC V)
-      (sameTimeEnds u) u) :
+      (Calculus.Variation.EulerLagrange.sameTimeEnds u) u) :
     let F : ℝ → X := fun t ↦ G t (u.toFun t)
     IntegrableOn F (Icc (0 : ℝ) T) volume ∧
       ∀ v : timeH1 X T, v.initial = 0 → v.toFun T = 0 →
@@ -249,7 +249,7 @@ theorem timeNlin_euler
     exact Set.mapsTo_univ _ _
   refine ⟨hFcont.integrableOn_Icc, ?_⟩
   intro v hv0 hvT
-  exact DifferentialGeometry.Analysis.Calculus.Variations.weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
+  exact DifferentialGeometry.Analysis.Calculus.Variation.weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
     hT.le A hA C hC hself (timeNlinPot V) u (fun t => G t (u.toFun t))
     (fun v => timeNlinPot_line hT.le V G hVcont hGcont hgrad u v)
     (by exact hmin) v hv0 hvT
@@ -275,14 +275,14 @@ variable {T : ℝ}
 def timeCoeffPot
     (B : ℝ → X → X →L[ℝ] X) (V : ℝ → X → ℝ)
     (u : timeH1 X T) : ℝ :=
-  timeCoeffAction B u + timeNlinPot V u
+  Calculus.Variation.EulerLagrange.timeCoeffAction B u + timeNlinPot V u
 
 omit [FiniteDimensional ℝ X] in
 theorem coeffForce_norm
     (DB : X →L[ℝ] (X →L[ℝ] X)) (p : X) :
-    ‖coeffForce DB p‖ ≤ ‖DB‖ * ‖p‖ ^ 2 := by
+    ‖Calculus.Variation.EulerLagrange.coeffForce DB p‖ ≤ ‖DB‖ * ‖p‖ ^ 2 := by
   rw [← (InnerProductSpace.toDual ℝ X).norm_map]
-  simp only [coeffForce, (InnerProductSpace.toDual ℝ X).apply_symm_apply]
+  simp only [Calculus.Variation.EulerLagrange.coeffForce, (InnerProductSpace.toDual ℝ X).apply_symm_apply]
   refine ContinuousLinearMap.opNorm_le_bound _
     (mul_nonneg (norm_nonneg DB) (sq_nonneg ‖p‖)) ?_
   intro w
@@ -349,37 +349,37 @@ theorem timeCoeff_line_on
         IsSelfAdjoint (B t (u.toFun t + c • v.toFun t)))
     (bound : ℝ → ℝ)
     (hmeas : ∀ᶠ c in nhds (0 : ℝ),
-      AEStronglyMeasurable (coeffLineLag B u v c)
+      AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineLag B u v c)
         (volume.restrict (uIoc (0 : ℝ) T)))
-    (hint : IntervalIntegrable (coeffLineLag B u v 0) volume 0 T)
-    (hdmeas : AEStronglyMeasurable (coeffLineDeriv B DB u v 0)
+    (hint : IntervalIntegrable (Calculus.Variation.EulerLagrange.coeffLineLag B u v 0) volume 0 T)
+    (hdmeas : AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0)
       (volume.restrict (uIoc (0 : ℝ) T)))
     (hbound : ∀ᵐ t ∂volume, t ∈ uIoc (0 : ℝ) T →
-      ∀ c ∈ Icc (-1 : ℝ) 1, ‖coeffLineDeriv B DB u v c t‖ ≤ bound t)
+      ∀ c ∈ Icc (-1 : ℝ) 1, ‖Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v c t‖ ≤ bound t)
     (hboundInt : IntervalIntegrable bound volume 0 T) :
-    IntervalIntegrable (coeffLineDeriv B DB u v 0) volume 0 T ∧
-      HasDerivAt (fun c : ℝ ↦ timeCoeffAction B (u + c • v))
-        (∫ t in (0 : ℝ)..T, coeffLineDeriv B DB u v 0 t) 0 := by
+    IntervalIntegrable (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0) volume 0 T ∧
+      HasDerivAt (fun c : ℝ ↦ Calculus.Variation.EulerLagrange.timeCoeffAction B (u + c • v))
+        (∫ t in (0 : ℝ)..T, Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v 0 t) 0 := by
   have hdiff : ∀ᵐ t ∂volume, t ∈ uIoc (0 : ℝ) T →
       ∀ c ∈ Icc (-1 : ℝ) 1,
-        HasDerivAt (fun z : ℝ ↦ coeffLineLag B u v z t)
-          (coeffLineDeriv B DB u v c t) c := by
+        HasDerivAt (fun z : ℝ ↦ Calculus.Variation.EulerLagrange.coeffLineLag B u v z t)
+          (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v c t) c := by
     filter_upwards [hB_on, hself_on] with t hBt hst
     intro ht c hc
     have h := coeffQuad_at (B t) (DB t) (u.toFun t) (u.deriv t)
       (v.toFun t) (v.deriv t) c (hBt ht c hc) (hst ht c hc)
-    simpa only [coeffLineLag, coeffLineDeriv, coeffForce_apply] using h
+    simpa only [Calculus.Variation.EulerLagrange.coeffLineLag, Calculus.Variation.EulerLagrange.coeffLineDeriv, Calculus.Variation.EulerLagrange.coeffForce_apply] using h
   have hparam :=
     intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
-      (F := coeffLineLag B u v) (F' := coeffLineDeriv B DB u v)
+      (F := Calculus.Variation.EulerLagrange.coeffLineLag B u v) (F' := Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u v)
       (x₀ := (0 : ℝ)) (μ := volume) (s := Icc (-1 : ℝ) 1)
       (a := (0 : ℝ)) (b := T) (bound := bound)
       (Icc_mem_nhds (by norm_num) (by norm_num)) hmeas hint hdmeas hbound
       hboundInt hdiff
   refine ⟨hparam.1, ?_⟩
-  have hlineEq (c : ℝ) : timeCoeffAction B (u + c • v) =
-      ∫ t in (0 : ℝ)..T, coeffLineLag B u v c t := by
-    unfold timeCoeffAction
+  have hlineEq (c : ℝ) : Calculus.Variation.EulerLagrange.timeCoeffAction B (u + c • v) =
+      ∫ t in (0 : ℝ)..T, Calculus.Variation.EulerLagrange.coeffLineLag B u v c t := by
+    unfold Calculus.Variation.EulerLagrange.timeCoeffAction
     have hderiv : ⇑((u + c • v).deriv) =ᵐ[timeMeasure T]
         fun t ↦ u.deriv t + c • v.deriv t := by
       rw [timeH1.deriv_add, timeH1.deriv_smul]
@@ -403,15 +403,15 @@ theorem timeCoeff_line_on
     have ht' : t ∈ Icc (0 : ℝ) T := by
       simpa only [uIcc_of_le hT] using uIoc_subset_uIcc ht
     change inner ℝ (B t ((u + c • v).toFun t) ((u + c • v).deriv t))
-      ((u + c • v).deriv t) = coeffLineLag B u v c t
+      ((u + c • v).deriv t) = Calculus.Variation.EulerLagrange.coeffLineLag B u v c t
     rw [timeH1.toFun_add u (c • v) ht', timeH1.toFun_smul c v ht', hd]
     rfl
   exact hparam.2.congr_of_eventuallyEq (Eventually.of_forall hlineEq)
 
 omit [FiniteDimensional ℝ X] in
 private theorem coeffForce_cont : Continuous
-    (fun q : (X →L[ℝ] (X →L[ℝ] X)) × X ↦ coeffForce q.1 q.2) := by
-  unfold coeffForce
+    (fun q : (X →L[ℝ] (X →L[ℝ] X)) × X ↦ Calculus.Variation.EulerLagrange.coeffForce q.1 q.2) := by
+  unfold Calculus.Variation.EulerLagrange.coeffForce
   fun_prop
 
 omit [FiniteDimensional ℝ X] in
@@ -437,10 +437,10 @@ theorem timeCoeff_euler
     (hscale : ∀ v, 0 < scale v)
     (lineBound : timeH1 X T → ℝ → ℝ)
     (hlineMeas : ∀ v, ∀ᶠ c in nhds (0 : ℝ),
-      AEStronglyMeasurable (coeffLineLag B u (scale v • v) c)
+      AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineLag B u (scale v • v) c)
         (volume.restrict (uIoc (0 : ℝ) T)))
     (hdlineMeas : ∀ v,
-      AEStronglyMeasurable (coeffLineDeriv B DB u (scale v • v) 0)
+      AEStronglyMeasurable (Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u (scale v • v) 0)
       (volume.restrict (uIoc (0 : ℝ) T)))
     (hB_on : ∀ v, ∀ᵐ t ∂volume, t ∈ uIoc (0 : ℝ) T →
       ∀ c ∈ Icc (-1 : ℝ) 1,
@@ -452,27 +452,27 @@ theorem timeCoeff_euler
         IsSelfAdjoint (B t (u.toFun t + c • (scale v • v).toFun t)))
     (hlineDom : ∀ v, ∀ᵐ t ∂volume, t ∈ uIoc (0 : ℝ) T →
       ∀ c ∈ Icc (-1 : ℝ) 1,
-        ‖coeffLineDeriv B DB u (scale v • v) c t‖ ≤ lineBound v t)
+        ‖Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u (scale v • v) c t‖ ≤ lineBound v t)
     (hlineInt : ∀ v, IntervalIntegrable (lineBound v) volume 0 T)
-    (hmin : IsLocalMinOn (timeCoeffPot B V) (sameTimeEnds u) u) :
+    (hmin : IsLocalMinOn (timeCoeffPot B V) (Calculus.Variation.EulerLagrange.sameTimeEnds u) u) :
     let A : ℝ → X →L[ℝ] X := fun t ↦ B t (u.toFun t)
     let F : ℝ → X := fun t ↦
-      coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t)
+      Calculus.Variation.EulerLagrange.coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t)
     IntegrableOn F (Icc (0 : ℝ) T) volume ∧
       ∀ v : timeH1 X T, v.initial = 0 → v.toFun T = 0 →
         2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
           ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) = 0 := by
   dsimp only
   have hline (v : timeH1 X T) :
-      HasDerivAt (fun c : Real ↦ timeCoeffAction B (u + c • (scale v • v)))
-        (∫ t in (0 : Real)..T, coeffLineDeriv B DB u (scale v • v) 0 t) 0 ∧
+      HasDerivAt (fun c : Real ↦ Calculus.Variation.EulerLagrange.timeCoeffAction B (u + c • (scale v • v)))
+        (∫ t in (0 : Real)..T, Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u (scale v • v) 0 t) 0 ∧
       IntervalIntegrable
-        (fun t : Real ↦ coeffLineDeriv B DB u (scale v • v) 0 t) volume 0 T := by
+        (fun t : Real ↦ Calculus.Variation.EulerLagrange.coeffLineDeriv B DB u (scale v • v) 0 t) volume 0 T := by
     let w : timeH1 X T := scale v • v
-    have hint : IntervalIntegrable (coeffLineLag B u w 0) volume 0 T := by
+    have hint : IntervalIntegrable (Calculus.Variation.EulerLagrange.coeffLineLag B u w 0) volume 0 T := by
       refine hactInt.congr ?_
       intro t _
-      simp only [coeffLineLag, w, zero_smul, add_zero]
+      simp only [Calculus.Variation.EulerLagrange.coeffLineLag, w, zero_smul, add_zero]
     have h := timeCoeff_line_on hT.le B DB u w
       (by simpa only [w] using hB_on v)
       (by simpa only [w] using hself_on v)
@@ -487,14 +487,14 @@ theorem timeCoeff_euler
           inner Real (G t (u.toFun t)) ((scale v • v).toFun t)) 0 :=
     timeNlinPot_line hT.le V G hVcont hGcont hgrad u (scale v • v)
   have hmin' : IsLocalMinOn
-      (fun w => timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
-      (sameTimeEnds u) u := by
-    change IsLocalMinOn (timeCoeffPot B V) (sameTimeEnds u) u
+      (fun w => Calculus.Variation.EulerLagrange.timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
+      (Calculus.Variation.EulerLagrange.sameTimeEnds u) u := by
+    change IsLocalMinOn (timeCoeffPot B V) (Calculus.Variation.EulerLagrange.sameTimeEnds u) u
     exact hmin
   have hFint : IntegrableOn
-      (fun t => coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t))
+      (fun t => Calculus.Variation.EulerLagrange.coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t))
       (Icc (0 : Real) T) volume := by
-    let Fc : Real → X := fun t ↦ coeffForce (DB t (u.toFun t)) (u.deriv t)
+    let Fc : Real → X := fun t ↦ Calculus.Variation.EulerLagrange.coeffForce (DB t (u.toFun t)) (u.deriv t)
     let Fp : Real → X := fun t ↦ G t (u.toFun t)
     have hFcMeas : AEStronglyMeasurable Fc (timeMeasure T) := by
       have hp : AEStronglyMeasurable
@@ -524,7 +524,7 @@ theorem timeCoeff_euler
   constructor
   · exact hFint
   · intro v hv0 hvT
-    exact (DifferentialGeometry.Analysis.Calculus.Variations.weak_eulerLagrange_of_isLocalMin_coefficientPotential
+    exact (DifferentialGeometry.Analysis.Calculus.Variation.weak_eulerLagrange_of_isLocalMin_coefficientPotential
       hT B DB V G u hA C hC hDBm D hD hGcont v hv0 hvT (scale v) (hscale v)
       (hline v).1 (hline v).2 (hpot v) hmin').2
 

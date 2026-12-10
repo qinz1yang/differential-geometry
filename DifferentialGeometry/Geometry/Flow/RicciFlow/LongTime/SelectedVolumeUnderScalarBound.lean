@@ -11,9 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Bishop
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -22,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem selected_volume
-    (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    (hboot : ∀ (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
       (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -43,7 +42,7 @@ theorem selected_volume
           riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
             ENNReal.ofReal R0 →
-          ∀ w : TangentSpace ThreeModel z,
+          ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
@@ -52,7 +51,7 @@ theorem selected_volume
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
     (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K w : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0),
@@ -66,7 +65,7 @@ theorem selected_volume
               ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
                   (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
                 SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+            ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ top),
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (s : ℝ) < v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -79,13 +78,13 @@ theorem selected_volume
             (15 * r0 / 32),
         ∀ ρ : ℝ, 0 < ρ → ρ ≤ 17 * r0 / 32 →
           ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 * ρ ^ 3 / Real.exp (25 / 16)) ≤
-            ballVolume (H.stageMetric (H.activeStage s) s) x ρ := by
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage s) s) x ρ := by
   obtain ⟨τw, hτw, hτw1, hW⟩ := window_volume hboot C₀ B₀ hC₀ hB₀
   refine ⟨τw, hτw, hτw1, ?_⟩
   intro H top x0 r0 τ K w a hat X hw hr0 hτ hτ0 ha hSF hsec hvol s has hst hgood x hx ρ hρ hρr
   have hsecs := hsec s has hst
   have hquarter : ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-      ballVolume (H.stageMetric (H.activeStage s) s)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage s) s)
         (X.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst))
         (r0 / 4) := by
     rcases lt_or_eq_of_le hst with hlt | heq

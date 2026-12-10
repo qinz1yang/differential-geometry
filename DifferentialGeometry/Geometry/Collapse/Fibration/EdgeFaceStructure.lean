@@ -16,11 +16,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
-open DifferentialGeometry.Topology.Manifold.OneManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,8 +28,8 @@ section EdgeBlockProjection
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -46,13 +44,13 @@ variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz}
 
 def edgeBlockProj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
-    X → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) := fun y =>
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) := fun y =>
   (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E y)
 
 def edgeValB (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
-    Ĉ.edgeBaseOpens → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
+    Ĉ.edgeBaseOpens → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
   fun cc => ((cc : Ĉ.toChain.finalBase 1) :
-    BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
 
 theorem edgeValB_edgeProj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (z : Ĉ.edgeSource) :
     Ĉ.edgeValB (Ĉ.edgeProj z) = Ĉ.edgeBlockProj z.1 := rfl
@@ -64,13 +62,13 @@ theorem continuous_edgeBlockProj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw
 
 theorem contMDiff_edgeBlockProj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞
       Ĉ.edgeBlockProj := A.proj.contMDiff_stageProjection 1
 
 theorem contMDiff_edgeValB (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) :
     let _ := A.edgeChartedSpace1
-    ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞
+    ContMDiff (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞
       Ĉ.edgeValB := by
   intro _
   exact (A.edge_isManifold1.2.1).comp (contMDiff_subtype_val (I := 𝓡 1))
@@ -105,8 +103,8 @@ theorem edge_proper (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ2 : 2 �
 
 theorem edge_descended_mfderiv (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) {F : X → ℝ}
     (hFeq : ∀ y, F y = hh (Ĉ.edgeBlockProj y)) (z : Ĉ.edgeSource)
     (hz : Ĉ.edgeBlockProj z.1 ∈ N) :
@@ -144,8 +142,8 @@ theorem edge_descended_mfderiv (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
 
 theorem edge_regular_face_base (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) (M₂ : Set X)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N)
     (hdef : ∀ y : X, Ĉ.edgeBlockProj y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (Ĉ.edgeBlockProj y)))
     {F : X → ℝ} (hFeq : ∀ y, F y = hh (Ĉ.edgeBlockProj y))
@@ -185,8 +183,8 @@ theorem edge_regular_face_base (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
 
 theorem edge_regular_face_fibre (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) (M₂ : Set X)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N)
     (hdef : ∀ y : X, Ĉ.edgeBlockProj y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (Ĉ.edgeBlockProj y)))
     {F : X → ℝ} (hFeq : ∀ y, F y = hh (Ĉ.edgeBlockProj y))
@@ -242,8 +240,8 @@ section EdgeFaceStructure
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -298,9 +296,9 @@ theorem edge_face_data
           C.slimFacePoints))
     {x : X} (hx : x ∈ frontier (edgeCarrier C K₃)) :
     x ∈ edgeCarrier C K₃ ∧
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.toStageChainWithPlanes.edgeBlockProj x ∈ N ∧
-      ∃ hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      ∃ hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiffOn ℝ ∞ hh N ∧
         (∀ z : X, C.toStageChainWithPlanes.edgeBlockProj z ∈ N →
           (z ∈ edgeCarrier C K₃ ↔ 0 ≤ hh (C.toStageChainWithPlanes.edgeBlockProj z))) ∧
@@ -575,8 +573,8 @@ section EdgeZeroFaceLocalDefiningFunction
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -598,8 +596,8 @@ variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 
 theorem descended_mfderiv_ne_zero (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) {F : X → ℝ}
     (hFeq : ∀ y, F y = hh (Ĉ.edgeBlockProj y)) (w : Ĉ.edgeSource)
     (hwN : Ĉ.edgeBlockProj w.1 ∈ N) (hFne : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F w.1 ≠ 0) :
@@ -637,7 +635,7 @@ theorem edge_zero_face_local_smooth_defining_function
       (x : X) ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.toChain.E) ∧
         C.slimMap x.1 ∉ K₃.carrier) :
     let _ := A.edgeChartedSpace1
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.edgeValB c₀ ∈ N ∧
       ContDiffOn ℝ ∞ (zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k) N ∧
       (∀ y : X, C.edgeBlockProj y ∈ N → (y ∈ edgeCarrier C K₃ ↔

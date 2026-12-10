@@ -21,13 +21,11 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 universe u uE uH
 
@@ -40,30 +38,30 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [SigmaCompactSpace M] in
 theorem chartRicci_joint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (α : M)
     (i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
       (fun p : Real × E =>
         let x := (extChartAt I α).symm p.2
         S.ricciAt p.1 x
-          (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)))
+          (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)))
       (D.regular ×ˢ interior (extChartAt I α).target) := by
   intro p hp
   let U := D.regular ×ˢ interior (extChartAt I α).target
   have hUopen : IsOpen U := D.regular_isOpen.prod isOpen_interior
   have hmetric : ContDiffAt Real ∞
       (fun q : Real × E =>
-        chartGramOnE (I := I) (S.metric q.1) α i j q.2) p :=
-    (MetricFamilySmoothOn.chartGramOnE_contDiffOn
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric q.1) α i j q.2) p :=
+    (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ h => h) α i j).contDiffAt
         (hUopen.mem_nhds hp)
   have hmetricM : ContMDiffAt
       (𝓘(Real, Real).prod 𝓘(Real, E)) 𝓘(Real, Real) ∞
       (fun q : Real × E =>
-        chartGramOnE (I := I) (S.metric q.1) α i j q.2) p := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric q.1) α i j q.2) p := by
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
       ← chartedSpaceSelf_prod] at hmetric
     exact hmetric
@@ -73,35 +71,35 @@ theorem chartRicci_joint
   have hderiv : ContDiffAt Real ∞
       (fun q : Real × E =>
         deriv (fun t : Real =>
-          chartGramOnE (I := I) (S.metric t) α i j q.2) q.1) p := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) α i j q.2) q.1) p := by
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
       ← chartedSpaceSelf_prod]
     exact hderivM
   have hsmooth : ContDiffAt Real ∞
       (fun q : Real × E => (-1 / 2 : Real) *
         deriv (fun t : Real =>
-          chartGramOnE (I := I) (S.metric t) α i j q.2) q.1) p :=
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) α i j q.2) q.1) p :=
     contDiffAt_const.mul hderiv
   refine (hsmooth.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [hUopen.mem_nhds hp] with q hq
   let x := (extChartAt I α).symm q.2
-  let X := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x
-  let Y := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x
+  let X := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x
+  let Y := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x
   have heq := (metricDerivAt (I := I) S hS
     (⟨q.1, hq.1⟩ : D.RegularTime) x X Y).deriv
   change S.ricciAt q.1 x (vec2 X Y) =
     (-1 / 2 : Real) * deriv (fun t : Real =>
-      chartGramOnE (I := I) (S.metric t) α i j q.2) q.1
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) α i j q.2) q.1
   have hgram : deriv (fun t : Real =>
-      chartGramOnE (I := I) (S.metric t) α i j q.2) q.1 =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) α i j q.2) q.1 =
       (-2 : Real) * S.ricciAt q.1 x (vec2 X Y) := by
-    simpa only [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, x, X, Y] using heq
+    simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, x, X, Y] using heq
   rw [hgram]
   ring
 
 omit [SigmaCompactSpace M] in
 theorem chartNablaRicci [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (alpha : M)
     (d i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
@@ -109,9 +107,9 @@ theorem chartNablaRicci [I.Boundaryless]
         let x := (extChartAt I alpha).symm p.2
         totalNabla0SFun (𝕜 := Real) (I := I) 2
           (S.connection p.1) (S.ricci p.1) x
-          (vec3 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha d x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha i x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha j x)))
+          (vec3 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha d x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha i x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha j x)))
       (D.regular ×ˢ interior (extChartAt I alpha).target) := by
   classical
   let U := D.regular ×ˢ interior (extChartAt I alpha).target
@@ -130,8 +128,8 @@ theorem chartNablaRicci [I.Boundaryless]
       (extChartAt I alpha).right_inv (interior_subset hp.2)
     symm
     change metricRicciAt (I := I) (S.metric p.1) x
-      (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha a x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha b x)) = _
+      (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha a x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha b x)) = _
     rw [metricRicciAt_apply_eq_ricciTensor,
       ricciTensor_chartBasisVec_alpha_eq (I := I)
         (S.metric p.1) alpha a b hxgood, hright]
@@ -140,28 +138,28 @@ theorem chartNablaRicci [I.Boundaryless]
       (S.metric t) alpha i j y)
     D.regular_isOpen.uniqueDiffOn isOpen_interior (hRicChart i j)
   have hpart : ContDiffOn Real ∞
-      (fun p : Real × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+      (fun p : Real × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
         (chartRicciTensor (I := I) (S.metric p.1) alpha i j) p.2) U := by
     change ContDiffOn Real ∞
       (fun p : Real × E =>
         (Function.uncurry (fun t y => fderiv Real
           (fun z => chartRicciTensor (I := I) (S.metric t) alpha i j z) y) p)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d)) U
-    exact hfd.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d))
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d)) U
+    exact hfd.clm_apply (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d))
   have hGamma (a b c : Fin (Module.finrank Real E)) : ContDiffOn Real ∞
-      (fun p : Real × E => chartChristoffel (I := I)
+      (fun p : Real × E => ChartBridge.Christoffel.chartChristoffel (I := I)
         (S.metric p.1) alpha a b c p.2) U :=
-    MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht => ht) D.regular_isOpen.uniqueDiffOn alpha a b c
   have hformula : ContDiffOn Real ∞
       (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
             (chartRicciTensor (I := I) (S.metric p.1) alpha i j) p.2 -
-          ∑ m, chartChristoffel (I := I) (S.metric p.1)
+          ∑ m, ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
               alpha d i m p.2 *
             chartRicciTensor (I := I) (S.metric p.1) alpha m j p.2 -
-          ∑ m, chartChristoffel (I := I) (S.metric p.1)
+          ∑ m, ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
               alpha d j m p.2 *
             chartRicciTensor (I := I) (S.metric p.1) alpha i m p.2) U := by
     exact (hpart.sub (ContDiffOn.sum fun m _ =>
@@ -181,38 +179,38 @@ theorem chartNablaRicci [I.Boundaryless]
     (extChartAt I alpha).right_inv (interior_subset hp.2)
   have hraw := nablaRicChartComp (I := I) (S.metric p.1)
     (S.ricci p.1) (fun y => by
-      simp only [SolutionFamily.ricci_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply]
       rfl) alpha K hxgood
   have hK0 : K (0 : Fin 3) = d := by rfl
   have hK1 : K (1 : Fin 3) = i := by rfl
   have hK2 : K (2 : Fin 3) = j := by rfl
   have hslots :
-      (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha (K a) x) =
-        vec3 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha d x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha j x) := by
+      (fun a : Fin 3 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha (K a) x) =
+        vec3 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha d x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha i x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha j x) := by
     funext q
     fin_cases q <;> rfl
   rw [hslots, hK0, hK1, hK2, hright] at hraw
   change metricNabla0S (I := I) (S.metric p.1) (S.ricci p.1) x
-      (vec3 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha d x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha j x)) = _
+      (vec3 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha d x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha j x)) = _
   exact hraw
 
 omit [SigmaCompactSpace M] in
 theorem nablaRicci_cont [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 D.regular
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 D.regular
       (fun t x => totalNabla0SFun (𝕜 := Real) (I := I) 2
         (S.connection t) (S.ricci t) x) := by
   classical
-  let A : (t : Real) → (x : M) → Tensor0SSpace 3 I x :=
+  let A : (t : Real) → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x :=
     fun t x => totalNabla0SFun (𝕜 := Real) (I := I) 2
       (S.connection t) (S.ricci t) x
-  change tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 D.regular A
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (A := A)
+  change DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 D.regular A
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp (A := A)
     (N := fun alpha => chartLeviCivitaGoodSet (I := I) alpha)
     (hN := fun alpha => (chartLeviCivitaGoodSet_isOpen (I := I) alpha).mem_nhds
       (self_mem_chartLeviCivitaGoodSet (I := I) (α := alpha)))
@@ -242,7 +240,7 @@ theorem nablaRicci_cont [I.Boundaryless]
 
 omit [SigmaCompactSpace M] in
 theorem ricciSharp_family_contMDiffOn [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) :
     ContMDiffOn (𝓘(Real, Real).prod I) (I.prod 𝓘(Real, E →L[Real] E)) ∞
       (fun p : Real × M =>
@@ -280,7 +278,7 @@ theorem ricciSharp_family_contMDiffOn [I.Boundaryless]
         (fun q : Real × M =>
           chartInvGramOnE (I := I) (S.metric q.1) α i j
             (extChartAt I α q.2)) p := by
-    have h := (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
+    have h := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht => ht) α i j).contDiffAt
         (hopen.mem_nhds hbase_mem)
@@ -301,17 +299,17 @@ theorem ricciSharp_family_contMDiffOn [I.Boundaryless]
         chartInvGramOnE (I := I) (S.metric q.1) α i j
             (extChartAt I α q.2) *
           ∑ k : Fin (Module.finrank Real E),
-            ((chartModelBasis E).repr v) k *
+            ((Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) k *
               (let x := (extChartAt I α).symm (extChartAt I α q.2)
                S.ricciAt q.1 x
                  (vec2 (chartBasisVecFiber (I := I) α k x)
                    (chartBasisVecFiber (I := I) α j x)))) •
-        chartModelBasis E i
+        Analysis.Multilinear.Coordinates.chartModelBasis E i
   have hcoord : ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, E) ∞ coord p := by
     refine ContMDiffAt.sum fun i _ => ?_
     refine (ContMDiffAt.sum fun j _ => (hinv i j).mul
       (ContMDiffAt.sum fun k _ =>
-        (contMDiffAt_const (c := ((chartModelBasis E).repr v) k)).mul
+        (contMDiffAt_const (c := ((Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) k)).mul
           (hric k j))).smul contMDiffAt_const
   refine hcoord.congr_of_eventuallyEq ?_
   have hsource : ∀ᶠ q : Real × M in 𝓝 p, q.2 ∈ (extChartAt I α).source :=
@@ -336,36 +334,36 @@ theorem ricciSharp_family_contMDiffOn [I.Boundaryless]
   rw [ricciSharp_chart (I := I) (S.metric q.1) α hbaseq]
   simp only [coord, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbaseq]
   simp_rw [chartInvGramOnE_def, hleft]
-  simp_rw [SolutionFamily.ricciAt,
+  simp_rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor]
   conv_rhs => rw [hleft]
 
 section
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 omit [SigmaCompactSpace M] in
 private theorem totalNabla0S_apply_localFrameAt
     {q : Nat}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
-    (nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaA : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (q + 1))
     (hreal : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) q cov A nablaA)
     {u : Set M}
-    (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
+    (frame : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
     (hu : IsOpen u) (x : M) (hx : x ∈ u)
-    (d : CoordinateIdx (𝕜 := Real) E)
-    (slots : Fin q -> CoordinateIdx (𝕜 := Real) E) :
+    (d : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)
+    (slots : Fin q -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     nablaA x (Fin.cons (frame d x) (fun r => frame (slots r) x)) =
       mvfderiv (I := I)
           (fun y : M => A y (fun r => frame (slots r) y))
           x (frame d x) -
-        ∑ r : Fin q, ∑ p : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame cov frame hframe x d (slots r) p *
+        ∑ r : Fin q, ∑ p : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d (slots r) p *
             A x (fun s => frame (Function.update slots r p s) x) := by
   classical
   have h := covDerivStepComp_frameComp_eq
@@ -384,17 +382,17 @@ private theorem totalNabla0S_apply_localFrameAt
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor0SField_localFrame_mdiffAt
     {q : Nat}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
     {u : Set M}
-    (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
+    (frame : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
     (hu : IsOpen u) (x : M) (hx : x ∈ u)
-    (slots : Fin q -> CoordinateIdx (𝕜 := Real) E) :
+    (slots : Fin q -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I (modelWithCornersSelf Real Real)
       (fun y : M => A y
         (fun r => frame (slots r) y)) x := by
-  apply tensor0SField_eval_C1_slots_mdiffAt
+  apply TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
   intro r
   exact (hframe.contMDiffAt hu hx (slots r)).of_le (by simp)
 
@@ -404,14 +402,14 @@ private theorem local_frame_eq_chart_for_nabla2Ricci
     (hx : x ∈ (trivializationAt E (TangentSpace I) alpha).baseSet)
     (i : Fin (Module.finrank Real E)) :
     (trivializationAt E (TangentSpace I) alpha).localFrame
-        (chartModelBasis E) i x =
+        (Analysis.Multilinear.Coordinates.chartModelBasis E) i x =
       chartBasisVecFiber (I := I) alpha i x := by
   rw [(trivializationAt E (TangentSpace I) alpha).localFrame_apply_of_mem_baseSet
-    (chartModelBasis E) hx]
+    (Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
   rw [Bundle.Trivialization.basisAt, Module.Basis.map_apply]
   change ((trivializationAt E (TangentSpace I) alpha).linearEquivAt Real x hx).symm
-      (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I) alpha).symmL Real x (chartModelBasis E i)
+      (Analysis.Multilinear.Coordinates.chartModelBasis E i) =
+    (trivializationAt E (TangentSpace I) alpha).symmL Real x (Analysis.Multilinear.Coordinates.chartModelBasis E i)
   rw [(trivializationAt E (TangentSpace I) alpha).symmL_apply hx]
   rfl
 
@@ -421,22 +419,22 @@ private theorem local_chr_eq_chart_for_nabla2Ricci [I.Boundaryless]
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) alpha)
     (i j k : Fin (Module.finrank Real E)) :
     let e := trivializationAt E (TangentSpace I) alpha
-    let frame := e.localFrame (chartModelBasis E)
+    let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
     let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-      (chartModelBasis E)
-    christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-      chartChristoffel (I := I) g alpha i j k (extChartAt I alpha x) := by
+      (Analysis.Multilinear.Coordinates.chartModelBasis E)
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
+      ChartBridge.Christoffel.chartChristoffel (I := I) g alpha i j k (extChartAt I alpha x) := by
   dsimp
   let e := trivializationAt E (TangentSpace I) alpha
-  let frame := e.localFrame (chartModelBasis E)
+  let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-    (chartModelBasis E)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
   have hxbase : x ∈ e.baseSet := by
     simpa only [e] using chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
   have hcov :
       (metricCov (I := I) g) (frame j) x (frame i x) =
         ∑ l : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
+          ChartBridge.Christoffel.chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
             frame l x := by
     have hframe_diff :=
       (hframe.contMDiffAt e.open_baseSet hxbase j).mdifferentiableAt (by simp)
@@ -472,11 +470,11 @@ private theorem local_chr_eq_chart_for_nabla2Ricci [I.Boundaryless]
             local_frame_eq_chart_for_nabla2Ricci (I := I) alpha hxbase i
         rw [hi]
       _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
+            ChartBridge.Christoffel.chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
               chartBasisVecFiber (I := I) alpha l x :=
         leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g alpha i j hx
       _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
+            ChartBridge.Christoffel.chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
               frame l x := by
         refine Finset.sum_congr rfl fun l _ => ?_
         have hl : frame l x = chartBasisVecFiber (I := I) alpha l x := by
@@ -488,20 +486,20 @@ private theorem local_chr_eq_chart_for_nabla2Ricci [I.Boundaryless]
     rw [hframe.coeff_apply_of_mem hxbase]
     change
       ((hframe.toBasisAt hxbase).repr
-        (e.localFrame (chartModelBasis E) l x)) k =
+        (e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E) l x)) k =
           if l = k then 1 else 0
     rw [← hframe.toBasisAt_coe hxbase l]
     rw [(hframe.toBasisAt hxbase).repr_self]
     simp [Finsupp.single_apply]
-  change christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-    chartChristoffel (I := I) g alpha i j k (extChartAt I alpha x)
-  rw [christoffelSymbolInFrame_eval, hcov, map_sum]
+  change DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
+    ChartBridge.Christoffel.chartChristoffel (I := I) g alpha i j k (extChartAt I alpha x)
+  rw [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame_eval, hcov, map_sum]
   simp only [map_smul, hcoeff]
   simp
 
 omit [SigmaCompactSpace M] in
 theorem chartNabla2Ricci [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (alpha : M)
     (d a i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
@@ -527,16 +525,16 @@ theorem chartNabla2Ricci [I.Boundaryless]
   have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
     (G := F) D.regular_isOpen.uniqueDiffOn isOpen_interior hF
   have hpart : ContDiffOn Real ∞
-      (fun p : Real × E => partialDeriv (E := E) d (F p.1) p.2) U := by
+      (fun p : Real × E => Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (F p.1) p.2) U := by
     change ContDiffOn Real ∞
       (fun p : Real × E =>
         (Function.uncurry (fun t y => fderiv Real (F t) y) p)
-          (chartModelBasis E d)) U
-    exact hfd.clm_apply (contDiffOn_const (c := chartModelBasis E d))
+          (Analysis.Multilinear.Coordinates.chartModelBasis E d)) U
+    exact hfd.clm_apply (contDiffOn_const (c := Analysis.Multilinear.Coordinates.chartModelBasis E d))
   have hGamma (b c e : Fin (Module.finrank Real E)) : ContDiffOn Real ∞
-      (fun p : Real × E => chartChristoffel (I := I)
+      (fun p : Real × E => ChartBridge.Christoffel.chartChristoffel (I := I)
         (S.metric p.1) alpha b c e p.2) U :=
-    MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht => ht) D.regular_isOpen.uniqueDiffOn alpha b c e
   have hAcomp (b c e : Fin (Module.finrank Real E)) : ContDiffOn Real ∞
@@ -550,8 +548,8 @@ theorem chartNabla2Ricci [I.Boundaryless]
     chartNablaRicci (I := I) S hS alpha b c e
   have hformula : ContDiffOn Real ∞
       (fun p : Real × E =>
-        partialDeriv (E := E) d (F p.1) p.2 -
-          ∑ m, chartChristoffel (I := I) (S.metric p.1)
+        Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (F p.1) p.2 -
+          ∑ m, ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
               alpha d a m p.2 *
             (let x := (extChartAt I alpha).symm p.2
              totalNabla0SFun (𝕜 := Real) (I := I) 2
@@ -559,7 +557,7 @@ theorem chartNabla2Ricci [I.Boundaryless]
                (vec3 (chartBasisVecFiber (I := I) alpha m x)
                  (chartBasisVecFiber (I := I) alpha i x)
                  (chartBasisVecFiber (I := I) alpha j x))) -
-          ∑ m, chartChristoffel (I := I) (S.metric p.1)
+          ∑ m, ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
               alpha d i m p.2 *
             (let x := (extChartAt I alpha).symm p.2
              totalNabla0SFun (𝕜 := Real) (I := I) 2
@@ -567,7 +565,7 @@ theorem chartNabla2Ricci [I.Boundaryless]
                (vec3 (chartBasisVecFiber (I := I) alpha a x)
                  (chartBasisVecFiber (I := I) alpha m x)
                  (chartBasisVecFiber (I := I) alpha j x))) -
-          ∑ m, chartChristoffel (I := I) (S.metric p.1)
+          ∑ m, ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
               alpha d j m p.2 *
             (let x := (extChartAt I alpha).symm p.2
              totalNabla0SFun (𝕜 := Real) (I := I) 2
@@ -587,12 +585,12 @@ theorem chartNabla2Ricci [I.Boundaryless]
   let nablaRic := metricNablaRic (I := I) (M := M) (S.metric p.1)
   let nabla2Ric := metricNabla2Ric (I := I) (M := M) (S.metric p.1)
   let e := trivializationAt E (TangentSpace I) alpha
-  let frame := e.localFrame (chartModelBasis E)
+  let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframe := e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞)
-    (chartModelBasis E)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframeOne := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-    (chartModelBasis E)
-  let slots : Fin 3 → CoordinateIdx (𝕜 := Real) E :=
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
+  let slots : Fin 3 → DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E :=
     fun r => if r = 0 then a else if r = 1 then i else j
   have hxsrc : x ∈ (extChartAt I alpha).source :=
     (extChartAt I alpha).map_target (interior_subset hp.2)
@@ -606,13 +604,13 @@ theorem chartNabla2Ricci [I.Boundaryless]
   have hreal : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3 cov nablaRic nabla2Ric := by
     simpa [cov, Ric, nablaRic, nabla2Ric, metricNablaRic, metricNabla2Ric,
-      SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
-      SolutionFamily.family, metricCov, metricRicci] using
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, metricCov, metricRicci] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 3 cov nablaRic
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           3 cov (by
-            simpa [cov, SolutionFamily.connection, SolutionFamily.family, metricCov] using
+            simpa [cov, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, metricCov] using
               metricCov_smooth (I := I) (M := M) (S.metric p.1)) nablaRic))
   have hstep := totalNabla0S_apply_localFrameAt
     (I := I) cov nablaRic nabla2Ric hreal frame hframeOne e.open_baseSet
@@ -647,8 +645,8 @@ theorem chartNabla2Ricci [I.Boundaryless]
         ((mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source
           (I := I) alpha _).2 ((extChartAt I alpha).map_target hy))
     simp only [scalarOnE_def, f, gE, F, nablaRic, metricNablaRic,
-      SolutionFamily.connection, SolutionFamily.ricci,
-      SolutionFamily.ricci, metricCov, metricRicci, frame]
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricCov, metricRicci, frame]
     congr 1
     funext r
     fin_cases r
@@ -659,47 +657,47 @@ theorem chartNabla2Ricci [I.Boundaryless]
     · simpa [slots, vec3, frame] using
         local_frame_eq_chart_for_nabla2Ricci (I := I) alpha hyframe j
   have hderiv : mvfderiv (I := I) f x (frame d x) =
-      partialDeriv (E := E) d gE y0 := by
+      Analysis.Multilinear.Coordinates.partialDeriv (E := E) d gE y0 := by
     have hframeD : frame d x = chartBasisVecFiber (I := I) alpha d x := by
       simpa only [frame, e] using
         local_frame_eq_chart_for_nabla2Ricci (I := I) alpha hxframe d
     rw [hframeD]
     change (mfderiv I 𝓘(Real) f x : TangentSpace I x →L[Real] Real)
         (chartBasisVecFiber (I := I) alpha d x) =
-      (fderiv Real gE y0) (chartModelBasis E d)
+      (fderiv Real gE y0) (Analysis.Multilinear.Coordinates.chartModelBasis E d)
     rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
       (I := I) alpha (by simpa only [f] using hmdiff) hxchart hxint d]
     change (fderiv Real (scalarOnE (I := I) alpha f) y0)
-        (chartModelBasis E d) =
-      (fderiv Real gE y0) (chartModelBasis E d)
+        (Analysis.Multilinear.Coordinates.chartModelBasis E d) =
+      (fderiv Real gE y0) (Analysis.Multilinear.Coordinates.chartModelBasis E d)
     rw [hscalar.fderiv_eq (𝕜 := Real)]
   rw [Fin.sum_univ_three] at hstep
-  have hlocal (k : CoordinateIdx (𝕜 := Real) E) :
+  have hlocal (k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
       frame k x = chartBasisVecFiber (I := I) alpha k x := by
     simpa only [frame, e] using
       local_frame_eq_chart_for_nabla2Ricci (I := I) alpha hxframe k
-  have hchr (b c k : CoordinateIdx (𝕜 := Real) E) :
-      christoffelSymbolInFrame cov frame hframeOne x b c k =
-        chartChristoffel (I := I) (S.metric p.1)
+  have hchr (b c k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframeOne x b c k =
+        ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric p.1)
           alpha b c k p.2 := by
     simpa only [cov, frame, hframeOne, e, hright] using
       local_chr_eq_chart_for_nabla2Ricci (I := I) (S.metric p.1)
         alpha hxgood b c k
-  have hupdate0 (k : CoordinateIdx (𝕜 := Real) E) :
+  have hupdate0 (k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
       (fun s => frame (Function.update slots (0 : Fin 3) k s) x) =
         vec3 (chartBasisVecFiber (I := I) alpha k x)
           (chartBasisVecFiber (I := I) alpha i x)
           (chartBasisVecFiber (I := I) alpha j x) := by
     funext s
     fin_cases s <;> simp [slots, Function.update, hlocal, vec3]
-  have hupdate1 (k : CoordinateIdx (𝕜 := Real) E) :
+  have hupdate1 (k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
       (fun s => frame (Function.update slots (1 : Fin 3) k s) x) =
         vec3 (chartBasisVecFiber (I := I) alpha a x)
           (chartBasisVecFiber (I := I) alpha k x)
           (chartBasisVecFiber (I := I) alpha j x) := by
     funext s
     fin_cases s <;> simp [slots, Function.update, hlocal, vec3]
-  have hupdate2 (k : CoordinateIdx (𝕜 := Real) E) :
+  have hupdate2 (k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
       (fun s => frame (Function.update slots (2 : Fin 3) k s) x) =
         vec3 (chartBasisVecFiber (I := I) alpha a x)
           (chartBasisVecFiber (I := I) alpha i x)
@@ -731,23 +729,23 @@ theorem chartNabla2Ricci [I.Boundaryless]
   simp only [gE, y0, hright]
   simp_rw [hchr, hupdate0, hupdate1, hupdate2]
   simp only [nablaRic, metricNablaRic,
-    SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
     metricCov, metricRicci, totalNabla0S_apply, F]
   simp [slots, x]
   ring
 
 omit [SigmaCompactSpace M] in
 theorem nabla2Ricci_cont [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.regular
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.regular
       (fun t x => metricNabla2Ric (I := I) (M := M)
         (S.metric t) x) := by
   classical
-  let A : (t : Real) → (x : M) → Tensor0SSpace 4 I x :=
+  let A : (t : Real) → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x :=
     fun t x => metricNabla2Ric (I := I) (M := M) (S.metric t) x
-  change tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.regular A
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (A := A)
+  change DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.regular A
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp (A := A)
     (N := fun alpha => chartLeviCivitaGoodSet (I := I) alpha)
     (hN := fun alpha => (chartLeviCivitaGoodSet_isOpen (I := I) alpha).mem_nhds
       (self_mem_chartLeviCivitaGoodSet (I := I) (α := alpha)))

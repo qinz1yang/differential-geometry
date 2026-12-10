@@ -35,7 +35,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -45,22 +44,22 @@ theorem exists_strongPair_of_classical_scalar_equation
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     {T : ℝ} (hT : 0 < T)
-    (W : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)))
-    (V : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ)))
+    (W : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2)))
+    (V : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 : ℝ)))
     (hW : ContinuousOn W (Icc 0 T)) (hV : ContinuousOn V (Icc 0 T))
     (heq : ∀ z : M, ∀ t ∈ Icc 0 T,
       HasDerivWithinAt
         (fun s => scalarH1PiToContinuous g
-          (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (g := g) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 1 + 2)) (W s)) z)
         (scalarH1PiToContinuous g (V t) z) (Icc 0 T) t) :
-    let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 1 + 2))
     let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) (1 : ℝ))
-    ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ))) T)
-      (field : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) T)
-      (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ))) T),
+    ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 : ℝ))) T)
+      (field : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) T)
+      (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 : ℝ))) T),
       timeH1.trace0 _ T u = P (W 0) ∧
         EqOn u.toFun (fun t => P (W t)) (Icc 0 T) ∧
         field =ᵐ[timeMeasure T] W ∧
@@ -71,7 +70,7 @@ theorem exists_strongPair_of_classical_scalar_equation
   let J (z : M) := (ContinuousMap.evalCLM ℝ z).comp
     (scalarH1PiToContinuous (ι := ι) g)
   have hJ : Function.Injective
-      (fun x : PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ)) => fun z => J z x) := by
+      (fun x : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 : ℝ)) => fun z => J z x) := by
     intro x y hxy
     apply scalarH1PiToContinuous_injective g
     apply ContinuousMap.ext

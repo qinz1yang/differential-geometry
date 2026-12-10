@@ -114,7 +114,7 @@ theorem exists_bounded_probe_truncated_ball_power_bound
         diskMapEnergyDensity g (diskExtension (u n)) z) =
         ∫ z in Metric.closedBall (0 : ℂ) 1,
           diskMapEnergyDensity g (diskExtension (u n)) z := by
-      rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
+      rw [DifferentialGeometry.Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
     calc
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
           ‖fderiv ℝ (P ∘ U n) x‖ ^ 2) ≤

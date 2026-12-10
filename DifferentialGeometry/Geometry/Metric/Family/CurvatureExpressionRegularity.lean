@@ -19,24 +19,24 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 public section
 
 set_option autoImplicit false
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.TensorField.Coordinates
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow Bundle.continuousMultilinearMap
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [CompleteSpace E] [T2Space M] [I.Boundaryless]
 section Regularity
-variable {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+variable {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 include hJ hgram
 
@@ -66,4 +66,4 @@ end Regularity
 
 variable [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

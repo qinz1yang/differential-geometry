@@ -53,14 +53,13 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 abbrev ScalarRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarRounding.S2 := Metric.sphere (0 : ScalarRounding.E3) 1
 abbrev ScalarRounding.cylinder := roundCylinderMetric (E := ScalarRounding.E3) (n := 2)
@@ -78,8 +77,8 @@ theorem height_smooth (A : ℝ) :
 
 def roundingMetric (A : ℝ) (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A)) :
     SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A) :=
-  conformalMetricOfContDiff h (fun y : roundingCollar A => conformalFactor (y : ScalarRounding.S2 × ℝ).2)
-    (contDiff_conformalFactor.contMDiff.comp (height_smooth A))
+  conformalMetricOfContDiff h (fun y : roundingCollar A => StandardCap.conformalFactor (y : ScalarRounding.S2 × ℝ).2)
+    (StandardCap.contDiff_conformalFactor.contMDiff.comp (height_smooth A))
 
 private theorem height_gradient_unit (A : ℝ) (x : roundingCollar A) :
     (roundingReference A).inner x
@@ -104,18 +103,18 @@ private theorem height_hessian_zero (A : ℝ) (x : roundingCollar A)
 theorem exists_scalar_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η ≤ 1 / 10) :
     ∃ A : ℝ, 0 < A ∧ 2 * A < 1 / 2 ∧
       (∀ z ∈ Ioo (-A) 0,
-        conformalFactor z < 0 ∧ 0 < deriv conformalFactor z ∧
-          deriv (deriv conformalFactor) z < 0 ∧
-          max |conformalFactor z| |deriv conformalFactor z| ≤
-            η * (-deriv (deriv conformalFactor) z)) ∧
-      intervalDerivativeNorm contDiff_conformalFactor 2 (-A) 0 < η ∧
+        StandardCap.conformalFactor z < 0 ∧ 0 < deriv StandardCap.conformalFactor z ∧
+          deriv (deriv StandardCap.conformalFactor) z < 0 ∧
+          max |StandardCap.conformalFactor z| |deriv StandardCap.conformalFactor z| ≤
+            η * (-deriv (deriv StandardCap.conformalFactor) z)) ∧
+      intervalDerivativeNorm StandardCap.contDiff_conformalFactor 2 (-A) 0 < η ∧
       ∀ h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A),
         metricDerivENormSupOn univ 2 h (roundingReference A) (roundingReference A) <
           ENNReal.ofReal (1 / 10000 : ℝ) →
         ∀ x : roundingCollar A,
-          metricScalarAt h x + 2 * (-deriv (deriv conformalFactor) (x : ScalarRounding.S2 × ℝ).2) ≤
+          metricScalarAt h x + 2 * (-deriv (deriv StandardCap.conformalFactor) (x : ScalarRounding.S2 × ℝ).2) ≤
             metricScalarAt (roundingMetric A h) x := by
-  obtain ⟨A, hA, hAsmall, _, hprofile, hnorm⟩ := exists_conformal_collar hη
+  obtain ⟨A, hA, hAsmall, _, hprofile, hnorm⟩ := StandardCap.exists_conformal_collar hη
   refine ⟨A, hA, hAsmall, hprofile, hnorm, ?_⟩
   intro h hclose x
   have hj (k : ℕ) (hk : k ≤ 2) :
@@ -128,26 +127,26 @@ theorem exists_scalar_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η �
     have hh := (abs_le.mp hs).1
     linarith
   obtain ⟨hF, hp, hD, hrel⟩ := hprofile (x : ScalarRounding.S2 × ℝ).2 x.property
-  have hpD : |deriv conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤
-      (1 / 10 : ℝ) * (-deriv (deriv conformalFactor) (x : ScalarRounding.S2 × ℝ).2) :=
+  have hpD : |deriv StandardCap.conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤
+      (1 / 10 : ℝ) * (-deriv (deriv StandardCap.conformalFactor) (x : ScalarRounding.S2 × ℝ).2) :=
     ((le_max_right _ _).trans hrel).trans
       (mul_le_mul_of_nonneg_right hηsmall (neg_nonneg.mpr hD.le))
-  have hpabs : |deriv conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤ 1 / 10 := by
-    have hh := norm_iteratedDeriv_le_intervalDerivativeNorm contDiff_conformalFactor
+  have hpabs : |deriv StandardCap.conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤ 1 / 10 := by
+    have hh := norm_iteratedDeriv_le_intervalDerivativeNorm StandardCap.contDiff_conformalFactor
       (m := 2) (j := 1) (by norm_num)
       (show (x : ScalarRounding.S2 × ℝ).2 ∈ Icc (-A) 0 from ⟨x.property.1.le, x.property.2.le⟩)
     rw [iteratedDeriv_one, Real.norm_eq_abs] at hh
     exact (hh.trans hnorm.le).trans hηsmall
-  have hp1 : |deriv conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤
-      -deriv (deriv conformalFactor) (x : ScalarRounding.S2 × ℝ).2 := by linarith
-  have hp2 : (deriv conformalFactor (x : ScalarRounding.S2 × ℝ).2) ^ 2 ≤
-      -deriv (deriv conformalFactor) (x : ScalarRounding.S2 × ℝ).2 / 100 := by
+  have hp1 : |deriv StandardCap.conformalFactor (x : ScalarRounding.S2 × ℝ).2| ≤
+      -deriv (deriv StandardCap.conformalFactor) (x : ScalarRounding.S2 × ℝ).2 := by linarith
+  have hp2 : (deriv StandardCap.conformalFactor (x : ScalarRounding.S2 × ℝ).2) ^ 2 ≤
+      -deriv (deriv StandardCap.conformalFactor) (x : ScalarRounding.S2 × ℝ).2 / 100 := by
     have hh := mul_le_mul hpabs hpD (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1 / 10)
-    nlinarith [sq_abs (deriv conformalFactor (x : ScalarRounding.S2 × ℝ).2)]
+    nlinarith [sq_abs (deriv StandardCap.conformalFactor (x : ScalarRounding.S2 × ℝ).2)]
   exact scalar_conformal_improvement_of_parallel_unit_gradient
     (roundingReference A) h (fun y : roundingCollar A => (y : ScalarRounding.S2 × ℝ).2) (height_smooth A)
-    conformalFactor contDiff_conformalFactor (by simp) x (1 / 10000) (by norm_num)
+    StandardCap.conformalFactor StandardCap.contDiff_conformalFactor (by simp) x (1 / 10000) (by norm_num)
     (fun k hk => hj k (hk.trans (by norm_num))) (height_gradient_unit A x)
     (height_hessian_zero A x) hR hF.le hp1 hp2
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

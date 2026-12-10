@@ -12,18 +12,19 @@ noncomputable section
 
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section DriverSlot
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 def ShallowBcadC (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) : Prop :=
@@ -37,9 +38,9 @@ def ShallowBcadC (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (
       ∀ x₂ ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (v : ℝ) = ts n + σ' / R n →
-      ∀ (tr₁ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+      ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₁)
-        (tr₂ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        (tr₂ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₂),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr₁.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ A * R n →
@@ -63,7 +64,7 @@ def SecondScaleSurvival (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
     ∀ x₁ ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
         (Dw / Real.sqrt (R n)),
     ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (v : ℝ) = ts n + σ' / R n →
-    ∀ tr₁ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+    ∀ tr₁ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
         ((Hs n).activeStage_mono hvt) x₁,
       metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (tr₁.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ A * R n →
@@ -74,7 +75,7 @@ def SecondScaleSurvival (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
       2 * Cg * R n ≤ metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v) w →
       (∃ (a : Icc (0 : ℝ) (Hs n).horizon) (hav : a ≤ v),
           (a : ℝ) ≤ v - θ / metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v) w ∧
-          Nonempty (BackwardPointTrace (Hs n) ((Hs n).activeStage a) ((Hs n).activeStage v)
+          Nonempty (Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage a) ((Hs n).activeStage v)
             ((Hs n).activeStage_mono hav) w)) ∨
         capAlt n v w
 
@@ -83,7 +84,7 @@ end DriverSlot
 section SliceSlot
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 def shallowSliceCurvatureDichotomy (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
@@ -98,7 +99,7 @@ def shallowSliceCurvatureDichotomy (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistor
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) + σ₁ / R n ≤ v →
         (v : ℝ) ≤ σ n + σ₂ / R n → (Kh n).time ((Kh n).activeStage v) < v →
-      ∀ tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x₁,
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -115,16 +116,16 @@ def shallowSliceCurvatureDichotomy (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistor
           (∀ w, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) w <
               ENNReal.ofReal (Dd / Real.sqrt (R n)) → CWP w →
-            ∃ (Ξ : standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
-              (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+            ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
+              (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
               Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
               ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                 τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
-                    ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+                    ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃)
 
 end SliceSlot
 
@@ -132,13 +133,12 @@ section HgoodSlot
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 def HgoodCg (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (eps C1 C2 : ℝ) (Ctime : ℝ≥0) :
     Prop :=
@@ -159,7 +159,7 @@ def SecondScaleCg (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (eps C1 C2 : ℝ) (Ctime : ℝ≥0) :
     Prop :=
@@ -192,7 +192,7 @@ def SliceLocalization (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R Lsmall : ℕ → ℝ) : Prop :=
   ∀ Dd : ℝ, 0 < Dd → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -204,7 +204,7 @@ def SliceLocalization (Kh : ℕ → ObservedHistory.{u})
         (Dw / Real.sqrt (R n)),
     ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvt : v ≤ σ n),
       (v : ℝ) = σ n + σ' / R n →
-    ∀ tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+    ∀ tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
         ((Kh n).activeStage_mono hvt) x₁,
     ∀ w : ((Kh n).stageAt v).Carrier,
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
@@ -220,6 +220,6 @@ def SliceLocalization (Kh : ℕ → ObservedHistory.{u})
 
 end HgoodSlot
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

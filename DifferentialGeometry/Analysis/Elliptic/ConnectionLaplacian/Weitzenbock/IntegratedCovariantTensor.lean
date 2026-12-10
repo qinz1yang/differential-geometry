@@ -2,22 +2,25 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedMixedTensor
 
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.Laplacian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

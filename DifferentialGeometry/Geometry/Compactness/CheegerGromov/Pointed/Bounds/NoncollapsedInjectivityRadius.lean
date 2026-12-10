@@ -14,13 +14,12 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Convergence
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u
 
@@ -32,19 +31,19 @@ attribute [local instance] PointedRiemannianManifold.topology
 theorem exists_uniform_injectivity_of_metricNoncollapsed
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ iota : ℝ, 0 < iota ∧
-      ∀ (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (scales : Set ℝ),
+      ∀ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (scales : Set ℝ),
         MetricComplete P → MetricNoncollapsed P kappa scales →
         ∀ (p : P.M) (r : ℝ), r ∈ scales → 0 < r →
           (∀ y ∈ riemannianBallOf P.metric p r,
-            r ^ 4 * Tensor0SBundle.normSq0S P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
+            r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
           HasInjRadiusAt P p (iota * r) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨iota, hiota, hinj⟩ := Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa
+  obtain ⟨iota, hiota, hinj⟩ := Comparison.CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hkappa
   refine ⟨iota, hiota, ?_⟩
   intro P scales hcomplete hnc p r hrs hr hcurv
   have hvol := hnc p r hrs hr hcurv
   have hvol' : ENNReal.ofReal (kappa * r ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric p r) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric p r) := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hvol
   exact hasInjRadiusAt_of_expMap_injOn P p (mul_pos hiota hr)
     (hinj P.M P.metric ⟨hcomplete.complete⟩ p r hr hcurv hvol')
@@ -52,9 +51,9 @@ theorem exists_uniform_injectivity_of_metricNoncollapsed
 theorem exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound
     {kappa K : ℝ} (hkappa : 0 < kappa) (hK : 0 ≤ K) :
     ∃ eta : ℝ, 0 < eta ∧
-      ∀ P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
+      ∀ P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
         MetricComplete P → MetricNoncollapsed P kappa (Ioc 0 1) →
-        (∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
+        (∀ x : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
         ∀ p : P.M, HasInjRadiusAt P p eta := by
   obtain ⟨iota, hiota, hinj⟩ := exists_uniform_injectivity_of_metricNoncollapsed.{u} hkappa
   let r : ℝ := min 1 (1 / (K + 1))
@@ -80,6 +79,6 @@ theorem exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound
   exact hinj P (Ioc 0 1) hcomplete hnc p r ⟨hr, hr1⟩ hr (fun y _ =>
     (mul_le_mul_of_nonneg_left (hbound y) (pow_nonneg hr.le 4)).trans hscale)
 
-end DifferentialGeometry.Geometry.Comparison
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
 end

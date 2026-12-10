@@ -13,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E]
@@ -72,9 +72,9 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
     intro v hv
     rw [hCeq ⟨hpV, hpR⟩]
     simp only [metricFlatModelInChart]
-    rw [Tensor.Coordinates.metricFlatModelInChart_center_eq]
-    change 0 < Tensor.Coordinates.metricFlatContinuousEquiv (I := I) g p v v
-    rw [Tensor.Coordinates.metricFlatContinuousEquiv_apply]
+    rw [Coordinates.MetricCompatibility.metricFlatModelInChart_center_eq]
+    change 0 < Coordinates.MetricCompatibility.metricFlatContinuousEquiv (I := I) g p v v
+    rw [Coordinates.MetricCompatibility.metricFlatContinuousEquiv_apply]
     apply g.pos
     intro hvzero
     let e := trivializationAt E (TangentSpace I) p
@@ -115,4 +115,4 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
   · intro y hy v w
     exact congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) (hCeq ⟨y.2.1, hy⟩)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

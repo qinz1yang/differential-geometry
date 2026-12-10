@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph
 
 open Bundle
 open scoped Manifold ContDiff
@@ -18,11 +18,11 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y] [IsManifold J ∞ Y] [T2Space Y]
 
-theorem Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm
+theorem pullbackMetricCross_pullbackMetricCross_symm
     (h : SmoothRiemannianMetric I X) (Φ : X ≃ₘ⟮I, J⟯ Y) :
-    Diffeomorph.pullbackMetricCross
-        (Diffeomorph.pullbackMetricCross h Φ.symm) Φ = h := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ.symm) Φ = h := by
   rw [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
-    Diffeomorph.pullbackMetricCross_refl]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph

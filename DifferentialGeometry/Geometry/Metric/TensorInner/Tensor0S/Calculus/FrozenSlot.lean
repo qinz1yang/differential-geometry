@@ -14,12 +14,12 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,10 +36,10 @@ noncomputable def freezeAllBut0SField {s : ℕ}
       (TangentSpace I : M → Type _)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 := by
-  letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
+  letI := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 1
   let F : (p : M) →
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 p :=
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 p :=
     fun p : M => oneFormAtSlot0S (I := I) (A p) (fun i : Fin s => Y i p) q
   refine ⟨F, ?_⟩
   let d := Module.finrank Real E
@@ -78,7 +78,7 @@ noncomputable def freezeAllBut0SField {s : ℕ}
         refine hYi.congr_of_eventuallyEq ?_
         filter_upwards with y
         simp [v, Function.update_of_ne hi]
-    have hA := TensorMultilinear.contMDiffAt_section_apply
+    have hA := TensorField.Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := s)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
     change ContMDiffAt I (modelWithCornersSelf ℝ ℝ) (∞ : WithTop ℕ∞)
@@ -91,14 +91,14 @@ noncomputable def freezeAllBut0SField {s : ℕ}
   filter_upwards [(coordinateFrameSet_open (𝕜 := Real) (I := I) x₀).mem_nhds hx₀]
     with y hy
   rw [continuousMultilinearMap_basis_repr]
-  change ((trivializationAt (Tensor0SModel 1 Real E)
+  change ((trivializationAt (TensorField.Tensor0SModel 1 Real E)
       (Bundle.continuousMultilinearMap Real 1 E
         (TangentSpace I : M → Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 1 => b (σ a)) =
     A y (Function.update (fun i : Fin s => Y i y) q
       (coordinateFrameAt (I := I) x₀ (σ 0) y))
-  change (Tensor0SSpace.toModel (F y)).compContinuousLinearMap
+  change (TensorField.Tensor0SSpace.toModel (F y)).compContinuousLinearMap
       (fun _ : Fin 1 =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) y).toContinuousLinearMap.comp
           ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL Real y))
@@ -106,7 +106,7 @@ noncomputable def freezeAllBut0SField {s : ℕ}
     A y (Function.update (fun i : Fin s => Y i y) q
       (coordinateFrameAt (I := I) x₀ (σ 0) y))
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  rw [Tensor0SSpace.toModel_apply_model_vector]
+  rw [TensorField.Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearMap.comp_apply]
   have hy_e : y ∈ e.baseSet := by
     simpa [e, coordinateFrameSet] using hy
@@ -171,9 +171,9 @@ theorem freezeNabla_leibniz {s : ℕ}
     (Y : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     {x : M}
     (U : TangentSpace I x) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov (freezeAllBut0SField (I := I) (M := M) A q Y) x (vec2 (I := I) (X x) U) =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (Fin.cons (X x)
           (Function.update (fun i : Fin s => Y i x) q U)) +
         ∑ i ∈ Finset.univ.erase q,
@@ -186,24 +186,24 @@ theorem freezeNabla_leibniz {s : ℕ}
       (n := (∞ : WithTop ℕ∞)) 1 :=
     freezeAllBut0SField (I := I) (M := M) A q Y with hB_def
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   set V4 : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) := Function.update Y q Usec with hV4_def
   let V1 : Fin 1 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)
     | _ => Usec
   have hBtot :=
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1 cov X B x (fun _ : Fin 1 => U)
   have hAtot :=
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov X A x
       (Function.update (fun i : Fin s => Y i x) q U)
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V1 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V4 A x
   have hderiv :
       mvfderiv (I := I)
@@ -290,17 +290,17 @@ theorem freezeNabla_leibniz {s : ℕ}
         funext p; simp [hV4_def, Function.update_of_ne haq]
       rw [hVa, hV4x, hUsec]
   calc
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov B x (vec2 (I := I) (X x) U)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov X B x (fun _ : Fin 1 => U) := by
         have h := hBtot
         rw [show Fin.cons (X x) (fun _ : Fin 1 => U) = vec2 (I := I) (X x) U by
           funext a; fin_cases a <;> rfl] at h
         exact h
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov X A x (Function.update (fun i : Fin s => Y i x) q U) +
         ∑ i ∈ Finset.univ.erase q,
           A x
@@ -319,7 +319,7 @@ theorem freezeNabla_leibniz {s : ℕ}
           · simp only [Function.update_apply, ite_eq_left hi, hUsec]
           · simp only [Function.update_apply, ite_eq_right hi]
         have hBeval' :
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 1 cov X B x (fun _ : Fin 1 => U) =
               mvfderiv (I := I)
                   (fun p : M => B p (fun a : Fin 1 => V1 a p)) x (X x) -
@@ -330,7 +330,7 @@ theorem freezeNabla_leibniz {s : ℕ}
           rw [← hV1x]
           exact hBeval
         have hAeval' :
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 s cov X A x (Function.update (fun i : Fin s => Y i x) q U) =
               mvfderiv (I := I)
                   (fun p : M => A p (fun a : Fin s => V4 a p)) x (X x) -
@@ -343,7 +343,7 @@ theorem freezeNabla_leibniz {s : ℕ}
         rw [hBeval', hAeval', hderiv, hBcorr, hAcorr]
         abel
     _ =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (Fin.cons (X x)
           (Function.update (fun i : Fin s => Y i x) q U)) +
         ∑ i ∈ Finset.univ.erase q,
@@ -364,9 +364,9 @@ theorem allBut0SFreezeNabla {s : ℕ}
     {x : M}
     (hYzero : ∀ i : Fin s, i ≠ q → ((cov (fun p : M => Y i p) x) (X x)) = 0)
     (U : TangentSpace I x) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov (freezeAllBut0SField (I := I) (M := M) A q Y) x (vec2 (I := I) (X x) U) =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (Fin.cons (X x)
           (Function.update (fun i : Fin s => Y i x) q U)) := by
   rw [freezeNabla_leibniz (I := I) cov A q X Y U]
@@ -380,7 +380,7 @@ theorem allBut0SFreezeNabla {s : ℕ}
     intro i hi
     have hiq : i ≠ q := (Finset.mem_erase.mp hi).1
     rw [hYzero i hiq]
-    exact metricTrace_tensor0S_update_zero (I := I) (A x) _ i
+    exact MetricTrace.metricTrace_tensor0S_update_zero (I := I) (A x) _ i
   rw [hsum, add_zero]
 
 theorem freezeAllBut0SField_chartBasis_contMDiffOn
@@ -394,7 +394,7 @@ theorem freezeAllBut0SField_chartBasis_contMDiffOn
     ContMDiffOn I 𝓘(Real) ∞
       (fun y : M =>
         freezeAllBut0SField (I := I) (M := M) A r V y
-          (fun _ : Fin 1 => chartBasisVecFiber (I := I) a j y))
+          (fun _ : Fin 1 => Coordinates.Frame.chartBasisVecFiber (I := I) a j y))
       (chartAt H a).source := by
   intro y hy
   refine ContMDiffAt.contMDiffWithinAt ?_
@@ -402,17 +402,17 @@ theorem freezeAllBut0SField_chartBasis_contMDiffOn
       ContMDiffAt I (I.prod 𝓘(Real, E)) ∞
         (fun z : M =>
           TotalSpace.mk' E (E := fun p : M => TangentSpace I p) z
-            (chartBasisVecFiber (I := I) a j z)) y :=
-    (chartBasisVec_contMDiffOn (I := I) a j).contMDiffAt
+            (Coordinates.Frame.chartBasisVecFiber (I := I) a j z)) y :=
+    (Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) a j).contMDiffAt
       ((trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds (by
-        rw [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
+        rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
         exact hy))
-  exact TensorMultilinear.contMDiffAt_section_apply
+  exact TensorField.Multilinear.Bundle.contMDiffAt_section_apply
     (𝕜 := Real) (I := I) (M := M) (n := 1)
     (x₀ := y)
     (T := fun z : M => freezeAllBut0SField (I := I) (M := M) A r V z)
     ((freezeAllBut0SField (I := I) (M := M) A r V).contMDiff y)
-    (v := fun _ : Fin 1 => fun z : M => chartBasisVecFiber (I := I) a j z)
+    (v := fun _ : Fin 1 => fun z : M => Coordinates.Frame.chartBasisVecFiber (I := I) a j z)
     (fun _ => hvec)
 
 end DifferentialGeometry.Geometry.Metric

@@ -15,8 +15,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
@@ -24,13 +24,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace BoundaryRowsAtRefinedErrors
+section
 
 variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresholdsWithDetailedErrors D}
   {R : BoundaryRegisterWithRefinedErrors D T} {n : ℕ} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (n + 1))}
-  {E : BoundaryTori W B.count} {εr Λz δ : ℝ}
+  {E : Geometrization.GraphPresentation.BoundaryTori W B.count} {εr Λz δ : ℝ}
 
 theorem internal_eq_level (model : BoundaryModel W g B) (rows : Rows W E)
     (collar : letI := model.connected₀
@@ -87,7 +87,7 @@ theorem collar_alternative (model : BoundaryModel W g B)
   letI := model.connected₀
   rest.alternative
 
-end BoundaryRowsAtRefinedErrors
+end
 
 theorem exists_boundaryCollar_with_cusp_and_residual (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
     {T : BoundaryThresholdsWithDetailedErrors D} (R : BoundaryRegisterWithRefinedErrors D T) (n : ℕ) (W₀ : CompactCarrier.{0})

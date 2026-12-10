@@ -11,7 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -120,19 +121,19 @@ theorem cstar_numerics {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) 
       _ < L / 2 / Real.sqrt R := div_lt_div_of_pos_right hL2 hsR
 
 
-theorem exists_trace_transport {H : ObservedHistory.{u}} {f l l' : Fin (H.eventCount + 1)}
+theorem exists_trace_transport {H : EventData.ObservedHistory.{u}} {f l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
-    (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
-    ∃ A' : BackwardPointTrace H f l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
+    (hl : l = l') (hx : HEq x x') (A : Surgery.Topology.BackwardPointTrace H f l hle x) :
+    ∃ A' : Surgery.Topology.BackwardPointTrace H f l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
       (h2 : m ≤ l) (h2' : m ≤ l'), A'.point m h1 h2' = A.point m h1 h2 := by
   subst hl
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ => rfl⟩
 
-theorem ofPrefix_point_heq (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
+theorem ofPrefix_point_heq (K : Surgery.Topology.RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {first last : Fin ((K.prefixAt k).eventCount + 1)} {hle : first ≤ last}
     {x : ((K.prefixAt k).stage last).Carrier}
-    (Btr : BackwardPointTrace (K.prefixAt k).toHistory first last hle x)
+    (Btr : Surgery.Topology.BackwardPointTrace (K.prefixAt k).toHistory first last hle x)
     (m : Fin ((K.prefixAt k).eventCount + 1)) (hm1 : first ≤ m) (hm2 : m ≤ last)
     (m' : Fin (K.eventCount + 1)) (hm' : m'.val = m.val)
     (h1 : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ m')
@@ -144,4 +145,4 @@ theorem ofPrefix_point_heq (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount 
   subst hm'
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

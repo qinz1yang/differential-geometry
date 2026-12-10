@@ -20,14 +20,14 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius DifferentialGeometry.Geometry.Metric.Convergence
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
+theorem hpersist_same : ∀ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
       0 < ε0 → Q.MetricSmoothUpTo G (Icc a (a + ε0)) → ∀ w : ℝ, 0 < w →
       ∀ (p : Q.Carrier) (r : ℝ), 0 < r →
         curvatureRadius (scaleMetric a⁻¹ (inv_pos.mpr ha) (G a)) p = ENNReal.ofReal r →
@@ -45,7 +45,7 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
   have hg0' : normFamily Q G a = g0 := normFamily_of_pos Q G ha
   have hwr : 0 < w * r ^ 3 := mul_pos hw (pow_pos hr 3)
   have hm : ENNReal.ofReal (9 / 10 * (w * r ^ 3)) <
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier g0
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier g0
         (riemannianBallOf g0 p r) :=
     lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff hwr).2 (by linarith only [hwr])) hvol
   obtain ⟨l, hl0, hl1, hlv⟩ := exists_ball_measure g0 p hr _ hm
@@ -95,10 +95,10 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
     have := hsm t ht hta x k hk
     rwa [normFamily_of_pos Q G (ha.trans ht), hg0'] at this
   have h1e : 0 < 1 - e := by linarith only [he1]
-  have hup : ∀ (x : Q.Carrier) (v : TangentSpace ThreeModel x),
+  have hup : ∀ (x : Q.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       gt.inner x v v ≤ (1 + e) * g0.inner x v v := fun x v =>
     (inner_bounds_of_metricDerivNorm_le g0 gt x (hs x 0 (by norm_num)) v).2
-  have hdn : ∀ (x : Q.Carrier) (v : TangentSpace ThreeModel x),
+  have hdn : ∀ (x : Q.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       g0.inner x v v ≤ (1 - e)⁻¹ * gt.inner x v v := fun x v => by
     have := (inner_bounds_of_metricDerivNorm_le g0 gt x (hs x 0 (by norm_num)) v).1
     rw [← div_eq_inv_mul, le_div_iff₀ h1e]
@@ -108,7 +108,7 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
   have hR2 : 0 < mu * r := mul_pos hmu0 hr
   have hR1 : 0 < r1 * r := mul_pos hr10 hr
   have hprop2 : ∀ q' ∈ riemannianBallOf gt p (mu * r),
-      SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
     intro q' hq'
     have hsub : q' ∈ riemannianBallOf g0 p (r1 * r) :=
       riemannianBallOf_mono g0 p C2.le
@@ -148,14 +148,14 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
       (riemannianBallOf_mono gt p C3.le
         (riemannianBallOf_subset_of_inner_le g0 gt hc1 hup p _ hy))
   have hSmeas : MeasurableSet (riemannianBallOf g0 p (l * r)) :=
-    (isOpen_lt (continuous_riemannianEDist g0 p) continuous_const).measurableSet
-  have hv := riemannianVolumeMeasure_le_on gt g0 hSmeas hc2 (fun x _ v => hdn x v)
-  have hfr : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g0 p) continuous_const).measurableSet
+  have hv := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on gt g0 hSmeas hc2 (fun x _ v => hdn x v)
+  have hfr : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hfr] at hv
   have hc0 : 0 < Real.sqrt (((1 - e)⁻¹) ^ 3) := Real.sqrt_pos.2 (by positivity)
   have hmain : ENNReal.ofReal (Real.sqrt (((1 - e)⁻¹) ^ 3)) *
       ENNReal.ofReal (w / 2 * ρ ^ 3) ≤ ENNReal.ofReal (Real.sqrt (((1 - e)⁻¹) ^ 3)) *
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier gt
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier gt
         (riemannianBallOf gt p ρ) := by
     rw [← ENNReal.ofReal_mul hc0.le]
     refine le_trans ?_ (hv.trans (mul_le_mul' le_rfl (measure_mono hSsub)))
@@ -180,40 +180,40 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thick_slice_of_family {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
+theorem thick_slice_of_family {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (hst : s.stage = Q) (m : Q.Metric) (hm : HEq s.metric m) (q : Q.Carrier) (w ρ : ℝ)
-    (hc : curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q = ENNReal.ofReal ρ)
+    (hc : CurvatureRadius.curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q = ENNReal.ofReal ρ)
     (hv : ENNReal.ofReal (w * ρ ^ 3) ≤
-      ballVolume (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q ρ) :
-    curvatureRadius s.normalizedMetric
-        (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) =
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q ρ) :
+    CurvatureRadius.curvatureRadius s.normalizedMetric
+        (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) =
         ENNReal.ofReal ρ ∧
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric
-        (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) ρ := by
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric
+        (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) ρ := by
   subst hst
   obtain rfl := eq_of_heq hm
   exact ⟨hc, hv⟩
 
-theorem cast_eq_of_sliceCast {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
+theorem cast_eq_of_sliceCast {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (hst : s.stage = Q) (x : (postStage F.observation s.time).Carrier) (q : Q.Carrier)
     (h : sliceCast s x =
-      cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) :
-    cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
+      cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) :
+    cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier)
       ((postStage_eq_sliceStage s).trans hst)) x = q := by
   subst hst
   unfold sliceCast at h
   simpa using h
 
-theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cover_event_of_lim {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -234,20 +234,20 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
       ¬ ∀ (i : Fin count) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : start i ≤ (S.slices j).time,
         S.point j ∉ sliceCast (S.slices j) ''
           (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R))
-    (hlim : ∀ (i : Fin count) (a : ℝ) (ha : start i ≤ a) (Q : OrientedThreeStage.{u})
+    (hlim : ∀ (i : Fin count) (a : ℝ) (ha : start i ≤ a) (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
       (hQa : postStage F.observation a = Q) (N : ℝ), N + 1 < (α i a)⁻¹ → ∀ q : Q.Carrier,
       (∀ δ : ℝ, 0 < δ → ∃ (t : ℝ) (ht : start i ≤ t) (hQt : postStage F.observation t = Q),
         a < t ∧ t ≤ a + δ ∧ ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
-          cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q) →
+          cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q) →
       ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint (N + 1),
-        cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQa) (map i a ha y) = q) :
+        cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hQa) (map i a ha y) = q) :
     ∃ w0 : ℝ, 0 < w0 ∧ ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht0 : 0 < t), T ≤ t →
       t ∈ F.observation.eventTimes → ∀ w' : ℝ, w ≤ w' → w' ≤ w0 →
         ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
-          curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p =
+          CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p =
             ENNReal.ofReal r →
           ENNReal.ofReal (w' * r ^ 3) ≤
-            ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
           ∃ (i : Fin count) (hi : start i ≤ t),
             p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹ := by
   choose w0 hw0 Tg hG using fun i => thick_transfer F K (model i) (Tr i) (start i)
@@ -275,14 +275,14 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨Q, G, ε0, hε0, hsm, hQ, hpost, hslices⟩ := exists_smooth_right_family F.observation hev
   obtain ⟨hcrq, hthq⟩ := thick_cast_of_post F a hQ (G a) hpost (inv_pos.mpr ha0) p w' r hcr hth
   obtain ⟨q, hq⟩ : ∃ q : Q.Carrier,
-      q = cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQ) p := ⟨_, rfl⟩
+      q = cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hQ) p := ⟨_, rfl⟩
   rw [← hq] at hcrq hthq
   obtain ⟨ε1, hε1, hpers⟩ := hpersist_same Q G a ε0 ha0 hε0 hsm w' hw'pos q r hr hcrq hthq
   obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap F.observation (te := a)
   have hfreq : ∀ δ : ℝ, 0 < δ → ∃ i, ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
-          cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q := by
+          cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q := by
     intro δ hδ
     have hm0 : 0 < min (min δ ε0) (min ε1 ε2) := lt_min (lt_min hδ hε0) (lt_min hε1 hε2)
     have hmδ : min (min δ ε0) (min ε1 ε2) ≤ δ := (min_le_left _ _).trans (min_le_left _ _)
@@ -296,8 +296,8 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨hst, hsmet⟩ := hslices s hs1 (by rw [hs]; linarith)
     obtain ⟨ρ, hρ, hc, hv⟩ := hpers s.time hs1 (by rw [hs]; linarith)
     obtain ⟨hc', hv'⟩ := thick_slice_of_family F s hst (G s.time) hsmet q (w' / 2) ρ hc hv
-    have hv'' : ENNReal.ofReal (w / 2 * ρ ^ 3) ≤ ballVolume s.normalizedMetric
-        (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) ρ :=
+    have hv'' : ENNReal.ofReal (w / 2 * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric
+        (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) ρ :=
       (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (by linarith) (by positivity))).trans hv'
     obtain ⟨i, hi, x, ⟨y, hy, rfl⟩, hx⟩ := hcov s (hT₀a.trans hs1.le) _ ρ hρ hc' hv''
     exact ⟨i, s.time, hi, (postStage_eq_sliceStage s).trans hst, hs1,
@@ -305,7 +305,7 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨i, hi⟩ := DifferentialGeometry.Topology.exists_frequent_index (fun i δ => ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
-          cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q)
+          cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q)
     (fun _ _ _ hδδ' ⟨t, ht, hQt, h1, h2, h3⟩ => ⟨t, ht, hQt, h1, h2.trans (by linarith), h3⟩) hfreq
   have hαa := hpos i a (hsa i)
   have hα1 : α i a < 1 / ((N : ℝ) + 2) := hTd i a ((le_abs_self _).trans

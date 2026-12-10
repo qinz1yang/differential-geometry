@@ -15,9 +15,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section Term
 
@@ -47,25 +47,25 @@ theorem contDiffOn_transitionTerm (p q : M) {ρ : M → ℝ} (hρ : ContMDiff I 
     (hρs : tsupport ρ ⊆ (extChartAt I p).source) {A : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hA : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) A (extChartAt I p).target) :
     ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (fun y => ρ ((extChartAt I q).symm y) •
-      pullbackForm (A (chartTransition (I := I) p q y),
-        fderiv ℝ (chartTransition (I := I) p q) y)) (extChartAt I q).target := by
+      pullbackForm (A (Smoothing.chartTransition (I := I) p q y),
+        fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)) (extChartAt I q).target := by
   apply contDiffOn_of_locally_contDiffOn
   intro y hy
   by_cases hys : (extChartAt I q).symm y ∈ (extChartAt I p).source
-  · refine ⟨transitionDomain (I := I) p q, isOpen_transitionDomain (I := I) p q, ⟨hy, hys⟩, ?_⟩
+  · refine ⟨Smoothing.transitionDomain (I := I) p q, isOpen_transitionDomain (I := I) p q, ⟨hy, hys⟩, ?_⟩
     have hW := isOpen_transitionDomain (I := I) p q
     have hT := contDiffOn_chartTransition (I := I) p q
-    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ (chartTransition (I := I) p q) y)
-        (transitionDomain (I := I) p q) := hT.fderiv_of_isOpen hW (by simp)
-    have hAT : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (fun y => A (chartTransition (I := I) p q y))
-        (transitionDomain (I := I) p q) :=
+    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)
+        (Smoothing.transitionDomain (I := I) p q) := hT.fderiv_of_isOpen hW (by simp)
+    have hAT : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (fun y => A (Smoothing.chartTransition (I := I) p q y))
+        (Smoothing.transitionDomain (I := I) p q) :=
       hA.comp (hT.of_le (by exact_mod_cast le_top)) (chartTransition_mapsTo (I := I) p q)
     have hr : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (fun y => ρ ((extChartAt I q).symm y))
-        (transitionDomain (I := I) p q) :=
+        (Smoothing.transitionDomain (I := I) p q) :=
       ((contDiffOn_cutoff_symm (I := I) q hρ).mono inter_subset_left).of_le
         (by exact_mod_cast le_top)
     have hDT2 : ContDiffOn ℝ ((2 : ℕ) : ℕ∞)
-        (fun y => fderiv ℝ (chartTransition (I := I) p q) y) (transitionDomain (I := I) p q) :=
+        (fun y => fderiv ℝ (Smoothing.chartTransition (I := I) p q) y) (Smoothing.transitionDomain (I := I) p q) :=
       hDT.of_le (by exact_mod_cast le_top)
     have h := ((contDiff_smul_pullbackForm (E := E)).of_le
       (by exact_mod_cast le_top)).comp_contDiffOn (hr.prodMk (hAT.prodMk hDT2))
@@ -90,11 +90,11 @@ theorem mapCPConvergenceOn_transitionTerm (p q : M) {ρ : M → ℝ}
     (hconv : MapCPConvergenceOn ((extChartAt I p) '' tsupport ρ) 2 A A₀) :
     MapCPConvergenceOn L 2
       (fun k y => ρ ((extChartAt I q).symm y) •
-        pullbackForm (A k (chartTransition (I := I) p q y),
-          fderiv ℝ (chartTransition (I := I) p q) y))
+        pullbackForm (A k (Smoothing.chartTransition (I := I) p q y),
+          fderiv ℝ (Smoothing.chartTransition (I := I) p q) y))
       (fun y => ρ ((extChartAt I q).symm y) •
-        pullbackForm (A₀ (chartTransition (I := I) p q y),
-          fderiv ℝ (chartTransition (I := I) p q) y)) := by
+        pullbackForm (A₀ (Smoothing.chartTransition (I := I) p q y),
+          fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)) := by
   set L₁ := L ∩ (extChartAt I q).symm ⁻¹' tsupport ρ with hL₁
   set L₂ := L \ (extChartAt I q).symm ⁻¹' tsupport ρ with hL₂
   have hcover : L ⊆ L₁ ∪ L₂ := fun y hy => by
@@ -108,43 +108,43 @@ theorem mapCPConvergenceOn_transitionTerm (p q : M) {ρ : M → ℝ}
       ((continuousOn_extChartAt_symm q).mono hLq).preimage_isClosed_of_isClosed hL.isClosed
         (isClosed_tsupport ρ)
     have hL₁ : IsCompact L₁ := hL.of_isClosed_subset hcl inter_subset_left
-    have hL₁W : L₁ ⊆ transitionDomain (I := I) p q := fun y hy => ⟨hLq hy.1, hρs hy.2⟩
-    have himage : chartTransition (I := I) p q '' L₁ ⊆ (extChartAt I p) '' tsupport ρ := by
+    have hL₁W : L₁ ⊆ Smoothing.transitionDomain (I := I) p q := fun y hy => ⟨hLq hy.1, hρs hy.2⟩
+    have himage : Smoothing.chartTransition (I := I) p q '' L₁ ⊆ (extChartAt I p) '' tsupport ρ := by
       rintro _ ⟨y, hy, rfl⟩
       exact ⟨_, hy.2, rfl⟩
-    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ (chartTransition (I := I) p q) y)
-        (transitionDomain (I := I) p q) := hT.fderiv_of_isOpen hW (by simp)
+    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)
+        (Smoothing.transitionDomain (I := I) p q) := hT.fderiv_of_isOpen hW (by simp)
     have hDT2 : ContDiffOn ℝ ((2 : ℕ) : ℕ∞)
-        (fun y => fderiv ℝ (chartTransition (I := I) p q) y) (transitionDomain (I := I) p q) :=
+        (fun y => fderiv ℝ (Smoothing.chartTransition (I := I) p q) y) (Smoothing.transitionDomain (I := I) p q) :=
       hDT.of_le (by exact_mod_cast le_top)
-    have hT2 : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (chartTransition (I := I) p q)
-        (transitionDomain (I := I) p q) := hT.of_le (by exact_mod_cast le_top)
+    have hT2 : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (Smoothing.chartTransition (I := I) p q)
+        (Smoothing.transitionDomain (I := I) p q) := hT.of_le (by exact_mod_cast le_top)
     have hr : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (fun y => ρ ((extChartAt I q).symm y))
-        (transitionDomain (I := I) p q) :=
+        (Smoothing.transitionDomain (I := I) p q) :=
       ((contDiffOn_cutoff_symm (I := I) q hρ).mono inter_subset_left).of_le
         (by exact_mod_cast le_top)
     have hATc : ∀ k, ContDiffOn ℝ ((2 : ℕ) : ℕ∞)
-        (fun y => A k (chartTransition (I := I) p q y)) (transitionDomain (I := I) p q) :=
+        (fun y => A k (Smoothing.chartTransition (I := I) p q y)) (Smoothing.transitionDomain (I := I) p q) :=
       fun k => (hAc k).comp hT2 (chartTransition_mapsTo (I := I) p q)
     have hAT₀c : ContDiffOn ℝ ((2 : ℕ) : ℕ∞)
-        (fun y => A₀ (chartTransition (I := I) p q y)) (transitionDomain (I := I) p q) :=
+        (fun y => A₀ (Smoothing.chartTransition (I := I) p q y)) (Smoothing.transitionDomain (I := I) p q) :=
       hA₀.comp hT2 (chartTransition_mapsTo (I := I) p q)
-    have hAT : MapCPConvergenceOn L₁ 2 (fun k y => A k (chartTransition (I := I) p q y))
-        (fun y => A₀ (chartTransition (I := I) p q y)) :=
+    have hAT : MapCPConvergenceOn L₁ 2 (fun k y => A k (Smoothing.chartTransition (I := I) p q y))
+        (fun y => A₀ (Smoothing.chartTransition (I := I) p q y)) :=
       MapCPConvergenceOn.comp_contDiffOn_right hW (isOpen_extChartAt_target p) hL₁ hL₁W hT2
         (chartTransition_mapsTo (I := I) p q) (hconv.mono_set himage) hAc hA₀
     have hpair := MapCPConvergenceOn.prodMk_of_contDiffOn hW hL₁W hAT
       (MapCPConvergenceOn.const_seq (K := L₁) (p := 2)
-        (fun y => fderiv ℝ (chartTransition (I := I) p q) y))
+        (fun y => fderiv ℝ (Smoothing.chartTransition (I := I) p q) y))
       hATc hAT₀c (fun _ => hDT2) hDT2
     have htrip := MapCPConvergenceOn.prodMk_of_contDiffOn hW hL₁W
       (MapCPConvergenceOn.const_seq (K := L₁) (p := 2) (fun y => ρ ((extChartAt I q).symm y)))
       hpair (fun _ => hr) hr (fun k => (hATc k).prodMk hDT2) (hAT₀c.prodMk hDT2)
     have hres := MapCPConvergenceOn.comp_contDiff_left
       (B := fun k y => (ρ ((extChartAt I q).symm y),
-        (A k (chartTransition (I := I) p q y), fderiv ℝ (chartTransition (I := I) p q) y)))
+        (A k (Smoothing.chartTransition (I := I) p q y), fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)))
       (Binf := fun y => (ρ ((extChartAt I q).symm y),
-        (A₀ (chartTransition (I := I) p q y), fderiv ℝ (chartTransition (I := I) p q) y)))
+        (A₀ (Smoothing.chartTransition (I := I) p q y), fderiv ℝ (Smoothing.chartTransition (I := I) p q) y)))
       (Ψ := fun z : ℝ × ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E)) => z.1 • pullbackForm z.2)
       hW hL₁ hL₁W htrip (fun k => hr.prodMk ((hATc k).prodMk hDT2))
       (hr.prodMk (hAT₀c.prodMk hDT2))
@@ -175,8 +175,8 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
     ∃ (t : Finset M) (L : t → Set E) (gSeq : ℕ → SmoothRiemannianMetric I M) (Λ : ℝ),
       (∀ i : t, IsCompact (L i) ∧ L i ⊆ (extChartAt I (i : M)).target) ∧
       (∀ x : M, ∃ i : t, x ∈ (extChartAt I (i : M)).source ∧ extChartAt I (i : M) x ∈ L i) ∧
-      (∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => chartCoeff (gSeq k) (i : M))
-        (chartCoeff g (i : M))) ∧
+      (∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => Smoothing.chartCoeff (gSeq k) (i : M))
+        (Smoothing.chartCoeff g (i : M))) ∧
       0 < Λ ∧ ∀ k (x : M) (w : TangentSpace I x),
         (gSeq k).inner x w w ≤ Λ * (gSeq 0).inner x w w ∧
           (gSeq 0).inner x w w ≤ Λ * (gSeq k).inner x w w := by
@@ -200,14 +200,14 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
   have hKt : ∀ i, K i ⊆ (extChartAt I (c i)).target := by
     rintro i _ ⟨x, hx, rfl⟩
     exact (extChartAt I (c i)).map_source (hρs i hx)
-  have hb : ∀ i, ContDiffOn ℝ 2 (chartCoeff g (c i)) (extChartAt I (c i)).target :=
+  have hb : ∀ i, ContDiffOn ℝ 2 (Smoothing.chartCoeff g (c i)) (extChartAt I (c i)).target :=
     fun i => contDiffOn_chartCoeff g hn (c i)
-  have hb2 : ∀ i, ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (chartCoeff g (c i)) (extChartAt I (c i)).target :=
+  have hb2 : ∀ i, ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (Smoothing.chartCoeff g (c i)) (extChartAt I (c i)).target :=
     fun i => (hb i).of_le (by norm_num)
   have hbounds : ∀ i, ∃ C : ℝ, 1 ≤ C ∧ ∃ W : Set E, IsOpen W ∧ K i ⊆ W ∧
       closure W ⊆ (extChartAt I (c i)).target ∧ ∀ z ∈ closure W,
-        ∀ v : E, C⁻¹ * ‖v‖ ^ 2 ≤ chartCoeff g (c i) z v v ∧
-          chartCoeff g (c i) z v v ≤ C * ‖v‖ ^ 2 := fun i => by
+        ∀ v : E, C⁻¹ * ‖v‖ ^ 2 ≤ Smoothing.chartCoeff g (c i) z v v ∧
+          Smoothing.chartCoeff g (c i) z v v ≤ C * ‖v‖ ^ 2 := fun i => by
     obtain ⟨C, hC, W, hWo, hKW, hWt, -, hCW⟩ :=
       (hb i).continuousOn.exists_uniform_bilin_quadratic_bounds_nhds
         (isOpen_extChartAt_target _) (hK i) (hKt i)
@@ -223,8 +223,8 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
     have : 0 ≤ ∑ i, C i := Finset.sum_nonneg fun j _ => hCnn j
     linarith
   have hC₀pos : 0 < C₀ := by linarith
-  have hbd : ∀ i, ∀ z ∈ W i, ∀ v : E, C₀⁻¹ * ‖v‖ ^ 2 ≤ chartCoeff g (c i) z v v ∧
-      chartCoeff g (c i) z v v ≤ C₀ * ‖v‖ ^ 2 := by
+  have hbd : ∀ i, ∀ z ∈ W i, ∀ v : E, C₀⁻¹ * ‖v‖ ^ 2 ≤ Smoothing.chartCoeff g (c i) z v v ∧
+      Smoothing.chartCoeff g (c i) z v v ≤ C₀ * ‖v‖ ^ 2 := by
     intro i z hz v
     obtain ⟨h1, h2⟩ := hCW i z (subset_closure hz) v
     exact ⟨le_trans (mul_le_mul_of_nonneg_right
@@ -235,12 +235,12 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
       (∀ k, ContDiff ℝ ∞ (G k)) ∧ (∀ k y v w, G k y v w = G k y w v) ∧
       (∀ k y v, C₀⁻¹ * ‖v‖ ^ 2 ≤ G k y v v ∧ G k y v v ≤ C₀ * ‖v‖ ^ 2) ∧
       ∀ j, j ≤ 2 → TendstoUniformlyOn (fun k => iteratedFDeriv ℝ j (G k))
-        (iteratedFDeriv ℝ j (chartCoeff g (c i))) atTop (K i) := fun i =>
+        (iteratedFDeriv ℝ j (Smoothing.chartCoeff g (c i))) atTop (K i) := fun i =>
     DifferentialGeometry.Analysis.exists_smooth_bilinear_approx_on_compact (hK i) (hWo i)
       (hKW i) 2 (((hb i).mono (subset_closure.trans (hWt i))).of_le (by norm_num))
       (fun z _ v w => chartCoeff_symm g (c i) z v w) C₀⁻¹ C₀ hlu (hbd i)
   choose G hGs hGsymm hGb hGconv using happrox
-  have hGconv' : ∀ i, MapCPConvergenceOn (K i) 2 (G i) (chartCoeff g (c i)) := fun i =>
+  have hGconv' : ∀ i, MapCPConvergenceOn (K i) 2 (G i) (Smoothing.chartCoeff g (c i)) := fun i =>
     mapCPConvergenceOn_of_tendstoUniformlyOn (isOpen_extChartAt_target _) (hKt i)
       (fun k => (hGs i k).contDiffOn.of_le (by exact_mod_cast le_top)) (hb2 i)
       (fun r hr => hGconv i r hr)
@@ -266,11 +266,11 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
     have hT := isOpen_extChartAt_target (I := I) (c j)
     refine (MapCPConvergenceOn.sum_of_contDiffOn Finset.univ hT (hKt j)
       (Φ := fun i k y => ρ i ((extChartAt I (c j)).symm y) •
-        pullbackForm (G i k (chartTransition (I := I) (c i) (c j) y),
-          fderiv ℝ (chartTransition (I := I) (c i) (c j)) y))
+        pullbackForm (G i k (Smoothing.chartTransition (I := I) (c i) (c j) y),
+          fderiv ℝ (Smoothing.chartTransition (I := I) (c i) (c j)) y))
       (Φinf := fun i y => ρ i ((extChartAt I (c j)).symm y) •
-        pullbackForm (chartCoeff g (c i) (chartTransition (I := I) (c i) (c j) y),
-          fderiv ℝ (chartTransition (I := I) (c i) (c j)) y))
+        pullbackForm (Smoothing.chartCoeff g (c i) (Smoothing.chartTransition (I := I) (c i) (c j) y),
+          fderiv ℝ (Smoothing.chartTransition (I := I) (c i) (c j)) y))
       (fun i _ => mapCPConvergenceOn_transitionTerm (c i) (c j) (ρ i).contMDiff (hρs i)
         (hK j) (hKt j) (fun k => (hGs i k).contDiffOn.of_le (by exact_mod_cast le_top))
         (hb2 i) (hGconv' i))
@@ -311,4 +311,4 @@ theorem exists_smooth_metric_approximation {n : ℕ∞ω}
 
 end Main
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

@@ -12,8 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -453,7 +452,7 @@ theorem loopBaseCorner_disjoint :
   exact Set.disjoint_left.mp loopCornerChart_disjoint hf.2 ht.2
 
 theorem loopCircleProjection_val (p : loopCircleDomain) :
-    (loopCircleProjection p).val = modelPlaneComplex.symm (sphereSecond p.val) := by
+    (loopCircleProjection p).val = SolidTorus.modelPlaneComplex.symm (sphereSecond p.val) := by
   change (loopCircleCoordinates.symm p.val).1 = _
   rw [loopCircleCoordinates_inverse]
 

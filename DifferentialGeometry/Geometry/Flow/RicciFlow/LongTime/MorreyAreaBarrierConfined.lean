@@ -17,11 +17,11 @@ open scoped Topology ContDiff Bundle Manifold
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
-open TopologicalSpace DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
+open TopologicalSpace DifferentialGeometry.Geometry
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
 theorem exists_morreyAreaS_barrier_of_confined_morrey_disk_of_conformal_extension
@@ -31,7 +31,7 @@ theorem exists_morreyAreaS_barrier_of_confined_morrey_disk_of_conformal_extensio
     {t₀ : ℝ} (ht₀ : T ≤ t₀) (ht0 : 0 ≤ t₀)
     {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
     {Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier}
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D Gw) (hD : D.regular ∈ 𝓝 t₀)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw) (hD : D.regular ∈ 𝓝 t₀)
     (hG₀ : Gw t₀ = postMetric F.observation t₀)
     {Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
       (postStage F.observation t₀).Carrier}
@@ -40,7 +40,7 @@ theorem exists_morreyAreaS_barrier_of_confined_morrey_disk_of_conformal_extensio
     (hΦ₀ : Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞)
     (hι : ∀ t ∈ I, ∀ ht : T ≤ t,
       ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage F.observation t).Carrier,
-        Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+        Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
         (∀ θ, ι (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
         MapsTo (fun p => ι (Φ t p)) (W t₀) (W t))
     (hder : ∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),

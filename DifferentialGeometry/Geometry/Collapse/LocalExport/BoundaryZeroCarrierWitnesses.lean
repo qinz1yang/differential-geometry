@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScalin
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -21,18 +20,16 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -52,12 +49,12 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
         (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (p : (W n).pieceInterior ⊤), ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p →
         ∀ (r : ℝ) (hr : 0 < r),
-        r ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+        r ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
         ∃ s ∈ Icc T V, ∃ hs : 0 < s,
         ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
           letI := mN
@@ -70,17 +67,17 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
             (letI : RiemannianBundle (fun x : N => TangentSpace I3 x) := ⟨G.toRiemannianMetric⟩
              IsRiemannianManifold I3 N) ∧
             (∀ (x : N) (u₁ u₂ : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x u₁ u₂) ∧
-            fourPointComparison 0 (univ : Set N) ∧
+            Comparison.fourPointComparison 0 (univ : Set N) ∧
             (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
               f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-            ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+            ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
               ProperSpace C ∧
               (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
                 Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
             ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
               (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N) (u : Ns → ℝ),
               (∀ y ∈ Metric.ball p (400 * (s * r)),
-                SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2))) ∧
+                Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2))) ∧
               Nonempty (@KleinerLottApprox ((W n).pieceInterior ⊤) C
                 ((inducedMetricSpace (ĝ n)).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) mC
                 p o δ) ∧
@@ -189,7 +186,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
   refine (Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
-        pr.2 ≤ 2 * firstVolumeScale (g n) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
+        pr.2 ≤ 2 * Comparison.Volume.firstVolumeScale (g n) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
     (fun n y s => ∃ hs : 0 < s,
       ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
         letI := mN
@@ -202,10 +199,10 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
           (letI : RiemannianBundle (fun x : N => TangentSpace I3 x) := ⟨G.toRiemannianMetric⟩
            IsRiemannianManifold I3 N) ∧
           (∀ (x : N) (u₁ u₂ : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x u₁ u₂) ∧
-          fourPointComparison 0 (univ : Set N) ∧
+          Comparison.fourPointComparison 0 (univ : Set N) ∧
           (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
             f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
             ProperSpace C ∧
             (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
               Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
@@ -280,7 +277,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
           (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
           (fun j => inferInstance) (fun j => inferInstance) (fun j => inferInstance)
           (fun j => ((instM_BDRY3 (a j)).rescale_completeSpace_iff _ _).mpr (instC_BDRY3 (a j)))
-          (fun j => Seifert.connectedSpace_pieceInterior_top (W (a j)))
+          (fun j => GraphManifold.Seifert.connectedSpace_pieceInterior_top (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       refine h49.elim fun k e1 => ?_
@@ -319,15 +316,15 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
         rw [← ofReal_norm, norm_eq_sqrt_real_inner]
         rfl
       have hn : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ K - 1 by omega)
-      have hfour : fourPointComparison 0 (univ : Set N) :=
-        DifferentialGeometry.Geometry.FiniteComparison.fourPointComparison_zero_univ_finite G hn
+      have hfour : Comparison.fourPointComparison 0 (univ : Set N) :=
+        DifferentialGeometry.Geometry.Comparison.FiniteMetric.fourPointComparison_zero_univ_finite G hn
           hGnorm hsecG
       have hseg : ∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
           f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂ :=
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
-          (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn
+          (DifferentialGeometry.Geometry.Comparison.FiniteMetric.approximate_midpoints_finite G hn
             hGnorm) x y
-      refine (@DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual
+      refine (@DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual
         (fun j => (W (a j)).pieceInterior ⊤)
         (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
         (fun j => inferInstance) (fun j => inferInstance)
@@ -338,7 +335,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
       have hsecS : ∀ j, ∀ y ∈ @Metric.ball ((W (a (k j))).pieceInterior ⊤)
           ((instM_BDRY3 (a (k j))).rescale ((z (k j)).1.2)⁻¹
             (inv_pos.mpr (z (k j)).2.2.1)).toPseudoMetricSpace ((z (k j)).1.1) (Hb j),
-          SectionalBoundedBelowAt (scaleMetric (((z (k j)).1.2)⁻¹ ^ 2)
+          Comparison.SectionalBoundedBelowAt (scaleMetric (((z (k j)).1.2)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (z (k j)).2.2.1) 2) (ĝ (a (k j)))) y (-((Hb j)⁻¹ ^ 2)) := by
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
@@ -521,19 +518,19 @@ theorem total_witnesses_boundary_withCarrier :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
         (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p),
-        (∀ p, ρ p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀) →
         ∀ p : (W n).pieceInterior ⊤, ∃ s ∈ Icc T V, ∃ hs : 0 < s,
           ∃ (N : Type) (mN : MetricSpace N) (q : N),
             letI := mN
-            ProperSpace N ∧ fourPointComparison 0 (univ : Set N) ∧
+            ProperSpace N ∧ Comparison.fourPointComparison 0 (univ : Set N) ∧
             (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
               f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-            ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+            ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
               ProperSpace C ∧
               (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
                 Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
@@ -541,7 +538,7 @@ theorem total_witnesses_boundary_withCarrier :
                 (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N) (u : Ns → ℝ),
                 (ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p →
                   (∀ y ∈ Metric.ball p (400 * (s * ρ p)),
-                    SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * ρ p)⁻¹ ^ 2))) ∧
+                    Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * ρ p)⁻¹ ^ 2))) ∧
                   Nonempty (@KleinerLottApprox ((W n).pieceInterior ⊤) C
                     ((inducedMetricSpace (ĝ n)).rescale (s * ρ p)⁻¹
                       (inv_pos.mpr (mul_pos hs (hρ p)))) mC p o δ) ∧

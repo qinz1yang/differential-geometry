@@ -35,8 +35,6 @@ import all Mathlib.Topology.Separation.Regular
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -52,8 +50,8 @@ variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A]
 variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable
   [RiemannianBundle
@@ -137,7 +135,7 @@ theorem punctCartan_match
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
@@ -203,7 +201,7 @@ theorem punctCartan_match
     Subtype.preconnectedSpace hUconn
   let : SigmaCompactSpace U :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen (𝓡 n) U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 n) U.isOpen)
   have hFpU :
       IsLocalDiffeomorphOn (𝓡 n) J ∞ Fp U := by
     intro x
@@ -290,7 +288,7 @@ theorem punctCartan_match
     exact hFpRest.trans ((h1'.trans h2').trans hFqRest.symm)
   have heq :
       (fun x : U => Fp x) = (fun x : U => Fq x) :=
-    Riemannian.localIso_rigid
+    Geodesic.Naturality.LocalIsometry.localIso_rigid
       ((roundMetric (E := A) (n := n)).restrictOpen
         (I := 𝓡 n) U)
       g
@@ -310,7 +308,7 @@ theorem sphere_diffeo_one
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
@@ -330,10 +328,10 @@ theorem sphere_diffeo_one
   classical
   let gS : SmoothRiemannianMetric (𝓡 n) (sphere (0 : A) 1) :=
     roundMetric (E := A) (n := n)
-  let DS := Tensor0SBundle.tangentMetricData (I := 𝓡 n) gS p
-  let DT := Tensor0SBundle.tangentMetricData (I := J) g p'
+  let DS := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓡 n) gS p
+  let DT := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := J) g p'
   obtain ⟨i, hiData⟩ :=
-    Tensor0SBundle.MetricFiberData.exists_metric_cle
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.exists_metric_cle
       DS.metric DT.metric (by rfl)
   have hi (a b : EuclideanSpace ℝ (Fin n)) :
       g.inner p' (i a) (i b) =

@@ -41,12 +41,12 @@ end ModelWithCorners
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CoreInteriorBoundaryModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev CoreInteriorCoordinates.CollarModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev FiniteCap.CoreInteriorCoordinates.CollarModel := (𝓡 2).prod 𝓘(ℝ)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)
 
-def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, CoreInteriorCoordinates.CollarModel⟯ ((EuclideanSpace ℝ (Fin 2)) × ℝ) where
+def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, FiniteCap.CoreInteriorCoordinates.CollarModel⟯ ((EuclideanSpace ℝ (Fin 2)) × ℝ) where
   toEquiv := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
     (LinearEquiv.ofFinrankEq (R := ℝ) E ((EuclideanSpace ℝ (Fin 2)) × ℝ)
       (by simpa using hdim)).toContinuousLinearEquiv).toEquiv
@@ -184,7 +184,7 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
   have hchart : ContMDiffAt I I ∞ (chartAt H x.val) (F p).val :=
     (contMDiffOn_chart (I := I) (n := ∞) (x := x.val)).contMDiffAt
       ((chartAt H x.val).open_source.mem_nhds (hval ▸ hqM))
-  have hmod : ContMDiffAt J CoreInteriorCoordinates.CollarModel ∞ C p :=
+  have hmod : ContMDiffAt J FiniteCap.CoreInteriorCoordinates.CollarModel ∞ C p :=
     D.contMDiff.contMDiffAt.comp p (hchart.comp p hF)
   have hfst : ContMDiffAt J (𝓡 2) ∞ (fun y => (C y).1) p :=
     contMDiff_fst.contMDiffAt.comp p hmod

@@ -9,9 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.JoinJets
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

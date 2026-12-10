@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -19,8 +19,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped Manifold ContDiff _root_.Topology
 
@@ -33,14 +33,14 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 noncomputable def covDerivOfField
     (gRef : SmoothRiemannianMetric I M)
     (A0 :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2) :
     (a : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2) :=
   Nat.rec
     (motive := fun a : Nat =>
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2))
     A0
     (fun a A =>
@@ -52,7 +52,7 @@ omit [SigmaCompactSpace M] in
 theorem covDerivOfField_succ
     (gRef : SmoothRiemannianMetric I M)
     (A0 :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (a : Nat) :
     covDerivOfField (I := I) gRef A0 (a + 1)
@@ -71,18 +71,18 @@ theorem metricCovDeriv_eq_covDerivOfField
     (h gRef : SmoothRiemannianMetric I M) (a : Nat) :
     metricCovDeriv (I := I) h gRef a
       = covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) h) a :=
+          (MetricCompatibility.Tensor.metricTensorField (I := I) h) a :=
   rfl
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivStep_apply
     (gRef : SmoothRiemannianMetric I M) (a : Nat)
     (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2))
     (x : M) :
     metricCovDerivStep (I := I) gRef a A x
-      = Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+      = TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (a + 2)
           (leviCivitaConnection (I := I) gRef) A x :=
   rfl
@@ -106,8 +106,8 @@ theorem metricCovDeriv_succ_eval_smooth_slots
               (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [metricCovDeriv_succ, metricCovDerivStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
+    TensorNabla.Iterated.totalNabla0SFun_apply_section]
+  exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (leviCivitaConnection (I := I) gRef) X V
     (metricCovDeriv (I := I) h gRef a) x
@@ -116,19 +116,19 @@ omit [SigmaCompactSpace M] in
 theorem metricCovDerivStep_smul
     (gRef : SmoothRiemannianMetric I M) (c : Real) (a : Nat)
     (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2)) :
     metricCovDerivStep (I := I) gRef a (c • A)
       = c • metricCovDerivStep (I := I) gRef a A := by
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [metricCovDerivStep_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
-    metricCovDerivStep_apply, Tensor0SBundle.totalNabla0SFun_smul]
+    metricCovDerivStep_apply, TensorNabla.Iterated.totalNabla0SFun_smul]
 
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_smul
     (gRef : SmoothRiemannianMetric I M) (c : Real)
     (A0 :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (a : Nat) :
     covDerivOfField (I := I) gRef (c • A0) a
@@ -142,20 +142,20 @@ omit [SigmaCompactSpace M] in
 theorem metricCovDerivStep_add
     (gRef : SmoothRiemannianMetric I M) (a : Nat)
     (A B :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2)) :
     metricCovDerivStep (I := I) gRef a (A + B)
       = metricCovDerivStep (I := I) gRef a A + metricCovDerivStep (I := I) gRef a B := by
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [metricCovDerivStep_apply, ContMDiffSection.coe_add, Pi.add_apply,
     metricCovDerivStep_apply, metricCovDerivStep_apply,
-    Tensor0SBundle.totalNabla0SFun_add]
+    TensorNabla.Iterated.totalNabla0SFun_add]
 
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_add
     (gRef : SmoothRiemannianMetric I M)
     (A0 B0 :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (a : Nat) :
     covDerivOfField (I := I) gRef (A0 + B0) a
@@ -170,7 +170,7 @@ omit [SigmaCompactSpace M] in
 theorem covDerivOfField_sub
     (gRef : SmoothRiemannianMetric I M)
     (A0 B0 :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (a : Nat) :
     covDerivOfField (I := I) gRef (A0 - B0) a
@@ -182,7 +182,7 @@ omit [SigmaCompactSpace M] in
 theorem covDerivOfField_zero_tensor
     (gRef : SmoothRiemannianMetric I M) (a : Nat) :
     covDerivOfField (I := I) gRef
-        (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2) a
       = 0 := by
   have h := covDerivOfField_sub (I := I) gRef 0 0 a
@@ -191,17 +191,17 @@ theorem covDerivOfField_zero_tensor
 omit [SigmaCompactSpace M] in
 theorem metricDerivNorm_congr_difference
     (a : Nat) (g₁ g₂ h₁ h₂ gRef : SmoothRiemannianMetric I M) (x : M)
-    (hdiff : Tensor0SBundle.metricTensorField (I := I) g₁
-        - Tensor0SBundle.metricTensorField (I := I) g₂
-      = Tensor0SBundle.metricTensorField (I := I) h₁
-        - Tensor0SBundle.metricTensorField (I := I) h₂) :
+    (hdiff : MetricCompatibility.Tensor.metricTensorField (I := I) g₁
+        - MetricCompatibility.Tensor.metricTensorField (I := I) g₂
+      = MetricCompatibility.Tensor.metricTensorField (I := I) h₁
+        - MetricCompatibility.Tensor.metricTensorField (I := I) h₂) :
     metricDerivNorm (I := I) a g₁ g₂ gRef x =
       metricDerivNorm (I := I) a h₁ h₂ gRef x := by
   have key : ∀ f₁ f₂ : SmoothRiemannianMetric I M,
       metricCovDeriv (I := I) f₁ gRef a x - metricCovDeriv (I := I) f₂ gRef a x
         = (covDerivOfField (I := I) gRef
-            (Tensor0SBundle.metricTensorField (I := I) f₁
-              - Tensor0SBundle.metricTensorField (I := I) f₂) a) x := by
+            (MetricCompatibility.Tensor.metricTensorField (I := I) f₁
+              - MetricCompatibility.Tensor.metricTensorField (I := I) f₂) a) x := by
     intro f₁ f₂
     rw [covDerivOfField_sub, metricCovDeriv_eq_covDerivOfField (I := I) f₁ gRef a,
       metricCovDeriv_eq_covDerivOfField (I := I) f₂ gRef a]
@@ -220,7 +220,7 @@ theorem metricDerivNorm_triangle
         + (metricCovDeriv (I := I) B gRef a x - metricCovDeriv (I := I) C gRef a x) :=
     (sub_add_sub_cancel _ _ _).symm
   rw [htel]
-  exact DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := I) gRef x (a + 2) _ _
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.sqrt_normSq0S_add_le (I := I) gRef x (a + 2) _ _
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
 theorem metricDerivNorm_symm
@@ -233,13 +233,13 @@ theorem metricDerivNorm_symm
         -metricDiffCovDerivAt (I := I) a A B gRef x := by
     simp only [metricDiffCovDerivAt]
     abel
-  rw [metricDerivNorm, metricDerivNorm, hneg, DifferentialGeometry.Tensor0SBundle.normSq0S_neg]
+  rw [metricDerivNorm, metricDerivNorm, hneg, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_neg]
 
 noncomputable def covStep
     (gRef : SmoothRiemannianMetric I M) (s : Nat)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1) := by
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -259,19 +259,19 @@ noncomputable def covStep
       leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
-    Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+    TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
       (I := I) (M := M) s cov hcov A
   exact
-    Tensor0SBundle.totalNabla0S (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov A hreg
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem covStep_apply
     (gRef : SmoothRiemannianMetric I M) (s : Nat)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     covStep (I := I) gRef s A x
-      = Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+      = TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) s
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           A x :=
@@ -280,18 +280,18 @@ omit [SigmaCompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem covStep_add
     (gRef : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
     covStep (I := I) gRef s (A + B)
       = covStep (I := I) gRef s A + covStep (I := I) gRef s B := by
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [covStep_apply, ContMDiffSection.coe_add, Pi.add_apply,
-    covStep_apply, covStep_apply, Tensor0SBundle.totalNabla0SFun_add]
+    covStep_apply, covStep_apply, TensorNabla.Iterated.totalNabla0SFun_add]
 
 omit [SigmaCompactSpace M] in
 theorem covStep_zero (gRef : SmoothRiemannianMetric I M) (s : Nat) :
     covStep (I := I) gRef s
-        (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) = 0 := by
   have h := (covStep_add (I := I) gRef s 0 0).symm
   rw [add_zero] at h
@@ -302,18 +302,18 @@ theorem covStep_zero (gRef : SmoothRiemannianMetric I M) (s : Nat) :
 omit [SigmaCompactSpace M] in
 theorem covStep_smul
     (gRef : SmoothRiemannianMetric I M) (c : Real) (s : Nat)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
     covStep (I := I) gRef s (c • A)
       = c • covStep (I := I) gRef s A := by
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [covStep_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
-    covStep_apply, Tensor0SBundle.totalNabla0SFun_smul]
+    covStep_apply, TensorNabla.Iterated.totalNabla0SFun_smul]
 
 omit [SigmaCompactSpace M] in
 theorem covStep_sub
     (gRef : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
     covStep (I := I) gRef s (A - B)
       = covStep (I := I) gRef s A - covStep (I := I) gRef s B := by
@@ -323,7 +323,7 @@ theorem covStep_sub
 omit [SigmaCompactSpace M] in
 theorem covStep_eval_smooth_slots
     (g₂ : SmoothRiemannianMetric I M) (r : Nat)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin r -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -348,24 +348,24 @@ theorem covStep_eval_smooth_slots
       (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
   let _ : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
-  rw [covStep_apply, Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
+  rw [covStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
+  exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (leviCivitaConnection (I := I) g₂) X V A x
 
 noncomputable def iterCov
     (gRef : SmoothRiemannianMetric I M) (r : Nat)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) :
     (a : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (r + a) :=
   Nat.rec A0 (fun a A => covStep (I := I) gRef (r + a) A)
 
 omit [SigmaCompactSpace M] in
 theorem iterCov_succ
     (gRef : SmoothRiemannianMetric I M) (r : Nat)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (a : Nat) :
     iterCov (I := I) gRef r A0 (a + 1)
@@ -375,7 +375,7 @@ theorem iterCov_succ
 omit [SigmaCompactSpace M] in
 theorem iterCov_add
     (gRef : SmoothRiemannianMetric I M) (r : Nat)
-    (A0 B0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 B0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (a : Nat) :
     iterCov (I := I) gRef r (A0 + B0) a
@@ -387,7 +387,7 @@ theorem iterCov_add
 
 omit [SigmaCompactSpace M] in
 theorem iterCov_sub (gRef : SmoothRiemannianMetric I M) (r : Nat)
-    (A0 B0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 B0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (a : Nat) :
     iterCov (I := I) gRef r (A0 - B0) a
@@ -400,7 +400,7 @@ theorem iterCov_sub (gRef : SmoothRiemannianMetric I M) (r : Nat)
 omit [SigmaCompactSpace M] in
 private theorem iterCov_eq_iteratedCovariantDerivative
     (g : SmoothRiemannianMetric I M) (r : Nat)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (N : Nat) :
     iterCov (I := I) g r A0 N =
@@ -416,9 +416,9 @@ private theorem iterCov_eq_iteratedCovariantDerivative
 
 omit [SigmaCompactSpace M] in
 theorem iterCov_metric_zero (g : SmoothRiemannianMetric I M) (a : Nat) :
-    iterCov (I := I) g 2 (Tensor0SBundle.metricTensorField (I := I) g) (a + 1) = 0 := by
+    iterCov (I := I) g 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) (a + 1) = 0 := by
   rw [iterCov_eq_iteratedCovariantDerivative (I := I) g 2
-    (Tensor0SBundle.metricTensorField (I := I) g) (a + 1)]
+    (MetricCompatibility.Tensor.metricTensorField (I := I) g) (a + 1)]
   exact iteratedCovariantDerivative_metricTensorField_succ_eq_zero (I := I)
     (leviCivitaConnection (I := I) g)
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
@@ -426,16 +426,16 @@ theorem iterCov_metric_zero (g : SmoothRiemannianMetric I M) (a : Nat) :
 
 noncomputable def diffStep
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1) :=
   covStep (I := I) g₁ s S - covStep (I := I) g₂ s S
 
 omit [SigmaCompactSpace M] in
 theorem diffStep_apply
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -469,16 +469,16 @@ theorem diffStep_apply
   change (covStep (I := I) g₁ s S x) (Fin.cons (X x) (fun q : Fin s => V q x))
       - (covStep (I := I) g₂ s S x) (Fin.cons (X x) (fun q : Fin s => V q x)) = _
   rw [covStep_apply, covStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_sub_cov (I := I)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section,
+    TensorNabla.Iterated.totalNabla0SFun_apply_section]
+  exact TensorNabla.Iterated.nabla0SFun_sub_cov (I := I)
     (leviCivitaConnection (I := I) g₁)
     (leviCivitaConnection (I := I) g₂) X V S x
 
 omit [SigmaCompactSpace M] in
 theorem diffStep_eval
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (v : TangentSpace I x) (slots : Fin s -> TangentSpace I x) :
     diffStep (I := I) g₁ g₂ s S x (Fin.cons v slots) =
@@ -501,10 +501,10 @@ theorem diffStep_eval
 
 noncomputable def telescAccum
     (g₁ g₂ : SmoothRiemannianMetric I M) (r : Nat)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) :
     (N : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (r + N)
   | 0 => 0
   | (N + 1) =>
@@ -514,7 +514,7 @@ noncomputable def telescAccum
 omit [SigmaCompactSpace M] in
 private theorem telescAccum_eq_telescopingTerm
     (g₁ g₂ : SmoothRiemannianMetric I M) (r : Nat)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (N : Nat) :
     telescAccum (I := I) g₁ g₂ r T N =
@@ -559,7 +559,7 @@ private theorem telescAccum_eq_telescopingTerm
 omit [SigmaCompactSpace M] in
 theorem iterCov_telescoping
     (g₁ g₂ : SmoothRiemannianMetric I M) (r : Nat)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (N : Nat) :
     iterCov (I := I) g₁ r T N
@@ -577,7 +577,7 @@ theorem iterCov_telescoping
 omit [SigmaCompactSpace M] in
 theorem diffStep_leibniz
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
     covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)
       = diffStep (I := I) g₁ g₂ (s + 1) (covStep (I := I) g₂ s S)
@@ -590,7 +590,7 @@ theorem diffStep_leibniz
 omit [SigmaCompactSpace M] in
 theorem iterCov_succ_diffStep
     (g₁ g₂ : SmoothRiemannianMetric I M) (r : Nat)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (N : Nat) :
     iterCov (I := I) g₁ r T (N + 1)
@@ -603,7 +603,7 @@ theorem iterCov_succ_diffStep
 omit [SigmaCompactSpace M] in
 theorem diffStep_leibniz_eval
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (W V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (Vslots : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -691,7 +691,7 @@ theorem diffStep_leibniz_eval
     have hSAt : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M => (S y) (fun b : Fin s => (τ a b) y)) x := by
       have hS := (S.contMDiff x).of_le (le_refl (∞ : WithTop ℕ∞))
-      have hEval := TensorMultilinear.contMDiffAt_section_apply (I := I) (M := M) (n := s)
+      have hEval := TensorField.Multilinear.Bundle.contMDiffAt_section_apply (I := I) (M := M) (n := s)
         (x₀ := x)
         (T := fun y : M => S y) hS (v := fun b : Fin s => fun y : M => (τ a b) y)
         (hv := fun b => ((τ a b).contMDiff.contMDiffAt))
@@ -720,10 +720,10 @@ theorem diffStep_leibniz_eval
             ((cov₂ (fun y : M => (τ a b) y) x) (W x))) := by
     intro a
     have hcs : (covStep (I := I) g₂ s S) x (Fin.cons (W x) (fun b : Fin s => (τ a b) x))
-        = Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             s cov₂ W S x (fun b : Fin s => (τ a b) x) := by
-      rw [covStep_apply, Tensor0SBundle.totalNabla0SFun_apply_section]
-    rw [hcs, Tensor0SBundle.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+      rw [covStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
+    rw [hcs, TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov₂ W (τ a) S x]
     ring
   simp only [hEDF]
@@ -771,8 +771,8 @@ theorem diffStep_leibniz_eval
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun a _ => ?_)
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a), hτeval a x, Function.update_idem,
-        hFact1 a, Tensor0SBundle.Tensor0SSpace.map_update_add,
-        Tensor0SBundle.Tensor0SSpace.map_update_add]
+        hFact1 a, TensorField.Tensor0SSpace.map_update_add,
+        TensorField.Tensor0SSpace.map_update_add]
       have herase : ∀ b ∈ Finset.univ.erase a,
           (S x) (Function.update (Function.update (fun c : Fin s => (Vslots c) x) a
               ((CovariantDerivative.difference cov₁ cov₂ x ((Vslots a) x)) (V x))) b
@@ -845,6 +845,6 @@ theorem diffStep_leibniz_eval
     abel
   linarith [hFib]
 
-end CheegerGromovCompactness
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

@@ -74,7 +74,7 @@ theorem exists_diffeomorph_sublevel_of_level_transport
     rw [hder.mfderiv]
     exact hgoal
   obtain ⟨Ψ, -, himage, hfaceimage⟩ :=
-    exists_ambientDiffeomorph_sublevel_of_compact_transport
+    Morse.exists_ambientDiffeomorph_sublevel_of_compact_transport
       (Y := M) (F := Z) (E := E) (H := H) (I := I)
       h T hh hT (0 : Z) c hε hreg' hface' isCompact_univ
       (fun _ _ _ _ _ => mem_univ _)

@@ -14,15 +14,14 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace To
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Parabolic
-namespace Dirichlet
+namespace Sobolev.Manifold
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -41,10 +40,10 @@ private theorem dirichletEnergyDensity_eq_normSq
     h.inner x
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x)
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x) =
-      DifferentialGeometry.Tensor0SBundle.normSq0S
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         (I := modelWithCornersEuclideanHalfSpace n) h x 1
         (differential1FormFun (I := modelWithCornersEuclideanHalfSpace n) u.toFun x) := by
-  rw [DifferentialGeometry.Tensor0SBundle.normSq0S_eq_inner]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner]
   exact (inner0S_differential1FormFun_pair_eq_grad_inner
       (I := modelWithCornersEuclideanHalfSpace n) h u.toFun u.toFun x).symm
 
@@ -79,9 +78,9 @@ private theorem dirichletEnergy_self_le_aux
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x)
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x) := by
     intro x
-    have hsymm := DifferentialGeometry.Tensor0SBundle.metric_equiv_symm
+    have hsymm := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metric_equiv_symm
       (I := modelWithCornersEuclideanHalfSpace n) q h x hCg (hequiv x)
-    have hnorm := DifferentialGeometry.Tensor0SBundle.normSq0S_upper_le_of_equiv
+    have hnorm := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv
       (I := modelWithCornersEuclideanHalfSpace n) h q x 1 hCg hsymm
       (differential1FormFun (I := modelWithCornersEuclideanHalfSpace n) u.toFun x)
     rw [pow_one] at hnorm
@@ -167,7 +166,7 @@ private theorem norm_rebaseSmoothScalarDirichlet_le_aux
       Cg⁻¹ * h.inner x v v ≤ q.inner x v v ∧
         q.inner x v v ≤ Cg * h.inner x v v := by
     intro x
-    exact DifferentialGeometry.Tensor0SBundle.metric_equiv_symm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metric_equiv_symm
       (I := modelWithCornersEuclideanHalfSpace n) q h x hCg (hequiv x)
   have henergy := dirichletEnergy_self_le_aux
     (q := h) q hCg hsymm Cv hCvtop hvol uh
@@ -215,15 +214,14 @@ private theorem norm_rebaseSmoothScalarDirichlet_le_aux
     _ = (Real.sqrt (Cv.toReal * Cg) * ‖u‖) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hA]
 
-end Dirichlet
-end Parabolic
+
+end Sobolev.Manifold
 
 namespace Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem dirichletEnergy_self_le_of_metric_equiv_and_volume_le
     {n : ℕ} [NeZero n]
@@ -242,7 +240,7 @@ theorem dirichletEnergy_self_le_of_metric_equiv_and_volume_le
     (u : SmoothScalarDirichlet q) :
     dirichletEnergy q u u ≤
       Cv.toReal * Cg * dirichletEnergy h u u :=
-  DifferentialGeometry.Analysis.Parabolic.Dirichlet.dirichletEnergy_self_le_aux
+  DifferentialGeometry.Analysis.Sobolev.Manifold.dirichletEnergy_self_le_aux
     h hCg hequiv Cv hCvtop hvol u
 
 theorem norm_h1_le_of_metric_equiv_and_volume_le
@@ -263,12 +261,12 @@ theorem norm_h1_le_of_metric_equiv_and_volume_le
     (huv : u.toFun = v.toFun) :
     ‖v‖ ≤ Real.sqrt (Cv.toReal * Cg) * ‖u‖ := by
   let uh : SmoothScalarDirichlet h :=
-    DifferentialGeometry.Analysis.Parabolic.Dirichlet.rebaseSmoothScalarDirichlet h u
+    DifferentialGeometry.Analysis.Sobolev.Manifold.rebaseSmoothScalarDirichlet h u
   have huh : uh = v := by
     ext x
     exact congrFun huv x
   have hnorm :=
-    DifferentialGeometry.Analysis.Parabolic.Dirichlet.norm_rebaseSmoothScalarDirichlet_le_aux
+    DifferentialGeometry.Analysis.Sobolev.Manifold.norm_rebaseSmoothScalarDirichlet_le_aux
       (q := q) h hCg hequiv Cv hCvtop hvol u
   simpa only [uh, huh] using hnorm
 

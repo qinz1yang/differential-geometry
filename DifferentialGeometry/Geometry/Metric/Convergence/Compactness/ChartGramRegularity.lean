@@ -8,10 +8,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff _root_.Topology BigOperators
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Compactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -32,9 +30,9 @@ theorem chartGramLim_contOn
         metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
     (x₀ : M) (i j : Fin (Module.finrank Real E))
     (hkcont : ∀ k : ℕ, ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
       (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContinuousOn (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
+    ContinuousOn (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
       (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
   intro p₀ hp₀
@@ -43,10 +41,10 @@ theorem chartGramLim_contOn
     (trivializationAt E (TangentSpace I) x₀).open_baseSet hp₀x
   have hKne : K.Nonempty := ⟨p₀.2, interior_subset hKint⟩
   set c : M → ℝ := fun x =>
-    Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x))
-      * Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)) with hc
+    Real.sqrt (gRef.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x))
+      * Real.sqrt (gRef.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)) with hc
   have hcnonneg : ∀ x : M, 0 ≤ c x := fun x =>
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨z, hzK, hz⟩ := hKc.exists_isMaxOn hKne
@@ -55,8 +53,8 @@ theorem chartGramLim_contOn
   have hCb0 : 0 ≤ Cb := hcnonneg z
   have hzle : ∀ x ∈ K, c x ≤ Cb := fun x hx => isMaxOn_iff.mp hz x hx
   have htu : TendstoUniformlyOn
-      (fun (k : ℕ) (p : ℝ × M) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
+      (fun (k : ℕ) (p : ℝ × M) => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
       atTop (Set.Icc β ψ ×ˢ K) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
@@ -66,10 +64,10 @@ theorem chartGramLim_contOn
     have hd : metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x ≤ ε / (Cb + 1) :=
       (hk0 k hk t ht x hx).le
     have hcs := chartGram_sub_le (I := I) gRef (gSeq k t) (gInf t) x₀ x i j
-    calc dist (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j)
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j)
-        = |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j
-            - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j| := by
+    calc dist (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j)
+        = |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j
+            - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j| := by
           rw [Real.dist_eq, abs_sub_comm]
       _ ≤ metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x * c x := hcs
       _ ≤ (ε / (Cb + 1)) * Cb := by
@@ -79,7 +77,7 @@ theorem chartGramLim_contOn
           exact mul_lt_mul_of_pos_left (by linarith) hpos
       _ = ε := div_mul_cancel₀ ε (by positivity)
   have hcOn : ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
       (Set.Icc β ψ ×ˢ K) :=
     htu.continuousOn (Filter.Eventually.of_forall (fun k =>
       (hkcont k).mono (Set.prod_mono le_rfl hKsub))).frequently
@@ -94,4 +92,4 @@ theorem chartGramLim_contOn
   exact (hcOn.continuousWithinAt
     ⟨hp₀t, interior_subset hKint⟩).mono_of_mem_nhdsWithin hmem
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Compactness

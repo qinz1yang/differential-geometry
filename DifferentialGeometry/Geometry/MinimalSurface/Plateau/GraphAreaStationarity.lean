@@ -10,11 +10,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open scoped Topology ContDiff Manifold Matrix
 
 namespace DifferentialGeometry.Geometry
@@ -102,7 +100,7 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     let proj := chartLeadingPlaneProjection g p p (B a)
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B a i).re)
     ∀ r δ : ℝ, 0 < r → 0 < δ →
       closedBall a r ⊆ ball (0 : ℂ) 1 →

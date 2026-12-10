@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.Tensor
 
 open scoped Manifold ContDiff
 
@@ -23,19 +23,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem normSq0S_add_sub_smul_metricTensor0S
     (g : SmoothRiemannianMetric I M) {x : M}
-    (A B : Tensor0SSpace 2 I x) {a r l : ℝ}
+    (A B : TensorField.Tensor0SSpace 2 I x) {a r l : ℝ}
     (hA : metricTracePair0SAt g A = r)
     (hB : metricTracePair0SAt g B = l) :
-    normSq0S g x 2 (A + B - a • metricTensor0S g x) =
-      normSq0S g x 2 A + normSq0S g x 2 B + 2 * inner02 g x A B -
+    TensorInner.FiberMetric.normSq0S g x 2 (A + B - a • metricTensor0S g x) =
+      TensorInner.FiberMetric.normSq0S g x 2 A + TensorInner.FiberMetric.normSq0S g x 2 B + 2 * inner02 g x A B -
         2 * a * (r + l) + a ^ 2 * (Module.finrank ℝ E : ℝ) := by
-  rw [normSq0S_sub_smul_metricTensor0S]
-  rw [normSq0S_add]
+  rw [TensorInner.Tensor0S.Algebra.normSq0S_sub_smul_metricTensor0S]
+  rw [TensorInner.FiberMetric.normSq0S_add]
   rw [metricTracePair0SAt_add, hA, hB]
-  change normSq0S g x 2 A + 2 * inner0S g x 2 A B + normSq0S g x 2 B -
+  change TensorInner.FiberMetric.normSq0S g x 2 A + 2 * TensorInner.FiberMetric.inner0S g x 2 A B + TensorInner.FiberMetric.normSq0S g x 2 B -
       2 * a * (r + l) + a ^ 2 * (Module.finrank ℝ E : ℝ) =
-    normSq0S g x 2 A + normSq0S g x 2 B + 2 * inner0S g x 2 A B -
+    TensorInner.FiberMetric.normSq0S g x 2 A + TensorInner.FiberMetric.normSq0S g x 2 B + 2 * TensorInner.FiberMetric.inner0S g x 2 A B -
       2 * a * (r + l) + a ^ 2 * (Module.finrank ℝ E : ℝ)
   ring
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.Tensor

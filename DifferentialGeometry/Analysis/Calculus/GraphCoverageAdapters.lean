@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -83,4 +83,4 @@ theorem scaled_parameter_bounds {Γ sg eg C rh : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ 
   · rw [sub_sub_cancel]
     exact hslack.le
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus

@@ -10,12 +10,11 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactnes
 
 noncomputable section
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,15 +44,15 @@ theorem chartGram_joint_continuous_onePoint
     (hconv : MetricCInfConvergenceOnCompacts (I := I) gSeq g g)
     (x0 : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun p : OnePoint ℕ × M =>
-      chartGramMatrix (I := I) (p.1.elim g gSeq) x0 p.2 i j)
+      Coordinates.chartGramMatrix (I := I) (p.1.elim g gSeq) x0 p.2 i j)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x0).baseSet) := by
   let U : TopologicalSpace.Opens M :=
     ⟨(trivializationAt E (TangentSpace I) x0).baseSet,
       (trivializationAt E (TangentSpace I) x0).open_baseSet⟩
   let _ : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   let F (h : SmoothRiemannianMetric I M) (a b : Fin (Module.finrank ℝ E)) : C(U, ℝ) :=
-    ⟨fun x => chartGramMatrix (I := I) h x0 (x : M) a b,
-      (chartGramMatrix_entry_contMDiffOn (I := I) h x0 a b).continuousOn.domRestrict⟩
+    ⟨fun x => Coordinates.chartGramMatrix (I := I) h x0 (x : M) a b,
+      (Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) h x0 a b).continuousOn.domRestrict⟩
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   have hf : Tendsto (fun k => F (gSeq k) i j) atTop (𝓝 (F g i j)) := by
@@ -76,7 +75,7 @@ theorem chartGram_joint_continuous_onePoint
             (chartBasisVecFiber (I := I) x0 i x) +
           g.inner (x : M) (chartBasisVecFiber (I := I) x0 j x)
             (chartBasisVecFiber (I := I) x0 j x) = S x := by
-      simp only [S, F, ContinuousMap.coe_mk, chartGramMatrix_apply]
+      simp only [S, F, ContinuousMap.coe_mk, Coordinates.chartGramMatrix_apply]
       rw [metric_add_self]
       ring
     rw [Metric.tendstoUniformlyOn_iff]
@@ -125,7 +124,7 @@ theorem chartGram_joint_continuous_onePoint
   let G : C(OnePoint ℕ, C(U, ℝ)) :=
     OnePoint.continuousMapMkNat (fun k => F (gSeq k) i j) (F g i j) hf
   have hG : Continuous (fun p : OnePoint ℕ × U =>
-      chartGramMatrix (I := I) (p.1.elim g gSeq) x0 (p.2 : M) i j) := by
+      Coordinates.chartGramMatrix (I := I) (p.1.elim g gSeq) x0 (p.2 : M) i j) := by
     refine (ContinuousMap.continuous_uncurry_of_continuous G).congr ?_
     intro p
     obtain ⟨t, x⟩ := p
@@ -149,13 +148,13 @@ theorem metric_integrals_continuous_onePoint [Nonempty M]
       Continuous (fun p : OnePoint ℕ => surfaceEntropy (p.elim g gSeq)) := by
   let G : OnePoint ℕ → SmoothRiemannianMetric I M := fun p => p.elim g gSeq
   have hGram (x0 : M) (i j : Fin (Module.finrank ℝ E)) :
-      ContinuousOn (fun p : OnePoint ℕ × M => chartGramMatrix (I := I) (G p.1) x0 p.2 i j)
+      ContinuousOn (fun p : OnePoint ℕ × M => Coordinates.chartGramMatrix (I := I) (G p.1) x0 p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x0).baseSet) :=
     chartGram_joint_continuous_onePoint gSeq g hconv x0 i j
   have hScalar : ContinuousOn
       (fun p : OnePoint ℕ × M => metricScalarAt (I := I) (G p.1) p.2)
       (Set.univ ×ˢ Set.univ) :=
-    (metricScalar_joint_continuous_onePoint gSeq g hconv).continuousOn
+    (Curvature.metricScalar_joint_continuous_onePoint gSeq g hconv).continuousOn
   exact ⟨continuousOn_univ.mp (surfaceArea_continuousOn isCompact_univ hGram),
     continuousOn_univ.mp (totalScalarCurvature_continuousOn isCompact_univ hGram hScalar),
     continuousOn_univ.mp (surfaceEntropy_continuousOn isCompact_univ hGram hScalar)⟩

@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -30,12 +30,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem flowRayLimit_of_scalarEscape (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -48,23 +48,23 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
           ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
             dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
           ∀ idx : ℕ → ℕ,
-          let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+          let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
           ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
             (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
             (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
           ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
             (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-              ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+              DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
             (∀ i, r i < q.neckRadius (time i)) →
             Tendsto (fun i => (time i : ℝ)) atTop atTop →
-          let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+          let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
           let metric : ∀ i, (stage i).Metric :=
             fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
           let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
           let hQbase : ∀ i, 0 < Qbase i := fun i =>
             mul_pos (zero_lt_one.trans_le hchi)
               (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
-          let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+          let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
             { obj := fun i =>
                 { M := (stage i).Carrier
                   basepoint := anchor i
@@ -77,11 +77,11 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
               riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal Rwide →
               metricScalarAt (metric i) z / Qbase i ≤ B) →
           ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-            ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J)
+            ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J)
     (hneckRay : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -97,7 +97,7 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
               ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, r i < q.neckRadius (t i)) →
           (∀ i, riemannianEDistOf ((F.tower.history (idx i)).toHistory.stageMetric
@@ -105,16 +105,16 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
             ENNReal.ofReal (A * r i)) →
         ∀ (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i), (∀ i, Q i = Hbase * (r i ^ 2)⁻¹) →
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps
             ({ obj := fun i =>
                 { M := ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier
                   basepoint := anchor i
                   metric := scaleMetric (Q i) (hQ i)
                     ((F.tower.history (idx i)).toHistory.stageMetric
                       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) } } :
-              PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-          (M : MetricConvergenceData Phi),
+              PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+          (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
           (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) →
         let _ : EMetricSpace Pl.M := Pl.emetricSpace
@@ -138,24 +138,24 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+        DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon) (s : ℕ → RegularSlice F.observation),
         (∀ i, (s i).time = (t i : ℝ)) →
       ∀ (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -165,7 +165,7 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       ∃ (rho : ℝ) (hrho : 0 < rho),
-        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel,
+        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel,
         let _ : EMetricSpace Pl.M := Pl.emetricSpace
         ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
           (metricScalarAt Pl.metric Pl.basepoint = 1 ∧
@@ -195,16 +195,16 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
               (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW n : Pl.M))))) →
             ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
               Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
                 (V : TopologicalSpace.Opens P₂.M)
                 (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-                (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+                (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
                 g 0 = P₂.metric.restrictOpen V ∧
-                IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+                IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
                 (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-                  algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+                  algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
                 metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-                ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+                ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
                   (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
                   ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
                   (∀ᶠ n in atTop,
@@ -246,9 +246,9 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
   let r' : ℕ → ℝ := fun i => r (φ (ind i))
   let Q' : ℕ → ℝ := fun i => Q (ind i)
   have hQ' (i : ℕ) : 0 < Q' i := hQ (ind i)
-  let U := fun i => connectedComponentOpen (I := ThreeModel) (anchor' i)
+  let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (anchor' i)
   let hp := fun i => (mem_connectedComponent : anchor' i ∈ U i)
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+  let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
     { obj := fun i =>
         { M := (stage i).Carrier
           basepoint := anchor' i
@@ -274,7 +274,7 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hAwork : 0 < Awork := by dsimp only [Awork]; linarith only [hA]
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
-      ballVolume (metric i) (p' i) (r' i) :=
+      DifferentialGeometry.Geometry.Measure.ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     calc
@@ -287,11 +287,11 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
     dsimp only [Awork]
     linarith only [hrhoDiv, hA]
   have hlower (eta : ℝ) (heta : 0 < eta) : ∀ᶠ n in atTop, ∀ y ∈ maps0.source n,
-      ∀ v : TangentSpace ThreeModel y,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         (1 - eta) * Pl.metric.inner y v v ≤
           (scaleMetric (Q' (f n)) (hQ' (f n)) (metric (f n))).inner (maps0.map n y)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) :=
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps0.map n) y v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps0.map n) y v) :=
     (hmetric eta heta).mono (fun n hn y hy v => (hn y hy v).1)
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
@@ -335,12 +335,12 @@ theorem flowRayLimit_of_scalarEscape (P : OrientedThreeStage.{u}) (g : P.Metric)
   intro m hm
   exact (hxt m).symm ▸ hm
 
-theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem not_exists_escapingScalarSequence_of_localStructure (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -372,7 +372,7 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -389,11 +389,11 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
               A.pairEDist (hat := hat) B v hav hvt ≤
-                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-                    ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                      (StandardCap.transitionEnd + 11) ^ 2)))
-                    (4 * (StandardCap.transitionEnd + 11) *
-                      (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+                    ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+                    (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) *
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))) ^ (2 * n₀) *
                   (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
@@ -404,8 +404,8 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
@@ -413,7 +413,7 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -448,8 +448,8 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
                 (H.activeStage_mono hut) x,
               B.isRmBoundedBy (hat := hut) (K * Q) ∧
               ∃ (b : (H.event e).RetainedBoundaryIndex)
-                (z : standardCapWindow params.modelRadius),
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                 HEq (((records n e).static b).window z)
                   (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                 ((records n e).static b).neck.scale ≤ c * Q
@@ -460,11 +460,11 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
           Born x) →
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
-          curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
+          CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
     (hneckRay : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -480,7 +480,7 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
               ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, r i < q.neckRadius (t i)) →
           (∀ i, riemannianEDistOf ((F.tower.history (idx i)).toHistory.stageMetric
@@ -488,16 +488,16 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
             ENNReal.ofReal (A * r i)) →
         ∀ (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i), (∀ i, Q i = Hbase * (r i ^ 2)⁻¹) →
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps
             ({ obj := fun i =>
                 { M := ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier
                   basepoint := anchor i
                   metric := scaleMetric (Q i) (hQ i)
                     ((F.tower.history (idx i)).toHistory.stageMetric
                       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) } } :
-              PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-          (M : MetricConvergenceData Phi),
+              PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+          (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
           (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) →
         let _ : EMetricSpace Pl.M := Pl.emetricSpace
@@ -521,24 +521,24 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+        DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon) (s : ℕ → RegularSlice F.observation),
         (∀ i, (s i).time = (t i : ℝ)) →
       ∀ (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -551,12 +551,12 @@ theorem not_exists_escapingScalarSequence_of_localStructure (P : OrientedThreeSt
   native_hnzero_of_flowRay P g
     (flowRayLimit_of_scalarEscape P g (uniform_local_curvature_derivative_bound_of_trace_window P g hSL1 hBorn) hneckRay)
 
-theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hspineTwoLevelTime_of_localStructure (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -588,7 +588,7 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -605,11 +605,11 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
               A.pairEDist (hat := hat) B v hav hvt ≤
-                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-                    ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                      (StandardCap.transitionEnd + 11) ^ 2)))
-                    (4 * (StandardCap.transitionEnd + 11) *
-                      (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+                    ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+                    (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) *
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))) ^ (2 * n₀) *
                   (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
@@ -620,8 +620,8 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
@@ -629,7 +629,7 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -664,8 +664,8 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
                 (H.activeStage_mono hut) x,
               B.isRmBoundedBy (hat := hut) (K * Q) ∧
               ∃ (b : (H.event e).RetainedBoundaryIndex)
-                (z : standardCapWindow params.modelRadius),
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                 HEq (((records n e).static b).window z)
                   (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                 ((records n e).static b).neck.scale ≤ c * Q
@@ -676,11 +676,11 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
           Born x) →
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
-          curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
+          CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
     (hneckRay : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -696,7 +696,7 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
               ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, r i < q.neckRadius (t i)) →
           (∀ i, riemannianEDistOf ((F.tower.history (idx i)).toHistory.stageMetric
@@ -704,16 +704,16 @@ theorem hspineTwoLevelTime_of_localStructure (P : OrientedThreeStage.{u}) (g : P
             ENNReal.ofReal (A * r i)) →
         ∀ (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i), (∀ i, Q i = Hbase * (r i ^ 2)⁻¹) →
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps
             ({ obj := fun i =>
                 { M := ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier
                   basepoint := anchor i
                   metric := scaleMetric (Q i) (hQ i)
                     ((F.tower.history (idx i)).toHistory.stageMetric
                       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) } } :
-              PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-          (M : MetricConvergenceData Phi),
+              PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+          (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
           (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) →
         let _ : EMetricSpace Pl.M := Pl.emetricSpace

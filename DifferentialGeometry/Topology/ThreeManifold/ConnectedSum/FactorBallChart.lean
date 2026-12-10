@@ -160,7 +160,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     let L : OpenPartialHomeomorph csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       rightChart c d a.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
-      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c d a.toHomeomorph g hgmem
+      DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_rightChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -177,7 +177,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
       have hmap : MapsTo L.symm (g.trans L).target g.target := fun z hz => hz.2
       exact hgsymm.comp (hLsymm.mono inter_subset_left) hmap
     have hm : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (fun y => L (g y)) (d'.chart x) :=
-      OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
     have hcomp : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun y => L (g (d'.chart y))) x :=
       (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ d'.chart hxsrc).comp
@@ -194,7 +194,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hgcont : ContinuousAt d'.chart x :=
       d'.chart.contMDiffOn_toFun.continuousOn.continuousAt
         (d'.chart.open_source.mem_nhds hxsrc)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
     have h1 : W ∈ 𝓝 x := hWopen.mem_nhds hxW
     have h2 : d'.chart ⁻¹' (g.source ∩ (d.interior : Set N)) ∈ 𝓝 x :=
       hgcont.preimage_mem_nhds ((g.open_source.inter d.interior.isOpen).mem_nhds ⟨hqg, hxint⟩)
@@ -202,7 +202,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     rw [huW y hyW]
     exact (hLg ⟨d'.chart y, hmemW hyW⟩ hyg.1 hyW.2).symm
   obtain ⟨Φ, hsrc, -, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
   refine ⟨⟨Φ, ?_⟩, ?_⟩
   · rw [hsrc]
     exact hWclosed
@@ -261,7 +261,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     let L : OpenPartialHomeomorph csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       leftChart c d a.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
-      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c d a.toHomeomorph g hgmem
+      DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_leftChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -278,7 +278,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
       have hmap : MapsTo L.symm (g.trans L).target g.target := fun z hz => hz.2
       exact hgsymm.comp (hLsymm.mono inter_subset_left) hmap
     have hm : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (fun y => L (g y)) (c'.chart x) :=
-      OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
     have hcomp : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun y => L (g (c'.chart y))) x :=
       (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ c'.chart hxsrc).comp
@@ -295,7 +295,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hgcont : ContinuousAt c'.chart x :=
       c'.chart.contMDiffOn_toFun.continuousOn.continuousAt
         (c'.chart.open_source.mem_nhds hxsrc)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
     have h1 : W ∈ 𝓝 x := hWopen.mem_nhds hxW
     have h2 : c'.chart ⁻¹' (g.source ∩ (c.interior : Set M)) ∈ 𝓝 x :=
       hgcont.preimage_mem_nhds ((g.open_source.inter c.interior.isOpen).mem_nhds ⟨hqg, hxint⟩)
@@ -303,7 +303,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     rw [huW y hyW]
     exact (hLg ⟨c'.chart y, hmemW hyW⟩ hyg.1 hyW.2).symm
   obtain ⟨Φ, hsrc, -, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
   refine ⟨⟨Φ, ?_⟩, ?_⟩
   · rw [hsrc]
     exact hWclosed

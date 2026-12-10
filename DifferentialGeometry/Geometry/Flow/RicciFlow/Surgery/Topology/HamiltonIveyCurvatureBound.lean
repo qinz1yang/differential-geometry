@@ -13,24 +13,23 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
 
 theorem sqrt_normSq0S_le_of_fixedHamiltonIveyRegion
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M)
     {a₀ a B : ℝ} (ha₀ : 0 < a₀) (ha : a₀ ≤ a)
     (hfixed : InFixedHamiltonIveyRegion g a x) (hscalar : metricScalarAt g x ≤ B) :
     Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤
       2 * Real.sqrt 3 * (max B 0 / 2 + max B (Real.exp 4 / a₀)) := by
   obtain ⟨e, he⟩ := exists_orthonormalBasisAt g x (by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace])
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   let T := metricAlgebraicCurvatureTensorAt g x
   have hneg : -(2 * leastCurvatureOperatorEigenvalueAt g x T) ≤
       max B (Real.exp 4 / a₀) :=
@@ -71,28 +70,27 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem abs_ricciTensor_le_nine_mul_sqrt_normSq
-    {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    (g : SmoothRiemannianMetric ThreeModel X) (x : X)
-    (ξ : TangentSpace ThreeModel x) :
+    {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (x : X)
+    (ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     |ricciTensor g x ξ ξ| ≤
       9 * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x ξ ξ := by
-  let n := Module.finrank ℝ (TangentSpace ThreeModel x)
+  let n := Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x)
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
   have hcomp : ∀ i j : Fin n,
       |metricRicciAt g x (vec2 (basis i) (basis j))| ≤
         (n : ℝ) * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) := by
     intro i j
     simpa only [n, Fintype.card_fin] using metricRicciComp_le g basis hON i j
-  have hunit : ∀ v : TangentSpace ThreeModel x, g.inner x v v = 1 →
+  have hunit : ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x, g.inner x v v = 1 →
       |metricRicciAt g x (vec2 v v)| ≤
         (n : ℝ) ^ 2 * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) := by
     intro v hv
@@ -110,13 +108,13 @@ private theorem abs_ricciTensor_le_nine_mul_sqrt_normSq
 theorem exists_uniform_curvature_bound_of_scaled_fixedHamiltonIveyRegion
     (K : ℝ) (hK : 4 ≤ K) :
     ∃ C : ℝ, 1 ≤ C ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X]
-        (g : SmoothRiemannianMetric ThreeModel X) (x : X) (a Q : ℝ),
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (x : X) (a Q : ℝ),
         0 < Q → 1 ≤ Q * a →
         InFixedHamiltonIveyRegion g a x → metricScalarAt g x ≤ 8 * K * Q →
         normSq0S g x 4 (metricRm04At g x) ≤ (C * Q) ^ 2 ∧
-          ∀ ξ : TangentSpace ThreeModel x,
+          ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
             ricciTensor g x ξ ξ ≤ (C * Q) * g.inner x ξ ξ := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
     exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
@@ -196,7 +194,7 @@ theorem exists_uniform_curvature_bound_of_scaled_fixedHamiltonIveyRegion
 theorem exists_uniform_curvature_bound_on_history_slices
     (K : ℝ) (hK : 4 ≤ K) :
     ∃ C : ℝ, 1 ≤ C ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
         (_ : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
         (a₀ : ℝ), 0 < a₀ →
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
@@ -207,7 +205,7 @@ theorem exists_uniform_curvature_bound_on_history_slices
             metricScalarAt (H.stageMetric j s) x ≤ 8 * K * Q →
             normSq0S (H.stageMetric j s) x 4 (metricRm04At (H.stageMetric j s) x) ≤
                 (C * Q) ^ 2 ∧
-              ∀ ξ : TangentSpace ThreeModel x,
+              ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
                 ricciTensor (H.stageMetric j s) x ξ ξ ≤
                   (C * Q) * (H.stageMetric j s).inner x ξ ξ) ∧
         (∀ (i : Fin H.eventCount)
@@ -216,7 +214,7 @@ theorem exists_uniform_curvature_bound_on_history_slices
           metricScalarAt (H.event i).terminal.metric x ≤ 8 * K * Q →
           normSq0S (H.event i).terminal.metric x 4
               (metricRm04At (H.event i).terminal.metric x) ≤ (C * Q) ^ 2 ∧
-            ∀ ξ : TangentSpace ThreeModel x,
+            ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
               ricciTensor (H.event i).terminal.metric x ξ ξ ≤
                 (C * Q) * (H.event i).terminal.metric.inner x ξ ξ) := by
   obtain ⟨C, hC, hpoint⟩ :=

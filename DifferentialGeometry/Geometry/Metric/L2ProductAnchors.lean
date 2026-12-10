@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem product_positive_anchor_value_bound {Y : Type*} [MetricSpace Y]
     (y₀ : Y) (x : WithLp 2 (ℝ × Y)) {B s : ℝ}
@@ -36,4 +36,4 @@ theorem product_positive_anchor_value_bound {Y : Type*} [MetricSpace Y]
   exact div_le_div_of_nonneg_left (sq_nonneg B) (by positivity)
     (by linarith [(abs_le.mp ht).2])
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

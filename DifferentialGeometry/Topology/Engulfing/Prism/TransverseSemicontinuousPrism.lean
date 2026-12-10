@@ -38,7 +38,7 @@ theorem exists_transverse_semicontinuous_prism_engulfing {Y Z : Type*}
   have hj : IsClosedEmbedding j := hj₀.prodMap IsClosedEmbedding.id
   obtain ⟨h, hh, hfh, hhU⟩ := exists_semicontinuous_prism_majorant hl hf hlf
     (hU.preimage hj.continuous) hbase
-  obtain ⟨α, hα, hfαh⟩ := exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
+  obtain ⟨α, hα, hfαh⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
   obtain ⟨a, ha⟩ := ContinuousMap.exists_restrict_eq hF (⟨α, hα⟩ : C(F, ℝ))
   obtain ⟨b, hb⟩ := ContinuousMap.exists_restrict_eq hF (⟨g, hg⟩ : C(F, ℝ))
   have hae (z : F) : a z = α z := congrArg (fun k : C(F, ℝ) => k z) ha

@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Observe
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
 
 theorem observe_last_time_le {t ε0 b : ℝ} (ht : 0 < t)
     (hgap : ∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) (htb : t ≤ b) (hb : b ≤ t + ε0) :
@@ -43,7 +43,7 @@ theorem observe_last_time_le {t ε0 b : ℝ} (ht : 0 < t)
     exact hgap _ hmem.1 (not_le.mp hcon) (hmem.2.2.trans hb)
 
 theorem rightData (t : ℝ) (ht : 0 < t) :
-    ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
+    ∃ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       (∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) ∧
       Q.MetricSmoothUpTo G (Icc t (t + ε0)) ∧
       ∀ s : ℝ, t ≤ s → s ≤ t + ε0 → ∃ _ : postStage O s = Q, HEq (postMetric O s) (G s) := by
@@ -58,7 +58,7 @@ theorem rightData (t : ℝ) (ht : 0 < t) :
   have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ =
       (HB.finalSlab hlt).flow.metric τ := by
     intro τ
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
   have hsmooth : (HB.stage (Fin.last HB.eventCount)).MetricSmoothUpTo
       (HB.stageMetric (Fin.last HB.eventCount)) (Icc t (t + ε0)) := by
     have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.metric :=
@@ -78,7 +78,7 @@ theorem rightData (t : ℝ) (ht : 0 < t) :
     (postStage_eq_observe O s hs0).2.trans (hm s (htl.trans hts) le_rfl)⟩
 
 theorem exists_right_family (t : ℝ) (ht : 0 < t) :
-    ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
+    ∃ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       Q.MetricSmoothUpTo G (Icc t (t + ε0)) ∧
       ∀ s : ℝ, t ≤ s → s ≤ t + ε0 → ∃ _ : postStage O s = Q, HEq (postMetric O s) (G s) := by
   obtain ⟨Q, G, ε0, hε0, -, hG, hs⟩ := rightData O t ht
@@ -118,7 +118,7 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter TopologicalSpace
 open Manifold DifferentialGeometry.Topology.Manifold
@@ -173,11 +173,11 @@ theorem pullbackRestrict_eq_local (g : SmoothRiemannianMetric (𝓡 3) N)
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H₁.Carrier N (∞ : WithTop ℕ∞))
     (hU : (U : Set H₁.Carrier) ⊆ Φ.source) (hΦ : ∀ x ∈ (U : Set H₁.Carrier), Φ x = f x) :
     pullbackRestrict H₁ g f U hF hinj =
-      localPullbackMetric Φ U hU (partialImage Φ U hU) subset_rfl
-        (g.restrictOpen (partialImage Φ U hU)) := by
+      Naturality.localPullbackMetric Φ U hU (Naturality.partialImage Φ U hU) subset_rfl
+        (g.restrictOpen (Naturality.partialImage Φ U hU)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullbackMetric_inner]
+  rw [Naturality.localPullbackMetric_inner]
   have hev : (Φ : H₁.Carrier → N) =ᶠ[𝓝 (x : H₁.Carrier)] f := by
     filter_upwards [U.isOpen.mem_nhds x.2] with y hy using hΦ y hy
   have hx : Φ x = f x := hΦ x x.2
@@ -205,9 +205,9 @@ theorem ckErr_metric_change (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB :
     (ckErr0_immersion H₁ gA cA f y ((hA 0 (Nat.zero_le _) y hy).trans_lt hδ1)).2
   obtain ⟨Φ, hsrc, hΦ⟩ := exists_partialDiffeo_of_injOn H₁ f U hF hinj hinjU x hx
   have hU : (U : Set H₁.Carrier) ⊆ Φ.source := hsrc.symm.subset
-  let W := partialImage Φ U hU
+  let W := Naturality.partialImage Φ U hU
   let _ : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (𝓡 3) W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) W.isOpen)
   have eA := pullbackRestrict_eq_local H₁ (scaleMetric cA hcA gA) f U hF hinj Φ hU hΦ
   have eB := pullbackRestrict_eq_local H₁ (scaleMetric cB hcB gB) f U hF hinj Φ hU hΦ
   have h1 : ∀ y : U, ∀ r : ℕ, r ≤ p →
@@ -221,8 +221,8 @@ theorem ckErr_metric_change (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB :
         (pullbackRestrict H₁ (scaleMetric cA hcA gA) f U hF hinj)
         (pullbackRestrict H₁ (scaleMetric cA hcA gA) f U hF hinj) y ≤ δ := by
     intro y r hr
-    rw [eA, eB, metricDerivNorm_localPullback Φ U hU W subset_rfl _ _ _ r y,
-      metricDerivNorm_restrictOpen]
+    rw [eA, eB, Naturality.metricDerivNorm_localPullback Φ U hU W subset_rfl _ _ _ r y,
+      DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact hN _ r hr
   have key := habs _ _ _ h1 h2 ⟨x, hx⟩ j hj
   rw [metricPullbackError_eq_metricDerivNorm H₁ gB cB hcB f U hF hinj j ⟨x, hx⟩]
@@ -232,7 +232,7 @@ end Core
 
 section Flow
 
-theorem exists_small_derivNorm (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
+theorem exists_small_derivNorm (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
     (ha : 0 < a) (hε0 : 0 < ε0) (hG : Q.MetricSmoothUpTo G (Icc a (a + ε0))) (p : ℕ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ ε1 : ℝ, 0 < ε1 ∧ ε1 ≤ ε0 ∧ ∀ t : ℝ, a ≤ t → t ≤ a + ε1 → ∀ (x : Q.Carrier) (j : ℕ),
@@ -248,7 +248,7 @@ theorem exists_small_derivNorm (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metri
           (normFamily Q G a) q.2 < ε} ∈ 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝 x := by
       have h := (hĜ.metricDerivNorm_continuousOn Q (normFamily Q G a) (normFamily Q G a) j
         (a, x) ⟨⟨le_rfl, by linarith⟩, mem_univ x⟩).eventually_lt_const
-        (by simpa only [CheegerGromovCompactness.metricDerivNorm_self] using hε)
+        (by simpa only [DerivativeNorm.metricDerivNorm_self] using hε)
       simp only [nhdsWithin_prod_eq, nhdsWithin_univ] at h
       exact h
     have hprod : ∀ᶠ q in 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝ˢ (univ : Set Q.Carrier),
@@ -270,30 +270,30 @@ theorem exists_small_derivNorm (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metri
     linarith [mem_Ioi.mp hu]⟩
   exact (hsub h1 j (Finset.mem_range.mpr (by omega)) x (mem_univ x)).le
 
-theorem heq_cast_comp {X : Type u} {A B : OrientedThreeStage.{u}} (h : A = B)
+theorem heq_cast_comp {X : Type u} {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B)
     (q : X → A.Carrier) :
-    HEq q (fun x => cast (congrArg OrientedThreeStage.Carrier h) (q x)) := by
+    HEq q (fun x => cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier h) (q x)) := by
   subst h; rfl
 
-theorem ckErr_heq (H₁ : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
+theorem ckErr_heq (H₁ : FiniteVolumeHyperbolicModel.{u}) {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB)
     {qA : H₁.Carrier → A.Carrier} {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB) (c : ℝ)
     (j : ℕ) (x : H₁.Carrier) :
     Geometry.Hyperbolic.ckErr H₁ gA c qA j x = Geometry.Hyperbolic.ckErr H₁ gB c qB j x := by
   subst h; cases hg; cases hq; rfl
 
-theorem contMDiffOn_heq {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : OrientedThreeStage.{u}}
+theorem contMDiffOn_heq {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : A = B) {qA : H₁.Carrier → A.Carrier} {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB)
     (U : Set H₁.Carrier) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ qA U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ qB U := by
   subst h; cases hq; exact id
 
-theorem injOn_heq {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : OrientedThreeStage.{u}}
+theorem injOn_heq {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : A = B) {qA : H₁.Carrier → A.Carrier} {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB)
     (U : Set H₁.Carrier) : Set.InjOn qA U → Set.InjOn qB U := by
   subst h; cases hq; exact id
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem ckTransfer (O : ObservationTower P g) :
     ∀ (p : ℕ) (ε : ℝ), 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 < t → ∃ τ : ℝ, 0 < τ ∧
@@ -328,10 +328,10 @@ theorem ckTransfer (O : ObservationTower P g) :
     rwa [normFamily_of_pos Q G hs0, normFamily_of_pos Q G ht] at this
   have hbwd : ∀ y : Q.Carrier, ∀ j : ℕ, j ≤ p → metricDerivNorm (I := 𝓡 3) j gT gS gS y ≤ δ := by
     intro y j hj
-    exact (h3 gS gS gT (fun z i _ => by rw [metricDerivNorm_self]; exact hδ3)
+    exact (h3 gS gS gT (fun z i _ => by rw [DerivativeNorm.metricDerivNorm_self]; exact hδ3)
       (fun z i hi => (hfwd z i hi).trans_lt ((min_le_right _ _).trans_lt (by linarith)))
       y j hj).le
-  let qQ : H₁.Carrier → Q.Carrier := fun x => cast (congrArg OrientedThreeStage.Carrier eT) (q x)
+  let qQ : H₁.Carrier → Q.Carrier := fun x => cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier eT) (q x)
   have hq1 : HEq q qQ := heq_cast_comp eT q
   have hq2 : HEq q' qQ := hqq'.symm.trans hq1
   have hcT : ∀ j x, Geometry.Hyperbolic.ckErr H₁ (postMetric O t) t⁻¹ q j x = Geometry.Hyperbolic.ckErr H₁ (G t) t⁻¹ qQ j x :=

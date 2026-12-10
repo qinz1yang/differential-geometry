@@ -8,23 +8,25 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckSc
 public import DifferentialGeometry.Analysis.Calculus.StepApproximation
 import all Mathlib.Data.Nat.Find
 
+open DifferentialGeometry.RicciFlow.LongTime
+
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem paramCompat_of_const (p : CutoffParameters) (θ : ℝ) {r : ℝ}
+theorem paramCompat_of_const (p : RicciFlow.Surgery.Topology.CutoffParameters) (θ : ℝ) {r : ℝ}
     (hρ : ∀ t, 0 ≤ t → p.neckRadius t = r) : SurgeryParamCompat p θ := by
   refine ⟨fun x hx y hy _ => by rw [hρ x (mem_Ici.mp hx), hρ y (mem_Ici.mp hy)],
     fun x y hx hxy _ => ?_⟩
@@ -34,13 +36,13 @@ theorem paramCompat_of_const (p : CutoffParameters) (θ : ℝ) {r : ℝ}
   rw [hρ x hx] at h2 ⊢
   nlinarith
 
-theorem exists_paramCompat (p₀ : CutoffParameters) (θ : ℝ) :
-    ∃ p : CutoffParameters, SurgeryParamCompat p θ :=
+theorem exists_paramCompat (p₀ : RicciFlow.Surgery.Topology.CutoffParameters) (θ : ℝ) :
+    ∃ p : RicciFlow.Surgery.Topology.CutoffParameters, SurgeryParamCompat p θ :=
   ⟨withRadii p₀ (fun _ => 1 / 2) (fun _ => 1) (fun _ => by norm_num) (fun _ => by norm_num)
       (fun _ => one_pos),
     paramCompat_of_const _ θ (r := 1) (fun _ _ => rfl)⟩
 
-theorem paramCompat_rescale {q : CutoffParameters} {θ : ℝ}
+theorem paramCompat_rescale {q : RicciFlow.Surgery.Topology.CutoffParameters} {θ : ℝ}
     (hq : SurgeryParamCompat q θ) (μ : ℝ) (hμ : 0 < μ) :
     SurgeryParamCompat (q.rescale μ hμ) θ := by
   have hs : 0 < Real.sqrt μ := Real.sqrt_pos.mpr hμ
@@ -78,7 +80,7 @@ theorem at_most_one_step_in_window (s : ℕ → ℝ) (hunb : ∀ t : ℝ, ∃ j,
   refine ⟨stepIndex_le s hunb (hxy.trans hy.1), stepIndex_le s hunb ?_⟩
   exact hyθ.trans ((mul_le_mul_of_nonneg_left hx.1 hθ).trans (hsparse _))
 
-theorem paramCompat_of_steps {p : CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) (s r : ℕ → ℝ)
+theorem paramCompat_of_steps {p : RicciFlow.Surgery.Topology.CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) (s r : ℕ → ℝ)
     (hunb : ∀ t : ℝ, ∃ j, t ≤ s j)
     (hρ : ∀ j t, 0 ≤ t → t ≤ s j → (∀ i < j, s i < t) → p.neckRadius t = r j)
     (hr : Antitone r) (hsparse : ∀ j, θ * s j ≤ s (j + 1))
@@ -94,8 +96,8 @@ theorem window_le_two_mul {aSeed a Tn : ℝ} (hclock : aSeed = Tn - 1 ^ 2) (h1 :
 
 section Chain
 
-variable {pBase : CutoffParameters} {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {pBase : RicciFlow.Surgery.Topology.CutoffParameters} {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ (5 / 6 : ℝ) * 3 ^ n := by
   induction n with
@@ -105,7 +107,7 @@ theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ (5 / 6 : ℝ) * 3 ^ n := by
     rw [Nat.cast_add, Nat.cast_one, pow_succ]
     nlinarith
 
-theorem state_neckRadius_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
+theorem state_neckRadius_eq_band (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g)
     (j m : ℕ) (hjm : j ≤ m) {t : ℝ} (ht0 : 0 ≤ t) (hright : t ≤ (5 / 6 : ℝ) * 3 ^ j)
     (hleft : ∀ i < j, (5 / 6 : ℝ) * 3 ^ i < t) :
     (S.state m).parameters.neckRadius t = (S.state j).radius := by
@@ -118,10 +120,10 @@ theorem state_neckRadius_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.Pre
     exact ((S.successor m).radius_before_activation t
       (hright.trans (DifferentialGeometry.Analysis.Real.mul_pow_le_mul_pow_of_le hjm))).trans ih
 
-theorem neckRadius_diagonal_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
+theorem neckRadius_diagonal_eq_band (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g)
     (j : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (hright : t ≤ (5 / 6 : ℝ) * 3 ^ j)
     (hleft : ∀ i < j, (5 / 6 : ℝ) * 3 ^ i < t) :
-    (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t =
+    (RicciFlow.Surgery.Topology.CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t =
       (S.state j).radius := by
   change (S.state (Nat.ceil t + 1)).parameters.neckRadius t = _
   refine state_neckRadius_eq_band S j (Nat.ceil t + 1) ?_ ht0 hright hleft
@@ -132,12 +134,12 @@ theorem neckRadius_diagonal_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.
     have hk' : k ≤ Nat.ceil t := by exact_mod_cast hk.le.trans (Nat.le_ceil t)
     omega
 
-theorem paramCompat_of_chain (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) {θ : ℝ}
+theorem paramCompat_of_chain (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) {θ : ℝ}
     (hθ0 : 0 ≤ θ) (hθ3 : θ ≤ 3)
     (hstep : ∀ j x, 0 ≤ x → x ≤ (5 / 6 : ℝ) * 3 ^ j → (∀ i < j, (5 / 6 : ℝ) * 3 ^ i < x) →
-      (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta x *
+      (RicciFlow.Surgery.Topology.CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta x *
         (S.state j).radius ≤ (S.state (j + 1)).radius) :
-    SurgeryParamCompat (CutoffParameters.diagonal (fun n => (S.observation n).parameters)) θ :=
+    SurgeryParamCompat (RicciFlow.Surgery.Topology.CutoffParameters.diagonal (fun n => (S.observation n).parameters)) θ :=
   paramCompat_of_steps hθ0 (fun j => (5 / 6 : ℝ) * 3 ^ j) (fun j => (S.state j).radius)
     (fun t => ⟨Nat.ceil t, (Nat.le_ceil t).trans (nat_le_activation _)⟩)
     (fun j _ ht0 hright hleft => neckRadius_diagonal_eq_band S j ht0 hright hleft)
@@ -151,7 +153,7 @@ theorem paramCompat_of_chain (S : DifferentialGeometry.RicciFlow.Surgery.Prepare
 
 end Chain
 
-theorem neckDelta_le_of_paramCompat {p : CutoffParameters} {θ a Tn τ : ℝ}
+theorem neckDelta_le_of_paramCompat {p : RicciFlow.Surgery.Topology.CutoffParameters} {θ a Tn τ : ℝ}
     (hpc : SurgeryParamCompat p θ) (hθ : 0 ≤ θ) (hTn0 : 0 ≤ Tn) (hwin : Tn ≤ θ * a)
     (haτ : a < τ) (hτ0 : 0 ≤ τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius Tn := by
@@ -162,7 +164,7 @@ theorem neckDelta_le_of_paramCompat {p : CutoffParameters} {θ a Tn τ : ℝ}
     have h3 := p.neckRadius_pos τ hτ0
     nlinarith
 
-theorem windowNeckDelta_of_paramCompat {H : ObservedHistory.{u}} {p : CutoffParameters}
+theorem windowNeckDelta_of_paramCompat {H : RicciFlow.EventData.ObservedHistory.{u}} {p : RicciFlow.Surgery.Topology.CutoffParameters}
     {θ T₀ a Tn R : ℝ} (hpc : SurgeryParamCompat p θ) (hθ : 0 ≤ θ) (hTn0 : 0 ≤ Tn)
     (hwin : Tn ≤ θ * a) (hTn : R ≤ (p.neckRadius Tn ^ 2)⁻¹) :
     ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
@@ -182,9 +184,9 @@ theorem windowNeckDelta_of_paramCompat {H : ObservedHistory.{u}} {p : CutoffPara
   · nlinarith [mul_le_mul_of_nonneg_left hsq hR]
   · nlinarith [sq_nonneg (p.delta (H.time e.succ) * p.neckRadius (H.time e.succ))]
 
-theorem hscale_of_paramCompat {H : ObservedHistory.{u}} {p : CutoffParameters}
+theorem hscale_of_paramCompat {H : RicciFlow.EventData.ObservedHistory.{u}} {p : RicciFlow.Surgery.Topology.CutoffParameters}
     {θ T₀ a Tn R r Qb : ℝ}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → RicciFlow.Surgery.Topology.GeometricCutoffRecord H e p)
     (hpc : SurgeryParamCompat p θ) (hθ : 0 ≤ θ) (hTn0 : 0 ≤ Tn) (hwin : Tn ≤ θ * a)
     (hTn : R ≤ (p.neckRadius Tn ^ 2)⁻¹)
     (hδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
@@ -209,10 +211,10 @@ theorem hscale_of_paramCompat {H : ObservedHistory.{u}} {p : CutoffParameters}
   rw [max_eq_right h3, heq]
   linarith
 
-theorem hscale_of_paramCompat_rescale {H : ObservedHistory.{u}} {q : CutoffParameters}
+theorem hscale_of_paramCompat_rescale {H : RicciFlow.EventData.ObservedHistory.{u}} {q : RicciFlow.Surgery.Topology.CutoffParameters}
     {c : ℝ} (hc : 0 < c) {T₀ aSeed a Tn R r Qb : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
-      GeometricCutoffRecord H e (q.rescale c hc))
+      RicciFlow.Surgery.Topology.GeometricCutoffRecord H e (q.rescale c hc))
     (hpc : SurgeryParamCompat q 2) (hclock : aSeed = Tn - 1 ^ 2) (h1 : 1 ≤ aSeed)
     (has : aSeed ≤ a) (hTn : R ≤ ((q.rescale c hc).neckRadius Tn ^ 2)⁻¹)
     (hδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
@@ -225,7 +227,7 @@ theorem hscale_of_paramCompat_rescale {H : ObservedHistory.{u}} {q : CutoffParam
   exact hscale_of_paramCompat records (paramCompat_rescale hpc c hc) (by norm_num) hTn0
     (window_le_two_mul hclock h1 has) hTn hδ h3 hQb
 
-theorem windowNeckScaleBudget_of_noStep {H : ObservedHistory.{u}} {p : CutoffParameters}
+theorem windowNeckScaleBudget_of_noStep {H : RicciFlow.EventData.ObservedHistory.{u}} {p : RicciFlow.Surgery.Topology.CutoffParameters}
     {T₀ a Tn R : ℝ} (hanti : AntitoneOn p.neckRadius (Ici 0)) (hTn0 : 0 ≤ Tn)
     (hflat : ∀ τ, a < τ → τ ≤ Tn → p.neckRadius τ = p.neckRadius Tn)
     (hTn : R ≤ (p.neckRadius Tn ^ 2)⁻¹) : WindowNeckScaleBudget H p T₀ a R := by
@@ -240,9 +242,9 @@ theorem windowNeckScaleBudget_of_noStep {H : ObservedHistory.{u}} {p : CutoffPar
       pow_le_pow_left₀ h2.le h1 2
     exact hTn.trans (inv_anti₀ (pow_pos h2 2) h3)
 
-theorem paramCompat_not_windowBudget (p₀ : CutoffParameters) {d : ℝ} (hd0 : 0 < d)
+theorem paramCompat_not_windowBudget (p₀ : RicciFlow.Surgery.Topology.CutoffParameters) {d : ℝ} (hd0 : 0 < d)
     (hd1 : d < 1) (θ : ℝ) :
-    ∃ p : CutoffParameters, SurgeryParamCompat p θ ∧
+    ∃ p : RicciFlow.Surgery.Topology.CutoffParameters, SurgeryParamCompat p θ ∧
       ¬ ((p.neckRadius 1 ^ 2)⁻¹ ≤ (p.neckRadius (3 / 4) ^ 2)⁻¹) := by
   have hρpos : ∀ t : ℝ, 0 < (if t < 1 then (1 : ℝ) else d) := fun t => by
     split_ifs
@@ -264,9 +266,9 @@ theorem paramCompat_not_windowBudget (p₀ : CutoffParameters) {d : ℝ} (hd0 : 
     have := (one_lt_inv₀ (pow_pos hd0 2)).mpr hd2
     linarith
 
-theorem not_windowDelta_without_ratio (p₀ : CutoffParameters) {d : ℝ} (hd0 : 0 < d)
+theorem not_windowDelta_without_ratio (p₀ : RicciFlow.Surgery.Topology.CutoffParameters) {d : ℝ} (hd0 : 0 < d)
     (hd1 : d < 1) :
-    ∃ p : CutoffParameters, AntitoneOn p.neckRadius (Ici 0) ∧
+    ∃ p : RicciFlow.Surgery.Topology.CutoffParameters, AntitoneOn p.neckRadius (Ici 0) ∧
       ¬ ((p.neckRadius 1 ^ 2)⁻¹ * (p.delta (3 / 4) * p.neckRadius (3 / 4)) ^ 2 ≤ 1) := by
   have hd3 : 0 < d ^ 3 := pow_pos hd0 3
   have hd3' : d ^ 3 < 1 := pow_lt_one₀ hd0.le hd1 (by norm_num)
@@ -290,9 +292,9 @@ theorem not_windowDelta_without_ratio (p₀ : CutoffParameters) {d : ℝ} (hd0 :
     have := (one_lt_inv₀ (pow_pos hd0 4)).mpr hd4
     linarith
 
-theorem exists_capBirthParamCompat (p₀ : CutoffParameters) {thr Qs Cb : ℕ → ℝ}
+theorem exists_capBirthParamCompat (p₀ : RicciFlow.Surgery.Topology.CutoffParameters) {thr Qs Cb : ℕ → ℝ}
     (hQs : ∀ n, Qs n ≤ 0) (hCb : ∀ n, 0 ≤ Cb n) :
-    ∃ p : ℕ → CutoffParameters, CapBirthParamCompat p thr Qs Cb := by
+    ∃ p : ℕ → RicciFlow.Surgery.Topology.CutoffParameters, CapBirthParamCompat p thr Qs Cb := by
   have hΛ := p₀.recenterConstant_ge_four
   have hpos : ∀ _ : ℝ, 0 < 1 / (2 * p₀.recenterConstant) := fun _ => by positivity
   have hlt : ∀ _ : ℝ, 1 / (2 * p₀.recenterConstant) < 1 := fun _ => by
@@ -307,8 +309,8 @@ theorem exists_capBirthParamCompat (p₀ : CutoffParameters) {thr Qs Cb : ℕ �
     have h4 : 0 ≤ (1 / (2 * p₀.recenterConstant)) ^ 4 * 1 ^ 2 := by positivity
     nlinarith [hQs n, hCb n]
 
-theorem qs_le_of_paramPoint {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (Rec : GeometricCutoffRecord H i p)
+theorem qs_le_of_paramPoint {H : RicciFlow.EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : RicciFlow.Surgery.Topology.CutoffParameters} (Rec : RicciFlow.Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {Qs Cb t : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ H.time i.succ)
     (hδa : AntitoneOn p.delta (Ici 0)) (hρa : AntitoneOn p.neckRadius (Ici 0))
     (hΛ : p.recenterConstant * p.delta t ≤ 1 / 2)
@@ -339,10 +341,10 @@ theorem qs_le_of_paramPoint {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     have h4 := mul_le_mul_of_nonneg_right h3 hsc.le
     nlinarith
 
-theorem capBirthBudget_of_capBirthParamCompat {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem capBirthBudget_of_capBirthParamCompat {Ho : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
+    {p : ℕ → RicciFlow.Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)}
+      RicciFlow.Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Qs Cb : ℕ → ℝ} (hpc : CapBirthParamCompat p thr Qs Cb)
     (hCs : ∀ n i hi b, 0 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
     CapBirthBudget Ho thr p recordsK Qs Cb :=
@@ -350,21 +352,21 @@ theorem capBirthBudget_of_capBirthParamCompat {Ho : ℕ → RetainedCoreHistory.
     (max_le hi ((Ho n).toHistory.time_nonneg i.succ)) (hpc n).1 (hpc n).2.1 (hpc n).2.2.1
     (hpc n).2.2.2 (hCs n i hi b)
 
-theorem capBirthBudget_of_paramCompat {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem capBirthBudget_of_paramCompat {Ho : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
+    {p : ℕ → RicciFlow.Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)}
+      RicciFlow.Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Qs Cb : ℕ → ℝ} (hpc : CapBirthParamCompat p thr Qs Cb)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
     CapBirthBudget Ho thr p recordsK Qs Cb :=
   capBirthBudget_of_capBirthParamCompat hpc fun n i hi b =>
     zero_le_one.trans ((le_max_right (0 : ℝ) 1).trans (hJ7b n i hi b))
 
-theorem qcan_state_le_qcanSup {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) (v : ℝ) :
+theorem qcan_state_le_qcanSup {pBase : RicciFlow.Surgery.Topology.CutoffParameters}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) (v : ℝ) :
     (S.state (Nat.ceil v)).prepared.qcan ≤ DifferentialGeometry.RicciFlow.LongTime.qcanSup S v :=
   Finset.le_sup' (fun m => (S.state m).prepared.qcan)
     (Finset.mem_range.mpr (Nat.lt_succ_self _))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat

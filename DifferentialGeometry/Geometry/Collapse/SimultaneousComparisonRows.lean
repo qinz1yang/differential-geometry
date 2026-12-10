@@ -23,6 +23,8 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -33,10 +35,8 @@ open Set Function Metric Bundle Manifold Real
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,8 +44,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Radial
 
@@ -62,8 +62,8 @@ theorem exists_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
         [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
       ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δσ →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
       ∃ z : M, dist q z = dist p q ∧ 2 * dist p q - dist p z < 15 * δ ∧
@@ -76,7 +76,7 @@ theorem exists_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
             lam * (dist p x - dist p q) ≤ lam * dist q x) ∧
         ∀ x : M, dist q x + dist x p = dist q p → ∀ lam : ℝ,
           lam * (dist p x - dist p q) = -(lam * dist q x) := by
-  obtain ⟨θ, hθ, hθone, -, h⟩ := exists_simultaneous_original_annular_strainers.{u, v}
+  obtain ⟨θ, hθ, hθone, -, h⟩ := Comparison.exists_simultaneous_original_annular_strainers.{u, v}
     (E := E) (H := H) (I := I) hσ hσone
   refine ⟨θ, hθ, hθone, ?_⟩
   dsimp only at h ⊢
@@ -102,8 +102,8 @@ theorem exists_radial_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 
         [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
       ∀ {δ : ℝ}, KleinerLottApprox p o δ →
         δ < min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600)) →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
@@ -132,7 +132,7 @@ theorem circle_tolerance_precedes_noncollapse :
         (∀ x y : C, ∀ e : ℝ, 0 < e →
           ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
             eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-        dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+        dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
         ∀ (A : Type w) [MetricSpace A] (a : A) (σ β : ℝ), σ < a₂ → β < a₂ →
           KleinerLottApprox z c σ →
           ∀ F : KleinerLottApprox z (WithLp.toLp 2 ((0 : ℝ²), a)) β,
@@ -152,10 +152,10 @@ theorem circle_tolerance_precedes_noncollapse :
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
           eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ → KleinerLottApprox q c σ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200),
       ∃ hrank : ∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
         η q = 0 ∧ LipschitzOnWith 2 η (ball q 200) ∧
@@ -167,19 +167,19 @@ theorem circle_tolerance_precedes_noncollapse :
           (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
           (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
           ∀ R (hR : 0 < R) (hRr : R < 100),
-            let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+            let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
             letI := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
               (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
             let U : TopologicalSpace.Opens
                 (diskPreimageOpens (ball q 200) isOpen_ball η hη.continuousOn 100) :=
-              ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+              ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                   (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-            ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+            ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                 (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
               (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-        (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+        (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
           let f := diskPreimageMap (ball q 200) isOpen_ball η hη.continuousOn 100
           letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
             (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)

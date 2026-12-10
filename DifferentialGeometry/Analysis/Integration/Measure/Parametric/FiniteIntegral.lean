@@ -14,7 +14,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 theorem hasFDerivAt_integral_compactOn
     {X V W : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -178,7 +178,7 @@ theorem contDiffOn_integral_subtype_of_isCompact
   intro x _
   simp only [Function.comp_apply, ← L.integral_comp_comm, L.apply_symm_apply]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 namespace DifferentialGeometry.Analysis.Integration.Measure
 
@@ -206,7 +206,7 @@ private theorem hasDerivAt_integral_compactOn_scalar
       exact hL.comp (continuousOn_const.prodMk continuousOn_id)
         (fun x _ => ⟨ht, mem_univ x⟩)
     exact integrableOn_univ.mp (hc.continuousOn.integrableOn_compact isCompact_univ)
-  have hh := (DifferentialGeometry.Integral.Measure.hasFDerivAt_integral_compactOn μ hT f L hf hL
+  have hh := (DifferentialGeometry.Analysis.Integration.Measure.Parametric.hasFDerivAt_integral_compactOn μ hT f L hf hL
     (fun s hs x => (hderiv s hs x).hasFDerivAt) t ht).hasDerivAt
   rw [ContinuousLinearMap.integral_apply hI] at hh
   simpa only [L, ContinuousLinearMap.toSpanSingleton_apply, one_smul] using hh
@@ -291,7 +291,7 @@ private theorem hasDerivAt_deriv_integral_subtype_of_contDiffOn
         exact (hL.continuousAt ((hT.prod isOpen_univ).mem_nhds ⟨ht, mem_univ z⟩)).comp
           (continuousAt_const.prodMk continuousAt_id)
       exact integrableOn_univ.mp (hcont.continuousOn.integrableOn_compact isCompact_univ)
-    have hh := (DifferentialGeometry.Integral.Measure.hasFDerivAt_integral_compactOn
+    have hh := (DifferentialGeometry.Analysis.Integration.Measure.Parametric.hasFDerivAt_integral_compactOn
       (X := K) (V := ℝ) (W := ℝ) μ (U := T) hT
       (fun s (z : K) => f (s, z)) L hc hL
       (fun s hs z => (hd s hs z z.property).hasFDerivAt) t ht).hasDerivAt
@@ -309,7 +309,7 @@ private theorem hasDerivAt_deriv_integral_subtype_of_contDiffOn
         exact (hL.continuousAt ((hT.prod isOpen_univ).mem_nhds ⟨ht₀, mem_univ z⟩)).comp
           (continuousAt_const.prodMk continuousAt_id)
       exact integrableOn_univ.mp (hcont.continuousOn.integrableOn_compact isCompact_univ)
-    have hh := (DifferentialGeometry.Integral.Measure.hasFDerivAt_integral_compactOn
+    have hh := (DifferentialGeometry.Analysis.Integration.Measure.Parametric.hasFDerivAt_integral_compactOn
       (X := K) (V := ℝ) (W := ℝ) μ (U := T) hT
       (fun s (z : K) => D1 (s, z)) L hc1 hL
       (fun s hs z => (hd1 s hs z z.property).hasFDerivAt) t₀ ht₀).hasDerivAt

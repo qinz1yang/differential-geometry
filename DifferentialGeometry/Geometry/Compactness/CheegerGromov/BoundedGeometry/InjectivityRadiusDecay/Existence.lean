@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -11,18 +13,17 @@ noncomputable section
 
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay
 
-open Bundle _root_.Manifold MeasureTheory Metric Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open _root_.Bundle _root_.Manifold MeasureTheory _root_.Metric Set
+open DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -32,28 +33,28 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 noncomputable def riemannianSequenceDistance
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) :
-    PointedRiemannianSeq.Distance (I := I) X :=
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) :
+    CheegerGromov.Pointed.PointedRiemannianSeq.Distance (I := I) X :=
   fun k x y =>
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     (edist x y).toReal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def injectivityRadiusDecayOfBoundedGeometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (bg : SeqBoundedGeometry (I := I) X)
-    (base : BaseInjBound (I := I) X) :
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (base : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X) :
     InjectivityRadiusDecay (I := I) X := by
   classical
   letI : MeasurableSpace E := borel E
   letI : BorelSpace E := ⟨rfl⟩
   let hctrl :=
-    exists_intr_control (I := I) X hcomplete hconn bg
+    NormalCoordinates.exists_intr_control (I := I) X hcomplete hconn bg
   let rCtrl : Real := hctrl.choose
   have hrCtrl : 0 < rCtrl := hctrl.choose_spec.1
   have hcontrol := hctrl.choose_spec.2
@@ -68,7 +69,7 @@ def injectivityRadiusDecayOfBoundedGeometry
   let s : Real := tau * b
   let dens : Real :=
     Real.sqrt
-      (((1 / 2 : Real) * modelCoeffMin (E := E) ^ 2) ^ n)
+      (((1 / 2 : Real) * Comparison.Volume.Intrinsic.modelCoeffMin (E := E) ^ 2) ^ n)
   let unitVol : Real :=
     ((modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
   let lowerC : Real := dens * unitVol
@@ -108,7 +109,7 @@ def injectivityRadiusDecayOfBoundedGeometry
     dsimp only [dens]
     apply Real.sqrt_pos.mpr
     apply pow_pos
-    exact mul_pos (by norm_num) (sq_pos_of_pos (modelCoeffMin_pos (E := E)))
+    exact mul_pos (by norm_num) (sq_pos_of_pos (Comparison.Volume.Intrinsic.modelCoeffMin_pos (E := E)))
   have hunit : 0 < unitVol := by
     dsimp only [unitVol]
     exact ENNReal.toReal_pos
@@ -190,14 +191,14 @@ def injectivityRadiusDecayOfBoundedGeometry
   have : IsRiemannianManifold I Y.M :=
     ⟨fun _ _ => rfl⟩
   let : CompleteSpace Y.M :=
-    MetricComplete.complete (I := I) Y hcomplete'
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete'
   let : ConnectedSpace Y.M := hconn k
   let hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric y w
   have htauCtrl : tau ≤ rCtrl / 10 := by
     exact min_le_left _ _
@@ -276,7 +277,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         (Metric.ball (0 : E) s) := by
     exact (base.bound k).injOn_ball hcomplete' hsRho
   obtain ⟨baseChart⟩ :=
-    exists_intrinsic_ball_chart (I := I) Y.metric hEnorm
+    Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) Y.metric hEnorm
       Y.basepoint hlocalS hinjS
   have hmetricS :
       ∀ z ∈ Metric.ball (0 : E) s, ∀ v : E,
@@ -290,7 +291,7 @@ def injectivityRadiusDecayOfBoundedGeometry
     apply (hcontrol k Y.basepoint).1 z
     exact _root_.Metric.ball_subset_ball hsCtrl.le hz
   let V0 : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := Y.M)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
       Y.metric
       {y : Y.M |
         riemannianEDist I Y.basepoint y <
@@ -298,8 +299,8 @@ def injectivityRadiusDecayOfBoundedGeometry
   have hV0raw :
       ENNReal.ofReal dens *
           (modelHaar (E := E)) (Metric.ball (0 : E) s) ≤ V0 := by
-    simpa only [dens, V0, smallNormalBall] using
-      (intrinsicBall_vol_ge (I := I) Y.metric hEnorm
+    simpa only [dens, V0, Comparison.Convexity.smallNormalBall] using
+      (Comparison.Volume.Intrinsic.intrinsicBall_vol_ge (I := I) Y.metric hEnorm
         Y.basepoint hs baseChart hmetricS)
   have hunitEq :
       (modelHaar (E := E)) (Metric.ball (0 : E) 1) =
@@ -321,7 +322,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         ac_rfl
       _ = ENNReal.ofReal dens *
           (modelHaar (E := E)) (Metric.ball (0 : E) s) := by
-        rw [modelHaar_ball (E := E) hs]
+        rw [Comparison.Volume.Ball.modelHaar_ball (E := E) hs]
       _ ≤ V0 := hV0raw
   let D : Real :=
     riemannianSequenceDistance (I := I) X k x Y.basepoint
@@ -339,18 +340,18 @@ def injectivityRadiusDecayOfBoundedGeometry
     rw [edist_comm]
     exact (ENNReal.ofReal_toReal hedistTop).symm
   let Vx : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := Y.M)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
       Y.metric
       {y : Y.M |
         riemannianEDist I x y < ENNReal.ofReal s}
   let VxR : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := Y.M)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
       Y.metric
       {y : Y.M |
         riemannianEDist I x y < ENNReal.ofReal (D + s)}
   have hV0shift : V0 ≤ VxR := by
     exact measure_mono
-      (edistBall_shift (I := I) (a := Y.basepoint) (b := x)
+      (Comparison.Volume.Segment.edistBall_shift (I := I) (a := Y.basepoint) (b := x)
         (t := D) (ρ := s) hdist.le hD hs.le)
   have hRic :
       RicciBoundedBelow (I := I) Y.metric
@@ -370,8 +371,8 @@ def injectivityRadiusDecayOfBoundedGeometry
         ricciLower_of_rm (I := I) Y.metric
           (by
             simpa only [n,
-              Geometry.Riemannian.VolumeComparison.Rm04GlobalBound] using
-              rm04Bound_of_seq (I := I) bg k)
+              Comparison.Volume.Ball.Rm04GlobalBound] using
+              CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) bg k)
       have hq2 : q ^ 2 = (n : Real) ^ 2 * bg.C 0 := by
         dsimp only [q]
         rw [mul_pow, Real.sq_sqrt hC0]
@@ -410,7 +411,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       VxR * ENNReal.ofReal (hyperbolicRadialVolume q d s) ≤
         ENNReal.ofReal (hyperbolicRadialVolume q d (D + s)) * Vx := by
     simpa only [VxR, Vx, d, n] using
-      (segmentBall_vol_rel (I := I) Y.metric hEnorm x hq hs
+      (Comparison.Volume.Segment.Polar.segmentBall_vol_rel (I := I) Y.metric hEnorm x hq hs
         (by linarith : s ≤ D + s) hRic)
   have hmodelShift :
       hyperbolicRadialVolume q d (D + s) ≤
@@ -471,10 +472,10 @@ def injectivityRadiusDecayOfBoundedGeometry
     rw [← ENNReal.ofReal_mul hcoeffNonneg, hlowMul]
     exact hV0.trans (hV0shift.trans hVxRel)
   have hRm :
-      Rm04GlobalBound (I := I) (M := Y.M)
+      Comparison.Volume.Ball.Rm04GlobalBound (I := I) (M := Y.M)
         Y.metric K := by
     intro y
-    exact (rm04Bound_of_seq (I := I) bg k y).trans (by
+    exact (CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) bg k y).trans (by
       dsimp only [K]
       linarith)
   have hlocalFive :
@@ -491,8 +492,8 @@ def injectivityRadiusDecayOfBoundedGeometry
   have hno :
       ∀ z, z ∈ Metric.ball (0 : E) (2 * s) → z ≠ 0 →
         ∀ t, t ∈ Ioo (0 : Real) 1 →
-          ¬ IsConjVec (I := I) Y.metric hEnorm x
-            ((t • normalFrame (I := I) Y.metric x z :
+          ¬ ConjugatePoint.IsConjVec (I := I) Y.metric hEnorm x
+            ((t • NormalCoordinates.normalFrame (I := I) Y.metric x z :
               TangentSpace I x) : E) := by
     intro z hz hz0 t ht
     have htz : t • z ∈ Metric.ball (0 : E) rCtrl := by
@@ -505,17 +506,17 @@ def injectivityRadiusDecayOfBoundedGeometry
         _ < 2 * s := hz
         _ < rCtrl := htwoCtrl
     have hraw :=
-      intrinsicFrame_not_conj (I := I) Y.metric hEnorm x
+      Intrinsic.Framed.intrinsicFrame_not_conj (I := I) Y.metric hEnorm x
         (t • z) (c := (1 / 2 : Real)) (by norm_num)
         (fun v => (hmetricCtrl (t • z) htz v).1)
     simpa only [map_smul] using hraw
   let P : ENNReal :=
-    intrinsicPullVol (I := I) Y.metric hEnorm x (2 * s)
+    InjectivityRadius.intrinsicPullVol (I := I) Y.metric hEnorm x (2 * s)
   have hPraw :
       P ≤ (volume : Measure E).toSphere Set.univ *
         ENNReal.ofReal (hyperbolicRadialVolume q d (2 * s)) := by
     simpa only [P, d, n] using
-      (intrinsicPullVol_le_hyperbolic (I := I) Y.metric hEnorm x hq
+      (InjectivityRadius.intrinsicPullVol_le_hyperbolic (I := I) Y.metric hEnorm x hq
         (by positivity : 0 < 2 * s) hno hRic)
   have hVxRaw :
       Vx ≤
@@ -524,18 +525,18 @@ def injectivityRadiusDecayOfBoundedGeometry
             ENNReal.ofReal (hyperbolicRadialVolume q d (2 * s)) := by
     calc
       Vx ≤
-          riemannianVolumeMeasure (I := I) (M := Y.M)
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
             Y.metric
             {y : Y.M |
               riemannianEDist I x y < ENNReal.ofReal (2 * s)} := by
         exact measure_mono
-          (edistBall_mono (I := I) x (by linarith : s ≤ 2 * s))
+          (Comparison.Volume.Segment.edistBall_mono (I := I) x (by linarith : s ≤ 2 * s))
       _ ≤
           (volume : Measure
             (EuclideanSpace Real (Fin n))).toSphere Set.univ *
               ENNReal.ofReal (hyperbolicRadialVolume q d (2 * s)) := by
         simpa only [d, n] using
-          (segmentBall_vol_le_euclidean (I := I) Y.metric hEnorm x hq
+          (Comparison.Volume.Segment.Ball.segmentBall_vol_le_euclidean (I := I) Y.metric hEnorm x hq
             (by positivity : 0 < 2 * s) hRic)
   have hmodelTwo :
       hyperbolicRadialVolume q d (2 * s) ≤ upperC * s ^ n := by
@@ -543,7 +544,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       hyperbolicRadialVolume q d (2 * s)
           ≤ (2 * s) ^ (d + 1) *
               Real.exp (q * (d : Real) * (2 * s)) :=
-        hyperbolicRadialVolume_le d hq (by positivity)
+        Comparison.Volume.Segment.hyperbolicRadialVolume_le d hq (by positivity)
       _ = upperC * s ^ n := by
         dsimp only [upperC]
         rw [hdSucc, mul_pow]
@@ -608,9 +609,9 @@ def injectivityRadiusDecayOfBoundedGeometry
   have hquarter : s < (5 * s) / 4 := InjectivityRadius.lt_five_mul_div_four_of_pos hs
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
-        intrinsicInjRadius (I := I) Y.metric hEnorm x := by
+        Comparison.InjectivityRadius.intrinsicInjRadius (I := I) Y.metric hEnorm x := by
     simpa only [Vx, P, two_mul] using
-      (intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
+      (InjectivityRadius.intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
         (r₀ := s) (s := s) Y.metric hEnorm x
         hK hfivePos hfivePi hRm hlocalFive hs hfit hquarter)
   have hratio :
@@ -641,34 +642,34 @@ def injectivityRadiusDecayOfBoundedGeometry
   have hfinal :
       ENNReal.ofReal
           (a * b ^ n * Real.exp (-C * D)) ≤
-        intrinsicInjRadius (I := I) Y.metric hEnorm x := by
+        Comparison.InjectivityRadius.intrinsicInjRadius (I := I) Y.metric hEnorm x := by
     exact (ENNReal.ofReal_le_ofReal hprofileRatio).trans
       (hratio.trans hcgt)
-  simpa only [n, b, C, D, PointedRiemannianManifold.intrinsicInjRadius] using
+  simpa only [n, b, C, D, CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using
     hfinal
 
 @[simp] theorem injectivity_radius_decay_of_bounded_geometry_dist
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (bg : SeqBoundedGeometry (I := I) X)
-    (base : BaseInjBound (I := I) X) :
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (base : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X) :
     (injectivityRadiusDecayOfBoundedGeometry (I := I) X hcomplete hconn bg base).dist =
       riemannianSequenceDistance (I := I) X := by
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem injectivity_radius_decay_realizes_distance
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (bg : SeqBoundedGeometry (I := I) X)
-    (base : BaseInjBound (I := I) X) :
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (base : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X) :
     (injectivityRadiusDecayOfBoundedGeometry (I := I) X hcomplete hconn bg base).RealizesDistance := by
   refine ⟨?_, ?_⟩
   · intro k x y
@@ -704,16 +705,16 @@ theorem injectivity_radius_decay_realizes_distance
         exact riemannianEDist_ne_top (I := I) x y)).symm
 
 theorem exists_injectivity_radius_decay
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (bg : SeqBoundedGeometry (I := I) X)
-    (base : BaseInjBound (I := I) X) :
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (base : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X) :
     ∃ hd : InjectivityRadiusDecay (I := I) X, hd.RealizesDistance :=
   ⟨injectivityRadiusDecayOfBoundedGeometry (I := I) X hcomplete hconn bg base,
     injectivity_radius_decay_realizes_distance (I := I) X hcomplete hconn bg base⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay

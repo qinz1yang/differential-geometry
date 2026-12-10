@@ -297,7 +297,7 @@ section BoundaryCollarHomotopy
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
@@ -420,6 +420,6 @@ theorem domainHomotopyEquiv_apply {K : Set X} (hK : IsClosed K)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0) (x : K) :
     (c.domainHomotopyEquiv hK hfront hside x : X) = x.val := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 end BoundaryCollarHomotopy

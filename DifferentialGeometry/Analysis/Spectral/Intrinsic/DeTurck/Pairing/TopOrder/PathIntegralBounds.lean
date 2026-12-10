@@ -10,18 +10,16 @@ set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -48,8 +46,8 @@ private theorem fiber_path_le
     (hjoint : pathIntegralBoundsJointRS (I := I) g r s S Φ)
     (x : M) (A : Real) (hA : 0 ≤ A)
     (hsup : ∀ t ∈ Set.Icc (0 : Real) 1,
-      fiberLpFun g r s (Φ t) x ≤ A) :
-    fiberLpFun g r s
+      Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r s (Φ t) x ≤ A) :
+    Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r s
         (pathIntegralCoeffField (I := I) (M := M) g r s
           Φ S hS hSI hjoint) x ≤ A := by
   have hIcc : Set.Icc (0 : Real) 1 ⊆ S := by
@@ -62,9 +60,9 @@ private theorem fiber_path_le
   have hsq :=
     riemannianFiberNormSq_pathIntegralCoeffField_le_sq
       (I := I) (M := M) g r s Φ S hS hSI hjoint x A hcont
-      (fun t ht => by simpa only [fiberLpFun] using hsup t ht)
+      (fun t ht => by simpa only [Integration.L2.Tensor.FiberNormProduct.fiberLpFun] using hsup t ht)
   have hroot := Real.sqrt_le_sqrt hsq
-  simpa only [fiberLpFun, Real.sqrt_sq hA] using hroot
+  simpa only [Integration.L2.Tensor.FiberNormProduct.fiberLpFun, Real.sqrt_sq hA] using hroot
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckTopOrderPathIntegral_zero_uniform_bound :
@@ -74,18 +72,18 @@ theorem ricciDeTurckTopOrderPathIntegral_zero_uniform_bound :
         0 ≤ delta → delta ≤ 1 / 2 →
         ∀ (hdelta_lt : delta < 1)
           (hdelta : gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g T) delta)
+            (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
           (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g
+            (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g
               (0 : SmoothCcTensor g 0 2)) delta)
           (qA qB : Fin 4 → Equiv.Perm (Fin 4))
           (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real),
           (∀ i, |epsilon i| ≤ 1) →
           ∀ x : M,
-            fiberLpFun g 0 4
+            Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4
                 (ricciDeTurckTopOrderPathIntegralAdjoint (I := I) (M := M) g T P V
                   hdelta_lt hdelta hdeltaZ qA qB q epsilon) x ≤
-              K * fiberLpFun g 0 2 P x * fiberLpFun g 0 2 V x := by
+              K * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P x * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 V x := by
   obtain ⟨K, hK, htop⟩ := ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound (I := I) (M := M)
   refine ⟨K, hK, ?_⟩
   intro g T P V delta hdelta0 hdelta_half hdelta_lt hdelta hdeltaZ
@@ -98,8 +96,8 @@ theorem ricciDeTurckTopOrderPathIntegral_zero_uniform_bound :
     exact htop g T P V hdelta0 hdelta_half hdelta hdeltaZ
       qA qB q epsilon hepsilon t ht x
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
 end

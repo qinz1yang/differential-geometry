@@ -8,32 +8,31 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Hsm
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section Defs
 
-theorem pickedBallFootprint_zero (β : ℝ) (K : RetainedCoreHistory.{u})
+theorem pickedBallFootprint_zero (β : ℝ) (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
-    PickedBallFootprint β 0 K j v w O D := by
+    PickedBallKappaSeed.PickedBallFootprint β 0 K j v w O D := by
   intro x hx
   simp [riemannianBallOf] at hx
 
-theorem pickedBallTwoPointRicciLowerBound_zero (ℓ β : ℝ) (K : RetainedCoreHistory.{u})
+theorem pickedBallTwoPointRicciLowerBound_zero (ℓ β : ℝ) (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) :
-    PickedBallTwoPointRicciLowerBound ℓ β 0 K j v w O := by
+    PickedBallKappaSeed.PickedBallTwoPointRicciLowerBound ℓ β 0 K j v w O := by
   intro x hx
   simp [riemannianBallOf] at hx
 
@@ -41,24 +40,24 @@ end Defs
 
 section G1
 
-theorem pickedBallKappa_of_fresh {nr : ℝ → ℝ} {A κ T : ℝ} (K : RetainedCoreHistory.{u})
-    (hW : KappaSeedWindowFwd nr A κ T K.toHistory)
+theorem pickedBallKappa_of_fresh {nr : ℝ → ℝ} {A κ T : ℝ} (K : Surgery.Topology.RetainedCoreHistory.{u})
+    (hW : PickedBallKappaSeed.KappaSeedWindowFwd nr A κ T K.toHistory)
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ} (hTn : T ≤ (Tn : ℝ))
     (htime : 2 * r ^ 2 < (Tn : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage Tn) Tn) pT r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage Tn) Tn) pT r)
     (hnr : ∀ w : ℝ, (Tn : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn : ℝ) → nr w ≤ r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) {β Rad ρ : ℝ}
     (ha : (Tn : ℝ) - r ^ 2 / 2 ≤ v - β / (K.toHistory.event j).incoming.flow.scalar v w)
     (ht : v ≤ (Tn : ℝ))
     (h1 : K.toHistory.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn)
-    (hfoot : PickedBallFootprint β Rad K j v w (seedTrace.point j.castSucc h1 h2)
+    (hfoot : PickedBallKappaSeed.PickedBallFootprint β Rad K j v w (seedTrace.point j.castSucc h1 h2)
       (ENNReal.ofReal (A * r)))
     (hρ : ρ < r / 100) (hκ : 0 ≤ κ) :
     PickedBallKappa β Rad ρ κ K j v w := by
@@ -87,7 +86,7 @@ theorem pickedBallKappa_of_fresh {nr : ℝ → ℝ} {A κ T : ℝ} (K : Retained
     exact hd'
   have hd' : riemannianEDistOf (K.toHistory.stageMetric j.castSucc τ)
       (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal (A * r) := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hfoot z hz τ hτ1 hτ2 hτ3
   have hx := key j.castSucc hact h1 h2 z hzz hd'
   have h := hW Tn pT r hTn htime hsmall hvol hnr aSeed haT hclock seedTrace τ hav hvt
@@ -95,14 +94,14 @@ theorem pickedBallKappa_of_fresh {nr : ℝ → ℝ} {A κ T : ℝ} (K : Retained
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem pickedBallFootprint_of_distortion (K : RetainedCoreHistory.{u})
+theorem pickedBallFootprint_of_distortion (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {v : ℝ} (hvj : v < K.time j.succ)
     {w O : (K.stage j.castSucc).Carrier} {β Rad ℓ : ℝ} {D₀ D : ℝ≥0∞} (hℓ : 0 < ℓ)
     (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) O w ≤ D₀)
-    (hRic : PickedBallTwoPointRicciLowerBound ℓ β Rad K j v w O)
+    (hRic : PickedBallKappaSeed.PickedBallTwoPointRicciLowerBound ℓ β Rad K j v w O)
     (hD : D₀ + ENNReal.ofReal (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) +
       ENNReal.ofReal (8 * β / (ℓ * (K.toHistory.event j).incoming.flow.scalar v w)) < D) :
-    PickedBallFootprint β Rad K j v w O D := by
+    PickedBallKappaSeed.PickedBallFootprint β Rad K j v w O D := by
   intro z hz τ hτ1 hτ2 hτ3
   have hnext : ∀ e : Fin K.toHistory.eventCount, j.castSucc = e.castSucc →
       v < K.toHistory.time e.succ := by
@@ -111,18 +110,18 @@ theorem pickedBallFootprint_of_distortion (K : RetainedCoreHistory.{u})
     exact hvj
   have hhor : v ≤ K.toHistory.horizon := hvj.le.trans (K.toHistory.time_le_horizon_at _)
   have hRic' : ∀ t ∈ Ioo τ v, ∀ y : (K.toHistory.stage j.castSucc).Carrier,
-      ∀ ξ : TangentSpace ThreeModel y,
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (riemannianEDistOf (K.toHistory.stageMetric j.castSucc t) O y < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (K.toHistory.stageMetric j.castSucc t) z y < ENNReal.ofReal ℓ) →
       ricciTensor (K.toHistory.stageMetric j.castSucc t) y ξ ξ ≤
         (3 / ℓ ^ 2) * (K.toHistory.stageMetric j.castSucc t).inner y ξ ξ := by
     intro t ht y ξ hy
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hy ⊢
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hy ⊢
     exact hRic z hz t (lt_of_le_of_lt hτ1 ht.1) ht.2 (lt_trans hτ3 ht.1) y ξ hy
-  have hdist := ObservedHistory.smooth_distance_distortion K.toHistory j.castSucc hℓ hτ2
+  have hdist := EventData.ObservedHistory.smooth_distance_distortion K.toHistory j.castSucc hℓ hτ2
     hτ3.le hnext hhor O z hRic'
-  rw [ObservedHistory.stageMetric_castSucc_apply,
-    ObservedHistory.stageMetric_castSucc_apply] at hdist
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply,
+    EventData.ObservedHistory.stageMetric_castSucc_apply] at hdist
   have htri : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) O z ≤
       D₀ + ENNReal.ofReal (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) :=
     (riemannianEDistOf_triangle _ O w z).trans (add_le_add hw hz.le)
@@ -136,16 +135,16 @@ theorem pickedBallFootprint_of_distortion (K : RetainedCoreHistory.{u})
   exact lt_of_le_of_lt (hdist.trans (add_le_add htri hlen)) hD
 
 theorem pickedBallKappa_of_fresh_distortion {nr : ℝ → ℝ} {A κ T : ℝ}
-    (K : RetainedCoreHistory.{u}) (hW : KappaSeedWindowFwd nr A κ T K.toHistory)
+    (K : Surgery.Topology.RetainedCoreHistory.{u}) (hW : PickedBallKappaSeed.KappaSeedWindowFwd nr A κ T K.toHistory)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ} (hTn : T ≤ (Tn : ℝ))
     (htime : 2 * r ^ 2 < (Tn : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage Tn) Tn) pT r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage Tn) Tn) pT r)
     (hnr : ∀ w : ℝ, (Tn : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn : ℝ) → nr w ≤ r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     (y : (K.toHistory.stageAt σ).Carrier) {Rn L ℓ₀ : ℝ} (hRn : 0 < Rn) (hℓ₀ : 0 < ℓ₀)
     (hdσ : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
@@ -165,7 +164,7 @@ theorem pickedBallKappa_of_fresh_distortion {nr : ℝ → ℝ} {A κ T : ℝ}
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / 2 / Real.sqrt Rn))
-    (hRic : PickedBallTwoPointRicciLowerBound
+    (hRic : PickedBallKappaSeed.PickedBallTwoPointRicciLowerBound
       (ℓ₀ / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) β Rad K j v w
       (seedTrace.point j.castSucc h1 h2))
     (hρ : ρ < r / 100) (hκ : 0 ≤ κ) :
@@ -227,19 +226,19 @@ end G1
 section G2
 
 theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ} (hκ : 0 ≤ κ) {nr : ℝ → ℝ}
-    {A Tκ ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀) {K : ℕ → RetainedCoreHistory.{u}}
-    (hWK : ∀ n, KappaSeedWindowFwd nr A κ Tκ (K n).toHistory)
+    {A Tκ ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀) {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    (hWK : ∀ n, PickedBallKappaSeed.KappaSeedWindowFwd nr A κ Tκ (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop) (ρV : ℕ → ℝ) (r : ℕ → ℝ)
     (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
-    (hvolS : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
+    (hvolS : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
@@ -261,7 +260,7 @@ theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < �
           (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+        (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
             (σ n)) hjσ x₁),
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
@@ -276,7 +275,7 @@ theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < �
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallTwoPointRicciLowerBound
+          PickedBallKappaSeed.PickedBallTwoPointRicciLowerBound
             (ℓ₀ / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)) θ₀ Rad (K n)
             j' v w ((seedTrace n).point j'.castSucc h1 h2)) :
     ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -289,7 +288,7 @@ theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < �
           (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+        (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
             (σ n)) hjσ x₁),
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
@@ -328,20 +327,20 @@ end G2
 
 section G2consumer
 
-theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
+    {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
-    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
-    {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n))
     {a₀ : ℕ → ℝ}
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -365,7 +364,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -378,7 +377,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
           ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvs) x,
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -393,7 +392,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     {Ctg : ℝ≥0}
-    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ))
     (hseedPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -406,7 +405,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
           (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+        (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
             (σ n)) hjσ x₁),
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
@@ -429,10 +428,10 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
                   ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))))
     {nr : ℝ → ℝ} {A Tκ ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀)
-    (hWK : ∀ n, KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (r : ℕ → ℝ)
+    (hWK : ∀ n, PickedBallKappaSeed.KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (r : ℕ → ℝ)
     (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
-    (hvolS : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
+    (hvolS : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
@@ -454,7 +453,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
           (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+        (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
             (σ n)) hjσ x₁),
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
@@ -469,11 +468,11 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallTwoPointRicciLowerBound
+          PickedBallKappaSeed.PickedBallTwoPointRicciLowerBound
             (ℓ₀ / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)) θ₀ Rad (K n)
             j' v w ((seedTrace n).point j'.castSucc h1 h2)) :
-    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R :=
-  Topology.ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc htj
+    EventData.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R :=
+  EventData.ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hgood hC2 hseedPB
     (pickedBallKappa_of_twoPointRicciLowerBound hθ₀ hκ.le hℓ₀ hWK σ y R hRpos Tn aSeed haT hsT has pT seedTrace L hL ρV
@@ -481,20 +480,18 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
 
 end G2consumer
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open Set Filter DifferentialGeometry _root_.MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem kappaSeedWindowFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappaSeedWindowFwd_of_retention {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -543,7 +540,7 @@ theorem kappaSeedWindowFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metr
     (hprof : ModelConstraintsSupply N.params εProf.{u})
     (hacc₀ : N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℝ, 0 < T ∧ ∀ n,
-      KappaSeedWindowFwd (fun w => N.params.neckRadius (4 * w / 3)) A κ T
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => N.params.neckRadius (4 * w / 3)) A κ T
         (F.tower.history n).toHistory := by
   obtain ⟨v, hK5⟩ :=
     seedReducedVolumeFwd_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU

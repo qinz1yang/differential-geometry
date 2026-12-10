@@ -18,9 +18,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -107,4 +107,4 @@ theorem exists_metricL2_limit_of_summable_steps [CompactSpace M] [T2Space M]
     aestronglyMeasurable_of_tendsto_ae atTop (hV n) h_tendsto
   exact Lp.eLpNorm_le_of_ae_tendsto (hbound n) (hV n) hG h_tendsto
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

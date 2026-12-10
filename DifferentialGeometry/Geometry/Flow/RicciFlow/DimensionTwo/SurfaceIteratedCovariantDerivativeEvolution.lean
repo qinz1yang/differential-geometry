@@ -13,10 +13,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open Set
 open scoped Manifold ContDiff
 
@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "TF " k => Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
   (n := (∞ : WithTop ℕ∞)) k
 
-def errField (S : SolutionFamily (I := I) (M := M))
+def errField (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (A e₀ : ℝ → TF 2) : (q : ℕ) → ℝ → TF (2 + q)
   | 0 => e₀
   | q + 1 => fun t =>
@@ -40,7 +40,7 @@ def errField (S : SolutionFamily (I := I) (M := M))
       lapCommField (S.metric t) (2 + q) (iterCov (S.metric t) 2 (A t) q)
 
 theorem surfaceFlow_slotVariation_eq_gammaField (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {t : ℝ} (ht : t ∈ Ioo 0 T) {k : ℕ} (B : TF k) (x : M) (w : TangentSpace I x)
     (v : Fin k → TangentSpace I x) :
     ∑ i, B x (Function.update v i (leviCivitaVariation S.metric t x (v i) w)) =
@@ -50,7 +50,7 @@ theorem surfaceFlow_slotVariation_eq_gammaField (hdim : Module.finrank ℝ E = 2
       surfaceFlow_leviCivitaVariation_pair hdim S hS ht x b a z) w v
 
 theorem flow_iterCov_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (A e₀ : ℝ → TF 2)
     (hreg : ∀ (q : ℕ) (V : Fin (2 + q) →
         ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
@@ -88,7 +88,7 @@ theorem flow_iterCov_hasDerivAt (hdim : Module.finrank ℝ E = 2)
           (iterCov (S.metric t) 2 (A t) q) -
         lapCommField (S.metric t) (2 + q) (iterCov (S.metric t) 2 (A t) q))) x v
     simp only [ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-      add_apply, Tensor0SSpace.sub_apply]
+      add_apply, TensorField.Tensor0SSpace.sub_apply]
     ring
 
 namespace IterCovCtl
@@ -96,11 +96,11 @@ namespace IterCovCtl
 variable {g : ℝ → SmoothRiemannianMetric I M} {ρ : ℝ → ℝ} {J : Set ℝ} {U : ℕ → ℝ → M → ℝ}
 
 theorem scalarField_ctl (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     {Tst : ℝ} (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ))) :
     IterCovCtl (fun t => S.metric t) (fun t => 2 * (Tst - t)) J (fun _ _ _ => (1 : ℝ)) 2 0
@@ -108,17 +108,17 @@ theorem scalarField_ctl (hdim : Module.finrank ℝ E = 2)
         (scalarSmoothOfSolution S t)) := by
   have hρ : ∀ t ∈ J, 0 ≤ 2 * (Tst - t) := fun t ht => by linarith [hJ t ht]
   have h := ((((ctl hJ hshi).domDomCongr
-    (frontExtendEquiv (swapFirstTwo 1) : Fin 4 ≃ Fin 4)).trace hρ (s := 2)).trace hρ (s := 0)).smul (-1)
+    (TensorNabla.Naturality.frontExtendEquiv (swapFirstTwo 1) : Fin 4 ≃ Fin 4)).trace hρ (s := 2)).trace hρ (s := 0)).smul (-1)
   refine h.congr fun t _ => ?_
   exact (fromScalarField_eq_neg_trace_rm04 hdim (S.metric t)
     (scalarSmoothOfSolution S t)).symm
 
 theorem gradField_ctl (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     {Tst : ℝ} (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ))) :
     IterCovCtl (fun t => S.metric t) (fun t => 2 * (Tst - t)) J (fun _ _ _ => (1 : ℝ)) 3 0
@@ -127,13 +127,13 @@ theorem gradField_ctl (hdim : Module.finrank ℝ E = 2)
 
 section Flow
 
-variable {S : SolutionFamily (I := I) (M := M)} {J : Set ℝ}
+variable {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {J : Set ℝ}
   {Tst : ℝ} {U : ℕ → ℝ → M → ℝ}
 
 theorem gammaField_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ)))
     (hU0 : ∀ n t x, 0 ≤ U n t x) (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x)
@@ -150,15 +150,15 @@ theorem gammaField_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < 
   have hQ := (hgd.product hρ hU0 hUm hB).congr_w (show 0 + 3 + w = 3 + w by omega)
   have hsum := IterCovCtl.sum hρ (Finset.univ : Finset (Fin k)) (A := fun i t =>
       Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr (Nat.add_comm 1 k))
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
             (gradField (S.metric t) (scalarSmoothOfSolution S t)) (B t)) +
         Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermB i)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
             (gradField (S.metric t) (scalarSmoothOfSolution S t)) (B t)) -
         metricTraceFirstTwoField (S.metric t)
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermC i)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞)
-              (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField (S.metric t))
+            (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
+              (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField (S.metric t))
                 (gradField (S.metric t) (scalarSmoothOfSolution S t))) (B t))))
     (fun i _ => ((hP.domDomCongr _).add hρ (hP.domDomCongr _)).sub hρ
       ((hQ.domDomCongr (gammaPermC i)).trace hρ (s := k + 1)))
@@ -166,8 +166,8 @@ theorem gammaField_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < 
 
 theorem ricciSwap_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ)))
     (hU0 : ∀ n t x, 0 ≤ U n t x) (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x)
@@ -181,9 +181,9 @@ theorem ricciSwap_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < T
       (show 0 + w = w by omega)
   have hsum := IterCovCtl.sum hρ (Finset.univ : Finset (Fin k)) (A := fun q t =>
       Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermX q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField (S.metric t)) (B t)) -
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField (S.metric t)) (B t)) -
         Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermY q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField (S.metric t)) (B t)))
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField (S.metric t)) (B t)))
     (fun q _ => (hP.domDomCongr _).sub hρ (hP.domDomCongr _))
   have hc := (scalarField_ctl hdim S hJ hshi).smulByFun hρ hU0 hUm
     (fun t => S.scalar t) (fun t => scalarSmoothOfSolution S t) (hsum.smul (-(1 / 2 : ℝ)))
@@ -193,8 +193,8 @@ theorem ricciSwap_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < T
 
 theorem lapComm_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ)))
     (hU0 : ∀ n t x, 0 ≤ U n t x) (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x)
@@ -206,14 +206,14 @@ theorem lapComm_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < Tst
   have h1 := ((ricciSwap_ctl hdim hJ hshi hU0 hUm hB).cov.trace hρ (s := k + 1)).congr_w
     (show 2 + w + 1 = w + 3 by omega)
   have h2 := (((ricciSwap_ctl hdim hJ hshi hU0 hUm hB.cov).domDomCongr
-    (frontExtendEquiv (swapFirstTwo k))).trace hρ (s := k + 1)).congr_w
+    (TensorNabla.Naturality.frontExtendEquiv (swapFirstTwo k))).trace hρ (s := k + 1)).congr_w
       (show 2 + (w + 1) = w + 3 by omega)
   exact (h1.add hρ h2).congr fun _ _ => rfl
 
 theorem errField_ctl (hdim : Module.finrank ℝ E = 2) (hJ : ∀ t ∈ J, 0 < Tst - t)
     (hshi : ∀ p : ℕ, ∃ B : ℝ, ∀ t ∈ J, ∀ x,
-      normSq0S (S.metric t) x (4 + p)
-          (CheegerGromovCompactness.iterCov (S.metric t) 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x (4 + p)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric t) 4
             (metricRm04 (S.metric t)) p x) ≤
         B * (Tst - t) ^ (-(2 + p : ℝ)))
     (hU0 : ∀ n t x, 0 ≤ U n t x) (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x)

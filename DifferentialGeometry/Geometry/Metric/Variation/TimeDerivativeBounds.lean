@@ -11,8 +11,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Conn
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -20,10 +18,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Variation
 
 attribute [local instance] Fintype.ofFinite
-namespace CheegerGromovCompactness
+
 
 open scoped Manifold ContDiff _root_.Topology
 
@@ -419,11 +417,11 @@ theorem gammaL2_le_initial_add_on_subset
 
 theorem gammaL2_le_initial_add_regular
     (Gamma dGamma nablaRic : Real -> Idx -> Idx -> Idx -> Real)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {a b R : Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {a b R : Real}
     (hsub : Set.uIcc a b ⊆ D.carrier)
     (hregular : forall s : Real, s ∈ Set.uIcc a b -> s ∈ D.regular)
     (hderiv :
-      forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         forall p : Idx × Idx × Idx,
           HasDerivWithinAt
             (fun r : Real => Gamma r p.1 p.2.1 p.2.2)
@@ -447,5 +445,5 @@ theorem gammaL2_le_initial_add_regular
 
 end ComponentL2
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Variation

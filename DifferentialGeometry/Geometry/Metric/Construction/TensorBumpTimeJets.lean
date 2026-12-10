@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Manifold Filter Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -20,11 +20,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
-    (A : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) r)
+    (A : ℕ → ℝ → Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) r)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hsupp : tsupport χ ⊆ (U : Set M))
     (J : Set ℝ) (hA : ∀ q t, t ∈ J → ∀ x : U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) J t) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r,
+    ∃ B : ℕ → ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) r,
       (∀ q t, ∀ x : M, ∀ hx : x ∈ U, ∀ v : Fin r → TangentSpace I x,
         B q t x v = χ x * A q t ⟨x, hx⟩ v) ∧
       (∀ q t, ∀ x : M, x ∉ U → B q t x = 0) ∧
@@ -38,7 +38,7 @@ theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
       (fun x : M => (⟨x, R q t x⟩ :
         TotalSpace (Tensor0SModel r ℝ E) (fun x : M => Tensor0SSpace r I x))) U := by
     intro q t x hx
-    exact (DifferentialGeometry.CheegerGromovCompactness.raw_contMDiffAt_of_open_tensor
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.raw_contMDiffAt_of_open_tensor
       U r (R q t) (A q t) (fun y v => by
         rw [hRmem q t (y : M) y.2]
         rfl) ⟨x, hx⟩).contMDiffWithinAt
@@ -47,7 +47,7 @@ theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     intro q t ht x
     by_cases hx : x ∈ U
     · let basis := Module.finBasis ℝ (TangentSpace I x)
-      apply tensor0S_hasDerivWithinAt_of_components basis
+      apply Coordinates.tensor0S_hasDerivWithinAt_of_components basis
       intro slots
       let v : Fin r → TangentSpace I x := fun k => basis (slots k)
       change HasDerivWithinAt (fun s => R q s x v) (R (q + 1) t x v) J t

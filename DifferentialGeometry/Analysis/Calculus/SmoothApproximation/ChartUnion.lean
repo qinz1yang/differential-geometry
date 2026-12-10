@@ -140,7 +140,7 @@ theorem exists_chartUnion_partition {E : Type u} [NormedAddCommGroup E] [NormedS
   have : LocallyCompactSpace (chartUnionOpens χ) :=
     (chartUnionOpens χ).isOpen.locallyCompactSpace
   obtain ⟨κ, hκ, c, U, ρ, hUo, hUlf, _, hUsub, hρ, hρc⟩ :=
-    exists_countable_compact_smooth_chart_partition 𝓘(ℝ, E) (M := chartUnionOpens χ)
+    DifferentialGeometry.Topology.Manifold.PartitionOfUnity.exists_countable_compact_smooth_chart_partition 𝓘(ℝ, E) (M := chartUnionOpens χ)
       (fun _ => univ) (fun _ => univ_mem)
   refine ⟨κ, hκ, fun i => (chartUnion_mem_source χ hne (c i)).choose, U, ρ, hUo, hUlf, hρ,
     hρc, fun i z hz => ?_⟩

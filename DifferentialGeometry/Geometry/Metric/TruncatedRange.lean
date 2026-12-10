@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
@@ -82,4 +82,4 @@ theorem hausdorffDist_truncated_range_le {E : Type*}
     rw [dist_comm (x + T (t • v)) y] at hh
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

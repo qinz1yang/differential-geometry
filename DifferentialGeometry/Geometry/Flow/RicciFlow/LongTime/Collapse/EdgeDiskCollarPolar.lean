@@ -14,21 +14,16 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -50,8 +45,8 @@ theorem exists_edgeDiskCollar_polar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p b⁻¹, SectionalBoundedBelowAt g y (-b ^ 2)) →
-        ∀ (γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : EdgeChart g hEnorm Δ σ μ b γ β E ρ F)
+        (∀ y ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g y (-b ^ 2)) →
+        ∀ (γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : Collapse.EdgeChart g hEnorm Δ σ μ b γ β E ρ F)
           (OF : Set M), c.center = p → c.Qn p = 0 →
         (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
           |dist (c.Qn x) (c.Qn y) - dist x y| ≤ τ * Δ) →
@@ -73,17 +68,17 @@ theorem exists_edgeDiskCollar_polar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
           Real.sqrt (g.inner y (gradFun g (fun z => F z / ρ z) y - gradFun g F y)
             (gradFun g (fun z => F z / ρ z) y - gradFun g F y)) ≤ 100 * Δ * Λ) →
         (∀ x ∈ ball p (20 * Δ), infDist x E < 41 / 4 * Δ →
-          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ F ρ) x) →
+          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ F ρ) x) →
         LipschitzWith Λ ρ → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ (ball p (100 * Δ)) →
-        ∃ P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β E ρ F, P.toEdgeChart = c ∧
+        ∃ P : Collapse.EdgeDiskCollarModel g hEnorm Δ σ μ b γ β E ρ F, P.toEdgeChart = c ∧
           ∃ δ : ℝ, 0 < δ ∧ δ < η ∧ ∀ z : ClosedCell 2, 1 - δ < ‖(z : E2)‖ →
-            edgeRowHeight Δ F ρ ((P.diskModel z).1 : M) = 4 * Δ + κ * (‖(z : E2)‖ - 1) := by
+            Collapse.edgeRowHeight Δ F ρ ((P.diskModel z).1 : M) = 4 * Δ + κ * (‖(z : E2)‖ - 1) := by
   obtain ⟨b₀, hb₀, hmain⟩ := exists_edgeDiskCollar_threshold hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ K
     hK hr hv A
   exact ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec γ β E ρ F c OF
     hcp hQp hQdist hheight hQcover hEc hborder hbordercover hF hOF hCO hFs hFgrad hquot hHs hρL
-    hρs => exists_edgeDiskCollar_polar_of_exists (hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec γ β E
+    hρs => Collapse.exists_edgeDiskCollar_polar_of_exists (hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec γ β E
     ρ F c OF hcp hQp hQdist hheight hQcover hEc hborder hbordercover hF hOF hCO hFs hFgrad hquot hHs
     hρL hρs) hκ hη0 hη1⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

@@ -13,33 +13,33 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private def hasPointedMetricApproximation
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (r ε : ℝ) (p k l : ℕ) : Prop :=
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) (r ε : ℝ) (p k l : ℕ) : Prop :=
   ∃ Ψ : PartialDiffeomorph I I (X.obj k).M (X.obj l).M ∞,
     Ψ (X.obj k).basepoint = (X.obj l).basepoint ∧
-    Nonempty (PartialDiffeomorphMetricApproximation
+    Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
       (riemannianClosedBallOf (X.obj k).metric (X.obj k).basepoint r)
       ε p Ψ (X.obj k).metric (X.obj l).metric)
 
 private def pairwiseApproximationAtRadius
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi : ℕ → ℕ) : Prop :=
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ p : ℕ,
     ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
       hasPointedMetricApproximation X r ε p (phi k) (phi l)
 
 private theorem pairwiseApproximationAtRadius_subseq
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi psi : ℕ → ℕ)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi psi : ℕ → ℕ)
     (hpsi : StrictMono psi) (h : pairwiseApproximationAtRadius X r phi) :
     pairwiseApproximationAtRadius X r (phi ∘ psi) := by
   intro ε hε hε1 p
@@ -48,7 +48,7 @@ private theorem pairwiseApproximationAtRadius_subseq
   exact hN (psi k) (psi l) (hk.trans hpsi.le_apply) (hl.trans hpsi.le_apply)
 
 private theorem pairwiseApproximationAtRadius_of_tail
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi : ℕ → ℕ) (m : ℕ)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) (r : ℝ) (phi : ℕ → ℕ) (m : ℕ)
     (h : pairwiseApproximationAtRadius X r (fun k => phi (k + m))) :
     pairwiseApproximationAtRadius X r phi := by
   intro ε hε hε1 p
@@ -61,7 +61,7 @@ private theorem pairwiseApproximationAtRadius_of_tail
   simpa only [Nat.sub_add_cancel hmK, Nat.sub_add_cancel hmL] using h
 
 theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation_on_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
     (radii : ℕ → ℝ)
     (hstep : ∀ (q : ℕ) (phi : ℕ → ℕ), StrictMono phi →
       ∃ psi : ℕ → ℕ, StrictMono psi ∧
@@ -69,7 +69,7 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation_on_r
           ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
             ∃ Ψ : PartialDiffeomorph I I (X.obj (phi (psi k))).M (X.obj (phi (psi l))).M ∞,
               Ψ (X.obj (phi (psi k))).basepoint = (X.obj (phi (psi l))).basepoint ∧
-              Nonempty (PartialDiffeomorphMetricApproximation
+              Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
                 (riemannianClosedBallOf (X.obj (phi (psi k))).metric
                   (X.obj (phi (psi k))).basepoint (radii q))
                 ε p Ψ (X.obj (phi (psi k))).metric (X.obj (phi (psi l))).metric)) :
@@ -78,7 +78,7 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation_on_r
         ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
           ∃ Ψ : PartialDiffeomorph I I (X.obj (phi k)).M (X.obj (phi l)).M ∞,
             Ψ (X.obj (phi k)).basepoint = (X.obj (phi l)).basepoint ∧
-            Nonempty (PartialDiffeomorphMetricApproximation
+            Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf (X.obj (phi k)).metric (X.obj (phi k)).basepoint (radii q))
               ε p Ψ (X.obj (phi k)).metric (X.obj (phi l)).metric) := by
   exact DifferentialGeometry.Analysis.Order.exists_strictMono_forall
@@ -88,14 +88,14 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation_on_r
     (fun q phi m h => pairwiseApproximationAtRadius_of_tail X (radii q) phi m h)
 
 theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hstep : ∀ (q : ℕ) (phi : ℕ → ℕ), StrictMono phi →
       ∃ psi : ℕ → ℕ, StrictMono psi ∧
         ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ p : ℕ,
           ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
             ∃ Ψ : PartialDiffeomorph I I (X.obj (phi (psi k))).M (X.obj (phi (psi l))).M ∞,
               Ψ (X.obj (phi (psi k))).basepoint = (X.obj (phi (psi l))).basepoint ∧
-              Nonempty (PartialDiffeomorphMetricApproximation
+              Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
                 (riemannianClosedBallOf (X.obj (phi (psi k))).metric
                   (X.obj (phi (psi k))).basepoint ((q : ℝ) + 1))
                 ε p Ψ (X.obj (phi (psi k))).metric (X.obj (phi (psi l))).metric)) :
@@ -104,7 +104,7 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation
         ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
           ∃ Ψ : PartialDiffeomorph I I (X.obj (phi k)).M (X.obj (phi l)).M ∞,
             Ψ (X.obj (phi k)).basepoint = (X.obj (phi l)).basepoint ∧
-            Nonempty (PartialDiffeomorphMetricApproximation
+            Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf (X.obj (phi k)).metric (X.obj (phi k)).basepoint r)
               ε p Ψ (X.obj (phi k)).metric (X.obj (phi l)).metric) := by
   obtain ⟨phi, hphi, hP⟩ :=
@@ -118,4 +118,4 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation
   exact ⟨Ψ, hbase, ⟨happrox.mono
     (riemannianClosedBallOf_mono _ _ (by linarith : r ≤ (q : ℝ) + 1)) le_rfl hε1⟩⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation

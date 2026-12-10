@@ -21,7 +21,7 @@ open scoped Topology ContDiff
 namespace DifferentialGeometry.Analysis
 
 private def boundaryCutoff (ε : ℝ) (z : ℂ) : ℝ :=
-  1 - CutoffProfile.value (z.im / ε)
+  1 - Calculus.Cutoff.Profile.value (z.im / ε)
 
 private theorem hasFDerivAt_comp_im_div {φ : ℝ → ℝ} {ε : ℝ} {z : ℂ}
     (hφ : DifferentiableAt ℝ φ (z.im / ε)) :
@@ -36,10 +36,10 @@ private theorem hasFDerivAt_comp_im_div {φ : ℝ → ℝ} {ε : ℝ} {z : ℂ}
 
 private theorem boundaryCutoff_fderiv (ε : ℝ) (z : ℂ) :
     fderiv ℝ (boundaryCutoff ε) z =
-      (-deriv CutoffProfile.value (z.im / ε) / ε) • Complex.imCLM := by
+      (-deriv Calculus.Cutoff.Profile.value (z.im / ε) / ε) • Complex.imCLM := by
   have h := (hasFDerivAt_comp_im_div
-    (CutoffProfile.contDiff.differentiable (by simp) (z.im / ε))).const_sub 1
-  change fderiv ℝ (fun w : ℂ => 1 - CutoffProfile.value (w.im / ε)) z = _
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp) (z.im / ε))).const_sub 1
+  change fderiv ℝ (fun w : ℂ => 1 - Calculus.Cutoff.Profile.value (w.im / ε)) z = _
   erw [h.fderiv]
   ext w
   simp only [_root_.neg_apply, _root_.smul_apply, smul_eq_mul]
@@ -47,13 +47,13 @@ private theorem boundaryCutoff_fderiv (ε : ℝ) (z : ℂ) :
 
 private theorem boundaryCutoff_laplacian (ε : ℝ) (z : ℂ) :
     Laplacian.laplacian (boundaryCutoff ε) z =
-      -deriv (deriv CutoffProfile.value) (z.im / ε) / ε ^ 2 := by
-  have hd : DifferentiableAt ℝ (deriv CutoffProfile.value) (z.im / ε) :=
-    ((show ContDiff ℝ 2 CutoffProfile.value from
-      CutoffProfile.contDiff.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).deriv' (n := 1)).differentiable (by norm_num) _
+      -deriv (deriv Calculus.Cutoff.Profile.value) (z.im / ε) / ε ^ 2 := by
+  have hd : DifferentiableAt ℝ (deriv Calculus.Cutoff.Profile.value) (z.im / ε) :=
+    ((show ContDiff ℝ 2 Calculus.Cutoff.Profile.value from
+      Calculus.Cutoff.Profile.contDiff.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).deriv' (n := 1)).differentiable (by norm_num) _
   have h := ((hasFDerivAt_comp_im_div hd).neg.mul_const ε⁻¹).smul_const Complex.imCLM
   have he : fderiv ℝ (boundaryCutoff ε) =
-      fun w => (-deriv CutoffProfile.value (w.im / ε) * ε⁻¹) • Complex.imCLM := by
+      fun w => (-deriv Calculus.Cutoff.Profile.value (w.im / ε) * ε⁻¹) • Complex.imCLM := by
     funext w
     rw [boundaryCutoff_fderiv, div_eq_mul_inv]
   rw [laplacian_eq_iteratedFDeriv_complexPlane]
@@ -64,20 +64,20 @@ private theorem boundaryCutoff_laplacian (ε : ℝ) (z : ℂ) :
 
 private theorem boundaryCutoff_mem_Icc (ε : ℝ) (z : ℂ) :
     boundaryCutoff ε z ∈ Icc (0 : ℝ) 1 := by
-  have h := CutoffProfile.mem_Icc (z.im / ε)
+  have h := Calculus.Cutoff.Profile.mem_Icc (z.im / ε)
   dsimp [boundaryCutoff]
   constructor <;> linarith [h.1, h.2]
 
 private theorem boundaryCutoff_zero {ε : ℝ} (hε : 0 < ε) {z : ℂ} (hz : z.im ≤ ε) :
     boundaryCutoff ε z = 0 := by
-  rw [boundaryCutoff, CutoffProfile.one_of_le_one ((div_le_one hε).mpr hz), sub_self]
+  rw [boundaryCutoff, Calculus.Cutoff.Profile.one_of_le_one ((div_le_one hε).mpr hz), sub_self]
 
 private theorem boundaryCutoff_one {ε : ℝ} (hε : 0 < ε) {z : ℂ} (hz : 2 * ε ≤ z.im) :
     boundaryCutoff ε z = 1 := by
-  rw [boundaryCutoff, CutoffProfile.zero_of_two_le ((le_div_iff₀ hε).mpr hz), sub_zero]
+  rw [boundaryCutoff, Calculus.Cutoff.Profile.zero_of_two_le ((le_div_iff₀ hε).mpr hz), sub_zero]
 
 private theorem boundaryCutoff_norm_fderiv_le {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
-    ‖fderiv ℝ (boundaryCutoff ε) z‖ ≤ CutoffProfile.derivBound / ε := by
+    ‖fderiv ℝ (boundaryCutoff ε) z‖ ≤ Calculus.Cutoff.Profile.derivBound / ε := by
   have him : ‖Complex.imCLM‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro w
@@ -85,26 +85,26 @@ private theorem boundaryCutoff_norm_fderiv_le {ε : ℝ} (hε : 0 < ε) (z : ℂ
   rw [boundaryCutoff_fderiv, norm_smul]
   simp only [Real.norm_eq_abs, abs_div, abs_neg, abs_of_pos hε]
   calc
-    |deriv CutoffProfile.value (z.im / ε)| / ε * ‖Complex.imCLM‖ ≤
-        (CutoffProfile.derivBound / ε) * 1 := by
+    |deriv Calculus.Cutoff.Profile.value (z.im / ε)| / ε * ‖Complex.imCLM‖ ≤
+        (Calculus.Cutoff.Profile.derivBound / ε) * 1 := by
       apply mul_le_mul
-      · exact div_le_div_of_nonneg_right (CutoffProfile.abs_deriv_le_derivBound _) hε.le
+      · exact div_le_div_of_nonneg_right (Calculus.Cutoff.Profile.abs_deriv_le_derivBound _) hε.le
       · exact him
       · exact norm_nonneg _
-      · exact div_nonneg CutoffProfile.derivBound_nonneg hε.le
+      · exact div_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hε.le
     _ = _ := mul_one _
 
 private theorem boundaryCutoff_im_mul_norm_fderiv_le {ε : ℝ} (hε : 0 < ε)
     (z : ℂ) :
-    z.im * ‖fderiv ℝ (boundaryCutoff ε) z‖ ≤ 2 * CutoffProfile.derivBound := by
-  have hC := CutoffProfile.derivBound_nonneg
+    z.im * ‖fderiv ℝ (boundaryCutoff ε) z‖ ≤ 2 * Calculus.Cutoff.Profile.derivBound := by
+  have hC := Calculus.Cutoff.Profile.derivBound_nonneg
   by_cases hsmall : z.im ≤ 2 * ε
   · calc
       z.im * ‖fderiv ℝ (boundaryCutoff ε) z‖ ≤
-          (2 * ε) * (CutoffProfile.derivBound / ε) :=
+          (2 * ε) * (Calculus.Cutoff.Profile.derivBound / ε) :=
         mul_le_mul hsmall (boundaryCutoff_norm_fderiv_le hε z) (norm_nonneg _) (by positivity)
-      _ = 2 * CutoffProfile.derivBound := by field_simp
-  · have hd := CutoffProfile.deriv_zero_of_ge ((le_div_iff₀ hε).mpr (le_of_not_ge hsmall))
+      _ = 2 * Calculus.Cutoff.Profile.derivBound := by field_simp
+  · have hd := Calculus.Cutoff.Profile.deriv_zero_of_ge ((le_div_iff₀ hε).mpr (le_of_not_ge hsmall))
     rw [boundaryCutoff_fderiv, hd]
     simp only [neg_zero, zero_div, zero_smul, ContinuousLinearMap.opNorm_zero, mul_zero]
     positivity
@@ -112,20 +112,20 @@ private theorem boundaryCutoff_im_mul_norm_fderiv_le {ε : ℝ} (hε : 0 < ε)
 private theorem boundaryCutoff_im_sq_mul_abs_laplacian_le {ε : ℝ} (hε : 0 < ε)
     {z : ℂ} (hz : 0 ≤ z.im) :
     z.im ^ 2 * |Laplacian.laplacian (boundaryCutoff ε) z| ≤
-      4 * CutoffProfile.derivBound := by
-  have hC := CutoffProfile.derivBound_nonneg
+      4 * Calculus.Cutoff.Profile.derivBound := by
+  have hC := Calculus.Cutoff.Profile.derivBound_nonneg
   rw [boundaryCutoff_laplacian]
   simp only [abs_div, abs_neg, abs_pow, abs_of_pos hε]
   by_cases hsmall : z.im ≤ 2 * ε
   · have hsq : z.im ^ 2 ≤ 4 * ε ^ 2 := by nlinarith
     calc
-      z.im ^ 2 * (|deriv (deriv CutoffProfile.value) (z.im / ε)| / ε ^ 2) ≤
-          (4 * ε ^ 2) * (CutoffProfile.derivBound / ε ^ 2) :=
+      z.im ^ 2 * (|deriv (deriv Calculus.Cutoff.Profile.value) (z.im / ε)| / ε ^ 2) ≤
+          (4 * ε ^ 2) * (Calculus.Cutoff.Profile.derivBound / ε ^ 2) :=
         mul_le_mul hsq
-          (div_le_div_of_nonneg_right (CutoffProfile.abs_deriv2_le_derivBound _) (sq_nonneg ε))
+          (div_le_div_of_nonneg_right (Calculus.Cutoff.Profile.abs_deriv2_le_derivBound _) (sq_nonneg ε))
           (by positivity) (by positivity)
-      _ = 4 * CutoffProfile.derivBound := by field_simp
-  · rw [CutoffProfile.deriv2_zero_of_ge ((le_div_iff₀ hε).mpr (le_of_not_ge hsmall))]
+      _ = 4 * Calculus.Cutoff.Profile.derivBound := by field_simp
+  · rw [Calculus.Cutoff.Profile.deriv2_zero_of_ge ((le_div_iff₀ hε).mpr (le_of_not_ge hsmall))]
     simp only [abs_zero, zero_div, mul_zero]
     positivity
 
@@ -150,9 +150,9 @@ private theorem boundaryCutoff_error_bound
     (hφ1 : ‖fderiv ℝ φ z‖ ≤ D) (hf : ‖f z‖ ≤ K * z.im) :
     ‖(Laplacian.laplacian (fun w => boundaryCutoff ε w * φ w) z -
       boundaryCutoff ε z * Laplacian.laplacian φ z) • f z‖ ≤
-        8 * CutoffProfile.derivBound * D * K := by
+        8 * Calculus.Cutoff.Profile.derivBound * D * K := by
   have hc : ContDiffAt ℝ 2 (boundaryCutoff ε) z :=
-    ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
+    ((by exact contDiff_const.sub (Calculus.Cutoff.Profile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).contDiffAt
   have hprod := hc.laplacian_fun_smul hφ
   simp only [smul_eq_mul] at hprod
@@ -190,9 +190,9 @@ private theorem boundaryCutoff_error_bound
           _ = _ := by ring)
     _ = (2 * (z.im * ‖fderiv ℝ (boundaryCutoff ε) z‖) +
         z.im ^ 2 * |Laplacian.laplacian (boundaryCutoff ε) z|) * D * K := by ring
-    _ ≤ (2 * (2 * CutoffProfile.derivBound) + 4 * CutoffProfile.derivBound) * D * K := by
+    _ ≤ (2 * (2 * Calculus.Cutoff.Profile.derivBound) + 4 * Calculus.Cutoff.Profile.derivBound) * D * K := by
       gcongr
-    _ = 8 * CutoffProfile.derivBound * D * K := by ring
+    _ = 8 * Calculus.Cutoff.Profile.derivBound * D * K := by ring
 
 private theorem boundaryCutoff_tsupport_subset {ε : ℝ} (hε : 0 < ε) :
     tsupport (boundaryCutoff ε) ⊆ {z : ℂ | ε ≤ z.im} := by
@@ -229,7 +229,7 @@ private theorem tendsto_integral_boundaryCutoff_smul
     Tendsto (fun ε => ∫ z in {z : ℂ | 0 < z.im}, boundaryCutoff ε z • f z ∂μ)
       (𝓝[>] 0) (𝓝 (∫ z in {z : ℂ | 0 < z.im}, f z ∂μ)) := by
   apply tendsto_integral_filter_of_dominated_convergence (fun z => ‖f z‖)
-  · exact Eventually.of_forall (fun ε => (by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).continuous.aestronglyMeasurable.smul hf.aestronglyMeasurable)
+  · exact Eventually.of_forall (fun ε => (by exact contDiff_const.sub (Calculus.Cutoff.Profile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).continuous.aestronglyMeasurable.smul hf.aestronglyMeasurable)
   · exact Eventually.of_forall (fun ε => Eventually.of_forall (fun z => by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (boundaryCutoff_mem_Icc ε z).1]
       exact mul_le_of_le_one_left (norm_nonneg _) (boundaryCutoff_mem_Icc ε z).2))
@@ -257,7 +257,7 @@ private theorem tendsto_integral_laplacian_boundaryCutoff_mul
   let R := max R₀ 0
   have hA : 0 ≤ A := le_max_right _ _
   have hR : 0 ≤ R := le_max_right _ _
-  let C := A * K * R + 8 * CutoffProfile.derivBound * D * K
+  let C := A * K * R + 8 * Calculus.Cutoff.Profile.derivBound * D * K
   let b : ℂ → ℝ := (tsupport φ).indicator (fun _ => C)
   have hU : MeasurableSet {z : ℂ | 0 < z.im} :=
     (isOpen_lt continuous_const Complex.continuous_im).measurableSet
@@ -291,7 +291,7 @@ private theorem tendsto_integral_laplacian_boundaryCutoff_mul
             ‖(boundaryCutoff ε z * Laplacian.laplacian φ z) • f z‖ := by
           rw [sub_smul]
           exact norm_le_norm_sub_add _ _
-        _ ≤ 8 * CutoffProfile.derivBound * D * K + A * K * R := add_le_add hg hbz
+        _ ≤ 8 * Calculus.Cutoff.Profile.derivBound * D * K + A * K * R := add_le_add hg hbz
         _ = C := by dsimp [C]; ring
     · rw [show b z = 0 from indicator_of_notMem hs _,
         laplacian_eq_zero_of_notMem_tsupport (fun h => hs (tsupport_mul_subset_right h)),
@@ -300,7 +300,7 @@ private theorem tendsto_integral_laplacian_boundaryCutoff_mul
   · apply Eventually.of_forall
     intro ε
     have hcε : ContDiff ℝ 2 (fun w => boundaryCutoff ε w * φ w) :=
-      ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
+      ((by exact contDiff_const.sub (Calculus.Cutoff.Profile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).mul hφ
     exact (continuous_laplacian hcε).aestronglyMeasurable.smul (hf.aestronglyMeasurable hU)
   · filter_upwards [self_mem_nhdsWithin] with ε hε
@@ -338,7 +338,7 @@ theorem integral_smul_laplacian_eq_integral_laplacian_smul_upper_half_plane
           Laplacian.laplacian (fun w => boundaryCutoff ε w * φ w) z • f z ∂μ := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     let ψ : ℂ → ℝ := fun w => boundaryCutoff ε w * φ w
-    have hψ : ContDiff ℝ 2 ψ := ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
+    have hψ : ContDiff ℝ 2 ψ := ((by exact contDiff_const.sub (Calculus.Cutoff.Profile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).mul hφ
     have hs : tsupport ψ ⊆ {z : ℂ | 0 < z.im} := by
       intro z hz

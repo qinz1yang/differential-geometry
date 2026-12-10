@@ -12,14 +12,14 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (history_isPrefixOf_of_le)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (event_samePresentation_of_prefix)
 
 private theorem retained_event_samePresentation_of_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (hE : HEq E E') : E.toMetricCutCapEvent.SamePresentation E'.toMetricCutCapEvent := by
@@ -28,11 +28,11 @@ private theorem retained_event_samePresentation_of_heq
   cases ha
   cases hs
   cases eq_of_heq hE
-  exact MetricCutCapEvent.SamePresentation.refl _
+  exact EventData.MetricCutCapEvent.SamePresentation.refl _
 
-theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain.exists_native_birth_block_of_observation_event
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (hoffset : ∀ k : ℕ, (S.state (k + 1)).offset = (S.state k).history.eventCount)
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (hTower : F.tower = S.tower)
@@ -45,9 +45,9 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
         (F.tower.history n).time j.succ =
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ∈
-          Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         (F.tower.history n).time j.succ ≤ (n : ℝ) ∧
-        ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+        ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
           (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
             ((F.tower.history n).toHistory.event j) := by
   classical
@@ -99,7 +99,7 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
     let jH : Fin H.eventCount := j.castLE hcut
     have hindexH : iH = jH := Fin.ext hindex.symm
     have hLater := event_samePresentation_of_prefix
-      (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (n + 1) (Nat.succ_le_succ hmn))
+      (History.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (n + 1) (Nat.succ_le_succ hmn))
       hcountNext iFull
     change (H.toHistory.event iH).SamePresentation (R.history.toHistory.event iFull) at hLater
     have hObserved : ((S.tower.history n).toHistory.event j).SamePresentation
@@ -113,15 +113,15 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
         exact id
       exact hgen iH jH hindexH hLater
     have hAffine : (R.history.toHistory.event iFull).SamePresentation
-        ((translateRetainedCoreEvent (R.native.coreEvent i) R.shift).toMetricCutCapEvent) := by
+        ((Surgery.translateRetainedCoreEvent (R.native.coreEvent i) R.shift).toMetricCutCapEvent) := by
       apply retained_event_samePresentation_of_heq
-      · simpa only [AffineEventPrefix.stageIndex_castSucc] using
+      · simpa only [Surgery.AffineEventPrefix.stageIndex_castSucc] using
           R.affine.stageIndex_stage i.castSucc
-      · simpa only [AffineEventPrefix.stageIndex_succ] using
+      · simpa only [Surgery.AffineEventPrefix.stageIndex_succ] using
           R.affine.stageIndex_stage i.succ
-      · simpa only [AffineEventPrefix.stageIndex_castSucc] using
+      · simpa only [Surgery.AffineEventPrefix.stageIndex_castSucc] using
           R.affine.stageIndex_time i.castSucc
-      · simpa only [AffineEventPrefix.stageIndex_succ] using
+      · simpa only [Surgery.AffineEventPrefix.stageIndex_succ] using
           R.affine.stageIndex_time i.succ
       · exact R.affine.event_heq i
     have hPresent := (hObserved.trans hAffine).symm
@@ -134,4 +134,4 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
     · exact ((S.tower.history n).toHistory.time_le_horizon_at j.succ).trans_eq
         (S.tower.horizon_eq n)
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

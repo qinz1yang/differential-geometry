@@ -11,11 +11,10 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,23 +25,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def PlateauDiskDensityAreaUpperApproximation (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) : Prop :=
   ∀ v : DiskCompetitor g γ, ∀ epsilon : ℝ, 0 < epsilon →
-    ∃ w : SmoothDisk (I := I) (Q := Q),
+    ∃ w : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, w.map (diskBoundary theta) = γ theta) ∧
         diskArea g w.map ≤ diskArea g v.1.map + epsilon
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem plateauDiskDensityAreaUpperApproximation_of_density
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hdensity : ∀ v : DiskCompetitor g γ.toContinuousLoop,
-      ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
+      ∃ w : ℕ → MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = γ.toContinuousLoop theta) ∧
           Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
     PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g γ.toContinuousLoop :=
-  diskCompetitor_areaUpperApproximation_of_density g γ hdensity
+  MinimalSurface.Plateau.diskCompetitor_areaUpperApproximation_of_density g γ hdensity
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem plateauDiskDensityAreaUpperApproximation_of_plateauDiskDensity
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop) :
     PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g γ.toContinuousLoop :=
   plateauDiskDensityAreaUpperApproximation_of_density g γ
@@ -50,16 +49,16 @@ theorem plateauDiskDensityAreaUpperApproximation_of_plateauDiskDensity
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem diskArea_le_of_minimizingSmoothDisk_of_plateauDiskDensityAreaUpperApproximation
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
-    (u : SmoothDisk (I := I) (Q := Q))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = γ.toContinuousLoop theta) →
         diskArea g u.map ≤ diskArea g v.map)
     (hupper : PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g γ.toContinuousLoop) :
     ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map :=
   DifferentialGeometry.Analysis.Order.le_of_forall_epsilon_le_of_dense
     (fun v : DiskCompetitor g γ.toContinuousLoop => diskArea g v.1.map)
-    (fun w : SmoothDisk (I := I) (Q := Q) => diskArea g w.map)
+    (fun w : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q) => diskArea g w.map)
     {w | ∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta}
     (diskArea g u.map) (fun w hw => hmin w hw) hupper
 
@@ -68,27 +67,27 @@ theorem plateauDiskDensityAreaUpperApproximation_of_constant
     (g : SmoothRiemannianMetric I Q) (q : Q) :
     PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g (constantLoops q) := by
   intro v epsilon hepsilon
-  refine ⟨SmoothDisk.const (I := I) (Q := Q) q, ?_, ?_⟩
+  refine ⟨MinimalSurface.Plateau.SmoothDisk.const (I := I) (Q := Q) q, ?_, ?_⟩
   · intro theta
     rfl
-  · have hle : diskArea g (⇑(SmoothDisk.const (I := I) (Q := Q) q).map) ≤
+  · have hle : diskArea g (⇑(MinimalSurface.Plateau.SmoothDisk.const (I := I) (Q := Q) q).map) ≤
         diskArea g v.1.map :=
-      diskArea_const_le_diskCompetitor g q v
+      MinimalSurface.Plateau.diskArea_const_le_diskCompetitor g q v
     linarith
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -116,8 +115,8 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   have ht₀Icc : t₀ ∈ Icc a b := ⟨ht₀.1.le, ht₀.2.le⟩
   have hmin' : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
@@ -131,17 +130,17 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation_of_openIsotopy
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -170,8 +169,8 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   have ht₀Icc : t₀ ∈ Icc a b := ⟨ht₀.1, ht₀.2.le⟩
   have hmin' : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
@@ -184,4 +183,4 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     gamma hgamma hctr u sigma htrace hconformal hharmonic hmin' Phi T hTopen hTsub
     hPhi hid hboundary
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

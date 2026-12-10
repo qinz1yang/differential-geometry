@@ -10,13 +10,13 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian (expMapC2Radius expMapC2Radius_pos
+open DifferentialGeometry.Geometry.Exponential.GaussLemma (expMapC2Radius expMapC2Radius_pos
   expMap_contMDiffAt_infty_of_norm_lt_radius mem_expMapDiffeo_source_of_norm_lt_radius)
-open Geometry.Riemannian.VolumeComparison Geometry.Riemannian.NormalCoordinates
-open Geometry.Riemannian.Exponential Geometry.Connection Geometry.Operator
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Geometry.Comparison.Volume DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential Geometry.Connection Geometry.Operator
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -106,4 +106,4 @@ theorem heatParametrixCoefficient_one_centre
   simp only [Nat.cast_zero, zero_add, div_one] at h
   exact h.trans (laplacian_normalJacobian_inv_sqrt_centre g p)
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

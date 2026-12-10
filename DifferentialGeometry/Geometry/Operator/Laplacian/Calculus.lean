@@ -9,12 +9,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -47,7 +45,7 @@ private theorem gradientFun_const_mul_sq
   ring_nf
 
 theorem laplacianAt_sub_sq_of_regular
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (f g : M → Real) (c : Real) (x : M)
     (hf : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) f y)
     (hg : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) g y)
@@ -55,9 +53,9 @@ theorem laplacianAt_sub_sq_of_regular
       gradientFun (I := I) (G.metric t) f y) x)
     (hgradg : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) g y) x) :
-    laplacianAt (I := I) G t (fun y : M => f y - c * g y ^ 2) x =
-      laplacianAt (I := I) G t f x -
-        c * (2 * g x * laplacianAt (I := I) G t g x +
+    Family.laplacianAt (I := I) G t (fun y : M => f y - c * g y ^ 2) x =
+      Family.laplacianAt (I := I) G t f x -
+        c * (2 * g x * Family.laplacianAt (I := I) G t g x +
           2 * (G.metric t).inner x (gradientFun (I := I) (G.metric t) g x)
             (gradientFun (I := I) (G.metric t) g x)) := by
   have hg2 : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (fun y : M => g y ^ 2) y :=
@@ -100,15 +98,15 @@ theorem laplacianAt_sub_sq_of_regular
   have harg : (fun y : M => c * g y ^ 2) = c • (fun y : M => g y ^ 2) := by
     funext y
     rw [Pi.smul_apply, smul_eq_mul]
-  have hs := laplacianAt_sub (I := I) G t (f := f)
+  have hs := Family.laplacianAt_sub (I := I) G t (f := f)
     (h := fun y : M => c * g y ^ 2) (x := x) hf hcg2 hgradf hgrad_cg2
-  have hm := laplacianAt_smul (I := I) G t c
+  have hm := Family.laplacianAt_smul (I := I) G t c
     (f := fun y : M => g y ^ 2) (x := x) hg2 hgrad_g2
-  have hq := laplacianAt_sq (I := I) G t (f := g) (x := x)
+  have hq := Family.laplacianAt_sq (I := I) G t (f := g) (x := x)
     hg (hg x) hgradg ((hg x).smul_section hgradg)
   rw [hs]
   rw [harg]
   rw [hm, hq]
-  simp only [gradientAt_eq]
+  simp only [Family.gradientAt_eq]
 
 end DifferentialGeometry.Geometry.Operator

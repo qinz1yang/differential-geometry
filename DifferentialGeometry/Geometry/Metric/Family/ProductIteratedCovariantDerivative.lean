@@ -61,10 +61,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -75,9 +74,9 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04Field_eq_iterCov
-    (F : SolutionFamily (I := I) (M := M)) (t : ℝ) (m : ℕ) :
+    (F : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (m : ℕ) :
     nablaKRm04Field F t m = iterCov (F.metric t) 4 (metricRm04 (F.metric t)) m := by
-  simpa only [SolutionFamily.rm04] using nablaKRm_eq_iterCov F t m
+  simpa only [SolutionBasic.SolutionFamily.rm04] using nablaKRm_eq_iterCov F t m
 
 
 section QuotientVertical
@@ -86,4 +85,4 @@ end QuotientVertical
 section QuotientCurvature
 end QuotientCurvature
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Metric.Family

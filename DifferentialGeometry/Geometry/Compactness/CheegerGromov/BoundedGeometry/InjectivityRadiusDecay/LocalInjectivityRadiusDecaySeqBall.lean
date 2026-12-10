@@ -9,21 +9,18 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay
 
-open Bundle Set _root_.Manifold MeasureTheory Metric Filter
+
+open _root_.Bundle Set _root_.Manifold MeasureTheory _root_.Metric Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.ConjugatePoint
+open DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -36,29 +33,29 @@ private local instance seqBallInjectivityMeasurableSpaceE : MeasurableSpace E :=
 private local instance seqBallInjectivityBorelE : BorelSpace E := ⟨rfl⟩
 
 theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       let _ : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hinj : BaseInjBound (I := I) X)
-    (hball : SeqBallGeometry (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
+    (hball : CheegerGromov.Pointed.Bounds.SeqBallGeometry (I := I) X)
     (A : Real) (hA : 0 < A) :
     ∃ ρ : Real, 0 < ρ ∧ ∀ᶠ i in atTop,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       let _ : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
       ∀ x : (X.obj i).M,
         edist (X.obj i).basepoint x ≤ ENNReal.ofReal A →
-          HasInjRadiusAt (I := I) (X.obj i) x ρ := by
+          CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj i) x ρ := by
   classical
   obtain ⟨N, hN⟩ := exists_nat_ge (2 * A + 3)
   let σ : Nat → Nat := fun k => N + k
   let X' := X.subseq σ
-  have hcomplete' : SeqMetricComplete (I := I) X' := hcomplete.subseq σ
+  have hcomplete' : CheegerGromov.Pointed.SeqMetricComplete (I := I) X' := hcomplete.subseq σ
   have hconn' : ∀ k : Nat,
       let _ : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
-      ConnectedSpace (X'.obj k).M := PointedRiemannianSeq.connected_subseq hconn σ
-  have hinj' : BaseInjBound (I := I) X' := hinj.subseq σ
+      ConnectedSpace (X'.obj k).M := CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconn σ
+  have hinj' : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X' := hinj.subseq σ
   have hrm' : ∀ k : Nat,
       letI : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
       letI : ChartedSpace H (X'.obj k).M := (X'.obj k).charted
@@ -67,7 +64,7 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
       letI : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
       ∀ y : (X'.obj k).M,
         edist (X'.obj k).basepoint y ≤ ENNReal.ofReal (2 * A + 3) →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X'.obj k).metric y 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X'.obj k).metric y 4
           (metricRm04At (I := I) (M := (X'.obj k).M) (X'.obj k).metric y)) ≤
             hball.C N 0 := by
     intro k
@@ -79,7 +76,7 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
     intro y hy
     have hy' : riemannianEDistOf (I := I) (X'.obj k).metric
         (X'.obj k).basepoint y ≤ ENNReal.ofReal (N : Real) := by
-      rw [PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X'.obj k)]
+      rw [CheegerGromov.Pointed.PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X'.obj k)]
       exact hy.trans (ENNReal.ofReal_le_ofReal hN)
     have hjet := hball.bound N 0 (σ k) (Nat.le_add_right N k) y hy'
     exact (normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X'.obj k).metric y).trans hjet
@@ -98,7 +95,7 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
           (fun y : (X'.obj k).M => TangentSpace I y) := (X'.obj k).riemBundle_cont (I := I)
       letI : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X'.obj k).M :=
-        MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
       letI : IsRiemannianManifold I (X'.obj k).M := ⟨fun _ _ => rfl⟩
       ∀ (x : (X'.obj k).M)
         (hEnorm : ∀ (y : (X'.obj k).M) (w : TangentSpace I y),
@@ -108,12 +105,12 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
           ∀ t, t ∈ Set.Ioo (0 : Real) 1 →
             ¬ IsConjVec (I := I) (X'.obj k).metric hEnorm x
               ((t • normalFrame (I := I) (X'.obj k).metric x z : TangentSpace I x) : E)) →
-        ricciBoundedBelowOn (I := I) (X'.obj k).metric
+        Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) (X'.obj k).metric
           {y : (X'.obj k).M | riemannianEDist I x y < ENNReal.ofReal R}
           (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)) →
         intrinsicPullVol (I := I) (X'.obj k).metric hEnorm x R ≤
           (MeasureTheory.volume : MeasureTheory.Measure E).toSphere Set.univ *
-            ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) R) := by
+            ENNReal.ofReal (Comparison.Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) R) := by
     intro k
     let : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
     let : ChartedSpace H (X'.obj k).M := (X'.obj k).charted
@@ -129,7 +126,7 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
         (fun y : (X'.obj k).M => TangentSpace I y) := (X'.obj k).riemBundle_cont (I := I)
     let : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
     let : CompleteSpace (X'.obj k).M :=
-      MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
     let : IsRiemannianManifold I (X'.obj k).M := ⟨fun _ _ => rfl⟩
     intro x hEnorm q R hq hR hno hRic
     exact intrinsicPullVol_le_hyperbolic_of_ricciBoundedBelowOn
@@ -142,7 +139,7 @@ theorem exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hi
   exact hdec k
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay
 
 end

@@ -65,7 +65,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -75,15 +75,15 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 abbrev Tensor13Section :=
-  TensorRSField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 1 3
+  Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 1 3
 
 abbrev Tensor04Section :=
-  Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 4
+  Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 4
 
 abbrev FourTensorField := Tensor04Section (I := I) (M := M)
 
 abbrev Tensor02Section :=
-  Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 2
+  Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) ∞ 2
 
 abbrev TwoTensorField := Tensor02Section (I := I) (M := M)
 
@@ -96,7 +96,7 @@ abbrev Tensor04At (x : M) :=
 omit [IsManifold I ∞ M] in
 theorem tensor04At_finiteDimensional (x : M) :
     FiniteDimensional Real (Tensor04At (I := I) (M := M) x) :=
-  DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional
+  DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional
     (F := TangentSpace I x) 4
 
 abbrev Tensor13At (x : M) :=
@@ -108,7 +108,7 @@ def scalarOne0S (x : M) : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I
 
 def ricciFromRm13At {x : M} (Rm13 : Tensor13At (I := I) (M := M) x) :
     Tensor02At (I := I) (M := M) x :=
-  (contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+  (TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
     (scalarOne0S (I := I) x)
 
 def vec2 {x : M} (X Y : TangentSpace I x) : Fin 2 -> TangentSpace I x :=
@@ -176,7 +176,7 @@ def rm13Comp
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E ∞ frame u)
     (x : M) (a b c d : Idx) : Real :=
-  Rm13 x (dualToCotangent (hframe.coeff a x)) (vec3 (frame b x) (frame c x) (frame d x))
+  Rm13 x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (hframe.coeff a x)) (vec3 (frame b x) (frame c x) (frame d x))
 
 structure CurvatureSections where
   rm13 : Tensor13Section (I := I) (M := M)

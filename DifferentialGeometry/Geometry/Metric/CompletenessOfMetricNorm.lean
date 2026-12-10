@@ -16,12 +16,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -61,6 +61,6 @@ theorem riemannianMetricComplete_of_isMetricNorm
   rw [heq]
   exact hmcomplete
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Metric
 
 end

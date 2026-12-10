@@ -31,15 +31,14 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.ExactSplitting
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Vertical
 
@@ -140,7 +139,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
     rw [Real.sqrt_lt' (by positivity)]
     dsimp only [b, ℓ, L]
     nlinarith only [sq_pos_of_pos hΔ0]
-  have hshd : ∀ x, dist x (sh x) = ℓ := fun x => dist_splitting_shift Φ x hℓ.le
+  have hshd : ∀ x, dist x (sh x) = ℓ := fun x => DifferentialGeometry.Geometry.Metric.Splitting.dist_splitting_shift Φ x hℓ.le
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hr G
     hGnorm g hmetric hK q j hexh hconv hdist hcover Φ hℓ hCyl
   have hball : ∀ᶠ i in atTop, ∀ x ∈ Cyl, j i x ∈ ball (p i) L ∧ dist (j i (sh x)) (p i) < 4 * L ∧
@@ -185,7 +184,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       _ = (4 * σ) * L := by ring
       _ ≤ 1 * L := mul_le_mul_of_nonneg_right hσ4 hL.le
       _ = L := one_mul L
-  have hstep2 := eventually_three_quarters_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh
+  have hstep2 := FiniteSurface.eventually_three_quarters_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh
     hconv hdist hcover Φ hℓ hσ hCyl V hVdir hVcont (fun i => (c i).coord)
     (fun i x => ((α i).toFun x).fst) (fun i => (c i).lipschitz) hsmooth h19 hU hσ1
   have hval : ∀ᶠ i in atTop, ∀ x ∈ Cyl,

@@ -11,7 +11,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
@@ -26,7 +26,7 @@ local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 abbrev sphereW : CompactCarrier.{0} :=
-  NoCuts.carrier standardThreeSphereLift.{0}
+  Geometrization.carrier standardThreeSphereLift.{0}
 
 abbrev spherePole : EuclideanSpace ℝ (Fin 4) :=
   (cycleBallPole : EuclideanSpace ℝ (Fin 4))
@@ -49,7 +49,7 @@ theorem inner_stereographic_symm (y : EuclideanSpace ℝ (Fin 3)) :
     ⟪((stereographic' 3 cycleBallPole).symm y : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ =
       (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
   simpa [spherePole] using
-    DifferentialGeometry.Geometry.Sphere.inner_stereographic_symm (n := 3) cycleBallPole y
+    DifferentialGeometry.Geometry.Coordinates.inner_stereographic_symm (n := 3) cycleBallPole y
 
 theorem sphereHeight_ambient_false (y : EuclideanSpace ℝ (Fin 3)) :
     sphereHeight (cycleBallAmbient false y) = (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
@@ -85,18 +85,18 @@ theorem exists_ambient_true {x : sphereW.Carrier} (hx : spherePoint x ≠ -cycle
 
 theorem sphereHeight_le_one (x : sphereW.Carrier) : |sphereHeight x| ≤ 1 := by
   simpa [sphereHeight, spherePole] using
-    DifferentialGeometry.Geometry.Sphere.abs_height_le_one spherePole
+    DifferentialGeometry.Geometry.Coordinates.abs_height_le_one spherePole
       (by simp [spherePole]) (spherePoint x)
 
 theorem sphereHeight_eq_one_iff {x : sphereW.Carrier} :
     sphereHeight x = 1 ↔ spherePoint x = cycleBallPole := by
-  have h := DifferentialGeometry.Geometry.Sphere.height_eq_one_iff spherePole
+  have h := DifferentialGeometry.Geometry.Coordinates.height_eq_one_iff spherePole
     (by simp [spherePole]) (spherePoint x)
   simpa [sphereHeight, spherePole, Subtype.ext_iff] using h
 
 theorem sphereHeight_eq_neg_one_iff {x : sphereW.Carrier} :
     sphereHeight x = -1 ↔ spherePoint x = -cycleBallPole := by
-  have h := DifferentialGeometry.Geometry.Sphere.height_eq_neg_one_iff spherePole
+  have h := DifferentialGeometry.Geometry.Coordinates.height_eq_neg_one_iff spherePole
     (by simp [spherePole]) (spherePoint x)
   simpa [sphereHeight, spherePole, Subtype.ext_iff] using h
 
@@ -120,7 +120,7 @@ theorem contMDiff_sphereHeight₀ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ sphere
 
 theorem contMDiff_sphereHeight : ContMDiff sphereW.model 𝓘(ℝ, ℝ) ∞ sphereHeight := by
   rw [sphereHeight_eq_comp]
-  exact (DifferentialGeometry.Geometry.Sphere.contMDiff_height (n := 3) spherePole).comp
+  exact (DifferentialGeometry.Geometry.Coordinates.contMDiff_height (n := 3) spherePole).comp
     sphereLift.symm.contMDiff
 
 private theorem mfderiv_ne_zero_iff_mvfderiv_ne_zero {E H M : Type*}
@@ -151,7 +151,7 @@ theorem mfderiv_sphereHeight_ne_zero {x : sphereW.Carrier} (hx : |sphereHeight x
       simpa [sphereHeight_eq_comp] using hx
     simpa [Function.comp_def, hq] using hx' 
   have hd : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) sphereHeight₀ q ≠ 0 :=
-    (DifferentialGeometry.Geometry.Sphere.mfderiv_height_ne_zero (n := 3)
+    (DifferentialGeometry.Geometry.Coordinates.mfderiv_height_ne_zero (n := 3)
       spherePole (by simp [spherePole]) q).2 hxq
   have hcomp : mvfderiv sphereW.model sphereHeight x =
       (mvfderiv (𝓡 3) sphereHeight₀ q).comp
@@ -441,9 +441,9 @@ def sphereZeroDomains : ZeroDomains sphereW where
 theorem sphereZeroDomains_count : sphereZeroDomains.count = 2 :=
   rfl
 
-def sphereCuspCores : CuspCores sphereW (BoundaryTori.empty sphereW) where
+def sphereCuspCores : CuspCores sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   ports := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact closedCarrier_boundary_eq_empty _
   piece b := b.elim0
   product b := b.elim0

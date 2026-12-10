@@ -16,19 +16,18 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section LocalOperators
 
@@ -88,7 +87,7 @@ private theorem calabi_tail_laplacian_le
     (hRic : ∀ y : M, ∀ w : TangentSpace I y, 0 ≤ ricciTensor (I := I) g y w w)
     {p x : M} {r : ℝ} (tail : CalabiTail (I := I) g hEnorm p x r) :
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x ≤
+        (fun y => tail.initialLength + Exponential.Inverse.branchRadius (I := I) g tail.branch y) x ≤
       ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / tail.terminalLength := by
   have hu : 0 < g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
     apply Real.sqrt_pos.mp
@@ -100,15 +99,15 @@ private theorem calabi_tail_laplacian_le
       dsimp only
       intro t _
       simpa using hRic _ _)
-  obtain ⟨U, hU, hxU, hbrU⟩ := branchRadius_open (I := I) tail.branch tail.source_mem hu
+  obtain ⟨U, hU, hxU, hbrU⟩ := Exponential.Inverse.branchRadius_open (I := I) tail.branch tail.source_mem hu
   rw [tail.exp_eq] at hxU
   have hbr_ev : ∀ᶠ y in 𝓝 x,
-      MDifferentiableAt I 𝓘(ℝ, ℝ) (branchRadius (I := I) g tail.branch) y := by
+      MDifferentiableAt I 𝓘(ℝ, ℝ) (Exponential.Inverse.branchRadius (I := I) g tail.branch) y := by
     filter_upwards [hU.mem_nhds hxU] with y hy
     exact ((hbrU y hy).contMDiffAt (hU.mem_nhds hy)).mdifferentiableAt (by simp)
   rw [laplacian_add_const (I := I) _ g tail.initialLength hbr_ev
     (gradientFun_mdiffOn (I := I) g hU hbrU hxU)]
-  have hlap := branchLap_eq_mean (I := I) g hEnorm tail.branch tail.endpointVector v
+  have hlap := Comparison.Laplacian.branchLap_eq_mean (I := I) g hEnorm tail.branch tail.endpointVector v
     tail.source_mem hu hv hperp (by simp)
   dsimp only at hlap hmean
   rw [← expMapIntrinsic_def, tail.exp_eq, tail.endpointVector_norm] at hlap
@@ -126,7 +125,7 @@ theorem laplacian_dist_le_of_ricci_nonneg
   have hfin : riemannianEDist I p x ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p x
-  obtain ⟨v, hexp, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p x hfin
+  obtain ⟨v, hexp, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p x hfin
   rw [riemannian_toReal_eq_dist (I := I)] at hlen
   have hbound (s : ℝ) (hs : 0 < s) (hs_half : s ≤ 1 / 2) :
       laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => dist p y) x ≤
@@ -203,7 +202,7 @@ theorem exists_busemann_support_laplacian_gt
     (c : ℝ≥0 → M) (hc : Isometry c) (p : M) (ε : ℝ) (hε : 0 < ε) :
     ∃ φ : M → ℝ, ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
-      (∀ x, φ x ≤ busemann c x) ∧ φ p = busemann c p ∧
+      (∀ x, φ x ≤ Busemann.Ray.busemann c x) ∧ φ p = Busemann.Ray.busemann c p ∧
       -ε < laplacian (I := I) (leviCivitaConnection (I := I) g) g φ p := by
   obtain ⟨u, hu, hiso, _, hsupport⟩ :=
     exists_smooth_intrinsic_coray_support (I := I) g hEnorm c hc p
@@ -212,7 +211,7 @@ theorem exists_busemann_support_laplacian_gt
   have hd : 0 ≤ d := Nat.cast_nonneg _
   have hs : 0 < s := add_pos_of_nonneg_of_pos (div_nonneg hd hε.le) zero_lt_one
   obtain ⟨U, hU, hp, hφ, hbelow, hcontact⟩ := hsupport s hs
-  refine ⟨fun y => busemann c p + s -
+  refine ⟨fun y => Busemann.Ray.busemann c p + s -
     dist y (intrinsicGeodesic (I := I) g hEnorm p u s), U, hU, hp, hφ, hbelow,
     hcontact, ?_⟩
   have hsmall : d / s < ε := by
@@ -222,10 +221,10 @@ theorem exists_busemann_support_laplacian_gt
     linarith
   exact lt_of_lt_of_le (neg_lt_neg hsmall)
     (intrinsic_ray_support_laplacian_ge (I := I) g hEnorm hRic p u hu hiso
-      (busemann c p) s hs)
+      (Busemann.Ray.busemann c p) s hs)
 
 end CompleteMetric
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end

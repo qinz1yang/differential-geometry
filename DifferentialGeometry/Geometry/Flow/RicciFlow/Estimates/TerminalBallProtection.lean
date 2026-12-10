@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -19,10 +19,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_pos_moving_closedBall_subset_terminal_ball
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b ρ R : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (p : M) (hρ : 0 < ρ) (hρR : ρ < R)
@@ -33,7 +33,7 @@ theorem exists_pos_moving_closedBall_subset_terminal_ball
       IsCompact (riemannianClosedBallOf (S.metric s) p ρ) := by
   let C : Set M := riemannianClosedBallOf (S.metric b) p R
   let V : Opens M := ⟨riemannianBallOf (S.metric b) p R,
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   have hR : 0 < R := hρ.trans hρR
   let pV : V := ⟨p, by
     change riemannianEDistOf (S.metric b) p p < ENNReal.ofReal R
@@ -91,7 +91,7 @@ theorem exists_pos_moving_closedBall_subset_terminal_ball
       congr 1
       ring
     simpa only [hexp] using hh
-  have hcapture := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
+  have hcapture := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens
     (S.metric s) (S.metric b) V (Subtype.val : V → M)
     (isLocalDiffeomorph_subtype_val V) Subtype.val_injective pV
     h₁ hL hcompact₁ hsource hlower

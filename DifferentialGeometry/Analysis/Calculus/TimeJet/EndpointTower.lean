@@ -11,7 +11,7 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -20,7 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
 
 theorem scalar_linear_reaction_bound_compact
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (X : ℝ → (x : M) → TangentSpace I x) (u : ℝ → M → ℝ)
     (a b A : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ))
@@ -78,7 +78,7 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Analysis
@@ -166,7 +166,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
 
 theorem endpoint_tower_bound_compact
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (w : ℕ → ℝ → M → ℝ) (N : ℕ) (c K : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K)
     (hwnonneg : ∀ k ≤ N + 1, ∀ t ∈ Icc 0 T, ∀ x, 0 ≤ w k t x)

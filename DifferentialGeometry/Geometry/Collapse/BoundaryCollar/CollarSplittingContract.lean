@@ -13,9 +13,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+   DifferentialGeometry.Geometry.Connection
+  DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ENNReal ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -199,7 +199,7 @@ theorem CuspEmbedding.of_contract [ConnectedSpace W.Carrier] (e : CuspEmbedding 
   · have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
     have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
     have hRle : β⁻¹ + β ≤ R₁ := by linarith only [hL]
-    refine @hasEuclideanSplitting_of_coordinate_bounds W.Carrier
+    refine @DifferentialGeometry.Geometry.Metric.Approximation.hasEuclideanSplitting_of_coordinate_bounds W.Carrier
       ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
       (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Topology.Torus
       (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
@@ -239,17 +239,17 @@ theorem CuspEmbedding.of_contract [ConnectedSpace W.Carrier] (e : CuspEmbedding 
 end DifferentialGeometry.Geometry.Collapse
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+   DifferentialGeometry.Geometry.Connection
+  DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ENNReal ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}

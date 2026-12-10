@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.T
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -19,12 +17,9 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E]
@@ -64,7 +59,7 @@ private lemma covAtom_mem_baseSet_of_mem_chartSource
   refine ⟨?_, ?_⟩
   all_goals
     change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hb
 
 end HebeyBlock

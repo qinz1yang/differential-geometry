@@ -13,7 +13,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
 noncomputable section
 universe u
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
 instance chainComplexFunctor_preservesColimits :
@@ -31,4 +31,4 @@ instance chainComplexFunctor_preservesMonomorphisms :
     dsimp [_root_.SSet.chainComplexFunctor]
     apply +allowSynthFailures Functor.map_mono
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

@@ -35,6 +35,8 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Tactic.Ring.RingNF
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryGenerators
+
 public section
 
 set_option autoImplicit false
@@ -46,11 +48,11 @@ open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
 
-namespace Fold
+
+
 
 open ConeShape
 
@@ -175,121 +177,121 @@ theorem refl_zero_mem_domain_iff {z : ℂ} : σ.refl 0 z ∈ σ.domain ↔ z ∈
 
 end Sector
 
-theorem zOf_im_pos (p : ModelCoordinates) : 0 < (zOf p).im := (logPoint p).2
+theorem zOf_im_pos (p : ModelCoordinates) : 0 < (zOf p).im := (Hyperbolic.logPoint p).2
 
 section Reduce
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
   (m₁ m₂ : Fin d.fillingCount) (hk : d.k = 3)
   (hj : ∀ m : Fin d.fillingCount, (C.port (.inr m)).val ≠ 0)
   (hp : ∀ m : Fin d.fillingCount, 0 < (d.fillingSlope m).1)
   {σ : ConeShape} (D : σ.FoldData)
-  (hθ₁ : σ.θ₁ * (chartNumbers C m₁ m₂).p₁ = Real.pi)
-  (hθ₂ : σ.θ₂ * (chartNumbers C m₁ m₂).p₂ = Real.pi)
+  (hθ₁ : σ.θ₁ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₁ = Real.pi)
+  (hθ₂ : σ.θ₂ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₂ = Real.pi)
   (hc₁ : C.tubeCentre m₁ = ((3 / 2 : ℝ) : ℂ)) (hc₂ : C.tubeCentre m₂ = ((-(3 / 2) : ℝ) : ℂ))
 
-theorem rhoZero_rhoZero (c : ℝ) (p : ModelCoordinates) : rhoZero c (rhoZero c p) = p :=
+theorem rhoZero_rhoZero (c : ℝ) (p : ModelCoordinates) : FilledPantsGeometryMoves.rhoZero c (FilledPantsGeometryMoves.rhoZero c p) = p :=
   flipMap_flipMap c p
 
-theorem rhoOne_rhoOne (p : ModelCoordinates) : rhoOne σ (rhoOne σ p) = p :=
-  point_ext (by rw [zOf_rhoOne, zOf_rhoOne, σ.refl_refl (zOf_im_pos p) 1])
-    (by rw [rhoOne_two, rhoOne_two, neg_neg])
+theorem rhoOne_rhoOne (p : ModelCoordinates) : FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoOne σ p) = p :=
+  point_ext (by rw [FilledPantsGeometryMoves.zOf_rhoOne, FilledPantsGeometryMoves.zOf_rhoOne, σ.refl_refl (zOf_im_pos p) 1])
+    (by rw [FilledPantsGeometryMoves.rhoOne_two, FilledPantsGeometryMoves.rhoOne_two, neg_neg])
 
-theorem rhoTwo_rhoTwo (c : ℝ) (p : ModelCoordinates) : rhoTwo σ c (rhoTwo σ c p) = p :=
-  point_ext (by rw [zOf_rhoTwo σ c _ (zOf_im_pos _), zOf_rhoTwo σ c _ (zOf_im_pos _),
+theorem rhoTwo_rhoTwo (c : ℝ) (p : ModelCoordinates) : FilledPantsGeometryMoves.rhoTwo σ c (FilledPantsGeometryMoves.rhoTwo σ c p) = p :=
+  point_ext (by rw [FilledPantsGeometryMoves.zOf_rhoTwo σ c _ (zOf_im_pos _), FilledPantsGeometryMoves.zOf_rhoTwo σ c _ (zOf_im_pos _),
       σ.refl_refl (zOf_im_pos p) 2])
-    (by rw [rhoTwo_two, rhoTwo_two]; ring)
+    (by rw [FilledPantsGeometryMoves.rhoTwo_two, FilledPantsGeometryMoves.rhoTwo_two]; ring)
 
 theorem gammaOne_inv (y : ModelCoordinates) :
-    gammaOne C m₁ m₂ (σ := σ) (rhoOne σ (rhoZero (chartNumbers C m₁ m₂).c₀ y)) = y := by
-  change rhoZero (chartNumbers C m₁ m₂).c₀
-    (rhoOne σ (rhoOne σ (rhoZero (chartNumbers C m₁ m₂).c₀ y))) = y
+    gammaOne C m₁ m₂ (σ := σ) (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y)) = y := by
+  change FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀
+    (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y))) = y
   rw [rhoOne_rhoOne, rhoZero_rhoZero]
 
 theorem gammaTwo_inv (y : ModelCoordinates) :
     gammaTwo C m₁ m₂ (σ := σ)
-      (rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ y)) = y := by
-  change rhoZero (chartNumbers C m₁ m₂).c₀ (rhoTwo σ (chartNumbers C m₁ m₂).k₁
-    (rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ y))) = y
+      (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y)) = y := by
+  change FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁
+    (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y))) = y
   rw [rhoTwo_rhoTwo, rhoZero_rhoZero]
 
 theorem zOf_screwOne (p : ModelCoordinates) :
     zOf (screwOne C m₁ m₂ (σ := σ) p) = σ.refl 1 (σ.refl 2 (zOf p)) := by
-  change zOf (rhoOne σ (rhoTwo σ (chartNumbers C m₁ m₂).k₁ p)) = _
-  rw [zOf_rhoOne, zOf_rhoTwo σ _ p (zOf_im_pos p)]
+  change zOf (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ p)) = _
+  rw [FilledPantsGeometryMoves.zOf_rhoOne, FilledPantsGeometryMoves.zOf_rhoTwo σ _ p (zOf_im_pos p)]
 
 theorem screwOne_two (p : ModelCoordinates) :
-    screwOne C m₁ m₂ (σ := σ) p 2 = p 2 - (chartNumbers C m₁ m₂).k₁ := by
-  change rhoOne σ (rhoTwo σ (chartNumbers C m₁ m₂).k₁ p) 2 = _
-  rw [rhoOne_two, rhoTwo_two]
+    screwOne C m₁ m₂ (σ := σ) p 2 = p 2 - (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ := by
+  change FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ p) 2 = _
+  rw [FilledPantsGeometryMoves.rhoOne_two, FilledPantsGeometryMoves.rhoTwo_two]
   ring
 
 theorem zOf_screwTwo (p : ModelCoordinates) :
     zOf (screwTwo C m₁ m₂ (σ := σ) p) = σ.refl 2 (σ.refl 0 (zOf p)) := by
-  change zOf (rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ p)) = _
-  rw [zOf_rhoTwo σ _ _ (zOf_im_pos _), zOf_rhoZero]
+  change zOf (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ p)) = _
+  rw [FilledPantsGeometryMoves.zOf_rhoTwo σ _ _ (zOf_im_pos _), FilledPantsGeometryMoves.zOf_rhoZero]
 
 theorem screwTwo_two (p : ModelCoordinates) :
-    screwTwo C m₁ m₂ (σ := σ) p 2 = p 2 - (chartNumbers C m₁ m₂).k₂ := by
-  change rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ p) 2 = _
-  rw [rhoTwo_two, rhoZero_two, Numbers.c₀]
+    screwTwo C m₁ m₂ (σ := σ) p 2 = p 2 - (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₂ := by
+  change FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ p) 2 = _
+  rw [FilledPantsGeometryMoves.rhoTwo_two, FilledPantsGeometryMoves.rhoZero_two, FilledPantsGeometryOverlap.Numbers.c₀]
   ring
 
-theorem screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁) (j : ℕ) :
-    zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y) ∈ discOne D hθ₁ ∧
+theorem screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discOne D hθ₁) (j : ℕ) :
+    zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y) ∈ FilledPantsGeometryDomain.discOne D hθ₁ ∧
       Hyperbolic.coneDisc σ.vertexOne (zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y)) =
         exp (((-2 * (j : ℝ) * σ.θ₁ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexOne (zOf y) := by
   induction j with
   | zero => simpa using hy
   | succ j ih =>
     rw [Function.iterate_succ_apply', zOf_screwOne]
-    refine ⟨rot_mem_discOne D hθ₁ ih.1, ?_⟩
+    refine ⟨FilledPantsGeometryStable.rot_mem_discOne D hθ₁ ih.1, ?_⟩
     rw [coneDisc_rot_one (zOf_im_pos _), ih.2, ← mul_assoc, ← exp_add]
     congr 2
     push_cast
     ring
 
-theorem screwTwo_iter {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂) (j : ℕ) :
-    zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y) ∈ discTwo D hθ₂ ∧
+theorem screwTwo_iter {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discTwo D hθ₂) (j : ℕ) :
+    zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y) ∈ FilledPantsGeometryDomain.discTwo D hθ₂ ∧
       Hyperbolic.coneDisc σ.vertexTwo (zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y)) =
         exp (((-2 * (j : ℝ) * σ.θ₂ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y) := by
   induction j with
   | zero => simpa using hy
   | succ j ih =>
     rw [Function.iterate_succ_apply', zOf_screwTwo]
-    refine ⟨rot_mem_discTwo D hθ₂ ih.1, ?_⟩
+    refine ⟨FilledPantsGeometryStable.rot_mem_discTwo D hθ₂ ih.1, ?_⟩
     rw [coneDisc_rot_two (zOf_im_pos _), ih.2, ← mul_assoc, ← exp_add]
     congr 2
     push_cast
     ring
 
 include hp in
-theorem foldRel_screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁) (j : ℕ) :
-    FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-      (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y ((screwOne C m₁ m₂ (σ := σ))^[j] y) := by
+theorem foldRel_screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discOne D hθ₁) (j : ℕ) :
+    FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+      (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y ((screwOne C m₁ m₂ (σ := σ))^[j] y) := by
   induction j with
-  | zero => exact FoldRel.refl' (foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen (Or.inl (Or.inl (Or.inr hy)))
+  | zero => exact FilledPantsGeometryMoves.FoldRel.refl' (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen (Or.inl (Or.inl (Or.inr hy)))
   | succ j ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans (foldRel_screwOne C m₁ m₂ hk hp D hθ₁ hθ₂ (screwOne_iter C m₁ m₂ D hθ₁ hy j).1)
 
 include hp in
-theorem foldRel_screwTwo_iter {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂) (j : ℕ) :
-    FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-      (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y ((screwTwo C m₁ m₂ (σ := σ))^[j] y) := by
+theorem foldRel_screwTwo_iter {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discTwo D hθ₂) (j : ℕ) :
+    FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+      (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y ((screwTwo C m₁ m₂ (σ := σ))^[j] y) := by
   induction j with
-  | zero => exact FoldRel.refl' (foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen (Or.inr hy)
+  | zero => exact FilledPantsGeometryMoves.FoldRel.refl' (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen (Or.inr hy)
   | succ j ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans (foldRel_screwTwo C m₁ m₂ hk hp D hθ₁ hθ₂ (screwTwo_iter C m₁ m₂ D hθ₂ hy j).1)
 
 include hp in
-theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁) :
+theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discOne D hθ₁) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   have hθpos : 0 < σ.θ₁ := σ.θ₁_pos
-  obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₁ (p₁_ne_zero hθ₁)
+  obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₁ (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
     (arg (Hyperbolic.coneDisc σ.vertexOne (zOf y))) σ.θ₁
   obtain ⟨hd₁, hη₁⟩ := screwOne_iter C m₁ m₂ D hθ₁ hy j
   have hrel := foldRel_screwOne_iter C m₁ m₂ hk hp D hθ₁ hθ₂ hy j
@@ -309,23 +311,23 @@ theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ discOne
   have hβhi : β < σ.θ₁ := by rw [hβ]; nlinarith
   rcases le_or_gt 0 β with h0 | h0
   · refine ⟨y₁, Or.inl (mem_triangle_of_sector_one (zOf_im_pos _) ?_ hpol h0 hβhi.le), hrel⟩
-    linarith [re_of_mem_discOne D hθ₁ hd₁, σ.width_pos]
+    linarith [FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ hd₁, σ.width_pos]
   · refine ⟨gammaOne C m₁ m₂ (σ := σ) y₁, ?_,
       hrel.trans (foldRel_gammaOne_disc C m₁ m₂ hk D hθ₁ hθ₂ hd₁)⟩
     rw [zOf_gammaOne, refl_zero_mem_domain_iff]
     refine Or.inl (mem_triangle_of_sector_one (β := -β) (σ.refl_im_pos (zOf_im_pos _) 1) ?_ ?_
       (by linarith) (by linarith))
-    · linarith [re_of_mem_discOne D hθ₁ (refl_one_mem_discOne D hθ₁ hd₁), σ.width_pos]
+    · linarith [FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ (FilledPantsGeometryStable.refl_one_mem_discOne D hθ₁ hd₁), σ.width_pos]
     · rw [σ.coneDisc_vertexOne_refl_one]
       exact DifferentialGeometry.Analysis.Complex.conj_eq_norm_mul_exp_neg hpol
 
 include hp in
-theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂) :
+theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.discTwo D hθ₂) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   have hθpos : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
-  obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₂ (p₂_ne_zero hθ₂)
+  obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₂ (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
     (arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y))) 0
   obtain ⟨hd₁, hη₁⟩ := screwTwo_iter C m₁ m₂ D hθ₂ hy j
   have hrel := foldRel_screwTwo_iter C m₁ m₂ hk hp D hθ₁ hθ₂ hy j
@@ -346,7 +348,7 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
   rw [div_lt_iff₀ h2θ] at hlt
   have hβlo : 0 ≤ β := by rw [hβ]; nlinarith
   have hβhi : β < 2 * σ.θ₂ := by rw [hβ]; nlinarith
-  have hx := abs_lt.1 (re_of_mem_discTwo D hθ₂ hd₁)
+  have hx := abs_lt.1 (FilledPantsGeometryDomain.re_of_mem_discTwo D hθ₂ hd₁)
   have hW := σ.width_pos
   refine ⟨y₁, ?_, hrel⟩
   rcases le_or_gt β σ.θ₂ with h1 | h1
@@ -357,9 +359,9 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
     rw [xi_refl_zero]
     exact DifferentialGeometry.Analysis.Complex.exp_mul_conj_eq_norm_mul_exp hpol _
 
-theorem mem_cases_of_main {w : ℂ} (hw : w ∈ mainSet D hθ₁ hθ₂) :
-    w ∈ σ.domain ∨ (w ∈ patchOne D hθ₁ ∧ σ.refl 1 w ∈ σ.triangle) ∨
-      (w ∈ patchTwo D hθ₁ hθ₂ ∧ σ.refl 2 w ∈ σ.triangle) := by
+theorem mem_cases_of_main {w : ℂ} (hw : w ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂) :
+    w ∈ σ.domain ∨ (w ∈ FilledPantsGeometryDomain.patchOne D hθ₁ ∧ σ.refl 1 w ∈ σ.triangle) ∨
+      (w ∈ FilledPantsGeometryDomain.patchTwo D hθ₁ hθ₂ ∧ σ.refl 2 w ∈ σ.triangle) := by
   have hW := σ.width_pos
   rcases hw with ((h | h) | h) | h
   · exact Or.inl (Or.inl ⟨h.1, fun i => (h.2 i).le⟩)
@@ -419,12 +421,12 @@ theorem mem_cases_of_main {w : ℂ} (hw : w ∈ mainSet D hθ₁ hθ₂) :
         exact (div_pos (by linarith) (by positivity)).le
 
 include hj hp hc₁ hc₂ in
-theorem exists_foldRel_of_main {y : ModelCoordinates} (hy : zOf y ∈ mainSet D hθ₁ hθ₂) :
+theorem exists_foldRel_of_main {y : ModelCoordinates} (hy : zOf y ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   rcases mem_cases_of_main C m₁ m₂ D hθ₁ hθ₂ hy with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · exact ⟨y, h, FoldRel.refl' (foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen
+  · exact ⟨y, h, FilledPantsGeometryMoves.FoldRel.refl' (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen
       (Or.inl (Or.inl (Or.inl (Or.inl hy))))⟩
   · refine ⟨gammaOne C m₁ m₂ (σ := σ) y, ?_,
       foldRel_gammaOne_patch C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ h1⟩
@@ -437,49 +439,49 @@ theorem exists_foldRel_of_main {y : ModelCoordinates} (hy : zOf y ∈ mainSet D 
 
 include hj hp hc₁ hc₂ in
 theorem exists_foldRel_of_mirrorMain {y : ModelCoordinates}
-    (hy : zOf y ∈ mirrorSet σ (mainSet D hθ₁ hθ₂)) :
+    (hy : zOf y ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂)) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   rcases mem_cases_of_main C m₁ m₂ D hθ₁ hθ₂ hy.2 with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · exact ⟨y, refl_zero_mem_domain_iff.1 h, FoldRel.refl' (foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen
+  · exact ⟨y, refl_zero_mem_domain_iff.1 h, FilledPantsGeometryMoves.FoldRel.refl' (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen
       (Or.inl (Or.inl (Or.inl (Or.inr hy))))⟩
-  · have hzx : zOf (rhoOne σ (rhoZero (chartNumbers C m₁ m₂).c₀ y)) =
+  · have hzx : zOf (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y)) =
         σ.refl 1 (σ.refl 0 (zOf y)) := by
-      rw [zOf_rhoOne, zOf_rhoZero]
+      rw [FilledPantsGeometryMoves.zOf_rhoOne, FilledPantsGeometryMoves.zOf_rhoZero]
     have hrel := foldRel_gammaOne_patch C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂
-      (y := rhoOne σ (rhoZero (chartNumbers C m₁ m₂).c₀ y))
-      (by rw [hzx]; exact refl_one_mem_patchOne D hθ₁ h1)
+      (y := FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y))
+      (by rw [hzx]; exact FilledPantsGeometryStable.refl_one_mem_patchOne D hθ₁ h1)
     rw [gammaOne_inv] at hrel
     exact ⟨_, by rw [hzx]; exact Or.inl h2, hrel.symm⟩
-  · have hzx : zOf (rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ y)) =
+  · have hzx : zOf (FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y)) =
         σ.refl 2 (σ.refl 0 (zOf y)) := by
-      rw [zOf_rhoTwo σ _ _ (zOf_im_pos _), zOf_rhoZero]
+      rw [FilledPantsGeometryMoves.zOf_rhoTwo σ _ _ (zOf_im_pos _), FilledPantsGeometryMoves.zOf_rhoZero]
     have hrel := foldRel_gammaTwo C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂
-      (y := rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ y))
-      (by rw [hzx]; exact refl_two_mem_patchTwo D hθ₁ hθ₂ h1)
+      (y := FilledPantsGeometryMoves.rhoTwo σ (FilledPantsGeometryFold.chartNumbers C m₁ m₂).k₁ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y))
+      (by rw [hzx]; exact FilledPantsGeometryStable.refl_two_mem_patchTwo D hθ₁ hθ₂ h1)
     rw [gammaTwo_inv] at hrel
     exact ⟨_, by rw [hzx]; exact Or.inl h2, hrel.symm⟩
 
 include hp in
 theorem exists_foldRel_of_mirrorDiscOne {y : ModelCoordinates}
-    (hy : zOf y ∈ mirrorSet σ (discOne D hθ₁)) :
+    (hy : zOf y ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discOne D hθ₁)) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
-  have hzx : zOf (rhoOne σ (rhoZero (chartNumbers C m₁ m₂).c₀ y)) ∈ discOne D hθ₁ := by
-    rw [zOf_rhoOne, zOf_rhoZero]
-    exact refl_one_mem_discOne D hθ₁ hy.2
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+  have hzx : zOf (FilledPantsGeometryMoves.rhoOne σ (FilledPantsGeometryMoves.rhoZero (FilledPantsGeometryFold.chartNumbers C m₁ m₂).c₀ y)) ∈ FilledPantsGeometryDomain.discOne D hθ₁ := by
+    rw [FilledPantsGeometryMoves.zOf_rhoOne, FilledPantsGeometryMoves.zOf_rhoZero]
+    exact FilledPantsGeometryStable.refl_one_mem_discOne D hθ₁ hy.2
   have hrel := foldRel_gammaOne_disc C m₁ m₂ hk D hθ₁ hθ₂ hzx
   rw [gammaOne_inv] at hrel
   obtain ⟨y₀, hy₀, hrel₀⟩ := exists_foldRel_of_discOne C m₁ m₂ hk hp D hθ₁ hθ₂ hzx
   exact ⟨y₀, hy₀, hrel.symm.trans hrel₀⟩
 
 include hj hp hc₁ hc₂ in
-theorem exists_foldRel_domain {y : ModelCoordinates} (hy : y ∈ foldDomain C m₁ m₂ D hθ₁ hθ₂) :
+theorem exists_foldRel_domain {y : ModelCoordinates} (hy : y ∈ FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FilledPantsGeometryMoves.FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   rcases hy with (((h | h) | h) | h) | h
   · exact exists_foldRel_of_main C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ h
   · exact exists_foldRel_of_mirrorMain C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ h
@@ -489,8 +491,8 @@ theorem exists_foldRel_domain {y : ModelCoordinates} (hy : y ∈ foldDomain C m�
 
 end Reduce
 
-end Fold
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

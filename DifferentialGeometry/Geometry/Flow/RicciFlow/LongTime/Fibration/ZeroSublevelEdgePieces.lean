@@ -12,24 +12,22 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -43,15 +41,15 @@ namespace StageChainWithAdjustmentBound
 section Row
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem zero_slim_edge_pieces
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasis C.toChain)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.zero_slim_edge_pieces
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : Collapse.SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
-    (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
+    (hϑ : 100 * (Collapse.gafDerivativeBound + 1) * (1 + Collapse.gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
@@ -95,4 +93,4 @@ end Row
 
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +14,7 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
   DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -49,4 +49,4 @@ def deepenTruncation : HyperbolicTruncation H where
 
 end Assembly
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

@@ -11,26 +11,25 @@ public section
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff Topology BigOperators Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem contDiffAt_gSeqExt_chartDensity_mul_chartInvGram
-    (Φ : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
+    (Φ : Foundations.PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (k : ℕ) (a : P.M) (q : ℝ × E) (hqt : q.1 ∈ X.D.regular)
     (hqtarget : q.2 ∈ (extChartAt I a).target)
@@ -40,16 +39,16 @@ theorem contDiffAt_gSeqExt_chartDensity_mul_chartInvGram
         chartDensityOnE (gSeqExt Φ R bf hsrc k z.1) a z.2 *
           chartInvGramOnE (gSeqExt Φ R bf hsrc k z.1) a i j z.2) q := by
   let G : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun z i j => chartGramOnE (gSeqExt Φ R bf hsrc k z.1) a i j z.2
+    fun z i j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (gSeqExt Φ R bf hsrc k z.1) a i j z.2
   have hG : ContDiffAt ℝ ∞ G q := by
     apply contDiffAt_pi' fun i => contDiffAt_pi' fun j => ?_
     exact contDiffAt_gSeqExt_chartGramOnE_of_solution Φ k
-      (sourceFlow Φ k)
-      (isSolutionOn_sourceFlow Φ k (hsrc k) (htgt k))
+      (Solutions.sourceFlow Φ k)
+      (Solutions.isSolutionOn_sourceFlow Φ k (hsrc k) (htgt k))
       (fun _ _ _ _ => rfl) a i j q hqt hqtarget hqgrow
   have hdet : 0 < (G q).det :=
-    chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc k q.1) a
-      (extChartAt_symm_mem_trivializationAt_baseSet a hqtarget)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc k q.1) a
+      (Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a hqtarget)
   have hmain : ContDiffAt ℝ ∞
       (fun A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ =>
         Real.sqrt A.det • A⁻¹) (G q) :=
@@ -60,10 +59,10 @@ theorem contDiffAt_gSeqExt_chartDensity_mul_chartInvGram
       (fun z : ℝ × E => (Real.sqrt (G z).det • (G z)⁻¹) i j) q :=
     contDiffAt_pi.mp (contDiffAt_pi.mp hcomp i) j
   simpa only [G, chartDensityOnE, chartDensity, chartInvGramOnE, chartInvGramMatrix,
-    chartGramOnE_def, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul] using hentry
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul] using hentry
 
 theorem exists_contDiffOn_gSeqExt_positive_rank_one_decomposition_one_sub
-    (Φ : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
+    (Φ : Foundations.PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (k : ℕ) (a : P.M) (q : ℝ × E) (hqt : 1 - q.1 ∈ X.D.regular)
     (hqtarget : q.2 ∈ (extChartAt I a).target)
@@ -89,7 +88,7 @@ theorem exists_contDiffOn_gSeqExt_positive_rank_one_decomposition_one_sub
   have hpos (z : ℝ × E) (hz : z.2 ∈ (extChartAt I a).target) : (C z).PosDef := by
     exact (chartInvGramOnE_posDef (gSeqExt Φ R bf hsrc k (1 - z.1)) a hz).smul
       (chartDensity_pos (gSeqExt Φ R bf hsrc k (1 - z.1)) a
-        (extChartAt_symm_mem_trivializationAt_baseSet a hz))
+        (Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a hz))
   have hsymm : ∀ᶠ z in 𝓝 q, (C z).IsSymm := by
     filter_upwards [(continuous_snd.tendsto q).eventually
       ((isOpen_extChartAt_target a).mem_nhds hqtarget)] with z hz
@@ -111,4 +110,4 @@ theorem exists_contDiffOn_gSeqExt_positive_rank_one_decomposition_one_sub
   · intro z hz i j
     simpa only [← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply] using hrep z hz.1 i j
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields

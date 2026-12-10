@@ -20,12 +20,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u v w z
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (i : Fin T.components.count) (D : CompactCarrier.{u})
@@ -114,7 +114,7 @@ theorem transportComponentPatch_image (A : Set X) (hA : A ⊆ p.source) :
   · rintro ⟨b, ⟨a, ha, rfl⟩, rfl⟩
     exact ⟨a, ha, T.transportComponentPatch_apply i D e I p x hx hI a (hA ha)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 end
 end
 
@@ -125,7 +125,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u v w z
@@ -166,7 +166,7 @@ private theorem carrierCast_injective {K S : CompactCarrier.{u}} (h : K = S) :
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -181,7 +181,7 @@ theorem cutMap_eq_of_mem_interior {a b : T.cutCarrier.Carrier}
     exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint a).mp ha hb
   · exact Quotient.exact (T.reconstruction.injective he)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -241,7 +241,7 @@ private theorem boundaryTransportedPatch_native_interior (y : X) (hy : y ∈ p.s
   change T.cutCarrier.model.IsInteriorPoint (e (p y)).val at hb
   rwa [boundaryCanonicalRightDiffeomorph_apply] at hb
 
-variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+variable {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hrev : ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
     (boundaryPortLeftCollar C D hC hD E1)
@@ -382,7 +382,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
@@ -425,7 +425,7 @@ variable (C W D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
   (T1 : TorusPresentation N) (hcut1 : T1.cutCarrier = C.withBoundarySum W hC hW)
   (hcomp1 : (hcut1 ▸ T1.components) = rawBoundarySumComponents C W hC hW)
   (i1 : Fin T1.components.count) (hi1 : i1.val = 1)
-  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
   (hcut2 : T2.cutCarrier = N.withBoundarySum D hN hD)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N D hN hD)
   (i2 : Fin T2.components.count) (hi2 : i2.val = 0)
@@ -490,7 +490,7 @@ theorem nestedBoundarySpherePatch_full_source : (dQ).source = sphereSignedCollar
   (nestedBoundarySpherePatch_source C W D hC hW hD hN T1 hcut1 hcomp1 i1 hi1
     Q T2 hcut2 hcomp2 i2 hi2 d hs hI).trans hs
 
-theorem nestedBoundarySpherePatch_interior : (dQ).target ⊆ (NoCuts.carrier Q).interior :=
+theorem nestedBoundarySpherePatch_interior : (dQ).target ⊆ (Geometrization.carrier Q).interior :=
   T2.transportComponentPatch_interior i2 N
     (boundaryCanonicalLeftDiffeomorph N D hN hD T2.cutCarrier T2.components
       hcut2 hcomp2 i2 hi2) sphereSignedCollarModel
@@ -522,7 +522,7 @@ theorem nestedBoundarySpherePatch_apply (p : ClosureSphere.{u} × ℝ)
     ((congrArg T2.cutMap heLeft).trans (congrArg (fun y : N.Carrier => T2.cutMap
       (hcut2.symm ▸ (Sum.inl y : (N.withBoundarySum D hN hD).Carrier))) he1))
 
-variable (E1 : BoundaryTori C 1) (EW : BoundaryTori W 2)
+variable (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (EW : Geometrization.GraphPresentation.BoundaryTori W 2)
   (f1 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr1 : ReversesBoundaryOrientation (C.withBoundarySum W hC hW)
     (boundaryPortLeftCollar C W hC hW E1)
@@ -530,7 +530,7 @@ variable (E1 : BoundaryTori C 1) (EW : BoundaryTori W 2)
   (e1 : (boundaryPortPairing C W hC hW E1 EW f1 hr1).QuotientSpace ≃ₜ N.Carrier)
   (hsquare1 : ∀ a, e1 ((boundaryPortPairing C W hC hW E1 EW f1 hr1).quotientMap a) =
     T1.cutMap (hcut1.symm ▸ a))
-  (EN : BoundaryTori N 1) (ED : BoundaryTori D 1)
+  (EN : Geometrization.GraphPresentation.BoundaryTori N 1) (ED : Geometrization.GraphPresentation.BoundaryTori D 1)
   (f2 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr2 : ReversesBoundaryOrientation (N.withBoundarySum D hN hD)
     (boundaryPortLeftCollar N D hN hD EN)

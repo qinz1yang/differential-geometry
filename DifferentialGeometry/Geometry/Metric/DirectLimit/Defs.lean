@@ -14,7 +14,7 @@ universe u uE uH
 
 namespace DifferentialGeometry
 
-open Set Topology
+open Set _root_.Topology
 open scoped Manifold ContDiff
 
 namespace SmoothSeqSystem

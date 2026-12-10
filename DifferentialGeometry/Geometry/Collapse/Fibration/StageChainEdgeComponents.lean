@@ -12,18 +12,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -39,11 +39,11 @@ theorem eventually_replacement_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ :
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -66,7 +66,7 @@ theorem eventually_replacement_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ :
           j ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 1 ∧
           ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
             Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-            Nonempty (@KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
               ((mY i).rescale (ρY j)⁻¹ (inv_pos.mpr (hρY j))) _ j (WithLp.toLp 2 ((0 : ℝ), z))
                 (βY 1))) ∧
           ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
@@ -130,11 +130,11 @@ theorem eventually_compact_edgePiece_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} 
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -238,11 +238,11 @@ theorem eventually_fourPieces_cover_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),

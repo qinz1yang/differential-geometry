@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,8 +33,8 @@ section Model
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -90,9 +90,9 @@ theorem perturbed_projection_estimate (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall 
           let _ := O.cs
           LinearMap.range (mvfderiv 𝓘(ℝ, E3)
               (fun q => O.ambient ((gafStageQ L Z st).starProjection (f q))) p).toLinearMap =
-            actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
+            DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
               (O.p ⟨(gafStageQ L Z st).starProjection (f p), hy⟩) ∧
-          Module.finrank ℝ (actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
+          Module.finrank ℝ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
             (O.p ⟨(gafStageQ L Z st).starProjection (f p), hy⟩)) = gafStageDim st) := by
   have hεa := O.eps_pos
   have hpst : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -142,8 +142,8 @@ section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -220,9 +220,9 @@ theorem adjustment_error_budget
           LinearMap.range (mvfderiv 𝓘(ℝ, E3)
               (fun q => O.ambient ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
                 (f q))) p).toLinearMap =
-            actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
+            DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
               (O.p ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (f p), hy⟩) ∧
-          Module.finrank ℝ (actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
+          Module.finrank ℝ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
             (O.p ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (f p), hy⟩)) =
             gafStageDim st) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
@@ -277,8 +277,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC

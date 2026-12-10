@@ -13,20 +13,18 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.SingularPair
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 def ClosedThreeManifoldFundamentalClassRealizationInput : Prop :=
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [T2Space M] [CompactSpace M] (o : TangentOrientationSection M),
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    [T2Space M] [CompactSpace M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M),
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
 
 def ClosedThreeManifoldFundamentalClassLocalizationInjective : Prop :=
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
     [T2Space M] [CompactSpace M],
     Function.Injective (fun w : IntegralHomology M 3 =>
       fun x : M => absoluteToRelative M ({x}ᶜ) 3 w)
@@ -34,8 +32,8 @@ def ClosedThreeManifoldFundamentalClassLocalizationInjective : Prop :=
 theorem exists_unique_fundamentalClass_of_realizationInput_of_localizationInjective
     (h : ClosedThreeManifoldFundamentalClassRealizationInput.{u})
     (hinj : ClosedThreeManifoldFundamentalClassLocalizationInjective.{u})
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [T2Space M] [CompactSpace M] (o : TangentOrientationSection M) :
+    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    [T2Space M] [CompactSpace M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
   (ThreeManifold.exists_unique_fundamentalClass_iff_exists_and_injective_localization o).mpr
@@ -43,21 +41,21 @@ theorem exists_unique_fundamentalClass_of_realizationInput_of_localizationInject
 
 theorem realizationInput_connected_of_connectingInput
     (h : ClosedThreeManifoldFundamentalClassConnectingInput.{u})
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : TangentOrientationSection M) :
+    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
   (exists_unique_fundamentalClass_of_connectingInput h M (Classical.arbitrary M) o).exists
 
 theorem realizationInput_connected_of_connectingVanishing_of_localClassTransport
     (hδ : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [ConnectedSpace M] (x₀ : M),
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [ConnectedSpace M] (x₀ : M),
       integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (htransport : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [ConnectedSpace M] (o : TangentOrientationSection M),
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [ConnectedSpace M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M),
       ThreeManifold.localClassTransport o)
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [ConnectedSpace M] (o : TangentOrientationSection M) :
+    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    [ConnectedSpace M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
   ThreeManifold.exists_fundamentalClass_of_local_realization_at o
@@ -69,7 +67,7 @@ theorem realizationInput_connected_of_connectingVanishing_of_localClassTransport
 
 theorem localizationInjective_of_forall_exists_injective
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M],
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M],
       ∃ x : M, Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :
     ClosedThreeManifoldFundamentalClassLocalizationInjective.{u} :=
   fun M _ _ _ _ _ w w' hww =>
@@ -86,16 +84,16 @@ theorem localizationInjective_sphereThree :
 theorem localizationInjective_threeSpace :
     Function.Injective (fun w : IntegralHomology ThreeSpace 3 =>
       fun x : ThreeSpace => absoluteToRelative ThreeSpace ({x}ᶜ) 3 w) :=
-  DifferentialGeometry.Topology.SingularPair.localizationInjective_of_subsingleton_topHomology ThreeManifold.subsingleton_integralHomology_three_threeSpace
+  DifferentialGeometry.Topology.Homology.Punctures.localizationInjective_of_subsingleton_topHomology ThreeManifold.subsingleton_integralHomology_three_threeSpace
 
-theorem existsFundamentalClassAt_sphereThree (o : TangentOrientationSection SphereThree) :
+theorem existsFundamentalClassAt_sphereThree (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection SphereThree) :
     ThreeManifold.existsFundamentalClassAt o sphereThreeNorth :=
   (absoluteToRelative_punctured_threeSphere_bijective sphereThreeNorth).2
     (localOrientationClass o sphereThreeNorth)
 
 theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator
     (hgen : ThreeManifold.euclideanStandardSimplexClassGenerator.{0})
-    (o : TangentOrientationSection ThreeSpace) :
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection ThreeSpace) :
     ¬ (∃ z : IntegralHomology ThreeSpace 3, ∀ x : ThreeSpace,
       absoluteToRelative ThreeSpace ({x}ᶜ) 3 z = localOrientationClass o x) := by
   rintro ⟨z, hz⟩

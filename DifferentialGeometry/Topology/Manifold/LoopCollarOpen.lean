@@ -55,7 +55,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 
 instance instChartedTorusLine : ChartedSpace ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) (Torus × ℝ) :=
   inferInstanceAs (ChartedSpace (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1))

@@ -25,17 +25,16 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
   {p y : M} {alpha a : ℝ} {W : Set M}
 
 private theorem SpatialNeck.image_slab_subset_of_ball_subset
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     {V : Set M}
     (hball : riemannianBallOf g y (1000 / Real.sqrt (metricScalarAt g y)) ⊆ V) :
@@ -208,9 +207,9 @@ private theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
     by linarith only [hz.2.2]⟩, rfl⟩
 
 
-private structure StaticStoppedCap (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) where
+private structure StaticStoppedCap (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (eps : ℝ) where
   region : Set M
-  cap : CapCore region
+  cap : DifferentialGeometry.Topology.ThreeManifold.CapCore region
   point : M
   neck : SpatialNeck g eps point
   level : ℝ
@@ -218,20 +217,20 @@ private structure StaticStoppedCap (g : SmoothRiemannianMetric Topology.Manifold
   frontier_eq : frontier region = range (fun q : Sphere 2 => neck.map (q, level))
   stopped : ¬ Nonempty (SpatialNeck g eps (neck.map (neck.center, level)))
 
-private def StaticStoppedCap.center {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} (T : StaticStoppedCap g eps) : M :=
+private def StaticStoppedCap.center {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} (T : StaticStoppedCap g eps) : M :=
   T.neck.map (T.neck.center, T.level)
 
 private theorem static_cap_frontier_nested_or_cover
     [PreconnectedSpace M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {W U : Set M}
-    (old : CapCore W) {p : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {W U : Set M}
+    (old : DifferentialGeometry.Topology.ThreeManifold.CapCore W) {p : M}
     (nk : SpatialNeck g eps p) {level : ℝ} (hlevel : |level| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, level)))
-    (hmake : ∃ K : Set M, Nonempty (CapCore K) ∧ IsCompact K ∧
+    (hmake : ∃ K : Set M, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ IsCompact K ∧
       closure (interior K) = K ∧ frontier K = range (fun q : Sphere 2 => nk.map (q, level)) ∧
       K ⊆ interior U) :
     W ⊆ interior U ∨
-      ∃ K : Set M, Nonempty (CapCore K) ∧ K ∩ W = frontier W ∧
+      ∃ K : Set M, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ∩ W = frontier W ∧
         frontier K = frontier W ∧ W ∪ K = univ := by
   obtain ⟨K, hKcap, hKcompact, hKreg, hKfront, hKU⟩ := hmake
   have hW := old.closure_interior_carrier
@@ -274,16 +273,16 @@ private theorem static_cap_frontier_nested_or_cover
 theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M),
         (∀ x : M, ¬ Nonempty (SpatialNeck g eps x) →
           ∃ (K : CompactDomain M) (v : M) (nk : SpatialNeck g eps v) (a : ℝ),
-            0 < metricScalarAt g x ∧ Nonempty (CapCore K.carrier) ∧ |a| ≤ 4 ∧
+            0 < metricScalarAt g x ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |a| ≤ 4 ∧
             frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
             riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior K.carrier) →
         (∀ x : M, Nonempty (SpatialNeck g eps x)) ∨
           ∃ (K L : Set M) (p : M) (neck : SpatialNeck g eps p) (level : ℝ),
-            Nonempty (CapCore K) ∧ Nonempty (CapCore L) ∧ |level| ≤ 4 ∧
+            Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore L) ∧ |level| ≤ 4 ∧
             frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             L ∩ K = frontier K ∧ frontier L = frontier K ∧ K ∪ L = univ := by
   classical
@@ -313,7 +312,7 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
       (hsmall.trans (by norm_num) : eps ≤ 1 / 8646) T.neck.center T.bound rfl hball
     have hlevel : |T.level| < eps⁻¹ := T.bound.trans_lt
       ((lt_inv_comm₀ (by norm_num) T.neck.eps_pos).mpr (by linarith [T.neck.eps_small]))
-    have hfill := CapCore.exists_cap_core_side_of_sphere_embedding hcU.some
+    have hfill := DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hcU.some
       (fun q : Sphere 2 => T.neck.map (q, T.level)) (T.neck.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩

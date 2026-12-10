@@ -130,7 +130,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def upperDisc (S : Set ℂ) : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ ∀ c ∈ S, 1 / 2 < ‖u - c‖}
 
@@ -1011,4 +1011,4 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

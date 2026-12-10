@@ -16,10 +16,10 @@ namespace Geometry
 namespace Curvature
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -31,8 +31,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem minSmoothness_two_le_infty : minSmoothness ℝ 2 ≤ (∞ : ℕ∞ω) := by
   rw [show minSmoothness ℝ 2 = (2 : ℕ∞ω) from by norm_num [minSmoothness_of_isRCLikeNormedField]]
@@ -45,11 +45,11 @@ private theorem second_jet_apply_add_left
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a a' b c d : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         ![a + a', b] c d =
-      iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![a, b] c d +
-        iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+        iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![a', b] c d := by
   rw [iteratedFDeriv_two_apply, iteratedFDeriv_two_apply, iteratedFDeriv_two_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_add, add_apply]
@@ -61,11 +61,11 @@ private theorem second_jet_apply_add_right
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a b b' c d : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         ![a, b + b'] c d =
-      iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![a, b] c d +
-        iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+        iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![a, b'] c d := by
   rw [iteratedFDeriv_two_apply, iteratedFDeriv_two_apply, iteratedFDeriv_two_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_add, add_apply]
@@ -77,10 +77,10 @@ private theorem second_jet_apply_symm
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a b c d : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, b] c d =
-      iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, b] c d =
+      iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         ![b, a] c d := by
-  have hsym : IsSymmSndFDerivAt ℝ (intrinsicFrameMetric (I := I) g hEnorm p) 0 :=
+  have hsym : IsSymmSndFDerivAt ℝ (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 :=
     (intrinsicFrameMetric_contDiff (I := I) g hEnorm p).contDiffAt.isSymmSndFDerivAt
       minSmoothness_two_le_infty
   rw [IsSymmSndFDerivAt.iteratedFDeriv_cons (hf := hsym)]
@@ -92,9 +92,9 @@ private theorem second_jet_apply_swap_last
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a c d : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
-      iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] d c := by
-  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
+      iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] d c := by
+  set F := Coordinates.intrinsicFrameMetric (I := I) g hEnorm p with hF
   have hG : ContDiff ℝ ∞ F :=
     intrinsicFrameMetric_contDiff (I := I) g hEnorm p
   have hGc : ContDiff ℝ ∞ (fun z : E => F z c) :=
@@ -118,8 +118,8 @@ private theorem second_jet_apply_swap_last
           (u := d) (m := ![a, a]) (by norm_cast)))
   have hfun : (fun z : E => F z c d) = (fun z : E => F z d c) := by
     funext z
-    change intrinsicFrameMetric (I := I) g hEnorm p z c d =
-      intrinsicFrameMetric (I := I) g hEnorm p z d c
+    change Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z c d =
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z d c
     rw [intrinsicFrameMetric_apply (I := I) g hEnorm p z c d,
       intrinsicFrameMetric_apply (I := I) g hEnorm p z d c]
     exact g.symm _ _ _
@@ -141,7 +141,7 @@ private theorem second_jet_diag
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a c : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c c =
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c c =
       -(2 / 3 : ℝ) * g.inner p
         (riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p c) (normalFrame (I := I) g p a)
@@ -177,13 +177,13 @@ private theorem second_jet_diag_last
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a c d : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
       -(2 / 3 : ℝ) * g.inner p
         (riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p c) (normalFrame (I := I) g p a)
           (normalFrame (I := I) g p a))
         (normalFrame (I := I) g p d) := by
-  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  set F := Coordinates.intrinsicFrameMetric (I := I) g hEnorm p with hF
   let B₁ : LinearMap.BilinForm ℝ E :=
     LinearMap.mk₂ ℝ (fun x y => iteratedFDeriv ℝ 2 F 0 ![a, a] x y)
       (by intro x y z; simp only [map_add, add_apply])
@@ -229,7 +229,7 @@ theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) (u v x y : E) :
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v] x y =
+    iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v] x y =
       -(1 / 3 : ℝ) *
         (g.inner p
             (riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p
@@ -241,7 +241,7 @@ theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
               (normalFrame (I := I) g p x) (normalFrame (I := I) g p v)
               (normalFrame (I := I) g p u))
             (normalFrame (I := I) g p y)) := by
-  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  set F := Coordinates.intrinsicFrameMetric (I := I) g hEnorm p with hF
   let B₁ : LinearMap.BilinForm ℝ E :=
     LinearMap.mk₂ ℝ (fun a b => iteratedFDeriv ℝ 2 F 0 ![a, b] x y)
       (by
@@ -304,10 +304,10 @@ theorem metricRm04StandardAt_normalFrame_add_eq_second_jet
       + metricRm04StandardAt (I := I) g p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p v)
         (normalFrame (I := I) g p u) (normalFrame (I := I) g p y)
-      = -3 * iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      = -3 * iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![u, v] x y := by
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-    DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   simp only [g.symm p (normalFrame (I := I) g p y)]
   rw [iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp (I := I) g hEnorm p u v x y]
   rw [show riemannOp (leviCivitaConnection (I := I) g) p
@@ -330,7 +330,7 @@ theorem metricRm04StandardAt_normalFrame_self_eq_second_jet
     metricRm04StandardAt (I := I) g p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p u)
         (normalFrame (I := I) g p u) (normalFrame (I := I) g p x)
-      = -(3 / 2 : ℝ) * iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      = -(3 / 2 : ℝ) * iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![u, u] x x := by
   have h := metricRm04StandardAt_normalFrame_add_eq_second_jet (I := I) g hEnorm p u u x x
   rw [show metricRm04StandardAt (I := I) g p
@@ -351,13 +351,13 @@ theorem abs_metricRm04StandardAt_normalFrame_self_le_of_second_jet_bound
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) (C : ℝ) (u x : E)
-    (hC : ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C) :
+    (hC : ‖iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C) :
     |metricRm04StandardAt (I := I) g p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p u)
         (normalFrame (I := I) g p u) (normalFrame (I := I) g p x)|
       ≤ (3 / 2 : ℝ) * C * ‖u‖ ^ 2 * ‖x‖ ^ 2 := by
   rw [metricRm04StandardAt_normalFrame_self_eq_second_jet (I := I) g hEnorm p u x]
-  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  set F := Coordinates.intrinsicFrameMetric (I := I) g hEnorm p with hF
   have hC' : ‖iteratedFDeriv ℝ 2 F 0‖ ≤ C := hC
   have hm : ‖iteratedFDeriv ℝ 2 F 0 ![u, u]‖
       ≤ C * (‖u‖ * ‖u‖) := by
@@ -416,7 +416,7 @@ theorem iteratedDeriv_two_intrinsicFrameGram_eq_riemannOp
           (normalFrame (I := I) g p u) (normalFrame (I := I) g p u))
         (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i)) := by
   let e : E := (stdOrthonormalBasis ℝ E) i
-  let F : E → ℝ := fun z => intrinsicFrameMetric (I := I) g hEnorm p z e e
+  let F : E → ℝ := fun z => Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z e e
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
   have hF : ContDiff ℝ ∞ F :=
     (hmetric.clm_apply (contDiff_const : ContDiff ℝ ∞ (fun _ : E => e))).clm_apply
@@ -446,10 +446,10 @@ theorem iteratedDeriv_two_intrinsicFrameGram_eq_riemannOp
         (fun _ : Fin 2 => (1 : ℝ)) =
         iteratedFDeriv ℝ 2 F 0 (fun _ : Fin 2 => u) :=
       happ.trans hrhs
-    _ = iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    _ = iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           ![u, u] e e := by
       rw [show iteratedFDeriv ℝ 2 F 0 (fun _ : Fin 2 => u) =
-          iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+          iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
             (fun _ : Fin 2 => u) e e from ?_]
       · rw [htuple]
       · rw [iteratedFDeriv_clm_apply_const_apply
@@ -484,8 +484,8 @@ private theorem metricRm04StandardAt_pair_swap
     (X Y Z W : TangentSpace I p) :
     metricRm04StandardAt (I := I) g p Z W X Y =
       metricRm04StandardAt (I := I) g p X Y Z W := by
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-    DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   exact (g.symm p Y (riemannOp (leviCivitaConnection (I := I) g) p Z W X)).trans
     ((riemannOp_inner_pair_symm (I := I) g p Z W X Y).trans
       (g.symm p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W))
@@ -507,8 +507,8 @@ private theorem metricRm04StandardAt_swap_last
   have hmain : g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W =
       -g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y W) Z :=
     eq_neg_of_add_eq_zero_left hsum
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-    DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
     hswap, g.symm p W (riemannOp (leviCivitaConnection (I := I) g) p X Y Z)]
   linarith only [hmain]
 
@@ -519,8 +519,8 @@ private theorem metricRm04StandardAt_swap_first
     (X Y Z W : TangentSpace I p) :
     metricRm04StandardAt (I := I) g p Y X Z W =
       -metricRm04StandardAt (I := I) g p X Y Z W := by
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-    DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   have h := riemannOp_swap (leviCivitaConnection (I := I) g) p X Y Z
   rw [h]
   simp only [map_neg, neg_neg]
@@ -532,7 +532,7 @@ private theorem inner_riemannOp_eq_metricRm04StandardAt
     (X Y Z W : TangentSpace I p) :
     g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W =
       metricRm04StandardAt (I := I) g p X Y Z W := by
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   exact g.symm p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W
 
 omit [T2Space (TangentBundle I M)] in
@@ -544,8 +544,8 @@ theorem metricRm04StandardAt_normalFrame_eq_second_jet
     metricRm04StandardAt (I := I) g p
         (normalFrame (I := I) g p a) (normalFrame (I := I) g p b)
         (normalFrame (I := I) g p c) (normalFrame (I := I) g p d)
-      = iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c
-        - iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d := by
+      = iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c
+        - iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d := by
   have h1 := iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp (I := I) g hEnorm p b c a d
   rw [inner_riemannOp_eq_metricRm04StandardAt, inner_riemannOp_eq_metricRm04StandardAt] at h1
   have h2 := iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp (I := I) g hEnorm p d b a c
@@ -560,8 +560,8 @@ theorem metricRm04StandardAt_normalFrame_eq_second_jet
   set A3 := metricRm04StandardAt (I := I) g p
     (normalFrame (I := I) g p a) (normalFrame (I := I) g p d)
     (normalFrame (I := I) g p b) (normalFrame (I := I) g p c) with hA3
-  set H1 := iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d with hH1
-  set H2 := iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c with hH2
+  set H1 := iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d with hH1
+  set H2 := iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c with hH2
   have hBianchi : A2 + A1 + A3 = 0 := by
     have hF := firstBianchiAt_metricRm04At (I := I) g p
       (normalFrame (I := I) g p a) (normalFrame (I := I) g p c)
@@ -598,14 +598,14 @@ theorem abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) {C : ℝ}
-    (hC : ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C)
+    (hC : ‖iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C)
     (a b c d : E) :
     |metricRm04StandardAt (I := I) g p
         (normalFrame (I := I) g p a) (normalFrame (I := I) g p b)
         (normalFrame (I := I) g p c) (normalFrame (I := I) g p d)|
       ≤ 2 * C * ‖a‖ * ‖b‖ * ‖c‖ * ‖d‖ := by
   rw [metricRm04StandardAt_normalFrame_eq_second_jet (I := I) g hEnorm p a b c d]
-  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  set F := Coordinates.intrinsicFrameMetric (I := I) g hEnorm p with hF
   have hC' : ‖iteratedFDeriv ℝ 2 F 0‖ ≤ C := hC
   have hb : ∀ u v x y : E,
       |iteratedFDeriv ℝ 2 F 0 ![u, v] x y|
@@ -678,8 +678,8 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) {C : ℝ}
-    (hC : ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C) :
-    CheegerGromovCompactness.curvDerivNorm (I := I) 0 g p ≤
+    (hC : ‖iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0‖ ≤ C) :
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) 0 g p ≤
       2 * (Module.finrank ℝ E : ℝ) ^ 2 * C := by
   classical
   have hC0 : 0 ≤ C := le_trans (norm_nonneg _) hC
@@ -694,23 +694,23 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
     intro i j
     rw [hbasis i, hbasis j, normalFrame_inner]
     exact OrthonormalBasis.inner_eq_ite (stdOrthonormalBasis ℝ E) i j
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g p basis
-      (Tensor0SBundle.identityInvMetric (Idx := Fin (Module.finrank ℝ E))) :=
-    Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
-  rw [CheegerGromovCompactness.curvDerivNorm, CheegerGromovCompactness.curvDerivNormSq]
-  refine (Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound (I := I) g p 4
-    basis hinv (CheegerGromovCompactness.curvCovDeriv (I := I) (M := M) g 0 p) (2 * C)
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g p basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ E))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+  rw [CurvatureOperator.Derivatives.curvDerivNorm, CurvatureOperator.Derivatives.curvDerivNormSq]
+  refine (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_card_of_component_bound (I := I) g p 4
+    basis hinv (CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g 0 p) (2 * C)
     (mul_nonneg zero_le_two hC0) ?_).trans_eq
       (normalFrame_second_jet_sqrt_card (Module.finrank ℝ E) C)
   intro slots
-  rw [Tensor0SBundle.component0S_apply,
+  rw [TensorField.Coordinates.component0S_apply,
     normalFrame_second_jet_vec4_eta (I := I) p (fun a => basis (slots a)),
-    CheegerGromovCompactness.curvZero_apply]
+    CurvatureOperator.Derivatives.curvZero_apply]
   simp only [hbasis]
   have h := abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound (I := I) g hEnorm p hC
     ((stdOrthonormalBasis ℝ E) (slots 0)) ((stdOrthonormalBasis ℝ E) (slots 1))
     ((stdOrthonormalBasis ℝ E) (slots 2)) ((stdOrthonormalBasis ℝ E) (slots 3))
-  simpa only [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
+  simpa only [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp,
     OrthonormalBasis.norm_eq_one, mul_one] using h
 
 end Curvature

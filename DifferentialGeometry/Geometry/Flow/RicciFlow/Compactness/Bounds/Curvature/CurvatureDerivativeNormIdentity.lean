@@ -22,14 +22,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature
+
 
 open scoped _root_.Manifold ContDiff
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -42,16 +41,16 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem curvNormSq_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (k : Nat) (t : Real) (x : M) :
-    curvDerivNormSq (I := I) (M := M) k (S.metric t) x =
+    CurvatureOperator.Derivatives.curvDerivNormSq (I := I) (M := M) k (S.metric t) x =
       nablaKRm04NormSqIntrinsic (I := I) S k t x := by
   classical
-  unfold curvDerivNormSq nablaKRm04NormSqIntrinsic
-  rw [curvCovDeriv_normSq_eq (I := I) (M := M) (S.metric t) k x]
+  unfold CurvatureOperator.Derivatives.curvDerivNormSq nablaKRm04NormSqIntrinsic
+  rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq (I := I) (M := M) (S.metric t) k x]
   exact congrArg
     (fun A => normSq0S (I := I) (S.metric t) x (4 + k) (A x))
-    (nablaKRm_eq_iterCov (I := I) S t k).symm
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov (I := I) S t k).symm
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature

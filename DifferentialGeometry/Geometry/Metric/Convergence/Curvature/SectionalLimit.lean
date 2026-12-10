@@ -12,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm
   mapDerivNorm_nonneg tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 section
 
@@ -37,27 +37,27 @@ theorem coefficientGram_apply (b : E → E →L[ℝ] E →L[ℝ] ℝ) (w : E)
     coefficientGram b w l m = b w (chartModelBasis E l) (chartModelBasis E m) :=
   rfl
 
-def jetRm04 (p : MatJet E (Module.finrank ℝ E)) (X Y Z W : E) : ℝ :=
+def jetRm04 (p : Curvature.Coordinates.MetricJet.MatJet E (Module.finrank ℝ E)) (X Y Z W : E) : ℝ :=
   ∑ i, ∑ j, ∑ k, ∑ l, (chartModelBasis E).repr X i * (chartModelBasis E).repr Y j *
     (chartModelBasis E).repr Z k * (chartModelBasis E).repr W l *
-      ∑ l', p.1 l l' * jetRiemann (chartModelBasis E) p k i j l'
+      ∑ l', p.1 l l' * Curvature.Coordinates.MetricJet.jetRiemann (chartModelBasis E) p k i j l'
 
 def coefficientRm04 (b : E → E →L[ℝ] E →L[ℝ] ℝ) (w X Y Z W : E) : ℝ :=
-  jetRm04 (jet2 (coefficientGram b) w) X Y Z W
+  jetRm04 (Analysis.jet2 (coefficientGram b) w) X Y Z W
 
 theorem coefficientRm04_eq_sum (b : E → E →L[ℝ] E →L[ℝ] ℝ) (w X Y Z W : E) :
     coefficientRm04 b w X Y Z W =
       ∑ i, ∑ j, ∑ k, ∑ l, (chartModelBasis E).repr X i * (chartModelBasis E).repr Y j *
         (chartModelBasis E).repr Z k * (chartModelBasis E).repr W l *
           ∑ l', coefficientGram b w l l' *
-            jetRiemann (chartModelBasis E) (jet2 (coefficientGram b) w) k i j l' :=
+            Curvature.Coordinates.MetricJet.jetRiemann (chartModelBasis E) (Analysis.jet2 (coefficientGram b) w) k i j l' :=
   rfl
 
-theorem jetRm04_eq_sectional_order (p : MatJet E (Module.finrank ℝ E)) (v u : E) :
+theorem jetRm04_eq_sectional_order (p : Curvature.Coordinates.MetricJet.MatJet E (Module.finrank ℝ E)) (v u : E) :
     jetRm04 p v u u v =
       ∑ i, ∑ j, ∑ k, ∑ l, (chartModelBasis E).repr v l * (chartModelBasis E).repr u i *
         (chartModelBasis E).repr v j * (chartModelBasis E).repr u k *
-          ∑ m, p.1 l m * jetRiemann (chartModelBasis E) p i j k m := by
+          ∑ m, p.1 l m * Curvature.Coordinates.MetricJet.jetRiemann (chartModelBasis E) p i j k m := by
   unfold jetRm04
   conv_rhs => rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -113,20 +113,20 @@ private theorem det_coefficientGram_ne_zero {b : E → E →L[ℝ] E →L[ℝ] �
     exact hall i
   exact absurd hinner (ne_of_gt (hpos v hvne))
 
-theorem contDiffAt_jetRm04 {p₀ : MatJet E (Module.finrank ℝ E)}
+theorem contDiffAt_jetRm04 {p₀ : Curvature.Coordinates.MetricJet.MatJet E (Module.finrank ℝ E)}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (X Y Z W : E) :
-    ContDiffAt ℝ ∞ (fun p : MatJet E (Module.finrank ℝ E) => jetRm04 p X Y Z W) p₀ := by
+    ContDiffAt ℝ ∞ (fun p : Curvature.Coordinates.MetricJet.MatJet E (Module.finrank ℝ E) => jetRm04 p X Y Z W) p₀ := by
   unfold jetRm04
   refine ContDiffAt.sum (fun i _ => ?_)
   refine ContDiffAt.sum (fun j _ => ?_)
   refine ContDiffAt.sum (fun k _ => ?_)
   refine ContDiffAt.sum (fun l _ => ?_)
   refine contDiffAt_const.mul (ContDiffAt.sum (fun l' _ => ?_))
-  exact (contDiff_jetVal l l').contDiffAt.mul (contDiffAt_jetRiemann _ hp₀ k i j l')
+  exact (Curvature.Coordinates.MetricJet.contDiff_jetVal l l').contDiffAt.mul (Curvature.Coordinates.MetricJet.contDiffAt_jetRiemann _ hp₀ k i j l')
 
 omit [FiniteDimensional ℝ E] in
 theorem jet2_congr_of_eventuallyEq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f g : E → F} {w : E} (h : f =ᶠ[𝓝 w] g) : jet2 f w = jet2 g w := by
+    {f g : E → F} {w : E} (h : f =ᶠ[𝓝 w] g) : Analysis.jet2 f w = Analysis.jet2 g w := by
   have h1 : (fun y => fderiv ℝ f y) =ᶠ[𝓝 w] (fun y => fderiv ℝ g y) :=
     h.eventuallyEq_nhds.mono fun y hy => hy.fderiv_eq
   exact Prod.ext h.eq_of_nhds (Prod.ext h.fderiv_eq h1.fderiv_eq)
@@ -171,7 +171,7 @@ theorem mapCPConvergenceOn_comp_clm {U D : Set E} (hU : IsOpen U) (hDU : D ⊆ U
 theorem tendsto_jet2_of_mapCPConvergenceOn {U D : Set E} (hU : IsOpen U) (hDU : D ⊆ U)
     {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ 2 (f i) U)
     (hf₀ : ContDiffOn ℝ 2 f₀ U) (hconv : MapCPConvergenceOn D 2 f f₀) {w : E} (hw : w ∈ D) :
-    Tendsto (fun i => jet2 (f i) w) atTop (𝓝 (jet2 f₀ w)) := by
+    Tendsto (fun i => Analysis.jet2 (f i) w) atTop (𝓝 (Analysis.jet2 f₀ w)) := by
   have hwU : U ∈ 𝓝 w := hU.mem_nhds (hDU hw)
   have hdU (i : ℕ) (y : E) (hy : y ∈ U) : DifferentiableAt ℝ (f i) y :=
     ((hf i).contDiffAt (hU.mem_nhds hy)).differentiableAt (by norm_num)
@@ -223,8 +223,8 @@ private theorem tendsto_jet2_coefficientGram_of_mapCPConvergenceOn {U D : Set E}
     (hDU : D ⊆ U) {B : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ∀ i, ContDiffOn ℝ 2 (B i) U) (hb : ContDiffOn ℝ 2 b U)
     (hconv : MapCPConvergenceOn D 2 B b) {w : E} (hw : w ∈ D) :
-    Tendsto (fun i => jet2 (coefficientGram (B i)) w) atTop
-      (𝓝 (jet2 (coefficientGram b) w)) :=
+    Tendsto (fun i => Analysis.jet2 (coefficientGram (B i)) w) atTop
+      (𝓝 (Analysis.jet2 (coefficientGram b) w)) :=
   tendsto_jet2_of_mapCPConvergenceOn hU hDU (fun i => contDiffOn_coefficientGram (hB i))
     (contDiffOn_coefficientGram hb)
     (mapCPConvergenceOn_comp_clm hU hDU hB hb (coefficientGramCLM E) hconv) hw
@@ -236,24 +236,24 @@ theorem tendsto_coefficientRm04_of_mapCPConvergenceOn {U D : Set E} (hU : IsOpen
     (hpos : ∀ v : E, v ≠ 0 → 0 < b w v v) (X Y Z W : E) :
     Tendsto (fun i => coefficientRm04 (B i) w X Y Z W) atTop
       (𝓝 (coefficientRm04 b w X Y Z W)) := by
-  have hdet : (Matrix.of (jet2 (coefficientGram b) w).1).det ≠ 0 :=
+  have hdet : (Matrix.of (Analysis.jet2 (coefficientGram b) w).1).det ≠ 0 :=
     det_coefficientGram_ne_zero hpos
   exact ((contDiffAt_jetRm04 hdet X Y Z W).continuousAt.tendsto).comp
     (tendsto_jet2_coefficientGram_of_mapCPConvergenceOn hU hDU hB hb hconv hw)
 
 end
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 open Set Filter
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -295,13 +295,13 @@ theorem sectional_nonneg_of_metricCInfConvergenceOnCompacts [CompactSpace M]
     SectionalBoundedBelow h 0 :=
   sectional_nonneg_of_error_tending_zero h gSeq ε hεlim (hconv Set.univ isCompact_univ 2) hsec
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 end
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Set Filter _root_.DifferentialGeometry.Topology
+open Set Filter
 open DifferentialGeometry.Analysis
 open scoped _root_.DifferentialGeometry.Topology
 
@@ -388,8 +388,8 @@ theorem nonneg_coefficientRm04_of_tendsto_jet2
     {ε : ℕ → ℝ} (hε : Tendsto ε atTop (nhds 0))
     (hlow : ∀ᶠ i in atTop, ∀ w ∈ D, ∀ v u,
       -ε i * (B i w v v * B i w u u - (B i w v u) ^ 2) ≤
-        coefficientRm04 (B i) w v u u v) :
-    ∀ w ∈ D, ∀ v u, 0 ≤ coefficientRm04 b w v u u v := by
+        Convergence.Curvature.coefficientRm04 (B i) w v u u v) :
+    ∀ w ∈ D, ∀ v u, 0 ≤ Convergence.Curvature.coefficientRm04 b w v u u v := by
   intro w hw v u
   have hwU : U ∈ nhds w := hU.mem_nhds (hDU hw)
   have hpair : Tendsto (fun i => (B i w, fderiv ℝ (B i) w,
@@ -399,16 +399,16 @@ theorem nonneg_coefficientRm04_of_tendsto_jet2
   rw [nhds_prod_eq, nhds_prod_eq] at hpair
   have hBlim : Tendsto (fun i => B i w) atTop (nhds (b w)) := by
     simpa only using hpair.fst
-  have hjet : Tendsto (fun i => jet2 (coefficientGram (B i)) w) atTop
-      (nhds (jet2 (coefficientGram b) w)) :=
+  have hjet : Tendsto (fun i => jet2 (Convergence.Curvature.coefficientGram (B i)) w) atTop
+      (nhds (jet2 (Convergence.Curvature.coefficientGram b) w)) :=
     tendsto_jet2_comp_clm
-      (L := coefficientGramCLM E)
+      (L := Convergence.Curvature.coefficientGramCLM E)
       (fun i => (hB i).contDiffAt hwU) (hb.contDiffAt hwU) (hconv w hw)
-  have hdet : (Matrix.of (jet2 (coefficientGram b) w).1).det ≠ 0 :=
-    det_coefficientGram_ne_zero (b := b) (w := w) (hpos w hw)
-  have hR : Tendsto (fun i => coefficientRm04 (B i) w v u u v) atTop
-      (nhds (coefficientRm04 b w v u u v)) :=
-    ((contDiffAt_jetRm04 hdet v u u v).continuousAt.tendsto).comp hjet
+  have hdet : (Matrix.of (jet2 (Convergence.Curvature.coefficientGram b) w).1).det ≠ 0 :=
+    Convergence.Curvature.det_coefficientGram_ne_zero (b := b) (w := w) (hpos w hw)
+  have hR : Tendsto (fun i => Convergence.Curvature.coefficientRm04 (B i) w v u u v) atTop
+      (nhds (Convergence.Curvature.coefficientRm04 b w v u u v)) :=
+    ((Convergence.Curvature.contDiffAt_jetRm04 hdet v u u v).continuousAt.tendsto).comp hjet
   have hev (x y : E) : Continuous (fun C : E →L[ℝ] E →L[ℝ] ℝ => C x y) := by
     fun_prop
   have hvv : Tendsto (fun i => B i w v v) atTop (nhds (b w v v)) :=

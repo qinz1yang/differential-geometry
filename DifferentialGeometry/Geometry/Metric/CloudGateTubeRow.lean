@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Function
 open scoped ContDiff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem mem_tsupport_comp_val_iff {H : Type*} [TopologicalSpace H] {O : Set H} {ψ : H → ℝ}
     {z : H} (hz : z ∈ O) :
@@ -109,4 +109,4 @@ theorem row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
   rw [mem_ball, dist_eq_norm]
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

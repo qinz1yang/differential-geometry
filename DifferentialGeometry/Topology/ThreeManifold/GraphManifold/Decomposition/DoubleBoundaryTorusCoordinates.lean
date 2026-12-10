@@ -28,7 +28,7 @@ import all Mathlib.Order.Notation
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
@@ -38,7 +38,7 @@ section
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
   (hD : D.kind = .withBoundary) [Nonempty C.Carrier] [Nonempty D.Carrier]
-  {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+  {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr : ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
     (boundaryPortLeftCollar C D hC hD E1)
@@ -49,7 +49,7 @@ variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
   (hpair : (hcut ▸ T.pairing) =
     (boundaryPortPairing C D hC hD E1 E2 f hr).shrink hδ hδ1)
 
-private theorem boundaryPairing_physicalCollars (A : CompactCarrier.{u}) (P : TorusPairing A)
+private theorem boundaryPairing_physicalCollars (A : CompactCarrier.{u}) (P : Geometrization.GraphPresentation.TorusPairing A)
     (hA : A = C.withBoundarySum D hC hD)
     (hP : (hA ▸ P) = (boundaryPortPairing C D hC hD E1 E2 f hr).shrink hδ hδ1) :
     ∃ j : Fin P.count, P.matching j = f ∧
@@ -111,7 +111,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (N K1 : CompactCarrier.{u}) (hN : N.kind = .withBoundary)
   (hK1 : K1.kind = .withBoundary) [ConnectedSpace N.Carrier] [ConnectedSpace K1.Carrier]
-  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
   (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1)
 
@@ -138,7 +138,7 @@ def doubleLeftDiffeomorph :=
 variable (T1 : TorusPresentation N) (j1 : Fin T1.pairing.count)
 
 omit [ConnectedSpace N.Carrier] in
-theorem doubleSeamBase_mem : (torusBase, (0 : ℝ)) ∈ (T1.seam j1).source := by
+theorem doubleSeamBase_mem : (DehnFilling.torusBase, (0 : ℝ)) ∈ (T1.seam j1).source := by
   rw [T1.seam_source]
   exact ⟨by norm_num, by norm_num⟩
 
@@ -147,7 +147,7 @@ def doubleBoundaryLeftSeamChart :
   T2.transportComponentPatch
     (doubleLeftIndex N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2) N
     (doubleLeftDiffeomorph N K1 hN hK1 Q T2 hcut2 hcomp2) signedCollarModel
-    (T1.seam j1) (torusBase, 0) (doubleSeamBase_mem N T1 j1) (T1.seam_interior j1)
+    (T1.seam j1) (DehnFilling.torusBase, 0) (doubleSeamBase_mem N T1 j1) (T1.seam_interior j1)
 
 local notation "qL" => doubleBoundaryLeftSeamChart N K1 hN hK1 Q T2 hcut2 hcomp2 T1 j1
 
@@ -155,7 +155,7 @@ theorem doubleBoundaryLeftSeamChart_source : (qL).source = signedCollarSource :=
   (T2.transportComponentPatch_source
     (doubleLeftIndex N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2) N
     (doubleLeftDiffeomorph N K1 hN hK1 Q T2 hcut2 hcomp2) signedCollarModel
-    (T1.seam j1) (torusBase, 0) (doubleSeamBase_mem N T1 j1)
+    (T1.seam j1) (DehnFilling.torusBase, 0) (doubleSeamBase_mem N T1 j1)
     (T1.seam_interior j1)).trans (T1.seam_source j1)
 
 theorem doubleBoundaryLeftSeamChart_apply (p : Torus × ℝ) (hp : p ∈ signedCollarSource) :
@@ -163,7 +163,7 @@ theorem doubleBoundaryLeftSeamChart_apply (p : Torus × ℝ) (hp : p ∈ signedC
   have he := T2.transportComponentPatch_apply
     (doubleLeftIndex N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2) N
     (doubleLeftDiffeomorph N K1 hN hK1 Q T2 hcut2 hcomp2) signedCollarModel
-    (T1.seam j1) (torusBase, 0) (doubleSeamBase_mem N T1 j1)
+    (T1.seam j1) (DehnFilling.torusBase, 0) (doubleSeamBase_mem N T1 j1)
     (T1.seam_interior j1) p ((T1.seam_source j1).symm.subset hp)
   have hv := boundaryCanonicalLeftDiffeomorph_apply N K1 hN hK1 T2.cutCarrier T2.components
     hcut2 hcomp2 (doubleLeftIndex N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2)
@@ -179,7 +179,7 @@ variable (K0 W K1 : CompactCarrier.{u})
   [ConnectedSpace K0.Carrier] [ConnectedSpace W.Carrier] [ConnectedSpace K1.Carrier]
   {N : CompactCarrier.{u}} (hN : N.kind = .withBoundary) [ConnectedSpace N.Carrier]
   (T1 : TorusPresentation N) (hcut1 : T1.cutCarrier = K0.withBoundarySum W hK0 hW)
-  (Γ0 : BoundaryTori K0 1) (EW : BoundaryTori W 2) (Γ1 : BoundaryTori K1 1)
+  (Γ0 : Geometrization.GraphPresentation.BoundaryTori K0 1) (EW : Geometrization.GraphPresentation.BoundaryTori W 2) (Γ1 : Geometrization.GraphPresentation.BoundaryTori K1 1)
   (f0 f1 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr0 : ReversesBoundaryOrientation (K0.withBoundarySum W hK0 hW)
     (boundaryPortLeftCollar K0 W hK0 hW Γ0)
@@ -187,14 +187,14 @@ variable (K0 W K1 : CompactCarrier.{u})
   {δ1 : ℝ} (hδ1 : 0 < δ1) (hδ11 : δ1 ≤ 1)
   (hpair1 : (hcut1 ▸ T1.pairing) =
     (boundaryPortPairing K0 W hK0 hW Γ0 EW f0 hr0).shrink hδ1 hδ11)
-  (EN : BoundaryTori N 1)
+  (EN : Geometrization.GraphPresentation.BoundaryTori N 1)
   (hport : ∀ p, p ∈ halfCollarSource → EN.collar 0 p =
     T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (p.1, halfSpaceScale hδ1 p.2))))
   (hr2 : ReversesBoundaryOrientation (N.withBoundarySum K1 hN hK1)
     (boundaryPortLeftCollar N K1 hN hK1 EN)
     (fun p => boundaryPortRightCollar N K1 hN hK1 (Γ1.shrink hδ1 hδ11) 0
       (f1.symm p.1, p.2)))
-  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
   (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1)
   {δ2 : ℝ} (hδ2 : 0 < δ2) (hδ21 : δ2 ≤ 1)
@@ -246,7 +246,7 @@ theorem exists_doubleBoundaryTorusCoordinates :
     simp only [seamFlipChart_apply, neg_neg]
     change T2.seam j2 (f1 t, s / (δ1 * δ2)) = _
     rw [← div_div, hR2 (f1 t) (s / δ1) hd0 hd2, f1.symm_apply_apply,
-      BoundaryTori.shrink_collar_apply, halfSpaceScale_halfSpacePoint_div hδ1 hs]
+      Geometrization.GraphPresentation.BoundaryTori.shrink_collar_apply, halfSpaceScale_halfSpacePoint_div hδ1 hs]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)

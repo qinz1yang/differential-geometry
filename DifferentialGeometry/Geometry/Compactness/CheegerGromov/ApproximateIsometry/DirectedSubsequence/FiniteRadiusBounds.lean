@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence
 
 def finiteStageRadius (L : ℝ) (s : ℕ) : ℝ :=
   L - L / 2 * (3 / 4 : ℝ) ^ s
@@ -183,4 +183,4 @@ theorem mul_le_finiteRadiusBuffer_quarter {L α : ℝ} (hL : 0 ≤ L) (s : ℕ)
   dsimp [finiteRadiusBuffer]
   nlinarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence

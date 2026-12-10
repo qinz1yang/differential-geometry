@@ -14,11 +14,10 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,21 +25,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [hT2 : T2Space Q] [hCompact : CompactSpace Q]
   [hBoundary : I.Boundaryless] [hSigma : SigmaCompactSpace Q]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_frontiers
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (F : PlateauMorreyFrontier.PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (V : TransportedAreaFirstVariation W t₀ F.disk Phi hid) :
+    (V : PlateauMorreyFrontier.TransportedAreaFirstVariation W t₀ F.disk Phi hid) :
     let Vv := F.disk.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := F.disk.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
@@ -59,8 +58,8 @@ theorem rfs_plateau_upper_comparison_of_frontiers
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlux c W t₀ ht₀
     gamma hgamma hctr F.disk F.sigma F.trace F.conformal F.minimizing
@@ -70,15 +69,15 @@ omit hSigma in
 theorem plateau_upper_slope_bound_of_frontiers
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (F : PlateauMorreyFrontier.PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (V : TransportedAreaFirstVariation W t₀ F.disk Phi hid) {upper : ℝ}
+    (V : PlateauMorreyFrontier.TransportedAreaFirstVariation W t₀ F.disk Phi hid) {upper : ℝ}
     (hupper : (1 / 2 : ℝ) *
         (∫ z in Metric.closedBall (0 : ℂ) 1,
           DifferentialGeometry.Geometry.Measure.diskExtension (F.disk.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
@@ -98,11 +97,11 @@ omit hSigma in
 theorem rfs_plateau_upper_comparison_of_plateauSpanningFrontier
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (F : PlateauMorreyFrontier.PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ Icc a b))
@@ -126,8 +125,8 @@ theorem rfs_plateau_upper_comparison_of_plateauSpanningFrontier
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma
     hctr F.disk F.sigma F.trace F.conformal F.harmonic F.minimizing Phi hPhi hid hboundary
@@ -136,11 +135,11 @@ omit hSigma in
 theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (F : PlateauMorreyFrontier.PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ Icc a b))
@@ -164,16 +163,16 @@ theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
 
 theorem transportedAreaFirstVariation_refl
     (W : SmoothMetricWindow (I := I) (M := Q) D a b) (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (u : SmoothDisk (I := I) (Q := Q)) (hconf : u.IsConformal (W.family.metric t₀)) :
-    TransportedAreaFirstVariation W t₀ u (fun _ => Diffeomorph.refl I Q ∞)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (hconf : u.IsConformal (W.family.metric t₀)) :
+    PlateauMorreyFrontier.TransportedAreaFirstVariation W t₀ u (fun _ => Diffeomorph.refl I Q ∞)
       (fun _ => rfl) := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   have hreg : D.regular ∈ 𝓝 t₀ :=
     D.regular_isOpen.mem_nhds (W.regular ⟨ht₀.1, ht₀.2.le⟩)
-  obtain ⟨-, hderivAt⟩ := SmoothDisk.hasDerivAt_diskArea_metricFamily (hG := W.smooth) c u
+  obtain ⟨-, hderivAt⟩ := MinimalSurface.Plateau.SmoothDisk.hasDerivAt_diskArea_metricFamily (hG := W.smooth) c u
     W.family.metric D.regular hreg hreg hconf
   have hdiff₁ (z : Disk) : DifferentiableAt ℝ (fun t : ℝ =>
       (W.family.metric t).inner (u.map z) (u.differential z (1 : ℂ))
@@ -187,7 +186,7 @@ theorem transportedAreaFirstVariation_refl
       hreg).differentiableAt (by simp)
   have hdens (z : Disk) : u.metricVariationDensity W.family.metric D.regular t₀ z =
       u.metricVariationDensity W.family.metric (Icc a b) t₀ z := by
-    simp only [SmoothDisk.metricVariationDensity]
+    simp only [MinimalSurface.Plateau.SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds hreg, derivWithin_of_mem_nhds hreg,
         DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ z),
@@ -234,16 +233,16 @@ theorem transportedAreaFirstVariation_refl
       (u.isotopyVelocity (fun _ => Diffeomorph.refl I Q ∞) (Icc a b) t₀ (fun _ => rfl)) =
       fun _ => 0 := by
     funext x
-    simp only [SmoothDisk.boundaryFluxDensity, hV]
+    simp only [MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity, hV]
     simp
   have hfluxzero : u.boundaryFlux (W.family.metric t₀)
       (u.isotopyVelocity (fun _ => Diffeomorph.refl I Q ∞) (Icc a b) t₀ (fun _ => rfl)) = 0 := by
-    rw [SmoothDisk.boundaryFlux, hflux]
+    rw [MinimalSurface.Plateau.SmoothDisk.boundaryFlux, hflux]
     simp
   have htrans : u.transportedArea W.family.metric (fun _ => Diffeomorph.refl I Q ∞) =
       fun t : ℝ => diskArea (W.family.metric t) u.map := by
     funext t
-    rw [SmoothDisk.transportedArea]
+    rw [MinimalSurface.Plateau.SmoothDisk.transportedArea]
     exact congrArg (fun f : Disk → Q => diskArea (W.family.metric t) f)
       (funext fun z => by
         simp [Diffeomorph.coe_refl])
@@ -253,4 +252,4 @@ theorem transportedAreaFirstVariation_refl
   · rw [htrans, hfluxzero, sub_zero]
     exact hderivAt'.hasDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

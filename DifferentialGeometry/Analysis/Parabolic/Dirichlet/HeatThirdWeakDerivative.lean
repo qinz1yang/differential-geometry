@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -12,12 +14,12 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -33,8 +35,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_local_third_weak_derivative_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -57,10 +59,10 @@ theorem exists_local_third_weak_derivative_of_heat_timeH1
     (hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (H1ComplDirichletToLp q z)) :
     let F := Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-      (((chartRestrictionLp q α hΩ.measurableSet hΩc
+      (((Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) 2).compLpL 2 (timeMeasure T)) f)
     ∀ Df : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ((timeMeasure T).prod (volume.restrict Ω)),
       (∀ k, ∀ᵐ t ∂timeMeasure T, DeGiorgi.HasWeakPartialDeriv k (fun z => Df k (t, z))
@@ -77,7 +79,7 @@ theorem exists_local_third_weak_derivative_of_heat_timeH1
           (fun z => K i j k (t, z)) (fun z => H₀ i j (t, z)) Ω₀ := by
   intro F Df hDf μ₀ H₀ hH₀
   classical
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }

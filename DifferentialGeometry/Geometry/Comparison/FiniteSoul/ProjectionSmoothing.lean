@@ -14,9 +14,9 @@ noncomputable section
 open Metric Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Analysis.NearOneSqrt DifferentialGeometry.Analysis.ProjectionIntertwiner
+open DifferentialGeometry.Analysis.InnerProductSpace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
@@ -179,4 +179,4 @@ theorem exists_smooth_projection_linearIsometryEquiv_circle {k : ℕ}
   rw [hfun]
   exact hB
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

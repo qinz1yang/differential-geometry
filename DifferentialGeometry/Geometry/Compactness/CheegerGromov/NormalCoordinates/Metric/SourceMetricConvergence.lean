@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,15 +22,15 @@ variable {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpac
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 variable {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_convergence
+theorem exists_metricCInfConvergenceOnCompacts_of_chart_convergence
     {ι : Type*} (U : ι → TopologicalSpace.Opens E) {ρ : ℝ}
     (hUρ : ∀ i, (U i : Set E) ⊆ Metric.ball (0 : E) ρ)
     (j : ∀ i, U i → Q) (hj : ∀ i, IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (j i))
@@ -45,8 +45,8 @@ theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_conve
     (c : ∀ i k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (p i k) ρ)
     (F : ∀ k, Q → M k)
     (B : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hB : ∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) ρ)
-      (fun k => intrinsicFrameMetric (g k) (hEnorm k) (p i k)) (B i))
+    (hB : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) ρ)
+      (fun k => Coordinates.intrinsicFrameMetric (g k) (hEnorm k) (p i k)) (B i))
     (hBC : ∀ i, ContDiffOn ℝ ∞ (B i) (Metric.ball (0 : E) ρ))
     (hmetric : ∀ i (z : U i) (v w : E),
       gQ.inner (j i z) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (j i) z v)
@@ -54,7 +54,7 @@ theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_conve
     (hcapture : ∀ i K, IsCompact K → K ⊆ Subtype.val '' ((j i) ⁻¹' (V : Set Q)) →
       ∀ᶠ k in atTop, ∀ (z : E) (hz : z ∈ U i), z ∈ K →
         F k (j i ⟨z, hz⟩) ∈ (c i k).hom.target)
-    (hcoord : ∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hcoord : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Subtype.val '' ((j i) ⁻¹' (V : Set Q)))
       (fun k z => @dite E (z ∈ U i) (Classical.propDecidable _)
         (fun hz => (c i k).hom.symm (F k (j i ⟨z, hz⟩))) (fun _ => 0)) id)
@@ -66,14 +66,14 @@ theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_conve
           (G k).inner x v w = (g k).inner (F k x)
             (mfderiv 𝓘(ℝ, E) I (F k) (x : Q) v)
             (mfderiv 𝓘(ℝ, E) I (F k) (x : Q) w)) ∧
-      CheegerGromovCompactness.MetricCInfConvergenceOnCompacts
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts
         G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
   classical
   by_cases hV : Nonempty V
   · let p₀ : V := Classical.choice hV
     let jbar : ι → E → Q := fun i z => if hz : z ∈ U i then j i ⟨z, hz⟩ else p₀
     have hjbar (i : ι) (z : U i) : jbar i z = j i z := dite_eq_left z.property
-    apply CheegerGromovCompactness.exists_metricCInfConvergenceOnCompacts_restrict_open_of_local_coefficients
+    apply DifferentialGeometry.Geometry.Metric.Convergence.exists_metricCInfConvergenceOnCompacts_restrict_open_of_local_coefficients
       U j hj hinj jbar hjbar V hcover g F gQ hpartial
     have hF : ∀ᶠ k in atTop, ContMDiffOn 𝓘(ℝ, E) I ∞ (F k) V :=
       hpartial.mono fun k ⟨Φ, hVΦ, hΦF⟩ => (Φ.contMDiffOn.congr hΦF.symm).mono hVΦ
@@ -95,7 +95,7 @@ theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_conve
       intro K hK hKV
       filter_upwards [hcapture i K hK hKV, hF'eq] with k hk heq
       simpa only [heq] using hk
-    have hcoord' : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    have hcoord' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
         (Subtype.val '' ((j i) ⁻¹' (V : Set Q)))
         (fun k z => @dite E (z ∈ U i) (Classical.propDecidable _)
           (fun hz => (c i k).hom.symm (F' k (j i ⟨z, hz⟩))) (fun _ => 0)) id :=
@@ -115,9 +115,9 @@ theorem IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_conve
       ext x
       exact (hV ⟨x⟩).elim
     subst K
-    simpa [CheegerGromovCompactness.metricDerivNormSupOn] using hε
+    simpa [DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn] using hε
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 

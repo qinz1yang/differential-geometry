@@ -13,14 +13,13 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -67,9 +66,9 @@ theorem closed_rows_gate
           (S.edgeExitAt hT hεr A zero facts hE) cf)))
     (hdesc : ∀ e, CornerDescent faces.facts rims e)
     (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
       ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
-      Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
+      Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) := by
   obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits hT hεr A zero _ _ _ faces
     (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
   exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩

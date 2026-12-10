@@ -20,7 +20,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,7 +41,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
       |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E))
         (fun i _ => (stdOrthonormalBasis ℝ E).toBasis i)
         (fun w i j m => (stdOrthonormalBasis ℝ E).toBasis.coord m
-          (MetricKoszul.raisedKoszulOp (B w) (fderiv ℝ B w)
+          (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv ℝ B w)
             ((stdOrthonormalBasis ℝ E).toBasis i) ((stdOrthonormalBasis ℝ E).toBasis j)))
         (fun w s => (Q w - B w)
           ((stdOrthonormalBasis ℝ E).toBasis (s 0))
@@ -53,10 +53,10 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
   let e := (stdOrthonormalBasis ℝ E).toBasis
   let frame : Fin (Module.finrank ℝ E) → (w : V) → TangentSpace 𝓘(ℝ, E) w :=
     fun i _ => e i
-  let hframe := constantBasis_isLocalFrameOn V e
+  let hframe := Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e
   let gv := gTot.restrictOpen V
   let Gamma := fun w i j m => e.coord m
-    (MetricKoszul.raisedKoszulOp (B w) (fderiv ℝ B w) (e i) (e j))
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv ℝ B w) (e i) (e j))
   let base := fun w (s : Fin 2 → Fin (Module.finrank ℝ E)) =>
     (Q w - B w) (e (s 0)) (e (s 1))
   have hequivV : ∀ v : E,
@@ -66,17 +66,17 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
       gTot.inner (z : E) v v ≤ C * ‖v‖ ^ 2
     rw [hB z v v]
     exact hequiv v
-  apply metricDerivNorm_le_of_iterCovComp_le_of_equiv V Gv gv a z hC hbnd hequivV
+  apply Convergence.CovariantDerivative.metricDerivNorm_le_of_iterCovComp_le_of_equiv V Gv gv a z hC hbnd hequivV
   intro slots
   have hchrEq :
-      (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
+      (fun w ↦ Coordinates.Connection.christoffelSymbolInFrame
         (Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) gv) frame hframe w) =
         fun (w : V) ↦ Gamma (w : E) := by
     funext w i j m
     have hfield : DifferentialGeometry.Geometry.Curvature.restrictOpenTangentField
         (I := 𝓘(Real, E)) V
-        (fun y : E ↦ (constantModelVectorFieldSection (E := E) (e j)) y) =
+        (fun y : E ↦ (Convergence.CovariantDerivative.constantModelVectorFieldSection (E := E) (e j)) y) =
           fun y : V ↦ (show TangentSpace 𝓘(Real, E) y from e j) := by
       funext y
       rw [DifferentialGeometry.Geometry.Curvature.restrictOpenTangentField_apply]
@@ -84,7 +84,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
         rfl
     have hres := DifferentialGeometry.Geometry.Curvature.metricCov_restrictOpen_globalSection
       (I := 𝓘(Real, E)) gTot V
-      (constantModelVectorFieldSection (E := E) (e j)) w (e i)
+      (Convergence.CovariantDerivative.constantModelVectorFieldSection (E := E) (e j)) w (e i)
     rw [hfield] at hres
     have hres' :
         ((Geometry.Connection.leviCivitaConnection
@@ -105,7 +105,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     have hcov :
         ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv (frame j) w) (frame i w)) =
-          MetricKoszul.koszulVec (hco (w : E) w.2)
+          Geodesic.Equation.koszulVec (hco (w : E) w.2)
             (fderiv Real B (w : E)) (e i) (e j) := by
       rw [hres']
       exact Geometry.Connection.const_cov_eq_nhds
@@ -119,12 +119,12 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     rw [hcov]
     simp only [IsLocalFrameOn.coeff, Set.mem_univ, dite_true, hbasis]
     exact congrArg (e.coord m)
-      (MetricKoszul.raisedKoszulOp_eq (hco (w : E) w.2)
+      (Geodesic.Equation.raisedKoszulOp_eq (hco (w : E) w.2)
         (fderiv Real B (w : E)) (e i) (e j)).symm
   have hbaseEq :
       DifferentialGeometry.Geometry.Connection.frameComp0S (I := 𝓘(Real, E))
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv) frame =
+          (Connection.MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) Gv -
+            Connection.MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) gv) frame =
         fun (w : V) ↦ base (w : E) := by
     funext w s
     change Gv.inner w (e (s 0)) (e (s 1)) -
@@ -134,21 +134,21 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
       gTot.inner (w : E) (e (s 0)) (e (s 1)) = _
     rw [hQ w (e (s 0)) (e (s 1)), hB w (e (s 0)) (e (s 1))]
     rfl
-  have hdiff := metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hco
-  have hres := CheegerGromovCompactness.iterCovComp_restrict
+  have hdiff := Convergence.CovariantDerivative.metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hco
+  have hres := DerivativeNorm.Restriction.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
-        (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
+        (fun w ↦ Coordinates.Connection.christoffelSymbolInFrame
           (Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
-          (constantBasis_isLocalFrameOn V
+          (Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V
             (stdOrthonormalBasis Real E).toBasis) w)
         (DifferentialGeometry.Geometry.Connection.frameComp0S (I := 𝓘(Real, E))
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv)
+          (Connection.MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) Gv -
+            Connection.MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i))
         a z slots| =
       |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -159,7 +159,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
         Gamma base a (z : E) slots| := congrArg abs hres
     _ ≤ bnd := by simpa only [e, Gamma, base] using hcomp slots
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -171,7 +171,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -182,7 +182,7 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (Q : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ)
     (B : E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hconv : MapCInfConvergenceOnCompacts (V : Set E) Q B)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V : Set E) Q B)
     (hQcd : ∀ k, ContDiffOn ℝ ∞ (Q k) V) (hBcd : ContDiffOn ℝ ∞ B V)
     (hQ : ∀ (k : ℕ) (z : V) (v w : E), (G k).inner z v w = Q k z v w)
     (hB : ∀ (z : V) (v w : E), g.inner (z : E) v w = B z v w)
@@ -198,15 +198,15 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
     simpa only [pow_two, mul_assoc] using (hbound ⟨z, hz⟩ v).1
   let e := (stdOrthonormalBasis ℝ E).toBasis
   let Gamma := fun w i j m => e.coord m
-    (MetricKoszul.raisedKoszulOp (B w) (fderiv ℝ B w) (e i) (e j))
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv ℝ B w) (e i) (e j))
   let base := fun k w (s : Fin 2 → Fin (Module.finrank ℝ E)) =>
     (Q k w - B w) (e (s 0)) (e (s 1))
-  have htower : ∀ a : ℕ, MapCInfConvergenceOnCompacts (V : Set E)
+  have htower : ∀ a : ℕ, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V : Set E)
       (fun k => DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a)
       (fun _ _ => (0 : ℝ)) := by
     intro a
     exact Geometry.Metric.Convergence.metric_tower_convergence V.isOpen e (fun _ => B) Q B
-      (mapCInfConvergence_const B) hconv (fun _ => hBcd) hQcd hBcd (fun _ => hco) hco a
+      (Analysis.Calculus.MapConvergence.mapCInfConvergence_const B) hconv (fun _ => hBcd) hQcd hBcd (fun _ => hco) hco a
   intro K hK p ε hε
   have hLK : IsCompact (Subtype.val '' K : Set E) := hK.image continuous_subtype_val
   have hLV : (Subtype.val '' K : Set E) ⊆ V := by
@@ -225,7 +225,7 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
     have hnorm : ‖DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E))
         (fun i _ => e i) Gamma (base k) a (z : E)‖ ≤ δ := by
       have hraw := hN k hk 0 le_rfl (z : E) ⟨z, hz, rfl⟩
-      simp only [mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
+      simp only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
       change ‖DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a (z : E) - 0‖ ≤ δ at hraw
       simpa only [sub_zero] using hraw
     have hc := metricDerivNorm_restrictOpen_le_of_coefficient_components V (G k) g (Q k) B
@@ -244,13 +244,13 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
   choose N hN using hper
   refine ⟨Finset.univ.sup N, fun k hk => ?_⟩
   apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall K p (G k) (g.restrictOpen V) (g.restrictOpen V)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall K p (G k) (g.restrictOpen V) (g.restrictOpen V)
       (ε / 2) (by positivity) ?_) (by linarith)
   intro a ha z hz
   let a' : Fin (p + 1) := ⟨a, by omega⟩
   exact hN a' k ((Finset.le_sup (Finset.mem_univ a')).trans hk) z hz
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -262,7 +262,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -272,7 +272,7 @@ theorem metricCInfConvergenceOnCompacts_of_coefficient_convergence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) V)
     (Q : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ)
     (B : E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hconv : MapCInfConvergenceOnCompacts (V : Set E) Q B)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V : Set E) Q B)
     (hQcd : ∀ k, ContDiffOn ℝ ∞ (Q k) V) (hBcd : ContDiffOn ℝ ∞ B V)
     (hQ : ∀ (k : ℕ) (z : V) (v w : E), (G k).inner z v w = Q k z v w)
     (hB : ∀ (z : V) (v w : E), g.inner z v w = B z v w) :
@@ -294,7 +294,7 @@ theorem metricCInfConvergenceOnCompacts_of_coefficient_convergence
       (euclideanMetric (E := E)) Uo (g.restrictOpenOfSubset hUoV) hLK hKU
   have hWV : (W : Set E) ⊆ V := hWU.trans hUoV
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, E) V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, E) V.isOpen)
   let GW : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) W :=
     fun k => (G k).restrictOpenOfSubset hWV
   have hgW : g.restrictOpenOfSubset hWV = gTot.restrictOpen W := by
@@ -326,21 +326,21 @@ theorem metricCInfConvergenceOnCompacts_of_coefficient_convergence
     exact hN k hk
   refine ⟨N, fun k hk => ?_⟩
   apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall K p (G k) g g (ε / 2) (by positivity) ?_)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall K p (G k) g g (ε / 2) (by positivity) ?_)
     (by linarith)
   intro a ha z hz
   let w : W := ⟨z, hLW ⟨z, hz, rfl⟩⟩
   have hw : w ∈ L := ⟨z, hz, rfl⟩
-  have hn := derivNorm_le_sup hL ha (GW k) (gTot.restrictOpen W) (gTot.restrictOpen W)
+  have hn := Convergence.CovariantDerivative.derivNorm_le_sup hL ha (GW k) (gTot.restrictOpen W) (gTot.restrictOpen W)
     (x := w) hw
   rw [← hgW] at hn
-  have heq := metricDerivNorm_flat hWV (G k) g g a w
+  have heq := DerivativeNorm.Flat.metricDerivNorm_flat hWV (G k) g g a w
   change metricDerivNorm a (GW k) (g.restrictOpenOfSubset hWV)
     (g.restrictOpenOfSubset hWV) w = metricDerivNorm a (G k) g g z at heq
   rw [heq] at hn
   exact hn.trans (hN' k hk).le
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -351,7 +351,7 @@ section
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -365,13 +365,13 @@ theorem metricCInfConvergenceOnCompacts_of_pullback_coefficients
     (jbar : ι → E → M) (hjbar : ∀ i (z : U i), jbar i (z : E) = j i z)
     (gSeq : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (gInf : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts (U i : Set E)
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U i : Set E)
       (fun k => Geometry.pullbackMetricCoefficients (gSeq k) (jbar i))
       (Geometry.pullbackMetricCoefficients gInf (jbar i))) :
     MetricCInfConvergenceOnCompacts gSeq gInf gInf := by
   let _ : ∀ i, SigmaCompactSpace (U i) := fun i =>
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, E) (U i).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, E) (U i).isOpen)
   apply metricCInfConvergenceOnCompacts_of_injective_localDiffeomorph_cover
     j hj hinj hcover gSeq gInf gInf
   intro i
@@ -403,7 +403,7 @@ theorem metricCInfConvergenceOnCompacts_of_pullback_coefficients
     (Geometry.contDiffOn_pullback_metric_coefficients gInf (U i).isOpen hjsm)
     (fun k => hcoeff (gSeq k)) (hcoeff gInf)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 

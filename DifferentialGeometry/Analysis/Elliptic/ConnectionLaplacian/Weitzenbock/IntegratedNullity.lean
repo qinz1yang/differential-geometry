@@ -6,26 +6,25 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (covariantTensorInnerPointwise)
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,7 +43,7 @@ omit [BoundarylessManifold I M] in
 theorem integral_frameSummed_covDeriv_combined_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {ι : Type*} [Fintype ι]
     (V : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (W : ι → SmoothCcTensor g r s) (Z : SmoothCcTensor g r s) :
+    (W : ι → Integration.L2.SmoothSections.SmoothCcTensor g r s) (Z : Integration.L2.SmoothSections.SmoothCcTensor g r s) :
     ∑ i, ∫ x, (covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
               (Tensor0SSpace.toModel
                 (loweredCovDerivAlongVF (I := I) (M := M) g r s (W i).toSection (V i) x))
@@ -65,22 +64,22 @@ theorem integral_frameSummed_covDeriv_combined_eq_zero
 
 omit [BoundarylessManifold I M] in
 theorem weitzenbock_curvature_crossPairing_value
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
       tensorL2Norm (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 -
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 -
         tensorL2Norm (I := I) (M := M) g 0 (s + 1 + 1)
           (covGrad (I := I) (M := M) g 0 (s + 1)
             (covGrad (I := I) (M := M) g 0 s S)).toFun ^ 2 := by
   have hw := weitzenbock_integrated_covGrad_l2_normSq (I := I) (M := M) g s S
   have hCurv :
       tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-          (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
               (covGrad (I := I) (M := M) g 0 s S) -
             covGrad (I := I) (M := M) g 0 s
-              (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
           (covGrad (I := I) (M := M) g 0 s S).toFun =
         tensorL2Inner (I := I) (M := M) g 0 (s + 1)
           (pointwiseTensorCurv (I := I) (M := M) g s S).toFun
@@ -89,13 +88,13 @@ theorem weitzenbock_curvature_crossPairing_value
   linarith [hw]
 
 theorem movingFrameNullity_of_genuineCrossPairingValue
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
-    (Gcd : SmoothCcTensor g 0 (s + 1))
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s)
+    (Gcd : Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1))
     (hval : tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (genuineCurvatureOnlySection (I := I) (M := M) g s S + Gcd).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
       tensorL2Norm (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 -
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 -
         tensorL2Norm (I := I) (M := M) g 0 (s + 1 + 1)
           (covGrad (I := I) (M := M) g 0 (s + 1)
             (covGrad (I := I) (M := M) g 0 s S)).toFun ^ 2) :
@@ -114,8 +113,8 @@ theorem movingFrameNullity_of_genuineCrossPairingValue
   exact tensorL2Inner_movingFrameRemainder_eq_zero_of_bracketFreePairing
     (I := I) (M := M) g s S (genuineCurvatureOnlySection (I := I) (M := M) g s S) Gcd hpair
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock
 
 end

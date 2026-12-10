@@ -151,9 +151,9 @@ theorem tpow_succ_mul_reactionSum_le_of_weighted_bound {w : ℕ → ℝ} {c A t 
   exact le_rfl
 
 def TowerHeatBoundOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (w wLap : ℕ -> Real -> M -> Real) (c : Real) (k : ℕ) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     ∃ d : Real,
       HasDerivWithinAt (fun s : Real => w k s x) d D.carrier (t : Real) ∧
       d ≤ wLap k (t : Real) x +
@@ -178,7 +178,7 @@ theorem towerReactionSum_mono_const
     _ = c' * Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x) * Real.sqrt (w k t x) := by ring
 
 theorem TowerHeatBoundOn.mono_const
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {w wLap : ℕ -> Real -> M -> Real} {c₀ c₁ : Real} {k : ℕ}
     (hc : c₀ ≤ c₁) (h : TowerHeatBoundOn (D := D) w wLap c₀ k) :
     TowerHeatBoundOn (D := D) w wLap c₁ k := by

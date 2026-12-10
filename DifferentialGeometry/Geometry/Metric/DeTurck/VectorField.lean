@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -12,11 +11,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Geometry.Metric.DeTurck
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,10 +44,10 @@ theorem deTurckVF_apply_eq (g g' : SmoothRiemannianMetric I M) (x : M) :
     (deTurckVF (I := I) g g' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x j k •
-          connectionDifference (I := I) g g' x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x) := by
+          Connection.ConnectionDifference.connectionDifference (I := I) g g' x
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x k x) := by
   rw [deTurckVF_apply, deTurckFun_def, deTurckChartLocal_def]
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.DeTurck

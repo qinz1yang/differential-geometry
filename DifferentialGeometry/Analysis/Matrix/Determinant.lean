@@ -30,7 +30,7 @@ theorem fderiv_det_apply (A B : Matrix ι ι ℝ) :
     exact (((hasDerivAt_id (0 : ℝ)).smul_const B).const_add A).congr_deriv (one_smul ℝ B)
   have hchain := (contDiff_det (𝕜 := ℝ) (n := 1)).differentiable (by simp) A
     |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
-  have hdet := DifferentialGeometry.Integral.Measure.hasDerivAt_det_eq_trace_adjugate_mul
+  have hdet := DifferentialGeometry.Analysis.Integration.Measure.Jacobian.hasDerivAt_det_eq_trace_adjugate_mul
     (fun t : ℝ => A + t • B) B 0
     (fun i j => hasDerivAt_pi.mp (hasDerivAt_pi.mp hline i) j)
   exact (hchain.unique hdet).trans
@@ -45,7 +45,7 @@ theorem fderiv_sqrt_det_apply (A B : Matrix ι ι ℝ) (hpos : 0 < A.det) :
   have houter := (contDiff_det (𝕜 := ℝ) (n := 1)).contDiffAt.sqrt hpos.ne'
   have hchain := houter.differentiableAt (by simp)
     |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
-  have hdet := DifferentialGeometry.Integral.Measure.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
+  have hdet := DifferentialGeometry.Analysis.Integration.Measure.Jacobian.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
     (fun t : ℝ => A + t • B) B 0
     (fun i j => hasDerivAt_pi.mp (hasDerivAt_pi.mp hline i) j) (by simpa using hpos)
   exact (hchain.unique hdet).trans

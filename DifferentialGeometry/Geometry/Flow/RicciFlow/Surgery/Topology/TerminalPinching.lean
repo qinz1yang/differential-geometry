@@ -36,19 +36,20 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 theorem TerminalLimitMetric.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt L.metric x (metricAlgebraicCurvatureTensorAt L.metric x)
       (Phi (metricScalarAt L.metric x)) := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hp := (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hp := (RicciFlow.Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     G.flow (Ico a s) Phi (by exact hdim)).mp hpinch
   have htime : ∀ᶠ t : ℝ in 𝓝[<] s, t ∈ Ioo a s := Ioo_mem_nhdsLT G.lt
   have heventual : ∀ᶠ t in 𝓝[<] s,
@@ -64,14 +65,14 @@ theorem TerminalLimitMetric.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegativ
         (L.tendsto_metricScalarAt x)).neg)
       (L.tendsto_leastCurvatureOperatorEigenvalueAt x) heventual
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt L.metric x (by
-    change Module.finrank ℝ ThreeSpace = 3
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
     exact hdim)
   exact (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
     basis horth).mpr (neg_le.mp hlimit)
 
 theorem TerminalLimitMetric.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt (L.extendedMetric t) x
       (metricAlgebraicCurvatureTensorAt (L.extendedMetric t) x)
@@ -83,4 +84,4 @@ theorem TerminalLimitMetric.extendedMetric_curvatureOperatorLowerBoundAt_of_phiA
   · rw [L.extendedMetric_terminal]
     exact L.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative hPhi hpinch x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

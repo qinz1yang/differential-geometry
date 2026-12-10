@@ -12,9 +12,9 @@ noncomputable section
 
 open Set Function MeasureTheory MeasureTheory.Measure
 open scoped ENNReal Pointwise
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.HomogeneousSpaceMeasure
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 variable {G : Type*} [Group G]
 
@@ -162,13 +162,13 @@ theorem exists_invariant_probability (Γ : Subgroup (PO n 1))
       (∀ g : PO n 1, MeasurePreserving (right Γ g) ν ν) ∧
       (∀ U : Set (FrameQuotient Γ), MeasurableSet U →
         (ν U = 0 ↔ volume (projection Γ ⁻¹' U) = 0)) := by
-  let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
+  let : Countable Γ := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.countable_of_isDiscrete Γ disc
   let : IsMulRightInvariant (volume : Measure (PO n 1)) :=
-    LatticeMeasure.volume_isMulRightInvariant Γ disc hcov
+    GroupQuotient.volume_isMulRightInvariant Γ disc hcov
   exact ⟨probabilityMeasure volume Γ,
-    isProbabilityMeasure_probabilityMeasure volume Γ hcov (DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.covolume_ne_zero Γ disc),
+    isProbabilityMeasure_probabilityMeasure volume Γ hcov (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.covolume_ne_zero Γ disc),
     probabilityMeasure_right volume Γ, fun _ hU => probabilityMeasure_null_iff volume Γ hcov hU⟩
 
 end PO
 
-end DifferentialGeometry.HomogeneousSpaceMeasure
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

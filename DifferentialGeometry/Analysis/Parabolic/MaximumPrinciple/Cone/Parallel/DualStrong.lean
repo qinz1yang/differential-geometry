@@ -3,6 +3,10 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
 
+open DifferentialGeometry.Analysis.TimeInterval
+open DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.Operator.Family
+
 public section
 
 set_option autoImplicit false
@@ -14,7 +18,6 @@ noncomputable section
 open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff
 

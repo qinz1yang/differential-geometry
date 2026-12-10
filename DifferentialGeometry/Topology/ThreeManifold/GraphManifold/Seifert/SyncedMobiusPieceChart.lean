@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobius
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -13,16 +15,16 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace MobiusCover
+section
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 section LocalInverse
 
-variable {F : CircleFibration C U} {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
-  {hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
+  {hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E} {hrange : range E = mobiusModel}
 
 private def unwrapInv (w : annulusSurface.{u}.Carrier) : Circle × unitInterval :=
@@ -38,16 +40,16 @@ private theorem unwrapInv_unwrapA (p : Circle × unitInterval) :
   ring
 
 private theorem contMDiff_unwrapInv :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) ((𝓡 1).prod (𝓡∂ 1)) ∞
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ((𝓡 1).prod (𝓡∂ 1)) ∞
       unwrapInv.{u} := by
-  have hemb : ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞ annEmb.{u} :=
+  have hemb : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞ annEmb.{u} :=
     isSmoothEmbedding_annEmb.isImmersion.contMDiff
   have hne : ∀ w : annulusSurface.{u}.Carrier, annEmb w ≠ 0 := fun w =>
     norm_pos_iff.mp (norm_pos_of_mem_annulus (annEmb_mem w))
-  have h1 : ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) (𝓡 1) ∞
+  have h1 : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) (𝓡 1) ∞
       (fun w : annulusSurface.{u}.Carrier => unitOf (annEmb w)) :=
     contMDiffOn_unitOf.comp_contMDiff hemb hne
-  have h2 : ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℝ) ∞
+  have h2 : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℝ) ∞
       (fun w : annulusSurface.{u}.Carrier => (2 * ‖annEmb w‖ - 1) / 5) := fun w =>
     (((contDiffAt_const.mul (contDiffAt_norm ℝ (hne w))).sub contDiffAt_const).div_const
       _).contMDiffAt.comp w (hemb w)
@@ -113,7 +115,7 @@ private theorem exists_branch_localInv {τ : FibreCoordinate (pullFibration F hE
       ∃ g : (⊤ : TopologicalSpace.Opens (pullCarrier F hE hrange).Carrier) →
           annulusSurface.{u}.Carrier × Circle,
         ContMDiffOn (pullCarrier F hE hrange).model
-          ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ g O ∧
+          ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ g O ∧
         ∀ᶠ q in 𝓝 q₀, g (assembled τu q) = q := by
   by_cases h : 0 ≤ (annEmb q₀.1).im
   · refine ⟨(pullFibration F hE hrange).projection ⁻¹'
@@ -146,9 +148,9 @@ private theorem exists_branch_localInv {τ : FibreCoordinate (pullFibration F hE
 
 end LocalInverse
 
-private theorem exists_isTwistedChart_localInv (F : CircleFibration C U)
+private theorem exists_isTwistedChart_localInv (F : Geometrization.GraphPresentation.CircleFibration C U)
     {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
-    (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
+    (hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel) :
     ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F E Ψ ∧
       ∀ p₀, ∃ W : Set C.Carrier, IsOpen W ∧ (Ψ p₀ : C.Carrier) ∈ W ∧
@@ -174,18 +176,18 @@ private theorem exists_isTwistedChart_localInv (F : CircleFibration C U)
   rw [h1, h2]
   exact Prod.ext (unwrapInv_unwrapA p.1) rfl
 
-end MobiusCover
+end
 
 theorem circleBundlesOverPlanarBases_mobius_localInv (C : CompactCarrier.{u})
-    (U : TopologicalSpace.Opens C.Carrier) (F : CircleFibration C U) (M : MobiusBase.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-      SurfaceModel.model M.surface.kind⟯ M.surface.Carrier) :
+    (U : TopologicalSpace.Opens C.Carrier) (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind⟯ M.surface.Carrier) :
     ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F (M.embedding ∘ e) Ψ ∧
       ∀ p₀, ∃ W : Set C.Carrier, IsOpen W ∧ (Ψ p₀ : C.Carrier) ∈ W ∧
         ∃ G : C.Carrier → (Circle × unitInterval) × Circle,
           ContMDiffOn C.model (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ G W ∧
           ∀ᶠ p in 𝓝 p₀, G (Ψ p : C.Carrier) = p :=
-  MobiusCover.exists_isTwistedChart_localInv (CircleFibration.relabelBase F M.surface e)
+  Seifert.exists_isTwistedChart_localInv (Seifert.relabelBase F M.surface e)
     M.isSmoothEmbedding M.range_embedding
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

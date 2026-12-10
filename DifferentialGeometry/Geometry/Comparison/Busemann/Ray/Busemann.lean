@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Topology
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 section Busemann
 
@@ -145,5 +145,5 @@ theorem busemannFunction_tendstoUniformlyOn (hgamma : Isometry gamma)
 
 end BusemannUniform
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 end

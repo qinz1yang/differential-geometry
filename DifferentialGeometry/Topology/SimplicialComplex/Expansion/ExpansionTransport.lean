@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.Elementa
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Geometry
 
@@ -48,7 +48,7 @@ theorem image_simplexRoof_of_affine {V B : Finset E} {f : E → F}
   have hfacet (i : E) (hi : i ∈ B) :
       f '' convexHull ℝ (V.erase i : Set E) =
         convexHull ℝ ((V.image f).erase (f i) : Set F) := by
-    rw [image_convexHull_eq_of_eqOn_affineMap f A
+    rw [PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f A
       (hA.mono (convexHull_mono (Finset.erase_subset i V))),
       ← Finset.coe_image, finset_image_erase_of_injOn hf (hB hi)]
   ext y
@@ -72,7 +72,7 @@ theorem SimplexAttachment.image {K : SimplicialComplex ℝ E}
     SimplexAttachment (f '' C) (V.image f) (B.image f) := by
   have hfV : InjOn f (V : Set E) := hf.mono (K.subset_space hV)
   refine ⟨Q.indep hQ, h.properRoof.image hfV, ?_⟩
-  rw [Finset.coe_image, ← image_convexHull_eq_of_eqOn_affineMap f A hA,
+  rw [Finset.coe_image, ← PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f A hA,
     ← hf.image_inter hC (K.convexHull_subset_space hV), h.intersection,
     image_simplexRoof_of_affine h.properRoof.subset A hA hfV]
 
@@ -89,7 +89,7 @@ theorem FiniteSimplexExpansionIn.image {K : SimplicialComplex ℝ E}
     have hCK : C ⊆ K.space := subset_union_left.trans hC
     obtain ⟨a, ha⟩ := ha V hV
     have hnew := (ih hCK).snoc (hQ V hV) (hattach.image hCK hV hf a ha (hQ V hV))
-    rw [image_union, image_convexHull_eq_of_eqOn_affineMap f a ha, ← Finset.coe_image]
+    rw [image_union, PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f a ha, ← Finset.coe_image]
     exact hnew
 
 theorem FiniteSimplexExpansionIn.mono {K P : SimplicialComplex ℝ E} {A C : Set E}
@@ -109,10 +109,10 @@ theorem FiniteSimplexExpansionIn.restrict {K D : SimplicialComplex ℝ E} {A C :
       have hcent : V.centroid ℝ id ∈ D.space := hC (Or.inr
         (V.centroid_mem_convexHull (K.nonempty_of_mem_faces hV)))
       obtain ⟨t, ht, hct⟩ := SimplicialComplex.mem_space_iff.mp hcent
-      exact D.down_closed ht (face_subset_of_centroid_mem K hV (hDK ht) hct)
+      exact D.down_closed ht (PiecewiseLinear.Polyhedral.Maps.face_subset_of_centroid_mem K hV (hDK ht) hct)
         (K.nonempty_of_mem_faces hV)
     exact (ih (subset_union_left.trans hC)).snoc hVD ha
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

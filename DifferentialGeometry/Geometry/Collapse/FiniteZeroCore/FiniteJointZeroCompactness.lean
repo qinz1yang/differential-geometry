@@ -49,6 +49,9 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
 public section
 
 set_option autoImplicit false
@@ -60,20 +63,18 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -105,9 +106,9 @@ theorem finite_model_ball_type_all_scales
          IsRiemannianManifold I3 N) ∧
         (∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x v w) ∧
         PointedGHConverges (fun j => p (k j)) q ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
           (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-            Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
         ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
           (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R →
           ∀ᶠ j in atTop, ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
@@ -122,7 +123,7 @@ theorem finite_model_ball_type_all_scales
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ m + 10) G hRiem hsecG q
-  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   have h3 : ∃ (Ns : Type) (tNs : TopologicalSpace Ns) (cNs : ChartedSpace E3 Ns)
       (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₃ : ℝ, ∀ R : ℝ, R₃ ≤ R →
       ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) Ns ∞,
@@ -203,7 +204,7 @@ theorem finite_model_ball_type_all_scales
         (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
         (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((g (φ i)).toContinuousRiemannianMetric))
         (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
-        hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
+        hcone' (fun i => g (φ i)) (fun i => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g (φ i))) jt
         hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
       refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃,
         fun R hR => ?_⟩
@@ -284,13 +285,13 @@ theorem finite_joint_zero_compactness
          IsRiemannianManifold I3 N) ∧
         (∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x v w) ∧
         PointedGHConverges (fun j => p (k j)) q ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
           (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-            Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
         ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
           (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N),
         ∀ᶠ j in atTop,
-          Nonempty (@KleinerLottApprox (X (k j)) C
+          Nonempty (@KleinerLottApproximation.KleinerLottApprox (X (k j)) C
             ((mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)) mC (p (k j)) o δ) ∧
           (letI := (mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)
           let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g (k j))
@@ -327,7 +328,7 @@ theorem finite_joint_zero_compactness
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone,
       Ns, tNs, cNs, hNs, hhom, R₃, h3'⟩ :=
     finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL hsec
-  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb
     hsecM hδ hδ1 hε hε1 he he1

@@ -22,8 +22,8 @@ private theorem loopFaceLayer_single (k : Fin standardLoopBallHandleCycle.len) :
   change k.val = 0
   omega
 
-def loopFaceLayer : FaceLayer (NoCuts.carrier standardThreeSphereLift.{0})
-    (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0}))
+def loopFaceLayer : FaceLayer (Geometrization.carrier standardThreeSphereLift.{0})
+    (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{0}))
     loopVertexLayer loopSeamLayer loopPortLayer where
   faceCount := 2
   face := loopCertificateFace
@@ -58,7 +58,7 @@ def loopFaceLayer : FaceLayer (NoCuts.carrier standardThreeSphereLift.{0})
   face_sphereSeam := fun _f c => c.elim0
   sphereSeam_face := fun c => c.elim0
 
-def loopHandleEndLayer : HandleEndLayer (NoCuts.carrier standardThreeSphereLift.{0})
+def loopHandleEndLayer : HandleEndLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopEdgeLayer loopFaceLayer where
   handleEnd := fun _h _b => (0 : Fin 2)
   handleFace := fun _h _b => (0 : Fin 2)
@@ -89,7 +89,7 @@ def loopHandleEndLayer : HandleEndLayer (NoCuts.carrier standardThreeSphereLift.
     · norm_num [iccEnd] at ht
     · exact hb rfl
 
-def loopRimChartLayer : RimChartLayer (NoCuts.carrier standardThreeSphereLift.{0})
+def loopRimChartLayer : RimChartLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopEdgeLayer loopCircleRegionData where
   handleCorner := fun _h b => finTwoEquiv.symm b
   handleCorner_bijective := by
@@ -120,7 +120,7 @@ def loopRimChartLayer : RimChartLayer (NoCuts.carrier standardThreeSphereLift.{0
     apply standardLoopBallHandleCycle.rim_disjoint loopVertexIndex b loopVertexIndex b'
     exact fun he => hb (congrArg Prod.snd he)
 
-theorem loopRimRegionLayer : RimRegionLayer (NoCuts.carrier standardThreeSphereLift.{0})
+theorem loopRimRegionLayer : RimRegionLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopEdgeLayer loopCircleRegionData loopHandleEndLayer loopRimChartLayer where
   rim_vertex := by
     intro _h b p hp
@@ -134,8 +134,8 @@ theorem loopRimRegionLayer : RimRegionLayer (NoCuts.carrier standardThreeSphereL
     have hv := (standardLoopBallHandleCycle.rim_source loopVertexIndex b).mp hp
     exact loopCircleRegion_rim b p.1 hv
 
-theorem loopProtectionLayer : ProtectionLayer (NoCuts.carrier standardThreeSphereLift.{0})
-    (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0}))
+theorem loopProtectionLayer : ProtectionLayer (Geometrization.carrier standardThreeSphereLift.{0})
+    (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{0}))
     loopEdgeLayer loopCircleRegionData loopSeamLayer loopRimChartLayer where
   external_region_disjoint := fun i => i.elim0
   external_handle_disjoint := fun i => i.elim0

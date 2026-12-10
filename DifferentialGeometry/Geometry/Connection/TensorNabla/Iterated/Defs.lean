@@ -4,13 +4,13 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.En
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+section
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -33,14 +33,14 @@ noncomputable def totalCovDerivTensor0SModelAt (s : ℕ)
           rw [covariantDeriv_tensor0SModelAt_apply]
           rw [covariantDeriv_tensor0SModelAt_apply]
           rw [covariantDeriv_tensor0SModelAt_apply]
-          rw [lieDeriv_correction_add_right]
+          rw [LieDerivative.lieDeriv_correction_add_right]
           abel
         map_smul' := by
           intro c X
           simp only [map_smul]
           rw [covariantDeriv_tensor0SModelAt_apply]
           rw [covariantDeriv_tensor0SModelAt_apply]
-          rw [lieDeriv_correction_smul_right]
+          rw [LieDerivative.lieDeriv_correction_smul_right]
           ext slots
           simp [sub_eq_add_neg] })
 
@@ -48,14 +48,14 @@ end Model
 
 end
 
-end TensorLieDeriv
+end
 
-namespace Tensor0SBundle
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -67,12 +67,12 @@ variable [IsManifold I (∞ : WithTop ℕ∞) M]
 
 noncomputable def totalNabla0SFun (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (x₀ : M) : Tensor0SSpace (s + 1) I x₀ := by
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (s + 1)
-  exact (trivializationAt (Tensor0SModel (s + 1) 𝕜 E)
-    (fun x : M => Tensor0SSpace (s + 1) I x) x₀).symm x₀
+    (x₀ : M) : TensorField.Tensor0SSpace (s + 1) I x₀ := by
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (s + 1)
+  exact (trivializationAt (TensorField.Tensor0SModel (s + 1) 𝕜 E)
+    (fun x : M => TensorField.Tensor0SSpace (s + 1) I x) x₀).symm x₀
     (totalCovDerivTensor0SModelAt (𝕜 := 𝕜) (E := E) s
       (fderivWithin 𝕜
         (tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -84,33 +84,33 @@ noncomputable def totalNabla0SFun (s : ℕ)
         s x₀ x₀ (α x₀)))
 abbrev TotalNabla0SRegular (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) : Prop :=
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (s + 1)
-  ContMDiff I (I.prod 𝓘(𝕜, Tensor0SModel (s + 1) 𝕜 E)) (∞ : WithTop ℕ∞)
+  ContMDiff I (I.prod 𝓘(𝕜, TensorField.Tensor0SModel (s + 1) 𝕜 E)) (∞ : WithTop ℕ∞)
     (fun x : M =>
       (⟨x, totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         s cov α x⟩ :
-        TotalSpace (Tensor0SModel (s + 1) 𝕜 E)
-          (fun x : M => Tensor0SSpace (s + 1) I x)))
+        TotalSpace (TensorField.Tensor0SModel (s + 1) 𝕜 E)
+          (fun x : M => TensorField.Tensor0SSpace (s + 1) I x)))
 noncomputable def totalNabla0S (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hreg : TotalNabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov α) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1) :=
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (s + 1)
   ⟨totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s cov α, hreg⟩
 def TotalNabla0SRealizes (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (nablaAlpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) : Prop :=
   ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin s → TangentSpace I x),
@@ -119,22 +119,22 @@ def TotalNabla0SRealizes (s : ℕ)
           s cov X α x slots
 def TotalNablaRSRealizes (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (nablaT : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (nablaT : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r (s + 1)) : Prop :=
   ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (x : M) (β : Tensor0SSpace r I x) (slots : Fin s → TangentSpace I x),
+    (x : M) (β : TensorField.Tensor0SSpace r I x) (slots : Fin s → TangentSpace I x),
       nablaT x β (Fin.cons (X x) slots) =
         nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           r s cov X T x β slots
 structure CanonicalSpatialDerivs0S {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) where
-  nablaA : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+  nablaA : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (s + 1)
-  nabla2A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+  nabla2A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (s + 2)
   first : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) s cov A nablaA
@@ -142,7 +142,7 @@ structure CanonicalSpatialDerivs0S {s : ℕ}
     (M := M) (s + 1) cov nablaA nabla2A
 noncomputable def totalNabla2 (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hreg1 : TotalNabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov α)
@@ -150,7 +150,7 @@ noncomputable def totalNabla2 (s : ℕ)
       (s + 1) cov
       (totalNabla0S (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         s cov α hreg1)) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) ((s + 1) + 1) :=
   totalNabla0S (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (s + 1) cov
@@ -159,7 +159,7 @@ noncomputable def totalNabla2 (s : ℕ)
     hreg2
 noncomputable def totalNabla2AddTwo (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hreg1 : TotalNabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov α)
@@ -167,28 +167,28 @@ noncomputable def totalNabla2AddTwo (s : ℕ)
       (s + 1) cov
       (totalNabla0S (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         s cov α hreg1)) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
   totalNabla2 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s cov α hreg1 hreg2
 inductive HigherCovDeriv0SRealizes
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {s : ℕ}
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     (k : ℕ) →
-      Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (k + s) → Prop
   | zero :
       HigherCovDeriv0SRealizes cov α 0
         (by
           simpa :
-            Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+            TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
               (n := (∞ : WithTop ℕ∞)) (0 + s))
   | succ {k : ℕ}
-      {αk : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      {αk : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (k + s)}
-      {αk1 : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      {αk1 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) ((k + s) + 1)}
       (hk : HigherCovDeriv0SRealizes cov α k αk)
       (hstep : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H)
@@ -196,26 +196,26 @@ inductive HigherCovDeriv0SRealizes
       HigherCovDeriv0SRealizes cov α (k + 1)
         (by
           simpa [Nat.add_assoc, Nat.succ_add, Nat.add_comm, Nat.add_left_comm] using αk1 :
-            Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+            TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
               (n := (∞ : WithTop ℕ∞)) ((k + 1) + s))
 inductive HigherCovDerivRSRealizes
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {r s : ℕ}
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s) :
     (k : ℕ) →
-      TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) r (k + s) → Prop
   | zero :
       HigherCovDerivRSRealizes cov T 0
         (by
           simpa :
-            TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+            TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
               (n := (∞ : WithTop ℕ∞)) r (0 + s))
   | succ {k : ℕ}
-      {Tk : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      {Tk : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) r (k + s)}
-      {Tk1 : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      {Tk1 : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) r ((k + s) + 1)}
       (hk : HigherCovDerivRSRealizes cov T k Tk)
       (hstep : TotalNablaRSRealizes (𝕜 := 𝕜) (E := E) (H := H)
@@ -223,11 +223,11 @@ inductive HigherCovDerivRSRealizes
       HigherCovDerivRSRealizes cov T (k + 1)
         (by
           simpa [Nat.add_assoc, Nat.succ_add, Nat.add_comm, Nat.add_left_comm] using Tk1 :
-            TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+            TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
               (n := (∞ : WithTop ℕ∞)) r ((k + 1) + s))
 
 end
 
-end Tensor0SBundle
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated

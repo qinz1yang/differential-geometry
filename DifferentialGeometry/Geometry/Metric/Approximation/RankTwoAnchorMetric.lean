@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem rankTwo_transverse_bound {ν e : ℝ} (he : 0 ≤ e) (he1 : e < 1)
     (hν : 0 ≤ ν) (hνe : ν ≤ e) (v : EuclideanSpace ℝ (Fin 2))
@@ -31,7 +31,7 @@ private theorem rankTwo_transverse_bound {ν e : ℝ} (he : 0 ≤ e) (he1 : e < 
     nlinarith [sq_nonneg e]
   exact (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp (by rwa [sq_abs])
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {q : X} {y : Y} {ν e : ℝ}
 
@@ -50,6 +50,6 @@ theorem rankTwo_transverse_coordinate_bound
       simpa only [v, dist_eq_norm] using hf).trans (by linarith)
   exact rankTwo_transverse_bound he he1 F.error_pos.le hνe v hnorm hsat
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

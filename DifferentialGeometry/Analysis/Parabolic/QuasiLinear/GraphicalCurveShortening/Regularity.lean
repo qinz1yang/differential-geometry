@@ -9,6 +9,9 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleFiniteRegularity
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 public section
 
 section
@@ -22,16 +25,14 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 private theorem graph_slope_inclusion
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (w : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
+    (w : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -47,28 +48,28 @@ private theorem graph_slope_inclusion
   have hinc : ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)) (J w) = K w :=
-    PiLp.ext fun i => tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w i)
+    PiLp.ext fun i => Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w i)
   rw [hinc] at h
   rw [h]
   funext x i
   change scalarH1ToContinuous g (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)) _) _ = _
   congr 2
-  apply TensorHs.ext
+  apply Tensor.SobolevScale.TensorHs.ext
   funext j
-  have hc {a b : ℝ} (hab : a = b) (u : TensorHs g 0 0 a) :
+  have hc {a b : ℝ} (hab : a = b) (u : Tensor.SobolevScale.TensorHs g 0 0 a) :
       (tensorHsCongrL g 0 0 hab u).coeff = u.coeff := by
     cases hab
     rfl
-  simp only [tensorHsInclusion_coeff_apply, hc]
+  simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, hc]
   rfl
 
 private theorem graph_coefficient_eval_eq_slope
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R : ℝ} (hR : 0 ≤ R)
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -97,32 +98,32 @@ private theorem graph_coefficient_eval_eq_slope
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
   have hfval : C (K (f₀ + v)) = K₁ (f₀ + v) :=
-    PiLp.ext fun i => tensorHsInclusion_trans_apply (by norm_num) (by norm_num) ((f₀ + v) i)
+    PiLp.ext fun i => Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply (by norm_num) (by norm_num) ((f₀ + v) i)
   rw [hfval, graph_slope_inclusion g (f₀ + v)]
   have hmem : J v ∈ Metric.closedBall (0 : PiLp 2
-      (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R := by
+      (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using hv
   rw [extendClosedBall_apply hR A t _ hmem]
   have hcast : tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
       (A t ⟨J v, hmem⟩) = alpha ⟨J v, hmem⟩ := by
     dsimp only [A]
-    have hc {a b : ℝ} (hab : a = b) (hba : b ≤ a) (w : TensorHs g 0 0 b) :
+    have hc {a b : ℝ} (hab : a = b) (hba : b ≤ a) (w : Tensor.SobolevScale.TensorHs g 0 0 b) :
         tensorHsInclusion hba (tensorHsCongrL g 0 0 hab.symm w) = w := by
       cases hab
-      exact tensorHsInclusion_refl_apply w
+      exact Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply w
     exact hc (by norm_num : ((1 : ℕ) : ℝ) = 1) (by norm_num) _
   simp only [hcast, hαeval, map_add]
   rfl
 
 private theorem graph_coefficient_eq_principal
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 1) (p : AddCircle (1 : ℝ) → EuclideanSpace ℝ ι)
+    (a : Tensor.SobolevScale.TensorHs g 0 0 1) (p : AddCircle (1 : ℝ) → EuclideanSpace ℝ ι)
     (ha : ∀ x, scalarH1ToContinuous g a x = graphDiffusionCoefficient (p x))
     (hg : ∀ x, AddCircle.metricCoefficient g x = 1 + ‖p x‖ ^ 2) :
     tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) = ((1 : ℕ) : ℝ)) a =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
-  have hz : a = ccTensorToHs g 0 1 (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
+  have hz : a = TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
     apply scalarH1ToContinuous_injective g
     ext x
     rw [ha, scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc,
@@ -130,14 +131,14 @@ private theorem graph_coefficient_eq_principal
     rfl
   rw [hz]
   have hc {a b : ℝ} (hab : a = b) (S : SmoothCcTensor g 0 0) :
-      tensorHsCongrL g 0 0 hab (ccTensorToHs g 0 a S) = ccTensorToHs g 0 b S := by
+      tensorHsCongrL g 0 0 hab (TensorHilbert.CovariantJet.ccTensorToHs g 0 a S) = TensorHilbert.CovariantJet.ccTensorToHs g 0 b S := by
     cases hab
     rfl
   exact hc _ _
 
 theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     (hg : ∀ x, AddCircle.metricCoefficient g x =
       1 + ‖WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
@@ -152,7 +153,7 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
     ∃ T : ℝ, 0 < T ∧
-      ∃ u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
+      ∃ u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
         timeH1.trace0 _ T u = 0 ∧
         let f := fun t (x : ℝ) => scalarH1PiToContinuous g (C (K f₀ + u.toFun t))
           (x : AddCircle (1 : ℝ))
@@ -171,10 +172,10 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
   let A := fun (_ : ℝ) v =>
     tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) = ((1 : ℕ) : ℝ)) (alpha v)
   let B := fun (_ : ℝ) (_ : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R) =>
-    (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R) =>
+    (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
   have hA : LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) := by
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
     change dist (tensorHsCongrL g 0 0 _ _) (tensorHsCongrL g 0 0 _ _) ≤ _
@@ -185,12 +186,12 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     simpa only [dist_eq_norm] using ((hα.dist_le_mul p.2 q.2).trans
       (mul_le_mul_of_nonneg_left hd Ca.coe_nonneg))
   have hB : LipschitzWith 0 (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => B p.1 p.2) := by
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => B p.1 p.2) := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
     simp only [B, dist_self, NNReal.coe_zero, zero_mul, le_refl]
   have hA0 : A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
     apply graph_coefficient_eq_principal g (alpha ⟨0, Metric.mem_closedBall_self hR.le⟩)
       (fun x => WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
@@ -263,7 +264,6 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff NNReal
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 namespace AddCircle
 
@@ -273,10 +273,10 @@ private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {R : ℝ} (hR : 0 < R)
-    (alpha : Metric.closedBall (0 : X) R → TensorHs g 0 0 ((1 : ℕ) : ℝ))
+    (alpha : Metric.closedBall (0 : X) R → Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))
     {C : ℝ≥0} (halpha : LipschitzWith C alpha)
     (hzero : alpha ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))) :
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ R ∧
       ∀ v : Metric.closedBall (0 : X) R, ‖v.val‖ ≤ δ →
         ‖parameterPrincipalOperatorHsPi (ι := ι) g (alpha v)‖ ≤ (1 / 4 : ℝ) ∧
@@ -302,7 +302,7 @@ private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
     nlinarith only [hδsmall, hδ.le, mul_nonneg hCh (mul_nonneg C.coe_nonneg hδ.le)]
   refine ⟨δ, hδ, min_le_left _ _, ?_⟩
   intro v hv
-  let q := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
+  let q := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
   have hdist : ‖alpha v - q‖ ≤ C * δ := by
     have hh := halpha.dist_le_mul v ⟨0, Metric.mem_closedBall_self hR.le⟩
     rw [hzero] at hh
@@ -333,7 +333,7 @@ private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
 end AddCircle
 
 namespace DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -341,7 +341,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 private theorem graph_h3_inclusion_comp
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
+    (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1))
@@ -353,36 +353,36 @@ private theorem graph_h3_inclusion_comp
           (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)) v := by
   apply PiLp.ext
   intro i
-  exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v i)
+  exact Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v i)
 
 private theorem graph_high_field_h2_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {R : ℝ} (hR : 0 < R)
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1)
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1)
     (C : ℝ)
     (hlift : ∀ T : ℝ,
-      ∀ v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
+      ∀ v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
       ∀ w : ℝ → Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R,
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R,
       (fun t => (w t).val) =ᵐ[timeMeasure T] (fun t => ContinuousLinearMap.piLpMap 2
         (fun _ : ι => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1)) (v t)) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
         (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : (1 : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T]
             (fun t => alpha (w t)) ∧ ‖a₂‖ ≤ C * (Real.sqrt T + ‖v‖))
     {T : ℝ}
-    (v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T) :
+    (v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
     let A := fun (_ : ℝ) z => tensorHsCongrL g 0 0
       (by norm_num : (1 : ℝ) = ((1 : ℕ) : ℝ)) (alpha z)
     (∀ᵐ t ∂timeMeasure T, ‖J (v t)‖ ≤ R) →
-    ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+    ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
       (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
           (fun t => extendClosedBall hR.le A t (J (v t))) := by
@@ -416,26 +416,26 @@ private theorem graph_high_field_h2_lift
   have hm : J (v t) ∈ Metric.closedBall 0 R := hwv ▸ (w t).property
   rw [extendClosedBall_apply hR.le A t _ hm, hS]
   have hwsub : (w t) = ⟨J (v t), hm⟩ := Subtype.ext hwv
-  apply TensorHs.ext
-  have hc {a b : ℝ} (hab : a = b) (z : TensorHs g 0 0 a) :
+  apply Tensor.SobolevScale.TensorHs.ext
+  have hc {a b : ℝ} (hab : a = b) (z : Tensor.SobolevScale.TensorHs g 0 0 a) :
       (tensorHsCongrL g 0 0 hab z).coeff = z.coeff := by
     cases hab
     rfl
   change (a₂ t).coeff = (tensorHsCongrL g 0 0 _ (alpha ⟨J (v t), hm⟩)).coeff
   rw [hc, ← hwsub]
-  exact congrArg TensorHs.coeff ht
+  exact congrArg Tensor.SobolevScale.TensorHs.coeff ht
 
 private theorem exists_graphical_coefficient_with_h2_field_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
     ∃ R : ℝ, ∃ hR : 0 < R, ∃ Ca : ℝ≥0,
       ∃ alpha : Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-          TensorHs g 0 0 1,
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+          Tensor.SobolevScale.TensorHs g 0 0 1,
       LipschitzWith Ca alpha ∧
       (∀ v x, scalarH1ToContinuous g (alpha v) x =
         graphDiffusionCoefficient (WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
@@ -444,9 +444,9 @@ private theorem exists_graphical_coefficient_with_h2_field_lift
       let A := fun (_ : ℝ) z => tensorHsCongrL g 0 0
         (by norm_num : (1 : ℝ) = ((1 : ℕ) : ℝ)) (alpha z)
       ∀ T : ℝ,
-      ∀ v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
+      ∀ v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (v t)‖ ≤ R) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
         (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
             (fun t => extendClosedBall hR.le A t (J (v t))) := by
@@ -467,11 +467,11 @@ private theorem exists_graphical_coefficient_with_h2_field_lift
 private theorem graph_coefficient_time_and_principal_bounds
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R : ℝ} (hR : 0 < R) {Ca : ℝ≥0}
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -484,15 +484,15 @@ private theorem graph_coefficient_time_and_principal_bounds
     let A := fun (_ : ℝ) v =>
       tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) = ((1 : ℕ) : ℝ)) (alpha v)
     LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) ∧
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) ∧
     A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) ∧
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) ∧
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ R ∧ ∀ v, ‖v.val‖ ≤ δ →
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (A 0 v)‖ ≤ (1 / 4 : ℝ) ∧
       ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := ι) g (A 0 v)‖ ≤ (1 / 4 : ℝ) := by
   intro J slope hαeval' hg A
   have hA : LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) := by
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
     change dist (tensorHsCongrL g 0 0 _ _) (tensorHsCongrL g 0 0 _ _) ≤ _
@@ -503,7 +503,7 @@ private theorem graph_coefficient_time_and_principal_bounds
     simpa only [dist_eq_norm] using ((hα.dist_le_mul p.2 q.2).trans
       (mul_le_mul_of_nonneg_left hd Ca.coe_nonneg))
   have hA0 : A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
     apply graph_coefficient_eq_principal g (alpha ⟨0, Metric.mem_closedBall_self hR.le⟩)
       (fun x => WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
@@ -524,16 +524,16 @@ private theorem graph_coefficient_time_and_principal_bounds
 private theorem exists_circle_solution_of_lipschitz_diffusion
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (A : ℝ → Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 ((1 : ℕ) : ℝ))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))
     (Ca : ℝ≥0)
     (hA : LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2))
     (hA0 : A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g))) :
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g))) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -543,8 +543,8 @@ private theorem exists_circle_solution_of_lipschitz_diffusion
     let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((1 : ℕ) : ℝ))
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
       let field := maximalRegularityDuhamelVectorField hT 0 force
       u = maximalRegularityDuhamelVectorMap hT 0 force ∧
       (∀ᵐ t ∂timeMeasure T, ‖J (field t)‖ ≤ R ∧ ‖J (field t)‖ ≤ δ) ∧
@@ -557,10 +557,10 @@ private theorem exists_circle_solution_of_lipschitz_diffusion
             (AddCircle.parameterSecondDerivativeHsPi g 1 (f₀ + field t))) := by
   intro J K L
   let B := fun (_ : ℝ) (_ : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R) =>
-    (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R) =>
+    (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
   have hB : LipschitzWith 0 (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => B p.1 p.2) := by
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => B p.1 p.2) := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
     simp only [B, dist_self, NNReal.coe_zero, zero_mul, le_refl]
@@ -582,9 +582,9 @@ private theorem ae_parameter_principal_bounds_of_coefficient_lift
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {R δ T : ℝ} (hR : 0 ≤ R)
-    (A : ℝ → Metric.closedBall (0 : X) R → TensorHs g 0 0 ((1 : ℕ) : ℝ))
+    (A : ℝ → Metric.closedBall (0 : X) R → Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))
     (v : ℝ → X)
-    (a₂ : ℝ → TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))
+    (a₂ : ℝ → Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))
     (ha₂ : (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
         (fun t => extendClosedBall hR A t (v t)))
@@ -608,11 +608,11 @@ private theorem ae_circle_component_equation_of_coefficient_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ}
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
-    (field : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
-    (force : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
-    (aa : ℝ → TensorHs g 0 0 ((1 : ℕ) : ℝ))
-    (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (field : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (force : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+    (aa : ℝ → Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))
+    (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (ha₂ : (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T] aa)
     (hpde : ∀ᵐ t ∂timeMeasure T,
@@ -626,9 +626,9 @@ private theorem ae_circle_component_equation_of_coefficient_lift
           (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t))
           (AddCircle.parameterSecondDerivativeHs g 1 (f₀ i + field t i)) +
           tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-            ((0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i) := by
+            ((0 : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i) := by
   filter_upwards [hpde, ha₂, Lp.coeFn_zero
-    (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) 2 (timeMeasure T)] with t ht ha hz
+    (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) 2 (timeMeasure T)] with t ht ha hz
   intro i
   rw [ha, hz, Pi.zero_apply, PiLp.zero_apply, map_zero, add_zero]
   have hi := congrArg (fun z => z i) ht
@@ -638,16 +638,16 @@ private theorem ae_circle_component_equation_of_coefficient_lift
 private theorem exists_circle_solution_with_h2_diffusion
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (A : ℝ → Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 ((1 : ℕ) : ℝ))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))
     (Ca : ℝ≥0)
     (hA : LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2))
     (hA0 : A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)))
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)))
     (hsmall : ∀ t v, ‖v.val‖ ≤ δ →
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (A t v)‖ ≤ (1 / 4 : ℝ) ∧
       ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := ι) g (A t v)‖ ≤ (1 / 4 : ℝ)) :
@@ -658,16 +658,16 @@ private theorem exists_circle_solution_with_h2_diffusion
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
     (∀ T : ℝ,
-      ∀ v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
+      ∀ v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (v t)‖ ≤ R) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
         (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
             (fun t => extendClosedBall hR.le A t (J (v t)))) →
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T),
       let field := maximalRegularityDuhamelVectorField hT 0 force
       let aa := fun t => extendClosedBall hR.le A t (J (field t))
       u = maximalRegularityDuhamelVectorMap hT 0 force ∧
@@ -694,7 +694,7 @@ private theorem exists_circle_solution_with_h2_diffusion
             (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t))
             (AddCircle.parameterSecondDerivativeHs g 1 (f₀ i + field t i)) +
             tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-              ((0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) := by
+              ((0 : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) := by
   intro J K hlift
   obtain ⟨T, hT, u, force, hu, hstate, hlink, htrace, hderiv, hpde⟩ :=
     exists_circle_solution_of_lipschitz_diffusion g f₀ hR hδ A Ca hA hA0
@@ -703,11 +703,11 @@ private theorem exists_circle_solution_with_h2_diffusion
   let aa := fun t => extendClosedBall hR.le A t (J (field t))
   have hstateR : ∀ᵐ t ∂timeMeasure T, ‖J (field t)‖ ≤ R :=
     hstate.mono fun t ht => ht.1
-  have hfieldLift : ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+  have hfieldLift : ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
       (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T] aa :=
     hlift T field hstateR
-  let a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T :=
+  let a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T :=
     Classical.choose hfieldLift
   have ha₂ : (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T] aa :=
@@ -720,11 +720,11 @@ private theorem exists_circle_solution_with_h2_diffusion
 private theorem graph_fixed_point_with_h2_diffusion
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R : ℝ} (hR : 0 < R) {Ca : ℝ≥0}
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -742,16 +742,16 @@ private theorem graph_fixed_point_with_h2_diffusion
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2) →
     (∀ T : ℝ,
-      ∀ v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
+      ∀ v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (v t)‖ ≤ R) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
         (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
             (fun t => extendClosedBall hR.le A t (J (v t)))) →
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T),
       let field := maximalRegularityDuhamelVectorField hT 0 force
       let aa := fun t => extendClosedBall hR.le A t (J (field t))
       u = maximalRegularityDuhamelVectorMap hT 0 force ∧
@@ -778,7 +778,7 @@ private theorem graph_fixed_point_with_h2_diffusion
             (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t))
             (AddCircle.parameterSecondDerivativeHs g 1 (f₀ i + field t i)) +
             tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-              ((0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) := by
+              ((0 : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) := by
   intro J K A hαeval' hg hlift
   obtain ⟨hA, hA0, δ, hδ, hδR, hsmall⟩ :=
     graph_coefficient_time_and_principal_bounds g f₀ hR alpha hα hαeval' hg
@@ -788,14 +788,14 @@ private theorem graph_fixed_point_with_h2_diffusion
 private theorem graph_ae_equation_of_sobolev_evolution
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {R : ℝ} (hR : 0 < R)
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-    (field : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T)
-    (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1) {T : ℝ}
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+    (field : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T)
+    (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -827,7 +827,7 @@ private theorem graph_ae_equation_of_sobolev_evolution
         (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) •
           deriv (deriv (f t)) x) t := by
   intro J K C A aa L hαeval' hstate hlink hderiv hpde
-  let bb := fun (_ : ℝ) => (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+  let bb := fun (_ : ℝ) => (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
   have hbb : ∀ t, bb t = 0 := fun _ => rfl
   have hpoint := ae_hasDerivAt_of_circle_sobolev_evolution g u field f₀ force
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -863,10 +863,10 @@ private theorem graph_ae_equation_of_sobolev_evolution
 private theorem graph_parameterDerivative_forcing_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)))
+    (f₄ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)))
     {T : ℝ} (hT : 0 < T)
-    (force : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-    (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    (force : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+    (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
@@ -883,8 +883,8 @@ private theorem graph_parameterDerivative_forcing_lift
           (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t))
           (AddCircle.parameterSecondDerivativeHs g 1 (f₀ i + field t i)) +
           tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-            ((0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) →
-    ∃ FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
+            ((0 : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i)) →
+    ∃ FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
       parameterDerivativeDuhamelForcing g 0 hT force =
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
           tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -898,7 +898,7 @@ private theorem graph_parameterDerivative_forcing_lift
           (AddCircle.parameterSecondDerivativeHs g 1
             (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2) (f₄ i) + field t i)) +
           tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-            ((0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i) := by
+            ((0 : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) T) t i) := by
     simpa only [f₀, P, ContinuousLinearMap.piLpMap_apply] using hpde₂
   obtain ⟨FH, hFH⟩ := exists_parameterDerivative_forcing_lift_of_principal_norm_lt_one
     g hT force f₄ a₂ 0 (1 / 4) (1 / 4)
@@ -909,11 +909,11 @@ private theorem graph_parameterDerivative_forcing_lift
 private theorem graph_exists_derivative_forcing_lift_of_coefficients
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)))
+    (f₄ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)))
     {R : ℝ} (hR : 0 < R) {Ca : ℝ≥0}
     (alpha : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-        TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1) (hα : LipschitzWith Ca alpha) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
@@ -934,9 +934,9 @@ private theorem graph_exists_derivative_forcing_lift_of_coefficients
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀ + v.val) i)) x))) →
     (∀ T : ℝ,
-      ∀ v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
+      ∀ v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (v t)‖ ≤ R) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
         (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T]
             (fun t => extendClosedBall hR.le A t (J (v t)))) →
@@ -945,8 +945,8 @@ private theorem graph_exists_derivative_forcing_lift_of_coefficients
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2) →
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
         u = maximalRegularityDuhamelVectorMap hT 0 force ∧
         timeH1.trace0 _ T u = 0 ∧
         parameterDerivativeDuhamelForcing g 0 hT force =
@@ -965,14 +965,14 @@ private theorem graph_exists_derivative_forcing_lift_of_coefficients
     graph_fixed_point_with_h2_diffusion g f₀ hR alpha hα hαeval' hg hlift
   let field := maximalRegularityDuhamelVectorField (I := 𝓘(ℝ, ℝ))
     (M := AddCircle (1 : ℝ)) (g := g) (r := 0) (s := 0) (a := ((1 : ℕ) : ℝ)) hT 0 force
-  have hforcing : ∃ FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
+  have hforcing : ∃ FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T,
       parameterDerivativeDuhamelForcing g 0 hT force =
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
           tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))).compLpL
               2 (timeMeasure T) FH :=
     graph_parameterDerivative_forcing_lift g f₄ hT force a₂ hsmall₂ hpde₂
-  let FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T := hforcing.choose
+  let FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T := hforcing.choose
   refine ⟨T, hT, u, force, FH, hu, htrace, ?_, ?_⟩
   · exact hforcing.choose_spec
   · exact graph_ae_equation_of_sobolev_evolution g f₀ hR alpha u field force
@@ -981,7 +981,7 @@ private theorem graph_exists_derivative_forcing_lift_of_coefficients
 private theorem exists_graphical_curve_shortening_with_derivative_forcing_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2))) :
+    (f₄ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2))) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
@@ -1000,8 +1000,8 @@ private theorem exists_graphical_curve_shortening_with_derivative_forcing_lift
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2) →
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T),
         u = maximalRegularityDuhamelVectorMap hT 0 force ∧
         timeH1.trace0 _ T u = 0 ∧
         parameterDerivativeDuhamelForcing g 0 hT force =
@@ -1024,8 +1024,8 @@ private theorem exists_graphical_curve_shortening_with_derivative_forcing_lift
 private theorem contDiff_two_of_circle_h3_representative
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ W : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) :
+    (f₀ W : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
@@ -1045,7 +1045,7 @@ private theorem contDiff_two_of_circle_h3_representative
     rw [← hW, ← map_add]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have h := AddCircle.contDiff_two_scalarH1PiToContinuous g V
   rw [hV] at h
@@ -1054,7 +1054,7 @@ private theorem contDiff_two_of_circle_h3_representative
 theorem exists_graphical_curve_shortening_with_continuous_h3_representative_of_metric_coefficient
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2))) :
+    (f₄ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2))) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
@@ -1073,9 +1073,9 @@ theorem exists_graphical_curve_shortening_with_continuous_h3_representative_of_m
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2) →
     ∃ T : ℝ, ∃ hT : 0 < T,
-      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (force FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
-        (W : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))),
+      ∃ (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (force FH : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
+        (W : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))),
         u = maximalRegularityDuhamelVectorMap hT 0 force ∧
         timeH1.trace0 _ T u = 0 ∧
         parameterDerivativeDuhamelForcing g 0 hT force =

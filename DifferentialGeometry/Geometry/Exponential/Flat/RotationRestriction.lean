@@ -15,7 +15,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instSpace : NormedSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -78,7 +78,7 @@ theorem exists_uniform_affine_displacement (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {
     exact (min_le_left c₀ 1).trans (hmovement ▸ hmin _ hmem)
   · exact (min_le_right c₀ 1).trans (le_of_not_gt hsmall)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 end
 
 end UniformDisplacement
@@ -91,7 +91,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -194,7 +194,7 @@ theorem exists_near_conjugate_axis_separation (G : Subgroup (V ≃ᵃⁱ[ℝ] V)
   rw [AffineIsometryEquiv.symm_apply_apply] at hh
   exact (not_lt_of_ge hh) hsmall
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 end
 
 end AxisSeparation
@@ -207,7 +207,7 @@ noncomputable section
 
 open Set Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -261,7 +261,7 @@ theorem smallRotation_displacements_span_at (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) 
   · rw [← hv, ← heq]
     exact (affine_recenter_zero g p).symm
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 end
 
 end BasedRotations
@@ -274,7 +274,7 @@ noncomputable section
 
 open Set Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
@@ -399,7 +399,7 @@ theorem nearConjugate_axis_points (g k : V ≃ᵃⁱ[ℝ] V)
   rw [← hfix] at hm
   exact sub_eq_zero.mp hm
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 end
 
 end NearConjugateAxes
@@ -411,7 +411,7 @@ noncomputable section
 
 open Set Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -658,4 +658,4 @@ theorem affineTranslationModule_span_eq_top (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) 
   rw [heq]
   exact g.property
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

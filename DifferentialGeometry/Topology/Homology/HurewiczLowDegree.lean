@@ -68,7 +68,6 @@ theorem
   @homotopyTwo_subsingleton_of_homologyTwo_of_sphereNullhomotopic M _ _ hnull
     (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd) q
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
 theorem
     sphereHurewiczTwoCanonical_iff_forall_subsingleton_homotopyGroup_of_noncompactPoincareDuality
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -111,7 +110,6 @@ end DifferentialGeometry.Topology
 namespace DifferentialGeometry.Topology
 
 open CategoryTheory CategoryTheory.Limits ContinuousMap _root_.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 variable {Y : Type u} [TopologicalSpace Y]

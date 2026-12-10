@@ -15,7 +15,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Algebra.Group
 
@@ -636,4 +636,4 @@ theorem fundamentalGroupEquiv_parenthesizedFiniteConnectedSum_comp_orderedFactor
       (fun _ => MulEquiv.refl _) i) g
   exact hreindex.symm
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,25 +13,24 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
-namespace ObservedHistory
 
-theorem seedVol_of_orig (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc : 0 < r ^ 2)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem seedVol_of_orig (H : Surgery.Topology.RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc : 0 < r ^ 2)
     {v : Icc (0 : ℝ) H.toHistory.horizon} {p : (H.toHistory.stageAt v).Carrier} {A : ℝ}
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p r) :
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p r) :
     ENNReal.ofReal (A⁻¹ * 1 ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         ((H.rescale (r ^ 2) hc).toHistory.stageAt (H.rescaleTime hc v)).Carrier
         ((H.rescale (r ^ 2) hc).toHistory.stageMetric
           ((H.rescale (r ^ 2) hc).toHistory.activeStage (H.rescaleTime hc v))
@@ -62,8 +60,8 @@ private theorem scaled_seedTime_lower {c t a s n : ℝ} (hc : 0 < c)
     _ ≤ (2 * (c * s)) / 2 := div_le_div_of_nonneg_right hscaled (by norm_num)
     _ = c * s := by ring
 
-theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
+theorem hbd_stage_jointPrefix_seedVol {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {T₀ Qt : ℕ → ℝ}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -71,9 +69,9 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -84,7 +82,7 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -133,11 +131,11 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-            riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
               (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
                 (pT k) 1)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -176,7 +174,7 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -206,24 +204,24 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
-          (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
+          (¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
-          ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
+          ∃ᶠ n in atTop, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁)
     (hrerunE8' :
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-      let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+      let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
       ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-        (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+        (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
       let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-      let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+      let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
       let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
       let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
       let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -232,7 +230,7 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-      ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+      ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
         (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
         (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -274,17 +272,17 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
     (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius η₁ C1₁ C2₁)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hT₀m : Monotone T₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-    let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+    let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
     ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-      (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+      (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
     let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+    let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
     let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -293,7 +291,7 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-    ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+    ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
       (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
       (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -371,6 +369,6 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
   exact Rc.left_localized_bad_at_of_stage_crossing hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
     (hi k) hak hE hF hT (hsel k)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

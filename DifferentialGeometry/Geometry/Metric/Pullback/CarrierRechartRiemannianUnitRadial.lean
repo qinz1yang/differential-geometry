@@ -22,17 +22,16 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section UnitRadialField
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Topology.TransportedCarrier
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
   [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]

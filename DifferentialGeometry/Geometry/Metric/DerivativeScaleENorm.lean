@@ -7,9 +7,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -19,27 +18,27 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem metricCovDeriv_scaleMetric_left (c : ℝ) (hc : 0 < c)
     (g gRef : SmoothRiemannianMetric I M) (m : ℕ) :
-    metricCovDeriv (scaleMetric c hc g) gRef m = c • metricCovDeriv g gRef m := by
+    Convergence.CovariantDerivative.metricCovDeriv (scaleMetric c hc g) gRef m = c • Convergence.CovariantDerivative.metricCovDeriv g gRef m := by
   have hfield : metricTensorField (scaleMetric c hc g) = c • metricTensorField g := by
     ext x v
     simp [metricTensorField_apply, scaleMetric_inner, smul_eq_mul]
-  rw [metricCovDeriv_eq_covDerivOfField, hfield, covDerivOfField_smul,
-    ← metricCovDeriv_eq_covDerivOfField]
+  rw [Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField, hfield, Convergence.CovariantDerivative.covDerivOfField_smul,
+    ← Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
 
 theorem metricCovDerivNorm_self_zero (g : SmoothRiemannianMetric I M) (x : M) :
-    metricCovDerivNorm 0 g g x = Real.sqrt (Module.finrank ℝ E : ℝ) := by
+    Convergence.CovariantDerivative.Bounds.metricCovDerivNorm 0 g g x = Real.sqrt (Module.finrank ℝ E : ℝ) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
-  have hinv : MetricInverseInBasis g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have h := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hcard := normSq0S_metricTensor0S_eq_card g basis _ hinv
   have hfield : metricTensorField g x = metricTensor0S g x := by
     ext v
     rw [metricTensorField_apply, metricTensor0S_apply]
-  change Real.sqrt (normSq0S g x 2 (metricTensorField g x)) = _
+  change Real.sqrt (TensorInner.FiberMetric.normSq0S g x 2 (metricTensorField g x)) = _
   rw [hfield, hcard, Fintype.card_fin]
   rfl
 
@@ -49,28 +48,28 @@ theorem metricDerivNorm_scaleMetric_both_left (c : ℝ) (hc : 0 < c)
       c * metricDerivNorm m g h gRef x := by
   simp only [metricDerivNorm, metricDiffCovDerivAt,
     metricCovDeriv_scaleMetric_left, ContMDiffSection.coe_smul, Pi.smul_apply]
-  rw [← smul_sub, sqrt_normSq0S_smul, abs_of_pos hc]
+  rw [← smul_sub, TensorInner.Tensor0S.sqrt_normSq0S_smul, abs_of_pos hc]
 
 theorem metricDerivNorm_scaleMetric_self (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     metricDerivNorm m (scaleMetric c hc g) g g x =
       if m = 0 then |c - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) else 0 := by
   have hdiff : metricDiffCovDerivAt m (scaleMetric c hc g) g g x =
-      (c - 1) • metricCovDeriv g g m x := by
+      (c - 1) • Convergence.CovariantDerivative.metricCovDeriv g g m x := by
     simp only [metricDiffCovDerivAt, metricCovDeriv_scaleMetric_left,
       ContMDiffSection.coe_smul, Pi.smul_apply, sub_smul, one_smul]
-  rw [metricDerivNorm, hdiff, sqrt_normSq0S_smul]
-  change |c - 1| * metricCovDerivNorm m g g x = _
+  rw [metricDerivNorm, hdiff, TensorInner.Tensor0S.sqrt_normSq0S_smul]
+  change |c - 1| * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm m g g x = _
   cases m with
   | zero => simp only [metricCovDerivNorm_self_zero, ite_true]
-  | succ m => simp only [covNorm_self_succ, mul_zero, Nat.succ_ne_zero, ite_false]
+  | succ m => simp only [Convergence.CovariantDerivative.covNorm_self_succ, mul_zero, Nat.succ_ne_zero, ite_false]
 
 theorem metricDerivNorm_scaleMetric_left_le (c : ℝ) (hc : 0 < c)
     (g gRef : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     metricDerivNorm m (scaleMetric c hc g) gRef gRef x ≤
       c * metricDerivNorm m g gRef gRef x +
         |c - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) := by
-  have h := metricDerivNorm_triangle m (scaleMetric c hc g)
+  have h := Convergence.CovariantDerivative.metricDerivNorm_triangle m (scaleMetric c hc g)
     (scaleMetric c hc gRef) gRef gRef x
   rw [metricDerivNorm_scaleMetric_both_left, metricDerivNorm_scaleMetric_self] at h
   have herror : (if m = 0 then |c - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) else 0) ≤
@@ -137,18 +136,18 @@ theorem metricDerivNorm_scaleMetric_same_metric
     (c d : ℝ) (hc : 0 < c) (hd : 0 < d)
     (g gRef : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     metricDerivNorm j (scaleMetric c hc g) (scaleMetric d hd g) gRef x =
-      |c - d| * metricCovDerivNorm j g gRef x := by
+      |c - d| * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm j g gRef x := by
   simp only [metricDerivNorm, metricDiffCovDerivAt,
     metricCovDeriv_scaleMetric_left, ContMDiffSection.coe_smul, Pi.smul_apply]
-  rw [← sub_smul, sqrt_normSq0S_smul]
+  rw [← sub_smul, TensorInner.Tensor0S.sqrt_normSq0S_smul]
   rfl
 
 theorem metricCovDerivNorm_scaleMetric_left
     (c : ℝ) (hc : 0 < c) (g gRef : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
-    metricCovDerivNorm j (scaleMetric c hc g) gRef x =
-      c * metricCovDerivNorm j g gRef x := by
-  simp only [metricCovDerivNorm, metricCovDeriv_scaleMetric_left,
+    Convergence.CovariantDerivative.Bounds.metricCovDerivNorm j (scaleMetric c hc g) gRef x =
+      c * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm j g gRef x := by
+  simp only [Convergence.CovariantDerivative.Bounds.metricCovDerivNorm, metricCovDeriv_scaleMetric_left,
     ContMDiffSection.coe_smul, Pi.smul_apply]
-  rw [sqrt_normSq0S_smul, abs_of_pos hc]
+  rw [TensorInner.Tensor0S.sqrt_normSq0S_smul, abs_of_pos hc]
 
 end DifferentialGeometry.Geometry.Metric

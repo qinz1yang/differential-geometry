@@ -13,48 +13,23 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (embedRS
-    exists_tangent_orthonormalBasisS_with_norm_sum
-    fiberNormSqComponent
-    fiberNormSqComponent_embedRS
-    fiberNormSqComponent_smul
-    fiberNormSqComponent_sum
-    fiberNormSqSummand
-    riemannianFiberNormSq
-    riemannianFiberNormSq_add_le
-    riemannianFiberNormSq_eq_sum_componentS_sq
-    riemannianFiberNormSq_nonneg
-    riemannianFiberNormSq_slot0Curry_le_of_frame
-    riemannianFiberNormSq_slotSub_le
-    riemannianFiberNormSq_sub_le
-    riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame
-    riemannianFiberNormSq_sum_le_card_mul
-    slot0Curry
-    slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec
-    tensor00Scalar
-    tensor00Scalar_apply
-    tensor0SAsRS_apply
-    tensor0SToTensorRS
-    toModel_tensorSlotSubstCLM_apply)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (embedRS fiberNormSqComponent fiberNormSqComponent_embedRS fiberNormSqComponent_smul fiberNormSqComponent_sum fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg riemannianFiberNormSq_slotSub_le riemannianFiberNormSq_sub_le riemannianFiberNormSq_sum_le_card_mul toModel_tensorSlotSubstCLM_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (exists_tangent_orthonormalBasisS_with_norm_sum riemannianFiberNormSq_eq_sum_componentS_sq tensor00Scalar tensor00Scalar_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (riemannianFiberNormSq_slot0Curry_le_of_frame riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame slot0Curry slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec tensor0SAsRS_apply tensor0SToTensorRS)
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -85,37 +60,37 @@ private lemma riemannianFiberNormSq_succ_eq_sum_slot0Curry_smoothOrthoFrame
       riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
         ∑ K : Fin 0 → Fin (Module.finrank ℝ E), ∑ J : Fin s → Fin (Module.finrank ℝ E),
           fiberNormSqSummand (I := I) (M := M) g x 0 s S (Module.finrank ℝ E) e K J := fun S =>
-    riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g s x S e hn horth
+    TensorNabla.FiberNorm.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g s x S e hn horth
   have hreprSucc : ∀ S : TensorRSSpace 0 (s + 1) I x,
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x S =
         ∑ K : Fin 0 → Fin (Module.finrank ℝ E), ∑ J : Fin (s + 1) → Fin (Module.finrank ℝ E),
           fiberNormSqSummand (I := I) (M := M) g x 0 (s + 1) S (Module.finrank ℝ E) e K J := fun
             S =>
-    riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (s + 1) x S e hn horth
+    TensorNabla.FiberNorm.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (s + 1) x S e hn horth
   exact riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame (I := I) (M := M) g s x e
     (fun k : Fin 0 => k.elim0) hreprS hreprSucc T
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
 lemma tensor00Scalar_unitZeroSec (x : M) :
-    tensor00Scalar (I := I) (M := M) x (unitZeroSec (I := I) (M := M) x) = 1 := by
+    tensor00Scalar (I := I) (M := M) x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) = 1 := by
   rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0)]
-  rw [show ((unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) : ℝ) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) from rfl]
-  rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
+  rw [show ((DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) : ℝ) =
+      Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) from rfl]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.constOfIsEmpty_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
 lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
-    τ = tensor00Scalar (I := I) (M := M) x τ • unitZeroSec (I := I) (M := M) x := by
+    τ = tensor00Scalar (I := I) (M := M) x τ • DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
   apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
   intro v
   rw [show v = (fun k : Fin 0 => k.elim0) from funext (fun k => k.elim0)]
   rw [Tensor0SSpace.toModel_smul, smul_apply]
-  rw [show Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x)
+  rw [show Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
       (fun k : Fin 0 => k.elim0) = 1 from by
-    rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
       ContinuousMultilinearMap.constOfIsEmpty_apply]]
   rw [show Tensor0SSpace.toModel τ (fun k : Fin 0 => k.elim0) =
       tensor00Scalar (I := I) (M := M) x τ from
@@ -335,7 +310,7 @@ private lemma covGradBundleEquiv_secondCovDeriv_eq_covGrad_secondCovDerivCc
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, V b⟩ : TotalSpace E (TangentSpace I))))
     (x : M) :
-    covGradBundleEquiv (I := I) (M := M) 0 s x
+    Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
         ((tensorCov (I := I) g 0 s).toFun
           (fun y : M => tensorSecondCovDeriv (I := I) g 0 s V V
             (fun z : M => S.toSection z) y) x) =
@@ -351,34 +326,34 @@ private noncomputable def secondCovDerivCommutatorSum
   (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       riemannSec (tensorCov (I := I) g 0 s) V X
         (covApply (tensorCov (I := I) g 0 s) V (fun y : M => S.toSection y)) x)
-      (unitZeroSec (I := I) (M := M) x) +
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       covApply (tensorCov (I := I) g 0 s) V
         (fun y : M => riemannSec (tensorCov (I := I) g 0 s) V X
           (fun z : M => S.toSection z) y) x)
-      (unitZeroSec (I := I) (M := M) x) +
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       riemannOp (tensorCov (I := I) g 0 s) x
         ((leviCivitaConnection (I := I) g).toFun X x (V x)) (V x) (S.toSection x))
-      (unitZeroSec (I := I) (M := M) x) +
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       riemannOp (tensorCov (I := I) g 0 s) x (X x)
         ((leviCivitaConnection (I := I) g).toFun V x (V x)) (S.toSection x))
-      (unitZeroSec (I := I) (M := M) x) -
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
         (riemannOp (leviCivitaConnection (I := I) g) x (V x) (X x) (V x)))
-      (unitZeroSec (I := I) (M := M) x) -
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       tensorSecondCovDeriv (I := I) g 0 s
         (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y)) V
         (fun y : M => S.toSection y) x)
-      (unitZeroSec (I := I) (M := M) x) -
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
       tensorSecondCovDeriv (I := I) g 0 s V
         (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y))
         (fun y : M => S.toSection y) x)
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma slot0Curry_secondCovDeriv_sub_eq_commutatorSum
@@ -393,12 +368,12 @@ private lemma slot0Curry_secondCovDeriv_sub_eq_commutatorSum
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             tensorSecondCovDeriv (I := I) g 0 (s + 1) V V
                 (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x)
-            (unitZeroSec (I := I) (M := M) x)) (X x) -
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (X x) -
         tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (covGrad (I := I) (M := M) g 0 s
               (secondCovDerivCc (I := I) (M := M) g s hVs S)).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) (X x) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (X x) =
       secondCovDerivCommutatorSum (I := I) (M := M) g s S V X x := by
   classical
   apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
@@ -448,7 +423,7 @@ private lemma slot0_read_curv_eq_sum_carrier
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) (X x)) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (X x)) =
       ∑ i : Fin (Module.finrank ℝ E),
         tensor0SToTensorRS (I := I) (M := M) x
           (secondCovDerivCommutatorSum (I := I) (M := M) g s S
@@ -484,17 +459,17 @@ private lemma slot0_read_curv_eq_sum_carrier
           (covGrad (I := I) (M := M) g 0 s
             (secondCovDerivCc (I := I) (M := M) g s
               (smoothOrthoFrame_smooth (I := I) g x i) S)).toSection x))
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         tensorSecondCovDeriv (I := I) g 0 (s + 1) (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame (I := I) g x i)
             (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) -
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (covGrad (I := I) (M := M) g 0 s
           (secondCovDerivCc (I := I) (M := M) g s
             (smoothOrthoFrame_smooth (I := I) g x i) S)).toSection x)
-        (unitZeroSec (I := I) (M := M) x) from by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from by
     rw [sub_apply]]
   rw [map_sub, sub_apply]
   congr 1
@@ -582,7 +557,7 @@ lemma slot0_read_curv_eq_frameFree
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) (X x)) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (X x)) =
       ∑ i : Fin (Module.finrank ℝ E),
           nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) X
@@ -680,13 +655,13 @@ private lemma fiberNormSqComponent_eq_eval_unitEval
     fiberNormSqComponent (I := I) (M := M) g x 0 s T n e K₀ J =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun k => e (J k)) := by
   rw [fiberNormSqComponent]
   have hscal : (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 0 x).symm
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (e (K₀ k)))) =
-      unitZeroSec (I := I) (M := M) x := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
     apply Tensor0SSpace.toModel_injective
     apply ContinuousMultilinearMap.ext
     intro m
@@ -704,8 +679,8 @@ private lemma fiberNormSqComponent_eq_eval_unitEval
       rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
         ContinuousMultilinearMap.mkPiAlgebra_apply]
       simp
-    have hR : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) m = 1 := by
-      rw [unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
+    have hR : Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) m = 1 := by
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
         ContinuousMultilinearMap.constOfIsEmpty_apply]
     rw [hL, hR]
   rw [hscal]
@@ -718,7 +693,7 @@ private lemma riemannianFiberNormSq_eq_embedRS_unitEval
       riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (embedRS (I := I) (M := M) x s
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-            (unitZeroSec (I := I) (M := M) x))) := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))) := by
   classical
   obtain ⟨n, e, _bse, _hn, _hbse, _horth, _hpars, _hexpand, hreprS⟩ :=
     exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
@@ -727,12 +702,12 @@ private lemma riemannianFiberNormSq_eq_embedRS_unitEval
   rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
     (embedRS (I := I) (M := M) x s
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-        (unitZeroSec (I := I) (M := M) x))) K₀]
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))) K₀]
   refine Finset.sum_congr rfl (fun J _ => ?_)
   rw [fiberNormSqComponent_eq_eval_unitEval (I := I) (M := M) g x s T e K₀ J]
   rw [fiberNormSqComponent_embedRS (I := I) (M := M) g x s
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-      (unitZeroSec (I := I) (M := M) x)) e K₀ J]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) e K₀ J]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -744,22 +719,22 @@ private lemma riemannSec_tensorRSCov_unitEval
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         riemannSec (tensorCov (I := I) g 0 s)
           (fun b => X b) (fun b => W b) (fun b => τ b) x)
-        (unitZeroSec (I := I) (M := M) x) =
-      riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
+      riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => W b)
         (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from τ b)
-          (unitZeroSec (I := I) (M := M) b)) x := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b)) x := by
   classical
-  apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+  apply TensorField.Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro u
   have hkey := riemannSec_tensorCov_apply_eval (I := I) (M := M) g 0 s X W τ
-    (unitZeroSec (I := I) (M := M)) x u
-  have hzero : riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)) x u
+  have hzero : riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       (fun b => X b) (fun b => W b)
-      (fun b => unitZeroSec (I := I) (M := M) b) x = 0 :=
+      (fun b => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) x = 0 :=
     riemannSec_tensor0SCov_zero_eq_zero (I := I) g X W
-      (fun b => unitZeroSec (I := I) (M := M) b) unitZeroSec.contMDiff x
+      (fun b => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec.contMDiff x
   rw [hzero, map_zero] at hkey
   have hzeromodel : Tensor0SSpace.toModel (0 : Tensor0SSpace s I x) u = 0 := by simp
   rw [hzeromodel, sub_zero] at hkey
@@ -814,14 +789,14 @@ lemma nablaTensorCurvSec_tensorRSCov_unitEval
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
           (fun b => X b) (fun b => Y b) (fun b => Z b) (fun b => τ b) x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       nablaTensor0SCurv (I := I) g s X Y Z
         (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from τ b)
-          (unitZeroSec (I := I) (M := M) b)) x := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b)) x := by
   classical
   set A : Π b : M, Tensor0SSpace s I b :=
     fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from τ b)
-      (unitZeroSec (I := I) (M := M) b) with hA
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) with hA
   have hCovXY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (leviCivitaConnection (I := I) g)
       (fun b => X b) (fun b => Y b))) :=
     covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Y.contMDiff
@@ -862,12 +837,12 @@ lemma nablaTensorCurvSec_tensorRSCov_unitEval
     have hsec_eq : (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
           riemannSec (tensorCov (I := I) g 0 s)
             (fun b' => Y b') (fun b' => Z b') (fun b' => τ b') b)
-          (unitZeroSec (I := I) (M := M) b)) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b)) =
         (fun b => riemannSec
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (fun b' => Y b') (fun b' => Z b')
           (fun b' => (show Tensor0SSpace 0 I b' →L[ℝ] Tensor0SSpace s I b' from τ b')
-            (unitZeroSec (I := I) (M := M) b')) b) := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b')) b) := by
       funext b
       exact riemannSec_tensorRSCov_unitEval (I := I) (M := M) g s Y Z τ b
     rw [hsec_eq]
@@ -901,7 +876,7 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
           Cd s * riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x) := by
   classical
   obtain ⟨Kw, hKw_nn, hKw⟩ :=
-    exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound (I := I) (M := M) g
+    CurvatureOperator.Bounds.Uniform.exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound (I := I) (M := M) g
   refine ⟨fun s => (s : ℝ) ^ 2 * Kw, fun s => by positivity, fun s S x a => ?_⟩
   set B : Fin (Module.finrank ℝ E) →
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun i =>
@@ -912,17 +887,17 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
       (smoothOrthoFrame_smooth (I := I) g x a) with hBa
   set A : Π b : M, Tensor0SSpace s I b := fun b =>
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from S.toSection b)
-      (unitZeroSec (I := I) (M := M) b) with hA
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) with hA
   set W : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    nablaBaseSlotCurvFrameSumCLM (I := I) g B Ba x with hW
+    Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g B Ba x with hW
   set V : TensorRSSpace 0 s I x := ∑ i : Fin (Module.finrank ℝ E),
     nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
       (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
       (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x with hV
   have hVunit : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from V)
-      (unitZeroSec (I := I) (M := M) x) =
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       (- ∑ k : Fin s,
-        tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) (A x)) := by
+        SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) (A x)) := by
     rw [hV]
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           ∑ i : Fin (Module.finrank ℝ E),
@@ -940,11 +915,11 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
           nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         nablaTensor0SCurv (I := I) g s (B i) (B i) Ba A x := fun i =>
       nablaTensorCurvSec_tensorRSCov_unitEval (I := I) (M := M) g s (B i) (B i) Ba S.toSection x
     rw [Finset.sum_congr rfl (fun i _ => hper i)]
-    apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+    apply TensorField.Tensor0SSpace.toModel_injective
     apply ContinuousMultilinearMap.ext
     intro u
     let uT : Fin s → TangentSpace I x :=
@@ -952,8 +927,8 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
     change Tensor0SSpace.eval (∑ i : Fin (Module.finrank ℝ E),
         nablaTensor0SCurv (I := I) g s (B i) (B i) Ba A x) uT =
       Tensor0SSpace.eval
-        (- ∑ k : Fin s, tensorSlotSubstCLM (I := I) s x
-          (tangentSlotCLM (I := I) s k W) (A x)) uT
+        (- ∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x
+          (SlotSubstitution.tangentSlotCLM (I := I) s k W) (A x)) uT
     rw [Tensor0SSpace.eval_sum]
     rw [frame_sum_nablaTensor0SCurv_diag_baseSlot_eval (I := I) g s Ba A
       (contMDiff_unitEvalSection (I := I) (M := M) g s S) x uT]
@@ -965,7 +940,7 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i)) Ba x w) = W w := by
       intro w
-      rw [hW, nablaBaseSlotCurvFrameSumCLM_apply]
+      rw [hW, Operator.nablaBaseSlotCurvFrameSumCLM_apply]
     simp_rw [hWuk]
     rw [Tensor0SSpace.eval_neg]
     refine congrArg Neg.neg ?_
@@ -1009,10 +984,10 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           tensorCovDerivAt (I := I) (M := M) g 0 s S x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x (e j)))
-          (unitZeroSec (I := I) (M := M) x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
-          (unitZeroSec (I := I) (M := M) x) from rfl]
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from rfl]
     exact tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s x
       ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
   rw [← hslice]
@@ -1037,7 +1012,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x U =
         ∑ K : Fin 0 → Fin n, ∑ J : Fin (s + 1) → Fin n,
           fiberNormSqSummand (I := I) (M := M) g x 0 (s + 1) U n e K J := fun U =>
-    riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (s + 1) x U e hn horth
+    TensorNabla.FiberNorm.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (s + 1) x U e hn horth
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
   set grad : ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
     ((covGrad (I := I) (M := M) g 0 s S).toSection x) with hgrad
@@ -1117,7 +1092,7 @@ private theorem exists_frameSummed_curvDirCovDeriv_fiberNormSq_le
             ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by
   classical
   obtain ⟨Kbase, hKbase_nn, hKbase⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g
   set n : ℕ := Module.finrank ℝ E with hn
   refine ⟨fun _ => (n : ℝ) * ((n : ℝ) * (n : ℝ) * Kbase),
     fun _ => by positivity, fun s S x a => ?_⟩
@@ -1421,7 +1396,7 @@ private theorem tensorCurv_le_of
   classical
   set T₀ : Tensor0SSpace s I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-      (unitZeroSec (I := I) (M := M) x) with hT₀
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) with hT₀
   have hTlift : unitScalarRSLift (I := I) (M := M) x T₀ = T := by
     apply ContinuousLinearMap.ext
     intro D
@@ -1432,10 +1407,10 @@ private theorem tensorCurv_le_of
     riemannOp (leviCivitaConnection (I := I) g) x v w with hW
   have hslot :
       riemannOp
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           x v w T₀ =
         - ∑ k : Fin s,
-          tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) T₀ := by
+          SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) T₀ := by
     let : TopologicalSpace (TotalSpace (Tensor0SModel s ℝ E)
         (fun y : M => Tensor0SSpace s I y)) := tensor0SBundleTopology s
     let : FiberBundle (Tensor0SModel s ℝ E) (fun y : M => Tensor0SSpace s I y) :=
@@ -1465,14 +1440,14 @@ private theorem tensorCurv_le_of
         (V := fun b : M => Tensor0SSpace s I b) x T₀
     have hop :
         riemannOp
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             x v w T₀ =
           riemannSec
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (fun y => X y) (fun y => Y y) A x := by
       rw [← hXx, ← hYx, ← hAx]
       exact riemannOp_apply_smooth
-        (cov := Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+        (cov := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         X.contMDiff Y.contMDiff hA_smooth
     rw [hop]
     apply Tensor0SSpace.toModel_injective
@@ -1482,11 +1457,11 @@ private theorem tensorCurv_le_of
       fun k => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u k)
     change Tensor0SSpace.eval
         (riemannSec
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (fun y => X y) (fun y => Y y) A x) uT =
       Tensor0SSpace.eval
         (- ∑ k : Fin s,
-          tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) T₀) uT
+          SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) T₀) uT
     rw [riemannSec_tensor0SCov_apply_eval (I := I) g s X Y A hA_smooth x uT]
     rw [hAx]
     have hbase : ∀ z : TangentSpace I x, baseSlotCurv (I := I) g X Y x z = W z := by
@@ -1506,7 +1481,7 @@ private theorem tensorCurv_le_of
         riemannianFiberNormSq (I := I) (M := M) g 0 s x
           (embedRS (I := I) (M := M) x s
             (- ∑ k : Fin s,
-              tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) T₀)) := by
+              SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) T₀)) := by
     rw [← hTlift]
     rw [riemannianFiberNormSq_eq_embedRS_unitEval (I := I) (M := M) g x s]
     rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g s x v w T₀]
@@ -1534,7 +1509,7 @@ private theorem tensorCurv_le_of
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (embedRS (I := I) (M := M) x s
           (- ∑ k : Fin s,
-            tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) T₀))
+            SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) T₀))
         ≤ ((s : ℝ) ^ 2 * Kw) *
             riemannianFiberNormSq (I := I) (M := M) g 0 s x
               (embedRS (I := I) (M := M) x s T₀) := hbd
@@ -1549,12 +1524,12 @@ private theorem frameNablaR_le_of
     (g : SmoothRiemannianMetric I M) (s : ℕ) {Kw : ℝ} (hKw_nn : 0 ≤ Kw)
     (hKw : ∀ (x : M) (a : Fin (Module.finrank ℝ E)) (u : TangentSpace I x),
       g.inner x
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
               (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -1578,17 +1553,17 @@ private theorem frameNablaR_le_of
       (smoothOrthoFrame_smooth (I := I) g x a) with hBa
   set A : Π b : M, Tensor0SSpace s I b := fun b =>
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from S.toSection b)
-      (unitZeroSec (I := I) (M := M) b) with hA
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) with hA
   set W : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    nablaBaseSlotCurvFrameSumCLM (I := I) g B Ba x with hW
+    Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g B Ba x with hW
   set V : TensorRSSpace 0 s I x := ∑ i : Fin (Module.finrank ℝ E),
     nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
       (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
       (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x with hV
   have hVunit : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from V)
-      (unitZeroSec (I := I) (M := M) x) =
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       (- ∑ k : Fin s,
-        tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) (A x)) := by
+        SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) (A x)) := by
     rw [hV]
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           ∑ i : Fin (Module.finrank ℝ E),
@@ -1606,11 +1581,11 @@ private theorem frameNablaR_le_of
           nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         nablaTensor0SCurv (I := I) g s (B i) (B i) Ba A x := fun i =>
       nablaTensorCurvSec_tensorRSCov_unitEval (I := I) (M := M) g s (B i) (B i) Ba S.toSection x
     rw [Finset.sum_congr rfl (fun i _ => hper i)]
-    apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+    apply TensorField.Tensor0SSpace.toModel_injective
     apply ContinuousMultilinearMap.ext
     intro u
     let uT : Fin s → TangentSpace I x :=
@@ -1618,8 +1593,8 @@ private theorem frameNablaR_le_of
     change Tensor0SSpace.eval (∑ i : Fin (Module.finrank ℝ E),
         nablaTensor0SCurv (I := I) g s (B i) (B i) Ba A x) uT =
       Tensor0SSpace.eval
-        (- ∑ k : Fin s, tensorSlotSubstCLM (I := I) s x
-          (tangentSlotCLM (I := I) s k W) (A x)) uT
+        (- ∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x
+          (SlotSubstitution.tangentSlotCLM (I := I) s k W) (A x)) uT
     rw [Tensor0SSpace.eval_sum]
     rw [frame_sum_nablaTensor0SCurv_diag_baseSlot_eval (I := I) g s Ba A
       (contMDiff_unitEvalSection (I := I) (M := M) g s S) x uT]
@@ -1631,7 +1606,7 @@ private theorem frameNablaR_le_of
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i)) Ba x w) = W w := by
       intro w
-      rw [hW, nablaBaseSlotCurvFrameSumCLM_apply]
+      rw [hW, Operator.nablaBaseSlotCurvFrameSumCLM_apply]
     simp_rw [hWuk]
     rw [Tensor0SSpace.eval_neg]
     refine congrArg Neg.neg ?_
@@ -1706,12 +1681,12 @@ private theorem frameNablaCap_of
           Real.sqrt (g.inner x Y Y) * Real.sqrt (g.inner x Z Z)) :
     ∀ (x : M) (a : Fin (Module.finrank ℝ E)) (u : TangentSpace I x),
       g.inner x
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
               (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -1760,13 +1735,13 @@ private theorem frameNablaCap_of
     rw [hBinner i, hBainner, Real.sqrt_one] at h
     simpa [mul_assoc] using h
   have hsum_eq :
-      nablaBaseSlotCurvFrameSumCLM (I := I) g
+      Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
           (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame_smooth (I := I) g x i))
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
             (smoothOrthoFrame_smooth (I := I) g x a)) x u =
         ∑ i : Fin (Module.finrank ℝ E), F i := by
-    rw [nablaBaseSlotCurvFrameSumCLM_apply]
+    rw [Operator.nablaBaseSlotCurvFrameSumCLM_apply]
   rw [hsum_eq]
   exact frameSum_sq_le (I := I) (M := M) g x C1 hC1 u F hF_len
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
@@ -1973,12 +1948,12 @@ theorem ptCurv_zero_rank_of
     simpa [Kpure, d] using h
   have hframe : ∀ (x : M) (a : Fin (Module.finrank ℝ E)) (u : TangentSpace I x),
       g.inner x
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
               (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-          (nablaBaseSlotCurvFrameSumCLM (I := I) g
+          (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
             (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
               (smoothOrthoFrame_smooth (I := I) g x i))
             (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -2026,7 +2001,7 @@ theorem ptCurv_zero_rank_of
     have hs : Real.sqrt Q ≤ C := le_max_right _ _
     rw [← Real.sq_sqrt hQ]
     nlinarith [Real.sqrt_nonneg Q]
-  have hpack := tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two
+  have hpack := Analysis.Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two
     (I := I) (M := M) g S (covGrad (I := I) (M := M) g 0 s S)
       (pointwiseTensorCurv (I := I) (M := M) g s S) C hC (fun x => ?_)
   · simpa [ptCurvRankC, C, P, Q, Kpure, Cd, Cc, Kw, d] using hpack

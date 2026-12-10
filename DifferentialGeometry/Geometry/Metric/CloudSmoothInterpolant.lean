@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_smooth_interpolant (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
@@ -65,4 +65,4 @@ theorem exists_uniform_cloud_smooth_interpolant (k : ℕ) (C : ℝ) (hC : 0 ≤ 
       (fun i hi => hrmin.trans_le (hlower i (hIS hi)))
       (fun i hi => hdim i (hIS hi)) _ hη hlocal
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

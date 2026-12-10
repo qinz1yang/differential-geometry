@@ -13,16 +13,15 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem initial_angle_lower_bound (c : ProductCurve M)
@@ -43,7 +42,7 @@ private theorem initial_angle_lower_bound (c : ProductCurve M)
   exact hmin ⟨hz.1, hz.2.le⟩
 
 private theorem angle_lower_bound_Ico
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (hTb : T ≤ b)
     (hc : c.IsSolutionOn B.family.metric lambda (Ico a T))
@@ -62,7 +61,7 @@ private theorem angle_lower_bound_Ico
     (hramp.mono hsub) u₀ hinit x t ⟨ht.1, htu⟩
 
 theorem exists_isSolutionOn_Icc_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (hc : c.IsSolutionOn B.family.metric lambda (Ico a T))
@@ -74,7 +73,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
   let A : QuotientProductAtlas I M := quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hB⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, _⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
       fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
@@ -87,7 +86,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
     dsimp only [CurveMap.curvature, ProductCurve.curvature] at hcurv ⊢
     rw [hm, c.map_curvatureSq_eq A B.family.metric lambda hlambda hc.smooth hc.immersed x t ht]
     exact hcurv x t ht
-  obtain ⟨q, hq, hqeq⟩ := curveShorteningTerminalClosure_of_ricciBackground Bhat
+  obtain ⟨q, hq, hqeq⟩ := RicciFlow.Extinction.CurveShortening.curveShorteningTerminalClosure_of_ricciBackground Bhat
     T haT hTb c.map K hK hsol hbound
   obtain ⟨closed, hclosed, heq⟩ := product_solution_lift A B.family.metric lambda hlambda q
     haT (Icc a T) (Or.inr rfl) (by rw [← hm]; exact hq)
@@ -95,7 +94,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
     (heq z t ⟨ht.1, ht.2.le⟩).trans (hqeq z t ht)⟩
 
 theorem isRampOn_Icc_of_isRampOn_Ico
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a T))
@@ -132,7 +131,7 @@ theorem isRampOn_Icc_of_isRampOn_Ico
   exact (mul_pos hu₀ (Real.exp_pos _)).trans_le hle
 
 theorem exists_isSolutionOn_Icc_isRampOn_of_isRampOn_Ico
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (hc : c.IsSolutionOn B.family.metric lambda (Ico a T))
@@ -154,4 +153,4 @@ theorem exists_isSolutionOn_Icc_isRampOn_of_isRampOn_Ico
   exact ⟨closed, hclosed,
     closed.isRampOn_Icc_of_isRampOn_Ico B lambda hlambda haT hTb hclosed hr, hagree⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

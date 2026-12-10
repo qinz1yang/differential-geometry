@@ -10,21 +10,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -218,7 +213,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma uChart_memLp_volume_restrict_compact
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -230,7 +225,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma fChart_memLp_volume_restrict_compact
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -242,7 +237,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN}
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α)
     (ψ : EuclN → ℝ)
@@ -356,7 +351,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_bilinear_identity_of_weak_partial
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α)
     (ψ : EuclN → ℝ)
@@ -862,7 +857,7 @@ theorem chart_bilinear_identity_of_weak_partial
   rw [h_lhs_eq_rhs_n] at h_lhs_converges
   exact tendsto_nhds_unique h_lhs_converges h_rhs_converges
 
-end ChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear

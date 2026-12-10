@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem guardWin_of_guardHalf (Hp : AnalyticSurgeryProfile F δ) {C Λ t r : ℝ}

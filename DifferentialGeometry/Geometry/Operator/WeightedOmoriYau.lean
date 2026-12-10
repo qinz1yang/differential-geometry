@@ -17,7 +17,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Connection Riemannian
+open Connection DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

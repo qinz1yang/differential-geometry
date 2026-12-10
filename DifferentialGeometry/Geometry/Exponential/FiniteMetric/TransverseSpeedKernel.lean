@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Exponential.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
@@ -25,7 +25,7 @@ local instance transverseBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[
 theorem hasDerivAt_transverse_speed_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Y : ℝ × ℝ → E}
     {t₀ : ℝ} (hY : ContDiffAt ℝ 2 Y (t₀, 0))
     (hgeo : HasDerivAt (fun t => (Y (t, 0), fderiv ℝ Y (t, 0) ((1 : ℝ), (0 : ℝ))))
-      (metricSpray B (Y (t₀, 0), fderiv ℝ Y (t₀, 0) ((1 : ℝ), (0 : ℝ)))) t₀)
+      (Geodesic.Equation.MetricSpray.metricSpray B (Y (t₀, 0), fderiv ℝ Y (t₀, 0) ((1 : ℝ), (0 : ℝ)))) t₀)
     (hperp : ∀ᶠ t in 𝓝 t₀, B (Y (t, 0)) (fderiv ℝ Y (t, 0) ((1 : ℝ), (0 : ℝ)))
       (fderiv ℝ Y (t, 0) ((0 : ℝ), (1 : ℝ))) = 0)
     (hB : DifferentiableAt ℝ B (Y (t₀, 0))) (hco : IsCoercive (B (Y (t₀, 0))))
@@ -39,7 +39,7 @@ theorem hasDerivAt_transverse_speed_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ
   set y₀ := Y (t₀, 0) with hy₀
   set U₀ := D1 (t₀, 0) e₁ with hU₀
   set X₀ := D1 (t₀, 0) e₂ with hX₀
-  set A := (metricSpray B (y₀, U₀)).2 with hA
+  set A := (Geodesic.Equation.MetricSpray.metricSpray B (y₀, U₀)).2 with hA
   have hYd : DifferentiableAt ℝ Y (t₀, 0) := hY.differentiableAt (by simp)
   have hD1d : DifferentiableAt ℝ D1 (t₀, 0) :=
     (hY.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
@@ -76,7 +76,7 @@ theorem hasDerivAt_transverse_speed_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ
     hB.hasFDerivAt.comp_hasDerivAt 0 hYh
   have hG := (hBh.clm_apply hVh).clm_apply hVh
   simp only [add_apply] at hG
-  have hk := metricSpray_snd_apply B y₀ U₀ X₀ hco
+  have hk := Geodesic.FiniteMetric.metricSpray_snd_apply B y₀ U₀ X₀ hco
   rw [← hA] at hk
   have hW : B y₀ U₀ (D2 e₁ e₂) = B y₀ (D2 e₁ e₂) U₀ := hsym _ _
   rw [hsymm e₂ e₁] at hG
@@ -84,4 +84,4 @@ theorem hasDerivAt_transverse_speed_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ
   convert hG using 1
   linear_combination (-2 : ℝ) * hPeq + 2 * hk + hW
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Exponential.FiniteMetric

@@ -11,8 +11,8 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Manifold
+
 
 def HasFiniteAtlasIndexOnCompact
     (H : Type*) [TopologicalSpace H]
@@ -61,7 +61,7 @@ theorem hasFiniteAtlasIndexOnCompact_self
   rw [← hbe, h_eq]
   exact Set.mem_singleton _
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold
 
 end

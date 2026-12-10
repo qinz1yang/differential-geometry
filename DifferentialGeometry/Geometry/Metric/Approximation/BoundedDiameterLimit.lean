@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z
 
@@ -45,7 +45,7 @@ variable {a : E} {b : ∀ i, Z i} {δ : ℕ → ℝ}
 
 theorem exists_compact_factor_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -63,4 +63,4 @@ theorem exists_compact_factor_of_approximate_products
       (Metric.isBounded_iff.mpr ⟨D, fun x _ y _ => hz.dist_le_of_uniform_bound hbound x y⟩),
     hz.dist_le_of_uniform_bound hbound, hz, hx, e, he⟩
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

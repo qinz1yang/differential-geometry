@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
@@ -29,7 +29,7 @@ theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero [Nonempty W.Carr
       (fib : SlimFibre P p) (hcl : (𝓡∂ 3).boundary P.Piece = ∅),
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl))
     (hprodD : D.RimProduct) :
-    Nonempty (RawGraphPresentation W) :=
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) :=
   D.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_ballHandleCycle hsph hbad hnz hslim hprodD
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
 
@@ -41,7 +41,7 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carri
       (fib : SlimFibre P p) (hcl : (𝓡∂ 3).boundary P.Piece = ∅),
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl))
     (hprodD : D.RimProduct) :
-    Nonempty (RawGraphPresentation W) :=
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) :=
   D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycle hμ hnz hslim hprodD
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
 

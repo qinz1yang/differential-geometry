@@ -13,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold.Orientation
 
-open Bundle Manifold Set Module
-open scoped Manifold ContDiff _root_.Topology
+open Bundle _root_.Manifold Set Module
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -82,6 +82,6 @@ theorem SurfaceOrientation.frame_orientation_eq_of_loop
     apply neg_injective
     exact hna.symm.trans (ho.trans hnz)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold.Orientation
 
 end

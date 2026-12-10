@@ -34,17 +34,17 @@ theorem eventually_fderiv_ne_zero {E : Type*} [NormedAddCommGroup E] [NormedSpac
 
 theorem eventually_not_isCriticalPointAt (hf : MorseStrip I f a b) {p : M} (hp : f p ∈ Ioo a b)
     (hc : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p) : ∀ᶠ x in 𝓝[≠] p, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
-  set g := MorseExistence.chartRep I f p with hgdef
+  set g := Morse.Strip.Foundations.chartRep I f p with hgdef
   set x₀ := extChartAt I p p with hx₀def
   have hpp : p ∈ (extChartAt I p).source := mem_extChartAt_source (I := I) p
   have hg : ContDiffAt ℝ 2 g x₀ :=
-    (MorseExistence.contDiffAt_chartRep hf.smooth (mem_extChartAt_target (I := I) p)).of_le
-      MorseExistence.two_le_infty
+    (Morse.Strip.Foundations.contDiffAt_chartRep hf.smooth (mem_extChartAt_target (I := I) p)).of_le
+      Morse.Strip.Foundations.two_le_infty
   have hsep : (QuadraticMap.associated (R := ℝ) (DifferentialGeometry.Topology.Morse.chartHessianAt g x₀)).SeparatingLeft :=
     (hf.nondegenerate p hp hc).2
   have hinj : Function.Injective (fderiv ℝ (fderiv ℝ g) x₀) := by
     intro u v huv
-    rw [MorseExistence.separatingLeft_assoc_iff hg] at hsep
+    rw [Morse.Strip.Foundations.separatingLeft_assoc_iff hg] at hsep
     have : u - v = 0 := hsep (u - v) fun w => by
       rw [map_sub, sub_apply, huv, sub_self]
     exact sub_eq_zero.mp this
@@ -53,14 +53,14 @@ theorem eventually_not_isCriticalPointAt (hf : MorseStrip I f a b) {p : M} (hp :
   have hcont : ContinuousAt (extChartAt I p) p := continuousAt_extChartAt (I := I) p
   filter_upwards [hcont.tendsto.eventually hev, extChartAt_source_mem_nhds (I := I) p]
     with x hx hxs hxp
-  rw [MorseExistence.isCriticalPointAt_iff_chart hf.smooth hxs]
+  rw [Morse.Strip.Foundations.isCriticalPointAt_iff_chart hf.smooth hxs]
   refine hx fun heq => hxp ?_
   exact (extChartAt I p).injOn hxs hpp heq
 
 theorem finite_critical (hf : MorseStrip I f a b) :
     {x | f x ∈ Icc a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}.Finite := by
   have hclosed : IsClosed {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
-    have := (MorseExistence.isOpen_regular hf.smooth).isClosed_compl
+    have := (Morse.Strip.Foundations.isOpen_regular hf.smooth).isClosed_compl
     convert this using 1
     ext x; simp
   have hS : IsCompact (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
@@ -89,7 +89,7 @@ theorem exists_collar (hf : MorseStrip I f a b) :
       ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
   have hfc : Continuous f := hf.smooth.continuous
   have hclosed : IsClosed {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
-    have := (MorseExistence.isOpen_regular hf.smooth).isClosed_compl
+    have := (Morse.Strip.Foundations.isOpen_regular hf.smooth).isClosed_compl
     convert this using 1
     ext x; simp
   have hCrit : IsCompact (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=

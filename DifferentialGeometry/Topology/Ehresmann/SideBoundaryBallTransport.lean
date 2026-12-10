@@ -111,11 +111,11 @@ variable {F : Type*} [normF : NormedAddCommGroup F] [spaceF : NormedSpace ℝ F]
 private theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDiff ℝ ∞ V)
     (hc : HasCompactSupport V) (x v : F) (t : ℝ)
     (hpath : ∀ s ∈ uIcc (0 : ℝ) t, V (x + s • v) = v) :
-    compactSupportFlowDiffeomorph V (contMDiff_modelTangentSection_of_contDiff hV) hc t x =
+    compactSupportFlowDiffeomorph V (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff hV) hc t x =
       x + t • v := by
   let completeF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let hg := exists_globalIntegralCurve_of_compactSupport V
-    (contMDiff_modelTangentSection_of_contDiff hV) hc
+    (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff hV) hc
   have hcurve := (curveAt_integralCurve V hg x).isMIntegralCurveOn (uIcc (0 : ℝ) t)
   have hordinary := isMIntegralCurveOn_iff_isIntegralCurveOn.mp hcurve
   have hline : IsIntegralCurveOn (fun s : ℝ => x + s • v) (fun s => V) (uIcc (0 : ℝ) t) := by
@@ -165,7 +165,7 @@ theorem sideBoundaryRadialField_flow (b : ContDiffBump (0 : F)) (w p : F) (c t :
     (hw : w ∈ Metric.closedBall 0 b.rIn) (hp : p ∈ Metric.closedBall 0 b.rIn)
     (hc : c ∈ Icc (0 : ℝ) (1 / 2)) (hpt : p + t • w ∈ Metric.closedBall 0 b.rIn) :
     compactSupportFlowDiffeomorph (sideBoundaryProfileField (sideBoundaryRadialField b))
-      (contMDiff_modelTangentSection_of_contDiff
+      (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff
         (sideBoundaryProfileField_contDiff (sideBoundaryRadialField_contDiff b)))
       (sideBoundaryProfileField_compact (sideBoundaryRadialField_compact b)) t ((w, p), c) =
         ((w, p + t • w), c) := by

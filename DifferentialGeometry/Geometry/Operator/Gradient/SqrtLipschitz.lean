@@ -41,7 +41,7 @@ theorem gradient_norm_le_of_sqrt_lipschitz
       have hnorm : Real.sqrt (g.inner x
           (gradientFun g (fun y => Real.sqrt (f y)) x)
           (gradientFun g (fun y => Real.sqrt (f y)) x)) ≤ (L : ℝ) :=
-        Riemannian.grad_norm_le_lip_all g hlip
+        Operator.Gradient.grad_norm_le_lip_all g hlip
       let v := gradientFun g (fun y => Real.sqrt (f y)) x
       have hinner : g.inner x ((2 * Real.sqrt (f x)) • v)
           ((2 * Real.sqrt (f x)) • v) = (2 * Real.sqrt (f x)) ^ 2 * g.inner x v v := by

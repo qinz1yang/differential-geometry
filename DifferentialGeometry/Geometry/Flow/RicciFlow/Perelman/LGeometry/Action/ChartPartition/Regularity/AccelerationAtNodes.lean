@@ -20,10 +20,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -33,11 +31,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
@@ -59,10 +57,10 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma c ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) c) c ∧
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) c) c ∧
       covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) c =
-        lRegularizedAccel S T c (gamma c) (lVelocity (I := I) gamma c) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) c =
+        lRegularizedAccel S T c (gamma c) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c) := by
   classical
   intro q
   dsimp only
@@ -71,7 +69,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
   let c : Real := t q.succ.castSucc
   let x : M := gamma c
   let X : ∀ r, TangentSpace I (gamma r) :=
-    fun r ↦ lVelocity (I := I) gamma r
+    fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r
   let z : Real → E × E := fun r ↦
     (chartCurve (I := I) x gamma r,
       chartRepAtBase (I := I) x gamma X r)
@@ -117,7 +115,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       =ᶠ[𝓝 c] v := by
     filter_upwards [hgamma1', hxsrc'] with r hr1 hrsrc
     have hbridge :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (hr1.mdifferentiableAt (by norm_num)) x hrsrc
     change
       (trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real
@@ -149,7 +147,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       have hr2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior (I := I) S hS T a b t ht ht0 htlast
         p gamma hgamma u hsrc hrep hreg hmin i r hri
       have hvel :=
-        DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) gamma r hr2
       have hacc := lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior (I := I) S hS T a b t ht ht0
         htlast p gamma hgamma u hsrc hrep hreg hmin i r hri
@@ -161,7 +159,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       have hr2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior (I := I) S hS T a b t ht ht0 htlast
         p gamma hgamma u hsrc hrep hreg hmin j r hrj
       have hvel :=
-        DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) gamma r hr2
       have hacc := lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior (I := I) S hS T a b t ht ht0
         htlast p gamma hgamma u hsrc hrep hreg hmin j r hrj
@@ -175,7 +173,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
     have hsnd := hasFDerivAt_snd.comp_hasDerivAt c hzder
     change HasDerivAt (chartRepAtBase (I := I) x gamma X) _ c at hsnd
     have hx : x = gamma c := rfl
-    rw [hx, chartRepAtBase_foot] at hsnd
+    rw [hx, ParallelTransport.Derivative.chartRepAtBase_foot] at hsnd
     exact hsnd.differentiableAt
   have hphase := lPhase_accel (I := I) S T x z c hzder hzc
   have hcurve : lPhaseCurve (I := I) x z =ᶠ[𝓝 c] gamma := by
@@ -196,7 +194,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
     exact congrArg (fun A : TangentSpace I (gamma r) ↦ (A : E))
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
-    DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩
@@ -231,10 +229,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -244,11 +240,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
@@ -264,10 +260,10 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ J)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hScalFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -278,10 +274,10 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma c ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) c) c ∧
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) c) c ∧
       covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) c =
-        lRegularizedAccel S T c (gamma c) (lVelocity (I := I) gamma c) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) c =
+        lRegularizedAccel S T c (gamma c) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c) := by
   classical
   intro q
   dsimp only
@@ -290,7 +286,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
   let c : Real := t q.succ.castSucc
   let x : M := gamma c
   let X : ∀ r, TangentSpace I (gamma r) :=
-    fun r ↦ lVelocity (I := I) gamma r
+    fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r
   let z : Real → E × E := fun r ↦
     (chartCurve (I := I) x gamma r,
       chartRepAtBase (I := I) x gamma X r)
@@ -336,7 +332,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       =ᶠ[𝓝 c] v := by
     filter_upwards [hgamma1', hxsrc'] with r hr1 hrsrc
     have hbridge :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (hr1.mdifferentiableAt (by norm_num)) x hrsrc
     change
       (trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real
@@ -368,7 +364,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       have hr2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0 htlast
         p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i r hri
       have hvel :=
-        DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) gamma r hr2
       have hacc := lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0
         htlast p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i r hri
@@ -380,7 +376,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       have hr2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0 htlast
         p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin j r hrj
       have hvel :=
-        DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) gamma r hr2
       have hacc := lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0
         htlast p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin j r hrj
@@ -394,7 +390,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
     have hsnd := hasFDerivAt_snd.comp_hasDerivAt c hzder
     change HasDerivAt (chartRepAtBase (I := I) x gamma X) _ c at hsnd
     have hx : x = gamma c := rfl
-    rw [hx, chartRepAtBase_foot] at hsnd
+    rw [hx, ParallelTransport.Derivative.chartRepAtBase_foot] at hsnd
     exact hsnd.differentiableAt
   have hphase := lPhase_accel (I := I) S T x z c hzder hzc
   have hcurve : lPhaseCurve (I := I) x z =ᶠ[𝓝 c] gamma := by
@@ -415,7 +411,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
     exact congrArg (fun A : TangentSpace I (gamma r) ↦ (A : E))
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
-    DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩

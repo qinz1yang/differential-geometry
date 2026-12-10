@@ -8,7 +8,7 @@ set_option autoImplicit false
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
   {e : S → X} (h : TwoSidedCollar e)
@@ -27,13 +27,13 @@ include hsep
 
 theorem closure_negativeSide_inter_closure_positiveSide :
     closure h.negativeSide ∩ closure h.positiveSide = Set.range e := by
-  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected h hsep,
-    DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected h hsep]
+  rw [DifferentialGeometry.Topology.Collar.closure_negativeSide_of_disconnected h hsep,
+    DifferentialGeometry.Topology.Collar.closure_positiveSide_of_disconnected h hsep]
   ext x
   constructor
   · rintro ⟨hn | hz, hp | hz'⟩
     · exact (Set.disjoint_left.mp
-        (DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
+        (DifferentialGeometry.Topology.Collar.disjoint_negativeSide_positiveSide_of_disconnected
           h hsep) hn hp).elim
     · exact hz'
     · exact hz
@@ -43,8 +43,8 @@ theorem closure_negativeSide_inter_closure_positiveSide :
 
 theorem closure_negativeSide_union_closure_positiveSide :
     closure h.negativeSide ∪ closure h.positiveSide = Set.univ := by
-  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected h hsep,
-    DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected h hsep]
+  rw [DifferentialGeometry.Topology.Collar.closure_negativeSide_of_disconnected h hsep,
+    DifferentialGeometry.Topology.Collar.closure_positiveSide_of_disconnected h hsep]
   have := complement_union_zeroSlice (e := e)
   rw [h.complement_eq_negativeSide_union_positiveSide] at this
   convert this using 1
@@ -53,7 +53,7 @@ theorem closure_negativeSide_union_closure_positiveSide :
   tauto
 
 def negativeHalfCollar (q : S × Set.Iic (0 : ℝ)) : closure h.negativeSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.negativeHalfCollar
+  DifferentialGeometry.Topology.Collar.negativeHalfCollar
     h hsep q
 
 @[simp]
@@ -63,24 +63,24 @@ theorem negativeHalfCollar_coe (q : S × Set.Iic (0 : ℝ)) :
 theorem range_negativeHalfCollar :
     Set.range (h.negativeHalfCollar hsep) =
       Subtype.val ⁻¹' h.range :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.range_negativeHalfCollar
+  DifferentialGeometry.Topology.Collar.range_negativeHalfCollar
     h hsep
 
 theorem isOpenEmbedding_negativeHalfCollar :
     Topology.IsOpenEmbedding (h.negativeHalfCollar hsep) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.isOpenEmbedding_negativeHalfCollar
+  DifferentialGeometry.Topology.Collar.isOpenEmbedding_negativeHalfCollar
     h hsep
 
 noncomputable def negativeHalfCollarHomeomorph :
     S × Set.Iic (0 : ℝ) ≃ₜ Set.range (h.negativeHalfCollar hsep) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.negativeHalfCollarHomeomorph
+  DifferentialGeometry.Topology.Collar.negativeHalfCollarHomeomorph
     h hsep
 
 theorem negativeHalfCollar_zero (s : S) :
     (h.negativeHalfCollar hsep (s, ⟨0, by simp⟩) : X) = e s := h.zero_eq s
 
 def positiveHalfCollar (q : S × Set.Ici (0 : ℝ)) : closure h.positiveSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.positiveHalfCollar
+  DifferentialGeometry.Topology.Collar.positiveHalfCollar
     h hsep q
 
 @[simp]
@@ -90,17 +90,17 @@ theorem positiveHalfCollar_coe (q : S × Set.Ici (0 : ℝ)) :
 theorem range_positiveHalfCollar :
     Set.range (h.positiveHalfCollar hsep) =
       Subtype.val ⁻¹' h.range :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.range_positiveHalfCollar
+  DifferentialGeometry.Topology.Collar.range_positiveHalfCollar
     h hsep
 
 theorem isOpenEmbedding_positiveHalfCollar :
     Topology.IsOpenEmbedding (h.positiveHalfCollar hsep) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.isOpenEmbedding_positiveHalfCollar
+  DifferentialGeometry.Topology.Collar.isOpenEmbedding_positiveHalfCollar
     h hsep
 
 noncomputable def positiveHalfCollarHomeomorph :
     S × Set.Ici (0 : ℝ) ≃ₜ Set.range (h.positiveHalfCollar hsep) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.positiveHalfCollarHomeomorph
+  DifferentialGeometry.Topology.Collar.positiveHalfCollarHomeomorph
     h hsep
 
 theorem positiveHalfCollar_zero (s : S) :
@@ -108,7 +108,7 @@ theorem positiveHalfCollar_zero (s : S) :
 
 noncomputable def negativeFrontierHomeomorph :
     S ≃ₜ frontier (closure h.negativeSide) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.negativeFrontierHomeomorph
+  DifferentialGeometry.Topology.Collar.negativeFrontierHomeomorph
     h hsep
 
 @[simp]
@@ -117,7 +117,7 @@ theorem negativeFrontierHomeomorph_coe (s : S) :
 
 noncomputable def positiveFrontierHomeomorph :
     S ≃ₜ frontier (closure h.positiveSide) :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.positiveFrontierHomeomorph
+  DifferentialGeometry.Topology.Collar.positiveFrontierHomeomorph
     h hsep
 
 @[simp]
@@ -126,4 +126,4 @@ theorem positiveFrontierHomeomorph_coe (s : S) :
 
 end Separated
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

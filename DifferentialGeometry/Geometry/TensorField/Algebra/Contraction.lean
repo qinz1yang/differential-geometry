@@ -41,13 +41,13 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Algebra
+
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -189,9 +189,9 @@ noncomputable def contractTensor0SFieldFun (s : ℕ)
   fun x => interiorProduct s x (X x) (α x)
 
 noncomputable def contractTensor0SField (s : ℕ)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) (s + 1))
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) (s + 1))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s := by
+    Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s := by
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (s + 1)
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   refine ⟨contractTensor0SFieldFun s (fun x => α x) (fun x => X x), ?_⟩
@@ -779,9 +779,9 @@ theorem tensor0STrivialization_symmL_apply (k : ℕ) (x₀ x : M)
     (hmap.symm.trans (congrArg (fun S : Tensor0SModel k 𝕜 E => S v) hinv))
 
 noncomputable def contractCovariantField (r s : ℕ)
-    (α : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r (s + 1))
+    (α : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r (s + 1))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _)) :
-    TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
+    Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r (s + 1)
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
@@ -888,9 +888,9 @@ noncomputable def contractContravariantFieldFun (r s : ℕ)
   fun x => contractContravariant r s x (φ x) (α x)
 
 noncomputable def contractContravariantField (r s : ℕ)
-    (α : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) (r + 1) s)
-    (φ : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) 1) :
-    TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
+    (α : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) (r + 1) s)
+    (φ : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) 1) :
+    Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (r + 1) s
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 1
@@ -1008,9 +1008,9 @@ noncomputable def contractTensorRSFieldFun (r s : ℕ)
   fun x => contractTrace r s x (T x)
 
 noncomputable def contractTensorRSField (r s : ℕ)
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n)
       (1 + r) (s + 1)) :
-    TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
+    Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s := by
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (1 + r) (s + 1)
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   refine ⟨contractTensorRSFieldFun r s (fun x => T x), ?_⟩
@@ -1035,5 +1035,5 @@ noncomputable def contractTensorRSField (r s : ℕ)
 end FieldContraction
 
 end
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Algebra

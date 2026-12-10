@@ -7,7 +7,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Bundle
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,12 +20,12 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X],
-      ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := X)), IsSolutionOn S D →
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)), IsSolutionOn S D →
       Icc 0 T ⊆ D.carrier → Ioc 0 T ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric p.1) x₀ p.2 i j)
           (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,

@@ -6,17 +6,15 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem isLocalDiffeomorph_and_injective {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem isLocalDiffeomorph_and_injective {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : B.domain i t => B.map i t ht x) ∧
@@ -27,7 +25,7 @@ theorem isLocalDiffeomorph_and_injective {P : OrientedThreeStage.{u}} {g : P.Met
     (fun q => injective_mfderiv_of_isImmersionAt _ _ _ q
       (hemb.isImmersion.isImmersionAt q)) rfl
 
-theorem riemannianBallOf_subset_image_closedBall_of_inner_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem riemannianBallOf_subset_image_closedBall_of_inner_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
@@ -40,7 +38,7 @@ theorem riemannianBallOf_subset_image_closedBall_of_inner_le {P : OrientedThreeS
     riemannianBallOf gb (B.map i t ht y) (R / L) ⊆
       B.map i t ht '' riemannianClosedBallOf (B.model i).metric y R := by
   obtain ⟨hf, hinj⟩ := isLocalDiffeomorph_and_injective B i t ht
-  have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens gb (B.model i).metric (B.domain i t)
+  have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens gb (B.model i).metric (B.domain i t)
     (fun x : B.domain i t => B.map i t ht x) hf hinj ⟨y, hy⟩ hR hL
     ((B.model i).complete.closedEBall_isCompact y R) hsource (fun x hx v => by
       have hmd : MDifferentiableAt (𝓡 3) (𝓡 3) (B.map i t ht) x.val :=

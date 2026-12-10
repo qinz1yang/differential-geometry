@@ -12,20 +12,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open scoped InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 section Actual
 
@@ -255,7 +253,7 @@ theorem exists_unitTangent_geodesic_scaledMetric (g : SmoothRiemannianMetric �
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) g :=
     isMetricNorm_of_riemannianBundle g
   obtain ⟨w, hw, hseg⟩ :=
-    exists_unit_speed_minimizing_segment_rescaled (I := 𝓘(ℝ, E3)) (M := X)
+    Exponential.FiniteMetric.exists_unit_speed_minimizing_segment_rescaled (I := 𝓘(ℝ, E3)) (M := X)
       g hEnorm hxy
   refine ⟨R • w, ?_, ?_⟩
   · rw [SmoothRiemannianMetric.metric_inner_smul_self, hw]
@@ -319,10 +317,10 @@ theorem dist_intrinsicGeodesic_eq_of_minimizing (g : SmoothRiemannianMetric 𝓘
     exact hv
   have hgeo' : intrinsicGeodesic gR hnR x v (dist x y) = y := hgeo
   have hzdef : z = intrinsicGeodesic gR hnR x v t := rfl
-  have h1 := dist_intrinsicGeodesic_le_mul gR hnR x v ht0
+  have h1 := Geodesic.dist_intrinsicGeodesic_le_mul gR hnR x v ht0
   rw [intrinsicGeodesic_zero, hvR, Real.sqrt_one, one_mul, sub_zero, ← hzdef] at h1
   have ht1' : t ≤ dist x y := ht1
-  have h2 := dist_intrinsicGeodesic_le_mul gR hnR x v ht1'
+  have h2 := Geodesic.dist_intrinsicGeodesic_le_mul gR hnR x v ht1'
   rw [hgeo', hvR, Real.sqrt_one, one_mul, ← hzdef] at h2
   have h3 := dist_triangle x z y
   change dist x z ≤ t at h1

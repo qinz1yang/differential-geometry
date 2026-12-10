@@ -61,30 +61,27 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Filter Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Filter Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -95,14 +92,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 
-def tensor02Bilin {x : M} (A : Tensor0SSpace 2 I x) :
+def tensor02Bilin {x : M} (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
   by
     letI : IsManifold I 1 M :=
       IsManifold.of_le (I := I) (M := M) (n := ∞)
         (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-    exact (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x A)
+    exact (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x)).symm
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x A)
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -111,12 +108,12 @@ omit [FiniteDimensional ℝ E]
   [BoundarylessManifold I M]
   [T2Space M]
   [SigmaCompactSpace M] in
-@[simp] theorem tensor02Bilin_apply {x : M} (A : Tensor0SSpace 2 I x)
+@[simp] theorem tensor02Bilin_apply {x : M} (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (v w : TangentSpace I x) :
     tensor02Bilin (I := I) (M := M) A v w =
       tensorBilinearEval (I := I) (M := M) A v w := by
-  rw [tensor02Bilin, DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply]
-  rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+  rw [tensor02Bilin, DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_symm_apply]
+  rw [DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
   unfold tensorBilinearEval
   congr 1
   funext i
@@ -130,13 +127,13 @@ omit [NeZero (Module.finrank ℝ E)]
 private theorem metricDifference02Field_eval_local
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     (v : Fin 2 → TangentSpace I x) :
-    Tensor0SSpace.eval (metricDifferenceField (I := I) g₁ g₂ x) v =
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (metricDifferenceField (I := I) g₁ g₂ x) v =
       metricDifference (I := I) g₁ g₂ x (v 0) (v 1) := by
   with_unfolding_all rfl
 
 def negativeHalfDeTurckRHSField (g_bg : SmoothRiemannianMetric I M)
     (g : Real → SmoothRiemannianMetric I M) (t : Real) (x : M) :
-    Tensor0SSpace 2 I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x :=
   (-1 / 2 : Real) • deTurckRHSField (I := I) g_bg (g t) x
 
 def negativeHalfDeTurckRHS (g_bg : SmoothRiemannianMetric I M)
@@ -154,10 +151,10 @@ omit [NeZero (Module.finrank ℝ E)]
     negativeHalfDeTurckRHS (I := I) (M := M) g_bg g t x v w =
       (-1 / 2 : Real) * deTurckRicciRHS (I := I) g_bg (g t) x v w := by
   rw [negativeHalfDeTurckRHS, tensor02Bilin_apply]
-  change Tensor0SSpace.eval
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
       ((-1 / 2 : Real) • deTurckRHSField (I := I) g_bg (g t) x)
       (fun i : Fin 2 => if i = 0 then v else w) = _
-  rw [Tensor0SSpace.eval_smul, deTurckRHSField_eval]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul, deTurckRHSField_eval]
   simp
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -178,11 +175,11 @@ omit [NeZero (Module.finrank ℝ E)]
 theorem deTurckRHSField_continuousOn
     (g_bg : SmoothRiemannianMetric I M) {T : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (hJ : JointChartGramSmooth (I := I) T g) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+    (hJ : Parabolic.DeTurckRicci.Regularity.JointChartGramSmooth (I := I) T g) :
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
       (fun t x => deTurckRHSField (I := I) g_bg (g t) x) := by
   classical
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp
     (N := fun α => chartLeviCivitaGoodSet (I := I) α)
     (hN := fun α => (chartLeviCivitaGoodSet_isOpen (I := I) α).mem_nhds
       (self_mem_chartLeviCivitaGoodSet (I := I) α))
@@ -192,11 +189,11 @@ theorem deTurckRHSField_continuousOn
     (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
   have hchart : ContinuousOn
       (fun q : {t : Real // t ∈ Set.Icc 0 T} × M =>
-        DeTurckCoefficients.chartDeTurckRicciRHS
+        Intrinsic.DeTurckCoefficients.Chart.chartDeTurckRicciRHS
           (I := I) (g q.1.1) g_bg α (idx 0) (idx 1) (extChartAt I α q.2))
       {q : {t : Real // t ∈ Set.Icc 0 T} × M |
         q.2 ∈ chartLeviCivitaGoodSet (I := I) α} := by
-    have hraw := jointChartDeTurckRicciRHS_alongChart_contMDiffOn
+    have hraw := Parabolic.DeTurckRicci.Regularity.jointChartDeTurckRicciRHS_alongChart_contMDiffOn
       (I := I) g_bg T g hJ α (idx 0) (idx 1)
     have hcomp := hraw.continuousOn.comp hincl.continuousOn
       (s := {q : {t : Real // t ∈ Set.Icc 0 T} × M |
@@ -205,9 +202,9 @@ theorem deTurckRHSField_continuousOn
     exact hcomp.congr fun _ _ => rfl
   refine hchart.congr ?_
   intro q hq
-  change Tensor0SSpace.eval
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
       (deTurckRHSField (I := I) g_bg (g q.1.1) q.2)
-      (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (idx k) q.2) = _
+      (fun k : Fin 2 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (idx k) q.2) = _
   rw [deTurckRHSField_eval]
   exact deTurckRicciRHS_chartBasisVecFiber_eq_chartDeTurckRicciRHS
     (I := I) (g q.1.1) g_bg α (idx 0) (idx 1) hq
@@ -217,7 +214,7 @@ omit [SigmaCompactSpace M] in
 theorem exists_uniform_negativeHalfDeTurckRHS_bound
     (g_bg : SmoothRiemannianMetric I M) {T : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (hJ : JointChartGramSmooth (I := I) T g) :
+    (hJ : Parabolic.DeTurckRicci.Regularity.JointChartGramSmooth (I := I) T g) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Set.Icc 0 T,
       metricCauchySchwarzBound (I := I) (M := M) (g t)
         (negativeHalfDeTurckRHS (I := I) (M := M) g_bg g t) B := by
@@ -225,7 +222,7 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
   have hgram : ∀ (α : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun q : {t : Real // t ∈ Set.Icc 0 T} × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1.1) α q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1.1) α q.2 i j)
         {q : {t : Real // t ∈ Set.Icc 0 T} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) α).baseSet} := by
     intro α i j
@@ -237,13 +234,13 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
         q.2 ∈ (trivializationAt E (TangentSpace I) α).baseSet})
       (fun q hq => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
-  have hmetric : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+  have hmetric : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Icc 0 T)
-      (fun t x => metricTensorField (I := I) (g t) x) :=
-    metricTensorCont_of_chartGram (I := I) (M := M) g hgram
+      (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x) :=
+    DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := I) (M := M) g hgram
   have hquad : Continuous
       (metricTimeBundleQuad (I := I) (M := M) g (Set.Icc 0 T)) := by
-    have hq := tensor0SFamily_quadCont (I := I) (M := M) hmetric
+    have hq := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamily_quadCont (I := I) (M := M) hmetric
     change Continuous
       (fun q : {t : Real // t ∈ Set.Icc 0 T} × TangentBundle I M =>
         (g q.1.1).inner q.2.1 q.2.2 q.2.2)
@@ -251,14 +248,14 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
   have hcompact := metricUnitTimeSlab_icc_compact_of_bundle
     (I := I) (M := M) g 0 T (g 0) hquad
   have hRHS := deTurckRHSField_continuousOn (I := I) (M := M) g_bg g hJ
-  have hQ : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+  have hQ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Icc 0 T) (negativeHalfDeTurckRHSField (I := I) (M := M) g_bg g) := by
-    change tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+    change DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Icc 0 T) (fun t x =>
         (-1 / 2 : Real) • deTurckRHSField (I := I) g_bg (g t) x)
-    exact tensor0SFamilyContinuousOnSet.const_smul
+    exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul
       (I := I) (M := M) (-1 / 2 : Real) hRHS
-  have htotal := tensor0SFamilyContinuousOnSet.tangentBundle
+  have htotal := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle
     (I := I) (M := M) hQ
   have habs := timeSlabAbsQuadCont (I := I) (M := M)
     (G := g) (A := negativeHalfDeTurckRHSField (I := I) (M := M) g_bg g)
@@ -268,7 +265,7 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
     (Set.Icc 0 T) hcompact habs
   refine ⟨B, hB, ?_⟩
   intro t ht
-  apply metricCauchySchwarzBound_of_unit_self_bound (g t)
+  apply Intrinsic.MetricRealization.Positivity.metricCauchySchwarzBound_of_unit_self_bound (g t)
     (negativeHalfDeTurckRHS (I := I) (M := M) g_bg g t)
     (negativeHalfDeTurckRHS_symm (I := I) (M := M) g_bg g t)
   intro x u hu
@@ -284,19 +281,19 @@ omit [NeZero (Module.finrank ℝ E)]
 theorem normSq0S_family_continuousOn
     {s : Nat} {K : Set Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (A : (t : Real) → (x : M) → Tensor0SSpace s I x)
+    (A : (t : Real) → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x)
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun q : {t : Real // t ∈ K} × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1.1) x₀ q.2 i j)
         {q : {t : Real // t ∈ K} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet})
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A) :
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A) :
     Continuous
       (fun q : {t : Real // t ∈ K} × M ↦
         normSq0S (I := I) (g q.1.1) q.2 s (A q.1.1 q.2)) := by
-  exact Tensor0SBundle.continuous_normSq0S_family g A
-    (metricTensorCont_of_chartGram g hg) hA
+  exact DifferentialGeometry.Geometry.Metric.Family.continuous_normSq0S_family g A
+    (DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram g hg) hA
 
 def movingMetricDifferenceNormSq
     (g₀ g₁ : Real → SmoothRiemannianMetric I M) (t : Real) (x : M) : Real :=
@@ -305,17 +302,17 @@ def movingMetricDifferenceNormSq
 
 def ricciReactionContractInBasis {Idx : Type*} [Fintype Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) : Real :=
   metricVariationContract
-    (basisInvMetric (I := I) g x basis)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis)
     (fun i j => Q (fun a : Fin 2 => if a = 0 then basis i else basis j))
     (fun I₀ => tensor0SComponent (I := I) W (fun i => basis i) I₀)
     (fun J₀ => tensor0SComponent (I := I) W (fun i => basis i) J₀)
 
 def movingMetricReaction
     (g : SmoothRiemannianMetric I M) (x : M)
-    (Q W : Tensor0SSpace 2 I x) : Real :=
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) : Real :=
   let basis : Module.Basis
       (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
@@ -331,7 +328,7 @@ theorem ricciReactionContractInBasis_deriv
     {Idx : Type*} [Fintype Idx]
     {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
@@ -342,16 +339,16 @@ theorem ricciReactionContractInBasis_deriv
       (ricciReactionContractInBasis (I := I) (M := M) (g t) x Q W basis) t := by
   classical
   let gInv : Real → Idx → Idx → Real := fun r =>
-    basisInvMetric (I := I) (g r) x basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g r) x basis
   let ric : Idx → Idx → Real := fun i j =>
     Q (fun a : Fin 2 => if a = 0 then basis i else basis j)
   let gInvDt : Idx → Idx → Real := fun i j =>
     -(∑ p, ∑ q, gInv t i p * ((-2 : Real) * ric p q) * gInv t q j)
   let Tdt : (Fin 2 → Idx) → Real := fun _ => 0
   have hinvAll (r : Real) :
-      MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
-    simpa only [gInv, MetricInverseInBasis, MetricInverseInBasis] using
-      basisInvMetric_isInverse (I := I) (g r) x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
+    simpa only [gInv, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis] using
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis
   have hgInv (i j : Idx) :
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) Set.univ t := by
     simpa [gInv, gInvDt, ric] using
@@ -367,7 +364,7 @@ theorem ricciReactionContractInBasis_deriv
       (hasDerivAt_const t
         (tensor0SComponent (I := I) W (fun i => basis i) I₀)).hasDerivWithinAt
   have hTdot (I₀ : Fin 2 → Idx) :
-      tensor0SComponent (I := I) (0 : Tensor0SSpace 2 I x)
+      tensor0SComponent (I := I) (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
           (fun i => basis i) I₀ = Tdt I₀ := by
     simp [Tdt]
   have hflow (i j : Idx) :
@@ -380,7 +377,7 @@ theorem ricciReactionContractInBasis_deriv
       refine Finset.sum_congr rfl fun p _ => ?_
       refine Finset.sum_congr rfl fun q _ => ?_
       simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (g t) x basis q j]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_symm (I := I) (g t) x basis q j]
       ring
     have hfactor :
         (∑ p, ∑ q, (-2 : Real) *
@@ -395,12 +392,12 @@ theorem ricciReactionContractInBasis_deriv
     ring
   have hbase := hasDerivWithinAt_normSq0S_of_metric_variation
     (I := I) (s := 2) (u := Set.univ) (t := t)
-    g gInv gInvDt ric (fun _ => W) Tdt (0 : Tensor0SSpace 2 I x)
+    g gInv gInvDt ric (fun _ => W) Tdt (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     basis hinvAll hgInv hT hTdot hflow
   have hat := hbase.hasDerivAt (by simp)
   have hinnerZero :
-      inner0S (I := I) (g t) x 2 (0 : Tensor0SSpace 2 I x) W = 0 := by
-    simp [inner0S, MetricFiberData.inner]
+      inner0S (I := I) (g t) x 2 (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) W = 0 := by
+    simp [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   simpa [ricciReactionContractInBasis, gInv, ric, hinnerZero] using hat
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -415,7 +412,7 @@ theorem ricciReactionContractInBasis_eq
     [Fintype Idx₂]
     {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (basis₁ : Module.Basis Idx₁ Real (TangentSpace I x))
     (basis₂ : Module.Basis Idx₂ Real (TangentSpace I x))
     (hg : ∀ X Y : TangentSpace I x,
@@ -437,7 +434,7 @@ theorem movingMetricReaction_eq_in_basis
     {Idx : Type*} [Fintype Idx]
     {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
@@ -456,7 +453,7 @@ theorem movingMetricReaction_eq_in_orthonormal_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       (g t).inner x (basis i) (basis j) =
@@ -475,14 +472,14 @@ theorem movingMetricReaction_eq_in_orthonormal_basis
   classical
   rw [movingMetricReaction_eq_in_basis (I := I) (M := M) g Q W basis hg]
   unfold ricciReactionContractInBasis
-  have hcanon := basisInvMetric_isInverse (I := I) (g t) x basis
-  have hid := metricInverseInBasis_identity_of_orthonormal
+  have hcanon := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis
+  have hid := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     (I := I) (g t) basis horth
-  have heq : basisInvMetric (I := I) (g t) x basis =
-      identityInvMetric (Idx := Idx) :=
-    MetricInverseInBasis.unique (I := I) (M := M) (g t) x basis _ _ hcanon hid
+  have heq : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.unique (I := I) (M := M) (g t) x basis _ _ hcanon hid
   rw [heq]
-  exact metricVariationContract_identityInvMetric
+  exact DifferentialGeometry.Geometry.Metric.QuadraticBounds.metricVariationContract_identityInvMetric
     (Idx := Idx)
     (fun i j => Q (fun a : Fin 2 => if a = 0 then basis i else basis j))
     (fun I₀ => tensor0SComponent (I := I) W (fun i => basis i) I₀)
@@ -494,11 +491,11 @@ theorem ricciReactionCoordinateArray_bound
     {B : Real} (hB : 0 ≤ B) (hq : ∀ i j : Idx, |q i j| ≤ B) :
     |2 * ∑ I₀ : Fin 2 → Idx, Wc I₀ * covariantEndomorphismActionArray q Wc I₀| ≤
       2 * (Fintype.card (Fin 2 → Idx) : Real) *
-        ((2 : Real) * (Fintype.card Idx : Real) * B) * compNormSqMulti Wc := by
+        ((2 : Real) * (Fintype.card Idx : Real) * B) * DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti Wc := by
   classical
-  let N : Real := compNormSqMulti Wc
+  let N : Real := DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti Wc
   have hN : 0 ≤ N := by
-    simpa only [N] using compNormSqMulti_nonneg Wc
+    simpa only [N] using DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti_nonneg Wc
   have hsqrt : 0 ≤ Real.sqrt N := Real.sqrt_nonneg _
   have hinner :
       |∑ I₀ : Fin 2 → Idx, Wc I₀ * covariantEndomorphismActionArray q Wc I₀| ≤
@@ -509,10 +506,10 @@ theorem ricciReactionCoordinateArray_bound
     refine Finset.sum_le_sum fun I₀ _ => ?_
     rw [abs_mul]
     have hW : |Wc I₀| ≤ Real.sqrt N := by
-      simpa only [N] using abs_le_sqrt_compNormSqMulti Wc I₀
+      simpa only [N] using DifferentialGeometry.Geometry.TensorField.Coordinates.abs_le_sqrt_compNormSqMulti Wc I₀
     have hstar : |covariantEndomorphismActionArray q Wc I₀| ≤
         (2 : Real) * (Fintype.card Idx : Real) * B * Real.sqrt N := by
-      have hstar0 := abs_covariantEndomorphismActionArray_le q Wc B hB hq I₀
+      have hstar0 := DifferentialGeometry.Geometry.Metric.QuadraticBounds.abs_covariantEndomorphismActionArray_le q Wc B hB hq I₀
       norm_num at hstar0
       simpa only [N] using hstar0
     exact mul_le_mul hW hstar (abs_nonneg _) hsqrt
@@ -541,7 +538,7 @@ theorem ricciReactionCoordinateArray_bound
       ring
     _ = 2 * (Fintype.card (Fin 2 → Idx) : Real) *
           ((2 : Real) * (Fintype.card Idx : Real) * B) *
-            compNormSqMulti Wc := by simp only [N]
+            DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti Wc := by simp only [N]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
@@ -549,7 +546,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 theorem movingMetricReaction_bound
     {x : M} {t B : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (hB : 0 ≤ B)
     (hQ : ∀ v w : TangentSpace I x,
       |tensorBilinearEval (I := I) (M := M) Q v w| ≤
@@ -566,7 +563,7 @@ theorem movingMetricReaction_bound
           normSq0S (I := I) (g t) x 2 W := by
   classical
   obtain ⟨e, basis, hbasis, horth⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.exists_orthoFrame_basis_E
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.exists_orthoFrame_basis_E
       (I := I) (M := M) (g t) x
   have horth' : ∀ i j : Fin (Module.finrank Real E),
       (g t).inner x (basis i) (basis j) =
@@ -596,7 +593,7 @@ theorem movingMetricReaction_bound
         2 * (Fintype.card
             (Fin 2 → Fin (Module.finrank Real E)) : Real) *
           ((2 : Real) * (Fintype.card
-            (Fin (Module.finrank Real E)) : Real) * B) * compNormSqMulti Wc := by
+            (Fin (Module.finrank Real E)) : Real) * B) * DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti Wc := by
     simpa only [q, Wc] using harray
   have hreact := movingMetricReaction_eq_in_orthonormal_basis
     (I := I) (M := M) g Q W basis horth' hg
@@ -616,7 +613,7 @@ omit [CompactSpace M]
   [SigmaCompactSpace M] in
 theorem metricTrace_operator_norm_bound
     {x : M} (g : SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x) {B : Real}
+    (Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) {B : Real}
     (hQ : ∀ v w : TangentSpace I x,
       |tensorBilinearEval (I := I) (M := M) Q v w| ≤
         B * Real.sqrt (g.inner x v v) *
@@ -625,7 +622,7 @@ theorem metricTrace_operator_norm_bound
       (Module.finrank Real E : Real) * B := by
   classical
   obtain ⟨e, basis, hbasis, horth⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.exists_orthoFrame_basis_E
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.exists_orthoFrame_basis_E
       (I := I) (M := M) g x
   have horth' : ∀ i j : Fin (Module.finrank Real E),
       g.inner x (basis i) (basis j) =
@@ -633,20 +630,20 @@ theorem metricTrace_operator_norm_bound
     intro i j
     rw [hbasis i, hbasis j]
     exact horth i j
-  have hinv := metricInverseInBasis_identity_of_orthonormal
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     (I := I) g basis horth'
   have htrace : metricTracePair0SAt (I := I) g Q =
       ∑ i : Fin (Module.finrank Real E),
         Q (vec2 (I := I) (basis i) (basis i)) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real E))) hinv Q]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real E))) hinv Q]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single i]
-    · simp only [identityInvMetric_apply_self, one_mul]
+    · simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     · intro j _ hji
-      rw [identityInvMetric,
-        diagonalInvMetric_eq_zero_of_ne (fun hij => hji hij.symm), zero_mul]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric,
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (fun hij => hji hij.symm), zero_mul]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
   rw [htrace]
@@ -678,7 +675,7 @@ omit [NeZero (Module.finrank ℝ E)]
 theorem traceTimeDerivMetric_bound
     {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x)
+    (Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : Real => (g r).inner x X Y)
@@ -688,69 +685,69 @@ theorem traceTimeDerivMetric_bound
   classical
   let Gmat : Matrix (Fin (Module.finrank Real E))
       (Fin (Module.finrank Real E)) Real :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x x
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x x
   let dG : Matrix (Fin (Module.finrank Real E))
       (Fin (Module.finrank Real E)) Real :=
     Matrix.of fun i j =>
-      deriv (fun r : Real => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g r) x x i j) t
+      deriv (fun r : Real => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g r) x x i j) t
   have htrace : traceTimeDerivMetric (I := I) g t x =
       Matrix.trace (Gmat⁻¹ * dG) := by
     simp only [traceTimeDerivMetric_eq, Gmat, dG]
   have hdG : dG =
       Matrix.of fun i j : Fin (Module.finrank Real E) =>
         (-2 : Real) * Q (vec2 (I := I)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) := by
     ext i j
-    simpa only [dG, Matrix.of_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply] using
-      (hg (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)).deriv
+    simpa only [dG, Matrix.of_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply] using
+      (hg (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)).deriv
   have hInvSymm : ∀ i j : Fin (Module.finrank Real E),
       Gmat⁻¹ j i = Gmat⁻¹ i j := by
     intro i j
     have hHerm :
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x x)⁻¹).IsHermitian :=
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) (g t) x x).inv
+        ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x x)⁻¹).IsHermitian :=
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) (g t) x x).inv
     simpa only [Gmat, star_trivial] using hHerm.apply i j
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
-  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hx
+  let basis := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) x hx
   have hinv := chartInvGram_inverse (I := I) (g t) x hx
   have hscalar : metricTracePair0SAt (I := I) (g t) Q =
       ∑ i : Fin (Module.finrank Real E),
         ∑ j : Fin (Module.finrank Real E),
           Gmat⁻¹ i j * Q (vec2 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) (g t) basis
       (chartInvGramMatrix (I := I) (g t) x x) hinv Q]
-    simp only [basis, Gmat, chartInvGramMatrix, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    simp only [basis, Gmat, chartInvGramMatrix, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
   rw [htrace, hdG]
   calc
     Matrix.trace
         (Gmat⁻¹ *
           Matrix.of fun i j : Fin (Module.finrank Real E) =>
             (-2 : Real) * Q (vec2 (I := I)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))) =
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))) =
         Matrix.trace
           ((Matrix.of fun i j : Fin (Module.finrank Real E) =>
             (-2 : Real) * Q (vec2 (I := I)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))) * Gmat⁻¹) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))) * Gmat⁻¹) := by
       rw [Matrix.trace_mul_comm]
     _ = ∑ i : Fin (Module.finrank Real E),
           ∑ j : Fin (Module.finrank Real E),
             ((-2 : Real) * Q (vec2 (I := I)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))) * Gmat⁻¹ j i := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))) * Gmat⁻¹ j i := by
       simp [Matrix.trace, Matrix.mul_apply]
     _ = (-2 : Real) *
           (∑ i : Fin (Module.finrank Real E),
             ∑ j : Fin (Module.finrank Real E),
               Gmat⁻¹ i j * Q (vec2 (I := I)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))) := by
       simp_rw [hInvSymm]
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -766,7 +763,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 theorem moving_metric_reaction_and_volume_bound
     {x : M} {t B : Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (Q W : Tensor0SSpace 2 I x)
+    (Q W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (hB : 0 ≤ B)
     (hQ : ∀ v w : TangentSpace I x,
       |tensorBilinearEval (I := I) (M := M) Q v w| ≤
@@ -857,19 +854,19 @@ theorem movingMetricDifferenceEnergy_continuousOn
     (h₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContinuousOn (movingMetricDifferenceEnergy (I := I) (M := M) g₀ g₁) K := by
   classical
   have h₀' : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun q : {t : Real // t ∈ K} × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ q.1.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ q.1.1) x₀ q.2 i j)
         {q : {t : Real // t ∈ K} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} := by
     intro x₀ i j
@@ -884,7 +881,7 @@ theorem movingMetricDifferenceEnergy_continuousOn
   have h₁' : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun q : {t : Real // t ∈ K} × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ q.1.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ q.1.1) x₀ q.2 i j)
         {q : {t : Real // t ∈ K} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} := by
     intro x₀ i j
@@ -896,26 +893,26 @@ theorem movingMetricDifferenceEnergy_continuousOn
         q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet})
       (fun q hq ↦ ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
-  have hmetric₀ := metricTensorCont_of_chartGram (I := I) (M := M) g₀ h₀'
-  have hmetric₁ := metricTensorCont_of_chartGram (I := I) (M := M) g₁ h₁'
+  have hmetric₀ := DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := I) (M := M) g₀ h₀'
+  have hmetric₁ := DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := I) (M := M) g₁ h₁'
   have hdiffRaw := hmetric₁.add
-    (tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M) (-1) hmetric₀)
-  have hdiff : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
+    (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M) (-1) hmetric₀)
+  have hdiff : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x ↦ metricDifferenceField (I := I) (g₁ t) (g₀ t) x) := by
-    refine tensor0SFamilyContinuousOnSet.congr (I := I) (M := M) hdiffRaw ?_
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr (I := I) (M := M) hdiffRaw ?_
     intro t ht x
-    apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
+    apply (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
     refine ContinuousMultilinearMap.ext (fun v => ?_)
-    rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
-      tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
-    change Tensor0SSpace.eval
-      ((metricTensorField (I := I) (g₁ t)) x +
-        (-1 : Real) • (metricTensorField (I := I) (g₀ t)) x) v =
-      Tensor0SSpace.eval
+    rw [DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+      DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+    change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
+      ((MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t)) x +
+        (-1 : Real) • (MetricCompatibility.Tensor.metricTensorField (I := I) (g₀ t)) x) v =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
         (metricDifferenceField (I := I) (g₁ t) (g₀ t) x) v
-    rw [Tensor0SSpace.eval_add, Tensor0SSpace.eval_smul,
-      metricDifference02Field_eval_local, metricTensorField_eval,
-      metricTensorField_eval, metricDifference_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_add, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul,
+      metricDifference02Field_eval_local, MetricCompatibility.Tensor.metricTensorField_eval,
+      MetricCompatibility.Tensor.metricTensorField_eval, metricDifference_apply]
     rw [sub_eq_add_neg, neg_smul, one_smul]
   have hnormSub := normSq0S_family_continuousOn (I := I) (M := M) g₀
     (fun t x ↦ metricDifferenceField (I := I) (g₁ t) (g₀ t) x) h₀' hdiff
@@ -948,12 +945,12 @@ theorem movingMetricDifferenceNormSq_smooth
     (h₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M ↦
@@ -967,10 +964,10 @@ theorem movingMetricDifferenceNormSq_smooth
     exact mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) p.2
   let G₀ : Real × M →
       Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
-    fun q ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ q.1) x₀ q.2
+    fun q ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ q.1) x₀ q.2
   let G₁ : Real × M →
       Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
-    fun q ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2
+    fun q ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2
   have hG₀ (i j : Fin (Module.finrank Real E)) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q ↦ G₀ q i j) p := by
@@ -1014,7 +1011,7 @@ theorem movingMetricDifferenceNormSq_smooth
       exact hG₀ a c
   have hdetne : (G₀ p).det ≠ 0 := by
     exact ne_of_gt
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g₀ p.1) x₀ hx)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g₀ p.1) x₀ hx)
   have hInv (i j : Fin (Module.finrank Real E)) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q ↦ (G₀ q)⁻¹ i j) p := by
@@ -1045,30 +1042,30 @@ theorem movingMetricDifferenceNormSq_smooth
       (fun q : Real × M ↦
         movingMetricDifferenceNormSq (I := I) (M := M) g₀ g₁ q.1 q.2) =ᶠ[nhds p] rhs := by
     filter_upwards [(hU.prod e.open_baseSet).mem_nhds ⟨hp.1, hx⟩] with q hq
-    have hinv : MetricInverseInBasis (I := I) (g₀ q.1) q.2
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2)
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₀ q.1) q.2
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) p.2 hq.2)
         (fun i j ↦ (G₀ q)⁻¹ i j) := by
       exact chartInvGram_inverse (I := I) (g₀ q.1) p.2 hq.2
     rw [movingMetricDifferenceNormSq,
       normSq0S_eq_coord (I := I) (g₀ q.1) q.2 2
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) p.2 hq.2)
         (fun i j ↦ (G₀ q)⁻¹ i j) hinv
         (metricDifferenceField (I := I) (g₁ q.1) (g₀ q.1) q.2)]
     have hcomp (K₀ : Fin 2 → Fin (Module.finrank Real E)) :
         tensor0SComponent (I := I)
             (metricDifferenceField (I := I) (g₁ q.1) (g₀ q.1) q.2)
-            (fun i ↦ DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2 i) K₀ = W q K₀ := by
+            (fun i ↦ DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) p.2 hq.2 i) K₀ = W q K₀ := by
       rw [tensor0SComponent_apply]
-      change Tensor0SSpace.eval
+      change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
           (metricDifferenceField (I := I) (g₁ q.1) (g₀ q.1) q.2)
-          (fun a ↦ DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2 (K₀ a)) = _
+          (fun a ↦ DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) p.2 hq.2 (K₀ a)) = _
       rw [metricDifference02Field_eval_local, metricDifference_apply]
       simp only [G₀, G₁, W]
       have hslot (a : Fin 2) :
-          DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2 (K₀ a) =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p.2 (K₀ a) q.2 := by
-        exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) p.2 hq.2 (K₀ a)
-      rw [hslot 0, hslot 1, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) p.2 hq.2 (K₀ a) =
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p.2 (K₀ a) q.2 := by
+        exact DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) p.2 hq.2 (K₀ a)
+      rw [hslot 0, hslot 1, ← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, ← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     unfold coordInner0S rhs
     refine Finset.sum_congr rfl fun I₀ _ ↦ Finset.sum_congr rfl fun J₀ _ ↦ ?_
     rw [hcomp I₀, hcomp J₀]
@@ -1081,7 +1078,7 @@ omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem movingMetricDifferenceNormSq_time_deriv {x : M} {t : Real}
     (g₀ g₁ : Real → SmoothRiemannianMetric I M)
-    (Q Wdot : Tensor0SSpace 2 I x)
+    (Q Wdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : Real ↦ (g₀ r).inner x X Y)
@@ -1089,7 +1086,7 @@ theorem movingMetricDifferenceNormSq_time_deriv {x : M} {t : Real}
     (hW : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : Real ↦ metricDifference (I := I) (g₁ r) (g₀ r) x X Y)
-        (Tensor0SSpace.toModel Wdot
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Wdot
           (fun a : Fin 2 => if a = 0 then X else Y)) t) :
     HasDerivAt
       (fun r : Real ↦ movingMetricDifferenceNormSq (I := I) (M := M) g₀ g₁ r x)
@@ -1104,7 +1101,7 @@ theorem movingMetricDifferenceNormSq_time_deriv {x : M} {t : Real}
       metricVariationPairing0S, movingMetricReaction, ricciReactionContractInBasis] using h
   · intro X Y
     change HasDerivAt
-      (fun r : Real => Tensor0SSpace.eval
+      (fun r : Real => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
         (metricDifferenceField (I := I) (g₁ r) (g₀ r) x)
         (fun a : Fin 2 => if a = 0 then X else Y))
       (Wdot (fun a : Fin 2 => if a = 0 then X else Y)) t
@@ -1158,12 +1155,12 @@ theorem movingMetricDifferenceEnergy_deriv
     (h₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     HasDerivAt
       (movingMetricDifferenceEnergy (I := I) (M := M) g₀ g₁)
@@ -1189,12 +1186,12 @@ theorem movingMetricDifferenceEnergy_ricciDeTurck_deriv
     (h₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hPDE₀ : ∀ x : M, ∀ X Y : TangentSpace I x,
       HasDerivAt
@@ -1248,12 +1245,12 @@ theorem movingMetricDifferenceEnergy_hasDerivAt
     (h₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hPDE₀ : ∀ x : M, ∀ X Y : TangentSpace I x,
       HasDerivAt
@@ -1278,25 +1275,25 @@ theorem movingMetricDifferenceEnergy_eq_zero
     (h₀s : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (Ioo (0 : Real) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁s : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ioo (0 : Real) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₀c : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (Icc (0 : Real) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h₁c : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc (0 : Real) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hPDE₀ : ∀ t ∈ Ioo (0 : Real) T, ∀ x : M,
@@ -1323,18 +1320,18 @@ theorem movingMetricDifferenceEnergy_eq_zero
         metricDifferenceField (I := I) (g₁ 0) (g₀ 0) x = 0 := by
       intro x
       rw [hinit]
-      apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
+      apply (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
       refine ContinuousMultilinearMap.ext (fun v => ?_)
-      rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
-        tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
-      change Tensor0SSpace.eval
+      rw [DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+        DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+      change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
           (metricDifferenceField (I := I) (g₀ 0) (g₀ 0) x) v =
-        Tensor0SSpace.eval (0 : Tensor0SSpace 2 I x) v
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) v
       rw [metricDifference02Field_eval_local, metricDifference_apply,
-        Tensor0SSpace.eval_zero]
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_zero]
       simp
     unfold movingMetricDifferenceEnergy movingMetricDifferenceNormSq
-    simp [hfield, normSq0S, inner0S, MetricFiberData.inner]
+    simp [hfield, normSq0S, inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   have hnonneg : ∀ t ∈ Icc (0 : Real) T,
       0 ≤ movingMetricDifferenceEnergy (I := I) (M := M) g₀ g₁ t := by
     intro t _

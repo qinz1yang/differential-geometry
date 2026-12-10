@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.HalfCollar
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
 
@@ -24,7 +24,7 @@ theorem boundaryTori_of_pieces (W : CompactCarrier.{u}) {n : ℕ}
       (fun p => (piece i).map (product i p)))
     (h0 : ∀ i t, W.model.IsBoundaryPoint ((piece i).map (product i (t, iccEnd false))))
     (hdisj : Pairwise fun i j => Disjoint (range (piece i).map) (range (piece j).map)) :
-    ∃ Et : BoundaryTori W n,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W n,
       (∀ i t, (piece i).map (product i (t, iccEnd false)) = Et.torusMap i t) ∧
       (∀ i, (Et.collar i).target ⊆ range (piece i).map) ∧
       (∀ i, Disjoint (closure (Et.collar i).target)
@@ -43,4 +43,4 @@ theorem boundaryTori_of_pieces (W : CompactCarrier.{u}) {n : ℕ}
       exact hdisj hij)
   exact ⟨Et, h1, fun i => (h2 i).trans (hrange i).subset, h3⟩
 
-end DifferentialGeometry.Topology.HalfCollar
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

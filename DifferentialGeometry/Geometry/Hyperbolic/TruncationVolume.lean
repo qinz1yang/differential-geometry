@@ -97,9 +97,9 @@ noncomputable def hyperbolicCuspEnd {H : FiniteVolumeHyperbolicModel.{u}}
 
 private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) {a : ℝ} (ha : 0 ≤ a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (Tr.cuspMap i '' {p : CuspHalfSpace | a < p.2.val 0}) =
-      Integral.Measure.riemannianVolumeMeasure halfCollarModel CuspHalfSpace
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure halfCollarModel CuspHalfSpace
         (Tr.cusp i).metric {p | a < p.2.val 0} := by
   classical
   let Φ₀ : PartialDiffeomorph signedCollarModel halfCollarModel
@@ -139,11 +139,11 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
       ((hf x).mfderivToContinuousLinearEquiv (by simp)).injective
   have hkinj : Function.Injective k := (Tr.cuspEmbedding i).isEmbedding.injective.comp hfinj
   obtain ⟨Φ, hΦs, _, hΦf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hf.isLocalDiffeomorphOn univ)
       isOpen_univ (Set.univ_nonempty) hfinj.injOn
   obtain ⟨Ψ, hΨs, _, hΨf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hk_local.isLocalDiffeomorphOn univ)
       isOpen_univ (Set.univ_nonempty) hkinj.injOn
   let Φ₁ : PartialDiffeomorph signedCollarModel halfCollarModel U CuspHalfSpace 1 :=
@@ -185,10 +185,10 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
       change p.1 ∈ (univ : Set Topology.Torus) ∧ 0 < p.2.val 0
       exact ⟨mem_univ _, lt_of_le_of_lt ha hp⟩
     exact ⟨⟨Φ₀.symm p, Φ₀.map_target hpT⟩, Φ₀.right_inv' hpT⟩
-  have hvolΦ := Integral.Measure.riemannianVolumeMeasure_image_of_partialIsometry
+  have hvolΦ := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry
     g (Tr.cusp i).metric Φ₁ hmetricΦ hA (by simpa only [show Φ₁.source = univ from hΦs]
       using (subset_univ A))
-  have hvolΨ := Integral.Measure.riemannianVolumeMeasure_image_of_partialIsometry
+  have hvolΨ := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry
     g H.metric Ψ₁ hmetricΨ hA (by simpa only [show Ψ₁.source = univ from hΨs]
       using (subset_univ A))
   rw [hΦcoe, hfA] at hvolΦ
@@ -197,17 +197,17 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
 
 theorem volume_image_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) {a : ℝ} (ha : 0 ≤ a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (Tr.cuspMap i '' {p : CuspHalfSpace | a < p.2.val 0}) =
-      Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ * ENNReal.ofReal (Real.exp (-a)) :=
   (volume_image_cusp_tail_eq_intrinsic Tr i ha).trans ((Tr.cusp i).volume_tail ha)
 
 theorem volume_iUnion_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (a : Fin Tr.count → ℝ) (ha : ∀ i, 0 ≤ a i) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (⋃ i, Tr.cuspMap i '' {p : CuspHalfSpace | a i < p.2.val 0}) =
-      ∑ i, Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      ∑ i, Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ * ENNReal.ofReal (Real.exp (-a i)) := by
   classical
   let _ : MeasurableSpace H.Carrier := borel H.Carrier
@@ -230,9 +230,9 @@ theorem volume_iUnion_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
 
 theorem volume_compl_range_inclusion {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (range Tr.inclusion)ᶜ =
-      ∑ i, Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      ∑ i, Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ := by
   have hcomplement : (range Tr.inclusion)ᶜ =
       ⋃ i, Tr.cuspMap i '' {p : CuspHalfSpace | 0 < p.2.val 0} := by

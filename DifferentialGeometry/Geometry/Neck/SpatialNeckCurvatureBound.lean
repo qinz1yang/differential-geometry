@@ -15,13 +15,11 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 section Restrict
 
@@ -32,8 +30,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 end Restrict
 
 theorem SpatialNeck.sqrt_rmNormSq_map_le {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {y : Cylinder} (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     Real.sqrt (normSq0S g (nk.map y) 4 (metricRm04At g (nk.map y))) ≤
       1200 * metricScalarAt g x := by
@@ -52,7 +50,7 @@ theorem SpatialNeck.sqrt_rmNormSq_map_le {M : Type*} [TopologicalSpace M]
     constructor <;> linarith [hy.2.1, hy.2.2]
   let z : neckBuffer δ := ⟨y, hyB⟩
   let _ : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
   have hceil : (2 : ℕ) ≤ ⌈eps⁻¹⌉₊ := by
     have h := Nat.le_ceil eps⁻¹
@@ -61,7 +59,7 @@ theorem SpatialNeck.sqrt_rmNormSq_map_le {M : Type*} [TopologicalSpace M]
   have hpert := sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
     (roundCylinderMetric.restrictOpen (neckBuffer δ))
     (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos
-      (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ))
     z (delta := eps) (by linarith) (fun a ha => hjet a (ha.trans hceil) z)
   rw [rmNormSq_restrictOpen, rmNormSq_roundCylinder, Real.sqrt_one,
     rmNormSq_scaleMetric, riemannNormSq_cross, rmNormSq_restrictOpen, hΦ] at hpert

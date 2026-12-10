@@ -26,21 +26,19 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace WithBoundary
-namespace IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Operator.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -110,7 +108,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact IntrinsicLp.inner_zero_left g x (Y x)
+      exact Intrinsic.Lp.inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X _ _
@@ -119,7 +117,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact IntrinsicLp.inner_zero_left g x (X x)
+      exact Intrinsic.Lp.inner_zero_left g x (X x)
     rw [h_LHS]
     rw [show (fun x : M => (0 : ℝ) * divergenceGWithBoundary (I := I) g X x) =
         (fun _ : M => (0 : ℝ)) from by funext x; simp]
@@ -137,7 +135,7 @@ theorem MemW1pIntrinsicLpWithBoundary.zero
       (fun _ : M => (0 : ℝ)) := by
     funext x
     change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-    rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
+    rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
     exact Real.sqrt_zero
   rw [hcongr]
   exact MemLp.zero
@@ -154,7 +152,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact IntrinsicLp.inner_zero_left g x (Y x)
+      exact Intrinsic.Lp.inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X hX hX_int
@@ -163,7 +161,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact IntrinsicLp.inner_zero_left g x (X x)
+      exact Intrinsic.Lp.inner_zero_left g x (X x)
     rw [h_LHS]
     rw [integral_zero]
     have hX' : HasCompactSupport (X : ∀ x, TangentSpace I x) := hX
@@ -196,7 +194,7 @@ theorem MemW1pIntrinsicLp_withBoundary_const
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-      rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
+      rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
       exact Real.sqrt_zero
     rw [hcongr]
     exact MemLp.zero
@@ -225,7 +223,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         (fun x : M => g.inner x (G x) (Y x) +
           g.inner x (G' x) (Y x)) := by
       funext x
-      exact IntrinsicLp.inner_add_left g x (G x) (G' x) (Y x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (Y x)
     rw [hcongr]
     exact (h₁.1 Y).add (h₂.1 Y)
   · intro X hX hX_int
@@ -233,7 +231,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         g.inner x ((fun y : M => G y + G' y) x) (X x) =
           g.inner x (G x) (X x) + g.inner x (G' x) (X x) := by
       intro x
-      exact IntrinsicLp.inner_add_left g x (G x) (G' x) (X x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
@@ -370,7 +368,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         g.inner x ((fun y : M => c • G y) x) (Y x)) =
         (fun x : M => c * g.inner x (G x) (Y x)) := by
       funext x
-      exact IntrinsicLp.inner_smul_left g x c (G x) (Y x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (Y x)
     rw [hcongr]
     exact (h.1 Y).const_mul c
   · intro X hX hX_int
@@ -378,7 +376,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         g.inner x ((fun y : M => c • G y) x) (X x) =
           c * g.inner x (G x) (X x) := by
       intro x
-      exact IntrinsicLp.inner_smul_left g x c (G x) (X x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     rw [integral_const_mul c]
     rw [h.pairing_eq X hX hX_int]
@@ -528,7 +526,7 @@ theorem w1pNormIntrinsicLp_withBoundary_zero
           (fun _ : M => (0 : ℝ)) := by
         funext x
         change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-        rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
+        rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
         exact Real.sqrt_zero
       rw [hcongr]
       exact eLpNorm_zero
@@ -537,10 +535,10 @@ theorem w1pNormIntrinsicLp_withBoundary_zero
     exact iInf_le_of_le (fun _ : M => (0 : E)) (iInf_le _ hzero_grad)
   · exact zero_le
 
-end IntrinsicLp
-end WithBoundary
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic
 
 end

@@ -8,11 +8,10 @@ public section
 set_option autoImplicit false
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,7 +23,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianSeq.eventually_internal_nets_of_sectional_lower_bound
+theorem eventually_internal_nets_of_sectional_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uH} I)
     (hcomplete : ∀ i, MetricComplete (X.obj i))
     (hconn : ∀ i, ConnectedSpace (X.obj i).M)
@@ -34,13 +33,13 @@ theorem PointedRiemannianSeq.eventually_internal_nets_of_sectional_lower_bound
       SectionalBoundedBelowAt (X.obj i).metric y (-κ i))
     {R ε : ℝ} (hR : 0 < R) (hε : 0 < ε) :
     let : ∀ i, MetricSpace (X.obj i).M := fun i =>
-      (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
+      (CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
     ∀ᶠ i in atTop, ∃ T : Finset (X.obj i).M,
       T.card ≤ (1 + ⌈4 * (2 : ℝ) ^ 2 * Real.sqrt (Module.finrank ℝ E) *
         Real.sinh (2 * R) / ε⌉₊) ^ Module.finrank ℝ E ∧
       (T : Set (X.obj i).M) ⊆ closedBall (X.obj i).basepoint R ∧
       ∀ x ∈ closedBall (X.obj i).basepoint R, ∃ y ∈ T, dist x y < ε := by
-  let P := fun i => properMetricOn (X.obj i) (hcomplete i) (hconn i)
+  let P := fun i => CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)
   let : ∀ i, MetricSpace (X.obj i).M := fun i => (P i).alignedMetricSpace (X.obj i)
   have : ∀ i, ProperSpace (X.obj i).M := fun i => (P i).properSpace_aligned (X.obj i)
   have : ∀ i, CompleteSpace (X.obj i).M := fun i => inferInstance
@@ -55,7 +54,7 @@ theorem PointedRiemannianSeq.eventually_internal_nets_of_sectional_lower_bound
   exact eventual_internal_nets_of_growing_sectional_lower_bound
     (fun i => (X.obj i).metric) hmetric (fun i => (X.obj i).basepoint) hκzero hρ hsec' hR hε
 
-theorem PointedRiemannianSeq.exists_pointed_limit_of_sectional_lower_bound
+theorem exists_pointed_limit_of_sectional_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uH} I)
     (hcomplete : ∀ i, MetricComplete (X.obj i))
     (hconn : ∀ i, ConnectedSpace (X.obj i).M)
@@ -64,7 +63,7 @@ theorem PointedRiemannianSeq.exists_pointed_limit_of_sectional_lower_bound
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (X.obj i).metric (X.obj i).basepoint (ρ i),
       SectionalBoundedBelowAt (X.obj i).metric y (-κ i)) :
     let : ∀ i, MetricSpace (X.obj i).M := fun i =>
-      (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
+      (CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
@@ -83,7 +82,7 @@ theorem PointedRiemannianSeq.exists_pointed_limit_of_sectional_lower_bound
               Module.finrank ℝ E * δ ^ (-(Module.finrank ℝ E : ℝ)) ∧
           (∀ y ∈ T, dist y q ≤ R) ∧
           ∀ y : Y, dist y q ≤ R → ∃ z ∈ T, dist y z < δ := by
-  let P := fun i => properMetricOn (X.obj i) (hcomplete i) (hconn i)
+  let P := fun i => CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)
   let : ∀ i, MetricSpace (X.obj i).M := fun i => (P i).alignedMetricSpace (X.obj i)
   have : ∀ i, ProperSpace (X.obj i).M := fun i => (P i).properSpace_aligned (X.obj i)
   have : ∀ i, CompleteSpace (X.obj i).M := fun i => inferInstance
@@ -98,4 +97,4 @@ theorem PointedRiemannianSeq.exists_pointed_limit_of_sectional_lower_bound
   exact exists_pointed_limit_of_growing_sectional_lower_bound
     (fun i => (X.obj i).metric) hmetric (fun i => (X.obj i).basepoint) hκ hκzero hρ hsec'
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq

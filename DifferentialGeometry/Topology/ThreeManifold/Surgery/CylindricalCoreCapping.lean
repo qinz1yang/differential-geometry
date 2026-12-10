@@ -12,8 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 

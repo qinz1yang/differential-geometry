@@ -13,17 +13,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -39,8 +38,8 @@ noncomputable def resolventEigenspace (g : SmoothRiemannianMetric I M) (μ : ℝ
 
 def laplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
 
 end

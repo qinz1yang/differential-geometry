@@ -7,14 +7,14 @@ public section
 
 open Set Function Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
   {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace G] [TopologicalSpace X] [ChartedSpace G X]
   {J : ModelWithCorners ℝ F G} {ε : ℝ} [Fact ((0 : ℝ) < ε)]

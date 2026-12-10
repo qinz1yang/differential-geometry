@@ -52,7 +52,7 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E]
@@ -130,7 +130,7 @@ theorem boundary_original_phase_seed (V : Opens (E × ℝ)) (R : E × ℝ → M)
       mfderiv K 𝓘(ℝ, E) ρ (v, a) (0, 1) := happ
   exact ⟨rfl, hseed.trans hvalue.symm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 section
 
 set_option autoImplicit false
@@ -139,10 +139,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -296,7 +296,7 @@ theorem boundary_original_phase_flow_matches (g : SmoothRiemannianMetric I M)
     intro s hs
     exact ⟨hflow s hs, (congrArg (fun x : U => (x : M)) (heq hs)).trans (hγval s hs)⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -309,11 +309,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -379,7 +379,7 @@ theorem exists_boundary_pole_interior_family (g : SmoothRiemannianMetric I M) (p
   exact (boundaryInteriorAtlas_geodesicEquation_iff g (fun t => ρ (q.1, t)) q.2 hslice).mpr
     horig
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

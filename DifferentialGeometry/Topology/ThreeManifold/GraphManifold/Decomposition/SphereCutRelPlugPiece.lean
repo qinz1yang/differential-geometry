@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -21,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 namespace SolidCapPlug
 
 variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
-  {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+  {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   {X : SphereCutCapped W S E}
   {F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞}
   (hFs : F.source = (⋃ j, range (X.capping.cap j))ᶜ)

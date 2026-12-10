@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -35,7 +35,7 @@ def prefixTrace (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
     (Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hl))
 
 theorem hbar_tower_of_prefix
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {l : Icc (0 : ℝ) s.history.horizon} (hlt : l ≤ sliceTop s) {r τ K : ℝ}
     {y : (s.history.stageAt (sliceTop s)).Carrier}

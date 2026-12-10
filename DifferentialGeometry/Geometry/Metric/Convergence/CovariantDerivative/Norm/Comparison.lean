@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 @[expose] public section
 
 section
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -20,13 +19,13 @@ universe u
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -37,7 +36,7 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 
 noncomputable def metricCovariantDerivativeComparisonConstant (q₂ p : ℕ) : Real :=
-  iteratedRecurrenceConstant
+  Analysis.Estimates.IteratedCovariant.iteratedRecurrenceConstant
     (fun c => Geometry.Metric.Convergence.inverseContractionRecurrenceConstant
       (Real.sqrt (Module.finrank Real E) * 2)
       (|(1 / 2 : Real)| + |(1 / 2 : Real)| + |-(1 / 2 : Real)|)
@@ -47,7 +46,7 @@ noncomputable def metricCovariantDerivativeComparisonConstant (q₂ p : ℕ) : R
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem metric_covariant_derivative_comparison_constant_nonneg (q₂ p : ℕ) :
     0 ≤ metricCovariantDerivativeComparisonConstant (E := E) q₂ p := by
-  apply iterated_recurrence_constant_nonneg
+  apply Analysis.Estimates.IteratedCovariant.iterated_recurrence_constant_nonneg
   intro c
   exact Geometry.Metric.Convergence.inverse_contraction_recurrence_constant_nonneg (by positivity : (0 : Real) ≤ 4 ^ (2 + p)) c
 
@@ -56,23 +55,23 @@ omit [SigmaCompactSpace M] in
 theorem iterated_covariant_derivative_norm_comparison_bound
     {q₂ : ℕ} {u : Set M} (hu : IsOpen u)
     (g gRef : SmoothRiemannianMetric I M)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) q₂)
     (p : ℕ) (eps : Real) (heps0 : 0 ≤ eps) (heps1 : eps ≤ 1)
     (hequiv : ∀ x ∈ u, ∀ v : TangentSpace I x,
       (1 + eps)⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
         g.inner x v v ≤ (1 + eps) * gRef.inner x v v)
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + j)
-        (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j x)) ≤ eps) :
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (2 + j)
+        (iterCov (I := I) gRef 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) j x)) ≤ eps) :
     ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (q₂ + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x (q₂ + r)
           (iterCov (I := I) g q₂ T r x)) ≤
         Real.sqrt ((1 + eps) ^ (q₂ + r)) *
-          (Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + r)
+          (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + r)
               (iterCov (I := I) gRef q₂ T r x)) +
             eps * metricCovariantDerivativeComparisonConstant (E := E) q₂ p * ∑ k ∈ Finset.range r,
-              Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + k)
+              Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + k)
                 (iterCov (I := I) gRef q₂ T k x))) := by
   classical
   intro x hx r hr0 hrp
@@ -112,7 +111,7 @@ theorem iterated_covariant_derivative_norm_comparison_bound
       (fun v => by simp) η hη0 hsmall (fun i j => hnear z hz.1 i j)
     simpa only [C0, Fintype.card_fin, mul_one] using h
   have hinv : ∀ z ∈ w, ∀ c e : Fin (Module.finrank Real E),
-      (∑ l, frameComp0S (I := I) (metricTensorField (I := I) g) frame z
+      (∑ l, frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame z
           (Fin.snoc (fun _ : Fin 1 => l) c) *
         Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
           if c = e then 1 else 0 :=
@@ -123,7 +122,7 @@ theorem iterated_covariant_derivative_norm_comparison_bound
       compL2 (iterCovComp (I := I) frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y)
-        (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j z) ≤ L * eps := by
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame) j z) ≤ L * eps := by
     intro z hz j _ hjp
     exact Geometry.Metric.Convergence.metricComp_mul (I := I) g gRef frame hframe hwopen hz
       (fun s A => hcomp z (hwsub hz) hz.1 s A)
@@ -138,7 +137,7 @@ theorem iterated_covariant_derivative_norm_comparison_bound
         if i = j then 1 else 0 := by
     intro i j
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON i j
-  have hinvON := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g
+  have hinvON := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g
     (hframe.toBasisAt hxw) hON'
   have hF3 : ∀ s : ℕ, 0 < s → s ≤ p →
       Real.sqrt (normSq0S (I := I) g x (q₂ + s) (iterCov (I := I) g q₂ T s x)) ≤
@@ -178,62 +177,62 @@ theorem metric_deriv_norm_change_le
             metricDerivNorm (I := I) k A B gBase x) := by
   classical
   obtain ⟨bBase, hBaseON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  have hBaseInv : Tensor0SBundle.MetricInverseInBasis (I := I) gBase x bBase
-      (Tensor0SBundle.identityInvMetric
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gBase x
+  have hBaseInv : TensorInner.Cotangent.MetricInverseInBasis (I := I) gBase x bBase
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) gBase bBase hBaseON
     intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   obtain ⟨bInf, hInfON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gInf x
-  have hInfInv : Tensor0SBundle.MetricInverseInBasis (I := I) gInf x bInf
-      (Tensor0SBundle.identityInvMetric
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gInf x
+  have hInfInv : TensorInner.Cotangent.MetricInverseInBasis (I := I) gInf x bInf
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) gInf bInf hInfON
     intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hInfIter : ∀ y ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase y (2 + j)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gBase y (2 + j)
         (iterCov (I := I) gBase 2
-          (Tensor0SBundle.metricTensorField (I := I) gInf) j y)) ≤ eps := by
+          (MetricCompatibility.Tensor.metricTensorField (I := I) gInf) j y)) ≤ eps := by
     intro y hy j hj1 hjp
     obtain ⟨b, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase y
-    have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gBase y b
-        (Tensor0SBundle.identityInvMetric
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gBase y
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) gBase y b
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I y)))) := by
-      have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
         (I := I) gBase b hON
       intro i k
-      simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i k
-    have heq := metricDerivNorm_eq_iterCov (I := I) gInf gBase gBase j b hinv
+      simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i k
+    have heq := DerivativeNorm.metricDerivNorm_eq_iterCov (I := I) gInf gBase gBase j b hinv
     have hiter : iterCov (I := I) gBase 2
-        (Tensor0SBundle.metricTensorField (I := I) gInf -
-          Tensor0SBundle.metricTensorField (I := I) gBase) j y =
+        (MetricCompatibility.Tensor.metricTensorField (I := I) gInf -
+          MetricCompatibility.Tensor.metricTensorField (I := I) gBase) j y =
         iterCov (I := I) gBase 2
-          (Tensor0SBundle.metricTensorField (I := I) gInf) j y := by
+          (MetricCompatibility.Tensor.metricTensorField (I := I) gInf) j y := by
       obtain ⟨j', rfl⟩ := Nat.exists_eq_add_of_le hj1
       rw [show 1 + j' = j' + 1 by omega, iterCov_sub, iterCov_metric_zero, sub_zero]
     rw [hiter] at heq
     rw [← heq]
     exact hInf y hy j hj1 hjp
-  let T : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+  let T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2 :=
-    Tensor0SBundle.metricTensorField (I := I) A -
-      Tensor0SBundle.metricTensorField (I := I) B
+    MetricCompatibility.Tensor.metricTensorField (I := I) A -
+      MetricCompatibility.Tensor.metricTensorField (I := I) B
   have hcor := iterated_covariant_derivative_norm_comparison_bound (I := I) hu gInf gBase T
     p eps heps0 heps1 hequiv hInfIter x hx r hr0 hrp
   dsimp only [T] at hcor
-  have hleft := metricDerivNorm_eq_iterCov (I := I) A B gInf r bInf hInfInv
-  have hright : ∀ k, Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase x (2 + k)
+  have hleft := DerivativeNorm.metricDerivNorm_eq_iterCov (I := I) A B gInf r bInf hInfInv
+  have hright : ∀ k, Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gBase x (2 + k)
       (iterCov (I := I) gBase 2
-        (Tensor0SBundle.metricTensorField (I := I) A -
-          Tensor0SBundle.metricTensorField (I := I) B) k x)) =
+        (MetricCompatibility.Tensor.metricTensorField (I := I) A -
+          MetricCompatibility.Tensor.metricTensorField (I := I) B) k x)) =
       metricDerivNorm (I := I) k A B gBase x :=
-    fun k => (metricDerivNorm_eq_iterCov (I := I) A B gBase k bBase hBaseInv).symm
+    fun k => (DerivativeNorm.metricDerivNorm_eq_iterCov (I := I) A B gBase k bBase hBaseInv).symm
   rw [← hleft] at hcor
   simp_rw [hright] at hcor
   exact hcor
@@ -371,7 +370,7 @@ theorem metric_deriv_norm_reference_change_le
     have hneg : metricDiffCovDerivAt (I := I) a gBase gInf gBase x =
         -metricDiffCovDerivAt (I := I) a gInf gBase gBase x := by
       simp [metricDiffCovDerivAt]
-    rw [metricDerivNorm, metricDerivNorm, hneg, DifferentialGeometry.Tensor0SBundle.normSq0S_neg]
+    rw [metricDerivNorm, metricDerivNorm, hneg, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_neg]
   have hbase (a : ℕ) (hap : a ≤ p) :
       metricDerivNorm (I := I) a A gInf gBase x ≤ 2 * δ := by
     calc
@@ -383,7 +382,7 @@ theorem metric_deriv_norm_reference_change_le
       _ = 2 * δ := by ring
   by_cases hq0 : q = 0
   · subst q
-    have hzero := diffNorm_zero_change (I := I) A gInf gInf gBase x
+    have hzero := DerivativeNorm.diffNorm_zero_change (I := I) A gInf gInf gBase x
       (C := (2 : ℝ)) (by norm_num) (hequiv x hx)
     norm_num at hzero
     calc
@@ -449,23 +448,23 @@ omit [SigmaCompactSpace M] in
 theorem exists_iterated_covariant_derivative_norm_comparison_bound
     {q₂ : ℕ} {u : Set M} (hu : IsOpen u)
     (g gRef : SmoothRiemannianMetric I M)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) q₂)
     (p : ℕ) (eps : Real) (heps0 : 0 ≤ eps) (heps1 : eps ≤ 1)
     (hequiv : ∀ x ∈ u, ∀ v : TangentSpace I x,
       (1 + eps)⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
         g.inner x v v ≤ (1 + eps) * gRef.inner x v v)
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + j)
-        (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j x)) ≤ eps) :
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (2 + j)
+        (iterCov (I := I) gRef 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) j x)) ≤ eps) :
     ∃ Cc : Real, 0 ≤ Cc ∧ ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (q₂ + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x (q₂ + r)
           (iterCov (I := I) g q₂ T r x)) ≤
         Real.sqrt ((1 + eps) ^ (q₂ + r)) *
-          (Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + r)
+          (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + r)
               (iterCov (I := I) gRef q₂ T r x)) +
             eps * Cc * ∑ k ∈ Finset.range r,
-              Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + k)
+              Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + k)
                 (iterCov (I := I) gRef q₂ T k x))) := by
   refine ⟨metricCovariantDerivativeComparisonConstant (E := E) q₂ p,
     metric_covariant_derivative_comparison_constant_nonneg (E := E) q₂ p, ?_⟩
@@ -480,24 +479,24 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_bound (q₂
         [IsManifold I ((∞ : WithTop ℕ∞) + 1) M']
         {u : Set M'} (_ : IsOpen u)
         (g gRef : SmoothRiemannianMetric I M')
-        (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) q₂)
         (eps : Real), 0 ≤ eps → eps ≤ 1 →
         (∀ x ∈ u, ∀ v : TangentSpace I x,
           (1 + eps)⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
             g.inner x v v ≤ (1 + eps) * gRef.inner x v v) →
         (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + j)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (2 + j)
             (iterCov (I := I) gRef 2
-              (Tensor0SBundle.metricTensorField (I := I) g) j x)) ≤ eps) →
+              (MetricCompatibility.Tensor.metricTensorField (I := I) g) j x)) ≤ eps) →
         ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (q₂ + r)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x (q₂ + r)
               (iterCov (I := I) g q₂ T r x)) ≤
             Real.sqrt ((1 + eps) ^ (q₂ + r)) *
-              (Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + r)
+              (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + r)
                   (iterCov (I := I) gRef q₂ T r x)) +
                 eps * Cc * ∑ k ∈ Finset.range r,
-                  Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (q₂ + k)
+                  Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x (q₂ + k)
                     (iterCov (I := I) gRef q₂ T k x))) := by
   refine ⟨metricCovariantDerivativeComparisonConstant (E := E) q₂ p,
     metric_covariant_derivative_comparison_constant_nonneg (E := E) q₂ p, ?_⟩
@@ -505,22 +504,21 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_bound (q₂
     u hu g gRef T eps heps0 heps1 hequiv hgK
   exact iterated_covariant_derivative_norm_comparison_bound hu g gRef T p eps heps0 heps1 hequiv hgK
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 end
 end
 
 noncomputable section
 open Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -541,8 +539,8 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
           g.inner x v v ≤ C * gRef.inner x v v) →
       (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
         Real.sqrt (normSq0S g x (2 + j)
-          (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
-      ∀ T : Tensor0SField (I := I) (M := M) ∞ q₂,
+          (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField g) j x)) ≤ B) →
+      ∀ T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ q₂,
       ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
         Real.sqrt (normSq0S g x (q₂ + r) (iterCov g q₂ T r x)) ≤
           Real.sqrt (C ^ (q₂ + r)) *
@@ -553,10 +551,10 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
   let C0 : ℝ := Real.sqrt (Module.finrank ℝ E) * 2
   let L : ℝ := 2 ^ (2 + p) * B
   have hL0 : 0 ≤ L := mul_nonneg (by positivity) hB
-  let Cc := iteratedRecurrenceConstant
+  let Cc := Analysis.Estimates.IteratedCovariant.iteratedRecurrenceConstant
     (fun c => Geometry.Metric.Convergence.inverseContractionRecurrenceConstant C0
       (|(1 / 2 : ℝ)| + |(1 / 2 : ℝ)| + |-(1 / 2 : ℝ)|) L c) p q₂
-  have hCc : 0 ≤ Cc := iterated_recurrence_constant_nonneg
+  have hCc : 0 ≤ Cc := Analysis.Estimates.IteratedCovariant.iterated_recurrence_constant_nonneg
     (fun c => Geometry.Metric.Convergence.inverse_contraction_recurrence_constant_nonneg hL0 c) p q₂
   refine ⟨Cc, hCc, ?_⟩
   intro M _ _ _ _ u hu g gRef hequiv hgK T x hx r hr0 hrp
@@ -595,7 +593,7 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
       (fun v => by simp) η hη0 hsmall (fun i j => hnear z hz.1 i j)
     simpa only [C0, Fintype.card_fin, mul_one] using h
   have hinv : ∀ z ∈ w, ∀ c e : Fin (Module.finrank Real E),
-      (∑ l, frameComp0S (I := I) (metricTensorField (I := I) g) frame z
+      (∑ l, frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame z
           (Fin.snoc (fun _ : Fin 1 => l) c) *
         Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
           if c = e then 1 else 0 :=
@@ -604,15 +602,15 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
       compL2 (iterCovComp (I := I) frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y)
-        (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j z) ≤ L * 1 := by
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame) j z) ≤ L * 1 := by
     intro z hz j hj1 hjp
     have htow := Geometry.Metric.Convergence.compL2_tower_le (I := I) (gM := gRef) (gRef := g) (r := 2)
-      (T := metricTensorField (I := I) g) frame hframe hwopen hz
+      (T := MetricCompatibility.Tensor.metricTensorField (I := I) g) frame hframe hwopen hz
       (fun s A => hcomp z (hwsub hz) hz.1 s A) j
     have hbound := hgK z hz.2 j hj1 hjp
     calc
       _ ≤ 2 ^ (2 + j) * Real.sqrt (normSq0S g z (2 + j)
-          (iterCov gRef 2 (metricTensorField g) j z)) := htow
+          (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField g) j z)) := htow
       _ ≤ 2 ^ (2 + j) * B :=
         mul_le_mul_of_nonneg_left hbound (by positivity)
       _ ≤ L * 1 := by
@@ -628,7 +626,7 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
         if i = j then 1 else 0 := by
     intro i j
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON i j
-  have hinvON := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g
+  have hinvON := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g
     (hframe.toBasisAt hxw) hON'
   have hF3 : ∀ s : ℕ, 0 < s → s ≤ p →
       Real.sqrt (normSq0S (I := I) g x (q₂ + s) (iterCov (I := I) g q₂ T s x)) ≤
@@ -654,8 +652,8 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison
           g.inner x v v ≤ C * gRef.inner x v v) →
       (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
         Real.sqrt (normSq0S g x (2 + j)
-          (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
-      ∀ T : Tensor0SField (I := I) (M := M) ∞ q₂,
+          (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField g) j x)) ≤ B) →
+      ∀ T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ q₂,
       ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
         Real.sqrt (normSq0S g x (q₂ + r) (iterCov g q₂ T r x)) ≤
           Real.sqrt (C ^ (q₂ + r)) *
@@ -681,8 +679,8 @@ theorem exists_iterated_covariant_derivative_norm_comparison
         g.inner x v v ≤ C * gRef.inner x v v)
     (hgK : ∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
       Real.sqrt (normSq0S g x (2 + j)
-        (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) :
-    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ T : Tensor0SField (I := I) (M := M) ∞ q₂,
+        (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField g) j x)) ≤ B) :
+    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ q₂,
       ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
         Real.sqrt (normSq0S g x (q₂ + r) (iterCov g q₂ T r x)) ≤
           Real.sqrt (C ^ (q₂ + r)) *
@@ -694,6 +692,6 @@ theorem exists_iterated_covariant_derivative_norm_comparison
       q₂ p hC hB
   exact ⟨Cc, hCc, hbound u hu g gRef hequiv hgK⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 end

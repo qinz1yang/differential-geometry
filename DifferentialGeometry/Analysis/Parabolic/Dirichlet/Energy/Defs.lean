@@ -12,9 +12,8 @@ open scoped Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -35,7 +34,7 @@ def dirichletMassVariation
     (u v : SmoothScalarDirichlet q) : ℝ :=
   ∫ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := Energy.halfSpaceModel n) g t x *
       (u.toFun x * v.toFun x)
-    ∂(riemannianVolumeMeasure (I := Energy.halfSpaceModel n) (M := M) (g t))
+    ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := Energy.halfSpaceModel n) (M := M) (g t))
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 

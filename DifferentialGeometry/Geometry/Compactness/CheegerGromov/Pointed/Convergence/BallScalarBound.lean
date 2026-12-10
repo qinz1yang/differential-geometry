@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
@@ -57,7 +57,7 @@ theorem exists_eventually_scalar_bound_on_ball_of_pointed_convergence
     rw [← heq]
     exact M.converges _ hK 0
   obtain ⟨B, _, hB⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_scalar_bound_on_compact
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_scalar_bound_on_compact
       M hcanonical _ hK
   refine ⟨B, ?_⟩
   filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hR.le hfactor
@@ -76,4 +76,4 @@ theorem exists_eventually_scalar_bound_on_ball_of_pointed_convergence
   rw [heq] at h
   exact (le_abs_self _).trans h
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -22,15 +22,15 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
+namespace Coordinates
 
 noncomputable section
 
-open Bundle Set ContinuousLinearMap
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open _root_.Bundle Set ContinuousLinearMap
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -126,14 +126,14 @@ variable {x₀ x : M}
 
 namespace Tensor0SSpace
 
-noncomputable def constInChart (s : ℕ) (x₀ : M)
+noncomputable def _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.constInChart (s : ℕ) (x₀ : M)
     (β : Tensor0SModel s 𝕜 E) (x : M) : Tensor0SSpace s I x := by
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   exact (trivializationAt (Tensor0SModel s 𝕜 E)
     (fun x => Tensor0SSpace s I x) x₀).symmL 𝕜 x β
 
 omit [CompleteSpace 𝕜] in
-theorem trivializationAt_apply (s : ℕ)
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.trivializationAt_apply (s : ℕ)
     (T : Tensor0SSpace s I x) (v : Fin s → E) :
     letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
     ((trivializationAt (Tensor0SModel s 𝕜 E)
@@ -147,7 +147,7 @@ theorem trivializationAt_apply (s : ℕ)
   rfl
 
 omit [CompleteSpace 𝕜] in
-theorem continuousLinearEquivAt_apply (s : ℕ)
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.continuousLinearEquivAt_apply (s : ℕ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (T : Tensor0SSpace s I x) (v : Fin s → E) :
     letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
@@ -160,10 +160,10 @@ theorem continuousLinearEquivAt_apply (s : ℕ)
   change ((trivializationAt (Tensor0SModel s 𝕜 E)
         (fun x => Tensor0SSpace s I x) x₀) ⟨x, T⟩).2 v =
       T (fun i => (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 x (v i))
-  exact trivializationAt_apply (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x) s T v
+  exact Tensor0SSpace.trivializationAt_apply (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x) s T v
 
 omit [CompleteSpace 𝕜] in
-theorem continuousLinearMapAt_apply (s : ℕ)
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.continuousLinearMapAt_apply (s : ℕ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (T : Tensor0SSpace s I x) (v : Fin s → E) :
     letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
@@ -180,10 +180,10 @@ theorem continuousLinearMapAt_apply (s : ℕ)
   rfl
 
 omit [CompleteSpace 𝕜] in
-theorem constInChart_apply (s : ℕ)
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.constInChart_apply (s : ℕ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (β : Tensor0SModel s 𝕜 E) (v : Fin s → TangentSpace I x) :
-    (constInChart (𝕜 := 𝕜) (I := I) s x₀ β x) v =
+    (Tensor0SSpace.constInChart (𝕜 := 𝕜) (I := I) s x₀ β x) v =
       β (fun i => (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt 𝕜 x (v i)) := by
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   let eT := trivializationAt (Tensor0SModel s 𝕜 E)
@@ -193,9 +193,9 @@ theorem constInChart_apply (s : ℕ)
   have hcoord := congrArg
     (fun A : Tensor0SModel s 𝕜 E => A (fun i => e.continuousLinearMapAt 𝕜 x (v i)))
     (eT.continuousLinearMapAt_symmL (R := 𝕜) hxT β)
-  unfold constInChart
+  unfold Tensor0SSpace.constInChart
   dsimp only [eT, e] at hcoord ⊢
-  rw [continuousLinearMapAt_apply (𝕜 := 𝕜) (I := I)
+  rw [Tensor0SSpace.continuousLinearMapAt_apply (𝕜 := 𝕜) (I := I)
     (x₀ := x₀) (x := x) s hx] at hcoord
   have hcancel : (fun i => e.symmL 𝕜 x (e.continuousLinearMapAt 𝕜 x (v i))) = v := by
     funext i
@@ -208,7 +208,7 @@ end Tensor0SSpace
 namespace TensorRSSpace
 
 omit [CompleteSpace 𝕜] in
-theorem trivializationAt_apply (r s : ℕ)
+theorem _root_.DifferentialGeometry.Geometry.TensorField.TensorRSSpace.trivializationAt_apply (r s : ℕ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (T : TensorRSSpace r s I x) (β : Tensor0SModel r 𝕜 E) (v : Fin s → E) :
     letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
@@ -256,7 +256,7 @@ theorem trivializationAt_apply (r s : ℕ)
   exact Tensor0SSpace.continuousLinearEquivAt_apply
     (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x) s hx _ v
 
-theorem trivializationAt_basis_coord {d r s : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.TensorField.TensorRSSpace.trivializationAt_basis_coord {d r s : ℕ}
     (bE : Module.Basis (Fin d) 𝕜 E)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (T : TensorRSSpace r s I x)
@@ -273,7 +273,7 @@ theorem trivializationAt_basis_coord {d r s : ℕ}
         (fun a => (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 x (bE (σ a))) := by
   let := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
-  exact trivializationAt_apply (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x) r s hx T
+  exact TensorRSSpace.trivializationAt_apply (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x) r s hx T
     ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) bE r) ρ)
     (fun a : Fin s => bE (σ a))
 
@@ -283,5 +283,5 @@ end Trivialization
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+end Coordinates
+end DifferentialGeometry.Geometry.TensorField

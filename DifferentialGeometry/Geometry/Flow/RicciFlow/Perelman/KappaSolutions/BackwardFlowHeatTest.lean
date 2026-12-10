@@ -24,9 +24,9 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology NNReal
 universe u uE uH
 
@@ -69,7 +69,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -205,10 +205,10 @@ private theorem redLength_hamilton_jacobi_chart_limit
       chartInvGramOnE (I := J) (g z.1) a k j z.2 * P (0, chartModelBasis E' j) * P (0, chartModelBasis E' k) -
     (1 / 2 : ℝ) * metricScalarAt (g z.1) ((extChartAt J a).symm z.2) + r / (2 * z.1)
   let f (n : ℕ) (z : ℝ × E') := redLength F.S 0 p (Phi n ((extChartAt J a).symm z.2)) (c n * z.1)
-  have hH := DifferentialGeometry.Analysis.HamiltonJacobi.continuousOn_quadratic_hamiltonian
+  have hH := DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi.continuousOn_quadratic_hamiltonian
     (fun z hz => (hVdomain hz).1.ne') (chartModelBasis E') ha hr
   have hHconv :=
-    DifferentialGeometry.Analysis.HamiltonJacobi.tendstoLocallyUniformlyOn_quadratic_hamiltonian
+    DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi.tendstoLocallyUniformlyOn_quadratic_hamiltonian
       (fun z hz => (hVdomain hz).1.ne') (chartModelBasis E') hA hR ha hr
   have hcont : ∀ᶠ n in atTop, ContinuousOn (f n) V := by
     apply hG.mono
@@ -250,11 +250,11 @@ private theorem redLength_hamilton_jacobi_chart_limit
   intro z hz phi hphi
   constructor
   · intro hmax
-    exact DifferentialGeometry.Analysis.HamiltonJacobi.upper_test_le_of_tendstoLocallyUniformlyOn
+    exact DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi.upper_test_le_of_tendstoLocallyUniformlyOn
       (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv
       (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).1) hz phi hphi hmax
   · intro hmin
-    exact DifferentialGeometry.Analysis.HamiltonJacobi.lower_test_ge_of_tendstoLocallyUniformlyOn
+    exact DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi.lower_test_ge_of_tendstoLocallyUniformlyOn
       (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv
       (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).2) hz phi hphi hmin
 
@@ -270,13 +270,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem metricScalar_locally_uniform_of_metric_convergence
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) :
     TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E) => metricScalarAt (g n z.1) ((extChartAt I p).symm z.2))
@@ -312,13 +312,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem backward_solution_chart_coefficients_continuous
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (a : L.M) :
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (a : L.M) :
     (∀ k j : Fin (Module.finrank ℝ E), ContinuousOn
       (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.metric (1 - w.1)) a k j w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) ∧
@@ -326,7 +326,7 @@ private theorem backward_solution_chart_coefficients_continuous
       (Ioi 1 ×ˢ (extChartAt I a).target) := by
   constructor
   · intro k j
-    have hh := MetricFamilySmoothOn.chartInvGramOnE_continuousOn L.isSolution.smoothMetric
+    have hh := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_continuousOn L.isSolution.smoothMetric
       (J := Iio 0) Subset.rfl a k j
     apply hh.comp ((continuous_const.sub continuous_fst).prodMk continuous_snd).continuousOn
     intro w hw
@@ -353,10 +353,10 @@ private theorem backward_solution_chart_coefficients_continuous
     exact hresult
 
 theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : ℕ → PartialDiffeomorph I I L.M F.M ∞)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
@@ -366,7 +366,7 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -407,8 +407,8 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
       have htime : c n * ((1 - theta) - 1) = -(c n * theta) := by ring
       simpa only [G', htime] using hinner (1 - theta) x hx v w
   have hinterval : Icc (1 - T) 0 ⊆ Iic (0 : ℝ) := fun _ ht => ht.2
-  have hslab : Icc (-T) 0 ⊆ ancientTimeInterval.carrier := fun _ ht => ht.2
-  have hreg : Ioo (-T) 0 ⊆ ancientTimeInterval.regular := fun _ ht => ht.2
+  have hslab : Icc (-T) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ ht => ht.2
+  have hreg : Ioo (-T) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ ht => ht.2
   have hleft : -T < 1 - T := by linarith
   have hright : 1 - T < 0 := by linarith
   let P : ℝ × E → ℝ × E := fun w => (1 - w.1, w.2)
@@ -456,10 +456,10 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
     G' g hlocal hA hR ha hr f hf z hzV phi hphi
 
 theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
@@ -470,7 +470,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -505,10 +505,10 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
 
 theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
     [MeasurableSpace E] [BorelSpace E]
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M]
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
@@ -520,7 +520,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -544,7 +544,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
   let Ω := Ioo (1 : ℝ) T ×ˢ (extChartAt I a).target
   have hΩ : IsOpen Ω := isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) a)
   have hf : LocallyLipschitzOn Ω f :=
-    (Geometry.Riemannian.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
+    (DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
       (L.S.metric 0) L.basepoint hT.le ell hLip a).mono
       (fun _ hz => ⟨mem_univ _, hz.2⟩)
   let HJ : (ℝ × E) → ℝ → ((ℝ × E) →L[ℝ] ℝ) → ℝ := fun z r p =>
@@ -553,7 +553,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
         p (0, chartModelBasis E j) * p (0, chartModelBasis E k) -
       (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
       r / (2 * z.1)
-  apply DifferentialGeometry.Analysis.HamiltonJacobi.ae_eq_zero_of_tests_of_locallyLipschitzOn
+  apply DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi.ae_eq_zero_of_tests_of_locallyLipschitzOn
     (H := HJ) hΩ hf
   · intro z hz φ hφ
     exact (backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
@@ -589,9 +589,9 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 universe u uE uH
@@ -602,7 +602,7 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -780,7 +780,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -805,7 +805,7 @@ private theorem redLength_heat_lower_test_in_chart
       ∑ i : Fin (Module.finrank ℝ E'), ∑ j : Fin (Module.finrank ℝ E'),
         chartInvGramOnE (I := J) g a i j (extChartAt J a x) *
           (fderiv ℝ (fderiv ℝ phi) (theta, extChartAt J a x) (0, chartModelBasis E' i) (0, chartModelBasis E' j) -
-            ∑ k : Fin (Module.finrank ℝ E'), chartChristoffel (I := J) g a i j k (extChartAt J a x) *
+            ∑ k : Fin (Module.finrank ℝ E'), DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) g a i j k (extChartAt J a x) *
               fderiv ℝ phi (theta, extChartAt J a x) (0, chartModelBasis E' k)) ≤
       ((Module.finrank ℝ E' : ℝ) / 2 - redLength F.S 0 p (Φ x) (c * theta)) / theta := by
   have hxs : x ∈ (extChartAt J a).source := by
@@ -855,12 +855,12 @@ private theorem redLength_heat_chart_limit
       (fun n (z : ℝ × E') => chartInvGramOnE (I := J) (G n z.1) a i j z.2)
       (fun z => chartInvGramOnE (I := J) (g z.1) a i j z.2) atTop V)
     (hB : ∀ i j k : Fin (Module.finrank ℝ E'), TendstoLocallyUniformlyOn
-      (fun n (z : ℝ × E') => chartChristoffel (I := J) (G n z.1) a i j k z.2)
-      (fun z => chartChristoffel (I := J) (g z.1) a i j k z.2) atTop V)
+      (fun n (z : ℝ × E') => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) (G n z.1) a i j k z.2)
+      (fun z => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) (g z.1) a i j k z.2) atTop V)
     (ha : ∀ i j : Fin (Module.finrank ℝ E'), ContinuousOn
       (fun z : ℝ × E' => chartInvGramOnE (I := J) (g z.1) a i j z.2) V)
     (hb : ∀ i j k : Fin (Module.finrank ℝ E'), ContinuousOn
-      (fun z : ℝ × E' => chartChristoffel (I := J) (g z.1) a i j k z.2) V)
+      (fun z : ℝ × E' => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) (g z.1) a i j k z.2) V)
     (ell : ℝ × E' → ℝ)
     (hell : TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E') => redLength F.S 0 p (Phi n ((extChartAt J a).symm z.2)) (c n * z.1))
@@ -871,7 +871,7 @@ private theorem redLength_heat_chart_limit
           ∑ i : Fin (Module.finrank ℝ E'), ∑ j : Fin (Module.finrank ℝ E'),
             chartInvGramOnE (I := J) (g z.1) a i j z.2 *
               (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E' i) (0, chartModelBasis E' j) -
-                ∑ k : Fin (Module.finrank ℝ E'), chartChristoffel (I := J) (g z.1) a i j k z.2 *
+                ∑ k : Fin (Module.finrank ℝ E'), DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) (g z.1) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E' k)) ≤
           ((Module.finrank ℝ E' : ℝ) / 2 - ell z) / z.1 := by
   let H := fun (g : ℝ → SmoothRiemannianMetric J M) (z : ℝ × E') (r : ℝ)
@@ -880,7 +880,7 @@ private theorem redLength_heat_chart_limit
       ∑ i : Fin (Module.finrank ℝ E'), ∑ j : Fin (Module.finrank ℝ E'),
         chartInvGramOnE (I := J) (g z.1) a i j z.2 *
           (A (0, chartModelBasis E' i) (0, chartModelBasis E' j) -
-            ∑ k : Fin (Module.finrank ℝ E'), chartChristoffel (I := J) (g z.1) a i j k z.2 * P (0, chartModelBasis E' k))
+            ∑ k : Fin (Module.finrank ℝ E'), DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := J) (g z.1) a i j k z.2 * P (0, chartModelBasis E' k))
   let f (n : ℕ) (z : ℝ × E') := redLength F.S 0 p (Phi n ((extChartAt J a).symm z.2)) (c n * z.1)
   obtain ⟨hH, hHconv⟩ := linear_heat_operator_convergence
     (fun z hz => (hVdomain hz).1.ne') (chartModelBasis E') (Module.finrank ℝ E') hA hB ha hb
@@ -932,17 +932,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private theorem backward_solution_heat_coefficients_continuous
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (a : L.M) :
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (a : L.M) :
     (∀ i j : Fin (Module.finrank ℝ E), ContinuousOn
       (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.metric (1 - w.1)) a i j w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) ∧
     (∀ i j k : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun w : ℝ × E => chartChristoffel (I := I) (L.S.metric (1 - w.1)) a i j k w.2)
+      (fun w : ℝ × E => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - w.1)) a i j k w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) := by
   have hmap : Continuous (fun w : ℝ × E => (1 - w.1, w.2)) :=
     (continuous_const.sub continuous_fst).prodMk continuous_snd
@@ -953,19 +953,19 @@ private theorem backward_solution_heat_coefficients_continuous
     exact ⟨sub_neg.mpr hw.1, by simpa only [(isOpen_extChartAt_target (I := I) a).interior_eq] using hw.2⟩
   constructor
   · intro i j
-    have hh := (MetricFamilySmoothOn.chartInvGramOnE_continuousOn L.isSolution.smoothMetric
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_continuousOn L.isSolution.smoothMetric
       (J := Iio 0) Subset.rfl a i j).comp hmap.continuousOn hmaps
     exact hh
   · intro i j k
-    have hh := (MetricFamilySmoothOn.chartChristoffelOnE_continuousOn L.isSolution.smoothMetric
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_continuousOn L.isSolution.smoothMetric
       (J := Iio 0) Subset.rfl (uniqueDiffOn_Iio 0) a i j k).comp hmap.continuousOn hmaps
     exact hh
 
 theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : ℕ → PartialDiffeomorph I I L.M F.M ∞)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
@@ -975,7 +975,7 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -988,7 +988,7 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 - f z) / z.1 := by
   obtain ⟨K, ⟨hKn, hK⟩, hKt⟩ := (compact_basis_nhds z.2).mem_iff.mp
@@ -1018,8 +1018,8 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
         have htime : c n * ((1 - theta) - 1) = -(c n * theta) := by ring
         simpa only [G', htime] using hinner (1 - theta) x hx v w
   have hinterval : Icc (1 - T) 0 ⊆ Iic (0 : ℝ) := fun _ ht => ht.2
-  have hslab : Icc (-T) 0 ⊆ ancientTimeInterval.carrier := fun _ ht => ht.2
-  have hreg : Ioo (-T) 0 ⊆ ancientTimeInterval.regular := fun _ ht => ht.2
+  have hslab : Icc (-T) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ ht => ht.2
+  have hreg : Ioo (-T) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ ht => ht.2
   have hleft : -T < 1 - T := by linarith
   have hright : 1 - T < 0 := by linarith
   let P : ℝ × E → ℝ × E := fun w => (1 - w.1, w.2)
@@ -1034,8 +1034,8 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     (chartInvGram_locally_uniform_of_metric_convergence L.S L.isSolution hleft hright
       hslab hreg G R (hmetric (1 - T) 0 hinterval) a k j).comp P hPV hP.continuousOn
   have hB (i j k : Fin (Module.finrank ℝ E)) : TendstoLocallyUniformlyOn
-      (fun n (w : ℝ × E) => chartChristoffel (I := I) (G' n w.1) a i j k w.2)
-      (fun w => chartChristoffel (I := I) (g w.1) a i j k w.2) atTop V :=
+      (fun n (w : ℝ × E) => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G' n w.1) a i j k w.2)
+      (fun w => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g w.1) a i j k w.2) atTop V :=
     (chartChristoffel_locally_uniform_of_metric_convergence L.S L.isSolution hleft hright
       hslab hreg G R (hmetric (1 - T) 0 hinterval) a i j k).comp P hPV hP.continuousOn
   have hVcont : V ⊆ Ioi 1 ×ˢ (extChartAt I a).target :=
@@ -1046,7 +1046,7 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
   have hxcont : ContinuousOn (fun w : ℝ × E => (extChartAt I a).symm w.2) V :=
     (continuousOn_extChartAt_symm a).comp continuous_snd.continuousOn (fun _ hw => (hVdomain hw).2)
   have hb (i j k : Fin (Module.finrank ℝ E)) : ContinuousOn
-      (fun w : ℝ × E => chartChristoffel (I := I) (g w.1) a i j k w.2) V := (hgb i j k).mono hVcont
+      (fun w : ℝ × E => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g w.1) a i j k w.2) V := (hgb i j k).mono hVcont
   have hf : TendstoLocallyUniformlyOn
       (fun n (w : ℝ × E) => redLength F.S 0 p (Phi n ((extChartAt I a).symm w.2)) (c n * w.1)) f atTop V := by
     as_aux_lemma =>
@@ -1068,10 +1068,10 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     G' g hlocal hA hB ha hb f hf z hzV phi hphi
 
 theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
@@ -1082,7 +1082,7 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1095,7 +1095,7 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 - f z) / z.1 := by
   apply heat_lower_test_of_rescaled_reducedLength_limit_in_chart
@@ -1119,10 +1119,10 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : ℕ → PartialDiffeomorph I I L.M F.M ∞)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
@@ -1132,7 +1132,7 @@ theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -1145,7 +1145,7 @@ theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
@@ -1165,10 +1165,10 @@ theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
   nlinarith
 
 theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
@@ -1179,7 +1179,7 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1192,7 +1192,7 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
@@ -1218,10 +1218,10 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
   exact hh
 
 theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : ℕ → PartialDiffeomorph I I L.M F.M ∞)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
@@ -1231,7 +1231,7 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -1245,13 +1245,13 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
   let n := Module.finrank ℝ E
   let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
   let A := fun i j => chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2
-  let B := fun i j k => chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2
+  let B := fun i j k => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2
   let d : E := ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, (A i j * B i j k) • chartModelBasis E k
   have htime : 0 < z.1 := zero_lt_one.trans hz.1.1
   have hD (P : (ℝ × E) →L[ℝ] ℝ) : P (1, d) = P (1, 0) +
@@ -1289,10 +1289,10 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
     exact h
 
 theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
@@ -1303,7 +1303,7 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1317,7 +1317,7 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
   apply perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart

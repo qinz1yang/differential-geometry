@@ -18,12 +18,11 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -156,9 +155,9 @@ end CurveMap
 
 variable [SigmaCompactSpace M] [T2Space M]
 
-structure SmoothMetricWindow (D : RealTimeInterval) (a b : ℝ) where
-  family : SolutionFamily (I := I) (M := M)
-  smooth : MetricFamilySmoothOn (I := I) D family.metric
+structure SmoothMetricWindow (D : Analysis.TimeInterval.RealTimeInterval) (a b : ℝ) where
+  family : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
+  smooth : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D family.metric
   lt : a < b
   regular : Icc a b ⊆ D.regular
 
@@ -206,19 +205,19 @@ theorem space_slice_contMDiffOn (c : CurveMap M) (J : Set ℝ)
 
 end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem SmoothMetricWindow.exists_right_extension
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :
@@ -236,4 +235,4 @@ theorem SmoothMetricWindow.exists_right_extension
   · exact B.regular ⟨ht.1, htb⟩
   · exact hregular ⟨hb.1.le.trans (lt_of_not_ge htb).le, ht.2⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

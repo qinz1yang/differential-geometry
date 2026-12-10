@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 theorem clm_complex_apply (L : ℂ →L[ℝ] ℝ) (z : ℂ) : L z = z.re * L 1 + z.im * L Complex.I := by
   have h : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
@@ -88,13 +88,12 @@ theorem exists_positive_first_eigenfunction_complex_norm
   rw [integral_norm_form hU hΩU' hWc h1 h2 h3]
   exact hmin φ h1 h2 h3
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-theorem norm_cplxEquiv_symm (w : EuclideanSpace ℝ (Fin 2)) : ‖cplxEquiv.symm w‖ = ‖w‖ :=
-  cplxEquiv.symm.norm_map w
+theorem norm_cplxEquiv_symm (w : EuclideanSpace ℝ (Fin 2)) : ‖Elliptic.Euclidean.cplxEquiv.symm w‖ = ‖w‖ :=
+  Elliptic.Euclidean.cplxEquiv.symm.norm_map w
 
 end DifferentialGeometry.Analysis

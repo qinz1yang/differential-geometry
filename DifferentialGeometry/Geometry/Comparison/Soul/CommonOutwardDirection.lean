@@ -11,12 +11,11 @@ noncomputable section
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open DifferentialGeometry.Geometry.Collapse
 namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 theorem lt_neg_half_of_remote_two_hinge {D r R a β c κ z : ℝ} (hD : 0 ≤ D)
@@ -50,8 +49,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -117,10 +116,10 @@ theorem exists_common_outward_direction
   have hR0 : 0 < dist p (q (φ k)) := hd (φ k)
   have hmin1 : (riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p (U (φ n))
       (dist p (q (φ n))))).toReal = dist p (q (φ n)) := by
-    rw [hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+    rw [hUq, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p (U (φ n)) (U (φ k))
     (dist p (q (φ n))) (dist p (q (φ k))) hr0 hR0 (hU _) (hU _) hmin1
-  rw [hUq, hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
+  rw [hUq, hUq, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
   have hβlow : dist p (q (φ k)) - dist p (q (φ n)) ≤ dist (q (φ n)) (q (φ k)) := by
     have := dist_triangle p (q (φ n)) (q (φ k))
     linarith
@@ -149,10 +148,10 @@ theorem exists_common_outward_direction
     linarith
   have hmin2 : (riemannianEDist I (q (φ n)) (intrinsicGeodesic (I := I) g hEnorm (q (φ n)) v a)).toReal
       = a := by
-    rw [hγ, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), hdist]
+    rw [hγ, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), hdist]
   have hsecond := complete_hinge_sq (I := I) g hEnorm hsec (q (φ n)) v w a
     (dist (q (φ n)) (q (φ k))) ha hβpos hv1 hw hmin2
-  rw [hγ, hwx, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
+  rw [hγ, hwx, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
   have hc : dist p (q (φ k)) - D ≤ dist s (q (φ k)) := by
     have := dist_triangle p s (q (φ k))
     linarith

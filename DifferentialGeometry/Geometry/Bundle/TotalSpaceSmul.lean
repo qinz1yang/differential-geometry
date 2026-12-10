@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Geometry.Bundle.VectorBundle
 
 variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -38,4 +38,4 @@ theorem contMDiff_totalSpace_smul :
   filter_upwards [he] with y hy
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Geometry.Bundle.VectorBundle

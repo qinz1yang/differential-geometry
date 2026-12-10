@@ -11,7 +11,7 @@ noncomputable section
 
 open Metric Set Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -138,10 +138,10 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
 theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
     (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) :
     ∃ (ε : ℝ) (hε : 0 < ε), ∀ (L : ℝ) (hL : 0 < L), 200 < L →
-      @splittingRank.{u, v}
+      @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{u, v}
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
         (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralLeftTip β 3 = 0 ∧
-      @splittingRank.{u, v}
+      @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{u, v}
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
         (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralRightTip β 3 = 0 ∧
       L ≤ @dist (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
@@ -153,8 +153,8 @@ theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
   intro L hL hsize
   obtain ⟨⟨left⟩, ⟨right⟩⟩ := hmaps L hL (by norm_num; exact hsize)
   let sourceMetric := inducedMetricSpace (dihedralMetric.{u} ε L hε hL)
-  have leftZero := splittingRank_zero_of_endpoint_ray.{u, v} left (by norm_num) hβ
-  have rightZero := splittingRank_zero_of_endpoint_ray.{u, v} right (by norm_num) hβ
+  have leftZero := DifferentialGeometry.Geometry.Metric.Approximation.splittingRank_zero_of_endpoint_ray.{u, v} left (by norm_num) hβ
+  have rightZero := DifferentialGeometry.Geometry.Metric.Approximation.splittingRank_zero_of_endpoint_ray.{u, v} right (by norm_num) hβ
   have hdistance := dihedralTips_distance_ge ε L hε hL
   rw [inducedMetricSpace_hmetric (dihedralMetric ε L hε hL)] at hdistance
   have hreal := (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hdistance

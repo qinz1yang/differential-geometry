@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]

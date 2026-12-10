@@ -14,13 +14,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -30,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -115,7 +114,7 @@ theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemann
     rw [h0, abs_zero]
     exact mul_nonneg hR.le hK
   have hxp' : 0 < dist p x := dist_pos.mpr hxp.symm
-  obtain ⟨v, hv, hvx⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm p x
+  obtain ⟨v, hv, hvx⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm p x
     (by rw [hd]; exact hxp')
   rw [hd] at hvx
   set γ : ℝ → M := intrinsicGeodesic g hEnorm p v with hγ
@@ -133,7 +132,7 @@ theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemann
     (η := fun y => η y a) (c := γ) (K := K) dist_nonneg
     (fun t _ => hγsmooth.contMDiffAt.mdifferentiableAt (by simp))
     (fun t ht => hη a (γ t) (hγball t ht))
-    (fun t _ => by rw [hγ, intrinsicGeodesic_speedSq_eq, hv])
+    (fun t _ => by rw [hγ, Exponential.intrinsicGeodesic_speedSq_eq, hv])
     (fun t ht hqt => by
       have h := (hslope t ht).2.1
       rw [hqt, dist_self] at h

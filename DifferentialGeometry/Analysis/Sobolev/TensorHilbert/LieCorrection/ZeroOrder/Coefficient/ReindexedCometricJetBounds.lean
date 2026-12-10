@@ -8,16 +8,15 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -39,7 +38,7 @@ theorem exists_reindexedCometricDoubleTrace_covariantJetNormSq_two_bound
           g₁.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ),
       covariantJetNormSq (I := I) (M := M) g 2
           (reindexedCometricDoubleTrace (I := I) (M := M) g g₁) ≤
@@ -55,10 +54,10 @@ theorem exists_reindexedCometricDoubleTrace_covariantJetNormSq_two_bound
   unfold covariantJetNormSq
   calc
     ∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 4 2 i
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
           (reindexedCometricDoubleTrace (I := I) (M := M) g g₁)‖ ^ 2 ≤
       ∑ i ∈ Finset.range 3, fr *
-        ‖iteratedCovGrad (I := I) g 3 1 i
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 3 1 i
           (cometricCastG0 (I := I) g g₁)‖ ^ 2 := by
         exact Finset.sum_le_sum fun i _ => by
           simpa only [fr] using

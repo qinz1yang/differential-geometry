@@ -85,7 +85,7 @@ theorem isConnected_compactGraphSkeleton {K : Geometry.SimplicialComplex ℝ E3}
         convert Finset.card_le_two }
   have hsurj : Function.Surjective φ := fun w => ⟨⟨w, (w.2 : {(w : E3)} ∈ L.faces).1⟩, rfl⟩
   have hG := (edgeGraph_connected_of_isConnected_space K hK).map φ hsurj
-  have h := isConnected_space_of_edgeGraph_connected L hG
+  have h := DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected L hG
   rwa [restrict_compactGraphSkeleton_space] at h
 
 open Classical in

@@ -14,7 +14,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 section
 
@@ -112,16 +112,16 @@ theorem tendsto_comparisonAngle_IccExtend_of_converging_signed_prefixes
     {κ : ℕ → ℝ} (hκ : Tendsto κ atTop (𝓝 0))
     (hκnonneg : ∀ᶠ i in atTop, 0 ≤ κ i)
     (j k : ι) {s t : ℝ} (hs : s ≠ 0) (ht : t ≠ 0) :
-    Tendsto (fun i => DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngleNegCurvature
+    Tendsto (fun i => DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature
       (κ i) |s| |t| (dist
         (IccExtend (by linarith [hL i j] : -(L i j) ≤ L i j) (Q i j) s)
         (IccExtend (by linarith [hL i k] : -(L i k) ≤ L i k) (Q i k) t)))
-      atTop (𝓝 (DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngleNegCurvature
+      atTop (𝓝 (DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature
         0 |s| |t| (dist (γ j s) (γ k t)))) := by
-  simpa only [DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngleNegCurvature_zero] using
-    DifferentialGeometry.Geometry.Comparison.Toponogov.tendsto_comparisonAngleNegCurvature_zero
+  simpa only [DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature_zero] using
+    DifferentialGeometry.Geometry.Comparison.tendsto_comparisonAngleNegCurvature_zero
       hκ tendsto_const_nhds tendsto_const_nhds
       (tendsto_dist_IccExtend_of_converging_signed_prefixes hL Q hLip hbase f hε γ hconv j k s t)
       hκnonneg (abs_pos.mpr hs) (abs_pos.mpr ht)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

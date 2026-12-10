@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.WindowGluing
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 public section
 
 noncomputable section
@@ -11,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -53,7 +55,7 @@ omit [CompleteSpace E] in
 theorem product_solution_lift_of_coverCurve
     (A : QuotientProductAtlas I M) [T2Space M] [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    (c : CurveMap (M × Surgery.Topology.Circle)) (ĉ : ProductCurve M)
+    (c : CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (ĉ : ProductCurve M)
     {s u : ℝ} (hsu : s < u) (J : Set ℝ) (hJ : J = Ico s u ∨ J = Icc s u)
     (hmap : ∀ z t, t ∈ J → ĉ.map z t = c z t)
     (hyc : ContinuousOn (fun p : ℝ × ℝ => ĉ.y p.1 p.2) (univ ×ˢ J))
@@ -71,8 +73,8 @@ theorem product_solution_lift_of_coverCurve
   have hsol : (ĉ.map).IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
       (fun t => quotientProductMetric A (g t) lambda hlambda) J :=
     CurveMap.isSolutionOn_congr (I := I.prod 𝓘(ℝ, ℝ))
-      (M := M × Surgery.Topology.Circle)
-      (fun x t ht => hmap (x : Surgery.Topology.Circle) t ht) hc
+      (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+      (fun x t ht => hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht) hc
   exact ĉ.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
     hyc htangent huniq hsol
 
@@ -80,7 +82,7 @@ omit [CompleteSpace E] in
 theorem product_solution_lift_of_frontiers
     (A : QuotientProductAtlas I M) [T2Space M] [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    (c : CurveMap (M × Surgery.Topology.Circle)) {s u : ℝ} (hsu : s < u) (J : Set ℝ)
+    (c : CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) {s u : ℝ} (hsu : s < u) (J : Set ℝ)
     (hJ : J = Ico s u ∨ J = Icc s u)
     (hLift : ∃ ĉ : ProductCurve M, (∀ z t, t ∈ J → ĉ.map z t = c z t) ∧
       ContinuousOn (fun p : ℝ × ℝ => ĉ.y p.1 p.2) (univ ×ˢ J) ∧
@@ -95,4 +97,4 @@ theorem product_solution_lift_of_frontiers
   exact ⟨ĉ, (product_solution_lift_of_coverCurve A g lambda hlambda c ĉ hsu J hJ
     hmap hyc htangent hc).1, hmap⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

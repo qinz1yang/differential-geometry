@@ -16,8 +16,7 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry

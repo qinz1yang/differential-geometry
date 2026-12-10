@@ -10,15 +10,15 @@ noncomputable section
 
 open Bundle Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Scaling
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem radialScaled_profile_collar_subset {X : Type*} [m : MetricSpace X] {A O : Set X} {p : X}
     {Δ R : ℝ} (hR : 0 < R)
@@ -109,7 +109,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
       ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
         dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p))
     (hκ : 0 ≤ κ) (hκΔ : ∀ p ∈ P, κ * (Δ * ρ p) ≤ 1 / 100)
-    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ < 1 / 100)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20)
     {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)
@@ -155,7 +155,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
           (fun y => Δ * DifferentialGeometry.Analysis.edgeSublevelProfile
             (F y / ρ p / (ρ y / ρ p) / Δ)) =ᶠ[𝓝 x] fun y => F y / ρ p / (ρ y / ρ p)) := by
   obtain ⟨F, O, hO, hFO, hF0, hFL, hdiff, hcentres⟩ :=
-    exists_shared_edge_smoothing_with_profiles g hEnorm hA hP hρpos hΔ hτ hτsmall hQp hdist
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_shared_edge_smoothing_with_profiles g hEnorm hA hP hρpos hΔ hτ hτsmall hQp hdist
       hheight hcover hpA hborder hbordercover hκ hκΔ hsec hε hε1 hμ hμ1 hθ hρ hρs hlam
   refine ⟨F, O, hO, hFO, hF0, hFL, fun p hp => ?_⟩
   obtain ⟨hval, hCO, hgrad, hquot, hcore, hsub, hlev, hev⟩ := hcentres p hp

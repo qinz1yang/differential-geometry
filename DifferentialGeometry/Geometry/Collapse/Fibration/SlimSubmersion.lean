@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -43,7 +42,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 
 def slimRegion (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (i : P.slim.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedCondition (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
       (gafSlimMarker P.toLocalChartFamily P.zero i) (ρ i.1) (10 ^ 5 * Δ) ∩
     ({w | 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -71,7 +70,7 @@ private theorem contMDiff_comp_endomorphism {Y F : Type}
   L.contMDiff.comp hf
 
 theorem contMDiff_slimMap (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.slimMap := by
   exact contMDiff_comp_endomorphism
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection C.toChain.stage_smooth.2.2

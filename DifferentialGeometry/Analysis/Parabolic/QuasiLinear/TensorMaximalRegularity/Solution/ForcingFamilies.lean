@@ -24,13 +24,13 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
+open TimeSobolev MaximalRegularity QuasiLinear
 
-local instance ForcingFamilies.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
+local instance QuasiLinear.TensorMaximalRegularity.Solution.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
+    NormedSpace ℝ (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 a)) := inferInstance
 
-attribute [local instance] ForcingFamilies.vectorTensorHsNormedSpace
+attribute [local instance] TensorMaximalRegularity.Solution.vectorTensorHsNormedSpace
 
 open AddCircle (exists_tendsto_timeL2_parabolic_forcing_lift)
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (weakParameterEquation)
@@ -41,17 +41,17 @@ private theorem reference_initial_forcing_weak_equation_of_projection
     {T : ℝ} (hT : 0 < T)
     (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
     (f₄ : CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
-    (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
     (V₄ : timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
-    (aN : Lp (TensorHs g₀ 0 0 ((2 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aN : Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 ((2 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (bN : timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let MP₂ := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => M₂)
-    let J₂₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let J₂₁ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
-    let Kscalar := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let Kscalar := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)
     let V := maximalRegularityDuhamelVectorField hT 0 gforce
     weakParameterEquation g₀ hT gforce f₄ a₂ b₂ →
@@ -66,11 +66,11 @@ private theorem reference_initial_forcing_weak_equation_of_projection
           (AddCircle.parameterSecondDerivativeHs g₀ 1 (Kscalar (f₄ i + V₄ t i))) +
             J₂₁ (bN t i) := by
   intro M₂ MP₂ J₂₁ Kscalar V hw hv haN hbN
-  let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-  have hJM₂ (v : TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) :
+  have hJM₂ (v : Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) :
       J₂₁ (M₂ v) = AH v := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hprojection := (ContinuousLinearMap.piLpMap 2
     (fun _ : Fin n => Kscalar)).coeFn_compLpL V₄
@@ -85,16 +85,16 @@ private theorem reference_initial_forcing_weak_equation_of_projection
 
 private theorem reference_h2_forcing_eq_of_projection
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (F G : timeL2 (PiLp 2 (fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ))) T) :
+    (F G : timeL2 (PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((2 : ℕ) : ℝ))) T) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ)))
     J.compLpL 2 (timeMeasure T) F = J.compLpL 2 (timeMeasure T) G → F = G := by
   intro J h
   exact MeasureTheory.Lp.compLpL_injective (L := J) (fun x y hxy => by
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
     simpa only [J, ContinuousLinearMap.piLpMap_apply] using congrArg (fun v => v i) hxy) h
 
@@ -105,28 +105,28 @@ private theorem reference_exists_normalized_h2_forcing_coefficients
     (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
     (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
     (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
+    (aTop₂ : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
     (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
     (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
     (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
     (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
     (∀ x, (circleHsPiInclusion g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
         2 (timeMeasure T) (V₄ x) = V x) →
-    ∃ (aN : X → Lp (TensorHs g₀ 0 0 ((2 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    ∃ (aN : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 ((2 : ℕ) : ℝ)) ∞ (timeMeasure T))
       (bN : X → timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T),
       Tendsto aN l (𝓝 (aN x₀)) ∧ Tendsto bN l (𝓝 (bN x₀)) ∧
       (∀ x, aN x =ᵐ[timeMeasure T] fun t => M₂ (a₂ x t)) ∧
       (∀ x, bN x =ᵐ[timeMeasure T]
         fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => M₂) (b₂ x t)) ∧
-      let J₂₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      let J₂₁ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
-      let Kscalar := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      let Kscalar := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)
       ∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
         tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((1 : ℕ) : ℝ)
@@ -138,8 +138,8 @@ private theorem reference_exists_normalized_h2_forcing_coefficients
   let MP₂ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
       CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ) :=
     ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-      (E := fun _ : Fin n => TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1))
-      (F := fun _ : Fin n => TensorHs g₀ 0 0 ((2 : ℕ) : ℝ))
+      (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1))
+      (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 ((2 : ℕ) : ℝ))
       2 (fun _ : Fin n => M₂)
   let aTop₂N := fun x => M₂.compLpL ∞ (timeMeasure T) (aTop₂ x)
   let b₂N := fun x => MP₂.compLpL 2 (timeMeasure T) (b₂ x)
@@ -151,9 +151,9 @@ private theorem reference_exists_normalized_h2_forcing_coefficients
     (M₂.coeFn_compLpL (aTop₂ x)).trans ((haTop₂eq x).fun_comp M₂)
   have hb₂Nae (x : X) : b₂N x =ᵐ[timeMeasure T] fun t => MP₂ (b₂ x t) :=
     MP₂.coeFn_compLpL (b₂ x)
-  let J₂₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let J₂₁ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
-  let Kscalar := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let Kscalar := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)
   have hlowPDE (x : X) : ∀ᵐ t ∂timeMeasure T, ∀ i,
       tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((1 : ℕ) : ℝ)
@@ -173,16 +173,16 @@ private theorem reference_exists_h2_forcing_representative
     (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
     (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
     (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
+    (aTop₂ : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
     (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
     (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
     (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
     (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
     (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
     (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
     (∀ x, (circleHsPiInclusion g₀ (Fin n)
@@ -225,9 +225,9 @@ private theorem reference_h2_forcing_representative_transport
     (F : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
     (F₂ : timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T)
     (V₄ : timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
-    (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let K₄ := circleHsPiInclusion g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)
@@ -259,16 +259,16 @@ private theorem reference_exists_h2_forcing_solution
     (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
     (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
     (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
+    (aTop₂ : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
     (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
     (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
     (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
     (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
     (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
     (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
     (∀ x, (circleHsPiInclusion g₀ (Fin n)
@@ -304,16 +304,16 @@ theorem exists_h2_forcing_of_weak_equation
     (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
     (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
     (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
+    (aTop₂ : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
     (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
     (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
     (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
     (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
     (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
     (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let M₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
     (∀ x, (circleHsPiInclusion g₀ (Fin n)
@@ -422,7 +422,7 @@ theorem exists_continuousOn_forcing_family_h3_state
       N (R v) = K₃₄ v := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hpin₃ (x : X) : W₃ x =ᵐ[timeMeasure T] fun t =>
       K₃₄ (maximalRegularityDuhamelVectorField hT 0 (F₂ x) t) := by
@@ -449,7 +449,7 @@ theorem exists_continuousOn_forcing_family_h3_state
     rw [h₃, h₂, hp]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   refine ⟨W₃, hW₃, hpin₃, ?_, ?_⟩
   · intro x t ht

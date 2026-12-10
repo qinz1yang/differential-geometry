@@ -17,13 +17,13 @@ noncomputable section
 open Set Topology
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u v
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem pathConnectedSpace_childCore (c : ConnectedComponents Q.Carrier) :
     PathConnectedSpace (E.ChildCore c) := by
@@ -34,6 +34,6 @@ theorem pathConnectedSpace_childCore (c : ConnectedComponents Q.Carrier) :
     ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 3) ↥E.trace.tubes.core
   exact pathConnectedSpace_componentCarrier_of_locallyPathConnected (E.childCoreComponent c)
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

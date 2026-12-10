@@ -9,9 +9,9 @@ public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -69,4 +69,4 @@ theorem nat_mul_volume_ball_le_of_short_deck_displacement
     (fun a ha y he => ha ((deckAct_eq_self_iff y).mp he))
     hiso hvol γ hγ x R δ hR hδ hshort N
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

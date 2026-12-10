@@ -12,9 +12,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCores
 
-open DifferentialGeometry.Topology.ThreeManifold.RadialBand
+open DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 local instance carrierCharts_CuspFunctions :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -94,10 +94,10 @@ theorem cuspNear_interior : (cuspNear : Set carrier.Carrier) ⊆ carrier.interio
   intro p hp
   exact (solidTorus_isInteriorPoint_iff p).mpr (hp.2.trans (by norm_num))
 
-theorem cusp_near_eq : range cuspPiece.map ∩ cuspNear =
+theorem cusp_near_eq : range RadialTorusCusp.cuspPiece.map ∩ cuspNear =
     {p | p ∈ cuspNear ∧ cuspDefiner p ≤ 0} := by
-  change range cuspToCarrier ∩ cuspNear = {p | p ∈ cuspNear ∧ cuspDefiner p ≤ 0}
-  rw [cuspToCarrier_range]
+  change range RadialTorusCusp.cuspToCarrier ∩ cuspNear = {p | p ∈ cuspNear ∧ cuspDefiner p ≤ 0}
+  rw [RadialTorusCusp.cuspToCarrier_range]
   ext p
   constructor
   · intro hp
@@ -106,7 +106,7 @@ theorem cusp_near_eq : range cuspPiece.map ∩ cuspNear =
     exact ⟨sub_nonpos.mp hp.2, hp.1⟩
 
 theorem cuspEnd_map_false (t : Torus) :
-    cuspPiece.map (cuspEnd false t) = boundary.torusMap 0 t := by
+    RadialTorusCusp.cuspPiece.map (cuspEnd false t) = boundary.torusMap 0 t := by
   rw [boundary_torusMap]
   apply Subtype.ext
   change cliffordSeamMap.{0} (t, -((GraphManifold.iccEnd false).val / 4)) =
@@ -114,7 +114,7 @@ theorem cuspEnd_map_false (t : Torus) :
   norm_num [GraphManifold.iccEnd, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint]
 
 theorem cuspEnd_map_range (b : Bool) :
-    range (fun t => cuspPiece.map (cuspEnd b t)) =
+    range (fun t => RadialTorusCusp.cuspPiece.map (cuspEnd b t)) =
       {p | height p = if b then -(1 / 4 : ℝ) else 0} := by
   ext p
   constructor
@@ -124,18 +124,18 @@ theorem cuspEnd_map_range (b : Bool) :
     have hc : -(1 / 4 : ℝ) ≤ height p := by
       rw [hp]
       cases b <;> norm_num
-    let q : cuspSet := ⟨p.val, (bandDefiner_nonpos_iff (by norm_num)).mpr ⟨hc, p.property⟩⟩
+    let q : RadialTorusCusp.cuspSet := ⟨p.val, (bandDefiner_nonpos_iff (by norm_num)).mpr ⟨hc, p.property⟩⟩
     have hq : q ∈ range (cuspEnd b) := by
       rw [cuspEnd_range]
       exact hp
     obtain ⟨t, ht⟩ := hq
     refine ⟨t, ?_⟩
-    change cuspToCarrier (cuspEnd b t) = p
+    change RadialTorusCusp.cuspToCarrier (cuspEnd b t) = p
     rw [ht]
     exact Subtype.ext rfl
 
 theorem cusp_internal_eq :
-    range (fun t => cuspPiece.map (cuspEnd true t)) =
+    range (fun t => RadialTorusCusp.cuspPiece.map (cuspEnd true t)) =
       {p | p ∈ cuspNear ∧ cuspDefiner p = 0} := by
   rw [cuspEnd_map_range true]
   ext p
@@ -152,8 +152,8 @@ theorem cusp_internal_eq :
 
 def radialCuspCores : GraphManifold.Decomposition.CuspCores carrier boundary where
   ports := boundary_exhausted
-  piece := fun _ => cuspPiece
-  product := fun _ => cuspPieceProduct
+  piece := fun _ => RadialTorusCusp.cuspPiece
+  product := fun _ => RadialTorusCusp.cuspPieceProduct
   external_end := by
     intro b t
     have hb : b = 0 := Subsingleton.elim b 0
@@ -163,8 +163,8 @@ def radialCuspCores : GraphManifold.Decomposition.CuspCores carrier boundary whe
     intro b p hp
     have hb : b = 0 := Subsingleton.elim b 0
     subst b
-    change p ∈ range cuspToCarrier
-    rw [cuspToCarrier_range]
+    change p ∈ range RadialTorusCusp.cuspToCarrier
+    rw [RadialTorusCusp.cuspToCarrier_range]
     have hh := collar_target_height hp
     change -(1 / 4 : ℝ) ≤ height p
     exact le_trans (by norm_num : -(1 / 4 : ℝ) ≤ -(1 / 8)) hh.le
@@ -173,7 +173,7 @@ def radialCuspCores : GraphManifold.Decomposition.CuspCores carrier boundary whe
     have hb : b = 0 := Subsingleton.elim b 0
     subst b
     change Disjoint (closure (boundary.collar 0).target)
-      (range fun t => cuspPiece.map (cuspEnd true t))
+      (range fun t => RadialTorusCusp.cuspPiece.map (cuspEnd true t))
     rw [cuspEnd_map_range true]
     exact collar_closure_off_internal
   disjoint := by
@@ -194,4 +194,4 @@ def radialCuspCores : GraphManifold.Decomposition.CuspCores carrier boundary whe
 
 
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCores

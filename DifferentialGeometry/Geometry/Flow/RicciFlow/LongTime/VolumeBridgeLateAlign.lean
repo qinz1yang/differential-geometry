@@ -7,22 +7,21 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem normalizedVolumeBounded_of_lateEventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_of_lateEventBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBLate : ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),
       T ≤ (F.tower.history n).toHistory.time i.succ →
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
-        riemannianVolumeMeasure ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
             ((F.tower.history n).toHistory.event i).outputMetric univ ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.event i).terminal.metric K) :
     NormalizedVolumeBounded Hp :=

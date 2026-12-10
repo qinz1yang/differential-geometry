@@ -15,13 +15,13 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def configurationQ : Bool → ConnectedClosedOrientedManifold.{0} 3
   | false => standardThreeSphere
   | true => sphereTwoTimesCircleLift
 
-def configurationW (b : Bool) : CompactCarrier.{0} := NoCuts.carrier (configurationQ b)
+def configurationW (b : Bool) : CompactCarrier.{0} := Geometrization.carrier (configurationQ b)
 
 def configurationVertex : (b : Bool) → Vertex (configurationW b)
   | false => .closedZero zeroClosedPiece
@@ -49,11 +49,11 @@ def configurationEdges (b : Bool) : EdgeLayer (configurationW b) where
   edgeCircle e := e.elim0
 
 def configurationPorts (b : Bool) : PortLayer (configurationW b)
-    (BoundaryTori.empty (configurationW b)) (configurationVertices b) where
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) (configurationVertices b) where
   external_exhausted := by
-    change (NoCuts.carrier (configurationQ b)).model.boundary
-      (NoCuts.carrier (configurationQ b)).Carrier = _
-    rw [closedCarrier_boundary_eq_empty, BoundaryTori.empty_image]
+    change (Geometrization.carrier (configurationQ b)).model.boundary
+      (Geometrization.carrier (configurationQ b)).Carrier = _
+    rw [closedCarrier_boundary_eq_empty, Geometrization.GraphPresentation.BoundaryTori.empty_image]
     rfl
   externalOwner i := i.elim0
   external_owned i := i.elim0
@@ -75,7 +75,7 @@ def configurationSeams (b : Bool) : SeamLayer (configurationW b)
   sphere_torus_seam_disjoint c := c.elim0
 
 def configurationFaces (b : Bool) : FaceLayer (configurationW b)
-    (BoundaryTori.empty (configurationW b)) (configurationVertices b)
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) (configurationVertices b)
     (configurationSeams b) (configurationPorts b) where
   faceCount := 0
   face f := f.elim0
@@ -194,7 +194,7 @@ theorem configurationRimRegion (b : Bool) : RimRegionLayer (configurationW b)
   rim_region h := h.elim0
 
 theorem configurationProtection (b : Bool) : ProtectionLayer (configurationW b)
-    (BoundaryTori.empty (configurationW b)) (configurationEdges b)
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) (configurationEdges b)
     (CircleRegion.empty (configurationW b)) (configurationSeams b) (configurationRims b) where
   external_region_disjoint i := i.elim0
   external_handle_disjoint i := i.elim0
@@ -208,7 +208,7 @@ theorem configurationProtection (b : Bool) : ProtectionLayer (configurationW b)
   sphereSeam_handle_disjoint c := c.elim0
 
 def configurationCertificate (b : Bool) : DecompositionCertificate (configurationW b)
-    (BoundaryTori.empty (configurationW b)) :=
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) :=
   ofLayers (configurationVertices b) (configurationEdges b)
     (CircleRegion.empty (configurationW b)) (configurationPorts b) (configurationSeams b)
     (configurationFaces b) (configurationHandleEnds b) (configurationRims b)
@@ -223,11 +223,11 @@ theorem configurationCertificate_rimProduct (b : Bool) : (configurationCertifica
   ofLayers_rimProduct_iff.2 (configurationRimProduct b)
 
 def configurationStrong (b : Bool) : StrongCertificate (configurationW b)
-    (BoundaryTori.empty (configurationW b)) :=
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) :=
   ⟨configurationCertificate b, configurationCertificate_rimProduct b⟩
 
-def zeroStrong : StrongCertificate zeroW (BoundaryTori.empty zeroW) := configurationStrong false
+def zeroStrong : StrongCertificate zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW) := configurationStrong false
 
-def slimStrong : StrongCertificate slimW (BoundaryTori.empty slimW) := configurationStrong true
+def slimStrong : StrongCertificate slimW (Geometrization.GraphPresentation.BoundaryTori.empty slimW) := configurationStrong true
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

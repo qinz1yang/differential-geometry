@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 @[expose] public section
 
 noncomputable section
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -36,8 +36,8 @@ theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_ze
       (bilinearCovectorComp (I := I) (leviCivitaVariation g t x) α) = 0 := by
   classical
   let basis := Module.finBasis ℝ (TangentSpace I x)
-  let B := basisInvMetric (I := I) (g t) x basis
-  have hB := basisInvMetric_isInverse (I := I) (g t) x basis
+  let B := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis
+  have hB := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis
   rw [metricTracePair0SAt_eq_sum_basis (g t) basis B hB]
   have hA (i j) : bilinearCovectorComp (I := I)
       (leviCivitaVariation g t x) α (vec2 (basis i) (basis j)) =
@@ -48,20 +48,20 @@ theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_ze
     rfl
   simp only [hA]
   have hzero : ∑ i, ∑ j, B i j • leviCivitaVariation g t x (basis j) (basis i) = 0 := by
-    apply metricFlatLinear_injective (g t) x
+    apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (g t) x
     ext v
     change (g t).inner x
       (∑ i, ∑ j, B i j • leviCivitaVariation g t x (basis j) (basis i)) v =
       (g t).inner x 0 v
     simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, map_zero, zero_apply]
-    let h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2 :=
+    let h : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2 :=
       c • metricRicci (I := I) (g t)
     have he (i j) : (g t).inner x (leviCivitaVariation g t x (basis j) (basis i)) v =
         (-c / 2) * ricciVariationContraction (I := I)
           (metricNablaRic (I := I) (g t) x) (basis i) (basis j) v := by
       have hk := leviCivita_variation_koszul g h t hderiv hsmooth x
         (basis i) (basis j) v
-      simp only [h, totalNabla0SFun_smul, Tensor0SSpace.smul_apply, smul_eq_mul] at hk
+      simp only [h, TensorNabla.Iterated.totalNabla0SFun_smul, Tensor0SSpace.smul_apply, smul_eq_mul] at hk
       have hslots (a b d : TangentSpace I x) : Fin.cons a (vec2 b d) = vec3 a b d := by
         funext k
         fin_cases k <;> rfl
@@ -79,7 +79,7 @@ theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_ze
         := by
           classical
           obtain ⟨nRm, hsecond, hsymm, hric, hscalar⟩ :=
-            exists_levi_civita_bianchi_trace_identities (I := I) (g t) basis B hB
+            Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) (g t) basis B hB
           have hinvSymm := hB.symmetric (I := I) (g t) x basis B
           have hc := contracted_bianchi_of_second (I := I) basis B nRm _ _
             (contractOfSecond (I := I) basis B nRm _ _ hsymm hric hscalar hinvSymm) hsecond v
@@ -103,8 +103,8 @@ theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_ze
         simp only [Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
       _ = 0 := by rw [hc, mul_zero]
-  have hα := congrArg (cotangentToDual (I := I) α) hzero
-  simpa only [map_sum, map_smul, smul_eq_mul, map_zero, cotangentToDual_apply] using hα
+  have hα := congrArg (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) α) hzero
+  simpa only [map_sum, map_smul, smul_eq_mul, map_zero, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply] using hα
 
 end DifferentialGeometry.Geometry.Connection
 

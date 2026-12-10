@@ -5,23 +5,20 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegu
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Geometry.Coordinates
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
@@ -60,7 +57,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 def chartChristoffelEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (k l m : Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  fun y => chartChristoffel (I := I) g α k l m (toEuclidean.symm y)
+  fun y => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m (toEuclidean.symm y)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -69,7 +66,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
     (k l m : Fin (Module.finrank ℝ E))
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     chartChristoffelEuclid (I := I) g α k l m y =
-      chartChristoffel (I := I) g α k l m (toEuclidean.symm y) := rfl
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m (toEuclidean.symm y) := rfl
 
 def weightedInvGramEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (k l : Fin (Module.finrank ℝ E)) :
@@ -138,16 +135,16 @@ theorem chartChristoffelEuclid_contDiffOn
     ContDiffOn ℝ ∞ (chartChristoffelEuclid (I := I) g α k l m)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hE_int : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α k l m)
+  have hE_int : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m)
       (interior ((extChartAt I α).target : Set E)) :=
     chartChristoffel_contDiffOn_interior (I := I) g α k l m
-  have hE : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α k l m)
+  have hE : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m)
       (extChartAt I α).target := by
     rw [extChartAt_target_eq_interior (I := I) α]
     exact hE_int
   have hcomp :
       ContDiffOn ℝ ∞
-        (chartChristoffel (I := I) g α k l m ∘
+        (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m ∘
           (toEuclidean.symm :
             EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → E))
         (chartTargetEuclid (I := I) (M := M) α) := by
@@ -241,7 +238,7 @@ private lemma tensorChartComp_euclidPartial_hasCompactSupport
   exact hpartial _
     (tensorChartComp_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx)
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Coordinates

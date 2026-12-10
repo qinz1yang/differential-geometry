@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Rank
 
 theorem pos_or_of_nonneg_ne_zero {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (hne : ¬ (a = 0 ∧ b = 0 ∧ c = 0)) : 0 < a ∨ 0 < b ∨ 0 < c := by
@@ -44,26 +44,26 @@ theorem no_relation_acute_four {V : Type*} [NormedAddCommGroup V] [InnerProductS
   rcases lt_trichotomy a 0 with ha | ha | ha <;> rcases lt_trichotomy b 0 with hb | hb | hb <;>
     rcases lt_trichotomy c 0 with hc | hc | hc <;>
     first
-      | exact DifferentialGeometry.MetricGeometry.all_same_sign P hP h01 h02 h03 h12 h13 h23 (by linarith) (by linarith)
-          (by linarith) (DifferentialGeometry.MetricGeometry.pos_or_of_nonneg_ne_zero (by linarith) (by linarith) (by linarith) hne)
+      | exact DifferentialGeometry.Geometry.Metric.Rank.all_same_sign P hP h01 h02 h03 h12 h13 h23 (by linarith) (by linarith)
+          (by linarith) (DifferentialGeometry.Geometry.Metric.Rank.pos_or_of_nonneg_ne_zero (by linarith) (by linarith) (by linarith) hne)
           hrel
-      | exact DifferentialGeometry.MetricGeometry.all_same_sign P hP h01 h02 h03 h12 h13 h23 (α := -a) (β := -b) (γ := -c)
+      | exact DifferentialGeometry.Geometry.Metric.Rank.all_same_sign P hP h01 h02 h03 h12 h13 h23 (α := -a) (β := -b) (γ := -c)
           (by linarith) (by linarith) (by linarith)
-          (DifferentialGeometry.MetricGeometry.pos_or_of_nonneg_ne_zero (by linarith) (by linarith) (by linarith) hne') hrel'
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) h01 h02 h03 h12 h13
+          (DifferentialGeometry.Geometry.Metric.Rank.pos_or_of_nonneg_ne_zero (by linarith) (by linarith) (by linarith) hne') hrel'
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) h01 h02 h03 h12 h13
           h23 (by linarith) (by linarith) (by linarith) hrel
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) h01 h02 h03 h12 h13
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) h01 h02 h03 h12 h13
           h23 (α := -a) (β := -b) (γ := -c) (by linarith) (by linarith) (by linarith) hrel'
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 1) (j := 2) (k := 0) (l := 3) h12 h01.symm h13
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 1) (j := 2) (k := 0) (l := 3) h12 h01.symm h13
           h02.symm h23 h03 (α := b) (β := c) (γ := a) (by linarith) (by linarith)
           (by linarith) hrel1
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 1) (j := 2) (k := 0) (l := 3) h12 h01.symm h13
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 1) (j := 2) (k := 0) (l := 3) h12 h01.symm h13
           h02.symm h23 h03 (α := -b) (β := -c) (γ := -a) (by linarith) (by linarith)
           (by linarith) hrel1'
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 2) (j := 0) (k := 1) (l := 3) h02.symm h12.symm h23
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 2) (j := 0) (k := 1) (l := 3) h02.symm h12.symm h23
           h01 h03 h13 (α := c) (β := a) (γ := b) (by linarith) (by linarith) (by linarith)
           hrel2
-      | exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 2) (j := 0) (k := 1) (l := 3) h02.symm h12.symm h23
+      | exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 2) (j := 0) (k := 1) (l := 3) h02.symm h12.symm h23
           h01 h03 h13 (α := -c) (β := -a) (γ := -b) (by linarith) (by linarith)
           (by linarith) hrel2'
 
@@ -100,7 +100,7 @@ theorem not_acute_four_points_plane (P : Fin 4 → EuclideanSpace ℝ (Fin 2))
       (P 0 - P 3) 0 * (P 1 - P 3) 1 - (P 0 - P 3) 1 * (P 1 - P 3) 0 = 0
   · have huw : 0 < (P 0 - P 3) 0 * (P 2 - P 3) 0 + (P 0 - P 3) 1 * (P 2 - P 3) 1 := by
       have := hP 3 0 2 (by decide) (by decide) (by decide)
-      rwa [DifferentialGeometry.MetricGeometry.inner_fin_two] at this
+      rwa [DifferentialGeometry.Geometry.Metric.Rank.inner_fin_two] at this
     have hu : 0 < (P 0 - P 3) 0 ^ 2 + (P 0 - P 3) 1 ^ 2 := by
       by_contra hcon
       rw [not_lt] at hcon
@@ -112,10 +112,10 @@ theorem not_acute_four_points_plane (P : Fin 4 → EuclideanSpace ℝ (Fin 2))
       have e1 := pow_eq_zero_iff (two_ne_zero) |>.mp h1
       rw [e0, e1] at huw
       simp at huw
-    exact DifferentialGeometry.MetricGeometry.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) (by decide) (by decide)
+    exact DifferentialGeometry.Geometry.Metric.Rank.cone_of_relation P hP (i := 0) (j := 1) (k := 2) (l := 3) (by decide) (by decide)
       (by decide) (by decide) (by decide) (by decide) huw.le le_rfl (by linarith)
-      (DifferentialGeometry.MetricGeometry.rel_deg (P 0 - P 3) (P 2 - P 3) (P 1 - P 3) hdeg.2.1)
-  · exact DifferentialGeometry.MetricGeometry.no_relation_acute_four P hP
-      (DifferentialGeometry.MetricGeometry.rel_fin_two (P 0 - P 3) (P 1 - P 3) (P 2 - P 3)) hdeg
+      (DifferentialGeometry.Geometry.Metric.Rank.rel_deg (P 0 - P 3) (P 2 - P 3) (P 1 - P 3) hdeg.2.1)
+  · exact DifferentialGeometry.Geometry.Metric.Rank.no_relation_acute_four P hP
+      (DifferentialGeometry.Geometry.Metric.Rank.rel_fin_two (P 0 - P 3) (P 1 - P 3) (P 2 - P 3)) hdeg
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Rank

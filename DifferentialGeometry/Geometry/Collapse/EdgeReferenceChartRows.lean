@@ -16,18 +16,18 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff ENNReal Topology RealInnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem planeReferenceIsometry_planeComparisonMap_scale {X : Type*} [MetricSpace X]
     (Q : X → WithLp 2 (ℝ × ℝ)) (p x y : X) (Δ q : ℝ) :
@@ -98,7 +98,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
             (planeReferenceIsometry (planeComparisonMap Q p x Δ q z) -
               planeReferenceIsometry (planeComparisonMap Q p x Δ q y))‖ < γ / 4) ∧
         (letI := mM.rescale q⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq));
-          ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+          ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
             ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   let ε := min (γ / 100000000 : ℝ) (ι / 2)

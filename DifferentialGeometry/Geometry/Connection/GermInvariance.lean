@@ -11,14 +11,12 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 
 public section
 
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Manifold DifferentialGeometry Set Filter
-open DifferentialGeometry.Geometry.Riemannian
-open AlongCurve CovariantDerivativeAlong Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -82,7 +80,7 @@ theorem covDerivAlong_congr {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M
   refine (key _ _ hγt _).trans ?_
   congr 1
   rw [hγt]
-  simp only [chartCovDerivAlong_def]
+  simp only [ParallelTransport.chartCovDerivAlong_def]
   rw [hrep'.deriv_eq, hrep'.eq_of_nhds, hcurve.deriv_eq, hcurve.eq_of_nhds]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

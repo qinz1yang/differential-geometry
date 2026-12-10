@@ -10,11 +10,11 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
 
 theorem mfderiv_affine_height (Z : M → ℝ) (a b : ℝ) {x : M}
     (hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) Z x) (v : TangentSpace ThreeModel x) :

@@ -13,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.MetricSpace
+namespace DifferentialGeometry.Topology.CoarseGeometry.MetricSpace
 
 open Set Filter
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_isQuasiIsometry_orbitMap_of_cocompact
     {X Γ : Type*} [MetricSpace X] [ProperSpace X] [GeodesicSpace X]
@@ -271,4 +271,4 @@ theorem exists_isQuasiIsometry_orbitMap_of_cocompact
     rw [horbit_eq, hdistΓ_eq]
     linarith
 
-end DifferentialGeometry.MetricSpace
+end DifferentialGeometry.Topology.CoarseGeometry.MetricSpace

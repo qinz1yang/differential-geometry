@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u v w z
 
@@ -20,8 +20,8 @@ section Capping
 variable {M : Type u} [TopologicalSpace M] {N : Type v} [TopologicalSpace N]
   {T : TubeSystem M}
 
-theorem Capping.cap_mem_component_coreBoundary (K : Capping T N) (b : T.Boundary)
-    (y : Topology.Manifold.ThreeBall) (z : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.cap_mem_component_coreBoundary (K : Capping T N) (b : T.Boundary)
+    (y : Topology.Manifold.ThreeBall) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ConnectedComponents.mk (K.cap b y) =
       ConnectedComponents.mk
         (K.coreInclusion (T.coreBoundarySphere b (K.attaching b z))) := by
@@ -40,13 +40,13 @@ namespace CutCapTopology
 variable {M : Type u} [TopologicalSpace M] {Q : Type v} [TopologicalSpace Q]
   {D : Type w} [TopologicalSpace D] {N : Type z} [TopologicalSpace N]
 
-def capRetained (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
   ∀ y : Topology.Manifold.ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inl : Q → Q ⊕ D)
 
-def capDiscarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capDiscarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
   ∀ y : Topology.Manifold.ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inr : D → Q ⊕ D)
 
-theorem cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) :
     E.capRetained b ∨ E.capDiscarded b := by
   have hpc : IsPreconnected
       (Set.range fun y : Topology.Manifold.ThreeBall => E.presentation (E.capping.cap b y)) :=
@@ -75,7 +75,7 @@ theorem cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boun
     · intro y
       exact isClopen_range_inr.connectedComponent_subset h' (hsame y)
 
-theorem capDiscarded_iff_not_capRetained (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capDiscarded_iff_not_capRetained (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) :
     E.capDiscarded b ↔ ¬ E.capRetained b := by
   constructor
   · intro hd hr
@@ -87,8 +87,8 @@ theorem capDiscarded_iff_not_capRetained (E : CutCapTopology M Q D N) (b : E.tub
     · exact absurd h hr
     · exact h
 
-theorem capRetained_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
-    (b : E.tubes.Boundary) (h : E.capRetained b) (z : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
+    (b : E.tubes.Boundary) (h : E.capRetained b) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     E.tubes.coreBoundarySphere b z ∈ E.retainedCore := by
   have hb := E.capping.boundary_eq b ((E.capping.attaching b).symm z)
   have hz : E.capping.attaching b ((E.capping.attaching b).symm z) = z :=
@@ -97,8 +97,8 @@ theorem capRetained_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q 
   obtain ⟨q, hq⟩ := h (Topology.Manifold.sphereToThreeBall ((E.capping.attaching b).symm z))
   exact ⟨q, by rw [← hb]; exact hq.symm⟩
 
-theorem capDiscarded_coreBoundarySphere_not_mem_retainedCore (E : CutCapTopology M Q D N)
-    (b : E.tubes.Boundary) (h : E.capDiscarded b) (z : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capDiscarded_coreBoundarySphere_not_mem_retainedCore (E : CutCapTopology M Q D N)
+    (b : E.tubes.Boundary) (h : E.capDiscarded b) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     E.tubes.coreBoundarySphere b z ∉ E.retainedCore := by
   rintro ⟨q, hq⟩
   have hb := E.capping.boundary_eq b ((E.capping.attaching b).symm z)
@@ -109,8 +109,8 @@ theorem capDiscarded_coreBoundarySphere_not_mem_retainedCore (E : CutCapTopology
   rw [hb, hq] at hd
   exact Sum.inr_ne_inl hd
 
-theorem capRetained_of_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
-    (b : E.tubes.Boundary) (z₀ : Sphere 2)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained_of_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
+    (b : E.tubes.Boundary) (z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (h : E.tubes.coreBoundarySphere b z₀ ∈ E.retainedCore) :
     E.capRetained b := by
   obtain ⟨q, hq⟩ := h
@@ -126,9 +126,9 @@ theorem capRetained_of_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M
   refine isClopen_range_inl.connectedComponent_subset (Set.mem_range_self q) ?_
   exact ConnectedComponents.coe_eq_coe'.mp hmap
 
-theorem capRetained_iff_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained_iff_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q D N)
     (b : E.tubes.Boundary) :
-    E.capRetained b ↔ ∀ z : Sphere 2, E.tubes.coreBoundarySphere b z ∈ E.retainedCore := by
+    E.capRetained b ↔ ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, E.tubes.coreBoundarySphere b z ∈ E.retainedCore := by
   constructor
   · intro h z
     exact E.capRetained_coreBoundarySphere_mem_retainedCore b h z
@@ -137,12 +137,12 @@ theorem capRetained_iff_coreBoundarySphere_mem_retainedCore (E : CutCapTopology 
 
 end CutCapTopology
 
-private theorem norm_eq_one_of_mem_sphere (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
-  have h : dist (y : ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
+private theorem norm_eq_one_of_mem_sphere (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : ‖(y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 := by
+  have h : dist (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
   rwa [dist_eq_norm, sub_zero] at h
 
-private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
-  have h : dist (v : ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
+private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 := by
+  have h : dist (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
   rwa [dist_eq_norm, sub_zero] at h
 
 private theorem radius_abs_le_two (z : TubeDomain) : |(z.2 : ℝ)| ≤ 2 :=
@@ -216,7 +216,7 @@ private theorem isOpen_core_upper : IsOpen {z : cylinderTubeSystem.core | 1 ≤ 
   exact isClosed_core_lower.isOpen_compl
 
 def lowerPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
-  ⟨(-(z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
+  ⟨(-(z.2 : ℝ) / 2) • (z.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
     mem_closedBall_zero_iff.2 (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
@@ -224,7 +224,7 @@ def lowerPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
       linarith)⟩
 
 def upperPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
-  ⟨((z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
+  ⟨((z.2 : ℝ) / 2) • (z.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
     mem_closedBall_zero_iff.2 (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
@@ -248,7 +248,7 @@ theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
   by_cases h : (z.1.2 : ℝ) ≤ -1
   · refine (continuous_inl.comp (show Continuous (fun z : cylinderTubeSystem.core => lowerPoint z.1) from
       Continuous.subtype_mk
-        (f := fun z : cylinderTubeSystem.core => (-(z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
+        (f := fun z : cylinderTubeSystem.core => (-(z.1.2 : ℝ) / 2) • (z.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
         (by fun_prop) _)).continuousAt.congr ?_
     filter_upwards [isOpen_core_lower.mem_nhds h] with w hw
     exact (coreInclusionMap_lower hw).symm
@@ -256,7 +256,7 @@ theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
       (eq_not_lower_of_core (z := z)).mpr h
     refine (continuous_inr.comp (show Continuous (fun z : cylinderTubeSystem.core => upperPoint z.1) from
       Continuous.subtype_mk
-        (f := fun z : cylinderTubeSystem.core => ((z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
+        (f := fun z : cylinderTubeSystem.core => ((z.1.2 : ℝ) / 2) • (z.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
         (by fun_prop) _)).continuousAt.congr ?_
     filter_upwards [isOpen_core_upper.mem_nhds hmem] with w hw
     exact (coreInclusionMap_upper ((eq_not_lower_of_core (z := w)).mp hw)).symm
@@ -277,23 +277,23 @@ private theorem isCompact_core : IsCompact cylinderTubeSystem.core := by
 private theorem coreInclusionMap_injective_lower (a b : cylinderTubeSystem.core)
     (ha : (a.1.2 : ℝ) ≤ -1) (hb : (b.1.2 : ℝ) ≤ -1)
     (hab : coreInclusionMap a = coreInclusionMap b) : a = b := by
-  have hv : (-(a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace) =
-      (-(b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace) := by
+  have hv : (-(a.1.2 : ℝ) / 2) • (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      (-(b.1.2 : ℝ) / 2) • (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
     have hab' := hab
     rw [coreInclusionMap_lower ha, coreInclusionMap_lower hb] at hab'
     exact congrArg Subtype.val (Sum.inl_injective hab')
-  have hnorm : ‖(-(a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace)‖ =
-      ‖(-(b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace)‖ := congrArg norm hv
+  have hnorm : ‖(-(a.1.2 : ℝ) / 2) • (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ =
+      ‖(-(b.1.2 : ℝ) / 2) • (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := congrArg norm hv
   rw [norm_smul, norm_smul, norm_eq_one_of_mem_sphere a.1.1,
     norm_eq_one_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
     Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < -(a.1.2 : ℝ) / 2),
     abs_of_pos (by linarith : (0 : ℝ) < -(b.1.2 : ℝ) / 2)] at hnorm
   have ht : (a.1.2 : ℝ) = (b.1.2 : ℝ) := by linarith
   have hc : (-(a.1.2 : ℝ) / 2) ≠ 0 := by linarith
-  have hy : (a.1.1 : ThreeSpace) = (b.1.1 : ThreeSpace) := by
-    have hinj : Function.Injective (fun v : ThreeSpace => (-(a.1.2 : ℝ) / 2) • v) := by
+  have hy : (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
+    have hinj : Function.Injective (fun v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (-(a.1.2 : ℝ) / 2) • v) := by
       intro u v huv
-      have h := congrArg (fun w : ThreeSpace => (-(a.1.2 : ℝ) / 2)⁻¹ • w) huv
+      have h := congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (-(a.1.2 : ℝ) / 2)⁻¹ • w) huv
       rw [smul_smul, inv_mul_cancel₀ hc, one_smul, smul_smul, inv_mul_cancel₀ hc, one_smul] at h
       exact h
     exact hinj (by simpa [← hnorm] using hv)
@@ -304,23 +304,23 @@ private theorem coreInclusionMap_injective_upper (a b : cylinderTubeSystem.core)
     (hab : coreInclusionMap a = coreInclusionMap b) : a = b := by
   have hna : ¬ (a.1.2 : ℝ) ≤ -1 := by linarith
   have hnb : ¬ (b.1.2 : ℝ) ≤ -1 := by linarith
-  have hv : ((a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace) =
-      ((b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace) := by
+  have hv : ((a.1.2 : ℝ) / 2) • (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      ((b.1.2 : ℝ) / 2) • (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
     have hab' := hab
     rw [coreInclusionMap_upper hna, coreInclusionMap_upper hnb] at hab'
     exact congrArg Subtype.val (Sum.inr_injective hab')
-  have hnorm : ‖((a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace)‖ =
-      ‖((b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace)‖ := congrArg norm hv
+  have hnorm : ‖((a.1.2 : ℝ) / 2) • (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ =
+      ‖((b.1.2 : ℝ) / 2) • (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := congrArg norm hv
   rw [norm_smul, norm_smul, norm_eq_one_of_mem_sphere a.1.1,
     norm_eq_one_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
     Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < (a.1.2 : ℝ) / 2),
     abs_of_pos (by linarith : (0 : ℝ) < (b.1.2 : ℝ) / 2)] at hnorm
   have ht : (a.1.2 : ℝ) = (b.1.2 : ℝ) := by linarith
   have hc : ((a.1.2 : ℝ) / 2) ≠ 0 := by linarith
-  have hy : (a.1.1 : ThreeSpace) = (b.1.1 : ThreeSpace) := by
-    have hinj : Function.Injective (fun v : ThreeSpace => ((a.1.2 : ℝ) / 2) • v) := by
+  have hy : (a.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (b.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
+    have hinj : Function.Injective (fun v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => ((a.1.2 : ℝ) / 2) • v) := by
       intro u v huv
-      have h := congrArg (fun w : ThreeSpace => ((a.1.2 : ℝ) / 2)⁻¹ • w) huv
+      have h := congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => ((a.1.2 : ℝ) / 2)⁻¹ • w) huv
       rw [smul_smul, inv_mul_cancel₀ hc, one_smul, smul_smul, inv_mul_cancel₀ hc, one_smul] at h
       exact h
     exact hinj (by simpa [← hnorm] using hv)
@@ -345,16 +345,16 @@ theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusionMap := 
   exact (continuous_coreInclusionMap.isClosedEmbedding injective_coreInclusionMap).isEmbedding
 
 def halfPoint (y : Topology.Manifold.ThreeBall) : Topology.Manifold.ThreeBall :=
-  ⟨(1/2 : ℝ) • (y : ThreeSpace),
+  ⟨(1/2 : ℝ) • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
     mem_closedBall_zero_iff.2 (by
       rw [norm_smul]
       norm_num
       linarith [norm_le_one_of_mem_closedBall y])⟩
 
 private theorem injective_halfPoint : Injective halfPoint := by
-  have hinj : Function.Injective (fun w : ThreeSpace => (1/2 : ℝ) • w) := by
+  have hinj : Function.Injective (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (1/2 : ℝ) • w) := by
     intro p q hpq
-    have h := congrArg (fun w : ThreeSpace => (2 : ℝ) • w) hpq
+    have h := congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (2 : ℝ) • w) hpq
     rw [smul_smul, smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num] at h
     simpa using h
   intro u v huv
@@ -363,18 +363,18 @@ private theorem injective_halfPoint : Injective halfPoint := by
 private theorem isEmbedding_halfPoint : Topology.IsEmbedding halfPoint :=
   ((show Continuous halfPoint from
     Continuous.subtype_mk
-      (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+      (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
       (by fun_prop) _).isClosedEmbedding injective_halfPoint).isEmbedding
 
 def capMap (side : Bool) : C(Topology.Manifold.ThreeBall, Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) :=
   match side with
   | false => ⟨fun y => Sum.inl (halfPoint y), continuous_inl.comp (show Continuous halfPoint from
       Continuous.subtype_mk
-        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
         (by fun_prop) _)⟩
   | true => ⟨fun y => Sum.inr (halfPoint y), continuous_inr.comp (show Continuous halfPoint from
       Continuous.subtype_mk
-        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
         (by fun_prop) _)⟩
 
 private theorem capMap_false_apply (y : Topology.Manifold.ThreeBall) :
@@ -390,9 +390,9 @@ theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap side) :=
   · change Topology.IsEmbedding (fun y : Topology.Manifold.ThreeBall => Sum.inr (halfPoint y))
     exact (Topology.IsEmbedding.inr (X := Topology.Manifold.ThreeBall) (Y := Topology.Manifold.ThreeBall)).comp isEmbedding_halfPoint
 
-private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
+private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inl v ∈ Set.range (capMap false) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_closedBall_zero_iff.2 (by
+  refine ⟨⟨(2 : ℝ) • (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), mem_closedBall_zero_iff.2 (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -401,9 +401,9 @@ private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : 
     rw [halfPoint, Subtype.coe_mk, smul_smul]
     norm_num)
 
-private theorem halfPoint_inr_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
+private theorem halfPoint_inr_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inr v ∈ Set.range (capMap true) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_closedBall_zero_iff.2 (by
+  refine ⟨⟨(2 : ℝ) • (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), mem_closedBall_zero_iff.2 (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -413,12 +413,12 @@ private theorem halfPoint_inr_mem_range (v : Topology.Manifold.ThreeBall) (hv : 
     norm_num)
 
 private theorem half_le_norm_of_mem_range_coreInclusionMap {v : Topology.Manifold.ThreeBall}
-    (hv : Sum.inl v ∈ Set.range coreInclusionMap) : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by
+    (hv : Sum.inl v ∈ Set.range coreInclusionMap) : 1 / 2 ≤ ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := by
   obtain ⟨z, hz⟩ := hv
   by_cases h : (z.1.2 : ℝ) ≤ -1
   · rw [coreInclusionMap_lower h] at hz
     have hval : lowerPoint z.1 = v := Sum.inl_injective hz
-    have hnorm : ‖(v : ThreeSpace)‖ = -(z.1.2 : ℝ) / 2 := by
+    have hnorm : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = -(z.1.2 : ℝ) / 2 := by
       rw [← hval, lowerPoint, norm_smul, norm_eq_one_of_mem_sphere z.1.1, mul_one,
         Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < -(z.1.2 : ℝ) / 2)]
     rw [hnorm]
@@ -426,16 +426,16 @@ private theorem half_le_norm_of_mem_range_coreInclusionMap {v : Topology.Manifol
   · rw [coreInclusionMap_upper h] at hz
     exact absurd hz Sum.inr_ne_inl
 
-private def normalizedSpherePoint (v : ThreeSpace) (h : ‖v‖ ≠ 0) : Sphere 2 :=
+private def normalizedSpherePoint (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (h : ‖v‖ ≠ 0) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 :=
   ⟨‖v‖⁻¹ • v, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (inv_nonneg.mpr (norm_nonneg v))]
     exact inv_mul_cancel₀ h⟩
 
-private theorem normalizedSpherePoint_coe (v : ThreeSpace) (h : ‖v‖ ≠ 0) :
-    ((normalizedSpherePoint v h : Sphere 2) : ThreeSpace) = ‖v‖⁻¹ • v := rfl
+private theorem normalizedSpherePoint_coe (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (h : ‖v‖ ≠ 0) :
+    ((normalizedSpherePoint v h : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = ‖v‖⁻¹ • v := rfl
 
-private theorem mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace)
+private theorem mem_range_coreInclusionMap_of_half_le_norm (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
     Sum.inl (⟨v, mem_closedBall_zero_iff.2 hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
@@ -453,32 +453,32 @@ private theorem mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace)
     rw [show -(-2 * ‖v‖) / 2 = ‖v‖ by ring]
     rw [smul_smul, mul_inv_cancel₀ hpos, one_smul])
 
-private theorem cylinderTubeSystem_boundarySphere (b : cylinderTubeSystem.Boundary) (y : Sphere 2) :
+private theorem cylinderTubeSystem_boundarySphere (b : cylinderTubeSystem.Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     cylinderTubeSystem.boundarySphere b y = (y, TubeSystem.boundaryLevel b.2) := by
   simp only [TubeSystem.boundarySphere, cylinderTubeSystem, ContinuousMap.coe_comp,
     ContinuousMap.coe_mk, Function.comp_apply]
   rw [ContinuousMap.id_apply]
 
 private theorem cylinderTubeSystem_coreBoundarySphere_coe (b : cylinderTubeSystem.Boundary)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ((cylinderTubeSystem.coreBoundarySphere b y : cylinderTubeSystem.core) : TubeDomain) =
       (y, TubeSystem.boundaryLevel b.2) := by
   simp only [TubeSystem.coreBoundarySphere, Subtype.coe_mk, ContinuousMap.coe_mk]
   exact cylinderTubeSystem_boundarySphere b y
 
-private theorem coreBoundarySphere_false_coe (y : Sphere 2) :
+private theorem coreBoundarySphere_false_coe (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y : cylinderTubeSystem.core) :
       TubeDomain) = (y, ⟨-1, by norm_num⟩) := by
   rw [cylinderTubeSystem_coreBoundarySphere_coe]
   exact Prod.ext rfl (Subtype.ext rfl)
 
-private theorem coreBoundarySphere_true_coe (y : Sphere 2) :
+private theorem coreBoundarySphere_true_coe (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y : cylinderTubeSystem.core) :
       TubeDomain) = (y, ⟨1, by norm_num⟩) := by
   rw [cylinderTubeSystem_coreBoundarySphere_coe]
   exact Prod.ext rfl (Subtype.ext rfl)
 
-private theorem coreInclusionMap_boundary_false (y : Sphere 2) :
+private theorem coreInclusionMap_boundary_false (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y) =
       Sum.inl (halfPoint (Topology.Manifold.sphereToThreeBall y)) := by
   have hle : (((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y :
@@ -491,7 +491,7 @@ private theorem coreInclusionMap_boundary_false (y : Sphere 2) :
     Topology.Manifold.sphereToThreeBall, ContinuousMap.coe_mk]
   norm_num
 
-private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
+private theorem coreInclusionMap_boundary_true (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y) =
       Sum.inr (halfPoint (Topology.Manifold.sphereToThreeBall y)) := by
   have hnot : ¬ (((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y :
@@ -501,7 +501,7 @@ private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
   rw [coreInclusionMap_upper hnot]
   rfl
 
-private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace)
+private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
     Sum.inr (⟨v, mem_closedBall_zero_iff.2 hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
@@ -524,7 +524,7 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
   coreEmbedding := isEmbedding_coreInclusionMap
   cap := fun b => capMap b.2
   capEmbedding := fun b => isEmbedding_capMap b.2
-  attaching := fun _ => Homeomorph.refl (Sphere 2)
+  attaching := fun _ => Homeomorph.refl (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
   boundary_eq := by
     rintro ⟨⟨⟩, side⟩ y
     cases side
@@ -538,24 +538,24 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
     ext x
     refine ⟨fun _ => trivial, fun _ => ?_⟩
     rcases x with v | v
-    · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
+    · by_cases hv : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2
       · exact Or.inr (Set.mem_iUnion.mpr ⟨(PUnit.unit, false),
           halfPoint_inl_mem_range v hv⟩)
-      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
-        have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
+      · have hle1 : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
+        have hv' : 1 / 2 ≤ ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := by linarith
         refine Or.inl ?_
-        have hmem := mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
+        have hmem := mem_range_coreInclusionMap_of_half_le_norm (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) hv' hle1
+        have hval : (⟨(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
-    · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
+    · by_cases hv : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2
       · exact Or.inr (Set.mem_iUnion.mpr ⟨(PUnit.unit, true),
           halfPoint_inr_mem_range v hv⟩)
-      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
-        have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
+      · have hle1 : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
+        have hv' : 1 / 2 ≤ ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := by linarith
         refine Or.inl ?_
-        have hmem := mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
+        have hmem := mem_range_coreInclusionMap_inr_of_half_le_norm (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) hv' hle1
+        have hval : (⟨(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
   core_cap_intersection := by
@@ -567,14 +567,14 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
         obtain ⟨y, hy⟩ := hcap
         have hxe : x = Sum.inl (halfPoint y) := by rw [← hy, capMap_false_apply]
         subst hxe
-        have hhalf : 1 / 2 ≤ ‖(halfPoint y : ThreeSpace)‖ :=
+        have hhalf : 1 / 2 ≤ ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ :=
           half_le_norm_of_mem_range_coreInclusionMap hcore
-        have hle : ‖(halfPoint y : ThreeSpace)‖ ≤ 1 / 2 := by
+        have hle : ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2 := by
           rw [halfPoint, norm_smul]
           norm_num
           linarith [norm_le_one_of_mem_closedBall y]
-        have hnorm : ‖(halfPoint y : ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
-        have hy1 : ‖(y : ThreeSpace)‖ = 1 := by
+        have hnorm : ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
+        have hy1 : ‖(y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 := by
           rw [halfPoint, norm_smul] at hnorm
           norm_num at hnorm
           linarith [norm_le_one_of_mem_closedBall y]
@@ -610,18 +610,18 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
             rcases (mem_cylinderTubeSystem_core_iff z.1).mp z.2 with h1 | h2
             · exact absurd h1 h
             · exact h2
-          have hnorm : ‖(halfPoint y : ThreeSpace)‖ = (z.1.2 : ℝ) / 2 := by
+          have hnorm : ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = (z.1.2 : ℝ) / 2 := by
             rw [← hval, upperPoint, norm_smul, norm_eq_one_of_mem_sphere z.1.1, mul_one,
               Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < (z.1.2 : ℝ) / 2)]
-          have hhalf : 1 / 2 ≤ ‖(halfPoint y : ThreeSpace)‖ := by
+          have hhalf : 1 / 2 ≤ ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ := by
             rw [hnorm]
             linarith
-          have hle : ‖(halfPoint y : ThreeSpace)‖ ≤ 1 / 2 := by
+          have hle : ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 / 2 := by
             rw [halfPoint, norm_smul]
             norm_num
             linarith [norm_le_one_of_mem_closedBall y]
-          have heq : ‖(halfPoint y : ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
-          have hy1 : ‖(y : ThreeSpace)‖ = 1 := by
+          have heq : ‖(halfPoint y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
+          have hy1 : ‖(y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 := by
             rw [halfPoint, norm_smul] at heq
             norm_num at heq
             linarith [norm_le_one_of_mem_closedBall y]
@@ -677,13 +677,13 @@ theorem twoBallCutCap_cap_retained_and_discarded :
   ⟨twoBallCutCap_capRetained, twoBallCutCap_capDiscarded⟩
 
 theorem twoBallCutCap_boundary_retained_and_discarded :
-    (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
+    (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
         twoBallCutCap.retainedCore) ∧
-      (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∉
+      (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∉
         twoBallCutCap.retainedCore) :=
   ⟨fun z => twoBallCutCap.capRetained_coreBoundarySphere_mem_retainedCore _
       twoBallCutCap_capRetained z,
     fun z => twoBallCutCap.capDiscarded_coreBoundarySphere_not_mem_retainedCore _
       twoBallCutCap_capDiscarded z⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

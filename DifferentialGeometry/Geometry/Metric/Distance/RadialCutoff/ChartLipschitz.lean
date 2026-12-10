@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 open scoped ContDiff ENNReal NNReal
 
@@ -21,13 +21,13 @@ theorem locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm
     LocallyLipschitzOn (extChartAt I α).target
       (radialDistanceCutoff g p R ∘ (extChartAt I α).symm) := by
   let L : ℝ≥0 := ⟨1 / R, by positivity⟩
-  apply locallyLipschitzOn_comp_extChartAt_symm_of_edist_le g α (L := L)
+  apply ChartLipschitz.locallyLipschitzOn_comp_extChartAt_symm_of_edist_le g α (L := L)
   intro x y
   have hL : ENNReal.ofReal (1 / R) = (L : ℝ≥0∞) := by
     change ENNReal.ofReal (L : ℝ) = (L : ℝ≥0∞)
     exact ENNReal.ofReal_coe_nnreal
   simpa only [hL] using edist_radialDistanceCutoff_le g p hR x y
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 end

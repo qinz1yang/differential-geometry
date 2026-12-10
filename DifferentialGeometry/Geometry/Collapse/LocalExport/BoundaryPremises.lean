@@ -27,7 +27,7 @@ structure BoundaryCollapsePremises (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ : ℝ) where
   cusp : NearlyCuspidalBoundary W g K w₀
   volume : boundaryVolumeCollapsed W g w₀
-  derivatives : Riemannian.curvatureDerivativesControlled g K A w₀
+  derivatives : CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀
 
 namespace BoundaryCollapsePremises
 
@@ -47,7 +47,7 @@ def weaken (P : BoundaryCollapsePremises W g K A w₀) {w₁ : ℝ} (hw : w₀ �
     BoundaryCollapsePremises W g K A w₁ where
   cusp := P.cusp.weaken hw
   volume := fun p hp => volumeCollapsedAtCurvatureScale_mono g hw p (P.volume p hp)
-  derivatives := Riemannian.curvatureDerivativesControlled_mono_threshold g K A hw P.derivatives
+  derivatives := CurvatureRadius.curvatureDerivativesControlled_mono_threshold g K A hw P.derivatives
 
 def restrictOrder (P : BoundaryCollapsePremises W g K A w₀) {K' : ℕ} (hK : K' ≤ K) :
     BoundaryCollapsePremises W g K' A w₀ where
@@ -82,7 +82,7 @@ theorem CuspEmbedding.image_face_eq (e : CuspEmbedding W g K δ X) :
   constructor
   · rintro ⟨p, ⟨-, hz⟩, rfl⟩
     refine ⟨p.1, ?_⟩
-    rw [← Seifert.TorusPresentation.eq_halfZero_of_coord hz]
+    rw [← GraphManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hz]
   · rintro ⟨t, rfl⟩
     exact ⟨(t, halfZero), ⟨mem_cuspDomain_halfZero t, Topology.ThreeManifold.halfZero_coord⟩, rfl⟩
 
@@ -134,22 +134,22 @@ theorem NearlyCuspidalBoundary.eq_of_mem_component (B : NearlyCuspidalBoundary W
 
 theorem CuspEmbedding.firstVolumeScale_spec_face {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (t : Topology.Torus) {w : ℝ} (hw : 0 < w)
-    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) :
-    0 < firstVolumeScale g (e.toFun (t, halfZero)) w ∧
-      (ballVolume g (e.toFun (t, halfZero)) (firstVolumeScale g (e.toFun (t, halfZero)) w)).toReal =
-        w * firstVolumeScale g (e.toFun (t, halfZero)) w ^ 3 ∧
-      ∀ r : ℝ, 0 < r → r < firstVolumeScale g (e.toFun (t, halfZero)) w →
-        w * r ^ 3 < (ballVolume g (e.toFun (t, halfZero)) r).toReal :=
+    (hwc : w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) :
+    0 < Comparison.Volume.firstVolumeScale g (e.toFun (t, halfZero)) w ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g (e.toFun (t, halfZero)) (Comparison.Volume.firstVolumeScale g (e.toFun (t, halfZero)) w)).toReal =
+        w * Comparison.Volume.firstVolumeScale g (e.toFun (t, halfZero)) w ^ 3 ∧
+      ∀ r : ℝ, 0 < r → r < Comparison.Volume.firstVolumeScale g (e.toFun (t, halfZero)) w →
+        w * r ^ 3 < (DifferentialGeometry.Geometry.Measure.ballVolume g (e.toFun (t, halfZero)) r).toReal :=
   firstVolumeScale_spec_of_boundary W g _
     ((e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr Topology.ThreeManifold.halfZero_coord) hw hwc
 
 theorem NearlyCuspidalBoundary.boundary_centre (B : NearlyCuspidalBoundary W g K δ)
     {x : W.Carrier} (hx : x ∈ W.model.boundary W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) :
+    (hwc : w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) :
     (∃ i : Fin B.count, x ∈ B.component i ∧ (∃ t : Topology.Torus, (B.collar i).toFun (t, halfZero) = x) ∧
         ∀ j : Fin B.count, x ∈ B.component j → j = i) ∧
-      0 < firstVolumeScale g x w ∧
-      (ballVolume g x (firstVolumeScale g x w)).toReal = w * firstVolumeScale g x w ^ 3 := by
+      0 < Comparison.Volume.firstVolumeScale g x w ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g x (Comparison.Volume.firstVolumeScale g x w)).toReal = w * Comparison.Volume.firstVolumeScale g x w ^ 3 := by
   obtain ⟨i, t, hi, ht⟩ := B.exists_face_of_mem_boundary hx
   obtain ⟨h1, h2, -⟩ := firstVolumeScale_spec_of_boundary W g x hx hw hwc
   exact ⟨⟨i, hi, ⟨t, ht⟩, fun j hj => B.eq_of_mem_component hj hi⟩, h1, h2⟩

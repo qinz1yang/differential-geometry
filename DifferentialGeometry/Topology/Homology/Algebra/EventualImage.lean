@@ -10,7 +10,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Ring k]
   {A K : ChainComplex (ModuleCat.{v} k) ℕ} (i : A ⟶ K)
 
@@ -72,4 +72,4 @@ theorem quasiIso_of_eventually_in_image [Mono i]
     (End.of (cokernelEndomorphism i a b.asHom hab)) (cokernelHomotopy i a b.asHom hab H hA hcompat)
     (cokernelEndomorphism_locallyNilpotent i a b hab henter)
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

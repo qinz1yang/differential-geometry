@@ -8,17 +8,16 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.FlatSurface
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature.DimensionTwo
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection DifferentialGeometry.Topology.ThreeManifold
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 abbrev TorusPlane := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
@@ -44,8 +43,8 @@ def torusOrientation : ManifoldOrientation torusModel TorusT 2 :=
     DifferentialGeometry.Topology.Manifold.circlePositiveOrientation
     DifferentialGeometry.Topology.Manifold.circlePositiveOrientation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
     (hflat : ∀ (x : TorusT) (v w : TangentSpace torusModel x),
       metricRm04StandardAt g x v w w v = 0) (p : TorusT) :
@@ -54,7 +53,7 @@ theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
       (∀ y z : TorusPlane, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) ∧
       F 0 = p ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => F (s • v₁)) ∧
-      Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) := by
+      Geodesic.Equation.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) := by
   have hdim : Module.finrank ℝ TorusPlane = 2 := finrank_torusPlane
   let : NeZero (Module.finrank ℝ TorusPlane) := ⟨by rw [hdim]; norm_num⟩
   have hfull : ∀ x (v w z u : TangentSpace torusModel x),
@@ -62,7 +61,7 @@ theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
     intro x v w z u
     obtain ⟨a, b, hab⟩ := exists_linearIndependent_pair_of_finrank_eq_two (I := torusModel)
       (M := TorusT) hdim x
-    have hden := sectionalCurvatureDenominator_pos_of_linearIndependent g x a b hab
+    have hden := Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x a b hab
     have h1 := metricRm04StandardAt_sectional_eq_of_finrank_eq_two g hdim x a b
     rw [hflat x a b] at h1
     have hs : metricScalarAt (I := torusModel) g x = 0 := by
@@ -94,8 +93,8 @@ theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace TorusT := EMetricSpace.ofRiemannianMetric torusModel TorusT
   let : CompleteSpace TorusT := (RiemannianMetricComplete.of_compact g).complete
-  have hEg : IsMetricNorm (I := torusModel) (M := TorusT) g := fun z v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) g z v
+  have hEg : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := torusModel) (M := TorusT) g := fun z v =>
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) g z v
   obtain ⟨v₁, v₂, hloc, hsurj, hli, hfib⟩ :=
     exists_exp_lattice_of_flat (I := torusModel) (M := TorusT) hdim torusOrientation g
       hEg hR p
@@ -118,7 +117,7 @@ theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
       (show TangentSpace torusModel p from s • v₁))
     rw [hfun]
     exact intrinsicGeodesic_contMDiff (I := torusModel) g hEg p _
-  · change Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => expMapIntrinsic
+  · change Geodesic.Equation.IsGeodesic (I := torusModel) g (fun s : ℝ => expMapIntrinsic
       (I := torusModel) g hEg p (show TangentSpace torusModel p from s • v₁))
     rw [hfun]
     exact intrinsicGeodesic_isGeodesic (I := torusModel) g hEg p _
@@ -131,7 +130,7 @@ theorem exists_exp_lattice_torus (g : SmoothRiemannianMetric torusModel Topology
       (∀ y z : TorusPlane, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) ∧
       F 0 = p ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => F (s • v₁)) ∧
-      Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) :=
+      Geodesic.Equation.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) :=
   exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT) hflat (p : TorusT)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -13,12 +13,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 open _root_.Bundle Set _root_.Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -29,8 +26,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -69,4 +66,4 @@ theorem exists_uniform_gronwall_scale (n : ℕ) (hn : 0 < n) :
   simp only [mul_one] at hbound
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

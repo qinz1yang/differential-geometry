@@ -10,15 +10,14 @@ noncomputable section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,8 +48,8 @@ theorem eventually_shared_edge_smoothing_on_tail (hdim : Module.finrank ℝ E = 
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p, ∃ Je : Set (X i), Je.Finite ∧
         (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s) ∧

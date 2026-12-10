@@ -18,7 +18,6 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
@@ -33,10 +32,10 @@ private theorem drift_continuous_bound_expand (M C D D₀ A d : ℝ) :
 
 theorem norm_parameterDriftOperatorHsPi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
-    let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
-    let m : TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
-    let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+    (a : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
+    let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+    let m : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
+    let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
     ‖parameterDriftOperatorHsPi (ι := ι) g a‖ ≤
       (‖m‖ * ‖D‖ ^ 2) * ‖a‖ + ‖m‖ * ‖d‖ * ‖D‖ := by
   intro D m d
@@ -57,15 +56,15 @@ theorem norm_parameterDriftOperatorHsPi_le
 
 theorem norm_parameterDriftOperatorH0Pi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
-    let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (a : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
+    let C := (scalarH1ToContinuous g).comp (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-    let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let Z := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
-    let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+    let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
     let D₀ := Z.comp (parameterDerivativeHs g 0)
     let m := scalarH0ContinuousMul g
-    let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+    let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
     ‖parameterDriftOperatorH0Pi (ι := ι) g a‖ ≤
       (‖m‖ * ‖C‖ * ‖D‖ * ‖D₀‖) * ‖a‖ + ‖m‖ * ‖C‖ * ‖d‖ * ‖D₀‖ := by
   intro C Z D D₀ m d
@@ -95,10 +94,10 @@ theorem norm_parameterDriftOperatorH0Pi_le
 
 theorem norm_toLp_parameterDriftOperatorHsPi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (a : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
-    let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
-    let m : TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
-    let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+    {T : ℝ} (a : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+    let m : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
+    let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
     let h := memLp_parameterDriftOperatorHsPi (ι := ι) g (Lp.memLp a)
     ‖h.toLp (fun t => parameterDriftOperatorHsPi (ι := ι) g (a t))‖ ≤
       (‖m‖ * ‖D‖ ^ 2) * ‖a‖ + Real.sqrt T * (‖m‖ * ‖d‖ * ‖D‖) := by
@@ -111,15 +110,15 @@ theorem norm_toLp_parameterDriftOperatorHsPi_le
 
 theorem norm_toLp_parameterDriftOperatorH0Pi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (a : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
-    let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    {T : ℝ} (a : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    let C := (scalarH1ToContinuous g).comp (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-    let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let Z := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
-    let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+    let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
     let D₀ := Z.comp (parameterDerivativeHs g 0)
     let m := scalarH0ContinuousMul g
-    let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+    let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
     let h := memLp_parameterDriftOperatorH0Pi (ι := ι) g (Lp.memLp a)
     ‖h.toLp (fun t => parameterDriftOperatorH0Pi (ι := ι) g (a t))‖ ≤
       (‖m‖ * ‖C‖ * ‖D‖ * ‖D₀‖) * ‖a‖ +
@@ -149,7 +148,6 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private theorem exists_pos_contraction_radius
@@ -182,19 +180,19 @@ variable {ι : Type*} [Fintype ι]
 
 theorem drift_low_memLp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (a : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    {T : ℝ} (a : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     MemLp (fun t => parameterDriftOperatorH0Pi (ι := ι) g (a t)) 2 (timeMeasure T) :=
   memLp_parameterDriftOperatorH0Pi (ι := ι) g (Lp.memLp a)
 
 theorem exists_pos_parameterDerivativeHsPi_contraction_radius
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (Cα C : ℝ≥0) {R : ℝ} (hR : 0 < R) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let q := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
+    let q := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ R ∧ δ ≤ 1 ∧ ∀ {r T : ℝ},
       0 < T → T ≤ r → r ≤ δ →
-      ∀ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∀ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (a₂ t) - q‖ ≤ Cα * r) →
       ‖a₂‖ ≤ C * (Real.sqrt T + (1 + T) * r / 4) →
       let hh := drift_high_memLp (ι := ι) g a₂
@@ -203,9 +201,9 @@ theorem exists_pos_parameterDerivativeHsPi_contraction_radius
         (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) *
           ‖hh.toLp (fun t => parameterDriftOperatorHsPi (ι := ι) g (a₂ t))‖ < 1 := by
   intro J q
-  let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
-  let m : TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
-  let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+  let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+  let m : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := scalarHsMul g 1 (by norm_num)
+  let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
   let A : ℝ≥0 := ‖m‖₊ * ‖parameterSecondDerivativeHs g 1‖₊ * Cα
   let K := ‖m‖ * ‖D‖ ^ 2
   let B := ‖m‖ * ‖d‖ * ‖D‖
@@ -267,12 +265,12 @@ private theorem contraction_of_drift_bound
 theorem exists_pos_parameterDerivativeH0Pi_contraction_radius
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (Cα C : ℝ≥0) {R : ℝ} (hR : 0 < R) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let q := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
+    let q := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ R ∧ δ ≤ 1 ∧ ∀ {r T : ℝ},
       0 < T → T ≤ r → r ≤ δ →
-      ∀ a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
+      ∀ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T,
       (∀ᵐ t ∂timeMeasure T, ‖J (a₂ t) - q‖ ≤ Cα * r) →
       ‖a₂‖ ≤ C * (Real.sqrt T + (1 + T) * r / 4) →
       let hl := drift_low_memLp (ι := ι) g a₂
@@ -281,14 +279,14 @@ theorem exists_pos_parameterDerivativeH0Pi_contraction_radius
         (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) *
           ‖hl.toLp (fun t => parameterDriftOperatorH0Pi (ι := ι) g (a₂ t))‖ < 1 := by
   intro J q
-  let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
-  let d : TensorHs g 0 0 ((1 : ℕ) : ℝ) := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
-  let c : TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] C(AddCircle (1 : ℝ), ℝ) := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let D : Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := parameterDerivativeHs g 1
+  let d : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) := TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
+  let c : Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ) →L[ℝ] C(AddCircle (1 : ℝ), ℝ) := (scalarH1ToContinuous g).comp (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-  let Z : TensorHs g 0 0 ((0 : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 (0 : ℝ) := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let Z : Tensor.SobolevScale.TensorHs g 0 0 ((0 : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 (0 : ℝ) := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
-  let D₀ : TensorHs g 0 0 (((0 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 (0 : ℝ) := Z.comp (parameterDerivativeHs g 0)
-  let M : C(AddCircle (1 : ℝ), ℝ) →L[ℝ] TensorHs g 0 0 (0 : ℝ) →L[ℝ] TensorHs g 0 0 (0 : ℝ) := scalarH0ContinuousMul g
+  let D₀ : Tensor.SobolevScale.TensorHs g 0 0 (((0 : ℕ) : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 (0 : ℝ) := Z.comp (parameterDerivativeHs g 0)
+  let M : C(AddCircle (1 : ℝ), ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 (0 : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 (0 : ℝ) := scalarH0ContinuousMul g
   let A : ℝ≥0 := ‖M‖₊ * ‖c‖₊ * ‖Z.comp (parameterSecondDerivativeHs g 0)‖₊ * Cα
   let K := ‖M‖ * ‖c‖ * ‖D‖ * ‖D₀‖
   let B := ‖M‖ * ‖c‖ * ‖d‖ * ‖D₀‖

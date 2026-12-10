@@ -23,10 +23,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -39,17 +36,17 @@ variable {g : SmoothRiemannianMetric I M} {r s : Nat}
 variable {a T : Real}
 
 def nonautMap (a : Real) {T : Real} (hT : 0 < T)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real)) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T ->
-      timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T ->
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
   fun force =>
     timeOp A2 hA2 C2 hC2
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
@@ -58,16 +55,16 @@ def nonautMap (a : Real) {T : Real} (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nonautMap_apply (hT : 0 < T)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real))
-    (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     nonautMap (I := I) (M := M) a hT u0
         A2 hA2 C2 hC2 A1 hA1 C1 hC1 force =
       timeOp A2 hA2 C2 hC2
@@ -81,16 +78,16 @@ theorem nonautMap_dist_le
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real))
-    (force force' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (force force' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     dist (nonautMap (I := I) (M := M) a hT u0
         A2 hA2 C2 hC2 A1 hA1 C1 hC1 force)
       (nonautMap (I := I) (M := M) a hT u0
@@ -197,13 +194,13 @@ theorem nonautMap_contract
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real))
     (hsmall :
@@ -229,19 +226,19 @@ theorem exists_nonautonomous_strong_solution
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real))
     (hsmall :
       (C2 : Real) * (1 + T) + (C1 : Real) * (2 * Real.sqrt T) < 1) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-      (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
+      (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u0 force ∧
         force =
           timeOp A2 hA2 C2 hC2
@@ -250,7 +247,7 @@ theorem exists_nonautonomous_strong_solution
               (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0
                 force) ∧
         TimeSobolev.timeH1.trace0 _ T u =
-            tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show a ≤ a + 2 by linarith) u0 ∧
         TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
@@ -291,20 +288,20 @@ theorem exists_nonautonomous_forced_solution
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
-    (A2 : Real → TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (A2 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : NNReal) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ (C2 : Real))
-    (A1 : Real → TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
-      TensorHs (I := I) (M := M) g r s a)
+    (A1 : Real → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →L[Real]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hA1 : AEStronglyMeasurable A1 (timeMeasure T))
     (C1 : NNReal) (hC1 : ∀ᵐ t ∂timeMeasure T, ‖A1 t‖ ≤ (C1 : Real))
-    (f0 : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f0 : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (hsmall :
       (C2 : Real) * (1 + T) + (C1 : Real) * (2 * Real.sqrt T) < 1) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-      (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
+      (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u0 force ∧
         force =
           timeOp A2 hA2 C2 hC2
@@ -314,7 +311,7 @@ theorem exists_nonautonomous_forced_solution
                 force) +
             f0 ∧
         TimeSobolev.timeH1.trace0 _ T u =
-            tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show a ≤ a + 2 by linarith) u0 ∧
         TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
@@ -330,8 +327,8 @@ theorem exists_nonautonomous_forced_solution
       add_nonneg
         (mul_nonneg C2.coe_nonneg (by linarith [hT.le]))
         (mul_nonneg C1.coe_nonneg (by positivity))⟩
-  let F : timeL2 (TensorHs (I := I) (M := M) g r s a) T →
-      timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+  let F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
     fun force =>
       nonautMap (I := I) (M := M) a hT u0
           A2 hA2 C2 hC2 A1 hA1 C1 hC1 force + f0
@@ -375,8 +372,6 @@ end DifferentialGeometry
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -386,9 +381,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -405,7 +398,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a T : ℝ}
-abbrev Ha (a : ℝ) := TensorHs (I := I) (M := M) g r s a
+abbrev Ha (a : ℝ) := Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a
 noncomputable def massForce
     (B : ℝ → Ha (I := I) (M := M) (g := g) (r := r) (s := s) a →L[ℝ]
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
@@ -424,7 +417,7 @@ noncomputable def massDuhamel
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T :=
@@ -482,7 +475,7 @@ theorem massDuhamel_diff
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (u v : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     ‖massDuhamel hT B hB C hC u₀ f u -
@@ -507,7 +500,7 @@ theorem massDuhamel_contract
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (hsmall : 2 * (C : ℝ) < 1) :
     ContractingWith (2 * C)
@@ -528,7 +521,7 @@ theorem exists_unique_massDuhamel_fixedPoint
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (hsmall : 2 * (C : ℝ) < 1) :
     ∃! u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T,
@@ -548,13 +541,13 @@ theorem massDuhamel_trace
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T)
     (hu : massDuhamel hT B hB C hC u₀ f u = u) :
     timeH1.trace0
         (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T u =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) u₀ := by
   rw [← hu]
   exact maximalRegularityDuhamelMap_trace0 (I := I) (M := M)

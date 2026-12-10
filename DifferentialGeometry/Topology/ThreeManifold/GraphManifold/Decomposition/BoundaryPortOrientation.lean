@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -95,10 +95,10 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem boundaryPortHalfReflection_negative
     (O : ManifoldOrientation halfCollarModel surgeryHalfDomain 3) :
     (boundaryPortHalfAction boundaryPortSecondReflection).preservesOrientation O O.opposite := by
-  let p : surgeryHalfDomain := ⟨(torusBase, halfZero), zero_mem_halfCollarSource torusBase⟩
+  let p : surgeryHalfDomain := ⟨(DehnFilling.torusBase, halfZero), zero_mem_halfCollarSource DehnFilling.torusBase⟩
   have hfix : boundaryPortHalfAction boundaryPortSecondReflection p = p := by
     apply Subtype.ext
-    change ((torusBase.1, torusBase.2⁻¹), halfZero) = (torusBase, halfZero)
+    change ((DehnFilling.torusBase.1, DehnFilling.torusBase.2⁻¹), halfZero) = (DehnFilling.torusBase, halfZero)
     exact Prod.ext (Prod.ext rfl inv_one) rfl
   apply Diffeomorph.preservesOrientation_of_eq_at
     (boundaryPortHalfAction boundaryPortSecondReflection) O O.opposite p
@@ -114,7 +114,7 @@ private theorem boundaryPortHalfReflection_negative
       (boundaryPortHalfAction boundaryPortSecondReflection) p v = _
     rw [boundaryPortHalfAction_derivative]
     change mfderiv halfCollarModel halfCollarModel
-      (Prod.map (Prod.map id circleInvDiffeo) id) (torusBase, halfZero) v = _
+      (Prod.map (Prod.map id circleInvDiffeo) id) (DehnFilling.torusBase, halfZero) v = _
     erw [mfderiv_prodMap
       (boundaryPortSecondReflection.contMDiff.mdifferentiableAt (by simp)) mdifferentiableAt_id,
       mfderiv_prodMap mdifferentiableAt_id (circleInvDiffeo.contMDiff.mdifferentiableAt (by simp)),
@@ -265,7 +265,7 @@ private theorem exists_boundaryPortCollarMatching {S : CompactCarrier.{u}}
   have hr0 : r0.source = halfCollarSource := boundaryPortMatchedCollar_source r hr f0
   obtain ⟨OL, hOL⟩ := exists_surgeryHalfCollarOrientation l hl
   obtain ⟨OR, hOR⟩ := exists_surgeryHalfCollarOrientation r0 hr0
-  let p0 : surgeryHalfDomain := ⟨(torusBase, halfZero), zero_mem_halfCollarSource torusBase⟩
+  let p0 : surgeryHalfDomain := ⟨(DehnFilling.torusBase, halfZero), zero_mem_halfCollarSource DehnFilling.torusBase⟩
   have hdim : Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace halfCollarModel p0) := by
     change 3 = Module.finrank ℝ
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1))
@@ -354,7 +354,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 theorem exists_boundaryPortReversingMatching
     (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     [Nonempty C.Carrier] [Nonempty D.Carrier]
-    {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+    {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
     (f0 ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     ∃ ε : Bool, ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E1)

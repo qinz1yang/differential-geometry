@@ -9,17 +9,17 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-namespace DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 abbrev CylinderBusemann.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CylinderBusemann.Cyl3 := CylinderBusemann.Sphere3 × ℝ
 abbrev CylinderBusemann.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_busemann_functions_on_cylinder
     (g : SmoothRiemannianMetric CylinderBusemann.ICyl3 CylinderBusemann.Cyl3)
     (hcomplete : RiemannianMetricComplete g) :
@@ -84,16 +84,16 @@ theorem exists_busemann_functions_on_cylinder
     rw [hisometry.dist_eq, Real.dist_eq, Real.dist_eq]
     have hneg : -s - -t = -(s - t) := by ring
     rw [hneg, abs_neg]
-  have hplusLip := busemannFunction_lipschitz hisometry
-  have hminusLip := busemannFunction_lipschitz hreverse
+  have hplusLip := Busemann.Ray.busemannFunction_lipschitz hisometry
+  have hminusLip := Busemann.Ray.busemannFunction_lipschitz hreverse
   refine ⟨gamma, hsmooth, hgeo, hzero, hline, ?_⟩
   change Continuous (fun x ↦ ⨅ t : ℝ, (riemannianEDistOf g x (gamma t)).toReal - t) ∧ _
-  have hplus (x : CylinderBusemann.Cyl3) : busemannFunction gamma x =
+  have hplus (x : CylinderBusemann.Cyl3) : Busemann.Ray.busemannFunction gamma x =
       ⨅ t : ℝ, (riemannianEDistOf g x (gamma t)).toReal - t := by
-    simp only [busemannFunction, hdist]
-  have hminus (x : CylinderBusemann.Cyl3) : busemannFunction (fun t : ℝ ↦ gamma (-t)) x =
+    simp only [Busemann.Ray.busemannFunction, hdist]
+  have hminus (x : CylinderBusemann.Cyl3) : Busemann.Ray.busemannFunction (fun t : ℝ ↦ gamma (-t)) x =
       ⨅ t : ℝ, (riemannianEDistOf g x (gamma (-t))).toReal - t := by
-    simp only [busemannFunction, hdist]
+    simp only [Busemann.Ray.busemannFunction, hdist]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simpa only [funext hplus] using hplusLip.continuous
   · simpa only [funext hminus] using hminusLip.continuous
@@ -104,16 +104,16 @@ theorem exists_busemann_functions_on_cylinder
     simpa only [Real.dist_eq, NNReal.coe_one, one_mul, hminus, hdist] using
       hminusLip.dist_le_mul x y
   · intro x
-    simpa only [hdist, hplus] using busemannFunction_tendsto hisometry x
+    simpa only [hdist, hplus] using Busemann.Ray.busemannFunction_tendsto hisometry x
   · intro x
-    simpa only [hdist, hminus] using busemannFunction_tendsto hreverse x
+    simpa only [hdist, hminus] using Busemann.Ray.busemannFunction_tendsto hreverse x
   · intro s
     constructor
-    · simpa only [hplus] using busemannFunction_apply_line hisometry s
-    · simpa only [hminus] using busemannFunction_reverse_apply_line hisometry s
+    · simpa only [hplus] using Busemann.Ray.busemannFunction_apply_line hisometry s
+    · simpa only [hminus] using Busemann.Ray.busemannFunction_reverse_apply_line hisometry s
   · intro x
-    simpa only [hplus, hminus] using busemannFunction_add_reverse_nonneg hisometry x
+    simpa only [hplus, hminus] using Busemann.Ray.busemannFunction_add_reverse_nonneg hisometry x
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end

@@ -14,16 +14,15 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-theorem eventually_mem_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem eventually_mem_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) {w : ℕ → W}
     (hw : Tendsto (fun n => (w n : UniformSpace.Completion W)) atTop (𝓝 H.endpoint))
     (i : ℕ) : ∀ᶠ n in atTop, w n ∈ H.subend i := by
@@ -31,7 +30,7 @@ theorem eventually_mem_subend (g : SmoothRiemannianMetric Topology.Manifold.Thre
   have hnear := hw.eventually (Metric.ball_mem_nhds H.endpoint hdelta)
   exact hnear.mono (fun n hn => hball (w n) hn)
 
-theorem exists_sphere_point_near_endpoint (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem exists_sphere_point_near_endpoint (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (x : W) {rho : ℝ} (hrho : 0 ≤ rho)
     (hr : rho < dist (x : UniformSpace.Completion W) H.endpoint) :
     ∃ y : W, dist x y = rho ∧
@@ -44,7 +43,7 @@ theorem exists_sphere_point_near_endpoint (g : SmoothRiemannianMetric Topology.M
 variable [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -128,7 +127,7 @@ theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric To
   rw [UniformSpace.Completion.dist_eq] at htri
   linarith
 
-theorem exists_subradial_minimizer (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem exists_subradial_minimizer (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -136,7 +135,7 @@ theorem exists_subradial_minimizer (g : SmoothRiemannianMetric Topology.Manifold
       ∃ R : ℝ, dist x y < R ∧ R < dist (x : UniformSpace.Completion W) H.endpoint ∧
         IsCompact (Metric.closedBall x R) ∧
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ Metric.closedBall x R) ∧
           metricPathELength g gamma 0 1 = ENNReal.ofReal (dist x y) ∧
           ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
@@ -154,4 +153,4 @@ theorem exists_subradial_minimizer (g : SmoothRiemannianMetric Topology.Manifold
       (fun x y => (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm) hK hxyR
   exact ⟨R, hxyR, hR, hK, gamma, hstart, hend, hsmooth, hmem, hlength, hsub⟩
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

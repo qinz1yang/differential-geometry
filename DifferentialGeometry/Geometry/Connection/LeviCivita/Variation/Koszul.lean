@@ -23,17 +23,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 noncomputable def covGradTensorAt
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) :
-    Tensor0SBundle.Tensor0SSpace 3 I x :=
-  Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Tensor0SSpace 3 I x :=
+  TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     2 (leviCivitaConnection (I := I) g) S x
 
 noncomputable def koszulCovGradRaw
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) :
-    Tensor0SBundle.Tensor0SSpace 3 I x :=
+    TensorField.Tensor0SSpace 3 I x :=
   (1 / 2 : ℝ) •
     ((covGradTensorAt (I := I) (M := M) g S x).domDomCongr
         (Equiv.swap (0 : Fin 3) 2)
@@ -48,7 +48,7 @@ private lemma vec3_update_two {F : Type*} (a b c z : F) :
 
 theorem koszulCovGradRaw_apply
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) (a b c : TangentSpace I x) :
     koszulCovGradRaw (I := I) (M := M) g S x ![c, a, b] =
       (1 / 2 : ℝ) *
@@ -68,16 +68,16 @@ theorem koszulCovGradRaw_apply
       ((Equiv.swap (1 : Fin 3) 2) i)) = ![c, b, a] := by
     funext i
     fin_cases i <;> rfl
-  simp only [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.domDomCongr_apply,
+  simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.domDomCongr_apply,
     smul_apply, add_apply, sub_apply, smul_eq_mul, e1, e2, e3]
 
 noncomputable def linearizedKoszulCovec
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) (u ζ : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] ℝ :=
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-  let A := Tensor0SBundle.Tensor0SSpace.toModel
+  let A := TensorField.Tensor0SSpace.toModel
     (covGradTensorAt (I := I) (M := M) g S x)
   (1 / 2 : ℝ) •
     (((A.toContinuousLinearMap ![e ζ, e u, 0] 2).toLinearMap
@@ -87,7 +87,7 @@ noncomputable def linearizedKoszulCovec
 
 theorem linearizedKoszulCovec_apply
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) (u ζ c : TangentSpace I x) :
     linearizedKoszulCovec (I := I) (M := M) g S x u ζ c =
       (1 / 2 : ℝ) *
@@ -111,13 +111,13 @@ theorem linearizedKoszulCovec_apply
       (covGradTensorAt (I := I) (M := M) g S x ![ζ, u, c] +
         covGradTensorAt (I := I) (M := M) g S x ![u, ζ, c] -
         covGradTensorAt (I := I) (M := M) g S x ![c, ζ, u])
-  simp only [Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-    Tensor0SBundle.Tensor0SSpace.eval_eq]
+  simp only [TensorField.Tensor0SSpace.toModel_apply_tangent,
+    TensorField.Tensor0SSpace.eval_eq]
   ring
 
 theorem koszulCovariantDerivative_eq_linearizedKoszulCovec
     (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (S : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) (a b c : TangentSpace I x) :
     koszulCovGradRaw (I := I) (M := M) g S x ![c, a, b] =
       linearizedKoszulCovec (I := I) (M := M) g S x a b c := by

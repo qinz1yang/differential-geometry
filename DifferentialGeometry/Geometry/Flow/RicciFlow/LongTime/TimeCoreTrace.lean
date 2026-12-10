@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -19,14 +18,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem seed_half_window_good_of_time_core
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
         (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -59,14 +58,14 @@ theorem seed_half_window_good_of_time_core
     v hav hvt hhalf y hy (hthreshold.trans hR)
 
 theorem seed_trace_scalar_le_two_mul_of_time_core
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
         (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -108,19 +107,19 @@ theorem seed_trace_scalar_le_two_mul_of_time_core
     (hfoot v hav hvt hage htop hR) (hQM.trans_lt hR).le
   exact hwindow.2 hage htop
 
-theorem seed_half_window_good_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_half_window_good_of_selected {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-      let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
         (r : ℕ → ℝ), (∀ k, 0 < r k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tn k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tn k : ℝ)) →
         (∀ k, hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤
-          ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - r k ^ 2) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -151,7 +150,7 @@ theorem seed_half_window_good_of_selected {P : OrientedThreeStage.{u}} {g : P.Me
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
         (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)

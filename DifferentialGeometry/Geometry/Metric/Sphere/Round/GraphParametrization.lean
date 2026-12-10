@@ -88,7 +88,7 @@ theorem fderiv_sphereGraphMap_apply (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
 section GraphGram
 
 noncomputable def chartModelBasisTwo : Module.Basis (Fin 2) ℝ E2 :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2).reindex
+  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2).reindex
     (finCongr (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)))
 
 noncomputable def sphereGraphGram : Matrix (Fin 2) (Fin 2) ℝ :=

@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Curvature.DimensionThree
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
@@ -45,17 +45,17 @@ theorem fixedHamiltonIvey_negative_bound {a R ν K D : ℝ} (hD : 0 < D) (hK : 0
   exact (not_lt_of_ge (hprod.trans (hb.trans hR))) hlt
 
 theorem sectional_of_fixedHamiltonIvey_small_scale
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (gm : SmoothRiemannianMetric ThreeModel M) (x : M)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    (gm : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M)
     {a K r : ℝ} (hr : 0 < r) (hK : 0 ≤ K)
     (hlarge : Real.exp (K + 4) * r ^ 2 ≤ a)
     (hreg : InFixedHamiltonIveyRegion gm a x)
     (hR : metricScalarAt gm x ≤ K / r ^ 2) :
     SectionalBoundedBelowAt gm x (-(r ^ 2)⁻¹) := by
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
   have := fixedHamiltonIvey_negative_bound (by positivity : 0 < r ^ 2) hK hlarge
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm a x).mp hreg) hR
@@ -80,7 +80,7 @@ theorem exists_fixedHamiltonIvey_scale (K : ℝ) :
     _ = t := by rw [← mul_assoc, ← Real.exp_add]; simp
 
 theorem slice_history_mem_fixedHamiltonIveyRegion
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, InFixedHamiltonIveyRegion (s.history.stageMetric (s.history.activeStage v) v)
@@ -104,14 +104,14 @@ theorem slice_history_mem_fixedHamiltonIveyRegion
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
+    refine (EventData.ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v) x)
     (Hp.pinching v hv0)
 
 theorem slice_history_sectional_of_scalar
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {K : ℝ} (hK : 0 ≤ K) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) s.history.horizon) (x : (s.history.stageAt v).Carrier) (r : ℝ),

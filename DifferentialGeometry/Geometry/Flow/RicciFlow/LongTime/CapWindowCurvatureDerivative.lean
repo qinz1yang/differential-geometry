@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelI
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -19,47 +18,45 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private theorem window_inclusion_isSmoothEmbedding_S64 {D D' : ℝ} (hDD : D ≤ D') :
-    IsSmoothEmbedding ThreeModel ThreeModel ∞
+    IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞
       (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow D' from by
+        (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' from by
           intro x hx
           change ‖x‖ < D' + 1
           change ‖x‖ < D + 1 at hx
           linarith only [hx, hDD])) := by
   let inc := TopologicalSpace.Opens.inclusion
-    (show standardCapWindow D ≤ standardCapWindow D' from
+    (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' from
       by
           intro x hx
           change ‖x‖ < D' + 1
           change ‖x‖ < D + 1 at hx
           linarith only [hx, hDD])
-  have hc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
+  have hc : ContMDiff Background.ThreeModel Background.ThreeModel ∞ inc := contMDiff_inclusion _
   have hl := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
     inc hc (fun x => by rw [mfderiv_opens_incl]; exact fun v w h => h) rfl
   apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hl
   intro x y h
-  exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
+  exact Subtype.ext (congrArg (fun z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' => z.val) h)
 
 theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hcompat : compatibleUpgradedCapRecords Hp) :
     ∀ Ctime : ℝ≥0, hasUniformScalarTimeDerivativeBound Hp Ctime → ∃ θ : ℝ, 0 < θ ∧
-    ∀ Dcap C0 : ℝ, StandardCap.transitionEnd < Dcap → 0 < C0 → ∀ K : ℕ, ∃ (B : ℕ → ℝ) (T : ℝ),
+    ∀ Dcap C0 : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap → 0 < C0 → ∀ K : ℕ, ∃ (B : ℕ → ℝ) (T : ℝ),
     ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ T₀ : ℝ, T ≤ T₀ → T₀ ≤ s.time →
     ∀ (p : CutoffParameters)
       (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -76,7 +73,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
           (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
             (Fin.last (sliceHistory F s).eventCount) hl y)
           (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-          (x : standardCapWindow p.modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
           B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
             s.time - (sliceHistory F s).time j.succ ≤
               θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -189,19 +186,19 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
     change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
     rw [sliceSlab_metric_time F s]
     rfl
-  let z : standardCapWindow (32 * (Dcap + 1) + 1) := ⟨x.val, by
+  let z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dcap + 1) + 1) := ⟨x.val, by
     change ‖x.val‖ < 32 * (Dcap + 1) + 1 + 1; linarith only [hxr, hDcap1]⟩
   have hDD : 32 * (Dcap + 1) + 1 ≤ 32 * (Dcap + 1) + 1 + 1 := le_add_of_nonneg_right zero_le_one
-  have hsub : standardCapWindow (32 * (Dcap + 1) + 1 + 1) ≤ standardCapWindow p.modelRadius := by
+  have hsub : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dcap + 1) + 1 + 1) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius := by
     intro y hy
     change ‖y‖ < p.modelRadius + 1
     change ‖y‖ < 32 * (Dcap + 1) + 1 + 1 + 1 at hy
     linarith only [hy, hD]
   let Jbig := (R.static b).window ∘ TopologicalSpace.Opens.inclusion hsub
-  have hJbig : IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig :=
+  have hJbig : IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞ Jbig :=
     (R.static b).window_smooth.comp (window_inclusion_isSmoothEmbedding_S64 hD) (by simp)
   have hA : B.point j.succ le_rfl hl = Jbig (TopologicalSpace.Opens.inclusion
-      (show standardCapWindow (32 * (Dcap + 1) + 1) ≤ standardCapWindow (32 * (Dcap + 1) + 1 + 1) from
+      (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dcap + 1) + 1) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dcap + 1) + 1 + 1) from
         fun y hy => by
           change ‖y‖ < 32 * (Dcap + 1) + 1 + 1 + 1
           change ‖y‖ < 32 * (Dcap + 1) + 1 + 1 at hy
@@ -246,8 +243,8 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
   have hlow : q / 4 ≤ metricScalarAt s.metric y := by
     let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
     let x'' : U := ⟨y, hyG⟩
-    have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
-    have e0 := metricScalarAt_restrictOpen (I := ThreeModel) (M := s.stage.Carrier) s.metric U x''
+    have : IsManifold Background.ThreeModel 1 U := IsManifold.of_le (I := Background.ThreeModel) (n := ∞) (by decide)
+    have e0 := metricScalarAt_restrictOpen (I := Background.ThreeModel) (M := s.stage.Carrier) s.metric U x''
     rw [Function.comp_apply, hΞx, hLm] at hlow0
     exact hlow0.trans_eq e0
   obtain ⟨Ξ', hΞprops'⟩ :=
@@ -263,7 +260,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
   rw [hΞx', hLm] at hjet
   let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
   have e1 := curvDerivNormSq_restrictOpen (M := s.stage.Carrier) s.metric U k ⟨y, hyG⟩
-  have hjet' : CheegerGromovCompactness.curvDerivNormSq k s.metric y ≤ q ^ (k + 2) * B_K :=
+  have hjet' : CurvatureOperator.Derivatives.curvDerivNormSq k s.metric y ≤ q ^ (k + 2) * B_K :=
     e1.symm.le.trans hjet
   exact curvatureDerivativeNorm_le_of_capJets s.metric y k q ρ C0 B_K hq hρ hC0
     (zero_le_one.trans hBK) hjet' (capScale_le_of_scalar hlow hZ0)

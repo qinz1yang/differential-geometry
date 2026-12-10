@@ -16,14 +16,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Geometry.TensorField.BundleTrivialization
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -74,9 +73,9 @@ theorem chartJ_wrapped_centre_eq
   ext v
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry
 
 end

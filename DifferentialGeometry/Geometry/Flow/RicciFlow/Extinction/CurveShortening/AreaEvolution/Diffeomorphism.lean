@@ -14,7 +14,6 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -24,13 +23,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
 
 theorem exists_ricciBackground_pullback [I.Boundaryless] [CompactSpace A]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) :
     ∃ B' : RicciBackground (I := 𝓘(ℝ, E)) (M := A) D a b,
-      B'.family = (SolutionFamily.pullback (show SolutionFamily (I := I) (M := M) from B.family)
+      B'.family = (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback (show DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) from B.family)
         Φ.symm) := by
-  let S : SolutionFamily (I := I) (M := M) := B.family
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := B.family
   obtain ⟨B', hB', _⟩ := rfs_csf_background (S.pullback Φ.symm)
     (IsSolutionOn.pullback S B.equation Φ.symm) B.lt B.regular
   exact ⟨B', hB'⟩

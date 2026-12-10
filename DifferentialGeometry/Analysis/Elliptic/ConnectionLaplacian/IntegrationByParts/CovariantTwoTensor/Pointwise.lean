@@ -7,14 +7,13 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices
   lowerAllUpperIndices_apply modelInnerAt modelInnerAt_apply tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -22,10 +21,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -99,7 +96,7 @@ theorem tensorCovDerivPointwiseInner_eq_lowered_orthoFrame_diag_sum_two
     (T v : SmoothCcTensor g 0 2) (b : M)
     (B : Fin (Module.finrank ℝ E) → Π y : M, TangentSpace I y)
     (hB_orth : ∀ i j, g.inner b (B i b) (B j b) = if i = j then (1 : ℝ) else 0) :
-    tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b =
+    Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b =
       ∑ i : Fin (Module.finrank ℝ E),
         covariantTensorInnerPointwise (I := I) (M := M) (0 + 2) g b
           (Tensor0SSpace.toModel
@@ -154,7 +151,7 @@ theorem tensorCovDerivPointwiseInner_eq_lowered_orthoFrame_diag_sum_two
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply,
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
     exact hB_orth i j
-  rw [tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
+  rw [Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
     (I := I) (M := M) g 0 2 T v b frame hframe_orth]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe_eq i]

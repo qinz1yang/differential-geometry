@@ -12,11 +12,11 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 section Curve
 
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.Defs
 
 universe u uE uH
 
@@ -24,12 +24,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
-variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-variable {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 variable {subseq : ℕ → ℕ}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
+theorem tendstoUniformlyOn_inner_lVelocity
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -81,16 +81,16 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
   filter_upwards [eventually_ge_atTop k₀] with k hk
   intro s hs
   have h := hk₀ k hk (T - s) (hback hs) 0 le_rfl (alpha s) ⟨s, hs, rfl⟩
-  have hn : 0 ≤ metricDerivNorm 0
+  have hn : 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0
       (gSeqExt (I := I) Φ R bf hsrc (co.φ k) (T - s))
       (co.gInf (T - s)) R (alpha s) := Real.sqrt_nonneg _
   simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using h
 
-theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem tendstoUniformlyOn_inner_lVelocity_map
+    {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X P subseq)
+    (Phi : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
@@ -149,12 +149,12 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
     bf.grow_subset (co.φ k) hgrow
   obtain ⟨W, _hWopen, hgrowW, hWone⟩ := bf.chi_one (co.φ k)
   have hchi : bf.chi (co.φ k) (alpha s) = 1 := hWone _ (hgrowW hgrow)
-  let : TopologicalSpace (SourceDomain (I := I) Phi (co.φ k)) :=
-    sourceDomTop (I := I) Phi (co.φ k)
-  let : ChartedSpace H (SourceDomain (I := I) Phi (co.φ k)) :=
-    sourceDomCharted (I := I) Phi (co.φ k)
-  let : IsManifold I ∞ (SourceDomain (I := I) Phi (co.φ k)) :=
-    sourceDomSmooth (I := I) Phi (co.φ k)
+  let : TopologicalSpace (Foundations.SourceDomain (I := I) Phi (co.φ k)) :=
+    Foundations.sourceDomTop (I := I) Phi (co.φ k)
+  let : ChartedSpace H (Foundations.SourceDomain (I := I) Phi (co.φ k)) :=
+    Foundations.sourceDomCharted (I := I) Phi (co.φ k)
+  let : IsManifold I ∞ (Foundations.SourceDomain (I := I) Phi (co.φ k)) :=
+    Foundations.sourceDomSmooth (I := I) Phi (co.φ k)
   let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
     (X.term (subseq (co.φ k))).topology
   let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -180,7 +180,7 @@ end Curve
 
 section Energy
 
-open Geometry.Curvature Analysis.Parabolic.TimeSobolev MeasureTheory
+open Analysis.Parabolic.TimeSobolev MeasureTheory
 
 universe u uE uH
 
@@ -188,12 +188,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-variable {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 variable {subseq : ℕ → ℕ}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
+theorem integral_inner_chartGramOp_le_liminf
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
@@ -224,14 +224,14 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
     let : SigmaCompactSpace P.M := P.sigmaCompact
     (∫ r in (0 : ℝ)..L,
       (1 / 2 : ℝ) * inner ℝ
-        (chartGramOp (I := I)
-          ((lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D)
+        (Operator.Family.Gram.chartGramOp (I := I)
+          ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D)
           alpha (tau r, uLim.toFun r) (uLim.deriv r))
         (uLim.deriv r)) ≤
       liminf (fun n ↦ ∫ r in (0 : ℝ)..L,
         (1 / 2 : ℝ) * inner ℝ
-          (chartGramOp (I := I)
-            ((lcMetricFamily (I := I) (M := P.M)
+          (Operator.Family.Gram.chartGramOp (I := I)
+            ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M)
               (fun t ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ n) t)).restrict X.D)
             alpha (tau r, (u n).toFun r) ((u n).deriv r))
           ((u n).deriv r)) atTop := by classical
@@ -240,16 +240,16 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let GSeq : ℕ → MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun n ↦
-    (lcMetricFamily (I := I) (M := P.M)
+  let GSeq : ℕ → DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun n ↦
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M)
       (fun t ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ n) t)).restrict X.D
-  let GInf : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
-    (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
+  let GInf : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
   let A : ℕ → ℝ → E →L[ℝ] E := fun n r ↦
-    (1 / 2 : ℝ) • chartGramOp (I := I) (GSeq n) alpha
+    (1 / 2 : ℝ) • Operator.Family.Gram.chartGramOp (I := I) (GSeq n) alpha
       (tau r, (u n).toFun r)
   let ALim : ℝ → E →L[ℝ] E := fun r ↦
-    (1 / 2 : ℝ) • chartGramOp (I := I) GInf alpha
+    (1 / 2 : ℝ) • Operator.Family.Gram.chartGramOp (I := I) GInf alpha
       (tau r, uLim.toFun r)
   have hpair (n : ℕ) : ContinuousOn
       (fun r ↦ (tau r, (u n).toFun r)) (Icc (0 : ℝ) L) :=
@@ -262,16 +262,16 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
       (co.φ n) alpha hKchart).comp (hpair n) fun r hr ↦
         ⟨hcarrier (htau hr), huK n ⟨r, hr⟩⟩
     exact h.fun_const_smul (1 / 2 : ℝ)
-  have hGInfCont : ContinuousOn (chartGramOp (I := I) GInf alpha) (Icc beta psi ×ˢ K) :=
+  have hGInfCont : ContinuousOn (Operator.Family.Gram.chartGramOp (I := I) GInf alpha) (Icc beta psi ×ˢ K) :=
     co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier
   have hALimCont : ContinuousOn ALim (Icc (0 : ℝ) L) := by
     have h := hGInfCont.comp hpairLim fun r hr => ⟨htau hr, huLimK ⟨r, hr⟩⟩
     exact h.fun_const_smul (1 / 2 : ℝ)
   have hGramUnif : TendstoUniformly
       (fun n (r : Icc (0 : ℝ) L) ↦
-        chartGramOp (I := I) (GSeq n) alpha
+        Operator.Family.Gram.chartGramOp (I := I) (GSeq n) alpha
           (tau r.1, (u n).toFun r.1))
-      (fun r ↦ chartGramOp (I := I) GInf alpha
+      (fun r ↦ Operator.Family.Gram.chartGramOp (I := I) GInf alpha
         (tau r.1, uLim.toFun r.1)) atTop := by
     simpa only [GSeq, GInf] using
       (co.tendstoUniformly_chartGramOp Φ R bf hsrc
@@ -287,13 +287,13 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
   have hself : ∀ n, ∀ᵐ r ∂timeMeasure L, IsSelfAdjoint (A n r) := fun n ↦
     Eventually.of_forall fun r ↦ by
       exact (IsSelfAdjoint.all (1 / 2 : ℝ)).smul
-        (chartGramOp_self (I := I) (GSeq n) alpha (tau r, (u n).toFun r))
+        (Operator.Family.Gram.chartGramOp_self (I := I) (GSeq n) alpha (tau r, (u n).toFun r))
   have hpos : ∀ n, ∀ᵐ r ∂timeMeasure L, ∀ x,
       0 ≤ inner ℝ (A n r x) x := fun n ↦ Eventually.of_forall fun r x ↦ by
     dsimp only [A]
     rw [smul_apply, real_inner_smul_left]
     exact mul_nonneg (by norm_num)
-      (chartGramOp_nonneg (I := I) (GSeq n) alpha (tau r, (u n).toFun r) x)
+      (Operator.Family.Gram.chartGramOp_nonneg (I := I) (GSeq n) alpha (tau r, (u n).toFun r) x)
   have h := integral_inner_le_liminf_of_tendstoUniformlyOn A ALim hAcont hALimCont
     hconv hself hpos hL (fun n => (u n).deriv) uLim.deriv hdu
   dsimp only [A, ALim, GSeq, GInf] at h
@@ -301,4 +301,4 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
 
 end Energy
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

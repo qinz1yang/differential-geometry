@@ -13,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -100,7 +99,6 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 theorem unitIntervalCollaredGluing_interiorPiece_target_nonempty :
     (unitIntervalCollaredGluing.interiorPiece

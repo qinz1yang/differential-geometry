@@ -13,13 +13,12 @@ public import DifferentialGeometry.Analysis.Calculus.Conformal.DistanceScaling
 noncomputable section
 
 open Set Filter MeasureTheory Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.BoundaryChartConformal
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary BoundaryTopology
-open MobiusBoundary Horospherical EuclideanBoundary GeodesicFlow BoundaryChartAction
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere GeodesicFlow DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
 
 variable {m : ℕ}
 
@@ -137,4 +136,4 @@ theorem ae_chartEccentricity_conjugacy (g h : IsometryGroup m)
     (isConformalMap_fderiv_chartAction g hchain.1)
     (isConformalMap_fderiv_chartAction h hchain.2.1) hchain.2.2
 
-end DifferentialGeometry.BoundaryChartConformal
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality

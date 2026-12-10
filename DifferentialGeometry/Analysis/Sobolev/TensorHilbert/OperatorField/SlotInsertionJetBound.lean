@@ -10,19 +10,20 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic (integrable_riemannianFiberNormSq_toSection)
-open DifferentialGeometry.Analysis.Spectral (slotExtend riemannianFiberNormSq_iteratedCovGrad_slotExtend_le)
-open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Integration.L2.Tensor (integrable_riemannianFiberNormSq_toSection)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (slotExtend)
+open DifferentialGeometry.Analysis.Spectral (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion (slotInsertEndoCc)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -39,23 +40,23 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
     (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
     covariantJetNormSq (I := I) (M := M) g m
         (slotInsertEndoCc (I := I) (M := M) g 1
-          (symmRaiseEndo (I := I) (M := M) g D)) ≤
+          (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)) ≤
       (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g m D := by
   have h0 :
       covariantJetNormSq (I := I) (M := M) g m
           (slotInsertEndoCc (I := I) (M := M) g 0
-            (symmRaiseEndo (I := I) (M := M) g D)) =
+            (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)) =
         covariantJetNormSq (I := I) (M := M) g m D := by
-    rw [insert_symmRaise_eq (I := I) (M := M) g D]
+    rw [DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.insert_symmRaise_eq (I := I) (M := M) g D]
     calc
       covariantJetNormSq (I := I) (M := M) g m
-          (cometricRaiseSlot0Field (I := I) (M := M) g 0
-            (domDomCongrSection (I := I) g
+          (DifferentialGeometry.Geometry.Operator.Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+            (Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
               (Equiv.swap (0 : Fin 2) 1)
               (ccTensor02Symm (I := I) (M := M) g D))) =
         covariantJetNormSq (I := I) (M := M) g m
-          (domDomCongrSection (I := I) g
+          (Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
             (ccTensor02Symm (I := I) (M := M) g D)) := by
           unfold covariantJetNormSq
@@ -63,7 +64,7 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
           intro q _
           rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g 0
-            (domDomCongrSection (I := I) g
+            (Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
               (Equiv.swap (0 : Fin 2) 1)
               (ccTensor02Symm (I := I) (M := M) g D)) q]
       _ = covariantJetNormSq (I := I) (M := M) g m
@@ -76,7 +77,7 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
           (ccTensor02Symm (I := I) (M := M) g D) q]
       _ = covariantJetNormSq (I := I) (M := M) g m D := by rw [hD]
   have hslot := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 m
-    (symmRaiseEndo (I := I) (M := M) g D)
+    (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)
   rw [h0] at hslot
   simpa only [pow_one] using hslot
 
@@ -85,42 +86,42 @@ private theorem iteratedCovGrad_slotInsertEndoCc_succ_norm_sq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    ‖iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
         (slotInsertEndoCc (I := I) (M := M) g (s + 1) Λ)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) *
-        ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
           (slotInsertEndoCc (I := I) (M := M) g s Λ)‖ ^ 2 := by
   let F : M → ℝ := fun x =>
     (Module.finrank ℝ E : ℝ) *
       riemannianFiberNormSq (I := I) (M := M) g
         (s + 1) ((s + 1) + i) x
-        ((iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
           (slotInsertEndoCc (I := I) (M := M) g s Λ)).toSection x)
   have hF : MeasureTheory.Integrable F
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
     exact (integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g (s + 1) ((s + 1) + i)
-      (iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
         (slotInsertEndoCc (I := I) (M := M) g s Λ))).const_mul _
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g
           (s + 2) ((s + 2) + i) x
-          ((iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
             (slotInsertEndoCc (I := I) (M := M) g (s + 1) Λ)).toSection x) ≤
         F x := by
     intro x
     have heq :
         riemannianFiberNormSq (I := I) (M := M) g
             (s + 2) ((s + 2) + i) x
-            ((iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
               (slotInsertEndoCc (I := I) (M := M) g (s + 1) Λ)).toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g
             (s + 2) ((s + 2) + i) x
-            ((iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
               (slotExtend (I := I) (M := M) g (s + 1) (s + 1)
                 (slotInsertEndoCc (I := I) (M := M) g s Λ))).toSection x) := by
-      rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotInsertEndoCc_succ_eq_reindex_slotExtend
+      rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.slotInsertEndoCc_succ_eq_reindex_slotExtend
         (I := I) (M := M) g s Λ]
       simpa only [Nat.add_assoc] using
         riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
@@ -134,20 +135,20 @@ private theorem iteratedCovGrad_slotInsertEndoCc_succ_norm_sq_le
       riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
         (I := I) (M := M) g (s + 1) (s + 1)
         (slotInsertEndoCc (I := I) (M := M) g s Λ) i x
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (s + 2) ((s + 2) + i)
-    (iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
       (slotInsertEndoCc (I := I) (M := M) g (s + 1) Λ)) F hF hpt
   have hint :
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g
           (s + 1) ((s + 1) + i) x
-          ((iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
             (slotInsertEndoCc (I := I) (M := M) g s Λ)).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
         (slotInsertEndoCc (I := I) (M := M) g s Λ)‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g (s + 1) ((s + 1) + i)]
   dsimp only [F] at hsq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
@@ -166,15 +167,15 @@ theorem covariantJetNormSq_slotInsertEndoCc_succ_le
   unfold covariantJetNormSq
   calc
     ∑ i ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (s + 2) (s + 2) i
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) (s + 2) i
           (slotInsertEndoCc (I := I) (M := M) g (s + 1) Λ)‖ ^ 2 ≤
       ∑ i ∈ Finset.range (m + 1), (Module.finrank ℝ E : ℝ) *
-        ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
           (slotInsertEndoCc (I := I) (M := M) g s Λ)‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => iteratedCovGrad_slotInsertEndoCc_succ_norm_sq_le (I := I) (M := M) g s i Λ
     _ = (Module.finrank ℝ E : ℝ) *
         ∑ i ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
             (slotInsertEndoCc (I := I) (M := M) g s Λ)‖ ^ 2 := by
       rw [Finset.mul_sum]
 

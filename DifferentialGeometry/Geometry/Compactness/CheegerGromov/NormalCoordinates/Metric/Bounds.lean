@@ -13,15 +13,14 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Bundle
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -52,7 +51,7 @@ private local instance : NormedSpace Real (E →L[Real] E →L[Real] E →L[Real
   ContinuousLinearMap.toNormedSpace
 
 def NormalCoordMetricEquivOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (U : Set E) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (U : Set E) :
     Prop :=
   forall z : E, z ∈ U -> forall v : E,
     (1 / 2 : Real) * ‖v‖ ^ 2 <= normalCoordMetric (I := I) Y x z v v ∧
@@ -62,7 +61,7 @@ namespace NormalCoordMetricEquivOn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem coercive
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
     {U : Set E} (h : NormalCoordMetricEquivOn (I := I) Y x U)
     {z : E} (hz : z ∈ U) :
     IsCoercive (normalCoordMetric (I := I) Y x z) := by
@@ -72,7 +71,7 @@ theorem coercive
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sharp_norm_le
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
     {U : Set E} (h : NormalCoordMetricEquivOn (I := I) Y x U)
     {z : E} (hz : z ∈ U) (eta : E →L[Real] Real) :
     ‖(h.coercive hz).sharp eta‖ <= 2 * ‖eta‖ := by
@@ -82,11 +81,11 @@ theorem sharp_norm_le
   norm_num at hbound ⊢
   exact hbound
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem abs_apply_le
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : Y.M}
     {U : Set E} (h : NormalCoordMetricEquivOn (I := I) Y x U)
     {z : E} (hz : z ∈ U) (v w : E) :
     |normalCoordMetric (I := I) Y x z v w| ≤ 2 * ‖v‖ * ‖w‖ := by
@@ -124,13 +123,13 @@ theorem abs_apply_le
 end NormalCoordMetricEquivOn
 
 def NormalCoordMetricDerivBound
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (U : Set E) (p : Nat) (C : Real) : Prop :=
   forall z : E, z ∈ U ->
     ‖iteratedFDeriv Real p (normalCoordMetric (I := I) Y x) z‖ <= C
 
 structure NormalCoordMetricBounds
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
   metricC : Nat -> Real
   metricC_nonneg : forall p : Nat, 0 <= metricC p
   radius : forall k : Nat, (X.obj k).M -> Real
@@ -147,7 +146,7 @@ structure NormalCoordMetricBounds
 namespace NormalCoordMetricBounds
 
 theorem half_le_metricCoerciveConst
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -170,7 +169,7 @@ theorem half_le_metricCoerciveConst
   exact (h.metric_equiv k x 0 h0 v).1
 
 theorem half_le_metric_inner
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -192,7 +191,7 @@ theorem half_le_metric_inner
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fderiv_apply_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {z : E}
     (hz : z ∈ Metric.ball (0 : E) (h.radius k x)) (u v w : E) :
@@ -218,14 +217,14 @@ theorem fderiv_apply_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem koszul_vec_norm_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {z : E}
     (hz : z ∈ Metric.ball (0 : E) (h.radius k x)) (v w : E) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hz)
         (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z) v w‖ ≤
       3 * h.metricC 1 * ‖v‖ * ‖w‖ := by
-  have hraw := MetricKoszul.koszul_vec_norm_le
+  have hraw := Geodesic.Equation.koszul_vec_norm_le
     ((h.metric_equiv k x).coercive hz)
     (c := (1 / 2 : Real)) (by norm_num)
     (fun u ↦ by simpa [pow_two, mul_assoc] using (h.metric_equiv k x z hz u).1)
@@ -238,7 +237,7 @@ theorem koszul_vec_norm_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem koszul_vec_pair_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {z y : E}
     (hz : z ∈ Metric.ball (0 : E) (h.radius k x))
@@ -252,13 +251,13 @@ theorem koszul_vec_pair_le
           fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y) u v w‖ ≤
         (h.metricC 2 * ‖z - y‖) * ‖u‖ * ‖v‖ * ‖w‖)
     (v w : E) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hz)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z) v w -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hy)
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hy)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y) v w‖ ≤
       (6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
-  have hraw := MetricKoszul.koszul_vec_sub_le
+  have hraw := Geodesic.Equation.koszul_vec_sub_le
     ((h.metric_equiv k x).coercive hz)
     ((h.metric_equiv k x).coercive hy)
     (cB := (1 / 2 : Real)) (cC := (1 / 2 : Real))
@@ -273,9 +272,9 @@ theorem koszul_vec_pair_le
   norm_num at hraw
   have hC1 : 0 ≤ h.metricC 1 := h.metricC_nonneg 1
   calc
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hz)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z) v w -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hy)
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hy)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y) v w‖
         ≤ 2 * ((3 / 2 : Real) * (h.metricC 2 * ‖z - y‖) * ‖v‖ * ‖w‖) +
           2 * (‖normalCoordMetric (I := I) (X.obj k) x y -
@@ -347,7 +346,7 @@ private theorem metric_jet_pair_le
 
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_vec_lip_on
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
@@ -364,9 +363,9 @@ theorem koszul_vec_lip_on
     (hz : z ∈ Metric.ball (0 : E) r)
     (hy : y ∈ Metric.ball (0 : E) r)
     (v w : E) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z) v w -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y) v w‖ ≤
       (6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
@@ -406,7 +405,7 @@ theorem koszul_vec_lip_on
 
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_vec_lip_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M)
     (hsub :
@@ -421,9 +420,9 @@ theorem koszul_vec_lip_le
     (hz : z ∈ Metric.ball (0 : E) (h.radius k x))
     (hy : y ∈ Metric.ball (0 : E) (h.radius k x))
     (v w : E) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hz)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z) v w -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hy)
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hy)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y) v w‖ ≤
       (6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
@@ -431,7 +430,7 @@ theorem koszul_vec_lip_le
 
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_accel_lip_on
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
@@ -448,9 +447,9 @@ theorem koszul_accel_lip_on
     (hz : z.1 ∈ Metric.ball (0 : E) r)
     (hy : y.1 ∈ Metric.ball (0 : E) r)
     (hzv : ‖z.2‖ ≤ R) (hyv : ‖y.2‖ ≤ R) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z.1) z.2 z.2 -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y.1) y.2 y.2‖ ≤
       ((6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) * R ^ 2 +
           6 * h.metricC 1 * R) * ‖z - y‖ := by
@@ -458,9 +457,9 @@ theorem koszul_accel_lip_on
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
-  let Kz := MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
+  let Kz := Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz))
     (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z.1)
-  let Ky := MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
+  let Ky := Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hy))
     (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y.1)
   let A : Real := 6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2
   have hA : 0 ≤ A := by
@@ -484,7 +483,7 @@ theorem koszul_accel_lip_on
       _ = A * R ^ 2 * ‖z - y‖ := by ring
   have hvel : ‖Ky z.2 z.2 - Ky y.2 y.2‖ ≤
       6 * h.metricC 1 * R * ‖z - y‖ := by
-    have hraw := MetricKoszul.koszul_vec_diag_le
+    have hraw := Geodesic.Equation.koszul_vec_diag_le
       ((h.metric_equiv k x).coercive (hrMetric hy))
       (c := (1 / 2 : Real)) (by norm_num)
       (fun u ↦ by
@@ -516,7 +515,7 @@ theorem koszul_accel_lip_on
 
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_accel_lip_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M)
     (hsub :
@@ -531,15 +530,15 @@ theorem koszul_accel_lip_le
     (hz : z.1 ∈ Metric.ball (0 : E) (h.radius k x))
     (hy : y.1 ∈ Metric.ball (0 : E) (h.radius k x))
     (hzv : ‖z.2‖ ≤ R) (hyv : ‖y.2‖ ≤ R) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hz)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z.1) z.2 z.2 -
-        MetricKoszul.koszulVec ((h.metric_equiv k x).coercive hy)
+        Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive hy)
           (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) y.1) y.2 y.2‖ ≤
       ((6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) * R ^ 2 +
           6 * h.metricC 1 * R) * ‖z - y‖ := by
   simpa using h.koszul_accel_lip_on k x (fun _ hz' ↦ hz') hsub hR hz hy hzv hyv
 
-def subseq {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+def subseq {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X) (f : Nat -> Nat) :
     NormalCoordMetricBounds (I := I) (X.subseq f) where
   metricC := h.metricC
@@ -550,14 +549,14 @@ def subseq {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     exact h.radius_pos (f k) x
   metric_equiv := by
     intro k x
-    simpa [PointedRiemannianSeq.subseq] using h.metric_equiv (f k) x
+    simpa [CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using h.metric_equiv (f k) x
   metric_deriv := by
     intro k p x
-    simpa [PointedRiemannianSeq.subseq] using h.metric_deriv (f k) p x
+    simpa [CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using h.metric_deriv (f k) p x
 
 end NormalCoordMetricBounds
 
 end RawNormalCoordinates
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

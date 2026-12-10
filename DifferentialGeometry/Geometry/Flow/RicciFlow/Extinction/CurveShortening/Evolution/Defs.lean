@@ -17,12 +17,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -30,21 +26,21 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-namespace CurveMap
 
-end CurveMap
 
-variable {D : RealTimeInterval} {a b s u : ℝ}
 
-def CurveMap.PairingEvolution (B : RicciBackground (I := I) (M := M) D a b)
+
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
+
+def PairingEvolution (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : CurveMap M) : Prop :=
   ∀ x t, t ∈ Icc s u → HasDerivWithinAt
     (fun r => c.normSq B.family.metric (c.X) x r)
     (-2 * c.normSq B.family.metric (c.X) x t * c.q B.family x t) (Icc s u) t
 
-def CurveMap.SpeedEvolution (B : RicciBackground (I := I) (M := M) D a b)
+def SpeedEvolution (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : CurveMap M) : Prop :=
   ∀ x t, t ∈ Icc s u → HasDerivWithinAt (c.speed B.family.metric x)
     (-(c.q B.family x t) * c.speed B.family.metric x t) (Icc s u) t
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

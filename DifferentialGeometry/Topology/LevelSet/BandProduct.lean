@@ -17,7 +17,7 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -79,4 +79,4 @@ theorem exists_embedding_level_of_band_product {P : Type*} [TopologicalSpace P] 
     change e (h.symm (h ⟨q, hq⟩)).1 = e q
     rw [h.symm_apply_apply]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.LevelSet

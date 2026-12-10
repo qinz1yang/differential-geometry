@@ -17,18 +17,18 @@ open scoped Topology ContDiff
 noncomputable section
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace Topology.Covering.UniversalCover
+
+
+
 
 variable {X : Type*} [TopologicalSpace X] [Inhabited X]
   [ConnectedSpace X] [LocallyPathConnectedSpace X]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X]
 
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 theorem uc_sheet_bijection_on_good_U
-    (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
     (U : Set X) (hp : p.1 ∈ U)
     (hUpc : IsPathConnected U)
     (hUloops : ∀ γ : _root_.Path p.1 p.1,
@@ -36,7 +36,7 @@ theorem uc_sheet_bijection_on_good_U
         (⟦γ⟧ : _root_.Path.Homotopic.Quotient p.1 p.1) =
           ⟦_root_.Path.refl p.1⟧) :
     Set.BijOn (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       (basicOpen p U) U := by
   refine ⟨?_, ?_, ?_⟩
   · intro q hq
@@ -108,7 +108,7 @@ private theorem uc_good_nhd_exists (x : X) :
       ∀ γ : _root_.Path x x, (∀ t, γ t ∈ U) →
         (⟦γ⟧ : _root_.Path.Homotopic.Quotient x x) = ⟦_root_.Path.refl x⟧ := by
   obtain ⟨U₀, hU₀nhd, hU₀loops⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace.out
+    DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace.out
       (X := X) x
   obtain ⟨U, ⟨hUopen, hxU, hUpc⟩, hUsub⟩ :=
     (isOpen_isPathConnected_basis x).mem_iff.mp hU₀nhd
@@ -124,7 +124,7 @@ omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnecte
 private theorem uc_sheet_disjoint
     {U : Set X}
     {p₁ p₂ :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X}
+        DifferentialGeometry.Topology.Covering.UniversalCover X}
     (hp₁U : p₁.1 ∈ U) (hp₂U : p₂.1 ∈ U)
     (hp_eq : p₁.1 = p₂.1)
     (hUloops : ∀ γ : _root_.Path p₁.1 p₁.1, (∀ t, γ t ∈ U) →
@@ -188,9 +188,9 @@ private theorem uc_sheet_disjoint
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 private theorem uc_sheet_exhaust
     (x : X) {U : Set X} (hxU : x ∈ U) (hUpc : IsPathConnected U)
-    (q : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    (q : DifferentialGeometry.Topology.Covering.UniversalCover X)
     (hq : q.1 ∈ U) :
-    ∃ (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    ∃ (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
       (_hp_eq : p.1 = x),
       q ∈ basicOpen p U := by
   have hjoined : JoinedIn U x q.1 := hUpc.joinedIn _ hxU _ hq
@@ -207,13 +207,13 @@ private theorem uc_sheet_exhaust
 
 omit [ConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 private theorem uc_sheet_proj_isOpenMap
-    {p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X}
+    {p : DifferentialGeometry.Topology.Covering.UniversalCover X}
     {U : Set X} (hU : IsOpen U)
     {O : Set
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)}
+        (DifferentialGeometry.Topology.Covering.UniversalCover X)}
     (hOopen : IsOpen O) (hOsub : O ⊆ basicOpen p U) :
     IsOpen ((proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X)
         '' O) := by
   rw [isOpen_iff_mem_nhds]
   rintro y ⟨q, hqO, rfl⟩
@@ -239,24 +239,24 @@ private theorem uc_sheet_proj_isOpenMap
 omit [ConnectedSpace X] in
 theorem proj_isCoveringMap :
     IsCoveringMap (proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X) := by
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X) := by
   intro x
   obtain ⟨U, hUopen, hxU, hUpc, hUloops⟩ := uc_good_nhd_exists (X := X) x
   set Fx : Set
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover X) :=
     (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' {x} with hFxdef
   have hp1_eq (p : Fx) : (p.1 : _).1 = x := p.2
   have hp1_mem (p : Fx) : (p.1 : _).1 ∈ U := by rw [hp1_eq p]; exact hxU
   let sheet : Fx → Set
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover X) :=
     fun p => basicOpen p.1 U
   have hsheet_open : ∀ p : Fx, IsOpen (sheet p) := fun p =>
     TopologicalSpace.GenerateOpen.basic _ ⟨p.1, U, hUopen, hp1_mem p, rfl⟩
   have hsheet_sub_preU : ∀ p : Fx, sheet p ⊆
       (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X)
         ⁻¹' U := by
     intro p q hq
     obtain ⟨η, hη, _⟩ := hq
@@ -288,7 +288,7 @@ theorem proj_isCoveringMap :
       exact hUloops
     exact uc_sheet_disjoint (hp1_mem p₁) (hp1_mem p₂) heq hloops₁ hne
   have hsheet_exhaust : ∀ q ∈ (proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U, ∃ p : Fx, q ∈ sheet p := by
     intro q hq
     obtain ⟨p, hp_eq, hqsheet⟩ := uc_sheet_exhaust (X := X) x hxU hUpc q hq
@@ -332,7 +332,7 @@ theorem proj_isCoveringMap :
   refine ⟨hFx_disc, U, hxU, hUopen, hUopen.preimage proj_continuous, ?_⟩
   classical
   let theSheet : ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) → Fx := fun q => (hsheet_exhaust q.1 q.2).choose
   have htheSheet_mem : ∀ q, q.1 ∈ sheet (theSheet q) := fun q =>
     (hsheet_exhaust q.1 q.2).choose_spec
@@ -346,7 +346,7 @@ theorem proj_isCoveringMap :
     rw [hdisj] at hmem
     exact hmem
   let theInv : (U × Fx) → ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) := fun yp =>
     ⟨(hsheet_surj yp.2 yp.1.2).choose, by
       have := (hsheet_surj yp.2 yp.1.2).choose_spec.1
@@ -356,11 +356,11 @@ theorem proj_isCoveringMap :
   have htheInv_proj : ∀ yp, proj (theInv yp).1 = yp.1.1 := fun yp =>
     (hsheet_surj yp.2 yp.1.2).choose_spec.2
   let fwd : ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) → (U × Fx) :=
     fun q => (⟨q.1.1, q.2⟩, theSheet q)
   let inv : (U × Fx) → ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) := theInv
   have h_left_inv : ∀ q, inv (fwd q) = q := by
     intro q
@@ -388,7 +388,7 @@ theorem proj_isCoveringMap :
       intro p
       have h_eq : (theSheet ⁻¹' {p} :
           Set ((proj :
-              DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X
+              DifferentialGeometry.Topology.Covering.UniversalCover X
               → X) ⁻¹' U)) =
           Subtype.val ⁻¹' sheet p := by
         ext q
@@ -436,11 +436,11 @@ theorem proj_isCoveringMap :
       exact hW'sub hq'W''.1
     exact hcont
   let eqv : ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) ≃ (U × Fx) :=
   { toFun := fwd, invFun := inv, left_inv := h_left_inv, right_inv := h_right_inv }
   let homeo : ((proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X)
+      DifferentialGeometry.Topology.Covering.UniversalCover X → X)
       ⁻¹' U) ≃ₜ (U × Fx) :=
   { toEquiv := eqv, continuous_toFun := hfwd_cont, continuous_invFun := hinv_cont }
   refine ⟨homeo, ?_⟩
@@ -448,13 +448,13 @@ theorem proj_isCoveringMap :
   rfl
 
 def basePoint :
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X :=
+    DifferentialGeometry.Topology.Covering.UniversalCover X :=
   ⟨(default : X),
     _root_.Path.Homotopic.Quotient.mk (_root_.Path.refl (default : X))⟩
 
 def ucSubpathLift {x : X} (γ : _root_.Path (default : X) x)
     (s : unitInterval) :
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X :=
+    DifferentialGeometry.Topology.Covering.UniversalCover X :=
   ⟨γ s,
     (_root_.Path.Homotopic.Quotient.mk (γ.subpath 0 s)).cast γ.source.symm rfl⟩
 
@@ -533,7 +533,7 @@ theorem uc_subpathLift_zero {x : X} (γ : _root_.Path (default : X) x) :
     ucSubpathLift γ 0 = basePoint := by
   change (⟨γ 0,
       (_root_.Path.Homotopic.Quotient.mk (γ.subpath 0 0)).cast γ.source.symm rfl⟩ :
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) = basePoint
+    DifferentialGeometry.Topology.Covering.UniversalCover X) = basePoint
   have h0 : (γ 0 : X) = default := γ.source
   refine Sigma.ext h0 ?_
   rw [show (basePoint (X := X)).2 =
@@ -551,7 +551,7 @@ theorem uc_subpathLift_one {x : X} (γ : _root_.Path (default : X) x) :
       ⟨x, _root_.Path.Homotopic.Quotient.mk γ⟩ := by
   change (⟨γ 1,
       (_root_.Path.Homotopic.Quotient.mk (γ.subpath 0 1)).cast γ.source.symm rfl⟩ :
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) =
+    DifferentialGeometry.Topology.Covering.UniversalCover X) =
     ⟨x, _root_.Path.Homotopic.Quotient.mk γ⟩
   have h1 : (γ 1 : X) = x := γ.target
   refine Sigma.ext h1 ?_
@@ -567,7 +567,7 @@ theorem uc_subpathLift_proj {x : X} (γ : _root_.Path (default : X) x)
 
 omit [ConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 theorem uc_joined_basePoint
-    (q : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :
+    (q : DifferentialGeometry.Topology.Covering.UniversalCover X) :
     Joined (basePoint (X := X)) q := by
   obtain ⟨x, c⟩ := q
   obtain ⟨γ, rfl⟩ := _root_.Path.Homotopic.Quotient.mk_surjective c
@@ -579,7 +579,7 @@ theorem uc_joined_basePoint
 
 instance pathConnectedSpace :
     PathConnectedSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) where
+      (DifferentialGeometry.Topology.Covering.UniversalCover X) where
   nonempty := ⟨basePoint⟩
   joined x y := (uc_joined_basePoint x).symm.trans (uc_joined_basePoint y)
 
@@ -591,7 +591,7 @@ theorem uc_basePoint_loops_nullhomotopic
   set γX : C(unitInterval, X) :=
     ⟨proj ∘ δ, proj_continuous.comp δ.continuous⟩ with hγXdef
   have hcov : IsCoveringMap
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X) :=
+      (proj : DifferentialGeometry.Topology.Covering.UniversalCover X → X) :=
     UniversalCover.proj_isCoveringMap
   set γ : _root_.Path (default : X) default :=
     { toFun := proj ∘ δ
@@ -607,14 +607,14 @@ theorem uc_basePoint_loops_nullhomotopic
     change proj (δ 0) = proj basePoint
     rw [δ.source]
   have hδlift : (⟨δ, δ.continuous⟩ : C(unitInterval,
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)) =
+      DifferentialGeometry.Topology.Covering.UniversalCover X)) =
       hcov.liftPath γX basePoint hγX0 := by
     rw [hcov.eq_liftPath_iff']
     refine ⟨?_, ?_⟩
     · ext t; rfl
     · exact δ.source
   have hSlift : (⟨ucSubpathLift γ, uc_subpathLift_continuous γ⟩ : C(unitInterval,
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)) =
+      DifferentialGeometry.Topology.Covering.UniversalCover X)) =
       hcov.liftPath γX basePoint hγX0 := by
     rw [hcov.eq_liftPath_iff']
     refine ⟨?_, ?_⟩
@@ -623,13 +623,13 @@ theorem uc_basePoint_loops_nullhomotopic
       exact uc_subpathLift_proj γ t
     · exact uc_subpathLift_zero γ
   have hδeq : (δ : unitInterval →
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) =
+      DifferentialGeometry.Topology.Covering.UniversalCover X) =
       ucSubpathLift γ := by
     have := hδlift.trans hSlift.symm
     exact congrArg (fun f : C(unitInterval, _) => (f : unitInterval → _)) this
   have hend : (basePoint (X := X)) =
       (⟨default, _root_.Path.Homotopic.Quotient.mk γ⟩ :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) := by
+        DifferentialGeometry.Topology.Covering.UniversalCover X) := by
     have h1 : δ 1 = ucSubpathLift γ 1 := congrFun hδeq 1
     rw [uc_subpathLift_one] at h1
     rw [← h1, δ.target]
@@ -657,7 +657,7 @@ theorem uc_basePoint_loops_nullhomotopic
 
 instance simplyConnectedSpace :
     SimplyConnectedSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover X) := by
   rw [simply_connected_iff_loops_nullhomotopic]
   refine ⟨inferInstance, fun e γ => ?_⟩
   set β : _root_.Path (basePoint (X := X)) e := (uc_joined_basePoint e).somePath with hβ
@@ -693,10 +693,10 @@ instance simplyConnectedSpace :
           rw [_root_.Path.Homotopic.Quotient.trans_refl,
             _root_.Path.Homotopic.Quotient.symm_trans]
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
+
+
+
+end Topology.Covering.UniversalCover
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Topology
@@ -705,20 +705,20 @@ universe u
 
 theorem exists_universal_cover (X : Type u) [TopologicalSpace X] [ConnectedSpace X]
     [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X] :
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X] :
     ∃ (U : Type u) (_ : TopologicalSpace U) (_ : PathConnectedSpace U)
       (_ : SimplyConnectedSpace U) (p : U → X), IsCoveringMap p := by
   let i : Inhabited X := Classical.inhabited_of_nonempty inferInstance
-  exact ⟨DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X,
+  exact ⟨DifferentialGeometry.Topology.Covering.UniversalCover X,
     inferInstance, inferInstance, inferInstance,
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj,
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj_isCoveringMap⟩
+    DifferentialGeometry.Topology.Covering.UniversalCover.proj,
+    DifferentialGeometry.Topology.Covering.UniversalCover.proj_isCoveringMap⟩
 
 theorem universalCover_proj_surjective_of_pathConnected {X : Type*} [TopologicalSpace X]
     [Inhabited X] [PathConnectedSpace X] :
     Function.Surjective
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj :
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X) :=
   fun x => ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
 
 end DifferentialGeometry.Topology

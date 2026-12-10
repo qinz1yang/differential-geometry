@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
@@ -77,4 +77,4 @@ theorem exists_affineScrew_period (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     rw [← he]
     exact G.pow_mem g.property n
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

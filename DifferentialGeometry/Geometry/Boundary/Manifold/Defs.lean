@@ -14,10 +14,10 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Manifold
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -47,7 +47,7 @@ end BoundaryManifold
 
 namespace BoundaryManifold
 
-variable [hI : HasSmoothBoundary E H I]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 variable [IsManifold I ∞ M]
 
 def boundaryChartSource (x : BoundaryManifold I M) :
@@ -74,7 +74,7 @@ end BoundaryManifold
 
 namespace BoundaryManifold
 
-variable [hI : HasSmoothBoundary E H I]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 variable [IsManifold I ∞ M]
 
 instance instSigmaCompactSpace [SigmaCompactSpace M] :
@@ -86,7 +86,7 @@ instance instSigmaCompactSpace [SigmaCompactSpace M] :
 
 end BoundaryManifold
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Manifold

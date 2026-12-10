@@ -22,7 +22,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -44,7 +44,7 @@ theorem nonempty_annulusCircleCarrier_diffeomorph_torusInterval :
 
 theorem rawPiece_of_torusInterval {W : CompactCarrier.{u}} (P : PieceFold W)
     (e : (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) :
-    ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+    ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
       Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ P.Piece) :=
   ⟨annulusCircleCarrier.{u}, ⟨annulusRawPresentation.{u}⟩,
     ⟨annulusCircleCarrierDiffeomorphTorusInterval.trans e⟩⟩

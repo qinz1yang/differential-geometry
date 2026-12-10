@@ -29,7 +29,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
+  _root_.DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 
 section Package
 
@@ -63,7 +63,7 @@ theorem rankOneParam_package (h1 : finrank ℝ F = 1)
   · rintro (rfl | rfl)
     · rfl
     · rw [hνneg p]
-  · have hs := DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F)
+  · have hs := DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F)
       (V := V)
     exact hs.comp (contMDiff_snd.prodMk (hν.comp contMDiff_fst))
   · rintro (rfl | rfl)
@@ -109,14 +109,14 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     (hνloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj)) :
     ∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x,
       h (ν x).proj =
-        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x := by
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj x := by
   classical
   let q : S2 → RP2 :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
+    DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj
   have hq : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ q :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.isLocalDiffeomorph_proj
+    DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.isLocalDiffeomorph_proj
   have hqs : Surjective q :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.surjective_proj
+    DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.surjective_proj
   let p : S2 → B := fun x => (ν x).proj
   have hps : Surjective p := by
     intro b
@@ -126,7 +126,7 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     exact ⟨x, by simp only [p, hx]⟩
   have hrel : ∀ x y, p x = p y ↔ q x = q y := by
     intro x y
-    rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj_eq_iff]
+    rw [DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj_eq_iff]
     constructor
     · intro h
       exact eq_or_eq_of_proj_eq ν (fun x => -x) h1 hνS hνinj hνneg h.symm

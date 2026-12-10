@@ -61,7 +61,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 section
 
 open Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -70,7 +70,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance instTopologicalSpaceAncientAdditiveDistance : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientAdditiveDistance : ChartedSpace H F.M := F.charted
@@ -89,8 +89,8 @@ private theorem exists_ancientKappa_riemannianEDist_sub_le
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hRnonneg : 0 ≤ R :=
-    (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
-      (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
+    (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
+      (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
   refine ⟨(10 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * R),
     mul_nonneg (by norm_num) (Real.sqrt_nonneg _), ?_⟩
   intro s t hst ht x y
@@ -101,7 +101,7 @@ private theorem exists_ancientKappa_riemannianEDist_sub_le
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric r) z).mpr
     intro n c v w
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator r (hr.2.trans ht) z n c v w
   · intro r hr z
     exact (hR r (hr.2.trans ht) z).2
@@ -112,7 +112,7 @@ section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 open CanonicalNeighborhood
@@ -122,7 +122,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance costUpperTopology : TopologicalSpace F.M := F.topology
 local instance costUpperCharted : ChartedSpace H F.M := F.charted
@@ -139,7 +139,7 @@ private theorem ancient_lCost_le_earlier_distance_sq_div_add
       (riemannianEDistOf (I := I) (F.S.metric (T - r ^ 2)) p q).toReal ^ 2 /
         (2 * r) + 2 * R * r ^ 3 := by
   let : ConnectedSpace F.M := hF.connected
-  have htime (u : ℝ) : T - u ^ 2 ∈ ancientTimeInterval.carrier := by
+  have htime (u : ℝ) : T - u ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     change T - u ^ 2 ≤ 0
     nlinarith [sq_nonneg u]
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (T - r ^ 2)) :=
@@ -192,9 +192,9 @@ end
 section
 
 open Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 open scoped _root_.Manifold ContDiff
 
 private theorem distance_prefix_bound
@@ -228,7 +228,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientDyadicTopology : TopologicalSpace F.M := F.topology
 local instance ancientDyadicCharted : ChartedSpace H F.M := F.charted
@@ -253,8 +253,8 @@ private theorem lCost_le_mul_action_add_of_distance_bound
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   have hR0 : 0 ≤ R :=
-    (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) (alpha 0)).1.trans
-      (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) (alpha 0)).2
+    (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) (alpha 0)).1.trans
+      (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) (alpha 0)).2
   have hpow (j : ℕ) : 1 ≤ (4 : ℝ) ^ j := one_le_pow₀ (by norm_num)
   have hcnonneg : 0 < c := (mul_pos hL (pow_pos (by norm_num) n)).trans hc
   have hsmall_exists :
@@ -375,8 +375,8 @@ private theorem exists_ancientKappa_lCost_shift_le_mul_terminal_add
   obtain ⟨C, hC, hdist⟩ := exists_ancientKappa_riemannianEDist_sub_le F hdim hF
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hR0 : 0 ≤ R :=
-    (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
-      (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
+    (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
+      (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
   refine ⟨2 * (C ^ 2 + R), by positivity, ?_⟩
   intro d L tau n hd hL hdL htau p q
   have htaupos : 0 < tau := lt_of_le_of_lt (sq_nonneg _) htau
@@ -405,7 +405,7 @@ end
 section
 
 open Filter Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -414,7 +414,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance instTopologicalSpaceAncientReducedCostAsymptotics : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientReducedCostAsymptotics : ChartedSpace H F.M := F.charted
@@ -438,7 +438,7 @@ private theorem exists_ancientKappa_lCost_baseTime_mul_add_bounds
     ∃ C T : ℝ, 0 ≤ C ∧ d < T ∧ ∀ tau > T, ∀ p q : F.M,
       lCost F.S (-d) p q (tau - d) ≤ (1 + delta) * lCost F.S 0 p q tau + C ∧
       lCost F.S 0 p q tau ≤ (1 + delta) * lCost F.S (-d) p q (tau - d) + C := by
-  obtain ⟨R, hR, hforward⟩ := exists_ancientKappa_lCost_terminal_le_sqrt_mul_add F hF
+  obtain ⟨R, hR, hforward⟩ := LGeometry.Cost.exists_ancientKappa_lCost_terminal_le_sqrt_mul_add F hF
   obtain ⟨B, hB, hreverse⟩ := exists_ancientKappa_lCost_shift_le_mul_terminal_add F hdim hF
   obtain ⟨n, hn⟩ := exists_nat_gt (16 / delta)
   have hfrac : 16 / (n + 1 : ℝ) ≤ delta := by
@@ -558,7 +558,7 @@ end
 section
 
 open Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -567,7 +567,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance instTopologicalSpaceAncientReducedLengthMultiplicativeComparison : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientReducedLengthMultiplicativeComparison : ChartedSpace H F.M := F.charted

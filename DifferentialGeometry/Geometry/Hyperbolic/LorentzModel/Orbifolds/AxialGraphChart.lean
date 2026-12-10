@@ -12,13 +12,13 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open CuspCrossSections (endStabilizer)
-open AxisGeometry (quotientAxisDistance quotientAxisRadialFlow axisProductDiffeomorph axisOffCore)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (quotientAxisDistance quotientAxisRadialFlow axisProductDiffeomorph axisOffCore)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1)) [DiscreteTopology Γ]
   (ξ η : BoundaryH (m + 1)) (hne : ξ ≠ η)
@@ -28,25 +28,25 @@ local notation "P" => endStabilizer hn Γ (Set.insert ξ (Set.singleton η))
 
 local notation "hP" => axialStabilizer_preserves_pair m Γ ξ η
 
-local instance AxialGraphChart.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
-local instance instMulActionAxialGraphChart : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P
-attribute [local instance] DifferentialGeometry.OrbifoldThinRegions.instDiscreteTopologySubtypePOSuccOfNatNatMemSubgroupEndStabilizerInsertBoundaryHSingleton
+local instance AxialGraphChart.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMaps.subAction hn Γ
+local instance instMulActionAxialGraphChart : MulAction P (HUpper (m + 1)) := EquivariantMaps.subAction hn P
+attribute [local instance] DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.instDiscreteTopologySubtypePOSuccOfNatNatMemSubgroupEndStabilizerInsertBoundaryHSingleton
 local instance instContinuousConstSMulAxialGraphChart : ContinuousConstSMul Γ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 private local instance : ContinuousConstSMul P (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 local instance instProperlyDiscontinuousSMulAxialGraphChart : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction hn Γ
+  Orbifolds.properlyDiscontinuous_subAction hn Γ
     (isDiscrete_iff_discreteTopology.mpr inferInstance)
 private local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction hn P
+  Orbifolds.properlyDiscontinuous_subAction hn P
     ((isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ)).mono
       (show P ≤ Γ from inf_le_left))
 
 variable [IsCancelSMul Γ (HUpper (m + 1))]
 
 local instance instIsCancelSMulAxialGraphChart : IsCancelSMul P (HUpper (m + 1)) :=
-  EquivariantMap.isCancelSMul_subAction hn (show P ≤ Γ from inf_le_left)
+  LorentzModel.isCancelSMul_subAction hn (show P ≤ Γ from inf_le_left)
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
@@ -58,17 +58,17 @@ local notation "S" => {z : QP // R z = Real.arsinh 1}
 local notation "O" => axisOffCore m P ξ η hne hP
 local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
-local notation "j" => EquivariantMap.quotientInclusion («P» := P) (Γ := Γ) hn inf_le_left
+local notation "j" => LorentzModel.quotientInclusion («P» := P) (Γ := Γ) hn inf_le_left
 local notation "d" => axisProductDiffeomorph m P ξ η hne hP
 local notation "a" => Function.uncurry (axialGraphAmbientPoint m Γ ξ η hne)
 
 local instance instChartedSpaceAxialGraphChart : ChartedSpace (Fin m → ℝ) S :=
-  AxisGeometry.axisSectionChartedSpace m P ξ η hne hP
+  Geodesic.axisSectionChartedSpace m P ξ η hne hP
 
-private local instance : IsManifold K ∞ S := AxisGeometry.axisSection_isManifold m P ξ η hne hP
+private local instance : IsManifold K ∞ S := Geodesic.axisSection_isManifold m P ξ η hne hP
 
 theorem isLocalDiffeomorph_axialGraphAmbientPoint : IsLocalDiffeomorph J I ∞ a := by
-  have hj := EquivariantMap.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
+  have hj := LorentzModel.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
   have hval : IsLocalDiffeomorph I I ∞ (Subtype.val : O → QP) :=
     DifferentialGeometry.isLocalDiffeomorph_subtype_val O
   have hprod := DifferentialGeometry.isLocalDiffeomorph_comp (f := (d).symm) hval
@@ -78,16 +78,16 @@ theorem isLocalDiffeomorph_axialGraphAmbientPoint : IsLocalDiffeomorph J I ∞ a
   exact h
 
 omit [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper (m + 1))] in
-theorem offCore_mk (p : HUpper (m + 1)) (hp : p ∉ AxisGeometry.axis ξ η) : πP p ∈ O := by
+theorem offCore_mk (p : HUpper (m + 1)) (hp : p ∉ Geodesic.axis ξ η) : πP p ∈ O := by
   intro haxis
-  have hz := (AxisGeometry.quotientAxisDistance_eq_zero_iff_mem_image_axis m P ξ η hne hP (πP p)).mpr haxis
-  have he : p = AxisGeometry.axisFoot ξ η hne p := dist_eq_zero.mp hz
-  exact hp (he.symm ▸ AxisGeometry.axisFoot_mem ξ η hne p)
+  have hz := (Geodesic.quotientAxisDistance_eq_zero_iff_mem_image_axis m P ξ η hne hP (πP p)).mpr haxis
+  have he : p = Geodesic.axisFoot ξ η hne p := dist_eq_zero.mp hz
+  exact hp (he.symm ▸ Geodesic.axisFoot_mem ξ η hne p)
 
 theorem product_nonempty (hm : 1 ≤ m) : Nonempty (S × ℝ) := by
-  let : Nonempty (HUpper (m + 1)) := ⟨HyperbolicFaithful.basepointH⟩
-  have hdense : Dense (AxisGeometry.axis ξ η)ᶜ :=
-    interior_eq_empty_iff_dense_compl.mp (StratumMaximum.interior_axis_eq_empty (by omega) ξ η)
+  let : Nonempty (HUpper (m + 1)) := ⟨LorentzModel.basepointH⟩
+  have hdense : Dense (Geodesic.axis ξ η)ᶜ :=
+    interior_eq_empty_iff_dense_compl.mp (Orbifolds.interior_axis_eq_empty (by omega) ξ η)
   obtain ⟨p, hp⟩ := hdense.nonempty
   exact ⟨d ⟨πP p, offCore_mk m Γ ξ η hne p hp⟩⟩
 
@@ -125,13 +125,13 @@ def axialGraphChart (hm : 1 ≤ m) (r : ℝ) : OpenPartialHomeomorph (S × ℝ) 
 
 theorem axialGraphChart_target (hm : 1 ≤ m) (r : ℝ) :
     (axialGraphChart m Γ ξ η hne hm r).target =
-      π '' ((AxisGeometry.axis ξ η)ᶜ ∩ interior (thinRegion hn Γ r {ξ, η})) := by
+      π '' ((Geodesic.axis ξ η)ᶜ ∩ interior (thinRegion hn Γ r {ξ, η})) := by
   change a '' (source r) = _
   ext q
   constructor
   · rintro ⟨z, hz, rfl⟩
     obtain ⟨p, hp, he⟩ := hz
-    have hoff : p ∉ AxisGeometry.axis ξ η := by
+    have hoff : p ∉ Geodesic.axis ξ η := by
       intro haxis
       exact ((d).symm z).property ⟨p, haxis, he⟩
     refine ⟨p, ⟨hoff, hp⟩, ?_⟩
@@ -161,7 +161,7 @@ theorem axialGraphPartialDiffeomorph_toOpenPartialHomeomorph (hm : 1 ≤ m) (r :
 
 theorem axialGraphPartialDiffeomorph_target (hm : 1 ≤ m) (r : ℝ) :
     (axialGraphPartialDiffeomorph m Γ ξ η hne hm r).target =
-      π '' ((AxisGeometry.axis ξ η)ᶜ ∩ interior (thinRegion hn Γ r {ξ, η})) :=
+      π '' ((Geodesic.axis ξ η)ᶜ ∩ interior (thinRegion hn Γ r {ξ, η})) :=
   axialGraphChart_target m Γ ξ η hne hm r
 
 @[simp] theorem axialGraphPartialDiffeomorph_apply (hm : 1 ≤ m) (r : ℝ) (z : S × ℝ) :
@@ -173,7 +173,7 @@ theorem axialGraphPartialDiffeomorph_target (hm : 1 ≤ m) (r : ℝ) :
       (axialGraphChart m Γ ξ η hne hm r).symm y := rfl
 
 theorem axialGraphPartialDiffeomorph_symm_apply_mk (hm : 1 ≤ m) (r : ℝ)
-    (p : HUpper (m + 1)) (hoff : p ∉ AxisGeometry.axis ξ η)
+    (p : HUpper (m + 1)) (hoff : p ∉ Geodesic.axis ξ η)
     (hp : p ∈ interior (thinRegion hn Γ r {ξ, η})) :
     (axialGraphPartialDiffeomorph m Γ ξ η hne hm r).symm (π p) =
       d ⟨πP p, offCore_mk m Γ ξ η hne p hoff⟩ := by
@@ -189,4 +189,4 @@ theorem axialGraphPartialDiffeomorph_symm_apply_mk (hm : 1 ≤ m) (r : ℝ)
   rw [← he]
   exact (axialGraphPartialDiffeomorph m Γ ξ η hne hm r).left_inv hs
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

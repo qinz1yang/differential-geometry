@@ -7,14 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 noncomputable section
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -113,11 +112,11 @@ section ReLower
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem traceField_eq_sum {s : ℕ} (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x)) (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (tail : Fin s -> TangentSpace I x) :
     Tensor0SSpace.eval (metricTraceFirstTwoField (I := I) (M := M) g A x) tail =
       ∑ i : Idx, ∑ j : Idx,
@@ -153,23 +152,23 @@ private theorem slot_expand {s : ℕ} {Idx : Type*} [Fintype Idx] {x : M}
         simpa [smul_eq_mul] using h
 
 def reLower (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1) :=
   metricTraceFirstTwoField (I := I) (M := M) (s := s + 1) g₂
-    (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Coordinates.Field.Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) (reLowerPermutationWithTwoInputs s)
-      (tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (∞ : WithTop ℕ∞) T (metricTensorField (I := I) g₁)))
+      (Coordinates.tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (∞ : WithTop ℕ∞) T (MetricCompatibility.Tensor.metricTensorField (I := I) g₁)))
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem reLower_eval (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x)) (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
     (tail : Fin (s + 1) -> TangentSpace I x) :
     Tensor0SSpace.eval (reLower (I := I) g₁ g₂ T x) tail =
       ∑ i : Idx, ∑ j : Idx,
@@ -183,9 +182,9 @@ theorem reLower_eval (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   congr 1
   change Tensor0SSpace.eval
       (Tensor0SSpace.domDomCongr
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) T (metricTensorField (I := I) g₁) x)
+        (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) T (MetricCompatibility.Tensor.metricTensorField (I := I) g₁) x)
         (reLowerPermutationWithTwoInputs s)) _ = _
-  rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval, metricTensorField_eval]
+  rw [Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval, MetricCompatibility.Tensor.metricTensorField_eval]
   congr 1
   · exact congrArg (Tensor0SSpace.eval (T x))
       (funext fun k => reLowerPermutationWithTwoInputs_first_block (I := I) (basis i) (basis j) tail k)
@@ -206,14 +205,14 @@ theorem sharpFlat_eq_raise (g₁ g₂ : SmoothRiemannianMetric I M)
   have hflat : ∀ l : Idx,
       g₂.inner x (sharpFlat (I := I) g₁ g₂ x V) (basis l) = g₁.inner x V (basis l) := by
     intro l
-    have h2 : tangentFlatEquiv (I := I) g₂ x (sharpFlat (I := I) g₁ g₂ x V) =
-        tangentFlatEquiv (I := I) g₁ x V := by
-      change tangentFlatEquiv (I := I) g₂ x
-        ((tangentFlatEquiv (I := I) g₂ x).symm
-          ((tangentFlatEquiv (I := I) g₁ x) V)) = _
-      exact (tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
-    rw [← tangentFlatEquiv_apply (I := I) g₂ x, h2,
-      tangentFlatEquiv_apply (I := I) g₁ x]
+    have h2 : TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x (sharpFlat (I := I) g₁ g₂ x V) =
+        TensorInner.Fiber.tangentFlatEquiv (I := I) g₁ x V := by
+      change TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x
+        ((TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm
+          ((TensorInner.Fiber.tangentFlatEquiv (I := I) g₁ x) V)) = _
+      exact (TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
+    rw [← TensorInner.Fiber.tangentFlatEquiv_apply (I := I) g₂ x, h2,
+      TensorInner.Fiber.tangentFlatEquiv_apply (I := I) g₁ x]
   rw [show (fun l : Idx => g₁.inner x V (basis l)) =
       fun l : Idx => g₂.inner x (sharpFlat (I := I) g₁ g₂ x V) (basis l) from
     (funext fun l => (hflat l).symm)]
@@ -221,7 +220,7 @@ theorem sharpFlat_eq_raise (g₁ g₂ : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem reLower_apply (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
     (x : M) (tail : Fin (s + 1) -> TangentSpace I x) :
     Tensor0SSpace.eval (reLower (I := I) g₁ g₂ T x) tail =
@@ -230,9 +229,9 @@ theorem reLower_apply (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   classical
   set basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) := Module.finBasis Real (TangentSpace I x) with hbasis
-  set gInv := basisInvMetric (I := I) g₂ x basis with hgInv
-  have hinv : MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv :=
-    basisInvMetric_isInverse (I := I) g₂ x basis
+  set gInv := TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g₂ x basis with hgInv
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv :=
+    TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g₂ x basis
   rw [reLower_eval (I := I) g₁ g₂ T basis gInv hinv tail,
     sharpFlat_eq_raise (I := I) g₁ g₂ basis (tail (Fin.last s)), raiseAt_eq,
     slot_expand (I := I) (T x) tail (Fin.last s)
@@ -348,27 +347,27 @@ theorem reLowerPermutationWithThreeInputs_tail_two {s : ℕ} {x : M} (a b : Tang
   exact congrArg u (Fin.ext (by simp))
 
 def reLowerPair (g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (K : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
   metricTraceFirstTwoField (I := I) (M := M) (s := s + 2) g₂
-    (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Coordinates.Field.Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) (reLowerPermutationWithThreeInputs s)
-      (tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (Coordinates.tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (∞ : WithTop ℕ∞) T K))
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem reLowerPair_eval (g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (K : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x)) (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv)
     (u : Fin (s + 2) -> TangentSpace I x) :
     Tensor0SSpace.eval (reLowerPair (I := I) g₂ T K x) u =
       ∑ i : Idx, ∑ j : Idx,
@@ -398,9 +397,9 @@ theorem reLowerPair_eval (g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   apply congrArg (fun r : Real => gInv i j * r)
   change Tensor0SSpace.eval
       (Tensor0SSpace.domDomCongr
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) T K x)
+        (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) T K x)
         (reLowerPermutationWithThreeInputs s)) _ = _
-  rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval]
+  rw [Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
   exact congrArg₂ (fun a b : Real => a * b)
     (congrArg (Tensor0SSpace.eval (T x)) (hfirst (basis i) (basis j)))
     (congrArg (Tensor0SSpace.eval (K x)) (htail (basis i) (basis j)))
@@ -409,13 +408,13 @@ end Pair
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem reLower_eq_trace (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) :
     reLower (I := I) g₁ g₂ T =
       metricTraceFirstTwoField (I := I) (M := M) (s := s + 1) g₂
-        (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (Coordinates.Field.Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (∞ : WithTop ℕ∞) (reLowerPermutationWithTwoInputs s)
-          (tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            (∞ : WithTop ℕ∞) T (metricTensorField (I := I) g₁))) := rfl
+          (Coordinates.tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (∞ : WithTop ℕ∞) T (MetricCompatibility.Tensor.metricTensorField (I := I) g₁))) := rfl
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra

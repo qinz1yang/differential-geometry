@@ -14,7 +14,7 @@ section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {M : Type*} [MetricSpace M]
 
@@ -81,4 +81,4 @@ theorem exists_continuous_level_extension_of_dist_antitone
     · rw [Function.update_of_ne hsm.ne]
       exact ⟨hetaC s ⟨hs.1, hsm⟩, hlevel s ⟨hs.1, hsm⟩⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Analysis.Calculus

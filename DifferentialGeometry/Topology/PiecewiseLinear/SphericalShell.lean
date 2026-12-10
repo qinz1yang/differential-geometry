@@ -130,7 +130,7 @@ theorem IsSphericalShell.simplyConnectedSpace_interior
     (Homeomorph.setCongr (congrArg interior hrange))
   let c : Ioo (0 : ℝ) 1 := ⟨1 / 2, by constructor <;> norm_num⟩
   exact ContinuousMap.HomotopyEquiv.simplyConnectedSpace (e.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex SphereTwo (convex_Ioo 0 1) c))
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex SphereTwo (convex_Ioo 0 1) c))
 
 theorem isSphericalShell_norm_band {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     IsSphericalShell {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ∈ Icc a b}

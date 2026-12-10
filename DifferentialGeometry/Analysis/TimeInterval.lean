@@ -18,9 +18,9 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology Interval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Analysis
 
-namespace RealTimeInterval
+namespace TimeInterval.RealTimeInterval
 
 theorem exists_Icc_regular (D : RealTimeInterval) {t : Real}
     (ht : t ∈ D.regular) :
@@ -366,7 +366,7 @@ theorem eventually_sub_sq_mem_regular_nhds (D : RealTimeInterval) (T a b : Real)
   refine ⟨T - s ^ 2, ⟨s, hs, rfl⟩, ?_⟩
   rw [Metric.mem_ball] at hR
   simpa only [dist_sub_right] using hR
-end RealTimeInterval
+end TimeInterval.RealTimeInterval
 
 
 private theorem not_uniqueDiffWithinAt_singleton_zero :
@@ -396,7 +396,7 @@ private theorem not_uniqueDiffWithinAt_singleton_zero :
   norm_num at h10
 
 theorem derivWithin_closedOpen_inter_Iic_leftEndpoint (f : ℝ → ℝ) {T : ℝ} (hT : 0 < T) :
-    derivWithin f ((RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 = 0 := by
-  rw [RealTimeInterval.closedOpen_carrier_inter_Iic_leftEndpoint hT]
+    derivWithin f ((TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 = 0 := by
+  rw [TimeInterval.RealTimeInterval.closedOpen_carrier_inter_Iic_leftEndpoint hT]
   exact derivWithin_zero_of_not_uniqueDiffWithinAt not_uniqueDiffWithinAt_singleton_zero
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Analysis

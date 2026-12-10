@@ -12,14 +12,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-namespace CheegerGromovCompactness
+
 
 open scoped Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -39,20 +37,20 @@ theorem exists_uniform_iteratedFDeriv_chartGram_le
     (hKsrc : K ⊆ (extChartAt I α).source)
     (r : ℕ) (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ r →
-      MetricCovDerivOrderBoundOn (I := I) K q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) K q (gSeq k) gRef B) :
     ∃ C, 0 ≤ C ∧ ∀ k : ι, ∀ y ∈ K,
       ∀ i j : Fin (Module.finrank Real E),
-        ‖iteratedFDeriv Real r (chartGramOnE (I := I) (gSeq k) α i j)
+        ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
           (extChartAt I α y)‖ ≤ C := by
   have hKchart : K ⊆ (chartAt H α).source := by
     intro y hy
     have hy' : y ∈ (extChartAt I α).source := hKsrc hy
     simpa only [extChartAt_source] using hy'
-  exact chartGram_of_orders (I := I) gRef gSeq α hK hKchart r B
+  exact Compactness.chartGram_of_orders (I := I) gRef gSeq α hK hKchart r B
     (fun k q hq y hy => hbdd k q hq y hy)
 
-end CheegerGromovCompactness
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

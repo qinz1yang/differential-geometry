@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 

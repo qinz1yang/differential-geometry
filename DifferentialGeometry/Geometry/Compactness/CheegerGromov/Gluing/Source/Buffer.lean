@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Comparison
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -16,29 +14,28 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
-open Set Bundle _root_.Manifold
+
+open Set _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-private theorem NormalCoordMetricEquivOn.chart_join_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+private theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.chart_join_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -73,7 +70,7 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
       letI : IsContinuousRiemannianBundle E
           (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
       Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
         (Set.Icc (0 : Real) t)
         ((normalChartAt (I := I) Y.metric c).source ∩
@@ -97,7 +94,7 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
     letI : IsContinuousRiemannianBundle E
         (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     dist (normalChartAt (I := I) Y.metric c x)
         (normalChartAt (I := I) Y.metric c
           (minJoin (I := I) Y.metric hEnorm x y t)) ≤
@@ -121,8 +118,8 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
   let : IsContinuousRiemannianBundle E
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let c' : NormalBallChart (I := I) c := c2RadiusNormalBallChart (I := I) Y c
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let c' : Exponential.NormalBall.NormalBallChart (I := I) c := c2RadiusNormalBallChart (I := I) Y c
   have hc' : c'.MetricEquivOn Y.metric U :=
     (c2_radius_normal_ball_chart_metric_equiv_iff (I := I) Y c U).mpr h
   have hjoin' : Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
@@ -130,12 +127,12 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
     simpa only [c', c2_radius_normal_ball_chart_inv,
       c2_radius_normal_ball_chart_target, normalChartAt_source_eq] using hjoin
   simpa only [c', c2_radius_normal_ball_chart_inv] using
-    NormalBallChart.MetricEquivOn.dist_join_le
+    Exponential.NormalBall.dist_join_le
       (I := I) (M := Y.M) Y.metric hEnorm c' hc' ht hjoin'
 
-theorem NormalCoordMetricEquivOn.ball_core_dist
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_core_dist
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -195,8 +192,8 @@ theorem NormalCoordMetricEquivOn.ball_core_dist
   let : IsContinuousRiemannianBundle E
       (fun x : Y.M ↦ TangentSpace I x) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let : MetricSpace Y.M := HopfRinow.riemMetricSpace (I := I) (M := Y.M)
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let : MetricSpace Y.M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   let chi := normalChartAt (I := I) Y.metric c
   let B := Metric.closedBall z eta
   let K : Set Y.M := chi.symm '' B
@@ -345,9 +342,9 @@ theorem NormalCoordMetricEquivOn.ball_core_dist
       _ ≤ Real.sqrt 2 * (riemannianEDist I (chi.symm z) x).toReal := hfull'
   exact ⟨hxcore, hcoord⟩
 
-theorem NormalCoordMetricEquivOn.ball_subset_symm_image_interior
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_subset_symm_image_interior
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -388,10 +385,10 @@ theorem NormalCoordMetricEquivOn.ball_subset_symm_image_interior
   exact (NormalCoordMetricEquivOn.ball_core_dist Y hcomplete hconn hEnorm
     h hCU hUtgt heta hclosed hrhoeta hx).1
 
-theorem HasSupportedCenterMapConvergence.metric_buffer
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
+theorem Gluing.CenterMap.Convergence.HasSupportedCenterMapConvergence.metric_buffer
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (r : Real) (hr : 0 ≤ r)
     {phi : Nat → Nat} {hphi : StrictMono phi}
     (U : LiveSlot L inp.pack r → Set E)
@@ -399,12 +396,12 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     (aInf : (alpha : LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
     (Jinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
     (Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
     (h : HasSupportedCenterMapConvergence (I := I) inp P L r hr phi hphi U C0 C1
       aInf Jinf Jbarinf)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
@@ -443,7 +440,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
   let : MetricSpace Yzero.M := (P (Lphi.φ 0)).ms
   have hbase : Yzero.basepoint ∈
       Lphi.hatSourceBall inp.decay P r 0 := by
-    rw [NetLimitData.hatSourceBall, Metric.mem_closedBall, dist_self]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall, dist_self]
     exact hr
   obtain ⟨alphaZero, _zZero, _hzZero, _hclosedZero⟩ :=
     hbuffer 0 Yzero.basepoint hbase
@@ -486,7 +483,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     h.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf k alpha
   let c : Y.M := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
   let chi := normalChartAt (I := I) Y.metric c
-  have hequiv : NormalCoordMetricEquivOn (I := I) Y c (U alpha) := by
+  have hequiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y c (U alpha) := by
     intro w hw v
     exact inp.normalBounds.metric_equiv (Lphi.φ k) c w (hUmetric hw) v
   have hUtgt : U alpha ⊆ chi.target := by
@@ -494,11 +491,11 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     have hwBall := hUexp hw
     rw [Metric.mem_ball, dist_zero_right] at hwBall
     change w ∈ (expMapDiffeo (I := I) Y.metric c).source
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric c hwBall
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric c hwBall
   let : RiemannianBundle (fun q : Y.M ↦ TangentSpace I q) := Y.riemBundle (I := I)
-  have hcore := NormalCoordMetricEquivOn.ball_core_dist Y
+  have hcore := NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_core_dist Y
     (hcomplete (Lphi.φ k)) (hconn (Lphi.φ k))
-      (normal_enorm (I := I) Y) hequiv hC0U hUtgt
+      (NormalCoordinates.Phase.normal_enorm (I := I) Y) hequiv hC0U hUtgt
         (heta alpha) hzclosed hrhoeta
   have hcenter : chi.symm z = y := by
     change chi.symm z = y at hzy
@@ -510,7 +507,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     have hxP : dist x y < rho := by
       simpa only [Metric.mem_ball] using hx
     have hdecay : inp.decay.dist (Lphi.φ k) x y < rho := by
-      rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x y]
+      rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x y]
       exact hxP
     have hed : riemannianEDist I x y =
         ENNReal.ofReal (inp.decay.dist (Lphi.φ k) x y) := by
@@ -533,5 +530,5 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
   · intro x hx
     exact (hpoint x hx).2
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

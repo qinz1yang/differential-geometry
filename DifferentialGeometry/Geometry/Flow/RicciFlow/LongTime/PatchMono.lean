@@ -15,7 +15,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem persistentModelPatch_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem persistentModelPatch_mono {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
     {α α' : ℝ → ℝ} {domain domain' : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ}

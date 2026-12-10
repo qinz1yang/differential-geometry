@@ -32,9 +32,8 @@ public import DifferentialGeometry.Analysis.Multilinear.Norm.OperatorNorm
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -44,13 +43,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem contDiffOn_liftMap {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem contDiffOn_liftMap {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {c : CurveMap M} {J : Set ℝ} (hc : c.SmoothOn (I := I) J) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => e.map (c.lift q.1 q.2)) (univ ×ˢ J) :=
   (e.smooth.comp_contMDiffOn hc).contDiffOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem exists_nhds_slice_jet_variation {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem exists_nhds_slice_jet_variation {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a d : ℝ} (had : a < d) {c : CurveMap M} (hc : c.SmoothOn (I := I) (Icc a d))
     (m : ℕ) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc a d) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ t ∈ Icc a d, |t - t₀| < δ → ∀ x ∈ Icc (0 : ℝ) 1,
@@ -89,7 +88,7 @@ theorem exists_nhds_slice_jet_variation {N : ℕ} (e : Width.SmoothLoopEmbedding
   rwa [dist_eq_norm] at this
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem slice_jet_eq_jet_component {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem slice_jet_eq_jet_component {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a d : ℝ} (had : a < d) {c : CurveMap M} (hc : c.SmoothOn (I := I) (Icc a d))
     (m : ℕ) {x t : ℝ} (ht : t ∈ Icc a d) :
     iteratedDeriv m (fun y : ℝ => e.map (c.lift y t)) x =
@@ -101,7 +100,7 @@ theorem slice_jet_eq_jet_component {N : ℕ} (e : Width.SmoothLoopEmbedding (I :
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem continuousOn_iteratedDeriv_embedding {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (d : SmoothImmersion (I := I) (M := M)) (m : ℕ) :
     ContinuousOn (fun x : ℝ => iteratedDeriv m (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x)
       (Icc (0 : ℝ) 1) :=
@@ -109,7 +108,7 @@ theorem continuousOn_iteratedDeriv_embedding {N : ℕ}
     (WithTop.coe_le_coe.mpr le_top)).continuousOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem exists_nhds_slice_jet_close {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem exists_nhds_slice_jet_close {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a d : ℝ} (had : a < d) {P : Type*} [TopologicalSpace P] {c : P → CurveMap M}
     (hc : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a d)) c)
     (hs : ∀ p, (c p).SmoothOn (I := I) (Icc a d))
@@ -190,7 +189,7 @@ theorem exists_nhds_slice_jet_close {N : ℕ} (e : Width.SmoothLoopEmbedding (I 
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem continuousAt_slice_smoothImmersion {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a d : ℝ} (had : a < d) {P : Type*} [TopologicalSpace P] {c : P → CurveMap M}
     (hc : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a d)) c)
     (hs : ∀ p, (c p).SmoothOn (I := I) (Icc a d))
@@ -214,7 +213,7 @@ theorem continuousAt_slice_smoothImmersion {N : ℕ}
           iteratedDeriv m (fun y : ℝ => e.map (c₁.map (y : AddCircle (1 : ℝ)))) x‖)
         (Icc (0 : ℝ) 1) :=
       continuousOn_const.sub (hgbase.sub hgc₁).norm
-    obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Analysis.exists_pos_le_of_continuousOn_pos hgap
+    obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_le_of_continuousOn_pos hgap
       (fun x hx => sub_pos.mpr (hV x hx))
     obtain ⟨O, hO, hOb⟩ := exists_nhds_slice_jet_close e had hc hs m q₀
       (by linarith : 0 < η / 2)
@@ -450,7 +449,7 @@ theorem IsSolutionOn.glue {g : ℝ → SmoothRiemannianMetric I M} {a t₀ T u :
 
 omit [CompleteSpace E] in
 theorem tendsto_slice_of_terminalClosure {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a T : ℝ} (haT : a < T) {g : ℝ → SmoothRiemannianMetric I M}
     {c closed : CurveMap M}
     (hsol : CurveMap.IsSolutionOn (I := I) closed g (Icc a T))
@@ -476,7 +475,7 @@ theorem tendsto_slice_of_terminalClosure {N : ℕ}
         iteratedDeriv m (fun y : ℝ => e.map (d₀.map (y : AddCircle (1 : ℝ)))) x‖)
       (Icc (0 : ℝ) 1) :=
     continuousOn_const.sub (hcontT.sub hcont₀).norm
-  obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Analysis.exists_pos_le_of_continuousOn_pos hgap
+  obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_le_of_continuousOn_pos hgap
     (fun x hx => sub_pos.mpr (hV x hx))
   obtain ⟨δ, hδpos, hδb⟩ := exists_nhds_slice_jet_variation e haT hsol.smooth m
     ⟨haT.le, le_rfl⟩ (by linarith : (0 : ℝ) < η / 2)
@@ -537,12 +536,12 @@ end CurveMap
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M] [nonemptyM : Nonempty M]
   [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] t2M compactM nonemptyM
   hBoundary [SigmaCompactSpace M] in
 theorem smoothCylinderTopology_continuousAt_congr {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J : Set ℝ} {f g : P → CurveMap M} {p : P}
     (h : ∀ p z t, t ∈ J → f p z t = g p z t)
     (hf : @ContinuousAt P (CurveMap M) inferInstance (smoothCylinderTopology e J) f p) :
@@ -586,7 +585,7 @@ theorem smoothCylinderTopology_continuousAt_congr {N : ℕ}
 
 def curveShorteningLocalWindow (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∀ (t₀ : {t : ℝ // t ∈ Ico a b}) (c₀ : SmoothImmersion (I := I) (M := M))
-    (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+    (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
     letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
     ∃ τ > 0, ∃ U : Set ({t : ℝ // t ∈ Ico a b} × SmoothImmersion (I := I) (M := M)),
       IsOpen U ∧ (t₀, c₀) ∈ U ∧
@@ -600,7 +599,7 @@ def curveShorteningLocalWindow (B : SmoothMetricWindow (I := I) (M := M) D a b) 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem exists_extension_of_localWindow
     (B : SmoothMetricWindow (I := I) (M := M) D a b) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {T : ℝ} (haT : a < T) (hTb : T < b) {c : CurveMap M}
     (hc : CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T))
     (hclose : ∃ closed : CurveMap M,
@@ -715,7 +714,7 @@ def curveShorteningUniformLocalWindow
     (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∃ τ > 0, ∀ (t₀ : {t : ℝ // t ∈ Ico a b})
     (c₀ : SmoothImmersion (I := I) (M := M)) (N : ℕ)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
     letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
     ∃ U : Set ({t : ℝ // t ∈ Ico a b} × SmoothImmersion (I := I) (M := M)),
       IsOpen U ∧ (t₀, c₀) ∈ U ∧
@@ -725,21 +724,21 @@ def curveShorteningUniformLocalWindow
             (Icc (p.1.1 : ℝ) (min b ((p.1.1 : ℝ) + τ))) ∧
           ∀ z, solutions p z (p.1.1 : ℝ) = p.1.2.map z
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 noncomputable section
 
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
 private theorem eventually_cylinder_jets_close
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J : Set ℝ} {f : P → CurveMap M} {p : P}
     (hf : @ContinuousAt P (CurveMap M) inferInstance (smoothCylinderTopology e J) f p)
     (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -752,7 +751,7 @@ private theorem eventually_cylinder_jets_close
   exact hf _ ⟨f p, m, ε, hε, rfl⟩ ⟨0, hε, fun z _ => by simp⟩
 
 private theorem continuousAt_cylinder_of_eventually_jets_close
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J : Set ℝ} {f : P → CurveMap M} {p : P}
     (hf : ∀ (m : ℕ) (ε : ℝ), 0 < ε →
       ∀ᶠ q in 𝓝 p, ∃ ρ : ℝ, ρ < ε ∧ ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ J,
@@ -771,7 +770,7 @@ private theorem continuousAt_cylinder_of_eventually_jets_close
     (add_le_add (hδbound z hz) (hρ z hz))
 
 private theorem cylinder_jets_eq_of_restriction
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J K : Set ℝ} (hJK : J ⊆ K) (hJ : UniqueDiffOn ℝ J) (hK : UniqueDiffOn ℝ K)
     {f g : CurveMap M} (hf : f.SmoothOn (I := I) K)
     (heq : ∀ z t, t ∈ J → f z t = g z t)
@@ -784,7 +783,7 @@ private theorem cylinder_jets_eq_of_restriction
   exact smoothCylinderJets_eq_of_eqOn e heq m z hz
 
 theorem smoothCylinderTopology_continuous_mono
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J K : Set ℝ} {f : P → CurveMap M}
     (hJK : J ⊆ K) (hJ : UniqueDiffOn ℝ J) (hK : UniqueDiffOn ℝ K)
     (hf : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e K) f)
@@ -808,7 +807,7 @@ theorem smoothCylinderTopology_continuous_mono
   exact hρbound z ⟨hz.1, hJK hz.2⟩
 
 theorem smoothCylinderTopology_continuous_of_union
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J K : Set ℝ} {f g h : P → CurveMap M}
     (hJ : UniqueDiffOn ℝ J) (hK : UniqueDiffOn ℝ K)
     (hf : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e J) f)
@@ -852,7 +851,7 @@ theorem smoothCylinderTopology_continuous_of_union
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
 
 theorem continuous_solution_family_glue
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {a s t b : ℝ}
     (has : a ≤ s) (hst : s < t) (htb : t < b)
     {g : ℝ → SmoothRiemannianMetric I M} {f h : P → CurveMap M}
@@ -893,20 +892,20 @@ theorem continuous_solution_family_glue
   rw [hcover] at hcont
   exact ⟨hcont, hsol, hleft, fun p z => hleft p z a ⟨le_rfl, has.trans hst.le⟩⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 open Set
 open scoped Pointwise
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private theorem smoothCylinderJets_time_translate {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (c : CurveMap M) (a b s : ℝ) (m : ℕ) (q : ℝ × ℝ) :
     iteratedFDerivWithin ℝ m
         (fun r : ℝ × ℝ => e.map (c.lift r.1 (r.2 + s))) (univ ×ˢ Icc a b) q =
@@ -933,7 +932,7 @@ private theorem smoothCylinderJets_time_translate {N : ℕ}
       (s := univ ×ˢ Icc a b) m ((0, s) : ℝ × ℝ) q)
 
 theorem smoothCylinderTopology_continuous_time_translate {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {f : P → CurveMap M} (a b s : ℝ)
     (hf : @Continuous P (CurveMap M) inferInstance
       (smoothCylinderTopology e (Icc (a + s) (b + s))) f) :
@@ -981,4 +980,4 @@ theorem smoothCylinderTopology_continuous_time_translate {N : ℕ}
     exact hbound (q.1, q.2 + s)
       ⟨hq.1, by constructor <;> linarith [hq.2.1, hq.2.2]⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

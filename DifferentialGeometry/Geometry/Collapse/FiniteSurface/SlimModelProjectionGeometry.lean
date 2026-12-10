@@ -47,10 +47,10 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -69,7 +69,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-  {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+  {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
   {c : SlimChart g hEnorm Δ σ α} {K : ℕ}
@@ -310,14 +310,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -351,7 +351,7 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
         ∀ o : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
@@ -368,7 +368,7 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
           ∃ (S : Finset P.N) (L : P.N → Set E3),
             (∀ x ∈ S, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ P.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((P.j : P.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
                 (chartCoeff P.G x) y ≤ ε) ∧
             ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
@@ -394,7 +394,7 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
     simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using hβ.pow 2
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, -, hbase, hexh, hconv, hdist,
       hcov, -, hor, hsecG, W, mW, w, _hWp, -, e, he, hU⟩ :=
-    exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
+    Compactness.CheegerGromov.Finite.exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
       (Eventually.of_forall fun n => by rw [hball]; exact hvol n)
       (fun R hR => by
         filter_upwards [hL.eventually (eventually_gt_atTop R)] with n hn k hk y hy
@@ -411,10 +411,10 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
       TendstoUniformlyOn (fun i x => ((α (φ i)).toFun (j i x)).fst) (fun x => (e x).fst) atTop C :=
     fun C hC => hU C hC.isBounded
   have hβφ : Tendsto (fun i => β (φ i)) atTop (𝓝 0) := hβ.comp hφ.tendsto_atTop
-  have hcompW : CompactSpace W := compactSpace_splitting_factor_of_limit q
+  have hcompW : CompactSpace W := DifferentialGeometry.Geometry.Metric.Approximation.compactSpace_splitting_factor_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
-  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := splitting_factor_dist_le_of_limit q
+  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := DifferentialGeometry.Geometry.Metric.Approximation.splitting_factor_dist_le_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
   have hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -432,9 +432,9 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
   let B : Set N := {x | |(e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x q ≤ R}
   have hB : IsCompact B :=
     (isCompact_splitting_cylinder e (95 / 100 * (10 ^ 6 * Δ))).union (isCompact_closedBall q R)
-  obtain ⟨S, Lp, hLp, hLcov, hcmp⟩ := eventually_buffer_chart_comparison (fun i => g (φ i)) G j
+  obtain ⟨S, Lp, hLp, hLcov, hcmp⟩ := Compactness.CheegerGromov.Finite.eventually_buffer_chart_comparison (fun i => g (φ i)) G j
     hexh hconv hB hε
-  have hdB := eventually_abs_dist_sub_lt_of_isBounded (fun i => (j i : N → M (φ i))) q hdist
+  have hdB := Compactness.CheegerGromov.Finite.eventually_abs_dist_sub_lt_of_isBounded (fun i => (j i : N → M (φ i))) q hdist
     hB.isBounded hε
   obtain ⟨i, ⟨⟨⟨⟨hcl, hfib⟩, hsrc⟩, hcmpi⟩, hdBi⟩, hori⟩ :=
     ((((hev.and (hexh _ (isCompact_splitting_cylinder e (95 / 100 * (10 ^ 6 * Δ))))).and
@@ -484,7 +484,7 @@ theorem slimChart_model_comparison_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ
         ∀ o : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
@@ -501,7 +501,7 @@ theorem slimChart_model_comparison_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ
           ∃ (S : Finset P.N) (L : P.N → Set E3),
             (∀ x ∈ S, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ P.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((P.j : P.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
                 (chartCoeff P.G x) y ≤ ε) ∧
             ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
@@ -524,14 +524,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -550,7 +550,7 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
@@ -571,7 +571,7 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
           (o : ManifoldOrientation (𝓡 3) M 3) (p : M),
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) ∧
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) ∧
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) ∧
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) ∧
         ∃ (Y : Type w), Exists fun [MetricSpace Y] => ∃ (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) ∧
@@ -599,7 +599,7 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
     simpa using hβ.pow 2
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, -, hbase, hexh, hconv, hdist,
       hcov, -, -, hsecG, W, mW, w, _hWp, -, e, he, hU⟩ :=
-    exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
+    Compactness.CheegerGromov.Finite.exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
       (Eventually.of_forall fun n => by rw [hball]; exact hvol n)
       (fun R hR => by
         filter_upwards [hL.eventually (eventually_gt_atTop R)] with n hn k hk y hy
@@ -616,10 +616,10 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
       TendstoUniformlyOn (fun i x => ((α (φ i)).toFun (j i x)).fst) (fun x => (e x).fst) atTop C :=
     fun C hC => hU C hC.isBounded
   have hβφ : Tendsto (fun i => β (φ i)) atTop (𝓝 0) := hβ.comp hφ.tendsto_atTop
-  have hcompW : CompactSpace W := compactSpace_splitting_factor_of_limit q
+  have hcompW : CompactSpace W := DifferentialGeometry.Geometry.Metric.Approximation.compactSpace_splitting_factor_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
-  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := splitting_factor_dist_le_of_limit q
+  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := DifferentialGeometry.Geometry.Metric.Approximation.splitting_factor_dist_le_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
   have hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,

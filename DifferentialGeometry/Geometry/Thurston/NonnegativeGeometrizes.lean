@@ -13,25 +13,25 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
 universe u
 
 def FlatStructurePrime : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P
+    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → ThreeManifold.IsPrime P
 
 theorem geometrizes_of_euclideanStructure (hF : FlatStructurePrime.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
-    Geometrizes P :=
-  ⟨primeGeometricCertificate P (hF P g hg) g⟩
+    ThreeManifold.Geometrizes P :=
+  ⟨ThreeManifold.primeGeometricCertificate P (hF P g hg) g⟩
 
 def ClosedNonnegativeClassification : Prop :=
-  ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+  ∀ (W : ThreeManifold.CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier),
     W.model.boundary W.Carrier = ∅ → SectionalBoundedBelow g 0 →
       ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
@@ -42,7 +42,7 @@ theorem exists_geometricStructure_of_nonnegative (hC : ClosedNonnegativeClassifi
     (hsec : SectionalBoundedBelow g 0) :
     ∃ G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
-  hC (NoCuts.carrier P) g (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCarrier_boundary_eq_empty P) hsec
+  hC (ThreeManifold.Geometrization.carrier P) g (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCarrier_boundary_eq_empty P) hsec
 
 def ClosedNonnegativeTrichotomy : Prop :=
   ∀ (P : ConnectedClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric (𝓡 3) P.Carrier),
@@ -61,4 +61,4 @@ def ClosedNonnegativeTrichotomy : Prop :=
           (connectedSum A B).toClosedOrientedManifold)) ∨
       ∃ G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, G.model = .euclidean
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Thurston

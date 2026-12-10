@@ -10,10 +10,10 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+
+
+
 
 def hyperbolicSn (q r : ℝ) : ℝ :=
   if q = 0 then r else Real.sinh (q * r) / q
@@ -30,9 +30,9 @@ def hyperbolicDensityDeriv (q : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
 def hyperbolicMeanCurv (q : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
   (d : ℝ) * hyperbolicSnDeriv q r / hyperbolicSn q r
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
 
 end

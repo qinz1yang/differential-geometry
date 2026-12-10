@@ -12,7 +12,7 @@ noncomputable section
 open scoped Manifold ContDiff
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,14 +43,14 @@ theorem exists_smooth_parametric_curve_of_graph
   let g : SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
       (AddCircle (1 : ℝ) × F) :=
     AddCircle.flatMetric.prod (euclideanMetric (E := F))
-  have hg : MetricFamilySmoothOn (RealTimeInterval.univ 0) (fun _ => g) :=
-    metricFamilySmoothOn_stationary g (RealTimeInterval.univ 0)
+  have hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (Analysis.TimeInterval.RealTimeInterval.univ 0) (fun _ => g) :=
+    DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g (Analysis.TimeInterval.RealTimeInterval.univ 0)
   exact SmoothImmersion.exists_parametric_solution_prod_of_compact c₀ (fun _ => g)
     (mem_univ 0) hg
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -70,9 +70,9 @@ private theorem parabolic_equation_congr
   rw [htime, hs, h x t ht] at heq
   exact heq
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -137,16 +137,16 @@ theorem exists_graph_curve_shortening_reparametrization_of_smooth
   obtain ⟨T, hT, f, hinit, hc, hi, heq⟩ := exists_smooth_graph_parabolic_curve_of_smooth F₀
   let g : SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (AddCircle (1 : ℝ) × F) :=
     AddCircle.flatMetric.prod (euclideanMetric (E := F))
-  have hg := DifferentialGeometry.Geometry.Curvature.metricFamilySmoothOn_stationary g
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0)
+  have hg := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g
+    (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.univ 0)
   have hgeo := isGeometricSolutionOn_of_parabolicGauge hg (uniqueDiffOn_Icc hT)
     (subset_univ _) hc hi heq
   obtain ⟨φ, hφ, hsol⟩ := hgeo.exists_reparametrization_isSolutionOn hg hT (subset_univ _)
   exact ⟨T, hT, f, hinit, hc, hi, heq, φ, hφ, hsol⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open DifferentialGeometry.Analysis.Parabolic
 
@@ -318,4 +318,4 @@ theorem exists_smooth_graph_reparametrization_of_classical_solution
   · intro t ht
     exact (ψ.map t).surjective.range_comp (fun z => graph c z t)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

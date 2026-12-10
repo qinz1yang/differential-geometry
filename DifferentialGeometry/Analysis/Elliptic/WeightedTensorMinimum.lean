@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -33,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x : M) (v : TangentSpace I x)
     (hvunit : g.inner x v v = 1)
@@ -47,7 +47,7 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (weightedRoughLaplacian0S (I := I) g f A x) v := by
   classical
   let κ : Real := tensorQuadraticForm (I := I) (M := M) (A x) v
-  let metric := metricTensorField (I := I) g
+  let metric := MetricCompatibility.Tensor.metricTensorField (I := I) g
   let B := A - κ • metric
   have hBpsd : ∀ y : M, ∀ w : TangentSpace I y,
       0 ≤ tensorQuadraticForm (I := I) (M := M) (B y) w := by
@@ -113,12 +113,12 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     simpa [cov] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   obtain ⟨V, hV, hcovV⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x v
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x v
   let phi : M → Real := fun y => B y (vec2 (I := I) (V y) (V y))
   have hphi : ContMDiff I 𝓘(Real, Real) ∞ phi := by
     let Slots : Fin 2 →
         ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := fun _ => V
-    have hraw := TensorMultilinear.contMDiff_tensor0SField_apply
+    have hraw := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (I := I) (M := M) B Slots
     simpa [phi, Slots, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hraw
   have hphix : phi x = 0 := by
@@ -128,15 +128,15 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     intro y
     rw [hphix]
     simpa [phi, tensorQuadraticForm, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hBpsd y (V y)
-  let du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let du : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 1 := duSec (I := I) phi hphi
   let Hess : (y : M) →
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
     fun y => hessianSec (I := I) cov hcov phi hphi y
   let nablaB := totalNabla0S (I := I) 2 cov B
-    (totalNabla0S_regularity (I := I) 2 cov hcov B)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov B)
   let nabla2B := totalNabla0S (I := I) 3 cov nablaB
-    (totalNabla0S_regularity (I := I) 3 cov hcov nablaB)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaB)
   have hreal1 : TotalNabla0SRealizes (I := I) 2 cov B nablaB :=
     totalNabla0S_realizes (I := I) 2 cov B _
   have hreal2 : TotalNabla0SRealizes (I := I) 3 cov nablaB nabla2B :=
@@ -195,8 +195,8 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (weightedRoughLaplacian0S (I := I) g f B x) v := by
     rw [weightedRoughLaplacian0S]
     unfold tensorQuadraticForm
-    rw [Tensor0SSpace.sub_apply, roughLap0STensor_apply,
-      tensor0S_curry_apply_cons]
+    rw [TensorField.Tensor0SSpace.sub_apply, roughLap0STensor_apply,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     rw [show (fun _ : Fin 2 => v) = vec2 (I := I) v v by
       exact (DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const (I := I) (M := M) v).symm]
     change 0 ≤ metricTraceFirstTwo0SAt (I := I) g (nabla2B x)

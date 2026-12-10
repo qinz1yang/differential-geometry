@@ -28,7 +28,7 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -36,8 +36,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -173,7 +173,7 @@ theorem concaveOn_infDist_frontier_geodesicFlow
     refine LipschitzWith.continuous (K := ⟨σ, hσ0⟩) (LipschitzWith.of_dist_le_mul fun a b => ?_)
     rw [Real.dist_eq, abs_sub_comm]
     exact hlip a b
-  refine DifferentialGeometry.Geometry.Topology.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
+  refine DifferentialGeometry.Geometry.Comparison.Nonnegative.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
     ((continuous_infDist_pt _).comp hγc).continuousOn ?_
   intro s hs
   rw [interior_Icc] at hs
@@ -188,6 +188,6 @@ theorem concaveOn_infDist_frontier_geodesicFlow
     rw [infDist_zero_of_mem (hall y hy), infDist_zero_of_mem (hall s hs)]
     simp
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

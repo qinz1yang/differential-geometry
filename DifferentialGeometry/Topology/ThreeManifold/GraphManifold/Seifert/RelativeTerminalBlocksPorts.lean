@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer
 
 variable {W W' : CompactCarrier.{u}} {T : TorusPresentation W} {U : TorusPresentation W'}
   {i : Fin T.components.count} {j : Fin U.components.count} (τ : PieceTransfer T i U j)
@@ -70,4 +70,4 @@ theorem incompressible_iff :
     MonoidHom.coe_comp] at ht
   exact ht.of_comp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer

@@ -13,14 +13,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 section MapDistinctness
 
@@ -60,7 +59,7 @@ theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S D ep
     {Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞}
     (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ Geometry.Neck.CylinderCoOriented Ψ := by
   have hsource : (nk.axialReflection.map).source = (Ψ.trans nk.map).source :=
-    congrArg (fun Φ : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞ => Φ.source) h
+    congrArg (fun Φ : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞ => Φ.source) h
   have hmap : Ψ.trans nk.map = Geometry.Neck.cylinderAxialReflection.trans nk.map := by
     rw [← h, StrongNeck.axialReflection_map]
   have hfun : ∀ z : Geometry.Neck.Cylinder, nk.map (Ψ z) = nk.map (Geometry.Neck.cylinderAxialReflection z) := by
@@ -139,11 +138,11 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq {nk₀ nk₁ : StrongNeck S D eps x t}
     (h : nk₁.map = nk₀.map) {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 = 1 := by
-  have h' : nk₁.map = Geometry.Neck.cylinderIdentity.trans nk₀.map := by
-    rw [Geometry.Neck.cylinderIdentity_trans]
+  have h' : nk₁.map = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity.trans nk₀.map := by
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity_trans]
     exact h
   rw [Geometry.Neck.partialDiffeomorph_trans_symm_axial_fderiv (Φ := nk₀.map) (Ψ := nk₁.map) h' hz]
-  have hfun : (fun a : ℝ => (Geometry.Neck.cylinderIdentity.symm (z.1, a)).2) = fun a : ℝ => a := by
+  have hfun : (fun a : ℝ => (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity.symm (z.1, a)).2) = fun a : ℝ => a := by
     funext a
     rfl
   rw [hfun]

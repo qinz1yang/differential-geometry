@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -48,7 +47,7 @@ theorem not_capWindowPoint_prefix_of_late (k : Fin (K.eventCount + 1)) {p : Cuto
     (y : (K.stage k).Carrier)
     (hnot : ¬ ∃ (j : Fin K.eventCount) (hT : T₀ ≤ K.time j.succ) (hl : j.succ ≤ k)
       (A : BackwardPointTrace K.toHistory j.succ k hl y)
-      (b : (K.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - K.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) :
     ¬ ∃ (j : Fin (K.prefixAt k).eventCount) (hT : T₀ ≤ (K.prefixAt k).time j.succ)
@@ -56,7 +55,7 @@ theorem not_capWindowPoint_prefix_of_late (k : Fin (K.eventCount + 1)) {p : Cuto
       (A : BackwardPointTrace (K.prefixAt k).toHistory j.succ
         (Fin.last (K.prefixAt k).eventCount) hl y)
       (b : ((K.prefixAt k).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((K.prefixLateRecords k records j hT).static b).window x ∧
         ‖x.val‖ < Dcap + 1 ∧
         t - (K.prefixAt k).time j.succ ≤

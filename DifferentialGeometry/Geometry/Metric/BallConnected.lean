@@ -12,12 +12,12 @@ noncomputable section
 
 open Bundle Manifold Set _root_.Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential
   (exists_unit_intrinsic_vector_of_pos_distance)
-open DifferentialGeometry.Geometry.Collapse
-  (dist_intrinsicGeodesic_le_mul riemannianEDist_toReal_eq_dist_of_isRiemannian)
+open DifferentialGeometry.Geometry.Geodesic (dist_intrinsicGeodesic_le_mul)
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing (riemannianEDist_toReal_eq_dist_of_isRiemannian)
 
 namespace DifferentialGeometry.Geometry
 
@@ -27,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]

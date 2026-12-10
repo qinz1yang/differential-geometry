@@ -15,11 +15,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace To
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -96,9 +94,9 @@ theorem norm_dirichletMassComplOnIcc_le
 
 theorem dirichletMassComplOnIcc_aestronglyMeasurable
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T Cg : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
@@ -113,7 +111,7 @@ theorem dirichletMassComplOnIcc_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t ↦ dirichletMassComplOnIcc G.metric hCg hequiv
         Cv hCv0 hCvtop hvol t u v) (timeMeasure T) := by
-  apply AEStronglyMeasurable.clm_apply₂_of_denseRange
+  apply FunctionalAnalysis.clm_apply₂_of_denseRange
     (denseRange_smoothToH1ComplDirichlet q)
     (denseRange_smoothToH1ComplDirichlet q)
   intro u₀ v₀
@@ -127,13 +125,13 @@ theorem dirichletMassComplOnIcc_aestronglyMeasurable
 
 noncomputable def dirichletMassVariationComplOnIco
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (B : ℝ)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v : TangentSpace (FormMeasurability.halfSpaceModel n) x,
@@ -152,13 +150,13 @@ noncomputable def dirichletMassVariationComplOnIco
 
 theorem dirichletMassVariationComplOnIco_apply_smooth
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (B : ℝ)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v : TangentSpace (FormMeasurability.halfSpaceModel n) x,
@@ -179,13 +177,13 @@ theorem dirichletMassVariationComplOnIco_apply_smooth
 
 theorem norm_dirichletMassVariationComplOnIco_le
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (B : ℝ)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v : TangentSpace (FormMeasurability.halfSpaceModel n) x,
@@ -212,13 +210,13 @@ theorem norm_dirichletMassVariationComplOnIco_le
 
 theorem dirichletMassVariationComplOnIco_aestronglyMeasurable
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (B : ℝ)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormMeasurability.halfSpaceModel n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v : TangentSpace (FormMeasurability.halfSpaceModel n) x,
@@ -232,7 +230,7 @@ theorem dirichletMassVariationComplOnIco_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t ↦ dirichletMassVariationComplOnIco hG hreg B htrace
         hCg hequiv Cv hCv0 hCvtop hvol t u v) (timeMeasure T) := by
-  apply AEStronglyMeasurable.clm_apply₂_of_denseRange
+  apply FunctionalAnalysis.clm_apply₂_of_denseRange
     (denseRange_smoothToH1ComplDirichlet q)
     (denseRange_smoothToH1ComplDirichlet q)
   intro u₀ v₀
@@ -346,9 +344,9 @@ theorem norm_dirichletWeakFormComplOnIco_le
 
 theorem dirichletWeakFormComplOnIco_aestronglyMeasurable
     {q : SmoothRiemannianMetric (FormMeasurability.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := FormMeasurability.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := FormMeasurability.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮FormMeasurability.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (FormMeasurability.halfSpaceModel n) : M → Type _)⟯)
@@ -374,7 +372,7 @@ theorem dirichletWeakFormComplOnIco_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t ↦ dirichletWeakFormComplOnIco G.metric X a B hX
         hCg hequiv Cv hCv0 hCvtop hvol t u v) (timeMeasure T) := by
-  apply AEStronglyMeasurable.clm_apply₂_of_denseRange
+  apply FunctionalAnalysis.clm_apply₂_of_denseRange
     (denseRange_smoothToH1ComplDirichlet q)
     (denseRange_smoothToH1ComplDirichlet q)
   intro u₀ v₀

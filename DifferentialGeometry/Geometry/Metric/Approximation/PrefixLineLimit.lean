@@ -12,7 +12,7 @@ public section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -92,7 +92,7 @@ theorem exists_isometric_lines_of_signed_prefixes
   have hδε : Tendsto (fun i => Δ i + ε i) atTop (𝓝 0) := by
     simpa only [zero_add] using hΔzero.add hε
   obtain ⟨γ, φ, hγ, hγ0, hφ, huniform⟩ :=
-    exists_isometry_family_subsequence_of_local_distortion g hgbase hδε hd
+    DifferentialGeometry.Topology.MetricSpace.exists_isometry_family_subsequence_of_local_distortion g hgbase hδε hd
   refine ⟨γ, φ, hγ, hγ0, hφ, ?_⟩
   intro S η hη
   filter_upwards [Filter.eventually_all.mpr (fun j =>
@@ -105,4 +105,4 @@ theorem exists_isometric_lines_of_signed_prefixes
   rw [hg (φ i) j t (ht.trans hiR)] at hh
   exact hh
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

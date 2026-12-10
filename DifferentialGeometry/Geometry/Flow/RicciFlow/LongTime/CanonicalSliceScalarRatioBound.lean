@@ -12,7 +12,7 @@ public section
 
 section x_descaf_design_110_23
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 set_option autoImplicit false
 
@@ -21,8 +21,8 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal NNReal
@@ -35,14 +35,14 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem hStrongTrue (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ _hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ True := by
   refine ⟨0, fun s _ x hR => ?_⟩
   obtain ⟨W, hW⟩ := slice_canonical_above_neck Hp s x hR
@@ -67,7 +67,7 @@ theorem exists_uniform_volume_lower_bound_of_high_scalar (Hp : DifferentialGeome
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) →
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) := by
   obtain ⟨κ, hκ, hbuf⟩ := exists_buffered_rcw Hp (fun _ _ _ _ => True) (hStrongTrue Hp)
   obtain ⟨Phi, hPhi, hpin⟩ := slice_pinch Hp
@@ -172,7 +172,7 @@ theorem exists_uniform_volume_lower_bound_of_high_scalar (Hp : DifferentialGeome
     refine lt_of_lt_of_le hp' (ENNReal.ofReal_le_ofReal ?_)
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (by linarith only [hmr, hN1, hh0pos]) hlam.le
-  · refine unscaled_centre_volume (s n).metric w W.Q_pos hvolW
+  · refine Volume.unscaled_centre_volume (s n).metric w W.Q_pos hvolW
       (h0 / Real.sqrt (metricScalarAt (s n).metric (y n))) (div_pos hh0pos hlam) ?_
     rw [hRw, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
     have e : h0 / Real.sqrt (metricScalarAt (s n).metric (y n)) *
@@ -199,7 +199,7 @@ theorem hvc (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
       ∃ κ a₀ : ℝ, 0 < κ ∧ 0 < a₀ ∧ ∀ᶠ n in atTop,
         ∀ hy : 0 < metricScalarAt (s n).metric (y n), ∀ b : ℝ, 0 < b → b ≤ a₀ →
           ENNReal.ofReal (κ * b ^ 3) ≤
-            riemannianVolumeMeasure ThreeModel (s n).stage.Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier
               (scaleMetric (metricScalarAt (s n).metric (y n)) hy (s n).metric)
               (riemannianBallOf (scaleMetric (metricScalarAt (s n).metric (y n)) hy (s n).metric)
                 (y n) b) := by
@@ -215,7 +215,7 @@ theorem hvc (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
   filter_upwards [hev] with n hn hy b hb hba
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hy
   have h := hn b hb hba (y n) (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ _ (div_pos (by linarith) hlam))
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hscaled :=
     (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
       (s n).metric (metricScalarAt (s n).metric (y n)) hy (y n)
@@ -243,7 +243,7 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
             ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w,
       ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
         ENNReal.ofReal (κ * b ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((sliceSlab F s).restrictIncoming le_rfl
               (sliceSlab F s).lt le_rfl).terminalRegularOpen
             (scaleMetric (metricScalarAt ((sliceSlab F s).endpointTerminalLimitMetric
@@ -265,8 +265,8 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
   let U : TopologicalSpace.Opens s.stage.Carrier :=
     ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularOpen
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
-  have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 U := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞) (by decide)
   have hUc : IsClosed (SetLike.coe U) := by
     have hU : (SetLike.coe U) = univ :=
       eq_univ_of_forall (mem_slice_terminalRegularOpen F s)
@@ -278,7 +278,7 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
       ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w =
       metricScalarAt s.metric w.val := by
     rw [endpointTerminalLimitMetric_eq_restrictOpen]
-    exact metricScalarAt_restrictOpen (I := ThreeModel) s.metric U w
+    exact metricScalarAt_restrictOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.metric U w
   have hw' : Hp.C2 * metricScalarAt s.metric y < metricScalarAt s.metric w.val := by
     rw [← hRy, ← hRw]; exact hw
   have hy1 : 1 ≤ metricScalarAt s.metric y := hRy ▸ hQ
@@ -319,16 +319,16 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
       rw [inv_mul_le_iff₀ hC2pos] at hb1
       linarith
   have hvol := hcv W hWc hreq b hb hbC
-  have key : ∀ m : SmoothRiemannianMetric ThreeModel U, m = s.metric.restrictOpen U →
+  have key : ∀ m : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U, m = s.metric.restrictOpen U →
       ∀ (c : ℝ) (hc : 0 < c), c = metricScalarAt m w →
-      ENNReal.ofReal (κ * b ^ 3) ≤ riemannianVolumeMeasure ThreeModel U (scaleMetric c hc m)
+      ENNReal.ofReal (κ * b ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (scaleMetric c hc m)
         (riemannianBallOf (scaleMetric c hc m) w b) := by
     intro m hm c hc hcw
     subst hm
-    rw [metricScalarAt_restrictOpen (I := ThreeModel) s.metric U w] at hcw
+    rw [metricScalarAt_restrictOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.metric U w] at hcw
     subst hcw
-    rw [← restrictOpen_scaleMetric]
-    exact hvol.trans_eq (riemannianVolumeMeasure_ball_restrictOpen_of_isClosed _ U hUc w b).symm
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.restrictOpen_scaleMetric]
+    exact hvol.trans_eq (Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed _ U hUc w b).symm
   exact key _ (endpointTerminalLimitMetric_eq_restrictOpen F s) _ _ rfl
 
 end Slice
@@ -344,8 +344,8 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal NNReal
@@ -356,17 +356,17 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem centre_volume_slice_transfer (s : RegularSlice F.observation) (y : s.stage.Carrier)
     (hQ : 0 < (sliceSlab F s).flow.scalar s.time y) (κ b : ℝ)
     (h : ∀ hy : 0 < metricScalarAt s.metric y, ENNReal.ofReal (κ * b ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel s.stage.Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel s.stage.Carrier
         (scaleMetric (metricScalarAt s.metric y) hy s.metric)
         (riemannianBallOf (scaleMetric (metricScalarAt s.metric y) hy s.metric) y b)) :
     ENNReal.ofReal (κ * b ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularOpen
         (scaleMetric ((sliceSlab F s).flow.scalar s.time y) hQ
           ((sliceSlab F s).endpointTerminalLimitMetric
@@ -378,26 +378,26 @@ theorem centre_volume_slice_transfer (s : RegularSlice F.observation) (y : s.sta
   let U : TopologicalSpace.Opens s.stage.Carrier :=
     ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularOpen
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hUc : IsClosed (SetLike.coe U) := by
     have hU : (SetLike.coe U) = univ := eq_univ_of_forall (mem_slice_terminalRegularOpen F s)
     rw [hU]
     exact isClosed_univ
-  have key : ∀ m : SmoothRiemannianMetric ThreeModel U, m = s.metric.restrictOpen U →
+  have key : ∀ m : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U, m = s.metric.restrictOpen U →
       ∀ (c : ℝ) (hc : 0 < c), c = metricScalarAt s.metric y →
-      ENNReal.ofReal (κ * b ^ 3) ≤ riemannianVolumeMeasure ThreeModel U (scaleMetric c hc m)
+      ENNReal.ofReal (κ * b ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (scaleMetric c hc m)
         (riemannianBallOf (scaleMetric c hc m) ⟨y, mem_slice_terminalRegularOpen F s y⟩ b) := by
     intro m hm c hc hcy
     subst hm
     subst hcy
-    rw [← restrictOpen_scaleMetric]
-    exact (h hc).trans_eq (riemannianVolumeMeasure_ball_restrictOpen_of_isClosed _ U hUc
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.restrictOpen_scaleMetric]
+    exact (h hc).trans_eq (Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed _ U hUc
       ⟨y, mem_slice_terminalRegularOpen F s y⟩ b).symm
   exact key _ (endpointTerminalLimitMetric_eq_restrictOpen F s) _ hQ (slice_flow_scalar F s y)
 
 theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -414,7 +414,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -432,7 +432,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
     {κ a₀ : ℝ} (hκ : 0 < κ) (ha₀ : 0 < a₀)
     (hvx : ∀ i, ∀ b : ℝ, 0 < b → b ≤ a₀ →
       ENNReal.ofReal (κ * b ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((sliceSlab F (s i)).restrictIncoming le_rfl
             (sliceSlab F (s i)).lt le_rfl).terminalRegularOpen
           (scaleMetric ((sliceSlab F (s i)).flow.scalar (s i).time (y i))
@@ -460,21 +460,21 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
               (Fin.last (sliceHistory F (s i)).eventCount))).metric w /
           (sliceSlab F (s i)).flow.scalar (s i).time (y i) ≤ B := by
   classical
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hspec := (hKcap A hA).choose_spec.choose_spec.choose_spec
   have hθ : 0 < (hKcap A hA).choose_spec.choose_spec.choose := hspec.2.1
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-    (StandardCap.transitionEnd + 1) (by linarith only [hTE])
+    (DifferentialGeometry.Geometry.Neck.transitionEnd + 1) (by linarith only [hTE])
   have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min one_half_pos hε₀
   choose T5 hT5 using fun m : ℕ =>
-    hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
+    hP5 (32 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
   let T' : ℕ → ℝ := fun m =>
-    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose
+    (hspec.2.2 (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m) (dcapU_pos m)).choose
   let Thr : ℕ → ℝ := fun m => max (T' m) (T5 m + (hKcap A hA).choose_spec.choose_spec.choose)
   let Pn : ℕ → ℕ → Prop := fun n m => ∀ m' ≤ m, Thr m' ≤ (s n).time
   let mn : ℕ → ℕ := fun n => Nat.findGreatest (Pn n) n
   let D : ℕ → ℝ := fun n =>
-    if Pn n 0 then StandardCap.transitionEnd + 1 + (mn n : ℝ) else 0
+    if Pn n 0 then DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + (mn n : ℝ) else 0
   have hD : Tendsto D atTop atTop := by
     rw [tendsto_atTop]
     intro b
@@ -539,7 +539,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
     by_contra h0
     simp only [D, h0, ↓reduceIte] at hDn
     exact lt_irrefl _ hDn
-  have hDeq : D i = StandardCap.transitionEnd + 1 + (mn i : ℝ) := by simp only [D, h0, ↓reduceIte]
+  have hDeq : D i = DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + (mn i : ℝ) := by simp only [D, h0, ↓reduceIte]
   have hPm : Pn i (mn i) := Nat.findGreatest_spec (Nat.zero_le i) h0
   have hThr := hPm (mn i) le_rfl
   have hT'le : T' (mn i) ≤ (s i).time := (le_max_left _ _).trans hThr
@@ -560,7 +560,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
   have hcan : ∀ j hj b, ((records j hj).static b).hasCanonicalWindow := fun j hj b =>
     linkedCanonicalWindow_hasCanonicalWindow _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn i : ℝ) := Nat.cast_nonneg _
-  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by
+  have hmodel : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ p.modelRadius := by
     linarith only [hRp, hm0, hA, hTE]
   have hDm : D i ≤ p.modelRadius := by
     rw [hDeq]
@@ -591,7 +591,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
 
 theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -608,7 +608,7 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -642,22 +642,22 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
               (r / Real.sqrt (metricScalarAt (s n).metric (y n))) ∧
             metricScalarAt (s n).metric w = lam * metricScalarAt (s n).metric (y n) ∧
             ∃ hR : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w,
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
               W.capTubeHasNeckChart Hp.epsilon ∧
               (W.alternative.requiresVolume → ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
                 ENNReal.ofReal (κ * b ^ 3) ≤
-                  riemannianVolumeMeasure ThreeModel (s n).stage.Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier
                     (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric)
                     (riemannianBallOf
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
-              ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+              ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionFamily (I := ThreeModel) (M := U)),
-                  IsSolutionOn S (RealTimeInterval.closed
+                  (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+                  IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
                         (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                  Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
                         (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
@@ -696,8 +696,8 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
   let U : TopologicalSpace.Opens (s (i + N)).stage.Carrier :=
     ((sliceSlab F (s (i + N))).restrictIncoming le_rfl
       (sliceSlab F (s (i + N))).lt le_rfl).terminalRegularOpen
-  have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
-  have hsc := metricScalarAt_restrictOpen (I := ThreeModel) (s (i + N)).metric U
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 U := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞) (by decide)
+  have hsc := metricScalarAt_restrictOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (s (i + N)).metric U
     ⟨z (i + N), mem_slice_terminalRegularOpen F (s (i + N)) (z (i + N))⟩
   have hz : metricScalarAt (s (i + N)).metric (z (i + N)) /
       metricScalarAt (s (i + N)).metric (y (i + N)) ≤ B :=

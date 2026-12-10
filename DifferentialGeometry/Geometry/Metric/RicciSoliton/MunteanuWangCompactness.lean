@@ -14,8 +14,8 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Curvature Operator
-open DifferentialGeometry.Integral.Measure
+open Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -71,12 +71,12 @@ theorem munteanu_wang_compactness
   have hn : 0 < n := by
     dsimp only [n]
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))
-  have hRicLower : Riemannian.BonnetMyers.RicciBoundedBelow (I := I) gHat 0 := by
+  have hRicLower : Comparison.BonnetMyers.RicciBoundedBelow (I := I) gHat 0 := by
     intro x v
     simpa only [zero_mul] using
-      Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) gHat x (hsecHat x) v
+      Comparison.BonnetMyers.ricci_nonneg_of_sec (I := I) gHat x (hsecHat x) v
   have hmu_top : mu Set.univ = ⊤ := by
-    exact Riemannian.VolumeComparison.riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnegative
+    exact Comparison.Volume.riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnegative
       (I := I) gHat hnormalized.1 hRicLower
   obtain ⟨a, ha, hscalar⟩ :=
     normalizedGradientRicciSoliton_scalar_lower_bound_by_min_rank_potential
@@ -276,7 +276,7 @@ theorem positive_sectional_gradientRicciSoliton_compactness
           simpa only [metricRm04StandardAt_apply] using hzero
         simp only [hzero', smul_zero, le_refl]
   · intro x v hv
-    apply Riemannian.BonnetMyers.ricci_pos_of_sec
+    apply Comparison.BonnetMyers.ricci_pos_of_sec
       (I := I) g x (by omega) (fun a b ha hb hab => ?_) hv
     apply hsec x a b
     rw [linearIndependent_fin2]

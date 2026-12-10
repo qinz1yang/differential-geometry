@@ -28,17 +28,17 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u w z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

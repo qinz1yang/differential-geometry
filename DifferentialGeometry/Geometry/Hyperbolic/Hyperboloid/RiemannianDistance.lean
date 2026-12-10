@@ -229,8 +229,8 @@ open scoped Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetric_complete :
     RiemannianMetricComplete (I := 𝓘(ℝ, E)) (riemannianMetric (E := E)) := by
   let m₀ : EMetricSpace (Hyperboloid E) := inferInstance

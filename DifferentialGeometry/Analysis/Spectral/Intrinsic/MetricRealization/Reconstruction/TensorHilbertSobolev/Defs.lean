@@ -8,22 +8,18 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 
 public section
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,12 +41,12 @@ theorem ccTensorBilin_scalar_contMDiff (g : SmoothRiemannianMetric I M)
       (fun x : M => smoothCcTensorBilinForm (I := I) g T x (Y x) (W x)) := by
   have h_eval : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M =>
-        Tensor0SSpace.toModel (ccTensorMultilinear (I := I) g T b)
+        Tensor0SSpace.toModel (Mixed.ccTensorMultilinear (I := I) g T b)
           (fun i : Fin 2 => (![fun b => Y b, fun b => W b] : Fin 2 → ∀ b : M,
             TangentSpace I b) i b)) :=
-    TensorMultilinear.contMDiff_section_apply
-      (n := 2) (ccTensorMultilinear (I := I) g T)
-      (ccTensorMultilinear (I := I) g T).contMDiff
+    Multilinear.Bundle.contMDiff_section_apply
+      (n := 2) (Mixed.ccTensorMultilinear (I := I) g T)
+      (Mixed.ccTensorMultilinear (I := I) g T).contMDiff
       (![fun b => Y b, fun b => W b])
       (by
         intro i
@@ -131,9 +127,9 @@ theorem ccTensorBilinSymm_contMDiff (g : SmoothRiemannianMetric I M)
 @[expose] def tensorSectionRealizeMetric (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ) :
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ) :
     SmoothRiemannianMetric I M :=
-  perturbedMetric (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
+  MetricRealization.Positivity.perturbedMetric (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
     (ccTensorBilinSymm_symm (I := I) g T)
     (ccTensorBilinSymm_contMDiff (I := I) g T) hδ_lt hδ
 
@@ -143,23 +139,23 @@ omit [SigmaCompactSpace M] in
 @[simp] theorem tensorSectionRealizeMetric_inner (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ)
     (x : M) (v w : TangentSpace I x) :
     (tensorSectionRealizeMetric (I := I) g T hδ_lt hδ).inner x v w =
       g.inner x v w + ccTensorBilinSymm (I := I) g T x v w := by
   unfold tensorSectionRealizeMetric
-  rw [perturbedMetric_inner, perturbedInner_apply]
+  rw [MetricRealization.Positivity.perturbedMetric_inner, DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_apply]
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
 
-namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -167,6 +163,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-end DifferentialGeometry.Analysis.Spectral.MetricRealization
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 end

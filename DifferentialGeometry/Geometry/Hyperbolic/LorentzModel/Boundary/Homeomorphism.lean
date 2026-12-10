@@ -10,14 +10,14 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter
 
-namespace DifferentialGeometry.BoundaryHomeomorph
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicFaithful DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
-open DifferentialGeometry.AsymptoticRays DifferentialGeometry.GeodesicProjection DifferentialGeometry.BoundaryExtension
-open DifferentialGeometry.MorseStability DifferentialGeometry.HyperbolicAction DifferentialGeometry.MorseDivergence
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.MorseStability DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -334,7 +334,7 @@ theorem bExt_eq_of_bounded {Φ₁ Φ₂ : HUpper n → HUpper n}
   have hesc : Tendsto (fun m : ℕ => dist basepointH (Φ₂ (rayTo basepointH ξ (m : ℝ))))
       atTop atTop := (hGC₂ basepointH ξ).1
   have hyx : ConvergesToBoundary (fun m : ℕ => Φ₂ (rayTo basepointH ξ (m : ℝ)))
-      (bExt hGC₁ ξ) := ConvergesToBoundary.of_bounded_dist hx (fun m => hB _) hesc
+      (bExt hGC₁ ξ) := LorentzModel.Boundary.of_bounded_dist hx (fun m => hB _) hesc
   exact convergesToBoundary_unique hyx hy
 
 theorem gromovCauchy_rayTo (o : HUpper n) (ξ : BoundaryH n) :
@@ -424,9 +424,9 @@ theorem exp_neg_gromov_geodesicRay_le (ξ η : BoundaryH n) (m : ℕ) :
   set bm := geodesicRay η (m : ℝ) with hbmdef
   have hρ0 : 0 ≤ bratioB ξ η := bratioB_nonneg ξ η
   have hdam : dist basepointH am = (m : ℝ) := by
-    rw [hamdef, HyperbolicGeometry.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
+    rw [hamdef, LorentzModel.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
   have hdbm : dist basepointH bm = (m : ℝ) := by
-    rw [hbmdef, HyperbolicGeometry.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
+    rw [hbmdef, LorentzModel.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
   have hgrom : -(2 * gromovProduct basepointH am bm) = dist am bm + (-(2 * (m : ℝ))) := by
     unfold gromovProduct
     rw [hdam, hdbm]
@@ -765,8 +765,8 @@ theorem bratioB_bExtHomeomorph_symm_le {K C K' C' E E' : ℝ} {Φ Ψ : HUpper n 
 theorem exists_equivariant_homeomorph_boundaryExtension
     (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     (disc_Γ : IsDiscrete (SetLike.coe Γ)) (disc_Λ : IsDiscrete (SetLike.coe Λ))
-    (hcoΓ : UniformPseudoIsometry.ActsCocompactly hn Γ)
-    (hcoΛ : UniformPseudoIsometry.ActsCocompactly hn Λ) (f : Γ ≃* Λ) :
+    (hcoΓ : CoarseGeometry.ActsCocompactly hn Γ)
+    (hcoΛ : CoarseGeometry.ActsCocompactly hn Λ) (f : Γ ≃* Λ) :
     ∃ (Φ : HUpper n → HUpper n) (K C : ℝ) (φ : BoundaryH n ≃ₜ BoundaryH n),
       PseudoIsometry.IsPseudoIsometry K C Φ
       ∧ PseudoIsometry.IsFEquivariant f hn Φ
@@ -777,7 +777,7 @@ theorem exists_equivariant_homeomorph_boundaryExtension
           ConvergesToBoundary (fun m : ℕ => Φ (geodesicRay ξ (m : ℝ))) (φ ξ)) := by
   let := poMulAction hn
   obtain ⟨Φ, Ψ, K, C, K', C', E, E', hΦ, hΦeq, hΨ, hΨeq, hdispl, hdispl'⟩ :=
-    UniformPseudoIsometry.exists_twoSided_pseudoIsometry_of_actsCocompactly hn Γ Λ disc_Γ disc_Λ
+    CoarseGeometry.exists_twoSided_pseudoIsometry_of_actsCocompactly hn Γ Λ disc_Γ disc_Λ
       hcoΓ hcoΛ f
   refine ⟨Φ, K, C, bExtHomeomorph hΦ hΨ hdispl hdispl' hn, hΦ, hΦeq, ?_, ?_⟩
   · intro γ ξ
@@ -792,4 +792,4 @@ theorem exists_equivariant_homeomorph_boundaryExtension
       rw [rayTo_basepointH_eq_geodesicRay]
     rwa [h2] at h
 
-end DifferentialGeometry.BoundaryHomeomorph
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

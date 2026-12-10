@@ -7,9 +7,9 @@ public section
 
 open Set Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Connected.Topology.IsEmbedding
 
-namespace IsEmbedding
+
 
 variable {Y : Type*} {Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
 
@@ -34,6 +34,6 @@ theorem image_connectedComponentIn {ι : Y → Z} (hι : Topology.IsEmbedding ι
   obtain ⟨y, -, rfl⟩ := hC'r hz
   exact mem_image_of_mem ι (h hz)
 
-end IsEmbedding
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Connected.Topology.IsEmbedding

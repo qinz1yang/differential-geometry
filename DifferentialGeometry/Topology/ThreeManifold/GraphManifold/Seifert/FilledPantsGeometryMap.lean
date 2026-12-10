@@ -26,11 +26,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-namespace SeifertBlockCharts
+
 
 variable (C : SeifertBlockCharts W d)
 
@@ -157,7 +157,7 @@ theorem metricFiberCompatible_foldThroughProduct [ChartedSpace (EuclideanSpace �
     (hF : letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (C.foldThroughProduct N G hG))
     (hpair : ∀ y y' : N, G y = G y' → ∃ γ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X,
-      Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
         ∃ U : TopologicalSpace.Opens X, (y : X) ∈ U ∧ (U : Set X) ⊆ N ∧
           Set.MapsTo γ (U : Set X) N ∧ ∀ z ∈ U, G (γ z) = G z) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
@@ -173,6 +173,6 @@ theorem metricFiberCompatible_foldThroughProduct [ChartedSpace (EuclideanSpace �
 
 end Fold
 
-end SeifertBlockCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts.SeifertBlockCharts

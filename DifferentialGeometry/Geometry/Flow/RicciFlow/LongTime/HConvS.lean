@@ -12,12 +12,10 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped Manifold ContDiff ENNReal
 
 universe u
@@ -25,7 +23,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem stageCast_transport (H : FiniteVolumeHyperbolicModel.{u})
-    {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric) (mB : B.Metric) (hm : HEq mA mB)
+    {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric) (mB : B.Metric) (hm : HEq mA mB)
     (f : H.Carrier → B.Carrier) (U : TopologicalSpace.Opens H.Carrier) (c : ℝ) :
     (ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U → ContMDiffOn (𝓡 3) (𝓡 3) ∞
         (fun x => cast (congrArg (·.Carrier) h).symm (f x)) U) ∧
@@ -37,12 +35,12 @@ theorem stageCast_transport (H : FiniteVolumeHyperbolicModel.{u})
   obtain rfl := eq_of_heq hm
   exact ⟨id, id, fun _ _ => rfl⟩
 
-theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hconvS {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (S : LatePointSequence F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
     (C : MetricConvergenceData Φ)
-    (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k) :
+    (hcan : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k) :
     ∀ (δ r : ℝ) (m : ℕ), 0 < δ → 0 < r → ∃ I : ℕ, ∀ i : ℕ, I ≤ i →
       ∃ U : TopologicalSpace.Opens H.Carrier,
         riemannianBallOf H.metric H.basepoint r ⊆ U ∧
@@ -71,7 +69,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨D0⟩ := happ (U : Set H.Carrier) hUi
   let φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier (S.slices i).stage.Carrier ∞ :=
     Φ.partialDiffeomorph i
-  have D : MapMetricApproximationOn (I := 𝓡 3) (U : Set H.Carrier) (min (δ / 2) (1 / 2 : ℝ)) m
+  have D : DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := 𝓡 3) (U : Set H.Carrier) (min (δ / 2) (1 / 2 : ℝ)) m
       (φ : H.Carrier → (S.slices i).stage.Carrier) H.metric (S.slices i).normalizedMetric := D0
   have hUs : (U : Set H.Carrier) ⊆ φ.source := hUK.trans hKs
   have hφs : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (φ : H.Carrier → (S.slices i).stage.Carrier) U :=
@@ -93,9 +91,9 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have ht : 0 < (S.slices i).time⁻¹ := inv_pos.mpr (S.slices i).positive
   have hb := metricPullbackError_eq_metricDerivNorm H (S.slices i).metric _ ht φ U hφs hinj k ⟨p, hp⟩
   have heq : pullbackRestrict H (scaleMetric _ ht (S.slices i).metric) φ U hφs hinj =
-      PartialDiffeomorph.pullbackMetricOn φ U hUs (S.slices i).normalizedMetric := by
+      DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn φ U hUs (S.slices i).normalizedMetric := by
     ext z v w
-    rw [PartialDiffeomorph.pullbackMetricOn_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner]
     simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner]
     rw [Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z v, Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z w]
     rfl
@@ -105,7 +103,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
         t3 k p
     _ = _ := hb
     _ ≤ min (δ / 2) (1 / 2 : ℝ) :=
-        pullback_metric_deriv_norm_le φ U hUs subset_rfl H.metric (S.slices i).normalizedMetric D hk
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.pullback_metric_deriv_norm_le φ U hUs subset_rfl H.metric (S.slices i).normalizedMetric D hk
           ⟨p, hp⟩
     _ < δ := hεδ
 

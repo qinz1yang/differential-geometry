@@ -11,13 +11,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.De
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary AsymptoticRays
-open Busemann BusemannCocycle LorentzExtremal
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary AsymptoticRays
+open DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
 variable {n : ℕ}
 
@@ -66,9 +66,9 @@ theorem rayTo_add (p : HUpper n) (ξ : BoundaryH n) (s t : ℝ) :
 
 theorem continuous_rayTo (ξ : BoundaryH n) :
     Continuous (fun z : HUpper n × ℝ => rayTo z.1 ξ z.2) := by
-  apply StratumDeformation.continuous_of_val
+  apply Orbifolds.continuous_of_val
   have hL : Continuous (fun z : HUpper n × ℝ => -lorB z.1.val ξ.val) :=
-    (HyperbolicGeometry.continuous_neg_lorB_right ξ.val).comp (continuous_val.comp continuous_fst)
+    (LorentzModel.continuous_neg_lorB_right ξ.val).comp (continuous_val.comp continuous_fst)
   have h := ((Real.continuous_exp.comp continuous_snd.neg).smul
     (continuous_val.comp continuous_fst)).add
       (((Real.continuous_sinh.comp continuous_snd).div hL
@@ -76,7 +76,7 @@ theorem continuous_rayTo (ξ : BoundaryH n) :
   exact h.congr (fun z => (rayTo_val_exp z.1 ξ z.2).symm)
 
 theorem continuous_busemann (ξ : BoundaryH n) : Continuous (busemann ξ) :=
-  ((HyperbolicGeometry.continuous_neg_lorB_right ξ.val).comp continuous_val).log
+  ((LorentzModel.continuous_neg_lorB_right ξ.val).comp continuous_val).log
     (fun p => (neg_lorB_upper_boundary_pos p ξ).ne')
 
 def retract (ξ : BoundaryH n) (c : ℝ) (p : HUpper n) : HUpper n :=
@@ -114,22 +114,22 @@ theorem retract_smul (hn : 1 ≤ n) (g : PO n 1) (ξ : BoundaryH n) (c : ℝ)
   have hb := po_busemann_smul hn g ξ p
   change busemann (g • ξ) (g • p) = busemann ξ p - Real.log (poConfFactor hn g ξ) at hb
   rw [hfix, hscale, Real.log_one, sub_zero] at hb
-  have he := BoundaryExtension.po_smul_rayTo hn g p ξ (busemann ξ p - c)
+  have he := LorentzModel.Boundary.po_smul_rayTo hn g p ξ (busemann ξ p - c)
   rw [hfix] at he
   simpa only [retract, hb] using he.symm
 
 theorem continuous_height {m : ℕ} :
-    Continuous (Horospherical.height : HUpper (m + 1) → ℝ) := by
-  have hc : Continuous (fun p : HUpper (m + 1) => Horospherical.vHeight p.val) :=
+    Continuous (Horosphere.height : HUpper (m + 1) → ℝ) := by
+  have hc : Continuous (fun p : HUpper (m + 1) => Horosphere.vHeight p.val) :=
     ((continuous_apply (Sum.inr 0)).comp continuous_val).sub
       ((continuous_apply (Sum.inl (Fin.last m))).comp continuous_val)
-  exact hc.inv₀ (fun p => (Horospherical.vHeight_pos p).ne')
+  exact hc.inv₀ (fun p => (Horosphere.vHeight_pos p).ne')
 
 theorem continuous_horizontal {m : ℕ} :
-    Continuous (Horospherical.horizontal : HUpper (m + 1) → Horospherical.Horizontal m) := by
+    Continuous (Horosphere.horizontal : HUpper (m + 1) → Horosphere.Horizontal m) := by
   apply continuous_height.smul
   apply (PiLp.continuous_toLp 2 _).comp
   exact continuous_pi_iff.mpr (fun i =>
     (continuous_apply (Sum.inl i.castSucc)).comp continuous_val)
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

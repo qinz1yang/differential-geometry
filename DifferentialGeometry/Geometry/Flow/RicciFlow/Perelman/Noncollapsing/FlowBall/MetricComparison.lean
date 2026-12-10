@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -15,14 +15,14 @@ open scoped _root_.Manifold ContDiff ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
 
 variable [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_exp_bounds
-    (hS : IsSolutionOn S D) {time : RealTimeInterval.FlowTime D}
+    (hS : IsSolutionOn S D) {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {s t : ℝ} (hst : s ≤ t) (hreg : Ioo s t ⊆ D.regular)
     (hstB : Icc s t ⊆ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
@@ -59,7 +59,7 @@ theorem inner_exp_bounds
       ∃ d : ℝ, HasDerivWithinAt (fun u => (S.metric u).inner x v v) d (Icc s t) q ∧
         |d| ≤ (2 * K) * (S.metric q).inner x v v := by
     intro q hq
-    have hr := ricci_abs_of_rm B hB (hstB hq) (hmem q hq) v
+    have hr := Perelman.ricci_abs_of_rm B hB (hstB hq) (hmem q hq) v
     rw [hsqrt] at hr
     have hr' : |ricciTensor (S.metric q) x v v| ≤
         K * (S.metric q).inner x v v := by
@@ -84,13 +84,13 @@ theorem inner_exp_bounds
       rw [← mul_assoc, ← Real.exp_add]
       simp only [neg_add_cancel, Real.exp_zero, one_mul]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_inner_exp_bounds_on_terminal_ball :
     ∃ eps₀ : Real, 0 < eps₀ ∧
-      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
         IsSolutionOn (I := I) S D →
-        ∀ {time : RealTimeInterval.FlowTime D}
+        ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
           (B : FlowMetricBall S time), B.IsRmControlled →
           Set.Ioo ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
           RiemannianMetricComplete (I := I) (S.metric (time : Real)) →
@@ -187,4 +187,4 @@ theorem exists_pos_inner_exp_bounds_on_terminal_ball :
       _ ≤ Real.exp (2 * n ^ 2 * eps) * (S.metric (time : Real)).inner x v v :=
         mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by nlinarith [harg])) hnn
 
-end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

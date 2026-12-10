@@ -16,7 +16,7 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -47,4 +47,4 @@ theorem injective_piece_of_ports (hext : G.externalCount = 0)
   exact (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff_of_path (G.pieceToCarrier i)
     ((G.pieceInwardHomotopy i).evalAt x)).mpr hy
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

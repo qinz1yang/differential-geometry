@@ -27,39 +27,39 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem disjointBoundaryCollarFamily_holds :
-    disjointBoundaryCollarFamily.{u} := by
+    DifferentialGeometry.Topology.Manifold.Reconstruction.disjointBoundaryCollarFamily.{u} := by
   intro X _ _ ι _ S _ _ e c hc h0 hdisj
-  exact DifferentialGeometry.Topology.Collar.disjointBoundaryCollarFamily hc h0 hdisj
+  exact DifferentialGeometry.Topology.Manifold.CollarFamily.disjointBoundaryCollarFamily hc h0 hdisj
 
 theorem seifertVanKampenPushout_holds :
-    seifertVanKampenPushout.{u} := by
+    DifferentialGeometry.Topology.Manifold.Reconstruction.seifertVanKampenPushout.{u} := by
   intro X _ U V hU hV hcover
   exact DifferentialGeometry.Topology.VanKampen.seifertVanKampen U V hU hV hcover
 
-def TangentOrientationSection.toManifoldOrientation {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (o : TangentOrientationSection M) : ManifoldOrientation ThreeModel M 3 where
+def _root_.DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.toManifoldOrientation {M : Type u} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) : ManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M 3 where
   dimension_eq := by simp
   orientation := o.orientation
   locally_constant := o.locally_constant
 
 nonrec
 theorem mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M)
-    (hf : Function.Bijective (mfderiv ThreeModel ThreeModel f x)) :
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
+    (f : M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ N) (x : M)
+    (hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x)) :
     (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv =
-      LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f x).toLinearMap hf := by
+      LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x).toLinearMap hf := by
   exact mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective f x hf
 
 theorem preservesOrientation_of_preservesTangentOrientation
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (oM : TangentOrientationSection M)
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (oN : TangentOrientationSection N)
-    (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N)
-    (h : PreservesTangentOrientation oM oN f) :
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (oM : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] (oN : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection N)
+    (f : M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ N)
+    (h : DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation oM oN f) :
     f.preservesOrientation oM.toManifoldOrientation oN.toManifoldOrientation := by
   intro x
   obtain ⟨hf, hfx⟩ := h.2 x
@@ -68,23 +68,23 @@ theorem preservesOrientation_of_preservesTangentOrientation
 
 section
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 nonrec
 theorem preservesTangentOrientation_of_preservesManifoldOrientation
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
-    (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N)
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
+    (oM : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (oN : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection N)
+    (f : M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ N)
     (h : f.preservesOrientation oM.toManifoldOrientation oN.toManifoldOrientation) :
-    PreservesTangentOrientation oM oN f := by
+    DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation oM oN f := by
   exact preservesTangentOrientation_of_preservesManifoldOrientation oM oN f h
 
 end
 
-theorem OrientedThreeStage.preservesOrientation_toClosedOrientedManifold
-    {P Q : OrientedThreeStage.{u}} {f : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier}
-    (h : PreservesTangentOrientation P.orientation Q.orientation f) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.preservesOrientation_toClosedOrientedManifold
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {f : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier}
+    (h : DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation P.orientation Q.orientation f) :
     f.preservesOrientation P.toClosedOrientedManifold.orientation
       Q.toClosedOrientedManifold.orientation := by
   intro x
@@ -92,7 +92,7 @@ theorem OrientedThreeStage.preservesOrientation_toClosedOrientedManifold
     P.orientation Q.orientation f h x
 
 def InitialIdentification.toFiniteSurgeryHistory
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
     (A : InitialIdentification P g H) (hn : 0 < H.eventCount)
     (bridge : (i : Fin H.eventCount) →
       DifferentialGeometry.RicciFlow.Surgery.MetricCutCapEvent
@@ -107,16 +107,16 @@ def InitialIdentification.toFiniteSurgeryHistory
       P.toClosedOrientedManifold g where
   diffeomorph := A.map
   orientation_preserving :=
-    OrientedThreeStage.preservesOrientation_toClosedOrientedManifold A.positive
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.preservesOrientation_toClosedOrientedManifold A.positive
   metric_eq := A.metric_eq
 
 theorem exists_poincare_controlled_extinction_of_observedHistory
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (H : ObservedHistory.{u})
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (H : EventData.ObservedHistory.{u})
     (A : InitialIdentification P g H) [Nonempty P.Carrier]
-    (hc : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition)
+    (hc : (i : Fin H.eventCount) → DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
     (hout : (i : Fin H.eventCount) →
       letI : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : (H.event i).old => (H.event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ i : Fin H.eventCount, ∀ c : ConnectedComponents (H.event i).discarded.Carrier,
       DifferentialGeometry.Topology.isPoincareStandard
@@ -124,7 +124,7 @@ theorem exists_poincare_controlled_extinction_of_observedHistory
     (hempty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
   have hn : 0 < H.eventCount :=
-    @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
+    @EventData.ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
   refine ⟨{ history := H.toSurgeryFiniteSurgeryHistoryOfCutCapCompletion hn hc hout
             time := H.time (Fin.last H.eventCount)
             time_pos := H.last_time_pos hn
@@ -133,7 +133,7 @@ theorem exists_poincare_controlled_extinction_of_observedHistory
             controlled := ?_
             extinct := ?_ }⟩
   · intro i
-    exact SphericalCutCapTransition.ofSmoothCutCapTransition_poincareControlled
+    exact DifferentialGeometry.Topology.ThreeManifold.Surgery.ofSmoothCutCapTransition_poincareControlled
       (H.event i).transition (hc i) (hctrl i)
   · exact ⟨rfl, hempty⟩
 

@@ -12,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
@@ -20,14 +19,14 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lVelocity_comp_of_hasDerivAt
     (alpha : ℝ → M) {f : ℝ → ℝ} {c s : ℝ}
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (f s))
     (hf : HasDerivAt f c s) :
-    lVelocity (I := I) (alpha ∘ f) s =
-      c • lVelocity (I := I) alpha (f s) := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha ∘ f) s =
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (f s) := by
   have hfm : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f s :=
     mdifferentiableAt_iff_differentiableAt.mpr hf.differentiableAt
   have hchain := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I)
@@ -43,21 +42,21 @@ private theorem lVelocity_comp_of_hasDerivAt
     with_unfolding_all
       exact congrArg (mfderiv 𝓘(ℝ, ℝ) I alpha (f s)) hfval
   have hlin : (mfderiv 𝓘(ℝ, ℝ) I alpha (f s)) c =
-      c • lVelocity (I := I) alpha (f s) := by
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (f s) := by
     have h := (tangentLinearMapToModel (mfderiv 𝓘(ℝ, ℝ) I alpha (f s))).map_smul c (1 : ℝ)
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) (alpha (f s))).injective
-    simpa only [smul_eq_mul, mul_one, lVelocity, tangentLinearMapToModel_apply,
+    simpa only [smul_eq_mul, mul_one, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, tangentLinearMapToModel_apply,
       tangentSpaceModelContinuousLinearEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_symm_apply, map_smul] using h
   with_unfolding_all exact (hchain1.trans hcompval).trans hlin
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRegularizedLagrangian_sqrt_sub_sq_mul
-    (S : SolutionFamily (I := I) (M := M)) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
     (alpha : ℝ → M) (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha r) :
     lRegularizedLagrangian S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
         (Real.sqrt (r ^ 2 + d)) * (r / Real.sqrt (r ^ 2 + d)) =
@@ -88,12 +87,12 @@ theorem lRegularizedLagrangian_sqrt_sub_sq_mul
   simp only [map_smul, smul_apply, smul_eq_mul]
   have hkin := congrArg
     (fun u : ℝ => (S.metric (-d - r ^ 2)).inner (alpha u)
-      (lVelocity (I := I) alpha u) (lVelocity (I := I) alpha u)) hinverse
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u)) hinverse
   field_simp [hr.ne', hspos.ne']
   nlinarith only [hkin]
 
 theorem lRegularizedAction_sqrt_sub_sq
-    (S : SolutionFamily (I := I) (M := M)) {d a c : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lRegularizedAction S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
@@ -130,7 +129,7 @@ theorem lRegularizedAction_sqrt_sub_sq
 variable [T2Space M]
 
 theorem lRegularizedAction_sqrt_sub_sq_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {d a c : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
     (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)
@@ -167,17 +166,16 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_sqrt_add_sq_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {d a c : ℝ} (hd : 0 < d) (ha : 0 < a) (hac : a ≤ c)
     (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
     (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)

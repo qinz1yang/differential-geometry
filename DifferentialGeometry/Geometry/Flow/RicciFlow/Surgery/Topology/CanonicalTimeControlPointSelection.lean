@@ -12,17 +12,16 @@ public import DifferentialGeometry.Analysis.Calculus.Descent
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def HasSpatialCanonicalTimeControl
     (H : ObservedHistory.{u}) (eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier) : Prop :=
-  (∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
+  (∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
     W.capTubeHasNeckChart eps) ∧
   (H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →
     |derivWithin (fun t => metricScalarAt (H.stageMetric (H.activeStage v) t) z)
@@ -30,13 +29,13 @@ def HasSpatialCanonicalTimeControl
       Ctime * metricScalarAt (H.stageMetric (H.activeStage v) v) z ^ 2)
 
 theorem exists_localized_canonical_time_control_point_selection
-    (H : ObservedHistory.{u}) (q : CutoffParameters)
+    (H : ObservedHistory.{u}) (q : Surgery.Topology.CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hderivative : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →
@@ -48,7 +47,7 @@ theorem exists_localized_canonical_time_control_point_selection
     (r A L : ℝ) (hr : 0 < r) (hA : 0 < A) (hL : 0 < L)
     (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ T)
     (haSeed : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (x : (H.stageAt T).Carrier)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage T) T) p (A * r))
@@ -147,4 +146,4 @@ theorem exists_localized_canonical_time_control_point_selection
       ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith only [hr]))
   · simpa only [R, Good, d] using hgood
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

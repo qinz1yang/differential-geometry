@@ -40,7 +40,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
@@ -55,10 +55,10 @@ structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
   kind_mem : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ i, PlanarBase.{u} (kind i)
   map : ∀ i, (base i).surface.Carrier × Circle → M
-  smooth : ∀ i, ContMDiff ((SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+  smooth : ∀ i, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
     (map i)
   mfderiv_bijective : ∀ i q, Bijective
-    (mfderiv ((SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) (map i) q)
+    (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) (map i) q)
   covers : ⋃ i, range (map i) = univ
   side : Seam → Bool → Σ i, Fin (kind i)
   side_bijective : Bijective (uncurry side)
@@ -110,7 +110,7 @@ theorem collarPoint_portEquiv_symm (u : Circle) (r : EuclideanHalfSpace 1) (v : 
   rw [← h]
   rfl
 
-def toEmbeddedPieceSystem : EmbeddedPieceSystem (NoCuts.carrier A) where
+def toEmbeddedPieceSystem : EmbeddedPieceSystem (Geometrization.carrier A) where
   count := Fintype.card P.Piece
   count_pos := Fintype.card_pos_iff.mpr P.nonempty
   kind j := P.kind (P.pieceEquiv j)
@@ -256,7 +256,7 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
   smooth i := fun q => codRestr_contMDiffAt (V := N.componentOpen K)
     (fun q => (P.mk_map i.1 q).trans i.2) ((P.smooth i.1) q)
   mfderiv_bijective i q := by
-    have hf' : MDifferentiableAt ((SurfaceModel.model (P.base i.1).surface.kind).prod (𝓡 1))
+    have hf' : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model (P.base i.1).surface.kind).prod (𝓡 1))
         (𝓡 3) (fun q => compPoint K ((P.mk_map i.1 q).trans i.2)) q :=
       (codRestr_contMDiffAt (V := N.componentOpen K) (fun q => (P.mk_map i.1 q).trans i.2)
         ((P.smooth i.1) q)).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -362,4 +362,4 @@ end Component
 
 end ClosedPieceSystem
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

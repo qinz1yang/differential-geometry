@@ -15,8 +15,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

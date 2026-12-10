@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem traces_to_bottom (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horizon}
+theorem traces_to_bottom (H : EventData.ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horizon}
     (het : ae ≤ t) {τ r K : ℝ} (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2) (hwin : (t : ℝ) - ae ≤ τ * r ^ 2)
     {y : (H.stageAt t).Carrier}
@@ -71,7 +71,7 @@ theorem traces_to_bottom (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horiz
     subst hve
     exact ⟨BackwardPointTrace.singleton H (H.activeStage v) z⟩
 
-theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
+theorem boot (H : EventData.ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
     (ha'e : a' ≤ ae) (het : ae ≤ t) (hta : t ≤ a) (ha' : a' ≤ a)
     {y : (H.stageAt a).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a') (H.activeStage a) (H.activeStage_mono ha') y)
@@ -156,7 +156,7 @@ theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
         riemannianEDistOf (H.stageMetric (H.activeStage w) w)
           (Yt.point (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwt)) z <
           ENNReal.ofReal ρ →
-      ∀ x : TangentSpace ThreeModel z,
+      ∀ x : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       ricciTensor (H.stageMetric (H.activeStage w) w) z x x ≤
         C / ((w : ℝ) - ae) * (H.stageMetric (H.activeStage w) w).inner z x x := by
     intro w haw hwt hlt z hz x
@@ -164,9 +164,9 @@ theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
     have hB0 : 0 ≤ B / r ^ 2 := (Real.sqrt_nonneg _).trans hb
     have hR : ricciTensor (H.stageMetric (H.activeStage w) w) z x x ≤
         3 * (B / r ^ 2) * (H.stageMetric (H.activeStage w) w).inner z x x := by
-      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := ThreeModel)
+      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (H.stageMetric (H.activeStage w) w) z x
-      have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+      have hfin : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       rw [hfin] at h1
       exact (le_abs_self _).trans (h1.trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hb (by norm_num))
@@ -194,7 +194,7 @@ theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
   rw [mul_sub]
   linarith
 
-theorem ball_subset (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
+theorem ball_subset (H : EventData.ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     {p z : (H.stageAt v).Carrier} {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (h : riemannianEDistOf (H.stageMetric (H.activeStage v) v) p z < ENNReal.ofReal α)
     (hγ : α + β ≤ γ) :
@@ -222,8 +222,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -231,7 +230,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hU_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hU_of_parts {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBig : ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
@@ -247,7 +246,7 @@ theorem hU_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
             (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
             (σ * r) ∧
           ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-            ballVolume (N.stageMetric (N.activeStage w) w)
+            DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r)) →
         ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a' ≤ w) (hwa : w ≤ a),
@@ -305,7 +304,7 @@ theorem hU_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r) ∧
             ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
                 (σ * r)) →
         ∃ (ae : Icc (0 : ℝ) N.horizon) (haa : ae ≤ a)

@@ -8,33 +8,19 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedCompon
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (dualTensorFrameS
-    fiberNormSqComponent
-    fiberNormSqComponent_add
-    fiberNormSqComponent_dualTensorFrameS
-    fiberNormSqComponent_smul
-    fiberNormSqSummand
-    fiberNormSqSummand_eq_component_sq
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-    riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (dualTensorFrameS fiberNormSqComponent_dualTensorFrameS)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqComponent_add fiberNormSqComponent_smul fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -122,7 +108,7 @@ private lemma orthonormal_riemannianFiberNormSq_exists_basis
     rw [hriemannianFiberNormSq0] at hpd
     have hTm0 : TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := t) (x := x) T = 0 :=
-      (DifferentialGeometry.TensorMetric.tensorInnerPointwise_eq_zero_iff (I := I)
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_eq_zero_iff (I := I)
         (M := M) g 0 t x _).mp hpd.symm
     have hT0model : TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := t) (x := x) T =
@@ -308,7 +294,7 @@ private lemma riemannOp_tensorCovS_frameEnergy_le
       obtain ⟨bse, hbse⟩ :=
         orthonormal_riemannianFiberNormSq_exists_basis (I := I) (M := M)
           g (t + 1) x (Nat.succ_pos t) e horth hrepr
-      exact sum_riemannianFiberNormSq_riemannOpS_le_Cx
+      exact Tensor.sum_riemannianFiberNormSq_riemannOpS_le_Cx
         (I := I) (M := M) g x (t + 1) e bse hbse horth hrepr T
 
 omit [SigmaCompactSpace M] in
@@ -343,8 +329,8 @@ theorem exists_continuous_riemannOp_tensorCovS_frameEnergy_bound
     (riemannOp_tensorCovS_frameEnergy_le (I := I) (M := M) g t x e horth hrepr T)
     (mul_le_mul_of_nonneg_right hCx_le_C hriemannianFiberNormSq_nonneg)
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
 end

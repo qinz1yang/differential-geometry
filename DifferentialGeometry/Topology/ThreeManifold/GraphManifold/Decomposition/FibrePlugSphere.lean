@@ -17,12 +17,12 @@ noncomputable section
 
 open Set Function Filter Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 def boundedSplitInterior (W : CompactCarrier.{u}) : Type u := W.interior
 
@@ -81,7 +81,7 @@ theorem plugInteriorClamp_local
     filter_upwards [hf.contMDiffAt.continuousAt.preimage_mem_nhds
       (W.interior.isOpen.mem_nhds hx)] with y hy
     exact plugInteriorClamp_val a hy
-  have hloc := IsLocalDiffeomorphAt.of_eventuallyEq heq hf
+  have hloc := LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq hf
   have hgV : ∀ y, (boundedSplitInteriorVal W ∘ plugInteriorClamp a ∘ f) y ∈ W.interior :=
     fun y => (plugInteriorClamp a (f y)).property
   have hlift := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hgV hloc
@@ -105,7 +105,7 @@ def plugHostSide (h : E.IsSplitSeam j b) : Fin 3 :=
 theorem plugCross_zero (h : E.IsSplitSeam j b) :
     (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0 := by
   have h0 := h.2.2
-  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   exact h0
 
 private theorem plugSeam_zero (j : Fin E.toTorus.pairing.count) (b : Bool) (t : Torus) :
@@ -203,7 +203,7 @@ theorem plugSeam_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Toru
   rfl
 
 theorem plugHost_local (h : E.IsSplitSeam j b) {q : ℂ × Circle}
-    (hq : q.1 ∈ SplitTube.pantsInterior) :
+    (hq : q.1 ∈ MoveSplitCappedProfile.pantsInterior) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model ∞ (E.plugHost h) q :=
   E.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampPants hq)
 
@@ -222,7 +222,7 @@ def plugFallback (h : E.IsSplitSeam j b) : W.interior :=
     (E.plugSolid_local h (q := (0, 1)) (by simp))⟩
 
 def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
-    SplitTube.SplitCharts (boundedSplitInterior W) where
+    Seifert.SplitCharts (boundedSplitInterior W) where
   host := E.plugHostSide h
   e₀ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1
   e₁ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 1 0
@@ -259,8 +259,8 @@ def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
       (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq')) heq
     refine E.toTorus.pieceChart_injOn _ _ _ _ (isLocalDiffeomorphAt_clampPants hq) ?_ he
     intro he
-    have h1 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq)
-    have h2 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq')
+    have h1 := clampPants_val.{u} (Seifert.pantsInterior_subset hq)
+    have h2 := clampPants_val.{u} (Seifert.pantsInterior_subset hq')
     have he' := congrArg
       (fun x : pantsPlanarBase.{u}.surface.Carrier => (x : planarSet.{u} 3).val) he
     change (clampPants.{u} q.1 : planarSet.{u} 3).val =
@@ -305,7 +305,7 @@ theorem boundedSplitCharts_solid_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearS
     (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq))
 
 theorem boundedSplitCharts_host_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
-    (q : ℂ × Circle) (hq : q.1 ∈ SplitTube.pantsInterior) :
+    (q : ℂ × Circle) (hq : q.1 ∈ MoveSplitCappedProfile.pantsInterior) :
     boundedSplitInteriorVal W ((E.boundedSplitCharts h hlin).hostMap q) =
       E.toTorus.pieceChart (E.hostPiece j b) pantsPlanarBase (E.splitData h).ΘH clampPants q :=
   plugInteriorClamp_val (E.plugFallback h)
@@ -358,7 +358,7 @@ private theorem plugTubePartial (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j
       d.source = sphereSignedCollarSource ∧
       d.target = E.plugLiftedTubeMap h hlin '' sphereSignedCollarSource ∧
       d.toFun = E.plugLiftedTubeMap h hlin := by
-  apply IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  apply LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
   · intro q
     have hq : -1 < q.val.2 ∧ q.val.2 < 1 := q.property.2
     apply E.plugLiftedTubeMap_local h hlin
@@ -394,7 +394,7 @@ private theorem plugClampedHalfPoint_zero : plugClampedHalfPoint 0 = halfZero :=
   norm_num
   exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero).trans rfl
 
-private theorem plugCollars_avoid_compact {n : ℕ} (A : BoundaryTori W n)
+private theorem plugCollars_avoid_compact {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
     {K : Set W.Carrier} (hK : IsCompact K) (hKI : K ⊆ W.interior) :
     ∃ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ 1 ∧ ∀ r,
       Disjoint K (shrinkHalfCollar hρ (A.collar r)).target := by
@@ -498,12 +498,12 @@ theorem exists_boundedSplitSignedTube (j : Fin E.toTorus.pairing.count) (b : Boo
   · intro r
     exact (hav r).mono_left hsub
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibrePlugSignedTube :
-    ∃ (W : CompactCarrier.{u}) (E : DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation W)
+    ∃ (W : CompactCarrier.{u}) (E : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation W)
       (j : Fin E.toTorus.pairing.count),
       W.kind = .withBoundary ∧ E.toTorus.components.count = 2 ∧
       E.toTorus.pairing.count = 1 ∧ E.toTorus.externalCount = 2 ∧

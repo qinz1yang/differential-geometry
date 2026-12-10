@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -18,8 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Connection.ConnectionDifference
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,25 +46,25 @@ theorem ricciTensor_sub_eq_connectionDifference_palatini (g₀ g₁ : SmoothRiem
     (v w : TangentSpace I x) :
     ricciTensor (I := I) g₁ x v w - ricciTensor (I := I) g₀ x v w =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
           ((covDerivConnectionDifference (I := I) g₀ g₁
-                (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
+                (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i))
                 (smoothExtensionTangent (I := I) x v)
                 (smoothExtensionTangent (I := I) x w) x
               - covDerivConnectionDifference (I := I) g₀ g₁
                 (smoothExtensionTangent (I := I) x v)
-                (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
+                (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i))
                 (smoothExtensionTangent (I := I) x w) x)
             + (connectionDifference (I := I) g₁ g₀ x
                   (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x v)
                     (smoothExtensionTangent (I := I) x w) x)
                   (smoothExtensionTangent (I := I) x
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) x)
+                    ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i) x)
                 - connectionDifference (I := I) g₁ g₀ x
                   (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x
-                      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
+                      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i))
                     (smoothExtensionTangent (I := I) x w) x)
                   (smoothExtensionTangent (I := I) x v x))) i :=
   ricciTensor_sub_eq_basisSum_difference (I := I) g₀ g₁ x v w

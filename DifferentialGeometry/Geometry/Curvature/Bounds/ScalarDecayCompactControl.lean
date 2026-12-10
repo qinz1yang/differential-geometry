@@ -18,16 +18,15 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem scalarDecay_edist_ne_top [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p x : M) :
     riemannianEDistOf (I := I) g p x ≠ ⊤ := by

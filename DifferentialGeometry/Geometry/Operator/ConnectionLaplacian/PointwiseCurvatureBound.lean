@@ -6,22 +6,22 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Operator.ConnectionLaplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -71,8 +71,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
 theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound
-    (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
-    (Curv : SmoothCcTensor g 0 3) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
+    (g : SmoothRiemannianMetric I M) (T₀ : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2)
+    (Curv : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 3) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 x (Curv.toSection x) ≤
         C₀ ^ 2 *
@@ -91,8 +91,8 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound
             (covGrad (I := I) (M := M) g 0 2 T₀)).toFun) := by
   classical
   set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
-  set S : SmoothCcTensor g 0 3 := covGrad (I := I) (M := M) g 0 2 T₀ with hS_def
-  set Hess : SmoothCcTensor g 0 (3 + 1) :=
+  set S : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 3 := covGrad (I := I) (M := M) g 0 2 T₀ with hS_def
+  set Hess : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 (3 + 1) :=
     covGrad (I := I) (M := M) g 0 3 (covGrad (I := I) (M := M) g 0 2 T₀) with hHess_def
   set nT : ℝ := tensorL2Norm (I := I) (M := M) g 0 2 T₀.toFun with hnT_def
   set nGrad : ℝ := tensorL2Norm (I := I) (M := M) g 0 3 S.toFun with hnGrad_def
@@ -108,31 +108,31 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound
     have hfun : T₀.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := 2) (x := x) (T₀.toSection x) := rfl
     rw [hfun]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 2 _
+    exact Analysis.Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 2 _
   have hbridgeGrad : nGrad ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 3 x (S.toSection x) ∂μ := by
     rw [hnGrad_def, hμ_def]
     have hfun : S.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := 3) (x := x) (S.toSection x) := rfl
     rw [hfun]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 3 _
+    exact Analysis.Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 3 _
   have hbridgeHess : nHess ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 (3 + 1) x (Hess.toSection x) ∂μ := by
     rw [hnHess_def, hμ_def]
     have hfun : Hess.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := 3 + 1) (x := x) (Hess.toSection x) := rfl
     rw [hfun]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 (3 + 1) _
+    exact Analysis.Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 (3 + 1) _
   have hbridgeCurv : nCurv ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 3 x (Curv.toSection x) ∂μ := by
     rw [hnCurv_def, hμ_def]
     have hfun : Curv.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
         (r := 0) (s := 3) (x := x) (Curv.toSection x) := rfl
     rw [hfun]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 3 _
-  have hintT := integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 2 T₀
-  have hintGrad := integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 3 S
-  have hintHess := integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (3 + 1) Hess
+    exact Analysis.Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 3 _
+  have hintT := Analysis.Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 2 T₀
+  have hintGrad := Analysis.Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 3 S
+  have hintHess := Analysis.Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (3 + 1) Hess
   set RHS : M → ℝ := fun x =>
     C₀ ^ 2 *
       (riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T₀.toSection x) +
@@ -210,7 +210,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [BoundarylessManifold I M] in
 theorem secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound
-    (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
+    (g : SmoothRiemannianMetric I M) (T₀ : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x) ≤
@@ -226,7 +226,7 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound
           (covGrad (I := I) (M := M) g 0 2 T₀)).toFun ^ 2 ≤
       (2 + 3 * C₀ + 2 * C₀ ^ 2) *
         (tensorL2Norm (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 T₀).toFun ^ 2 +
+            (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀).toFun ^ 2 +
           tensorL2Norm (I := I) (M := M) g 0 2 T₀.toFun ^ 2) := by
   refine secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor (I := I) (M := M) g T₀
     (covGradRoughLapCurv (I := I) (M := M) g T₀) C₀ hC₀
@@ -234,8 +234,8 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound
   exact tensorL2Norm_le_of_pointwise_fiberNormSq_bound (I := I) (M := M) g T₀
     (covGradRoughLapCurv (I := I) (M := M) g T₀) C₀ hC₀ hpt
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.ConnectionLaplacian
 
 end

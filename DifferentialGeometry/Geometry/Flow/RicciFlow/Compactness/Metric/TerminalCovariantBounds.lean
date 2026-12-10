@@ -50,10 +50,9 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -63,7 +62,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_local_metric_covariant_bounds_before_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ (U : Set M) (c : ℝ) (C : ℕ → ℝ), IsOpen U ∧ p ∈ U ∧
@@ -72,7 +71,7 @@ theorem exists_local_metric_covariant_bounds_before_terminal
         metricCovDerivNorm (I := I) r (S.metric t) (S.metric c) x ≤ C r := by
   classical
   obtain ⟨V, d, C₀, hV, hpV, hVc, had, hdb, hcurv⟩ :=
-    exists_local_curvature_derivative_bounds_before_terminal S hS hab hslab hreg p
+    Estimates.Shi.exists_local_curvature_derivative_bounds_before_terminal S hS hab hslab hreg p
   have : LocallyCompactSpace H := I.locallyCompactSpace
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   obtain ⟨K, hK, hpK, hKV⟩ := exists_compact_between isCompact_singleton hV
@@ -92,4 +91,4 @@ theorem exists_local_metric_covariant_bounds_before_terminal
     hK.of_isClosed_subset isClosed_closure hclosure, had.trans hdc, hcb, hC0,
     fun r t ht x hx => hC r t ht x (hclosure hx)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Compactness.Metric

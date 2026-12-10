@@ -10,9 +10,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Dis
 
 noncomputable section
 
-namespace DifferentialGeometry.BoundaryQuasiconformal
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open HyperbolicBoundary BoundaryTopology BoundaryHomeomorph BoundaryVisual BoundaryDistortion
 
 variable {n : ℕ}
 
@@ -115,4 +114,4 @@ theorem hasLocalMetricDistortion_of_crossRatioControl (φ : BoundaryH n ≃ₜ B
   exact (sq_le_sq₀ (chordDist_nonneg _ _) (mul_nonneg (Real.sqrt_nonneg L)
     (chordDist_nonneg _ _))).mp hsquare
 
-end DifferentialGeometry.BoundaryQuasiconformal
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

@@ -21,9 +21,8 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -31,15 +30,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
+theorem vol_ball_ge_of_nonround_witness_wide {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
-      ∀ v : TangentSpace ThreeModel y,
-        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := ThreeModel) g y v v)
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g y v v)
     {ρ : ℝ} (hρ : 0 < ρ) (hρR : ρ ≤ 2 * C1 / Real.sqrt (metricScalarAt g x)) :
     ENNReal.ofReal (Real.exp (-(4 * C1 * Real.sqrt K)) / (64 * C1 ^ 3 * C2) * ρ ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by
   set Q := metricScalarAt g x with hQdef
   have hQ : 0 < Q := W.Q_pos
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
@@ -59,23 +58,23 @@ theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P
     rw [hR, mul_div_assoc]
     linarith
   have hvolR : ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x R) :=
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x R) :=
     (W.volume hnr).trans (measure_mono hdomain)
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   have hq : 0 ≤ Real.sqrt K * Real.sqrt Q := by positivity
-  have hcoef : ((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * (Real.sqrt K * Real.sqrt Q) ^ 2 =
+  have hcoef : ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℕ) : ℝ) * (Real.sqrt K * Real.sqrt Q) ^ 2 =
       2 * K * Q := by
     rw [hdim, mul_pow, Real.sq_sqrt hK, Real.sq_sqrt hQ.le]
     norm_num
     ring
-  have hRic' : ∀ y ∈ riemannianBallOf g x R, ∀ v : TangentSpace ThreeModel y,
-      -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * (Real.sqrt K * Real.sqrt Q) ^ 2) *
-          g.inner y v v ≤ ricciTensor (I := ThreeModel) g y v v := by
+  have hRic' : ∀ y ∈ riemannianBallOf g x R, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+      -(((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℕ) : ℝ) * (Real.sqrt K * Real.sqrt Q) ^ 2) *
+          g.inner y v v ≤ ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g y v v := by
     intro y hy v
     rw [hcoef]
     exact hRic y hy v
   have hmain :=
-    Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
       (RiemannianMetricComplete.of_compact g) x hq hρ hρR hRic'
   rw [hdim] at hmain
   have h31 : ((3 - 1 : ℕ) : ℝ) = 2 := by norm_num
@@ -100,19 +99,19 @@ theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P
           ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) := by
         rw [← ENNReal.ofReal_mul hA, hid]
     _ ≤ ENNReal.ofReal (Real.exp (-(Real.sqrt K * Real.sqrt Q * 2 * R)) * (ρ / (2 * R)) ^ 3) *
-          riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x R) :=
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x R) :=
         mul_le_mul' le_rfl hvolR
-    _ ≤ riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := hmain
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x ρ) := hmain
 
-theorem vol_ball_ge_of_nonround_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
+theorem vol_ball_ge_of_nonround_witness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
-      ∀ v : TangentSpace ThreeModel y,
-        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := ThreeModel) g y v v)
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g y v v)
     {ρ : ℝ} (hρ : 0 < ρ) (hρQ : ρ ≤ (Real.sqrt (metricScalarAt g x))⁻¹) :
     ENNReal.ofReal (Real.exp (-(4 * C1 * Real.sqrt K)) / (64 * C1 ^ 3 * C2) * ρ ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by
   have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
   have hC1 : 1 ≤ C1 := by
     have h := W.radius_lower.trans W.radius_upper
@@ -123,20 +122,20 @@ theorem vol_ball_ge_of_nonround_witness {P : OrientedThreeStage.{u}} {g : P.Metr
   exact div_le_div_of_nonneg_right (by linarith) hsQ.le
 
 theorem not_requiresVolume_of_round {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeModel M} {eps C : ℝ} {x : M} {U : Set M}
-    (whole : U = connectedComponent x) (data : Geometry.Neck.SpatialRoundComponent g eps x U) :
-    ¬ (Geometry.Neck.SpatialCanonicalAlternative.round (C := C) whole data).requiresVolume :=
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {eps C : ℝ} {x : M} {U : Set M}
+    (whole : U = connectedComponent x) (data : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponent g eps x U) :
+    ¬ (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round (C := C) whole data).requiresVolume :=
   id
 
-theorem exists_kappa_ballVolume_of_nonround_witness {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
+theorem exists_kappa_ballVolume_of_nonround_witness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g : P.Metric} {x : P.Carrier} {eps C1 C2 K : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
-      ∀ v : TangentSpace ThreeModel y,
-        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := ThreeModel) g y v v) :
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        -(2 * K * metricScalarAt g x) * g.inner y v v ≤ ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g y v v) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ (Real.sqrt (metricScalarAt g x))⁻¹ →
-      ENNReal.ofReal (κ * ρ ^ 3) ≤ Geometry.Collapse.ballVolume g x ρ := by
+      ENNReal.ofReal (κ * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g x ρ := by
   have hC1 : 1 ≤ C1 := by
     have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
     have h := W.radius_lower.trans W.radius_upper

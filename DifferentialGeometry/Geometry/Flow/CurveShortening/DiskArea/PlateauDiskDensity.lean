@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,14 +24,14 @@ def DiskSmoothExtension (I : ModelWithCorners ℝ E H) (u : C(Disk, Q)) (U : ℂ
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem DiskSmoothExtension.smoothUpToBoundary {u : C(Disk, Q)} {U : ℂ → Q}
     (h : DiskSmoothExtension I u U) :
-    ContMDiffOn 𝓘(ℝ, ℂ) I ∞ (diskExtension u) (Metric.closedBall (0 : ℂ) 1) := by
+    ContMDiffOn 𝓘(ℝ, ℂ) I ∞ (DifferentialGeometry.Geometry.Measure.diskExtension u) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨heq, N, _hN, hDN, hU⟩ := h
   refine (hU.mono hDN).congr fun z hz => ?_
-  exact (diskExtension_coe u ⟨z, hz⟩).trans (heq ⟨z, hz⟩).symm
+  exact (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨z, hz⟩).trans (heq ⟨z, hz⟩).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 def smoothDiskOfDiskSmoothExtension {u : C(Disk, Q)} {U : ℂ → Q}
-    (h : DiskSmoothExtension I u U) : SmoothDisk (I := I) (Q := Q) where
+    (h : DiskSmoothExtension I u U) : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q) where
   map := u
   smooth z := by
     obtain ⟨heq, N, hN, hDN, hUN⟩ := h
@@ -44,14 +44,14 @@ def smoothDiskOfDiskSmoothExtension {u : C(Disk, Q)} {U : ℂ → Q}
       agrees := ?_ }⟩
     intro w hw
     rw [heq ⟨w, hw.2⟩]
-    exact (diskExtension_coe u ⟨w, hw.2⟩).symm
+    exact (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨w, hw.2⟩).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 @[simp] theorem smoothDisk_of_diskSmoothExtension_map {u : C(Disk, Q)} {U : ℂ → Q}
     (h : DiskSmoothExtension I u U) : (smoothDiskOfDiskSmoothExtension h).map = u := rfl
 
 def HasDiskSmoothExtensionDensity (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q) : Prop :=
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) : Prop :=
   ∀ v : DiskCompetitor g γ,
     ∃ (vj : ℕ → C(Disk, Q)) (Uj : ℕ → ℂ → Q),
       (∀ j, DiskSmoothExtension I (vj j) (Uj j) ∧
@@ -60,7 +60,7 @@ def HasDiskSmoothExtensionDensity (g : SmoothRiemannianMetric I Q)
 
 omit [FiniteDimensional ℝ E] in
 theorem plateauDiskDensity_of_hasDiskSmoothExtensionDensity (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
     (h : HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ) :
     PlateauDiskDensity (I := I) (Q := Q) g γ := by
   intro v
@@ -70,10 +70,10 @@ theorem plateauDiskDensity_of_hasDiskSmoothExtensionDensity (g : SmoothRiemannia
 
 omit [FiniteDimensional ℝ E] in
 theorem smooth_exact_disk_density_of_plateauDiskDensity
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hd : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop)
     (v : DiskCompetitor g γ.toContinuousLoop) :
-    ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
+    ∃ w : ℕ → MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
       Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) :=
   hd v
@@ -81,7 +81,7 @@ theorem smooth_exact_disk_density_of_plateauDiskDensity
 
 theorem hasDiskSmoothExtensionDensity_of_smoothDisk_competitors [I.Boundaryless] [T2Space Q]
     [CompactSpace Q] [Nonempty Q] (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q) (w : SmoothDisk (I := I) (Q := Q))
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) (w : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (htrace : ∀ θ, w.map (diskBoundary θ) = γ θ) :
     ∃ vj : ℕ → C(Disk, Q), ∃ Uj : ℕ → ℂ → Q,
       (∀ j, DiskSmoothExtension I (vj j) (Uj j) ∧
@@ -97,4 +97,4 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(�
 
 end StandardModel
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

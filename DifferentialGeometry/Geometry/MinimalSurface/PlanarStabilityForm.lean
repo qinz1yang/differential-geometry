@@ -24,7 +24,7 @@ theorem stab_components_of_norm {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → �
     (h : 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + W x * ψ x ^ 2)) :
     0 ≤ (∫ z in Ω, ((fderiv ℝ ψ z 1) ^ 2 + (fderiv ℝ ψ z Complex.I) ^ 2)) +
       ∫ z in Ω, W z * ψ z ^ 2 := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_norm_form hΩ subset_rfl hW hψ
+  rw [DifferentialGeometry.Analysis.Elliptic.Euclidean.integral_norm_form hΩ subset_rfl hW hψ
     hψc hψΩ] at h
   exact h
 

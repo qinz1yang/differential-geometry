@@ -13,16 +13,15 @@ open Bundle Filter Manifold Set
 open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,14 +47,14 @@ private theorem gradient_dist_of_minimizing_exp
     smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm q v hv
       (by
         simpa only
-          [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+          [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
           using hmin)
   have heq := gradientFun_eq_of_differentiable_lower_support (I := I) g
     (hρ.mdifferentiableAt (by simp)) hd
     (hmin.symm.trans hcontact.symm)
     (by
       simpa only
-        [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+        [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
         using hbound)
   exact heq.symm.trans hgrad
 
@@ -72,7 +71,7 @@ theorem gradient_intrinsic_ray_distance_support
     intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
   have hspeed : g.inner (gamma s) (curveVelocity (I := I) gamma s)
       (curveVelocity (I := I) gamma s) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
   have hradial : dist p (gamma s) = s := by
     have h := hiso.dist_eq 0 ⟨s, hs.le⟩
     change dist (gamma 0) (gamma s) = |(0 : ℝ) - s| at h
@@ -92,7 +91,7 @@ theorem gradient_intrinsic_ray_distance_support
           (curveVelocity (I := I) gamma s) ((-s) * t) :=
         intrinsicGeo_smul_apply (I := I) g hEnorm (gamma s)
           (curveVelocity (I := I) gamma s) (-s) t
-      _ = _ := (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm p u s)
+      _ = _ := (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p u s)
         ((-s) * t)).symm
   have htime : (-s) * 1 + s = 0 := by ring
   have hdelta1 : delta 1 = p := by
@@ -108,7 +107,7 @@ theorem gradient_intrinsic_ray_distance_support
     rw [hz] at h
     rw [hreverse]
     exact h
-  have hd := (contMDiffAt_dist_from_intrinsic_ray
+  have hd := (Support.contMDiffAt_dist_from_intrinsic_ray
     (I := I) g hEnorm p u hu hiso s hs).mdifferentiableAt (by simp)
   have hmin : Real.sqrt (g.inner (gamma s) v v) = dist (gamma s) (delta 1) := by
     rw [hvlen, hdelta1, dist_comm, hradial]
@@ -142,7 +141,7 @@ theorem gradient_busemann_eq_of_calibrated_intrinsic_ray
     simpa only [NNReal.coe_zero, NNReal.coe_one, intrinsicGeodesic_zero,
       Real.dist_eq, zero_sub, abs_neg, abs_one] using h
   have hφ : MDifferentiableAt I 𝓘(ℝ, ℝ) φ p :=
-    mdifferentiableAt_const.sub ((contMDiffAt_dist_from_intrinsic_ray
+    mdifferentiableAt_const.sub ((Support.contMDiffAt_dist_from_intrinsic_ray
       (I := I) g hEnorm p u hu hiso 1 zero_lt_one).mdifferentiableAt (by simp))
   have hcontact : φ p = busemann c p := by
     dsimp only [φ]
@@ -176,7 +175,7 @@ theorem opposite_busemann_gradient_unit
     intro s t
     exact hγ.dist_eq s t
   obtain ⟨u, hu, hiso, hcal⟩ :=
-    exists_calibrated_intrinsic_ray (I := I) g hEnorm (fun t : ℝ≥0 => γ t) hp p
+    CalibratedCoray.exists_calibrated_intrinsic_ray (I := I) g hEnorm (fun t : ℝ≥0 => γ t) hp p
   have hgrad := gradient_busemann_eq_of_calibrated_intrinsic_ray (I := I) g hEnorm
     (fun t : ℝ≥0 => γ t) hp p
     ((opposite_busemann_mdifferentiable (I := I) g hEnorm hRic hγ).1 p) u hu hiso hcal
@@ -184,6 +183,6 @@ theorem opposite_busemann_gradient_unit
   rw [opposite_busemann_gradient_neg (I := I) g hEnorm hRic hγ p, hgrad]
   simpa only [map_neg, neg_apply, neg_neg] using hu
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end

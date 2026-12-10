@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialConeRays
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -157,4 +157,4 @@ theorem nonempty_radialConeData_iff_twoRayConeData {p : X} [Nontrivial X] :
     Nonempty (RadialConeData p) ↔ Nonempty (TwoRayConeData p) :=
   ⟨fun ⟨H⟩ => ⟨H.toTwoRayConeData⟩, fun ⟨C⟩ => ⟨C.toRadialConeData⟩⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

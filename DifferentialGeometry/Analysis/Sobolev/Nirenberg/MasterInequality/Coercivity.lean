@@ -9,12 +9,12 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -682,4 +682,4 @@ theorem nirenberg_master_inequality
     linarith
   exact h_chain.trans h_abs
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

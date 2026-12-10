@@ -7,20 +7,19 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Analysis.Multilinear.Curry
 
 open DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.DeTurck
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,19 +44,19 @@ private theorem deTurckRHSModelFun_eval
   exact biForm₂ToModel_apply (TangentSpace I x) (deTurckRicciRHS (I := I) g_bg g x) v
 
 def deTurckRHSField (g_bg g : SmoothRiemannianMetric I M) :
-    Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := ∞)
   ⟨fun x => deTurckRHSModelFun (I := I) g_bg g x, by
     let d := Module.finrank ℝ E
-    let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-    refine (contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ b _).mpr
+    let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
+    refine (Multilinear.Bundle.contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ b _).mpr
       fun σ x₀ => ?_
     have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun x : M =>
           deTurckRicciRHS (I := I) g_bg g x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 0) x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 1) x))
         (chartAt H x₀).source :=
       combine_smoothness_of_summands (I := I) g_bg g x₀ (σ 0) (σ 1)
     have hx₀_source : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
@@ -70,7 +69,7 @@ def deTurckRHSField (g_bg g : SmoothRiemannianMetric I M) :
         (trivializationAt E (TangentSpace I) x₀).baseSet ∈ 𝓝 x₀ :=
       (trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx₀_base
     filter_upwards [h_base_nhd] with x hx
-    rw [continuousMultilinearMap_basis_repr]
+    rw [Multilinear.Bundle.continuousMultilinearMap_basis_repr]
     change Tensor0SSpace.eval (deTurckRHSModelFun (I := I) g_bg g x)
         (fun j => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (b (σ j))) = _
     rw [deTurckRHSModelFun_eval]
@@ -122,8 +121,8 @@ theorem deTurckRHSSection_eval
     ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul,
     deTurckRHSField_eval]
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
 end
 
@@ -136,12 +135,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck
+
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -173,53 +170,53 @@ theorem lieDerivMetric_pairing_contMDiff
     h_chart_open.mem_nhds hb₀_chartSource
   have h_coeffY : ∀ i : Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (chartCoeff (I := I) b₀ Y i) (chartAt H b₀).source := by
+        (DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i) (chartAt H b₀).source := by
     intro i
-    have h := chartCoeff_contMDiffOn (I := I) b₀ Y i
+    have h := DifferentialGeometry.Geometry.Coordinates.Fields.chartCoeff_contMDiffOn (I := I) b₀ Y i
     rwa [h_baseSet_eq] at h
   have h_coeffZ : ∀ j : Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (chartCoeff (I := I) b₀ Z j) (chartAt H b₀).source := by
+        (DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Z j) (chartAt H b₀).source := by
     intro j
-    have h := chartCoeff_contMDiffOn (I := I) b₀ Z j
+    have h := DifferentialGeometry.Geometry.Coordinates.Fields.chartCoeff_contMDiffOn (I := I) b₀ Z j
     rwa [h_baseSet_eq] at h
   have h_pair :
       ∀ i j : Fin (Module.finrank ℝ E),
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun b : M =>
             lieDerivMetric (I := I) g W b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ j b))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ j b))
           (chartAt H b₀).source := fun i j =>
     lieDerivMetric_chart_basis_contMDiffOn (I := I) g W b₀ i j
   have h_decomp : ∀ b ∈ (chartAt H b₀).source,
       lieDerivMetric (I := I) g W b (Y b) (Z b) =
         ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            chartCoeff (I := I) b₀ Y i b *
-              chartCoeff (I := I) b₀ Z j b *
+            DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b *
+              DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Z j b *
               lieDerivMetric (I := I) g W b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ j b) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ j b) := by
     intro b hb_chart
     have hb_baseSet : b ∈ e.baseSet := by
       rw [he_def, h_baseSet_eq]; exact hb_chart
     have hY_decomp : Y b =
-        ∑ i, chartCoeff (I := I) b₀ Y i b •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b :=
-      chartCoeff_recompose (I := I) b₀ Y hb_baseSet
+        ∑ i, DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b :=
+      DifferentialGeometry.Geometry.Coordinates.Fields.chartCoeff_recompose (I := I) b₀ Y hb_baseSet
     have hZ_decomp : Z b =
-        ∑ j, chartCoeff (I := I) b₀ Z j b •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ j b :=
-      chartCoeff_recompose (I := I) b₀ Z hb_baseSet
+        ∑ j, DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Z j b •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ j b :=
+      DifferentialGeometry.Geometry.Coordinates.Fields.chartCoeff_recompose (I := I) b₀ Z hb_baseSet
     set B : TangentSpace I b →ₗ[ℝ] TangentSpace I b →ₗ[ℝ] ℝ :=
       lieDerivMetric (I := I) g W b with hB_def
     rw [hY_decomp]
     rw [map_sum]
     have h_smul_left : ∀ i,
-        B (chartCoeff (I := I) b₀ Y i b •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b) =
-          chartCoeff (I := I) b₀ Y i b •
-            B (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b) := by
+        B (DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b •
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b) =
+          DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b •
+            B (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b) := by
       intro i; rw [LinearMap.map_smul]
     simp_rw [h_smul_left, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
     refine Finset.sum_congr rfl ?_
@@ -235,11 +232,11 @@ theorem lieDerivMetric_pairing_contMDiff
       ∀ i j : Fin (Module.finrank ℝ E),
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun b : M =>
-            chartCoeff (I := I) b₀ Y i b *
-              chartCoeff (I := I) b₀ Z j b *
+            DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b *
+              DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Z j b *
               lieDerivMetric (I := I) g W b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ j b))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ j b))
           (chartAt H b₀).source := by
     intro i j
     exact ((h_coeffY i).mul (h_coeffZ j)).mul (h_pair i j)
@@ -248,11 +245,11 @@ theorem lieDerivMetric_pairing_contMDiff
         (fun b : M =>
           ∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
-              chartCoeff (I := I) b₀ Y i b *
-                chartCoeff (I := I) b₀ Z j b *
+              DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Y i b *
+                DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeff (I := I) b₀ Z j b *
                 lieDerivMetric (I := I) g W b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ i b)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b₀ j b))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ i b)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b₀ j b))
         (chartAt H b₀).source := by
     refine contMDiffOn_finsetSum (fun i _ => ?_)
     exact contMDiffOn_finsetSum (fun j _ => h_summand_smooth i j)
@@ -263,5 +260,5 @@ theorem lieDerivMetric_pairing_contMDiff
     h_sum_smooth.congr (fun b hb => h_decomp b hb)
   exact (h_pair_on_chart b₀ hb₀_chartSource).contMDiffAt h_chart_nhd
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS

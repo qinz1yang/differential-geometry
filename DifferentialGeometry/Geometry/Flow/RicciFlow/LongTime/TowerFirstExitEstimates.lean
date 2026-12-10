@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,30 +15,29 @@ set_option autoImplicit false
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem hstopE_short_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
-    0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : Surgery.Topology.CutoffParameters},
+    0 ≤ C2 → DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -66,10 +64,10 @@ theorem hstopE_short_tower :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
+              Surgery.Topology.GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
-            InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
+            Surgery.Topology.InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
               (a₀ k + τ) x) ∧
           (∀ k, T₀ k ≤ (aSeed k : ℝ)) ∧
           (∀ k (e : Fin (Kh k).eventCount), T₀ k ≤ (Kh k).time e.succ →
@@ -85,14 +83,14 @@ theorem hstopE_short_tower :
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -129,14 +127,14 @@ theorem hstopE_short_tower :
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -173,7 +171,7 @@ theorem hstopE_short_tower :
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
                 z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
-            ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
+            ∀ (A : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
               (v : Icc (0 : ℝ) (Kh k).horizon) (hav : a ≤ v) (hvt : v ≤ tt),
               riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
@@ -186,7 +184,7 @@ theorem hstopE_short_tower :
                     ((seedTrace k).point ((Kh k).activeStage (σ k))
                       ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
                   ENNReal.ofReal (L k / Real.sqrt (R k)) := by
-  obtain ⟨ε₀, hε₀, hG4⟩ := ObservedHistory.hstopE_body_of_firstExit.{u}
+  obtain ⟨ε₀, hε₀, hG4⟩ := EventData.ObservedHistory.hstopE_body_of_firstExit.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hstep ind c hc
     Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood
@@ -248,20 +246,20 @@ theorem hstopE_short_tower :
 
 theorem hstopE_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
-    0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : Surgery.Topology.CutoffParameters},
+    0 ≤ C2 → DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -288,10 +286,10 @@ theorem hstopE_tower :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
+              Surgery.Topology.GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
-            InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
+            Surgery.Topology.InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
               (a₀ k + τ) x) ∧
           (∀ k, T₀ k ≤ (aSeed k : ℝ)) ∧
           (∀ k (e : Fin (Kh k).eventCount), T₀ k ≤ (Kh k).time e.succ →
@@ -307,14 +305,14 @@ theorem hstopE_tower :
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -352,14 +350,14 @@ theorem hstopE_tower :
     (
       ∀ (T r : ℝ), 0 < T → 0 < r → 1 < 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -396,7 +394,7 @@ theorem hstopE_tower :
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
                 z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
-            ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
+            ∀ (A : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
               (v : Icc (0 : ℝ) (Kh k).horizon) (hav : a ≤ v) (hvt : v ≤ tt),
               riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
@@ -412,14 +410,14 @@ theorem hstopE_tower :
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -456,7 +454,7 @@ theorem hstopE_tower :
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
                 z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
-            ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
+            ∀ (A : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
               (v : Icc (0 : ℝ) (Kh k).horizon) (hav : a ≤ v) (hvt : v ≤ tt),
               riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
@@ -478,20 +476,20 @@ theorem hstopE_tower :
 
 theorem hderivL_of_hgood_firstExit_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
-    0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : Surgery.Topology.CutoffParameters},
+    0 ≤ C2 → DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -518,10 +516,10 @@ theorem hderivL_of_hgood_firstExit_tower :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
+              Surgery.Topology.GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
-            InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
+            Surgery.Topology.InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
               (a₀ k + τ) x) ∧
           (∀ k, T₀ k ≤ (aSeed k : ℝ)) ∧
           (∀ k (e : Fin (Kh k).eventCount), T₀ k ≤ (Kh k).time e.succ →
@@ -537,14 +535,14 @@ theorem hderivL_of_hgood_firstExit_tower :
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -582,14 +580,14 @@ theorem hderivL_of_hgood_firstExit_tower :
     (
       ∀ (T r : ℝ), 0 < T → 0 < r → 1 < 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -626,7 +624,7 @@ theorem hderivL_of_hgood_firstExit_tower :
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
                 z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
-            ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
+            ∀ (A : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
               (v : Icc (0 : ℝ) (Kh k).horizon) (hav : a ≤ v) (hvt : v ≤ tt),
               riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
@@ -642,14 +640,14 @@ theorem hderivL_of_hgood_firstExit_tower :
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -682,7 +680,7 @@ theorem hderivL_of_hgood_firstExit_tower :
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
               ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-              ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
+              ∀ (B : Surgery.Topology.BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
                 (hij : i'.castSucc < (i k).castSucc),
               ∀ v' ∈ Ioo ((Kh k).time i'.castSucc) ((Kh k).time i'.succ), t - T / R k ≤ v' →
@@ -706,20 +704,20 @@ theorem hderivL_of_hgood_firstExit_tower :
 
 theorem hderivL_short_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
-    0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : Surgery.Topology.CutoffParameters},
+    0 ≤ C2 → DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -746,10 +744,10 @@ theorem hderivL_short_tower :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
+              Surgery.Topology.GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
-            InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
+            Surgery.Topology.InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
               (a₀ k + τ) x) ∧
           (∀ k, T₀ k ≤ (aSeed k : ℝ)) ∧
           (∀ k (e : Fin (Kh k).eventCount), T₀ k ≤ (Kh k).time e.succ →
@@ -765,14 +763,14 @@ theorem hderivL_short_tower :
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -809,14 +807,14 @@ theorem hderivL_short_tower :
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -849,7 +847,7 @@ theorem hderivL_short_tower :
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
               ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-              ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
+              ∀ (B : Surgery.Topology.BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
                 (hij : i'.castSucc < (i k).castSucc),
               ∀ v' ∈ Ioo ((Kh k).time i'.castSucc) ((Kh k).time i'.succ), t - T / R k ≤ v' →
@@ -934,7 +932,7 @@ theorem hderivL_short_tower :
         (seedTrace k) _ (t - T / R k) htσ he
         (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
           (r / Real.sqrt (R k))) (hstt tt rfl htσ) le_rfl z hz
-        (BackwardPointTrace.singleton (Kh k) (i k).castSucc z) (i k).castSucc le_rfl le_rfl v hav
+        (Surgery.Topology.BackwardPointTrace.singleton (Kh k) (i k).castSucc z) (i k).castSucc le_rfl le_rfl v hav
         hvt hlo hvm zz hzz)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

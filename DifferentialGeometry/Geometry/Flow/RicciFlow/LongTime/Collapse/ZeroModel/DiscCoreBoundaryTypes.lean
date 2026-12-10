@@ -24,7 +24,7 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
@@ -108,8 +108,8 @@ theorem discCore_types_with_boundary :
         ∀ x, f x ∈ c.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(e.symm x.val).2‖ = T) ∧
         Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ S2)) ∨
       ((∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
+          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
         Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ T2))) := by
   obtain ⟨hP, hC, -, -⟩ := finite_zero_model_classification.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
   refine ⟨?_, ?_, ?_⟩
@@ -150,7 +150,7 @@ theorem discCore_types_with_boundary :
     exact ⟨⟨⟨g, ginv, hli, hri⟩, hg, hginv⟩, fun x hx => rfl⟩
   · intro F _ _ _ V _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hF oV e T hT
     refine ⟨hC hF oV e T hT, ?_⟩
-    obtain ⟨⟨Φ, -, hΦn⟩, -⟩ := exists_circle_soul_bundle_type.{u} hF oV
+    obtain ⟨⟨Φ, -, hΦn⟩, -⟩ := Collapse.ZeroModel.exists_circle_soul_bundle_type.{u} hF oV
     let p : {z : TotalSpace F V // ‖z.2‖ = 1} → AddCircle (1 : ℝ) × Metric.sphere (0 : E2) 1 :=
       fun z => ((Φ.symm z.val).1, ⟨(Φ.symm z.val).2, by
         rw [mem_sphere_zero_iff_norm, ← hΦn, Diffeomorph.apply_symm_apply]
@@ -184,14 +184,14 @@ theorem discCore_types_with_boundary :
     rcases surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77 with
       ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
     · left
-      refine ⟨exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
+      refine ⟨Collapse.FiniteZeroCore.VectorBundle.exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
       obtain ⟨j⟩ := DifferentialGeometry.Topology.VectorBundle.nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
       exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
     · right
-      refine ⟨exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
+      refine ⟨Collapse.FiniteZeroCore.VectorBundle.exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
       obtain ⟨j⟩ := DifferentialGeometry.Topology.VectorBundle.nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
       exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel

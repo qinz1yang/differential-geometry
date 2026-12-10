@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Inco
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -15,41 +15,42 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem curvatureOperatorLowerBoundAt_mono_three {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x : M)
-    (A : algebraicCurvatureTensorSubmodule (I := Topology.Manifold.ThreeSpaceModel) (M := M) x) {K K' : ℝ}
-    (h : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g x A K) (hK : K ≤ K') :
-    curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g x A K' := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (x : M)
+    (A : algebraicCurvatureTensorSubmodule (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M) x) {K K' : ℝ}
+    (h : curvatureOperatorLowerBoundAt (I := ThreeManifold.CapCore.ThreeSpaceModel) g x A K) (hK : K ≤ K') :
+    curvatureOperatorLowerBoundAt (I := ThreeManifold.CapCore.ThreeSpaceModel) g x A K' := by
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeManifold.CapCore.ThreeSpaceModel) g x hdim
   exact (DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := Topology.Manifold.ThreeSpaceModel) g basis horth).mpr
+      (I := ThreeManifold.CapCore.ThreeSpaceModel) g basis horth).mpr
     (((DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := Topology.Manifold.ThreeSpaceModel) g basis horth).mp h).trans hK)
+      (I := ThreeManifold.CapCore.ThreeSpaceModel) g basis horth).mp h).trans hK)
 
 theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
       (∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s), ∃ Q : ℝ, 0 < Q ∧
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
-          ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C C x t, K.capTubeHasNeckChart eps) ∧
+          ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C C x t, K.capTubeHasNeckChart eps) ∧
       ∀ kappa : ℝ, 0 < kappa → ∀ rho : ℝ, 0 < rho → ∀ Phi : ℝ → ℝ,
         DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
             a ≤ t - theta / G.flow.scalar t x →
-            Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
-            (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-              (B : Perelman.FlowMetricBall G.flow τ),
+            RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
+            (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+              (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
               t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
                 B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-            ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C C x t, K.capTubeHasNeckChart eps := by
+            ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C C x t, K.capTubeHasNeckChart eps := by
   obtain ⟨C, delta, hC, hd, hd1, htransfer⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{u} heps hsmall 1
   refine ⟨C, hC, ?_, ?_⟩
@@ -60,9 +61,9 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     intro x t ht hR
     have hw := hmodel x t ht hR
     have hreg : Ioo (t - (delta * G.flow.scalar t x)⁻¹) t ⊆
-        (RealTimeInterval.closedOpen a s G.lt).regular := by
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular := by
       obtain ⟨W, _⟩ := hw
-      simpa only [RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
+      simpa only [Analysis.TimeInterval.RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
         interior_mono W.window_mem
     obtain ⟨B, hB⟩ := htransfer kappa P.Carrier _ G.flow G.equation delta
       P.orientation x t le_rfl hreg hw
@@ -92,8 +93,8 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     simpa only [e] using h1
   have hAi : 0 < A⁻¹ := inv_pos.mpr hA
   have hwin' : a ≤ t - A⁻¹ := by rw [hAinv]; exact hwin
-  have htime : parabolicTime (t - a - A⁻¹) A 1 + a = t := by
-    simp only [parabolicTime, one_div]
+  have htime : RicciFlow.parabolicTime (t - a - A⁻¹) A 1 + a = t := by
+    simp only [RicciFlow.parabolicTime, one_div]
     ring
   let c := ConnectedComponents.mk x
   let U := P.componentOpen c
@@ -102,28 +103,28 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
   let xU : U := ⟨x, rfl⟩
   have hτ0 : 0 ≤ t - a - A⁻¹ := by linarith only [hwin']
   have hτle : t - a - A⁻¹ ≤ t - a := sub_le_self _ hAi.le
-  let W : RealTimeInterval := RealTimeInterval.closed (t - a - A⁻¹) (t - a) hτle
+  let W : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.closed (t - a - A⁻¹) (t - a) hτle
   have hWcar : W.carrier ⊆
-      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).carrier := by
     intro v hv
     change v ∈ Icc (t - a - A⁻¹) (t - a) at hv
     change v ∈ Ico 0 (s - a)
     exact ⟨hτ0.trans hv.1, by linarith only [hv.2, hts]⟩
   have hWreg : W.regular ⊆
-      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).regular := by
     intro v hv
     change v ∈ Ioo (t - a - A⁻¹) (t - a) at hv
     change v ∈ Ioo 0 (s - a)
     exact ⟨by linarith only [hv.1, hτ0], by linarith only [hv.2, hts]⟩
   let S1 := G.componentTimeShift c
-  have hS1 : IsSolutionOn S1 _ := G.isSolutionOn_componentTimeShift c
+  have hS1 : RicciFlow.IsSolutionOn S1 _ := G.isSolutionOn_componentTimeShift c
   let Sw := S1
-  have hSw : IsSolutionOn Sw W := isSolutionOn_timeRestrict hS1 hWcar hWreg
+  have hSw : RicciFlow.IsSolutionOn Sw W := RicciFlow.isSolutionOn_timeRestrict hS1 hWcar hWreg
   have hτW : t - a - A⁻¹ ∈ W.carrier := ⟨le_rfl, hτle⟩
-  let S2 := parabolicSolution Sw (t - a - A⁻¹) A hA
-  have hS2 : IsSolutionOn S2 (DifferentialGeometry.RicciFlow.parabolicInterval W (t - a - A⁻¹) A hτW) := parabolicSolution_isSolutionOn Sw hSw _ A hA hτW
-  let D3 : RealTimeInterval := RealTimeInterval.closed 0 1 zero_le_one
-  have h3car : D3.carrier ⊆ (parabolicInterval W (t - a - A⁻¹) A hτW).carrier := by
+  let S2 := RicciFlow.parabolicSolution Sw (t - a - A⁻¹) A hA
+  have hS2 : RicciFlow.IsSolutionOn S2 (DifferentialGeometry.RicciFlow.parabolicInterval W (t - a - A⁻¹) A hτW) := RicciFlow.parabolicSolution_isSolutionOn Sw hSw _ A hA hτW
+  let D3 : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.closed 0 1 zero_le_one
+  have h3car : D3.carrier ⊆ (RicciFlow.parabolicInterval W (t - a - A⁻¹) A hτW).carrier := by
     intro v hv
     change v ∈ Icc 0 1 at hv
     change t - a - A⁻¹ + v / A ∈ Icc (t - a - A⁻¹) (t - a)
@@ -134,7 +135,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     constructor
     · linarith only [h1]
     · linarith only [h2]
-  have h3reg : D3.regular ⊆ (parabolicInterval W (t - a - A⁻¹) A hτW).regular := by
+  have h3reg : D3.regular ⊆ (RicciFlow.parabolicInterval W (t - a - A⁻¹) A hτW).regular := by
     intro v hv
     change v ∈ Ioo 0 1 at hv
     change t - a - A⁻¹ + v / A ∈ Ioo (t - a - A⁻¹) (t - a)
@@ -146,8 +147,8 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     · linarith only [h1]
     · linarith only [h2]
   let S3 := S2
-  have hS3 : IsSolutionOn S3 D3 := isSolutionOn_timeRestrict hS2 h3car h3reg
-  have hpinW : Perelman.PhiAlmostNonnegative Sw W.carrier Phi := by
+  have hS3 : RicciFlow.IsSolutionOn S3 D3 := RicciFlow.isSolutionOn_timeRestrict hS2 h3car h3reg
+  have hpinW : RicciFlow.Perelman.PhiAlmostNonnegative Sw W.carrier Phi := by
     intro v hv y
     change v ∈ Icc (t - a - A⁻¹) (t - a) at hv
     have hv' : v + a ∈ Icc (t - (r ^ 2)⁻¹ / G.flow.scalar t x) t := by
@@ -160,24 +161,24 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     rw [← DifferentialGeometry.localPullMetric_subtype_val, metricScalarAt_localPull,
       curvatureOperatorLowerBoundAt_localPullMetric_iff]
     exact hG
-  have hpin2 := Perelman.phiAlmostNonnegative_paraSolution (tau := t - a - A⁻¹) Sw hA hpinW
-  have hpin3 : Perelman.PhiAlmostNonnegative S3 D3.carrier
+  have hpin2 := RicciFlow.Perelman.phiAlmostNonnegative_paraSolution (tau := t - a - A⁻¹) Sw hA hpinW
+  have hpin3 : RicciFlow.Perelman.PhiAlmostNonnegative S3 D3.carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
     exact curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
       (DifferentialGeometry.Analysis.rescalePinchingFunction_antitone hPhi hA₀ hA0A _)
-  have hncAux : Perelman.ParabolicallyKappaNoncollapsedBelowScale
+  have hncAux : RicciFlow.Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ((G.flow.timeShift a)) W kappa rho := by
     refine ⟨hrho, ?_⟩
     intro v B hB hctrl
     have hv : (v : ℝ) ∈ Icc (t - a - A⁻¹) (t - a) := v.2
-    have hva : (v : ℝ) + a ∈ (RealTimeInterval.closedOpen a s G.lt).carrier := by
+    have hva : (v : ℝ) + a ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier := by
       change (v : ℝ) + a ∈ Ico a s
       exact ⟨by linarith only [hv.1, hτ0], by linarith only [hv.2, hts]⟩
     have hlo : t - (r ^ 2)⁻¹ / G.flow.scalar t x ≤ (v : ℝ) + a := by
       rw [← hAinv]
       linarith only [hv.1]
-    let B' : Perelman.FlowMetricBall G.flow ⟨(v : ℝ) + a, hva⟩ :=
+    let B' : RicciFlow.Noncollapsing.FlowMetricBall G.flow ⟨(v : ℝ) + a, hva⟩ :=
       ⟨B.center, B.radius, B.radius_pos⟩
     have hctrl' : B'.IsParabolicallyRmControlled := by
       refine ⟨fun q hq => ?_, fun q hq y hy => ?_⟩
@@ -188,13 +189,13 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
         exact ⟨by linarith only [hq'.1, hτ0], by linarith only [hq'.2, hts]⟩
       · have h := hctrl.2 (q - a)
           ⟨by linarith only [hq.1], by linarith only [hq.2]⟩ y hy
-        change B.radius ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow (q - a + a) y ≤ 1 at h
+        change B.radius ^ 4 * RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow (q - a + a) y ≤ 1 at h
         rwa [sub_add_cancel] at h
     exact hnc ⟨(v : ℝ) + a, hva⟩ B' hlo (by linarith only [hv.2]) hB hctrl'
-  have hncW : Perelman.ParabolicallyKappaNoncollapsedBelowScale Sw W kappa rho :=
+  have hncW : RicciFlow.Perelman.ParabolicallyKappaNoncollapsedBelowScale Sw W kappa rho :=
     parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed hncAux U
       (P.componentOpen_isClosed c)
-  have hnc2 := Perelman.parabolicallyKappaNoncollapsedBelowScale_parabolicSolution Sw
+  have hnc2 := RicciFlow.Perelman.parabolicallyKappaNoncollapsedBelowScale_parabolicSolution Sw
     (t - a - A⁻¹) A hA hτW kappa rho hncW
   have hle : 1 ≤ Real.sqrt A * rho := by
     have h1 : Real.sqrt ((rho ^ 2)⁻¹) = rho⁻¹ := by
@@ -202,33 +203,33 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     have h2 : rho⁻¹ ≤ Real.sqrt A := h1 ▸ Real.sqrt_le_sqrt hA0A
     calc (1 : ℝ) = rho⁻¹ * rho := (inv_mul_cancel₀ hrho.ne').symm
       _ ≤ Real.sqrt A * rho := mul_le_mul_of_nonneg_right h2 hrho.le
-  have hnc3 : Perelman.ParabolicallyKappaNoncollapsedBelowScale S3 D3
+  have hnc3 : RicciFlow.Perelman.ParabolicallyKappaNoncollapsedBelowScale S3 D3
       (modelNoncollapseFactor * kappa') 1 := by
     have hres := parabolicallyKappaNoncollapsedBelowScale_timeRestrict (S := S2) (D' := D3) h3car
       hnc2
     rw [hkeq]
     exact ⟨one_pos, fun v B hB => hres.2 v B (le_trans hB hle)⟩
   have hcurv : ∀ a' b' : ℝ, a' ≤ b' → Icc a' b' ⊆ D3.carrier → ∃ K : ℝ,
-      ∀ v ∈ Icc a' b', ∀ y, Perelman.FlowMetricBall.rmNormSq S3 v y ≤ K := by
+      ∀ v ∈ Icc a' b', ∀ y, RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq S3 v y ≤ K := by
     intro a' b' _ hsub
-    obtain ⟨K, _, hK⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn
-      (I := Topology.Manifold.ThreeSpaceModel) (M := U) S3 hS3 hsub
+    obtain ⟨K, _, hK⟩ := RicciFlow.exists_curvature_bound_on_carrier_interval_of_isSolutionOn
+      (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := U) S3 hS3 hsub
     refine ⟨K, fun v hv y => ?_⟩
     have h := hK v hv y
-    simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
-      SolutionFamily.family_metric] using h
+    simpa only [RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
   have hhyp : ClosedModelHypotheses S3 D3 kappa' 1
       (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
     { isSolution := hS3
-      complete := fun v _ => RiemannianMetricComplete.of_compact (I := Topology.Manifold.ThreeSpaceModel) (M := U)
+      complete := fun v _ => RiemannianMetricComplete.of_compact (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := U)
         (S3.metric v)
       curvature := hcurv
       pinching := hpin3
       noncollapse := hnc3 }
   have hthr : r⁻¹ ^ 2 ≤ S3.scalar 1 xU := by
     have h1 : S3.scalar 1 xU =
-        A⁻¹ * S1.scalar (parabolicTime (t - a - A⁻¹) A 1) xU := by
-      rw [show S3.scalar = S2.scalar from rfl, parabolicSolution_scalar]
+        A⁻¹ * S1.scalar (RicciFlow.parabolicTime (t - a - A⁻¹) A 1) xU := by
+      rw [show S3.scalar = S2.scalar from rfl, RicciFlow.parabolicSolution_scalar]
     have h2 : A⁻¹ * G.flow.scalar t x = r⁻¹ ^ 2 := by
       rw [hAdef]
       field_simp
@@ -239,24 +240,24 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
   have hw2 : OrientedWitness S2 (DifferentialGeometry.RicciFlow.parabolicInterval W (t - a - A⁻¹) A hτW) (P.componentOrientation c) delta kappa' xU 1 :=
     orientedWitness_of_timeRestrict h3car hw3
   have hwW : OrientedWitness Sw W (P.componentOrientation c) delta kappa' xU
-      (parabolicTime (t - a - A⁻¹) A 1) :=
+      (RicciFlow.parabolicTime (t - a - A⁻¹) A 1) :=
     (orientedWitness_paraSolution_iff Sw (P.componentOrientation c) hA hτW 1 xU
       delta kappa').mp hw2
   have hw1 : OrientedWitness S1 _ (P.componentOrientation c) delta kappa' xU
-      (parabolicTime (t - a - A⁻¹) A 1) :=
+      (RicciFlow.parabolicTime (t - a - A⁻¹) A 1) :=
     orientedWitness_of_timeRestrict hWcar hwW
-  have hwG : OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) P.orientation delta kappa' x
-      (parabolicTime (t - a - A⁻¹) A 1 + a) :=
+  have hwG : OrientedWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) P.orientation delta kappa' x
+      (RicciFlow.parabolicTime (t - a - A⁻¹) A 1 + a) :=
     hw1.ofComponentTimeShift
   rw [htime] at hwG
   have hreg : Ioo (t - (delta * G.flow.scalar t x)⁻¹) t ⊆
-      (RealTimeInterval.closedOpen a s G.lt).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular := by
     obtain ⟨W', _⟩ := hwG
-    simpa only [RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
+    simpa only [Analysis.TimeInterval.RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
       interior_mono W'.window_mem
   obtain ⟨B, hB⟩ := htransfer kappa' P.Carrier _ G.flow G.equation delta
     P.orientation x t le_rfl hreg hwG
   exact ⟨B.canonicalWitnessMono B.tolerance_lt.le hsmall,
     hB.mono_eps B.tolerance_lt.le hsmall⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

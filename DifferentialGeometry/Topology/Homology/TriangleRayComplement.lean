@@ -10,7 +10,7 @@ noncomputable section
 
 open Set ContinuousMap
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -187,4 +187,4 @@ theorem puncturedPlaneRayOverlapSign_apply
     puncturedPlaneRayOverlapSign x =
       ULift.up (decide (x.val.val.val.down 0 < x.val.val.val.down 1)) := rfl
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

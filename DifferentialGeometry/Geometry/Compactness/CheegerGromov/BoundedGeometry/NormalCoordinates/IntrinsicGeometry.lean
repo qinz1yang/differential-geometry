@@ -9,7 +9,6 @@ public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -17,16 +16,16 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates
 
-open Bundle Set
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.Variation
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -35,11 +34,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_metric_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -60,16 +59,16 @@ theorem intrinsic_metric_eq
     letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     letI : ConnectedSpace Y.M := hconn
     let hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
       intro y w
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric y w
     ∀ {z : E}, z ∈
-        (intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).source →
-      intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
+        (Intrinsic.Framed.intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).source →
+      Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
         NormalCoordinates.framedMetric (I := I) Y.metric x z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -89,26 +88,26 @@ theorem intrinsic_metric_eq
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let : ConnectedSpace Y.M := by
     exact hconn
   let hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) Y.metric y w
   change ∀ {z : E}, z ∈
-      (intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).source →
-    intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
+      (Intrinsic.Framed.intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).source →
+    Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
       NormalCoordinates.framedMetric (I := I) Y.metric x z
   intro z hz
-  exact intrinsicFrameMetric_eq (I := I) Y.metric hEnorm x (z := z) hz
+  exact Intrinsic.Framed.intrinsicFrameMetric_eq (I := I) Y.metric hEnorm x (z := z) hz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intr_eq_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -129,15 +128,15 @@ theorem exists_intr_eq_ball
     letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     letI : ConnectedSpace Y.M := hconn
     let hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
       intro y w
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric y w
     ∃ r : Real, 0 < r ∧ ∀ z ∈ Metric.ball (0 : E) r,
-      intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
+      Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
         NormalCoordinates.framedMetric (I := I) Y.metric x z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -157,24 +156,24 @@ theorem exists_intr_eq_ball
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let : ConnectedSpace Y.M := hconn
   let hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) Y.metric y w
   change ∃ r : Real, 0 < r ∧ ∀ z ∈ Metric.ball (0 : E) r,
-    intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
+    Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
       NormalCoordinates.framedMetric (I := I) Y.metric x z
   obtain ⟨r, hr, hball⟩ :=
-    Metric.isOpen_iff.mp (intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).open_source
-      0 (zero_mem_intrFrame_source (I := I) Y.metric hEnorm x)
+    Metric.isOpen_iff.mp (Intrinsic.Framed.intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).open_source
+      0 (Intrinsic.Framed.zero_mem_intrFrame_source (I := I) Y.metric hEnorm x)
   refine ⟨r, hr, fun z hz => ?_⟩
   exact intrinsic_metric_eq (I := I) Y hcomplete hconn x (hball hz)
 
 def FramedNormalCoordMetricEquivOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x : Y.M) (U : Set E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -192,7 +191,7 @@ def FramedNormalCoordMetricEquivOn
         2 * ‖v‖ ^ 2
 
 def framedJacobiRadius
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -207,7 +206,7 @@ def framedJacobiRadius
   exact metricCoerciveExpRadius (I := I) Y.metric x / 26
 
 lemma framedJacobiRadius_pos
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -221,7 +220,7 @@ lemma framedJacobiRadius_pos
   exact div_pos (metricCoerciveExpRadius_pos (I := I) Y.metric x) (by norm_num)
 
 lemma normalFrame_lt_jacobian
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {z : E} :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -241,7 +240,7 @@ lemma normalFrame_lt_jacobian
   simpa only [normalFrame_sqrt] using hz
 
 def FramedRm04Bound
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : E) (R : Real) : Prop :=
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -250,7 +249,7 @@ def FramedRm04Bound
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   ∀ t ∈ Set.Ioo (0 : Real) 1,
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) Y.metric
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) Y.metric
       (radialCurve (I := I) Y.metric x
         (normalFrame (I := I) Y.metric x z) t) 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At
@@ -262,8 +261,8 @@ omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem framed_riemann_tensor_bound_of_seq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hX : SeqBoundedGeometry (I := I) X) (k : Nat)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hX : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) (k : Nat)
     (x : (X.obj k).M) (z : E) :
     FramedRm04Bound (I := I) (X.obj k) x z (hX.C 0) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -274,19 +273,19 @@ theorem framed_riemann_tensor_bound_of_seq
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
   intro t ht
-  exact rm04Bound_of_seq (I := I) hX k
+  exact CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hX k
     (radialCurve (I := I) (X.obj k).metric x
       (normalFrame (I := I) (X.obj k).metric x z) t)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_riemann_tensor_bound_of_seq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hX : SeqBoundedGeometry (I := I) X) (k : Nat)
+    (hX : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) (k : Nat)
     (x : (X.obj k).M) (z : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -312,15 +311,15 @@ theorem intrinsic_riemann_tensor_bound_of_seq
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     letI : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
       intro y w
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (X.obj k).metric y w
-    IntrinsicRm04Bound (I := I) (X.obj k).metric hEnorm x
+    Comparison.Volume.Intrinsic.IntrinsicRm04Bound (I := I) (X.obj k).metric hEnorm x
       (normalFrame (I := I) (X.obj k).metric x z) (hX.C 0) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -346,29 +345,29 @@ theorem intrinsic_riemann_tensor_bound_of_seq
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   let : ConnectedSpace (X.obj k).M := hconn k
   let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) (X.obj k).metric y w
   change ∀ t ∈ Set.Ico (0 : Real) 1,
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj k).metric
-      (intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X.obj k).metric
+      (Intrinsic.Geodesic.intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
         (normalFrame (I := I) (X.obj k).metric x z) t) 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At
         (I := I) (M := (X.obj k).M) (X.obj k).metric
-        (intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
+        (Intrinsic.Geodesic.intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
           (normalFrame (I := I) (X.obj k).metric x z) t))) ≤ hX.C 0
   intro t _ht
-  exact rm04Bound_of_seq (I := I) hX k
-    (intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
+  exact CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hX k
+    (Intrinsic.Geodesic.intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x
       (normalFrame (I := I) (X.obj k).metric x z) t)
 
 theorem framed_metric_jacobi
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z v w : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -421,36 +420,36 @@ theorem framed_metric_jacobi
     simpa only [normalFrame_sqrt] using hz
   have hsrc : z ∈ (framedExpDiffeo (I := I) Y.metric x).source := by
     rw [framedExp_source]
-    change L z ∈ (expMapDiffeo (I := I) Y.metric x).source
+    change L z ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source
     exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzC2
-  have hraw : L z ∈ (expMapDiffeo (I := I) Y.metric x).source := by
+  have hraw : L z ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source := by
     rw [framedExp_source] at hsrc
-    change L z ∈ (expMapDiffeo (I := I) Y.metric x).source at hsrc
+    change L z ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source at hsrc
     exact hsrc
   rw [NormalCoordinates.framedMetric_apply (I := I), framedExp_apply,
     mfderiv_framedExp (I := I) Y.metric x hsrc]
   change Y.metric.inner
-      (expMapDiffeo (I := I) Y.metric x (L z))
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x (L z))
       (((mfderiv 𝓘(Real, E) I
-        (fun u : E => expMapDiffeo (I := I) Y.metric x u) (L z)).comp
+        (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x u) (L z)).comp
           L.toContinuousLinearMap) v)
       (((mfderiv 𝓘(Real, E) I
-        (fun u : E => expMapDiffeo (I := I) Y.metric x u) (L z)).comp
+        (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x u) (L z)).comp
           L.toContinuousLinearMap) w) = _
-  rw [expMapDiffeo_apply_eq (I := I) Y.metric x hraw,
-    expDiffeo_mfderiv (I := I) Y.metric x hraw]
-  have hvJacobian := radialJacobi_one (I := I) Y.metric x (L z) (L v) hzC2
-  have hwJacobian := radialJacobi_one (I := I) Y.metric x (L z) (L w) hzC2
+  rw [Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) Y.metric x hraw,
+    Comparison.Volume.expDiffeo_mfderiv (I := I) Y.metric x hraw]
+  have hvJacobian := Comparison.Volume.radialJacobi_one (I := I) Y.metric x (L z) (L v) hzC2
+  have hwJacobian := Comparison.Volume.radialJacobi_one (I := I) Y.metric x (L z) (L w) hzC2
   simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply] at hvJacobian hwJacobian
   rw [hvJacobian, hwJacobian]
   rfl
 
-open Bundle in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+open _root_.Bundle in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem framed_metric_bounds_of_riemann_tensor_bound
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (x : Y.M) (z v : E) {a K R Vb A Blo Bhi : Real}
     (ha : 0 < a) (hK : 0 ≤ K) (hVb : 0 ≤ Vb)
     (hz : ‖z‖ < framedJacobiRadius (I := I) Y x)
@@ -518,24 +517,24 @@ theorem framed_metric_bounds_of_riemann_tensor_bound
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hEnorm : ∀ (y : Y.M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) Y.metric y w
   obtain ⟨D, hcard, hpar, hON, hFdiff⟩ :=
-    exists_radialFrameFamily_of_radius_le_expMapC2Radius.{_, _, _, 0} (I := I) Y.metric x
+    Comparison.Volume.Ball.exists_radialFrameFamily_of_radius_le_expMapC2Radius.{_, _, _, 0} (I := I) Y.metric x
       (R := jacobiVarRadius (I := I) Y.metric x) (b := 1)
-      (by norm_num) le_rfl (jacobi_radius_le_c2 (I := I) Y.metric x)
+      (by norm_num) le_rfl (Comparison.Volume.Radial.jacobi_radius_le_c2 (I := I) Y.metric x)
   have hzC2 :
       ‖xRaw‖ < expMapC2Radius (I := I) Y.metric x :=
-    hzRaw.trans_le (jacobi_radius_le_c2 (I := I) Y.metric x)
+    hzRaw.trans_le (Comparison.Volume.Radial.jacobi_radius_le_c2 (I := I) Y.metric x)
   have hgamma : ∀ t ∈ Set.Icc (0 : Real) 1,
       ContMDiffAt 𝓘(Real, Real) I 1
         (radialCurve (I := I) Y.metric x xRaw) t := by
     intro t ht
-    exact (radialCurve_contMDiffAt_Icc (I := I) Y.metric x
+    exact (Comparison.Volume.Radial.radialCurve_contMDiffAt_Icc (I := I) Y.metric x
       xRaw le_rfl hzC2 t ht).of_le (by norm_num)
   have hlaunchRaw :
       Real.sqrt (Y.metric.inner x xRaw xRaw) ≤ Vb := by
@@ -549,19 +548,19 @@ theorem framed_metric_bounds_of_riemann_tensor_bound
     rw [hscaled]
     exact hinit
   have hRmRaw : ∀ t ∈ Set.Ioo (0 : Real) 1,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) Y.metric
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) Y.metric
         (radialCurve (I := I) Y.metric x xRaw t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := Y.M) Y.metric
           (radialCurve (I := I) Y.metric x xRaw t))) ≤ R := by
     simpa only [FramedRm04Bound, xRaw] using hRm
-  have hupper := radialJacobi_one_le_of_curvature_bound (I := I) Y.metric x
+  have hupper := Comparison.Volume.Radial.radialJacobi_one_le_of_curvature_bound (I := I) Y.metric x
     xRaw vRaw
     ha hK hVb (by norm_num) le_rfl le_rfl hzRaw havRaw hlaunchRaw
     hKbound hRmRaw hgamma (hcard _ hzMem) (D.frame _)
     (hpar _ hzMem) (hON _ hzMem) (hFdiff _ hzMem) hinitRaw
     (by simpa only [one_mul] using hmodelLe)
-  have hlower := one_ge (I := I) Y.metric x
+  have hlower := Comparison.Volume.Radial.one_ge (I := I) Y.metric x
     xRaw vRaw
     ha hK hVb (by norm_num) le_rfl le_rfl hzRaw havRaw hlaunchRaw
     hKbound hRmRaw hgamma (hcard _ hzMem) (D.frame _)
@@ -594,15 +593,15 @@ private lemma exists_smul_lt (v : E) {r : Real} (hr : 0 < r) :
       dsimp only [a]
       field_simp [hd.ne']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intr_control
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -628,24 +627,24 @@ theorem exists_intr_control
       letI : EMetricSpace (X.obj k).M :=
         (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
       letI : ConnectedSpace (X.obj k).M := hconn k
       let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
           ‖w‖ₑ =
             ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
         intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (X.obj k).metric y w
       (∀ z ∈ Metric.ball (0 : E) r₀, ∀ v : E,
           (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-              intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
-            intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
+              Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
+            Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
               2 * ‖v‖ ^ 2) ∧
         IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
-          (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
+          (Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
           (Metric.ball (0 : E) r₀) := by
   obtain ⟨r, hr, hcontrol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
+    DifferentialGeometry.Geometry.Comparison.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
       (I := I) (K := hgeom.C 0) (hgeom.nonneg 0)
   refine ⟨r, hr, ?_⟩
   intro k x
@@ -675,34 +674,34 @@ theorem exists_intr_control
   let : PseudoEMetricSpace (X.obj k).M :=
     ((X.obj k).emetricSpace (I := I)).toPseudoEMetricSpace
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   let : ConnectedSpace (X.obj k).M := hconn k
   let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) (X.obj k).metric y w
   have hRm :
-      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound
+      DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedRm04Bound
         (I := I) (X.obj k) (hgeom.C 0) := by
-    dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound]
-    exact rm04Bound_of_seq (I := I) hgeom k
+    dsimp only [DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedRm04Bound]
+    exact CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hgeom k
   have hk := hcontrol (X.obj k) (hcomplete.complete k) hRm
-  dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedIntrinsicFrameControl] at hk
+  dsimp only [DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedIntrinsicFrameControl] at hk
   exact ⟨fun z hz v => (hk x).1 z
       (by simpa only [Metric.mem_ball, dist_zero_right] using hz) v,
     (hk x).2.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intr_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -728,29 +727,29 @@ theorem exists_intr_radii
       letI : EMetricSpace (X.obj k).M :=
         (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
       letI : ConnectedSpace (X.obj k).M := hconn k
       let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
           ‖w‖ₑ =
             ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
         intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (X.obj k).metric y w
       ∀ z ∈ Metric.ball (0 : E) r₀, ∀ v : E,
         (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-            intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
-          intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
+            Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
+          Intrinsic.Framed.Coordinates.intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
             2 * ‖v‖ ^ 2 := by
   obtain ⟨r, hr, hcontrol⟩ :=
     exists_intr_control (I := I) X hcomplete hconn hgeom
   exact ⟨r, hr, fun k x => (hcontrol k x).1⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intr_branches
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -776,19 +775,19 @@ theorem exists_intr_branches
       letI : EMetricSpace (X.obj k).M :=
         (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
       let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
           ‖w‖ₑ =
             ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
         intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (X.obj k).metric y w
       ∀ z ∈ Metric.ball (0 : E) r₀,
-        ∃ B : ExponentialInverseBranch (I := I) (X.obj k).metric hEnorm x,
+        ∃ B : Inverse.Branch.ExponentialInverseBranch (I := I) (X.obj k).metric hEnorm x,
           (normalFrame (I := I) (X.obj k).metric x z : E) ∈
             B.hom.source := by
   obtain ⟨r, hr, hcontrol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
+    DifferentialGeometry.Geometry.Comparison.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
       (I := I) (K := hgeom.C 0) (hgeom.nonneg 0)
   refine ⟨r, hr, ?_⟩
   intro k x
@@ -818,32 +817,32 @@ theorem exists_intr_branches
   let : PseudoEMetricSpace (X.obj k).M :=
     ((X.obj k).emetricSpace (I := I)).toPseudoEMetricSpace
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) (X.obj k).metric y w
   have hRm :
-      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound
+      DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedRm04Bound
         (I := I) (X.obj k) (hgeom.C 0) := by
-    dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound]
-    exact rm04Bound_of_seq (I := I) hgeom k
+    dsimp only [DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedRm04Bound]
+    exact CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hgeom k
   have hk := hcontrol (X.obj k) (hcomplete.complete k) hRm
-  dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedIntrinsicFrameControl] at hk
+  dsimp only [DifferentialGeometry.Geometry.Comparison.NormalCoordinates.PointedIntrinsicFrameControl] at hk
   exact fun z hz => (hk x).2.1 z
     (by simpa only [Metric.mem_ball, dist_zero_right] using hz)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intr_localOn
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -869,25 +868,25 @@ theorem exists_intr_localOn
       letI : EMetricSpace (X.obj k).M :=
         (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
       letI : ConnectedSpace (X.obj k).M := hconn k
       let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
           ‖w‖ₑ =
             ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
         intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (X.obj k).metric y w
       IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
-        (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
+        (Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
         (Metric.ball (0 : E) r₀) := by
   obtain ⟨r, hr, hcontrol⟩ :=
     exists_intr_control (I := I) X hcomplete hconn hgeom
   exact ⟨r, hr, fun k x => (hcontrol k x).2⟩
 
 theorem exists_uniform_framedMetricEquiv_radius
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1005,7 +1004,7 @@ theorem exists_uniform_framedMetricEquiv_radius
   constructor <;> nlinarith [sq_nonneg ‖v‖]
 
 theorem framed_equiv_jacobi
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (U : Set E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1046,7 +1045,7 @@ theorem framed_equiv_jacobi
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem framedMetric_eq_pullback_normalCoordMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : E)
     (hz : letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -1061,8 +1060,8 @@ theorem framedMetric_eq_pullback_normalCoordMetric
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap.comp
         (normalFrame (I := I) Y.metric x).toContinuousLinearMap
     framedMetric (I := I) Y.metric x z =
-      pullbackForm
-        (normalCoordMetric (I := I) Y x (L z), L) := by
+      Analysis.Calculus.MapConvergence.pullbackForm
+        (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x (L z), L) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -1071,13 +1070,13 @@ theorem framedMetric_eq_pullback_normalCoordMetric
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap.comp
       (normalFrame (I := I) Y.metric x).toContinuousLinearMap
   ext v w
-  rw [pullbackForm_apply, framedMetric_apply, normal_coord_metric_apply,
+  rw [Analysis.Calculus.MapConvergence.pullbackForm_apply, framedMetric_apply, NormalCoordinates.Metric.normal_coord_metric_apply,
     framedExp_apply, mfderiv_framedExp (I := I) Y.metric x hz]
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedMetric_continuousAt_zero
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1090,15 +1089,15 @@ theorem framedMetric_continuousAt_zero
   let L : E →L[Real] E :=
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap.comp
       (normalFrame (I := I) Y.metric x).toContinuousLinearMap
-  let raw := normalCoordMetric (I := I) Y x
+  let raw := NormalCoordinates.Metric.normalCoordMetric (I := I) Y x
   let F : E → E →L[Real] E →L[Real] Real :=
-    fun z => pullbackForm (raw (L z), L)
+    fun z => Analysis.Calculus.MapConvergence.pullbackForm (raw (L z), L)
   have hzeroRaw :
       (0 : E) ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric x) := by
     simpa only [Metric.mem_ball, dist_self] using
       expMapC2Radius_pos (I := I) Y.metric x
   have hraw : ContinuousAt raw 0 :=
-    ((normal_coord_metric_cont_diff_on_exp_ball (I := I) Y x).contDiffAt
+    ((NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Y x).contDiffAt
       (Metric.isOpen_ball.mem_nhds hzeroRaw)).continuousAt
   have hrawL : ContinuousAt (fun z => raw (L z)) 0 := by
     change ContinuousAt (raw ∘ L) 0
@@ -1106,7 +1105,7 @@ theorem framedMetric_continuousAt_zero
   have hpair : ContinuousAt (fun z => (raw (L z), L)) 0 :=
     hrawL.prodMk continuousAt_const
   have hF : ContinuousAt F 0 :=
-    pullbackForm.contDiff.continuous.continuousAt.comp hpair
+    Analysis.Calculus.MapConvergence.pullbackForm.contDiff.continuous.continuousAt.comp hpair
   have hev :
       framedMetric (I := I) Y.metric x =ᶠ[nhds (0 : E)] F := by
     filter_upwards [
@@ -1117,7 +1116,7 @@ theorem framedMetric_continuousAt_zero
   exact hF.congr hev.symm
 
 theorem exists_equiv_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1153,7 +1152,7 @@ theorem exists_equiv_ball
   exact hclose z (by simpa [Metric.mem_ball, dist_zero_right] using hz₀) v
 
 theorem exists_equiv_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) :
     ∃ radius : (k : Nat) → (X.obj k).M → Real,
       ∀ (k : Nat) (x : (X.obj k).M),
         letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -1169,5 +1168,5 @@ theorem exists_equiv_radii
     exists_equiv_ball (I := I) (X.obj k) x
   exact ⟨radius, fun k x => ⟨hpos k x, hle k x, hequiv k x⟩⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates

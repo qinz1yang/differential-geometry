@@ -9,15 +9,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -35,13 +34,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 noncomputable def curvatureActionRankTwoConstant (d : ℕ) (Λ Kb₀ Kb₁ : ℝ) : ℝ :=
   ptCurvZeroC d
-    (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
-    (rmOneOpC Λ Kb₀ Kb₁)
+    (Λ ^ 2 * (Bounds.riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
+    (Bounds.rmOneOpC Λ Kb₀ Kb₁)
 
 noncomputable def curvatureActionRankThreeConstant (d : ℕ) (Λ Kb₀ Kb₁ : ℝ) : ℝ :=
   ptCurvRankC d 3
-    (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
-    (rmOneOpC Λ Kb₀ Kb₁)
+    (Λ ^ 2 * (Bounds.riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
+    (Bounds.rmOneOpC Λ Kb₀ Kb₁)
 
 theorem isCurvAction0_rankTwo_of_uniform_metric_bounds
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -54,7 +53,7 @@ theorem isCurvAction0_rankTwo_of_uniform_metric_bounds
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -64,20 +63,20 @@ theorem isCurvAction0_rankTwo_of_uniform_metric_bounds
     (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     IsCurvAction0 (I := I) (M := M) g₀ 2
       (curvatureActionRankTwoConstant (Module.finrank ℝ E) Λ Kb₀ Kb₁) := by
-  have hR0 := uniformCurvSup_of (I := I) (M := M) gBase g₀ hΛ
+  have hR0 := Bounds.uniformCurvSup_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀_nonneg hKb₀ hcomp hjet1 hjet2
-  have hC1 : 0 ≤ rmOneOpC Λ Kb₀ Kb₁ :=
-    rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
-  have hR1 := uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
+  have hC1 : 0 ≤ Bounds.rmOneOpC Λ Kb₀ Kb₁ :=
+    Bounds.rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
+  have hR1 := Bounds.uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ hcomp hjet1 hjet2 hjet3
   refine IsCurvAction0.mk
     (ptCurvZeroC_nonneg (Module.finrank ℝ E)
-      (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
-      (rmOneOpC Λ Kb₀ Kb₁)) ?_
+      (Λ ^ 2 * (Bounds.riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
+      (Bounds.rmOneOpC Λ Kb₀ Kb₁)) ?_
   intro S
   have h := ptCurv_zero_of (I := I) (M := M) g₀ hR0 hC1 hR1 S
   simpa only [curvatureActionRankTwoConstant, Finset.sum_range_succ, Finset.sum_range_zero,
-    iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero, zero_add] using h
+    CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.add_zero, zero_add] using h
 
 theorem isCurvAction0_rankThree_of_uniform_metric_bounds
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -90,7 +89,7 @@ theorem isCurvAction0_rankThree_of_uniform_metric_bounds
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -100,20 +99,20 @@ theorem isCurvAction0_rankThree_of_uniform_metric_bounds
     (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     IsCurvAction0 (I := I) (M := M) g₀ 3
       (curvatureActionRankThreeConstant (Module.finrank ℝ E) Λ Kb₀ Kb₁) := by
-  have hR0 := uniformCurvSup_of (I := I) (M := M) gBase g₀ hΛ
+  have hR0 := Bounds.uniformCurvSup_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀_nonneg hKb₀ hcomp hjet1 hjet2
-  have hC1 : 0 ≤ rmOneOpC Λ Kb₀ Kb₁ :=
-    rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
-  have hR1 := uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
+  have hC1 : 0 ≤ Bounds.rmOneOpC Λ Kb₀ Kb₁ :=
+    Bounds.rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
+  have hR1 := Bounds.uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ hcomp hjet1 hjet2 hjet3
   refine IsCurvAction0.mk
     (ptCurvRankC_nonneg (Module.finrank ℝ E) 3
-      (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
-      (rmOneOpC Λ Kb₀ Kb₁)) ?_
+      (Λ ^ 2 * (Bounds.riemannDiffC Λ Λ Λ + Real.sqrt Kb₀))
+      (Bounds.rmOneOpC Λ Kb₀ Kb₁)) ?_
   intro S
   have h := ptCurv_zero_rank_of (I := I) (M := M) g₀ 3 hR0 hC1 hR1 S
   simpa only [curvatureActionRankThreeConstant, Finset.sum_range_succ, Finset.sum_range_zero,
-    iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero, zero_add] using h
+    CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.add_zero, zero_add] using h
 
 theorem uniform_curvature_action_bounds
     (gBase : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -126,7 +125,7 @@ theorem uniform_curvature_action_bounds
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁) :
     ∀ (g : SmoothRiemannianMetric I M),
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
@@ -180,7 +179,7 @@ theorem has_uniform_curvature_action_bounds
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁) :
     HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ
       (curvatureActionParameters (Module.finrank ℝ E) Λ Kb₀ Kb₁) := by
@@ -194,12 +193,12 @@ theorem exists_uniform_curvature_action_parameters
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
     ∃ K : CurvatureActionParameters, HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ K := by
   obtain ⟨Kb₀, hKb₀_nonneg, hKb₀⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   obtain ⟨Kb₁, hKb₁_nonneg, hKb₁⟩ :=
-    exists_curvJet_sup (I := I) (M := M) gBase 1
+    Bounds.exists_curvJet_sup (I := I) (M := M) gBase 1
   have hKb₁' : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁ := by
     intro x
     simpa using hKb₁ x

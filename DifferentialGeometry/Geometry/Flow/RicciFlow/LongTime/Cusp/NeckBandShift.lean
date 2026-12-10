@@ -8,14 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Inco
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Shift
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 def retainedSign (b : (H.event i).RetainedBoundaryIndex) : ℝ :=
   if b.1.2 then 1 else -1
@@ -31,12 +31,12 @@ theorem abs_retainedSign (b : (H.event i).RetainedBoundaryIndex) :
   split_ifs <;> norm_num
 
 theorem sliceChart_apply (R : GeometricCutoffRecord H i p)
-    (α : (H.event i).transition.trace.tubes.Index) (y : neckBuffer (R.delta α)) :
+    (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) :
     (R.backward α).sliceChart y = ((R.neck α).chart y).1 :=
   (R.backward α).terminal_chart _ y
 
 theorem sliceHeight_sliceChart (R : GeometricCutoffRecord H i p)
-    (α : (H.event i).transition.trace.tubes.Index) (y : neckBuffer (R.delta α)) :
+    (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) :
     (R.backward α).sliceHeight ((R.backward α).sliceChart y) = y.1.2 :=
   Geometry.Neck.chartHeight_chart
     ((R.backward α).stageChart_smooth i le_rfl _).isEmbedding.injective y
@@ -48,7 +48,7 @@ theorem neckSlab_subset_height (R : GeometricCutoffRecord H i p)
   rintro _ ⟨y, hy, rfl⟩
   have hbuf := R.recenter_in_buffer b y
   have hchart := R.recenter_chart b y hbuf
-  set y' : neckBuffer (R.delta b.1.1) := ⟨_, hbuf⟩ with hy'
+  set y' : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1) := ⟨_, hbuf⟩ with hy'
   have hx : ((R.static b).neck.chart y).1 = (R.backward b.1.1).sliceChart y' := by
     rw [sliceChart_apply, hchart]
   refine ⟨?_, ?_⟩
@@ -70,12 +70,12 @@ theorem neckSlab_eq_height (R : GeometricCutoffRecord H i p)
   refine (neckSlab_subset_height R b S).antisymm ?_
   rintro _ ⟨⟨y', rfl⟩, hz⟩
   rw [sliceHeight_sliceChart] at hz
-  have hmem : ((y'.1.1, retainedSign b * y'.1.2 - 1) : NeckCylinder) ∈
-      neckBuffer (R.static b).delta := hS hz
+  have hmem : ((y'.1.1, retainedSign b * y'.1.2 - 1) : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) ∈
+      DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta := hS hz
   refine ⟨⟨_, hmem⟩, hz, ?_⟩
   have hbuf := R.recenter_in_buffer b ⟨_, hmem⟩
   rw [R.recenter_chart b ⟨_, hmem⟩ hbuf, sliceChart_apply]
-  have key : ∀ w : neckBuffer (R.delta b.1.1), w.1 = y'.1 →
+  have key : ∀ w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1), w.1 = y'.1 →
       ((R.neck b.1.1).chart w).1 = ((R.neck b.1.1).chart y').1 := fun w hw => by
     rw [Subtype.ext hw]
   refine key _ (Prod.ext rfl ?_)

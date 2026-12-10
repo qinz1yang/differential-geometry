@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -26,13 +26,13 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {K : SphericalCapping Q.toClosedOrientedManifold N T} {a : T.Index} {δ₂ : ℝ}
   (D : σ.SideData S K a δ₂) (hC : σ.CappedConditions S a δ₂)
 
-abbrev capTorus : TorusPresentation (NoCuts.carrier Q) :=
+abbrev capTorus : TorusPresentation (Geometrization.carrier Q) :=
   σ.fixedCapPresentation (capReparam D) hC.pos hC.le_one
 
 theorem capTorus_kind : (capTorus D hC).cutCarrier.kind = .withBoundary :=
   TorusPresentation.cutCarrier_kind_of_pos _ (Fin.pos j)
 
-abbrev capCut : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
+abbrev capCut : EmbeddedCutSystem (Geometrization.carrier Q) .withBoundary :=
   (capTorus D hC).cutSystemOfKind .withBoundary (capTorus_kind D hC)
 
 instance capCutTop (k : Fin σ.toTorus.components.count) :
@@ -62,7 +62,7 @@ variable (σ j) in
 abbrev CapSeam : Type := {c : Fin σ.toTorus.pairing.count // c ≠ j}
 
 def discTheta :
-    ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), 𝓡∂ 3⟯ cutModelPiece.{u} 1 :=
   (discPlanarBase.{u} 1).cutModelTrivialization (by simp)
 
@@ -99,7 +99,7 @@ instance capPartConnected : ∀ i, ConnectedSpace (capPart D hC i)
   | .inr _ => discTheta.toHomeomorph.surjective.connectedSpace discTheta.continuous
 
 def capMap : ∀ i, capPart D hC i → N.Carrier
-  | .inl k => fun q => SplitTube.coreMap K ((capCut D hC).map k.1 q)
+  | .inl k => fun q => Seifert.coreMap K ((capCut D hC).map k.1 q)
   | .inr t => fun q => D.solid t (discTheta.symm q)
 
 def capTorusCount : CapPiece σ j b → ℕ
@@ -114,7 +114,7 @@ def capCollar : ∀ i, Fin (capTorusCount D hC i) →
 
 theorem capMap_inl (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : capPart D hC (.inl k)) :
-    capMap D hC (.inl k) q = SplitTube.coreMap K (σ.toTorus.cutMap
+    capMap D hC (.inl k) q = Seifert.coreMap K (σ.toTorus.cutMap
       (passivePt D hC (show (capCut D hC).Piece k.1 from q))) := rfl
 
 theorem passive_core (k : {k : Fin σ.toTorus.components.count //
@@ -125,30 +125,30 @@ theorem passive_core (k : {k : Fin σ.toTorus.components.count //
 
 theorem isLocalDiffeomorphAt_coreMap_passive (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : (capCut D hC).Piece k.1) :
-    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (SplitTube.coreMap K)
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (Seifert.coreMap K)
       (σ.toTorus.cutMap (passivePt D hC q)) :=
-  SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, (passive_core D hC k q).1⟩
+  Seifert.isLocalDiffeomorphAt_coreMap K ⟨_, (passive_core D hC k q).1⟩
     (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, (passive_core D hC k q).1⟩
       (passive_core D hC k q).2)
 
 theorem passive_smooth (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) :
     ContMDiff CarrierModel.withBoundary.model (𝓡 3) ∞
-      (fun q : (capCut D hC).Piece k.1 => SplitTube.coreMap K ((capCut D hC).map k.1 q)) :=
+      (fun q : (capCut D hC).Piece k.1 => Seifert.coreMap K ((capCut D hC).map k.1 q)) :=
   fun q => (isLocalDiffeomorphAt_coreMap_passive D hC k q).contMDiffAt.comp q
     (((capCut D hC).smooth k.1) q)
 
 theorem passive_mfderiv_bijective (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : (capCut D hC).Piece k.1) :
     Bijective (mfderiv CarrierModel.withBoundary.model (𝓡 3)
-      (fun q : (capCut D hC).Piece k.1 => SplitTube.coreMap K ((capCut D hC).map k.1 q)) q) := by
+      (fun q : (capCut D hC).Piece k.1 => Seifert.coreMap K ((capCut D hC).map k.1 q)) q) := by
   have hcm := isLocalDiffeomorphAt_coreMap_passive D hC k q
   have hm : ContMDiffAt CarrierModel.withBoundary.model (𝓡 3) ∞ ((capCut D hC).map k.1) q :=
     ((capCut D hC).smooth k.1) q
-  have hc := mfderiv_comp (f := (capCut D hC).map k.1) (g := SplitTube.coreMap K) q
+  have hc := mfderiv_comp (f := (capCut D hC).map k.1) (g := Seifert.coreMap K) q
     (hcm.mdifferentiableAt (by simp)) (hm.mdifferentiableAt (by simp))
   change Bijective (mfderiv CarrierModel.withBoundary.model (𝓡 3)
-    (SplitTube.coreMap K ∘ (capCut D hC).map k.1) q)
+    (Seifert.coreMap K ∘ (capCut D hC).map k.1) q)
   rw [hc, ContinuousLinearMap.coe_comp]
   exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hcm).comp
     ((capCut D hC).mfderiv_bijective k.1 q)
@@ -182,14 +182,14 @@ theorem capCollar_boundary_exhausted : ∀ i, CarrierModel.withBoundary.model.bo
   | .inl k => (capCut D hC).boundary_exhausted k.1
   | .inr t => by
     ext x
-    have hx : (𝓡∂ 3).IsBoundaryPoint x ↔ ((SurfaceModel.model
+    have hx : (𝓡∂ 3).IsBoundaryPoint x ↔ ((Geometrization.GraphPresentation.SurfaceModel.model
         (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)).IsBoundaryPoint (discTheta.symm x) := by
       rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
         ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, not_iff_not]
       exact (discTheta.symm.isLocalDiffeomorph x).isInteriorPoint_iff (by simp)
     change (𝓡∂ 3).IsBoundaryPoint x ↔ _
     rw [hx]
-    change discTheta.symm x ∈ ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod
+    change discTheta.symm x ∈ ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod
       (𝓡 1)).boundary _ ↔ _
     rw [ModelWithCorners.boundary_of_boundaryless_right,
       (discPlanarBase.{u} 1).boundary_exhausted]
@@ -211,4 +211,4 @@ theorem capCollar_boundary_exhausted : ∀ i, CarrierModel.withBoundary.model.bo
       exact (congrArg Prod.fst (discTheta.symm_apply_apply
         ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2))).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Manifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -29,7 +29,7 @@ def edgeCircleTheta : (UnitDisc.{0} × Circle) ≃ₘ⟮
     (𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ (standardRegularPiece edgeCircleIndex).Piece :=
   productCarrierEmbeddedPieces.theta edgeCircleIndex
 
-abbrev edgeCircleEmbedding : PieceEmbedding (NoCuts.carrier sphereTwoTimesCircleLift) :=
+abbrev edgeCircleEmbedding : PieceEmbedding (Geometrization.carrier sphereTwoTimesCircleLift) :=
   { standardRegularPiece edgeCircleIndex with
     injective := (productCarrierHemisphere_injective true).comp edgeCircleTheta.symm.injective }
 
@@ -150,7 +150,7 @@ theorem edgeCircleFibre_range :
     rw [unitDiscClosedCell.symm_apply_apply, ← hq]
     exact edgeCircleTheta.apply_symm_apply q
 
-def standardEdgeCirclePiece : EdgeCirclePiece (NoCuts.carrier sphereTwoTimesCircleLift) where
+def standardEdgeCirclePiece : EdgeCirclePiece (Geometrization.carrier sphereTwoTimesCircleLift) where
   piece := edgeCircleEmbedding
   proj := edgeCircleProjection
   proj_smooth := edgeCircleProjection_smooth

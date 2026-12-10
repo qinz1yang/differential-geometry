@@ -19,11 +19,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
@@ -83,37 +83,37 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem curvature_norm_continuous_regular
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (L : ℝ) (hL : 0 < L) (hreg : Icc 0 L ⊆ D.regular) (k : ℕ) :
     ContinuousOn (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S k p.1 p.2)
       (Icc 0 L ×ˢ (univ : Set M)) := by
   have hgram : ∀ (y₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) y₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) y₀ p.2 i j)
         (Icc 0 L ×ˢ (trivializationAt E (TangentSpace I) y₀).baseSet) := by
     intro y₀ i j
     let e := trivializationAt E (TangentSpace I : M → Type _) y₀
-    let basis := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    let basis := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
     let frame : Fin (Module.finrank ℝ E) → ∀ y, TangentSpace I y := e.localFrame basis
     have hframe : IsLocalFrameOn I E ∞ frame e.baseSet := by
       simpa only [frame] using e.isLocalFrameOn_localFrame_baseSet I ∞ basis
     have hcomp := (hS.smoothMetric.frameCompSmooth frame hframe i j).mono
-      (prod_mono hreg (Subset.refl _))
+      (_root_.Set.prod_mono hreg (Subset.refl _))
     refine hcomp.congr ?_
     intro p hp
     have hframe_eq (j : Fin (Module.finrank ℝ E)) :
-        frame j p.2 = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y₀ j p.2 := by
+        frame j p.2 = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y₀ j p.2 := by
       dsimp only [frame]
       rw [e.localFrame_apply_of_mem_baseSet basis hp.2]
       change (e.linearEquivAt ℝ p.2 hp.2).symm (basis j) =
-        e.symmL ℝ p.2 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+        e.symmL ℝ p.2 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
       dsimp only [basis]
       rw [e.linearEquivAt_symm_apply, e.symmL_apply hp.2]
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hframe_eq i, hframe_eq j]
   have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 L)
     (uniqueDiffOn_Icc hL) hgram k).continuousOn
@@ -121,12 +121,12 @@ private theorem curvature_norm_continuous_regular
   intro p _
   dsimp only
   unfold nablaKRm04NormSqIntrinsic
-  rw [nablaKRm_eq_iterCov]
+  rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
   rfl
 
 omit [SigmaCompactSpace M] in
 private theorem curvature_energy_of_finite_cutoff
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (R : ℝ) (hR : 0 < R) (hreg : Icc 0 (R ^ 2) ⊆ D.regular)
     (χ : ℝ → M → ℝ) (Cpt : Set M) (hCpt : IsCompact Cpt)
     (hχcont : ContinuousOn (fun p : ℝ × M => χ p.1 p.2)
@@ -134,7 +134,7 @@ private theorem curvature_energy_of_finite_cutoff
     (hχrange : ∀ s ∈ Icc 0 (R ^ 2), ∀ x, χ s x ∈ Icc (0 : ℝ) 1)
     (hχout : ∀ s ∈ Icc 0 (R ^ 2), ∀ x ∉ Cpt, χ s x = 0)
     (hcut : ∀ s ∈ Icc 0 (R ^ 2), 0 < s → ∀ x, 0 < χ s x →
-      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG S) (R ^ 2)
+      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) (R ^ 2)
         (finiteDistanceCutoffConstant (Module.finrank ℝ E) / R ^ 2) χ s x))
     (hzero : ∀ s ∈ Icc 0 (R ^ 2), ∀ x, 0 < χ s x →
       nablaKRm04NormSqIntrinsic S 0 s x ≤ (1 / R ^ 2) ^ 2)
@@ -170,7 +170,7 @@ private theorem curvature_energy_of_finite_cutoff
   have hcont (j : ℕ) :
       ContinuousOn (fun p : ℝ × M => W j p.1 p.2) (Icc 0 L ×ˢ Cpt) :=
     (curvature_norm_continuous_regular S hS L hL hreg j).mono
-      (prod_mono (Subset.refl _) (subset_univ _))
+      (_root_.Set.prod_mono (Subset.refl _) (subset_univ _))
   have hspace (j : ℕ) (s : ℝ) (x : M) :
       ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (W j s) y :=
     Eventually.of_forall fun y =>
@@ -180,11 +180,11 @@ private theorem curvature_energy_of_finite_cutoff
         (T% (gradientFun (I := I) (S.metric s) (W j s))) x :=
     gradientFun_mdiffAt (S.metric s) (nablaKNorm_smooth S s j) x
   have hheat (j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 L) (x : M) :
-      parabolicOperatorWithDrift (flowG S) L (fun _ _ => 0) (W j) s x ≤
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) L (fun _ _ => 0) (W j) s x ≤
         -2 * W (j + 1) s x + towerReactionSum W (rmTowerCost n j) j s x := by
     obtain ⟨d, hd, hle⟩ := towerHeatBoundOn_of_solution S hS j ⟨s, hreg hs⟩ x
     have hderiv := (hd.mono hslab).derivWithin ((uniqueDiffOn_Icc hL) s hs)
-    rw [parabolicOperatorWithDrift_eq, hderiv, heatOperatorWithDrift_zero_drift]
+    rw [parabolicOperatorWithDrift_eq, hderiv, Family.heatOperatorWithDrift_zero_drift]
     change d - nablaKNormLap S j s x ≤ _
     exact sub_le_iff_le_add.mpr (by simpa only [add_comm] using hle)
   have hreaction (s : ℝ) (hs : s ∈ Icc 0 L) (x : M) (hx : 0 < χ s x) :
@@ -195,15 +195,15 @@ private theorem curvature_energy_of_finite_cutoff
       (rmTowerCost_nonneg n 0) (rmTowerCost_nonneg n 1) (hzero s hs x hx)
     simpa [towerReactionSum, Finset.sum_range_succ, a, b] using hr
   have hPu (s : ℝ) (hs : s ∈ Icc 0 L) (_ : 0 < s) (x : M) (hx : 0 < χ s x) :
-      parabolicOperatorWithDrift (flowG S) L (fun _ _ => 0) (W 1) s x ≤
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) L (fun _ _ => 0) (W 1) s x ≤
         -2 * W 2 s x + a * W 1 s x :=
     (hheat 1 s hs x).trans (add_le_add le_rfl (hreaction s hs x hx).2)
   have hPv (s : ℝ) (hs : s ∈ Icc 0 L) (_ : 0 < s) (x : M) (hx : 0 < χ s x) :
-      parabolicOperatorWithDrift (flowG S) L (fun _ _ => 0) (W 0) s x ≤
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) L (fun _ _ => 0) (W 0) s x ≤
         -2 * W 1 s x + b :=
     (hheat 0 s hs x).trans (add_le_add le_rfl (hreaction s hs x hx).1)
   have hbound := DifferentialGeometry.Analysis.upper_energy_bound_of_clock_cutoff
-    (G := flowG S) (T := L) (K := K) (ε := ε) (a := a) (b := b) (A := A)
+    (G := DifferentialGeometry.Geometry.Metric.Family.flowG S) (T := L) (K := K) (ε := ε) (a := a) (b := b) (A := A)
     (hT := hL) (hε := hε) (ha := ha) (hb := hb) (hA := hA)
     (χ := χ) (u := W 1) (v := W 0) (w := W 2) (Cpt := Cpt) (hCpt := hCpt)
     (hχcont := hχcont) (hχrange := hχrange) (hχout := hχout)
@@ -235,12 +235,12 @@ private theorem curvature_energy_of_finite_cutoff
 variable [T2Space (TangentBundle I M)]
 
 theorem fixed_ball_curvature_and_scalar_gradient_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
-      ∀ x ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S s x ≤ 1)
+      ∀ x ∈ B.set, B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ 1)
     (hcomplete : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       RiemannianMetricComplete (I := I) (S.metric s))
     (hqual : ∃ Kqual : ℝ, 0 ≤ Kqual ∧
@@ -249,7 +249,7 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
     (O : M)
     (hO : riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center O <
       ENNReal.ofReal (B.radius / 2))
-    (b : RealTimeInterval.FlowTime D)
+    (b : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (hb : (b : ℝ) ∈ Icc ((time : ℝ) - B.radius ^ 2 / 2) (time : ℝ)) :
     nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O ≤
         fixedBallCurvatureGradientConstant (Module.finrank ℝ E) / B.radius ^ 6 ∧
@@ -286,9 +286,9 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
     (∀ s ∈ Icc 0 (R ^ 2), ∀ x, x ∉ Cpt → χ s x = 0) ∧
     (∀ s ∈ Icc 0 (R ^ 2), ∀ x, 0 < χ s x → x ∈ B.set) ∧
     (∀ s ∈ Icc 0 (R ^ 2), 0 < s → ∀ x, 0 < χ s x →
-      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG S0) (R ^ 2)
+      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S0) (R ^ 2)
         (finiteDistanceCutoffConstant n / R ^ 2) χ s x)) ∧
-    (∀ s x, χ s x = DifferentialGeometry.Analysis.CutoffProfile.evalue
+    (∀ s x, χ s x = DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
       (ENNReal.ofReal ((8 / R) * Real.exp (((n : ℝ) ^ 2 / R ^ 2) * s)) *
         riemannianEDistOf (I := I) (S.metric (s + a)) O x)) ∧
     (∀ s ∈ Icc 0 (R ^ 2), s + a ∈ Icc ((b : ℝ) - R ^ 2) (b : ℝ) ∧
@@ -301,7 +301,7 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
     have hraw := hRm (s + a) (hwindow (hclock s hs).1) x (hχset s hs x hx)
     have hn := nablaKRm04NormSqIntrinsic_nonneg S0 0 s x
     have heq : nablaKRm04NormSqIntrinsic S0 0 s x =
-        FlowMetricBall.rmNormSq S (s + a) x := rfl
+        Noncollapsing.FlowMetricBall.rmNormSq S (s + a) x := rfl
     rw [← heq] at hraw
     have hsmall : R ^ 4 * nablaKRm04NormSqIntrinsic S0 0 s x ≤ 1 :=
       (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hR.le hRr 4) hn).trans hraw
@@ -316,7 +316,7 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
   have hsame : nablaKRm04NormSqIntrinsic S0 1 (R ^ 2) O =
       nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O := by
     unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov, DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
     change normSq0S (I := I) (S.metric (R ^ 2 + a)) O 5
       (iterCov (I := I) (S.metric (R ^ 2 + a)) 4
         (S.rm04 (R ^ 2 + a)) 1 O) = _
@@ -337,7 +337,7 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
         (metricRm04 (I := I) (S.metric (b : ℝ))) 1 O) =
       nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O := by
     unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm_eq_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
     rfl
   rw [hnorm] at hpair
   have hC := (fixedBallCurvatureGradientConstant_pos n).le
@@ -366,7 +366,7 @@ end DifferentialGeometry.RicciFlow
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 set_option autoImplicit false
 
@@ -421,10 +421,10 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegCurve_speedSq_le_of_local_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (p : M) (Z : TangentSpace I p)
     (r : ℝ) (hr : 0 < r) (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (hepsilonSmall : epsilon ≤ originalRaySpeedEpsilon (Module.finrank ℝ E))
@@ -436,13 +436,13 @@ theorem lRegCurve_speedSq_le_of_local_bounds
       |(S.metric (T - s ^ 2)).inner (lRegularizedCurve S D T p Z s)
         (gradientFun (I := I) (S.metric (T - s ^ 2))
           (S.scalar (T - s ^ 2)) (lRegularizedCurve S D T p Z s))
-        (lVelocity (I := I) (lRegularizedCurve S D T p Z) s)| ≤
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T p Z) s)| ≤
       (fixedBallScalarGradientConstant (Module.finrank ℝ E) / r ^ 3) *
         Real.sqrt (lRegularizedSpeedSq S T (lRegularizedCurve S D T p Z) s))
     (hric : ∀ s ∈ Icc (0 : ℝ) b,
       |S.ricciAt (T - s ^ 2) (lRegularizedCurve S D T p Z s)
-        (vec2 (lVelocity (I := I) (lRegularizedCurve S D T p Z) s)
-          (lVelocity (I := I) (lRegularizedCurve S D T p Z) s))| ≤
+        (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T p Z) s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T p Z) s))| ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 / r ^ 2) *
         lRegularizedSpeedSq S T (lRegularizedCurve S D T p Z) s) :
     ∀ s ∈ Icc (0 : ℝ) b,
@@ -452,9 +452,9 @@ theorem lRegCurve_speedSq_le_of_local_bounds
   let G : ℝ → ℝ := fun s ↦
     (S.metric (T - s ^ 2)).inner (alpha s)
       (gradientFun (I := I) (S.metric (T - s ^ 2))
-        (S.scalar (T - s ^ 2)) (alpha s)) (lVelocity (I := I) alpha s)
+        (S.scalar (T - s ^ 2)) (alpha s)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   let Q : ℝ → ℝ := fun s ↦ S.ricciAt (T - s ^ 2) (alpha s)
-    (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+    (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
   let F : ℝ → ℝ := fun q ↦ U (r * q)
   let F' : ℝ → ℝ := fun q ↦ r * (4 * (r * q) ^ 2 * G (r * q) - 4 * (r * q) * Q (r * q))
   let L : ℝ := b / r

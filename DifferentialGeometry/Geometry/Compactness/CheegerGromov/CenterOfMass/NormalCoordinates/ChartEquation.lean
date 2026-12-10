@@ -12,14 +12,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
-open Bundle _root_.Manifold Set
+
+open _root_.Bundle _root_.Manifold Set
 open scoped BigOperators ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -32,8 +31,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 noncomputable def chartCenterOfMassEquation
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -267,5 +266,5 @@ theorem chartCenterOfMassEquation_implicitFunction_contDiffAt
     (fun z params => chartCenterOfMassEquation (I := I) g hEnorm p c B z params)
     z₀ params₀ n hn hjoint hinv hzero
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates

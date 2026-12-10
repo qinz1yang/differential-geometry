@@ -4,28 +4,26 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLat
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.{u})
+theorem hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hdistC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
@@ -35,7 +33,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -52,7 +50,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -66,11 +64,11 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.
   obtain ⟨Kc, hKc, hev⟩ := hext T hT (2 * D) (by positivity)
   exact hdistC ψ hψ D T Kc hD hT hKc hev
 
-theorem ObservedHistory.hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
+theorem hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hL : Tendsto L atTop atTop)
@@ -81,7 +79,7 @@ theorem ObservedHistory.hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -99,7 +97,7 @@ theorem ObservedHistory.hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
         (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -110,18 +108,18 @@ theorem ObservedHistory.hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro D T hD hT
-  filter_upwards [Topology.ObservedHistory.hdistC_uncond_of_depthExt Kh Tn aSeed σ haT hsT has pT
+  filter_upwards [EventData.ObservedHistory.hdistC_uncond_of_depthExt Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hdistC ψ hψ hext D T hD hT,
     (hL.eventually_ge_atTop 0).filter_mono hψ.tendsto_atTop] with n hn hL0
   intro x hx v hav hvs hvT _hst tr
   refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-theorem ObservedHistory.hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
+theorem hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hdistC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
@@ -131,7 +129,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHisto
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -147,7 +145,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHisto
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -161,11 +159,11 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHisto
   obtain ⟨Kc, hKc, hev⟩ := hext T hT (2 * D) (by positivity)
   exact hdistC id strictMono_id D T Kc hD hT hKc hev
 
-theorem ObservedHistory.hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
+theorem hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hL : Tendsto L atTop atTop)
@@ -176,7 +174,7 @@ theorem ObservedHistory.hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -193,7 +191,7 @@ theorem ObservedHistory.hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
         (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -204,17 +202,17 @@ theorem ObservedHistory.hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro D T hD hT
-  filter_upwards [Topology.ObservedHistory.hdistC_uncond_of_depthExt_id Kh Tn aSeed σ haT hsT has pT
+  filter_upwards [EventData.ObservedHistory.hdistC_uncond_of_depthExt_id Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hdistC hext D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
   intro x hx v hav hvs hvT _hst tr
   refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-theorem ObservedHistory.depthExt_reindex (Kh : ℕ → ObservedHistory.{u})
+theorem depthExt_reindex (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ)
     (ψ : ℕ → ℕ) {T : ℝ} (h : ObservedHistory.DepthExtendable Kh σ y R ψ T) :
     ObservedHistory.DepthExtendable (fun i => Kh (ψ i)) (fun i => σ (ψ i)) (fun i => y (ψ i))
       (fun i => R (ψ i)) id T :=
   fun A hA => h A hA
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

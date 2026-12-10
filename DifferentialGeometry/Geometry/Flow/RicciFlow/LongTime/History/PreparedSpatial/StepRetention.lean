@@ -12,12 +12,12 @@ open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 structure PreparedSpatialStepRetention
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
     (R : PreparedSpatialState pBase C P g B Bnext)
     (d eta εcut Dcut : ℝ) (mcut : ℕ) where
@@ -55,7 +55,7 @@ structure PreparedSpatialStepRetention
     HEq (R.records (R.affine.eventIndex i)).order (fineRecords i).order ∧
     HEq (R.records (R.affine.eventIndex i)).neck (fineRecords i).neck ∧
     HEq (R.records (R.affine.eventIndex i)).static
-      (fun z => translatePresentedStaticCap (R.native.coreEvent i) R.shift
+      (fun z => Surgery.translatePresentedStaticCap (R.native.coreEvent i) R.shift
         (((fineRecords i).restrictModelWindow (fineWindows i)
           L.parameters.modelRadius_pos full_radius full_order full_accuracy).static z))
   oldNative : RetainedCoreHistory.{u}
@@ -63,10 +63,10 @@ structure PreparedSpatialStepRetention
   oldNativeParameters : CutoffParameters
   oldNativeRecords : ∀ i : Fin oldNative.eventCount,
     GeometricCutoffRecord oldNative.toHistory i oldNativeParameters
-  oldNativeAffine : AffineEventPrefix R.native oldNative
+  oldNativeAffine : Surgery.AffineEventPrefix R.native oldNative
     (L.native.time (Fin.last L.native.eventCount)) L.native.eventCount
     (Fin.last R.native.eventCount)
-  oldNativeRawPrefix : RawInitialPrefix L.native oldNative
+  oldNativeRawPrefix : Surgery.RawInitialPrefix L.native oldNative
   oldNativeInitial_prefix : L.nativeInitial.IsPrefixOf oldNativeInitial
   oldNative_horizon : oldNative.horizon = B - L.shift
   oldNative_horizon_affine : oldNative.horizon =
@@ -89,7 +89,7 @@ structure PreparedSpatialStepRetention
     HEq (oldNativeRecords (i.castLE oldNativeRawPrefix.count_le)).static
       (L.nativeRecords i).static
   oldNative_estimates :
-    NativeEstimates oldNative C.epsilon C.C1 C.C2 C.C1s C.C2s
+    Surgery.NativeEstimates oldNative C.epsilon C.C1 C.C2 C.C1s C.C2s
       L.prepared.qcan L.prepared.qs C.tauMin C.Ctime C.Cgrad
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

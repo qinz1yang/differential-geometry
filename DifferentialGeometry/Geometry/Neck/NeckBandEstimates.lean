@@ -10,57 +10,57 @@ public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {h : SmoothRiemannianMetric Background.ThreeModel M} {δ : ℝ} {k : ℕ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.metricDerivNorm_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
+theorem StaticCap.NormalizedNeck.metricDerivNorm_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
     {x : neckBuffer δ} (hx : x ∈ neckClosedTest δ) {m : ℕ} (hm : m ≤ 2) :
     metricDerivNorm m N.normalizedMetric
-      ((Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)).restrictOpen
+      ((Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).restrictOpen
         (neckBuffer δ))
-      ((Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)).restrictOpen
+      ((Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).restrictOpen
         (neckBuffer δ)) x ≤ δ := by
   rw [← roundCylinderMetric_eq_geometry]
-  exact (derivNorm_le_sup (isCompact_neckClosedTest δ) (hm.trans hk) _ _ _ hx).trans
+  exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (isCompact_neckClosedTest δ) (hm.trans hk) _ _ _ hx).trans
     N.closeness.le
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.scalar_lower (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
+theorem StaticCap.NormalizedNeck.scalar_lower (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 8646) {x : neckBuffer δ} (hx : x ∈ neckClosedTest δ) :
     1 / 2 ≤ metricScalarAt N.normalizedMetric x := by
-  have h1 := abs_scalar_curvature_restricted_roundCylinder_sub_one_le (E := ThreeSpace)
+  have h1 := abs_scalar_curvature_restricted_roundCylinder_sub_one_le (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (neckBuffer δ) N.normalizedMetric x δ (by linarith)
     (fun m hm => N.metricDerivNorm_le hk hx hm)
   have h2 := (abs_le.mp h1).1
   linarith
 
-theorem mfderiv_height_apply (x : neckBuffer δ) (w : TangentSpace NeckCylinderModel x) :
-    mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w = w.2 := by
-  have hval : MDifferentiableAt NeckCylinderModel NeckCylinderModel
-      (Subtype.val : neckBuffer δ → NeckCylinder) x :=
-    (hasMFDerivAt_subtype_val (I := NeckCylinderModel) (neckBuffer δ) x).mdifferentiableAt
-  have hsnd : MDifferentiableAt NeckCylinderModel 𝓘(ℝ, ℝ) (Prod.snd : NeckCylinder → ℝ) x.1 :=
+theorem mfderiv_height_apply (x : StaticCap.neckBuffer δ) (w : TangentSpace StaticCap.NeckCylinderModel x) :
+    mfderiv StaticCap.NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : StaticCap.neckBuffer δ => y.1.2) x w = w.2 := by
+  have hval : MDifferentiableAt StaticCap.NeckCylinderModel StaticCap.NeckCylinderModel
+      (Subtype.val : StaticCap.neckBuffer δ → StaticCap.NeckCylinder) x :=
+    (hasMFDerivAt_subtype_val (I := StaticCap.NeckCylinderModel) (StaticCap.neckBuffer δ) x).mdifferentiableAt
+  have hsnd : MDifferentiableAt StaticCap.NeckCylinderModel 𝓘(ℝ, ℝ) (Prod.snd : StaticCap.NeckCylinder → ℝ) x.1 :=
     mdifferentiableAt_snd
   have hc := mfderiv_comp x hsnd hval
-  change mfderiv NeckCylinderModel 𝓘(ℝ, ℝ)
-    (Prod.snd ∘ (Subtype.val : neckBuffer δ → NeckCylinder)) x w = _
+  change mfderiv StaticCap.NeckCylinderModel 𝓘(ℝ, ℝ)
+    (Prod.snd ∘ (Subtype.val : StaticCap.neckBuffer δ → StaticCap.NeckCylinder)) x w = _
   rw [hc, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply, mfderiv_snd]
   rfl
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
+theorem StaticCap.NormalizedNeck.dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
     {x : neckBuffer δ} (hx : x ∈ neckClosedTest δ) (w : TangentSpace NeckCylinderModel x) :
     (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
       4 * N.normalizedMetric.inner x w w := by
@@ -68,23 +68,23 @@ theorem NormalizedNeck.dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k) (hδ 
   have h0 := N.metricDerivNorm_le hk hx (m := 0) (by norm_num)
   have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans h0
   have hcmp := (Geometry.Metric.sqrt_inner_comparison_of_metric_difference N.normalizedMetric
-    ((Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)).restrictOpen
+    ((Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).restrictOpen
         (neckBuffer δ)) x δ (by linarith) h0 w).1
-  have hA : 0 ≤ ((Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)).restrictOpen
+  have hA : 0 ≤ ((Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).restrictOpen
         (neckBuffer δ)).inner x w w := metric_inner_self_nonneg _ _ _
   have hB : 0 ≤ N.normalizedMetric.inner x w w := metric_inner_self_nonneg _ _ _
   have hsq := pow_le_pow_left₀ (by positivity) hcmp 2
   rw [mul_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt hA, Real.sq_sqrt hB] at hsq
-  have hRC : ((Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)).restrictOpen
+  have hRC : ((Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).restrictOpen
         (neckBuffer δ)).inner x w w =
-      2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1.1 w.1)
-        (dIncl (E := ThreeSpace) (n := 2) x.1.1 w.1) + w.2 * w.2 :=
-    Geometry.Metric.roundCylinderMetric_inner (E := ThreeSpace) (n := 2) x.1 w w
-  have hin := real_inner_self_nonneg (x := dIncl (E := ThreeSpace) (n := 2) x.1.1 w.1)
+      2 * inner ℝ (dIncl (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2) x.1.1 w.1)
+        (dIncl (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2) x.1.1 w.1) + w.2 * w.2 :=
+    Geometry.Metric.roundCylinderMetric_inner (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2) x.1 w w
+  have hin := real_inner_self_nonneg (x := dIncl (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2) x.1.1 w.1)
   nlinarith [mul_nonneg (sub_nonneg.mpr hδ) hA]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.normalizedMetric_eq_localPull (N : NormalizedNeck h δ k) :
+theorem StaticCap.NormalizedNeck.normalizedMetric_eq_localPull (N : NormalizedNeck h δ k) :
     N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos h)
       (N.chart : neckBuffer δ → M) N.isLocalDiffeomorph_chart := by
   apply SmoothRiemannianMetric.ext_inner
@@ -92,41 +92,41 @@ theorem NormalizedNeck.normalizedMetric_eq_localPull (N : NormalizedNeck h δ k)
   rw [localPullMetric_inner, scaleMetric_inner, N.normalized_inner]
 
 omit [SigmaCompactSpace M] in
-theorem NormalizedNeck.metricScalarAt_chart (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
+theorem StaticCap.NormalizedNeck.metricScalarAt_chart (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
     metricScalarAt (scaleMetric N.scale N.scale_pos h) (N.chart x) =
       metricScalarAt N.normalizedMetric x := by
   rw [N.normalizedMetric_eq_localPull, metricScalarAt_localPullMetric_scaleMetric,
     metricScalarAt_scaleMetric]
 
-def NormalizedNeck.height (N : NormalizedNeck h δ k) : M → ℝ :=
+def StaticCap.NormalizedNeck.height (N : NormalizedNeck h δ k) : M → ℝ :=
   Subtype.val.extend (fun y : N.cylindricalChart.target =>
     (N.cylindricalChart.chart.symm y :
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ).2) (fun _ => 0)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.height_chart (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
+theorem StaticCap.NormalizedNeck.height_chart (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
     N.height (N.chart x) = x.1.2 := by
   rw [← N.cylindricalChart_chart_apply x]
-  unfold Topology.NormalizedNeck.height
+  unfold StaticCap.NormalizedNeck.height
   rw [Subtype.val_injective.extend_apply]
   exact congrArg (fun y : N.cylindricalChart.domain =>
     (y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ).2)
     (N.cylindricalChart.chart.symm_apply_apply x)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.isOpen_range_chart (N : NormalizedNeck h δ k) :
+theorem StaticCap.NormalizedNeck.isOpen_range_chart (N : NormalizedNeck h δ k) :
     IsOpen (Set.range (N.chart : neckBuffer δ → M)) := by
   rw [← N.cylindricalChart_target]
   exact N.cylindricalChart.target.isOpen
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.contMDiffOn_height (N : NormalizedNeck h δ k) :
-    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : neckBuffer δ → M)) := by
+theorem StaticCap.NormalizedNeck.contMDiffOn_height (N : NormalizedNeck h δ k) :
+    ContMDiffOn Background.ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : neckBuffer δ → M)) := by
   have hq : ContMDiff ((𝓡 2).prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun y : N.cylindricalChart.domain =>
         (y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ).2) :=
     contMDiff_snd.comp contMDiff_subtype_val
-  have hf : ContMDiff ThreeModel 𝓘(ℝ) ∞ (fun y : N.cylindricalChart.target =>
+  have hf : ContMDiff Background.ThreeModel 𝓘(ℝ) ∞ (fun y : N.cylindricalChart.target =>
       (N.cylindricalChart.chart.symm y :
         Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ).2) :=
     hq.comp N.cylindricalChart.chart.symm.contMDiff
@@ -139,11 +139,11 @@ theorem NormalizedNeck.contMDiffOn_height (N : NormalizedNeck h δ k) :
   exact h
 
 theorem isCompact_neckHeightLe (δ c : ℝ) (hc : c ≤ δ⁻¹) :
-    IsCompact {y : neckBuffer δ | |y.1.2| ≤ c} := by
+    IsCompact {y : StaticCap.neckBuffer δ | |y.1.2| ≤ c} := by
   rw [Topology.IsEmbedding.isCompact_iff
-    (Topology.IsEmbedding.subtypeVal (p := fun q => q ∈ neckBuffer δ))]
-  have himg : (Subtype.val '' {y : neckBuffer δ | |y.1.2| ≤ c} : Set NeckCylinder) =
-      (Set.univ : Set (Sphere 2)) ×ˢ Icc (-c) c := by
+    (Topology.IsEmbedding.subtypeVal (p := fun q => q ∈ StaticCap.neckBuffer δ))]
+  have himg : (Subtype.val '' {y : StaticCap.neckBuffer δ | |y.1.2| ≤ c} : Set StaticCap.NeckCylinder) =
+      (Set.univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ Icc (-c) c := by
     ext q
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -156,7 +156,7 @@ theorem isCompact_neckHeightLe (δ c : ℝ) (hc : c ≤ δ⁻¹) :
   exact isCompact_univ.prod isCompact_Icc
 
 omit [SigmaCompactSpace M] in
-theorem NormalizedNeck.closure_band_subset_range (N : NormalizedNeck h δ k)
+theorem StaticCap.NormalizedNeck.closure_band_subset_range (N : NormalizedNeck h δ k)
     (h20 : 20 ≤ δ⁻¹) :
     closure {p : M | p ∈ Set.range (N.chart : neckBuffer δ → M) ∧ |N.height p| < 20} ⊆
       Set.range (N.chart : neckBuffer δ → M) := by
@@ -170,29 +170,29 @@ theorem NormalizedNeck.closure_band_subset_range (N : NormalizedNeck h δ k)
   exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.height_dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
+theorem StaticCap.NormalizedNeck.height_dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 2) (h20 : 20 ≤ δ⁻¹) {p : M} (hp : p ∈ Set.range (N.chart : neckBuffer δ → M))
-    (hz : |N.height p| < 20) (w : TangentSpace ThreeModel p) :
-    (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
+    (hz : |N.height p| < 20) (w : TangentSpace Background.ThreeModel p) :
+    (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
       4 * (scaleMetric N.scale N.scale_pos h).inner p w w := by
   obtain ⟨x, rfl⟩ := hp
   rw [N.height_chart] at hz
   have hx : x ∈ neckClosedTest δ := abs_le.mp (hz.le.trans h20)
-  let e : TangentSpace NeckCylinderModel x ≃L[ℝ] TangentSpace ThreeModel (N.chart x) :=
+  let e : TangentSpace NeckCylinderModel x ≃L[ℝ] TangentSpace Background.ThreeModel (N.chart x) :=
     N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have he : (e : TangentSpace NeckCylinderModel x →L[ℝ]
-      TangentSpace ThreeModel (N.chart x)) =
-      mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x :=
+      TangentSpace Background.ThreeModel (N.chart x)) =
+      mfderiv NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x :=
     N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hsurj : Function.Surjective
-      (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x) :=
+      (mfderiv NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x) :=
     (congrArg (fun f : TangentSpace NeckCylinderModel x →L[ℝ]
-      TangentSpace ThreeModel (N.chart x) => Function.Surjective f) he).mp e.surjective
+      TangentSpace Background.ThreeModel (N.chart x) => Function.Surjective f) he).mp e.surjective
   obtain ⟨v, rfl⟩ := hsurj w
-  have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) N.height (N.chart x) :=
+  have hZ : MDifferentiableAt Background.ThreeModel 𝓘(ℝ, ℝ) N.height (N.chart x) :=
     ((N.contMDiffOn_height _ ⟨x, rfl⟩).contMDiffAt
       (N.isOpen_range_chart.mem_nhds ⟨x, rfl⟩)).mdifferentiableAt (by simp)
-  have hC : MDifferentiableAt NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x :=
+  have hC : MDifferentiableAt NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x :=
     (N.chart_smooth.contMDiff.mdifferentiableAt (by simp))
   have hcomp : N.height ∘ (N.chart : neckBuffer δ → M) = fun y : neckBuffer δ => y.1.2 :=
     funext N.height_chart
@@ -200,31 +200,31 @@ theorem NormalizedNeck.height_dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k
   have hfun := congrArg (fun f : neckBuffer δ → ℝ =>
     mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) f x v) hcomp
   have hdz :
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height (N.chart x)
-        (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v)) =
+      (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) N.height (N.chart x)
+        (mfderiv NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x v)) =
       (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) :=
     hchain.symm.trans hfun
   have hmetric : N.normalizedMetric.inner x v v =
       (scaleMetric N.scale N.scale_pos h).inner (N.chart x)
-        (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v)
-        (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v) := by
+        (mfderiv NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x v)
+        (mfderiv NeckCylinderModel Background.ThreeModel (N.chart : neckBuffer δ → M) x v) := by
     rw [scaleMetric_inner]
     exact N.normalized_inner x v v
   exact (congrArg (fun a : ℝ => a ^ 2) hdz).le.trans
     ((N.dz_sq_le hk hδ hx v).trans_eq (congrArg (fun a : ℝ => 4 * a) hmetric))
 
 omit [SigmaCompactSpace M] in
-theorem NormalizedNeck.band_estimates (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
+theorem StaticCap.NormalizedNeck.band_estimates (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 8646) :
     IsOpen (Set.range (N.chart : neckBuffer δ → M)) ∧
-    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : neckBuffer δ → M)) ∧
+    ContMDiffOn Background.ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : neckBuffer δ → M)) ∧
     closure {p : M | p ∈ Set.range (N.chart : neckBuffer δ → M) ∧ |N.height p| < 20} ⊆
       Set.range (N.chart : neckBuffer δ → M) ∧
     (∀ p ∈ Set.range (N.chart : neckBuffer δ → M), |N.height p| < 20 →
       1 / 2 ≤ metricScalarAt (scaleMetric N.scale N.scale_pos h) p) ∧
     (∀ p ∈ Set.range (N.chart : neckBuffer δ → M), |N.height p| < 20 →
-      ∀ w : TangentSpace ThreeModel p,
-        (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
+      ∀ w : TangentSpace Background.ThreeModel p,
+        (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
           4 * (scaleMetric N.scale N.scale_pos h).inner p w w) := by
   have h20 : 20 ≤ δ⁻¹ := by
     have hpos := N.delta_pos
@@ -242,50 +242,50 @@ theorem NormalizedNeck.band_estimates (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
 
 omit [SigmaCompactSpace M] in
 theorem exists_eta_band_estimates :
-    ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
-      (N : NormalizedNeck h δ k), 2 ≤ k → δ < η₀ →
-      IsOpen (Set.range (N.chart : neckBuffer δ → M)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : neckBuffer δ → M)) ∧
-      closure {p : M | p ∈ Set.range (N.chart : neckBuffer δ → M) ∧ |N.height p| < 20} ⊆
-        Set.range (N.chart : neckBuffer δ → M) ∧
-      (∀ p ∈ Set.range (N.chart : neckBuffer δ → M), |N.height p| < 20 →
+    ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ {h : SmoothRiemannianMetric Background.ThreeModel M} {δ : ℝ} {k : ℕ}
+      (N : StaticCap.NormalizedNeck h δ k), 2 ≤ k → δ < η₀ →
+      IsOpen (Set.range (N.chart : StaticCap.neckBuffer δ → M)) ∧
+      ContMDiffOn Background.ThreeModel 𝓘(ℝ, ℝ) ∞ N.height (Set.range (N.chart : StaticCap.neckBuffer δ → M)) ∧
+      closure {p : M | p ∈ Set.range (N.chart : StaticCap.neckBuffer δ → M) ∧ |N.height p| < 20} ⊆
+        Set.range (N.chart : StaticCap.neckBuffer δ → M) ∧
+      (∀ p ∈ Set.range (N.chart : StaticCap.neckBuffer δ → M), |N.height p| < 20 →
         1 / 2 ≤ metricScalarAt (scaleMetric N.scale N.scale_pos h) p) ∧
-      (∀ p ∈ Set.range (N.chart : neckBuffer δ → M), |N.height p| < 20 →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
+      (∀ p ∈ Set.range (N.chart : StaticCap.neckBuffer δ → M), |N.height p| < 20 →
+        ∀ w : TangentSpace Background.ThreeModel p,
+          (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) N.height p w) ^ 2 ≤
             4 * (scaleMetric N.scale N.scale_pos h).inner p w w) :=
   ⟨1 / 8646, by norm_num, fun N hk hδ => N.band_estimates hk hδ.le⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem abs_mfderiv_height_le {g : SmoothRiemannianMetric ThreeModel M} (Z : M → ℝ) {p : M}
-    (hdz : ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ 4 * g.inner p w w)
-    (w : TangentSpace ThreeModel p) :
-    |show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w| ≤ 2 * Real.sqrt (g.inner p w w) := by
+theorem abs_mfderiv_height_le {g : SmoothRiemannianMetric Background.ThreeModel M} (Z : M → ℝ) {p : M}
+    (hdz : ∀ w : TangentSpace Background.ThreeModel p,
+      (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ 4 * g.inner p w w)
+    (w : TangentSpace Background.ThreeModel p) :
+    |show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) Z p w| ≤ 2 * Real.sqrt (g.inner p w w) := by
   have h := hdz w
   have h0 : 0 ≤ g.inner p w w := metric_inner_self_nonneg g p w
   rw [← sq_le_sq₀ (abs_nonneg _) (by positivity), sq_abs, mul_pow, Real.sq_sqrt h0]
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {h : SmoothRiemannianMetric Background.ThreeModel M} {δ : ℝ} {k : ℕ}
 
 omit [SigmaCompactSpace M] in
 theorem not_mem_middle_sphere_of_normalizedNeck (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
-    (hδ : δ ≤ 1 / 8646) {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := ThreeSpace) q)
+    (hδ : δ ≤ 1 / 8646) {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) q)
     (htrace : ∀ θ : loopCircle, diskTrace q θ ∉
       closure {p : M | p ∈ Set.range (N.chart : neckBuffer δ → M) ∧ |N.height p| < 20})
     (hIMS05 : ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →

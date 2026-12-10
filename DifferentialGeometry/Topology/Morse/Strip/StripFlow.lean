@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm
   morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split)
 
 noncomputable section
@@ -144,9 +144,9 @@ theorem nf_of_mem_rightModelSphere {ε : ℝ} {y : Fin n → ℝ} (hy : y ∈ d.
     morseNormalForm d.hk (f p) y = f p + ε := by
   rw [morseNormalForm_split, hy.1, hy.2, norm_zero]; ring
 
-protected theorem continuous_negPart : Continuous (negPart d.hk) := (ModelField.negPartL d.hk).continuous
+protected theorem continuous_negPart : Continuous (negPart d.hk) := (Morse.Strip.Foundations.negPartL d.hk).continuous
 
-protected theorem continuous_posPart : Continuous (posPart d.hk) := (ModelField.posPartL d.hk).continuous
+protected theorem continuous_posPart : Continuous (posPart d.hk) := (Morse.Strip.Foundations.posPartL d.hk).continuous
 
 theorem isClosed_leftModelSphere (ε : ℝ) : IsClosed (d.leftModelSphere ε) :=
   (isClosed_eq d.continuous_posPart continuous_const).inter
@@ -158,12 +158,12 @@ theorem isClosed_rightModelSphere (ε : ℝ) : IsClosed (d.rightModelSphere ε) 
 
 theorem morseNorm_le_of_sq_le {y : Fin n → ℝ} {r : ℝ} (hr : 0 ≤ r) (h : morseNorm n y ^ 2 ≤ r ^ 2) :
     morseNorm n y ≤ r :=
-  (pow_le_pow_iff_left₀ (ModelField.morseNorm_nonneg y) hr two_ne_zero).1 h
+  (pow_le_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hr two_ne_zero).1 h
 
 theorem morseNorm_le_sqrt_of_sq_le {y : Fin n → ℝ} {B : ℝ} (h : morseNorm n y ^ 2 ≤ B) :
     morseNorm n y ≤ Real.sqrt B := by
   have hB : 0 ≤ B := (sq_nonneg _).trans h
-  exact (Real.le_sqrt (ModelField.morseNorm_nonneg y) hB).2 h
+  exact (Real.le_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y) hB).2 h
 
 theorem leftModelSphere_subset (ε : ℝ) :
     d.leftModelSphere ε ⊆ {y | morseNorm n y ≤ Real.sqrt (2 * ε)} := fun _ hy =>
@@ -210,28 +210,28 @@ theorem isCompact_image_rightModelSphere {ε : ℝ} (hε : 2 * ε ≤ d.R ^ 2) :
 
 end MorseNormalChart
 
-namespace ModelField
+namespace Morse.Strip
 
 variable {k : ℕ} (hk : k ≤ n)
 
 theorem nf_ge_linear (c : ℝ) {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) (hθ₀ : 0 ≤ θ₀) {γ : ℝ → Fin n → ℝ}
-    {t₀ t₁ : ℝ} (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t)
-    (hθ : ∀ t ∈ Icc t₀ t₁, θ₀ ≤ theta r₀ (γ t)) (ht₀₁ : t₀ ≤ t₁) :
+    {t₀ t₁ : ℝ} (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (Foundations.modelField k r₀ (γ t)) t)
+    (hθ : ∀ t ∈ Icc t₀ t₁, θ₀ ≤ Foundations.theta r₀ (γ t)) (ht₀₁ : t₀ ≤ t₁) :
     morseNormalForm hk c (γ t₁) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2 * (t₁ - t₀) ≤
       morseNormalForm hk c (γ t₀) := by
-  have hanti := normSq_posPart_antitoneOn hk hr₀ hγ
+  have hanti := Foundations.normSq_posPart_antitoneOn hk hr₀ hγ
   have hd : ∀ t ∈ Icc t₀ t₁, HasDerivAt
       (fun s => morseNormalForm hk c (γ s) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2 * s)
-      (-(theta r₀ (γ t) * morseNorm n (γ t) ^ 2) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2) t := by
+      (-(Foundations.theta r₀ (γ t) * morseNorm n (γ t) ^ 2) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2) t := by
     intro t ht
-    have := (hasDerivAt_nf_curve hk c hγ ht).add
+    have := (Foundations.hasDerivAt_nf_curve hk c hγ ht).add
       ((hasDerivAt_id' (x := t)).const_mul (θ₀ * ‖posPart hk (γ t₁)‖ ^ 2))
     rw [mul_one] at this
     exact this
   have hm : AntitoneOn
       (fun s => morseNormalForm hk c (γ s) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2 * s) (Icc t₀ t₁) := by
     refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc t₀ t₁)
-      (f' := fun t => -(theta r₀ (γ t) * morseNorm n (γ t) ^ 2) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2)
+      (f' := fun t => -(Foundations.theta r₀ (γ t) * morseNorm n (γ t) ^ 2) + θ₀ * ‖posPart hk (γ t₁)‖ ^ 2)
       (HasDerivAt.continuousOn hd) (fun t ht => ?_) (fun t ht => ?_)
     · rw [interior_Icc] at ht
       exact (hd t (Ioo_subset_Icc_self ht)).hasDerivWithinAt
@@ -241,7 +241,7 @@ theorem nf_ge_linear (c : ℝ) {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) (hθ₀ : 0
       have h2 := hanti ht' (right_mem_Icc.2 ht₀₁) ht'.2
       simp only at h2
       have h3 := sq_nonneg ‖posPart hk (γ t₁)‖
-      have h4 : 0 ≤ theta r₀ (γ t) := (theta_pos hr₀ _).le
+      have h4 : 0 ≤ Foundations.theta r₀ (γ t) := (Foundations.theta_pos hr₀ _).le
       have h5 := morseNorm_sq_eq_negPart_add_posPart hk (γ t)
       have h6 := sq_nonneg ‖negPart hk (γ t)‖
       nlinarith [mul_le_mul h1 h2 h3 h4]
@@ -249,7 +249,7 @@ theorem nf_ge_linear (c : ℝ) {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) (hθ₀ : 0
   simp only at this
   linarith
 
-end ModelField
+end Morse.Strip
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ}
   {crit : Finset M}
@@ -756,7 +756,7 @@ theorem hasDerivAt_symm_flow_of_pullback {p : M} (d : MorseNormalChart I f p)
 theorem hasDerivAt_symm_flow {p : M} (hp : p ∈ crit) {x : M} {s : ℝ}
     (hs : D.flow s x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp}) :
     HasDerivAt (fun s => (D.chart p hp).χ.symm (D.flow s x))
-      (ModelField.modelField (D.chart p hp).k (D.chart p hp).r₀
+      (Morse.Strip.Foundations.modelField (D.chart p hp).k (D.chart p hp).r₀
         ((D.chart p hp).χ.symm (D.flow s x))) s := by
   obtain ⟨y, hy, hxy⟩ := hs
   have hyb : y ∈ Metric.ball (0 : Fin n → ℝ) (D.chart p hp).R' :=
@@ -768,7 +768,7 @@ theorem hasDerivAt_symm_flow {p : M} (hp : p ∈ crit) {x : M} {s : ℝ}
 theorem hasDerivAt_symm_flow_Icc {p : M} (hp : p ∈ crit) {x : M} {t₀ t₁ : ℝ}
     (h : ∀ s ∈ Icc t₀ t₁, D.flow s x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp}) :
     ∀ s ∈ Icc t₀ t₁, HasDerivAt (fun s => (D.chart p hp).χ.symm (D.flow s x))
-      (ModelField.modelField (D.chart p hp).k (D.chart p hp).r₀
+      (Morse.Strip.Foundations.modelField (D.chart p hp).k (D.chart p hp).r₀
         ((D.chart p hp).χ.symm (D.flow s x))) s :=
   fun s hs => hasDerivAt_symm_flow hp (h s hs)
 
@@ -808,11 +808,11 @@ theorem flow_mem_of_negPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ
     have hu0 : negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s x)) = 0 := by
       rw [hγs]; exact hz.2
     have hneg : negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s' x)) = 0 :=
-      ModelField.negPart_eq_zero_of_left (D.chart p hp).hk (D.chart p hp).hr₀ hγ hu0 hss' s'
+      Morse.Strip.Foundations.negPart_eq_zero_of_left (D.chart p hp).hk (D.chart p hp).hr₀ hγ hu0 hss' s'
         (right_mem_Icc.2 hss')
     have hanti : ‖posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s' x))‖ ^ 2 ≤
         ‖posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s x))‖ ^ 2 :=
-      ModelField.normSq_posPart_antitoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
+      Morse.Strip.Foundations.normSq_posPart_antitoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
         (left_mem_Icc.2 hss') (right_mem_Icc.2 hss') hss'
     refine (D.chart p hp).mem_image_of_symm_mem (D.modelBall_subset_image_ball p hp
       (hODE s' (right_mem_Icc.2 hss'))) ⟨?_, hneg⟩
@@ -823,9 +823,9 @@ theorem flow_mem_of_negPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ
     rw [hneg, norm_zero] at h1
     rw [hu0, norm_zero] at h2
     rw [hγs] at h2 hanti
-    refine MorseNormalChart.morseNorm_le_of_sq_le (ModelField.morseNorm_nonneg y) ?_
+    refine MorseNormalChart.morseNorm_le_of_sq_le (Morse.Strip.Foundations.morseNorm_nonneg y) ?_
     have hz1 : morseNorm n z ^ 2 ≤ morseNorm n y ^ 2 :=
-      pow_le_pow_left₀ (ModelField.morseNorm_nonneg z) hz.1 2
+      pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg z) hz.1 2
     nlinarith
 
 theorem flow_mem_of_posPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ}
@@ -864,11 +864,11 @@ theorem flow_mem_of_posPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ
     have hv0 : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s x)) = 0 := by
       rw [hγs]; exact hz.2
     have hpos : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s' x)) = 0 :=
-      ModelField.posPart_eq_zero_of_right (D.chart p hp).hk (D.chart p hp).hr₀ hγ hv0 hss' s'
+      Morse.Strip.Foundations.posPart_eq_zero_of_right (D.chart p hp).hk (D.chart p hp).hr₀ hγ hv0 hss' s'
         (left_mem_Icc.2 hss')
     have hmono : ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s' x))‖ ^ 2 ≤
         ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s x))‖ ^ 2 :=
-      ModelField.normSq_negPart_monotoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
+      Morse.Strip.Foundations.normSq_negPart_monotoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
         (left_mem_Icc.2 hss') (right_mem_Icc.2 hss') hss'
     refine (D.chart p hp).mem_image_of_symm_mem (D.modelBall_subset_image_ball p hp
       (hODE s' (left_mem_Icc.2 hss'))) ⟨?_, hpos⟩
@@ -879,9 +879,9 @@ theorem flow_mem_of_posPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ
     rw [hpos, norm_zero] at h1
     rw [hv0, norm_zero] at h2
     rw [hγs] at h2 hmono
-    refine MorseNormalChart.morseNorm_le_of_sq_le (ModelField.morseNorm_nonneg y) ?_
+    refine MorseNormalChart.morseNorm_le_of_sq_le (Morse.Strip.Foundations.morseNorm_nonneg y) ?_
     have hz1 : morseNorm n z ^ 2 ≤ morseNorm n y ^ 2 :=
-      pow_le_pow_left₀ (ModelField.morseNorm_nonneg z) hz.1 2
+      pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg z) hz.1 2
     nlinarith
 
 theorem f_p_le_f_flow_of_negPart_eq_zero {p : M} (hp : p ∈ crit) {y : Fin n → ℝ}
@@ -974,7 +974,7 @@ theorem exists_exit_desc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q
       have hγ := hasDerivAt_symm_flow_Icc hq hODE
       have hv : ‖posPart (D.chart q hq).hk ((D.chart q hq).χ.symm (D.flow s x))‖ ^ 2 ≤
           ‖posPart (D.chart q hq).hk ((D.chart q hq).χ.symm (D.flow 0 x))‖ ^ 2 :=
-        ModelField.normSq_posPart_antitoneOn (D.chart q hq).hk (D.chart q hq).hr₀ hγ
+        Morse.Strip.Foundations.normSq_posPart_antitoneOn (D.chart q hq).hk (D.chart q hq).hr₀ hγ
           (left_mem_Icc.2 hs0) (right_mem_Icc.2 hs0) hs0
       rw [hγ0] at hv
       have hlev_s := hlev s ⟨hs0, hsT⟩
@@ -986,9 +986,9 @@ theorem exists_exit_desc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q
   set θ₀ : ℝ := (B + (D.chart q hq).r₀ ^ 2)⁻¹ with hθ₀
   have hr₀ := (D.chart q hq).hr₀
   have hθ₀pos : 0 < θ₀ := by positivity
-  have hθ : ∀ z : Fin n → ℝ, morseNorm n z ^ 2 ≤ B → θ₀ ≤ ModelField.theta (D.chart q hq).r₀ z := by
+  have hθ : ∀ z : Fin n → ℝ, morseNorm n z ^ 2 ≤ B → θ₀ ≤ Morse.Strip.Foundations.theta (D.chart q hq).r₀ z := by
     intro z hz
-    have := ModelField.theta_ge_of_le (D.chart q hq).hr₀
+    have := Morse.Strip.Foundations.theta_ge_of_le (D.chart q hq).hr₀
       (MorseNormalChart.morseNorm_le_sqrt_of_sq_le hz)
     rwa [Real.sq_sqrt hB0] at this
   have hU₀pos : 0 < ‖negPart (D.chart q hq).hk y‖ ^ 2 := pow_pos (norm_pos_iff.2 hu) 2
@@ -1007,9 +1007,9 @@ theorem exists_exit_desc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q
     have hODE : ∀ u ∈ Icc 0 T, D.flow u x ∈ O := fun u hu => hKO (hK' u hu)
     have hγ := hasDerivAt_symm_flow_Icc hq hODE
     have hθ' : ∀ u ∈ Icc 0 T,
-        θ₀ ≤ ModelField.theta (D.chart q hq).r₀ ((D.chart q hq).χ.symm (D.flow u x)) :=
+        θ₀ ≤ Morse.Strip.Foundations.theta (D.chart q hq).r₀ ((D.chart q hq).χ.symm (D.flow u x)) :=
       fun u hu => hθ _ (hsymmS u (hK' u hu))
-    have hlin := ModelField.nf_le_linear (D.chart q hq).hk (f q) (D.chart q hq).hr₀ hθ₀pos.le
+    have hlin := Morse.Strip.Foundations.nf_le_linear (D.chart q hq).hk (f q) (D.chart q hq).hr₀ hθ₀pos.le
       hγ hθ' T (right_mem_Icc.2 hTpos.le)
     simp only [hγ0, sub_zero] at hlin
     have hcT := hcon T (right_mem_Icc.2 hTpos.le)
@@ -1030,7 +1030,7 @@ theorem exists_exit_desc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q
   refine ⟨t, ht.1, hgt, hK', ?_⟩
   have hODE : ∀ u ∈ Icc 0 t, D.flow u x ∈ O := fun u hu => hKO (hK' u hu)
   have hγ := hasDerivAt_symm_flow_Icc hq hODE
-  have hprod := ModelField.normSq_negPart_mul_posPart_const (D.chart q hq).hk hγ t
+  have hprod := Morse.Strip.Foundations.normSq_negPart_mul_posPart_const (D.chart q hq).hk hγ t
     (right_mem_Icc.2 ht.1)
   simp only [hγ0] at hprod
   have hgt' := hgt
@@ -1112,7 +1112,7 @@ theorem exists_exit_asc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M} (hp : p 
       have hγ := hasDerivAt_symm_flow_Icc hp hODE
       have hu' : ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s x))‖ ^ 2 ≤
           ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow 0 x))‖ ^ 2 :=
-        ModelField.normSq_negPart_monotoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
+        Morse.Strip.Foundations.normSq_negPart_monotoneOn (D.chart p hp).hk (D.chart p hp).hr₀ hγ
           (left_mem_Icc.2 hs0) (right_mem_Icc.2 hs0) hs0
       rw [hγ0] at hu'
       have hlev_s := hlev s ⟨hsT, hs0⟩
@@ -1124,9 +1124,9 @@ theorem exists_exit_asc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M} (hp : p 
   set θ₀ : ℝ := (B + (D.chart p hp).r₀ ^ 2)⁻¹ with hθ₀
   have hr₀ := (D.chart p hp).hr₀
   have hθ₀pos : 0 < θ₀ := by positivity
-  have hθ : ∀ z : Fin n → ℝ, morseNorm n z ^ 2 ≤ B → θ₀ ≤ ModelField.theta (D.chart p hp).r₀ z := by
+  have hθ : ∀ z : Fin n → ℝ, morseNorm n z ^ 2 ≤ B → θ₀ ≤ Morse.Strip.Foundations.theta (D.chart p hp).r₀ z := by
     intro z hz
-    have := ModelField.theta_ge_of_le (D.chart p hp).hr₀
+    have := Morse.Strip.Foundations.theta_ge_of_le (D.chart p hp).hr₀
       (MorseNormalChart.morseNorm_le_sqrt_of_sq_le hz)
     rwa [Real.sq_sqrt hB0] at this
   have hV₀pos : 0 < ‖posPart (D.chart p hp).hk y‖ ^ 2 := pow_pos (norm_pos_iff.2 hv) 2
@@ -1145,9 +1145,9 @@ theorem exists_exit_asc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M} (hp : p 
     have hODE : ∀ u ∈ Icc (-T) 0, D.flow u x ∈ O := fun u hu => hKO (hK' u hu)
     have hγ := hasDerivAt_symm_flow_Icc hp hODE
     have hθ' : ∀ u ∈ Icc (-T) 0,
-        θ₀ ≤ ModelField.theta (D.chart p hp).r₀ ((D.chart p hp).χ.symm (D.flow u x)) :=
+        θ₀ ≤ Morse.Strip.Foundations.theta (D.chart p hp).r₀ ((D.chart p hp).χ.symm (D.flow u x)) :=
       fun u hu => hθ _ (hsymmS u (hK' u hu))
-    have hlin := ModelField.nf_ge_linear (D.chart p hp).hk (f p) (D.chart p hp).hr₀ hθ₀pos.le
+    have hlin := Morse.Strip.nf_ge_linear (D.chart p hp).hk (f p) (D.chart p hp).hr₀ hθ₀pos.le
       hγ hθ' (by linarith)
     simp only [hγ0, sub_neg_eq_add, zero_add] at hlin
     have hcT := hcon (-T) (left_mem_Icc.2 (by linarith))
@@ -1168,7 +1168,7 @@ theorem exists_exit_asc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M} (hp : p 
   refine ⟨-t', by linarith [ht'.2], by rw [neg_neg]; exact hgt, hK', ?_⟩
   have hODE : ∀ u ∈ Icc (-(-t')) 0, D.flow u x ∈ O := fun u hu => hKO (hK' u hu)
   have hγ := hasDerivAt_symm_flow_Icc hp hODE
-  have hprod := ModelField.normSq_negPart_mul_posPart_const (D.chart p hp).hk hγ 0
+  have hprod := Morse.Strip.Foundations.normSq_negPart_mul_posPart_const (D.chart p hp).hk hγ 0
     (right_mem_Icc.2 (by linarith [ht'.2]))
   simp only [hγ0, neg_neg] at hprod
   have hgt' := hgt

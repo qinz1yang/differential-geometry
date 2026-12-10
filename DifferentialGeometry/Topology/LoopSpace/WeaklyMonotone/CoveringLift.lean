@@ -10,9 +10,9 @@ noncomputable section
 
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce
 
-theorem IsWeaklyMonotoneOnce.existsUnique_covering_lift_of_comp
+theorem existsUnique_covering_lift_of_comp
     {B E : Type*} [TopologicalSpace B] [TopologicalSpace E]
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
     (p : E → B) (hp : IsCoveringMap p)
@@ -25,4 +25,4 @@ theorem IsWeaklyMonotoneOnce.existsUnique_covering_lift_of_comp
     (σ.continuous.isClosedMap.isQuotientMap σ.continuous hσ.surjective)
     hσ.isConnected_fiber hp hproj
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce

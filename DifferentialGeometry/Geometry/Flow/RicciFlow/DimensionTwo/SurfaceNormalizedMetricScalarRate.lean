@@ -33,7 +33,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric.Convergence
 open Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -45,36 +45,36 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
   {T : ℝ} {hT : 0 < T}
 
-def normalizedFlowMetric (S : SolutionFamily (I := I) (M := M))
+def normalizedFlowMetric (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) : SmoothRiemannianMetric I M :=
   if h : t < flowExtinctionTime S then normalizedSurfaceMetric (S.metric t) h
   else S.metric t
 
 omit [I.Boundaryless] in
 theorem metricScalarAt_normalizedFlowMetric
-    (S : SolutionFamily (I := I) (M := M)) {t : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {t : ℝ}
     (ht : t < flowExtinctionTime S) (x : M) :
     metricScalarAt (normalizedFlowMetric S t) x =
       S.scalar t x * (2 * (flowExtinctionTime S - t)) := by
   rw [normalizedFlowMetric]
   simp only [ht, ↓reduceDIte]
   rw [normalizedSurfaceMetric, metricScalarAt_scaleMetric]
-  simp only [SolutionFamily.scalar]
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
   rw [one_div, inv_inv, mul_comm]
 
 theorem normalizedFlowMetric_scalar_rate_of_gauge [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     {lam B β : ℝ} (hlam : 0 < lam) (kInf : SmoothRiemannianMetric I M)
     (hlow : ∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
-      (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v)
     (hlowInf : ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
       kInf.inner x v v)
-    (hbdd : ∀ t ∈ Ico t₀ T, ∀ x, ∀ q ≤ 2, metricCovDerivNorm q
-      (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤ B)
-    (hbddInf : ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf (S.metric 0) x ≤ B)
+    (hbdd : ∀ t ∈ Ico t₀ T, ∀ x, ∀ q ≤ 2, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤ B)
+    (hbddInf : ∀ x, ∀ q ≤ 2, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q kInf (S.metric 0) x ≤ B)
     (hrate : ∀ t ∈ Ico t₀ T, ∀ q ≤ 2, ∀ x,
-      metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
+      metricDerivNorm q (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
         (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β)
     (hround : ∀ x, metricScalarAt kInf x = 2) :
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
@@ -82,17 +82,17 @@ theorem normalizedFlowMetric_scalar_rate_of_gauge [ConnectedSpace M] (hdim : Mod
         C * (flowExtinctionTime S - t) ^ β := by
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   obtain ⟨C, hC0, hC⟩ :=
-    exists_abs_metricScalarAt_sub_le (S.metric 0) isCompact_univ lam B hlam
+    Curvature.exists_abs_metricScalarAt_sub_le (S.metric 0) isCompact_univ lam B hlam
   refine ⟨C * (3 * B), fun t ht y => ?_⟩
   have htT : t < flowExtinctionTime S := ht.2.trans_le hTT
   set x := (ψ t).symm y with hx
   have hy : ψ t x = y := (ψ t).apply_symm_apply y
-  have key := hC (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
+  have key := hC (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
     (fun z _ ξ => hlow t ht z ξ) (fun z _ ξ => hlowInf z ξ)
     (fun z _ a ha => hbdd t ht z a ha) (fun z _ a ha => hbddInf z a ha) x (mem_univ x)
-  rw [metricScalarAt_pullback, hround, hy, metricScalarAt_normalizedFlowMetric S htT] at key
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback, hround, hy, metricScalarAt_normalizedFlowMetric S htT] at key
   have hsum : ∑ q ∈ Finset.range 3, metricDerivNorm q
-      (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf (S.metric 0) x ≤
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf (S.metric 0) x ≤
       3 * (B * (flowExtinctionTime S - t) ^ β) := by
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
     have h0 := hrate t ht 0 (by norm_num) x
@@ -101,7 +101,7 @@ theorem normalizedFlowMetric_scalar_rate_of_gauge [ConnectedSpace M] (hdim : Mod
     linarith
   calc |S.scalar t y * (2 * (flowExtinctionTime S - t)) - 2|
       ≤ C * ∑ q ∈ Finset.range 3, metricDerivNorm q
-          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
           (S.metric 0) x := key
     _ ≤ C * (3 * (B * (flowExtinctionTime S - t) ^ β)) :=
         mul_le_mul_of_nonneg_left hsum hC0.le

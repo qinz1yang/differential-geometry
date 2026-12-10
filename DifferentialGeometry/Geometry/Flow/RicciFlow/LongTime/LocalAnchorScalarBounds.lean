@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Scalar
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,9 +12,7 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -46,7 +43,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
     (haccuracy : ∀ ζ : ℝ, 0 < ζ → ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ζ)
     (hW : ∀ Rad : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabsLoc : ∀ Rad B c : ℝ, ∀ᶠ n in atTop, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -74,8 +71,8 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - B / ((G n).flow.scalar (t n) (y n)) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ B : ℝ, ∀ᶠ n in atTop, ∀ j : Fin (H n).eventCount,
@@ -97,7 +94,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b))
@@ -107,7 +104,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (Btr : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       Btr.point j.succ le_rfl hl = ((records n j hT).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θ n * (((records n j hT).static b).neck.scale)⁻¹) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
@@ -115,7 +112,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
   @Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local.{u}
-    local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
+    LongTime.local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
     hG t ht hts y q ρ hq hqy hR hRt p T₀ hT₀ records hcan hradius horder haccuracy hW hslabsLoc hder
     hgrad hpinch hpinchG hnc hρ D θ hD hθ hnot
 
@@ -146,7 +143,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_of_canonical_witness_supply
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / ((G n).flow.scalar (t n) (y n)))
@@ -179,14 +176,14 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_of_canonical_witness_supply
         Ctime * (G n).flow.scalar v x ^ 2)
     (hW : ∀ Rad : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hgrad : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - B / ((G n).flow.scalar (t n) (y n)) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ (T : ℝ)
@@ -201,7 +198,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_of_canonical_witness_supply
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b))
@@ -210,13 +207,13 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_of_canonical_witness_supply
       ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
-  @Topology.RetainedCoreHistory.hanchor0_lateW_local.{u} local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ
+  @Topology.RetainedCoreHistory.hanchor0_lateW_local.{u} LongTime.local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ
     C1 C2 hκ Ctime Cgrad phi hphi D θcap s t ρ T₀ p δb H records G y hend hGi hcan hpar hθcap hpinch
     hat hts hnot hT₀ hRt hR hRpos Cq q hq hqC hslabsLoc hderSel hW hgrad hnc hρ
 
 namespace ObservedHistory
 
-theorem hanchor0_eventSlab_local_of_canonical_witness_supply
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hanchor0_eventSlab_local_of_canonical_witness_supply
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -243,7 +240,7 @@ theorem hanchor0_eventSlab_local_of_canonical_witness_supply
       (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl = ((records n i hi).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - ((K n).prefixAt (j n).castSucc).time i.succ ≤
           θcap n * (((records n i hi).static b).neck.scale)⁻¹)
@@ -251,7 +248,7 @@ theorem hanchor0_eventSlab_local_of_canonical_witness_supply
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
     (hRt : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) *
       t n) atTop atTop)
-    (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hσ : ∀ n, (σ n : ℝ) = t n)
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (hyG : ∀ n, HEq (y n) (yG n))
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
@@ -269,7 +266,7 @@ theorem hanchor0_eventSlab_local_of_canonical_witness_supply
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
           (ϱ / Real.sqrt (R n)) →
         ENNReal.ofReal (κd * ϱ ^ 3) ≤
-          Geometry.Collapse.ballVolume
+          DifferentialGeometry.Geometry.Measure.ballVolume
             (scaleMetric (R n) (hRpos n) ((Kh n).stageMetric ((Kh n).activeStage v) v))
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ϱ)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
@@ -331,7 +328,7 @@ theorem hanchor0_eventSlab_local_of_canonical_witness_supply
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  @ObservedHistory.hanchor0_eventSlab_local.{u} local_scalar_comparison_of_short_time_lower_bound.{u} ε C1' C2'
+  @EventData.ObservedHistory.hanchor0_eventSlab_local.{u} LongTime.local_scalar_comparison_of_short_time_lower_bound.{u} ε C1' C2'
     Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hslabsLoc

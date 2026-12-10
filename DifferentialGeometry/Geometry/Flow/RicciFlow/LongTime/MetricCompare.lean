@@ -18,15 +18,14 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem stage_inner_hasDerivAt (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
-    (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) {ρ : ℝ}
+theorem stage_inner_hasDerivAt (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+    (z : (K.stage j).Carrier) (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) {ρ : ℝ}
     (hρ : ρ ∈ interior (K.stageDomain j)) :
     HasDerivAt (fun r => (K.stageMetric j r).inner z V V)
       (-2 * ricciTensor (K.stageMetric j ρ) z V V) ρ := by
@@ -37,13 +36,13 @@ theorem stage_inner_hasDerivAt (K : ObservedHistory.{u}) (j : Fin (K.eventCount 
     have hdom : K.stageDomain (Fin.last K.eventCount) =
         Icc (K.time (Fin.last K.eventCount)) K.horizon := by
       ext τ
-      exact ObservedHistory.mem_stageDomain_last K τ
+      exact EventData.ObservedHistory.mem_stageDomain_last K τ
     rw [hdom, interior_Icc] at hρ
     have hlt : K.time (Fin.last K.eventCount) < K.horizon := hρ.1.trans hρ.2
     have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab hlt).flow.metric τ :=
-      fun τ => ObservedHistory.stageMetric_last_of_lt (H := K) (h := hlt) τ
+      fun τ => EventData.ObservedHistory.stageMetric_last_of_lt (H := K) (h := hlt) τ
     simp only [hm]
-    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := ThreeModel)
+    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (K.finalSlab hlt).flow (K.finalSlab hlt).equation ⟨ρ, hρ⟩ z V V
     refine h.congr_deriv ?_
     have e : (K.finalSlab hlt).flow.ricciAt ρ z (vec2 V V) =
@@ -53,10 +52,10 @@ theorem stage_inner_hasDerivAt (K : ObservedHistory.{u}) (j : Fin (K.eventCount 
   | cast i =>
     intro z V
     have hdom : K.stageDomain i.castSucc = Ico (K.time i.castSucc) (K.time i.succ) := by
-      rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+      rw [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
     rw [hdom, interior_Ico] at hρ
-    simp only [ObservedHistory.stageMetric_castSucc_apply]
-    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := ThreeModel)
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (K.event i).incoming.flow (K.event i).incoming.equation ⟨ρ, hρ⟩ z V V
     refine h.congr_deriv ?_
     have e : (K.event i).incoming.flow.ricciAt ρ z (vec2 V V) =
@@ -77,22 +76,21 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-def pushInner (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
+def pushInner (K : EventData.ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (hle : first ≤ last) (j : Fin (K.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) (r : ℝ)
-    (y : K.backwardSurvivorDomain first last hle) (V : TangentSpace ThreeModel y) : ℝ :=
+    (y : K.backwardSurvivorDomain first last hle) (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) : ℝ :=
   (K.stageMetric j r).inner (K.backwardSurvivorMap first last hle j hj hl y)
-    (mfderiv ThreeModel ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V)
-    (mfderiv ThreeModel ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V)
 
-theorem pushInner_self (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) (hle : j ≤ j)
-    (r : ℝ) (y : K.backwardSurvivorDomain j j hle) (V : TangentSpace ThreeModel y) :
+theorem pushInner_self (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) (hle : j ≤ j)
+    (r : ℝ) (y : K.backwardSurvivorDomain j j hle) (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
     pushInner K j j hle j hle hle r y V = (K.stageMetric j r).inner y.val V V := by
   unfold pushInner
   have he : K.backwardSurvivorMap j j hle j hle hle = Subtype.val := by
@@ -100,24 +98,24 @@ theorem pushInner_self (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) (h
     exact K.backwardSurvivorMap_last j j hle x
   rw [he, mfderiv_subtype_val_apply]
 
-theorem Icc_subset_stageDomain (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s : ℝ}
+theorem Icc_subset_stageDomain (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s : ℝ}
     (hs : s ∈ K.stageDomain j) : Icc (K.time j) s ⊆ K.stageDomain j := by
   intro ρ hρ
   cases j using Fin.lastCases with
   | last =>
-    exact (ObservedHistory.mem_stageDomain_last K ρ).2
-      ⟨hρ.1, hρ.2.trans ((ObservedHistory.mem_stageDomain_last K s).1 hs).2⟩
+    exact (EventData.ObservedHistory.mem_stageDomain_last K ρ).2
+      ⟨hρ.1, hρ.2.trans ((EventData.ObservedHistory.mem_stageDomain_last K s).1 hs).2⟩
   | cast i =>
-    rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hs ⊢
+    rw [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hs ⊢
     exact ⟨hρ.1, lt_of_le_of_lt hρ.2 hs.2⟩
 
-theorem metric_chain (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem metric_chain (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t s : ℝ} (ht0 : 0 < t) (hts : t ≤ s)
     (hs : s ≤ K.horizon) (hj0 : actS K t = j0)
     (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)
     {last : Fin (K.eventCount + 1)} (hlast : actS K s = last) (hle : j0 ≤ last)
     (p : X) (hp : p ∈ B) (y : K.backwardSurvivorDomain j0 last hle)
-    (hy : K.backwardSurvivorMap j0 last hle j0 le_rfl hle y = J p) (V : TangentSpace ThreeModel y) :
+    (hy : K.backwardSurvivorMap j0 last hle j0 le_rfl hle y = J p) (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
     pushInner K j0 last hle j0 le_rfl hle t y V / t ≤
         (s / t) ^ η * ((K.stageMetric last s).inner y.val V V / s) ∧
       (K.stageMetric last s).inner y.val V V / s ≤
@@ -185,7 +183,7 @@ theorem metric_chain (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X 
         have hL := survivorFlow_inner K j0 last hlt.le G hslab hinit (actS K ρ) hjl' hjl''
           (actS_mem_stageDomain K hρ0) hρ.2.le y V
         have hD := hW ρ hr hjl' p hp _ (tracked_restrict K hle hjl' hjl'' J p y hy)
-          (mfderiv ThreeModel ThreeModel (K.backwardSurvivorMap j0 last hle (actS K ρ) hjl' hjl'') y V)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap j0 last hle (actS K ρ) hjl' hjl'') y V)
         unfold DefectAt at hD
         rw [hL.1, hL.2]
         exact hD
@@ -204,67 +202,67 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
+   DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pushInner_eq_pullback (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem pushInner_eq_pullback (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 last : Fin (K.eventCount + 1)) (hle : j0 ≤ last) (J : H.Carrier → (K.stage j0).Carrier)
     {B : Set H.Carrier} (hB : IsOpen B) (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
-    (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
+    (hφ : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p) (t : ℝ)
-    {p : H.Carrier} (hp : p ∈ B) (w : TangentSpace ThreeModel p) :
-    pushInner K j0 last hle j0 le_rfl hle t (φ p) (mfderiv ThreeModel ThreeModel φ p w) =
-      (K.stageMetric j0 t).inner (J p) (mfderiv ThreeModel ThreeModel J p w)
-        (mfderiv ThreeModel ThreeModel J p w) := by
+    {p : H.Carrier} (hp : p ∈ B) (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :
+    pushInner K j0 last hle j0 le_rfl hle t (φ p) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) =
+      (K.stageMetric j0 t).inner (J p) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w) := by
   set ψ := K.backwardSurvivorMap j0 last hle j0 le_rfl hle with hψdef
-  have hψ : MDifferentiableAt ThreeModel ThreeModel ψ (φ p) :=
+  have hψ : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ (φ p) :=
     ((K.backwardSurvivorMap_isLocalDiffeomorph j0 last hle j0 le_rfl hle).contMDiff.contMDiffAt
       ).mdifferentiableAt (by decide)
-  have hφd : MDifferentiableAt ThreeModel ThreeModel φ p :=
+  have hφd : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p :=
     ((hφ.contMDiffAt (hB.mem_nhds hp)).mdifferentiableAt (by decide))
-  have hcomp : mfderiv ThreeModel ThreeModel (ψ ∘ φ) p =
-      (mfderiv ThreeModel ThreeModel ψ (φ p)).comp (mfderiv ThreeModel ThreeModel φ p) :=
+  have hcomp : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ψ ∘ φ) p =
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ (φ p)).comp (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p) :=
     mfderiv_comp p hψ hφd
   have hev : (ψ ∘ φ) =ᶠ[nhds p] J :=
     Filter.eventually_of_mem (hB.mem_nhds hp) (fun q hq => hφJ q hq)
-  have h1 : mfderiv ThreeModel ThreeModel (ψ ∘ φ) p = mfderiv ThreeModel ThreeModel J p :=
+  have h1 : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ψ ∘ φ) p = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p :=
     hev.mfderiv_eq
   have h2 : ψ (φ p) = J p := hφJ p hp
-  have key : ∀ (y₁ y₂ : (K.stage j0).Carrier), y₁ = y₂ → ∀ u : TangentSpace ThreeModel y₁,
+  have key : ∀ (y₁ y₂ : (K.stage j0).Carrier), y₁ = y₂ → ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y₁,
       (K.stageMetric j0 t).inner y₁ u u = (K.stageMetric j0 t).inner y₂ u u := by
     rintro _ _ rfl _
     rfl
   unfold pushInner
-  have h3 : mfderiv ThreeModel ThreeModel ψ (φ p) (mfderiv ThreeModel ThreeModel φ p w) =
-      mfderiv ThreeModel ThreeModel J p w := by
+  have h3 : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ (φ p) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w := by
     rw [← h1, hcomp]
     rfl
   rw [h3]
   exact key _ _ h2 _
 
-theorem metric_compare (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem metric_compare (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {t s η : ℝ}
     (ht0 : 0 < t) (hts : t ≤ s) (hs2 : s ≤ 2 * t) (hs : s ≤ K.horizon) (hη1 : η ≤ 1)
     (hj0 : actS K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS K s = last)
     (hle : j0 ≤ last) {B : Set H.Carrier} (hB : IsOpen B)
     (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
-    (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
+    (hφ : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
     (hck : ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2) :
-    ∀ p ∈ B, ∀ w : TangentSpace ThreeModel p,
+    ∀ p ∈ B, ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
       (1 / 4 : ℝ) * H.metric.inner p w w ≤
-          s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
-            (mfderiv ThreeModel ThreeModel φ p w) ∧
-        s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
-            (mfderiv ThreeModel ThreeModel φ p w) ≤ 3 * H.metric.inner p w w := by
+          s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) ∧
+        s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) ≤ 3 * H.metric.inner p w w := by
   intro p hp w
   have hch := metric_chain K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p) (hφJ p hp)
-    (mfderiv ThreeModel ThreeModel φ p w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
   rw [pushInner_eq_pullback H K j0 last hle J hB φ hφ hφJ t hp w] at hch
   have hlo := pullback_inner_ge_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
   have hup := pullback_inner_le_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
@@ -275,10 +273,10 @@ theorem metric_compare (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistor
       _ = s / t := Real.rpow_one _
       _ ≤ 2 := h2
   have hνpos : 0 < (s / t) ^ η := Real.rpow_pos_of_pos (div_pos (ht0.trans_le hts) ht0) _
-  set a := t⁻¹ * (K.stageMetric j0 t).inner (J p) (mfderiv ThreeModel ThreeModel J p w)
-    (mfderiv ThreeModel ThreeModel J p w) with ha
-  set b := s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
-    (mfderiv ThreeModel ThreeModel φ p w) with hb
+  set a := t⁻¹ * (K.stageMetric j0 t).inner (J p) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w) with ha
+  set b := s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) with hb
   have hch1 : a ≤ (s / t) ^ η * b := by
     simpa only [ha, hb, div_eq_inv_mul] using hch.1
   have hch2 : b ≤ (s / t) ^ η * a := by

@@ -13,9 +13,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -75,8 +72,8 @@ private theorem weak_gradient_source_derivative_sum {ι T E V : Type*} [Fintype 
   abel
 
 theorem exists_lp_weak_gradient_source_spatial_derivative
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -101,9 +98,9 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
       (fun x => T k (t, x)) (fun x => R (t, x)) Ω)
     (hsource :
       let ν := (volume.restrict (Icc a b)).prod (volume.restrict Ω)
-      let ρ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric p.1) α p.2
+      let ρ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric p.1) α p.2
       let A := fun i j (p : ℝ × EuStd) =>
-        MetricExtension.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
+        Elliptic.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
       ∀ k, S k =ᵐ[ν] fun p => DF k p +
         (∑ i, ∑ j, (fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * H i j p +
           fderiv ℝ (fun q => fderiv ℝ (A i j) q (0, EuclideanSpace.single k 1)) p
@@ -111,9 +108,9 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
         (fderiv ℝ ρ p (0, EuclideanSpace.single k 1) * R p +
           fderiv ℝ (fun q => fderiv ℝ ρ q (0, EuclideanSpace.single k 1)) p (1, 0) * U p)) :
     let ν := (volume.restrict (Icc a b)).prod (volume.restrict Ω)
-    let ρ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric p.1) α p.2
+    let ρ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
     let B := fun k i j (p : ℝ × EuStd) =>
       fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1)
     let C := fun k i j (p : ℝ × EuStd) =>
@@ -137,12 +134,12 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
   let μ := volume.restrict (Icc a b)
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-  have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hOt : O ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     image_mono interior_subset
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hOt)
   have hd (f : ℝ × EuStd → ℝ) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f (D.regular ×ˢ O))
       (v : ℝ × EuStd) :

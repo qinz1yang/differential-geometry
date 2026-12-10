@@ -11,14 +11,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 universe u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Differential
 
@@ -46,7 +45,7 @@ theorem inverse_metric_upper_of_metric_lower
     exact F.map_target' hy
   have hmem : y ∈ (F : N → M) '' V := by
     refine ⟨F.symm y, Set.mem_singleton _, F.right_inv' hy⟩
-  exact DifferentialGeometry.PartialDiffeomorph.metric_upper_symm_of_metric_lower
+  exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.metric_upper_symm_of_metric_lower
     F h g hsource (by
       intro z hz w
       rw [Set.mem_singleton_iff] at hz

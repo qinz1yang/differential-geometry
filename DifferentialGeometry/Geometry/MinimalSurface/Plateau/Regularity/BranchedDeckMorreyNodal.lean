@@ -28,7 +28,7 @@ noncomputable section
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_normalized_height_hessian_bound
@@ -130,7 +130,7 @@ end
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
@@ -193,7 +193,7 @@ end
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_branched_coordinate_with_normalized_height_hessian_bound
@@ -296,7 +296,7 @@ end
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_branched_coordinate_with_normalized_gradient_bounds
@@ -383,7 +383,7 @@ end
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_gradient
@@ -451,7 +451,7 @@ theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_gradient
                     LipschitzOnWith (3 * K).toNNReal R (Metric.ball (0 : ℂ) ε)) ∧
               let Q := chartGramBilin g p p
               let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (diskExtension u z)
-              let lift : ℂ → E := fun v => (chartModelBasis E).equivFunL.symm
+              let lift : ℂ → E := fun v => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
                 (fun i => (2 : ℝ) * (v * B a i).re)
               ∃ N : E,
                 Q N N = 1 ∧ proj N = 0 ∧
@@ -519,7 +519,7 @@ end
 section
 open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_hessian_bound
@@ -587,7 +587,7 @@ theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_hessian_
                     LipschitzOnWith (3 * K).toNNReal R (Metric.ball (0 : ℂ) ε)) ∧
               let Q := chartGramBilin g p p
               let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (diskExtension u z)
-              let lift : ℂ → E := fun v => (chartModelBasis E).equivFunL.symm
+              let lift : ℂ → E := fun v => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
                 (fun i => (2 : ℝ) * (v * B a i).re)
               ∃ N : E,
                 Q N N = 1 ∧ proj N = 0 ∧
@@ -686,8 +686,7 @@ theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_hessian_
 end
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold Interval InnerProductSpace ComplexConjugate
   Matrix.Norms.Elementwise
 
@@ -934,7 +933,7 @@ private theorem morrey_nodal_deck_radius_of_scalar_equations
       (hHsmooth.comp (contDiffOn_const.mul contDiffOn_id) hrot)
   obtain ⟨eIso, he0, heBall, hezero, heC1, heiC1, hedet,
       hv0, hDv0, hv, hsame, hnodal⟩ :=
-    Analysis.exists_branch_deck_c1_nodal_chart isOpen_ball (mem_ball_self hε)
+    MinimalSurface.Plateau.Regularity.exists_branch_deck_c1_nodal_chart isOpen_ball (mem_ball_self hε)
       K beta (cTilde ζ) (W ζ) (hK.mono hεPsub)
       (fun w hw => (hKstructure w (hεPsub hw)).1)
       (fun w hw => (hKstructure w (hεPsub hw)).2.1)
@@ -965,16 +964,16 @@ private theorem morrey_nodal_scalar_tail_of_projection_graph
     {a : ℂ} {p : M} (has : a ∈ s)
     (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
     (N : E) (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ v, L v = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ v, L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * b i).re))
     {m : ℕ} (hm : 1 ≤ m) (eRoot : OpenPartialHomeomorph ℂ ℂ)
     (he0 : (0 : ℂ) ∈ eRoot.target)
@@ -1045,7 +1044,7 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
             (∀ w ∈ eRoot.target, F (eRoot.symm w) = P w) ∧
             Q N N = 1 ∧ proj N = 0 ∧
             (∀ v : E, v = L (proj v) + (Q N v) • N) ∧
-            (∀ v, L v = (chartModelBasis E).equivFunL.symm
+            (∀ v, L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
               (fun i => (2 : ℝ) * (v * b i).re)) ∧
           morreyNodalScalarTail m eRoot H W)) := by
   classical
@@ -1056,12 +1055,12 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
   obtain ⟨r, δ, hr, _hδ, hsub, hchart, hreg, _hcenter, _hgap, _hcover, _hcard,
     ρ, hρ, hρr, eRoot, hesource, he, hea, hederiv, heC1, heiC1,
     heSmooth, heiSmooth, _hepower, hheight, N, hNN, hN, hsplit, hgraphs, _hgraphHessian⟩ := hrest
-  let L : ℂ →L[ℝ] E := (chartModelBasis E).equivFunL.symm.toContinuousLinearMap.comp
+  let L : ℂ →L[ℝ] E := (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => (2 : ℝ) •
       Complex.reCLM.comp (ContinuousLinearMap.mul ℝ ℂ (B a i)))
-  have hL (v : ℂ) : L v = (chartModelBasis E).equivFunL.symm
+  have hL (v : ℂ) : L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * B a i).re) := by
-    exact congrArg (chartModelBasis E).equivFunL.symm (funext fun i =>
+    exact congrArg (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm (funext fun i =>
       congrArg (fun z : ℂ => (2 : ℝ) * z.re) (mul_comm (B a i) v))
   refine ⟨m, B, eRoot, N, L, hm, hB, hBne, hfactor, ?_⟩
   let U : ℂ → M := diskExtension q
@@ -1098,7 +1097,7 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
   have hH0 : H 0 = 0 := by
     change Q N (X (eRoot.symm 0) - X a) = 0
     rw [hinv0, sub_self, map_zero]
-  have hnull : (∑ i, ∑ j, (chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0 :=
+  have hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0 :=
     chartComplexGradient_leading_isotropic g isOpen_ball
       (hq.smoothInterior.of_le (by simp)) hq.conformal ha (mem_chart_source E p)
       hB.continuousAt hfactor

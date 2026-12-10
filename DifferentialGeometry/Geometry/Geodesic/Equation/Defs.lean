@@ -6,7 +6,6 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -16,10 +15,10 @@ open scoped Manifold Topology ContDiff Matrix
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,19 +26,19 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 @[expose] def chartCoord (i : Fin (Module.finrank ℝ E)) (v : E) : ℝ :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i
+  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v i
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartCoord_def (i : Fin (Module.finrank ℝ E)) (v : E) :
-    chartCoord (E := E) i v = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i := rfl
+    chartCoord (E := E) i v = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v i := rfl
 
 @[expose] def chartChristoffelContraction (g : SmoothRiemannianMetric I M) (α : M)
     (v w : E) (y : E) : E :=
   ∑ k : Fin (Module.finrank ℝ E),
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k y *
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i v * chartCoord (E := E) j w) •
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartChristoffelContraction_def
@@ -47,9 +46,9 @@ omit [NeZero (Module.finrank ℝ E)] in
     chartChristoffelContraction (I := I) g α v w y =
       ∑ k : Fin (Module.finrank ℝ E),
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α i j k y *
+            Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
               chartCoord (E := E) i v * chartCoord (E := E) j w) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := rfl
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := rfl
 
 @[expose] def geodesicVectorField (g : SmoothRiemannianMetric I M)
     (p : TangentBundle I M) : TangentSpace I.tangent p :=
@@ -130,9 +129,9 @@ omit [NeZero (Module.finrank ℝ E)] in
     (s : Set ℝ) : Prop :=
   ∀ t ∈ s, HasGeodesicEquationAt (I := I) g γ t
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Equation
 
 end

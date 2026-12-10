@@ -16,8 +16,7 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
@@ -45,13 +44,13 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-local instance ReducedVolumeSetLower.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_set_lower
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (tau L : ℝ) (htau : 0 < tau) {A : Set M} (hA : MeasurableSet A)
     (hL : ∀ y ∈ A, redLength S T x y tau ≤ L) :
     riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) A *
@@ -79,7 +78,7 @@ theorem redVolume_set_lower
     _ = DifferentialGeometry.RicciFlow.redVolume S T x tau := rfl
 
 theorem redVolume_toReal_set_lower
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (tau L : ℝ) (htau : 0 < tau) {A : Set M} (hA : MeasurableSet A)
     (hL : ∀ y ∈ A, redLength S T x y tau ≤ L)
     (hfinite : DifferentialGeometry.RicciFlow.redVolume S T x tau ≠ ⊤) :

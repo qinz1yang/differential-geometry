@@ -9,7 +9,7 @@ public section
 noncomputable section
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Boundary
+namespace DifferentialGeometry.Topology.Manifold.Corner
 
 theorem interior_union_setOf_le_eq
     {E : Type*} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
@@ -56,4 +56,4 @@ theorem interior_union_setOf_le_eq
     · exact (isOpen_lt l1.continuous continuous_const).union
         (isOpen_lt l2.continuous continuous_const)
 
-end DifferentialGeometry.Geometry.Boundary
+end DifferentialGeometry.Topology.Manifold.Corner

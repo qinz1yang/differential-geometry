@@ -8,8 +8,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn tendstoUniformlyOn_of_cPConvergence)
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {U L : Set E} {c : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {c₀ : E → E →L[ℝ] E →L[ℝ] ℝ}
@@ -55,9 +55,9 @@ theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : Contin
 
 private theorem lower_transfer_level {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) {μ : ℝ}
-    {V W : E} (h : μ * (b x V V * b x W W - (b x V W) ^ 2) ≤ coefficientRm04 b x V W W V)
+    {V W : E} (h : μ * (b x V V * b x W W - (b x V W) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x V W W V)
     {v w : E} (α β γ η : ℝ) (hv : α • V + β • W = v) (hw : γ • V + η • W = w) :
-    μ * (b x v v * b x w w - (b x v w) ^ 2) ≤ coefficientRm04 b x v w w v := by
+    μ * (b x v v * b x w w - (b x v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v w w v := by
   subst hv hw
   rw [bilin_gram_change_of_basis hsymm.self_of_nhds,
     coefficientRm04_change_of_basis hb hsymm hco, mul_left_comm]
@@ -69,9 +69,9 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) (hconv : MapCPConvergenceOn L 2 c c₀)
     {κ : ℝ}
     (hlow : ∀ y ∈ L, ∀ v w : E,
-      κ * (c₀ y v v * c₀ y w w - (c₀ y v w) ^ 2) ≤ coefficientRm04 c₀ y v w w v) :
+      κ * (c₀ y v v * c₀ y w w - (c₀ y v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ y v w w v) :
     ∀ δ : ℝ, 0 < δ → ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v w : E,
-      (κ - δ) * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ coefficientRm04 (c k) y v w w v := by
+      (κ - δ) * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y v w w v := by
   intro δ hδ
   obtain ⟨lam, hlam, -, hco⟩ := exists_eventually_coercive hL hLU hc₀ hconv hpos
   have hR := Metric.tendstoUniformlyOn_iff.mp
@@ -88,7 +88,7 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
     Filter.eventually_of_mem hyU fun z hz => hsymm k z hz
   have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith only [hk1 y hy u]⟩
   have hdeg : ∀ V : E, (κ - δ) * (c k y V V * c k y V V - (c k y V V) ^ 2) ≤
-      coefficientRm04 (c k) y V V V V := by
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V V V V := by
     intro V
     have h := coefficientRm04_swap_left (c k) y V V V V
     have h0 : c k y V V * c k y V V - (c k y V V) ^ 2 = 0 := by ring
@@ -96,7 +96,7 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
     linarith only [h]
   have horth : ∀ V W : E, ‖V‖ = 1 → ‖W‖ = 1 → inner ℝ V W = 0 →
       (κ - δ) * (c k y V V * c k y W W - (c k y V W) ^ 2) ≤
-        coefficientRm04 (c k) y V W W V := by
+        DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V := by
     intro V W hV hW hVW
     have hWV : c k y W V = c k y V W := hsymm k y (hLU hy) W V
     have ha := hk1 y hy V
@@ -159,4 +159,4 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
         (by rw [zero_smul, add_zero, hVdef, smul_inv_smul₀ hnv]) ?_
       rw [hWdef, smul_inv_smul₀ hnw, hw'def, add_sub_cancel]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

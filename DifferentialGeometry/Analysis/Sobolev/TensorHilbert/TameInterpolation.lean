@@ -5,15 +5,14 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLapl
 public section
 
 noncomputable section
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,13 +33,13 @@ theorem exists_operatorFieldApplication_tame_bound
           riemannianFiberNormSq (I := I) (M := M) g (2 + 2) 2 x
             (C₂.toSection x) ≤ eps ^ 2) →
         (∀ i : ℕ,
-          ‖iteratedCovGrad (I := I) g (2 + 2) 2 i C₂‖ ^ 2 ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (2 + 2) 2 i C₂‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) →
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) →
         ∀ m : ℕ,
           ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
-              (operatorFieldApply (I := I) (M := M) g (2 + 2) 2 C₂
-                (iteratedCovGrad (I := I) g 0 2 2 T))‖ ≤
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (2 + 2) 2 C₂
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T))‖ ≤
             eps * ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 2) T‖ +
               Cop m * (1 + R) *
                 ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 1) T‖ := by
@@ -63,7 +62,7 @@ theorem exists_operatorFieldApplication_tame_bound
       (by push_cast; ring) T
   rw [hcongr] at hraw
   have hmul : eps * ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
-        (rawTensorConnLapSmooth (I := I) g 0 2 T)‖ ≤
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T)‖ ≤
       eps * ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 2) T‖ :=
     mul_le_mul_of_nonneg_left hraw heps
   exact le_trans h (add_le_add hmul (le_refl _))

@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -82,7 +82,7 @@ theorem exists_uniform_marker_cloud_nearest_finite_budget
                        (ε / 3) * r x * ((r x)⁻¹) ^ j) ∧
                 (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                 (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                  ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+                  ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
           (let N : Set H := ⋃ x ∈ S, ball x (r x);
             IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
           (Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
@@ -127,7 +127,7 @@ theorem exists_uniform_marker_cloud_nearest_finite_budget
   exact hproduce H S T hST hS r P hdim rmin R δ
     hrmin hlower hupper hδ hδsmall hinterior hscale hcloud
 
-namespace NearestJetsExamples
+
 
 theorem two_center_marker_cloud_has_three_jet_nearest_map :
     dist (center false) (center true) = 1 ∧
@@ -180,7 +180,7 @@ theorem two_center_marker_cloud_has_three_jet_nearest_map :
                    (1 / 60 : ℝ) * 2 * ((2 : ℝ)⁻¹) ^ j) ∧
             (∀ z : W, ∀ hz : (z : (EuclideanSpace ℝ (Fin 2))) ∈ Ω, q ⟨(z : (EuclideanSpace ℝ (Fin 2))), hz⟩ = z) ∧
             (∀ x : S, ∀ z : W, (z : (EuclideanSpace ℝ (Fin 2))) ∈ ball (x : (EuclideanSpace ℝ (Fin 2))) 2 →
-              ‖actualZeroSetNormalProjector 1 W z - tangentᗮ.starProjection‖ ≤ 1 / 20) := by
+              ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector 1 W z - tangentᗮ.starProjection‖ ≤ 1 / 20) := by
   classical
   refine ⟨distinct_centers_and_nonempty_overlap.1,
     distinct_centers_and_nonempty_overlap.2, ?_⟩
@@ -284,6 +284,6 @@ theorem two_center_marker_cloud_has_three_jet_nearest_map :
     intro x z hz j hj
     simpa only [show (1 / 20 : ℝ) / 3 = 1 / 60 by norm_num] using hfinite x z hz j hj
 
-end NearestJetsExamples
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric

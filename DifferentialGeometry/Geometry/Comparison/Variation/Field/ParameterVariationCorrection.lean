@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
 variable {P E H M : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -306,4 +306,4 @@ theorem exists_variation_eq_field_at_parameter_of_deriv_eq
   · intro e he
     exact hzero e k he hcutk
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

@@ -10,9 +10,6 @@ public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -36,9 +33,9 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 def curvatureScaleSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K) :
-    SolutionFamily (I := I) (M := M) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   (parabolicSolution (I := I) S 0 K hK)
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -46,7 +43,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace 
     [T2Space M] [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 @[simp] theorem curvatureScaleSolution_metric
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
     (s : Real) :
     (curvatureScaleSolution (I := I) S hK).metric s =
@@ -57,7 +54,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace 
     [T2Space M] [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem curvatureScaleSolution_metric_zero
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K) :
     (curvatureScaleSolution (I := I) S hK).metric 0 =
       scaleMetric (I := I) K hK (S.metric 0) := by
@@ -67,7 +64,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaKRm04NormSqIntrinsic_curvatureScaleSolution_eq_paraSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
     (k : ℕ) (s : Real) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK) k s x =
@@ -79,7 +76,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaKRm04NormSqIntrinsic_curvatureScaleSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
     (k : ℕ) (s : Real) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK) k s x =
@@ -97,15 +94,15 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 2 M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem isSolutionOn_curvatureScaleSolution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega))
     {K : Real} (hK : 0 < K)
     (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier) :
     IsSolutionOn (I := I) (curvatureScaleSolution (I := I) S hK)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         (K * alpha) (K * omega) (mul_lt_mul_of_pos_left halphaomega hK)) := by
   refine isSolutionOn_cast (I := I) (parabolicSolution_isSolutionOn (I := I) S hS 0 K hK h0) ?_ ?_
   · rw [parabolicInterval_closedOpen_carrier_eq halphaomega hK h0]
@@ -131,13 +128,13 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega))
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
@@ -146,7 +143,7 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
@@ -197,7 +194,7 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
       riemannianEDistOf (I := I)
           ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
             ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           ((curvatureScaleSolution (I := I) S hK).metric 0) y (Ksec / K) := by
     intro y hy
     have hmem : y ∈ {z : M | riemannianEDistOf (I := I)
@@ -207,7 +204,7 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
     have hy' : riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K) := hmem
     rw [hmet0]
-    exact sectionalBoundedBelowAt_scaleMetric (I := I) (hsec y hy') K hK
+    exact DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_scaleMetric (I := I) (hsec y hy') K hK
   have hKsec' : Ksec / K ≤ 0 := by
     have hKinv : (0 : Real) ≤ K⁻¹ := (inv_pos.mpr hK).le
     have hprod := mul_nonneg (neg_nonneg.mpr hKsec) hKinv
@@ -274,13 +271,13 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
 
 theorem shi_local_all_orders_curvature_scale_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega))
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
@@ -289,7 +286,7 @@ theorem shi_local_all_orders_curvature_scale_of_laplacianInput
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,23 +13,24 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem incoming_slab_scalar_comparison_of_fresh_separation
-    {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
+    {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ Surgery.Topology.coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
-    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+    {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
@@ -49,7 +49,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop) {Cg : ℝ} (hCg : 2 ≤ Cg)
     (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
@@ -71,7 +71,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
         (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -87,21 +87,21 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
       (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s)
         (a₀ n + s) x)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
-    (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ) (hT₀X : ∀ n, T₀X n ≤ aSeed n)
+    (qX : ℕ → Surgery.Topology.CutoffParameters) (T₀X : ℕ → ℝ) (hT₀X : ∀ n, T₀X n ≤ aSeed n)
     (recordsX : ∀ n (e : Fin (Kh n).eventCount), T₀X n ≤ (Kh n).time e.succ →
-      GeometricCutoffRecord (Kh n) e (qX n))
+      Surgery.Topology.GeometricCutoffRecord (Kh n) e (qX n))
     (hOldX : ∀ n (e : Fin (Kh n).eventCount), T₀X n ≤ (Kh n).time e.succ →
       ((Kh n).event e).old = ((Kh n).event e).transition.trace.retainedCore)
     (hcanX : ∀ n (e : Fin (Kh n).eventCount) (he : T₀X n ≤ (Kh n).time e.succ) b,
       ((recordsX n e he).static b).hasCanonicalWindow)
     (haccX : ∀ n, (qX n).modelAccuracy ≤ 1 / 2)
-    (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (qX n).modelRadius)
+    (hDmX : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qX n).modelRadius)
     (hprotC : ∀ n (v' : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v')
       (hvs : v' ≤ σ n) (z'' : ((Kh n).stageAt (σ n)).Carrier)
-      (A : BackwardPointTrace (Kh n) ((Kh n).activeStage v')
+      (A : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v')
           ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono hvs) z'')
       (e : Fin (Kh n).eventCount) (h1 : (Kh n).activeStage (aSeed n) ≤ e.castSucc)
       (h2 : e.succ ≤ (Kh n).activeStage (Tn n))
@@ -124,19 +124,19 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n))) → ∀ b,
       (seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
           ((recordsX n e he).static b).window ''
-            {w : standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
           ((recordsX n e he).static b).window ''
-            {w : standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10})
+            {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hdσ : ∀ n, riemannianEDistOf ((Kh n).stageMetric
         ((Kh n).activeStage (σ n)) (σ n))
         ((seedTrace n).point ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
+    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hwinF : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r ^ 2 / 2 ≤ (σ n : ℝ) - T / R n)
@@ -202,13 +202,13 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
             Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N).mp hev⟩
 
 theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_relative_to_neck
-    {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
+    {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ Surgery.Topology.coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
-    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+    {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
@@ -227,7 +227,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop) {Cg : ℝ} (hCg : 2 ≤ Cg)
     (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
@@ -249,7 +249,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
         (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -265,21 +265,21 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
       (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s)
         (a₀ n + s) x)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
-    (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ) (hT₀X : ∀ n, T₀X n ≤ aSeed n)
+    (qX : ℕ → Surgery.Topology.CutoffParameters) (T₀X : ℕ → ℝ) (hT₀X : ∀ n, T₀X n ≤ aSeed n)
     (recordsX : ∀ n (e : Fin (Kh n).eventCount), T₀X n ≤ (Kh n).time e.succ →
-      GeometricCutoffRecord (Kh n) e (qX n))
+      Surgery.Topology.GeometricCutoffRecord (Kh n) e (qX n))
     (hOldX : ∀ n (e : Fin (Kh n).eventCount), T₀X n ≤ (Kh n).time e.succ →
       ((Kh n).event e).old = ((Kh n).event e).transition.trace.retainedCore)
     (hcanX : ∀ n (e : Fin (Kh n).eventCount) (he : T₀X n ≤ (Kh n).time e.succ) b,
       ((recordsX n e he).static b).hasCanonicalWindow)
     (haccX : ∀ n, (qX n).modelAccuracy ≤ 1 / 2)
-    (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (qX n).modelRadius)
+    (hDmX : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qX n).modelRadius)
     (hprotC : ∀ n (v' : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v')
       (hvs : v' ≤ σ n) (z'' : ((Kh n).stageAt (σ n)).Carrier)
-      (A : BackwardPointTrace (Kh n) ((Kh n).activeStage v')
+      (A : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v')
           ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono hvs) z'')
       (e : Fin (Kh n).eventCount) (h1 : (Kh n).activeStage (aSeed n) ≤ e.castSucc)
       (h2 : e.succ ≤ (Kh n).activeStage (Tn n))
@@ -302,19 +302,19 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n))) → ∀ b,
       (seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
           ((recordsX n e he).static b).window ''
-            {w : standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
           ((recordsX n e he).static b).window ''
-            {w : standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10})
+            {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qX n).modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hdσ : ∀ n, riemannianEDistOf ((Kh n).stageMetric
         ((Kh n).activeStage (σ n)) (σ n))
         ((seedTrace n).point ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
+    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hwinF : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r ^ 2 / 2 ≤ (σ n : ℝ) - T / R n)
@@ -338,8 +338,8 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
   incoming_slab_scalar_comparison_of_fresh_separation hεcone hC20 hphi hθ₀ hjt htj hcanK hacc hrad2 hord hpinchK0 Kh
     hKh σ hσ y hyG R hRpos hRn hRlt hT₀ Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin hdistW
     hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X hT₀X recordsX hOldX hcanX haccX hDmX hprotC hdσ hκ hWK
-    hTκ htimeS hvolS hnrS hwinF hgate (eventually_neck_scale_separated_of_small_coefficient hθ₀ hθ1 hSN)
+    hTκ htimeS hvolS hnrS hwinF hgate (LongTime.eventually_neck_scale_separated_of_small_coefficient hθ₀ hθ1 hSN)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

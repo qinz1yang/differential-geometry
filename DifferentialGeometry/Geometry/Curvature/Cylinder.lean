@@ -9,9 +9,9 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff EuclideanSpace
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -37,7 +37,7 @@ theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Neck.Cy
   let h := scaleMetric (I := SphereModel) (max (2 * (1 - s)) 1) hpos
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
   let g := Neck.cylinderReferenceMetric s
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g
   intro w
   rw [inner_ricciSharp]
   have hric : ricciTensor g y v w = (((2 : ℕ) : ℝ) - 1) *

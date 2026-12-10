@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3}
 
-namespace CompactSourceFaceProbe
+
 
 private theorem cutStep_iff_source_subset_outerFace
     (hcut : CompactCutFrame C K K' src srcBd)
@@ -106,12 +106,12 @@ theorem source_subset_of_cut_order
       exact ((cut_step_iff_codimension_one_source_subset hcut
         (CompactCutStep.dim_succ hab)).1 hab).trans ih
 
-end CompactSourceFaceProbe
+
 
 theorem compactSourceFace_iff_cutLe (hcut : CompactCutFrame C K K' src srcBd) :
     ∀ l m : CompactLabelOf K K', src m ⊆ src l ↔ CompactCutLe m l := by
   intro l m
-  exact ⟨CompactSourceFaceProbe.cut_order_of_source_subset hcut,
-    CompactSourceFaceProbe.source_subset_of_cut_order hcut⟩
+  exact ⟨PiecewiseLinear.cut_order_of_source_subset hcut,
+    PiecewiseLinear.source_subset_of_cut_order hcut⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

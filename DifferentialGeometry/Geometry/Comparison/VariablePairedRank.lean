@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -71,4 +71,4 @@ theorem exists_maximal_paired_rank_of_quality
   have hle := Nat.le_findGreatest (Nat.succ_le_succ hmn) hnext
   exact Nat.not_succ_le_self m hle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

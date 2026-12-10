@@ -8,15 +8,14 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -71,13 +70,13 @@ theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_on
       (∀ A : ℝ, 0 ≤ B1 A) ∧
       ∀ (gT gU : SmoothRiemannianMetric I M)
         (T U : SmoothCcTensor g 0 2),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ∀ (R A D2 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 →
         covariantJetNormSq (I := I) (M := M) g 2 U ≤ R ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
-      let N := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+      let N := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
       (((deTurckLieCoeffField (I := I) (M := M) g gT gB +
             lieCorrectionZeroField (I := I) (M := M) g gT gB) -
           (deTurckLieCoeffField (I := I) (M := M) g gT g +
@@ -147,7 +146,7 @@ theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_on
     dsimp only
     intro hsplit hX hY hZ
     let N : ℝ :=
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
     let X : SmoothCcTensor g 2 2 :=
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gT gB -
           deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gT g) -

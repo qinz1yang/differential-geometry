@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -34,7 +33,7 @@ theorem metricRm04StandardAt_pullback_localDiffeo
       [IsManifold I 1 W]
     (Ψ : W ≃ₘ⟮I, I⟯ V) (x : W) (X Y Z W' : TangentSpace I x) :
     metricRm04StandardAt (I := I) (M := W)
-        (Diffeomorph.pullbackMetric (I := I) (g.restrictOpen (I := I) V) Ψ) x X Y Z W' =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (g.restrictOpen (I := I) V) Ψ) x X Y Z W' =
       metricRm04StandardAt (I := I) (M := N) g ((Ψ x : V) : N)
         (mfderiv I I (Ψ : W → V) x X) (mfderiv I I (Ψ : W → V) x Y)
         (mfderiv I I (Ψ : W → V) x Z) (mfderiv I I (Ψ : W → V) x W') := by

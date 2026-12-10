@@ -74,8 +74,8 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian (riemannianEDistOf_le_of_metric_lower_on_ball)
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Comparison (riemannianEDistOf_le_of_metric_lower_on_ball)
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -85,7 +85,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem curvDerivNorm_le_on_terminal_ball_of_curvature_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hdim : 2 ≤ Module.finrank ℝ E)
     {T r K : ℝ} (hT : 0 < T) (hr : 0 < r) (hK : 0 < K)
     (hcarrier : Icc (-T) 0 ⊆ D.carrier) (hregular : Ioo (-T) 0 ⊆ D.regular)
@@ -138,7 +138,7 @@ theorem curvDerivNorm_le_on_terminal_ball_of_curvature_bound
           (S.metric (-(T / 2))).inner y v v := by
     intro y hy v
     have hbound : ∀ s ∈ Icc (-T) 0,
-        Tensor0SBundle.normSq0S (S.metric s) y 4 (S.rm04 s y) ≤ K ^ 2 := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric s) y 4 (S.rm04 s y) ≤ K ^ 2 := by
       intro s hs
       exact hcurv s hs y (hballx y hy)
     have h := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular y
@@ -186,7 +186,7 @@ theorem curvDerivNorm_le_on_terminal_ball_of_curvature_bound
       ENNReal.ofReal (R / (2 * Real.sqrt K)) := by
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hshi := Perelman.KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets
+  have hshi := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets
     S hS hdim (a := -(T / 2)) (b := 0) (by linarith) hK hR
     (hsub.trans hcarrier) hsubreg x hball hcurv' m t
     ⟨by linarith [ht.1], ht.2⟩ x hcenter
@@ -205,7 +205,7 @@ open scoped ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -213,10 +213,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem shi_curvDerivNorm_terminal_of_terminal_ball
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b K R : ℝ} (hab : a < b) (hK : 0 < K) (hR : 0 < R)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ico a b ⊆ D.regular)
     (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) p R))
@@ -228,7 +228,7 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
           K / Real.sqrt (b - a) ^ m := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hdim : Module.finrank ℝ E ≤ 1
-  · rw [curvDerivNorm_eq_zero_of_finrank_le_one (S.metric b) hdim m p]
+  · rw [DimensionOne.curvDerivNorm_eq_zero_of_finrank_le_one (S.metric b) hdim m p]
     exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le)
       (pow_nonneg (Real.sqrt_nonneg _) _)
   have hdim' : 2 ≤ Module.finrank ℝ E := by omega
@@ -248,7 +248,7 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
       intro t ht
       refine ⟨_, metricPDE_Icc S hS hcarrier
         (fun s hs => hregular ⟨hs.1.le, hs.2⟩) t ht y v v, ?_⟩
-      have hr := ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hcurv t ht y hy)
+      have hr := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hcurv t ht y hy)
       rw [Real.sqrt_sq hK.le] at hr
       rw [abs_mul, abs_neg, abs_two]
       nlinarith [hr]
@@ -263,8 +263,8 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
     rwa [hexp] at hb
   have hcontain : riemannianClosedBallOf (S.metric a) p (R / (4 * L)) ⊆
       riemannianClosedBallOf (S.metric b) p R := by
-    let F := PartialDiffeomorph.refl (I := I) M
-    have hcapture := PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    let F := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) M
+    have hcapture := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
       (S.metric b) (S.metric a) F (O := p) (x := p)
       (r := R / 4) (R := R) (A := R / (2 * L)) hL.le
       hcompact (fun _ _ => mem_univ _) (by
@@ -304,7 +304,7 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
     let _ : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
     change IsClosed {y : M | edist p y ≤ ENNReal.ofReal (R / (4 * L))}
     exact isClosed_le (continuous_const.edist continuous_id) continuous_const
-  have hb := Perelman.KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets S hS hdim'
+  have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets S hS hdim'
     hab hK hr hcarrier hregular p hball (by
       intro t ht y hy
       rw [hrad] at hy
@@ -313,10 +313,10 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
         exact zero_le)
   exact hb
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem shi_curvDerivNorm_on_terminal_ball_of_innerProductSpace
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b K R : ℝ} (hab : a < b) (hK : 0 < K) (hR : 0 < R)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) p R))
@@ -349,7 +349,7 @@ private theorem shi_curvDerivNorm_on_terminal_ball_of_innerProductSpace
             (S.metric s).inner y v v := by
       intro s hs
       refine ⟨_, metricPDE_Icc S hS hcarrier hregular s hs y v v, ?_⟩
-      have hh := ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hcurv s hs y hy)
+      have hh := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hcurv s hs y hy)
       rw [Real.sqrt_sq hK.le] at hh
       rw [abs_mul, abs_neg, abs_two]
       nlinarith only [hh]
@@ -370,8 +370,8 @@ private theorem shi_curvDerivNorm_on_terminal_ball_of_innerProductSpace
   have hsmall : 0 < R / (4 * L) := by positivity
   have hcontain : riemannianClosedBallOf (S.metric t) x (R / (4 * L)) ⊆
       riemannianClosedBallOf (S.metric b) p R := by
-    let F := PartialDiffeomorph.refl (I := I) M
-    have hcap := PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    let F := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) M
+    have hcap := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
       (S.metric b) (S.metric t) F (O := p) (x := x)
       (r := R / 3) (R := R) (A := R / (2 * L)) hL.le hcompact
       (fun _ _ => mem_univ _) (by
@@ -421,7 +421,7 @@ end DifferentialGeometry.RicciFlow
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -430,7 +430,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem shi_curvDerivNorm_on_terminal_ball
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b K R : ℝ} (hab : a < b) (hK : 0 < K) (hR : 0 < R)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) p R))
@@ -451,12 +451,12 @@ theorem shi_curvDerivNorm_on_terminal_ball
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let f := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionFamily (I := J) (M := M) := S.pullback f.symm
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S.pullback f.symm
   have hU : IsSolutionOn U D := hS.pullback S f.symm
   have hballs (r : ℝ) : riemannianClosedBallOf (U.metric b) p r =
       riemannianClosedBallOf (S.metric b) p r := by
     ext y
-    change riemannianEDistOf (Diffeomorph.pullbackMetricCross (S.metric b) f.symm) p y
+    change riemannianEDistOf (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric b) f.symm) p y
       ≤ ENNReal.ofReal r ↔ _
     rw [riemannianEDistOf_pullbackMetricCross]
     rfl

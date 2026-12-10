@@ -11,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Punctures
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -37,7 +37,7 @@ theorem isIso_ε_of_isZero_reducedHomologyZero (X : TopCat.{u}) [Nonempty X] (h0
     IsIso (ε R X) := by
   have hmono : Mono (ε R X) := Preadditive.mono_of_isZero_kernel _ h0
   have hepi : Epi (ε R X) :=
-    IsSplitEpi.epi _ (hf := ⟨⟨⟨εSection R X, εSection_ε R X⟩⟩⟩)
+    IsSplitEpi.epi _ (hf := ⟨⟨⟨Spheres.εSection R X, Spheres.εSection_ε R X⟩⟩⟩)
   exact isIso_of_mono_of_epi _
 
 theorem epi_inclMap_zero_of_contractible (X : TopCat.{u}) (A : Set X) [ContractibleSpace A]
@@ -55,7 +55,7 @@ theorem isZero_relativeHomology_of_contractible_of_acyclic {X : TopCat.{u}} {A :
     (h : ∀ k, 1 ≤ k → IsZero (singularHomology R X k)) (h0 : IsZero (reducedHomologyZero R X)) (k : ℕ) :
     IsZero (relativeHomology R X A k) := by
   rcases k with _ | _ | i
-  · exact isZero_relativeHomology_zero_of_epi R X A (epi_inclMap_zero_of_contractible R X A h0)
+  · exact Relative.isZero_relativeHomology_zero_of_epi R X A (epi_inclMap_zero_of_contractible R X A h0)
   · exact (les_red_exact₃ R X A).isZero_X₂ ((h 1 le_rfl).eq_zero_of_src _)
       ((isZero_kernel_of_mono (ε R (TopCat.of A))).eq_zero_of_tgt _)
   · exact (les_exact₃ R X A (i + 1)).isZero_X₂ ((h (i + 2) (by omega)).eq_zero_of_src _)
@@ -69,11 +69,11 @@ section charted
 
 variable {n : ℕ} {M : Type u} [TopologicalSpace M]
 
-theorem pathConnectedSpace_of_homotopyEquiv_sphere (hn : 1 ≤ n) (e : M ≃ₕ unitSphere n) :
+theorem pathConnectedSpace_of_homotopyEquiv_sphere (hn : 1 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) :
     PathConnectedSpace M := by
-  have := Sphere.pathConnectedSpace_of_one_le hn
+  have := Spheres.pathConnectedSpace_of_one_le hn
   obtain ⟨H⟩ := e.left_inv
-  refine ⟨⟨e.invFun (Classical.arbitrary (unitSphere n))⟩, fun x y => ?_⟩
+  refine ⟨⟨e.invFun (Classical.arbitrary (Spheres.unitSphere n))⟩, fun x y => ?_⟩
   have hx : Joined (e.invFun (e.toFun x)) x := ⟨H.evalAt x⟩
   have hy : Joined (e.invFun (e.toFun y)) y := ⟨H.evalAt y⟩
   have hxy : Joined (e.invFun (e.toFun x)) (e.invFun (e.toFun y)) :=
@@ -82,7 +82,7 @@ theorem pathConnectedSpace_of_homotopyEquiv_sphere (hn : 1 ≤ n) (e : M ≃ₕ 
 
 variable [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
-theorem acyclic_compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M)
+theorem acyclic_compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M)
     (hsurj : Epi (relπ R (TopCat.of M) {c}ᶜ n)) :
     (∀ k, 1 ≤ k → IsZero (singularHomology R (TopCat.of ({c}ᶜ : Set M)) k)) ∧
       IsZero (reducedHomologyZero R (TopCat.of ({c}ᶜ : Set M))) := by
@@ -90,12 +90,12 @@ theorem acyclic_compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M �
   have hn1 : 1 ≤ m + 2 := by omega
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_sphere hn1 e
   have hM : ∀ k, k ≠ m + 2 → k ≠ 0 → IsZero (singularHomology R (TopCat.of M) k) := fun k hk hk0 =>
-    Sphere.isZero_singularHomology_of_homotopyEquiv_sphere R e k hk hk0
+    Spheres.isZero_singularHomology_of_homotopyEquiv_sphere R e k hk hk0
   have hMred : IsZero (reducedHomologyZero R (TopCat.of M)) :=
-    Sphere.isZero_reducedHomologyZero_of_homotopyEquiv_sphere R e (by omega)
+    Spheres.isZero_reducedHomologyZero_of_homotopyEquiv_sphere R e (by omega)
   have hrel : ∀ k, k ≠ m + 2 → IsZero (relativeHomology R (TopCat.of M) {c}ᶜ k) := fun k hk =>
-    isZero_relativeHomology_compl_singleton_manifold R hn1 c hk
-  have hmono : Mono (relπ R (TopCat.of M) {c}ᶜ (m + 2)) := mono_relπ_compl_singleton R hn1 c
+    Local.isZero_relativeHomology_compl_singleton_manifold R hn1 c hk
+  have hmono : Mono (relπ R (TopCat.of M) {c}ᶜ (m + 2)) := Local.mono_relπ_compl_singleton R hn1 c
   refine ⟨fun k hk => ?_, ?_⟩
   · by_cases hkn : k = m + 2
     · subst hkn
@@ -115,12 +115,12 @@ theorem acyclic_compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M �
   · exact (les_red_exact₁ R (TopCat.of M) {c}ᶜ).isZero_X₂
       ((hrel 1 (by omega)).eq_zero_of_src _) (hMred.eq_zero_of_tgt _)
 
-theorem acyclic.compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M)
+theorem acyclic.compl_singleton_of_homotopyEquiv_sphere (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M)
     (hsurj : Epi (relπ R (TopCat.of M) {c}ᶜ n)) : acyclic R (TopCat.of ({c}ᶜ : Set M)) :=
   acyclic_compl_singleton_of_homotopyEquiv_sphere R hn e c hsurj
 
 end charted
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Punctures
 
 end

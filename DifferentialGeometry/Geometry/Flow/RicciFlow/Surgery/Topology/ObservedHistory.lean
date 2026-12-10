@@ -13,32 +13,32 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 universe u
 
-structure HistoryReconstruction (H : ObservedHistory.{u}) where
-  completion : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition
+structure HistoryReconstruction (H : RicciFlow.EventData.ObservedHistory.{u}) where
+  completion : (i : Fin H.eventCount) → ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition
   reconstruction : (i : Fin H.eventCount) → OrientedEventReconstruction
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+    (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition
       (H.event i).transition (completion i))
   discarded : ∀ i : Fin H.eventCount,
-    ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold
+    ThreeManifold.ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold
   cycles : ∀ (i : Fin H.eventCount) (w : (reconstruction i).data.Group),
     0 < (reconstruction i).data.sphereProducts w →
-      Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})
+      ThreeManifold.Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})
 
 namespace HistoryReconstruction
-variable {H : ObservedHistory.{u}}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}}
 
-def initialOrientedDiffeomorph {P : OrientedThreeStage.{u}} {g : P.Metric}
+def initialOrientedDiffeomorph {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (A : InitialIdentification P g H) :
     ClosedOrientedManifold.OrientedDiffeomorph P.toClosedOrientedManifold
       (H.stage 0).toClosedOrientedManifold :=
-  ⟨A.map, OrientedThreeStage.preservesOrientation_toClosedOrientedManifold A.positive⟩
+  ⟨A.map, ThreeManifold.EventData.OrientedThreeStage.preservesOrientation_toClosedOrientedManifold A.positive⟩
 
 
-def atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    HistoryReconstruction (ObservedHistory.atZero P g) where
+def atZero (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    HistoryReconstruction (RicciFlow.EventData.ObservedHistory.atZero P g) where
   completion i := Fin.elim0 i
   reconstruction i := Fin.elim0 i
   discarded i := Fin.elim0 i
@@ -46,16 +46,16 @@ def atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
 
 end HistoryReconstruction
 
-def ObservedTopologySupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+def ObservedTopologySupply {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
   ∀ (b : ℝ) (hb : 0 ≤ b), Nonempty (HistoryReconstruction (T.observe b hb))
 
-def LateComponentSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LateComponentSupply {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
   ∃ B : ℝ, ∀ (t : ℝ) (ht : 0 < t), B < t → t ∉ T.eventTimes →
     (T.observe t ht.le).time (Fin.last (T.observe t ht.le).eventCount) < t →
     Nonempty ((T.observe t ht.le).stage (Fin.last (T.observe t ht.le).eventCount)).Carrier →
-    ComponentsGeometrize
+    ThreeManifold.ComponentsGeometrize
       ((T.observe t ht.le).stage (Fin.last (T.observe t ht.le).eventCount)).toClosedOrientedManifold
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology

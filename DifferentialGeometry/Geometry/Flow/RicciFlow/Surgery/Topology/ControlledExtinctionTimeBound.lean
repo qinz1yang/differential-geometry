@@ -62,12 +62,12 @@ theorem not_hasControlledExtinctionWithin_of_nonpos
   linarith [W.time_pos, hW, hB]
 
 theorem hasControlledExtinctionWithin_of_observedHistory
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (H : ObservedHistory.{u})
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (H : EventData.ObservedHistory.{u})
     (A : InitialIdentification P g H) [Nonempty P.Carrier]
-    (hc : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition)
+    (hc : (i : Fin H.eventCount) → DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
     (hout : (i : Fin H.eventCount) →
       letI : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : (H.event i).old => (H.event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ i : Fin H.eventCount, ∀ c : ConnectedComponents (H.event i).discarded.Carrier,
       DifferentialGeometry.Topology.isPoincareStandard
@@ -76,7 +76,7 @@ theorem hasControlledExtinctionWithin_of_observedHistory
     {B : ℝ} (hB : H.time (Fin.last H.eventCount) ≤ B) :
     HasControlledExtinctionWithin P.toClosedOrientedManifold g B := by
   have hn : 0 < H.eventCount :=
-    @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
+    @EventData.ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
   refine ⟨{ history := H.toSurgeryFiniteSurgeryHistoryOfCutCapCompletion hn hc hout
             time := H.time (Fin.last H.eventCount)
             time_pos := H.last_time_pos hn
@@ -85,19 +85,19 @@ theorem hasControlledExtinctionWithin_of_observedHistory
             controlled := ?_
             extinct := ?_ }, hB⟩
   · intro i
-    exact SphericalCutCapTransition.ofSmoothCutCapTransition_poincareControlled
+    exact DifferentialGeometry.Topology.ThreeManifold.Surgery.ofSmoothCutCapTransition_poincareControlled
       (H.event i).transition (hc i) (hctrl i)
   · exact ⟨rfl, hempty⟩
 
 theorem hasControlledExtinctionWithin_of_tower_extinctBy
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     [Nonempty P.Carrier]
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      SmoothCutCapCompletion ((T.observe b hb).event i).transition)
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)
     (hout : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
         ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : ((T.observe b hb).event i).old =>
           ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
@@ -110,19 +110,19 @@ theorem hasControlledExtinctionWithin_of_tower_extinctBy
   refine hasControlledExtinctionWithin_of_observedHistory P g (T.observe b hb.le)
     (T.observeInitial b hb.le) (hc b hb.le) (hout b hb.le) (hctrl b hb.le) hempty ?_
   calc (T.observe b hb.le).time (Fin.last (T.observe b hb.le).eventCount)
-      ≤ (T.observe b hb.le).horizon := ObservedHistory.time_le_horizon_at _ _
+      ≤ (T.observe b hb.le).horizon := EventData.ObservedHistory.time_le_horizon_at _ _
     _ = b := T.observe_horizon b hb.le
     _ ≤ B := hbB
 
 theorem hasControlledExtinctionWithin_of_tower_extinctAbove
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     [Nonempty P.Carrier]
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      SmoothCutCapCompletion ((T.observe b hb).event i).transition)
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)
     (hout : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
         ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : ((T.observe b hb).event i).old =>
           ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
@@ -135,14 +135,14 @@ theorem hasControlledExtinctionWithin_of_tower_extinctAbove
     (T.extinctBy_of_extinctAbove h)
 
 theorem hasControlledExtinctionWithin_of_tower_uniformRecordsAbove
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     [Nonempty P.Carrier]
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      SmoothCutCapCompletion ((T.observe b hb).event i).transition)
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)
     (hout : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
         ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : ((T.observe b hb).event i).old =>
           ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
@@ -159,11 +159,11 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_timeLe
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {B : ℝ} (hB : T.toObservationTower.ExtinctBy B) :
     HasControlledExtinctionWithin M.toClosedOrientedManifold g B :=
-  letI : Nonempty (OrientedThreeStage.ofClosedOrientedManifold
+  letI : Nonempty (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold
       M.toClosedOrientedManifold).Carrier := M.connected.toNonempty
   hasControlledExtinctionWithin_of_tower_extinctBy T.toObservationTower
     (fun b hb i => (T.hasCutCapCompletion_toObservationTower hbfr b hb i).some)
@@ -175,12 +175,12 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_uniformRecord
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (h : T.toObservationTower.UniformRecordsAbove c A) :
     HasControlledExtinctionWithin M.toClosedOrientedManifold g
       (max 1 (extinctionThreshold c A + 1)) :=
-  letI : Nonempty (OrientedThreeStage.ofClosedOrientedManifold
+  letI : Nonempty (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold
       M.toClosedOrientedManifold).Carrier := M.connected.toNonempty
   hasControlledExtinctionWithin_of_tower_uniformRecordsAbove T.toObservationTower
     (fun b hb i => (T.hasCutCapCompletion_toObservationTower hbfr b hb i).some)
@@ -210,7 +210,7 @@ universe u
 
 namespace ObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem not_extinctBy_of_nonpos (T : ObservationTower P g) {B : ℝ} (hB : B ≤ 0) :
     ¬ T.ExtinctBy B := by
@@ -271,7 +271,7 @@ theorem time_last_le_extinctionThreshold_of_uniformRecordsAbove (T : Observation
       extinctionThreshold c A := by
   have habove : T.ExtinctAbove (extinctionThreshold c A) :=
     T.extinctAbove_extinctionThreshold_of_uniformRecordsAbove hrec
-  refine ObservedHistory.time_last_le_of_nonemptySliceBounded (T.observe b hb.le) hB0 ?_
+  refine EventData.ObservedHistory.time_last_le_of_nonemptySliceBounded (T.observe b hb.le) hB0 ?_
   intro t hne
   have hsub : t = (⟨t.1, t.2.1, t.2.2⟩ : Icc (0 : ℝ) (T.observe b hb.le).horizon) :=
     Subtype.ext rfl
@@ -282,7 +282,7 @@ theorem time_last_le_extinctionThreshold_of_uniformRecordsAbove (T : Observation
   have hstage := T.observe_slice_stage t.1 b ht0.le hb.le t.2.2 ⟨t.1, t.2.1, le_rfl⟩
   have haccess : (T.observe t.1 ht0.le).activeStage ⟨t.1, t.2.1, le_rfl⟩ =
       Fin.last (T.observe t.1 ht0.le).eventCount :=
-    ObservedHistory.activeStage_at_horizon (T.observe t.1 ht0.le)
+    EventData.ObservedHistory.activeStage_at_horizon (T.observe t.1 ht0.le)
   have hslice : IsEmpty ((T.observe t.1 ht0.le).stageAt ⟨t.1, t.2.1, le_rfl⟩).Carrier := by
     change IsEmpty ((T.observe t.1 ht0.le).stage
       ((T.observe t.1 ht0.le).activeStage ⟨t.1, t.2.1, le_rfl⟩)).Carrier
@@ -307,21 +307,21 @@ theorem extinctBy_extinctionThreshold_of_uniformRecordsAbove_of_nonempty
     habove (max 1 (extinctionThreshold c A + 1)) hb hlt
   have hstage0 : Nonempty (H.stage 0).Carrier :=
     (T.observeInitial (max 1 (extinctionThreshold c A + 1)) hb.le).initial_nonempty
-  have hn : 0 < H.eventCount := @ObservedHistory.eventCount_pos_of_empty H hstage0 hemptyH
+  have hn : 0 < H.eventCount := @EventData.ObservedHistory.eventCount_pos_of_empty H hstage0 hemptyH
   have hbnd : H.time (Fin.last H.eventCount) ≤ extinctionThreshold c A :=
     T.time_last_le_extinctionThreshold_of_uniformRecordsAbove hB0 hrec hb
   have hTb : H.time (Fin.last H.eventCount) ≤ max 1 (extinctionThreshold c A + 1) :=
     H.time_le_horizon_at (Fin.last H.eventCount)
-  have hIsExt : ObservedHistory.IsExtinctAtHorizon
+  have hIsExt : EventData.ObservedHistory.IsExtinctAtHorizon
       (H.restrict ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, hTb⟩) := by
     change IsEmpty ((H.restrict ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, hTb⟩).stage
       (Fin.last (H.restrict ⟨H.time (Fin.last H.eventCount), H.time_nonneg _,
         hTb⟩).eventCount)).Carrier
-    rw [← ObservedHistory.activeStage_at_horizon
+    rw [← EventData.ObservedHistory.activeStage_at_horizon
       (H.restrict ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, hTb⟩)]
     change IsEmpty ((H.restrict ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, hTb⟩).stageAt
       ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, le_rfl⟩).Carrier
-    rw [ObservedHistory.restrict_stageAt H
+    rw [EventData.ObservedHistory.restrict_stageAt H
       ⟨H.time (Fin.last H.eventCount), H.time_nonneg _, hTb⟩
       ⟨H.time (Fin.last H.eventCount), H.time_nonneg _,
         le_rfl⟩]
@@ -330,7 +330,7 @@ theorem extinctBy_extinctionThreshold_of_uniformRecordsAbove_of_nonempty
       congrArg H.stage (H.activeStage_at_time (Fin.last H.eventCount))]
     exact hemptyH
   exact ⟨H.time (Fin.last H.eventCount), H.last_time_pos hn, hbnd,
-    (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
+    (EventData.ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
       (T.observe_restrict (H.time (Fin.last H.eventCount)) (max 1 (extinctionThreshold c A + 1))
         (H.time_nonneg _) hb.le hTb)).mp hIsExt⟩
 
@@ -345,7 +345,7 @@ def RecordsAtEveryPositiveHorizon (T : ObservationTower P g) (c A : ℝ) : Prop 
   ∀ (b : ℝ) (hb : 0 < b),
     ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
       (Fin.last (T.observe b hb.le).eventCount)).Carrier,
-      Nonempty (ObservedComparisonRecord (T.observe b hb.le) c A)
+      Nonempty (Extinction.Families.ObservedComparisonRecord (T.observe b hb.le) c A)
 
 theorem uniformRecordsAbove_of_recordsAtEveryPositiveHorizon (T : ObservationTower P g)
     {c A : ℝ} (h : T.RecordsAtEveryPositiveHorizon c A) : T.UniformRecordsAbove c A :=
@@ -363,7 +363,7 @@ theorem recordsAtEveryPositiveHorizon_iff_records_below_threshold_and_extinctAbo
       ((∀ (b : ℝ) (hb : 0 < b), b ≤ extinctionThreshold c A →
         ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
           (Fin.last (T.observe b hb.le).eventCount)).Carrier,
-          Nonempty (ObservedComparisonRecord (T.observe b hb.le) c A)) ∧
+          Nonempty (Extinction.Families.ObservedComparisonRecord (T.observe b hb.le) c A)) ∧
        T.ExtinctAbove (extinctionThreshold c A)) := by
   constructor
   · intro h
@@ -382,7 +382,7 @@ theorem bound_nonneg_of_recordsAtEveryPositiveHorizon (T : ObservationTower P g)
     0 ≤ A :=
   (h b hb (ConnectedComponents.mk hne.some)).some.bound_nonneg
 
-theorem recordsAtEveryPositiveHorizon_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
+theorem recordsAtEveryPositiveHorizon_empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) (c A : ℝ) :
     (RetainedCoreObservationTower.empty P g).toObservationTower.RecordsAtEveryPositiveHorizon
       c A := by
@@ -403,11 +403,11 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_extinctAbove_
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {B B' : ℝ} (hBB' : max 0 B < B') (h : T.toObservationTower.ExtinctAbove B) :
     Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
-  exists_poincare_controlled_extinction_of_retainedCoreTower_extinctBy M g T hbfr hctrl
+  Extinction.Families.exists_poincare_controlled_extinction_of_retainedCoreTower_extinctBy M g T hbfr hctrl
     (T.toObservationTower.extinctBy_of_extinctAbove_lt hBB' h)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

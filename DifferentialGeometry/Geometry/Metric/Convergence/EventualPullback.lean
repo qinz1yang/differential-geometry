@@ -26,7 +26,7 @@ variable {E F H G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   [TopologicalSpace M] [ChartedSpace H M]
 
-theorem PartialDiffeomorph.isLocalDiffeomorph_restrict_open_of_eqOn
+theorem Geometry.Metric.Convergence.PartialDiffeomorph.isLocalDiffeomorph_restrict_open_of_eqOn
     {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
     (Φ : PartialDiffeomorph I J M N ∞) {W : TopologicalSpace.Opens M}
     (hW : (W : Set M) ⊆ Φ.source) {f : M → N}
@@ -61,7 +61,7 @@ theorem exists_eventually_pullback_metric_restrict_open
     else g₀
   refine ⟨Gseq, hf.mono ?_⟩
   rintro k ⟨Φ, hW, hΦ⟩
-  have hk := PartialDiffeomorph.isLocalDiffeomorph_restrict_open_of_eqOn Φ hW hΦ
+  have hk := DifferentialGeometry.Geometry.Metric.Convergence.PartialDiffeomorph.isLocalDiffeomorph_restrict_open_of_eqOn Φ hW hΦ
   refine ⟨hk.contMDiff, ?_⟩
   intro x v w
   simp only [Gseq, dite_eq_left hk, SmoothRiemannianMetric.pullback_inner,
@@ -78,7 +78,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -101,7 +101,7 @@ theorem metricCInfConvergenceOnCompacts_of_eventual_pullback_coefficients
     (hG : ∀ᶠ k in atTop, ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E) x),
       (G k).inner x v w = (g k).inner (P k x)
         (mfderiv 𝓘(ℝ, E) J (P k) x v) (mfderiv 𝓘(ℝ, E) J (P k) x w))
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts (U i : Set E)
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U i : Set E)
       (fun k => Geometry.pullbackMetricCoefficients (g k) (P k ∘ jbar i))
       (Geometry.pullbackMetricCoefficients gInf (jbar i))) :
     MetricCInfConvergenceOnCompacts G gInf gInf := by
@@ -124,7 +124,7 @@ theorem metricCInfConvergenceOnCompacts_of_eventual_pullback_coefficients
     rfl
   · exact fun _ _ => rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -136,7 +136,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -157,7 +157,7 @@ theorem exists_metricCInfConvergenceOnCompacts_of_eventual_partial_pullback_coef
     (gInf : SmoothRiemannianMetric 𝓘(ℝ, E) W)
     (hpartial : ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) J M (N k) ∞,
       (W : Set M) ⊆ Φ.source ∧ Set.EqOn (Φ : M → N k) (f k) Φ.source)
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts (U i : Set E)
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U i : Set E)
       (fun k => Geometry.pullbackMetricCoefficients (g k) (fun z => f k (jbar i z)))
       (Geometry.pullbackMetricCoefficients gInf (jbar i))) :
     ∃ G : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) W,
@@ -177,7 +177,7 @@ theorem exists_metricCInfConvergenceOnCompacts_of_eventual_partial_pullback_coef
   rw [mfderiv_restrict_open]
   exact hk.2 x v w
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 

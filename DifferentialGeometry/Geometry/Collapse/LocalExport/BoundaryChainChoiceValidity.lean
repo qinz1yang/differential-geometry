@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 

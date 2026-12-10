@@ -25,38 +25,38 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} {S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i)}
     (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
-    [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
+    (L : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    [PreconnectedSpace L.M] (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hround : ∃ whole R, K.alternative = CanonicalAlternative.round whole R)
     (ha : 0 < alpha) (hahalf : alpha ≤ 1 / 2)
@@ -64,7 +64,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     (hsmall : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈alpha⁻¹⌉₊) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) alpha (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
@@ -72,17 +72,17 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
       ∃ whole R, K'.alternative = CanonicalAlternative.round whole R := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ L.M := L.smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
+  have hCgrad : 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
-    linarith [Geometry.Neck.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
+  have hCtime : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
+    linarith [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 2 * C2)
@@ -92,21 +92,21 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     rw [whole, PreconnectedSpace.connectedComponent_eq_univ]
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
   have htarget : R.map.target = univ := R.target_eq.trans hKuniv
-  let Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ L.M := {
+  let Phi : R.Z ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M := {
     toFun := R.map
     invFun := R.map.symm
     left_inv := fun z => R.map.left_inv' (by rw [R.source_eq]; trivial)
     right_inv := fun y => R.map.right_inv' (by rw [htarget]; trivial)
     contMDiff_toFun := by
-      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map : R.Z → L.M)
+      change ContMDiff DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (R.map : R.Z → L.M)
       exact contMDiffOn_univ.mp (R.source_eq ▸ R.map.contMDiffOn_toFun)
     contMDiff_invFun := by
-      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map.symm : L.M → R.Z)
+      change ContMDiff DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (R.map.symm : L.M → R.Z)
       apply contMDiffOn_univ.mp
       have hh := R.map.contMDiffOn_invFun
       rw [htarget] at hh
@@ -121,7 +121,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     dsimp only [eta]
     rw [mul_div_cancel₀ _ hB.ne']
   have horder : order ≤ ⌈eps⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ K.eps_pos heps.le)
-  let Psi (i : ℕ) : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ :=
+  let Psi (i : ℕ) : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.M (M (phi i)) ∞ :=
     Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hcomparisons := WindowedModelWitness.eventually_composed_comparison hS W hdelta
     (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
@@ -138,7 +138,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     with i hcomparison hball hscal hrm hderiv
   obtain ⟨hsrc, ⟨cmp⟩⟩ := hcomparison
   have hsrc' : K.domain.carrier ⊆ (Psi i).source := hsrc
-  have cmp₀ : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
+  have cmp₀ : DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric
       (rescaledMetric (S (phi i)) (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i)))
         (W (phi i)).scalar_pos) (Psi i) K.domain.carrier (Icc (-1) 0) order eta := cmp
   obtain ⟨r, hrlo, hrhi, hrin, hrout⟩ := hball
@@ -158,7 +158,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, hscalar, one_mul]
-  have cmp' : Geometry.Metric.Comparison.MetricComparisonOn
+  have cmp' : DifferentialGeometry.Geometry.Neck.MetricComparisonOn
       (fun _ => scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.metric 0))
       (fun _ => scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i)))
         (W (phi i)).scalar_pos ((S (phi i)).metric (t (phi i))))
@@ -215,45 +215,45 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i)}
     (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
-    [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
+    (L : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    [PreconnectedSpace L.M] (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < min (Geometry.Neck.neckModelTolerance (Geometry.Neck.neckModelTolerance alpha / 4))
       (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''

@@ -12,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -122,4 +122,4 @@ theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (
   refine (sqrt_inner_riemannOp_le g x u v w).trans ?_
   gcongr
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

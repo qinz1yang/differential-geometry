@@ -17,14 +17,14 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
 def angleZeroInfC (z : ℂ) : ℝ :=
-  halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZeroC z).re (σ.bridgeZeroC z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZeroC z).re (σ.bridgeZeroC z).im
 
 def angleInfC (ν : ℂ → ℝ) (z : ℂ) : ℝ :=
   (1 - ν z) * σ.angleZeroInfC z + ν z * σ.angleOneInf z
@@ -49,7 +49,7 @@ theorem bridgeZeroC_eq (z : ℂ) : σ.bridgeZeroC z = -conj ((σ.swap hθ).bridg
 theorem angleZeroInfC_eq (z : ℂ) :
     σ.angleZeroInfC z = Real.pi - (σ.swap hθ).angleOneInf (σ.swapPt z) := by
   rw [angleZeroInfC, angleOneInf, σ.bridgeZeroC_eq hθ, σ.swap_constK hθ, swapPt_im, neg_re,
-    conj_re, neg_im, conj_im, neg_neg, halfArg_neg_re]
+    conj_re, neg_im, conj_im, neg_neg, Analysis.Complex.halfArg_neg_re]
 
 theorem bridgeZeroC_sq {z : ℂ} (hz : z ∈ σ.domZeroC) :
     (σ.bridgeZeroC z).re ^ 2 + (σ.bridgeZeroC z).im ^ 2 =
@@ -116,7 +116,7 @@ theorem angleZeroInfC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
   have hI : 0 ≤ (σ.bridgeZeroC z).im := by
     rw [bridgeZeroC, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     positivity
-  unfold angleZeroInfC halfArg
+  unfold angleZeroInfC DifferentialGeometry.Geometry.Euclidean.halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -233,7 +233,7 @@ end Inf
 theorem angleZeroInfC_refl_zero (z : ℂ) :
     σ.angleZeroInfC (σ.refl 0 z) = -σ.angleZeroInfC z := by
   have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
-  rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, halfArg_neg]
+  rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, Analysis.Complex.halfArg_neg]
 
 theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
     (hz : z ∈ σ.domOne) (hν : ν z = 1) (hy : z.im ≤ Y₁) :
@@ -312,6 +312,6 @@ theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖)) z
   exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

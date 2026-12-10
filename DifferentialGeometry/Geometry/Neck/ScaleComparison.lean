@@ -10,8 +10,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 noncomputable section
 open Set
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open scoped EuclideanSpace
 
@@ -82,19 +82,19 @@ private theorem trace_ricciSharp_pullback
     [BoundarylessManifold I M] [BoundarylessManifold J N]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     LinearMap.trace ℝ (TangentSpace I x)
-      (ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap =
+      (ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap =
         LinearMap.trace ℝ (TangentSpace J (Φ x)) (ricciSharp g (Φ x)).toLinearMap := by
   let e := Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
   have he (z : TangentSpace I x) : e z = mfderiv I J Φ x z :=
     congrArg (fun A : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) ↦ A z)
       (Φ.mfderivToContinuousLinearEquiv_coe (by decide))
   let A := (ricciSharp g (Φ x)).toLinearMap
-  have hconj : (ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap =
+  have hconj : (ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap =
       e.toLinearEquiv.symm.conj A := by
     apply LinearMap.ext
     intro v
     apply e.injective
-    change e (ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x v) = e (e.symm (A (e v)))
+    change e (ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x v) = e (e.symm (A (e v)))
     rw [e.apply_symm_apply, he, he]
     exact ricciSharp_pullbackMetricCross g Φ x v
   rw [hconj]
@@ -112,7 +112,7 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
     |metricScalarAt g y / C.scale - 1| ≤ 4323 * ε := by
   rcases hy with ⟨z, ⟨x, hx, rfl⟩, rfl⟩
   let : SigmaCompactSpace C.domain := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC C.domain.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen IC C.domain.isOpen)
   have hrange : range (C.chart : C.domain → C.target) = univ := C.chart.surjective.range_eq
   let : SigmaCompactSpace C.target := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range C.chart.continuous)
@@ -127,7 +127,7 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
       C.scale⁻¹ • (ricciSharp gV (C.chart x)).toLinearMap := by
     ext v
     exact congrArg (fun A : TangentSpace J (C.chart x) →L[ℝ] TangentSpace J (C.chart x) ↦ A v)
-      (RicciFlow.Perelman.KappaSolutions.ricciSharp_scaleMetric C.scale C.scale_pos gV (C.chart x))
+      (DifferentialGeometry.Geometry.Metric.Variation.ricciSharp_scaleMetric C.scale C.scale_pos gV (C.chart x))
   have hrestrict : (ricciSharp gV (C.chart x)).toLinearMap =
       (ricciSharp g (C.chart x : M)).toLinearMap := by
     ext v
@@ -135,7 +135,7 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
     rw [mfderiv_subtype_val] at h
     exact h
   have h := trace_restricted_roundCylinder_sub_one_le C.domain
-    (Diffeomorph.pullbackMetricCross (scaleMetric C.scale C.scale_pos gV) C.chart)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric C.scale C.scale_pos gV) C.chart)
     x ε hε (hsmall x hx)
   rw [trace_ricciSharp_pullback, hscale, map_smul, hrestrict] at h
   rw [metricScalar_eq_trace_ricciSharp g (C.chart x : M)]
@@ -177,9 +177,9 @@ theorem cylindricalChart.scale_ratio_of_metricCloseOn
   convert h using 1
   ring
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
-theorem scale_ratio_of_common_point {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X] {g : SmoothRiemannianMetric ThreeModel X}
+open DifferentialGeometry.Geometry.Neck.StaticCap in
+theorem scale_ratio_of_common_point {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X}
     {δ₁ δ₂ : ℝ} {k₁ k₂ : ℕ} (N₁ : NormalizedNeck g δ₁ k₁) (N₂ : NormalizedNeck g δ₂ k₂)
     (hk₁ : 2 ≤ k₁) (hk₂ : 2 ≤ k₂) (hd₁ : δ₁ ≤ 1 / 2) (hd₂ : δ₂ ≤ 1 / 2)
     {x₁ : neckBuffer δ₁} {x₂ : neckBuffer δ₂} (hx₁ : x₁ ∈ neckClosedTest δ₁)

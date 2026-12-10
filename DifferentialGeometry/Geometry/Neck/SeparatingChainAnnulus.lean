@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Ehresmann
 

@@ -18,7 +18,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem mul_le_one_of_nonneg {a b : ℝ} (ha : a ≤ 1) (hb0 : 0 ≤ b) (hb : b ≤ 1) :
     a * b ≤ 1 := by

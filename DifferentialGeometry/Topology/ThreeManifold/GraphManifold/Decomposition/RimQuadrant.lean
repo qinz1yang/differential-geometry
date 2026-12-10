@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -45,7 +45,7 @@ theorem Vertex.image_eq_range_piece {W : CompactCarrier.{u}} (v : Vertex W) :
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 def rimQuadrant (h : Fin D.handleCount) (b : Bool) : Set W.Carrier :=
   D.rimChart h b '' {p | p ∈ (D.rimChart h b).source ∧ 0 < p.2.1 ∧ 0 < p.2.2}

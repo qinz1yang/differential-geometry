@@ -7,27 +7,21 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise
-  riemannianFiberNormSq_nonneg
-  tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators ENNReal
 open MeasureTheory
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,12 +43,12 @@ theorem exists_sobolev_norm_comp_le_of_fiber_norm_le (g : SmoothRiemannianMetric
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g p r x
           (W.toSection x) ≤ B ^ 2) →
         (∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g p c j
-              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+            ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+              (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
           C n * (B ^ 2 * ∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
+                ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
               A ^ 2 * ∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
+                ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
   classical
   choose G hG hgrid using fun j : ℕ =>
     exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
@@ -65,15 +59,15 @@ theorem exists_sobolev_norm_comp_le_of_fiber_norm_le (g : SmoothRiemannianMetric
       mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (hG j)
   intro n Φ W A B hA hB hΦsup hWsup
   set SΦ : ℝ := ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 with hSΦ_def
+    ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 with hSΦ_def
   set SW : ℝ := ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 with hSW_def
+    ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 with hSW_def
   have hSΦ_nn : (0 : ℝ) ≤ SΦ := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hSW_nn : (0 : ℝ) ≤ SW := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hR_nn : (0 : ℝ) ≤ B ^ 2 * SΦ + A ^ 2 * SW := by positivity
   have hterm : ∀ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) g p c j
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
         operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by
     intro j hj
     have hjn : j + 1 ≤ n + 1 := by
@@ -81,27 +75,27 @@ theorem exists_sobolev_norm_comp_le_of_fiber_norm_le (g : SmoothRiemannianMetric
     set grid : M → ℝ := fun x =>
       ∑ m ∈ Finset.range (j + 1),
         riemannianFiberNormSq (I := I) (M := M) g r (c + m) x
-            ((iteratedCovGrad (I := I) g r c m Φ).toSection x) *
+            ((CovariantGradient.iteratedCovGrad (I := I) g r c m Φ).toSection x) *
           ∑ l ∈ Finset.range (j + 1 - m),
             riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
-              ((iteratedCovGrad (I := I) g p r l W).toSection x) with hgrid_def
+              ((CovariantGradient.iteratedCovGrad (I := I) g p r l W).toSection x) with hgrid_def
     obtain ⟨hgInt, hgBound⟩ := hgrid j Φ W A B hA hB hΦsup hWsup
     have hgInt' : Integrable grid (riemannianVolumeMeasure (I := I) (M := M) g) := by
       simpa only [hgrid_def] using hgInt
     have hgBound' :
         (∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
           G j * (B ^ 2 * (∑ m ∈ Finset.range (j + 1),
-                ‖iteratedCovGrad (I := I) g r c m Φ‖ ^ 2) +
+                ‖CovariantGradient.iteratedCovGrad (I := I) g r c m Φ‖ ^ 2) +
             A ^ 2 * ∑ l ∈ Finset.range (j + 1),
-              ‖iteratedCovGrad (I := I) g p r l W‖ ^ 2) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g p r l W‖ ^ 2) := by
       simpa only [hgrid_def] using hgBound
     have hΦwin : (∑ m ∈ Finset.range (j + 1),
-        ‖iteratedCovGrad (I := I) g r c m Φ‖ ^ 2) ≤ SΦ := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r c m Φ‖ ^ 2) ≤ SΦ := by
       rw [hSΦ_def]
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hjn)
         (fun m _ _ => sq_nonneg _)
     have hWwin : (∑ l ∈ Finset.range (j + 1),
-        ‖iteratedCovGrad (I := I) g p r l W‖ ^ 2) ≤ SW := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g p r l W‖ ^ 2) ≤ SW := by
       rw [hSW_def]
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hjn)
         (fun l _ _ => sq_nonneg _)
@@ -110,18 +104,18 @@ theorem exists_sobolev_norm_comp_le_of_fiber_norm_le (g : SmoothRiemannianMetric
       refine hgBound'.trans (mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) (hG j))
       · exact mul_le_mul_of_nonneg_left hΦwin (sq_nonneg B)
       · exact mul_le_mul_of_nonneg_left hWwin (sq_nonneg A)
-    have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    have hkey := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g p (c + j)
-      (iteratedCovGrad (I := I) g p c j
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
+      (CovariantGradient.iteratedCovGrad (I := I) g p c j
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
       (fun x => operatorFieldApplicationGdiag (E := E) j * grid x)
       (hgInt'.const_mul (operatorFieldApplicationGdiag (E := E) j))
       (fun x => by
         simpa only [hgrid_def] using
           (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
             (I := I) (M := M) g j p r c Φ W x))
-    calc ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2
+    calc ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2
         ≤ ∫ x, operatorFieldApplicationGdiag (E := E) j * grid x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hkey
       _ = operatorFieldApplicationGdiag (E := E) j *
@@ -131,8 +125,8 @@ theorem exists_sobolev_norm_comp_le_of_fiber_norm_le (g : SmoothRiemannianMetric
           mul_le_mul_of_nonneg_left hgFinal (operatorFieldApplicationGdiag_nonneg (E := E) j)
       _ = operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by ring
   calc (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2)
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2)
       ≤ ∑ j ∈ Finset.range (n + 1),
           operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) :=
         Finset.sum_le_sum hterm
@@ -145,12 +139,12 @@ theorem exists_sobolev_norm_comp_le (g : SmoothRiemannianMetric I M) (p r c : �
       ∀ (n : ℕ), Module.finrank ℝ E / 2 + 1 ≤ n →
         ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
           (∑ j ∈ Finset.range (n + 1),
-              ‖iteratedCovGrad (I := I) g p c j
-                (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+              ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+                (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
             C n * (∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) *
+                ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) *
               ∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
+                ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
   classical
   obtain ⟨CΦ, hCΦ, hΦpt⟩ :=
     exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
@@ -164,9 +158,9 @@ theorem exists_sobolev_norm_comp_le (g : SmoothRiemannianMetric I M) (p r c : �
     exact mul_nonneg (hK n) (by positivity)
   intro n hn Φ W
   set SΦ : ℝ := ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 with hSΦ_def
+    ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 with hSΦ_def
   set SW : ℝ := ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 with hSW_def
+    ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 with hSW_def
   have hSΦ_nn : (0 : ℝ) ≤ SΦ := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hSW_nn : (0 : ℝ) ≤ SW := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hwin : Module.finrank ℝ E / 2 + 2 ≤ n + 1 := by omega
@@ -197,8 +191,8 @@ theorem exists_sobolev_norm_comp_le (g : SmoothRiemannianMetric I M) (p r c : �
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hwin)
       (fun j _ _ => sq_nonneg _)
   calc (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2)
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p c j
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2)
       ≤ K n * (B ^ 2 * SΦ + A ^ 2 * SW) :=
         hKle n Φ W A B hA hB hΦsup hWsup
     _ = K n * (CW ^ 2 + CΦ ^ 2) * SΦ * SW := by
@@ -208,21 +202,21 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
 theorem tensorL2Inner_covGrad_self_eq_integral_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s S).toFun
-        (covGrad (I := I) (M := M) g r s S).toFun =
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g r s S).toFun
+        (CovariantGradient.covGrad (I := I) (M := M) g r s S).toFun =
       ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   refine integral_congr_ae (Filter.Eventually.of_forall ?_)
   intro x
   change tensorInnerPointwise (I := I) (M := M) g r (s + 1) x
       (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s S).toSection x))
+        ((CovariantGradient.covGrad (I := I) (M := M) g r s S).toSection x))
       (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s S).toSection x)) =
+        ((CovariantGradient.covGrad (I := I) (M := M) g r s S).toSection x)) =
     tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
-  exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
+  exact (Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
     (I := I) (M := M) g r s S S x).symm
 
 omit [CompactSpace M] in
@@ -231,13 +225,13 @@ theorem h1_norm_sq_jet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
+      ‖S‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
   rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
     tensorH1Inner_def,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
+    ← H1Compl.norm_sq_eq_inner_self (I := I) (M := M) S,
     ← tensorL2Inner_covGrad_self_eq_integral_tensorCovDerivPointwiseInner (I := I) (M := M) g r s S,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-      (covGrad (I := I) (M := M) g r s S)]
+    ← H1Compl.norm_sq_eq_inner_self (I := I) (M := M)
+      (CovariantGradient.covGrad (I := I) (M := M) g r s S)]
 
 private noncomputable def rsFiberFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -290,8 +284,8 @@ private theorem fiber_rs_lp2
   simp_rw [hpoint]
   rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
     ← Real.sqrt_eq_rpow]
-  rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s S,
-    Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
+  rw [← Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s S,
+    Real.sqrt_sq (Integration.L2.Pairing.tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -299,7 +293,7 @@ private theorem rsFiber_slotExtend
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (q : ℝ≥0∞) :
     lpNorm (rsFiberFun g (r + 1) (s + 1)
-        (slotExtend (I := I) (M := M) g r s S)) q
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S)) q
         (riemannianVolumeMeasure (I := I) (M := M) g) =
       Real.sqrt (Module.finrank ℝ E) *
         lpNorm (rsFiberFun g r s S) q
@@ -307,12 +301,12 @@ private theorem rsFiber_slotExtend
   let k : ℝ := Real.sqrt (Module.finrank ℝ E)
   have hfun :
       rsFiberFun g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s S) =
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S) =
         k • rsFiberFun g r s S := by
     funext x
     change Real.sqrt
         (riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1) x
-          ((slotExtend (I := I) (M := M) g r s S).toSection x)) =
+          ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S).toSection x)) =
       k * Real.sqrt
         (riemannianFiberNormSq (I := I) (M := M) g r s x
           (S.toSection x))
@@ -360,7 +354,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem rs_l6_l3_l2
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤
+    ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤
       lpNorm (rsFiberFun g r c Φ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) *
         lpNorm (rsFiberFun g p r W) 3
@@ -370,7 +364,7 @@ private theorem rs_l6_l3_l2
     dsimp [μ]
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
-  let Y : SmoothCcTensor g p c := ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
+  let Y : SmoothCcTensor g p c := OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
   have hΦc := fiber_rs_cont (I := I) (M := M) g r c Φ
   have hWc := fiber_rs_cont (I := I) (M := M) g p r W
   have hYc := fiber_rs_cont (I := I) (M := M) g p c Y
@@ -389,7 +383,7 @@ private theorem rs_l6_l3_l2
         rsFiberFun g r c Φ x * rsFiberFun g p r W x := by
     intro x
     dsimp [rsFiberFun, Y]
-    have h := riemannianFiberNormSq_compRS_le_mul
+    have h := OperatorField.riemannianFiberNormSq_compRS_le_mul
       (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)
     refine (Real.sqrt_le_sqrt h).trans_eq ?_
     rw [Real.sqrt_mul
@@ -432,17 +426,17 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
         0 ≤ A → 0 ≤ B →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-        ‖(⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+        ‖(⟨OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
             SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
     exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
       (I := I) (M := M) g p r
-  obtain ⟨CΦ, hCΦ, hΦ6⟩ := h1_lp6_fiber_rs (I := I) (M := M) hDim g r c
-  obtain ⟨CG, hCG, hG6⟩ := h1_lp6_fiber_rs (I := I) (M := M) hDim g p (r + 1)
+  obtain ⟨CΦ, hCΦ, hΦ6⟩ := Tensor.Estimates.Embedding.h1_lp6_fiber_rs (I := I) (M := M) hDim g r c
+  obtain ⟨CG, hCG, hG6⟩ := Tensor.Estimates.Embedding.h1_lp6_fiber_rs (I := I) (M := M) hDim g p (r + 1)
   obtain ⟨CV, hCV, h63⟩ := rsFiber3_le_6 (I := I) (M := M) g p (r + 1)
   let sd : ℝ := Real.sqrt (Module.finrank ℝ E)
   let Ks : ℝ := sd * CΦ * CV * CG
@@ -452,19 +446,19 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     positivity, ?_⟩
   intro Φ W A B hA hB hΦjet hWjet
   let G : SmoothCcTensor g p (r + 1) :=
-    covGrad (I := I) (M := M) g p r W
+    CovariantGradient.covGrad (I := I) (M := M) g p r W
   let Y : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
   have hΦsq :
-      ‖Φ‖ ^ 2 + ‖covGrad (I := I) (M := M) g r c Φ‖ ^ 2 ≤ A ^ 2 := by
+      ‖Φ‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g r c Φ‖ ^ 2 ≤ A ^ 2 := by
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-      iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hΦjet
+      CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hΦjet
   have hΦ0 : ‖Φ‖ ≤ A := by
-    nlinarith [sq_nonneg ‖covGrad (I := I) (M := M) g r c Φ‖,
+    nlinarith [sq_nonneg ‖CovariantGradient.covGrad (I := I) (M := M) g r c Φ‖,
       norm_nonneg Φ]
-  have hΦ1 : ‖covGrad (I := I) (M := M) g r c Φ‖ ≤ A := by
+  have hΦ1 : ‖CovariantGradient.covGrad (I := I) (M := M) g r c Φ‖ ≤ A := by
     nlinarith [sq_nonneg ‖Φ‖,
-      norm_nonneg (covGrad (I := I) (M := M) g r c Φ)]
+      norm_nonneg (CovariantGradient.covGrad (I := I) (M := M) g r c Φ)]
   have hΦH1 : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ≤ A := by
     have hsq : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ^ 2 ≤ A ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g r c Φ]
@@ -480,18 +474,18 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     rw [hrange] at hx
     calc
       _ ≤ Cpt ^ 2 * (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := hx
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) := hx
       _ ≤ Cpt ^ 2 * B ^ 2 :=
         mul_le_mul_of_nonneg_left hWjet (sq_nonneg Cpt)
       _ = (Cpt * B) ^ 2 := by ring
   have hGsq :
-      ‖G‖ ^ 2 + ‖covGrad (I := I) (M := M) g p (r + 1) G‖ ^ 2 ≤ B ^ 2 := by
+      ‖G‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g p (r + 1) G‖ ^ 2 ≤ B ^ 2 := by
     calc
       _ ≤ ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
         dsimp [G]
         simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-          iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
+          CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.add_zero]
         nlinarith [sq_nonneg ‖W‖]
       _ ≤ B ^ 2 := hWjet
   have hGH1 : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ≤ B := by
@@ -519,7 +513,7 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     exact (h63 G).trans (mul_le_mul_of_nonneg_left hG6' hCV)
   have hslot6 :
       lpNorm (rsFiberFun g (r + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g r c Φ)) 6
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ)) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         sd * (CΦ * A) := by
     rw [rsFiber_slotExtend (I := I) (M := M) g r c Φ 6]
@@ -535,26 +529,26 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
         mul_le_mul_of_nonneg_right hΦ0 (mul_nonneg hCpt hB)
       _ = Cpt * A * B := by ring
   have hcross :
-      ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
-          (covGrad (I := I) (M := M) g r c Φ) W‖ ≤ Cpt * A * B := by
+      ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g r c Φ) W‖ ≤ Cpt * A * B := by
     have hc := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r (c + 1)
-      (covGrad (I := I) (M := M) g r c Φ) W
+      (CovariantGradient.covGrad (I := I) (M := M) g r c Φ) W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
     calc
-      _ ≤ ‖covGrad (I := I) (M := M) g r c Φ‖ * (Cpt * B) := hc
+      _ ≤ ‖CovariantGradient.covGrad (I := I) (M := M) g r c Φ‖ * (Cpt * B) := hc
       _ ≤ A * (Cpt * B) :=
         mul_le_mul_of_nonneg_right hΦ1 (mul_nonneg hCpt hB)
       _ = Cpt * A * B := by ring
   have hslot :
-      ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g r c Φ) G‖ ≤ Ks * A * B := by
+      ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) G‖ ≤ Ks * A * B := by
     have hp := rs_l6_l3_l2 (I := I) (M := M) g p (r + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g r c Φ) G
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) G
     calc
       _ ≤
           lpNorm (rsFiberFun g (r + 1) (c + 1)
-              (slotExtend (I := I) (M := M) g r c Φ)) 6
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ)) 6
               (riemannianVolumeMeasure (I := I) (M := M) g) *
             lpNorm (rsFiberFun g p (r + 1) G) 3
               (riemannianVolumeMeasure (I := I) (M := M) g) := hp
@@ -564,36 +558,36 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
             (mul_nonneg hCΦ hA))
       _ = Ks * A * B := by dsimp [Ks, sd]; ring
   have hY1 :
-      ‖covGrad (I := I) (M := M) g p c Y‖ ≤
+      ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ ≤
         (Cpt + Ks) * A * B := by
-    rw [show covGrad (I := I) (M := M) g p c Y =
-        ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
-            (covGrad (I := I) (M := M) g r c Φ) W +
-          ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g r c Φ) G by
+    rw [show CovariantGradient.covGrad (I := I) (M := M) g p c Y =
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
+            (CovariantGradient.covGrad (I := I) (M := M) g r c Φ) W +
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) G by
       dsimp [Y, G]
-      exact covGrad_operatorFieldComposition_eq (I := I) (M := M) g p r c Φ W]
+      exact OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g p r c Φ W]
     calc
       _ ≤
-          ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
-              (covGrad (I := I) (M := M) g r c Φ) W‖ +
-            ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-              (slotExtend (I := I) (M := M) g r c Φ) G‖ := norm_add_le _ _
+          ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
+              (CovariantGradient.covGrad (I := I) (M := M) g r c Φ) W‖ +
+            ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) G‖ := norm_add_le _ _
       _ ≤ Cpt * A * B + Ks * A * B := add_le_add hcross hslot
       _ = (Cpt + Ks) * A * B := by ring
   have hYH1 : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ≤ ‖Y‖ +
-      ‖covGrad (I := I) (M := M) g p c Y‖ := by
+      ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
-        ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
+        ‖Y‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
       h1_norm_sq_jet (I := I) (M := M) g p c Y
-    have hprod : 0 ≤ ‖Y‖ * ‖covGrad (I := I) (M := M) g p c Y‖ :=
+    have hprod : 0 ≤ ‖Y‖ * ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ :=
       mul_nonneg (norm_nonneg _) (norm_nonneg _)
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
     rw [hsq]
     nlinarith only [hprod]
   change ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ≤ _
   calc
-    _ ≤ ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := hYH1
+    _ ≤ ‖Y‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ := hYH1
     _ ≤ Cpt * A * B + (Cpt + Ks) * A * B := add_le_add hY0 hY1
     _ = K * A * B := by dsimp [K]; ring
 
@@ -605,7 +599,7 @@ private theorem composition_h2_bound_of_embedding_bounds
       riemannianFiberNormSq (I := I) (M := M) g r c x
           (Φ.toSection x) ≤
         Cpt ^ 2 * (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2))
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2))
     (hG6 : ∀ S : SmoothCcTensorH1 g r (c + 1),
       lpNorm (rsFiberFun g r (c + 1) S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * ‖S‖)
@@ -615,10 +609,10 @@ private theorem composition_h2_bound_of_embedding_bounds
     ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
       0 ≤ A → 0 ≤ B →
       (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
       (∑ j ∈ Finset.range 2,
-        ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-      ‖(⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+        ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+      ‖(⟨OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
           SmoothCcTensorH1 g p c)‖ ≤
         (Cpt + (CG * CW + Real.sqrt (Module.finrank ℝ E) * Cpt)) * A * B := by
   classical
@@ -627,18 +621,18 @@ private theorem composition_h2_bound_of_embedding_bounds
   let Kslot : ℝ := sd * Cpt
   intro Φ W A B hA hB hΦjet hWjet
   let GΦ : SmoothCcTensor g r (c + 1) :=
-    covGrad (I := I) (M := M) g r c Φ
+    CovariantGradient.covGrad (I := I) (M := M) g r c Φ
   let GW : SmoothCcTensor g p (r + 1) :=
-    covGrad (I := I) (M := M) g p r W
+    CovariantGradient.covGrad (I := I) (M := M) g p r W
   let Y : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
   have hΦsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g r c x
           (Φ.toSection x) ≤ (Cpt * A) ^ 2 := by
     intro x
     calc
       _ ≤ Cpt ^ 2 * (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) := hpt Φ x
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) := hpt Φ x
       _ ≤ Cpt ^ 2 * A ^ 2 :=
         mul_le_mul_of_nonneg_left hΦjet (sq_nonneg Cpt)
       _ = (Cpt * A) ^ 2 := by ring
@@ -646,9 +640,9 @@ private theorem composition_h2_bound_of_embedding_bounds
     have h0 : ‖W‖ ^ 2 ≤ B ^ 2 := by
       calc
         _ ≤ ∑ j ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
           simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-            iteratedCovGrad_zero, iteratedCovGrad_succ]
+            CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ]
           exact le_add_of_nonneg_right (sq_nonneg _)
         _ ≤ B ^ 2 := hWjet
     nlinarith [norm_nonneg W]
@@ -656,22 +650,22 @@ private theorem composition_h2_bound_of_embedding_bounds
     have h0 : ‖GW‖ ^ 2 ≤ B ^ 2 := by
       calc
         _ ≤ ∑ j ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2 := by
           dsimp only [GW]
           simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-            iteratedCovGrad_zero, iteratedCovGrad_succ]
+            CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ]
           exact le_add_of_nonneg_left (sq_nonneg _)
         _ ≤ B ^ 2 := hWjet
     nlinarith [norm_nonneg GW]
   have hGΦsq :
-      ‖GΦ‖ ^ 2 + ‖covGrad (I := I) (M := M) g r (c + 1) GΦ‖ ^ 2 ≤
+      ‖GΦ‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g r (c + 1) GΦ‖ ^ 2 ≤
         A ^ 2 := by
     calc
       _ ≤ ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 := by
         dsimp only [GΦ]
         simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-          iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
+          CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.add_zero]
         nlinarith [sq_nonneg ‖Φ‖]
       _ ≤ A ^ 2 := hΦjet
   have hGΦH1 : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ≤ A := by
@@ -680,9 +674,9 @@ private theorem composition_h2_bound_of_embedding_bounds
       exact hGΦsq
     nlinarith [norm_nonneg (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))]
   have hWsq :
-      ‖W‖ ^ 2 + ‖covGrad (I := I) (M := M) g p r W‖ ^ 2 ≤ B ^ 2 := by
+      ‖W‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g p r W‖ ^ 2 ≤ B ^ 2 := by
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-      iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hWjet
+      CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hWjet
   have hWH1 : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ≤ B := by
     have hsq : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ^ 2 ≤ B ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g p r W]
@@ -706,7 +700,7 @@ private theorem composition_h2_bound_of_embedding_bounds
       _ ≤ CW * B := mul_le_mul_of_nonneg_left hWH1 hCW
   have hslotSup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g (r + 1) (c + 1) x
-          ((slotExtend (I := I) (M := M) g r c Φ).toSection x) ≤
+          ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ).toSection x) ≤
         (sd * (Cpt * A)) ^ 2 := by
     intro x
     rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g r c Φ x]
@@ -733,7 +727,7 @@ private theorem composition_h2_bound_of_embedding_bounds
         mul_le_mul_of_nonneg_left hW0 (mul_nonneg hCpt hA)
       _ = Cpt * A * B := by ring
   have hcross :
-      ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W‖ ≤
+      ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W‖ ≤
         Kcross * A * B := by
     have hp := rs_l6_l3_l2 (I := I) (M := M) g p r (c + 1) GΦ W
     calc
@@ -745,12 +739,12 @@ private theorem composition_h2_bound_of_embedding_bounds
         mul_le_mul hGΦ6' hW3' lpNorm_nonneg (mul_nonneg hCG hA)
       _ = Kcross * A * B := by dsimp only [Kcross]; ring
   have hslot :
-      ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g r c Φ) GW‖ ≤
+      ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) GW‖ ≤
         Kslot * A * B := by
     have hs := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p (r + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g r c Φ) GW
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) GW
       (sd * (Cpt * A))
       (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg hCpt hA)) hslotSup
     calc
@@ -760,32 +754,32 @@ private theorem composition_h2_bound_of_embedding_bounds
           (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg hCpt hA))
       _ = Kslot * A * B := by dsimp only [Kslot, sd]; ring
   have hY1 :
-      ‖covGrad (I := I) (M := M) g p c Y‖ ≤
+      ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ ≤
         (Kcross + Kslot) * A * B := by
-    rw [show covGrad (I := I) (M := M) g p c Y =
-        ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W +
-          ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g r c Φ) GW by
+    rw [show CovariantGradient.covGrad (I := I) (M := M) g p c Y =
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W +
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) GW by
       dsimp only [Y, GΦ, GW]
-      exact covGrad_operatorFieldComposition_eq (I := I) (M := M) g p r c Φ W]
+      exact OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g p r c Φ W]
     calc
-      _ ≤ ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W‖ +
-          ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g r c Φ) GW‖ := norm_add_le _ _
+      _ ≤ ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r (c + 1) GΦ W‖ +
+          ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) GW‖ := norm_add_le _ _
       _ ≤ Kcross * A * B + Kslot * A * B := add_le_add hcross hslot
       _ = (Kcross + Kslot) * A * B := by ring
   have hYH1 : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ≤
-      ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := by
+      ‖Y‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
-        ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
+        ‖Y‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
       h1_norm_sq_jet (I := I) (M := M) g p c Y
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
     rw [hsq]
     nlinarith only [mul_nonneg (norm_nonneg Y)
-      (norm_nonneg (covGrad (I := I) (M := M) g p c Y))]
+      (norm_nonneg (CovariantGradient.covGrad (I := I) (M := M) g p c Y))]
   change ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ≤ _
   calc
-    _ ≤ ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := hYH1
+    _ ≤ ‖Y‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g p c Y‖ := hYH1
     _ ≤ Cpt * A * B + (Kcross + Kslot) * A * B := add_le_add hY0 hY1
     _ = (Cpt + (CG * CW + Real.sqrt (Module.finrank ℝ E) * Cpt)) * A * B := by
       dsimp only [Kcross, Kslot, sd]
@@ -799,17 +793,17 @@ theorem exists_sobolev_norm_comp_le_of_h2_h1
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
         0 ≤ A → 0 ≤ B →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-        ‖(⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+          ‖CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+        ‖(⟨OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
             SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
     exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
       (I := I) (M := M) g r c
-  obtain ⟨CG, hCG, hG6⟩ := h1_lp6_fiber_rs (I := I) (M := M) hDim g r (c + 1)
-  obtain ⟨CW, hCW, hW6⟩ := h1_lp6_fiber_rs (I := I) (M := M) hDim g p r
+  obtain ⟨CG, hCG, hG6⟩ := Tensor.Estimates.Embedding.h1_lp6_fiber_rs (I := I) (M := M) hDim g r (c + 1)
+  obtain ⟨CW, hCW, hW6⟩ := Tensor.Estimates.Embedding.h1_lp6_fiber_rs (I := I) (M := M) hDim g p r
   obtain ⟨CV, hCV, h63⟩ := rsFiber3_le_6 (I := I) (M := M) g p r
   let sd : ℝ := Real.sqrt (Module.finrank ℝ E)
   let Kcross : ℝ := CG * CV * CW
@@ -826,7 +820,7 @@ theorem exists_sobolev_norm_comp_le_of_h2_h1
       riemannianFiberNormSq (I := I) (M := M) g r c x
           (Φ.toSection x) ≤
         Cpt ^ 2 * (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) := by
     intro Φ x
     simpa only [hrange] using hpt Φ x
   have hG6' : ∀ S : SmoothCcTensorH1 g r (c + 1),

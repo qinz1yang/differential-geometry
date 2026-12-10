@@ -48,14 +48,13 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.ODE
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
@@ -69,7 +68,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_exists_gradient_flow_window_open
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ t₁ : ℝ} (h0 : 0 < t₀) (h01 : t₀ < t₁) (h1 : t₁ < T) :
@@ -147,7 +146,7 @@ theorem surfaceFlow_exists_gradient_flow_window_open
 
 omit [CompactSpace M] in
 theorem gradient_flow_window_eq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ c d : ℝ} (hc : 0 < c) (hct : c < t₀) (htd : t₀ < d) (hdT : d < T)
@@ -171,7 +170,7 @@ theorem gradient_flow_window_eq
     exact (hv' s hs x).hasMFDerivWithinAt
 
 theorem surfaceFlow_exists_gradient_flow
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
@@ -282,12 +281,12 @@ theorem surfaceFlow_exists_gradient_flow
     exact hv.congr_of_eventuallyEq (hnhds0 x) (by rw [hψn 0 t₀ ⟨le_rfl, hseq0 0⟩])
 
 def flowExtinctionTime
-    (S : SolutionFamily (I := I) (M := M)) : ℝ :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : ℝ :=
   surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
 
 theorem surfaceFlow_exists_potential_gauge [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
@@ -300,7 +299,7 @@ theorem surfaceFlow_exists_potential_gauge [ConnectedSpace M]
         ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (ψ t x)))) ∧
       ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
             tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t := by

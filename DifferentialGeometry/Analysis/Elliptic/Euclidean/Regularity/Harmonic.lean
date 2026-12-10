@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -30,7 +30,7 @@ private def laplaceCoeff (Ω : Set E) : DeGiorgi.EllipticCoeff d Ω where
     rw [inv_one, one_mul, inv_one, DeGiorgi.matMulE_one, real_inner_self_eq_norm_sq]
 
 private def laplaceForm :
-    NirenbergEuclidean.SmoothEllipticBilinearForm d (Set.univ : Set E) where
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm d (Set.univ : Set E) where
   a := fun _ => 1
   c := fun _ => 0
   symm := by
@@ -65,7 +65,7 @@ theorem memWkp_of_integral_inner_weakGrad_smoothGrad_eq_zero
     {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
     (hweak : ∀ (φ : E → ℝ), DeGiorgi.IsSmoothTestOn Ω φ →
       (∫ x in Ω, inner ℝ (hu.weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0) :
-    MemWkp (d := d) k 2 u V := by
+    Sobolev.Euclidean.MemWkp (d := d) k 2 u V := by
   exact (isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq_zero
     hΩ hu hweak).memWkp k hΩ hV hV_compact hV_sub laplaceForm
       (rho := 1) one_ne_zero (by intros; simp only [laplaceCoeff, laplaceForm, one_mul])
@@ -87,7 +87,7 @@ theorem exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
   exact ⟨v, hv.mono hVΩ,
     huv.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hVΩ le_rfl))⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
 end
 
 noncomputable section
@@ -95,7 +95,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
 
 variable {d : ℕ} {Ω V : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -123,9 +123,9 @@ theorem exists_weakly_harmonic_dirichlet_minimizer_with_component_representative
           (fun x => u x i) =ᵐ[volume.restrict V] v) := by
   let : NeZero d := ⟨by omega⟩
   obtain ⟨u, hu0, hu, hmin, hEuler⟩ :=
-    exists_weakly_harmonic_dirichlet_minimizer hd hΩ hΩb hb
+    Sobolev.Euclidean.exists_weakly_harmonic_dirichlet_minimizer hd hΩ hΩb hb
   refine ⟨u, hu0, hu, hmin, hEuler, fun i => ?_⟩
   exact exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
     hΩ hV_sub (hu i) (hEuler i)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity

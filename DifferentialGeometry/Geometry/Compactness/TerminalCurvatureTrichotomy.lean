@@ -14,12 +14,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Compactness
 
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -27,7 +25,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} 
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 section TerminalNullPlaneDichotomy
 
@@ -44,13 +42,13 @@ theorem hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
     rw [curvatureOperatorPositiveAt_iff_sectional (I := I) (M := M) g x hdim]
     intro a b hgram
     exact hsec x a b
-      (Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+      (Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
         (I := I) (M := M) g x a b (by
-          simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram))
+          simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram))
   · intro hpos x a b hab
     have hgram : 0 < g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2 := by
-      simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using
-        Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+      simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using
+        Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
           (I := I) (M := M) g x a b hab
     exact ((curvatureOperatorPositiveAt_iff_sectional (I := I) (M := M) g x hdim).mp
       (hpos x) a b hgram)
@@ -71,7 +69,7 @@ theorem exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt
   push Not at hplanes
   obtain ⟨a, b, hgram, hnonpos⟩ := hplanes
   refine ⟨x, a, b, ?_, ?_⟩
-  · simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram
+  · simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram
   · have hnonneg' : 0 ≤ metricRm04StandardAt (I := I) (M := M) g x a b b a := by
       have h := mem_algebraicCurvatureOperatorNonnegativeCone.mp (hnonneg x)
         1 (fun _ : Fin 1 => 1) (fun _ : Fin 1 => a) (fun _ : Fin 1 => b)
@@ -81,6 +79,6 @@ theorem exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt
 
 end TerminalNullPlaneDichotomy
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Compactness
 
 end

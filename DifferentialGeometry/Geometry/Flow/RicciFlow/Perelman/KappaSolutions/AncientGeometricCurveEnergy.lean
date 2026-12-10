@@ -32,9 +32,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.Comparison
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -42,7 +41,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance AncientGeometricCurveEnergy.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance AncientGeometricCurveEnergy.instChartedSpaceM : ChartedSpace H F.M := F.charted

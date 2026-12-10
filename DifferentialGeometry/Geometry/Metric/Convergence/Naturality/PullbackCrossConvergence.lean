@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,9 +49,9 @@ theorem metricDerivNormSupOn_pullbackCross_image
     (K : Set M) (p : ℕ) (gk gInf gRef : SmoothRiemannianMetric J N)
     (Phi : M ≃ₘ⟮I, J⟯ N) :
     metricDerivNormSupOn (I := I) K p
-        (Diffeomorph.pullbackMetricCross gk Phi)
-        (Diffeomorph.pullbackMetricCross gInf Phi)
-        (Diffeomorph.pullbackMetricCross gRef Phi) =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gk Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gInf Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gRef Phi) =
       metricDerivNormSupOn (I := J) (Phi '' K) p gk gInf gRef := by
   unfold metricDerivNormSupOn
   apply congrArg sSup
@@ -72,9 +72,9 @@ theorem metricCPConvOn_pullbackCross
     (gInf gRef : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (hconv : MetricCPConvergenceOn (I := J) (Phi '' K) p gSeq gInf gRef) :
     MetricCPConvergenceOn (I := I) K p
-      (fun k => Diffeomorph.pullbackMetricCross (gSeq k) Phi)
-      (Diffeomorph.pullbackMetricCross gInf Phi)
-      (Diffeomorph.pullbackMetricCross gRef Phi) := by
+      (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gSeq k) Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gInf Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gRef Phi) := by
   intro ε hε
   obtain ⟨k₀, hk₀⟩ := hconv ε hε
   refine ⟨k₀, fun k hk => ?_⟩
@@ -86,9 +86,9 @@ theorem metricCInfConvOnCompacts_pullbackCross
     (gInf gRef : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (hconv : MetricCInfConvergenceOnCompacts (I := J) gSeq gInf gRef) :
     MetricCInfConvergenceOnCompacts (I := I)
-      (fun k => Diffeomorph.pullbackMetricCross (gSeq k) Phi)
-      (Diffeomorph.pullbackMetricCross gInf Phi)
-      (Diffeomorph.pullbackMetricCross gRef Phi) := by
+      (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gSeq k) Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gInf Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gRef Phi) := by
   intro K hK p
   exact metricCPConvOn_pullbackCross K p gSeq gInf gRef Phi
     (hconv (Phi '' K) (hK.image Phi.continuous) p)

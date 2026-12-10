@@ -13,14 +13,14 @@ open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Geometry.Metric
 
 noncomputable section
 
 open MeasureTheory Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Integration
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2
 open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -148,8 +148,8 @@ private theorem energy_mix_le
 variable [T2Space M] [CompactSpace M]
 variable [Nonempty M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_wform
     (g : SmoothRiemannianMetric I M) {v : M → ℝ}
     (hv : ContMDiff I 𝓘(ℝ, ℝ) ∞ v)
@@ -514,4 +514,4 @@ theorem exists_pos_wform
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Geometry.Metric

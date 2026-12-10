@@ -12,10 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -24,7 +23,7 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem scaled_endpoint_restrict {P : OrientedThreeStage.{u}} {b s : ℝ}
+private theorem scaled_endpoint_restrict {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q) :
     scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric =
       (scaleMetric Q hQ (A.flow.metric s)).restrictOpen
@@ -33,7 +32,7 @@ private theorem scaled_endpoint_restrict {P : OrientedThreeStage.{u}} {b s : ℝ
   intro x v w
   rfl
 
-private theorem scaled_endpoint_edist {P : OrientedThreeStage.{u}} {b s : ℝ}
+private theorem scaled_endpoint_edist {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q)
     (x y : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x y =
@@ -44,15 +43,15 @@ private theorem scaled_endpoint_edist {P : OrientedThreeStage.{u}} {b s : ℝ}
   rw [A.terminalRegularRegion_eq_univ P]
   exact isClosed_univ
 
-theorem scaled_limitMetric_ball_volume {P : OrientedThreeStage.{u}} {b s : ℝ}
+theorem scaled_limitMetric_ball_volume {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel _
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel _
         (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
         (riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x r) =
-      ballVolume (scaleMetric Q hQ (A.flow.metric s)) x.val r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric Q hQ (A.flow.metric s)) x.val r := by
   rw [scaled_endpoint_restrict]
-  apply riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
+  apply Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
   change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
   rw [A.terminalRegularRegion_eq_univ P]
   exact isClosed_univ
@@ -60,10 +59,10 @@ theorem scaled_limitMetric_ball_volume {P : OrientedThreeStage.{u}} {b s : ℝ}
 theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
-      ∀ {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s)
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s)
         (Q : ℝ) (hQ : 0 < Q)
         (p : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
-        (W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric s) ε C1 C2 p.val),
+        (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (A.flow.metric s) ε C1 C2 p.val),
         W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p.val,
           C2 * metricScalarAt (A.flow.metric s) y <
@@ -75,7 +74,7 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
               ≤ J) →
         ∀ x ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) p S,
-          ENNReal.ofReal (κ * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel _
+          ENNReal.ofReal (κ * a ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel _
             (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
             (riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
               x a) := by

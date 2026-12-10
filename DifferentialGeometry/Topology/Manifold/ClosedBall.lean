@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Manifold IsManifold
 open scoped Manifold Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.Topology.Manifold
 

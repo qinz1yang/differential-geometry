@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,7 +32,7 @@ theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) gBase) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) gBase
   have hmeas :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_le_of_inner_le_on
+    DifferentialGeometry.Geometry.Comparison.Volume.riemannianVolumeMeasure_apply_le_of_inner_le_on
       (I := I) (M := M) gBase g₀ (A := Set.univ) MeasurableSet.univ
       (Q := Λ) (zero_lt_one.trans_le hEq.1) (fun x _ v => (hEq.2 x (Set.mem_univ x) v).2)
   have hne : ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) *
@@ -42,6 +42,6 @@ theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at htoReal
   exact htoReal
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end

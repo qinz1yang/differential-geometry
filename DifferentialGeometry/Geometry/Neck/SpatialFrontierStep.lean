@@ -12,9 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -22,8 +20,8 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p p' : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p p' : M)
           (nk : SpatialNeck g eps p) (nk' : SpatialNeck g eps p')
           (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
@@ -33,7 +31,7 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
           Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => nk'.map (q, a))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
+          (∃ A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -47,7 +45,7 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
           (∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-            (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = nk'.map (η q, a)) ∧

@@ -10,19 +10,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,14 +45,14 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
             g₁.inner y v w = g₀.inner y v w +
               ccTensorBilinSymm (I := I) g₀ P y v w) →
           ∀ {δ : ℝ}, δ ≤ δ₀ → 0 ≤ δ →
-          gFibreOpBound (I := I) (M := M) g₀
+          DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ P) δ →
           ∀ R A : ℝ, 0 ≤ R → 0 ≤ A →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-          ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A →
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M)
                 g₀ g₁ gBase)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
@@ -75,7 +71,7 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
     (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ gBase)
     R A hR hA hP htop
   intro i hi x
-  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
+  simpa only [Parabolic.RicciLinearization.lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₀ gBase (hfix g₀ hEq hjet1 hjet2 hjet3)
       g₁ P htie hδ_le hδ_nonneg hbound i hi x
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 suppress_compilation
 

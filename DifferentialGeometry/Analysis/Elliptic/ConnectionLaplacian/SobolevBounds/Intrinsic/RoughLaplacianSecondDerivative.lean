@@ -7,23 +7,22 @@ public import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
-  fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_eq_sum_componentS_sq
-  riemannianFiberNormSq_sum_le_card_mul tensor0S_uncurry_cons_eval_of_expansion)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply riemannianFiberNormSq_eq_sum_componentS_sq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_sum_le_card_mul)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (tensor0S_uncurry_cons_eval_of_expansion)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -43,7 +42,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem secondCovDeriv_unit_frame_fiberNormSq_le
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s) (x : M)
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (tensorSecondCovDeriv (I := I) g 0 s
@@ -56,7 +55,7 @@ private theorem secondCovDeriv_unit_frame_fiberNormSq_le
   have hunit : g.inner x (smoothOrthoFrame (I := I) g x i x)
       (smoothOrthoFrame (I := I) g x i x) = 1 := by
     simpa using smoothOrthoFrame_orthonormal_at_center (I := I) g x i i
-  refine DifferentialGeometry.TensorMetric.riemannianFiberNormSq_twoSlotContraction_le (I := I) (M := M) g s x
+  refine DifferentialGeometry.Analysis.Normed.Tensor.riemannianFiberNormSq_twoSlotContraction_le (I := I) (M := M) g s x
     ((covGrad (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s S)).toSection x)
     (smoothOrthoFrame (I := I) g x i x) (le_of_eq hunit)
@@ -71,9 +70,9 @@ private theorem secondCovDeriv_unit_frame_fiberNormSq_le
 
 omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLap_fiberNormSq_le_secondCovGrad
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s) (x : M) :
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
+        ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
       ((Module.finrank ℝ E : ℝ)) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x
           ((covGrad (I := I) (M := M) g 0 (s + 1)
@@ -84,12 +83,12 @@ theorem rawConnLap_fiberNormSq_le_secondCovGrad
       ((covGrad (I := I) (M := M) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s S)).toSection x) with hrhs_def
   have hsum :
-      (rawTensorConnLapSmooth (I := I) g 0 s S).toSection x =
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toSection x =
         ∑ i : Fin n,
           tensorSecondCovDeriv (I := I) g 0 s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun y : M => S.toSection y) x := by
-    rw [rawTensorConnLapSmooth_toSection_apply (I := I) (M := M) g 0 s S x]
+    rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) (M := M) g 0 s S x]
     rw [rawTensorConnLap_eq_metricTraceHessian (I := I) g 0 s
       (fun y : M => S.toSection y) x]
     rw [metricTraceHessian_def (I := I) g 0 s (fun y : M => S.toSection y) x]
@@ -150,10 +149,10 @@ omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 1 ≤ K ∧
-      ∀ (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s),
-        Integral.L2.tensorL2Norm (I := I) g 0 s
-            (rawTensorConnLapSmooth (I := I) g 0 s S).toFun ≤
-          K * Integral.L2.tensorL2Norm (I := I) g 0 (s + 1 + 1)
+      ∀ (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s),
+        Integration.L2.Pairing.tensorL2Norm (I := I) g 0 s
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun ≤
+          K * Integration.L2.Pairing.tensorL2Norm (I := I) g 0 (s + 1 + 1)
             (covGrad (I := I) (M := M) g 0 (s + 1)
               (covGrad (I := I) (M := M) g 0 s S)).toFun := by
   classical
@@ -163,11 +162,11 @@ theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
   have hK1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn_pos
   refine ⟨(n : ℝ), hK1, ?_⟩
   intro s S
-  set HH : Integral.L2.SmoothCcTensor g 0 (s + 1 + 1) :=
+  set HH : Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1 + 1) :=
     covGrad (I := I) (M := M) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) with hHH_def
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 s x
-          ((rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
         (n : ℝ) ^ 2 * ∑ _i ∈ Finset.range 1,
           riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x (HH.toSection x) := by
     intro x
@@ -175,16 +174,16 @@ theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
     rw [hHH_def]
     exact rawConnLap_fiberNormSq_le_secondCovGrad (I := I) (M := M) g s S x
   have hpack :
-      ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤
+      ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤
         (n : ℝ) * ∑ _i ∈ Finset.range 1, ‖HH‖ :=
-    tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum (I := I) (M := M) g 1
+    Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum (I := I) (M := M) g 1
       (fun _ => s + 1 + 1) (fun _ => HH)
-      (rawTensorConnLapSmooth (I := I) g 0 s S)
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)
       (n : ℝ) (Nat.cast_nonneg n) hpt
   rw [Finset.sum_const, Finset.card_range, one_nsmul] at hpack
-  rw [Integral.L2.SmoothCcTensor.norm_def (I := I) (M := M)
-    (rawTensorConnLapSmooth (I := I) g 0 s S)] at hpack
-  rw [Integral.L2.SmoothCcTensor.norm_def (I := I) (M := M) HH] at hpack
+  rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M)
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)] at hpack
+  rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M) HH] at hpack
   rw [hHH_def] at hpack
   exact hpack
 

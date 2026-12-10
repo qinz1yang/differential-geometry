@@ -7,7 +7,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -17,19 +16,21 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (scaleMetric_restrictOpen riemannianBallOf_scaleMetric_eq)
 
 universe u
 
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ : ℕ → ℝ}
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
-  {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
+  {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)}
 
 theorem survivor_blocks_scalar_le_at_distance_block
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
@@ -39,7 +40,7 @@ theorem survivor_blocks_scalar_le_at_distance_block
       ∃ (a : Icc (0 : ℝ) (Hs n).horizon) (hat : a ≤ ts n), (a : ℝ) = ts n - τ k / R n ∧
         ∃ f : (j : (Hs n).StageInterval ((Hs n).activeStage a) ((Hs n).activeStage (ts n))) →
             W k n → ((Hs n).stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin (Hs n).eventCount) (hi : (Hs n).activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ (Hs n).activeStage (ts n)), ∀ x : W k n,
@@ -62,9 +63,9 @@ theorem survivor_blocks_scalar_le_at_distance_block
       ∀ x₂ ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
           (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (v : ℝ) = ts n + s / R n →
-      ∀ (tr₁ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+      ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₁)
-        (tr₂ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        (tr₂ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₂),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr₁.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤
@@ -138,6 +139,6 @@ theorem survivor_blocks_scalar_le_at_distance_block
   rw [hscz x, inv_mul_le_iff₀ hR0]
   linarith
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 @[expose] public section
 
 section
@@ -15,9 +17,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open _root_.Bundle Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
@@ -26,7 +28,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
 local instance AncientScalarMonotonicity.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance AncientScalarMonotonicity.instChartedSpaceM : ChartedSpace H F.M := F.charted
@@ -59,7 +61,7 @@ theorem scalar_monotoneOn {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (x
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator t (D.regular_subset ht) y n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   have hcont : ContinuousOn (fun t : ℝ => F.S.scalar t x) (Iic 0) := by
     have hmap : Continuous (fun t : ℝ => (t, x)) := continuous_id.prodMk continuous_const
     have h := F.isSolution.scalarCont.comp hmap.continuousOn
@@ -103,7 +105,7 @@ theorem metric_inner_le_exp_scalar_bound {kappa : ℝ}
         (I := I) (F.S.metric t) x).mpr
       intro n c u w
       have htcar : t ∈ D.carrier := by simpa only [hF.carrier_eq, mem_Iic] using ht0
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator t htcar x n c u w
     have hupper := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
       (F.S.metric t) x hcone w
@@ -136,7 +138,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -146,7 +148,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance ancientScalarTopology : TopologicalSpace F.M := F.topology
 local instance ancientScalarCharted : ChartedSpace H F.M := F.charted
@@ -167,7 +169,7 @@ theorem exists_eventually_scalar_pos_of_ancient
     ∃ x : F.M, ∀ᶠ T in 𝓝[≤] (0 : ℝ), 0 < F.S.scalar T x := by
   obtain ⟨t, ht, x, hx⟩ := hF.notFlat
   have hnonneg : 0 ≤ F.rmNormSq (I := I) t x := by
-    exact DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg
       (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
   have hpos : 0 < F.S.scalar t x :=
     pos_of_mul_pos_right ((Real.sqrt_pos.mpr (lt_of_le_of_ne hnonneg hx.symm)).trans_le

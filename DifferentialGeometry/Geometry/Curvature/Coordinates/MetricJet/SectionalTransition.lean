@@ -10,7 +10,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 theorem coefficientSectional_transition {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
@@ -33,9 +33,9 @@ theorem coefficientRm04_lower_bound_of_pullback {E : Type*} [NormedAddCommGroup 
     (hpull : ∀ y ∈ U, ∀ u v : E, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
     (κ : ℝ)
     (hκ : ∀ z ∈ V, ∀ v u : E,
-      κ * (c z v v * c z u u - (c z v u) ^ 2) ≤ coefficientRm04 c z v u u v) :
+      κ * (c z v v * c z u u - (c z v u) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c z v u u v) :
     ∀ y ∈ U, ∀ v u : E,
-      κ * (b y v v * b y u u - (b y v u) ^ 2) ≤ coefficientRm04 b y v u u v := by
+      κ * (b y v v * b y u u - (b y v u) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v u u v := by
   intro y hy v u
   rw [coefficientRm04_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v,
     hpull y hy v v, hpull y hy u u, hpull y hy v u]
@@ -48,11 +48,11 @@ theorem coefficientSectional_nonneg_of_pullback {E : Type*} [NormedAddCommGroup 
     (hcco : ∀ z ∈ V, IsCoercive (c z)) (hΦ : ContDiffOn ℝ 3 Φ U) (hΦUV : MapsTo Φ U V)
     (hΦinv : ∀ y ∈ U, (fderiv ℝ Φ y).IsInvertible)
     (hpull : ∀ y ∈ U, ∀ u v : E, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
-    (hsign : ∀ z ∈ V, ∀ v u : E, 0 ≤ coefficientRm04 c z v u u v) :
+    (hsign : ∀ z ∈ V, ∀ v u : E, 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c z v u u v) :
     ∀ y ∈ U, ∀ v u : E,
-      0 ≤ coefficientRm04 b y v u u v ∧ 0 ≤ coefficientSectional b y v u := by
+      0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v u u v ∧ 0 ≤ coefficientSectional b y v u := by
   intro y hy v u
-  have h1 : 0 ≤ coefficientRm04 b y v u u v := by
+  have h1 : 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v u u v := by
     rw [coefficientRm04_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v]
     exact hsign (Φ y) (hΦUV hy) (fderiv ℝ Φ y v) (fderiv ℝ Φ y u)
   obtain ⟨C, hC, hCu⟩ := isCoercive_of_pullback hcco hΦUV hΦinv hpull y hy
@@ -61,4 +61,4 @@ theorem coefficientSectional_nonneg_of_pullback {E : Type*} [NormedAddCommGroup 
   exact div_nonneg h1 (bilin_gram_nonneg (symm_of_pullback hcsymm hΦUV hpull y hy)
     (fun w => (mul_nonneg (mul_nonneg hC.le (norm_nonneg w)) (norm_nonneg w)).trans (hCu w)) v u)
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

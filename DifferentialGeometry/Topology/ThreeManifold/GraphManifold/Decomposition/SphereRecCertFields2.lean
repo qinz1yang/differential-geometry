@@ -28,7 +28,7 @@ local instance closedCellDiskIsManifoldArcLoop : IsManifold (𝓡∂ 2) ∞ (Clo
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
@@ -142,7 +142,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {D : DecompositionCertificate W E}
   {c : Fin D.sphereSeamCount} {X : SphereCutCapped W (D.sphereSeam c) E} {DQ : X.Q.Components}
   {i : Fin DQ.count}
 
@@ -367,7 +367,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 

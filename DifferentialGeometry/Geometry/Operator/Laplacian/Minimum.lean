@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -19,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

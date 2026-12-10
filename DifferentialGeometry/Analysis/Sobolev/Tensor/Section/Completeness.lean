@@ -6,11 +6,10 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.HigherOrder
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -18,10 +17,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -151,9 +150,9 @@ theorem secComp_support
     (r s : ℕ) (S : RSTensorSection I M r s) (α : M)
     (P : TensorCompIdx (E := E) r s) :
     tsupport (secChartComp (I := I) (M := M) r s S α P.1 P.2) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
+      Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α := by
   refine closure_minimal ?_
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
   intro y hy
   by_contra hyK
   have hzero : secChartComp (I := I) (M := M) r s S α P.1 P.2 y = 0 := by
@@ -204,9 +203,9 @@ theorem secCompErr_support
     (n : ℕ) (β : M) (Q : TensorCompIdx (E := E) r s) :
     tsupport
         (secCompErr (I := I) (M := M) r s k hp u h_cauchy n β Q) ⊆
-      chartImagePOUTsupport (I := I) (M := M) β := by
+      Approximation.Density.chartImagePOUTsupport (I := I) (M := M) β := by
   refine closure_minimal ?_
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) β).isClosed
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) β).isClosed
   intro y hy
   by_contra hyK
   have hleft : secChartComp (I := I) (M := M) r s (u n).1 β Q.1 Q.2 y = 0 :=

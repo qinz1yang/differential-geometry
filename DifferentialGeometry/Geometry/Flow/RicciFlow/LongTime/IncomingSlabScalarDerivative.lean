@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Histor
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -13,32 +12,30 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
-private theorem exists_heq_of_stage_eq_P6F3 (H : ObservedHistory.{u})
+private theorem exists_heq_of_stage_eq_P6F3 (H : EventData.ObservedHistory.{u})
     {l m : Fin (H.eventCount + 1)} (h : l = m) (x : (H.stage l).Carrier) :
     ∃ z : (H.stage m).Carrier, HEq z x := by
   subst h
   exact ⟨x, HEq.rfl⟩
 
-private theorem scalar_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+private theorem scalar_of_stage_P6F3 (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
     (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x) :
     metricScalarAt (H.stageMetric m v) z = (H.event i).incoming.flow.scalar v x := by
   subst hm
   obtain rfl := eq_of_heq hz
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem deriv_of_stage (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ) (Ctime : ℝ≥0)
     (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x)
     (h : |derivWithin (fun t => metricScalarAt (H.stageMetric m t) z) (Iic v) v| ≤
@@ -47,11 +44,11 @@ theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       Ctime * (H.event i).incoming.flow.scalar v x ^ 2 := by
   subst hm
   obtain rfl := eq_of_heq hz
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount) (x : (H.stage i.castSucc).Carrier)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (x : (H.stage i.castSucc).Carrier)
     (v : Icc (0 : ℝ) H.horizon) (hv1 : H.time i.castSucc < v) (hv2 : (v : ℝ) < H.time i.succ)
     {q : ℝ} (hq : q ≤ (H.event i).incoming.flow.scalar v x)
     (hctl : ∀ zz : (H.stageAt v).Carrier, HEq zz x →
@@ -66,10 +63,10 @@ theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ�
   have hd := hctl'.2 (by rw [hact]; exact hv1) (hv2.trans_le (H.time_le_horizon_at _))
   exact deriv_of_stage H i hact.symm (v : ℝ) Ctime x zz hzz hd
 
-theorem ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt σ).Carrier) (R L : ℝ)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -110,19 +107,19 @@ theorem ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : 
     (fun zz hzz hq4 => hgood v hav hvs (haL.trans hav') zz
       (hstay v hav hvs hav' hvb hact zz hzz) hq4)
 
-theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hderivL_of_hgood {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstayΩ :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -155,7 +152,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
             ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-            ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
+            ∀ (B : Surgery.Topology.BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
               (m : Fin ((Kh k).eventCount + 1)) (hf : first ≤ m) (hm : m ≤ (i k).castSucc)
               (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
               t - T / R k ≤ (v : ℝ) → (v : ℝ) ≤ t → (Kh k).activeStage v = m →
@@ -169,14 +166,14 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
                   ENNReal.ofReal (L k / Real.sqrt (R k))) :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -209,7 +206,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
               ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-              ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
+              ∀ (B : Surgery.Topology.BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
                 (hij : i'.castSucc < (i k).castSucc),
               ∀ v' ∈ Ioo ((Kh k).time i'.castSucc) ((Kh k).time i'.succ), t - T / R k ≤ v' →
@@ -267,7 +264,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact (Kh k).deriv_incoming_of_hgood_stay (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) (i k) z (t - T / R k) t v' hv'.1 (hv'.2.trans ht.2) hwin hv'.2.le
       haA hbσ haL hRv'
-      (hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
+      (hstt (i k).castSucc le_rfl z hz (Surgery.Topology.BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
         (i k).castSucc le_rfl le_rfl)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

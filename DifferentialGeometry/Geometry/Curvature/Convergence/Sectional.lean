@@ -11,13 +11,12 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 noncomputable section
 
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -60,8 +59,8 @@ private theorem riemannOp_restrictOpen_eq
   exact (ne_of_gt hpos) hz
 end Restriction
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedSectionalLimitTopology : TopologicalSpace L.M := L.topology
@@ -121,7 +120,7 @@ variable {Φ}
 omit [NeZero (Module.finrank ℝ E)] in
 theorem pointedRm04_tendsto_of_canonical_metric_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Φ (CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
+      metricSourceConvergesOn (I := I) Φ (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
     (x : L.M) (v w u z : TangentSpace I x) :
     Tendsto (fun k => metricRm04StandardAt (I := I) (X.obj (subseq k)).metric (Φ.map k x)
         (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x w)
@@ -153,15 +152,15 @@ theorem pointedRm04_tendsto_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Φ k := ⟨x, hsource (Set.mem_singleton x)⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Φ k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Φ k))
     (metricSourceTargetDiffeomorph Φ k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Φ k {x}) :=
     metric_source_compact_set_is_compact (I := I) Φ k isCompact_singleton hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Φ k {x}) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) (Set.mem_singleton x)
     exact ht.trans hsup.le
   have hb := metricRm04_difference_le_of_metricDerivNorm_le gU hU xu hd0.le hd1 hdn
@@ -197,7 +196,7 @@ theorem pointedRm04_tendsto_of_canonical_metric_convergence
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_canonical_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Φ (CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
+      metricSourceConvergesOn (I := I) Φ (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
     (hsec : ∀ᶠ k in atTop, ∀ y : L.M, y ∈ Φ.source k →
       metricRm04At (I := I) (X.obj (subseq k)).metric (Φ.map k y) ∈
         tensor04SectionalNonnegativeCone (I := I)) :

@@ -34,13 +34,13 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Lipschitz
 
@@ -55,7 +55,7 @@ variable [RiemannianBundle (fun z : M' => TangentSpace I z)] [IsRiemannianManifo
   [IsContinuousRiemannianBundle E (fun z : M' => TangentSpace I z)]
 
 private theorem abs_mvfderiv_le_of_lipschitzWith_aux (g : SmoothRiemannianMetric I M')
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) {f : M' → ℝ} {L : ℝ}
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) {f : M' → ℝ} {L : ℝ}
     (hL : 0 ≤ L) (hf : LipschitzWith (Real.toNNReal L) f) {z : M'}
     (hfz : MDifferentiableAt I 𝓘(ℝ, ℝ) f z) (X : TangentSpace I z) :
     |mvfderiv I f z X| ≤ L * Real.sqrt (g.inner z X X) := by
@@ -81,20 +81,20 @@ theorem abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g : SmoothRiemannian
   have hcont : IsContinuousRiemannianBundle E (fun y : M' => TangentSpace I y) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   exact @abs_mvfderiv_le_of_lipschitzWith_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ hRB hRM hcont g
-    (isMetricNorm_of_riemannianBundle g) _ _ hL hf _ hfz X
+    (TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ _ hL hf _ hfz X
 
 end Lipschitz
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Metric.Splitting
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Geodesic.Convergence
 
 section PerIndex
 
@@ -126,7 +126,7 @@ theorem sub_le_mvfderiv_comp_of_lipschitzWith (g : SmoothRiemannianMetric I M')
       mvfderiv I f (j z) w + mvfderiv I f (j z) (mfderiv I I (j : N → M') z (a - u)) := by
     rw [hdiff, map_sub]
     ring
-  have hbound := abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hL hf hfz
+  have hbound := DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hL hf hfz
     (mfderiv I I (j : N → M') z (a - u))
   rw [hchain, hlin]
   linarith [neg_abs_le (mvfderiv I f (j z) (mfderiv I I (j : N → M') z (a - u)))]
@@ -343,7 +343,7 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
   have hbound : ∀ Y : TangentSpace I x, |a Y| ≤ (1 + σ + δ) * ‖Y‖ := fun Y => by
     have hchain : a Y = mvfderiv I (η i) (j i x) (mfderiv I I (j i : N → M i) x Y) :=
       mvfderiv_comp_apply x (hsmi x hx) hjd Y
-    have hlip := abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g i) (hmetric i)
+    have hlip := DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g i) (hmetric i)
       (by linarith only [hσ] : (0 : ℝ) ≤ 1 + σ) (hηlip i) (hsmi x hx) (mfderiv I I (j i : N → M i) x Y)
     have hc := hcmpi x hx Y
     have hsq : Real.sqrt ((g i).inner (j i x) (mfderiv I I (j i : N → M i) x Y)
@@ -363,7 +363,7 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
   have hinner : ∀ Y Z : TangentSpace I x, inner ℝ Y Z = G.inner x Y Z := fun Y Z => by
     rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two, hnorm, hnorm,
       hnorm, Real.mul_self_sqrt (hGnn _), Real.mul_self_sqrt (hGnn _), Real.mul_self_sqrt (hGnn _),
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.inner_add_self_eq_finite G x Y Z]
+      DifferentialGeometry.Geometry.Geodesic.Convergence.inner_add_self_eq_finite G x Y Z]
     ring
   have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   have : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ (TangentSpace I x)
@@ -379,7 +379,7 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
   have hAV : 1 - (σ + δ) ≤ inner ℝ A (V x) := by
     rw [hAapp]
     linarith only [hbri x hx]
-  have hsq := DifferentialGeometry.Geometry.Collapse.norm_sub_sq_le_of_inner_ge
+  have hsq := DifferentialGeometry.Geometry.Metric.norm_sub_sq_le_of_inner_ge
     (by simpa only [add_assoc] using hAnorm : ‖A‖ ≤ 1 + (σ + δ)) hV1 hAV
   have hdiff : a X - G.inner x (V x) X = inner ℝ (A - V x) X := by
     rw [inner_sub_left, hAapp, hinner]

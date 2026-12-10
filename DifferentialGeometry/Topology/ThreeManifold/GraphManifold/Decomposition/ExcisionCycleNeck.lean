@@ -128,7 +128,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -137,12 +137,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibredExcisionConnectedData
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CircleFibration (NoCuts.carrier M) ⊤) :
+    (F : Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier M) ⊤) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
         (PlaneLift.{u} × Circle) M.Carrier ∞,
     {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧
     ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-      (G : RawGraphPresentation K),
+      (G : Geometrization.GraphPresentation.RawGraphPresentation K),
       K.kind = .withBoundary ∧
       IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
       range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
@@ -158,7 +158,7 @@ theorem exists_fibredExcisionConnectedData
         ι (G.external.collar i p) =
           φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)) ∧
       ConnectedSpace K.Carrier ∧
-      ∃ Γ : BoundaryTori K 1,
+      ∃ Γ : Geometrization.GraphPresentation.BoundaryTori K 1,
         (∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hcount.symm i)) ∧
         K.model.boundary K.Carrier = Γ.image ∧
         ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -166,7 +166,7 @@ theorem exists_fibredExcisionConnectedData
             φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
   obtain ⟨φ, h3, K, ι, G, hK, hι, hr, hbij, hO, hc, hp, hn, hrad⟩ :=
     exists_fibredExcisionRaw M F
-  let Γ : BoundaryTori K 1 := hn ▸ G.external
+  let Γ : Geometrization.GraphPresentation.BoundaryTori K 1 := hn ▸ G.external
   have hcollar : ∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hn.symm i) :=
     G.external.collar_cast hn
   have hb : K.model.boundary K.Carrier = Γ.image :=
@@ -189,7 +189,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u

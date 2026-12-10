@@ -47,9 +47,9 @@ theorem ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv
       ((zero_lt_one.trans_le hn).ne')).isInvertible_mfderiv_iff.mp (hinv x hx)
   by_cases hn' : n = ∞
   · subst n
-    exact DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty
+    exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty
       hU hf hinv'
-  · exact DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn hn hn'
+  · exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn hn hn'
       hU hf hinv'
 
 end Real

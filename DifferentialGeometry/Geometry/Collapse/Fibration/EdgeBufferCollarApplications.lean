@@ -12,15 +12,13 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem preSplit_parameter_bounds (P : LocalChartFamilySplitParameters) :
     1 ≤ P.Δ ∧ P.μ ≤ 1 / 10 ^ 8 ∧ P.τ ≤ 1 / 10 ^ 8 ∧ 100 * P.Δ * P.Λ ≤ 1 / 10 ^ 8 ∧

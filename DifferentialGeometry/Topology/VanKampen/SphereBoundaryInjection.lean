@@ -43,7 +43,7 @@ theorem exists_outward_collar_of_two_spherical_boundaries
     (he₁ : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₁)
     (hfront : frontier K = range e₀ ∪ range e₁)
     (hd : Disjoint (range e₀) (range e₁)) :
-    ∃ c : ThreeManifold.TwoSidedCollar (Sum.elim e₀ e₁),
+    ∃ c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Sum.elim e₀ e₁),
       ∀ p : (SphereTwo ⊕ SphereTwo) × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0 := by
   obtain ⟨c₀⟩ := exists_smoothTwoSidedCollar_of_smoothSphereEmbedding e₀ he₀
   obtain ⟨c₁⟩ := exists_smoothTwoSidedCollar_of_smoothSphereEmbedding e₁ he₁

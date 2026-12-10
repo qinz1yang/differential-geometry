@@ -11,13 +11,12 @@ open DifferentialGeometry.SmoothRiemannianMetric
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,18 +38,18 @@ theorem norm_inverseMetricSharpFib_g0Flat_le
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ) (hδ : metricCauchySchwarzBound (I := I) g₀ h δ)
     (x : M) (v : TangentSpace I x) :
     Real.sqrt (g₀.inner x
-        (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v))
-        (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)))
+        (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x v))
+        (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x v)))
       ≤ (1 / (1 - δ)) * Real.sqrt (g₀.inner x v v) := by
   have hcoeff : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hsplit :
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)
-        = metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v + v := by
-    rw [metricComparisonDifferenceEndomorphism_apply, sub_add_cancel]
+      inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x v)
+        = DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v + v := by
+    rw [DifferentialGeometry.Geometry.Metric.metricComparisonDifferenceEndomorphism_apply, sub_add_cancel]
   rw [hsplit]
-  set Dv : TangentSpace I x := metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v with hDv
+  set Dv : TangentSpace I x := DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v with hDv
   have htri := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x Dv v
-  have hdiff := sqrt_inner_metricComparisonDifferenceEndomorphism_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v
+  have hdiff := DifferentialGeometry.Geometry.Metric.sqrt_inner_metricComparisonDifferenceEndomorphism_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v
   rw [← hDv] at hdiff
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _

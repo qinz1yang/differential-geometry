@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequence
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,7 +16,6 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -67,7 +66,7 @@ theorem hbound_of_eventSlabs (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : �
         C * metricScalarAt (K.toHistory.stageMetric m v) (A.point m h1 h2) ^ 2 := by
     intro m hm h1 h2 htm hqm
     subst hm
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
     exact hslab e (Fin.castSucc_lt_last e) _ v ⟨htm, hv2⟩ hqm
   exact hgen _ he _ _ htv hq
 
@@ -106,12 +105,12 @@ theorem exists_historyTrace_of_prefix (K : RetainedCoreHistory.{u}) (j : Fin K.e
     exact Fin.ext rfl
   let B1 := K.backwardPointTraceOfPrefix j.castSucc Btr
   let B2 := B1.restrictFirst hfn hnl
-  obtain ⟨A, hA⟩ := exists_trace_transport (K.toHistory.activeStage_mono hvs) z' hl
+  obtain ⟨A, hA⟩ := LongTime.exists_trace_transport (K.toHistory.activeStage_mono hvs) z' hl
     hz'.symm B2
   refine ⟨z', A, hz', ?_⟩
   have e1 := hA (K.toHistory.activeStage v') (K.toHistory.activeStage_mono le_rfl) hnl
     (K.toHistory.activeStage_mono hvs)
-  exact (heq_of_eq e1).trans (ofPrefix_point_heq K j.castSucc Btr i.castSucc hf
+  exact (heq_of_eq e1).trans (LongTime.ofPrefix_point_heq K j.castSucc Btr i.castSucc hf
     (Fin.le_last _) _ (by rw [hvact]; rfl) (hfn.trans (K.toHistory.activeStage_mono le_rfl)) hnl)
 
 theorem scalar_gt_of_slabs_prefix (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
@@ -150,7 +149,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem stay_cstar_prefix_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stay_cstar_prefix_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
@@ -204,12 +203,12 @@ theorem stay_cstar_prefix_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       GeometricCutoffRecord K.toHistory e p) (hT₀v : T₀K ≤ (v' : ℝ))
     (hcanK : ∀ (e : Fin K.eventCount) (he : T₀K ≤ K.time e.succ) b,
       ((recordsK e he).static b).hasCanonicalWindow)
-    (hacc : p.modelAccuracy ≤ 1 / 2) (hDm : StandardCap.transitionEnd + 10 < p.modelRadius)
+    (hacc : p.modelAccuracy ≤ 1 / 2) (hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < p.modelRadius)
     (hncK : ∀ (e : Fin K.eventCount) (he : T₀K ≤ K.time e.succ)
       (w : (K.toHistory.stage e.succ).Carrier),
       (∀ b, metricScalarAt (K.toHistory.event e).outputMetric w <
         ((recordsK e he).static b).neck.scale / 2) →
-      ¬ ∃ (b : (K.toHistory.event e).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      ¬ ∃ (b : (K.toHistory.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         w = ((recordsK e he).static b).window x ∧ ‖x.val‖ < p.modelRadius)
     (hscaleK : ∀ (e : Fin K.eventCount) (he : T₀K ≤ K.time e.succ) b,
       (v' : ℝ) < K.toHistory.time e.succ → e.succ ≤ K.toHistory.activeStage σ →
@@ -275,15 +274,15 @@ theorem stay_cstar_prefix_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     rw [K.scalar_of_incoming j hact.symm σ z z'' hz'', div_mul_cancel₀ _ hR0.ne']
   have hQb : max (max ((K.toHistory.event j).incoming.flow.scalar σ z / R) Cg) 1 ≤ Qb :=
     le_of_eq hQbdef.symm
-  exact ObservedHistory.stay_cstar_prefix_of_firstExit hC2 hCg K j hjt htj rfl haT hsmall
+  exact EventData.ObservedHistory.stay_cstar_prefix_of_firstExit hC2 hCg K j hjt htj rfl haT hsmall
     hclock seedTrace ha₀ hpin hσT has y yG hyG L hR hgood i first hf z hz Btr v' hv1 hv2 hav hvs
     haL hRa hQbdef hTdef hguard hℓ hKℓ hℓr hKr hKC hℓρ hρL le_rfl rec' hOld' hcan' hacc hDm
-    (fun z'' hz'' A => ObservedHistory.hprotC_of_ceiling_guarded K.toHistory haT hsmall
+    (fun z'' hz'' A => EventData.ObservedHistory.hprotC_of_ceiling_guarded K.toHistory haT hsmall
       hclock seedTrace hσT has y L hR hL0 hgood hQb hstep hav hvs hσlast haL hdepth (hzc z'' hz'')
       A rec' hDm (fun e he w hw => hncK e (hT₀v.trans he) w hw)
       (fun e he b hve he4 => hscaleK e (hT₀v.trans he) b hve he4)) hdσ hnum
 
-theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -370,7 +369,7 @@ theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
             (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.exists_hnc_of_records.{u}
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -388,7 +387,7 @@ theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
   filter_upwards [hL.eventually_ge_atTop (max (max (4 * localPropagationRadius C2')
     (2 * (Rad + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2)) 1), hwin 1 one_pos,
     hT₀ (max B 1), hsepρ (max B 1) (by positivity),
-    hnat.eventually_gt_atTop (StandardCap.transitionEnd + 10), hnat.eventually_ge_atTop 9,
+    hnat.eventually_gt_atTop (DifferentialGeometry.Geometry.Neck.transitionEnd + 10), hnat.eventually_ge_atTop 9,
     hnat.eventually_ge_atTop (6 / r ^ 2 + 1),
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually
       (ge_mem_nhds (lt_min hε₀ (by norm_num : (0 : ℝ) < 1 / 2)))]
@@ -489,7 +488,7 @@ theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
       have hT₀v : T₀ n ≤ (v' : ℝ) := hT₀n.trans (show (σ n : ℝ) - max B 1 / R n ≤ v by
         rw [hσ n]; exact hBR)
       have hacc1 : (p n).modelAccuracy ≤ min ε₀ (1 / 2) := (hacc n).trans hacn
-      have hDm' : StandardCap.transitionEnd + 10 < (p n).modelRadius := by
+      have hDm' : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius := by
         linarith only [hrad n, hTEn]
       have hncK := hnc0 (H := (K n).toHistory) (q := p n) (T₀ := T₀ n) (recordsK n)
         (hacc1.trans (min_le_left _ _)) (le_trans (by omega) (hord n)) (hcanK n)
@@ -521,17 +520,17 @@ theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
         linarith only [this, hRa n]
       have hz' := hz
       rw [← hRn n] at hz'
-      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (Qb := Qb) (R := R n)
+      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := LongTime.cstar_numerics (Qb := Qb) (R := R n)
         (Rad := Rad) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith only [hL4])
         (by linarith only [hL5])
       have hTeq : T / R n = 1 / (2 * max (Ctime' : ℝ) 1) / Qb / R n := by rw [hTdef]
       rw [← hTeq] at hnum
-      have hstay := stay_cstar_prefix_sepRho hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
+      have hstay := EventData.ObservedHistory.stay_cstar_prefix_sepRho hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
         (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (yG n)
         (hyG n) (L n) hR0 (hgood n) i first hf z hz' Btr v' hv.1 hv.2 hav hvs hLv hRa' hQbdef hTdef
         hguard hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans hav') (hOldX n) (recordsK n) hT₀v
         (hcanK n) (hacc1.trans (min_le_right _ _)) hDm' hncK hscaleK hL0 (hdσ n) hnum
-      exact ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n)
+      exact EventData.ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n)
         (has n) (seedTrace n) (y n) (R n) (L n) (hgood n) i
         (Btr.point i.castSucc hf (Fin.le_last _)) v' hav hvs hv.1 hv.2 hLv hstay hq
 

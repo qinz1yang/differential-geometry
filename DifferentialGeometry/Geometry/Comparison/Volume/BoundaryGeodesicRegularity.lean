@@ -20,9 +20,9 @@ noncomputable section
 
 open Bundle Filter Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 private theorem local_ode_smooth {E : Type*} [ambientNorm : NormedAddCommGroup E]
     [ambientSpace : NormedSpace ℝ E] {f : ℝ → E} {v : E → E} {t : ℝ}
@@ -84,4 +84,4 @@ theorem ambient_geodesic_smooth (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
   have hbase := (contMDiff_proj (TangentSpace 𝓘(ℝ, E))).contMDiffAt.comp t hfs
   simpa only [Function.comp_def, hproj] using hbase
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -4,25 +4,21 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.Laplacian
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -47,14 +43,14 @@ noncomputable def covGradRoughLapTraceDiscrepancy
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
         (rawTensorConnLapSmooth (I := I) g 0 3
           (covGrad (I := I) (M := M) g 0 2 T₀)).toSection x)
-        (unitZeroSec (I := I) (M := M) x)) w -
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w -
     (∑ i : Fin (Module.finrank ℝ E),
         (tensorCov (I := I) g 0 2).toFun
           (covApply (tensorCov (I := I) g 0 2) (smoothOrthoFrame (I := I) g x i)
             (covApply (tensorCov (I := I) g 0 2)
               (smoothExtensionTangent (I := I) x w) (fun y : M => T₀.toSection y))) x
           (smoothOrthoFrame (I := I) g x i x))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -66,14 +62,14 @@ lemma covGradRoughLapTraceDiscrepancy_def
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
             (rawTensorConnLapSmooth (I := I) g 0 3
               (covGrad (I := I) (M := M) g 0 2 T₀)).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) w -
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w -
         (∑ i : Fin (Module.finrank ℝ E),
             (tensorCov (I := I) g 0 2).toFun
               (covApply (tensorCov (I := I) g 0 2) (smoothOrthoFrame (I := I) g x i)
                 (covApply (tensorCov (I := I) g 0 2)
                   (smoothExtensionTangent (I := I) x w) (fun y : M => T₀.toSection y))) x
               (smoothOrthoFrame (I := I) g x i x))
-          (unitZeroSec (I := I) (M := M) x) := rfl
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := rfl
 
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual
@@ -82,12 +78,12 @@ theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual
     tensor0SCurry (I := I) (M := M) 2 x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
           (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) w =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w =
       covGradRoughLapTraceDiscrepancy (I := I) (M := M) g T₀ x w +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorThirdOrderCurvatureDefect (I := I) g 0 2 (smoothExtensionTangent (I := I) x w)
             (fun y : M => T₀.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x) -
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
         covGradRoughLapMovingFrameResidual (I := I) (M := M) g T₀ x w := by
   have hdef : (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x =
       (rawTensorConnLapSmooth (I := I) g 0 3
@@ -109,14 +105,14 @@ noncomputable def covGradRoughLapTraceDiscrepancyCovariantTensor
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s T₀)).toSection x)
-        (unitZeroSec (I := I) (M := M) x)) w -
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w -
     (∑ i : Fin (Module.finrank ℝ E),
         (tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
             (covApply (tensorCov (I := I) g 0 s)
               (smoothExtensionTangent (I := I) x w) (fun y : M => T₀.toSection y))) x
           (smoothOrthoFrame (I := I) g x i x))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -128,14 +124,14 @@ lemma covGradRoughLapTraceDiscrepancy_gen_def
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
               (covGrad (I := I) (M := M) g 0 s T₀)).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) w -
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w -
         (∑ i : Fin (Module.finrank ℝ E),
             (tensorCov (I := I) g 0 s).toFun
               (covApply (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
                 (covApply (tensorCov (I := I) g 0 s)
                   (smoothExtensionTangent (I := I) x w) (fun y : M => T₀.toSection y))) x
               (smoothOrthoFrame (I := I) g x i x))
-          (unitZeroSec (I := I) (M := M) x) := rfl
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := rfl
 
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariantTensor
@@ -144,12 +140,12 @@ theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariant
     tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s T₀).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) w =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w =
       covGradRoughLapTraceDiscrepancyCovariantTensor (I := I) (M := M) g s T₀ x w +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           tensorThirdOrderCurvatureDefect (I := I) g 0 s (smoothExtensionTangent (I := I) x w)
             (fun y : M => T₀.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x) -
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) -
         covGradRoughLapMovingFrameResidualCovariantTensor (I := I) (M := M) g s T₀ x w := by
   have hdef : (covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s T₀).toSection x =
       (rawTensorConnLapSmooth (I := I) g 0 (s + 1)

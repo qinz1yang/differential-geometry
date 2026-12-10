@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
 
 @[expose] public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 open DifferentialGeometry
 noncomputable section
 
@@ -28,4 +28,4 @@ theorem euclideanThree_buffer :
     (R := 3) (S := 4) (by norm_num)
 
 end
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Scaling

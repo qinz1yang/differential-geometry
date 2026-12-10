@@ -62,8 +62,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry

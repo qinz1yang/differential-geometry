@@ -484,8 +484,8 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] in
 private theorem coveringIncidenceIndex
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {y : _} (hy : y ∈ q) :
-    incidenceIndex (coveringOrientationVertexOrder (K := K) (p := p)) q y =
-      incidenceIndex (linearOrderOfSTO WellOrderingRel)
+    Homology.incidenceIndex (coveringOrientationVertexOrder (K := K) (p := p)) q y =
+      Homology.incidenceIndex (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y) := by
   let r := coveringOrientationVertexOrder (K := K) (p := p)
   have hinj := coveringBaseVertex_injective_on_geometricFace hq
@@ -508,9 +508,9 @@ private theorem coveringIncidenceIndex
       apply Finset.mem_image.mpr
       refine ⟨x, Finset.mem_filter.mpr ⟨hx, ?_⟩, rfl⟩
       exact (coveringOrientationVertexOrder_lt_iff_of_mem_face hq hx hy).mpr hz'.2
-  change incidenceIndex r q y = incidenceIndex (linearOrderOfSTO WellOrderingRel)
+  change Homology.incidenceIndex r q y = Homology.incidenceIndex (linearOrderOfSTO WellOrderingRel)
     (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y)
-  unfold incidenceIndex
+  unfold Homology.incidenceIndex
   change (q.filter fun x => @LT.lt _ r.toLT x y).card =
     ((q.image (coveringBaseVertex K p)).filter
       fun z => @LT.lt E (linearOrderOfSTO WellOrderingRel).toLT z
@@ -528,8 +528,8 @@ theorem coveringSimplexBoundaryCoefficient
     {q f : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) (hfq : f ⊆ q)
     (hcard : f.card + 1 = q.card) :
-    simplexBoundaryCoefficient (coveringOrientationVertexOrder (K := K) (p := p)) q f =
-      simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+    Homology.simplexBoundaryCoefficient (coveringOrientationVertexOrder (K := K) (p := p)) q f =
+      Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) := by
   obtain ⟨y, hyf, hqy⟩ := Finset.exists_eq_insert_iff.mpr ⟨hfq, hcard⟩
   have hyq : y ∈ q := hqy ▸ Finset.mem_insert_self y f
@@ -565,17 +565,17 @@ theorem coveringSimplexBoundaryCoefficient
               (Finset.mem_coe.mpr hxq) (Finset.mem_coe.mpr hyq) hbase)
       _ = f.image (coveringBaseVertex K p) := by rw [herase]
   calc
-    simplexBoundaryCoefficient r q f = simplexBoundaryCoefficient r q fCover := by rw [hfCover]
-    _ = incidenceSign r q y := simplexBoundaryCoefficient_erase r hyq
-    _ = incidenceSign (linearOrderOfSTO WellOrderingRel)
+    Homology.simplexBoundaryCoefficient r q f = Homology.simplexBoundaryCoefficient r q fCover := by rw [hfCover]
+    _ = Homology.incidenceSign r q y := Homology.simplexBoundaryCoefficient_erase r hyq
+    _ = Homology.incidenceSign (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p))
         (coveringBaseVertex K p y) := by
-      rw [incidenceSign, incidenceSign, coveringIncidenceIndex hq hyq]
-    _ = simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+      rw [Homology.incidenceSign, Homology.incidenceSign, coveringIncidenceIndex hq hyq]
+    _ = Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) fBase :=
-      (simplexBoundaryCoefficient_erase (linearOrderOfSTO WellOrderingRel)
+      (Homology.simplexBoundaryCoefficient_erase (linearOrderOfSTO WellOrderingRel)
         (Finset.mem_image_of_mem _ hyq)).symm
-    _ = simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+    _ = Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p))
         (f.image (coveringBaseVertex K p)) := by rw [hfBase]
 
@@ -905,9 +905,9 @@ noncomputable def orientationCocycleCoveringOrientation
         calc
           _ = orientationSheetSign u.1.2 *
               (localSubdivisionOrientationSign o (coveringVertex.base u) qB *
-                  simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) qB fB +
+                  Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) qB fB +
                 localSubdivisionOrientationSign o (coveringVertex.base u) rB *
-                  simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) rB fB) := by ring
+                  Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) rB fB) := by ring
           _ = 0 := by rw [hcancel, mul_zero]
 
 open Classical in
@@ -994,10 +994,10 @@ theorem IsOrientable.coveringComplex {n : ℕ} (hp : IsCoveringMap p)
           rw [← heq, hpair]
           omega
         have hcoh : o.sign (q.image (coveringBaseVertex K p)) *
-              simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+              Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
                 (q.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) +
             o.sign (w.image (coveringBaseVertex K p)) *
-              simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+              Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
                 (w.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) = 0 := by
           have hzero := o.coherent (f.image (coveringBaseVertex K p)) hfB hfBcard hnotone'
           rw [orientedBoundary_eq_sum_faceCofaces, ← heq, Finset.sum_pair hqwB] at hzero

@@ -31,7 +31,7 @@ theorem singularAugmentation_coefficient_naturality :
 
 def augmentedSingularChainCoefficientMap :
     augmentedSingularChainComplex R X ⟶ augmentedSingularChainComplex S X :=
-  DifferentialGeometry.ChainComplex.augmentMap
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap
     (d_singularAugmentation R X) (d_singularAugmentation S X)
     (((singularChainComplexFunctor (ModuleCat.{u} k)).map φ).app X) φ
     (singularAugmentation_coefficient_naturality φ X)

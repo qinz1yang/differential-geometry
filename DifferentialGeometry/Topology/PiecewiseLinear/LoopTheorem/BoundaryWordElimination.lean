@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Embedded
 
 public section
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
+namespace DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem
 
 variable {G : Type*} [Group G]
 
@@ -117,4 +117,4 @@ theorem exists_descends_and_not_conjugacyClassMeets {α : Type*} {N : Subgroup G
     (fun hm => hw ((hmk w).mpr hm))
   exact ⟨c, hc, fun hmeet => hcn ((hmk (word c)).mp hmeet)⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
+end DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem

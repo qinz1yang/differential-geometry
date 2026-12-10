@@ -79,7 +79,7 @@ theorem exists_pullback_quadratic_weak_limit_comparison
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
     {γ : freeLoop M} (τ : ℕ → C(loopCircle, loopCircle))
-    (hτ : ∀ n, IsWeaklyMonotoneOnce (τ n))
+    (hτ : ∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n))
     (u v : ℕ → ℂ → F) (Ku Kv : ℕ → ℝ≥0)
     (hu : ∀ n, LipschitzWith (Ku n) (u n)) (hv : ∀ n, LipschitzWith (Kv n) (v n))
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb1 : b ≤ 1)

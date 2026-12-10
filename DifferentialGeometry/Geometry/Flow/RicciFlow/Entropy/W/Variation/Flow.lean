@@ -21,10 +21,9 @@ namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Metric.Volume
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -42,26 +41,26 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem revGram_smooth
-    {D : RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) (T : Real) {U : Set Real}
     (hU : Set.MapsTo (fun r : Real => T - r) U D.regular)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          ((reverseFamily (I := I) (M := M) (flowG (I := I) S) T).metric p.1)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+          ((reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric p.1)
           x₀ p.2 i j)
       (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let e := trivializationAt E (TangentSpace I) x₀
   change ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
     (fun p : Real × M =>
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        ((reverseFamily (I := I) (M := M) (flowG (I := I) S) T).metric p.1)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+        ((reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric p.1)
         x₀ p.2 i j) (U ×ˢ e.baseSet)
   have hframe :
-      IsLocalFrameOn I E ∞ (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
-    e.isLocalFrameOn_localFrame_baseSet I ∞ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      IsLocalFrameOn I E ∞ (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) e.baseSet :=
+    e.isLocalFrameOn_localFrame_baseSet I ∞ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
   have hrev : ContMDiff (𝓘(Real, Real).prod I) (𝓘(Real, Real).prod I) ∞
       (fun p : Real × M => (T - p.1, p.2)) :=
     (contMDiff_const.sub contMDiff_fst).prodMk contMDiff_snd
@@ -72,24 +71,24 @@ theorem revGram_smooth
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       ((fun q : Real × M =>
         (S.metric q.1).inner q.2
-          (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i q.2)
-          (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j q.2)) ∘
+          (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i q.2)
+          (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j q.2)) ∘
         fun p : Real × M => (T - p.1, p.2)) (U ×ˢ e.baseSet) :=
     (hS.smoothMetric.frameCompSmooth
-      (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j).comp hrev.contMDiffOn hmap
+      (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) hframe i j).comp hrev.contMDiffOn hmap
   refine hcomp.congr ?_
   intro p hp
   have hx : p.2 ∈ e.baseSet := hp.2
-  simp only [Function.comp_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, reverse_metric]
-  rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx,
-    e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx]
+  simp only [Function.comp_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, reverse_metric]
+  rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx,
+    e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
   have hbasis (k : Fin (Module.finrank Real E)) :
-      e.basisAt (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx k = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k p.2 := by
-    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      e.basisAt (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx k = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k p.2 := by
+    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
     rw [Module.Basis.map_apply]
-    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
   rw [hbasis i, hbasis j]
-  have hmetric : (flowG (I := I) S).metric (T - p.1) =
+  have hmetric : (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric (T - p.1) =
       S.metric (T - p.1) := by
     rfl
   rw [hmetric]
@@ -105,16 +104,16 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem revTrace_eq
-    {D : RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) (T s : Real)
     (hs : T - s ∈ D.regular) (x : M) :
     traceTimeDerivMetricAt (I := I)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) s x =
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T) s x =
         (2 : Real) * S.scalar (T - s) x := by
   classical
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
-  let Ric : RicciTensorField (I := I) (M := M) Real := fun r y X Y =>
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
+  let Ric : DifferentialGeometry.Geometry.Metric.Family.RicciTensorField (I := I) (M := M) Real := fun r y X Y =>
     -S.ricciAt (T - r) y (vec2 (I := I) X Y)
   let scalar : Real → M → Real := fun r y => -S.scalar (T - r) y
   have hsub : HasDerivAt (fun r : Real => T - r) (-1) s := by
@@ -124,7 +123,7 @@ theorem revTrace_eq
       rfl
     rw [hfun] at h
     simpa only [zero_sub] using h
-  have hEq : MetricVariationEquationDerivAt (I := I) G Ric s := by
+  have hEq : DifferentialGeometry.Geometry.Metric.Family.MetricVariationEquationDerivAt (I := I) G Ric s := by
     intro y X Y
     have hcomp := (metricDerivAt (I := I) S hS ⟨T - s, hs⟩ y X Y).comp s hsub
     have hfun : ((fun r : Real => (S.metric r).inner y X Y) ∘
@@ -140,26 +139,26 @@ theorem revTrace_eq
     intro y
     have hy : y ∈ (trivializationAt E (TangentSpace I) y).baseSet :=
       mem_baseSet_trivializationAt E (TangentSpace I) y
-    have hinv : MetricInverseInBasis (I := I) (G.metric s) y
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) y hy)
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (G.metric s) y
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) y hy)
         (fun i j => chartInvGramMatrix (I := I) (G.metric s) y y i j) := by
       exact chartInvGram_inverse (I := I) (G.metric s) y hy
     have htrace := metricTracePair0SAt_eq_sum_basis
-      (I := I) (G.metric s) (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) y hy)
+      (I := I) (G.metric s) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) y hy)
       (fun i j => chartInvGramMatrix (I := I) (G.metric s) y y i j)
       hinv (S.ricciAt (T - s) y)
     change -S.scalar (T - s) y =
       ∑ i : Fin (Module.finrank Real E),
         ∑ j : Fin (Module.finrank Real E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric s) y y)⁻¹) i j *
+          ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric s) y y)⁻¹) i j *
             (-S.ricciAt (T - s) y
-              (vec2 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y i y)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y j y)))
+              (vec2 (I := I) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y i y)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y j y)))
     rw [S.scalar_apply]
     change -metricTracePair0SAt (I := I) (G.metric s)
       (S.ricciAt (T - s) y) = _
     rw [htrace]
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_neg_distrib]
@@ -190,20 +189,20 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem revScalar_time
     [I.Boundaryless]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T s : Real) (hs : T - s ∈ D.regular) (x : M) :
     HasDerivAt
       (fun r : Real => S.scalar (T - r) x)
-      (-(laplacianAt (I := I)
-            (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) s
+      (-(Family.laplacianAt (I := I)
+            (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T) s
             (S.scalar (T - s)) x +
           2 * normSq0S (I := I)
             ((reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) T).metric s)
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
             x 2 (S.ricci (T - s) x))) s := by
-  let G := flowG (I := I) S
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S
   have hbase :=
     (scalarEvolution_of_isSolution (I := I) S hS G
       (fun _ => rfl) (fun _ => rfl) ⟨T - s, hs⟩ x).hasDerivAt
@@ -217,16 +216,16 @@ theorem revScalar_time
     simpa only [zero_sub] using h
   have hcomp := hbase.comp s hsub
   have hderiv :
-      (laplacianAt (I := I) G (T - s) (S.scalar (T - s)) x +
+      (Family.laplacianAt (I := I) G (T - s) (S.scalar (T - s)) x +
           2 * normSq0S (I := I) (S.metric (T - s)) x 2
             (S.ricci (T - s) x)) * (-1) =
-        -(laplacianAt (I := I)
+        -(Family.laplacianAt (I := I)
               (reverseFamily (I := I) (M := M) G T) s
               (S.scalar (T - s)) x +
             2 * normSq0S (I := I)
               ((reverseFamily (I := I) (M := M) G T).metric s)
               x 2 (S.ricci (T - s) x)) := by
-    simp only [laplacianAt, reverseFamily, G, flowG]
+    simp only [Family.laplacianAt, reverseFamily, G, DifferentialGeometry.Geometry.Metric.Family.flowG]
     ring
   have h := hcomp.congr_deriv hderiv
   have hfun : ((fun r : Real => S.scalar r x) ∘ fun r : Real => T - r) =
@@ -239,12 +238,12 @@ theorem revScalar_time
 omit [SigmaCompactSpace M] in
 theorem revGradSq_time
     [I.Boundaryless]
-    {D Dr : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) V u)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T) V u)
     (hpos : ∀ t : Real, t ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
       ∀ y : M, 0 < u t y)
     {s : Real} (hs : s ∈ Dr.regular) (hspos : 0 < s)
@@ -252,59 +251,59 @@ theorem revGradSq_time
     HasDerivAt
       (fun r : Real =>
         ((reverseFamily (I := I) (M := M)
-          (flowG (I := I) S) T).metric r).inner x
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric r).inner x
           (gradientFun (I := I)
             ((reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) T).metric r)
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric r)
             (perelmanPotential n r (u r)) x)
           (gradientFun (I := I)
             ((reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) T).metric r)
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric r)
             (perelmanPotential n r (u r)) x))
       ((-2 : Real) * S.ricciAt (T - s) x
           (vec2
             (gradientFun (I := I)
               ((reverseFamily (I := I) (M := M)
-                (flowG (I := I) S) T).metric s)
+                (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
               (perelmanPotential n s (u s)) x)
             (gradientFun (I := I)
               ((reverseFamily (I := I) (M := M)
-                (flowG (I := I) S) T).metric s)
+                (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
               (perelmanPotential n s (u s)) x)) +
         2 * ((reverseFamily (I := I) (M := M)
-          (flowG (I := I) S) T).metric s).inner x
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s).inner x
           (gradientFun (I := I)
             ((reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) T).metric s)
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
             (fun y : M =>
-              laplacianAt (I := I)
+              Family.laplacianAt (I := I)
                   (reverseFamily (I := I) (M := M)
-                    (flowG (I := I) S) T) s
+                    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T) s
                   (perelmanPotential n s (u s)) y -
                 ((reverseFamily (I := I) (M := M)
-                  (flowG (I := I) S) T).metric s).inner y
+                  (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s).inner y
                   (gradientFun (I := I)
                     ((reverseFamily (I := I) (M := M)
-                      (flowG (I := I) S) T).metric s)
+                      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
                     (perelmanPotential n s (u s)) y)
                   (gradientFun (I := I)
                     ((reverseFamily (I := I) (M := M)
-                      (flowG (I := I) S) T).metric s)
+                      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
                     (perelmanPotential n s (u s)) y) -
                 V s y - (n : Real) / (2 * s)) x)
           (gradientFun (I := I)
             ((reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) T).metric s)
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s)
             (perelmanPotential n s (u s)) x)) s := by
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
   let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
   let ft : M -> Real := fun y =>
-    laplacianAt (I := I) G s (f s) y -
+    Family.laplacianAt (I := I) G s (f s) y -
       (G.metric s).inner y
         (gradientFun (I := I) (G.metric s) (f s) y)
         (gradientFun (I := I) (G.metric s) (f s) y) -
       V s y - (n : Real) / (2 * s)
-  let Q : Tensor0SSpace 2 I x := -S.ricciAt (T - s) x
+  let Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x := -S.ricciAt (T - s) x
   have hsub : HasDerivAt (fun r : Real => T - r) (-1) s := by
     have h := (hasDerivAt_const (x := s) (c := T)).sub (hasDerivAt_id (x := s))
     have hfun : (fun _ : Real => T) - id = fun r : Real => T - r := by

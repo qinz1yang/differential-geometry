@@ -26,21 +26,20 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -104,7 +103,7 @@ private theorem edgeVertical_anchor {A : Set M} {p x a : M} {Q : M → WithLp 2 
   exact ⟨by simpa only [mul_assoc] using hbx,
     by simpa only [mul_assoc] using hba, hanchorH, hxa⟩
 
-private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : TensorInner.Tangent.IsMetricNorm g)
     {A : Set M} {p y a : M} {Δ τ κ : ℝ}
     (hΔ : 1000000 ≤ Δ) (hτ : 0 ≤ τ) (hτ1 : τ ≤ 1 / 10000)
     (hypdist : dist y p < 16 * Δ) (hyA : Δ / 25 ≤ infDist y A)
@@ -129,7 +128,7 @@ private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : Is
     linarith only [hypdist, hΔpos, hΔ, hτΔ, hyA', hℓhi]
   have hwa : intrinsicGeodesic g hEnorm y w (dist y a) = a := by
     simpa only [Metric.infDist_singleton, Set.mem_singleton_iff] using hw.2
-  have hhinge := Geodesic.one_add_inner_le_of_nearest_direction g hEnorm hk hsec' hAy hℓ hR
+  have hhinge := Hinge.one_add_inner_le_of_nearest_direction g hEnorm hk hsec' hAy hℓ hR
     hv.1 hv.2 hw.1 hwa
   have hcosh : Real.cosh (k * (infDist y A + dist y a)) ≤ 2 := by
     have hnon : 0 ≤ k * (infDist y A + dist y a) := by positivity
@@ -170,7 +169,7 @@ private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : Is
   rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
   exact Real.sqrt_le_sqrt hpair
 
-theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : TensorInner.Tangent.IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {p x a : M} {Q : M → WithLp 2 (ℝ × ℝ)}
     {F ρ : M → ℝ} {Δ τ κ ε μ ι : ℝ} {Λ : ℝ≥0}
     (hΔ : 1000000 ≤ Δ) (hτ : 0 ≤ τ) (hτ1 : τ ≤ 1 / 10000)
@@ -242,9 +241,9 @@ theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : Is
       (abs_le.mp hanchorH).1, mul_nonneg hτ hΔpos.le]
   have hAy : 0 < infDist y A := by linarith
   have hℓ : 0 < dist y a := by linarith
-  let : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  let : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   obtain ⟨z, hzA, hzdist⟩ := hA.exists_infDist_eq_dist ⟨p, hpA⟩ y
-  obtain ⟨v, hv1, hvend⟩ := soul_unit_minimizing_initial g hEnorm y z (by rw [← hzdist]; exact hAy)
+  obtain ⟨v, hv1, hvend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm y z (by rw [← hzdist]; exact hAy)
   have hv : v ∈ minimizingDirectionsTo g hEnorm A y := by
     refine ⟨hv1, ?_⟩
     rw [hzdist, hvend]
@@ -302,4 +301,4 @@ theorem edgeRescaled_gradient_norm (g : SmoothRiemannianMetric I M)
   congr 1
   field_simp
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

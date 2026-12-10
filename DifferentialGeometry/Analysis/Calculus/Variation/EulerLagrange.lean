@@ -16,7 +16,7 @@ noncomputable section
 
 open Filter MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 variable {X : Type*}
 variable [NormedAddCommGroup X] [InnerProductSpace Real X] [CompleteSpace X]
@@ -24,30 +24,30 @@ variable {T : Real}
 
 theorem timeOp_inner_comm
     (A : Real → X →L[Real] X)
-    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (hA : AEStronglyMeasurable A (Parabolic.TimeSobolev.timeMeasure T))
     (C : NNReal)
-    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : Real))
-    (hself : ∀ᵐ t ∂timeMeasure T, IsSelfAdjoint (A t))
-    (u v : timeL2 X T) :
-    inner Real (timeOp A hA C hC u) v =
-      inner Real u (timeOp A hA C hC v) := by
+    (hC : ∀ᵐ t ∂Parabolic.TimeSobolev.timeMeasure T, ‖A t‖ ≤ (C : Real))
+    (hself : ∀ᵐ t ∂Parabolic.TimeSobolev.timeMeasure T, IsSelfAdjoint (A t))
+    (u v : Parabolic.TimeSobolev.timeL2 X T) :
+    inner Real (Parabolic.TimeSobolev.timeOp A hA C hC u) v =
+      inner Real u (Parabolic.TimeSobolev.timeOp A hA C hC v) := by
   rw [L2.inner_def, L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [timeOp_apply_ae A hA C hC u,
-    timeOp_apply_ae A hA C hC v, hself] with t hu hv ht
+  filter_upwards [Parabolic.TimeSobolev.timeOp_apply_ae A hA C hC u,
+    Parabolic.TimeSobolev.timeOp_apply_ae A hA C hC v, hself] with t hu hv ht
   rw [hu, hv]
   exact ht.isSymmetric (u t) (v t)
 
 theorem timeQuad_line
     (A : Real → X →L[Real] X)
-    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (hA : AEStronglyMeasurable A (Parabolic.TimeSobolev.timeMeasure T))
     (C : NNReal)
-    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : Real))
-    (hself : ∀ᵐ t ∂timeMeasure T, IsSelfAdjoint (A t))
-    (u v : timeL2 X T) :
-    HasDerivAt (fun c : Real ↦ timeQuad A hA C hC (u + c • v))
-      (2 * inner Real (timeOp A hA C hC u) v) 0 := by
-  let L : timeL2 X T →L[Real] timeL2 X T := timeOp A hA C hC
+    (hC : ∀ᵐ t ∂Parabolic.TimeSobolev.timeMeasure T, ‖A t‖ ≤ (C : Real))
+    (hself : ∀ᵐ t ∂Parabolic.TimeSobolev.timeMeasure T, IsSelfAdjoint (A t))
+    (u v : Parabolic.TimeSobolev.timeL2 X T) :
+    HasDerivAt (fun c : Real ↦ Parabolic.TimeSobolev.timeQuad A hA C hC (u + c • v))
+      (2 * inner Real (Parabolic.TimeSobolev.timeOp A hA C hC u) v) 0 := by
+  let L : Parabolic.TimeSobolev.timeL2 X T →L[Real] Parabolic.TimeSobolev.timeL2 X T := Parabolic.TimeSobolev.timeOp A hA C hC
   have huv : HasDerivAt (fun c : Real ↦ u + c • v) v 0 := by
     simpa only [id_eq, one_smul, zero_smul, add_zero] using
       ((hasDerivAt_id (0 : Real)).smul_const v).const_add u
@@ -59,7 +59,7 @@ theorem timeQuad_line
       inner Real (L v) u = inner Real u (L v) := (real_inner_comm (L v) u).symm
       _ = inner Real (L u) v := by
         simpa only [L] using (timeOp_inner_comm A hA C hC hself u v).symm
-  simpa only [timeQuad, L, zero_smul, add_zero, hsymm, two_mul] using hinner
+  simpa only [Parabolic.TimeSobolev.timeQuad, L, zero_smul, add_zero, hsymm, two_mul] using hinner
 
 theorem coeffForce_apply
     (DB : X →L[Real] (X →L[Real] X)) (p w : X) :
@@ -79,7 +79,7 @@ variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace Real Y]
 
 theorem intervalIntegrable_coeffLineLag
     {L : Real} (hL : 0 ≤ L) (B : Real → Y → Y →L[Real] Y)
-    (u v : timeH1 Y L) (C : NNReal)
+    (u v : Parabolic.TimeSobolev.timeH1 Y L) (C : NNReal)
     (hcont : ContinuousOn
       (fun q : Real × Real ↦ B q.2 (u.toFun q.2 + q.1 • v.toFun q.2))
       (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
@@ -91,31 +91,31 @@ theorem intervalIntegrable_coeffLineLag
           (B r ((u + c • v).toFun r) ((u + c • v).deriv r))
           ((u + c • v).deriv r)) volume 0 L := by
   intro c hc
-  let wc : timeH1 Y L := u + c • v
+  let wc : Parabolic.TimeSobolev.timeH1 Y L := u + c • v
   have hAc : ContinuousOn
       (fun r ↦ B r (u.toFun r + c • v.toFun r)) (Icc (0 : Real) L) :=
     hcont.comp (continuousOn_const.prodMk continuousOn_id)
       (fun r hr ↦ ⟨hc, hr⟩)
   have hAcMeas : AEStronglyMeasurable (fun r ↦ B r (wc.toFun r))
-      (timeMeasure L) := by
+      (Parabolic.TimeSobolev.timeMeasure L) := by
     have heq : EqOn (fun r ↦ B r (u.toFun r + c • v.toFun r))
         (fun r ↦ B r (wc.toFun r)) (Icc (0 : Real) L) := by
       intro r hr
-      simp only [wc, timeH1.toFun_add u (c • v) hr,
-        timeH1.toFun_smul c v hr]
-    simpa only [timeMeasure] using
+      simp only [wc, Parabolic.TimeSobolev.timeH1.toFun_add u (c • v) hr,
+        Parabolic.TimeSobolev.timeH1.toFun_smul c v hr]
+    simpa only [Parabolic.TimeSobolev.timeMeasure] using
       (hAc.congr heq.symm).aestronglyMeasurable measurableSet_Icc
-  have hAcb : ∀ᵐ r ∂timeMeasure L, ‖B r (wc.toFun r)‖ ≤ (C : Real) := by
+  have hAcb : ∀ᵐ r ∂Parabolic.TimeSobolev.timeMeasure L, ‖B r (wc.toFun r)‖ ≤ (C : Real) := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    simp only [wc, timeH1.toFun_add u (c • v) hr,
-      timeH1.toFun_smul c v hr]
+    simp only [wc, Parabolic.TimeSobolev.timeH1.toFun_add u (c • v) hr,
+      Parabolic.TimeSobolev.timeH1.toFun_smul c v hr]
     exact hbound (c, r) ⟨hc, hr⟩
-  exact timeQuad_int (fun r ↦ B r (wc.toFun r))
+  exact Parabolic.TimeSobolev.timeQuad_int (fun r ↦ B r (wc.toFun r))
     hAcMeas C hAcb hL wc.deriv
 
 theorem eventually_aestronglyMeasurable_coeffLineLag
     {L : Real} (hL : 0 ≤ L) (B : Real → Y → Y →L[Real] Y)
-    (u v : timeH1 Y L)
+    (u v : Parabolic.TimeSobolev.timeH1 Y L)
     (hcont : ContinuousOn
       (fun q : Real × Real ↦ B q.2 (u.toFun q.2 + q.1 • v.toFun q.2))
       (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L)) :
@@ -128,11 +128,11 @@ theorem eventually_aestronglyMeasurable_coeffLineLag
     hcont.comp (continuousOn_const.prodMk continuousOn_id)
       (fun r hr ↦ ⟨hc, hr⟩)
   have hAcMeas : AEStronglyMeasurable
-      (fun r ↦ B r (u.toFun r + c • v.toFun r)) (timeMeasure L) := by
-    simpa only [timeMeasure] using
+      (fun r ↦ B r (u.toFun r + c • v.toFun r)) (Parabolic.TimeSobolev.timeMeasure L) := by
+    simpa only [Parabolic.TimeSobolev.timeMeasure] using
       hAc.aestronglyMeasurable measurableSet_Icc
   have hpMeas : AEStronglyMeasurable
-      (fun r ↦ u.deriv r + c • v.deriv r) (timeMeasure L) :=
+      (fun r ↦ u.deriv r + c • v.deriv r) (Parabolic.TimeSobolev.timeMeasure L) :=
     (Lp.aestronglyMeasurable u.deriv).add
       ((Lp.aestronglyMeasurable v.deriv).const_smul c)
   have heval : Continuous (fun q : (Y →L[Real] Y) × Y ↦ q.1 q.2) := by
@@ -143,16 +143,16 @@ theorem eventually_aestronglyMeasurable_coeffLineLag
     (AEStronglyMeasurable.prodMk
       (heval.comp_aestronglyMeasurable
         (AEStronglyMeasurable.prodMk hAcMeas hpMeas)) hpMeas)
-  simp only [timeMeasure] at hm
+  simp only [Parabolic.TimeSobolev.timeMeasure] at hm
   rw [uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc]
   refine hm.congr (Eventually.of_forall fun r ↦ ?_)
   rfl
 
 end CoeffLineIntegrability
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
-namespace DifferentialGeometry.Analysis.Calculus.Variations
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -237,13 +237,13 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt
     (hP : ∀ v : timeH1 X T,
       HasDerivAt (fun c : Real ↦ P (u + c • v)) (inner Real F v.toFunL2) 0)
     (hmin : IsLocalMinOn (fun w => timeQuad A hA C hC w.deriv + P w)
-      (sameTimeEnds u) u)
+      (EulerLagrange.sameTimeEnds u) u)
     (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0) :
     2 * inner Real (timeOp A hA C hC u.deriv) v.deriv +
       inner Real F v.toFunL2 = 0 := by
   let line : Real → timeH1 X T := fun c ↦ u + c • v
   have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
+  have hmaps : univ ⊆ line ⁻¹' EulerLagrange.sameTimeEnds u := by
     intro c _
     constructor
     · simp only [line, timeH1.initial_add, timeH1.initial_smul, hv0, smul_zero,
@@ -256,7 +256,7 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt
     rw [← isLocalMinOn_univ_iff]
     have hmin' : IsLocalMinOn
         (fun w => timeQuad A hA C hC w.deriv + P w)
-        (sameTimeEnds u) (line 0) := by
+        (EulerLagrange.sameTimeEnds u) (line 0) := by
       simpa only [hline0] using hmin
     exact hmin'.comp_continuousOn hmaps
       (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
@@ -265,7 +265,7 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt
       (fun c : Real => timeQuad A hA C hC ((u + c • v).deriv))
       (2 * inner Real (timeOp A hA C hC u.deriv) v.deriv) 0 := by
     simpa only [timeH1.deriv_add, timeH1.deriv_smul] using
-      timeQuad_line A hA C hC hself u.deriv v.deriv
+      EulerLagrange.timeQuad_line A hA C hC hself u.deriv v.deriv
   have hpot := hP v
   have henergy : HasDerivAt
       (fun c : Real => timeQuad A hA C hC ((u + c • v).deriv) + P (u + c • v))
@@ -286,7 +286,7 @@ theorem weak_eulerLagrange_of_isLocalMin
     (P : timeH1 X T → Real) (u : timeH1 X T) (F : timeL2 X T)
     (hP : HasFDerivAt P ((innerSL Real F).comp (timeH1.toTimeL2 X T)) u)
     (hmin : IsLocalMinOn (fun w => timeQuad A hA C hC w.deriv + P w)
-      (sameTimeEnds u) u)
+      (EulerLagrange.sameTimeEnds u) u)
     (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0) :
     2 * inner Real (timeOp A hA C hC u.deriv) v.deriv +
       inner Real F v.toFunL2 = 0 := by
@@ -316,13 +316,13 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
       HasDerivAt (fun c : Real ↦ P (u + c • v))
         (∫ t in (0 : Real)..T, inner Real (f t) (v.toFun t)) 0)
     (hmin : IsLocalMinOn (fun w => timeQuad A hA C hC w.deriv + P w)
-      (sameTimeEnds u) u)
+      (EulerLagrange.sameTimeEnds u) u)
     (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0) :
     2 * inner Real (timeOp A hA C hC u.deriv) v.deriv +
       ∫ t in Icc (0 : Real) T, inner Real (f t) (v.toFun t) = 0 := by
   let line : Real → timeH1 X T := fun c ↦ u + c • v
   have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
+  have hmaps : univ ⊆ line ⁻¹' EulerLagrange.sameTimeEnds u := by
     intro c _
     constructor
     · simp only [line, timeH1.initial_add, timeH1.initial_smul, hv0, smul_zero,
@@ -335,7 +335,7 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
     rw [← isLocalMinOn_univ_iff]
     have hmin' : IsLocalMinOn
         (fun w => timeQuad A hA C hC w.deriv + P w)
-        (sameTimeEnds u) (line 0) := by
+        (EulerLagrange.sameTimeEnds u) (line 0) := by
       simpa only [hline0] using hmin
     exact hmin'.comp_continuousOn hmaps
       (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
@@ -344,7 +344,7 @@ theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
       (fun c : Real => timeQuad A hA C hC ((u + c • v).deriv))
       (2 * inner Real (timeOp A hA C hC u.deriv) v.deriv) 0 := by
     simpa only [timeH1.deriv_add, timeH1.deriv_smul] using
-      timeQuad_line A hA C hC hself u.deriv v.deriv
+      EulerLagrange.timeQuad_line A hA C hC hself u.deriv v.deriv
   have hpot := hP v
   have henergy : HasDerivAt
       (fun c : Real => timeQuad A hA C hC ((u + c • v).deriv) + P (u + c • v))
@@ -370,24 +370,24 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
     (hGcont : Continuous (fun p : Real × X ↦ G p.1 p.2))
     (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0)
     (r : Real) (hr : 0 < r)
-    (hcoeff : HasDerivAt (fun c : Real ↦ timeCoeffAction B (u + c • (r • v)))
-      (∫ t in (0 : Real)..T, coeffLineDeriv B DB u (r • v) 0 t) 0)
+    (hcoeff : HasDerivAt (fun c : Real ↦ EulerLagrange.timeCoeffAction B (u + c • (r • v)))
+      (∫ t in (0 : Real)..T, EulerLagrange.coeffLineDeriv B DB u (r • v) 0 t) 0)
     (hcoeffInt : IntervalIntegrable
-      (fun t : Real ↦ coeffLineDeriv B DB u (r • v) 0 t) volume 0 T)
+      (fun t : Real ↦ EulerLagrange.coeffLineDeriv B DB u (r • v) 0 t) volume 0 T)
     (hpot : HasDerivAt
       (fun c : Real ↦ ∫ t in (0 : Real)..T, V t ((u + c • (r • v)).toFun t))
       (∫ t in (0 : Real)..T, inner Real (G t (u.toFun t)) ((r • v).toFun t)) 0)
     (hmin : IsLocalMinOn
-      (fun w => timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
-      (sameTimeEnds u) u) :
+      (fun w => EulerLagrange.timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
+      (EulerLagrange.sameTimeEnds u) u) :
     let F : Real → X := fun t ↦
-      coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t)
+      EulerLagrange.coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t)
     IntegrableOn F (Icc (0 : Real) T) volume ∧
       2 * inner Real (timeOp (fun t ↦ B t (u.toFun t)) hA C hC u.deriv) v.deriv +
         ∫ t in Icc (0 : Real) T, inner Real (F t) (v.toFun t) = 0 := by
   dsimp only
   let A : Real → X →L[Real] X := fun t ↦ B t (u.toFun t)
-  let Fc : Real → X := fun t ↦ coeffForce (DB t (u.toFun t)) (u.deriv t)
+  let Fc : Real → X := fun t ↦ EulerLagrange.coeffForce (DB t (u.toFun t)) (u.deriv t)
   let Fp : Real → X := fun t ↦ G t (u.toFun t)
   let F : Real → X := fun t ↦ Fc t + Fp t
   have hFcMeas : AEStronglyMeasurable Fc (timeMeasure T) := by
@@ -395,18 +395,18 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
         (fun t ↦ (DB t (u.toFun t), u.deriv t)) (timeMeasure T) :=
       hDBm.prodMk (Lp.aestronglyMeasurable u.deriv)
     have hc : Continuous (fun q : (X →L[Real] (X →L[Real] X)) × X ↦
-        coeffForce q.1 q.2) := by
-      unfold coeffForce
+        EulerLagrange.coeffForce q.1 q.2) := by
+      unfold EulerLagrange.coeffForce
       fun_prop
     simpa only [Fc] using hc.comp_aestronglyMeasurable hp
   have hsq : Integrable (fun t ↦ ‖u.deriv t‖ ^ 2) (timeMeasure T) :=
     (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable u.deriv)).mp
       (Lp.memLp u.deriv)
   have hcoeffForce_norm : ∀ (DB : X →L[Real] (X →L[Real] X)) (p : X),
-      ‖coeffForce DB p‖ ≤ ‖DB‖ * ‖p‖ ^ 2 := by
+      ‖EulerLagrange.coeffForce DB p‖ ≤ ‖DB‖ * ‖p‖ ^ 2 := by
     intro DB p
     rw [← (InnerProductSpace.toDual Real X).norm_map]
-    simp only [coeffForce, (InnerProductSpace.toDual Real X).apply_symm_apply]
+    simp only [EulerLagrange.coeffForce, (InnerProductSpace.toDual Real X).apply_symm_apply]
     refine ContinuousLinearMap.opNorm_le_bound _
       (mul_nonneg (norm_nonneg DB) (sq_nonneg ‖p‖)) ?_
     intro w
@@ -446,7 +446,7 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
     rw [timeH1.toFun_smul r v ⟨hT.le, le_rfl⟩, hvT, smul_zero]
   let line : Real → timeH1 X T := fun c ↦ u + c • w
   have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
+  have hmaps : univ ⊆ line ⁻¹' EulerLagrange.sameTimeEnds u := by
     intro c _
     constructor
     · simp only [line, timeH1.initial_add, timeH1.initial_smul, hw0, smul_zero,
@@ -455,12 +455,12 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
       rw [timeH1.toFun_add u (c • w) ⟨hT.le, le_rfl⟩,
         timeH1.toFun_smul c w ⟨hT.le, le_rfl⟩, hwT, smul_zero, add_zero]
   have hscalar : IsLocalMin
-      (fun c : Real => timeCoeffAction B (u + c • w) +
+      (fun c : Real => EulerLagrange.timeCoeffAction B (u + c • w) +
         ∫ t in (0 : Real)..T, V t ((u + c • w).toFun t)) 0 := by
     rw [← isLocalMinOn_univ_iff]
     have hmin' : IsLocalMinOn
-        (fun w => timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
-        (sameTimeEnds u) (line 0) := by
+        (fun w => EulerLagrange.timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
+        (EulerLagrange.sameTimeEnds u) (line 0) := by
       simpa only [hline0] using hmin
     exact hmin'.comp_continuousOn hmaps
       (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
@@ -468,9 +468,9 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
   have hcoeff0 := hcoeff
   have hpot0 := hpot
   have henergy : HasDerivAt
-      (fun c : Real => timeCoeffAction B (u + c • w) +
+      (fun c : Real => EulerLagrange.timeCoeffAction B (u + c • w) +
         ∫ t in (0 : Real)..T, V t ((u + c • w).toFun t))
-      ((∫ t in (0 : Real)..T, coeffLineDeriv B DB u w 0 t) +
+      ((∫ t in (0 : Real)..T, EulerLagrange.coeffLineDeriv B DB u w 0 t) +
         ∫ t in (0 : Real)..T, inner Real (Fp t) (w.toFun t)) 0 := by
     have h := hcoeff0.add hpot0
     convert h using 1
@@ -503,17 +503,17 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
           2 * inner Real (A t (u.deriv t)) (w.deriv t)) volume 0 T := by
       refine hd.congr ?_
       intro t _
-      simp only [coeffLineDeriv, Fc, A, w, zero_smul, add_zero]
+      simp only [EulerLagrange.coeffLineDeriv, Fc, A, w, zero_smul, add_zero]
     simpa only [add_sub_cancel_right] using hsum.sub hmomPair
   have hsplit :
-      (∫ t in (0 : Real)..T, coeffLineDeriv B DB u w 0 t) =
+      (∫ t in (0 : Real)..T, EulerLagrange.coeffLineDeriv B DB u w 0 t) =
         (∫ t in (0 : Real)..T, inner Real (Fc t) (w.toFun t)) +
           ∫ t in (0 : Real)..T,
             2 * inner Real (A t (u.deriv t)) (w.deriv t) := by
     rw [← intervalIntegral.integral_add hFcPair hmomPair]
     apply intervalIntegral.integral_congr
     intro t _
-    simp only [coeffLineDeriv, Fc, A, zero_smul, add_zero]
+    simp only [EulerLagrange.coeffLineDeriv, Fc, A, zero_smul, add_zero]
   rw [hsplit] at hzero
   have hmom :
       2 * inner Real (timeOp A hA C hC u.deriv) w.deriv =
@@ -551,6 +551,6 @@ theorem weak_eulerLagrange_of_isLocalMin_coefficientPotential
   rw [hforceScale] at hscaled
   nlinarith [hr]
 
-end DifferentialGeometry.Analysis.Calculus.Variations
+end DifferentialGeometry.Analysis.Calculus.Variation
 
 end

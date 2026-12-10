@@ -79,7 +79,7 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     exact laplacian_euclidean_complex hF2
   have hflat : scalarCurv g₀ q = 0 := by
     rw [← metricScalar_eq_scal]
-    rw [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
+    rw [DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen
       (DifferentialGeometry.euclideanMetric (E := ℂ)) N q]
     exact metricScalarAt_euclideanMetric_complex q
   have hlog : ContDiffAt ℝ 2 (fun p => Real.log (lam p)) q :=
@@ -90,7 +90,7 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     have h := InnerProductSpace.laplacian_smul (1 / 2 : ℝ) hlog
     exact h
   have hlap' : laplacian (leviCivitaConnection g₀) g₀ (⇑u) q = Laplacian.laplacian F q := hlap
-  rw [hmetric, Curvature.scalarCurv_conformalMetric_of_finrank_eq_two g₀ u hn q, hflat]
+  rw [hmetric, DifferentialGeometry.Geometry.Metric.Conformal.scalarCurv_conformalMetric_of_finrank_eq_two g₀ u hn q, hflat]
   rw [show laplacian (leviCivitaConnection g₀) g₀ (⇑u) q =
     laplacian (leviCivitaConnection g₀) g₀ (⇑u) q from rfl]
   rw [hlap', hFlog]

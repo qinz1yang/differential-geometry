@@ -9,14 +9,14 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b : ℝ} {N : ℕ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} {N : ℕ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in
@@ -103,4 +103,4 @@ theorem exists_smoothOn_and_isRampOn (p : M) (g : ℝ → SmoothRiemannianMetric
     ∃ c : ProductCurve M, c.SmoothOn (I := I) {a} ∧ c.IsRampOn g lambda {a} :=
   ⟨verticalRamp p, verticalRamp_smoothOn p a, verticalRamp_isRampOn p g a lambda hlambda⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

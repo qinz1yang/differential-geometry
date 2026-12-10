@@ -14,10 +14,10 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix ENNReal
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+
+
+
 
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -62,7 +62,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : HasCompactSupport X)
     (hX_int : tsupport X ⊆ I.interior M) (t : ℝ) :
-    ∫ x, tangentSectionAction (I := I) X f x
+    ∫ x, DirectionalDerivative.tangentSectionAction (I := I) X f x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
@@ -78,8 +78,8 @@ theorem integral_tangentSectionAction_mul_add_eq_neg_with_boundary_family
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : HasCompactSupport X)
     (hX_int : tsupport X ⊆ I.interior M) (t : ℝ) :
-    ∫ x, (tangentSectionAction (I := I) X f x * h x +
-            f x * tangentSectionAction (I := I) X h x)
+    ∫ x, (DirectionalDerivative.tangentSectionAction (I := I) X f x * h x +
+            f x * DirectionalDerivative.tangentSectionAction (I := I) X h x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * h x * divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
@@ -98,7 +98,7 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary_family
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
-  exact integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
+  exact GradientLaplacian.integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
     (I := I) (g_fam t) hf hh hf_int hh_int hh_support
 
 theorem integral_smul_laplacian_sub_eq_zero_with_boundary_family
@@ -111,12 +111,12 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary_family
     ∫ x, (f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x -
             h x * ΔGWithBoundary (I := I) (g_fam t) hf hf_int x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) = 0 := by
-  exact integral_smul_laplacian_sub_eq_zero_with_boundary
+  exact GradientLaplacian.integral_smul_laplacian_sub_eq_zero_with_boundary
     (I := I) (g_fam t) hf hh hf_int hh_int
 
 section StokesGlobal
 
-variable [hI : HasSmoothBoundary E H I]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 
 theorem stokes_compact_family
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -125,9 +125,9 @@ theorem stokes_compact_family
     ∫ x, divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        chartWeightedDivergenceIntegral (I := I) (g_fam t) α X
-          ((chartAtlasPOU I M) α) := by
-  exact stokes_compact (I := I) (g_fam t) X
+        BoundaryContribution.chartWeightedDivergenceIntegral (I := I) (g_fam t) α X
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M) α) := by
+  exact BoundaryContribution.stokes_compact (I := I) (g_fam t) X
 
 theorem integral_divergence_with_boundary_eq_boundaryFaceSum_family
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -135,8 +135,8 @@ theorem integral_divergence_with_boundary_eq_boundaryFaceSum_family
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (t : ℝ) :
     ∫ x, divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
-      boundaryFaceSum (I := I) (g_fam t) X := by
-  exact integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) (g_fam t) X
+      BoundaryContribution.boundaryFaceSum (I := I) (g_fam t) X := by
+  exact BoundaryContribution.integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) (g_fam t) X
 
 theorem green_first_with_boundary_family
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -149,10 +149,10 @@ theorem green_first_with_boundary_family
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) +
       ∫ x, f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
-      boundaryFaceSum (I := I) (g_fam t)
+      BoundaryContribution.boundaryFaceSum (I := I) (g_fam t)
         (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) (g_fam t) hh hh_int)) := by
-  exact green_first_with_boundary (I := I) (g_fam t) hf hh hh_int
+  exact BoundaryContribution.green_first_with_boundary (I := I) (g_fam t) hf hh hh_int
 
 theorem green_second_with_boundary_family
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -164,17 +164,17 @@ theorem green_second_with_boundary_family
     ∫ x, (f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x -
             h x * ΔGWithBoundary (I := I) (g_fam t) hf hf_int x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
-      boundaryFaceSum (I := I) (g_fam t)
+      BoundaryContribution.boundaryFaceSum (I := I) (g_fam t)
         (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) (g_fam t) hh hh_int)) -
-      boundaryFaceSum (I := I) (g_fam t)
+      BoundaryContribution.boundaryFaceSum (I := I) (g_fam t)
         (Geometry.Connection.sectionSmul (I := I) h hh
           (gradGWithBoundarySection (I := I) (g_fam t) hf hf_int)) := by
-  exact green_second_with_boundary (I := I) (g_fam t) hf hh hf_int hh_int
+  exact BoundaryContribution.green_second_with_boundary (I := I) (g_fam t) hf hh hf_int hh_int
 
 end StokesGlobal
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

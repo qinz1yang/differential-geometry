@@ -37,7 +37,7 @@ noncomputable section
 
 open Set Function Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.VectorField
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
@@ -56,15 +56,15 @@ def collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
 
 theorem contMDiffOn_collarPush_aux {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
-    (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcB : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cB)
     {ret : F → BoundaryManifold (𝓡∂ (n + 1)) B} {U : Set F}
-    (hret : ContMDiffOn 𝓘(ℝ, F) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
+    (hret : ContMDiffOn 𝓘(ℝ, F) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
     {X : A → F × ℝ} {m : ℕ∞} {s : Set A} (hX : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, F × ℝ) m X s)
     (hXU : ∀ x ∈ s, (X x).1 ∈ U) (hX2 : ∀ x ∈ s, (X x).2 ∈ Icc 0 aB) :
     ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) m
       (fun x => cB (ret (X x).1, projIcc 0 aB (Fact.out : (0 : ℝ) < aB).le (X x).2)) s := by
-  have h1 : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) m
+  have h1 : ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) m
       (fun x => ret (X x).1) s :=
     (hret.of_le (by exact_mod_cast le_top)).comp (contDiff_fst.contMDiff.comp_contMDiffOn hX) hXU
   have h2 : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ 1) m
@@ -74,10 +74,10 @@ theorem contMDiffOn_collarPush_aux {aB : ℝ} [Fact ((0 : ℝ) < aB)]
 
 theorem contMDiff_collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
-    (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcB : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cB)
     {ret : F → BoundaryManifold (𝓡∂ (n + 1)) B} {U : Set F}
-    (hret : ContMDiffOn 𝓘(ℝ, F) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
+    (hret : ContMDiffOn 𝓘(ℝ, F) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
     {X : A → F × ℝ} {h : A → B} (hh : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) 1 h)
     {rA : A → ℝ} (hrA : Continuous rA) {δ₀ δ₁ δ' : ℝ} (hδ₁ : δ₁ < δ')
     (hX1 : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, F × ℝ) 1 X {x | rA x < δ'})

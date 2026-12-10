@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -134,7 +134,7 @@ theorem liftFlowTurnMap_turnInv {M : Type*} [TopologicalSpace M]
       _ = 1 := by rw [← Circle.exp_add, neg_add_cancel, Circle.exp_zero]
   change Φ (2 * Real.pi * circleTurnAngle (p q)) (fibre (K (circleTurnAngle (p q))
     ((K (circleTurnAngle (p q))).symm (invFun fibre (Φ (-(2 * Real.pi * circleTurnAngle (p q))) q))))) = q
-  rw [Diffeomorph.apply_symm_apply, Function.invFun_eq hmem, DifferentialGeometry.Geometry.Manifold.flow_apply_neg hΦadd]
+  rw [Diffeomorph.apply_symm_apply, Function.invFun_eq hmem, DifferentialGeometry.Topology.Diffeomorph.flow_apply_neg hΦadd]
 
 theorem contMDiff_liftFlowTurnMap {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}

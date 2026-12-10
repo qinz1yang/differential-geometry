@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,28 +15,25 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
-theorem hjoint_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem hjoint_of_knom {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (recs : ∀ k (i : Fin (F.tower.history k).eventCount),
-      GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
@@ -50,20 +46,20 @@ theorem hjoint_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : (ℕ → ℝ) → ℕ → ℝ, ∀ T₀ : (ℕ → ℝ) → ℕ → ℝ, (∀ c n, Tmin c n ≤ T₀ c n) →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ), (∀ k, 0 < c k) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ c n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
         (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧ (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
         (∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Q n) ≤
           ((recordsK n i hi).static b).neck.scale) := by
   have key : ∀ c : ℕ → ℝ, ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) →
-      ∀ ind : ℕ → ℕ, ∃ (p : ℕ → CutoffParameters)
+      ∀ ind : ℕ → ℕ, ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
         (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧ (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
@@ -82,31 +78,31 @@ theorem hjoint_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose Tmin hT using key
   exact ⟨Tmin, fun T₀ hT₀ ind c _ => hT c (T₀ c) (hT₀ c) ind⟩
 
-theorem hrec6_of_nomDiag {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrec6_of_nomDiag {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℕ → ℝ) (T₀ : (ℕ → ℝ) → ℕ → ℝ)
     (hjoint : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ), (∀ k, 0 < c k) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ c n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
         (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧ (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
         (∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Q n) ≤
           ((recordsK n i hi).static b).neck.scale))
     (hlateT : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, T₀ c k ≤ (F.tower.history (ind k)).time (i k).succ) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate εcap Rcap mcap hεcap
@@ -139,24 +135,24 @@ private theorem six_lt_rescaled_of_sq {c s : ℝ} (hc : 0 < c)
   have h1 : 3 ≤ c * (max 1 (3 / c)) ^ 2 := by nlinarith
   nlinarith [mul_lt_mul_of_pos_left h hc]
 
-theorem six_lt_neck_scale_of_lateLinkedRecordsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem six_lt_neck_scale_of_lateLinkedRecordsSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0))
     (hcompat : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, q.delta ((F.tower.history (ind k)).time (i k).succ) ≤
           1 / (2 * max 1 (3 / c k) * q.neckRadius 0)) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate εcap Rcap mcap hεcap
@@ -202,7 +198,7 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply {P : OrientedThreeStage.{u}
         _ ≤ q.delta ((F.tower.history (ind k)).time (i k).succ) * 1 :=
           mul_le_mul_of_nonneg_left h2 hdel0.le
         _ ≤ 1 := by linarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
+    have hlt := Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records (i k) hkT)
       (δ₀ := q.delta ((F.tower.history (ind k)).time (i k).succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * max 1 (3 / c k))) hΛδ (le_of_eq (congrFun hpδ _))
@@ -216,16 +212,16 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply {P : OrientedThreeStage.{u}
       ((records (i k) hkT).static b).rescale_scale (c k) (hc k)
     exact lt_of_lt_of_eq (six_lt_rescaled_of_sq (hc k) hlt) e.symm
 
-theorem hrec6_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem hrec6_of_knom {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (recs : ∀ k (i : Fin (F.tower.history k).eventCount),
-      GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
@@ -238,33 +234,33 @@ theorem hrec6_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : (ℕ → ℝ) → ℕ → ℝ, ∀ T₀ : (ℕ → ℝ) → ℕ → ℝ, (∀ c n, Tmin c n ≤ T₀ c n) →
     (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, T₀ c k ≤ (F.tower.history (ind k)).time (i k).succ) →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   obtain ⟨Tmin, hT⟩ := hjoint_of_knom recs Q hP5L hδq hρa
   exact ⟨Tmin, fun T₀ hT₀ hlateT => hrec6_of_nomDiag F Q T₀ (hT T₀ hT₀) hlateT⟩
 
-theorem eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder := by
   intro ind c hc Kh i hlate εcap Rcap mcap hεcap
@@ -281,74 +277,74 @@ theorem eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply
       (DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _ (hlink (i k) hk b))
       (c k) (hc k), hacc, hD, hord⟩
 
-theorem exists_uniform_capTubeHasNeckChart_of_lateLinkedRecordsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem exists_uniform_capTubeHasNeckChart_of_lateLinkedRecordsSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) {ε : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.left_localized_bad_at_of_records F hε hε'
+  obtain ⟨Cs, hCs, h⟩ := EventData.ObservedHistory.left_localized_bad_at_of_records F hε hε'
   exact ⟨Cs, hCs, fun C1 C2 h1 h2 => h C1 C2 h1 h2 (eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply hP5L)⟩
 
-theorem eventually_forall_exists_cap_tube_neck_chart {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_forall_exists_cap_tube_neck_chart {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.left_localized_bad_at_of_records F hε hε'
+  obtain ⟨Cs, hCs, h⟩ := EventData.ObservedHistory.left_localized_bad_at_of_records F hε hε'
   exact ⟨Cs, hCs, fun C1 C2 h1 h2 => h C1 C2 h1 h2 (hrec_of_hrec6 F hrec6)⟩
 
-theorem hrec6'_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrec6'_of_hrec6 {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
   exact hrec6 ind c hc i (tendsto_atTop_mono hlate' ((tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop).atTop_div_const two_pos)) εcap Rcap mcap hεcap
 
-theorem hcompat_of_decay {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (ind : ℕ → ℕ) (c : ℕ → ℝ)
+theorem hcompat_of_decay {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} (ind : ℕ → ℕ) (c : ℕ → ℝ)
     (hdecay : ∀ᶠ k : ℕ in atTop, ∀ s : ℝ, ((k : ℝ) + 1) / 2 ≤ s →
       q.delta s ≤ 1 / (2 * max 1 (3 / c k) * q.neckRadius 0))
     (hc : ∀ k, 0 < c k) (i : ∀ k, Fin (F.tower.history (ind k)).eventCount)
@@ -363,31 +359,31 @@ theorem hcompat_of_decay {P : OrientedThreeStage.{u}} {g : P.Metric}
     mul_div_cancel₀ _ (hc k).ne'
   exact e ▸ hlate' k
 
-theorem hrec6'_of_nomDiag {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrec6'_of_nomDiag {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℕ → ℝ) (T₀ : (ℕ → ℝ) → ℕ → ℝ)
     (hjoint : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ), (∀ k, 0 < c k) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ c n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
         (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧ (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
         (∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Q n) ≤
           ((recordsK n i hi).static b).neck.scale))
     (hlateT : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, T₀ c k ≤ (F.tower.history (ind k)).time (i k).succ) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate εcap Rcap mcap hεcap
@@ -410,24 +406,24 @@ theorem hrec6'_of_nomDiag {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((recordsK k (i k) hk).static b).rescale_scale (c k) (hc k)
     exact lt_of_lt_of_eq (six_lt_rescaled_scale hk4 (hc k) (hsc k (i k) hk b)) e.symm
 
-theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0))
     (hcompat : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, q.delta ((F.tower.history (ind k)).time (i k).succ) ≤
           1 / (2 * max 1 (3 / c k) * q.neckRadius 0)) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
@@ -474,7 +470,7 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound 
         _ ≤ q.delta ((F.tower.history (ind k)).time (i k).succ) * 1 :=
           mul_le_mul_of_nonneg_left h2 hdel0.le
         _ ≤ 1 := by linarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
+    have hlt := Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records (i k) hkT)
       (δ₀ := q.delta ((F.tower.history (ind k)).time (i k).succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * max 1 (3 / c k))) hΛδ (le_of_eq (congrFun hpδ _))
@@ -488,16 +484,16 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound 
       ((records (i k) hkT).static b).rescale_scale (c k) (hc k)
     exact lt_of_lt_of_eq (six_lt_rescaled_of_sq (hc k) hlt) e.symm
 
-theorem hrec6'_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem hrec6'_of_knom {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (recs : ∀ k (i : Fin (F.tower.history k).eventCount),
-      GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i q) (Q : ℕ → ℝ)
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
@@ -511,12 +507,12 @@ theorem hrec6'_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∃ Tmin : (ℕ → ℝ) → ℕ → ℝ, ∀ T₀ : (ℕ → ℝ) → ℕ → ℝ, (∀ c n, Tmin c n ≤ T₀ c n) →
     (∀ c : ℕ → ℝ, ∀ᶠ k : ℕ in atTop, T₀ c k ≤ ((k : ℝ) + 1) / 2) →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   obtain ⟨Tmin, hT⟩ := hjoint_of_knom recs Q hP5L hδq hρa
@@ -527,29 +523,29 @@ theorem hrec6'_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
     mul_div_cancel₀ _ (hc k).ne'
   exact hk.trans (e ▸ hlate' k)
 
-theorem hcenE_of_noShortcut_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hcenE_of_noShortcut_late {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
     (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C1)
     (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C2)
     (hrec : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         (∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (Kh k).time (i k).succ) →
         ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -619,13 +615,13 @@ theorem hcenE_of_noShortcut_late {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hacc3 : pp.modelAccuracy ≤ εcap := hacc.trans (min_le_right _ _)
   have hord1 : mcap ≤ pp.modelOrder := (le_max_left _ _).trans hord
   have hord2 : 2 ≤ pp.modelOrder := (le_max_right _ _).trans hord
-  have hD : StandardCap.transitionEnd + 10 < pp.modelRadius := hRcap.trans_le hrad
+  have hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < pp.modelRadius := hRcap.trans_le hrad
   have hcol := hcolev Rc hcan hacc3 hrad hord1 C1 C2 hCs1 hCs2
   have hseedk : ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex)
       (h1' : (Kh k).activeStage (aSeed k) ≤ (i k).succ)
       (h2' : (i k).succ ≤ (Kh k).activeStage (Tn k)),
       (seedTrace k).point (i k).succ h1' h2' ∉ (Rc.static b).window ''
-        {x : standardCapWindow pp.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} :=
+        {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} :=
     fun b h1' h2' => hseedprot Rc hcan hacc2 hord2 hD hscale
       ((Kh k).seed_scalar_succ_le (i k) (haT k) (hsm k) (hclock k) (seedTrace k) (hsT k)
         (has k) (hi k) h1' h2') b
@@ -635,4 +631,4 @@ theorem hcenE_of_noShortcut_late {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hcenE_history (i k) Rc hcan hacc1 hD hcol (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) haσk hseedk (y k) (hsel k) hδ
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

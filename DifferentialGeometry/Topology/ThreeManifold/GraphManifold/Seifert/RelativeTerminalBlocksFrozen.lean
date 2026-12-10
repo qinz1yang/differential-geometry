@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -37,7 +37,7 @@ theorem pieceBoundaryTori_incompressible_of_incident_protected
   intro m x
   apply DifferentialGeometry.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
   have key : ∀ s : σ.toTorus.OwnedSide i,
-      ∃ f : C(Torus, (NoCuts.carrier Q).Carrier),
+      ∃ f : C(Torus, (Geometrization.carrier Q).Carrier),
         (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
           σ.toTorus.cutMap (σ.toTorus.sideCollar s.val (t, halfZero)) = f t := by
     intro s
@@ -88,4 +88,4 @@ theorem frozen_indecomposableNoncyclic
   exact σ.toTorus.indecomposableNoncyclic_of_hyperbolic i
     (σ.frozen_ports_incompressible hInc i hi) (σ.toTorus.card_ownedSide_pos hn i) g hg x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

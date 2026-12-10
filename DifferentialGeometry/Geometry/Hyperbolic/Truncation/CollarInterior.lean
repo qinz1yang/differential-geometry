@@ -12,7 +12,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -25,7 +24,7 @@ theorem collar_interior (k : Fin T.count) {q : Topology.Torus × EuclideanHalfSp
   have hs : q ∈ (T.boundary.collar k).source := by rw [T.boundary.source_eq]; exact hq
   have hloc := PartialDiffeomorph.isLocalDiffeomorphAt halfCollarModel T.core.model ∞
     (T.boundary.collar k) hs
-  exact (hloc.isInteriorPoint_iff (by simp)).mp ((isInteriorPoint_halfCollar_iff q).mpr h0)
+  exact (hloc.isInteriorPoint_iff (by simp)).mp ((Truncation.isInteriorPoint_halfCollar_iff q).mpr h0)
 
 theorem inclusion_collar_not_mem_range (k i : Fin T.count) {u : EuclideanHalfSpace 1}
     (hu1 : u.val 0 < 1) (hu0 : 0 < u.val 0) (x : Topology.Torus) :

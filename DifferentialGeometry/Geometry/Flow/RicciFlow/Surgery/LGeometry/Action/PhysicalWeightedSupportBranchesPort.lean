@@ -22,10 +22,10 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem weighted_physical_history_support_heat_lower_at_minimum
@@ -40,11 +40,11 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     let L := ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
     let g := H.stageMetric first (T - v ^ 2)
-    let V : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v
+    let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jf) v
     let R := metricScalarAt g q
     ∀ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
       IsOpen U → (q, v) ∈ U →
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
       F (q, v) = L →
       H.regularizedCost first last hle T Bfloor 0 v p q = (L : WithTop ℝ) →
       (∀ z ∈ U, H.regularizedCost first last hle T Bfloor 0 z.2 p z.1 ≤
@@ -66,11 +66,11 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
       (∀ᶠ y in 𝓝 q, ∀ s : ℝ,
         riemannianEDistOf (H.stageMetric first s) O y ≤ ENNReal.ofReal (dSup s y)) →
       DifferentiableAt ℝ (fun s => dSup s q) t0 →
-      (∀ᶠ y in 𝓝 q, MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (dSup t0) y) →
-      MDifferentiableAt ThreeModel ThreeModel.tangent
+      (∀ᶠ y in 𝓝 q, MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (dSup t0) y) →
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (dSup t0) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q →
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q →
       g.inner q (gradientFun g (dSup t0) q) (gradientFun g (dSup t0) q) = 1 →
       -D0 / r ≤ deriv (fun s => dSup s q) t0 -
         laplacian (leviCivitaConnection g) g (dSup t0) q →
@@ -120,7 +120,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
       U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
   change IsOpen Omega at hOmega
   change (q, t0) ∈ Omega at hqOmega
-  change ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega at hA
+  change ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega at hA
   have hroot : Real.sqrt (T - t0) = v := by
     dsimp only [t0]
     rw [show T - (T - v ^ 2) = v ^ 2 by ring, Real.sqrt_sq hv.le]
@@ -136,20 +136,20 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
   have htmOmega : ∀ᶠ s in 𝓝 t0, (q, s) ∈ Omega :=
     (hOmega.preimage (continuous_const.prodMk continuous_id)).mem_nhds hqOmega
   have hAslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
-      ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
+      ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
     (hA.contMDiffAt (hOmega.mem_nhds hy)).comp y
       (contMDiffAt_id.prodMk contMDiffAt_const)
   have hZslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
-      ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
+      ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
     (hAslice y hy).add (contMDiffAt_const (c := 2 * r * Real.sqrt (T - t0)))
   have hZspace : ∀ᶠ y in 𝓝 q,
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Z (y, t0)) y := by
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => Z (y, t0)) y := by
     filter_upwards [hspOmega] with y hy
     exact (hZslice y hy).mdifferentiableAt (by norm_num)
-  have hZgrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+  have hZgrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (fun y => Z (y, t0)) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q :=
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q :=
     (gradientFun_contMDiffAt_one g (hZslice q hqOmega)).mdifferentiableAt (by norm_num)
   have hZtime : HasDerivAt (fun s => Z (q, s))
       (deriv (fun s => Aphys (q, s)) t0 - r / v) t0 := by
@@ -160,7 +160,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
   have hZlap : laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q =
       laplacian (leviCivitaConnection g) g (fun y => Aphys (y, t0)) q := by
     have hAsp : ∀ᶠ y in 𝓝 q,
-        MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
+        MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
       filter_upwards [hspOmega] with y hy
       exact (hAslice y hy).mdifferentiableAt (by norm_num)
     have hAg := (gradientFun_contMDiffAt_one g (hAslice q hqOmega)).mdifferentiableAt
@@ -183,7 +183,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     simp only [dHat, Pi.smul_apply, smul_eq_mul]
     ring
   have hdHatSpace : ∀ᶠ y in 𝓝 q,
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) dHat y := by
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) dHat y := by
     filter_upwards [hdspace] with y hy
     rw [hdHatEq]
     exact hy.const_smul (1 / r)
@@ -191,17 +191,17 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
       gradientFun g dHat y = (1 / r) • gradientFun g (dSup t0) y := by
     filter_upwards [hdspace] with y hy
     rw [hdHatEq, gradientFun_const_smul g (1 / r) hy]
-  have hdHatGrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+  have hdHatGrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g dHat y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q := by
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q := by
     apply (hdgrad.smul_const_section (a := 1 / r)).congr_of_eventuallyEq
     filter_upwards [hdHatGradient] with y hy
     change TotalSpace.mk' _ y (gradientFun g dHat y) =
       TotalSpace.mk' _ y ((1 / r) • gradientFun g (dSup t0) y)
     rw [hy]
   have huSpace : ∀ᶠ y in 𝓝 q,
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => u (y, t0)) y := by
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => u (y, t0)) y := by
     filter_upwards [hdHatSpace] with y hy
     exact hy.sub (mdifferentiableAt_const (c := A * (1 - 2 * tau t0)))
   have huGradient : ∀ᶠ y in 𝓝 q,
@@ -209,10 +209,10 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     filter_upwards [hdHatSpace] with y hy
     change gradientFun g (fun y => dHat y - A * (1 - 2 * tau t0)) y = _
     rw [gradientFun_sub g hy mdifferentiableAt_const, gradientFun_const, sub_zero]
-  have huGrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+  have huGrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (fun y => u (y, t0)) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q := by
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q := by
     apply hdHatGrad.congr_of_eventuallyEq
     filter_upwards [huGradient] with y hy
     change TotalSpace.mk' _ y (gradientFun g (fun y => u (y, t0)) y) =
@@ -260,7 +260,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     exact hphimono.derivWithin_nonneg
   have hphiPos : 0 < phi (u (q, t0)) := hphipos _ huBeta
   have hPhiSpace : ∀ᶠ y in 𝓝 q,
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => phi (u (y, t0))) y := by
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => phi (u (y, t0))) y := by
     filter_upwards [huSpace, huSpace.self_of_nhds.continuousAt.eventually hphiNear]
       with y hy hphiy
     exact hphiy.mdifferentiableAt.comp y hy
@@ -270,10 +270,10 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     filter_upwards [huSpace, huSpace.self_of_nhds.continuousAt.eventually hphiNear]
       with y hy hphiy
     exact gradientFun_comp g hphiy hy
-  have hPhiGrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+  have hPhiGrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (fun y => phi (u (y, t0))) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q := by
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q := by
     have hcoeff := hphiDeriv.mdifferentiableAt.comp q huSpace.self_of_nhds
     apply (hcoeff.smul_section huGrad).congr_of_eventuallyEq
     filter_upwards [hPhiGradient] with y hy
@@ -282,7 +282,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
         (deriv phi (u (y, t0)) • gradientFun g (fun y => u (y, t0)) y)
     rw [hy]
   have hweightedSpace : ∀ᶠ y in 𝓝 q,
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => weighted (y, t0)) y := by
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => weighted (y, t0)) y := by
     filter_upwards [hPhiSpace, hZspace] with y hy hz
     exact hy.mul hz
   have hweightedGradient : ∀ᶠ y in 𝓝 q,
@@ -291,10 +291,10 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
           Z (y, t0) • gradientFun g (fun y => phi (u (y, t0))) y := by
     filter_upwards [hPhiSpace, hZspace] with y hy hz
     exact gradientFun_mul g hy hz
-  have hweightedGrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+  have hweightedGrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (fun y => weighted (y, t0)) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q := by
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q := by
     have hleft := hPhiSpace.self_of_nhds.smul_section hZgrad
     have hright := hZspace.self_of_nhds.smul_section hPhiGrad
     apply (mdifferentiableAt_add_section hleft hright).congr_of_eventuallyEq
@@ -435,7 +435,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
   exact ⟨hweightedContact, hweightedUpper, hweightedTimeUpper, hweightedMin,
     hvelocity, hweightedTime.differentiableAt, hnonneg, hheat⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -448,11 +448,11 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_weighted_physical_history_support_at_core_fraction
@@ -462,9 +462,9 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
-    let D0 := 4 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 / theta + Lambda * theta
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound (2 * A + D0)
-    let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+    let D0 := 4 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 / theta + Lambda * theta
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound (2 * A + D0)
+    let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
     let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩
     let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
     let p := gamma jl 0
@@ -472,11 +472,11 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     let L := ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
     let g := H.stageMetric first (T - v ^ 2)
-    let V : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v
+    let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jf) v
     let R := metricScalarAt g q
     ∀ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
       IsOpen U → (q, v) ∈ U →
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
       F (q, v) = L →
       H.regularizedCost first last hle T Bfloor 0 v p q = (L : WithTop ℝ) →
       (∀ z ∈ U, H.regularizedCost first last hle T Bfloor 0 z.2 p z.1 ≤
@@ -494,7 +494,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     ∀ (O : (H.stage first).Carrier),
       (∀ y : (H.stage first).Carrier,
         riemannianEDistOf g O y < ENNReal.ofReal (theta * r) →
-        ∀ w : TangentSpace ThreeModel y,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           ricciTensor g y w w ≤ (Lambda / r ^ 2) * g.inner y w w) →
     let tau : ℝ → ℝ := fun s => (T - s) / r ^ 2
     let Z : (H.stage first).Carrier × ℝ → ℝ :=
@@ -545,16 +545,16 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     nlinarith only [hd]
   have hD0 : 0 ≤ D0 := by dsimp only [D0]; positivity
   have hD : 0 ≤ 2 * A + D0 := by linarith
-  have hC : 0 ≤ C := DifferentialGeometry.Analysis.SingularBarrier.bound_nonneg hD
+  have hC : 0 ≤ C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound_nonneg hD
   have hZpos : 0 < Z (q, t0) := by
     have hprod := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hv) hLr
     dsimp only [Z, Aphys]
     rw [hroot, hcontact]
     nlinarith only [hprod]
   obtain ⟨G, hGmetric⟩ := H.exists_stage_incomingSlab_metric first (hpast.1.trans hpast.2)
-  have htG : t0 ∈ (RealTimeInterval.closedOpen (H.time first)
+  have htG : t0 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first)
       (H.stageEndTime first) G.lt).regular := hpast
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.metric t0) :=
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G.flow.metric t0) :=
     RiemannianMetricComplete.of_compact _
   by_cases hnear : (riemannianEDistOf g O q).toReal < theta * r
   · have hplateauAt : actualArg t0 q < 1 / 20 := by
@@ -566,7 +566,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       linarith only [hd, hgate']
     have hmetricCont := continuousAt_riemannianEDistOf G.flow.metric
       G.equation.smoothMetric.metricTensor_cont
-      ((RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
+      ((Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
     have hdistCont : ContinuousAt
         (fun z : ℝ × (H.stage first).Carrier =>
           (riemannianEDistOf (H.stageMetric first z.1) O z.2).toReal) (t0, q) := by
@@ -588,7 +588,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     have hone : ∀ᶠ z : ℝ × (H.stage first).Carrier in 𝓝 (t0, q),
         phi (actualArg z.1 z.2) = 1 := by
       filter_upwards [hargCont.eventually (Iio_mem_nhds hplateauAt)] with z hz
-      exact DifferentialGeometry.Analysis.SingularBarrier.one_of_le hz.le
+      exact DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_of_le hz.le
     have honeAt : phi (actualArg t0 q) = 1 := hone.self_of_nhds
     have honeSpace : ∀ᶠ y in 𝓝 q, phi (actualArg t0 y) = 1 :=
       (continuousAt_const.prodMk continuousAt_id).eventually hone
@@ -603,26 +603,26 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
         U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
     change IsOpen Omega at hOmega
     change (q, t0) ∈ Omega at hqOmega
-    change ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega at hAphys
+    change ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega at hAphys
     have hspOmega : ∀ᶠ y in 𝓝 q, (y, t0) ∈ Omega :=
       (hOmega.preimage (continuous_id.prodMk continuous_const)).mem_nhds hqOmega
     have htmOmega : ∀ᶠ s in 𝓝 t0, (q, s) ∈ Omega :=
       (hOmega.preimage (continuous_const.prodMk continuous_id)).mem_nhds hqOmega
     have hAslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
-        ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
+        ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
       (hAphys.contMDiffAt (hOmega.mem_nhds hy)).comp y
         (contMDiffAt_id.prodMk contMDiffAt_const)
     have hZslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
-        ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
+        ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
       (hAslice y hy).add (contMDiffAt_const (c := 2 * r * Real.sqrt (T - t0)))
     have hZspace : ∀ᶠ y in 𝓝 q,
-        MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Z (y, t0)) y := by
+        MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => Z (y, t0)) y := by
       filter_upwards [hspOmega] with y hy
       exact (hZslice y hy).mdifferentiableAt (by norm_num)
-    have hZgrad : MDifferentiableAt ThreeModel ThreeModel.tangent
+    have hZgrad : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent
         (fun y : (H.stage first).Carrier =>
           (⟨y, gradientFun g (fun y => Z (y, t0)) y⟩ :
-            TangentBundle ThreeModel (H.stage first).Carrier)) q :=
+            TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier)) q :=
       (gradientFun_contMDiffAt_one g (hZslice q hqOmega)).mdifferentiableAt (by norm_num)
     have hdom (y : (H.stage first).Carrier) (s : ℝ)
         (hys : (y, s) ∈ Omega) (honeys : phi (actualArg s y) = 1) :
@@ -665,7 +665,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     have hZlap : laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q =
         laplacian (leviCivitaConnection g) g (fun y => Aphys (y, t0)) q := by
       have hAsp : ∀ᶠ y in 𝓝 q,
-          MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
+          MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
         filter_upwards [hspOmega] with y hy
         exact (hAslice y hy).mdifferentiableAt (by norm_num)
       have hAg := (gradientFun_contMDiffAt_one g (hAslice q hqOmega)).mdifferentiableAt
@@ -681,23 +681,23 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
   · have hfar : theta * r ≤ (riemannianEDistOf g O q).toReal := le_of_not_gt hnear
     have hRicG : ∀ y : (H.stage first).Carrier,
         riemannianEDistOf (G.flow.metric t0) O y < ENNReal.ofReal (theta * r) →
-        ∀ w : TangentSpace ThreeModel y,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           ricciTensor (G.flow.metric t0) y w w ≤
             (Lambda / r ^ 2) * (G.flow.metric t0).inner y w w := by
       simpa only [hGmetric] using hRic
     have hfarG : theta * r ≤ (riemannianEDistOf (G.flow.metric t0) O q).toReal := by
       simpa only [hGmetric] using hfar
-    let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+    let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
     obtain ⟨dSup, hdcontact, hdUpper, hdTime, hdSpace, hdGrad, hdNorm, hdHeat⟩ :=
       exists_distance_upper_support_of_ricci_le_on_ball G.flow G.equation htG hcomplete O
         (by positivity : 0 < theta * r) (div_nonneg hLambda (sq_nonneg r)) hRicG q hfarG
     simp only [hGmetric] at hdcontact hdUpper hdGrad hdNorm hdHeat
     have hdpos : 0 < dSup t0 q := by rw [hdcontact]; exact (by positivity : 0 < theta * r).trans_le hfar
     have hcoefficient :
-        2 * (Module.finrank ℝ ThreeSpace - 1 : ℝ) *
-            DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 / (theta * r) +
+        2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℝ) *
+            DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 / (theta * r) +
           (Lambda / r ^ 2) * (theta * r) = D0 / r := by
-      norm_num [ThreeSpace, D0]
+      norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, D0]
       field_simp [hr.ne', htheta.ne']
     rw [hcoefficient] at hdHeat
     have hdHeat' : -D0 / r ≤ deriv (fun s => dSup s q) t0 -
@@ -711,10 +711,10 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       H.weighted_physical_history_support_heat_lower_at_minimum first last hle T Bfloor
         hv hpast gamma U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
         r hr O A D0 C (1 / 10) dSup hdcontact hdpos hdUpper hdTime hdSpace hdGrad hdNorm hdHeat'
-        phi DifferentialGeometry.Analysis.SingularBarrier.contDiffOn
-        (fun _ hz => DifferentialGeometry.Analysis.SingularBarrier.pos hz)
-        DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
-        (fun _ hz => DifferentialGeometry.Analysis.SingularBarrier.differential_bound hD hz)
+        phi DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn
+        (fun _ hz => DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos hz)
+        DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn
+        (fun _ hz => DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.differential_bound hD hz)
         huBeta hZpos hmin
     refine ⟨W, Or.inr ⟨hfar, dSup, hdcontact, hdUpper, rfl⟩,
       hWcontact, hWupper, hWtimeUpper, hWmin, hWtime, hWlap, ?_⟩
@@ -731,9 +731,9 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
-    let D0 := 16 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 4
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound (2 * A + D0)
-    let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+    let D0 := 16 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + Lambda / 4
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound (2 * A + D0)
+    let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
     let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩
     let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
     let p := gamma jl 0
@@ -741,11 +741,11 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
     let L := ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
     let g := H.stageMetric first (T - v ^ 2)
-    let V : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v
+    let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jf) v
     let R := metricScalarAt g q
     ∀ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
       IsOpen U → (q, v) ∈ U →
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
       F (q, v) = L →
       H.regularizedCost first last hle T Bfloor 0 v p q = (L : WithTop ℝ) →
       (∀ z ∈ U, H.regularizedCost first last hle T Bfloor 0 z.2 p z.1 ≤
@@ -763,7 +763,7 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
     ∀ (O : (H.stage first).Carrier),
       (∀ y : (H.stage first).Carrier,
         riemannianEDistOf g O y < ENNReal.ofReal (r / 4) →
-        ∀ w : TangentSpace ThreeModel y,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           ricciTensor g y w w ≤ (Lambda / r ^ 2) * g.inner y w w) →
     let tau : ℝ → ℝ := fun s => (T - s) / r ^ 2
     let Z : (H.stage first).Carrier × ℝ → ℝ :=
@@ -816,9 +816,9 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
     U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
     r hr hgate hLr O (by simpa only [show (1 / 4 : ℝ) * r = r / 4 by ring] using hRic)
     hinside hmin
-  simpa only [show (4 : ℝ) * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 /
+  simpa only [show (4 : ℝ) * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 /
       (1 / 4) + Lambda * (1 / 4) =
-      16 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 4 by ring,
+      16 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + Lambda / 4 by ring,
     show (1 / 4 : ℝ) * r = r / 4 by ring] using hcore
 
 theorem exists_weighted_physical_history_support_of_seed_ricci
@@ -827,9 +827,9 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
-    let D0 := 16 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 4
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound (2 * A + D0)
-    let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+    let D0 := 16 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + Lambda / 4
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound (2 * A + D0)
+    let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
     let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩
     let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
     let p := gamma jl 0
@@ -837,11 +837,11 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
     let L := ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
     let g := H.stageMetric first (T - v ^ 2)
-    let V : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v
+    let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jf) v
     let R := metricScalarAt g q
     ∀ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
       IsOpen U → (q, v) ∈ U →
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
       F (q, v) = L →
       H.regularizedCost first last hle T Bfloor 0 v p q = (L : WithTop ℝ) →
       (∀ z ∈ U, H.regularizedCost first last hle T Bfloor 0 z.2 p z.1 ≤
@@ -859,7 +859,7 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
     ∀ (O : (H.stage first).Carrier),
       (∀ y : (H.stage first).Carrier,
         riemannianEDistOf g O y < ENNReal.ofReal (r / 4) →
-        ∀ w : TangentSpace ThreeModel y,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           ricciTensor g y w w ≤ (Lambda / r ^ 2) * g.inner y w w) →
     let tau : ℝ → ℝ := fun s => (T - s) / r ^ 2
     let Z : (H.stage first).Carrier × ℝ → ℝ :=
@@ -913,9 +913,9 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
-    let D0 := 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 40
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound (2 * A + D0)
-    let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+    let D0 := 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + Lambda / 40
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound (2 * A + D0)
+    let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
     let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩
     let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
     let p := gamma jl 0
@@ -923,11 +923,11 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
     let L := ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
     let g := H.stageMetric first (T - v ^ 2)
-    let V : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v
+    let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jf) v
     let R := metricScalarAt g q
     ∀ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
       IsOpen U → (q, v) ∈ U →
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U →
       F (q, v) = L →
       H.regularizedCost first last hle T Bfloor 0 v p q = (L : WithTop ℝ) →
       (∀ z ∈ U, H.regularizedCost first last hle T Bfloor 0 z.2 p z.1 ≤
@@ -945,7 +945,7 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
     ∀ (O : (H.stage first).Carrier),
       (∀ y : (H.stage first).Carrier,
         riemannianEDistOf g O y < ENNReal.ofReal (r / 40) →
-        ∀ w : TangentSpace ThreeModel y,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           ricciTensor g y w w ≤ (Lambda / r ^ 2) * g.inner y w w) →
     let tau : ℝ → ℝ := fun s => (T - s) / r ^ 2
     let Z : (H.stage first).Carrier × ℝ → ℝ :=
@@ -994,9 +994,9 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
     U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
     r hr hgate hLr O (by simpa only [show (1 / 40 : ℝ) * r = r / 40 by ring] using hRic)
     hinside hmin
-  simpa only [show (4 : ℝ) * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 /
+  simpa only [show (4 : ℝ) * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 /
       (1 / 40) + Lambda * (1 / 40) =
-      160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 40 by ring,
+      160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + Lambda / 40 by ring,
     show (1 / 40 : ℝ) * r = r / 40 by ring] using hcore
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

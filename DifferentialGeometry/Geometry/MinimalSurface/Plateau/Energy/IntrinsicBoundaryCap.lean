@@ -39,8 +39,8 @@ private theorem disk_energy_density_congr {g : SmoothRiemannianMetric 𝓘(ℝ, 
   rw [hcast]
   simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_cap_replacement_of_eqOn_sphere
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {v : ℂ → M} {K L : ℝ≥0} {c : ℂ} {r : ℝ}
@@ -71,7 +71,7 @@ theorem exists_disk_cap_replacement_of_eqOn_sphere
   let f : ℂ → M := A.piecewise v U
   have hULip : LipschitzWith K U := diskExtension_riemannian_lipschitz g hu
   have hf : LipschitzOnWith (L + K) f D :=
-    Analysis.lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
+    DifferentialGeometry.Topology.MetricSpace.lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
       (convex_closedBall (0 : ℂ) 1) hv hULip.lipschitzOnWith hseam
   let w : C(closedDisk, M) := ⟨fun z => f z, hf.continuousOn.domRestrict⟩
   have hwLip (z z' : closedDisk) : riemannianEDistOf g (w z) (w z') ≤
@@ -139,7 +139,7 @@ theorem disk_cap_energy_le_add_minimizing_defect
       ∀ w ∈ closedBall (0 : ℂ) 1 ∩ closedBall c r,
       riemannianEDistOf g (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w)
     (hseam : EqOn v (diskExtension u) (closedBall (0 : ℂ) 1 ∩ sphere c r))
-    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : IsWeaklyMonotoneOnce τ)
+    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (htraceIn : ∀ θ, dist (diskBoundary θ : ℂ) c ≤ r → v (diskBoundary θ) = γ (τ θ))
     (htraceOut : ∀ θ, r ≤ dist (diskBoundary θ : ℂ) c → u (diskBoundary θ) = γ (τ θ)) :
     (∫ z in closedBall (0 : ℂ) 1 ∩ closedBall c r,
@@ -202,7 +202,7 @@ theorem exists_local_reconstructed_disk_cap_energy_bound
         (L : ℝ≥0∞) * edist z w) → LipschitzWith Lq q →
       MapsTo q (closedBall (0 : ℂ) 1 ∩ closedBall c s) (closedBall p η) →
       EqOn (r ∘ q) (diskExtension u) (closedBall (0 : ℂ) 1 ∩ sphere c s) →
-      ∀ (γ : freeLoop M) (τ : C(loopCircle, loopCircle)), IsWeaklyMonotoneOnce τ →
+      ∀ (γ : freeLoop M) (τ : C(loopCircle, loopCircle)), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ →
       (∀ θ, dist (diskBoundary θ : ℂ) c ≤ s → r (q (diskBoundary θ)) = γ (τ θ)) →
       (∀ θ, s ≤ dist (diskBoundary θ : ℂ) c → u (diskBoundary θ) = γ (τ θ)) →
       (∫ z in closedBall (0 : ℂ) 1 ∩ closedBall c s,
@@ -420,7 +420,7 @@ theorem exists_uniform_intrinsic_boundary_cap_energy_bound
     change diskExtension u (circleMap (-1) ρ (-a + 2 * a * t)) ∈ N at hh
     rwa [heq] at hh
   let τ := affineCircleMap ψbar hψbar ψbar.map_add_one
-  have hτ : IsWeaklyMonotoneOnce τ :=
+  have hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ :=
     ⟨ψbar, hψbar, fun _ => rfl, Or.inl ⟨ψbar.monotone, ψbar.map_add_one⟩⟩
   have hcap (θ : loopCircle) : attachBoundaryCap f q ρ (diskBoundary θ) = e (γ (τ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ

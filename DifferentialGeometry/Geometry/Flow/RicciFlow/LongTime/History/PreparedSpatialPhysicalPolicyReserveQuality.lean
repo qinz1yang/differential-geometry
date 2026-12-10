@@ -23,18 +23,18 @@ open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History
 universe u
 
 private theorem prepared_spatial_closed_physical_request_chains_with_window_scale_bound
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ cMax : ℝ, 0 < cMax →
@@ -49,7 +49,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
     ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (StandardCap.transitionEnd + 10) < req.2.1 ∧
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
@@ -57,18 +57,18 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
       (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
     0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
   let req := request Aact Ebound rTerm qDeriv ρ
-  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
+  ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (event : EventData.MetricCutCapEvent P Q a s)
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
     req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
     ∀ {b : event.RetainedBoundaryIndex}
       (raw : event.PresentedStaticCap fixed Dbig m ζ b), raw.hasCanonicalWindow →
-      ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
+      ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
         ell ^ 4 * normSq0S event.outputMetric (raw.window x) 4
           (metricRm04At event.outputMetric (raw.window x)) ≤ 1 →
         raw.neck.scale * ell ^ 2 ≤ 18) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
@@ -77,7 +77,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
         MeasureTheory.volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
@@ -108,10 +108,10 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
         req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
         S.neck.scale = ((records i).static b).neck.scale →
         gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ (StandardCap.transitionEnd + 10)}
+          S.window '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)}
       ) ∧
     (
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ pBase.recenterConstant →
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -123,8 +123,8 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -167,8 +167,8 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
         MeasureTheory.volume
@@ -189,13 +189,13 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -209,7 +209,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -222,7 +222,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -238,13 +238,13 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0
     ) ∧
     let policy : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase constants P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase constants P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase constants
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
         ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) →
         ℝ → ℝ × ℝ × ℕ × ℝ :=
-      fun n _ _ rNext => preparedSpatialPhysicalQualityRequest request n rNext
+      fun n _ _ rNext => Surgery.preparedSpatialPhysicalQualityRequest request n rNext
     ∃ (S : PreparedSpatialChain pBase constants P g)
       (future : ∀ n : ℕ, ClosedBirthPreparedClass pBase constants
         ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
@@ -267,9 +267,9 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (policy n (S.state n) (future n) (r n)).2.2.2) ∧
-      Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
+      Nonempty (∀ n : ℕ, PreparedSpatial.PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
         (policy n (S.state n) (future n) (r n)).1
         (policy n (S.state n) (future n) (r n)).2.1
@@ -280,11 +280,11 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
         0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
         0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
-          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
+          (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
       ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
-        let req := preparedSpatialCofinalRequest request Aact E rTerm qDeriv ρ
+        let req := Surgery.preparedSpatialCofinalRequest request Aact E rTerm qDeriv ρ
         0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
-          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2 := by
+          (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2 := by
     intro Aact E rTerm qDeriv ρ hE hr hq hρ
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hvalid Aact E rTerm qDeriv ρ hE hr hq hρ
     exact ⟨lt_min h1 (inv_pos.2 (add_pos_of_nonneg_of_pos hE zero_lt_one)),
@@ -296,23 +296,23 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
         0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
         0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
-          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
+          (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
       ∀ (n : ℕ) (rNext : ℝ), 0 < rNext →
-        0 < (preparedSpatialPhysicalQualityRequest request n rNext).1 ∧
-        0 < (preparedSpatialPhysicalQualityRequest request n rNext).2.1 ∧
-        0 < (preparedSpatialPhysicalQualityRequest request n rNext).2.2.2 := by
+        0 < (Surgery.preparedSpatialPhysicalQualityRequest request n rNext).1 ∧
+        0 < (Surgery.preparedSpatialPhysicalQualityRequest request n rNext).2.1 ∧
+        0 < (Surgery.preparedSpatialPhysicalQualityRequest request n rNext).2.2.2 := by
     intro n rNext hrNext
     obtain ⟨hε, _, hD, _, _, hδ⟩ :=
       hvalid
-        (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ n) *
+        (Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ n) *
           Real.sqrt (2 * (3 : ℝ) ^ n))
         (Real.sqrt ((3 : ℝ) ^ n)) (rNext / 100) ((rNext ^ 2)⁻¹) 1
         (Real.sqrt_nonneg _) (div_pos hrNext (by norm_num))
         (inv_pos.2 (pow_pos hrNext 2)) zero_lt_one
-    simpa only [preparedSpatialPhysicalQualityRequest, ite_eq_left hrNext] using
+    simpa only [Surgery.preparedSpatialPhysicalQualityRequest, ite_eq_left hrNext] using
       (And.intro hε (And.intro hD hδ))
   obtain ⟨Cdist, hCdist, constants, -, makeInitial⟩ :=
-    exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin_with_reserve_quality.{u}
+    PreparedSpatial.exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin_with_reserve_quality.{u}
       Dstar εReserve hDstar hεReserve
   refine ⟨Cdist, hCdist, constants, ?_⟩
   intro P g
@@ -324,12 +324,12 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
   have hc : 0 < pBase.recenterConstant :=
     lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) pBase.recenterConstant_ge_four
   obtain ⟨request₀, hrequest₀, hWindowScale₀, hcapExclusion₀, hsupport₀⟩ :=
-    ObservedHistory.exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
-      a₀ pBase.recenterConstant (StandardCap.transitionEnd + 10) constants.Ctime
+    EventData.ObservedHistory.exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
+      a₀ pBase.recenterConstant (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) constants.Ctime
       ha₀ hc (by linarith only)
   have hrequest := cofinalValid request₀ hrequest₀
   refine ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-    hRadiusConstant, hFit, hBaseQuality, hDistance, preparedSpatialCofinalRequest request₀,
+    hRadiusConstant, hFit, hBaseQuality, hDistance, Surgery.preparedSpatialCofinalRequest request₀,
     hrequest, ?_, ?_, ?_, ?_, ?_⟩
   · intro Aact E rTerm qDeriv ρ hE hr hq hρ
     exact ⟨min_le_right _ _, le_max_right _ _,
@@ -357,16 +357,16 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
     exact ⟨Dbig, ζ, m, S, le_trans (le_max_left _ _) hD, le_trans (le_max_left _ _) hm,
       hζ.trans (min_le_left _ _), hrest⟩
   · apply makeChain (fun n _ _ rNext =>
-      preparedSpatialPhysicalQualityRequest (preparedSpatialCofinalRequest request₀) n rNext)
+      Surgery.preparedSpatialPhysicalQualityRequest (Surgery.preparedSpatialCofinalRequest request₀) n rNext)
     intro n _ _ rNext hrNext
-    exact physicalPositive (preparedSpatialCofinalRequest request₀) hrequest n rNext hrNext
+    exact physicalPositive (Surgery.preparedSpatialCofinalRequest request₀) hrequest n rNext hrNext
 
 theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_reserve_quality_at_closed_poles
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ cMax : ℝ, 0 < cMax →
@@ -381,11 +381,11 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
     ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (StandardCap.transitionEnd + 10) < req.2.1 ∧
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
@@ -394,7 +394,7 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
         MeasureTheory.volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
@@ -425,10 +425,10 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
         req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
         S.neck.scale = ((records i).static b).neck.scale →
         gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ (StandardCap.transitionEnd + 10)}
+          S.window '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)}
       ) ∧
     (
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ pBase.recenterConstant →
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -440,8 +440,8 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -484,8 +484,8 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
         MeasureTheory.volume
@@ -506,13 +506,13 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -526,7 +526,7 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -539,7 +539,7 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -555,13 +555,13 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0
     ) ∧
     let policy : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase constants P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase constants P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase constants
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
         ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) →
         ℝ → ℝ × ℝ × ℕ × ℝ :=
-      fun n _ _ rNext => preparedSpatialPhysicalQualityRequest request n rNext
+      fun n _ _ rNext => Surgery.preparedSpatialPhysicalQualityRequest request n rNext
     ∃ (S : PreparedSpatialChain pBase constants P g)
       (future : ∀ n : ℕ, ClosedBirthPreparedClass pBase constants
         ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
@@ -584,9 +584,9 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (policy n (S.state n) (future n) (r n)).2.2.2) ∧
-      Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
+      Nonempty (∀ n : ℕ, PreparedSpatial.PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
         (policy n (S.state n) (future n) (r n)).1
         (policy n (S.state n) (future n) (r n)).2.1
@@ -606,4 +606,4 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
     hRadiusConstant, hFit, hBaseQuality, hDistance, request,
     hrequest, hcapExclusion, hsupport, hChain⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History

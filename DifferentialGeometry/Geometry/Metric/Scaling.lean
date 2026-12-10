@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -186,8 +185,8 @@ theorem lc_scaleMetric
 
 section NormalizedMetric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem normalizedMetric_inner_scaled (g : SmoothRiemannianMetric I M)
     {R : ℝ} (hR : 0 < R) (q : M) (v w : TangentSpace I q) :

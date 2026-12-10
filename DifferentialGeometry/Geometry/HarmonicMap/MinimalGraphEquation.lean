@@ -12,10 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle InnerProductSpace DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -29,7 +28,7 @@ private theorem graph_gram_eq_inner
     chartGramBilin g p x v w = g.inner x
       ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).symmL ℝ x v)
       ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).symmL ℝ x w) := by
-  simpa only [chartGramBilin_apply, chartCoord, Module.Basis.equivFun_apply] using
+  simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, chartCoord, Module.Basis.equivFun_apply] using
     (inner_eq_chartGramOnE_bilinear_on_baseSet g p v w).symm
 
 omit [FiniteDimensional ℝ E] in
@@ -75,10 +74,10 @@ private def graph_christoffel_bilin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (x : E) :
     E →L[ℝ] E →L[ℝ] E :=
   (LinearMap.mk₂ ℝ (fun v w => chartChristoffelContraction g p v w x)
-    (fun v₁ v₂ w => ChartChristoffel.contraction_add_left v₁ v₂ w)
-    (fun c v w => ChartChristoffel.contraction_smul_left c v w)
-    (fun v w₁ w₂ => ChartChristoffel.contraction_add_right v w₁ w₂)
-    (fun c v w => ChartChristoffel.contraction_smul_right c v w)).toContinuousBilinearMap
+    (fun v₁ v₂ w => Connection.ParallelTransport.contraction_add_left v₁ v₂ w)
+    (fun c v w => Connection.ParallelTransport.contraction_smul_left c v w)
+    (fun v w₁ w₂ => Connection.ParallelTransport.contraction_add_right v w₁ w₂)
+    (fun c v w => Connection.ParallelTransport.contraction_smul_right c v w)).toContinuousBilinearMap
 
 theorem chartLeadingPlaneProjection_graph_equation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -92,7 +91,7 @@ theorem chartLeadingPlaneProjection_graph_equation
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -105,7 +104,7 @@ theorem chartLeadingPlaneProjection_graph_equation
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
     ContDiffOn ℝ ∞ h e.target ∧
@@ -264,18 +263,18 @@ theorem chartLeadingPlaneProjection_graph_equation
     have hWsmooth (k : Fin 2) : ContDiffOn ℝ ∞ (fun y => W y k) e.target :=
       contDiffOn_const.add ((hdh.clm_apply contDiffOn_const).smul contDiffOn_const)
     have hG (k l : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞
-        (fun y => chartGramMatrix g p (U (e.symm y)) k l) e.target := by
-      have hc := (Operator.chartGramOnE_contDiffOn g p k l).comp hY
+        (fun y => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U (e.symm y)) k l) e.target := by
+      have hc := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g p k l).comp hY
         (fun y hy => (hYchart y hy).1)
       exact hc.congr (fun y hy =>
-        congrArg (fun x : M => chartGramMatrix g p x k l) (hYchart y hy).2.symm)
+        congrArg (fun x : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x k l) (hYchart y hy).2.symm)
     have hcoord (k : Fin (Module.finrank ℝ E)) (i : Fin 2) :
-        ContDiffOn ℝ ∞ (fun y => (chartModelBasis E).equivFun (W y i) k) e.target :=
+        ContDiffOn ℝ ∞ (fun y => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun (W y i) k) e.target :=
       (chartCoordCLM E k).contDiff.comp_contDiffOn (hWsmooth i)
     have hsum := ContDiffOn.sum (fun k (_ : k ∈ Finset.univ) =>
       ContDiffOn.sum (fun l (_ : l ∈ Finset.univ) =>
         ((hG k l).mul (hcoord k i)).mul (hcoord l j)))
-    simpa only [H, chartGramBilin_apply] using hsum
+    simpa only [H, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply] using hsum
   have hHpos (y : ℂ) (hy : y ∈ e.target) : (H y).PosDef := by
     as_aux_lemma =>
       let Qy := chartGramBilin g p (U (e.symm y))

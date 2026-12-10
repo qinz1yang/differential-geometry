@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff Topology
 
@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 def PersistentCuspExterior.cuspPart (E : PersistentCuspExterior cores)
@@ -145,7 +145,7 @@ theorem frontier_region_eq_torus (E : PersistentCuspExterior cores) {t : ℝ}
     have h := ((E.truncation i).core.model).compl_interior (M := (E.truncation i).core.Carrier)
     rw [← (E.truncation i).boundary_exhausted, ← h]
     rfl
-  rw [hb, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.image, image_iUnion, image_iUnion]
+  rw [hb, DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.image, image_iUnion, image_iUnion]
   refine iUnion_congr fun k => ?_
   ext y
   constructor

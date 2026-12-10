@@ -17,18 +17,17 @@ noncomputable section
 open Bundle Function Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 open DifferentialGeometry.Analysis.Integration
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open BonnetMyers Exponential Variation VolumeComparison
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
-attribute [instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -114,13 +113,13 @@ private theorem pair_support_ball
   dsimp only
   have htoBall {y : M} (hy : y ∈ tsupport (φ : M → Real)) :
       riemannianEDist I p y < ENNReal.ofReal R := by
-    rw [← ENNReal.ofReal_toReal (riemannianEDist_ne_top (I := I) p y)]
+    rw [← ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I) p y)]
     exact (ENNReal.ofReal_lt_ofReal_iff hR).2 (hφR y hy)
   constructor
   · intro y hy
     apply htoBall
     apply support_gradFun_subset (I := I) g φ
-    exact support_tangentSectionAction_subset (I := I) X ρ hy
+    exact DivergenceTheorem.Global.support_tangentSectionAction_subset (I := I) X ρ hy
   · intro y hy
     apply htoBall
     apply subset_tsupport (φ : M → Real)
@@ -140,7 +139,7 @@ private theorem radial_pairing_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (φ : C^∞⟮I, M; Real⟯)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {a R : Real} (ha : 0 < a) (hR : 0 < R)
@@ -155,7 +154,7 @@ private theorem radial_pairing_le
     let K : Set E := SegmentInt (I := I) g hEnorm p ∩ gBall (I := I) g p R
     let F : E → M := fun v ↦ expMapIntrinsic (I := I) g hEnorm p
       (show TangentSpace I p from v)
-    let D : E → Real := fun v ↦ expJacobianDensity (I := I) g hEnorm p v
+    let D : E → Real := fun v ↦ Volume.Segment.Polar.expJacobianDensity (I := I) g hEnorm p v
     let QL : Real → Real := fun r ↦ K.indicator
       (fun v : E ↦ D v * tangentSectionAction (I := I) X ρ (F v)) (r • u.1)
     let QR : Real → Real := fun r ↦ K.indicator
@@ -179,7 +178,7 @@ private theorem radial_pairing_le
       gBall (I := I) g p R
   let F : E → M := fun v ↦ expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from v)
-  let D : E → Real := fun v ↦ expJacobianDensity (I := I) g hEnorm p v
+  let D : E → Real := fun v ↦ Volume.Segment.Polar.expJacobianDensity (I := I) g hEnorm p v
   let QL : Real → Real := fun r ↦ K.indicator
     (fun v : E ↦ D v * tangentSectionAction (I := I) X ρ (F v)) (r • u.1)
   let QR : Real → Real := fun r ↦ K.indicator
@@ -195,7 +194,7 @@ private theorem radial_pairing_le
     g.pos p u.1 hu0
   let L : Real := Real.sqrt (g.inner p (u.1 : TangentSpace I p) u.1)
   have hL : 0 < L := Real.sqrt_pos.mpr hu
-  obtain ⟨v, hON, hperp'⟩ := exists_perp_pos (I := I) g p
+  obtain ⟨v, hON, hperp'⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g p
     (u.1 : TangentSpace I p) hu
   have hperp : ∀ i, g.inner p (u.1 : TangentSpace I p) (v i) = 0 := by
     intro i
@@ -221,9 +220,9 @@ private theorem radial_pairing_le
   obtain ⟨b, hb, _hbR, hsetK⟩ := hray
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p
     (u.1 : TangentSpace I p)
-  let V := fun i ↦ intrinsicJacobi (I := I) g hEnorm p
+  let V := fun i ↦ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p
     (u.1 : TangentSpace I p) (v i)
-  let J : Real → Real := fun t ↦ normalChartDensity (I := I) g p 0 *
+  let J : Real → Real := fun t ↦ Volume.normalChartDensity (I := I) g p 0 *
     curveDensity (I := I) g γ V t
   have hFγ (t : Real) : F (t • u.1) = γ t := by
     change intrinsicGeodesic (I := I) g hEnorm p
@@ -238,7 +237,7 @@ private theorem radial_pairing_le
           (t • (u.1 : TangentSpace I p)) 1 =
           intrinsicGeodesic (I := I) g hEnorm p
             (u.1 : TangentSpace I p) (t * 1) :=
-        intrinsicGeodesic_smul_apply (I := I) g hEnorm p
+        Volume.Segment.Polar.intrinsicGeodesic_smul_apply (I := I) g hEnorm p
           (u.1 : TangentSpace I p) t 1
       _ = intrinsicGeodesic (I := I) g hEnorm p
           (u.1 : TangentSpace I p) t := by rw [mul_one]
@@ -257,17 +256,17 @@ private theorem radial_pairing_le
     rw [← hFγ]
     change (riemannianEDist I p (F (t • u.1))).toReal = t * L
     rw [← (mem_segmentDom (I := I)).mp htDom]
-    convert sqrt_gInner_smul_self (I := I) g p ht.1.le
+    convert Exponential.sqrt_gInner_smul_self (I := I) g p ht.1.le
       (u.1 : TangentSpace I p) using 1
     rfl
   have hrad : ∀ t ∈ Ioo (0 : Real) b,
       HasDerivAt J
-          (normalChartDensity (I := I) g p 0 *
-            (curveMean (I := I) g γ V t * curveDensity (I := I) g γ V t)) t ∧
+          (Volume.normalChartDensity (I := I) g p 0 *
+            (Variation.Jacobi.curveMean (I := I) g γ V t * curveDensity (I := I) g γ V t)) t ∧
         deriv J t ≤ ((d : Nat) : Real) / t * J t ∧
         D (t • u.1) * t ^ d = J t := by
     dsimp only [D, J, γ, V, d]
-    exact radialDensity_deriv_le_of_segmentInt (I := I) g hEnorm p
+    exact Volume.radialDensity_deriv_le_of_segmentInt (I := I) g hEnorm p
       (u.1 : TangentSpace I p) b hu v hON hperp
       (fun t ht ↦ hseg ht) hRic
   let a₀ : Real := min (a / (2 * L)) (b / 2)
@@ -297,7 +296,7 @@ private theorem radial_pairing_le
       intro t ht
       exact hseg ⟨ha₀.trans_le ht.1, ht.2.trans_lt hc.2⟩
     simpa only [γ, V, J] using
-      radialDensity_absolutelyContinuousOnInterval_of_segmentInt
+      Volume.radialDensity_absolutelyContinuousOnInterval_of_segmentInt
         (I := I) g hEnorm p (u.1 : TangentSpace I p)
         ha₀ hc.1.le hu v hON hsegc
   have hψ_ac : ∀ c ∈ Ioo a₀ b, AbsolutelyContinuousOnInterval ψ a₀ c := by
@@ -448,7 +447,7 @@ theorem dist_gradient_pairing_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (hd : 0 < Module.finrank Real E - 1)
     (hRic : RicciBoundedBelow (I := I) g 0)
     (φ : C^∞⟮I, M; Real⟯)
@@ -500,7 +499,7 @@ theorem dist_gradient_pairing_le
       gBall (I := I) g p S
   let F : E → M := fun v ↦ expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from v)
-  let D : E → Real := fun v ↦ expJacobianDensity (I := I) g hEnorm p v
+  let D : E → Real := fun v ↦ Volume.Segment.Polar.expJacobianDensity (I := I) g hEnorm p v
   let A : E → Real := fun v ↦ D v *
     tangentSectionAction (I := I) X ρ (F v)
   let B : E → Real := fun v ↦ D v *
@@ -510,35 +509,35 @@ theorem dist_gradient_pairing_le
       (measurableSet_gBall (I := I) g p S)
   have hinj : Set.InjOn F K :=
     (exp_inj_segmentInt (I := I) g hEnorm p).mono inter_subset_left
-  have hAon : IntegrableOn A K (modelHaar (E := E)) := by
+  have hAon : IntegrableOn A K (Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
     simpa only [A, D, F, smul_eq_mul] using
       (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
         (tangentSectionAction (I := I) X ρ) hA.integrableOn.aestronglyMeasurable).mp
           hA.integrableOn
-  have hBon : IntegrableOn B K (modelHaar (E := E)) := by
+  have hBon : IntegrableOn B K (Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
     simpa only [B, D, F, smul_eq_mul] using
       (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
         (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y)
         hB.integrableOn.aestronglyMeasurable).mp hB.integrableOn
-  have hAI : Integrable (K.indicator A) (modelHaar (E := E)) :=
+  have hAI : Integrable (K.indicator A) (Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
     hAon.integrable_indicator hK
-  have hBI : Integrable (K.indicator B) (modelHaar (E := E)) :=
+  have hBI : Integrable (K.indicator B) (Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
     hBon.integrable_indicator hK
   have hPA := MeasureTheory.integrable_polar_prod
-    (modelHaar (E := E)) (K.indicator A) hAI
+    (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (K.indicator A) hAI
   have hPB := MeasureTheory.integrable_polar_prod
-    (modelHaar (E := E)) (K.indicator B) hBI
+    (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (K.indicator B) hBI
   have hpolarA :
       (∫ y, tangentSectionAction (I := I) X ρ y
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
         ∫ u : Metric.sphere (0 : E) 1,
           ∫ r : Ioi (0 : Real), K.indicator A (r.1 • u.1)
-            ∂(Measure.volumeIoiPow d) ∂(modelHaar (E := E)).toSphere := by
+            ∂(Measure.volumeIoiPow d) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
     calc
       _ = ∫ y in F '' K, tangentSectionAction (I := I) X ρ y
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
         simpa only [K, A, D, F, d] using
-          integral_eq_segmentBall_image (I := I) g hEnorm p hS
+          Volume.integral_eq_segmentBall_image (I := I) g hEnorm p hS
             (tangentSectionAction (I := I) X ρ) hsupp.1
       _ = _ := by
         dsimp only [K, A, D, F, d]
@@ -550,19 +549,19 @@ theorem dist_gradient_pairing_le
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
         ∫ u : Metric.sphere (0 : E) 1,
           ∫ r : Ioi (0 : Real), K.indicator B (r.1 • u.1)
-            ∂(Measure.volumeIoiPow d) ∂(modelHaar (E := E)).toSphere := by
+            ∂(Measure.volumeIoiPow d) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
     calc
       _ = ∫ y in F '' K, ((d : Nat) : Real) / ρ y * φ y
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
         simpa only [K, B, D, F, d] using
-          integral_eq_segmentBall_image (I := I) g hEnorm p hS
+          Volume.integral_eq_segmentBall_image (I := I) g hEnorm p hS
             (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y) hsupp.2
       _ = _ := by
         dsimp only [K, B, D, F, d]
         simpa only [d, smul_eq_mul] using!
           integral_image_segmentInt_inter_gBall_eq_polar (I := I) g hEnorm p S
             (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y) hB.integrableOn
-  have hslices : ∀ᵐ u ∂(modelHaar (E := E)).toSphere,
+  have hslices : ∀ᵐ u ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere,
       -(∫ r : Ioi (0 : Real), K.indicator A (r.1 • u.1)
           ∂(Measure.volumeIoiPow d)) ≤
         ∫ r : Ioi (0 : Real), K.indicator B (r.1 • u.1)
@@ -582,12 +581,12 @@ theorem dist_isLaplacianLEDistributionalOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (hd : 0 < Module.finrank Real E - 1)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     let d : Nat := Module.finrank Real E - 1
     let ρ : M → Real := fun y ↦ (riemannianEDist I p y).toReal
-    IsLaplacianLEDistributionalOn (I := I) g ρ
+    Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g ρ
       (fun y ↦ ((d : Nat) : Real) / ρ y) ({p}ᶜ : Set M) := by
   let d : Nat := Module.finrank Real E - 1
   let ρ : M → Real := fun y ↦ (riemannianEDist I p y).toReal
@@ -601,4 +600,4 @@ theorem dist_isLaplacianLEDistributionalOn
     simpa only [d, ρ] using
       dist_gradient_pairing_le (I := I) g hEnorm p hd hRic φ hφ hφp hφ0
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance

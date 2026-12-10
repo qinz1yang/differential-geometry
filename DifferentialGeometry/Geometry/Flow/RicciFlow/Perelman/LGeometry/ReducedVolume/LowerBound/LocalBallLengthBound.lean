@@ -16,8 +16,7 @@ open _root_.Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -27,14 +26,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-local instance LocalBallLengthBound.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.LocalBallLengthBound.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redLen_ramp_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t₀ t₁ omega : Real} (ht₀omega : t₀ ≤ omega)
     (hregFwd : Icc t₀ t₁ ⊆ D.regular) (p : M)
     {K : Set E} (hKc : IsCompact K) (hKconv : Convex Real K)
@@ -120,7 +119,7 @@ theorem redLen_ramp_bound
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redLen_ball_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t₀ t₁ omega : Real} (ht₀omega : t₀ ≤ omega)
     (hregFwd : Icc t₀ t₁ ⊆ D.regular) (p : M)
     (q : E) {R : Real} (hR : 0 < R)

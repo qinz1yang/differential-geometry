@@ -11,8 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 
 universe u
@@ -21,13 +20,13 @@ theorem exists_spatial_neck_shared_collar_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
           ∀ t : ℝ, t ∈ Ioo (-1 : ℝ) 1 →
-          ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun p : Sphere 2 => nk₀.map (p, t)),
+          ∃ c : SmoothTwoSidedCollar SphereModel ThreeManifold.CapCore.ThreeSpaceModel (fun p : Sphere 2 => nk₀.map (p, t)),
             c.radius < min (t + 1) (1 - t) ∧
             (∀ x : Sphere 2 × symmetricOpenInterval c.radius,
               c.toFun x = nk₀.map (x.1, t + (x.2 : ℝ))) ∧
@@ -69,12 +68,12 @@ end DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.unit_slab_local_sides
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     let L := nk.map '' (univ ×ˢ Ioo (-1 : ℝ) t)
     let U := nk.map '' (univ ×ˢ Ioo t 1)

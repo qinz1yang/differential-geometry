@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Topology Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_normal_graph_jets (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
@@ -252,4 +252,4 @@ theorem exists_uniform_cloud_normal_graph_jets (k : ℕ) (C : ℝ) (hC : 0 ≤ C
             (pow_nonneg (inv_nonneg.mpr hr.le) j)
         _ = F m*δ*r i*((r i)⁻¹)^j := rfl
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

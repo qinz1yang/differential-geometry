@@ -26,12 +26,12 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy
 
 open DifferentialGeometry.Geometry (diskExtension diskExtension_coe)
 
 def rotatedDiskMap {M : Type*} [TopologicalSpace M]
-    (u : C(closedDisk, M)) (ζ : Circle) : C(closedDisk, M) :=
+    (u : C(DifferentialGeometry.Topology.closedDisk, M)) (ζ : Circle) : C(DifferentialGeometry.Topology.closedDisk, M) :=
   u.comp ⟨fun z => ⟨rotation ζ z, by
     simpa only [Metric.mem_closedBall, dist_zero_right, LinearIsometryEquiv.norm_map]
       using z.property⟩,
@@ -39,13 +39,13 @@ def rotatedDiskMap {M : Type*} [TopologicalSpace M]
 
 @[simp]
 theorem rotatedDiskMap_apply {M : Type*} [TopologicalSpace M]
-    (u : C(closedDisk, M)) (ζ : Circle) (z : closedDisk) :
+    (u : C(DifferentialGeometry.Topology.closedDisk, M)) (ζ : Circle) (z : DifferentialGeometry.Topology.closedDisk) :
     rotatedDiskMap u ζ z = u ⟨rotation ζ z, by
       simpa only [Metric.mem_closedBall, dist_zero_right, LinearIsometryEquiv.norm_map]
         using z.property⟩ := rfl
 
 theorem diskExtension_rotatedDiskMap_eq {M : Type*} [TopologicalSpace M]
-    (u : C(closedDisk, M)) (ζ : Circle) {z : ℂ} (hz : z ∈ Metric.closedBall 0 1) :
+    (u : C(DifferentialGeometry.Topology.closedDisk, M)) (ζ : Circle) {z : ℂ} (hz : z ∈ Metric.closedBall 0 1) :
     diskExtension (rotatedDiskMap u ζ) z = diskExtension u (rotation ζ z) := by
   rw [diskExtension_coe _ ⟨z, hz⟩, rotatedDiskMap_apply,
     diskExtension_coe u ⟨rotation ζ z, by
@@ -53,28 +53,28 @@ theorem diskExtension_rotatedDiskMap_eq {M : Type*} [TopologicalSpace M]
         using hz⟩]
 
 theorem rotatedDiskMap_diskBoundary {M : Type*} [TopologicalSpace M]
-    (u : C(closedDisk, M)) (d t : ℝ) :
-    rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) (diskBoundary (t : loopCircle)) =
-      u (diskBoundary ((d + t : ℝ) : loopCircle)) := by
+    (u : C(DifferentialGeometry.Topology.closedDisk, M)) (d t : ℝ) :
+    rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) (DifferentialGeometry.Topology.diskBoundary (t : DifferentialGeometry.Topology.loopCircle)) =
+      u (DifferentialGeometry.Topology.diskBoundary ((d + t : ℝ) : DifferentialGeometry.Topology.loopCircle)) := by
   apply congrArg u
   apply Subtype.ext
-  change rotation (Circle.exp (2 * Real.pi * d)) (diskBoundary (t : loopCircle) : ℂ) =
-    (diskBoundary ((d + t : ℝ) : loopCircle) : ℂ)
-  simp only [diskBoundary_coe, rotation_apply, Circle.coe_exp]
+  change rotation (Circle.exp (2 * Real.pi * d)) (DifferentialGeometry.Topology.diskBoundary (t : DifferentialGeometry.Topology.loopCircle) : ℂ) =
+    (DifferentialGeometry.Topology.diskBoundary ((d + t : ℝ) : DifferentialGeometry.Topology.loopCircle) : ℂ)
+  simp only [DifferentialGeometry.Topology.diskBoundary_coe, rotation_apply, Circle.coe_exp]
   rw [← Complex.exp_add]
   congr 1
   push_cast
   ring
 
 theorem rotatedDiskMap_trace_lift {M : Type*} [TopologicalSpace M]
-    (u : C(closedDisk, M)) (γ : freeLoop M) (ψ : ℝ → ℝ)
-    (htrace : ∀ t : ℝ, u (diskBoundary (t : loopCircle)) = γ (ψ t : loopCircle))
+    (u : C(DifferentialGeometry.Topology.closedDisk, M)) (γ : DifferentialGeometry.Topology.freeLoop M) (ψ : ℝ → ℝ)
+    (htrace : ∀ t : ℝ, u (DifferentialGeometry.Topology.diskBoundary (t : DifferentialGeometry.Topology.loopCircle)) = γ (ψ t : DifferentialGeometry.Topology.loopCircle))
     (d t : ℝ) :
-    rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) (diskBoundary (t : loopCircle)) =
-      γ (ψ (d + t) : loopCircle) := by
+    rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) (DifferentialGeometry.Topology.diskBoundary (t : DifferentialGeometry.Topology.loopCircle)) =
+      γ (ψ (d + t) : DifferentialGeometry.Topology.loopCircle) := by
   rw [rotatedDiskMap_diskBoundary, htrace]
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy
 
 namespace DifferentialGeometry.Geometry
 
@@ -87,16 +87,16 @@ theorem riemannian_lipschitz_rotatedDiskMap
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {K : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (K : ℝ≥0∞) * edist x y)
     (ζ : Circle) (x y : closedDisk) :
-    riemannianEDistOf g (rotatedDiskMap u ζ x) (rotatedDiskMap u ζ y) ≤
+    riemannianEDistOf g (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ x) (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ y) ≤
       (K : ℝ≥0∞) * edist x y := by
   have h := hu ⟨rotation ζ x, by
       simpa only [Metric.mem_closedBall, dist_zero_right, LinearIsometryEquiv.norm_map]
         using x.property⟩ ⟨rotation ζ y, by
       simpa only [Metric.mem_closedBall, dist_zero_right, LinearIsometryEquiv.norm_map]
         using y.property⟩
-  change riemannianEDistOf g (rotatedDiskMap u ζ x) (rotatedDiskMap u ζ y) ≤
+  change riemannianEDistOf g (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ x) (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ y) ≤
     (K : ℝ≥0∞) * edist (rotation ζ (x : ℂ)) (rotation ζ (y : ℂ)) at h
-  change riemannianEDistOf g (rotatedDiskMap u ζ x) (rotatedDiskMap u ζ y) ≤
+  change riemannianEDistOf g (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ x) (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ y) ≤
     (K : ℝ≥0∞) * edist (x : ℂ) (y : ℂ)
   simpa only [(rotation ζ).isometry.edist_eq] using h
 
@@ -137,7 +137,7 @@ theorem integral_diskMapEnergyDensity_comp_rotation_preimage
 theorem integral_diskMapEnergyDensity_rotatedDiskMap_preimage
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) (ζ : Circle)
     {s : Set ℂ} (hs : s ⊆ Metric.closedBall (0 : ℂ) 1) :
-    (∫ z in rotation ζ ⁻¹' s, diskMapEnergyDensity g (diskExtension (rotatedDiskMap u ζ)) z) =
+    (∫ z in rotation ζ ⁻¹' s, diskMapEnergyDensity g (diskExtension (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ)) z) =
       ∫ z in s, diskMapEnergyDensity g (diskExtension u) z := by
   have hsub : rotation ζ ⁻¹' s ⊆ Metric.closedBall (0 : ℂ) 1 := by
     intro z hz
@@ -146,9 +146,9 @@ theorem integral_diskMapEnergyDensity_rotatedDiskMap_preimage
   rw [← integral_diskMapEnergyDensity_comp_rotation_preimage g (diskExtension u) ζ s]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae_restrict_of_subset hsub ae_disk_interior] with z hz
-  have heq : diskExtension (rotatedDiskMap u ζ) =ᶠ[𝓝 z] diskExtension u ∘ rotation ζ := by
+  have heq : diskExtension (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ) =ᶠ[𝓝 z] diskExtension u ∘ rotation ζ := by
     filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-    exact diskExtension_rotatedDiskMap_eq u ζ (Metric.ball_subset_closedBall hw)
+    exact MinimalSurface.Plateau.Energy.diskExtension_rotatedDiskMap_eq u ζ (Metric.ball_subset_closedBall hw)
   unfold diskMapEnergyDensity diskMapPartial
   rw [heq.mfderiv_eq, heq.eq_of_nhds]
   rfl
@@ -156,7 +156,7 @@ theorem integral_diskMapEnergyDensity_rotatedDiskMap_preimage
 theorem integral_diskMapEnergyDensity_rotatedDiskMap
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) (ζ : Circle) :
     (∫ z in Metric.closedBall (0 : ℂ) 1,
-      diskMapEnergyDensity g (diskExtension (rotatedDiskMap u ζ)) z) =
+      diskMapEnergyDensity g (diskExtension (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ)) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z := by
   have hs : rotation ζ ⁻¹' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall (0 : ℂ) 1 := by
     ext z
@@ -168,7 +168,7 @@ theorem integral_diskMapEnergyDensity_rotatedDiskMap
 theorem integral_diskMapEnergyDensity_rotatedDiskMap_boundaryLens
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) (ζ : Circle) (a : ℝ) :
     (∫ z in Analysis.boundaryLens a,
-      diskMapEnergyDensity g (diskExtension (rotatedDiskMap u ζ)) z) =
+      diskMapEnergyDensity g (diskExtension (MinimalSurface.Plateau.Energy.rotatedDiskMap u ζ)) z) =
       ∫ z in Metric.closedBall (rotation ζ (-1)) a ∩ Metric.closedBall (0 : ℂ) 1,
         diskMapEnergyDensity g (diskExtension u) z := by
   simpa only [Analysis.preimage_rotated_boundaryLens] using

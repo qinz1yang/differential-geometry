@@ -13,11 +13,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -83,7 +81,7 @@ theorem exists_iteratedFDerivWithin_chartComponent_le_toHs
           (fun z : E => tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx
             ((extChartAt I α).symm z))
           (interior (extChartAt I α).target) y‖ ≤
-        C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by
+        C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by
   classical
   set e : E ≃L[ℝ] EuclN := toEuclidean (E := E) with he
   set K : Set EuclN := e '' B with hK
@@ -91,7 +89,7 @@ theorem exists_iteratedFDerivWithin_chartComponent_le_toHs
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α := by
     rw [hK]
     rintro z ⟨y, hy, rfl⟩
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
     have hy' : y ∈ (extChartAt I α).target := interior_subset (hBsub hy)
     simpa only [Set.mem_preimage, he, ContinuousLinearEquiv.symm_apply_apply] using hy'
   obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
@@ -103,7 +101,7 @@ theorem exists_iteratedFDerivWithin_chartComponent_le_toHs
   have hb : ‖iteratedFDeriv ℝ m
       (tensorComponentEuclideanChart (I := I) (M := M) g r s S α Idx Jdx)
       (toEuclidean (E := E) y)‖ ≤
-      C₁ * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by
+      C₁ * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by
     simpa only [he] using hC₁ S (e y) ⟨y, hy, rfl⟩
   calc ‖iteratedFDerivWithin ℝ m
         (fun z : E => tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx
@@ -114,10 +112,10 @@ theorem exists_iteratedFDerivWithin_chartComponent_le_toHs
             (tensorComponentEuclideanChart (I := I) (M := M) g r s S α Idx Jdx)
             (toEuclidean (E := E) y)‖ := hcomp
     _ ≤ ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖ ^ m *
-          (C₁ * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S‖) :=
+          (C₁ * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S‖) :=
         mul_le_mul_of_nonneg_left hb (by positivity)
     _ = ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖ ^ m * C₁ *
-          ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by ring
+          ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S‖ := by ring
 
 end Sobolev
 end Analysis

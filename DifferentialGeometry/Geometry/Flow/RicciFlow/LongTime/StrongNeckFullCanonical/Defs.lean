@@ -21,8 +21,8 @@ variable (H : RetainedCoreHistory.{u})
 def StronglyCanonicalAtFull (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
     (t : ℝ) : Prop :=
-  ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
-    ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) → H.toHistory.HistoryStrongNeckFull k G ε₁ y t)
+  ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
+    ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → H.toHistory.HistoryStrongNeckFull k G ε₁ y t)
 
 def StronglyCanonicalBeforeFull (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=

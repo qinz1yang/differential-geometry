@@ -37,24 +37,18 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (metricCauchySchwarzBound ccTensorBilinSymm)
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Metric.Perturbation (metricCauchySchwarzBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,14 +62,14 @@ def connTermEndo (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x) :=
   -(((ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x) (TangentSpace I x)).flip
       (metricComparisonEndomorphism (I := I) g₀ g₁ x)).comp
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).flip)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma connTermEndo_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 w : TangentSpace I x) :
     connTermEndo (I := I) g₀ g₁ x v0 w =
-      - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0 := by
+      - DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0 := by
   rw [connTermEndo, neg_apply, neg_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
     ContinuousLinearMap.compL_apply, ContinuousLinearMap.comp_apply,
@@ -83,7 +77,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 
 def sharpTermEndo (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  (endoCovariantDerivative (I := I) (M := M) g₀)
+  (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x
     - connTermEndo (I := I) g₀ g₁ x
 
@@ -94,11 +88,11 @@ lemma sharpTermEndo_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 w : TangentSpace I x) :
     sharpTermEndo (I := I) g₀ g₁ x v0 w =
       inverseMetricSharpFib (I := I) g₁ x
-        (dualToCotangent (I := I)
-          (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x w)).comp
-              ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+          (-(DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToCLM (I := I) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x w)).comp
+              ((DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
   rw [sharpTermEndo, sub_apply, sub_apply,
-    connTermEndo_apply, endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x v0 w]
+    connTermEndo_apply, Integration.L2.Tensor.endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x v0 w]
   abel
 
 omit [CompactSpace M] in
@@ -106,12 +100,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma endoCov_eq_connTerm_add_sharpTerm (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 : TangentSpace I x) :
-    (endoCovariantDerivative (I := I) (M := M) g₀)
+    (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v0 =
       connTermEndo (I := I) g₀ g₁ x v0 + sharpTermEndo (I := I) g₀ g₁ x v0 := by
   apply ContinuousLinearMap.ext; intro w
   rw [add_apply, connTermEndo_apply, sharpTermEndo_apply,
-    endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x v0 w]
+    Integration.L2.Tensor.endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x v0 w]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -139,10 +133,10 @@ theorem connTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
         (connTermEndo (I := I) g₀ g₁ x (V0 x) (W x))) := by
   have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (W x)) (V0 x))) :=
-    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀
-      (metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W) V0.contMDiff
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) g₁ g₀
+      (Integration.L2.Tensor.metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W) V0.contMDiff
   refine (hconn.neg_section).congr (fun x => ?_)
   rw [connTermEndo_apply]
   rfl
@@ -156,7 +150,7 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
         (sharpTermEndo (I := I) g₀ g₁ x (V0 x) (W x))) := by
   have hendo : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        ((endoCovariantDerivative (I := I) (M := M) g₀)
+        ((Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V0 x) (W x))) := by
     have hΛcovW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
@@ -178,12 +172,12 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
       endoApplySection_contMDiff_aux (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
         ⟨_, hcovWsec⟩
     refine (hΛcovW.sub_section hcovW).congr (fun x => ?_)
-    rw [endoCovariantDerivative_apply (I := I) (M := M) g₀
+    rw [Spectral.Tensor.CovGrad.OperatorField.Calculus.endoCovariantDerivative_apply (I := I) (M := M) g₀
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) W x (V0 x)]
     rfl
   refine (hendo.sub_section (connTermEndo_inner_contMDiff (I := I) g₀ g₁ V0 W)).congr (fun x => ?_)
   rw [show sharpTermEndo (I := I) g₀ g₁ x (V0 x) (W x) =
-      (endoCovariantDerivative (I := I) (M := M) g₀)
+      (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V0 x) (W x)
       - connTermEndo (I := I) g₀ g₁ x (V0 x) (W x) from by
     rw [sharpTermEndo, sub_apply, sub_apply]]
@@ -260,25 +254,25 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 private local instance tensor0STotalSpaceTopology (s : ℕ) :
     TopologicalSpace (TotalSpace (Tensor0SModel s ℝ E)
       (fun x : M => Tensor0SSpace s I x)) :=
-  Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
+  DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
 
 def bilinEndoCovariantDerivative (g : SmoothRiemannianMetric I M) :
     CovariantDerivative I (E →L[ℝ] (E →L[ℝ] E))
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :=
-  HomConnection.homBundleCovariantDerivative I M
+  HomBundle.Basic.homBundleCovariantDerivative I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
+    (leviCivitaConnection (I := I) g) (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
 
 instance bilinEndoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M) :
     (bilinEndoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ := by
   let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
     exact
       (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-  exact HomConnection.homBundleCovariantDerivative_contMDiff I M
+  exact HomBundle.Basic.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
+    (leviCivitaConnection (I := I) g) (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
@@ -287,12 +281,12 @@ theorem bilinEndoCovariantDerivative_apply (g : SmoothRiemannianMetric I M)
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
     (Y : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) (v : E) :
     ((bilinEndoCovariantDerivative (I := I) (M := M) g) Term x v) (Y x) =
-      (endoCovariantDerivative (I := I) (M := M) g) (fun y => (Term y) (Y y)) x v -
+      (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g) (fun y => (Term y) (Y y)) x v -
         (Term x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v) :=
-  HomConnection.homBundleCovariantDerivative_apply I M
+  HomBundle.Basic.homBundleCovariantDerivative_apply I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g) Term Y x v
+    (leviCivitaConnection (I := I) g) (Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g) Term Y x v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -415,14 +409,14 @@ lemma curry_termSlotFib_eq_slotInsert (s : ℕ) (x : M)
     (A : Tensor0SSpace (s + 1) I x) (v0 : TangentSpace I x) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x
         (bilinearSlotInsertCLM (I := I) (M := M) s x Term A)) v0 =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0) A := by
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0) A := by
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x).injective
   refine ContinuousMultilinearMap.ext (fun vt => ?_)
   change Tensor0SSpace.eval
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x
         (bilinearSlotInsertCLM (I := I) (M := M) s x Term A)) v0) vt =
     Tensor0SSpace.eval
-      (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0) A) vt
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0) A) vt
   rw [tensor0S_curry_apply_eval, termSlotFib_apply_eval]
   simp only [Fin.cons_zero]
   rfl

@@ -41,7 +41,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Set CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 variable {n : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel n) H} [I.Boundaryless]
@@ -65,11 +65,11 @@ private theorem minimum_morse_index_eq_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have hsqrt : Real.sqrt (2 * (R ^ 2 / 2)) = R := by
     rw [show 2 * (R ^ 2 / 2) = R ^ 2 by ring, Real.sqrt_sq hR.le]
   have hbound : morseNorm n (cellMap R u) ≤ R := by
-    have h := norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
+    have h := Attachment.norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
     rw [hsqrt] at h
     exact h
   have heq := hnormal (cellMap R u) hbound
-  rw [morseNormalForm_cellMap, hu] at heq
+  rw [Attachment.morseNormalForm_cellMap, hu] at heq
   have hle := hmin (Φ (cellMap R u))
   linarith only [hle, heq, sq_pos_of_pos hR]
 

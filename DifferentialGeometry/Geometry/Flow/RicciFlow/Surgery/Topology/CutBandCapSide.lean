@@ -40,18 +40,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [T2Space M] (T : TubeSystem M)
 
 
 theorem exists_capCore_in_cutCore_of_spatialNeck_center_close
-    [IsManifold Manifold.ThreeSpaceModel ∞ M]
-    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    [IsManifold CapCore.ThreeSpaceModel ∞ M]
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
@@ -59,15 +59,15 @@ theorem exists_capCore_in_cutCore_of_spatialNeck_center_close
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core := by
   have hinside := T.closedBand_subset_cap_core_interior_of_spatialNeck_center_close
     cap hdepth nk a hmap hclose
   have hsmall : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (nk.eps_small.trans (by norm_num))
-  have hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)) := by
+  have hsmooth : ∀ side : Bool, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (T.boundarySphere (a, side)) := by
     intro side
-    have heq : (T.boundarySphere (a, side) : Sphere 2 → M) =
+    have heq : (T.boundarySphere (a, side) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → M) =
         fun z => nk.map (z, (boundaryLevel side).val) := by
       funext z
       exact hmap (z, boundaryLevel side) (by cases side <;> norm_num [boundaryLevel])
@@ -75,19 +75,19 @@ theorem exists_capCore_in_cutCore_of_spatialNeck_center_close
     apply nk.isSmoothEmbedding_level
     cases side <;> simpa only [boundaryLevel, Bool.false_eq_true, ite_false, ite_true,
       abs_neg, abs_one] using hsmall
-  exact DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_boundary_spheres_subset T a cap.coreModel hsmooth
+  exact DifferentialGeometry.Topology.ThreeManifold.exists_capCore_in_cutCore_of_boundary_spheres_subset T a cap.coreModel hsmooth
     (T.central_and_boundary_spheres_subset_of_closedBand_subset a hinside).2 hanchor
 
 
 section
 
-variable [IsManifold Manifold.ThreeSpaceModel ∞ M]
+variable [IsManifold CapCore.ThreeSpaceModel ∞ M]
 
 theorem exists_capCore_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
@@ -95,24 +95,24 @@ theorem exists_capCore_component_of_spatialNeck_center_close
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core ∧
       ∀ z : T.core, z.val ∈ K → connectedComponent z = (Subtype.val : T.core → M) ⁻¹' K := by
   obtain ⟨side, K, hK, hKU, hfront, hcore⟩ :=
     T.exists_capCore_in_cutCore_of_spatialNeck_center_close cap hdepth nk a hmap hclose hanchor
   exact ⟨side, K, hK, hKU, hfront, hcore, fun z hz =>
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_spatialNeck T hK.some hcore (a, side)
+    DifferentialGeometry.Topology.ThreeManifold.connectedComponent_eq_preimage_of_capCore_of_spatialNeck T hK.some hcore (a, side)
       hfront nk hmap z hz⟩
 
 variable [SigmaCompactSpace M]
 
 theorem exists_capCore_discarded_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps epsc C1 C2 t : ℝ} {x p : M}
     (W : CanonicalWitness S J epsc C1 C2 x t)
     (cap : LocalCap S J epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
@@ -123,7 +123,7 @@ theorem exists_capCore_discarded_component_of_spatialNeck_center_close
     (R : Set (ConnectedComponents T.core))
     (hlow : ∀ c ∈ R, ∃ z : T.core, ConnectedComponents.mk z = c ∧
       C2 * S.scalar t z.val < S.scalar t x) :
-    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core ∧
       (∀ z : T.core, z.val ∈ K →
         connectedComponent z = (Subtype.val : T.core → M) ⁻¹' K) ∧
@@ -147,4 +147,4 @@ theorem exists_capCore_discarded_component_of_spatialNeck_center_close
 
 end
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

@@ -14,11 +14,10 @@ noncomputable section
 
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -103,4 +102,4 @@ theorem exists_uniform_curvature_bound_of_eventual (K : ℕ)
   rw [abs_of_nonneg hnonneg] at hbound
   exact hsingle.trans hbound
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

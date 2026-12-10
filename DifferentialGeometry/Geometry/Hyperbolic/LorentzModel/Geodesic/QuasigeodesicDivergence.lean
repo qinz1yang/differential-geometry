@@ -11,15 +11,14 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter
 
-namespace DifferentialGeometry.MorseDivergence
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicFaithful DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
-open DifferentialGeometry.AsymptoticRays DifferentialGeometry.GeodesicProjection DifferentialGeometry.BoundaryExtension
-open DifferentialGeometry.MorseStability DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicTransitive
-open DifferentialGeometry.ProjectionContraction
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.AsymptoticRays
+open DifferentialGeometry.MorseStability
 
 variable {n : ℕ}
 
@@ -1114,4 +1113,4 @@ theorem onSegment_tendsto_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUp
     linarith only [h9, hrb.1]
   linarith only [h6, hN, h8]
 
-end DifferentialGeometry.MorseDivergence
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

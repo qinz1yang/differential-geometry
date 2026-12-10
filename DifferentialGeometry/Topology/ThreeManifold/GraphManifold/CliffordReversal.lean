@@ -50,7 +50,7 @@ import all Mathlib.Topology.Neighborhoods
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold

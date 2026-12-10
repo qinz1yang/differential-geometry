@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Curve
 
@@ -70,8 +70,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -137,9 +137,9 @@ theorem exists_normal_expMap_eq_infDist [NeZero (Module.finrank ℝ E)]
     exact h
   · change Real.sqrt (g.inner s (δ • u) (δ • u)) = infDist x S
     have hu1 : g.inner s u u = 1 := hu.1
-    rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g s δ u, hu1, mul_one,
+    rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g s δ u, hu1, mul_one,
       Real.sqrt_sq dist_nonneg, hds, dist_comm]
 
 end Foot
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

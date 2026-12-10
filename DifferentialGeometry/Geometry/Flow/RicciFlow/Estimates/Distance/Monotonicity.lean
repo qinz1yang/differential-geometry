@@ -20,10 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [BoundarylessManifold I M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem riemannianEDistOf_antitone_of_ricci_nonnegative
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : ℝ}
     (hslab : Icc a b ⊆ D.carrier)
@@ -51,7 +51,7 @@ theorem riemannianEDistOf_antitone_of_ricci_nonnegative
         (S.metric t).inner z v v ≤ 1 * (S.metric s).inner z v v := by
       intro z v
       have hanti :=
-        Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+        RicciFlow.Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
           S hS hslab' hreg' hRic' z v
       have hz := hanti ⟨le_rfl, hlt.le⟩ ⟨hlt.le, le_rfl⟩ hlt.le
       simpa only [one_mul] using hz

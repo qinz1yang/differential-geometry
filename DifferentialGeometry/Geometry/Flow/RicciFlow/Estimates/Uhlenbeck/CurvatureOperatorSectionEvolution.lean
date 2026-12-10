@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJD : J ⊆ D.regular)
     {t : ℝ} (ht : t ∈ J)
@@ -96,7 +96,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
   rw [← hfun, ← hA t ht x] at hd
   exact hd
 
-theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
     (hJD : J ⊆ D.regular) (hdim : Module.finrank ℝ F = 3)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)

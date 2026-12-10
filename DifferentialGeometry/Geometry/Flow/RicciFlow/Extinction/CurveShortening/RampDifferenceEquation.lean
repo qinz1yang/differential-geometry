@@ -16,8 +16,6 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -29,19 +27,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace ProductCurve
 
-variable (c : ProductCurve M)
+variable (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
 
 end ProductCurve
 
 namespace CurveMap
 
-variable (c : CurveMap M)
+variable (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
 
 end CurveMap
 
 namespace ProductCurve
 
-variable (c : ProductCurve M)
+variable (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
 
 section ScalarMaximumPrinciple
 
@@ -52,12 +50,12 @@ end ProductCurve
 section Wiring
 
 variable [SigmaCompactSpace M] [T2Space M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rampLocalUniqueness_of_differenceSubsolution
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda)
-    (h : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b → ∀ c₁ c₂ : ProductCurve M,
+    (h : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b → ∀ c₁ c₂ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c₁.IsSolutionOn B.family.metric lambda (Icc s T) →
       c₂.IsSolutionOn B.family.metric lambda (Icc s T) →
       (∀ z, c₁.map z s = c₂.map z s) →
@@ -89,7 +87,7 @@ theorem rampLocalUniqueness_of_differenceSubsolution
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rampShortTimeUniqueness_of_differenceSubsolution
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda)
-    (h : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b → ∀ c₁ c₂ : ProductCurve M,
+    (h : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b → ∀ c₁ c₂ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c₁.IsSolutionOn B.family.metric lambda (Icc s T) →
       c₂.IsSolutionOn B.family.metric lambda (Icc s T) →
       (∀ z, c₁.map z s = c₂.map z s) →

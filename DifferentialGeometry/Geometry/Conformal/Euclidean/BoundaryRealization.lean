@@ -9,18 +9,18 @@ public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.Liouville
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
 
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open Matrix
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleBoundary
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
-open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.MobiusBoundary
-open DifferentialGeometry.LiouvilleRigidity
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
 
 variable {m : ℕ}
 
@@ -176,14 +176,14 @@ theorem eq_po_smul_of_continuous_on_horo {F : (Fin m → ℝ) → (Fin m → ℝ
       φ v = (poBoundaryMulAction (Nat.le_add_left 1 m)).smul g v := by
   obtain ⟨g, hgF⟩ := hF
   obtain ⟨ψ, hψ⟩ :=
-    DifferentialGeometry.BoundaryTopology.po_boundary_homeomorph (Nat.le_add_left 1 m) g
+    DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology.po_boundary_homeomorph (Nat.le_add_left 1 m) g
   refine ⟨g, fun v => ?_⟩
   have hagree : ∀ x : Fin m → ℝ, φ (horo x) = ψ (horo x) := fun x =>
     calc φ (horo x) = horo (F x) := h x
       _ = (poBoundaryMulAction (Nat.le_add_left 1 m)).smul g (horo x) := (hgF x).symm
       _ = ψ (horo x) := (hψ (horo x)).symm
   have hAll : ∀ v : BoundaryH (m+1), φ v = ψ v :=
-    DifferentialGeometry.MobiusBoundary.eq_on_boundary_of_eq_on_horo hφ ψ.continuous hm hagree
+    DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.eq_on_boundary_of_eq_on_horo hφ ψ.continuous hm hagree
   rw [hAll v, hψ v]
 
 noncomputable def boundaryHCongr {a b : ℕ} (h : a = b) : BoundaryH a ≃ₜ BoundaryH b := by
@@ -206,7 +206,7 @@ theorem isSimilarity_global_of_contDiff_conformal {F : EuclideanModelSpace m →
     ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m, ∀ z, F z = L z + t := by
   have hconfU : ∀ x ∈ (Set.univ : Set (EuclideanModelSpace m)), IsConformalMap (fderiv ℝ F x) :=
     fun x _ => hconf x
-  obtain hs | hi := LiouvilleMobius.mobius_classification_on_domain hm hF
+  obtain hs | hi := DifferentialGeometry.Geometry.Conformal.Euclidean.mobius_classification_on_domain hm hF
     isOpen_univ hconfU isPreconnected_univ (Set.mem_univ (0 : EuclideanModelSpace m))
   · obtain ⟨L, hL, t, ht⟩ := hs
     exact ⟨L, hL, t, fun z => ht z (Set.mem_univ z)⟩
@@ -332,4 +332,4 @@ theorem mobius_boundary_of_smoothConformal_dim {n : ℕ} (hn : 4 ≤ n)
     boundaryHCongr_smul hnm (Nat.le_add_left 1 (n-1)) (by omega : 1 ≤ n) g' (e.symm v),
     Homeomorph.apply_symm_apply]
 
-end DifferentialGeometry.LiouvilleBoundary
+end DifferentialGeometry.Geometry.Conformal.Euclidean

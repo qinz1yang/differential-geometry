@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem retained_marker_scale_binding
     {M H I : Type*} [MetricSpace M]
@@ -96,4 +96,4 @@ theorem small_scale_block_zero
     linarith
   exact ⟨hz, by rw [hz, zero_smul]⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

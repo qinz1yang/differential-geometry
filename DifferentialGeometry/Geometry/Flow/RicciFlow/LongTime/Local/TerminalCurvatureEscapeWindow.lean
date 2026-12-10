@@ -12,7 +12,8 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -21,7 +22,7 @@ open scoped _root_.Manifold ContDiff NNReal
 universe u
 
 theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (x : ∀ n, (G n).terminalRegularOpen)
@@ -29,8 +30,8 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window
     (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
     (U : ∀ n, Set (P n).Carrier) (c : ℕ → ℝ) (hc : ∀ n, c n < s n)
     (hgradient : ∀ n, ∀ y ∈ U n, ∀ t ∈ Ioo (a n) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
+      q n < (G n).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
           Real.sqrt ((G n).flow.scalar t y) *
             Real.sqrt (((G n).flow.metric t).inner y v v))
     (hU : ∀ n, ∀ᶠ t in 𝓝[<] s n, riemannianBallOf ((G n).flow.metric t) (x n).val
@@ -92,9 +93,9 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window
   apply ((L n).isCompact_scalar_sublevel (A * Q n)).of_isClosed_subset
   · exact isClosed_le (by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist _ (x n))
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ (x n))
       continuous_const
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

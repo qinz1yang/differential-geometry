@@ -13,8 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set _root_.Bundle Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
@@ -25,9 +24,9 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : Monotone s) (ha : 0 < s 0)
@@ -76,8 +75,8 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     let v := s (Fin.last (n + 1));
     2 * (∑ i : Fin (n + 1), ∑ k : Fin (Module.finrank ℝ E),
       lRegularizedIndex (S i) T (fun r => f i (0, r))
-        (fun r => lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
-        (fun r => lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
+        (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
+        (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
         (s i.castSucc) (s i.succ)) =
       (Module.finrank ℝ E : ℝ) / (v - a) -
         v * (S (Fin.last n)).scalar (T - v ^ 2) (alpha (Fin.last n) v) -
@@ -85,8 +84,8 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
           (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
             (2 * (v - a) ^ 2) +
         ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
   let a := s 0
   let v := s (Fin.last (n + 1))
@@ -99,21 +98,21 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     (((hf i).comp (contMDiff_id.prodMk contMDiff_const)).contMDiffAt).mdifferentiableAt
       (by norm_num)
   have hray (i : Fin (n + 1)) (ξ : P) (r : ℝ) :
-      (lVelocity (I := I) (fun u : ℝ => f i (u • ξ, r)) 0 : E) =
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • ξ, r)) 0 : E) =
         (mfderiv 𝓘(ℝ, P) I (fun z => f i (z, r)) 0 ξ : E) :=
     DifferentialGeometry.Geometry.Metric.lVelocity_parameter_ray_eq_mfderiv (fun z => f i (z, r)) (hslice i r) ξ
   have hfieldRay (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
       (t : ℝ) (ht : t ∈ Icc (s i.castSucc) (s i.succ)) :
       Filter.EventuallyEq (β := E) (𝓝 t)
-        (fun r => (lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0 : E))
+        (fun r => (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0 : E))
         (fun r => (Y i k r : E)) := by
     filter_upwards [hfield i k t ht] with r hr
     exact (hray i (directions k) r).trans hr
   have heq :
       (∑ i : Fin (n + 1), ∑ k : Fin (Module.finrank ℝ E),
         lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
-          (fun r => lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : ℝ => f i (u • directions k, r)) 0)
           (s i.castSucc) (s i.succ)) =
         ∑ i : Fin (n + 1), ∑ k : Fin (Module.finrank ℝ E),
           lRegularizedIndex (S i) T (alpha i) (Y i k) (Y i k)

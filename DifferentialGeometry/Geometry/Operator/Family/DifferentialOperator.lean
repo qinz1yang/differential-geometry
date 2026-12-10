@@ -12,11 +12,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Operator
 
 open _root_.Bundle Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [FiniteDimensional ℝ E] in
 private theorem jointScalarOnE_contDiffOn
-    {D : RealTimeInterval} {ρ : ℝ → M → ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) :
@@ -58,7 +56,7 @@ private theorem jointScalarOnE_contDiffOn
   exact hcomp.contDiffOn
 
 private theorem jointScalarPartialOnE_contDiffWithinAt
-    {D : RealTimeInterval} {ρ : ℝ → M → ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) (i : Fin (Module.finrank ℝ E)) {p : ℝ × E}
@@ -73,7 +71,7 @@ private theorem jointScalarPartialOnE_contDiffWithinAt
     (hΨ.contDiffWithinAt hp) i
 
 private theorem jointScalarPartialOnE_continuousOn
-    {D : RealTimeInterval} {ρ : ℝ → M → ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) (i : Fin (Module.finrank ℝ E)) :
@@ -85,7 +83,7 @@ private theorem jointScalarPartialOnE_continuousOn
   exact (jointScalarPartialOnE_contDiffWithinAt (I := I) hρ α i hp).continuousWithinAt
 
 private theorem jointScalarSecondPartialOnE_continuousOn
-    {D : RealTimeInterval} {ρ : ℝ → M → ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) (i j : Fin (Module.finrank ℝ E)) :
@@ -113,7 +111,7 @@ def chartLaplacianOfScalar (g : ℝ → SmoothRiemannianMetric I M) (α : M)
       (partialDeriv (E := E) i
           (fun y => partialDeriv (E := E) j (fun z => Ψ (p.1, z)) y) p.2 -
         ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) (g p.1) α i j k p.2 *
+          ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
             partialDeriv (E := E) k (fun y => Ψ (p.1, y)) p.2)
 
 theorem continuousOn_gradient_norm_sq_chart_of_chartGram
@@ -121,7 +119,7 @@ theorem continuousOn_gradient_norm_sq_chart_of_chartGram
     (hG : ∀ (i j : Fin (Module.finrank ℝ E)) {s₀ : ℝ} {y₀ : E},
       s₀ ∈ J → y₀ ∈ interior (extChartAt I α).target →
       ContDiffWithinAt ℝ ∞
-        (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+        (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
         (J ×ˢ interior (extChartAt I α).target) (s₀, y₀))
     {Ψ : ℝ × E → ℝ}
     (hΨ : ContDiffOn ℝ ∞ Ψ (J ×ˢ interior (extChartAt I α).target)) :
@@ -146,20 +144,20 @@ theorem continuousOn_gradient_norm_sq_chart_of_chartGram
       (extChartAt I α).map_target (interior_subset hp.2)
     rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
     exact hsource
-  have hdet : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+  have hdet : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
       (I := I) (g s₀) α ((extChartAt I α).symm y₀)).det ≠ 0 :=
-    ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos
       (I := I) (g s₀) α hx_base)
   have hGent : ∀ a b : Fin (Module.finrank ℝ E),
       ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) (g q.1) α ((extChartAt I α).symm q.2) a b)
         (J ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
     intro a b
-    simpa only [chartGramOnE_def] using hG a b hp.1 hp.2
+    simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def] using hG a b hp.1 hp.2
   have hinv := contDiffWithinAt_inv_entry_of_entries (S := J)
     (U := interior (extChartAt I α).target) (G := fun q : ℝ × E =>
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
         (g q.1) α ((extChartAt I α).symm q.2)) (p := (s₀, y₀)) hGent hdet i j
   exact (hinv.continuousWithinAt.mul (hFirst j)).mul (hFirst i)
 
@@ -168,7 +166,7 @@ theorem continuousOn_laplacian_chart_of_chartGram
     (hG : ∀ (i j : Fin (Module.finrank ℝ E)) {s₀ : ℝ} {y₀ : E},
       s₀ ∈ J → y₀ ∈ interior (extChartAt I α).target →
       ContDiffWithinAt ℝ ∞
-        (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+        (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
         (J ×ˢ interior (extChartAt I α).target) (s₀, y₀))
     {Ψ : ℝ × E → ℝ}
     (hΨ : ContDiffOn ℝ ∞ Ψ (J ×ˢ interior (extChartAt I α).target)) :
@@ -205,36 +203,36 @@ theorem continuousOn_laplacian_chart_of_chartGram
       (extChartAt I α).map_target (interior_subset hp.2)
     rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
     exact hsource
-  have hdet : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+  have hdet : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
       (I := I) (g s₀) α ((extChartAt I α).symm y₀)).det ≠ 0 :=
-    ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos
       (I := I) (g s₀) α hx_base)
   have hGent : ∀ a b : Fin (Module.finrank ℝ E),
       ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) (g q.1) α ((extChartAt I α).symm q.2) a b)
         (J ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
     intro a b
-    simpa only [chartGramOnE_def] using hG a b hp.1 hp.2
+    simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def] using hG a b hp.1 hp.2
   have hinv := contDiffWithinAt_inv_entry_of_entries (S := J)
     (U := interior (extChartAt I α).target) (G := fun q : ℝ × E =>
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
         (g q.1) α ((extChartAt I α).symm q.2)) (p := (s₀, y₀)) hGent hdet i j
   have hterm : ∀ k : Fin (Module.finrank ℝ E), ContinuousWithinAt
       (fun p : ℝ × E =>
-        chartChristoffel (I := I) (g p.1) α i j k p.2 *
+        ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
           partialDeriv (E := E) k (fun y => Ψ (p.1, y)) p.2)
       (J ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
     intro k
     have hchrist := contDiffWithinAt_chartChristoffelOfGram (S := J)
       (U := interior (extChartAt I α).target) (G := fun q : ℝ × E =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
           (g q.1) α ((extChartAt I α).symm q.2)) (p := (s₀, y₀))
       isOpen_interior hp hGent hdet i j k
     exact hchrist.continuousWithinAt.mul (hFirst k)
   have hInner : ContinuousWithinAt
       (fun p : ℝ × E => ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) (g p.1) α i j k p.2 *
+        ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
           partialDeriv (E := E) k (fun y => Ψ (p.1, y)) p.2)
       (J ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
     classical
@@ -275,7 +273,7 @@ theorem continuousOn_gradient_norm_sq_chart_of_joint_scalar
       (hΨ.contDiffWithinAt hp) k).continuousWithinAt
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
-  exact ((chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul
+  exact ((DifferentialGeometry.Geometry.Metric.Family.Regularity.chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul
     (hFirst j)).mul (hFirst i)
 
 theorem continuousOn_laplacian_chart_of_joint_scalar
@@ -293,7 +291,7 @@ theorem continuousOn_laplacian_chart_of_joint_scalar
             (partialDeriv (E := E) i
                 (fun y => partialDeriv (E := E) j (fun z => Ψ (p.1, z)) y) p.2 -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (g p.1) α i j k p.2 *
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
                   partialDeriv (E := E) k (fun y => Ψ (p.1, y)) p.2))
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
@@ -320,15 +318,15 @@ theorem continuousOn_laplacian_chart_of_joint_scalar
       (U := interior (extChartAt I α).target) isOpen_interior hp h1 i).continuousWithinAt
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
-  refine ((chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul ?_)
+  refine ((DifferentialGeometry.Geometry.Metric.Family.Regularity.chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul ?_)
   refine (hSecond i j).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
-  exact ((chartChristoffelOnE_continuousOn_of_contMDiffOn (I := I) g hg hJ α i j k).mul
+  exact ((DifferentialGeometry.Geometry.Metric.Family.Regularity.chartChristoffelOnE_continuousOn_of_contMDiffOn (I := I) g hg hJ α i j k).mul
     (hFirst k))
 
 private theorem jointGradientNormSqOnE_continuousOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {ρ : ℝ → M → ℝ}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {ρ : ℝ → M → ℝ}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) :
@@ -342,14 +340,14 @@ private theorem jointGradientNormSqOnE_continuousOn
   classical
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
-  exact ((MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) hg
+  exact ((DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) hg
       (J := D.regular) Subset.rfl α i j).continuousOn.mul
     (jointScalarPartialOnE_continuousOn (I := I) hρ α j)).mul
     (jointScalarPartialOnE_continuousOn (I := I) hρ α i)
 
 private theorem jointLaplacianOnE_continuousOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {ρ : ℝ → M → ℝ}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {ρ : ℝ → M → ℝ}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     (α : M) :
@@ -361,24 +359,24 @@ private theorem jointLaplacianOnE_continuousOn
                 (fun y => partialDeriv (E := E) j
                   (fun z => scalarOnE (I := I) α (ρ p.1) z) y) p.2 -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (g p.1) α i j k p.2 *
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
                   partialDeriv (E := E) k
                     (fun y => scalarOnE (I := I) α (ρ p.1) y) p.2))
       (D.regular ×ˢ interior (extChartAt I α).target) := by
   classical
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
-  refine ((MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) hg
+  refine ((DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) hg
       (J := D.regular) Subset.rfl α i j).continuousOn.mul ?_)
   refine (jointScalarSecondPartialOnE_continuousOn (I := I) hρ α i j).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
-  exact ((MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) hg
+  exact ((DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) hg
       (J := D.regular) Subset.rfl D.regular_isOpen.uniqueDiffOn α i j k).continuousOn.mul
     (jointScalarPartialOnE_continuousOn (I := I) hρ α k))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem slice_contMDiff
-    {D : RealTimeInterval} {ρ : ℝ → M → ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M)))
     {t : ℝ} (ht : t ∈ D.regular) :
@@ -391,8 +389,8 @@ private theorem slice_contMDiff
   exact (hAt.comp x (contMDiffAt_const.prodMk contMDiffAt_id)).contMDiffWithinAt
 
 theorem continuousOn_gradient_norm_sq_of_joint_scalar [I.Boundaryless]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M))) :
@@ -433,8 +431,8 @@ theorem continuousOn_gradient_norm_sq_of_joint_scalar [I.Boundaryless]
     exact ⟨hq.1.1, hq.2.2⟩
 
 theorem continuousOn_laplacian_of_joint_scalar [I.Boundaryless] [T2Space M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {ρ : ℝ → M → ℝ}
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M))) :

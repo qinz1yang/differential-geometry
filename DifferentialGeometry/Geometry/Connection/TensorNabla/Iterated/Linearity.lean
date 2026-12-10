@@ -8,11 +8,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+
+open _root_.Bundle Set IsManifold ContinuousLinearMap
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -26,7 +26,7 @@ omit [CompleteSpace E] in
 theorem totalNabla0SFun_smul {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (c : Real)
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -37,7 +37,7 @@ theorem totalNabla0SFun_smul {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -54,15 +54,15 @@ theorem totalNabla0SFun_smul {s : ℕ}
     induction a using Fin.cases with
     | zero => rw [Fin.cons_zero]; exact hX.symm
     | succ j => rw [Fin.cons_succ]
-  rw [component0S_apply, component0S_apply, hcons]
-  rw [Tensor0SSpace.smul_apply, totalNabla0SFun_apply_section,
+  rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply, hcons]
+  rw [TensorField.Tensor0SSpace.smul_apply, totalNabla0SFun_apply_section,
     totalNabla0SFun_apply_section, nabla0SFun_smul]
-  rw [Tensor0SSpace.smul_apply]
+  rw [TensorField.Tensor0SSpace.smul_apply]
 
 omit [CompleteSpace E] in
 theorem totalNabla0SFun_add {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α β : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -75,7 +75,7 @@ theorem totalNabla0SFun_add {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -92,10 +92,10 @@ theorem totalNabla0SFun_add {s : ℕ}
     induction a using Fin.cases with
     | zero => rw [Fin.cons_zero]; exact hX.symm
     | succ j => rw [Fin.cons_succ]
-  rw [component0S_apply, component0S_apply, hcons]
+  rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply, hcons]
   rw [add_apply, totalNabla0SFun_apply_section,
     totalNabla0SFun_apply_section, totalNabla0SFun_apply_section, nabla0SFun_add]
   rw [add_apply]
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated

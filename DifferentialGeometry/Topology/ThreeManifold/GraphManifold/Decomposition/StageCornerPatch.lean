@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -23,7 +23,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 namespace SlimCutPieces
 
@@ -235,7 +235,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -243,7 +243,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem isClosedMap_circleBundle_proj {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
     (F : CircleCutFacts A D) : IsClosedMap (circleBundleOfCut A D F).proj := by
@@ -343,7 +343,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -351,7 +351,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 namespace SlimPieces
 

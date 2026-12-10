@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
 public import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
 public import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
 
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
+
 @[expose] public section
 
 open Set Filter
@@ -13,9 +15,9 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -367,17 +369,17 @@ theorem hasDerivAt_symm_cancellationFlow_of_pullback {r : M} (d : MorseNormalCha
 
 open scoped Classical in
 def pCancellationField (y : Fin n → ℝ) : Fin n → ℝ :=
-  ModelField.modelField 0 c.e.r₀ y + k.pPerturbationField y +
+  Morse.Strip.Foundations.modelField 0 c.e.r₀ y + k.pPerturbationField y +
     (if c.e.χ y ∈ c.orientedChartTube then
-      (2 * (k.βm (c.e.χ y) * c.ψm (c.e.χ y))) • (-ModelField.modelField 0 c.e.r₀ y) +
+      (2 * (k.βm (c.e.χ y) * c.ψm (c.e.χ y))) • (-Morse.Strip.Foundations.modelField 0 c.e.r₀ y) +
         (2 * (c.lam * (k.βm' (c.e.χ y) * c.ψm' (c.e.χ y)))) • c.pTransverseField y
     else 0)
 
 open scoped Classical in
 def qCancellationField (y : Fin n → ℝ) : Fin n → ℝ :=
-  ModelField.modelField c.d.k c.d.r₀ y + k.qPerturbationField y +
+  Morse.Strip.Foundations.modelField c.d.k c.d.r₀ y + k.qPerturbationField y +
     (if c.d.χ y ∈ c.orientedChartTube then
-      (2 * (k.βm (c.d.χ y) * c.ψm (c.d.χ y))) • (-ModelField.modelField c.d.k c.d.r₀ y) +
+      (2 * (k.βm (c.d.χ y) * c.ψm (c.d.χ y))) • (-Morse.Strip.Foundations.modelField c.d.k c.d.r₀ y) +
         (2 * (c.lam * (k.βm' (c.d.χ y) * c.ψm' (c.d.χ y)))) • c.qTransverseField y
     else 0)
 
@@ -632,10 +634,10 @@ theorem push_pPerturbationField_eq_zero_of_lo₂_le {x : M} (hx : c.lo₂ ≤ f 
     have hρ : c.ρB ≤ morseNorm n y := by
       have h := c.ρB_sq_eq
       have : c.ρB ^ 2 ≤ morseNorm n y ^ 2 := by linarith
-      exact (pow_le_pow_iff_left₀ c.ρB_pos.le (ModelField.morseNorm_nonneg y) two_ne_zero).1 this
+      exact (pow_le_pow_iff_left₀ c.ρB_pos.le (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero).1 this
     have : k.pPerturbationField y = 0 := by
-      change CancelModel.pPerturbationField c.m' k.δ k.τ c.ρA c.ρB c.e₁ y = 0
-      rw [CancelModel.pPerturbationField, ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hρ, mul_zero, mul_zero, zero_smul]
+      change Morse.Cancellation.Setup.pPerturbationField c.m' k.δ k.τ c.ρA c.ρB c.e₁ y = 0
+      rw [Morse.Cancellation.Setup.pPerturbationField, ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hρ, mul_zero, mul_zero, zero_smul]
     rw [this]
     exact (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.e.χ y).map_zero
   · exact k.push_pPerturbationField_eq_zero_of_notMem hK
@@ -645,7 +647,7 @@ theorem push_qPerturbationField_eq_zero_of_le_hi₁ {x : M} (hx : f x ≤ c.hi�
   · obtain ⟨y, hy, rfl⟩ := hK
     have hyR : morseNorm n y ≤ c.d.R := by
       have := (morseNorm_sq_le_of_mem_qSupportRegion c.d.hk c.hkq hy).trans k.Kq_radius_lt.le
-      exact ((Real.le_sqrt (ModelField.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
+      exact ((Real.le_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
         (by linarith [c.sqrt_three_ε_lt_rmq, (c.D.hrm q c.hq).2])
     rw [MorseNormalChart.push_apply_chart _ (c.d.mem_ball_of_le hyR)]
     have hf := c.f_chart_q hyR
@@ -653,8 +655,8 @@ theorem push_qPerturbationField_eq_zero_of_le_hi₁ {x : M} (hx : f x ≤ c.hi�
       have h := c.uB_sq_eq
       linarith only [h, hf, hx, sq_nonneg ‖posPart c.d.hk y‖]
     have : k.qPerturbationField y = 0 := by
-      change CancelModel.qPerturbationField c.d.hk c.hkq k.δ k.τ c.σ c.m' c.uA c.uB y = 0
-      rw [CancelModel.qPerturbationField, ψq_eq_zero c.d.hk c.hkq c.uA_pos.le c.uA_lt_uB hu, mul_zero, mul_zero, neg_zero,
+      change Morse.Cancellation.Setup.qPerturbationField c.d.hk c.hkq k.δ k.τ c.σ c.m' c.uA c.uB y = 0
+      rw [Morse.Cancellation.Setup.qPerturbationField, ψq_eq_zero c.d.hk c.hkq c.uA_pos.le c.uA_lt_uB hu, mul_zero, mul_zero, neg_zero,
         zero_smul]
     rw [this]
     exact (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.d.χ y).map_zero
@@ -972,7 +974,7 @@ theorem pTransverseWeight_eq_zero_of_f_le {y : Fin n → ℝ} (h : f (c.e.χ y) 
   · exact k.pTransverseWeight_of_notMem hT
 
 theorem pCancellationField_eq (y : Fin n → ℝ) :
-    k.pCancellationField y = (1 - 2 * k.pReversalWeight y) • ModelField.modelField 0 c.e.r₀ y + k.pPerturbationField y +
+    k.pCancellationField y = (1 - 2 * k.pReversalWeight y) • Morse.Strip.Foundations.modelField 0 c.e.r₀ y + k.pPerturbationField y +
       (2 * (c.lam * k.pTransverseWeight y)) • c.pRestrictedTransverseField y := by
   classical
   unfold pCancellationField
@@ -985,7 +987,7 @@ theorem pCancellationField_eq (y : Fin n → ℝ) :
     module
 
 theorem dot_pCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) :
-    dot y (k.pCancellationField y) = -((1 - 2 * k.pReversalWeight y) * (ModelField.theta c.e.r₀ y * morseNorm n y ^ 2)) +
+    dot y (k.pCancellationField y) = -((1 - 2 * k.pReversalWeight y) * (Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2)) +
       c.m' * (βp k.δ k.τ c.e₁ y * ψp c.ρA c.ρB y) * axial c.e₁ y := by
   rw [k.pCancellationField_eq, dot_add_right, dot_add_right, dot_smul_right, dot_smul_right, c.dot_pRestrictedTransverseField hy,
     modelField_index_zero, dot_neg_right, dot_smul_right, dot_self]
@@ -995,7 +997,7 @@ theorem dot_pCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 *
   ring
 
 theorem axial_pCancellationField (y : Fin n → ℝ) :
-    axial c.e₁ (k.pCancellationField y) = -((1 - 2 * k.pReversalWeight y) * (ModelField.theta c.e.r₀ y * axial c.e₁ y)) +
+    axial c.e₁ (k.pCancellationField y) = -((1 - 2 * k.pReversalWeight y) * (Morse.Strip.Foundations.theta c.e.r₀ y * axial c.e₁ y)) +
       c.m' * (βp k.δ k.τ c.e₁ y * ψp c.ρA c.ρB y) +
       2 * (c.lam * k.pTransverseWeight y) * axial c.e₁ (c.pRestrictedTransverseField y) := by
   rw [k.pCancellationField_eq, axial_add, axial_add, axial_smul, axial_smul, modelField_index_zero, axial_neg,
@@ -1144,7 +1146,7 @@ theorem exists_ρs : ∃ ρ : ℝ, c.ρA ≤ ρ ∧ ρ < c.ρB ∧
     have : w' ≤ (c.ρB ^ 2 - c.ρA ^ 2) / 2 := min_le_right _ _
     linarith
   · have hy2 : morseNorm n y ^ 2 ≤ c.ρA ^ 2 + w' := by
-      have := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+      have := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2
       rwa [Real.sq_sqrt (by positivity)] at this
     have hmono := cut_antitone hAB hy2
     have hmem : c.ρA ^ 2 + w' ∈ Metric.ball (c.ρA ^ 2) w := by
@@ -1164,10 +1166,10 @@ theorem ρs_pos : 0 < c.ρs := c.ρA_pos.trans_le c.ρA_le_ρs
 theorem r₀p_lt_ρs : c.e.r₀ < c.ρs := c.r₀p_lt_ρA.trans_le c.ρA_le_ρs
 
 theorem theta_mul_lt_third {y : Fin n → ℝ} (hy : c.ρs ≤ morseNorm n y) :
-    ModelField.theta c.e.r₀ y * morseNorm n y < c.m' / 3 := by
+    Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y < c.m' / 3 := by
   have hr := c.e.hr₀
   have hρ : c.e.r₀ < morseNorm n y := c.r₀p_lt_ρs.trans_le hy
-  rw [ModelField.theta_eq c.e.hr₀ (by linarith)]
+  rw [Morse.Strip.Foundations.theta_eq c.e.hr₀ (by linarith)]
   have hpos : 0 < morseNorm n y := by linarith
   have h1 : (morseNorm n y ^ 2)⁻¹ * morseNorm n y = 1 / morseNorm n y := by field_simp
   rw [h1]
@@ -1182,7 +1184,7 @@ theorem ψp_add_ψm {y : Fin n → ℝ} (hy : morseNorm n y ≤ c.ρB) :
   have hf := c.f_chart_p hyR
   have hle : f p + morseNorm n y ^ 2 / 2 ≤ c.hi₁ := by
     have h1 := c.ρB_sq_eq
-    have h2 : morseNorm n y ^ 2 ≤ c.ρB ^ 2 := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+    have h2 : morseNorm n y ^ 2 ≤ c.ρB ^ 2 := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2
     have := c.lo₂_lt_hi₁
     linarith
   have := ψp_add_plateau (n := n) c.lo₁_lt_lo₂ c.hi₁_lt_hi₂ c.ρA_sq_eq c.ρB_sq_eq hle
@@ -1193,7 +1195,7 @@ theorem ρB_sq_lt_three_ε : c.ρB ^ 2 < 3 * c.ε := by linarith [c.ρB_sq_lt, c
 
 theorem sq_lt_three_ε_of_le_ρB {y : Fin n → ℝ} (hy : morseNorm n y ≤ c.ρB) :
     morseNorm n y ^ 2 < 3 * c.ε :=
-  (pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2).trans_lt c.ρB_sq_lt_three_ε
+  (pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2).trans_lt c.ρB_sq_lt_three_ε
 
 def pClosedBall : Set M := c.e.χ '' {y | morseNorm n y ≤ c.ρB}
 
@@ -1395,7 +1397,7 @@ theorem pRadialDefect_eq (y : Fin n → ℝ) : c.pRadialDefect y = morseNorm n y
 
 theorem pRadialDefect_nonneg (y : Fin n → ℝ) : 0 ≤ c.pRadialDefect y := by
   rw [c.pRadialDefect_eq]
-  apply mul_nonneg (ModelField.morseNorm_nonneg y)
+  apply mul_nonneg (Morse.Strip.Foundations.morseNorm_nonneg y)
   have := abs_dot_le y c.e₁
   rw [c.morseNorm_e₁, mul_one] at this
   have := (abs_le.1 this).2
@@ -1417,7 +1419,7 @@ theorem pRadialDefect_eq_zero_iff (y : Fin n → ℝ) : c.pRadialDefect y = 0 �
       have hB : axialDefect c.e₁ y = 0 := by
         unfold axialDefect; rw [ha, div_self hρ.ne', sub_self]
       have := (axialDefect_eq_zero_iff c.morseNorm_e₁ hy0).1 hB
-      refine ⟨?_, ha ▸ ModelField.morseNorm_nonneg y⟩
+      refine ⟨?_, ha ▸ Morse.Strip.Foundations.morseNorm_nonneg y⟩
       rw [ha]; exact this
   · rintro ⟨hy, ha⟩
     have : morseNorm n y = axial c.e₁ y := by
@@ -1445,10 +1447,10 @@ theorem hasDerivAt_axial_mul_morseNorm_of_eq_zero {y : ℝ → Fin n → ℝ} {y
     simp only [mul_zero, sub_zero, smul_zero, zero_pow two_ne_zero]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
-      abs_of_nonneg (ModelField.morseNorm_nonneg (y s)), abs_of_nonneg (sq_nonneg (morseNorm n (y s)))]
+      abs_of_nonneg (Morse.Strip.Foundations.morseNorm_nonneg (y s)), abs_of_nonneg (sq_nonneg (morseNorm n (y s)))]
     have h1 := abs_dot_le (y s) c.e₁
     rw [c.morseNorm_e₁, mul_one] at h1
-    rw [sq]; exact mul_le_mul_of_nonneg_right h1 (ModelField.morseNorm_nonneg _)
+    rw [sq]; exact mul_le_mul_of_nonneg_right h1 (Morse.Strip.Foundations.morseNorm_nonneg _)
   exact squeeze_zero' (Eventually.of_forall fun s => by positivity) hbound hq'
 
 theorem hasDerivAt_pRadialDefect_curve {y : ℝ → Fin n → ℝ} {y' : Fin n → ℝ} {s₀ : ℝ}
@@ -1485,7 +1487,7 @@ variable {c} (k : c.CancelConsts)
 
 theorem pRadialDefectRate_pCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) (hy0 : y ≠ 0) :
     c.pRadialDefectRate y (k.pCancellationField y) =
-      -(2 * ((1 - 2 * k.pReversalWeight y) * ModelField.theta c.e.r₀ y) * morseNorm n y *
+      -(2 * ((1 - 2 * k.pReversalWeight y) * Morse.Strip.Foundations.theta c.e.r₀ y) * morseNorm n y *
           (morseNorm n y - axial c.e₁ y) +
         c.m' * (βp k.δ k.τ c.e₁ y * ψp c.ρA c.ρB y) * (morseNorm n y - axial c.e₁ y) ^ 2 /
           morseNorm n y +
@@ -1537,7 +1539,7 @@ theorem pRadialDefectRate_pCancellationField_nonpos
     · unfold pRadialDefect; rw [morseNorm_zero, axial_zero]; ring
   rw [k.pRadialDefectRate_pCancellationField hy3 hy0]
   have hC := k.pReversalWeight_le_of_mem_pInnerAngularRegion hζmin hy
-  have hθ := ModelField.theta_pos c.e.hr₀ y
+  have hθ := Morse.Strip.Foundations.theta_pos c.e.hr₀ y
   have hρ := morseNorm_pos hy0
   have hB : 0 ≤ morseNorm n y - axial c.e₁ y := by
     have := abs_dot_le y c.e₁
@@ -1556,7 +1558,7 @@ theorem pRadialDefectRate_pCancellationField_nonpos
         have hlam := c.lam_pos
         have hw0 := k.pTransverseWeight_nonneg y
         exact mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (mul_nonneg hlam.le hw0)) hZpos.le
-  have h1 : 0 ≤ 2 * ((1 - 2 * k.pReversalWeight y) * ModelField.theta c.e.r₀ y) * morseNorm n y *
+  have h1 : 0 ≤ 2 * ((1 - 2 * k.pReversalWeight y) * Morse.Strip.Foundations.theta c.e.r₀ y) * morseNorm n y *
       (morseNorm n y - axial c.e₁ y) := by
     have hw : 0 < 1 - 2 * k.pReversalWeight y := by linarith only [hC]
     exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (mul_pos hw hθ).le) hρ.le) hB
@@ -1566,9 +1568,9 @@ theorem pRadialDefectRate_pCancellationField_nonpos
   have h3 : 0 ≤ 2 * (c.lam * k.pTransverseWeight y) * axial c.e₁ (c.pRestrictedTransverseField y) * morseNorm n y :=
     mul_nonneg hZ hρ.le
   refine ⟨by linarith only [h1, h2, h3], fun h0 => ?_⟩
-  have h1' : 2 * ((1 - 2 * k.pReversalWeight y) * ModelField.theta c.e.r₀ y) * morseNorm n y *
+  have h1' : 2 * ((1 - 2 * k.pReversalWeight y) * Morse.Strip.Foundations.theta c.e.r₀ y) * morseNorm n y *
       (morseNorm n y - axial c.e₁ y) = 0 := by linarith only [h0, h1, h2, h3]
-  have hpos : 0 < 2 * ((1 - 2 * k.pReversalWeight y) * ModelField.theta c.e.r₀ y) * morseNorm n y :=
+  have hpos : 0 < 2 * ((1 - 2 * k.pReversalWeight y) * Morse.Strip.Foundations.theta c.e.r₀ y) * morseNorm n y :=
     mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) (mul_pos (by linarith only [hC]) hθ)) hρ
   have : morseNorm n y - axial c.e₁ y = 0 := by
     rcases mul_eq_zero.1 h1' with h | h
@@ -1655,8 +1657,8 @@ theorem axial_pCancellationField_pos_axis {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 
       unfold lo₁
       linarith only [hlt', hη, sq_nonneg c.e.r₀]
     rw [h0]; norm_num; exact this
-  · have hθa : 0 < ModelField.theta c.e.r₀ y * a := mul_pos (ModelField.theta_pos c.e.hr₀ y) h
-    have hθm : ModelField.theta c.e.r₀ y * a < c.m' := by rw [← hnorm]; exact c.hm_p y
+  · have hθa : 0 < Morse.Strip.Foundations.theta c.e.r₀ y * a := mul_pos (Morse.Strip.Foundations.theta_pos c.e.hr₀ y) h
+    have hθm : Morse.Strip.Foundations.theta c.e.r₀ y * a < c.m' := by rw [← hnorm]; exact c.hm_p y
     have := axis_ineq_p hθa hθm (c.ψm_nonneg (c.e.χ y)) (c.ψm_le_one (c.e.χ y))
     linarith
 
@@ -1712,10 +1714,10 @@ theorem dot_pCancellationField_neg_of_sphere
     hζmin y (by rw [hy]; exact c.ρA_lt_ρB.le) hy.le hB hT
   have hψ : ψp c.ρA c.ρB y = 0 := ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hy.ge
   rw [hC, hψ]
-  have hθ := ModelField.theta_pos c.e.hr₀ y
+  have hθ := Morse.Strip.Foundations.theta_pos c.e.hr₀ y
   have : 0 < morseNorm n y := by rw [hy]; exact c.ρB_pos
   simp only [mul_zero, zero_mul, add_zero, sub_zero, one_mul]
-  have : 0 < ModelField.theta c.e.r₀ y * morseNorm n y ^ 2 := by positivity
+  have : 0 < Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2 := by positivity
   linarith
 
 theorem exists_reach_pAxialAnnulus
@@ -1760,7 +1762,7 @@ theorem exists_reach_pAxialAnnulus
       refine c.e.mem_image_of_symm_mem h2 ?_
       change morseNorm n (c.e.χ.symm (k.cancellationFlow s' x)) ≤ c.ρB
       have : morseNorm n (c.e.χ.symm (k.cancellationFlow s' x)) ^ 2 < c.ρB ^ 2 := h1
-      exact ((pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1
+      exact ((pow_lt_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1
         this).le
   have hhit : ∃ s ∈ Icc 0 t₀, k.cancellationFlow s x ∈ k.pAxialAnnulus := by
     by_contra h
@@ -1829,7 +1831,7 @@ theorem pTransverseWeight_pos_of_mem_pAxialAnnulus {y : Fin n → ℝ} (hy1 : c.
       linarith
     · rw [c.f_chart_p (hy2.trans c.ρB_le_R)]
       have h1 := c.ρB_sq_eq
-      have h2 : morseNorm n y ^ 2 ≤ c.ρB ^ 2 := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy2 2
+      have h2 : morseNorm n y ^ 2 ≤ c.ρB ^ 2 := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy2 2
       have := c.lo₂_lt_hi₁; have := c.hi₁_lt_hi₂
       linarith
   rw [hψ, mul_one]; exact hβ
@@ -1869,7 +1871,7 @@ theorem exists_exit_pAxialAnnulus : ∀ x ∈ k.pAxialAnnulus, ∃ t, 0 ≤ t �
       (by rw [k.cancellationFlow_zero]; exact c.pClosedBall_subset_pBall' hx')
     rw [k.cancellationFlow_zero] at hd
     refine ⟨_, ?_, hd⟩
-    have := k.axial_pCancellationField_pos_axis (ModelField.morseNorm_nonneg (c.e.χ.symm x)) hρ
+    have := k.axial_pCancellationField_pos_axis (Morse.Strip.Foundations.morseNorm_nonneg (c.e.χ.symm x)) hρ
     rw [← hZ'] at this
     exact this
 
@@ -1880,7 +1882,7 @@ theorem dot_pCancellationField_pos_of_inner_sphere {y : Fin n → ℝ} (hy : mor
   obtain ⟨hapos, hsq, -⟩ := k.of_axialDefect_le hy.ge hB
   have hψ := c.ψp_ge_of_le_ρs hy.le
   have hθ := c.theta_mul_lt_third hy.ge
-  have hθ0 := ModelField.theta_pos c.e.hr₀ y
+  have hθ0 := Morse.Strip.Foundations.theta_pos c.e.hr₀ y
   have hρ : 0 < morseNorm n y := hy ▸ c.ρs_pos
   have hC0 := k.pReversalWeight_nonneg y
   have hb := k.b₀_le
@@ -1888,13 +1890,13 @@ theorem dot_pCancellationField_pos_of_inner_sphere {y : Fin n → ℝ} (hy : mor
   have h1b : 0 < 1 - k.b₀ := by linarith
   have ha' : (1 - k.b₀) * morseNorm n y ≤ axial c.e₁ y :=
     (pow_le_pow_iff_left₀ (by positivity) hapos.le two_ne_zero).1 (by rw [mul_pow]; exact hsq)
-  have h1 : (1 - 2 * k.pReversalWeight y) * (ModelField.theta c.e.r₀ y * morseNorm n y ^ 2) ≤
-      ModelField.theta c.e.r₀ y * morseNorm n y ^ 2 := by
-    have hX : 0 ≤ ModelField.theta c.e.r₀ y * morseNorm n y ^ 2 := (mul_pos hθ0 (pow_pos hρ 2)).le
+  have h1 : (1 - 2 * k.pReversalWeight y) * (Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2) ≤
+      Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2 := by
+    have hX : 0 ≤ Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2 := (mul_pos hθ0 (pow_pos hρ 2)).le
     nlinarith only [hC0, hX]
-  have h2 : ModelField.theta c.e.r₀ y * morseNorm n y ^ 2 < c.m' / 3 * morseNorm n y := by
-    have : ModelField.theta c.e.r₀ y * morseNorm n y ^ 2 =
-        (ModelField.theta c.e.r₀ y * morseNorm n y) * morseNorm n y := by ring
+  have h2 : Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2 < c.m' / 3 * morseNorm n y := by
+    have : Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y ^ 2 =
+        (Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y) * morseNorm n y := by ring
     rw [this]; exact mul_lt_mul_of_pos_right hθ hρ
   have h3 : c.m' * (9 / 10) * ((1 - k.b₀) * morseNorm n y) ≤
       c.m' * (1 * ψp c.ρA c.ρB y) * axial c.e₁ y := by
@@ -1950,7 +1952,7 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
         refine hsq.mono (fun (s' : ℝ) hs' => ?_)
         show c.ρs ≤ morseNorm n (c.e.χ.symm (k.cancellationFlow s' x))
         have : c.ρs ^ 2 < morseNorm n (c.e.χ.symm (k.cancellationFlow s' x)) ^ 2 := by rw [heq]; exact hs'
-        exact ((pow_lt_pow_iff_left₀ c.ρs_pos.le (ModelField.morseNorm_nonneg _) two_ne_zero).1
+        exact ((pow_lt_pow_iff_left₀ c.ρs_pos.le (Morse.Strip.Foundations.morseNorm_nonneg _) two_ne_zero).1
           this).le
     obtain ⟨u₁, hu₁, hsub₁⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hev₁
     refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (min u₁ (s + ε₁)) t,

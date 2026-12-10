@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem lintegral_exp_neg_mul_Ioi {c : ℝ} (hc : 0 < c) (a : ℝ) :
     (∫⁻ r : ℝ in Ioi a, ENNReal.ofReal (Real.exp (-c * r))) =
@@ -58,4 +58,4 @@ theorem lintegral_exp_neg_sq_div_four :
       (Filter.Eventually.of_forall (fun t => congrArg Real.exp (by ring)))
   · exact Filter.Eventually.of_forall (fun t => Real.exp_nonneg _)
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

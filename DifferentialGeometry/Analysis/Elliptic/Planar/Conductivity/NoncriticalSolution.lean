@@ -22,7 +22,7 @@ open scoped Topology ContDiff ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
+open DeGiorgi DifferentialGeometry.Analysis.Elliptic Parabolic.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 

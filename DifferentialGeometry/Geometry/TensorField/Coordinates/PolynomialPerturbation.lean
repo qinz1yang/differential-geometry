@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
 open scoped BigOperators
 
@@ -58,4 +58,4 @@ theorem abs_riemannPolynomial_sub_le
   exact ((abs_add_le _ _).trans (add_le_add
     ((hfour _ _ _ _).trans (add_le_add (hd j i k l) (hd k i j l))) hsum)).trans_eq (by ring)
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.TensorField.Coordinates

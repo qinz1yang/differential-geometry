@@ -5,12 +5,11 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open scoped Manifold ContDiff Topology
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open Bundle Set DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry

@@ -13,11 +13,13 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem stageAt_nonempty_of_lt_last (H : ObservedHistory.{u}) {u : ℝ} (hu0 : 0 ≤ u)
     (hu : u < H.time (Fin.last H.eventCount)) :
@@ -88,7 +90,7 @@ theorem exists_extinct_finiteHistory_bounds (H : ObservedHistory.{u}) {δ B : �
     (hdebit : ∀ i : Fin H.eventCount, vol i.succ + δ ≤ vol i.castSucc) (hδ : 0 < δ)
     (hB0 : 0 ≤ B)
     (hb : ∀ t : Icc (0 : ℝ) H.horizon, Nonempty (H.stageAt t).Carrier → t.1 ≤ B) :
-    ∃ F : FiniteSurgeryHistory.{u},
+    ∃ F : Surgery.Topology.FiniteSurgeryHistory.{u},
       F.1 = H.restrict (H.stageTime (Fin.last H.eventCount)) ∧
       F.1.eventCount = H.eventCount ∧ F.1.horizon = H.time (Fin.last H.eventCount) ∧
       0 < F.1.horizon ∧ F.1.horizon ≤ B ∧
@@ -98,6 +100,6 @@ theorem exists_extinct_finiteHistory_bounds (H : ObservedHistory.{u}) {δ B : �
   exact ⟨F, hF, hcount, hhor, hpos, hhor.trans_le (H.time_last_le_of_nonemptySliceBounded hB0 hb),
     hempty, H.eventCount_mul_le_of_debit_div hvol hdebit hδ⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

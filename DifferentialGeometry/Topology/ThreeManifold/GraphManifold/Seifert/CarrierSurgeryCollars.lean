@@ -38,7 +38,7 @@ open scoped Manifold ContDiff
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private def surgeryClampedHalfPoint (s : {r : ℝ // 0 ≤ r}) : EuclideanHalfSpace 1 :=
   halfSpaceOneLift (min (s : ℝ) (1 / 2))
@@ -118,11 +118,11 @@ theorem exists_disjoint_shrunk_halfCollars (C : CompactCarrier.{u})
     shrinkHalfCollar_target_eq_image hδ hδ1 (c j) (hs j)]
   exact hpair hij
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C : CompactCarrier.{u}}
 
@@ -214,7 +214,7 @@ theorem exists_disjoint_surgeryBoundaryCollars (P : TorusPairing C) {n : ℕ}
     ∃ (δ : ℝ) (hδ : 0 < δ), δ ≤ 1 ∧ Pairwise fun i j =>
       Disjoint (shrinkHalfCollar hδ (P.surgeryBoundaryCollar E i)).target
         (shrinkHalfCollar hδ (P.surgeryBoundaryCollar E j)).target := by
-  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_disjoint_shrunk_halfCollars C (P.surgeryBoundaryCollar E)
+  apply DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_disjoint_shrunk_halfCollars C (P.surgeryBoundaryCollar E)
     (P.surgeryBoundaryCollar_source E)
   intro i j hij
   cases i with
@@ -232,4 +232,4 @@ theorem exists_disjoint_surgeryBoundaryCollars (P : TorusPairing C) {n : ℕ}
       exact (E.disjoint (fun h => hij (congrArg Sum.inr h))).mono
         (surgeryExternal_zero_target E a) (surgeryExternal_zero_target E b)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def carrier : CompactCarrier.{0} := solidTorusCarrier
 
-def boundary : BoundaryTori carrier 1 :=
+def boundary : Geometrization.GraphPresentation.BoundaryTori carrier 1 :=
   solidTorusBoundary.shrink (by norm_num : (0 : ℝ) < 1 / 8) (by norm_num)
 
 def height (p : carrier.Carrier) : ℝ := cliffordHeight p.val
@@ -26,7 +26,7 @@ theorem height_continuous : Continuous height :=
   contMDiff_cliffordHeight.continuous.comp continuous_subtype_val
 
 theorem boundary_torusMap : boundary.torusMap 0 = solidTorusBoundary.torusMap 0 :=
-  BoundaryTori.shrink_torusMap _ _ _ _
+  Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap _ _ _ _
 
 theorem collar_height (q : Torus × EuclideanHalfSpace 1) (hq : q ∈ halfCollarSource) :
     height (boundary.collar 0 q) = -(q.2.val 0 / 8) := by
@@ -72,7 +72,7 @@ instance carrierConnected : ConnectedSpace carrier.Carrier := carrier_connected
 
 theorem boundary_exhausted : carrier.model.boundary carrier.Carrier = boundary.image := by
   rw [show boundary.image = solidTorusBoundary.{0}.image from
-    BoundaryTori.shrink_image _ _ _]
+    Geometrization.GraphPresentation.BoundaryTori.shrink_image _ _ _]
   ext p
   constructor
   · intro hp
@@ -111,4 +111,4 @@ theorem internalPoint_height : height internalPoint = -(1 / 4 : ℝ) := by
 theorem internal_level_nonempty : {p : carrier.Carrier | height p = -(1 / 4 : ℝ)}.Nonempty :=
   ⟨internalPoint, internalPoint_height⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

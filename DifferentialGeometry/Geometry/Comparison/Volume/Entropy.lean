@@ -24,14 +24,13 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
 universe u uE uH
 
@@ -60,7 +59,7 @@ private lemma ball_isOpen (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ) :
     IsOpen (riemannianBallOf g x r) :=
   isOpen_lt (by
     unfold riemannianEDistOf
-    exact Geometry.Riemannian.continuous_riemannianEDist g x) continuous_const
+    exact Comparison.Distance.continuous_riemannianEDist g x) continuous_const
 
 omit [I.Boundaryless] in
 private lemma energy_integrable (g : SmoothRiemannianMetric I M)
@@ -85,7 +84,7 @@ theorem exists_entropy_cutoff (g : SmoothRiemannianMetric I M) (x : M)
   let : T3Space M := inferInstance
   have hg : RiemannianMetricComplete g := RiemannianMetricComplete.of_compact g
   obtain ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_lipschitz_cutoff g hg x hr
+    DifferentialGeometry.Analysis.Sobolev.Intrinsic.exists_lipschitz_cutoff g hg x hr
   refine ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad, ?_⟩
   intro y hy
   have hz : η y = 0 := by
@@ -127,7 +126,7 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
     · exact measure_ne_top μ A
   have hg : RiemannianMetricComplete g := RiemannianMetricComplete.of_compact g
   obtain ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_lipschitz_cutoff g hg x hr
+    DifferentialGeometry.Analysis.Sobolev.Intrinsic.exists_lipschitz_cutoff g hg x hr
   have hηzero (y : M) (hy : y ∉ U) : gradFun g η y = 0 := by
     have hz : η y = 0 := by
       by_contra h
@@ -198,7 +197,7 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
     have hpoint (y : M) : Real.sqrt (g.inner y (G y) (G y)) =
         c * Real.sqrt (g.inner y (gradFun g η y) (gradFun g η y)) := by
       dsimp only [G]
-      rw [Geometry.Riemannian.sqrt_inner_smul, abs_of_nonneg hcpos.le]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, abs_of_nonneg hcpos.le]
     simpa only [hpoint] using hηgrad2.const_mul c
   have hwweak : HasWeakRiemannianGradLp g w G :=
     hηweak.const_smul (by norm_num : (1 : ℝ≥0∞) ≤ 2) c hη2
@@ -286,21 +285,21 @@ theorem muSobolev_le_log_volume_add_of_doubling [I.Boundaryless]
     (hdoubling : (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal ≤
       D * (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x (r / 2))).toReal)
     (hscalar : ∀ y ∈ riemannianBallOf (I := I) g x r, metricScalarAt g y ≤ b * r⁻¹ ^ 2) :
-    muSobolev g (r ^ 2) ≤
+    Analysis.Sobolev.Intrinsic.muSobolev g (r ^ 2) ≤
       ((Real.log ((riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal /
         r ^ Module.finrank ℝ E) + cutoffEntropyConstant (Module.finrank ℝ E) D b : ℝ) : EReal) := by
   let μ := riemannianVolumeMeasure I M g
   let U : Set M := riemannianBallOf (I := I) g x r
   have hVpos : 0 < (μ U).toReal := by
     simpa only [μ, U, riemannianBallOf] using
-      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.edist_vol_pos
+      DifferentialGeometry.Geometry.Comparison.Volume.edist_vol_pos
         (I := I) (M := M) g x hr
   obtain ⟨w, G, _hwcont, hw2, hwweak, hwgrad2, hwpos, hwmass, hwbound⟩ :=
     exists_normalized_cutoff_wform (I := I) (M := M) g x hr hD hdoubling
       (R := fun y => metricScalarAt (I := I) (M := M) g y)
       (metricScalar_smooth (I := I) (M := M) g).continuous
       (fun y hy => hscalar y hy)
-  let W : EntropyTest g :=
+  let W : Analysis.Sobolev.Intrinsic.EntropyTest g :=
     { value := w
       gradient := G
       value_memLp := hw2
@@ -308,7 +307,7 @@ theorem muSobolev_le_log_volume_add_of_doubling [I.Boundaryless]
       gradient_memLp := hwgrad2
       nonnegative := Filter.Eventually.of_forall hwpos
       normalized := hwmass }
-  refine (iInf_le (fun w : EntropyTest g => (entropyValue g (r ^ 2) w : EReal)) W).trans ?_
+  refine (iInf_le (fun w : Analysis.Sobolev.Intrinsic.EntropyTest g => (Analysis.Sobolev.Intrinsic.entropyValue g (r ^ 2) w : EReal)) W).trans ?_
   have hbound : (∫ y, 4 * r ^ 2 * g.inner y (G y) (G y) +
         r ^ 2 * metricScalarAt g y * w y ^ 2 -
         w y ^ 2 * Real.log (w y ^ 2) ∂μ) ≤
@@ -318,10 +317,10 @@ theorem muSobolev_le_log_volume_add_of_doubling [I.Boundaryless]
       Real.log (4 * Real.pi) + 2 * Real.log r := by
     rw [Real.log_mul (by positivity) (pow_ne_zero 2 hr.ne'), Real.log_pow]
     norm_num
-  have hkey : entropyValue g (r ^ 2) W ≤
+  have hkey : Analysis.Sobolev.Intrinsic.entropyValue g (r ^ 2) W ≤
       Real.log ((μ U).toReal / r ^ Module.finrank ℝ E) +
         cutoffEntropyConstant (Module.finrank ℝ E) D b := by
-    have hE : entropyValue g (r ^ 2) W =
+    have hE : Analysis.Sobolev.Intrinsic.entropyValue g (r ^ 2) W =
         (∫ y, 4 * r ^ 2 * g.inner y (G y) (G y) +
           r ^ 2 * metricScalarAt g y * w y ^ 2 -
           w y ^ 2 * Real.log (w y ^ 2) ∂μ) -
@@ -346,10 +345,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-open _root_.Bundle DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
     (hdim : 2 ≤ Module.finrank ℝ E) {a b : ℝ} (ha : 0 ≤ a) :
     ∃ C : ℝ, ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
@@ -358,11 +357,11 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
       (∀ y ∈ riemannianBallOf (I := I) g x r, ∀ v : TangentSpace I y,
         -a * r⁻¹ ^ 2 * g.inner y v v ≤ metricRicciAt g y (fun _ => v)) →
       (∀ y ∈ riemannianBallOf (I := I) g x r, metricScalarAt g y ≤ b * r⁻¹ ^ 2) →
-      muSobolev g (r ^ 2) ≤
+      Analysis.Sobolev.Intrinsic.muSobolev g (r ^ 2) ≤
         ((Real.log ((riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal /
           r ^ Module.finrank ℝ E) + C : ℝ) : EReal) := by
   refine ⟨cutoffEntropyConstant (Module.finrank ℝ E)
-    (max 1 (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant
+    (max 1 (DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant
       (Module.finrank ℝ E) a)) b, ?_⟩
   intro M _ _ _ _ _ _ g x r hr hRic hscalar
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -389,7 +388,7 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
       {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)} := by
     unfold riemannianBallOf
     rfl
-  have hRicOn : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ricciBoundedBelowOn
+  have hRicOn : DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciBoundedBelowOn
       (I := I) g {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal r} (-a / r ^ 2) := by
     intro y hy v
     have hyb : y ∈ riemannianBallOf (I := I) g x r := by
@@ -407,21 +406,21 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
     rw [hmetric, hc] at h
     exact h
   rw [hballR, hballS]
-  have hmain := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.localDoubling
+  have hmain := DifferentialGeometry.Geometry.Comparison.Volume.localDoubling
     (I := I) (M := M) g hEnorm x hdim ha hr hRicOn
   have hmono : (riemannianVolumeMeasure I M g
         {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)}) ≤
       riemannianVolumeMeasure I M g
         {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal r} :=
     measure_mono fun y hy => lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith))
-  have hdcpos : 0 ≤ DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant
+  have hdcpos : 0 ≤ DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant
       (Module.finrank ℝ E) a :=
-    (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant_pos
+    (DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant_pos
       (Module.finrank ℝ E) a hdim ha).le
   calc (riemannianVolumeMeasure I M g
         {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal r}).toReal
       ≤ (ENNReal.ofReal
-            (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant
+            (DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant
               (Module.finrank ℝ E) a) *
           riemannianVolumeMeasure I M g
             {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
@@ -429,12 +428,12 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
           rcases ENNReal.mul_eq_top.1 hb with ⟨h1, h2⟩ | ⟨h1, _⟩
           · exact top_unique (h2 ▸ hmono)
           · exact absurd h1 ENNReal.ofReal_ne_top
-      _ = DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant
+      _ = DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant
             (Module.finrank ℝ E) a *
           (riemannianVolumeMeasure I M g
             {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
         ENNReal.toReal_ofReal_mul _ _ hdcpos
-      _ ≤ max 1 (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.doublingConstant
+      _ ≤ max 1 (DifferentialGeometry.Geometry.Comparison.Volume.doublingConstant
             (Module.finrank ℝ E) a) *
           (riemannianVolumeMeasure I M g
             {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
@@ -444,4 +443,4 @@ end LocalEntropyVolume
 
 end EntropyFunctional
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

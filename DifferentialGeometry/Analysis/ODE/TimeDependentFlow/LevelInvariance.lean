@@ -129,7 +129,7 @@ theorem flow_preserves_of_timeLift [CompleteSpace E] [T2Space M]
   set γ : ℝ → M := fun σ => finiteOrderFlow V s σ x with hγdef
   have hγ : ∀ σ, HasMFDerivAt 𝓘(ℝ, ℝ) I γ σ ((1 : ℝ →L[ℝ] ℝ).smulRight (V σ (γ σ))) :=
     fun σ => hasMFDerivAt_finiteOrderFlow V hW hK hsupp s σ x
-  have hopen := isOpen_graph_preimage_inter_of_transport V hγ isOpen_univ
+  have hopen := DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.isOpen_graph_preimage_inter_of_transport V hγ isOpen_univ
     (fun p _ => hΨ.mdifferentiableAt (by simp)) (fun p _ => htr p) {Ψ (s, x)}
   have hγc : Continuous γ := continuous_iff_continuousAt.2 fun σ => (hγ σ).continuousAt
   have hclosed : IsClosed ({σ : ℝ | ((σ, γ σ) : ℝ × M) ∈ univ} ∩

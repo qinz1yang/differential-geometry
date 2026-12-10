@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
@@ -22,10 +22,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance instMeasurableCarrier (P : OrientedThreeStage.{u}) :
+private local instance instMeasurableCarrier (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     MeasurableSpace P.Carrier := borel P.Carrier
 
-private local instance instBorelCarrier (P : OrientedThreeStage.{u}) :
+private local instance instBorelCarrier (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     BorelSpace P.Carrier := ⟨rfl⟩
 
 theorem noncollapsedBefore_coarsen (H : RetainedCoreHistory.{u}) {κ ρ ρ' t₀ : ℝ}
@@ -33,7 +33,7 @@ theorem noncollapsedBefore_coarsen (H : RetainedCoreHistory.{u}) {κ ρ ρ' t₀
     H.NoncollapsedBefore (κ * (ρ / ρ') ^ 3) ρ' t₀ := by
   intro t p r ht hr hball
   let μ : Measure (H.toHistory.stageAt t).Carrier :=
-    riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
       (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
   let B : (H.toHistory.stageAt t).Carrier → ℝ → Set (H.toHistory.stageAt t).Carrier :=
     fun q s => riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q s
@@ -44,7 +44,7 @@ theorem noncollapsedBefore_coarsen (H : RetainedCoreHistory.{u}) {κ ρ ρ' t₀
     exact riemannianBallOf_mono (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q hss'
   have hP : ∀ q {s s' : ℝ}, 0 < s → s ≤ s' → P q s' → P q s := by
     intro q s s' hs hss' hPs
-    exact ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
+    exact EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
   have hlower : ∀ q s, 0 < s → s ≤ ρ → P q s →
       ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 ≤ μ (B q s) := by
     intro q s hs hsr hPs
@@ -52,7 +52,7 @@ theorem noncollapsedBefore_coarsen (H : RetainedCoreHistory.{u}) {κ ρ ρ' t₀
   have hmain := MeasureTheory.measure_ball_lower_bound_of_le_radius μ B P hB hP hκ hρ hρρ' hlower
   exact hmain p r hball.1 hr hball
 
-theorem strongCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_monoEps {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11) :
     strongCanonicalSupply F ρ ε' C1 C2 := by
@@ -60,7 +60,7 @@ theorem strongCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hWc, hWn⟩ := hT s hs x hR
   refine ⟨W.monoEps hε hsmall, hWc.mono_eps hε hsmall hε hsmall, fun nk heq => ?_⟩
-  change W.alternative.monoEps W.eps_pos hε hsmall = Geometry.Neck.SpatialCanonicalAlternative.neck nk at heq
+  change W.alternative.monoEps W.eps_pos hε hsmall = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk at heq
   cases halt : W.alternative with
   | neck data =>
     obtain ⟨U, hxU, a, E, S, h1, h2, h3, h4, ⟨nkS⟩⟩ := hWn data halt
@@ -81,12 +81,12 @@ theorem fineOf_irrefl (Γ : ClosedBirthConstants) : ¬ FineOf.{u} Γ Γ := by
   have h2 := Γ.epsilon_pos
   linarith [h.1]
 
-theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -97,7 +97,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           q.neckRadius t ≤ r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
             (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -110,7 +110,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
             (A * r),
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
         LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
           (secondClosedTermCeiling.{u} X2 Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
@@ -159,7 +159,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨haccProf, hordB, ?_⟩
-    have hte := StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius at hradB
     linarith
   obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base Cdist 1 (capWindowRadius + 1) _
@@ -169,7 +169,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
     hhist hrad₀
   obtain ⟨a₀, hctrl⟩ := exists_initialControl P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
-  obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
+  obtain ⟨W⟩ : Nonempty (∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
       (T.request m).epsCut (T.request m).Dcut (T.request m).mcut) :=
     ⟨fun m => Classical.choice (T.extension m).retention⟩
@@ -233,12 +233,12 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
   have hΓ11 : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith
-  have hC1 : surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} X1 Γ :=
+  have hC1 : DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} X1 Γ :=
     hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling.{u} X1 Γ)
-  have hC2 : surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} X2 Γ :=
+  have hC2 : DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} X2 Γ :=
     hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling.{u} X2 Γ)
   have hcanP6 := historyCanonicalSupply_mono_all hcan hfine.epsilon_le hΓ11
-    ((Surgery.oldC1_le.{u} Γf).trans hC1) ((Surgery.oldC2_le.{u} Γf).trans hC2)
+    ((DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC1_le.{u} Γf).trans hC1) ((DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC2_le.{u} Γf).trans hC2)
   have hS8 : LargerBallScalarLargeSupply F q.delta (diagonalAccuracy q.delta) :=
     s8_of_smallVolFwd.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
       (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P hP3 hprof hfixed hradq hordq haccq hacc₀
@@ -266,10 +266,10 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants 
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
-theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -279,7 +279,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core (P : OrientedTh
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           q.neckRadius t ≤ r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
             (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -292,7 +292,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core (P : OrientedTh
             (A * r),
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
         LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
           (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
@@ -315,7 +315,7 @@ theorem exists_enhancedSurgeryProfileFull_of_fine_spine_and_core (P : OrientedTh
   exact exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     ⟨fun Γ _ => εsp Γ, fun Γ _ => hεsp Γ, hs⟩ ⟨fun Γ _ => εP6 Γ, fun Γ _ => hεP6 Γ, hp⟩
 
-theorem gapTop7Statement (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem gapTop7Statement (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     GapTop7Statement.{u} P g := fun hs hp =>
   exists_enhancedSurgeryProfileFull_of_fine_spine_and_core_with_constants P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u} hs hp
 
@@ -330,7 +330,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -349,10 +349,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.alternative_monoEps_neck {eps eps' C1 C2 : ℝ} {x : M}
+theorem alternative_monoEps_neck {eps eps' C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
     {nk' : SpatialLocalNeck g eps' x W.domain.carrier}
     (h : (W.monoEps heps hsmall).alternative = SpatialCanonicalAlternative.neck nk') :
@@ -376,10 +376,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.altern
     rw [halt] at h
     cases h
 
-end DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 
 open Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -390,7 +390,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem strongCanonicalSupply_monoEps_and_constants {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_monoEps_and_constants {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 C1' C2' : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
@@ -400,7 +400,7 @@ theorem strongCanonicalSupply_monoEps_and_constants {P : OrientedThreeStage.{u}}
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hWc, hWn⟩ := hT s hs x hR
   refine ⟨W.monoEps hε hsmall, hWc.mono_eps hε hsmall hε hsmall, fun nk' heq => ?_⟩
-  obtain ⟨nk, hnk, -⟩ := Geometry.Neck.SpatialCanonicalWitness.alternative_monoEps_neck W hε hsmall heq
+  obtain ⟨nk, hnk, -⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.alternative_monoEps_neck W hε hsmall heq
   obtain ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS⟩⟩ := hWn nk hnk
   exact ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS.mono hε hsmall⟩⟩
 
@@ -412,7 +412,7 @@ theorem fineRatio_mem {Γ Γf : ClosedBirthConstants} (hfine : FineOf.{u} Γf Γ
   have h1 := p6FineEta_le Γ.epsilon
   linarith [hfine.1]
 
-theorem noncollapsed_coarsen_a3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem noncollapsed_coarsen_a3 {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Γ Γf : ClosedBirthConstants}
     (hfine : FineOf.{u} Γf Γ) {κ : ℝ → ℝ} (hκ : ∀ t, 0 < κ t) (hκanti : Antitone κ)
     (hnc : ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →

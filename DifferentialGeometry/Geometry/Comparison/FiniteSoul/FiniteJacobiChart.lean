@@ -42,10 +42,10 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
-open DifferentialGeometry.Analysis (coefficientRm04)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
 open DifferentialGeometry.Geometry.Connection (connectionFormCurvature)
 
 section Koszul
@@ -71,10 +71,10 @@ theorem koszul_christoffel_data {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} 
           b x p (raisedKoszulOp (b x) (fderiv ℝ b x) w q) := by
   have hbd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ b y :=
     (hb.eventually (by simp)).mono fun y hy => hy.differentiableAt (by simp)
-  refine ⟨?_, DifferentialGeometry.Analysis.differentiableAt_raisedKoszulOp hb hco, ?_⟩
-  · filter_upwards [DifferentialGeometry.Analysis.eventually_fderiv_symm hbd hsymm] with y hy u v
-    exact DifferentialGeometry.Analysis.raisedKoszulOp_symm (b y) hy u v
-  · exact (DifferentialGeometry.Analysis.eventually_metric_compat_raisedKoszulOp
+  refine ⟨?_, DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.differentiableAt_raisedKoszulOp hb hco, ?_⟩
+  · filter_upwards [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_fderiv_symm hbd hsymm] with y hy u v
+    exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.raisedKoszulOp_symm (b y) hy u v
+  · exact (DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_metric_compat_raisedKoszulOp
       (hb.of_le (by norm_num)) hsymm hco).self_of_nhds
 
 private theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x U J K W : ℝ → E} {h : ℝ}
@@ -102,7 +102,7 @@ private theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hbd hcompat hx hcov hW
   refine h2.congr_deriv ?_
   rw [sub_add_cancel, map_neg, neg_apply,
-    DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco]
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb hsymm hco]
 
 theorem coefficientRm04_first_bianchi {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) (X Y Z W : E) :
@@ -110,17 +110,17 @@ theorem coefficientRm04_first_bianchi {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x
   obtain ⟨hΓsym, hΓd, -⟩ := koszul_christoffel_data hb hsymm hco
   have hcyc := Jacobi.connectionFormCurvature_cyclic hΓsym.self_of_nhds
     (Jacobi.fderiv_apply_symm_of_eventually_symm hΓd hΓsym) X Y Z
-  rw [DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
-    DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
-    DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
+  rw [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
     ← add_apply, ← map_add, ← add_apply, ← map_add, hcyc, map_zero, zero_apply]
 
 theorem coefficientRm04_pair_symm {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) (X Y Z W : E) :
     coefficientRm04 b x X Y Z W = coefficientRm04 b x Z W X Y := by
   have hfirst := coefficientRm04_first_bianchi hb hsymm hco
-  have hinput := DifferentialGeometry.Analysis.coefficientRm04_swap_left b x
-  have houtput := DifferentialGeometry.Analysis.coefficientRm04_swap_right hb hsymm hco
+  have hinput := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_swap_left b x
+  have houtput := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_swap_right hb hsymm hco
   have hB0 := hfirst X Y Z W
   have hB1 := hfirst Y Z W X
   have hB2 := hfirst Y W Z X
@@ -142,8 +142,8 @@ theorem coefficientRm04_jacobi_symm {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x :
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) (X u Y : E) :
     coefficientRm04 b x X u u Y = coefficientRm04 b x Y u u X := by
   rw [coefficientRm04_pair_symm hb hsymm hco X u u Y,
-    DifferentialGeometry.Analysis.coefficientRm04_swap_left b x Y u X u,
-    DifferentialGeometry.Analysis.coefficientRm04_swap_right hb hsymm hco Y u u X, neg_neg]
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_swap_left b x Y u X u,
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_swap_right hb hsymm hco Y u u X, neg_neg]
 
 theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Y V : ℝ × ℝ → E} {W : ℝ → E} {t₀ h₀ : ℝ}
@@ -180,4 +180,4 @@ theorem coefficientRm04_jacobi_matrix_symm {b : E → E →L[ℝ] E →L[ℝ] �
 
 end Koszul
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

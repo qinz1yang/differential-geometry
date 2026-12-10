@@ -134,7 +134,7 @@ theorem exists_diffeomorph_of_ball_complement_and_ball
       rw [hleft]
       exact ball_subset_closedBall hw
   obtain ⟨D, hDball, V, hVo, hSV, hVA, hDA⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph A hAsource hAsphere hAmap
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph A hAsource hAsphere hAmap
   let Q := (b.symm.trans D.toPartialDiffeomorph).trans G
   have hQsource : b '' closedBall (0 : E3) 1 ⊆ Q.source := by
     rintro y ⟨z, hz, rfl⟩
@@ -217,7 +217,6 @@ section GeneralCompInv
 
 open Function
 open _root_.Manifold
-open DifferentialGeometry.Topology.Manifold
 
 variable {n : ℕ} [NeZero n] {Y T M : Type*}
   [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y]

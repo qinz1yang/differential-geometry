@@ -13,16 +13,15 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_backwardSurvivor_lift_on_open_interval_of_closed_interval {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardSurvivor_lift_on_open_interval_of_closed_interval {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (ρ : ℕ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)

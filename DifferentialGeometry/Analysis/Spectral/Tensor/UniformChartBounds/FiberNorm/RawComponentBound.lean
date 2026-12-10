@@ -5,24 +5,22 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (fiberNormSqSummand
     riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,12 +80,12 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
               fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
                 n
                 (fun i : Fin n =>
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                  DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                 Idx Jdx) := hN3 S hb
   have hB_each : ∀ Idx : Fin r → Fin n, ∀ Jdx : Fin s → Fin n,
       fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
           n
-          (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+          (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
           Idx Jdx ≤
         C₂ * RawSq := by
     intro Idx Jdx
@@ -98,7 +96,7 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
         ∑ Jdx : Fin s → Fin n,
           fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
             n
-            (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+            (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
             Idx Jdx) ≤
       (∑ Idx : Fin r → Fin n,
         ∑ Jdx : Fin s → Fin n, C₂ * RawSq) := by
@@ -137,7 +135,7 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
             ∑ Jdx : Fin s → Fin n,
               fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
                 n
-                (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                 Idx Jdx := by
     refine Finset.sum_nonneg (fun _ _ => ?_)
     refine Finset.sum_nonneg (fun _ _ => ?_)
@@ -148,13 +146,13 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
         ∑ Jdx : Fin s → Fin n,
           fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
             n
-            (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+            (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
             Idx Jdx) ≤ cardIJ * (C₂ * RawSq) := by
     calc (∑ Idx : Fin r → Fin n,
           ∑ Jdx : Fin s → Fin n,
             fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
               n
-              (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+              (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
               Idx Jdx)
         ≤ (∑ _Idx : Fin r → Fin n,
             ∑ _Jdx : Fin s → Fin n, C₂ * RawSq) := hB_sum
@@ -165,7 +163,7 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
           ∑ Jdx : Fin s → Fin n,
             fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
               n
-              (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+              (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
               Idx Jdx) ≤
         C₃ * (cardIJ * (C₂ * RawSq)) :=
     mul_le_mul_of_nonneg_left hAB_inner hC₃_nn
@@ -178,8 +176,8 @@ theorem riemannianFiberNormSq_le_raw_components_on_pouTsupport
   rw [hRawSq_def] at h_final
   exact h_final
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm
 
 end

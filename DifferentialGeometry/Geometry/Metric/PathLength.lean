@@ -33,8 +33,8 @@ theorem metricPathELength_le_of_inner_le (g h : SmoothRiemannianMetric I M)
 
 namespace Geometry.Metric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_path_pathELength_lt_and_edist_lt_of_mem_closedBall
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : ℝ}
     (hr : 0 ≤ r) (heta : 0 < eta)
@@ -61,8 +61,8 @@ theorem exists_path_pathELength_lt_and_edist_lt_of_mem_closedBall
       Manifold.pathELength_mono le_rfl ht.2
     exact (hd.trans hm).trans_lt hlen
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric I M)
     {Q : ℝ} (hQ : 0 < Q) (gamma : ℝ → M) (a b : ℝ) :
     metricPathELength (scaleMetric Q hQ g) gamma a b =

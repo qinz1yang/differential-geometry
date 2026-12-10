@@ -12,7 +12,7 @@ noncomputable section
 open Bundle
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -74,4 +74,4 @@ theorem isRiemannianManifold_weaken (g : SmoothRiemannianMetric I X) (n : ℕ∞
   change edist a b = riemannianEDistOf g a b
   rw [edist_dist, hmetric]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

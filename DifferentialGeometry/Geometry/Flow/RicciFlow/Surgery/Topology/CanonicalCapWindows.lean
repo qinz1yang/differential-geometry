@@ -19,25 +19,25 @@ universe u
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-def hasCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ k)
     (w : StandardCap.CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt E.terminal.metric x₀ = S.neck.scale ∧
-    (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+    (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * E.outputMetric.inner (S.window x)
-        (mfderiv ThreeModel ThreeModel S.window x v)
-        (mfderiv ThreeModel ThreeModel S.window x z)) ∧
-    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x z)) ∧
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z)
 
-theorem hasCanonicalWindow_of_family_heq
-    {P' Q' : OrientedThreeStage.{u}} {a' s' : ℝ} {E' : MetricCutCapEvent P' Q' a' s'}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    {P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a' s' : ℝ} {E' : EventData.MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
-    {fixed' : StaticCapScaffold} {D' ε' : ℝ} {m' : ℕ}
+    {fixed' : StaticCap.StaticCapScaffold} {D' ε' : ℝ} {m' : ℕ}
     (hf : fixed' = fixed) (hD : D' = D) (hm : m' = m) (hε : ε' = ε)
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (S' : ∀ b : E'.RetainedBoundaryIndex, E'.PresentedStaticCap fixed' D' m' ε' b)
@@ -58,7 +58,7 @@ theorem hasCanonicalWindow_of_family_heq
 end MetricCutCapEvent.PresentedStaticCap
 
 theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -82,7 +82,7 @@ theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
   intro i
   cases i using Fin.lastCases with
   | last =>
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl hfixed.symm hradius.symm horder.symm haccuracy.symm
       new.static (R (Fin.last H.eventCount)).static hNew hnew
   | cast i =>
@@ -91,7 +91,7 @@ theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
       change HEq ((H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent) (H.toHistory.event i)
       rw [H.extendCoreEventFamily_toMetricCutCapEvent]
       exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit i
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       (H.appendEvent_stage_castSucc hs E hinit i.castSucc)
       (H.appendEvent_stage_castSucc hs E hinit i.succ)
       (H.appendEvent_time_castSucc hs E hinit i.castSucc)
@@ -111,7 +111,7 @@ def hasCanonicalCutoffRecords (H : RetainedCoreHistory.{u})
       (∀ i : Fin H.eventCount, p.delta (H.time i.succ) ≤ δ₀) ∧
       ∀ i : Fin H.eventCount, p.neckRadius (H.time i.succ) ≤ ρ₀
 
-theorem hasCanonicalCutoffRecords_atZero (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hasCanonicalCutoffRecords_atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (p₀ : CutoffParameters) (δ₀ ρ₀ : ℝ) :
     (RetainedCoreHistory.atZero P g).hasCanonicalCutoffRecords p₀ δ₀ ρ₀ := by
   refine ⟨p₀, rfl, rfl, rfl, rfl, rfl, (fun i => Fin.elim0 i), ?_, ?_, ?_⟩
@@ -134,7 +134,7 @@ theorem hasCanonicalCutoffRecords_extendHorizon
   exact hcanonical i b
 
 theorem hasCanonicalCutoffRecords_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)

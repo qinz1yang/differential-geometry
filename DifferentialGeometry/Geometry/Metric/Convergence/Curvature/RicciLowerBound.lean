@@ -11,14 +11,14 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-theorem MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {κ : ℝ} (hκ : 0 < κ)
@@ -39,7 +39,7 @@ theorem MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
   intro x hx v
   exact ricciTensor_lower_bound_of_small_metric_derivatives (G k) g x
     (min_le_left _ _) (by positivity)
-    (fun a ha => (derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le)
+    (fun a ha => (Convergence.CovariantDerivative.derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le)
     (hRic x hx) hbudget v
 
 variable {A : Type*} [PseudoMetricSpace A]
@@ -72,4 +72,4 @@ theorem eventually_ricciTensor_lower_bound_of_uniform_metric_approximation
   obtain ⟨i, hi⟩ := (hcp.eventually_ricciTensor_lower_bound hK hκ (hRic a ha)).exists
   exact (not_lt_of_ge (hi (x (rho i)) (hx (rho i)) (v (rho i)))) (hbad (rho i))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

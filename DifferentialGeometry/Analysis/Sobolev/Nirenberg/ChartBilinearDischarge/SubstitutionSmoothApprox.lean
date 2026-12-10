@@ -15,24 +15,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionDischargeSmoothApprox
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -112,7 +107,7 @@ lemma cutoff_uChart_memLp_two_univ
   have h_support_meas : MeasurableSet (tsupport χ) := (isClosed_tsupport χ).measurableSet
   have hu_l2_support : MemLp D.uChart 2
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+    Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
       D.u_chart_memLp_weighted h_support_compact h_support_meas hχ_support_in
   have h_u_aesm_restrict : AEStronglyMeasurable D.uChart
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
@@ -224,7 +219,7 @@ lemma cutoff_uChart_partial_memLp_two_univ
           abs_zero]
   have hu_l2_support : MemLp D.uChart 2
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+    Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
       D.u_chart_memLp_weighted h_support_compact h_support_meas hχ_support_in
   have hwp_l2_support : MemLp (D.weakPartial i) 2
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
@@ -321,7 +316,7 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
   have hU_closure_meas : MeasurableSet (closure U) :=
     isClosed_closure.measurableSet
   have hu_lp : MemLp D.uChart 2 ((volume : Measure EuclN).restrict U) :=
-    (memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+    (Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
       D.u_chart_memLp_weighted hU_closure_compact hU_closure_meas
       hU_closure_sub).mono_measure (Measure.restrict_mono subset_closure le_rfl)
   have hg_lp : MemLp (D.weakPartial i) 2 ((volume : Measure EuclN).restrict U) :=
@@ -629,7 +624,7 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         (uSeq n - fun x => χ x * D.uChart x) := by
     intro n
     rw [← h_test_eq]
-    exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub
+    exact DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction_sub
       (d := Module.finrank ℝ E) k h η (uSeq n)
       (fun x => χ x * D.uChart x)
   have hη_cont : Continuous η := hη_smooth.continuous
@@ -687,7 +682,7 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
           (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh
           (uSeq n - fun x => χ x * D.uChart x)
-      rw [← DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub (d := Module.finrank ℝ E)]
+      rw [← DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction_sub (d := Module.finrank ℝ E)]
       exact h_test_bound.trans (mul_le_mul' le_rfl h_dq_bound)
     have h_diff_eLp_eq : ∀ n,
         eLpNorm (fun x => uSeq n x - χ x * D.uChart x) 2
@@ -755,7 +750,7 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         nirenbergTestFunction (d := Module.finrank ℝ E) k h η D.uChart x)
       Measure.restrict_le_self
 
-end SubstitutionDischargeSmoothApprox
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge

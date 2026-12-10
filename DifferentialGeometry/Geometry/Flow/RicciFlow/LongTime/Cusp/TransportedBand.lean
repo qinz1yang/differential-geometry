@@ -10,7 +10,6 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem isOpen_collar (i : Fin cores.count) {s : ℝ} (hs : cores.start ≤ s) :

@@ -4,15 +4,14 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 
 public section
 
-open DifferentialGeometry.Tensor.Multilinear
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -37,5 +36,5 @@ abbrev Tensor0SField (s : ℕ) :=
     (fun x : M => Tensor0SSpace s I x)
 
 end
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates.Field

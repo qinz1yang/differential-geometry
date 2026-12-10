@@ -128,13 +128,12 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
 
-namespace ClosedTriangle
 
-namespace Hyp
 
-open TwoConeFold
+
+
 
 variable {σ : CompactShape} (D : σ.FoldData)
 
@@ -147,7 +146,7 @@ variable (σ) in
 def cTwo : ℝ := Real.sin σ.θ₂ * (1 - σ.sideTanTwo) ^ 2
 
 def kap : ℝ :=
-  min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) / 2
+  min (min (ClosedTriangleGeometryHypDiscs.radOne D * cOne σ) (ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ)) (ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃) / 2
 
 variable (hσ : σ.curv = .hyperbolic)
 include hσ
@@ -155,42 +154,42 @@ include hσ
 omit D in
 theorem cOne_pos : 0 < cOne σ := by
   have h1 : 0 < σ.sideTanTwo * Real.sin σ.θ₂ := mul_pos σ.sideTanTwo_pos σ.sin_θ₂_pos
-  have h2 : 0 < (1 - σ.sideTanOne) ^ 2 := pow_pos (sub_pos.mpr (HypFold.sideOneThree_lt_one hσ)) 2
+  have h2 : 0 < (1 - σ.sideTanOne) ^ 2 := pow_pos (sub_pos.mpr (CompactFoldHypShape.sideOneThree_lt_one hσ)) 2
   unfold cOne
   exact mul_pos (lt_min h1 σ.sin_θ₁_pos) h2
 
 omit D in
 theorem cTwo_pos : 0 < cTwo σ := by
-  have h2 : 0 < (1 - σ.sideTanTwo) ^ 2 := pow_pos (sub_pos.mpr (HypFold.sideTwoThree_lt_one hσ)) 2
+  have h2 : 0 < (1 - σ.sideTanTwo) ^ 2 := pow_pos (sub_pos.mpr (CompactFoldHypShape.sideTwoThree_lt_one hσ)) 2
   unfold cTwo
   exact mul_pos σ.sin_θ₂_pos h2
 
 theorem kap_pos : 0 < kap D := by
-  have h1 : 0 < radOne D * cOne σ := mul_pos (radOne_pos D) (cOne_pos hσ)
-  have h2 : 0 < radTwo D * cTwo σ := mul_pos (radTwo_pos D) (cTwo_pos hσ)
-  have h3 : 0 < radThree D * Real.sin σ.θ₃ := mul_pos (radThree_pos D) σ.sin_θ₃_pos
+  have h1 : 0 < ClosedTriangleGeometryHypDiscs.radOne D * cOne σ := mul_pos (ClosedTriangleGeometryHypDiscs.radOne_pos D) (cOne_pos hσ)
+  have h2 : 0 < ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ := mul_pos (ClosedTriangleGeometryHypDiscs.radTwo_pos D) (cTwo_pos hσ)
+  have h3 : 0 < ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃ := mul_pos (ClosedTriangleGeometryHypDiscs.radThree_pos D) σ.sin_θ₃_pos
   unfold kap
   exact div_pos (lt_min (lt_min h1 h2) h3) two_pos
 
-theorem kap_lt_one : kap D < radOne D * cOne σ := by
-  have h1 : 0 < radOne D * cOne σ := mul_pos (radOne_pos D) (cOne_pos hσ)
-  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
-      radOne D * cOne σ := (min_le_left _ _).trans (min_le_left _ _)
+theorem kap_lt_one : kap D < ClosedTriangleGeometryHypDiscs.radOne D * cOne σ := by
+  have h1 : 0 < ClosedTriangleGeometryHypDiscs.radOne D * cOne σ := mul_pos (ClosedTriangleGeometryHypDiscs.radOne_pos D) (cOne_pos hσ)
+  have h2 : min (min (ClosedTriangleGeometryHypDiscs.radOne D * cOne σ) (ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ)) (ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃) ≤
+      ClosedTriangleGeometryHypDiscs.radOne D * cOne σ := (min_le_left _ _).trans (min_le_left _ _)
   unfold kap
   exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
-theorem kap_lt_two : kap D < radTwo D * cTwo σ := by
-  have h1 : 0 < radTwo D * cTwo σ := mul_pos (radTwo_pos D) (cTwo_pos hσ)
-  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
-      radTwo D * cTwo σ := (min_le_left _ _).trans (min_le_right _ _)
+theorem kap_lt_two : kap D < ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ := by
+  have h1 : 0 < ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ := mul_pos (ClosedTriangleGeometryHypDiscs.radTwo_pos D) (cTwo_pos hσ)
+  have h2 : min (min (ClosedTriangleGeometryHypDiscs.radOne D * cOne σ) (ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ)) (ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃) ≤
+      ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ := (min_le_left _ _).trans (min_le_right _ _)
   unfold kap
   exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
 omit hσ in
-theorem kap_lt_three : kap D < radThree D * Real.sin σ.θ₃ := by
-  have h1 : 0 < radThree D * Real.sin σ.θ₃ := mul_pos (radThree_pos D) σ.sin_θ₃_pos
-  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
-      radThree D * Real.sin σ.θ₃ := min_le_right _ _
+theorem kap_lt_three : kap D < ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃ := by
+  have h1 : 0 < ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃ := mul_pos (ClosedTriangleGeometryHypDiscs.radThree_pos D) σ.sin_θ₃_pos
+  have h2 : min (min (ClosedTriangleGeometryHypDiscs.radOne D * cOne σ) (ClosedTriangleGeometryHypDiscs.radTwo D * cTwo σ)) (ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃) ≤
+      ClosedTriangleGeometryHypDiscs.radThree D * Real.sin σ.θ₃ := min_le_right _ _
   unfold kap
   exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
@@ -203,23 +202,23 @@ def patchZero : Set ℂ :=
   {z | z ∈ D.V 0 ∧ kap D < σ.wallSide 1 z ∧ kap D < σ.wallSide 2 z ∧
     kap D < σ.wallSide 1 (σ.refl 0 z) ∧ kap D < σ.wallSide 2 (σ.refl 0 z) ∧
     (D.f z).re < -(3 / 2) ∧
-    (radTwo D < ‖σ.rotTwo z‖ ∨ exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)) ∧
-    (radThree D < ‖z‖ ∨ z ∈ wedgeSet (σ.θ₃ / 2))}
+    (ClosedTriangleGeometryHypDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)) ∧
+    (ClosedTriangleGeometryHypDiscs.radThree D < ‖z‖ ∨ z ∈ wedgeSet (σ.θ₃ / 2))}
 
 def patchOne : Set ℂ :=
   {z | z ∈ D.V 1 ∧ kap D < σ.wallSide 0 z ∧ kap D < σ.wallSide 2 z ∧
     kap D < σ.wallSide 0 (σ.refl 1 z) ∧ kap D < σ.wallSide 2 (σ.refl 1 z) ∧
     3 / 2 < (D.f z).re ∧
-    (radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
-    (radThree D < ‖z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2))}
+    (ClosedTriangleGeometryHypDiscs.radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
+    (ClosedTriangleGeometryHypDiscs.radThree D < ‖z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2))}
 
 def patchTwo : Set ℂ :=
   {z | z ∈ D.V 2 ∧ kap D < σ.wallSide 0 z ∧ kap D < σ.wallSide 1 z ∧
     kap D < σ.wallSide 0 (σ.refl 2 z) ∧ kap D < σ.wallSide 1 (σ.refl 2 z) ∧
     -(3 / 2) < (D.f z).re ∧ (D.f z).re < 3 / 2 ∧ normSq (D.f z) < 25 / 4 ∧
-    (radOne D < ‖σ.rotOne z‖ ∨
+    (ClosedTriangleGeometryHypDiscs.radOne D < ‖σ.rotOne z‖ ∨
       exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
-    (radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2))}
+    (ClosedTriangleGeometryHypDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2))}
 
 def mainSet : Set ℂ := intT σ ∪ patchZero D ∪ patchOne D ∪ patchTwo D
 
@@ -264,27 +263,27 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
     exact (continuous_const.mul continuous_conj).continuousOn
   · intro z hz
     rw [mem_ball_zero_iff] at hz
-    have e : σ.refl 2 = fun z => HypFold.mobInv σ.vertexTwo
+    have e : σ.refl 2 = fun z => Seifert.mobInv σ.vertexTwo
         (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
-      funext (HypFold.refl_two_eq hσ)
+      funext (CompactFoldHypTriangle.refl_two_eq hσ)
     change ContinuousWithinAt (σ.refl 2) _ z
     rw [e]
     have hne : 1 - conj σ.vertexTwo * z ≠ 0 :=
-      HypFold.one_sub_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hz
+      Complex.one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one hσ) hz
     have hm := (Complex.contDiffAt_diskMoebius hne).continuousAt
     have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
       rw [norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
-      exact Complex.norm_diskMoebius_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz
-    have hd := HypFold.one_add_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hw
+      exact Complex.norm_diskMoebius_lt_one (CompactFoldHypShape.norm_vertexTwo_lt_one hσ) hz
+    have hd := Complex.one_add_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one hσ) hw
     have hg : ContinuousAt (fun z => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
         conj (Complex.diskMoebius σ.vertexTwo z)) z :=
       continuousAt_const.mul (continuous_conj.continuousAt.comp hm)
-    have hinv : ContinuousAt (HypFold.mobInv σ.vertexTwo)
+    have hinv : ContinuousAt (Seifert.mobInv σ.vertexTwo)
         (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) := by
-      unfold HypFold.mobInv
+      unfold Seifert.mobInv
       exact (continuousAt_id.add continuousAt_const).div
         (continuousAt_const.add (continuousAt_const.mul continuousAt_id)) hd
-    exact (ContinuousAt.comp (g := HypFold.mobInv σ.vertexTwo) (f := fun z =>
+    exact (ContinuousAt.comp (g := Seifert.mobInv σ.vertexTwo) (f := fun z =>
       exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) (x := z) hinv
       hg).continuousWithinAt
 
@@ -322,16 +321,16 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
   have h0 := isOpen_preimage_f D 0 (isOpen_lt continuous_re continuous_const :
     IsOpen {u : ℂ | u.re < -(3 / 2)})
   have hd2 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z)
-    (continuousOn_rotTwo hσ) (continuousOn_const.mul (continuousOn_rotTwo hσ)) (radTwo D) _
+    (ClosedTriangleGeometryHypDiscs.continuousOn_rotTwo hσ) (continuousOn_const.mul (ClosedTriangleGeometryHypDiscs.continuousOn_rotTwo hσ)) (ClosedTriangleGeometryHypDiscs.radTwo D) _
     (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := id) continuousOn_id continuousOn_id
-    (radThree D) _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
+    (ClosedTriangleGeometryHypDiscs.radThree D) _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
   have e : patchZero D = (D.V 0 ∩ {z | D.f z ∈ {u : ℂ | u.re < -(3 / 2)}}) ∩
       ({z | kap D < σ.wallSide 1 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
-      ({z | radTwo D < ‖σ.rotTwo z‖ ∨
+      ({z | ClosedTriangleGeometryHypDiscs.radTwo D < ‖σ.rotTwo z‖ ∨
         exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} ∩
-      {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
+      {z | ClosedTriangleGeometryHypDiscs.radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
     simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id, and_regroup_six]
   rw [e]
@@ -344,16 +343,16 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
 theorem isOpen_patchOne : IsOpen (patchOne D) := by
   have h0 := isOpen_preimage_f D 1 (isOpen_lt continuous_const continuous_re :
     IsOpen {u : ℂ | 3 / 2 < u.re})
-  have hd1 := isOpen_wedge_cond (continuousOn_rotOne hσ) (continuousOn_rotOne hσ) (radOne D) _
+  have hd1 := isOpen_wedge_cond (ClosedTriangleGeometryHypDiscs.continuousOn_rotOne hσ) (ClosedTriangleGeometryHypDiscs.continuousOn_rotOne hσ) (ClosedTriangleGeometryHypDiscs.radOne D) _
     (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := fun z => exp (-((σ.θ₃ : ℂ) * I)) * id z)
-    continuousOn_id (continuousOn_const.mul continuousOn_id) (radThree D) _
+    continuousOn_id (continuousOn_const.mul continuousOn_id) (ClosedTriangleGeometryHypDiscs.radThree D) _
     (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
   have e : patchOne D = (D.V 1 ∩ {z | D.f z ∈ {u : ℂ | 3 / 2 < u.re}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
-      ({z | radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
-      {z | radThree D < ‖id z‖ ∨
+      ({z | ClosedTriangleGeometryHypDiscs.radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
+      {z | ClosedTriangleGeometryHypDiscs.radThree D < ‖id z‖ ∨
         exp (-((σ.θ₃ : ℂ) * I)) * id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
     simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id, and_regroup_six]
@@ -370,17 +369,17 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
       (isOpen_lt Complex.continuous_normSq continuous_const)) :
     IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
   have hd1 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z)
-    (continuousOn_rotOne hσ) (continuousOn_const.mul (continuousOn_rotOne hσ)) (radOne D) _
+    (ClosedTriangleGeometryHypDiscs.continuousOn_rotOne hσ) (continuousOn_const.mul (ClosedTriangleGeometryHypDiscs.continuousOn_rotOne hσ)) (ClosedTriangleGeometryHypDiscs.radOne D) _
     (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
-  have hd2 := isOpen_wedge_cond (continuousOn_rotTwo hσ) (continuousOn_rotTwo hσ) (radTwo D) _
+  have hd2 := isOpen_wedge_cond (ClosedTriangleGeometryHypDiscs.continuousOn_rotTwo hσ) (ClosedTriangleGeometryHypDiscs.continuousOn_rotTwo hσ) (ClosedTriangleGeometryHypDiscs.radTwo D) _
     (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
   have e : patchTwo D = (D.V 2 ∩ {z | D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 1 z} ∩
       ({z | kap D < σ.wallSide 0 (σ.refl 2 z)} ∩ ({z | kap D < σ.wallSide 1 (σ.refl 2 z)} ∩
-      ({z | radOne D < ‖σ.rotOne z‖ ∨
+      ({z | ClosedTriangleGeometryHypDiscs.radOne D < ‖σ.rotOne z‖ ∨
         exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
-      {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)}))))) := by
+      {z | ClosedTriangleGeometryHypDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)}))))) := by
     ext z
     simp only [patchTwo, mem_inter_iff, mem_ofPred_eq, and_regroup_ten]
   rw [e]
@@ -431,7 +430,7 @@ theorem norm_lt_one_of_mem_V {i : Fin 3} {z : ℂ} (hz : z ∈ D.V i) : ‖z‖ 
 
 theorem refl_mem_plane (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : σ.refl i z ∈ σ.plane := by
   rw [CompactShape.plane_hyp hσ, mem_ball_zero_iff]
-  exact HypFold.norm_refl_lt_one hσ i hz
+  exact CompactFoldHypTriangle.norm_refl_lt_one hσ i hz
 
 theorem refl_mem_intT_of_patch {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     {z : ℂ} (hV : z ∈ D.V i) (hj : 0 < σ.wallSide j z) (hk : 0 < σ.wallSide k z)
@@ -451,7 +450,7 @@ theorem refl_mem_intT_of_patch {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (
       clear hT hj hk hj' hk' hpl hz hV h
       omega
     rw [this]; exact hk.le
-  obtain ⟨c, hc, hrc⟩ := HypFold.wallSide_refl hσ i hz
+  obtain ⟨c, hc, hrc⟩ := CompactFoldHypTriangle.wallSide_refl hσ i hz
   refine ⟨refl_mem_plane hσ i hz, fun l => ?_⟩
   by_cases hl : l = i
   · rw [hl, hrc, neg_mul]
@@ -483,48 +482,48 @@ theorem refl_mem_intT_of_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) (hT : z ∉ 
 
 theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ patchZero D := by
   obtain ⟨hV, h1, h2, h3, h4, hf, hw2, hw3⟩ := hz
-  have hrr : σ.refl 0 (σ.refl 0 z) = z := HypFold.refl_refl hσ 0 (norm_lt_one_of_mem_V hσ hV)
+  have hrr : σ.refl 0 (σ.refl 0 z) = z := CompactFoldHypTriangle.refl_refl hσ 0 (norm_lt_one_of_mem_V hσ hV)
   refine ⟨D.refl_mapsTo_V 0 hV, h3, h4, by rwa [hrr], by rwa [hrr], ?_, ?_, ?_⟩
   · rw [D.f_refl 0 z hV, conj_re]; exact hf
   · rcases hw2 with h | h
     · left
-      rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
+      rw [Seifert.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
-      rw [HypFold.rotTwo_refl_zero hσ, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
+      rw [Seifert.rotTwo_refl_zero hσ, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
   · rcases hw3 with h | h
     · left
-      change radThree D < ‖conj z‖
+      change ClosedTriangleGeometryHypDiscs.radThree D < ‖conj z‖
       rwa [Complex.norm_conj]
     · right
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ patchOne D := by
   obtain ⟨hV, h1, h2, h3, h4, hf, hw1, hw3⟩ := hz
-  have hrr : σ.refl 1 (σ.refl 1 z) = z := HypFold.refl_refl hσ 1 (norm_lt_one_of_mem_V hσ hV)
+  have hrr : σ.refl 1 (σ.refl 1 z) = z := CompactFoldHypTriangle.refl_refl hσ 1 (norm_lt_one_of_mem_V hσ hV)
   refine ⟨D.refl_mapsTo_V 1 hV, h3, h4, by rwa [hrr], by rwa [hrr], ?_, ?_, ?_⟩
   · rw [D.f_refl 1 z hV, conj_re]; exact hf
   · rcases hw1 with h | h
     · left
-      rwa [HypFold.rotOne_refl_one hσ, Complex.norm_conj]
+      rwa [Seifert.rotOne_refl_one hσ, Complex.norm_conj]
     · right
-      rw [HypFold.rotOne_refl_one hσ]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
+      rw [Seifert.rotOne_refl_one hσ]
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw3 with h | h
     · left
-      change radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
+      change ClosedTriangleGeometryHypDiscs.radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
       rw [norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
       change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) ∈ _
       rw [DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ patchTwo D := by
   obtain ⟨hV, h1, h2, h3, h4, hf1, hf2, hf3, hw1, hw2⟩ := hz
   have hz1 := norm_lt_one_of_mem_V hσ hV
-  have hrr : σ.refl 2 (σ.refl 2 z) = z := HypFold.refl_refl hσ 2 hz1
+  have hrr : σ.refl 2 (σ.refl 2 z) = z := CompactFoldHypTriangle.refl_refl hσ 2 hz1
   have hfr : D.f (σ.refl 2 z) = conj (D.f z) := D.f_refl 2 z hV
   refine ⟨D.refl_mapsTo_V 2 hV, h3, h4, by rwa [hrr], by rwa [hrr], ?_, ?_, ?_, ?_, ?_⟩
   · rw [hfr, conj_re]; exact hf1
@@ -532,22 +531,22 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
   · rw [hfr, normSq_conj]; exact hf3
   · rcases hw1 with h | h
     · left
-      rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
+      rw [Seifert.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
-      rw [HypFold.rotOne_refl_two hσ hz1, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
+      rw [Seifert.rotOne_refl_two hσ hz1, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw2 with h | h
     · left
-      rwa [HypFold.rotTwo_refl_two hσ hz1, Complex.norm_conj]
+      rwa [CompactFoldHypTriangle.rotTwo_refl_two hσ hz1, Complex.norm_conj]
     · right
-      rw [HypFold.rotTwo_refl_two hσ hz1]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
+      rw [CompactFoldHypTriangle.rotTwo_refl_two hσ hz1]
+      exact ClosedTriangleGeometryFlatPatches.conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
 
 end Basic
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches

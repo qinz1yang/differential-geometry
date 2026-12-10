@@ -25,7 +25,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
@@ -185,16 +185,16 @@ theorem boundarySum_reversal_of_orientedFold
       (Torus × EuclideanHalfSpace 1) D.Carrier ∞)
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    let instC : Nonempty C.Carrier := ⟨l (torusBase, halfZero)⟩
-    let instD : Nonempty D.Carrier := ⟨r (torusBase, halfZero)⟩
+    let instC : Nonempty C.Carrier := ⟨l (DehnFilling.torusBase, halfZero)⟩
+    let instD : Nonempty D.Carrier := ⟨r (DehnFilling.torusBase, halfZero)⟩
     ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
       (l.trans (@withBoundarySumLeft C D hC hD instC))
       (fun p => (r.trans (@withBoundarySumRight C D hC hD instD)) (f p.1, p.2)) →
     ReversesBoundaryOrientation (C.withBoundarySum W hC hW)
       (l.trans (@withBoundarySumLeft C W hC hW instC))
       (fun p => Sum.inr (F (r (f p.1, p.2)))) := by
-  let instC : Nonempty C.Carrier := ⟨l (torusBase, halfZero)⟩
-  let instD : Nonempty D.Carrier := ⟨r (torusBase, halfZero)⟩
+  let instC : Nonempty C.Carrier := ⟨l (DehnFilling.torusBase, halfZero)⟩
+  let instD : Nonempty D.Carrier := ⟨r (DehnFilling.torusBase, halfZero)⟩
   dsimp only
   intro hrev
   let H : (C.withBoundarySum D hC hD).Carrier → (C.withBoundarySum W hC hW).Carrier :=
@@ -300,12 +300,12 @@ theorem firstQuotientSecondFold_positive :
   · exact (contMDiff_sumInl N D hN hD).comp
       ((cutMap_recast_smooth T hcut.symm).comp (contMDiff_sumInr C W hC hW))
 
-variable (Γ : BoundaryTori D 1) (EW : BoundaryTori W 2) (EN : BoundaryTori N 1)
+variable (Γ : Geometrization.GraphPresentation.BoundaryTori D 1) (EW : Geometrization.GraphPresentation.BoundaryTori W 2) (EN : Geometrization.GraphPresentation.BoundaryTori N 1)
 
 theorem firstQuotientSecondFold_reversal :
-    let instD : Nonempty D.Carrier := ⟨Γ.torusMap 0 torusBase⟩
-    let instW : Nonempty W.Carrier := ⟨EW.torusMap 0 torusBase⟩
-    let instN : Nonempty N.Carrier := ⟨EN.torusMap 0 torusBase⟩
+    let instD : Nonempty D.Carrier := ⟨Γ.torusMap 0 DehnFilling.torusBase⟩
+    let instW : Nonempty W.Carrier := ⟨EW.torusMap 0 DehnFilling.torusBase⟩
+    let instN : Nonempty N.Carrier := ⟨EN.torusMap 0 DehnFilling.torusBase⟩
     ∀ {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
       (∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -318,9 +318,9 @@ theorem firstQuotientSecondFold_reversal :
         (@boundaryPortLeftCollar N D hN hD instN EN)
         (fun p => boundaryPortRightCollar N D hN hD (Γ.shrink hδ hδ1) 0
           (f.symm p.1, p.2)) := by
-  let instD : Nonempty D.Carrier := ⟨Γ.torusMap 0 torusBase⟩
-  let instW : Nonempty W.Carrier := ⟨EW.torusMap 0 torusBase⟩
-  let instN : Nonempty N.Carrier := ⟨EN.torusMap 0 torusBase⟩
+  let instD : Nonempty D.Carrier := ⟨Γ.torusMap 0 DehnFilling.torusBase⟩
+  let instW : Nonempty W.Carrier := ⟨EW.torusMap 0 DehnFilling.torusBase⟩
+  let instN : Nonempty N.Carrier := ⟨EN.torusMap 0 DehnFilling.torusBase⟩
   dsimp only
   intro δ hδ hδ1 f hport hrev
   let L0 := boundaryPortLeftCollar D W hD hW Γ

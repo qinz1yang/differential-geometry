@@ -84,16 +84,15 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem exists_centered_arcLength_eq (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -204,4 +203,4 @@ theorem projection_sweptDensity_le_totalCurvature
   simpa only [CurveMap.sweptDensity, CurveMap.integral, ProductCurve.totalCurvature,
     ProductCurve.integral, intervalIntegral.integral_of_le zero_le_one] using hle
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

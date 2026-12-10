@@ -26,7 +26,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 theorem convexOn_sq_sub_sq_dist_of_fourPointComparison {X : Type*} [MetricSpace X] {S : Set X}
     (hS : fourPointComparison 0 S) {J : Set ℝ} (hJ : Convex ℝ J) {σ : ℝ → X}
@@ -38,9 +38,9 @@ theorem convexOn_sq_sub_sq_dist_of_fourPointComparison {X : Type*} [MetricSpace 
       quadratic_side_comparison_of_fourPointComparison hS (hmem a ha) (hmem b hb)
         (hmem z hz) hq ht haz hzb)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -51,8 +51,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -118,7 +118,7 @@ theorem sq_dist_expMap_le_finite
   have hup := dist_triangle (g.expMap (⟨o, a • u⟩ : TangentBundle I M)) o
     (g.expMap (⟨o, b • v⟩ : TangentBundle I M))
   rw [dist_comm _ o, hminA, hminB] at hup
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, one_mul] at hcs
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
     (Real.arccos_le_pi _) h
@@ -153,4 +153,4 @@ theorem comparisonAngle_expMap_antitone_finite
     (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
   simpa only [comparisonAngleNegCurvature_zero] using h
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

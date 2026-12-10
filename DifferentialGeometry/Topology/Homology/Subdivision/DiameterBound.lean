@@ -11,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Subdivision
 
 namespace AffChain
 
@@ -361,4 +361,4 @@ theorem isSmall.ι_iteratedBarycentricSubdivisionMap_f_subdivisionHomotopyCompon
   obtain ⟨i, hi⟩ := h.subdivisionHomotopyMap_iteratedBarycentricSubdivision_mem hj w hw
   exact hA i _ hi
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Subdivision

@@ -14,17 +14,17 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace CurveMap
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -35,19 +35,19 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {a b : ℝ}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace CurveMap
+
 
 theorem speed_exponential_bounds_Ico
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ} (hTb : T ≤ b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ} (hTb : T ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
     (x t : ℝ) (ht : t ∈ Ico a T) :
@@ -59,13 +59,13 @@ theorem speed_exponential_bounds_Ico
   · have hsub : Icc a t ⊆ Ico a T := fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩
     have hc' : c.IsSolutionOn B.family.metric (Icc a t) :=
       hc.mono hsub (fun s hs => ((uniqueDiffOn_Icc hat) s hs).uniqueMDiffWithinAt)
-    exact speed_exponential_bounds B hat
+    exact RicciFlow.Extinction.CurveShortening.speed_exponential_bounds B hat
       (Set.Icc_subset_Icc le_rfl (ht.2.le.trans hTb)) c hc' K
       (fun y s hs => hcurv y s (hsub hs)) x t ⟨ht.1, le_rfl⟩
   · simp [← heq]
 
 theorem exists_speed_bounds_of_curvature_le_Ico
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) :
     ∃ m C : ℝ, 0 < m ∧ 0 < C ∧
@@ -95,8 +95,8 @@ theorem exists_speed_bounds_of_curvature_le_Ico
       hlower
   · exact hupper.trans (mul_le_mul (hbase x).2 hupexp (Real.exp_nonneg _) hC.le)
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

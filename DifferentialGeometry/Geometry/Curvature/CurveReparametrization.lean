@@ -12,8 +12,8 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

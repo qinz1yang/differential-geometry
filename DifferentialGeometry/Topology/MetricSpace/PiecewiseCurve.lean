@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.Topology.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 private theorem lipschitzWith_of_ordered_dist
     {X : Type*} [MetricSpace X] (K : ℝ≥0) (f : ℝ → X)
@@ -131,4 +131,4 @@ theorem exists_glued_mesh_curve
   · exact hend
   · exact (hpieces i hi ⟨le_rfl, htime.monotone (Nat.le_succ i)⟩).trans (hleft i hi)
 
-end DifferentialGeometry.Topology.Metric
+end DifferentialGeometry.Topology.MetricSpace

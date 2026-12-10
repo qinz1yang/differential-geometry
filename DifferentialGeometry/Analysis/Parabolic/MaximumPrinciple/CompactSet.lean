@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -66,7 +65,7 @@ theorem derivWithin_add_eps_mul_time
   rw [derivWithin_fun_add hw hlinear, hderiv_linear]
 
 theorem nonnegative_of_parabolicOperator_nonneg_on_negative_interior
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
@@ -182,8 +181,8 @@ theorem nonnegative_of_parabolicOperator_nonneg_on_negative_interior
         with y hyint hyneg
       exact hw_mdiff t0 ht0 ht0pos y hyint hyneg
     have hheat_nonneg : 0 ≤
-        heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
-      heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
+        Family.heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
+      Family.heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
         (I := I) G t0 (X t0) hspatial_min hx0man
         (hw_mdiff t0 ht0 ht0pos x0 hx0int hwneg)
         hnear

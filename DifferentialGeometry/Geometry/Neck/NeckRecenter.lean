@@ -12,15 +12,15 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 universe u
 
 theorem exists_universal_neck_recenter_constants :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ (g : SmoothRiemannianMetric ThreeModel M) (k : ℕ), 2 ≤ k →
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (k : ℕ), 2 ≤ k →
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ N : NormalizedNeck g δ k,
       ∀ side : Bool,
       let s : ℝ := if side then 1 else -1
@@ -111,20 +111,20 @@ theorem exists_universal_neck_recenter_constants :
     let chF : ↥(neckBuffer δ) → M := N.chart
     have hψ_md_x : MDifferentiableAt NeckCylinderModel NeckCylinderModel rcF x :=
       (Geometry.Neck.contMDiff_recenteringCylinderMap hs hfit).mdifferentiableAt (by simp)
-    have hchart_md : MDifferentiableAt NeckCylinderModel ThreeModel chF (rcF x) :=
+    have hchart_md : MDifferentiableAt NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel chF (rcF x) :=
       N.chart_smooth.contMDiff.mdifferentiableAt (by simp)
-    have hV : mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x V =
-        mfderiv NeckCylinderModel ThreeModel chF (rcF x)
+    have hV : mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => chF (rcF y)) x V =
+        mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel chF (rcF x)
           (mfderiv NeckCylinderModel NeckCylinderModel rcF x V) :=
       mfderiv_comp_apply x (f := rcF) (g := chF) hchart_md hψ_md_x V
-    have hW : mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x W =
-        mfderiv NeckCylinderModel ThreeModel chF (rcF x)
+    have hW : mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => chF (rcF y)) x W =
+        mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel chF (rcF x)
           (mfderiv NeckCylinderModel NeckCylinderModel rcF x W) :=
       mfderiv_comp_apply x (f := rcF) (g := chF) hchart_md hψ_md_x W
     change _ = metricScalarAt g center' *
       g.inner (chF (rcF x))
-        (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x V)
-        (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x W)
+        (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => chF (rcF y)) x V)
+        (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => chF (rcF y)) x W)
     dsimp only [nmetric, gε]
     erw [scaleMetric_inner, Geometry.Neck.recenteringMetric_inner, N.normalized_inner,
       hV, hW, ← mul_assoc, hlamscale]
@@ -151,16 +151,16 @@ theorem exists_universal_neck_recenter_constants :
     rw [hRefε, hGε, hGRef] at hrec
     let Kδ : Set ↥(neckBuffer δ) :=
       Geometry.Neck.recenteringCylinderMap hs hfit '' neckClosedTest (20000 * δ)
-    have hbnd : CheegerGromovCompactness.metricDerivNormSupOn (I := NeckCylinderModel)
+    have hbnd : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := NeckCylinderModel)
         Kδ k N.normalizedMetric gRefδ gRefδ < δ := by
       have hclos := N.closeness
       rw [roundCylinderMetric_eq_geometry] at hclos
       refine lt_of_le_of_lt ?_ hclos
-      refine CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall (I := NeckCylinderModel)
+      refine DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := NeckCylinderModel)
         (K := Kδ) (p := k) (gk := N.normalizedMetric) (gInf := gRefδ) (gRef := gRefδ)
-        (c := _) (CheegerGromovCompactness.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
+        (c := _) (DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
       intro a ha x hx
-      exact CheegerGromovCompactness.derivNorm_le_sup (I := NeckCylinderModel)
+      exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := NeckCylinderModel)
         (isCompact_neckClosedTest δ) ha _ _ _
         (hsubset hx)
     have hbound := hrec.trans_lt hbnd

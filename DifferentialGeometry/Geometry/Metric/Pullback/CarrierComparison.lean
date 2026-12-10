@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 set_option autoImplicit false
@@ -19,9 +21,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section ComparisonData
 
@@ -68,9 +69,9 @@ theorem CarrierRechart.exists_comparison_data (Λ : (EB × F) ≃L[ℝ] E) {s : 
   have h2 : ((m + 1 : ℕ) : ℕ∞ω) ≤ k := by rw [hm1]; exact hmk
   let jc : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (Metric.CarrierRechart e.toHomeomorph Λ) (Y i)
       ((m + 1 : ℕ) : ℕ∞ω) := fun i =>
-    (DifferentialGeometry.PartialDiffeomorph.ofLE
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
       (Metric.CarrierRechart.identity Λ e).toPartialDiffeomorph h1).trans
-      (DifferentialGeometry.PartialDiffeomorph.ofLE (j i) h2)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (j i) h2)
   have hsrc : ∀ i (y : Metric.CarrierRechart e.toHomeomorph Λ),
       y ∈ (jc i).source ↔ y.point ∈ (j i).source := fun i y =>
     ⟨fun h => h.2, fun h => ⟨mem_univ _, h⟩⟩
@@ -148,9 +149,9 @@ theorem CarrierRechart.exists_smooth_comparison_maps (Λ : (EB × F) ≃L[ℝ] E
   obtain ⟨j', hj'⟩ : ∃ j' : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E)
       (Metric.CarrierRechart e.toHomeomorph Λ) (Y i) ((1 + 1 : ℕ) : ℕ∞ω),
       ∀ i, (q ∈ (j i).source → j' i = jc i) ∧
-        (q ∉ (j i).source → j' i = DifferentialGeometry.PartialDiffeomorph.ofLE (fb i) h2) :=
+        (q ∉ (j i).source → j' i = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (fb i) h2) :=
     ⟨fun i => if q ∈ (j i).source then jc i
-      else DifferentialGeometry.PartialDiffeomorph.ofLE (fb i) h2,
+      else DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (fb i) h2,
       fun i => ⟨fun h => by simp [h], fun h => by simp [h]⟩⟩
   have hev : ∀ᶠ i in atTop, j' i = jc i := by
     filter_upwards [hexh {q} isCompact_singleton] with i hi

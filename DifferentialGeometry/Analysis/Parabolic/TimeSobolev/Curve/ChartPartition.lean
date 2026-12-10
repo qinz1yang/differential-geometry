@@ -38,7 +38,7 @@ theorem exists_timeH1_chart_partition_of_absolutelyContinuous
         deriv (fun r => extChartAt I (p i) (alpha (t i.castSucc + r))) := by
   have hc : ContinuousOn alpha (Icc a b) := hAC.1.mono Icc_subset_uIcc
   obtain ⟨q, hq0, hqmono, ⟨m, hqm⟩, hpieces⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_subdivision (H := H) hab hc
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_subdivision (H := H) hab hc
   let t : Fin (m + 1) → ℝ := fun i => (q i).1
   have htmono : Monotone t := fun i j hij => hqmono hij
   have ht0 : t 0 = a := congrArg Subtype.val hq0

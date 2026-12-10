@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uM uN uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,8 +21,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_inverse_composition_distance_comparison [T2Space N]
     (g : SmoothRiemannianMetric I M)
@@ -35,7 +35,7 @@ theorem exists_inverse_composition_distance_comparison [T2Space N]
     (hG : ∀ i, ∀ y ∈ (A i).source, ∀ v w : TangentSpace I y,
       (G i).inner y v w = (X.obj i).metric.inner (A i y)
         (mfderiv I I (A i) y v) (mfderiv I I (A i) y w))
-    (hconv : ∀ K : Set M, IsCompact K → MetricCPConvergenceOn K 0 G g g)
+    (hconv : ∀ K : Set M, IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 0 G g g)
     (H : ℕ → SmoothRiemannianMetric I N) (x : ℕ → N)
     (B : ∀ i, PartialDiffeomorph I I N (X.obj i).M ∞)
     {R : ℝ} (hR : 0 < R)
@@ -77,7 +77,7 @@ theorem exists_inverse_composition_distance_comparison [T2Space N]
         (B i) '' riemannianClosedBallOf (H i) (x i) R :=
     Eventually.of_forall fun i => by simpa only [hBbase] using hcapture i
   obtain ⟨r, hr, _, hKr, hcap, _, hdist⟩ :=
-    exists_inverse_composition_distance_comparison_of_tendsto_marks g g G
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_inverse_composition_distance_comparison_of_tendsto_marks g g G
       (fun i => (X.obj i).metric) H A B p hRsrc hR hcompact (hconv _ hcompact)
       hAsource hAmetric x (u := fun _ => p) tendsto_const_nhds
       (Eventually.of_forall fun i => (hbase i).trans (hBbase i).symm)
@@ -94,4 +94,4 @@ theorem exists_inverse_composition_distance_comparison [T2Space N]
   filter_upwards [hcap] with i hi
   exact ⟨hi.1, by simpa only [hbaseC] using hi.2.1⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

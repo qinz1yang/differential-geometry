@@ -8,13 +8,13 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,15 +22,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -44,14 +40,14 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E))
     (hb_chart : b ∈ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s S) α Idx Jdx b =
-      tensorChartComponentProjection (E := E) r s Idx (Matrix.vecTail Jdx)
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g r s S) α Idx Jdx b =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx (Matrix.vecTail Jdx)
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
                 (I := I) α (Jdx 0) b)))) := by
   classical
   let topologyR := tensor0SBundleTopology (I := I) (M := M) r
@@ -61,9 +57,9 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   set Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
       (fun z : M => S.toSection z) b with hΦ_def
-  rw [tensorChartComponentRaw_def]
-  unfold tensorTrivProj
-  rw [covGrad_toSection_apply (I := I) (M := M) g r s S b]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
+  unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
+  rw [CovariantGradient.covGrad_toSection_apply (I := I) (M := M) g r s S b]
   rw [show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun z : M => S.toSection z) b) = Φ from rfl]
   rw [Bundle.Trivialization.continuousLinearMapAt_apply,
@@ -71,15 +67,15 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
         (fun z : M => TensorRSSpace r (s + 1) I z) α).coe_linearMapAt_of_mem
       (R := ℝ) ⟨hb_chart, hb_chart⟩]
   beta_reduce
-  rw [covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_chart Φ]
-  rw [tensorChartComponentProjection_apply,
-    covGradModelEquiv_apply (E := E) r s]
+  rw [Reindexing.covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_chart Φ]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_apply,
+    Reindexing.covGradModelEquiv_apply (E := E) r s]
   rw [hom_trivializationAt,
     Bundle.Trivialization.continuousLinearMap_apply]
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   have hsymmL : (trivializationAt E (TangentSpace I) α).symmL ℝ b
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b := rfl
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx 0)) =
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx 0) b := rfl
   rw [hsymmL]
   rfl
 
@@ -90,20 +86,20 @@ theorem tensorChartComponentRaw_covGrad
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E))
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s S) α Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g r s S) α Idx Jdx
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-      euclidPartial (E := E) (Jdx 0)
-          (chartPushedRaw I α (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Jdx 0)
+          (Integration.Measure.Chart.chartPushedRaw I α (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx
             (Matrix.vecTail Jdx))) y
         + covDerivLowerOrderTerm (I := I) (M := M) g r s S α (Jdx 0) Idx
             (Matrix.vecTail Jdx) y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
     rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
@@ -119,12 +115,12 @@ theorem tensorChartComponentRaw_covGrad
     g r s S α b Idx Jdx hb_chart]
   rw [tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
     g r s S α (Jdx 0) hb_good]
-  exact DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder
+  exact DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.covDerivComponent_eq_euclidPartial_add_lowerOrder
     (I := I) (M := M) g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative
 
 end

@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNor
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -50,7 +48,7 @@ variable [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta)
@@ -124,7 +122,7 @@ theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
       (contMDiff_shiFirstBernsteinTimeQuantity (I := I) S a
         s).contMDiffAt.mdifferentiableAt (by simp))
     (fun s _ _ y =>
-      gradientFun_mdiffAt (I := I) ((flowG (I := I) S).metric s)
+      gradientFun_mdiffAt (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric s)
         (contMDiff_shiFirstBernsteinTimeQuantity (I := I) S a s) y)
     (fun s hs hspos y hy =>
       parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le_of_mem_regular
@@ -156,7 +154,7 @@ theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
   exact Real.sqrt_le_sqrt hkey
 
 theorem shiFirstDerivative_local_of_cutoff
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta)
@@ -186,8 +184,8 @@ variable [SigmaCompactSpace M]
 
 theorem shiFirstDerivative_local_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a cn Ksec R r₁ r₂ Clap Cconn : Real} (p : M) {Theta : Real → M → Real}
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
@@ -195,7 +193,7 @@ theorem shiFirstDerivative_local_of_solution
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -217,12 +215,12 @@ theorem shiFirstDerivative_local_of_solution
           shiFirstDerivativeLocalConst (Module.finrank Real E) a T r₁ r₂ Clap Cconn cn /
             Real.sqrt t := by
   have hreg : Set.Icc 0 T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   have hslab : Set.Icc 0 T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
-    hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
+    hreg.trans (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset
   obtain ⟨cut⟩ :=
     nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) (r₂ := r₂) p
       hslab (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap
@@ -247,8 +245,8 @@ theorem shiFirstDerivative_local_of_solution
 
 theorem exists_shiFirstDerivative_local_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a cn Ksec R r₁ r₂ Clap Cconn : Real} (p : M) {Theta : Real → M → Real}
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
@@ -256,7 +254,7 @@ theorem exists_shiFirstDerivative_local_of_solution
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -287,7 +285,7 @@ end CutoffProduction
 section Unnormalized
 
 theorem shiFirstDerivative_local_unnormalized_of_cutoff
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T K a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (hK : 0 < K) (h0 : (0 : Real) ∈ D.carrier)

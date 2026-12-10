@@ -27,17 +27,17 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry (roundMetric roundMetric_ricciTensor)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  [T2Space M] {D : RealTimeInterval}
-  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps depth t : ℝ} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps depth t : ℝ} {x : M}
 
 theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S D eps depth x t) {r : ℝ}
     (hr : r ∈ Icc (-depth) 0) :
@@ -49,15 +49,15 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S D eps depth
   let O : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen CylinderModel O.isOpen)
   let f : O → M := fun z => nk.map z.val
-  have hf : IsLocalDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel ∞ f := by
+  have hf : IsLocalDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f := by
     intro z
-    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp Topology.Manifold.ThreeSpaceModel M
-      (nk.map.isLocalDiffeomorphAt CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
+    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
+      (nk.map.isLocalDiffeomorphAt CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (nk.domain z.property))
   have hfd (z : O) (v : TangentSpace CylinderModel z) :
-      mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel f z v = mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v := by
-    change mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
+      mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v = mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val v := by
+    change mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
     have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
       (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -68,7 +68,7 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S D eps depth
     localPullMetric (rescaledMetric S t Q hQ r) f hf
   have hG (z : O) (v w : TangentSpace CylinderModel z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
-        (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val w) := by
+        (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val w) := by
     change (localPullMetric (rescaledMetric S t Q hQ r) f hf).inner z v w = _
     rw [localPullMetric_inner, hfd, hfd]
   let gRef : SmoothRiemannianMetric CylinderModel O := (nk.cylinder.metric r).restrictOpen O
@@ -118,7 +118,7 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S D eps depth
     rfl
   have hRscalar : metricScalarAt gRef y = (1 - r)⁻¹ := by
     change metricScalarAt ((nk.cylinder.metric r).restrictOpen O) y = _
-    rw [metricScalarAt_restrictOpen, hcyl]
+    rw [RicciRestriction.metricScalarAt_restrictOpen, hcyl]
     exact cylinderReferenceMetric_scalar r hr.2 _
   rw [hGscalar, hRscalar] at htrace
   change |Q⁻¹ * S.scalar (t + r / Q) x - (1 - r)⁻¹| ≤ 2400 * eps

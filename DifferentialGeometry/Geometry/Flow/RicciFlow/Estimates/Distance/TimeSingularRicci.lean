@@ -42,10 +42,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a v0 v1 C : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
     (hv01 : v0 ≤ v1) (hreg : Ioc v0 v1 ⊆ D.regular)
     (hcomplete : ∀ v ∈ Ioc v0 v1, RiemannianMetricComplete (I := I) (S.metric v))

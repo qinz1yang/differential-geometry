@@ -15,7 +15,6 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -24,11 +23,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -42,7 +41,7 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm_eq_iterCov
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : Nat) :
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : Nat) :
     nablaKRm04Field (I := I) S t k =
       iterCov (I := I) (S.metric t) 4 (S.rm04 t) k := by
   induction k with
@@ -54,8 +53,8 @@ theorem nablaKRm_eq_iterCov
             (4 + k) (leviCivitaConnection (I := I) (S.metric t))
             (iterCov (I := I) (S.metric t) 4 (S.rm04 t) k)
             (nablaKRm04Field (I := I) S t (k + 1)) := by
-        simpa [SolutionFamily.family, SolutionFamily.connection, metricCov, ih] using hleft
-      exact Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hleft'
+        simpa [SolutionBasic.SolutionFamily.family, SolutionBasic.SolutionFamily.connection, metricCov, ih] using hleft
+      exact TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hleft'
         (Geometry.Metric.Convergence.iterCov_realizes (I := I) (S.metric t) (S.rm04 t) k)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

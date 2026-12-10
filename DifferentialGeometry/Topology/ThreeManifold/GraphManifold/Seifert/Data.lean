@@ -10,9 +10,9 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
-namespace SeifertData
+
 
 private lemma sum_map_eq_sum_fin {α : Type*} (l : List α) (f : α → ℚ) :
     (l.map f).sum = ∑ i : Fin l.length, f l[i] := by
@@ -44,9 +44,9 @@ theorem euler_retwist (d : SeifertData) (δ : Fin (d.cones.length + d.normals.le
   simp only [Int.cast_sub, Finset.sum_sub_distrib]
   linarith
 
-end SeifertData
 
-namespace SeifertData
+
+
 
 theorem modelOf_retwist (d : SeifertData) (hclosed : d.ports = 0)
     (δ : Fin (d.cones.length + d.normals.length) → ℤ) (hδ : ∑ i, δ i = 0) :
@@ -176,6 +176,6 @@ theorem openModelOf_eq_hyperbolicProduct_iff (d : SeifertData) (hopen : 0 < d.po
   simp only [openModelOf, openTable]
   split_ifs with h <;> simp [h, lt_iff_le_and_ne, this]
 
-end SeifertData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

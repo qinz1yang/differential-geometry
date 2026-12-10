@@ -10,9 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open Set
 open scoped Manifold ContDiff
 
@@ -24,10 +24,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem section_apply_contMDiff {r : ℕ}
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (V : Fin r → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => A y (fun i => V i y)) := fun y =>
-  TensorMultilinear.contMDiffAt_section_apply (fun b => A b) (A.contMDiff y)
+  Multilinear.Bundle.contMDiffAt_section_apply (fun b => A b) (A.contMDiff y)
     (fun i b => V i b) (fun i => (V i).contMDiff y)
 
 omit [I.Boundaryless] [T2Space M] [IsManifold I ∞ M] in
@@ -62,9 +62,9 @@ private theorem hasDerivAt_apply_update {r : ℕ} {x : M}
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
 
-theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+theorem flow_covStep_hasDerivAt {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {r : ℕ}
-    (A Ad : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A Ad : ℝ → Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (hA : ∀ V : Fin r → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => A p.1 p.2 (fun i => V i p.2))

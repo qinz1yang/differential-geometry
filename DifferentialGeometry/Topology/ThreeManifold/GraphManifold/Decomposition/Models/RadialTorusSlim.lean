@@ -15,9 +15,9 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlim
 
-open DifferentialGeometry.Topology.ThreeManifold.RadialBand
+open DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 local instance radialTorusSlimCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -208,4 +208,4 @@ def slimPiece : GraphManifold.PieceEmbedding carrier := by
       mfderiv_bijective := slimToCarrier_mfderiv
       injective := slimToCarrier_injective }
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlim

@@ -10,18 +10,17 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+open Set Filter
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 private theorem div_sqrt_le_inv_sqrt {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
@@ -68,11 +67,11 @@ private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 
 theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ NK s x hR W) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier)
       (ρ : ℝ),
@@ -94,11 +93,11 @@ theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
             ((ρ - (Real.sqrt 2)⁻¹ / 4) / Real.sqrt (metricScalarAt (s n).metric (y n)))) ∧
         metricScalarAt (s n).metric w = 2 * metricScalarAt (s n).metric (y n) ∧
         ∃ hR : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w,
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
           W.capTubeHasNeckChart Hp.epsilon ∧ ¬ W.alternative.isWholeComponent ∧
           (∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
             ENNReal.ofReal (κ * b ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier
                 (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric)
                 (riemannianBallOf (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos
                   (s n).metric) w b)) ∧
@@ -115,7 +114,7 @@ theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
   refine hAll.mono ?_
   intro n hn
   obtain ⟨hz, hc, hTn, hR1⟩ := hn
-  let : IsManifold ThreeModel 1 (s n).stage.Carrier := inferInstance
+  let : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (s n).stage.Carrier := inferInstance
   have hTn' : T ≤ (s n).time := le_trans (le_max_left _ _) hTn
   have hTn0 : T0 ≤ (s n).time := le_trans (le_max_right _ _) hTn
   let g' := (s n).metric

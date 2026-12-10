@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -22,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (scalar
 namespace RetainedCoreHistory
 
 theorem exists_eventually_isTracedRegion_extendAt_of_anchor
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}

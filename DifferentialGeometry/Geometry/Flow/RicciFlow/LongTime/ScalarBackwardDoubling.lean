@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_doubling {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ≥0}
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -39,7 +39,7 @@ theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : �
 
 section Profile
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem event_scalar_backward_doubling (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)

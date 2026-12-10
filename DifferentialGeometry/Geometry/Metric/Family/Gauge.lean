@@ -50,7 +50,7 @@ theorem metricGaugeVelocityWithin_eq_of_inner_derivative
     intro v w
     simpa only [hAself v w] using hderiv v w
   ext v
-  apply (DifferentialGeometry.Geometry.Operator.metricFlatMap (I := I) (g t) x).injective
+  apply (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (g t) x).injective
   ext w
   change (g t).inner x (metricGaugeVelocityWithin g J t x v) w =
     (g t).inner x (A v) w

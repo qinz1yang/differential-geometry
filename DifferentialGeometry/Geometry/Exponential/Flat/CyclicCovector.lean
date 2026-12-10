@@ -13,7 +13,7 @@ noncomputable section
 open Module Function
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -79,18 +79,18 @@ private theorem affine_power_coordinate (ell : V →L[ℝ] ℝ) (γ : V ≃ᵃ�
     rw [affineIsometry_apply, map_add, hγ, ih, Nat.cast_add, Nat.cast_one]
     ring
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
     (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin 3) ℝ E3)
-    (hb : Submodule.span ℤ (Set.range b) = Geometry.FlatSurface.affineTranslationModule G)
+    (hb : Submodule.span ℤ (Set.range b) = Exponential.Flat.affineTranslationModule G)
     (g : G) (hfree : ∀ x, g.val x ≠ x) (n : ℕ) (hn : 0 < n)
     (horder : g.val.linearIsometryEquiv ^ n = 1)
     (hcyclic : ∀ γ : G, ∃ k : ℤ,
@@ -105,7 +105,7 @@ theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
     DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector
       G b hb g hfree n hn horder hcyclic
   obtain ⟨F, hF, hFs, hFd, hFe⟩ :=
-    Geometry.FlatSurface.exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
+    Exponential.Flat.exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
   exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariant
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 public section
 
 noncomputable section
@@ -15,8 +17,8 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -141,8 +143,8 @@ namespace DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

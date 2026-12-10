@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def pantsCircleInteriorDiffeo' :
     pantsCircleCarrier.{u}.pieceInterior ⊤ ≃ₘ⟮pantsCircleCarrier.{u}.model, 𝓡 3⟯
@@ -55,12 +55,12 @@ theorem ProductFibredPiece.pantsInteriorGeometry'_model (P : ProductFibredPiece 
 
 end Piece
 
-def pantsBlockInteriorGeometry' {W : CompactCarrier.{u}} {d : SeifertData}
+def pantsBlockInteriorGeometry' {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (hk : d.k = 3) :
     B.presentation.cutCarrier.InteriorGeometry (B.presentation.components.piece (B.piece none)) :=
   pantsBlockInteriorGeometry B hk pantsQuotientDiffeo
 
-theorem pantsBlockInteriorGeometry'_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem pantsBlockInteriorGeometry'_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (hk : d.k = 3) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace B.presentation.cutCarrier.model ∞
       (M := B.presentation.cutCarrier.pieceInterior
@@ -71,4 +71,4 @@ theorem pantsBlockInteriorGeometry'_model {W : CompactCarrier.{u}} {d : SeifertD
     (pantsBlockInteriorGeometry' B hk).model = ThurstonModel.hyperbolicProduct :=
   pantsBlockInteriorGeometry_model B hk pantsQuotientDiffeo
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -13,23 +15,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace BochnerPolarisedLpSmooth
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.BochnerPolarised
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -67,7 +65,7 @@ theorem bochner_polarised_pointwise
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_of_smoothness (I := I) (M := M) g φ v
-    (HessianPairingChart.contMDiff_add (I := I) (M := M) φ v)
+    (Hessian.Pairing.contMDiff_add (I := I) (M := M) φ v)
     (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
 
@@ -93,7 +91,7 @@ theorem bochner_polarised_pointwise_oneSubLap
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_oneSubLap_of_smoothness (I := I) (M := M) g φ v
-    (HessianPairingChart.contMDiff_add (I := I) (M := M) φ v)
+    (Hessian.Pairing.contMDiff_add (I := I) (M := M) φ v)
     (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
 
@@ -107,9 +105,9 @@ lemma Δ_g_gradInnerSmoothBundle_eq_contMDiff_g_inner
         v.smooth⟩)⟩ x := by
   apply Δ_g_congr_func
 
-end BochnerPolarisedLpSmooth
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
 
 end

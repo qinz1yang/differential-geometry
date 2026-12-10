@@ -11,23 +11,15 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,9 +36,9 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
+        (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
         {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
         (hfib : ∀ x : M,
@@ -56,17 +48,17 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
             Cδ ^ 2)
         {X Y Z : ℝ} (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
         (h5 : Real.sqrt (∑ j ∈ Finset.range 5,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ X)
+          ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ X)
         (h4 : Real.sqrt (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Y)
+          ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Y)
         (h3 : Real.sqrt (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
+          ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
         ∑ q ∈ Finset.range 3,
-            (‖iteratedCovGrad (I := I) g 0 2 q
+            (‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 q
                 ((lowerScaleActionCoefficients (I := I) (M := M) g g T
                   (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction
                     (I := I) (M := M) T)‖ +
-              ‖iteratedCovGrad (I := I) g 0 2 q
+              ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 q
                 ((lowerScaleActionCoefficients (I := I) (M := M) g g T
                   (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction
                     (I := I) (M := M) T)‖) ≤
@@ -74,9 +66,9 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
             Kmid * (1 + Cδ) * ((1 + Y) ^ 2 * (1 + Z) ^ 2) := by
   classical
   obtain ⟨Cqa, Ka, hCqa, hKa, ha2⟩ :=
-    secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g
+    RicciFlow.ShortTime.LowRegularity.Action.secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g
   obtain ⟨Cqb, Kb0, Kb1, hCqb, hKb0, hKb1, ha1⟩ :=
-    firstOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g
+    RicciFlow.ShortTime.LowRegularity.Action.firstOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g
   have hRest : (0 : ℝ) ≤ Cqa 1 * Ka 1 + Cqa 2 * Ka 1 + Cqa 2 * Ka 2 +
       Cqb 0 * (2 * Kb0 0 + Kb1 0) +
       Cqb 1 * (Kb0 0 + Kb0 1 + Kb1 0 + Kb1 1) +
@@ -123,13 +115,13 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
     show (0 : ℕ) - 1 = 0 from rfl, show (1 : ℕ) - 0 = 1 from rfl,
     show (2 : ℕ) - 0 = 2 from rfl] at H20 H21 H22 H10 H11 H12
   set J2 : ℝ := Real.sqrt (∑ j ∈ Finset.range 2,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ2def
+    ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ2def
   set J3 : ℝ := Real.sqrt (∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ3def
+    ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ3def
   set J4 : ℝ := Real.sqrt (∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ4def
+    ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ4def
   set J5 : ℝ := Real.sqrt (∑ j ∈ Finset.range 5,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with _hJ5def
+    ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with _hJ5def
   have hJ2nn : (0 : ℝ) ≤ J2 := Real.sqrt_nonneg _
   have hJ3nn : (0 : ℝ) ≤ J3 := Real.sqrt_nonneg _
   have hJ4nn : (0 : ℝ) ≤ J4 := Real.sqrt_nonneg _
@@ -190,7 +182,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
             (add_nonneg zero_le_one hXnn)
       _ = Z * X + Z := by ring
       _ ≤ Z * X + P := add_le_add le_rfl p1
-  have b20 : ‖iteratedCovGrad (I := I) g 0 2 0
+  have b20 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 0
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction (I := I) (M := M) T)‖ ≤
       Cqa 0 * Cδ * P := by
@@ -198,7 +190,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
     calc Cqa 0 * (Cδ * J3) ≤ Cqa 0 * (Cδ * P) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left eZ hCδ) (hCqa 0)
       _ = Cqa 0 * Cδ * P := by ring
-  have b21 : ‖iteratedCovGrad (I := I) g 0 2 1
+  have b21 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction (I := I) (M := M) T)‖ ≤
       (Cqa 1 * Cδ + Cqa 1 * Ka 1) * P := by
@@ -211,7 +203,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
     calc Cqa 1 * (Cδ * J4 + Ka 1 * (1 + J4) * J3)
         ≤ Cqa 1 * (Cδ * P + Ka 1 * P) := mul_le_mul_of_nonneg_left hin (hCqa 1)
       _ = (Cqa 1 * Cδ + Cqa 1 * Ka 1) * P := by ring
-  have b22 : ‖iteratedCovGrad (I := I) g 0 2 2
+  have b22 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction (I := I) (M := M) T)‖ ≤
       Cqa 2 * Cδ * X + Cqa 2 * Ka 2 * Z * X +
@@ -230,7 +222,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
           mul_le_mul_of_nonneg_left hin (hCqa 2)
       _ = Cqa 2 * Cδ * X + Cqa 2 * Ka 2 * Z * X +
             (Cqa 2 * Ka 1 + Cqa 2 * Ka 2) * P := by ring
-  have b10 : ‖iteratedCovGrad (I := I) g 0 2 0
+  have b10 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 0
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction (I := I) (M := M) T)‖ ≤
       Cqb 0 * (2 * Kb0 0 + Kb1 0) * P := by
@@ -250,7 +242,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
         ≤ Cqb 0 * (Kb0 0 * P + Kb0 0 * P + Kb1 0 * P) :=
           mul_le_mul_of_nonneg_left hin (hCqb 0)
       _ = Cqb 0 * (2 * Kb0 0 + Kb1 0) * P := by ring
-  have b11 : ‖iteratedCovGrad (I := I) g 0 2 1
+  have b11 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction (I := I) (M := M) T)‖ ≤
       Cqb 1 * (Kb0 0 + Kb0 1 + Kb1 0 + Kb1 1) * P := by
@@ -274,7 +266,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
         ≤ Cqb 1 * (Kb0 0 * P + Kb0 1 * P + (Kb1 0 * P + Kb1 1 * P)) :=
           mul_le_mul_of_nonneg_left hin (hCqb 1)
       _ = Cqb 1 * (Kb0 0 + Kb0 1 + Kb1 0 + Kb1 1) * P := by ring
-  have b12 : ‖iteratedCovGrad (I := I) g 0 2 2
+  have b12 : ‖Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2
       ((lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction (I := I) (M := M) T)‖ ≤
       Cqb 2 * Kb1 1 * Z * X +
@@ -319,8 +311,8 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
     mul_nonneg (add_nonneg (hCqa 0) (hCqa 1)) hPnn,
     mul_nonneg hRest hPnn, mul_nonneg (mul_nonneg hRest hCδ) hPnn]
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action
 
 end

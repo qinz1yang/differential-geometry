@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem zero_reference_scale_contradiction {ρ Ri Ra T₀ : ℝ} (hT : 0 < T₀) (hRi : 0 < Ri)
     (hρ : 200 * Ri / T₀ < ρ) (hRa : 108 / 625 * ρ ≤ Ra) :
@@ -71,4 +71,4 @@ theorem zero_error_le_and_lt {c₃ T₀ : ℝ} (hT : 200 ≤ T₀) (hc₃ : 0 �
     exact (mul_le_mul_of_nonneg_right hT hc₃).trans_eq (mul_comm T₀ c₃)
   exact ⟨h, lt_of_le_of_lt h hc⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

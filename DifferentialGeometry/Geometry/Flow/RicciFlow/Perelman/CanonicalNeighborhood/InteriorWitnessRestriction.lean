@@ -11,8 +11,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -20,9 +20,9 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 def WindowedModelWitness.monoOfInteriorRegular
     (hS : IsSolutionOn S D) (hregular : interior D.carrier ⊆ D.regular)
@@ -50,15 +50,15 @@ theorem WindowedModelWitness.mono_strict_of_interior_regular
     (hde : delta ≤ eps) (he : eps < 1)
     (hstrict : ∀ a b : ℕ, a + 2 * b ≤ modelOrder delta →
       ∀ s ∈ Set.Icc (-modelDepth delta) 0,
-        ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+        ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta),
-          tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (W.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a (W.comparison.jet b s)
             (W.model.S.metric s) (W.model.S.metric s) y < delta) :
     ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
       ∀ s ∈ Set.Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+        ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
           W.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a
             ((W.monoOfInteriorRegular hS hregular hde he).comparison.jet b s)
             (W.model.S.metric s) (W.model.S.metric s) y < eps := by
   intro a b hab s hs y hy
@@ -78,11 +78,11 @@ theorem orientedWitness_mono_of_interior_regular
   exact ⟨W.monoOfInteriorRegular hS hregular hde he, oN, hO⟩
 
 theorem orientedWitness_mono_closedOpen {a b : ℝ} {hab : a < b}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a b hab)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab)) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
-    {x : M} {t : ℝ} (hw : OrientedWitness S (RealTimeInterval.closedOpen a b hab) o delta kappa x t) :
-    OrientedWitness S (RealTimeInterval.closedOpen a b hab) o eps kappa x t := by
+    {x : M} {t : ℝ} (hw : OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) o delta kappa x t) :
+    OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) o eps kappa x t := by
   apply orientedWitness_mono_of_interior_regular hS ?_ o hde he hw
   change interior (Set.Ico a b) ⊆ Set.Ioo a b
   rw [interior_Ico]

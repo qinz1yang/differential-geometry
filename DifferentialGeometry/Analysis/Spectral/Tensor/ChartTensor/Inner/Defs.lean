@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.S
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise_0s_nonneg)
 
 noncomputable section
@@ -13,15 +13,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -45,9 +43,9 @@ private lemma chartTensorInnerPointwise_0s_symm
       refine Finset.sum_congr rfl ?_
       intro j _
       have hG :
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ j i =
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j := by
-        have hherm := (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ j i =
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j := by
+        have hherm := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
         have := hherm.apply i j
         simpa [star_trivial] using this
       rw [ih, hG]
@@ -59,12 +57,12 @@ private lemma chartTensorInnerPointwise_0s_nonneg
     0 ≤ chartTensorInnerPointwise0s (I := I) (M := M) n g α b T T := by
   set Tback : Tensor0SModel n ℝ E :=
     T.compContinuousLinearMap (fun _ : Fin n =>
-      chartTrivializationLinearMap (I := I) (M := M) α b) with hTback_def
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap (I := I) (M := M) α b) with hTback_def
   have hbridge :=
-    tensorInnerPointwise_0s_bridge_identity (I := I) (M := M) g α n hb Tback Tback
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensorInnerPointwise_0s_bridge_identity (I := I) (M := M) g α n hb Tback Tback
   have hcomp_id :
       Tback.compContinuousLinearMap
-          (fun _ : Fin n => chartTrivializationLinearMapSymm (I := I) (M := M) α b)
+          (fun _ : Fin n => DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm (I := I) (M := M) α b)
         = T := by
     refine ContinuousMultilinearMap.ext ?_
     intro v
@@ -73,7 +71,7 @@ private lemma chartTensorInnerPointwise_0s_nonneg
     rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
     congr 1
     funext k
-    exact chartJ_chartJinv (I := I) (M := M) α hb (v k)
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJ_chartJinv (I := I) (M := M) α hb (v k)
   rw [hcomp_id] at hbridge
   rw [← hbridge]
   exact tensorInnerPointwise_0s_nonneg (I := I) (M := M) g b n Tback
@@ -82,16 +80,16 @@ def chartTensorInnerPointwiseRsModel
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T₀ T₁ : TensorRSModel r s ℝ E) : ℝ :=
   chartTensorInnerPointwise0s (I := I) (M := M) (r + s) g α b
-    (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₀)
-    (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₁)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₀)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₁)
 
 lemma chartTensorInnerPointwise_rs_model_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T₀ T₁ : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁ =
       chartTensorInnerPointwise0s (I := I) (M := M) (r + s) g α b
-        (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₀)
-        (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₁) :=
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₀)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₁) :=
   rfl
 
 lemma chartTensorInnerPointwise_rs_model_add_left
@@ -104,7 +102,7 @@ lemma chartTensorInnerPointwise_rs_model_add_left
   rw [chartTensorInnerPointwise_rs_model_def,
       chartTensorInnerPointwise_rs_model_def,
       chartTensorInnerPointwise_rs_model_def]
-  rw [chartLowerAllUpperIndices_model_add]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndices_model_add]
   rw [chartTensorInnerPointwise_0s_add_left]
 
 lemma chartTensorInnerPointwise_rs_model_smul_left
@@ -115,7 +113,7 @@ lemma chartTensorInnerPointwise_rs_model_smul_left
       c * chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁ := by
   rw [chartTensorInnerPointwise_rs_model_def,
       chartTensorInnerPointwise_rs_model_def]
-  rw [chartLowerAllUpperIndices_model_smul]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndices_model_smul]
   rw [chartTensorInnerPointwise_0s_smul_left]
 
 lemma chartTensorInnerPointwise_rs_model_symm
@@ -166,45 +164,45 @@ private lemma chartSeparableFormAt_basis_scalar_contMDiffOn
     (φ_first ψ : Fin r → Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-          chartSeparableFormAt (I := I) (M := M) g α b r
-            (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k))
-            (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   have heq :
       (fun b : M =>
-          chartSeparableFormAt (I := I) (M := M) g α b r
-            (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k))
-            (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
         = fun b : M =>
             ∏ k : Fin r,
-              DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k))
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)) := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) := by
     funext b
-    exact chartSeparableFormAt_apply (I := I) (M := M) g α b r _ _
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt_apply (I := I) (M := M) g α b r _ _
   rw [heq]
   refine contMDiffOn_finsetProd (fun k _ => ?_)
   have hentry :
       (fun b : M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k))
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+          DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
         = fun b : M =>
             ∑ j : Fin (Module.finrank ℝ E),
               ∑ kk : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b j kk *
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)) j *
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)) kk := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b j kk *
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k)) j *
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) kk := by
     funext b
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
   rw [hentry]
   refine contMDiffOn_finsetSum (fun j _ => ?_)
   refine contMDiffOn_finsetSum (fun kk _ => ?_)
   refine ContMDiffOn.mul ?_ contMDiffOn_const
   refine ContMDiffOn.mul ?_ contMDiffOn_const
-  exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α j kk
+  exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α j kk
 
 private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -212,21 +210,21 @@ private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
     (φ : Fin (r + s) → Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-          (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T)
-            (fun k : Fin (r + s) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T)
+            (fun k : Fin (r + s) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   set v_last : Fin s → E :=
-    fun j => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.natAdd r j)) with hv_last
+    fun j => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.natAdd r j)) with hv_last
   set v_first : Fin r → E :=
-    fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)) with hv_first
+    fun k => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)) with hv_first
   have hrewrite :
       (fun b : M =>
-          (chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T)
-            (fun k : Fin (r + s) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T)
+            (fun k : Fin (r + s) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
         = fun b : M =>
-            T (chartSeparableFormAt (I := I) (M := M) g α b r v_first) v_last := by
+            T (DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r v_first) v_last := by
     funext b
-    rw [chartLowerAllUpperIndices_model_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndices_model_apply]
   rw [hrewrite]
   let evalLast : Tensor0SModel s ℝ E →L[ℝ] ℝ :=
     ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v_last
@@ -234,20 +232,20 @@ private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
   have hcomposed_apply : ∀ Φ : Tensor0SModel r ℝ E,
       composed Φ = T Φ v_last := fun _ => rfl
   have hSep : ContMDiffOn I 𝓘(ℝ, Tensor0SModel r ℝ E) ∞
-      (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r v_first)
+      (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r v_first)
       (trivializationAt E (TangentSpace I) α).baseSet := by
     refine
-      contMDiffOn_into_tensor0SModel_of_eval_basisTuple (I := I) (M := M) _ ?_
+      DifferentialGeometry.Geometry.Metric.Coordinates.contMDiffOn_into_tensor0SModel_of_eval_basisTuple (I := I) (M := M) _ ?_
     intro ψ
     have h_unfold :
         (fun b : M =>
-            (chartSeparableFormAt (I := I) (M := M) g α b r v_first)
-              (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r v_first)
+              (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
           = fun b : M =>
-              chartSeparableFormAt (I := I) (M := M) g α b r
-                (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r
+                (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                   (φ (Fin.castAdd s k)))
-                (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)) := by
+                (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) := by
       funext b
       rfl
     rw [h_unfold]
@@ -255,7 +253,7 @@ private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
       (I := I) (M := M) g (r := r) α _ _
   have hcomp : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M => composed
-        (chartSeparableFormAt (I := I) (M := M) g α b r v_first))
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartSeparableFormAt (I := I) (M := M) g α b r v_first))
       (trivializationAt E (TangentSpace I) α).baseSet :=
     composed.contMDiff.comp_contMDiffOn hSep
   refine hcomp.congr ?_
@@ -276,18 +274,18 @@ theorem chartTensorInnerPointwise_rs_model_contMDiffOn
             (I := I) (M := M) g r s α b T₀ T₁)
         = fun b : M =>
             chartTensorInnerPointwise0s (I := I) (M := M) (r + s) g α b
-              (chartLowerAllUpperIndicesModel (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M)
                 r s g α b T₀)
-              (chartLowerAllUpperIndicesModel (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel (I := I) (M := M)
                 r s g α b T₁) := by
     funext b
     rw [chartTensorInnerPointwise_rs_model_def]
   rw [hunfold]
-  exact chartTensorInnerPointwise_0s_contMDiffOn_smooth_args
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.chartTensorInnerPointwise_0s_contMDiffOn_smooth_args
     (I := I) (M := M) g α (r + s)
-    (fun b : M => chartLowerAllUpperIndicesModel
+    (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel
       (I := I) (M := M) r s g α b T₀)
-    (fun b : M => chartLowerAllUpperIndicesModel
+    (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartLowerAllUpperIndicesModel
       (I := I) (M := M) r s g α b T₁)
     (fun φ =>
       chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
@@ -298,9 +296,9 @@ theorem chartTensorInnerPointwise_rs_model_contMDiffOn
 
 end Smoothness
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner
 
 end

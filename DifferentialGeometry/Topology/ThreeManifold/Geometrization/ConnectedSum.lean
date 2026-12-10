@@ -73,7 +73,7 @@ theorem geometricDecomposition_of_finiteConnectedSum_of_isPrime
   induction L with
   | nil =>
     rw [finiteConnectedSum_nil] at e
-    exact ⟨(NoCuts.geometricDecomposition standardThreeSphereLift sphereLiftStructure).transport e⟩
+    exact ⟨(Geometrization.geometricDecomposition standardThreeSphereLift sphereLiftStructure).transport e⟩
   | cons Q L ih =>
     rcases diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPrime hP e
       ⟨0, Nat.succ_pos _⟩ with ⟨⟨f⟩⟩ | ⟨⟨f⟩⟩

@@ -17,9 +17,8 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -41,11 +40,11 @@ theorem angle_eq_of_map_eq (c d : ProductCurve M)
     c.deriv_y_eq_of_snd_map_eq d (fun z => congrArg Prod.snd (hmap z)) y
       (continuous_height_slice c hc (mem_singleton t)).continuousAt
       (continuous_height_slice d hd (mem_singleton t)).continuousAt
-  have hM : (fun y : ℝ => (c.map (y : Surgery.Topology.Circle) t).1) =
-      fun y : ℝ => (d.map (y : Surgery.Topology.Circle) t).1 := by
+  have hM : (fun y : ℝ => (c.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1) =
+      fun y : ℝ => (d.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1 := by
     funext y
-    exact congrArg Prod.fst (hmap (y : Surgery.Topology.Circle))
-  have hxM := congrArg Prod.fst (hmap (x : Surgery.Topology.Circle))
+    exact congrArg Prod.fst (hmap (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+  have hxM := congrArg Prod.fst (hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   have hs : c.speed g lambda x t = d.speed g lambda x t := by
     simp only [speed, inner, X, projection, CurveMap.lift, CurveMap.X]
     rw [hM, hxM, hy x]
@@ -53,7 +52,7 @@ theorem angle_eq_of_map_eq (c d : ProductCurve M)
   rw [c.angle_eq, d.angle_eq, hs, hy x]
 
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
   [I.Boundaryless] in
@@ -63,4 +62,4 @@ theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
   ⟨hc.1.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht)),
     hc.2.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht))⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

@@ -190,14 +190,14 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
     exact (mul_left_cancel₀ hc.ne') h
   obtain ⟨e, he, hde⟩ := ambient_iso_of_tan x.1 y.1 B hBround
   let ψ := realAffineIsometryDiffeomorph ε hε x.2 y.2
-  let Φ := (sphereDiffeo (n := n) e).prodCongr ψ
+  let Φ := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e).prodCongr ψ
   have hΦD (z : Metric.sphere (0 : A) 1 × Real)
       (u : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) z) :
       mfderiv ((𝓡 n).prod 𝓘(Real, Real)) ((𝓡 n).prod 𝓘(Real, Real)) Φ z u =
-        (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1, ε * u.2) := by
-    change mfderiv _ _ (Prod.map (sphereDiffeo (n := n) e) ψ) z u = _
+        (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1, ε * u.2) := by
+    change mfderiv _ _ (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) ψ) z u = _
     rw [mfderiv_prodMap
-      ((sphereDiffeo (n := n) e).contMDiff.mdifferentiableAt (by simp))
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e).contMDiff.mdifferentiableAt (by simp))
       (ψ.contMDiff.mdifferentiableAt (by simp))]
     apply Prod.ext
     · rfl
@@ -213,13 +213,13 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
   · intro z u v
     rw [round_cylinder_inner, round_cylinder_inner, hΦD, hΦD]
     have hround := roundInner_sphereDiffeo e z.1 u.1 v.1
-    change c * (roundMetric (E := A) (n := n)).inner (sphereDiffeo (n := n) e z.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 v.1) +
+    change c * (roundMetric (E := A) (n := n)).inner (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e z.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 v.1) +
       (ε * u.2) * (ε * v.2) = _
-    change c * roundInner (n := n) (sphereDiffeo (n := n) e z.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 v.1) +
+    change c * roundInner (n := n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e z.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 v.1) +
       (ε * u.2) * (ε * v.2) = c * roundInner (n := n) z.1 u.1 v.1 + u.2 * v.2
     erw [hround]
     rcases hε with rfl | rfl <;> ring

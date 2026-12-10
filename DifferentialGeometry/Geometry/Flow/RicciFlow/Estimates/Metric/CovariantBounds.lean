@@ -54,7 +54,7 @@ open scoped Topology Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow.Estimates
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -65,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ico a b ⊆ D.regular)
     {U : Set M} (hU : IsOpen U) (hUc : IsCompact (closure U))
@@ -90,29 +90,29 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
   have hequiv (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :
       MetricUniformEquivalentOnWindow (I := I) U a ψ gRef gSeq (fun _ => L ^ 2) :=
     fun _ t ht => heq t ⟨ht.1, ht.2.trans_lt hψ.2⟩
-  choose init hinit using fun q => metricCovDerivNorm_bddOn (I := I) hUc q
+  choose init hinit using fun q => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) hUc q
     (S.metric a) gRef
   have hev (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) (q : ℕ) :
       ∀ i : ℕ, ∀ x : M, ∀ s ∈ Set.Icc a ψ,
         ∀ v : Fin (q + 2) → TangentSpace I x,
-          HasDerivAt (fun t => metricCovDeriv (I := I) (gSeq i t) gRef q x v)
-            (((-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
-    exact hevComp_of_solutions (I := I) (β := a) (ψ := ψ) (N := q)
+          HasDerivAt (fun t => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i t) gRef q x v)
+            (((-2 : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := I) (β := a) (ψ := ψ) (N := q)
       (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl)
       (fun _ t ht => hreg ⟨ht.1, ht.2.trans_lt hψ.2⟩)
-      (fun _ p hp V x₀ => solutionTowerSwap_regularity (I := I) gRef S hS q
+      (fun _ p hp V x₀ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity (I := I) gRef S hS q
         (fun {_t} ht => D.regular_isOpen.mem_nhds ht) p hp V x₀)
   let A : ℕ → ℝ := fun q =>
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) * max (C q) 0
   have hA0 (q : ℕ) : 0 ≤ A q := mul_nonneg (Real.sqrt_nonneg _) (le_max_right _ _)
   have hric (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ico a b) (x : M) (hx : x ∈ U) :
       Real.sqrt (normSq0S (I := I) (S.metric t) x (2 + q)
-        (ricCovTower (I := I) (S.metric t) (S.metric t) q x)) ≤ A q := by
+        (Bounds.ricCovTower (I := I) (S.metric t) (S.metric t) q x)) ≤ A q := by
     calc
       _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2) *
           normSq0S (I := I) (S.metric t) x (4 + q)
-            (nablaKRm04Field (I := I) S t q x)) :=
-        Real.sqrt_le_sqrt (ricTower_normSq_le S t q x)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t q x)) :=
+        Real.sqrt_le_sqrt (DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S t q x)
       _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) *
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S q t x) := by
         rw [Real.sqrt_mul (by positivity)]
@@ -124,15 +124,15 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
   · subst r
     refine ⟨L ^ 2 * Real.sqrt (Module.finrank ℝ E : ℝ), by positivity, ?_⟩
     intro t ht x hx
-    exact covOrder_zero_le (S.metric t) gRef (heq t ht) x (hKU hx)
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (S.metric t) gRef (heq t ht) x (hKU hx)
   let KShi := ∑ q ∈ Finset.range (r + 1), A q
   have hKShi : 0 ≤ KShi := Finset.sum_nonneg fun q _ => hA0 q
   have hShi (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :
-      MovingShiBoundOn (I := I) U a ψ gSeq r KShi := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) U a ψ gSeq r KShi := by
     intro q hq _ t ht x hx
     exact (hric q t ⟨ht.1, ht.2.trans_lt hψ.2⟩ x hx).trans
       (Finset.single_le_sum (fun j _ => hA0 j) (Finset.mem_range.mpr (by omega)))
-  obtain ⟨B, hB⟩ := covOrder_Ico_tail (I := I) hK hU hKU r (L ^ 2) hL2
+  obtain ⟨B, hB⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_Ico_tail (I := I) hK hU hKU r (L ^ 2) hL2
     KShi hKShi (fun q => max (init q) 0) (fun q => le_max_right _ _)
     (b - a) (fun _ => L ^ 2) hequiv (fun _ _ => le_rfl) hShi
     (fun ψ hψ q _ _ i x _ => hev ψ hψ q i x)

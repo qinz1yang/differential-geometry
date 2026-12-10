@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
 public section
 
 open DifferentialGeometry.Analysis.Calculus
@@ -15,14 +17,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -89,7 +89,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : Orient
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -148,7 +148,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : Orient
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -179,7 +179,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : Orient
     linarith
   exact hT0 i' r hri hT0r _ ⟨q, hq, hd⟩
 
-theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_not_mem_image_ball_of_escape_band {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ) (ha : 0 < a) :
     ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -195,7 +195,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
           ∀ r : ℝ, 0 < r →
             curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) =
               ENNReal.ofReal r →
-            ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
               ENNReal.ofReal (wstar * r ^ 3)) →
       (hD :
       (∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
@@ -247,7 +247,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -306,7 +306,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -357,7 +357,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
         H.basepoint hbp
       obtain ⟨r, hr, hcr, hvol⟩ := hthk
       have hvol' := hvol.trans_eq
-        ((congrArg (fun y => ballVolume
+        ((congrArg (fun y => DifferentialGeometry.Geometry.Measure.ballVolume
           (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y r) hqx).symm)
       exact (not_lt_of_ge hvol') (hthn r hr
         ((congrArg (curvatureRadius
@@ -367,7 +367,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
   · rintro ⟨hj, q, hq, hqx⟩
     exact hJf i' i (hJi i') hj ⟨mold i' _ hj q, ⟨q, hq, rfl⟩, hqx ▸ hanc⟩
 
-theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -434,7 +434,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : OrientedT
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -498,7 +498,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : OrientedT
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -511,7 +511,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : OrientedT
   smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound F wstar a old Hold sold mold Rold H S Φ hold
     (seam_distance_of_same_window F wstar a old Hold sold mold Rold H S Φ hSW)
 
-theorem smoothedPhysicalMap_mem_image_ball_of_quarter_seam_distance_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_mem_image_ball_of_quarter_seam_distance_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -578,7 +578,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_quarter_seam_distance_bound {P : O
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -642,7 +642,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_quarter_seam_distance_bound {P : O
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),

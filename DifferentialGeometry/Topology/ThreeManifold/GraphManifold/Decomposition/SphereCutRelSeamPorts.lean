@@ -7,12 +7,12 @@ public section
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -35,11 +35,11 @@ theorem exists_shrink_zero_of_mem_image {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤
   rw [← hτ, ← R.shrink_torusMap hδ hδ1]
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem exists_portShrink {C : CompactCarrier.{u}} {n : ℕ} (R : BoundaryTori C n) {K : Set C.Carrier}
+theorem exists_portShrink {C : CompactCarrier.{u}} {n : ℕ} (R : Geometrization.GraphPresentation.BoundaryTori C n) {K : Set C.Carrier}
     (hK : IsCompact K) (hKI : K ⊆ C.interior) {m : ℕ} {O : Fin m → Set C.Carrier}
     (hOo : ∀ j, IsOpen (O j)) (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (o : Fin n → Fin m),

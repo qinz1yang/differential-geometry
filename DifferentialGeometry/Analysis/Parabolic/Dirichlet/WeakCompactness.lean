@@ -14,7 +14,7 @@ open Bundle Filter Manifold MeasureTheory
 open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
   RealInnerProductSpace Topology
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet

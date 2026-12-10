@@ -6,7 +6,6 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -14,7 +13,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness)
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,7 +26,7 @@ theorem TerminalLimitMetric.eventually_riemannianEDistOf_lt
     ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (G.flow.metric t)
       (x : P.Carrier) (y : P.Carrier) < ENNReal.ofReal R := by
   have hupper : ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ B : ℝ, 1 < B →
-      ∀ᶠ t in 𝓝[<] s, ∀ z ∈ K, ∀ v : TangentSpace ThreeModel z,
+      ∀ᶠ t in 𝓝[<] s, ∀ z ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner z v v ≤
           B ^ 2 * L.metric.inner z v v := by
     intro K hK B hB
@@ -36,7 +36,7 @@ theorem TerminalLimitMetric.eventually_riemannianEDistOf_lt
     have hbound := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le L.metric
       ((G.flow.metric t).restrictOpen G.terminalRegularOpen) z (hb t ht z hz).le v).2
     convert hbound using 1; ring
-  have h := Geometry.Riemannian.eventually_riemannianEDistOf_lt_of_compact_metric_upper
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.eventually_riemannianEDistOf_lt_of_compact_metric_upper
     L.metric (fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen)
     hupper x y hxy
   filter_upwards [h] with t ht
@@ -48,8 +48,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (hcs : c < s)
     (hgradient : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q)
     (y : G.terminalRegularOpen)
@@ -75,8 +75,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
   apply le_of_tendsto (L.tendsto_metricScalarAt y)
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs, hbase, L.eventually_riemannianEDistOf_lt x y hdist] with t ht hct hb hd
   have hgrad (w : P.Carrier) (hw : 2 * (2 * Q) ≤ G.flow.scalar t w)
-      (v : TangentSpace ThreeModel w) :
-      |scalarDifferential G.flow t w v| ≤
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w) :
+      |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t w v| ≤
         2 * C * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
           Real.sqrt ((G.flow.metric t).inner w v v) := by
     have hhigh : q < G.flow.scalar t w := by linarith only [hQ, hqQ, hw]
@@ -96,8 +96,8 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_gradient_bound_on_time_windo
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (hcs : c < s)
     (hgradient : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q) :
     IsCompact (riemannianClosedBallOf L.metric x
@@ -105,7 +105,7 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_gradient_bound_on_time_windo
   apply (L.isCompact_scalar_sublevel (6 * Q)).of_isClosed_subset
   · exact isClosed_le (by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist L.metric x)
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist L.metric x)
       continuous_const
   · exact fun y hy => L.scalar_le_on_small_ball_of_gradient_bound_on_time_window C hQ hqQ hcs
       hgradient x hx y hy
@@ -115,8 +115,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q)
     (hgradient : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q)
     (y : G.terminalRegularOpen)
@@ -131,8 +131,8 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_scalar_derivative_bounds
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C D : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q)
     (hgradient : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (htime : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ D * G.flow.scalar t x ^ 2)
@@ -144,13 +144,13 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_scalar_derivative_bounds
     intro y t ht hy
     exact htime y t ht (hqQ.trans_lt hy)
   obtain ⟨Phi, hPhi, hpinch⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+    RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   apply (L.isCompact_scalar_sublevel_of_time_derivative_bound
     hQ hderiv hPhi hpinch (6 * Q)).of_isClosed_subset
   · exact isClosed_le (by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist L.metric x)
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist L.metric x)
       continuous_const
   · exact fun y hy => L.scalar_le_on_small_ball_of_gradient_bound C hQ hqQ hgradient x hx y hy
 
@@ -159,7 +159,7 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_canonical
     (L : G.TerminalLimitMetric) {eps C1 q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C x t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C x t))
     (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q)
     (y : G.terminalRegularOpen)
     (hy : y ∈ riemannianClosedBallOf L.metric x
@@ -173,7 +173,7 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_canonical
     (L : G.TerminalLimitMetric) {eps C1 q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C x t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C x t))
     (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q) :
     IsCompact (riemannianClosedBallOf L.metric x
       (localPropagationRadius C / (2 * Real.sqrt (2 * Q)))) := by
@@ -181,4 +181,4 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_canonical
     (fun z t ht hz v => (hcanonical z t ht hz).some.gradient v)
     (fun z t ht hz => (hcanonical z t ht hz).some.time_derivative) x hx
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

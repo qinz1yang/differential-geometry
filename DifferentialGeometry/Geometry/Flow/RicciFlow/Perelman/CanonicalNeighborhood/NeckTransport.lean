@@ -68,7 +68,6 @@ import all Mathlib.Topology.Order.DenselyOrdered
 
 section NeckTransportDecoupled
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section
@@ -78,15 +77,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps eps' : ℝ} {x : M} {t : ℝ}
+def StrongNeck.mono {D : Analysis.TimeInterval.RealTimeInterval} {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps eps' : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S D eps x t) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
     StrongNeck S D eps' x t where
   eps_pos := lt_of_lt_of_le neck.eps_pos heps
@@ -108,17 +106,17 @@ def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
 
 section NeckTransport
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {x : M}
+def StrongNeck.transport' {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {p : P} {t₀ : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {x : M}
     {t : ℝ} {alpha beta eps K : ℝ} {V : Set P} {times' : Set ℝ} {order' : ℕ}
     (nk : StrongNeck Sm Dm beta p t₀) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V times' order' eps)
     (T : Geometry.Metric.MetricTransportedErrorTower cmp nk.cylinder.metric nk.map
       (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) (Set.Icc (-1) 0)
@@ -154,21 +152,21 @@ def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Top
     have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈beta⁻¹⌉₊ :=
       Nat.ceil_mono (inv_anti₀ hb (by linarith))
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
-        MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
+        MDifferentiableAt Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
     exact (((nk.comparison).mono hsub horder le_rfl).trans cmp T hcore
       hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
       hjet).mono (subset_refl _) le_rfl (by linarith)
 
-def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
-    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} {p : P} {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {x : M} {t : ℝ} {alpha beta eps : ℝ} {V : Set P}
+def StrongNeck.transportOfComparisons' {Dm : Analysis.TimeInterval.RealTimeInterval}
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)} {p : P} {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {x : M} {t : ℝ} {alpha beta eps : ℝ} {V : Set P}
     {order' : ℕ}
     (nk : StrongNeck Sm Dm beta p 0) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V (Set.Icc (-1) 0) order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (hsmall : 2 * alpha < 1 / 11) (heps : 0 ≤ eps)
     (hbeta_pos : 0 < beta) (hbeta_le : beta ≤ alpha)
     (hbeta_small : beta ≤
@@ -184,7 +182,7 @@ def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
           DifferentiableWithinAt ℝ
-            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Phi y (v q)))
+            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Phi y (v q)))
             (Set.Icc (-1 : ℝ) 0) s)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -209,13 +207,13 @@ def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
       horder heps hbeta_pos hbeta_small hdiff)
     hsmall hbeta_le hKeps hbase hcore hVsource htime hjet
 
-def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {p : P}
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M} {alpha beta eps : ℝ} {V : Set P} {order' : ℕ}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M} {alpha beta eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm beta p) (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g) Fmap V {0} order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (hsmall : 2 * alpha < 1 / 11) (heps : 0 ≤ eps)
     (hbeta_pos : 0 < beta) (hbeta_le : beta ≤ alpha)
     (hbeta_small : beta ≤
@@ -245,15 +243,15 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
     hsmall hbeta_le hKeps hbase hcore hVsource
 
-def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
-    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} {p : P} {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {x : M} {t : ℝ} {alpha eps : ℝ} {V : Set P}
+def StrongNeck.transportOfComparisonsOfTolerances {Dm : Analysis.TimeInterval.RealTimeInterval}
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)} {p : P} {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {x : M} {t : ℝ} {alpha eps : ℝ} {V : Set P}
     {order' : ℕ}
     (nk : StrongNeck Sm Dm (neckModelTolerance alpha) p 0) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V (Set.Icc (-1) 0) order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : 0 ≤ eps) (heps' : eps ≤ neckSourceTolerance alpha)
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ order')
@@ -265,7 +263,7 @@ def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
           DifferentiableWithinAt ℝ
-            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Phi y (v q)))
+            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Phi y (v q)))
             (Set.Icc (-1 : ℝ) 0) s)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -279,13 +277,13 @@ def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
     (backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps') horder hbase hcore hVsource
     htime hdiff hjet
 
-def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {p : P}
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm (neckModelTolerance alpha) p) (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g) Fmap V {0} order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : 0 ≤ eps) (heps' : eps ≤ neckSourceTolerance alpha)
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ order')
@@ -308,7 +306,6 @@ end NeckTransportDecoupled
 
 section LocalNeckTransport
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section
@@ -318,26 +315,25 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private def StrongNeck.ofComparison
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {p : P} {t₀ : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {x : M} {t alpha beta : ℝ} {V : Set P}
     (nk : StrongNeck Sm Dm beta p t₀) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (comp : Geometry.Metric.Comparison.MetricComparisonOn nk.cylinder.metric
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (comp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn nk.cylinder.metric
       (rescaledMetric S t (S.scalar t x) hQ)
       (fun y => Fmap (nk.map y))
       (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)
@@ -366,12 +362,12 @@ private def StrongNeck.ofComparison
 
 omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace P] in
 theorem StrongNeck.exists_transport_of_local_comparisons
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {p : P} {t₀ : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {x : M} {t alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : StrongNeck Sm Dm (neckModelTolerance alpha) p t₀) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos)
+    (Fmap : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V (Set.Icc (-1) 0) order' eps)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : 0 ≤ eps) (heps' : eps ≤ neckSourceTolerance alpha)
@@ -382,7 +378,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     (htime : Set.Icc (t - (S.scalar t x)⁻¹) t ⊆ D.carrier)
     (hdiff : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 →
       ∀ z ∈ nk.map '' (Set.univ ×ˢ Set.Ioo (-alpha⁻¹) alpha⁻¹),
-      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      ∀ v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => cmp.jet b a z v) (Set.Icc (-1 : ℝ) 0) s)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -428,7 +424,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   have hord : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈(neckModelTolerance alpha)⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ (neckModelTolerance_pos ha)
       ((neckModelTolerance_le alpha).trans (by linarith)))
-  let C : Geometry.Metric.Comparison.MetricComparisonOn nk.cylinder.metric
+  let C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn nk.cylinder.metric
       (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos) nk.map
       (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (neckModelTolerance alpha) :=
     (nk.comparison).mono hsub hord le_rfl
@@ -440,14 +436,14 @@ theorem StrongNeck.exists_transport_of_local_comparisons
       ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) (Set.Icc (-1 : ℝ) 0) s := by
     intro b s hs hu y hy v
-    dsimp only [C, Geometry.Metric.Comparison.MetricComparisonOn.mono]
+    dsimp only [C, DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono]
     exact hjet b s hs hu y hy v
   have hC' : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 →
-      ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => cmp.jet b a z v) (Set.Icc (-1 : ℝ) 0) s := by
     intro b s hs z hz v
     exact hdiff b s hs z hz v
-  obtain ⟨comp⟩ := Geometry.Metric.Comparison.MetricComparisonOn.exists_trans_on_open
+  obtain ⟨comp⟩ := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.exists_trans_on_open
     (Phi := nk.map) (F := Fmap) (U := U) (W := W)
     hU hWU (fun y hy => houter y hy) hVsource C cmp horder heps
     (neckModelTolerance_pos ha) hsmall' hC hC' hWK hWKU
@@ -461,7 +457,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
         ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ alpha := by
       exact backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps'
     linarith
-  have comp' : Geometry.Metric.Comparison.MetricComparisonOn nk.cylinder.metric
+  have comp' : DifferentialGeometry.Geometry.Neck.MetricComparisonOn nk.cylinder.metric
       (rescaledMetric S t (S.scalar t x) hQ) (fun y => Fmap (nk.map y))
       (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (2 * alpha) :=
     comp.mono le_rfl le_rfl hdelta

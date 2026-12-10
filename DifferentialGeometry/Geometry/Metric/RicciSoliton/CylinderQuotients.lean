@@ -21,19 +21,19 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry (roundTwoSphereAntipodalDiffeomorph cylinderAntipodalDiffeomorph_toEquiv_ne_one cylinderDiagonalDiffeomorph_toEquiv_ne_one)
+open DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient (roundTwoSphereAntipodalDiffeomorph cylinderAntipodalDiffeomorph_toEquiv_ne_one cylinderDiagonalDiffeomorph_toEquiv_ne_one)
 
 theorem cylinderAntipodal_potential (x :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    roundThreeCylinderShrinkerPotential (cylinderAntipodal x) =
+    roundThreeCylinderShrinkerPotential (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodal x) =
       roundThreeCylinderShrinkerPotential x := by
-  simp [cylinderAntipodal, roundThreeCylinderShrinkerPotential_apply]
+  simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodal, roundThreeCylinderShrinkerPotential_apply]
 
 theorem cylinderDiagonal_potential (x :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    roundThreeCylinderShrinkerPotential (cylinderDiagonal x) =
+    roundThreeCylinderShrinkerPotential (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonal x) =
       roundThreeCylinderShrinkerPotential x := by
-  simp [cylinderDiagonal, roundThreeCylinderShrinkerPotential_apply]
+  simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonal, roundThreeCylinderShrinkerPotential_apply]
 
 theorem gaussianPotential_affine_preserving_shift_eq_zero
     (epsilon shift : Real)
@@ -103,21 +103,21 @@ theorem finite_of_properlyDiscontinuousSMul_of_roundThreeCylinderShrinkerPotenti
     exact hx
 
 private theorem roundTwoSphereAntipodalDiffeomorph_pullbackMetric :
-    Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
         roundTwoSphereAntipodalDiffeomorph =
       roundTwoSphereShrinkerMetric := by
   let : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
     ⟨by simp⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change (roundSphereShrinkerMetric
         (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide)).inner
-      (sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real) x)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real) x)
         (mfderiv (𝓡 2) (𝓡 2)
-          (sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)) x v)
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)) x v)
         (mfderiv (𝓡 2) (𝓡 2)
-          (sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)) x w) =
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)) x w) =
       (roundSphereShrinkerMetric
         (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide)).inner x v w
   rw [roundSphereShrinkerMetric, scaleMetric_inner, scaleMetric_inner]
@@ -127,21 +127,21 @@ private theorem roundTwoSphereAntipodalDiffeomorph_pullbackMetric :
       (LinearIsometryEquiv.neg Real) x v w)
 
 theorem cylinderAntipodalDiffeomorph_pullbackMetric :
-    Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-        cylinderAntipodalDiffeomorph =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph =
       roundThreeCylinderShrinkerMetric := by
   rw [roundThreeCylinderShrinkerMetric,
-    cylinderAntipodalDiffeomorph,
-    Diffeomorph.pullbackMetric_prodCongr,
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr,
     roundTwoSphereAntipodalDiffeomorph_pullbackMetric,
-    Diffeomorph.pullbackMetric_refl]
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
 
 theorem cylinderDiagonalDiffeomorph_pullbackMetric :
-    Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-        cylinderDiagonalDiffeomorph =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph =
       roundThreeCylinderShrinkerMetric := by
   have hneg :
-      Diffeomorph.pullbackMetric (euclideanMetric (E := Real))
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := Real))
           (ContinuousLinearEquiv.neg Real).toDiffeomorph =
         euclideanMetric := by
     have hdiffeo :
@@ -153,185 +153,185 @@ theorem cylinderDiagonalDiffeomorph_pullbackMetric :
       rfl
     rw [hdiffeo]
     exact
-      LinearIsometryEquiv.pullbackMetric_euclidean
+      DifferentialGeometry.Geometry.Metric.Pullback.pullbackMetric_euclidean
         (E := Real) (LinearIsometryEquiv.neg Real)
   rw [roundThreeCylinderShrinkerMetric,
-    cylinderDiagonalDiffeomorph,
-    Diffeomorph.pullbackMetric_prodCongr,
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr,
     roundTwoSphereAntipodalDiffeomorph_pullbackMetric,
     hneg]
 
 theorem cylinderAntipodalDiffeomorph_potential :
     roundThreeCylinderShrinkerPotential.comp
-        cylinderAntipodalDiffeomorph.toContMDiffMap =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toContMDiffMap =
       roundThreeCylinderShrinkerPotential := by
   apply ContMDiffMap.ext
   intro x
   change roundThreeCylinderShrinkerPotential
-      (cylinderAntipodalDiffeomorph x) =
+      (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x) =
     roundThreeCylinderShrinkerPotential x
-  rw [cylinderAntipodalDiffeomorph_apply]
+  rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply]
   exact cylinderAntipodal_potential x
 
 theorem cylinderDiagonalDiffeomorph_potential :
     roundThreeCylinderShrinkerPotential.comp
-        cylinderDiagonalDiffeomorph.toContMDiffMap =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toContMDiffMap =
       roundThreeCylinderShrinkerPotential := by
   apply ContMDiffMap.ext
   intro x
   change roundThreeCylinderShrinkerPotential
-      (cylinderDiagonalDiffeomorph x) =
+      (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x) =
     roundThreeCylinderShrinkerPotential x
-  rw [cylinderDiagonalDiffeomorph_apply]
+  rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
   exact cylinderDiagonal_potential x
 
 theorem cylinderAntipodalGroupDiffeomorph_pullbackMetric
-    (psi : cylinderAntipodalGroup) :
-    Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-        (cylinderAntipodalGroupDiffeomorph psi) =
+    (psi : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph psi) =
       roundThreeCylinderShrinkerMetric := by
-  rcases cylinderAntipodalGroup_eq_one_or_generator psi with h | h
-  · simp [cylinderAntipodalGroupDiffeomorph, h,
-      Diffeomorph.pullbackMetric_refl]
-  · simpa [cylinderAntipodalGroupDiffeomorph, h,
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_eq_one_or_generator psi with h | h
+  · simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph, h,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
+  · simpa [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph, h,
       cylinderAntipodalDiffeomorph_toEquiv_ne_one] using
         cylinderAntipodalDiffeomorph_pullbackMetric
 
 theorem cylinderDiagonalGroupDiffeomorph_pullbackMetric
-    (psi : cylinderDiagonalGroup) :
-    Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-        (cylinderDiagonalGroupDiffeomorph psi) =
+    (psi : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph psi) =
       roundThreeCylinderShrinkerMetric := by
-  rcases cylinderDiagonalGroup_eq_one_or_generator psi with h | h
-  · simp [cylinderDiagonalGroupDiffeomorph, h,
-      Diffeomorph.pullbackMetric_refl]
-  · simpa [cylinderDiagonalGroupDiffeomorph, h,
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_eq_one_or_generator psi with h | h
+  · simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph, h,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
+  · simpa [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph, h,
       cylinderDiagonalDiffeomorph_toEquiv_ne_one] using
         cylinderDiagonalDiffeomorph_pullbackMetric
 
 theorem cylinderAntipodalGroupDiffeomorph_potential
-    (psi : cylinderAntipodalGroup) :
+    (psi : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup) :
     roundThreeCylinderShrinkerPotential.comp
-        (cylinderAntipodalGroupDiffeomorph psi).toContMDiffMap =
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph psi).toContMDiffMap =
       roundThreeCylinderShrinkerPotential := by
-  rcases cylinderAntipodalGroup_eq_one_or_generator psi with h | h
-  · rw [show cylinderAntipodalGroupDiffeomorph psi =
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_eq_one_or_generator psi with h | h
+  · rw [show DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph psi =
         Diffeomorph.refl ((𝓡 2).prod 𝓘(Real, Real))
           (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ∞ by
-      simp [cylinderAntipodalGroupDiffeomorph, h]]
+      simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph, h]]
     apply ContMDiffMap.ext
     intro x
     rfl
-  · simpa [cylinderAntipodalGroupDiffeomorph, h,
+  · simpa [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupDiffeomorph, h,
       cylinderAntipodalDiffeomorph_toEquiv_ne_one] using
         cylinderAntipodalDiffeomorph_potential
 
 theorem cylinderDiagonalGroupDiffeomorph_potential
-    (psi : cylinderDiagonalGroup) :
+    (psi : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) :
     roundThreeCylinderShrinkerPotential.comp
-        (cylinderDiagonalGroupDiffeomorph psi).toContMDiffMap =
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph psi).toContMDiffMap =
       roundThreeCylinderShrinkerPotential := by
-  rcases cylinderDiagonalGroup_eq_one_or_generator psi with h | h
-  · rw [show cylinderDiagonalGroupDiffeomorph psi =
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_eq_one_or_generator psi with h | h
+  · rw [show DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph psi =
         Diffeomorph.refl ((𝓡 2).prod 𝓘(Real, Real))
           (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ∞ by
-      simp [cylinderDiagonalGroupDiffeomorph, h]]
+      simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph, h]]
     apply ContMDiffMap.ext
     intro x
     rfl
-  · simpa [cylinderDiagonalGroupDiffeomorph, h,
+  · simpa [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupDiffeomorph, h,
       cylinderDiagonalDiffeomorph_toEquiv_ne_one] using
         cylinderDiagonalDiffeomorph_potential
 
 theorem cylinderAntipodalQuotientMap_metricFiberCompatible :
     metricFiberCompatible roundThreeCylinderShrinkerMetric
-      cylinderAntipodalQuotientMap
-      cylinderAntipodalQuotientMap_isLocalDiffeomorph := by
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph := by
   intro x y hxy
-  rcases cylinderAntipodalQuotientMap_eq_iff.mp hxy with h | h
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_eq_iff.mp hxy with h | h
   · subst x
     cases hxy
     rfl
   · subst x
-    let Phi := cylinderAntipodalDiffeomorph
-    have hcomp : cylinderAntipodalQuotientMap ∘
+    let Phi := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph
+    have hcomp : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap ∘
         (Phi : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → _) =
-      cylinderAntipodalQuotientMap := by
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap := by
       funext z
-      exact cylinderAntipodalQuotientMap_eq_iff.mpr (Or.inr rfl)
+      exact DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_eq_iff.mpr (Or.inr rfl)
     exact localPushInner_eq_of_fiber_preserving_isometry
-      roundThreeCylinderShrinkerMetric cylinderAntipodalQuotientMap
-      cylinderAntipodalQuotientMap_isLocalDiffeomorph Phi hcomp
+      roundThreeCylinderShrinkerMetric DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph Phi hcomp
       cylinderAntipodalDiffeomorph_pullbackMetric y
 
 theorem cylinderDiagonalQuotientMap_metricFiberCompatible :
     metricFiberCompatible roundThreeCylinderShrinkerMetric
-      cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph := by
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph := by
   intro x y hxy
-  rcases cylinderDiagonalQuotientMap_eq_iff.mp hxy with h | h
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp hxy with h | h
   · subst x
     cases hxy
     rfl
   · subst x
-    let Phi := cylinderDiagonalDiffeomorph
-    have hcomp : cylinderDiagonalQuotientMap ∘
+    let Phi := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph
+    have hcomp : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap ∘
         (Phi : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → _) =
-      cylinderDiagonalQuotientMap := by
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap := by
       funext z
-      exact cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
+      exact DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
     exact localPushInner_eq_of_fiber_preserving_isometry
-      roundThreeCylinderShrinkerMetric cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph Phi hcomp
+      roundThreeCylinderShrinkerMetric DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph Phi hcomp
       cylinderDiagonalDiffeomorph_pullbackMetric y
 
 noncomputable def cylinderAntipodalQuotientMetric :
     SmoothRiemannianMetric ((𝓡 2).prod 𝓘(Real, Real))
-      CylinderAntipodalQuotient :=
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient :=
   descendedMetric roundThreeCylinderShrinkerMetric
-    cylinderAntipodalQuotientMap
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph
-    cylinderAntipodalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
     cylinderAntipodalQuotientMap_metricFiberCompatible
 
 noncomputable def cylinderDiagonalQuotientMetric :
     SmoothRiemannianMetric ((𝓡 2).prod 𝓘(Real, Real))
-      CylinderDiagonalQuotient :=
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient :=
   descendedMetric roundThreeCylinderShrinkerMetric
-    cylinderDiagonalQuotientMap
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph
-    cylinderDiagonalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
     cylinderDiagonalQuotientMap_metricFiberCompatible
 
 theorem localPullMetric_cylinderAntipodalQuotientMetric :
     localPullMetric cylinderAntipodalQuotientMetric
-        cylinderAntipodalQuotientMap
-        cylinderAntipodalQuotientMap_isLocalDiffeomorph =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph =
       roundThreeCylinderShrinkerMetric :=
   localPullMetric_descendedMetric roundThreeCylinderShrinkerMetric
-    cylinderAntipodalQuotientMap
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph
-    cylinderAntipodalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
     cylinderAntipodalQuotientMap_metricFiberCompatible
 
 theorem localPullMetric_cylinderDiagonalQuotientMetric :
     localPullMetric cylinderDiagonalQuotientMetric
-        cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
       roundThreeCylinderShrinkerMetric :=
   localPullMetric_descendedMetric roundThreeCylinderShrinkerMetric
-    cylinderDiagonalQuotientMap
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph
-    cylinderDiagonalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
     cylinderDiagonalQuotientMap_metricFiberCompatible
 
 theorem cylinderAntipodalQuotientMetric_complete :
     RiemannianMetricComplete cylinderAntipodalQuotientMetric :=
   RiemannianMetricComplete.of_coveringMap_localPullMetric
     roundThreeCylinderShrinkerMetric cylinderAntipodalQuotientMetric
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph
-    cylinderAntipodalQuotientMap_isCoveringMap
-    cylinderAntipodalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isCoveringMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
     localPullMetric_cylinderAntipodalQuotientMetric
     roundThreeCylinderShrinkerMetric_complete
 
@@ -339,23 +339,23 @@ theorem cylinderDiagonalQuotientMetric_complete :
     RiemannianMetricComplete cylinderDiagonalQuotientMetric :=
   RiemannianMetricComplete.of_coveringMap_localPullMetric
     roundThreeCylinderShrinkerMetric cylinderDiagonalQuotientMetric
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph
-    cylinderDiagonalQuotientMap_isCoveringMap
-    cylinderDiagonalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isCoveringMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
     localPullMetric_cylinderDiagonalQuotientMetric
     roundThreeCylinderShrinkerMetric_complete
 
 theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOrbitRel
     (x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    MulAction.orbitRel cylinderDiagonalGroup _ x y ↔
+    MulAction.orbitRel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup _ x y ↔
       MulAction.orbitRel
         (realProjectiveSpaceAntipodalGroup
           (EuclideanSpace Real (Fin 4)))
         threeSphereAwayFromRealProjectivePuncture
         (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture x)
         (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture y) := by
-  have hsource : MulAction.orbitRel cylinderDiagonalGroup _ x y ↔
-      cylinderDiagonalQuotientMap x = cylinderDiagonalQuotientMap y :=
+  have hsource : MulAction.orbitRel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup _ x y ↔
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap y :=
     ⟨Quotient.sound, Quotient.exact⟩
   have htarget :
       MulAction.orbitRel
@@ -384,13 +384,13 @@ theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOr
           threeSphereAwayFromRealProjectivePuncture) :
             Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) ↔ _
     exact ⟨Quotient.sound, Quotient.exact⟩
-  rw [hsource, htarget, cylinderDiagonalQuotientMap_eq_iff,
+  rw [hsource, htarget, DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff,
     realProjectiveSpaceQuotientMap_eq_iff]
   constructor
   · rintro (rfl | hxy)
     · exact Or.inl rfl
     · right
-      rw [hxy, cylinderDiagonalDiffeomorph_apply]
+      rw [hxy, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
       exact congrArg Subtype.val
         (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture_diagonal y)
   · rintro (hxy | hxy)
@@ -401,26 +401,26 @@ theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOr
       apply twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture.injective
       apply Subtype.ext
       apply Subtype.ext
-      rw [cylinderDiagonalDiffeomorph_apply, cylinderDiagonal_apply,
+      rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply, DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonal_apply,
         twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture_diagonal]
       exact hxy
 
 noncomputable def
     cylinderDiagonalQuotientHomeomorphThreeSphereAwayFromRealProjectivePunctureQuotient :
-    CylinderDiagonalQuotient ≃ₜ
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₜ
       ThreeSphereAwayFromRealProjectivePunctureQuotient :=
   Homeomorph.Quotient.congr
     twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture
     cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOrbitRel
 
 noncomputable def cylinderDiagonalQuotientHomeomorph :
-    CylinderDiagonalQuotient ≃ₜ PuncturedRealProjectiveThreeSpace :=
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₜ PuncturedRealProjectiveThreeSpace :=
   cylinderDiagonalQuotientHomeomorphThreeSphereAwayFromRealProjectivePunctureQuotient.trans
     threeSphereAwayFromRealProjectivePunctureQuotientHomeomorph
 
 theorem cylinderDiagonalQuotientHomeomorph_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    cylinderDiagonalQuotientHomeomorph (cylinderDiagonalQuotientMap x) =
+    cylinderDiagonalQuotientHomeomorph (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x) =
       ⟨realProjectiveSpaceQuotientMap
           ((twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture x :
             threeSphereAwayFromRealProjectivePuncture) :
@@ -432,7 +432,7 @@ theorem cylinderDiagonalQuotientHomeomorph_symm_apply
     (z : threeSphereAwayFromRealProjectivePuncture) :
     cylinderDiagonalQuotientHomeomorph.symm
         ⟨realProjectiveSpaceQuotientMap z.1, z.2⟩ =
-      cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
         (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture.symm z) := by
   apply cylinderDiagonalQuotientHomeomorph.injective
   rw [Homeomorph.apply_symm_apply,
@@ -441,11 +441,11 @@ theorem cylinderDiagonalQuotientHomeomorph_symm_apply
 
 theorem cylinderAntipodalPotential_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
-    (hxy : MulAction.orbitRel cylinderAntipodalGroup _ x y) :
+    (hxy : MulAction.orbitRel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup _ x y) :
     roundThreeCylinderShrinkerPotential x =
       roundThreeCylinderShrinkerPotential y := by
   rcases hxy with ⟨psi, rfl⟩
-  rcases cylinderAntipodalGroup_eq_one_or_generator psi with h | h
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_eq_one_or_generator psi with h | h
   · change roundThreeCylinderShrinkerPotential (psi.1 y) = _
     rw [h]
     rfl
@@ -455,11 +455,11 @@ theorem cylinderAntipodalPotential_respects
 
 theorem cylinderDiagonalPotential_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
-    (hxy : MulAction.orbitRel cylinderDiagonalGroup _ x y) :
+    (hxy : MulAction.orbitRel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup _ x y) :
     roundThreeCylinderShrinkerPotential x =
       roundThreeCylinderShrinkerPotential y := by
   rcases hxy with ⟨psi, rfl⟩
-  rcases cylinderDiagonalGroup_eq_one_or_generator psi with h | h
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_eq_one_or_generator psi with h | h
   · change roundThreeCylinderShrinkerPotential (psi.1 y) = _
     rw [h]
     rfl
@@ -468,34 +468,34 @@ theorem cylinderDiagonalPotential_respects
     exact cylinderDiagonal_potential y
 
 noncomputable def cylinderAntipodalQuotientPotentialFn :
-    CylinderAntipodalQuotient → Real :=
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient → Real :=
   Quotient.lift roundThreeCylinderShrinkerPotential
     (fun _ _ h => cylinderAntipodalPotential_respects h)
 
 noncomputable def cylinderDiagonalQuotientPotentialFn :
-    CylinderDiagonalQuotient → Real :=
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient → Real :=
   Quotient.lift roundThreeCylinderShrinkerPotential
     (fun _ _ h => cylinderDiagonalPotential_respects h)
 
 noncomputable def cylinderAntipodalQuotientPotential :
-    C^∞⟮(𝓡 2).prod 𝓘(Real, Real), CylinderAntipodalQuotient; Real⟯ :=
+    C^∞⟮(𝓡 2).prod 𝓘(Real, Real), DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient; Real⟯ :=
   ⟨cylinderAntipodalQuotientPotentialFn,
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
-      cylinderAntipodalQuotientMap_surjective (by
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective (by
         have heq : cylinderAntipodalQuotientPotentialFn ∘
-            cylinderAntipodalQuotientMap = roundThreeCylinderShrinkerPotential := by
+            DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap = roundThreeCylinderShrinkerPotential := by
           funext x
           rfl
         rw [heq]
         exact roundThreeCylinderShrinkerPotential.contMDiff)⟩
 
 noncomputable def cylinderDiagonalQuotientPotential :
-    C^∞⟮(𝓡 2).prod 𝓘(Real, Real), CylinderDiagonalQuotient; Real⟯ :=
+    C^∞⟮(𝓡 2).prod 𝓘(Real, Real), DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient; Real⟯ :=
   ⟨cylinderDiagonalQuotientPotentialFn,
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
-      cylinderDiagonalQuotientMap_surjective (by
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective (by
         have heq : cylinderDiagonalQuotientPotentialFn ∘
-            cylinderDiagonalQuotientMap = roundThreeCylinderShrinkerPotential := by
+            DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap = roundThreeCylinderShrinkerPotential := by
           funext x
           rfl
         rw [heq]
@@ -503,13 +503,13 @@ noncomputable def cylinderDiagonalQuotientPotential :
 
 theorem cylinderAntipodalQuotientPotential_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    cylinderAntipodalQuotientPotential (cylinderAntipodalQuotientMap x) =
+    cylinderAntipodalQuotientPotential (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap x) =
       roundThreeCylinderShrinkerPotential x :=
   rfl
 
 theorem cylinderDiagonalQuotientPotential_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    cylinderDiagonalQuotientPotential (cylinderDiagonalQuotientMap x) =
+    cylinderDiagonalQuotientPotential (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x) =
       roundThreeCylinderShrinkerPotential x :=
   rfl
 
@@ -523,8 +523,8 @@ theorem normalizedGradientRicciSoliton_cylinderAntipodalQuotient :
   normalizedGradientRicciSoliton_of_surjective_localPullMetric
     normalizedGradientRicciSoliton_roundThreeCylinder
     cylinderAntipodalQuotientMetric_complete
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph
-    cylinderAntipodalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
     localPullMetric_cylinderAntipodalQuotientMetric
     (fun x ↦ (cylinderAntipodalQuotientPotential_apply x).symm)
 
@@ -534,24 +534,24 @@ theorem normalizedGradientRicciSoliton_cylinderDiagonalQuotient :
   normalizedGradientRicciSoliton_of_surjective_localPullMetric
     normalizedGradientRicciSoliton_roundThreeCylinder
     cylinderDiagonalQuotientMetric_complete
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph
-    cylinderDiagonalQuotientMap_surjective
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
     localPullMetric_cylinderDiagonalQuotientMetric
     (fun x ↦ (cylinderDiagonalQuotientPotential_apply x).symm)
 
 theorem cylinderAntipodalToRealProjectivePlaneProduct_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
-    (hxy : MulAction.orbitRel cylinderAntipodalGroup _ x y) :
+    (hxy : MulAction.orbitRel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup _ x y) :
     (realProjectivePlaneQuotientMap x.1, x.2) =
       (realProjectivePlaneQuotientMap y.1, y.2) := by
   rcases hxy with ⟨psi, rfl⟩
-  rcases cylinderAntipodalGroup_eq_one_or_generator psi with hpsi | hpsi
+  rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_eq_one_or_generator psi with hpsi | hpsi
   · change (realProjectivePlaneQuotientMap (psi.1 y).1, (psi.1 y).2) = _
     rw [hpsi]
     rfl
   · change (realProjectivePlaneQuotientMap (psi.1 y).1, (psi.1 y).2) = _
     rw [hpsi]
-    rw [Diffeomorph.coe_toEquiv, cylinderAntipodalDiffeomorph_apply]
+    rw [Diffeomorph.coe_toEquiv, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply]
     apply Prod.ext
     · rw [realProjectivePlaneQuotientMap_eq_iff]
       right
@@ -559,7 +559,7 @@ theorem cylinderAntipodalToRealProjectivePlaneProduct_respects
     · rfl
 
 def cylinderAntipodalToRealProjectivePlaneProduct :
-    CylinderAntipodalQuotient → RealProjectivePlane × Real :=
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient → RealProjectivePlane × Real :=
   Quotient.lift
     (fun x => (realProjectivePlaneQuotientMap x.1, x.2))
     (fun _ _ hxy =>
@@ -569,30 +569,30 @@ theorem realProjectivePlaneProductToCylinderAntipodal_respects
     (s : Real) {x y : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1}
     (hxy : MulAction.orbitRel realProjectivePlaneAntipodalGroup _ x y) :
-    cylinderAntipodalQuotientMap (x, s) =
-      cylinderAntipodalQuotientMap (y, s) := by
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (x, s) =
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (y, s) := by
   have hquotient : realProjectivePlaneQuotientMap x =
       realProjectivePlaneQuotientMap y :=
     Quotient.sound hxy
   rw [realProjectivePlaneQuotientMap_eq_iff] at hquotient
   rcases hquotient with rfl | hxy
   · rfl
-  · rw [cylinderAntipodalQuotientMap_eq_iff]
+  · rw [DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_eq_iff]
     right
-    rw [cylinderAntipodalDiffeomorph_apply]
+    rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply]
     apply Prod.ext
     · exact Subtype.ext hxy
     · rfl
 
 def realProjectivePlaneProductToCylinderAntipodal :
-    RealProjectivePlane × Real → CylinderAntipodalQuotient :=
+    RealProjectivePlane × Real → DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient :=
   fun q => Quotient.lift
-    (fun x => cylinderAntipodalQuotientMap (x, q.2))
+    (fun x => DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (x, q.2))
     (fun _ _ hxy =>
       realProjectivePlaneProductToCylinderAntipodal_respects q.2 hxy) q.1
 
 noncomputable def cylinderAntipodalQuotientEquivRealProjectivePlaneProd :
-    CylinderAntipodalQuotient ≃ RealProjectivePlane × Real where
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient ≃ RealProjectivePlane × Real where
   toFun := cylinderAntipodalToRealProjectivePlaneProduct
   invFun := realProjectivePlaneProductToCylinderAntipodal
   left_inv q := by
@@ -624,7 +624,7 @@ theorem realProjectivePlaneProductToCylinderAntipodal_continuous :
   rfl
 
 noncomputable def cylinderAntipodalQuotientHomeomorph :
-    CylinderAntipodalQuotient ≃ₜ RealProjectivePlane × Real where
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient ≃ₜ RealProjectivePlane × Real where
   toEquiv := cylinderAntipodalQuotientEquivRealProjectivePlaneProd
   continuous_toFun :=
     cylinderAntipodalToRealProjectivePlaneProduct_continuous
@@ -634,7 +634,7 @@ noncomputable def cylinderAntipodalQuotientHomeomorph :
 theorem cylinderAntipodalQuotientHomeomorph_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     cylinderAntipodalQuotientHomeomorph
-        (cylinderAntipodalQuotientMap x) =
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap x) =
       (realProjectivePlaneQuotientMap x.1, x.2) :=
   rfl
 
@@ -642,7 +642,7 @@ theorem cylinderAntipodalQuotientHomeomorph_symm_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real) :
     cylinderAntipodalQuotientHomeomorph.symm
         (realProjectivePlaneQuotientMap x, s) =
-      cylinderAntipodalQuotientMap (x, s) :=
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (x, s) :=
   rfl
 
 theorem noncompactSpace_orbitRelQuotient_of_roundThreeCylinderShrinkerPotential_invariant
@@ -672,7 +672,7 @@ def roundThreeCylinderSolitonAutomorphism
         ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
           Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real,
     Phi.toEquiv = psi ∧
-      Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Phi =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Phi =
         roundThreeCylinderShrinkerMetric ∧
       ∀ x, roundThreeCylinderShrinkerPotential (Phi x) =
         roundThreeCylinderShrinkerPotential x
@@ -695,7 +695,7 @@ private theorem roundTwoSphereDiffeomorph_action_apply_cases
     (G : Type*) [Group G]
     (phi : G → (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1
       ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1))
-    (hmetric : ∀ g, Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric (phi g) =
+    (hmetric : ∀ g, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric (phi g) =
       roundTwoSphereShrinkerMetric)
     (hone : ∀ x, phi 1 x = x)
     (hmul : ∀ g d x, phi (g * d) x = phi g (phi d x))
@@ -710,7 +710,7 @@ private theorem roundTwoSphereDiffeomorph_action_apply_cases
     (E := EuclideanSpace Real (Fin 3)) (n := 2)
     phi (by norm_num) hone hmul (by
       intro g x v w
-      have h := Diffeomorph.pullbackMetric_inner
+      have h := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
         roundTwoSphereShrinkerMetric (phi g) x v w
       rw [hmetric g] at h
       simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
@@ -720,7 +720,7 @@ private theorem roundTwoSphereDiffeomorph_action_apply_cases
         h)
   have hfree' : ∀ (g : G)
       (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1),
-      sphereDiffeo (n := 2) (rho g) x = x → g = 1 := by
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho g) x = x → g = 1 := by
     intro g x hx
     apply hfree g x
     rw [← hrho g]
@@ -743,7 +743,7 @@ private theorem roundThreeCylinderDiffeomorph_apply_cases
         Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (hpotential : ∀ x, roundThreeCylinderShrinkerPotential (Phi x) =
       roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Phi =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Phi =
       roundThreeCylinderShrinkerMetric) :
     (∀ x, Phi x = (roundThreeCylinderCentralSliceDiffeomorph Phi hpotential x.1, x.2)) ∨
       (∀ x, Phi x = (roundThreeCylinderCentralSliceDiffeomorph Phi hpotential x.1, -x.2)) := by
@@ -770,8 +770,8 @@ private theorem roundThreeCylinderSolitonAutomorphism_mem_cases
       gamma.1 x = x → gamma = 1)
     (gamma : Gamma) :
     gamma.1 = 1 ∨
-      gamma.1 = cylinderAntipodalDiffeomorph.toEquiv ∨
-      gamma.1 = cylinderDiagonalDiffeomorph.toEquiv := by
+      gamma.1 = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv ∨
+      gamma.1 = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv := by
   classical
   choose Phi hPhiEquiv hPhiMetric hPhiPotential using hsoliton
   have hPhiApply (g : Gamma) (x : Metric.sphere
@@ -818,14 +818,14 @@ private theorem roundThreeCylinderSolitonAutomorphism_mem_cases
     · right; left
       apply Equiv.ext
       intro x
-      change gamma.1 x = cylinderAntipodalDiffeomorph x
-      rw [← hPhiApply gamma x, hnormal x, cylinderAntipodalDiffeomorph_apply]
+      change gamma.1 x = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x
+      rw [← hPhiApply gamma x, hnormal x, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply]
       exact Prod.ext (hantipodal x.1) rfl
     · right; right
       apply Equiv.ext
       intro x
-      change gamma.1 x = cylinderDiagonalDiffeomorph x
-      rw [← hPhiApply gamma x, hnormal x, cylinderDiagonalDiffeomorph_apply]
+      change gamma.1 x = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x
+      rw [← hPhiApply gamma x, hnormal x, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
       exact Prod.ext (hantipodal x.1) rfl
 
 theorem roundThreeCylinderSolitonAutomorphism_subgroup_eq_bot_or_antipodal_or_diagonal
@@ -836,81 +836,81 @@ theorem roundThreeCylinderSolitonAutomorphism_subgroup_eq_bot_or_antipodal_or_di
     (hfree : ∀ (gamma : Gamma)
       (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real),
       gamma.1 x = x → gamma = 1) :
-    Gamma = ⊥ ∨ Gamma = cylinderAntipodalGroup ∨
-      Gamma = cylinderDiagonalGroup := by
+    Gamma = ⊥ ∨ Gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∨
+      Gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup := by
   classical
-  have hnotBoth : ∀ (ha : cylinderAntipodalDiffeomorph.toEquiv ∈ Gamma)
-      (hd : cylinderDiagonalDiffeomorph.toEquiv ∈ Gamma), False := by
+  have hnotBoth : ∀ (ha : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv ∈ Gamma)
+      (hd : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv ∈ Gamma), False := by
     intro ha hd
-    let ga : Gamma := ⟨cylinderAntipodalDiffeomorph.toEquiv, ha⟩
-    let gd : Gamma := ⟨cylinderDiagonalDiffeomorph.toEquiv, hd⟩
+    let ga : Gamma := ⟨DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv, ha⟩
+    let gd : Gamma := ⟨DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv, hd⟩
     let y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 :=
       ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
     have hfix : (ga * gd).1 (y, 0) = (y, 0) := by
       change ga.1 (gd.1 (y, 0)) = (y, 0)
-      change cylinderAntipodalDiffeomorph.toEquiv
-          (cylinderDiagonalDiffeomorph.toEquiv (y, 0)) = (y, 0)
+      change DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv (y, 0)) = (y, 0)
       rw [Diffeomorph.coe_toEquiv, Diffeomorph.coe_toEquiv,
-        cylinderDiagonalDiffeomorph_apply, cylinderAntipodalDiffeomorph_apply]
-      simp [cylinderAntipodal, cylinderDiagonal]
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply]
+      simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodal, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonal]
     have hprod : ga * gd = 1 := hfree (ga * gd) (y, 0) hfix
     have hact := congrArg (fun gamma : Gamma => gamma.1 (y, 1)) hprod
     change ga.1 (gd.1 (y, 1)) = (y, 1) at hact
-    change cylinderAntipodalDiffeomorph.toEquiv
-        (cylinderDiagonalDiffeomorph.toEquiv (y, 1)) = (y, 1) at hact
+    change DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv (y, 1)) = (y, 1) at hact
     rw [Diffeomorph.coe_toEquiv, Diffeomorph.coe_toEquiv,
-      cylinderDiagonalDiffeomorph_apply, cylinderAntipodalDiffeomorph_apply] at hact
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply] at hact
     have hsnd := congrArg Prod.snd hact
-    simp [cylinderAntipodal, cylinderDiagonal] at hsnd
+    simp [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodal, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonal] at hsnd
     norm_num at hsnd
   by_cases ha : ∃ gamma : Gamma,
-      gamma.1 = cylinderAntipodalDiffeomorph.toEquiv
+      gamma.1 = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv
   · obtain ⟨gammaA, hgammaA⟩ := ha
-    have ha_mem : cylinderAntipodalDiffeomorph.toEquiv ∈ Gamma := by
+    have ha_mem : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv ∈ Gamma := by
       simpa [hgammaA] using gammaA.property
     have hnotD : ∀ gamma : Gamma,
-        gamma.1 ≠ cylinderDiagonalDiffeomorph.toEquiv := by
+        gamma.1 ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv := by
       intro gamma hgamma
       apply hnotBoth ha_mem
       simpa [hgamma] using gamma.property
     right; left
     apply le_antisymm
     · intro gamma hgamma
-      change gamma ∈ Subgroup.zpowers cylinderAntipodalDiffeomorph.toEquiv
+      change gamma ∈ Subgroup.zpowers DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv
       rcases roundThreeCylinderSolitonAutomorphism_mem_cases
         Gamma hsoliton hfree ⟨gamma, hgamma⟩ with h1 | ha' | hd'
       · change gamma = 1 at h1
         rw [h1]
         exact Subgroup.one_mem _
-      · change gamma = cylinderAntipodalDiffeomorph.toEquiv at ha'
+      · change gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv at ha'
         rw [ha']
         exact Subgroup.mem_zpowers _
       · exact (hnotD ⟨gamma, hgamma⟩ hd').elim
-    · change Subgroup.zpowers cylinderAntipodalDiffeomorph.toEquiv ≤ Gamma
+    · change Subgroup.zpowers DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv ≤ Gamma
       exact Subgroup.zpowers_le.mpr ha_mem
   · by_cases hd : ∃ gamma : Gamma,
-        gamma.1 = cylinderDiagonalDiffeomorph.toEquiv
+        gamma.1 = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv
     · obtain ⟨gammaD, hgammaD⟩ := hd
-      have hd_mem : cylinderDiagonalDiffeomorph.toEquiv ∈ Gamma := by
+      have hd_mem : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv ∈ Gamma := by
         simpa [hgammaD] using gammaD.property
       have hnotA : ∀ gamma : Gamma,
-          gamma.1 ≠ cylinderAntipodalDiffeomorph.toEquiv := by
+          gamma.1 ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.toEquiv := by
         intro gamma hgamma
         exact ha ⟨gamma, hgamma⟩
       right; right
       apply le_antisymm
       · intro gamma hgamma
-        change gamma ∈ Subgroup.zpowers cylinderDiagonalDiffeomorph.toEquiv
+        change gamma ∈ Subgroup.zpowers DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv
         rcases roundThreeCylinderSolitonAutomorphism_mem_cases
           Gamma hsoliton hfree ⟨gamma, hgamma⟩ with h1 | ha' | hd'
         · change gamma = 1 at h1
           rw [h1]
           exact Subgroup.one_mem _
         · exact (hnotA ⟨gamma, hgamma⟩ ha').elim
-        · change gamma = cylinderDiagonalDiffeomorph.toEquiv at hd'
+        · change gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv at hd'
           rw [hd']
           exact Subgroup.mem_zpowers _
-      · change Subgroup.zpowers cylinderDiagonalDiffeomorph.toEquiv ≤ Gamma
+      · change Subgroup.zpowers DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph.toEquiv ≤ Gamma
         exact Subgroup.zpowers_le.mpr hd_mem
     · left
       apply (Subgroup.eq_bot_iff_forall Gamma).mpr
@@ -930,23 +930,23 @@ theorem roundThreeCylinderSolitonAutomorphism_subgroup_eq_trichotomy
     (hfree : ∀ (gamma : Gamma)
       (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real),
       gamma.1 x = x → gamma = 1) :
-    (Gamma = ⊥ ∧ Gamma ≠ cylinderAntipodalGroup ∧
-      Gamma ≠ cylinderDiagonalGroup) ∨
-    (Gamma = cylinderAntipodalGroup ∧ Gamma ≠ ⊥ ∧
-      Gamma ≠ cylinderDiagonalGroup) ∨
-    (Gamma = cylinderDiagonalGroup ∧ Gamma ≠ ⊥ ∧
-      Gamma ≠ cylinderAntipodalGroup) := by
+    (Gamma = ⊥ ∧ Gamma ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
+      Gamma ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) ∨
+    (Gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧ Gamma ≠ ⊥ ∧
+      Gamma ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) ∨
+    (Gamma = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧ Gamma ≠ ⊥ ∧
+      Gamma ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup) := by
   rcases
       roundThreeCylinderSolitonAutomorphism_subgroup_eq_bot_or_antipodal_or_diagonal
         Gamma hsoliton hfree with hGamma | hGamma | hGamma
   · subst Gamma
-    exact Or.inl ⟨rfl, cylinderAntipodalGroup_ne_bot.symm,
-      cylinderDiagonalGroup_ne_bot.symm⟩
+    exact Or.inl ⟨rfl, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_ne_bot.symm,
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_ne_bot.symm⟩
   · subst Gamma
-    exact Or.inr (Or.inl ⟨rfl, cylinderAntipodalGroup_ne_bot,
-      cylinderAntipodalGroup_ne_cylinderDiagonalGroup⟩)
+    exact Or.inr (Or.inl ⟨rfl, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_ne_bot,
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_ne_cylinderDiagonalGroup⟩)
   · subst Gamma
-    exact Or.inr (Or.inr ⟨rfl, cylinderDiagonalGroup_ne_bot,
-      cylinderAntipodalGroup_ne_cylinderDiagonalGroup.symm⟩)
+    exact Or.inr (Or.inr ⟨rfl, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_ne_bot,
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_ne_cylinderDiagonalGroup.symm⟩)
 
 end DifferentialGeometry.Geometry

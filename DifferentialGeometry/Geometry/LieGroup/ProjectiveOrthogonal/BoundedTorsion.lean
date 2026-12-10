@@ -12,12 +12,12 @@ public section
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.BoundedTorsion
 
-open HyperbolicAction
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 variable {n : ℕ}
 
@@ -46,7 +46,7 @@ theorem exists_po_nhds_pow_eq_one (hn : 1 ≤ n) (k : ℕ) (hk : 0 < k) :
       (QuotientGroup.eq_one_iff (A ^ k)).mp hq
     have hpow : matOf A ^ (k * 2) = 1 := by
       rw [pow_mul, ← matOf_pow]
-      rcases DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_coe_eq hn hcenter with h | h
+      rcases DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_coe_eq hn hcenter with h | h
       · change matOf (A ^ k) = 1 at h
         rw [h, one_pow]
       · change matOf (A ^ k) = -1 at h

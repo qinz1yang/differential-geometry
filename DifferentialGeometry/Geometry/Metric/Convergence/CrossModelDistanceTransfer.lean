@@ -9,11 +9,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 section ThreeDimensional
@@ -22,34 +21,34 @@ universe u v
 
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_metricDistance_transfer [T2Space M] [T2Space N]
-    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (p : N) {R eps rho : ℝ}
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞) (p : N) {R eps rho : ℝ}
     (hR : 0 < R) (heps0 : 0 ≤ eps) (heps1 : eps < 1) (hrho : 0 ≤ rho)
     (hcpt : IsCompact (riemannianClosedBallOf h p R))
     (hsource : riemannianClosedBallOf h p R ⊆ F.source)
-    (hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    (hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       (1 - eps) * h.inner y v v ≤
-          g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v) ∧
-        g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v) ≤
+          g.inner (F y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v) ∧
+        g.inner (F y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v) ≤
           (1 + eps) * h.inner y v v)
     (hroom : Real.sqrt (1 + eps) * (3 * rho) < Real.sqrt (1 - eps) * R) :
     ∀ a ∈ riemannianClosedBallOf h p rho, ∀ b ∈ riemannianClosedBallOf h p rho,
-      Real.sqrt (1 - eps) * metricDistance h a b ≤ metricDistance g (F a) (F b) ∧
-        metricDistance g (F a) (F b) ≤ Real.sqrt (1 + eps) * metricDistance h a b :=
+      Real.sqrt (1 - eps) * Neck.metricDistance h a b ≤ Neck.metricDistance g (F a) (F b) ∧
+        Neck.metricDistance g (F a) (F b) ≤ Real.sqrt (1 + eps) * Neck.metricDistance h a b :=
   Geometry.Comparison.crossModel_toReal_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
-    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) {U : Set N} {order : ℕ} {eps : ℝ}
-    (cmp : MetricComparisonOn (fun _ => h) (fun _ => g) (F : N → M) U {0} order eps)
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞) {U : Set N} {order : ℕ} {eps : ℝ}
+    (cmp : Neck.MetricComparisonOn (fun _ => h) (fun _ => g) (F : N → M) U {0} order eps)
     (p : N) {R rho : ℝ}
     (hR : 0 < R) (heps0 : 0 ≤ eps) (heps1 : eps < 1) (hrho : 0 ≤ rho)
     (hcpt : IsCompact (riemannianClosedBallOf h p R))
@@ -57,16 +56,16 @@ theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
     (hsource : riemannianClosedBallOf h p R ⊆ F.source)
     (hroom : Real.sqrt (1 + eps) * (3 * rho) < Real.sqrt (1 - eps) * R) :
     ∀ a ∈ riemannianClosedBallOf h p rho, ∀ b ∈ riemannianClosedBallOf h p rho,
-      ENNReal.ofReal (Real.sqrt (1 - eps)) * riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) h a b ≤
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g (F a) (F b) ∧
-        riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g (F a) (F b) ≤
-          ENNReal.ofReal (Real.sqrt (1 + eps)) * riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) h a b := by
-  have hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      ENNReal.ofReal (Real.sqrt (1 - eps)) * riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h a b ≤
+          riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g (F a) (F b) ∧
+        riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g (F a) (F b) ≤
+          ENNReal.ofReal (Real.sqrt (1 + eps)) * riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h a b := by
+  have hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       (1 - eps) * h.inner y v v ≤
-          g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v) ∧
-        g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : N → M) y v) ≤
+          g.inner (F y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v) ∧
+        g.inner (F y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : N → M) y v) ≤
           (1 + eps) * h.inner y v v := by
     intro y hy v
     have hyU : y ∈ U := hball hy
@@ -114,6 +113,6 @@ theorem crossModel_room_of_length_scale_bound {eps Lplus : ℝ}
   rw [hLHS, div_lt_iff₀ hLm, hRHS]
   nlinarith [hA, hB1, hB2, hL]
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

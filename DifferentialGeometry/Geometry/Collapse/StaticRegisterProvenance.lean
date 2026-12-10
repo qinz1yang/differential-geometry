@@ -18,9 +18,8 @@ noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -137,7 +136,7 @@ theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.nonempty_orien
     Nonempty (ManifoldOrientation (𝓡 3) M.X 3) := by
   have hdim : Module.finrank ℝ E3 = 3 := by simp
   let o₁ : ManifoldOrientation W.model W.Carrier (Module.finrank ℝ E3) :=
-    ConnectedSum.SeamOrientation.reindexManifoldOrientation W.model (finCongr hdim.symm) W.orientation
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation W.model (finCongr hdim.symm) W.orientation
   let so := DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation
     W.model o₁
   let so' := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation (𝓡 3) W.model M.ψ
@@ -145,7 +144,7 @@ theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.nonempty_orien
   obtain ⟨O, -⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
       (𝓡 3) so'
-  exact ⟨ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr hdim) O⟩
+  exact ⟨DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3) (finCongr hdim) O⟩
 
 theorem exists_closedModel_sequence (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -153,12 +152,12 @@ theorem exists_closedModel_sequence (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → 
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m),
       (∀ m (p : (M m).X), ENNReal.ofReal (((m : ℝ) + 2) *
-          firstVolumeScale (M m).gX p ((m : ℝ) + 2)⁻¹) ≤ curvatureRadius (M m).gX p) ∧
+          Comparison.Volume.firstVolumeScale (M m).gX p ((m : ℝ) + 2)⁻¹) ≤ CurvatureRadius.curvatureRadius (M m).gX p) ∧
       (∀ m (p : (M m).X) v, 0 < v → v < 4 * Real.pi / 3 → ((m : ℝ) + 2)⁻¹ ≤ v →
         ∀ C, 0 < C → C < (m : ℝ) + 2 → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (M m).gX p (C * firstVolumeScale (M m).gX p v),
+        ∀ y ∈ riemannianBallOf (M m).gX p (C * Comparison.Volume.firstVolumeScale (M m).gX p v),
           curvatureDerivativeNorm (M m).gX k y ≤
-            boundaryDerivativeConstant A K C v * (firstVolumeScale (M m).gX p v ^ (k + 2))⁻¹) ∧
+            boundaryDerivativeConstant A K C v * (Comparison.Volume.firstVolumeScale (M m).gX p v ^ (k + 2))⁻¹) ∧
       ∀ m, Nonempty (ManifoldOrientation (𝓡 3) (M m).X 3) := by
   let M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m) := fun m =>
     Classical.choice (Boundary.nonempty_closedModel (Wseq m) (gseq m) (hf m))
@@ -180,7 +179,7 @@ noncomputable section
 
 open Set Function Filter
 open scoped Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -259,7 +258,7 @@ def boundaryThresholds (K : ℕ) : BoundaryThresholdsWithDetailedErrors (boundar
       threeSplittingExclusionBound := threeSplittingExclusionThreshold.{0, 0}
       threeSplittingExclusionBound_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-      I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }
+      I₁_pos := Comparison.Volume.sectionalThree_hyperbolic_integral_pos }
   cuspUp := fun _ _ _ _ _ => 1
   cuspUp_pos := fun _ _ _ _ _ => one_pos
   cuspRadii := fun _ _ _ _ _ _ => 0

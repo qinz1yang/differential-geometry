@@ -12,12 +12,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace Covering.GoodCovering
 namespace OrderedNet
 
-open Metric Set
-open scoped Bundle _root_.Manifold ContDiff
+open _root_.Metric Set
+open scoped _root_.Bundle _root_.Manifold ContDiff
 
 variable {M : Type*} [MetricSpace M] [ProperSpace M]
 
@@ -33,18 +33,18 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH'} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u', uE', uH'} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u', uE', uH'} (I := I)}
 
-noncomputable def orderedNet (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
+noncomputable def orderedNet (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
     List ((X.obj k).M) :=
   letI : MetricSpace (X.obj k).M := (P k).ms
   haveI : ProperSpace (X.obj k).M := (P k).proper
   Metric.OrderedNet.netList (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
 omit [CompleteSpace E] in
-theorem ProperMetricOn.dist_eq (hd : InjectivityRadiusDecay (I := I) X)
-    (hre : hd.RealizesDistance) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X)
+    (hre : hd.RealizesDistance) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
     (k : Nat) (x y : (X.obj k).M) :
     (letI : MetricSpace (X.obj k).M := (P k).ms
      dist x y) = hd.dist k x y := by
@@ -56,9 +56,9 @@ theorem ProperMetricOn.dist_eq (hd : InjectivityRadiusDecay (I := I) X)
      dist_nonneg) (hre.dist_nonneg k x y)).mp h2
 
 omit [CompleteSpace E] in
-theorem packingBound_pack (hd : InjectivityRadiusDecay (I := I) X)
+theorem packingBound_pack (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X)
     (hre : hd.RealizesDistance) {D : Real} (pb : hd.PackingBound D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) :
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (k : Nat) :
     letI : MetricSpace (X.obj k).M := (P k).ms
     ∀ (r : Real) (J : Finset ((X.obj k).M)),
       (∀ x ∈ J, dist x (X.obj k).basepoint ≤ r) →
@@ -66,12 +66,12 @@ theorem packingBound_pack (hd : InjectivityRadiusDecay (I := I) X)
   let : MetricSpace (X.obj k).M := (P k).ms
   intro r J hJr hJsep
   refine pb.card_le k r J (fun x hx => ?_) (fun x hx y hy hxy => ?_)
-  · rw [← ProperMetricOn.dist_eq hd hre P k]
+  · rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P k]
     exact hJr x hx
-  · rw [← ProperMetricOn.dist_eq hd hre P k]
+  · rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P k]
     exact hJsep x hx y hy hxy
 
 end SeqInstantiation
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Covering.GoodCovering
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

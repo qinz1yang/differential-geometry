@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators Bundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,7 +24,7 @@ def iteratedArcDeriv (σ : ℝ → ℝ) (m : ℕ) (f : ℝ → ℝ) : ℝ → �
 def iteratedCovDerivAlong (g : SmoothRiemannianMetric I M) (c : ℝ → M)
     (σ : ℝ → ℝ) (m : ℕ) (V : ∀ x, TangentSpace I (c x)) :
     ∀ x, TangentSpace I (c x) :=
-  ((fun V x => (σ x)⁻¹ • covDerivAlong g c V x)^[m]) V
+  ((fun V x => (σ x)⁻¹ • Derivative.CovariantDerivativeAlong.covDerivAlong g c V x)^[m]) V
 
 theorem contDiff_iteratedArcDeriv {σ : ℝ → ℝ} (hσ : ContDiff ℝ ∞ σ)
     (hσ0 : ∀ x, σ x ≠ 0) {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (m : ℕ) :
@@ -49,8 +49,8 @@ theorem contMDiff_iteratedCovDerivAlong (g : SmoothRiemannianMetric I M)
       exact (hσ.inv hσ0).contMDiff.smul_bundle
         (contMDiff_covDerivAlong g ih (m := (⊤ : ℕ∞)) (by simp))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
     {c : ℝ → M} {V W : ∀ x, TangentSpace I (c x)} {x : ℝ}
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -58,8 +58,8 @@ private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun y => (⟨c y, W y⟩ : TangentBundle I M))) :
     deriv (fun y => g.inner (c y) (V y) (W y)) x =
-      g.inner (c x) (covDerivAlong g c V x) (W x) +
-        g.inner (c x) (V x) (covDerivAlong g c W x) := by
+      g.inner (c x) (Derivative.CovariantDerivativeAlong.covDerivAlong g c V x) (W x) +
+        g.inner (c x) (V x) (Derivative.CovariantDerivativeAlong.covDerivAlong g c W x) := by
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hmetric : @_root_.CovariantDerivative.IsMetricCompatible E _ _ H _ I M
       inferInstance inferInstance E inferInstance inferInstance (TangentSpace I)
@@ -201,14 +201,14 @@ theorem iterated_covDerivAlong_smul (g : SmoothRiemannianMetric I M)
         (fun y => (⟨c y, ((m.choose i : ℝ) * aj i y) • Vj (m - i) y⟩ :
           TangentBundle I M)) :=
       ((contDiff_const.mul (has i)).contMDiff).smul_bundle (hVs (m - i))
-    have hsum := covDerivAlong_sum (g) c (Finset.range (m + 1))
+    have hsum := Derivative.covDerivAlong_sum (g) c (Finset.range (m + 1))
       (fun i y => ((m.choose i : ℝ) * aj i y) • Vj (m - i) y) x
-      (fun i _ => chartRep_diff (I := I) c _ (hprod i) x)
+      (fun i _ => Derivative.chartRep_diff (I := I) c _ (hprod i) x)
     rw [show iteratedCovDerivAlong g c σ (m + 1) (fun y => a y • V y) =
-      (fun x => (σ x)⁻¹ • covDerivAlong g c
+      (fun x => (σ x)⁻¹ • Derivative.CovariantDerivativeAlong.covDerivAlong g c
         (iteratedCovDerivAlong g c σ m (fun y => a y • V y)) x) by
         simp only [iteratedCovDerivAlong, Function.iterate_succ_apply']]
-    change (σ x)⁻¹ • covDerivAlong g c
+    change (σ x)⁻¹ • Derivative.CovariantDerivativeAlong.covDerivAlong g c
       (fun y => iteratedCovDerivAlong g c σ m (fun z => a z • V z) y) x = _
     rw [funext ih, hsum, Finset.smul_sum]
     calc
@@ -216,9 +216,9 @@ theorem iterated_covDerivAlong_smul (g : SmoothRiemannianMetric I M)
           (aj (i + 1) x • Vj (m - i) x + aj i x • Vj (m - i + 1) x) := by
         apply Finset.sum_congr rfl
         intro i hi
-        rw [covDerivAlong_smulFun (g) c
+        rw [Derivative.covDerivAlong_smulFun (g) c
           (fun y => (m.choose i : ℝ) * aj i y) (fun y => Vj (m - i) y) x
-          (hcoeff i) (chartRep_diff (I := I) c _ (hVs (m - i)) x),
+          (hcoeff i) (Derivative.chartRep_diff (I := I) c _ (hVs (m - i)) x),
           deriv_const_mul_field]
         have hasucc : aj (i + 1) = iteratedArcDeriv σ 1 (aj i) := by
           simp only [aj, iteratedArcDeriv, Function.iterate_succ_apply',
@@ -240,4 +240,4 @@ theorem iterated_covDerivAlong_smul (g : SmoothRiemannianMetric I M)
         rw [show m + 1 - i = m - i + 1 by omega]
         module
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport

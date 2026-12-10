@@ -14,19 +14,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.riemannianBallOf_scaleMetric_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (scaleMetric_restrictOpenOfSubset comp_inclusion_eq_of_backward_maps mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq)
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt_le_of_curvDerivNormSq_zero_le)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt)
 
@@ -48,7 +50,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hseed : ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
           ((H n).stageMetric ((H n).activeStage (t n)) (t n))
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (r₀ / Real.sqrt (R n))))
@@ -57,20 +59,20 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
         ((H n).activeStage_mono hvt) x,
       ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
         (H n).isParabolicallyRmControlledBall v
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'')
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
         ((H n).activeStage_mono hvt) x,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v)
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
@@ -78,18 +80,18 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))
           (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))))) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) ∧
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) ∧
         (∀ s ∈ Icc (-τ k) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -99,7 +101,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
           (a : ℝ) = t n - τ k / R n ∧
           ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
               W k n → ((H n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -119,20 +121,20 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
           r ≤ ρnc n * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       (∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop,
         ∀ σ ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
         ∀ σ' ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ z : W k n,
           (z : (X.obj n).M) ∈
             riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-          ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
+          ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
       (∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, ∀ x : W k n,
         metricScalarAt (h k n s) x ≤ B) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
-        ∀ (x : W k n) (u : TangentSpace ThreeModel x),
+        ∀ (x : W k n) (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n s) x (metricAlgebraicCurvatureTensorAt (h k n s) x)
@@ -142,14 +144,14 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
           Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       ∃ (f : ℕ → ℕ), StrictMono f ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X P f),
-          (∃ C : MetricConvergenceData F,
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+          (∃ C : Convergence.MetricConvergenceData F,
             ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
           MetricComplete P ∧ ConnectedSpace P.M ∧
           (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -161,13 +163,13 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
             (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) ∧
             ∃ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
               (hφ : ∀ k j (hj : N k ≤ j),
-                IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)),
+                IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k j hj)),
               (∀ k j (hj : N k ≤ j) (z : V k), ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) =
                 F.map j z) ∧
-              ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric ThreeModel (V k),
+              ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (V k),
                 (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
                 (∀ k, IsSolutionOn ({ metric := Gloc k } :
-                  SolutionFamily (I := ThreeModel) (M := V k)) (RealTimeInterval.closed (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0
+                  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V k)) (Analysis.TimeInterval.RealTimeInterval.closed (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0
                       (neg_nonpos.mpr (mul_pos (by positivity) (hτ k)).le))) ∧
                 (∀ k l, ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
                   s ∈ Icc (-(((l + 1 : ℕ) : ℝ) / ((l + 2 : ℕ) : ℝ) * τ l)) 0 →
@@ -177,7 +179,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
                   ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
                       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
-                        metricDerivNormSupOn K p
+                        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                           (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           (Gloc k s) (P.metric.restrictOpen (V k)) < η := by
   intro X
@@ -190,7 +192,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
   have hcτ (k : ℕ) : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k < τ k := by
     exact (mul_lt_mul_of_pos_right (hβ1 k) (hτ k)).trans_eq (one_mul _)
   choose K hK0 hKev using htraced
-  have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric ThreeModel Wk),
+  have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Wk),
       (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) (τ k / R n)
           (K k * R n) →
         ObservedHistory.isScaledSurvivorData (H n) (t n) (y n) (R n)
@@ -232,7 +234,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     filter_upwards [hsurv k] with n hn
     exact hsubW k n hn (by push_cast; linarith only [])
   have hsolτ : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) := by
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) := by
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 (τ k) (hτ k).le le_rfl
@@ -247,7 +249,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
       (hr : r + r₀ < ((k + 3 : ℕ) : ℝ)) :
       IsCompact (riemannianClosedBallOf (h k n 0) x r₀) := by
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     rw [hn.2.2.1]
     apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
     exact (riemannianClosedBallOf_subset_of_add_radius_le _ hr0 hr₀ le_rfl hx).trans
@@ -268,7 +270,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
       ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
     have hq' := hp q hqθ j ((H n).activeStage_mem v)
-    let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
+    let tr0 : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
         ((H n).activeStage_mono hat) x.val :=
       { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
         endpoint_eq := hls x
@@ -293,18 +295,18 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     exact hpull
   have hlowW : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ (x : W k n)
-        (u : TangentSpace ThreeModel x),
+        (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u := by
     intro k
     set c := ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k with hcdef
     have hc0 : 0 < c := hc k
     filter_upwards [hsurv k, Analysis.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
-      hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * c))
+      hRlim ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * c))
       (one_div_pos.mpr (by linarith only [hc0])), hpinchW k] with n hn hδ hpw s hs x u
     have hsk : -τ k < s := lt_of_lt_of_le (neg_lt_neg (hcτ k)) hs.1
-    let S : SolutionFamily (I := ThreeModel) (M := W k n) :=
+    let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n) :=
       { metric := h k n }
-    have hS : IsSolutionOn S (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) := hn.2.1 (τ k) (hτ k).le le_rfl
+    have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) := hn.2.1 (τ k) (hτ k).le le_rfl
     have hRic : ∀ q ∈ Ioo s 0, -(1 / c) * (S.metric q).inner x u u ≤
         S.ricciAt q x (vec2 u u) := by
       intro q hq
@@ -340,17 +342,17 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (((k + 2 : ℕ) : ℝ) + 1 / 4) →
-        curvDerivNorm m (h k n s) x ≤ Bj k m := by
+        CurvatureOperator.Derivatives.curvDerivNorm m (h k n s) x ≤ Bj k m := by
     filter_upwards [hsurv k, hlowW k] with n hn hlow m s hs x hx
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     exact hBj k (h k n) (hn.2.1 (τ k) (hτ k).le le_rfl) (hn.2.2.2.1) hlow x
       (hcptW k n hn x (by norm_num) (by positivity) hx (by push_cast; linarith only [])) m s hs
   have hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
-        curvDerivNorm m (h k n s) x ≤ B := by
+        CurvatureOperator.Derivatives.curvDerivNorm m (h k n s) x ≤ B := by
     intro k m
     refine ⟨Bj k m, hBj0 k m, ?_⟩
     filter_upwards [hjetsAt k] with n hn s hs x hx
@@ -390,30 +392,30 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
       ∀ σ' ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ z : W k n,
         (z : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-        ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'| := by
+        ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'| := by
     intro k p
     obtain ⟨L, -, hL⟩ :=
       exists_metricDerivNorm_terminal_reference_time_lipschitz_of_curvature_jets.{u}
-        (I := ThreeModel) p (hc k) (hcτ k) (Bj k)
+        (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p (hc k) (hcτ k) (Bj k)
     refine ⟨L, ?_⟩
     filter_upwards [hsurv k, hjetsAt k] with n hn hjn σ hσ σ' hσ' z hz a ha
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     have hopen : IsOpen (riemannianBallOf (X.obj n).metric (X.obj n).basepoint
         (((k + 2 : ℕ) : ℝ) + 1 / 4)) :=
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
     let U : Opens (W k n) := ⟨Subtype.val ⁻¹' riemannianBallOf (X.obj n).metric
       (X.obj n).basepoint (((k + 2 : ℕ) : ℝ) + 1 / 4), hopen.preimage continuous_subtype_val⟩
     let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
-    have hS : IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel)
-        (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) :=
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
+    have hS : IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) :=
       hn.2.1 (τ k) (hτ k).le le_rfl
-    have hSU := isSolutionOn_restrictOpen _ hS U
+    have hSU := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen _ hS U
     have hjU : ∀ m ≤ p, ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
-        ∀ w : U, curvDerivNorm m ((h k n s).restrictOpen U) w ≤ Bj k m := by
+        ∀ w : U, CurvatureOperator.Derivatives.curvDerivNorm m ((h k n s).restrictOpen U) w ≤ Bj k m := by
       intro m _ s hs w
-      rw [curvDerivNorm_restrictOpen]
+      rw [CurvatureOperator.Derivatives.curvDerivNorm_restrictOpen]
       exact hjn m s hs (w : W k n) (le_of_lt (show riemannianEDistOf (X.obj n).metric
         (X.obj n).basepoint ((w : W k n) : (X.obj n).M) <
           ENNReal.ofReal (((k + 2 : ℕ) : ℝ) + 1 / 4) from w.2))
@@ -422,11 +424,11 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
         ENNReal.ofReal (((k + 2 : ℕ) : ℝ) + 1 / 4)
       exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only []))
     have key := hL (fun s => (h k n s).restrictOpen U) hSU hjU σ hσ σ' hσ' ⟨z, hz'⟩ a ha
-    rwa [metricDerivNorm_restrictOpen] at key
+    rwa [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen] at key
   have hscalW : ∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0,
       ∀ x : W k n, metricScalarAt (h k n s) x ≤ B := by
     intro k
-    refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
+    refine ⟨(Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
     filter_upwards [hsurv k] with n hn s hs x
     exact metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
       (hn.2.2.2.1 s hs x)
@@ -438,9 +440,9 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
         0 < r → r ≤ ρnc n * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
         IsCompact (riemannianClosedBallOf (h k n σ) z r) →
         (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-          r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+          r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
         ENNReal.ofReal (κ * r ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
             (riemannianBallOf (h k n σ) z r) := by
     intro k
     filter_upwards [hsurv k, hkappa ((k + 3 : ℕ) : ℝ) (τ k) (by positivity) (hτ k)] with n hn hkn
@@ -462,9 +464,9 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
         Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
         IsCompact (riemannianClosedBallOf (h k n σ) z r) →
         (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-          r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+          r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
         ENNReal.ofReal (κ * r ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
             (riemannianBallOf (h k n σ) z r) :=
     fun k σ hσ _ => (hncB k).mono fun _ hn => hn σ hσ
   refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, hpinchW, hncW, hlimits⟩
@@ -472,6 +474,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
   exact ⟨hWset k n hn, hn.2.1 (τ k) (hτ k).le le_rfl, fun s hs hdom => hn.2.2.2.2.1 s hs hdom,
     hn.2.2.2.2.2, hnc⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

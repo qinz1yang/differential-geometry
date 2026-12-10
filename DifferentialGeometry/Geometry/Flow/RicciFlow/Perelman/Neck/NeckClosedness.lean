@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -16,21 +15,19 @@ open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry
-namespace SpatialNeck
+namespace Flow.RicciFlow.Perelman.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
-  {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {f : ℕ → ℕ} {F : Convergence.PointedRiemannianConvergenceMaps X L f}
 
 private theorem endpoint_midpoint_bounds {r rho : ℝ} (hr : 0 < r) (hrho : r < rho) :
     let R := (r + rho) / 2
@@ -50,7 +47,7 @@ private theorem endpoint_midpoint_bounds {r rho : ℝ} (hr : 0 < r) (hrho : r < 
   · linarith only [hrho]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup
-    (C : MetricConvergenceData F)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11)
     (x y : ∀ n, (X.obj (f n)).M) (z : L.M)
@@ -88,12 +85,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointe
     have hf₀ : 1 < factor₀ := hbounds₀.1
     have hbuf₀ : factor₀ * r₀ < R₀ := hbounds₀.2.1
     have hc₀ := hcompact R₀ (hr₀.trans hR₀).le hR₀rho
-    have hmetric : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
+    have hmetric : Convergence.metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
         (riemannianClosedBallOf L.metric L.basepoint R₀) 0 := by
       have heq : C.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
       rw [← heq]
       exact C.converges _ hc₀ 0
-    filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hr₀.le hf₀ hbuf₀
+    filter_upwards [Convergence.pointed_metric_eventually_inverse_ball_capture L.basepoint hr₀.le hf₀ hbuf₀
       hc₀ hmetric, hbase] with n hn hb
     have hball : x n ∈ riemannianClosedBallOf (X.obj (f n)).metric (F.map n L.basepoint) r₀ := by
       change x n ∈ riemannianClosedBallOf (X.obj (f n)).metric
@@ -101,7 +98,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointe
       rw [F.basepoint_map]
       exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r₀]; linarith only [htrho]))
     exact (hn.2 (x n) hball).1
-  have hscalarLimit := pointedScalar_tendsto_of_inverse_tendsto C hcanonical x hstay hconv
+  have hscalarLimit := Convergence.pointedScalar_tendsto_of_inverse_tendsto C hcanonical x hstay hconv
   obtain ⟨r, htr, hrho, hwindow⟩ :=
     Neck.eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
       (fun n => (X.obj (f n)).M) (fun n => (X.obj (f n)).metric)
@@ -117,7 +114,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointe
   have hbuffer : factor * r < R := hbounds.2.1
   have hR : 0 ≤ R := hbounds.2.2.1
   have hRrho : R < rho := hbounds.2.2.2
-  have htransfer := eventually_spatialNeck_inverse_transport_of_window_subset_ball C hcanonical
+  have htransfer := CanonicalNeighborhood.eventually_spatialNeck_inverse_transport_of_window_subset_ball C hcanonical
     hbeta hbetaSmall hr.le hfactor hbuffer (hcompact R hR hRrho)
   have hscalarAt : ∀ᶠ n in atTop,
       2 ≤ metricScalarAt L.metric ((F.partialDiffeomorph n).symm (x n)) := by
@@ -139,5 +136,5 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointe
   dsimp only [beta]
   linarith only [halpha, halphaSmall]
 
-end SpatialNeck
+end Flow.RicciFlow.Perelman.Neck
 end DifferentialGeometry.Geometry

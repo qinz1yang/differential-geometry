@@ -12,7 +12,7 @@ public section
 open MeasureTheory Filter Topology Metric Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Differentiation
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Covering
 
@@ -80,4 +80,4 @@ theorem lebesgue_differentiation
   rw [hμ.toBorelMeasure_apply_all] at h
   simpa only [hint] using h
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Differentiation

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -58,7 +58,7 @@ theorem sphere_vertexLayer_vertex_zero :
   rfl
 
 theorem sphereExistsPortLayer :
-    ∃ O : PortLayer sphereW (BoundaryTori.empty sphereW) sphereVertexLayer,
+    ∃ O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereVertexLayer,
       PortModelLink (spherePreparedW sphereJunctions).rows sphereVertexModelLinkW O :=
   exists_portLayer _ _ _
 
@@ -71,7 +71,7 @@ theorem sphere_portLayer_eq :
 theorem sphereVertexLayerPortLayer :
     ∃ V : VertexLayer sphereW,
       ∃ vlink : VertexModelLink (spherePreparedW sphereJunctions).rows V,
-        ∃ O : PortLayer sphereW (BoundaryTori.empty sphereW) V,
+        ∃ O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V,
           PortModelLink (spherePreparedW sphereJunctions).rows vlink O :=
   exists_vertexLayer_portLayer _
 

@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Calculus.TimeJet
 
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open scoped ContDiff
 
 variable {E σ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

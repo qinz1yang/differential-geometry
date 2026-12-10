@@ -31,7 +31,7 @@ theorem IsPLHomeomorphInto.exists_aligned_cylinder_of_carrying_rims
     (L : Fin 2 → Set M) (hL : ∀ k, IsPolyhedralSphere (n := 3) 1 (L k))
     (hLC : ∀ k, L k ⊆ u '' frontier R.space)
     (hdis : Pairwise fun k l => Disjoint (L k) (L l))
-    (hcarry : ∀ k, CarriesFundamentalGroupOnto (L k) S) :
+    (hcarry : ∀ k, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (L k) S) :
     ∃ (g' : E × ℝ → EuclideanSpace ℝ (Fin 3)) (a : Fin 2 → (boundaryComplex 2 B).space),
       IsCylindricalDiagram g' B.space R.space ∧
       (∀ z ∈ B.space, g' (z, 0) = g' (z, 1)) ∧ Function.Injective a ∧
@@ -42,7 +42,7 @@ theorem IsPLHomeomorphInto.exists_aligned_cylinder_of_carrying_rims
   obtain ⟨J, Q', f, p, hJ, hQ, hf, hp, hpinj, hLfamily⟩ :=
     hu.exists_boundary_product_coordinates_of_carrying_rims hC hRP hS hRS L (by norm_num)
       hL hLC hdis hcarry
-  have hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) S :=
+  have hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) S :=
     hLfamily 0 ▸ hcarry 0
   obtain ⟨g₀, q, hg₀, he₀, hq, -, -, hmark⟩ :=
     hu.exists_cylinder_with_marked_meridian B R hB hR hg hends hRP hJ hQ hf ⟨p 0, hp 0⟩

@@ -10,7 +10,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -20,9 +19,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M]
 
 theorem solution_metric_eq_of_eqOn_Ioo
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hslab₁ : Set.Icc a b ⊆ D₁.carrier)
@@ -55,9 +54,9 @@ theorem solution_metric_eq_of_eqOn_Ioo
   rfl
 
 theorem solution_metric_eqOn_Icc_of_eqOn_Ico
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hslab₁ : Icc a b ⊆ D₁.carrier)

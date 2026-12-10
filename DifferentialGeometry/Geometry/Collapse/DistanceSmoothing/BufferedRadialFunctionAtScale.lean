@@ -36,16 +36,13 @@ noncomputable section
 
 open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -78,7 +75,7 @@ theorem exists_coneError_bufferedRadialFunction {ε δ' : ℝ} (hε : 0 < ε) (h
         [SigmaCompactSpace M] [CompleteSpace M] (g : SmoothRiemannianMetric I M),
       (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) →
       ∀ (p : M) (R : ℝ) (hR : 0 < R) (C : Type*) [MetricSpace C] (o : C),
-      @KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p o δ → RadialConeData o →
+      @KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p o δ → DifferentialGeometry.Geometry.Metric.RadialConeData o →
       (∀ y ∈ Metric.ball p (400 * R),
         SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2))) →
       ∀ e : ℝ, 0 < e → e < 1 / 40 →

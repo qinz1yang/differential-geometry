@@ -8,8 +8,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
-open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Morse

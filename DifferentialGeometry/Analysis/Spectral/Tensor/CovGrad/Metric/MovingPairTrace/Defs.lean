@@ -27,22 +27,17 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTrace
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -55,8 +50,8 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 def slotExtendTwo (g : SmoothRiemannianMetric I M)
     (X : SmoothCcTensor g 0 4) : SmoothCcTensor g 2 6 :=
-  slotExtend (I := I) (M := M) g 1 5
-    (slotExtend (I := I) (M := M) g 0 4 X)
+  OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4 X)
 
 def movingMetricDoubleTraceField (g gm : SmoothRiemannianMetric I M) (s : ℕ) :
     SmoothCcTensor g (s + 2) s :=
@@ -65,13 +60,13 @@ def movingMetricDoubleTraceField (g gm : SmoothRiemannianMetric I M) (s : ℕ) :
 
 def movingMetricPairTraceOperator (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 6 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g 6 4 2
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) g 6 4 2
     (movingMetricDoubleTraceField (I := I) (M := M) g gm 2)
     (movingMetricDoubleTraceField (I := I) (M := M) g gm 4)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTrace
 
 end

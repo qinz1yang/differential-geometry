@@ -244,7 +244,7 @@ theorem mem_weaklyMonotoneDiskCompetitors_comp_diskReflection
         (diskTrace u).comp ⟨fun θ => -θ, continuous_neg⟩ ∧
       riemannianDiskEnergy g (u.comp ⟨diskReflection, diskReflection.continuous⟩) =
         riemannianDiskEnergy g u := by
-  have hδ : IsWeaklyMonotoneOnce (⟨fun θ : loopCircle => -θ, continuous_neg⟩ :
+  have hδ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (⟨fun θ : loopCircle => -θ, continuous_neg⟩ :
       C(loopCircle, loopCircle)) := by
     refine ⟨fun t : ℝ => -t, continuous_neg, fun _ => rfl, Or.inr ⟨?_, ?_⟩⟩
     · intro x y hxy
@@ -265,7 +265,7 @@ theorem mem_weaklyMonotoneDiskCompetitors_comp_holomorphic
     (hψ : LipschitzWith L φ.symm)
     (hhol : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       DifferentiableAt ℂ (diskExtension (fun w => (φ w : ℂ))) z)
-    (δ : C(loopCircle, loopCircle)) (hδ : IsWeaklyMonotoneOnce δ)
+    (δ : C(loopCircle, loopCircle)) (hδ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce δ)
     (hboundary : ∀ θ, φ (diskBoundary θ) = diskBoundary (δ θ)) :
     u.comp ⟨φ, φ.continuous⟩ ∈ weaklyMonotoneDiskCompetitors g γ ∧
       diskTrace (u.comp ⟨φ, φ.continuous⟩) = (diskTrace u).comp δ ∧
@@ -319,7 +319,7 @@ theorem mem_weaklyMonotoneDiskCompetitors_comp_antiholomorphic
     (hψ : LipschitzWith L φ.symm)
     (hanti : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       DifferentiableAt ℂ (fun z => conj (diskExtension (fun w => (φ w : ℂ)) z)) z)
-    (δ : C(loopCircle, loopCircle)) (hδ : IsWeaklyMonotoneOnce δ)
+    (δ : C(loopCircle, loopCircle)) (hδ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce δ)
     (hboundary : ∀ θ, φ (diskBoundary θ) = diskBoundary (δ θ)) :
     u.comp ⟨φ, φ.continuous⟩ ∈ weaklyMonotoneDiskCompetitors g γ ∧
       diskTrace (u.comp ⟨φ, φ.continuous⟩) = (diskTrace u).comp δ ∧

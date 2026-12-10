@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.EmptyBoundary
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.FibreDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.RegularLevel
+
 public section
 
 set_option autoImplicit false

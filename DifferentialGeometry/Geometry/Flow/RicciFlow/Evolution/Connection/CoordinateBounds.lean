@@ -14,8 +14,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set _root_.Matrix
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Bounds
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] [CompleteSpace E] in
 private theorem coordInv_eq_gramInv
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : ℝ) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀) :
     coordInv S x₀ t x =
       (Geometry.Metric.Convergence.gramE (coordinateTrivializationAt (I := I) x₀) (S.metric t)
@@ -45,7 +45,7 @@ private theorem coordInv_eq_gramInv
   exact (Matrix.inv_eq_left_inv hmul).symm
 
 private theorem nablaRicComp_eq_ricCovTower
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Fin (Module.finrank ℝ E) → (x : M) → TangentSpace I x)
     (t : ℝ) (x : M) (i j k : Fin (Module.finrank ℝ E)) :
     nablaRicComp S frame t x i j k =
@@ -57,8 +57,8 @@ theorem exists_bound_christoffel_evolution_rhs_by_nablaRic_on_compact
     (R : SmoothRiemannianMetric I M) (x₀ : M)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) x₀)
     (B : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SolutionFamily (I := I) (M := M)),
-      ∀ t : ℝ, MetricUniformEquivalentOn K R (S.metric t) B →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
+      ∀ t : ℝ, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R (S.metric t) B →
       ∀ x ∈ K, ∀ i j k : CoordinateIdx (𝕜 := ℝ) E,
         ‖-(∑ l : CoordinateIdx (𝕜 := ℝ) E,
           coordInv S x₀ t x k l *
@@ -69,9 +69,9 @@ theorem exists_bound_christoffel_evolution_rhs_by_nablaRic_on_compact
             (ricCovTower (S.metric t) (S.metric t) 1 x)) := by
   classical
   by_cases hB : 0 < B
-  · obtain ⟨Rf, hRf, hframe⟩ := exists_pos_bound_localFrame_on_compact
+  · obtain ⟨Rf, hRf, hframe⟩ := DifferentialGeometry.Geometry.Metric.Coordinates.exists_pos_bound_localFrame_on_compact
       (coordinateTrivializationAt (I := I) x₀) R (Module.finBasis ℝ E) hK hchart
-    obtain ⟨Ci, hCi, hinv⟩ := exists_abs_gramInv_le_of_lower_bound
+    obtain ⟨Ci, hCi, hinv⟩ := DifferentialGeometry.Geometry.Metric.Coordinates.exists_abs_gramInv_le_of_lower_bound
       (coordinateTrivializationAt (I := I) x₀) R (Module.finBasis ℝ E) hK hchart
       B⁻¹ (inv_pos.mpr hB)
     let V := Real.sqrt B * Rf
@@ -96,7 +96,7 @@ theorem exists_bound_christoffel_evolution_rhs_by_nablaRic_on_compact
     have hN (r s u : CoordinateIdx (𝕜 := ℝ) E) :
         |nablaRicComp S (coordinateFrameAt (I := I) x₀) t x r s u| ≤ A := by
       rw [nablaRicComp_eq_ricCovTower]
-      refine (abs_apply_le_sqrt_normSq_mul_prod (S.metric t) x 3
+      refine (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (S.metric t) x 3
         (ricCovTower (S.metric t) (S.metric t) 1 x)
         (vec3 (coordinateFrameAt (I := I) x₀ r x) (coordinateFrameAt (I := I) x₀ s x)
           (coordinateFrameAt (I := I) x₀ u x))).trans ?_
@@ -149,9 +149,9 @@ theorem exists_bound_christoffel_evolution_rhs_on_compact
     (R : SmoothRiemannianMetric I M) (x₀ : M)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) x₀)
     (a b B KShi : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SolutionFamily (I := I) (M := M)),
-      (∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B) →
-      MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
+      (∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R (S.metric t) B) →
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi →
       ∀ t ∈ Icc a b, ∀ x ∈ K, ∀ i j k : CoordinateIdx (𝕜 := ℝ) E,
         ‖-(∑ l : CoordinateIdx (𝕜 := ℝ) E,
           coordInv S x₀ t x k l *

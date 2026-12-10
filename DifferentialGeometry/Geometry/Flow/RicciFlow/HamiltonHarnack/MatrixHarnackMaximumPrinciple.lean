@@ -20,6 +20,12 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Multilinear.Alternating
+open DifferentialGeometry.Geometry.Metric.SolutionBasic
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Spectral
@@ -31,13 +37,12 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -55,17 +60,17 @@ private theorem hamiltonPAt_family_continuous [I.Boundaryless]
     (S : SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {K : Set Real} (hK : K ⊆ D.regular) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 K
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 3 K
       (fun t x => hamiltonPAt (I := I) (S.metric t) x) := by
   have hnabla := (nablaRicci_cont (I := I) S hS).mono hK
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp
     (N := fun alpha => (trivializationAt E (TangentSpace I) alpha).baseSet)
     (hN := fun alpha => (trivializationAt E (TangentSpace I) alpha).open_baseSet.mem_nhds
       (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) alpha))
   intro alpha idx
-  have hmain := tensor0SFamily_chartBasis_eval_continuousOn
+  have hmain := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamily_chartBasis_eval_continuousOn
     (I := I) hnabla alpha idx
-  have hswap := tensor0SFamily_chartBasis_eval_continuousOn
+  have hswap := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamily_chartBasis_eval_continuousOn
     (I := I) hnabla alpha (fun k => idx ((Equiv.swap (0 : Fin 3) 1) k))
   refine (hmain.sub hswap).congr ?_
   intro q _
@@ -105,15 +110,15 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_eq_inner
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem normSq0S_time_deriv_sub_laplacianAt_of_fixed_heat
     {s : Nat} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {t : Real} {x : M}
     (Q : Tensor0SSpace 2 I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x)
-    (A : Real → Tensor0SField (E := E) (H := H)
+    (A : Real → Coordinates.Field.Tensor0SField (E := E) (H := H)
       (I := I) (M := M) ∞ s)
-    (nablaA : Tensor0SField (E := E) (H := H)
+    (nablaA : Coordinates.Field.Tensor0SField (E := E) (H := H)
       (I := I) (M := M) ∞ (s + 1))
-    (nabla2A : Tensor0SField (E := E) (H := H)
+    (nabla2A : Coordinates.Field.Tensor0SField (E := E) (H := H)
       (I := I) (M := M) ∞ (s + 2))
     (Adot fixedHeat : Tensor0SSpace s I x)
     (hQ : ∀ X Y : TangentSpace I x,
@@ -127,8 +132,8 @@ private theorem normSq0S_time_deriv_sub_laplacianAt_of_fixed_heat
         ((-2 : Real) * Q (vec2 (I := I) X Y)) t)
     (hAt : ∀ v : Fin s → TangentSpace I x,
       HasDerivAt (fun r : Real => A r x v) (Adot v) t)
-    (hA : TotalNabla0SRealizes s (G.connection t) (A t) nablaA)
-    (h2A : TotalNabla0SRealizes (s + 1) (G.connection t) nablaA nabla2A)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes s (G.connection t) (A t) nablaA)
+    (h2A : TensorNabla.Iterated.TotalNabla0SRealizes (s + 1) (G.connection t) nablaA nabla2A)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (G.connection t) (∞ : WithTop ℕ∞))
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -136,12 +141,12 @@ private theorem normSq0S_time_deriv_sub_laplacianAt_of_fixed_heat
       (G.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (hheat : Adot - metricTrace0S2TensorInBasis (I := I) basis
-        (identityInvMetric (Idx := Idx)) (nabla2A x) +
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) (nabla2A x) +
       covariantEndomorphismAction0S (I := I) (A t x) L = fixedHeat) :
     ∃ d : Real,
       HasDerivAt
         (fun r : Real => normSq0S (I := I) (G.metric r) x s (A r x)) d t ∧
-      d - laplacianAt (I := I) G t
+      d - Family.laplacianAt (I := I) G t
           (fun y : M => normSq0S (I := I) (G.metric t) y s (A t y)) x =
         2 * inner0S (I := I) (G.metric t) x s fixedHeat (A t x) -
           2 * ∑ e : Idx,
@@ -177,19 +182,19 @@ private theorem hamiltonTestU_normSq_evolution
       (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (U : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (hUtime : ∀ v : Fin 2 → TangentSpace I x,
       HasDerivAt (fun r : Real => U r x v)
         (hamiltonTestUTimeAt (I := I) S clock x U v) clock.time) :
     ∃ d : Real,
       HasDerivAt (fun r : Real =>
-        normSq0S (I := I) ((flowG (I := I) S).metric r) x 2 (U r x)) d
+        normSq0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric r) x 2 (U r x)) d
           clock.time ∧
-      d - laplacianAt (I := I) (flowG (I := I) S) clock.time
+      d - Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (fun y : M => normSq0S (I := I)
-            ((flowG (I := I) S).metric clock.time) y 2 (U clock.time y)) x =
+            ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) y 2 (U clock.time y)) x =
         -2 * ∑ e : Fin n,
-          inner0S (I := I) ((flowG (I := I) S).metric clock.time) x 2
+          inner0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 2
             (tensor0SCurry (I := I) (M := M) 2 x
               (hamiltonTestUNablaField (I := I) S clock.time U x) (basis e))
             (tensor0SCurry (I := I) (M := M) 2 x
@@ -197,7 +202,7 @@ private theorem hamiltonTestU_normSq_evolution
                 (basis e)) := by
   obtain ⟨d, htime, hevolution⟩ :=
     normSq0S_time_deriv_sub_laplacianAt_of_fixed_heat
-      (I := I) (G := flowG (I := I) S) (t := clock.time) (x := x)
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t := clock.time) (x := x)
       (hamiltonTestRicciAt (I := I) S clock x)
       (hamiltonTestRicciEndAt (I := I) S clock x) U
       (hamiltonTestUNablaField (I := I) S clock.time U)
@@ -211,9 +216,9 @@ private theorem hamiltonTestU_normSq_evolution
       (flowG_connection_smooth (I := I) S clock.time) basis horth
       (hamiltonTestU_fixed_heat_zero (I := I) S clock x basis horth U)
   have hinnerZero : inner0S (I := I)
-      ((flowG (I := I) S).metric clock.time) x 2
+      ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 2
       0 (U clock.time x) = 0 := by
-    simp [inner0S, MetricFiberData.inner]
+    simp [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   refine ⟨d, htime, ?_⟩
   rw [hevolution, hinnerZero]
   ring
@@ -229,26 +234,26 @@ private theorem hamiltonTestW_normSq_evolution
       (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (hWtime : ∀ v : Fin 1 → TangentSpace I x,
       HasDerivAt (fun r : Real => W r x v)
         (hamiltonTestWTimeAt (I := I) S clock x W v) clock.time)
-    (hDW : totalNabla0SFun (I := I) (M := M) 1
+    (hDW : TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 1
       (metricCov (I := I) (M := M) (S.metric clock.time))
       (W clock.time) x = 0) :
     ∃ d : Real,
       HasDerivAt (fun r : Real =>
-        normSq0S (I := I) ((flowG (I := I) S).metric r) x 1 (W r x)) d
+        normSq0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric r) x 1 (W r x)) d
           clock.time ∧
-      d - laplacianAt (I := I) (flowG (I := I) S) clock.time
+      d - Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (fun y : M => normSq0S (I := I)
-            ((flowG (I := I) S).metric clock.time) y 1 (W clock.time y)) x =
+            ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) y 1 (W clock.time y)) x =
         (2 / clock.elapsed) *
-          normSq0S (I := I) ((flowG (I := I) S).metric clock.time) x 1
+          normSq0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 1
             (W clock.time x) := by
   obtain ⟨d, htime, hevolution⟩ :=
     normSq0S_time_deriv_sub_laplacianAt_of_fixed_heat
-      (I := I) (G := flowG (I := I) S) (t := clock.time) (x := x)
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t := clock.time) (x := x)
       (hamiltonTestRicciAt (I := I) S clock x)
       (hamiltonTestRicciEndAt (I := I) S clock x) W
       (hamiltonTestWNablaField (I := I) S clock W)
@@ -264,8 +269,8 @@ private theorem hamiltonTestW_normSq_evolution
       (hamiltonTestW_fixed_heat (I := I) S clock x basis horth W)
   have hWNabla : hamiltonTestWNablaField (I := I) S clock W x = 0 := by
     simpa only [hamiltonTestWNablaField,
-      CanonicalSpatialDerivs0S.ofSmoothConnection,
-      totalNabla0S_apply] using hDW
+      TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection,
+      TensorNabla.Iterated.totalNabla0S_apply] using hDW
   have hWcurry (e : Fin n) :
       tensor0SCurry (I := I) (M := M) 1 x
           (hamiltonTestWNablaField (I := I) S clock W x) (basis e) = 0 := by
@@ -274,20 +279,20 @@ private theorem hamiltonTestW_normSq_evolution
     simp
   have hsumZero :
       (∑ e : Fin n,
-        inner0S (I := I) ((flowG (I := I) S).metric clock.time) x 1
+        inner0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 1
           (tensor0SCurry (I := I) (M := M) 1 x
             (hamiltonTestWNablaField (I := I) S clock W x) (basis e))
           (tensor0SCurry (I := I) (M := M) 1 x
             (hamiltonTestWNablaField (I := I) S clock W x) (basis e))) = 0 := by
     simp only [hWcurry]
-    simp [inner0S, MetricFiberData.inner]
+    simp [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   have hinnerSmul :
-      inner0S (I := I) ((flowG (I := I) S).metric clock.time) x 1
+      inner0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 1
           ((1 / clock.elapsed : Real) • W clock.time x) (W clock.time x) =
         (1 / clock.elapsed) *
-          normSq0S (I := I) ((flowG (I := I) S).metric clock.time) x 1
+          normSq0S (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) x 1
             (W clock.time x) := by
-    simp [inner0S, normSq0S, MetricFiberData.inner]
+    simp [inner0S, normSq0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   refine ⟨d, htime, ?_⟩
   rw [hevolution, hinnerSmul, hsumZero]
   ring
@@ -297,8 +302,8 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
     (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (x : M)
     (W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
-    (hDW : totalNabla0SFun (I := I) (M := M) 1
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (hDW : TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 1
       (metricCov (I := I) (M := M) (S.metric clock.time))
       (W clock.time) x = 0) :
     gradientFun (I := I) (S.metric clock.time)
@@ -322,13 +327,13 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
         ((trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds (by
           rw [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
           exact hy))
-    exact TensorMultilinear.contMDiffAt_section_apply
+    exact Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := 1) (x₀ := y) (T := W clock.time)
       ((W clock.time).contMDiff y)
       (v := fun _ : Fin 1 => fun z : M => chartBasisVecFiber (I := I) a j z)
       (fun _ => hvec)
   let Ysharp : (y : M) → TangentSpace I y := fun y =>
-    cotangentSharp (I := I) g y (W clock.time y)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g y (W clock.time y)
   have hY : MDiffAt (T% Ysharp) x := by
     simpa only [Ysharp] using
       cotangentSharp_gen_mdiffAt (I := I) g hcomp x
@@ -336,19 +341,19 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
     simpa only [cov, g, metricCov] using
       leviCivitaConnection_isMetricCompatible
         (I := I) (S.metric clock.time)
-  have hreal : TotalNabla0SRealizes 1 cov (W clock.time) nablaW := by
-    simpa only [cov, g, nablaW, flowG, SolutionFamily.connection, metricCov] using
+  have hreal : TensorNabla.Iterated.TotalNabla0SRealizes 1 cov (W clock.time) nablaW := by
+    simpa only [cov, g, nablaW, DifferentialGeometry.Geometry.Metric.Family.flowG, SolutionFamily.connection, metricCov] using
       hamiltonTestWNablaField_realizes (I := I) S clock W
   have hnabla : nablaW x = 0 := by
     simpa only [cov, g, nablaW, hamiltonTestWNablaField,
-      CanonicalSpatialDerivs0S.ofSmoothConnection,
-      totalNabla0S_apply] using hDW
+      TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection,
+      TensorNabla.Iterated.totalNabla0S_apply] using hDW
   have hfun :
       (fun y : M => normSq0S (I := I) g y 1 (W clock.time y)) =
         fun y : M => g.inner y (Ysharp y) (Ysharp y) := by
     funext y
     rw [normSq0S_eq_inner, inner0S_one_eq_cotangent]
-    rw [cotangentInner_eq_sharp]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp]
   apply gradientFun_eq_zero_of_mfderiv_eq_zero (I := I)
   apply ContinuousLinearMap.ext
   intro v
@@ -357,18 +362,18 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
   have hXdiff : MDiffAt (T% fun y : M => X y) x :=
     X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hcovY : cov Ysharp x (X x) = 0 := by
-    have hsharp := cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
+    have hsharp := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
       (I := I) cov g hmc (W clock.time) nablaW hreal X x hY
     have hcurry :
         tensor0SCurry (I := I) (M := M) 1 x (nablaW x) (X x) = 0 := by
       rw [hnabla]
       simp only [map_zero, zero_apply]
     rw [hcurry] at hsharp
-    have hzero : cotangentSharp (I := I) g x 0 = 0 := by
-      change cotangentSharpLinear (I := I) g x 0 = 0
+    have hzero : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x 0 = 0 := by
+      change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharpLinear (I := I) g x 0 = 0
       exact map_zero _
     calc
-      cov Ysharp x (X x) = cotangentSharp (I := I) g x 0 := by
+      cov Ysharp x (X x) = DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x 0 := by
         simpa only [Ysharp] using hsharp
       _ = 0 := hzero
   have hmetric := hmc.mvfderiv_inner (x := x) (X x) hY hY
@@ -383,7 +388,7 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem scalar_time_space_product_evolution
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {t : Real} {x : M}
     (c : Real -> Real) (h : M -> Real) (F : Real -> M -> Real)
     (c' dF LF : Real)
@@ -394,14 +399,14 @@ private theorem scalar_time_space_product_evolution
     (hcross : (G.metric t).inner x
       (gradientFun (I := I) (G.metric t) h x)
       (gradientFun (I := I) (G.metric t) (F t) x) = 0)
-    (hFheat : dF - laplacianAt (I := I) G t (F t) x = LF) :
+    (hFheat : dF - Family.laplacianAt (I := I) G t (F t) x = LF) :
     let q := fun r y => c r * (h y * F r y)
     let d := c' * (h x * F t x) + c t * (h x * dF)
     HasDerivAt (fun r : Real => q r x) d t ∧
-      d - laplacianAt (I := I) G t (q t) x =
-        (c' * h x - c t * laplacianAt (I := I) G t h x) * F t x +
+      d - Family.laplacianAt (I := I) G t (q t) x =
+        (c' * h x - c t * Family.laplacianAt (I := I) G t h x) * F t x +
           c t * h x * LF := by
-  exact DifferentialGeometry.Analysis.Parabolic.scalar_time_space_product_evolution
+  exact DifferentialGeometry.Analysis.Heat.scalar_time_space_product_evolution
     (I := I) (M := M) (G := G) (t := t) (x := x) c h F c' dF LF
     hc hFtime hh hFsmooth hcross hFheat
 omit [SigmaCompactSpace M] in
@@ -419,15 +424,15 @@ theorem hamilton_harnack_block_exact_evolution
     (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual Real (TangentSpace I x)) :
     ∃ (U_tensor : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
       (W : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
       U_tensor clock.time x = U₀.toTensor0S ∧
       (∀ Z : TangentSpace I x,
         W clock.time x (fun _ : Fin 1 => Z) = W₀ Z) ∧
       let q := fun r y =>
         inner0S (I := I) (S.metric r) y 4
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+            (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
               (S.rm04 r) y)
             ((U_tensor r y).product (U_tensor r y)) +
           2 * inner0S (I := I) (S.metric r) y 3
@@ -440,7 +445,7 @@ theorem hamilton_harnack_block_exact_evolution
       HasDerivAt (fun r : Real => q r x)
           (deriv (fun r : Real => q r x) clock.time) clock.time ∧
         deriv (fun r : Real => q r x) clock.time -
-            laplacianAt (I := I) (flowG (I := I) S) clock.time
+            Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
               (q clock.time) x =
           hamiltonBlockJ
               (fun a b c d => S.rm04 clock.time x
@@ -477,7 +482,7 @@ theorem hamilton_harnack_block_exact_evolution
       (S.metric clock.time) hmc x clock
       (metricRicci (I := I) (M := M) (S.metric clock.time) x) U₀ W₀
   have hDU' : ∀ X Y Z : TangentSpace I x,
-      totalNabla0SFun (I := I) (M := M) 2
+      TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
           (metricCov (I := I) (M := M) (S.metric clock.time))
           (U_tensor clock.time) x ![X, Y, Z] =
         (1 / 2 : Real) *
@@ -539,10 +544,10 @@ private theorem sum_inner0S_curry_three_eq_sum_sq_orthonormal
         (tensor0SCurry (I := I) (M := M) 2 x A (basis e))
         (tensor0SCurry (I := I) (M := M) 2 x A (basis e))) =
       ∑ e : Fin n, ∑ a : Fin n, ∑ b : Fin n, (C e a b) ^ 2 := by
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis horth
   simp_rw [← normSq0S_eq_inner]
-  rw [normSq0S_curry_sum (I := I) g x 2 basis hinv A,
-    normSq0S_three_identity_eq_sum (I := I) g x basis hinv A]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_curry_sum (I := I) g x 2 basis hinv A,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_three_identity_eq_sum (I := I) g x basis hinv A]
   apply Finset.sum_congr rfl
   intro e _
   apply Finset.sum_congr rfl
@@ -550,7 +555,7 @@ private theorem sum_inner0S_curry_three_eq_sum_sq_orthonormal
   apply Finset.sum_congr rfl
   intro b _
   congr 1
-  rw [component0S_apply]
+  rw [Coordinates.component0S_apply]
   exact (congrArg A (by
     funext i
     fin_cases i <;> rfl)).trans (hC e a b)
@@ -570,15 +575,15 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     (U : ∀ (_ : Real) (y : M),
       HamiltonHarnackTwoForm (TangentSpace I y))
     (U_tensor : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (hU_tensor : ∀ r y, (U r y).toTensor0S = U_tensor r y)
-    (hDW : totalNabla0SFun (I := I) (M := M) 1
+    (hDW : TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 1
       (metricCov (I := I) (M := M) (S.metric clock.time))
       (W clock.time) x = 0)
     (hDU : ∀ X Y Z : TangentSpace I x,
-      totalNabla0SFun (I := I) (M := M) 2
+      TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
           (metricCov (I := I) (M := M) (S.metric clock.time))
           (U_tensor clock.time) x ![X, Y, Z] =
         (1 / 2 : Real) *
@@ -595,7 +600,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
       HasDerivAt (fun r : Real => U_tensor r x v)
         ((Geometry.Operator.roughLap0STensor (I := I)
             (S.metric clock.time)
-            ((CanonicalSpatialDerivs0S.ofSmoothConnection
+            ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
               (I := I)
               (metricCov (I := I) (M := M) (S.metric clock.time))
               (metricCov_smooth (I := I) (M := M) (S.metric clock.time))
@@ -609,7 +614,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
       HasDerivAt (fun r : Real => W r x v)
         ((Geometry.Operator.roughLap0STensor (I := I)
               (S.metric clock.time)
-              ((CanonicalSpatialDerivs0S.ofSmoothConnection
+              ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                 (I := I)
                 (metricCov (I := I) (M := M) (S.metric clock.time))
                 (metricCov_smooth (I := I) (M := M) (S.metric clock.time))
@@ -626,7 +631,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     (hh : ContMDiff I 𝓘(Real, Real) ∞ h) :
     let q := fun r y =>
       inner0S (I := I) (S.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
             (S.rm04 r) y)
           ((U_tensor r y).product (U_tensor r y)) +
         2 * inner0S (I := I) (S.metric r) y 3
@@ -643,7 +648,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     HasDerivAt (fun r : Real => q r x)
         (deriv (fun r : Real => q r x) clock.time) clock.time ∧
       deriv (fun r : Real => q r x) clock.time -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (q clock.time) x =
         hamiltonBlockJ
             (fun i j k l => S.rm04 clock.time x
@@ -667,7 +672,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
               (vec2 (I := I) (basis i) (basis j)))
             (fun i => W clock.time x (fun _ : Fin 1 => basis i)) +
           ((a' * h x - a clock.time *
-                laplacianAt (I := I) (flowG (I := I) S) clock.time h x) /
+                Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time h x) /
               clock.elapsed + a clock.time * h x / clock.elapsed ^ 2) *
             (∑ i : Fin n,
               (W clock.time x (fun _ : Fin 1 => basis i)) ^ 2) +
@@ -687,7 +692,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
   dsimp only
   let qBase := fun r y =>
     inner0S (I := I) (S.metric r) y 4
-        (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+        (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
           (S.rm04 r) y)
         ((U_tensor r y).product (U_tensor r y)) +
       2 * inner0S (I := I) (S.metric r) y 3
@@ -738,10 +743,10 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     simp only [HarnackClock.elapsed]
     field_simp [sub_ne_zero.mpr (ne_of_gt clock.origin_lt_time)]
   have hFWSmooth : ContMDiff I 𝓘(Real, Real) ∞ (FW clock.time) := by
-    simpa only [FW, flowG] using
+    simpa only [FW, DifferentialGeometry.Geometry.Metric.Family.flowG] using
       normSq0S_smooth (I := I) (S.metric clock.time) (W clock.time)
   have hFUSmooth : ContMDiff I 𝓘(Real, Real) ∞ (FU clock.time) := by
-    simpa only [FU, flowG] using
+    simpa only [FU, DifferentialGeometry.Geometry.Metric.Family.flowG] using
       normSq0S_smooth (I := I) (S.metric clock.time) (U_tensor clock.time)
   have hWCross : (S.metric clock.time).inner x
       (gradientFun (I := I) (S.metric clock.time) h x)
@@ -753,7 +758,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     simp
   obtain ⟨hQWTime, hQWHeat⟩ :=
     scalar_time_space_product_evolution
-      (I := I) (G := flowG (I := I) S) c h FW
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) c h FW
       (a' / clock.elapsed - a clock.time / clock.elapsed ^ 2) dW
       ((2 / clock.elapsed) * FW clock.time x)
       hc hFWTime hh hFWSmooth hWCross hFWHeat
@@ -767,7 +772,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     simp
   obtain ⟨hQUTimeRaw, _⟩ :=
     scalar_time_space_product_evolution
-      (I := I) (G := flowG (I := I) S) psi (fun _ : M => (1 : Real)) FU
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) psi (fun _ : M => (1 : Real)) FU
       psi' dU
       (-2 * ∑ e : Fin n,
         inner0S (I := I) (S.metric clock.time) x 2
@@ -786,20 +791,20 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
       (psi' * FU clock.time x + psi clock.time * dU) clock.time := by
     rw [← hQUTerm]
     simpa using hQUTimeRaw
-  have hLapURaw := laplacianAt_smul (I := I) (flowG (I := I) S)
+  have hLapURaw := Family.laplacianAt_smul (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
     clock.time (psi clock.time)
     (hFUSmooth.mdifferentiable (by simp))
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hFUSmooth x)
-  have hLapU : laplacianAt (I := I) (flowG (I := I) S) clock.time
+  have hLapU : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       (qU clock.time) x =
-        psi clock.time * laplacianAt (I := I) (flowG (I := I) S)
+        psi clock.time * Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
           clock.time (FU clock.time) x := by
-    change laplacianAt (I := I) (flowG (I := I) S) clock.time
+    change Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       ((psi clock.time) • FU clock.time) x = _
     exact hLapURaw
   have hQUHeat :
       (psi' * FU clock.time x + psi clock.time * dU) -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qU clock.time) x =
         psi' * FU clock.time x -
           2 * psi clock.time * ∑ e : Fin n,
@@ -811,7 +816,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
                 (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
                 (basis e)) := by
     have hFUHeat' : dU -
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (FU clock.time) x =
         -2 * ∑ e : Fin n,
           inner0S (I := I) (S.metric clock.time) x 2
@@ -821,7 +826,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
             (tensor0SCurry (I := I) (M := M) 2 x
               (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
               (basis e)) := by
-      simpa only [FU, flowG] using hFUHeat
+      simpa only [FU, DifferentialGeometry.Geometry.Metric.Family.flowG] using hFUHeat
     rw [hLapU]
     linear_combination psi clock.time * hFUHeat'
   have hQWTerm :
@@ -835,15 +840,15 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
   have hQWHeat' :
       ((a' / clock.elapsed - a clock.time / clock.elapsed ^ 2) *
           (h x * FW clock.time x) + c clock.time * (h x * dW)) -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qW clock.time) x =
         ((a' * h x - a clock.time *
-              laplacianAt (I := I) (flowG (I := I) S) clock.time h x) /
+              Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time h x) /
             clock.elapsed + a clock.time * h x / clock.elapsed ^ 2) *
           FW clock.time x := by
     change ((a' / clock.elapsed - a clock.time / clock.elapsed ^ 2) *
         (h x * FW clock.time x) + c clock.time * (h x * dW)) -
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (qW clock.time) x = _ at hQWHeat
     have hcValue : c clock.time = a clock.time / clock.elapsed := by
       simp only [c, Pi.div_apply, HarnackClock.elapsed]
@@ -897,23 +902,23 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
   have hBaseQWSmooth : ContMDiff I 𝓘(Real, Real) ∞
       (fun y : M => qBase clock.time y + qW clock.time y) :=
     hBaseSmooth.add hQWSmooth
-  have hLapBaseQW := laplacianAt_add (I := I) (flowG (I := I) S) clock.time
+  have hLapBaseQW := Family.laplacianAt_add (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
     (hBaseSmooth.mdifferentiable (by simp))
     (hQWSmooth.mdifferentiable (by simp))
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hBaseSmooth x)
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hQWSmooth x)
-  have hLapQ := laplacianAt_add (I := I) (flowG (I := I) S) clock.time
+  have hLapQ := Family.laplacianAt_add (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
     (hBaseQWSmooth.mdifferentiable (by simp))
     (hQUSmooth.mdifferentiable (by simp))
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hBaseQWSmooth x)
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hQUSmooth x)
-  have hLap : laplacianAt (I := I) (flowG (I := I) S) clock.time
+  have hLap : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       (q clock.time) x =
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qBase clock.time) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qW clock.time) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qU clock.time) x := by
     rw [show q clock.time = fun y : M =>
       (qBase clock.time y + qW clock.time y) + qU clock.time y by rfl,
@@ -925,7 +930,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
       (deriv (fun r : Real => q r x) clock.time) clock.time := by
     exact hTimeRaw.congr_deriv hTimeRaw.deriv.symm
   have hCombined : deriv (fun r : Real => q r x) clock.time -
-      laplacianAt (I := I) (flowG (I := I) S) clock.time
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
         (q clock.time) x =
       (hamiltonBlockJ
           (fun i j k l => S.rm04 clock.time x
@@ -949,7 +954,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
             (vec2 (I := I) (basis i) (basis j)))
           (fun i => W clock.time x (fun _ : Fin 1 => basis i))) +
         ((a' * h x - a clock.time *
-              laplacianAt (I := I) (flowG (I := I) S) clock.time h x) /
+              Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time h x) /
             clock.elapsed + a clock.time * h x / clock.elapsed ^ 2) *
           FW clock.time x +
         psi' * FU clock.time x -
@@ -973,7 +978,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
           (vec3 (I := I) (basis e) (basis i) (basis j)) =
         hamiltonTestJetDerivU clock Ric
           (fun p q => if p = q then (1 : Real) else 0) Wc e i j := by
-    change totalNabla0SFun (I := I) (M := M) 2
+    change TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
         (metricCov (I := I) (M := M) (S.metric clock.time))
         (U_tensor clock.time) x
           (vec3 (I := I) (basis e) (basis i) (basis j)) = _
@@ -994,13 +999,13 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
     rw [← hslotsEI, ← hslotsEJ]
   have hWCoord : FW clock.time x = ∑ i : Fin n, (Wc i) ^ 2 := by
     simpa only [FW, Wc] using
-      normSq0S_one_eq_sum_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_one_eq_sum_orthonormal
         (I := I) (S.metric clock.time) basis horth (W clock.time x)
   have hUCoord : FU clock.time x = ∑ i : Fin n, ∑ j : Fin n,
       (U_tensor clock.time x
         (vec2 (I := I) (basis i) (basis j))) ^ 2 := by
     simpa only [FU] using
-      normSq0S_two_eq_sum_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_two_eq_sum_orthonormal
         (I := I) (S.metric clock.time) basis horth
           (U_tensor clock.time x)
   have hDUCoord :
@@ -1024,7 +1029,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
   · exact hTime
   · rw [show (fun r : Real =>
         inner0S (I := I) (S.metric r) x 4
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+            (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
               (S.rm04 r) x)
             ((U_tensor r x).product (U_tensor r x)) +
           2 * inner0S (I := I) (S.metric r) x 3
@@ -1040,7 +1045,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
             (U_tensor r x)) = fun r : Real => q r x by rfl]
     rw [show (fun y : M =>
         inner0S (I := I) (S.metric clock.time) y 4
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+            (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
               (S.rm04 clock.time) y)
             ((U_tensor clock.time y).product (U_tensor clock.time y)) +
           2 * inner0S (I := I) (S.metric clock.time) y 3
@@ -1059,7 +1064,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem scalar_time_space_product_evolution_within
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     {t : ℝ} {x : M} {T : Set ℝ}
     (c : ℝ → ℝ) (φ : ℝ → M → ℝ) (F : ℝ → M → ℝ)
     (c' dφ dF LF : ℝ)
@@ -1068,16 +1073,16 @@ private theorem scalar_time_space_product_evolution_within
     (hφ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (φ t) x)
     (hFtime : HasDerivWithinAt (fun r : ℝ => F r x) dF T t)
     (hF : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (F t) x)
-    (hcross : (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-      (gradientAt (I := I) G t (F t) x) = 0)
-    (hFheat : dF - laplacianAt (I := I) G t (F t) x = LF) :
+    (hcross : (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+      (Family.gradientAt (I := I) G t (F t) x) = 0)
+    (hFheat : dF - Family.laplacianAt (I := I) G t (F t) x = LF) :
     let q := fun r y => c r * (φ r y * F r y)
     let d := c' * (φ t x * F t x) + c t * (dφ * F t x + φ t x * dF)
     HasDerivWithinAt (fun r : ℝ => q r x) d T t ∧
-      d - laplacianAt (I := I) G t (q t) x =
-        (c' * φ t x - c t * laplacianAt (I := I) G t (φ t) x + c t * dφ) * F t x +
+      d - Family.laplacianAt (I := I) G t (q t) x =
+        (c' * φ t x - c t * Family.laplacianAt (I := I) G t (φ t) x + c t * dφ) * F t x +
           c t * φ t x * LF := by
-  exact DifferentialGeometry.Analysis.Parabolic.scalar_time_space_product_evolution_within
+  exact DifferentialGeometry.Analysis.Heat.scalar_time_space_product_evolution_within
     (I := I) (M := M) (G := G) (t := t) (x := x) (T := T) c φ F c' dφ dF LF
     hc hφtime hφ hFtime hF hcross hFheat
 omit [SigmaCompactSpace M] in
@@ -1093,16 +1098,16 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (U_tensor : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (hUskew : ∀ X Y : TangentSpace I x,
       U_tensor clock.time x ![X, Y] = -U_tensor clock.time x ![Y, X])
-    (hDW : totalNabla0SFun (I := I) (M := M) 1
+    (hDW : TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 1
       (metricCov (I := I) (M := M) (S.metric clock.time))
       (W clock.time) x = 0)
     (hDU : ∀ X Y Z : TangentSpace I x,
-      totalNabla0SFun (I := I) (M := M) 2
+      TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
           (metricCov (I := I) (M := M) (S.metric clock.time))
           (U_tensor clock.time) x ![X, Y, Z] =
         (1 / 2 : Real) *
@@ -1119,7 +1124,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       HasDerivAt (fun r : Real => U_tensor r x v)
         ((Geometry.Operator.roughLap0STensor (I := I)
             (S.metric clock.time)
-            ((CanonicalSpatialDerivs0S.ofSmoothConnection
+            ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
               (I := I)
               (metricCov (I := I) (M := M) (S.metric clock.time))
               (metricCov_smooth (I := I) (M := M) (S.metric clock.time))
@@ -1133,7 +1138,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       HasDerivAt (fun r : Real => W r x v)
         ((Geometry.Operator.roughLap0STensor (I := I)
               (S.metric clock.time)
-              ((CanonicalSpatialDerivs0S.ofSmoothConnection
+              ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                 (I := I)
                 (metricCov (I := I) (M := M) (S.metric clock.time))
                 (metricCov_smooth (I := I) (M := M) (S.metric clock.time))
@@ -1151,7 +1156,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     (hh : ContMDiffAt I 𝓘(Real, Real) 2 (phi clock.time) x) :
     let q := fun r y =>
       inner0S (I := I) (S.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
             (S.rm04 r) y)
           ((U_tensor r y).product (U_tensor r y)) +
         2 * inner0S (I := I) (S.metric r) y 3
@@ -1168,7 +1173,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     HasDerivWithinAt (fun r : Real => q r x)
         (derivWithin (fun r : Real => q r x) T clock.time) T clock.time ∧
       derivWithin (fun r : Real => q r x) T clock.time -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (q clock.time) x =
         hamiltonBlockJ
             (fun i j k l => S.rm04 clock.time x
@@ -1192,7 +1197,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
               (vec2 (I := I) (basis i) (basis j)))
             (fun i => W clock.time x (fun _ : Fin 1 => basis i)) +
           ((phi' -
-                laplacianAt (I := I) (flowG (I := I) S) clock.time
+                Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
                   (phi clock.time) x) /
               clock.elapsed + phi clock.time x / clock.elapsed ^ 2) *
             (∑ i : Fin n,
@@ -1213,7 +1218,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
   dsimp only
   let qBase := fun r y =>
     inner0S (I := I) (S.metric r) y 4
-        (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+        (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
           (S.rm04 r) y)
         ((U_tensor r y).product (U_tensor r y)) +
       2 * inner0S (I := I) (S.metric r) y 3
@@ -1250,10 +1255,10 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     simp only [HarnackClock.elapsed]
     ring
   have hFWSmooth : ContMDiff I 𝓘(Real, Real) ∞ (FW clock.time) := by
-    simpa only [FW, flowG] using
+    simpa only [FW, DifferentialGeometry.Geometry.Metric.Family.flowG] using
       normSq0S_smooth (I := I) (S.metric clock.time) (W clock.time)
   have hFUSmooth : ContMDiff I 𝓘(Real, Real) ∞ (FU clock.time) := by
-    simpa only [FU, flowG] using
+    simpa only [FU, DifferentialGeometry.Geometry.Metric.Family.flowG] using
       normSq0S_smooth (I := I) (S.metric clock.time) (U_tensor clock.time)
   have hFWSmoothAt : ContMDiffAt I 𝓘(Real, Real) 2 (FW clock.time) x :=
     hFWSmooth.contMDiffAt.of_le
@@ -1272,7 +1277,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     simp
   obtain ⟨hQWTime, hQWHeatRaw⟩ :=
     scalar_time_space_product_evolution_within
-      (I := I) (G := flowG (I := I) S) (t := clock.time) (x := x) (T := T)
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t := clock.time) (x := x) (T := T)
       c phi FW (-(1 / clock.elapsed ^ 2)) phi' dW
       ((2 / clock.elapsed) * FW clock.time x)
       hc hphi hh hFWTime.hasDerivWithinAt hFWSmoothAt hWCross hFWHeat
@@ -1281,9 +1286,9 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
   have hQWHeat :
       (-(1 / clock.elapsed ^ 2) * (phi clock.time x * FW clock.time x) +
         c clock.time * (phi' * FW clock.time x + phi clock.time x * dW)) -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qW clock.time) x =
-        ((phi' - laplacianAt (I := I) (flowG (I := I) S) clock.time
+        ((phi' - Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
               (phi clock.time) x) / clock.elapsed +
             phi clock.time x / clock.elapsed ^ 2) * FW clock.time x := by
     rw [hqW, hQWHeatRaw]
@@ -1305,7 +1310,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     simp
   obtain ⟨hQUTimeRaw, _⟩ :=
     scalar_time_space_product_evolution_within
-      (I := I) (G := flowG (I := I) S) (t := clock.time) (x := x) (T := T)
+      (I := I) (G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t := clock.time) (x := x) (T := T)
       psi (fun _ : Real => fun _ : M => (1 : Real)) FU psi' 0 dU
       (-2 * ∑ e : Fin n,
         inner0S (I := I) (S.metric clock.time) x 2
@@ -1325,20 +1330,20 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       (psi' * FU clock.time x + psi clock.time * dU) T clock.time := by
     rw [← hQUTerm]
     simpa only [one_mul, zero_mul, zero_add, add_zero] using hQUTimeRaw
-  have hLapURaw := laplacianAt_smul (I := I) (flowG (I := I) S)
+  have hLapURaw := Family.laplacianAt_smul (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
     clock.time (psi clock.time)
     (hFUSmooth.mdifferentiable (by simp))
     (gradientFun_mdiffAt (I := I) (S.metric clock.time) hFUSmooth x)
-  have hLapU : laplacianAt (I := I) (flowG (I := I) S) clock.time
+  have hLapU : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       (qU clock.time) x =
-        psi clock.time * laplacianAt (I := I) (flowG (I := I) S)
+        psi clock.time * Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
           clock.time (FU clock.time) x := by
-    change laplacianAt (I := I) (flowG (I := I) S) clock.time
+    change Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       ((psi clock.time) • FU clock.time) x = _
     exact hLapURaw
   have hQUHeat :
       (psi' * FU clock.time x + psi clock.time * dU) -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qU clock.time) x =
         psi' * FU clock.time x -
           2 * psi clock.time * ∑ e : Fin n,
@@ -1350,7 +1355,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
                 (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
                 (basis e)) := by
     have hFUHeat' : dU -
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (FU clock.time) x =
         -2 * ∑ e : Fin n,
           inner0S (I := I) (S.metric clock.time) x 2
@@ -1360,7 +1365,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
             (tensor0SCurry (I := I) (M := M) 2 x
               (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
               (basis e)) := by
-      simpa only [FU, flowG] using hFUHeat
+      simpa only [FU, DifferentialGeometry.Geometry.Metric.Family.flowG] using hFUHeat
     rw [hLapU]
     linear_combination psi clock.time * hFUHeat'
   have hBaseSmooth : ContMDiff I 𝓘(Real, Real) ∞ (qBase clock.time) := by
@@ -1468,35 +1473,35 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     mdifferentiableAt_gradientFun_add (I := I) (S.metric clock.time)
       hBaseM hQWmdiff hBaseGrad hQWgrad
   have hLapBaseQW :
-      laplacianAt (I := I) (flowG (I := I) S) clock.time
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (fun y : M => qBase clock.time y + qW clock.time y) x =
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qBase clock.time) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qW clock.time) x := by
-    simpa only [laplacianAt] using
-      laplacian_add_at (I := I) ((flowG (I := I) S).connection clock.time)
-        ((flowG (I := I) S).metric clock.time) hBaseM hQWmdiff hBaseGrad hQWgrad
+    simpa only [Family.laplacianAt] using
+      laplacian_add_at (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection clock.time)
+        ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) hBaseM hQWmdiff hBaseGrad hQWgrad
   have hLapQ :
-      laplacianAt (I := I) (flowG (I := I) S) clock.time
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
           (fun y : M => (qBase clock.time y + qW clock.time y) +
             qU clock.time y) x =
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (fun y : M => qBase clock.time y + qW clock.time y) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qU clock.time) x := by
-    simpa only [laplacianAt] using
-      laplacian_add_at (I := I) ((flowG (I := I) S).connection clock.time)
-        ((flowG (I := I) S).metric clock.time) hBaseQWm hUM hBaseQWgrad hUGrad
+    simpa only [Family.laplacianAt] using
+      laplacian_add_at (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection clock.time)
+        ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric clock.time) hBaseQWm hUM hBaseQWgrad hUGrad
   have hqsplit : q clock.time = fun y : M =>
       (qBase clock.time y + qW clock.time y) + qU clock.time y := rfl
-  have hLap : laplacianAt (I := I) (flowG (I := I) S) clock.time
+  have hLap : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
       (q clock.time) x =
-        laplacianAt (I := I) (flowG (I := I) S) clock.time
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qBase clock.time) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qW clock.time) x +
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
             (qU clock.time) x := by
     rw [hqsplit, hLapQ, hLapBaseQW]
   have hTimeRaw := (hBaseTime.hasDerivWithinAt.add hQWTime).add hQUTime
@@ -1505,7 +1510,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       (derivWithin (fun r : Real => q r x) T clock.time) T clock.time := by
     exact hTimeRaw.congr_deriv (hTimeRaw.derivWithin hT).symm
   have hCombined : derivWithin (fun r : Real => q r x) T clock.time -
-      laplacianAt (I := I) (flowG (I := I) S) clock.time
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
         (q clock.time) x =
       (hamiltonBlockJ
           (fun i j k l => S.rm04 clock.time x
@@ -1528,7 +1533,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
           (fun i j => U_tensor clock.time x
             (vec2 (I := I) (basis i) (basis j)))
           (fun i => W clock.time x (fun _ : Fin 1 => basis i))) +
-        ((phi' - laplacianAt (I := I) (flowG (I := I) S) clock.time
+        ((phi' - Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
               (phi clock.time) x) / clock.elapsed +
             phi clock.time x / clock.elapsed ^ 2) *
           FW clock.time x +
@@ -1553,7 +1558,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
           (vec3 (I := I) (basis e) (basis i) (basis j)) =
         hamiltonTestJetDerivU clock Ric
           (fun p q => if p = q then (1 : Real) else 0) Wc e i j := by
-    change totalNabla0SFun (I := I) (M := M) 2
+    change TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
         (metricCov (I := I) (M := M) (S.metric clock.time))
         (U_tensor clock.time) x
           (vec3 (I := I) (basis e) (basis i) (basis j)) = _
@@ -1574,13 +1579,13 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     rw [← hslotsEI, ← hslotsEJ]
   have hWCoord : FW clock.time x = ∑ i : Fin n, (Wc i) ^ 2 := by
     simpa only [FW, Wc] using
-      normSq0S_one_eq_sum_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_one_eq_sum_orthonormal
         (I := I) (S.metric clock.time) basis horth (W clock.time x)
   have hUCoord : FU clock.time x = ∑ i : Fin n, ∑ j : Fin n,
       (U_tensor clock.time x
         (vec2 (I := I) (basis i) (basis j))) ^ 2 := by
     simpa only [FU] using
-      normSq0S_two_eq_sum_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_two_eq_sum_orthonormal
         (I := I) (S.metric clock.time) basis horth
           (U_tensor clock.time x)
   have hDUCoord :
@@ -1602,7 +1607,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
         (fun p q => if p = q then (1 : Real) else 0) Wc) hDUcomp
   have hQConvTime : (fun r : Real =>
       inner0S (I := I) (S.metric r) x 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
             (S.rm04 r) x)
           ((U_tensor r x).product (U_tensor r x)) +
         2 * inner0S (I := I) (S.metric r) x 3
@@ -1621,7 +1626,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     ring
   have hQConvSpace : (fun y : M =>
       inner0S (I := I) (S.metric clock.time) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
             (S.rm04 clock.time) y)
           ((U_tensor clock.time y).product (U_tensor clock.time y)) +
         2 * inner0S (I := I) (S.metric clock.time) y 3
@@ -1665,9 +1670,9 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
     ∃ (U : ∀ (_ : Real) (y : M),
         HamiltonHarnackTwoForm (TangentSpace I y))
       (U_tensor : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
       (W : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
       (∀ r y, (U r y).toTensor0S = U_tensor r y) ∧
       ContMDiff (I.prod 𝓘(Real, Real))
         (I.prod 𝓘(Real, Tensor0SModel 2 Real E)) ∞
@@ -1686,7 +1691,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
         W clock.time x (fun _ : Fin 1 => Z) = W₀ Z) ∧
       let q := fun r y =>
         inner0S (I := I) (S.metric r) y 4
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+            (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
               (S.rm04 r) y)
             ((U_tensor r y).product (U_tensor r y)) +
           2 * inner0S (I := I) (S.metric r) y 3
@@ -1703,7 +1708,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
       HasDerivAt (fun r : Real => q r x)
           (deriv (fun r : Real => q r x) clock.time) clock.time ∧
         deriv (fun r : Real => q r x) clock.time -
-            laplacianAt (I := I) (flowG (I := I) S) clock.time
+            Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time
               (q clock.time) x =
           hamiltonBlockJ
               (fun i j k l => S.rm04 clock.time x
@@ -1725,7 +1730,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
               (fun i j => U₀ ![basis i, basis j])
               (fun i => W₀ (basis i)) +
             ((a' * h x - a clock.time *
-                  laplacianAt (I := I) (flowG (I := I) S) clock.time h x) /
+                  Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time h x) /
                 clock.elapsed + a clock.time * h x / clock.elapsed ^ 2) *
               (∑ i : Fin n, (W₀ (basis i)) ^ 2) +
             psi' * (∑ i : Fin n, ∑ j : Fin n,
@@ -1754,7 +1759,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
       (S.metric clock.time) hmc x clock
       (metricRicci (I := I) (M := M) (S.metric clock.time) x) U₀ W₀
   have hDU' : ∀ X Y Z : TangentSpace I x,
-      totalNabla0SFun (I := I) (M := M) 2
+      TensorNabla.Iterated.totalNabla0SFun (I := I) (M := M) 2
           (metricCov (I := I) (M := M) (S.metric clock.time))
           (U_tensor clock.time) x ![X, Y, Z] =
         (1 / 2 : Real) *
@@ -1823,13 +1828,13 @@ omit [SigmaCompactSpace M] in
 private theorem hamilton_perturbed_test_scalar_contMDiff
     (S : SolutionFamily (I := I) (M := M))
     (origin r : Real)
-    (U : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
-    (W : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (U : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (W : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (a psi : Real) (h : M → Real)
     (hh : ContMDiff I 𝓘(Real, Real) ∞ h) :
     ContMDiff I 𝓘(Real, Real) ∞ (fun y : M =>
       inner0S (I := I) (S.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
             (S.rm04 r) y)
           ((U y).product (U y)) +
         2 * inner0S (I := I) (S.metric r) y 3
@@ -1844,12 +1849,12 @@ private theorem hamilton_perturbed_test_scalar_contMDiff
         psi * normSq0S (I := I) (S.metric r) y 2 (U y)) := by
   have hK : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M =>
       inner0S (I := I) (S.metric r) y 4
-        (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+        (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
           (S.rm04 r) y)
         ((U y).product (U y))) := by
     simpa only [Nat.reduceAdd] using
       (inner0S_product_contMDiff (I := I) (S.metric r)
-        (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.rm04 r)) U U)
+        (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.rm04 r)) U U)
   have hP : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M =>
       inner0S (I := I) (S.metric r) y 3
         (hamiltonPField (I := I) (S.metric r) y)
@@ -1877,7 +1882,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem tensor0S_family_eventually_ne_zero
     {s : Nat} (t : Real) (x : M)
     (A : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
     (hAjoint : ContMDiff (I.prod 𝓘(Real, Real))
       (I.prod 𝓘(Real, Tensor0SModel s Real E)) ∞
       (fun p : M × Real ↦
@@ -1928,9 +1933,9 @@ private theorem hamilton_test_carrier_eventually_ne_zero
     (U : ∀ (_ : Real) (y : M),
       HamiltonHarnackTwoForm (TangentSpace I y))
     (U_tensor : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (hU_tensor : ∀ r y, (U r y).toTensor0S = U_tensor r y)
     (hUjoint : ContMDiff (I.prod 𝓘(Real, Real))
       (I.prod 𝓘(Real, Tensor0SModel 2 Real E)) ∞
@@ -2201,10 +2206,10 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
             2 * B ^ 2 * (Module.finrank Real E : Real) ^ 3 / psi) *
           normSq0S (I := I) (S.metric clock.time) x 1 W := by
   classical
-  have hinv : MetricInverseInBasis (I := I)
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I)
       (S.metric clock.time) x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real E))) :=
-    metricInverseInBasis_of_orthonormal (I := I)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real E))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I)
       (S.metric clock.time) basis horth
   rw [hamiltonPerturbedHarnackQuadraticAt_eq_block
     (I := I) S clock phi psi x U W basis hinv]
@@ -2215,7 +2220,7 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
       U ![basis a, basis b] = U (fun i => basis (![a, b] i)) := by
         exact congrArg U (by funext i; fin_cases i <;> rfl)
       _ = -U (fun i => basis (![b, a] i)) := by
-        simpa only [HamiltonHarnackTwoForm.component, component0S_apply,
+        simpa only [HamiltonHarnackTwoForm.component, Coordinates.component0S_apply,
           HamiltonHarnackTwoForm.toTensor0S_apply] using
             HamiltonHarnackTwoForm.component_skew (I := I) basis U a b
       _ = -U ![basis b, basis a] := by
@@ -2290,25 +2295,25 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
   have hUnorm :
       normSq0S (I := I) (S.metric clock.time) x 2 U.toTensor0S =
         ∑ a, ∑ b, (U ![basis a, basis b]) ^ 2 := by
-    rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq
       (I := I) (S.metric clock.time) x 2 basis hinv U.toTensor0S]
-    rw [Tensor0SBundle.sum_fin_two_fun]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
     apply Finset.sum_congr rfl
     intro a _
     apply Finset.sum_congr rfl
     intro b _
-    simp only [component0S_apply, HamiltonHarnackTwoForm.toTensor0S_apply]
+    simp only [Coordinates.component0S_apply, HamiltonHarnackTwoForm.toTensor0S_apply]
     congr 1
     exact congrArg U (by funext i; fin_cases i <;> rfl)
   have hWnorm :
       normSq0S (I := I) (S.metric clock.time) x 1 W =
         ∑ a, (W ![basis a]) ^ 2 := by
-    rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq
       (I := I) (S.metric clock.time) x 1 basis hinv W]
-    rw [Tensor0SBundle.sum_fin_one_fun]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_one_fun]
     apply Finset.sum_congr rfl
     intro a _
-    simp only [component0S_apply]
+    simp only [Coordinates.component0S_apply]
     congr 1
     exact congrArg W (by funext i; fin_cases i; rfl)
   rw [hUnorm, hWnorm]
@@ -2347,7 +2352,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_slab_lower_bound
     (I := I) S hS halphaBeta hbetaStop hslab hreg hcomplete hC hcurv
   refine ⟨B, hB, ?_⟩
   intro clock htime x phi psi hpsi U W
-  obtain ⟨basis0, horth0⟩ := exists_orthonormal_basis
+  obtain ⟨basis0, horth0⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (I := I) (S.metric clock.time) x
   have hdim : Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
   let basis : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
@@ -2527,7 +2532,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
   let _ := ‹SigmaCompactSpace M›
   let clock : HarnackClock := ⟨origin, t, ht.1⟩
   obtain ⟨basis0, horth0⟩ :=
-    exists_orthonormal_basis (I := I) (S.metric t) x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (S.metric t) x
   have hdim : Module.finrank Real (TangentSpace I x) =
       Module.finrank Real E := rfl
   let basis : Module.Basis (Fin (Module.finrank Real E)) Real
@@ -2581,7 +2586,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     fun r y ↦ (testU r y, testW r y)
   let f : Real → M → Real := fun r y ↦
     inner0S (I := I) (S.metric r) y 4
-        (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
+        (Coordinates.Field.Tensor0SField.domDomCongr ∞ curvatureSlotSwap
           (S.rm04 r) y)
         ((testUTensor r y).product (testUTensor r y)) +
       2 * inner0S (I := I) (S.metric r) y 3
@@ -2665,7 +2670,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       rw [hamiltonPerturbedHarnackQuadraticAt_eq_inner
         (I := I) S hS ⟨origin, p.1, hpOrigin⟩ hpReg]
       simp only [f, htestUTensor, hamiltonMField, HarnackClock.elapsed,
-        normSq0S_eq_inner, Tensor0SField.domDomCongr_apply]
+        normSq0S_eq_inner, Coordinates.Field.Tensor0SField.domDomCongr_apply]
       ring_nf
     rw [hfQp]
     have hfactorNonneg :
@@ -2839,7 +2844,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
                 (fun p ↦ z.2 ![basis p]) e i j) ^ 2) := by
       simpa only [f, timeDeriv, clock, phi0, Lphi0, psi0,
         W₀, tensor0SOneFormToStrongDual_apply, hWcomp, hamiltonBarrierPhi,
-        Analysis.Parabolic.exponentialBarrierPsi, laplacianAt, flowG, SolutionFamily.connection] using hevolution
+        Analysis.Parabolic.exponentialBarrierPsi, Family.laplacianAt, DifferentialGeometry.Geometry.Metric.Family.flowG, SolutionFamily.connection] using hevolution
     rw [hevolution']
     exact hRhs
   have hvalue : f t x = hamiltonPerturbedHarnackQuadraticValue
@@ -2858,7 +2863,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       simp only [f, clock, phi0, psi0, a, psi, htestUTensorBase,
         htestWBase, htildeEqX, hbarEq, hamiltonMField,
         HarnackClock.elapsed, normSq0S_eq_inner,
-        Tensor0SField.domDomCongr_apply]
+        Coordinates.Field.Tensor0SField.domDomCongr_apply]
       ring_nf
     simpa only [clock, phi0, psi0, a, psi, htildeEqX, hbarEq,
       hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi] using hfQt
@@ -3318,8 +3323,8 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricFamilyNormSq_sections_continuous
     [I.Boundaryless]
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {K : Set Real} (hK : K ⊆ D.regular)
     {P : Type*} [TopologicalSpace P] {s : Nat}
     (time : P → {t : Real // t ∈ K}) (htime : Continuous time)
@@ -3362,7 +3367,7 @@ private theorem metricFamilyNormSq_sections_continuous
     have hcomp (slots : Fin s → Fin (Module.finrank Real E)) : Continuous
         (fun q : Q => A q.1
           (fun a => chartBasisVecFiber (I := I) alpha (slots a) (bQ q))) :=
-      TensorMultilinear.continuous_section_apply_base
+      Multilinear.Bundle.continuous_section_apply_base
         (𝕜 := Real) (I := I) (M := M) bQ hbQ (fun q : Q => A q.1)
         (hA.comp continuous_subtype_val)
         (fun a q => chartBasisVecFiber (I := I) alpha (slots a) (bQ q))
@@ -3387,7 +3392,7 @@ private theorem metricFamilyNormSq_sections_continuous
     refine hsum.congr ?_
     intro q
     let basis := chartBasisFamily (I := I) alpha (hbase q)
-    have hinverse : MetricInverseInBasis (I := I)
+    have hinverse : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I)
         (G.metric (time q.1).1) (bQ q) basis
         (fun i j => chartInvGramMatrix (I := I)
           (G.metric (time q.1).1) alpha (bQ q) i j) := by
@@ -3437,27 +3442,27 @@ private theorem hamiltonCoordinateQuadratic_sections_continuous
         (fun q slots => W q (fun a => v (slots a) q))) := by
   have hRcomp (slots : Fin 4 → Fin (Module.finrank Real E)) : Continuous
       (fun q : P => R q (fun a => v (slots a) q)) :=
-    TensorMultilinear.continuous_section_apply_base
+    Multilinear.Bundle.continuous_section_apply_base
       (𝕜 := Real) (I := I) (M := M) b hb R hR
       (fun a q => v (slots a) q) (fun a => hv (slots a))
   have hPcomp (slots : Fin 3 → Fin (Module.finrank Real E)) : Continuous
       (fun q : P => Pterm q (fun a => v (slots a) q)) :=
-    TensorMultilinear.continuous_section_apply_base
+    Multilinear.Bundle.continuous_section_apply_base
       (𝕜 := Real) (I := I) (M := M) b hb Pterm hP
       (fun a q => v (slots a) q) (fun a => hv (slots a))
   have hMcomp (slots : Fin 2 → Fin (Module.finrank Real E)) : Continuous
       (fun q : P => Mterm q (fun a => v (slots a) q)) :=
-    TensorMultilinear.continuous_section_apply_base
+    Multilinear.Bundle.continuous_section_apply_base
       (𝕜 := Real) (I := I) (M := M) b hb Mterm hM
       (fun a q => v (slots a) q) (fun a => hv (slots a))
   have hUcomp (slots : Fin 2 → Fin (Module.finrank Real E)) : Continuous
       (fun q : P => U q (fun a => v (slots a) q)) :=
-    TensorMultilinear.continuous_section_apply_base
+    Multilinear.Bundle.continuous_section_apply_base
       (𝕜 := Real) (I := I) (M := M) b hb U hU
       (fun a q => v (slots a) q) (fun a => hv (slots a))
   have hWcomp (slots : Fin 1 → Fin (Module.finrank Real E)) : Continuous
       (fun q : P => W q (fun a => v (slots a) q)) :=
-    TensorMultilinear.continuous_section_apply_base
+    Multilinear.Bundle.continuous_section_apply_base
       (𝕜 := Real) (I := I) (M := M) b hb W hW
       (fun a q => v (slots a) q) (fun a => hv (slots a))
   exact hamiltonCoordinateQuadratic_continuous _ _ _ _ _ _ hgInv
@@ -3520,12 +3525,12 @@ theorem hamiltonHarnackQuadratic_continuous [I.Boundaryless]
     have hrmTotal : Continuous
         (fun q : Q => Bundle.TotalSpace.mk' (Tensor0SModel 4 Real E) (b q)
           (S.rm04 q.1.1.1 (b q))) := by
-      unfold tensor0SFamilyContinuousOnSet at hrmFamily
+      unfold DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet at hrmFamily
       exact hrmFamily.comp hpull
     have hpTotal : Continuous
         (fun q : Q => Bundle.TotalSpace.mk' (Tensor0SModel 3 Real E) (b q)
           (hamiltonPAt (I := I) (S.metric q.1.1.1) (b q))) := by
-      unfold tensor0SFamilyContinuousOnSet at hpFamily
+      unfold DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet at hpFamily
       change Continuous
         ((fun q : {t : Real // t ∈ K} × M =>
           Bundle.TotalSpace.mk' (Tensor0SModel 3 Real E) q.2
@@ -3537,7 +3542,7 @@ theorem hamiltonHarnackQuadratic_continuous [I.Boundaryless]
             (1 / (2 * (q.1.1.1 - origin)) : Real) •
               metricRicci (I := I) (M := M)
                 (S.metric q.1.1.1) (b q))) := by
-      unfold tensor0SFamilyContinuousOnSet at hmFamily
+      unfold DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet at hmFamily
       change Continuous
         ((fun q : {t : Real // t ∈ K} × M =>
           Bundle.TotalSpace.mk' (Tensor0SModel 2 Real E) q.2
@@ -3605,7 +3610,7 @@ theorem hamiltonHarnackQuadratic_continuous [I.Boundaryless]
     have hxbase : b q ∈ (trivializationAt E (TangentSpace I) alpha).baseSet :=
       hbase q
     let basis := chartBasisFamily (I := I) alpha hxbase
-    have hinverse : MetricInverseInBasis (I := I)
+    have hinverse : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I)
         (S.metric q.1.1.1) (b q) basis
         (fun i j => (chartInvGramMatrix (I := I)
           (S.metric q.1.1.1) alpha (b q)) i j) := by
@@ -4239,29 +4244,29 @@ private theorem hamiltonPAt_restrictOpen
   change hamiltonPAt (I := I) (g.restrictOpen (I := I) O) x
       ![eM.symm A, eM.symm B, eM.symm C] =
     hamiltonPAt (I := I) g (x : M) ![A, B, C]
-  have hABC := DifferentialGeometry.CheegerGromovCompactness.ricCovTower_restrictOpen
+  have hABC := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_restrictOpen
     (I := I) g O 1 x ![eM.symm A, eM.symm B, eM.symm C]
-  have hBAC := DifferentialGeometry.CheegerGromovCompactness.ricCovTower_restrictOpen
+  have hBAC := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_restrictOpen
     (I := I) g O 1 x ![eM.symm B, eM.symm A, eM.symm C]
-  have hABC' : DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+  have hABC' : DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) (g.restrictOpen (I := I) O)
         (g.restrictOpen (I := I) O) 1 x
           ![eM.symm A, eM.symm B, eM.symm C] =
-      DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) g g 1 (x : M) ![A, B, C] := by
     calc
-      _ = DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      _ = DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
           (I := I) g g 1 (x : M)
             ![eM.symm A, eM.symm B, eM.symm C] := hABC
       _ = _ := by congr 1
-  have hBAC' : DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+  have hBAC' : DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) (g.restrictOpen (I := I) O)
         (g.restrictOpen (I := I) O) 1 x
           ![eM.symm B, eM.symm A, eM.symm C] =
-      DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) g g 1 (x : M) ![B, A, C] := by
     calc
-      _ = DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      _ = DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
           (I := I) g g 1 (x : M)
             ![eM.symm B, eM.symm A, eM.symm C] := hBAC
       _ = _ := by congr 1
@@ -4279,9 +4284,9 @@ private theorem hamiltonPAt_restrictOpen
   unfold hamiltonPAt hamiltonP
   simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.domDomCongr_apply]
   rw [hswapO, hswapM]
-  simpa [DifferentialGeometry.CheegerGromovCompactness.ricCovTower,
-    DifferentialGeometry.CheegerGromovCompactness.iterCov, metricNablaRic,
-    metricRicci, metricCov, DifferentialGeometry.CheegerGromovCompactness.covStep] using
+  simpa [DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov, metricNablaRic,
+    metricRicci, metricCov, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep] using
     congrArg₂ (fun p q : Real => p - q) hABC' hBAC'
 
 omit [SigmaCompactSpace M] in
@@ -4298,22 +4303,22 @@ private theorem metricNabla2Ric_restrictOpen
           (restrictOpenTangentEquiv (I := I) O x).symm D] =
       metricNabla2Ric (I := I) (M := M) g (x : M) ![A, B, C, D] := by
   let eM := restrictOpenTangentEquiv (I := I) O x
-  have h := DifferentialGeometry.CheegerGromovCompactness.ricCovTower_restrictOpen
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_restrictOpen
     (I := I) g O 2 x ![eM.symm A, eM.symm B, eM.symm C, eM.symm D]
   have hleft : metricNabla2Ric (I := I) (M := O)
       (g.restrictOpen (I := I) O) x
         ![eM.symm A, eM.symm B, eM.symm C, eM.symm D] =
-      DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) (g.restrictOpen (I := I) O)
           (g.restrictOpen (I := I) O) 2 x
             ![eM.symm A, eM.symm B, eM.symm C, eM.symm D] := by rfl
   have hright : metricNabla2Ric (I := I) (M := M) g (x : M)
         ![A, B, C, D] =
-      DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+      DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) g g 2 (x : M) ![A, B, C, D] := by rfl
   rw [hleft, hright]
   calc
-    _ = DifferentialGeometry.CheegerGromovCompactness.ricCovTower
+    _ = DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower
         (I := I) g g 2 (x : M)
           ![eM.symm A, eM.symm B, eM.symm C, eM.symm D] := h
     _ = _ := by congr 1
@@ -4335,7 +4340,7 @@ private theorem metricRm04_restrictOpen
           ![eM.symm A, eM.symm B, eM.symm C, eM.symm D] =
       metricRm04 (I := I) (M := M) g (x : M)
         ![eM.symm A, eM.symm B, eM.symm C, eM.symm D] := by
-    have hraw := DifferentialGeometry.CheegerGromovCompactness.metricRm04_restrictOpen_eval
+    have hraw := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricRm04_restrictOpen_eval
       (I := I) g O x ![eM.symm A, eM.symm B, eM.symm C, eM.symm D]
     simp only [mfderiv_subtype_val_apply (I := I) O x] at hraw
     exact hraw.trans (congrArg (metricRm04 (I := I) (M := M) g (x : M))
@@ -4365,7 +4370,7 @@ private theorem metricRicci_restrictOpen
         (g.restrictOpen (I := I) O) x ![eM.symm A, eM.symm B] =
       metricRicci (I := I) (M := M) g (x : M)
         ![eM.symm A, eM.symm B] := by
-    have hraw := DifferentialGeometry.CheegerGromovCompactness.metricRicci_restrictOpen_eval
+    have hraw := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricRicci_restrictOpen_eval
       (I := I) g O x ![eM.symm A, eM.symm B]
     simp only [mfderiv_subtype_val_apply (I := I) O x] at hraw
     exact hraw.trans (congrArg (metricRicci (I := I) (M := M) g (x : M))
@@ -4398,7 +4403,7 @@ private theorem hamiltonHarnackQuadraticAt_restrictOpen
     let WO : Tensor0SSpace 1 I x :=
       W.compContinuousLinearMap (fun _ => eM.toContinuousLinearMap)
     hamiltonHarnackQuadraticAt (I := I)
-        (DifferentialGeometry.CheegerGromovCompactness.solutionOnRestrictOpen
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen
           (I := I) S O) clock x UO WO =
       hamiltonHarnackQuadraticAt (I := I) S clock (x : M) U W := by
   dsimp only
@@ -4407,12 +4412,12 @@ private theorem hamiltonHarnackQuadraticAt_restrictOpen
     U.compContinuousLinearMap eM.toContinuousLinearMap
   let WO : Tensor0SSpace 1 I x :=
     W.compContinuousLinearMap (fun _ => eM.toContinuousLinearMap)
-  let SO := DifferentialGeometry.CheegerGromovCompactness.solutionOnRestrictOpen
+  let SO := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen
     (I := I) S O
   have hSO : IsSolutionOn (I := I) SO _ :=
-    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen
       (I := I) S hS O
-  obtain ⟨basisM, horthM⟩ := exists_orthonormal_basis
+  obtain ⟨basisM, horthM⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (I := I) (M := M) (S.metric clock.time) (x : M)
   let basisO := basisM.map eM.symm.toLinearEquiv
   have hbasisO (a) : basisO a = eM.symm (basisM a) := by
@@ -4426,17 +4431,17 @@ private theorem hamiltonHarnackQuadraticAt_restrictOpen
     rw [restrictOpenTangentEquiv_symm_apply,
       restrictOpenTangentEquiv_symm_apply]
     exact horthM i j
-  have hinvM : MetricInverseInBasis (I := I) (M := M)
+  have hinvM : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M)
       (S.metric clock.time) (x : M) basisM
-        (identityInvMetric
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I (x : M))))) :=
-    metricInverseInBasis_of_orthonormal (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := M)
       (S.metric clock.time) basisM horthM
-  have hinvO : MetricInverseInBasis (I := I) (M := O)
+  have hinvO : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := O)
       (SO.metric clock.time) x basisO
-        (identityInvMetric
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I (x : M))))) :=
-    metricInverseInBasis_of_orthonormal (I := I) (M := O)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := O)
       (SO.metric clock.time) basisO horthO
   have hquadraticO := hamiltonHarnackQuadraticAt_eq_hamiltonBlockQuadratic
     (I := I) SO clock x UO WO basisO hinvO
@@ -4494,13 +4499,13 @@ private theorem hamiltonHarnackQuadraticAt_restrictOpen
         ![basisM a, basisM b]
     rw [← hvecO, ← hvecM,
       hamiltonMAt_apply_basis (I := I) SO hSO clock ht x basisO
-        (identityInvMetric
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I (x : M))))) hinvO a b,
       hamiltonMAt_apply_basis (I := I) S hS clock ht (x : M) basisM
-        (identityInvMetric
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I (x : M))))) hinvM a b]
     simp only [hbasisO]
-    dsimp only [SO, DifferentialGeometry.CheegerGromovCompactness.solutionOnRestrictOpen]
+    dsimp only [SO, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen]
     have hvec2 (A B : TangentSpace I x) : vec2 A B = ![A, B] := by
       funext i
       fin_cases i <;> rfl
@@ -4610,10 +4615,10 @@ private theorem hamiltonHarnackQuadraticAt_nonneg_on_slab
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) O := by
     change IsManifold I ∞ O
     infer_instance
-  let SO := DifferentialGeometry.CheegerGromovCompactness.solutionOnRestrictOpen
+  let SO := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen
     (I := I) S O
   have hSO : IsSolutionOn (I := I) SO _ :=
-    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen
       (I := I) S hS O
   have hcompleteO : RiemannianMetricComplete
       (I := I) (SO.metric alphaMinus) := by
@@ -4626,12 +4631,12 @@ private theorem hamiltonHarnackQuadraticAt_nonneg_on_slab
     change normSq0S (I := I) ((S.metric s).restrictOpen (I := I) O)
       y 4 (metricRm04 (I := I) (M := O)
         ((S.metric s).restrictOpen (I := I) O) y) ≤ C
-    rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply]
     have htensor : metricRm04 (I := I) (M := O)
           ((S.metric s).restrictOpen (I := I) O) y =
         metricRm04 (I := I) (M := M) (S.metric s) (y : M) := by
       ext slots
-      have h := DifferentialGeometry.CheegerGromovCompactness.metricRm04_restrictOpen_eval
+      have h := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricRm04_restrictOpen_eval
         (I := I) (S.metric s) O y slots
       simp only [mfderiv_subtype_val_apply (I := I) O y] at h
       exact h.trans (congrArg
@@ -4650,7 +4655,7 @@ private theorem hamiltonHarnackQuadraticAt_nonneg_on_slab
       (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
         (I := I) (M := M) (S.metric s) (y : M)).mp
         (hR s hs (y : M)) n c (fun i => v i) (fun i => w i)
-    simpa only [SO, DifferentialGeometry.CheegerGromovCompactness.solutionOnRestrictOpen,
+    simpa only [SO, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen,
       metricRm04StandardAt_restrictOpen,
       mfderiv_subtype_val_apply (I := I) O y] using h
   let clock : HarnackClock := ⟨origin, t, ht.1⟩

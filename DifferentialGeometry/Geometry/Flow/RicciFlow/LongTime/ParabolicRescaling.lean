@@ -68,7 +68,7 @@ theorem ball_castRescale_iff {t : Icc (0 : ℝ) H.toHistory.horizon}
   have hc0 : ENNReal.ofReal (Real.sqrt c⁻¹) ≠ 0 :=
     (ENNReal.ofReal_pos.mpr hs).ne'
   have hctop : ENNReal.ofReal (Real.sqrt c⁻¹) ≠ ⊤ := ENNReal.ofReal_ne_top
-  have hgen := @DifferentialGeometry.MetricSpace.mem_eball_map_iff_of_edist_mul
+  have hgen := @DifferentialGeometry.Topology.MetricSpace.mem_eball_map_iff_of_edist_mul
     (H.toHistory.stageAt t).Carrier
     ((H.rescale c hc).toHistory.stageAt (H.rescaleTime hc t)).Carrier
     instα instβ e (c := ENNReal.ofReal (Real.sqrt c⁻¹)) (r := ENNReal.ofReal r)

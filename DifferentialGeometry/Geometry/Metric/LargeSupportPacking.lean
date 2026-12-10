@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -40,4 +40,4 @@ theorem large_support_packing_of_local_scale_control
     DifferentialGeometry.Geometry.Metric.ncard_le_pow_finrank_of_pairwiseDisjoint_balls
       I hI r P x₀ r₀ b B δ hr₀ hb hB hr hdisjoint hscale hflat hδ hinterior
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

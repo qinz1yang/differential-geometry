@@ -12,7 +12,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H)

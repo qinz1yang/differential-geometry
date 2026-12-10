@@ -17,7 +17,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Neck.SpatialNeck
 
 private theorem exists_first_exit_of_leaves
     {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsClosed K)
@@ -44,16 +44,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance neckExitC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace SpatialNeckWitness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness
+open DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.length_gt_of_leaves_core (hsmall : epsilon ≤ spatialNeckControlEpsilon)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness.length_gt_of_leaves_core (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x0 : spatialNeckBuffer epsilon) (hx0 : |x0.val.2| ≤ 5 * Real.pi)
     {γ : ℝ → N} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1))
     (hstart : γ 0 = W.embedding x0)
@@ -63,7 +63,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
   let _ : Nonempty (spatialNeckBuffer epsilon) := ⟨x0⟩
   have hdim : Module.finrank ℝ ((EuclideanSpace ℝ (Fin 2)) × ℝ) =
       Module.finrank ℝ E := by simpa [Module.finrank_prod] using W.dimension_three.symm
-  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
     DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
   let F := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
@@ -107,7 +107,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     change F.symm (γ s) ∈ spatialNeckClosedCore epsilon
     rw [← hxeq, hleft]
     exact hx
-  have hβ : ContMDiffOn 𝓘(ℝ, ℝ) SpatialNeckCylinderModel 1 β (Icc 0 t) :=
+  have hβ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel 1 β (Icc 0 t) :=
     (F.contMDiffOn_invFun.of_le (by simp)).comp
       (hγ.mono (Icc_subset_Icc le_rfl ht.2)) (fun s hs => hKtarget (hstay s hs))
   have hβ0 : β 0 = x0 := by
@@ -146,7 +146,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
   have hENN := (ENNReal.ofReal_lt_ofReal_iff (lt_trans (by positivity) hstrict)).mpr hstrict
   exact (hENN.trans_le hlower).trans_le (metricPathELength_mono h γ le_rfl ht.2)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.short_curve_stays_core (hsmall : epsilon ≤ spatialNeckControlEpsilon)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness.short_curve_stays_core (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x0 : spatialNeckBuffer epsilon) (hx0 : |x0.val.2| ≤ 5 * Real.pi)
     {γ : ℝ → N} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1))
     (hstart : γ 0 = W.embedding x0)

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,10 +47,10 @@ theorem tendsto_metricDerivNormSupOn_of_time_lipschitz
   filter_upwards [eventually_ge_atTop N, hL, hσI, hsmall] with n hn hLn hσn hsmalln
   have hzero : (0 : ℝ) ∈ Icc (-c) 0 := ⟨neg_nonpos.mpr hc.le, le_rfl⟩
   have hsup0 : 0 ≤ metricDerivNormSupOn K p (g n 0) g₀ g₀ :=
-    CheegerGromovCompactness.metricDerivNormSupOn_nonneg K p _ _ _
+    Convergence.metricDerivNormSupOn_nonneg K p _ _ _
   have hbound : metricDerivNormSupOn K p (g n (σ n)) g₀ g₀ ≤
       metricDerivNormSupOn K p (g n 0) g₀ g₀ + L' * |σ n| := by
-    refine metricDerivNormSupOn_le_of_forall K p _ _ _ _ (by positivity) ?_
+    refine Convergence.Time.metricDerivNormSupOn_le_of_forall K p _ _ _ _ (by positivity) ?_
     intro a ha x hx
     have h1 : metricDerivNorm a (g n (σ n)) (g n 0) g₀ x ≤
         L' * |σ n - 0| := by
@@ -58,8 +58,8 @@ theorem tendsto_metricDerivNormSupOn_of_time_lipschitz
       exact h.trans (mul_le_mul_of_nonneg_right (le_max_left L 0) (abs_nonneg _))
     have h2 : metricDerivNorm a (g n 0) g₀ g₀ x ≤
         metricDerivNormSupOn K p (g n 0) g₀ g₀ :=
-      derivNorm_le_sup hK ha _ _ _ hx
-    have htri := metricDerivNorm_triangle a (g n (σ n)) (g n 0) g₀ g₀ x
+      Convergence.CovariantDerivative.derivNorm_le_sup hK ha _ _ _ hx
+    have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle a (g n (σ n)) (g n 0) g₀ g₀ x
     have hsum := htri.trans (add_le_add h1 h2)
     simpa only [sub_zero, add_comm] using hsum
   have hcont := hN n hn

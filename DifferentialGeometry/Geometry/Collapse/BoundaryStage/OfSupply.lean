@@ -14,7 +14,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -23,12 +22,12 @@ namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,7 +36,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryCompletion
+namespace OfSupply.BoundaryCompletion
 
 def ofSupply (C : BoundaryCompletionData W g) : BoundaryCompletion W g where
   metric := C.metric
@@ -56,9 +55,9 @@ theorem complete_ofSupply (C : BoundaryCompletionData W g) :
     (ofSupply C).complete = C.complete :=
   rfl
 
-end BoundaryCompletion
+end OfSupply.BoundaryCompletion
 
-namespace BoundaryScale
+namespace OfSupply.BoundaryScale
 
 def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) : BoundaryScale W g w Λ where
@@ -73,9 +72,9 @@ theorem rho_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b
     (ofSupply S).rho p = S.rho p :=
   rfl
 
-end BoundaryScale
+end OfSupply.BoundaryScale
 
-namespace BoundaryCharts
+namespace OfSupply.BoundaryCharts
 
 def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
@@ -93,14 +92,14 @@ theorem family_eq_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ
     S.family = BoundaryCharts.ofSupply S :=
   rfl
 
-end BoundaryCharts
+end OfSupply.BoundaryCharts
 
 namespace Slots
 
 def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (Φ : BoundaryInteriorSlots S) :
-    Slots S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryCharts.ofSupply S) where
+    Slots S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryCharts.ofSupply S) where
   stageTags := Φ.stageTags
   stageCore := Φ.stageCore
   stageEnlargement := Φ.stageEnlargement
@@ -118,8 +117,8 @@ namespace BoundarySeparatedCollar
 
 theorem ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    BoundarySeparatedCollar S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryCharts.ofSupply S) ↔ S.SeparatedCollarZero :=
+    BoundarySeparatedCollar S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryCharts.ofSupply S) ↔ S.SeparatedCollarZero :=
   Iff.rfl
 
 end BoundarySeparatedCollar
@@ -175,215 +174,215 @@ theorem stageTags_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ
 
 end Slots
 
-namespace BoundarySupplyCore
+
 
 theorem stageCentres_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) = S.stageCentres :=
+    stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) = S.stageCentres :=
   rfl
 
 theorem scaleMarker_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    scaleMarker (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) S.boundaryCollar = S.scaleMarker :=
+    scaleMarker (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) S.boundaryCollar = S.scaleMarker :=
   rfl
 
-end BoundarySupplyCore
+
 
 theorem zeroTag_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM) (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
+    θ W g δn n B oM) (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
     zeroTag k = S.zeroTag k :=
   rfl
 
 theorem zeroRadius_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM) (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    zeroRadius (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) k = S.zeroRadius k :=
+    θ W g δn n B oM) (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    zeroRadius (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) k = S.zeroRadius k :=
   rfl
 
 theorem scaleCLM_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    (scaleCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) = S.scaleCLM :=
+    (scaleCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) = S.scaleCLM :=
   rfl
 
 theorem circleRow_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    circleRow S.boundaryCollar (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) (h := S.ba_spec.1) = S.circleRow :=
+    circleRow S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) (h := S.ba_spec.1) = S.circleRow :=
   rfl
 
 theorem edgeRow_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    edgeRow S.boundaryCollar (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) (h := S.ba_spec.2.1) = S.edgeRow :=
+    edgeRow S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) (h := S.ba_spec.2.1) = S.edgeRow :=
   rfl
 
 theorem slimRow_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    slimRow S.boundaryCollar (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) (h := S.ba_spec.2.2) = S.slimRow :=
+    slimRow S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) (h := S.ba_spec.2.2) = S.slimRow :=
   rfl
 
 theorem boundaryList_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (st : Fin 3) (a : W.pieceInterior ⊤) :
-    boundaryList S.boundaryCollar (BoundaryScale.ofSupply S) (Δ := Δ) st a =
+    boundaryList S.boundaryCollar (OfSupply.BoundaryScale.ofSupply S) (Δ := Δ) st a =
       S.boundaryList st a :=
   rfl
 
-namespace BoundarySupplyCore
+
 
 theorem intSlotW_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (t : BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) (y : W.Carrier) :
-    intSlotW (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-        (BoundaryCharts.ofSupply S) t y = S.intSlotW t y := by
+    (t : BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) (y : W.Carrier) :
+    intSlotW (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+        (OfSupply.BoundaryCharts.ofSupply S) t y = S.intSlotW t y := by
   rcases t with j | j | j | i | b
   · have h : (Sum.inl j : S.IntTag) ≠ S.scaleTag := by
       simp [BoundarySupplyCore.scaleTag]
     simp only [intSlotW, BoundarySupplyCore.intSlotW, h, ite_false,
-      BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+      OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
     rfl
   · have h : (Sum.inr (Sum.inl j) : S.IntTag) ≠ S.scaleTag := by
       simp [BoundarySupplyCore.scaleTag]
     simp only [intSlotW, BoundarySupplyCore.intSlotW, h, ite_false,
-      BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+      OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
     rfl
   · have h : (Sum.inr (Sum.inr (Sum.inl j)) : S.IntTag) ≠ S.scaleTag := by
       simp [BoundarySupplyCore.scaleTag]
     simp only [intSlotW, BoundarySupplyCore.intSlotW, h, ite_false,
-      BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+      OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
     rfl
   · have h : (Sum.inr (Sum.inr (Sum.inr (Sum.inl i))) : S.IntTag) ≠ S.scaleTag := by
       simp [BoundarySupplyCore.scaleTag]
     simp only [intSlotW, BoundarySupplyCore.intSlotW, h, ite_false,
-      BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+      OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
     rfl
   · cases b
     · simp only [intSlotW, BoundarySupplyCore.intSlotW, BoundarySupplyCore.scaleTag, ite_true,
-        BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+        OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
     · have h : (Sum.inr (Sum.inr (Sum.inr (Sum.inr true))) : S.IntTag) ≠ S.scaleTag := by
         simp [BoundarySupplyCore.scaleTag]
       simp only [intSlotW, BoundarySupplyCore.intSlotW, h, ite_false,
-        BoundaryCompletion.ofSupply, BoundaryScale.ofSupply, BoundaryCharts.ofSupply]
+        OfSupply.BoundaryCompletion.ofSupply, OfSupply.BoundaryScale.ofSupply, OfSupply.BoundaryCharts.ofSupply]
       rfl
 
-end BoundarySupplyCore
+
 
 theorem boundaryOriginalMap_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    boundaryOriginalMap S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-        (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) = S.boundaryOriginalMap := by
+    boundaryOriginalMap S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+        (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) = S.boundaryOriginalMap := by
   funext y
   unfold boundaryOriginalMap Collapse.boundaryOriginalMap boundaryAugmentedMap
   congr 1
   funext t
   rcases t with t | b
-  · exact BoundarySupplyCore.intSlotW_ofSupply S t y
+  · exact BoundaryStage.intSlotW_ofSupply S t y
   · rfl
 
 theorem circleEta_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    circleEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) = S.circleEta :=
+    circleEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) = S.circleEta :=
   rfl
 
 theorem edgeEta_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    edgeEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) = S.edgeEta :=
+    edgeEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) = S.edgeEta :=
   rfl
 
 theorem slimEta_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    slimEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) = S.slimEta :=
+    slimEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) = S.slimEta :=
   rfl
 
 theorem edgeHeightRaw_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    edgeHeightRaw (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) = S.edgeHeightRaw :=
+    edgeHeightRaw (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) = S.edgeHeightRaw :=
   rfl
 
 theorem intTag_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) = S.IntTag :=
+    BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) = S.IntTag :=
   rfl
 
 theorem boundaryAmbient_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+    BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
       (Fin S.boundaryCollar.cusp.count) =
       BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   rfl
 
 theorem markerIdx_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) :
-    MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) = S.MarkerIdx :=
+    MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) = S.MarkerIdx :=
   rfl
 
 theorem markerTag_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = S.markerTag m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = S.markerTag m := by
   rcases m with j | j | j <;> rfl
 
 theorem markerCentre_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerCentre (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = S.markerCentre m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerCentre (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = S.markerCentre m := by
   rcases m with j | j | j <;> rfl
 
 theorem markerStage_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerStage (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = S.markerStage m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerStage (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = S.markerStage m := by
   rcases m with j | j | j <;> rfl
 
 theorem markerCore7_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerCore7 (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) m = S.markerCore7 m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerCore7 (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) m = S.markerCore7 m := by
   rcases m with j | j | j <;> rfl
 
 theorem markerCLM_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = S.markerCLM m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = S.markerCLM m := by
   rcases m with j | j | j <;> rfl
 
 theorem markerBlockCLM_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    markerBlockCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = S.markerBlockCLM m := by
+    (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    markerBlockCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = S.markerBlockCLM m := by
   rcases m with j | j | j <;> rfl
 
 theorem zeroBlockCLM_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM)
-    (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
-    zeroBlockCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) k = S.zeroBlockCLM k := by
+    (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
+    zeroBlockCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) k = S.zeroBlockCLM k := by
   rfl
 
 namespace References
@@ -394,8 +393,8 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
     {eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E}
     {row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ}
     (R : BoundaryStageReferences (S := S) Φ st E eta row) :
-    References S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) st E eta row :=
+    References S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) st E eta row :=
   { planes := R.planes
     ref_mem := R.ref_mem
     coord_eq := R.coord_eq
@@ -425,31 +424,31 @@ theorem full_marker_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc 
     (hR : Collapse.BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) :
     ∀ εc σ : ℝ, 0 < εc → 0 ≤ σ → σ ≤ εc / 10000 →
       ∀ (x₀ : W.pieceInterior ⊤)
-        (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)),
-        markerStage (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m = st →
-        ∀ p ∈ markerCore7 (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-            (BoundaryCharts.ofSupply S) m,
+        (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)),
+        markerStage (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m = st →
+        ∀ p ∈ markerCore7 (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+            (OfSupply.BoundaryCharts.ofSupply S) m,
         ∀ y ∈ (Slots.ofSupply S Φ).stageCloud st,
           (closedBall y (80 * εc⁻¹ *
               (References.ofSupply S Φ R).planes.radius x₀ σ
-                (fun q : W.pieceInterior ⊤ => (BoundaryScale.ofSupply S).rho q) y) ∩
+                (fun q : W.pieceInterior ⊤ => (OfSupply.BoundaryScale.ofSupply S).rho q) y) ∩
             ball ((Slots.ofSupply S Φ).stageProj st
                 ((Slots.ofSupply S Φ).stageMap p.val)) (8 * εc⁻¹ *
               (References.ofSupply S Φ R).planes.radius x₀ σ
-                (fun q : W.pieceInterior ⊤ => (BoundaryScale.ofSupply S).rho q)
+                (fun q : W.pieceInterior ⊤ => (OfSupply.BoundaryScale.ofSupply S).rho q)
                 ((Slots.ofSupply S Φ).stageProj st
                   ((Slots.ofSupply S Φ).stageMap p.val)))).Nonempty →
-          markerCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-              (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m y =
-              (BoundaryScale.ofSupply S).rho (markerCentre m) ∧
+          markerCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+              (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m y =
+              (OfSupply.BoundaryScale.ofSupply S).rho (markerCentre m) ∧
             (References.ofSupply S Φ R).planes.plane y ≤
               LinearMap.ker (markerCLM (P := S.boundaryCollar)
-                (M := BoundaryCompletion.ofSupply S.completion)
-                (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m :
-                BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-                  (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+                (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m :
+                BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                  (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
                   (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ) := by
   intro εc σ hε hσ hσε x₀ m hm p hp y hy hmeet
   rw [markerStage_ofSupply] at hm
@@ -471,7 +470,7 @@ theorem full_marker_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc 
     exact hmeet
   have h := hR.full_marker εc σ hε hσ hσε x₀ m hm p hp y hy' hmeet'
   convert h using 1
-  · rw [markerCLM_ofSupply, BoundaryScale.rho_ofSupply, markerCentre_ofSupply]
+  · rw [markerCLM_ofSupply, OfSupply.BoundaryScale.rho_ofSupply, markerCentre_ofSupply]
     rfl
   · simp only [References.planes_ofSupply, markerCLM_ofSupply]
     rfl
@@ -485,31 +484,31 @@ theorem zero_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc �
     (hR : Collapse.BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) :
     ∀ εc σ : ℝ, 0 < εc → σ ≤ εc / 10000 →
       ∀ (x₀ : W.pieceInterior ⊤)
-        (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+        (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
         (p : W.pieceInterior ⊤),
         (Slots.ofSupply S Φ).stageProj st ((Slots.ofSupply S Φ).stageMap p.val) ∈
           (Slots.ofSupply S Φ).stageCloud st →
-        200 * zeroRadius (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-            (BoundaryCharts.ofSupply S) k / T < (BoundaryScale.ofSupply S).rho p →
+        200 * zeroRadius (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+            (OfSupply.BoundaryCharts.ofSupply S) k / T < (OfSupply.BoundaryScale.ofSupply S).rho p →
         ∀ y ∈ (Slots.ofSupply S Φ).stageCloud st,
           (closedBall y (80 * εc⁻¹ *
               (References.ofSupply S Φ R).planes.radius x₀ σ
-                (fun q : W.pieceInterior ⊤ => (BoundaryScale.ofSupply S).rho q) y) ∩
+                (fun q : W.pieceInterior ⊤ => (OfSupply.BoundaryScale.ofSupply S).rho q) y) ∩
             ball ((Slots.ofSupply S Φ).stageProj st
                 ((Slots.ofSupply S Φ).stageMap p.val)) (8 * εc⁻¹ *
               (References.ofSupply S Φ R).planes.radius x₀ σ
-                (fun q : W.pieceInterior ⊤ => (BoundaryScale.ofSupply S).rho q)
+                (fun q : W.pieceInterior ⊤ => (OfSupply.BoundaryScale.ofSupply S).rho q)
                 ((Slots.ofSupply S Φ).stageProj st
                   ((Slots.ofSupply S Φ).stageMap p.val)))).Nonempty →
-          zeroBlockCLM (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-              (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) k y = 0 ∧
+          zeroBlockCLM (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+              (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) k y = 0 ∧
             (References.ofSupply S Φ R).planes.plane y ≤
               LinearMap.ker (zeroBlockCLM (P := S.boundaryCollar)
-                (M := BoundaryCompletion.ofSupply S.completion)
-                (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) k :
-                BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-                  (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+                (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) k :
+                BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                  (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
                   (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   intro εc σ hε hσε x₀ k p hx hρ y hy hmeet
   have hx' : Φ.stageProj st (S.boundaryOriginalMap p.val) ∈ Φ.stageCloud st := by
@@ -519,7 +518,7 @@ theorem zero_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc �
     rw [Slots.stageCloud_ofSupply] at hy
     exact hy
   have hρ' : 200 * S.zeroRadius k / T < S.rho p := by
-    simpa only [zeroRadius_ofSupply, BoundaryScale.rho_ofSupply] using hρ
+    simpa only [zeroRadius_ofSupply, OfSupply.BoundaryScale.rho_ofSupply] using hρ
   have hmeet' : (closedBall y (80 * εc⁻¹ *
         R.planes.radius x₀ σ (fun q : W.pieceInterior ⊤ => S.rho q) y) ∩
       ball (Φ.stageProj st (S.boundaryOriginalMap p.val)) (8 * εc⁻¹ *
@@ -573,10 +572,10 @@ theorem scale_zero_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc �
     st = 0 → ∀ x ∈ (Slots.ofSupply S Φ).stageCloud st,
       (References.ofSupply S Φ R).planes.plane x ≤
         LinearMap.ker (scaleCLM (P := S.boundaryCollar)
-          (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) :
-          BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+          (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) :
+          BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
             (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ) := by
   intro hst x hx
   rw [scaleCLM_ofSupply]
@@ -596,19 +595,19 @@ theorem small_pp_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ 
       ∀ q : W.pieceInterior ⊤,
         (Slots.ofSupply S Φ).stageProj st
           ((Slots.ofSupply S Φ).stageMap q.val) = x →
-        ∀ m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S),
-          (BoundaryScale.ofSupply S).rho (markerCentre m) <
-              (BoundaryScale.ofSupply S).rho q / 5 →
+        ∀ m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S),
+          (OfSupply.BoundaryScale.ofSupply S).rho (markerCentre m) <
+              (OfSupply.BoundaryScale.ofSupply S).rho q / 5 →
             (References.ofSupply S Φ R).planes.plane x ≤
               LinearMap.ker (markerCLM (P := S.boundaryCollar)
-                (M := BoundaryCompletion.ofSupply S.completion)
-                (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m :
-                BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-                  (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+                (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m :
+                BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+                  (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
                   (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ) := by
   intro x hx q hq m hm
-  rw [BoundaryScale.rho_ofSupply, markerCentre_ofSupply] at hm
+  rw [OfSupply.BoundaryScale.rho_ofSupply, markerCentre_ofSupply] at hm
   rw [markerCLM_ofSupply]
   change (R.planes.plane x) ≤
     LinearMap.ker (S.markerCLM m :
@@ -623,21 +622,21 @@ theorem small_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc 
     {R : BoundaryStageReferences (S := S) Φ st E eta row} {Γ sg eg : ℝ}
     (hR : Collapse.BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) :
     ∀ x (hx : x ∈ (Slots.ofSupply S Φ).stageCloud st)
-      (m : MarkerIdx (M := BoundaryCompletion.ofSupply S.completion)
-        (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)),
-      (BoundaryScale.ofSupply S).rho (markerCentre m) ≤
-        smallBlockFactor st * (BoundaryScale.ofSupply S).rho
+      (m : MarkerIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+        (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)),
+      (OfSupply.BoundaryScale.ofSupply S).rho (markerCentre m) ≤
+        smallBlockFactor st * (OfSupply.BoundaryScale.ofSupply S).rho
           ((References.ofSupply S Φ R).planes.ref ⟨x, hx⟩) →
       (References.ofSupply S Φ R).planes.plane x ≤
         LinearMap.ker (markerBlockCLM (P := S.boundaryCollar)
-          (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S) m :
-          BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+          (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S) m :
+          BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
             (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   intro x hx m hm
   rw [References.planes_ofSupply] at hm
-  rw [BoundaryScale.rho_ofSupply, markerCentre_ofSupply] at hm
+  rw [OfSupply.BoundaryScale.rho_ofSupply, markerCentre_ofSupply] at hm
   rw [markerBlockCLM_ofSupply]
   change (R.planes.plane x) ≤
     LinearMap.ker (S.markerBlockCLM m : BoundaryAmbient S.IntTag
@@ -654,8 +653,8 @@ theorem ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s'
     {R : BoundaryStageReferences (S := S) Φ st E eta row} {Γ sg eg : ℝ}
     (hR : Collapse.BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) :
     BoundaryEnhancedPlaneSpecWithComparableRadii
-      (P := S.boundaryCollar) (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)
+      (P := S.boundaryCollar) (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)
       (Φ := Slots.ofSupply S Φ) (st := st) (E := E) (eta := eta) (row := row)
       (References.ofSupply S Φ R) Γ sg eg :=
   { prune_slot := hR.prune_slot
@@ -678,8 +677,8 @@ namespace AugmentedData
 def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
     (D : BoundaryAugmentedData (S := S) Φ) :
-    AugmentedData S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) where
+    AugmentedData S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) where
   separated := D.separated
   circleRow := S.circleRow
   edgeRow := S.edgeRow
@@ -696,8 +695,8 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
     θ W g δn n B oM)
     {Γ Sg eg : Fin 3 → ℝ}
     (DP : Collapse.BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg) :
-    AugmentedPlaneModel S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S)
+    AugmentedPlaneModel S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S)
       (Slots.ofSupply S (actualSlots S)) Γ Sg eg where
   toAugmentedData := AugmentedData.ofSupply S (actualSlots S) DP.toBoundaryAugmentedData
   circle_spec := BoundaryEnhancedPlaneSpecWithComparableRadii.ofSupply S (actualSlots S) DP.circle_spec
@@ -730,28 +729,28 @@ theorem stageZeroCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs 
     {D : BoundaryAugmentedData (S := S) Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
-    letI := inducedMetricSpace (BoundaryCompletion.ofSupply S.completion).metric
+    letI := inducedMetricSpace (OfSupply.BoundaryCompletion.ofSupply S.completion).metric
     (ContDiff ℝ ∞ ((Slots.ofSupply S Φ).cutoff 0) ∧
-      (∀ z : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+      (∀ z : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
           (Fin S.boundaryCollar.cusp.count), (Slots.ofSupply S Φ).cutoff 0 z ∈ Icc (0 : ℝ) 1) ∧
       (∀ p : W.pieceInterior ⊤,
-        (∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-            (BoundaryCharts.ofSupply S) 0,
-          dist p j < 200 * (BoundaryScale.ofSupply S).rho j ∧
-            ‖circleEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) j p‖ < 6) →
+        (∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+            (OfSupply.BoundaryCharts.ofSupply S) 0,
+          dist p j < 200 * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+            ‖circleEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) j p‖ < 6) →
         (Slots.ofSupply S Φ).cutoff 0 ((Slots.ofSupply S Φ).stageMap p.val) = 1) ∧
       (∀ p : W.Carrier, (Slots.ofSupply S Φ).stageMap p ∈ tsupport ((Slots.ofSupply S Φ).cutoff 0) →
         ∃ q : W.pieceInterior ⊤, q.val = p ∧
-          ∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) 0,
-            dist q j < 200 * (BoundaryScale.ofSupply S).rho j ∧
-              ‖circleEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-                (BoundaryCharts.ofSupply S) j q‖ ≤ 13 / 2) ∧
+          ∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) 0,
+            dist q j < 200 * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+              ‖circleEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+                (OfSupply.BoundaryCharts.ofSupply S) j q‖ ≤ 13 / 2) ∧
       ∀ p : W.Carrier,
         ‖fderiv ℝ ((Slots.ofSupply S Φ).cutoff 0) ((Slots.ofSupply S Φ).stageMap p)‖ ≤
-          bcut / (BoundaryScale.ofSupply S).rho p) := by
+          bcut / (OfSupply.BoundaryScale.ofSupply S).rho p) := by
   convert C.cutoff_bindings.1 using 1
   · exact Iff.rfl
   · simp only [boundaryAmbient_ofSupply S]
@@ -762,21 +761,21 @@ theorem stageOneCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
     {D : BoundaryAugmentedData (S := S) Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
-    letI := inducedMetricSpace (BoundaryCompletion.ofSupply S.completion).metric
+    letI := inducedMetricSpace (OfSupply.BoundaryCompletion.ofSupply S.completion).metric
     (ContDiffOn ℝ ∞ ((Slots.ofSupply S Φ).cutoff 1)
-        {z | 0 < scaleMarker (BoundaryCompletion.ofSupply S.completion)
-          (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) S.boundaryCollar z} ∧
-      (∀ z : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+        {z | 0 < scaleMarker (OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) S.boundaryCollar z} ∧
+      (∀ z : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
           (Fin S.boundaryCollar.cusp.count), (Slots.ofSupply S Φ).cutoff 1 z ∈ Icc (0 : ℝ) 1) ∧
       (∀ p : W.pieceInterior ⊤,
-        (∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-            (BoundaryCharts.ofSupply S) 1,
-          dist p j < 100 * Δ * (BoundaryScale.ofSupply S).rho j ∧
-            |edgeEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) j p| < 6 * Δ ∧
-            edgeHeightRaw (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) p < 6 * Δ) →
+        (∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+            (OfSupply.BoundaryCharts.ofSupply S) 1,
+          dist p j < 100 * Δ * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+            |edgeEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) j p| < 6 * Δ ∧
+            edgeHeightRaw (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) p < 6 * Δ) →
         (Slots.ofSupply S Φ).cutoff 1
           ((Slots.ofSupply S Φ).adjust 0
             ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
@@ -786,16 +785,16 @@ theorem stageOneCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
             ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
             ((Slots.ofSupply S Φ).stageMap p) ∈ tsupport ((Slots.ofSupply S Φ).cutoff 1) →
         ∃ q : W.pieceInterior ⊤, q.val = p ∧
-          ∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) 1,
-            dist q j < 100 * Δ * (BoundaryScale.ofSupply S).rho j ∧
-              |edgeEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-                (BoundaryCharts.ofSupply S) j q| < 7 * Δ ∧
-              edgeHeightRaw (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-                (BoundaryCharts.ofSupply S) q < 7 * Δ) ∧
+          ∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) 1,
+            dist q j < 100 * Δ * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+              |edgeEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+                (OfSupply.BoundaryCharts.ofSupply S) j q| < 7 * Δ ∧
+              edgeHeightRaw (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+                (OfSupply.BoundaryCharts.ofSupply S) q < 7 * Δ) ∧
       ∀ p : W.Carrier, ∀ t ∈ Icc (0 : ℝ) 1,
-        0 < scaleMarker (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-          (BoundaryCharts.ofSupply S) S.boundaryCollar
+        0 < scaleMarker (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+          (OfSupply.BoundaryCharts.ofSupply S) S.boundaryCollar
           ((1 - t) • (Slots.ofSupply S Φ).stageMap p +
             t • (Slots.ofSupply S Φ).adjust 0
               ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
@@ -805,14 +804,14 @@ theorem stageOneCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
             t • (Slots.ofSupply S Φ).adjust 0
               ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
               ((Slots.ofSupply S Φ).stageMap p))‖ ≤
-          bcut / (BoundaryScale.ofSupply S).rho p) := by
+          bcut / (OfSupply.BoundaryScale.ofSupply S).rho p) := by
   convert C.cutoff_bindings.2.1 using 1
-  · simp only [BoundarySupplyCore.scaleMarker_ofSupply, boundaryAmbient_ofSupply S]
+  · simp only [BoundaryStage.scaleMarker_ofSupply, boundaryAmbient_ofSupply S]
     exact Iff.rfl
-  · simp only [BoundarySupplyCore.scaleMarker_ofSupply, boundaryAmbient_ofSupply S,
+  · simp only [BoundaryStage.scaleMarker_ofSupply, boundaryAmbient_ofSupply S,
       Slots.cutoff_ofSupply, Slots.stageMap_ofSupply, Slots.adjust_ofSupply,
-      StageSlot.map_ofSupply, BoundarySupplyCore.stageCentres_ofSupply,
-      edgeEta_ofSupply, edgeHeightRaw_ofSupply, BoundaryScale.rho_ofSupply]
+      StageSlot.map_ofSupply, BoundaryStage.stageCentres_ofSupply,
+      edgeEta_ofSupply, edgeHeightRaw_ofSupply, OfSupply.BoundaryScale.rho_ofSupply]
     exact Iff.rfl
 
 theorem stageTwoCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -820,17 +819,17 @@ theorem stageTwoCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
     {D : BoundaryAugmentedData (S := S) Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
-    letI := inducedMetricSpace (BoundaryCompletion.ofSupply S.completion).metric
+    letI := inducedMetricSpace (OfSupply.BoundaryCompletion.ofSupply S.completion).metric
     (ContDiff ℝ ∞ ((Slots.ofSupply S Φ).cutoff 2) ∧
-      (∀ z : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+      (∀ z : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
           (Fin S.boundaryCollar.cusp.count), (Slots.ofSupply S Φ).cutoff 2 z ∈ Icc (0 : ℝ) 1) ∧
       (∀ p : W.pieceInterior ⊤,
-        (∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-            (BoundaryCharts.ofSupply S) 2,
-          dist p j < 1000000 * Δ * (BoundaryScale.ofSupply S).rho j ∧
-            |slimEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) j p| < 6 * (10 ^ 5 * Δ)) →
+        (∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+            (OfSupply.BoundaryCharts.ofSupply S) 2,
+          dist p j < 1000000 * Δ * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+            |slimEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) j p| < 6 * (10 ^ 5 * Δ)) →
         (Slots.ofSupply S Φ).cutoff 2
           ((Slots.ofSupply S Φ).adjust 1
             ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 1).map
@@ -844,11 +843,11 @@ theorem stageTwoCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
               ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
               ((Slots.ofSupply S Φ).stageMap p)) ∈ tsupport ((Slots.ofSupply S Φ).cutoff 2) →
         ∃ q : W.pieceInterior ⊤, q.val = p ∧
-          ∃ j ∈ stageCentres (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-              (BoundaryCharts.ofSupply S) 2,
-            dist q j < 1000000 * Δ * (BoundaryScale.ofSupply S).rho j ∧
-              |slimEta (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-                (BoundaryCharts.ofSupply S) j q| < 7 * (10 ^ 5 * Δ)) ∧
+          ∃ j ∈ stageCentres (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+              (OfSupply.BoundaryCharts.ofSupply S) 2,
+            dist q j < 1000000 * Δ * (OfSupply.BoundaryScale.ofSupply S).rho j ∧
+              |slimEta (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+                (OfSupply.BoundaryCharts.ofSupply S) j q| < 7 * (10 ^ 5 * Δ)) ∧
       ∀ p : W.Carrier, ∀ t ∈ Icc (0 : ℝ) 1,
         ‖fderiv ℝ ((Slots.ofSupply S Φ).cutoff 2)
           ((1 - t) • (Slots.ofSupply S Φ).stageMap p +
@@ -857,13 +856,13 @@ theorem stageTwoCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs �
               ((Slots.ofSupply S Φ).adjust 0
                 ((fun st => StageSlot.ofSupply S Φ (C.slot st)) 0).map
                 ((Slots.ofSupply S Φ).stageMap p)))‖ ≤
-          bcut / (BoundaryScale.ofSupply S).rho p) := by
+          bcut / (OfSupply.BoundaryScale.ofSupply S).rho p) := by
   convert C.cutoff_bindings.2.2 using 1
   · exact Iff.rfl
   · simp only [boundaryAmbient_ofSupply S, Slots.cutoff_ofSupply,
       Slots.stageMap_ofSupply, Slots.adjust_ofSupply, StageSlot.map_ofSupply,
-      BoundarySupplyCore.stageCentres_ofSupply, slimEta_ofSupply,
-      BoundaryScale.rho_ofSupply]
+      BoundaryStage.stageCentres_ofSupply, slimEta_ofSupply,
+      OfSupply.BoundaryScale.rho_ofSupply]
     exact Iff.rfl
 
 theorem stageCutoffBindings_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -871,8 +870,8 @@ theorem stageCutoffBindings_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ 
     {D : BoundaryAugmentedData (S := S) Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
-    StageCutoffBindings S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) bcut
+    StageCutoffBindings S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ) bcut
       (AugmentedData.ofSupply S Φ D)
       (fun st => StageSlot.ofSupply S Φ (C.slot st)) := by
   unfold StageCutoffBindings
@@ -917,8 +916,8 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
     {DP : Collapse.BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg}
     {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
     (W : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj) :
-    WithBounds S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-      (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S)
+    WithBounds S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S)
       (Slots.ofSupply S (actualSlots S)) (AugmentedPlaneModel.ofSupply S DP)
       Kj Ξ c cw bcut bder κ cadj where
   toChain := Chain.ofSupply S (actualSlots S) W.toChain

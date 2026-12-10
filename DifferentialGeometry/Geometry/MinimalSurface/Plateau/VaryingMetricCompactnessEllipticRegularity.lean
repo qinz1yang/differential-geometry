@@ -12,9 +12,9 @@ set_option autoImplicit false
 open Filter Set InnerProductSpace
 open scoped Topology ContDiff Nat
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-open Parabolic.Euclidean
+open Analysis.Parabolic.Euclidean
 
 variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -28,33 +28,33 @@ theorem norm_fderiv_center_le_of_laplacian_bound
     (hD : ∀ x ∈ Metric.ball c R, ‖fderiv ℝ f x‖ ≤ D)
     (hB : ∀ x ∈ Metric.ball c R, ‖Laplacian.laplacian f x‖ ≤ B) :
     ‖fderiv ℝ f c‖ ≤ (Real.sqrt t)⁻¹ * heatC1 V * M +
-      2 * (B + 2 * ballCutoffFDerivBound (R / 4) (R / 2) * D +
-        Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) * M) *
+      2 * (B + 2 * Analysis.ballCutoffFDerivBound (R / 4) (R / 2) * D +
+        Module.finrank ℝ V * Analysis.ballCutoffFDeriv2Bound (R / 4) (R / 2) * M) *
         heatC1 V * Real.sqrt t := by
-  let χ := ballCutoff c (R / 4) (R / 2)
+  let χ := Analysis.ballCutoff c (R / 4) (R / 2)
   let g : V → F := fun x => χ x • f x
   have hr : 0 ≤ R / 4 := by positivity
   have hrR : R / 4 < R / 2 := by linarith
-  have hχ : ContDiff ℝ 2 χ := (ballCutoff_contDiff c (R / 4) (R / 2)).of_le (by
+  have hχ : ContDiff ℝ 2 χ := (Analysis.ballCutoff_contDiff c (R / 4) (R / 2)).of_le (by
       change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
       exact WithTop.coe_le_coe.mpr le_top)
   have hsupp : tsupport g ⊆ Metric.closedBall c (R / 2) :=
-    (tsupport_smul_subset_left χ f).trans (ballCutoff_tsupport_subset_closedBall hr hrR)
+    (tsupport_smul_subset_left χ f).trans (Analysis.ballCutoff_tsupport_subset_closedBall hr hrR)
   have hsupp' : tsupport g ⊆ Metric.ball c R := by
     intro x hx
     exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp (hsupp hx)).trans_lt (by linarith))
   have hg : ContDiff ℝ 2 g :=
     (hχ.contDiffOn.smul hf).contDiff_of_tsupport_subset Metric.isOpen_ball hsupp'
-  have hgcs : HasCompactSupport g := (ballCutoff_hasCompactSupport hr hrR).smul_right
+  have hgcs : HasCompactSupport g := (Analysis.ballCutoff_hasCompactSupport hr hrR).smul_right
   have hc : c ∈ Metric.ball c R := Metric.mem_ball_self hR
   have hM0 : 0 ≤ M := (norm_nonneg (f c)).trans (hM c hc)
   have hD0 : 0 ≤ D := (norm_nonneg (fderiv ℝ f c)).trans (hD c hc)
   have hB0 : 0 ≤ B := (norm_nonneg (Laplacian.laplacian f c)).trans (hB c hc)
-  have hK1 := ballCutoffFDerivBound_nonneg hr hrR
-  have hK2 := ballCutoffFDeriv2Bound_nonneg hr hrR
+  have hK1 := Analysis.ballCutoffFDerivBound_nonneg hr hrR
+  have hK2 := Analysis.ballCutoffFDeriv2Bound_nonneg hr hrR
   have hχnorm (x : V) : ‖χ x‖ ≤ 1 := by
-    rw [Real.norm_eq_abs, abs_of_nonneg (ballCutoff_mem_Icc c (R / 4) (R / 2) x).1]
-    exact (ballCutoff_mem_Icc c (R / 4) (R / 2) x).2
+    rw [Real.norm_eq_abs, abs_of_nonneg (Analysis.ballCutoff_mem_Icc c (R / 4) (R / 2) x).1]
+    exact (Analysis.ballCutoff_mem_Icc c (R / 4) (R / 2) x).2
   have hgnorm (x : V) : ‖g x‖ ≤ M := by
     by_cases hx : x ∈ Metric.ball c R
     · calc
@@ -63,15 +63,15 @@ theorem norm_fderiv_center_le_of_laplacian_bound
         _ = M := one_mul M
     · have he : g x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hsupp' h))
       simpa only [he, norm_zero] using hM0
-  have hχD (x : V) : ‖fderiv ℝ χ x‖ ≤ ballCutoffFDerivBound (R / 4) (R / 2) := by
-    rw [show χ = ballCutoff c (R / 4) (R / 2) from rfl, fderiv_ballCutoff]
-    exact norm_ballCutoffFDeriv_le hr hrR x
+  have hχD (x : V) : ‖fderiv ℝ χ x‖ ≤ Analysis.ballCutoffFDerivBound (R / 4) (R / 2) := by
+    rw [show χ = Analysis.ballCutoff c (R / 4) (R / 2) from rfl, Analysis.fderiv_ballCutoff]
+    exact Analysis.norm_ballCutoffFDeriv_le hr hrR x
   have hχB (x : V) : ‖Laplacian.laplacian χ x‖ ≤
-      Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) :=
-    norm_laplacian_ballCutoff_le hr hrR x
+      Module.finrank ℝ V * Analysis.ballCutoffFDeriv2Bound (R / 4) (R / 2) :=
+    Analysis.norm_laplacian_ballCutoff_le hr hrR x
   have hgB (x : V) : ‖Laplacian.laplacian g x‖ ≤
-      B + 2 * ballCutoffFDerivBound (R / 4) (R / 2) * D +
-        Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) * M := by
+      B + 2 * Analysis.ballCutoffFDerivBound (R / 4) (R / 2) * D +
+        Module.finrank ℝ V * Analysis.ballCutoffFDeriv2Bound (R / 4) (R / 2) * M := by
     by_cases hx : x ∈ Metric.ball c R
     · have hh := hχ.contDiffAt.norm_laplacian_fun_smul_le
         ((hf x hx).contDiffAt (Metric.isOpen_ball.mem_nhds hx))
@@ -91,20 +91,20 @@ theorem norm_fderiv_center_le_of_laplacian_bound
   have heq : g =ᶠ[𝓝 c] f := by
     filter_upwards [Metric.ball_mem_nhds c (by positivity : 0 < R / 4)] with x hx
     dsimp [g, χ]
-    rw [ballCutoff_eq_one_of_mem_closedBall hr hrR (Metric.ball_subset_closedBall hx), one_smul]
+    rw [Analysis.ballCutoff_eq_one_of_mem_closedBall hr hrR (Metric.ball_subset_closedBall hx), one_smul]
   rw [← heq.fderiv_eq]
-  exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
+  exact Analysis.norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
 private theorem ballCutoffFDerivBound_quarter {R : ℝ} (hR : 0 < R) :
-    ballCutoffFDerivBound (R / 4) (R / 2) = 16 * CutoffProfile.derivBound / (3 * R) := by
-  unfold ballCutoffFDerivBound
+    Analysis.ballCutoffFDerivBound (R / 4) (R / 2) = 16 * Analysis.Calculus.Cutoff.Profile.derivBound / (3 * R) := by
+  unfold Analysis.ballCutoffFDerivBound
   field_simp
   ring
 
 private theorem ballCutoffFDeriv2Bound_quarter {R : ℝ} (hR : 0 < R) :
-    ballCutoffFDeriv2Bound (R / 4) (R / 2) =
-      352 * CutoffProfile.derivBound / (9 * R ^ 2) := by
-  unfold ballCutoffFDeriv2Bound
+    Analysis.ballCutoffFDeriv2Bound (R / 4) (R / 2) =
+      352 * Analysis.Calculus.Cutoff.Profile.derivBound / (9 * R ^ 2) := by
+  unfold Analysis.ballCutoffFDeriv2Bound
   field_simp
   ring
 
@@ -118,10 +118,10 @@ theorem exists_norm_fderiv_center_le :
   let : MeasurableSpace V := borel V
   have : BorelSpace V := ⟨rfl⟩
   set h := heatC1 V with hh
-  set k := CutoffProfile.derivBound with hk
+  set k := Analysis.Calculus.Cutoff.Profile.derivBound with hk
   set n : ℝ := (Module.finrank ℝ V : ℝ) with hn
   have h0 : 0 ≤ h := heatC1_nonneg (V := V)
-  have k0 : 0 ≤ k := CutoffProfile.derivBound_nonneg
+  have k0 : 0 ≤ k := Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
   have n0 : 0 ≤ n := Nat.cast_nonneg _
   have hhk : 0 ≤ h * k := mul_nonneg h0 k0
   have hnhk : 0 ≤ n * (h * k) := mul_nonneg n0 hhk
@@ -356,7 +356,7 @@ theorem small_oscillation_regularity :
   let : MeasurableSpace V := borel V
   have : BorelSpace V := ⟨rfl⟩
   obtain ⟨ε, hε, CH, _, hHeinz⟩ :=
-    exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound (V := V) (F := F)
+    Analysis.exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound (V := V) (F := F)
   refine ⟨ε, hε, ?_⟩
   intro δ β K k₀ R₀ hR₀ hβ hβδ
   suffices H : ∀ (k : ℕ) (R : ℝ), 0 < R → ∃ C : ℝ, ∀ (f : V → F) (N : F × (V →L[ℝ] F) → F)
@@ -534,4 +534,4 @@ theorem uniform_jet_bound_of_small_oscillation {ι : Type*} :
   obtain ⟨hf, hfU, hosc, hPDE⟩ := hsol i x hx
   exact hC (f i) (N i) (U i) x (y₀ i x) (hU i) (hN i) (hNK i) (hNq i) hf hfU hosc hPDE
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

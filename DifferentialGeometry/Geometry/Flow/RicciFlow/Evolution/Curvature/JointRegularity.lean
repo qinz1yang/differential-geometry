@@ -12,12 +12,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
 private theorem rm04_chart_contMDiffAt_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) (x : M)
     (K : Fin 4 → Fin (Module.finrank ℝ E)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -38,7 +35,7 @@ private theorem rm04_chart_contMDiffAt_of_solution
   obtain ⟨a, b, ⟨hat, htb⟩, hab⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp (D.regular_isOpen.mem_nhds ht)
   obtain ⟨c, hac, hct⟩ := exists_between hat
-  let D' := RealTimeInterval.closedOpen c b (hct.trans htb)
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen c b (hct.trans htb)
   have hcar : D'.carrier ⊆ D.carrier := by
     intro s hs
     exact D.regular_subset (hab ⟨hac.trans_le hs.1, hs.2⟩)
@@ -50,7 +47,7 @@ private theorem rm04_chart_contMDiffAt_of_solution
     (self_mem_chartLeviCivitaGoodSet (I := I) x) K
 
 theorem contMDiffOn_regular_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)) ∞
@@ -61,7 +58,7 @@ theorem contMDiffOn_regular_of_solution
   intro p hp
   rw [contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_snd, ?_⟩
-  let B := continuousMultilinearMapBasis (chartModelBasis E) 4
+  let B := continuousMultilinearMapBasis (Analysis.Multilinear.Coordinates.chartModelBasis E) 4
   let f := fun q : ℝ × M =>
     (trivializationAt (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)
       (Bundle.continuousMultilinearMap ℝ 4 E (TangentSpace I)) p.2
@@ -84,7 +81,7 @@ theorem contMDiffOn_regular_of_solution
 
 omit [I.Boundaryless] in
 theorem continuousOn_carrier_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) :
     ContinuousOn
       (fun p : ℝ × M => (⟨p.2, S.rm04 p.1 p.2⟩ :

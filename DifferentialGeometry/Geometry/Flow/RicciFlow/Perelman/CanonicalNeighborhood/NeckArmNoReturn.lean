@@ -13,15 +13,14 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem distance_toReal_oscillation_le
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p v z : M)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p v z : M)
     (hvz : riemannianEDistOf g v z ≠ ⊤) :
     |(riemannianEDistOf g p z).toReal - (riemannianEDistOf g p v).toReal| ≤
       (riemannianEDistOf g v z).toReal := by
@@ -42,32 +41,31 @@ private theorem distance_toReal_oscillation_le
     rw [riemannianEDistOf_comm g z v] at hlower
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-theorem rescaledMetric_zero (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+theorem rescaledMetric_zero (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     (t Q : ℝ) (hQ : 0 < Q) :
     rescaledMetric S t Q hQ 0 = scaleMetric Q hQ (S.metric t) := by
   simp only [rescaledMetric, parabolicTime_zero]
 
 theorem edistOf_rescaledMetric_zero
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
     riemannianEDistOf (rescaledMetric S t Q hQ 0) y z =
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.metric t) y z := by
   rw [rescaledMetric_zero S t Q hQ, edistOf_scale]
 
 theorem exists_fixed_neck_central_diameter :
-    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t) (p q : Sphere 2),
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
         (neck.map (p, 0)) (neck.map (q, 0)) ≤ ENNReal.ofReal Dc := by
@@ -90,14 +88,14 @@ theorem exists_fixed_neck_central_diameter :
   exact hdist.trans hlen
 
 theorem StrongNeck.centralSphere_distance_sub_center_le
-    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {v : M} {t : ℝ} (neck : StrongNeck S J eps v t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ y z : Sphere 2,
       riemannianEDistOf (rescaledMetric S t (S.scalar t v) neck.Q_pos 0)
         (neck.map (y, 0)) (neck.map (z, 0)) ≤ ENNReal.ofReal Dc)
     (p : M) {z : M} (hz : z ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-    |Geometry.Metric.metricDistance (S.metric t) p z - Geometry.Metric.metricDistance (S.metric t) p v| ≤
+    |DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) p z - DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) p v| ≤
       Dc / Real.sqrt (S.scalar t v) := by
   obtain ⟨y, hy, rfl⟩ := hz
   have hy0 : y.2 = 0 := hy.2
@@ -116,10 +114,10 @@ theorem StrongNeck.centralSphere_distance_sub_center_le
       Dc / Real.sqrt (S.scalar t v) := by
     apply (le_div_iff₀ hsqrt).mpr
     simpa only [mul_comm] using hreal
-  exact (distance_toReal_oscillation_le (S.metric t) p v (neck.map y) hfinite).trans hbound
+  exact (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.distance_toReal_oscillation_le (S.metric t) p v (neck.map y) hfinite).trans hbound
 
-theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S J eps x t) {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :
     ENNReal.ofReal (R / 2) ≤
@@ -153,8 +151,8 @@ theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
   have hb : |l| ≤ R := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
   linarith
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.metric t) x) (neck : StrongNeck S J eps x t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ p q : Sphere 2,
@@ -185,7 +183,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem
   linarith
 
 theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
       (a : MinimizingArm (S.metric t) x) (s₀ : ℝ), s₀ ∈ Icc (0 : ℝ) a.length →
       ∀ (q : Sphere 2) (l : ℝ), a.point s₀ = neck.map (q, l) → H₀ ≤ |l| → |l| < eps⁻¹ →
@@ -197,7 +195,7 @@ theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
     (by linarith) hl'
 
 theorem exists_fixed_neck_two_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
       (a b : MinimizingArm (S.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →

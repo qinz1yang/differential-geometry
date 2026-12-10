@@ -13,13 +13,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -27,11 +26,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 theorem inner_velocity_eq_zero_of_parallel_of_geodesic
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -76,7 +73,7 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
         (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
           (R := ℝ) hs ((mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E))
     have hf_eq : f =ᶠ[𝓝 t₀]
-        fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s := by
+        fun s => Connection.ParallelTransport.AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s := by
       filter_upwards [hsrc_mem] with s hs
       have hVs := hVround s hs
       have hus := huround s hs
@@ -84,16 +81,16 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
           ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Vrep s))
           ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (urep s)) := by
         rw [hf_def]; rw [hVs, hus]
-      rw [this, inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α (Vrep s) (urep s)]
-      rw [AlongCurve.chartGramAlongCurve_def]
+      rw [this, Connection.ParallelTransport.inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α (Vrep s) (urep s)]
+      rw [Connection.ParallelTransport.chartGramAlongCurve_def]
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
       have hinv : (extChartAt I α).symm (chartCurve (I := I) α γ s) = γ s := by
-        rw [chartCurve_def]
+        rw [Connection.ParallelTransport.chartCurve_def]
         refine (extChartAt I α).left_inv ?_
         rw [extChartAt_source_eq_chartAt_source (I := I)]
         rw [TangentBundle.trivializationAt_baseSet] at hs
         exact hs
-      rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, hinv]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hinv]
     have hu_hasDerivAt :
         HasDerivAt (chartCurve (I := I) α γ)
           (deriv (chartCurve (I := I) α γ) t₀) t₀ := by
@@ -109,7 +106,7 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
       have hxsrc : γ t₀ ∈ (extChartAt I α).source := by
         rw [extChartAt_source]; exact mem_chart_source H (γ t₀)
       exact
-        Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+        DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
         (I := I) α ((extChartAt I α).map_source hxsrc)
     have hVrep_hasDerivAt : HasDerivAt Vrep (deriv Vrep t₀) t₀ :=
       ((hVdiff t₀ ht₀).hasDerivAt)
@@ -133,7 +130,7 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
       intro s hs
       have hs' : γ s ∈ (chartAt H α).source := hs
       rw [hurep_def, chartRepAt_apply]
-      rw [MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+      rw [Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
         (I := I) (M := M) (γ := γ) hγ α (t := s) hs']
       rfl
     have hurep_eq : urep =ᶠ[𝓝 t₀] deriv (chartCurve (I := I) α γ) :=
@@ -149,7 +146,7 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
     have hurep_hasDerivAt : HasDerivAt urep (deriv (deriv (chartCurve (I := I) α γ)) t₀) t₀ :=
       hu_deriv_hasDerivAt.congr_of_eventuallyEq hurep_eq
     have hgram :=
-      AlongCurve.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep urep
+      Connection.ParallelTransport.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep urep
         (uPrime := fun _ => deriv (chartCurve (I := I) α γ) t₀)
         (Vprime := fun _ => deriv Vrep t₀)
         (Wprime := fun _ => deriv (deriv (chartCurve (I := I) α γ)) t₀)
@@ -161,8 +158,8 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
             (chartCurve (I := I) α γ t₀) = 0 := by
       have : chartCovDerivAlong (I := I) g α γ Vrep t₀ = 0 := by
         rw [hα_def, hVrep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
-      rw [chartCovDerivAlong_def] at this
+        exact (Connection.ParallelTransport.Derivative.covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
+      rw [Connection.ParallelTransport.chartCovDerivAlong_def] at this
       exact this
     have hcorru :
         deriv (deriv (chartCurve (I := I) α γ)) t₀ +
@@ -173,16 +170,16 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
       have hvel0 :
           covDerivAlong (I := I) g γ
             (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀ = 0 :=
-        (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t₀ hγ).mpr hgeoeq
+        (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t₀ hγ).mpr hgeoeq
       have hchart0 : chartCovDerivAlong (I := I) g α γ urep t₀ = 0 := by
         rw [hα_def, hurep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ
+        exact (Connection.ParallelTransport.Derivative.covDerivAlong_eq_zero_iff (I := I) g γ
           (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀).mp hvel0
-      rw [chartCovDerivAlong_def] at hchart0
+      rw [Connection.ParallelTransport.chartCovDerivAlong_def] at hchart0
       rw [hurep_eq.deriv_eq] at hchart0
       exact hchart0
     have hderiv0 : HasDerivAt
-        (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s) 0 t₀ := by
+        (fun s => Connection.ParallelTransport.AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s) 0 t₀ := by
       convert hgram using 1
       simp only [hcorrV, hcorru]
       simp
@@ -201,4 +198,4 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
   rw [hft]
   exact hPerp0
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic

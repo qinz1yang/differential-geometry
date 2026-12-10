@@ -21,11 +21,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def chartChristoffelBracketOfGram
     (G : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
     (i j l : Fin (Module.finrank ℝ E)) (p : ℝ × E) : ℝ :=
-  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
       (fun y => G (p.1, y) l j) p.2 +
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
       (fun y => G (p.1, y) l i) p.2 -
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
       (fun y => G (p.1, y) i j) p.2
 
 def chartChristoffelOfGram
@@ -37,9 +37,9 @@ def chartChristoffelOfGram
 def chartRiemannTensorOfGram
     (G : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
     (i j k l : Fin (Module.finrank ℝ E)) (p : ℝ × E) : ℝ :=
-  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
       (fun y => chartChristoffelOfGram G i k l (p.1, y)) p.2 -
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
       (fun y => chartChristoffelOfGram G i j l (p.1, y)) p.2 +
     (∑ m : Fin (Module.finrank ℝ E),
       (chartChristoffelOfGram G j m l p * chartChristoffelOfGram G i k m p -
@@ -59,10 +59,10 @@ def chartScalarOfGram
 private theorem partialDeriv_eq_fderivWithin_of_isOpen'
     {U : Set E} (hU : IsOpen U) (u : E → ℝ)
     (q : Fin (Module.finrank ℝ E)) {y : E} (hy : y ∈ U) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q u y =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q u y =
       fderivWithin ℝ u U y
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q) := by
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv,
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q) := by
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv,
     fderivWithin_of_isOpen hU hy]
 
 omit [FiniteDimensional ℝ E] in
@@ -142,7 +142,7 @@ theorem contDiffWithinAt_partialDeriv
     (q : Fin (Module.finrank ℝ E)) :
     ContDiffWithinAt ℝ ∞
       (fun p : ℝ × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q
           (fun y => Ψ (p.1, y)) p.2) (S ×ˢ U) p := by
   obtain ⟨s₀, y₀⟩ := p
   have hy₀ : y₀ ∈ U := hp.2
@@ -162,7 +162,7 @@ theorem contDiffWithinAt_partialDeriv
     contDiffWithinAt_snd
   have hk : ContDiffWithinAt ℝ ∞
       (fun _ : ℝ × E =>
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q) (S ×ˢ U) (s₀, y₀) :=
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q) (S ×ˢ U) (s₀, y₀) :=
     contDiffWithinAt_const
   have hfd := hf.fderivWithin_apply hg hk hU.uniqueDiffOn (le_refl _) hp hst
   exact hfd.congr

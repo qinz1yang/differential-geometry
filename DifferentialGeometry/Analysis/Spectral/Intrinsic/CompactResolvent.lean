@@ -16,11 +16,10 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace Spectral.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -36,30 +35,30 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorResolventL2_eq_comp (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    tensorResolventL2 (I := I) (M := M) g r s =
-      (TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
-        (tensorResolvent (I := I) (M := M) g r s) := rfl
+    Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s =
+      (Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
+        (Tensor.Variational.tensorResolvent (I := I) (M := M) g r s) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorResolventL2_apply_eq_comp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (f : TensorL2 r s g) :
-    (tensorResolventL2 (I := I) (M := M) g r s) f =
-      (TensorH1ComplToTensorL2 (I := I) (M := M) g r s)
-        ((tensorResolvent (I := I) (M := M) g r s) f) := rfl
+    (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s) f =
+      (Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s)
+        ((Tensor.Variational.tensorResolvent (I := I) (M := M) g r s) f) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_isCompactOperator_of_isCompactOperator
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (h_H1L2 :
       IsCompactOperator
-        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s)) :
-    IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s) := by
+        (Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s)) :
+    IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s) := by
   have h_comp : IsCompactOperator
-      ((fun v : TensorH1Compl g r s =>
-          TensorH1ComplToTensorL2 (I := I) (M := M) g r s v) ∘
+      ((fun v : Tensor.Variational.H1Compl.TensorH1Compl g r s =>
+          Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s v) ∘
         (fun f : TensorL2 r s g =>
-          tensorResolvent (I := I) (M := M) g r s f)) :=
-    h_H1L2.comp_clm (tensorResolvent (I := I) (M := M) g r s)
+          Tensor.Variational.tensorResolvent (I := I) (M := M) g r s f)) :=
+    h_H1L2.comp_clm (Tensor.Variational.tensorResolvent (I := I) (M := M) g r s)
   exact h_comp
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -67,15 +66,15 @@ theorem tensorResolventL2_isCompactOperator_and_isSelfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (h_H1L2 :
       IsCompactOperator
-        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s)) :
-    IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s) ∧
-      IsSelfAdjoint (tensorResolventL2 (I := I) (M := M) g r s) :=
+        (Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s)) :
+    IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s) ∧
+      IsSelfAdjoint (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s) :=
   ⟨tensorResolventL2_isCompactOperator_of_isCompactOperator
     (I := I) (M := M) g r s h_H1L2,
-   tensorResolventL2_isSelfAdjoint (I := I) (M := M) g r s⟩
+   Tensor.Spectrum.tensorResolventL2_isSelfAdjoint (I := I) (M := M) g r s⟩
 
-end TensorSpectral
-end Parabolic
+
+end Spectral.Intrinsic
 end Analysis
 end DifferentialGeometry
 
@@ -84,7 +83,7 @@ end
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -93,9 +92,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -112,7 +110,7 @@ omit [CompleteSpace E] in
 theorem tensorResolventL2_isCompactOperator
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s) :=
-  tensorResolventL2_isCompactOperator_of_isCompactOperator
+  Intrinsic.tensorResolventL2_isCompactOperator_of_isCompactOperator
     (I := I) (M := M) g r s
     (tensorH1ComplToTensorL2_isCompactOperator_intrinsic
       (I := I) (M := M) g r s)

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,7 +29,7 @@ theorem DifferentialGeometry.Geometry.exists_two_morrey_disk_graph_height_differ
     (hunit : chartGramBilin g p (QOriginal aOriginal) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (QOriginal aOriginal) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
         (fun i => (2 : ℝ) *
           (chartLeadingPlaneProjection g p (QOriginal aOriginal) b v * b i).re) +
         (chartGramBilin g p (QOriginal aOriginal) N v) • N)
@@ -48,7 +48,7 @@ theorem DifferentialGeometry.Geometry.exists_two_morrey_disk_graph_height_differ
     let xa := extChartAt 𝓘(ℝ, E) p (QOriginal aOriginal)
     let proj := chartLeadingPlaneProjection g p (QOriginal aOriginal) b
     let eta := chartGramBilin g p (QOriginal aOriginal) N
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let hOuter : ℂ → ℝ := fun y => eta (extChartAt 𝓘(ℝ, E) p (QOriginal (rOuter y)) - xa)
     let hInner : ℂ → ℝ := fun y => eta (extChartAt 𝓘(ℝ, E) p (QAlt (rInner y)) - xa)

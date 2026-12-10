@@ -14,15 +14,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardCylinderScalarConvergence.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardCylinderScalarConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace StandardCylinderScalarConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
+private local instance : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardCylinderScalarConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
@@ -30,7 +30,7 @@ private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinde
 theorem exists_standard_scalar_cylinder_subsequence
     {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderScalarConvergence.E3)
+    (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardCylinderScalarConvergence.E3)
     (hescape : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
@@ -57,9 +57,9 @@ theorem exists_standard_scalar_cylinder_subsequence
   have hscalar : metricScalarAt (co.gInf τ) q = (1 - τ)⁻¹ := by
     let g : SmoothRiemannianMetric (𝓡 3) Q := co.gInf τ
     have hh := congrArg (fun g' : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ))
-      (Metric.sphere (0 : StandardCylinderScalarConvergence.E3) 1 × ℝ) =>
+      (Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardCylinderScalarConvergence.E3) 1 × ℝ) =>
         metricScalarAt g' (cylinderReferenceCopy.equiv.symm q)) hid
-    have hcross := metricScalar_cross g cylinderReferenceCopy.equiv (cylinderReferenceCopy.equiv.symm q)
+    have hcross := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g cylinderReferenceCopy.equiv (cylinderReferenceCopy.equiv.symm q)
     have he := cylinderReferenceCopy.equiv.apply_symm_apply q
     exact (congrArg (metricScalarAt g) he).symm.trans
       ((hcross.symm.trans hh).trans (shrinkingCylinderMetric_scalar hτ1 _))
@@ -71,7 +71,7 @@ theorem exists_standard_scalar_cylinder_subsequence
   have hpoint := Φ.basepoint_map (co.φ n)
   change Φ.map (co.φ n) q = x (φ (co.φ n)) at hpoint
   exact congrArg
-    (fun y : StandardCylinderScalarConvergence.E3 => metricScalarAt ((S (φ (co.φ n))).val.metric τ) y) hpoint
+    (fun y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardCylinderScalarConvergence.E3 => metricScalarAt ((S (φ (co.φ n))).val.metric τ) y) hpoint
 
 end DifferentialGeometry.RicciFlow
 end
@@ -81,15 +81,15 @@ end
 
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardSpatialBlowup.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem scalar_crossing_bound
-    (U : PartialStandardSolution) (y : StandardSpatialBlowup.E3) {a b A C τ : ℝ}
+    (U : PartialStandardSolution) (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3) {a b A C τ : ℝ}
     (ha : 0 < a) (hab : a ≤ b) (hτ : τ ≤ a) (hb1 : b < 1) (hA : 0 < A)
     (hdom : Icc a b ⊆ U.domain)
     (hstart : metricScalarAt (U.metric a) y ≤ A)
@@ -114,7 +114,7 @@ private theorem scalar_crossing_bound
 theorem not_standard_scalar_blowup_at_spatial_infinity_of_tendsto
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → StandardSpatialBlowup.E3) (t : ℕ → ℝ)
+    (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3) (t : ℕ → ℝ)
     (ht : ∀ n, t n ∈ (S n).val.domain ∧ t n < 1) (htend : Tendsto t atTop (𝓝 T))
     (hx : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
@@ -188,7 +188,7 @@ theorem not_standard_scalar_blowup_at_spatial_infinity_of_tendsto
 theorem not_standard_scalar_blowup_at_spatial_infinity
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → StandardSpatialBlowup.E3) (t : ℕ → ℝ)
+    (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3) (t : ℕ → ℝ)
     (ht : ∀ n, t n ∈ Ico 0 T) (htend : Tendsto t atTop (𝓝 T))
     (hx : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
@@ -204,10 +204,10 @@ theorem standard_uniform_exterior_scalar_bound
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R K : ℝ, 0 < R ∧ 0 < K ∧ ∀ (S : StandardSolution) (t : ℝ),
-      t ∈ Ico 0 T → ∀ x : StandardSpatialBlowup.E3, R ≤ ‖x‖ → metricScalarAt (S.val.metric t) x ≤ K := by
+      t ∈ Ico 0 T → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3, R ≤ ‖x‖ → metricScalarAt (S.val.metric t) x ≤ K := by
   classical
   by_contra hnot
-  have hbad (n : ℕ) : ∃ (S : StandardSolution) (t : ℝ) (x : StandardSpatialBlowup.E3),
+  have hbad (n : ℕ) : ∃ (S : StandardSolution) (t : ℝ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3),
       t ∈ Ico 0 T ∧ (n : ℝ) + 1 ≤ ‖x‖ ∧ (n : ℝ) + 1 < metricScalarAt (S.val.metric t) x := by
     by_contra h
     apply hnot
@@ -240,7 +240,7 @@ theorem standard_uniform_exterior_scalar_bound
     obtain ⟨n, hn, hnlarge⟩ := (hsmall.and hlarge).exists
     have hs := scalar_abs_le_rm ((S (φ n)).val.metric (t (φ n))) (x (φ n))
     change |metricScalarAt ((S (φ n)).val.metric (t (φ n))) (x (φ n))| ≤
-      (Module.finrank ℝ StandardSpatialBlowup.E3 : ℝ) ^ 2 * Real.sqrt
+      (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.StandardSpatialBlowup.E3 : ℝ) ^ 2 * Real.sqrt
         (normSq0S ((S (φ n)).val.metric (t (φ n))) (x (φ n)) 4
           (metricRm04 ((S (φ n)).val.metric (t (φ n))) (x (φ n)))) at hs
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hs
@@ -261,23 +261,23 @@ end
 end
 
 noncomputable section
-open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardExteriorVolume.E3 := EuclideanSpace ℝ (Fin 3)
-local instance instMeasurableSpaceStandardExteriorVolume : MeasurableSpace StandardExteriorVolume.E3 := borel StandardExteriorVolume.E3
-private local instance : BorelSpace StandardExteriorVolume.E3 := ⟨rfl⟩
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 := EuclideanSpace ℝ (Fin 3)
+local instance instMeasurableSpaceStandardExteriorVolume : MeasurableSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 := borel DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3
+private local instance : BorelSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 := ⟨rfl⟩
 
 theorem standard_uniform_exterior_volume_comparison
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R Λ : ℝ, 0 < R ∧ 0 < Λ ∧ ∀ (S : StandardSolution) (t : ℝ),
-      t ∈ Ico 0 T → ∀ A : Set StandardExteriorVolume.E3, MeasurableSet A → (∀ x ∈ A, R ≤ ‖x‖) →
-        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 Geometry.Neck.StandardCap.metric A ≤
-          ENNReal.ofReal Λ * riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 (S.val.metric t) A := by
+      t ∈ Ico 0 T → ∀ A : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3, MeasurableSet A → (∀ x ∈ A, R ≤ ‖x‖) →
+        riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 DifferentialGeometry.Geometry.Neck.metric A ≤
+          ENNReal.ofReal Λ * riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 (S.val.metric t) A := by
   obtain ⟨R, K, hR, hK, hscalar⟩ := standard_uniform_exterior_scalar_bound hT hT1 hTLife
   let Λ := Real.sqrt ((Real.exp (1800 * K * T)) ^ 3)
   have hΛ : 0 < Λ := by dsimp [Λ]; positivity
@@ -302,7 +302,7 @@ theorem standard_uniform_exterior_volume_comparison
   have hmetric := metric_equiv_Icc_on_of_abs_ricciTensor_le S.val.metric A
     (fun s hs x v w => (S.val.equation s (hdom hs) x v w).mono Icc_subset_Ici_self) hRic
   have hquad : ∀ x ∈ A, ∀ v : TangentSpace (𝓡 3) x,
-      Geometry.Neck.StandardCap.metric.inner x v v ≤ Real.exp (1800 * K * T) * (S.val.metric t).inner x v v := by
+      DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤ Real.exp (1800 * K * T) * (S.val.metric t).inner x v v := by
     intro x hx v
     have hlow := (hmetric t ⟨ht.1, le_rfl⟩ x hx v).1
     rw [S.val.initial] at hlow
@@ -314,7 +314,7 @@ theorem standard_uniform_exterior_volume_comparison
     rw [← mul_assoc, he, one_mul] at hh
     exact hh.trans (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2.le (by positivity))) (metric_inner_self_nonneg _ _ _))
-  have hμ := volumeMeasure_restrict_le (S.val.metric t) Geometry.Neck.StandardCap.metric
+  have hμ := volumeMeasure_restrict_le (S.val.metric t) DifferentialGeometry.Geometry.Neck.metric
     (Real.exp_pos (1800 * K * T)) hA hquad
   have hmeas := hμ univ
   simpa only [Measure.restrict_apply_univ, smul_apply, smul_eq_mul,
@@ -323,11 +323,11 @@ theorem standard_uniform_exterior_volume_comparison
 theorem exists_standard_uniform_fixed_ball_volume_lower
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
-    ∃ (p : StandardExteriorVolume.E3) (v : ℝ), 0 < v ∧ ∀ (S : StandardSolution) (t : ℝ),
+    ∃ (p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3) (v : ℝ), 0 < v ∧ ∀ (S : StandardSolution) (t : ℝ),
       t ∈ Ico 0 T → ENNReal.ofReal v ≤
-        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 (S.val.metric t) (Metric.ball p 1) := by
+        riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 (S.val.metric t) (Metric.ball p 1) := by
   obtain ⟨R, Λ, hR, hΛ, hcomp⟩ := standard_uniform_exterior_volume_comparison hT hT1 hTLife
-  let p : StandardExteriorVolume.E3 := EuclideanSpace.single 0 (R + 2)
+  let p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 := EuclideanSpace.single 0 (R + 2)
   have hpn : ‖p‖ = R + 2 := by
     simp only [p, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
     exact abs_of_pos (by linarith)
@@ -338,7 +338,7 @@ theorem exists_standard_uniform_fixed_ball_volume_lower
     rw [← dist_eq_norm] at hn
     rw [hpn] at hn
     linarith
-  let μ := riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 Geometry.Neck.StandardCap.metric
+  let μ := riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume.E3 DifferentialGeometry.Geometry.Neck.metric
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
   have hpos : 0 < μ (Metric.ball p 1) := Metric.isOpen_ball.measure_pos μ ⟨p, Metric.mem_ball_self zero_lt_one⟩
   obtain ⟨c, _, hc, hcμ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hpos

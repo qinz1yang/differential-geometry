@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -24,16 +24,16 @@ section RawBoundary
 
 variable {W : CompactCarrier.{u}} {X : CompactCarrier.{u}}
 
-def Vertex.rawTorus (v : Vertex W) (R : RawGraphPresentation X)
+def Vertex.rawTorus (v : Vertex W) (R : Geometrization.GraphPresentation.RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) : Torus → W.Carrier :=
   fun t => v.piece.map (ψ (R.external.torusMap i t))
 
-theorem Vertex.injective_rawTorus (v : Vertex W) (R : RawGraphPresentation X)
+theorem Vertex.injective_rawTorus (v : Vertex W) (R : Geometrization.GraphPresentation.RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) :
     Injective (v.rawTorus R ψ i) :=
   v.piece.injective.comp (ψ.injective.comp (R.external.torusMap_isEmbedding i).injective)
 
-theorem Vertex.boundaryImage_eq_iUnion_of_raw (v : Vertex W) (R : RawGraphPresentation X)
+theorem Vertex.boundaryImage_eq_iUnion_of_raw (v : Vertex W) (R : Geometrization.GraphPresentation.RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) :
     v.boundaryImage = ⋃ i, range (v.rawTorus R ψ i) := by
   have hpre := ψ.isLocalDiffeomorph.preimage_boundary (by simp)
@@ -59,24 +59,24 @@ theorem Vertex.boundaryImage_eq_iUnion_of_raw (v : Vertex W) (R : RawGraphPresen
     rw [← hpre] at h
     exact h
 
-theorem Vertex.disjoint_rawTorus (v : Vertex W) (R : RawGraphPresentation X)
+theorem Vertex.disjoint_rawTorus (v : Vertex W) (R : Geometrization.GraphPresentation.RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) {i j : Fin R.externalCount} (hij : i ≠ j) :
     Disjoint (range (v.rawTorus R ψ i)) (range (v.rawTorus R ψ j)) := by
   rw [Set.disjoint_left]
   rintro _ ⟨t, rfl⟩ ⟨s, hs⟩
   have h := ψ.injective (v.piece.injective hs)
   exact Set.disjoint_left.mp (R.external.disjoint hij.symm)
-    (BoundaryTori.torusMap_mem_collar_target R.external j s)
-    (h ▸ BoundaryTori.torusMap_mem_collar_target R.external i t)
+    (Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target R.external j s)
+    (h ▸ Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target R.external i t)
 
 end RawBoundary
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem face_homeomorph_torus_of_raw (f : Fin D.faceCount) {X : CompactCarrier.{u}}
-    (R : RawGraphPresentation X)
+    (R : Geometrization.GraphPresentation.RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (D.vertex (D.faceOwner f)).piece.Piece) :
     Nonempty (D.face f ≃ₜ Circle × Circle) := by
   set v := D.vertex (D.faceOwner f)

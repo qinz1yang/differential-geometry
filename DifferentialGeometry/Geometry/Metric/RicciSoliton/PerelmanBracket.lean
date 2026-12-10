@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem gradientRicciSoliton_iff_normSq0S_eq_zero
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ) :
     gradientRicciSoliton (I := I) g f sigma ↔
-      ∀ x, normSq0S (I := I) g x 2
+      ∀ x, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
         (metricRicciAt (I := I) g x +
           hessianSec (I := I) (metricCov (I := I) g) (metricCov_smooth (I := I) g)
             (f : M → ℝ) f.contMDiff x -
@@ -30,7 +30,7 @@ theorem gradientRicciSoliton_iff_normSq0S_eq_zero
   rw [← metricRicciAt_add_hessianSec_eq_iff_gradientRicciSoliton]
   constructor
   · intro h x
-    apply (normSq0S_eq_zero_iff (I := I) g x 2 _).mpr
+    apply (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) g x 2 _).mpr
     apply (tensor0S_eq_zero_iff_vec2 (I := I) _).mpr
     intro v w
     simp only [Tensor0SSpace.sub_apply, add_apply,
@@ -40,7 +40,7 @@ theorem gradientRicciSoliton_iff_normSq0S_eq_zero
         (f : M → ℝ) f.contMDiff x (vec2 v w) - (sigma / 2) * g.inner x v w = 0
     exact sub_eq_zero.mpr (h x v w)
   · intro h x v w
-    have hx := (normSq0S_eq_zero_iff (I := I) g x 2 _).mp (h x)
+    have hx := (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) g x 2 _).mp (h x)
     have hv := (tensor0S_eq_zero_iff_vec2 (I := I) _).mp hx v w
     simp only [Tensor0SSpace.sub_apply, add_apply,
       Tensor0SSpace.smul_apply, metricTensor0S_apply, smul_eq_mul] at hv

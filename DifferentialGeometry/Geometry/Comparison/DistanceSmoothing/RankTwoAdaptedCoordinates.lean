@@ -16,13 +16,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold RealInnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
@@ -50,8 +50,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -117,14 +117,14 @@ private theorem pairedCoordinates_lipschitz
   by_cases hxy : x = y
   · simp [hxy]
   have hlen : 0 < dist x y := dist_pos.mpr hxy
-  obtain ⟨u, hu, hend⟩ := soul_unit_minimizing_initial g hEnorm x y hlen
+  obtain ⟨u, hu, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm x y hlen
   let c := intrinsicGeodesic g hEnorm x u
   have hc := intrinsicGeodesic_contMDiff g hEnorm x u
   have hc0 : c 0 = x := intrinsicGeodesic_zero g hEnorm x u
   have hcL : c (dist x y) = y := hend
   have hcball : ∀ t ∈ Icc (0 : ℝ) (dist x y), c t ∈ Metric.ball q 3 := by
     intro t ht
-    have hd := (lipschitzWith_one_intrinsicGeodesic g hEnorm x u hu).dist_le_mul t 0
+    have hd := (Busemann.Ray.CalibratedCoray.lipschitzWith_one_intrinsicGeodesic g hEnorm x u hu).dist_le_mul t 0
     simp only [intrinsicGeodesic_zero, NNReal.coe_one, one_mul, Real.dist_eq,
       sub_zero, abs_of_nonneg ht.1] at hd
     have hxy2 : dist x y < 2 := by
@@ -150,7 +150,7 @@ private theorem pairedCoordinates_lipschitz
       rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
       change Real.sqrt (g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
         (mfderiv 𝓘(ℝ, ℝ) I c t 1)) = 1
-      rw [intrinsicGeodesic_speedSq_eq g hEnorm x u t, hu, Real.sqrt_one]
+      rw [Exponential.intrinsicGeodesic_speedSq_eq g hEnorm x u t, hu, Real.sqrt_one]
     simpa only [d, hs, mul_one] using hD (c t) (hcball t (Ico_subset_Icc_self ht))
       (mfderiv 𝓘(ℝ, ℝ) I c t (realTangentOne t))
   have hh := norm_image_sub_le_of_norm_deriv_le_segment' hd hb
@@ -192,7 +192,7 @@ private theorem smoothed_rankTwo_anchors
         intrinsicGeodesic g hEnorm x w (dist x z) = z →
         ‖mvfderiv (I := I) (pairedCoordinates f) x w -
           (dist x z)⁻¹ • (Φ z - Φ x)‖ ≤ 2 * (ε + τ) := by
-  let : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  let : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   have hsmooth (j : Fin 2) : ∃ F : M → ℝ, ∃ O : Set M,
       IsOpen O ∧ Metric.closedBall q 3 ⊆ O ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O ∧
       (∀ x y, |(F x - dist x (A j)) - (F y - dist y (A j))| ≤ ε * dist x y) ∧
@@ -238,7 +238,7 @@ private theorem smoothed_rankTwo_anchors
     have hpos : 0 < dist x (A j) := dist_pos.mpr (by
       intro he
       exact haway j (he ▸ hx4))
-    obtain ⟨u, hu, hend⟩ := soul_unit_minimizing_initial g hEnorm x (A j) hpos
+    obtain ⟨u, hu, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm x (A j) hpos
     exact ⟨u, hu, by simpa only [Metric.infDist_singleton, mem_singleton_iff] using hend⟩
   refine ⟨f, hf, by intro j; simp [f], ?_, ?_, ?_⟩
   · intro x hx
@@ -284,7 +284,7 @@ private theorem smoothed_rankTwo_anchors
     intro j
     obtain ⟨u, hu⟩ := hdir j x hx3
     have hn := hgrad j x (Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx3).le) u hu
-    have hcs := abs_inner_le_sqrt_mul_sqrt g x (gradFun g (F j) x + u) w
+    have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x (gradFun g (F j) x + u) w
     rw [hw, Real.sqrt_one, mul_one] at hcs
     have ht := htest j x (_root_.Metric.ball_subset_ball (by norm_num) hx) z hz hxz u hu w hw hwz
     rw [PiLp.sub_apply, pairedCoordinates_deriv hmd, hfder j x hx3 w, PiLp.smul_apply]
@@ -316,7 +316,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
         (Y : Type v) [MetricSpace Y] (q : M) (y₀ : Y)
-        (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), y₀)) ν),
+        (F : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), y₀)) ν),
         (∀ y ∈ Metric.ball q ν⁻¹, SectionalBoundedBelowAt g y (-ν ^ 2)) →
         ∃ η : M → EuclideanSpace ℝ (Fin 2),
           ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ η (Metric.ball q 3) ∧ η q = 0 ∧
@@ -403,7 +403,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   have haway (j : Fin 2) : A j ∉ Metric.ball q 4 := by
     intro hx
     have hr := (F.coordinateSplitting j).supplied_anchor_radius_error (A j) (hA j)
-      (by simpa only [KleinerLottApprox.coordinateSplitting_anchor_dist] using hFA j)
+      (by simpa only [KleinerLottApproximation.KleinerLottApprox.coordinateSplitting_anchor_dist] using hFA j)
     rw [abs_of_pos hs0] at hr
     have hd := Metric.mem_ball.mp hx
     rw [dist_comm] at hd

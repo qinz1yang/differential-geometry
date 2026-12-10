@@ -14,15 +14,15 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Data
 
@@ -37,7 +37,7 @@ structure ZeroModelBall (g : SmoothRiemannianMetric I M) {ι : Type} (N C : ι �
   radius : ℝ
   radius_pos : 0 < radius
   model : ι
-  coneMap : @KleinerLottApprox M (C model) (mM.rescale radius⁻¹ (inv_pos.mpr radius_pos))
+  coneMap : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox M (C model) (mM.rescale radius⁻¹ (inv_pos.mpr radius_pos))
     (mC model) center (o model) δ
   radial : M → ℝ
   radial_spec :

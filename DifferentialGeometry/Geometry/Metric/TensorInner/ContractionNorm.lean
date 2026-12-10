@@ -11,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open scoped BigOperators Manifold ContDiff
 
@@ -22,17 +22,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem norm_trace_contraction_le_sqrt_finrank_mul_norm
     (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
-    (T : Tensor0SSpace (s + 2) I x) :
+    (T : TensorField.Tensor0SSpace (s + 2) I x) :
     Real.sqrt (normSq0S (I := I) g x s (metricTraceFirstTwo0STensor (I := I) g T)) ≤
       Real.sqrt (Module.finrank ℝ E) *
         Real.sqrt (normSq0S (I := I) g x (s + 2) T) := by
   classical
   let n : ℕ := Module.finrank ℝ (TangentSpace I x)
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
+    TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcons (i : Fin n) (φ : Fin s → Fin n) :
       (Fin.cons (basis i) (Fin.cons (basis i) (fun j => basis (φ j))) :
         Fin (s + 2) → TangentSpace I x) =
@@ -50,13 +50,13 @@ theorem norm_trace_contraction_le_sqrt_finrank_mul_norm
     · rfl
     · refine Fin.cases ?_ (fun a2 => ?_) a1 <;> rfl
   have htraceComp (φ : Fin s → Fin n) :
-      component0S (I := I) basis (metricTraceFirstTwo0STensor (I := I) g T) φ =
+      TensorField.Coordinates.component0S (I := I) basis (metricTraceFirstTwo0STensor (I := I) g T) φ =
         ∑ i : Fin n,
           T (Fin.cons (basis i) (Fin.cons (basis i) (fun j => basis (φ j)))) := by
-    rw [component0S_apply, metricTraceFirstTwo0STensor_apply,
+    rw [TensorField.Coordinates.component0S_apply, metricTraceFirstTwo0STensor_apply,
       metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv]
-    simp only [metricTrace0S2InBasis, identityInvMetric, diagonalInvMetric,
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv]
+    simp only [metricTrace0S2InBasis, TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric,
       ite_mul, one_mul, zero_mul]
     apply Finset.sum_congr rfl
     intro i _
@@ -69,8 +69,8 @@ theorem norm_trace_contraction_le_sqrt_finrank_mul_norm
   let full : ℝ := ∑ θ : Fin (s + 2) → Fin n,
     (T (fun a => basis (θ a))) ^ 2
   have hfull : full = normSq0S (I := I) g x (s + 2) T := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x (s + 2) basis hinv]
-    simp only [full, n, component0S_apply]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x (s + 2) basis hinv]
+    simp only [full, n, TensorField.Coordinates.component0S_apply]
   have hselected :
       (∑ p : Fin n × (Fin s → Fin n),
         (T (fun a => basis
@@ -100,7 +100,7 @@ theorem norm_trace_contraction_le_sqrt_finrank_mul_norm
         ∑ φ : Fin s → Fin n,
           (∑ i : Fin n,
             T (Fin.cons (basis i) (Fin.cons (basis i) (fun j => basis (φ j))))) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
     apply Finset.sum_congr rfl
     intro φ _
     rw [htraceComp φ]

@@ -15,9 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,8 +24,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
@@ -124,7 +123,7 @@ theorem circle_reference_lift
     have : (1000 : ℝ) ≤ (β 2)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hβpos]; linarith
     linarith
-  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
+  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_unit_product_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     Ai.instY 2 i Ai.a (β 2) Ai.split x 10 400 hxR ξ hξ (by norm_num) hroom
   rw [MetricSpace.rescale_dist] at hdxy hyi
   refine ⟨y, ?_, ?_, ?_, ?_⟩
@@ -190,7 +189,7 @@ theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
   have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x y
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm x y
     hfin
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
@@ -210,7 +209,7 @@ theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
   have hunit : Real.sqrt (g.inner x w₀ w₀) = 1 := by rw [hw₀, Real.sqrt_one]
   have hle : ∀ a c : ℝ, a ≤ c → dist (intrinsicGeodesic g hEnorm x w₀ a)
       (intrinsicGeodesic g hEnorm x w₀ c) ≤ c - a := fun a c hac => by
-    simpa only [hunit, one_mul] using dist_intrinsicGeodesic_le_mul g hEnorm x w₀ hac
+    simpa only [hunit, one_mul] using Geodesic.dist_intrinsicGeodesic_le_mul g hEnorm x w₀ hac
   have h0 : intrinsicGeodesic g hEnorm x w₀ 0 = x := intrinsicGeodesic_zero g hEnorm x w₀
   refine ⟨w₀, hw₀, fun t ht0 ht1 => ?_⟩
   set z := intrinsicGeodesic g hEnorm x w₀ t with hz

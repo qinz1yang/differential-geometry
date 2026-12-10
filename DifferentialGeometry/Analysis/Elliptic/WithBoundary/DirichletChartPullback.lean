@@ -16,30 +16,30 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 theorem integral_smooth_h1_energy_le_wkpNorm_sq
     {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
     (hKΩ : K ⊆ Ω) {f : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hfW : MemWkp 1 2 f Ω) :
+    (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hfW : Sobolev.Euclidean.MemWkp 1 2 f Ω) :
     (∫ x in K, f x ^ 2 +
       ∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) ≤
-        (iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
+        (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
   classical
-  have hf1 := MemWkp.one_iff_memW1p.mp hfW
+  have hf1 := Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp hfW
   let D := fun i : Fin d => fun x => fderiv ℝ f x (EuclideanSpace.single i 1)
   have hD : ∀ i, MemLp (D i) 2 (volume.restrict Ω) := fun i =>
-    (chosenWeakPartialOrZero_memLp_of_mem hf1 i).ae_eq
-      (chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)
+    (Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hf1 i).ae_eq
+      (Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)
   have hDf : ∀ i, eLpNorm (D i) 2 (volume.restrict Ω) =
-      eLpNorm (chosenWeakPartialOrZero 2 i f Ω) 2 (volume.restrict Ω) := fun i =>
+      eLpNorm (Sobolev.Euclidean.chosenWeakPartialOrZero 2 i f Ω) 2 (volume.restrict Ω) := fun i =>
     (eLpNorm_congr_ae
-      (chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)).symm
-  have hW : (iteratedWeakSobolevNorm 1 2 f Ω).toReal =
+      (Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)).symm
+  have hW : (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal =
       (eLpNorm f 2 (volume.restrict Ω)).toReal +
         ∑ i, (eLpNorm (D i) 2 (volume.restrict Ω)).toReal := by
-    rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0 2 Ω f]
-    simp only [wkpNorm_zero, ← hDf]
+    rw [Sobolev.Euclidean.wkpNorm_succ_eq_eLpNorm_add_sum_partial 0 2 Ω f]
+    simp only [Sobolev.Euclidean.wkpNorm_zero, ← hDf]
     rw [ENNReal.toReal_add hf1.1.eLpNorm_lt_top.ne (ENNReal.sum_ne_top.mpr fun i _ => (hD i).eLpNorm_lt_top.ne),
       ENNReal.toReal_sum]
     exact fun i _ => (hD i).eLpNorm_lt_top.ne
@@ -67,13 +67,13 @@ theorem integral_smooth_h1_energy_le_wkpNorm_sq_of_tsupport_subset
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hfc : HasCompactSupport f) (hfs : tsupport f ⊆ Ω) :
     (∫ x in K, f x ^ 2 +
       ∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) ≤
-        (iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
-  have hfW := MemWkp_of_smooth_compactSupport hΩ hf hfc hfs (by norm_num : (1 : ℝ≥0∞) ≤ 2) 1
+        (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
+  have hfW := Sobolev.Euclidean.MemWkp_of_smooth_compactSupport hΩ hf hfc hfs (by norm_num : (1 : ℝ≥0∞) ≤ 2) 1
   have hfu := hfW.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfs hfc
   have h := integral_smooth_h1_energy_le_wkpNorm_sq isOpen_univ (subset_univ K) hf hfu
-  rwa [wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfW hfs hfc] at h
+  rwa [Sobolev.Euclidean.wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfW hfs hfc] at h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 
@@ -84,16 +84,15 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -129,7 +128,7 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
     simp only [F, image_eq_zero_of_notMem_tsupport hx, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, hgrad, map_zero, add_zero]
   calc
-    ‖v‖ ^ 2 = ∫ x, F x ∂riemannianVolumeMeasure (I := I_hs) (M := M) q := by
+    ‖v‖ ^ 2 = ∫ x, F x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q := by
       rw [v.norm_sq_eq_inner_self, interiorSmoothScalarH1Inner_def,
         ← integral_add (v.integrable_mul v) (v.integrable_inner_grad v)]
       apply integral_congr_ae
@@ -140,13 +139,13 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
     _ = ∫ y in (extChartAt I_hs α).target,
         chartDensity q α ((extChartAt I_hs α).symm y) * F ((extChartAt I_hs α).symm y)
           ∂modelHaar :=
-      Sobolev.Chart.integral_eq_integral_chartDensity_of_support_in_chart q α hF.measurable
+      Integration.Measure.Chart.integral_eq_integral_chartDensity_of_support_in_chart q α hF.measurable
         (fun x hx => hFzero x (fun h => hx (hv h)))
     _ = ∫ y in interior (extChartAt I_hs α).target,
         chartDensity q α ((extChartAt I_hs α).symm y) * F ((extChartAt I_hs α).symm y)
           ∂modelHaar := by
       apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-        (measurableSet_extChartAt_target (I := I_hs) α) interior_subset
+        (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α) interior_subset
       intro y hy
       have hnot : (extChartAt I_hs α).symm y ∉ tsupport v.toFun := by
         intro hys
@@ -291,10 +290,9 @@ end
 section
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -462,4 +460,4 @@ theorem exists_norm_smoothScalarDirichletChartPullback_le_wkpNorm
 
 end
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

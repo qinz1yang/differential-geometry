@@ -35,7 +35,7 @@ theorem solitonModelCovering_smul_metric
     {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯} {p : M → N}
     (hπ : solitonModelCovering h Fpot g f p)
     (hp : IsQuotientCoveringMap p G) (gamma : G) :
-    Diffeomorph.pullbackMetric h (MulAction.smulDiffeomorph (n := ∞) I gamma) = h := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h (MulAction.smulDiffeomorph (n := ∞) I gamma) = h := by
   exact (solitonModelCovering_deck_preserves hπ
     (MulAction.smulDiffeomorph (n := ∞) I gamma) (fun x =>
       hp.apply_eq_iff_mem_orbit.mpr ⟨gamma, rfl⟩)).1
@@ -56,7 +56,7 @@ theorem solitonModelCovering_quotient_metric
     {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯} {p : M → N}
     (hπ : solitonModelCovering h Fpot g f p)
     (hp : IsQuotientCoveringMap p G) :
-    Diffeomorph.pullbackMetricCross g
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
         (hp.orbitRelQuotientDiffeomorph (solitonModelCovering_isLocalDiffeomorph hπ)) =
       solitonModelQuotientMetric h (solitonModelCovering_smul_metric hπ hp) := by
   let q : M → MulAction.orbitRel.Quotient G M := Quotient.mk''
@@ -75,7 +75,7 @@ theorem solitonModelCovering_quotient_metric
       (e.contMDiff.mdifferentiableAt (by simp)) (hq.contMDiff.mdifferentiableAt (by simp))
     rw [hcomp] at hd
     exact hd.symm
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   change g.inner (e (q x)) (mfderiv I J e (q x) (mfderiv I I q x v))
     (mfderiv I J e (q x) (mfderiv I I q x w)) = h.inner x v w
   have hv := congrArg (fun L => L v) hderiv

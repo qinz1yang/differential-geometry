@@ -65,14 +65,14 @@ private def unitOrientationEquiv (hW : finrank ℝ W = 1) :
     {u : W // ‖u‖ = 1} ≃ Orientation ℝ W (Fin 1) :=
   Equiv.ofBijective (unitOrientation hW) (unitOrientation_bijective hW)
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 local instance unitOrientationDiscrete : DiscreteTopology (Orientation ℝ W (Fin 1)) := ⟨rfl⟩
 
 def unitOrientationHomeomorph (hW : finrank ℝ W = 1) :
     {u : W // ‖u‖ = 1} ≃ₜ Orientation ℝ W (Fin 1) := by
   letI unitOrientationsFinite : Finite (Orientation ℝ W (Fin 1)) :=
-    Finite.of_equiv Bool (DifferentialGeometry.VectorBundle.orientationEquivBool
+    Finite.of_equiv Bool (DifferentialGeometry.Topology.Orientation.VectorBundle.orientationEquivBool
       (basisSingleton (Fin 1) hW
         (Classical.choose (RankOneQuotient.exists_norm_eq_one_of_finrank_eq_one hW))
         (unit_nonzero ⟨_, Classical.choose_spec

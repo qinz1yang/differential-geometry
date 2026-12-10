@@ -11,7 +11,7 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 section Model
 
@@ -72,7 +72,7 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible {U : Set M}
   have hgood : {z : E | (fderiv ℝ K z).IsInvertible} ∩ V ∈ 𝓝 (c x) :=
     inter_mem hevent (hV.mem_nhds hcxV)
   obtain ⟨W, hWsub, hW, hcxW⟩ := mem_nhds_iff.mp hgood
-  apply DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_coordinates
     c d hW hxc hcxW
   · intro z hz
     exact (hWsub hz).2.2.2
@@ -96,6 +96,6 @@ theorem isLocalDiffeomorphAt_of_contMDiff_of_hasMFDerivAt
 
 end Manifold
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 end

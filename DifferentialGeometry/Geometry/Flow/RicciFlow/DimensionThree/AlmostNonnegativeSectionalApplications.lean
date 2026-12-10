@@ -15,8 +15,8 @@ namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 section Regression
@@ -32,9 +32,9 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -53,12 +53,12 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
       simp)
     (by
       intro x v
-      have hb := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
+      have hb := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
         (t := 0) (x := x) (hinit x) v
       rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
       linarith)
   intro t ht x
-  exact SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
+  exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hpres t ht x v
@@ -69,9 +69,9 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T B : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -89,7 +89,7 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     intro x
     refine (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mpr ?_
     intro v
-    have hb := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
+    have hb := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
       (t := 0) (x := x) (hinit x) v
     rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
     linarith
@@ -101,7 +101,7 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     rw [neg_zero]
     exact h
   have hup := (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mp hx
-  exact SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
+  exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hup v
@@ -136,7 +136,7 @@ theorem exists_flowTo_sectional_exp_lower_bound
   have hexp := sectionalBoundedBelow_exp_preserved F.isSmoothSolutionOn (fun _ => hdim)
     (F.Icc_subset_carrier hτ) (F.Ioc_subset_regular hτ) hF hε hsec0
   refine ⟨τ, hτ, F, fun t ht => ⟨hF t ht, hexp t ht, fun x => ?_⟩⟩
-  refine DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt.mono (hexp t ht x) ?_
+  refine DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt.mono (hexp t ht x) ?_
   have hBs : 0 ≤ 6 * Real.sqrt (2 * B ^ 2 + 1) :=
     mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
   have hmono : Real.exp (6 * Real.sqrt (2 * B ^ 2 + 1) * t) ≤

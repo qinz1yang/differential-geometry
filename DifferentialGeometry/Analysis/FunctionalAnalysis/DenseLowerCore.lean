@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -73,6 +73,6 @@ theorem dense_lowerCore {D : Set X} (hD : Dense D)
   · change d ∈ D
     exact hdD
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.FunctionalAnalysis
 
 end

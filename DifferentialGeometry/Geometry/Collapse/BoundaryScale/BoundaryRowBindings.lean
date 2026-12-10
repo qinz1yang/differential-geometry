@@ -56,10 +56,10 @@ theorem boundary_curvature_and_volume_bounds :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
       (∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-        1 ≤ curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
-          ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
+        1 ≤ Curvature.CurvatureRadius.curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
+          DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-        curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :=
+        Curvature.CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :=
   boundary_curvature_and_volume_bounds_of_pinching cusp_sectional_pinching
 
 end DifferentialGeometry.Geometry.Collapse
@@ -68,7 +68,7 @@ end
 section
 open Set MeasureTheory Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -96,7 +96,7 @@ end
 
 section
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Real
 
@@ -129,9 +129,9 @@ theorem NearlyCuspidalBoundary.collar_comparison (B : NearlyCuspidalBoundary W g
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {q : W.Carrier}
     (hq : distanceToBoundary W g q ≤ ENNReal.ofReal (1 / 100)) {s b : ℝ} (hs : 0 < s)
     (hsb : s ≤ b) (hb : b ≤ 1 / 100) :
-    ballVolume g q b * ENNReal.ofReal (s ^ 3) ≤
+    DifferentialGeometry.Geometry.Measure.ballVolume g q b * ENNReal.ofReal (s ^ 3) ≤
       ENNReal.ofReal (Real.exp (3 * (4 / 100)) * ((1 + δ) / (1 - δ)) ^ 3 * b ^ 3) *
-        ballVolume g q s := by
+        DifferentialGeometry.Geometry.Measure.ballVolume g q s := by
   obtain ⟨i, x, z₁, hz₁0, -, -, hsand⟩ := B.ball_sandwich hδ0 hδ hq
   have hb0 : 0 < b := hs.trans_le hsb
   obtain ⟨-, hVb⟩ := hsand b hb0 hb
@@ -143,8 +143,8 @@ theorem NearlyCuspidalBoundary.collar_comparison (B : NearlyCuspidalBoundary W g
         (riemannianEDistOf gT x p.1).toReal ^ 2 < r ^ 2}).toReal with hF
   set lm : ℝ := Real.sqrt ((1 - δ) * Real.exp (-(4 / 100))) with hlm
   set lp : ℝ := Real.sqrt (1 + δ) with hlp
-  change (ballVolume g q b).toReal ≤ lp ^ 3 * F (b / lm) at hVb
-  change lm ^ 3 * F (s / lp) ≤ (ballVolume g q s).toReal at hVs
+  change (DifferentialGeometry.Geometry.Measure.ballVolume g q b).toReal ≤ lp ^ 3 * F (b / lm) at hVb
+  change lm ^ 3 * F (s / lp) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal at hVs
   have hδ1 : δ < 1 := by linarith
   have hlp2 : lp ^ 2 = 1 + δ := Real.sq_sqrt (by linarith)
   have hlppos : 0 < lp := Real.sqrt_pos.mpr (by linarith)
@@ -177,8 +177,8 @@ theorem NearlyCuspidalBoundary.collar_comparison (B : NearlyCuspidalBoundary W g
   have hanti : F (b / lm) / (b / lm) ^ 3 ≤ F (s / lp) / (s / lp) ^ 3 :=
     torus_halfProduct_volume_div_cube_antitone (B.collar i).cusp x hz₁0 hsl hsbl
   have hX0 : 0 ≤ F (s / lp) := ENNReal.toReal_nonneg
-  have hVs0 : 0 ≤ (ballVolume g q s).toReal := ENNReal.toReal_nonneg
-  have hreal : (ballVolume g q b).toReal * s ^ 3 ≤ C * b ^ 3 * (ballVolume g q s).toReal := by
+  have hVs0 : 0 ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := ENNReal.toReal_nonneg
+  have hreal : (DifferentialGeometry.Geometry.Measure.ballVolume g q b).toReal * s ^ 3 ≤ C * b ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := by
     have hY : F (b / lm) * s ^ 3 ≤ F (s / lp) * lp ^ 3 * b ^ 3 / lm ^ 3 := by
       have hbl : 0 < b / lm := div_pos hb0 hlmpos
       rw [div_le_div_iff₀ (pow_pos hbl 3) (pow_pos hsl 3)] at hanti
@@ -190,24 +190,24 @@ theorem NearlyCuspidalBoundary.collar_comparison (B : NearlyCuspidalBoundary W g
       have hscaled := mul_le_mul_of_nonneg_right hanti
         (mul_nonneg (pow_nonneg hlppos.le 3) (pow_nonneg hlmpos.le 3))
       rwa [e1, e2] at hscaled
-    have hX : F (s / lp) ≤ (ballVolume g q s).toReal / lm ^ 3 := by
+    have hX : F (s / lp) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal / lm ^ 3 := by
       rw [le_div_iff₀ (pow_pos hlmpos 3), mul_comm]
       exact hVs
-    calc (ballVolume g q b).toReal * s ^ 3 ≤ lp ^ 3 * F (b / lm) * s ^ 3 :=
+    calc (DifferentialGeometry.Geometry.Measure.ballVolume g q b).toReal * s ^ 3 ≤ lp ^ 3 * F (b / lm) * s ^ 3 :=
           mul_le_mul_of_nonneg_right hVb (by positivity)
       _ = lp ^ 3 * (F (b / lm) * s ^ 3) := by ring
       _ ≤ lp ^ 3 * (F (s / lp) * lp ^ 3 * b ^ 3 / lm ^ 3) :=
           mul_le_mul_of_nonneg_left hY (by positivity)
-      _ ≤ lp ^ 3 * ((ballVolume g q s).toReal / lm ^ 3 * lp ^ 3 * b ^ 3 / lm ^ 3) := by
+      _ ≤ lp ^ 3 * ((DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal / lm ^ 3 * lp ^ 3 * b ^ 3 / lm ^ 3) := by
           gcongr
-      _ = lp ^ 6 / lm ^ 6 * b ^ 3 * (ballVolume g q s).toReal := by
+      _ = lp ^ 6 / lm ^ 6 * b ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := by
           field_simp
-      _ = C * b ^ 3 * (ballVolume g q s).toReal := by
+      _ = C * b ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := by
           rw [← hC6]
           field_simp
   have hfin : IsFiniteMeasure (riemannianVolumeMeasure W.model W.Carrier g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := W.model) (M := W.Carrier) g
-  have htop : ∀ r, ballVolume g q r ≠ ⊤ := fun r => measure_ne_top _ _
+  have htop : ∀ r, DifferentialGeometry.Geometry.Measure.ballVolume g q r ≠ ⊤ := fun r => measure_ne_top _ _
   have hC0 : 0 ≤ C * b ^ 3 := by positivity
   rw [← ENNReal.ofReal_toReal (htop b), ← ENNReal.ofReal_toReal (htop s),
     ← ENNReal.ofReal_mul ENNReal.toReal_nonneg, ← ENNReal.ofReal_mul hC0]
@@ -218,8 +218,8 @@ end
 
 section
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -230,14 +230,14 @@ universe u
 theorem ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (q : W.Carrier) {s R : ℝ} (hs : 0 < s)
     (hsR : s ≤ R) (hdepth : ENNReal.ofReal R < distanceToBoundary W g q)
-    (hsec : ∀ y ∈ riemannianBallOf g q R, SectionalBoundedBelowAt g y (-((4 * R) ^ 2)⁻¹)) :
-    (ballVolume g q R).toReal * s ^ 3 ≤ Real.exp (1 / 2) * R ^ 3 * (ballVolume g q s).toReal := by
+    (hsec : ∀ y ∈ riemannianBallOf g q R, Comparison.SectionalBoundedBelowAt g y (-((4 * R) ^ 2)⁻¹)) :
+    (DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal * s ^ 3 ≤ Real.exp (1 / 2) * R ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := by
   have hR : 0 < R := hs.trans_le hsR
   set κ : ℝ := ((4 * R) ^ 2)⁻¹ with hκdef
   have hκ : 0 ≤ κ := inv_nonneg.mpr (sq_nonneg _)
-  have hBG := localBishopGromov_real_cross_of_distanceToBoundary W g q hκ hs hsR hdepth hsec
+  have hBG := Comparison.Volume.BishopGromovBoundaryBuffer.localBishopGromov_real_cross_of_distanceToBoundary W g q hκ hs hsR hdepth hsec
   have hVs : euclideanUnitBallVolume 3 * s ^ 3 ≤ modelVolume (-κ) 3 s :=
-    sectionalThree_euclidean_le_model hκ hs.le
+    Comparison.Volume.sectionalThree_euclidean_le_model hκ hs.le
   have hVR : modelVolume (-κ) 3 R ≤ euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (1 / 2) := by
     have hq : 0 ≤ (4 * R)⁻¹ := inv_nonneg.mpr (by positivity)
     have h :=
@@ -249,18 +249,18 @@ theorem ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary (W : Compac
       ring
     rwa [hκq, ← hexp]
   have hc := euclideanUnitBallVolume_pos 3
-  have hX : 0 ≤ (ballVolume g q R).toReal := ENNReal.toReal_nonneg
-  have hY : 0 ≤ (ballVolume g q s).toReal := ENNReal.toReal_nonneg
-  have key : euclideanUnitBallVolume 3 * ((ballVolume g q R).toReal * s ^ 3) ≤
-      euclideanUnitBallVolume 3 * (Real.exp (1 / 2) * R ^ 3 * (ballVolume g q s).toReal) := by
-    calc euclideanUnitBallVolume 3 * ((ballVolume g q R).toReal * s ^ 3)
-        = (ballVolume g q R).toReal * (euclideanUnitBallVolume 3 * s ^ 3) := by ring
-      _ ≤ (ballVolume g q R).toReal * modelVolume (-κ) 3 s :=
+  have hX : 0 ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal := ENNReal.toReal_nonneg
+  have hY : 0 ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := ENNReal.toReal_nonneg
+  have key : euclideanUnitBallVolume 3 * ((DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal * s ^ 3) ≤
+      euclideanUnitBallVolume 3 * (Real.exp (1 / 2) * R ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal) := by
+    calc euclideanUnitBallVolume 3 * ((DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal * s ^ 3)
+        = (DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal * (euclideanUnitBallVolume 3 * s ^ 3) := by ring
+      _ ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q R).toReal * modelVolume (-κ) 3 s :=
           mul_le_mul_of_nonneg_left hVs hX
-      _ ≤ modelVolume (-κ) 3 R * (ballVolume g q s).toReal := hBG
-      _ ≤ (euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (1 / 2)) * (ballVolume g q s).toReal :=
+      _ ≤ modelVolume (-κ) 3 R * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal := hBG
+      _ ≤ (euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (1 / 2)) * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal :=
           mul_le_mul_of_nonneg_right hVR hY
-      _ = euclideanUnitBallVolume 3 * (Real.exp (1 / 2) * R ^ 3 * (ballVolume g q s).toReal) := by
+      _ = euclideanUnitBallVolume 3 * (Real.exp (1 / 2) * R ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q s).toReal) := by
           ring
   exact le_of_mul_le_mul_left key hc
 
@@ -269,16 +269,16 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     (B : NearlyCuspidalBoundary W g K δ) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
     (hcoll : boundaryVolumeCollapsed W g δ)
     (hnear : ∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-      1 ≤ curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
-        ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a))
-    (hfar : ∀ p, curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3)
+      1 ≤ CurvatureRadius.curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
+        DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a))
+    (hfar : ∀ p, CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3)
     {Λ w n : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < euclideanThreeUnitBallVolume / 4)
     (hn : 3 ≤ n) (hnS : 2 * (1 + 2 / Λ) < n) (hnw : n⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3))
     (hδn : δ * (16 * n ^ 4) ≤ 1)
     (hδa : 1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2)
     (p q : W.Carrier) :
-    firstVolumeScale g p w - Λ / 2 * (riemannianEDistOf g p q).toReal ≤
-      firstVolumeScale g q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
+    Comparison.Volume.firstVolumeScale g p w - Λ / 2 * (riemannianEDistOf g p q).toReal ≤
+      Comparison.Volume.firstVolumeScale g q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
   set S := 1 + 2 / Λ with hSdef
   set w' := w / (2 * S ^ 3) with hw'def
   set a := (1 / 100) / (2 * S) with hadef
@@ -294,8 +294,8 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
   have hw'c : w' < euclideanThreeUnitBallVolume / 4 := hw'w.trans hwc
   obtain ⟨hl, hVl, -⟩ := firstVolumeScale_spec_everywhere W g p hw hwc
   obtain ⟨hu, hVu, -⟩ := firstVolumeScale_spec_everywhere W g q hw' hw'c
-  set l := firstVolumeScale g p w
-  set u := firstVolumeScale g q w'
+  set l := Comparison.Volume.firstVolumeScale g p w
+  set u := Comparison.Volume.firstVolumeScale g q w'
   set d := (riemannianEDistOf g p q).toReal
   by_contra hfail
   have hfail' : u < l - Λ / 2 * d := lt_of_not_ge hfail
@@ -323,31 +323,31 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
           exact ENNReal.add_lt_add_left ENNReal.ofReal_ne_top hy
       _ = ENNReal.ofReal (d + l) := (ENNReal.ofReal_add hd0 hl.le).symm
       _ ≤ ENNReal.ofReal (S * l) := ENNReal.ofReal_le_ofReal (by linarith only [hdS])
-  have hVSl : w * l ^ 3 ≤ (ballVolume g q (S * l)).toReal := by
+  have hVSl : w * l ^ 3 ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q (S * l)).toReal := by
     rw [← hVl]
-    exact ENNReal.toReal_mono (ballVolume_ne_top g q _) (MeasureTheory.measure_mono hincl1)
+    exact ENNReal.toReal_mono (Comparison.Volume.ballVolume_ne_top g q _) (MeasureTheory.measure_mono hincl1)
   have hstand :=
     ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0 hδn hcoll
       hnear p
   have hn0 : 0 < n := by linarith only [hn]
-  have hlr : l ≤ firstVolumeScale g p n⁻¹ :=
-    firstVolumeScale_anti_of_le g p (inv_pos.mpr hn0) (hnw.trans hw'w.le)
-  have h4 : 4 * (S * l) ≤ 2 * n * firstVolumeScale g p n⁻¹ := by
+  have hlr : l ≤ Comparison.Volume.firstVolumeScale g p n⁻¹ :=
+    Comparison.Volume.firstVolumeScale_anti_of_le g p (inv_pos.mpr hn0) (hnw.trans hw'w.le)
+  have h4 : 4 * (S * l) ≤ 2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹ := by
     linarith only [mul_lt_mul_of_pos_right hnS hl,
       mul_le_mul_of_nonneg_left hlr (mul_nonneg two_pos.le hn0.le)]
-  have hR4 : ENNReal.ofReal (4 * (S * l)) < curvatureRadius g p :=
+  have hR4 : ENNReal.ofReal (4 * (S * l)) < CurvatureRadius.curvatureRadius g p :=
     (ENNReal.ofReal_le_ofReal h4).trans_lt hstand
   have hfinal : ∀ C : ℝ, C < 2 →
-      (ballVolume g q (S * l)).toReal * u ^ 3 ≤ C * (S * l) ^ 3 * (ballVolume g q u).toReal →
+      (DifferentialGeometry.Geometry.Measure.ballVolume g q (S * l)).toReal * u ^ 3 ≤ C * (S * l) ^ 3 * (DifferentialGeometry.Geometry.Measure.ballVolume g q u).toReal →
         False := by
     intro C hC h
     rw [hVu] at h
-    have h1 : w * l ^ 3 * u ^ 3 ≤ (ballVolume g q (S * l)).toReal * u ^ 3 :=
+    have h1 : w * l ^ 3 * u ^ 3 ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q (S * l)).toReal * u ^ 3 :=
       mul_le_mul_of_nonneg_right hVSl (by positivity)
     have hP : 0 < S ^ 3 * l ^ 3 * u ^ 3 * w' := by positivity
     have h2 : 2 * (S ^ 3 * l ^ 3 * u ^ 3 * w') ≤ C * (S ^ 3 * l ^ 3 * u ^ 3 * w') := by
       calc 2 * (S ^ 3 * l ^ 3 * u ^ 3 * w') = w * l ^ 3 * u ^ 3 := by rw [hw2]; ring
-        _ ≤ (ballVolume g q (S * l)).toReal * u ^ 3 := h1
+        _ ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q (S * l)).toReal * u ^ 3 := h1
         _ ≤ C * (S * l) ^ 3 * (w' * u ^ 3) := h
         _ = C * (S ^ 3 * l ^ 3 * u ^ 3 * w') := by ring
     have h3 := le_of_mul_le_mul_right h2 hP
@@ -364,7 +364,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
             exact ENNReal.add_lt_add_left ENNReal.ofReal_ne_top hy
         _ = ENNReal.ofReal (d + S * l) := (ENNReal.ofReal_add hd0 hSl0.le).symm
         _ ≤ ENNReal.ofReal (4 * (S * l)) := ENNReal.ofReal_le_ofReal (by linarith only [hdS, hl, hSl0])
-    have hsec := sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g
+    have hsec := CurvatureRadius.sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g
       (by positivity : (0 : ℝ) < 4 * (S * l)) hR4.le
     exact hfinal (Real.exp (1 / 2)) DifferentialGeometry.Analysis.exp_half_lt_two
       (ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary W g q hu huSl hint
@@ -391,9 +391,9 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     have ha1 : a ≤ 1 := by
       rw [hadef, div_le_one (by positivity)]
       linarith only [hS1]
-    have hrw' : firstVolumeScale g p w' < a :=
-      firstVolumeScale_lt_of_ballVolume_le_linear g p ha hw' (hvolp a ha ha1) hδa
-    have hlw' : l ≤ firstVolumeScale g p w' := firstVolumeScale_anti_of_le g p hw' hw'w.le
+    have hrw' : Comparison.Volume.firstVolumeScale g p w' < a :=
+      Comparison.Volume.firstVolumeScale_lt_of_ballVolume_le_linear g p ha hw' (hvolp a ha ha1) hδa
+    have hlw' : l ≤ Comparison.Volume.firstVolumeScale g p w' := Comparison.Volume.firstVolumeScale_anti_of_le g p hw' hw'w.le
     have hSa : S * a = 1 / 200 := by
       rw [hadef]
       field_simp
@@ -409,7 +409,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
       positivity
     refine hfinal (Real.exp (3 * (4 / 100)) * ((1 + δ) / (1 - δ)) ^ 3) (by linarith only [hC]) ?_
     have hreal := ENNReal.toReal_mono
-      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ballVolume_ne_top g q u)) hQ
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Comparison.Volume.ballVolume_ne_top g q u)) hQ
     rwa [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hu.le 3),
       ENNReal.toReal_ofReal hC0] at hreal
 
@@ -422,8 +422,8 @@ theorem H_envelope :
         3 ≤ n → 2 * (1 + 2 / Λ) < n → n⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) →
         δ * (16 * n ^ 4) ≤ 1 →
         1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 →
-        ∀ p q : W.Carrier, firstVolumeScale g p w - Λ / 2 * (riemannianEDistOf g p q).toReal ≤
-          firstVolumeScale g q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
+        ∀ p q : W.Carrier, Comparison.Volume.firstVolumeScale g p w - Λ / 2 * (riemannianEDistOf g p q).toReal ≤
+          Comparison.Volume.firstVolumeScale g q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
   obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨min δG (1 / 1000), lt_min hδG (by norm_num), ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll Λ w n hΛ hw hwc hn hnS hnw hδn hδa p q
@@ -497,10 +497,10 @@ theorem H_envelope_eventually :
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
         (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
+        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
           ∀ᶠ n : ℕ in atTop, ∀ p q : (W n).Carrier,
-            firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
-              firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
+            Comparison.Volume.firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
+              Comparison.Volume.firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
   obtain ⟨δStar, hδStar, hH⟩ := H_envelope.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
@@ -527,13 +527,13 @@ theorem H_smooth_scale :
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
       boundaryVolumeCollapsed W g δ →
-      ∀ {Λ w n : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
+      ∀ {Λ w n : ℝ}, 0 < Λ → 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
         3 ≤ n → 2 * (1 + 2 / Λ) < n → n⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) →
         δ * (16 * n ^ 4) ≤ 1 →
         1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 →
         ∃ ρ : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, 0 < ρ p) ∧
-          (∀ p, firstVolumeScale g p w / 2 ≤ ρ p ∧
-            ρ p ≤ 2 * firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+          (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 ≤ ρ p ∧
+            ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
           ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y := by
   obtain ⟨δStar, hδStar, hH⟩ := H_envelope.{u}
   refine ⟨δStar, hδStar, ?_⟩
@@ -546,7 +546,7 @@ theorem NearlyCuspidalBoundary.lt_of_le_two_mul_firstVolumeScale {W : CompactCar
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100) {w' ε : ℝ} (hw' : 0 < w')
     (hε : 0 < ε) (hδε : 1000 * δ ^ 2 < w' * min (1 / 2) (ε / 4) ^ 2)
-    {ρ : W.Carrier → ℝ} (hρ : ∀ p, ρ p ≤ 2 * firstVolumeScale g p w') (i : Fin B.count)
+    {ρ : W.Carrier → ℝ} (hρ : ∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p w') (i : Fin B.count)
     {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) :
     ρ ((B.collar i).toFun p) < ε := by
   set a := min (1 / 2 : ℝ) (ε / 4)
@@ -554,7 +554,7 @@ theorem NearlyCuspidalBoundary.lt_of_le_two_mul_firstVolumeScale {W : CompactCar
   have ha1 : a ≤ 1 := (min_le_left _ _).trans (by norm_num)
   have haε : a ≤ ε / 4 := min_le_right _ _
   have hvol := B.ballVolume_le_thousand hδ i hp ha1
-  have hr := firstVolumeScale_lt_of_ballVolume_le_linear g ((B.collar i).toFun p) ha hw' hvol hδε
+  have hr := Comparison.Volume.firstVolumeScale_lt_of_ballVolume_le_linear g ((B.collar i).toFun p) ha hw' hvol hδε
   have h := hρ ((B.collar i).toFun p)
   linarith
 
@@ -563,13 +563,13 @@ theorem exists_smooth_scale_with_small_collar_values :
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       boundaryVolumeCollapsed W g δ →
-      ∀ {Λ w n : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
+      ∀ {Λ w n : ℝ}, 0 < Λ → 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
         3 ≤ n → 2 * (1 + 2 / Λ) < n → n⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) →
         δ * (16 * n ^ 4) ≤ 1 →
         1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 →
         ∃ ρ : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, 0 < ρ p) ∧
-          (∀ p, firstVolumeScale g p w / 2 ≤ ρ p ∧
-            ρ p ≤ 2 * firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+          (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 ≤ ρ p ∧
+            ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
           (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
           ∀ ε > 0, 1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 →
             ∀ (i : Fin B.count) (p : CuspHalfSpace), p.2.val 0 ≤ 96 →
@@ -603,11 +603,11 @@ theorem eventually_exists_smooth_firstVolumeScale_between :
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
+        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
           ∃ ρ : ∀ n, (W n).Carrier → ℝ,
             (∀ᶠ n in atTop, ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧ (∀ p, 0 < ρ n p) ∧
-              (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
-                ρ n p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+              (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
+                ρ n p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
               ∀ x y, ENNReal.ofReal |ρ n x - ρ n y| ≤
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
@@ -625,8 +625,8 @@ theorem eventually_exists_smooth_firstVolumeScale_between :
         1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
           w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2) →
       ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, 0 < ρ p) ∧
-        (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ p ∧
-          ρ p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ p ∧
+          ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
         ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf (g n) x y := by
     intro n
     by_cases htail : 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
@@ -658,7 +658,7 @@ section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -687,17 +687,17 @@ theorem collar_pinching_and_volume_bounds :
         (∀ r : ℝ, r ≤ 1 → riemannianBallOf g ((B.collar i).toFun p) r ⊆
             (B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 98}) ∧
         (∀ r : ℝ, r ≤ 1 →
-          ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r)) ∧
-        1 ≤ curvatureRadius g ((B.collar i).toFun p) ∧
-          curvatureRadius g ((B.collar i).toFun p) < 3) ∧
+          DifferentialGeometry.Geometry.Measure.ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r)) ∧
+        1 ≤ CurvatureRadius.curvatureRadius g ((B.collar i).toFun p) ∧
+          CurvatureRadius.curvatureRadius g ((B.collar i).toFun p) < 3) ∧
       (∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
         ∃ i, ∃ x : Topology.Torus, ∃ z₁ : ℝ, 0 ≤ z₁ ∧ z₁ < 11 ∧
           (B.collar i).toFun (x, halfSpaceOneLift z₁) = p) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-        curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) ∧
+        CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) ∧
       (∀ (i : Fin B.count) (x y : Topology.Torus),
         riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤ ENNReal.ofReal (2 * δ)) ∧
-      ∀ i : Fin B.count, (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      ∀ i : Fin B.count, (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
   obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
@@ -730,11 +730,11 @@ theorem standing_inequality_and_derivative_bounds :
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
       boundaryVolumeCollapsed W g δ → ∀ {A : ℝ → ℝ}, curvatureDerivativesControlled g K A δ →
       ∀ {n : ℝ}, 3 ≤ n → δ * (16 * n ^ 4) ≤ 1 → ∀ p : W.Carrier,
-        ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p ∧
+        ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p ∧
         ∀ {C w : ℝ}, C < n → n⁻¹ ≤ w → w < euclideanThreeUnitBallVolume →
-          ∀ k ≤ K, ∀ q ∈ riemannianBallOf g p (C * firstVolumeScale g p w),
+          ∀ k ≤ K, ∀ q ∈ riemannianBallOf g p (C * Comparison.Volume.firstVolumeScale g p w),
             curvatureDerivativeNorm g k q ≤
-              boundaryDerivativeConstant A K C w * (firstVolumeScale g p w ^ (k + 2))⁻¹ := by
+              boundaryDerivativeConstant A K C w * (Comparison.Volume.firstVolumeScale g p w ^ (k + 2))⁻¹ := by
   obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨δG, hδG, ?_⟩
   intro W g K δ hK hδ0 hδ B hcoll A hderiv n hn hδn p
@@ -760,11 +760,11 @@ theorem row_counterexample :
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
       (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∀ n : ℕ, 3 ≤ n → ∀ p : (W n).Carrier,
-        ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) < curvatureRadius (g n) p ∧
+        ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale (g n) p (n : ℝ)⁻¹) < CurvatureRadius.curvatureRadius (g n) p ∧
         ∀ {C w : ℝ}, C < n → (n : ℝ)⁻¹ ≤ w → w < euclideanThreeUnitBallVolume →
-          ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
+          ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * Comparison.Volume.firstVolumeScale (g n) p w),
             curvatureDerivativeNorm (g n) k q ≤
-              boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
+              boundaryDerivativeConstant A K C w * (Comparison.Volume.firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
   obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder n hn p
@@ -776,21 +776,21 @@ theorem row_counterexample :
 theorem toReal_curvatureRadius_le_of_le_add_three (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {p : W.Carrier} {D : ℝ} (hD : 0 ≤ D)
     (hd : distanceToBoundary W g p = ENNReal.ofReal D)
-    (hR : curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :
-    curvatureRadius g p ≠ ⊤ ∧ (curvatureRadius g p).toReal ≤ D + 3 := by
+    (hR : CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :
+    CurvatureRadius.curvatureRadius g p ≠ ⊤ ∧ (CurvatureRadius.curvatureRadius g p).toReal ≤ D + 3 := by
   rw [hd, ← ENNReal.ofReal_add hD (by norm_num)] at hR
-  have htop : curvatureRadius g p ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hR
+  have htop : CurvatureRadius.curvatureRadius g p ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hR
   refine ⟨htop, ?_⟩
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hR
   rwa [ENNReal.toReal_ofReal (by linarith)] at h
 
 theorem two_mul_firstVolumeScale_lt_toReal_of_standing (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier) {n w' : ℝ} (hn : 0 < n)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
-    (hwn : n⁻¹ ≤ w') (htop : curvatureRadius g p ≠ ⊤) :
-    2 * n * firstVolumeScale g p w' < (curvatureRadius g p).toReal := by
-  have hle := firstVolumeScale_anti_of_le g p (inv_pos.mpr hn) hwn
-  have h0 := firstVolumeScale_nonneg g p n⁻¹
+    (hstand : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p)
+    (hwn : n⁻¹ ≤ w') (htop : CurvatureRadius.curvatureRadius g p ≠ ⊤) :
+    2 * n * Comparison.Volume.firstVolumeScale g p w' < (CurvatureRadius.curvatureRadius g p).toReal := by
+  have hle := Comparison.Volume.firstVolumeScale_anti_of_le g p (inv_pos.mpr hn) hwn
+  have h0 := Comparison.Volume.firstVolumeScale_nonneg g p n⁻¹
   have hlt := (ENNReal.ofReal_lt_iff_lt_toReal (by positivity) htop).mp hstand
   nlinarith
 
@@ -802,11 +802,11 @@ theorem clauses_of_scale :
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {n w' : ℝ}, 3 ≤ n → δ * (16 * n ^ 4) ≤ 1 → n⁻¹ ≤ w' →
         w' < euclideanThreeUnitBallVolume →
-      ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), (∀ p, ρ p ≤ 2 * firstVolumeScale g p w') →
+      ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p w') →
       ∀ p : W.Carrier,
-        w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
+        w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
         (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
-          SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
+          Comparison.SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
             (-((n / 4) ^ 2)⁻¹)) ∧
         (∀ R, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
           ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p R,
@@ -856,10 +856,10 @@ theorem clauses_of_scale :
       exact (ENNReal.ofReal_lt_ofReal_iff'.mp hd).1
     refine ⟨half_lt_distance_div_scale hD hRD h2nu (hρ p) (hρu p), ?_⟩
     intro b hb
-    have hst : ENNReal.ofReal (2 * n * firstVolumeScale g p w') < curvatureRadius g p :=
+    have hst : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p w') < CurvatureRadius.curvatureRadius g p :=
       (ENNReal.ofReal_lt_iff_lt_toReal
         (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hnpos.le)
-          (firstVolumeScale_nonneg g p w')) hRtop).mpr h2nu
+          (Comparison.Volume.firstVolumeScale_nonneg g p w')) hRtop).mpr h2nu
     exact riemannianBallOf_scaled_subset_interior W g hd hR hst (hρ p) (hρu p) hb
 
 theorem exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds :
@@ -873,17 +873,17 @@ theorem exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds
         δ * (16 * n ^ 4) ≤ 1 →
         1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 →
         ∃ ρ : W.Carrier → ℝ, ∃ hρ : ∀ p, 0 < ρ p, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
-          (∀ p, firstVolumeScale g p w / 2 ≤ ρ p ∧
-            ρ p ≤ 2 * firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+          (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 ≤ ρ p ∧
+            ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
           (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
           (∀ ε > 0, 1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 →
             ∀ (i : Fin B.count) (p : CuspHalfSpace), p.2.val 0 ≤ 96 →
               ρ ((B.collar i).toFun p) < ε) ∧
           ∀ p : W.Carrier,
             w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-                (ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
+                (DifferentialGeometry.Geometry.Measure.ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
             (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
-              SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
+              Comparison.SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
                 (-((n / 4) ^ 2)⁻¹)) ∧
             (∀ R, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
               ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p R,
@@ -909,7 +909,7 @@ theorem exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds
       (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
     (div_lt_self hw hS).trans (hwc.trans_le
-      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
+      (div_le_self CurvatureRadius.euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
   refine ⟨ρ, hpos, hsm, hbd, hlip, hcol, ?_⟩
   exact hC W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B hcoll hderiv hA hn hδn hnw hw'c
     ρ hpos fun p => (hbd p).2
@@ -926,16 +926,16 @@ theorem row_eventually :
           ∃ ρ : ∀ n, (W n).Carrier → ℝ,
             (∀ᶠ n : ℕ in atTop, ∃ hρ : ∀ p, 0 < ρ n p,
               ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧
-              (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
-                ρ n p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+              (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
+                ρ n p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
               (∀ x y, ENNReal.ofReal |ρ n x - ρ n y| ≤
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
               ∀ p : (W n).Carrier,
                 w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-                    (ballVolume (g n) p (ρ n p)).toReal / ρ n p ^ 3 ∧
+                    (DifferentialGeometry.Geometry.Measure.ballVolume (g n) p (ρ n p)).toReal / ρ n p ^ 3 ∧
                 (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g n) (ρ n p) (hρ p)) p
                     ((n : ℝ) / 4),
-                  SectionalBoundedBelowAt (normalizedCenterMetric (g n) (ρ n p) (hρ p)) y
+                  Comparison.SectionalBoundedBelowAt (normalizedCenterMetric (g n) (ρ n p) (hρ p)) y
                     (-(((n : ℝ) / 4) ^ 2)⁻¹)) ∧
                 (∀ R : ℝ, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
                   ∀ y ∈ riemannianBallOf (normalizedCenterMetric (g n) (ρ n p) (hρ p)) p R,
@@ -965,7 +965,7 @@ theorem row_eventually :
       (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
     (div_lt_self hw hS).trans (hwc.trans_le
-      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
+      (div_le_self CurvatureRadius.euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw] with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
   obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail
@@ -979,11 +979,11 @@ theorem zeroBall_bounds_of_scale :
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       boundaryVolumeCollapsed W g δ →
       ∀ {n w' : ℝ}, 3 ≤ n → δ * (16 * n ^ 4) ≤ 1 → n⁻¹ ≤ w' →
-      ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) → (∀ p, ρ p ≤ 2 * firstVolumeScale g p w') →
+      ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) → (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p w') →
       ∀ (i : Fin B.count) (q : CuspHalfSpace), q.2.val 0 ≤ 98 →
       ∀ (z : W.Carrier) {R₀ V : ℝ}, (B.collar i).toFun q ∈ riemannianBallOf g z R₀ →
         R₀ ≤ V * ρ z → V < n →
-        curvatureRadius g z < 3 ∧ ρ z < 3 / n ∧ R₀ < 3 * V / n := by
+        CurvatureRadius.curvatureRadius g z < 3 ∧ ρ z < 3 / n ∧ R₀ < 3 * V / n := by
   obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
   refine ⟨min δG δ₁, lt_min hδG hδ₁, ?_⟩
@@ -991,12 +991,12 @@ theorem zeroBall_bounds_of_scale :
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn
   have hstand := ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0
     hδn hcoll (hG W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B).1 z
-  have hle := firstVolumeScale_anti_of_le g z (inv_pos.mpr hnpos) hwn
-  have hscale : ENNReal.ofReal (n * ρ z) < curvatureRadius g z := by
+  have hle := Comparison.Volume.firstVolumeScale_anti_of_le g z (inv_pos.mpr hnpos) hwn
+  have hscale : ENNReal.ofReal (n * ρ z) < CurvatureRadius.curvatureRadius g z := by
     refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hstand
-    have h1 : ρ z ≤ 2 * firstVolumeScale g z n⁻¹ :=
+    have h1 : ρ z ≤ 2 * Comparison.Volume.firstVolumeScale g z n⁻¹ :=
       (hρu z).trans (mul_le_mul_of_nonneg_left hle (by norm_num : (0 : ℝ) ≤ 2))
-    have h2 : n * (2 * firstVolumeScale g z n⁻¹) = 2 * n * firstVolumeScale g z n⁻¹ := by
+    have h2 : n * (2 * Comparison.Volume.firstVolumeScale g z n⁻¹) = 2 * n * Comparison.Volume.firstVolumeScale g z n⁻¹ := by
       ring
     exact (mul_le_mul_of_nonneg_left h1 hnpos.le).trans (le_of_eq h2)
   have hqd : q ∈ cuspDomain := lt_of_le_of_lt hq (by norm_num [cuspDepth])
@@ -1022,7 +1022,7 @@ theorem curvatureRadius_mem_Icc_one_thirteen_of_distanceToBoundary_le_ten :
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ →
       δ ≤ δStar → NearlyCuspidalBoundary W g K δ → ∀ p,
         distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-          1 ≤ curvatureRadius g p ∧ curvatureRadius g p ≤ ENNReal.ofReal 13 := by
+          1 ≤ Curvature.CurvatureRadius.curvatureRadius g p ∧ Curvature.CurvatureRadius.curvatureRadius g p ≤ ENNReal.ofReal 13 := by
   obtain ⟨δS, hδS, h1⟩ := collar_pinching_and_volume_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro W hW g K δ hK hδ0 hδ B p hp
@@ -1045,10 +1045,10 @@ theorem eventually_two_mul_firstVolumeScale_lt_curvatureRadius :
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
       (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-      (∀ n, Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
+      (∀ n, Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∀ᶠ n : ℕ in atTop, ∀ p : (W n).Carrier,
-        ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) <
-          curvatureRadius (g n) p := by
+        ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale (g n) p (n : ℝ)⁻¹) <
+          Curvature.CurvatureRadius.curvatureRadius (g n) p := by
   obtain ⟨δS, hδS, h4⟩ := row_counterexample.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder
@@ -1057,13 +1057,13 @@ theorem eventually_two_mul_firstVolumeScale_lt_curvatureRadius :
 
 theorem eventually_scaled_ball_subset_interior_of_distanceToBoundary_gt_ten :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
-      (∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
+      (∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
         (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        (∀ n, Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
-        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 → ∀ b : ℝ,
+        (∀ n, Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
+        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 → ∀ b : ℝ,
           ∃ ρ : ∀ n, (W n).Carrier → ℝ, ∀ᶠ n : ℕ in atTop, (∀ p, 0 < ρ n p) ∧
             ∀ p : (W n).Carrier, ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) p →
               riemannianBallOf (g n) p (b * ρ n p) ⊆ (W n).model.interior (W n).Carrier := by
@@ -1084,7 +1084,7 @@ theorem zeroBall_radius_lt_hundredth :
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       boundaryVolumeCollapsed W g δ →
       ∀ {n w' : ℝ}, 3 ≤ n → δ * (16 * n ^ 4) ≤ 1 → n⁻¹ ≤ w' →
-      ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) → (∀ p, ρ p ≤ 2 * firstVolumeScale g p w') →
+      ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) → (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p w') →
       ∀ (i : Fin B.count) (q : CuspHalfSpace), q.2.val 0 ≤ 98 →
       ∀ (z : W.Carrier) {R₀ V : ℝ}, 0 ≤ V → 300 * V < n →
         (B.collar i).toFun q ∈ riemannianBallOf g z R₀ → R₀ ≤ V * ρ z → R₀ < 1 / 100 := by

@@ -7,7 +7,7 @@ public section
 noncomputable section
 
 open Set Filter Function Metric Manifold DifferentialGeometry MeasureTheory ComplexConjugate
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

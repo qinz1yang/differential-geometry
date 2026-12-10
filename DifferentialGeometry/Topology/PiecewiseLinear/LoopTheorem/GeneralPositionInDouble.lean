@@ -79,7 +79,7 @@ theorem exists_boundary_loop_of_buffered_homotopy
       map_one_left := fun θ => rfl }
   have hηavoid : ¬loopClassMeets η S.basepoint S.normalSubgroup := by
     unfold loopClassMeets at havoid ⊢
-    rw [(FreeLoop.conjugacyClass_eq_of_homotopic ⟨hom⟩ S.basepoint).symm]
+    rw [(DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic ⟨hom⟩ S.basepoint).symm]
     exact havoid
   obtain ⟨c⟩ := nonempty_homeomorph_loopCircle_of_isPLSphere_one A.isPLSphere_frontier
   let cG : frontier G.domain ≃ₜ frontier A.domain :=
@@ -118,19 +118,19 @@ theorem exists_boundary_loop_of_buffered_homotopy
   have hδavoid : ¬loopClassMeets δ S.basepoint S.normalSubgroup := by
     have := S.normal
     obtain ⟨F, n, hF, hshift⟩ := Topology.exists_real_lift_with_integer_shift ρ
-    have hpow := FreeLoop.conjugacyClass_comp_of_lift_intShift δ ρ F F.continuous n
+    have hpow := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_of_lift_intShift δ ρ F F.continuous n
       hF hshift S.basepoint
     have hpowAvoid :
         ¬conjugacyClassMeets
-          (ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative δ S.basepoint ^ n))
+          (ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative δ S.basepoint ^ n))
           S.normalSubgroup := by
       rw [← hpow, ← hηfac]
       exact hηavoid
     change ¬conjugacyClassMeets
-      (ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative δ S.basepoint))
+      (ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative δ S.basepoint))
       S.normalSubgroup
     exact NormalSystem.not_conjugacyClassMeets_of_not_conjugacyClassMeets_zpow
-      (FreeLoop.fundamentalGroupRepresentative δ S.basepoint) n S.normalSubgroup hpowAvoid
+      (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative δ S.basepoint) n S.normalSubgroup hpowAvoid
   refine ⟨c, δ, ?_, hδavoid⟩
   · intro θ
     have hcdom : (c θ : EuclideanSpace ℝ (Fin 2)) ∈ A.domain :=

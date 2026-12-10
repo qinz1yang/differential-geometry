@@ -11,8 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

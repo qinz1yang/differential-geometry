@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScal
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -12,15 +11,14 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
 private theorem radius_div_le_of_four_mul_le {r L s : ℝ}
     (hs : 0 < s) (h : 4 * r ≤ L) : 2 * r / s ≤ L / (2 * s) := by
@@ -29,20 +27,20 @@ private theorem radius_div_le_of_four_mul_le {r L s : ℝ}
     2 * r * (2 * s) = (4 * r) * s := by ring
     _ ≤ L * s := mul_le_mul_of_nonneg_right h hs.le
 
-theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cd : ℝ} {Cder Cgrad : ℝ≥0}
+    (hεle : ε ≤ Surgery.Topology.coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cd : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -83,14 +81,14 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
     (hrecords :
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -116,9 +114,9 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (T₀ : ℝ)
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (T₀ : ℝ)
           (records : ∀ i' : Fin (Kh k).eventCount, T₀ ≤ (Kh k).time i'.succ →
-            GeometricCutoffRecord (Kh k) i' pp),
+            Surgery.Topology.GeometricCutoffRecord (Kh k) i' pp),
           (∀ i' hT b, ((records i' hT).static b).hasCanonicalWindow) ∧
           Rrad ≤ pp.modelRadius ∧ 2 ≤ pp.modelOrder ∧ pp.modelAccuracy ≤ ζ₀ ∧
           T₀ ≤ (σ k : ℝ) - B / R k ∧
@@ -127,22 +125,22 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
             ((Kh k).event (i k)).RegularCrossing p' q →
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ¬ ∃ (i' : Fin (Kh k).eventCount)
               (hT : T₀ ≤ (Kh k).time i'.succ) (hl : i'.succ ≤ (i k).castSucc)
-              (Btr : BackwardPointTrace (Kh k) i'.succ (i k).castSucc hl p')
+              (Btr : Surgery.Topology.BackwardPointTrace (Kh k) i'.succ (i k).castSucc hl p')
               (b : ((Kh k).event i').RetainedBoundaryIndex)
-              (w : standardCapWindow pp.modelRadius),
+              (w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
               Btr.point i'.succ le_rfl hl = ((records i' hT).static b).window w ∧
                 ‖w.val‖ < Dcap + 1 ∧
                 t - (Kh k).time i'.succ ≤ 1 / 2 * (((records i' hT).static b).neck.scale)⁻¹)
     (hpinch :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -173,14 +171,14 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
             (Ico ((Kh k).time i'.castSucc) ((Kh k).time i'.succ)) phi)
     (hderiv :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -213,14 +211,14 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
           ((Kh k).event (i k)).incoming.GradientBoundBefore Cgrad qd ((Kh k).time (i k).succ))
     (hkappa :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -252,19 +250,19 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
             ∀ (zz : ((Kh k).stageAt τ).Carrier) (b : ℝ), 0 < b → b ≤ ρ k →
               (Kh k).isParabolicallyRmControlledBall τ zz b →
               ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel ((Kh k).stageAt τ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt τ).Carrier
                   ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
                   (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage τ) τ) zz b)) :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -298,7 +296,7 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.terminal_scalar_bound hεle κ C1 C2 hκ Cder Cgrad hphi A hA
+    Surgery.Topology.RetainedCoreHistory.terminal_scalar_bound hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cd)
   refine ⟨2 * Q, mul_pos zero_lt_two (lt_of_lt_of_le zero_lt_one hQ), ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
@@ -348,7 +346,7 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (hcs.trans_le (hσs.symm.trans_le hσT)).le
   have hRx :=
-    (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
+    (EventData.MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
       (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
       (((Kh k).scalar_eq_of_heq (i k) (hi k) hq).symm.trans (hRdef k).symm)
   have hq4 : 4 * R k ≤ max 4 Cd * R k :=
@@ -360,7 +358,7 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
     radius_div_le_of_four_mul_le hsR ((le_max_left _ _).trans hLk)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos zero_lt_two hsR)
-  have hCN := @RetainedCoreHistory.eventually_witness_of_hwin
+  have hCN := @Surgery.Topology.RetainedCoreHistory.eventually_witness_of_hwin
     ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k)
     ε C1 C2 Ctime (Tn k) (aSeed k) (σ k) (haT k) (pT k) (seedTrace k) (hsT k) (has k) (hi k)
     (y k) (R k) (L k) hRk hLpos haσ (hgood k) h1 h2 p'
@@ -374,4 +372,4 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
     (by linarith only [hR4, hΛ]) hΛt hρk
     (hT₀.trans (sub_le_sub_right hσs.le (3 * Bw / R k))) hsl hdb hgb hkk hCN (hnotk p' q hq hcross)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

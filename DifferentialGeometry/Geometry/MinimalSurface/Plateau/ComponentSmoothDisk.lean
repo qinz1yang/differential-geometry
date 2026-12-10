@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 section SmoothExtension
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,8 +37,8 @@ theorem smoothDisk_subtypeVal_iff (U : TopologicalSpace.Opens Q) (v : C(Disk, U)
         agrees := ?_ }⟩
       intro y hy
       have hh := congrArg (fun z : U => (z : Q)) (F.agrees hy)
-      change (F.map y : Q) = diskExtension (Q := Q) (fun z => (v z : Q)) y
-      simpa only [hu, diskExtension, dite_eq_left hy.2] using hh
+      change (F.map y : Q) = DifferentialGeometry.Geometry.Measure.diskExtension (Q := Q) (fun z => (v z : Q)) y
+      simpa only [hu, DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hy.2] using hh
     exact ⟨⟨w, hwsmooth⟩, fun _ => rfl⟩
   · rintro ⟨u, hu⟩
     have hvsmooth : ∀ z : Disk, Nonempty (DiskLocalExtension (I := I) v z) := by
@@ -48,8 +48,8 @@ theorem smoothDisk_subtypeVal_iff (U : TopologicalSpace.Opens Q) (v : C(Disk, U)
       have hS : IsOpen S := F.smooth.continuousOn.isOpen_inter_preimage F.isOpen_domain U.isOpen
       have hFz : F.map z = (v z : Q) := by
         calc
-          F.map z = diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
-          _ = u.map z := diskExtension_coe u.map z
+          F.map z = DifferentialGeometry.Geometry.Measure.diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
+          _ = u.map z := DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map z
           _ = (v z : Q) := hu z
       have hzS : (z : ℂ) ∈ S := ⟨F.mem_domain, by
         change F.map (z : ℂ) ∈ U
@@ -76,14 +76,14 @@ theorem smoothDisk_subtypeVal_iff (U : TopologicalSpace.Opens Q) (v : C(Disk, U)
       apply Subtype.ext
       have hFy := F.agrees ⟨hy.1.1, hy.2⟩
       have hFy' : F.map y = u.map (⟨y, hy.2⟩ : Disk) := by
-        simpa only [diskExtension, dite_eq_left hy.2] using hFy
+        simpa only [DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hy.2] using hFy
       have huv := hu (⟨y, hy.2⟩ : Disk)
-      change (F0 y : Q) = ((diskExtension (Q := U) v y : U) : Q)
+      change (F0 y : Q) = ((DifferentialGeometry.Geometry.Measure.diskExtension (Q := U) v y : U) : Q)
       have hF0y : (F0 y : Q) = F.map y := hF0 hy.1
       rw [hF0y]
-      simpa only [diskExtension, dite_eq_left hy.2] using hFy'.trans huv
+      simpa only [DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hy.2] using hFy'.trans huv
     exact ⟨⟨v, hvsmooth⟩, rfl⟩
 
 end SmoothExtension
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

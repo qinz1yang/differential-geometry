@@ -6,9 +6,9 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothi
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace SpectralBounds
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing
+
+
 
 noncomputable def spectralSmoothingConst (μ : ℝ) : ℝ :=
   DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorSmoothingConst μ
@@ -29,8 +29,8 @@ theorem spectralSmoothingScalarBound {μ : ℝ} (hμ : 0 ≤ μ) {t : ℝ}
   DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorSmoothingScalarBound
     hμ ht ht1 hlam
 
-end SpectralBounds
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing
 
 end

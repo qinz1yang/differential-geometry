@@ -17,8 +17,7 @@ section MoveStaticRegisterValidityRows
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,8 +26,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def ClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
@@ -96,7 +95,7 @@ theorem graph_derivative_le_C
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : WitnessedClosedFamilyInstance K R M δ εr Λz) (hF : ClosedRowOuts F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
-    ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),
+    ∃ Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧ ∀ a, ‖fderiv ℝ Φ a‖ ≤ D.C 0 ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ D.C 0 := by
   obtain ⟨Φ, hΦ, -, hb, -⟩ := hF.2.2.2.2.1 i hi
   have hC : tcpGraphConst ≤ D.C 0 := hv.C_ge 0
@@ -187,8 +186,7 @@ section MoveStaticRegisterThresholdValidityRows
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -197,8 +195,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def closedRowConclusions {K : ℕ} {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
@@ -266,7 +264,7 @@ theorem graph_derivative_le_C
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hF : closedRowConclusions F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
-    ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),
+    ∃ Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧ ∀ a, ‖fderiv ℝ Φ a‖ ≤ D.C 0 ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ D.C 0 := by
   obtain ⟨Φ, hΦ, -, hb, -⟩ := hF.2.2.2.2.1 i hi
   have hC : tcpGraphConst ≤ D.C 0 := hv.C_ge 0

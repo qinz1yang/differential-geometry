@@ -19,7 +19,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem sphRayDir_eq {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     sphRayDir a z = (z - a) * (1 + conj a * z) / (1 + conj a * a) := by
@@ -447,4 +447,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

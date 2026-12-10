@@ -18,9 +18,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open Surgery.Topology
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open KappaSolutions
 open DifferentialGeometry.Geometry.Neck
 
@@ -28,11 +28,11 @@ universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedFlowData.t2TangentBundle Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R : ℝ) :
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R : ℝ) :
     (fun z : Cylinder => f (z.1, z.2 + L)) '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
       f '' (univ ×ˢ Icc L R) := by
   ext y
@@ -47,36 +47,36 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.image_translate_interv
         rw [sub_add_cancel]⟩
 
 theorem exists_diagonal_tube_chain_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (hSm : IsSolutionOn Sm ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {rho : ℕ → ℕ}
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
+    (Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)) (hSm : IsSolutionOn Sm ancientTimeInterval)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (Sm.metric t) d) cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+      localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (Sm.metric t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (Metric.Comparison.MetricComparisonOn Sm.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn Sm.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
             (F.S.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (p : Sphere 2) (L R : ℝ) (hL : (neckModelTolerance alpha)⁻¹ < L)
     (hLR : L < R) (hwidth : R - L < (2 * alpha)⁻¹) :
-    ∃ nk : StrongNeck Sm ancientTimeInterval (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap (p, L))) 0,
+    ∃ nk : StrongNeck Sm ancientTimeInterval (neckModelTolerance alpha) (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L))) 0,
       nk.map.source = univ ×ˢ Ioi (-L) ∧
-      (∀ z : Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+      (∀ z : Cylinder, nk.map z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
       ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S ancientTimeInterval (2 * alpha)
-          (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)),
+          (Phi.map i (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)),
         ns.map = nk.map.trans (Phi.partialDiffeomorph i) ∧
         univ ×ˢ Icc (0 : ℝ) (R - L) ⊆ ns.map.source ∧
         ∃ chain : OrderedNeckChain F.S ancientTimeInterval (2 * alpha) (-tau (rho i))
-            (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)))),
-          chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p, L))) ∧
+            (Phi.map i '' (d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)))),
+          chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map i (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L))) ∧
             (chain.necks j).map = ns.map ∧ chain.lo j = 0 ∧ chain.hi j = R - L := by
   have hbpos : 0 < neckModelTolerance alpha := neckModelTolerance_pos ha
   have htwoalpha : 0 < 2 * alpha := mul_pos (by norm_num) ha
@@ -120,7 +120,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     · intro s hs
       exact parabolicTime_neg (neg_nonpos.mpr (htau (rho i)).le) (inv_pos.mpr (hsigma i)) hs.2
   have hcmp : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-      Nonempty (Metric.Comparison.MetricComparisonOn Sm.metric (S i).metric
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn Sm.metric (S i).metric
         (Phi.partialDiffeomorph i) O (Icc (-A) 0) order delta) := by
     intro A hA order delta hdelta
     filter_upwards [hcompare (closure U) hUc A hA order delta hdelta] with i hi
@@ -132,7 +132,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
         (F.S.metric (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ s)) = _
       rw [parabolicTime, div_inv_eq_mul, mul_comm s]
     rw [heq]
-    exact ⟨Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ K :=
     fun z hz => ⟨z, ⟨hz.1, hz.2.1.le, hz.2.2.le⟩, rfl⟩
   refine ⟨nk, hsource, hmap, ?_⟩
@@ -140,16 +140,16 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     houter S hS (fun i => Phi.partialDiffeomorph i) hcapture htimes hcmp] with i hi
   obtain ⟨ns, hns⟩ := hi
   have hex : ∃ ns' : StrongNeck F.S ancientTimeInterval (2 * alpha)
-      (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)), ns'.map = ns.map := by
+      (Phi.map i (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)), ns'.map = ns.map := by
     have hh : ∃ nt : StrongNeck F.S ancientTimeInterval (2 * alpha)
-        (Phi.map i (d (cylinderDiagonalQuotientMap (p, L))))
+        (Phi.map i (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L))))
         (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ 0), nt.map = ns.map :=
       ⟨ns.ofParabolic (-tau (rho i)) (tau (rho i) + b)⁻¹
         (inv_pos.mpr (hsigma i)) (htime i) 0, rfl⟩
     have ht0 : parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ 0 = -tau (rho i) := by
       simp only [parabolicTime, zero_div, add_zero]
     exact Eq.mp (congrArg (fun t : ℝ => ∃ nt : StrongNeck F.S ancientTimeInterval (2 * alpha)
-      (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) t, nt.map = ns.map) ht0) hh
+      (Phi.map i (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, L)))) t, nt.map = ns.map) ht0) hh
   obtain ⟨ns', hmapNative⟩ := hex
   have htrans : Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph i) =
       nk.map.trans (Phi.partialDiffeomorph i) := rfl
@@ -161,12 +161,12 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
       hz.2.2.trans_lt hwidth⟩
   refine ⟨ns', hmap', hinside, ?_⟩
   have himage : ns'.map '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
-      Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) := by
+      Phi.map i '' (d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) := by
     rw [hmap', PartialDiffeomorph.image_trans]
     congr 1
     rw [Set.image_image]
     exact (Set.image_congr (fun z _ => hmap z)).trans
-      (image_translate_interval (fun z : Cylinder => d (cylinderDiagonalQuotientMap z)) L R)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.image_translate_interval (fun z : Cylinder => d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap z)) L R)
   rw [← himage]
   exact ⟨OrderedNeckChain.singleInterval ns' (sub_pos.mpr hLR)
     (neg_neg_of_pos (inv_pos.mpr htwoalpha)) hwidth,

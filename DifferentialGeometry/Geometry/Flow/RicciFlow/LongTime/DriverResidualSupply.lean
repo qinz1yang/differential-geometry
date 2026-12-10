@@ -8,11 +8,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDepthExtensionDriverResidualOnTerminalSlab
 
+open DifferentialGeometry.RicciFlow.EventData
+
 public section
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -20,19 +21,18 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem drvResF_ThS_of_engine {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
@@ -43,15 +43,15 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
@@ -70,7 +70,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h2c : ∀ k, 2 * c k < (Tno k : ℝ) := fun k => h2r k
   have hρK : ∀ k, ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹ =
       c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
-    rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q (Tn k : ℝ)
+    rw [hTno k]; exact Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q (Tn k : ℝ)
   have hRρ' : ∀ k, R k ≤ c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [← hρK k]; exact hRρ k
   have hspec := hnotPackF_spec.{u} hε hε' Ctime
@@ -85,10 +85,10 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => (Tno k : ℝ)) (fun k => (aSeed k : ℝ)) hc hTno hTno0 h2c hclock h1 hlate hroom hRr
     hRρ' hwin
   obtain ⟨p, recKHo, haccK, hradK, hordK, hcanH, hδK, hbirthK, hbirthAK, hHIK, hT0X, htail⟩ := hsup
-  let qK : ℕ → CutoffParameters := fun n => (p n).rescale (c n) (hc n)
+  let qK : ℕ → Surgery.Topology.CutoffParameters := fun n => (p n).rescale (c n) (hc n)
   let T₀K : ℕ → ℝ := fun n => max 1 (c n * (aSeed n : ℝ) / c n)
   let recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n) :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n) :=
     fun n i hi => (F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) i hi
   have hcanK : ∀ n i hi b, ((recK n i hi).static b).hasCanonicalWindow :=
     fun n i hi b => (F.tower.history (ind n)).hcanK_rescale (hc n) (recKHo n) (hcanH n)
@@ -102,7 +102,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hderF : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).DerivativeBoundBefore Ctime
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
@@ -129,7 +129,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hspec.2.2.2.1 n).trans (hradK n)
   have hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder := fun n =>
     (hspec.2.2.2.2.2.2.2 n).trans (hordK n)
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+  have hrecF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hT₀K1 : ∀ n, 1 ≤ a₀ / c n + T₀K n := fun n => by
     have := le_max_left 1 (c n * (aSeed n : ℝ) / c n)
@@ -178,7 +178,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     hRpos hRr hfinK
     (fun n => by
       have h11 := (hspec.2.2.2.2.1 n).trans (hradK n)
-      change StandardCap.transitionEnd + 10 < (p n).modelRadius
+      change DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius
       linarith)
     (fun n yG' hyG => hprod hC1 hC2' hCt σ y hevF
       (fun k => Subtype.coe_le_coe.mpr (hsT k)) (Q := fun n =>
@@ -216,8 +216,8 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hρK n]
   exact key
 
-theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_recentCutoff {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_recentCutoff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
     {Ctime : ℝ≥0}
@@ -229,15 +229,15 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hεb hεb' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
@@ -256,7 +256,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
   have h2c : ∀ k, 2 * c k < (Tno k : ℝ) := fun k => h2r k
   have hρK : ∀ k, ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹ =
       c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
-    rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q (Tn k : ℝ)
+    rw [hTno k]; exact Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q (Tn k : ℝ)
   have hRρ' : ∀ k, R k ≤ c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [← hρK k]; exact hRρ k
   have hspec := hnotPackF_spec.{u} hεb hεb' Ctime
@@ -271,10 +271,10 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     (fun k => (Tno k : ℝ)) (fun k => (aSeed k : ℝ)) hc hTno hTno0 h2c hclock h1 hlate hroom hRr
     hRρ' hwin
   obtain ⟨p, recKHo, haccK, hradK, hordK, hcanH, hδK, hbirthK, hbirthAK, hHIK, hT0X, htail⟩ := hsup
-  let qK : ℕ → CutoffParameters := fun n => (p n).rescale (c n) (hc n)
+  let qK : ℕ → Surgery.Topology.CutoffParameters := fun n => (p n).rescale (c n) (hc n)
   let T₀K : ℕ → ℝ := fun n => max 1 (c n * (aSeed n : ℝ) / c n)
   let recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n) :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n) :=
     fun n i hi => (F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) i hi
   have hcanK : ∀ n i hi b, ((recK n i hi).static b).hasCanonicalWindow :=
     fun n i hi b => (F.tower.history (ind n)).hcanK_rescale (hc n) (recKHo n) (hcanH n)
@@ -288,7 +288,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hderF : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).DerivativeBoundBefore Ctime
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
@@ -315,7 +315,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     (hspec.2.2.2.1 n).trans (hradK n)
   have hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder := fun n =>
     (hspec.2.2.2.2.2.2.2 n).trans (hordK n)
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+  have hrecF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hT₀K1 : ∀ n, 1 ≤ a₀ / c n + T₀K n := fun n => by
     have := le_max_left 1 (c n * (aSeed n : ℝ) / c n)
@@ -364,7 +364,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     hRpos hRr hfinK
     (fun n => by
       have h11 := (hspec.2.2.2.2.1 n).trans (hradK n)
-      change StandardCap.transitionEnd + 10 < (p n).modelRadius
+      change DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius
       linarith)
     (fun n yG' hyG => hprod hC1 hC2' hCt σ y hevF
       (fun k => Subtype.coe_le_coe.mpr (hsT k)) (Q := fun n =>
@@ -402,13 +402,12 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
   rw [hρK n]
   exact key
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -416,36 +415,35 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
+    (hεle : ε ≤ Surgery.Topology.coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hres : driverResidualWithTimeDerivativeAndThreshold F q records ε C1 C2 Ctime T₀ Qt a₀) :
@@ -469,7 +467,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
         ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
@@ -498,7 +496,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
     · have : T₀ n / c n ≤ (aSeed n : ℝ) := (div_le_iff₀ (hc n)).2 (by rw [mul_comm]; exact hlate n)
       linarith
   let recK' : ∀ n (i : Fin (K n).eventCount), T₁ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n) :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n) :=
     fun n i hi => recK n i ((hT₁c n).trans hi)
   have hsep' : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₁ n ≤ (K n).time i.succ) b,
@@ -529,10 +527,10 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
-  have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
+  have hHIK : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
     fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+  have hrecF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
@@ -573,7 +571,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
         ((Kh n).activeStage_mono hvt) x,
         curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -588,7 +586,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
       (fun _ => hpinchF n) v (hn.trans hv) hvh _
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory := by
     intro Aseed hAs
@@ -645,7 +643,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT hRpos (fun _ : ℕ => (1 : ℝ) / 200)
     hradii hT0pos hkap1 hr₀pos hctrl
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
       (inv_anti₀ (by linarith) (by linarith)) (by norm_num))) (hprep0 k).2.2.1
   have hκR := ObservedHistory.hκR_K Kh hκ.le (by linarith : A + 3 ≤ A + 3 + 7)
@@ -658,33 +656,33 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
     hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
   have hδF' : ∀ n (i : Fin (K n).eventCount), T₁ n ≤ (K n).time i.succ →
       (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
-    fun n i hi => RetainedCoreHistory.hδF_rescale (F.tower.history (ind n)) (hc n)
+    fun n i hi => Surgery.Topology.RetainedCoreHistory.hδF_rescale (F.tower.history (ind n)) (hc n)
       (fun i' hi' => hT₀δ n _ hi') i (max_le (hT₁a n) (hT₁b n) |>.trans hi)
   exact ⟨qK, T₁, recK', hsep', hT₁ev, hcanK', hacc, hrad, hord, Cst, hsurv, hext,
     _, _, hr₀pos, hκ, hseed, Phi, hPhi, hpinch, κ, Phi, hκ, hPhi, fun n => a₀ / c n, hHIK, hδF',
     hscaleK', hbirthA', hpinchK0, hpinchF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩
 
 theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivativeDriverResidualWithThreshold {Cg : ℝ} (hCg : 4 ≤ Cg)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
+    (hεle : ε ≤ Surgery.Topology.coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hres : driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
@@ -708,7 +706,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
         ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
@@ -737,7 +735,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
     · have : T₀ n / c n ≤ (aSeed n : ℝ) := (div_le_iff₀ (hc n)).2 (by rw [mul_comm]; exact hlate n)
       linarith
   let recK' : ∀ n (i : Fin (K n).eventCount), T₁ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n) :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n) :=
     fun n i hi => recK n i ((hT₁c n).trans hi)
   have hsep' : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₁ n ≤ (K n).time i.succ) b,
@@ -768,10 +766,10 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
-  have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
+  have hHIK : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
     fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+  have hrecF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
@@ -812,7 +810,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
         ((Kh n).activeStage_mono hvt) x,
         curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -827,7 +825,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
       (fun _ => hpinchF n) v (hn.trans hv) hvh _
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory := by
     intro Aseed hAs
@@ -884,7 +882,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT hRpos (fun _ : ℕ => (1 : ℝ) / 200)
     hradii hT0pos hkap1 hr₀pos hctrl
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
       (inv_anti₀ (by linarith) (by linarith)) (by norm_num))) (hprep0 k).2.2.1
   have hκR := ObservedHistory.hκR_K Kh hκ.le (by linarith : A + 3 ≤ A + 3 + 7)
@@ -897,18 +895,17 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
     hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
   have hδF' : ∀ n (i : Fin (K n).eventCount), T₁ n ≤ (K n).time i.succ →
       (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
-    fun n i hi => RetainedCoreHistory.hδF_rescale (F.tower.history (ind n)) (hc n)
+    fun n i hi => Surgery.Topology.RetainedCoreHistory.hδF_rescale (F.tower.history (ind n)) (hc n)
       (fun i' hi' => hT₀δ n _ hi') i (max_le (hT₁a n) (hT₁b n) |>.trans hi)
   exact ⟨qK, T₁, recK', hsep', hT₁ev, hcanK', hacc, hrad, hord, Cst, hsurv, hext,
     _, _, hr₀pos, hκ, hseed, Phi, hPhi, hpinch, κ, Phi, hκ, hPhi, fun n => a₀ / c n, hHIK, hδF',
     hscaleK', hbirthA', hpinchK0, hpinchF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -916,38 +913,37 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hε : 0 < ε) (hε' : ε < 1 / 11) (hεle : ε ≤ coneAccuracy)
+    (hε : 0 < ε) (hε' : ε < 1 / 11) (hεle : ε ≤ Surgery.Topology.coneAccuracy)
     (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
     (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
@@ -958,30 +954,30 @@ theorem driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply {P
     (drvResF_ThS_of_engine hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT hTr
       hΛ)
 
-theorem driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndNeckRadiusBound_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndNeckRadiusBound_of_recentCutoffSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hCg : 4 ≤ Cg) (hεle : ε ≤ coneAccuracy)
+    (hCg : 4 ≤ Cg) (hεle : ε ≤ Surgery.Topology.coneAccuracy)
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
     (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C2b)
     (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hεb hεb' Ctime n ≤ T₀ n)
@@ -992,47 +988,47 @@ theorem driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndN
     (driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_recentCutoff hεb hεb' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀
       hHI0 hT hTr hΛ)
 
-theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hε : 0 < ε) (hε' : ε < 1 / 11) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
-    (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
+    (hε : 0 < ε) (hε' : ε < 1 / 11) (hεX : ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u})
+    (hεN : ε ≤ Surgery.Topology.crossingNeckAccuracy.{u}) (hεle : ε ≤ Surgery.Topology.coneAccuracy)
     (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
     (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -1041,7 +1037,7 @@ theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab {P : O
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -1085,49 +1081,49 @@ theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab {P : O
     (driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply (Qt := Qt) hε hε' hεle hC1 hC2' hCt hC2 hanti hder hfresh hrcs hδq
       hfine ha₀ hHI0 hT₀δ hT hTr hΛ)
 
-theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCurvatureLowerBound {Cg : ℝ} (hCg : 4 ≤ Cg) {P : OrientedThreeStage.{u}}
+theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCurvatureLowerBound {Cg : ℝ} (hCg : 4 ≤ Cg) {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
-    (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
+    (hε : 0 < ε) (hεX : ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u})
+    (hεN : ε ≤ Surgery.Topology.crossingNeckAccuracy.{u}) (hεle : ε ≤ Surgery.Topology.coneAccuracy)
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
     (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C2b)
     (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (ha₀ : 0 < a₀)
-    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI0 : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hεb hεb' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -1136,7 +1132,7 @@ theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCur
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -1180,4 +1176,4 @@ theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCur
     (driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndNeckRadiusBound_of_recentCutoffSupply (Qt := Qt) hCg hεle hεb hεb' hC1 hC2' hCt hC2 hanti hder hfresh
       hrcs hδq hfine ha₀ hHI0 hT₀δ hT hTr hΛ)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

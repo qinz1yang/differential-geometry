@@ -15,7 +15,7 @@ open CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 private theorem compactSpace_pushout {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A ⟶ X}
     {r : D ⟶ P} {b : X ⟶ P} (h : IsPushout f g r b)
@@ -42,4 +42,4 @@ instance compactSpace_realization (X : _root_.SSet.{u}) [X.Finite] :
       (SimplexCategory.toTopHomeo ⦋n⦌).symm.compactSpace
     exact compactSpace_pushout (h.map _root_.SSet.toTop)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

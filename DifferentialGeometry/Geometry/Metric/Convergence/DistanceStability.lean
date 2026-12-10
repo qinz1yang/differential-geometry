@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N]
@@ -38,7 +38,7 @@ theorem tendsto_riemannianEDist_of_metric_convergence
     Tendsto (fun i => (riemannianEDistOf (g i) (j i n) (j i (q i))).toReal) atTop
       (𝓝 (riemannianEDistOf hInf n qInf).toReal) := by
   have hcont : Continuous (fun y : N => riemannianEDistOf hInf n y) :=
-    Geometry.Riemannian.continuous_riemannianEDist hInf n
+    Comparison.Distance.continuous_riemannianEDist hInf n
   have hopen : IsOpen (riemannianBallOf hInf n rho) :=
     isOpen_lt hcont continuous_const
   have hqmem : ∀ᶠ i in atTop, q i ∈ riemannianBallOf hInf n rho :=

@@ -24,20 +24,20 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 def StrongNeck.toSpatialNeck
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
     SpatialNeck (S.metric t) eps x := by
   let C := nk.comparison.singleton (show (0 : ℝ) ∈ Set.Icc (-1) 0 by norm_num)
@@ -78,7 +78,7 @@ def StrongNeck.toSpatialNeck
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.toSpatialNeck_map
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
     nk.toSpatialNeck.map = nk.map := rfl
 
@@ -92,8 +92,8 @@ open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -101,18 +101,18 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps X L subseq}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {subseq : ℕ → ℕ}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq}
 
-private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_normalized_forward_comparison
-    (C : MetricConvergenceData Phi)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_scalar_normalized_forward_comparison
+    (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (order : ℕ) {eps : ℝ} (heps : 0 < eps)
     (p : L.M) (hq : 0 < metricScalarAt L.metric p) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       ∃ hc : 0 < metricScalarAt (X.obj (subseq k)).metric (Phi.map k p),
-        ∀ A : Set L.M, A ⊆ interior K → Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
+        ∀ A : Set L.M, A ⊆ interior K → Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
           (fun _ => scaleMetric (metricScalarAt L.metric p) hq L.metric)
           (fun _ => scaleMetric (metricScalarAt (X.obj (subseq k)).metric (Phi.map k p))
             hc (X.obj (subseq k)).metric)
@@ -140,7 +140,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_
     change delta * (8 * q * B) ≤ eps at h
     nlinarith
   have hnear : ∀ᶠ k in atTop, |c k - q| < eta := by
-    have ht := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
+    have ht := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp ht) eta heta
   filter_upwards [C.eventually_map_metric_approximation hcanonical K hK order hd hd1,
     hnear] with k hk hck
@@ -163,7 +163,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_
   refine ⟨hk.1, hc, ?_⟩
   intro A hA
   obtain ⟨D⟩ := hk.2 A hA
-  refine ⟨(Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescale
+  refine ⟨(DifferentialGeometry.Geometry.Neck.MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescale
     (t := 0) (by simp) q (c k) hq hc heps.le ?_⟩
   intro a ha
   have hprod : Real.sqrt (q⁻¹ ^ (a + 2)) * c k * delta ≤ eps / 4 := by
@@ -177,7 +177,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_
   linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.eventually_transport_of_metric_convergence
-    (C : MetricConvergenceData Phi)
+    (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
     {p : L.M} (nk : SpatialNeck L.metric (neckModelTolerance alpha) p) :
@@ -203,7 +203,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.eventually_transpo
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ A := by
     intro z hz
     exact ⟨z, ⟨hz.1, hz.2.1.le, hz.2.2.le⟩, rfl⟩
-  filter_upwards [eventually_scalar_normalized_forward_comparison C hcanonical K hK
+  filter_upwards [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_scalar_normalized_forward_comparison C hcanonical K hK
     (⌈(2 * alpha)⁻¹⌉₊) (neckSourceTolerance_pos ha) p nk.Q_pos] with k hk
   obtain ⟨hc, hcmp⟩ := hk.2
   obtain ⟨cmp⟩ := hcmp A hAK

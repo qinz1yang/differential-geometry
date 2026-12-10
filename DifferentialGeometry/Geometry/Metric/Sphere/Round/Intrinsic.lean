@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -16,8 +15,8 @@ open scoped Manifold Topology ContDiff RealInnerProductSpace
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.Exponential
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,8 +31,8 @@ theorem dIncl_orth (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
   rw [← range_mvfderiv_subtypeVal (n := n) p]
   exact ⟨v, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable
   [RiemannianBundle
@@ -46,7 +45,7 @@ variable
     (fun p : sphere (0 : E) 1 => TangentSpace (𝓡 n) p)]
 
 theorem intrinsic_eq_gc
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p)
     (hv : ‖dIncl (n := n) p v‖ = 1) (t : ℝ) :
@@ -92,7 +91,7 @@ theorem intrinsic_eq_gc
   exact heq (Set.mem_univ t)
 
 theorem round_exp_radial
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p)
     (hv : ‖dIncl (n := n) p v‖ = 1) (r : ℝ) :
@@ -103,7 +102,7 @@ theorem round_exp_radial
   exact intrinsic_eq_gc hEnorm p v hv r
 
 theorem round_exp_val
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p)
     (hv : ‖dIncl (n := n) p v‖ = 1) (r : ℝ) :

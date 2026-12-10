@@ -11,8 +11,6 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public section
 
 noncomputable section
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Topology.Manifold
 
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -20,10 +18,10 @@ open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eps : ℝ}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
@@ -160,12 +158,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab
     hL (hLK.trans htarget) hfront hratio
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
       (eps epsb : ℝ) (p pb : M), eps ≤ eta →
       ∀ (cut : SpatialNeck g eps p) (boundary : SpatialNeck g epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
@@ -204,7 +202,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab
     (hdiam : ∀ x ∈ K, ∀ y ∈ K,
       riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D)
     (hz : z ∈ K)
-    (hRic : ∀ v : TangentSpace ThreeSpaceModel z, κ * q * g.inner z v v ≤ ricciTensor g z v v)
+    (hRic : ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z, κ * q * g.inner z v v ≤ ricciTensor g z v v)
     (hfit : 2 * (15 + Real.sqrt (2 * C) * D) < eps⁻¹)
     (hκ : 11544 * C * eps < κ) :
     Disjoint K (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
@@ -226,13 +224,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_separation_toleran
     {C D κ : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hκ : 0 < κ) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
         (eps : ℝ) (p : M), eps ≤ eta → ∀ (cut : SpatialNeck g eps p)
         (K : Set M) (q : ℝ) (hq : 0 < q),
         (∀ x ∈ K, metricScalarAt g x ≤ C * q) →
         (∀ x ∈ K, ∀ y ∈ K,
           riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D) →
-        ∀ z ∈ K, (∀ v : TangentSpace ThreeSpaceModel z,
+        ∀ z ∈ K, (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
           κ * q * g.inner z v v ≤ ricciTensor g z v v) →
         Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   let R := 2 * (15 + Real.sqrt (2 * C) * D)
@@ -258,16 +256,16 @@ section
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
-    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ f)
+    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f)
     {K : Set M} (hK : IsCompact K)
     (hcapture : K ⊆ cut.cylindricalChart.target) (hfront : frontier K = range f)
     {b : ℝ} (hsmall : 720 * eps < b / metricScalarAt g p)
     (hsec : ∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
-      b * (g.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) *
-        g.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v) -
-        (g.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v)) ^ 2) ≤
-      metricRm04StandardAt g (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v)
-        (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u)) : interior K = ∅ := by
+      b * (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) *
+        g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) -
+        (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)) ^ 2) ≤
+      metricRm04StandardAt g (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)
+        (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u)) : interior K = ∅ := by
   let h := DifferentialGeometry.scaleMetric 2 (by norm_num)
     (Geometry.roundMetric (E := ThreeSpace) (n := 2))
   have hprod : Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2) =
@@ -285,9 +283,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_
     exact hh
   · intro z u v
     change (b / Q) *
-      (gQ.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) *
-        gQ.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v) -
-        (gQ.inner (f z) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z u) (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel f z v)) ^ 2) ≤ _
+      (gQ.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) *
+        gQ.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) -
+        (gQ.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)) ^ 2) ≤ _
     simp only [gQ, scaleMetric_inner, metricRmStandard_scale]
     have hQ : Q ≠ 0 := cut.Q_pos.ne'
     have heq (a d e : ℝ) : (b / Q) * (Q * a * (Q * d) - (Q * e) ^ 2) =
@@ -300,7 +298,7 @@ end
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
-    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f)
+    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f)
     {L K : Set M} (hLK : L ⊆ K) (hL : IsCompact L) (hinterior : (interior L).Nonempty)
     (hfront : frontier L = range f)
     {q C D c : ℝ} (hq : 0 < q) (hC : 0 < C) (hD : 0 ≤ D)
@@ -311,11 +309,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab
     (hfit : 2 * (15 + Real.sqrt (2 * C) * D) < eps⁻¹)
     (hsmall : 1440 * C * eps < c)
     (hsec : ∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
-      (c * q) * (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
-        g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
-        (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤
-      metricRm04StandardAt g (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)
-        (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z u)) :
+      (c * q) * (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) *
+        g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) -
+        (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)) ^ 2) ≤
+      metricRm04StandardAt g (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)
+        (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u)) :
     Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   apply disjoint_iff_inter_eq_empty.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
@@ -338,25 +336,25 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab
     f hf hL (hLK.trans htarget) hfront hratio hsec
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
         (eps : ℝ) (p : M), eps ≤ eta → ∀ cut : SpatialNeck g eps p,
-        ∀ (f : Sphere 2 → M), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f →
+        ∀ (f : Sphere 2 → M), IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f →
         ∀ (L K : Set M), L ⊆ K → IsCompact L → (interior L).Nonempty →
           frontier L = range f → ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt g x ≤ C * q) →
             (∀ x ∈ K, ∀ y ∈ K,
               riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D) →
             (∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
-              (c * q) * (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
-                g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
-                (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤
-              metricRm04StandardAt g (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)
-                (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z u)) →
+              (c * q) * (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) *
+                g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) -
+                (g.inner (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)) ^ 2) ≤
+              metricRm04StandardAt g (f z) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v)
+                (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z u)) →
             Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   let R := 2 * (15 + Real.sqrt (2 * C) * D)
   have hR : 0 < R := by dsimp [R]; positivity

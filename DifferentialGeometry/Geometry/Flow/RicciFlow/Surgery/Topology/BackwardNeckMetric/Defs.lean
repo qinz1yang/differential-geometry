@@ -48,33 +48,34 @@ noncomputable section
 
 open Bundle Set Filter Manifold
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology BigOperators
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance neckSigmaCompactDefs (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
+private local instance neckSigmaCompactDefs (δ : ℝ) : SigmaCompactSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
-      (neckBuffer δ).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel
+      (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ).isOpen)
 
 def TerminalLimitMetric.neckMetric (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck L.metric δ k) (v : ℝ) :
-    SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) :=
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (v : ℝ) :
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :=
   let V := N.cylindricalChart.target
-  let Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V := N.cylindricalChart.chart
+  let Φ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V := N.cylindricalChart.chart
   scaleMetric N.scale N.scale_pos
-    (Diffeomorph.pullbackMetricCross ((L.extendedMetric (s + v / N.scale)).restrictOpen V) Φ)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((L.extendedMetric (s + v / N.scale)).restrictOpen V) Φ)
 
 abbrev BackwardNeckMetric.cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
+    Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

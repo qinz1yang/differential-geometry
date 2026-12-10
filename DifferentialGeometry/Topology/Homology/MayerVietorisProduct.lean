@@ -54,7 +54,7 @@ theorem bijective_integralSingularHomologyMap_intersection
       (Homology.subspaceInclusion T (show U ∩ V ⊆ U from inter_subset_left))) R) := by
     unfold SSet.chainComplexMap
     infer_instance
-  exact DifferentialGeometry.HomologicalComplex.bijective_homologyMap_pair_of_pushout
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.bijective_homologyMap_pair_of_pushout
     (Homology.subspaceSmallChainSquare T U V R) (n + 1) n rfl (hsmall (n + 1) hn') (hsmall n hn)
 
 end DifferentialGeometry.Topology

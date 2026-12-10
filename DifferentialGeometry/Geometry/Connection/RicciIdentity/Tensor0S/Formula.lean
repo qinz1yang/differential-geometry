@@ -4,8 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Re
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -13,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RicciIdentity
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.SlotAlgebra
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Multilinear
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -340,7 +339,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
     have hbaseSmooth :
         ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞) baseScalar x := by
       simpa [baseScalar] using
-        Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+        TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec Vsec x
     have hbase2 :
@@ -379,14 +378,14 @@ private theorem tensor0S_commutator_expansion_from_realizes
         MDifferentiableAt I 𝓘(Real, Real)
           (fun p : M => alphaSec p (fun a : Fin s => VYq q a p)) x := by
       exact
-        Tensor0SBundle.tensor0SField_eval_C1_slots_mdiffAt
+        TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec (VYq q) x (hVYq_C1 q)
     have hCX_mdiff (q : Fin s) :
         MDifferentiableAt I 𝓘(Real, Real)
           (fun p : M => alphaSec p (fun a : Fin s => VXq q a p)) x := by
       exact
-        Tensor0SBundle.tensor0SField_eval_C1_slots_mdiffAt
+        TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec (VXq q) x (hVXq_C1 q)
     have hCY_sum_mdiff :
@@ -1002,4 +1001,4 @@ theorem ricci_identity_0s {x : M} {s : ℕ}
     comm = curvatureAction :=
   h
 
-end DifferentialGeometry.Tensor.RicciIdentity
+end DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S

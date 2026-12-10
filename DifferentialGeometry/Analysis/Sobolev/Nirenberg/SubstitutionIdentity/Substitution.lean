@@ -11,11 +11,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 variable {d : ℕ} [NeZero d]
 
@@ -572,4 +572,4 @@ theorem nirenberg_substitution_identity
       hSwap_sum_neg, h_c_u_v_to_univ]
   linarith
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity

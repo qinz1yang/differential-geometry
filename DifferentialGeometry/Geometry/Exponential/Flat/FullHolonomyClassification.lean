@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -42,4 +42,4 @@ theorem affineFree_holonomy_classification (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   affineFree_small_holonomy_classification G b hb hfree hpos
     (affineFree_holonomy_card_le_six G b hb hfree hpos)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

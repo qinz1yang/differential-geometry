@@ -13,13 +13,13 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace CurveMap
+
 
 theorem speed_continuous (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (t : ℝ) (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 (fun x => c.lift x t)) :
@@ -75,9 +75,9 @@ theorem exists_inv_speed_sq_bounds (c : CurveMap M) (g : ℝ → SmoothRiemannia
   · exact (inv_le_inv₀ (sq_pos_of_pos hs) (sq_pos_of_pos hm)).2
       (pow_le_pow_left₀ hm.le (hbound x).1 2)
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -88,19 +88,19 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {a b : ℝ}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace CurveMap
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

@@ -4,23 +4,21 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMa
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 set_option autoImplicit false
 
 noncomputable section
 
 universe u uE uH uX uY
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage
 
-open Set Bundle _root_.Manifold
+
+open Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -31,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace centerAverage
+
 
 variable {g : SmoothRiemannianMetric I M} {X : Type uX} {ι : Type}
 variable [Fintype ι]
@@ -399,7 +397,7 @@ theorem uniformTwoIdOfFill {s : Set M}
     (hμ_nonneg : ∀ k l : ℕ, ∀ x : M, ∀ i : ι, 0 ≤ μSeq k l x i)
     (hμ_pos : ∀ k l : ℕ, ∀ x : M, ∃ i : ι, 0 < μSeq k l x i)
     (hstrict : ∀ k l : ℕ, ∀ x : M,
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hpts :
@@ -467,7 +465,7 @@ theorem uniformTwoIdOfFillOn {s : Set M}
     (hμ_nonneg : ∀ k l : ℕ, ∀ x : M, x ∈ s → ∀ i : ι, 0 ≤ μSeq k l x i)
     (hμ_pos : ∀ k l : ℕ, ∀ x : M, x ∈ s → ∃ i : ι, 0 < μSeq k l x i)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hpts :
@@ -507,6 +505,6 @@ theorem uniformTwoIdOfFillOn {s : Set M}
       (hμ_pos k l x hx) (hstrict k l x hx))
     hpts
 
-end centerAverage
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage

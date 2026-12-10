@@ -15,7 +15,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
 private theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ activation n := by
@@ -30,16 +30,16 @@ private theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ activation n := by
     linarith
 
 private theorem horizon_lt_half_activation (n : ℕ) :
-    preparedSpatialHorizon n < activation n / 2 := by
+    Surgery.preparedSpatialHorizon n < activation n / 2 := by
   cases n with
-  | zero => norm_num [preparedSpatialHorizon, activation]
+  | zero => norm_num [Surgery.preparedSpatialHorizon, activation]
   | succ n =>
     have hp : (0 : ℝ) < 3 ^ n := pow_pos (by norm_num) n
-    simp only [preparedSpatialHorizon, activation, pow_succ]
+    simp only [Surgery.preparedSpatialHorizon, activation, pow_succ]
     nlinarith
 
-variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
 theorem state_radius_antitone : Antitone (fun n => (S.state n).radius) :=
@@ -47,7 +47,7 @@ theorem state_radius_antitone : Antitone (fun n => (S.state n).radius) :=
 
 private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
     ∀ i : Fin (S.state m).history.eventCount,
-      preparedSpatialHorizon k < (S.state m).history.time i.succ →
+      Surgery.preparedSpatialHorizon k < (S.state m).history.time i.succ →
       ∀ h, ((S.state m).records i).nominalRadius h ≤
         (1 / ((k : ℝ) + 2)) * (S.state (k + 1)).radius := by
   induction m, hkm using Nat.le_induction with
@@ -111,7 +111,7 @@ theorem recent_cutoff_decay :
     change (S.state (Nat.ceil t + 1)).parameters.neckRadius t = _
     exact S.radius_eq_on_activation_band k (Nat.ceil t + 1)
       (Nat.succ_le_succ hkceil) hleft hright
-  have hafter : preparedSpatialHorizon k < (S.observation n).history.time i.succ := by
+  have hafter : Surgery.preparedSpatialHorizon k < (S.observation n).history.time i.succ := by
     have hhalf : activation k / 2 < t / 2 := by linarith
     exact ((horizon_lt_half_activation k).trans hhalf).trans_le hi.1
   let H := (S.state (n + 1)).history
@@ -119,7 +119,7 @@ theorem recent_cutoff_decay :
   let j : Fin H.eventCount :=
     Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i
   have htime : (S.observation n).history.time i.succ = H.time j.succ :=
-    ObservedHistory.restrict_time_apply H.toHistory a i.succ
+    EventData.ObservedHistory.restrict_time_apply H.toHistory a i.succ
   have hfull := S.tail_records_bound k (n + 1) (Nat.succ_le_succ hkn) j
     (by rw [← htime]; exact hafter)
   have hrecord : ∀ h, ((S.observation n).records i).nominalRadius h ≤
@@ -129,4 +129,4 @@ theorem recent_cutoff_decay :
   exact (hrecord h).trans (mul_le_mul_of_nonneg_right
     ((LongTime.cutoffFactor_antitone hNk).trans hfactor) (S.state (k + 1)).radius_pos.le)
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain

@@ -13,7 +13,7 @@ open scoped Topology ContDiff Bundle Manifold
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 section Quadratic

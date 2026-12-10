@@ -18,7 +18,8 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -26,14 +27,14 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.eventually_scalar_range_on_canonical_domains
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     (hx : 0 < metricScalarAt L.metric x) {C1 C2 eps : ℝ} :
-    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
+    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
       ∀ v ∈ W.domain.carrier,
         metricScalarAt L.metric x / (2 * C2) ≤ G.flow.scalar t v ∧
           G.flow.scalar t v ≤ C2 * (metricScalarAt L.metric x + 1) := by
   by_cases hC2 : 1 ≤ C2
   · let F : P.Carrier → ℝ := fun _ => metricScalarAt L.metric x
     let D : ℝ → Set P.Carrier := fun t =>
-      {v | ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t, v ∈ W.domain.carrier}
+      {v | ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t, v ∈ W.domain.carrier}
     have hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[<] s,
         |G.flow.scalar t x.val - F x.val| < ε := by
       intro ε hε
@@ -64,14 +65,14 @@ theorem TerminalLimitMetric.eventually_cap_neck_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen)
     {epsCanonical eps C1 C2 : ℝ}
-    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
-    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
-      ∃ (v : ℕ → P.Carrier) (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps (v n) (τ n)),
+      ∃ (v : ℕ → P.Carrier) (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps (v n) (τ n)),
         (∀ n z, (cap n).tubeMap z = (neck n).map z) ∧
         (∀ n, v n ∈ (cap n).tube) ∧
         ∀ᶠ n in atTop,
@@ -93,7 +94,7 @@ theorem TerminalLimitMetric.eventually_cap_neck_compact_capture
     exact (hc y t ⟨ht.1.le, ht.2⟩ hy.le).some.time_derivative
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨K, hK, d, hd, hcapture⟩ :=
     L.exists_compact_containing_canonical_domains_and_neck_windows
       hq hbound hPhi hpinch x (epsCanonical := epsCanonical) (C1 := C1)
@@ -109,16 +110,16 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     {epsCanonical eps δ C1 C2 : ℝ}
     (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
-    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen)
-      (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v.val (τ n)),
+      (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v.val (τ n)),
       (∀ z, (cap n).tubeMap z = nk.map z) ∧ v.val ∈ (cap n).tube ∧
-      ∃ N : NormalizedNeck L.metric δ k,
+      ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k,
         N.center = v ∧ N.sphereMark = nk.center ∧
           ∀ z, (N.chart z).val = nk.map z.val := by
   classical
@@ -151,7 +152,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     have he := abs_lt.mp ((htail n).2.2 (v' n) (hvK n))
     change qmin ≤ metricScalarAt (G.flow.metric (τ (n + n₀))) (v' n).val at hr
     linarith only [hqmin, hr, he.2]
-  have hwindow (n : ℕ) (z : neckBuffer δ) :
+  have hwindow (n : ℕ) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ Subtype.val '' K := by
     apply hsub n
     right
@@ -162,7 +163,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     · have hz := z.property.2
       change z.val.2 < δ⁻¹ + 1 at hz
       linarith only [hz, hfit]
-  have hregular (n : ℕ) (z : neckBuffer δ) :
+  have hregular (n : ℕ) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ G.terminalRegularRegion := by
     obtain ⟨y, hy, he⟩ := hwindow n z
     exact he ▸ y.property
@@ -178,10 +179,10 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
   have heq : n - n₀ + n₀ = n := Nat.sub_add_cancel (by omega)
   obtain ⟨N, hNv, hNmark, hNmap⟩ := hn₁ (n - n₀) (by omega)
   have hresult : ∃ (v : G.terminalRegularOpen)
-      (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v.val (τ (n - n₀ + n₀))),
+      (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v.val (τ (n - n₀ + n₀))),
       (∀ z, (cap (n - n₀ + n₀)).tubeMap z = nk.map z) ∧
       v.val ∈ (cap (n - n₀ + n₀)).tube ∧
-      ∃ N : NormalizedNeck L.metric δ k,
+      ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k,
         N.center = v ∧ N.sphereMark = nk.center ∧
           ∀ z, (N.chart z).val = nk.map z.val := by
     exact ⟨v' (n - n₀), neck (n - n₀ + n₀), hmap (n - n₀ + n₀),
@@ -202,7 +203,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.metric (τ n)) eps (v n)) :
-    ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
+    ∀ᶠ n in atTop, ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k,
       N.center.val = v n ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).val = (neck n).map z.val := by
   let qmin := metricScalarAt L.metric x / (2 * Cscalar)
@@ -227,7 +228,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
   exact L.eventually_normalizedNeck_of_moving_spatialNecks_of_scalar_control
     hτ hq hbound v hδ hδ1 hepsδ hfit k hk neck hqmin hrange
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 end
@@ -240,7 +241,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -248,7 +250,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.eventually_scalar_bounds_on_canonical_domains
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Filter.Tendsto τ Filter.atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n))
+    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n))
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (hcapture : ∀ᶠ n in Filter.atTop, (W n).domain.carrier ⊆ Subtype.val '' K) :
     ∀ᶠ n in Filter.atTop, ∀ y : G.terminalRegularOpen, y.val ∈ (W n).domain.carrier →
@@ -296,36 +298,36 @@ theorem TerminalLimitMetric.eventually_scalar_bounds_on_canonical_domains
 set_option backward.isDefEq.respectTransparency false in
 theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
     (L : G.TerminalLimitMetric) {eps t : ℝ} {x : G.terminalRegularOpen} {U : Set P.Carrier}
-    (cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t U) (hU : U ⊆ G.terminalRegularRegion)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
+    (cap : LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t U) (hU : U ⊆ G.terminalRegularRegion)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k)
     (hδ : δ < 1 / 102) (hk : 2 ≤ k)
-    (hmap : ∀ z : neckBuffer δ, (N.chart z).val = cap.tubeMap z.val) :
-    ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
+    (hmap : ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (N.chart z).val = cap.tubeMap z.val) :
+    ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → G.terminalRegularOpen),
       Subtype.val '' K.carrier = cap.core.carrier ∪
         cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' U ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = cap.tubeMap (q, 1 / 2)) ∧
-      (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
-      (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
+      (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
+      (∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
         |metricScalarAt L.metric (N.chart z) / N.scale - 1| ≤ 4323 * δ) ∧
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e,
+      ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
-        ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
-          (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
+        ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,
+          (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
             c.toFun q = N.chart ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩) ∧
           (c.toFun q).val = cap.tubeMap (q.1, 1 / 2 + (q.2 : ℝ)) ∧
             (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by
   have hlen : (102 : ℝ) < δ⁻¹ :=
     (lt_inv_comm₀ (by norm_num) N.delta_pos).mpr (by simpa only [one_div] using hδ)
-  have hmid (q : Sphere 2) : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ := by
+  have hmid (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : (q, (1 / 2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ := by
     constructor <;> linarith only [hlen]
-  let e : Sphere 2 → G.terminalRegularOpen := fun q =>
+  let e : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → G.terminalRegularOpen := fun q =>
     (N.cylindricalChart.chart ⟨(q, 1 / 2), hmid q⟩ : G.terminalRegularOpen)
-  have he (q : Sphere 2) : (e q).val = cap.tubeMap (q, 1 / 2) :=
+  have he (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : (e q).val = cap.tubeMap (q, 1 / 2) :=
     (congrArg Subtype.val (N.cylindricalChart_chart_apply _)).trans (hmap _)
   obtain ⟨K₀, hK₀, hx₀, hK₀U, hfront₀⟩ :=
     cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
@@ -347,27 +349,27 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
       exact ⟨q, Subtype.ext ((he q).trans hq)⟩
     · rintro ⟨q, rfl⟩
       exact ⟨q, (he q).symm⟩
-  have hgraph : ∀ q : Sphere 2, (q, (1 / 2 : ℝ)) ∈ N.cylindricalChart.domain := hmid
+  have hgraph : ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (q, (1 / 2 : ℝ)) ∈ N.cylindricalChart.domain := hmid
   obtain ⟨c, hc, _, hcoord⟩ := exists_smoothTwoSidedCollar_of_product_chart_graph
     N.cylindricalChart.domain N.cylindricalChart.target N.cylindricalChart.chart
     (fun _ => (1 / 2 : ℝ)) contMDiff_const hgraph (by norm_num : (0 : ℝ) < 1 / 4)
-  let c' : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e := c
-  have hcoord' (q : Sphere 2 × symmetricOpenInterval c'.radius) :
-      ∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
+  let c' : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel e := c
+  have hcoord' (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c'.radius) :
+      ∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
         c'.toFun q = N.chart ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩ := by
     obtain ⟨hz, heq⟩ := hcoord q
     exact ⟨hz, heq.trans (N.cylindricalChart_chart_apply _)⟩
-  have hEsmooth : IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e := by
-    let f : Sphere 2 → neckBuffer δ := fun q => ⟨(q, 1 / 2), hmid q⟩
-    have hf : IsSmoothEmbedding SphereModel NeckCylinderModel ∞ f := by
-      have hfcont : ContMDiff SphereModel NeckCylinderModel ∞ f :=
-        (ContMDiff.subtypeVal_comp_iff (neckBuffer δ) _).mp
+  have hEsmooth : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ e := by
+    let f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ := fun q => ⟨(q, 1 / 2), hmid q⟩
+    have hf : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ f := by
+      have hfcont : ContMDiff DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ f :=
+        (ContMDiff.subtypeVal_comp_iff (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) _).mp
           (contMDiff_id.prodMk contMDiff_const)
-      have hfst : ContMDiff NeckCylinderModel SphereModel ∞
-          (fun z : neckBuffer δ => z.val.1) := contMDiff_fst.comp contMDiff_subtype_val
-      exact (IsSmoothEmbedding.id : IsSmoothEmbedding SphereModel SphereModel ∞
-        ((fun z : neckBuffer δ => z.val.1) ∘ f)).of_comp
-          (J := NeckCylinderModel) (by simp) hfcont hfst
+      have hfst : ContMDiff DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.SphereModel ∞
+          (fun z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ => z.val.1) := contMDiff_fst.comp contMDiff_subtype_val
+      exact (IsSmoothEmbedding.id : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Geometry.Neck.SphereModel ∞
+        ((fun z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ => z.val.1) ∘ f)).of_comp
+          (J := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (by simp) hfcont hfst
     have hE : e = N.chart ∘ f := funext fun q => N.cylindricalChart_chart_apply _
     rw [hE]
     exact N.chart_smooth.comp hf (by simp)
@@ -375,10 +377,10 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
   · intro q hq
     exact N.cylindricalChart_chart_apply _
   · intro z hz
-    have hztest : z ∈ neckClosedTest δ := by
+    have hztest : z ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ := by
       change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
       constructor <;> linarith only [hlen, hz.1, hz.2]
-    have hy : N.chart z ∈ N.cylindricalChart.region (neckClosedTest δ) := by
+    have hy : N.chart z ∈ N.cylindricalChart.region (DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ) := by
       refine ⟨N.cylindricalChart.chart z, ⟨z, hztest, rfl⟩, ?_⟩
       exact N.cylindricalChart_chart_apply z
     exact N.cylindricalChart.scalar_comparison_of_metricCloseOn L.metric δ
@@ -410,34 +412,34 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
     {epsCanonical eps δ C1 C2 : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 20000)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (h2k : 2 ≤ k)
-    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
-    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
-    ∀ᶠ n in Filter.atTop, ∃ (N : NormalizedNeck L.metric δ k)
-      (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
+    ∀ᶠ n in Filter.atTop, ∃ (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k)
+      (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → G.terminalRegularOpen),
       Subtype.val '' K.carrier = (cap n).core.carrier ∪
         (cap n).tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' (W n).domain.carrier ∧
       (∀ y ∈ K.carrier, metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric y ∧
         metricScalarAt L.metric y < 2 * C2 * metricScalarAt L.metric x) ∧
-      (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
+      (∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (N.chart z) ∧
           metricScalarAt L.metric (N.chart z) < 2 * C2 * metricScalarAt L.metric x) ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = (cap n).tubeMap (q, 1 / 2)) ∧
-      (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
-      (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
+      (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
+      (∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
         |metricScalarAt L.metric (N.chart z) / N.scale - 1| ≤ 4323 * δ) ∧
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e,
+      ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
-        ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
-          (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
+        ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,
+          (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
             c.toFun q = N.chart ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩) ∧
           (c.toFun q).val = (cap n).tubeMap (q.1, 1 / 2 + (q.2 : ℝ)) ∧
             (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by
@@ -453,7 +455,7 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
     intro y hy
     obtain ⟨z, _, he⟩ := hcn (Or.inl hy)
     exact he ▸ z.property
-  have hNcap : ∀ z : neckBuffer δ, (N.chart z).val = (cap n).tubeMap z.val :=
+  have hNcap : ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (N.chart z).val = (cap n).tubeMap z.val :=
     fun z => (hNmap z).trans (hmap z.val).symm
   obtain ⟨K, e, hK, hxK, hKU, hfront, hemb, heold, heN, hscalar, hmetric, hdomain, hc⟩ :=
     L.exists_cap_midpoint_region_of_normalizedNeck
@@ -495,4 +497,4 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
       nlinarith
     · nlinarith [hNscale.2]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

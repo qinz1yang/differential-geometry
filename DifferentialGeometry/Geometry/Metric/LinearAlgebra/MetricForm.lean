@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -41,7 +41,7 @@ theorem basis_repr_eq_sum_inverse_inner {n : ℕ} {x : M}
       Matrix.of (fun i j => g.inner x (basis i) (basis j)) := by
     ext i j
     simp [B, LinearMap.BilinForm.toMatrix_apply]
-  rw [basisInvMetric_eq_matrix_inv]
+  rw [TensorInner.Cotangent.basisInvMetric_eq_matrix_inv]
   simpa [hmatrix, B] using h
 
 omit [FiniteDimensional ℝ E] in

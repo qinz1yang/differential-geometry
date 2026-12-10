@@ -13,8 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold
 open scoped Manifold ContDiff
 
 
@@ -22,13 +22,13 @@ open DifferentialGeometry.Analysis.Calculus
 
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem smoothedPhysicalMap_eq {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
@@ -39,7 +39,7 @@ theorem smoothedPhysicalMap_eq {P : OrientedThreeStage.{u}} {g : P.Metric}
   subst hj
   rfl
 
-theorem smoothedPhysicalMap_same_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_same_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
@@ -119,7 +119,7 @@ end DifferentialGeometry.RicciFlow.LongTime
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem smoothedPhysicalMap_closed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_closed {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
@@ -158,7 +158,7 @@ theorem smoothedPhysicalMap_closed {P : OrientedThreeStage.{u}} {g : P.Metric}
       hE0, h2, hθ1 2 (by norm_num)]
     exact (hend ht hmem2 _ hbase).symm
 
-theorem smoothedPhysicalMap_closed_end {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_closed_end {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →

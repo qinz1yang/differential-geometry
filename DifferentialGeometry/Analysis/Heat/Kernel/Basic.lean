@@ -59,12 +59,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Kernel
 
 open MeasureTheory
 open Spectral
 open Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -77,51 +77,51 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def heatKernel (g : SmoothRiemannianMetric I M) (t : Real) (x y : M) : Real :=
-  ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
-    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-      (scalarEigenFunction g i).toFun y
+  ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0,
+    Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+      (Scalar.scalarEigenFunction g i).toFun y
 
 theorem exists_summable_heatKernel_majorant (g : SmoothRiemannianMetric I M) {a : Real} (ha : 0 < a) :
-    ∃ b : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → Real, Summable b ∧
-      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (t : Real), a ≤ t → ∀ x y : M,
-        |Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-          (scalarEigenFunction g i).toFun y| ≤ b i := by
-  obtain ⟨C, hC, hb⟩ := scalarEigenFunction_abs_le g
+    ∃ b : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 → Real, Summable b ∧
+      ∀ (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) (t : Real), a ≤ t → ∀ x y : M,
+        |Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+          (Scalar.scalarEigenFunction g i).toFun y| ≤ b i := by
+  obtain ⟨C, hC, hb⟩ := Scalar.scalarEigenFunction_abs_le g
   let q : Real := (Module.finrank Real E / 2 + 1 : Nat)
   have hsum := summable_weighted_heat_trace (scalar_eigen_tail g) q
     (by dsimp [q]; positivity) (half_pos ha)
-  have hsum' : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 =>
-      tensorSobolevWeight i q * Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a)) := by
+  have hsum' : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 =>
+      Tensor.SobolevScale.tensorSobolevWeight i q * Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * a)) := by
     apply hsum.congr
     intro i
     congr 1
     congr 1
     ring
-  refine ⟨fun i => C ^ 2 * (tensorSobolevWeight i q *
-    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a)), hsum'.mul_left (C ^ 2), ?_⟩
+  refine ⟨fun i => C ^ 2 * (Tensor.SobolevScale.tensorSobolevWeight i q *
+    Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * a)), hsum'.mul_left (C ^ 2), ?_⟩
   intro i t hat x y
-  let R := (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ (q / 2)
-  have hbase : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i := by
+  let R := (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i) ^ (q / 2)
+  have hbase : 0 ≤ 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i := by
     linarith [tensor_lambda_nonneg (I := I) (M := M) i]
   have hR : 0 ≤ R := Real.rpow_nonneg hbase _
-  have hprod : |(scalarEigenFunction g i).toFun x| * |(scalarEigenFunction g i).toFun y| ≤
+  have hprod : |(Scalar.scalarEigenFunction g i).toFun x| * |(Scalar.scalarEigenFunction g i).toFun y| ≤
       (C * R) * (C * R) :=
     mul_le_mul (hb i x) (hb i y) (abs_nonneg _) (mul_nonneg hC hR)
-  have hpow : R * R = tensorSobolevWeight i q := by
+  have hpow : R * R = Tensor.SobolevScale.tensorSobolevWeight i q := by
     rw [← pow_two]
-    dsimp [R, tensorSobolevWeight]
+    dsimp [R, Tensor.SobolevScale.tensorSobolevWeight]
     rw [← Real.rpow_two, ← Real.rpow_mul hbase]
     congr 1
     ring
-  have hexp : Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) ≤
-      Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a) := by
+  have hexp : Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) ≤
+      Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * a) := by
     apply Real.exp_le_exp.mpr
     nlinarith [tensor_lambda_nonneg (I := I) (M := M) i]
   rw [abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
   calc
-    _ = Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) *
-        (|(scalarEigenFunction g i).toFun x| * |(scalarEigenFunction g i).toFun y|) := by ring
-    _ ≤ Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a) * ((C * R) * (C * R)) :=
+    _ = Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) *
+        (|(Scalar.scalarEigenFunction g i).toFun x| * |(Scalar.scalarEigenFunction g i).toFun y|) := by ring
+    _ ≤ Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * a) * ((C * R) * (C * R)) :=
       mul_le_mul hexp hprod (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (Real.exp_pos _).le
     _ = _ := by
       rw [show (C * R) * (C * R) = C ^ 2 * (R * R) by ring, hpow]
@@ -129,9 +129,9 @@ theorem exists_summable_heatKernel_majorant (g : SmoothRiemannianMetric I M) {a 
 
 theorem heatKernel_summable (g : SmoothRiemannianMetric I M) {t : Real} (ht : 0 < t)
     (x y : M) :
-    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 =>
-      Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-        (scalarEigenFunction g i).toFun y) := by
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 =>
+      Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+        (Scalar.scalarEigenFunction g i).toFun y) := by
   obtain ⟨b, hb, hbound⟩ := exists_summable_heatKernel_majorant g ht
   exact Summable.of_norm_bounded hb (fun i => hbound i t le_rfl x y)
 
@@ -152,8 +152,8 @@ theorem continuousOn_heatKernel (g : SmoothRiemannianMetric I M) :
     apply continuousOn_tsum
     · intro i
       exact ((Real.continuous_exp.comp (continuous_const.mul continuous_fst)).mul
-        ((scalarEigenFunction g i).smooth.continuous.comp continuous_snd.fst)).mul
-          ((scalarEigenFunction g i).smooth.continuous.comp continuous_snd.snd) |>.continuousOn
+        ((Scalar.scalarEigenFunction g i).smooth.continuous.comp continuous_snd.fst)).mul
+          ((Scalar.scalarEigenFunction g i).smooth.continuous.comp continuous_snd.snd) |>.continuousOn
     · exact hb
     · intro i z hz
       exact hbound i z.1 hz.1.le z.2.1 z.2.2
@@ -195,26 +195,26 @@ theorem integral_mul_heatKernel_diagonal (g : SmoothRiemannianMetric I M)
     {t : Real} (ht : 0 < t) {w : M → Real}
     (hw : Integrable w (riemannianVolumeMeasure (I := I) (M := M) g)) :
     (∫ x, w x * heatKernel g t x x ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
-        Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) *
-          ∫ x, w x * (scalarEigenFunction g i).toFun x ^ 2
+      ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0,
+        Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) *
+          ∫ x, w x * (Scalar.scalarEigenFunction g i).toFun x ^ 2
             ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  let : Countable (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :=
+  let : Countable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :=
     Parabolic.MaximalRegularity.countable_tensorEigenIdx
       (tensorResolventL2_isCompactOperator g 0 0)
   obtain ⟨b, hb, hbound⟩ := exists_summable_heatKernel_majorant g ht
-  let K := fun (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (x : M) =>
-    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-      (scalarEigenFunction g i).toFun x
+  let K := fun (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) (x : M) =>
+    Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+      (Scalar.scalarEigenFunction g i).toFun x
   let F := fun i x => w x * K i x
-  have hK (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) : Continuous (K i) :=
-    ((scalarEigenFunction g i).smooth.continuous.const_mul _).mul
-      (scalarEigenFunction g i).smooth.continuous
-  have hF (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :
+  have hK (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) : Continuous (K i) :=
+    ((Scalar.scalarEigenFunction g i).smooth.continuous.const_mul _).mul
+      (Scalar.scalarEigenFunction g i).smooth.continuous
+  have hF (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :
       Integrable (F i) (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hw.mul_bdd (hK i).aestronglyMeasurable
       (Filter.Eventually.of_forall fun x => hbound i t le_rfl x x)
-  have hFnorm : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 =>
+  have hFnorm : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 =>
       ∫ x, ‖F i x‖ ∂riemannianVolumeMeasure (I := I) (M := M) g) := by
     apply Summable.of_nonneg_of_le (fun i => integral_nonneg fun x => norm_nonneg (F i x))
       (fun i => ?_) (hb.mul_left (∫ x, ‖w x‖ ∂riemannianVolumeMeasure (I := I) (M := M) g))
@@ -246,25 +246,25 @@ theorem integral_heatKernel_mul (g : SmoothRiemannianMetric I M)
     {t : Real} (ht : 0 < t) {w : M → Real}
     (hw : Integrable w (riemannianVolumeMeasure (I := I) (M := M) g)) (x : M) :
     (∫ y, heatKernel g t x y * w y ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
-        Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-          ∫ y, (scalarEigenFunction g i).toFun y * w y
+      ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0,
+        Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+          ∫ y, (Scalar.scalarEigenFunction g i).toFun y * w y
             ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  let : Countable (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :=
+  let : Countable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :=
     Parabolic.MaximalRegularity.countable_tensorEigenIdx
       (tensorResolventL2_isCompactOperator g 0 0)
   obtain ⟨b, hb, hbound⟩ := exists_summable_heatKernel_majorant g ht
-  let K := fun (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (y : M) =>
-    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
-      (scalarEigenFunction g i).toFun y
+  let K := fun (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) (y : M) =>
+    Real.exp (-Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda i * t) * (Scalar.scalarEigenFunction g i).toFun x *
+      (Scalar.scalarEigenFunction g i).toFun y
   let F := fun i y => K i y * w y
-  have hK (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) : Continuous (K i) :=
-    (scalarEigenFunction g i).smooth.continuous.const_mul _
-  have hF (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :
+  have hK (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) : Continuous (K i) :=
+    (Scalar.scalarEigenFunction g i).smooth.continuous.const_mul _
+  have hF (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) :
       Integrable (F i) (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hw.bdd_mul (hK i).aestronglyMeasurable
       (Filter.Eventually.of_forall fun y => hbound i t le_rfl x y)
-  have hFnorm : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 =>
+  have hFnorm : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0 =>
       ∫ y, ‖F i y‖ ∂riemannianVolumeMeasure (I := I) (M := M) g) := by
     apply Summable.of_nonneg_of_le (fun i => integral_nonneg fun y => norm_nonneg (F i y))
       (fun i => ?_) (hb.mul_right (∫ y, ‖w y‖ ∂riemannianVolumeMeasure (I := I) (M := M) g))
@@ -292,4 +292,4 @@ theorem integral_heatKernel_mul (g : SmoothRiemannianMetric I M)
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun y => by dsimp only [F, K]; ring
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Kernel

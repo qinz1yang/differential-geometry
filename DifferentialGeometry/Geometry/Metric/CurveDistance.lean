@@ -17,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianDistance_le_curveLength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}
     (hγ : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -28,7 +28,7 @@ theorem riemannianDistance_le_curveLength (g : SmoothRiemannianMetric 𝓘(ℝ, 
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Analysis.edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   have hγ' : LipschitzWith C γ := hγ
   let ν : ℝ → ℝ := fun t => dist (γ a) (γ t)
   have hν : LipschitzWith C ν := by

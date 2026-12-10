@@ -11,9 +11,9 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -36,7 +36,7 @@ theorem exists_pinned_edge_tangential_coordinate (g : SmoothRiemannianMetric I M
     {ι μ : ℝ} (hι : 0 < ι) (hμ : 0 < μ) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ b₀ : ℝ, 0 < b₀ ∧ ∀ b : ℝ, 0 < b → b < b₀ →
       ∀ α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b,
-      (∀ z ∈ Metric.ball p b⁻¹, SectionalBoundedBelowAt g z (-b ^ 2)) →
+      (∀ z ∈ Metric.ball p b⁻¹, Comparison.SectionalBoundedBelowAt g z (-b ^ 2)) →
       ∃ f : M → ℝ, ∃ O : Set M, IsOpen O ∧ Metric.closedBall p (100 * Δ) ⊆ O ∧
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f O ∧ f p = 0 ∧
         (∀ x ∈ Metric.ball p (100 * Δ), |f x - (α.toFun x).fst| < μ * Δ) ∧

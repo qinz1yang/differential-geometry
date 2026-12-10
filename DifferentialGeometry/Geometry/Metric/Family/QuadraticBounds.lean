@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -18,10 +18,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem exists_tensor_quadratic_bound_on_compact
     [T2Space M]
     (g : ℝ → SmoothRiemannianMetric I M)
-    (A : (t : ℝ) → (x : M) → Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (A : (t : ℝ) → (x : M) → TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     {J : Set ℝ} (hJ : IsCompact J) {K : Set M} (hK : IsCompact K)
     (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J A) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
       |tensorQuadraticForm (I := I) (M := M) (A t x) v| ≤ C * (g t).inner x v v := by
@@ -37,7 +37,7 @@ theorem exists_tensor_quadratic_bound_on_compact
     exact ((tensor0SFamily_quadCont (I := I) (M := M) hA).comp hpull).abs
   have hq : Continuous q := by
     have hcont := (tensor0SFamily_quadCont (I := I) (M := M) hg).comp hpull
-    simpa only [q, tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply, Function.comp_def] using hcont
+    simpa only [q, tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply, Function.comp_def] using hcont
   have hqpos (p : J × U) : 0 < q p := by
     apply (g p.1.1).pos
     intro hv
@@ -84,7 +84,7 @@ theorem exists_tensor_quadratic_bound_on_compact
       C * (g t).inner x v v := by field_simp
   rwa [hleft, hright] at hm
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 end
 
@@ -153,14 +153,14 @@ theorem metric_lower_on_compact_time
       rw [hqx]
       exact hx⟩)
 
-theorem Geometry.Curvature.MetricFamilySmoothOn.metric_lower_on_compact_time
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I M}
-    (hG : Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D G)
+theorem Geometry.Metric.Family.MetricFamilySmoothOn.metric_lower_on_compact_time
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G)
     {J : Set ℝ} (hJ : IsCompact J) (hJD : J ⊆ D.carrier)
     {K : Set M} (hK : IsCompact K) (gRef : SmoothRiemannianMetric I M) :
     ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
       c * gRef.inner x v v ≤ (G t).inner x v v :=
   DifferentialGeometry.metric_lower_on_compact_time G hJ hK gRef
-    (Geometry.Curvature.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
+    (DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
 
 end DifferentialGeometry

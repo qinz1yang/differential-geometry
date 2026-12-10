@@ -10,9 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem flat_contributor_near {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} (L : Submodule ℝ H)
@@ -62,4 +61,4 @@ theorem plane_chain3_error (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε �
     (by positivity)
   exact segment_error_lt (EuclideanSpace.proj (1 : Fin 2)) herr
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -9,9 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -22,7 +20,7 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem parabolicOperator_div_eq_of_value_eq_zero_of_gradient_eq_zero
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T t : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (b d : ℝ → M → ℝ) (x : M)
     (hb : b t x = 0) (hd : d t x = 1)
@@ -86,11 +84,11 @@ theorem parabolicOperator_div_eq_of_value_eq_zero_of_gradient_eq_zero
       hbtime hditime hbin hdin
       hbgrad hdigradReg
   simpa only [div_eq_mul_inv, hb, hd, inv_one,
-    zero_mul, one_mul, gradientAt, hdigrad, map_zero,
+    zero_mul, one_mul, Family.gradientAt, hdigrad, map_zero,
     mul_zero, sub_zero, zero_add] using hm
 
 theorem parabolicOperatorWithDrift_add_div_of_eq_zero
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T t : ℝ) (b d : ℝ → M → ℝ) (x : M) (ell : ℝ)
     (hb : b t x = 0) (hd : d t x = 1)
     (hgrad : gradientFun (I := I) (G.metric t) (d t) x = 0)
@@ -143,9 +141,9 @@ theorem parabolicOperatorWithDrift_add_div_of_eq_zero
   have hPconst :
       parabolicOperatorWithDrift G T (fun _ _ => 0)
         (fun _ _ => ell) t x = 0 := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
     rw [laplacian_const]
-    simp only [derivWithin_fun_const, driftTerm, gradientAt,
+    simp only [derivWithin_fun_const, Family.driftTerm, Family.gradientAt,
       gradientFun_const, map_zero, add_zero, sub_zero]
     rfl
   have hadd :=

@@ -11,15 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -42,13 +41,13 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-def gafStageQ (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
-  (blockRestrict (gafStageTags L Z st)).range
+def gafStageQ (st : Fin 3) : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
+  (DifferentialGeometry.Geometry.Metric.blockRestrict (gafStageTags L Z st)).range
 
 open Classical in
 theorem gafStageQ_starProjection (st : Fin 3) :
-    (gafStageQ L Z st).starProjection = blockRestrict (gafStageTags L Z st) :=
-  blockRestrict_eq_starProjection _
+    (gafStageQ L Z st).starProjection = DifferentialGeometry.Geometry.Metric.blockRestrict (gafStageTags L Z st) :=
+  DifferentialGeometry.Geometry.Metric.blockRestrict_eq_starProjection _
 
 open Classical in
 theorem gafStageQ_starProjection_globalMap (st : Fin 3) (p : X) :
@@ -59,27 +58,27 @@ theorem gafStageQ_starProjection_globalMap (st : Fin 3) (p : X) :
 
 variable {L Z} in
 open Classical in
-theorem mem_gafStageQ_iff {st : Fin 3} {v : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)} :
-    v ∈ gafStageQ L Z st ↔ blockRestrict (gafStageTags L Z st) v = v :=
-  mem_range_blockRestrict_iff
+theorem mem_gafStageQ_iff {st : Fin 3} {v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)} :
+    v ∈ gafStageQ L Z st ↔ DifferentialGeometry.Geometry.Metric.blockRestrict (gafStageTags L Z st) v = v :=
+  DifferentialGeometry.Geometry.Metric.mem_range_blockRestrict_iff
 
 theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
   classical
   rw [eq_top_iff]
   intro v _
   rw [mem_gafStageQ_iff]
-  change blockRestrict Finset.univ v = v
-  rw [blockRestrict_univ]
+  change DifferentialGeometry.Geometry.Metric.blockRestrict Finset.univ v = v
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_univ]
   rfl
 
 theorem gafCloudEnlarged_subset_gafStageQ (st : Fin 3) :
-    gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
+    gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
   classical
   rintro _ ⟨p, -, rfl⟩
   exact ⟨cgpGlobalMap L Z p, rfl⟩
 
 theorem gafCloud_subset_gafStageQ (st : Fin 3) :
-    gafCloud L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
+    gafCloud L Z st ⊆ (gafStageQ L Z st : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
   classical
   rintro _ ⟨p, -, rfl⟩
   exact ⟨cgpGlobalMap L Z p, rfl⟩

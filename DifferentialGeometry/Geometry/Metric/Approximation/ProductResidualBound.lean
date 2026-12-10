@@ -26,7 +26,7 @@ theorem snd_dist_sq_le_of_fst_dist_gap (x y : WithLp 2 (E × A)) {B η : ℝ}
 
 end WithLp
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y E A : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace E] [MetricSpace A]
 variable {p : X} {q : Y} {a : E} {b : A} {β R ε η : ℝ}
@@ -50,4 +50,4 @@ theorem snd_dist_sq_le_of_coordinate_control
   · simp only [WithLp.toLp_fst]
     linarith
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

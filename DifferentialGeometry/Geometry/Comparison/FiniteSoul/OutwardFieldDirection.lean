@@ -29,15 +29,15 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -72,7 +72,7 @@ theorem dist_expMap_minimizingDirection_outward
   apply le_antisymm
   · have h := dist_proj_expMap_le_tube g hr hnorm (⟨q, infDist q T • v⟩ : TangentBundle I M)
     change dist q _ ≤ Real.sqrt (g.inner q (infDist q T • v) (infDist q T • v)) at h
-    rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hv.1, mul_one,
+    rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, hv.1, mul_one,
       Real.sqrt_sq infDist_nonneg] at h
     exact h
   · exact infDist_le_dist_of_mem hv.2
@@ -234,4 +234,4 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     simpa only [show (2 : ℕ∞) + 1 = 3 by rfl] using h
   exact exists_common_outward_direction_of_three_le h3 g hnorm hsec p hS
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

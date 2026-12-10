@@ -82,7 +82,7 @@ private theorem integral_quadratic_column_complex_plane_eq
     filter_upwards [ae_mono (Measure.restrict_mono_set volume
       (_root_.Metric.closedBall_subset_closedBall hρb)) hH] with z hz
     simp only [hz, Function.comp_apply, e]
-  · exact (measurePreserving_complex_plane_repr_closedBall ρ).integral_comp
+  · exact (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall ρ).integral_comp
       e.toMeasurableEquiv.measurableEmbedding (fun x => A (f x) (G x) (G x))
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -174,7 +174,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
     MemLp.of_eval_piLp fun i => ((hq i).weakGrad_component_memLp j).mono_measure
       (Measure.restrict_mono_set volume hballbc)
   have hGqC (j : Fin 2) : MemLp (Gq j ∘ e) 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
-    (hGqm j).comp_measurePreserving (measurePreserving_complex_plane_repr_closedBall b)
+    (hGqm j).comp_measurePreserving (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b)
   let H₀ (j : Fin 2) : Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
     (hGqC j).toLp (Gq j ∘ e)
   have hH₀ (j : Fin 2) : (H₀ j : ℂ → F) =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) b)]
@@ -187,10 +187,10 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
     MemLp.of_eval_piLp fun i => (hq i).memLp
   have hwCm : MemLp (w ∘ e) 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
     (hwm.mono_measure (Measure.restrict_mono_set volume hballb1)).comp_measurePreserving
-      (measurePreserving_complex_plane_repr_closedBall b)
+      (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b)
   have hqCm : MemLp (q ∘ e) 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
     (hqm.mono_measure (Measure.restrict_mono_set volume hballbc)).comp_measurePreserving
-      (measurePreserving_complex_plane_repr_closedBall b)
+      (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b)
   have hunm (n : ℕ) : MemLp (un n) 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
     (huLip n).continuous.continuousOn.memLp_restrict_compact (isCompact_closedBall _ _) 2
   have hvnm (n : ℕ) : MemLp (vn n) 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
@@ -208,28 +208,28 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
         eLpNorm (fun x => Φ (diskExtension (u n) (e.symm x)) - w x) 2
           (volume.restrict (Metric.ball (0 : V) b)) := by
       simpa only [Function.comp_def, e, LinearIsometryEquiv.symm_apply_apply, un] using
-        eLpNorm_comp_complex_plane_repr_ball
+        Analysis.Integration.Measure.eLpNorm_comp_complex_plane_repr_ball
           (fun x => Φ (diskExtension (u n) (e.symm x)) - w x) 2 b
-    rw [← restrict_ball_eq_restrict_closedBall_complex b]
+    rw [← Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex b]
     simpa only [heq] using hlocal
   have hvL2C : Tendsto (fun n => eLpNorm (fun z => vn n z - q (e z)) 2
       (volume.restrict (Metric.closedBall (0 : ℂ) b))) atTop (𝓝 0) := by
-    rw [← restrict_ball_eq_restrict_closedBall_complex b]
+    rw [← Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex b]
     exact hvL2
   have huAec : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) b),
       Tendsto (fun n => un n z) atTop (𝓝 (w (e z))) := by
-    have h := (measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
+    have h := (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
       (ae_mono (Measure.restrict_mono_set volume hballb1) hae)
     simpa only [un, Function.comp_apply, e, LinearIsometryEquiv.symm_apply_apply] using h
   have hvAec : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) b),
       Tendsto (fun n => vn n z) atTop (𝓝 (q (e z))) := by
-    rw [← restrict_ball_eq_restrict_closedBall_complex b]
+    rw [← Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex b]
     exact hvae
   have hwKc : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) b), w (e z) ∈ K :=
-    (measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
+    (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
       (ae_mono (Measure.restrict_mono_set volume hballb1) hwK)
   have hqKc : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) b), q (e z) ∈ K :=
-    (measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
+    (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae
       (ae_mono (Measure.restrict_mono_set volume hballbc) hqK)
   let a' : ℝ := (a + b) / 2
   have haa' : a < a' := by dsimp only [a']; linarith only [hab]
@@ -261,7 +261,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
     · exact (setIntegral_mono_set (huInt n) (Eventually.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall hS1)).trans (huBound n)
     · have hbnd := hvBound n
-      rw [restrict_ball_eq_restrict_closedBall_complex b] at hbnd
+      rw [Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex b] at hbnd
       exact (setIntegral_mono_set (hvInt n) (Eventually.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall hSb)).trans hbnd
   obtain ⟨ρ, hρ, hcomp⟩ := exists_pullback_quadratic_weak_limit_comparison

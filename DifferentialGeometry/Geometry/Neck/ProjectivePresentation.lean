@@ -17,25 +17,24 @@ open Set Topology
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-  [IsManifold ThreeSpaceModel ∞ Z]
+  [IsManifold CapCore.ThreeSpaceModel ∞ Z]
 
-theorem ProjectivePresentation.isLocalDiffeomorph (pr : ProjectivePresentation Z) :
-    IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
+theorem isLocalDiffeomorph (pr : ProjectivePresentation Z) :
+    IsLocalDiffeomorph (𝓡 3) CapCore.ThreeSpaceModel ∞ pr.quotient := by
   intro x
   apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     isOpen_univ (mem_univ x) pr.smooth.contMDiffOn
-  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeSpaceModel pr.quotient x).toLinearMap
+  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) CapCore.ThreeSpaceModel pr.quotient x).toLinearMap
     (pr.local_diffeo x)).toContinuousLinearEquiv, rfl⟩
 
-theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
+theorem exists_realProjectiveThree_diffeomorph
     (pr : ProjectivePresentation Z) :
-    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z,
+    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮CapCore.ThreeSpaceModel, CapCore.ThreeSpaceModel⟯ Z,
       ∀ a : Sphere 3, e (realProjectiveSpaceQuotientMap a) = pr.quotient a := by
   let f : C(Sphere 3, Z) := ⟨pr.quotient, pr.smooth.continuous⟩
   let q : C(Sphere 3, RealProjectiveThreeSpace) :=
@@ -59,4 +58,4 @@ theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
     f pr.isLocalDiffeomorph d hd
   exact ⟨D, fun a => (congrFun hD (realProjectiveSpaceQuotientMap a)).trans (hd a)⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation

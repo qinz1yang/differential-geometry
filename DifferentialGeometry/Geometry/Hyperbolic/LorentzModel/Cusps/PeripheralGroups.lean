@@ -12,12 +12,12 @@ public section
 noncomputable section
 
 open Set
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.PeripheralGroups
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary Horospherical
-open BusemannCocycle AxialGroups
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann AxialGroups
 
 section Rank
 

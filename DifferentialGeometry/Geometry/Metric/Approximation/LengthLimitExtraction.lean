@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Set
 
@@ -52,4 +52,4 @@ theorem exists_geodesic_pointedGHConverges_of_eventual_packing (p : ∀ n, X n)
   exact ⟨Y, m, q, φ, hφ, hproper, hconv,
     hconv.exists_metric_segment_of_source_curves (fun n => hcurves (φ n))⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

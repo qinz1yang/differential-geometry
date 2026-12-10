@@ -17,19 +17,17 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 
 theorem StrongNeck.sqrt_one_sub_mul_le_edistOf_of_height
-    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (neck : StrongNeck S J eps x t)
     {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :
@@ -73,14 +71,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps : ℝ} {x : M} {t : ℝ}
 
 theorem StrongNeck.exists_arm_slice_crossing
@@ -130,18 +127,17 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_scaled_radius
-    {D : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.metric t) x) (nk : StrongNeck S D eps x t)
     {s : ℝ} (hfar : 17 ≤ Real.sqrt (S.scalar t x) * s) :
@@ -178,18 +174,17 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_height_reserve
-    {D : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.metric t) x) (nk : StrongNeck S D eps x t)
     {R : ℝ} (hR : 0 < R) (hreserve : 17 ≤ Real.sqrt (1 - eps) * R)
@@ -209,17 +204,16 @@ end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_transversePath_of_opposite_slices_of_radial_reserve
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     {R H : ℝ} (hR : 0 < R) (hRH : R < H)
     (hreserve : 17 ≤ Real.sqrt (1 - eps) * R) (hinside : H < eps⁻¹)
@@ -229,7 +223,7 @@ theorem exists_transversePath_of_opposite_slices_of_radial_reserve
       (a.point s = nk.map (p, H) ∧ b.point v = nk.map (q, -H))) :
     (∀ w ∈ Icc s a.length, a.point w ∉ nk.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
       (∀ w ∈ Icc v b.length, b.point w ∉ nk.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
-      ∃ path : TransversePath (a.point a.length) (b.point b.length)
+      ∃ path : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath (a.point a.length) (b.point b.length)
           (nk.map '' (univ ×ˢ ({0} : Set ℝ))),
         path.intersection = 1 ∨ path.intersection = -1 := by
   have hH : 0 < H := hR.trans hRH

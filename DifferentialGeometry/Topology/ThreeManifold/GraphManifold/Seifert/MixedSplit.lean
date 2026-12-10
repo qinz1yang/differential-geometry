@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem mixedSplit : MixedSplit.{u} :=
   mixedSplit_of_sideData existsMixedSideData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

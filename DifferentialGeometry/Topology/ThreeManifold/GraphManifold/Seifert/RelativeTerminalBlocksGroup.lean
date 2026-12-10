@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SelectedStarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : Seifert.Data.SeifertData}
   (G : SelectedStarGroup T d) (hext : ∀ i, T.externalPiece i ∉ G.set)
   (hk : T.cutCarrier.kind = .withBoundary)
 
@@ -178,4 +178,4 @@ def relativeSelectedGroupBlock : PieceBlock (G.relativeSelectedContraction hext 
   collar_eq r p hp := by
     exact G.relativeSelectedGroupDiffeomorph_collar hext hk r p hp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SelectedStarGroup

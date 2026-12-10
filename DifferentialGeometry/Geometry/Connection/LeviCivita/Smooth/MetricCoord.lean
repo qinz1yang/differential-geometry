@@ -23,9 +23,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

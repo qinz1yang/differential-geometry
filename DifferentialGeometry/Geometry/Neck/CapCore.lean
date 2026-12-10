@@ -15,16 +15,16 @@ namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_image_closedBall (F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M ∞)
-    (h : _root_.Metric.closedBall (0 : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) 1 ⊆ F.source) :
-    Nonempty (CapCore (F '' _root_.Metric.closedBall (0 : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) 1)) :=
-  ⟨CapCore.ball F h rfl⟩
+theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_image_closedBall (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M ∞)
+    (h : _root_.Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1 ⊆ F.source) :
+    Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore (F '' _root_.Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)) :=
+  ⟨DifferentialGeometry.Topology.ThreeManifold.CapCore.ball F h rfl⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.ne_univ {K : Set M} (cap : CapCore K) : K ≠ univ := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CapCore.ne_univ {K : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) : K ≠ univ := by
   intro hK
-  have h := (DifferentialGeometry.Geometry.Neck.CapCore.frontier_nonempty cap)
+  have h := (DifferentialGeometry.Topology.ThreeManifold.CapCore.frontier_nonempty cap)
   rw [hK, frontier_univ] at h
   exact not_nonempty_empty h
 end DifferentialGeometry.Geometry.Neck

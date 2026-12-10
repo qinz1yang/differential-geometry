@@ -15,17 +15,17 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace NormalCoordinates.DiagonalInverse
 
-open Bundle _root_.Manifold Set TopologicalSpace
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -34,7 +34,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 noncomputable def normalTanHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -51,7 +51,7 @@ noncomputable def normalTanHome
   exact (c2RadiusNormalBallChart (I := I) Y x).tangentHome
 
 noncomputable def normalPairHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -65,15 +65,15 @@ noncomputable def normalPairHome
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTanHome_apply
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    (z : E × E) (hz : z.1 ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (z : E × E) (hz : z.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : IsManifold I 1 Y.M := IsManifold.of_le
       (I := I) (M := Y.M) (n := ∞) (by decide)
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    normalTanHome (I := I) Y x z = normalTangent (I := I) Y x z := by
+    normalTanHome (I := I) Y x z = Phase.normalTangent (I := I) Y x z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -84,18 +84,18 @@ theorem normalTanHome_apply
     (c2RadiusNormalBallChart (I := I) Y x).tangent z
   apply (c2RadiusNormalBallChart (I := I) Y x).tangentHome_apply
   with_unfolding_all
-    change z.1 ∈ Metric.ball 0 (expMapC2Radius (I := I) Y.metric x) at hz
+    change z.1 ∈ Metric.ball 0 (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hz
   exact hz
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPairHome_apply
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : E × E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    normalPairHome (I := I) Y x z = normalPair (I := I) Y x z := by
+    normalPairHome (I := I) Y x z = Phase.normalPair (I := I) Y x z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -104,7 +104,7 @@ theorem normalPairHome_apply
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTanHome_source
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -112,7 +112,7 @@ theorem normalTanHome_source
       (I := I) (M := Y.M) (n := ∞) (by decide)
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     (normalTanHome (I := I) Y x).source =
-      Prod.fst ⁻¹' (normalBall (I := I) Y x : Set E) := by
+      Prod.fst ⁻¹' (NormalCoordinates.Metric.normalBall (I := I) Y x : Set E) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -124,14 +124,14 @@ theorem normalTanHome_source
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPair_source
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     (normalPairHome (I := I) Y x).source =
-      (normalBall (I := I) Y x : Set E) ×ˢ
-        (normalBall (I := I) Y x : Set E) := by
+      (NormalCoordinates.Metric.normalBall (I := I) Y x : Set E) ×ˢ
+        (NormalCoordinates.Metric.normalBall (I := I) Y x : Set E) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -140,7 +140,7 @@ theorem normalPair_source
   rfl
 
 noncomputable def normalDiagHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (e : OpenPartialHomeomorph (E × E) (E × E)) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -159,7 +159,7 @@ noncomputable def normalDiagHome
     (e.trans (c2RadiusNormalBallChart (I := I) Y x).pairHome)
 
 noncomputable def chartTanHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (c : NormalChartAt (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -173,7 +173,7 @@ noncomputable def chartTanHome
   exact c.tangentHome
 
 noncomputable def chartPairHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (c : NormalChartAt (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -187,7 +187,7 @@ noncomputable def chartPairHome
   exact c.pairHome
 
 noncomputable def chartDiagHome
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (c : NormalChartAt (I := I) Y x)
     (e : OpenPartialHomeomorph (E × E) (E × E)) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -221,7 +221,7 @@ private theorem pair_mem_target
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTanHome_contMDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -237,10 +237,10 @@ theorem normalTanHome_contMDiffOn
     (I := I) (M := Y.M) (n := ∞) (by decide)
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  let Φ := normalExpPD (I := I) Y x
+  let Φ := NormalCoordinates.Metric.normalExpPD (I := I) Y x
   let m : OpenPartialHomeomorph (E × E) (TangentBundle 𝓘(Real, E) E) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.toOpenPartialHomeomorph
-  let t := PartialDiffeomorph.tangentHome Φ (by simp)
+  let t := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome Φ (by simp)
   have hm : ContMDiff (𝓘(Real, E).prod 𝓘(Real, E)) 𝓘(Real, E).tangent ∞
       (m : E × E → TangentBundle 𝓘(Real, E) E) := by
     have hm0 := contMDiff_tangentBundleModelSpaceHomeomorph_symm
@@ -263,7 +263,7 @@ theorem normalTanHome_contMDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTanHome_symm_contMDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -280,10 +280,10 @@ theorem normalTanHome_symm_contMDiffOn
     (I := I) (M := Y.M) (n := ∞) (by decide)
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  let Φ := normalExpPD (I := I) Y x
+  let Φ := NormalCoordinates.Metric.normalExpPD (I := I) Y x
   let m : OpenPartialHomeomorph (E × E) (TangentBundle 𝓘(Real, E) E) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.toOpenPartialHomeomorph
-  let t := PartialDiffeomorph.tangentHome Φ (by simp)
+  let t := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome Φ (by simp)
   have hm : ContMDiff 𝓘(Real, E).tangent
       (𝓘(Real, E).prod 𝓘(Real, E)) ∞
       (m.symm : TangentBundle 𝓘(Real, E) E → E × E) := by
@@ -309,7 +309,7 @@ theorem normalTanHome_symm_contMDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPairHome_contMDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -321,13 +321,13 @@ theorem normalPairHome_contMDiffOn
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  have h := (normalExpPD (I := I) Y x).contMDiffOn_toFun.prodMap
-    (normalExpPD (I := I) Y x).contMDiffOn_toFun
+  have h := (NormalCoordinates.Metric.normalExpPD (I := I) Y x).contMDiffOn_toFun.prodMap
+    (NormalCoordinates.Metric.normalExpPD (I := I) Y x).contMDiffOn_toFun
   convert! h using 1
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPairHome_symm_contMDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -340,14 +340,14 @@ theorem normalPairHome_symm_contMDiffOn
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  have h := (normalExpPD (I := I) Y x).contMDiffOn_invFun.prodMap
-    (normalExpPD (I := I) Y x).contMDiffOn_invFun
+  have h := (NormalCoordinates.Metric.normalExpPD (I := I) Y x).contMDiffOn_invFun.prodMap
+    (NormalCoordinates.Metric.normalExpPD (I := I) Y x).contMDiffOn_invFun
   convert! h using 1
 
 namespace NormalCoordMetricBounds
 
-theorem chart_mem_norm_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (k : Nat) (c y : (X.obj k).M)
     (hdist :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -365,7 +365,7 @@ theorem chart_mem_norm_le
       letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
       riemannianEDist I c y ≠ ⊤ ∧
         (riemannianEDist I c y).toReal <
-          metricCoerciveExpRadius (I := I) (X.obj k).metric c) :
+          Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric c) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -379,8 +379,8 @@ theorem chart_mem_norm_le
         (fun z : (X.obj k).M ↦ TangentSpace I z) :=
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
-    y ∈ (NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c).source ∧
-      ‖NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c y‖ ≤
+    y ∈ (Exponential.NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c).source ∧
+      ‖Exponential.NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c y‖ ≤
         2 * (riemannianEDist I c y).toReal := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -395,17 +395,17 @@ theorem chart_mem_norm_le
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   obtain ⟨v, hvTarget, _hvDomain, hvLength, hyExp⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
-      (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
+    Exponential.GaussLemma.metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
+      (Phase.normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hyRawSource :
       y ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c).source :=
-    mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
-      (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
+    Exponential.GaussLemma.mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
+      (Phase.normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hySource :
-      y ∈ (NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c).source := by
+      y ∈ (Exponential.NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c).source := by
     change y ∈ (NormalCoordinates.expMapDiffeo (I := I) (X.obj k).metric c).target at hyRawSource
-    change y ∈ (NormalCoordinates.framedExpDiffeo (I := I) (X.obj k).metric c).target
-    rw [NormalCoordinates.framedExp_target]
+    change y ∈ (Exponential.NormalCoordinates.framedExpDiffeo (I := I) (X.obj k).metric c).target
+    rw [Exponential.NormalCoordinates.framedExp_target]
     exact hyRawSource
   have hchartRaw :
       NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c y = v := by
@@ -415,23 +415,23 @@ theorem chart_mem_norm_le
       exact hyExp.symm
     rw [← hsymm]
     exact (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c).right_inv hvTarget
-  let z : E := (NormalCoordinates.normalFrame (I := I) (X.obj k).metric c).symm
+  let z : E := (Exponential.NormalCoordinates.normalFrame (I := I) (X.obj k).metric c).symm
     (show TangentSpace I c from v)
-  have hzFrame : NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z =
+  have hzFrame : Exponential.NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z =
       (show TangentSpace I c from v) := by
     dsimp only [z]
-    exact (NormalCoordinates.normalFrame (I := I) (X.obj k).metric c).apply_symm_apply _
+    exact (Exponential.NormalCoordinates.normalFrame (I := I) (X.obj k).metric c).apply_symm_apply _
   have hchart :
-      NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c y = z := by
-    rw [NormalCoordinates.framedChart_apply, hchartRaw]
+      Exponential.NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c y = z := by
+    rw [Exponential.NormalCoordinates.framedChart_apply, hchartRaw]
     with_unfolding_all rfl
   have hnorm : ‖z‖ = Real.sqrt ((X.obj k).metric.inner c
       (show TangentSpace I c from v) (show TangentSpace I c from v)) := by
     calc
       ‖z‖ = Real.sqrt ((X.obj k).metric.inner c
-          (NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z)
-          (NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z)) :=
-        (NormalCoordinates.normalFrame_sqrt (I := I) (X.obj k).metric c z).symm
+          (Exponential.NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z)
+          (Exponential.NormalCoordinates.normalFrame (I := I) (X.obj k).metric c z)) :=
+        (Exponential.NormalCoordinates.normalFrame_sqrt (I := I) (X.obj k).metric c z).symm
       _ = Real.sqrt ((X.obj k).metric.inner c
           (show TangentSpace I c from v) (show TangentSpace I c from v)) := by
         rw [hzFrame]
@@ -440,9 +440,9 @@ theorem chart_mem_norm_le
   have hdistNonneg : 0 ≤ (riemannianEDist I c y).toReal := ENNReal.toReal_nonneg
   nlinarith
 
-theorem raw_chart_mem_norm_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds.raw_chart_mem_norm_le
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (c y : (X.obj k).M)
     (hdist :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -460,7 +460,7 @@ theorem raw_chart_mem_norm_le
       letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
       riemannianEDist I c y ≠ ⊤ ∧
         (riemannianEDist I c y).toReal <
-          metricCoerciveExpRadius (I := I) (X.obj k).metric c) :
+          Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric c) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -490,12 +490,12 @@ theorem raw_chart_mem_norm_le
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   obtain ⟨v, hvTarget, _hvDomain, hvLength, hyExp⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
-      (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
+    Exponential.GaussLemma.metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
+      (Phase.normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hySource :
       y ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c).source :=
-    mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
-      (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
+    Exponential.GaussLemma.mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
+      (Phase.normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hchart :
       NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c y = v := by
     have hsymm :
@@ -511,9 +511,9 @@ theorem raw_chart_mem_norm_le
     exact h.radius_pos k c
   have hcoercive := (h.metric_equiv k c 0 hzero v).1
   have hmetricZero :
-      normalCoordMetric (I := I) (X.obj k) c 0 v v =
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) c 0 v v =
         (X.obj k).metric.inner c v v := by
-    rw [normal_coord_metric_apply (I := I),
+    rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I),
       NormalCoordinates.expMapDiffeo_zero (I := I)]
     exact NormalCoordinates.normalChartAt_metric_pullback_at_origin
       (I := I) (X.obj k).metric c v v
@@ -542,16 +542,16 @@ end NormalCoordMetricBounds
 
 namespace IsNormalDiag
 
-theorem eqOnSource
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.eqOnSource
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ δ' : Real}
     {e e' : OpenPartialHomeomorph (E × E) (E × E)}
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
-    (h' : IsNormalDiag (I := I) Y hcomplete x q δ' e' (c := c))
-    (hf' : NormalDiagFence (I := I) Y x q e' (c := c)) :
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c))
+    (h' : Phase.IsNormalDiag (I := I) Y hcomplete x q δ' e' (c := c))
+    (hf' : Phase.NormalDiagFence (I := I) Y x q e' (c := c)) :
     e ≈ e' := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -574,14 +574,14 @@ theorem eqOnSource
     (c.hom.injOn (c.ball_subset hzFence.2.2) (c.ball_subset hzFence'.2.2)
       (congrArg Prod.snd hpair))
 
-noncomputable def toBranch
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -600,8 +600,8 @@ noncomputable def toBranch
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    DiagonalInverseBranch (I := I) Y.metric (normal_enorm (I := I) Y) x := by
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) Y.metric (Phase.normal_enorm (I := I) Y) x := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -620,7 +620,7 @@ noncomputable def toBranch
   letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hdata := h
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -628,9 +628,9 @@ noncomputable def toBranch
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at h
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at h
   rcases h with ⟨hsource, hzero, _heInf, _htarget, hinvSmooth, hdiag⟩
   let A := chartTanHome (I := I) Y x c
   let P := chartPairHome (I := I) Y x c
@@ -686,9 +686,9 @@ noncomputable def toBranch
       have hzA' : z ∈ c.tangentHome.source := hzA
       rw [c.tangentHome_source] at hzA'
       exact hzA'
-    have hztan : normalTangent (I := I) Y x z (c := c) = u := by
+    have hztan : Phase.normalTangent (I := I) Y x z (c := c) = u := by
       calc
-        normalTangent (I := I) Y x z (c := c) = A z :=
+        Phase.normalTangent (I := I) Y x z (c := c) = A z :=
           (c.tangentHome_apply z hzNormal').symm
         _ = u := A.right_inv huA
     have hzBall : z ∈ Metric.ball (0 : E × E) q := by
@@ -698,11 +698,11 @@ noncomputable def toBranch
       Metric.ball_subset_closedBall hzBall
     calc
       D u = P (e z) := rfl
-      _ = normalPair (I := I) Y x (e z) (c := c) := c.pairHome_apply (e z)
-      _ = diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) := hdiag z hzClosed
-      _ = diagExp (I := I) Y.metric (normal_enorm (I := I) Y) u :=
-        congrArg (diagExp (I := I) Y.metric (normal_enorm (I := I) Y)) hztan
+      _ = Phase.normalPair (I := I) Y x (e z) (c := c) := c.pairHome_apply (e z)
+      _ = diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) := hdiag z hzClosed
+      _ = diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y) u :=
+        congrArg (diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)) hztan
   · let B := e.trans P
     have hPInv : ContMDiffOn (I.prod I) 𝓘(Real, E × E) ∞
         P.symm P.target := c.pairHome_symm_contMDiffOn
@@ -721,15 +721,15 @@ noncomputable def toBranch
       (B.target ∩ (B.symm : Y.M × Y.M → E × E) ⁻¹' A.source)
     exact hASmooth.comp' hBInv
 
-@[simp] theorem toBranch_hom
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.toBranch_hom
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -749,8 +749,8 @@ noncomputable def toBranch
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (toBranch (I := I) Y hcomplete x hq h).hom =
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).hom =
       chartDiagHome (I := I) Y x c e := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -771,29 +771,29 @@ noncomputable def toBranch
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
     ContDiffOn Real ∞ (e : E × E → E × E) e.source ∧
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at h
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at h
   rcases h with ⟨_, _, _, _, _, _⟩
   rfl
 
-theorem branch_coordinate_transport
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c)) :
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c)) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -813,15 +813,15 @@ theorem branch_coordinate_transport
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     c.tangentHome '' Metric.ball (0 : E × E) q =
-        (toBranch (I := I) Y hcomplete x hq h).hom.source ∧
+        (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).hom.source ∧
       c.pairHome '' e.target =
-        (toBranch (I := I) Y hcomplete x hq h).dom ∧
+        (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom ∧
       ∀ w ∈ e.target,
-        (toBranch (I := I) Y hcomplete x hq h).inv
-            (normalPair (I := I) Y x w (c := c)) =
-          normalTangent (I := I) Y x (e.symm w) (c := c) := by
+        (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).inv
+            (Phase.normalPair (I := I) Y x w (c := c)) =
+          Phase.normalTangent (I := I) Y x (e.symm w) (c := c) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -841,7 +841,7 @@ theorem branch_coordinate_transport
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let A := chartTanHome (I := I) Y x c
   let P := chartPairHome (I := I) Y x c
   have hdata := h
@@ -851,9 +851,9 @@ theorem branch_coordinate_transport
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at hdata
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at hdata
   rcases hdata with ⟨hsource, _hzero, _heInf, _htarget, _hinvSmooth, _hdiag⟩
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
@@ -881,8 +881,8 @@ theorem branch_coordinate_transport
       exact hezP
     exact ⟨hwP, hzA⟩
   have hsourceTransport : A '' Metric.ball (0 : E × E) q =
-      (toBranch (I := I) Y hcomplete x hq h).hom.source := by
-    rw [toBranch_hom (hconn := hconn)]
+      (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).hom.source := by
+    rw [Phase.IsNormalDiag.toBranch_hom (hconn := hconn)]
     ext u
     constructor
     · rintro ⟨z, hz, rfl⟩
@@ -911,9 +911,9 @@ theorem branch_coordinate_transport
       rw [← hsource]
       exact huRest.1
   have htargetTransport : P '' e.target =
-      (toBranch (I := I) Y hcomplete x hq h).dom := by
-    unfold DiagonalInverseBranch.dom
-    rw [toBranch_hom (hconn := hconn)]
+      (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom := by
+    unfold Exponential.DiagonalExponential.DiagonalInverseBranch.dom
+    rw [Phase.IsNormalDiag.toBranch_hom (hconn := hconn)]
     ext y
     constructor
     · rintro ⟨w, hw, rfl⟩
@@ -942,8 +942,8 @@ theorem branch_coordinate_transport
     change e.symm w ∈ c.tangentHome.source at hzA
     rw [c.tangentHome_source] at hzA
     exact hzA
-  unfold DiagonalInverseBranch.inv
-  rw [toBranch_hom (hconn := hconn)]
+  unfold Exponential.DiagonalExponential.DiagonalInverseBranch.inv
+  rw [Phase.IsNormalDiag.toBranch_hom (hconn := hconn)]
   change (chartDiagHome (I := I) Y x c e).symm
       (c.pair w) = c.tangent (e.symm w)
   rw [← c.pairHome_apply w]
@@ -952,16 +952,16 @@ theorem branch_coordinate_transport
   rw [P.left_inv hwP]
   exact c.tangentHome_apply (e.symm w) hzNormal
 
-theorem chartDiagonalInverseCoordinates_normalPair
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartDiagonalInverseCoordinates_normalPair
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {w : E × E} (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -982,9 +982,9 @@ theorem chartDiagonalInverseCoordinates_normalPair
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (toBranch (I := I) Y hcomplete x hq h).chartDiagonalInverseCoordinates c
-        (normalPair (I := I) Y x w (c := c)) =
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).chartDiagonalInverseCoordinates c
+        (Phase.normalPair (I := I) Y x w (c := c)) =
       (e.symm w).2 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1005,7 +1005,7 @@ theorem chartDiagonalInverseCoordinates_normalPair
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hdata := h
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -1013,9 +1013,9 @@ theorem chartDiagonalInverseCoordinates_normalPair
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at hdata
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at hdata
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
     z.1 ∈ Metric.ball (0 : E) c.radius ∧
@@ -1029,21 +1029,21 @@ theorem chartDiagonalInverseCoordinates_normalPair
   have hzSource : e.symm w ∈ c.tangentHome.source := by
     rw [c.tangentHome_source]
     exact hzNormal
-  unfold DiagonalInverseBranch.chartDiagonalInverseCoordinates
-  rw [(branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf).2.2 w hw]
+  unfold Exponential.DiagonalExponential.DiagonalInverseBranch.chartDiagonalInverseCoordinates
+  rw [(Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf).2.2 w hw]
   change (c.tangentHome.symm (c.tangent (e.symm w))).2 = (e.symm w).2
   rw [← c.tangentHome_apply (e.symm w) hzNormal]
   rw [c.tangentHome.left_inv hzSource]
 
-theorem target_mem_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.target_mem_ball
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
     (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1064,7 +1064,7 @@ theorem target_mem_ball
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     w.1 ∈ Metric.ball (0 : E) c.radius ∧
       w.2 ∈ Metric.ball (0 : E) c.radius := by
   let : TopologicalSpace Y.M := Y.topology
@@ -1086,7 +1086,7 @@ theorem target_mem_ball
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hdata := h
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -1094,9 +1094,9 @@ theorem target_mem_ball
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at hdata
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at hdata
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
     z.1 ∈ Metric.ball (0 : E) c.radius ∧
@@ -1109,15 +1109,15 @@ theorem target_mem_ball
     (hfence (e.symm w) (Metric.ball_subset_closedBall hzBall)).2
   simpa only [e.right_inv hw] using hzFence
 
-theorem symm_fst_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.symm_fst_eq
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
     (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1138,7 +1138,7 @@ theorem symm_fst_eq
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     (e.symm w).1 = w.1 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1158,7 +1158,7 @@ theorem symm_fst_eq
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hdata := h
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -1166,9 +1166,9 @@ theorem symm_fst_eq
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at hdata
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at hdata
   rcases hdata with ⟨hsource, _hzero, _heInf, _htarget, _hinvSmooth, hdiag⟩
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
@@ -1187,25 +1187,25 @@ theorem symm_fst_eq
   have hfst := congrArg Prod.fst
     (hdiag (e.symm w) (Metric.ball_subset_closedBall hzBall))
   have hmap : c.hom w.1 = c.hom (e.symm w).1 := by
-    simpa only [normalPair, normalTangent,
-      NormalCoordinates.NormalBallChart.pair,
-      NormalCoordinates.NormalBallChart.tangent, diagExp_fst,
+    simpa only [Phase.normalPair, Phase.normalTangent,
+      Exponential.NormalBall.NormalBallChart.pair,
+      Exponential.NormalBall.NormalBallChart.tangent, Exponential.Variation.diagExp_fst,
       e.right_inv hw] using hfst
   apply c.hom.toPartialEquiv.injOn
   · exact c.ball_subset hzNormal
   · exact c.ball_subset hwNormal
   · exact hmap.symm
 
-theorem inv_pair_normal
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_pair_normal
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (hf : Phase.NormalDiagFence (I := I) Y x q e (c := c)) {w : E × E}
     (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1226,10 +1226,10 @@ theorem inv_pair_normal
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (toBranch (I := I) Y hcomplete x hq h).inv
-        (normalPair (I := I) Y x w (c := c)) =
-      normalTangent (I := I) Y x (w.1, (e.symm w).2) (c := c) := by
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).inv
+        (Phase.normalPair (I := I) Y x w (c := c)) =
+      Phase.normalTangent (I := I) Y x (w.1, (e.symm w).2) (c := c) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -1249,20 +1249,20 @@ theorem inv_pair_normal
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  rw [(branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf).2.2 w hw]
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  rw [(Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf).2.2 w hw]
   congr 1
-  exact Prod.ext (symm_fst_eq (I := I) Y hcomplete hconn x h hf hw) rfl
+  exact Prod.ext (Phase.IsNormalDiag.symm_fst_eq (I := I) Y hcomplete hconn x h hf hw) rfl
 
-theorem target_of_pair_mem
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.target_of_pair_mem
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c)) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1282,10 +1282,10 @@ theorem target_of_pair_mem
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∀ {w : E × E}, w ∈ c.pairHome.source →
-      normalPair (I := I) Y x w (c := c) ∈
-        (toBranch (I := I) Y hcomplete x hq h).dom →
+      Phase.normalPair (I := I) Y x w (c := c) ∈
+        (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom →
       w ∈ e.target := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1305,12 +1305,12 @@ theorem target_of_pair_mem
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro w hw hdom
   let A := chartTanHome (I := I) Y x c
   let P := chartPairHome (I := I) Y x c
-  unfold DiagonalInverseBranch.dom at hdom
-  rw [toBranch_hom (I := I) Y hcomplete hconn x hq h] at hdom
+  unfold Exponential.DiagonalExponential.DiagonalInverseBranch.dom at hdom
+  rw [Phase.IsNormalDiag.toBranch_hom (I := I) Y hcomplete hconn x hq h] at hdom
   change P w ∈ (A.symm.trans (e.trans P)).target at hdom
   rw [OpenPartialHomeomorph.trans_target] at hdom
   have hrest := hdom.1
@@ -1318,15 +1318,15 @@ theorem target_of_pair_mem
   have htarget : P.symm (P w) ∈ e.target := hrest.2
   rwa [P.left_inv hw] at htarget
 
-theorem target_of_inv_dom
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.target_of_inv_dom
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     {y p : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1347,10 +1347,10 @@ theorem target_of_inv_dom
     letI : IsContinuousRiemannianBundle E
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     y ∈ c.restrictBall.target →
       p ∈ c.restrictBall.target →
-      (y, p) ∈ (toBranch (I := I) Y hcomplete x hq h).dom →
+      (y, p) ∈ (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom →
       (c.inv y, c.inv p) ∈ e.target := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1371,7 +1371,7 @@ theorem target_of_inv_dom
   let : IsContinuousRiemannianBundle E
     (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hy hp hdom
   have hySource : c.inv y ∈ Metric.ball (0 : E) c.radius := by
     change c.restrictBall.symm y ∈ c.restrictBall.source
@@ -1383,22 +1383,22 @@ theorem target_of_inv_dom
     rw [c.pairHome_source]
     exact ⟨hySource, hpSource⟩
   have hpairEq :
-      normalPair (I := I) Y x (c.inv y, c.inv p) (c := c) = (y, p) := by
+      Phase.normalPair (I := I) Y x (c.inv y, c.inv p) (c := c) = (y, p) := by
     change
       (c.restrictBall (c.restrictBall.symm y),
         c.restrictBall (c.restrictBall.symm p)) = (y, p)
     exact Prod.ext (c.restrictBall.right_inv hy) (c.restrictBall.right_inv hp)
-  apply target_of_pair_mem (I := I) Y hcomplete hconn x hq h hcoordSource
+  apply Phase.IsNormalDiag.target_of_pair_mem (I := I) Y hcomplete hconn x hq h hcoordSource
   rwa [hpairEq]
 
-theorem target_of_chart_dom
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.target_of_chart_dom
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (h : IsNormalDiag (I := I) Y hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) Y x q e) {y p : Y.M} :
+    (hq : 0 < q) (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e)
+    (hf : Phase.NormalDiagFence (I := I) Y x q e) {y p : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1418,10 +1418,10 @@ theorem target_of_chart_dom
     letI : IsContinuousRiemannianBundle E
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     y ∈ (NormalCoordinates.normalChartAt (I := I) Y.metric x).source →
       p ∈ (NormalCoordinates.normalChartAt (I := I) Y.metric x).source →
-      (y, p) ∈ (toBranch (I := I) Y hcomplete x hq h).dom →
+      (y, p) ∈ (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom →
       (NormalCoordinates.normalChartAt (I := I) Y.metric x y,
         NormalCoordinates.normalChartAt (I := I) Y.metric x p) ∈ e.target := by
   let : TopologicalSpace Y.M := Y.topology
@@ -1443,10 +1443,10 @@ theorem target_of_chart_dom
   let : IsContinuousRiemannianBundle E
     (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hy hp hdom
   let P := normalPairHome (I := I) Y x
-  have htransport := branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf
+  have htransport := Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq h hf
   have himage : (y, p) ∈ P '' e.target := by
     change (y, p) ∈
       (c2RadiusNormalBallChart (I := I) Y x).pairHome '' e.target
@@ -1460,19 +1460,19 @@ theorem target_of_chart_dom
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z) at hdata
+      Phase.normalPair (I := I) Y x (e z) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z) at hdata
   have hwBall : e.symm w ∈ Metric.ball (0 : E × E) q := by
     rw [← hdata.1]
     exact e.map_target hw
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
-    z.1 ∈ normalBall (I := I) Y x ∧
-    (e z).1 ∈ normalBall (I := I) Y x ∧
-    (e z).2 ∈ normalBall (I := I) Y x at hfence
-  have hwNormal : w.1 ∈ normalBall (I := I) Y x ∧
-      w.2 ∈ normalBall (I := I) Y x := by
+    z.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e z).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e z).2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x at hfence
+  have hwNormal : w.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+      w.2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x := by
     have hout := (hfence (e.symm w)
       (Metric.ball_subset_closedBall hwBall)).2
     simpa only [e.right_inv hw] using hout
@@ -1491,7 +1491,7 @@ theorem target_of_chart_dom
     rw [hleft]
     exact hwP
   have hpairEq :
-      normalPair (I := I) Y x
+      Phase.normalPair (I := I) Y x
         (NormalCoordinates.normalChartAt (I := I) Y.metric x y,
           NormalCoordinates.normalChartAt (I := I) Y.metric x p) = (y, p) := by
     change
@@ -1501,18 +1501,18 @@ theorem target_of_chart_dom
           (NormalCoordinates.normalChartAt (I := I) Y.metric x p)) = (y, p)
     rw [NormalCoordinates.normalChartAt_left_inv (I := I) Y.metric x hy,
       NormalCoordinates.normalChartAt_left_inv (I := I) Y.metric x hp]
-  apply target_of_pair_mem (I := I) Y hcomplete hconn x hq h hcoordSource
+  apply Phase.IsNormalDiag.target_of_pair_mem (I := I) Y hcomplete hconn x hq h hcoordSource
   rwa [hpairEq]
 
-theorem pair_mem_of_closed
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.pair_mem_of_closed
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {c : NormalChartAt (I := I) Y x}
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (h : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
+    (h : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     {w : E × E} (hw : w ∈ Metric.closedBall (0 : E × E) ρ) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1533,12 +1533,12 @@ theorem pair_mem_of_closed
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     (q : Real) < c.radius →
     ρ ≤ δ →
     ρ < c.radius →
-      normalPair (I := I) Y x w (c := c) ∈
-        (toBranch (I := I) Y hcomplete x hq h).dom := by
+      Phase.normalPair (I := I) Y x w (c := c) ∈
+        (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq h).dom := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -1558,7 +1558,7 @@ theorem pair_mem_of_closed
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hqExp hρδ hρExp
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -1566,9 +1566,9 @@ theorem pair_mem_of_closed
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at h
+      Phase.normalPair (I := I) Y x (e z) (c := c) =
+        diagExp (I := I) Y.metric (Phase.normal_enorm (I := I) Y)
+          (Phase.normalTangent (I := I) Y x z (c := c)) at h
   rcases h with ⟨hsource, _hzero, _heInf, htarget, _hinvSmooth, _hdiag⟩
   let A := chartTanHome (I := I) Y x c
   let P := chartPairHome (I := I) Y x c
@@ -1598,7 +1598,7 @@ theorem pair_mem_of_closed
     change dist (e.symm w).1 0 < c.radius
     rw [dist_zero_right]
     exact (norm_fst_le (e.symm w)).trans_lt (hwinvNorm.trans hqExp)
-  unfold DiagonalInverseBranch.dom
+  unfold Exponential.DiagonalExponential.DiagonalInverseBranch.dom
   change c.pair w ∈ (chartDiagHome (I := I) Y x c e).target
   rw [← c.pairHome_apply w]
   exact pair_mem_target A e P hwP hwe hwA
@@ -1606,8 +1606,8 @@ theorem pair_mem_of_closed
 end IsNormalDiag
 
 def HasNormalBranchDom
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (x : Y.M) (q : NNReal) (δ ρ : Real)
     (c : NormalChartAt (I := I) Y x := c2RadiusNormalBallChart (I := I) Y x) :
     Prop := by
@@ -1629,17 +1629,17 @@ def HasNormalBranchDom
   letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   exact ∃ hq : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c),
+      ∃ he : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c),
         ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-          normalPair (I := I) Y x w (c := c) ∈
-            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom
+          Phase.normalPair (I := I) Y x w (c := c) ∈
+            (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom
 
 def HasNormalBranchInv
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (x : Y.M) (q : NNReal) (δ ρ : Real) (η : NNReal)
     (c : NormalChartAt (I := I) Y x := c2RadiusNormalBallChart (I := I) Y x) :
     Prop := by
@@ -1661,25 +1661,25 @@ def HasNormalBranchInv
   letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   exact ∃ (hq : 0 < q) (e : OpenPartialHomeomorph (E × E) (E × E)),
-    ∃ he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c),
-      NormalDiagFence (I := I) Y x q e (c := c) ∧
+    ∃ he : Phase.IsNormalDiag (I := I) Y hcomplete x q δ e (c := c),
+      Phase.NormalDiagFence (I := I) Y x q e (c := c) ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm :
           (E × E) →L[Real] (E × E))
         e.target η ∧
       ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-        normalPair (I := I) Y x w (c := c) ∈
-          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom
+        Phase.normalPair (I := I) Y x w (c := c) ∈
+          (Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom
 
 namespace HasNormalBranchDom
 
 theorem exists_pair_branch
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
@@ -1708,12 +1708,12 @@ theorem exists_pair_branch
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
-    ρ / 2 < metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
+    ρ / 2 < Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
       (∀ i, max (riemannianEDist I x (a i)) (riemannianEDist I x (b i)) <
         ENNReal.ofReal (ρ / 2)) →
-      ∃ B : DiagonalInverseBranch (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x,
+      ∃ B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) (X.obj k).metric
+          (Phase.normal_enorm (I := I) (X.obj k)) x,
         ∀ i, (a i, b i) ∈ B.dom := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1737,16 +1737,16 @@ theorem exists_pair_branch
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   intro hρExp hpairs
   change ∃ hq : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e,
+      ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e,
         ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-          normalPair (I := I) (X.obj k) x w ∈
-            (IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he).dom at hdom
+          Phase.normalPair (I := I) (X.obj k) x w ∈
+            (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he).dom at hdom
   obtain ⟨hq, e, he, hclosed⟩ := hdom
-  refine ⟨IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he, ?_⟩
+  refine ⟨Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he, ?_⟩
   intro i
   have haLt : riemannianEDist I x (a i) < ENNReal.ofReal (ρ / 2) :=
     (le_max_left _ _).trans_lt (hpairs i)
@@ -1787,7 +1787,7 @@ theorem exists_pair_branch
       (I := I) (X.obj k).metric x wa = a i := by
     calc
       NormalCoordinates.expMapDiffeo (I := I) (X.obj k).metric x wa =
-          expMap (I := I) (X.obj k).metric x wa :=
+          Exponential.expMap (I := I) (X.obj k).metric x wa :=
         NormalCoordinates.expMapDiffeo_apply_eq
           (I := I) (X.obj k).metric x haTarget
       _ =
@@ -1800,7 +1800,7 @@ theorem exists_pair_branch
       (I := I) (X.obj k).metric x wb = b i := by
     calc
       NormalCoordinates.expMapDiffeo (I := I) (X.obj k).metric x wb =
-          expMap (I := I) (X.obj k).metric x wb :=
+          Exponential.expMap (I := I) (X.obj k).metric x wb :=
         NormalCoordinates.expMapDiffeo_apply_eq
           (I := I) (X.obj k).metric x hbTarget
       _ =
@@ -1809,7 +1809,7 @@ theorem exists_pair_branch
           (I := I) (X.obj k).metric x hbTarget).symm
       _ = b i :=
         (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x).left_inv hbControl.1
-  have hnormalPair : normalPair (I := I) (X.obj k) x (wa, wb) = (a i, b i) := by
+  have hnormalPair : Phase.normalPair (I := I) (X.obj k) x (wa, wb) = (a i, b i) := by
     change (NormalCoordinates.expMapDiffeo (I := I) (X.obj k).metric x wa,
       NormalCoordinates.expMapDiffeo (I := I) (X.obj k).metric x wb) = (a i, b i)
     rw [haDecode, hbDecode]
@@ -1817,9 +1817,9 @@ theorem exists_pair_branch
   exact hclosed (wa, wb) hwClosed
 
 theorem exists_branch_containing_pairs
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
@@ -1848,12 +1848,12 @@ theorem exists_branch_containing_pairs
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
-    ρ / 2 < metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
+    ρ / 2 < Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
       (∀ i, max (riemannianEDist I x (a i)) (riemannianEDist I x (b i)) <
         ENNReal.ofReal (ρ / 2)) →
-      ∃ B : DiagonalInverseBranch (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x,
+      ∃ B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) (X.obj k).metric
+          (Phase.normal_enorm (I := I) (X.obj k)) x,
         ∀ i, (a i, b i) ∈ B.coordinateDomain := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1877,7 +1877,7 @@ theorem exists_branch_containing_pairs
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   intro hρExp hpairs
   obtain ⟨B, hB⟩ := exists_pair_branch (I := I) hb k hcomplete hconn x hdom
     a b hρExp hpairs
@@ -1889,24 +1889,24 @@ theorem exists_branch_containing_pairs
   have haReal : (riemannianEDist I x (a i)).toReal < ρ / 2 :=
     (ENNReal.lt_ofReal_iff_toReal_lt haFin).mp haLt
   have haSource :=
-    (NormalCoordMetricBounds.chart_mem_norm_le (I := I)
+    (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I)
       k x (a i) ⟨haFin, haReal.trans hρExp⟩).1
   rw [TangentBundle.trivializationAt_baseSet]
   apply NormalCoordinates.exp_target_sub_chart (I := I) (X.obj k).metric x
   change a i ∈
-    (NormalCoordinates.framedExpDiffeo (I := I) (X.obj k).metric x).target at haSource
-  rw [NormalCoordinates.framedExp_target] at haSource
+    (Exponential.NormalCoordinates.framedExpDiffeo (I := I) (X.obj k).metric x).target at haSource
+  rw [Exponential.NormalCoordinates.framedExp_target] at haSource
   exact haSource
 
 end HasNormalBranchDom
 
 namespace NormalChartData
 
-theorem exists_branch_containing_pairs
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    (d : NormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.NormalChartData.exists_branch_containing_pairs
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    (d : BoundedGeometry.NormalChart.NormalChartData (I := I) X hd) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
@@ -1936,12 +1936,12 @@ theorem exists_branch_containing_pairs
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     ρ / 2 < (d.chart k x).radius →
       (∀ i, max (riemannianEDist I x (a i)) (riemannianEDist I x (b i)) <
         ENNReal.ofReal (ρ / 2)) →
-      ∃ B : DiagonalInverseBranch (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x,
+      ∃ B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) (X.obj k).metric
+          (Phase.normal_enorm (I := I) (X.obj k)) x,
         ∀ i, (a i, b i) ∈ B.chartCoordinateDomain (d.chart k x) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1965,18 +1965,18 @@ theorem exists_branch_containing_pairs
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   intro hρChart hpairs
   change ∃ hq : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) (X.obj k) hcomplete
+      ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
           x q δ e (c := d.chart k x),
         ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-          normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
-            (IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
+          Phase.normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
+            (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
               x hq he).dom at hdom
   obtain ⟨hq, e, he, hclosed⟩ := hdom
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
+  let B := Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   refine ⟨B, ?_⟩
   intro i
   have haLt : riemannianEDist I x (a i) < ENNReal.ofReal (ρ / 2) :=
@@ -2025,7 +2025,7 @@ theorem exists_branch_containing_pairs
     rw [← hzb]
     exact (d.chart k x).hom.map_source ((d.chart k x).ball_subset hz)
   have hnormalPair :
-      normalPair (I := I) (X.obj k) x (wa, wb) (c := d.chart k x) =
+      Phase.normalPair (I := I) (X.obj k) x (wa, wb) (c := d.chart k x) =
         (a i, b i) := by
     change ((d.chart k x).hom wa, (d.chart k x).hom wb) = (a i, b i)
     rw [haDecode, hbDecode]
@@ -2040,12 +2040,12 @@ end NormalChartData
 
 namespace NormalRadiusProfile
 
-theorem exists_common_dom
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_common_dom
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -2055,7 +2055,7 @@ theorem exists_common_dom
       4 * (q : Real) < h.phaseRadius R ∧
       δ = ((‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
-          PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) : NNReal) : Real) *
+          PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
       ∀ k (x : (X.obj k).M),
         hd.dist k x (X.obj k).basepoint ≤ R →
@@ -2075,7 +2075,7 @@ theorem exists_common_dom
     exact (min_le_right _ _).trans_lt hhalf
   have hqFloor : (q : Real) < h.ratio * hd.mu R := by
     have hqRadius' := hqRadius
-    rw [phaseRadius] at hqRadius'
+    rw [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius] at hqRadius'
     nlinarith [h.floor_pos R]
   refine ⟨q, δ, ρ, hq, hδ, hρ, hρδ, hqRadius, hδeq, ?_⟩
   intro k x hx
@@ -2102,34 +2102,34 @@ theorem exists_common_dom
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  have hqExp : (q : Real) < expMapC2Radius (I := I) (X.obj k).metric x :=
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+  have hqExp : (q : Real) < Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
     hqFloor.trans_le (h.floor_le_exp hx)
-  have hρExp : ρ < expMapC2Radius (I := I) (X.obj k).metric x :=
+  have hρExp : ρ < Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
     hρq.trans hqExp
   obtain ⟨e, he⟩ := hall k x hx
   change ∃ hq' : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+      ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
           x q δ e,
         ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-          normalPair (I := I) (X.obj k) x w ∈
-            (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
+          Phase.normalPair (I := I) (X.obj k) x w ∈
+            (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
               x hq' he).dom
   refine ⟨hq, e, he, ?_⟩
   intro w hw
-  exact IsNormalDiag.pair_mem_of_closed (I := I) (X.obj k)
+  exact Phase.IsNormalDiag.pair_mem_of_closed (I := I) (X.obj k)
     (hcomplete.complete k) (hconn k) x hq he hw hqExp hρδ hρExp
 
 end NormalRadiusProfile
 
 namespace BoundedGeometryNormalChartData
 
-theorem exists_common_inv
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.exists_common_inv
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X hd)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -2198,10 +2198,10 @@ theorem exists_common_inv
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   have hphaseChart :
       d.phaseRadius R ≤ (d.chart k x).radius / 4 := by
-    rw [phaseRadius, d.radius_eq]
+    rw [BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.phaseRadius, d.radius_eq]
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left (hd.mu_antitone hx) d.ratio_pos.le)
       (by norm_num)
@@ -2211,9 +2211,9 @@ theorem exists_common_inv
   have hρChart : ρ < (d.chart k x).radius := hρq.trans hqChart
   obtain ⟨e, he, hfence, hinvApprox⟩ := hall k x hx
   change ∃ (hq' : 0 < q) (e : OpenPartialHomeomorph (E × E) (E × E)),
-    ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+    ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
         x q δ e (c := d.chart k x),
-      NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) ∧
+      Phase.NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -2222,19 +2222,19 @@ theorem exists_common_inv
         (N0 * (T0 - PhaseFlow.phaseErr (d.phaseK (2 * q)))⁻¹ *
           PhaseFlow.phaseErr (d.phaseK (2 * q))) ∧
       ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-        normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
-          (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
+        Phase.normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
+          (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
             x hq' he).dom
   refine ⟨hq, e, he, hfence, hinvApprox, ?_⟩
   intro w hw
-  exact IsNormalDiag.pair_mem_of_closed (I := I) (X.obj k)
+  exact Phase.IsNormalDiag.pair_mem_of_closed (I := I) (X.obj k)
     (hcomplete.complete k) (hconn k) x hq he hw hqChart hρδ hρChart
 
-theorem exists_common_dom
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.exists_common_dom
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X hd)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -2286,12 +2286,12 @@ theorem exists_common_dom
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   have hInv := hall k x hx
   change ∃ (hq' : 0 < q) (e : OpenPartialHomeomorph (E × E) (E × E)),
-    ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+    ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
         x q δ e (c := d.chart k x),
-      NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) ∧
+      Phase.NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -2300,21 +2300,21 @@ theorem exists_common_dom
         (N0 * (T0 - PhaseFlow.phaseErr (d.phaseK (2 * q)))⁻¹ *
           PhaseFlow.phaseErr (d.phaseK (2 * q))) ∧
       ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-        normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
-          (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
+        Phase.normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
+          (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
             x hq' he).dom at hInv
   obtain ⟨hq', e, he, _hfence, _hinvApprox, hclosed⟩ := hInv
   change ∃ hq' : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+      ∃ he : Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
           x q δ e (c := d.chart k x),
         ∀ w ∈ Metric.closedBall (0 : E × E) ρ,
-          normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
-            (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
+          Phase.normalPair (I := I) (X.obj k) x w (c := d.chart k x) ∈
+            (Phase.IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
               x hq' he).dom
   exact ⟨hq', e, he, hclosed⟩
 
 end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end NormalCoordinates.DiagonalInverse
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

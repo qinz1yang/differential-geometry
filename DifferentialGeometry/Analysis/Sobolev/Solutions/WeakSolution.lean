@@ -11,8 +11,8 @@ open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-namespace SmoothEllipticBilinearForm
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm
+
 
 variable {d : ℕ} [NeZero d]
 
@@ -434,5 +434,5 @@ theorem integral_classicalApply_mollifyEps_eq_bilin
     mollifyEps_isSmoothWeakSolution_classicalApply (d := d) hΩ B hu_local hε
   exact (h_smooth_weak.2 ψ hψ hψ_support hψ_tsub).symm
 
-end SmoothEllipticBilinearForm
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm

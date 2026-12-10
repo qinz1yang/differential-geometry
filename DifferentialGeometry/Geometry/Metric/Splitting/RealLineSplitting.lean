@@ -27,10 +27,10 @@ noncomputable section
 open Bundle WithLp
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def realFrameMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℝ) 3 ℝ (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _) :=
@@ -60,4 +60,4 @@ theorem real_splittingFrame_expMap (x u s : ℝ) :
       (toLp 2 ((realFrameSplitting x).fst + s • u, (realFrameSplitting x).snd)) :=
   expMap_splittingFrame (r := 2) realFrameMetric le_rfl realFrameMetric_enorm realFrameSplitting x u s
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

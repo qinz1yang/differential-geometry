@@ -114,7 +114,7 @@ theorem constantRegularSphereFamily_mem (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 e)
     (hemb : _root_.Topology.IsEmbedding e) (q : M) :
     constantRegularSphereFamily e he q ∈ regularFamilyRepresentatives e he hemb
-      (LoopFamily.nullClass q) := rfl
+      (DifferentialGeometry.Topology.LoopSpace.nullClass q) := rfl
 
 theorem regularFamilyMaximum_constant (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -134,7 +134,7 @@ theorem classWidth_nullClass (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hemb : _root_.Topology.IsEmbedding e)
     (hi : ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p))
     (q : M) : classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb
-      (LoopFamily.nullClass q) = 0 := by
+      (DifferentialGeometry.Topology.LoopSpace.nullClass q) = 0 := by
   apply le_antisymm _ (classWidth_nonneg g e he hemb hi _)
   exact (classWidth_le_familyMaximum g e he hemb hi _
     (constantRegularSphereFamily_mem e _ hemb q)).trans_eq

@@ -51,7 +51,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Manifold
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -175,7 +175,7 @@ theorem exists_isOpen_eventually_injOn_isLocalDiffeomorphAt {m : ℕ} (hm : 1 �
       fun y hy => ⟨(hKO (ball_subset_closedBall hy)).1, hjmap (ball_subset_closedBall hy)⟩
     have hsmball : ContDiffOn ℝ ∞ (fun y => ψ (hs j (φ.symm y))) (ball (φ a) ρ) :=
       (hrepOn (k := ⊤) (hsm j)).mono hballOb
-    refine DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates c d isOpen_ball
+    refine DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_coordinates c d isOpen_ball
       hxc hx.2.2 ?_ (by exact hsmball) fun z hz => by exact hj.2 z (ball_subset_closedBall hz)
     intro z hz
     have hsrc : hs j (φ.symm z) ∈ ψ.source := hjmap (ball_subset_closedBall hz)

@@ -15,7 +15,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 abbrev integerCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
 
@@ -126,4 +126,4 @@ theorem isZero_of_contractible (X : Type u) [TopologicalSpace X] [ContractibleSp
   have h2 : singularHomology R (TopCat.of X) n ≅ singularHomology R (TopCat.of PUnit.{u + 1}) n := homologyIso R e' n
   exact h1.of_iso h2
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

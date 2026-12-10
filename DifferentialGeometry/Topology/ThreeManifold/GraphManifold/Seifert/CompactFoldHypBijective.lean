@@ -19,12 +19,12 @@ open Complex Filter Set Metric
 open DifferentialGeometry.Geometry.Hyperbolic (hpForm hpForm_smul_ge)
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 theorem hypGerm_wallOne (σ : CompactShape) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
+    DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
       ((7 / 2 - a ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = a := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
@@ -37,10 +37,10 @@ theorem hypGerm_wallOne (σ : CompactShape) {a : ℝ} (ha : 0 < a) :
       one_mul]
   have hp : exp (-((σ.θ₃ : ℂ) * I)) ^ σ.p₃ = -1 := by
     rw [← Complex.exp_nat_mul, show (σ.p₃ : ℂ) * -((σ.θ₃ : ℂ) * I) =
-      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul, Complex.exp_neg,
+      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₃_mul, Complex.exp_neg,
       Complex.exp_pi_mul_I]
     norm_num
-  rw [compactOuterGerm, hn, hq, hp]
+  rw [DifferentialGeometry.Geometry.Euclidean.compactOuterGerm, hn, hq, hp]
   ring
 
 variable {σ : CompactShape}
@@ -53,7 +53,7 @@ include h
 theorem wallSide_mobInv_smul_nonneg (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1)
     (hpi : 0 ≤ σ.wallSide i p) (hz : ‖z‖ < 1) (hzi : 0 ≤ σ.wallSide i z) {s : ℝ} (hs0 : 0 ≤ s)
     (hs1 : s ≤ 1) : 0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z)) := by
-  obtain ⟨α, u, hw⟩ := wallSide_eq_hpForm h i
+  obtain ⟨α, u, hw⟩ := CompactFoldHypCore.wallSide_eq_hpForm h i
   set Z := Complex.diskMoebius p z with hZ
   have hZ1 : ‖Z‖ < 1 := Complex.norm_diskMoebius_lt_one hp hz
   have hsZ : ‖(s : ℂ) * Z‖ < 1 := by
@@ -61,7 +61,7 @@ theorem wallSide_mobInv_smul_nonneg (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1)
     nlinarith [norm_nonneg Z]
   have hD : 1 + conj p * Z ≠ 0 := one_add_conj_mul_ne_zero hp hZ1
   have hDs : 1 + conj p * ((s : ℂ) * Z) ≠ 0 := one_add_conj_mul_ne_zero hp hsZ
-  have hzz : mobInv p Z = z := mobInv_mob_of_norm hp hz
+  have hzz : mobInv p Z = z := CompactFoldHypCore.mobInv_mob_of_norm hp hz
   have e0' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
     (α := α) (u := u) (p := p) (Z := Z) hD
   have e0 : hpForm α u (mobInv p Z) * normSq (1 + conj p * Z) =
@@ -92,23 +92,23 @@ def wallTwoPath (σ : CompactShape) (s : ℝ) : ℂ :=
 
 theorem norm_smul_mob_lt_one {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     ‖(s : ℂ) * Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ < 1 := by
-  have := Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) (norm_vertexOne_lt_one h)
+  have := Complex.norm_diskMoebius_lt_one (CompactFoldHypShape.norm_vertexTwo_lt_one h) (CompactFoldHypShape.norm_vertexOne_lt_one h)
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
   nlinarith [norm_nonneg (Complex.diskMoebius σ.vertexTwo σ.vertexOne)]
 
 theorem wallTwoPath_mem {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     wallTwoPath σ s ∈ σ.triangle \ {0} ∧ σ.wallSide 2 (wallTwoPath σ s) = 0 := by
-  have hv2 := norm_vertexTwo_lt_one h
-  have hv1 := norm_vertexOne_lt_one h
+  have hv2 := CompactFoldHypShape.norm_vertexTwo_lt_one h
+  have hv1 := CompactFoldHypShape.norm_vertexOne_lt_one h
   have hW := norm_smul_mob_lt_one h hs0 hs1
-  have hn : ‖wallTwoPath σ s‖ < 1 := norm_mobInv_lt_one hv2 hW
+  have hn : ‖wallTwoPath σ s‖ < 1 := CompactFoldHypTriangle.norm_mobInv_lt_one hv2 hW
   have hw2 : σ.wallSide 2 (wallTwoPath σ s) = 0 := by
-    rw [wallSide_two_eq_rotTwo h, rotTwo_eq_mul_mob h, wallTwoPath, mob_mobInv_of_norm hv2 hW,
+    rw [CompactFoldHypShape.wallSide_two_eq_rotTwo h, CompactFoldHypShape.rotTwo_eq_mul_mob h, wallTwoPath, CompactFoldHypCore.mob_mobInv_of_norm hv2 hW,
       show -exp ((σ.θ₂ : ℂ) * I) * ((s : ℂ) * Complex.diskMoebius σ.vertexTwo σ.vertexOne) =
         (s : ℂ) * (-exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo σ.vertexOne) by ring,
-      ← rotTwo_eq_mul_mob h, rotTwo_vertexOne h, ← ofReal_mul, ofReal_im, zero_mul]
-  have hT1 := vertexOne_mem_triangle h
-  have hT2 := vertexTwo_mem_triangle h
+      ← CompactFoldHypShape.rotTwo_eq_mul_mob h, CompactFoldHypShape.rotTwo_vertexOne h, ← ofReal_mul, ofReal_im, zero_mul]
+  have hT1 := CompactFoldHypTriangle.vertexOne_mem_triangle h
+  have hT2 := CompactFoldHypTriangle.vertexTwo_mem_triangle h
   refine ⟨⟨⟨?_, fun i => ?_⟩, fun h0 => ?_⟩, hw2⟩
   · rw [CompactShape.plane_hyp h, mem_ball_zero_iff]
     exact hn
@@ -117,8 +117,8 @@ theorem wallTwoPath_mem {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     · exact wallSide_mobInv_smul_nonneg h 1 hv2 (hT2.2 1) hv1 (hT1.2 1) hs0 hs1
     · exact (le_of_eq hw2.symm)
   · rw [mem_singleton_iff] at h0
-    rw [h0, wallSide_two_zero h] at hw2
-    exact (mul_pos (sideTwoThree_pos h) σ.sin_θ₂_pos).ne' hw2
+    rw [h0, CompactFoldHypTriangle.wallSide_two_zero h] at hw2
+    exact (mul_pos (CompactFoldHypShape.sideTwoThree_pos h) σ.sin_θ₂_pos).ne' hw2
 
 omit h in
 theorem wallTwoPath_zero : wallTwoPath σ 0 = σ.vertexTwo := by
@@ -126,10 +126,10 @@ theorem wallTwoPath_zero : wallTwoPath σ 0 = σ.vertexTwo := by
 
 theorem wallTwoPath_one : wallTwoPath σ 1 = σ.vertexOne := by
   rw [wallTwoPath, ofReal_one, one_mul]
-  exact mobInv_mob_of_norm (norm_vertexTwo_lt_one h) (norm_vertexOne_lt_one h)
+  exact CompactFoldHypCore.mobInv_mob_of_norm (CompactFoldHypShape.norm_vertexTwo_lt_one h) (CompactFoldHypShape.norm_vertexOne_lt_one h)
 
 theorem continuousOn_wallTwoPath : ContinuousOn (wallTwoPath σ) (Icc 0 1) := fun _ hs =>
-  ((continuousAt_mobInv (norm_vertexTwo_lt_one h) (norm_smul_mob_lt_one h hs.1 hs.2)).comp
+  ((CompactFoldHypCore.continuousAt_mobInv (CompactFoldHypShape.norm_vertexTwo_lt_one h) (norm_smul_mob_lt_one h hs.1 hs.2)).comp
     (f := fun s : ℝ => (s : ℂ) * Complex.diskMoebius σ.vertexTwo σ.vertexOne)
     ((continuous_ofReal.mul continuous_const).continuousAt)).continuousWithinAt
 
@@ -146,7 +146,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     (hreal : ∀ i, ∀ z ∈ σ.triangle, z ≠ 0 → σ.wallSide i z = 0 → (F z).im = 0)
     (hinj : InjOn F (σ.triangle \ {0})) (hmaps : MapsTo F (σ.triangle \ {0}) basePlusSeven)
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
-    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z) :
+    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
   have hp3pos : 0 < σ.p₃ := lt_of_lt_of_le (by decide : (0 : ℕ) < 2) σ.two_le_p₃
   have hTi : ∀ z ∈ σ.openTriangle, z ∈ σ.triangle \ {0} := fun z hz =>
@@ -195,10 +195,10 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       by_contra hlt
       push Not at hlt
       have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz.2
-      have hz1 := norm_lt_one_of_mem h hz.1
+      have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz.1
       have hpow : ‖z‖ ^ σ.p₃ ≤ ‖z‖ := pow_le_of_le_one (norm_nonneg _) hz1.le
         (by simpa only [Nat.pos_iff_ne_zero, Nat.one_le_iff_ne_zero] using hp3pos)
-      have e := norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith only [hpow, hz1])
+      have e := DifferentialGeometry.Geometry.Euclidean.norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith only [hpow, hz1])
       rw [← hgerm z hz.1 hz0 (by linarith only [hlt, hδρ])] at e
       have h1 : ‖F z‖ < m := hfN
       rw [e, hm] at h1
@@ -257,7 +257,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
   have hp3 := σ.two_le_p₃
   rcases le_or_gt (3 / 2) u.re with h1 | h1
   · have hT1 := σ.sideTanOne_pos
-    have hT1' : σ.sideTanOne < 1 := sideOneThree_lt_one h
+    have hT1' : σ.sideTanOne < 1 := CompactFoldHypShape.sideOneThree_lt_one h
     set a := min (min (ρ₀ / 2) (σ.sideTanOne / 2)) ((7 - 2 * u.re) / 2) with ha
     have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
       (by linarith only [hT1])) (by linarith only [a2])
@@ -301,7 +301,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     rw [hreal' 1 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]
   rcases le_or_gt u.re (-(3 / 2)) with h2 | h2
   · have hT2 := σ.sideTanTwo_pos
-    have hT2' : σ.sideTanTwo < 1 := sideTwoThree_lt_one h
+    have hT2' : σ.sideTanTwo < 1 := CompactFoldHypShape.sideTwoThree_lt_one h
     set a := min (min (ρ₀ / 2) (σ.sideTanTwo / 2)) ((7 + 2 * u.re) / 2) with ha
     have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
       (by linarith only [hT2])) (by linarith only [a1])
@@ -327,7 +327,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g a)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
       rw [hgerm _ (hgm a ⟨le_rfl, by linarith only [haT, hT2]⟩).1.1 (by rw [hnt]; exact ha0)
-        (by rw [hnt]; exact haρ), hg, outerGerm_real σ.p₃ ha0, ofReal_re]
+        (by rw [hnt]; exact haρ), hg, DifferentialGeometry.Geometry.Euclidean.outerGerm_real σ.p₃ ha0, ofReal_re]
     have hF1 : (F (g σ.sideTanTwo)).re = -(3 / 2) := by
       rw [hg]
       dsimp only
@@ -360,40 +360,40 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
 theorem vertexOne_far_core : hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) σ.vertexOne‖ := by
   by_contra hc
   push Not at hc
-  have := (mem_openTriangle_of_core h (norm_vertexOne_lt_one h)
+  have := (mem_openTriangle_of_core h (CompactFoldHypShape.norm_vertexOne_lt_one h)
     (by linarith [hypCore_params h (σ := σ)])).2 2
-  rw [wallSide_two_vertexOne h] at this
+  rw [CompactFoldHypTriangle.wallSide_two_vertexOne h] at this
   exact lt_irrefl 0 this
 
 theorem vertexTwo_far_core : hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) σ.vertexTwo‖ := by
   by_contra hc
   push Not at hc
-  have := (mem_openTriangle_of_core h (norm_vertexTwo_lt_one h)
+  have := (mem_openTriangle_of_core h (CompactFoldHypShape.norm_vertexTwo_lt_one h)
     (by linarith [hypCore_params h (σ := σ)])).2 2
-  rw [wallSide_two_vertexTwo h] at this
+  rw [CompactFoldHypTriangle.wallSide_two_vertexTwo h] at this
   exact lt_irrefl 0 this
 
 theorem hypPreFold_vertexOne : hypPreFold σ (hypLayout σ) σ.vertexOne = 3 / 2 := by
   have hg := (hypLayout_params h (σ := σ)).1
-  have h0 : hd σ 0 σ.vertexOne < (hypLayout σ).g := by
+  have h0 : CompactFoldHypRadii.hd σ 0 σ.vertexOne < (hypLayout σ).g := by
     change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < _
     rw [Complex.diskMoebius_self, norm_zero]
     exact hg
-  have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
+  have hr : σ.rotOne σ.vertexOne = 0 := by rw [CompactFoldHypShape.rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
   unfold hypPreFold
   rw [ite_eq_left h0, hr, zero_pow (by have := σ.two_le_p₁; omega)]
   ring
 
 theorem hypPreFold_vertexTwo : hypPreFold σ (hypLayout σ) σ.vertexTwo = -(3 / 2) := by
   obtain ⟨hg, hga, hab, hb1, he, hc1, -⟩ := hypLayout_params h (σ := σ)
-  have h0 : ¬ hd σ 0 σ.vertexTwo < (hypLayout σ).g := not_lt.2 (lt_hd_of_canon_nonneg h 0
-    (by rw [canon_zero_vertexTwo h]; exact (tauTwo_pos h).le) (hga.trans hab) hb1 he hc1).le
-  have h1 : hd σ 1 σ.vertexTwo < (hypLayout σ).g := by
+  have h0 : ¬ CompactFoldHypRadii.hd σ 0 σ.vertexTwo < (hypLayout σ).g := not_lt.2 (CompactFoldHypWalls.lt_hd_of_canon_nonneg h 0
+    (by rw [canon_zero_vertexTwo h]; exact (CompactFoldHypRadii.tauTwo_pos h).le) (hga.trans hab) hb1 he hc1).le
+  have h1 : CompactFoldHypRadii.hd σ 1 σ.vertexTwo < (hypLayout σ).g := by
     change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < _
     rw [Complex.diskMoebius_self, norm_zero]
     exact hg
   unfold hypPreFold
-  rw [ite_eq_right h0, ite_eq_left h1, rotTwo_vertexTwo h,
+  rw [ite_eq_right h0, ite_eq_left h1, CompactFoldHypRadii.rotTwo_vertexTwo h,
     zero_pow (by have := σ.two_le_p₂; omega)]
   ring
 
@@ -402,28 +402,28 @@ theorem hypFold_bijOn {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU : σ.
     (hdet : ∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det)
     (hFE : ∀ z, hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) z‖ →
       F z = hypPreFold σ (hypLayout σ) z)
-    (hrefl : ∀ i, ∀ z ∈ hypWallNbhd σ (hypLayout σ) i, F (σ.refl i z) = conj (F z))
+    (hrefl : ∀ i, ∀ z ∈ CompactFoldHypWalls.hypWallNbhd σ (hypLayout σ) i, F (σ.refl i z) = conj (F z))
     (hinj : InjOn F (σ.triangle \ {0})) (hmaps : MapsTo F (σ.triangle \ {0}) basePlusSeven) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
   obtain ⟨hg0, hga, hab, hb1, he, hc1, hc2, hβ0, hβ, hs1, hs2, hg₃0, hg₃a, ha₃, hb₃, -⟩ :=
     hypLayout_params h (σ := σ)
   have hreal : ∀ i, ∀ z ∈ σ.triangle, z ≠ 0 → σ.wallSide i z = 0 → (F z).im = 0 := by
     intro i z hz h0 hw
-    have hV := foldWall_diff_subset_hypWallNbhd h hg0 hga hab hb1 he hc1 hc2 hβ0 hs1 hs2 hg₃a
+    have hV := CompactFoldHypWalls.foldWall_diff_subset_hypWallNbhd h hg0 hga hab hb1 he hc1 hc2 hβ0 hs1 hs2 hg₃a
       ha₃ hb₃ i ⟨⟨hz, hw⟩, h0⟩
     have e := hrefl i z hV
-    rw [refl_eq_self h i (norm_lt_one_of_mem h hz) hw] at e
+    rw [CompactFoldHypTriangle.refl_eq_self h i (CompactFoldHypShape.norm_lt_one_of_mem h hz) hw] at e
     exact Complex.conj_eq_iff_im.1 e.symm
   have hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < (hypLayout σ).g₃ →
-      F z = compactOuterGerm σ.p₃ z := by
+      F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
     intro z hz _ hzg
     have hfar : hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) z‖ := by
       by_contra hc
       push Not at hc
-      have := (core_separation h (norm_lt_one_of_mem h hz) hc).2.2.2.2
+      have := (core_separation h (CompactFoldHypShape.norm_lt_one_of_mem h hz) hc).2.2.2.2
       linarith
     rw [hFE z hfar]
-    exact hypPreFold_eq_outer h (hga.trans hab) hb1 he hc1 hc2 ((hg₃a.trans ha₃).trans hb₃) hz hzg
+    exact CompactFoldHypCore.hypPreFold_eq_outer h (hga.trans hab) hb1 he hc1 hc2 ((hg₃a.trans ha₃).trans hb₃) hz hzg
   exact hypBijOn_of_local h hU hTU hF (fun z hz h1 h2 => (hdet z hz h1 h2).ne') hreal hinj hmaps
     (by rw [hFE _ (vertexOne_far_core h), hypPreFold_vertexOne h])
     (by rw [hFE _ (vertexTwo_far_core h), hypPreFold_vertexTwo h]) hg₃0 hgerm
@@ -441,15 +441,15 @@ theorem exists_hypFoldCore_bijOn {G : Set ℂ} (hGo : IsOpen G) (hGd : ∀ z ∈
       ContDiffOn ℝ ∞ F U ∧
       (∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det) ∧
       (∀ z, hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) z‖ → F z = hypPreFold σ (hypLayout σ) z) ∧
-      (∀ i, ∀ z ∈ hypWallNbhd σ (hypLayout σ) i, F (σ.refl i z) = conj (F z)) ∧
+      (∀ i, ∀ z ∈ CompactFoldHypWalls.hypWallNbhd σ (hypLayout σ) i, F (σ.refl i z) = conj (F z)) ∧
       BijOn F (σ.triangle \ {0}) basePlusSeven := by
   obtain ⟨F, U, hUo, h0U, hUd, hTU, hGU, hF, hdet, hFE, hrefl, hinjF, hmaps⟩ :=
-    exists_hypFoldCore_layout h hGo hGd hGT hEs hEd hinj
+    CompactFoldHypCore.exists_hypFoldCore_layout h hGo hGd hGT hEs hEd hinj
   exact ⟨F, U, hUo, h0U, hUd, hTU, hGU, hF, hdet, hFE, hrefl,
     hypFold_bijOn h hUo hTU hF hdet hFE hrefl hinjF hmaps⟩
 
 end Local
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

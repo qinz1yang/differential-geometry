@@ -16,14 +16,14 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral
-open DifferentialGeometry.Integral.Measure
-open VolumeComparison
+open DifferentialGeometry.Analysis.Integration
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,26 +31,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 private theorem contDiffOn_density
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) :
     ContDiffOn ℝ ∞ (paramDensity g B.hom) B.hom.source := by
   let D1 : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     { toPartialEquiv := B.hom.toPartialEquiv, open_source := B.hom.open_source,
       open_target := B.hom.open_target, contMDiffOn_toFun := B.hom.contMDiffOn.of_le (by simp),
       contMDiffOn_invFun := B.hom.contMDiffOn_invFun.of_le (by simp) }
-  exact contDiffOn_paramDensity g D1 B.hom.open_source (fun _ hv => hv)
+  exact Analysis.Integration.Measure.contDiffOn_paramDensity g D1 B.hom.open_source (fun _ hv => hv)
     (by simpa using B.hom.contMDiffOn)
 
 theorem contMDiffOn_heatParametrixCoefficientInCoordinates
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source) (k : ℕ) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
@@ -67,7 +67,7 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates
     have h0 : (0 : E) ∈ U := by
       simpa only [zero_smul] using hstar.smul_mem hv (le_refl (0 : ℝ)) zero_le_one
     exact div_pos (paramDensity_pos_branch B (hsub hv)) (paramDensity_pos_branch B (hsub h0))
-  apply DifferentialGeometry.Analysis.HeatEquation.contMDiffOn_heatParametrixCoefficientInCoordinates
+  apply DifferentialGeometry.Analysis.Heat.Parametrix.contMDiffOn_heatParametrixCoefficientInCoordinates
     g hU hstar hV (B.hom.contMDiffOn.mono hsub) (B.inv_contMDiffOn.mono inter_subset_left) _
       (fun _ hq => hq.2) hJ hpos k
   intro v hv
@@ -77,34 +77,34 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates
   exact hv
 
 private theorem inv_intrinsicGeodesic_eventuallyEq
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
-    (fun t : ℝ => B.inv (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
+    (fun t : ℝ => B.inv (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
       =ᶠ[𝓝 1] fun t : ℝ => t • x := by
   have hev : ∀ᶠ t : ℝ in 𝓝 1, t • x ∈ B.hom.source :=
     (B.hom.open_source.preimage (by fun_prop)).mem_nhds (by
       simpa only [mem_preimage, one_smul] using hx)
   filter_upwards [hev] with t ht
-  have hexp : expMapIntrinsic g hEnorm p (t • (show TangentSpace I p from x)) =
-      intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t :=
-    (expMapIntrinsic_def g hEnorm p _).trans (intrinsicGeodesic_smul g hEnorm p _ t)
+  have hexp : Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (t • (show TangentSpace I p from x)) =
+      Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t :=
+    (Intrinsic.Geodesic.expMapIntrinsic_def g hEnorm p _).trans (Intrinsic.Geodesic.intrinsicGeodesic_smul g hEnorm p _ t)
   rw [← hexp]
   exact B.left_inv ht
 
 theorem hasDerivAt_heatParametrixCoefficientInCoordinates_zero_intrinsicGeodesic
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source)
     (h0 : (0 : E) ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => heatParametrixCoefficientInCoordinates g B.hom B.inv
         (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) 0
-        (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
+        (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
       ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         heatParametrixCoefficientInCoordinates g B.hom B.inv
           (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) 0
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
   have hd := hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one B hx h0
-  have hq : B.inv (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) = x :=
+  have hq : B.inv (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) = x :=
     B.left_inv hx
   simp only [heatParametrixCoefficientInCoordinates, hq]
   apply hd.congr_of_eventuallyEq
@@ -119,22 +119,22 @@ private theorem radialTransport_derivative_algebra (a b c d r : ℝ) (hr : r ≠
     _ = (a - d) * (r⁻¹ * b) + c := by rw [inv_mul_cancel₀ hr, one_mul]
 
 theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     (k : ℕ) {x : E} (hx : x ∈ U) :
     HasDerivAt (fun t : ℝ => heatParametrixCoefficientInCoordinates g B.hom B.inv
         (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) (k + 1)
-        (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
+        (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
       (((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 - (k + 1 : ℝ)) *
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 - (k + 1 : ℝ)) *
         heatParametrixCoefficientInCoordinates g B.hom B.inv
           (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) (k + 1)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) +
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) +
         laplacian (leviCivitaConnection g) g
           (heatParametrixCoefficientInCoordinates g B.hom B.inv
             (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) k)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
   let J := fun v : E => paramDensity g B.hom v / paramDensity g B.hom 0
   let Q := fun v : E => Real.sqrt (J v) *
     laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g B.hom B.inv J k) (B.hom v)
@@ -156,17 +156,17 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
   have h0 := hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one B (hsub hx) hzero
   have hd := h0.mul hI
   have heq : (fun t : ℝ => heatParametrixCoefficientInCoordinates g B.hom B.inv J (k + 1)
-      (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) =ᶠ[𝓝 1]
+      (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) =ᶠ[𝓝 1]
       fun t : ℝ => (Real.sqrt (J (t • x)))⁻¹ * radialIntegral k Q (t • x) := by
     filter_upwards [inv_intrinsicGeodesic_eventuallyEq B (hsub hx)] with t ht
     simp only [heatParametrixCoefficientInCoordinates, ht, Q]
-  have hq : B.inv (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) = x :=
+  have hq : B.inv (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) = x :=
     B.left_inv (hsub hx)
   have ha : heatParametrixCoefficientInCoordinates g B.hom B.inv J (k + 1)
-      (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) =
+      (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) =
       (Real.sqrt (J x))⁻¹ * radialIntegral k Q x := by
     simp only [heatParametrixCoefficientInCoordinates, hq, Q]
-  have hxexp : B.hom x = expMapIntrinsic g hEnorm p (show TangentSpace I p from x) :=
+  have hxexp : B.hom x = Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x) :=
     (B.hom_eq (hsub hx)).symm
   have hs : Real.sqrt (J x) ≠ 0 := Real.sqrt_ne_zero'.mpr
     (div_pos (paramDensity_pos_branch B (hsub hx)) (paramDensity_pos_branch B hzero))
@@ -179,25 +179,25 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
   exact radialTransport_derivative_algebra _ _ _ _ _ hs
 
 theorem heatParametrixCoefficientInCoordinates_transport
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     (k : ℕ) {x : E} (hx : x ∈ U) :
     deriv (fun t : ℝ => heatParametrixCoefficientInCoordinates g B.hom B.inv
         (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) k
-        (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) 1 +
+        (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) 1 +
       ((k : ℝ) + (laplacian (leviCivitaConnection g) g (branchEnergy g B)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) / 2) *
         heatParametrixCoefficientInCoordinates g B.hom B.inv
           (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) k
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) =
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) =
       match k with
       | 0 => 0
       | j + 1 => laplacian (leviCivitaConnection g) g
           (heatParametrixCoefficientInCoordinates g B.hom B.inv
             (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) j)
-          (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) := by
+          (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) := by
   cases k with
   | zero =>
     have hzero : (0 : E) ∈ B.hom.source := hsub (by
@@ -212,7 +212,7 @@ theorem heatParametrixCoefficientInCoordinates_transport
     simp only [Nat.cast_add, Nat.cast_one]
     ring
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
 end
 
@@ -222,12 +222,12 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 private theorem hasDerivAt_gaussian_power (d e a : ℝ) (k : ℕ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => (4 * Real.pi * s) ^ (-d / 2) *
@@ -263,15 +263,15 @@ private theorem laplacian_const_mul_of_contMDiffAt
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 def heatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (N : ℕ) (t : ℝ) (q : M) : ℝ :=
   (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
     Real.exp (-branchEnergy g B q / (2 * t)) *
@@ -280,7 +280,7 @@ def heatParametrix
         (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) k q
 
 theorem hasDerivAt_heatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (N : ℕ) (q : M) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s => B.heatParametrix N s q)
       ((4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
@@ -315,7 +315,7 @@ theorem hasDerivAt_heatParametrix
   ring
 
 theorem contMDiffOn_heatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     (N : ℕ) (t : ℝ) :
@@ -323,13 +323,13 @@ theorem contMDiffOn_heatParametrix
   apply ContMDiffOn.mul
   · apply contMDiffOn_const.mul
     apply Real.contDiff_exp.contMDiff.comp_contMDiffOn
-    exact ((contMDiffOn_branchEnergy B).mono inter_subset_left).neg.div_const (2 * t)
+    exact ((Comparison.Volume.contMDiffOn_branchEnergy B).mono inter_subset_left).neg.div_const (2 * t)
   · intro q hq
     exact ContMDiffWithinAt.sum fun k _ => contMDiffWithinAt_const.mul
       (B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k q hq)
 
 private theorem laplacian_gaussian_mul
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom)
     {f : M → ℝ} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f q) (c : ℝ) {t : ℝ} (ht : t ≠ 0) :
     laplacian (leviCivitaConnection g) g (fun y => c * (Real.exp (-branchEnergy g B y / (2 * t)) * f y)) q =
@@ -340,7 +340,7 @@ private theorem laplacian_gaussian_mul
             laplacian (leviCivitaConnection g) g (branchEnergy g B) q / (2 * t)) * f q) := by
   let b : ℝ := -(2 * t)⁻¹
   have he : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (branchEnergy g B) q :=
-    ((contMDiffOn_branchEnergy B q hq).contMDiffAt
+    ((Comparison.Volume.contMDiffOn_branchEnergy B q hq).contMDiffAt
       (B.hom.open_target.mem_nhds hq)).of_le ENat.LEInfty.out
   have hb : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => b * branchEnergy g B y) q :=
     contMDiffAt_const.mul he
@@ -373,7 +373,7 @@ private theorem heatParametrix_residual_scalar
   ring
 
 theorem heatParametrix_residual
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     (N : ℕ) {q : M} (hq : q ∈ B.dom ∩ B.inv ⁻¹' U) {t : ℝ} (ht : 0 < t) :
@@ -399,7 +399,7 @@ theorem heatParametrix_residual
     ((B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k q hq).contMDiffAt
       (hV.mem_nhds hq)).of_le ENat.LEInfty.out
   have he : ContMDiffAt I 𝓘(ℝ, ℝ) 2 e q :=
-    ((contMDiffOn_branchEnergy B q hq.1).contMDiffAt
+    ((Comparison.Volume.contMDiffOn_branchEnergy B q hq.1).contMDiffAt
       (B.hom.open_target.mem_nhds hq.1)).of_le ENat.LEInfty.out
   have hF (k : ℕ) : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (F k t) q :=
     ((contMDiffAt_const.mul (Real.contDiff_exp.contMDiff.contMDiffAt.comp q
@@ -421,16 +421,16 @@ theorem heatParametrix_residual
   have htransport (k : ℕ) : R k + ((k : ℝ) +
       (laplacian (leviCivitaConnection g) g e q - d) / 2) * a k q =
       match k with | 0 => 0 | j + 1 => L j := by
-    have hqexp : expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q) = q :=
+    have hqexp : Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q) = q :=
       B.right_inv hq.1
     have hk : MDifferentiableAt I 𝓘(ℝ, ℝ) (a k)
-        (expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q)) := by
+        (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q)) := by
       rw [hqexp]
       exact (ha k).mdifferentiableAt (by norm_num)
     have hd := hasDerivAt_comp_intrinsicGeodesic B
       (u := (show TangentSpace I p from B.inv q)) (B.hom.map_target hq.1) hk
     have h := B.heatParametrixCoefficientInCoordinates_transport hU hstar hsub k hq.2
-    change deriv (fun s => a k (intrinsicGeodesic g hEnorm p
+    change deriv (fun s => a k (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p
       (show TangentSpace I p from B.inv q) s)) 1 + _ = _ at h
     rw [hd.deriv, hqexp] at h
     rw [g.symm q (gradientFun g (a k) q) (gradientFun g e q)] at h
@@ -481,4 +481,4 @@ theorem heatParametrix_residual
   dsimp only [c, d, e, L, a]
   simp only [mul_neg, neg_mul, mul_assoc]
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch

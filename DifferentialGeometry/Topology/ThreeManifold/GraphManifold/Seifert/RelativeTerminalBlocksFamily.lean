@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 abbrev RelativeCentre :=
@@ -23,7 +23,7 @@ instance relativeCentreFintype : Fintype σ.RelativeCentre := by
   classical
   exact Subtype.fintype _
 
-abbrev relativeFamilyData (ht : σ.IsTerminal) (c : σ.RelativeCentre) : SeifertData :=
+abbrev relativeFamilyData (ht : σ.IsTerminal) (c : σ.RelativeCentre) : Seifert.Data.SeifertData :=
   σ.relativeCentreData ht c.val c.property.1 c.property.2.1
 
 theorem relativeFamilyData_good (ht : σ.IsTerminal) (c : σ.RelativeCentre) :
@@ -181,4 +181,4 @@ theorem solidLeftFlip_outside_family_not_one
   obtain ⟨c, hc⟩ := σ.solidLeftFlip_solid_in_family hInc ht hp i hi hk
   exact houtside c hc
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

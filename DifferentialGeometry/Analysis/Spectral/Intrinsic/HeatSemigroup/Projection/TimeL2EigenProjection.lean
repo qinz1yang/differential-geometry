@@ -188,7 +188,6 @@ end DifferentialGeometry.Analysis
 end
 end
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -200,7 +199,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -215,19 +213,19 @@ variable (g : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_finiteEigenComboHs_self_le (σ : ℝ)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F W.coeff σ‖ ≤ ‖W‖ := by
   classical
   have hle_sq :
       ‖finiteEigenComboHs (I := I) (M := M) g F W.coeff σ‖ ^ 2 ≤ ‖W‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)
         (finiteEigenComboHs (I := I) (M := M) g F W.coeff σ),
-      TensorHs.norm_sq_eq_tsum (I := I) (M := M) W]
+      Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) W]
     refine Summable.tsum_le_tsum (fun i => ?_)
       (finiteEigenComboHs (I := I) (M := M) g F W.coeff σ).weighted_summable
       W.weighted_summable
-    refine mul_le_mul_of_nonneg_left ?_ (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+    refine mul_le_mul_of_nonneg_left ?_ (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
     simp only [finiteEigenComboHs_coeff]
     split_ifs with hi
     · exact le_refl _
@@ -239,27 +237,27 @@ lemma norm_finiteEigenComboHs_self_le (σ : ℝ)
     _ = ‖W‖ := Real.sqrt_sq (norm_nonneg _)
 
 def spatialEigenProjectionLinearMap (σ : ℝ) (N : ℕ) :
-    TensorHs (I := I) (M := M) g 0 2 σ →ₗ[ℝ] TensorHs (I := I) (M := M) g 0 2 σ where
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →ₗ[ℝ] Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ where
   toFun W :=
     finiteEigenComboHs (I := I) (M := M) g (eigenIdxFinset (I := I) (M := M) g N) W.coeff σ
   map_add' W₁ W₂ := by
-    refine TensorHs.ext (funext fun i => ?_)
-    simp only [TensorHs.add_coeff, finiteEigenComboHs_coeff]
+    refine Tensor.SobolevScale.TensorHs.ext (funext fun i => ?_)
+    simp only [Tensor.SobolevScale.TensorHs.add_coeff, finiteEigenComboHs_coeff]
     by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N <;> simp [hi]
   map_smul' c W := by
-    refine TensorHs.ext (funext fun i => ?_)
-    simp only [TensorHs.smul_coeff, finiteEigenComboHs_coeff, RingHom.id_apply]
+    refine Tensor.SobolevScale.TensorHs.ext (funext fun i => ?_)
+    simp only [Tensor.SobolevScale.TensorHs.smul_coeff, finiteEigenComboHs_coeff, RingHom.id_apply]
     by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N <;> simp [hi]
 
 def spatialEigenProj (σ : ℝ) (N : ℕ) :
-    TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ] TensorHs (I := I) (M := M) g 0 2 σ :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ] Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ :=
   LinearMap.mkContinuous (spatialEigenProjectionLinearMap (I := I) (M := M) g σ N) 1 (fun W => by
     rw [one_mul]
     exact norm_finiteEigenComboHs_self_le (I := I) (M := M) g σ
       (eigenIdxFinset (I := I) (M := M) g N) W)
 
 omit [BoundarylessManifold I M] in
-@[simp] lemma spatialEigenProj_apply (σ : ℝ) (N : ℕ) (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+@[simp] lemma spatialEigenProj_apply (σ : ℝ) (N : ℕ) (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
     spatialEigenProj (I := I) (M := M) g σ N W =
       finiteEigenComboHs (I := I) (M := M) g (eigenIdxFinset (I := I) (M := M) g N) W.coeff σ :=
   rfl
@@ -267,16 +265,16 @@ omit [BoundarylessManifold I M] in
 open scoped Classical in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHsHilbertBasis_coeff (σ : ℝ)
-    (i j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j).coeff i =
-      if i = j then (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ else 0 := by
-  have h := tensorHsHilbertBasis_repr_apply_apply (I := I) (M := M)
+    (i j : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    ((Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j).coeff i =
+      if i = j then (Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ else 0 := by
+  have h := Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply (I := I) (M := M)
     (g := g) (r := 0) (s := 2) σ
-    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j) i
+    ((Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j) i
   rw [HilbertBasis.repr_self, lp.single_apply, Pi.single_apply] at h
-  have hw (k : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) k σ) ≠ 0 :=
-    (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) k σ)).ne'
+  have hw (k : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) k σ) ≠ 0 :=
+    (Real.sqrt_pos.2 (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) k σ)).ne'
   by_cases hij : i = j
   · subst j
     rw [ite_eq_left rfl] at h
@@ -288,10 +286,10 @@ private lemma tensorHsHilbertBasis_coeff (σ : ℝ)
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHs_sum_coeff (σ : ℝ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
-    (v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → TensorHs (I := I) (M := M) g 0 2 σ)
-    (j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (v : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
+    (j : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (∑ i ∈ S, c i • v i).coeff j = ∑ i ∈ S, c i * (v i).coeff j := by
   classical
   induction S using Finset.induction with
@@ -300,22 +298,22 @@ private lemma tensorHs_sum_coeff (σ : ℝ)
       rw [Finset.sum_insert ha, Finset.sum_insert ha]
       change (c a • v a).coeff j + (∑ i ∈ s, c i • v i).coeff j =
         c a * (v a).coeff j + ∑ i ∈ s, c i * (v i).coeff j
-      rw [TensorHs.smul_coeff, ih]
+      rw [Tensor.SobolevScale.TensorHs.smul_coeff, ih]
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHsHilbertBasis_inner (σ : ℝ)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
-    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
-    inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W =
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * W.coeff i := by
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2)
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
+    inner ℝ (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W =
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * W.coeff i := by
   classical
-  rw [TensorHs.inner_def]
+  rw [Tensor.SobolevScale.TensorHs.inner_def]
   rw [tsum_eq_single i]
   · rw [tensorHsHilbertBasis_coeff, ite_eq_left rfl]
-    have hw : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
-      (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
+    have hw : Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
+      (Real.sqrt_pos.2 (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
     field_simp [hw]
-    rw [Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
+    rw [Real.sq_sqrt (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
   · intro k hk
     rw [tensorHsHilbertBasis_coeff, ite_eq_right hk]
     simp
@@ -323,23 +321,23 @@ private lemma tensorHsHilbertBasis_inner (σ : ℝ)
 open scoped Classical in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma finsetProjection_tensorHs_coeff (σ : ℝ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (W : TensorHs (I := I) (M := M) g 0 2 σ)
-    (j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection S W).coeff j =
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
+    (j : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    ((Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection S W).coeff j =
       if j ∈ S then W.coeff j else 0 := by
   classical
   rw [HilbertBasis.finsetProjection_apply, tensorHs_sum_coeff]
-  have hterm (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
-      inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W *
-          (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i).coeff j =
+  have hterm (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
+      inner ℝ (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W *
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i).coeff j =
         if j = i then W.coeff j else 0 := by
     rw [tensorHsHilbertBasis_inner, tensorHsHilbertBasis_coeff]
     by_cases hji : j = i
     · subst i
       rw [ite_eq_left rfl]
-      have hw : Real.sqrt (tensorSobolevWeight (I := I) (M := M) j σ) ≠ 0 :=
-        (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) j σ)).ne'
+      have hw : Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) j σ) ≠ 0 :=
+        (Real.sqrt_pos.2 (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) j σ)).ne'
       field_simp [hw]
       simp
     · rw [ite_eq_right hji, ite_eq_right hji]
@@ -350,7 +348,7 @@ private lemma finsetProjection_tensorHs_coeff (σ : ℝ)
 omit [BoundarylessManifold I M] in
 theorem spatialEigenProj_eq_finsetProjection (σ : ℝ) (N : ℕ) :
     spatialEigenProj (I := I) (M := M) g σ N =
-      (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection
         (eigenIdxFinset (I := I) (M := M) g N) := by
   ext W i
   rw [spatialEigenProj_apply, finiteEigenComboHs_coeff,
@@ -364,14 +362,14 @@ lemma norm_spatialEigenProj_le_one (σ : ℝ) (N : ℕ) :
 
 omit [BoundarylessManifold I M] in
 lemma norm_spatialEigenProj_apply_le (σ : ℝ) (N : ℕ)
-    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
     ‖spatialEigenProj (I := I) (M := M) g σ N W‖ ≤ ‖W‖ := by
   rw [spatialEigenProj_apply]
   exact norm_finiteEigenComboHs_self_le (I := I) (M := M) g σ
     (eigenIdxFinset (I := I) (M := M) g N) W
 
 omit [BoundarylessManifold I M] in
-lemma spatialEigenProj_tendsto (σ : ℝ) (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+lemma spatialEigenProj_tendsto (σ : ℝ) (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
     Tendsto (fun N => spatialEigenProj (I := I) (M := M) g σ N W) atTop (𝓝 W) := by
   simp only [spatialEigenProj_eq_finsetProjection]
   exact HilbertBasis.tendsto_finsetProjection
@@ -379,8 +377,8 @@ lemma spatialEigenProj_tendsto (σ : ℝ) (W : TensorHs (I := I) (M := M) g 0 2 
     (exists_mem_eigenIdxFinset (I := I) (M := M) g) W
 
 def timeL2EigenProj (σ T : ℝ) (N : ℕ) :
-    timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T →L[ℝ]
-      timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T :=
+    timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T →L[ℝ]
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T :=
   (spatialEigenProj (I := I) (M := M) g σ N).compLpL 2 (timeMeasure T)
 
 omit [BoundarylessManifold I M] in
@@ -390,7 +388,7 @@ lemma norm_timeL2EigenProj_le_one (σ T : ℝ) (N : ℕ) :
   exact ContinuousLinearMap.norm_compLpL_le (spatialEigenProj (I := I) (M := M) g σ N)
 
 omit [BoundarylessManifold I M] in
-lemma timeL2EigenProj_tendsto (σ T : ℝ) (x : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T) :
+lemma timeL2EigenProj_tendsto (σ T : ℝ) (x : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T) :
     Tendsto (fun N => timeL2EigenProj (I := I) (M := M) g σ T N x) atTop (𝓝 x) := by
   classical
   have hcoeFn : ∀ N, ⇑(timeL2EigenProj (I := I) (M := M) g σ T N x - x)
@@ -460,8 +458,8 @@ lemma timeL2EigenProj_tendsto (σ T : ℝ) (x : timeL2 (TensorHs (I := I) (M := 
 
 omit [BoundarylessManifold I M] in
 theorem exists_timeL2EigenProjection (σ T : ℝ) :
-    ∃ P : ℕ → (timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T →L[ℝ]
-        timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T),
+    ∃ P : ℕ → (timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T →L[ℝ]
+        timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T),
       (∀ N, ‖P N‖ ≤ 1) ∧ (∀ x, Tendsto (fun N => P N x) atTop (𝓝 x)) :=
   ⟨timeL2EigenProj (I := I) (M := M) g σ T,
     fun N => norm_timeL2EigenProj_le_one (I := I) (M := M) g σ T N,

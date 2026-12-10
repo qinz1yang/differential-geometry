@@ -6,32 +6,30 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (coframeS fiberNormSqComponent fiberNormSqSummand
-  riemannianFiberNormSq riemannianFiberNormSq_eq_sum_componentRS_sq riemannianFiberNormSq_nonneg
-  riemannianFiberNormSq_sum_le_card_mul tensorS_coframe_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS riemannianFiberNormSq_eq_sum_componentRS_sq tensorS_coframe_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Calculus.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace Geometry.Connection.OperatorField
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -76,8 +74,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem operatorFieldApplication_castCcTensorRank {a a' b b' : ℕ} (g : SmoothRiemannianMetric I M)
     (ha : a = a') (hb : b = b')
     (Φ : SmoothCcTensor g a b) (V : SmoothCcTensor g 0 a) :
-    castCcTensorRank (g := g) 0 hb (operatorFieldApply (I := I) (M := M) (g := g) a b Φ V) =
-      operatorFieldApply (I := I) (M := M) (g := g) a' b'
+    castCcTensorRank (g := g) 0 hb (Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) a b Φ V) =
+      Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) a' b'
         (castCcTensorSourceRank g b' ha (castCcTensorRank (g := g) a hb Φ))
         (castCcTensorRank (g := g) 0 ha V) := by
   subst ha; subst hb; rfl
@@ -93,7 +91,7 @@ theorem iteratedCovGrad_covGrad_comm_heq (g : SmoothRiemannianMetric I M) (r s m
   | succ k ih =>
       rw [iteratedCovGrad_succ (g := g) (r := r) (s := s + 1) (j := k) (covGrad g r s X)]
       rw [iteratedCovGrad_succ (g := g) (r := r) (s := s) (j := k + 1) X]
-      exact covGrad_heq_congr_db g r (by omega : (s + 1) + k = s + (k + 1)) ih
+      exact Analysis.Calculus.CovariantDerivative.covGrad_heq_congr_db g r (by omega : (s + 1) + k = s + (k + 1)) ih
 
 def IsIteratedCovGradNormalForm (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
@@ -102,7 +100,7 @@ def IsIteratedCovGradNormalForm (g : SmoothRiemannianMetric I M)
     ∀ W : SmoothCcTensor g 0 r,
       op p r W =
         ∑ k ∈ Finset.range (p + 1),
-          operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
+          Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
             (iteratedCovGrad g 0 r k W)
 
 def ccOperatorFieldCompPointwise (g : SmoothRiemannianMetric I M) (a b c : ℕ)
@@ -159,26 +157,26 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [CompleteSpace E] in
 theorem operatorFieldComposition_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) :
-    ccOperatorFieldComp (I := I) (M := M) g 0 r s Φ W = operatorFieldApply (I := I) (M := M) g r s Φ
+    ccOperatorFieldComp (I := I) (M := M) g 0 r s Φ W = Defs.Spectral.operatorFieldApply (I := I) (M := M) g r s Φ
       W := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldComposition_toSection, operatorFieldApplication_toSection]
+  rw [operatorFieldComposition_toSection, Defs.Spectral.operatorFieldApplication_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
     [CompleteSpace E] in
 theorem operatorFieldApply_assoc (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) (C : SmoothCcTensor g a b)
     (W : SmoothCcTensor g 0 a) :
-    operatorFieldApply (I := I) (M := M) g b c Φ
-        (operatorFieldApply (I := I) (M := M) g a b C W) =
-      operatorFieldApply (I := I) (M := M) g a c
+    Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ
+        (Defs.Spectral.operatorFieldApply (I := I) (M := M) g a b C W) =
+      Defs.Spectral.operatorFieldApply (I := I) (M := M) g a c
         (ccOperatorFieldComp (I := I) (M := M) g a b c Φ C) W := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldApplication_toSection, operatorFieldApplication_toSection, operatorFieldApplication_toSection, operatorFieldComposition_toSection,
+  rw [Defs.Spectral.operatorFieldApplication_toSection, Defs.Spectral.operatorFieldApplication_toSection, Defs.Spectral.operatorFieldApplication_toSection, operatorFieldComposition_toSection,
     ContinuousLinearMap.comp_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
@@ -313,21 +311,21 @@ theorem operatorFieldComposition_slotExtend_apply
     (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (A : SmoothCcTensor g b c) (B : SmoothCcTensor g a b) :
     ccOperatorFieldComp (I := I) (M := M) g (a + 1) (b + 1) (c + 1)
-        (slotExtend (I := I) (M := M) g b c A)
-        (slotExtend (I := I) (M := M) g a b B) =
-      slotExtend (I := I) (M := M) g a c
+        (Defs.Spectral.slotExtend (I := I) (M := M) g b c A)
+        (Defs.Spectral.slotExtend (I := I) (M := M) g a b B) =
+      Defs.Spectral.slotExtend (I := I) (M := M) g a c
         (ccOperatorFieldComp (I := I) (M := M) g a b c A B) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldComposition_toSection, slotExtend_toSection, slotExtend_toSection,
-    slotExtend_toSection, operatorFieldComposition_toSection]
+  rw [operatorFieldComposition_toSection, Defs.Spectral.slotExtend_toSection, Defs.Spectral.slotExtend_toSection,
+    Defs.Spectral.slotExtend_toSection, operatorFieldComposition_toSection]
   apply ContinuousLinearMap.ext
   intro D
   rw [ContinuousLinearMap.comp_apply]
-  rw [DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtendFib_apply,
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtendFib_apply,
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtendFib_apply]
   rw [ContinuousLinearEquiv.apply_symm_apply]
   rw [ContinuousLinearMap.comp_assoc]
 
@@ -359,10 +357,10 @@ theorem tensorCovDerivAt_operatorFieldComposition_eq (g : SmoothRiemannianMetric
         TotalSpace (Tensor0SModel b ℝ E →L[ℝ] Tensor0SModel c ℝ E)
           (fun z : M => Tensor0SSpace b I z →L[ℝ] Tensor0SSpace c I z))) x :=
     Φ.toSection.contMDiff.mdifferentiableAt (by simp)
-  have h := HomConnectionGen.homBundleCovariantDerivativeGen_comp
-    (cov₁ := Tensor0SNabla.tensor0SCovariantDerivative I M a cov)
-    (cov₂ := Tensor0SNabla.tensor0SCovariantDerivative I M b cov)
-    (cov₃ := Tensor0SNabla.tensor0SCovariantDerivative I M c cov)
+  have h := HomBundle.homBundleCovariantDerivativeGen_comp
+    (cov₁ := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M a cov)
+    (cov₂ := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M b cov)
+    (cov₃ := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M c cov)
     (φ := fun y : M => W.toSection y)
     (ψ := fun y : M => Φ.toSection y) hφ hψ
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
@@ -377,7 +375,7 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
     covGrad (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) =
       ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ) W +
         ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g b c Φ)
+          (Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
           (covGrad (I := I) (M := M) g a b W) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -385,12 +383,12 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
   rw [show ((ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ)
     W +
         ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g b c Φ)
+          (Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
           (covGrad (I := I) (M := M) g a b W)).toSection x) =
       (ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ)
         W).toSection x +
         (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g b c Φ)
+          (Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
           (covGrad (I := I) (M := M) g a b W)).toSection x from rfl]
   apply ContinuousLinearMap.ext
   intro d
@@ -408,7 +406,7 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
   have hT2val : Tensor0SSpace.toModel
         ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (c + 1) I x from
           (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g b c Φ)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
             (covGrad (I := I) (M := M) g a b W)).toSection x) d) v =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
@@ -416,15 +414,15 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
             tensorCovDerivAt (I := I) (M := M) g a b W x (v 0)) d))
         (Matrix.vecTail v) := by
     rw [operatorFieldComposition_toSection (I := I) (M := M) g a (b + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g b c Φ)
+      (Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
         (covGrad (I := I) (M := M) g a b W) x, ContinuousLinearMap.comp_apply,
-      slotExtend_toSection (I := I) (M := M) g b c Φ x]
+      Defs.Spectral.slotExtend_toSection (I := I) (M := M) g b c Φ x]
     rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
-    rw [slotExtendFib_apply_eval (I := I) (M := M) b c x
+    rw [Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) b c x
       (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
       ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (b + 1) I x from
         (covGrad (I := I) (M := M) g a b W).toSection x) d) (v 0) (Matrix.vecTail v)]
-    rw [tensor0SCurry_covGrad_apply (I := I) (M := M) g a b W x d (v 0)]
+    rw [Calculus.tensor0SCurry_covGrad_apply (I := I) (M := M) g a b W x d (v 0)]
     simp only [Fin.cons_zero, Matrix.vecTail]
     rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
       funext (fun j => by simp [Fin.cons_succ])]
@@ -660,7 +658,7 @@ theorem covGrad_normalFormRS_sum (g : SmoothRiemannianMetric I M) (r p rr : ℕ)
         (ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + (p + 1))
             (covGrad (I := I) (M := M) g (rr + k) (rr + p) (Ψ k)) (iteratedCovGrad g r rr k W) +
           ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
-            (slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψ k))
+            (Defs.Spectral.slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψ k))
             (iteratedCovGrad g r rr (k + 1) W)) := by
   rw [covGrad_finset_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -703,7 +701,7 @@ theorem normalFormRS_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
   obtain ⟨Ψr, hΨr⟩ := hp rr
   obtain ⟨Ψr1, hΨr1⟩ := hp (rr + 1)
   set Tk : (k : ℕ) → SmoothCcTensor g (rr + (k + 1)) (rr + (p + 1)) := fun k =>
-    slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k) -
+    Defs.Spectral.slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k) -
       castCcTensorSourceRank g (rr + (p + 1)) (by omega : (rr + 1) + k = rr + (k + 1))
         (castCcTensorRank g ((rr + 1) + k) (by omega : (rr + 1) + p = rr + (p + 1)) (Ψr1 k))
     with hTk_def
@@ -763,7 +761,7 @@ theorem normalFormRS_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
           (iteratedCovGrad g r rr (k + 1) W)) =
       (∑ k ∈ Finset.range (p + 1),
         ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
-          (slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k))
+          (Defs.Spectral.slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k))
           (iteratedCovGrad g r rr (k + 1) W)) -
       (∑ k ∈ Finset.range (p + 1),
         ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
@@ -827,13 +825,13 @@ theorem covGrad_normalForm_sum (g : SmoothRiemannianMetric I M) (p r : ℕ)
     (Ψ : (k : ℕ) → SmoothCcTensor g (r + k) (r + p)) (W : SmoothCcTensor g 0 r) :
     covGrad (I := I) (M := M) g 0 (r + p)
         (∑ k ∈ Finset.range (p + 1),
-          operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
+          Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
             (iteratedCovGrad g 0 r k W)) =
       ∑ k ∈ Finset.range (p + 1),
-        (operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + (p + 1))
+        (Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + (p + 1))
             (covGrad (I := I) (M := M) g (r + k) (r + p) (Ψ k)) (iteratedCovGrad g 0 r k W) +
-          operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-            (slotExtend (I := I) (M := M) g (r + k) (r + p) (Ψ k))
+          Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
+            (Defs.Spectral.slotExtend (I := I) (M := M) g (r + k) (r + p) (Ψ k))
             (iteratedCovGrad g 0 r (k + 1) W)) := by
   simpa [operatorFieldComposition_zero_eq_operatorFieldApply] using
     covGrad_normalFormRS_sum (I := I) (M := M) (g := g) 0 p r Ψ W
@@ -843,9 +841,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem operatorFieldApplication_iteratedCovGrad_succ_of_covGrad (g : SmoothRiemannianMetric I M) (p r k : ℕ)
     (Ψ : SmoothCcTensor g ((r + 1) + k) ((r + 1) + p)) (W : SmoothCcTensor g 0 r) :
     castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-        (operatorFieldApply (I := I) (M := M) (g := g) ((r + 1) + k) ((r + 1) + p) Ψ
+        (Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) ((r + 1) + k) ((r + 1) + p) Ψ
           (iteratedCovGrad g 0 (r + 1) k (covGrad g 0 r W))) =
-      operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
+      Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
         (castCcTensorSourceRank g (r + (p + 1)) (by omega : (r + 1) + k = r + (k + 1))
           (castCcTensorRank (g := g) ((r + 1) + k) (by omega : (r + 1) + p = r + (p + 1)) Ψ))
         (iteratedCovGrad g 0 r (k + 1) W) := by
@@ -872,7 +870,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem normalForm_zero (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
     (r : ℕ) (Φ₀ : SmoothCcTensor g (r + 0) (r + 0))
-    (hbase : ∀ W : SmoothCcTensor g 0 r, op 0 r W = operatorFieldApply (I := I) (M := M) (g := g)
+    (hbase : ∀ W : SmoothCcTensor g 0 r, op 0 r W = Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g)
       (r + 0) (r + 0) Φ₀ W) :
     IsIteratedCovGradNormalForm (I := I) (M := M) g op 0 r := by
   refine (normalFormRS_zero_iff (I := I) (M := M) g op 0 r).mp ?_
@@ -890,15 +888,15 @@ theorem normalForm_of_base (g : SmoothRiemannianMetric I M)
             (op p (r + 1) (covGrad g 0 r W)))
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0))
     (hbase : ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),
-      op 0 r W = operatorFieldApply (I := I) (M := M) (g := g) (r + 0) (r + 0) (Φ₀ r) W)
+      op 0 r W = Defs.Spectral.operatorFieldApply (I := I) (M := M) (g := g) (r + 0) (r + 0) (Φ₀ r) W)
     (p : ℕ) : ∀ r : ℕ, IsIteratedCovGradNormalForm (I := I) (M := M) g op p r := by
   intro r
   refine (normalFormRS_zero_iff (I := I) (M := M) g op p r).mp ?_
   exact normalFormRS_of_base (I := I) (M := M) (g := g) 0 op covGrad_op Φ₀
     (fun rr W => by rw [hbase rr W, ← operatorFieldComposition_zero_eq_operatorFieldApply]) p r
 
-end Spectral
-end Analysis
+
+end Geometry.Connection.OperatorField
 end DifferentialGeometry
 
 namespace DifferentialGeometry
@@ -906,13 +904,10 @@ namespace Geometry
 namespace Connection
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -925,7 +920,7 @@ variable [CompleteSpace E]
 abbrev IsOperatorNormalForm (g : SmoothRiemannianMetric I M) (r : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (p rr : ℕ) : Prop :=
-  NormalFormRS (I := I) (M := M) g r op p rr
+  OperatorField.NormalFormRS (I := I) (M := M) g r op p rr
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -942,7 +937,7 @@ theorem exists_jet_bound_of_isOperatorNormalForm (g : SmoothRiemannianMetric I M
   classical
   obtain ⟨Ψ, hΨ⟩ := hNF
   choose C hC_nn hC using fun k =>
-    exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+    OperatorField.exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
   refine ⟨(p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), C k,
     mul_nonneg (by positivity) (Finset.sum_nonneg fun k _ => hC_nn k), fun W x => ?_⟩
   set a : ℕ → ℝ := fun k => riemannianFiberNormSq (I := I) (M := M) g r (rr + k) x
@@ -952,12 +947,12 @@ theorem exists_jet_bound_of_isOperatorNormalForm (g : SmoothRiemannianMetric I M
   rw [hΨ W, SmoothCcTensor.toSection_sum_apply]
   refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g r (rr + p) x
     (Finset.range (p + 1))
-    (fun k => (ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+    (fun k => (OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
       (iteratedCovGrad g r rr k W)).toSection x)) ?_
   rw [Finset.card_range]
   have hsummand : ∀ k ∈ Finset.range (p + 1),
       riemannianFiberNormSq (I := I) (M := M) g r (rr + p) x
-          ((ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+          ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
             (iteratedCovGrad g r rr k W)).toSection x) ≤ C k * a k := fun k _ => hC k _ x
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hsummand) (by positivity)) ?_
   have hCa_le : (∑ k ∈ Finset.range (p + 1), C k * a k) ≤
@@ -978,7 +973,7 @@ theorem exists_normalForm_and_jetBound (g : SmoothRiemannianMetric I M) (r : ℕ
     (A₀ : ∀ rr : ℕ, SmoothCcTensor g (rr + 0) (rr + 0))
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (hbase : ∀ (rr : ℕ) (W : SmoothCcTensor g r rr),
-      op 0 rr W = ccOperatorFieldComp (I := I) (M := M) g r (rr + 0) (rr + 0) (A₀ rr) W)
+      op 0 rr W = OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (rr + 0) (rr + 0) (A₀ rr) W)
     (hrec : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
       covGrad (I := I) (M := M) g r (rr + p) (op p rr W) =
         op (p + 1) rr W +
@@ -992,25 +987,22 @@ theorem exists_normalForm_and_jetBound (g : SmoothRiemannianMetric I M) (r : ℕ
               riemannianFiberNormSq (I := I) (M := M) g r (rr + k) x
                 ((iteratedCovGrad g r rr k W).toSection x) := by
   constructor
-  · exact normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase
+  · exact OperatorField.normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase
   · intro p rr
     exact exists_jet_bound_of_isOperatorNormalForm (I := I) (M := M) g r op p rr
-      (normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase p rr)
+      (OperatorField.normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase p rr)
 
 end Connection
 end Geometry
 end DifferentialGeometry
 
 namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace Geometry.Connection.OperatorField
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1047,8 +1039,8 @@ theorem exists_jet_bound_of_normalForm (g : SmoothRiemannianMetric I M)
   exact exists_jet_bound_of_isOperatorNormalForm (I := I) (M := M) g 0 op p r
     ((normalFormRS_zero_iff (I := I) (M := M) g op p r).mpr hNF)
 
-end Spectral
-end Analysis
+
+end Geometry.Connection.OperatorField
 end DifferentialGeometry
 
 end

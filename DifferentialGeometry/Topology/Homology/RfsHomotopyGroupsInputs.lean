@@ -9,7 +9,7 @@ noncomputable section
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology noncompactPoincareDualityTwoOne

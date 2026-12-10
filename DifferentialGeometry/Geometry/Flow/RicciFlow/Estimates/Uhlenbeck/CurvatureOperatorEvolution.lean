@@ -17,7 +17,6 @@ open Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
@@ -34,7 +33,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
 private theorem riemann_pullback_contMDiff
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι x).toContinuousLinearMap)) :
@@ -64,7 +63,7 @@ private theorem tensor_evolution_const_smul
   module
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -72,7 +71,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     (hmetric : ∀ x v w, (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
     (x : M) (hdim : Module.finrank ℝ (V x) = 3)
     (hRm : HasDerivWithinAt (fun s => S.rm04 s x)
-      (roughLap0SField (S.metric t) (S.rm04 t) x -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
         ricciDrift (S.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
@@ -157,7 +156,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     exact tensor_evolution_const_smul _ _
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -197,7 +196,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureEndomorphism_evolution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hdim : Module.finrank ℝ F = 3)
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
     (hJD : J ⊆ D.regular) (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -252,7 +251,7 @@ theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureEndomorphism_evol
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (fun v => hderiv x v t ht)
 
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -260,7 +259,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
     (hmetric : ∀ x v w, (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
     (x : M) (hdim : Module.finrank ℝ (V x) = 3)
     (hRm : HasDerivWithinAt (fun s => S.rm04 s x)
-      (roughLap0SField (S.metric t) (S.rm04 t) x -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
         ricciDrift (S.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
@@ -327,7 +326,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
     (S.metric t) T hT t (riemann_pullback_contMDiff S t (ι t) hι) x J h
 
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -367,7 +366,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_ricci_o
     (riemann_tensor_hasDerivAt_of_solution S hS t x).hasDerivWithinAt hode
 
 theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureSelfAdjoint_evolution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hdim : Module.finrank ℝ F = 3)
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
     (hJD : J ⊆ D.regular) (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)

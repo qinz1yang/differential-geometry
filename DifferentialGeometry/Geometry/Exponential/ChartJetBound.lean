@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeB
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
@@ -13,13 +13,12 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Analysis.Calculus (exists_graph_jet_bound)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -117,4 +116,4 @@ theorem transfer_isotopy_Ck_bound (A : CkAtlas I M) (k : ℕ) :
     nlinarith
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

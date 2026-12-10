@@ -13,27 +13,26 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-      (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
+      (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
       (∀ᶠ n in atTop, t n < (K n).time (j n).succ) →
-    let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
+    let Kh : ℕ → EventData.ObservedHistory.{u} := fun n => (K n).toHistory
     ∀ (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
       (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-      (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory
         ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
         ((K n).toHistory.activeStage_mono (haT n)) (pT n)),
       (∀ᶠ n in atTop, (σ n : ℝ) ≤ t n) →
@@ -47,15 +46,15 @@ theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
       (∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
         (x : ((K n).toHistory.stageAt τ').Carrier),
-        InFixedHamiltonIveyRegion
+        Surgery.Topology.InFixedHamiltonIveyRegion
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ') (a₀ + τ') x) →
-    ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    ∀ (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (q n)),
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q n)),
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) → (∀ᶠ n in atTop, 2 ≤ (q n).modelOrder) →
-      (∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
           (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -81,11 +80,11 @@ theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
         (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -95,7 +94,7 @@ theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
         (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
@@ -112,22 +111,22 @@ theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
   have hdistC := hQC K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime
     (Filter.Eventually.of_forall hR) hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc
     hord hrad hsep hT₀
-  exact ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
+  exact EventData.ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin hdistC
 
 theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-      (K : ℕ → RetainedCoreHistory.{u}) (t : ℕ → ℝ),
+      (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (Fin.last (K n).eventCount) < t n) →
       (∀ᶠ n in atTop, t n < (K n).horizon) →
-    let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
+    let Kh : ℕ → EventData.ObservedHistory.{u} := fun n => (K n).toHistory
     ∀ (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
       (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-      (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory
         ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
         ((K n).toHistory.activeStage_mono (haT n)) (pT n)),
       (∀ᶠ n in atTop, (σ n : ℝ) ≤ t n) →
@@ -141,15 +140,15 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
       (∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
         (x : ((K n).toHistory.stageAt τ').Carrier),
-        InFixedHamiltonIveyRegion
+        Surgery.Topology.InFixedHamiltonIveyRegion
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ') (a₀ + τ') x) →
-    ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    ∀ (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (q n)),
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q n)),
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) → (∀ᶠ n in atTop, 2 ≤ (q n).modelOrder) →
-      (∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
           (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -175,11 +174,11 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
         (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -189,7 +188,7 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
         (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
@@ -203,7 +202,7 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
   intro eps C1' C2' Ctime' K t htl htK Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
+  refine EventData.ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
   obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (htl.and (htK.and (hσt.and
@@ -227,7 +226,8 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
   exact hdistC
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

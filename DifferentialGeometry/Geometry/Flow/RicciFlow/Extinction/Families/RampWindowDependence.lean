@@ -8,11 +8,10 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -20,31 +19,31 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def RampWindowLocalDependence (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda : ℝ) : Prop :=
-  letI : TopologicalSpace (ProductCurve Q) := smoothProductInitialTopology e a
+  letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
   ∀ s : ℝ, a < s → s ≤ b →
     ∀ x : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda,
       ∀ U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
         IsOpen U → x ∈ U →
           ∀ sols : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda →
-              ProductCurve Q,
+              DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
             (∀ p, (sols p).IsSolutionOn B.family.metric lambda (Icc a s)) →
-            (∀ p, ∀ z, ProductCurve.map (sols p) z a = ProductCurve.map (p.1) z a) →
+            (∀ p, ∀ z, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (sols p) z a = DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (p.1) z a) →
             ∃ V : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
               IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
-                ∃ solsV : V → ProductCurve Q,
-                  @Continuous V (ProductCurve Q) inferInstance
-                    (smoothProductCylinderTopology e (Icc a s)) solsV ∧
+                ∃ solsV : V → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+                  @Continuous V (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+                    (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a s)) solsV ∧
                   ∀ p : V, solsV p = sols p.1
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rampWindowLocalDependence_of_forall_not_isRampOn
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda : ℝ)
-    (h : ∀ c : ProductCurve Q, ¬ (c.SmoothOn (I := I) {a} ∧
+    (h : ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q, ¬ (c.SmoothOn (I := I) {a} ∧
       c.IsRampOn B.family.metric lambda {a})) :
     RampWindowLocalDependence (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda := by
   intro s hs hsb x U hU hxU
@@ -56,7 +55,7 @@ theorem rampWindowLocalDependence_zero
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) :
     RampWindowLocalDependence (I := I) (Q := Q) (D := D) (a := a) (b := b) B e 0 :=
   rampWindowLocalDependence_of_forall_not_isRampOn (I := I) (Q := Q) (D := D) (a := a) (b := b)
-    B e 0 fun c hc => ProductCurve.not_isRampOn_zero c B.family.metric hc.2
+    B e 0 fun c hc => DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero c B.family.metric hc.2
 
 omit [SigmaCompactSpace Q] in
 omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
@@ -67,13 +66,13 @@ theorem rampFamilyWindowExtension_of_existence_and_localDependence
     (Dloc : RampWindowLocalDependence (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda)
     (homega : 0 < omega) :
     RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega := by
-  let instInit : TopologicalSpace (ProductCurve Q) := smoothProductInitialTopology e a
+  let instInit : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
   let solK : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda →
-      ProductCurve Q := fun p => Classical.choose (K.exists_solution p.1 p.2.1 p.2.2)
+      DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q := fun p => Classical.choose (K.exists_solution p.1 p.2.1 p.2.2)
   have key : ∀ s : ℝ, a < s → s ≤ b →
       (∀ p, (solK p).IsSolutionOn B.family.metric lambda (Icc a s)) ∧
         (∀ p, (solK p).IsRampOn B.family.metric lambda (Icc a s)) ∧
-        (∀ p, ∀ z, ProductCurve.map (solK p) z a = ProductCurve.map (p.1) z a) := by
+        (∀ p, ∀ z, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (solK p) z a = DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (p.1) z a) := by
     intro s has hsb
     refine ⟨fun p => (Classical.choose_spec (K.exists_solution p.1 p.2.1 p.2.2)).1.mono_Icc
         le_rfl hsb has,
@@ -83,15 +82,15 @@ theorem rampFamilyWindowExtension_of_existence_and_localDependence
   have hseed : ∀ x : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda,
       ∃ U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
         IsOpen U ∧ x ∈ U ∧
-          ∃ sols : U → ProductCurve Q,
-            @Continuous U (ProductCurve Q) inferInstance
-              (smoothProductCylinderTopology e (Icc a (min b (a + omega)))) sols ∧
+          ∃ sols : U → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+            @Continuous U (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+              (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a (min b (a + omega)))) sols ∧
             (∀ p : U, (sols p).IsSolutionOn B.family.metric lambda
               (Icc a (min b (a + omega)))) ∧
             (∀ p : U, (sols p).IsRampOn B.family.metric lambda
               (Icc a (min b (a + omega)))) ∧
-            ∀ p : U, ∀ z, ProductCurve.map (sols p) z a =
-              ProductCurve.map (p.1.1) z a := by
+            ∀ p : U, ∀ z, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (sols p) z a =
+              DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (p.1.1) z a := by
     intro x
     have hlt : a < min b (a + omega) := lt_min B.lt (by linarith)
     have hle : min b (a + omega) ≤ b := min_le_left _ _
@@ -111,22 +110,22 @@ theorem rampFamilyWindowExtension_of_existence_and_localDependence
   have hext : ∀ (T : ℝ), a ≤ T → T < b →
       ∀ x : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda,
       ∀ U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
-        IsOpen U → x ∈ U → ∀ sols : U → ProductCurve Q,
-        @Continuous U (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a T)) sols →
+        IsOpen U → x ∈ U → ∀ sols : U → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+        @Continuous U (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a T)) sols →
         (∀ p : U, (sols p).IsSolutionOn B.family.metric lambda (Icc a T)) →
-        (∀ p : U, ∀ z, ProductCurve.map (sols p) z a = ProductCurve.map (p.1.1) z a) →
+        (∀ p : U, ∀ z, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (sols p) z a = DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (p.1.1) z a) →
         ∃ V : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
           IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
-            ∃ sols' : V → ProductCurve Q,
-              @Continuous V (ProductCurve Q) inferInstance
-                (smoothProductCylinderTopology e (Icc a (min b (T + omega)))) sols' ∧
+            ∃ sols' : V → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+              @Continuous V (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+                (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a (min b (T + omega)))) sols' ∧
               (∀ p : V, (sols' p).IsSolutionOn B.family.metric lambda
                 (Icc a (min b (T + omega)))) ∧
               (∀ p : V, (sols' p).IsRampOn B.family.metric lambda
                 (Icc a (min b (T + omega)))) ∧
-              ∀ p : V, ∀ z, ProductCurve.map (sols' p) z a =
-                ProductCurve.map (p.1.1) z a := by
+              ∀ p : V, ∀ z, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (sols' p) z a =
+                DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map (p.1.1) z a := by
     intro T hTa hTb x U hU hxU sols hcont hsol hinit
     have hlt : a < min b (T + omega) := lt_min B.lt (by linarith)
     have hle : min b (T + omega) ≤ b := min_le_left _ _
@@ -188,8 +187,8 @@ theorem rfs_preparedFamilyFlowData_of_uniformExtension_localUniqueness_localDepe
     (hrampcont : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (huniform : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       RampUniformExtension (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (hlocalUnique : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →

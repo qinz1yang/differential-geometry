@@ -97,13 +97,13 @@ lemma tsupport_chartAtlasPOU_mul_subset_chartAt_source
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) :
     tsupport (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
           u x) ⊆
       (chartAt H α).source :=
   Set.Subset.trans
     (DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_pou_mul_fun_subset (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
 
 omit [IsManifold I ∞ M] in
 lemma chartPushed_chartPullback_apply_of_mem
@@ -118,12 +118,12 @@ lemma chartPushed_chartPullback_apply_of_mem
   unfold chartPushed
   set z : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hz_def
   have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have hz_source : z ∈ (extChartAt I α).source :=
     (extChartAt I α).map_target hsymm_target
   have hz_chartAt_source : z ∈ (chartAt H α).source := by
-    rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
       (I := I) (M := M)] at hz_source
     exact hz_source
   rw [chartPullback_apply_of_mem (I := I) (M := M) α ψ hz_chartAt_source]

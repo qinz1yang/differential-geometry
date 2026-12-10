@@ -7,18 +7,19 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Back
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def ObservedHistory.ExitGuard (Kh : ℕ → ObservedHistory.{u})
+def ExitGuard (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (n : ℕ) (h1 : (Kh n).activeStage (aSeed n) ≤ Fin.last (Kh n).eventCount)
@@ -31,11 +32,11 @@ def ObservedHistory.ExitGuard (Kh : ℕ → ObservedHistory.{u})
           ((Kh n).activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal (L n / Real.sqrt (R n))
 
-def ObservedHistory.lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u})
+def lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (B : ℝ) : Prop :=
   ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -45,7 +46,7 @@ def ObservedHistory.lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u}
     ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
         (Dw / Real.sqrt (R n)),
     ∀ (hjσ : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (σ n))
-      (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+      (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
         hjσ x₁),
     ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ Fin.last (Kh n).eventCount)
       (h2 : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (Tn n))
@@ -64,7 +65,7 @@ def ObservedHistory.lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u}
           (Rad / Real.sqrt (metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w)),
       ∀ s : ℝ, v - B / metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w ≤ s →
         s ≤ v → (Kh n).time (Fin.last (Kh n).eventCount) < s →
-        Topology.ObservedHistory.ExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n h1 h2
+        EventData.ObservedHistory.ExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n h1 h2
           s x →
         ∀ z : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier,
           riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) s) x z <
@@ -75,11 +76,11 @@ def ObservedHistory.lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u}
               C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w
 
 
-def ObservedHistory.hscalW (Kh : ℕ → ObservedHistory.{u})
+def hscalW (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) : Prop :=
   ∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
@@ -101,4 +102,4 @@ def ObservedHistory.hscalW (Kh : ℕ → ObservedHistory.{u})
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n
 
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -15,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped BigOperators
 
 section ComponentAlgebra
@@ -297,9 +297,9 @@ theorem abs_nablaRmReactionInFrame_le
   exact abs_nablaRmReactionDown_le _ _
 
 def NablaRm04NormHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (nablaRmNormSq nablaRmNormLap nabla2RmNormSq reaction : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => nablaRmNormSq s x)
       (nablaRmNormLap (t : Real) x +
@@ -309,20 +309,20 @@ def NablaRm04NormHeatEquationOn
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem nablaRm04NormHeatBoundSharp_of_components
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (nablaRm04 : Real -> M -> Idx -> Idx -> Idx -> Idx -> Idx -> Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaRmNormLap nabla2RmNormSq : Real -> M -> Real)
-    (horth : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (horth : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       InverseMetricOrthonormalAt (M := M) gInv (t : Real) x)
     (h_heat : NablaRm04NormHeatEquationOn
       (D := D) (nablaRm04NormSqInFrame (M := M) nablaRm04 gInv)
       nablaRmNormLap nabla2RmNormSq
       (nablaRmReactionInFrame (I := I) Rm04 nablaRm04 frame)) :
-    ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
       ∃ d : Real,
         HasDerivWithinAt
           (fun s : Real => nablaRm04NormSqInFrame (M := M) nablaRm04 gInv s x)
@@ -351,16 +351,16 @@ theorem nablaRm04NormHeatBoundSharp_of_components
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem nablaRm04NormHeatBoundOn_of_components
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (nablaRm04 : Real -> M -> Idx -> Idx -> Idx -> Idx -> Idx -> Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaRmNormLap nabla2RmNormSq : Real -> M -> Real)
-    (horth : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (horth : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       InverseMetricOrthonormalAt (M := M) gInv (t : Real) x)
-    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D)
       (x : M), 0 ≤ nabla2RmNormSq (t : Real) x)
     (h_heat : NablaRm04NormHeatEquationOn

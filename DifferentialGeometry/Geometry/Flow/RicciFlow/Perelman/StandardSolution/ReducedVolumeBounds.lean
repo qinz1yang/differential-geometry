@@ -24,8 +24,7 @@ noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
@@ -39,10 +38,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem lInjDomain_eq_iUnion_rat_of_down
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ)
     (hdown : ∀ {Z : E} {sigma rho : ℝ},
       (Z, sigma) ∈ lMinDomain S D T x →
@@ -66,7 +65,7 @@ private theorem lInjDomain_eq_iUnion_rat_of_down
     exact ⟨(q.1 : ℝ), (le_max_left tau 0).trans_lt q.2, hq⟩
 
 private theorem lCutDomain_eq_diff
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) :
     lCutDomain S D T x tau =
       {Z : E | (Z, tau) ∈ lMinDomain S D T x} \
@@ -75,13 +74,13 @@ private theorem lCutDomain_eq_diff
   exact mem_lCutDomain S T x tau Z
 
 noncomputable def lCutTime
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (T : ℝ) (x : M) (Z : E) : ℝ≥0∞ :=
   ⨆ sigma : {sigma : ℝ // (Z, sigma) ∈ lMinDomain S D T x},
     ENNReal.ofReal sigma.1
 
 theorem ofReal_lt_lCutTime_iff
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) (Z : E) :
     ENNReal.ofReal tau < lCutTime S D T x Z ↔
       Z ∈ lInjDomain S D T x tau := by
@@ -98,7 +97,7 @@ theorem ofReal_lt_lCutTime_iff
       (lMinDomain_pos S T x Z sigma hmin)).2 hsigma
 
 theorem mem_lCutDomain_iff_lCutTime_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) (Z : E) :
     Z ∈ lCutDomain S D T x tau ↔
       (Z, tau) ∈ lMinDomain S D T x ∧ lCutTime S D T x Z = ENNReal.ofReal tau := by
@@ -120,7 +119,7 @@ section Measurable
 variable [MeasurableSpace E]
 
 private theorem lInjDomain_meas_of_down
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ)
     (hdown : ∀ {Z : E} {sigma rho : ℝ},
       (Z, sigma) ∈ lMinDomain S D T x →
@@ -137,7 +136,7 @@ private theorem lInjDomain_meas_of_down
 end Measurable
 
 private theorem downward_minimality_of_regular_slab_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -160,7 +159,7 @@ private theorem downward_minimality_of_regular_slab_bounds
   exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
 
 theorem measurableSet_lInjDomain_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -172,7 +171,7 @@ theorem measurableSet_lInjDomain_of_rm
     (fun rho _hrho => measurableSet_lMinDomain_slice_of_rm S hS T x hRm rho)
 
 theorem measurableSet_lCutDomain_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -184,7 +183,7 @@ theorem measurableSet_lCutDomain_of_rm
     (measurableSet_lInjDomain_of_rm S hS T x hRm tau)
 
 theorem measurable_lCutTime_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -218,8 +217,7 @@ noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -232,10 +230,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem original_min_terminal_regular
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (Z : TangentSpace I x) {sigma : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x) :
     T ∈ D.regular := by
@@ -247,7 +245,7 @@ private theorem original_min_terminal_regular
   simpa only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), sub_zero] using hclock
 
 theorem lRedLen_sq_lim_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ) (x : M)
     (Z : TangentSpace I x) {sigma : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
@@ -294,7 +292,7 @@ theorem lRedLen_sq_lim_of_rm
   exact (tendsto_lRegularizedAction_div_at_zero S hS T x Z hT).congr' hEq
 
 theorem lRedJac_zero_lim_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ) (x : M)
     (Z : TangentSpace I x) {sigma : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
@@ -421,7 +419,7 @@ theorem lRedJac_zero_lim_of_rm
   exact hdiv
 
 theorem lRedJac_tau_lim_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ) (x : M)
     (Z : TangentSpace I x) {sigma : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
@@ -452,7 +450,7 @@ theorem lRedJac_tau_lim_of_rm
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem lRedJac_le_gauss_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
@@ -486,12 +484,10 @@ noncomputable section
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -507,7 +503,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem lSourceGaussian_tail_eq_spd
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (R : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (R : ℝ) :
     (∫⁻ Z : E in {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
       ENNReal.ofReal (lSourceGaussian S T x Z) ∂modelHaar (E := E)) =
       ∫⁻ y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) in
@@ -592,8 +588,8 @@ theorem lSourceGaussian_tail_eq_spd
         simpa only [e] using hpoint y
 
 theorem lRedJac_src_le_of_rm
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -632,8 +628,8 @@ theorem lRedJac_src_le_of_rm
       ring
 
 theorem lRedJac_tail_le_of_rm
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -664,7 +660,7 @@ theorem lRedJac_tail_le_of_rm
 
 theorem lRedJac_tail_unif_of_rm (eps : ℝ≥0∞) (heps : 0 < eps) :
     ∃ R : ℝ, 0 ≤ R ∧
-      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
         IsSolutionOn (I := I) S D → ∀ (T : ℝ) (x : M),
         (∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
           ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -677,7 +673,7 @@ theorem lRedJac_tail_unif_of_rm (eps : ℝ≥0∞) (heps : 0 < eps) :
   let : Nonempty (Fin (Module.finrank ℝ E)) :=
     ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
   obtain ⟨R, hR, htail⟩ :=
-    gaussianPosDef_uniform_tail (n := Fin (Module.finrank ℝ E)) eps heps
+    Analysis.Integration.Gaussian.gaussianPosDef_uniform_tail (n := Fin (Module.finrank ℝ E)) eps heps
   refine ⟨R, hR, ?_⟩
   intro D S hS T x hRm tau htau
   refine (lRedJac_tail_le_of_rm S hS T x hRm tau R htau).trans ?_
@@ -687,8 +683,8 @@ theorem lRedJac_tail_unif_of_rm (eps : ℝ≥0∞) (heps : 0 < eps) :
 variable [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem redVolume_le_one_of_rm
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,

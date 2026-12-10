@@ -37,7 +37,7 @@ theorem exists_mixedSeamFields_of_regular_levels (W : CompactCarrier.{u}) {m m' 
     (hdisj : Pairwise fun k l => Disjoint (range (param k)) (range (param l)))
     (hdisj' : Pairwise fun j l => Disjoint (range (sparam j)) (range (sparam l)))
     (hcross : ∀ k j, Disjoint (range (param k)) (range (sparam j)))
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (hport : ∀ i k, Disjoint (closure (E.collar i).target) (range (param k)))
     (hport' : ∀ i j, Disjoint (closure (E.collar i).target) (range (sparam j))) :
     ∃ (torusSeam : Fin m → PartialDiffeomorph signedCollarModel W.model

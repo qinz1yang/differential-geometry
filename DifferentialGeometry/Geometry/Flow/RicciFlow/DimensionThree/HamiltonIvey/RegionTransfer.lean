@@ -18,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,7 +31,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorRegionPropagationOn_of_fiberRegion_mem
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -106,7 +105,7 @@ theorem curvatureOperatorRegionPropagationOn_of_fiberRegion_mem
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -131,7 +130,7 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
     Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.metric 0) x hdim)
   have hbregion : curvatureOperatorMatrixAt (I := I) x b A ∈
       hamiltonIveyConvexMatrixRegion K 0 :=
-    curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
+    DifferentialGeometry.Geometry.Metric.Family.curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
       (I := I) (M := M) S hK b hb hinit
   have hC : ∀ O : Matrix (Fin 3) (Fin 3) Real,
       O.transpose * O = 1 → ∀ B : Matrix (Fin 3) (Fin 3) Real,
@@ -150,7 +149,7 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] in
 theorem curvatureOperatorRegionPropagationOn_timeShift
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K t0 T : ℝ} :
     curvatureOperatorRegionPropagationOn (I := I) (M := M) (S.timeShift t0) K 0 T →
       curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T := by
@@ -159,9 +158,9 @@ theorem curvatureOperatorRegionPropagationOn_timeShift
     rw [Set.mem_Icc] at ht ⊢
     constructor <;> linarith) x with ⟨basis, horth, hmem⟩
   refine ⟨basis, ?_, ?_⟩
-  · simpa [SolutionFamily.timeShift] using horth
+  · simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using horth
   · have hrm_shift : (S.timeShift t0).rm04 (t - t0) x = S.rm04 t x := by
-      simp [SolutionFamily.timeShift, SolutionFamily.rm04,
+      simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
         show (t - t0) + t0 = t by ring]
     have hmem' : curvatureOperatorMatrixAt (I := I) x basis
         ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule

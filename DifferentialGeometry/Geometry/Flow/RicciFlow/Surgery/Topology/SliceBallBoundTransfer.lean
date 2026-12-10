@@ -45,7 +45,8 @@ noncomputable section
 open Set
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -55,7 +56,7 @@ theorem exists_mem_Ioo_scalar_metric_close {t₀ ζ d : ℝ} (ht₀ : t₀ ∈ I
     (hd : 0 < d) :
     ∃ σ : ℝ, σ ∈ Ioo a t₀ ∧ t₀ - d ≤ σ ∧ ∀ x : P.Carrier,
       |G.flow.scalar σ x - G.flow.scalar t₀ x| ≤ ζ ∧
-      ∀ v : TangentSpace ThreeModel x,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         (G.flow.metric σ).inner x v v ≤ (1 + ζ) * (G.flow.metric t₀).inner x v v := by
   obtain ⟨δ, hδ, -, h⟩ := G.exists_forall_Icc_scalar_riemannNorm_metric_close
     ⟨ht₀.1.le, ht₀.2⟩ hζ
@@ -77,7 +78,7 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
     (hqy : q ≤ Cq * G.flow.scalar t y) (hΛ : 0 < Λ) (hΛR : Λ ≤ G.flow.scalar t y)
     (hΛt : Λ ≤ G.flow.scalar t y * t₀)
     (hclose : ∀ x, |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ G.flow.scalar t y / 4)
-    (hmet : ∀ x (v : TangentSpace ThreeModel x),
+    (hmet : ∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v)
     (hρ : Λ ≤ ρ * Real.sqrt (G.flow.scalar t y)) (hA : 0 < A) (hθ : 0 < θ) (hS : 0 < S) :
     ∃ σ : ℝ, a < σ ∧ σ < t₀ ∧ S * (t₀ - σ) ≤ θ / 2 ∧
@@ -127,7 +128,7 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
   have hRσu : G.flow.scalar σ y ≤ 3 * R / 2 := by linarith only [hy.2]
   set Rσ := G.flow.scalar σ y with hRσdef
   have hRσ : 0 < Rσ := by linarith only [hR, hRσl]
-  have hmetσ : ∀ x (v : TangentSpace ThreeModel x),
+  have hmetσ : ∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (G.flow.metric σ).inner x v v ≤ 2 * (G.flow.metric t₀).inner x v v := by
     intro x v
     have hnn := metric_inner_self_nonneg (G.flow.metric t₀) x v
@@ -173,4 +174,4 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
     have hzd := abs_le.mp (hdiff z)
     nlinarith only [hzσ, hzd.1, hRσu, hQ, hR.le]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

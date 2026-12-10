@@ -31,7 +31,7 @@ theorem exists_contMDiff_extension_of_hasCompactSupport
       EqOn h (k ∘ c) c.source ∧ tsupport h = c.symm '' tsupport k ∧
       tsupport h ⊆ c.source ∧ EqOn h 0 c.sourceᶜ := by
   let U : TopologicalSpace.Opens M := ⟨c.source, c.open_source⟩
-  let d := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo c
+  let d := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c
     (U := U) (Subset.refl c.source)
   have htarget : c '' (U : Set M) = c.target :=
     c.toOpenPartialHomeomorph.image_source_eq_target

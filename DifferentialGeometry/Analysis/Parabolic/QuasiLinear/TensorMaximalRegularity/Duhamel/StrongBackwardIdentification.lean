@@ -76,9 +76,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -151,12 +149,12 @@ theorem eqOn_of_step {X : Type*} {f₁ f₂ : ℝ → X} {a₀ b δ : ℝ}
   exact hgrid_eq N le_rfl
 
 def strongCross
-    (field : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T)
-    (u : timeH1 (TensorHs (I := I) (M := M) g r s a) T)
+    (field : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T)
+    (u : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (hlink :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u) :
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u) :
     CrossScaleField (I := I) (M := M) g r s a T where
   highRegularity := field
   lowRegularity := u
@@ -164,18 +162,18 @@ def strongCross
     have hincl :
         ⇑(timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a ≤ a + 2 by linarith) field) =ᵐ[timeMeasure T]
-          fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          fun t => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a ≤ a + 2 by linarith) (field t) :=
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith)).coeFn_compLpL
           (p := 2) (μ := timeMeasure T) field
     have heq :
         ⇑(timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a ≤ a + 2 by linarith) field) =ᵐ[timeMeasure T]
-          ⇑(timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u) := by
+          ⇑(timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u) := by
       rw [hlink]
     have hfun :
-        ⇑(timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u)
+        ⇑(timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u)
             =ᵐ[timeMeasure T] u.toFun := by
       rw [timeH1.toTimeL2_apply, timeH1.toFunL2]
       exact TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun
@@ -183,13 +181,13 @@ def strongCross
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem strongPair_zero (hT : 0 < T)
-    (u : timeH1 (TensorHs (I := I) (M := M) g r s a) T)
-    (field : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T)
+    (u : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (field : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T)
     (htrace : timeH1.trace0 _ T u = 0)
     (hlink :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u)
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u)
     (heq : timeH1.timeDeriv _ T u =
       timeScaleLaplacian (I := I) (M := M) a field) :
     u = 0 ∧ field = 0 := by
@@ -257,13 +255,13 @@ theorem strongPair_zero (hT : 0 < T)
   have hfield : field = 0 := by
     refine Lp.ext ?_
     have hzero := Lp.coeFn_zero
-      (E := TensorHs (I := I) (M := M) g r s (a + 2))
+      (E := Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
       (p := 2) (μ := timeMeasure T)
     have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
       ae_restrict_mem measurableSet_Icc
     filter_upwards [x.ae_coeffFun_eq_highRegularity_coeff, hzero, hmem] with t hxt hzt ht
     rw [hzt]
-    refine TensorHs.ext (funext fun i => ?_)
+    refine Spectral.Tensor.SobolevScale.TensorHs.ext (funext fun i => ?_)
     have hxi : x.coeffFun i t = (field t).coeff i := hxt i
     rw [← hxi, hcoeff i t ht]
     rfl
@@ -277,19 +275,19 @@ theorem strongPair_zero (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem duhamelField_pin (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force) =
-      timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T
+      timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T
         (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ force) := by
   rw [timeH1.toTimeL2_apply]
   refine Lp.ext ?_
   have hincl :=
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith)).coeFn_compLpL
         (p := 2) (μ := timeMeasure T)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force)
@@ -302,7 +300,7 @@ theorem duhamelField_pin (hT : 0 < T)
     (timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith)
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force)) t =
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith))
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force t) at hit
   change
@@ -313,25 +311,25 @@ theorem duhamelField_pin (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem strongPair_eq_duhamel (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    (u : timeH1 (TensorHs (I := I) (M := M) g r s a) T)
-    (field : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T)
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (u : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (field : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T)
     (htrace : timeH1.trace0 _ T u =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) u₀)
     (hlink :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u)
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u)
     (heq : timeH1.timeDeriv _ T u =
       timeScaleLaplacian (I := I) (M := M) a field + force) :
     field = maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force ∧
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ force := by
   exact eq_duhamel_of_strongSolution
-    (Jinit := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    (Jinit := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith))
     (J := timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith))
@@ -359,23 +357,23 @@ theorem strongPair_eq_duhamel (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem strongNemy_fixed {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    (u : timeH1 (TensorHs (I := I) (M := M) g r s a) T)
-    (field : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T)
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (u : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (field : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T)
     (hN : LipschitzWith L N)
     (htrace : timeH1.trace0 _ T u =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) u₀)
     (hlink :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u)
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u)
     (heq : timeH1.timeDeriv _ T u =
       timeScaleLaplacian (I := I) (M := M) a field + force)
     (hforce : force = nemytskii (I := I) (M := M) hN field) :
@@ -391,31 +389,31 @@ theorem strongNemy_fixed {L : ℝ≥0}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem strongPair_unique {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (hN : LipschitzWith L N) (hL : 2 * (L : ℝ) < 1)
-    (force₁ force₂ : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    (u₁ u₂ : timeH1 (TensorHs (I := I) (M := M) g r s a) T)
+    (force₁ force₂ : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    (u₁ u₂ : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (field₁ field₂ :
-      timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T)
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T)
     (htrace₁ : timeH1.trace0 _ T u₁ =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) u₀)
     (htrace₂ : timeH1.trace0 _ T u₂ =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) u₀)
     (hlink₁ :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field₁ =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u₁)
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u₁)
     (hlink₂ :
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) field₂ =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T u₂)
+        timeH1.toTimeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T u₂)
     (heq₁ : timeH1.timeDeriv _ T u₁ =
       timeScaleLaplacian (I := I) (M := M) a field₁ + force₁)
     (heq₂ : timeH1.timeDeriv _ T u₂ =

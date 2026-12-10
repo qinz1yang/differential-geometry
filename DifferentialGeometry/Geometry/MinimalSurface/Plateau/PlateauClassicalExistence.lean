@@ -16,9 +16,8 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -38,27 +37,27 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ E]
 
 structure PlateauInteriorMinimizer (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q) where
-  disk : InteriorSmoothDisk (I := I) (Q := Q)
-  trace : ∀ theta : Surgery.Topology.Circle, disk.map (diskBoundary theta) = γ theta
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) where
+  disk : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q)
+  trace : ∀ theta : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, disk.map (diskBoundary theta) = γ theta
   conformal : disk.IsConformal g
   harmonic : disk.IsHarmonic g
   finite : IntegrableOn (diskJacobian g disk.map) (Metric.closedBall (0 : ℂ) 1)
   minimizingLipschitz : ∀ w : LipschitzDisk g,
-    (∀ theta : Surgery.Topology.Circle, w.map (diskBoundary theta) = γ theta) →
+    (∀ theta : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, w.map (diskBoundary theta) = γ theta) →
       diskArea g disk.map ≤ diskArea g w.map
 
 theorem isSignedWeaklyMonotoneTrace_of_diskTrace_eq {u : Disk → Q}
-    {γ : Surgery.Topology.ContinuousFreeLoop Q}
-    (h : ∀ theta : Surgery.Topology.Circle, u (diskBoundary theta) = γ theta) :
+    {γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q}
+    (h : ∀ theta : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u (diskBoundary theta) = γ theta) :
     IsSignedWeaklyMonotoneTrace u γ :=
   ⟨id, continuous_id, Or.inl ⟨monotone_id, fun _ => rfl⟩,
-    fun t => h (t : Surgery.Topology.Circle)⟩
+    fun t => h (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)⟩
 
 theorem classical_plateau_morrey_of_finite_lipschitz_of_minimizer
-    (g : SmoothRiemannianMetric I Q) (gamma : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : PlateauInteriorMinimizer (I := I) (Q := Q) g gamma.toContinuousLoop) :
-    ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    ∃ u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
       IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
@@ -77,4 +76,4 @@ theorem classical_plateau_morrey_of_finite_lipschitz_of_minimizer
 
 end FiniteDimensional
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

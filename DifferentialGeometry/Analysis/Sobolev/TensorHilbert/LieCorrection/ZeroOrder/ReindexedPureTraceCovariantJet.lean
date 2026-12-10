@@ -12,8 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Spectral
 
 variable

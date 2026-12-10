@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitSca
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,37 +12,37 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
-    {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
       ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
     (hG : ∀ n, G n = ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
-    {D θcap qcan T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
+    {D θcap qcan T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters} {δb : ℕ → ℝ}
     {records : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
       T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ →
-      GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory
+      Surgery.Topology.GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i (p n)}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory
       i (pF n))
     {yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier}
     {a₀ : ℕ → ℝ}
     (hHI : ∀ n x,
-      InFixedHamiltonIveyRegion (((K n).prefixAt (Fin.last (K n).eventCount)).initialMetric 0) (a₀
+      Surgery.Topology.InFixedHamiltonIveyRegion (((K n).prefixAt (Fin.last (K n).eventCount)).initialMetric 0) (a₀
         n) x ∧
       -3 / a₀ n ≤ metricScalarAt (((K n).prefixAt (Fin.last (K n).eventCount)).initialMetric 0) x)
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
@@ -72,10 +71,10 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
     (hnot : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
       (hi : T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ)
       (hl : i.succ ≤ Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
-      (A : BackwardPointTrace ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i.succ
+      (A : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i.succ
         (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hl (yG n))
       (b : (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl = ((records n i hi).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤
           θcap n * (((records n i hi).static b).neck.scale)⁻¹)
@@ -109,7 +108,7 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
       (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-      (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
       (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
@@ -127,7 +126,7 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
       (TnE aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haTE : ∀ n, aE n ≤ TnE n)
       (hsTE : ∀ n, ts n ≤ TnE n) (hasE : ∀ n, aE n ≤ ts n)
       (pTE : ∀ n, ((Hs n).stageAt (TnE n)).Carrier)
-      (seedE : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
+      (seedE : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
         ((Hs n).activeStage (TnE n)) ((Hs n).activeStage_mono (haTE n)) (pTE n))
       (haa : ∀ n, (aSeed n : ℝ) ≤ aE n)
       (hseedC : ∀ n (v : Icc (0 : ℝ) (Hs n).horizon) (v' : Icc (0 : ℝ) (Kh n).horizon),
@@ -146,18 +145,18 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
       (a₀X : ℕ → ℝ)
       (ha₀X : ∀ n, 0 ≤ a₀X n)
       (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
-        InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀X n + τ) x)
+        Surgery.Topology.InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀X n + τ) x)
       (hRa : ∀ n, 1 ≤ R n * aE n)
-      (qX : ℕ → CutoffParameters)
+      (qX : ℕ → Surgery.Topology.CutoffParameters)
       (T₀X : ℕ → ℝ)
       (hT₀X : ∀ n, T₀X n ≤ aE n)
       (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
-        GeometricCutoffRecord (Hs n) e (qX n))
+        Surgery.Topology.GeometricCutoffRecord (Hs n) e (qX n))
       (hOldX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
         ((Hs n).event e).old = ((Hs n).event e).transition.trace.retainedCore)
       (hcanX : ∀ n (e : Fin (Hs n).eventCount) (he : T₀X n ≤ (Hs n).time e.succ) b,
         ((recordsX n e he).static b).hasCanonicalWindow)
-      (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (qX n).modelRadius)
+      (hDmX : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qX n).modelRadius)
       (haccX : ∀ n : ℕ, (qX n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
       (hmX : ∀ n, 2 ≤ (qX n).modelOrder)
       (hsepX : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
@@ -215,7 +214,7 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
       (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by linarith)]
     linarith
-  obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_no (Cball := Q)
+  obtain ⟨K₀, hK₀, hev⟩ := Surgery.Topology.RetainedCoreHistory.hsurvive_no (Cball := Q)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -238,6 +237,6 @@ theorem exists_pos_radius_isParabolicallyRmControlledBall_on_last_slab
   exact (K n).isParabolicallyRmControlledBall ((htl n).trans (htK n)) (htl n) (htK n)
     (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

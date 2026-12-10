@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -19,14 +18,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,27 +35,27 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] in
 theorem perModeConvolution_finiteOrder_timeJet_spectralMass_gain
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {T : ℝ} (hT : 0 ≤ T) (k : ℕ)
-    (f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
+    (f : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ (k : ℕ) (f i))
     (hf_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
+      ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i τ *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i) :
     (∀ i, ContDiff ℝ ((k + 1 : ℕ))
-        (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i))) ∧
+        (perModeConvolution (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) (f i))) ∧
     (∀ (j : ℕ), j ≤ k + 1 → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
+      ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i τ *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j
-                (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2 ≤ B i) := by
+                (perModeConvolution (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2 ≤ B i) := by
   exact DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_iteratedDeriv_weightedMass
-    (lam := fun i => TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
+    (lam := fun i => Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
     (hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i)
-    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
+    (w := fun i σ => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
     (hw := fun i σ => tensorSobolevWeight_add_two (I := I) (M := M) i σ)
-    (hw0 := fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+    (hw0 := fun i σ => Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
     hT k hf_smooth hf_mass
 
 end Spectral

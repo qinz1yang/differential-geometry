@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.C
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -17,8 +17,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated Filter
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -53,17 +53,17 @@ private theorem freezeAllButSlots_apply
   · simp [freezeAllButSlots, Function.update_of_ne hi]
 
 noncomputable def tensor0SFieldOneFormAtSlot
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 := by
-  letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
+  letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 1
   let F : (p : M) →
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 p :=
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 p :=
     fun p : M => oneFormAtSlot0S (I := I) (A p) (fun i : Fin 4 => Y i p) q
   refine ⟨F, ?_⟩
   let d := Module.finrank Real E
@@ -103,8 +103,8 @@ noncomputable def tensor0SFieldOneFormAtSlot
         filter_upwards with y
         simp [v, Function.update_of_ne hi]
     change ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun y : M => Tensor0SSpace.toModel (A y) (fun i : Fin 4 => v i y)) x₀
-    exact TensorMultilinear.contMDiffAt_section_apply
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (A y) (fun i : Fin 4 => v i y)) x₀
+    exact DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := 4)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
   refine hcoeff.congr_of_eventuallyEq ?_
@@ -114,14 +114,14 @@ noncomputable def tensor0SFieldOneFormAtSlot
   filter_upwards [(coordinateFrameSet_open (𝕜 := Real) (I := I) x₀).mem_nhds hx₀]
     with y hy
   rw [continuousMultilinearMap_basis_repr]
-  change ((trivializationAt (Tensor0SModel 1 Real E)
+  change ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 Real E)
       (Bundle.continuousMultilinearMap Real 1 E
         (TangentSpace I : M → Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 1 => b (σ a)) =
     A y (Function.update (fun i : Fin 4 => Y i y) q
       (coordinateFrameAt (I := I) x₀ (σ 0) y))
-  change (Tensor0SSpace.toModel (F y)).compContinuousLinearMap
+  change (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (F y)).compContinuousLinearMap
       (fun _ : Fin 1 =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) y).toContinuousLinearMap.comp
           ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL Real y))
@@ -129,7 +129,7 @@ noncomputable def tensor0SFieldOneFormAtSlot
     A y (Function.update (fun i : Fin 4 => Y i y) q
       (coordinateFrameAt (I := I) x₀ (σ 0) y))
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  rw [Tensor0SSpace.toModel_apply_model_vector]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearMap.comp_apply]
   have hy_e : y ∈ e.baseSet := by
     simpa [e, coordinateFrameSet] using hy
@@ -161,7 +161,7 @@ noncomputable def tensor0SFieldOneFormAtSlot
   simp only [F, oneFormAtSlot0S_apply]
 
 @[simp] theorem tensor0SFieldOneFormAtSlot_apply
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -173,7 +173,7 @@ noncomputable def tensor0SFieldOneFormAtSlot
   rfl
 
 theorem tensor0SFieldOneFormAtSlot_apply_vec
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -187,7 +187,7 @@ theorem tensor0SFieldOneFormAtSlot_apply_vec
 private theorem allBut04FreezeNabla
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -197,7 +197,7 @@ private theorem allBut04FreezeNabla
     {x : M}
     (hYzero : ∀ i : Fin 4, i ≠ q → ((cov (fun p : M => Y i p) x) (X x)) = 0)
     (U : TangentSpace I x) :
-    let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let B : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 1 :=
       tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -206,11 +206,11 @@ private theorem allBut04FreezeNabla
         4 cov A x (Fin.cons (X x)
           (Function.update (fun i : Fin 4 => Y i x) q U)) := by
   classical
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let B : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
     tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    DifferentialGeometry.Geometry.Connection.TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   let V4 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     freezeAllButSlots (I := I) Y q Usec
@@ -225,10 +225,10 @@ private theorem allBut04FreezeNabla
       (I := I) (M := M) 4 cov X A x
       (Function.update (fun i : Fin 4 => Y i x) q U)
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V1 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V4 A x
   have hderiv :
       mvfderiv (I := I)
@@ -303,14 +303,14 @@ private theorem allBut04FreezeNabla
         funext p
         simp [V4, freezeAllButSlots, Function.update_of_ne ha]
       rw [hVa, hYzero a ha]
-      exact metricTrace_tensor0S_update_zero (I := I) (A x) _ a
+      exact DifferentialGeometry.Geometry.Connection.MetricTrace.metricTrace_tensor0S_update_zero (I := I) (A x) _ a
     · intro hq
       exact absurd (Finset.mem_univ q) hq
   calc
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov B x (vec2 (I := I) (X x) U)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov X B x (fun _ : Fin 1 => U) := by
         have h := hBtot
         rw [show Fin.cons (X x) (fun _ : Fin 1 => U) = vec2 (I := I) (X x) U by
@@ -318,7 +318,7 @@ private theorem allBut04FreezeNabla
           fin_cases a <;> rfl] at h
         exact h
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X A x (Function.update (fun i : Fin 4 => Y i x) q U) := by
         have hV1x :
             (fun a : Fin 1 => V1 a x) = (fun _ : Fin 1 => U) := by
@@ -340,8 +340,8 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Coordinates
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -354,17 +354,17 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def rmFrozenSlotField
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
   tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem rmFrozenSlotField_apply
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) :
@@ -375,7 +375,7 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem rmFrozenSlotField_apply_vec
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) (W : TangentSpace I x) :
@@ -384,21 +384,21 @@ theorem rmFrozenSlotField_apply_vec
   tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) (S.rm04 t) q Y x W
 
 def nablaRmFrozenSlotField
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.connection t) (rmFrozenSlotField (I := I) S t q Y)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t)
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRmFrozenSlotField_realizes
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -406,15 +406,15 @@ theorem nablaRmFrozenSlotField_realizes
       (nablaRmFrozenSlotField (I := I) S t q Y) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.connection t) (rmFrozenSlotField (I := I) S t q Y)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t)
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmFrozenSlot_eval
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (q : Fin 4)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))

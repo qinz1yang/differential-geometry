@@ -9,7 +9,7 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] {D : RealTimeInterval} {a b : ℝ}
+    [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem RicciBackground.inner_le_exp_mul_inner
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -32,7 +32,7 @@ theorem RicciBackground.inner_le_exp_mul_inner
   intro r hr
   refine ⟨-2 * B.family.ricciAt r p (vec2 v v), ?_, ?_⟩
   · have h := metric_derivWithin_eq_neg_two_ricci
-      (show SolutionFamily (I := I) (M := M) from B.family) B.equation
+      (show DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) from B.family) B.equation
       ⟨r, B.regular hr⟩ p v v
     exact h.mono (fun u hu => D.regular_subset (B.regular hu))
   · have habs := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric r) p 2
@@ -44,7 +44,7 @@ theorem RicciBackground.inner_le_exp_mul_inner
       exact Real.mul_self_sqrt (DifferentialGeometry.metric_inner_self_nonneg
         (B.family.metric r) p v)
     rw [hprod] at habs
-    have hnorm : Real.sqrt (normSq0S (B.family.metric r) p 2 (B.family.ricciAt r p)) ≤ B.B₀ :=
+    have hnorm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (B.family.metric r) p 2 (B.family.ricciAt r p)) ≤ B.B₀ :=
       Real.sqrt_le_iff.mpr ⟨B.B₀_nonneg, B.ricci_bound r hr p⟩
     have hb := habs.trans (mul_le_mul_of_nonneg_right hnorm
       (DifferentialGeometry.metric_inner_self_nonneg (B.family.metric r) p v))
@@ -55,7 +55,7 @@ end
 
 section
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -64,15 +64,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 theorem RicciBackground.leastArea_le_exp_mul_leastArea
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (γ : ContinuousFreeLoop M) (hctr : IsContractibleLoop γ)
-    (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
-    (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ ≤
+    (hlip_s : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop (B.family.metric s) γ)
+    (hlip_t : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop (B.family.metric t) γ) :
+    DifferentialGeometry.Geometry.Measure.Area.leastArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * |t - s|) *
-        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ := by
+        DifferentialGeometry.Geometry.Measure.Area.leastArea (B.family.metric s) γ := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let d : ℝ := |t - s|
   let A : ℝ := Real.exp (2 * B.B₀ * d)
@@ -111,21 +111,21 @@ theorem RicciBackground.leastArea_le_exp_mul_leastArea
     apply Real.exp_le_exp.mpr
     have hd : 0 ≤ B.B₀ * d := mul_nonneg B.B₀_nonneg (abs_nonneg _)
     nlinarith
-  have hcomp := Geometry.Measure.Area.FreeLoop.leastArea_metric_comparison
+  have hcomp := DifferentialGeometry.Geometry.Measure.Area.leastArea_metric_comparison
     (B.family.metric s) (B.family.metric t) (Real.exp_pos _)
     hexp hmetric γ hctr hlip_s hlip_t
   simpa only [hBeq, A, d] using hcomp.2
 
 theorem RicciBackground.leastArea_le_exp_mul_leastArea_of_le
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (hst : s ≤ t)
     (γ : ContinuousFreeLoop M) (hctr : IsContractibleLoop γ)
-    (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
-    (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ ≤
+    (hlip_s : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop (B.family.metric s) γ)
+    (hlip_t : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop (B.family.metric t) γ) :
+    DifferentialGeometry.Geometry.Measure.Area.leastArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * (t - s)) *
-        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ := by
+        DifferentialGeometry.Geometry.Measure.Area.leastArea (B.family.metric s) γ := by
   simpa only [abs_of_nonneg (sub_nonneg.mpr hst)] using
     B.leastArea_le_exp_mul_leastArea hs ht γ hctr hlip_s hlip_t
 

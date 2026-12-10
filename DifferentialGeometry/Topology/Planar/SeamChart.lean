@@ -759,7 +759,7 @@ theorem exists_seam_chart_of_regular_boundary_point_with_axis {Ω : Set ℂ} {c 
 
 end DifferentialGeometry.Topology.Planar
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Planar
 
 theorem exists_seam_chart_of_regular_boundary_point {Ω : Set ℂ} {c : ℝ → ℂ} {t₀ δ : ℝ}
     (hΩ : IsCompact Ω)
@@ -778,4 +778,4 @@ theorem exists_seam_chart_of_regular_boundary_point {Ω : Set ℂ} {c : ℝ → 
       hΩ hJordan hfr hreg hderiv hδ
   exact ⟨χ, h1, h2, h3, h4, h5, h6⟩
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Planar

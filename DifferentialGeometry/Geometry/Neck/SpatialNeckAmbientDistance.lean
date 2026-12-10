@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderSphereLen
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -30,19 +30,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance ambientNeckC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
 theorem exists_minimizing_core_lift (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x y : spatialNeckBuffer epsilon)
     (hx : |x.val.2| ≤ 5 * Real.pi) (hy : |y.val.2| ≤ 5 * Real.pi) :
     ∃ β : ℝ → spatialNeckBuffer epsilon,
-      ContMDiffOn 𝓘(ℝ, ℝ) SpatialNeckCylinderModel 1 β (Icc 0 1) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel 1 β (Icc 0 1) ∧
       β 0 = x ∧ β 1 = y ∧
       (∀ t ∈ Icc (0 : ℝ) 1, β t ∈ spatialNeckClosedCore epsilon) ∧
       metricPathELength (I := I) h ((W.embedding : spatialNeckBuffer epsilon → N) ∘ β) 0 1 =
@@ -83,7 +83,7 @@ theorem band_antipodal_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsil
       riemannianEDistOf (I := I) h (W.embedding x) (W.embedding y) := by
   obtain ⟨β, hβ, hβ0, hβ1, hcore, hlength⟩ := W.exists_minimizing_core_lift hsmall x y hx hy
   have hanti' : (β 1).val.1 = -(β 0).val.1 := by rw [hβ0, hβ1]; exact hanti
-  have hsphere := Geometry.Neck.unitCylinder_antipodal_length_lower_on_open
+  have hsphere := DifferentialGeometry.Geometry.Metric.Product.unitCylinder_antipodal_length_lower_on_open
     (spatialNeckBuffer epsilon) zero_le_one hβ hanti'
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   have hlower := (mul_le_mul_of_nonneg_left hsphere
@@ -116,21 +116,19 @@ theorem band_axial_length_lower (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   exact (W.band_axial_edist_lower hsmall x y hx hy).trans
     (Manifold.riemannianEDist_le_pathELength hγ hγa hγb hab)
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹) :
     riemannianEDistOf g x (nk.map (nk.center, L)) ≠ ⊤ ∧
       Real.sqrt (1 - eps) * L / Real.sqrt (metricScalarAt g x) ≤

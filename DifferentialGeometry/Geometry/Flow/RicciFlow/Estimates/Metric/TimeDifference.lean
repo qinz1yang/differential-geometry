@@ -21,10 +21,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem abs_metric_inner_time_sub_le_of_ricci_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C : ℝ} (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (x : M) (v : TangentSpace I x)
     (hRic : ∀ q ∈ Ioo a b, ‖S.ricciAt q x (vec2 v v)‖ ≤ C)

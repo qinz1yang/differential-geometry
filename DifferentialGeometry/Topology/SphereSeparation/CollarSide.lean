@@ -8,7 +8,7 @@ public section
 noncomputable section
 open Set Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type*} [TopologicalSpace B] [ConnectedSpace B] [TopologicalSpace X]
   {e : B → X}
@@ -61,4 +61,4 @@ theorem range_subset_domain_union_compactSide
   · exact Or.inl ((hside p).mpr hp)
   · exact Or.inr (hPC ⟨p, ⟨mem_univ _, lt_of_not_ge hp⟩, rfl⟩)
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

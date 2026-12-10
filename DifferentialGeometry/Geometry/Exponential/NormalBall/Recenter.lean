@@ -9,7 +9,7 @@ noncomputable section
 open scoped ContDiff Manifold
 open Set
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,7 +48,7 @@ def recenter {p : M} (c : NormalBallChart (I := I) p) (a : E)
     {r : ℝ} (hr : 0 < r) (hball : Metric.ball a r ⊆ Metric.ball (0 : E) c.radius) :
     (c.recenter a hr hball).radius = r := rfl
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -56,13 +56,13 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem metric_recenter (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) (a : E) {r : ℝ}
@@ -93,7 +93,7 @@ theorem metric_recenter (g : SmoothRiemannianMetric I M) {p : M}
     (mfderiv 𝓘(ℝ, E) I (fun z : E => c.hom (a + z)) z w) = _
   rw [hD, hD]
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -101,7 +101,7 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -130,7 +130,7 @@ theorem MetricEquivOn.recenter_inv (g : SmoothRiemannianMetric I M) {p : M}
     (c.recenter a hr hball).restrictBall.map_target hy
   exact MetricEquivOn.recenter g a hr hball (fun z hz => h z (hball hz)) _ hz v
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -138,7 +138,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -167,7 +167,7 @@ theorem inv_recenter_hom {p : M} (c : NormalBallChart (I := I) p)
   rw [c.inv_eq_add_recenter_inv a hr hball]
   exact congrArg (a + ·) ((c.recenter a hr hball).restrictBall.left_inv hz)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -175,7 +175,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -203,5 +203,5 @@ theorem recenter_apply_inv_of_mem_target
   change atom ∈ (c.recenter a hr hball).hom '' Metric.ball (0 : E) r
   exact ⟨ξ, hξ, happ⟩
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end

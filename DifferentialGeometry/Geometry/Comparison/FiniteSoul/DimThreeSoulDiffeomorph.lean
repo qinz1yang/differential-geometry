@@ -13,12 +13,12 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Soul
 
@@ -75,13 +75,13 @@ theorem pointedGHConverges_isometryEquiv_iff {Y : ℕ → Type*} [∀ i, MetricS
 theorem hcone_isometryEquiv_iff {N N' C : Type*} [mN : MetricSpace N] [mN' : MetricSpace N']
     [mC : MetricSpace C] (κ : N' ≃ᵢ N) {q : N} {o : C} :
     (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N' C (mN'.rescale R⁻¹ (inv_pos.mpr hR)) mC (κ.symm q) o τ)) ↔
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N' C (mN'.rescale R⁻¹ (inv_pos.mpr hR)) mC (κ.symm q) o τ)) ↔
     (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) mC q o τ)) := by
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) mC q o τ)) := by
   refine ⟨fun h => ?_, hcone_of_isometryEquiv κ⟩
   have h' := hcone_of_isometryEquiv (q := κ.symm q) κ.symm h
   simpa only [IsometryEquiv.symm_symm, IsometryEquiv.apply_symm_apply] using h'
 
 end Metric
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

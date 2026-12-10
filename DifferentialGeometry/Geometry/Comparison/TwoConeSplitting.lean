@@ -12,16 +12,16 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace DifferentialGeometry.MetricGeometry.RadialConeData
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
-open Set DifferentialGeometry.Geometry.Comparison.Toponogov
+open Set
 
 universe u
 variable {X : Type u} [MetricSpace X] [ProperSpace X] {p q : X}
 
 theorem exists_pointed_product_at_second_apex
     (H : RadialConeData p) (K : RadialConeData q) (hpq : p ≠ q)
-    (hs : fourPointComparison 0 (univ : Set X))
+    (hs : Comparison.fourPointComparison 0 (univ : Set X))
     (hsegments : ∀ a b : X, ∃ f : unitInterval → X,
       Continuous f ∧ f 0 = a ∧ f 1 = b ∧
       ∀ s t, dist (f s) (f t) = dist a b * dist s t) :
@@ -31,13 +31,13 @@ theorem exists_pointed_product_at_second_apex
         e p = WithLp.toLp 2 (PiLp.single 2 0 (-dist p q), w) ∧
         (∀ t : ℝ, e (H.twoApexLine K t) =
           WithLp.toLp 2 (PiLp.single 2 0 (t - dist p q), w)) ∧
-        ProperSpace Y ∧ CompleteSpace Y ∧ fourPointComparison 0 (univ : Set Y) ∧
+        ProperSpace Y ∧ CompleteSpace Y ∧ Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : unitInterval → Y,
           Continuous f ∧ f 0 = a ∧ f 1 = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
         dimH (univ : Set Y) ≤ dimH (univ : Set X) := by
   obtain ⟨Y, m, w, a, ha, hpY, hcY, hsY, hgY, hdY⟩ :=
-    exists_isometryEquiv_real_prod hs (H.twoApexLine_isometry K hpq) hsegments
+    Comparison.exists_isometryEquiv_real_prod hs (H.twoApexLine_isometry K hpq) hsegments
   let := m
   let L := dist p q
   let r : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
@@ -66,4 +66,4 @@ theorem exists_pointed_product_at_second_apex
     rwa [H.twoApexLine_zero, zero_sub] at hh
   exact ⟨Y, m, w, e, hq, hp, he, hpY, hcY, hsY, hgY, hdY⟩
 
-end DifferentialGeometry.MetricGeometry.RadialConeData
+end DifferentialGeometry.Geometry.Metric.RadialConeData

@@ -14,7 +14,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +32,7 @@ theorem exists_spatial_regularizedCost_minimizer
       H.regularizedCost first last hle T B u v p q ≠ ⊤) :
     ∃ (q : (H.stage first).Carrier)
       (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier),
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
       gamma ⟨last, hle, le_rfl⟩ u = p ∧ gamma ⟨first, le_rfl, hle⟩ v = q ∧
@@ -73,12 +74,12 @@ theorem exists_spatial_regularizedCost_minimizer
     exact haction.trans_le ((hq (mem_univ z)).trans_eq (hcost z).symm)
 
 private theorem exists_constant_tail_action_lt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := M))
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M))
     (hS : IsSolutionOn S D) (T a v : ℝ) (hav : a < v)
-    (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 gamma)
-    (hreg : T - v ^ 2 ∈ D.regular) (hvel : lVelocity (I := ThreeModel) gamma v ≠ 0) :
+    (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 gamma)
+    (hreg : T - v ^ 2 ∈ D.regular) (hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma v ≠ 0) :
     ∃ c ∈ Ioo a v,
       (∀ r ∈ Icc c v, T - r ^ 2 ∈ D.regular) ∧
       IntervalIntegrable (lRegularizedLagrangian S T gamma) volume c v ∧
@@ -135,7 +136,7 @@ private theorem exists_constant_tail_action_lt
     exact (h2.mul (hraw.comp (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) hinner)).continuousWithinAt
   have hpos : 0 < lRegularizedLagrangian S T gamma v -
       2 * v ^ 2 * S.scalar (T - v ^ 2) (gamma v) := by
-    have hp := (S.metric (T - v ^ 2)).pos (gamma v) (lVelocity gamma v) hvel
+    have hp := (S.metric (T - v ^ 2)).pos (gamma v) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma v) hvel
     dsimp only [lRegularizedLagrangian]
     linarith
   obtain ⟨c₀, hc₀, hmain⟩ :=
@@ -161,8 +162,8 @@ private theorem exists_constant_tail_action_lt
   have hreg' : ∀ r ∈ Icc c v, T - r ^ 2 ∈ D.regular := by
     intro r hr
     exact hηreg r (by rw [abs_lt]; constructor <;> linarith [hr.1, hr.2])
-  have hcvel (r : ℝ) : lVelocity (I := ThreeModel) (fun _ : ℝ => gamma c) r = 0 := by
-    simp only [lVelocity, mfderiv_const]
+  have hcvel (r : ℝ) : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun _ : ℝ => gamma c) r = 0 := by
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have hconst (r : ℝ) : lRegularizedLagrangian S T (fun _ => gamma c) r =
       2 * r ^ 2 * S.scalar (T - r ^ 2) (gamma c) := by
@@ -188,9 +189,9 @@ theorem past_velocity_eq_zero_of_spatial_minimum
       ∀ r ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) x)
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hgamma : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgamma : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
-    (hgammaFirst : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩))
+    (hgammaFirst : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩))
     (hint : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
     (hnodes : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -202,7 +203,7 @@ theorem past_velocity_eq_zero_of_spatial_minimum
     (hmin : ∀ q : (H.stage first).Carrier,
       H.regularizedExtendedAction first last T B u v gamma ≤
         H.regularizedCost first last hle T B u v (gamma ⟨last, hle, le_rfl⟩ u) q) :
-    lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v = 0 := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v = 0 := by
   classical
   by_contra hvel
   let jfirst : H.StageInterval first last := ⟨first, le_rfl, hle⟩
@@ -224,7 +225,7 @@ theorem past_velocity_eq_zero_of_spatial_minimum
     rw [heq] at hphysical
     exact hstrict.ne hphysical
   obtain ⟨D, S, hS, hlag, hreg⟩ :
-      ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier)),
+      ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier)),
         IsSolutionOn S D ∧
         (∀ eta : ℝ → (H.stage first).Carrier,
           H.stageRegularizedLagrangian first T eta = lRegularizedLagrangian S T eta) ∧
@@ -235,11 +236,11 @@ theorem past_velocity_eq_zero_of_spatial_minimum
         simpa only [H.stageEndTime_last] using hpast.1.trans hpast.2
       refine ⟨_, (H.finalSlab hfinal).flow, (H.finalSlab hfinal).equation,
         (fun eta => funext (H.stageRegularizedLagrangian_last hfinal T eta)), ?_⟩
-      simpa only [RealTimeInterval.closed, RealTimeInterval.regular, H.stageEndTime_last] using hpast
+      simpa only [Analysis.TimeInterval.RealTimeInterval.closed, Analysis.TimeInterval.RealTimeInterval.regular, H.stageEndTime_last] using hpast
     | cast i =>
       refine ⟨_, (H.event i).incoming.flow, (H.event i).incoming.equation,
         (fun eta => funext (H.stageRegularizedLagrangian_castSucc i T eta)), ?_⟩
-      simpa only [RealTimeInterval.closedOpen, RealTimeInterval.regular,
+      simpa only [Analysis.TimeInterval.RealTimeInterval.closedOpen, Analysis.TimeInterval.RealTimeInterval.regular,
         H.stageEndTime_castSucc] using hpast
   have haction (eta : ℝ → (H.stage first).Carrier) (l r : ℝ) :
       H.stageRegularizedAction first T eta l r = lRegularizedAction S T eta l r := by
@@ -247,7 +248,7 @@ theorem past_velocity_eq_zero_of_spatial_minimum
   obtain ⟨c, hc, _hclock, htail, hconst, hstrict⟩ := exists_constant_tail_action_lt
     S hS T a v hav (gamma jfirst) hgammaFirst hreg hvel
   let beta : ℝ → (H.stage first).Carrier := (Iic c).piecewise (gamma jfirst) (fun _ => gamma jfirst c)
-  have hbetaAC : Manifold.absolutelyContinuousOnInterval ThreeModel beta a v := by
+  have hbetaAC : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel beta a v := by
     exact Manifold.absolutelyContinuousOnInterval_piecewise_Iic
       (Manifold.absolutelyContinuousOnInterval_of_contMDiffOn hgammaFirst.contMDiffOn)
       (Manifold.absolutelyContinuousOnInterval_of_contMDiffOn contMDiffOn_const)
@@ -267,8 +268,8 @@ theorem past_velocity_eq_zero_of_spatial_minimum
       filter_upwards [Iio_mem_nhds hr.2] with t ht
       exact hbetaLeft t (show t < c from ht).le
     have hval := hev.self_of_nhds
-    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
-    have hv : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) (gamma jfirst) r := by
+    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hev
+    have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma jfirst) r := by
       with_unfolding_all exact congrArg (fun F => F (1 : ℝ)) hmf
     unfold lRegularizedLagrangian
     rw [hval, hv]
@@ -280,9 +281,9 @@ theorem past_velocity_eq_zero_of_spatial_minimum
       filter_upwards [Ioi_mem_nhds hr.1] with t ht
       exact piecewise_eq_of_notMem (Iic c) _ _ (not_le.mpr (show c < t from ht))
     have hval := hev.self_of_nhds
-    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
-    have hv : lVelocity (I := ThreeModel) beta r =
-        lVelocity (I := ThreeModel) (fun _ : ℝ => gamma jfirst c) r := by
+    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hev
+    have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun _ : ℝ => gamma jfirst c) r := by
       with_unfolding_all exact congrArg (fun F => F (1 : ℝ)) hmf
     unfold lRegularizedLagrangian
     rw [hval, hv]
@@ -311,7 +312,7 @@ theorem past_velocity_eq_zero_of_spatial_minimum
       exact hbetaLeft a hc.1.le
     · rw [hdeltaOther j hj]
   have hdeltaAC (j : H.StageInterval first last) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) := by
     by_cases hj : j = jfirst
     · subst j
@@ -364,4 +365,4 @@ theorem past_velocity_eq_zero_of_spatial_minimum
   · refine ⟨jfirst, Finset.mem_univ _, ?_⟩
     simpa only [hdeltaFirst, jfirst, hend, a] using hbetaStrict
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

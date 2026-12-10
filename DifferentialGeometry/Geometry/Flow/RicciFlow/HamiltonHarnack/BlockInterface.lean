@@ -23,7 +23,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Spectral
 open scoped _root_.Manifold ContDiff BigOperators
@@ -60,7 +60,7 @@ theorem hamiltonBlockPosSemidef_of_gram
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) := by
   intro U W
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
-  exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
+  exact DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
 theorem hamiltonBlockPosSemidef_iff_hamiltonQuadratic_nonneg
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -94,7 +94,7 @@ theorem hamiltonBlockPosSemidef_iff_exists_gram_factorization
         M = hamiltonGramM X := by
   constructor
   · intro hPSD
-    apply DifferentialGeometry.Tensor.QuadraticForm.exists_gram_factorization K P M
+    apply DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.exists_gram_factorization K P M
       hKPair hKSkew hPSkew hMSymm
     intro U W
     have h := hPSD U W
@@ -103,7 +103,7 @@ theorem hamiltonBlockPosSemidef_iff_exists_gram_factorization
   · rintro ⟨m, Y, X, hY, rfl, rfl, rfl⟩
     intro U W
     rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
-    exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
+    exact DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
 theorem hamiltonBlockPosSemidef_reaction_nonneg_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -236,7 +236,7 @@ theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
     Y X U W hzero a b
 
 theorem hamiltonShiftedBlockQuadratic_expand
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M Ric : Idx -> Idx -> Real)
@@ -262,7 +262,7 @@ theorem hamiltonShiftedBlockQuadratic_expand
   ring_nf
 
 theorem hamiltonShiftedBlockQuadratic_nonneg_of_origin
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M Ric : Idx -> Idx -> Real)
@@ -275,7 +275,7 @@ theorem hamiltonShiftedBlockQuadratic_nonneg_of_origin
     exact one_div_pos.mpr (mul_pos (by norm_num) clock.elapsed_pos))) hRic)
 
 theorem hamiltonShiftedBlockPosSemidef_of_origin
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M Ric : Idx -> Idx -> Real)
@@ -312,7 +312,7 @@ theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
 
 theorem hamiltonShiftedBlockPosSemidef_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real)
     (Ric : ι -> ι -> Real)
     (hRic : ∀ (W : ι -> Real), 0 ≤ ∑ a, ∑ b, Ric a b * W a * W b) :
@@ -359,7 +359,7 @@ theorem hamilton_trace_from_shifted_quadratic_nonneg
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b := by
   apply hamilton_trace_from_quadratic_nonneg R P M v dR
   · intro U W
     rw [← hamiltonBlockQuadratic_eq_hamiltonQuadraticForm
@@ -390,7 +390,7 @@ theorem hamilton_trace_from_shifted
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b := by
   apply hamilton_trace_from_shifted_quadratic_nonneg t R P M Ric v dR
   · intro α hα U W
     exact hshift α hα U W
@@ -405,10 +405,10 @@ private theorem sum_fin_two_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :
     (∑ slots : Fin 2 -> A, F slots) =
       ∑ a, ∑ b, F ![a, b] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_succ_fun 1]
   apply Finset.sum_congr rfl
   intro a _
-  rw [Tensor0SBundle.sum_fin_one_fun]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_one_fun]
   apply Finset.sum_congr rfl
   intro b _
   congr 1
@@ -419,10 +419,10 @@ private theorem sum_fin_four_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 4 -> A) -> B) :
     (∑ slots : Fin 4 -> A, F slots) =
       ∑ a, ∑ b, ∑ c, ∑ d, F ![a, b, c, d] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 3]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_succ_fun 3]
   apply Finset.sum_congr rfl
   intro a _
-  rw [sum_fin_three_eq_nested_sum]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum]
   apply Finset.sum_congr rfl
   intro b _
   apply Finset.sum_congr rfl
@@ -442,11 +442,11 @@ theorem hamiltonQuadraticAt_eq_hamiltonBlockQuadratic
     {x : M} (g : SmoothRiemannianMetric I M)
     (R : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (P : Tensor0SSpace 3 I x) (Mbar : Tensor0SSpace 2 I x)
-    (U : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W : Tensor0SSpace 1 I x)
     (basis : Module.Basis A Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := A))) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := A))) :
     hamiltonQuadraticAt g R P Mbar U W =
       hamiltonBlockQuadratic
         (fun a b c d => tensor04StandardAt (I := I) (M := M)
@@ -457,18 +457,18 @@ theorem hamiltonQuadraticAt_eq_hamiltonBlockQuadratic
         (fun a b => U ![basis a, basis b])
         (fun a => W ![basis a]) := by
   rw [hamiltonQuadraticAt, curvatureBlock_eq_sum g R U U basis hinv,
-    DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv,
-    DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 3 basis hinv,
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
   rw [sum_fin_four_fun]
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
   unfold hamiltonQuadraticForm
-  simp only [component0S_apply]
-  rw [sum_fin_three_eq_nested_sum, sum_fin_two_fun]
+  simp only [Coordinates.component0S_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum, sum_fin_two_fun]
   have hPprod (a b c : A) :
       (U.toTensor0S.product W) (fun i => basis (![a, b, c] i)) =
         U ![basis a, basis b] * W ![basis c] := by
     rw [Tensor0SSpace.product_apply,
-      HamiltonHarnackTwoForm.toTensor0S_apply]
+      Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_apply]
     congr 1
     · congr 1
       funext i
@@ -516,10 +516,10 @@ theorem curvatureBlock_eq_hamiltonCoordinate_sum
     [IsManifold I ∞ M]
     {x : M} [DecidableEq Idx] (g : SmoothRiemannianMetric I M)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (U V : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U V : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Idx))) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))) :
     curvatureBlock g A U V =
       ∑ slots : Fin 4 → Idx,
         hamiltonCoordinateCurvature A basis (slots 0) (slots 1)

@@ -8,13 +8,12 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 set_option autoImplicit false
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff Topology
 
@@ -35,10 +34,10 @@ omit [CompleteSpace E] in
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
     riemannCurvatureCotangent cov hcov x α X Y Z =
-      cotangentToDual α
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual α
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := rfl
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := rfl
 
 @[simp]
 theorem riemannCurvatureAt_apply_const
@@ -47,15 +46,15 @@ theorem riemannCurvatureAt_apply_const
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
     riemannCurvatureAt cov hcov x α (vec3 X Y Z) =
-      cotangentToDual α
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual α
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
   change (riemannCurvatureModel cov hcov x α) (vec3 X Y Z) =
-    cotangentToDual α
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual α
       (connectionRiemannCurvatureField cov
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -67,28 +66,28 @@ private theorem connectionRiemannCurvatureField_tangentConst_congr
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
     (x : M) (X Y Z : TangentSpace I x) :
     connectionRiemannCurvatureField D
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x =
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x =
       connectionRiemannCurvatureField C
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x := by
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x := by
   have hZ : ∀ᶠ y in 𝓝 x,
-      D (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y =
-        C (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y := by
+      D (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y =
+        C (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y := by
     filter_upwards [(trivializationAt E (TangentSpace I) x).open_baseSet.mem_nhds
       (mem_baseSet_trivializationAt E (TangentSpace I) x)] with y hy
     apply hDC
-    exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+    exact TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
       (𝕜 := Real) (I := I) (x₀ := x) (p := y)
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z) hy
   have hinner (V : TangentSpace I x) :
-      D (fun y => D (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x =
-        C (fun y => C (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x := by
+      D (fun y => D (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x =
+        C (fun y => C (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x := by
     calc
-      _ = D (fun y => C (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x := by
+      _ = D (fun y => C (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) y
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x V) y)) x := by
         apply D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
           (cov_tangentConst_apply_mdiffAt_self D hD x Z V)
           (cov_tangentConst_apply_mdiffAt_self C hC x Z V) (by simp)
@@ -122,7 +121,7 @@ omit [CompleteSpace E] in
     (g : SmoothRiemannianMetric I M) (x : M) (W : TangentSpace I x) :
     tangentFlatCotangentModelCLM (I := I) g x W =
       (continuousMultilinearCurryFin1 Real E Real).symm
-        (LinearMap.toContinuousLinearMap ((tangentFlatLinear (I := I) g x) W)) := by
+        (LinearMap.toContinuousLinearMap ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W)) := by
   simp [tangentFlatCotangentModelCLM]
 
 @[simp]
@@ -134,8 +133,8 @@ theorem riemannCurvature04At_apply_const
     riemannCurvature04At g cov hcov x (vec4 X Y Z W) =
       g.inner x W
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
   dsimp [riemannCurvature04At]
   rw [tensor04StandardOfOutAt_apply]
   let modelVec : Fin 4 → E := fun i =>
@@ -150,8 +149,8 @@ theorem riemannCurvature04At_apply_const
         modelVec =
       g.inner x W
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
   rw [ContinuousLinearMap.uncurryLeft_apply]
   rw [ContinuousLinearMap.comp_apply]
   unfold TensorRSSpace.toModel
@@ -163,23 +162,23 @@ theorem riemannCurvature04At_apply_const
         (fun i : Fin 3 => vec4 W X Y Z i.succ) =
       g.inner x W
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
   rw [show (fun i : Fin 3 => vec4 W X Y Z i.succ) = vec3 X Y Z by
     funext i
     fin_cases i <;> simp [vec3, vec4]]
   rw [riemannCurvatureAt_apply_const]
-  rw [cotangentToDual_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
   change
     (tangentFlatCotangentModelCLM (I := I) g x W)
         (fun _ : Fin 1 =>
           connectionRiemannCurvatureField cov
-            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) =
+            (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+            (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) =
       g.inner x W
         (connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
   rw [tangentFlatCotangentModelCLM_apply]
   rfl
 
@@ -207,10 +206,10 @@ theorem riemannCurvature04At_eq_lower_riemannCurvatureAt
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) {x : M}
     (X Y Z W : TangentSpace I x) :
     riemannCurvature04At g cov hcov x (vec4 X Y Z W) =
-      riemannCurvatureAt cov hcov x (dualToCotangent ((tangentFlatLinear g x) W))
+      riemannCurvatureAt cov hcov x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear g x) W))
         (vec3 X Y Z) := by
   rw [riemannCurvature04At_apply_const, riemannCurvatureAt_apply_const]
-  simp [tangentFlatLinear_apply]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
 
 end CovariantDerivative
 

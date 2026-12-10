@@ -15,10 +15,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -36,11 +35,11 @@ private local instance coverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
 
 theorem universalCover_solution_slice_noncollapsed
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (kappa : ℝ)
-    (hnoncollapse : ∀ (time : RealTimeInterval.FlowTime D)
-      (B : FlowMetricBall (I := I) (M := M) S time),
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (kappa : ℝ)
+    (hnoncollapse : ∀ (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
+      (B : Noncollapsing.FlowMetricBall (I := I) (M := M) S time),
       B.IsSpatiallyKappaNoncollapsed kappa)
-    (time : RealTimeInterval.FlowTime D) (x : UniversalCover M)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) (x : UniversalCover M)
     (r : ℝ) (hr : 0 < r)
     (hcurvature : ∀ y ∈ riemannianBallOf (I := I)
       (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ))) x r,
@@ -59,10 +58,10 @@ theorem universalCover_solution_slice_noncollapsed
     (I := I) (M := M) (S.metric (time : ℝ))
     kappa ?_ x r hr hcurvature
   intro p rho hrho hRm
-  let B : FlowMetricBall (I := I) (M := M) S time := ⟨p, rho, hrho⟩
+  let B : Noncollapsing.FlowMetricBall (I := I) (M := M) S time := ⟨p, rho, hrho⟩
   have hB : B.IsSpatiallyRmControlled := by
     intro y hy
-    simpa only [B, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
+    simpa only [B, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using hRm y hy
   have hvolume := (hnoncollapse time B hB).2
   change ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤

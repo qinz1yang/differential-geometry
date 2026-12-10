@@ -29,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [PreconnectedSpace M] in
 theorem attachDiskAnnulus_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -107,7 +107,6 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Measure
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -117,16 +116,16 @@ abbrev Disk := Metric.closedBall (0 : ℂ) 1
 
 def diskCenter : Disk := ⟨0, by simp⟩
 
-def diskBoundary (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : Disk :=
+def diskBoundary (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : Disk :=
   ⟨(AddCircle.toCircle θ : ℂ), by
     simpa only [Metric.mem_closedBall, dist_zero_right] using (AddCircle.toCircle θ).norm_coe.le⟩
 
 theorem diskBoundary_coe (t : ℝ) :
-    (DifferentialGeometry.Geometry.Measure.diskBoundary (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : ℂ) =
+    (DifferentialGeometry.Geometry.Measure.diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : ℂ) =
       (_root_.Circle.exp (2 * Real.pi * t) : ℂ) := by
   simp [DifferentialGeometry.Geometry.Measure.diskBoundary, AddCircle.toCircle_apply_mk]
 
-private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
+private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     ‖(AddCircle.toCircle x : ℂ) - 1‖ ≤ (2 * Real.pi) * ‖x‖ := by
   have hp : 0 < 2 * Real.pi := mul_pos (by norm_num) Real.pi_pos
   rw [mul_comm (2 * Real.pi), ← div_le_iff₀ hp]
@@ -141,7 +140,7 @@ private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.RicciFlow.Sur
   have hn : ‖2 * Real.pi * t‖ = ‖t‖ * (2 * Real.pi) := by
     rw [Real.norm_eq_abs, abs_mul, abs_of_pos hp, Real.norm_eq_abs]
     ring
-  simpa only [div_one, Circle.coe_exp] using hb.trans_eq hn
+  simpa only [div_one, _root_.Circle.coe_exp] using hb.trans_eq hn
 
 private theorem diskBoundary_lipschitz :
     LipschitzWith ⟨2 * Real.pi, by positivity⟩ diskBoundary := by
@@ -160,7 +159,7 @@ private theorem diskBoundary_lipschitz :
   rw [halg, norm_mul, (AddCircle.toCircle y).norm_coe, mul_one, dist_eq_norm]
   exact norm_toCircle_sub_one_le (x - y)
 
-abbrev Annulus := Icc (0 : ℝ) 1 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle
+abbrev Annulus := Icc (0 : ℝ) 1 × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle
 
 private theorem annulusRectangle_convex : Convex ℝ unitSquare :=
   ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
@@ -194,8 +193,8 @@ def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
     DifferentialGeometry.lipschitz_of_quadratic_le g h hc hmetric (fun z => u.map z)
       u.isLipschitz
 
-abbrev DiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
-  {u : LipschitzDisk g // ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ θ}
+abbrev DiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) :=
+  {u : LipschitzDisk g // ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ θ}
 
 def diskBasis (i : Fin 2) : ℂ := if i = 0 then 1 else Complex.I
 
@@ -240,13 +239,13 @@ def diskArea (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry
 
 def annulusExtension (u : Annulus → Q) (z : ℂ) : Q := by
   classical
-  exact if hz : z.re ∈ Icc (0 : ℝ) 1 then u (⟨z.re, hz⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
-  else u (⟨0, by simp⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+  exact if hz : z.re ∈ Icc (0 : ℝ) 1 then u (⟨z.re, hz⟩, (z.im : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+  else u (⟨0, by simp⟩, (z.im : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 omit [TopologicalSpace Q] in
 theorem annulusExtension_agrees (u : Annulus → Q) {z : ℂ}
     (hz : z ∈ unitSquare) :
-    annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+    annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
   simp only [annulusExtension, dite_eq_left hz.1]
 
 def annulusArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) : ℝ :=
@@ -357,7 +356,7 @@ private theorem pullbackMetricCross_pathELength_integral
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     {x y : M} (γ : Path x y) (hγ : CMDiff 1 γ) :
     (∫⁻ t, ENNReal.ofReal (Real.sqrt
-      ((Diffeomorph.pullbackMetricCross g Φ).inner (γ t)
+      ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner (γ t)
         (mfderiv% γ t 1) (mfderiv% γ t 1)))) =
     (∫⁻ t, ENNReal.ofReal (Real.sqrt
       (g.inner ((γ.map Φ.continuous) t)
@@ -369,7 +368,7 @@ private theorem pullbackMetricCross_pathELength_integral
     ((Φ.contMDiff.of_le (by norm_num : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).contMDiffAt.mdifferentiableAt
       (by norm_num))
     (hγ.contMDiffAt.mdifferentiableAt (by norm_num)) 1
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   have hmap : (γ.map Φ.continuous : unitInterval → N) = Φ ∘ γ := by
     rw [Path.map_coe]
   rw [hmap, hder]
@@ -384,7 +383,7 @@ private theorem pullbackMetricCross_riemannianEDistOf
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
-    riemannianEDistOf (I := I) (Diffeomorph.pullbackMetricCross g Φ) x y =
+    riemannianEDistOf (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x y =
       riemannianEDistOf (I := J) g (Φ x) (Φ y) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [edistOf_iInf (I := I), edistOf_iInf (I := J)]
@@ -405,7 +404,7 @@ private theorem pullbackMetricCross_riemannianEDistOf
       exact Φ.apply_symm_apply (γ' t)
     calc
       _ ≤ (∫⁻ t, ENNReal.ofReal (Real.sqrt
-          ((Diffeomorph.pullbackMetricCross g Φ).inner (γ t)
+          ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner (γ t)
             (mfderiv% γ t 1) (mfderiv% γ t 1)))) :=
         iInf_le_of_le γ (iInf_le_of_le hγ le_rfl)
       _ = (∫⁻ t, ENNReal.ofReal (Real.sqrt
@@ -430,7 +429,7 @@ private theorem riemannianAreaDensity_pullbackMetricCross_standardModel
     [FiniteDimensional ℝ E]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
-    Geometry.riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
+    Geometry.riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) U z =
       Geometry.riemannianAreaDensity g (fun w => Ψ (U w)) z := by
   by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
   · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z =
@@ -442,7 +441,7 @@ private theorem riemannianAreaDensity_pullbackMetricCross_standardModel
       rw [hd]
       rfl
     simp only [Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv]
   · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z := by
       intro h
       refine hU ?_
@@ -456,7 +455,7 @@ private theorem riemannianAreaDensity_pullbackMetricCross_standardModel
 
 theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_add_of_lipschitzAnnulus
     [FiniteDimensional ℝ E] [I.Boundaryless] [T3Space Q] [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric I Q) (γ₀ γ₁ : ContinuousFreeLoop Q)
+    (g : SmoothRiemannianMetric I Q) (γ₀ γ₁ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
     (u : DiskCompetitor g γ₀) (A : LipschitzAnnulus g)
     (htrace₀ : ∀ θ, A.map (⟨0, by simp⟩, θ) = γ₀ θ)
     (htrace₁ : ∀ θ, A.map (⟨1, by simp⟩, θ) = γ₁ θ) :
@@ -465,8 +464,8 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
   classical
   obtain ⟨Lu, hLu⟩ := u.1.isLipschitz
   obtain ⟨La, hLa⟩ := A.isLipschitz
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : TopologicalSpace c.Q := c.topos
   let _ : ChartedSpace E c.Q := c.charted
@@ -475,20 +474,20 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
   have _ : T3Space c.Q := c.equiv.toHomeomorph.t3Space
   let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    Diffeomorph.pullbackMetricCross g Φ.symm
-  let proj : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → Annulus :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm
+  let proj : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Annulus :=
     fun p => (projIcc 0 1 zero_le_one p.1, p.2)
   let U : ℂ → c.Q := fun z => Φ (Geometry.diskExtension u.1.map z)
-  let H' : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → c.Q := fun p => Φ (A.map (proj p))
+  let H' : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → c.Q := fun p => Φ (A.map (proj p))
   have hproj : LipschitzWith 1 proj := by
     have h := ((LipschitzWith.projIcc (zero_le_one : (0 : ℝ) ≤ 1)).comp
-      (LipschitzWith.prod_fst (α := ℝ) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))).prodMk
-        (LipschitzWith.prod_snd (α := ℝ) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+      (LipschitzWith.prod_fst (α := ℝ) (β := DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).prodMk
+        (LipschitzWith.prod_snd (α := ℝ) (β := DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     simpa only [proj, one_mul, max_self, Function.comp_apply] using h
-  have hproj_edist (p q : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
+  have hproj_edist (p q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       edist (proj p) (proj q) ≤ edist p q := by
     exact (hproj p q).trans_eq (one_mul _)
-  have hH' : ∀ p q : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+  have hH' : ∀ p q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       riemannianEDistOf g' (H' p) (H' q) ≤ (La : ℝ≥0∞) * edist p q := by
     intro p q
     rw [pullbackMetricCross_riemannianEDistOf g Φ.symm (H' p) (H' q)]
@@ -506,7 +505,7 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
           hLu (Geometry.diskRetraction z) (Geometry.diskRetraction w)
       _ ≤ (Lu : ℝ≥0∞) * edist z w :=
           mul_le_mul' le_rfl ((Geometry.diskRetraction_lipschitz z w).trans_eq (one_mul _))
-  have hglue : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+  have hglue : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       U (AddCircle.toCircle θ : ℂ) = H' (0, θ) := by
     intro θ
     let b : Disk := ⟨(AddCircle.toCircle θ : ℂ), by
@@ -540,7 +539,7 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (z : ℂ))
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (w : ℂ))]
     exact hKa (z : ℂ) (w : ℂ)
-  have hvtrace : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, vmap (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ₁ θ := by
+  have hvtrace : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, vmap (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ₁ θ := by
     intro θ
     have hb : DifferentialGeometry.Topology.attachDiskAnnulus U H' (DifferentialGeometry.Geometry.Measure.diskBoundary θ : ℂ) =
         H' (1, θ) :=
@@ -569,8 +568,8 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
     refine (Geometry.riemannianAreaDensity_congr g ?_).symm
     filter_upwards [isOpen_interior.mem_nhds hz] with w hw
     have hwmem : w ∈ unitSquare := interior_subset hw
-    have hp : proj (w.re, (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
-        ((⟨w.re, hwmem.1⟩ : Icc (0 : ℝ) 1), (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+    have hp : proj (w.re, (w.im : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+        ((⟨w.re, hwmem.1⟩ : Icc (0 : ℝ) 1), (w.im : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       simp only [proj, projIcc_of_mem zero_le_one hwmem.1]
     simp only [Geometry.cylinderLift, H', hp, Φ.symm_apply_apply]
     exact annulusExtension_agrees A.map hwmem

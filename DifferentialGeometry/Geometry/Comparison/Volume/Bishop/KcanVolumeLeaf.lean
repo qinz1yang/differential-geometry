@@ -11,9 +11,9 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,7 +38,7 @@ theorem normalized_ball_volume_of_centre
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf (G n) (x n) r,
         ENNReal.ofReal (κ' * a ^ 3) ≤
           riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y a) :=
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_ballVolume_lower_bound_of_centre_volume_of_pow
+  DifferentialGeometry.Geometry.Comparison.Volume.Bishop.exists_ballVolume_lower_bound_of_centre_volume_of_pow
     (k := 3) G x hκ ha₀ hvx hgeo
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

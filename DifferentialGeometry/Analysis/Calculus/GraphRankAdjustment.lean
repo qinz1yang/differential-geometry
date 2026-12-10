@@ -165,7 +165,6 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]

@@ -11,19 +11,14 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,28 +27,28 @@ variable [I.Boundaryless] [BoundarylessManifold I M]
 
 local instance connectionDifferenceJointTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  TensorField.tensorRSModelNormedAddCommGroup r s
 
 local instance connectionDifferenceJointTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  TensorField.tensorRSModelNormedSpace r s
 
 local instance connectionDifferenceJointTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  TensorField.tensorRSBundleTopology r s
 
 local instance connectionDifferenceJointTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  TensorField.tensorRSBundleFiber r s
 
 omit [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem const_gram_joint
     (q : SmoothRiemannianMetric I M) (α : M) {S : Set ℝ} :
-    chartGramFamilyJointSmoothOn (I := I) (fun _ : ℝ => q) α S := by
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilyJointSmoothOn (I := I) (fun _ : ℝ => q) α S := by
   intro a b t₀ y₀ _ht hy
   have hsnd : ContDiffAt ℝ ∞ (Prod.snd : ℝ × E → E) (t₀, y₀) := contDiffAt_snd
-  exact (((chartGramOnE_contDiffOn (I := I) q α a b).mono interior_subset).contDiffAt
+  exact (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) q α a b).mono interior_subset).contDiffAt
     (isOpen_interior.mem_nhds hy)).comp (t₀, y₀) hsnd
 
 omit [T2Space M] [BoundarylessManifold I M] in
@@ -62,7 +57,7 @@ private theorem christ_const_joint
     (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
-        chartChristoffel (I := I) q α i j k (extChartAt I α p.1))
+        ChartBridge.Christoffel.chartChristoffel (I := I) q α i j k (extChartAt I α p.1))
       ((chartAt H α).source ×ˢ S) := by
   classical
   have hG := const_gram_joint (I := I) q α (S := S)
@@ -80,9 +75,9 @@ private theorem christ_const_joint
   have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α
       ((extChartAt I α).map_source hxsrc)
-  have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => q) α hG i j k ht hy
+  have hentry := DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => q) α hG i j k ht hy
   have hentryM : ContMDiffAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) q α i j k r.2)
+      (fun r : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) q α i j k r.2)
       (p.2, extChartAt I α p.1) := hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × E) ∞
       (fun z : M × ℝ => (z.2, extChartAt I α z.1))
@@ -99,12 +94,12 @@ private theorem covComp_joint
     (α : M) (i : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
-        (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p.1))
+        (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i p.1))
       ((chartAt H α).source ×ˢ S) := by
   have hbase := cotangentSection_chartComponent_contMDiffOn (I := I) om α i
   have hcomp : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => Tensor0SSpace.toModel (om p.1)
-        (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p.1))
+        (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i p.1))
       ((chartAt H α).source ×ˢ S) :=
     hbase.comp contMDiffOn_fst (fun _p hp => hp.1)
   refine hcomp.congr ?_
@@ -113,28 +108,28 @@ private theorem covComp_joint
 
 omit [BoundarylessManifold I M] in
 private theorem conn_pair_joint
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M)
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, fun x : M => Tensor0SSpace 1 I x⟯)
     (α : M) (j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
         ((show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-            connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1))
-          ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1,
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1])
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1))
+          ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j p.1,
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k p.1])
       ((chartAt H α).source ×ˢ D.regular) := by
   classical
   have hsum : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => ∑ a : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) (g_fam p.2) α k j a (extChartAt I α p.1) -
-          chartChristoffel (I := I) q α k j a (extChartAt I α p.1)) *
-        (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p.1))
+        (ChartBridge.Christoffel.chartChristoffel (I := I) (g_fam p.2) α k j a (extChartAt I α p.1) -
+          ChartBridge.Christoffel.chartChristoffel (I := I) q α k j a (extChartAt I α p.1)) *
+        (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α a p.1))
       ((chartAt H α).source ×ˢ D.regular) := by
     refine contMDiffOn_finsetSum (fun a _ => ?_)
-    exact ((MetricFamilySmoothOn.chartChristoffel_comp_extChartAt_jointContMDiffOn
+    exact ((DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffel_comp_extChartAt_jointContMDiffOn
       (I := I) g_fam hG α k j a).sub
       (_root_.DifferentialGeometry.Geometry.Connection.christ_const_joint (I := I) q α k j a)).mul
         (covComp_joint (I := I) om α a)
@@ -144,9 +139,9 @@ private theorem conn_pair_joint
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
       extChartAt_source (I := I)]
     exact hx
-  rw [connectionDifferenceFib_apply_eval]
+  rw [ConnectionDifference.connectionDifferenceFib_apply_eval]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_chartBasis_pair_eq_sum
+  rw [DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.connectionDifference_chartBasis_pair_eq_sum
     (I := I) (g_fam p.2) q α hxgood j k]
   set φ : TangentSpace I p.1 →L[ℝ] ℝ :=
     continuousMultilinearCurryFin1 ℝ (TangentSpace I p.1) ℝ
@@ -163,16 +158,16 @@ private theorem conn_pair_joint
 
 omit [BoundarylessManifold I M] in
 private theorem connectionDifference_app_joint
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M)
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, fun x : M => Tensor0SSpace 1 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun x : M => Tensor0SSpace 2 I x) p.1
         ((show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-          connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)))
+          ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)))
       ((Set.univ : Set M) ×ˢ D.regular) := by
   classical
   let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
@@ -180,7 +175,7 @@ private theorem connectionDifference_app_joint
   set α := p₀.1
   set e := trivializationAt (Tensor0SModel 2 ℝ E)
     (fun x : M => Tensor0SSpace 2 I x) α with he
-  set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2
+  set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) 2
   rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
@@ -197,7 +192,7 @@ private theorem connectionDifference_app_joint
       ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
         (fun p : M × ℝ => Bcmm.repr
           (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-            connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2 σ)
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2 σ)
         ((Set.univ : Set M) ×ˢ D.regular) p₀ := by
     intro σ
     have hscal := conn_pair_joint (I := I) g_fam hG q om α (σ 0) (σ 1)
@@ -205,34 +200,34 @@ private theorem connectionDifference_app_joint
     have hcoordinates : ∀ {z : M × ℝ}, z.1 ∈ e.baseSet →
         Bcmm.repr
             (e ⟨z.1, (show Tensor0SSpace 1 I z.1 →L[ℝ] Tensor0SSpace 2 I z.1 from
-              connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)⟩).2 σ =
+              ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)⟩).2 σ =
           ((show Tensor0SSpace 1 I z.1 →L[ℝ] Tensor0SSpace 2 I z.1 from
-              connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1))
-            ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 0) z.1,
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) z.1] := by
+              ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1))
+            ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (σ 0) z.1,
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (σ 1) z.1] := by
       intro z hzbase
       rw [continuousMultilinearMap_basis_repr]
       have hcoe :
           (e ⟨z.1, (show Tensor0SSpace 1 I z.1 →L[ℝ] Tensor0SSpace 2 I z.1 from
-            connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)⟩).2 =
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)⟩).2 =
             (e.linearMapAt ℝ z.1)
               ((show Tensor0SSpace 1 I z.1 →L[ℝ] Tensor0SSpace 2 I z.1 from
-                connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)) :=
+                ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)) :=
         (congrFun (Trivialization.coe_linearMapAt_of_mem (R := ℝ) (e := e) hzbase) _).symm
       rw [hcoe]
-      have happly := TensorMultilinear.tensor0SBundle_linearMapAt_apply_of_mem
+      have happly := Multilinear.Bundle.tensor0SBundle_linearMapAt_apply_of_mem
         (I := I) α z.1 hzbase
         (Tensor0SSpace.toModel
           ((show Tensor0SSpace 1 I z.1 →L[ℝ] Tensor0SSpace 2 I z.1 from
-            connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)))
-        (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ a))
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1)))
+        (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (σ a))
       rw [Tensor0SSpace.toModel,
         (tensor0SSpaceContinuousLinearEquiv (I := I) 2 z.1).symm_apply_apply] at happly
       rw [happly]
       change Tensor0SSpace.eval
-          ((connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1))
+          ((ConnectionDifference.connectionDifferenceFib (I := I) (g_fam z.2) q z.1) (om z.1))
             (fun a => (trivializationAt E (TangentSpace I) α).symmL ℝ z.1
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ a))) = _
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (σ a))) = _
       congr 1
       funext a
       fin_cases a <;> rfl
@@ -251,19 +246,19 @@ private theorem connectionDifference_app_joint
       (fun p : M × ℝ => fun σ : Fin 2 → Fin (Module.finrank ℝ E) =>
         Bcmm.repr
           (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-            connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2 σ)
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2 σ)
       ((Set.univ : Set M) ×ˢ D.regular) p₀ :=
     contMDiffWithinAt_pi_module_iff.mpr (fun σ => hcoordEach σ)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ =>
         (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-          connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2)
+          ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2)
       ((Set.univ : Set M) ×ˢ D.regular) p₀ := by
     have hequiv :=
       (Bcmm.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt
         (x := Bcmm.equivFun
           (e ⟨p₀.1, (show Tensor0SSpace 1 I p₀.1 →L[ℝ] Tensor0SSpace 2 I p₀.1 from
-            connectionDifferenceFib (I := I) (g_fam p₀.2) q p₀.1)
+            ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p₀.2) q p₀.1)
               (om p₀.1)⟩).2)).comp_contMDiffWithinAt
         p₀ hcoordVec
     refine hequiv.congr_of_eventuallyEq ?_ ?_
@@ -274,21 +269,21 @@ private theorem connectionDifference_app_joint
 
 omit [BoundarylessManifold I M] in
 theorem connectionDifferenceSection_contMDiffOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 1 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 1 2 ℝ E)
         (E := fun x : M => TensorRSSpace 1 2 I x) p.1
-        (connectionDifferenceFib (I := I) (g_fam p.2) q p.1))
+        (ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 1 ℝ E) (V₁ := fun x : M => Tensor0SSpace 1 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ =>
       (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-        connectionDifferenceFib (I := I) (g_fam p.2) q p.1))
+        ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1))
     (S := D.regular)
   intro om
   exact connectionDifference_app_joint (I := I) g_fam hG q om

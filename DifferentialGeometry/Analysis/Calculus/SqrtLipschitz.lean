@@ -34,7 +34,7 @@ theorem abs_sqrt_sq_add_sq_sub_le_of_abs (A d e : ℝ) :
 
 end Real
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem sqrt_sq_add_sq_le (A B A' B' : ℝ) :
     √(A ^ 2 + B ^ 2) ≤ √(A' ^ 2 + B' ^ 2) + (|A - A'| + |B - B'|) := by
@@ -55,15 +55,15 @@ theorem sqrt_sq_add_sq_le (A B A' B' : ℝ) :
   refine ⟨by positivity, ?_⟩
   nlinarith [mul_nonneg (abs_nonneg (A - A')) (abs_nonneg (B - B'))]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus
 
 namespace Real
 
 theorem abs_sqrt_sq_add_sq_sub_le_l1 (A B A' B' : ℝ) :
     |√(A ^ 2 + B ^ 2) - √(A' ^ 2 + B' ^ 2)| ≤ |A - A'| + |B - B'| := by
   rw [abs_le]
-  have := DifferentialGeometry.MetricGeometry.sqrt_sq_add_sq_le A B A' B'
-  have h2 := DifferentialGeometry.MetricGeometry.sqrt_sq_add_sq_le A' B' A B
+  have := DifferentialGeometry.Analysis.Calculus.sqrt_sq_add_sq_le A B A' B'
+  have h2 := DifferentialGeometry.Analysis.Calculus.sqrt_sq_add_sq_le A' B' A B
   rw [abs_sub_comm A' A, abs_sub_comm B' B] at h2
   constructor <;> linarith
 

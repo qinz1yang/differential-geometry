@@ -18,9 +18,8 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,16 +57,15 @@ theorem IsGeometricSolutionOn.neg_tangent_div_speed_periodic
   have hα : α (x + 1) t = α x t := hc.tangent_periodic ht x
   rw [hα, c.speed_add_period g t x hγ]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -76,8 +74,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [I.Boundaryless] in
 theorem CurveMap.IsGeometricSolutionOn.exists_diffeomorph_flow_isSolutionOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hJ : Icc a b ⊆ D.regular)
     {c : CurveMap M} {α : ℝ → ℝ → ℝ}
     (hc : c.IsGeometricSolutionOn g (Icc a b) α) :
@@ -159,8 +157,8 @@ theorem CurveMap.IsGeometricSolutionOn.exists_diffeomorph_flow_isSolutionOn
 
 omit [I.Boundaryless] in
 theorem CurveMap.IsGeometricSolutionOn.exists_reparametrization_isSolutionOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hJ : Icc a b ⊆ D.regular)
     {c : CurveMap M} {α : ℝ → ℝ → ℝ}
     (hc : c.IsGeometricSolutionOn g (Icc a b) α) :
@@ -175,7 +173,7 @@ theorem CurveMap.IsGeometricSolutionOn.exists_reparametrization_isSolutionOn
 
 omit [I.Boundaryless] in
 theorem geometric_solution_gauge_normalization
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :
     geometricSolutionGaugeNormalization (I := I) (M := M) B := by
   intro s u hsu hwindow c α hc
@@ -190,17 +188,16 @@ theorem geometric_solution_gauge_normalization
       CurveMap.IsSolutionOn (I := I) (fun z t => c (ψ.map t z) t)
         B.family.metric (Icc s u) from ⟨φ, hφ, hsol⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 
 open Filter Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -209,10 +206,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_diffeomorph_flow_lift_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι}
-    {D : ι → RealTimeInterval} {DInf : RealTimeInterval}
+    {D : ι → Analysis.TimeInterval.RealTimeInterval} {DInf : Analysis.TimeInterval.RealTimeInterval}
     {g : ι → ℝ → SmoothRiemannianMetric I M} {gInf : ℝ → SmoothRiemannianMetric I M}
-    (hG : ∀ i, MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
-    (hGInf : MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
+    (hG : ∀ i, DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
+    (hGInf : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
     {a b : ℝ} (hab : a < b)
     (hJ : ∀ i, Icc a b ⊆ (D i).regular) (hJInf : Icc a b ⊆ DInf.regular)
     {c : ι → CurveMap M} {cInf : CurveMap M}
@@ -314,17 +311,16 @@ theorem exists_diffeomorph_flow_lift_tendstoUniformlyOn
     rw [hβInfEq t ht] at hh
     exact hh
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -394,17 +390,16 @@ theorem tendstoUniformlyOn_gaugeCoefficient_of_diffusion
     · rw [hEqInf q.2 hq.2, fderiv_const_smul_field, fderiv_const_smul_field]
       rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -498,17 +493,16 @@ theorem tendstoUniformlyOn_iteratedFDeriv_gaugeCoefficient_of_diffusion
     · simp [Phi] at hr
     · simpa [Phi, Nat.cast_one] using hconv
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 
 open Filter Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -517,10 +511,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι}
-    {D : ι → RealTimeInterval} {DInf : RealTimeInterval}
+    {D : ι → Analysis.TimeInterval.RealTimeInterval} {DInf : Analysis.TimeInterval.RealTimeInterval}
     {g : ι → ℝ → SmoothRiemannianMetric I M} {gInf : ℝ → SmoothRiemannianMetric I M}
-    (hG : ∀ i, MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
-    (hGInf : MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
+    (hG : ∀ i, DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
+    (hGInf : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
     {a b : ℝ} (hab : a < b)
     (hJ : ∀ i, Icc a b ⊆ (D i).regular) (hJInf : Icc a b ⊆ DInf.regular)
     {c : ι → CurveMap M} {cInf : CurveMap M}
@@ -599,6 +593,6 @@ theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn
     rw [hβInfEq t ht] at hh
     exact hh
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

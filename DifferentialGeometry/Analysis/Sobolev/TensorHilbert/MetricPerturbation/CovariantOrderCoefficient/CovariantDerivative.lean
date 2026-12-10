@@ -27,38 +27,30 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open
     DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (metricCauchySchwarzBound ccTensorBilinSymm)
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Metric.Perturbation (metricCauchySchwarzBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -78,7 +70,7 @@ private local instance tangentBilinearEndomorphismNormedSpace (x : M) :
 private local instance tensor0STotalSpaceTopology (s : ℕ) :
     TopologicalSpace (TotalSpace (Tensor0SModel s ℝ E)
       (fun x : M => Tensor0SSpace s I x)) :=
-  Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
+  DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem termSlotEndoCc_curry_apply (g : SmoothRiemannianMetric I M)
@@ -89,7 +81,7 @@ private theorem termSlotEndoCc_curry_apply (g : SmoothRiemannianMetric I M)
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term).toSection x) A)) u =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) u) A := by
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) u) A := by
   rw [termSlotEndoCc_toSection]
   change (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x
     (bilinearSlotInsertCLM (I := I) (M := M) s x (Term x) A)) u = _
@@ -100,9 +92,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 omit [FiniteDimensional ℝ E] in
 lemma slotInsertEndoFib_sub_left (s : ℕ) (k : Fin s) (x : M)
     (Λ₁ Λ₂ : TangentSpace I x →L[ℝ] TangentSpace I x) :
-    slotInsertEndoFib (I := I) (M := M) s k x (Λ₁ - Λ₂) =
-      slotInsertEndoFib (I := I) (M := M) s k x Λ₁ -
-        slotInsertEndoFib (I := I) (M := M) s k x Λ₂ := by
+    SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x (Λ₁ - Λ₂) =
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x Λ₁ -
+        SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x Λ₂ := by
   rw [sub_eq_add_neg, sub_eq_add_neg]
   rw [show (-Λ₂ : TangentSpace I x →L[ℝ] TangentSpace I x) = ((-1 : ℝ)) • Λ₂ from by
     rw [neg_one_smul]]
@@ -126,20 +118,20 @@ private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
     (x : M) (v : E) :
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace q I x from
         tensorCovDerivAt (I := I) (M := M) g r q S x v) (W x) =
-      (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
+      (show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel q ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace q I x) from by
         let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
           exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-        exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
+        exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
           (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace q I y from
             S.toSection y) (W y)) x v
         - (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace q I x from
             S.toSection x)
-          ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
+          ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x) from by
             let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
               exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-            exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+            exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
             W x v) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r
   let w : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun y : M => Tensor0SSpace r I y)⟯ :=
     ⟨W, hW⟩
@@ -159,20 +151,20 @@ private theorem tensorCovDerivAt_section_apply_add
       (fun y : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
         (E := fun z : M => Tensor0SSpace r I z) y (W y)))
     (x : M) (v : E) :
-    (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
+    (show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel q ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace q I x) from by
       let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
         exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-      exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
+      exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
         (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace q I y from
           S.toSection y) (W y)) x v =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace q I x from
           tensorCovDerivAt (I := I) (M := M) g r q S x v) (W x)
         + (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace q I x from
             S.toSection x)
-          ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
+          ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x) from by
             let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
               exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-            exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v) := by
+            exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v) := by
   have h := tensorCovDerivAt_apply_section (I := I) (M := M) g r q S W hW x v
   rw [eq_sub_iff_add_eq] at h
   exact h.symm
@@ -191,25 +183,25 @@ private theorem tensorCovDerivAt_curried_apply_section
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) q x
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (q + 1) I x from
           tensorCovDerivAt (I := I) (M := M) g r (q + 1) S x v) (W x))) (Y x) =
-      (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
+      (show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel q ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace q I x) from by
         let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
           exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-        exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
-          (fun y : M => Tensor0SNabla.curriedSection I M
+        exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
+          (fun y : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M
             (fun z : M => (show Tensor0SSpace r I z →L[ℝ] Tensor0SSpace (q + 1) I z from
               S.toSection z) (W z)) y (Y y)) x v
-        - Tensor0SNabla.curriedSection I M
+        - DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M
             (fun z : M => (show Tensor0SSpace r I z →L[ℝ] Tensor0SSpace (q + 1) I z from
               S.toSection z) (W z)) x
             ((leviCivitaConnection (I := I) g) (fun y => Y y) x v)
         - (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) q x
             ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (q + 1) I x from
               S.toSection x)
-              ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
+              ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x) from by
                 let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
                   exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-                exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v))) (Y x) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
+                exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v))) (Y x) := by
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r
   let w : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun y : M => Tensor0SSpace r I y)⟯ :=
     ⟨W, hW⟩
@@ -249,16 +241,16 @@ private theorem termSlotEndoCc_curriedSection_eq
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
     (W : ∀ y : M, Tensor0SSpace (s + 1) I y)
     (Y : ContMDiffSection I E ∞ (TangentSpace I)) :
-    (fun y : M => Tensor0SNabla.curriedSection I M
+    (fun y : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ]
           Tensor0SSpace (s + 1 + 1) I z from
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term).toSection z) (W z)) y (Y y)) =
       (fun y : M => (show Tensor0SSpace (s + 1) I y →L[ℝ]
         Tensor0SSpace (s + 1) I y from
-        (endoSlotZeroCcTensor (I := I) (M := M) g s
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s
           (bilinEndoAppliedSection (I := I) (M := M) Term Y)).toSection y) (W y)) := by
   funext y
-  rw [Tensor0SNabla.curriedSection_apply, slotInsertEndoCc_toSection]
+  rw [DifferentialGeometry.Geometry.Connection.Realization.curriedSection_apply, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection]
   exact termSlotEndoCc_curry_apply (I := I) (M := M) g s Term y (W y) (Y y)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -275,21 +267,21 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
           tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1 + 1)
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term) x v) (W x))) (Y x) =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
-          ((endoCovariantDerivative (I := I) (M := M) g)
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+          ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
             (bilinEndoAppliedSection (I := I) (M := M) Term Y) x v) (W x)
-        - slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+        - SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
             ((Term x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v)) (W x) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) (s + 1)
   have hbridge := termSlotEndoCc_curriedSection_eq (I := I) (M := M) g s Term W Y
-  have hEndoSI := tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g s
+  have hEndoSI := Tensor.CovGrad.OperatorField.Calculus.tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g s
     (bilinEndoAppliedSection (I := I) (M := M) Term Y) x v
   set Lw : Tensor0SSpace (s + 1) I x :=
-    (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel (s + 1) ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace (s + 1) I x) from by
+    (show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.Tensor0SModel (s + 1) ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (s + 1) I x) from by
       let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
         exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
-      exact Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)) W x v with hLw
+      exact TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)) W x v with hLw
   set NY : TangentSpace I x :=
     (leviCivitaConnection (I := I) g) (fun y => Y y) x v with hNY
   have hT := tensorCovDerivAt_curried_apply_section (I := I) (M := M)
@@ -297,18 +289,18 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
   rw [hT, hbridge, ← hNY, ← hLw]
   have hSI := tensorCovDerivAt_section_apply_add (I := I) (M := M)
     g (s + 1) (s + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g s
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s
         (bilinEndoAppliedSection (I := I) (M := M) Term Y)) W hW x v
-  rw [hSI, hEndoSI, slotInsertEndoCc_toSection,
-    Tensor0SNabla.curriedSection_apply,
+  rw [hSI, hEndoSI, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection,
+    DifferentialGeometry.Geometry.Connection.Realization.curriedSection_apply,
     termSlotEndoCc_curry_apply (I := I) (M := M) g s Term x (W x) NY,
     termSlotEndoCc_curry_apply (I := I) (M := M) g s Term x Lw (Y x)]
   exact add_sub_sub_cancel_right
-    (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
-      ((endoCovariantDerivative (I := I) (M := M) g)
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+      ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
         (bilinEndoAppliedSection (I := I) (M := M) Term Y) x v) (W x))
-    (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) NY) (W x))
-    (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) (Y x)) Lw)
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) NY) (W x))
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) (Y x)) Lw)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_termSlotEndoCc_curry_apply_sections
@@ -324,18 +316,18 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_apply_sections
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
           tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1 + 1)
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term) x v) (W x))) (Y x) =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (((bilinEndoCovariantDerivative (I := I) (M := M) g) Term x v) (Y x)) (W x) := by
   rw [tensorCovDerivAt_termSlotEndoCc_curry_curve (I := I) (M := M)
     g s Term W hW Y x v]
   rw [← sub_apply
-    (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
-      ((endoCovariantDerivative (I := I) (M := M) g)
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+      ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
         (bilinEndoAppliedSection (I := I) (M := M) Term Y) x v))
-    (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
       ((Term x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v))) (W x)]
   rw [← slotInsertEndoFib_sub_left (I := I) (M := M) (s + 1) 0 x
-    ((endoCovariantDerivative (I := I) (M := M) g)
+    ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g)
       (bilinEndoAppliedSection (I := I) (M := M) Term Y) x v)
     ((Term x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v))]
   congr 1
@@ -352,7 +344,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_eq_slotInsertEndoFib
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
           tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1 + 1)
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term) x v) D)) v0 =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (((bilinEndoCovariantDerivative (I := I) (M := M) g) Term x v) v0) D := by
   obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Tensor0SModel (s + 1) ℝ E) (V := fun y : M => Tensor0SSpace (s + 1) I y)
@@ -439,7 +431,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_slotInsert_section
         (sharpTermCc (I := I) g₀ g₁).toSection x) D from rfl]
   change Tensor0SSpace.eval _ v = Tensor0SSpace.eval (_ + _) v
   rw [Tensor0SSpace.eval_add]
-  have hcov := covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eval
+  have hcov := Integration.L2.Tensor.covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eval
     (I := I) (M := M) g₀ g₁ x D v
   change Tensor0SSpace.eval _ v = Tensor0SSpace.eval _ (Matrix.vecTail v) at hcov
   rw [hcov]
@@ -463,7 +455,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoeffic
             ((iteratedCovGrad (I := I) g₀ 2 3 m (connTermCc (I := I) g₀ g₁)).toSection x) +
         2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 ((2 + 1) + m) x
             ((iteratedCovGrad (I := I) g₀ 2 3 m (sharpTermCc (I := I) g₀ g₁)).toSection x) := by
-  rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 2 2 m
+  rw [← Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 2 2 m
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) x]
   rw [covGrad_inverseMetricDifferenceSlotCoefficient_eq_slotInsert_section (I := I) g₀ g₁]
   rw [iteratedCovGrad_add]

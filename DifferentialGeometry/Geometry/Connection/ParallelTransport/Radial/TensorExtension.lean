@@ -12,21 +12,18 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial
 
 open _root_.Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -49,12 +46,12 @@ private theorem inner0S_four_orthonormalBasis_sq
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) g x basis)
     (A B : Tensor04At (I := I) (M := M) x) :
-    inner0S (I := I) g x 4 A B =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 A B =
       ∑ I0 : Fin 4 → Fin 3,
         A (fun a => basis (I0 a)) * B (fun a => basis (I0 a)) := by
   classical
   let gInv : Fin 3 → Fin 3 → ℝ := fun i j => if i = j then 1 else 0
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
     intro i j
     constructor
     · calc
@@ -99,13 +96,13 @@ private theorem inner0S_four_orthonormalBasis_sq
       rw [Finset.prod_eq_zero (Finset.mem_univ a) hzero]
       rw [ite_eq_right hIJ]
   calc
-    inner0S (I := I) g x 4 A B
-        = coordInner0S (I := I) (x := x) 4 gInv A B basis := by
-            exact inner0S_eq_coord (I := I) g x 4 basis gInv hinv A B
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 A B
+        = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.coordInner0S (I := I) (x := x) 4 gInv A B basis := by
+            exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_eq_coord (I := I) g x 4 basis gInv hinv A B
     _ = ∑ I0 : Fin 4 → Fin 3, ∑ J0 : Fin 4 → Fin 3,
           (∏ a : Fin 4, gInv (I0 a) (J0 a)) * A (fun a => basis (I0 a)) *
             B (fun a => basis (J0 a)) := by
-          unfold coordInner0S
+          unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.coordInner0S
           apply Finset.sum_congr rfl
           intro I0 _
           apply Finset.sum_congr rfl
@@ -130,7 +127,7 @@ omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
 omit [NeZero (Module.finrank ℝ E)] in
 theorem radialParallelTransportSection_add [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     (u w : TangentSpace I p) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     radialParallelTransportSection (I := I) g p hX (u + w) t =
       radialParallelTransportSection (I := I) g p hX u t +
@@ -145,17 +142,17 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
   have hIcc_sub : Set.Icc (0 : ℝ) 1 ⊆ Set.Icc (-1 : ℝ) 2 := by
     intro s hs
     exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  let U : Set ℝ := {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p}
+  let U : Set ℝ := {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p}
   have hsub : Set.Icc (0 : ℝ) 1 ⊆ U := by
     intro s hs
-    exact norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
+    exact Geodesic.norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
   have hcd : ContDiffOn ℝ 2 (chartCurve (I := I) p γ) U := by
-    simpa [γ, U] using (radialCurve_chartCurve_contDiffOn (I := I) g p (v := X))
+    simpa [γ, U] using (Geodesic.radialCurve_chartCurve_contDiffOn (I := I) g p (v := X))
   have hcd1 : ContDiffOn ℝ 1 (chartCurve (I := I) p γ) U :=
     hcd.of_le (WithTop.coe_le_coe.2 (by norm_num : (1 : ℕ∞) ≤ (2 : ℕ∞)))
   have hu : ContinuousOn (fun τ : ℝ => deriv (chartCurve (I := I) p γ) τ) (Set.Icc 0 1) := by
     have hd : ContDiffOn ℝ 0 (deriv (chartCurve (I := I) p γ)) U :=
-      hcd1.deriv_of_isOpen (radialCurve_domain_isOpen (I := I) g p X)
+      hcd1.deriv_of_isOpen (Geodesic.radialCurve_domain_isOpen (I := I) g p X)
         (by norm_num : (0 : WithTop ℕ∞) + 1 ≤ (1 : WithTop ℕ∞))
     exact (hd.continuousOn).mono hsub
   have hγ : ContinuousOn (chartCurve (I := I) p γ) (Set.Icc 0 1) := by
@@ -164,13 +161,13 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
     have hmaps : Set.MapsTo γ (Set.Icc 0 1) (extChartAt I p).source := by
       intro s hs
       rw [extChartAt_source]
-      exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
+      exact Geodesic.radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
     have hγcont : ContinuousOn γ U :=
-      (radialCurve_contMDiffOn_two (I := I) g p (v := X)).continuousOn
+      (Geodesic.radialCurve_contMDiffOn_two (I := I) g p (v := X)).continuousOn
     exact hφ.comp (hγcont.mono hsub) hmaps
   have hsrc : ∀ τ ∈ Set.Icc (0 : ℝ) 1, γ τ ∈ (chartAt H p).source := by
     intro τ hτ
-    exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hτ)
+    exact Geodesic.radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hτ)
   have hODE : ∀ (η₀ : TangentSpace I p), ∀ τ ∈ Set.Icc (0 : ℝ) 1,
       HasDerivWithinAt (chartRepAt (I := I) γ (radialParallelTransportSection (I := I) g p hX η₀) 0)
         (- chartChristoffelContraction (I := I) g p
@@ -212,7 +209,7 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
         rw [show Y₂ τ = chartRepAt (I := I) γ Pu 0 τ + chartRepAt (I := I) γ Pw 0 τ by rfl]
         rw [show chartRepAt (I := I) γ Pu 0 τ = chartRepAt (I := I) γ (radialParallelTransportSection (I := I) g p hX u) 0 τ by rfl]
         rw [show chartRepAt (I := I) γ Pw 0 τ = chartRepAt (I := I) γ (radialParallelTransportSection (I := I) g p hX w) 0 τ by rfl]
-        rw [ChartChristoffel.contraction_add_right]
+        rw [ParallelTransport.contraction_add_right]
         abel
     convert hsum using 1
     · exact hderiv.symm
@@ -226,7 +223,7 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
       exact map_add ((trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ 0)) u w
     simpa [Puv, Pu, Pw, radialParallelTransportSection_initial] using h1
   have hEq01 : Set.EqOn Y₁ Y₂ (Set.Icc (0 : ℝ) 1) :=
-    parallel_local_uniqueness_on_Icc (I := I) g p γ
+    ParallelTransport.Construction.parallel_local_uniqueness_on_Icc (I := I) g p γ
       (fun τ => deriv (chartCurve (I := I) p γ) τ) ⟨le_rfl, by norm_num⟩
       hu hγ hsrc hY₁ hY₂ h0eq
   have hEq_t : Y₁ t = Y₂ t := hEq01 ht
@@ -239,7 +236,7 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
     change (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ t) (Puv t) =
       (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ t) (Pu t) +
         (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ t) (Pw t) at hchart
-    rw [show γ 0 = p from (radialCurve_zero (I := I) g p X)] at hchart
+    rw [show γ 0 = p from (Geodesic.radialCurve_zero (I := I) g p X)] at hchart
     have hround_l : (trivializationAt E (TangentSpace I) p).symmL ℝ (γ t)
         ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt ℝ (γ t) (Puv t)) = Puv t :=
       (trivializationAt E (TangentSpace I) p).symmL_continuousLinearMapAt (R := ℝ) hmem (Puv t)
@@ -256,7 +253,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem radialParallelTransportSection_smul [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     (c : ℝ) (u : TangentSpace I p) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     radialParallelTransportSection (I := I) g p hX (c • u) t =
       c • radialParallelTransportSection (I := I) g p hX u t := by
@@ -270,24 +267,24 @@ theorem radialParallelTransportSection_smul [I.Boundaryless]
     intro s hs
     exact ⟨le_trans (by norm_num : (-1 : ℝ) ≤ 0) hs.1,
       le_trans hs.2 (by norm_num : (1 : ℝ) ≤ 2)⟩
-  let U : Set ℝ := {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p}
+  let U : Set ℝ := {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p}
   have hsub : Set.Icc (0 : ℝ) 1 ⊆ U := by
     intro s hs
-    exact norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
+    exact Geodesic.norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX (hIcc_sub hs)
   have hcd : ContDiffOn ℝ 2 (chartCurve (I := I) p γ) U :=
-    radialCurve_chartCurve_contDiffOn (I := I) g p (v := X)
+    Geodesic.radialCurve_chartCurve_contDiffOn (I := I) g p (v := X)
   have hcd1 : ContDiffOn ℝ 1 (chartCurve (I := I) p γ) U :=
     hcd.of_le (WithTop.coe_le_coe.2 (by norm_num : (1 : ℕ∞) ≤ (2 : ℕ∞)))
   have hu : ContinuousOn (fun τ : ℝ => deriv (chartCurve (I := I) p γ) τ) (Set.Icc 0 1) := by
     have hd : ContDiffOn ℝ 0 (deriv (chartCurve (I := I) p γ)) U :=
-      hcd1.deriv_of_isOpen (radialCurve_domain_isOpen (I := I) g p X)
+      hcd1.deriv_of_isOpen (Geodesic.radialCurve_domain_isOpen (I := I) g p X)
         (by norm_num : (0 : WithTop ℕ∞) + 1 ≤ (1 : WithTop ℕ∞))
     exact hd.continuousOn.mono hsub
   have hγ : ContinuousOn (chartCurve (I := I) p γ) (Set.Icc 0 1) :=
     hcd.continuousOn.mono hsub
   have hsrc : ∀ τ ∈ Set.Icc (0 : ℝ) 1, γ τ ∈ (chartAt H p).source := by
     intro τ hτ
-    exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hτ)
+    exact Geodesic.radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc_sub hτ)
   have hODE : ∀ (η₀ : TangentSpace I p), ∀ τ ∈ Set.Icc (0 : ℝ) 1,
       HasDerivWithinAt (chartRepAt (I := I) γ (radialParallelTransportSection (I := I) g p hX η₀) 0)
         (- chartChristoffelContraction (I := I) g p
@@ -313,7 +310,7 @@ theorem radialParallelTransportSection_smul [I.Boundaryless]
         (deriv (chartCurve (I := I) p γ) τ)
         (c • chartRepAt (I := I) γ Pu 0 τ) (chartCurve (I := I) p γ τ))
       (Set.Icc (0 : ℝ) 1) τ
-    rw [ChartChristoffel.contraction_smul_right, ← smul_neg]
+    rw [ParallelTransport.contraction_smul_right, ← smul_neg]
     exact (hODE u τ hτ).const_smul c
   have h0eq : Y₁ 0 = Y₂ 0 := by
     change (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ 0)
@@ -325,7 +322,7 @@ theorem radialParallelTransportSection_smul [I.Boundaryless]
     exact map_smul
       ((trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ 0)) c u
   have hEq01 : Set.EqOn Y₁ Y₂ (Set.Icc (0 : ℝ) 1) :=
-    parallel_local_uniqueness_on_Icc (I := I) g p γ
+    ParallelTransport.Construction.parallel_local_uniqueness_on_Icc (I := I) g p γ
       (fun τ => deriv (chartCurve (I := I) p γ) τ) ⟨le_rfl, by norm_num⟩
       hu hγ hsrc hY₁ hY₂ h0eq
   have hchart : chartRepAt (I := I) γ Pcu 0 t = c • chartRepAt (I := I) γ Pu 0 t :=
@@ -336,7 +333,7 @@ theorem radialParallelTransportSection_smul [I.Boundaryless]
   have hsec : Pcu t = c • Pu t := by
     change (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ t) (Pcu t) =
       c • (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ t) (Pu t) at hchart
-    rw [show γ 0 = p from (radialCurve_zero (I := I) g p X)] at hchart
+    rw [show γ 0 = p from (Geodesic.radialCurve_zero (I := I) g p X)] at hchart
     have hround := congrArg ((trivializationAt E (TangentSpace I) p).symmL ℝ (γ t)) hchart
     rw [(trivializationAt E (TangentSpace I) p).symmL_continuousLinearMapAt (R := ℝ) hmem (Pcu t),
       map_smul,
@@ -355,13 +352,13 @@ theorem radialTransportSection_linear_add [I.Boundaryless]
   by_cases hy : y ∈ radialTransportSectionDomain (I := I) g p
   · rw [radialTransportSection]
     have hcond : y ∈ (normalChartAt (I := I) g p).source ∧
-        ‖normalChartAt (I := I) g p y‖ < radialRadius (I := I) g p := by
+        ‖normalChartAt (I := I) g p y‖ < Geodesic.radialRadius (I := I) g p := by
       simpa [radialTransportSectionDomain] using hy
     simp_rw [radialTransportSection, dite_eq_left hcond]
     exact radialParallelTransportSection_add (I := I) g p hcond.2 u w (t := 1)
       ⟨by norm_num, by norm_num⟩
   · have hnot : ¬(y ∈ (normalChartAt (I := I) g p).source ∧
-        ‖normalChartAt (I := I) g p y‖ < radialRadius (I := I) g p) := by
+        ‖normalChartAt (I := I) g p y‖ < Geodesic.radialRadius (I := I) g p) := by
       simpa [radialTransportSectionDomain] using hy
     simp_rw [radialTransportSection, dite_eq_right hnot]
     simp
@@ -376,13 +373,13 @@ theorem radialTransportSection_linear_smul [I.Boundaryless]
   by_cases hy : y ∈ radialTransportSectionDomain (I := I) g p
   · rw [radialTransportSection]
     have hcond : y ∈ (normalChartAt (I := I) g p).source ∧
-        ‖normalChartAt (I := I) g p y‖ < radialRadius (I := I) g p := by
+        ‖normalChartAt (I := I) g p y‖ < Geodesic.radialRadius (I := I) g p := by
       simpa [radialTransportSectionDomain] using hy
     simp_rw [radialTransportSection, dite_eq_left hcond]
     exact radialParallelTransportSection_smul (I := I) g p hcond.2 c u (t := 1)
       ⟨by norm_num, by norm_num⟩
   · have hnot : ¬(y ∈ (normalChartAt (I := I) g p).source ∧
-        ‖normalChartAt (I := I) g p y‖ < radialRadius (I := I) g p) := by
+        ‖normalChartAt (I := I) g p y‖ < Geodesic.radialRadius (I := I) g p) := by
       simpa [radialTransportSectionDomain] using hy
     simp_rw [radialTransportSection, dite_eq_right hnot]
     simp
@@ -391,7 +388,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 private lemma radialParallelTransportSection_chartGram_hasDerivAt_zero
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     (u w : TangentSpace I p) {t : ℝ} (ht : t ∈ Set.Ioo (-1 : ℝ) 2) :
     let _ := manifoldOne
     let _ := boundaryless
@@ -410,22 +407,22 @@ private lemma radialParallelTransportSection_chartGram_hasDerivAt_zero
   let W : ℝ → E := chartRepAt (I := I) γ Pw 0
   let uPrime : ℝ → E := fun t0 => deriv (chartCurve (I := I) p γ) t0
   let o : Set ℝ := Set.Ioo (-1 : ℝ) 2
-  have hdom : ∀ t0 : ℝ, t0 ∈ o → ‖t0 • (X : E)‖ < expMapC2Radius (I := I) g p := by
+  have hdom : ∀ t0 : ℝ, t0 ∈ o → ‖t0 • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     intro t0 ht0
-    exact norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX ⟨ht0.1.le, ht0.2.le⟩
+    exact Geodesic.norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX ⟨ht0.1.le, ht0.2.le⟩
   have hIcc : ∀ t0 : ℝ, t0 ∈ o → t0 ∈ Set.Icc (-1 : ℝ) 2 := by
     intro t0 ht0
     exact ⟨ht0.1.le, ht0.2.le⟩
   have hγdiff : ∀ t0 : ℝ, t0 ∈ o → DifferentiableAt ℝ (chartCurve (I := I) p γ) t0 := by
     intro t0 ht0
-    let U : Set ℝ := {u0 : ℝ | ‖u0 • (X : E)‖ < expMapC2Radius (I := I) g p}
+    let U : Set ℝ := {u0 : ℝ | ‖u0 • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p}
     have hcd : ContDiffOn ℝ 2 (chartCurve (I := I) p γ) U := by
-      simpa [γ, U] using (radialCurve_chartCurve_contDiffOn (I := I) g p (v := X))
-    have hUnhd : U ∈ 𝓝 t0 := (radialCurve_domain_isOpen (I := I) g p X).mem_nhds (hdom t0 ht0)
+      simpa [γ, U] using (Geodesic.radialCurve_chartCurve_contDiffOn (I := I) g p (v := X))
+    have hUnhd : U ∈ 𝓝 t0 := (Geodesic.radialCurve_domain_isOpen (I := I) g p X).mem_nhds (hdom t0 ht0)
     exact (hcd.contDiffAt hUnhd).differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0)
   have hsrc_o : ∀ t0 ∈ o, γ t0 ∈ (chartAt H p).source := by
     intro t0 ht0
-    exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc t0 ht0)
+    exact Geodesic.radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX (hIcc t0 ht0)
   have hmem : ∀ t0 ∈ o, chartCurve (I := I) p γ t0 ∈ interior (extChartAt I p).target := by
     intro t0 ht0
     have hxsrc : γ t0 ∈ (extChartAt I p).source := by
@@ -496,10 +493,10 @@ private lemma chartGramAlongCurve_eq_inner
         ((trivializationAt E (TangentSpace I) p).symmL ℝ (γ t) (W t)) := by
   rw [chartGramAlongCurve_def]
   have hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g p i j (chartCurve (I := I) p γ t) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g p (γ t) i j := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g p i j (chartCurve (I := I) p γ t) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p (γ t) i j := by
     intro i j
-    rw [chartGramOnE_def]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def]
     rw [chartCurve_def]
     rw [(extChartAt I p).left_inv (by rw [extChartAt_source]; exact hsrc)]
   simp_rw [hgram]
@@ -510,7 +507,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialParallelTransportSection_inner_eq
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     (u w : TangentSpace I p) {s : ℝ} (hs : s ∈ Set.Ioo (-1 : ℝ) 2) :
     let _ := manifoldOne
     let _ := boundaryless
@@ -528,10 +525,10 @@ theorem radialParallelTransportSection_inner_eq
   let o : Set ℝ := Set.Ioo (-1 : ℝ) 2
   have hγ0 : γ 0 = p := by
     dsimp [γ]
-    exact radialCurve_zero (I := I) g p X
+    exact Geodesic.radialCurve_zero (I := I) g p X
   have hsrc_o : ∀ t ∈ o, γ t ∈ (chartAt H p).source := by
     intro t ht
-    exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX ⟨ht.1.le, ht.2.le⟩
+    exact Geodesic.radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX ⟨ht.1.le, ht.2.le⟩
   have hderiv : ∀ t ∈ o, HasDerivAt f 0 t := by
     intro t ht
     have h := radialParallelTransportSection_chartGram_hasDerivAt_zero (I := I) g p hX u w ht
@@ -602,7 +599,7 @@ theorem radialTransportSection_inner_eq
   dsimp only
   classical
   have hcond : y ∈ (normalChartAt (I := I) g p).source ∧
-      ‖normalChartAt (I := I) g p y‖ < radialRadius (I := I) g p := by
+      ‖normalChartAt (I := I) g p y‖ < Geodesic.radialRadius (I := I) g p := by
     simpa [radialTransportSectionDomain] using hy
   let x : E := normalChartAt (I := I) g p y
   have hEq : y = expMap (I := I) g p ((1 : ℝ) • x) := by
@@ -777,16 +774,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 lemma mem_radialTransportSectionDomain_expMap
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     {s : ℝ} (hs : s ∈ Set.Ioo (-1 : ℝ) 1) :
     let _ := manifoldOne
     let _ := boundaryless
     expMap (I := I) g p (s • X) ∈ radialTransportSectionDomain (I := I) g p := by
   dsimp only
   classical
-  have hs_norm : ‖s • (X : E)‖ < expMapC2Radius (I := I) g p :=
-    norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX ⟨hs.1.le, by linarith [hs.2]⟩
-  have hs_rad : ‖s • (X : E)‖ < radialRadius (I := I) g p := by
+  have hs_norm : ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p :=
+    Geodesic.norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX ⟨hs.1.le, by linarith [hs.2]⟩
+  have hs_rad : ‖s • (X : E)‖ < Geodesic.radialRadius (I := I) g p := by
     have hnorm : ‖s • (X : E)‖ ≤ ‖(X : E)‖ := by
       rw [norm_smul, Real.norm_eq_abs]
       have habs : |s| ≤ 1 := by
@@ -798,7 +795,7 @@ lemma mem_radialTransportSectionDomain_expMap
   constructor
   · exact expMap_mem_normalChartAt_source_of_norm_lt_radialRadius (I := I) g p hs_norm
   · have hv : normalChartAt (I := I) g p (expMap (I := I) g p (s • X)) = s • (X : E) :=
-      normalChartAt_expMap_smul (I := I) g p (X : E) s (ball_subset_normalChartAt_target
+      normalChartAt_expMap_smul (I := I) g p (X : E) s (GaussLemma.ball_subset_normalChartAt_target
         (I := I) g p hs_norm)
     rw [hv]
     exact hs_rad
@@ -807,7 +804,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialTransportInverseAt_transport_eq
     (g : SmoothRiemannianMetric I M) (p : M)
-    {X : TangentSpace I p} (hX : ‖(X : E)‖ < radialRadius (I := I) g p)
+    {X : TangentSpace I p} (hX : ‖(X : E)‖ < Geodesic.radialRadius (I := I) g p)
     {s : ℝ} (hs : s ∈ Set.Ioo (-1 : ℝ) 1)
     (v : TangentSpace I p) :
     radialTransportInverseAt g p (expMap (I := I) g p (s • X))
@@ -841,7 +838,7 @@ theorem radialTransportSectionTensor_initial
     have hc : radialTransportSection g p v p = v :=
       radialTransportSection_center (I := I) g p v 0 (by
         rw [norm_zero]
-        exact radialRadius_pos (I := I) g p)
+        exact Geodesic.radialRadius_pos (I := I) g p)
     have hlin : radialTransportLinearMapAt g p p v = v := by
       simpa [radialTransportLinearMapAt] using hc
     have h := radialTransportInverseAt_left_inverse (I := I) g p p hmem v
@@ -860,12 +857,12 @@ omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M] [IsManifold I 3 M
   [T2Space (TangentBundle I M)] in
 private theorem tensor04Field_sum_apply
     {ι : Type*} [Fintype ι]
-    (A : ι → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : ι → Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 4)
     (y : M) :
     (∑ i, A i) y = ∑ i, A i y := by
   let L :
-      Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 4 →+
+      Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 4 →+
         ((z : M) → Tensor0SSpace 4 I z) :=
     { toFun := fun B z => B z
       map_zero' := by rfl
@@ -880,7 +877,7 @@ noncomputable def radialTransportTensorExtension
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I p))
     (η₀ : Tensor04At (I := I) (M := M) p)
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 4 :=
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 4 :=
   ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
     η₀ (fun a => basis (slots4 i j k l a)) •
       metricFormSection (I := I) (M := M) g 4 (fun a => W (slots4 i j k l a))
@@ -919,8 +916,8 @@ theorem radialTransportTensorExtension_apply
       (fun a => W (slots4 i j k l a)) y)
       (fun a => tangentSpaceModelContinuousLinearEquiv (I := I) y (v a)) = _
   rw [toModel_metricFormSection,
-    DifferentialGeometry.TensorMetric.separableFormAt_apply]
-  simp only [DifferentialGeometry.TensorMetric.modelInnerAt_apply,
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.separableFormAt_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply,
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -962,7 +959,7 @@ private theorem radialTransportSectionTensor_apply_eq_sum
       rfl
     rw [hTa, hTb]
     simpa [horth a b] using hinner
-  rw [tensor0S_apply_eq_sum (I := I) basisY (radialTransportSectionTensor g p η₀ y) v]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basisY (radialTransportSectionTensor g p η₀ y) v]
   apply Finset.sum_congr rfl
   intro J _
   have hcoeff : radialTransportSectionTensor g p η₀ y (fun a => basisY (J a)) =
@@ -974,21 +971,21 @@ private theorem radialTransportSectionTensor_apply_eq_sum
     change radialTransportInverseAt g p y hy
         (radialTransportLinearMapAt g p y (basis (J a))) = basis (J a)
     exact radialTransportInverseAt_left_inverse (I := I) g p y hy (basis (J a))
-  rw [component0S_apply, hcoeff]
+  rw [Coordinates.component0S_apply, hcoeff]
   congr 1
   apply Finset.prod_congr rfl
   intro a _
-  have hinv : MetricInverseInBasis (I := I) g y basisY
-      (identityInvMetric (Idx := Fin 3)) :=
-    Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I) g basisY
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g y basisY
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basisY
       (by simpa [OrthonormalBasisAt, delta3] using horthY)
   rw [DifferentialGeometry.Geometry.Curvature.basis_coord_eq_sum_inv_inner
-    (I := I) g basisY (identityInvMetric (Idx := Fin 3)) hinv]
+    (I := I) g basisY (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) hinv]
   rw [Finset.sum_eq_single (J a)]
-  · rw [identityInvMetric_apply_self, one_mul]
+  · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     rfl
   · intro b _ hba
-    rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hba.symm, zero_mul]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hba.symm, zero_mul]
   · intro ha
     exact absurd (Finset.mem_univ (J a)) ha
 
@@ -1108,9 +1105,9 @@ theorem radialTransportSectionTensor_inner_eq
     (g : SmoothRiemannianMetric I M) (p : M)
     (A B : Tensor04At (I := I) (M := M) p) (y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
-    inner0S (I := I) g y 4 (radialTransportSectionTensor g p A y)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4 (radialTransportSectionTensor g p A y)
         (radialTransportSectionTensor g p B y) =
-      inner0S (I := I) g p 4 A B := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 A B := by
   let e : TangentSpace I p ≃L[Real] TangentSpace I y :=
     radialTransportEquiv (I := I) g p y hy
   have he : ∀ v w : TangentSpace I p,
@@ -1129,9 +1126,9 @@ theorem radialTransportSectionTensor_isometry
     (g : SmoothRiemannianMetric I M) (p : M)
     (η₀ : Tensor04At (I := I) (M := M) p) (y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
-    inner0S (I := I) g y 4 (radialTransportSectionTensor g p η₀ y)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4 (radialTransportSectionTensor g p η₀ y)
         (radialTransportSectionTensor g p η₀ y) =
-      inner0S (I := I) g p 4 η₀ η₀ :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ :=
   radialTransportSectionTensor_inner_eq (I := I) g p η₀ η₀ y hy
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
@@ -1171,26 +1168,26 @@ theorem radialTransportTensorExtension_inner_self_le
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (y : M) :
-    inner0S (I := I) g y 4 (radialTransportTensorExtension g p basis η₀ W y)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4 (radialTransportTensorExtension g p basis η₀ W y)
         (radialTransportTensorExtension g p basis η₀ W y) ≤
-      inner0S (I := I) g p 4 η₀ η₀ := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ := by
   classical
   rw [radialTransportTensorExtension_eq_smul g p basis horth η₀ χ W hsupport hW y]
   by_cases hχ : χ y = 0
-  · have hinner : 0 ≤ inner0S (I := I) g p 4 η₀ η₀ :=
-      MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g p 4) η₀
-    simpa [hχ, inner0S, MetricFiberData.inner] using hinner
+  · have hinner : 0 ≤ DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ :=
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_nonneg (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g p 4) η₀
+    simpa [hχ, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner] using hinner
   · have hySupport : y ∈ Function.support (χ : M → ℝ) := hχ
     have hyTsupport : y ∈ tsupport (χ : M → ℝ) := subset_closure hySupport
     have hy : y ∈ radialTransportSectionDomain (I := I) g p := hsupport hyTsupport
     let c : ℝ := (χ y) ^ 4
-    have hscale : inner0S (I := I) g y 4
+    have hscale : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4
           (c • radialTransportSectionTensor g p η₀ y)
           (c • radialTransportSectionTensor g p η₀ y) =
-        c * c * inner0S (I := I) g y 4
+        c * c * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4
           (radialTransportSectionTensor g p η₀ y)
           (radialTransportSectionTensor g p η₀ y) := by
-      unfold inner0S MetricFiberData.inner
+      unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S DifferentialGeometry.Geometry.Metric.MetricFiberData.inner
       simp [map_smul, smul_eq_mul]
       ring
     rw [show (χ y) ^ 4 = c by rfl, hscale,
@@ -1200,13 +1197,13 @@ theorem radialTransportTensorExtension_inner_self_le
       dsimp [c]
       exact pow_le_one₀ (χ.nonneg : 0 ≤ χ y) (χ.le_one : χ y ≤ 1)
     have hcc : c * c ≤ 1 := by nlinarith
-    have hinner : 0 ≤ inner0S (I := I) g p 4 η₀ η₀ :=
-      MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g p 4) η₀
+    have hinner : 0 ≤ DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ :=
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_nonneg (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g p 4) η₀
     calc
-      c * c * inner0S (I := I) g p 4 η₀ η₀ ≤
-          1 * inner0S (I := I) g p 4 η₀ η₀ :=
+      c * c * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ ≤
+          1 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ :=
         mul_le_mul_of_nonneg_right hcc hinner
-      _ = inner0S (I := I) g p 4 η₀ η₀ := one_mul _
+      _ = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4 η₀ η₀ := one_mul _
 
 omit [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] in
@@ -1343,10 +1340,10 @@ theorem radialTransportTensorExtension_nabla_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W)) :
     d.nablaA p = 0 := by
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro idx
   change d.nablaA p (fun a => basis (idx a)) = 0
   let X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := W (idx 0)
@@ -1357,7 +1354,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
     rw [hW, χ.eq_one, one_smul]
     exact radialTransportSection_center (I := I) g p (basis i) 0 (by
       rw [norm_zero]
-      exact radialRadius_pos (I := I) g p)
+      exact Geodesic.radialRadius_pos (I := I) g p)
   have hslots : (fun a : Fin 5 => basis (idx a)) =
       Fin.cons (X p) (fun a : Fin 4 => V a p) := by
     funext a
@@ -1370,7 +1367,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
   have hderiv : mvfderiv (I := I)
       (fun y : M => radialTransportTensorExtension g p basis η₀ W y
         (fun a : Fin 4 => V a y)) p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) (by simpa [V] using hscalar)]
     simp [mvfderiv]
   have hconn : ∀ a : Fin 4,
@@ -1406,7 +1403,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W))
     (a : Fin 3) (J : Fin 4 → Fin 3) :
     d.nabla2A p (Fin.cons (basis a) (Fin.cons (basis a) (fun j => basis (J j)))) = 0 := by
@@ -1423,7 +1420,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     rw [hW, χ.eq_one, one_smul]
     exact radialTransportSection_center (I := I) g p (basis i) 0 (by
       rw [norm_zero]
-      exact radialRadius_pos (I := I) g p)
+      exact Geodesic.radialRadius_pos (I := I) g p)
   have hVp : ∀ j : Fin 4, V j p = basis (J j) := by
     intro j
     exact hWp (J j)
@@ -1464,7 +1461,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     intro j
     let Vj : Fin 4 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
       Function.update V j (D j)
-    have hsm := DifferentialGeometry.TensorMultilinear.contMDiff_tensor0SField_apply
+    have hsm := DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (I := I) (M := M) A Vj
     simpa only [q, Vj] using hsm
   have hqderiv : ∀ j : Fin 4, mvfderiv (I := I) (q j) p (X p) = 0 := by
@@ -1503,7 +1500,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     have hfy : f =ᶠ[𝓝 y] fun _ => η₀ (fun j => basis (J j)) := by
       filter_upwards [hUopen.mem_nhds hy] with z hz
       exact hUsub hz
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X y) hfy]
     simp [mvfderiv]
   let V5 : Fin 5 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := Fin.cons X V
@@ -1535,9 +1532,9 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     intro j _
     exact (hqsm j).contMDiffAt.mdifferentiableAt (by simp)
   have hGderiv : mvfderiv (I := I) G p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) hG]
-    rw [DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at
+    rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_neg_at
       (I := I) (x := p) (X p)]
     change -mvfderiv (I := I) (Finset.univ.sum q) p (X p) = 0
     rw [DifferentialGeometry.mvfderiv_finset_sum_at
@@ -1580,25 +1577,25 @@ theorem radialTransportTensorExtension_metricTrace_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W)) :
     metricTrace0S2TensorInBasis (I := I) basis
-      (identityInvMetric (Idx := Fin 3)) (d.nabla2A p) = 0 := by
-  apply ext0S_basis (I := I) basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) (d.nabla2A p) = 0 := by
+  apply Coordinates.ext0S_basis (I := I) basis
   intro J
   change metricTrace0S2TensorInBasis (I := I) basis
-    (identityInvMetric (Idx := Fin 3)) (d.nabla2A p)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) (d.nabla2A p)
       (fun a => basis (J a)) = 0
   rw [metricTrace0S2TensorInBasis_apply]
   unfold metricTrace0S2InBasis
   apply Finset.sum_eq_zero
   intro i _
   rw [Finset.sum_eq_single i]
-  · rw [identityInvMetric_apply_self, one_mul]
+  · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     exact radialTransportTensorExtension_nabla2_diagonal_center_zero
       (I := I) g p basis horth η₀ χ W hsupport hW d i J
   · intro j _ hji
-    rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
@@ -1645,7 +1642,7 @@ private theorem tensor0S_apply_eq_sum_inner
     A v = ∑ J : Fin s → Idx,
       A (fun a => basis (J a)) * ∏ a : Fin s, g.inner x (basis (J a)) (v a) := by
   classical
-  rw [tensor0S_apply_eq_sum basis A v]
+  rw [Coordinates.tensor0S_apply_eq_sum basis A v]
   refine Finset.sum_congr rfl ?_
   intro J _
   congr 1
@@ -1659,7 +1656,7 @@ private noncomputable def flatTensorExtension
     (basis : Module.Basis Idx ℝ (TangentSpace I p))
     {s : ℕ} (A : Tensor0SSpace s I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) s :=
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) s :=
   ∑ J : Fin s → Idx,
     A (fun a => basis (J a)) •
       metricFormSection (I := I) (M := M) g s (fun a => W (J a))
@@ -1669,11 +1666,11 @@ omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M] [IsManifold I 3 M
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
 private theorem tensor0SField_sum_apply
     {ι : Type*} [Fintype ι] {s : ℕ}
-    (A : ι → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : ι → Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) s) (y : M) :
     (∑ i, A i) y = ∑ i, A i y := by
   let L :
-      Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) s →+
+      Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) s →+
         ((z : M) → Tensor0SSpace s I z) :=
     { toFun := fun B z => B z
       map_zero' := by rfl
@@ -1706,8 +1703,8 @@ private theorem flatTensorExtension_apply
       (metricFormSection (I := I) (M := M) g s (fun a => W (J a)) y)
       (fun a => tangentSpaceModelContinuousLinearEquiv (I := I) y (v a)) = _
   rw [toModel_metricFormSection,
-    DifferentialGeometry.TensorMetric.separableFormAt_apply]
-  simp only [DifferentialGeometry.TensorMetric.modelInnerAt_apply,
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.separableFormAt_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply,
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M]
@@ -1814,11 +1811,11 @@ private theorem flatTensorExtension_nabla_center_zero
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis A W)) :
     d.nablaA p = 0 := by
   classical
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro idx
   change d.nablaA p (fun a => basis (idx a)) = 0
   let X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := W (idx 0)
@@ -1829,7 +1826,7 @@ private theorem flatTensorExtension_nabla_center_zero
     rw [hW, χ.eq_one, one_smul]
     exact radialTransportSection_center (I := I) g p (basis i) 0 (by
       rw [norm_zero]
-      exact radialRadius_pos (I := I) g p)
+      exact Geodesic.radialRadius_pos (I := I) g p)
   have hslots : (fun a : Fin (s + 1) => basis (idx a)) =
       Fin.cons (X p) (fun a : Fin s => V a p) := by
     funext a
@@ -1842,7 +1839,7 @@ private theorem flatTensorExtension_nabla_center_zero
   have hderiv : mvfderiv (I := I)
       (fun y : M => flatTensorExtension (I := I) (M := M) g p basis A W y
         (fun a : Fin s => V a y)) p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) (by simpa [V] using hscalar)]
     simp [mvfderiv]
   have hconn : ∀ a : Fin s,
@@ -1879,7 +1876,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W))
     (a : Idx) (J : Fin s → Idx) :
     d.nabla2A p (Fin.cons (basis a) (Fin.cons (basis a) (fun j => basis (J j)))) = 0 := by
@@ -1897,7 +1894,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     rw [hW, χ.eq_one, one_smul]
     exact radialTransportSection_center (I := I) g p (basis i) 0 (by
       rw [norm_zero]
-      exact radialRadius_pos (I := I) g p)
+      exact Geodesic.radialRadius_pos (I := I) g p)
   have hVp : ∀ j : Fin s, V j p = basis (J j) := by
     intro j
     exact hWp (J j)
@@ -1938,7 +1935,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     intro j
     let Vj : Fin s → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
       Function.update V j (D j)
-    have hsm := DifferentialGeometry.TensorMultilinear.contMDiff_tensor0SField_apply
+    have hsm := DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (I := I) (M := M) A Vj
     simpa only [q, Vj] using hsm
   have hqderiv : ∀ j : Fin s, mvfderiv (I := I) (q j) p (X p) = 0 := by
@@ -1977,7 +1974,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     have hfy : f =ᶠ[𝓝 y] fun _ => η₀ (fun j => basis (J j)) := by
       filter_upwards [hUopen.mem_nhds hy] with z hz
       exact hUsub hz
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X y) hfy]
     simp [mvfderiv]
   let V5 : Fin (s + 1) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := Fin.cons X V
@@ -2012,9 +2009,9 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     intro j _
     exact (hqsm j).contMDiffAt.mdifferentiableAt (by simp)
   have hGderiv : mvfderiv (I := I) G p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) hG]
-    rw [DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at
+    rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_neg_at
       (I := I) (x := p) (X p)]
     rw [hqsum]
     rw [DifferentialGeometry.mvfderiv_finset_sum_at
@@ -2057,25 +2054,25 @@ private theorem flatTensorExtension_metricTrace_center_zero
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W)) :
     metricTrace0S2TensorInBasis (I := I) basis
-      (identityInvMetric (Idx := Idx)) (d.nabla2A p) = 0 := by
-  apply ext0S_basis (I := I) basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) (d.nabla2A p) = 0 := by
+  apply Coordinates.ext0S_basis (I := I) basis
   intro J
   change metricTrace0S2TensorInBasis (I := I) basis
-    (identityInvMetric (Idx := Idx)) (d.nabla2A p)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) (d.nabla2A p)
       (fun a => basis (J a)) = 0
   rw [metricTrace0S2TensorInBasis_apply]
   unfold metricTrace0S2InBasis
   apply Finset.sum_eq_zero
   intro i _
   rw [Finset.sum_eq_single i]
-  · rw [identityInvMetric_apply_self, one_mul]
+  · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     exact flatTensorExtension_nabla2_diagonal_center_zero
       (I := I) g p basis horth η₀ χ W hW d i J
   · intro j _ hji
-    rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
@@ -2118,10 +2115,10 @@ private theorem flatTensorExtension_inner_self_le
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (y : M) :
-    inner0S (I := I) g y (s + 1)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y (s + 1)
         (flatTensorExtension (I := I) (M := M) g p basis A W y)
         (flatTensorExtension (I := I) (M := M) g p basis A W y) ≤
-      inner0S (I := I) g p (s + 1) A A := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p (s + 1) A A := by
   classical
   by_cases hy : y ∈ radialTransportSectionDomain (I := I) g p
   · let e : TangentSpace I p ≃L[ℝ] TangentSpace I y :=
@@ -2138,18 +2135,18 @@ private theorem flatTensorExtension_inner_self_le
       rw [hbasisY i, hbasisY j]
       rw [radialTransportSection_inner_eq (I := I) g p (basis i) (basis j) y hy]
       exact horth i j
-    have hinvY : MetricInverseInBasis (I := I) g y basisY
-        (identityInvMetric (Idx := Idx)) :=
-      metricInverseInBasis_identity_of_orthonormal (I := I) g basisY horthY
-    have hinv0 : MetricInverseInBasis (I := I) g p basis
-        (identityInvMetric (Idx := Idx)) :=
-      metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+    have hinvY : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g y basisY
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basisY horthY
+    have hinv0 : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g p basis
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
     have hcomp : ∀ J : Fin (s + 1) → Idx,
-        component0S (I := I) basisY
+        Coordinates.component0S (I := I) basisY
             (flatTensorExtension (I := I) (M := M) g p basis A W y) J =
           (χ y) ^ (s + 1) * A (fun a => basis (J a)) := by
       intro J
-      rw [component0S_apply, flatTensorExtension_apply]
+      rw [Coordinates.component0S_apply, flatTensorExtension_apply]
       have hprod : ∀ K : Fin (s + 1) → Idx,
           (∏ a : Fin (s + 1), g.inner y (W (K a) y) (basisY (J a))) =
             (χ y) ^ (s + 1) * (if K = J then (1 : ℝ) else 0) := by
@@ -2212,18 +2209,18 @@ private theorem flatTensorExtension_inner_self_le
         simp [hKJ]
       · intro hJ
         exact absurd (Finset.mem_univ J) hJ
-    have hnormY := normSq0S_identity_eq_sum_sq (I := I) g y (s + 1) basisY hinvY
+    have hnormY := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g y (s + 1) basisY hinvY
       (flatTensorExtension (I := I) (M := M) g p basis A W y)
-    have hnorm0 := normSq0S_identity_eq_sum_sq (I := I) g p (s + 1) basis hinv0 A
-    rw [← normSq0S_eq_inner (I := I) g y (s + 1)
+    have hnorm0 := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g p (s + 1) basis hinv0 A
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner (I := I) g y (s + 1)
       (flatTensorExtension (I := I) (M := M) g p basis A W y),
-      ← normSq0S_eq_inner (I := I) g p (s + 1) A, hnormY, hnorm0]
+      ← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner (I := I) g p (s + 1) A, hnormY, hnorm0]
     have hsum_nonneg : 0 ≤ ∑ J : Fin (s + 1) → Idx,
-        (component0S (I := I) basis A J) ^ 2 :=
+        (Coordinates.component0S (I := I) basis A J) ^ 2 :=
       Finset.sum_nonneg (fun J _ => sq_nonneg _)
     calc
       (∑ J : Fin (s + 1) → Idx,
-          (component0S (I := I) basisY
+          (Coordinates.component0S (I := I) basisY
             (flatTensorExtension (I := I) (M := M) g p basis A W y) J) ^ 2)
           = ∑ J : Fin (s + 1) → Idx,
               ((χ y) ^ (s + 1) * A (fun a => basis (J a))) ^ 2 := by
@@ -2244,7 +2241,7 @@ private theorem flatTensorExtension_inner_self_le
       _ = ∑ J : Fin (s + 1) → Idx, (A (fun a => basis (J a))) ^ 2 := by
             rw [one_mul]
       _ = ∑ J : Fin (s + 1) → Idx,
-            (component0S (I := I) basis A J) ^ 2 := by
+            (Coordinates.component0S (I := I) basis A J) ^ 2 := by
             rfl
   · have hχ0 : χ y = 0 := by
       by_contra hχ
@@ -2256,9 +2253,9 @@ private theorem flatTensorExtension_inner_self_le
       rw [flatTensorExtension_apply]
       simp [hW, hχ0, pow_succ]
     rw [hzero]
-    have hnonneg : 0 ≤ inner0S (I := I) g p (s + 1) A A :=
-      MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g p (s + 1)) A
-    simpa [inner0S] using hnonneg
+    have hnonneg : 0 ≤ DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p (s + 1) A A :=
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_nonneg (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g p (s + 1)) A
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S] using hnonneg
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
@@ -2268,7 +2265,7 @@ private noncomputable def orthonormalBasisGeneralData
     { b : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x) //
       ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : ℝ) else 0 } := by
   classical
-  let D := tangentMetricData (I := I) g x
+  let D := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x
   letI : InnerProductSpace.Core ℝ (TangentSpace I x) := D.metric.toCore
   letI : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.metric.toCore
@@ -2280,9 +2277,9 @@ private noncomputable def orthonormalBasisGeneralData
   calc
     g.inner x (b.toBasis i) (b.toBasis j) =
         D.metric.inner (b.toBasis i) (b.toBasis j) :=
-      (TangentMetricData.realizes_inner D (b.toBasis i) (b.toBasis j)).symm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner D (b.toBasis i) (b.toBasis j)).symm
     _ = inner ℝ (b.toBasis i) (b.toBasis j) :=
-      (MetricFiberData.toCore_inner D.metric (b.toBasis i) (b.toBasis j)).symm
+      (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D.metric (b.toBasis i) (b.toBasis j)).symm
     _ = if i = j then (1 : ℝ) else 0 := b.inner_eq_ite i j
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
@@ -2301,41 +2298,41 @@ omit [IsManifold I 3 M] [SigmaCompactSpace M]
 private theorem exists_tensorField_flat_at_succ
     {s : ℕ} (g : SmoothRiemannianMetric I M) (x₀ : M)
     (A : Tensor0SSpace (s + 1) I x₀) :
-    ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    ∃ (η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) (s + 1))
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
+      (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧
       (∀ (Idx : Type*) [Fintype Idx] [DecidableEq Idx]
         (basis : Module.Basis Idx ℝ (TangentSpace I x₀))
-        (gInv : Idx → Idx → ℝ), MetricInverseInBasis (I := I) g x₀ basis gInv →
+        (gInv : Idx → Idx → ℝ), DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x₀ basis gInv →
         metricTrace0S2TensorInBasis (I := I) basis gInv (d.nabla2A x₀) = 0) ∧
-      ∀ y : M, inner0S (I := I) g y (s + 1) (η y) (η y) ≤
-        inner0S (I := I) g x₀ (s + 1) A A := by
+      ∀ y : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y (s + 1) (η y) (η y) ≤
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x₀ (s + 1) A A := by
   classical
   obtain ⟨d0, basis, horth⟩ := exists_orthonormalBasisAt_general (I := I) g x₀
   obtain ⟨χ, W, hsupport, hW, _⟩ :=
     exists_localized_radial_transport_sections (I := I) g x₀ basis
-  let η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  let η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) (s + 1) :=
     flatTensorExtension (I := I) (M := M) g x₀ basis A W
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
     simpa [leviCivitaConnection, metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
-    CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
+  let d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
       (leviCivitaConnection (I := I) g) hcov η
   have hWp : ∀ i : Fin d0, W i x₀ = basis i := by
     intro i
     rw [hW, χ.eq_one, one_smul]
     exact radialTransportSection_center (I := I) g x₀ (basis i) 0 (by
       rw [norm_zero]
-      exact radialRadius_pos (I := I) g x₀)
-  have hinv0 : MetricInverseInBasis (I := I) g x₀ basis
-      (identityInvMetric (Idx := Fin d0)) := by
+      exact Geodesic.radialRadius_pos (I := I) g x₀)
+  have hinv0 : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x₀ basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin d0)) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, horth i j]
+    constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, horth i j]
   refine ⟨η, d, ?_, ?_, ?_, ?_, ?_⟩
   · exact flatTensorExtension_hasCompactSupport (I := I) g x₀ basis A χ W hW
   · exact flatTensorExtension_initial (I := I) (M := M) g x₀ basis horth A W hWp
@@ -2344,7 +2341,7 @@ private theorem exists_tensorField_flat_at_succ
     ext tail
     rw [metricTrace0S2TensorInBasis_apply]
     rw [metricTrace0S2InBasis_eq_metricTrace0S2InBasis (I := I) g basis' gInv hinv'
-      basis (identityInvMetric (Idx := Fin d0)) hinv0 (d.nabla2A x₀) tail]
+      basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin d0)) hinv0 (d.nabla2A x₀) tail]
     rw [← metricTrace0S2TensorInBasis_apply]
     exact congrArg (fun T => T tail)
       (flatTensorExtension_metricTrace_center_zero
@@ -2355,8 +2352,8 @@ omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]
   [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [I.Boundaryless] in
 private theorem eventuallyConst_nabla_at_zero
     (g : SmoothRiemannianMetric I M)
-    {η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
+    {η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
     {y : M} {A : Tensor0SSpace 0 I y}
     (hη : η =ᶠ[𝓝 y] fun _ => A) :
     d.nablaA y = 0 := by
@@ -2387,7 +2384,7 @@ private theorem eventuallyConst_nabla_at_zero
     congr 1
     funext a
     exact Fin.elim0 a
-  rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+  rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
     (I := I) (v := v 0) hscalar]
   simp [mvfderiv, mfderiv_const]
 
@@ -2395,8 +2392,8 @@ omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]
   [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [I.Boundaryless] in
 private theorem eventuallyConst_nabla2_at_zero
     (g : SmoothRiemannianMetric I M)
-    {η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
+    {η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
+    (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
     {y : M} {A : Tensor0SSpace 0 I y}
     (hη : η =ᶠ[𝓝 y] fun _ => A) :
     d.nabla2A y = 0 := by
@@ -2431,7 +2428,7 @@ private theorem eventuallyConst_nabla2_at_zero
     rw [hz0]
     simp
   have hzero := eventuallyConst_nabla_at_zero (I := I) (M := M) g d hη
-  rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
+  rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually
     (I := I) (v := v 0) hscalar]
   rw [hzero]
   simp only [Tensor0SSpace.zero_apply, Finset.sum_const_zero]
@@ -2446,10 +2443,10 @@ omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M]
 private theorem inner0S_zero_eq
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor0SSpace 0 I x) :
-    inner0S (I := I) g x 0 A B = A Fin.elim0 * B Fin.elim0 := by
-  unfold inner0S tensor0SMetricData scalarMetricData MetricFiberData.inner
-    MetricFiberData.pullback MetricFiberData.real MetricFiberData.ofFlat
-    MetricFiberData.realFlatLinear
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 0 A B = A Fin.elim0 * B Fin.elim0 := by
+  unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.scalarMetricData DifferentialGeometry.Geometry.Metric.MetricFiberData.inner
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.pullback DifferentialGeometry.Geometry.Metric.MetricFiberData.real DifferentialGeometry.Geometry.Metric.MetricFiberData.ofFlat
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.realFlatLinear
   change
     ((continuousMultilinearCurryFin0 Real (TangentSpace I x) Real)
         ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 0 x) A)) *
@@ -2468,18 +2465,18 @@ omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]
 private theorem exists_tensorField_flat_at_zero
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (A : Tensor0SSpace 0 I x₀) :
-    ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    ∃ (η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) 0)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
+      (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧
       (∀ (Idx : Type*) [Fintype Idx] [DecidableEq Idx]
         (basis : Module.Basis Idx ℝ (TangentSpace I x₀))
-        (gInv : Idx → Idx → ℝ), MetricInverseInBasis (I := I) g x₀ basis gInv →
+        (gInv : Idx → Idx → ℝ), DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x₀ basis gInv →
         metricTrace0S2TensorInBasis (I := I) basis gInv (d.nabla2A x₀) = 0) ∧
-      ∀ y : M, inner0S (I := I) g y 0 (η y) (η y) ≤
-        inner0S (I := I) g x₀ 0 A A := by
+      ∀ y : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 0 (η y) (η y) ≤
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x₀ 0 A A := by
   classical
   let a : ℝ := A Fin.elim0
   let χ : SmoothBumpFunction I x₀ := linExtBump (I := I) x₀
@@ -2487,19 +2484,19 @@ private theorem exists_tensorField_flat_at_zero
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := by
     dsimp [f]
     exact χ.contMDiff.mul contMDiff_const
-  let η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 :=
-    Tensor0SField.fromScalarField (n := ∞) f hf
+  let η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 :=
+    Coordinates.Field.Tensor0SField.fromScalarField (n := ∞) f hf
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
     simpa [leviCivitaConnection, metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
-    CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
+  let d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
       (leviCivitaConnection (I := I) g) hcov η
   have hη : η =ᶠ[𝓝 x₀] fun _ => A := by
     filter_upwards [χ.eventuallyEq_one] with y hy
     apply tensor0SSpace_ext 0 y
     intro v
-    rw [Tensor0SField.fromScalarField_apply]
+    rw [Coordinates.Field.Tensor0SField.fromScalarField_apply]
     have hv : v = Fin.elim0 := Subsingleton.elim _ _
     rw [hv]
     simp [f, hy, a]
@@ -2513,7 +2510,7 @@ private theorem exists_tensorField_flat_at_zero
     have heta : η y = 0 := by
       apply tensor0SSpace_ext 0 y
       intro v
-      rw [Tensor0SField.fromScalarField_apply]
+      rw [Coordinates.Field.Tensor0SField.fromScalarField_apply]
       simp [f, hχ0]
     have h := congrArg Tensor0SSpace.toModel heta
     simpa using h
@@ -2527,7 +2524,7 @@ private theorem exists_tensorField_flat_at_zero
   · intro y
     rw [inner0S_zero_eq (I := I) (M := M) g y, inner0S_zero_eq (I := I) (M := M) g x₀]
     have hηy : η y Fin.elim0 = χ y * a := by
-      rw [Tensor0SField.fromScalarField_apply]
+      rw [Coordinates.Field.Tensor0SField.fromScalarField_apply]
     rw [hηy]
     have hχ0 : 0 ≤ χ y := χ.nonneg
     have hχ1 : χ y ≤ 1 := χ.le_one
@@ -2542,18 +2539,18 @@ omit [IsManifold I 3 M] [SigmaCompactSpace M]
 theorem exists_tensorField_flat_at {s : ℕ}
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (A : Tensor0SSpace s I x₀) :
-    ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    ∃ (η : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) s)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
+      (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧
       (∀ (Idx : Type*) [Fintype Idx] [DecidableEq Idx]
         (basis : Module.Basis Idx ℝ (TangentSpace I x₀))
-        (gInv : Idx → Idx → ℝ), MetricInverseInBasis (I := I) g x₀ basis gInv →
+        (gInv : Idx → Idx → ℝ), DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x₀ basis gInv →
         metricTrace0S2TensorInBasis (I := I) basis gInv (d.nabla2A x₀) = 0) ∧
-      ∀ y : M, inner0S (I := I) g y s (η y) (η y) ≤
-        inner0S (I := I) g x₀ s A A := by
+      ∀ y : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y s (η y) (η y) ≤
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x₀ s A A := by
   cases s with
   | zero => exact exists_tensorField_flat_at_zero (I := I) (M := M) g x₀ A
   | succ s => exact exists_tensorField_flat_at_succ (I := I) (M := M) g x₀ A
@@ -2561,6 +2558,6 @@ theorem exists_tensorField_flat_at {s : ℕ}
 end TensorTransport
 end RadialTransportLinear
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial
 
 end

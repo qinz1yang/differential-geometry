@@ -14,9 +14,9 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
+
 
 structure PhaseData where
   k₁ : ℝ
@@ -299,8 +299,8 @@ end PhaseData
 
 theorem phaseArg_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hzp : ‖z‖ ^ p < 7)
     (h1 : -(Real.pi / 2) ≤ p * arg z) (h2 : p * arg z < 3 * Real.pi / 2) :
-    phaseArg 0 (compactOuterGerm p z) = Real.pi - p * arg z := by
-  unfold phaseArg compactOuterGerm
+    phaseArg 0 (DifferentialGeometry.Geometry.Euclidean.compactOuterGerm p z) = Real.pi - p * arg z := by
+  unfold phaseArg DifferentialGeometry.Geometry.Euclidean.compactOuterGerm
   have hn : 0 < ‖z‖ := norm_pos_iff.mpr hz
   have hr : 0 < 7 / 2 - ‖z‖ ^ p / 2 := by linarith
   have hz' := norm_mul_exp_arg_mul_I z
@@ -325,6 +325,6 @@ theorem phaseArg_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hzp : ‖z
   rw [e, arg_real_mul _ hr, exp_mul_I, arg_cos_add_sin_mul_I ⟨by linarith, by linarith⟩]
   ring
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

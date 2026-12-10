@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
-  {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+  {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hrev : ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
     (boundaryPortLeftCollar C D hC hD E1)
@@ -293,13 +293,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 theorem sphere_nat_card_sphereShared : Nat.card (sphereRowsW J).SphereShared = 1 := by
@@ -316,18 +316,18 @@ theorem sphere_isEmpty_torusShared : IsEmpty (sphereRowsW J).TorusShared := by
   cases h
 
 theorem sphere_sphereSeamCount {V : VertexLayer sphereW}
-    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (BoundaryTori.empty sphereW) V}
+    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V}
     {circ : CircleRegion sphereW} {S : SeamLayer sphereW V circ}
-    {F : FaceLayer sphereW (BoundaryTori.empty sphereW) V S O}
+    {F : FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V S O}
     {N : (sphereRowsW J).SharedFace → TopologicalSpace.Opens sphereW.Carrier}
     (L : SeamFacesLink (sphereRowsW J) V vlink O S F N) : S.sphereSeamCount = 1 := by
   rw [← Nat.card_fin S.sphereSeamCount, Nat.card_congr L.sphereEquiv]
   exact sphere_nat_card_sphereShared J
 
 theorem sphere_torusSeamCount {V : VertexLayer sphereW}
-    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (BoundaryTori.empty sphereW) V}
+    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V}
     {circ : CircleRegion sphereW} {S : SeamLayer sphereW V circ}
-    {F : FaceLayer sphereW (BoundaryTori.empty sphereW) V S O}
+    {F : FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V S O}
     {N : (sphereRowsW J).SharedFace → TopologicalSpace.Opens sphereW.Carrier}
     (L : SeamFacesLink (sphereRowsW J) V vlink O S F N) : S.torusSeamCount = 0 := by
   have := sphere_isEmpty_torusShared J
@@ -338,8 +338,8 @@ theorem sphere_exists_seams_faces (circ : CircleRegion sphereW) :
     ∃ (N : (sphereRowsW J).SharedFace → TopologicalSpace.Opens sphereW.Carrier)
       (_ : SharedSafe (sphereRowsW J) N) (V : VertexLayer sphereW)
       (vlink : VertexModelLink (sphereRowsW J) V)
-      (O : PortLayer sphereW (BoundaryTori.empty sphereW) V) (_ : PortModelLink _ vlink O)
-      (S : SeamLayer sphereW V circ) (F : FaceLayer sphereW (BoundaryTori.empty sphereW) V S O),
+      (O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V) (_ : PortModelLink _ vlink O)
+      (S : SeamLayer sphereW V circ) (F : FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V S O),
       Nonempty (SeamFacesLink (sphereRowsW J) V vlink O S F N) ∧ S.sphereSeamCount = 1 ∧
         S.torusSeamCount = 0 := by
   obtain ⟨N, hN⟩ := exists_sharedSafe (sphereRowsW J)
@@ -350,9 +350,9 @@ theorem sphere_exists_seams_faces (circ : CircleRegion sphereW) :
     sphere_torusSeamCount J L⟩
 
 theorem sphere_seam_zeroSlice {V : VertexLayer sphereW}
-    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (BoundaryTori.empty sphereW) V}
+    {vlink : VertexModelLink (sphereRowsW J) V} {O : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V}
     {circ : CircleRegion sphereW} {S : SeamLayer sphereW V circ}
-    {F : FaceLayer sphereW (BoundaryTori.empty sphereW) V S O}
+    {F : FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) V S O}
     {N : (sphereRowsW J).SharedFace → TopologicalSpace.Opens sphereW.Carrier}
     (L : SeamFacesLink (sphereRowsW J) V vlink O S F N) (c : Fin S.sphereSeamCount) :
     (range fun z => (S.sphereSeam c).collar (z, 0)) = {x | sphereHeight x = -15 / 17} := by
@@ -371,8 +371,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -427,7 +427,7 @@ private def cappingHalfPoint : surgeryHalfDomain :=
     norm_num⟩
 
 private theorem cappingHalfPoint_interior : halfCollarModel.IsInteriorPoint cappingHalfPoint.val :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.halfCollarModel_isInteriorPoint (by change (0 : ℝ) < 1 / 2; norm_num)
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.halfCollarModel_isInteriorPoint (by change (0 : ℝ) < 1 / 2; norm_num)
 
 private theorem cappingSumLeft_pullback
     (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
@@ -516,7 +516,7 @@ private theorem cappingReversing_iff {C : CompactCarrier.{u}}
       h t⟩
 
 private theorem cappingCastCollar {C : CompactCarrier.{u}} {n m : ℕ}
-    (hn : n = m) (E : BoundaryTori C n) (i : Fin m) :
+    (hn : n = m) (E : Geometrization.GraphPresentation.BoundaryTori C n) (i : Fin m) :
     (hn ▸ E).collar i = E.collar (Fin.cast hn.symm i) := by
   cases hn
   rfl
@@ -559,7 +559,7 @@ variable (C1 C2 Q2 : CompactCarrier.{u})
   (hQ2 : Q2.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty C2.Carrier] [Nonempty Q2.Carrier]
   (B : MixedBoundaryCertificate C2) (ht : B.torusCount = 1)
-  (K : RelativeSphereCapping C2 Q2 B) (E1 : BoundaryTori C1 1)
+  (K : RelativeSphereCapping C2 Q2 B) (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1)
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 
 set_option backward.isDefEq.respectTransparency false in

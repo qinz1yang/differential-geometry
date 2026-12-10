@@ -15,17 +15,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 
 section FC23
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse.SplittingCompatibility
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -42,11 +41,11 @@ theorem exists_overlap_comparison_parameter_riemannian (g : SmoothRiemannianMetr
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (KleinerLottApprox p
+        ∃ w : W, Nonempty (DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B)
-        (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) σ)
-        (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) σ)
+        (φ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) σ)
+        (ψ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) σ)
         (S D : Set M), S ⊆ ball p τ⁻¹ → (∀ x ∈ S, ‖(ψ.toFun x).fst‖ ≤ a) →
       ∀ (dF : ∀ x, T x →L[ℝ] EuclideanSpace ℝ (Fin j))
         (dG : ∀ x, T x →L[ℝ] EuclideanSpace ℝ (Fin k)) {αF αG ℓ₀ t β δ : ℝ},
@@ -65,13 +64,13 @@ theorem exists_overlap_comparison_parameter_riemannian (g : SmoothRiemannianMetr
             (αG + (β + δ + 2 * (τ + 24 * j * τ)) / t) +
               max (αF + β / ℓ₀) (αG + (β + δ + 2 * (τ + 24 * j * τ)) / t) ^ 2)) := by
   obtain ⟨σ, hσ, hσone, hprop⟩ :=
-    exists_splitting_compatibility_parameter_riemannian.{u} (I := I) hj hjk hkn hτ hτone hν hνone
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_splitting_compatibility_parameter_riemannian.{u} (I := I) hj hjk hkn hτ hτone hν hνone
   exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ S D hS hSa dF dG αF αG ℓ₀ t β δ
     hαF hℓ₀ ht hβ hδ hF hG hDS htests =>
-    exists_coisometry_overlap_comparison_of_splittingCompatible φ ψ
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_coisometry_overlap_comparison_of_splittingCompatible φ ψ
       (hprop M g hmetric p hsec hno A B a₀ b₀ φ ψ) S D ha0 ha ha2 hS hSa dF dG hαF hℓ₀ ht hβ hδ
       hF hG hDS htests⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse.SplittingCompatibility
 
 end FC23

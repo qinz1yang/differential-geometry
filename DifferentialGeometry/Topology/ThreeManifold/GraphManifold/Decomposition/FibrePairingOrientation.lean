@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u

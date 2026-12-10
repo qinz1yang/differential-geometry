@@ -23,7 +23,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -63,7 +63,7 @@ private theorem linearEquiv_symm_trans_comp_eq {U V W X : Type*}
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}}
+variable {P Q D N : EventData.OrientedThreeStage.{u}}
 
 noncomputable def capClosedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
@@ -84,7 +84,7 @@ theorem capClosedCell_isSmoothEmbedding (X : SmoothCutCapTransition P Q D N)
 
 theorem coreBoundarySphere_ofSmoothCutCapTransition (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
-    (SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b =
+    (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b =
       X.trace.tubes.coreBoundarySphere b := rfl
 
 theorem capClosedCell_boundary_eq (X : SmoothCutCapTransition P Q D N)
@@ -92,7 +92,7 @@ theorem capClosedCell_boundary_eq (X : SmoothCutCapTransition P Q D N)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     X.capClosedCell b (DifferentialGeometry.Topology.sphereToClosedCell z) =
       X.trace.capping.coreInclusion
-        ((SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b
+        ((SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b
           (X.attaching b z)) := by
   rw [capClosedCell_apply, X.closedCellBallDiffeomorph_sphereToClosedCell,
     X.trace.capping.boundary_eq b z, coreBoundarySphere_ofSmoothCutCapTransition,
@@ -114,7 +114,7 @@ theorem core_cap_intersection_capClosedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
     Set.range (X.trace.capping.coreInclusion) ∩ Set.range (X.capClosedCell b) =
       Set.range (X.trace.capping.coreInclusion.comp
-        ((SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b)) := by
+        ((SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b)) := by
   rw [show Set.range (X.capClosedCell b) = Set.range (X.trace.capping.cap b) from
     Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
       DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
@@ -227,12 +227,12 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
     exact hsign
 
 def boundaryFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
-  ∀ (b : (SphericalTubeSystem.ofSmoothCutCapTransition X).Boundary)
+  ∀ (b : (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).Boundary)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (v w : TangentSpace (𝓡 2) z),
     let f : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
         P.toClosedOrientedManifold.Carrier :=
-      (SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b ∘ X.attaching b
+      (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b ∘ X.attaching b
     let _ : FiniteDimensional ℝ (TangentSpace (𝓡 3) (f z)) :=
       inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 3)))
     let d := mfderiv (𝓡 2) (𝓡 3) f z
@@ -242,7 +242,7 @@ def boundaryFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
     (0 < ((P.toClosedOrientedManifold.orientation.orientation (f z)).someBasis (by
       change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
       simp)).det
-      (Fin.cons ((SphericalTubeSystem.ofSmoothCutCapTransition X).outwardVector b
+      (Fin.cons ((SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).outwardVector b
           (X.attaching b z)) (Fin.cons (d v) (Fin.cons (d w) ![])))) ↔
       (if b.2 then (1 : ℝ) else -1) *
         (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
@@ -251,7 +251,7 @@ def boundaryFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
 noncomputable def toSphericalCapping (X : SmoothCutCapTransition P Q D N)
     (hboundary : X.boundaryFrameReversing) :
     DifferentialGeometry.Topology.SphericalCapping P.toClosedOrientedManifold
-      N.toClosedOrientedManifold (SphericalTubeSystem.ofSmoothCutCapTransition X) where
+      N.toClosedOrientedManifold (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X) where
   coreCharts := X.coreCharts
   coreSmooth := X.coreSmooth
   core_induced := X.core_induced
@@ -280,10 +280,10 @@ noncomputable def toSmoothCutCapCompletion (X : SmoothCutCapTransition P Q D N)
   SmoothCutCapCompletion.ofSphericalCappingCompletion X (X.toSphericalCappingCompletion hboundary)
 
 theorem outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞) :
-    ((SphericalTubeSystem.ofSmoothCutCapTransition X)
+    ((SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
         |>.outwardNormalFirstIsStandardSphereOrientation) ↔ X.boundaryFrameReversing := by
   constructor
   · intro hout b z v w
@@ -298,20 +298,20 @@ theorem outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl
     exact hbz
 
 theorem nonempty_sphericalCappingCompletion_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+    (hout : (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     Nonempty (SphericalCappingCompletion X) :=
   ⟨X.toSphericalCappingCompletion
     ((X.outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl h).mp hout)⟩
 
 theorem nonempty_smoothCutCapCompletion_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+    (hout : (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     Nonempty (SmoothCutCapCompletion X) :=
   ⟨X.toSmoothCutCapCompletion
@@ -319,7 +319,7 @@ theorem nonempty_smoothCutCapCompletion_of_attaching_eq_refl
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -333,15 +333,15 @@ noncomputable section
 open Set Function Manifold Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
 
 theorem SmoothCutCapTransition.outwardVector_eq (b : X.trace.tubes.Boundary)
-    (z : Sphere 2) :
-    (SphericalTubeSystem.ofSmoothCutCapTransition X).outwardVector b z =
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).outwardVector b z =
       mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) (X.trace.tubes.tube b.1)
         (z, TubeSystem.boundaryLevel b.2)
         (0, (if b.2 then (-1 : ℝ) else 1) • EuclideanSpace.single 0 (1 : ℝ)) := by
@@ -352,7 +352,7 @@ theorem SmoothCutCapTransition.outwardVector_eq (b : X.trace.tubes.Boundary)
 
 theorem SmoothCutCapTransition.boundaryFrameReversing_iff_tubeFrame :
     X.boundaryFrameReversing ↔
-      ∀ (b : X.trace.tubes.Boundary) (z : Sphere 2) (v w : TangentSpace (𝓡 2) z),
+      ∀ (b : X.trace.tubes.Boundary) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (v w : TangentSpace (𝓡 2) z),
         let β := X.trace.tubes.boundarySphere b ∘ X.attaching b
         0 < ((P.orientation.orientation (β z)).someBasis (by
           change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
@@ -362,10 +362,10 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_iff_tubeFrame :
               (0, (if b.2 then (-1 : ℝ) else 1) • EuclideanSpace.single 0 (1 : ℝ)),
             mfderiv (𝓡 2) (𝓡 3) β z v, mfderiv (𝓡 2) (𝓡 3) β z w] ↔
           (if b.2 then (1 : ℝ) else -1) * (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
-            ![z.val, mfderiv (𝓡 2) (𝓡 3) (Subtype.val : Sphere 2 → EuclideanSpace ℝ (Fin 3)) z v,
-              mfderiv (𝓡 2) (𝓡 3) (Subtype.val : Sphere 2 → EuclideanSpace ℝ (Fin 3)) z w] < 0 := by
+            ![z.val, mfderiv (𝓡 2) (𝓡 3) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → EuclideanSpace ℝ (Fin 3)) z v,
+              mfderiv (𝓡 2) (𝓡 3) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → EuclideanSpace ℝ (Fin 3)) z w] < 0 := by
   have heq (b : X.trace.tubes.Boundary) :
-      (SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b =
+      (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b =
         X.trace.tubes.boundarySphere b := rfl
   constructor
   · intro h b z v w
@@ -379,7 +379,7 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_iff_tubeFrame :
     erw [X.outwardVector_eq, heq]
     exact hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 

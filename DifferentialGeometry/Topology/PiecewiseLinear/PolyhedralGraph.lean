@@ -171,7 +171,7 @@ theorem exists_tetrahedron_oneSkeleton :
     exact ⟨{(v : EuclideanSpace ℝ (Fin 3)), (w : EuclideanSpace ℝ (Fin 3))},
       ((SimplicialComplex.edgeGraph_adj L v w).mp hw).2,
       Finset.card_pair hvw⟩
-  refine ⟨L, hLfin, hdim, hedge, isConnected_space_of_edgeGraph_connected L ?_,
+  refine ⟨L, hLfin, hdim, hedge, DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected L ?_,
     fun v h => by rw [hdegree v] at h; omega, ?_⟩
   · simpa only [hgraph] using (SimpleGraph.connected_top : (⊤ : SimpleGraph L.vertices).Connected)
   · exact ⟨Classical.choice hnonempty, hdegree _⟩

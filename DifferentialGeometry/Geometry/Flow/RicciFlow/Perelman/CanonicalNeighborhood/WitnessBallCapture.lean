@@ -14,9 +14,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open _root_.Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -32,7 +31,7 @@ variable [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
   {x : M} {t kappa : ℝ}
 
 omit [SigmaCompactSpace M] in
@@ -67,7 +66,7 @@ theorem witnessSourceBallCapture_on_window
       (witnessGhat (I := I) W s) W.embedding W.model.basepoint
       (L := (3 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num) hBcompact hBsource
     intro y hy v
-    have htime := ancientModel_metric_zero_le W.model W.model_ancient hs.2 y v
+    have htime := KappaSolutions.ancientModel_metric_zero_le W.model W.model_ancient hs.2 y v
     have hswin : s ∈ Set.Icc (-(modelDepth (1 / 4))) (0 : ℝ) := by
       simpa only [modelDepth, one_div, inv_inv] using hs
     have hywin : y ∈ riemannianClosedBallOf (I := I) (W.model.S.metric 0)
@@ -77,7 +76,7 @@ theorem witnessSourceBallCapture_on_window
     rw [W.comparison.pullback_apply s y (W.comparison.buffered_ball_subset
       (riemannianClosedBallOf_mono (I := I) _ _ (by linarith) hywin))]
       at hlower
-    have hnonneg := HasCurvDerivBound.inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
+    have hnonneg := Bounds.HasCurvDerivBound.inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
       (W.embedding y) (mfderiv I I (W.embedding : W.model.M → M) y v)
     change (1 - (1 / 4 : ℝ)) * (W.model.S.metric s).inner y v v ≤
       (witnessGhat (I := I) W s).inner (W.embedding y)

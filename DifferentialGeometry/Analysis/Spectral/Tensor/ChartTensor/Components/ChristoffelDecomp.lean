@@ -5,20 +5,18 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,7 +35,7 @@ lemma tensorTrivProj_contMDiffOn_chart_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) :
     ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (tensorTrivProj (I := I) (M := M) g r s S α)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α)
       ((chartAt H α).source) := by
   classical
   have hbase :
@@ -67,7 +65,7 @@ lemma tensorTrivProj_contMDiffOn_chart_source
   have hx_base : x ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
     rw [hbase]; exact hx
-  unfold tensorTrivProj
+  unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
   change (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x (S.toSection x) = _
   rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
@@ -79,11 +77,11 @@ lemma mdifferentiableAt_tensorTrivProj
     (S : SmoothCcTensor g r s) (α : M) {b : M}
     (hb_chart : b ∈ (chartAt H α).source) :
     MDifferentiableAt I (𝓘(ℝ, TensorRSModel r s ℝ E))
-      (tensorTrivProj (I := I) (M := M) g r s S α) b := by
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b := by
   have hcontMDiff := tensorTrivProj_contMDiffOn_chart_source
     (I := I) (M := M) g r s S α
   have hAt : ContMDiffAt I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (tensorTrivProj (I := I) (M := M) g r s S α) b :=
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b :=
     hcontMDiff.contMDiffAt ((chartAt H α).open_source.mem_nhds hb_chart)
   exact hAt.mdifferentiableAt (by simp)
 
@@ -96,11 +94,11 @@ lemma differentiableAt_tensorTrivProj_pullback
     (hb_int :
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E)) :
     DifferentiableAt ℝ
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
       (extChartAt I α b) := by
   classical
   set fE : M → TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α
   set φ : PartialEquiv M E := extChartAt I α
   have hf_at : MDifferentiableAt I (𝓘(ℝ, TensorRSModel r s ℝ E)) fE b :=
     mdifferentiableAt_tensorTrivProj (I := I) (M := M) g r s S α hb_chart
@@ -137,14 +135,14 @@ theorem mfderiv_tensorTrivProj_eq_chart_fderiv
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E))
     (v : TangentSpace I b) :
     (mfderiv I (𝓘(ℝ, TensorRSModel r s ℝ E))
-        (tensorTrivProj (I := I) (M := M) g r s S α) b) v =
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b) v =
       fderiv ℝ
-        (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
         (extChartAt I α b)
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b v) := by
   classical
   set fE : M → TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α
   set φ : PartialEquiv M E := extChartAt I α
   set y₀ : E := φ b
   set gE : E → TensorRSModel r s ℝ E := fE ∘ φ.symm
@@ -203,9 +201,9 @@ theorem tensorTrivProj_chart_pullback_hasFDerivAt
     (hb_int :
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E)) :
     HasFDerivAt
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
       (fderiv ℝ
-        (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
         (extChartAt I α b))
       (extChartAt I α b) :=
   (differentiableAt_tensorTrivProj_pullback (I := I) (M := M) g r s S α
@@ -218,10 +216,10 @@ private lemma tensorChartComponentRaw_pullback_eq
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
         (extChartAt I α).symm =
-      (tensorChartComponentProjection (E := E) r s Idx Jdx) ∘
-        (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm) := by
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx) ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm) := by
   funext y
   rfl
 
@@ -236,11 +234,11 @@ theorem tensorChartComponentRaw_chart_pullback_hasFDerivAt
     (hb_int :
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E)) :
     HasFDerivAt
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
         (extChartAt I α).symm)
-      ((tensorChartComponentProjection (E := E) r s Idx Jdx).comp
+      ((DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx).comp
         (fderiv ℝ
-          (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
           (extChartAt I α b)))
       (extChartAt I α b) := by
   classical
@@ -250,12 +248,12 @@ theorem tensorChartComponentRaw_chart_pullback_hasFDerivAt
   have htriv := tensorTrivProj_chart_pullback_hasFDerivAt
     (I := I) (M := M) g r s S α hb_chart hb_int
   have hCLM_hasFDeriv :
-      HasFDerivAt (tensorChartComponentProjection (E := E) r s Idx Jdx)
-        ((tensorChartComponentProjection (E := E) r s Idx Jdx) :
+      HasFDerivAt (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx)
+        ((DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx) :
           TensorRSModel r s ℝ E →L[ℝ] ℝ)
-        ((tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        ((DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
           (extChartAt I α b)) :=
-    (tensorChartComponentProjection (E := E) r s Idx Jdx).hasFDerivAt
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx).hasFDerivAt
   exact HasFDerivAt.comp (extChartAt I α b) hCLM_hasFDeriv htriv
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -269,12 +267,12 @@ theorem tensorChartComponentRaw_chart_pullback_fderiv
     (hb_int :
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E)) :
     fderiv ℝ
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
           (extChartAt I α).symm)
         (extChartAt I α b) =
-      (tensorChartComponentProjection (E := E) r s Idx Jdx).comp
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx).comp
         (fderiv ℝ
-          (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
           (extChartAt I α b)) :=
   (tensorChartComponentRaw_chart_pullback_hasFDerivAt
     (I := I) (M := M) g r s S α Idx Jdx hb_chart hb_int).fderiv
@@ -291,12 +289,12 @@ theorem tensorChartComponentRaw_partial_decomp
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (w : E) :
     fderiv ℝ
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w =
-      tensorChartComponentProjection (E := E) r s Idx Jdx
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
         (fderiv ℝ
-          (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
           (extChartAt I α b) w) := by
   classical
   rw [tensorChartComponentRaw_chart_pullback_fderiv
@@ -313,15 +311,15 @@ theorem tensorChartComponentRaw_mfderiv_decomp
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (v : TangentSpace I b) :
     (mfderiv I (𝓘(ℝ, ℝ))
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) b) v =
-      tensorChartComponentProjection (E := E) r s Idx Jdx
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) b) v =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
         ((mfderiv I (𝓘(ℝ, TensorRSModel r s ℝ E))
-          (tensorTrivProj (I := I) (M := M) g r s S α) b) v) := by
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b) v) := by
   classical
   set fE : M → TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α
   set P : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
   have hf_mdiff : MDifferentiableAt I (𝓘(ℝ, TensorRSModel r s ℝ E)) fE b :=
     mdifferentiableAt_tensorTrivProj (I := I) (M := M) g r s S α hb_chart
   have hP_mdiff : MDifferentiableAt (𝓘(ℝ, TensorRSModel r s ℝ E)) (𝓘(ℝ, ℝ))
@@ -330,7 +328,7 @@ theorem tensorChartComponentRaw_mfderiv_decomp
         (P : TensorRSModel r s ℝ E → ℝ) := P.contMDiff
     exact (hP_diff.contMDiffAt).mdifferentiableAt (by simp)
   have hcomp_eq :
-      tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx =
         (P : TensorRSModel r s ℝ E → ℝ) ∘ fE := by
     funext x
     rfl
@@ -358,18 +356,18 @@ theorem tensorChartComponentRaw_chartBasis_partial
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (k : Fin (Module.finrank ℝ E)) :
     (mfderiv I (𝓘(ℝ, ℝ))
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) b)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-      tensorChartComponentProjection (E := E) r s Idx Jdx
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) b)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
         ((mfderiv I (𝓘(ℝ, TensorRSModel r s ℝ E))
-          (tensorTrivProj (I := I) (M := M) g r s S α) b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) :=
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) :=
   tensorChartComponentRaw_mfderiv_decomp
     (I := I) (M := M) g r s α S hb_chart Idx Jdx _
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
 end

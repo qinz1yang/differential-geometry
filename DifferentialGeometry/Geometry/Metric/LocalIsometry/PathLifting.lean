@@ -55,7 +55,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -64,8 +64,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem contMDiffOn_lift {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
     {γ : ℝ → N} {η : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ) J 1 γ s) (hη : ContinuousOn η s)
@@ -86,8 +86,8 @@ private theorem contMDiffOn_lift {f : M → N} (hf : IsLocalDiffeomorph I J ∞ 
     exact (φ.left_inv hr).symm
   exact hbranch.congr_of_eventuallyEq hlocal (hlocal.eq_of_nhdsWithin ht)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_lift_le_pathELength
     [IsManifold I ∞ M] [IsManifold J ∞ N]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -121,8 +121,8 @@ private theorem riemannianEDistOf_lift_le_pathELength
   exact (riemannianEDist_le_pathELength hsmooth rfl rfl hab).trans_eq
     (hlength.trans (pathELength_congr hlift))
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_pathELength_bound
     [IsManifold J ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace J x)]
@@ -163,8 +163,8 @@ variable [FiniteDimensional ℝ E]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_tendsto_lift_of_complete
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -218,9 +218,9 @@ theorem exists_tendsto_lift_of_complete
   apply tendsto_nhds_unique (hf.contMDiff.continuous.tendsto x |>.comp hx)
   exact hγlim.congr' (htail.mono fun t ht => (hlift ht).symm)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -330,8 +330,8 @@ private theorem continuousOn_close_lift
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiffOn_lift_of_complete
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -437,4 +437,4 @@ theorem exists_contMDiffOn_lift_of_complete
   intro ζ hζ hζa hζf
   exact eqOn_lifts_of_initial hf hab hζ hη hζf hηf (hζa.trans hηa.symm)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry

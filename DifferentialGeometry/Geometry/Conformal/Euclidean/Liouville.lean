@@ -14,9 +14,8 @@ public section
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleMobius
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
-open DifferentialGeometry.LiouvilleRigidity DifferentialGeometry.LiouvilleIntegration DifferentialGeometry.LiouvilleQuadratic
 
 noncomputable section
 
@@ -634,4 +633,4 @@ theorem mobius_classification_on_ball (hm : 3 ≤ m) {F : EuclideanModelSpace m 
 
 end
 
-end DifferentialGeometry.LiouvilleMobius
+end DifferentialGeometry.Geometry.Conformal.Euclidean

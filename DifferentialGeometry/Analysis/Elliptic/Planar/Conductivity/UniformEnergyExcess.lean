@@ -14,13 +14,12 @@ open scoped ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
+open DeGiorgi DifferentialGeometry.Analysis.Elliptic Parabolic.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
 section PrescribedFrozenReplacement
 
-open Sobolev.NirenbergEuclidean
 open scoped _root_.Topology ContDiff
 
 variable {d : ℕ} [NeZero d]

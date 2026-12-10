@@ -16,18 +16,17 @@ noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem slab_path_length {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
-    {γ : ℝ → P.Carrier} (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    {γ : ℝ → P.Carrier} (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) (γ 0) R,
       Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x)) ≤ Kb)
     (h0 : metricPathELength (G.flow.metric a) γ 0 1 ≤ ENNReal.ofReal ℓ) :
@@ -42,9 +41,9 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
       γ z ∈ riemannianBallOf (G.flow.metric t) (γ 0) R :=
     fun t hshort z hz => path_mem_riemannianBallOf (G.flow.metric t) hγ hshort hz
   intro t ht
-  have hcarr : ∀ b ∈ Ico a s, Icc a b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
+  have hcarr : ∀ b ∈ Ico a s, Icc a b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_lt hb.2⟩
-  have hreg : ∀ b ∈ Ico a s, Ioo a b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
+  have hreg : ∀ b ∈ Ico a s, Ioo a b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_le hb.2.le⟩
   have hc : ContinuousOn f (Icc a t) :=
     continuousOn_pathLength G.flow G.equation (hcarr t ht) hγ
@@ -58,7 +57,7 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
       have hb : metricPathELength (G.flow.metric w) γ 0 1 ≤
           ENNReal.ofReal (Real.exp (9 * Kb * |w - a|)) *
             metricPathELength (G.flow.metric a) γ 0 1 := by
-        apply DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)
+        apply DifferentialGeometry.metricPathELength_le_of_inner_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (g := G.flow.metric w) (h := G.flow.metric a) (γ := γ)
           (L := Real.exp (9 * Kb * |w - a|)) (Real.exp_pos _).le
         intro z hz V
@@ -67,11 +66,11 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
           intro t ht
           exact (Real.sqrt_le_iff.mp (hRm t ⟨ht.1, ht.2.trans_lt hws.2⟩ (γ z)
             (hmem t (hstay t ⟨ht.1, ht.2.trans_lt hw.2⟩) z ⟨hz.1.le, hz.2.le⟩))).2
-        have hm := (metric_inner_exp_bounds_of_curvature_bound (I := ThreeModel) G.flow
+        have hm := (metric_inner_exp_bounds_of_curvature_bound (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) G.flow
           G.equation (hcarr w hws) (hreg w hws) (γ z) hcurv
           ⟨hw.1, le_rfl⟩ ⟨le_rfl, hw.1⟩ V).2
         rw [Real.sqrt_sq hK] at hm
-        norm_num [ThreeSpace] at hm
+        norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] at hm
         have heq : Real.exp (18 * Kb * |w - a|) =
             Real.exp (9 * Kb * |w - a|) ^ 2 := by
           rw [← Real.exp_nat_mul]
@@ -102,7 +101,7 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
   exact hboost t ⟨ht.1, le_rfl⟩ (fun w hw =>
     DifferentialGeometry.Analysis.Order.compact_forward_first_exit hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
 
-theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem slab_forward_ball {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
     (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) u R,
@@ -144,7 +143,7 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
     rw [hclip z, ← h0]
     exact hmem
   let η : ℝ → G.terminalRegularOpen := fun z => ⟨γ z, hUreg _ (hγU z)⟩
-  have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η :=
+  have hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η :=
     (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff G.terminalRegularOpen η).mp hγ
   let S := terminalPathSolution L
   have hS := terminalPathSolution_isSolution L
@@ -180,15 +179,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem location (s : RegularSlice F.observation) {p q : s.stage.Carrier}
     {ρ Kb Abar a : ℝ} (hK : 0 ≤ Kb) (ha : 0 < a)

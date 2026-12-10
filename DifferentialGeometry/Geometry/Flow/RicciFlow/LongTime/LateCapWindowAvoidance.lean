@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,21 +15,19 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
 open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_eps {A B a ρ : ℝ} (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) (hρ : 0 < ρ) :
     ∃ x : ℝ, 0 < x ∧ 2 * x ^ 2 ≤ A ∧ 4 * x ^ 2 ≤ B ∧ 2 * x ^ 2 * ρ ^ 2 ≤ a := by
@@ -97,19 +94,19 @@ theorem birthA {Q ρ ρ₀ ε S a : ℝ} (hQ : 0 < Q) (hρ : 0 < ρ) (hS : 0 < S
   have h6 := mul_le_mul_of_nonneg_right hQS (sq_nonneg ρ₀)
   linarith only [h3, h5, h6, hQρ]
 
-theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
+theorem false_of_not_cap_window_point {H₀ : Surgery.Topology.RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
     {C : ℝ≥0} {cc Cbirth Dd Rw ζw δw a₀ εr : ℝ} {m₀ : ℕ}
-    (hLL3 : ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
+    (hLL3 : ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-        GeometricCutoffRecord H.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       (∀ i hi b, ((records i hi).static b).hasCanonicalWindow) →
       Rw ≤ p.modelRadius → m₀ ≤ p.modelOrder → p.modelAccuracy ≤ ζw →
-    ∀ {pF : CutoffParameters}, (∀ i, GeometricCutoffRecord H.toHistory i pF) →
+    ∀ {pF : Surgery.Topology.CutoffParameters}, (∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i pF) →
     ∀ δbound : ℝ, (∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
         pF.delta (H.time i.succ) ≤ δbound) →
       δbound ≤ δw →
     ∀ (qcan a₀ θcap : ℝ), 0 < qcan → θcap ≤ 1 / 2 →
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
       Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -117,8 +114,8 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
-      (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (A : Surgery.Topology.BackwardPointTrace H.toHistory j.succ k hl y)
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < Dd + 1 →
@@ -127,11 +124,11 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
     cc * ((records j hj).static b).neck.scale ≤
       (1 - ((records j hj).static b).neck.scale * (t - H.time j.succ)) * Gk.flow.scalar t y)
     (hcc : 0 < cc) (hεCb : 2 * εr ^ 2 ≤ Cbirth) (hεcc : 4 * εr ^ 2 ≤ cc)
-    {q₀ p : CutoffParameters} {Tthr T₁ : ℝ}
+    {q₀ p : Surgery.Topology.CutoffParameters} {Tthr T₁ : ℝ}
     (hεa : 2 * εr ^ 2 * q₀.neckRadius 0 ^ 2 ≤ a₀)
     (records : ∀ i : Fin H₀.eventCount, Tthr ≤ H₀.time i.succ →
-      GeometricCutoffRecord H₀.toHistory i p)
-    (records₀ : ∀ i : Fin H₀.eventCount, GeometricCutoffRecord H₀.toHistory i q₀)
+      Surgery.Topology.GeometricCutoffRecord H₀.toHistory i p)
+    (records₀ : ∀ i : Fin H₀.eventCount, Surgery.Topology.GeometricCutoffRecord H₀.toHistory i q₀)
     (hpδ : p.delta = q₀.delta) (hpρ : p.neckRadius = q₀.neckRadius)
     (hprc : p.recenterConstant = q₀.recenterConstant)
     (hlink : ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b))
@@ -145,7 +142,7 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
       (q₀.neckRadius t ^ 2)⁻¹ < (H₀.toHistory.event j).incoming.flow.scalar t y →
       |derivWithin (fun v => (H₀.toHistory.event j).incoming.flow.scalar v y) (Iic t) t| ≤
         C * (H₀.toHistory.event j).incoming.flow.scalar t y ^ 2)
-    (hHI : ∀ x, InFixedHamiltonIveyRegion (H₀.initialMetric 0) a₀ x ∧
+    (hHI : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H₀.initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (H₀.initialMetric 0) x)
     {j₀ : Fin H₀.eventCount} {σ R : ℝ}
     (hσ : σ = (H₀.rescale c hc).time j₀.succ)
@@ -159,9 +156,9 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
       ((H₀.rescale c hc).time j₀.succ))
     (i' : Fin H₀.eventCount) (hT : T₁ / c ≤ (H₀.rescale c hc).time i'.succ)
     (hl : i'.succ ≤ j₀.castSucc)
-    (Btr : BackwardPointTrace (H₀.rescale c hc).toHistory i'.succ j₀.castSucc hl p')
+    (Btr : Surgery.Topology.BackwardPointTrace (H₀.rescale c hc).toHistory i'.succ j₀.castSucc hl p')
     (b : ((H₀.rescale c hc).toHistory.event i').RetainedBoundaryIndex)
-    (w : standardCapWindow p.modelRadius)
+    (w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)
     (hw1 : Btr.point i'.succ le_rfl hl =
       (((records i' (hT₁a.trans ((div_le_div_iff_of_pos_right hc).mp hT))).rescale c
         hc).static b).window w)
@@ -201,7 +198,7 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
       _ = 1 / 2 := by field_simp
   have hSlo : (2 * nom ^ 2)⁻¹ ≤ So := by
     rw [← hSodef, ← hnomdef]
-    exact static_scale_ge_of_recenter (records i' hTt) hδc b
+    exact LongTime.static_scale_ge_of_recenter (records i' hTt) hδc b
   have hB1 : 1 ≤ 2 * nom ^ 2 * So := by
     have h := mul_le_mul_of_nonneg_left hSlo (by positivity : (0 : ℝ) ≤ 2 * nom ^ 2)
     rwa [mul_inv_cancel₀ (by positivity)] at h
@@ -272,8 +269,8 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
       exact hρanti (mem_Ici.mpr ht'0) (mem_Ici.mpr hσo0) ht'σ
     rw [← hQdef]
     exact inv_anti₀ (pow_pos hρo 2) (pow_le_pow_left₀ hρo.le hρle 2)
-  have hEr := RetainedCoreHistory.eventSlabsDerivative_rescale H₀ hc hEo
-  have hHIr := RetainedCoreHistory.inFixedHamiltonIveyRegion_rescale H₀ hc hHI
+  have hEr := Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_rescale H₀ hc hEo
+  have hHIr := Surgery.Topology.RetainedCoreHistory.inFixedHamiltonIveyRegion_rescale H₀ hc hHI
   have htk : (H₀.rescale c hc).time j₀.castSucc < t := (le_max_left _ _).trans_lt htI.1
   have hts : t < (H₀.rescale c hc).time j₀.succ := htI.2
   have hbirth : c * Q ≤ Cbirth * (((records i' hTt).rescale c hc).static b).neck.scale := by
@@ -322,19 +319,19 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
     linarith only [h'', e2]
   have hcws : cc * (c * So) ≤
       (((H₀.rescale c hc).toHistory.event j₀).incoming).flow.scalar t p' :=
-    scalar_ge_of_age_factor hcc hS0 hage0 hage1 (by rw [← hSS]; exact hmain)
+    LongTime.scalar_ge_of_age_factor hcc hS0 hage0 hage1 (by rw [← hSS]; exact hmain)
   exact false_of_le_mul_lt_two_mul_le hc hSo hcws ht2 hR2' hQS hεcc
 
-theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hrecords_slot (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
+      ∀ {pB : Surgery.Topology.CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ LongTime.εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
       (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
         q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
@@ -352,7 +349,7 @@ theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -378,9 +375,9 @@ theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (T₀ : ℝ)
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (T₀ : ℝ)
           (records : ∀ i' : Fin (Kh k).eventCount, T₀ ≤ (Kh k).time i'.succ →
-            GeometricCutoffRecord (Kh k) i' pp),
+            Surgery.Topology.GeometricCutoffRecord (Kh k) i' pp),
           (∀ i' hT b, ((records i' hT).static b).hasCanonicalWindow) ∧
           Rrad ≤ pp.modelRadius ∧ 2 ≤ pp.modelOrder ∧ pp.modelAccuracy ≤ ζ₀ ∧
           T₀ ≤ (σ k : ℝ) - B / R k ∧
@@ -389,9 +386,9 @@ theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh k).event (i k)).RegularCrossing p' q →
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ¬ ∃ (i' : Fin (Kh k).eventCount)
               (hT : T₀ ≤ (Kh k).time i'.succ) (hl : i'.succ ≤ (i k).castSucc)
-              (Btr : BackwardPointTrace (Kh k) i'.succ (i k).castSucc hl p')
+              (Btr : Surgery.Topology.BackwardPointTrace (Kh k) i'.succ (i k).castSucc hl p')
               (b : ((Kh k).event i').RetainedBoundaryIndex)
-              (w : standardCapWindow pp.modelRadius),
+              (w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
               Btr.point i'.succ le_rfl hl = ((records i' hT).static b).window w ∧
                 ‖w.val‖ < Dcap + 1 ∧
                 t - (Kh k).time i'.succ ≤ 1 / 2 * (((records i' hT).static b).neck.scale)⁻¹ := by
@@ -414,14 +411,14 @@ theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
         (fun v z hlo hhi hR =>
           DifferentialGeometry.RicciFlow.LongTime.stageDerivative_of_timeDerivativeSupply hTD (ind k) v z hlo hhi hR))
       (hsel k)
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q₀] at h
+    rw [Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc k) q₀] at h
     rw [hRdef k]
     exact h
   obtain ⟨cc, hcc, hLL⟩ :=
-    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
+    Surgery.Topology.RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   obtain ⟨Cbirth, hCb, hLL2⟩ := hLL (1 / 2) (by norm_num) (by norm_num) (LongTime.p6Ctime.{u} Γ)
   obtain ⟨Rw, -, m₀, -, ζw, δw, hζw, -, hδw, hLL3⟩ := hLL2 (|Dcap| + 1) (by positivity)
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
+  obtain ⟨a₀, ha₀, hHI⟩ := LongTime.exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨εr, hεr, hεCb, hεcc, hεa⟩ := exists_eps hCb hcc ha₀
     (q₀.neckRadius_pos 0 le_rfl)
   obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp (hδlim.eventually (ge_mem_nhds
@@ -500,6 +497,6 @@ theorem hrecords_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
     (fun i'' hi'' h => hrc (c k * σ k) hkrc (ind k) i'' hi'' h) (hceil k) ht2 htI i' hT hl Btr b
     w hw1 (by linarith only [le_abs_self Dcap, hw2]) hw3
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -18,72 +18,72 @@ section HighCurvatureModelFrontier
 
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 def MaximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) : Prop :=
   ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
       (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T)
       (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
       (∀ i, theta ≤ t i) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+      ∃ (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi),
-        StrictMono phi ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
-        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
+          (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi),
+        StrictMono phi ∧ IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+          ∃ Ft : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) Ft) K 2) ∧
+            (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
+            Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun s => L.S.metric s)
               (fun s =>
                 ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
                   (phi i)).S.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
+          riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem maximal_point_singularity_model_of_maximalPointSlabCompactness
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ), (∀ i, t i ∈ Set.Ico theta T) →
         (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y, S.scalar s y ≤ S.scalar (t i) (x i)) →
         Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-        ∃ L : BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 := by
+        ∃ L : BlowupLimit S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 := by
   obtain ⟨kappa, hkpos, hmain⟩ := h
   obtain ⟨kappa', hkpos', hmain'⟩ :=
     maximal_point_singularity_model_of_slab_compactness hT S hS o ⟨kappa, hkpos, hmain⟩
@@ -114,31 +114,31 @@ theorem maximal_point_singularity_model_of_maximalPointSlabCompactness
 
 theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness
     [CompactSpace M] {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ (x : ℕ → M) (t : ℕ → ℝ),
       (∀ i, t i ∈ Set.Ico 0 T) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-        Nonempty (BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t) := by
+        Nonempty (BlowupLimit S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) o kappa x t) := by
   obtain ⟨kappa, hkpos, hmain⟩ := h
   refine ⟨kappa, hkpos, fun x t htmem hscalar => ?_⟩
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hT2 : 0 < T / 2 := by linarith
-  have hsub : Set.Icc 0 (T / 2) ⊆ (RealTimeInterval.closedOpen 0 T hT).carrier := by
+  have hsub : Set.Icc 0 (T / 2) ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier := by
     intro s hs
     exact ⟨hs.1, lt_of_le_of_lt hs.2 (by linarith)⟩
   obtain ⟨C, _hCnn, hC⟩ :=
-    exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) S hS hsub
+    exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) S hS hsub
   let Msc : ℝ := (3 : ℝ) ^ 2 * Real.sqrt C
   have hbound : ∀ s ∈ Set.Icc 0 (T / 2), ∀ y : M, S.scalar s y ≤ Msc := by
     intro s hs y
-    have h1 := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.metric s) y
-    have h2 : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.metric s) y 4
-        (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.metric s) y) ≤ C := by
+    have h1 := scalar_abs_le_rm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) (S.metric s) y
+    have h2 : normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric s) y 4
+        (metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric s) y) ≤ C := by
       have h := hC s hs y
-      simpa only [SolutionFamily.family_metric] using h
-    have h3 : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
+    have h3 : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) = Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := rfl
     rw [h3, hdim] at h1
     refine le_trans (le_abs_self _) (le_trans h1 ?_)
     exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt h2) (by positivity)
@@ -167,7 +167,7 @@ theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness
     hmain (T / 2) hT2 (fun i => x (i + N)) (fun i => t (i + N)) htposN
       (fun i => htmem (i + N)) hposN
       (fun i => (hN1 (i + N) (le_trans hN1le (Nat.le_add_left N i))).le) hscalarN
-  let L' : BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa (fun i => x (i + N)) (fun i => t (i + N)) :=
+  let L' : BlowupLimit S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) o kappa (fun i => x (i + N)) (fun i => t (i + N)) :=
     blowupLimitOfSlabCompactness hT hT2 S hS o (fun i => x (i + N)) (fun i => t (i + N))
       htposN (fun i => htmem (i + N))
       (fun i => (hN1 (i + N) (le_trans hN1le (Nat.le_add_left N i))).le) hscalarN hposN
@@ -192,9 +192,9 @@ theorem buffered_canonical_pullback_of_windowedCanonicalPullback
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
-          ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+          ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+            [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
             IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S D o delta kappa x t → Nonempty (CanonicalWitness S D eps C1 C2 x t) :=
@@ -202,34 +202,34 @@ theorem buffered_canonical_pullback_of_windowedCanonicalPullback
     (kappaUniformCanonicalClassification_of_windowedCanonicalPullback.{u} h)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem isEmpty_windowedModelWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps kappa : ℝ} (h : 1 ≤ eps) :
+theorem isEmpty_windowedModelWitness_of_one_le {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps kappa : ℝ} (h : 1 ≤ eps) :
     IsEmpty (WindowedModelWitness eps kappa S D x t) :=
   ⟨fun W => absurd W.eps_lt_one (not_lt.mpr h)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem isEmpty_orientedWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M) (x : M) (t : ℝ)
+theorem isEmpty_orientedWitness_of_one_le {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M) (x : M) (t : ℝ)
     {eps kappa : ℝ} (h : 1 ≤ eps) :
     IsEmpty (OrientedWitness S D o eps kappa x t) :=
   ⟨fun hw => by
     obtain ⟨W, _, _⟩ := hw
     exact absurd W.eps_lt_one (not_lt.mpr h)⟩
 
-theorem isEmpty_canonicalWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : 1 ≤ eps) :
+theorem isEmpty_canonicalWitness_of_one_le {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : 1 ≤ eps) :
     IsEmpty (CanonicalWitness S D eps C1 C2 x t) :=
   ⟨fun W => absurd W.eps_lt_one (not_lt.mpr h)⟩
 
-theorem isEmpty_canonicalWitness_of_nonpos {D : RealTimeInterval}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : eps ≤ 0) :
+theorem isEmpty_canonicalWitness_of_nonpos {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : eps ≤ 0) :
     IsEmpty (CanonicalWitness S D eps C1 C2 x t) :=
   ⟨fun W => absurd W.eps_pos (not_lt.mpr h)⟩
 
 theorem not_pointedFlowScalarBounded_of_scalarAtBase_lt
-    {P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval} {r c : ℝ}
-    (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P r) (hc : c < r) :
-    ¬ PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) P c := by
+    {P : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ancientTimeInterval} {r c : ℝ}
+    (hbase : PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P r) (hc : c < r) :
+    ¬ PointedFlowScalarBounded (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P c := by
   intro h
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by simp
   have hle : P.S.scalar 0 P.basepoint ≤ c := (h 0 h0 P.basepoint).2
@@ -240,39 +240,38 @@ end HighCurvatureModelFrontier
 
 section HighCurvatureBlowupFrontierReduction
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SphereAntipodalQuotient)
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.ProjectiveSpace (SphereAntipodalQuotient)
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem highCurvatureFlowSequence_scalar_at_base {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
-    PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel)
+    PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i) 1 := by
   dsimp only [PointedFlowScalarAtBase, highCurvatureFlowSequence_basepoint]
-  change (parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) (M := M) S (t i) (S.scalar (t i) (x i)) (hpos i)
+  change (parabolicSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) S (t i) (S.scalar (t i) (x i)) (hpos i)
     ).scalar 0 (x i) = 1
-  have hsol : (parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) (M := M) S (t i) (S.scalar (t i) (x i)) (hpos i)
+  have hsol : (parabolicSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) S (t i) (S.scalar (t i) (x i)) (hpos i)
       ).scalar 0 (x i) =
       (S.scalar (t i) (x i))⁻¹ * S.scalar (parabolicTime (t i) (S.scalar (t i) (x i)) 0)
         (x i) :=
-    congrFun (congrFun (parabolicSolution_scalar (I := Topology.Manifold.ThreeSpaceModel) (M := M) S (t i)
+    congrFun (congrFun (parabolicSolution_scalar (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) S (t i)
       (S.scalar (t i) (x i)) (hpos i)) 0) (x i)
   rw [hsol]
   rw [show parabolicTime (t i) (S.scalar (t i) (x i)) 0 = t i from by
@@ -280,20 +279,20 @@ theorem highCurvatureFlowSequence_scalar_at_base {T : ℝ} (hT : 0 < T)
     ring]
   exact inv_mul_cancel₀ (hpos i).ne'
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalar_base_eq_one_of_canonical_metricConvergence
-    {X : PointedRiemannianSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricScalar_base_eq_one_of_canonical_metricConvergence
+    {X : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
     {phi : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) X L phi)
-    (hconv : ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) F
-      (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) F) K 2)
-    (hbase : ∀ k, metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (X.obj (phi k)).metric
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X L phi)
+    (hconv : ∀ K : Set L.M, IsCompact K → Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F
+      (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F) K 2)
+    (hbase : ∀ k, metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.obj (phi k)).metric
       (X.obj (phi k)).basepoint = 1) :
-    metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) L.metric L.basepoint = 1 := by
+    metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L.metric L.basepoint = 1 := by
   have hlim :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_canonical_metric_convergence
-      (I := Topology.Manifold.ThreeSpaceModel) (Phi := F) hconv L.basepoint
-  have hev : (fun k => metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (X.obj (phi k)).metric
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_canonical_metric_convergence
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Phi := F) hconv L.basepoint
+  have hev : (fun k => metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.obj (phi k)).metric
       (F.map k L.basepoint)) = fun _ : ℕ => (1 : ℝ) := by
     funext k
     have hmap : F.map k L.basepoint = (X.obj (phi k)).basepoint := F.basepoint_map k
@@ -303,71 +302,71 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalar_base_e
   exact tendsto_nhds_unique hlim tendsto_const_nhds
 
 theorem pointedFlowScalarAtBase_of_metricConvergence_at_zero {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
-    (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
-    (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+    (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ)
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
-      (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
-    (hconv : ∀ K : Set (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M, IsCompact K →
-      metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) F
-        (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) F) K 2) :
-    PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 := by
-  have hbase : ∀ k, metricScalarAt (I := Topology.Manifold.ThreeSpaceModel)
+      (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
+    (hconv : ∀ K : Set (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0).M, IsCompact K →
+      Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F
+        (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F) K 2) :
+    PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 := by
+  have hbase : ∀ k, metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0).obj (phi k)).metric
       (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0).obj (phi k)).basepoint
         = 1 := by
     intro k
-    change PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel)
+    change PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term (phi k)) 1
     exact highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
-  have h := metricScalar_base_eq_one_of_canonical_metricConvergence F hconv hbase
-  change PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1
+  have h := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricScalar_base_eq_one_of_canonical_metricConvergence F hconv hbase
+  change PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1
   exact h
 
 def MaximalPointSlabCompactnessWithoutBaseNormalization {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) : Prop :=
   ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
       (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T)
       (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
       (∀ i, theta ≤ t i) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+      ∃ (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi),
-        StrictMono phi ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
+          (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi),
+        StrictMono phi ∧ IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa L ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+          ∃ Ft : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) Ft) K 2) ∧
+            (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
+            Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun s => L.S.metric s)
               (fun s =>
                 ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
                   (phi i)).S.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
+          riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem maximalPointSlabCompactness_of_withoutBaseNormalization {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactnessWithoutBaseNormalization.{u} hT S hS o) :
     MaximalPointSlabCompactness.{u} hT S hS o := by
   obtain ⟨kappa, hkpos, hmain⟩ := h
@@ -395,115 +394,115 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 def BlowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) (kappa : ℝ) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) (kappa : ℝ) : Prop :=
   ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
       (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T)
       (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
       (∀ i, theta ≤ t i) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+      ∃ (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi),
+          (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi),
         StrictMono phi ∧
         (letI : TopologicalSpace L.M := L.topology; ConnectedSpace L.M) ∧
-        (∀ t' ∈ ancientTimeInterval.carrier,
-          MetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t')) ∧
-        (∀ t' ∈ ancientTimeInterval.carrier,
-          PointedFlowNonnegativeCurvatureOperator (I := Topology.Manifold.ThreeSpaceModel) L t') ∧
-        (∃ C : ℝ, PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) L C) ∧
-        PointedFlowNoncollapsedAllScales (I := Topology.Manifold.ThreeSpaceModel) L kappa ∧
+        (∀ t' ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
+          MetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t')) ∧
+        (∀ t' ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
+          PointedFlowNonnegativeCurvatureOperator (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L t') ∧
+        (∃ C : ℝ, PointedFlowScalarBounded (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L C) ∧
+        PointedFlowNoncollapsedAllScales (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L kappa ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+          ∃ Ft : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) Ft) K 2) ∧
+            (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
+            Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun s => L.S.metric s)
               (fun s =>
                 ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
                   (phi i)).S.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
+          riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval} {phi : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+    {L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval} {phi : ℕ → ℕ}
+    {F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
-      (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi}
-    (hconv : ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) F
-      (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) F) K 2) :
-    PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 := by
+      (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi}
+    (hconv : ∀ K : Set L.M, IsCompact K → Convergence.metricSourceConvergesOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F
+      (CanonicalMetricCompactness.canonicalSourceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F) K 2) :
+    PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 := by
   have hlim :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_canonical_metric_convergence
-      (I := Topology.Manifold.ThreeSpaceModel)
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_canonical_metric_convergence
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (X := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
-      (L := L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) (subseq := phi) (Phi := F) hconv L.basepoint
-  have hconst : ∀ k : ℕ, metricScalarAt (I := Topology.Manifold.ThreeSpaceModel)
+      (L := L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) (subseq := phi) (Phi := F) hconv L.basepoint
+  have hconst : ∀ k : ℕ, metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0).obj
         (phi k)).metric (F.map k L.basepoint) = 1 := by
     intro k
     have hmap : F.map k L.basepoint =
         (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0).obj
           (phi k)).basepoint := by
-      simpa only [PointedRiemannianConvergenceMaps.map, PointedFlowData.atTime]
+      simpa only [Convergence.PointedRiemannianConvergenceMaps.map, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime]
         using F.basepoint_map k
     rw [hmap]
     exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
   rw [funext hconst] at hlim
-  have hone : metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).metric L.basepoint = 1 :=
+  have hone : metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0).metric L.basepoint = 1 :=
     (tendsto_nhds_unique tendsto_const_nhds hlim).symm
   change L.S.scalar 0 L.basepoint = 1
-  simpa only [PointedFlowData.atTime, SolutionFamily.family_metric, SolutionFamily.scalar] using hone
+  simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using hone
 
 theorem maximalPointSlabCompactness_of_blowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : BlowupLimitSelection hT S hS o kappa) :
     MaximalPointSlabCompactness hT S hS o := by
   refine ⟨kappa, hkappa, fun theta htheta x t htpos htmem0 hpos htlower hdiverge => ?_⟩
   obtain ⟨L, phi, F, hphi, hconn, hcomplete, hnonneg, hscalar, hnoncoll, hconvT, hcmp,
     hcap, ori, hori⟩ := h theta htheta x t htpos htmem0 hpos htlower hdiverge
   obtain ⟨Ft, hFt⟩ := hconvT 0 le_rfl
-  have hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 :=
+  have hbase : PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 :=
     pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges hT S hS x t htmem0 htpos
       hpos hFt
-  have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
+  have hzero : (0 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr le_rfl
   refine ⟨L, phi, F, hphi, ?_, hbase, hconvT, hcmp, hcap, ori, hori⟩
   exact { kappa_pos := hkappa
@@ -514,14 +513,14 @@ theorem maximalPointSlabCompactness_of_blowupLimitSelection {T : ℝ} (hT : 0 < 
           nonnegativeCurvatureOperator := hnonneg
           globalScalarBound := hscalar
           noncollapsed := hnoncoll
-          notFlat := pointedFlowNotFlat_of_scalar_ne_zero (I := Topology.Manifold.ThreeSpaceModel) L hzero L.basepoint (by
+          notFlat := pointedFlowNotFlat_of_scalar_ne_zero (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L hzero L.basepoint (by
             have h1 : L.S.scalar 0 L.basepoint = 1 := hbase
             rw [h1]
             norm_num) }
 
 theorem exists_blowupLimitSelection_of_maximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ BlowupLimitSelection hT S hS o kappa := by
   obtain ⟨kappa', hkpos', hmain⟩ := h
@@ -532,8 +531,8 @@ theorem exists_blowupLimitSelection_of_maximalPointSlabCompactness {T : ℝ} (hT
       hanc.globalScalarBound, hanc.noncollapsed, hconvT, hcmp, hcap, ori, hori⟩⟩
 
 theorem maximalPointSlabCompactness_iff_exists_blowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactness hT S hS o ↔
       ∃ kappa : ℝ, 0 < kappa ∧ BlowupLimitSelection hT S hS o kappa := by
   constructor
@@ -544,14 +543,14 @@ theorem maximalPointSlabCompactness_iff_exists_blowupLimitSelection {T : ℝ} (h
 
 theorem maximal_point_singularity_model_of_blowupLimitSelection
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : BlowupLimitSelection hT S hS o kappa) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ), (∀ i, t i ∈ Set.Ico theta T) →
         (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y, S.scalar s y ≤ S.scalar (t i) (x i)) →
         Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-        ∃ L : BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 :=
+        ∃ L : BlowupLimit S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 :=
   maximal_point_singularity_model_of_maximalPointSlabCompactness hT S hS o
     (maximalPointSlabCompactness_of_blowupLimitSelection hT S hS o hkappa h)
 

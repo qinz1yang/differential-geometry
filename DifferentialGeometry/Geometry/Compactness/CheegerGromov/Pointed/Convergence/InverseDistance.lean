@@ -10,17 +10,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -122,6 +120,6 @@ theorem tendsto_pointed_inverse_distance
     filter_upwards [eventually_ge_atTop k0, hball] with k hk hkb
     exact (hk0 k hk).2 (y k) hkb.1 (z k) hkb.2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

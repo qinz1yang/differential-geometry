@@ -14,14 +14,13 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Gradient
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Operator.Gradient
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem exists_normalizedGradient_lower_localFlow (g : SmoothRiemannianMetric I M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u)
@@ -55,7 +54,7 @@ theorem exists_normalizedGradient_upper_localFlow (g : SmoothRiemannianMetric I 
       (∀ y ∈ V, IsMIntegralCurveOn (fun t ↦ Φ (y, t)) (-normalizedGradient g u) (Ico 0 ε)) ∧
       (∀ y ∈ V, ∀ t ∈ Ico 0 ε, u (Φ (y, t)) = u y - t) ∧
       ∀ y ∈ V, ∀ t ∈ Ioo 0 ε, I.IsInteriorPoint (Φ (y, t)) := by
-  have hsign : g.inner x.1 (-normalizedGradient g u x.1) (outwardNormal g x) < 0 := by
+  have hsign : g.inner x.1 (-normalizedGradient g u x.1) (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal g x) < 0 := by
     rw [map_neg, neg_apply]
     exact neg_neg_of_pos (normalizedGradient_inner_outwardNormal_pos_of_isLocalMax g hmax
       (hu.mdifferentiableAt (by simp)) (hreg x.1))

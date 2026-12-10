@@ -15,9 +15,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -58,7 +58,7 @@ theorem ds_normSq (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
     (hV₂ : DifferentiableAt ℝ (fun z : ℝ => (V z t).2) x) :
     c.ds g lambda (fun y r => c.normSq g lambda V y r) x t =
       2 * c.inner g lambda x t (c.Ds g lambda V x t) (V x t) := by
-  have hinner := inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
+  have hinner := Connection.ParallelTransport.Derivative.inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
     (n := 1) le_rfl (g t)
     (fun z : ℝ => c.projection.lift z t) (fun z => (V z t).1) x hγ hV
   have hsnd := (hV₂.hasDerivAt.mul hV₂.hasDerivAt).const_mul (lambda ^ 2)
@@ -107,7 +107,7 @@ theorem ds_normSq (g : ℝ → SmoothRiemannianMetric I M)
       (chartRepAt (I := I) (fun z : ℝ => c.lift z t) (fun z => V z t) x) x) :
     c.ds g (fun y r => c.normSq g V y r) x t =
       2 * (g t).inner (c.lift x t) (c.Ds g V x t) (V x t) := by
-  have hinner := inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
+  have hinner := Connection.ParallelTransport.Derivative.inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
     (n := 1) le_rfl (g t)
     (fun z : ℝ => c.lift z t) (fun z => V z t) x hγ hV
   have hd : deriv (fun z : ℝ => c.normSq g V z t) x =
@@ -461,7 +461,7 @@ structure DifferenceEquation
       c₁.normSq g lambda (c₁.Ds g lambda field) x t +
         drift * c₁.normSq g lambda field x t
   detects : ∀ x t, t ∈ Icc s T → c₁.normSq g lambda field x t = 0 →
-    c₁.map (x : Surgery.Topology.Circle) t = c₂.map (x : Surgery.Topology.Circle) t
+    c₁.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t = c₂.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t
 
 structure DifferenceSubsolution
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (s T : ℝ)
@@ -476,7 +476,7 @@ structure DifferenceSubsolution
     derivWithin (discrepancy x) (Icc s T) t ≤
       c₁.ds g lambda (c₁.ds g lambda discrepancy) x t + drift * discrepancy x t
   detects : ∀ x t, t ∈ Icc s T → discrepancy x t = 0 →
-    c₁.map (x : Surgery.Topology.Circle) t = c₂.map (x : Surgery.Topology.Circle) t
+    c₁.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t = c₂.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t
 
 def differenceSubsolutionOfDifferenceEquation
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (s T : ℝ)
@@ -553,8 +553,8 @@ end ProductCurve
 section Wiring
 
 variable [SigmaCompactSpace M] [T2Space M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end Wiring
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

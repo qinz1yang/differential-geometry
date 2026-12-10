@@ -21,20 +21,20 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem LateCutFamily.exists_late_hyperbolicOrGraph
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
-          staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V))
+          staticCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V))
     (nonneg : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
       V.model.boundary V.Carrier = ∅ →
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow h 0 →
-      Nonempty (RawGraphPresentation V)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow h 0 →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
       ∀ (C : ConnectedComponents (slices j).stage.Carrier)
         (i : Fin (L.decomposition j C).components.count),
         Nonempty (HyperbolicOrGraph (L.decomposition j C).carrier

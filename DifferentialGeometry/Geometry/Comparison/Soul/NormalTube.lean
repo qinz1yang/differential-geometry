@@ -30,12 +30,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,8 +42,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -73,9 +72,9 @@ private theorem nearest_inner_nonpos
   have hthr : 0 < 2 * l * g.inner p u v := by positivity
   obtain ⟨b, hbS, hb⟩ := (hvS.and (Ioo_mem_nhdsGT hthr)).exists
   have hmin' : (riemannianEDist I p (intrinsicGeodesic g hEnorm p u l)).toReal = l := by
-    rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend, hmin]
+    rw [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend, hmin]
   have hh := complete_hinge_sq g hEnorm hsec p u v l b hl hb.1 hu hv hmin'
-  rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend] at hh
+  rw [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend] at hh
   have hlt := acute_hinge_distance_lt dist_nonneg hl hb.1 hb.2 hh
   have hle : l ≤ dist q (intrinsicGeodesic g hEnorm p v b) := by
     rw [← hnearest]
@@ -86,7 +85,7 @@ theorem nearest_geodesic_inner_eq_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {S : Set M} (hSconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅)
+    {S : Set M} (hSconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅)
     {p q : M} (hp : p ∈ S) {u : TangentSpace I p} {l : ℝ} (hl : 0 < l)
     (hu : g.inner p u u = 1) (hend : intrinsicGeodesic g hEnorm p u l = q)
     (hmin : dist p q = l) (hnearest : Metric.infDist q S = l)
@@ -123,20 +122,20 @@ theorem exists_minimizing_normal_exp
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     {S : Set M} (hSne : S.Nonempty) (hScomp : IsCompact S)
-    (hSconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (q : M) :
+    (hSconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅) (q : M) :
     ∃ p ∈ S, ∃ v : TangentSpace I p, expMapIntrinsic g hEnorm p v = q ∧
       g.inner p v v = (Metric.infDist q S) ^ 2 ∧
       ∀ w ∈ sliceTangent I S p, g.inner p v w = 0 := by
   by_cases hq : q ∈ S
   · refine ⟨q, hq, 0, ?_, ?_, ?_⟩
-    · exact expMapIntrinsic_zero g hEnorm q
+    · exact Exponential.expMapIntrinsic_zero g hEnorm q
     · simp only [map_zero, Metric.infDist_zero_of_mem hq, zero_pow (by decide : 2 ≠ 0)]
     · intro w _
       rw [map_zero, zero_apply]
   have hd : 0 < Metric.infDist q S := (hScomp.isClosed.notMem_iff_infDist_pos hSne).1 hq
   obtain ⟨p, hp, hdist⟩ := hScomp.exists_infDist_eq_dist hSne q
   have hpq : dist p q = Metric.infDist q S := by rw [dist_comm, hdist]
-  obtain ⟨u, hu, hend⟩ := soul_unit_minimizing_initial g hEnorm p q (hpq.symm ▸ hd)
+  obtain ⟨u, hu, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm p q (hpq.symm ▸ hd)
   have hend' : intrinsicGeodesic g hEnorm p u (Metric.infDist q S) = q := by
     rwa [hpq] at hend
   refine ⟨p, hp, Metric.infDist q S • u, ?_, ?_, ?_⟩
@@ -146,7 +145,7 @@ theorem exists_minimizing_normal_exp
     have hnormal := nearest_geodesic_inner_eq_zero g hEnorm hsec hSconv hB hp hd hu hend' hpq rfl hw
     rw [map_smul, _root_.smul_apply, smul_eq_mul, hnormal, mul_zero]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -159,13 +158,13 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section LocalInverseGluing
 
@@ -257,7 +256,7 @@ private theorem normalExp_infDist_le (z : NB) :
 private theorem exists_normal_exp_length_eq_infDist
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : IsTotallyConvex (I := I) g S)
+    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) (q : M) :
     ∃ z : NB, normalExp (I := I) g hEnorm S z = q ∧
       Real.sqrt (g.inner z.proj.1 z.snd.1 z.snd.1) = Metric.infDist q S := by
@@ -271,7 +270,7 @@ private theorem exists_normal_exp_length_eq_infDist
 theorem exists_normal_tube
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : IsTotallyConvex (I := I) g S)
+    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -346,6 +345,6 @@ theorem exists_normal_tube
     · exact normalExp_zero g hEnorm p
   · exact hlength
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

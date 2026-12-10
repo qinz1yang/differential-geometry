@@ -26,9 +26,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Topology.Covering.UniversalCover
 open DifferentialGeometry.Topology.Morse
 open scoped _root_.Manifold ContDiff
 
@@ -68,12 +68,12 @@ section Transport
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N] in
 theorem TerminalSurfaceProduct.pullbackMetricCross_Phi
     {g : SmoothRiemannianMetric I N} (P : TerminalSurfaceProduct (I := I) g) :
-    Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi =
       P.h.prod (flatModelMetric ℝ) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   obtain ⟨y, s⟩ := z
-  have h1 := Diffeomorph.pullbackMetricCross_inner (liftedMetric (I := I) g) P.Phi (y, s) v w
+  have h1 := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (liftedMetric (I := I) g) P.Phi (y, s) v w
   have h2 := P.product y s v.1 w.1 v.2 w.2
   have h3 := SmoothRiemannianMetric.prod_inner P.h (flatModelMetric ℝ) (y, s)
     (v.1, v.2) (w.1, w.2)
@@ -82,7 +82,7 @@ theorem TerminalSurfaceProduct.pullbackMetricCross_Phi
     rw [RCLike.inner_apply]
     simp
     ring
-  calc (Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi).inner (y, s) v w
+  calc (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi).inner (y, s) v w
       = (liftedMetric (I := I) g).inner (P.Phi (y, s))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s) v)
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s) w) :=
@@ -147,39 +147,39 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
     DifferentialGeometry.Manifold.diffeomorphChartedSpaceTransHomeomorph (M := P.N)
       (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (𝓡 2) e L hcompat
   let hmetric : SmoothRiemannianMetric (𝓡 2) P.N :=
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross P.metricN Ψ
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metricN Ψ
   let Φ : (P.N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover N :=
     (Ψ.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans P.F
   have hscalar' : ∀ y : P.N,
       0 < DifferentialGeometry.Geometry.Curvature.metricScalarAt (I := 𝓡 2) hmetric y := by
     intro y
     change 0 < DifferentialGeometry.Geometry.Curvature.metricScalarAt (I := 𝓡 2)
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross P.metricN Ψ) y
-    rw [DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metricN Ψ) y
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt_localPull]
     have hΨy : (Ψ : P.N → P.N) y = y := rfl
     rw [hΨy]
     exact hscalar y
   have hproduct : ∀ (y : P.N) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+      (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
           (I := I) g).inner (Φ (y, s))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (Φ : P.N × ℝ → UniversalCover N) (y, s) (v, a))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (Φ : P.N × ℝ → UniversalCover N) (y, s)
             (w, c)) =
         hmetric.inner y v w + a * c := by
-    have hΨp_metric : DifferentialGeometry.Diffeomorph.pullbackMetricCross
+    have hΨp_metric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (P.metricN.prod (flatModelMetric ℝ))
           (Ψ.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)) =
         hmetric.prod (flatModelMetric ℝ) := by
-      rw [show hmetric = DifferentialGeometry.Diffeomorph.pullbackMetricCross P.metricN Ψ from rfl,
-        DifferentialGeometry.Diffeomorph.pullbackMetricCross_prodCongr,
-        DifferentialGeometry.Diffeomorph.pullbackMetricCross_refl]
-    have hΦ_metric : DifferentialGeometry.Diffeomorph.pullbackMetricCross
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+      rw [show hmetric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metricN Ψ from rfl,
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prodCongr,
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
+    have hΦ_metric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+          (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
             (I := I) g) Φ =
         hmetric.prod (flatModelMetric ℝ) := by
       rw [show Φ = (Ψ.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans P.F from rfl,
-        ← DifferentialGeometry.Diffeomorph.pullbackMetricCross_trans]
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
       rw [P.pullbackMetric_eq_prod g, hΨp_metric]
     intro y s v w a c
     have hflat : (flatModelMetric ℝ).inner s a c = a * c := by
@@ -187,16 +187,16 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
       rw [RCLike.inner_apply]
       simp
       ring
-    have hpb : (DifferentialGeometry.Diffeomorph.pullbackMetricCross
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+    have hpb : (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+          (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
             (I := I) g) Φ).inner (y, s) (v, a) (w, c) =
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+        (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
           (I := I) g).inner (Φ (y, s))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (Φ : P.N × ℝ → UniversalCover N) (y, s) (v, a))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (Φ : P.N × ℝ → UniversalCover N) (y, s)
             (w, c)) :=
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
+        (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
           (I := I) g) Φ (y, s) (v, a) (w, c)
     have hprod : (hmetric.prod (flatModelMetric ℝ)).inner (y, s) (v, a) (w, c) =
         hmetric.inner y v w + a * c := by
@@ -231,11 +231,11 @@ private def TerminalSurfaceProduct.changeBasepoint {g : SmoothRiemannianMetric I
     let _ : Inhabited N := ⟨b⟩; TerminalSurfaceProduct g := by
   let _ : Inhabited N := ⟨a⟩
   let Phi := P.Phi.trans (changeBasepointDiffeomorph I γ)
-  have hmetric : Diffeomorph.pullbackMetricCross
+  have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (let _ : Inhabited N := ⟨b⟩; liftedMetric g) Phi =
       P.h.prod (flatModelMetric ℝ) := by
     rw [show Phi = P.Phi.trans (changeBasepointDiffeomorph I γ) from rfl,
-      ← Diffeomorph.pullbackMetricCross_trans, pullbackMetric_changeBasepointDiffeomorph]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, pullbackMetric_changeBasepointDiffeomorph]
     exact P.pullbackMetricCross_Phi
   let S := P.S
   let _ : TopologicalSpace S := P.topology
@@ -258,7 +258,7 @@ private def TerminalSurfaceProduct.changeBasepoint {g : SmoothRiemannianMetric I
   intro y s v w u z
   have h := congrArg (fun q : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (S × ℝ) =>
     q.inner (y, s) (v, u) (w, z)) hmetric
-  erw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at h
+  erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at h
   have hflat : (flatModelMetric ℝ).inner s u z = u * z := by
     change inner ℝ u z = u * z
     rw [RCLike.inner_apply]

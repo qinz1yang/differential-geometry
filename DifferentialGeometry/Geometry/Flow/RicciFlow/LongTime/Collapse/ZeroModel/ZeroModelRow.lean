@@ -30,7 +30,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -65,7 +65,7 @@ theorem exists_unitSphere_metric [CompactSpace B] [ConnectedSpace B] [T2Space B]
     rw [localPullMetric_inner, localPullMetric_inner, mfderiv_unitSphereNeg (EB := E2) hp,
       mfderiv_unitSphere_proj (EB := E2) hp, mfderiv_unitSphere_proj (EB := E2) hp]
     rfl
-  rcases MetricSmoothing.exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two (I := 𝓡 2)
+  rcases DimensionTwo.exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two (I := 𝓡 2)
       (by simp) hn k hK with ⟨h, hflat⟩ | ⟨h, hpos⟩
   · refine ⟨localPullMetric h _ hπ, hinv h, Or.inl fun x v w z u => ?_⟩
     rw [metricRm04StandardAt_localPullMetric]
@@ -106,10 +106,10 @@ theorem nonempty_unitSphere_diffeomorph_sphere_or_torus [CompactSpace B] [Connec
     Eq.rec (motive := fun m _ => ManifoldOrientation (𝓡 2) {z : TotalSpace F V // ‖z.2‖ = 1} m)
       O h2
   obtain ⟨g, -, hflat | hpos⟩ := exists_unitSphere_metric hp hn k hK
-  · exact Or.inr (ClosedSurface.nonempty_diffeomorph_torus_of_flat O2 g hflat)
-  · exact Or.inl (ClosedSurface.nonempty_diffeomorph_sphere_of_scalar_pos O2 g hpos)
+  · exact Or.inr (Exponential.Flat.nonempty_diffeomorph_torus_of_flat O2 g hflat)
+  · exact Or.inl (Perelman.Curvature.Surface.nonempty_diffeomorph_sphere_of_scalar_pos O2 g hpos)
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 end
 
 set_option autoImplicit false
@@ -121,7 +121,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -175,7 +175,7 @@ theorem exists_antipodal_unit_map_or_flat_unitSphere [CompactSpace B] [Connected
     exact ⟨fun x => (Φ x).val, hs, hu, hi, hsurj,
       fun x => by change (Φ (-x)).val = _; rw [hΦ]; rfl, hloc⟩
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 end
 
 set_option autoImplicit false
@@ -186,11 +186,11 @@ open Bundle Manifold Set
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.VectorBundle
 
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Geometry.Collapse.ZeroModel
-open DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -266,7 +266,7 @@ theorem exists_antipodal_or_klein_unit_map [CompactSpace B] [ConnectedSpace B] [
     exact ⟨fun p => (Φ p).val, hs, hu, hi, hsurj,
       fun x y => by change (Φ _).val = _; rw [hΦ]; rfl, hloc⟩
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.VectorBundle
 end
 
 set_option autoImplicit false
@@ -277,7 +277,7 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.ProjectiveSpace
@@ -289,7 +289,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
+  _root_.DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 
 section Product
 
@@ -354,7 +354,7 @@ theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2S
       (∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩) ∧
       IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj) ∧
       (∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x, h (ν x).proj =
-        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x) ∧
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj x) ∧
       ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ (rankOneParam ν) ∧
       Surjective (rankOneParam ν) ∧
       (∀ q q' : S2 × ℝ, rankOneParam ν q' = rankOneParam ν q ↔ q' = q ∨ q' = (-q.1, -q.2)) ∧
@@ -379,7 +379,7 @@ theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2S
     omega
   by_cases hS : IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}
   · right; right
-    rcases exists_antipodal_or_klein_unit_map hd oN hS hn k hK with
+    rcases ZeroModel.VectorBundle.exists_antipodal_or_klein_unit_map hd oN hS hn k hK with
       ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
     · left
       obtain ⟨-, -, hs, hsurj, hiff, hnorm⟩ :=
@@ -398,7 +398,7 @@ theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2S
       Eq.rec (motive := fun m _ => ManifoldOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V) m)
         O h3
     obtain ⟨ob⟩ := nonempty_baseOrientation_of_not_isPreconnected h1 o3 hS
-    rcases exists_orientable_surface_line_rows ob hn k hK h1 hS with ⟨Ψ, hΨ⟩ | ⟨⟨Ψ, hΨ⟩, hflat⟩
+    rcases Perelman.Collapse.FiniteSurface.VectorBundle.exists_orientable_surface_line_rows ob hn k hK h1 hS with ⟨Ψ, hΨ⟩ | ⟨⟨Ψ, hΨ⟩, hflat⟩
     · left
       let Φ := (trivialProdDiffeomorph (𝓡 2) S2 E1).symm.trans Ψ
       obtain ⟨Ψ', hΨ', -⟩ := exists_normClosedDisc_diffeomorph_of_norm_eq
@@ -412,7 +412,7 @@ theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2S
 
 end Surface
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 end
 
 set_option autoImplicit false
@@ -423,7 +423,7 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.ProjectiveSpace
@@ -438,7 +438,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
+  DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 
 local instance ballChartsApp : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -518,7 +518,7 @@ theorem oriented_finite_soul_bundle_types :
         (∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩) ∧
         IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj) ∧
         (∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x, h (ν x).proj =
-          DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
+          DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj
             x) ∧
         ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ (rankOneParam ν) ∧
         Surjective (rankOneParam ν) ∧
@@ -540,8 +540,8 @@ theorem oriented_finite_soul_bundle_types :
         (∀ q q' : T2 × ℝ, rankOneParam ν q' = rankOneParam ν q ↔
           q' = q ∨ q' = ((q.1.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -q.1.2), -q.2)) ∧
         ∀ q : T2 × ℝ, ‖(rankOneParam ν q).2‖ = |q.2|)) :=
-  ⟨fun hd h0 => exists_point_soul_bundle_type hd h0,
-    fun hF oV => exists_circle_soul_bundle_type.{u} hF oV,
+  ⟨fun hd h0 => Collapse.ZeroModel.exists_point_soul_bundle_type hd h0,
+    fun hF oV => Collapse.ZeroModel.exists_circle_soul_bundle_type.{u} hF oV,
     fun hd oN _ hn k hK => exists_surface_soul_bundle_type hd oN hn k hK⟩
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel

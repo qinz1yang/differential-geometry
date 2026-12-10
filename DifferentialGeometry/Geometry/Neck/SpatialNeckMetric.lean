@@ -11,11 +11,11 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -28,46 +28,46 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def spatialNeckNormalizedMetric (h : SmoothRiemannianMetric I N) (p : N)
     (hscalar : 0 < metricScalarAt (I := I) h p) {epsilon : ℝ}
-    {Phi : C(spatialNeckBuffer epsilon, N)}
-    (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi) :
-    SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
-  scaleMetric ((spatialNeckScale h p) ^ 2)⁻¹
+    {Phi : C(SpatialNeck.spatialNeckBuffer epsilon, N)}
+    (hPhi : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I ∞ Phi) :
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (SpatialNeck.spatialNeckBuffer epsilon) :=
+  scaleMetric ((SpatialNeck.spatialNeckScale h p) ^ 2)⁻¹
     (inv_pos.mpr (pow_pos (spatialNeckScale_pos h p hscalar) 2))
     (Geometry.Metric.immersionInducedMetric h hPhi.isImmersion)
 
 omit [T2Space N] [SigmaCompactSpace N] in
 theorem spatialNeckNormalizedMetric_inner (h : SmoothRiemannianMetric I N) (p : N)
     (hscalar : 0 < metricScalarAt (I := I) h p) {epsilon : ℝ}
-    {Phi : C(spatialNeckBuffer epsilon, N)}
-    (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi)
-    (x : spatialNeckBuffer epsilon) (V W : TangentSpace SpatialNeckCylinderModel x) :
+    {Phi : C(SpatialNeck.spatialNeckBuffer epsilon, N)}
+    (hPhi : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I ∞ Phi)
+    (x : SpatialNeck.spatialNeckBuffer epsilon) (V W : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     (spatialNeckNormalizedMetric h p hscalar hPhi).inner x V W =
-      ((spatialNeckScale h p) ^ 2)⁻¹ * h.inner (Phi x)
-        (mfderiv SpatialNeckCylinderModel I Phi x V)
-        (mfderiv SpatialNeckCylinderModel I Phi x W) := by
+      ((SpatialNeck.spatialNeckScale h p) ^ 2)⁻¹ * h.inner (Phi x)
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I Phi x V)
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I Phi x W) := by
   rw [spatialNeckNormalizedMetric, scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
 
-theorem SpatialNeckWitness.normalizedMetric_eq_canonical
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+theorem SpatialNeck.SpatialNeckWitness.normalizedMetric_eq_canonical
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon) :
     W.normalizedMetric =
       spatialNeckNormalizedMetric h p W.scalar_pos W.smooth_embedding :=
   (W.normalizedMetric_unique _
     (spatialNeckNormalizedMetric_inner h p W.scalar_pos W.smooth_embedding)).symm
 
-def SpatialNeckWitness.ofEmbedding (h : SmoothRiemannianMetric I N)
-    (yStar : SpatialNeckSphere) (p : N) (epsilon : ℝ)
+def SpatialNeck.SpatialNeckWitness.ofEmbedding (h : SmoothRiemannianMetric I N)
+    (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) (p : N) (epsilon : ℝ)
     (hdimension : Module.finrank ℝ E = 3)
     (hcomplete : RiemannianMetricComplete (I := I) h)
     (hepsilon : 0 < epsilon) (hscalar : 0 < metricScalarAt (I := I) h p)
     (Phi : C(spatialNeckBuffer epsilon, N))
-    (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi)
+    (hPhi : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I ∞ Phi)
     (hmarked : Phi (spatialNeckCentralPoint epsilon hepsilon yStar) = p)
-    (hclose : metricDerivNormSupOn (I := SpatialNeckCylinderModel)
+    (hclose : metricDerivNormSupOn (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel)
       (spatialNeckClosedCore epsilon) (Nat.ceil epsilon⁻¹)
       (spatialNeckNormalizedMetric h p hscalar hPhi)
-      (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
-      (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) < epsilon) :
+      (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
+      (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) < epsilon) :
     SpatialNeckWitness h yStar p epsilon where
   dimension_three := hdimension
   complete := hcomplete
@@ -80,6 +80,6 @@ def SpatialNeckWitness.ofEmbedding (h : SmoothRiemannianMetric I N)
   normalized_inner := spatialNeckNormalizedMetric_inner h p hscalar hPhi
   closeness := hclose
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 end

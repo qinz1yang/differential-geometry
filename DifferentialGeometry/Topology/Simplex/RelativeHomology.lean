@@ -65,7 +65,7 @@ theorem relativeProjection_boundaryToPuncturedChainMap :
 theorem quasiIso_boundaryToPuncturedChainMap :
     QuasiIso (boundaryToPuncturedChainMap (I := I) R) := by
   unfold boundaryToPuncturedChainMap DifferentialGeometry.Homology.relativeChainMap
-  exact DifferentialGeometry.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
     (boundaryInclusionChainHomotopyEquiv (I := I) R).quasiIso_hom
     (quasiIso_of_isIso _)
 

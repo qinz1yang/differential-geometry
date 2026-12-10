@@ -12,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
@@ -27,7 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact
 
 theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
-    [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
+    [∀ n, ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
     [∀ n, T2Space (TangentBundle ThreeModel (M n))]
     (g : ∀ n, SmoothRiemannianMetric ThreeModel (M n)) (y : ∀ n, M n) (Q : ℕ → ℝ)
@@ -44,7 +44,7 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
         ENNReal.ofReal (κ * a ^ 3) ≤
           riemannianVolumeMeasure ThreeModel (M n) (scaleMetric (Q n) (hQ n) (g n))
             (riemannianBallOf (scaleMetric (Q n) (hQ n) (g n)) x a)) :
-    ∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
+    ∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
       (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM) (_ : SigmaCompactSpace LM)
       (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
       ∃ (φ : ∀ k, LM → M (f k)) (src : ℕ → Set LM),
@@ -69,9 +69,9 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
               (1 + ε) * gL.inner x v v) ∧
         (∀ K : Set LM, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ K,
           |metricScalarAt (g (f k)) (φ k x) / Q (f k) - metricScalarAt gL x| < ε) := by
-  have hfinrank : Module.finrank ℝ ThreeSpace = 3 := by
-    simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin]
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [hfinrank]; decide⟩
+  have hfinrank : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by
+    simp only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin]
+  have : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by rw [hfinrank]; decide⟩
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
     { obj := fun n =>
         { M := M n
@@ -80,7 +80,7 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < Rb → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
-        ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
+        ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
           riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
     rw [hfinrank]
@@ -121,7 +121,7 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
   · intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
     have h := (hk0 k hk).2 x hx
     change |metricScalarAt (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (F'.map k x) -
@@ -129,6 +129,6 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     rw [metricScalarAt_scaleMetric] at h
     rwa [div_eq_inv_mul]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

@@ -10,8 +10,8 @@ noncomputable section
 open Bundle ContinuousLinearMap
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+
 
 theorem exists_norm_sq_clm_apply_le
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -66,7 +66,7 @@ theorem exists_uniform_riemannianFiberNormSq_clm_le_of_compact [CompactSpace B]
       · exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
     _ = R ^ 2 * ‖v‖ ^ 2 := by ring
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 end

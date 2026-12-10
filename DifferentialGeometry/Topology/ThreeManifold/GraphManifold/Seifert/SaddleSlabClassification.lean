@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcSlab
 public import Mathlib.RingTheory.TotallySplit
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
+
 public section
 
 set_option autoImplicit false
@@ -14,11 +16,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 universe uN uN' u₁ u₂
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem isPreconnected_upper_of_diffeo {E H : Type} {N : Type uN} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N]
@@ -328,4 +330,4 @@ theorem oneSaddleSlab_connectedLower_cases
     isCompact_mobiusHeight_preimage_Icc isPreconnected_mobiusHeight_zero
     isPreconnected_mobiusHeight_two
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

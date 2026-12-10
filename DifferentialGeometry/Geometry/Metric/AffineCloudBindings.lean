@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem normal_coherence_of_max_radius_cloud_tests
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -39,4 +39,4 @@ theorem normal_coherence_of_max_radius_cloud_tests
   exact normal_offset_and_projection_gap_le_of_large_affine_hausdorffEDist
     P Q hdim T o i hi hr₀ hB hlower hupper hc hδ hs' hi' hcloud₀ hcloudᵢ
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -11,7 +11,7 @@ open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.SphereSeparation
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -55,7 +55,7 @@ private theorem openSubtype_inclusion_isSmoothEmbedding {N : Type*} [Topological
   intro p
   let a := chartAt (EuclideanSpace ℝ (Fin 3)) p.1
   let dom := DifferentialGeometry.Topology.Manifold.openSubtypeChart (n := 3) hs p
-  let cod := a.trans InteriorHalfSpace.ambientChart
+  let cod := a.trans HalfSpaceClosure.InteriorHalfSpace.ambientChart
   apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt
     continuous_subtype_val.continuousAt
     (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 3)) PUnit.{1})
@@ -64,16 +64,16 @@ private theorem openSubtype_inclusion_isSmoothEmbedding {N : Type*} [Topological
   · rw [OpenPartialHomeomorph.trans_source]
     exact ⟨mem_chart_source (EuclideanSpace ℝ (Fin 3)) p.1, Set.mem_univ _⟩
   · exact IsManifold.chart_mem_maximalAtlas p
-  · apply InteriorHalfSpace.trans_mem_maximalAtlas
+  · apply HalfSpaceClosure.InteriorHalfSpace.trans_mem_maximalAtlas
     · exact IsManifold.chart_mem_maximalAtlas p.1
-    · exact InteriorHalfSpace.ambientChart_mem_contDiffGroupoid
+    · exact HalfSpaceClosure.InteriorHalfSpace.ambientChart_mem_contDiffGroupoid
   · intro z hz
     rw [dom.extend_target_eq_image_source] at hz
     rcases hz with ⟨y, hy, rfl⟩
     have hy' : (dom.extend (𝓡∂ 3)).symm ((dom.extend (𝓡∂ 3)) y) = y :=
       (dom.extend (𝓡∂ 3)).left_inv (by simpa using hy)
     rw [Function.comp_apply, Function.comp_apply, hy']
-    change (a.trans InteriorHalfSpace.ambientChart) y.1 =
+    change (a.trans HalfSpaceClosure.InteriorHalfSpace.ambientChart) y.1 =
       ((𝓡∂ 3)
         (((a.subtypeRestr (s := ⟨s, hs⟩) ⟨p⟩).trans
           DifferentialGeometry.Topology.Manifold.interiorHalfSpaceChart) y))
@@ -81,7 +81,7 @@ private theorem openSubtype_inclusion_isSmoothEmbedding {N : Type*} [Topological
     rfl
 
 theorem exists_smoothSphericalRegion_of_isOpen_isCompact_isConnected
-    {P : OrientedThreeStage.{u}} {R : Set P.Carrier}
+    {P : EventData.OrientedThreeStage.{u}} {R : Set P.Carrier}
     (hRopen : IsOpen R) (hRcompact : IsCompact R) (hRconn : IsConnected R) :
     ∃ S : SmoothSphericalRegion P,
       S.region = R ∧ IsEmpty S.Boundary ∧ S.interiorImage = R := by
@@ -89,7 +89,7 @@ theorem exists_smoothSphericalRegion_of_isOpen_isCompact_isConnected
     DifferentialGeometry.Topology.Manifold.openSubtypeChartedSpace (n := 3) hRopen
   let _ : IsManifold (𝓡∂ 3) ∞ R :=
     DifferentialGeometry.Topology.Manifold.isManifold_openSubtype (n := 3) hRopen
-  have hRinduced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+  have hRinduced : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (Subtype.val : R → P.Carrier) := openSubtype_inclusion_isSmoothEmbedding hRopen
   have hRboundary : (𝓡∂ 3).boundary R = ∅ := openSubtype_boundary_eq_empty hRopen
   have hRinterior : (𝓡∂ 3).interior R = (univ : Set R) := by
@@ -110,4 +110,4 @@ theorem exists_smoothSphericalRegion_of_isOpen_isCompact_isConnected
       boundary_eq := by simp only [hRboundary, iUnion_of_empty] }
   exact ⟨S, rfl, inferInstance, hRimage⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

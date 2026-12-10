@@ -31,7 +31,6 @@ noncomputable section
 
 open Set Function Filter Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry
@@ -43,8 +42,8 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_ne_top_of_mem_connectedComponent
     (g : SmoothRiemannianMetric I M) (x y : M)
     (hy : y ∈ connectedComponent x) :
@@ -121,8 +120,8 @@ section ActualMetricNorm
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem component_pathELength_subtypeVal
     (g : SmoothRiemannianMetric I M) (U : Opens M)
     {γ : ℝ → U} (hγ : ContMDiff 𝓘(ℝ) I 1 γ) (a b : ℝ) :
@@ -161,8 +160,8 @@ private theorem component_pathELength_subtypeVal
     SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem component_edistOf_ambient_le
     (g : SmoothRiemannianMetric I M) (U : Opens M) (x y : U) :
     riemannianEDistOf g (x : M) (y : M) ≤
@@ -187,8 +186,8 @@ private theorem component_edistOf_ambient_le
 
 variable [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edistOf_restrictOpen_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M)
     (x y : connectedComponentOpen (I := I) p) :
@@ -226,8 +225,8 @@ theorem edistOf_restrictOpen_connCompOpen
   · exact component_edistOf_ambient_le g (connectedComponentOpen (I := I) p) x y
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edistOf_ball_subset_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     {y : M | riemannianEDistOf g p y < ENNReal.ofReal r} ⊆
@@ -251,8 +250,8 @@ local instance componentSigmaCompact (p : M) :
     SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
   (isClosed_connectedComponent (x := p)).sigmaCompactSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_restrictOpen_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M)
     (hg : RiemannianMetricComplete g) :

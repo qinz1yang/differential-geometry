@@ -7,13 +7,13 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Homotopy.LoopModel
 
 protected abbrev Circle := AddCircle (1 : ℝ)
 
 abbrev Sphere (n : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-abbrev ContinuousFreeLoop (Q : Type*) [TopologicalSpace Q] := C(Topology.Circle, Q)
+abbrev ContinuousFreeLoop (Q : Type*) [TopologicalSpace Q] := C(LoopModel.Circle, Q)
 
 abbrev SphereFamily (Q : Type*) [TopologicalSpace Q] := C(Sphere 2, ContinuousFreeLoop Q)
 
@@ -78,21 +78,21 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 
 end FreeHomotopyClass
 
-@[expose] def sphereFamilyUncurry (Γ : SphereFamily Q) : C(Sphere 2 × Topology.Circle, Q) := Γ.uncurry
+@[expose] def sphereFamilyUncurry (Γ : SphereFamily Q) : C(Sphere 2 × LoopModel.Circle, Q) := Γ.uncurry
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Homotopy.LoopModel
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Homotopy.LoopModel
 
 abbrev ThreeSpace := EuclideanSpace ℝ (Fin 3)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Homotopy.LoopModel
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
-instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
+instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
   isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

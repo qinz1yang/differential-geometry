@@ -9,16 +9,18 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
+
 @[expose] public section
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology.CancelModel
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 open scoped ContDiff _root_.Topology RealInnerProductSpace
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_piNorm_le morseNorm_sq_eq_negPart_add_posPart)
-open DifferentialGeometry.Topology.ModelField
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
 open DifferentialGeometry.Analysis.Calculus (cutoffProfile)
 
 noncomputable section
@@ -649,9 +651,9 @@ theorem morseNorm_eq_abs_uq {y : Fin n → ℝ} (hv : posPart hk y = 0) :
   simp
 
 theorem negPart_e₀ : negPart hk (e₀ hk hk1) = EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ) :=
-  Morse.CellAttachment.negPart_recombine hk _ _
+  Attachment.ModelCell.negPart_recombine hk _ _
 
-theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := Morse.CellAttachment.posPart_recombine hk _ _
+theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := Attachment.ModelCell.posPart_recombine hk _ _
 
 theorem uq_e₀ : uq hk hk1 (e₀ hk hk1) = 1 := by
   rw [uq_apply, negPart_e₀]
@@ -725,7 +727,7 @@ theorem lt_of_βq_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βq hk hk1 δ 
 
 theorem βq_zero (hδ : 0 < δ) : βq hk hk1 δ τ σ (0 : Fin n → ℝ) = 1 :=
   βq_eq_one hk hk1 hδ
-    (by rw [uq_zero, CancelModel.posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
+    (by rw [uq_zero, Setup.posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
     (by rw [uq_zero, mul_zero]; linarith)
 
 theorem βq_axis (hδ : 0 < δ) {y : Fin n → ℝ} (hv : posPart hk y = 0)
@@ -834,7 +836,7 @@ theorem qPerturbationField_add_model_ne_zero_of_posPart_ne_zero {r₀ : ℝ} (hr
     (hv : posPart hk y ≠ 0) : modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y ≠ 0 := by
   intro h
   have h1 := congrArg (posPart hk) h
-  rw [posPart_modelField_add_qPerturbationField, CancelModel.posPart_zero, neg_eq_zero, smul_eq_zero] at h1
+  rw [posPart_modelField_add_qPerturbationField, Setup.posPart_zero, neg_eq_zero, smul_eq_zero] at h1
   rcases h1 with h1 | h1
   · exact (theta_pos hr₀ y).ne' h1
   · exact hv h1
@@ -1132,4 +1134,4 @@ theorem axialDefect_eq_zero_iff {e₁ : Fin n → ℝ} (he₁ : morseNorm n e₁
 
 end
 
-end DifferentialGeometry.Topology.CancelModel
+end DifferentialGeometry.Topology.Morse.Cancellation.Setup

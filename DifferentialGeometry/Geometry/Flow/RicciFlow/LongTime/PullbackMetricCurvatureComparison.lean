@@ -6,13 +6,12 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
 open Set TopologicalSpace Manifold
@@ -29,7 +28,7 @@ theorem abs_pullback_sub_le (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (h0 : Geometry.Hyperbolic.ckErr H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
     |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) -
       H.metric.inner p w w| ≤ δ * H.metric.inner p w w := by
-  change tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hb := abs_apply_le_sqrt_normSq0S (I := 𝓡 3) H.metric p 2 basis hON
     (scaledMetricError H g' c f p) (vec2 w w)

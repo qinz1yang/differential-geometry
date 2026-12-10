@@ -23,8 +23,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
@@ -33,8 +33,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -44,7 +44,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
 
 abbrev blockSpace : Type :=
-  BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
     S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)
 
 abbrev edgeDomain : Set M.X :=
@@ -81,7 +81,7 @@ def edgeProj (A : SmoothStageBases S) :
     ((S.stageProjW_smooth 1).continuous.comp continuous_subtype_val).subtype_mk _
 
 @[simp] theorem edgeProj_val (A : SmoothStageBases S) (x : S.edgeParent) :
-    ((S.edgeProj A x : ↥(S.chain.toChain.finalBase 1)) : BlockSpace
+    ((S.edgeProj A x : ↥(S.chain.toChain.finalBase 1)) : DifferentialGeometry.Geometry.Metric.BlockSpace
       (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
         S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)) = S.stageProjW 1 x.1 :=
   rfl
@@ -139,8 +139,8 @@ section ClosedGeometricExportsOfRows
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold _root_.Topology
-open DifferentialGeometry _root_.DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry _root_.DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Analysis
 open _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
@@ -218,13 +218,13 @@ theorem closed_geometric_exports_without_charts_of_rows {K : ℕ} {T : ClosedSta
 theorem closed_rows_of_stage_rows_link {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
-      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), RowsDecompositionLink A D Rw)
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (N : ClosedRowsNumerics R εr) (Htail : ClosedCutDecompositionFactsForAllChoices S)
     (Hrows : RemainingRowExitsForAllChoices S) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S Rw := by
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLink S Rw := by
   exact (closed_geometric_exports_without_charts_of_rows S N Htail Hrows).elim
     fun G => closed_rows_of_chain_outputs74_of_assembler hJ1 S G
 
@@ -232,17 +232,12 @@ end ClosedGeometricExportsOfRows
 
 section SmallEdgeThreshold
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set Bundle Metric Function WithLp
 open DifferentialGeometry.Manifold.RegularLevel
 open DifferentialGeometry.Analysis _root_.DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff NNReal ENNReal _root_.Topology
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold

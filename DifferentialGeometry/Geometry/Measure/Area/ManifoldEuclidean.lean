@@ -37,8 +37,8 @@ theorem riemannianDiskArea_standardEuclideanMetric (u : closedDisk → F) :
     riemannianDiskArea (standardEuclideanMetric F) u = euclideanDiskArea u :=
   riemannianArea_standardEuclideanMetric _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_standardEuclideanMetric (x y : F) :
     DifferentialGeometry.riemannianEDistOf
       (standardEuclideanMetric F) x y = edist x y := by

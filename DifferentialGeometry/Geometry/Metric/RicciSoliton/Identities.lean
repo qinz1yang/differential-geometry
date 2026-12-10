@@ -20,10 +20,9 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -157,7 +156,7 @@ theorem gradientRicciSoliton_trace
       (Module.finrank Real E : Real) * σ / 2 := by
   classical
   let B : Fin (Module.finrank Real E) → TangentSpace I x :=
-    fun i => centeredChartTangentBasis (I := I) x i
+    fun i => Coordinates.Frame.centeredChartTangentBasis (I := I) x i
   let G : Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
     fun i j => chartInvGramMatrix (I := I) g x x i j
   have hs :
@@ -296,8 +295,8 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -433,9 +432,9 @@ private theorem gradientRicciSoliton_laplacian_scalar
     rfl
   have hgrad : gradG (I := I) g R = RG + RG := by
     ext y
-    apply metricFlatLinear_injective (I := I) g y
+    apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g y
     ext w
-    simp only [metricFlatLinear_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
     rw [grad_g_apply]
     change g.inner y (gradientFun (I := I) g R y) w =
       g.inner y (RG y + RG y) w
@@ -448,7 +447,7 @@ private theorem gradientRicciSoliton_laplacian_scalar
           gradFun (I := I) g f y := by
       rw [hfMap, grad_g_apply]
     rw [Curvature.ricGradVec_apply, cotangentSharp_inner_eval,
-      Curvature.ricGradForm_apply, tensor0S_curry_one_apply, hgradf]
+      Curvature.ricGradForm_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply, hgradf]
     change mvfderiv (I := I) R y w =
       metricRicciAt (I := I) (M := M) g y
           (vec2 (I := I) (gradFun (I := I) g f y) w) +
@@ -464,7 +463,7 @@ private theorem gradientRicciSoliton_laplacian_scalar
   have hlap : ΔG (I := I) g R x =
       divergenceG (I := I) g RG x + divergenceG (I := I) g RG x := by
     change divergenceG (I := I) g (gradG (I := I) g R) x = _
-    rw [hgrad, divergence_g_add]
+    rw [hgrad, Analysis.Integration.DivergenceTheorem.Global.divergence_g_add]
   have hdiv := Curvature.divergence_ricGradVec (I := I) g f.contMDiff x
   have hbridge : divergence (I := I) (leviCivitaConnection (I := I) g) RG.toFun x =
       divergenceG (I := I) g RG x := by
@@ -485,7 +484,7 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
         ⟨(fun b : M => metricScalarAt (I := I) g b),
           metricScalar_smooth (I := I) (M := M) g⟩ x =
       σ * metricScalarAt (I := I) g x -
-        2 * Tensor0SBundle.normSq0S (I := I) g x 2
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
           (metricRicciAt (I := I) (M := M) g x) := by
   let R : C^∞⟮I, M; Real⟯ :=
     ⟨(fun b : M => metricScalarAt (I := I) g b),
@@ -513,8 +512,8 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
     have hslots : slots = vec2 (I := I) (slots 0) (slots 1) := by
       funext i
       fin_cases i <;> rfl
-    rw [hslots, Tensor0SBundle.Tensor0SSpace.sub_apply,
-      Tensor0SBundle.Tensor0SSpace.smul_apply,
+    rw [hslots, TensorField.Tensor0SSpace.sub_apply,
+      TensorField.Tensor0SSpace.smul_apply,
       metricTensor0S_apply, metricRicciAt_apply_eq_ricciTensor]
     change hessianSec (I := I) (metricCov (I := I) (M := M) g)
         (metricCov_smooth (I := I) (M := M) g) f f.contMDiff x
@@ -534,14 +533,14 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
     rw [inner02_symm]
     rfl
   have hnorm : inner02 (I := I) g x Ric Ric =
-      Tensor0SBundle.normSq0S (I := I) g x 2 Ric := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 Ric := by
     rfl
   have hinner : inner02 (I := I) g x Ric Hess =
       (σ / 2) * metricScalarAt (I := I) g x -
-        Tensor0SBundle.normSq0S (I := I) g x 2 Ric := by
-    change Tensor0SBundle.inner0S (I := I) g x 2 Ric Hess = _
-    rw [hTensor, DifferentialGeometry.Tensor0SBundle.inner0S_sub_right,
-      DifferentialGeometry.Tensor0SBundle.inner0S_smul_right]
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 Ric := by
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Hess = _
+    rw [hTensor, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_sub_right,
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_right]
     change (σ / 2) * inner02 (I := I) g x Ric (metricTensor0S (I := I) g x) -
         inner02 (I := I) g x Ric Ric = _
     rw [htrace, hnorm]
@@ -635,7 +634,7 @@ theorem gradientRicciSoliton_fundamental_identities [ConnectedSpace M]
             ⟨(fun b : M => metricScalarAt (I := I) g b),
               metricScalar_smooth (I := I) (M := M) g⟩ x =
           σ * metricScalarAt (I := I) g x -
-            2 * Tensor0SBundle.normSq0S (I := I) g x 2
+            2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
               (metricRicciAt (I := I) (M := M) g x)) := by
   have htrace : ∀ x : M,
       metricScalarAt (I := I) g x + ΔG (I := I) g f x =
@@ -657,7 +656,7 @@ theorem gradientRicciSoliton_fundamental_identities [ConnectedSpace M]
           ⟨(fun b : M => metricScalarAt (I := I) g b),
             metricScalar_smooth (I := I) (M := M) g⟩ x =
         σ * metricScalarAt (I := I) g x -
-          2 * Tensor0SBundle.normSq0S (I := I) g x 2
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
             (metricRicciAt (I := I) (M := M) g x) :=
     gradientRicciSoliton_weightedLaplacian_scalar h
   refine ⟨?_, hdiff, ⟨C, hC, hpot⟩, hscalar⟩

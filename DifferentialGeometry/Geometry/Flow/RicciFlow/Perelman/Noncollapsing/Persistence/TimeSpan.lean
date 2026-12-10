@@ -5,20 +5,18 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open _root_.Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle MeasureTheory Set
 open scoped _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Entropy
 
 universe u uE uH
@@ -38,14 +36,14 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem noncollapse_span
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a b rho : Real} (ha₀a : a₀ < a) (hab : a ≤ b)
     (hreg : Set.Icc a₀ b ⊆ D.regular) (hrho : 0 < rho) :
     ∃ kappa : Real, 0 < kappa ∧
-      ∀ (t : RealTimeInterval.FlowTime D), (t : Real) ∈ Set.Icc a b →
-        ∀ B : FlowMetricBall S t, B.radius ≤ rho → B.IsRmControlled →
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D), (t : Real) ∈ Set.Icc a b →
+        ∀ B : Noncollapsing.FlowMetricBall S t, B.radius ≤ rho → B.IsRmControlled →
           B.IsKappaNoncollapsed kappa := by
   classical
   let tauMax : Real := rho ^ 2 + (b - a) + 1
@@ -79,7 +77,7 @@ theorem noncollapse_span
       (∫ x, w x * w x
         ∂(riemannianVolumeMeasure (I := I) (M := M)
           (S.metric (t : Real)))) = 1 := by
-    simpa only [pow_two, SolutionFamily.family_metric] using hwmass
+    simpa only [pow_two, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hwmass
   have hwlower :
       L ≤ flowW (I := I) (M := M) S (t : Real) (B'.radius ^ 2)
         (fun x => w x * w x) :=
@@ -95,14 +93,14 @@ theorem noncollapse_span
       funext x
       rfl
     unfold flowW
-    simpa only [SolutionFamily.family_metric, hscalar] using hwupper
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, hscalar] using hwupper
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by
     linarith [hwlower.trans hwupper']
   have hBvol : 0 < B.volume.toReal := by
-    simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
+    simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M)
           (S.metric t) B.center B.radius_pos
   have hratio :

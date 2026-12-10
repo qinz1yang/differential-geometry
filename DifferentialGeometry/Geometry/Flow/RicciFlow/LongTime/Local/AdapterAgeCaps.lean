@@ -37,19 +37,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section Witness
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+def rescale {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck h δ k} {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
     (W : StaticCapWitness neck fixed D m ε) (μ : ℝ) (hμ : 0 < μ) :
     StaticCapWitness (neck.rescale μ hμ) fixed D m ε :=
@@ -90,11 +90,11 @@ def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ
             riemannianEDistOf h (neck.chart y.1) (neck.chart z.1)) := by ring
     collapse_length := by
       intro γ a b hab hγ hfin
-      have hscale : ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-          [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N)
+      have hscale : ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
+          [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel N)
           (hc : 0 < μ⁻¹) (γ : ℝ → N) (a b : ℝ),
           Geometry.Metric.CurveVariation.riemannianCurveLength
-            (scaleMetric (I := ThreeModel) μ⁻¹ hc g) γ a b =
+            (scaleMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) μ⁻¹ hc g) γ a b =
           ENNReal.ofReal (Real.sqrt μ⁻¹) *
             Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b := by
         intro N _ _ _ g hc γ a b
@@ -113,4 +113,4 @@ def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ
 
 end Witness
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness

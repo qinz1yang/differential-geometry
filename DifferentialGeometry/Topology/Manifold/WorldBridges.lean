@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 section
 
@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
-theorem finrank_threeSpace_eq_three : Module.finrank ℝ ThreeSpace = 3 := by simp
+theorem finrank_threeSpace_eq_three : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
 
 end DifferentialGeometry.Topology.Manifold
 
@@ -39,7 +39,7 @@ namespace DifferentialGeometry.Topology.Manifold
 universe u
 
 theorem manifoldOrientation_cast_orientation
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {n m : ℕ} (h : n = m)
     (O : DifferentialGeometry.ManifoldOrientation ThreeModel M n) (x : M) :
     (cast (congrArg (fun k => DifferentialGeometry.ManifoldOrientation ThreeModel M k) h)
@@ -54,7 +54,6 @@ end
 
 section
 noncomputable section
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.Manifold
 universe u

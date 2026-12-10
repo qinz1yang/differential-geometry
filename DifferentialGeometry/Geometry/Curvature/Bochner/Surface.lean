@@ -19,10 +19,10 @@ noncomputable section
 open _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -46,7 +46,7 @@ theorem surfaceEntropy_hessian_norm_eq_chart
     chartBasisFamily (I := I) x hbase
   let cgInv : Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
     fun i j => chartInvGramMatrix (I := I) g x x i j
-  have hcinv : MetricInverseInBasis (I := I) g x cbasis cgInv := by
+  have hcinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x cbasis cgInv := by
     intro i j
     constructor
     · have hmatrix := congrArg (fun A => A i j)
@@ -168,7 +168,7 @@ theorem integral_laplacian_sq_eq_integral_hessian_sq_add_half_scalar_grad_sq
             (gradFun (I := I) g f x) ∂μ := by
         exact integral_congr_ae (Eventually.of_forall (fun x => g.symm x _ _))
       _ = -(∫ x, ΔG (I := I) g f x * ΔG (I := I) g f x ∂μ) :=
-        green_first_integral_inner_grad_eq_neg_integral_smul_laplacian (I := I)
+        Analysis.Integration.DivergenceTheorem.Green.green_first_integral_inner_grad_eq_neg_integral_smul_laplacian (I := I)
           g d.contMDiff f.contMDiff (HasCompactSupport.of_compactSpace _)
       _ = -(∫ x, (ΔG (I := I) g f x) ^ 2 ∂μ) := by simp only [pow_two]
   have hIntegral :

@@ -18,50 +18,50 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
-def localOrientationPreservingSelfDiffeomorphismTransitive (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : Prop :=
+def localOrientationPreservingSelfDiffeomorphismTransitive (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) : Prop :=
   ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U,
-    ∃ e : M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ M, e x = y ∧
-      DifferentialGeometry.RicciFlow.Surgery.Topology.PreservesTangentOrientation o o e ∧
+    ∃ e : M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ M, e x = y ∧
+      DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation o o e ∧
       (⟨e, e.continuous⟩ : C(M, M)).Homotopic (ContinuousMap.id M)
 
-theorem preservesTangentOrientation_refl (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.PreservesTangentOrientation o o (Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞) := by
+theorem preservesTangentOrientation_refl (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
+    DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation o o (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞) := by
   constructor
   · exact contMDiff_id
   · intro x
-    have hd : mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞)) x
-        = ContinuousLinearMap.id ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x) := mfderiv_id
+    have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞)) x
+        = ContinuousLinearMap.id ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) := mfderiv_id
     have hbij : Function.Bijective
-        (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞)) x) :=
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞)) x) :=
       hd ▸ Function.bijective_id
     refine ⟨hbij, ?_⟩
-    unfold DifferentialGeometry.RicciFlow.Surgery.Topology.PreservesTangentOrientationAt
+    unfold DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt
     have he : LinearEquiv.ofBijective
-        (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞)) x).toLinearMap hbij
-        = LinearEquiv.refl ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞)) x).toLinearMap hbij
+        = LinearEquiv.refl ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) := by
       ext v
-      change mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞)) x v = v
+      change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞)) x v = v
       rw [hd]
       rfl
-    have hm := congrArg (fun e : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x ≃ₗ[ℝ] TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x =>
+    have hm := congrArg (fun e : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x ≃ₗ[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x =>
       Orientation.map (Fin 3) e (o.orientation x)) he
-    have hr := congrArg (fun e : Orientation ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x) (Fin 3) ≃
-      Orientation ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x) (Fin 3) => e (o.orientation x))
-      (Orientation.map_refl (R := ℝ) (M := TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x) (Fin 3))
+    have hr := congrArg (fun e : Orientation ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (Fin 3) ≃
+      Orientation ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (Fin 3) => e (o.orientation x))
+      (Orientation.map_refl (R := ℝ) (M := TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (Fin 3))
     exact hm.trans hr
 
-theorem exists_orientationPreservingSelfDiffeomorphism_eq_self (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
+theorem exists_orientationPreservingSelfDiffeomorphism_eq_self (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
     (x : M) :
-    ∃ e : M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ M, e x = x ∧
-      DifferentialGeometry.RicciFlow.Surgery.Topology.PreservesTangentOrientation o o e ∧
+    ∃ e : M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ M, e x = x ∧
+      DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation o o e ∧
       (⟨e, e.continuous⟩ : C(M, M)).Homotopic (ContinuousMap.id M) :=
-  ⟨Diffeomorph.refl DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M ∞, rfl, preservesTangentOrientation_refl o,
+  ⟨Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel M ∞, rfl, preservesTangentOrientation_refl o,
     ContinuousMap.Homotopic.refl _⟩
 
-omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem integralHomologyMap_self_eq_of_homotopic_id {X : Type u} [TopologicalSpace X]
     (f : C(X, X)) (hf : f.Homotopic (ContinuousMap.id X)) (z : Topology.IntegralHomology X 3) :
     Topology.integralHomologyMap 3 f z = z := by
@@ -70,14 +70,14 @@ theorem integralHomologyMap_self_eq_of_homotopic_id {X : Type u} [TopologicalSpa
     TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
       (C := ModuleCat.{u} ℤ) (f := TopCat.ofHom f)
       (g := TopCat.ofHom (ContinuousMap.id X))
-      (Classical.choice hf) Topology.SingularPair.integerCoefficients 3
+      (Classical.choice hf) DifferentialGeometry.Topology.Homology.integerCoefficients 3
   rw [h]
   simp only [Topology.integralHomologyMap, TopCat.ofHom_id]
   rw [CategoryTheory.Functor.map_id (Topology.integralHomologyFunctor 3) (TopCat.of X)]
   exact ModuleCat.id_apply (Topology.IntegralHomology X 3) z
 
 theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDiffeomorphismTransitive
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
     (h : localOrientationPreservingSelfDiffeomorphismTransitive o) :
     localClassRealizationLocallyConstant o := by
   intro z x
@@ -94,19 +94,19 @@ theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDi
       calc p = e (e.symm p) := (e.apply_symm_apply p).symm
         _ = e x := by rw [h1])
   have hinj : Function.Injective
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo).hom :=
+      (DifferentialGeometry.Topology.ThreeManifold.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo).hom :=
     DifferentialGeometry.Topology.injective_integralRelativeHomologyMap_of_homeomorph 3
       e.toHomeomorph hmapsTo hmapsTo'
-  have hA : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z) = DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({e x}ᶜ) 3 z := by
-    have hnat := DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
+  have hA : (DifferentialGeometry.Topology.ThreeManifold.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
+      (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z) = DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({e x}ᶜ) 3 z := by
+    have hnat := DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
       ({x}ᶜ) ({e x}ᶜ) hmapsTo
     have happ := congrArg
-      (fun k : Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
+      (fun k : Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.Topology.ThreeManifold.LocalIntegralHomology M (e x) 3 => k z) hnat
     simp only [ModuleCat.comp_apply] at happ
     rw [happ, integralHomologyMap_self_eq_of_homotopic_id (⟨e, e.continuous⟩ : C(M, M)) hhom z]
-  have hlc : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o (e x) :=
+  have hlc : (DifferentialGeometry.Topology.ThreeManifold.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
+      (DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x) = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o (e x) :=
     ThreeManifold.localOrientationClass_natural_diffeomorph o o e heo x
   constructor
   · intro hyz
@@ -115,17 +115,17 @@ theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDi
     rw [← hA, hxz, hlc]
 
 theorem exists_unique_fundamentalClass_of_subsingleton_punctured_of_localOrientationPreservingSelfDiffeomorphismTransitive
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) [ConnectedSpace M]
     (h : localOrientationPreservingSelfDiffeomorphismTransitive o) (x₀ : M)
     (h₂ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 2))
     (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
-      DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
+      DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_local_realization o
     (localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDiffeomorphismTransitive o h)
     x₀
     ((DifferentialGeometry.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀))
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
+      (DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x₀))
+    (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 end DifferentialGeometry.Topology.ThreeManifold

@@ -92,7 +92,7 @@ theorem pushColl_mem_source {τ : ℝ} (hτ1 : τ ≤ 1)
   exact max_lt (pushHeight_lt hτ1 hq) one_pos
 
 section Push
-variable {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
+variable {C : CompactCarrier.{u}} {n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n)
 
 open Classical in
 def pushMap (τ : ℝ) (p : C.Carrier) : C.Carrier :=

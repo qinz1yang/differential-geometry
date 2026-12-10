@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -19,9 +21,9 @@ noncomputable section
 open Bundle Set Filter Function Module Metric
 open scoped Manifold ContDiff Topology ComplexConjugate Real
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u
@@ -76,7 +78,7 @@ theorem norm_modelFibrePoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
 theorem modelFibrePoint_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     modelFibrePoint p ≠ 0 := by
   intro h
-  have := DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein.norm_modelFibrePoint hab
+  have := DifferentialGeometry.Geometry.Collapse.ZeroModel.norm_modelFibrePoint hab
   rw [h, norm_zero] at this
   exact zero_ne_one this
 
@@ -320,7 +322,7 @@ theorem contMDiffAt_kleinCoordMap (ν : T2 → TotalSpace F V)
   have hνm : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞
       (fun m : ℂ × ℂ => ν (Complex.circleArg m.1, Complex.circleArg m.2)) m :=
     (hν _).comp m (ha1.prodMk ha2)
-  exact (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul _).comp m (hT.prodMk hνm)
+  exact (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul _).comp m (hT.prodMk hνm)
 
 theorem contMDiffAt_kleinSphereMap (ν : T2 → TotalSpace F V)
     (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (IB.prod 𝓘(ℝ, F)) ∞ ν) {x : S3}
@@ -352,4 +354,4 @@ theorem contMDiffAt_kleinLensMap (ν : T2 → TotalSpace F V)
     (kleinSphereMap_invariant ν hνneg)) (f := lensDown.{u})
     (lensUp (mobiusLensGroup.projection x)) h (contMDiff_lensDown.{u} _)
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
+end DifferentialGeometry.Geometry.Collapse.ZeroModel

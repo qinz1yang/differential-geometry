@@ -11,7 +11,7 @@ open scoped Manifold ContDiff BigOperators Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,18 +21,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_local_uniform_frame_comparison
     {J : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : tensor0SFamilyContinuousOnSet (I := I) 2 J
+    (hg : Family.tensor0SFamilyContinuousOnSet (I := I) 2 J
       (fun t => metricTensorField (I := I) (g t)))
     (t₀ : J) (x : M) :
     let e₀ := trivializationAt E (TangentSpace I : M → Type _) x
     ∃ basisE : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E,
       ∃ W : Set (J × ↥e₀.baseSet), IsOpen W ∧
         (t₀, ⟨x, mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x⟩) ∈ W ∧
-        ∀ q ∈ W, ∀ (r : ℕ) (A : Tensor0SSpace r I (q.2 : M)),
+        ∀ q ∈ W, ∀ (r : ℕ) (A : TensorField.Tensor0SSpace r I (q.2 : M)),
           (∑ k : Fin r → Fin (Module.finrank ℝ E),
-            component0S (I := I)
+            TensorField.Coordinates.component0S (I := I)
               ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).toBasisAt q.2.property) A k ^ 2) ≤
-            2 ^ r * normSq0S (I := I) (g q.1) q.2 r A := by
+            2 ^ r * TensorInner.FiberMetric.normSq0S (I := I) (g q.1) q.2 r A := by
   classical
   dsimp only
   let e₀ := trivializationAt E (TangentSpace I : M → Type _) x
@@ -99,7 +99,7 @@ theorem exists_local_uniform_frame_comparison
   have hQlb := Matrix.quad_lb_of_near_id
     (fun i j => (G q)⁻¹ i j) eps heps.le
     (hWsub hq) hsmall
-  have hkey := sum_comp_sq_le_pow_normSq0S (I := I) (g q.1) q.2 r
+  have hkey := TensorInner.Tensor0S.Coordinates.sum_comp_sq_le_pow_normSq0S (I := I) (g q.1) q.2 r
     ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).toBasisAt q.2.property)
     (fun i j => (G q)⁻¹ i j) 2 two_pos
     (gramInv_inverse (I := I) e₀ (g q.1) basisE q.2.property)

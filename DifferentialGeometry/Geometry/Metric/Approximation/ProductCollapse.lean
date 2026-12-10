@@ -68,7 +68,7 @@ theorem tendsto_ghDist_prod_of_tendsto_diam
 
 end GromovHausdorff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 def productFstApprox {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     [CompactSpace Y] (p : X) (q : Y) {R ε : ℝ}
@@ -105,4 +105,4 @@ theorem pointedGHConverges_product_of_tendsto_diam
   filter_upwards [h.eventually (eventually_lt_nhds hε)] with n hn
   exact ⟨productFstApprox p (q n) hε hεR hn⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

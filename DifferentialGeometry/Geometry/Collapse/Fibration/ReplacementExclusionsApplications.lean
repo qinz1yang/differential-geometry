@@ -12,14 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -43,7 +43,7 @@ theorem exclusion_inputs
       (i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 →
         (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
             (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
         ∃ k, ∃ hk : k ∈ P.slim.centres, dist q k < 9 * Δ * ρ k ∧
           |(P.slim.centre k hk).coord q| < 10 * Δ) := by

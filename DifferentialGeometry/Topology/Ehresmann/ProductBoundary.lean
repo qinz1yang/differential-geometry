@@ -13,7 +13,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_boundaryLevel_diffeomorph_of_interval_product
     {E F H G W B : Type}

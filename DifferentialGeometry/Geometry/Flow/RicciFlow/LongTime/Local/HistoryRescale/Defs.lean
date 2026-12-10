@@ -37,7 +37,7 @@ universe u
 
 namespace RetainedCoreEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a b : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
 
 def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     RetainedCoreEvent P Q (a / r) (b / r) where
@@ -56,15 +56,15 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
   old_metric_eq := by
     let _ := E.transition.coreOpensCharts E.transition.retainedCoreOpens
     intro x v w
-    let q (U : TopologicalSpace.Opens P.Carrier) (gbar : SmoothRiemannianMetric ThreeModel U) :=
+    let q (U : TopologicalSpace.Opens P.Carrier) (gbar : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U) :=
       ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
         ∃ d ∈ Ico (a / r) (b / r), ∀ t ∈ Ioo d (b / r), ∀ y ∈ K,
-          DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j
             (((E.incoming.rescale r hr).flow.metric t).restrictOpen U) gbar gbar y < ε
-    let old : {gbar : SmoothRiemannianMetric ThreeModel E.incoming.terminalRegularOpen //
+    let old : {gbar : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen //
         q E.incoming.terminalRegularOpen gbar} :=
       ⟨scaleMetric r⁻¹ (inv_pos.mpr hr) E.terminal.metric, E.terminal.rescale_converges r hr⟩
-    have ht := MetricCutCapEvent.cast_metric_inner (E.incoming.rescale_terminalRegularOpen r hr).symm
+    have ht := EventData.MetricCutCapEvent.cast_metric_inner (E.incoming.rescale_terminalRegularOpen r hr).symm
       q old E.oldTerminal x v w
     apply ht.trans
     simpa only [old, scaleMetric_inner] using

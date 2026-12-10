@@ -43,9 +43,6 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Connection
 
 set_option autoImplicit false
 
@@ -55,7 +52,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -67,7 +64,7 @@ section WitnessData
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {x : M}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {x : M}
 variable {t eps kappa : ℝ}
 
 end WitnessData
@@ -114,7 +111,7 @@ section ScalarGradient
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 end ScalarGradient
 
@@ -123,7 +120,7 @@ section Transport
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {x : M} {t : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {x : M} {t : ℝ}
 
 end Transport
 
@@ -134,7 +131,7 @@ section InverseForm
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 end InverseForm
 

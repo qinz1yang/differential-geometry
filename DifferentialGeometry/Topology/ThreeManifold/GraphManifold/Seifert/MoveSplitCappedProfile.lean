@@ -126,6 +126,8 @@ public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
+
 public section
 
 set_option autoImplicit false
@@ -137,7 +139,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem contDiff_smoothSign : ContDiff ℝ ∞ smoothSign :=
   (contDiff_const.mul (Real.smoothTransition.contDiff.comp
@@ -781,4 +783,4 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       rw [hnsq, show (1 / 2 * ‖w‖) ^ 2 = (1 / 2) ^ 2 * ‖w‖ ^ 2 from mul_pow _ _ _, hn]
       exact hP3
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

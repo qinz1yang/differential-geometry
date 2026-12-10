@@ -30,9 +30,9 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
     (x₀ : M) (hx₀ : x₀ ∈ U)
     (A : E ≃L[ℝ] F) (hdf : HasMFDerivAt I J f x₀ (A : E →L[ℝ] F)) :
     IsLocalDiffeomorphAt I J ∞ f x₀ := by
-  let cM := (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ x₀).toOpenPartialHomeomorph
+  let cM := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ x₀).toOpenPartialHomeomorph
   let cN :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt J ∞ (f x₀)).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J ∞ (f x₀)).toOpenPartialHomeomorph
   let g : E → F := cN ∘ f ∘ cM.symm
   let D := U ∩ f ⁻¹' cN.source
   have hD : IsOpen D := hf.continuousOn.isOpen_inter_preimage hU cN.open_source

@@ -13,14 +13,13 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff RealInnerProductSpace
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem roundSphere_exists_unit_orthogonal
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :

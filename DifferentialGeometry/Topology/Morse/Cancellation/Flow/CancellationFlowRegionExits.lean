@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowQ
 
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
+
 @[expose] public section
 
 open Set Filter
@@ -9,10 +11,10 @@ open Set Filter
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -288,10 +290,10 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     refine image_mono (fun z hz => ?_) (hstay s hs)
     change morseNorm n z < c.D.rm q c.hq
     have hz' : morseNorm n z ^ 2 ≤ 2 * c.ε + 2 * ‖posPart c.d.hk y‖ ^ 2 := hz
-    exact (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg z) c.rmq_pos.le two_ne_zero).1
+    exact (pow_lt_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg z) c.rmq_pos.le two_ne_zero).1
       (by nlinarith only [hz', hv2, hν, hrm])
   set γ : ℝ → Fin n → ℝ := fun s => c.d.χ.symm (c.D.flow s x) with hγ
-  have hγ' : ∀ s ∈ Icc 0 t₁, HasDerivAt γ (ModelField.modelField c.d.k c.d.r₀ (γ s)) s :=
+  have hγ' : ∀ s ∈ Icc 0 t₁, HasDerivAt γ (Morse.Strip.Foundations.modelField c.d.k c.d.r₀ (γ s)) s :=
     hasDerivAt_symm_flow_Icc (D := c.D) c.hq hmodel
   have hγ0 : γ 0 = y := by
     change c.d.χ.symm (c.D.flow 0 x) = y
@@ -306,8 +308,8 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     exact hz
   have hmono : MonotoneOn (fun s => ‖negPart c.d.hk (γ s)‖ ^ 2) (Icc 0 t₁) :=
     monotoneOn_Icc_of_hasDerivAt_nonneg
-      (fun s hs => ModelField.hasDerivAt_normSq_negPart_curve c.d.hk hγ' hs) fun s _ => by
-        have := ModelField.theta_pos c.d.hr₀ (γ s); positivity
+      (fun s hs => Morse.Strip.Foundations.hasDerivAt_normSq_negPart_curve c.d.hk hγ' hs) fun s _ => by
+        have := Morse.Strip.Foundations.theta_pos c.d.hr₀ (γ s); positivity
   have hu_ge : ∀ s ∈ Icc 0 t₁, 4 * k.δ ^ 2 ≤ ‖negPart c.d.hk (γ s)‖ ^ 2 := by
     intro s hs
     have h := hmono (left_mem_Icc.2 (hs.1.trans hs.2)) hs hs.1
@@ -364,7 +366,7 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     (hγrm t₁ (right_mem_Icc.2 ht₁)).le.trans (c.D.hrm q c.hq).2
   have hnf : morseNormalForm c.d.hk (f q) (γ t₁) = f q - c.ε := by
     rw [← c.d.hnorm _ hγt₁R, hz'γ]; exact hft
-  have hprod := ModelField.normSq_negPart_mul_posPart_const c.d.hk hγ' t₁ (right_mem_Icc.2 ht₁)
+  have hprod := Morse.Strip.Foundations.normSq_negPart_mul_posPart_const c.d.hk hγ' t₁ (right_mem_Icc.2 ht₁)
   rw [hγ0, hneg2] at hprod
   have hharm := hk.harm (γ t₁) hnf (hsign t₁ (right_mem_Icc.2 ht₁))
     (by rw [hprod]; exact hprod_bound)
@@ -457,10 +459,10 @@ theorem exists_exit_qNegativeRegion (hk : k.Good) : ∀ x ∈ k.qNegativeRegion,
     have hC := k.qReversalWeight_eq_zero_of_σ_uq_nonpos hsq hy.2.1
     have hB := k.qTransverseWeight_eq_zero_of_σ_uq_nonpos hsq hy.2.1
     have hσ2 := c.σ_sq
-    have hθ := ModelField.theta_pos c.d.hr₀ y
+    have hθ := Morse.Strip.Foundations.theta_pos c.d.hr₀ y
     have hβψ : 0 ≤ βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y :=
       mul_nonneg (βq_nonneg _ _ _) (ψq_nonneg _ _ _)
-    have hval : c.σ * uq c.d.hk c.hkq (k.qCancellationField y) = ModelField.theta c.d.r₀ y *
+    have hval : c.σ * uq c.d.hk c.hkq (k.qCancellationField y) = Morse.Strip.Foundations.theta c.d.r₀ y *
         (c.σ * uq c.d.hk c.hkq y) -
         c.m' * (βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y) := by
       rw [k.uq_qCancellationField hsq, hC, hB]
@@ -469,11 +471,11 @@ theorem exists_exit_qNegativeRegion (hk : k.Good) : ∀ x ∈ k.qNegativeRegion,
     refine ⟨_, ?_, hd, fun h0 => ?_⟩
     · rw [hval]; nlinarith [mul_nonpos_iff.2 (Or.inl ⟨hθ.le, hy.2.1⟩)]
     · rw [hval] at h0
-      have h1 : ModelField.theta c.d.r₀ y * (c.σ * uq c.d.hk c.hkq y) ≤ 0 :=
+      have h1 : Morse.Strip.Foundations.theta c.d.r₀ y * (c.σ * uq c.d.hk c.hkq y) ≤ 0 :=
         mul_nonpos_iff.2 (Or.inl ⟨hθ.le, hy.2.1⟩)
       have h2 : 0 ≤ c.m' * (βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y) :=
         mul_nonneg hm0.le hβψ
-      have h3 : ModelField.theta c.d.r₀ y * (c.σ * uq c.d.hk c.hkq y) = 0 := by linarith
+      have h3 : Morse.Strip.Foundations.theta c.d.r₀ y * (c.σ * uq c.d.hk c.hkq y) = 0 := by linarith
       have h4 : c.m' * (βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y) = 0 := by
         linarith
       refine ⟨?_, ?_⟩
@@ -537,7 +539,7 @@ theorem exists_f_le_a'_of_mem_qRegion_face (hk : k.Good) {x : M} (hx : x ∈ k.q
 
 theorem q_mem_qNegativeRegion : q ∈ k.qNegativeRegion :=
   ⟨0, ⟨by rw [uq_zero, mul_zero]; linarith [k.hδ], by rw [uq_zero, mul_zero],
-    by rw [CancelModel.posPart_zero, norm_zero]; exact k.ν_pos.le⟩, c.d.hχ0⟩
+    by rw [Morse.Cancellation.Setup.posPart_zero, norm_zero]; exact k.ν_pos.le⟩, c.d.hχ0⟩
 
 theorem qAxisCoordinates_subset_qCoordinateRegion : c.qAxisCoordinates ⊆ k.qCoordinateRegion := fun y hy =>
   ⟨by linarith [hy.2.1, k.hδ], by rw [hy.1, norm_zero]; nlinarith [hy.2.2],

@@ -26,7 +26,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure SyncedData (W : CompactCarrier.{u}) where
   ι : Type
@@ -40,10 +40,10 @@ structure SyncedData (W : CompactCarrier.{u}) where
   kind_mem : ∀ x, kind x ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ x, PlanarBase.{u} (kind x)
   map : ∀ x, (base x).surface.Carrier × Circle → W.Carrier
-  smooth : ∀ x, ContMDiff ((SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model ∞
+  smooth : ∀ x, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model ∞
     (map x)
   mfderiv_bijective : ∀ x q, Bijective
-    (mfderiv ((SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model (map x) q)
+    (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model (map x) q)
   injective : ∀ x, Injective (map x)
   covers : ⋃ x, range (map x) = univ
   side : γ → Bool → Σ x, Fin (kind x)
@@ -64,7 +64,7 @@ structure SyncedData (W : CompactCarrier.{u}) where
     (sideTorus (base (side c true).1) (side c true).2 (map (side c true).1) y.1))
     signedCollarSource
   external_local : ∀ e (t : Torus), IsLocalDiffeomorphAt
-    ((SurfaceModel.model (base (ext e).1).surface.kind).prod (𝓡 1)) W.model ∞
+    ((Geometrization.GraphPresentation.SurfaceModel.model (base (ext e).1).surface.kind).prod (𝓡 1)) W.model ∞
     (map (ext e).1) ((base _).collar (ext e).2 (t.1, halfZero), t.2)
   overlap : ∀ x x' q q', map x q = map x' q' →
     (⟨x, q⟩ : Σ x, (base x).surface.Carrier × Circle) = ⟨x', q'⟩ ∨
@@ -179,7 +179,7 @@ def toSystem : EmbeddedPieceSystem W where
     (S.map_collar_symm _ _ _).symm
   seam_interior c y hy := (S.seam_spec _).2.2.2.2.1 y hy
   external_local e t := (S.transport (fun x l => IsLocalDiffeomorphAt
-    ((SurfaceModel.model (S.base x).surface.kind).prod (𝓡 1)) W.model ∞
+    ((Geometrization.GraphPresentation.SurfaceModel.model (S.base x).surface.kind).prod (𝓡 1)) W.model ∞
     (S.map x) ((S.base x).collar l (t.1, halfZero), t.2)) (S.ext (((Fintype.equivFin S.ε).symm) e))).mpr
       (S.external_local _ t)
   overlap J J' q q' h := by
@@ -207,9 +207,9 @@ theorem toSystem_external_collar (e : Fin S.toSystem.externalCount)
 
 end SyncedData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -228,8 +228,8 @@ def PieceRefinement.ofComponents (R : ∀ i, T.ComponentRefinement i) : T.PieceR
 
 variable {T}
 
-def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.SyncedData.toComponentRefinement {i : Fin T.components.count}
-    (S : DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.SyncedData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedData.toComponentRefinement {i : Fin T.components.count}
+    (S : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
     (hport : ∀ e p, p ∈ halfCollarSource →
       Subtype.val (S.map (S.ext e).1 ((S.base _).collar (S.ext e).2 (p.1.1, p.2), p.1.2)) =
         T.sideCollar (port e).val p) :
@@ -239,4 +239,4 @@ def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.SyncedData
   port_collar l p hp := (congrArg Subtype.val (S.toSystem_external_collar l _ _)).trans
     (hport _ p hp)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

@@ -16,8 +16,7 @@ open scoped ENNReal ContDiff
 namespace DifferentialGeometry.Analysis.GeometricMeasure
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 noncomputable section
 

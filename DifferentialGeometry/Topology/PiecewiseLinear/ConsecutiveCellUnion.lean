@@ -18,12 +18,12 @@ section PlanarUnion
 
 open Metric Schoenflies unitInterval
 
-namespace DifferentialGeometry.Topology.PlanarJordan
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem nonempty_homeomorph_closure_inside {Γ : Set Plane} (hΓ : IsJordanCurve Γ) :
     Nonempty (closure (inside Γ) ≃ₜ closedBall (0 : Plane) 1) := by
   have hs : IsJordanCurve (sphere (0 : Plane) 1) := by
-    simpa only [Subtype.range_coe] using isJordanCurve_range_of_isEmbedding_circle
+    simpa only [Subtype.range_coe] using PlanarJordan.isJordanCurve_range_of_isEmbedding_circle
       (Topology.IsEmbedding.subtypeVal :
         Topology.IsEmbedding (Subtype.val : sphere (0 : Plane) 1 → Plane))
   have hfr := frontier_closedBall (0 : Plane) one_ne_zero
@@ -31,7 +31,7 @@ theorem nonempty_homeomorph_closure_inside {Γ : Set Plane} (hΓ : IsJordanCurve
     rw [interior_closedBall (0 : Plane) one_ne_zero]
     exact nonempty_ball.mpr one_pos
   have hreg : closure (inside (sphere (0 : Plane) 1)) = closedBall 0 1 := by
-    simpa only [hfr] using closure_inside_frontier_eq_of_isCompact
+    simpa only [hfr] using PlanarJordan.closure_inside_frontier_eq_of_isCompact
       (isCompact_closedBall (0 : Plane) 1) (hfr.symm ▸ hs) hi
   obtain ⟨e, he, -⟩ := Homeomorph.exists_image_closed_region_eqOn_compl hΓ hs isOpen_univ
     isPreconnected_univ (subset_univ _) (subset_univ _)
@@ -52,18 +52,18 @@ theorem isTopologicalCell_union_of_isTopologicalCell_inter {A B : Set Plane}
   have hCcl := (isCompact_of_homeomorphClosedBall φC).isClosed
   have hAcl := hAc.isClosed
   have hBcl := hBc.isClosed
-  have hJA := isJordanCurve_frontier_of_homeomorphClosedBall φA
-  have hJB := isJordanCurve_frontier_of_homeomorphClosedBall φB
-  have hJC := isJordanCurve_frontier_of_homeomorphClosedBall φC
-  have hiA := interior_eq_inside_frontier_of_homeomorphClosedBall φA
-  have hiB := interior_eq_inside_frontier_of_homeomorphClosedBall φB
-  have hiC := interior_eq_inside_frontier_of_homeomorphClosedBall φC
+  have hJA := PlanarJordan.isJordanCurve_frontier_of_homeomorphClosedBall φA
+  have hJB := PlanarJordan.isJordanCurve_frontier_of_homeomorphClosedBall φB
+  have hJC := PlanarJordan.isJordanCurve_frontier_of_homeomorphClosedBall φC
+  have hiA := PlanarJordan.interior_eq_inside_frontier_of_homeomorphClosedBall φA
+  have hiB := PlanarJordan.interior_eq_inside_frontier_of_homeomorphClosedBall φB
+  have hiC := PlanarJordan.interior_eq_inside_frontier_of_homeomorphClosedBall φC
   have hclA : closure (interior A) = A := by
     rw [hiA]
-    exact closure_inside_frontier_eq_of_homeomorphClosedBall φA
+    exact PlanarJordan.closure_inside_frontier_eq_of_homeomorphClosedBall φA
   have hclB : closure (interior B) = B := by
     rw [hiB]
-    exact closure_inside_frontier_eq_of_homeomorphClosedBall φB
+    exact PlanarJordan.closure_inside_frontier_eq_of_homeomorphClosedBall φB
   have hintC : interior (A ∩ B) = interior A ∩ interior B := interior_inter
   obtain ⟨f, hfc, hfi, hfim, hffix⟩ := exists_matching_of_inside_subset hJC hJA (by
     rw [← hiC, ← hiA]
@@ -211,12 +211,12 @@ theorem isTopologicalCell_union_of_isTopologicalCell_inter {A B : Set Plane}
       hγ.injOn hs ht (hηi (hmaps (Ico_subset_Icc_self hs)) (hmaps (Ico_subset_Icc_self ht)) h)⟩
   have hΓ : IsJordanCurve ((A ∪ B) \ U) := ⟨η ∘ γ, hloop, by rw [image_comp, hγS, hηim]⟩
   have hUin : U = inside ((A ∪ B) \ U) :=
-    eq_inside_of_isOpen_isBounded_frontier_subset hΓ hUo hUb hUne hfrU.subset disjoint_sdiff_right
+    PlanarJordan.eq_inside_of_isOpen_isBounded_frontier_subset hΓ hUo hUb hUne hfrU.subset disjoint_sdiff_right
   obtain ⟨e⟩ := nonempty_homeomorph_closure_inside hΓ
   have heq : closure (inside ((A ∪ B) \ U)) = A ∪ B := by rw [← hUin, hclU]
   exact ⟨(Homeomorph.setCongr heq).symm.trans e⟩
 
-end DifferentialGeometry.Topology.PlanarJordan
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 end PlanarUnion
 
@@ -231,7 +231,7 @@ theorem exists_isTopologicalCellWithInterior_union_consecutive
       IsTopologicalCellWithInterior 2 (D j.castSucc ∪ D j.succ) Eint ∧
         Dint j.castSucc ⊆ Eint ∧ Dint j.succ ⊆ Eint := by
   exact exists_isTopologicalCellWithInterior_union_consecutive_of_diskUnion
-    (fun hA hB hAB => PlanarJordan.isTopologicalCell_union_of_isTopologicalCell_inter hA hB hAB)
+    (fun hA hB hAB => PiecewiseLinear.isTopologicalCell_union_of_isTopologicalCell_inter hA hB hAB)
     hc j
 
 end Leaves

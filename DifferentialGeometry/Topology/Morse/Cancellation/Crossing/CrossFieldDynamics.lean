@@ -13,11 +13,11 @@ set_option autoImplicit false
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Crossing
 
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 noncomputable section
@@ -25,7 +25,7 @@ noncomputable section
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 
-namespace CrossField
+
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   {f : M → ℝ} {a' b' : ℝ} {p q : M}
@@ -410,11 +410,11 @@ theorem exists_backward_clusterPt (hf : MorseStrip I f a b) (D : GradientLikeStr
 
 private theorem backward_model_scaling {k : ℕ} (hk : k ≤ n) {r₀ R t : ℝ}
     (hr₀ : 0 < r₀) (ht0 : t ≤ 0) {γ : ℝ → Fin n → ℝ}
-    (hγ : ∀ s ∈ Icc t 0, HasDerivAt γ (ModelField.modelField k r₀ (γ s)) s)
+    (hγ : ∀ s ∈ Icc t 0, HasDerivAt γ (Strip.Foundations.modelField k r₀ (γ s)) s)
     (hnorm : ∀ s ∈ Icc t 0, morseNorm n (γ s) ≤ R) :
     ∃ l : ℝ, 0 < l ∧ l ≤ 1 ∧ l ≤ Real.exp ((R ^ 2 + r₀ ^ 2)⁻¹ * t) ∧
       γ t = recombine hk (l • negPart hk (γ 0)) (l⁻¹ • posPart hk (γ 0)) := by
-  have hγ' : ∀ s ∈ uIcc 0 t, HasDerivAt γ (ModelField.modelField k r₀ (γ s)) s := by
+  have hγ' : ∀ s ∈ uIcc 0 t, HasDerivAt γ (Strip.Foundations.modelField k r₀ (γ s)) s := by
     intro s hs
     rw [uIcc_of_ge ht0] at hs
     exact hγ s hs
@@ -423,7 +423,7 @@ private theorem backward_model_scaling {k : ℕ} (hk : k ≤ n) {r₀ R t : ℝ}
     rw [uIcc_of_ge ht0] at hs
     exact hnorm s hs
   obtain ⟨l, hl0, -, hl1, hlexp, heq⟩ :=
-    ModelField.model_flow_scaling hk hr₀ hγ' hnorm'
+    Strip.Foundations.model_flow_scaling hk hr₀ hγ' hnorm'
   exact ⟨l, hl0, hl1 ht0, hlexp ht0, heq⟩
 
 theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
@@ -439,13 +439,13 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   set O : Set M := d.χ '' {z | morseNorm n z < R} with hO
   have hRpos : 0 < R := D.rm_pos r hr
   have hRle : R ≤ d.R := (D.hrm r hr).2
-  have hmn : 0 ≤ morseNorm n y := ModelField.morseNorm_nonneg y
+  have hmn : 0 ≤ morseNorm n y := Strip.Foundations.morseNorm_nonneg y
   have hyR : morseNorm n y < R := by
     by_contra hcon
     push Not at hcon
     nlinarith only [hy, hcon, hRpos, hmn]
   have hsplit : morseNorm n y ^ 2 = ‖u₀‖ ^ 2 + ‖v₀‖ ^ 2 :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk y
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart d.hk y
   set ρ := Real.sqrt (2 * morseNorm n y ^ 2) with hρ
   have hρR : ρ < R := (Real.sqrt_lt' hRpos).2 hy
   have hρ0 : 0 ≤ ρ := Real.sqrt_nonneg _
@@ -466,7 +466,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       d.χ.symm (D.flow s x) = recombine d.hk (l • u₀) (l⁻¹ • v₀) := by
     intro t ht0 hball
     set γ' : ℝ → Fin n → ℝ := fun s => d.χ.symm (D.flow s x) with hγ'def
-    have hγ : ∀ s ∈ Icc t 0, HasDerivAt γ' (ModelField.modelField d.k d.r₀ (γ' s)) s :=
+    have hγ : ∀ s ∈ Icc t 0, HasDerivAt γ' (Strip.Foundations.modelField d.k d.r₀ (γ' s)) s :=
       GradientLikeStrip.hasDerivAt_symm_flow_Icc hr (fun s hs => hball s hs)
     have hγ0 : γ' 0 = y := by
       simp only [hγ'def, GradientLikeStrip.flow_zero]
@@ -491,10 +491,10 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     have hzs : d.χ.symm (D.flow s x) = z := by rw [← hzx]; exact hsymm z hz
     have hf := hlevel s hs
     rw [← hzx, d.hnorm z (le_of_lt (lt_of_lt_of_le hz hRle)),
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hf
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hf
     rw [hzs] at heq
-    rw [heq, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
-      DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine] at hf
+    rw [heq, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine,
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine] at hf
     refine ⟨by linarith only [hf], ?_⟩
     rw [hzs]
     exact hz
@@ -508,17 +508,17 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     rw [hzs] at heq
     refine ⟨z, ?_, hzx⟩
     change morseNorm n z ≤ ρ
-    have hz2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have hz2 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       d.hk z
-    rw [heq, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
-      DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine] at hz2
+    rw [heq, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine,
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine] at hz2
     rw [← heq] at hz2
     have hnu : ‖l • u₀‖ ^ 2 = l ^ 2 * ‖u₀‖ ^ 2 := by
       rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     have hl2 : l ^ 2 ≤ 1 := by nlinarith only [hl0, hl1]
     have hu2 : l ^ 2 * ‖u₀‖ ^ 2 ≤ ‖u₀‖ ^ 2 := by
       exact mul_le_of_le_one_left (sq_nonneg ‖u₀‖) hl2
-    rw [Real.le_sqrt (ModelField.morseNorm_nonneg z) (by positivity)]
+    rw [Real.le_sqrt (Strip.Foundations.morseNorm_nonneg z) (by positivity)]
     have h1 : morseNorm n z ^ 2 < 2 * (l ^ 2 * ‖u₀‖ ^ 2) := by
       have hlt' : ‖l⁻¹ • v₀‖ ^ 2 < l ^ 2 * ‖u₀‖ ^ 2 := by rw [← hnu]; exact hlt
       rw [hz2, hnu]
@@ -555,7 +555,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   have hγ0 : γ 0 = y := by
     simp only [hγdef, GradientLikeStrip.flow_zero]
     exact hsymm y hyR
-  have hγ : ∀ t, t ≤ 0 → HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ t)) t := by
+  have hγ : ∀ t, t ≤ 0 → HasDerivAt γ (Strip.Foundations.modelField d.k d.r₀ (γ t)) t := by
     intro t ht
     exact GradientLikeStrip.hasDerivAt_symm_flow_Icc hr (fun s hs => hinO s hs.2) t ⟨le_rfl, ht⟩
   have hnorm : ∀ t, t ≤ 0 → morseNorm n (γ t) ≤ R := by
@@ -576,7 +576,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       exact hsymm z hz
     rw [hzs, ← d.hnorm z (le_of_lt (lt_of_lt_of_le hz hRle)), hzx]
     exact hlev t ht
-  have hpos := ModelField.posPart_eq_zero_of_backward_bounded d.hk d.hr₀ hγ hnorm hlevel
+  have hpos := Strip.Foundations.posPart_eq_zero_of_backward_bounded d.hk d.hr₀ hγ hnorm hlevel
   rwa [hγ0] at hpos
 
 theorem model_flow_scaling (D : GradientLikeStrip I f a b crit) {r : M} (hr : r ∈ crit)
@@ -592,7 +592,7 @@ theorem model_flow_scaling (D : GradientLikeStrip I f a b crit) {r : M} (hr : r 
   have hγ0 : γ 0 = y := by
     simp only [hγdef, GradientLikeStrip.flow_zero]
     exact d.χ.left_inv (d.hsrc y (hy.le.trans (D.hrm r hr).2))
-  have hγ : ∀ s ∈ uIcc 0 t, HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ s)) s :=
+  have hγ : ∀ s ∈ uIcc 0 t, HasDerivAt γ (Strip.Foundations.modelField d.k d.r₀ (γ s)) s :=
     GradientLikeStrip.hasDerivAt_symm_flow_Icc hr (fun s hs => hball s hs)
   have hnorm : ∀ s ∈ uIcc 0 t, morseNorm n (γ s) ≤ D.rm r hr := by
     intro s hs
@@ -604,7 +604,7 @@ theorem model_flow_scaling (D : GradientLikeStrip I f a b crit) {r : M} (hr : r 
     rw [hzs]
     exact hz.le
   obtain ⟨l, hl0, hl1, hl2, -, heq⟩ :=
-    ModelField.model_flow_scaling d.hk d.hr₀ hγ hnorm
+    Strip.Foundations.model_flow_scaling d.hk d.hr₀ hγ hnorm
   refine ⟨l, hl0, hl1, hl2, ?_⟩
   have h1 : d.χ.symm (D.flow t (d.χ y)) = γ t := rfl
   rw [h1, heq, hγ0]
@@ -621,17 +621,17 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit)
   set x := (D.chart r hr).χ y with hxdef
   have hnorm_ray : ∀ c : ℝ, 0 ≤ c → morseNorm n (recombine (D.chart r hr).hk 0 (c • e)) = c := by
     intro c hc
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine (D.chart r hr).hk
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine (D.chart r hr).hk
       (0 : EuclideanSpace ℝ (Fin (D.chart r hr).k)) (c • e)
     rw [norm_zero, norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_nonneg hc] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk 0 (c • e)) ^ 2 = c ^ 2 := by rw [h1]; ring
-    exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg _) hc).1 h2
+    exact (sq_eq_sq₀ (Strip.Foundations.morseNorm_nonneg _) hc).1 h2
   have hyn : morseNorm n y = t := hnorm_ray t ht.le
   have hyrm : morseNorm n y < D.rm r hr := hyn ▸ htr
   have hyu : negPart (D.chart r hr).hk y = 0 :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine (D.chart r hr).hk _ _
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine (D.chart r hr).hk _ _
   have hyv : posPart (D.chart r hr).hk y = t • e :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine (D.chart r hr).hk _ _
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine (D.chart r hr).hk _ _
   have hstay : ∀ s, 0 ≤ s → D.flow s x ∈ (D.chart r hr).χ ''
       {z | morseNorm n z ≤ morseNorm n y ∧ negPart (D.chart r hr).hk z = 0} := fun s hs =>
     GradientLikeStrip.flow_mem_of_negPart_eq_zero hr hyrm hyu hs
@@ -708,16 +708,16 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
   set x := (D.chart r hr).χ y with hx
   have hr₀ := (D.chart r hr).hr₀
   have hneg_y : negPart (D.chart r hr).hk y = t • e :=
-    Morse.CellAttachment.negPart_recombine (D.chart r hr).hk _ _
+    Attachment.ModelCell.negPart_recombine (D.chart r hr).hk _ _
   have hpos_y : posPart (D.chart r hr).hk y = 0 :=
-    Morse.CellAttachment.posPart_recombine (D.chart r hr).hk _ _
+    Attachment.ModelCell.posPart_recombine (D.chart r hr).hk _ _
   have hnorm_te : ‖t • e‖ = t := by
     rw [norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_pos ht]
   have hny : morseNorm n y = t := by
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart r hr).hk y
     rw [hneg_y, hpos_y, hnorm_te, norm_zero] at h1
-    exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg y) ht.le).1 (by simpa using h1)
+    exact (sq_eq_sq₀ (Strip.Foundations.morseNorm_nonneg y) ht.le).1 (by simpa using h1)
   have hy : morseNorm n y < D.rm r hr := by rw [hny]; exact htr
   have hstay : ∀ τ, τ ≤ 0 → D.flow τ x ∈ (D.chart r hr).χ ''
       {z | morseNorm n z ≤ morseNorm n y ∧ posPart (D.chart r hr).hk z = 0} :=
@@ -754,7 +754,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
     fun τ hτ => hmodel τ hτ.2
   set γ : ℝ → Fin n → ℝ := fun τ => (D.chart r hr).χ.symm (D.flow τ x) with hγdef
   have hγ : ∀ τ ∈ Icc (-S) 0,
-      HasDerivAt γ (ModelField.modelField (D.chart r hr).k (D.chart r hr).r₀ (γ τ)) τ :=
+      HasDerivAt γ (Strip.Foundations.modelField (D.chart r hr).k (D.chart r hr).r₀ (γ τ)) τ :=
     GradientLikeStrip.hasDerivAt_symm_flow_Icc hr hball
   have hγ0 : γ 0 = y := by
     simp only [hγdef, GradientLikeStrip.flow_zero]
@@ -766,9 +766,9 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
     rw [← hzs, (D.chart r hr).χ.left_inv
       ((D.chart r hr).hsrc z (hz.1.trans (hy.le.trans (D.hrm r hr).2))), ← hny]
     exact hz.1
-  have hθ : ∀ τ ∈ Icc (-S) 0, θ₀ ≤ ModelField.theta (D.chart r hr).r₀ (γ τ) :=
-    fun τ hτ => ModelField.theta_ge_of_le hr₀ (hγle τ hτ)
-  have hlin := ModelField.normSq_negPart_ge_linear (D.chart r hr).hk hr₀ hγ hθ 0
+  have hθ : ∀ τ ∈ Icc (-S) 0, θ₀ ≤ Strip.Foundations.theta (D.chart r hr).r₀ (γ τ) :=
+    fun τ hτ => Strip.Foundations.theta_ge_of_le hr₀ (hγle τ hτ)
+  have hlin := Strip.Foundations.normSq_negPart_ge_linear (D.chart r hr).hk hr₀ hγ hθ 0
     (right_mem_Icc.2 (by linarith))
   rw [hγ0, hneg_y, hnorm_te] at hlin
   have hend : ‖negPart (D.chart r hr).hk (γ (-S))‖ ≤ t' := by
@@ -797,7 +797,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
       nlinarith only [h1, h2, h3, h5]
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) ht'.1.le two_ne_zero).1 h4
   have hcont : ContinuousOn (fun τ => ‖negPart (D.chart r hr).hk (γ τ)‖) (Icc (-S) 0) :=
-    (continuous_norm.comp (ModelField.negPartL (D.chart r hr).hk).continuous).comp_continuousOn
+    (continuous_norm.comp (Strip.Foundations.negPartL (D.chart r hr).hk).continuous).comp_continuousOn
       (HasDerivAt.continuousOn hγ)
   have hstart : ‖negPart (D.chart r hr).hk (γ 0)‖ = t := by rw [hγ0, hneg_y, hnorm_te]
   obtain ⟨σ, hσ, hσeq⟩ := intermediate_value_Icc (by linarith : -S ≤ 0) hcont
@@ -809,24 +809,24 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
     change (D.chart r hr).χ.symm (D.flow σ x) = _
     rw [hτeq]
     refine (D.chart r hr).χ.left_inv ((D.chart r hr).hsrc _ ?_)
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart r hr).hk (recombine (D.chart r hr).hk (τ • e) 0)
-    rw [Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, he,
+    rw [Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine, norm_zero, norm_smul, he,
       mul_one, Real.norm_eq_abs, abs_of_pos hτ.1] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk (τ • e) 0) ≤ t :=
       MorseNormalChart.morseNorm_le_of_sq_le ht.le (by nlinarith only [h1, hτ.1, hτ.2])
     exact (h2.trans htr.le).trans (D.hrm r hr).2
   have hττ : τ = t' := by
     simp only at hσeq
-    rw [hγσ, Morse.CellAttachment.negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
+    rw [hγσ, Attachment.ModelCell.negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
       abs_of_pos hτ.1] at hσeq
     exact hσeq
   rw [neg_neg, hτeq, hττ]
 
 end Backward
 
-end CrossField
+
 
 end
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.Morse.Cancellation.Crossing

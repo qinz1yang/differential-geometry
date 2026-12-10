@@ -45,7 +45,7 @@ theorem eulerChar_puncturedEuclidean (n : ℕ) :
     (puncturedSpaceSphereHomotopyEquiv _)).trans (eulerChar_euclideanSphere k n)
 
 theorem finiteHomologyType_localEuclidean (n : ℕ) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of (EuclideanSpace ℝ (Fin n)))
         ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) (ModuleCat.of k k)) := by
   apply finiteHomologyType_relativeChainComplex
@@ -73,7 +73,7 @@ theorem relativeEulerChar_localEuclidean (n : ℕ) :
     ring
 
 theorem finiteHomologyType_localEuclidean_at (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of (EuclideanSpace ℝ (Fin n)))
         ({p}ᶜ : Set (EuclideanSpace ℝ (Fin n))) (ModuleCat.of k k)) := by
   let e := (Homeomorph.subRight p).toOpenPartialHomeomorph

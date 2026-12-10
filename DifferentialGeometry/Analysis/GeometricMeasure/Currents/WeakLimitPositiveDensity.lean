@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open MeasureTheory Filter Set Metric
 open scoped ENNReal NNReal _root_.Topology
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 theorem monotone_helly_selection : ∀ (F : ℕ → ℝ → ℝ) (C : ℝ), (∀ j, Monotone (F j)) → (∀ j t, |F j t| ≤ C) → ∃ (ψ : ℕ → ℕ) (E : Set ℝ), StrictMono ψ ∧ E.Countable ∧ ∀ s ∉ E, ∀ ε : ℝ, 0 < ε → ∃ a b : ℝ, a < s ∧ s < b ∧ ∀ᶠ j in atTop, F (ψ j) b - F (ψ j) a < ε := by
   intro F C hmono hbound
   have hK : IsCompact (univ.pi fun _ : ℚ => Icc (-C) C) := isCompact_univ_pi fun _ => isCompact_Icc

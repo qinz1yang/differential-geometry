@@ -11,7 +11,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 variable {Y ι C : Type*} [TopologicalSpace Y] [Fintype ι] [TopologicalSpace C] [T2Space C]
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]

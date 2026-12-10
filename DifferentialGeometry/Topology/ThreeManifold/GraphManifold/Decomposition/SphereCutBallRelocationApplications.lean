@@ -46,8 +46,8 @@ theorem range_relativeSphereCap_subset_interior {C Q : CompactCarrier.{u}}
   exact Set.disjoint_left.mp (B.cross_disjoint k i) h2 (heq ▸ h1)
 
 theorem SphereCutCapped.exists_capRelocation {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ}
-    {E : BoundaryTori W n} (X : SphereCutCapped W S E) [ConnectedSpace X.Q.Carrier]
-    (R : RawGraphPresentation X.Q) (i : Fin X.B.sphereCount) :
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (X : SphereCutCapped W S E) [ConnectedSpace X.Q.Carrier]
+    (R : Geometrization.GraphPresentation.RawGraphPresentation X.Q) (i : Fin X.B.sphereCount) :
     ∃ Ψ : ℝ → (X.Q.Carrier ≃ₘ⟮X.Q.model, X.Q.model⟯ X.Q.Carrier),
       (∀ x, Ψ 0 x = x) ∧ (∀ t, ∀ x ∈ X.Q.model.boundary X.Q.Carrier, Ψ t x = x) ∧
       ∃ (j : Fin R.components.count) (b : (R.fibration j).base.Carrier),

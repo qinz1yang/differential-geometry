@@ -21,7 +21,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 theorem dirichletForm_comparison_le
     {X : Type*} [MeasurableSpace X] {μ ν : MeasureTheory.Measure X} {C : ℝ≥0∞}
@@ -103,7 +103,7 @@ theorem dirichletForm_comparison
       (lt_trans hδ_half (by norm_num)) hδ_nn hD0 hFint hDintμ hDintν hFD,
     dirichletForm_comparison_ge hC0 hCtop hνμ hδ_half hδ_nn hD0 hFint hDintμ hDF⟩
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 end
 end
 
@@ -113,7 +113,7 @@ noncomputable section
 
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 theorem h1_coercive_of_metric_perturbation
     {V : Type*} [SeminormedAddCommGroup V]
@@ -139,13 +139,13 @@ theorem h1_coercive_of_metric_perturbation
   rw [hnorm S]
   nlinarith only [hmasspart, hformpart]
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 end
 end
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
   tensorInnerPointwise_symm)
 open DifferentialGeometry.Analysis.Sobolev
@@ -158,18 +158,18 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.TensorField
 open scoped ENNReal Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -184,7 +184,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev harmonicMapFlowState (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ) :
-    Set (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+    Set (DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
       (I := I) (M := M) g₀ 0 1 ((a : ℝ) + 2)) :=
   lowerStateRS (I := I) (M := M) g₀ 0 1 a R
 
@@ -204,8 +204,8 @@ theorem harmonicMapFlowUnknown_add
   simp only [harmonicMapFlowUnknown, unitEvalSection_apply, SmoothCcTensor.toSection_add,
     ContMDiffSection.coe_add, Pi.add_apply]
   change inverseMetricSharpFib (I := I) g₀ x
-      ((S.toSection x) (unitZeroSec (I := I) (M := M) x) +
-        (T.toSection x) (unitZeroSec (I := I) (M := M) x)) =
+      ((S.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
+        (T.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) =
     _
   rw [map_add]
 
@@ -219,7 +219,7 @@ theorem harmonicMapFlowUnknown_smul
   simp only [harmonicMapFlowUnknown, unitEvalSection_apply, SmoothCcTensor.toSection_smul,
     ContMDiffSection.coe_smul, Pi.smul_apply]
   change inverseMetricSharpFib (I := I) g₀ x
-      (c • (S.toSection x) (unitZeroSec (I := I) (M := M) x)) = _
+      (c • (S.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) = _
   rw [map_smul]
 
 noncomputable def harmonicMapFlowUnknownLinearMap
@@ -260,8 +260,8 @@ noncomputable def harmonicMapFlowPrincipal
     ∀ x : M, TangentSpace I x := fun x =>
   inverseMetricSharpFib (I := I) g₀ x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
-      connLaplacianMixed (I := I) (M := M) g₀ 0 1 S.toSection x)
-      (unitZeroSec (I := I) (M := M) x))
+      DifferentialGeometry.Geometry.Connection.Laplacian.connLaplacianMixed (I := I) (M := M) g₀ 0 1 S.toSection x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -270,8 +270,8 @@ theorem harmonicMapFlowPrincipal_eq
     harmonicMapFlowPrincipal (I := I) g₀ S x =
       connLaplacianVector (I := I) g₀ (harmonicMapFlowUnknown (I := I) g₀ S) x := by
   change inverseMetricSharpFib (I := I) g₀ x
-      ((connLaplacianMixed (I := I) (M := M) g₀ 0 1 S.toSection x)
-        (unitZeroSec (I := I) (M := M) x)) =
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.connLaplacianMixed (I := I) (M := M) g₀ 0 1 S.toSection x)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) =
     connLaplacianVector (I := I) g₀
       (fun y => inverseMetricSharpFib (I := I) g₀ y
         (unitEvalSection (I := I) (M := M) g₀ 1 S y)) x
@@ -280,15 +280,15 @@ theorem harmonicMapFlowPrincipal_eq
 noncomputable def harmonicMapFlowDiff
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     SmoothCcTensor q 0 2 :=
-  operatorFieldApply (I := I) (M := M) q 2 2
-    (endoSlotZeroCcTensor (I := I) (M := M) q 1
+  OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 2
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 1
       (metricComparisonDifferenceEndomorphismField (I := I) q h))
-    (covGrad (I := I) (M := M) q 0 1 S)
+    (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S)
 
 noncomputable def harmonicMapFlowFlux
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     SmoothCcTensor q 0 2 :=
-  covGrad (I := I) (M := M) q 0 1 S + harmonicMapFlowDiff (I := I) (M := M) q h S
+  CovariantGradient.covGrad (I := I) (M := M) q 0 1 S + harmonicMapFlowDiff (I := I) (M := M) q h S
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -300,21 +300,21 @@ theorem harmonicMapFlowFlux_apply
           (harmonicMapFlowFlux (I := I) (M := M) q h S) x) m =
       Tensor0SSpace.toModel
         (unitEvalSection (I := I) (M := M) q 2
-          (covGrad (I := I) (M := M) q 0 1 S) x)
+          (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S) x)
         (Function.update m 0
           (metricComparisonEndomorphism (I := I) q h x (m 0))) := by
   let D : Tensor0SSpace 2 I x :=
     unitEvalSection (I := I) (M := M) q 2
-      (covGrad (I := I) (M := M) q 0 1 S) x
+      (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S) x
   have hflux :
       unitEvalSection (I := I) (M := M) q 2
           (harmonicMapFlowFlux (I := I) (M := M) q h S) x =
-        D + slotInsertEndoFib (I := I) (M := M) 2 0 x
-          (metricComparisonDifferenceEndomorphism (I := I) q h x) D := by
+        D + SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 0 x
+          (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x) D := by
     rw [harmonicMapFlowFlux, harmonicMapFlowDiff, unitEvalSection_apply, SmoothCcTensor.toSection_add,
       ContMDiffSection.coe_add, Pi.add_apply, add_apply]
-    rw [operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-      slotInsertEndoCc_toSection]
+    rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+      Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection]
     rfl
   rw [hflux, Tensor0SSpace.toModel_add,
     add_apply, slotInsertEndoFib_apply_eval]
@@ -322,14 +322,14 @@ theorem harmonicMapFlowFlux_apply
       Tensor0SSpace.toModel D
         (Function.update m 0
           (tangentLinearMapToModel
-            (metricComparisonDifferenceEndomorphism (I := I) q h x) (m 0))) =
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x) (m 0))) =
     Tensor0SSpace.toModel D
       (Function.update m 0
         (tangentLinearMapToModel (metricComparisonEndomorphism (I := I) q h x) (m 0)))
   have hmodel :
       tangentLinearMapToModel (metricComparisonEndomorphism (I := I) q h x) (m 0) =
         tangentLinearMapToModel
-            (metricComparisonDifferenceEndomorphism (I := I) q h x) (m 0) + m 0 := by
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x) (m 0) + m 0 := by
     simpa only [tangentLinearMapToModel_apply, map_add,
       ContinuousLinearEquiv.apply_symm_apply] using
         congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x)
@@ -343,8 +343,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
 omit [I.Boundaryless] in
 private theorem harmonicMapFlowSlot_self_app
     (q : SmoothRiemannianMetric I M) (W : SmoothCcTensor q 0 2) :
-    operatorFieldApply (I := I) (M := M) q 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) q 1
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 1
           (metricComparisonEndomorphismField (I := I) (M := M) q q)) W =
       W := by
   apply SmoothCcTensor.ext
@@ -355,11 +355,11 @@ private theorem harmonicMapFlowSlot_self_app
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-    slotInsertEndoCc_toSection, slotInsertEndoFib_apply_eval,
+  rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, slotInsertEndoFib_apply_eval,
     metricComparisonEndomorphismField_apply]
   rw [tangentLinearMapToModel_apply, metricComparisonEndomorphism_apply,
-    inverseMetricSharpFib_g0FlatCLM, ContinuousLinearEquiv.apply_symm_apply,
+    DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM, ContinuousLinearEquiv.apply_symm_apply,
     Function.update_eq_self]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -367,12 +367,12 @@ omit [I.Boundaryless] in
 theorem harmonicMapFlowFlux_eq_operatorFieldApply
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     harmonicMapFlowFlux (I := I) (M := M) q h S =
-      operatorFieldApply (I := I) (M := M) q 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) q 1
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 1
           (metricComparisonEndomorphismField (I := I) (M := M) q h))
-        (covGrad (I := I) (M := M) q 0 1 S) := by
-  rw [harmonicMapFlowFlux, harmonicMapFlowDiff, CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) q h,
-    slotInsertEndoCc_add_local (I := I) (M := M) q 1, operatorFieldApplication_add_left,
+        (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S) := by
+  rw [harmonicMapFlowFlux, harmonicMapFlowDiff, Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) q h,
+    slotInsertEndoCc_add_local (I := I) (M := M) q 1, OperatorField.Basic.Spectral.operatorFieldApplication_add_left,
     harmonicMapFlowSlot_self_app]
   abel
 
@@ -381,7 +381,7 @@ omit [I.Boundaryless] in
 theorem harmonicMapFlowFlux_self
     (q : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     harmonicMapFlowFlux (I := I) (M := M) q q S =
-      covGrad (I := I) (M := M) q 0 1 S := by
+      CovariantGradient.covGrad (I := I) (M := M) q 0 1 S := by
   rw [harmonicMapFlowFlux_eq_operatorFieldApply, harmonicMapFlowSlot_self_app]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -392,7 +392,7 @@ theorem harmonicMapFlowDiff_add
       harmonicMapFlowDiff (I := I) (M := M) q h S +
         harmonicMapFlowDiff (I := I) (M := M) q h T := by
   unfold harmonicMapFlowDiff
-  rw [covGrad_add, operatorFieldApplication_add_right]
+  rw [CovariantGradient.covGrad_add, OperatorField.Basic.Spectral.operatorFieldApplication_add_right]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -401,7 +401,7 @@ theorem harmonicMapFlowDiff_smul
     harmonicMapFlowDiff (I := I) (M := M) q h (c • S) =
       c • harmonicMapFlowDiff (I := I) (M := M) q h S := by
   unfold harmonicMapFlowDiff
-  rw [covGrad_smul, operatorFieldApplication_smul_right]
+  rw [CovariantGradient.covGrad_smul, OperatorField.Basic.Spectral.operatorFieldApplication_smul_right]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -411,7 +411,7 @@ theorem harmonicMapFlowFlux_add
       harmonicMapFlowFlux (I := I) (M := M) q h S +
         harmonicMapFlowFlux (I := I) (M := M) q h T := by
   unfold harmonicMapFlowFlux
-  rw [covGrad_add, harmonicMapFlowDiff_add]
+  rw [CovariantGradient.covGrad_add, harmonicMapFlowDiff_add]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -421,7 +421,7 @@ theorem harmonicMapFlowFlux_smul
     harmonicMapFlowFlux (I := I) (M := M) q h (c • S) =
       c • harmonicMapFlowFlux (I := I) (M := M) q h S := by
   unfold harmonicMapFlowFlux
-  rw [covGrad_smul, harmonicMapFlowDiff_smul, smul_add]
+  rw [CovariantGradient.covGrad_smul, harmonicMapFlowDiff_smul, smul_add]
 
 noncomputable def harmonicMapFlowMass
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) : ℝ :=
@@ -432,7 +432,7 @@ noncomputable def harmonicMapFlowWeakForm
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) : ℝ :=
   ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
       ((harmonicMapFlowFlux (I := I) (M := M) q h S).toFun x)
-      ((covGrad (I := I) (M := M) q 0 1 T).toFun x)
+      ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x)
     ∂(riemannianVolumeMeasure (I := I) (M := M) h)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -441,12 +441,12 @@ theorem harmonicMapFlowMass_time_continuousOn
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (S T : SmoothCcTensor q 0 1) :
     ContinuousOn (fun t => harmonicMapFlowMass (I := I) (M := M) q (g t) S T) K := by
   unfold harmonicMapFlowMass
-  apply integral_family_cont (I := I) (M := M) hK hcont
+  apply Integration.Measure.Family.integral_family_cont (I := I) (M := M) hK hcont
   exact
     (SmoothCcTensor.continuous_inner_cross (I := I) (M := M) S T).continuousOn.comp
       continuousOn_snd (fun _ _ => Set.mem_univ _)
@@ -454,7 +454,7 @@ theorem harmonicMapFlowMass_time_continuousOn
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private theorem functionRegularAt_const_time
     (f : M → ℝ) (hf : Continuous f) :
-    FunctionRegularAt (fun _ : ℝ => f) := by
+    Integration.Measure.Family.FunctionRegularAt (fun _ : ℝ => f) := by
   refine
     { hasDerivAt_time := ?_
       continuous_joint := hf.comp continuous_snd
@@ -476,11 +476,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 theorem harmonicMapFlowMass_hasDerivAt
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) (t₀ : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g)
+    (hg : Integration.Measure.Family.MetricFamilyRegularAt (I := I) g)
     (S T : SmoothCcTensor q 0 1) :
     HasDerivAt
       (fun t => harmonicMapFlowMass (I := I) (M := M) q (g t) S T)
-      (∫ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := I) g t₀ x *
+      (∫ x, (1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := I) g t₀ x *
           tensorInnerPointwise (I := I) (M := M) q 0 1 x
             (S.toFun x) (T.toFun x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) (g t₀))) t₀ := by
@@ -488,12 +488,12 @@ theorem harmonicMapFlowMass_hasDerivAt
     tensorInnerPointwise (I := I) (M := M) q 0 1 x (S.toFun x) (T.toFun x)
   have hf : Continuous f :=
     SmoothCcTensor.continuous_inner_cross (I := I) (M := M) S T
-  have hreg : FunctionRegularAt (fun _ : ℝ => f) :=
+  have hreg : Integration.Measure.Family.FunctionRegularAt (fun _ : ℝ => f) :=
     functionRegularAt_const_time f hf
-  have hvar := volume_variation_formula (I := I) (M := M) (t₀ := t₀) hg hreg
+  have hvar := Integration.Measure.Family.volume_variation_formula (I := I) (M := M) (t₀ := t₀) hg hreg
   have hderiv : ∀ x : M, deriv (fun _ : ℝ => f x) t₀ = 0 := fun x =>
     (hasDerivAt_const (x := t₀) (c := f x)).deriv
-  simpa only [harmonicMapFlowMass, f, riemannianMeasureFamily_def, hderiv, zero_add] using hvar
+  simpa only [harmonicMapFlowMass, f, Integration.Measure.Family.riemannianMeasureFamily_def, hderiv, zero_add] using hvar
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
@@ -579,10 +579,10 @@ theorem harmonicMapFlowWeak_add_left
   exact MeasureTheory.integral_add
     (hmf_inner_int (I := I) (M := M) q h
       (harmonicMapFlowFlux (I := I) (M := M) q h S₁)
-      (covGrad (I := I) (M := M) q 0 1 T))
+      (CovariantGradient.covGrad (I := I) (M := M) q 0 1 T))
     (hmf_inner_int (I := I) (M := M) q h
       (harmonicMapFlowFlux (I := I) (M := M) q h S₂)
-      (covGrad (I := I) (M := M) q 0 1 T))
+      (CovariantGradient.covGrad (I := I) (M := M) q 0 1 T))
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -601,32 +601,32 @@ private theorem harmonicMapFlowDiff_pair_symm
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) (x : M) :
     tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 T).toFun x) =
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x) =
       tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h T).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   obtain ⟨e, bse, hbse, horth⟩ :=
-    exists_orthoFrame_basis_E (I := I) (M := M) q x
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.exists_orthoFrame_basis_E (I := I) (M := M) q x
   have hfield :
       metricComparisonDifferenceEndomorphismField (I := I) q h x =
-        metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
-  have hslot := tensorInnerPointwise_slotΛ_self_adjoint
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
+  have hslot := DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.tensorInnerPointwise_slotΛ_self_adjoint
     (I := I) (M := M) q 1 x
-    (metricComparisonDifferenceEndomorphism (I := I) q h x)
-    (metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) q h x)
-    ((covGrad (I := I) (M := M) q 0 1 S).toSection x)
-    ((covGrad (I := I) (M := M) q 0 1 T).toSection x)
+    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x)
+    (DifferentialGeometry.Geometry.Metric.metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) q h x)
+    ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toSection x)
+    ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toSection x)
     e bse hbse horth
   calc
     tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 T).toFun x) =
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x) =
       tensorInnerPointwise (I := I) (M := M) q 0 2 x
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
         ((harmonicMapFlowDiff (I := I) (M := M) q h T).toFun x) := by
           simpa only [SmoothCcTensor.toFun_apply, harmonicMapFlowDiff,
-            operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-            slotInsertEndoCc_toSection, hfield,
+            OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+            Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, hfield,
             TensorRSSpace.ofCLM] using hslot
     _ = _ := tensorInnerPointwise_symm (I := I) (M := M) q 0 2 x _ _
 
@@ -642,8 +642,8 @@ theorem harmonicMapFlowWeak_symm
     tensorInnerPointwise_add_left]
   rw [
     tensorInnerPointwise_symm (I := I) (M := M) q 0 2 x
-      ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
-      ((covGrad (I := I) (M := M) q 0 1 T).toFun x),
+      ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
+      ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x),
     harmonicMapFlowDiff_pair_symm]
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -668,12 +668,12 @@ theorem harmonicMapFlowWeakForm_eq
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowWeakForm (I := I) (M := M) q h S T =
       ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((covGrad (I := I) (M := M) q 0 1 S +
-            operatorFieldApply (I := I) (M := M) q 2 2
-              (endoSlotZeroCcTensor (I := I) (M := M) q 1
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S +
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 2
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 1
                 (metricComparisonDifferenceEndomorphismField (I := I) q h))
-              (covGrad (I := I) (M := M) q 0 1 S)).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 T).toFun x)
+              (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S)).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) h) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -682,11 +682,11 @@ theorem harmonicMapFlowWeakForm_eq_operatorFieldApply
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowWeakForm (I := I) (M := M) q h S T =
       ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((operatorFieldApply (I := I) (M := M) q 2 2
-            (endoSlotZeroCcTensor (I := I) (M := M) q 1
+          ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 2
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 1
               (metricComparisonEndomorphismField (I := I) (M := M) q h))
-            (covGrad (I := I) (M := M) q 0 1 S)).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 T).toFun x)
+            (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S)).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) h) := by
   rw [harmonicMapFlowWeakForm, harmonicMapFlowFlux_eq_operatorFieldApply]
 
@@ -695,9 +695,9 @@ omit [I.Boundaryless] in
 theorem harmonicMapFlowWeakForm_self
     (q : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowWeakForm (I := I) (M := M) q q S T =
-      tensorL2Inner (I := I) (M := M) q 0 2
-        (covGrad (I := I) (M := M) q 0 1 S).toFun
-        (covGrad (I := I) (M := M) q 0 1 T).toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 2
+        (CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun
+        (CovariantGradient.covGrad (I := I) (M := M) q 0 1 T).toFun := by
   rw [harmonicMapFlowWeakForm, harmonicMapFlowFlux_self]
   rfl
 
@@ -706,7 +706,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
 theorem harmonicMapFlowMass_self
     (q : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowMass (I := I) (M := M) q q S T =
-      tensorL2Inner (I := I) (M := M) q 0 1 S.toFun T.toFun := rfl
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 S.toFun T.toFun := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowH1_self
@@ -745,24 +745,24 @@ private theorem harmonicMapFlowDiff_self_le
     (S : SmoothCcTensor q 0 1) (x : M) :
     tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
       (δ / (1 - δ)) *
         tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   have hfield :
       metricComparisonDifferenceEndomorphismField (I := I) q h x =
-        metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
   rw [tensorInnerPointwise_symm (I := I) (M := M) q 0 2 x
     ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-    ((covGrad (I := I) (M := M) q 0 1 S).toFun x)]
+    ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)]
   simpa only [SmoothCcTensor.toFun_apply, harmonicMapFlowDiff,
-    operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-    slotInsertEndoCc_toSection, hfield,
-    TensorRSSpace.ofCLM, gInvDiffSlotApplied] using
-    (tensorInnerPointwise_gInvDiffSlot_le (I := I) (M := M)
+    OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, hfield,
+    TensorRSSpace.ofCLM, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied] using
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.tensorInnerPointwise_gInvDiffSlot_le (I := I) (M := M)
       q h k htie hδ_lt hδ_nn hδ 1 x
-      ((covGrad (I := I) (M := M) q 0 1 S).toSection x))
+      ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toSection x))
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -776,39 +776,39 @@ private theorem harmonicMapFlowNegDiff_self_le
     (S : SmoothCcTensor q 0 1) (x : M) :
     -tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
       (δ / (1 - δ)) *
         tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   have hfield :
       metricComparisonDifferenceEndomorphismField (I := I) q h x =
-        metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
-  have hneg := negDiffSlot_point_le (I := I) (M := M)
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x := rfl
+  have hneg := DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.negDiffSlot_point_le (I := I) (M := M)
     q h k htie hδ_lt hδ_nn hδ 1 x
-    ((covGrad (I := I) (M := M) q 0 1 S).toSection x)
+    ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toSection x)
   calc
     -tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) =
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) =
       -tensorInnerPointwise (I := I) (M := M) q 0 2 x
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x) :=
       congrArg Neg.neg (tensorInnerPointwise_symm
         (I := I) (M := M) q 0 2 x _ _)
     _ = tensorInnerPointwise (I := I) (M := M) q 0 2 x
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
         (-((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)) := by
       have hsmul := tensorInnerPointwise_smul_right
         (I := I) (M := M) q 0 2 x (-1)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
         ((harmonicMapFlowDiff (I := I) (M := M) q h S).toFun x)
       simpa only [neg_one_smul, neg_one_mul] using hsmul.symm
     _ ≤ _ := by
       simpa only [SmoothCcTensor.toFun_apply, harmonicMapFlowDiff,
-        operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-        slotInsertEndoCc_toSection, hfield,
-        TensorRSSpace.ofCLM, gInvDiffSlotApplied] using hneg
+        OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+        Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, hfield,
+        TensorRSSpace.ofCLM, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied] using hneg
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -822,11 +822,11 @@ theorem harmonicMapFlowFlux_diag_le
     (S : SmoothCcTensor q 0 1) (x : M) :
     tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowFlux (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
       (1 + δ / (1 - δ)) *
         tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   rw [harmonicMapFlowFlux, SmoothCcTensor.toFun_add, Pi.add_apply,
     tensorInnerPointwise_add_left]
   linarith only [harmonicMapFlowDiff_self_le (I := I) (M := M)
@@ -844,11 +844,11 @@ theorem harmonicMapFlowFlux_diag_ge
     (S : SmoothCcTensor q 0 1) (x : M) :
     (1 - δ / (1 - δ)) *
         tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x)
-          ((covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x)
+          ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) ≤
       tensorInnerPointwise (I := I) (M := M) q 0 2 x
         ((harmonicMapFlowFlux (I := I) (M := M) q h S).toFun x)
-        ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
+        ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   rw [harmonicMapFlowFlux, SmoothCcTensor.toFun_add, Pi.add_apply,
     tensorInnerPointwise_add_left]
   linarith only [harmonicMapFlowNegDiff_self_le (I := I) (M := M)
@@ -883,7 +883,7 @@ theorem harmonicMapFlowWeak_nonneg
   refine MeasureTheory.integral_nonneg (fun x => ?_)
   exact (mul_nonneg hκ
     (tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x
-      ((covGrad (I := I) (M := M) q 0 1 S).toFun x))).trans
+      ((CovariantGradient.covGrad (I := I) (M := M) q 0 1 S).toFun x))).trans
     (harmonicMapFlowFlux_diag_ge (I := I) (M := M)
       q h k htie hδ_lt hδ_nn hδ S x)
 
@@ -931,11 +931,11 @@ theorem harmonicMapFlowForm_self_le
     harmonicMapFlowWeakForm (I := I) (M := M) q h S S ≤
       C.toReal * (1 + δ / (1 - δ)) *
         harmonicMapFlowWeakForm (I := I) (M := M) q q S S := by
-  let D := covGrad (I := I) (M := M) q 0 1 S
+  let D := CovariantGradient.covGrad (I := I) (M := M) q 0 1 S
   have hD0 : ∀ x : M, 0 ≤ tensorInnerPointwise (I := I) (M := M) q 0 2 x
       (D.toFun x) (D.toFun x) :=
     fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x)
-  have hmain := DifferentialGeometry.Analysis.Sobolev.dirichletForm_comparison_le
+  have hmain := DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.dirichletForm_comparison_le
     (X := M)
     (μ := riemannianVolumeMeasure (I := I) (M := M) h)
     (ν := riemannianVolumeMeasure (I := I) (M := M) q)
@@ -952,7 +952,7 @@ theorem harmonicMapFlowForm_self_le
     (fun x => harmonicMapFlowFlux_diag_le (I := I) (M := M)
       q h k htie hδ_lt hδ_nn hδ S x)
   rw [harmonicMapFlowWeakForm_self]
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   simpa only [harmonicMapFlowWeakForm] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -970,12 +970,12 @@ theorem harmonicMapFlowForm_self_rev
     (S : SmoothCcTensor q 0 1) :
     (1 - δ / (1 - δ)) * harmonicMapFlowWeakForm (I := I) (M := M) q q S S ≤
       C.toReal * harmonicMapFlowWeakForm (I := I) (M := M) q h S S := by
-  let D := covGrad (I := I) (M := M) q 0 1 S
+  let D := CovariantGradient.covGrad (I := I) (M := M) q 0 1 S
   have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
   have hD0 : ∀ x : M, 0 ≤ tensorInnerPointwise (I := I) (M := M) q 0 2 x
       (D.toFun x) (D.toFun x) :=
     fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x)
-  have hmain := DifferentialGeometry.Analysis.Sobolev.dirichletForm_comparison_ge
+  have hmain := DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.dirichletForm_comparison_ge
     (X := M)
     (μ := riemannianVolumeMeasure (I := I) (M := M) h)
     (ν := riemannianVolumeMeasure (I := I) (M := M) q)
@@ -991,7 +991,7 @@ theorem harmonicMapFlowForm_self_rev
     (fun x => harmonicMapFlowFlux_diag_ge (I := I) (M := M)
       q h k htie hδ_lt hδ_nn hδ S x)
   rw [harmonicMapFlowWeakForm_self]
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   simpa only [harmonicMapFlowWeakForm] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -1001,7 +1001,7 @@ theorem harmonicMapFlowVolumeEquiv
     (h : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hcb : c < b)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (h p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (h p.1) x₀ p.2 i j)
       (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧ ∀ t ∈ Icc a c,
       riemannianVolumeMeasure (I := I) (M := M) (h t) ≤
@@ -1157,7 +1157,7 @@ theorem harmonicMapFlowMassH1_diag_le
       harmonicMapFlowMass_self_le (I := I) (M := M) q h C hC0 hCtop hvol S.toCcTensor
     _ = C.toReal * ‖S.toCcTensor‖ ^ 2 := by
       rw [harmonicMapFlowMass_self,
-        ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)]
+        ← H1Compl.norm_sq_eq_inner_self (I := I) (M := M)]
     _ ≤ C.toReal * ‖S‖ ^ 2 :=
       mul_le_mul_of_nonneg_left
         (SmoothCcTensorH1.l2NormSq_le_h1NormSq (I := I) (M := M) S)
@@ -1206,7 +1206,7 @@ theorem harmonicMapFlowH1_coercive
     (1 - δ / (1 - δ)) * ‖S‖ ^ 2 ≤
       C.toReal * (harmonicMapFlowMassH1 (I := I) (M := M) q h S S +
         harmonicMapFlowFormH1 (I := I) (M := M) q h S S) := by
-  exact DifferentialGeometry.Analysis.Sobolev.h1_coercive_of_metric_perturbation
+  exact DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.h1_coercive_of_metric_perturbation
     (V := SmoothCcTensorH1 q 0 1) C
     (mass := fun S => harmonicMapFlowMass (I := I) (M := M)
       q q S.toCcTensor S.toCcTensor)
@@ -1373,8 +1373,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 omit [I.Boundaryless] in
 private lemma hmf_dense
     (q : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToTensorH1Compl (I := I) (M := M) q 0 1) :=
-  denseRange_smoothToTensorH1Compl (I := I) (M := M) q 0 1
+    DenseRange (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1) :=
+  Tensor.Spectrum.denseRange_smoothToTensorH1Compl (I := I) (M := M) q 0 1
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
@@ -1382,12 +1382,12 @@ omit [I.Boundaryless] in
 private lemma hmf_inducing
     (q : SmoothRiemannianMetric I M) :
     IsUniformInducing
-      (smoothToTensorH1Compl (I := I) (M := M) q 0 1) := by
+      (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1) := by
   change IsUniformInducing
     (UniformSpace.Completion.toComplL :
-      SmoothCcTensorH1 q 0 1 →L[ℝ] TensorH1Compl q 0 1)
+      SmoothCcTensorH1 q 0 1 →L[ℝ] H1Compl.TensorH1Compl q 0 1)
   rw [show (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 q 0 1 → TensorH1Compl q 0 1) =
+        SmoothCcTensorH1 q 0 1 → H1Compl.TensorH1Compl q 0 1) =
       ((↑) : SmoothCcTensorH1 q 0 1 →
         UniformSpace.Completion (SmoothCcTensorH1 q 0 1)) from
       UniformSpace.Completion.coe_toComplL]
@@ -1412,13 +1412,13 @@ noncomputable def harmonicMapFlowExtend
     (q : SmoothRiemannianMetric I M)
     (F : SmoothCcTensorH1 q 0 1 →L[ℝ]
       SmoothCcTensorH1 q 0 1 →L[ℝ] ℝ) :
-    TensorH1Compl q 0 1 →L[ℝ] TensorH1Compl q 0 1 →L[ℝ] ℝ :=
+    H1Compl.TensorH1Compl q 0 1 →L[ℝ] H1Compl.TensorH1Compl q 0 1 →L[ℝ] ℝ :=
   ContinuousLinearMap.flip
     (ContinuousLinearMap.extend
       (ContinuousLinearMap.flip
         (ContinuousLinearMap.extend F
-          (smoothToTensorH1Compl (I := I) (M := M) q 0 1)))
-      (smoothToTensorH1Compl (I := I) (M := M) q 0 1))
+          (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1)))
+      (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
@@ -1429,8 +1429,8 @@ private theorem harmonicMapFlowExtend_coe
       SmoothCcTensorH1 q 0 1 →L[ℝ] ℝ)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowExtend (I := I) (M := M) q F
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) = F S T := by
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) = F S T := by
   have hd := hmf_dense (I := I) (M := M) q
   have hi := hmf_inducing (I := I) (M := M) q
   unfold harmonicMapFlowExtend
@@ -1438,12 +1438,12 @@ private theorem harmonicMapFlowExtend_coe
   rw [ContinuousLinearMap.extend_eq
     (ContinuousLinearMap.flip
       (ContinuousLinearMap.extend F
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1)))
-    (e := smoothToTensorH1Compl (I := I) (M := M) q 0 1)
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1)))
+    (e := H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1)
     hd hi T]
   rw [ContinuousLinearMap.flip_apply]
   exact congrArg (fun G => G T) (ContinuousLinearMap.extend_eq F
-    (e := smoothToTensorH1Compl (I := I) (M := M) q 0 1)
+    (e := H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1)
     hd hi S)
 
 noncomputable def harmonicMapFlowMassCompl
@@ -1451,7 +1451,7 @@ noncomputable def harmonicMapFlowMassCompl
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : riemannianVolumeMeasure (I := I) (M := M) h ≤
       C • riemannianVolumeMeasure (I := I) (M := M) q) :
-    TensorH1Compl q 0 1 →L[ℝ] TensorH1Compl q 0 1 →L[ℝ] ℝ :=
+    H1Compl.TensorH1Compl q 0 1 →L[ℝ] H1Compl.TensorH1Compl q 0 1 →L[ℝ] ℝ :=
   harmonicMapFlowExtend (I := I) (M := M) q
     (harmonicMapFlowMassSmooth (I := I) (M := M) q h C hC0 hCtop hvol)
 
@@ -1463,8 +1463,8 @@ theorem harmonicMapFlowMassCompl_coe
       C • riemannianVolumeMeasure (I := I) (M := M) q)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) =
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) =
       harmonicMapFlowMassH1 (I := I) (M := M) q h S T := by
   rw [harmonicMapFlowMassCompl, harmonicMapFlowExtend_coe, harmonicMapFlowMassSm_apply]
 
@@ -1478,7 +1478,7 @@ noncomputable def harmonicMapFlowFormCompl
       h.inner y v w = q.inner y v w + k y v w)
     {δ : ℝ} (hδ_half : δ < 1 / 2) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) q k δ) :
-    TensorH1Compl q 0 1 →L[ℝ] TensorH1Compl q 0 1 →L[ℝ] ℝ :=
+    H1Compl.TensorH1Compl q 0 1 →L[ℝ] H1Compl.TensorH1Compl q 0 1 →L[ℝ] ℝ :=
   harmonicMapFlowExtend (I := I) (M := M) q
     (harmonicMapFlowFormSmooth (I := I) (M := M) q h C hC0 hCtop hvol
       k htie hδ_half hδ_nn hδ)
@@ -1497,8 +1497,8 @@ theorem harmonicMapFlowFormCompl_coe
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormCompl (I := I) (M := M) q h C hC0 hCtop hvol
         k htie hδ_half hδ_nn hδ
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
-        (smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) =
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) =
       harmonicMapFlowFormH1 (I := I) (M := M) q h S T := by
   rw [harmonicMapFlowFormCompl, harmonicMapFlowExtend_coe, harmonicMapFlowFormSm_apply]
 
@@ -1515,7 +1515,7 @@ theorem harmonicMapFlowCompl_coercive
       h.inner y v w = q.inner y v w + k y v w)
     {δ : ℝ} (hδ_half : δ < 1 / 2) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) q k δ)
-    (u : TensorH1Compl q 0 1) :
+    (u : H1Compl.TensorH1Compl q 0 1) :
     (1 - δ / (1 - δ)) * ‖u‖ ^ 2 ≤
       C.toReal *
         (harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol.1 u u +
@@ -1524,10 +1524,10 @@ theorem harmonicMapFlowCompl_coercive
   let BM := harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
   let BF := harmonicMapFlowFormCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
     k htie hδ_half hδ_nn hδ
-  let B : TensorH1Compl q 0 1 →L[ℝ] TensorH1Compl q 0 1 →L[ℝ] ℝ :=
+  let B : H1Compl.TensorH1Compl q 0 1 →L[ℝ] H1Compl.TensorH1Compl q 0 1 →L[ℝ] ℝ :=
     C.toReal • (BM + BF)
-  let e : SmoothCcTensorH1 q 0 1 → TensorH1Compl q 0 1 :=
-    fun S => smoothToTensorH1Compl (I := I) (M := M) q 0 1 S
+  let e : SmoothCcTensorH1 q 0 1 → H1Compl.TensorH1Compl q 0 1 :=
+    fun S => H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S
   have hnorm : ∀ S : SmoothCcTensorH1 q 0 1, ‖e S‖ = ‖S‖ := by
     intro S
     simp only [e, smoothToTensorH1Compl_apply, UniformSpace.Completion.norm_coe]
@@ -1537,17 +1537,17 @@ theorem harmonicMapFlowCompl_coercive
     dsimp only [B, BM, BF, e]
     change (1 - δ / (1 - δ)) * ‖S‖ ^ 2 ≤ C.toReal *
       (harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
-          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
-          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S) +
+          (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+          (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S) +
         harmonicMapFlowFormCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
           k htie hδ_half hδ_nn hδ
-          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
-          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S))
+          (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+          (H1Compl.smoothToTensorH1Compl (I := I) (M := M) q 0 1 S))
     rw [harmonicMapFlowMassCompl_coe, harmonicMapFlowFormCompl_coe]
     exact harmonicMapFlowH1_coercive (I := I) (M := M)
       q h C hC0 hCtop hvol.2 k htie hδ_half hδ_nn hδ S
   have hmain := DifferentialGeometry.Analysis.coercive_of_denseRange
-    (X := SmoothCcTensorH1 q 0 1) (H := TensorH1Compl q 0 1)
+    (X := SmoothCcTensorH1 q 0 1) (H := H1Compl.TensorH1Compl q 0 1)
     (e := e) (he := hmf_dense (I := I) (M := M) q)
     (hnorm := hnorm) (B := B)
     (c := 1 - δ / (1 - δ)) hcoer u
@@ -1562,7 +1562,7 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_metric_difference_bound
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a < b)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hga : g a = q) :
     ∃ T : ℝ, ∃ C : ℝ≥0∞, 0 < T ∧ a + T < b ∧ C ≠ 0 ∧ C ≠ ⊤ ∧
@@ -1572,8 +1572,8 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_metric_difference_bound
             riemannianVolumeMeasure (I := I) (M := M) q ≤
               C • riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
           metricCauchySchwarzBound (I := I) (M := M) q
-            (ccTensorBilinSymm (I := I) q
-              (metricDifferenceCcTensor (I := I) (M := M) q (g t))) (1 / 4) := by
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
+              (RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q (g t))) (1 / 4) := by
   obtain ⟨T, hT, hTb, hop⟩ := metricDifference_smallC0
     (I := I) (M := M) (g := g) (q := q) (a := a) (b := b)
       (δ := (1 / 4 : ℝ)) hab hcont hga (by norm_num)
@@ -1593,14 +1593,14 @@ theorem harmonicMapFlowEdge_coercive
           C • riemannianVolumeMeasure (I := I) (M := M) (g t))
     (hop : ∀ t ∈ Icc a (a + T),
       metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q
-          (metricDifferenceCcTensor (I := I) (M := M) q (g t))) (1 / 4))
-    (t : ℝ) (ht : t ∈ Icc a (a + T)) (u : TensorH1Compl q 0 1) :
-    let k := ccTensorBilinSymm (I := I) q
-      (metricDifferenceCcTensor (I := I) (M := M) q (g t))
+        (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
+          (RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q (g t))) (1 / 4))
+    (t : ℝ) (ht : t ∈ Icc a (a + T)) (u : H1Compl.TensorH1Compl q 0 1) :
+    let k := Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
+      (RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q (g t))
     let htie : ∀ (y : M) (v w : TangentSpace I y),
         (g t).inner y v w = q.inner y v w + k y v w := fun y v w => by
-      rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]
+      rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm]
       ring
     (1 - (1 / 4 : ℝ) / (1 - (1 / 4 : ℝ))) * ‖u‖ ^ 2 ≤
       C.toReal *
@@ -1611,9 +1611,9 @@ theorem harmonicMapFlowEdge_coercive
   dsimp only
   apply harmonicMapFlowCompl_coercive (I := I) (M := M)
     q (g t) C hC0 hCtop (hvol t ht)
-    (ccTensorBilinSymm (I := I) q
-      (metricDifferenceCcTensor (I := I) (M := M) q (g t)))
-    (fun y v w => by rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]; ring)
+    (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
+      (RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q (g t)))
+    (fun y v w => by rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm]; ring)
     (δ := (1 / 4 : ℝ)) (by norm_num) (by norm_num) (hop t ht) u
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
-open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
+open Set Function Filter Bundle
 noncomputable section
 namespace DifferentialGeometry.Topology.Manifold.Isotopy
 

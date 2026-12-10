@@ -46,7 +46,7 @@ open scoped Manifold ContDiff ENNReal
 namespace FILL910
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 section Shi
 
@@ -84,7 +84,7 @@ theorem shiLocalUniformBound_recentred_eq (n m : ℕ) {τ s C₀ : ℝ} (hτ : 0
   ring
 
 theorem _root_.DifferentialGeometry.RicciFlow.shi_curvDerivNorm_le_on_ball_of_uniform_curvature_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t τ s C₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (hcarrier : Icc (t - τ * s ^ 2) t ⊆ D.carrier)
     (hregular : Ioo (t - τ * s ^ 2) t ⊆ D.regular)

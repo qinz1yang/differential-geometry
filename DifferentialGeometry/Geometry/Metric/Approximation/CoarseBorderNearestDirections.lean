@@ -26,28 +26,25 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Real Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem exists_coarseBorder_outward_hinge (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
+    (hEnorm : TensorInner.Tangent.IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : τ ≤ 1) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
       |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
@@ -89,7 +86,7 @@ theorem exists_coarseBorder_outward_hinge (g : SmoothRiemannianMetric I M)
   have hxp : dist x p < 30 * Δ := hx
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
   have hR : dist x p + 2 * a + ℓ < 1000 * Δ := by linarith
-  have hmain := Geodesic.one_add_inner_le_of_nearest_direction g hEnorm hk hsec' ha hℓ hR
+  have hmain := Hinge.one_add_inner_le_of_nearest_direction g hEnorm hk hsec' ha hℓ hR
     hv.1 hv.2 hw.1 (by rw [dist_comm]; exact hw.2)
   have hkal : k * (a + ℓ) ≤ 1 := by
     rw [hk_def, div_mul_eq_mul_div, one_mul, div_le_one (by positivity)]
@@ -124,7 +121,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem sqrt_gInner_sub_le_of_sum_bounds {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-    {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {x : M}
+    {g : SmoothRiemannianMetric I M} (hEnorm : TensorInner.Tangent.IsMetricNorm g) {x : M}
     {v v' w : TangentSpace I x} {r : ℝ}
     (hv : g.inner x (v + w) (v + w) ≤ r ^ 2) (hv' : g.inner x (v' + w) (v' + w) ≤ r ^ 2)
     (hr : 0 ≤ r) :
@@ -141,7 +138,7 @@ theorem sqrt_gInner_sub_le_of_sum_bounds {M : Type*} [TopologicalSpace M] [Chart
   linarith
 
 theorem coarseBorder_nearest_directions (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
+    (hEnorm : TensorInner.Tangent.IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
       |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
@@ -201,7 +198,7 @@ theorem coarseBorder_nearest_directions (g : SmoothRiemannianMetric I M)
     nlinarith
 
 theorem coarseBorder_abs_infDist_and_nearest_directions (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
+    (hEnorm : TensorInner.Tangent.IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
       |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
@@ -229,7 +226,7 @@ theorem coarseBorder_abs_infDist_and_nearest_directions (g : SmoothRiemannianMet
       hcover hpA hborder hbordercover hκ hκΔ hsec hx hlo hhi⟩
 
 theorem coarseBorder_nearest_directions_low (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
+    (hEnorm : TensorInner.Tangent.IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
       |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
@@ -289,4 +286,4 @@ theorem coarseBorder_nearest_directions_low (g : SmoothRiemannianMetric I M)
     have hτs : 0 < Real.sqrt τ := Real.sqrt_pos.mpr hτ
     nlinarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

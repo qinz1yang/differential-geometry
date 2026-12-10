@@ -26,10 +26,6 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry

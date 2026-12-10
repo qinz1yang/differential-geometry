@@ -9,10 +9,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,13 +24,13 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
     (A B : TensorRSSpace 0 (s + 1) I x) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n),
       n = Module.finrank ℝ (TangentSpace I x) ∧
-      tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) x
+      PointwiseInner.tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) x
           (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
             (r := 0) (s := s + 1) (x := x) A)
           (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
             (r := 0) (s := s + 1) (x := x) B) =
         ∑ a : Fin n,
-          tensorInnerPointwise (I := I) (M := M) g 0 s x
+          PointwiseInner.tensorInnerPointwise (I := I) (M := M) g 0 s x
             (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
               (r := 0) (s := s) (x := x)
               (slot0Curry (I := I) (M := M) g x s e K₀ A a))
@@ -39,7 +39,7 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
               (slot0Curry (I := I) (M := M) g x s e K₀ B a)) := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, _hparseval, _hexp, _hrepr⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    OrthonormalFrame.exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
   have hn' : n = Module.finrank ℝ E := hn
   refine ⟨n, e, fun k => k.elim0, hn, ?_⟩
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
@@ -69,7 +69,7 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
   rw [fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ A a J',
     fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ B a J']
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
 
 end

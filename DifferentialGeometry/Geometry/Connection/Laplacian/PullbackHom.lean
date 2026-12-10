@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 

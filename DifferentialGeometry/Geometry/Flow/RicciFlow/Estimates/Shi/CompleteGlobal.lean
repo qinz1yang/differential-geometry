@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Estimates.ScalarAbsorption
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -15,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
@@ -35,21 +33,21 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 private theorem timeShift_family_connection
-    (S : SolutionFamily (I := I) (M := M)) (τ s : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ s : Real) :
     (S.timeShift τ).connection s = S.connection (s + τ) := rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem nablaKRm04Field_timeShift
-    (S : SolutionFamily (I := I) (M := M)) (τ s : Real) (k : ℕ) :
-    nablaKRm04Field (I := I) (S.timeShift τ) s k =
-      nablaKRm04Field (I := I) S (s + τ) k := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ s : Real) (k : ℕ) :
+    DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) (S.timeShift τ) s k =
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (s + τ) k := by
   induction k with
   | zero => rfl
-  | succ k ih => simp only [nablaKRm04Field_succ, ih, timeShift_family_connection]
+  | succ k ih => simp only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_succ, ih, timeShift_family_connection]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem nablaKRm04NormSqIntrinsic_timeShift'
-    (S : SolutionFamily (I := I) (M := M)) (τ : Real) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ : Real) (k : ℕ)
     (s : Real) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (S.timeShift τ) k s x =
       nablaKRm04NormSqIntrinsic (I := I) S k (s + τ) x := by
@@ -58,23 +56,23 @@ private theorem nablaKRm04NormSqIntrinsic_timeShift'
   rfl
 
 def timeShiftSolution
-    (S : SolutionFamily (I := I) (M := M)) (τ : Real) :
-    SolutionFamily (I := I) (M := M) :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ : Real) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   (S.timeShift τ)
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
 theorem timeShiftSolution_metric
-    (S : SolutionFamily (I := I) (M := M)) (τ s : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ s : Real) :
     (timeShiftSolution (I := I) S τ).metric s = S.metric (s + τ) := rfl
 
 omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] in
 theorem isSolutionOn_timeShiftSolution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (τ : Real) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) (τ : Real) :
     IsSolutionOn (I := I) (timeShiftSolution (I := I) S τ)
-      (RealTimeInterval.closedOpen (alpha - τ) (omega - τ) (sub_lt_sub_right halphaomega τ)) := by
+      (TimeInterval.RealTimeInterval.closedOpen (alpha - τ) (omega - τ) (sub_lt_sub_right halphaomega τ)) := by
   refine isSolutionOn_cast (isSolutionOn_timeShift (I := I) hS τ) ?_ ?_
   · ext s
     constructor
@@ -91,7 +89,7 @@ theorem isSolutionOn_timeShiftSolution
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaKRm04NormSqIntrinsic_timeShiftSolution
-    (S : SolutionFamily (I := I) (M := M)) (τ : Real) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ : Real) (k : ℕ)
     (s : Real) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (timeShiftSolution (I := I) S τ) k s x =
       nablaKRm04NormSqIntrinsic (I := I) S k (s + τ) x := by
@@ -119,8 +117,8 @@ theorem shiCompleteGlobalBound_nonneg (d m : ℕ) : 0 ≤ shiCompleteGlobalBound
 
 private theorem shi_centre_bound_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real} (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real} (x : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hK : 0 < K)
     (hKT : K * T ≤ 1)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
@@ -129,7 +127,7 @@ private theorem shi_centre_bound_of_solution
     Real.sqrt (T ^ m * nablaKRm04NormSqIntrinsic (I := I) S m T x) ≤
       shiCompleteGlobalBound (Module.finrank Real E) m * K := by
   have h0 : (0 : Real) ∈
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
+      (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
     ⟨halpha.le, lt_trans hT hTomega⟩
   have hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) x y ≤
@@ -149,8 +147,8 @@ private theorem shi_centre_bound_of_solution
 
 theorem shi_complete_global_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real}
     (halpha : alpha < 0) (hTomega : T < omega) (hK : 0 < K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
@@ -174,11 +172,11 @@ theorem shi_complete_global_of_solution
     have hτ0 : 0 ≤ t - K⁻¹ := by linarith
     have hτt : t - K⁻¹ ≤ t := by linarith
     have hslab : Set.Icc (0 : Real) (t - K⁻¹) ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
+        (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
       intro s hs
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have hreg : Set.Ioc (0 : Real) (t - K⁻¹) ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+        (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
       intro s hs
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have hric : ∀ s ∈ Set.Icc (0 : Real) (t - K⁻¹), ∀ y : M, ∀ v : TangentSpace I y,
@@ -188,9 +186,9 @@ theorem shi_complete_global_of_solution
       have hsT : s ∈ Set.Icc (0 : Real) T :=
         ⟨hs.1, by linarith [hs.2, ht.2]⟩
       have hcurv0 : normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K ^ 2 := by
-        simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using
+        simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using
           hcurv s hsT y
-      have hb := ricci_quadratic_form_bound_of_solution_curvature_bound (I := I) S y v hcurv0
+      have hb := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound (I := I) S y v hcurv0
       rwa [Real.sqrt_sq hK.le] at hb
     have hcompleteτ : RiemannianMetricComplete (I := I) (S.metric (t - K⁻¹)) :=
       complete_of_ricBound (I := I) S hS hslab hreg hric hcomplete
@@ -217,8 +215,8 @@ theorem shi_complete_global_of_solution
 
 theorem shi_complete_global_sum_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real}
     (halpha : alpha < 0) (hTomega : T < omega) (hK : 0 < K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
@@ -254,8 +252,8 @@ theorem shi_complete_global_sum_of_solution
 
 theorem shi_positive_slab_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {a₀ a b K : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {a₀ a b K : Real}
     (halpha : alpha < a₀) (ha₀ : a₀ < a) (hb : b < omega) (hK : 0 < K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric a₀))
     (hcurv : ∀ s ∈ Set.Icc a₀ b, ∀ y : M,
@@ -330,8 +328,8 @@ private theorem eq_zero_of_le_mul_of_pos_le_one {v A : Real} (hv : 0 ≤ v) (hA 
 
 theorem shi_complete_global_flat_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T : Real}
     (halpha : alpha < 0) (hTomega : T < omega)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hflat : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
@@ -367,8 +365,8 @@ theorem shi_complete_global_flat_of_solution
 
 theorem shi_positive_slab_flat_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {a₀ a b : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {a₀ a b : Real}
     (halpha : alpha < a₀) (ha₀ : a₀ < a) (hb : b < omega)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric a₀))
     (hflat : ∀ s ∈ Set.Icc a₀ b, ∀ y : M,

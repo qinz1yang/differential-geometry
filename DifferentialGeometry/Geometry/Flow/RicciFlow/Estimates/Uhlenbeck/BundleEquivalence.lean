@@ -30,8 +30,8 @@ omit [SigmaCompactSpace M] in
 private theorem exists_uhlenbeck_endomorphism_after
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hEpos : 0 < Module.finrank Real E)
     {s : Real} (hs : 0 < s) (hsT : s < T) :
     ∃ Phi : Real → ∀ x : M, TangentSpace I x →L[Real] TangentSpace I x,
@@ -53,19 +53,19 @@ private theorem exists_uhlenbeck_endomorphism_after
   have hwidth : 0 < width := by
     dsimp [width]
     linarith
-  let D0 : RealTimeInterval := RealTimeInterval.closed 0 width hwidth.le
+  let D0 : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.closed 0 width hwidth.le
   let Sshift := S.timeShift s
   let S0 := Sshift
-  have hSshift : IsSolutionOn (I := I) Sshift ((RealTimeInterval.closed 0 T hT.le).timeShift s) := isSolutionOn_timeShift hS s
+  have hSshift : IsSolutionOn (I := I) Sshift ((Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).timeShift s) := isSolutionOn_timeShift hS s
   have hcarrier : D0.carrier ⊆
-      ((RealTimeInterval.closed 0 T hT.le).timeShift s).carrier := by
+      ((Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).timeShift s).carrier := by
     intro r hr
     change r + s ∈ Icc 0 T
     change r ∈ Icc 0 width at hr
     dsimp [width] at hr
     exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have hregular : D0.regular ⊆
-      ((RealTimeInterval.closed 0 T hT.le).timeShift s).regular := by
+      ((Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).timeShift s).regular := by
     intro r hr
     change r + s ∈ Ioo 0 T
     change r ∈ Ioo 0 width at hr
@@ -117,14 +117,14 @@ private theorem exists_uhlenbeck_endomorphism_after
           (fun x : M => TangentSpace I x →L[Real] TangentSpace I x)))
       (Ioo (-s) width ×ˢ (univ : Set M)) := by
     have hsub : Ioo (-s) width ×ˢ (univ : Set M) ⊆
-        ((RealTimeInterval.closed 0 T hT.le).timeShift s).regular ×ˢ
+        ((Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).timeShift s).regular ×ˢ
           (univ : Set M) := by
       intro p hp
       refine ⟨?_, hp.2⟩
       change p.1 + s ∈ Ioo 0 T
       dsimp [width] at hp
       constructor <;> linarith [hp.1.1, hp.1.2]
-    simpa [A, S0, Sshift, SolutionFamily.family, SolutionFamily.timeShift] using hAshift.mono hsub
+    simpa [A, S0, Sshift, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using hAshift.mono hsub
   have hPhi0 : ∀ x : M,
       Phi0 0 x = ContinuousLinearMap.id Real (TangentSpace I x) := by
     intro x
@@ -169,17 +169,17 @@ private theorem exists_uhlenbeck_endomorphism_after
     have hiso := uhlenbeckEndomorphism_isometry
       (I := I) (M := M) S0 basisAt iota hiota0
         hgram (by simpa only [width] using hr) x v w
-    simpa [S0, Sshift, SolutionFamily.family, SolutionFamily.timeShift] using hiso
+    simpa [S0, Sshift, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using hiso
   · intro r hr x v
-    simpa [A, S0, Sshift, SolutionFamily.family, SolutionFamily.timeShift] using
+    simpa [A, S0, Sshift, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using
         hPhiDeriv x v r (by simpa only [width] using hr)
 
 omit [SigmaCompactSpace M] in
 theorem exists_uhlenbeck_tangent_bundle_isometry_family_of_pos_finrank
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hEpos : 0 < Module.finrank Real E)
     {s : Real} (hs : 0 < s) (hsT : s < T) :
     ∃ Phi : Real → ∀ x : M, TangentSpace I x →L[Real] TangentSpace I x,
@@ -194,12 +194,12 @@ theorem exists_uhlenbeck_tangent_bundle_isometry_family_of_pos_finrank
           (S.metric s).inner x v w) ∧
       ∀ r ∈ Ico s T, ∀ x : M, ∀ v : TangentSpace I x,
         @HasDerivWithinAt Real _ (TangentSpace I x)
-          (Tensor0SBundle.tangentSpaceNormedAddCommGroup x).toAddCommGroup
-          (Tensor0SBundle.tangentSpaceNormedSpace x).toModule
+          (DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x).toAddCommGroup
+          (DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x).toModule
           (@UniformSpace.toTopologicalSpace (TangentSpace I x)
             (@PseudoMetricSpace.toUniformSpace (TangentSpace I x)
               (@MetricSpace.toPseudoMetricSpace (TangentSpace I x)
-                (Tensor0SBundle.tangentSpaceNormedAddCommGroup x).toMetricSpace)))
+                (DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x).toMetricSpace)))
           _ (fun q : Real => Phi q x v)
           (ricciSharp (I := I) (S.metric r) x (Phi r x v))
           (Ici s) r := by
@@ -238,8 +238,8 @@ omit [SigmaCompactSpace M] in
 theorem exists_uhlenbeck_tangent_bundle_isometry
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {s t : Real} (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ phi : ∀ x : M, TangentSpace I x ≃ₗ[Real] TangentSpace I x,
       ContMDiff (I.prod 𝓘(Real, E)) (I.prod 𝓘(Real, E)) ∞

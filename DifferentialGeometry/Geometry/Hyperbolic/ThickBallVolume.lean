@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
@@ -37,7 +36,7 @@ private theorem mglB_ball_one_subset_ball_two (H : FiniteVolumeHyperbolicModel.{
 
 theorem exists_thick_ball_volume_lower :
     ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
-      ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2 := by
+      ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y 2 := by
   obtain ⟨ε, hε, hA⟩ := exists_thick_uniformization.{u}
   obtain ⟨c, hc, hB⟩ := exists_ballVolume_lower_of_thick.{u} hε
   refine ⟨1, c, one_pos, hc, fun H => ?_⟩

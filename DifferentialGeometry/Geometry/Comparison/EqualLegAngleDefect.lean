@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem one_add_cos_comparisonAngle_equal_le
     {κ r c : ℝ} (hκ : 0 ≤ κ) (hr : 0 < r) (hc : 0 ≤ c)
@@ -22,7 +22,7 @@ theorem one_add_cos_comparisonAngle_equal_le
   rcases hκ.eq_or_lt with hκ | hκ
   · subst κ
     simp only [zero_pow (by decide : 2 ≠ 0), comparisonAngleNegCurvature_zero]
-    rw [cos_comparisonAngle hr hr (by simpa using hc) (by linarith)]
+    rw [Toponogov.cos_comparisonAngle hr hr (by simpa using hc) (by linarith)]
     apply (le_div_iff₀ hr).mpr
     have hquot : (r ^ 2 + r ^ 2 - c ^ 2) / (2 * r * r) * (2 * r * r) =
         r ^ 2 + r ^ 2 - c ^ 2 := div_mul_cancel₀ _ (by positivity)
@@ -66,4 +66,4 @@ theorem pi_sub_lt_comparisonAngle_equal
   rw [cos_pi_sub] at hh
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

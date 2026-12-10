@@ -37,15 +37,14 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace Lay
 
-open TwoConeFold
+
+namespace ClosedTriangleGeometrySphCover
+
 
 variable (K : SphDatum)
 
@@ -64,38 +63,38 @@ theorem eq_zero_of_walls {z : ℂ} (h0 : K.σ.wallSide 0 z = 0) (h1 : K.σ.wallS
   exact Complex.ext (by rw [hr, zero_re]) (by rw [h0, zero_im])
 
 
-theorem mem_discOne_vertexOne : K.σ.vertexOne ∈ discOneR K (radOne K) := by
+theorem mem_discOne_vertexOne : K.σ.vertexOne ∈ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) := by
   refine ⟨Complex.ne_zero_of_re_pos
-    (re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).1, ?_⟩
+    (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).1, ?_⟩
   rw [CompactShape.rotOne_vertexOne_sph K.hσ, norm_zero]
-  exact radOne_pos K
+  exact ClosedTriangleGeometrySphDiscs.radOne_pos K
 
-theorem mem_discTwo_vertexTwo : K.σ.vertexTwo ∈ discTwoR K (radTwo K) := by
+theorem mem_discTwo_vertexTwo : K.σ.vertexTwo ∈ discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) := by
   refine ⟨Complex.ne_zero_of_re_pos
-    (re_pos_of_triangle K (CompactShape.vertexTwo_mem_triangle_sph K.hσ)).2, ?_⟩
+    (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K (CompactShape.vertexTwo_mem_triangle_sph K.hσ)).2, ?_⟩
   rw [CompactShape.rotTwo_vertexTwo_sph K.hσ, norm_zero]
-  exact radTwo_pos K
+  exact ClosedTriangleGeometrySphDiscs.radTwo_pos K
 
 theorem im_rotTwo_eq_zero {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 2 z = 0) :
     (K.σ.rotTwo z).im = 0 := by
   have e := CompactShape.wallSide_two_eq_sph K.hσ z
-  have hp := normSq_vertexTwo_pos K (re_pos_of_triangle K hz).2
+  have hp := ClosedTriangleGeometrySphSectors.normSq_vertexTwo_pos K (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz).2
   rw [hw] at e
   exact (mul_eq_zero.mp e.symm).resolve_right hp.ne'
 
 theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 0 z = 0)
-    (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : goodZero K z := by
-  have hre := re_pos_of_triangle K hz
+    (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : ClosedTriangleGeometrySphPatches.goodZero K z := by
+  have hre := ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz
   have hw1 : 0 < K.σ.wallSide 1 z :=
     lt_of_le_of_ne (hz.2 1) (Ne.symm fun e => h0 (eq_zero_of_walls K hw e))
   have hw2 : 0 < K.σ.wallSide 2 z :=
     lt_of_le_of_ne (hz.2 2) (Ne.symm fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz hw e))
-  have hμ := sphMu_pos K
+  have hμ := ClosedTriangleGeometrySphDiscs.sphMu_pos K
   refine ⟨hw1, hw2, hre.1, hre.2, (K.D.re_f_wallZero ⟨hz, hw⟩ h0 h2).2, ?_, Or.inr ?_,
     Or.inr ?_⟩
   · rw [show z.im = 0 from hw, abs_zero]
     exact half_pos hμ
-  · have hne := rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2
+  · have hne := ClosedTriangleGeometrySphDiscs.rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2
     refine mem_wedge_of_real (half_pos K.σ.θ₂_pos)
       (mul_ne_zero (Complex.exp_ne_zero _) hne) ?_ ?_
     · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
@@ -103,22 +102,22 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
         (mul_nonneg K.σ.sin_θ₂_pos.le (CompactShape.sector_two_sph K.hσ hz).1)
     · rw [Complex.im_exp_neg_ofReal_mul_I_mul]
       have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
-      have hp := normSq_vertexTwo_pos K hre.2
+      have hp := ClosedTriangleGeometrySphSectors.normSq_vertexTwo_pos K hre.2
       rw [hw, zero_mul] at e
       rw [(mul_eq_zero.mp e.symm).resolve_right hp.ne', neg_zero]
   · exact mem_wedge_of_real (half_pos K.σ.θ₃_pos) h0
       (CompactShape.re_nonneg_of_mem_sph K.hσ hz) hw
 
 theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 1 z = 0)
-    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) : goodOne K z := by
-  have hre := re_pos_of_triangle K hz
+    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) : ClosedTriangleGeometrySphPatches.goodOne K z := by
+  have hre := ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz
   have hw0 : 0 < K.σ.wallSide 0 z :=
     lt_of_le_of_ne (hz.2 0) (Ne.symm fun e => h0 (eq_zero_of_walls K e hw))
   have hw2 : 0 < K.σ.wallSide 2 z :=
     lt_of_le_of_ne (hz.2 2) (Ne.symm fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz hw e))
   refine ⟨hw0, hw2, hre.1, hre.2, (K.D.re_f_wallOne ⟨hz, hw⟩ h0 h1).1, Or.inr ?_, Or.inr ?_⟩
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
-      (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1) (CompactShape.re_rotOne_nonneg_sph K.hσ hz) ?_
+      (ClosedTriangleGeometrySphDiscs.rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1) (CompactShape.re_rotOne_nonneg_sph K.hσ hz) ?_
     have e := CompactShape.wallSide_one_eq_rotOne_sph K.hσ z
     have hp : 0 < normSq (1 + conj K.σ.vertexOne * z) := normSq_pos.mpr (Complex.ne_zero_of_re_pos hre.1)
     rw [hw, zero_mul] at e
@@ -139,8 +138,8 @@ theorem one_add_mul_rotTwo_pos {z : ℂ} (hz : z ∈ K.σ.triangle) :
     (CompactShape.re_rotTwo_nonneg_sph K.hσ hz))
 
 theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 2 z = 0)
-    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : goodTwo K z := by
-  have hre := re_pos_of_triangle K hz
+    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : ClosedTriangleGeometrySphPatches.goodTwo K z := by
+  have hre := ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz
   have hw0 : 0 < K.σ.wallSide 0 z :=
     lt_of_le_of_ne (hz.2 0) (Ne.symm fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz e hw))
   have hw1 : 0 < K.σ.wallSide 1 z :=
@@ -158,7 +157,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     have h8 : 0 < 9 / 4 - (K.D.f z).re * (K.D.f z).re := by rw [← h7]; exact h6
     exact lt_trans (sub_pos.mp h8) (by norm_num)
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
-      (mul_ne_zero (Complex.exp_ne_zero _) (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1)) ?_ ?_
+      (mul_ne_zero (Complex.exp_ne_zero _) (ClosedTriangleGeometrySphDiscs.rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1)) ?_ ?_
     · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₁_nonneg (CompactShape.re_rotOne_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₁_pos.le (CompactShape.sector_one_sph K.hσ hz).1)
@@ -170,7 +169,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
       rw [him, mul_zero] at e
       rw [(mul_eq_zero.mp e).resolve_right hp.ne', neg_zero]
   · exact mem_wedge_of_real (half_pos K.σ.θ₂_pos)
-      (rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2) (CompactShape.re_rotTwo_nonneg_sph K.hσ hz) him
+      (ClosedTriangleGeometrySphDiscs.rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2) (CompactShape.re_rotTwo_nonneg_sph K.hσ hz) him
 
 theorem discA_eq (w : ℂ) : discA K.σ.sideTanTwo w = discV K.σ.vertexTwo w := by
   unfold discA discV
@@ -205,10 +204,10 @@ theorem conj_discA_mul {z : ℂ} :
 theorem psiS_sub_of_wallTwo {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 2 z = 0) :
     psiS K.σ.vertexOne z - psiS K.σ.vertexTwo z = arg (1 + K.σ.vertexTwo * K.σ.vertexOne) := by
   have hz' : 0 < (1 + (K.σ.sideTanTwo : ℂ) * z).re := by
-    have := (re_pos_of_triangle K hz).2
+    have := (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz).2
     rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hB : 0 < (1 + (K.σ.sideTanTwo : ℂ) * K.σ.vertexOne).re := by
-    have := (re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).2
+    have := (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).2
     rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hY : 0 < (1 + conj (discA K.σ.sideTanTwo K.σ.vertexOne) *
       discA K.σ.sideTanTwo z).re := by
@@ -221,27 +220,27 @@ theorem psiS_sub_of_wallTwo {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wall
   exact psiS_sub_psiS_of_wall (a := K.σ.sideTanTwo) hz' hB hY hY'
 
 theorem mem_patchZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 0 z = 0)
-    (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : z ∈ patchZero K := by
+    (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : z ∈ ClosedTriangleGeometrySphPatches.patchZero K := by
   have hg := goodZero_of_wall K hz hw h0 h2
   have hr : conj z = z := CompactShape.refl_zero_eq_self_sph hw
   exact ⟨K.D.foldWall_diff_subset_V 0 ⟨⟨hz, hw⟩, h0⟩, hg, by rw [hr]; exact hg⟩
 
 theorem mem_patchOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 1 z = 0)
-    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) : z ∈ patchOne K := by
+    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) : z ∈ ClosedTriangleGeometrySphPatches.patchOne K := by
   have hg := goodOne_of_wall K hz hw h0 h1
   have hr : K.σ.refl 1 z = z := CompactShape.refl_one_eq_self_sph hw
   exact ⟨K.D.foldWall_diff_subset_V 1 ⟨⟨hz, hw⟩, h0⟩, hg, by rw [hr]; exact hg⟩
 
 theorem mem_patchTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 2 z = 0)
-    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : z ∈ patchTwo K := by
+    (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : z ∈ ClosedTriangleGeometrySphPatches.patchTwo K := by
   have hg := goodTwo_of_wall K hz hw h0 h1 h2
   have hd : 1 + K.σ.vertexTwo * z ≠ 0 := by
-    have := Complex.ne_zero_of_re_pos (re_pos_of_triangle K hz).2
+    have := Complex.ne_zero_of_re_pos (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K hz).2
     rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hr : K.σ.refl 2 z = z := CompactShape.refl_two_eq_self_sph K.hσ hw hd
   refine ⟨K.D.foldWall_diff_subset_V 2 ⟨⟨hz, hw⟩, h0⟩, hg, by rw [hr]; exact hg, ?_⟩
   have key := psiS_sub_of_wallTwo K hz hw
-  unfold defect
+  unfold ClosedTriangleGeometrySphPatches.defect
   rw [hr]
   have e : psiS K.σ.vertexOne z + psiS K.σ.vertexOne z - psiS K.σ.vertexTwo z -
       psiS K.σ.vertexTwo z - 2 * arg (1 + K.σ.vertexTwo * K.σ.vertexOne) =
@@ -254,24 +253,24 @@ end Walls
 
 section Cover
 
-theorem cover : K.σ.triangle \ {0} ⊆ mainSet K ∪ discOneR K (radOne K) ∪
-    discTwoR K (radTwo K) ∪ discThreeR (radThree K) := by
+theorem cover : K.σ.triangle \ {0} ⊆ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+    discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := by
   rintro z ⟨hz, h0⟩
   have h0' : z ≠ 0 := h0
-  have hP0 : z ∈ patchZero K → z ∈ mainSet K ∪ discOneR K (radOne K) ∪
-      discTwoR K (radTwo K) ∪ discThreeR (radThree K) := fun h =>
+  have hP0 : z ∈ ClosedTriangleGeometrySphPatches.patchZero K → z ∈ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+      discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := fun h =>
     Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h)))))
-  have hP1 : z ∈ patchOne K → z ∈ mainSet K ∪ discOneR K (radOne K) ∪
-      discTwoR K (radTwo K) ∪ discThreeR (radThree K) := fun h =>
+  have hP1 : z ∈ ClosedTriangleGeometrySphPatches.patchOne K → z ∈ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+      discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := fun h =>
     Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h))))
-  have hP2 : z ∈ patchTwo K → z ∈ mainSet K ∪ discOneR K (radOne K) ∪
-      discTwoR K (radTwo K) ∪ discThreeR (radThree K) := fun h =>
+  have hP2 : z ∈ ClosedTriangleGeometrySphPatches.patchTwo K → z ∈ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+      discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := fun h =>
     Or.inl (Or.inl (Or.inl (Or.inr h)))
-  have hD1 : z = K.σ.vertexOne → z ∈ mainSet K ∪ discOneR K (radOne K) ∪
-      discTwoR K (radTwo K) ∪ discThreeR (radThree K) := fun h =>
+  have hD1 : z = K.σ.vertexOne → z ∈ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+      discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := fun h =>
     Or.inl (Or.inl (Or.inr (by rw [h]; exact mem_discOne_vertexOne K)))
-  have hD2 : z = K.σ.vertexTwo → z ∈ mainSet K ∪ discOneR K (radOne K) ∪
-      discTwoR K (radTwo K) ∪ discThreeR (radThree K) := fun h =>
+  have hD2 : z = K.σ.vertexTwo → z ∈ ClosedTriangleGeometrySphPatches.mainSet K ∪ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) ∪
+      discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) ∪ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) := fun h =>
     Or.inl (Or.inr (by rw [h]; exact mem_discTwo_vertexTwo K))
   by_cases hi : ∀ i, 0 < K.σ.wallSide i z
   · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl ⟨hz.1, hi⟩)))))
@@ -306,62 +305,62 @@ theorem rotTwo_vertexOne_real : exp (-(2 * (K.σ.θ₂ : ℂ) * I)) *
 
 end Cover
 
-end Lay
+end ClosedTriangleGeometrySphCover
 
 theorem exists_sphLayout (K : SphDatum) : Nonempty (SphLayout K) :=
-  ⟨{ radOne := Lay.radOne K
-     radTwo := Lay.radTwo K
-     radThree := Lay.radThree K
-     radOne_pos := Lay.radOne_pos K
-     radTwo_pos := Lay.radTwo_pos K
-     radThree_pos := Lay.radThree_pos K
-     radOne_le_apex := Lay.radOne_le_apex K
-     radTwo_le_apex := Lay.radTwo_le_apex K
-     radThree_le_apex := Lay.radThree_le_apex K
-     radOne_le_half := Lay.radOne_le_half K
-     radTwo_le_half := Lay.radTwo_le_half K
-     radThree_le_half := Lay.radThree_le_half K
-     discOne_slit := Lay.discOne_slit K
-     discTwo_slit := Lay.discTwo_slit K
-     discOne_den := Lay.discOne_den K
-     discTwo_den := Lay.discTwo_den K
-     discOne_im_pos := Lay.discOne_im_pos K
-     disjoint_one_two := Lay.disjoint_one_two K
-     disjoint_one_three := Lay.disjoint_one_three K
-     disjoint_two_three := Lay.disjoint_two_three K
-     disjoint_two_mirror := Lay.disjoint_two_mirror K
-     disjoint_three_mirror := Lay.disjoint_three_mirror K
-     discOne_sector := Lay.discOne_sector K
-     discTwo_sector := Lay.discTwo_sector K
-     discThree_sector := Lay.discThree_sector K
-     triangle_sector_one := Lay.triangle_sector_one K
-     triangle_sector_two := Lay.triangle_sector_two K
-     triangle_sector_three := Lay.triangle_sector_three K
-     patchZero := Lay.patchZero K
-     patchOne := Lay.patchOne K
-     patchTwo := Lay.patchTwo K
-     isOpen_patchZero := Lay.isOpen_patchZero K
-     isOpen_patchOne := Lay.isOpen_patchOne K
-     isOpen_patchTwo := Lay.isOpen_patchTwo K
-     patchZero_spec := Lay.patchZero_spec K
-     patchOne_spec := Lay.patchOne_spec K
-     patchTwo_spec := Lay.patchTwo_spec K
-     patchZero_out := Lay.patchZero_out K
-     patchOne_out := Lay.patchOne_out K
-     patchTwo_out := Lay.patchTwo_out K
-     main_ne := Lay.main_ne K
-     main_slit := Lay.main_slit K
-     main_conj := Lay.main_conj K
-     main_mirror := Lay.main_mirror K
-     main_window_one := Lay.main_window_one K
-     main_window_two := Lay.main_window_two K
-     main_window_three := Lay.main_window_three K
-     rotTwo_vertexOne_real := Lay.rotTwo_vertexOne_real K
-     patchTwo_window := Lay.patchTwo_window K
-     cover := Lay.cover K }⟩
+  ⟨{ radOne := ClosedTriangleGeometrySphDiscs.radOne K
+     radTwo := ClosedTriangleGeometrySphDiscs.radTwo K
+     radThree := ClosedTriangleGeometrySphDiscs.radThree K
+     radOne_pos := ClosedTriangleGeometrySphDiscs.radOne_pos K
+     radTwo_pos := ClosedTriangleGeometrySphDiscs.radTwo_pos K
+     radThree_pos := ClosedTriangleGeometrySphDiscs.radThree_pos K
+     radOne_le_apex := ClosedTriangleGeometrySphDiscs.radOne_le_apex K
+     radTwo_le_apex := ClosedTriangleGeometrySphDiscs.radTwo_le_apex K
+     radThree_le_apex := ClosedTriangleGeometrySphDiscs.radThree_le_apex K
+     radOne_le_half := ClosedTriangleGeometrySphDiscs.radOne_le_half K
+     radTwo_le_half := ClosedTriangleGeometrySphDiscs.radTwo_le_half K
+     radThree_le_half := ClosedTriangleGeometrySphDiscs.radThree_le_half K
+     discOne_slit := ClosedTriangleGeometrySphDiscs.discOne_slit K
+     discTwo_slit := ClosedTriangleGeometrySphDiscs.discTwo_slit K
+     discOne_den := ClosedTriangleGeometrySphDiscs.discOne_den K
+     discTwo_den := ClosedTriangleGeometrySphDiscs.discTwo_den K
+     discOne_im_pos := ClosedTriangleGeometrySphDiscs.discOne_im_pos K
+     disjoint_one_two := ClosedTriangleGeometrySphDiscs.disjoint_one_two K
+     disjoint_one_three := ClosedTriangleGeometrySphDiscs.disjoint_one_three K
+     disjoint_two_three := ClosedTriangleGeometrySphDiscs.disjoint_two_three K
+     disjoint_two_mirror := ClosedTriangleGeometrySphDiscs.disjoint_two_mirror K
+     disjoint_three_mirror := ClosedTriangleGeometrySphDiscs.disjoint_three_mirror K
+     discOne_sector := ClosedTriangleGeometrySphDiscs.discOne_sector K
+     discTwo_sector := ClosedTriangleGeometrySphDiscs.discTwo_sector K
+     discThree_sector := ClosedTriangleGeometrySphDiscs.discThree_sector K
+     triangle_sector_one := ClosedTriangleGeometrySphDiscs.triangle_sector_one K
+     triangle_sector_two := ClosedTriangleGeometrySphDiscs.triangle_sector_two K
+     triangle_sector_three := ClosedTriangleGeometrySphDiscs.triangle_sector_three K
+     patchZero := ClosedTriangleGeometrySphPatches.patchZero K
+     patchOne := ClosedTriangleGeometrySphPatches.patchOne K
+     patchTwo := ClosedTriangleGeometrySphPatches.patchTwo K
+     isOpen_patchZero := ClosedTriangleGeometrySphPatches.isOpen_patchZero K
+     isOpen_patchOne := ClosedTriangleGeometrySphPatches.isOpen_patchOne K
+     isOpen_patchTwo := ClosedTriangleGeometrySphPatches.isOpen_patchTwo K
+     patchZero_spec := ClosedTriangleGeometrySphPatches.patchZero_spec K
+     patchOne_spec := ClosedTriangleGeometrySphPatches.patchOne_spec K
+     patchTwo_spec := ClosedTriangleGeometrySphPatches.patchTwo_spec K
+     patchZero_out := ClosedTriangleGeometrySphPatches.patchZero_out K
+     patchOne_out := ClosedTriangleGeometrySphPatches.patchOne_out K
+     patchTwo_out := ClosedTriangleGeometrySphPatches.patchTwo_out K
+     main_ne := ClosedTriangleGeometrySphPatches.main_ne K
+     main_slit := ClosedTriangleGeometrySphPatches.main_slit K
+     main_conj := ClosedTriangleGeometrySphPatches.main_conj K
+     main_mirror := ClosedTriangleGeometrySphPatches.main_mirror K
+     main_window_one := ClosedTriangleGeometrySphSectors.main_window_one K
+     main_window_two := ClosedTriangleGeometrySphSectors.main_window_two K
+     main_window_three := ClosedTriangleGeometrySphSectors.main_window_three K
+     rotTwo_vertexOne_real := ClosedTriangleGeometrySphCover.rotTwo_vertexOne_real K
+     patchTwo_window := ClosedTriangleGeometrySphPatches.patchTwo_window K
+     cover := ClosedTriangleGeometrySphCover.cover K }⟩
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

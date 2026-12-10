@@ -73,8 +73,7 @@ noncomputable section
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -126,7 +125,7 @@ variable {E H M : Type*}
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
@@ -136,19 +135,19 @@ private theorem velocity_eq_of_interval_agreement
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha s)
     (hbeta : MDifferentiableAt 𝓘(ℝ, ℝ) I beta s)
     (heq : EqOn alpha beta (Icc a b)) :
-    lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
   have hder := mfderivWithin_congr_of_mem
     (I := 𝓘(ℝ, ℝ)) (I' := I) heq hs
   have huniq := ((uniqueDiffOn_Icc hab) s hs).uniqueMDiffWithinAt
   rw [mfderivWithin_eq_mfderiv huniq halpha,
     mfderivWithin_eq_mfderiv huniq hbeta] at hder
-  unfold lVelocity
+  unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
   rw [hder]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem min_ray_action_eq_cost
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {tau : ℝ} (htau : 0 < tau)
     (hmin : (Z, tau) ∈ lMinDomain S D T x) :
     lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
@@ -162,7 +161,7 @@ private theorem min_ray_action_eq_cost
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinVec_unique_lt_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z W : TangentSpace I x} {sigma tau : ℝ}
@@ -317,16 +316,16 @@ theorem lMinVec_unique_lt_of_bdd
       ((lRegularizedCurve_isLRegularizedCurveOn S hS T x W hc hcW).2.2 c hcSelf).2.1
     have hbetaDiff : MDifferentiableAt 𝓘(ℝ, ℝ) I beta c :=
       ((lRegularizedCurve_isLRegularizedCurveOn S hS T x Z hc hcZ).2.2 c hcSelf).2.1
-    have hvelLeft : lVelocity (I := I) alpha c = lVelocity (I := I) gamma c :=
+    have hvelLeft : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c :=
       velocity_eq_of_interval_agreement hc ⟨hc.le, le_rfl⟩
         halphaDiff hgammaDiff (fun s hs ↦ (hgammaLeft hs).symm)
-    have hvelRight : lVelocity (I := I) gamma c = lVelocity (I := I) beta c :=
+    have hvelRight : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta c :=
       velocity_eq_of_interval_agreement hcb ⟨le_rfl, hcb.le⟩
         hgammaDiff hbetaDiff hgammaRight
     exact lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq S hS T x hcW hcZ hnode (hvelLeft.trans hvelRight)
 
 theorem lMinVec_unique_lt_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z W : TangentSpace I x} {sigma tau : ℝ}
@@ -368,8 +367,7 @@ noncomputable section
 
 open Bornology Bundle Filter Function Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -384,10 +382,10 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lInj_isOpen_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -633,7 +631,6 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bornology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
@@ -641,10 +638,10 @@ namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem exists_minimizing_vector_in_compact_of_ray_action_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {ρ A : ℝ} (hρ : 0 < ρ)
     (K : Set M) (hK : IsCompact K)
     (V : TangentSpace I x) (hV : (V, ρ) ∈ lExpPosDom S D T x)
@@ -686,7 +683,7 @@ private theorem exists_minimizing_vector_in_compact_of_ray_action_lt
   · exact heqact.trans_le ((hmin α hα hα0 hαb).trans_eq hαact)
 
 theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S D T x)
     (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S D T x → lExp S D T x W ρ = lExp S D T x Z ρ → W = Z)
     (hnconj : ¬ IsLConjugate S D T x Z ρ)
@@ -779,7 +776,7 @@ theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_subleve
   exact hVnot (φ n) (hWV ▸ hWmin (φ n))
 
 theorem eventually_mem_lMinDomain_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
@@ -816,7 +813,7 @@ theorem eventually_mem_lMinDomain_of_compact_action_sublevel
     (hbounded hρ hρσ.le) K hK hU hconf hA
 
 theorem exists_open_lMinDomain_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
@@ -837,7 +834,6 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -845,10 +841,10 @@ namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_open_lMinDomain_of_action_lt_frontier_barrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : E} {σ ρ μ B r : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ) (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
@@ -883,7 +879,7 @@ theorem exists_open_lMinDomain_of_action_lt_frontier_barrier
     exact (hc.comp (f := fun t : ℝ => (T, t)) hm hmap).intervalIntegrable_of_Icc (Real.sqrt_nonneg ρ)
   have hgap := lRegularizedAction_ge_of_leaves_closed_set S T α le_rfl le_rfl hμ hB hr g hK.isClosed
     hα.contMDiffOn (hα0.symm ▸ hxK)
-    (fun t ht hy => hmetric t ht (α t) hy (lVelocity α t))
+    (fun t ht hy => hmetric t ht (α t) hy (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t))
     (fun t ht => hscalar (T - t ^ 2) ⟨by
       have ht2 : t ^ 2 ≤ ρ := (Real.le_sqrt ht.1.le hρ.le).mp ht.2.le
       linarith, sub_le_self _ (sq_nonneg t)⟩ (α t)) hint
@@ -898,15 +894,14 @@ end
 
 noncomputable section
 open Set Filter Bornology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
- [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+ [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S D T x)
     (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S D T x → lExp S D T x W ρ = lExp S D T x Z ρ → W = Z)
     (hnconj : ¬ IsLConjugate S D T x Z ρ)
@@ -1015,17 +1010,16 @@ end
 
 noncomputable section
 open Set Filter Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
- [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+ [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eventually_not_isLConjugate
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {τ : ℝ} (hdom : (Z, τ) ∈ lExpPosDom S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z τ) :
     ∀ᶠ W : E in 𝓝 Z, ¬ IsLConjugate S D T x W τ := by
@@ -1039,7 +1033,7 @@ theorem eventually_not_isLConjugate
   exact fun hc => hc.2 hinj
 
 theorem isOpen_setOf_unique_nonconjugate_minimizer_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) {τ A : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) {τ A : ℝ}
     (K : Set M) (hK : IsCompact K) (U : Set M) (hU : IsOpen U)
     (hbdd : ∀ y : M, BddBelow {a : ℝ | ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α ∧
       α 0 = x ∧ α (Real.sqrt τ) = y ∧ lRegularizedAction S T α 0 (Real.sqrt τ) = a})

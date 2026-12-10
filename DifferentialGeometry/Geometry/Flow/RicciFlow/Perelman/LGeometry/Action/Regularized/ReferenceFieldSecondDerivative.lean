@@ -15,20 +15,19 @@ open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff _root_.Manifold _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem deriv_deriv_lRegularizedAction_div_le_of_reference_norm_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
     (a b : ℝ) (hab : a ≤ b) (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (uIcc a b))
     {p : M} (hinitial : (fun u ↦ f u a) =ᶠ[𝓝 (0 : ℝ)] fun _ ↦ p)
@@ -61,21 +60,21 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_norm_bounds
           (S.scalar (T - s ^ 2)) (scalarSmoothOfSolution S (T - s ^ 2)) (f 0 s))) ≤ C)
     (hRic : ∀ s ∈ Icc a b,
       Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (f 0 s) 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
+        (TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
           (S.ricci (T - s ^ 2)) (f 0 s))) ≤ N)
     (hAvel : ∀ s ∈ Icc a b,
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
-        (lVelocity (I := I) (f 0) s) (lVelocity (I := I) (f 0) s)) ≤ V)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s)) ≤ V)
     (hY : ∀ s ∈ Icc a b,
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Q)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Q)
     (hDY : ∀ s ∈ Icc a b,
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
         (covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)
         (covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ W)
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ W)
     (hs : ∀ s ∈ Icc a b, |s| ≤ R) :
     deriv (fun u ↦ deriv
       (fun v ↦ (head + lRegularizedAction S T (f v) a b) / (2 * b)) u) 0 ≤
@@ -86,37 +85,37 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_norm_bounds
   have htime : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular :=
     fun s hs ↦ (hgeo s hs).1
   have hint := intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff S hS T a b
-    (f 0) (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0)
-    (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0) hfield hfield htime
+    (f 0) (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)
+    (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0) hfield hfield htime
   have hindex := lRegularizedIndex_self_le_of_norm_bounds S T a b hab (f 0)
-    (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0) R K C N V Q W
+    (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0) R K C N V Q W
     hRm hHess hRic hAvel hY hDY hs hint
   have hderiv := hasDerivAt_deriv_lRegularizedAction_div_of_initial_germ
     S hS T f hf a b hgeo hinitial hterminal head
   have hEq := hderiv.deriv
   rw [hEq]
   have hindexDiv : lRegularizedIndex S T (f 0)
-      (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0)
-      (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0) a b / b ≤
+      (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)
+      (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0) a b / b ≤
       ((b - a) * ((1 / 2 : ℝ) * (W ^ 2 + K * Q ^ 2 * V ^ 2) +
         R ^ 2 * C * Q ^ 2 + 3 * R * N * V * Q ^ 2)) / b := by
     exact div_le_div_of_nonneg_right hindex hb.le
   have hterminalVelocity : Real.sqrt ((S.metric (T - b ^ 2)).inner (beta 0)
-      (lVelocity (I := I) (f 0) b) (lVelocity (I := I) (f 0) b)) ≤ V := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b)) ≤ V := by
     have h := hAvel b ⟨hab, le_rfl⟩
     rwa [hterminal.eq_of_nhds] at h
   have hbeta : MDifferentiableAt 𝓘(ℝ, ℝ) I beta 0 := by
     have hfEnd : ContMDiff 𝓘(ℝ, ℝ) I 8 (fun u ↦ f u b) :=
       hf.comp (contMDiff_id.prodMk contMDiff_const)
     exact (hfEnd.mdifferentiableAt (by norm_num)).congr_of_eventuallyEq hterminal.symm
-  have hpair := abs_covDerivAlong_velocity_pairing_div_le_of_reference_acceleration
+  have hpair := ParallelTransport.Derivative.abs_covDerivAlong_velocity_pairing_div_le_of_reference_acceleration
     g (S.metric (T - b ^ 2)) beta 0 hbeta hΛ hAconn hb hmetric hconnection
-    hvelocity hacceleration (lVelocity (I := I) (f 0) b) hterminalVelocity
+    hvelocity hacceleration (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b) hterminalVelocity
   have hpairLe :
       (S.metric (T - b ^ 2)).inner (beta 0)
           (covDerivAlong (S.metric (T - b ^ 2)) beta
             (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I beta u (1 : ℝ)) 0)
-          (lVelocity (I := I) (f 0) b) / (2 * b) ≤
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b) / (2 * b) ≤
       (Real.sqrt Λ * (L + A * B ^ 2) * V) / (2 * b) := by
     exact (le_abs_self _).trans hpair
   exact _root_.add_le_add hindexDiv hpairLe
@@ -131,20 +130,19 @@ open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff _root_.Manifold _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
     (a b : ℝ) (hab : a ≤ b) (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (uIcc a b))
     {p : M} (hinitial : (fun u ↦ f u a) =ᶠ[𝓝 (0 : ℝ)] fun _ ↦ p)
@@ -177,21 +175,21 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
           (S.scalar (T - s ^ 2)) (scalarSmoothOfSolution S (T - s ^ 2)) (f 0 s))) ≤ C)
     (hRic : ∀ s ∈ Icc a b,
       Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (f 0 s) 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
+        (TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
           (S.ricci (T - s ^ 2)) (f 0 s))) ≤ N)
     (hAvel : ∀ s ∈ Icc a b,
       Real.sqrt (g.inner (f 0 s)
-        (lVelocity (I := I) (f 0) s) (lVelocity (I := I) (f 0) s)) ≤ V)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s)) ≤ V)
     (hY : ∀ s ∈ Icc a b,
       Real.sqrt (g.inner (f 0 s)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Q)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Q)
     (hDY : ∀ s ∈ Icc a b,
       Real.sqrt (g.inner (f 0 s)
         (covDerivAlong (I := I) g (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)
         (covDerivAlong (I := I) g (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ W)
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ W)
     (hs : ∀ s ∈ Icc a b, |s| ≤ R) :
     let Vh := Real.sqrt Λ * V
     let Qh := Real.sqrt Λ * Q
@@ -212,13 +210,13 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
       _ = _ := Real.sqrt_mul hΛ _
   have hAvelActual (s : ℝ) (hs : s ∈ Icc a b) :
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
-        (lVelocity (I := I) (f 0) s) (lVelocity (I := I) (f 0) s)) ≤ Vh := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) s)) ≤ Vh := by
     exact (hscale s hs _).trans
       (mul_le_mul_of_nonneg_left (hAvel s hs) (Real.sqrt_nonneg _))
   have hYActual (s : ℝ) (hs : s ∈ Icc a b) :
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)
-        (lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Qh := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)) ≤ Qh := by
     exact (hscale s hs _).trans
       (mul_le_mul_of_nonneg_left (hY s hs) (Real.sqrt_nonneg _))
   have hcentral : ContMDiff 𝓘(ℝ, ℝ) I 8 (f 0) :=
@@ -226,11 +224,11 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
   have hDYActual (s : ℝ) (hs : s ∈ Icc a b) :
       Real.sqrt ((S.metric (T - s ^ 2)).inner (f 0 s)
         (covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)
         (covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
-          (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ Wh := by
-    exact covDerivAlong_norm_le_of_connection_bound g (S.metric (T - s ^ 2))
-      (f 0) (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) s
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s)) ≤ Wh := by
+    exact ParallelTransport.Derivative.covDerivAlong_norm_le_of_connection_bound g (S.metric (T - s ^ 2))
+      (f 0) (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) s
       (hcentral.mdifferentiableAt (by norm_num)) hΛ hAconn
       (hmetric s hs) (hconnection s hs) (hY s hs) (hAvel s hs) (hDY s hs)
   have hendpoint : f 0 b = beta 0 := hterminal.eq_of_nhds

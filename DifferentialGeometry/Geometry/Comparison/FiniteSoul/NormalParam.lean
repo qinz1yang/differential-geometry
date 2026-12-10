@@ -33,7 +33,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Intertwiner
 
@@ -108,7 +108,7 @@ theorem exists_normalParametrization_data
   classical
   have hr1 : 1 ≤ r := one_le_two.trans hr
   set mm : ℕ∞ω := ((r - 1 : ℕ∞) : ℕ∞ω) with hmm
-  have hmm_le : mm ≤ (r : ℕ∞ω) + 1 := coe_sub_one_le_add_one_tube
+  have hmm_le : mm ≤ (r : ℕ∞ω) + 1 := Exponential.coe_sub_one_le_add_one_tube
   obtain ⟨R, hRb, hRs⟩ := hbinv
   have hbS' : ∀ s, b s ∈ S := fun s => hbS ▸ mem_range_self s
   obtain ⟨K, ρ, nf, O, hOo, hρs, hρsupp, hnf, hσnor, hframe, hrank⟩ :=
@@ -358,7 +358,7 @@ theorem exists_normalParametrization
 
 end Param
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 
 noncomputable section
@@ -366,7 +366,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -374,8 +374,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -404,4 +404,4 @@ theorem exists_normalParametrization_circle
     exists_normalParametrization (EB := ℝ) g hr hS b hb hbS ⟨R, hRb, hR⟩
   exact ⟨b, hb, hbinj, hbS, K, Phat, ι, h1, h2, h3, h4, h5, h6, h9, h10⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

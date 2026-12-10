@@ -21,7 +21,7 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -32,14 +32,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (ha0 : 0 < a) (hab : a < b)
     {gamma : Real → M} {x : M} {Z : TangentSpace I x}
     (hgeo : IsLRegularizedCurveOn S D T gamma (uIcc (0 : Real) b) x Z)
@@ -60,9 +60,9 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
       covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hcenter : ∀ s ∈ Icc (0 : Real) b,
       (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] gamma)
     (hinj : Function.Injective fun B : E ↦
@@ -81,7 +81,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     (hON : ∀ i j,
       (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (P i b) (P j b) = if i = j then 1 else 0) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let beta : Real → M := fun s ↦ alpha (A0, s)
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
@@ -96,7 +96,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
   let beta : Real → M := fun s ↦ alpha (A0, s)
   let y : M := beta b
   let g : SmoothRiemannianMetric I M := S.metric (T - b ^ 2)
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let branch : M → Real := fun q ↦
     lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse q, s)) a b
   let W : Fin (Module.finrank Real E) →
@@ -107,7 +107,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     hKconn.ordConnected.out h0K hbK
   have haK : a ∈ K := hsegK ⟨ha0.le, hab.le⟩
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+    DifferentialGeometry.Geometry.Metric.exists_basis_of_metric_orthonormal
       (I := I) g y (fun i ↦ P i b) (by
       simpa only [g, y, beta] using hON)
   have hONbasis : ∀ i j,
@@ -174,7 +174,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -186,10 +186,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redLength_lap_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
@@ -277,7 +277,7 @@ theorem redLength_lap_le
   have hyb : y = alpha b := by
     rfl
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
+    DifferentialGeometry.Geometry.Metric.exists_basis_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
       intro i j
       rw [hgb, hyb]
       exact hONb i j)
@@ -305,7 +305,7 @@ theorem redLength_lap_le
               (P i b) (P i b) := by
       rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
         (fun i j ↦ if i = j then (1 : Real) else 0)
-        (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis)
         (hessTensorAt (I := I) g
           (fun q : M ↦ redLength S T x q tau) y)]
       simp only [hessTensorAt_apply]
@@ -389,7 +389,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -400,11 +400,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 variable [CompactSpace M] in
 theorem redLength_lap_K
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
@@ -506,10 +506,10 @@ private noncomputable def tangentFieldCast
 variable [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (ha0 : 0 < a) (hab : a < b)
     (x : M) (Z : TangentSpace I x)
     (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -532,9 +532,9 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hcenter : ∀ s ∈ Icc (0 : Real) b,
       (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] lRegularizedCurve S D T x Z)
     (hinj : Function.Injective fun B : E ↦
@@ -557,7 +557,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     (hON : ∀ i j,
       (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (P i b) (P j b) = if i = j then 1 else 0) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
     laplacian (I := I) (leviCivitaConnection (I := I)
@@ -591,7 +591,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
   have hPdiff (i : Fin (Module.finrank Real E)) (s : Real)
       (hs : s ∈ Icc a b) :
       DifferentiableAt Real (chartRepAt (I := I) beta (P i) s) s := by
-    apply differentiableAt_chartRepAt_of_contMDiffAt_two
+    apply ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
     exact (((hPsm i s (hOmegaSegment ⟨ha0.le.trans hs.1,
       hs.2⟩)).contMDiffAt
         (hOmega.mem_nhds (hOmegaSegment ⟨ha0.le.trans hs.1,
@@ -600,7 +600,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
   have hPcanDiff (i : Fin (Module.finrank Real E)) (s : Real)
       (hs : s ∈ Icc a b) :
       DifferentiableAt Real (chartRepAt (I := I) gamma (Pc i) s) s := by
-    exact (DifferentialGeometry.Geometry.Riemannian.chartRep_congr_curve
+    exact (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_congr_curve
       (I := I) (P i) (Pc i)
       (hcurve s hs) (hPcGerm i s hs)).differentiableAt_iff.mp (hPdiff i s hs)
   have hDPcan (i : Fin (Module.finrank Real E)) (s : Real)
@@ -608,7 +608,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma (Pc i) s =
         (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (gamma s) (Pc i s) := by
-    have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hc := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I)
       (S.metric (T - s ^ 2)) (P i) (Pc i)
       (hcurve s hs) (hPcGerm i s hs)
@@ -708,8 +708,8 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
         funext u
         rfl
       rw [heq]
-      simpa only [L, SolutionFamily.ricci_apply,
-        SolutionFamily.ricciAt, SolutionFamily.ricciAt] using heval
+      simpa only [L, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using heval
     have hc : Continuous
         (fun s : Real ↦ 2 * s * (s - a) / (b - a) ^ 2) :=
       ((continuous_const.mul continuous_id).mul
@@ -819,9 +819,9 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     intro s hs
     have hs' : s ∈ Icc a b := by simpa only [uIcc_of_le hab.le] using hs
     have heq := hcurve s hs'
-    have hvel : lVelocity (I := I) beta s =
-        lVelocity (I := I) gamma s := by
-      unfold lVelocity
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s := by
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)]
       rfl
     have hpt := heq.self_of_nhds
@@ -839,7 +839,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
         (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         (fun y ↦ lRegularizedAction S T
           (fun s ↦ alpha
-            ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y, s))
+            ((DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y, s))
           a b) (alpha (A0, b)) ≤
       2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T beta (fun s ↦ c s • P i s)

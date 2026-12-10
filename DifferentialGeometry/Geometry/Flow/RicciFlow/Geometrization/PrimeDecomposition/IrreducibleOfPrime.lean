@@ -19,18 +19,18 @@ set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 universe u
 
 theorem isIrreducible_or_sphereTwoTimesCircle_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M) :
+    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : ThreeManifold.IsPrime M) :
     ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.opposite.toClosedOrientedManifold) :=
-  isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime sphereTubeExtension
-    sphereSystemCapping capSideBallRecognition hM
+  isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime ThreeManifold.sphereTubeExtension
+    ThreeManifold.sphereSystemCapping ThreeManifold.capSideBallRecognition hM
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

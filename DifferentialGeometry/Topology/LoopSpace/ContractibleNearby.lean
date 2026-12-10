@@ -10,10 +10,10 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Topology.FreeLoop
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F]
@@ -24,8 +24,8 @@ variable [CompactSpace M] [T2Space M]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_forall_nullhomotopic_of_riemannianEDistOf_lt
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ≥0∞, 0 < ρ ∧
@@ -79,17 +79,17 @@ theorem exists_pos_forall_loopFamily_nullhomotopic_of_norm_sub_lt
   obtain ⟨δ, hδ, h⟩ := exists_pos_forall_nullhomotopic_of_norm_sub_lt g e he
   exact ⟨δ, hδ, fun {K} γ Γ J hγ hclose t ht => h (hγ t ht) fun z => hclose t ht z⟩
 
-end DifferentialGeometry.Topology.FreeLoop
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Topology.FreeLoop
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -128,4 +128,4 @@ theorem exists_pos_forall_loopFamily_nullhomotopic_of_iteratedFDerivWithin_zero
   exact ⟨δ, hδ, fun γ Γ J hγ h =>
     hclose γ Γ J hγ (loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero e γ Γ J δ h)⟩
 
-end DifferentialGeometry.Topology.FreeLoop
+end DifferentialGeometry.Topology.LoopSpace

@@ -36,7 +36,7 @@ theorem NearlyCuspidalBoundary.boundary_clause_of_negative_height_one
       metricRm04StandardAt g ((B.collar i).toFun (x, halfSpaceOneLift 1)) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2)) :
     ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-      curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 := fun _ p =>
+      CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 := fun _ p =>
   ⟨B.distanceToBoundary_lt_top p, B.curvatureRadius_le_distanceToBoundary_add_three hδ hneg p⟩
 
 end DifferentialGeometry.Geometry.Collapse

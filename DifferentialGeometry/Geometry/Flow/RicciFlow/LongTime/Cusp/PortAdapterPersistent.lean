@@ -7,14 +7,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSea
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 def persistentExterior (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
@@ -59,7 +59,7 @@ theorem exists_persistentCuspExterior_compressible_port
       ((L.decomposition j C).reconstructionAtlas.torusInPrime (L.decomposition j C).reconstruction s) x))
     (hperi : ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Torus),
       Function.Injective (FundamentalGroup.map ((L.truncation j i).boundary.boundaryMap q) y))
-    (G : TorusPresentation (NoCuts.carrier ((slices j).stage.toClosedOrientedManifold.component C)))
+    (G : TorusPresentation (Geometrization.carrier ((slices j).stage.toClosedOrientedManifold.component C)))
     (hseam : ∀ s : Fin (L.decomposition j C).boundary.count, ∃ (k : Fin G.pairing.count)
       (e : Torus ≃ₜ Torus), ∀ x, (L.decomposition j C).reconstructionAtlas.torusInPrime
         (L.decomposition j C).reconstruction s x = G.seamTorus k (e x))

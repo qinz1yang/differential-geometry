@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -45,28 +45,28 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
             (I := I) (M := M) g)
       let Ric := metricRicci (I := I) (M := M) g
       let nablaRic :=
-        totalNabla0S (I := I) 2 cov Ric
-          (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-      let nabla2Ric := totalNabla0SFun (I := I) 3 cov nablaRic x
+        TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+          (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+      let nabla2Ric := TensorNabla.Iterated.totalNabla0SFun (I := I) 3 cov nablaRic x
       (∑ i : Idx, nabla2Ric (vec4 (I := I) (basis i) (basis i) v w)) -
         nablaRic x (vec3 (I := I) (gradFun (I := I) g f x) v w) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   rw [weightedRoughLaplacian0S]
   dsimp only
-  rw [Tensor0SSpace.sub_apply]
+  rw [TensorField.Tensor0SSpace.sub_apply]
   rw [roughLap0STensor_apply]
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
     (identityInvMetric (Idx := Idx)) hinv]
   unfold metricTrace0S2InBasis
   rw [show (∑ i : Idx, ∑ j : Idx,
       identityInvMetric i j *
-        totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
-          (totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
+        TensorNabla.Iterated.totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
+          (TensorNabla.Iterated.totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
             (metricRicci (I := I) (M := M) g)
-            (totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
+            (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
               (by
                 simpa [leviCivitaConnection] using
                   (leviCivitaConnection_contMDiffCovariantDerivativeLocally
@@ -74,10 +74,10 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
               (metricRicci (I := I) (M := M) g))) x
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 (I := I) v w))) =
       ∑ i : Idx,
-        totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
-          (totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
+        TensorNabla.Iterated.totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
+          (TensorNabla.Iterated.totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
             (metricRicci (I := I) (M := M) g)
-            (totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
+            (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
               (by
                 simpa [leviCivitaConnection] using
                   (leviCivitaConnection_contMDiffCovariantDerivativeLocally

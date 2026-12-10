@@ -12,7 +12,7 @@ section
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -9,10 +9,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismAxisSign
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -76,4 +75,4 @@ theorem value_normalizes_axisI (n : ℕ) [NeZero n]
                 (characterQ n i : QH)) := by noncomm_ring
             _ = -axisI := by rw [ha]
 
-end DifferentialGeometry.Geometry.QuaternionPrismAxisSign
+end DifferentialGeometry.Geometry.Thurston

@@ -48,10 +48,10 @@ universe u
 structure SphericalSpaceFormGroup where
   group : Subgroup (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4))
   [finite : Finite group]
-  positive : ∀ γ : group, (Geometry.sphereDiffeo (n := 3) γ.val).preservesOrientation
+  positive : ∀ γ : group, (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val).preservesOrientation
     (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide))
   free : ∀ γ : group, ∀ x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
-    Geometry.sphereDiffeo (n := 3) γ.val x = x → γ = 1
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x = x → γ = 1
 
 attribute [instance] SphericalSpaceFormGroup.finite
 
@@ -60,7 +60,7 @@ namespace SphericalSpaceFormGroup
 variable (G : SphericalSpaceFormGroup)
 
 instance instMulActionSphere : MulAction G.group (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) where
-  smul γ x := Geometry.sphereDiffeo (n := 3) γ.val x
+  smul γ x := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x
   one_smul x := by
     apply Subtype.ext
     change (((1 : G.group) : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4))
@@ -78,12 +78,12 @@ instance instMulActionSphere : MulAction G.group (sphere (0 : EuclideanSpace ℝ
 instance instContMDiffConstSMulSphere :
     ContMDiffConstSMul (𝓡 3) ∞ G.group (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) where
   contMDiff_const_smul γ :=
-    (Geometry.sphereDiffeo (n := 3) γ.val).contMDiff
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val).contMDiff
 
 instance instContinuousConstSMulSphere :
     ContinuousConstSMul G.group (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) where
   continuous_const_smul γ :=
-    ((Geometry.sphereDiffeo (n := 3) γ.val).contMDiff).continuous
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val).contMDiff).continuous
 
 instance instIsCancelSMulSphere : IsCancelSMul G.group (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) where
   right_cancel' a b c h := by

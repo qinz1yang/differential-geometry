@@ -41,19 +41,14 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -190,4 +185,4 @@ theorem finiteFullPreparedMetric_closed_collar (b : BoundaryGB) :
     (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b)
     (w b).data.retainedInclusion (w b).properties.retained_embedding.contMDiff q v z).trans
       ((w b).properties.retained_metric q v z)
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

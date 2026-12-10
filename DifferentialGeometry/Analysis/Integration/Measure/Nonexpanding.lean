@@ -9,12 +9,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
-open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -96,4 +96,4 @@ theorem riemannianVolumeMeasure_image_le_of_local_edist_le
         (measure_iUnion hBdisj hBmeas).symm
     _ = (normalizedHausdorffMeasure 3 : Measure X) A := by rw [← hAB]
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

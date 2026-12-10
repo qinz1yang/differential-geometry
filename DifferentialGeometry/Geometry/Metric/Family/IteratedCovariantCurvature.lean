@@ -15,30 +15,29 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_succ_eq_covStep (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+theorem nablaKRm04Field_succ_eq_covStep (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (k : ℕ) :
     nablaKRm04Field (I := I) S t (k + 1) =
-      CheegerGromovCompactness.covStep (S.metric t) (4 + k)
+      Convergence.CovariantDerivative.covStep (S.metric t) (4 + k)
         (nablaKRm04Field (I := I) S t k) := by
   refine DFunLike.ext _ _ (fun x => ?_)
-  rw [CheegerGromovCompactness.covStep_apply]
+  rw [Convergence.CovariantDerivative.covStep_apply]
   rfl
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_eq_iteratedCurvatureTensor (S : SolutionFamily (I := I) (M := M))
+theorem nablaKRm04Field_eq_iteratedCurvatureTensor (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (k : ℕ) :
     nablaKRm04Field (I := I) S t k = iteratedCurvatureTensor (S.metric t) k := by
   induction k with
@@ -47,11 +46,11 @@ theorem nablaKRm04Field_eq_iteratedCurvatureTensor (S : SolutionFamily (I := I) 
     rw [nablaKRm04Field_succ_eq_covStep, ih, iteratedCurvatureTensor_succ_eq_covStep]
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_heq_curvCovDeriv (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+theorem nablaKRm04Field_heq_curvCovDeriv (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (k : ℕ) :
     HEq (nablaKRm04Field (I := I) S t k)
-      (CheegerGromovCompactness.curvCovDeriv (S.metric t) k) := by
+      (CurvatureOperator.Derivatives.curvCovDeriv (S.metric t) k) := by
   rw [nablaKRm04Field_eq_iteratedCurvatureTensor]
   exact (curvCovDeriv_heq_iteratedCurvatureTensor (S.metric t) k).symm
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

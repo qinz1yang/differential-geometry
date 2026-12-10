@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.VectorBundle.Riemannian.NormContinui
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -18,10 +17,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -85,15 +83,15 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 def metricDifference2JetNorm (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) : ℝ :=
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖
     + ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
     + ‖metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
@@ -102,19 +100,19 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricDifference2JetNorm_eq_riemannianNorm_sum
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
     metricDifference2JetNorm (I := I) g₀ g₁ g₂ x =
       ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖
         + ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
@@ -125,8 +123,8 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -134,11 +132,11 @@ theorem metricDifference2JetNorm_continuous
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Continuous (fun x : M => metricDifference2JetNorm (I := I) g₀ g₁ g₂ x) := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   let : TopologicalSpace
       (TotalSpace (TensorRSModel 0 2 ℝ E) (fun b : M => TensorRSSpace 0 2 I b)) :=
     pointwiseTensorRSTotalSpaceTopology 0 2
@@ -156,28 +154,28 @@ theorem metricDifference2JetNorm_continuous
     pointwiseTensorRSFiberBundle 0 4
   have hC2 : IsContinuousRiemannianBundle (TensorRSModel 0 2 ℝ E)
       (fun b : M => TensorRSSpace 0 2 I b) :=
-    TensorRSRiemannianBundleContinuous.tensorRS_isContinuousRiemannianBundle
+    ChartTensor.Inner.tensorRS_isContinuousRiemannianBundle
       (I := I) (M := M) g₀ 0 2
   have hC3 : IsContinuousRiemannianBundle (TensorRSModel 0 3 ℝ E)
       (fun b : M => TensorRSSpace 0 3 I b) :=
-    TensorRSRiemannianBundleContinuous.tensorRS_isContinuousRiemannianBundle
+    ChartTensor.Inner.tensorRS_isContinuousRiemannianBundle
       (I := I) (M := M) g₀ 0 3
   have hC4 : IsContinuousRiemannianBundle (TensorRSModel 0 4 ℝ E)
       (fun b : M => TensorRSSpace 0 4 I b) :=
-    TensorRSRiemannianBundleContinuous.tensorRS_isContinuousRiemannianBundle
+    ChartTensor.Inner.tensorRS_isContinuousRiemannianBundle
       (I := I) (M := M) g₀ 0 4
   have h0 : Continuous (fun x : M => ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖) :=
-    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+    DifferentialGeometry.Topology.VectorBundle.Riemannian.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 2 ℝ E) (V := fun b : M => TensorRSSpace 0 2 I b)
       (σ := fun x => metricDifferenceMixedSection (I := I) g₁ g₂ x)
       (metricDifferenceMixedSection (I := I) g₁ g₂).contMDiff.continuous
   have h1 : Continuous (fun x : M => ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖) :=
-    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+    DifferentialGeometry.Topology.VectorBundle.Riemannian.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 3 ℝ E) (V := fun b : M => TensorRSSpace 0 3 I b)
       (σ := fun x => metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)
       (metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
   have h2 : Continuous (fun x : M => ‖metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖) :=
-    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+    DifferentialGeometry.Topology.VectorBundle.Riemannian.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 4 ℝ E) (V := fun b : M => TensorRSSpace 0 4 I b)
       (σ := fun x => metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)
       (metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous

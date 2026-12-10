@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   [FiniteDimensional ℝ E₁]
@@ -45,7 +45,7 @@ theorem covDerivAlong_eq_zero_iff_of_is_local_isometry
         (fun s => mfderiv I₁ I₂ Φ (γ s) (V s)) t = 0 := by
   constructor
   · intro hzero
-    have hnat := mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
+    have hnat := ParallelTransport.Naturality.mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
     rw [hzero] at hnat
     simpa using hnat.symm
   · intro hzero
@@ -67,7 +67,7 @@ theorem covDerivAlong_eq_zero_iff_of_is_local_isometry
       exact h
     have hinj : Function.Injective (mfderiv I₁ I₂ Φ (γ t)) :=
       (ContinuousLinearMap.leftInverse_of_comp hcomp).injective
-    have hnat := mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
+    have hnat := ParallelTransport.Naturality.mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
     apply hinj
     rw [hnat, hzero]
     simp

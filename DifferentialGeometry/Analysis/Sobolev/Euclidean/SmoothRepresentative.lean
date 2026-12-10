@@ -29,7 +29,7 @@ theorem exists_contDiffOn_hasCompactSupport_ae_eq_of_forall_memWkp_two
       v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict Ω] u := by
   classical
   obtain ⟨u₀, hu₀_cdiff, hu_ae_u₀⟩ :=
-    EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
+    Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
       (d := d) hΩ hu
   obtain ⟨δ, η, hδ_pos, _hδ_subset, hη_cdiff, hη_compact, _hη_range,
       hη_one_cthick, hη_tsupp⟩ :=

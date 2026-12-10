@@ -30,7 +30,7 @@ noncomputable section
 
 open Set Filter Bundle
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -49,7 +49,7 @@ theorem laplacian_scalar_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
         chartInvGramOnE g x i j (extChartAt I x x) *
           (partialDeriv i (partialDeriv j (scalarOnE (I := I) x (metricScalarAt g)))
               (extChartAt I x x) -
-            ∑ k : Fin (Module.finrank ℝ E), chartChristoffel g x i j k (extChartAt I x x) *
+            ∑ k : Fin (Module.finrank ℝ E), ChartBridge.Christoffel.chartChristoffel g x i j k (extChartAt I x x) *
               partialDeriv k (scalarOnE (I := I) x (metricScalarAt g)) (extChartAt I x x)) := by
   have htrace := laplacian_eq_chart_hessian_trace g x (metricScalar_smooth g) (mem_chart_source H x)
   rw [htrace]
@@ -69,12 +69,12 @@ theorem normSq_ricci_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet hgood
   have hgram : ∀ k l : Fin (Module.finrank ℝ E),
-      g.inner x (chartBasisFamily (I := I) x hbase k) (chartBasisFamily (I := I) x hbase l) =
-        chartGramMatrix (I := I) g x x k l := by
+      g.inner x (Coordinates.Frame.chartBasisFamily (I := I) x hbase k) (Coordinates.Frame.chartBasisFamily (I := I) x hbase l) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k l := by
     intro k l
-    rw [chartBasisFamily_apply, chartBasisFamily_apply]
-    exact (chartGramMatrix_apply (I := I) g x x k l).symm
-  have hinv : MetricInverseInBasis (I := I) g x (chartBasisFamily (I := I) x hbase)
+    rw [Coordinates.Frame.chartBasisFamily_apply, Coordinates.Frame.chartBasisFamily_apply]
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply (I := I) g x x k l).symm
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x (Coordinates.Frame.chartBasisFamily (I := I) x hbase)
       (fun k l => chartInvGramMatrix (I := I) g x x k l) := by
     intro i j
     refine ⟨?_, ?_⟩
@@ -84,13 +84,13 @@ theorem normSq_ricci_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
     · simp only [hgram]
       rw [← Matrix.mul_apply, chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hbase,
         Matrix.one_apply]
-  rw [normSq0S_two_eq_coord g x (chartBasisFamily (I := I) x hbase) _ hinv]
+  rw [normSq0S_two_eq_coord g x (Coordinates.Frame.chartBasisFamily (I := I) x hbase) _ hinv]
   have hric : ∀ i j : Fin (Module.finrank ℝ E),
-      metricRicciAt g x (fun a : Fin 2 => if a = 0 then chartBasisFamily (I := I) x hbase i
-        else chartBasisFamily (I := I) x hbase j) =
+      metricRicciAt g x (fun a : Fin 2 => if a = 0 then Coordinates.Frame.chartBasisFamily (I := I) x hbase i
+        else Coordinates.Frame.chartBasisFamily (I := I) x hbase j) =
         chartRicciTensor g x i j (extChartAt I x x) := by
     intro i j
-    rw [chartBasisFamily_apply, chartBasisFamily_apply]
+    rw [Coordinates.Frame.chartBasisFamily_apply, Coordinates.Frame.chartBasisFamily_apply]
     exact (metricRicciAt_apply_eq_ricciTensor g x _ _).trans
       (ricciTensor_chartBasisVec_alpha_eq g x i j hgood)
   have hG : ∀ i j : Fin (Module.finrank ℝ E),
@@ -101,7 +101,7 @@ theorem normSq_ricci_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
 
 theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
     [BoundarylessManifold I M] (g : ℝ → SmoothRiemannianMetric I M)
-    {J : Set ℝ} (x : M) (hG : chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ}
+    {J : Set ℝ} (x : M) (hG : DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ}
     (ht₀ : t₀ ∈ J) :
     ContinuousWithinAt (fun t => laplacian (leviCivitaConnection (g t)) (g t) (metricScalarAt (g t)) x)
       J t₀ := by
@@ -110,12 +110,12 @@ theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
     rw [(isOpen_extChartAt_target x).interior_eq]
     exact mem_extChartAt_target x
   have hF :=
-    (scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g x hG) (t₀, e₀) ⟨ht₀, he₀⟩
+    (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g x hG) (t₀, e₀) ⟨ht₀, he₀⟩
   have hd1 : ∀ k : Fin (Module.finrank ℝ E), ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E =>
         partialDeriv k (fun y => scalarOnE (I := I) x (metricScalarAt (g r.1)) y) r.2)
       (J ×ˢ interior (extChartAt I x).target) (t₀, e₀) := fun k =>
-    partialDeriv_joint_contDiffWithinAt
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.partialDeriv_joint_contDiffWithinAt
       (fun s y => scalarOnE (I := I) x (metricScalarAt (g s)) y) k
       isOpen_interior ht₀ he₀ hF
   have hd2 : ∀ i j : Fin (Module.finrank ℝ E), ContDiffWithinAt ℝ ∞
@@ -123,7 +123,7 @@ theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
         (fun y => partialDeriv j
           (fun y' => scalarOnE (I := I) x (metricScalarAt (g r.1)) y') y) r.2)
       (J ×ˢ interior (extChartAt I x).target) (t₀, e₀) := fun i j =>
-    partialDeriv_joint_contDiffWithinAt
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.partialDeriv_joint_contDiffWithinAt
       (fun s y => partialDeriv j (fun y' => scalarOnE (I := I) x (metricScalarAt (g s)) y') y) i
       isOpen_interior ht₀ he₀ (hd1 j)
   have hΨ : ContDiffWithinAt ℝ ∞ (fun r : ℝ × E =>
@@ -131,13 +131,13 @@ theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
         chartInvGramOnE (g r.1) x i j r.2 *
           (partialDeriv i (fun y => partialDeriv j
               (fun y' => scalarOnE (I := I) x (metricScalarAt (g r.1)) y') y) r.2 -
-            ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (g r.1) x i j k r.2 *
+            ∑ k : Fin (Module.finrank ℝ E), ChartBridge.Christoffel.chartChristoffel (g r.1) x i j k r.2 *
               partialDeriv k (fun y => scalarOnE (I := I) x (metricScalarAt (g r.1)) y) r.2))
       (J ×ˢ interior (extChartAt I x).target) (t₀, e₀) :=
     ContDiffWithinAt.sum fun i _ => ContDiffWithinAt.sum fun j _ =>
-      (chartInvGramOnE_contDiffWithinAt g x hG i j ht₀ he₀).mul ((hd2 i j).sub
+      (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartInvGramOnE_contDiffWithinAt g x hG i j ht₀ he₀).mul ((hd2 i j).sub
         (ContDiffWithinAt.sum fun k _ =>
-          (chartChristoffel_contDiffWithinAt g x hG i j k ht₀ he₀).mul (hd1 k)))
+          (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_contDiffWithinAt g x hG i j k ht₀ he₀).mul (hd1 k)))
   have hc := hΨ.continuousWithinAt.comp (f := fun t : ℝ => (t, e₀)) (x := t₀)
     (continuous_id.prodMk continuous_const).continuousWithinAt (fun t ht => ⟨ht, he₀⟩)
   exact hc.congr (fun t _ => laplacian_scalar_eq_chart_sum (g t) x)
@@ -145,7 +145,7 @@ theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
 
 theorem continuousWithinAt_normSq_ricci_of_chartGramFamilySmoothWithinOn
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ} (x : M)
-    (hG : chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ} (ht₀ : t₀ ∈ J) :
+    (hG : DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ} (ht₀ : t₀ ∈ J) :
     ContinuousWithinAt (fun t => normSq0S (g t) x 2 (metricRicciAt (g t) x)) J t₀ := by
   set e₀ := extChartAt I x x with he₀def
   have he₀ : e₀ ∈ interior (extChartAt I x).target := by
@@ -159,10 +159,10 @@ theorem continuousWithinAt_normSq_ricci_of_chartGramFamilySmoothWithinOn
       (J ×ˢ interior (extChartAt I x).target) (t₀, e₀) :=
     ContDiffWithinAt.sum fun i _ => ContDiffWithinAt.sum fun j _ =>
       ContDiffWithinAt.sum fun k _ => ContDiffWithinAt.sum fun l _ =>
-        (((chartInvGramOnE_contDiffWithinAt g x hG i k ht₀ he₀).mul
-          (chartInvGramOnE_contDiffWithinAt g x hG j l ht₀ he₀)).mul
-          (chartRicciTensor_contDiffWithinAt g x hG i j ht₀ he₀)).mul
-          (chartRicciTensor_contDiffWithinAt g x hG k l ht₀ he₀)
+        (((DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartInvGramOnE_contDiffWithinAt g x hG i k ht₀ he₀).mul
+          (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartInvGramOnE_contDiffWithinAt g x hG j l ht₀ he₀)).mul
+          (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartRicciTensor_contDiffWithinAt g x hG i j ht₀ he₀)).mul
+          (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartRicciTensor_contDiffWithinAt g x hG k l ht₀ he₀)
   have hc := hΨ.continuousWithinAt.comp (f := fun t : ℝ => (t, e₀)) (x := t₀)
     (continuous_id.prodMk continuous_const).continuousWithinAt (fun t ht => ⟨ht, he₀⟩)
   exact hc.congr (fun t _ => normSq_ricci_eq_chart_sum (g t) x)
@@ -214,7 +214,7 @@ theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)
     intro y v w
     rw [localPullMetric_inner]
     exact hmetric y v w
-  obtain ⟨b, hON⟩ := exists_orthonormal_basis g x
+  obtain ⟨b, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
   let d : TangentSpace I x ≃L[ℝ] TangentSpace I (f x) :=
     hf.mfderivToContinuousLinearEquiv (by simp) x
   have hd (z : TangentSpace I x) : d z = mfderiv I I f x z :=
@@ -229,8 +229,8 @@ theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)
     intro i j
     rw [hb', hb', ← hmetric]
     exact hON i j
-  rw [normSq0S_two_eq_coord g x b _ (metricInverseInBasis_of_orthonormal g b hON),
-    normSq0S_two_eq_coord h (f x) b' _ (metricInverseInBasis_of_orthonormal h b' hON')]
+  rw [normSq0S_two_eq_coord g x b _ (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hON),
+    normSq0S_two_eq_coord h (f x) b' _ (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal h b' hON')]
   have hric : ∀ i j, metricRicciAt g x (fun a : Fin 2 => if a = 0 then b i else b j) =
       metricRicciAt h (f x) (fun a : Fin 2 => if a = 0 then b' i else b' j) := by
     intro i j
@@ -266,7 +266,7 @@ theorem scalarEvolutionRate_restrictOpen
 
 theorem continuousWithinAt_scalarEvolutionRate_of_chartGramFamilySmoothWithinOn
     [BoundarylessManifold I M] (g : ℝ → SmoothRiemannianMetric I M)
-    {J : Set ℝ} (x : M) (hG : chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ}
+    {J : Set ℝ} (x : M) (hG : DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ}
     (ht₀ : t₀ ∈ J) :
     ContinuousWithinAt (fun t => scalarEvolutionRate (g t) x) J t₀ :=
   (continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn g x hG ht₀).add

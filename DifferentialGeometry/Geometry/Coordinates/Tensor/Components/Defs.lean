@@ -12,23 +12,20 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureCom
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 section NormedComponents
 
@@ -52,14 +49,14 @@ noncomputable def dualCoordinateProductMultilinearMap (r : ℕ)
     ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ :=
   (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
     (fun k : Fin r =>
-      LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k)))
+      LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord (Idx k)))
 
 noncomputable def tensorChartComponentProjection (r s : ℕ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     TensorRSModel r s ℝ E →L[ℝ] ℝ :=
   (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ
-      (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k))).comp
+      (fun k : Fin s => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (Jdx k))).comp
     (ContinuousLinearMap.apply ℝ
       (ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
       (dualCoordinateProductMultilinearMap (E := E) r Idx))
@@ -70,7 +67,7 @@ noncomputable def tensorChartBasisElement (r s : ℕ)
     TensorRSModel r s ℝ E :=
   ContinuousLinearMap.smulRight
     (ContinuousMultilinearMap.apply ℝ (fun _ : Fin r => E) ℝ
-      (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Idx k)))
+      (fun k : Fin r => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (Idx k)))
     (dualCoordinateProductMultilinearMap (E := E) s Jdx)
 
 noncomputable def tensorChartBasisNormConstant (r s : ℕ) : ℝ :=
@@ -125,7 +122,7 @@ noncomputable def tensorChartComponent
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
+  Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
 
 section RawComponentSmoothness
@@ -160,9 +157,9 @@ noncomputable def tensorChartPushedRawModel
 
 end EuclideanComponents
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 end

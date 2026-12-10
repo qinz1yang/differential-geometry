@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -27,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -316,8 +313,8 @@ theorem sum_abstractHessian_orthonormal_eq_laplacian [I.Boundaryless]
   rw [show (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
           abstractHessian (I := I) g f x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
           chartHessianTensor (I := I) g x f k l x from by

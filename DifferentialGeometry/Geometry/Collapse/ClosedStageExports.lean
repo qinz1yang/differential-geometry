@@ -18,8 +18,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,19 +28,19 @@ universe u
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 abbrev ClosedChainBlock {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Type :=
-  BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
     S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)
 
 abbrev assembleStages {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : Boundary.ClosedModel W g) (Zr : ZeroDomains W) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
-    (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W (BoundaryTori.empty W) where
+    (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W) where
   zero := Zr
   cusp := M.cusp
   slim := sl
@@ -90,7 +90,7 @@ abbrev ClosedStageGeometryWithoutCharts.A {K : ℕ} {T : ClosedStaticThresholds 
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
     {choice : ClosedCutChoice S} {zero : ZeroDomainExit S}
-    (P : ClosedStageGeometryWithoutCharts choice zero) : SmoothDecompositionGeometry W (BoundaryTori.empty W) :=
+    (P : ClosedStageGeometryWithoutCharts choice zero) : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W) :=
   assembleStages M zero.rows P.slim P.edge P.circle
 
 structure SlimCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}

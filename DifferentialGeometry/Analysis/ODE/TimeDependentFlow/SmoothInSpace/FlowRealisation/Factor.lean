@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEqu
 public section
 
 section
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -215,10 +214,9 @@ namespace ODE
 
 open Bundle Set
 open scoped Manifold _root_.Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.LieDerivative
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan
 
 section Bridge
 
@@ -240,11 +238,11 @@ theorem leviCivita_basepoint_eq_rawFderiv_add_corrections
     (hCdiff : DifferentiableAt ℝ
       (fun z => chartMovingTriv (I := I) α z) (extChartAt I α α)) :
     (leviCivitaConnection (I := I) g) X α w
-      = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) α).symm
+      = (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) α).symm
           (fderiv ℝ (chartRawRepr (I := I) α X) (extChartAt I α α)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) α w)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) α w)
             + movingTrivCorrection (I := I) α X
-                (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) α w)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) α w)
             + christoffelCorrection (I := I) g α α
                 (chartESectionRepr (I := I) α X α) w) := by
   classical
@@ -409,9 +407,8 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Function Bundle Filter
 open scoped Manifold _root_.Topology ContDiff NNReal
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 section Discharge
 
@@ -547,15 +544,15 @@ theorem leviCivita_flowerScalepoint_eq_chartFderiv_add_corrections
       (extChartAt I (Φ_fam t x) (Φ_fam t x))) :
     (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x u)
-      = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x)).symm
+      = (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) (Φ_fam t x)).symm
           ((fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
                 (X : ∀ y : M, TangentSpace I y))
               (extChartAt I (Φ_fam t x) (Φ_fam t x))
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x))
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) (Φ_fam t x))
                 (mfderiv I I (Φ_fam t : M → M) x u))
             + movingTrivCorrection (I := I) (Φ_fam t x)
                 (X : ∀ y : M, TangentSpace I y)
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x))
+                ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) (Φ_fam t x))
                   (mfderiv I I (Φ_fam t : M → M) x u)))
           + christoffelCorrection (I := I) g (Φ_fam t x) (Φ_fam t x)
               (chartESectionRepr (I := I) (Φ_fam t x)
@@ -611,15 +608,15 @@ theorem variational_flow_flat_paired_residual_of_chart_realisation
   variational_flow_flat_paired_residual_hasDerivAt (I := I) g X Φ_fam t x v w
     T'v P'v T'w P'w hv_flat hw_flat hflatval_v hflatval_w
     (by
-      simpa only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+      simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
         tangentSpaceModelContinuousLinearEquiv_apply,
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply] using
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply] using
           leviCivita_flowerScalepoint_eq_chartFderiv_add_corrections
             (I := I) g X Φ_fam t x v hα hRdiff hCdiff)
     (by
-      simpa only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+      simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
         tangentSpaceModelContinuousLinearEquiv_apply,
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply] using
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply] using
           leviCivita_flowerScalepoint_eq_chartFderiv_add_corrections
             (I := I) g X Φ_fam t x w hα hRdiff hCdiff)
 

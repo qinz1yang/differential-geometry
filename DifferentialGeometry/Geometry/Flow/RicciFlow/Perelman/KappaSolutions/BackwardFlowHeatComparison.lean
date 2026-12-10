@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 universe u uE uH
@@ -21,15 +21,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem perelmanDensity_comparison_of_rescaled_reducedLength_limit_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : ℕ → PartialDiffeomorph I I L.M F.M ∞)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
@@ -39,7 +39,7 @@ theorem perelmanDensity_comparison_of_rescaled_reducedLength_limit_in_chart
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -53,7 +53,7 @@ theorem perelmanDensity_comparison_of_rescaled_reducedLength_limit_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ v) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ v z (0, chartModelBasis E k))) +
         metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * v z) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
@@ -65,7 +65,7 @@ theorem perelmanDensity_comparison_of_rescaled_reducedLength_limit_in_chart
   let u := fun w : ℝ × E => perelmanDensity n w.1
     (fun x => ell (x, projIcc 1 T hT.le w.1)) ((extChartAt I a).symm w.2)
   let A := fun (z : ℝ × E) i j => chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2
-  let B := fun (z : ℝ × E) i j k => chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2
+  let B := fun (z : ℝ × E) i j k => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2
   let d := fun z : ℝ × E =>
     ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, (A z i j * B z i j k) • chartModelBasis E k
   let rho := fun z : ℝ × E => metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2)
@@ -120,10 +120,10 @@ theorem perelmanDensity_comparison_of_rescaled_reducedLength_limit_in_chart
     exact hsuper z hz
 
 theorem backward_flow_limit_perelmanDensity_comparison_in_chart
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
@@ -134,7 +134,7 @@ theorem backward_flow_limit_perelmanDensity_comparison_in_chart
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -148,7 +148,7 @@ theorem backward_flow_limit_perelmanDensity_comparison_in_chart
           chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ v) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ v z (0, chartModelBasis E k))) +
         metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * v z) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1

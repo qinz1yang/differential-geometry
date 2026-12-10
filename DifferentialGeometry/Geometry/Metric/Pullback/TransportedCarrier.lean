@@ -13,7 +13,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open DifferentialGeometry.Topology
 
@@ -26,7 +26,7 @@ variable {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimens
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-def TransportedCarrier.metric {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) {m n : WithTop ℕ∞}
+def metric {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) {m n : WithTop ℕ∞}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _)) (hmn : m ≤ n)
     (hmr : m + 1 ≤ r) :
     ContMDiffRiemannianMetric IX m EX
@@ -34,20 +34,20 @@ def TransportedCarrier.metric {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) {m n : 
   finitePullbackMetric g (TransportedCarrier.identity F) hmn hmr
 
 omit [FiniteDimensional ℝ E] in
-@[simp] theorem TransportedCarrier.metric_inner {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
+@[simp] theorem metric_inner {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (y : TransportedCarrier F.toHomeomorph)
     (v w : TangentSpace IX y) :
-    (TransportedCarrier.metric F g hmn hmr).inner y v w =
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr).inner y v w =
       g.inner y.point (mfderiv IX I (TransportedCarrier.identity F) y v)
         (mfderiv IX I (TransportedCarrier.identity F) y w) :=
   rfl
 
 omit [FiniteDimensional ℝ E] in
-theorem TransportedCarrier.metric_eq_pullback {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
+theorem metric_eq_pullback {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) :
-    TransportedCarrier.metric F g hmn hmr =
+    DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr =
       Bundle.ContMDiffRiemannianMetric.pullback g (TransportedCarrier.identity F)
         (TransportedCarrier.identity F).contMDiff
         (fun y => by
@@ -67,33 +67,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-def TransportedCarrier.identityThree {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) (hr : 3 ≤ r) :
+def identityThree {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) (hr : 3 ≤ r) :
     TransportedCarrier F.toHomeomorph ≃ₘ^3⟮IX, I⟯ N where
   toEquiv := (TransportedCarrier.identity F).toEquiv
   contMDiff_toFun := (TransportedCarrier.identity F).contMDiff.of_le (WithTop.coe_le_coe.mpr hr)
   contMDiff_invFun :=
     (TransportedCarrier.identity F).symm.contMDiff.of_le (WithTop.coe_le_coe.mpr hr)
 
-theorem TransportedCarrier.metric_sectionalCurvature {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
+theorem metric_sectionalCurvature {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)
     (y : TransportedCarrier F.toHomeomorph) (v w : TangentSpace IX y) :
-    (TransportedCarrier.metric F g hmn hmr).sectionalCurvature y v w =
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr).sectionalCurvature y v w =
       g.sectionalCurvature y.point (mfderiv IX I (TransportedCarrier.identity F) y v)
         (mfderiv IX I (TransportedCarrier.identity F) y w) :=
   ContMDiffRiemannianMetric.sectionalCurvature_eq_of_pullback
-    (TransportedCarrier.metric F g hmn hmr) g hm hn
-    (TransportedCarrier.identityThree F hr) (fun _ _ _ => rfl) y v w
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr) g hm hn
+    (DifferentialGeometry.Geometry.Metric.Pullback.identityThree F hr) (fun _ _ _ => rfl) y v w
 
-theorem TransportedCarrier.metric_sectionalCurvature_nonneg {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
+theorem metric_sectionalCurvature_nonneg {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)
     (hsec : ∀ (x : N) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w)
     (y : TransportedCarrier F.toHomeomorph) (v w : TangentSpace IX y) :
-    0 ≤ (TransportedCarrier.metric F g hmn hmr).sectionalCurvature y v w := by
-  rw [TransportedCarrier.metric_sectionalCurvature F g hmn hmr hr hm hn]
+    0 ≤ (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr).sectionalCurvature y v w := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.metric_sectionalCurvature F g hmn hmr hr hm hn]
   exact hsec _ _ _
 
 end Sectional
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Geometry.Metric.Pullback

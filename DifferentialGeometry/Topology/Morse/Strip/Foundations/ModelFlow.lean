@@ -11,9 +11,9 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Topology.ModelField
+namespace DifferentialGeometry.Topology.Morse.Strip.Foundations
 
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
   (morseNorm morseNormalForm negPart posPart recombine recombine_decompose morseNormalForm_split)
 
 variable {n k : ℕ} (hk : k ≤ n)
@@ -136,7 +136,7 @@ theorem posPart_eq_zero_of_backward_bounded
     have hlev2 : morseNormalForm hk c (recombine hk (l • u₀) (l⁻¹ • v₀)) < c := by
       rw [← heq]
       exact hlev
-    rw [morseNormalForm_split hk c, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine] at hlev2
+    rw [morseNormalForm_split hk c, Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine] at hlev2
     have hlt : ‖l⁻¹ • v₀‖ ^ 2 < ‖l • u₀‖ ^ 2 := by linarith only [hlev2]
     have hnu : ‖l • u₀‖ ^ 2 = l ^ 2 * ‖u₀‖ ^ 2 := by
       rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
@@ -185,4 +185,4 @@ theorem posPart_eq_zero_of_backward_bounded
   linarith only [h1, h4, h5, hv0]
 
 
-end DifferentialGeometry.Topology.ModelField
+end DifferentialGeometry.Topology.Morse.Strip.Foundations

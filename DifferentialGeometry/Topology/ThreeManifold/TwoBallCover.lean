@@ -17,7 +17,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 
 theorem exists_sphere_diffeomorph_of_ball_chart_cover
@@ -52,4 +52,4 @@ theorem exists_sphere_diffeomorph_of_ball_chart_cover
   · intro z hz
     exact (congrArg e.symm (heG z hz)).symm.trans (e.symm_apply_apply _)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold

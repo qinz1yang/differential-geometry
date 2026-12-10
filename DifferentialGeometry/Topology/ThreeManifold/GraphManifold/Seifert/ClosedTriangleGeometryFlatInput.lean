@@ -10,9 +10,9 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
@@ -68,9 +68,9 @@ theorem f_apexTwo' {z : ℂ} (hz : ‖z - σ.vertexTwo‖ < D.apexRadius 1) :
   rfl
 
 theorem f_outer' {z : ℂ} (h0 : 0 < ‖z‖) (hz : ‖z‖ < D.apexRadius 2) :
-    z ∈ D.U ∧ D.f z = compactOuterGerm σ.p₃ z :=
+    z ∈ D.U ∧ D.f z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z :=
   D.f_outer z h0 hz
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

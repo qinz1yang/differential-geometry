@@ -34,9 +34,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 
 universe u uE uH
@@ -44,7 +44,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance terminalFatouTopology : TopologicalSpace F.M := F.topology
 local instance terminalFatouCharted : ChartedSpace H F.M := F.charted
@@ -64,16 +64,16 @@ theorem ancient_volumeMeasure_le_of_time_le
   have hRic : ∀ q ∈ Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
       0 ≤ F.S.ricciAt q y (vec2 w w) := by
     intro q hq y w
-    have hqmem : q ∈ ancientTimeInterval.carrier := hq.2.le.trans ht
+    have hqmem : q ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := hq.2.le.trans ht
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric q) y).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator q hqmem y n c a b
   have hmetric (x : F.M) (v : TangentSpace I x) :
       (F.S.metric t).inner x v v ≤ (F.S.metric s).inner x v v := by
-    have hanti := CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior F.S F.isSolution
+    have hanti := Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior F.S F.isSolution
       (a := s) (b := t) (fun _ hq => hq.2.trans ht)
       (fun _ hq => hq.2.trans_le ht) hRic x v
     exact hanti ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
@@ -89,8 +89,8 @@ section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -102,7 +102,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance terminalVolumeTopology : TopologicalSpace F.M := F.topology
 local instance terminalVolumeCharted : ChartedSpace H F.M := F.charted
@@ -122,13 +122,13 @@ theorem exists_ancientKappa_metric_inner_le_exp
   let K : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B
   refine ⟨K, mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _), ?_⟩
   intro s t hst ht x v
-  have hslab : Icc s t ⊆ ancientTimeInterval.carrier := fun r hr => hr.2.trans ht
-  have hreg : Ioo s t ⊆ ancientTimeInterval.regular := fun r hr => hr.2.trans_le ht
+  have hslab : Icc s t ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun r hr => hr.2.trans ht
+  have hreg : Ioo s t ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun r hr => hr.2.trans_le ht
   have hpde := metricPDE_Icc F.S F.isSolution hslab hreg
   have hric : ∀ r ∈ Icc s t, ∀ y : F.M, ∀ w : TangentSpace I y,
       |ricciTensor (F.S.metric r) y w w| ≤
         K * (F.S.metric r).inner y w w :=
-    fun r hr y w => ricci_quadratic_form_bound_of_solution_curvature_bound F.S y w
+    fun r hr y w => DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound F.S y w
       (hB r (hslab hr) y)
   have hpair := (metric_equiv_Icc_of_abs_ricciTensor_le F.S.metric hpde hric t ⟨hst, le_rfl⟩ x v).1
   calc

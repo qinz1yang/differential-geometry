@@ -12,7 +12,6 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -22,9 +21,9 @@ local notation "V" => EuclideanSpace ℝ (Fin 2)
 private theorem restrict_ball_eq_restrict_closedBall_plane (a : ℝ) :
     volume.restrict (Metric.ball (0 : V) a) =
       volume.restrict (Metric.closedBall (0 : V) a) := by
-  rw [← (measurePreserving_complex_plane_repr_ball a).map_eq,
-    ← (measurePreserving_complex_plane_repr_closedBall a).map_eq,
-    restrict_ball_eq_restrict_closedBall_complex]
+  rw [← (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_ball a).map_eq,
+    ← (Analysis.Integration.Measure.measurePreserving_complex_plane_repr_closedBall a).map_eq,
+    Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -104,7 +103,7 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
   let P : ℝ := max P₀ 0
   have hP : 0 ≤ P := le_max_right _ _
   have hPφ (x : V) : ‖φ x‖ ≤ P := (hP₀ x).trans (le_max_left _ _)
-  obtain ⟨δ, hδ, C, _, hbound⟩ := exists_compact_metric_range_bounds
+  obtain ⟨δ, hδ, C, _, hbound⟩ := Analysis.Calculus.Variation.exists_compact_metric_range_bounds
     hUt (hA.mono hUtU) hK hKUt P hP
   have hsym (y : F) (_hy : y ∈ K) (v z : F) : A y v z = A y z v := by
     exact g.symm (r y) _ _
@@ -219,7 +218,6 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
@@ -280,7 +278,7 @@ theorem exists_continuous_weak_euler_lagrange_representative_of_disk_energy_mini
         ∃ ρ : ℝ, 0 < ρ ∧ Metric.closedBall x₀ ρ ⊆ Metric.ball (0 : V) 1 ∧
           MapsTo (r ∘ v) (Metric.closedBall x₀ ρ) (extChartAt 𝓘(ℝ, E) p).source ∧
           MapsTo z (Metric.closedBall x₀ ρ)
-            (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid
+            (DifferentialGeometry.Analysis.Elliptic.chartTargetEuclid
               (I := 𝓘(ℝ, E)) p) ∧ ContinuousOn z (Metric.closedBall x₀ ρ) ∧
           (∀ x ∈ Metric.closedBall x₀ ρ,
             (extChartAt 𝓘(ℝ, E) p).symm ((toEuclidean (E := E)).symm (z x)) = r (v x)) ∧

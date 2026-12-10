@@ -12,9 +12,8 @@ noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +48,8 @@ structure ClosedFamilyInstanceDensity (K : ℕ) {D : ClosedEarlyData} {T : Close
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-    ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
+  ρ_bounds : ∀ p, Comparison.Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+    ρ p < 2 * Comparison.Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale)
   family : LocalChartFamilyWithWeakEdgeDensity M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
@@ -72,8 +71,8 @@ theorem nonempty_closedFamilyInstance {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) {δ εr Λz V : ℝ}
     (hV : R.later.split.V = V) (ρ : M.X → ℝ) (ρ_pos : ∀ p, 0 < ρ p)
-    (hwin : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-      ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale))
+    (hwin : ∀ p, Comparison.Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+      ρ p < 2 * Comparison.Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale))
     (hwit : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
       R.later.split.T₀ V δ)
     (P : LocalChartFamilyWithWeakEdgeDensity M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ

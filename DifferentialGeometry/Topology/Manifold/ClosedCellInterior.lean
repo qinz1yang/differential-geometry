@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry.Manifold
+open Set Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold

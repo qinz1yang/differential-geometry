@@ -15,14 +15,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -30,7 +29,7 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (V i)] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [Fintype κ] in
-theorem blockMarkerCLM_fderiv_eq_zero [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ) {c : ℝ}
+theorem blockMarkerCLM_fderiv_eq_zero [Finite κ] {Φ : E → DifferentialGeometry.Geometry.Metric.BlockSpace V} {a : E} (t : κ) {c : ℝ}
     (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) (h : E) :
     blockMarkerCLM t (fderiv ℝ Φ a h) = 0 := by
   have := Fintype.ofFinite κ
@@ -44,11 +43,11 @@ theorem blockMarkerCLM_fderiv_eq_zero [Finite κ] {Φ : E → BlockSpace V} {a :
   simpa using h4
 
 omit [Fintype κ] in
-theorem range_fderiv_le_ker_blockMarkerCLM [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ)
+theorem range_fderiv_le_ker_blockMarkerCLM [Finite κ] {Φ : E → DifferentialGeometry.Geometry.Metric.BlockSpace V} {a : E} (t : κ)
     {c : ℝ} (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) :
-    LinearMap.range (fderiv ℝ Φ a : E →ₗ[ℝ] BlockSpace V) ≤
-      LinearMap.ker ((blockMarkerCLM (V := V) t : BlockSpace V →L[ℝ] ℝ) :
-        BlockSpace V →ₗ[ℝ] ℝ) := by
+    LinearMap.range (fderiv ℝ Φ a : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace V) ≤
+      LinearMap.ker ((blockMarkerCLM (V := V) t : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace V →ₗ[ℝ] ℝ) := by
   rintro _ ⟨h, rfl⟩
   exact blockMarkerCLM_fderiv_eq_zero t hΦ hloc h
 

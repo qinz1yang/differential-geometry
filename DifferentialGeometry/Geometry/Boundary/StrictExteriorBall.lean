@@ -19,7 +19,7 @@ noncomputable section
 open Set Metric
 open scoped RealInnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Boundary
 
 private theorem dist_sq_lower_bound_of_inner_le
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -66,7 +66,7 @@ theorem dist_sq_lower_bound_of_regular_sublevel
     (hc : 0 < c) (hgrad : c ≤ ‖gradient g q‖) (hρ : 0 ≤ ρ) (hρM : ρ * M ≤ c / 2) :
     ρ ^ 2 + dist y q ^ 2 / 2 ≤
       dist y (q + ρ • (‖gradient g q‖⁻¹ • gradient g q)) ^ 2 := by
-  have hTaylor := norm_sub_sub_fderiv_le_of_contDiffOn hU hconv hg hM hq hy
+  have hTaylor := Analysis.norm_sub_sub_fderiv_le_of_contDiffOn hU hconv hg hM hq hy
   rw [Real.norm_eq_abs, hgq, sub_zero] at hTaylor
   have hinner : inner ℝ (gradient g q) (y - q) ≤ M / 2 * ‖y - q‖ ^ 2 := by
     rw [inner_gradient_left]
@@ -127,7 +127,7 @@ theorem exists_uniform_strict_exterior_ball_on_compact_regular_level
       (fun x hx => (hM₀ x (hball hx)).trans (le_max_left _ _))
       (Metric.mem_ball_self hδ) hy (hzero q hq) hgy hc (hgrad q hq) hρ.le hρM
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Boundary
 
 end
 

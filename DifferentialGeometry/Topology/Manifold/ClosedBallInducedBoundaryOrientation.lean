@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function Module Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 abbrev ClosedBallInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
@@ -85,7 +85,7 @@ private theorem boundary_inclusion_chain {L : ℝ} (hL : 0 < L) :
   let := closedBall_isManifold hL
   intro b
   exact mfderiv_comp b ((isSmoothEmbedding_closedBall_inclusion hL).contMDiff.mdifferentiableAt (by simp))
-    ((boundaryInclusion_contMDiff (I := 𝓡∂ 3) (M := ClosedBallInducedBoundaryOrientation.Ball L)).mdifferentiableAt (by simp))
+    ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := 𝓡∂ 3) (M := ClosedBallInducedBoundaryOrientation.Ball L)).mdifferentiableAt (by simp))
 
 theorem closedBallBoundaryIntrinsicFrame_apply {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL

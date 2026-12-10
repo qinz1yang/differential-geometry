@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set WithLp
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
 
@@ -140,7 +140,7 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
     rw [← hgoal]
     abel
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry
 

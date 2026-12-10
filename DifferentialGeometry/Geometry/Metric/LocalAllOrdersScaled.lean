@@ -23,14 +23,12 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
@@ -47,9 +45,9 @@ variable [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_scaleMetric
     {g : SmoothRiemannianMetric I M} {Ksec : Real} {x : M}
-    (hsec : Geometry.Riemannian.SectionalBoundedBelowAt (I := I) g x Ksec)
+    (hsec : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I) g x Ksec)
     (c : Real) (hc : 0 < c) :
-    Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+    DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
       (scaleMetric (I := I) c hc g) x (Ksec / c) := by
   intro v w
   have h := hsec v w
@@ -92,6 +90,6 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 end Corollary
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric
 
 end

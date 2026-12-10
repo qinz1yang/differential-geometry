@@ -4,28 +4,27 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Region
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem global_canonical_scalar_control_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L r ρV : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
@@ -68,7 +67,7 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     (hclosG : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -78,7 +77,7 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
         riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -107,7 +106,7 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
         riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -129,8 +128,8 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
             4 * R n < ((Kh n).event j').incoming.flow.scalar v' x →
-            ∀ ξ : TangentSpace ThreeModel x,
-              |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
+            ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+              |Evolution.Curvature.scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 (C2'.toNNReal : ℝ) * ((Kh n).event j').incoming.flow.scalar v' x *
                   Real.sqrt (((Kh n).event j').incoming.flow.scalar v' x) *
                   Real.sqrt ((((Kh n).event j').incoming.flow.metric v').inner x ξ ξ)) ∧
@@ -142,7 +141,7 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
             ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
               ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) := by
   intro Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
@@ -164,19 +163,19 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
     linarith
   have hwinB : ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
-    obtain ⟨e1, e2⟩ := window hRn hRw hvσ1 hτ le_rfl hX1 hLX
+    obtain ⟨e1, e2⟩ := LongTime.Local.window hRn hRw hvσ1 hτ le_rfl hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
       linarith [le_max_right B 0]
-    obtain ⟨e1, e2⟩ := window (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
+    obtain ⟨e1, e2⟩ := LongTime.Local.window (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_⟩
   · intro x hx hRx
     exact (Kh n).witness_of_hgood_slab (haT n) (hsT n) (has n) (seedTrace n) (y n) (R n)
       (L n) (hgood n) j' v hv1 hv2 hwin0.1 hvσ hwin0.2 h1 h2 x
-      (seed_triangle (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
+      (LongTime.Local.seed_triangle (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
   · intro x hx v' hv' hBv' hRx ξ
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
     exact (Kh n).gradient_of_hgood_slab hC2 (haT n) (hsT n) (has n) (seedTrace n) (y n)
@@ -184,8 +183,8 @@ theorem ObservedHistory.global_canonical_scalar_control_of_selection {eps C1' C2
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le ξ
   · have ha : (Tn n : ℝ) - r n ^ 2 / 2 ≤ v - B / ((Kh n).event j').incoming.flow.scalar v w :=
       (hroom n).trans (hwinB _ le_rfl).2
-    exact regionalKappa_of_closure (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
+    exact LongTime.Local.regionalKappa_of_closure (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
       hκn hdσ j' _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

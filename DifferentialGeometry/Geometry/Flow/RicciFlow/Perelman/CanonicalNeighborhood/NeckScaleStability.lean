@@ -12,7 +12,6 @@ public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -21,17 +20,16 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
-    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hSm : IsSolutionOn Sm ancientTimeInterval)
-    {alpha : ℝ} {p : P} (nk : StrongNeck Sm ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) p 0)
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)} (hSm : IsSolutionOn Sm DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {alpha : ℝ} {p : P} (nk : StrongNeck Sm DifferentialGeometry.Geometry.Neck.ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
@@ -39,13 +37,13 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Sm.scalar 0 p| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
       ∀ {x : M} {t : ℝ} (hQ : 0 < S.scalar t x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t (S.scalar t x)) (Icc b 0) D.carrier →
       MapsTo (parabolicTime t (S.scalar t x)) (Ioo b 0) D.regular →
-      ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
-      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
+      ∀ F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
+      DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
       ∃ nk' : StrongNeck S D (2 * alpha) x t,
         nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map F := by
@@ -84,19 +82,19 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     le_rfl hbase houter (hKU.trans hF) htime
   · intro q s hs z hz v
     obtain ⟨y, hy, rfl⟩ := hz
-    have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
+    have hzero : (0 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
       change (0 : ℝ) ≤ 0
       exact le_rfl
     let R := parabolicSolution Sm 0 (Sm.scalar 0 p) nk.Q_pos
-    have hR : IsSolutionOn R (DifferentialGeometry.RicciFlow.parabolicInterval ancientTimeInterval 0 (Sm.scalar 0 p) hzero) := parabolicSolution_isSolutionOn Sm hSm 0 (Sm.scalar 0 p)
+    have hR : IsSolutionOn R (DifferentialGeometry.RicciFlow.parabolicInterval DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 (Sm.scalar 0 p) hzero) := parabolicSolution_isSolutionOn Sm hSm 0 (Sm.scalar 0 p)
       nk.Q_pos hzero
     have hRdomain : Icc (-2 : ℝ) 0 ⊆
-        (parabolicInterval ancientTimeInterval 0 (Sm.scalar 0 p) hzero).carrier := by
+        (parabolicInterval DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 (Sm.scalar 0 p) hzero).carrier := by
       intro r hr
       change 0 + r / Sm.scalar 0 p ≤ 0
       simpa only [zero_add] using div_nonpos_of_nonpos_of_nonneg hr.2 nk.Q_pos.le
     have hRregular : Ioo (-2 : ℝ) 0 ⊆
-        (parabolicInterval ancientTimeInterval 0 (Sm.scalar 0 p) hzero).regular := by
+        (parabolicInterval DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 (Sm.scalar 0 p) hzero).regular := by
       intro r hr
       change 0 + r / Sm.scalar 0 p < 0
       simpa only [zero_add] using div_neg_of_neg_of_pos hr.2 nk.Q_pos

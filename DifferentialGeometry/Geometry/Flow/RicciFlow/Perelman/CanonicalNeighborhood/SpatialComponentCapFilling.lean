@@ -15,14 +15,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 variable [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 open scoped Classical in
@@ -38,7 +37,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
     (witness : CanonicalWitness S D epsc C1 C2 y t)
     (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
     (hanchor : ∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,

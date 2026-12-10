@@ -6,13 +6,11 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -61,4 +59,4 @@ theorem curvatureRadius_ne_top_of_negative_plane (g : SmoothRiemannianMetric I M
       _ < 1 / 8 := by norm_num
   exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top h3
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

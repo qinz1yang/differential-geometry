@@ -52,7 +52,7 @@ theorem exists_isManifold_superlevel
       (∀ x : S, (modelWithCornersEuclideanHalfSpace (m + 1)).IsBoundaryPoint x ↔ f x.1 = r)
   have h : P (Morse.sublevel (-f) (-r)) := by
     simpa only [P, Pi.neg_apply, neg_inj] using
-      Morse.exists_isManifold_sublevel (-f) (-r) hf.neg hneg
+      DifferentialGeometry.Topology.Manifold.exists_isManifold_sublevel (-f) (-r) hf.neg hneg
   change P {x | r ≤ f x}
   exact Eq.mp (congrArg P heq) h
 

@@ -30,7 +30,7 @@ theorem exists_nearby_point_of_arbitrarily_short_curves
 
 end Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -64,4 +64,4 @@ theorem exists_rank_one_pairedAngleComparison_in_open_set
   · intro p hp i j hij
     exact False.elim (hij (Subsingleton.elim _ _))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

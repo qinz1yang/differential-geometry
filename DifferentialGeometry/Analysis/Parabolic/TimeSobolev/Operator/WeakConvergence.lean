@@ -46,7 +46,7 @@ theorem timeOp_weak_lim
     filter_upwards [hconv n] with t ht
     exact ht.trans hn.le
   simpa only [timeOp] using
-    DifferentialGeometry.Analysis.Lp.multiplicationOperator_weak_tendsto
+    DifferentialGeometry.Analysis.Integration.Lp.multiplicationOperator_weak_tendsto
       A A_lim hA hA_lim C C_lim hC hC_lim huniform u u_lim hu
 
 theorem timeOp_weak_uniform
@@ -65,7 +65,7 @@ theorem timeOp_weak_uniform
       (fun n ↦ inner ℝ (timeOp (A n) (hA n) (C n) (hC n) (u n)) z) atTop
       (nhds (inner ℝ (timeOp A_lim hA_lim C_lim hC_lim u_lim) z)) := by
   simpa only [timeOp] using
-    DifferentialGeometry.Analysis.Lp.multiplicationOperator_weak_tendsto
+    DifferentialGeometry.Analysis.Integration.Lp.multiplicationOperator_weak_tendsto
       A A_lim hA hA_lim C C_lim hC hC_lim hconv u u_lim hu
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

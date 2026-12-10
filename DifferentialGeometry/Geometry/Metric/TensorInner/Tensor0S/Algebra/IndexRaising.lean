@@ -9,9 +9,9 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 
 noncomputable section
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,13 +29,13 @@ variable {Idx : Type*} [Fintype Idx] {x : M}
 def raiseAt (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x)) (a : Idx -> Real) :
     TangentSpace I x :=
-  ∑ p : Idx, (∑ l : Idx, basisInvMetric (I := I) g x basis p l * a l) • basis p
+  ∑ p : Idx, (∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * a l) • basis p
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem raiseAt_eq (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x)) (a : Idx -> Real) :
     raiseAt (I := I) g x basis a =
-      ∑ p : Idx, (∑ l : Idx, basisInvMetric (I := I) g x basis p l * a l) • basis p := rfl
+      ∑ p : Idx, (∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * a l) • basis p := rfl
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem raiseAt_lower (g : SmoothRiemannianMetric I M) (x : M)
@@ -43,12 +43,12 @@ theorem raiseAt_lower (g : SmoothRiemannianMetric I M) (x : M)
     raiseAt (I := I) g x basis (fun l : Idx => g.inner x V (basis l)) = V := by
   classical
   have hcoord : ∀ p : Idx,
-      (∑ l : Idx, basisInvMetric (I := I) g x basis p l * g.inner x V (basis l)) =
+      (∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * g.inner x V (basis l)) =
         basis.repr V p := by
     intro p
     set S : TangentSpace I x :=
       (tangentFlatEquiv (I := I) g x).symm (basis.coord p) with hS
-    have hb : ∀ l : Idx, basisInvMetric (I := I) g x basis p l = basis.repr S l := by
+    have hb : ∀ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l = basis.repr S l := by
       intro l
       rw [hS]
       exact basis.coord_apply l _
@@ -65,14 +65,14 @@ theorem raiseAt_lower (g : SmoothRiemannianMetric I M) (x : M)
         exact (tangentFlatEquiv (I := I) g x).apply_symm_apply _
       rw [h1, h2, h3]
       exact basis.coord_apply p V
-    calc (∑ l : Idx, basisInvMetric (I := I) g x basis p l * g.inner x V (basis l))
+    calc (∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * g.inner x V (basis l))
         = ∑ l : Idx, basis.repr S l * g.inner x V (basis l) :=
           Finset.sum_congr rfl fun l _ => by rw [hb l]
       _ = g.inner x V S := hsum
       _ = basis.repr V p := hflat
   rw [raiseAt_eq]
   calc (∑ p : Idx,
-        (∑ l : Idx, basisInvMetric (I := I) g x basis p l * g.inner x V (basis l)) • basis p)
+        (∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * g.inner x V (basis l)) • basis p)
       = ∑ p : Idx, basis.repr V p • basis p :=
         Finset.sum_congr rfl fun p _ => by rw [hcoord p]
     _ = V := basis.sum_repr V
@@ -80,39 +80,39 @@ theorem raiseAt_lower (g : SmoothRiemannianMetric I M) (x : M)
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem metField0 (g : SmoothRiemannianMetric I M) (x : M)
     (u Z : TangentSpace I x) :
-    metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) =
+    Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) =
       g.inner x u Z := by
-  rw [metricTensorField_apply]; simp
+  rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]; simp
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem inner_raiseAt (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x)) (a : Idx -> Real) (m : Idx) :
     g.inner x (raiseAt (I := I) g x basis a) (basis m) = a m := by
   classical
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (basisInvMetric (I := I) g x basis) := basisInvMetric_isInverse (I := I) g x basis
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis) := TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis
   have hrepr : ∀ p : Idx,
       basis.repr (raiseAt (I := I) g x basis a) p =
-        ∑ l : Idx, basisInvMetric (I := I) g x basis p l * a l := by
+        ∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis p l * a l := by
     intro p
     rw [raiseAt_eq]
     simp [Finsupp.single_apply]
   rw [← metField0 (I := I) g x (raiseAt (I := I) g x basis a) (basis m),
-    tensor02_expand (I := I) (metricTensorField (I := I) g x) basis
+    TensorField.tensor02_expand (I := I) (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x) basis
       (raiseAt (I := I) g x basis a) (basis m)]
   have hstep : ∀ p : Idx,
       basis.repr (raiseAt (I := I) g x basis a) p *
-          metricTensorField (I := I) g x
+          Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x
             (fun c : Fin 2 => if c = 0 then basis p else basis m) =
-        ∑ l : Idx, basisInvMetric (I := I) g x basis l p * a l *
+        ∑ l : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis l p * a l *
           g.inner x (basis p) (basis m) := by
     intro p
     rw [metField0, hrepr p, Finset.sum_mul]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [basisInvMetric_symm (I := I) g x basis p l]
+    rw [TensorInner.Cotangent.basisInvMetric_symm (I := I) g x basis p l]
   rw [Finset.sum_congr rfl fun p (_ : p ∈ Finset.univ) => hstep p, Finset.sum_comm]
   have hrow : ∀ l : Idx,
-      (∑ p : Idx, basisInvMetric (I := I) g x basis l p * a l * g.inner x (basis p) (basis m)) =
+      (∑ p : Idx, TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis l p * a l * g.inner x (basis p) (basis m)) =
         a l * (if l = m then (1 : Real) else 0) := by
     intro l
     rw [← (hinv l m).1, Finset.mul_sum]
@@ -152,6 +152,6 @@ theorem inner_sharpFlat (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
 
 end Pairing
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 
 end

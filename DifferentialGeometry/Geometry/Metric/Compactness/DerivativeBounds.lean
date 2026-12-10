@@ -20,14 +20,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_mfderiv_bound_of_compact_metricFamily
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
-    (hg : Curvature.tensor0SFamilyContinuousOnSet
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 K
-      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 1 f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ K, ∀ (x : M) (v : TangentSpace I x),
       ‖(mfderiv I 𝓘(ℝ, F) f x v : F)‖ ≤ C * Real.sqrt ((g t).inner x v v) := by
   obtain ⟨A, hA, hmet⟩ :=
-    Curvature.exists_metric_equivalence_bound_on_compact_time g hK hg (g 0)
+    DifferentialGeometry.Geometry.Metric.Family.exists_metric_equivalence_bound_on_compact_time g hK hg (g 0)
   obtain ⟨B, hB⟩ := exists_metric_mfderiv_bound (g 0) hf
   have hA0 : 0 ≤ A := zero_le_one.trans hA
   have hApos : 0 < A := zero_lt_one.trans_le hA

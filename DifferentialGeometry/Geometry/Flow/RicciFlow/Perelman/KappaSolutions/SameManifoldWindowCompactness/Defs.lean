@@ -10,7 +10,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 noncomputable section
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -21,9 +21,9 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-noncomputable def PointedCGHMaps.ofDiffeomorphFamily
+noncomputable def ofDiffeomorphFamily
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
     (phi : forall k : Nat,
       letI : TopologicalSpace P.M := P.topology
@@ -54,7 +54,7 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
       funext k
       exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
     rw [hsrc]
-    exact _root_.DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ P.M
+    exact _root_.DifferentialGeometry.Topology.ExhaustsByOpen.univ P.M
   · intro k
     have h : (psi k).source = (Set.univ : Set P.M) := by
       exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
@@ -65,15 +65,14 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
       change (phi k) P.basepoint = (X.term (subseq k)).basepoint
       exact hbase k)
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
 end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -94,16 +93,16 @@ noncomputable def SameManifoldFlowSeq.windowPointedManifold
 
 structure SameManifoldLimitEquationData
     (gInf : Real -> SmoothRiemannianMetric I M)
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
-  solution : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) where
+  solution : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
   isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) solution D
   agrees : forall t : Real, t ∈ D.carrier -> solution.metric t = gInf t
 
 namespace SameManifoldLimitEquationData
 
 omit [SigmaCompactSpace M] in
-noncomputable def ofSolution (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+noncomputable def ofSolution (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D) :
     SameManifoldLimitEquationData (I := I) (fun t => S.metric t) D where
   solution := S

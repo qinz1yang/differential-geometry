@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 universe u uE uH
 
@@ -24,8 +24,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : ℕ → Type u} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_metricBounds_of_convergence
     (g : ∀ k, SmoothRiemannianMetric I (M k)) {p : ∀ k, M k}
@@ -35,7 +35,7 @@ theorem exists_metricBounds_of_convergence
     (hell : ∀ k, (c k).MetricEquivOn (g k) (Metric.ball (0 : E) r))
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ContDiffOn ℝ (⊤ : ℕ∞) B (Metric.ball (0 : E) r))
-    (hconv : CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
       (fun k => (c k).metric (g k)) B) :
     ∃ (C : ℕ → ℝ) (mb : ∀ k, (c k).MetricBounds (g k)),
       ∀ k, (mb k).radius = r₀ ∧ (mb k).C = C := by
@@ -43,7 +43,7 @@ theorem exists_metricBounds_of_convergence
     fun k => ((c k).metric_cont_diff_on (g k) Metric.isOpen_ball (c k).smooth_to).mono
       (Metric.ball_subset_ball (hrr k))
   obtain ⟨C, hC, hbound⟩ :=
-    CheegerGromovCompactness.MapCInfConvergenceOnCompacts.exists_iteratedFDeriv_bound
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.exists_iteratedFDeriv_bound
       Metric.isOpen_ball hsmooth hB hconv (isCompact_closedBall (0 : E) r₀)
       (Metric.closedBall_subset_ball hr₀r)
   let mb : ∀ k, (c k).MetricBounds (g k) := fun k =>
@@ -55,7 +55,7 @@ theorem exists_metricBounds_of_convergence
       deriv := fun q z hz => hbound q k z (Metric.ball_subset_closedBall hz) }
   exact ⟨C, mb, fun _ => ⟨rfl, rfl⟩⟩
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -63,10 +63,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-open DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)] [∀ k, IsManifold I ∞ (M k)]
@@ -82,7 +82,7 @@ theorem metric_limit_symmetric_and_bounds
   have hpoint : ∀ z ∈ U, (∀ v w : E, B z v w = B z w v) ∧
       ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2 := by
     intro z hz
-    refine CheegerGromovCompactness.isSymm_and_two_sided_bound_of_tendsto
+    refine Analysis.Calculus.MapConvergence.isSymm_and_two_sided_bound_of_tendsto
       (l := atTop) (B := fun k => (c k).metric (g k) z) (Binf := B z) ?_ ?_ ?_ ?_
     · intro v w
       have hc : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) := by fun_prop
@@ -92,7 +92,7 @@ theorem metric_limit_symmetric_and_bounds
     · exact Eventually.of_forall fun k v => (hell k z hz v).1
     · exact Eventually.of_forall fun k v => (hell k z hz v).2
   exact ⟨fun z hz => (hpoint z hz).1, fun z hz => (hpoint z hz).2⟩
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -100,15 +100,15 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-open DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)]
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem metric_recenter_convergence
     (g : ∀ k, SmoothRiemannianMetric I (M k)) {p : ∀ k, M k}
@@ -150,6 +150,6 @@ theorem metricEquivOn_recenter
   exact MetricEquivOn.recenter (g k) a hr (hball k)
     (fun z hz => hell k z (htranslate hz))
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end

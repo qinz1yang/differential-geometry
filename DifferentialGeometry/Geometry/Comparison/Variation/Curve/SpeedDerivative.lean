@@ -15,19 +15,17 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,23 +35,21 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem speedSq_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (t : ℝ)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     HasDerivAt (fun s : ℝ => speedSq (I := I) g f s t)
       (2 * g.inner (f 0 t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun s : ℝ => f s t)
           (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))) 0 := by
   classical
-  open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
   set α : M := f 0 t with hα
   set γ : ℝ → M := fun s : ℝ => f s t with hγ
   set Vsec : ∀ s : ℝ, TangentSpace I (γ s) :=
@@ -94,11 +90,11 @@ theorem speedSq_hasDerivAt
     rw [hα]; exact mem_chart_source H (f 0 t)
   have hS_nhds : S ∈ nhds (0 : ℝ) := hS_open.mem_nhds h0S
   have hVeq_chartRep : ∀ s ∈ S, V s =
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+      _root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
         (I := I) γ Vsec 0 s := by
     intro s hs
     have hsrc : (fun u : ℝ => f s u) t ∈ (chartAt H α).source := hs
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have hbridge := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) (M := M) (γ := fun u : ℝ => f s u) ((hslice s).mdifferentiableAt (by norm_num)) α
         hsrc
     change V s =
@@ -115,29 +111,29 @@ theorem speedSq_hasDerivAt
       (fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)))
         (0, t) (1, 0) (0, 1)) 0 := by
     rw [hV]
-    exact TwoParameterDerivative.hasDerivAt_partial_snd (fun u v => extChartAt I α (f u v)) 0 t hF2
-  have hchartCurve_eq : AlongCurve.chartCurve (I := I) α γ
+    exact Coordinates.hasDerivAt_partial_snd (fun u v => extChartAt I α (f u v)) 0 t hF2
+  have hchartCurve_eq : ParallelTransport.AlongCurve.chartCurve (I := I) α γ
       = fun s : ℝ => extChartAt I α (f s t) := by
-    funext s; rw [AlongCurve.chartCurve_def, hγ]
+    funext s; rw [ParallelTransport.chartCurve_def, hγ]
   have hF1diff : DifferentiableAt ℝ
       (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) (0, t) :=
     (hF2.of_le one_le_two).differentiableAt one_ne_zero
-  have hu_hasDerivAt : HasDerivAt (AlongCurve.chartCurve (I := I) α γ)
+  have hu_hasDerivAt : HasDerivAt (ParallelTransport.AlongCurve.chartCurve (I := I) α γ)
       (fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) (0, t) (1, 0)) 0 := by
     rw [hchartCurve_eq]
-    exact TwoParameterDerivative.hasDerivAt_slice_fst (fun u v => extChartAt I α (f u v)) 0 t hF1diff
-  have hmem : AlongCurve.chartCurve (I := I) α γ 0 ∈
+    exact Coordinates.hasDerivAt_slice_fst (fun u v => extChartAt I α (f u v)) 0 t hF1diff
+  have hmem : ParallelTransport.AlongCurve.chartCurve (I := I) α γ 0 ∈
       interior (extChartAt I α).target := by
     have hxsrc : γ 0 ∈ (extChartAt I α).source := by
       rw [extChartAt_source]
       change f 0 t ∈ (chartAt H α).source
       rw [hα]; exact mem_chart_source H (f 0 t)
-    have hxtarget : AlongCurve.chartCurve (I := I) α γ 0 ∈ (extChartAt I α).target :=
+    have hxtarget : ParallelTransport.AlongCurve.chartCurve (I := I) α γ 0 ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hxsrc
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      _root_.DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) α hxtarget
-  have hbase := AlongCurve.chartGramAlongCurve_hasDerivAt_covariant
+  have hbase := ParallelTransport.chartGramAlongCurve_hasDerivAt_covariant
     (I := I) g α γ V V
     (uPrime := fun _ =>
       fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) (0, t) (1, 0))
@@ -149,7 +145,7 @@ theorem speedSq_hasDerivAt
         (0, t) (1, 0) (0, 1))
     hu_hasDerivAt hmem hV_hasDerivAt hV_hasDerivAt
   have hspeed_eq : (fun s : ℝ => speedSq (I := I) g f s t)
-      =ᶠ[nhds (0 : ℝ)] (fun s : ℝ => AlongCurve.chartGramAlongCurve (I := I) g α γ V V s) := by
+      =ᶠ[nhds (0 : ℝ)] (fun s : ℝ => ParallelTransport.AlongCurve.chartGramAlongCurve (I := I) g α γ V V s) := by
     filter_upwards [hS_nhds] with s hs
     have hsrc : f s t ∈ (chartAt H α).source := hs
     have hbase_set : f s t ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -168,23 +164,23 @@ theorem speedSq_hasDerivAt
       have hγ0 : γ 0 = α := by rw [hγ, hα]
       have hγs : γ s = f s t := rfl
       rw [hγ0, hγs]
-    rw [AlongCurve.chartGramAlongCurve_def]
+    rw [ParallelTransport.chartGramAlongCurve_def]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    have hchart : extChartAt I α (f s t) = AlongCurve.chartCurve (I := I) α γ s := by
-      rw [AlongCurve.chartCurve_def, hγ]
+    have hchart : extChartAt I α (f s t) = ParallelTransport.AlongCurve.chartCurve (I := I) α γ s := by
+      rw [ParallelTransport.chartCurve_def, hγ]
     rw [hchart]
-    rw [show (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    rw [show (_root_.DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (f s t)
               (Vsec s)) i
           = chartCoord (E := E) i (V s) from by rw [hVcoord]; rfl,
-       show (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+       show (_root_.DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (f s t)
               (Vsec s)) j
           = chartCoord (E := E) j (V s) from by rw [hVcoord]; rfl]
     ring
   have hderiv := hbase.congr_of_eventuallyEq hspeed_eq
   refine hderiv.congr_deriv ?_
-  set u0 : E := AlongCurve.chartCurve (I := I) α γ 0 with hu0
+  set u0 : E := ParallelTransport.AlongCurve.chartCurve (I := I) α γ 0 with hu0
   set DV : E :=
     fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)))
         (0, t) (1, 0) (0, 1)
@@ -196,23 +192,23 @@ theorem speedSq_hasDerivAt
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
   have hDV_eq :
       DV = chartCovDerivAlong (I := I) g α γ
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+        (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
           (I := I) γ Vsec 0) 0 := by
-    rw [chartCovDerivAlong_def, hDV]
+    rw [ParallelTransport.chartCovDerivAlong_def, hDV]
     have hVder0 : V 0 =
-        DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+        _root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
           (I := I) γ Vsec 0 0 := hVeq_chartRep 0 h0S
-    have huPrime0 : deriv (AlongCurve.chartCurve (I := I) α γ) 0
+    have huPrime0 : deriv (ParallelTransport.AlongCurve.chartCurve (I := I) α γ) 0
           = fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) (0, t) (1, 0) :=
       hu_hasDerivAt.deriv
     have hrepDeriv : deriv
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+          (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
             (I := I) γ Vsec 0) 0
         = fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)))
             (0, t) (1, 0) (0, 1) := by
       have hrep_hasDeriv :
           HasDerivAt
-            (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+            (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
               (I := I) γ Vsec 0)
             (fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)))
               (0, t) (1, 0) (0, 1)) 0 := by
@@ -223,11 +219,11 @@ theorem speedSq_hasDerivAt
     rw [hrepDeriv, huPrime0, hVder0]
   have hDV_intrinsic :
       DV = (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ α
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g γ Vsec 0) := by
     rw [hDV_eq]
     have hcc :=
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_chartCoord
+      _root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_chartCoord
       (I := I) g γ Vsec 0
     rw [hγ0] at hcc
     exact hcc.symm
@@ -238,24 +234,24 @@ theorem speedSq_hasDerivAt
     change _ = (trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ 0) (Vsec 0)
     rw [hγ0]
   have hu0_eq : u0 = extChartAt I α α := by
-    rw [hu0, AlongCurve.chartCurve_def, hγ, hα]
+    rw [hu0, ParallelTransport.chartCurve_def, hγ, hα]
   have hGram_eq : ∀ l j : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α l j u0 =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α α l j := by
+      _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j u0 =
+        _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α α l j := by
     intro l j
-    rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, hu0_eq,
+    rw [_root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hu0_eq,
       (extChartAt I α).left_inv (mem_extChartAt_source α)]
   have hinner_sum :
       g.inner α
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g γ Vsec 0)
           (Vsec 0)
         = ∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α l j u0 *
+            _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j u0 *
               chartCoord (E := E) l DV
               * chartCoord (E := E) j (V 0) := by
     have hrt1 : (trivializationAt E (TangentSpace I) α).symmL ℝ α DV
-        = DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        = _root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g γ Vsec 0 := by
       rw [hDV_intrinsic]
       exact (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
@@ -265,44 +261,44 @@ theorem speedSq_hasDerivAt
       exact (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
         (R := ℝ) hbase_set0 _
     rw [← hrt1, ← hrt2,
-      AlongCurve.inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α DV (V 0)]
+      ParallelTransport.inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α DV (V 0)]
     refine Finset.sum_congr rfl (fun l _ => Finset.sum_congr rfl (fun j _ => ?_))
     rw [hGram_eq l j]
   have hT2 :
       (∑ i : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α i l u0 *
+          _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l u0 *
             chartCoord (E := E) i (V 0)
             * chartCoord (E := E) l DV)
         = ∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α l j u0 *
+            _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j u0 *
               chartCoord (E := E) l DV
               * chartCoord (E := E) j (V 0) := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun l _ => Finset.sum_congr rfl (fun i _ => ?_))
-    rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_symm (I := I) g α i l u0]
+    rw [_root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α i l u0]
     ring
   symm
   calc
     (2 : ℝ) * g.inner α
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (_root_.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g γ Vsec 0) (Vsec 0) =
-        2 * (∑ l, ∑ j, DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+        2 * (∑ l, ∑ j, _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
           g α l j u0 * chartCoord (E := E) l DV * chartCoord (E := E) j (V 0)) :=
       congrArg (fun z : ℝ => 2 * z) hinner_sum
-    _ = (∑ l, ∑ j, DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+    _ = (∑ l, ∑ j, _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
           g α l j u0 * chartCoord (E := E) l DV * chartCoord (E := E) j (V 0))
-        + (∑ i, ∑ l, DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+        + (∑ i, ∑ l, _root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
           g α i l u0 * chartCoord (E := E) i (V 0) * chartCoord (E := E) l DV) := by
       rw [hT2]
       ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma speedSq_contDiff
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     ContDiff ℝ (7 : ℕ) (fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2) := by
   have hvel := velocity_totalSpace_contMDiff (I := I) (M := M) f hf
   let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
@@ -323,13 +319,13 @@ omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem speedIntegral_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (_hf : IsSmoothVariation (I := I) f) (_hL : 0 < L)
+    (_hf : Coordinates.IsSmoothVariation (I := I) f) (_hL : 0 < L)
     (_hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L, speedSq (I := I) g f 0 t = 1) :
     HasDerivAt
       (fun s : ℝ => ∫ t in (0 : ℝ)..L, Real.sqrt (speedSq (I := I) g f s t))
       (∫ t in (0 : ℝ)..L,
         (2 * g.inner (f 0 t)
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g (fun s : ℝ => f s t)
             (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
@@ -354,11 +350,11 @@ theorem speedIntegral_hasDerivAt
     intro t
     have hdiff : DifferentiableAt ℝ Φ (0, t) :=
       (hΦglobal.differentiable (by norm_num)).differentiableAt
-    exact TwoParameterDerivative.hasDerivAt_slice_fst (fun u v => Φ (u, v)) 0 t hdiff
+    exact Coordinates.hasDerivAt_slice_fst (fun u v => Φ (u, v)) 0 t hdiff
   have hderiv_eq : ∀ t : ℝ,
       fderiv ℝ Φ (0, t) (1, 0) =
         2 * g.inner (f 0 t)
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g (fun s : ℝ => f s t)
             (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)) := by
@@ -367,9 +363,9 @@ theorem speedIntegral_hasDerivAt
     exact (hslice t).unique (by simpa [Φ] using hD)
   simpa [Φ, hderiv_eq] using hmain
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 end

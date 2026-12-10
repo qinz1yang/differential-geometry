@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem properSpace_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -61,4 +61,4 @@ theorem exists_line_or_ray_isometry_of_not_isCompact_of_geodesic_dimH_le_one
   exists_line_or_ray_isometry_of_not_isCompact_of_dimH_le_one
     (arbitrarily_short_curves_of_metric_segments hsegments) hcomp hdim hnot p
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

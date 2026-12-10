@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem zeroLink_configuration (b : Bool) :
     ∃ (ι : Type) (dom inner outer : ι → Set (configurationW b).Carrier)
@@ -111,7 +111,7 @@ theorem regionsLink_configuration (b : Bool) :
     · rw [image_empty]
       exact configurationEdgeExcisedRegion_eq_empty true
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 section SphereCutConfiguration
 
@@ -124,7 +124,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphereSlimCut_subset_interior_empty : (SlimSubmersion.empty zeroW).slabImage ∪
     (SlimSubmersion.empty zeroW).facePoints ⊆ interior (∅ : Set (SlimSubmersion.empty zeroW).Base) := by
@@ -149,7 +149,7 @@ def sphereSlimCut : SlimCutPieces (SmoothDecompositionGeometry.smoothGeometry ze
   piece_range := fun j => j.elim0
   shared_eq := fun e => e.1.1.elim0
 
-def sphereStageGeometry : SmoothDecompositionGeometry zeroW (BoundaryTori.empty zeroW) :=
+def sphereStageGeometry : SmoothDecompositionGeometry zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW) :=
   SmoothDecompositionGeometry.smoothGeometry zeroDomains zeroCusps (SlimSubmersion.empty zeroW)
 
 def sphereCutChoice : CutChoice sphereStageGeometry :=
@@ -173,6 +173,6 @@ def sphereCutGeometry : CutGeometry sphereStageGeometry sphereCutChoice :=
     (fun _ b => b.elim0)
     (configurationResidualEmpty false) (configurationSharedEmpty false)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 end
 end SphereCutConfiguration

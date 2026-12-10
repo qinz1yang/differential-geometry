@@ -33,7 +33,7 @@ theorem LocallyFinitePLPieceIn.subset_openStar_of_isPreconnected [FiniteDimensio
     (hYs : ∀ s ∈ 𝒦.complex.faces, s.card = 3 → a ∉ s →
       Disjoint Y (convexHull ℝ (s : Set Ea))) :
     Y ⊆ openStar 𝒦.complex a := by
-  exact SimplicialComplex.subset_openStar_of_isPreconnected (m := 2)
+  exact PiecewiseLinear.subset_openStar_of_isPreconnected (m := 2)
     𝒦.complex 𝒦.locallyFinite (hK a ha)
     (hlinkfinite := (𝒦.geometricLink_faces_finite ha).to_subtype)
     hY hY𝒦 hYa (fun s hs hs3 has => hYs s hs (by omega) has)

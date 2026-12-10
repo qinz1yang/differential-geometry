@@ -13,17 +13,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.LinearAlgebra DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -109,14 +107,14 @@ theorem exists_descended_functional (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c
         u (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x v) =
           mvfderiv 𝓘(ℝ, E3) (Ĉ.edgeCoordG k) x.1 v := by
   intro _
-  let valB : Ĉ.edgeBaseOpens → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
+  let valB : Ĉ.edgeBaseOpens → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
     fun cc => ((cc : Ĉ.toChain.finalBase 1) :
-      BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
   have hval : ContMDiff (𝓡 1)
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞ valB :=
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) ∞ valB :=
     (A.edge_isManifold1.2.1).comp (contMDiff_subtype_val (I := 𝓡 1))
   have hproj := Ĉ.edgeProj_contMDiff A
-  let ℓ : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ :=
+  let ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ :=
     (ρ k.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k)
   have hℓ : ∀ z : Ĉ.edgeSource, ℓ (valB (Ĉ.edgeProj z)) = Ĉ.edgeCoordG k z.1 :=
     fun z => by
@@ -127,12 +125,12 @@ theorem exists_descended_functional (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c
         (Ĉ.toChain.E z.1)) / ρ k.1
     rw [gafStageQ_edgeVector L.toLocalChartAtlas k (Ĉ.toChain.E z.1), div_eq_inv_mul]
     rfl
-  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero
+  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero
       => ℝ²)) valB (Ĉ.edgeProj x) := (hval (Ĉ.edgeProj x)).mdifferentiableAt (by simp)
   have hpd : MDifferentiableAt 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x :=
     (hproj x).mdifferentiableAt (by simp)
   have hPv : MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
       (valB ∘ Ĉ.edgeProj) x := hmd.comp x hpd
   have hchain : mvfderiv 𝓘(ℝ, E3) (valB ∘ Ĉ.edgeProj) x =
       (mvfderiv (𝓡 1) valB (Ĉ.edgeProj x)).comp

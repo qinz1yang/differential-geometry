@@ -10,7 +10,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -20,7 +19,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 open scoped _root_.Manifold ContDiff _root_.Bundle _root_.Topology
 
@@ -38,9 +37,9 @@ omit [IsManifold I 1 M] in
 private theorem tensor_eval_cont
     {K : Set Real}
     {A : (t : Real) → (x : M) →
-      Tensor0SBundle.Tensor0SSpace
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x}
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn (fun s : Real ↦ A s x (vec2 v w)) K := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -56,8 +55,8 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem metricPDE_Icc
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
@@ -81,22 +80,22 @@ theorem metricPDE_Icc
     intro x v w
     have hcont := (tensor_eval_cont (I := I) hS.ricciCont x v w).mono hslab
     refine (hcont.congr fun s _ ↦ ?_).const_mul (-2)
-    simp only [SolutionFamily.ricci_apply,
-      SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     exact (metricRicciAt_apply_eq_ricciTensor (S.metric s) x v w).symm
   intro t ht x v w
   apply Analysis.Calculus.SmoothExtension.hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
     (hmetricCont x v w) (hricCont x v w) ?_ ht
   intro s hs
-  have hraw := metricDerivAt (I := I) S hS (⟨s, hreg hs⟩ : RealTimeInterval.RegularTime D) x v w
-  simpa [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using hraw
+  have hraw := metricDerivAt (I := I) S hS (⟨s, hreg hs⟩ : Analysis.TimeInterval.RealTimeInterval.RegularTime D) x v w
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using hraw
 
 end
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem metric_inner_antitoneOn_of_ricci_nonnegative
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
@@ -125,8 +124,8 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem edistCont_Icc
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b K : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
@@ -151,7 +150,7 @@ theorem edistCont_Icc
     have hdist : Continuous (fun y : M ↦
         riemannianEDistOf (I := I) (S.metric p.1) O y) := by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
         (I := I) (S.metric p.1) O
     exact hdist.comp continuous_snd
   have hlo : Continuous (fun q : Real × M ↦
@@ -220,8 +219,8 @@ end
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem complete_of_ricBound
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b K : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
@@ -251,7 +250,7 @@ theorem complete_of_ricBound
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open scoped _root_.Manifold ContDiff
 
@@ -262,7 +261,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [IsManifold I 1 M] [T2Space M]
 
 theorem metric_inner_antitoneOn_of_ricci_nonnegative_interior
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {a b : ℝ}
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (hRic : ∀ s ∈ Set.Ioo a b, ∀ y : M, ∀ w : TangentSpace I y,
@@ -284,7 +283,7 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative_interior
     have hs' : s ∈ Set.Ioo a b := by simpa only [interior_Icc] using hs
     exact mul_nonpos_of_nonpos_of_nonneg (by norm_num) (hRic s hs' x v)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Estimates
 
 namespace DifferentialGeometry.RicciFlow
 
@@ -298,7 +297,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem complete_at_earlier_time_of_ricci_nonnegative
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b s : ℝ}
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (hRic : ∀ t ∈ Set.Ioo a b, ∀ x : M, ∀ v : TangentSpace I x,
@@ -327,14 +326,14 @@ theorem complete_at_earlier_time_of_ricci_nonnegative
       ⟨r, hreg ⟨hs.1.trans_lt hr.1, hr.2⟩⟩ x v w
     have h' : HasDerivAt (fun u => (S.metric u).inner x v w)
         ((-2 : ℝ) * metricRicciAt (S.metric r) x (vec2 v w)) r := by
-      simpa only [SolutionFamily.family, SolutionFamily.ricciAt] using h
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using h
     exact h'.hasDerivWithinAt
   have hRic' : ∀ q ∈ Set.Ioo s b, ∀ x : M, ∀ u : TangentSpace I x,
       -(0 : ℝ) * (S.metric q).inner x u u ≤
         metricRicciAt (S.metric q) x (vec2 u u) := by
     intro q hq x u
     have h := hRic q ⟨hs.1.trans_lt hq.1, hq.2⟩ x u
-    simpa only [zero_mul, neg_zero, SolutionFamily.ricciAt] using h
+    simpa only [zero_mul, neg_zero, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using h
   have hle : ∀ x : M, ∀ v : TangentSpace I x,
       (S.metric b).inner x v v ≤ (S.metric s).inner x v v := by
     intro x v
@@ -349,7 +348,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -359,7 +358,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem complete_of_abs_ricciTensor_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b K s t : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hRic : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
@@ -384,7 +383,7 @@ theorem complete_of_abs_ricciTensor_le
     hpde' hric' hs ht hcomplete
 
 theorem complete_of_curvature_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b C s t : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hcurv : ∀ r ∈ Icc a b, ∀ x : M,
@@ -394,7 +393,7 @@ theorem complete_of_curvature_bound
     RiemannianMetricComplete (S.metric s) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact complete_of_abs_ricciTensor_le S hS hslab hreg
-    (fun r hr x v => ricci_quadratic_form_bound_of_solution_curvature_bound
+    (fun r hr x v => DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       S x v (hcurv r hr x)) hs ht hcomplete
 
 end DifferentialGeometry.RicciFlow

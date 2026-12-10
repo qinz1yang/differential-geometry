@@ -14,7 +14,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.EndpointDerivative
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
@@ -28,11 +27,11 @@ variable [CompleteSpace E]
 
 theorem initial_metric_derivative
     {a b : ℝ} (hab : a < b)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a b hab)) (x : M) (v w : TangentSpace I x) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab)) (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun t => (S.metric t).inner x v w)
       (-2 * ricciTensor (S.metric a) x v w) (Ici a) a := by
-  apply hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo hab S.metric
+  apply DifferentialGeometry.Geometry.Metric.Family.hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo hab S.metric
   · exact hS.smoothMetric.coeff_cont
   · intro y u z
     rw [continuousOn_iff_continuous_domRestrict]
@@ -41,7 +40,7 @@ theorem initial_metric_derivative
       (P := Ico a b) (τ := Subtype.val) (b := fun _ => y)
       continuous_subtype_val (fun t => t.property) continuous_const
       (v := fun i _ => vec2 u z i) (fun _ => continuous_const)
-    simpa only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using h
   · intro t ht y u z
     have h := metricDerivAt S hS ⟨t, ht⟩ y u z
@@ -54,31 +53,31 @@ end InitialMetricDerivative
 
 section LifetimeInterval
 
-def lifetimeInterval (T : ℝ≥0∞) (hT : 0 < T) : RealTimeInterval :=
-  if htop : T = ⊤ then RealTimeInterval.closedInfinite 0
-  else RealTimeInterval.closedOpen 0 T.toReal (ENNReal.toReal_pos hT.ne' htop)
+def lifetimeInterval (T : ℝ≥0∞) (hT : 0 < T) : Analysis.TimeInterval.RealTimeInterval :=
+  if htop : T = ⊤ then Analysis.TimeInterval.RealTimeInterval.closedInfinite 0
+  else Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T.toReal (ENNReal.toReal_pos hT.ne' htop)
 
 theorem lifetimeInterval_top :
-    lifetimeInterval ⊤ (by simp) = RealTimeInterval.closedInfinite 0 := by
+    lifetimeInterval ⊤ (by simp) = Analysis.TimeInterval.RealTimeInterval.closedInfinite 0 := by
   simp only [lifetimeInterval, dite_true]
 
 theorem lifetimeInterval_ofReal (T : ℝ) (hT : 0 < T) :
     lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT) =
-      RealTimeInterval.closedOpen 0 T hT := by
+      Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT := by
   simp only [lifetimeInterval, ENNReal.ofReal_ne_top, dite_false,
     ENNReal.toReal_ofReal hT.le]
 
 theorem lifetimeInterval_initial (T : ℝ≥0∞) (hT : 0 < T) :
     (lifetimeInterval T hT).initial = 0 := by
   by_cases htop : T = ⊤ <;> simp only [lifetimeInterval, htop, ↓reduceDIte,
-    RealTimeInterval.closedInfinite, RealTimeInterval.closedOpen]
+    Analysis.TimeInterval.RealTimeInterval.closedInfinite, Analysis.TimeInterval.RealTimeInterval.closedOpen]
 
 theorem mem_lifetimeInterval_carrier (T : ℝ≥0∞) (hT : 0 < T) (t : ℝ) :
     t ∈ (lifetimeInterval T hT).carrier ↔ 0 ≤ t ∧ ENNReal.ofReal t < T := by
   by_cases htop : T = ⊤
   · subst T
-    simp [lifetimeInterval_top, RealTimeInterval.closedInfinite]
-  · simp only [lifetimeInterval, htop, dite_false, RealTimeInterval.closedOpen, mem_Ico]
+    simp [lifetimeInterval_top, Analysis.TimeInterval.RealTimeInterval.closedInfinite]
+  · simp only [lifetimeInterval, htop, dite_false, Analysis.TimeInterval.RealTimeInterval.closedOpen, mem_Ico]
     constructor
     · intro ht
       exact ⟨ht.1, (ENNReal.ofReal_lt_iff_lt_toReal ht.1 htop).mpr ht.2⟩
@@ -89,8 +88,8 @@ theorem mem_lifetimeInterval_regular (T : ℝ≥0∞) (hT : 0 < T) (t : ℝ) :
     t ∈ (lifetimeInterval T hT).regular ↔ 0 < t ∧ ENNReal.ofReal t < T := by
   by_cases htop : T = ⊤
   · subst T
-    simp [lifetimeInterval_top, RealTimeInterval.closedInfinite]
-  · simp only [lifetimeInterval, htop, dite_false, RealTimeInterval.closedOpen, mem_Ioo]
+    simp [lifetimeInterval_top, Analysis.TimeInterval.RealTimeInterval.closedInfinite]
+  · simp only [lifetimeInterval, htop, dite_false, Analysis.TimeInterval.RealTimeInterval.closedOpen, mem_Ioo]
     constructor
     · intro ht
       exact ⟨ht.1, (ENNReal.ofReal_lt_iff_lt_toReal ht.1.le htop).mpr ht.2⟩
@@ -134,7 +133,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E]
 
 theorem isSolutionOn_lifetime_restrict {T T' : ℝ≥0∞} (hT : 0 < T) (hT' : 0 < T')
-    (h : T ≤ T') (S : SolutionFamily (I := I) (M := M))
+    (h : T ≤ T') (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S (lifetimeInterval T' hT')) :
     IsSolutionOn S (lifetimeInterval T hT) ∧
       S.metric = S.metric := by
@@ -144,7 +143,7 @@ theorem isSolutionOn_lifetime_restrict {T T' : ℝ≥0∞} (hT : 0 < T) (hT' : 0
 variable [BoundarylessManifold I M]
 
 theorem initial_metric_derivative_lifetime (T : ℝ≥0∞) (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (lifetimeInterval T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (lifetimeInterval T hT))
     (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun t => (S.metric t).inner x v w)
       (-2 * ricciTensor (S.metric 0) x v w) (Ici 0) 0 := by
@@ -173,21 +172,21 @@ theorem solutionOn_of_closed_gram
     {a b : ℝ} (hab : a < b) (g : ℝ → SmoothRiemannianMetric I M)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hRF : ∀ t ∈ Ioo a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (g t) x v w) t) :
     IsSolutionOn
       ({ metric := g } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab g
   · intro x₀ i j
     exact (hgram x₀ i j).mono (Set.prod_mono_left Ico_subset_Icc_self)
   · intro t ht x v w
     rcases eq_or_lt_of_le ht.1 with heq | hlt
     · subst t
-      exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hab g hgram hRF x v w
+      exact DifferentialGeometry.Geometry.Metric.Family.hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hab g hgram hRF x v w
     · exact (hRF t ⟨hlt, ht.2⟩ x v w).hasDerivWithinAt
 
 end ClosedInitialRicciEquation

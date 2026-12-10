@@ -15,7 +15,7 @@ open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Cylinder
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -29,7 +29,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval}
+  {F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval}
 
 local instance coverScalarTopology : TopologicalSpace F.M := F.topology
 local instance coverScalarCharted : ChartedSpace H F.M := F.charted
@@ -73,7 +73,7 @@ theorem metricScalarAt_eq_inv_sub (t : ℝ) (ht : t ≤ 0) (x : F.M) :
 theorem extinctionTime_eq_one_of_scalar_at_base_one
     (hbase : PointedFlowScalarAtBase F 1) : C.extinctionTime = 1 := by
   have hscalar : metricScalarAt (I := I) (F.S.metric 0) F.basepoint = 1 := by
-    simpa only [PointedFlowScalarAtBase, SolutionFamily.scalar]
+    simpa only [PointedFlowScalarAtBase, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
       using hbase
   have hvalue := C.metricScalarAt_eq_inv_sub 0 le_rfl F.basepoint
   rw [hscalar, sub_zero] at hvalue

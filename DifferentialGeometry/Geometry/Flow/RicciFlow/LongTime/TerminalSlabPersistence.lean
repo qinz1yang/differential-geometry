@@ -7,37 +7,37 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarContro
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem seed_closure_of_survival (H : ObservedHistory.{u})
+theorem seed_closure_of_survival (H : EventData.ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) {R L ρ θ K r ℓ aP : ℝ}
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (hpinJ : ∀ (k : Fin (H.eventCount + 1)) (τ : ℝ), τ ∈ H.stageDomain k → (σ : ℝ) - θ ≤ τ →
       τ ≤ σ → ∀ q : (H.stage k).Carrier,
-        InFixedHamiltonIveyRegion (H.stageMetric k τ) (aP + τ) q)
+        Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric k τ) (aP + τ) q)
     (haP : 1 ≤ aP + ((σ : ℝ) - θ))
     (htr : H.isTracedRegion σ y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
     (hrad : r + Real.exp (3 * Phi (9 * K) * θ) * ℓ ≤ ρ)
     (hdist : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y ρ,
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ), (σ : ℝ) - θ ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage σ) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage σ) (H.activeStage_mono hvs) x,
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
               (H.activeStage_mono (hvs.trans hsT)))
@@ -49,7 +49,7 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
     (x₁ : (H.stageAt σ).Carrier)
     (hx₁ : x₁ ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y r)
     (hjσ : Fin.last H.eventCount ≤ H.activeStage σ)
-    (tr : BackwardPointTrace H (Fin.last H.eventCount) (H.activeStage σ) hjσ x₁)
+    (tr : Surgery.Topology.BackwardPointTrace H (Fin.last H.eventCount) (H.activeStage σ) hjσ x₁)
     (v : ℝ) (hvθ : (σ : ℝ) - θ ≤ v) (hvσ : v ≤ σ) (hv1 : H.time (Fin.last H.eventCount) ≤ v)
     (x : (H.stage (Fin.last H.eventCount)).Carrier)
     (hx : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) v)
@@ -65,7 +65,7 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) := by
   have hdom : v ∈ H.stageDomain (Fin.last H.eventCount) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨hv1, hvσ.trans σ.2.2⟩
   obtain ⟨x', hx', -, A, hA, -⟩ := H.survives_of_traced_ball σ y hPhi hbound hpinJ haP htr
     hK hℓ hrad x₁ hx₁ (Fin.last H.eventCount) hjσ tr v hvθ hvσ hdom x hx
@@ -73,24 +73,24 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
   have hact : H.activeStage τI = Fin.last H.eventCount :=
     (H.mem_stageDomain_iff τI (Fin.last H.eventCount)).mp (by
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
       exact ⟨hτ1.le, τI.2.2⟩)
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
-  obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
+  obtain ⟨A', hA'⟩ := Local.exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
   have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)
   have h := hdist x' hx' τI hav hvs hτθ A'
-  rw [ObservedHistory.edist_congr_idx H hact τ hs hpt] at h
+  rw [EventData.ObservedHistory.edist_congr_idx H hact τ hs hpt] at h
   exact h
 
-theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_control_and_depth_extendable (Kh : ℕ → ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_control_and_depth_extendable (Kh : ℕ → EventData.ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
@@ -100,7 +100,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -113,9 +113,9 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (ha1 : ∀ n, 1 ≤ (aSeed n : ℝ))
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
     (hDext : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T) :
+      ∀ T : ℝ, 0 < T → EventData.ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
         ∀ᶠ n in atTop,
         ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
@@ -123,7 +123,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -165,7 +165,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -212,7 +212,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -279,7 +279,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
       linarith
     have hpinJ : ∀ (k : Fin ((Kh n).eventCount + 1)) (t : ℝ), t ∈ (Kh n).stageDomain k →
         (σ n : ℝ) - θb / R n ≤ t → t ≤ σ n → ∀ q : ((Kh n).stage k).Carrier,
-          InFixedHamiltonIveyRegion ((Kh n).stageMetric k t) (aP n + t) q := by
+          Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric k t) (aP n + t) q := by
       intro k t hdom htθ htσ q
       have h1n := ha1 n
       let tI : Icc (0 : ℝ) (Kh n).horizon := ⟨t, by linarith, htσ.trans (σ n).2.2⟩
@@ -305,4 +305,4 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_con
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   exact hfin
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

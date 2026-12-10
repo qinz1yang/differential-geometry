@@ -15,18 +15,17 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ} {p₀ : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} {p₀ : M}
   (initial : SpatialNeck g eps p₀)
 
 private structure NeckTube where
-  map : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞
+  map : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞
   source : univ ×ˢ Icc (0 : ℝ) 1 ⊆ map.source
   lower : ∀ q, map (q, 0) = initial.map (q, -1)
   point : M
@@ -117,7 +116,7 @@ private def initialNeckTube : NeckTube g initial := by
 private theorem NeckTube.exists_outward_neck
     (eta : ℝ)
     (hgraph : ∀ eps : ℝ, eps ≤ eta →
-      ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
+      ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
         (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
         (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
         nk₀.map (u₀, a) = nk₁.map (u₁, b) →
@@ -183,7 +182,7 @@ private theorem NeckTube.exists_outward_neck
 
 private def NeckTube.ClosedBy (T : NeckTube g initial) : Prop :=
   ∃ (η κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-    (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+    (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
     (∀ q, A (q, 0) = T.map (κ q, 1)) ∧
     (∀ q, A (q, 1) = initial.map (η q, -1)) ∧
@@ -273,10 +272,10 @@ theorem exists_spatial_neck_two_cylinders_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [CompactSpace M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (initial : SpatialNeck g eps p),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [CompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (initial : SpatialNeck g eps p),
           (∀ x : M, Nonempty (SpatialNeck g eps x)) →
-          ∃ (P A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+          ∃ (P A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
             (η κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧

@@ -16,7 +16,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,11 +25,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_contMDiffOn_one_of_two_chart_pieces
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (t : Fin 3 → Real) (p : Fin 2 → M) (gamma : Real → M)
     (u : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))
     (hpos : ∀ i : Fin 2, t i.castSucc < t i.succ)
@@ -117,10 +116,10 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_two_chart_pieces
     exact lChartAction_pair_le_of_lRegularizedAction_minimizer (I := I) S hS.smoothMetric hSc T t htmono p gamma u
       hsrc hrep hreg hmin v hvtar (hv0.trans hu0) (hv2.trans hu2) hvnode
   have hlocal0 : IsLocalMinOn
-      (lChartAction S D T (t 0) (p 0)) (sameTimeEnds (u 0)) (u 0) :=
+      (lChartAction S D T (t 0) (p 0)) (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u 0)) (u 0) :=
     lChartAction_isLocalMinOn_of_pair_minimality (I := I) S T t p u hchart hnode hcmp 0
   have hlocal1 : IsLocalMinOn
-      (lChartAction S D T (t 1) (p 1)) (sameTimeEnds (u 1)) (u 1) :=
+      (lChartAction S D T (t 1) (p 1)) (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u 1)) (u 1) :=
     lChartAction_isLocalMinOn_of_pair_minimality (I := I) S T t p u hchart hnode hcmp 1
   have hreg0 : ∀ r, r ∈ Icc (0 : Real) (partitionIntervalLength t 0) →
       T - (t 0 + r) ^ 2 ∈ D.regular := by

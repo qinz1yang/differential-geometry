@@ -6,7 +6,6 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

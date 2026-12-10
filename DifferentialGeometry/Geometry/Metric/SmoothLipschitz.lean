@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_comp_le_lintegral_of_metric_mfderiv_bound
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -64,8 +64,8 @@ theorem edist_comp_le_lintegral_of_metric_mfderiv_bound
     (hbound t ht (mfderiv 𝓘(ℝ) I γ t (1 : ℝ)))
   simpa only [ofReal_norm, ENNReal.ofReal_mul hL] using hb
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 private theorem edist_comp_le_metric_path_length_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) {f : M → F} {C : ℝ≥0} {U : Set M}
@@ -84,8 +84,8 @@ private theorem edist_comp_le_metric_path_length_of_contMDiffOn
   rw [restrict_Ioo_eq_restrict_Icc, ENNReal.ofReal_coe_nnreal] at h
   exact h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_comp_le_metric_path_length
     (g : SmoothRiemannianMetric I M) {f : M → F} {C : ℝ≥0}
@@ -99,8 +99,8 @@ theorem edist_comp_le_metric_path_length
   exact edist_comp_le_metric_path_length_of_contMDiffOn g isOpen_univ hf.contMDiffOn
     (fun z _ v => hbound z v) hγ (mapsTo_univ γ _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_map_le_of_metric_mfderiv_bound
     (g : SmoothRiemannianMetric I M) {f : M → F} {C : ℝ≥0} (hC : 0 < C)
@@ -155,8 +155,8 @@ theorem exists_riemannian_lipschitz_of_contMDiff
     exact (hB x v).trans (mul_le_mul_of_nonneg_right (by simp) (Real.sqrt_nonneg _))
   exact ⟨B + 1, by positivity, edist_map_le_of_metric_mfderiv_bound g (by positivity) hf hbound⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem norm_sub_le_mul_of_mfderiv_bound_on_ball
     (g : SmoothRiemannianMetric I M) {f : M → F} (x : M) {ρ B r : ℝ}
@@ -219,8 +219,8 @@ theorem norm_sub_le_mul_of_mfderiv_bound_on_ball
   rw [hC, ← ENNReal.ofReal_mul hB, edist_comm, eDist_eq_eNorm_sub, ← ofReal_norm] at hle
   exact ((ENNReal.ofReal_le_ofReal_iff (mul_nonneg hB hs.le)).mp hle).trans hBsa
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem abs_sub_le_mul_of_mfderiv_bound_on_ball
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}

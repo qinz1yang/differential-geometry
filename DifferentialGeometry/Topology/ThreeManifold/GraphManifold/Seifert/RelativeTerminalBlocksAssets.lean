@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer
 
 variable {W V Z : CompactCarrier.{u}} {T : TorusPresentation W} {U : TorusPresentation V}
   {R : TorusPresentation Z} {i : Fin T.components.count} {j : Fin U.components.count}
@@ -65,4 +65,4 @@ theorem relativeGeometry_model (τ : PieceTransfer T i U j)
       (M := U.cutCarrier.pieceInterior (U.components.piece j))
     (τ.relativeGeometry g).model = g.model := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer

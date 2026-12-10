@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
@@ -24,10 +23,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -348,15 +347,15 @@ end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -368,23 +367,23 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F}
+  {Φ : BoundaryStage.Slots P M F}
 
 def cuspRatio (i : Fin P.cusp.count)
-    (x : BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+    (x : BoundaryAmbient (BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
       (Fin P.cusp.count)) : ℝ :=
-  40 * blockMarkerCLM (V := fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
+  40 * blockMarkerCLM (V := fun _ : BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
       Fin P.cusp.count => ℝ²) (Sum.inr i) x -
     EuclideanSpace.proj (0 : Fin 2)
-      (blockVectorCLM (V := fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
+      (blockVectorCLM (V := fun _ : BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
         Fin P.cusp.count => ℝ²) (Sum.inr i) x)
 
 variable {Γ Sg eg : Fin 3 → ℝ}
-  {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
+  {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
   {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  {C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
+  {C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
 
-namespace CuspLocalModel
+
 
 theorem cuspRatio_comp (h0 : Φ.stageTags 0 = Finset.univ)
     (i : Fin P.cusp.count) (p : W.Carrier) :
@@ -394,6 +393,6 @@ theorem cuspRatio_comp (h0 : Φ.stageTags 0 = Finset.univ)
   rw [C.toChain.stageMap_zero_eq_E h0]
   rfl
 
-end CuspLocalModel
 
-end DifferentialGeometry.Geometry.Collapse.BoundaryStage
+
+end DifferentialGeometry.Geometry.Collapse.BoundaryCircle

@@ -7,11 +7,11 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
 open Filter Set
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Compactness.Fields
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -19,15 +19,15 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem eventually_laplacian_gSeqExt_comp_map
-    (Phi : PointedCGHMaps X P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Foundations.PointedCGHMaps X P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop,
@@ -55,4 +55,4 @@ theorem eventually_laplacian_gSeqExt_comp_map
     (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.metric t)
     hU hPhi (hm t) hV hf (hKU hy) hyV
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields

@@ -13,7 +13,7 @@ open Bundle
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem fourPointComparison_zero_ball_finite [CompleteSpace M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
@@ -32,7 +32,7 @@ theorem fourPointComparison_zero_ball_finite [CompleteSpace M] {n : ℕ∞ω}
       0 ≤ g.sectionalCurvature y v w) :
     fourPointComparison 0 (Metric.ball o R) := by
   obtain ⟨gSeq, hbil, hcurv⟩ :=
-    DifferentialGeometry.Geometry.MetricSmoothing.exists_smooth_approximants_sigmaCompact g hn
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_sigmaCompact g hn
   exact fourPointComparison_zero_ball_of_approximants g hnorm gSeq hbil hcurv o R hsec
 
 theorem metricComparisonAngle_sum_le_two_pi_finite [CompleteSpace M] {n : ℕ∞ω}
@@ -53,4 +53,4 @@ theorem metricComparisonAngle_sum_le_two_pi_finite [CompleteSpace M] {n : ℕ∞
     ha hb hc
   simpa only [comparisonAngleNegCurvature_zero, metricComparisonAngle] using h
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Set Metric MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -173,4 +173,4 @@ theorem real_line_two_stratum_list_example :
     ⟨6, by rw [mem_closedBall, Real.dist_eq]; norm_num [abs_of_neg],
       by rw [mem_ball, Real.dist_eq]; norm_num⟩).2.2.2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

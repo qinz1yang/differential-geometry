@@ -14,26 +14,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure LocalChartAtlasWithEdgeDisk (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -68,7 +61,7 @@ theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Typ
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g) {p : X} {r v a b : ℝ} (hr : 0 < r) {K : ℕ}
     (Acurv : ℝ → ℝ) (hab : 2 * b⁻¹ + 2 < a)
-    (hvol0 : v ≤ (ballVolume (normalizedCenterMetric g r hr) p 1).toReal)
+    (hvol0 : v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric g r hr) p 1).toReal)
     (hder0 : ∀ R, 0 < R → 2 * R + 2 < a → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g r hr) k y ≤ Acurv R) :
@@ -98,7 +91,7 @@ theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Typ
     exact key _ _ _ _ (inv_pow r 2).symm
   have hvol0' : v ≤ (riemannianVolumeMeasure 𝓘(ℝ, E3) X gR (riemannianBallOf gR p 1)).toReal := by
     rw [hmeq] at hvol0
-    simpa [ballVolume] using hvol0
+    simpa [DifferentialGeometry.Geometry.Measure.ballVolume] using hvol0
   have hder0' : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf gR p R, curvatureDerivativeNorm gR k y ≤ Acurv R := by
     intro R hR hRb k hk y hy
@@ -107,7 +100,7 @@ theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Typ
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
   have hball : ∀ q : X, ∀ s : ℝ, riemannianBallOf gR q s = ball q s := fun q s =>
     DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR q s
-  exact DifferentialGeometry.Geometry.Riemannian.normalized_volume_and_derivatives gR hball
+  exact DifferentialGeometry.Geometry.Metric.normalized_volume_and_derivatives gR hball
     Acurv hvol0' hder0'
 
 theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
@@ -124,8 +117,8 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{0, 0} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ →
       (∀ p ∈ J,
         have hmetric := simultaneousMetricAlignment g hEnorm
@@ -176,10 +169,10 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
     {Je : Set X} (hJefin : Je.Finite)
     (hJeE : ∀ p ∈ Je, @isEdgePoint.{0, 0} X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s)
     (hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-      SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2))
-    (hsecb : ∀ p ∈ Je, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2))
+      Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2))
+    (hsecb : ∀ p ∈ Je, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2))
     (hab : 2 * b⁻¹ + 2 < a)
-    (hvol0 : ∀ p ∈ Je, v ≤ (ballVolume (normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal)
+    (hvol0 : ∀ p ∈ Je, v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal)
     (hder0 : ∀ p ∈ Je, ∀ R, 0 < R → 2 * R + 2 < a → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Acurv R) :

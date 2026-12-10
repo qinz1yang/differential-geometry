@@ -11,9 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-open DifferentialGeometry.Topology
 
 theorem exists_unique_fundamentalClass_sphereThree
     (o : TangentOrientationSection SphereThree) :

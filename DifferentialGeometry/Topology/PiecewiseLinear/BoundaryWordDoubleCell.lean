@@ -72,9 +72,9 @@ omit [FiniteDimensional ℝ E] in
 theorem not_loopClassMeets_boundaryLoop (S : NormalSystem E)
     [PathConnectedSpace S.boundaryNeighborhoodSpace] :
     ¬loopClassMeets S.boundaryLoop S.basepoint S.normalSubgroup := by
-  have hclass : FreeLoop.conjugacyClass S.boundaryLoop S.basepoint =
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass S.boundaryLoop S.basepoint =
       normalSystemLoopConjugacyClass S.basepoint S.boundaryLoop S.connector :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong S.connector S.boundaryBasedLoop
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong S.connector S.boundaryBasedLoop
   intro hmeet
   exact S.loopClass_avoids_normal (hclass ▸ hmeet)
 

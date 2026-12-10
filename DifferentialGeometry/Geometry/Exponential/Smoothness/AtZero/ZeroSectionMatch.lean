@@ -9,19 +9,18 @@ noncomputable section
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section ChartTargetInterior
 
@@ -179,9 +178,9 @@ theorem expMap_contMDiffAt_zero_of_match_at_zero
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

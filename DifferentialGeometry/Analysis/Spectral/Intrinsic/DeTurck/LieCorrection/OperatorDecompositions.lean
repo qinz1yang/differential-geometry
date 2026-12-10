@@ -7,19 +7,17 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open LieCorrectionZeroFiberOperators
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

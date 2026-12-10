@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 omit [T2Space M] in
 private theorem metric_inner_hasDerivAt_mvfderiv
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -45,26 +45,26 @@ private theorem metric_inner_hasDerivAt_mvfderiv
     (Ft := fun y => h y (vec2 (Y y) (Z y)))
     BoundarylessManifold.isInteriorPoint (hsmooth Y Z x) ?_ ?_ ?_ v
   · intro s
-    simpa [hYZ, metricTensorField_apply, vec2] using
-      (tensor0SField_eval_smooth_slots_contMDiffAt
-        (metricTensorField (I := I) (g s)) ![Y, Z] x).mdifferentiableAt (by simp)
+    simpa [hYZ, MetricCompatibility.Tensor.metricTensorField_apply, vec2] using
+      (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (g s)) ![Y, Z] x).mdifferentiableAt (by simp)
   · simpa only [hYZ] using
-      (tensor0SField_eval_smooth_slots_contMDiffAt h ![Y, Z] x).mdifferentiableAt (by simp)
+      (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt h ![Y, Z] x).mdifferentiableAt (by simp)
   · exact fun y => hderiv y (Y y) (Z y)
 
 omit [T2Space M] in
 private theorem metric_nabla_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
         (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) :
     HasDerivAt
-      (fun s => nabla0SFun 2 (leviCivitaConnection (g t)) X (metricTensorField (I := I) (g s)) x
+      (fun s => TensorNabla.nabla0SFun 2 (leviCivitaConnection (g t)) X (MetricCompatibility.Tensor.metricTensorField (I := I) (g s)) x
         (vec2 (Y x) (Z x)))
-      (nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x))) t := by
+      (TensorNabla.nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x))) t := by
   have hYZ (y : M) : (fun a : Fin 2 => (![Y, Z] a) y) = vec2 (Y y) (Z y) := by
     funext a
     fin_cases a <;> rfl
@@ -73,11 +73,11 @@ private theorem metric_nabla_hasDerivAt
     fin_cases a <;> rfl
   have hswap := metric_inner_hasDerivAt_mvfderiv g h t hderiv hsmooth Y Z x (X x)
   have hd := nabla0SFun_hasDerivWithinAt_pt (I := I) (leviCivitaConnection (g t)) X ![Y, Z]
-    (fun s => metricTensorField (I := I) (g s)) (fun _ => h) Set.univ x t
-    (by simpa [hYZ, metricTensorField_apply, vec2] using hswap) ?_
+    (fun s => MetricCompatibility.Tensor.metricTensorField (I := I) (g s)) (fun _ => h) Set.univ x t
+    (by simpa [hYZ, MetricCompatibility.Tensor.metricTensorField_apply, vec2] using hswap) ?_
   · simpa only [hYZ, hasDerivWithinAt_univ] using hd
   · intro a
-    simpa only [metricTensorField_apply, hv] using
+    simpa only [MetricCompatibility.Tensor.metricTensorField_apply, hv] using
       (hderiv x
         ((Function.update (fun b : Fin 2 => (![Y, Z] b) x) a
           ((leviCivitaConnection (g t)) (fun y => (![Y, Z] a) y) x (X x))) 0)
@@ -86,7 +86,7 @@ private theorem metric_nabla_hasDerivAt
 
 private theorem metric_difference_pair_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -95,9 +95,9 @@ private theorem metric_difference_pair_hasDerivAt
     HasDerivAt
       (fun s => (g s).inner x
         ((leviCivitaConnection (g s)) Y x (X x) - (leviCivitaConnection (g t)) Y x (X x)) (Z x))
-      ((1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x)) +
-        (1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) Y h x (vec2 (X x) (Z x)) -
-        (1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) Z h x (vec2 (X x) (Y x))) t := by
+      ((1 / 2) * TensorNabla.nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x)) +
+        (1 / 2) * TensorNabla.nabla0SFun 2 (leviCivitaConnection (g t)) Y h x (vec2 (X x) (Z x)) -
+        (1 / 2) * TensorNabla.nabla0SFun 2 (leviCivitaConnection (g t)) Z h x (vec2 (X x) (Y x))) t := by
   have heq (s : ℝ) := connectionDifference_koszul_nabla (g s) (g t) X Y Z (x := x)
   have hdiff (s : ℝ) :
       CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x (Y x) (X x) =
@@ -114,7 +114,7 @@ private theorem metric_difference_pair_hasDerivAt
 
 private theorem leviCivita_differentiableAt_of_metric_deriv
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -136,7 +136,7 @@ private theorem leviCivita_differentiableAt_of_metric_deriv
     apply differentiableAt_clm_apply.mpr
     exact fun w => (hderiv x v w).differentiableAt
   have hinv (s : ℝ) : ((g s).inner x).IsInvertible := by
-    let e := ((Geometry.Operator.metricFlatMap (I := I) (g s) x).trans
+    let e := ((DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (g s) x).trans
       LinearMap.toContinuousLinearMap).toContinuousLinearEquiv
     exact ⟨e, by ext v w; rfl⟩
   let _ : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ _
@@ -160,7 +160,7 @@ def leviCivitaVariation (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (x : 
 
 theorem leviCivita_difference_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -190,7 +190,7 @@ theorem leviCivita_difference_hasDerivAt
 
 theorem leviCivita_hasDerivAt_of_metric_deriv
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -217,7 +217,7 @@ theorem leviCivita_hasDerivAt_of_metric_deriv
 
 theorem leviCivita_variation_koszul
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -252,9 +252,9 @@ theorem leviCivita_variation_koszul
   linarith
 
 theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (x : M) :
     HasDerivAt
@@ -268,9 +268,9 @@ theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
         exact WithTop.coe_le_coe.mpr le_top)
 
 theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2)
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (x : M) (v w z : TangentSpace I x) :
     2 * (g t).inner x (leviCivitaVariation g t x w v) z =

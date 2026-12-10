@@ -39,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_uhlenbeck_isometry_on_closed_interval [I.Boundaryless] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
@@ -71,8 +71,8 @@ theorem exists_uhlenbeck_isometry_on_closed_interval [I.Boundaryless] [SigmaComp
     (h := h) (ι₀ := ι₀) (hι₀ := hι₀) (h₀ := h₀)
   intro t ht x v w
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  simpa only [SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
     metric_inner_hasDerivWithinAt_on_closed_interval S hS hcb
       (fun r hr => hslab ⟨hac.le.trans hr.1, hr.2⟩)
       (fun r hr => hreg ⟨hac.trans hr.1, hr.2⟩) ht x v w

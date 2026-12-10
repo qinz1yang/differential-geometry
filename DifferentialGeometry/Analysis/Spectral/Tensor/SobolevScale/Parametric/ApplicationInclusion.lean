@@ -12,6 +12,8 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 noncomputable section
@@ -19,8 +21,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem tensorHsInclusion_appHs
     (g : SmoothRiemannianMetric I M) (b c : ℕ) {n m : ℕ} (h : n ≤ m)
-    (Φ : SmoothCcTensor g b c) (u : TensorHs g 0 b (m : ℝ)) :
+    (Φ : SmoothCcTensor g b c) (u : Tensor.SobolevScale.TensorHs g 0 b (m : ℝ)) :
     tensorHsInclusion (by exact_mod_cast h : (n : ℝ) ≤ (m : ℝ))
       (appHs g b c m Φ u) =
     appHs g b c n Φ

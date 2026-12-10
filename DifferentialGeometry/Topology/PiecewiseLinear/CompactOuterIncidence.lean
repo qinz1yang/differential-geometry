@@ -72,7 +72,7 @@ theorem CompactCutFrame.outerArc_subset_outerFace_iff
       rw [hbd (.vertexBall o.1)]
       exact subset_iUnion₂_of_subset (.splitDisk q.1) ⟨hDV, by simp⟩ subset_rfl
     obtain ⟨a, b, hab, hda, hdb, hqa, ha, hqb, hb, hall⟩ :=
-      CompactSourceFaceProbe.vertex_ball_boundary_thin hcut o.1 (.outerArc q) rfl
+      PiecewiseLinear.vertex_ball_boundary_thin hcut o.1 (.outerArc q) rfl
         (hqD.trans hDBd)
     obtain ⟨c, hcD, hdc, hqc, hcBd⟩ : ∃ c : CompactLabelOf K K',
         c ≠ .splitDisk q.1 ∧ boundedDim c = 2 ∧
@@ -133,7 +133,7 @@ theorem CompactCutFrame.not_edgeArc_subset_outerFace
   have hpBd := hproper hpV (by simp)
   have hoBd := hproper hoV (by simp)
   obtain ⟨a, b, -, -, -, -, -, -, -, hall⟩ :=
-    CompactSourceFaceProbe.vertex_ball_boundary_thin hcut o.1 (.edgeArc i) rfl
+    PiecewiseLinear.vertex_ball_boundary_thin hcut o.1 (.edgeArc i) rfl
       (hiD.trans hDBd)
   have hD := hall (.splitDisk i.1.2) rfl hiD hDBd
   have hP := hall (.patch p) rfl hip hpBd

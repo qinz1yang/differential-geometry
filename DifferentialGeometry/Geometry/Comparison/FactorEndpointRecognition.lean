@@ -12,9 +12,8 @@ public section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
 
@@ -48,7 +47,7 @@ theorem exists_interval_or_ray_isometry_of_half_interval_chart_of_dimH_le_one
   exists_interval_or_ray_isometry_of_endpoint_of_dimH_le_one hsegments hcomp hdim
     (metric_endpoint_of_pointed_half_interval_chart hsegments hr e he0)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 namespace IsometryEquiv
 
@@ -59,16 +58,16 @@ theorem exists_interval_or_ray_product_of_factor_endpoint [CompleteSpace X] [Non
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1)
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1)
     {w : Y} (hend : ∀ x y : Y, dist x w + dist w y = dist x y → x = w ∨ y = w) :
     (∃ L : ℝ, 0 < L ∧ ∃ F : X ≃ᵢ WithLp 2 (E × Icc (0 : ℝ) L),
       ∀ x, (F x).fst = (e x).fst ∧ ((F x).snd : ℝ) = dist w (e x).snd) ∨
     (∃ F : X ≃ᵢ WithLp 2 (E × Ici (0 : ℝ)),
       ∀ x, (F x).fst = (e x).fst ∧ ((F x).snd : ℝ) = dist w (e x).snd) := by
   let := e.completeSpace_l2_product_factor u
-  rcases exists_interval_or_ray_isometry_of_endpoint_of_dimH_le_one
+  rcases DifferentialGeometry.Geometry.Comparison.exists_interval_or_ray_isometry_of_endpoint_of_dimH_le_one
       (e.exists_segment_l2_product_factor u hsegments)
-      (fourPointComparison_l2_product_factor hcomp e u) hdim hend with
+      (DifferentialGeometry.Geometry.Comparison.fourPointComparison_l2_product_factor hcomp e u) hdim hend with
     ⟨L, hL, φ, hφ⟩ | ⟨φ, hφ⟩
   · let F : X ≃ᵢ WithLp 2 (E × Icc (0 : ℝ) L) :=
       e.trans (withLpProdCongr 2 (IsometryEquiv.refl E) φ)
@@ -86,7 +85,7 @@ theorem exists_interval_or_ray_product_of_factor_half_interval_chart [CompleteSp
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1)
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1)
     {w : Y} {r : ℝ} (hr : 0 < r) (h : Ico (0 : ℝ) r ≃ᵢ ball w r)
     (hh : (h ⟨0, le_rfl, hr⟩ : Y) = w) :
     (∃ L : ℝ, 0 < L ∧ ∃ F : X ≃ᵢ WithLp 2 (E × Icc (0 : ℝ) L),

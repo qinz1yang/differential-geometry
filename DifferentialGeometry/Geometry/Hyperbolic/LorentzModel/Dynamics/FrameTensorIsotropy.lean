@@ -13,14 +13,13 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.QuarterTurnRigidit
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.FrameTensorIsotropy
 
-open HyperbolicBoundary Horospherical EuclideanBoundary GeodesicFlow
-open BoundaryChartAction BoundaryChartConformal NormalizedDerivative
-open MovingFrameTensor FrameRotations LorentzGenerators
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality NormalizedDerivative
+open MovingFrameTensor FrameRotations DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 variable {m : ℕ} [Nonempty (Fin m)]
 
@@ -103,7 +102,7 @@ theorem ae_chartTensor_eq_id_of_frameTensor (F : Horizontal m → Horizontal m)
   have hm : MeasurableSet {v : BoundaryH (m + 1) |
       chartTensor F (coords v) = ContinuousLinearMap.id ℝ (Horizontal m)} :=
     ((measurable_chartTensor F).comp measurable_coords) isClosed_singleton.measurableSet
-  have hb := (BoundaryMeasure.haar_orbit_ae_iff (embed (0 : Horizontal m)) hm).mp hg
+  have hb := (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.haar_orbit_ae_iff (embed (0 : Horizontal m)) hm).mp hg
   have hx := measurePreserving_embed.quasiMeasurePreserving.ae hb
   simpa only [coords_embed] using hx
 

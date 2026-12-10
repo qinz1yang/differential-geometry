@@ -37,28 +37,27 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Surge
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Bridge
 
-theorem inner_comp_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B)
+theorem inner_comp_carrierHomeo {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] (f : X → A.Carrier) (x : X)
-    (v w : TangentSpace ThreeModel x) :
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] (f : X → A.Carrier) (x : X)
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     gB.inner (carrierHomeo h (f x))
-        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo h (f y)) x v)
-        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo h (f y)) x w) =
-      gA.inner (f x) (mfderiv ThreeModel ThreeModel f x v)
-        (mfderiv ThreeModel ThreeModel f x w) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => carrierHomeo h (f y)) x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => carrierHomeo h (f y)) x w) =
+      gA.inner (f x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x w) := by
   subst h
   rw [eq_of_heq hg]
   rfl
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 def windowQuad (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
@@ -98,40 +97,40 @@ end Bridge
 
 section Slab
 
-theorem stageMetric_quad_continuousOn (H : ObservedHistory.{u})
+theorem stageMetric_quad_continuousOn (H : EventData.ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) :
     ∃ A : Set ℝ, H.stageDomain j ⊆ A ∧
-      ContinuousOn (fun p : ℝ × TangentBundle ThreeModel (H.stage j).Carrier =>
+      ContinuousOn (fun p : ℝ × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier =>
         (H.stageMetric j p.1).inner p.2.proj p.2.2 p.2.2) (A ×ˢ univ) := by
   cases j using Fin.lastCases with
   | last =>
     by_cases hlt : H.time (Fin.last H.eventCount) < H.horizon
     · refine ⟨Icc (H.time (Fin.last H.eventCount)) H.horizon, ?_, ?_⟩
-      · simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+      · simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
         exact subset_rfl
       · have h := (H.finalSlab hlt).equation.smoothMetric.metricQuadratic_continuousOn_carrier
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hlt, ↓reduceDIte]
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, hlt, ↓reduceDIte]
         exact h
     · refine ⟨univ, subset_univ _, ?_⟩
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hlt, ↓reduceDIte]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, hlt, ↓reduceDIte]
       exact ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm (H.initialMetric (Fin.last H.eventCount))).comp
         continuous_snd).continuousOn
   | cast i =>
     refine ⟨Ico (H.time i.castSucc) (H.time i.succ), ?_, ?_⟩
-    · simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+    · simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
       exact subset_rfl
     · have h := (H.event i).incoming.equation.smoothMetric.metricQuadratic_continuousOn_carrier
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
       exact h
 
 end Slab
 
 section Terminal
 
-theorem terminal_close (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem terminal_close (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     {K : Set (H.event i).incoming.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
-      ∀ v : TangentSpace ThreeModel x,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((H.event i).incoming.flow.metric t).inner x.1 v v ≤
             Real.exp ε * (H.event i).terminal.metric.inner x v v ∧
           (H.event i).terminal.metric.inner x v v ≤
@@ -170,53 +169,53 @@ theorem terminal_close (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       _ = Real.exp ε * (Real.exp (-ε) * (H.event i).terminal.metric.inner x v v) := by ring
       _ ≤ _ := this
 
-abbrev survPre (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
+abbrev survPre (H : EventData.ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.castSucc).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
 
-abbrev survPost (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
+abbrev survPost (H : EventData.ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.succ).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.succ (hf.trans i.castSucc_lt_succ.le) hl
 
-theorem left_event_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
+theorem left_event_close (H : EventData.ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls)
     {K : Set (H.backwardSurvivorDomain Fs Ls hFL)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
-      ∀ u : TangentSpace ThreeModel x,
+      ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((H.event i).incoming.flow.metric t).inner (survPre H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) ≤
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPre H Fs Ls hFL i hf hl) x u) ≤
           Real.exp ε * (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ∧
         (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ≤
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ≤
           Real.exp ε * ((H.event i).incoming.flow.metric t).inner
             (survPre H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) := by
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPre H Fs Ls hFL i hf hl) x u) := by
   let T := H.backwardSurvivorTerminalMap Fs Ls hFL i hf hl
   have hTc : Continuous T :=
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding Fs Ls hFL i hf hl).isEmbedding.continuous
   obtain ⟨d, hd, hdd⟩ := terminal_close H i (hK.image hTc) hε
   refine ⟨d, hd, fun t ht x hx u => ?_⟩
-  have hTs : ContMDiff ThreeModel ThreeModel ∞ T :=
+  have hTs : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ T :=
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding Fs Ls hFL i hf hl).contMDiff
   have hmet := H.backwardSurvivorMap_metric_crossing Fs Ls hFL i hf hl x u u
-  have hpre : mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u =
-      mfderiv ThreeModel ThreeModel T x u := by
-    have hcomp : mfderiv ThreeModel ThreeModel (fun y => (T y).1) x =
-        (mfderiv ThreeModel ThreeModel (Subtype.val :
+  have hpre : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (survPre H Fs Ls hFL i hf hl) x u =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T x u := by
+    have hcomp : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => (T y).1) x =
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val :
           (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) (T x)).comp
-          (mfderiv ThreeModel ThreeModel T x) :=
-      mfderiv_comp x (hasMFDerivAt_subtype_val (I := ThreeModel) _ (T x)).mdifferentiableAt
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T x) :=
+      mfderiv_comp x (hasMFDerivAt_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) _ (T x)).mdifferentiableAt
         ((hTs x).mdifferentiableAt (by simp))
-    change mfderiv ThreeModel ThreeModel (fun y => (T y).1) x u = _
+    change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => (T y).1) x u = _
     rw [hcomp, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-  have hb := hdd t ht (T x) ⟨x, hx, rfl⟩ (mfderiv ThreeModel ThreeModel T x u)
+  have hb := hdd t ht (T x) ⟨x, hx, rfl⟩ (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T x u)
   rw [hmet, hpre]
   exact hb
 
@@ -224,23 +223,23 @@ end Terminal
 
 section SameStage
 
-theorem same_stage_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
+theorem same_stage_close (H : EventData.ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (j : Fin (H.eventCount + 1)) (hfj : Fs ≤ j) (hjl : j ≤ Ls) {τ₀ : ℝ}
     (hτ : τ₀ ∈ H.stageDomain j) {K : Set (H.backwardSurvivorDomain Fs Ls hFL)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ t ∈ H.stageDomain j, |t - τ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace ThreeModel x,
+    ∃ δ > 0, ∀ t ∈ H.stageDomain j, |t - τ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       (H.stageMetric j t).inner (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ≤
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ≤
         Real.exp ε * (H.stageMetric j τ₀).inner (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ∧
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ∧
       (H.stageMetric j τ₀).inner (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ≤
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) ≤
         Real.exp ε * (H.stageMetric j t).inner (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
-          (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) := by
   obtain ⟨A, hA, hcont⟩ := stageMetric_quad_continuousOn H j
   have hΦc : Continuous (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) :=
     (H.backwardSurvivorMap_isLocalDiffeomorph Fs Ls hFL j hfj hjl).contMDiff.continuous
@@ -249,13 +248,13 @@ theorem same_stage_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 
       (H.stageMetric j) A τ₀ (hA hτ) hcont (hK.image hΦc) hε
   exact ⟨δ, hδ, fun t ht hdt x hx u =>
     hclose t (hA ht) hdt (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x) ⟨x, hx, rfl⟩
-      (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)⟩
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)⟩
 
 end SameStage
 
 section Active
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem windowQuad_eq_of_active (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
@@ -310,7 +309,7 @@ theorem window_quad_right_close (T : ObservationTower P g) (N : ℕ)
     windowQuad_eq_of_active T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
   exact hc t htmem (lt_of_lt_of_le hdt (min_le_right _ _)) x hx u
 
-theorem activeStage_left_event (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
+theorem activeStage_left_event (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
     (h0 : 0 ≤ t) (h1 : t ≤ H.horizon) (ha : H.time i.castSucc < t) (hb : t < H.time i.succ) :
     H.activeStage ⟨t, h0, h1⟩ = i.castSucc := by
   apply le_antisymm
@@ -383,9 +382,9 @@ theorem window_quad_left_close (T : ObservationTower P g) (N : ℕ)
       windowQuad_eq_of_active T N Fs Ls hFL J hJh hst τ₀ hτ x u _ hactτ
         (hf.trans i.castSucc_lt_succ.le) hl]
     have e : (T.history N).stageMetric i.succ τ₀ = (T.history N).initialMetric i.succ := by
-      have := ObservedHistory.stageMetric_initial (T.history N) i.succ
+      have := EventData.ObservedHistory.stageMetric_initial (T.history N) i.succ
       rwa [hBi] at this
-    rw [e, ObservedHistory.stageMetric_castSucc]
+    rw [e, EventData.ObservedHistory.stageMetric_castSucc]
     exact hdd t htmem x hx u
   · have hlt : (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩) < τ₀ :=
       lt_of_le_of_ne htime hB

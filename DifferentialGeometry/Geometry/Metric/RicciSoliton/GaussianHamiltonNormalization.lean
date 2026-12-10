@@ -23,7 +23,7 @@ theorem isGaussianGradientRicciSoliton_exists_diffeomorph_of_hamiltonNormalized
     (hgaussian : isGaussianGradientRicciSoliton (E := E) g f sigma)
     (hnormal : hamiltonNormalized (I := I) g f sigma) :
     ∃ hsigma : 0 < sigma, ∃ Psi : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ E,
-      Diffeomorph.pullbackMetricCross euclideanMetric Psi =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Psi =
           scaleMetric (I := I) sigma hsigma g ∧
         f = gaussianPotential.comp Psi.toContMDiffMap := by
   obtain ⟨hsigma, Psi, c, hmetric, hpotential⟩ := hgaussian

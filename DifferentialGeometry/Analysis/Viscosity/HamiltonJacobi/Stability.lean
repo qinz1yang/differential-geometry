@@ -13,7 +13,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.HamiltonJacobi
+namespace DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {l : Filter ι} [l.NeBot]
@@ -136,4 +136,4 @@ theorem lower_test_ge_of_tendstoLocallyUniformlyOn
     htest hx (-phi) hphi.neg hlocal
   simpa only [J, Function.comp_apply, Pi.neg_apply, fderiv_neg, neg_neg, neg_nonpos] using h
 
-end DifferentialGeometry.Analysis.HamiltonJacobi
+end DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi

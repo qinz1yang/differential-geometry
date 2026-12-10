@@ -4,28 +4,23 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrec
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Contraction
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,16 +40,16 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (σ : Equiv.Perm (Fin (p + 2))) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
-            ((iteratedCovGrad (I := I) g₀ (p + 2) p i
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p i
               (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   classical
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
@@ -62,10 +57,10 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   let Φ : SmoothCcTensor g₀ (p + 2) p := cometricDoubleTraceField (I := I) g₀ p
   have hS_ex : ∀ m : ℕ, ∃ S : ℝ, 0 ≤ S ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
-        ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) ≤ S :=
-    fun m => exists_bound_riemannianFiberNormSq_smoothCcTensor
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) ≤ S :=
+    fun m => Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g₀ (p + 2) (p + m)
-      (iteratedCovGrad (I := I) g₀ (p + 2) p m Φ)
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p m Φ)
   choose S hS_nn hS using hS_ex
   let fr : ℝ := Module.finrank ℝ E
   let CQ : ℕ → ℝ := fun i => diagonalGridGrowthFactor (E := E) i *
@@ -85,7 +80,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   intro g₁ P htie δ hδ_le hδ_nonneg hbound σ i x
   let b : ℕ → ℝ := fun j =>
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
   let G : ℝ := ∑ k ∈ Finset.range (i + 1),
     Combinatorics.compositionGrid b k
   have hb : ∀ j, 0 ≤ b j := fun j =>
@@ -100,11 +95,11 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
         (Finset.mem_range.mpr (by omega))
   let W : SmoothCcTensor g₀ (p + 2) (p + 2) :=
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ (p + 1)
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (p + 1)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
   have hW : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
         fr ^ (p + 1) * (CD l * Combinatorics.compositionGrid b l) := by
     intro l
     refine le_trans
@@ -122,10 +117,10 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
       (Finset.mem_range.mpr hl)
   have hcell : ∀ m ∈ Finset.range (i + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
         ∑ l ∈ Finset.range (i + 1 - m),
           riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-            ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
       (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G := by
     intro m hm
     have hmle : m ≤ i := by
@@ -133,7 +128,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
       omega
     have hsumW : (∑ l ∈ Finset.range (i + 1 - m),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)) ≤
         ∑ l ∈ Finset.range (i + 1 - m),
           (fr ^ (p + 1) * CD l) * G := by
       refine Finset.sum_le_sum fun l hl => ?_
@@ -149,13 +144,13 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         _ = (fr ^ (p + 1) * CD l) * G := by ring
     have hsumW_nn : 0 ≤ ∑ l ∈ Finset.range (i + 1 - m),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
       Finset.sum_nonneg fun l _ =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x _
     calc
       _ ≤ S m * ∑ l ∈ Finset.range (i + 1 - m),
           riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-            ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
         mul_le_mul_of_nonneg_right (hS m x) hsumW_nn
       _ ≤ S m * ∑ l ∈ Finset.range (i + 1 - m),
           (fr ^ (p + 1) * CD l) * G :=
@@ -165,8 +160,8 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         ring
   have hQ :
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) p i
-            (ccOperatorFieldComp (I := I) (M := M) g₀ (p + 2) (p + 2) p Φ W)).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p i
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (p + 2) (p + 2) p Φ W)).toSection x) ≤
         CQ i * G := by
     refine le_trans
       (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
@@ -174,10 +169,10 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
     calc
       diagonalGridGrowthFactor (E := E) i * ∑ m ∈ Finset.range (i + 1),
           riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
-              ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
             ∑ l ∈ Finset.range (i + 1 - m),
               riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-                ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)
           ≤ diagonalGridGrowthFactor (E := E) i * ∑ m ∈ Finset.range (i + 1),
               (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
@@ -188,7 +183,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         ring
   have hfixed :
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) p i Φ).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p i Φ).toSection x) ≤
         S i * G :=
     (hS i x).trans (by nlinarith [hS_nn i, hG_one])
   rw [lieCorrectionZeroTr, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
@@ -216,16 +211,16 @@ theorem lieCorrectionZeroTr_two_pointwise_antidiagonalGrid_le
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (σ : Equiv.Perm (Fin 4)) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 4 2 i
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i
               (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   simpa only [Nat.reduceAdd] using
     lieCorrectionZeroTr_pointwise_antidiagonalGrid_le (I := I) (M := M) 2 g₀ hδ₀
 

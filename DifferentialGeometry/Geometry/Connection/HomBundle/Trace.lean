@@ -175,7 +175,7 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
     (v : TangentSpace I x) :
     mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
       LinearMap.trace ℝ (V x)
-        ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov A x v).toLinearMap) := by
   classical
   let e : Trivialization F (TotalSpace.proj : TotalSpace F V → M) :=
@@ -216,10 +216,10 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
     rfl
   have htrace_hom :
       LinearMap.trace ℝ (V x)
-        ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov A x v).toLinearMap) =
         ∑ i, e.localFrameCoeff I b i x
-          ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+          ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V cov cov A x v) (frame i x)) := by
     rw [LinearMap.trace_eq_matrix_trace ℝ (e.basisAt b hx)]
     simp only [Matrix.trace, Matrix.diag_apply, LinearMap.toMatrix_apply]
@@ -228,7 +228,7 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
     have hframe : frame i x = (e.basisAt b hx) i := by
       simp [frame, e.localFrame_apply_of_mem_baseSet (b := b) hx]
     have hcoeff := localFrameCoeff_apply_of_mem_baseSet' (I := I) (e := e) (b := b) hx
-      ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+      ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
         I M F V F V cov cov A x v) (frame i x)) i
     rw [hframe] at hcoeff
     rw [hframe]
@@ -236,7 +236,7 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
   have hderiv :
       mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
         ∑ i, mvfderiv (I := I) (c i i) x v := by
-    rw [Tensor.Coordinates.deriv_congr_nhds (I := I) v htrace_A]
+    rw [Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) v htrace_A]
     simpa using
       mvfderiv_finset_sum_apply (I := I) (t := Finset.univ)
         (F := fun i y => c i i y) (x := x) v (fun i _ => hc i i)
@@ -248,11 +248,11 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
   have hVextx : Vext x = v := by
     simpa [Vext] using hVsec
   have hhom (i : Fin (Module.finrank ℝ F)) :
-      (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+      (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
         I M F V F V cov cov A x v) (frame i x) =
         cov (fun y : M => A y (frame i y)) x v - A x (cov (frame i) x v) := by
     have h :=
-      DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
         (I := I) (M := M) (E_U := F) (U := V) (F := F) (V := V)
         (cov_U := cov) (cov_V := cov) (τ := A)
         (V_field := Vext) (Y := frame i) (x := x) hA hVext (hframe_diff i)
@@ -284,7 +284,7 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
     fun i => ∑ j, gamma j i * c i j x
   have hdiag (i : Fin (Module.finrank ℝ F)) :
       e.localFrameCoeff I b i x
-        ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov A x v) (frame i x)) =
         mvfderiv (I := I) (c i i) x v + S i - T i := by
     rw [hhom i, map_sub]
@@ -316,7 +316,7 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
     rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, hST]
     abel
   rw [show (∑ i, e.localFrameCoeff I b i x
-        ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov A x v) (frame i x))) =
       ∑ i, (mvfderiv (I := I) (c i i) x v + S i - T i) by
     apply Finset.sum_congr rfl

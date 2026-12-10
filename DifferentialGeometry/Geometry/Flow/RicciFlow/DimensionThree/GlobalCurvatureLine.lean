@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_global_parallel_unit_section_of_curvatureOperatorImage_rank_eq_one
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {U : Set ℝ} (hU : IsOpen U) (hreg : U ⊆ D.regular)
     {J : Set ℝ} (hJ : J.OrdConnected) (hJsub : J ⊆ U)
@@ -72,7 +72,7 @@ theorem exists_global_parallel_unit_section_of_curvatureOperatorImage_rank_eq_on
 
 theorem exists_global_parallel_unit_section_on_interval_of_curvatureOperatorImage_rank_eq_one
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {α β : ℝ} (hreg : Ioo α β ⊆ D.regular)
     {J : Set ℝ} (hJ : J.OrdConnected) (hJsub : J ⊆ Ioo α β)

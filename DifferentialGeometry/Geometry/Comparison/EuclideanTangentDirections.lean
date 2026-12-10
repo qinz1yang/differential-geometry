@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Filter Topology Metric
 open scoped NNReal RealInnerProductSpace
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace Metric.TangentCone
 

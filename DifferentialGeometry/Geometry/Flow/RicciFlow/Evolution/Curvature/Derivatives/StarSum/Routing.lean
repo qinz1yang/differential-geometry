@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -17,8 +17,7 @@ namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,8 +27,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def tfPos (k : ℕ) (q : Fin (4 + (k + 1))) :
     Fin (((4 + (k + 1)) + (4 + 0)) + 2 * 0) → Fin ((4 + (k + 1)) + 2 * (2 + 0)) := fun a =>
@@ -140,7 +139,7 @@ omit [SigmaCompactSpace M] in
 theorem curvactStarPos
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
@@ -148,10 +147,10 @@ theorem curvactStarPos
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurvPos k q hq) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
-          nablaKRm04Field (I := I) S t (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
               (Function.update (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                 (fun l : Fin (4 + k) => basis (m l.succ))) q (basis j))
-            * nablaKRm04Field (I := I) S t 0 x
+            * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
               (vec4 (I := I) (basis i) (basis (m 0))
                 (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                   (fun l : Fin (4 + k) => basis (m l.succ)) q) (basis j)) := by
@@ -269,17 +268,17 @@ omit [SigmaCompactSpace M] in
 theorem curvactStar0
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurv0 k) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
-          nablaKRm04Field (I := I) S t (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
               (Function.update (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                 (fun l : Fin (4 + k) => basis (m l.succ))) 0 (basis j))
-            * nablaKRm04Field (I := I) S t 0 x
+            * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
               (vec4 (I := I) (basis i) (basis (m 0)) (basis i) (basis j)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) (k + 1) 0 basis horth (sigmaCurv0 k) m]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
@@ -428,7 +427,7 @@ omit [SigmaCompactSpace M] in
 theorem slotdiffStarA
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
@@ -436,9 +435,9 @@ theorem slotdiffStarA
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaDiffA k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis i) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaDiffA k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -696,7 +695,7 @@ omit [SigmaCompactSpace M] in
 theorem slotdiffStarB
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
@@ -704,9 +703,9 @@ theorem slotdiffStarB
     starBaseField (I := I) S t (k + 1) 0 (k + 1) 0 (sigmaDiffB k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 0 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
           (vec4 (I := I) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e)) *
-        nablaKRm04Field (I := I) S t (k + 1) x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
           (Fin.cons (basis i)
             (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e))) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 0 (k + 1) basis horth (sigmaDiffB k q) m]
@@ -793,7 +792,7 @@ omit [SigmaCompactSpace M] in
 theorem slotRic1
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
@@ -801,9 +800,9 @@ theorem slotRic1
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic1 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis (m 0)) (basis i) (basis (m q.succ)) (basis e) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic1 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -959,7 +958,7 @@ omit [SigmaCompactSpace M] in
 theorem slotRic2
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
@@ -967,9 +966,9 @@ theorem slotRic2
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic2 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis (m q.succ)) (basis i) (basis (m 0)) (basis e) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic2 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -1125,7 +1124,7 @@ omit [SigmaCompactSpace M] in
 theorem slotRic3
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
@@ -1133,9 +1132,9 @@ theorem slotRic3
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic3 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis e) (basis i) (basis (m 0)) (basis (m q.succ)) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic3 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_

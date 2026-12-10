@@ -22,6 +22,6 @@ variable {M N : Type*}
 
 def hasConstantSectionalCurvature (g : SmoothRiemannianMetric (𝓡 3) M) (K : ℝ) : Prop :=
   ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
-    LinearIndependent ℝ ![v, w] → Geometry.Riemannian.sectionalCurvature g p v w = K
+    LinearIndependent ℝ ![v, w] → Curvature.Riemann.SectionalCurvature.sectionalCurvature g p v w = K
 
 end DifferentialGeometry.Geometry.Hyperbolic

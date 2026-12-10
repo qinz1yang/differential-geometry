@@ -15,7 +15,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold
 
@@ -23,9 +22,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hpbase : ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
@@ -47,7 +46,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
       LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -58,7 +57,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -66,10 +65,10 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
       CanonicalLateCore F Γ.epsilon (max Γ.C1s Γ.Cbirth)
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hlinkfine : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g), LinkedAndFine S)
+      (S : History.PreparedSpatialChain pB Γ P g), LinkedAndFine S)
     (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -77,10 +76,10 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
       2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
             (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -107,7 +106,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨haccProf, hordB, ?_⟩
-    have hte := StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius at hradB
     linarith
   obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base Cdist 1 (capWindowRadius + 1) _
@@ -117,7 +116,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
     hhist hrad₀
   obtain ⟨a₀, hctrl⟩ := exists_initialControl P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
-  obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
+  obtain ⟨W⟩ : Nonempty (∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
       (T.request m).epsCut (T.request m).Dcut (T.request m).mcut) :=
     ⟨fun m => Classical.choice (T.extension m).retention⟩
@@ -178,7 +177,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17,
     frontierCollarSupplyFull F q⟩
 
-theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hK : ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
@@ -196,7 +195,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
       LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -207,7 +206,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -216,7 +215,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -224,10 +223,10 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
       2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
             (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,

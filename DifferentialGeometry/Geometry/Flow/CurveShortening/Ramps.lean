@@ -16,7 +16,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 section RampSupport
 namespace ProductCurve
@@ -25,7 +25,7 @@ def ricciTangent {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (G : SolutionFamily (I := I) (M := M))
+    (c : ProductCurve M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (lambda x t : ℝ) : ℝ :=
   G.ricciAt t (c.projection.lift x t)
     (vec2 (c.unitTangent G.metric lambda x t).1 (c.unitTangent G.metric lambda x t).1)
@@ -183,17 +183,17 @@ theorem productCurve_integral_angle {E : Type*} [NormedAddCommGroup E] [NormedSp
 def productEmbeddedCoordinates {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (c : ProductCurve M) (x t : ℝ) : EuclideanSpace ℝ (Fin N) × ℂ :=
   (e.map (c.projection.lift x t),
     ((AddCircle.homeomorphCircle (by norm_num : (1 : ℝ) ≠ 0))
-      (c.map (x : Surgery.Topology.Circle) t).2 : ℂ))
+      (c.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).2 : ℂ))
 
 @[instance_reducible]
 def smoothProductInitialTopology {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) (a : ℝ) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) (a : ℝ) :
     TopologicalSpace (ProductCurve M) :=
   TopologicalSpace.generateFrom {U | ∃ c : ProductCurve M, ∃ m : ℕ, ∃ ε : ℝ,
     0 < ε ∧ U = {d | ∃ ρ : ℝ, ρ < ε ∧ ∀ x ∈ Icc (0 : ℝ) 1,
@@ -204,7 +204,7 @@ def smoothProductInitialTopology {E : Type*} [NormedAddCommGroup E] [NormedSpace
 def smoothProductCylinderTopology {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) (J : Set ℝ) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) (J : Set ℝ) :
     TopologicalSpace (ProductCurve M) :=
   TopologicalSpace.generateFrom {U | ∃ c : ProductCurve M, ∃ m : ℕ, ∃ ε : ℝ,
     0 < ε ∧ U = {d | ∃ ρ : ℝ, ρ < ε ∧ ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
@@ -222,7 +222,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hNonempty : Nonempty M] [hBoundary : I.Boundaryless]
 
-variable {D : RealTimeInterval} {a b s v : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
 theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -240,4 +240,4 @@ theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
 
 include hT2 hCompact hNonempty hBoundary
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

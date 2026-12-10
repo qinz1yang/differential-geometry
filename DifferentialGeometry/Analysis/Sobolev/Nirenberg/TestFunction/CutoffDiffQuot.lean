@@ -7,10 +7,9 @@ public section
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ} [NeZero d]
 
@@ -61,4 +60,4 @@ theorem hasWeakPartialDeriv_cutoff_sq_mul_diffQuot
   exact DeGiorgi.HasWeakPartialDeriv.mul_smooth (Ω := Set.univ) isOpen_univ
     h_wp_dq (hη.pow 2) h_dq_u_localInt h_dq_g_localInt
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

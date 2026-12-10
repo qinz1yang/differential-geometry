@@ -7,25 +7,20 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.B
 
 public section
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -59,16 +54,16 @@ theorem ccInputSlotSymm_sub (g : SmoothRiemannianMetric I M)
         ccInputSlotSymm (I := I) (M := M) g D =
       ccInputSlotSymm (I := I) (M := M) g (C - D) := by
   have hC : ccInputSlotSymm (I := I) (M := M) g C =
-      (1 / 2 : ℝ) • (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+      (1 / 2 : ℝ) • (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
         (ccInputSlotSwapField (I := I) (M := M) g)) := rfl
   have hD : ccInputSlotSymm (I := I) (M := M) g D =
-      (1 / 2 : ℝ) • (D + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D
+      (1 / 2 : ℝ) • (D + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D
         (ccInputSlotSwapField (I := I) (M := M) g)) := rfl
   have hCD : ccInputSlotSymm (I := I) (M := M) g (C - D) =
-      (1 / 2 : ℝ) • (C - D + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 (C - D)
+      (1 / 2 : ℝ) • (C - D + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 (C - D)
         (ccInputSlotSwapField (I := I) (M := M) g)) := rfl
   rw [hC, hD, hCD]
-  rw [operatorFieldComposition_sub_left]
+  rw [OperatorField.operatorFieldComposition_sub_left]
   module
 
 omit [CompleteSpace E] in
@@ -93,12 +88,12 @@ theorem exists_ccInputSlotSymm_covariantJetNormSq_two_le
   have hC0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g C
   have happ' :
       covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
             (ccSlotSwapField (I := I) (M := M) g)) ≤
         (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
             (ccSlotSwapField (I := I) (M := M) g)) ≤
         Ca * covariantJetNormSq (I := I) (M := M) g 2 C * Ks := by
         simpa only [Ks] using happ C
@@ -107,20 +102,20 @@ theorem exists_ccInputSlotSymm_covariantJetNormSq_two_le
   unfold ccInputSlotSymm
   rw [covariantJetNormSq_smul]
   have hsum0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+    (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
       (ccSlotSwapField (I := I) (M := M) g))
   calc
     ((1 : ℝ) / 2) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2
-          (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+          (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
             (ccSlotSwapField (I := I) (M := M) g)) ≤
       covariantJetNormSq (I := I) (M := M) g 2
-        (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+        (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
           (ccSlotSwapField (I := I) (M := M) g)) := by
       nlinarith only [hsum0]
     _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
         covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
             (ccSlotSwapField (I := I) (M := M) g))) :=
       covariantJetNormSq_add_le (I := I) (M := M) g 2 C _
     _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
@@ -135,21 +130,21 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] [CompleteSpace E] in
 private theorem ccSwap_app
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
-    operatorFieldApply (I := I) (M := M) g 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
         (ccInputSlotSwapField (I := I) (M := M) g) W =
       domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) W := by
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
   rw [domDomCongrSection_unitModel]
   refine ContinuousMultilinearMap.ext fun v => ?_
-  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+  rw [Tensor.CovGrad.UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
     ccSlotSwapField_toSection]
   change Tensor0SSpace.toModel
       (slotSwapFib (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          W.toSection x) (unitTensor (I := I) (M := M) x))) v =
+          W.toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))) v =
     (ContinuousMultilinearMap.domDomCongr
       (Equiv.swap (0 : Fin 2) 1)
-      (unitModel (I := I) (M := M) g 2 W x)) v
+      (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 W x)) v
   rw [slotSwapFib_apply, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   rfl
@@ -159,15 +154,15 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem operatorFieldApply_ccInputSlotSymm
     (g : SmoothRiemannianMetric I M) (C : SmoothCcTensor g 2 2)
     (W : SmoothCcTensor g 0 2) :
-    operatorFieldApply (I := I) (M := M) g 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
         (ccInputSlotSymm (I := I) (M := M) g C) W =
-      operatorFieldApply (I := I) (M := M) g 2 2 C
-        (ccTensor02Symm (I := I) (M := M) g W) := by
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 C
+        (SectionDifference.ccTensor02Symm (I := I) (M := M) g W) := by
   unfold ccInputSlotSymm
-  rw [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, ← operatorFieldApply_assoc,
+  rw [OperatorField.Basic.Spectral.operatorFieldApplication_smul_left, OperatorField.Basic.Spectral.operatorFieldApplication_add_left, ← OperatorField.operatorFieldApply_assoc,
     ccSwap_app (I := I) (M := M) g W]
-  unfold ccTensor02Symm
-  rw [operatorFieldApplication_smul_right, operatorFieldApplication_add_right]
+  unfold SectionDifference.ccTensor02Symm
+  rw [OperatorField.Basic.Spectral.operatorFieldApplication_smul_right, OperatorField.Basic.Spectral.operatorFieldApplication_add_right]
 
 end Spectral
 end Analysis

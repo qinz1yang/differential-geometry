@@ -19,7 +19,7 @@ open scoped ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem unitOf_three : unitOf (3 : ℂ) = 1 := by
   have h := unitOf_smul (by norm_num : (0 : ℝ) < 3) (1 : Circle)
@@ -40,24 +40,24 @@ def tubeLift : (ℂ × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (𝓡 1), PlaneCircl
 theorem tubeLift_apply (y : ℂ × Circle) : tubeLift.{u} y = (ULift.up (3 * y.1), y.2) := rfl
 
 def ofPlaneLinear : (ℂ × ℝ) ≃ₗ[ℝ] ModelCoordinates where
-  toFun y := ofPlane y.1 y.2
-  invFun x := (planeOf x, x 2)
+  toFun y := SolidTorus.ofPlane y.1 y.2
+  invFun x := (SolidTorus.planeOf x, x 2)
   map_add' y y' := by
     ext i
-    fin_cases i <;> simp [ofPlane]
+    fin_cases i <;> simp [SolidTorus.ofPlane]
   map_smul' r y := by
     ext i
-    fin_cases i <;> simp [ofPlane]
+    fin_cases i <;> simp [SolidTorus.ofPlane]
   left_inv y := by simp
-  right_inv x := modelCoordinates_ext (by simp) (by simp)
+  right_inv x := SolidTorus.modelCoordinates_ext (by simp) (by simp)
 
 def ofPlaneDiffeo : (ℂ × ℝ) ≃ₘ⟮𝓘(ℝ, ℂ × ℝ), 𝓡 3⟯ ModelCoordinates :=
   ofPlaneLinear.toContinuousLinearEquiv.toDiffeomorph
 
-theorem ofPlaneDiffeo_apply (y : ℂ × ℝ) : ofPlaneDiffeo y = ofPlane y.1 y.2 := rfl
+theorem ofPlaneDiffeo_apply (y : ℂ × ℝ) : ofPlaneDiffeo y = SolidTorus.ofPlane y.1 y.2 := rfl
 
 theorem ofPlaneDiffeo_symm_apply (x : ModelCoordinates) :
-    ofPlaneDiffeo.symm x = (planeOf x, x 2) := rfl
+    ofPlaneDiffeo.symm x = (SolidTorus.planeOf x, x 2) := rfl
 
 theorem isLocalDiffeomorph_untwist (θ ℓ : ℝ) [Fact (ℓ ≠ 0)] :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (ScrewGroup.untwist θ ℓ) := fun x =>
@@ -77,7 +77,7 @@ def tubeOf (w : ℂ) (s : ℝ) : PlaneLift.{u} × Circle :=
 
 def coneTube (v z : ℂ) (s : ℝ) : PlaneLift.{u} × Circle := c.tubeOf (Hyperbolic.coneDisc v z) s
 
-def tubeModel (x : ModelCoordinates) : PlaneLift.{u} × Circle := c.tubeOf (planeOf x) (x 2)
+def tubeModel (x : ModelCoordinates) : PlaneLift.{u} × Circle := c.tubeOf (SolidTorus.planeOf x) (x 2)
 
 def pnat : ℕ+ := ⟨c.p, c.one_le⟩
 
@@ -292,9 +292,9 @@ theorem coneLift_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
 
 theorem tubeOf_eq_tubeLift (w : ℂ) (s : ℝ) :
     c.tubeOf.{u} w s =
-      tubeLift (ScrewGroup.untwist (2 * Real.pi * (-c.a) / c.p) (1 / c.p) (ofPlane w s)) := by
+      tubeLift (ScrewGroup.untwist (2 * Real.pi * (-c.a) / c.p) (1 / c.p) (SolidTorus.ofPlane w s)) := by
   have hp := c.p_ne_zero
-  simp only [ScrewGroup.untwist, tubeLift_apply, planeOf_ofPlane, ofPlane_apply_two, tubeOf]
+  simp only [ScrewGroup.untwist, tubeLift_apply, SolidTorus.planeOf_ofPlane, SolidTorus.ofPlane_apply_two, tubeOf]
   refine Prod.ext (ULift.ext ?_) ?_
   · change 3 * w * (Circle.exp (2 * Real.pi * c.a * s) : ℂ) =
       3 * ((Circle.exp (-(2 * Real.pi * (-c.a) / c.p * s / (1 / c.p))) : ℂ) * w)
@@ -343,8 +343,8 @@ theorem isLocalDiffeomorph_tubeModel :
 
 theorem tubeModel_screwDiffeomorph (θ t : ℝ) (x : ModelCoordinates) :
     c.tubeModel.{u} (screwDiffeomorph θ t x) =
-      c.tubeOf ((Circle.exp θ : ℂ) * planeOf x) (x 2 + t) := by
-  change c.tubeOf (planeOf ((⟨1⟩ : ScrewGroup θ t) • x)) (((⟨1⟩ : ScrewGroup θ t) • x) 2) = _
+      c.tubeOf ((Circle.exp θ : ℂ) * SolidTorus.planeOf x) (x 2 + t) := by
+  change c.tubeOf (SolidTorus.planeOf ((⟨1⟩ : ScrewGroup θ t) • x)) (((⟨1⟩ : ScrewGroup θ t) • x) 2) = _
   rw [ScrewGroup.planeOf_smul, ScrewGroup.smul_apply_two]
   simp
 
@@ -353,7 +353,7 @@ theorem tubeModel_screwGenerator (x : ModelCoordinates) :
   have hp := c.p_ne_zero
   have hd := c.det_eq_real
   rw [screwGenerator, tubeModel_screwDiffeomorph, tubeModel]
-  have h := c.tubeOf_rotate.{u} (planeOf x) (x 2) (-c.a) c.b
+  have h := c.tubeOf_rotate.{u} (SolidTorus.planeOf x) (x 2) (-c.a) c.b
   have e1 : 2 * Real.pi * ((-c.a : ℤ) : ℝ) / c.p =
       2 * Real.pi * (-(c.a : ℝ)) / ((c.pnat : ℕ) : ℝ) := by
     simp only [coe_pnat, Int.cast_neg]
@@ -374,7 +374,7 @@ theorem tubeModel_screwBase (x : ModelCoordinates) :
       c.tubeModel x := by
   have hp := c.p_ne_zero
   rw [tubeModel_screwDiffeomorph, tubeModel]
-  have h := c.tubeOf_rotate.{u} (planeOf x) (x 2) (-1) 0
+  have h := c.tubeOf_rotate.{u} (SolidTorus.planeOf x) (x 2) (-1) 0
   have e1 : 2 * Real.pi * ((-1 : ℤ) : ℝ) / c.p = -2 * Real.pi / ((c.pnat : ℕ) : ℝ) := by
     rw [coe_pnat]
     push_cast
@@ -388,17 +388,17 @@ theorem tubeModel_screwBase (x : ModelCoordinates) :
   exact h
 
 theorem tubeOf_discMap_eq (x : ModelCoordinates) :
-    c.tubeOf.{u} (discMap (planeOf x)) (x 2) =
+    c.tubeOf.{u} (discMap (SolidTorus.planeOf x)) (x 2) =
       tubeLift (((scaledScrewTubeDiffeomorph c.pnat c.a 1 (Quotient.mk'' x)).1 : ℂ),
         (scaledScrewTubeDiffeomorph c.pnat c.a 1 (Quotient.mk'' x)).2) := by
   rw [scaledScrewTubeDiffeomorph_mk, tubeLift_apply]
   simp only [discDiffeo_apply_coe, div_one, coe_pnat]
   refine Prod.ext (ULift.ext ?_) rfl
-  change 3 * discMap (planeOf x) * (Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) =
-    3 * discMap ((Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) * planeOf x)
+  change 3 * discMap (SolidTorus.planeOf x) * (Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) =
+    3 * discMap ((Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) * SolidTorus.planeOf x)
   rw [discMap_circle_mul]
   ring
 
 end ConeFilling
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

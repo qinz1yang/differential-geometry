@@ -9,21 +9,21 @@ public section
 set_option autoImplicit false
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Geometry.Hyperbolic
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
 universe u
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem bishopGromov_model (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carrier) {s R : ℝ}
     (hs : 0 < s) (hsR : s ≤ R) :
-    DifferentialGeometry.Geometry.Collapse.ballVolume H.metric p R * ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 s) ≤
-      ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume H.metric p s := by
+    DifferentialGeometry.Geometry.Measure.ballVolume H.metric p R * ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 s) ≤
+      ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume H.metric p s := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   let : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
   let : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
@@ -43,4 +43,4 @@ theorem bishopGromov_model (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carrier)
   rwa [← collapseBallVolume_eq_comparison H.metric hEnorm,
     ← collapseBallVolume_eq_comparison H.metric hEnorm] at hcross
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

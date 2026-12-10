@@ -12,14 +12,13 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem not_exists_monotone_fresh_neck_quarter_bands_in_compact
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {K : Set M} (hcompact : IsCompact K)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {K : Set M} (hcompact : IsCompact K)
     {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
     (hquarter : ∀ n, (neck n).map ((neck n).center, 1 / 4) ∈ K)
@@ -31,7 +30,7 @@ theorem not_exists_monotone_fresh_neck_quarter_bands_in_compact
   exact hfresh j (hW (by omega) (hband i hreturn))
 
 theorem not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (hcompact : ∀ L : ℝ,
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (hcompact : ∀ L : ℝ,
       IsCompact {x : M | metricScalarAt g x ≤ L})
     {eps Q : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))

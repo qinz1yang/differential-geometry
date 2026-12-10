@@ -39,28 +39,25 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
-    riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
   (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
     deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
     deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend
@@ -98,12 +95,12 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
         Cbg * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
           Real.sqrt (g₀.inner x u u))
     (hconn_g1 : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hconn_gbg : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x u v)) ≤
       (CaB + Cc) * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hpinch : ∀ a' : Fin (Module.finrank ℝ E),
       Real.sqrt (g₀.inner x (smoothOrthoFrame (I := I) g₁ x a' x)
@@ -131,12 +128,12 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
     (smoothExtensionTangent (I := I) x v0)
     (smoothExtensionTangent (I := I) x Bb)
     (smoothExtensionTangent (I := I) x Ba) x with hA2
-  set Q1 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0 with hQ1
-  set Q2 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb with hQ2
-  set Q3 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba
-    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
+  set Q1 : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+    (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0 with hQ1
+  set Q2 : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x
+    (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb with hQ2
+  set Q3 : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x Ba
+    (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
   have t1 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1 - Q2) Q3
   have t2 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1) Q2
   have t3 := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x (A1 - A2) Q1
@@ -169,8 +166,8 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
           refine le_trans h2 ?_
           exact mul_le_mul_of_nonneg_left hBa_le (by positivity)
       _ = Cbg * (κ * κ) := by ring
-  have hin_bg : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)) ≤ (CaB + Cc) * (κ * κ) := by
+  have hin_bg : Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x Ba Bb)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x Ba Bb)) ≤ (CaB + Cc) * (κ * κ) := by
     refine le_trans (hconn_gbg Ba Bb) ?_
     have hmul : Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Bb Bb) ≤ κ * κ := by
       have h1 : Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Bb Bb) ≤
@@ -179,41 +176,41 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
       exact mul_le_mul_of_nonneg_left hBb_le hκ_nn
     exact mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)
   have hQ1_le : Real.sqrt (g₀.inner x Q1 Q1) ≤ CaB * ((CaB + Cc) * (κ * κ)) := by
-    have h := hconn_g1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0
+    have h := hconn_g1 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hin_bg hCaB_nn)
-  have hin2 : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) ≤ CaB * κ := by
+  have hin2 : Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0)) ≤ CaB * κ := by
     have h := hconn_g1 Ba v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hBa_le hCaB_nn)
   have hQ2_le : Real.sqrt (g₀.inner x Q2 Q2) ≤ (CaB + Cc) * (CaB * (κ * κ)) := by
-    have h := hconn_gbg (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb
+    have h := hconn_gbg (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb
     refine le_trans h ?_
-    have hmul : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) * Real.sqrt (g₀.inner x Bb Bb) ≤
+    have hmul : Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Ba v0)) * Real.sqrt (g₀.inner x Bb Bb) ≤
         (CaB * κ) * κ := by
       have h1 := mul_le_mul_of_nonneg_right hin2 hBb_nn
       exact le_trans h1 (mul_le_mul_of_nonneg_left hBb_le (by positivity))
     refine le_trans (mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)) ?_
     apply le_of_eq
     ring
-  have hin3 : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ CaB * κ := by
+  have hin3 : Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ CaB * κ := by
     have h := hconn_g1 Bb v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hBb_le hCaB_nn)
   have hQ3_le : Real.sqrt (g₀.inner x Q3 Q3) ≤ (CaB + Cc) * (CaB * (κ * κ)) := by
-    have h := hconn_gbg Ba (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+    have h := hconn_gbg Ba (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)
     refine le_trans h ?_
     have hmul : Real.sqrt (g₀.inner x Ba Ba) *
-        Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ κ * (CaB * κ) := by
+        Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ κ * (CaB * κ) := by
       have h1 : Real.sqrt (g₀.inner x Ba Ba) *
-          Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤
-          κ * Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) :=
+          Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤
+          κ * Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x Bb v0)) :=
         mul_le_mul_of_nonneg_right hBa_le (Real.sqrt_nonneg _)
       exact le_trans h1 (mul_le_mul_of_nonneg_left hin3 hκ_nn)
     refine le_trans (mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)) ?_
@@ -242,7 +239,7 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_component_sq_le
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     (hδP_lt1 : δP < 1)
-    (hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδP_bound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δP)
     (x : M) (κ CK : ℝ) (hκ_nn : 0 ≤ κ) (hCK_nn : 0 ≤ CK)
     (hpinch : ∀ a' : Fin (Module.finrank ℝ E),
@@ -345,7 +342,7 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     (hδP_lt1 : δP < 1)
-    (hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδP_bound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δP)
     (x : M) (κ CK : ℝ) (hκ_nn : 0 ≤ κ) (hCK_nn : 0 ≤ CK)
     (hpinch : ∀ a' : Fin (Module.finrank ℝ E),
@@ -371,7 +368,7 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_
     have h := horth i i
     rw [ite_eq_left rfl] at h
     exact h
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 2 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
@@ -403,7 +400,7 @@ private theorem smoothOrthoFrame_g0Norm_le_of_perturbation
     {δP δ₁ κ : ℝ}
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
-    (hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδP_bound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δP)
     (hδP_le : δP ≤ δ₁) (hcoeff : 0 < 1 - δ₁)
     (hκ_def : κ = Real.sqrt (1 / (1 - δ₁))) (x : M)
@@ -484,12 +481,12 @@ private theorem connectionDifference_sqrt_le_of_firstCovGrad_norm_le
     (Ca0 N1 B CaB : ℝ) (hCa0_nn : 0 ≤ Ca0) (hN1_le : N1 ≤ B)
     (hCaB_def : CaB = Ca0 * B)
     (hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * N1 * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) :
     ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) := by
   intro u v
   refine le_trans (hbase u v) ?_
@@ -508,28 +505,28 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private theorem connectionDifference_background_sqrt_le
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) (CaB Cc : ℝ)
     (hconn_g1 : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hfixed : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v)) ≤
       Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) :
     ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x u v)) ≤
       (CaB + Cc) * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) := by
   intro u v
-  have hcocy : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
-      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
-        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
+  have hcocy : DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x u v =
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v -
+        DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v :=
     eq_sub_of_add_eq (connectionDifference_cocycle (I := I) g₁ g_bg g₀ x u v)
   rw [hcocy]
   refine le_trans (sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x _ _) ?_
-  calc Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v))
-        + Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v))
+  calc Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v))
+        + Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v))
       ≤ CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
         + Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) :=
           add_le_add (hconn_g1 u v) (hfixed u v)
@@ -541,7 +538,7 @@ noncomputable def tensorRSRiemannianNorm
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (W : TensorRSSpace r s I x) : ℝ :=
   let instRS : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ r s
   letI : NormedAddCommGroup (TensorRSSpace r s I x) :=
     (instRS.g.toCore x).toNormedAddCommGroupOfTopology
       (instRS.g.continuousAt x) (instRS.g.isVonNBounded x)
@@ -558,7 +555,7 @@ private theorem tensorRSRiemannianNorm_nonneg
     (W : TensorRSSpace r s I x) :
     0 ≤ tensorRSRiemannianNorm (I := I) (M := M) g₀ r s x W := by
   let instRS : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ r s
   let : NormedAddCommGroup (TensorRSSpace r s I x) :=
     (instRS.g.toCore x).toNormedAddCommGroupOfTopology
       (instRS.g.continuousAt x) (instRS.g.isVonNBounded x)
@@ -576,13 +573,13 @@ private theorem firstCovGrad_fiberNorm_le_pointwiseC2Sum
     (x : M) {B : ℝ}
     (henv : (∑ k ∈ Finset.range 3,
       tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B) :
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B) :
     tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) ≤ B := by
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) ≤ B := by
   classical
   have hterms : ∀ k ∈ Finset.range 3, (0 : ℝ) ≤
       tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x) := by
     intro k _
     exact tensorRSRiemannianNorm_nonneg (I := I) (M := M) g₀ 0 (2 + k) x _
   exact (Finset.single_le_sum hterms (by norm_num : (1 : ℕ) ∈ Finset.range 3)).trans henv
@@ -594,13 +591,13 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_b
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     (hδP_lt1 : δP < 1)
-    (hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδP_bound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δP)
     (hδP_le : δP ≤ δ₁) (hcoeff : 0 < 1 - δ₁)
     (hκ_def : κ = Real.sqrt (1 / (1 - δ₁))) (hκ_nn : 0 ≤ κ)
     (henv : (∑ k ∈ Finset.range 3,
       tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B)
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B)
     (hquad : ∀ v w u : TangentSpace I x,
       covDerivConnectionDifferenceSqrt (I := I) g₀ g₁ x v w u ≤
         Cq * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
@@ -610,14 +607,14 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_b
         Cbg * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
           Real.sqrt (g₀.inner x u u))
     (hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
-          ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
     (hfixed : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x u v)) ≤
       Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
     (hCq_nn : 0 ≤ Cq) (hCbg_nn : 0 ≤ Cbg) (hCc_nn : 0 ≤ Cc)
     (hCa0_nn : 0 ≤ Ca0) (hCaB_nn : 0 ≤ CaB)
@@ -630,15 +627,15 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_b
         ((Module.finrank ℝ E : ℝ) *
           ((Module.finrank ℝ E : ℝ) * (4 * CK * (κ * κ)))) ^ 2 := by
   set N1 : ℝ := tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
-    ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) with hN1_def
+    ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) with hN1_def
   have hN1_le : N1 ≤ B := by
     have h := firstCovGrad_fiberNorm_le_pointwiseC2Sum (I := I) (M := M)
       g₀ P x henv
     rw [← hN1_def] at h
     exact h
   have hbase' : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * N1 * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) := by
     intro u v
     rw [hN1_def]

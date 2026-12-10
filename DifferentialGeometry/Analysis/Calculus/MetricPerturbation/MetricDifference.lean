@@ -14,37 +14,27 @@ public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise
-   lowerAllUpperIndices
-   lowerAllUpperIndices_apply
-   riemannianFiberNormSq
-   riemannianFiberNormSq_eq_tensorInnerPointwise
-   tensorInnerPointwise
-   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Metric
+namespace Analysis.Calculus.MetricPerturbation
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -65,13 +55,13 @@ omit [NeZero (Module.finrank ℝ E)]
   in
 theorem metricDifference_ccBilin (gBase g₀ : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) gBase
+    Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) gBase
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
       g₀.inner x v w - gBase.inner x v w := by
   have h : metricDifferenceCcTensor (I := I) (M := M) gBase g₀ =
       metricCcTensor (I := I) (M := M) gBase g₀ -
         metricCcTensor (I := I) (M := M) gBase gBase := rfl
-  rw [h, ccTensorBilin_sub, metricCcTensor_apply, metricCcTensor_apply]
+  rw [h, Intrinsic.MetricRealization.Perturbation.ccTensorBilin_sub, metricCcTensor_apply, metricCcTensor_apply]
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
@@ -82,8 +72,8 @@ theorem metricDifference_ccBilinSymm (gBase g₀ : SmoothRiemannianMetric I M)
     ccTensorBilinSymm (I := I) gBase
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
       g₀.inner x v w - gBase.inner x v w := by
-  rw [ccTensorBilinSymm_apply, DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin gBase g₀ x v w,
-    DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin gBase g₀ x w v, gBase.symm x w v, g₀.symm x w v]
+  rw [ccTensorBilinSymm_apply, DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilin gBase g₀ x v w,
+    DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilin gBase g₀ x w v, gBase.symm x w v, g₀.symm x w v]
   ring
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -159,7 +149,7 @@ theorem metricDifference_gFibreOpBound (gBase g₀ : SmoothRiemannianMetric I M)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v) :
-    metricCauchySchwarzBound (I := I) gBase
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) gBase
       (ccTensorBilinSymm (I := I) gBase
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)) (Λ - 1) := by
   intro x v w
@@ -185,10 +175,10 @@ omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 theorem metricDifference_iterCovGrad_sub (gBase g₀ : SmoothRiemannianMetric I M) (j : ℕ) :
-    iteratedCovGrad gBase 0 2 j
+    CovariantGradient.iteratedCovGrad gBase 0 2 j
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) =
-      iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase g₀) -
-        iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase gBase) := by
+      CovariantGradient.iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase g₀) -
+        CovariantGradient.iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase gBase) := by
   have h : metricDifferenceCcTensor (I := I) (M := M) gBase g₀ =
       metricCcTensor (I := I) (M := M) gBase g₀ -
         metricCcTensor (I := I) (M := M) gBase gBase := rfl
@@ -204,13 +194,13 @@ private lemma lowerAllUpper_zero_eq_unit'
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)) w =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun j : Fin s => w (Fin.natAdd 0 j)) := by
   rw [lowerAllUpperIndices_apply, separableFormAt_zero]
   rw [show (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
+      Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from rfl]
   rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x (W.toSection x)
-    (unitZeroSec (I := I) (M := M) x)]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] in
@@ -218,27 +208,27 @@ private lemma component0S_unit_eq_ccBilin
     (gBase : SmoothRiemannianMetric I M) (S : SmoothCcTensor gBase 0 2) (x : M)
     (basis : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x))
     (slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) :
-    Tensor0SBundle.component0S (I := I) basis
+    Coordinates.component0S (I := I) basis
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) slots =
-      smoothCcTensorBilinForm (I := I) gBase S x
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) slots =
+      Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) gBase S x
         (basis (slots 0)) (basis (slots 1)) := by
   have hbil : ∀ u v : TangentSpace I x,
-      smoothCcTensorBilinForm (I := I) gBase S x u v =
+      Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) gBase S x u v =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-          (unitZeroSec (I := I) (M := M) x) ![u, v] := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) ![u, v] := by
     intro u v
-    rw [ccTensorBilin_apply]
+    rw [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply]
     rfl
-  rw [Tensor0SBundle.component0S_apply, hbil (basis (slots 0)) (basis (slots 1))]
+  rw [Coordinates.component0S_apply, hbil (basis (slots 0)) (basis (slots 1))]
   congr 1
   funext k
   fin_cases k <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
@@ -246,33 +236,33 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
     (x : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 2
     ‖((metricDifferenceCcTensor (I := I) (M := M) gBase g₀).toSection x :
         TensorRSSpace 0 2 I x)‖ ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 2
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 2
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gBase x
   have hΛ1 : (0 : ℝ) ≤ Λ - 1 := by linarith
-  rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) gBase 0 2 x
+  rw [Integration.L2.Tensor.norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) gBase 0 2 x
     (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
-  rw [riemannianFiberNormSq_eq_normSq0S_unit (I := I) gBase 2 x
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.riemannianFiberNormSq_eq_normSq0S_unit (I := I) gBase 2 x
     (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
   have hcompbound : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x)),
-      |Tensor0SBundle.component0S (I := I) basis
+      |Coordinates.component0S (I := I) basis
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
               (metricDifferenceCcTensor (I := I) (M := M) gBase g₀).toSection x)
-            (unitZeroSec (I := I) (M := M) x)) slots| ≤ Λ - 1 := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) slots| ≤ Λ - 1 := by
     intro slots
     rw [component0S_unit_eq_ccBilin (I := I) gBase
       (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x basis slots]
-    have heq : smoothCcTensorBilinForm (I := I) gBase
+    have heq : Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) gBase
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x
           (basis (slots 0)) (basis (slots 1)) =
         ccTensorBilinSymm (I := I) gBase
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x
           (basis (slots 0)) (basis (slots 1)) := by
-      rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin, metricDifference_ccBilinSymm]
+      rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilin, metricDifference_ccBilinSymm]
     rw [heq]
     have hbound := metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp
       x (basis (slots 0)) (basis (slots 1))
@@ -282,11 +272,11 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
       rw [hON (slots 1) (slots 1)]; simp
     rw [h00, h11, Real.sqrt_one, mul_one, mul_one] at hbound
     exact hbound
-  have hnormsq := Tensor0SBundle.normSq0S_le_card_of_component_bound (I := I) gBase x 2 basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON)
+  have hnormsq := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) gBase x 2 basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (Λ - 1) hΛ1 hcompbound
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Λ - 1) hΛ1 hcompbound
   have hcard : (Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) : ℝ) =
       (Module.finrank ℝ E : ℝ) ^ 2 := by
     have hc : Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) =
@@ -295,48 +285,48 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
       rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
     rw [hc]; push_cast; ring
   rw [hcard] at hnormsq
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase x 2
+  calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gBase x 2
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
               (metricDifferenceCcTensor (I := I) (M := M) gBase g₀).toSection x)
-            (unitZeroSec (I := I) (M := M) x)))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
       ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2 * (Λ - 1) ^ 2) := Real.sqrt_le_sqrt hnormsq
     _ = (Module.finrank ℝ E : ℝ) * (Λ - 1) := by
         rw [← mul_pow, Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hΛ1)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem metricDifference_orderPos_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (a : ℕ) (hjet : MetricCovDerivOrderBoundOn Set.univ (a + 1) g₀ gBase Λ) (x : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + (a + 1)) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + (a + 1))
-    ‖((iteratedCovGrad gBase 0 2 (a + 1)
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + (a + 1))
+    ‖((CovariantGradient.iteratedCovGrad gBase 0 2 (a + 1)
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)).toSection x :
         TensorRSSpace 0 (2 + (a + 1)) I x)‖ ≤ Λ := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + (a + 1)) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + (a + 1))
-  have hBzero : ‖((iteratedCovGrad gBase 0 2 (a + 1)
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + (a + 1))
+  have hBzero : ‖((CovariantGradient.iteratedCovGrad gBase 0 2 (a + 1)
         (metricCcTensor (I := I) (M := M) gBase gBase)).toSection x :
         TensorRSSpace 0 (2 + (a + 1)) I x)‖ = 0 := by
-    rw [normBridge (I := I) (M := M) gBase gBase (a + 1) x]
-    exact covNorm_self_succ gBase a x
-  have hBsec : (iteratedCovGrad gBase 0 2 (a + 1)
+    rw [DifferentialGeometry.Geometry.Operator.Tensor.normBridge (I := I) (M := M) gBase gBase (a + 1) x]
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ gBase a x
+  have hBsec : (CovariantGradient.iteratedCovGrad gBase 0 2 (a + 1)
       (metricCcTensor (I := I) (M := M) gBase gBase)).toSection x = 0 :=
     norm_eq_zero.mp hBzero
-  have hsplit : (iteratedCovGrad gBase 0 2 (a + 1)
+  have hsplit : (CovariantGradient.iteratedCovGrad gBase 0 2 (a + 1)
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)).toSection x =
-      (iteratedCovGrad gBase 0 2 (a + 1)
+      (CovariantGradient.iteratedCovGrad gBase 0 2 (a + 1)
         (metricCcTensor (I := I) (M := M) gBase g₀)).toSection x := by
     rw [metricDifference_iterCovGrad_sub]
     simp only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply, hBsec,
       sub_zero]
-  rw [hsplit, normBridge g₀ gBase (a + 1) x]
+  rw [hsplit, DifferentialGeometry.Geometry.Operator.Tensor.normBridge g₀ gBase (a + 1) x]
   exact hjet x (Set.mem_univ x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem metricDifference_jetEnvelope_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
@@ -348,8 +338,8 @@ theorem metricDifference_jetEnvelope_le (gBase g₀ : SmoothRiemannianMetric I M
     (x : M) :
     (∑ j ∈ Finset.range 3,
         (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + j)
-        ‖((iteratedCovGrad gBase 0 2 j
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + j)
+        ‖((CovariantGradient.iteratedCovGrad gBase 0 2 j
             (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)).toSection x :
             TensorRSSpace 0 (2 + j) I x)‖)) ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ := by
   refine le_trans (Finset.sum_le_sum
@@ -371,27 +361,25 @@ theorem metricDifference_jetEnvelope_le (gBase g₀ : SmoothRiemannianMetric I M
       ite_eq_right (by norm_num : ¬(1 : ℕ) = 0), ite_eq_right (by norm_num : ¬(2 : ℕ) = 0)]
     ring
 
-end Metric
-end Geometry
+
+end Analysis.Calculus.MetricPerturbation
 end DifferentialGeometry
 end
 
 section MetricDifference
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff NNReal ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Calculus
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

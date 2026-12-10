@@ -9,12 +9,12 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →

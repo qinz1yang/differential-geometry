@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,32 +34,32 @@ theorem exists_radialExtension_algebraicCurvatureTensor
     (g : SmoothRiemannianMetric I M) (p : M)
     (hdim : Module.finrank Real (TangentSpace I p) = 3)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) p) :
-    ∃ (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    ∃ (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T),
+      (d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T),
       T p = (A : Tensor04At (I := I) (M := M) p) ∧
       d.nablaA p = 0 ∧
       metricTraceFirstTwo0STensor (I := I) g (d.nabla2A p) = 0 ∧
       ∀ y : M,
-        inner0S (I := I) g y 4 (T y) (T y) ≤
-          inner0S (I := I) g p 4
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 4 (T y) (T y) ≤
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g p 4
             (A : Tensor04At (I := I) (M := M) p)
             (A : Tensor04At (I := I) (M := M) p) := by
   classical
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g p hdim
   obtain ⟨χ, W, hsupport, hW, _⟩ :=
     exists_localized_radial_transport_sections (I := I) g p (fun i : Fin 3 => basis i)
-  let T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
     radialTransportTensorExtension (I := I) g p basis
       (A : Tensor04At (I := I) (M := M) p) W
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
     simpa [metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T :=
-    CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
+  let d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T :=
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
       (leviCivitaConnection (I := I) g) hcov T
-  have hinv : MetricInverseInBasis (I := I) g p basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g p basis
       (identityInvMetric (Idx := Fin 3)) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric,

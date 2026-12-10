@@ -80,11 +80,11 @@ theorem norm_iteratedFDeriv_comp_sq_norm_div_le
 omit [InnerProductSpace ℝ E] in
 theorem ballCutoff_eq_comp_sq_norm_div (center : E) (r : ℝ) :
     ballCutoff center r (2 * r) =
-      fun x ↦ CutoffProfile.value (1 + (‖x - center‖ ^ 2 / r ^ 2 - 1) / 3) := by
+      fun x ↦ Calculus.Cutoff.Profile.value (1 + (‖x - center‖ ^ 2 / r ^ 2 - 1) / 3) := by
   by_cases hr : r = 0
   · subst r
     funext x
-    norm_num [ballCutoff, ballCutoffArgument, CutoffProfile.one_of_le_one]
+    norm_num [ballCutoff, ballCutoffArgument, Calculus.Cutoff.Profile.one_of_le_one]
   funext x
   unfold ballCutoff ballCutoffArgument
   congr 1
@@ -93,17 +93,17 @@ theorem ballCutoff_eq_comp_sq_norm_div (center : E) (r : ℝ) :
   field_simp
   ring
 
-private def scaledProfile (t : ℝ) : ℝ := CutoffProfile.value (1 + (t - 1) / 3)
+private def scaledProfile (t : ℝ) : ℝ := Calculus.Cutoff.Profile.value (1 + (t - 1) / 3)
 
 private theorem scaledProfile_contDiff : ContDiff ℝ ∞ scaledProfile :=
-  CutoffProfile.contDiff.comp
+  Calculus.Cutoff.Profile.contDiff.comp
     (contDiff_const.add ((contDiff_id.sub contDiff_const).div_const 3))
 
 private theorem scaledProfile_one {t : ℝ} (ht : t ≤ 1) : scaledProfile t = 1 :=
-  CutoffProfile.one_of_le_one (by linarith)
+  Calculus.Cutoff.Profile.one_of_le_one (by linarith)
 
 private theorem scaledProfile_zero {t : ℝ} (ht : 4 ≤ t) : scaledProfile t = 0 :=
-  CutoffProfile.zero_of_two_le (by linarith)
+  Calculus.Cutoff.Profile.zero_of_two_le (by linarith)
 
 private theorem scaledProfile_fderiv_hasCompactSupport :
     HasCompactSupport (fderiv ℝ scaledProfile) := by
@@ -131,7 +131,7 @@ private theorem exists_scaledProfile_jet_bound (n : ℕ) :
   cases j with
   | zero =>
     rw [norm_iteratedFDeriv_zero]
-    have hval := CutoffProfile.mem_Icc (1 + (t - 1) / 3)
+    have hval := Calculus.Cutoff.Profile.mem_Icc (1 + (t - 1) / 3)
     have hval' : ‖scaledProfile t‖ ≤ 1 := by
       simpa only [scaledProfile, Real.norm_eq_abs, abs_of_nonneg hval.1] using hval.2
     exact hval'.trans (le_max_left _ _)

@@ -6,6 +6,9 @@ public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -21,16 +24,16 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 theorem boundedPlugSideLevel_of_le (t : Bool) {q : ℂ × Circle} (h2 : ‖q.1‖ ≤ 2) :
     E.boundedPlugSideLevel h t q = stripLevel (E.plugHostSide h)
-      ((vRadius (E.plugHostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
+      ((MoveSplitCappedSideModelFamily.vRadius (E.plugHostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
   unfold boundedPlugSideLevel
   rw [(sideData (E.plugHostSide h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
 
@@ -43,7 +46,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
       (E.boundedPlugSideCharts h hlin).liftMap t q := by
   have he₁ := (E.boundedPlugSideCharts h hlin).he₁
   by_cases h32 : ‖q.1‖ ≤ 3 / 2
-  · have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
+  · have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)] at hlev ⊢
     have hu := eq_exp_of_level hR hlev
@@ -59,7 +62,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
     rw [SplitCharts.tubeMap_of_nonpos _ (E.boundedPlugSideCharts_seam_zero h hlin) _ hsp,
       planeOf_capPoint s hz, SplitCharts.liftMap_of_le _ t h32]
     have hside : SplitCharts.side (capPoint s ((1 / 3 : ℝ) • q.1),
-        stripLevel (E.plugHostSide h) ((vRadius (E.plugHostSide h) (2 * ‖q.1‖) :
+        stripLevel (E.plugHostSide h) ((MoveSplitCappedSideModelFamily.vRadius (E.plugHostSide h) (2 * ‖q.1‖) :
             ℂ) * (q.2 : ℂ))) = s := by
       apply SplitCharts.side_eq_of_sgnR
       rw [heightOf_capPoint s hz, ← mul_assoc, sgnR_mul_self, one_mul]
@@ -87,7 +90,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
     have hx1 : |x| < 1 := hx.trans sqrt_three_half_lt_one
     have hpos := seamHeight_pos_of_lt hx
     set φ : Circle := (E.boundedPlugSideFibre h hlin q *
-      (bandPhase (E.boundedPlugSideCharts h hlin).e₀ (E.boundedPlugSideCharts h hlin).d x
+      (MoveSplitCappedModel.bandPhase (E.boundedPlugSideCharts h hlin).e₀ (E.boundedPlugSideCharts h hlin).d x
         (E.boundedPlugSideLevel h t q))⁻¹) ^ (E.boundedPlugSideCharts h hlin).e₁ with hφ
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
@@ -118,7 +121,7 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
     have hζn : ‖ζ‖ ≤ 3 / 2 := by
       rw [hζ, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 3)]
       linarith
-    have hR : 2 ≤ vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
+    have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
     obtain ⟨hL, -⟩ := stripLevel_exp l hR s hlv
     have hlev : E.boundedPlugSideLevel h t (ζ, Circle.exp (sgnR s * hostTheta lv)) = lv := by
       rw [E.boundedPlugSideLevel_of_le h t (by dsimp only; linarith)]
@@ -151,7 +154,7 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
       have := three_lt_of_inside_port l t hne hc
       rw [hwl] at this
       linarith [sgnR_mul_lt_three (t := t) hlv]
-    have hv3 : vRadius l 3 = hostRadius l.val 0 := by
+    have hv3 : MoveSplitCappedSideModelFamily.vRadius l 3 = hostRadius l.val 0 := by
       rw [vRadius_of_two_le l (by norm_num)]
       norm_num
     have h0 : ‖w - (sideData l t).famC 0‖ ≤ (sideData l t).famR 0 := by
@@ -179,8 +182,8 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
       push Not at hc
       have e := (sideData l t).point_of_le_two (q := (u, ρ)) (by dsimp only; linarith)
       rw [hpt] at e
-      have hv : 2 ≤ vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
-      have hn : ‖w‖ = vRadius l (2 * ρ) := by
+      have hv : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
+      have hn : ‖w‖ = MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := by
         rw [e, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
           Real.norm_of_nonneg (by linarith)]
       have := (strictAntiOn_vRadius l).antitoneOn (mem_Ici.mpr (by linarith [hρ.1]))
@@ -188,7 +191,7 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
       linarith
     have hρ0 : 0 < ρ := by linarith
     set X : Circle := unitOf (planeOf p) ^ (E.boundedPlugSideCharts h hlin).e₁ *
-      bandPhase (E.boundedPlugSideCharts h hlin).e₀ (E.boundedPlugSideCharts h hlin).d (heightOf
+      MoveSplitCappedModel.bandPhase (E.boundedPlugSideCharts h hlin).e₀ (E.boundedPlugSideCharts h hlin).d (heightOf
           p) lv with hX
     set φ : Circle := (X * (u ^ ((E.boundedPlugSideCharts h hlin).e₀ * (E.boundedPlugSideCharts
         h hlin).d))⁻¹) ^
@@ -344,7 +347,7 @@ theorem boundedPlugSideShellMap_injOn (t : Bool) : InjOn (E.boundedPlugSideShell
 theorem exists_boundedPlugSideShellPD (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = E.boundedPlugSideShellMap h hlin t x := by
-  obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨F, hs, -, hf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (fun x => E.boundedPlugSideShellMap_local h hlin t x.2) ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
     ⟨(EuclideanSpace.single 0 1 : E3), by simp [shellSet]; norm_num⟩
         (E.boundedPlugSideShellMap_injOn h hlin t)
@@ -535,4 +538,4 @@ theorem exists_boundedPlugSideFill (t : Bool) :
     obtain ⟨q, hq, hqe⟩ := hcl this
     exact ⟨q, hDc_lt q hq, hq.2, hqe.symm⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

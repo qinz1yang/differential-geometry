@@ -27,15 +27,15 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -308,7 +308,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         exact convex_combination_lt h0 (sub_nonneg.mpr h1) (by ring) (by linarith)
           (hYoout q (by change 5 * ε / 8 ≤ infDist q S; linarith) u hu)
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -321,7 +321,7 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {EM EN : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   [NormedAddCommGroup EN] [NormedSpace ℝ EN]
@@ -592,7 +592,7 @@ theorem exists_radial_gluing_diffeomorph_ofOrder {n : ℕ∞ω}
     filter_upwards [hdc.continuousAt (Ioi_mem_nhds hq')] with x hx
     exact hτunique x hx.le _ (hτ' x hx.le)
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -605,7 +605,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Gram
 
@@ -690,8 +690,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -929,7 +929,7 @@ theorem exists_normalTube_partialDiffeomorph
         have hfootS : (ψ x).proj ∈ S := (hψ x hx).1.1
         have hσ : ContMDiffAt I 𝓘(ℝ, EB) ((r - 1 : ℕ∞) : ℕ∞ω) (fun y => R (ψ y).proj) x :=
           (hRs _ hfootS).comp x ((Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp x hψx)
-        refine contMDiffAt_of_iota_eq_tube g coe_sub_one_le_add_one_tube
+        refine contMDiffAt_of_iota_eq_tube g Exponential.coe_sub_one_le_add_one_tube
           (WithTop.coe_le_coe.mpr le_top) ι hι b hιb hιlin hιnorm hσ hψx ?_
         filter_upwards [hopenT.mem_nhds hx] with y hy
         have hn := (hψ y hy).1
@@ -941,7 +941,7 @@ theorem exists_normalTube_partialDiffeomorph
   change ‖z.2‖ = infDist (g.expMap (ι z)) S
   rw [(hψexp (ι z) (hιν z) (by rw [hlen]; exact hz)).2, hlen]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -954,7 +954,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem strictMono_of_local_two_sided {f : ℝ → ℝ} (hf : Continuous f) {a : ℝ}
     (hloc : ∀ t, a ≤ f t → ∃ η > 0, (∀ s ∈ Ioo t (t + η), f t < f s) ∧
@@ -1004,8 +1004,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -1217,7 +1217,7 @@ theorem hittingTime_eq_of_infDist_eq
   rw [dite_eq_left hspec]
   exact huniq.unique hspec.choose_spec.1 ht
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -1229,7 +1229,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -1242,8 +1242,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -1380,7 +1380,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
   set scale : ℝ → TotalSpace F V → TotalSpace F V := fun a z => ⟨z.proj, a • z.2⟩ with hscaledef
   have hscale : ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, EB).prod 𝓘(ℝ, F))) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) n2
       (fun z : ℝ × TotalSpace F V => scale z.1 z.2) :=
-    DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul.of_le
+    DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul.of_le
       (WithTop.coe_le_coe.mpr le_top)
   have hone : ∀ z, scale 1 z = z := fun z => by simp only [hscaledef, one_smul]
   have hmul : ∀ a c z, scale a (scale c z) = scale (a * c) z := fun a c z => by
@@ -1552,4 +1552,4 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     rw [hsymm, heinner _ hl.le]
   · exact hτreg _ hcrossτ
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

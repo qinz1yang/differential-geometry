@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -19,10 +19,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-def retainedPorts : BoundaryTori X.Q n where
+def retainedPorts : Geometrization.GraphPresentation.BoundaryTori X.Q n where
   collar i := X.capping.retained.collar (Fin.cast X.hn.symm i)
   source_eq i := X.capping.retained.source_eq _
   boundary_zero i t := X.capping.retained.boundary_zero _ t
@@ -79,7 +79,7 @@ theorem exists_rawGraphPresentation_of_tubeCut
     {m : ℕ} (O : Fin m → Set X.Q.Carrier) (hOo : ∀ j, IsOpen (O j))
     (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j)
     (L : Fin m → CompactCarrier.{u}) (hLk : ∀ j, (L j).kind = .withBoundary)
-    (hLc : ∀ j, ConnectedSpace (L j).Carrier) (hLR : ∀ j, Nonempty (RawGraphPresentation (L j)))
+    (hLc : ∀ j, ConnectedSpace (L j).Carrier) (hLR : ∀ j, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (L j)))
     (η : ∀ j, (L j).Carrier → X.Q.Carrier)
     (hη : ∀ j, IsSmoothEmbedding (L j).model X.Q.model ∞ (η j))
     (hηb : ∀ j x, Bijective (mfderiv (L j).model X.Q.model (η j) x))
@@ -92,7 +92,7 @@ theorem exists_rawGraphPresentation_of_tubeCut
       η (o t) (Γ t p) = φ t (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (hLb : ∀ j, η j '' (L j).model.boundary (L j).Carrier ⊆ X.Q.model.boundary X.Q.Carrier ∪
       ⋃ t, range (fun τ : Torus => φ t (ULift.up (τ.1 : ℂ), τ.2)))
-    (P : CompactCarrier.{u}) (hPR : Nonempty (RawGraphPresentation P)) (Pc : PieceFold W)
+    (P : CompactCarrier.{u}) (hPR : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P)) (Pc : PieceFold W)
     (e : P.Carrier ≃ₘ⟮P.model, 𝓡∂ 3⟯ Pc.Piece) {ν : ℝ} (hν : 0 < ν)
     (lift : Fin k → PartialDiffeomorph halfCollarModel (𝓡∂ 3)
       (Torus × EuclideanHalfSpace 1) Pc.Piece ∞)
@@ -104,7 +104,7 @@ theorem exists_rawGraphPresentation_of_tubeCut
     (hPr : range Pc.map = F '' ((Ψ.symm '' ⋃ t, φ t '' {p | ‖p.1.down‖ ≤ 1}) ∩ F.source) ∪
       range (fun z => S.collar (z, 0)))
     (hcap : ∀ j, ∃ t, range (X.capping.cap j) ⊆ Ψ.symm '' (φ t '' {p | ‖p.1.down‖ < 1 - ν})) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   have hsrc : ∀ x, Ψ x ∉ ⋃ t, φ t '' {p | ‖p.1.down‖ < 1 - ν} → x ∈ F.source := by
     intro x hx
     rw [hFs]

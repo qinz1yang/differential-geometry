@@ -14,9 +14,9 @@ open scoped ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold
 
 universe u
@@ -26,16 +26,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
             ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
               ∀ (time : (X.interval i).FlowTime), (time : ℝ) = 0 →
-              ∀ B : FlowMetricBall (X.term i).S time, B.radius ≤ 1 →
+              ∀ B : Noncollapsing.FlowMetricBall (X.term i).S time, B.radius ≤ 1 →
                 B.IsSpatiallyRmControlled →
-              ∀ B' : FlowMetricBall (X.term i).S time, B'.center = B.center →
+              ∀ B' : Noncollapsing.FlowMetricBall (X.term i).S time, B'.center = B.center →
                 B'.radius ≤ lam * B.radius → B'.IsParabolicallyRmControlled := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hcyl⟩ := exists_local_curvature_cylinder_at_scale hmod
   refine ⟨epsStar, hepsStar, fun Phi hPhi => ?_⟩
@@ -69,15 +69,15 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   have hrmz := hB z hzB
   have hnnz := normSq0S_nonneg ((X.term i).S.metric time) z 4
     ((X.term i).S.rm04 time z)
-  have hρ : FlowMetricBall.rmNormSq (X.term i).S time z ≤ (1 / r ^ 2) ^ 2 := by
+  have hρ : Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S time z ≤ (1 / r ^ 2) ^ 2 := by
     have e : (1 / r ^ 2) ^ 2 = 1 / r ^ 4 := by ring
     rw [e, le_div_iff₀ (by positivity)]
     linarith only [hrmz]
-  have hsqrtz : Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S time z) ≤ 1 / r ^ 2 :=
+  have hsqrtz : Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S time z) ≤ 1 / r ^ 2 :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hρ⟩
   have hscalarz : |(X.term i).S.scalar 0 z| ≤ 2 * Q := by
-    have habs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric time) z
-    have hdimx : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel z) = 3 := by
+    have habs := scalar_abs_le_rm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric time) z
+    have hdimx : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
     rw [hdimx] at habs
@@ -128,7 +128,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   refine ⟨fun s hs => hwin (hwindow hs), fun s hs x hx => ?_⟩
   have hbound := (hcurv x s (hwindow hs) (hball hx)).2
   have hnn := normSq0S_nonneg ((X.term i).S.metric s) x 4 ((X.term i).S.rm04 s x)
-  have hrm : FlowMetricBall.rmNormSq (X.term i).S s x ≤ (A * Q) ^ 2 := by
+  have hrm : Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S s x ≤ (A * Q) ^ 2 := by
     have h := (Real.sqrt_le_left (by positivity)).mp hbound
     simpa only [hA, mul_assoc] using h
   have hpow : B'.radius ^ 4 ≤ (lam * r) ^ 4 := pow_le_pow_left₀ hr'.le hradius 4
@@ -147,7 +147,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     rw [hQ]
     field_simp
     ring
-  calc B'.radius ^ 4 * FlowMetricBall.rmNormSq (X.term i).S s x
+  calc B'.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S s x
       ≤ (lam * r) ^ 4 * (A * Q) ^ 2 :=
         mul_le_mul hpow hrm hnn (by positivity)
     _ ≤ 1 := by rw [hval]; exact hlam4
@@ -155,19 +155,19 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
 section Restriction
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 open _root_.MeasureTheory in
 theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {kappa rho : ℝ} (h : ParabolicallyKappaNoncollapsedBelowScale S D kappa rho)
     (U : TopologicalSpace.Opens M) (hU : IsClosed (U : Set M)) [SigmaCompactSpace U] :
-    ParabolicallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) D kappa rho := by
+    ParabolicallyKappaNoncollapsedBelowScale (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen S U) D kappa rho := by
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩
   refine ⟨h.1, ?_⟩
   intro t B hr hRm
-  let B' : FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
+  let B' : Noncollapsing.FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
   have hset : B'.set = (Subtype.val : U → M) '' B.set :=
     riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.metric t) U hU B.center B.radius
   have hpre : B.set = (Subtype.val : U → M) ⁻¹' B'.set := by
@@ -176,19 +176,19 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
     rw [hset]
     rintro y ⟨x, _, rfl⟩
     exact x.property
-  have hnorm : ∀ (s : ℝ) (x : U), FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) s x =
-      FlowMetricBall.rmNormSq S s x.val := by
+  have hnorm : ∀ (s : ℝ) (x : U), Noncollapsing.FlowMetricBall.rmNormSq (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen S U) s x =
+      Noncollapsing.FlowMetricBall.rmNormSq S s x.val := by
     intro s x
-    have hsec : metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := U) ((S.metric s).restrictOpen U) x =
-        metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.metric s) x.val := by
+    have hsec : metricRm04 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := U) ((S.metric s).restrictOpen U) x =
+        metricRm04 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) (S.metric s) x.val := by
       ext slots
-      have heq := metricRm04_restrictOpen_eval (I := Topology.Manifold.ThreeSpaceModel) (S.metric s) U x slots
+      have heq := RicciRestriction.metricRm04_restrictOpen_eval (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric s) U x slots
       simp only [mfderiv_subtype_val_apply] at heq
       exact heq
     change normSq0S ((S.metric s).restrictOpen U) x 4
         (metricRm04 ((S.metric s).restrictOpen U) x) =
       normSq0S (S.metric s) x.val 4 (metricRm04 (S.metric s) x.val)
-    rw [normSq0S_restrictOpen_apply, hsec]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, hsec]
   have hRm' : B'.IsParabolicallyRmControlled := by
     refine ⟨hRm.1, fun s hs y hy => ?_⟩
     rw [hset] at hy
@@ -200,11 +200,11 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
       have hd : Continuous (fun y : M ↦
           riemannianEDistOf (S.metric t) B'.center y) := by
         simpa only [riemannianEDistOf] using
-          Geometry.Riemannian.continuous_riemannianEDist (S.metric t) B'.center
+          DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric t) B'.center
       exact (isOpen_lt hd continuous_const).measurableSet
-    change DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := U)
+    change DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := U)
         ((S.metric t).restrictOpen U) B.set =
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
         (S.metric t) B'.set
     rw [hpre]
     exact Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
@@ -226,24 +226,24 @@ open scoped ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 def NormalizedSequence.TerminalSliceNoncollapsed {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (kappa' : ℝ) : Prop :=
   0 < kappa' ∧ ∀ᶠ i in atTop, ∀ time : (X.interval i).FlowTime, (time : ℝ) = 0 →
-    ∀ B : FlowMetricBall (X.term i).S time, B.radius ≤ 1 → B.IsSpatiallyRmControlled →
+    ∀ B : Noncollapsing.FlowMetricBall (X.term i).S time, B.radius ≤ 1 → B.IsSpatiallyRmControlled →
       B.IsKappaNoncollapsed kappa'
 
 theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
@@ -252,13 +252,13 @@ theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, X.TerminalSliceNoncollapsed kappa' := by
   obtain ⟨epsStar, hepsStar, hcyl⟩ :=
     exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
-      (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
+      (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
         (by simp [ThreeSpace]))
   refine ⟨epsStar, hepsStar, fun Phi hPhi => ?_⟩
   obtain ⟨lam, hlam, hlam1, hshrink⟩ := hcyl Phi hPhi
-  have hK : 0 < modelNoncollapseFactor * kappa := mul_pos modelNoncollapseFactor_pos hkappa
-  have hK' : 0 < modelNoncollapseFactor * kappa * lam ^ 3 := mul_pos hK (pow_pos hlam 3)
-  refine ⟨modelNoncollapseFactor * kappa * lam ^ 3, hK', ?_⟩
+  have hK : 0 < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa := mul_pos DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor_pos hkappa
+  have hK' : 0 < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa * lam ^ 3 := mul_pos hK (pow_pos hlam 3)
+  refine ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa * lam ^ 3, hK', ?_⟩
   intro eps heps hle sigma X
   have hsigma : 0 < sigma := pos_of_mul_pos_right (X.noncollapse 0).1 (Real.sqrt_nonneg _)
   refine ⟨hK', ?_⟩
@@ -272,12 +272,12 @@ theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
     nlinarith
   have hB' := hi time htime B hr hB (B.shrink lam hlam) rfl le_rfl
   obtain ⟨-, hvol⟩ := (X.noncollapse i).2 time (B.shrink lam hlam) hsmall hB'
-  have hnest := FlowMetricBall.volume_mono (FlowMetricBall.shrink_nested B hlam hlam1)
+  have hnest := Noncollapsing.FlowMetricBall.volume_mono (Noncollapsing.FlowMetricBall.shrink_nested B hlam hlam1)
   refine ⟨hK', le_trans (le_of_eq ?_) (hvol.trans hnest)⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  change ENNReal.ofReal (modelNoncollapseFactor * kappa * lam ^ 3) *
+  change ENNReal.ofReal (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa * lam ^ 3) *
       ENNReal.ofReal B.radius ^ Module.finrank ℝ ThreeSpace =
-    ENNReal.ofReal (modelNoncollapseFactor * kappa) *
+    ENNReal.ofReal (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) *
       ENNReal.ofReal (lam * B.radius) ^ Module.finrank ℝ ThreeSpace
   rw [hdim, ← ENNReal.ofReal_pow hBr.le, ← ENNReal.ofReal_pow (mul_pos hlam hBr).le,
     ← ENNReal.ofReal_mul hK'.le, ← ENNReal.ofReal_mul hK.le]
@@ -293,12 +293,12 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  let B : FlowMetricBall (X.term i).S ⟨0, hzero⟩ := ⟨y, r, hrpos⟩
+  let B : Noncollapsing.FlowMetricBall (X.term i).S ⟨0, hzero⟩ := ⟨y, r, hrpos⟩
   have hB : B.IsSpatiallyRmControlled := hcurv
   have hvol := (hi ⟨0, hzero⟩ rfl B hr.2 hB).2
   rw [ENNReal.ofReal_mul' (pow_nonneg hrpos.le 3), ENNReal.ofReal_pow hrpos.le]
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  simp only [hdim, B, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
+  simp only [hdim, B, Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
     volumeMeasureOn_eq_metric, PointedFlowData.atTime,
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol

@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Ehresmann.CircleFibre
+namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -461,4 +461,4 @@ theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
 
 end CircleCut
 
-end DifferentialGeometry.Topology.Ehresmann.CircleFibre
+end DifferentialGeometry.Topology.Ehresmann

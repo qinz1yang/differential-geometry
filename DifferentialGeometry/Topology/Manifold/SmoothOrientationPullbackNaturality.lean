@@ -15,7 +15,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry
-open DifferentialGeometry.Topology.Manifold
 
 
 variable {E H M F K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

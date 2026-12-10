@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComp
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,9 +13,9 @@ noncomputable section
 open Filter Set
 open scoped BigOperators ContDiff Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
-namespace NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -51,11 +50,11 @@ theorem invVelocitySum_convergence
     {mu : Nat → Q → ι → Real} {muInf : Q → ι → Real}
     {xi : Nat → Q → ι → E} {xiInf : Q → ι → E}
     {ctr : Nat → Q → E} {ctrInf : Q → E}
-    (he : MapCInfConvergenceOnCompacts V
+    (he : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm)
-    (hmu : MapCInfConvergenceOnCompacts U mu muInf)
-    (hxi : MapCInfConvergenceOnCompacts U xi xiInf)
-    (hctr : MapCInfConvergenceOnCompacts U ctr ctrInf)
+    (hmu : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U mu muInf)
+    (hxi : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U xi xiInf)
+    (hctr : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U ctr ctrInf)
     (hec : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
       ((e n).symm : E × E → E × E) V)
     (heInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -68,29 +67,29 @@ theorem invVelocitySum_convergence
     (hctrInfC : ContDiffOn Real (∞ : WithTop ℕ∞) ctrInf U)
     (hmap : ∀ n z, z ∈ U → ∀ i, (ctr n z, xi n z i) ∈ V)
     (hmapInf : ∀ z, z ∈ U → ∀ i, (ctrInf z, xiInf z i) ∈ V) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n z ↦ invVelocitySum (e n) (mu n z) (xi n z) (ctr n z))
       (fun z ↦ invVelocitySum eInf (muInf z) (xiInf z) (ctrInf z)) := by
   classical
   have hsummand : ∀ i,
-      MapCInfConvergenceOnCompacts U
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun n z ↦ mu n z i • ((e n).symm (ctr n z, xi n z i)).2)
         (fun z ↦ muInf z i • (eInf.symm (ctrInf z, xiInf z i)).2) := by
     intro i
-    have hmui : MapCInfConvergenceOnCompacts U
+    have hmui : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun n z ↦ mu n z i) (fun z ↦ muInf z i) :=
-      mapCInfConvergence_clm hU
+      Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hU
         (ContinuousLinearMap.proj i : (ι → Real) →L[Real] Real)
         hmu hmuc hmuInfC
-    have hxii : MapCInfConvergenceOnCompacts U
+    have hxii : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun n z ↦ xi n z i) (fun z ↦ xiInf z i) :=
-      mapCInfConvergence_clm hU
+      Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hU
         (ContinuousLinearMap.proj i : (ι → E) →L[Real] E)
         hxi hxic hxiInfC
-    have hpair : MapCInfConvergenceOnCompacts U
+    have hpair : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun n z ↦ (ctr n z, xi n z i))
         (fun z ↦ (ctrInf z, xiInf z i)) :=
-      mapCInfConvergence_prodMk hU hctr hxii hctrC hctrInfC
+      Analysis.Calculus.MapConvergence.mapCInfConvergence_prodMk hU hctr hxii hctrC hctrInfC
         (fun n ↦ contDiffOn_pi.mp (hxic n) i)
         (contDiffOn_pi.mp hxiInfC i)
     have hpairC : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -99,10 +98,10 @@ theorem invVelocitySum_convergence
     have hpairInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
         (fun z ↦ (ctrInf z, xiInf z i)) U :=
       hctrInfC.prodMk (contDiffOn_pi.mp hxiInfC i)
-    have hvel : MapCInfConvergenceOnCompacts V
+    have hvel : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
         (fun n p ↦ ((e n).symm p).2) (fun p ↦ (eInf.symm p).2) :=
-      mapCInfConvergence_clm hV (ContinuousLinearMap.snd Real E E) he hec heInfC
-    have hsingle := mapCInfConvergenceOnCompacts_smul_comp hU hV hpair hvel hmui
+      Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hV (ContinuousLinearMap.snd Real E E) he hec heInfC
+    have hsingle := Analysis.Calculus.MapConvergence.mapCInfConvergenceOnCompacts_smul_comp hU hV hpair hvel hmui
       hpairC hpairInfC (fun n => (hec n).snd) heInfC.snd
       (fun n => contDiffOn_pi.mp (hmuc n) i) (contDiffOn_pi.mp hmuInfC i)
       (fun n z hz => hmap n z hz i) (fun z hz => hmapInf z hz i)
@@ -121,7 +120,7 @@ theorem invVelocitySum_convergence
       ((heInfC.comp
         (hctrInfC.prodMk (contDiffOn_pi.mp hxiInfC i))
         (fun z hz ↦ hmapInf z hz i)).snd)
-  have hpi := mapCInfConvergence_pi hU hsummand hsummandC hsummandInfC
+  have hpi := Analysis.Calculus.MapConvergence.mapCInfConvergence_pi hU hsummand hsummandC hsummandInfC
   let Lsum : (ι → E) →L[Real] E :=
     ∑ i : ι, ContinuousLinearMap.proj i
   have hpiC : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -130,7 +129,7 @@ theorem invVelocitySum_convergence
   have hpiInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun z i ↦ muInf z i • (eInf.symm (ctrInf z, xiInf z i)).2) U :=
     contDiffOn_pi.mpr hsummandInfC
-  have hsum := mapCInfConvergence_clm hU Lsum hpi hpiC hpiInfC
+  have hsum := Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hU Lsum hpi hpiC hpiInfC
   simpa only [invVelocitySum, Lsum, sum_apply,
     ContinuousLinearMap.proj_apply] using hsum
 
@@ -143,10 +142,10 @@ theorem invVelocityConfiguration_convergence
     {configuration : Nat → Q → (ι → Real) × (ι → E)}
     {configurationInf : Q → (ι → Real) × (ι → E)}
     {ctr : Nat → Q → E} {ctrInf : Q → E}
-    (he : MapCInfConvergenceOnCompacts V
+    (he : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm)
-    (hcfg : MapCInfConvergenceOnCompacts U configuration configurationInf)
-    (hctr : MapCInfConvergenceOnCompacts U ctr ctrInf)
+    (hcfg : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U configuration configurationInf)
+    (hctr : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U ctr ctrInf)
     (hec : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
       ((e n).symm : E × E → E × E) V)
     (heInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -157,17 +156,17 @@ theorem invVelocityConfiguration_convergence
     (hctrInfC : ContDiffOn Real (∞ : WithTop ℕ∞) ctrInf U)
     (hmap : ∀ n z, z ∈ U → ∀ i, (ctr n z, (configuration n z).2 i) ∈ V)
     (hmapInf : ∀ z, z ∈ U → ∀ i, (ctrInf z, (configurationInf z).2 i) ∈ V) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n z ↦ invVelocitySum (e n) (configuration n z).1 (configuration n z).2 (ctr n z))
       (fun z ↦ invVelocitySum eInf (configurationInf z).1 (configurationInf z).2 (ctrInf z)) := by
-  have hmu : MapCInfConvergenceOnCompacts U
+  have hmu : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n z ↦ (configuration n z).1) (fun z ↦ (configurationInf z).1) :=
-    mapCInfConvergence_clm hU
+    Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hU
       (ContinuousLinearMap.fst Real (ι → Real) (ι → E))
       hcfg hcfgC hcfgInfC
-  have hxi : MapCInfConvergenceOnCompacts U
+  have hxi : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n z ↦ (configuration n z).2) (fun z ↦ (configurationInf z).2) :=
-    mapCInfConvergence_clm hU
+    Analysis.Calculus.MapConvergence.mapCInfConvergence_clm hU
       (ContinuousLinearMap.snd Real (ι → Real) (ι → E))
       hcfg hcfgC hcfgInfC
   exact invVelocitySum_convergence hU hV he hmu hxi hctr hec heInfC
@@ -184,10 +183,10 @@ theorem invVelocityConfiguration_tail
     {configuration : Nat → Q → (ι → Real) × (ι → E)}
     {configurationInf : Q → (ι → Real) × (ι → E)}
     {ctr : Nat → Q → E} {ctrInf : Q → E}
-    (he : MapCInfConvergenceOnCompacts V
+    (he : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm)
-    (hcfg : MapCInfConvergenceOnCompacts U configuration configurationInf)
-    (hctr : MapCInfConvergenceOnCompacts U ctr ctrInf)
+    (hcfg : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U configuration configurationInf)
+    (hctr : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U ctr ctrInf)
     (hec : ∀ᶠ n in atTop, ContDiffOn Real (∞ : WithTop ℕ∞)
       ((e n).symm : E × E → E × E) V)
     (heInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -200,7 +199,7 @@ theorem invVelocityConfiguration_tail
       ∀ z, z ∈ U → ∀ i, (ctr n z, (configuration n z).2 i) ∈ V)
     (hmapInf : ∀ z, z ∈ U → ∀ i,
       (ctrInf z, (configurationInf z).2 i) ∈ V) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n z ↦ invVelocitySum (e n) (configuration n z).1 (configuration n z).2 (ctr n z))
       (fun z ↦ invVelocitySum eInf (configurationInf z).1 (configurationInf z).2 (ctrInf z)) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hec.and hmap)
@@ -210,7 +209,7 @@ theorem invVelocityConfiguration_tail
     if N ≤ n then configuration n else configurationInf
   let ctr' : Nat → Q → E := fun n ↦
     if N ≤ n then ctr n else ctrInf
-  have he' : MapCInfConvergenceOnCompacts V
+  have he' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n ↦ ((e' n).symm : E × E → E × E)) eInf.symm := by
     apply he.congr_eventually hV
     · filter_upwards [eventually_ge_atTop N] with n hn
@@ -218,14 +217,14 @@ theorem invVelocityConfiguration_tail
       simp only [e', ite_eq_left hn]
     · intro z hz
       rfl
-  have hcfg' : MapCInfConvergenceOnCompacts U configuration' configurationInf := by
+  have hcfg' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U configuration' configurationInf := by
     apply hcfg.congr_eventually hU
     · filter_upwards [eventually_ge_atTop N] with n hn
       intro z hz
       simp only [configuration', ite_eq_left hn]
     · intro z hz
       rfl
-  have hctr' : MapCInfConvergenceOnCompacts U ctr' ctrInf := by
+  have hctr' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U ctr' ctrInf := by
     apply hctr.congr_eventually hU
     · filter_upwards [eventually_ge_atTop N] with n hn
       intro z hz
@@ -263,6 +262,6 @@ theorem invVelocityConfiguration_tail
   · intro z hz
     rfl
 
-end NormalBranchHessian
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates

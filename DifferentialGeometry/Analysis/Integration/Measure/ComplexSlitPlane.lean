@@ -6,7 +6,7 @@ public section
 
 open MeasureTheory Set Filter
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem ae_mem_complex_slitPlane : ∀ᵐ z : ℂ ∂volume, z ∈ Complex.slitPlane := by
   have hslit :=
@@ -17,4 +17,4 @@ theorem ae_mem_complex_slitPlane : ∀ᵐ z : ℂ ∂volume, z ∈ Complex.slitP
   change 0 < z.re ∨ z.im ≠ 0 at hm
   exact hm
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Integration.Measure

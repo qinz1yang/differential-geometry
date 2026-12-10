@@ -9,7 +9,6 @@ noncomputable section
 open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -25,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [IsContMDiffRiemannianBundle I 1 F V] in
 theorem parabolicOperatorWithDrift_trace
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     (hsmooth : ContMDiffCovariantDerivative cov ∞)
     {T : ℝ} (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc 0 T)
@@ -38,7 +37,7 @@ theorem parabolicOperatorWithDrift_trace
       LinearMap.trace ℝ (V x)
         (derivWithin (fun q => A q x) (Icc 0 T) t -
           rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x -
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
             (fun y => A t y) x (X t x)).toLinearMap := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
   let L₀ : (V x →L[ℝ] V x) →ₗ[ℝ] ℝ :=
@@ -54,24 +53,24 @@ theorem parabolicOperatorWithDrift_trace
   have hAspace : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) 2
       (fun y => (⟨y, A t y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))) :=
     (A t).contMDiff.of_le (by exact WithTop.coe_le_coe.mpr le_top)
-  have hlap : laplacianAt (I := I) G t
+  have hlap : Family.laplacianAt (I := I) G t
       (fun y => LinearMap.trace ℝ (V y) (A t y).toLinearMap) x =
       LinearMap.trace ℝ (V x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x).toLinearMap := by
-    unfold laplacianAt
+    unfold Family.laplacianAt
     rw [hGconn]
     exact (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
       (G.metric t) cov hsmooth (fun y => A t y) hAspace x).symm
-  have hdrift : driftTerm (I := I) G t (X t)
+  have hdrift : Family.driftTerm (I := I) G t (X t)
       (fun y => LinearMap.trace ℝ (V y) (A t y).toLinearMap) x =
       LinearMap.trace ℝ (V x)
-        (HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+        (HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
           (fun y => A t y) x (X t x)).toLinearMap := by
-    unfold driftTerm gradientAt
+    unfold Family.driftTerm Family.gradientAt
     rw [(G.metric t).symm, inner_gradientFun]
-    exact HomConnectionGen.mvfderiv_trace_of_isMetricCompatible cov
+    exact TensorNabla.mvfderiv_trace_of_isMetricCompatible cov
       ((A t).contMDiff.mdifferentiableAt (by simp)) (X t x)
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
   rw [htime, hlap, hdrift]
   simp only [ContinuousLinearMap.toLinearMap_sub, map_sub]
   ring

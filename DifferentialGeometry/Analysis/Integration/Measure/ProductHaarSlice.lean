@@ -179,7 +179,7 @@ theorem integrable_density_residual_prod_restrict
   rw [htime (hdψ hzΩ), hspace (hdf hzΩ), hspace (hdψ hzΩ)]
 
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -189,14 +189,14 @@ local instance instBorelSpaceBorel : BorelSpace E := ⟨rfl⟩
 
 theorem exists_measurePreserving_prod_modelHaar_euclidean :
     ∃ d : ℕ, ∃ e : (ℝ × E) ≃L[ℝ] EuclideanSpace ℝ (Fin d),
-      MeasurePreserving e ((volume : Measure ℝ).prod (modelHaar (E := E))) volume := by
+      MeasurePreserving e ((volume : Measure ℝ).prod (Chart.modelHaar (E := E))) volume := by
   let Y := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
   let e₀ : (ℝ × E) ≃L[ℝ] (ℝ × Y) :=
     (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (toEuclidean (E := E))
-  have hspace : MeasurePreserving (toEuclidean (E := E)) (modelHaar (E := E)) volume :=
-    ⟨(toEuclidean (E := E)).continuous.measurable, map_toEuclidean_modelHaar_eq_volume⟩
+  have hspace : MeasurePreserving (toEuclidean (E := E)) (Chart.modelHaar (E := E)) volume :=
+    ⟨(toEuclidean (E := E)).continuous.measurable, Chart.map_toEuclidean_modelHaar_eq_volume⟩
   have h₀ : MeasurePreserving e₀
-      ((volume : Measure ℝ).prod (modelHaar (E := E))) (volume.prod volume) :=
+      ((volume : Measure ℝ).prod (Chart.modelHaar (E := E))) (volume.prod volume) :=
     (MeasurePreserving.id volume).prod hspace
   let e₁ : (ℝ × Y) ≃L[ℝ] WithLp 2 (ℝ × Y) :=
     (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ Y).symm
@@ -206,4 +206,4 @@ theorem exists_measurePreserving_prod_modelHaar_euclidean :
   exact basis.measurePreserving_repr.comp ((WithLp.volume_preserving_toLp ℝ Y).comp h₀)
 
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

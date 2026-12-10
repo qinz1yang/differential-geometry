@@ -14,14 +14,13 @@ open Set Manifold
 open scoped Manifold ContDiff Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
-private theorem NormalizedNeck.exists_partialDiffeomorph
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+private theorem exists_partialDiffeomorph
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {g : SmoothRiemannianMetric ThreeModel M}
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
     ∃ F : PartialDiffeomorph NeckCylinderModel ThreeModel NeckCylinder M ∞,
@@ -57,8 +56,8 @@ private theorem NormalizedNeck.exists_partialDiffeomorph
     exact hC z
 
 set_option backward.isDefEq.respectTransparency false in
-theorem NormalizedNeck.exists_spatialNeck
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem exists_spatialNeck
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
     {g : SmoothRiemannianMetric ThreeModel M} {δ eps : ℝ} {k : ℕ}
     (N : NormalizedNeck g δ k) (heps : δ ≤ eps) (hsmall : eps < 1 / 11)
@@ -100,8 +99,8 @@ theorem NormalizedNeck.exists_spatialNeck
           (mfderiv NeckCylinderModel ThreeModel F z.val w) := by
     rw [scaleMetric_inner]
     change N.normalizedMetric.inner z v w = metricScalarAt g N.center *
-      (g.inner (F z.val)) (show ThreeSpace from mfderiv NeckCylinderModel ThreeModel F z.val v)
-        (show ThreeSpace from mfderiv NeckCylinderModel ThreeModel F z.val w)
+      (g.inner (F z.val)) (show DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace from mfderiv NeckCylinderModel ThreeModel F z.val v)
+        (show DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace from mfderiv NeckCylinderModel ThreeModel F z.val w)
     rw [hder z v,hder z w,hF z,← N.scale_scalar]
     exact N.normalized_inner z v w
   have hreference : (Geometry.Neck.cylinderReferenceMetric 0).restrictOpen (neckBuffer δ) =
@@ -142,31 +141,31 @@ theorem NormalizedNeck.exists_spatialNeck
     exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩
   exact (hF ⟨(N.sphereMark,0),hm⟩).trans N.marked
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
 namespace DifferentialGeometry.Geometry.Neck
 
 theorem exists_normalized_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
-        ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+        ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
           [IsManifold ThreeModel ∞ M] [T2Space M]
           (g : SmoothRiemannianMetric ThreeModel M) (δ : ℝ) (k : ℕ)
-          (N : NormalizedNeck g δ k), δ ≤ eps → ⌈eps⁻¹⌉₊ ≤ k →
+          (N : StaticCap.NormalizedNeck g δ k), δ ≤ eps → ⌈eps⁻¹⌉₊ ≤ k →
           ∀ d : DifferentialGeometry.Topology.SphereSeparation.SphereSides
-            (range (fun q : Sphere 2 => N.chart ⟨(q, 0), by
+            (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => N.chart ⟨(q, 0), by
               have hp := inv_pos.mpr N.delta_pos
               constructor <;> linarith⟩)),
             ¬ ∀ x ∈ d.compactSide,
-              ∃ (δ' : ℝ) (k' : ℕ) (N' : NormalizedNeck g δ' k'),
+              ∃ (δ' : ℝ) (k' : ℕ) (N' : StaticCap.NormalizedNeck g δ' k'),
                 N'.center = x ∧ δ' ≤ eps ∧ ⌈eps⁻¹⌉₊ ≤ k' := by
   obtain ⟨eta, heta, hexclude⟩ := Geometry.Neck.exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro eps heps M _ _ _ _ g δ k N hδ hk d hall
   have hsmall : eps < 1 / 11 := lt_of_le_of_lt (heps.trans (min_le_right _ _)) (by norm_num)
   obtain ⟨nk, _, hmap⟩ := N.exists_spatialNeck hδ hsmall hk
-  have hsphere : range (fun q : Sphere 2 => nk.map (q, 0)) =
-      range (fun q : Sphere 2 => N.chart ⟨(q, 0), by
+  have hsphere : range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 0)) =
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => N.chart ⟨(q, 0), by
         have hp := inv_pos.mpr N.delta_pos
         constructor <;> linarith⟩) := by
     congr 1
@@ -175,7 +174,7 @@ theorem exists_normalized_neck_compact_side_exclusion_tolerance :
       have hp := inv_pos.mpr N.delta_pos
       constructor <;> linarith⟩
   let d' : DifferentialGeometry.Topology.SphereSeparation.SphereSides
-      (range (fun q : Sphere 2 => nk.map (q, 0))) := hsphere.symm ▸ d
+      (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 0))) := hsphere.symm ▸ d
   have hd : d'.compactSide = d.compactSide := by
     exact Topology.SphereSeparation.SphereSides.compactSide_cast hsphere.symm d
   apply hexclude eps (heps.trans (min_le_left _ _)) M g N.center nk d'

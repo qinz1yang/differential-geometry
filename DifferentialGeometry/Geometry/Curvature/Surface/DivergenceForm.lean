@@ -13,7 +13,7 @@ noncomputable section
 open Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 section Algebra
 
@@ -61,13 +61,13 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCo
 private theorem fderiv_apply₂ {L : E → E →L[ℝ] E →L[ℝ] G} {y : E}
     (hL : DifferentiableAt ℝ L y) (u v w : E) :
     fderiv ℝ (fun z => L z u v) y w = fderiv ℝ L y w u v := by
-  rw [Calculus.fderiv_clm_apply_const (hL.clm_apply (differentiableAt_const u)) v w,
-    Calculus.fderiv_clm_apply_const hL u w]
+  rw [Analysis.Calculus.fderiv_clm_apply_const (hL.clm_apply (differentiableAt_const u)) v w,
+    Analysis.Calculus.fderiv_clm_apply_const hL u w]
 
 private theorem fderiv_apply₃ {L : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] G} {y : E}
     (hL : DifferentiableAt ℝ L y) (u v t w : E) :
     fderiv ℝ (fun z => L z u v t) y w = fderiv ℝ L y w u v t := by
-  rw [Calculus.fderiv_clm_apply_const ((hL.clm_apply (differentiableAt_const u)).clm_apply
+  rw [Analysis.Calculus.fderiv_clm_apply_const ((hL.clm_apply (differentiableAt_const u)).clm_apply
       (differentiableAt_const v)) t w, fderiv_apply₂ hL u v w]
 
 private theorem hasDerivAt_line {φ : E → ℝ} {y : E} (hφ : DifferentiableAt ℝ φ y) (w : E) :
@@ -162,7 +162,7 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
       a * b y v₁ v₂ + c * b y v₂ v₂ = fderiv ℝ b y v₂ v₂ v₂ / 2 ∧
       a' * b y v₁ v₁ + c' * b y v₁ v₂ = fderiv ℝ b y v₂ v₁ v₁ / 2 ∧
       a' * b y v₁ v₂ + c' * b y v₂ v₂ = fderiv ℝ b y v₁ v₂ v₂ / 2 ∧
-      coefficientRm04 b y v₁ v₂ v₂ v₁ =
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v₁ v₂ v₂ v₁ =
         fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂ - fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂ / 2 -
           fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁ / 2 - a * fderiv ℝ b y v₁ v₁ v₁ / 2 +
           c * (fderiv ℝ b y v₂ v₁ v₁ / 2 - fderiv ℝ b y v₁ v₁ v₂) +
@@ -172,20 +172,20 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
     (hb.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
   have hco : ∀ z, IsCoercive (b z) := fun z => (b z).isCoercive_of_posDef (hpos z)
   set Γ : E → E →L[ℝ] E →L[ℝ] E :=
-    fun z => MetricKoszul.raisedKoszulOp (b z) (fderiv ℝ b z) with hΓdef
+    fun z => Geodesic.Equation.MetricSpray.raisedKoszulOp (b z) (fderiv ℝ b z) with hΓdef
   have hK : ∀ z u v t, b z (Γ z u v) t =
       1 / 2 * (fderiv ℝ b z u v t + fderiv ℝ b z v u t - fderiv ℝ b z t u v) := by
     intro z u v t
-    have h := DFunLike.congr_fun (apply_raisedKoszulOp (hco z) (fderiv ℝ b z) u v) t
-    rw [MetricKoszul.koszul_cov_apply] at h
+    have h := DFunLike.congr_fun (Coordinates.MetricJet.apply_raisedKoszulOp (hco z) (fderiv ℝ b z) u v) t
+    rw [Geodesic.Equation.koszul_cov_apply] at h
     exact h
-  have hΓd : DifferentiableAt ℝ Γ y := differentiableAt_raisedKoszulOp hb.contDiffAt (hco y)
+  have hΓd : DifferentiableAt ℝ Γ y := Coordinates.MetricJet.differentiableAt_raisedKoszulOp hb.contDiffAt (hco y)
   have hB : ∀ u v, b y u v = b y v u := hsymm y
   have hB1 : ∀ w u v, fderiv ℝ b y w u v = fderiv ℝ b y w v u :=
-    (eventually_fderiv_symm (Eventually.of_forall fun z => hbd z)
+    (Coordinates.MetricJet.eventually_fderiv_symm (Eventually.of_forall fun z => hbd z)
       (Eventually.of_forall hsymm)).self_of_nhds
   have hB2 : ∀ m w u v, fderiv ℝ (fderiv ℝ b) y m w u v = fderiv ℝ (fderiv ℝ b) y m w v u :=
-    fderiv_fderiv_symm (Eventually.of_forall fun z => hbd z) (hb2d y)
+    Coordinates.MetricJet.fderiv_fderiv_symm (Eventually.of_forall fun z => hbd z) (hb2d y)
       (Eventually.of_forall hsymm)
   have hSch : ∀ m w, fderiv ℝ (fderiv ℝ b) y m w = fderiv ℝ (fderiv ℝ b) y w m :=
     fun m w => (hb.contDiffAt.isSymmSndFDerivAt (by simp)) m w
@@ -200,7 +200,7 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
       (hΓd.clm_apply (differentiableAt_const u)).clm_apply (differentiableAt_const v)
     have hl : fderiv ℝ (fun z => b z (Γ z u v) t) y X =
         b y (fderiv ℝ Γ y X u v) t + fderiv ℝ b y X (Γ y u v) t := by
-      rw [Calculus.fderiv_clm_apply_const ((hbd y).clm_apply hΓuv) t X, fderiv_clm_apply (hbd y) hΓuv]
+      rw [Analysis.Calculus.fderiv_clm_apply_const ((hbd y).clm_apply hΓuv) t X, fderiv_clm_apply (hbd y) hΓuv]
       simp only [_root_.add_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.flip_apply]
       rw [fderiv_apply₂ hΓd u v X]
@@ -221,9 +221,9 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
     linarith
   obtain ⟨a, c, hac⟩ := exists_smul_add_smul_eq_of_finrank_eq_two hE hli (Γ y v₂ v₂)
   obtain ⟨a', c', hac'⟩ := exists_smul_add_smul_eq_of_finrank_eq_two hE hli (Γ y v₁ v₂)
-  have hRm : coefficientRm04 b y v₁ v₂ v₂ v₁ =
+  have hRm : DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v₁ v₂ v₂ v₁ =
       b y (Geometry.Connection.connectionFormCurvature Γ y v₁ v₂ v₂) v₁ :=
-    coefficientRm04_eq_connectionFormCurvature hb.contDiffAt (Eventually.of_forall hsymm)
+    Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb.contDiffAt (Eventually.of_forall hsymm)
       (hco y) v₁ v₂ v₂ v₁
   have e1 := hK y v₂ v₂ v₁
   have e2 := hK y v₂ v₂ v₂
@@ -256,7 +256,7 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])
     (y : E) :
-    coefficientSectional b y v₁ v₂ * Real.sqrt (surfaceGramDet b v₁ v₂ y) =
+    Coordinates.MetricJet.coefficientSectional b y v₁ v₂ * Real.sqrt (surfaceGramDet b v₁ v₂ y) =
       fderiv ℝ (surfaceConnectionP b v₁ v₂) y v₂ - fderiv ℝ (surfaceConnectionQ b v₁ v₂) y v₁ := by
   obtain ⟨a, c, a', c', h1, h2, h3, h4, hRm⟩ := coefficientRm04_eq_jet hE hb hsymm hpos hli y
   have hbd : Differentiable ℝ b := hb.differentiable (by norm_num)
@@ -330,7 +330,7 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
   rw [hNPd'] at hPd'
   rw [hNQd'] at hQd'
   rw [hPfun, hQfun, hPd', hQd']
-  rw [coefficientSectional_def, hRm]
+  rw [Coordinates.MetricJet.coefficientSectional_def, hRm]
   exact divergence_algebra (E1 := fderiv ℝ b y v₁ v₁ v₁)
     (F1 := fderiv ℝ b y v₁ v₁ v₂) (E12 := fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
     (E22 := fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁) (F12 := fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂)
@@ -341,7 +341,7 @@ theorem exists_divergence_form_coefficientSectional (hE : Module.finrank ℝ E =
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) :
     ∃ P Q : E → ℝ, ContDiff ℝ 1 P ∧ ContDiff ℝ 1 Q ∧
       (∀ w, (∀ y, b (y + w) = b y) → (∀ y, P (y + w) = P y) ∧ ∀ y, Q (y + w) = Q y) ∧
-      ∀ y, coefficientSectional b y v₁ v₂ *
+      ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ *
           Real.sqrt (b y v₁ v₁ * b y v₂ v₂ - (b y v₁ v₂) ^ 2) =
         fderiv ℝ P y v₂ - fderiv ℝ Q y v₁ :=
   ⟨surfaceConnectionP b v₁ v₂, surfaceConnectionQ b v₁ v₂,
@@ -352,4 +352,4 @@ theorem exists_divergence_form_coefficientSectional (hE : Module.finrank ℝ E =
 
 end Divergence
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

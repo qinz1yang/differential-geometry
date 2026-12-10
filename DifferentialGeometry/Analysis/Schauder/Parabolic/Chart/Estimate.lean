@@ -12,11 +12,11 @@ noncomputable section
 open Real Set
 open scoped NNReal RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
+namespace DifferentialGeometry.Analysis.Schauder.Parabolic.Chart
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev BoundedJet.Euc (n : Type*) := EuclideanSpace Real n
+abbrev Euc (n : Type*) := EuclideanSpace Real n
 
 namespace BoundedContinuousFunction
 
@@ -26,9 +26,9 @@ variable {n F : Type*} [Fintype n]
 omit [Fintype n] in
 theorem parabolicTimeDerivative_eq
     {J : Set Real}
-    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (Chart.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
-    {p : ParabolicPoint (BoundedJet.Euc n)}
+    {p : ParabolicPoint (Chart.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
     parabolicTimeDerivative (fun t x ↦ u t x) p =
       dtimeU p.time p.space := by
@@ -45,13 +45,13 @@ theorem parabolicTimeDerivative_eq
 
 theorem parabolicSpatialJet_one_eq
     {J : Set Real}
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
-    {p : ParabolicPoint (BoundedJet.Euc n)}
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
+    {p : ParabolicPoint (Chart.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
-    continuousMultilinearCurryFin1 Real (BoundedJet.Euc n) F
+    continuousMultilinearCurryFin1 Real (Chart.Euc n) F
         (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
       du p.time p.space := by
   ext v
@@ -62,28 +62,28 @@ theorem parabolicSpatialJet_one_eq
 
 theorem hessianCurryEquiv_parabolicSpatialJet_two_eq
     {J : Set Real}
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
-      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Chart.Euc n)
+      (Chart.Euc n →L[Real] Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
-    {p : ParabolicPoint (BoundedJet.Euc n)}
+      HasFDerivAt (du s : Chart.Euc n → Chart.Euc n →L[Real] F) (d2u s x) x)
+    {p : ParabolicPoint (Chart.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
-    hessianCurryEquiv (BoundedJet.Euc n) F
+    hessianCurryEquiv (Chart.Euc n) F
         (parabolicSpatialJet 2 (fun t x ↦ u t x) p) =
       d2u p.time p.space := by
   simpa only [parabolicPoint_time_space] using
-    hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt
+    Parabolic.Euclidean.hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt
       (fun t x ↦ u t x) (fun q ↦ du q.time q.space)
       (fun q ↦ d2u q.time q.space) p.time
       (hu p.time hp.1) (hdu p.time hp.1) p.space
 
 theorem parabolicTimeDerivative_holderWith_restrict
     {J : Set Real} {alpha C : NNReal}
-    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (Chart.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
@@ -103,7 +103,7 @@ theorem parabolicTimeDerivative_holderWith_restrict
 
 theorem norm_parabolicTimeDerivative_le
     {J : Set Real} {alpha C : NNReal}
-    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (Chart.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
@@ -117,10 +117,10 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
     {J : Set Real} (hJ : Convex Real J)
     (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal} (halpha : alpha ≤ 1)
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
     (huC2 : IsParabolicC2On
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x))
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -131,7 +131,7 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
       (parabolicSpatialGradientInterpolationConst epsilon alpha C M) alpha
       ((parabolicCylinder J Set.univ).domRestrict
         (fun p ↦ du p.time p.space)) := by
-  let e := continuousMultilinearCurryFin1 Real (BoundedJet.Euc n) F
+  let e := continuousMultilinearCurryFin1 Real (Chart.Euc n) F
   have hjet := parabolicSpatialJet_one_holderWith_restrict_of_interpolation
     hJ epsilon hepsilon halpha huC2 hgauge huNorm
   have hcomp := e.lipschitzWith.holderWith.comp hjet
@@ -147,10 +147,10 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
 theorem norm_parabolicSpatialDerivative_le_of_interpolation
     {J : Set Real} (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal}
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
     (huC2 : IsParabolicC2On
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x))
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -167,20 +167,20 @@ theorem norm_parabolicSpatialDerivative_le_of_interpolation
 
 theorem parabolicSpatialSecondDerivative_holderWith_restrict
     {J : Set Real} {alpha C : NNReal}
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
-      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Chart.Euc n)
+      (Chart.Euc n →L[Real] Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Chart.Euc n → Chart.Euc n →L[Real] F) (d2u s x) x)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
     HolderWith C alpha
       ((parabolicCylinder J Set.univ).domRestrict
         (fun p ↦ d2u p.time p.space)) := by
-  let e := hessianCurryEquiv (BoundedJet.Euc n) F
+  let e := hessianCurryEquiv (Chart.Euc n) F
   have hbase := parabolicSpatialJet_holderWith_restrict hgauge
   have hcomp := e.lipschitzWith.holderWith.comp hbase
   have hfun : e ∘ (parabolicCylinder J Set.univ).domRestrict
@@ -194,14 +194,14 @@ theorem parabolicSpatialSecondDerivative_holderWith_restrict
 
 theorem norm_parabolicSpatialSecondDerivative_le
     {J : Set Real} {alpha C : NNReal}
-    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
-    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
-      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (Chart.Euc n) F)
+    (du : Real → BoundedContinuousFunction (Chart.Euc n) (Chart.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Chart.Euc n)
+      (Chart.Euc n →L[Real] Chart.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Chart.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Chart.Euc n → Chart.Euc n →L[Real] F) (d2u s x) x)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
     ∀ p, p ∈ parabolicCylinder J Set.univ →
@@ -213,7 +213,7 @@ theorem norm_parabolicSpatialSecondDerivative_le
 
 end BoundedContinuousFunction
 
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
+end DifferentialGeometry.Analysis.Schauder.Parabolic.Chart
 
 end
 
@@ -238,7 +238,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-abbrev Estimate.EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev Parabolic.Chart.Estimate.EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -249,21 +249,21 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : Estimate.EuclN E) {r R Rext : Real}
+    (center : Parabolic.Chart.Estimate.EuclN E) {r R Rext : Real}
     (hr : 0 ≤ r) (hrR : r < R) (hRRext : R < Rext)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
     (chartCenter : M) (intrinsicU : Real → M → Real)
-    (p0 : ParabolicPoint (Estimate.EuclN E))
-    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclN E) Real)
+    (p0 : ParabolicPoint (Parabolic.Chart.Estimate.EuclN E))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E) Real)
     (du : Real →
-      BoundedContinuousFunction (Estimate.EuclN E) (Estimate.EuclN E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (Estimate.EuclN E)
-      (Estimate.EuclN E →L[Real] Estimate.EuclN E →L[Real] Real))
+      BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E) (Parabolic.Chart.Estimate.EuclN E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E)
+      (Parabolic.Chart.Estimate.EuclN E →L[Real] Parabolic.Chart.Estimate.EuclN E →L[Real] Real))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Estimate.EuclN E → Real) (du s x) x)
+      HasFDerivAt (u s : Parabolic.Chart.Estimate.EuclN E → Real) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Estimate.EuclN E → Estimate.EuclN E →L[Real] Real)
+      HasFDerivAt (du s : Parabolic.Chart.Estimate.EuclN E → Parabolic.Chart.Estimate.EuclN E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -348,10 +348,10 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
         (parabolicChartPrincipalCoefficientExtension (I := I)
           center R Rext g chartCenter p0)
         p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (Ksource + Schauder.lowerOrderHolderConst
+        (Ksource + Nondivergence.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         Kdu Ku
-        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
         Mdu Mu A Ka omega T := by
   let aext := parabolicChartPrincipalCoefficientExtension (I := I)
     center R Rext g chartCenter p0
@@ -361,7 +361,7 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
     center R Rext V chartCenter p0
   let chartU := parabolicEuclideanChartRepresentation I chartCenter intrinsicU
   let Qlocal := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
-  let Qglobal := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Estimate.EuclN E))
+  let Qglobal := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Parabolic.Chart.Estimate.EuclN E))
   let Urealize := parabolicCylinder Set.univ (Metric.ball center R)
   have hR : 0 ≤ R := hr.trans hrR.le
   have hUrealize : IsOpen Urealize :=
@@ -456,7 +456,7 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     (chartCenter : M) (intrinsicU : Real → M → Real)
     {a t₀ t₁ b r R Rext : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R) (hRRext : R < Rext)
-    (center : Estimate.EuclN E)
+    (center : Parabolic.Chart.Estimate.EuclN E)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j : Fin (Module.finrank Real E) ↦
@@ -479,16 +479,16 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     (hcNorm : ∀ p,
       p ∈ parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) →
         ‖parabolicChartPotentialCoefficient (I := I) V chartCenter p‖ ≤ Bc)
-    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclN E) Real)
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E) Real)
     (du : Real →
-      BoundedContinuousFunction (Estimate.EuclN E) (Estimate.EuclN E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (Estimate.EuclN E)
-      (Estimate.EuclN E →L[Real] Estimate.EuclN E →L[Real] Real))
+      BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E) (Parabolic.Chart.Estimate.EuclN E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Chart.Estimate.EuclN E)
+      (Parabolic.Chart.Estimate.EuclN E →L[Real] Parabolic.Chart.Estimate.EuclN E →L[Real] Real))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : Estimate.EuclN E → Real) (du s x) x)
+      HasFDerivAt (u s : Parabolic.Chart.Estimate.EuclN E → Real) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : Estimate.EuclN E → Estimate.EuclN E →L[Real] Real)
+      HasFDerivAt (du s : Parabolic.Chart.Estimate.EuclN E → Parabolic.Chart.Estimate.EuclN E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -621,7 +621,7 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
 
 end DifferentialGeometry.Analysis.Schauder
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open DifferentialGeometry.Analysis.Schauder
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
@@ -640,7 +640,7 @@ abbrev Estimate.EuclM (E : Type vE) [NormedAddCommGroup E]
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {alpha Ksource Ku KdtimeU Kdu Kd2u Bsource
@@ -740,7 +740,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds
         Ksource Ku Kdu Bsource Mu Mdu)) delta, hestimate⟩
 
 theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of_interpolation
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {alpha Ksource Bsource C M0 : NNReal}
@@ -806,23 +806,23 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
     (convex_Icc a b) convex_univ epsilon hepsilon halpha1.le
     huC2 hgauge huNorm
   have hdtimeUHolder :=
-    BoundedContinuousFunction.parabolicTimeDerivative_holderWith_restrict
+    Parabolic.Chart.BoundedContinuousFunction.parabolicTimeDerivative_holderWith_restrict
       u dtimeU huTime hgauge
   have hduHolder :=
-    BoundedContinuousFunction.parabolicSpatialDerivative_holderWith_restrict_of_interpolation
+    Parabolic.Chart.BoundedContinuousFunction.parabolicSpatialDerivative_holderWith_restrict_of_interpolation
       (convex_Icc a b) epsilon hepsilon halpha1.le u du hu
       huC2 hgauge huNorm
   have hd2uHolder :=
-    BoundedContinuousFunction.parabolicSpatialSecondDerivative_holderWith_restrict
+    Parabolic.Chart.BoundedContinuousFunction.parabolicSpatialSecondDerivative_holderWith_restrict
       u du d2u hu hdu hgauge
   have hdtimeUNorm :=
-    BoundedContinuousFunction.norm_parabolicTimeDerivative_le
+    Parabolic.Chart.BoundedContinuousFunction.norm_parabolicTimeDerivative_le
       u dtimeU huTime hgauge
   have hduNorm :=
-    BoundedContinuousFunction.norm_parabolicSpatialDerivative_le_of_interpolation
+    Parabolic.Chart.BoundedContinuousFunction.norm_parabolicSpatialDerivative_le_of_interpolation
       epsilon hepsilon u du hu huC2 hgauge huNorm
   have hd2uNorm :=
-    BoundedContinuousFunction.norm_parabolicSpatialSecondDerivative_le
+    Parabolic.Chart.BoundedContinuousFunction.norm_parabolicSpatialSecondDerivative_le
       u du d2u hu hdu hgauge
   exact
     eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds
@@ -839,7 +839,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
       huNorm hdtimeUNorm hduNorm hd2uNorm
 
 theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_jet_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {alpha Ksource Ku KdtimeU Kdu Kd2u Bsource
@@ -955,7 +955,7 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_
   exact hinterpolation.trans (mul_le_mul_right hCball _)
 
 theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {Achart : Type*} [Finite Achart]
@@ -1053,7 +1053,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_o
         (Metric.closedBall (center i) (r i))) intrinsicU C hC
 
 theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_of_interpolation_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {Achart : Type*} [Finite Achart]
@@ -1135,7 +1135,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_o
         (Metric.closedBall (center i) (r i))) intrinsicU Cresult hCresult
 
 theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_uniform_gauge_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {Achart : Type*} [Finite Achart]
@@ -1203,7 +1203,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_uniform_gauge_boun
       hsourceHolder hsourceNorm hgauge huNorm
 
 theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_bounded_of_lower_jet_bounds_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {Achart : Type*} [Finite Achart]
@@ -1306,6 +1306,6 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_bounded_of_lower
       (fun i ↦ parabolicCylinder (Set.Icc t₀ t₁)
         (Metric.closedBall (center i) (r i))) intrinsicU C hC
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end

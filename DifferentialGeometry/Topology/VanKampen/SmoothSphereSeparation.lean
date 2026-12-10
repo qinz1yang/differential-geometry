@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 variable {M : Type} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -152,4 +152,4 @@ theorem exists_twoSided_side_data_of_smoothSphereEmbedding
     h.closure_negativeSide, h.closure_positiveSide, h.frontier_negativeSide,
     h.frontier_positiveSide⟩
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

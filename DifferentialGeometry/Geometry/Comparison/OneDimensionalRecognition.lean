@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -64,4 +64,4 @@ theorem singleton_or_pointed_interval_charts_of_dimH_le_one [Nonempty X] [Comple
     exact Or.inr (exists_pointed_interval_or_half_interval_of_dimH_le_one hsegments hcomp
       (fun z => ⟨1, by norm_num, isClosed_closedBall.isComplete⟩) hdim)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -13,7 +13,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem eq_zero_of_sqrt_add_sqrt_le {u₁ u₂ w : ℝ}
     (h : Real.sqrt (u₁ ^ 2 + w ^ 2) + Real.sqrt (u₂ ^ 2 + w ^ 2) ≤ u₁ + u₂) :
@@ -61,4 +61,4 @@ theorem norm_sub_sq_le_of_inner_ge {V : Type*} [NormedAddCommGroup V] [InnerProd
   have hsq : ‖G‖ ^ 2 ≤ (1 + σ) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hG 2
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

@@ -46,7 +46,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold IsManifold TopologicalSpace Function
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 

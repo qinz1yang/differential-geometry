@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -41,7 +41,7 @@ theorem riemannianVolumeMeasure_ball_le_of_inner_bounds
       ENNReal.ofReal (Real.sqrt (C ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure I M h (riemannianBallOf h p (Real.sqrt D * r)) := by
   have hmeas : MeasurableSet (riemannianBallOf g p r) :=
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g p)
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g p)
       continuous_const).measurableSet
   have hsub : riemannianBallOf g p r ⊆ riemannianBallOf h p (Real.sqrt D * r) := by
     intro x hx
@@ -169,7 +169,7 @@ theorem exists_uniform_ball_volume_lower_of_quasi_isometry (R0 : ℝ) :
     exact DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨by simp⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
       (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) U.isOpen)
   let : MeasurableSpace U := borel U
   let : BorelSpace U := ⟨rfl⟩
@@ -218,7 +218,7 @@ theorem exists_uniform_ball_volume_lower_of_quasi_isometry (R0 : ℝ) :
       riemannianClosedBallOf (euclideanMetric (E := EuclideanSpace ℝ (Fin 3)))
         (p : EuclideanSpace ℝ (Fin 3)) (r / 4)} ⊆
       riemannianBallOf h (Φ p) (3 * (r / 4)) :=
-    DifferentialGeometry.Geometry.Metric.image_closedBall_subset_ball_of_metric_upper_on_opens
+    DifferentialGeometry.Geometry.Comparison.image_closedBall_subset_ball_of_metric_upper_on_opens
       (g := h) (h := euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) U Φ hΦ hiΦ p
       (r := r / 4) (R := r / 2) (L := 2) (c := 3)
       (by positivity) (by linarith) (by norm_num) (by norm_num) hsource hupper

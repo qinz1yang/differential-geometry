@@ -5,7 +5,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +13,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology NNReal ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u uE uH uM
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric in
 theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall_with_window_scale_bound
     (A B Ebound rTest : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hEbound : 0 ≤ Ebound) (hrTest : 0 < rTest) :
@@ -37,27 +37,27 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A₀ : ℝ} {hA : 0 < A₀}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A₀ hA Dbig m ζ), R ≤ Dbig → m₀ ≤ m → ζ ≤ ζ₀ →
-      (∀ (Ppost : OrientedThreeStage.{u}) (gPost : Ppost.Metric)
-          (J : standardCapWindow Dbig → Ppost.Carrier),
-        IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A₀ hA Dbig m ζ), R ≤ Dbig → m₀ ≤ m → ζ ≤ ζ₀ →
+      (∀ (Ppost : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gPost : Ppost.Metric)
+          (J : StaticCap.standardCapWindow Dbig → Ppost.Carrier),
+        IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J →
         ∀ qWindow : ℝ, 0 < qWindow →
-        (∀ x (V Z : TangentSpace ThreeModel x), w.windowMetric.inner x V Z =
-          qWindow * gPost.inner (J x) (mfderiv ThreeModel ThreeModel J x V)
-            (mfderiv ThreeModel ThreeModel J x Z)) →
-        ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
+        (∀ x (V Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x V Z =
+          qWindow * gPost.inner (J x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x Z)) →
+        ∀ x : StaticCap.standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
           ell ^ 4 * normSq0S gPost (J x) 4 (metricRm04At gPost (J x)) ≤ 1 →
           qWindow * ell ^ 2 ≤ 18) ∧
       (∀ (H : ObservedHistory.{u}) (capFirst : Fin (H.eventCount + 1))
         (t : Icc (0 : ℝ) H.horizon) (hbirth : H.time capFirst ≤ t.val),
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage capFirst).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage capFirst).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ), 0 < q → 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric capFirst).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric capFirst).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, capFirst ≤ j.castSucc → j.succ ≤ H.activeStage t → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin (H.eventCount + 1), capFirst ≤ j → j ≤ H.activeStage t →
@@ -71,7 +71,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
         0 ≤ v → v ≤ Ebound →
         t.val - v ^ 2 ∈ H.stageDomain first → t.val - v ^ 2 ≤ H.time capFirst →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (alpha j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -84,14 +84,14 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
             (Real.sqrt (t.val - H.time i.succ)) ∧
           (H.event i).oldOutput y = alpha ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩
             (Real.sqrt (t.val - H.time i.succ))) →
-      ∀ xPast : standardCapWindow Dbig, ‖xPast.val‖ ≤ Rbirth →
+      ∀ xPast : StaticCap.standardCapWindow Dbig, ‖xPast.val‖ ≤ Rbirth →
       alpha ⟨capFirst, hfirst, hlast⟩ (Real.sqrt (t.val - H.time capFirst)) = Jbig xPast →
       A < ∑ j : H.StageInterval first (H.activeStage t), H.stageRegularizedAction j.val t.val (alpha j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) := by
   obtain ⟨theta, r, eta, qmin₀, htheta, hr, heta, hqmin₀, hCaction⟩ :=
     exists_uniform_sum_stageRegularizedAction_gt_of_cap_prefix_near_controlled_terminal_region
       A B Ebound (1 / rTest ^ 4) (rTest / 2) rTest hB hEbound (half_pos hrTest) hrTest
-  obtain ⟨εfloor, hεfloor, hfloor⟩ := StandardCap.exists_uniform_window_scale_bound_of_rm_bound
+  obtain ⟨εfloor, hεfloor, hfloor⟩ := Surgery.StandardCap.exists_uniform_window_scale_bound_of_rm_bound
   let qmin := max qmin₀ (19 / rTest ^ 2)
   have hqmin : 0 < qmin := hqmin₀.trans_le (le_max_left _ _)
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hevolve⟩ :=
@@ -112,7 +112,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     parameters records hfixed hlower hdelta hderiv hqscale p hball hlast
     first hfirst v hv hvE hlowerPath hstart alpha halpha hint hscalar hrecent hnode xPast hnormPast hbirthPath
   have hDD : D ≤ Dbig := by linarith only [hDR, hR]
-  let inc : standardCapWindow D → standardCapWindow Dbig :=
+  let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
     TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)))
   have hζ₀' : ζ ≤ ζ₀ := hζ.trans (min_le_left _ _)
   have hqscale₀ : qmin₀ ≤ q := (le_max_left _ _).trans hqscale
@@ -144,7 +144,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
       hterminalPole, pU, K, hpU, himage, hK, hpinterior, hseparation⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlledBall t p rTest hball
   let S' := S
-  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
+  have hS' : IsSolutionOn S' (Analysis.TimeInterval.RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc hta.le le_rfl) (Ioo_subset_Ioo hta.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -157,7 +157,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     change normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm u ⟨hta.le.trans hu.1, hu.2⟩ x
-  let xPastD : standardCapWindow D :=
+  let xPastD : StaticCap.standardCapWindow D :=
     ⟨xPast.val, by change ‖xPast.val‖ < D + 1; linarith only [hnormPast, hgap, hr, haD]⟩
   have hincPast : inc xPastD = xPast := Subtype.ext rfl
   have hrecent' : alpha ⟨H.activeStage t, hfirst.trans hlast, le_rfl⟩ 0 =
@@ -187,7 +187,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     have hcaplast : i.castSucc ≤ H.activeStage t := i.castSucc_lt_succ.le.trans hit
     have hbs : H.time capFirst < H.time i.succ := H.time_strictMono (hfi.trans_lt i.castSucc_lt_succ)
     have hdisjoint : Disjoint (gcap ⟨i.castSucc, hfi, le_rfl⟩ ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ a}) (range (fun y : (H.event i).old => y.val.val)) := by
+        {y : StaticCap.standardCapWindow D | ‖y.val‖ ≤ a}) (range (fun y : (H.event i).old => y.val.val)) := by
       apply (H.event i).disjoint_old_image_of_discarded_core
       intro y hy
       obtain ⟨z, hz, dd, hdd⟩ := hdiscarded y hy
@@ -233,4 +233,4 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
       obtain ⟨old, hold, _⟩ := hnode i (hfirst.trans hfi) hit
       exact Set.disjoint_left.mp hdisjoint hinside ⟨old, hold⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

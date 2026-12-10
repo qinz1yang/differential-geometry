@@ -23,8 +23,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem ofReal_abs_snd_sub_le
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
@@ -59,14 +58,14 @@ private theorem cylinder_reference_zero_eq_shrinker :
 theorem cylinderDiagonalQuotientMap_edist_le
     (z w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     riemannianEDistOf cylinderDiagonalQuotientMetric
-      (cylinderDiagonalQuotientMap z) (cylinderDiagonalQuotientMap w) ≤
+      (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap z) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap w) ≤
         riemannianEDistOf roundThreeCylinderShrinkerMetric z w := by
   have hquad : ∀ x v,
-      cylinderDiagonalQuotientMetric.inner (cylinderDiagonalQuotientMap x)
+      cylinderDiagonalQuotientMetric.inner (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
-          cylinderDiagonalQuotientMap x v)
+          DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x v)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
-          cylinderDiagonalQuotientMap x v) ≤
+          DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x v) ≤
         (1 : ℝ) * roundThreeCylinderShrinkerMetric.inner x v v := by
     intro x v
     rw [one_mul]
@@ -78,7 +77,7 @@ theorem cylinderDiagonalQuotientMap_edist_le
     exact h.le
   have h := edistOf_le_of_quad_of_localDiffeomorph
     roundThreeCylinderShrinkerMetric cylinderDiagonalQuotientMetric
-    cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
     zero_lt_one hquad z w
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
 
@@ -129,14 +128,14 @@ private theorem exists_cylinderReference_axial_distance_error_static :
 theorem exists_cylinderDiagonalQuotient_distance_upper_constant :
     ∃ B : ℝ, 0 < B ∧ ∀ z w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ,
       (riemannianEDistOf cylinderDiagonalQuotientMetric
-        (cylinderDiagonalQuotientMap z) (cylinderDiagonalQuotientMap w)).toReal ≤
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap z) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap w)).toReal ≤
           abs (|z.2| - |w.2|) + B := by
   obtain ⟨B, hB, herror⟩ := exists_cylinderReference_axial_distance_error_static
   refine ⟨B, hB, ?_⟩
   intro z w
   have hup (a b : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
       (riemannianEDistOf cylinderDiagonalQuotientMetric
-        (cylinderDiagonalQuotientMap a) (cylinderDiagonalQuotientMap b)).toReal ≤
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap a) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap b)).toReal ≤
           |a.2 - b.2| + B := by
     have hfin := riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) a b
     have hproj := cylinderDiagonalQuotientMap_edist_le a b
@@ -145,18 +144,18 @@ theorem exists_cylinderDiagonalQuotient_distance_upper_constant :
     have he := (abs_le.mp (herror Neck.cylinderReference a b)).2
     linarith
   have hflip (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
-      cylinderDiagonalQuotientMap (cylinderDiagonalDiffeomorph p) = cylinderDiagonalQuotientMap p :=
-    cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph p) = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p :=
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
   rcases le_total 0 z.2 with hz | hz <;> rcases le_total 0 w.2 with hw | hw
   · simpa only [abs_of_nonneg hz, abs_of_nonneg hw] using hup z w
-  · have h := hup z (cylinderDiagonalDiffeomorph w)
+  · have h := hup z (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph w)
     rw [hflip] at h
-    rw [cylinderDiagonalDiffeomorph_apply] at h
+    rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply] at h
     change _ ≤ |z.2 - -w.2| + B at h
     simpa only [abs_of_nonneg hz, abs_of_nonpos hw] using h
-  · have h := hup (cylinderDiagonalDiffeomorph z) w
+  · have h := hup (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph z) w
     rw [hflip] at h
-    rw [cylinderDiagonalDiffeomorph_apply] at h
+    rw [DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply] at h
     change _ ≤ |-z.2 - w.2| + B at h
     simpa only [abs_of_nonpos hz, abs_of_nonneg hw] using h
   · simpa only [abs_of_nonpos hz, abs_of_nonpos hw, neg_sub_neg, abs_sub_comm] using hup z w
@@ -165,9 +164,9 @@ theorem exists_cylinderDiagonalQuotient_slab_ball_bound :
     ∃ B : ℝ, 0 < B ∧
       ∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) (R r : ℝ),
         max |z.2| (R - |z.2|) + B < 2 * r →
-        cylinderDiagonalQuotientMap '' (Set.univ ×ˢ Set.Icc (-R) R) ⊆
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (Set.univ ×ˢ Set.Icc (-R) R) ⊆
           riemannianBallOf cylinderDiagonalQuotientMetric
-            (cylinderDiagonalQuotientMap z) (2 * r) := by
+            (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap z) (2 * r) := by
   obtain ⟨B, hB, hup⟩ := exists_cylinderDiagonalQuotient_distance_upper_constant
   refine ⟨B, hB, ?_⟩
   intro z R r hr
@@ -183,27 +182,26 @@ theorem exists_cylinderDiagonalQuotient_slab_ball_bound :
     rw [← cylinder_reference_zero_eq_shrinker]
     exact riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) z w
   have hfinite : riemannianEDistOf cylinderDiagonalQuotientMetric
-      (cylinderDiagonalQuotientMap z) (cylinderDiagonalQuotientMap w) ≠ ⊤ :=
+      (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap z) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap w) ≠ ⊤ :=
     ne_top_of_le_ne_top hfiniteSource (cylinderDiagonalQuotientMap_edist_le z w)
   exact (ENNReal.lt_ofReal_iff_toReal_lt hfinite).mpr (hdist.trans_lt hr)
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 theorem ofReal_abs_abs_snd_sub_le_diagonalQuotient_edist
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     ENNReal.ofReal (abs (|p.2| - |q.2|)) ≤
       riemannianEDistOf cylinderDiagonalQuotientMetric
-        (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q) := by
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q) := by
   apply le_edistOf_of_coveringMap_localPullMetric roundThreeCylinderShrinkerMetric
-    cylinderDiagonalQuotientMetric cylinderDiagonalQuotientMap_isLocalDiffeomorph
-    cylinderDiagonalQuotientMap_isCoveringMap localPullMetric_cylinderDiagonalQuotientMetric
-    p (cylinderDiagonalQuotientMap q)
+    cylinderDiagonalQuotientMetric DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isCoveringMap localPullMetric_cylinderDiagonalQuotientMetric
+    p (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q)
   intro w hw
   have habs : |w.2| = |q.2| := by
-    rcases cylinderDiagonalQuotientMap_eq_iff.mp hw with h | h
+    rcases DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp hw with h | h
     · rw [h]
-    · rw [h, cylinderDiagonalDiffeomorph_apply]
+    · rw [h, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
       exact abs_neg q.2
   calc
     ENNReal.ofReal (abs (|p.2| - |q.2|)) = ENNReal.ofReal (abs (|p.2| - |w.2|)) := by rw [habs]
@@ -214,7 +212,7 @@ theorem abs_abs_snd_sub_le_diagonalQuotient_distance
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     abs (|p.2| - |q.2|) ≤
       (riemannianEDistOf cylinderDiagonalQuotientMetric
-        (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q)).toReal := by
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q)).toReal := by
   have hsource : riemannianEDistOf roundThreeCylinderShrinkerMetric p q ≠ ⊤ :=
     riemannianEDistOf_ne_top roundThreeCylinderShrinkerMetric p q
   have hfin := ne_top_of_le_ne_top hsource (cylinderDiagonalQuotientMap_edist_le p q)
@@ -225,59 +223,58 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Scaling
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem diagonal_metric_edist_eq
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p q : Neck.Cylinder) :
-    riemannianEDistOf g (d (cylinderDiagonalQuotientMap p)) (d (cylinderDiagonalQuotientMap q)) =
+    riemannianEDistOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q)) =
       riemannianEDistOf cylinderDiagonalQuotientMetric
-        (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q) := by
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q) := by
   have h := edistOf_pullbackMetricCross g d
-    (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q)
+    (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q)
   rw [hmetric] at h
   exact h.symm
 
 private theorem diagonal_tube_distance_lower
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Neck.Cylinder) {L R : ℝ} {y : M}
-    (hy : y ∈ d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) :
-    L - |p.2| ≤ metricDistance g (d (cylinderDiagonalQuotientMap p)) y := by
+    (hy : y ∈ d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) :
+    L - |p.2| ≤ Neck.metricDistance g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) y := by
   obtain ⟨q,⟨w,hw,rfl⟩,rfl⟩ := hy
   have hlower := abs_abs_snd_sub_le_diagonalQuotient_distance p w
-  unfold metricDistance
+  unfold Neck.metricDistance
   rw [diagonal_metric_edist_eq g d hmetric]
   have hwL : L ≤ w.2 := hw.2.1
   linarith [le_abs_self w.2, neg_le_abs (|p.2| - |w.2|)]
 
 private theorem diagonal_ball_subset_slab
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Neck.Cylinder) {R r : ℝ} (hr : r ≤ R - |p.2|) :
-    riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) r ⊆
-      d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) := by
+    riemannianBallOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) r ⊆
+      d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) := by
   intro y hy
   obtain ⟨q,rfl⟩ := d.surjective y
-  obtain ⟨w,rfl⟩ := cylinderDiagonalQuotientMap_surjective q
+  obtain ⟨w,rfl⟩ := DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective q
   have hdist := ENNReal.toReal_lt_of_lt_ofReal hy
-  change (riemannianEDistOf g (d (cylinderDiagonalQuotientMap p))
-    (d (cylinderDiagonalQuotientMap w))).toReal < r at hdist
+  change (riemannianEDistOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))
+    (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap w))).toReal < r at hdist
   rw [diagonal_metric_edist_eq g d hmetric] at hdist
   have hlower := abs_abs_snd_sub_le_diagonalQuotient_distance p w
   have hheight : |w.2| ≤ R := by
     linarith [neg_le_abs (|p.2| - |w.2|)]
-  exact ⟨cylinderDiagonalQuotientMap w,⟨w,⟨mem_univ _,abs_le.mp hheight⟩,rfl⟩,rfl⟩
+  exact ⟨DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap w,⟨w,⟨mem_univ _,abs_le.mp hheight⟩,rfl⟩,rfl⟩
 
 private theorem diagonal_slab_margin_arithmetic
     (a B m : ℝ) (ha : 0 ≤ a) (hB : 0 < B) (hm : 10000 ≤ m) :
@@ -302,20 +299,20 @@ private theorem diagonal_slab_margin_arithmetic
 
 theorem exists_diagonal_quotient_ball_slab_sandwich
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Neck.Cylinder) (H : ℝ) :
     ∃ L : ℝ, |p.2| < L ∧ max 10000 H < L - |p.2| ∧
       ∀ w : ℝ, 0 < w →
       ∃ R r : ℝ, R = L + w ∧ L < R ∧ 1 ≤ r ∧
-      riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) r ⊆
-        d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) ∧
-      d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) ⊆
-        riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) (2 * r) ∧
-      ∀ y ∈ d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)),
-        max 10000 H < metricDistance g (d (cylinderDiagonalQuotientMap p)) y := by
+      riemannianBallOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) r ⊆
+        d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) ∧
+      d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) ⊆
+        riemannianBallOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) (2 * r) ∧
+      ∀ y ∈ d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)),
+        max 10000 H < Neck.metricDistance g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) y := by
   obtain ⟨B,hB,hupper⟩ := exists_cylinderDiagonalQuotient_slab_ball_bound
   let a := |p.2|
   let m := max (10000 : ℝ) H
@@ -333,8 +330,8 @@ theorem exists_diagonal_quotient_ball_slab_sandwich
   · rintro _ ⟨q,hq,rfl⟩
     obtain ⟨v,hv,rfl⟩ := hq
     have hup := hupper p R r hmargin ⟨v,hv,rfl⟩
-    change riemannianEDistOf g (d (cylinderDiagonalQuotientMap p))
-      (d (cylinderDiagonalQuotientMap v)) < ENNReal.ofReal (2 * r)
+    change riemannianEDistOf g (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))
+      (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap v)) < ENNReal.ofReal (2 * r)
     rw [diagonal_metric_edist_eq g d hmetric]
     exact hup
   · intro y hy

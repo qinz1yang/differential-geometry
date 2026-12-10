@@ -10,8 +10,7 @@ public section
 noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -44,7 +43,7 @@ theorem ricciSharp_roundCylinder_norm_le
   calc
     _ = Real.sqrt (g.inner x (c • u) (c • u)) := congrArg
       (fun z : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) x ↦ Real.sqrt (g.inner x z z)) he
-    _ = |c| * Real.sqrt (g.inner x u u) := Riemannian.sqrt_inner_smul g x c u
+    _ = |c| * Real.sqrt (g.inner x u u) := Coordinates.sqrt_inner_smul g x c u
     _ ≤ _ := mul_le_mul_of_nonneg_left hn (abs_nonneg c)
 
 theorem exists_ricciSharp_roundCylinder_difference_bound

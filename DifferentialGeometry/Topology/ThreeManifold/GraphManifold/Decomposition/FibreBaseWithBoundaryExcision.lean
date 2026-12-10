@@ -180,12 +180,12 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface
 
 variable (B : CompactSurface.{u})
 variable (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model B.kind)
@@ -1081,4 +1081,4 @@ private theorem punctureVal_embedding :
           exact (d.right_inv hx) ▸ h
 
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface

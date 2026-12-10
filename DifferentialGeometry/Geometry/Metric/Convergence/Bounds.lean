@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff ENNReal
 
@@ -56,7 +56,7 @@ theorem eventually_derivNorm_lt_of_iSup (k : ℕ → SmoothRiemannianMetric I M)
   obtain ⟨j₀, hj₀⟩ := Metric.tendsto_atTop.1 hconv ε hε
   refine ⟨j₀, fun j hj x => ?_⟩
   have hb : BddAbove (Set.range fun x => metricDerivNorm q (k j) kInf h x) :=
-    (isCompact_range (metricDerivNorm_cont (I := I) q (k j) kInf h)).bddAbove
+    (isCompact_range (Convergence.CovariantDerivative.metricDerivNorm_cont (I := I) q (k j) kInf h)).bddAbove
   have h1 := le_ciSup hb x
   have h2 := hj₀ j hj
   rw [Real.dist_eq, sub_zero] at h2
@@ -66,10 +66,10 @@ omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRiemannianMetric I M)
     (kInf : SmoothRiemannianMetric I M) {lam B : ℝ} (hlam : 0 < lam)
     (hlow : ∀ j x (v : TangentSpace I x), lam * h.inner x v v ≤ (k j).inner x v v)
-    (hbdd : ∀ j x, ∀ q ≤ 2, metricCovDerivNorm q (k j) h x ≤ B)
+    (hbdd : ∀ j x, ∀ q ≤ 2, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (k j) h x ≤ B)
     (hconv : ∀ q ≤ 2, Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0)) :
     (∀ x (v : TangentSpace I x), lam * h.inner x v v ≤ kInf.inner x v v) ∧
-    (∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf h x ≤ B + 1) ∧
+    (∀ x, ∀ q ≤ 2, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q kInf h x ≤ B + 1) ∧
     (∀ δ : ℝ, 0 < δ → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x (v : TangentSpace I x),
       |(k j).inner x v v - kInf.inner x v v| ≤ δ * kInf.inner x v v) ∧
     (∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
@@ -106,11 +106,11 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
     have h4 := (abs_le.1 h1).2
     have h5 := hlow j₀ x v
     linarith only [h5, h4, h3]
-  have hbddInf : ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf h x ≤ B + 1 := by
+  have hbddInf : ∀ x, ∀ q ≤ 2, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q kInf h x ≤ B + 1 := by
     intro x q hq
     obtain ⟨j₀, hj₀⟩ := hpt q hq 1 one_pos
-    have h1 := covNorm_le_add (I := I) q kInf (k j₀) h x
-    rw [metricDerivNorm_symm] at h1
+    have h1 := Convergence.CovariantDerivative.covNorm_le_add (I := I) q kInf (k j₀) h x
+    rw [Convergence.CovariantDerivative.metricDerivNorm_symm] at h1
     linarith [hbdd j₀ x q hq, hj₀ j₀ le_rfl x]
   refine ⟨hlowInf, hbddInf, fun δ hδ => ?_, fun ε hε => ?_⟩
   · obtain ⟨j₀, hj₀⟩ := hpt 0 (by norm_num) (δ * lam / (n + 1)) (by positivity)
@@ -125,7 +125,7 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
         ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j) kInf h x := by nlinarith only [hn0, hm0]
       _ ≤ (n + 1) * (δ * lam / (n + 1)) := mul_le_mul_of_nonneg_left h2.le (by positivity)
       _ = δ * lam := by field_simp
-  · obtain ⟨C, hC0, hC⟩ := exists_abs_metricScalarAt_sub_le (I := I) h isCompact_univ lam
+  · obtain ⟨C, hC0, hC⟩ := Curvature.exists_abs_metricScalarAt_sub_le (I := I) h isCompact_univ lam
       (B + 1) hlam
     have hex : ∀ q ∈ Finset.range 3, ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
         metricDerivNorm q (k j) kInf h x < ε / (3 * C) := fun q hq =>

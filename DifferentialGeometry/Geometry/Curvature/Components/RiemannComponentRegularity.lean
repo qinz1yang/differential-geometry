@@ -9,12 +9,9 @@ open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.CheegerGromovCompactness
+open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,14 +22,14 @@ variable [CompleteSpace E] [T2Space M] [I.Boundaryless]
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
   (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
 include hJ hgram in
 theorem riemannChartComponents_contMDiffOn (x₀ : M) (idx : Fin 4 → Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => metricRm04 (g p.1) p.2
-        (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
+        (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
   exact (DifferentialGeometry.Geometry.Metric.contDiffOn_riemannCovDerivNorm g J hJ hgram 0).2.1 x₀ idx
 

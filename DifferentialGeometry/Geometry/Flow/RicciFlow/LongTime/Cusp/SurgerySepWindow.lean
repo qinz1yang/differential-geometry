@@ -8,14 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Window
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
   (i : Fin (T.history N).eventCount)
 
 def sliceHomeo (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
@@ -126,7 +126,7 @@ end Window
 
 section Stages
 
-theorem window_stages_eq_of_event (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem window_stages_eq_of_event (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     {Fs Ls : Fin (H.eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ H.horizon) (hτJ : H.time i.succ ∈ J)
     (hleft : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ H.horizon), t ∈ J → t < H.time i.succ →
@@ -151,7 +151,7 @@ theorem window_stages_eq_of_event (H : ObservedHistory.{u}) (i : Fin H.eventCoun
       (lt_of_le_of_lt (H.activeStage_time_le ⟨t, h0, h1⟩) htτ)
   · exact H.le_activeStage ⟨t, h0, h1⟩ _ (le_max_left _ _)
 
-theorem exists_event_index {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_event_index {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes) (N : ℕ) (hN : τ₀ ≤ N) :
     ∃ i : Fin (T.history N).eventCount, (T.history N).time i.succ = τ₀ := by
   obtain ⟨n, hn⟩ := mem_iUnion.1 hτ
@@ -167,7 +167,7 @@ theorem exists_event_index {P : OrientedThreeStage.{u}} {g : P.Metric}
     change _ = (T.history N).time (Fin.cast R.count_eq i).succ at he
     exact ⟨Fin.cast R.count_eq i, he.symm.trans hi⟩
 
-theorem window_event_stages {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem window_event_stages {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (N : ℕ) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes)
     {Fs Ls : Fin ((T.history N).eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon) (hτJ : τ₀ ∈ J)
@@ -190,7 +190,7 @@ section Middle
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem mem_cutSphere_of_middle (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer δ → X)
+theorem mem_cutSphere_of_middle (e : X ≃ₜ Y) {δ : ℝ} (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → X)
     (hc : Function.Injective c) {y : Y} (hN : y ∈ e '' range c)
     (hZ : Geometry.Neck.chartHeight c (e.symm y) - 50 = 0) :
     y ∈ e '' (c '' {y' | y'.1.2 ∈ ({50} : Set ℝ)}) := by

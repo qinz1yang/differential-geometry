@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialFaceModelsCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -21,32 +21,32 @@ local instance radialFaceModels_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ 
   exact inferInstance
 
 theorem radialCuspEndCarrier_embedding (b : Bool) :
-    Topology.IsEmbedding (fun t => cuspToCarrier (cuspEnd b t)) := by
+    Topology.IsEmbedding (fun t => RadialTorusCusp.cuspToCarrier (cuspEnd b t)) := by
   have hi : Injective (cuspEnd b) := by
     intro t u h
-    exact congrArg Prod.fst (cuspProduct.injective h)
-  exact ((cuspToCarrier_smooth.continuous.comp (cuspEnd_continuous b)).isClosedEmbedding
-    (cuspToCarrier_injective.comp hi)).isEmbedding
+    exact congrArg Prod.fst (RadialTorusCusp.cuspProduct.injective h)
+  exact ((RadialTorusCusp.cuspToCarrier_smooth.continuous.comp (cuspEnd_continuous b)).isClosedEmbedding
+    (RadialTorusCusp.cuspToCarrier_injective.comp hi)).isEmbedding
 
 def radialCuspFaceHomeo (b : Bool) :
     {p : carrier.Carrier | height p = if b then -(1 / 4 : ℝ) else 0} ≃ₜ Torus :=
   ((radialCuspEndCarrier_embedding b).toHomeomorph.trans
-    (Homeomorph.setCongr (cuspEnd_map_range b))).symm
+    (Homeomorph.setCongr (RadialTorusCores.cuspEnd_map_range b))).symm
 
 theorem radialSlimEndCarrier_embedding (b : Bool) :
-    Topology.IsEmbedding (fun t => slimToCarrier (slimEnd b t)) := by
-  have hi : Injective (slimEnd b) := by
+    Topology.IsEmbedding (fun t => RadialTorusSlim.slimToCarrier (RadialTorusSlimCores.slimEnd b t)) := by
+  have hi : Injective (RadialTorusSlimCores.slimEnd b) := by
     intro t u h
-    exact congrArg Prod.fst (slimProduct.injective h)
-  have hc : Continuous (slimEnd b) :=
-    slimProduct.continuous.comp (continuous_id.prodMk continuous_const)
-  exact ((slimToCarrier_smooth.continuous.comp hc).isClosedEmbedding
-    (slimToCarrier_injective.comp hi)).isEmbedding
+    exact congrArg Prod.fst (RadialTorusSlim.slimProduct.injective h)
+  have hc : Continuous (RadialTorusSlimCores.slimEnd b) :=
+    RadialTorusSlim.slimProduct.continuous.comp (continuous_id.prodMk continuous_const)
+  exact ((RadialTorusSlim.slimToCarrier_smooth.continuous.comp hc).isClosedEmbedding
+    (RadialTorusSlim.slimToCarrier_injective.comp hi)).isEmbedding
 
 def radialSlimFaceHomeo (b : Bool) :
     {p : carrier.Carrier | height p = if b then -(1 / 2 : ℝ) else -(1 / 4 : ℝ)} ≃ₜ Torus :=
   ((radialSlimEndCarrier_embedding b).toHomeomorph.trans
-    (Homeomorph.setCongr (slimEnd_map_range b))).symm
+    (Homeomorph.setCongr (RadialTorusSlimCores.slimEnd_map_range b))).symm
 
 theorem radialSharedParam_source (t : Torus) : (t, (0 : ℝ)) ∈ radialSharedCollar.source := by
   rw [radialSharedCollar_source]
@@ -88,57 +88,57 @@ theorem radialSharedParam_embedding : IsSmoothEmbedding torusModel carrier.model
 
 theorem radialCusp_boundary_height : (radialVertices.vertex (0 : Fin 2)).boundaryImage =
     {p | height p = (0 : ℝ)} ∪ {p | height p = -(1 / 4 : ℝ)} := by
-  change cuspToCarrier '' (𝓡∂ 3).boundary cuspSet = _
+  change RadialTorusCusp.cuspToCarrier '' (𝓡∂ 3).boundary RadialTorusCusp.cuspSet = _
   rw [cusp_boundary_eq_ends, image_union, ← range_comp, ← range_comp]
-  change range (fun t => cuspToCarrier (cuspEnd false t)) ∪
-    range (fun t => cuspToCarrier (cuspEnd true t)) = _
+  change range (fun t => RadialTorusCusp.cuspToCarrier (cuspEnd false t)) ∪
+    range (fun t => RadialTorusCusp.cuspToCarrier (cuspEnd true t)) = _
   exact congrArg₂ (fun A B : Set carrier.Carrier => A ∪ B)
-    (cuspEnd_map_range false) (cuspEnd_map_range true)
+    (RadialTorusCores.cuspEnd_map_range false) (RadialTorusCores.cuspEnd_map_range true)
 
 theorem radialSlim_boundary_height : (radialVertices.vertex (1 : Fin 2)).boundaryImage =
     {p | height p = -(1 / 4 : ℝ)} ∪ {p | height p = -(1 / 2 : ℝ)} := by
-  have hb : (𝓡∂ 3).boundary slimSet = range (slimEnd false) ∪ range (slimEnd true) := by
-    rw [slimEnd_range false, slimEnd_range true]
+  have hb : (𝓡∂ 3).boundary RadialTorusSlim.slimSet = range (RadialTorusSlimCores.slimEnd false) ∪ range (RadialTorusSlimCores.slimEnd true) := by
+    rw [RadialTorusSlimCores.slimEnd_range false, RadialTorusSlimCores.slimEnd_range true]
     ext p
     change (𝓡∂ 3).IsBoundaryPoint p ↔ cliffordHeight p.val = -(1 / 4 : ℝ) ∨
       cliffordHeight p.val = -(1 / 2 : ℝ)
-    exact slim_boundary_iff.trans or_comm
-  change slimToCarrier '' (𝓡∂ 3).boundary slimSet = _
+    exact RadialTorusSlimCores.slim_boundary_iff.trans or_comm
+  change RadialTorusSlim.slimToCarrier '' (𝓡∂ 3).boundary RadialTorusSlim.slimSet = _
   rw [hb, image_union, ← range_comp, ← range_comp]
-  change range (fun t => slimToCarrier (slimEnd false t)) ∪
-    range (fun t => slimToCarrier (slimEnd true t)) = _
+  change range (fun t => RadialTorusSlim.slimToCarrier (RadialTorusSlimCores.slimEnd false t)) ∪
+    range (fun t => RadialTorusSlim.slimToCarrier (RadialTorusSlimCores.slimEnd true t)) = _
   exact congrArg₂ (fun A B : Set carrier.Carrier => A ∪ B)
-    (slimEnd_map_range false) (slimEnd_map_range true)
+    (RadialTorusSlimCores.slimEnd_map_range false) (RadialTorusSlimCores.slimEnd_map_range true)
 
-theorem radialCuspSideData : ∃ ψ : Torus → cuspSet,
+theorem radialCuspSideData : ∃ ψ : Torus → RadialTorusCusp.cuspSet,
     IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ ψ ∧ range ψ = (cuspModelFace true).val ∧
-      ∀ t, cuspToCarrier (ψ t) = radialSharedCollar (t, 0) := by
-  apply exists_sideParam_torus cuspPiece (cuspModelFace true) radialSharedParam_embedding
+      ∀ t, RadialTorusCusp.cuspToCarrier (ψ t) = radialSharedCollar (t, 0) := by
+  apply exists_sideParam_torus RadialTorusCusp.cuspPiece (cuspModelFace true) radialSharedParam_embedding
   · change range (fun t : Torus => radialSharedCollar (t, 0)) =
-      cuspToCarrier '' range (cuspEnd true)
+      RadialTorusCusp.cuspToCarrier '' range (cuspEnd true)
     rw [← range_comp]
-    have hc : range (fun t => cuspToCarrier (cuspEnd true t)) =
-        {p | height p = -(1 / 4 : ℝ)} := cuspEnd_map_range true
+    have hc : range (fun t => RadialTorusCusp.cuspToCarrier (cuspEnd true t)) =
+        {p | height p = -(1 / 4 : ℝ)} := RadialTorusCores.cuspEnd_map_range true
     exact radialSharedCollar_zero.trans hc.symm
   · rintro p ⟨t, rfl⟩
     exact radialSharedCollar_interior (radialSharedCollar.map_source (radialSharedParam_source t))
 
-theorem radialSlimSideData : ∃ ψ : Torus → slimSet,
-    IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ ψ ∧ range ψ = (slimModelFace false).val ∧
-      ∀ t, slimToCarrier (ψ t) = radialSharedCollar (t, 0) := by
-  apply exists_sideParam_torus slimPiece (slimModelFace false) radialSharedParam_embedding
+theorem radialSlimSideData : ∃ ψ : Torus → RadialTorusSlim.slimSet,
+    IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ ψ ∧ range ψ = (RadialTorusSlimCores.slimModelFace false).val ∧
+      ∀ t, RadialTorusSlim.slimToCarrier (ψ t) = radialSharedCollar (t, 0) := by
+  apply exists_sideParam_torus RadialTorusSlim.slimPiece (RadialTorusSlimCores.slimModelFace false) radialSharedParam_embedding
   · change range (fun t : Torus => radialSharedCollar (t, 0)) =
-      slimToCarrier '' range (slimEnd false)
+      RadialTorusSlim.slimToCarrier '' range (RadialTorusSlimCores.slimEnd false)
     rw [← range_comp]
-    have hs : range (fun t => slimToCarrier (slimEnd false t)) =
-        {p | height p = -(1 / 4 : ℝ)} := slimEnd_map_range false
+    have hs : range (fun t => RadialTorusSlim.slimToCarrier (RadialTorusSlimCores.slimEnd false t)) =
+        {p | height p = -(1 / 4 : ℝ)} := RadialTorusSlimCores.slimEnd_map_range false
     exact radialSharedCollar_zero.trans hs.symm
   · rintro p ⟨t, rfl⟩
     exact radialSharedCollar_interior (radialSharedCollar.map_source (radialSharedParam_source t))
 
-def radialCuspSideParam : Torus → cuspSet := Classical.choose radialCuspSideData
+def radialCuspSideParam : Torus → RadialTorusCusp.cuspSet := Classical.choose radialCuspSideData
 
-def radialSlimSideParam : Torus → slimSet := Classical.choose radialSlimSideData
+def radialSlimSideParam : Torus → RadialTorusSlim.slimSet := Classical.choose radialSlimSideData
 
 theorem radialCuspSideParam_embedding :
     IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ radialCuspSideParam :=
@@ -151,15 +151,15 @@ theorem radialSlimSideParam_embedding :
 theorem radialCuspSideParam_range : range radialCuspSideParam = (cuspModelFace true).val :=
   (Classical.choose_spec radialCuspSideData).2.1
 
-theorem radialSlimSideParam_range : range radialSlimSideParam = (slimModelFace false).val :=
+theorem radialSlimSideParam_range : range radialSlimSideParam = (RadialTorusSlimCores.slimModelFace false).val :=
   (Classical.choose_spec radialSlimSideData).2.1
 
 theorem radialCuspSideParam_map (t : Torus) :
-    cuspToCarrier (radialCuspSideParam t) = radialSharedCollar (t, 0) :=
+    RadialTorusCusp.cuspToCarrier (radialCuspSideParam t) = radialSharedCollar (t, 0) :=
   (Classical.choose_spec radialCuspSideData).2.2 t
 
 theorem radialSlimSideParam_map (t : Torus) :
-    slimToCarrier (radialSlimSideParam t) = radialSharedCollar (t, 0) :=
+    RadialTorusSlim.slimToCarrier (radialSlimSideParam t) = radialSharedCollar (t, 0) :=
   (Classical.choose_spec radialSlimSideData).2.2 t
 local instance radialFaceLayerCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -304,4 +304,4 @@ def radialFaces : FaceLayer carrier boundary radialVertices radialSeams radialPo
   face_sphereSeam f c := Fin.elim0 c
   sphereSeam_face c := Fin.elim0 c
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

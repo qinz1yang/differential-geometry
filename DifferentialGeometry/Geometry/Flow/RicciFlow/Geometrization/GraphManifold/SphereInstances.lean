@@ -11,36 +11,36 @@ set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
 universe u
 
 theorem exists_prime_decomposition_of_rawGraphPresentation_of_graphPrimeStructure
-    (hS : GraphPrimeStructure.{u}) (M : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
+    (hS : GraphManifold.GraphPrimeStructure.{u}) (M : ConnectedClosedOrientedManifold.{u} 3)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) :
     ∃ D : DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition M,
       ∀ i : Fin D.factors.length,
-        Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier (D.factors.get i))) :=
   exists_prime_decomposition_of_rawGraphPresentation_of_structure hS
-    standardThreeSphereLiftRawGraphPresentation M G
+    GraphManifold.standardThreeSphereLiftRawGraphPresentation M G
 
 theorem geometrizes_of_rawGraphPresentation_of_graphPrimeStructure
-    (hS : GraphPrimeStructure.{u})
+    (hS : GraphManifold.GraphPrimeStructure.{u})
     (hgeo : ∀ P : ConnectedClosedOrientedManifold.{u} 3, DifferentialGeometry.Topology.ThreeManifold.IsPrime P →
-      RawGraphPresentation (NoCuts.carrier P) →
+      Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P) →
         Nonempty (DifferentialGeometry.Topology.ThreeManifold.GeometricDecomposition P))
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M)) : DifferentialGeometry.Topology.ThreeManifold.Geometrizes M :=
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) : DifferentialGeometry.Topology.ThreeManifold.Geometrizes M :=
   geometrizes_of_rawGraphPresentation_of_structure hS
-    standardThreeSphereLiftRawGraphPresentation hgeo M G
+    GraphManifold.standardThreeSphereLiftRawGraphPresentation hgeo M G
 
 theorem rawGraphPresentation_sphereSummand_of_graphPrimeStructure_of_occurrence
-    (hS : GraphPrimeStructure.{u}) (hO : NonsphereFactorOccurrence.{u})
+    (hS : GraphManifold.GraphPrimeStructure.{u}) (hO : GraphManifold.NonsphereFactorOccurrence.{u})
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
     (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P)) :=
   rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence hS hO
-    standardThreeSphereLiftRawGraphPresentation G S hP
+    GraphManifold.standardThreeSphereLiftRawGraphPresentation G S hP
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold

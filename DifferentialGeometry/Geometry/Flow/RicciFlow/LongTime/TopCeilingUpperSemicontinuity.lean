@@ -14,17 +14,18 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem edist_lt_near_left_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem edist_lt_near_left_closedSlab {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (G.flow.metric b) p q < X) :
     ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.metric s) p q < X :=
   edist_lt_near_right_of_regular G.flow G.equation G.lt subset_rfl subset_rfl p q hX
 
-theorem distance_lt_eventually_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem distance_lt_eventually_of_closedSlab {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)
     (h : riemannianEDistOf (G.flow.metric σ) p q < X') :
     ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ σ, riemannianEDistOf (G.flow.metric s') p q < X' := by
@@ -32,8 +33,9 @@ theorem distance_lt_eventually_of_closedSlab {P : OrientedThreeStage.{u}} {a b :
   exact edist_lt_near_left_closedSlab G p q h
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem distance_lt_eventually_of_terminalClosedSlab (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.distance_lt_eventually_of_terminalClosedSlab (H : EventData.ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) :
     (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
@@ -42,20 +44,20 @@ theorem distance_lt_eventually_of_terminalClosedSlab (H : ObservedHistory.{u})
         riemannianEDistOf ((H.finalSlab hfT).flow.metric s') p q < X' :=
   fun hσ hfT p q X' h => distance_lt_eventually_of_closedSlab (H.finalSlab hfT) hσ p q X' h
 
-theorem exists_top_ceiling_general :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_top_ceiling_general :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
-    (KH : RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
+    (KH : Surgery.Topology.RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
       ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
       (KH.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (_ : 0 ≤ a₀)
     (_ : ∀ (t : Icc (0 : ℝ) KH.toHistory.horizon) (x : (KH.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t) (a₀ + t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t) (a₀ + t)
         x)
     (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (KH.toHistory.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (_ : 0
       < R)
@@ -76,20 +78,20 @@ theorem exists_top_ceiling_general :
     (_ : (σ : ℝ) - L ^ 2 / R ≤ a) (_ : (σ : ℝ) - a ≤ T / R) (_ : 1 ≤ R * a)
     {z : (KH.toHistory.stageAt σ).Carrier}
     (_ : metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z ≤ Cball * R)
-    (A : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage a) (KH.toHistory.activeStage σ)
+    (A : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage a) (KH.toHistory.activeStage σ)
       (KH.toHistory.activeStage_mono haσ) z)
     (_ : 0 < ℓ) (_ : K * ℓ ^ 2 ≤ 1) (_ : ℓ ≤ r / 50) (_ : 1 / r ^ 2 ≤ K)
     (_ : 2 * Real.sqrt 3 * (6 * Qb / 2 + max (6 * Qb) (2 * Real.exp 4)) * R ≤ K)
     (_ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (_ : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (a : ℝ))
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (a : ℝ))
     (records : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
-      GeometricCutoffRecord KH.toHistory e q)
+      Surgery.Topology.GeometricCutoffRecord KH.toHistory e q)
     (_ : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
       (KH.toHistory.event e).old = (KH.toHistory.event e).transition.trace.retainedCore)
     (_ : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (_ : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
     (_ : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b, (a : ℝ) <
       KH.toHistory.time e.succ →
@@ -105,15 +107,15 @@ theorem exists_top_ceiling_general :
           (A.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
             (KH.toHistory.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_top_ceiling.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := EventData.ObservedHistory.exists_top_ceiling.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 KH Tn aSeed a σ haT pT r hsmall hclock
     seedTrace a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ haL hdepth hRa z hz A hℓ hKℓ
     hℓr hKr hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
   exact h hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb hstep haS haσ
-    (distance_lt_eventually_of_terminalClosedSlab KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
+    (EventData.ObservedHistory.distance_lt_eventually_of_terminalClosedSlab KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
     hℓρ hρL hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

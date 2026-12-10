@@ -28,37 +28,37 @@ theorem exists_exceptional_intersection_complex {ι : Type*} [Finite ι]
       T.space ⊆ ⋃ i, convexHull ℝ (S : Set E) ∩ convexHull ℝ (V i : Set E) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
-  let K := barycentricSimplex S hS
-  have hK : K.faces.Finite := barycentricSimplex_finite_faces S hS
-  have hspaceK : K.space = convexHull ℝ (S : Set E) := barycentricSimplex_space_eq S hS
+  let K := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSimplex S hS
+  have hK : K.faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSimplex_finite_faces S hS
+  have hspaceK : K.space = convexHull ℝ (S : Set E) := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSimplex_space_eq S hS
   have hd : ∀ s ∈ K.faces, s.card ≤ Module.finrank ℝ E + 1 := by
     intro s hs
     simpa only [Fintype.card_coe] using (K.indep hs).card_le_finrank_succ.trans
       (Nat.add_le_add_right (Submodule.finrank_le _) 1)
-  obtain ⟨L, hL, hspaceL, _, _, hrestr⟩ := exists_subdivision_containing_simplices K hK V hV hd
+  obtain ⟨L, hL, hspaceL, _, _, hrestr⟩ := DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_simplices K hK V hV hd
   let B := {i : ι // convexHull ℝ (S : Set E) ∩ convexHull ℝ (V i : Set E) ≠ A i}
   have hbad (i : B) : ∃ P : AffineSubspace ℝ E,
       convexHull ℝ (S : Set E) ∩ convexHull ℝ (V i : Set E) ⊆ P ∧
         Module.finrank ℝ P.direction ≤ d := (hinter i).resolve_left i.2
   choose P hP hdim using hbad
-  let J : B → SimplicialComplex ℝ E := fun i => vertexRestriction L (convexHull ℝ (V i : Set E))
+  let J : B → SimplicialComplex ℝ E := fun i => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (convexHull ℝ (V i : Set E))
   have hJL : ∀ i, (J i).faces ⊆ L.faces := fun _ _ hs => hs.1
   have hJspace (i : B) : (J i).space =
       convexHull ℝ (S : Set E) ∩ convexHull ℝ (V i : Set E) := by
-    change (vertexRestriction L _).space = _
+    change (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L _).space = _
     rw [hrestr, hspaceK]
   have hJdim : ∀ i, ∀ s ∈ (J i).faces, s.card ≤ d + 1 := by
     intro i s hs
-    apply (affineIndependent_card_le_of_subset_affineSubspace ((J i).indep hs) (P i) ?_).trans
+    apply (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.affineIndependent_card_le_of_subset_affineSubspace ((J i).indep hs) (P i) ?_).trans
       (Nat.add_le_add_right (hdim i) 1)
     intro v hv
     apply hP i
     rw [← hJspace i]
     exact (J i).subset_space hs hv
-  let T := subcomplexUnion L J hJL
-  have hTspace : T.space = ⋃ i : B, (J i).space := subcomplexUnion_space L J hJL
-  refine ⟨T, subcomplexUnion_finite_faces L J hJL (fun i => vertexRestriction_finite_faces L _ hL),
-    subcomplexUnion_face_card_le L J hJL hJdim, ?_, ?_, ?_⟩
+  let T := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion L J hJL
+  have hTspace : T.space = ⋃ i : B, (J i).space := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space L J hJL
+  refine ⟨T, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_finite_faces L J hJL (fun i => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction_finite_faces L _ hL),
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_face_card_le L J hJL hJdim, ?_, ?_, ?_⟩
   · rw [hTspace]
     exact iUnion_subset (fun i => by rw [hJspace i]; exact inter_subset_left)
   · intro i x hx
@@ -104,9 +104,9 @@ theorem exists_exceptional_complex_of_generalPosition {n p q : ℕ} {ι : Type*}
   let : Fintype ι := Fintype.ofFinite ι
   have hs' : s.1.card ≤ n + 1 := by omega
   have ht' (i : ι) : (t i).1.card ≤ n + 1 := by have := ht i; omega
-  have hSind := affineIndependent_finset_image (hgp s.1 (face_vertices_subset K s) hs')
+  have hSind := affineIndependent_finset_image (hgp s.1 (PiecewiseLinear.Approximation.face_vertices_subset K s) hs')
   have hTind (i : ι) := affineIndependent_finset_image
-    (hgp (t i).1 (face_vertices_subset K (t i)) (ht' i))
+    (hgp (t i).1 (PiecewiseLinear.Approximation.face_vertices_subset K (t i)) (ht' i))
   have hinter (i : ι) :
       convexHull ℝ (s.1.image w : Set (EuclideanSpace ℝ (Fin n))) ∩
         convexHull ℝ ((t i).1.image w : Set (EuclideanSpace ℝ (Fin n))) =
@@ -115,9 +115,9 @@ theorem exists_exceptional_complex_of_generalPosition {n p q : ℕ} {ι : Type*}
         convexHull ℝ (s.1.image w : Set (EuclideanSpace ℝ (Fin n))) ∩
           convexHull ℝ ((t i).1.image w : Set (EuclideanSpace ℝ (Fin n))) ⊆ P ∧
           Module.finrank ℝ P.direction ≤ q - 2 := by
-    have h := interpolateVertices_optimal_intersection K hK w hgp s (t i) hs' (ht' i)
+    have h := PiecewiseLinear.Approximation.interpolateVertices_optimal_intersection K hK w hgp s (t i) hs' (ht' i)
     dsimp only at h
-    rw [interpolateVertices_image_face, interpolateVertices_image_face] at h
+    rw [PiecewiseLinear.Approximation.interpolateVertices_image_face, PiecewiseLinear.Approximation.interpolateVertices_image_face] at h
     simp only [Finset.coe_image]
     rcases h with heq | ⟨P, hP, hdim⟩
     · exact Or.inl heq
@@ -144,9 +144,9 @@ theorem generalPosition_intersection_eq_of_low_dimension {n p q : ℕ}
     convexHull ℝ (w '' (s.1 : Set E)) ∩ convexHull ℝ (w '' (t.1 : Set E)) =
       convexHull ℝ (w '' ((s.1 : Set E) ∩ (t.1 : Set E))) := by
   classical
-  have h := interpolateVertices_optimal_intersection K hK w hgp s t (by omega) (by omega)
+  have h := PiecewiseLinear.Approximation.interpolateVertices_optimal_intersection K hK w hgp s t (by omega) (by omega)
   dsimp only at h
-  rw [interpolateVertices_image_face, interpolateVertices_image_face] at h
+  rw [PiecewiseLinear.Approximation.interpolateVertices_image_face, PiecewiseLinear.Approximation.interpolateVertices_image_face] at h
   rcases h with heq | ⟨P, _, hdim⟩
   · exact heq
   · omega

@@ -39,7 +39,7 @@ theorem exists_intersection_preimage_of_small_maps_eq (n : ℕ)
       (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left))) R) := by
     unfold SSet.chainComplexMap
     infer_instance
-  exact DifferentialGeometry.HomologicalComplex.exists_homology_preimage_of_pushout_eq
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.exists_homology_preimage_of_pushout_eq
     (subspaceSmallChainSquare X s t R) n z w hzw
 
 theorem exists_intersection_preimage_of_inclusion_maps_eq

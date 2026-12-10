@@ -55,10 +55,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -66,11 +66,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -141,7 +139,7 @@ private lemma eLpNorm_volume_restrict_compact_le_weighted
             (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
+    Regularity.ChartBilinear.volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
       (g := g) α hK_compact hK_meas hK_in
   set c_d_enn : ℝ≥0∞ :=
     (ENNReal.ofReal c) ^ ((1 / 2 : ℝ≥0∞).toReal) with hc_d_enn_def
@@ -191,7 +189,7 @@ private lemma eLpNorm_volume_restrict_compact_le_weighted_uniform
               (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
+    Regularity.ChartBilinear.volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
       (g := g) α hK_compact hK_meas hK_in
   set c_d_enn : ℝ≥0∞ :=
     (ENNReal.ofReal c) ^ ((1 / 2 : ℝ≥0∞).toReal) with hc_d_enn_def
@@ -230,31 +228,31 @@ private lemma eLpNorm_volume_restrict_compact_le_weighted_uniform
 omit [CompleteSpace E] in
 lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) {m : ℕ} :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {m : ℕ} :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+      ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
         (directions : Fin m → Fin (Module.finrank ℝ E))
         (D_m : EigenvectorIteratedTensorChartBilinearData (I := I) (M := M)
           g r s i α P₀ m)
         (_h_dir : D_m.directions = directions)
         (h_parent : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (m + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 2 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m directions)
           (chartTargetEuclid (I := I) (M := M) α)
         ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 2 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ m directions)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal C *
               (DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
                 (d := Module.finrank ℝ E) 1 2
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
+                (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                   g r s i α P₀ m directions)
                 (chartTargetEuclid (I := I) (M := M) α)
               + eLpNorm
@@ -347,7 +345,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E) hK_η_compact hΩ_η_open hK_η_in_Ω_η
   obtain ⟨N, hN_pos, h_fderiv_eta⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.exists_grad_bound_of_compactSupport_smooth
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_grad_bound_of_compactSupport_smooth
       hη_smooth hη_support
   have hN_nn : 0 ≤ N := hN_pos.le
   have hη_one_on_K_η : ∀ x ∈ K_η, η x = 1 := fun x hx =>
@@ -460,7 +458,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
   clear_value C_geom_max C₂ C₁ C'
   refine ⟨K_prom * C', mul_pos hK_prom_pos hC'_pos, ?_⟩
   intro i directions D_m h_dir h_parent
-  let D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+  let D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     EigenvectorIteratedTensorChartBilinearData.toTensorChartBilinearH1ComplData
       (I := I) (M := M) g r s i α P₀ D_m h_parent
   have h_raw_fchart :
@@ -468,21 +466,21 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
         (I := I) (M := M) g r s i α P₀ D_m h_parent).fChart =
         D_m.diffChartForcing := rfl
   have hD_u_chart : D.uChart =
-      eigenvectorChartIteratedPartial (I := I) (M := M)
+      RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ m D_m.directions := rfl
   have h_first :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m directions)
         (chartTargetEuclid (I := I) (M := M) α) :=
     eigenvectorChartIteratedPartial_memWkp_two_two
       g r s i α P₀ directions D_m h_dir h_parent
   let P : EuclN → ℝ :=
-    eigenvectorChartIteratedPartial (I := I) (M := M)
+    RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
       g r s i α P₀ m directions
   have hP_def : P =
-    eigenvectorChartIteratedPartial (I := I) (M := M)
+    RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
       g r s i α P₀ m directions := rfl
   have hD_u_chart_P : D.uChart = P := by rw [hD_u_chart, hP_def, h_dir]
   have hD_weak_partial : ∀ j,
@@ -492,7 +490,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     intro j
     rw [hP_def]
     change DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        2 j (eigenvectorChartIteratedPartial (I := I) (M := M)
+        2 j (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m D_m.directions)
         (chartTargetEuclid (I := I) (M := M) α) = _
     rw [h_dir]
@@ -893,7 +891,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
     rw [hP_def]
-    exact eigenvectorChartIteratedPartial_memLp_volume
+    exact RightHandSide.Differentiated.eigenvectorChartIteratedPartial_memLp_volume
       (I := I) (M := M) g r s i α P₀ m directions
   have h_ae_zero :
       P =ᵐ[(volume : Measure EuclN).restrict
@@ -933,31 +931,31 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) {m : ℕ}
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {m : ℕ}
     (directions : Fin m → Fin (Module.finrank ℝ E))
     (D_m : EigenvectorIteratedTensorChartBilinearData (I := I) (M := M)
       g r s i α P₀ m)
     (h_dir : D_m.directions = directions)
     (h_parent : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (m + 1) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
+      (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ m directions)
       (chartTargetEuclid (I := I) (M := M) α)
     ∧ ∃ C : ℝ, 0 < C ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 2 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m directions)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ ENNReal.ofReal C *
           (DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 1 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ m directions)
             (chartTargetEuclid (I := I) (M := M) α)
           + eLpNorm
@@ -971,9 +969,9 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le
   obtain ⟨h_mem, h_norm⟩ := h_bound i directions D_m h_dir h_parent
   exact ⟨h_mem, C, hC_pos, h_norm⟩
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
 
 end

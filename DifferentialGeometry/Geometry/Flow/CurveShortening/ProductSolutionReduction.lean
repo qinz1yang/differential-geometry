@@ -5,22 +5,23 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCovering
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurveSmoothLift
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace ProductCurve
+
 
 omit [CompleteSpace E] in
 theorem map_isSolutionOn_of_frontiers
@@ -89,6 +90,6 @@ theorem product_solution_iff_of_frontiers
     c.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
       hyc hU huniq⟩
 
-end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

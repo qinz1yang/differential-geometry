@@ -12,13 +12,12 @@ public import DifferentialGeometry.Geometry.Metric.RoundNormal
 noncomputable section
 
 open Bundle Set Filter Topology DifferentialGeometry
-open DifferentialGeometry.Integral.Measure MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 abbrev StandardCapMetric.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardCapMetric.E4 := EuclideanSpace ℝ (Fin 4)
@@ -54,7 +53,7 @@ theorem metricField_pos (x : StandardCapMetric.E3) {v : StandardCapMetric.E3} (h
 
 theorem metricField_eq_roundNormalMetric
     (p : Metric.sphere (0 : StandardCapMetric.E4) 1) {x : StandardCapMetric.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ RicciFlow.Surgery.Topology.standardCapShift) (v w : StandardCapMetric.E3) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) (v w : StandardCapMetric.E3) :
     metricField x v w = (roundNormalMetric p).inner x v w := by
   by_cases hx : x = 0
   · subst x
@@ -68,11 +67,11 @@ theorem contDiff_metricField : ContDiff ℝ ∞ metricField := by
   let p : Metric.sphere (0 : StandardCapMetric.E4) 1 :=
     ⟨EuclideanSpace.single 0 1, by simp⟩
   let C : StandardCapMetric.E3 → StandardCapMetric.E3 →L[ℝ] StandardCapMetric.E3 →L[ℝ] ℝ := fun x => by exact (roundNormalMetric p).inner x
-  have hC : ContDiff ℝ ∞ C := contDiff_metric_inner (roundNormalMetric p)
+  have hC : ContDiff ℝ ∞ C := DifferentialGeometry.Geometry.Metric.Euclidean.contDiff_metric_inner (roundNormalMetric p)
   have hmatch : radialBilinearField warpingFunction =ᶠ[𝓝[≠] (0 : StandardCapMetric.E3)] C := by
-    have hr : 0 < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift :=
+    have hr : 0 < min (roundNormalRadius p) DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift :=
       lt_min (div_pos (roundNormalChart p).radius_pos (by norm_num)) transitionStart_pos
-    have hn : ∀ᶠ x : StandardCapMetric.E3 in 𝓝 0, ‖x‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift :=
+    have hn : ∀ᶠ x : StandardCapMetric.E3 in 𝓝 0, ‖x‖ < min (roundNormalRadius p) DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift :=
       continuous_norm.continuousAt.eventually_lt_const (by simpa using hr)
     filter_upwards [self_mem_nhdsWithin, hn.filter_mono nhdsWithin_le_nhds] with x hx hxr
     ext v w
@@ -90,11 +89,11 @@ theorem contDiff_metricField : ContDiff ℝ ∞ metricField := by
   simpa only [metricField, hzero] using hs
 
 def metric : SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)) :=
-  smoothMetricOfBilinearField metricField metricField_symm
+  DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField metricField metricField_symm
     (fun x _ hv => metricField_pos x hv) contDiff_metricField
 
 theorem metric_inner (x v w : StandardCapMetric.E3) : metric.inner x v w = metricField x v w :=
-  smoothMetricOfBilinearField_inner _ _ _ _ x v w
+  DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField_inner _ _ _ _ x v w
 
 @[simp] theorem metric_inner_zero (v w : StandardCapMetric.E3) : metric.inner 0 v w = ⟪v, w⟫_ℝ := by
   rw [metric_inner, metricField_zero]
@@ -104,7 +103,7 @@ theorem metric_inner_of_ne_zero {x : StandardCapMetric.E3} (hx : x ≠ 0) (v w :
   rw [metric_inner, metricField_of_ne_zero hx]
 
 theorem metric_inner_round (p : Metric.sphere (0 : StandardCapMetric.E4) 1) {x : StandardCapMetric.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ RicciFlow.Surgery.Topology.standardCapShift) (v w : StandardCapMetric.E3) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) (v w : StandardCapMetric.E3) :
     metric.inner x v w = (roundNormalMetric p).inner x v w := by
   rw [metric_inner]
   exact metricField_eq_roundNormalMetric p hxr hxa v w
@@ -183,10 +182,10 @@ private theorem mfderiv_linearIsometryEquiv (f : StandardCapMetric.E3 ≃ₗᵢ[
     f.toContinuousLinearEquiv.hasFDerivAt.fderiv
 
 theorem metric_pullback_linearIsometryEquiv (f : StandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapMetric.E3) :
-    Diffeomorph.pullbackMetric metric f.toContinuousLinearEquiv.toDiffeomorph = metric := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric metric f.toContinuousLinearEquiv.toDiffeomorph = metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change metric.inner (f x)
     (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapMetric.E3 → StandardCapMetric.E3) x v)
     (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapMetric.E3 → StandardCapMetric.E3) x w) = metric.inner x v w
@@ -227,8 +226,8 @@ theorem edist_linearIsometryEquiv (f : StandardCapMetric.E3 ≃ₗᵢ[ℝ] Stand
 
 end LinearIsometryEquiv
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.pi_div_four_le_transitionStart_div :
-    Real.pi / 4 ≤ RicciFlow.Surgery.Topology.standardCapShift / Real.sqrt 2 := by
+theorem pi_div_four_le_transitionStart_div :
+    Real.pi / 4 ≤ DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift / Real.sqrt 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   have hs1 : 1 ≤ Real.sqrt 2 := by nlinarith
@@ -237,26 +236,26 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.pi_div_four_le_transitionStart
   have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
     rw [div_eq_div_iff hs0.ne' (by norm_num)]
     linear_combination (-Real.pi) * hsq
-  rw [le_div_iff₀ hs0, RicciFlow.Surgery.Topology.standardCapShift, hdiv]
+  rw [le_div_iff₀ hs0, DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift, hdiv]
   nlinarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.transitionStart_div_le_pi_div_two :
-    RicciFlow.Surgery.Topology.standardCapShift / Real.sqrt 2 ≤ Real.pi / 2 := by
+theorem transitionStart_div_le_pi_div_two :
+    DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift / Real.sqrt 2 ≤ Real.pi / 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
     rw [div_eq_div_iff hs0.ne' (by norm_num)]
     linear_combination (-Real.pi) * hsq
-  rw [div_le_iff₀ hs0, RicciFlow.Surgery.Topology.standardCapShift, hdiv]
+  rw [div_le_iff₀ hs0, DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift, hdiv]
   nlinarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
+theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
     (hK : Real.pi / 2 ≤ K) : r / K ≤ warpingFunction r := by
   have hpi := Real.pi_pos
   have hKpos : 0 < K := lt_of_lt_of_le (by positivity) hK
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  rcases le_total r RicciFlow.Surgery.Topology.standardCapShift with hrs | hrs
+  rcases le_total r DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift with hrs | hrs
   · rw [warpingFunction_eq_sqrt_two_mul_sin hrs]
     have hy0 : 0 ≤ r / Real.sqrt 2 := div_nonneg hr.le hs0.le
     have hy1 : r / Real.sqrt 2 ≤ Real.pi / 2 :=
@@ -283,7 +282,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div {r K : 
     calc r / K ≤ 1 := (div_le_one hKpos).mpr hrK
       _ ≤ _ := hw1
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
+theorem norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
     (hK : Real.pi / 2 ≤ K) :
     ‖v‖ ^ 2 ≤ K ^ 2 * metric.inner y v v := by
   have h := DifferentialGeometry.Geometry.Metric.norm_sq_le_radial_metric
@@ -293,13 +292,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.norm_sq_le_metric {y v : Three
     (fun r hr hrK => _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div hr hrK hK) (x := y) (v := v) hyK
   simpa only [metric_inner] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_coordinate_ball_volume_lower (R : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧ ∀ p : ThreeSpace, ‖p‖ ≤ R →
       ∀ r : ℝ, 0 < r → r ≤ 1 →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
   obtain ⟨ν₀, hν₀, hν₀bound⟩ :=
     DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
       (n := 3) (g := metric) (K := Metric.closedBall (0 : ThreeSpace) R)
@@ -309,8 +308,8 @@ theorem exists_uniform_coordinate_ball_volume_lower (R : ℝ) :
   have hpK : p ∈ Metric.closedBall (0 : ThreeSpace) R := by
     rwa [Metric.mem_closedBall, dist_zero_right]
   have hsmall := hν₀bound p hpK (r / 4) (by positivity) (by nlinarith)
-  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball p (r / 4)) ≤
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) :=
+  have hmono : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ThreeSpace metric (Metric.ball p (r / 4)) ≤
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) :=
     measure_mono Metric.ball_subset_closedBall
   have heq : ENNReal.ofReal (ν₀ * (1 / 4 : ℝ) ^ 3) * ENNReal.ofReal r ^ 3 =
       ENNReal.ofReal ν₀ * ENNReal.ofReal (r / 4) ^ 3 := by
@@ -321,4 +320,4 @@ theorem exists_uniform_coordinate_ball_volume_lower (R : ℝ) :
     ring
   exact heq.trans_le (hsmall.trans hmono)
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

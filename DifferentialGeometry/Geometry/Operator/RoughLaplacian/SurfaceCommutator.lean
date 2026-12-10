@@ -13,10 +13,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open Set
 open scoped Manifold ContDiff
 
@@ -32,10 +31,10 @@ local notation "TF " k => Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I)
 omit [T2Space M] in
 theorem domDomCongr_product_apply {a b n : ℕ} (P : TF a) (A : TF b) (e : Fin (a + b) ≃ Fin n)
     (x : M) (u : Fin n → TangentSpace I x) :
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e (tensor0SFieldProduct (∞ : WithTop ℕ∞) P A) x u =
+    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) P A) x u =
       P x (fun i => u (e (Fin.castAdd b i))) * A x (fun j => u (e (Fin.natAdd a j))) := by
-  rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    tensor0SField_product_apply]
+  rw [Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply,
+    TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply]
   rfl
 
 theorem finCongr_two_castAdd_zero (k : ℕ) :
@@ -60,9 +59,9 @@ def curvSwapPermY {k : ℕ} (q : Fin k) : Fin (2 + k) ≃ Fin (k + 2) :=
 def curvSwapField (g : SmoothRiemannianMetric I M) (k : ℕ) (A : TF k) : TF (k + 2) :=
   (-(1 / 2 : ℝ)) • ∑ q : Fin k,
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermX q)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) A) -
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) A) -
       Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermY q)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) A))
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) A))
 
 omit [T2Space M] in
 theorem curvSwapPermX_apply {α : Type*} {k : ℕ} (q : Fin k) (X Y : α) (s : Fin k → α) :
@@ -132,34 +131,34 @@ theorem ricciSwapField_eq_of_finrank_two [I.Boundaryless] (hdim : Module.finrank
     (g : SmoothRiemannianMetric I M) (hR : ContMDiff I 𝓘(ℝ, ℝ) ∞ (metricScalarAt g)) {k : ℕ}
     (A : TF k) :
     ricciSwapField g k A =
-      tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (metricScalarAt g) hR (curvSwapField g k A) := by
-  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext (k + 2) x fun v => ?_
+      TensorField.Coordinates.tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (metricScalarAt g) hR (curvSwapField g k A) := by
+  refine DFunLike.ext _ _ fun x => TensorField.tensor0SSpace_ext (k + 2) x fun v => ?_
   rw [← Fin.cons_self_tail v, ← Fin.cons_self_tail (Fin.tail v)]
   set X := v 0
   set Y := Fin.tail v 0
   set s := Fin.tail (Fin.tail v)
-  rw [ricciSwapField_apply, tensor0SField_smulByFun_apply, Tensor0SSpace.smul_apply,
+  rw [ricciSwapField_apply, TensorField.Coordinates.tensor0SField_smulByFun_apply, TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul, curvSwapField, ContMDiffSection.coe_smul, Pi.smul_apply,
-    Tensor0SSpace.smul_apply, smul_eq_mul]
+    TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
   have hL := iterCov_two_swap_sub g A x X Y s
   rw [curvatureAction0SAt_metricRm13_of_finrank_eq_two hdim] at hL
   change iterCov g k A 2 x (Fin.cons X (Fin.cons Y s)) -
       iterCov g k A 2 x (Fin.cons Y (Fin.cons X s)) = _ at hL
   rw [hL]
   have hsum : (∑ q : Fin k, (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermX q)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) A) -
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) A) -
       Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvSwapPermY q)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) A))) x
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) A))) x
         (Fin.cons X (Fin.cons Y s)) =
       ∑ q : Fin k, (g.inner x Y (s q) * A x (Function.update s q X) -
         g.inner x X (s q) * A x (Function.update s q Y)) := by
     rw [ContMDiffSection.finset_sum_apply, sum_apply Finset.univ]
     refine Finset.sum_congr rfl fun q _ => ?_
-    rw [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
+    rw [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.sub_apply,
       domDomCongr_product_apply, domDomCongr_product_apply,
       (curvSwapPermX_apply q X Y s).1, (curvSwapPermX_apply q X Y s).2,
       (curvSwapPermY_apply q X Y s).1, (curvSwapPermY_apply q X Y s).2,
-      metricTensorField_apply, metricTensorField_apply]
+      MetricCompatibility.Tensor.metricTensorField_apply, MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   rw [hsum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun q _ => ?_
@@ -211,18 +210,18 @@ def gammaField (g : SmoothRiemannianMetric I M) (hR : ContMDiff I 𝓘(ℝ, ℝ)
     (k : ℕ) (A : TF k) : TF (k + 1) :=
   (-(1 / 2 : ℝ)) • ∑ i : Fin k,
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr (Nat.add_comm 1 k))
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (gradField g hR) A) +
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (gradField g hR) A) +
       Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermB i)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (gradField g hR) A) -
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (gradField g hR) A) -
       metricTraceFirstTwoField g (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermC i)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) (gradField g hR)) A)))
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) (gradField g hR)) A)))
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem apply_update_eq_sum_inner (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (b : Module.Basis Idx ℝ (TangentSpace I x))
     (hb : ∀ i j, g.inner x (b i) (b j) = if i = j then 1 else 0)
-    (T : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x)
+    (T : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x)
     (v : Fin s → TangentSpace I x) (i : Fin s) (u : TangentSpace I x) :
     T (Function.update v i u) = ∑ a, g.inner x u (b a) * T (Function.update v i (b a)) := by
   have hrepr : ∀ a, b.repr u a = g.inner x u (b a) := by
@@ -330,12 +329,12 @@ theorem gammaPermC_apply {α : Type*} {k : ℕ} (i : Fin k) (e e' w : α) (v : F
 
 theorem sum_identityInvMetric_mul {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (f : Idx → Idx → ℝ) :
-    ∑ a, ∑ b, identityInvMetric (Idx := Idx) a b * f a b = ∑ a, f a a := by
+    ∑ a, ∑ b, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) a b * f a b = ∑ a, f a a := by
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_eq_single a]
-  · simp [identityInvMetric]
+  · simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric]
   · intro b _ hba
-    simp [identityInvMetric, diagonalInvMetric, Ne.symm hba]
+    simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, Ne.symm hba]
   · simp
 
 theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
@@ -348,15 +347,15 @@ theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
     (w : TangentSpace I x) (v : Fin k → TangentSpace I x) :
     ∑ i, A x (Function.update v i (Γ (v i) w)) = gammaField g hR k A x (Fin.cons w v) := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb
   set dR := mvfderiv I (metricScalarAt g) x with hdR
-  rw [gammaField, ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+  rw [gammaField, ContMDiffSection.coe_smul, Pi.smul_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
     ContMDiffSection.finset_sum_apply, sum_apply Finset.univ, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hT3 : metricTraceFirstTwoField g (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermC i)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (metricTensorField g) (gradField g hR)) A)) x
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (MetricCompatibility.Tensor.metricTensorField g) (gradField g hR)) A)) x
         (Fin.cons w v) =
       ∑ a, g.inner x (v i) w * (dR (b a) * A x (Function.update v i (b a))) := by
     rw [metricTraceFirstTwoField_apply_basis g _ x b _ hinv]
@@ -364,7 +363,7 @@ theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
       g.inner x (v i) w * (dR (b a) * A x (Function.update v i (b a'))))]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun a' _ => ?_
     congr 1
-    rw [domDomCongr_product_apply, tensor0SField_product_apply, metricTensorField_apply,
+    rw [domDomCongr_product_apply, TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply, MetricCompatibility.Tensor.metricTensorField_apply,
       gradField_apply]
     obtain ⟨c1, c2, c3, c4⟩ := gammaPermC_apply i (b a) (b a') w v
     simp only [Function.comp_apply]
@@ -378,7 +377,7 @@ theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
   simp only [(gammaPermA_apply w v).1] at hT1
   simp only [(gammaPermB_apply i w v).1] at hT2
   rw [ContMDiffSection.coe_sub, Pi.sub_apply, ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.sub_apply, add_apply, hT1, hT2, hT3]
+    TensorField.Tensor0SSpace.sub_apply, add_apply, hT1, hT2, hT3]
   have e1 : A x v = ∑ a, g.inner x (v i) (b a) * A x (Function.update v i (b a)) := by
     conv_lhs => rw [← Function.update_eq_self i v]
     exact apply_update_eq_sum_inner g b hb (A x) v i (v i)
@@ -393,26 +392,26 @@ theorem fromScalarField_eq_neg_trace_rm04 [I.Boundaryless] (hdim : Module.finran
     (g : SmoothRiemannianMetric I M) (hR : ContMDiff I 𝓘(ℝ, ℝ) ∞ (metricScalarAt g)) :
     Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) (metricScalarAt g) hR =
       (-1 : ℝ) • metricTraceFirstTwoField g (metricTraceFirstTwoField g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv (swapFirstTwo 1))
+        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv (swapFirstTwo 1))
           (metricRm04 g))) := by
   classical
-  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext 0 x fun v => ?_
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
+  refine DFunLike.ext _ _ fun x => TensorField.tensor0SSpace_ext 0 x fun v => ?_
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb
   have hn : Module.finrank ℝ (TangentSpace I x) = 2 := hdim
   rw [Tensor0SField.fromScalarField_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
-    Tensor0SSpace.smul_apply, smul_eq_mul, metricTraceFirstTwoField_apply_basis g _ x b _ hinv,
+    TensorField.Tensor0SSpace.smul_apply, smul_eq_mul, metricTraceFirstTwoField_apply_basis g _ x b _ hinv,
     sum_identityInvMetric_mul]
   have hin : ∀ c, metricTraceFirstTwoField g
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv (swapFirstTwo 1)) (metricRm04 g)) x
+      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv (swapFirstTwo 1)) (metricRm04 g)) x
         (Fin.cons (b c) (Fin.cons (b c) v)) =
       ∑ a, metricScalarAt g x / 2 * ((if a = c then 1 else 0) - 1) := by
     intro c
     rw [metricTraceFirstTwoField_apply_basis g _ x b _ hinv, sum_identityInvMetric_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
+    rw [Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply,
       show (fun i => (Fin.cons (b a) (Fin.cons (b a) (Fin.cons (b c) (Fin.cons (b c) v))) :
-          Fin (1 + 2 + 1) → TangentSpace I x) (frontExtendEquiv (swapFirstTwo 1) i)) =
+          Fin (1 + 2 + 1) → TangentSpace I x) (TensorNabla.Naturality.frontExtendEquiv (swapFirstTwo 1) i)) =
         Fin.cons (b a) (Fin.cons (b c) (Fin.cons (b a) (Fin.cons (b c) v))) from
           cons_comp_frontExtend_swapFirstTwo (b a) (b a) (b c) (Fin.cons (b c) v)]
     have hv4 : (Fin.cons (b a) (Fin.cons (b c) (Fin.cons (b a) (Fin.cons (b c) v))) :

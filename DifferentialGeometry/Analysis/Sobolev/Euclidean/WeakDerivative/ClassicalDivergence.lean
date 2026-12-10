@@ -105,7 +105,6 @@ open Set Filter MeasureTheory
 open scoped Topology ContDiff
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)

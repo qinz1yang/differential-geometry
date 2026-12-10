@@ -13,18 +13,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -101,7 +100,7 @@ theorem circleAdapted_gram_lower_local
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs,
       abs_of_pos (by norm_num), mul_one]
   have hy1 : dist ystar (sp.toFun x) = t :=
-    (DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd
+    (DifferentialGeometry.Topology.MetricSpace.WithLp.dist_toLp_eq_dist_of_same_snd
       ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
@@ -137,7 +136,7 @@ theorem circleAdapted_gram_lower_local
   have hfin : riemannianEDist 𝓘(ℝ, E3) x z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top gR hnR x z hfin
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top gR hnR x z hfin
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x z).toReal = dist x z := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   rw [hdlen] at hlen

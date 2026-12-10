@@ -52,7 +52,7 @@ theorem exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
   have hB : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (r + 1) (fun q => β (F q)) :=
     hβ.contMDiff.comp hF
   obtain ⟨K, Φ, hK, hKN, -, -, hid, himg, hbimg⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_Cn hr hΨ hB htrans htransb
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_regularSublevel_Cn hr hΨ hB htrans htransb
       hS hWS hN hSN
   refine ⟨K, Φ 0 1, hK, hKN, hid 0 1, ?_, ?_⟩
   · have hpre : {x | φ (F (1, x)) = 0 ∧ 0 ≤ β (F (1, x))} =

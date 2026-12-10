@@ -12,10 +12,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section InnerProduct
 
@@ -33,8 +33,8 @@ private theorem tendsto_normalized_gradient_of_eventual_support
 
 end InnerProduct
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -74,7 +74,7 @@ theorem exists_minimizing_exp_velocity_of_metric_speed
       expMapIntrinsic g hEnorm p v = η h ∧
       Real.sqrt (g.inner p v v) = dist p (η h) := by
     intro h
-    obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm p (η h) (by
+    obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm p (η h) (by
       rw [← IsRiemannianManifold.out (I := I)]
       exact edist_ne_top p (η h))
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
@@ -105,7 +105,7 @@ theorem exists_minimizing_exp_velocity_of_metric_speed
     calc
       Real.sqrt (g.inner p (W h) (W h)) = h⁻¹ * dist p (η h) := by
         dsimp only [W]
-        rw [sqrt_gInner_smul_self g p (inv_nonneg.mpr hh.le), hξlen h]
+        rw [Exponential.sqrt_gInner_smul_self g p (inv_nonneg.mpr hh.le), hξlen h]
       _ = dist p (η h) / h := by rw [div_eq_mul_inv, mul_comm]
       _ ≤ (Real.sqrt (g.inner p G G))⁻¹ + ε := hs
   have hsmul : ∀ (a : ℝ), 0 ≤ a → ∀ v : TangentSpace I p, D (a • v) = a * D v := by
@@ -161,8 +161,8 @@ theorem hasMFDerivWithinAt_of_calibration_and_metric_speed
     (show TangentSpace I (η 0) from v)
   have he : HasMFDerivAt 𝓘(ℝ, E) I e (0 : E) (ContinuousLinearMap.id ℝ E) := by
     have hd : HasMFDerivAt 𝓘(ℝ, E) I e (0 : E) (mfderiv 𝓘(ℝ, E) I e (0 : E)) :=
-      ((intrinsicFiber_smooth g hEnorm (η 0)).mdifferentiableAt (by simp)).hasMFDerivAt
-    rwa [mfderiv_expMapIntrinsic_at_zero g hEnorm (η 0)] at hd
+      ((Exponential.Intrinsic.intrinsicFiber_smooth g hEnorm (η 0)).mdifferentiableAt (by simp)).hasMFDerivAt
+    rwa [Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero g hEnorm (η 0)] at hd
   have he' : HasMFDerivAt 𝓘(ℝ, E) I e (ξ 0 : E) (ContinuousLinearMap.id ℝ E) := by
     rw [hξ0]
     exact he
@@ -196,4 +196,4 @@ theorem hasMFDerivWithinAt_normalized_intrinsicGeneralizedGradient
   exact hasMFDerivWithinAt_of_calibration_and_metric_speed g hEnorm F hconc η _
     hspec.1 hspec.2 hG hlevel hspeed
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 theorem exists_real_linearIsometryEquiv_of_finrank_eq_one
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -32,4 +32,4 @@ theorem exists_real_linearIsometryEquiv_of_finrank_eq_one
           Finset.sum_empty, add_zero, Real.sqrt_sq_eq_abs] }
   exact ⟨b.repr.trans q⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

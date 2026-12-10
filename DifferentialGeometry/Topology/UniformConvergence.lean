@@ -210,9 +210,9 @@ theorem exists_isCompact_eventually_range_subset
 
 end TendstoUniformly
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology
 
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_tendstoUniformlyOn_of_dist_le_dist
     {J X F Y : Type*} [PseudoMetricSpace F] [CompleteSpace F] [PseudoMetricSpace Y]
@@ -256,7 +256,7 @@ theorem exists_tendstoUniformlyOn_left_endpoint_of_time_modulus
   filter_upwards [hmem] with st hst x hx
   simpa only [Real.dist_eq] using hbound st.1 hst.1 st.2 hst.2 x hx
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology
 
 namespace TendstoUniformlyOn
 

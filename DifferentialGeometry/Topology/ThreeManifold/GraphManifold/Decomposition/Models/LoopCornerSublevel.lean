@@ -7,8 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -16,7 +15,7 @@ theorem loopCircleSection_height (z : loopCircleBase) :
     cliffordHeight (loopCircleSection z) = 1-2*‖z.val‖^2 := by
   have he := loopCircleProjection_val ⟨loopCircleSection z,loopCircleSection_domain z⟩
   rw [loopCircleSection_projection] at he
-  rw [he,modelPlaneComplex.symm.norm_map,norm_sphereSecond_sq_eq]
+  rw [he,SolidTorus.modelPlaneComplex.symm.norm_map,norm_sphereSecond_sq_eq]
   ring
 
 theorem loopCircleRounded_family {z : loopCircleBase} (hz : loopCircleBaseRounding z ≤ 0) :

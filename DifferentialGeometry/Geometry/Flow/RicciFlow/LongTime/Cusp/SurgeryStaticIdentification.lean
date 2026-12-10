@@ -17,7 +17,7 @@ universe u v w
 
 section Window
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 def windowEmbed (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
@@ -39,7 +39,7 @@ variable (T : ObservationTower P g) (N : ℕ)
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
 
 theorem carrierHomeo_comp_isLocalDiffeomorph {X : Type v} [TopologicalSpace X]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {A B : OrientedThreeStage.{u}} (h : A = B)
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B)
     (f : X → A.Carrier) (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x => carrierHomeo h (f x)) := by
   subst h
@@ -90,7 +90,7 @@ end Window
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem exists_static_identification (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)

@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -126,7 +126,7 @@ theorem lam_mul_gradSq (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → 
     rw [hi] at h
     rw [h]
     ring
-  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex, hGG, ← ha, ← hb]
+  rw [DifferentialGeometry.Analysis.Elliptic.Euclidean.norm_sq_clm_complex, hGG, ← ha, ← hb]
   ring
 
 omit [FiniteDimensional ℝ E] [T2Space M] in

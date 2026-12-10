@@ -51,7 +51,7 @@ theorem exists_finite_representative_net_with_common_length
 
 open scoped NNReal
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem eventually_pointedBallApprox_tangent_of_local_radial_control
     {X : Type*} [m : MetricSpace X] (q : X) [HasAnglesAt q]
@@ -205,7 +205,6 @@ theorem eventually_pointedBallApprox_tangent_of_local_radial_control
     rw [hd]
     exact hmatrix a b
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem eventually_pointedBallApprox_tangent_of_intrinsic_8_buffer
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -217,7 +216,7 @@ theorem eventually_pointedBallApprox_tangent_of_intrinsic_8_buffer
     (hlocal : ∀ z : ball p (8 * R), ∃ Ω : Set (ball p (8 * R)),
       @IsOpen (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)).toUniformSpace.toTopologicalSpace Ω ∧
-      @fourPointComparison (ball p (8 * R))
+      @DifferentialGeometry.Geometry.Comparison.fourPointComparison (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)) 1 Ω ∧ z ∈ Ω) :
     letI : HasAnglesAt q := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
       (by positivity : 0 < 8 * R) (by norm_num : (0 : ℝ) ≤ 1) hlocal
@@ -257,7 +256,7 @@ theorem eventually_pointedBallApprox_tangent_of_intrinsic_8_buffer
       r ≤ σ.length → r ≤ τ.length → r ≤ A →
       dist (σ.path r) (τ.path r) ≤ Real.sinh 1 * r * dist σ.direction τ.direction := by
     intro σ τ r hr hσ hτ hrA
-    exact dist_same_radius_le_mul_dist_direction_of_intrinsic_8_buffer hcurves p hR hq hlocal
+    exact DifferentialGeometry.Geometry.Comparison.dist_same_radius_le_mul_dist_direction_of_intrinsic_8_buffer hcurves p hR hq hlocal
       σ τ hr hσ hτ (hrA.trans (min_le_left _ _)) (hrA.trans (min_le_right _ _))
   exact eventually_pointedBallApprox_tangent_of_local_radial_control q hA
     (Real.sinh_nonneg_iff.mpr (by norm_num)) hreach hradial hε hεB
@@ -272,7 +271,7 @@ theorem pointedGHConverges_tangent_of_intrinsic_8_buffer
     (hlocal : ∀ z : ball p (8 * R), ∃ Ω : Set (ball p (8 * R)),
       @IsOpen (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)).toUniformSpace.toTopologicalSpace Ω ∧
-      @fourPointComparison (ball p (8 * R))
+      @DifferentialGeometry.Geometry.Comparison.fourPointComparison (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)) 1 Ω ∧ z ∈ Ω)
     (t : ℕ → ℝ) (ht : ∀ n, 0 < t n) (hzero : Tendsto t atTop (𝓝 0)) :
     letI : HasAnglesAt q := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
@@ -305,13 +304,13 @@ theorem tangent_geometry_of_intrinsic_8_buffer
     (hlocal : ∀ z : ball p (8 * R), ∃ Ω : Set (ball p (8 * R)),
       @IsOpen (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)).toUniformSpace.toTopologicalSpace Ω ∧
-      @fourPointComparison (ball p (8 * R))
+      @DifferentialGeometry.Geometry.Comparison.fourPointComparison (ball p (8 * R))
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)) 1 Ω ∧ z ∈ Ω) :
     letI : HasAnglesAt q := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
       (by positivity : 0 < 8 * R) (by norm_num : (0 : ℝ) ≤ 1) hlocal
       (by change dist q p < 8 * R; linarith)
     CompactSpace (SpaceOfDirections q) →
-      fourPointComparison 0 (univ : Set (TangentCone q)) ∧
+      DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set (TangentCone q)) ∧
       ∀ a b : TangentCone q, ∃ f : Icc (0 : ℝ) 1 → TangentCone q,
         Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (f s) (f t) = dist a b * dist s t := by
@@ -327,7 +326,7 @@ theorem tangent_geometry_of_intrinsic_8_buffer
     t ht hzero hcompact
   have hq8 : q ∈ ball p (8 * R) := by change dist q p < 8 * R; linarith
   obtain ⟨Ω, hΩ, hcomp, hqΩ⟩ :=
-    (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
+    (DifferentialGeometry.Geometry.Comparison.exists_local_fourPointComparison_intrinsicBall_iff hcurves p
       (by positivity : 0 < 8 * R) ⟨q, hq8⟩).mp (hlocal ⟨q, hq8⟩)
   constructor
   · apply @PointedGHConverges.fourPointComparison_zero_of_eventual_comparison
@@ -336,7 +335,7 @@ theorem tangent_geometry_of_intrinsic_8_buffer
       (fun _ => q) EuclideanCone.tip (fun n => 1 * (t n) ^ 2) hconv (fun n => by positivity)
       (by simpa using hzero.pow 2)
     intro B hB
-    exact eventually_fourPointComparison_rescale_of_local
+    exact DifferentialGeometry.Geometry.Comparison.eventually_fourPointComparison_rescale_of_local
       (by norm_num : (0 : ℝ) ≤ 1) hΩ hcomp hqΩ t ht hzero B hB
   · intro a b
     apply @PointedGHConverges.exists_metric_segment_of_source_curves

@@ -29,7 +29,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -42,26 +42,26 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointDensityConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointDensityConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointDensityConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointDensityConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointDensityConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointDensityConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-theorem HalfLineMetricConvergenceData.tendstoLocallyUniformly_poleEndpoint_redDensity
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.tendstoLocallyUniformly_poleEndpoint_redDensity
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (p : F.M) (t : ℝ) (ell : P.M → ℝ) (hell : Continuous ell)
     (hconv : TendstoLocallyUniformly
       (fun k y => redLength ((U).term (phi (co.φ k))).S 0 p
@@ -89,7 +89,7 @@ theorem HalfLineMetricConvergenceData.tendstoLocallyUniformly_poleEndpoint_redDe
   simpa only [f, redDensity, Function.comp_def] using
     hpair.mono_right (nhds_le_uniformity (f (ell x)))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -101,10 +101,10 @@ noncomputable section
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff _root_.Manifold ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -116,13 +116,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance AncientReducedDensityTails.tailTopology : TopologicalSpace F.M := F.topology
-local instance AncientReducedDensityTails.tailCharted : ChartedSpace H F.M := F.charted
-local instance AncientReducedDensityTails.tailSmooth : IsManifold I ∞ F.M := F.smooth
-local instance AncientReducedDensityTails.tailT2 : T2Space F.M := F.t2
-local instance AncientReducedDensityTails.tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.tailTopology : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.tailCharted : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.tailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.tailT2 : T2Space F.M := F.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -143,11 +143,11 @@ theorem ancient_redDensity_tail_le_of_redLength_le
           ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) N) := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
   let g := F.S.metric (-tau)
-  have htime : -tau ∈ ancientTimeInterval.carrier := by
+  have htime : -tau ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     change -tau ≤ 0
     exact neg_nonpos.mpr htau.le
   have hcomplete : RiemannianMetricComplete (I := I) g := ⟨hF.complete (-tau) htime⟩
@@ -158,7 +158,7 @@ theorem ancient_redDensity_tail_le_of_redLength_le
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric (-tau)) x).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-tau) htime x n c a b
   have hdecay : 0 < (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau := by
     positivity
@@ -193,9 +193,9 @@ section
 noncomputable section
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff _root_.Manifold ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -209,30 +209,30 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 local instance uniformTailTopology
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
 local instance uniformTailCharted
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
 local instance uniformTailSmooth
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
 local instance uniformTailT2
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : T2Space F.M := F.t2
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : T2Space F.M := F.t2
 local instance uniformTailSigma
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance uniformTailMeasurable
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     MeasurableSpace F.M := borel F.M
 private local instance uniformTailBorel
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     BorelSpace F.M := ⟨rfl⟩
 
 theorem exists_uniform_ancient_redDensity_tail_bound
     {a b B : ℝ} (ha : 0 < a) (hab : a ≤ b)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+    ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
       (∫⁻ x in {x : F.M | (N : ℝ) ≤
@@ -292,8 +292,8 @@ section
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff _root_.Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -306,32 +306,32 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance AncientReducedDensityTails.closedBallTailTopology
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.closedBallTailTopology
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-local instance AncientReducedDensityTails.closedBallTailCharted
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.closedBallTailCharted
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-local instance AncientReducedDensityTails.closedBallTailSmooth
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.closedBallTailSmooth
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-local instance AncientReducedDensityTails.closedBallTailT2
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.closedBallTailT2
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     T2Space F.M := F.t2
-local instance AncientReducedDensityTails.closedBallTailSigma
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedMassConvergence.closedBallTailSigma
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance closedBallTailMeasurable
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     MeasurableSpace F.M := borel F.M
 private local instance closedBallTailBorel
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     BorelSpace F.M := ⟨rfl⟩
 
 theorem exists_uniform_ancient_redDensity_closedBall_compl_bound
     {a b B : ℝ} (ha : 0 < a) (hab : a ≤ b)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+    ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
       (∫⁻ x in (riemannianClosedBallOf (I := I) (F.S.metric (-tau)) q (N : ℝ))ᶜ,
@@ -375,9 +375,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 open CanonicalNeighborhood
-open DifferentialGeometry.Analysis.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -389,7 +389,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
@@ -414,7 +414,7 @@ omit F in
 theorem exists_uniform_ancient_redVolume_bound
     {a b B : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∃ C : ℝ≥0∞, C < ⊤ ∧
-      ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+      ∀ (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
         ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
         ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b →
           redLength F.S 0 p q tau ≤ B → redVolume F.S 0 p tau ≤ C := by
@@ -483,8 +483,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -493,7 +493,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
@@ -547,11 +547,11 @@ theorem exists_uniform_poleEndpoint_redDensity_ball_tail
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -562,11 +562,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 local instance endpointSourceTailTopology : TopologicalSpace F.M := F.topology
 local instance endpointSourceTailCharted : ChartedSpace H F.M := F.charted
@@ -576,17 +576,17 @@ local instance endpointSourceTailT2 : T2Space F.M := F.t2
 private local instance endpointSourceTailMeasurable : MeasurableSpace F.M := borel F.M
 private local instance endpointSourceTailBorel : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-theorem HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -607,17 +607,17 @@ theorem HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
   rw [hcenter]
   exact htail (phi (co.φ k))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -628,23 +628,23 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointMassConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointMassConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointMassConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
-local instance PoleEndpointMassConvergence.instT2SpaceM_2 : T2Space F.M := F.t2
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointMassConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointMassConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointMassConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointSelectedMassConvergence.PoleEndpointMassConvergence.instT2SpaceM_2 : T2Space F.M := F.t2
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -652,16 +652,16 @@ private local instance : BorelSpace P.M := ⟨rfl⟩
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
     {t : ℝ} (ht : t ≤ 0)
-    (hcomplete : MetricComplete (I := I)
-      ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)))
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ P with metric := co.gInf t } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)))
     (densityLim : P.M → ℝ)
     (hDensityLim : Continuous densityLim)
     (hconv : TendstoLocallyUniformly
@@ -674,7 +674,7 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
           ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨s, _, x, hx⟩ := (hancient 0).notFlat
-    exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (((U).term 0).S.metric s) x (by norm_num : 0 < 4)
       (((U).term 0).S.rm04 s x) hx⟩
   have hlag : 0 < 1 - t := sub_pos.mpr (ht.trans_lt zero_lt_one)
@@ -701,29 +701,29 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
       simp only [zero_sub, neg_sub]
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift, htime]
     rfl
-  have hmain := HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
+  have hmain := Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
     Phi co ht hcomplete P.basepoint
     (fun k y => redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t))
     densityLim hDensity hDensityLim hconv hC
     (fun k => (hmass (phi (co.φ k))).le.trans
       (hbound ((U).term (phi (co.φ k))) (hancient (phi (co.φ k)))
         p (q (phi (co.φ k))) ⟨le_rfl, le_rfl⟩ (hcost (phi (co.φ k)))))
-    (fun ε hε => HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
+    (fun ε hε => Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
       F hcar hreg b hbmem tau q hsigma Phi co kappa hancient p hbase ht hε)
   refine ⟨hmain.1.trans_lt hC, ?_⟩
   exact hmain.2.congr' (Eventually.of_forall fun k => hmass (phi (co.φ k)))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -734,11 +734,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 local instance PoleEndpointSelectedMassConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance PoleEndpointSelectedMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
@@ -748,9 +748,9 @@ local instance PoleEndpointSelectedMassConvergence.instT2SpaceM_2 : T2Space F.M 
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -758,10 +758,10 @@ private local instance : BorelSpace P.M := ⟨rfl⟩
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume_of_redLength
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume_of_redLength
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -771,8 +771,8 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume_of_redLengt
         redLength ((U).term (phi (co.φ (psi k)))).S 0 p
           (Phi.map (co.φ (psi k)) z.1) z.2) ell atTop)
     {t : ℝ} (ht : t ≤ 0)
-    (hcomplete : MetricComplete (I := I)
-      ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I))) :
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ P with metric := co.gInf t } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I))) :
     let lag : Ici (1 : ℝ) := ⟨1 - t, by change 1 ≤ 1 - t; linarith⟩
     (∫⁻ y, ENNReal.ofReal (Real.exp (-ell (y, lag) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
@@ -792,21 +792,21 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume_of_redLengt
   have hcost : TendstoLocallyUniformly
       (fun k y => redLength ((U).term (phi (co'.φ k))).S 0 p
         (Phi.map (co'.φ k) y) (1 - t)) (fun y => ell (y, lag)) atTop := by
-    simpa only [Function.comp_def, co', HalfLineMetricConvergenceData.compSubseq, lag]
+    simpa only [Function.comp_def, co', Compactness.Fields.Open.HalfLineMetricConvergenceData.compSubseq, lag]
       using hconv.comp (fun y : P.M => (y, lag)) hslice
-  have hdensity := HalfLineMetricConvergenceData.tendstoLocallyUniformly_poleEndpoint_redDensity
+  have hdensity := Compactness.Fields.Open.HalfLineMetricConvergenceData.tendstoLocallyUniformly_poleEndpoint_redDensity
     F hcar hreg b hbmem tau q hsigma Phi co' p t (fun y => ell (y, lag)) hell hcost
   have hcontinuous : Continuous (fun y : P.M => Real.exp (-ell (y, lag) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) :=
     Real.continuous_exp.comp ((hell.neg.sub continuous_const).sub continuous_const)
-  have hmain := HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
+  have hmain := Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
     F hcar hreg b hbmem tau q hsigma Phi co' kappa hancient p hbase ht hcomplete
     (fun y => Real.exp (-ell (y, lag) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) hcontinuous hdensity
-  simpa only [co', HalfLineMetricConvergenceData.compSubseq, Function.comp_apply, lag] using hmain
+  simpa only [co', Compactness.Fields.Open.HalfLineMetricConvergenceData.compSubseq, Function.comp_apply, lag] using hmain
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end

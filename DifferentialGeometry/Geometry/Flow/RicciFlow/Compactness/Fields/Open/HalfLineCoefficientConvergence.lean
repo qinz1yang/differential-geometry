@@ -37,32 +37,30 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_zero
-    (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
+theorem tendstoUniformlyOn_chart_coefficients_at_zero
+    (Phi : Foundations.PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
     (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
@@ -73,17 +71,17 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_z
     TendstoUniformlyOn
       (fun n y (ijk : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E) ×
           Fin (Module.finrank ℝ E)) =>
-        (chartGramOnE (co.gInf (tau n)) α ijk.1 ijk.2.1 y,
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf (tau n)) α ijk.1 ijk.2.1 y,
           chartRicciTensor (co.gInf (tau n)) α ijk.1 ijk.2.1 y,
-          chartChristoffel (co.gInf (tau n)) α ijk.1 ijk.2.1 ijk.2.2 y))
+          ChartBridge.Christoffel.chartChristoffel (co.gInf (tau n)) α ijk.1 ijk.2.1 ijk.2.2 y))
       (fun y (ijk : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E) ×
           Fin (Module.finrank ℝ E)) =>
-        (chartGramOnE (co.gInf 0) α ijk.1 ijk.2.1 y,
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf 0) α ijk.1 ijk.2.1 y,
           chartRicciTensor (co.gInf 0) α ijk.1 ijk.2.1 y,
-          chartChristoffel (co.gInf 0) α ijk.1 ijk.2.1 ijk.2.2 y))
+          ChartBridge.Christoffel.chartChristoffel (co.gInf 0) α ijk.1 ijk.2.1 ijk.2.2 y))
       atTop K := by
   classical
-  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
   have hS : IsSolutionOn S (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
@@ -93,27 +91,27 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_z
   have hmet := solution_metricCLMSection_contMDiffOn_closed S hS
     (sub_lt_self a zero_lt_one) ha hslab hreg
   have hgram (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (co.gInf z.1) α i j z.2)
+      (fun z : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf z.1) α i j z.2)
       (Icc a 0 ×ˢ interior (extChartAt I α).target) :=
-    chartGramOnE_contDiffOn_of_contMDiffOn co.gInf hmet α i j
-  have hwithin : chartGramFamilySmoothWithinOn co.gInf α (Icc a 0) := by
+    DifferentialGeometry.Geometry.Metric.Family.Regularity.chartGramOnE_contDiffOn_of_contMDiffOn co.gInf hmet α i j
+  have hwithin : DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn co.gInf α (Icc a 0) := by
     intro i j t y ht hy
     exact hgram i j (t, y) ⟨ht, hy⟩
   let V : ℝ × E → (Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E) ×
       Fin (Module.finrank ℝ E) → ℝ × ℝ × ℝ) := fun z ijk =>
-    (chartGramOnE (co.gInf z.1) α ijk.1 ijk.2.1 z.2,
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf z.1) α ijk.1 ijk.2.1 z.2,
       chartRicciTensor (co.gInf z.1) α ijk.1 ijk.2.1 z.2,
-      chartChristoffel (co.gInf z.1) α ijk.1 ijk.2.1 ijk.2.2 z.2)
+      ChartBridge.Christoffel.chartChristoffel (co.gInf z.1) α ijk.1 ijk.2.1 ijk.2.2 z.2)
   have hV : ContinuousOn V (Icc a 0 ×ˢ interior (extChartAt I α).target) := by
     apply continuousOn_pi.mpr
     intro ijk
     apply (hgram ijk.1 ijk.2.1).continuousOn.prodMk
     apply ContinuousOn.prodMk
     · intro z hz
-      exact (chartRicciTensor_contDiffWithinAt co.gInf α hwithin
+      exact (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartRicciTensor_contDiffWithinAt co.gInf α hwithin
         ijk.1 ijk.2.1 hz.1 hz.2).continuousWithinAt
     · intro z hz
-      exact (chartChristoffel_contDiffWithinAt co.gInf α hwithin
+      exact (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_contDiffWithinAt co.gInf α hwithin
         ijk.1 ijk.2.1 ijk.2.2 hz.1 hz.2).continuousWithinAt
   have hKi : K ⊆ interior (extChartAt I α).target := by
     rwa [(isOpen_extChartAt_target (I := I) α).interior_eq]
@@ -133,4 +131,4 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_z
   rw [dist_comm]
   exact hsmall'
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData

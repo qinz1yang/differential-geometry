@@ -9,10 +9,10 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -120,7 +120,7 @@ theorem uniform_diffQuot_bound
     (h_testFunction_sq_bound :
       ∀ (k : Fin d),
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure Eucl) ≤
           8 * N^2 *
             ∫ x in tsupport η,
@@ -160,10 +160,10 @@ theorem uniform_diffQuot_bound
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u_g x
             ∂(volume : Measure Eucl)| +
         |∫ x in (Set.univ : Set Eucl), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x| +
         |∫ x in (Set.univ : Set Eucl), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure Eucl)|) :
     ∃ MBound : Fin d → Fin d → ℝ,
       (∀ i k, 0 ≤ MBound i k) ∧
@@ -263,7 +263,7 @@ theorem uniform_diffQuot_bound
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := d) k h (g_g l)) 2
             (volume : Measure Eucl) :=
-        memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
+        CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
       have h_dq_l2_restrict :
           MemLp
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -299,7 +299,7 @@ theorem uniform_diffQuot_bound
         (μ := (volume : Measure Eucl).restrict Ω'')
         (fun l => DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := d) k h (g_g l)) h_sum_int i
-        ((memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
+        ((CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
       exact h_sumInt_le_S
     have h_concl :
         eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -342,7 +342,7 @@ theorem uniform_diffQuot_bound_quantitative
     (h_testFunction_sq_bound :
       ∀ (k : Fin d),
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure Eucl) ≤
           8 * N^2 *
             ∫ x in tsupport η,
@@ -382,10 +382,10 @@ theorem uniform_diffQuot_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u_g x
             ∂(volume : Measure Eucl)| +
         |∫ x in (Set.univ : Set Eucl), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x| +
         |∫ x in (Set.univ : Set Eucl), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure Eucl)|) :
     ∀ ⦃i k : Fin d⦄ ⦃h : ℝ⦄,
       0 < |h| → |h| ≤ R₀ →
@@ -478,7 +478,7 @@ theorem uniform_diffQuot_bound_quantitative
           (DifferentialGeometry.Analysis.Sobolev.diffQuot
             (d := d) k h (g_g l)) 2
           (volume : Measure Eucl) :=
-      memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
+      CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
     have h_dq_l2_restrict :
         MemLp
           (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -514,8 +514,8 @@ theorem uniform_diffQuot_bound_quantitative
       (μ := (volume : Measure Eucl).restrict Ω'')
       (fun l => DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := d) k h (g_g l)) h_sum_int i
-      ((memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
+      ((CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
     exact h_sumInt_le_S
   exact eLpNorm_two_le_ofReal_sqrt hS_nn h_per_i_sq
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity

@@ -21,13 +21,11 @@ import all Mathlib.Topology.Metrizable.Basic
 public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -35,9 +33,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,14 +55,14 @@ theorem iterL_pair_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
         ((Φ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t, t ∈ K → ∀ U : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 s
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
           (oneMinusConnLapSmoothIter (I := I) g 0 s n U).toFun
-          (operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
-            (covGrad (I := I) (M := M) g 0 s U)).toFun| ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 s U)).toFun| ≤
         C * ((∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 s j U‖) *
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s j U‖) *
           (∑ j ∈ Finset.range (n + 2),
-            ‖iteratedCovGrad (I := I) g 0 s j U‖)) := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s j U‖)) := by
   obtain ⟨CG, hCG_nn, hCG⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le (I := I) (M := M) g (s + 1) s Φ hK hKS hjoint
   exact iterL_pair_jet_of (I := I) (M := M) g s n Φ K CG hCG_nn hCG
@@ -76,13 +74,13 @@ theorem iterL_smul_uniform (g : SmoothRiemannianMetric I M) (n : ℕ)
       (fun p : M × ℝ => (zeta p.2 : M → ℝ) p.1)
       ((Set.univ : Set M) ×ˢ S)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t, t ∈ K → ∀ U : SmoothCcTensor g 0 0,
-      |tensorL2Inner (I := I) (M := M) g 0 0
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 0
           (oneMinusConnLapSmoothIter (I := I) g 0 0 n U).toFun
           (scalarSmul (I := I) (M := M) g 0 0 (zeta t) U).toFun| ≤
         C * ((∑ j ∈ Finset.range (n + 2),
-            ‖iteratedCovGrad (I := I) g 0 0 j U‖) *
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 0 j U‖) *
           (∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 0 j U‖)) := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 0 j U‖)) := by
   classical
   obtain ⟨cY, hcY_nn, hcY⟩ :=
     smul_jet_uniform (I := I) (M := M) g zeta hK hKS hzeta
@@ -96,7 +94,7 @@ theorem iterL_smul_uniform (g : SmoothRiemannianMetric I M) (n : ℕ)
   intro p
   rw [one_mul]
   refine Finset.single_le_sum
-    (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 0 j U‖)
+    (f := fun j : ℕ => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 0 j U‖)
     (fun j _ => norm_nonneg _) ?_
   rw [Finset.mem_range]
   omega

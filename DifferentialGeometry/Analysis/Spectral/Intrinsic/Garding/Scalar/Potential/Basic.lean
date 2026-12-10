@@ -52,28 +52,24 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -88,7 +84,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev ScalarH1Core (q : SmoothRiemannianMetric I M) :=
-  TensorHs.finiteSupportSubmodule
+  Tensor.SobolevScale.TensorHs.finiteSupportSubmodule
     (I := I) (M := M) (g := q) (r := 0) (s := 0) 1
 
 noncomputable def scalarSmulLin
@@ -117,7 +113,7 @@ noncomputable def scalarPotSec
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
     ScalarH1Core (I := I) (M := M) q →ₗ[Real] SmoothCcTensor q 0 0 :=
   (scalarSmulLin (I := I) (M := M) q ζ).comp
-    (finiteReprLin (I := I) (M := M) q 0 0 1)
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.finiteReprLin (I := I) (M := M) q 0 0 1)
 
 omit [BoundarylessManifold I M] in
 theorem scalarPotSec_apply
@@ -125,12 +121,12 @@ theorem scalarPotSec_apply
     (v : ScalarH1Core (I := I) (M := M) q) (x : M) :
     (scalarPotSec (I := I) (M := M) q ζ v).toSection x =
       (ζ : M → Real) x •
-        (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x := by
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x := by
   rfl
 
 noncomputable def scalarPotCore
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
-    ScalarH1Core (I := I) (M := M) q →ₗ[Real] TensorL2 0 0 q :=
+    ScalarH1Core (I := I) (M := M) q →ₗ[Real] Integration.L2.Hilbert.TensorL2 0 0 q :=
   (SmoothCcTensor.toL2 (g := q) (r := 0) (s := 0)).toLinearMap.comp
     (scalarPotSec (I := I) (M := M) q ζ)
 
@@ -141,7 +137,7 @@ theorem scalarPotCore_apply
     scalarPotCore (I := I) (M := M) q ζ v =
       SmoothCcTensor.toL2
         (scalarSmul (I := I) (M := M) q 0 0 ζ
-          (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)) := by
+          (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)) := by
   rfl
 
 omit [CompactSpace M] in
@@ -182,7 +178,7 @@ private theorem scalarSmul_norm_le
       ‖scalarSmul (I := I) (M := M) q 0 0 ζ S‖ ^ 2 ≤
         (C * ‖S‖) ^ 2 := by
     simpa only [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun, tensorL2Inner, weighted, base, μ, mul_pow] using hint
+      tensorL2Norm_sq_toFun, Integration.L2.Pairing.tensorL2Inner, weighted, base, μ, mul_pow] using hint
   have hrhs : 0 ≤ C * ‖S‖ := mul_nonneg hC (norm_nonneg S)
   nlinarith [norm_nonneg
     (scalarSmul (I := I) (M := M) q 0 0 ζ S)]
@@ -191,13 +187,13 @@ omit [BoundarylessManifold I M] in
 private theorem finiteRepr_norm
     (q : SmoothRiemannianMetric I M)
     (v : ScalarH1Core (I := I) (M := M) q) :
-    ‖tensorHsSmoothRepr (I := I) (M := M) v.1 v.2‖ ≤ ‖v‖ := by
+    ‖Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2‖ ≤ ‖v‖ := by
   rw [← SmoothCcTensor.norm_toL2]
   rw [SmoothCcTensor.toL2_apply,
-    tensorHsSmoothRepr_toL2 (I := I) (M := M)
+    Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr_toL2 (I := I) (M := M)
       (show (0 : Real) ≤ 1 by norm_num) v.1 v.2,
-    tensorHsToL2_apply]
-  exact TensorHs.norm_toL2Fun_ofCompact_le (I := I) (M := M)
+    Tensor.SobolevScale.tensorHsToL2_apply]
+  exact Tensor.SobolevScale.TensorHs.norm_toL2Fun_ofCompact_le (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
     (show (0 : Real) ≤ 1 by norm_num) v.1
 
@@ -209,7 +205,7 @@ theorem scalarPotCore_norm
     ‖scalarPotCore (I := I) (M := M) q ζ v‖ ≤ C * ‖v‖ := by
   rw [scalarPotCore_apply, SmoothCcTensor.norm_toL2]
   calc
-    _ ≤ C * ‖tensorHsSmoothRepr (I := I) (M := M) v.1 v.2‖ :=
+    _ ≤ C * ‖Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2‖ :=
       scalarSmul_norm_le (I := I) (M := M) q ζ hC hζ _
     _ ≤ C * ‖v‖ :=
       mul_le_mul_of_nonneg_left (finiteRepr_norm (I := I) (M := M) q v) hC
@@ -230,7 +226,7 @@ private theorem exists_pot_bound
 
 noncomputable def scalarPotOp
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
-    TensorHs (I := I) (M := M) q 0 0 1 →L[Real] TensorL2 0 0 q :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1 →L[Real] Integration.L2.Hilbert.TensorL2 0 0 q :=
   (scalarPotCore (I := I) (M := M) q ζ).extendOfNorm
     (ScalarH1Core (I := I) (M := M) q).subtype
 
@@ -242,7 +238,7 @@ theorem scalarPotOp_apply_scalarH1Core
       scalarPotCore (I := I) (M := M) q ζ v := by
   obtain ⟨C, hC, hζ⟩ := exists_pot_bound (I := I) (M := M) ζ
   have hdense : DenseRange (ScalarH1Core (I := I) (M := M) q).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 1)).denseRange_val
   apply LinearMap.extendOfNorm_eq hdense
   refine ⟨C, ?_⟩
@@ -256,33 +252,33 @@ theorem scalarPotOp_norm
     {C : Real} (hC : 0 ≤ C) (hζ : ∀ x : M, |(ζ : M → Real) x| ≤ C) :
     ‖scalarPotOp (I := I) (M := M) q ζ‖ ≤ C := by
   have hdense : DenseRange (ScalarH1Core (I := I) (M := M) q).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 1)).denseRange_val
   apply LinearMap.opNorm_extendOfNorm_le hdense hC
   intro w
   simpa only [Submodule.coe_subtype, Submodule.norm_coe] using
     scalarPotCore_norm (I := I) (M := M) q ζ hC hζ w
 
-noncomputable def Basic.scalarL2ToH0
+noncomputable def Intrinsic.Garding.Scalar.Potential.scalarL2ToH0
     (q : SmoothRiemannianMetric I M) :
-    TensorL2 0 0 q →ₗᵢ[Real] TensorHs (I := I) (M := M) q 0 0 0 :=
-  (tensorHsZeroEquivL2 (I := I) (M := M)
+    Integration.L2.Hilbert.TensorL2 0 0 q →ₗᵢ[Real] Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0 :=
+  (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator
       (I := I) (M := M) q 0 0)).symm.toLinearIsometry
 
 noncomputable def scalarPotH0
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
-    TensorHs (I := I) (M := M) q 0 0 1 →L[Real]
-      TensorHs (I := I) (M := M) q 0 0 0 :=
-  (Basic.scalarL2ToH0 (I := I) (M := M) q).toContinuousLinearMap.comp
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1 →L[Real]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0 :=
+  (Intrinsic.Garding.Scalar.Potential.scalarL2ToH0 (I := I) (M := M) q).toContinuousLinearMap.comp
     (scalarPotOp (I := I) (M := M) q ζ)
 
 omit [BoundarylessManifold I M] in
 @[simp] theorem scalarPotH0_apply
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
-    (v : TensorHs (I := I) (M := M) q 0 0 1) :
+    (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1) :
     scalarPotH0 (I := I) (M := M) q ζ v =
-      (tensorHsZeroEquivL2 (I := I) (M := M)
+      (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
         (tensorResolventL2_isCompactOperator
           (I := I) (M := M) q 0 0)).symm
         (scalarPotOp (I := I) (M := M) q ζ v) := rfl
@@ -290,31 +286,31 @@ omit [BoundarylessManifold I M] in
 omit [BoundarylessManifold I M] in
 theorem scalarPotH0_inner_eq_smoothCore
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
-    (u : TensorHs (I := I) (M := M) q 0 0 1)
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1)
     (v : ScalarH1Core (I := I) (M := M) q) :
     inner Real
-        (tensorHsZeroEquivL2 (I := I) (M := M)
+        (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) q 0 0)
           (scalarPotH0 (I := I) (M := M) q ζ u))
-        (tensorHsToL2 (I := I) (M := M)
+        (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) q 0 0)
           (show (0 : Real) ≤ 1 by norm_num) v.1) =
       inner Real
-        (tensorHsToL2 (I := I) (M := M)
+        (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) q 0 0)
           (show (0 : Real) ≤ 1 by norm_num) u)
         (scalarPotCore (I := I) (M := M) q ζ v) := by
-  let J := tensorHsZeroEquivL2 (I := I) (M := M)
+  let J := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
-  let inc := tensorHsToL2 (I := I) (M := M)
+  let inc := Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
     (show (0 : Real) ≤ 1 by norm_num)
   have hdense :
       DenseRange (ScalarH1Core (I := I) (M := M) q).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 1)).denseRange_val
   change inner Real (J (scalarPotH0 (I := I) (M := M) q ζ u))
       (inc v.1) =
@@ -332,26 +328,26 @@ theorem scalarPotH0_inner_eq_smoothCore
         (inc v.1) =
       inner Real (inc w.1) (scalarPotCore (I := I) (M := M) q ζ v)
     rw [scalarPotOp_apply_scalarH1Core]
-    rw [← tensorHsSmoothRepr_toL2 (I := I) (M := M)
+    rw [← Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr_toL2 (I := I) (M := M)
         (show (0 : Real) ≤ 1 by norm_num) v.1 v.2,
-      ← tensorHsSmoothRepr_toL2 (I := I) (M := M)
+      ← Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr_toL2 (I := I) (M := M)
         (show (0 : Real) ≤ 1 by norm_num) w.1 w.2,
       scalarPotCore_apply, scalarPotCore_apply]
     change inner Real
         (SmoothCcTensor.toL2
           (scalarSmul (I := I) (M := M) q 0 0 ζ
-            (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2)))
+            (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) w.1 w.2)))
         (SmoothCcTensor.toL2
-          (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)) =
+          (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)) =
       inner Real
         (SmoothCcTensor.toL2
-          (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))
+          (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))
         (SmoothCcTensor.toL2
           (scalarSmul (I := I) (M := M) q 0 0 ζ
-            (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)))
+            (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2)))
     rw [SmoothCcTensor.inner_toL2, SmoothCcTensor.inner_toL2]
     rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
-    unfold tensorL2Inner
+    unfold Integration.L2.Pairing.tensorL2Inner
     apply integral_congr_ae
     filter_upwards with x
     rw [scalarSmul_toFun_apply, scalarSmul_toFun_apply,
@@ -364,7 +360,7 @@ theorem scalarPotH0_norm
     ‖scalarPotH0 (I := I) (M := M) q ζ‖ =
       ‖scalarPotOp (I := I) (M := M) q ζ‖ := by
   unfold scalarPotH0
-  exact (Basic.scalarL2ToH0 (I := I) (M := M) q).norm_toContinuousLinearMap_comp
+  exact (Intrinsic.Garding.Scalar.Potential.scalarL2ToH0 (I := I) (M := M) q).norm_toContinuousLinearMap_comp
 
 omit [BoundarylessManifold I M] in
 private theorem scalarPotCore_sub
@@ -379,11 +375,11 @@ private theorem scalarPotCore_sub
   apply ContMDiffSection.ext
   intro x
   change (ζ : M → Real) x •
-        (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x -
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x -
       (η : M → Real) x •
-        (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x =
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x =
     ((ζ : M → Real) x - (η : M → Real) x) •
-      (tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2).toSection x
   exact (sub_smul _ _ _).symm
 
 omit [BoundarylessManifold I M] in
@@ -408,7 +404,7 @@ theorem scalarPot_pair_norm
     ‖scalarPotOp (I := I) (M := M) q ζ -
         scalarPotOp (I := I) (M := M) q η‖ ≤ C := by
   have hdense : DenseRange (ScalarH1Core (I := I) (M := M) q).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 1)).denseRange_val
   apply (scalarPotOp (I := I) (M := M) q ζ -
     scalarPotOp (I := I) (M := M) q η).opNorm_le_bound hC
@@ -436,9 +432,9 @@ theorem scalarPotH0_pair
     scalarPotH0 (I := I) (M := M) q η).opNorm_le_bound hC
   intro u
   rw [sub_apply]
-  change ‖(Basic.scalarL2ToH0 (I := I) (M := M) q)
+  change ‖(Intrinsic.Garding.Scalar.Potential.scalarL2ToH0 (I := I) (M := M) q)
           (scalarPotOp (I := I) (M := M) q ζ u) -
-        (Basic.scalarL2ToH0 (I := I) (M := M) q)
+        (Intrinsic.Garding.Scalar.Potential.scalarL2ToH0 (I := I) (M := M) q)
           (scalarPotOp (I := I) (M := M) q η u)‖ ≤ C * ‖u‖
   rw [← map_sub, LinearIsometry.norm_map]
   change ‖(scalarPotOp (I := I) (M := M) q ζ -
@@ -455,9 +451,9 @@ private theorem smulHs_bound
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) (m : ℕ) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ U : SmoothCcTensor q 0 0,
-        ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real)
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real)
             (scalarSmul (I := I) (M := M) q 0 0 ζ U)‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real) U‖ := by
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real) U‖ := by
   let zeta : Real → C^∞⟮I, M; Real⟯ := fun _ => ζ
   have hzeta :
       ContMDiffOn (I.prod 𝓘(Real, Real)) 𝓘(Real, Real) ∞
@@ -474,8 +470,8 @@ private theorem smulHs_bound
 
 noncomputable def scalarPotHs
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) (m : ℕ) :
-    TensorHs (I := I) (M := M) q 0 0 (m : Real) →L[Real]
-      TensorHs (I := I) (M := M) q 0 0 (m : Real) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real) →L[Real]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real) :=
   ((ccToHsLin (I := I) (M := M) q 0 (m : Real)).comp
       (scalarSmulLin (I := I) (M := M) q ζ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) q 0 (m : Real))
@@ -484,8 +480,8 @@ theorem scalarPotHs_apply_ccTensorToHs
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) (m : ℕ)
     (U : SmoothCcTensor q 0 0) :
     scalarPotHs (I := I) (M := M) q ζ m
-        (ccTensorToHs (I := I) (M := M) q 0 (m : Real) U) =
-      ccTensorToHs (I := I) (M := M) q 0 (m : Real)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real) U) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real)
         (scalarSmul (I := I) (M := M) q 0 0 ζ U) := by
   obtain ⟨C, hC, hbound⟩ := smulHs_bound (I := I) (M := M) q ζ m
   have hdense : DenseRange
@@ -501,14 +497,14 @@ theorem scalarPotHs_apply_ccTensorToHs
   apply LinearMap.extendOfNorm_eq hdense
   refine ⟨C, ?_⟩
   intro W
-  change ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real)
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real)
       (scalarSmul (I := I) (M := M) q 0 0 ζ W)‖ ≤
-    C * ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real) W‖
+    C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real) W‖
   exact hbound W
 
 theorem scalarPotHs_app
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) (m : ℕ)
-    (U : TensorHs (I := I) (M := M) q 0 0 (m : Real)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real)) :
     scalarPotHs (I := I) (M := M) q ζ m U =
       appHs q 0 0 m (scalarCc (I := I) (M := M) q ζ) U := by
   have hdense : DenseRange
@@ -525,111 +521,111 @@ omit [BoundarylessManifold I M] in
 private theorem ccHs_inc
     (q : SmoothRiemannianMetric I M) {τ σ : Real} (hτσ : τ ≤ σ)
     (U : SmoothCcTensor q 0 0) :
-    tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0) hτσ
-        (ccTensorToHs (I := I) (M := M) q 0 σ U) =
-      ccTensorToHs (I := I) (M := M) q 0 τ U := by
-  apply TensorHs.ext
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0) hτσ
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 σ U) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 τ U := by
+  apply Tensor.SobolevScale.TensorHs.ext
   funext i
-  simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+  simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
 
 private theorem scalarPotH0_cc
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
     (U : SmoothCcTensor q 0 0) :
     scalarPotH0 (I := I) (M := M) q ζ
-        (ccTensorToHs (I := I) (M := M) q 0 1 U) =
-      ccTensorToHs (I := I) (M := M) q 0 0
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 1 U) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 0
         (scalarSmul (I := I) (M := M) q 0 0 ζ U) := by
   have hn1 : ((1 : ℕ) : Real) ≤ (1 : Real) := by norm_num
   have h0n : (0 : Real) ≤ ((1 : ℕ) : Real) := by norm_num
   have hdense : DenseRange (ScalarH1Core (I := I) (M := M) q).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 1)).denseRange_val
-  have hcompat (u : TensorHs (I := I) (M := M) q 0 0 1) :
+  have hcompat (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1) :
       scalarPotH0 (I := I) (M := M) q ζ u =
-        tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
           h0n
           (scalarPotHs (I := I) (M := M) q ζ 1
-            (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+            (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               hn1 u)) := by
     refine hdense.induction_on u (isClosed_eq ?_ ?_) ?_
     · exact (scalarPotH0 (I := I) (M := M) q ζ).continuous
     · exact
-        (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
           h0n).continuous.comp
             ((scalarPotHs (I := I) (M := M) q ζ 1).continuous.comp
-              (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+              (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
                 hn1).continuous)
     · intro v
       let S : SmoothCcTensor q 0 0 :=
-        tensorHsSmoothRepr (I := I) (M := M) v.1 v.2
+        Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v.1 v.2
       let W : SmoothCcTensor q 0 0 :=
         scalarSmul (I := I) (M := M) q 0 0 ζ S
       have hrepr :
-          ccTensorToHs (I := I) (M := M) q 0 1 S = v.1 := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 1 S = v.1 := by
         simpa only [ccToHsLin_apply, S] using
           ccToHsLin_repr (I := I) (M := M) q 0
             (show (0 : Real) ≤ 1 by norm_num) v.1 v.2
       have hreprn :
-          tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               hn1 v.1 =
-            ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) S := by
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) S := by
         rw [← hrepr]
         exact ccHs_inc (I := I) (M := M) q hn1 S
       calc
         scalarPotH0 (I := I) (M := M) q ζ v.1 =
-            (tensorHsZeroEquivL2 (I := I) (M := M)
+            (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) q 0 0)).symm
               (SmoothCcTensor.toL2 W) := by
           rw [scalarPotH0_apply, scalarPotOp_apply_scalarH1Core, scalarPotCore_apply]
-        _ = ccTensorToHs (I := I) (M := M) q 0 0 W := by
-          apply TensorHs.ext
+        _ = TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 0 W := by
+          apply Tensor.SobolevScale.TensorHs.ext
           funext i
-          rw [tensorHsZeroEquivL2_symm_coeff, ccTensorToHs_coeff]
-        _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+          rw [Tensor.SobolevScale.tensorHsZeroEquivL2_symm_coeff, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
+        _ = Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               h0n
-              (ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) W) :=
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) W) :=
           (ccHs_inc (I := I) (M := M) q
             h0n W).symm
-        _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        _ = Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               h0n
               (scalarPotHs (I := I) (M := M) q ζ 1
-                (ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) S)) := by
+                (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) S)) := by
           rw [scalarPotHs_apply_ccTensorToHs]
-        _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        _ = Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               h0n
               (scalarPotHs (I := I) (M := M) q ζ 1
-                (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+                (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
                   hn1 v.1)) := by
           rw [hreprn]
   calc
     scalarPotH0 (I := I) (M := M) q ζ
-        (ccTensorToHs (I := I) (M := M) q 0 1 U) =
-      tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 1 U) =
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
         h0n
         (scalarPotHs (I := I) (M := M) q ζ 1
-          (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
-            hn1 (ccTensorToHs (I := I) (M := M) q 0 1 U))) :=
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+            hn1 (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 1 U))) :=
       hcompat _
-    _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+    _ = Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
         h0n
-        (ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real)
           (scalarSmul (I := I) (M := M) q 0 0 ζ U)) := by
       rw [ccHs_inc (I := I) (M := M) q hn1,
         scalarPotHs_apply_ccTensorToHs]
-    _ = ccTensorToHs (I := I) (M := M) q 0 0
+    _ = TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 0
         (scalarSmul (I := I) (M := M) q 0 0 ζ U) :=
       ccHs_inc (I := I) (M := M) q h0n _
 
 theorem scalarPotHs_inc
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
     (m : ℕ) (hm : (1 : Real) ≤ (m : Real))
-    (u : TensorHs (I := I) (M := M) q 0 0 (m : Real)) :
-    tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real)) :
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
         (zero_le_one.trans hm)
         (scalarPotHs (I := I) (M := M) q ζ m u) =
       scalarPotH0 (I := I) (M := M) q ζ
-        (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
           hm u) := by
   have h0m : (0 : Real) ≤ (m : Real) := zero_le_one.trans hm
   have hdense : DenseRange
@@ -637,12 +633,12 @@ theorem scalarPotHs_inc
     ccToHsLin_dense (I := I) (M := M) q 0 h0m
   refine hdense.induction_on u (isClosed_eq ?_ ?_) ?_
   · exact
-      (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
         h0m).continuous.comp
           (scalarPotHs (I := I) (M := M) q ζ m).continuous
   · exact
       (scalarPotH0 (I := I) (M := M) q ζ).continuous.comp
-        (tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
           hm).continuous
   · intro U
     simp only [ccToHsLin_apply]
@@ -670,9 +666,9 @@ theorem scalarPotHs_uniform
   unfold scalarPotHs
   apply LinearMap.opNorm_extendOfNorm_le hdense hC
   intro U
-  change ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real)
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real)
       (scalarSmul (I := I) (M := M) q 0 0 (zeta t) U)‖ ≤
-    C * ‖ccTensorToHs (I := I) (M := M) q 0 (m : Real) U‖
+    C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : Real) U‖
   exact hbound t ht U
 
 end Spectral

@@ -29,18 +29,16 @@ section SpatialCapContact
 
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 open Set _root_.Metric Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
 
 
@@ -75,15 +73,14 @@ section SpatialFiniteCapFrontier
 
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 
@@ -98,7 +95,7 @@ theorem exists_cap_move_on_finite_spatial_neck_frontier
     (hy : (neck i).map (q, level i) = y)
     (cap : LocalCap S D epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :
@@ -146,14 +143,13 @@ section SpatialConnectedCapFrontier
 
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 
@@ -168,7 +164,7 @@ theorem exists_connected_cap_move_on_finite_spatial_neck_frontier
     (hy : (neck i).map (q, level i) = y)
     (cap : LocalCap S D epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :

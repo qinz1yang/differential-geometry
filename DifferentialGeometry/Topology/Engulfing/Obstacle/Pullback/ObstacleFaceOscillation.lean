@@ -24,7 +24,7 @@ theorem RelativeGeneralPositionApproximation.raw_image_oscillation
     {x y : EuclideanSpace ℝ (Fin n)}
     (hx : x ∈ convexHull ℝ (a.vertices '' (s : Set _)))
     (hy : y ∈ convexHull ℝ (a.vertices '' (s : Set _))) : dist x y < 5 * ε := by
-  have heq := interpolateVertices_image_face a.augmentation.joint
+  have heq := PiecewiseLinear.Approximation.interpolateVertices_image_face a.augmentation.joint
     a.augmentation.joint_finite a.vertices ⟨s, hs⟩
   obtain ⟨u, hu, rfl⟩ := heq.symm.subset hx
   obtain ⟨v, hv, rfl⟩ := heq.symm.subset hy

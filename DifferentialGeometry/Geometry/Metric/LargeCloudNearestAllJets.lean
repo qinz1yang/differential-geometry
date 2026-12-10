@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 def nearestAmbientExtension {H : Type*} [TopologicalSpace H] [Zero H]
@@ -169,4 +169,4 @@ theorem exists_uniform_large_cloud_nearest_all_jets
     (fun t ht => ((hg x).2.1 t (hsmallLarge ht)).2) hsheet hnear
   exact hjets j z hz
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

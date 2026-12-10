@@ -6,7 +6,7 @@ public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -20,7 +20,7 @@ theorem exists_closed_boundary_collar_diffeomorph
       let _ : Fact ((0 : ℝ) < ε) := ⟨hε⟩
       ∃ c : C(BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε, M),
         IsClosedEmbedding c ∧
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ c ∧
         (∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
         (∀ q, 0 < q.2.val → (𝓡∂ (n + 1)).IsInteriorPoint (c q)) ∧
@@ -29,7 +29,7 @@ theorem exists_closed_boundary_collar_diffeomorph
             ⟨{q | q.2.val < δ}, isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
           ∃ Y : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ Y ∧
             (Y : Set M) = c '' {q | q.2.val < δ} ∧
-            ∃ e : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+            ∃ e : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
                 (𝓡∂ (n + 1)) S Y ∞,
               ∀ q : S, (e q : M) = c q.val := by
   obtain ⟨V, hV, _, hpos, U, hKU, ε, hε, F, hF, hzero, hcurve, hi, _⟩ :=
@@ -38,10 +38,10 @@ theorem exists_closed_boundary_collar_diffeomorph
   let _ : Fact ((0 : ℝ) < ε) := ⟨hε⟩
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
-  let J := (HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
+  let J := (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
   let cfun : B × Icc (0 : ℝ) ε → M := fun q => F ((q.1 : M), (q.2 : ℝ))
   have hcs : ContMDiff J I ∞ cfun := hF.comp_contMDiff
-    ((boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
+    ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ε)))
     (fun q => ⟨hKU q.1.2, q.2.2⟩)
   let c : C(B × Icc (0 : ℝ) ε, M) := ⟨cfun, hcs.continuous⟩

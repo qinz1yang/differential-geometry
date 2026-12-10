@@ -8,25 +8,21 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
-namespace DifferentialGeometry.Analysis.Spectral
+namespace DifferentialGeometry.Analysis.Elliptic.LaplacianDifference
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,8 +40,8 @@ noncomputable def lapDiffCcLin
 
 noncomputable def lapDiffHs
     (q h : SmoothRiemannianMetric I M) (m : ℕ) :
-    TensorHs (I := I) (M := M) q 0 0 ((m : ℝ) + 2) →L[ℝ]
-      TensorHs (I := I) (M := M) q 0 0 (m : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((m : ℝ) + 2) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : ℝ) :=
   ((ccToHsLin (I := I) (M := M) q 0 (m : ℝ)).comp
       (lapDiffCcLin (I := I) (M := M) q h)).extendOfNorm
     (ccToHsLin (I := I) (M := M) q 0 ((m : ℝ) + 2))
@@ -54,11 +50,11 @@ theorem lapDiffHs_apply_ccTensorToHs
     (q h : SmoothRiemannianMetric I M) (m : ℕ)
     (U : SmoothCcTensor q 0 0) :
     lapDiffHs (I := I) (M := M) q h m
-        (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
-      ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
         (scalarLapDiffCc (I := I) q h U) := by
   classical
-  let J := tensorHsInclusion (I := I) (M := M)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0)
     (by norm_num : (m : ℝ) + ((1 : ℕ) : ℝ) ≤ (m : ℝ) + 2)
   let D₂ := iterCovGradHs (I := I) (M := M) q 0 2 m
@@ -67,37 +63,37 @@ theorem lapDiffHs_apply_ccTensorToHs
     (appHs q 2 0 m (scalarTraceCoeff (I := I) q h)).comp D₂ -
       (appHs q 1 0 m (connTraceCoeff (I := I) q h)).comp D₁
   have hstruct (W : SmoothCcTensor q 0 0) :
-      R (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
-        ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+      R (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
           (scalarLapDiffCc (I := I) q h W) := by
     have hD₂ :
         iterCovGradHs (I := I) (M := M) q 0 2 m
-            (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
-          ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
-            (iteratedCovGrad (I := I) q 0 0 2 W) := by
+            (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 W) := by
       exact iterCovGradHs_apply_ccTensorToHs (I := I) (M := M) q 0 2 m W
     have hJ :
-        J (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
-          ccTensorToHs (I := I) (M := M) q 0
+        J (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W) =
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
             ((m : ℝ) + ((1 : ℕ) : ℝ)) W := by
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       funext i
-      simp only [J, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+      simp only [J, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
     have hD₁ :
         iterCovGradHs (I := I) (M := M) q 0 1 m
-            (ccTensorToHs (I := I) (M := M) q 0
+            (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
               ((m : ℝ) + ((1 : ℕ) : ℝ)) W) =
-          ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
-            (iteratedCovGrad (I := I) q 0 0 1 W) := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 W) := by
       exact iterCovGradHs_apply_ccTensorToHs (I := I) (M := M) q 0 1 m W
-    let X := operatorFieldApply (I := I) q 2 0 (scalarTraceCoeff (I := I) q h)
-      (iteratedCovGrad (I := I) q 0 0 2 W)
-    let Y := operatorFieldApply (I := I) q 1 0 (connTraceCoeff (I := I) q h)
-      (iteratedCovGrad (I := I) q 0 0 1 W)
+    let X := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) q 2 0 (scalarTraceCoeff (I := I) q h)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 W)
+    let Y := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) q 1 0 (connTraceCoeff (I := I) q h)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 W)
     have hsub :
-        ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
-          ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
-            ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
       simpa only [ccToHsLin_apply] using
         map_sub (ccToHsLin (I := I) (M := M) q 0 (m : ℝ)) X Y
     simp only [R, D₂, D₁, J, sub_apply,
@@ -116,9 +112,9 @@ theorem lapDiffHs_apply_ccTensorToHs
   refine ⟨‖R‖, ?_⟩
   intro W
   change
-    ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
         (scalarLapDiffCc (I := I) q h W)‖ ≤
-      ‖R‖ * ‖ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W‖
+      ‖R‖ * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W‖
   rw [← hstruct W]
   exact R.le_opNorm _
 
@@ -129,11 +125,11 @@ theorem lapHs_eq
           (iterCovGradHs (I := I) (M := M) q 0 2 m) -
         (appHs q 1 0 m (connTraceCoeff (I := I) q h)).comp
           ((iterCovGradHs (I := I) (M := M) q 0 1 m).comp
-            (tensorHsInclusion (I := I) (M := M)
+            (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
               (g := q) (r := 0) (s := 0)
               (by norm_num : (m : ℝ) + ((1 : ℕ) : ℝ) ≤ (m : ℝ) + 2))) := by
   classical
-  let J := tensorHsInclusion (I := I) (M := M)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0)
     (by norm_num : (m : ℝ) + ((1 : ℕ) : ℝ) ≤ (m : ℝ) + 2)
   let D₂ := iterCovGradHs (I := I) (M := M) q 0 2 m
@@ -152,37 +148,37 @@ theorem lapHs_eq
   funext U
   change
     lapDiffHs (I := I) (M := M) q h m
-        (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
-      R (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
+      R (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)
   rw [lapDiffHs_apply_ccTensorToHs (I := I) (M := M)]
   have hD₂ :
       iterCovGradHs (I := I) (M := M) q 0 2 m
-          (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
-        ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
-          (iteratedCovGrad (I := I) q 0 0 2 U) := by
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U) := by
     exact iterCovGradHs_apply_ccTensorToHs (I := I) (M := M) q 0 2 m U
   have hJ :
-      J (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
-        ccTensorToHs (I := I) (M := M) q 0
+      J (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
           ((m : ℝ) + ((1 : ℕ) : ℝ)) U := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [J, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+    simp only [J, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   have hD₁ :
       iterCovGradHs (I := I) (M := M) q 0 1 m
-          (ccTensorToHs (I := I) (M := M) q 0
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
             ((m : ℝ) + ((1 : ℕ) : ℝ)) U) =
-        ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
-          (iteratedCovGrad (I := I) q 0 0 1 U) := by
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U) := by
     exact iterCovGradHs_apply_ccTensorToHs (I := I) (M := M) q 0 1 m U
-  let X := operatorFieldApply (I := I) q 2 0 (scalarTraceCoeff (I := I) q h)
-    (iteratedCovGrad (I := I) q 0 0 2 U)
-  let Y := operatorFieldApply (I := I) q 1 0 (connTraceCoeff (I := I) q h)
-    (iteratedCovGrad (I := I) q 0 0 1 U)
+  let X := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) q 2 0 (scalarTraceCoeff (I := I) q h)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U)
+  let Y := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) q 1 0 (connTraceCoeff (I := I) q h)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)
   have hsub :
-      ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
-        ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
-          ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
     simpa only [ccToHsLin_apply] using
       map_sub (ccToHsLin (I := I) (M := M) q 0 (m : ℝ)) X Y
   simp only [R, sub_apply, ContinuousLinearMap.comp_apply,
@@ -190,14 +186,13 @@ theorem lapHs_eq
   rw [← hsub]
   rfl
 
-end DifferentialGeometry.Analysis.Spectral
+end DifferentialGeometry.Analysis.Elliptic.LaplacianDifference
 
 namespace DifferentialGeometry.Analysis.Elliptic
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -207,12 +202,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 theorem tendsto_norm_laplacianDifference_zero
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (m : ℕ) :
     Tendsto
-      (fun t : ℝ => ‖lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+      (fun t : ℝ => ‖LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
         (g_fam t) m‖)
       (𝓝 (T : ℝ)) (𝓝 0) := by
   rw [NormedAddGroup.tendsto_nhds_zero]
@@ -221,7 +216,7 @@ theorem tendsto_norm_laplacianDifference_zero
   classical
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
   change ∀ᶠ t in 𝓝 (T : ℝ),
-    ‖lapDiffHs (I := I) (M := M) q (g_fam t) m‖ < ε
+    ‖LaplacianDifference.lapDiffHs (I := I) (M := M) q (g_fam t) m‖ < ε
   obtain ⟨C₂, hC₂_nn, hC₂⟩ :=
     app_hs_const (I := I) (M := M) q 2 0 m
   obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
@@ -258,92 +253,92 @@ theorem tendsto_norm_laplacianDifference_zero
     rw [Real.sqrt_mul hm1_nn, Real.sqrt_sq hη.le]
   have hcoef₂ : ∀ i, i ≤ m → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 2 (0 + i) x
-        ((iteratedCovGrad (I := I) q 2 0 i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 2 0 i
           (scalarTraceCoeff (I := I) q (g_fam t))).toSection x) ≤ B i := by
     intro i hi x
     simpa only [q, B, Nat.zero_add] using le_of_lt (ht₂ i hi x)
   have hcoef₁ : ∀ i, i ≤ m → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
-        ((iteratedCovGrad (I := I) q 1 0 i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 1 0 i
           (connTraceCoeff (I := I) q (g_fam t))).toSection x) ≤ B i := by
     intro i hi x
     simpa only [q, B, Nat.zero_add] using le_of_lt (ht₁ i hi x)
   have happ₂ := hC₂ (scalarTraceCoeff (I := I) q (g_fam t)) B hB_nn hcoef₂
   have happ₁ := hC₁ (connTraceCoeff (I := I) q (g_fam t)) B hB_nn hcoef₁
   have hcore : ∀ U : SmoothCcTensor q 0 0,
-      ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
           (scalarLapDiffCc (I := I) q (g_fam t) U)‖ ≤
         ((K * R) * η) *
-          ‖ccTensorToHs (I := I) (M := M) q 0
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
             ((m + 2 : ℕ) : ℝ) U‖ := by
     intro U
     let X : SmoothCcTensor q 0 0 :=
-      operatorFieldApply (I := I) (M := M) q 2 0
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
         (scalarTraceCoeff (I := I) q (g_fam t))
-        (iteratedCovGrad (I := I) q 0 0 2 U)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U)
     let Y : SmoothCcTensor q 0 0 :=
-      operatorFieldApply (I := I) (M := M) q 1 0
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
         (connTraceCoeff (I := I) q (g_fam t))
-        (iteratedCovGrad (I := I) q 0 0 1 U)
-    let Hhi : ℝ := ‖ccTensorToHs (I := I) (M := M) q 0
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)
+    let Hhi : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
       ((m + 2 : ℕ) : ℝ) U‖
     have hmono :
-        ‖ccTensorToHs (I := I) (M := M) q 0
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
           ((m + 1 : ℕ) : ℝ) U‖ ≤ Hhi := by
       have hm : ((m + 1 : ℕ) : ℝ) ≤ ((m + 2 : ℕ) : ℝ) := by
         exact_mod_cast (show m + 1 ≤ m + 2 by omega)
-      simpa only [Hhi] using ccToHs_norm_mono (I := I) (M := M) q 0 hm U
+      simpa only [Hhi] using TensorHilbert.CovariantJet.ccToHs_norm_mono (I := I) (M := M) q 0 hm U
     have hgrad₁ :
-        ‖ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
-          (iteratedCovGrad (I := I) q 0 0 1 U)‖ ≤ g_fam₁ * Hhi := by
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)‖ ≤ g_fam₁ * Hhi := by
       exact (hG₁ U).trans (mul_le_mul_of_nonneg_left hmono hG₁_nn)
     have hX :
-        ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ ≤
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ ≤
           (C₂ * g_fam₂) * (R * η) * Hhi := by
       calc
-        ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ ≤
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ ≤
             C₂ * Real.sqrt (∑ i ∈ Finset.range (m + 1), B i) *
-              ‖ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
-                (iteratedCovGrad (I := I) q 0 0 2 U)‖ := by
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U)‖ := by
                   simpa only [X] using
-                    happ₂ (iteratedCovGrad (I := I) q 0 0 2 U)
+                    happ₂ (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U)
         _ = C₂ * (R * η) *
-              ‖ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
-                (iteratedCovGrad (I := I) q 0 0 2 U)‖ := by rw [hsqrt]
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 2 (m : ℝ)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 2 U)‖ := by rw [hsqrt]
         _ ≤ C₂ * (R * η) * (g_fam₂ * Hhi) :=
           mul_le_mul_of_nonneg_left (by simpa only [Hhi] using hG₂ U)
             (mul_nonneg hC₂_nn (mul_nonneg hR_nn (le_of_lt hη)))
         _ = (C₂ * g_fam₂) * (R * η) * Hhi := by ring
     have hY :
-        ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
           (C₁ * g_fam₁) * (R * η) * Hhi := by
       calc
-        ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
             C₁ * Real.sqrt (∑ i ∈ Finset.range (m + 1), B i) *
-              ‖ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
-                (iteratedCovGrad (I := I) q 0 0 1 U)‖ := by
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)‖ := by
                   simpa only [Y] using
-                    happ₁ (iteratedCovGrad (I := I) q 0 0 1 U)
+                    happ₁ (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)
         _ = C₁ * (R * η) *
-              ‖ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
-                (iteratedCovGrad (I := I) q 0 0 1 U)‖ := by rw [hsqrt]
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 1 (m : ℝ)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 1 U)‖ := by rw [hsqrt]
         _ ≤ C₁ * (R * η) * (g_fam₁ * Hhi) :=
           mul_le_mul_of_nonneg_left hgrad₁
             (mul_nonneg hC₁_nn (mul_nonneg hR_nn (le_of_lt hη)))
         _ = (C₁ * g_fam₁) * (R * η) * Hhi := by ring
     have hsub :
-        ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
-          ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
-            ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) (X - Y) =
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y := by
       simpa only [ccToHsLin_apply] using
         map_sub (ccToHsLin (I := I) (M := M) q 0 (m : ℝ)) X Y
     rw [show scalarLapDiffCc (I := I) q (g_fam t) U = X - Y by rfl,
       hsub]
     calc
-      ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
-          ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
-          ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ +
-            ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ :=
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X -
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ ≤
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) X‖ +
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) Y‖ :=
         norm_sub_le _ _
       _ ≤ (C₂ * g_fam₂) * (R * η) * Hhi +
           (C₁ * g_fam₁) * (R * η) * Hhi := add_le_add hX hY
@@ -351,36 +346,36 @@ theorem tendsto_norm_laplacianDifference_zero
         dsimp only [K]
         ring
       _ = ((K * R) * η) *
-          ‖ccTensorToHs (I := I) (M := M) q 0
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
             ((m + 2 : ℕ) : ℝ) U‖ := by rfl
   have hdense : DenseRange
       (ccToHsLin (I := I) (M := M) q 0 ((m : ℝ) + 2)) :=
     ccToHsLin_dense (I := I) (M := M) q 0 (by positivity)
-  have hop : ‖lapDiffHs (I := I) (M := M) q (g_fam t) m‖ ≤
+  have hop : ‖LaplacianDifference.lapDiffHs (I := I) (M := M) q (g_fam t) m‖ ≤
       (K * R) * η := by
-    unfold lapDiffHs
+    unfold LaplacianDifference.lapDiffHs
     apply LinearMap.opNorm_extendOfNorm_le hdense
       (mul_nonneg (mul_nonneg hK_nn hR_nn) (le_of_lt hη))
     intro U
     change
-      ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
           (scalarLapDiffCc (I := I) q (g_fam t) U)‖ ≤
         (K * R) * η *
-          ‖ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖
     rw [show ((m : ℝ) + 2) = ((m + 2 : ℕ) : ℝ) by norm_num]
     exact hcore U
   exact lt_of_le_of_lt hop hsmall
 
 
 theorem exists_bound_norm_lapDiffHs_on_Icc
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {tau : ℝ}
     (hreg : ∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) :
     ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ s ∈ Set.Icc (0 : ℝ) tau,
-        ‖lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+        ‖LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
           (g_fam ((T : ℝ) - s)) m‖ ≤ C := by
   classical
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
@@ -410,7 +405,7 @@ theorem exists_bound_norm_lapDiffHs_on_Icc
   let C₂ : ℝ := A₂ * Real.sqrt (∑ i ∈ Finset.range (m + 1), B₂ i)
   let C₁ : ℝ := A₁ * Real.sqrt (∑ i ∈ Finset.range (m + 1), B₁ i)
   let D₂ := iterCovGradHs (I := I) (M := M) q 0 2 m
-  let J := tensorHsInclusion (I := I) (M := M)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0)
     (by norm_num : (m : ℝ) + ((1 : ℕ) : ℝ) ≤ (m : ℝ) + 2)
   let D₁ := (iterCovGradHs (I := I) (M := M) q 0 1 m).comp J
@@ -429,7 +424,7 @@ theorem exists_bound_norm_lapDiffHs_on_Icc
   have h₁ : ‖appHs q 1 0 m (Φ₁ s)‖ ≤ C₁ := by
     simpa only [C₁] using hApp₁ (Φ₁ s) B₁
       (fun i _hi => hB₁ i) (fun i _hi x => hΦ₁ i s hsK x)
-  rw [lapHs_eq (I := I) (M := M)]
+  rw [LaplacianDifference.lapHs_eq (I := I) (M := M)]
   calc
     ‖(appHs q 2 0 m (scalarTraceCoeff (I := I) q
           (g_fam ((T : ℝ) - s)))).comp D₂ -

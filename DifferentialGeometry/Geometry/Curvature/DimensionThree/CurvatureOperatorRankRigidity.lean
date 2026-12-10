@@ -321,7 +321,7 @@ theorem curvatureOperatorEndomorphism_finrank_range_trichotomy
 
 theorem curvatureOperatorEndomorphism_finrank_range_trichotomy_of_metric
     {V : Type*} [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    (D : DifferentialGeometry.Tensor0SBundle.MetricFiberData V)
+    (D : DifferentialGeometry.Geometry.Metric.MetricFiberData V)
     (hDim : Module.finrank Real V = 3) (A : V →ₗ[Real] V)
     (hA_symm : D.IsSymmetric A)
     (hA_nonneg : ∀ v : V, 0 ≤ D.inner (A v) v)
@@ -342,17 +342,17 @@ theorem curvatureOperatorEndomorphism_finrank_range_trichotomy_of_metric
     rw [LinearMap.isPositive_iff]
     constructor
     · intro v w
-      rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D,
-        DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D]
+      rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D,
+        DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
       exact hA_symm v w
     · intro v
-      rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D]
+      rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
       exact hA_nonneg v
   exact curvatureOperatorEndomorphism_finrank_range_trichotomy hDim A hA hnull
 
 theorem curvatureOperatorEndomorphism_finrank_range_ne_two_of_metric
     {V : Type*} [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    (D : DifferentialGeometry.Tensor0SBundle.MetricFiberData V)
+    (D : DifferentialGeometry.Geometry.Metric.MetricFiberData V)
     (hDim : Module.finrank Real V = 3) (A : V →ₗ[Real] V)
     (hA_symm : D.IsSymmetric A)
     (hA_nonneg : ∀ v : V, 0 ≤ D.inner (A v) v)

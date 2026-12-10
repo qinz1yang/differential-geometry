@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {a : E} {b : Y} {R ε ρ δ : ℝ}
@@ -39,7 +39,7 @@ noncomputable def toKleinerLottWithFirstCoordinate
     (f : PointedBallApprox p (WithLp.toLp 2 (a, b)) R ε)
     (h : X → E)
     (hδ : 0 < δ) (hδone : δ < 1) (hε : ε < δ / 2) (hR : δ⁻¹ ≤ R) :
-    KleinerLottApprox p (WithLp.toLp 2 (a, b)) δ := by
+    KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (a, b)) δ := by
   classical
   let F (x : X) : WithLp 2 (E × Y) :=
     if hx : dist x p ≤ R then f.toFun ⟨x, hx⟩ else WithLp.toLp 2 (h x, b)
@@ -74,4 +74,4 @@ theorem toKleinerLottWithFirstCoordinate_fst
   · exact hh ⟨x, hx⟩
   · rfl
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

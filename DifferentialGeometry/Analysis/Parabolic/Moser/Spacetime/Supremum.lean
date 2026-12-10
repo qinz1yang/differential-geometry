@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

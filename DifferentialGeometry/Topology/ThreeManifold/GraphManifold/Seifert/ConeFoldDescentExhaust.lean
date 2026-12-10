@@ -125,7 +125,7 @@ open Complex Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def innerInv (K ρ : ℝ) : ℝ := Real.sqrt (K * (ρ - 1 / 2) / (5 / 2 - ρ))
 
@@ -526,4 +526,4 @@ theorem contDiffOn_exhaust : ContDiffOn ℝ ∞ D.exhaust filledBase := fun _ hu
 
 end ConeShape.FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

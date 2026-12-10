@@ -126,7 +126,7 @@ private theorem exists_sliver_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
       (0 < η ∧ t₀ + η < s ∧ G.DerivativeBoundBefore (2 * Ctime) (2 * qcan) (t₀ + η) ∧
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan / 4 ∧
-          ∀ v : TangentSpace ThreeModel x,
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
             (G.flow.metric t').inner x v v ≤
               Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
             (G.flow.metric t₀).inner x v v ≤
@@ -136,10 +136,10 @@ private theorem exists_sliver_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t D θcap) ∧
       ¬ ((τmin ≤ G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) →
-            ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+            ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
           |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-          ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-            |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+          ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+            |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
               Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
                 Real.sqrt ((G.flow.metric t).inner y v v)) := by
   obtain ⟨η₀, hη₀, hη₀s, hext⟩ :=
@@ -153,10 +153,10 @@ private theorem exists_sliver_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
 
 end RetainedCoreHistory
 
-theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem crossingContinuation_holds (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     CrossingContinuation P₀ g₀ := by
   obtain ⟨epsW, hepsW, hX5⟩ :=
-    ObservedHistory.exists_eventually_canonical_clauses_of_isTracedRegion.{u}
+    EventData.ObservedHistory.exists_eventually_canonical_clauses_of_isTracedRegion.{u}
   obtain ⟨CsS, hsliceC⟩ := RetainedCoreHistory.exists_slice_bounds_at_slab_start P₀ g₀
   refine ⟨min coneAccuracy (min epsW (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u})),
     lt_min coneAccuracy_pos (lt_min hepsW (lt_min crossingNeckAccuracy_pos
@@ -216,7 +216,7 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
       (0 < η ∧ t₀ + η < s ∧ G.DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ + η) ∧
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan n / 4 ∧
-          ∀ v : TangentSpace ThreeModel x,
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
             (G.flow.metric t').inner x v v ≤
               Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
             (G.flow.metric t₀).inner x v v ≤
@@ -227,10 +227,10 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t (max ((n : ℝ) + 1) Rs)
           (1 - 1 / ((n : ℝ) + 2))) ∧
       ¬ ((τmin ≤ G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) →
-            ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+            ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
           |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-          ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-            |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+          ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+            |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
               Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
                 Real.sqrt ((G.flow.metric t).inner y v v)) := by
     as_aux_lemma =>
@@ -343,16 +343,16 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
     · obtain ⟨σ₀, hσ₀, hP⟩ := extraction_of_frequently_atTop h
       exact ⟨σ₀, hσ₀, Or.inr fun i => not_le.mp (hP i)⟩
   obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
-    (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    (fun σ T => EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ T)
-    (fun _ _ _ hT' hle h => ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
-    (fun _ _ _ hψ h => ObservedHistory.DepthExtendable.comp h hψ)
-    (fun _ _ _ hσ h => ObservedHistory.DepthExtendable.congr h hσ) σ₀
+    (fun _ _ _ hT' hle h => EventData.ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
+    (fun _ _ _ hψ h => EventData.ObservedHistory.DepthExtendable.comp h hψ)
+    (fun _ _ _ hσ h => EventData.ObservedHistory.DepthExtendable.congr h hσ) σ₀
     (RetainedCoreHistory.exists_subseq_depthExtendable_pos hε hεcone hκ hphi hCs hH hG hrec hq
       hpar hscale (fun _ => le_rfl) hpinch hslabs hbefore hsliver hbad hεN σ₀ hσ₀ ŷ hŷ)
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · obtain ⟨σ, hσ, hall, hmode⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        (∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+        (∀ T : ℝ, 0 < T → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
           (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
         ((∀ m, τ₀ ≤ (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
             (t (σ m) - (H (σ m)).time (Fin.last (H (σ m)).eventCount))) ∨
@@ -394,10 +394,10 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
       (G (σ (ψ₃ i))) (hG (σ (ψ₃ i))).2 (hbad (σ (ψ₃ i))).1 (hts (σ (ψ₃ i))) (y (σ (ψ₃ i)))
       (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) (hlt (σ (ψ₃ i))) hC1le hC2le hCC hCg hτle hwit hder hgrad)
   · obtain ⟨σ, hσ, hall, hmax⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
+        (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
           τ ŷ (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
         ∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
-          ¬ ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+          ¬ EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
             (fun n => (G n).flow.scalar (t n) (y n)) (σ ∘ χ) T :=
       ⟨σ₀ ∘ ψ, hσ₀.comp hψ, hall, hmax⟩
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
@@ -410,7 +410,7 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
       (fun n => (hslabs n).2.1) (fun n => (hbad n).1) hts
       (fun n => (G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
-      (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
+      (fun T hT0 hTT => EventData.ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

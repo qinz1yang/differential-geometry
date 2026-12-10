@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Necks
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -10,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local instance ballChartsClosedCell3NeckFamily : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -33,7 +35,7 @@ theorem zero_mem_masterDomain {η Y : ℝ} (hη : 0 < η) (hY : 0 < Y) :
   · change -η < (0 : ℝ)
     linarith
 
-theorem BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
+theorem GraphManifold.BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
     (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a) (ha' : a ≤ 2)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -81,4 +83,4 @@ theorem BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
   rw [hΦ q]
   exact hball q (hsrc ▸ hq)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

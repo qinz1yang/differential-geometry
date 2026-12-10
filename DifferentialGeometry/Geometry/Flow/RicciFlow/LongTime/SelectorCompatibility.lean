@@ -14,7 +14,8 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,10 +27,10 @@ def εSel.{v} : ClosedBirthConstants → ClosedBirthConstants → ℝ :=
 theorem εSel_pos.{v} : ∀ Γ Γf, 0 < εSel.{v} Γ Γf :=
   fun _ _ => (Classical.choose_spec (backwardDistance_le_add_one_of_cutoffSlot.{v})).1
 
-theorem timeDerivativeSupply_of_chainDiagonal {pB : CutoffParameters} {Γf : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+theorem timeDerivativeSupply_of_chainDiagonal {pB : Surgery.Topology.CutoffParameters} {Γf : ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : DifferentialGeometry.RicciFlow.LongTime.BlockTower pB Γf P g Cdist cMax Dstar εReserve)
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal T.toChain).delta t ∧
       q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal T.toChain).neckRadius t) :
     DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Γf.Ctime :=
@@ -54,7 +55,7 @@ theorem common_T₀ (Θ₁ Θ₂ Θ₃ Θ₄ : ℕ → ℝ) :
   · exact (le_max_left _ _).trans ((le_max_right _ _).trans (h n))
   · exact (le_max_right _ _).trans ((le_max_right _ _).trans (h n))
 
-theorem lateDelta_of_theta (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+theorem lateDelta_of_theta (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     (Cb : ℝ≥0 → ℕ → ℝ) (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n) (Ctime₀ : ℝ≥0)
     (Θ₀ T₀ : ℕ → ℝ)
     (hT : ∀ n, max (Θ₀ n) (lateDeltaThr q hδq (Cb := fun n => Cb Ctime₀ n)
@@ -92,4 +93,4 @@ theorem theta0_cgSel (Ctime : ℝ≥0) :
       (Ctime : ℝ) * (2 * cgSel) * theta0 Ctime cgSel ≤ 1 / 2 ∧ 1 ≤ cgSel :=
   theta0_spec Ctime (le_refl 4)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

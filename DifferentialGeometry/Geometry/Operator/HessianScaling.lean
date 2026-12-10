@@ -21,8 +21,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 theorem hessFun_congr_of_chartChristoffel_eq
     (g h : SmoothRiemannianMetric I M)
     (hΓ : ∀ (α : M) (i j k : Fin (Module.finrank ℝ E)) (y : E),
-      chartChristoffel (I := I) g α i j k y =
-        chartChristoffel (I := I) h α i j k y)
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y =
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) h α i j k y)
     (F : M → ℝ) :
     hessFun (I := I) g F = hessFun (I := I) h F := by
   ext x v w
@@ -31,8 +31,8 @@ theorem hessFun_congr_of_chartChristoffel_eq
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  have hΓfun : chartChristoffel (I := I) g x i j =
-      chartChristoffel (I := I) h x i j := by
+  have hΓfun : Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g x i j =
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) h x i j := by
     funext k y
     exact hΓ x i j k y
   simp only [chartHessianTensor_def, hΓfun]
@@ -52,16 +52,16 @@ theorem hessFun_congr_of_leviCivita_eq
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  have hxmem : x ∈ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet
+  have hxmem : x ∈ DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet
       (I := I) x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x
   have hΓ : ∀ k : Fin (Module.finrank ℝ E),
-      chartChristoffel (I := I) g x i j k (extChartAt I x x) =
-        chartChristoffel (I := I) h x i j k (extChartAt I x x) := by
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) =
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) h x i j k (extChartAt I x x) := by
     intro k
-    rw [DifferentialGeometry.Tensor.Coordinates.chartChristoffel_eq_sum_coordinateFrame
+    rw [DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_eq_sum_coordinateFrame
       (I := I) g x hxmem i j k,
-      DifferentialGeometry.Tensor.Coordinates.chartChristoffel_eq_sum_coordinateFrame
+      DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_eq_sum_coordinateFrame
       (I := I) h x hxmem i j k]
     simp only [hc]
   simp only [chartHessianTensor_def]

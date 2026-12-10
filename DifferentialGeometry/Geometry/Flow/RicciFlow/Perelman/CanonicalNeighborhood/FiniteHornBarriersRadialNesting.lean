@@ -6,20 +6,17 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Analysis.Real
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -46,28 +43,28 @@ theorem finite_horn_construction_of_boundedAtDistanceShell {kappa sigma : ℝ} {
     False.elim (finiteControlledRadius_false_of_boundedAtDistance X (hb eps heps hle X) hrad)⟩
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SubendRadialNesting (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.SubendRadialNesting (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
     (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i} ⊆ H.subend j ∧
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i}
 
-def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.HornRadialOuterPosition (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornRadialOuterPosition (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     ∀ x : W, (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScale {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.subendRadialNesting_of_neckEndScale {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScale g H ray d) : SubendRadialNesting g H d :=
   And.right (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -91,8 +88,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
       exact houter x hx
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -101,7 +98,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosi
   classical
   intro e he he10
   filter_upwards [hnest e he he10, eventually_mem_tail g H ray d hd hzero,
-    hlarge.eventually_ge_atTop (max 1 ((2 * transverseShortcutConstant W / e) ^ 2 + 1))]
+    hlarge.eventually_ge_atTop (max 1 ((2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.transverseShortcutConstant W / e) ^ 2 + 1))]
     with i hnest_i hgood hbig
   obtain ⟨j1, hsub1, hsup1⟩ := hnest_i
   set E := endChart g H (ray.point (d i)) hgood with hE
@@ -111,10 +108,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosi
     le_trans (le_max_left _ _) hbig
   have hs_pos : 0 < metricScalarAt g (ray.point (d i)) := by
     nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
-  have hspread : transverseShortcutConstant W /
+  have hspread : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 2 := by
-    refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) he ?_
-    have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
+    refine div_sqrt_lt_half_of_sq_lt_mul (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.transverseShortcutConstant_pos W) he ?_
+    have h2 : (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.transverseShortcutConstant W / e) ^ 2 + 1 ≤
         metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
     linarith
   have hcenter_ball : ∀ q : Sphere 2,
@@ -122,11 +119,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosi
     intro q
     have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hgood (E.F (q, 0))
       (by
-        rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+        rw [← DifferentialGeometry.Geometry.Comparison.Ends.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
           show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
             (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
         exact ⟨q, rfl⟩)
-    have hle : transverseShortcutConstant W /
+    have hle : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 2) :=
       div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hs_pos hdpos hspread
     have hlt : dist (ray.point (d i)) (E.F (q, 0)) < (e / 2) * d i := by
@@ -148,12 +145,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosi
     intro hmem
     have h' : dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i := hsup1 hmem
     linarith
-  have houter := Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1
+  have houter := DifferentialGeometry.Geometry.Comparison.Ends.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1
     hcenter_sub1 x hout
   rwa [htube]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_of_subendRadialNesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialPosition_of_subendRadialNesting {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -162,23 +159,23 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr
     (hornRadialOuterPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_subendRadialNesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finite_horn_barriers_of_subendRadialNesting {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hnest : SubendRadialNesting g H d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
+    (hnest : SubendRadialNesting g H d) : Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_hornRadialPosition H ray d hd hzero
     (hornRadialPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_hornRadialOuterPosition {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finite_horn_barriers_of_hornRadialOuterPosition {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hout : HornRadialOuterPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
+    (hout : HornRadialOuterPosition g H ray d) : Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_hornRadialPosition H ray d hd hzero
     ((hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr hout)
 

@@ -9,7 +9,7 @@ public section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold I ∞ M] [T2Space M]
 
 theorem abs_metric_inner_derivWithin_le_riemannNorm
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b t : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (ht : t ∈ Icc a b)
     (x : M) (v : TangentSpace I x) :

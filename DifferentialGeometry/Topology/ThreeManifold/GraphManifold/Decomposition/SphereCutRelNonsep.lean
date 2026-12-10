@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,7 +17,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : CompactCarrier.{u})
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E)
     (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
     (hFs : F.source = (⋃ j, range (X.capping.cap j))ᶜ)
@@ -31,7 +31,7 @@ theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : C
     (hφI : ∀ t, (φ t).target ⊆ X.Q.interior)
     (hφd : Disjoint (φ 0 '' {p | ‖p.1.down‖ ≤ 1}) (φ 1 '' {p | ‖p.1.down‖ ≤ 1}))
     (L : CompactCarrier.{u}) (hLk : L.kind = .withBoundary) (hLc : ConnectedSpace L.Carrier)
-    (hLR : Nonempty (RawGraphPresentation L)) (η : L.Carrier → X.Q.Carrier)
+    (hLR : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation L)) (η : L.Carrier → X.Q.Carrier)
     (hη : IsSmoothEmbedding L.model X.Q.model ∞ η)
     (hηb : ∀ x, Bijective (mfderiv L.model X.Q.model η x))
     (hηr : range η = (⋃ t, φ t '' {p | ‖p.1.down‖ < 1})ᶜ)
@@ -42,7 +42,7 @@ theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : C
       η (Γ t p) = φ t (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (hLb : η '' L.model.boundary L.Carrier = X.Q.model.boundary X.Q.Carrier ∪
       ⋃ t, range (fun τ : Torus => φ t (ULift.up (τ.1 : ℂ), τ.2)))
-    (P : CompactCarrier.{u}) (hPR : Nonempty (RawGraphPresentation P)) (Pc : PieceFold W)
+    (P : CompactCarrier.{u}) (hPR : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P)) (Pc : PieceFold W)
     (e : P.Carrier ≃ₘ⟮P.model, 𝓡∂ 3⟯ Pc.Piece) (ν : ℝ) (hν : 0 < ν)
     (lift : Fin 2 → PartialDiffeomorph halfCollarModel (𝓡∂ 3)
       (Torus × EuclideanHalfSpace 1) Pc.Piece ∞)
@@ -55,7 +55,7 @@ theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : C
       range (fun z => S.collar (z, 0)))
     (hcap : ∀ t, range (X.capping.cap (Fin.cast X.h2.symm t)) ⊆
       Ψ.symm '' (φ t '' {p | ‖p.1.down‖ < 1 - ν})) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   have hφd' : Pairwise fun t t' : Fin 2 =>
       Disjoint (φ t '' {p | ‖p.1.down‖ ≤ 1}) (φ t' '' {p | ‖p.1.down‖ ≤ 1}) := by
     intro t t' htt

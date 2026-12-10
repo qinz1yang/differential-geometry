@@ -359,7 +359,7 @@ def cutGluing : TorusGluing (cutCarrier F) where
     change (sideParamHomeo F i one_eq_one_or_eq_neg_one) ((sideParamHomeo F i neg_one_eq_one_or_eq_neg_one).symm
       ((sideParamHomeo F i neg_one_eq_one_or_eq_neg_one) t)) = (sideParamHomeo F i one_eq_one_or_eq_neg_one) t
     rw [Homeomorph.symm_apply_apply]
-  torusOrientation := fun _ => DifferentialGeometry.Topology.ThreeManifold.Seifert.productTorusOrientation
+  torusOrientation := fun _ => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productTorusOrientation
   leftCollar := fun i => sideCollar F i neg_one_eq_one_or_eq_neg_one
   rightCollar := fun i => sideCollar F i one_eq_one_or_eq_neg_one
   left_source := fun i => rfl

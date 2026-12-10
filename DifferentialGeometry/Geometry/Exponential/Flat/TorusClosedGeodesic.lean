@@ -7,13 +7,12 @@ public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
 
 public section
 
-open DifferentialGeometry.Geometry.FlatSurface
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 
 private theorem changeBasepoint_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p)
@@ -41,7 +40,7 @@ theorem exists_closed_geodesic_of_primitive_class (g : SmoothRiemannianMetric to
     ∃ loop : freeLoop Torus,
       _root_.Topology.IsEmbedding loop ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic (I := torusModel) g
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := torusModel) g
         (loopLift loop) ∧
       (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
@@ -167,4 +166,4 @@ theorem exists_closed_geodesic_of_primitive_class (g : SmoothRiemannianMetric to
     rw [← hβ, MulEquiv.symm_apply_apply]
     exact he
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

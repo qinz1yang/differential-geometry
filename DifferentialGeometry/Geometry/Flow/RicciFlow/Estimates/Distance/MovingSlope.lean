@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open scoped ENNReal _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,12 +27,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem eventually_displacement_div_sub_lt
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     {T tau : Real} (ht : T - tau ∈ D.regular)
     {x : Real → M}
     (hx : ContMDiffAt 𝓘(Real, Real) I 1 x tau) :
@@ -50,7 +49,7 @@ private theorem eventually_displacement_div_sub_lt
     exact mem_of_superset hpre (fun _ hs => D.regular_subset hs)
   have hG' : Continuous (metricTimeBundleQuad (I := I)
       (fun s => S.metric (T - s)) J) := by
-    have hbase := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+    have hbase := DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       S.metric hG (Subset.refl D.carrier)
     have htime : Continuous (fun q : J × TangentBundle I M =>
         (⟨T - q.1.1, q.1.2⟩ : D.carrier)) :=
@@ -70,12 +69,12 @@ private theorem eventually_displacement_div_sub_lt
   rw [mul_div_cancel_right₀ _ hden.ne'] at hdiv
   exact hdiv.trans_lt (add_lt_add_right (by linarith : epsilon / 2 < epsilon) _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem eventually_slope_riemannianEDistOf_lt_of_lt_two_mul
     [PreconnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T tau K r : Real}
     (ht : T - tau ∈ D.regular)
@@ -129,12 +128,12 @@ theorem eventually_slope_riemannianEDistOf_lt_of_lt_two_mul
   · exact eventually_displacement_div_sub_lt (I := I) S hS.smoothMetric ht hy
 
 omit [NeZero (Module.finrank Real E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem eventually_slope_riemannianEDistOf_lt_of_two_mul_le
     [PreconnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T tau K r : Real}
     (ht : T - tau ∈ D.regular)

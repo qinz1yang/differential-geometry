@@ -4,21 +4,18 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOp
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +39,7 @@ noncomputable def curvOpField (g : SmoothRiemannianMetric I M) (s : ℕ) :
 omit [I.Boundaryless] in
 theorem curvOpField_apply_eq_pureRGenuineDiffOp
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) S =
+    Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) S =
       pureRGenuineDiffOp (I := I) (M := M) g 0 s S :=
   (Classical.choose_spec (exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g)
     s S).symm
@@ -50,7 +47,7 @@ theorem curvOpField_apply_eq_pureRGenuineDiffOp
 noncomputable def genuineDiffCurvSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     SmoothCcTensor g 0 (s + 1) :=
-  operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
+  Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
     (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S
 
 omit [I.Boundaryless] in
@@ -62,7 +59,7 @@ omit [I.Boundaryless] in
           (curvOpField (I := I) (M := M) g s)).toSection x).comp
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0) I x from S.toSection x) := by
   rw [genuineDiffCurvSection,
-    operatorFieldApplication_toSection (I := I) (M := M) g (s + 0) (s + 0 + 1)
+    Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g (s + 0) (s + 0 + 1)
       (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S x]
 
 omit [I.Boundaryless] in
@@ -71,19 +68,19 @@ theorem genuineDiffCurvSection_eq_covGrad_sub_slotExtend
     genuineDiffCurvSection (I := I) (M := M) g s S =
       covGrad (I := I) (M := M) g 0 (s + 0)
           (pureRGenuineDiffOp (I := I) (M := M) g 0 s S) -
-        operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
-          (slotExtend (I := I) (M := M) g (s + 0) (s + 0)
+        Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
+          (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0)
             (curvOpField (I := I) (M := M) g s))
           (covGrad (I := I) (M := M) g 0 (s + 0) S) := by
   classical
-  have hbase : operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0)
+  have hbase : Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0)
     (curvOpField (I := I) (M := M) g s) S =
       pureRGenuineDiffOp (I := I) (M := M) g 0 s S :=
     (Classical.choose_spec (exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M)
       g) s S).symm
-  have hB := covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0)
+  have hB := Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0)
     (curvOpField (I := I) (M := M) g s) S
-  have hgds : operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
+  have hgds : Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
         (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S =
       genuineDiffCurvSection (I := I) (M := M) g s S := rfl
   rw [hgds] at hB
@@ -96,8 +93,8 @@ theorem operatorFieldApplication_slotExtend_curvOpField_covGrad_unit_eval
     (d : Tensor0SSpace 0 I x) (v0 : E) (vs : Fin (s + 0) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
-          (operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
-            (slotExtend (I := I) (M := M) g (s + 0) (s + 0)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
+            (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0)
               (curvOpField (I := I) (M := M) g s))
             (covGrad (I := I) (M := M) g 0 (s + 0) S)).toSection x) d)
         (Fin.cons v0 vs) =
@@ -108,17 +105,17 @@ theorem operatorFieldApplication_slotExtend_curvOpField_covGrad_unit_eval
             tensorCovDerivAt (I := I) (M := M) g 0 (s + 0) S x v0) d))
         vs := by
   classical
-  rw [operatorFieldApplication_toSection (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
-      (slotExtend (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s))
+  rw [Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
+      (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s))
       (covGrad (I := I) (M := M) g 0 (s + 0) S) x,
     ContinuousLinearMap.comp_apply,
-    slotExtend_toSection (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) x]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) (s + 0) (s + 0) x
+    Connection.OperatorField.Defs.Spectral.slotExtend_toSection (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) x]
+  rw [Connection.OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) (s + 0) (s + 0) x
     (show Tensor0SSpace (s + 0) I x →L[ℝ] Tensor0SSpace (s + 0) I x from
       (curvOpField (I := I) (M := M) g s).toSection x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 (s + 0) S).toSection x) d) v0 vs]
-  rw [tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
+  rw [Connection.OperatorField.Calculus.tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
 
 omit [I.Boundaryless] in
 theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
@@ -139,12 +136,12 @@ theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
               tensorCovDerivAt (I := I) (M := M) g 0 (s + 0) S x v0) d))
           vs := by
   classical
-  have hbase : operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0)
+  have hbase : Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0)
     (curvOpField (I := I) (M := M) g s) S =
       pureRGenuineDiffOp (I := I) (M := M) g 0 s S :=
     (Classical.choose_spec (exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M)
       g) s S).symm
-  have hB := covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0)
+  have hB := Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0)
     (curvOpField (I := I) (M := M) g s) S
   rw [hbase] at hB
   have hsec := congrArg (fun T : SmoothCcTensor g 0 (s + 0 + 1) => T.toSection x) hB
@@ -153,8 +150,8 @@ theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
       (covGrad (I := I) (M := M) g 0 (s + 0)
           (pureRGenuineDiffOp (I := I) (M := M) g 0 s S)).toSection x d =
         (genuineDiffCurvSection (I := I) (M := M) g s S).toSection x d +
-          (operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
-            (slotExtend (I := I) (M := M) g (s + 0) (s + 0)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
+            (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0)
               (curvOpField (I := I) (M := M) g s))
             (covGrad (I := I) (M := M) g 0 (s + 0) S)).toSection x d := by
     rw [hsec, add_apply]
@@ -178,8 +175,8 @@ theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
     rw [htail, hhead]
   have hterm2 :
       Tensor0SSpace.toModel
-          ((operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
-            (slotExtend (I := I) (M := M) g (s + 0) (s + 0)
+          ((Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1)
+            (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0)
               (curvOpField (I := I) (M := M) g s))
             (covGrad (I := I) (M := M) g 0 (s + 0) S)).toSection x d)
           (Fin.cons v0 vs) =
@@ -195,19 +192,19 @@ theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
 omit [I.Boundaryless] in
 theorem operatorFieldApplication_covGrad_covGrad_curvOpField_eq_covGrad_genuineDiffCurv_sub_slotExtend
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
+    Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
         (covGrad (I := I) (M := M) g (s + 0) (s + 0 + 1)
           (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s))) S =
       covGrad (I := I) (M := M) g 0 (s + 0 + 1)
           (genuineDiffCurvSection (I := I) (M := M) g s S) -
-        operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
-          (slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
+        Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
+          (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
             (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)))
           (covGrad (I := I) (M := M) g 0 (s + 0) S) := by
   classical
-  have hB := covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0 + 1)
+  have hB := Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 0) (s + 0 + 1)
     (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S
-  have hgds : operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
+  have hgds : Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
         (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S =
       genuineDiffCurvSection (I := I) (M := M) g s S := rfl
   rw [hgds] at hB
@@ -219,8 +216,8 @@ theorem operatorFieldApplication_slotExtend_covGrad_curvOpField_covGrad_unit_eva
     (d : Tensor0SSpace 0 I x) (v0 : E) (vs : Fin (s + 0 + 1) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1 + 1) I x from
-          (operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
-            (slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
+            (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
               (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)))
             (covGrad (I := I) (M := M) g 0 (s + 0) S)).toSection x) d)
         (Fin.cons v0 vs) =
@@ -232,19 +229,19 @@ theorem operatorFieldApplication_slotExtend_covGrad_curvOpField_covGrad_unit_eva
             tensorCovDerivAt (I := I) (M := M) g 0 (s + 0) S x v0) d))
         vs := by
   classical
-  rw [operatorFieldApplication_toSection (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
-      (slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
+  rw [Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
+      (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
         (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)))
       (covGrad (I := I) (M := M) g 0 (s + 0) S) x,
     ContinuousLinearMap.comp_apply,
-    slotExtend_toSection (I := I) (M := M) g (s + 0) (s + 0 + 1)
+    Connection.OperatorField.Defs.Spectral.slotExtend_toSection (I := I) (M := M) g (s + 0) (s + 0 + 1)
       (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) x]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) (s + 0) (s + 0 + 1) x
+  rw [Connection.OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) (s + 0) (s + 0 + 1) x
     (show Tensor0SSpace (s + 0) I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
       (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)).toSection x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 (s + 0) S).toSection x) d) v0 vs]
-  rw [tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
+  rw [Connection.OperatorField.Calculus.tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
 
 omit [I.Boundaryless] in
 theorem operatorFieldApplication_covGrad_covGrad_curvOpField_unit_eval
@@ -252,7 +249,7 @@ theorem operatorFieldApplication_covGrad_covGrad_curvOpField_unit_eval
     (d : Tensor0SSpace 0 I x) (v0 : E) (vs : Fin (s + 0 + 1) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1 + 1) I x from
-          (operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
             (covGrad (I := I) (M := M) g (s + 0) (s + 0 + 1)
               (covGrad (I := I) (M := M) g (s + 0) (s + 0)
                 (curvOpField (I := I) (M := M) g s))) S).toSection x) d)
@@ -274,14 +271,14 @@ theorem operatorFieldApplication_covGrad_covGrad_curvOpField_unit_eval
     (I := I) (M := M) g s S
   have happ :
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1 + 1) I x from
-          (operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
             (covGrad (I := I) (M := M) g (s + 0) (s + 0 + 1)
               (covGrad (I := I) (M := M) g (s + 0) (s + 0)
                 (curvOpField (I := I) (M := M) g s))) S).toSection x) d =
         (covGrad (I := I) (M := M) g 0 (s + 0 + 1)
             (genuineDiffCurvSection (I := I) (M := M) g s S)).toSection x d -
-          (operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
-            (slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
+          (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0 + 1) (s + 0 + 1 + 1)
+            (Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 0) (s + 0 + 1)
               (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)))
             (covGrad (I := I) (M := M) g 0 (s + 0) S)).toSection x d := by
     rw [hsec]

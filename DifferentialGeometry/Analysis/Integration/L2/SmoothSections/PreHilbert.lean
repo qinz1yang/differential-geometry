@@ -12,15 +12,14 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integr
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -39,27 +38,27 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 noncomputable instance instPreInnerProductSpaceCore :
     PreInnerProductSpace.Core ℝ (SmoothCcTensor g r s) where
-  inner S T := tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
+  inner S T := Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
   conj_inner_symm S T := by
-    change (tensorL2Inner (I := I) (M := M) g r s T.toFun S.toFun : ℝ) =
-      tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
-    exact tensorL2Inner_symm (I := I) (M := M) g r s T.toFun S.toFun
+    change (Pairing.tensorL2Inner (I := I) (M := M) g r s T.toFun S.toFun : ℝ) =
+      Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
+    exact Pairing.tensorL2Inner_symm (I := I) (M := M) g r s T.toFun S.toFun
   re_inner_nonneg S := by
-    change (0 : ℝ) ≤ tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun
-    exact tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
+    change (0 : ℝ) ≤ Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun
+    exact Pairing.tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
   add_left S₁ S₂ T := by
-    change tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
-      tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
-        tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun
+    change Pairing.tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
+      Pairing.tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
+        Pairing.tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun
     rw [SmoothCcTensor.toFun_add]
-    exact tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
+    exact Pairing.tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₁ T)
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₂ T)
   smul_left S T c := by
-    change tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
-      c * tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
+    change Pairing.tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
+      c * Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
     rw [SmoothCcTensor.toFun_smul]
-    exact tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
+    exact Pairing.tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
 
 noncomputable instance instSeminormedAddCommGroup :
     SeminormedAddCommGroup (SmoothCcTensor g r s) :=
@@ -70,18 +69,18 @@ noncomputable instance instInnerProductSpace :
   InnerProductSpace.ofCore _
 
 @[simp] theorem SmoothCcTensor.inner_def (S T : SmoothCcTensor g r s) :
-    ⟪S, T⟫_ℝ = tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := rfl
+    ⟪S, T⟫_ℝ = Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := rfl
 
 theorem SmoothCcTensor.norm_def (S : SmoothCcTensor g r s) :
-    ‖S‖ = tensorL2Norm (I := I) (M := M) g r s S.toFun := rfl
+    ‖S‖ = Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun := rfl
 
 theorem tensorL2Inner_sub_left_smoothCc
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Pairing.tensorL2Inner (I := I) (M := M) g r s
         (S₁.toFun - S₂.toFun) T.toFun =
-      tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
+      Pairing.tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
+        Pairing.tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
   rw [← SmoothCcTensor.toFun_sub]
   change ⟪S₁ - S₂, T⟫_ℝ = ⟪S₁, T⟫_ℝ - ⟪S₂, T⟫_ℝ
   exact inner_sub_left S₁ S₂ T
@@ -89,18 +88,18 @@ theorem tensorL2Inner_sub_left_smoothCc
 theorem tensorL2Inner_sub_right_smoothCc
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T₁ T₂ : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Pairing.tensorL2Inner (I := I) (M := M) g r s
         S.toFun (T₁.toFun - T₂.toFun) =
-      tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S.toFun T₂.toFun := by
+      Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
+        Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T₂.toFun := by
   rw [← SmoothCcTensor.toFun_sub]
   change ⟪S, T₁ - T₂⟫_ℝ = ⟪S, T₁⟫_ℝ - ⟪S, T₂⟫_ℝ
   exact inner_sub_right S T₁ T₂
 
 end PreHilbert
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 end

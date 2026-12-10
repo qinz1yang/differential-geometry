@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 structure SafeNeighbourhoods (Rw : Rows W E) where
   shared : Rw.SharedFace → TopologicalSpace.Opens W.Carrier

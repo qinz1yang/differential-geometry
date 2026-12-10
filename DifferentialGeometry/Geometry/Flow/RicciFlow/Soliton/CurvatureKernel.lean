@@ -59,7 +59,7 @@ theorem canonicalMetric_curvatureOperatorKernelAt_parallel
     have hsigma : σ * r ≤ σ * b := mul_le_mul_of_nonneg_left hr.le hσ
     have hbpos := mem_canonicalTimeDomain_iff.mp hb
     linarith
-  let D := RealTimeInterval.infiniteOpen b t htb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b t htb
   have hD' : D.carrier ⊆ canonicalTimeDomain σ := by
     change Set.Iio b ⊆ canonicalTimeDomain σ
     exact hD
@@ -124,7 +124,7 @@ theorem gradientRicciSoliton_curvatureOperatorKernelAt_parallel
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t

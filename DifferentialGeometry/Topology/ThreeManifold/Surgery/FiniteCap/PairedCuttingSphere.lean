@@ -13,12 +13,12 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev CuttingSphereAttachment.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CuttingSphereAttachment.S2 := Metric.sphere (0 : CuttingSphereAttachment.E3) 1
+abbrev FiniteCap.PairedCuttingSphere.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.PairedCuttingSphere.S2 := Metric.sphere (0 : PairedCuttingSphere.E3) 1
 
 theorem cuttingSign_sq (b : Bool) : boolSign b ^ 2 = 1 := by cases b <;> norm_num [boolSign]
 
-abbrev CuttingSpheres (ι : Type*) := Σ _b : ι × Bool, CuttingSphereAttachment.S2
+abbrev CuttingSpheres (ι : Type*) := Σ _b : ι × Bool, FiniteCap.PairedCuttingSphere.S2
 
 variable {ι M : Type*} {precision : ι → ℝ}
 
@@ -96,7 +96,7 @@ theorem continuous_cuttingSphereMap (hδ : ∀ i, 0 < precision i)
     Continuous (cuttingSphereMap hδ f) := by
   apply continuous_sigma
   intro b
-  change Continuous (fun y : CuttingSphereAttachment.S2 => f b.1
+  change Continuous (fun y : FiniteCap.PairedCuttingSphere.S2 => f b.1
     ⟨(y, boolSign b.2), offset_mem_bufferedCylinder (hδ b.1) (cuttingSign_sq b.2) y⟩)
   apply (hf b.1).comp
   apply Continuous.subtype_mk
@@ -136,7 +136,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap
 
 universe u v w
 variable {V : Type v} {E : Type w}
@@ -145,14 +145,14 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2))
   (a : E → BoundaryAttachment)
 
-def allCore [Finite E] : TopologicalSpace.Opens (Σ v, PuncturedFactor N endpoint chart v) :=
+def allCore [Finite E] : TopologicalSpace.Opens (Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v) :=
   ⟨(⋃ (e : E) (b : Bool), range (fun z =>
       (⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ :
-        Σ v, PuncturedFactor N endpoint chart v)))ᶜ,
+        Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v)))ᶜ,
     (isClosed_iUnion_of_finite fun e => isClosed_iUnion_of_finite fun b =>
       (isCompact_range (continuous_sigmaMk.comp
         (continuous_boundaryPoint N endpoint chart hdisj e b))).isClosed).isOpen_compl⟩
@@ -183,7 +183,7 @@ theorem allSeamChart_neg (e : E) (p : SelfAttachment.directSeamDomain)
   simp only [allSeamChart, comp_apply, seamChart, dite_eq_right (not_le.mpr ht)]
   rfl
 
-theorem allSeamChart_zero (e : E) (z : SelfAttachment.Sphere (n := 3)) :
+theorem allSeamChart_zero (e : E) (z : SelfAttachment.Defs.Sphere (n := 3)) :
     allSeamChart N endpoint chart hdisj a e
       ⟨(z, 0), mem_univ _, by norm_num [SelfAttachment.directSeamDomain]⟩ =
       Quot.mk _ ⟨endpoint e false, boundaryPoint N endpoint chart hdisj e false z⟩ := by
@@ -205,7 +205,7 @@ theorem all_local_maps_cover [Finite E]
     · right
       have hx' : x ∈ ⋃ (e : E) (b : Bool), range (fun z =>
           (⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ :
-            Σ v, PuncturedFactor N endpoint chart v)) := not_not.mp hx
+            Σ v, PairedBallGluing.PuncturedFactor N endpoint chart v)) := not_not.mp hx
       obtain ⟨e, hx'⟩ := mem_iUnion.mp hx'
       obtain ⟨b, z, rfl⟩ := mem_iUnion.mp hx'
       cases b with
@@ -226,6 +226,6 @@ theorem range_allCoreInclusion_union_iUnion_range_allSeamChart [Finite E] :
   · exact Or.inl h
   · exact Or.inr (mem_iUnion.mpr ⟨e, _, hz⟩)
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap
 end
 end PairedBallAllSeam

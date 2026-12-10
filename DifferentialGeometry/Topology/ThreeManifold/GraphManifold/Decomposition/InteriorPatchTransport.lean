@@ -15,12 +15,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u v w z
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -104,4 +104,4 @@ theorem transportInteriorPatch_image (A : Set X) (hA : A ⊆ p.source) :
   · rintro ⟨b, ⟨a, ha, rfl⟩, rfl⟩
     exact ⟨a, ha, T.transportInteriorPatch_apply I p x hx hI a (hA ha)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

@@ -43,15 +43,15 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.FiniteMetric
 
 theorem metricSpray_smul_snd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ContinuousDualEquiv E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (y w : E) (s : ℝ) :
-    metricSpray b (y, s • w) =
-      (s • (metricSpray b (y, w)).1, (s * s) • (metricSpray b (y, w)).2) := by
-  simp [metricSpray, smul_smul]
+    Equation.MetricSpray.metricSpray b (y, s • w) =
+      (s • (Equation.MetricSpray.metricSpray b (y, w)).1, (s * s) • (Equation.MetricSpray.metricSpray b (y, w)).2) := by
+  simp [Equation.MetricSpray.metricSpray, smul_smul]
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Geodesic.FiniteMetric
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -65,7 +65,7 @@ theorem geodesicSpray_smul {n : ℕ∞ω}
     g.geodesicSpray (⟨q.proj, s • q.snd⟩ : TangentBundle I M) =
       ((s • (g.geodesicSpray q).1, (s * s) • (g.geodesicSpray q).2) : E × E) := by
   unfold geodesicSpray
-  exact DifferentialGeometry.MetricKoszul.metricSpray_smul_snd _ _ _ _
+  exact DifferentialGeometry.Geometry.Geodesic.FiniteMetric.metricSpray_smul_snd _ _ _ _
 
 omit [FiniteDimensional ℝ E] in
 theorem extChartAt_tangent_smul (q p : TangentBundle I M)

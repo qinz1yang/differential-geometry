@@ -6,8 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -87,8 +86,8 @@ theorem loopBallArcBase_smooth : ContMDiff (𝓡∂ 1) (𝓡 2) ∞ loopBallArcB
   exact loopCircleProjection_smooth.comp hd
 
 theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
-    Complex.arg (modelPlaneComplex (loopBallArcBase t).val) =
-      -modelAngleScale 1 * GraphManifold.latitudeHeight t := by
+    Complex.arg (SolidTorus.modelPlaneComplex (loopBallArcBase t).val) =
+      -SolidTorus.modelAngleScale 1 * GraphManifold.latitudeHeight t := by
   have hs := arcSlabSource t
   have ha := arg_modelSecond_mul_exp (by norm_num : 0 < 1)
     (a := -2) (p := (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) hs
@@ -106,9 +105,9 @@ theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
     have h1 : loopBallArcImageRadius t ^ 2 ≤ 1 :=
       pow_le_one₀ hpos.le (loopBallArcImageRadius_le t)
     linarith only [h1]
-  change Complex.arg (modelPlaneComplex
+  change Complex.arg (SolidTorus.modelPlaneComplex
     (loopCircleProjection ⟨loopBallAnnulus (1, t), loopBallAnnulus_domain 1 t⟩).val) = _
-  rw [loopCircleProjection_val, modelPlaneComplex.apply_symm_apply]
+  rw [loopCircleProjection_val, SolidTorus.modelPlaneComplex.apply_symm_apply]
   change Complex.arg (sphereSecond (loopBallAnnulus (1, t))) = _
   rw [loopBallAnnulus_model]
   have he := sphereSecond_modelSphere.{0} 1
@@ -117,7 +116,7 @@ theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
   ring
 
 theorem loopBallArcBase_slit (t : Set.Icc (0 : ℝ) 1) :
-    modelPlaneComplex (loopBallArcBase t).val ∈ Complex.slitPlane := by
+    SolidTorus.modelPlaneComplex (loopBallArcBase t).val ∈ Complex.slitPlane := by
   have ht := arcSlabChart.map_source (arcSlabSource t)
   have he : arcSlabChart
       (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t) =
@@ -127,16 +126,16 @@ theorem loopBallArcBase_slit (t : Set.Icc (0 : ℝ) 1) :
     (Circle.exp (-modelSlabAngle 1 (-2)) : ℂ) ∈ Complex.slitPlane at ht
   have hangle : modelSlabAngle 1 (-2) = 0 := by norm_num [modelSlabAngle]
   rw [hangle, neg_zero, Circle.exp_zero, Circle.coe_one, mul_one] at ht
-  change modelPlaneComplex
+  change SolidTorus.modelPlaneComplex
     (loopCircleProjection ⟨loopBallAnnulus (1, t), loopBallAnnulus_domain 1 t⟩).val ∈ _
-  rw [loopCircleProjection_val, modelPlaneComplex.apply_symm_apply]
+  rw [loopCircleProjection_val, SolidTorus.modelPlaneComplex.apply_symm_apply]
   exact ht.2
 
 theorem loopBallArcBase_injective : Function.Injective loopBallArcBase := by
   intro t s he
-  have hh := congrArg (fun z : loopCircleBase => Complex.arg (modelPlaneComplex z.val)) he
+  have hh := congrArg (fun z : loopCircleBase => Complex.arg (SolidTorus.modelPlaneComplex z.val)) he
   rw [loopBallArcBase_arg, loopBallArcBase_arg] at hh
-  have hk := modelAngleScale_pos (by norm_num : 0 < 1)
+  have hk := SolidTorus.modelAngleScale_pos (by norm_num : 0 < 1)
   have hheight : GraphManifold.latitudeHeight t = GraphManifold.latitudeHeight s :=
     mul_left_cancel₀ (neg_ne_zero.mpr hk.ne') hh
   apply Subtype.ext

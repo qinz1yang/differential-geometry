@@ -20,7 +20,7 @@ open scoped Topology
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace ODE
+namespace Calculus.Variation
 
 lemma deriv_prodMk_fst {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : ℝ × ℝ → E} {s t : ℝ} (hH : DifferentiableAt ℝ H (s, t)) :
@@ -185,7 +185,7 @@ theorem variationField_isJacobi_of_secondOrderODE
   rw [hV2]
   exact hchain
 
-end ODE
+end Calculus.Variation
 end Analysis
 end DifferentialGeometry
 
@@ -245,7 +245,7 @@ private theorem deriv_snd_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (0, 1)) =
       (fun p : ℝ × ℝ => deriv (f p.1) p.2) := by
     funext p
-    exact (ODE.deriv_prodMk_snd (H := G)
+    exact (Variation.deriv_prodMk_snd (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 
@@ -263,7 +263,7 @@ private theorem deriv_fst_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (1, 0)) =
       (fun p : ℝ × ℝ => deriv (fun u : ℝ => f u p.2) p.1) := by
     funext p
-    exact (ODE.deriv_prodMk_fst (H := G)
+    exact (Variation.deriv_prodMk_fst (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 

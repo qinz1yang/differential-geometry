@@ -95,14 +95,14 @@ private def metricOnImage
     (g : SmoothRiemannianMetric I P) (f : P → Q)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f) :
     SmoothRiemannianMetric I hf.image :=
-  Diffeomorph.pullbackMetricCross g (diffeomorphOntoImage f hf hinj).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (diffeomorphOntoImage f hf hinj).symm
 
 private theorem metricOnImage_pullback
     (g : SmoothRiemannianMetric I P) (f : P → Q)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f) :
-    Diffeomorph.pullbackMetricCross (metricOnImage g f hf hinj)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (metricOnImage g f hf hinj)
       (diffeomorphOntoImage f hf hinj) = g :=
-  Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
 
 private theorem metricOnImage_inner
     (g : SmoothRiemannianMetric I P) (f : P → Q)
@@ -115,7 +115,7 @@ private theorem metricOnImage_inner
     hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hpull := congrArg (fun k : SmoothRiemannianMetric I P => k.inner x (A.symm v) (A.symm w))
     (metricOnImage_pullback g f hf hinj)
-  rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_diffeomorphOntoImage, ← hcoe] at hpull
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, mfderiv_diffeomorphOntoImage, ← hcoe] at hpull
   change (metricOnImage g f hf hinj).inner (diffeomorphOntoImage f hf hinj x)
     (A (A.symm v)) (A (A.symm w)) = g.inner x (A.symm v) (A.symm w) at hpull
   simpa only [ContinuousLinearEquiv.apply_symm_apply, localPushInner_apply] using hpull
@@ -178,12 +178,12 @@ theorem exists_unique_metric_of_localDiffeomorph_cover
   have hpull : ∀ i, localPullMetric G (f i) (hf i) = g i := by
     intro i
     have hi := congrArg (fun k : SmoothRiemannianMetric I (U i) =>
-      Diffeomorph.pullbackMetricCross k (diffeomorphOntoImage (f i) (hf i) (hinj i))) (hG i)
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross k (diffeomorphOntoImage (f i) (hf i) (hinj i))) (hG i)
     rw [metricOnImage_pullback] at hi
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have he := congrArg (fun k : SmoothRiemannianMetric I (P i) => k.inner x v w) hi
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       mfderiv_diffeomorphOntoImage] at he
     exact he
   refine ⟨G, hpull, ?_⟩

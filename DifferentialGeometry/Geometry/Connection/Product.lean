@@ -15,7 +15,7 @@ public section
 noncomputable section
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.VectorField
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -113,7 +113,7 @@ theorem leviCivita_productVectorField_apply
       (Y'.contMDiff.mdifferentiable (by simp) x.2)
       (Z'.contMDiff.mdifferentiable (by simp) x.2)]
     ring
-  exact DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq m htest
+  exact DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq m htest
 
 theorem leviCivita_productVectorField
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

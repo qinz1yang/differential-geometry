@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem tangent_dimH_le_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -157,4 +157,4 @@ theorem spherical_direction_comparison_of_intrinsic_eight_comparison_and_dimH
     hcurves p hR (by omega : 1 ≤ n + 1) hdim' hlocal hq
   exact fun ξ => fourPointSphericalComparison_ball_of_cone_comparison hcone ξ
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

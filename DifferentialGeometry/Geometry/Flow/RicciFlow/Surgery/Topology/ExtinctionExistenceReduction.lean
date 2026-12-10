@@ -20,10 +20,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_initialScalarBarrier_of_compact
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel 1 M] [CompactSpace M] [T2Space M]
-    [Nonempty M] (g : SmoothRiemannianMetric ThreeModel M) :
-    ∃ c : ℝ, 0 < c ∧ InitialScalarBarrier g c := by
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 M] [CompactSpace M] [T2Space M]
+    [Nonempty M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) :
+    ∃ c : ℝ, 0 < c ∧ Extinction.Families.InitialScalarBarrier g c := by
   obtain ⟨c, hc, hbar⟩ :=
     DifferentialGeometry.Geometry.Curvature.exists_pos_scalarBarrier_of_compact
       (fun x => DifferentialGeometry.Geometry.Curvature.metricScalarAt g x)
@@ -43,7 +43,7 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_scalarLowerBo
     [SimplyConnectedSpace M.Carrier]
     {g : SmoothRiemannianMetric (𝓡 3) M.Carrier}
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     (parameters : ℝ → CutoffParameters)
     (cutoff : ∀ (b : ℝ) (hb : 0 < b),
@@ -51,13 +51,13 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_scalarLowerBo
         GeometricCutoffRecord (T.toObservationTower.observe b hb.le) i (parameters b))
     {c : ℝ} (hc : 0 < c)
     (hscalar : ∀ (b : ℝ) (hb : 0 < b),
-      HistoryScalarLowerBound (T.toObservationTower.observe b hb.le) c) :
+      Extinction.Families.HistoryScalarLowerBound (T.toObservationTower.observe b hb.le) c) :
     Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
   letI : ConnectedSpace
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
     M.connected
   letI : SimplyConnectedSpace
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
     inferInstanceAs (SimplyConnectedSpace M.Carrier)
   (T.toObservationTower.uniformRecordsAbove_of_scalarLowerBound parameters cutoff hc hscalar).elim
     fun _ h => exists_poincare_controlled_extinction_of_extinctObservationTower M g

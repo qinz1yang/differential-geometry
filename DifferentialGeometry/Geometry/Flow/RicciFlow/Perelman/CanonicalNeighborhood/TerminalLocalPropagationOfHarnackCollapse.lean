@@ -12,9 +12,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -36,13 +35,13 @@ theorem modelCurvatureBoundNearBase_of_harnackCollapseBound (hdim : Module.finra
   intro L hL hbase s hs y hy
   have hK : KappaSolutions.KLim (I := I) kappa L :=
     KappaSolutions.ancientKappaThree_toKLim (I := I) L hL hdim
-  have h := (hbound ancientTimeInterval L hK hbase 3 y hy s hs.2).2
+  have h := (hbound DifferentialGeometry.Geometry.Neck.ancientTimeInterval L hK hbase 3 y hy s hs.2).2
   calc L.rmNormSq (I := I) s y ≤ 3 * C 3 ^ 2 := h
     _ = (Real.sqrt 3 * C 3) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
 
 theorem local_propagation_of_harnackCollapseBound {kappa : ℝ}
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -53,29 +52,29 @@ theorem local_propagation_of_harnackCollapseBound {kappa : ℝ}
                 ∀ y v, (y, v) ∈ frozenBackwardCylinder (X.term i).S z s c c L →
                   -6 * (X.scale i)⁻¹ * Phi 0 ≤ (X.term i).S.scalar v y ∧
                   (X.term i).S.scalar v y ≤ 4 * L ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤
+                  Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S v y) ≤
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) :=
   local_propagation_of_modelBound
-    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) h)
+    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace]) h)
 
 theorem good_point_derivatives_of_harnackCollapseBound {kappa : ℝ}
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → interior D.carrier ⊆ D.regular →
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
           ∀ x t, Nonempty (WindowedModelWitness eps kappa S D x t) →
-            (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+            (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |Evolution.Curvature.scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C * S.scalar t x ^ 2 :=
   good_point_derivatives_of_modelCurvatureBound
-    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) h)
+    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace]) h)
 
 theorem exists_terminalLocalPropagationBound_of_harnackCollapseBound {kappa : ℝ}
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa) :
     ∃ c : ℝ, 0 < c ∧ TerminalLocalPropagationBound.{u} kappa c := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     local_propagation_of_harnackCollapseBound h
@@ -86,21 +85,21 @@ theorem exists_terminalLocalPropagationBound_of_harnackCollapseBound {kappa : �
   exact ⟨(hi s hs z).1, fun y v hv => ((hi s hs z).2 y v hv).2.1⟩
 
 theorem exists_terminalLocalPropagationBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    {kappa : ℝ} (hseed : KappaSolutions.KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
-    (hcollapse : KappaSolutions.KLimThreeCollapseRadius.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
+    {kappa : ℝ} (hseed : KappaSolutions.KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa)
+    (hcollapse : KappaSolutions.KLimThreeCollapseRadius.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa) :
     ∃ c : ℝ, 0 < c ∧ TerminalLocalPropagationBound.{u} kappa c :=
   exists_terminalLocalPropagationBound_of_harnackCollapseBound
     (KappaSolutions.kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hseed hcollapse)
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace]) hseed hcollapse)
 
 theorem exists_terminalLocalPropagationBound_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
     ∃ c : ℝ, 0 < c ∧ TerminalLocalPropagationBound.{u} kappa c :=
   exists_terminalLocalPropagationBound_of_harnackCollapseBound
-    (KappaSolutions.kLimHarnackCollapseBound_of_nonpos (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) h)
+    (KappaSolutions.kLimHarnackCollapseBound_of_nonpos (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace]) h)
 
 theorem recentered_source_bound_of_harnackCollapseBound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa) :
     ∃ c : ℝ, 0 < c ∧ TerminalLocalPropagationBound.{u} kappa c ∧
       (RecenteredScalarBoundBeyondRadius.{u} kappa sigma Phi c →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -108,7 +107,7 @@ theorem recentered_source_bound_of_harnackCollapseBound {kappa sigma : ℝ} {Phi
             ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
               ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
                 (X.term i).S.scalar s z ≤ A →
-                Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
+                DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric s) z y ≤ D →
                   (X.term i).S.scalar s y ≤ C) := by
   obtain ⟨c, hc, hlocal⟩ := exists_terminalLocalPropagationBound_of_harnackCollapseBound h
   exact ⟨c, hc, hlocal, fun hfar =>

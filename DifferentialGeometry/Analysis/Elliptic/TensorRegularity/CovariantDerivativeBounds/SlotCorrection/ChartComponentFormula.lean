@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -17,12 +16,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,16 +46,16 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
               (fun i : Fin r =>
                 (chartTrivializationLinearMap (I := I) (M := M) α b).comp
                   (tangentLinearMapToModel
-                    (tangentSlotCLM (I := I) r k
+                    (SlotSubstitution.tangentSlotCLM (I := I) r k
                       (chartLeviCivitaParallelCLM (I := I) g α b B) i))))))
         (fun j : Fin s =>
           chartTrivializationLinearMapSymm (I := I) (M := M) α b
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j))) := by
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j))) := by
   classical
-  rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
+  rw [Spectral.Tensor.TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
     r s α hb (chartTensorRSInputSlotCorrection (I := I) r s g α T B b k)]
-  rw [tensorChartComponentProjection_apply]
-  rw [chartRSTwistInv_apply]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_apply]
+  rw [Spectral.Tensor.ChartTensor.InnerBounds.chartRSTwistInv_apply]
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
@@ -69,7 +65,7 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
             (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
       (fun j : Fin s =>
         chartTrivializationLinearMapSymm (I := I) (M := M) α b
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j))) = _
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j))) = _
   rw [Tensor0SSpace.toModel_apply_model_vector]
   change Tensor0SSpace.eval
       (chartTensorRSInputSlotCorrection (I := I) r s g α T B b k
@@ -79,7 +75,7 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
       (fun j : Fin s =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j)))) = _
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j)))) = _
   rw [chartTensorRSInputSlotCorrection_apply (I := I) r s g α T B b k
     (Tensor0SSpace.ofModel
       ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
@@ -87,10 +83,10 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
     (fun j : Fin s =>
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
         (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j))))]
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j))))]
   have hsubst :
-      tensorSlotSubstCLM (I := I) r b
-          (tangentSlotCLM (I := I) r k
+      SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+          (SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b B))
           (Tensor0SSpace.ofModel
             ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
@@ -100,14 +96,14 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
             (fun i : Fin r =>
               (chartTrivializationLinearMap (I := I) (M := M) α b).comp
                 (tangentLinearMapToModel
-                  (tangentSlotCLM (I := I) r k
+                  (SlotSubstitution.tangentSlotCLM (I := I) r k
                     (chartLeviCivitaParallelCLM (I := I) g α b B) i)))) := by
     apply Tensor0SSpace.toModel_injective
     refine ContinuousMultilinearMap.ext ?_
     intro v
     change Tensor0SSpace.eval
-        (tensorSlotSubstCLM (I := I) r b
-          (tangentSlotCLM (I := I) r k
+        (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+          (SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b B))
           (Tensor0SSpace.ofModel
             ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
@@ -117,10 +113,10 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
         (fun i : Fin r =>
           (chartTrivializationLinearMap (I := I) (M := M) α b).comp
             (tangentLinearMapToModel
-              (tangentSlotCLM (I := I) r k
+              (SlotSubstitution.tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b B) i)))) v
     rw [tensorSlotSubstCLM_apply (I := I) r b
-      (tangentSlotCLM (I := I) r k
+      (SlotSubstitution.tangentSlotCLM (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b B))
       (Tensor0SSpace.ofModel
         ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
@@ -129,7 +125,7 @@ theorem chartTensorRSInputSlotCorrection_chartComp_formula
     change ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) b
-        (tangentSlotCLM (I := I) r k
+        (SlotSubstitution.tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b B) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) b).symm (v i)))) = _
     rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -158,15 +154,15 @@ theorem chartTensorRSOutputSlotCorrection_chartComp_formula
               (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
         (fun j : Fin s =>
           tangentLinearMapToModel
-            (tangentSlotCLM (I := I) s l
+            (SlotSubstitution.tangentSlotCLM (I := I) s l
               (chartLeviCivitaParallelCLM (I := I) g α b B) j)
             (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j)))) := by
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j)))) := by
   classical
-  rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
+  rw [Spectral.Tensor.TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
     r s α hb (chartTensorRSOutputSlotCorrection (I := I) r s g α T B b l)]
-  rw [tensorChartComponentProjection_apply]
-  rw [chartRSTwistInv_apply]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_apply]
+  rw [Spectral.Tensor.ChartTensor.InnerBounds.chartRSTwistInv_apply]
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
@@ -176,7 +172,7 @@ theorem chartTensorRSOutputSlotCorrection_chartComp_formula
             (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
       (fun j : Fin s =>
         chartTrivializationLinearMapSymm (I := I) (M := M) α b
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j))) = _
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j))) = _
   rw [Tensor0SSpace.toModel_apply_model_vector]
   change Tensor0SSpace.eval
       (chartTensorRSOutputSlotCorrection (I := I) r s g α T B b l
@@ -186,17 +182,17 @@ theorem chartTensorRSOutputSlotCorrection_chartComp_formula
       (fun j : Fin s =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j)))) = _
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j)))) = _
   rw [chartTensorRSOutputSlotCorrection_apply (I := I) r s g α T B b l]
   change Tensor0SSpace.eval
       (T b (Tensor0SSpace.ofModel
         ((dualCoordinateProductMultilinearMap (E := E) r Idx).compContinuousLinearMap
           (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
-      (fun j => tangentSlotCLM (I := I) s l
+      (fun j => SlotSubstitution.tangentSlotCLM (I := I) s l
         (chartLeviCivitaParallelCLM (I := I) g α b B) j
           ((tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
             (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx j))))) = _
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx j))))) = _
   rw [Tensor0SSpace.toModel_apply_model_vector]
   congr 1
 

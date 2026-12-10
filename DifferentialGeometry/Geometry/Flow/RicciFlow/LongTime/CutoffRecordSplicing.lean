@@ -9,19 +9,20 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem nominalRadius_heq_of_neck_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {E' : EventData.MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
     {δ : E.transition.trace.tubes.Index → ℝ} {δ' : E'.transition.trace.tubes.Index → ℝ}
     {k : E.transition.trace.tubes.Index → ℕ} {k' : E'.transition.trace.tubes.Index → ℕ}
     (hδ : HEq δ' δ) (hk : HEq k' k)
-    {N : ∀ α, NormalizedNeck E.terminal.metric (δ α) (k α)}
-    {N' : ∀ α, NormalizedNeck E'.terminal.metric (δ' α) (k' α)} (hN : HEq N' N)
+    {N : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E.terminal.metric (δ α) (k α)}
+    {N' : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E'.terminal.metric (δ' α) (k' α)} (hN : HEq N' N)
     {f : Nonempty E.transition.trace.tubes.Index → ℝ}
     {f' : Nonempty E'.transition.trace.tubes.Index → ℝ}
     (hf : ∀ h, 0 < f h) (hf' : ∀ h, 0 < f' h)
@@ -42,4 +43,4 @@ theorem nominalRadius_heq_of_neck_heq
   have h2 : f' ⟨α⟩ ^ 2 = f ⟨α⟩ ^ 2 := inv_injective h1
   exact (pow_left_inj₀ (hf' ⟨α⟩).le (hf ⟨α⟩).le two_ne_zero).mp h2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

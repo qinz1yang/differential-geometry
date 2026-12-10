@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Contraction
 @[expose] public section
 section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 
@@ -113,7 +113,7 @@ end Bundle.continuousMultilinearMap
 end
 end
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 

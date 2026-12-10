@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 open _root_.Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
@@ -34,11 +34,11 @@ theorem inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
     (hη : ContMDiffAt (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ η (z, t))
     (ht : η (z, t) ∈ U) (v w : A) :
     h.inner (f (η (z, t)))
-      (covDerivAlong h (fun r => f (η (z, r)))
+      (Derivative.CovariantDerivativeAlong.covDerivAlong h (fun r => f (η (z, r)))
         (fun r => mfderiv 𝓘(ℝ, A) J (fun q => f (η (q, r))) z v) t)
       (mfderiv 𝓘(ℝ, A) J (fun q => f (η (q, t))) z w) =
       g.inner (η (z, t))
-        (covDerivAlong g (fun r => η (z, r))
+        (Derivative.CovariantDerivativeAlong.covDerivAlong g (fun r => η (z, r))
           (fun r => mfderiv 𝓘(ℝ, A) I (fun q => η (q, r)) z v) t)
         (mfderiv 𝓘(ℝ, A) I (fun q => η (q, t)) z w) := by
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun r => η (z, r)) t :=
@@ -46,9 +46,9 @@ theorem inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
   have hswap : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, A)) I ∞
       (Function.uncurry fun r q => η (q, r)) (t, z) :=
     hη.comp (t, z) (contMDiffAt_snd.prodMk contMDiffAt_fst)
-  have hY : DifferentiableAt ℝ (chartRepAt (I := I) (fun r => η (z, r))
+  have hY : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) (fun r => η (z, r))
       (fun r => mfderiv 𝓘(ℝ, A) I (fun q => η (q, r)) z v) t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       (hswap.tangentMap_const_apply z v (by
         change (3 : WithTop ℕ∞) ≤ ∞
         exact WithTop.coe_le_coe.mpr le_top))
@@ -80,11 +80,11 @@ theorem inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
       mfderiv 𝓘(ℝ, A) J (fun q => f (η (q, t))) z w :=
     (mfderiv_comp_apply z ((hf ⟨η (z, t), ht⟩).mdifferentiableAt (by simp))
       hdiff.self_of_nhds w).symm
-  have hcov := covDerivAlong_congr_curve h
+  have hcov := Derivative.covDerivAlong_congr_curve h
     (fun r => mfderiv I J f (η (z, r))
       (mfderiv 𝓘(ℝ, A) I (fun q => η (q, r)) z v))
     (fun r => mfderiv 𝓘(ℝ, A) J (fun q => f (η (q, r))) z v)
     (EventuallyEq.refl _ _) hfield
   rw [← hcov, ← hnat, ← hchain, ← hmetric (η (z, t)) ht]
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality

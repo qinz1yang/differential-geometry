@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -100,7 +100,7 @@ def NearlyCuspidalBoundary.ofCollars {W : CompactCarrier.{u}}
 
 theorem deepTorus_edist (H : HyperbolicCusp) (S D₀ : ℝ)
     (h : ∀ x y : Topology.Torus, riemannianEDistOf H.torusMetric x y ≤ ENNReal.ofReal D₀) (x y : Topology.Torus) :
-    riemannianEDistOf (DifferentialGeometry.Geometry.Riemannian.Geodesic.deepCusp H S).torusMetric x y ≤
+    riemannianEDistOf (DifferentialGeometry.Geometry.Geodesic.deepCusp H S).torusMetric x y ≤
       ENNReal.ofReal (Real.exp (-S / 2) * D₀) := by
   change riemannianEDistOf (scaleMetric (Real.exp (-S)) (Real.exp_pos _) H.torusMetric) x y ≤ _
   rw [edistOf_scale, ← Real.exp_half, ENNReal.ofReal_mul (Real.exp_pos _).le]

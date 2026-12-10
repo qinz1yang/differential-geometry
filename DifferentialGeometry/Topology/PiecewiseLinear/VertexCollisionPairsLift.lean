@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry.Geometry DifferentialGeometry.Topology
+open Set DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

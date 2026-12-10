@@ -13,6 +13,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMassRigidity
 
+open DifferentialGeometry.Geometry.Metric.Convergence
+
 public section
 
 section
@@ -24,28 +26,27 @@ open DifferentialGeometry.RicciFlow.Entropy
 open Set Filter MeasureTheory
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 universe u uH
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H} [I.Boundaryless]
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
 theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
-    (F : PointedFlowData.{u, 0, uH} (I := I) ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, 0, uH} (I := I) ancientTimeInterval)
+    (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M]
     {subseq : ℕ → ℕ}
-    (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
+    (Phi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
@@ -65,7 +66,7 @@ theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
         (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
-      ∃ C : MetricConvergenceData (Phi.atTime
+      ∃ C : Convergence.MetricConvergenceData (Phi.atTime
         (X := backwardFlowSequence F tau htau q) (L := L) t),
       ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData
         (Phi.atTime (X := backwardFlowSequence F tau htau q) (L := L) t) i)
@@ -103,13 +104,13 @@ theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
     rfl
 
 theorem backward_flow_reducedLength_limit_scalar_pos
-    (F : PointedFlowData.{u, 0, uH} (I := I) ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, 0, uH} (I := I) ancientTimeInterval)
+    (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M]
     {subseq : ℕ → ℕ}
-    (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
+    (Phi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
@@ -129,7 +130,7 @@ theorem backward_flow_reducedLength_limit_scalar_pos
         (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
-      ∃ C : MetricConvergenceData (Phi.atTime
+      ∃ C : Convergence.MetricConvergenceData (Phi.atTime
         (X := backwardFlowSequence F tau htau q) (L := L) t),
       ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData
         (Phi.atTime (X := backwardFlowSequence F tau htau q) (L := L) t) i)
@@ -159,7 +160,7 @@ section
 noncomputable section
 open Set Filter
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
@@ -167,22 +168,22 @@ universe u uE uH
 section EuclideanModel
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H} [I.Boundaryless]
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
 private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
-    (F : PointedFlowData.{u, 0, uH} (I := I) ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (hescape : Tendsto tau atTop atTop) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
     ∃ (P : PointedRiemannianManifold.{u, 0, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ (Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-        (C : MetricConvergenceData Psi),
+      ∃ (Psi : Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+        (C : Convergence.MetricConvergenceData Psi),
         (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
         (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) ∧
         MetricComplete P ∧ ConnectedSpace P.M ∧
@@ -222,7 +223,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     ell hell hLip hsescape hconv' hcomp' (t := 2) (by norm_num)
   let P : PointedRiemannianManifold.{u, 0, uH} (I := I) :=
     { L.atTime (-1) with metric := scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.metric (-1)) }
-  let Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi := {
+  let Psi : Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi := {
     partialDiffeomorph := Phi.partialDiffeomorph
     source_exhausts := Phi.source_exhausts
     base_mem := Phi.base_mem
@@ -278,7 +279,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
       apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau _)).le
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff _ _).mpr
       intro m c v w
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator (-tau (phi i)) (neg_nonpos.mpr (htau _).le)
           (Psi.map i y) m c v w
   have hcomplete : MetricComplete P := by
@@ -311,7 +312,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
       (fun i x => redLength F.S 0 p (Phi.map i x) (tau (phi i)))
       (fun x => ell (x, projIcc 1 3 (by norm_num) 2)) atTop K
     rw [projIcc_of_mem (by norm_num : (1 : ℝ) ≤ 3) (show (2 : ℝ) ∈ Icc 1 3 by norm_num)]
-    dsimp only [P, PointedFlowData.atTime] at h' ⊢
+    dsimp only [P, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime] at h' ⊢
     simpa only [Function.comp_def, hscale, theta] using h'
 
 end EuclideanModel
@@ -320,22 +321,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_backward_slice_normalized_shrinker_of_reducedLength_bound
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (hescape : Tendsto tau atTop atTop) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
     ∃ (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ (Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-        (C : MetricConvergenceData Psi),
+      ∃ (Psi : Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+        (C : Convergence.MetricConvergenceData Psi),
         (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
         (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) ∧
         MetricComplete P ∧ ConnectedSpace P.M ∧
@@ -359,10 +360,10 @@ theorem exists_backward_slice_normalized_shrinker_of_reducedLength_bound
     exists_backward_slice_normalized_shrinker_of_euclidean_model G hG p tau htau hescape q
       (fun i => (hell (q i) (tau i)).trans_le (hbase i))
   obtain ⟨L, rfl⟩ := PointedRiemannianManifold.transContinuousLinearEquiv_surjective e P
-  change PointedRiemannianConvergenceMaps ((backwardSliceSequence F tau htau q).transContinuousLinearEquiv e)
+  change Convergence.PointedRiemannianConvergenceMaps ((backwardSliceSequence F tau htau q).transContinuousLinearEquiv e)
     (L.transContinuousLinearEquiv e) phi at Psi
   obtain ⟨C', hcanonical', href'⟩ :=
-    exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv e C hcanonical
+    Convergence.exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv e C hcanonical
   let Xi : L.M ≃ₘ⟮I, J⟯ L.M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I L.M e
   let f' : C^∞⟮I, L.M; ℝ⟯ := f.comp Xi.toContMDiffMap
   have hcomplete' : RiemannianMetricComplete L.metric := by
@@ -373,7 +374,7 @@ theorem exists_backward_slice_normalized_shrinker_of_reducedLength_bound
     refine ⟨hcomplete', ?_, ?_⟩
     · have h := Geometry.gradientRicciSoliton_pullbackCross hsol.2.1 Xi
       change Geometry.gradientRicciSoliton
-        (Diffeomorph.pullbackMetricCross (L.metric.transContinuousLinearEquiv e) Xi) f' 1 at h
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.metric.transContinuousLinearEquiv e) Xi) f' 1 at h
       rwa [SmoothRiemannianMetric.pullback_transContinuousLinearEquiv] at h
     · intro x
       have h := hsol.2.2 x
@@ -388,7 +389,7 @@ theorem exists_backward_slice_normalized_shrinker_of_reducedLength_bound
     exact (metricScalarAt_transContinuousLinearEquiv L.metric e x).symm ▸ hpos x
   · intro x
     have hc : metricAlgebraicCurvatureTensorAt
-        (Diffeomorph.pullbackMetricCross (L.metric.transContinuousLinearEquiv e) Xi) x ∈
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.metric.transContinuousLinearEquiv e) Xi) x ∈
           algebraicCurvatureOperatorNonnegativeCone := by
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff _ x).mpr
       intro m c v w

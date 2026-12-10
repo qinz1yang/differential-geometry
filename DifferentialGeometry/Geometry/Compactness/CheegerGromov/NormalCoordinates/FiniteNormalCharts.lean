@@ -60,14 +60,14 @@ noncomputable section
 
 open Bundle Set Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -280,12 +280,12 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) P.metric x v
     (∀ q : ℕ, q ≤ K → ∀ y : P.M,
       riemannianEDistOf P.metric p y < ENNReal.ofReal 1 →
-        curvDerivNorm q P.metric y ≤ A) →
-    HasInjRadiusAt P p ι →
+        Curvature.CurvatureOperator.Derivatives.curvDerivNorm q P.metric y ≤ A) →
+    Bounds.HasInjRadiusAt P p ι →
     ∀ Q : (EuclideanSpace ℝ (Fin n)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin n)), ∃ Φ : PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (EuclideanSpace ℝ (Fin n)) P.M ∞,
       Φ.source = Metric.ball (0 : (EuclideanSpace ℝ (Fin n))) (2 * a) ∧
       Φ.target = (intrinsicFramedExp P.metric hEnorm p ∘ Q) ''
@@ -320,7 +320,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   have h2ahalf : 2 * a < 1 / 2 := h2ar.trans_le hrhalf
   have h2ai : 2 * a < ι := by linarith only [hai, hι]
   let b : ℕ → ℝ := fun q => ContinuousMultilinearMap.polarConst q *
-    (2 * (2 ^ q * jacobiJetBound (fun _ => A) (1 / 2) 1 q ^ 2))
+    (2 * (2 ^ q * NormalCoordinates.Jacobi.jacobiJetBound (fun _ => A) (1 / 2) 1 q ^ 2))
   let D : ℝ := ∑ q : Fin (K + 1), max (b q) 0
   have hD : 0 ≤ D := Finset.sum_nonneg (fun _ _ => le_max_right _ _)
   have hbD (q : ℕ) (hq : q ≤ K) : b q ≤ D := by
@@ -357,22 +357,22 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       ‖v‖ₑ = ENNReal.ofReal
         (Real.sqrt (P.metric.inner x v v)) := by
     intro x v
-    exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := 𝓘(ℝ, E)) P.metric x v
   intro _ hcurv hinj Q
-  have hclosed : ∀ q : ℕ, q ≤ K → HasLocalCurvDerivBound P p (1 / 2) q A := by
+  have hclosed : ∀ q : ℕ, q ≤ K → NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound P p (1 / 2) q A := by
     intro q hq y hy
     exact hcurv q hq y (hy.trans_lt (by norm_num))
   have hRm : ∀ y : P.M, riemannianEDist 𝓘(ℝ, E) p y < ENNReal.ofReal 1 →
-      Real.sqrt (Tensor0SBundle.normSq0S P.metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric y 4
         (Curvature.metricRm04At P.metric y)) ≤ A := by
     intro y hy
     apply hcurv 0 (Nat.zero_le K) y
     rwa [riemannianEDistOf_eq_riemannianEDist P.metric hEnorm]
   let F : E → P.M := intrinsicFramedExp P.metric hEnorm p
   let B : E → E →L[ℝ] E →L[ℝ] ℝ := intrinsicFrameMetric P.metric hEnorm p
-  have hB : ContDiff ℝ ∞ B := contDiff_intrinsicFrameMetric P.metric hEnorm p
-  have hF : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ F := intrinsicFrame_smooth P.metric hEnorm p
+  have hB : ContDiff ℝ ∞ B := NormalCoordinates.Metric.contDiff_intrinsicFrameMetric P.metric hEnorm p
+  have hF : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ F := Exponential.Intrinsic.Framed.intrinsicFrame_smooth P.metric hEnorm p
   have hmetric : ∀ z ∈ Metric.ball (0 : E) (2 * a), ∀ v : E,
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2 := by
     intro z hz v
@@ -384,7 +384,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
     Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall P.metric hEnorm p hA.le
       (by linarith only [h2ahalf] : 2 * a ≤ 1) hRm
       (fun s hs hsr => herror s hs (hsr.trans h2ar.le))
-  obtain ⟨c⟩ := exists_intrinsic_ball_chart P.metric hEnorm p hlocal
+  obtain ⟨c⟩ := Exponential.Intrinsic.Framed.exists_intrinsic_ball_chart P.metric hEnorm p hlocal
     (hinj.injOn_ball hcomplete h2ai)
   have hderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
       ‖iteratedFDeriv ℝ q B z‖ ≤ D := by
@@ -392,12 +392,12 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
     have hzr : ‖z‖ ≤ (1 / 2 : ℝ) := by
       have hz' : ‖z‖ < 2 * a := by simpa only [Metric.mem_ball, dist_zero_right] using hz
       exact hz'.le.trans h2ahalf.le
-    exact (intrinsicFrameMetric_iteratedFDeriv_norm_le_of_curvature_bounds P hcomplete hconn p
+    exact (NormalCoordinates.Metric.intrinsicFrameMetric_iteratedFDeriv_norm_le_of_curvature_bounds P hcomplete hconn p
       K (fun _ => A) hclosed z q (1 / 2) le_rfl hzr hq).trans (hbD q hq)
   obtain ⟨Φ, hsource, htarget, heq, hzero, hsmooth, hinverse, hbound⟩ :=
     exists_rotated_chart_with_bounds P.metric F B hF hB rfl c.hom a D K ha c.source_eq
       (fun _ hz => c.hom_eq hz) hmetric hderiv Q
   exact ⟨Φ, hsource, htarget, heq,
-    hzero.trans (intrinsicFrame_zero P.metric hEnorm p), hsmooth, hinverse, hbound⟩
+    hzero.trans (Exponential.Intrinsic.Framed.intrinsicFrame_zero P.metric hEnorm p), hsmooth, hinverse, hbound⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates

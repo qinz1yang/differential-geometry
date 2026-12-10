@@ -10,8 +10,8 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -20,12 +20,12 @@ open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.mono_of_regular_strict_of_lt
     (hS : IsSolutionOn S D) {delta eps kappa : ℝ} {x : M} {t : ℝ}
@@ -35,7 +35,7 @@ theorem WindowedModelWitness.mono_of_regular_strict_of_lt
       ∀ y ∈ riemannianClosedBallOf
           ((W.monoOfRegular hS hde.le he hreg).model.S.metric 0)
           (W.monoOfRegular hS hde.le he hreg).model.basepoint (modelRadius eps),
-        tensor02CovDerivNormWith a ((W.monoOfRegular hS hde.le he hreg).comparison.jet b s)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a ((W.monoOfRegular hS hde.le he hreg).comparison.jet b s)
           ((W.monoOfRegular hS hde.le he hreg).model.S.metric s)
           ((W.monoOfRegular hS hde.le he hreg).model.S.metric s) y < eps := by
   intro a b hab s hs y hy
@@ -54,7 +54,7 @@ theorem WindowedModelWitness.exists_strict_of_lt
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint
             (modelRadius eps),
-          tensor02CovDerivNormWith a (W'.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.metric s) (W'.model.S.metric s) y < eps :=
   ⟨W.monoOfRegular hS hde.le he hreg, W.mono_of_regular_strict_of_lt hS hde he hreg⟩
 
@@ -93,12 +93,12 @@ theorem orientedWitness_exists_strict_of_lt
     ∃ W' : WindowedModelWitness eps kappa S D x t,
       (∃ oN : TangentOrientationSection W'.model.M,
         ∀ y ∈ W'.embedding.source,
-          ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W'.embedding y),
+          ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint
             (modelRadius eps),
-          tensor02CovDerivNormWith a (W'.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   obtain ⟨W, oN, hO⟩ := hw
   exact ⟨W.monoOfRegular hS hde.le he hreg, ⟨oN, hO⟩,
@@ -106,32 +106,32 @@ theorem orientedWitness_exists_strict_of_lt
 
 section RestrictOpen
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] {U : TopologicalSpace.Opens M}
-    (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N U ∞) (Φ : N → M)
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] {U : TopologicalSpace.Opens M}
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N U ∞) (Φ : N → M)
     (hF : ∀ z ∈ F.source, (F z : M) = Φ z) {y : N} (hy : y ∈ F.source) :
-    mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y := by
+    mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y = mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y := by
   have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] Φ :=
     Filter.eventuallyEq_of_mem (F.open_source.mem_nhds hy) hF
-  exact (DifferentialGeometry.mfderiv_subtypeVal_comp (I := Topology.Manifold.ThreeSpaceModel) (J := Topology.Manifold.ThreeSpaceModel) F y).symm.trans
+  exact (DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F y).symm.trans
     hlocal.mfderiv_eq
 
 omit [T2Space M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_preservesTangentOrientationAt
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-    (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.trans_subtypeVal_symm_preservesTangentOrientationAt
+    {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+    (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
     (o : TangentOrientationSection M) (oN : TangentOrientationSection N)
-    (hO : ∀ y ∈ Φ.source, ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y),
+    (hO : ∀ y ∈ Φ.source, ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y),
       PreservesTangentOrientationAt oN o Φ y hf) :
     ∀ y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm).source,
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩).symm).source,
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
         (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-          (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm) y),
+          (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩).symm) y),
         PreservesTangentOrientationAt oN (o.restrictOpen U)
           (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-            (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm) y hf := by
+            (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩).symm) y hf := by
   intro y hy
   have hy' := (trans_subtypeVal_symm_source U x Φ).le hy
   obtain ⟨hf, hpres⟩ := hO y hy'.1
@@ -157,7 +157,7 @@ def WindowedModelWitness.toRestrictOpen
       (modelRadius eps + 1) ⊆ (U : Set M)) :
     WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t := by
   let F := W.embedding.trans
-    (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm
+    (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩).symm
   have hsc : (solutionOnRestrictOpen S U).scalar t x = S.scalar t x.val :=
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := by rw [hsc]; exact W.scalar_pos
@@ -230,7 +230,7 @@ theorem WindowedModelWitness.toRestrictOpen_embedding
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).embedding = W.embedding.trans
-      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm := rfl
+      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩).symm := rfl
 
 omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.toRestrictOpen_strict
@@ -239,12 +239,12 @@ theorem WindowedModelWitness.toRestrictOpen_strict
       (modelRadius eps + 1) ⊆ (U : Set M))
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
-        tensor02CovDerivNormWith a (W.comparison.jet b s)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.metric s) (W.model.S.metric s) y < eps) :
     ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf ((W.toRestrictOpen hU).model.S.metric 0)
           (W.toRestrictOpen hU).model.basepoint (modelRadius eps),
-        tensor02CovDerivNormWith a ((W.toRestrictOpen hU).comparison.jet b s)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a ((W.toRestrictOpen hU).comparison.jet b s)
           ((W.toRestrictOpen hU).model.S.metric s)
           ((W.toRestrictOpen hU).model.S.metric s) y < eps :=
   hstrict
@@ -256,13 +256,13 @@ theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y),
         PreservesTangentOrientationAt oN o W.embedding y hf) :
     ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
         PreservesTangentOrientationAt oN (o.restrictOpen U) (W.toRestrictOpen hU).embedding y
           hf := by
-  exact trans_subtypeVal_symm_preservesTangentOrientationAt (N := W.model.M)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.trans_subtypeVal_symm_preservesTangentOrientationAt (N := W.model.M)
     U x W.embedding o oN hO
 
 omit [SigmaCompactSpace ↥U] in
@@ -272,7 +272,7 @@ theorem WindowedModelWitness.orientedWitness_toRestrictOpen
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y),
         PreservesTangentOrientationAt oN o W.embedding y hf) :
     OrientedWitness (solutionOnRestrictOpen S U) D (o.restrictOpen U) eps kappa x t :=
   ⟨W.toRestrictOpen hU, oN, W.toRestrictOpen_preservesTangentOrientationAt hU o oN hO⟩

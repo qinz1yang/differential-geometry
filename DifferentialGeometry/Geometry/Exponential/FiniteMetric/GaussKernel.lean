@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Exponential.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
@@ -23,4 +23,4 @@ local instance gaussBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[�
 local instance gaussBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Exponential.FiniteMetric

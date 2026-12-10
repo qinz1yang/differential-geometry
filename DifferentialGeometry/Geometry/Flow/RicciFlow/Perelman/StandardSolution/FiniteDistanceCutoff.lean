@@ -10,34 +10,34 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Filter Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Bundle Filter Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
 def profileGradientCost : ℝ :=
-  Classical.choose DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+  Classical.choose DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
 
 private theorem profileGradientCost_spec :
     0 ≤ profileGradientCost ∧ ∀ z : ℝ,
-      (deriv DifferentialGeometry.Analysis.CutoffProfile.value z) ^ 2 ≤
-        profileGradientCost * DifferentialGeometry.Analysis.CutoffProfile.value z :=
-  Classical.choose_spec DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+      (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value z) ^ 2 ≤
+        profileGradientCost * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value z :=
+  Classical.choose_spec DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
 
 def finiteDistanceCutoffConstant (n : ℕ) : ℝ :=
   1 + (64 * profileGradientCost +
-    DifferentialGeometry.Analysis.CutoffProfile.derivBound * (136 * (n : ℝ) ^ 2 + 64)) *
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound * (136 * (n : ℝ) ^ 2 + 64)) *
       Real.exp (2 * (n : ℝ) ^ 2)
 
 theorem finiteDistanceCutoffConstant_pos (n : ℕ) :
     0 < finiteDistanceCutoffConstant n := by
   have hG := profileGradientCost_spec.1
-  have hD := DifferentialGeometry.Analysis.CutoffProfile.derivBound_nonneg
+  have hD := DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
   unfold finiteDistanceCutoffConstant
   positivity
 
@@ -45,11 +45,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-def finiteDistanceCutoff (S : SolutionFamily (I := I) (M := M))
+def finiteDistanceCutoff (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (R : ℝ) (O : M) (s : ℝ) (x : M) : ℝ :=
-  DifferentialGeometry.Analysis.CutoffProfile.evalue
+  DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
     (ENNReal.ofReal ((8 / R) *
         Real.exp (((Module.finrank ℝ E : ℝ) ^ 2 / R ^ 2) * s)) *
       riemannianEDistOf (I := I) (S.metric s) O x)
@@ -59,27 +59,27 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem profile_of_scaled_support
-    (S : SolutionFamily (I := I) (M := M)) (O : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (O : M)
     {T t n Lambda alpha U eps : ℝ} {x : M}
     (ha : 0 < alpha) (hU : 0 ≤ U) (hn : 1 ≤ n)
     (hC : 0 ≤ eps)
     (he : Real.exp (Lambda * t) ≤ U)
     (hgradCost : profileGradientCost * alpha ^ 2 * U ^ 2 ≤ eps)
-    (hparCost : DifferentialGeometry.Analysis.CutoffProfile.derivBound *
+    (hparCost : DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound *
       (2 * (n - 1) * alpha ^ 2 * U ^ 2 +
         alpha * U * Real.sqrt ((n - 1) * Lambda) + alpha ^ 2 * U ^ 2) ≤ eps)
     (hedist : ContinuousWithinAt
       (fun p : ℝ × M => riemannianEDistOf (I := I) (S.metric p.1) O p.2)
       (spacetimeSlab (M := M) T) (t, x))
     (hfinite : riemannianEDistOf (I := I) (S.metric t) O x ≠ ⊤)
-    (F : DistanceBarrier.ScaledDistanceSupport (I := I) S O T t x n Lambda
+    (F : Estimates.Distance.ScaledDistanceSupport (I := I) S O T t x n Lambda
       (riemannianEDistOf (I := I) (S.metric t) O x).toReal) :
-    Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG S) T eps
-      (fun s y => DifferentialGeometry.Analysis.CutoffProfile.evalue
+    Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T eps
+      (fun s y => DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
         (ENNReal.ofReal (alpha * Real.exp (Lambda * s)) *
           riemannianEDistOf (I := I) (S.metric s) O y)) t x) := by
   let u : ℝ → M → ℝ := fun s y => alpha * F.rho s y
-  let phi : ℝ → M → ℝ := fun s y => DifferentialGeometry.Analysis.CutoffProfile.value (u s y)
+  let phi : ℝ → M → ℝ := fun s y => DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u s y)
   have hu_time := F.time_diff.const_mul alpha
   have hu_space : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (u t) y := by
     filter_upwards [F.space_diff_nhds] with y hy
@@ -95,12 +95,12 @@ private theorem profile_of_scaled_support
   have hu_grad : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (T% (gradientFun (I := I) (S.metric t) (u t))) x :=
     grad_comp_mdiffAt (S.metric t) hlin hlin' F.space_diff_nhds F.grad_diff
-  have hvalue : Differentiable ℝ DifferentialGeometry.Analysis.CutoffProfile.value :=
-    DifferentialGeometry.Analysis.CutoffProfile.contDiff.differentiable (by simp)
+  have hvalue : Differentiable ℝ DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value :=
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.contDiff.differentiable (by simp)
   have hvalue' : DifferentiableAt ℝ
-      (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x) := by
-    have hC2 : ContDiff ℝ 2 DifferentialGeometry.Analysis.CutoffProfile.value :=
-      DifferentialGeometry.Analysis.CutoffProfile.contDiff.of_le (WithTop.coe_le_coe.mpr le_top)
+      (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value) (u t x) := by
+    have hC2 : ContDiff ℝ 2 DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value :=
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.contDiff.of_le (WithTop.coe_le_coe.mpr le_top)
     exact (hC2.deriv' (n := 1)).differentiable (by simp) (u t x)
   have hphi_time : DifferentiableWithinAt ℝ (fun s => phi s x) (Icc 0 T) t := by
     exact (hvalue (u t x)).comp_differentiableWithinAt t hu_time
@@ -112,13 +112,13 @@ private theorem profile_of_scaled_support
     grad_comp_mdiffAt (S.metric t) hvalue hvalue' hu_space hu_grad
   have hreal (s : ℝ) (y : M)
       (hy : riemannianEDistOf (I := I) (S.metric s) O y ≠ ⊤) :
-      DifferentialGeometry.Analysis.CutoffProfile.evalue
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
           (ENNReal.ofReal (alpha * Real.exp (Lambda * s)) *
             riemannianEDistOf (I := I) (S.metric s) O y) =
-        DifferentialGeometry.Analysis.CutoffProfile.value
+        DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value
           (alpha * (Real.exp (Lambda * s) *
             (riemannianEDistOf (I := I) (S.metric s) O y).toReal)) := by
-    rw [DifferentialGeometry.Analysis.CutoffProfile.evalue_eq_value
+    rw [DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_eq_value
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hy), ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (mul_pos ha (Real.exp_pos _)).le]
     congr 1
@@ -127,7 +127,7 @@ private theorem profile_of_scaled_support
       riemannianEDistOf (I := I) (S.metric p.1) O p.2 ≠ ⊤ := by
     filter_upwards [hedist (Iio_mem_nhds hfinite.lt_top)] with p hp
     exact ne_of_lt hp
-  have heq : phi t x = DifferentialGeometry.Analysis.CutoffProfile.evalue
+  have heq : phi t x = DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
       (ENNReal.ofReal (alpha * Real.exp (Lambda * t)) *
         riemannianEDistOf (I := I) (S.metric t) O x) := by
     rw [hreal t x hfinite]
@@ -135,13 +135,13 @@ private theorem profile_of_scaled_support
     rw [F.eq_at]
   have hlower : ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
       0 ≤ phi p.1 p.2 ∧ phi p.1 p.2 ≤
-        DifferentialGeometry.Analysis.CutoffProfile.evalue
+        DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
           (ENNReal.ofReal (alpha * Real.exp (Lambda * p.1)) *
             riemannianEDistOf (I := I) (S.metric p.1) O p.2) := by
     filter_upwards [F.upper_nhds, hfinite_nhds] with p hp hfin
-    refine ⟨(DifferentialGeometry.Analysis.CutoffProfile.mem_Icc _).1, ?_⟩
+    refine ⟨(DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.mem_Icc _).1, ?_⟩
     rw [hreal p.1 p.2 hfin]
-    exact DifferentialGeometry.Analysis.CutoffProfile.antitone_value
+    exact DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.antitone_value
       (mul_le_mul_of_nonneg_left hp ha.le)
   have hgrad_u : gradientFun (I := I) (S.metric t) (u t) x =
       alpha • gradientFun (I := I) (S.metric t) (F.rho t) x := by
@@ -161,7 +161,7 @@ private theorem profile_of_scaled_support
     exact (mul_le_mul_of_nonneg_left F.grad_sq (sq_nonneg alpha)).trans
       (mul_le_mul_of_nonneg_left hexp2 (sq_nonneg alpha))
   have hgrad_phi : gradientFun (I := I) (S.metric t) (phi t) x =
-      deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x) •
+      deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u t x) •
         gradientFun (I := I) (S.metric t) (u t) x :=
     gradientFun_comp (S.metric t) (hvalue (u t x)) hu_space.self_of_nhds
   have hgradient : (S.metric t).inner x
@@ -169,39 +169,39 @@ private theorem profile_of_scaled_support
       (gradientFun (I := I) (S.metric t) (phi t) x) ≤ eps * phi t x := by
     rw [hgrad_phi, SmoothRiemannianMetric.metric_inner_smul_self]
     have hprofile := profileGradientCost_spec.2 (u t x)
-    have hphi0 := (DifferentialGeometry.Analysis.CutoffProfile.mem_Icc (u t x)).1
+    have hphi0 := (DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.mem_Icc (u t x)).1
     calc
-      _ ≤ (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x)) ^ 2 *
+      _ ≤ (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u t x)) ^ 2 *
           (alpha ^ 2 * U ^ 2) := mul_le_mul_of_nonneg_left hGu (sq_nonneg _)
       _ ≤ (profileGradientCost * phi t x) * (alpha ^ 2 * U ^ 2) :=
         mul_le_mul_of_nonneg_right hprofile (by positivity)
       _ = (profileGradientCost * alpha ^ 2 * U ^ 2) * phi t x := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hgradCost hphi0
-  have hpar_u : parabolicOperatorWithDrift (I := I) (flowG S) T
+  have hpar_u : parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
       (fun _ y => (0 : TangentSpace I y)) u t x =
-        alpha * parabolicOperatorWithDrift (I := I) (flowG S) T
+        alpha * parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
           (fun _ y => (0 : TangentSpace I y)) F.rho t x := by
     have htime : derivWithin (fun s => u s x) (Icc 0 T) t =
         alpha * derivWithin (fun s => F.rho s x) (Icc 0 T) t :=
       derivWithin_const_mul alpha F.time_diff
-    have hlap : laplacianAt (I := I) (flowG S) t (u t) x =
-        alpha * laplacianAt (I := I) (flowG S) t (F.rho t) x := by
-      rw [laplacianAt_eq, laplacianAt_eq]
+    have hlap : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (u t) x =
+        alpha * Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (F.rho t) x := by
+      rw [Family.laplacianAt_eq, Family.laplacianAt_eq]
       exact laplacian_smul_at (leviCivitaConnection (S.metric t)) (S.metric t) alpha
         F.space_diff_nhds F.grad_diff
     rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
-      heatOperatorWithDrift_zero_drift, heatOperatorWithDrift_zero_drift,
-      heatOperator_eq_laplacianAt, heatOperator_eq_laplacianAt, htime, hlap]
+      Family.heatOperatorWithDrift_zero_drift, Family.heatOperatorWithDrift_zero_drift,
+      Family.heatOperator_eq_laplacianAt, Family.heatOperator_eq_laplacianAt, htime, hlap]
     ring
-  have hcomp := parabolic_comp_nhds (I := I) (flowG S) T
+  have hcomp := parabolic_comp_nhds (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
     (fun _ y => (0 : TangentSpace I y)) u t x hvalue hvalue' hu_time hu_space hu_grad
-  have hpar : parabolicOperatorWithDrift (I := I) (flowG S) T
+  have hpar : parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
       (fun _ y => (0 : TangentSpace I y)) phi t x ≤ eps := by
     by_cases hsmall : u t x ≤ 1
-    · change parabolicOperatorWithDrift (I := I) (flowG S) T _
-        (fun s y => DifferentialGeometry.Analysis.CutoffProfile.value (u s y)) t x ≤ eps
-      rw [hcomp, DifferentialGeometry.Analysis.CutoffProfile.deriv_zero_of_le hsmall,
-        DifferentialGeometry.Analysis.CutoffProfile.deriv2_zero_of_le hsmall]
+    · change parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T _
+        (fun s y => DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u s y)) t x ≤ eps
+      rw [hcomp, DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.deriv_zero_of_le hsmall,
+        DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.deriv2_zero_of_le hsmall]
       simpa using hC
     · have hactive : 1 ≤ alpha * Real.exp (Lambda * t) *
           (riemannianEDistOf (I := I) (S.metric t) O x).toReal := by
@@ -216,22 +216,22 @@ private theorem profile_of_scaled_support
         have hp := lt_of_lt_of_le zero_lt_one hactive
         exact (mul_pos_iff_of_pos_left (mul_pos ha (Real.exp_pos _))).mp hp
       have hh := @DifferentialGeometry.Analysis.Parabolic.cutoff_profile_operator_bound alpha U (n-1) (Real.sqrt ((n-1)*Lambda))
-        DifferentialGeometry.Analysis.CutoffProfile.derivBound
+        DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound
         (Real.exp (Lambda*t)) _ _
-        (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x))
-        (deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x))
+        (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u t x))
+        (deriv (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value) (u t x))
         ((S.metric t).inner x
           (gradientFun (I := I) (S.metric t) (u t) x)
           (gradientFun (I := I) (S.metric t) (u t) x))
         ha.le hU (sub_nonneg.mpr hn) (Real.sqrt_nonneg _)
-        DifferentialGeometry.Analysis.CutoffProfile.derivBound_nonneg
+        DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
         (Real.exp_pos _).le he hr hactive F.par_lower
-        (DifferentialGeometry.Analysis.CutoffProfile.deriv_nonpos _)
-        (DifferentialGeometry.Analysis.CutoffProfile.abs_deriv_le_derivBound _)
-        (DifferentialGeometry.Analysis.CutoffProfile.abs_deriv2_le_derivBound _)
+        (DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.deriv_nonpos _)
+        (DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.abs_deriv_le_derivBound _)
+        (DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.abs_deriv2_le_derivBound _)
         (DifferentialGeometry.metric_inner_self_nonneg (S.metric t) x _) hGu
-      change parabolicOperatorWithDrift (I := I) (flowG S) T _
-        (fun s y => DifferentialGeometry.Analysis.CutoffProfile.value (u s y)) t x ≤ eps
+      change parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) T _
+        (fun s y => DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value (u s y)) t x ≤ eps
       rw [hcomp, hpar_u]
       exact hh.trans hparCost
   exact ⟨{
@@ -249,16 +249,16 @@ private theorem finite_cost_bounds {n R : ℝ} (hn : 1 ≤ n) (hR : 0 < R) :
     let alpha := 8 / R
     let Lambda := n ^ 2 / R ^ 2
     let eps := (1 + (64 * profileGradientCost +
-      DifferentialGeometry.Analysis.CutoffProfile.derivBound * (136 * n ^ 2 + 64)) *
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound * (136 * n ^ 2 + 64)) *
         Real.exp (2 * n ^ 2)) / R ^ 2
     profileGradientCost * alpha ^ 2 * U ^ 2 ≤ eps ∧
-      DifferentialGeometry.Analysis.CutoffProfile.derivBound *
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound *
         (2 * (n - 1) * alpha ^ 2 * U ^ 2 +
           alpha * U * Real.sqrt ((n - 1) * Lambda) + alpha ^ 2 * U ^ 2) ≤ eps := by
   dsimp only
   let U := Real.exp (n ^ 2)
-  let C := DifferentialGeometry.Analysis.CutoffProfile.derivBound
-  have hC : 0 ≤ C := DifferentialGeometry.Analysis.CutoffProfile.derivBound_nonneg
+  let C := DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound
+  have hC : 0 ≤ C := DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
   have hG := profileGradientCost_spec.1
   have hc : n - 1 ≤ n ^ 2 := by nlinarith [sq_nonneg (n - 1)]
   have hU : 0 < U := Real.exp_pos _
@@ -307,11 +307,11 @@ private theorem finite_cost_bounds {n R : ℝ} (hn : 1 ≤ n) (hR : 0 < R) :
           (1 + 64 * profileGradientCost * U ^ 2) / R ^ 2 := le_add_of_nonneg_right hextra
       _ = _ := by dsimp only [C]; ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem actual_ball_support
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     {T t : ℝ} (hT : 0 < T) (hreg : Ioc 0 T ⊆ D.regular)
     (ht : t ∈ Icc 0 T) (htpos : 0 < t)
     (htB : t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
@@ -319,7 +319,7 @@ private theorem actual_ball_support
     {x : M} (hOx : B.center ≠ x)
     (hx : riemannianEDistOf (I := I) (S.metric t) B.center x <
       ENNReal.ofReal (B.radius / 2)) :
-    Nonempty (DistanceBarrier.ScaledDistanceSupport (I := I) S B.center T t x
+    Nonempty (Estimates.Distance.ScaledDistanceSupport (I := I) S B.center T t x
       (Module.finrank ℝ E) ((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2)
       (riemannianEDistOf (I := I) (S.metric t) B.center x).toReal) := by
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -341,8 +341,8 @@ private theorem actual_ball_support
   simpa only [riemannianEDistOf] using exists_ballFlow hS B hB hT hreg ht htpos htB hEnorm hOx hx'
 
 theorem finite_distance_cutoff_on_controlled_ball
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     (hT : 0 < (time : ℝ)) (hTR : (time : ℝ) ≤ B.radius ^ 2)
     (hreg : Ioc 0 (time : ℝ) ⊆ D.regular)
     (hcomplete : ∀ s ∈ Icc 0 (time : ℝ),
@@ -356,7 +356,7 @@ theorem finite_distance_cutoff_on_controlled_ball
     ContinuousOn (fun p : ℝ × M => chi p.1 p.2) (spacetimeSlab (M := M) (time : ℝ)) ∧
     (∀ s ∈ Icc 0 (time : ℝ), ∀ x, 0 < chi s x → x ∈ B.setAt s) ∧
     (∀ s ∈ Icc 0 (time : ℝ), 0 < s → ∀ x, 0 < chi s x →
-      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG S) (time : ℝ) eps chi s x)) := by
+      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) (time : ℝ) eps chi s x)) := by
   let T : ℝ := time
   let R := B.radius
   let n : ℝ := Module.finrank ℝ E
@@ -386,7 +386,7 @@ theorem finite_distance_cutoff_on_controlled_ball
         |ricciTensor (I := I) (S.metric s) x v v| ≤
           (n ^ 2 * Real.sqrt Kqual) * (S.metric s).inner x v v := by
       intro s hs x v
-      exact ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRmQual s hs x)
+      exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRmQual s hs x)
     exact edistCont_Icc S hS hslab (fun s hs => hreg ⟨hs.1, hs.2.le⟩) hric B.center
   have hzcont : ContinuousOn (fun p : ℝ × M => z p.1 p.2)
       (spacetimeSlab (M := M) T) := by
@@ -399,11 +399,11 @@ theorem finite_distance_cutoff_on_controlled_ball
       (fun _ _ => Or.inr ENNReal.ofReal_ne_top)
   have hcont : ContinuousOn (fun p : ℝ × M => chi p.1 p.2)
       (spacetimeSlab (M := M) T) :=
-    DifferentialGeometry.Analysis.CutoffProfile.continuous_evalue.comp_continuousOn hzcont
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.continuous_evalue.comp_continuousOn hzcont
   have hrange (s : ℝ) (x : M) : chi s x ∈ Icc (0 : ℝ) 1 :=
-    DifferentialGeometry.Analysis.CutoffProfile.evalue_mem_Icc _
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_mem_Icc _
   have hcenter (s : ℝ) : chi s B.center = 1 := by
-    apply DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le
+    apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_one_of_le
     change z s B.center ≤ 1
     dsimp only [z]
     rw [riemannianEDistOf_self]
@@ -412,7 +412,7 @@ theorem finite_distance_cutoff_on_controlled_ball
       riemannianEDistOf (I := I) (S.metric s) B.center x < ENNReal.ofReal (R / 4) := by
     have hz : z s x < 2 := by
       by_contra h
-      have hc := DifferentialGeometry.Analysis.CutoffProfile.evalue_zero_of_ge (le_of_not_gt h)
+      have hc := DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_zero_of_ge (le_of_not_gt h)
       change chi s x = 0 at hc
       linarith
     have hcoef : 0 < alpha * Real.exp (Lambda * s) := mul_pos ha (Real.exp_pos _)
@@ -466,17 +466,17 @@ theorem finite_distance_cutoff_on_controlled_ball
       parabolic_le := ?_ }⟩
     · filter_upwards [hnear] with p hp
       refine ⟨zero_le_one, ?_⟩
-      change 1 ≤ DifferentialGeometry.Analysis.CutoffProfile.evalue (z p.1 p.2)
-      rw [DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le hp.le]
+      change 1 ≤ DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue (z p.1 p.2)
+      rw [DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_one_of_le hp.le]
     · exact gradientFun_mdiffAt (S.metric t) contMDiff_const B.center
     · rw [gradientFun_const]
       simpa only [map_zero, mul_one] using heps
-    · have hheat : heatOperatorWithDrift (I := I) (flowG S) t
+    · have hheat : Family.heatOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t
           (fun y => (0 : TangentSpace I y)) (fun _ : M => (1 : ℝ)) B.center = 0 := by
-        unfold heatOperatorWithDrift laplacianAt laplacian driftTerm gradientAt
-        have hzero : gradientFun (I := I) ((flowG S).metric t) (fun _ : M => (1 : ℝ)) = 0 := by
+        unfold Family.heatOperatorWithDrift Family.laplacianAt laplacian Family.driftTerm Family.gradientAt
+        have hzero : gradientFun (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) (fun _ : M => (1 : ℝ)) = 0 := by
           funext y
-          exact gradientFun_const ((flowG S).metric t) 1 y
+          exact gradientFun_const ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) 1 y
         rw [hzero]
         simp
       unfold parabolicOperatorWithDrift
@@ -501,12 +501,12 @@ theorem finite_distance_cutoff_on_controlled_ball
 variable [T2Space (TangentBundle I M)]
 
 theorem fixed_ball_finite_distance_cutoff
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
-      ∀ x ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S s x ≤ 1)
+      ∀ x ∈ B.set, B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ 1)
     (hcomplete : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       RiemannianMetricComplete (I := I) (S.metric s))
     (hqual : ∃ Kqual : ℝ, 0 ≤ Kqual ∧
@@ -515,7 +515,7 @@ theorem fixed_ball_finite_distance_cutoff
     (O : M)
     (hO : riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center O <
       ENNReal.ofReal (B.radius / 2))
-    (b : RealTimeInterval.FlowTime D)
+    (b : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (hb : (b : ℝ) ∈ Icc ((time : ℝ) - B.radius ^ 2 / 2) (time : ℝ)) :
     let R := B.radius / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2))
     let a := (b : ℝ) - R ^ 2
@@ -530,9 +530,9 @@ theorem fixed_ball_finite_distance_cutoff
     (∀ s ∈ Icc 0 (R ^ 2), ∀ x, x ∉ Ksupport → chi s x = 0) ∧
     (∀ s ∈ Icc 0 (R ^ 2), ∀ x, 0 < chi s x → x ∈ B.set) ∧
     (∀ s ∈ Icc 0 (R ^ 2), 0 < s → ∀ x, 0 < chi s x →
-      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG S0) (R ^ 2)
+      Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S0) (R ^ 2)
         (finiteDistanceCutoffConstant (Module.finrank ℝ E) / R ^ 2) chi s x)) ∧
-    (∀ s x, chi s x = DifferentialGeometry.Analysis.CutoffProfile.evalue
+    (∀ s x, chi s x = DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
       (ENNReal.ofReal ((8 / R) * Real.exp (((Module.finrank ℝ E : ℝ) ^ 2 / R ^ 2) * s)) *
         riemannianEDistOf (I := I) (S.metric (s + a)) O x)) ∧
     (∀ s ∈ Icc 0 (R ^ 2), s + a ∈ Icc ((b : ℝ) - R ^ 2) (b : ℝ) ∧
@@ -562,13 +562,13 @@ theorem fixed_ball_finite_distance_cutoff
   have hregular (s : ℝ) (hs : s ∈ Icc 0 (R ^ 2)) : s + a ∈ D.regular := by
     apply hCreg
     simpa only [hCR] using hclock s hs
-  let t0 : RealTimeInterval.FlowTime (D.timeShift a) :=
+  let t0 : Analysis.TimeInterval.RealTimeInterval.FlowTime (D.timeShift a) :=
     ⟨R ^ 2, by
       change R ^ 2 + a ∈ D.carrier
       have ht : R ^ 2 + a = (b : ℝ) := by dsimp only [a]; ring
       rw [ht]
       exact b.property⟩
-  let C0 : FlowMetricBall S0 t0 := ⟨O, R, hR⟩
+  let C0 : Noncollapsing.FlowMetricBall S0 t0 := ⟨O, R, hR⟩
   have hC0 : C0.IsRmControlled := by
     constructor
     · intro s hs
@@ -584,7 +584,7 @@ theorem fixed_ball_finite_distance_cutoff
           ENNReal.ofReal R at hx
         simpa only [hCO, hCR] using hx
       have hbound := hC.2 (s+a) (by simpa only [hCR] using hclock s hs') x hx'
-      change R ^ 4 * FlowMetricBall.rmNormSq S (s + a) x ≤ 1
+      change R ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S (s + a) x ≤ 1
       simpa only [hCR] using hbound
   have hreg0 : Ioc 0 (R ^ 2) ⊆ (D.timeShift a).regular := by
     intro s hs

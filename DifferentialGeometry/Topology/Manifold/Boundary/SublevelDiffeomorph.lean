@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Manifold.Boundary
 
@@ -59,10 +59,10 @@ theorem exists_regular_top_sublevel_diffeomorph
     BoundaryCollar.exists_uniform_boundary_flow_of_inward hV hpos hK
   let : Fact ((0 : ℝ) < ε) := ⟨hε⟩
   let B := BoundaryManifold I M
-  let J := (HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
+  let J := (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
   let collar : B × Icc (0 : ℝ) ε → M := fun q => F ((q.1 : M), (q.2 : ℝ))
   have hcs : ContMDiff J I ∞ collar := hF.comp_contMDiff
-    ((boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
+    ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ε)))
     (fun q => ⟨hKU q.1.2, q.2.2⟩)
   let : CompactSpace B := isCompact_iff_compactSpace.mp hK

@@ -25,14 +25,14 @@ theorem exists_subdivision_column_preimage
     ∃ (C : SimplicialComplex ℝ F) (L P : SimplicialComplex ℝ E),
       C.faces.Finite ∧ C.space = s.columnSaturation v hv T.space ∧
       (∀ t ∈ C.faces, t.card ≤ e + 2) ∧
-      L.faces.Finite ∧ L.space = K.space ∧ simplicialRefines L K ∧
+      L.faces.Finite ∧ L.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧
       (∀ t ∈ L.faces, t.card ≤ d + 1) ∧ P.faces.Finite ∧ P.faces ⊆ L.faces ∧
-      P.space = Subtype.val '' (interpolateVertices K hK w ⁻¹' C.space) ∧
+      P.space = Subtype.val '' (PiecewiseLinear.interpolateVertices K hK w ⁻¹' C.space) ∧
       (∀ t ∈ P.faces, t.card ≤ e + 2) := by
   classical
   obtain ⟨C, hC, hCspace, hCdim⟩ := s.exists_column_complex v hv T hT hinside he
   obtain ⟨L, P, hL, hLspace, hLref, hLdim, hP, hPL, hPspace, hPdim⟩ :=
-    exists_subdivision_preimage_of_interpolate K hK w hw C hC hd hCdim
+    PiecewiseLinear.Polyhedral.Maps.exists_subdivision_preimage_of_interpolate K hK w hw C hC hd hCdim
   exact ⟨C, L, P, hC, hCspace, hCdim, hL, hLspace, hLref, hLdim, hP, hPL,
     hPspace, hPdim⟩
 

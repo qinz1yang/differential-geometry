@@ -1224,7 +1224,7 @@ private theorem nonempty_solidTorus_firstHomology_equiv_int {S : Set E3}
   let p : D := ⟨0, by simp [D]⟩
   let e : S ≃ₕ C2 := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D C2).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C2 (convex_closedBall _ _) p))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex C2 (convex_closedBall _ _) p))
   exact ⟨(integralSingularHomologyHomotopyEquiv 1 e).trans
     (integralSphereTopHomologyEquiv 0 E2 (by simp))⟩
 
@@ -1263,7 +1263,7 @@ private theorem exists_primitive_polygon_coordinates {T : Set E3} (hT : IsPLToru
       IsPLSphere 1 (range fun t : loopCircle => (e (m • t, n • t) : E3)) := by
   obtain ⟨G, hG, hGT, hn⟩ := exists_nonseparating_polygon_of_isPLTorus hT
   obtain ⟨J, Q, f, -, hJ, hQ, hf, -, -⟩ :=
-    exists_product_chart_nonseparating hT hG hGT hn
+    ThreeManifold.exists_product_chart_nonseparating hT hG hGT hn
   exact hf.exists_polygonal_circle_product_coordinates hJ hQ
 
 theorem IsCombinatorialSolidTorus.exists_isPLSphere_one_carriesFirstHomologyOnto_frontier
@@ -1557,7 +1557,7 @@ theorem IsCombinatorialManifold.exists_compact_subsurface_neighborhood
 end DifferentialGeometry.Topology.PiecewiseLinear
 end
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.SpineCarrier
+namespace DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -1747,4 +1747,4 @@ theorem exists_disjoint_oriented_polygons_of_nonzero_cycle {S U : Set E3}
     rw [Fin.sum_univ_one, ← hd, hm]
     exact map_zsmul (firstHomologyInclusion (hGU.trans hTS)).toAddMonoidHom m _
 
-end DifferentialGeometry.Topology.PiecewiseLinear.SpineCarrier
+end DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution

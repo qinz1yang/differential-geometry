@@ -16,7 +16,7 @@ noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Neck
 
 theorem exists_contDiff_strictMono_inverse_antiderivative {f : ℝ → ℝ} (r₀ : ℝ)
     (hr₀ : 0 < r₀) (hf : ContDiff ℝ ∞ f) (hpos : ∀ r, 0 < r → 0 < f r)
@@ -110,7 +110,7 @@ theorem exists_contDiff_strictMono_inverse_antiderivative {f : ℝ → ℝ} (r�
       rw [e.symm_apply_apply]
     _ = r := Real.exp_log hr
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Neck
 end
 end
 
@@ -119,9 +119,8 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped ContDiff Topology
-namespace DifferentialGeometry.Geometry.Coordinates
+namespace DifferentialGeometry.Geometry.Neck
 
 def conformalCoordinate (r : ℝ) : ℝ :=
   Real.sqrt 2 * ∫ t in transitionEnd..r, (warpingFunction t)⁻¹
@@ -246,7 +245,7 @@ private theorem exists_conformalRadius :
       ∫ t in transitionEnd..r, (warpingFunction t / Real.sqrt 2)⁻¹) (𝓝[>] 0) atBot := by
     exact tendsto_conformalCoordinate_atBot.congr conformalCoordinate_eq_antiderivative
   obtain ⟨g, hc, hm, hp, hd, hi⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_strictMono_inverse_antiderivative
+    DifferentialGeometry.Geometry.Neck.exists_contDiff_strictMono_inverse_antiderivative
       transitionEnd transitionEnd_pos
       (contDiff_warpingFunction.div_const (Real.sqrt 2))
       (fun r hr => div_pos (warpingFunction_pos hr) (Real.sqrt_pos.mpr (by norm_num)))
@@ -382,4 +381,4 @@ theorem deriv_conformalRadius (z : ℝ) :
     deriv conformalRadius z = warpingFunction (conformalRadius z) / Real.sqrt 2 :=
   (hasDerivAt_conformalRadius z).deriv
 
-end DifferentialGeometry.Geometry.Coordinates
+end DifferentialGeometry.Geometry.Neck

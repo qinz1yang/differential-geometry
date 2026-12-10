@@ -23,7 +23,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -32,7 +32,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance ancientAscrAllTimesTopology : TopologicalSpace F.M := F.topology
 local instance ancientAscrAllTimesCharted : ChartedSpace H F.M := F.charted
@@ -79,8 +79,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -91,7 +91,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientSplitAvrBaseTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplitAvrBaseCharted : ChartedSpace H F.M := F.charted
@@ -133,7 +133,7 @@ theorem ancientKappa_null_plane_asymptoticVolumeRatio_eq_zero {kappa : ℝ}
         hSphere.inner x v w + a * b := by
     intro x s v w a b
     simpa only [hSphere, scaleMetric_inner] using hproduct t ht x s v w a b
-  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I)
+  exact DifferentialGeometry.Geometry.Comparison.Volume.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I)
     (F.S.metric t) hdim hSphere Psi hslice p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -146,10 +146,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -161,7 +159,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 section Terminal
 
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientAvrTerminalTopology : TopologicalSpace F.M := F.topology
 local instance ancientAvrTerminalCharted : ChartedSpace H F.M := F.charted
@@ -187,7 +185,7 @@ theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator 0 (by simp) z n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using h
   have hRicSource : RicciBoundedBelow (I := I) (F.S.metric 0) 0 := by
     intro z v
@@ -205,10 +203,10 @@ theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
     exact (hlocal i z hz).trans (mul_le_mul_of_nonneg_right
       (by linarith [(heps i).2]) (hQ i).le)
   have hconvCanonical : ∀ t ≤ (0 : ℝ),
-      ∃ C : MetricConvergenceData (I := I)
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I)
           (Phi.atTime (X := terminalCurvatureNormalizedFlowSeq F hK x hQ)
             (L := L) (phi := phi) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+        ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (X := terminalCurvatureNormalizedFlowSeq F hK x hQ)
             (L := L) (phi := phi) t) k := by
     intro t ht
@@ -246,7 +244,7 @@ theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
     rw [terminalCurvatureNormalizedFlowSeq_metric, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric]
     change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio
       (F.S.metric 0) (x i)
-    exact (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
+    exact (DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio.asymptoticVolumeRatio_basepoint_eq
       (F.S.metric 0) hcompleteSource hRicSource p (x i)).le
   have hlower := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_pointed_metric_convergence
     C hreference (hcomplete 0 le_rfl) v hsource
@@ -261,7 +259,7 @@ end Terminal
 
 section AllTimes
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance ancientAvrAllTimesTopology : TopologicalSpace F.M := F.topology
 local instance ancientAvrAllTimesCharted : ChartedSpace H F.M := F.charted

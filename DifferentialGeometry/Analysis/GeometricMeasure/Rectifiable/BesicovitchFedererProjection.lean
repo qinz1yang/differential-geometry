@@ -23,7 +23,6 @@ public section
 open Filter Function MeasureTheory Module Set Metric
 open scoped ENNReal NNReal Topology
 open DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
-open DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 

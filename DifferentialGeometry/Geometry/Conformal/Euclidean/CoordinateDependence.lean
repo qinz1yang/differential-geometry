@@ -12,13 +12,12 @@ public section
 open RealInnerProductSpace InnerProductSpace Filter
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleIntegration
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
 noncomputable section
 
 variable {m : ℕ}
 
-open DifferentialGeometry.LiouvilleRigidity in
 theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
     (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (k : Fin m) :
@@ -36,7 +35,6 @@ theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : EuclideanModelSpace m 
     exact (h2.mul h3).differentiableWithinAt
   exact hE.congr (fun y hy => dRecip_eq hm F hF hconf hy k)
 
-open DifferentialGeometry.LiouvilleRigidity in
 theorem recipPartial_factors (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
     (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (hU : IsOpen U)
@@ -61,4 +59,4 @@ theorem recipPartial_factors (hm : 3 ≤ m) (F : EuclideanModelSpace m → Eucli
 
 end
 
-end DifferentialGeometry.LiouvilleIntegration
+end DifferentialGeometry.Geometry.Conformal.Euclidean

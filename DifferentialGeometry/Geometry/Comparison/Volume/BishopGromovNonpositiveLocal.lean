@@ -16,13 +16,13 @@ noncomputable section
 open Set Function Filter Bundle Manifold MeasureTheory Metric
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,19 +41,19 @@ private local instance instMeasTangent (x : M) : MeasurableSpace (TangentSpace I
 private local instance instBorelTangent (x : M) : BorelSpace (TangentSpace I x) :=
   ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicGeodesic_mem_ball_of_lt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hunit : g.inner p u u = 1)
     {t R₀ : ℝ} (ht : 0 ≤ t) (htR₀ : t < R₀) :
     riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p u t) <
       ENNReal.ofReal R₀ := by
-  have hdist := intrinsicGeodesic_riemannianEDist_le
+  have hdist := Exponential.intrinsicGeodesic_riemannianEDist_le
     (I := I) g hEnorm p u (s := 0) (t := t) ht
   rw [intrinsicGeodesic_zero (I := I) g hEnorm p u] at hdist
   have hdist' :
@@ -62,50 +62,50 @@ theorem intrinsicGeodesic_mem_ball_of_lt
     simpa only [hunit, Real.sqrt_one, tsub_zero, one_mul] using hdist
   exact hdist'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ht.trans_lt htR₀)).2 htR₀)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem ricciLowerAlong_intrinsicGeodesic_of_ball
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hunit : g.inner p u u = 1)
     (K b R₀ : ℝ) (hbR₀ : b ≤ R₀)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I p y < ENNReal.ofReal R₀}
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K)) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
     ∀ t ∈ Set.Ioo (0 : ℝ) b,
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) *
-          g.inner (γ t) (curveVelocity (I := I) γ t)
-            (curveVelocity (I := I) γ t) ≤
+          g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+            (Connection.ParallelTransport.curveVelocity (I := I) γ t) ≤
         ricciTensor (I := I) g (γ t)
-          (curveVelocity (I := I) γ t)
-          (curveVelocity (I := I) γ t) := by
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t) := by
   dsimp only
   intro t ht
-  apply ricciBoundedBelowOn_apply hRic
+  apply BonnetMyers.ricciBoundedBelowOn_apply hRic
   exact intrinsicGeodesic_mem_ball_of_lt (I := I) g hEnorm p u hunit
     ht.1.le (ht.2.trans_le hbR₀)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
     [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) {q s R R₀ : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hRR₀ : R < R₀)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I x y < ENNReal.ofReal R₀}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2))) :
     riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal R}
-        * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s)
-      ≤ ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R)
+        * ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s)
+      ≤ ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R)
         * riemannianVolumeMeasure (I := I) (M := M) g
             {y : M | riemannianEDist I x y < ENNReal.ofReal s} := by
   classical
@@ -121,39 +121,39 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
     curveDensity (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm x (L w))
       (fun i t =>
-        intrinsicJacobi (I := I) g hEnorm x (L w) (B i) t)
+        Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x (L w) (B i) t)
       1
   let T : Set E :=
-    L ⁻¹' SegmentInt (I := I) g hEnorm x
+    L ⁻¹' Segment.Domain.SegmentInt (I := I) g hEnorm x
   let S : Metric.sphere (0 : E) 1 → Set (Set.Ioi (0 : ℝ)) := fun u =>
-    {r | L (r.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x}
+    {r | L (r.1 • u.1) ∈ Segment.Domain.SegmentInt (I := I) g hEnorm x}
   let F : Metric.sphere (0 : E) 1 → Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun u =>
     (S u).indicator fun r => ENNReal.ofReal (Dn (r.1 • u.1))
   let G : Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun r =>
-    ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)
+    ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1)
   have hDn_eq (w : E) :
       Dn w =
         |(chartModelBasis E).det B| *
-          expJacobianDensity (I := I) g hEnorm x (L w) := by
+          Segment.Polar.expJacobianDensity (I := I) g hEnorm x (L w) := by
     with_unfolding_all exact
-      (jacobianDens_basis (I := I) g hEnorm x (L w) (chartModelBasis E) B)
+      (Segment.Polar.jacobianDens_basis (I := I) g hEnorm x (L w) (chartModelBasis E) B)
   have hDn_cont : Continuous Dn := by
     rw [show Dn = fun w =>
         |(chartModelBasis E).det B| *
-          expJacobianDensity (I := I) g hEnorm x (L w) by
+          Segment.Polar.expJacobianDensity (I := I) g hEnorm x (L w) by
       funext w
       exact hDn_eq w]
     exact continuous_const.mul
-      ((expJacobian_continuous (I := I) g hEnorm x).comp L.continuous)
+      ((Segment.Polar.expJacobian_continuous (I := I) g hEnorm x).comp L.continuous)
   have hDn_nonneg (w : E) : 0 ≤ Dn w := by
     simp only [Dn, curveDensity]
     exact Real.sqrt_nonneg _
   have hT_meas : MeasurableSet T :=
-    (measurableSet_segmentInt (I := I) g hEnorm x).preimage
+    (Segment.Domain.measurableSet_segmentInt (I := I) g hEnorm x).preimage
       L.continuous.measurable
   have hS_meas (u : Metric.sphere (0 : E) 1) :
       MeasurableSet (S u) := by
-    exact (measurableSet_segmentInt (I := I) g hEnorm x).preimage
+    exact (Segment.Domain.measurableSet_segmentInt (I := I) g hEnorm x).preimage
       (L.continuous.comp
         (continuous_subtype_val.smul continuous_const)).measurable
   have hF_meas (u : Metric.sphere (0 : E) 1) :
@@ -164,16 +164,16 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
           (hS_meas u)
   have hG_meas : Measurable G := by
     have hscale (r : Set.Ioi (0 : ℝ)) :
-        hyperbolicDensity (q * r.1) d 1 =
-          hyperbolicDensity q d r.1 / r.1 ^ d := by
+        HyperbolicModel.hyperbolicDensity (q * r.1) d 1 =
+          HyperbolicModel.hyperbolicDensity q d r.1 / r.1 ^ d := by
       apply (eq_div_iff (pow_ne_zero d r.2.ne')).2
       simpa only [mul_one, mul_comm] using
-        hyperbolicDens_scale q r.1 d 1 r.2.ne'
+        Bishop.hyperbolicDens_scale q r.1 d 1 r.2.ne'
     rw [show G = fun r : Set.Ioi (0 : ℝ) =>
-        ENNReal.ofReal (hyperbolicDensity q d r.1 / r.1 ^ d) by
+        ENNReal.ofReal (HyperbolicModel.hyperbolicDensity q d r.1 / r.1 ^ d) by
       funext r
-      change ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1) =
-        ENNReal.ofReal (hyperbolicDensity q d r.1 / r.1 ^ d)
+      change ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1) =
+        ENNReal.ofReal (HyperbolicModel.hyperbolicDensity q d r.1 / r.1 ^ d)
       rw [hscale r]]
     exact ENNReal.measurable_ofReal.comp
       (((hyperbolicDen_continuous q d).measurable.comp measurable_subtype_coe).div
@@ -181,15 +181,15 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
   have hS_down (u : Metric.sphere (0 : E) 1)
       {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b) (hb : b ∈ S u) :
       a ∈ S u := by
-    change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hb
-    change L (a.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x
+    change L (b.1 • u.1) ∈ Segment.Domain.SegmentInt (I := I) g hEnorm x at hb
+    change L (a.1 • u.1) ∈ Segment.Domain.SegmentInt (I := I) g hEnorm x
     have hab' : a.1 ≤ b.1 := hab
     have hratio0 : 0 ≤ a.1 / b.1 :=
       div_nonneg a.2.le b.2.le
     have hratio1 : a.1 / b.1 ≤ 1 :=
       (div_le_one b.2).2 hab'
     have hscaled :=
-      segmentInt_smul (I := I) g hEnorm hb hratio0 hratio1
+      Segment.Domain.segmentInt_smul (I := I) g hEnorm hb hratio0 hratio1
     simpa only [map_smul, smul_smul,
       div_mul_cancel₀ a.1 b.2.ne'] using hscaled
   have hu_inner (u : Metric.sphere (0 : E) 1) :
@@ -199,7 +199,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
     simp only [L, normalFrame_inner, real_inner_self_eq_norm_sq,
       hunorm, one_pow]
   have hG_pos (r : Set.Ioi (0 : ℝ)) :
-      0 < hyperbolicDensity (q * r.1) d 1 :=
+      0 < HyperbolicModel.hyperbolicDensity (q * r.1) d 1 :=
     hyperbolicDensity_pos (mul_nonneg hq r.2.le) one_pos
   have hsingle (r : Set.Ioi (0 : ℝ)) :
       Measure.volumeIoiPow d ({r} : Set (Set.Ioi (0 : ℝ))) = 0 := by
@@ -217,7 +217,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
       (∫⁻ r : Set.Ioi (0 : ℝ) in
           Set.Iic (⟨t, ht⟩ : Set.Ioi (0 : ℝ)), G r
           ∂Measure.volumeIoiPow d) =
-        ENNReal.ofReal (hyperbolicRadialVolume q d t) := by
+        ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d t) := by
     calc
       (∫⁻ r : Set.Ioi (0 : ℝ) in
           Set.Iic (⟨t, ht⟩ : Set.Ioi (0 : ℝ)), G r
@@ -230,9 +230,9 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
           (Set.Iio (⟨t, ht⟩ : Set.Ioi (0 : ℝ))).indicator G r
           ∂Measure.volumeIoiPow d :=
         (lintegral_indicator measurableSet_Iio G).symm
-      _ = ENNReal.ofReal (hyperbolicRadialVolume q d t) := by
+      _ = ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d t) := by
         simpa only [G] using
-          lintegral_hyperbolicDensity_eq_hyperbolicRadialVolume q hq d ht
+          Bishop.lintegral_hyperbolicDensity_eq_hyperbolicRadialVolume q hq d ht
   have hpolar {t : ℝ} (ht : 0 < t) :
       riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal t} =
@@ -242,15 +242,15 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
             ∂Measure.volumeIoiPow d
           ∂(volume : Measure E).toSphere := by
     let K : Set E :=
-      SegmentInt (I := I) g hEnorm x ∩ gBall (I := I) g x t
+      Segment.Domain.SegmentInt (I := I) g hEnorm x ∩ Segment.Domain.gBall (I := I) g x t
     have hpre :
         L ⁻¹' K = T ∩ Metric.ball (0 : E) t := by
       dsimp only [K]
       change
-        (L ⁻¹' SegmentInt (I := I) g hEnorm x) ∩
-            (L ⁻¹' gBall (I := I) g x t) =
+        (L ⁻¹' Segment.Domain.SegmentInt (I := I) g hEnorm x) ∩
+            (L ⁻¹' Segment.Domain.gBall (I := I) g x t) =
           T ∩ Metric.ball (0 : E) t
-      rw [preimage_gBall (I := I) (E := E) g x t]
+      rw [Segment.Ball.preimage_gBall (I := I) (E := E) g x t]
     have hset : MeasurableSet (T ∩ Metric.ball (0 : E) t) :=
       hT_meas.inter measurableSet_ball
     have hfun : Measurable (fun w : E => ENNReal.ofReal (Dn w)) :=
@@ -263,13 +263,13 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
       riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal t} =
           ∫⁻ v in K,
-            ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-            ∂(modelHaar (E := E)) := by
-        simpa only [K] using segmentBall_area_eq (I := I) g hEnorm x ht
+            ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+            ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+        simpa only [K] using Segment.Polar.segmentBall_area_eq (I := I) g hEnorm x ht
       _ = ∫⁻ w in L ⁻¹' K, ENNReal.ofReal (Dn w)
           ∂(volume : Measure E) := by
         simpa only [Dn, L, B] using
-          expJacobian_normal_int (I := I) (E := E) g hEnorm x K
+          Segment.Ball.expJacobian_normal_int (I := I) (E := E) g hEnorm x K
       _ = ∫⁻ w in T ∩ Metric.ball (0 : E) t,
           ENNReal.ofReal (Dn w) ∂(volume : Measure E) := by
         rw [hpre]
@@ -346,7 +346,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
     by_cases hbS : b ∈ S u
     · have haS : a ∈ S u := hS_down u hab hbS
       have hbS' := hbS
-      change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hbS'
+      change L (b.1 • u.1) ∈ Segment.Domain.SegmentInt (I := I) g hEnorm x at hbS'
       obtain ⟨c, hc, hcb⟩ := hbS'
       let uT : TangentSpace I x := L u.1
       have huT_pos : 0 < g.inner x uT uT := by
@@ -358,13 +358,13 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
       have hc0 : 0 < c := one_pos.trans hc
       have hcb_pos : 0 < c * b.1 := mul_pos hc0 b.2
       have hcbD :
-          (c * b.1) • uT ∈ SegmentDom (I := I) g hEnorm x := by
+          (c * b.1) • uT ∈ Segment.Domain.SegmentDom (I := I) g hEnorm x := by
         simpa only [uT, map_smul, smul_smul] using hcb
       have hcb0 : (c * b.1) • uT ≠ 0 :=
         smul_ne_zero hcb_pos.ne' huT0
       have hno :
           ∀ t ∈ Set.Ioo (0 : ℝ) (c * b.1),
-            ¬ IsConjVec (I := I) g hEnorm x
+            ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x
               ((t • uT : TangentSpace I x) : E) := by
         intro t ht
         have hratio :
@@ -372,7 +372,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
           exact ⟨div_pos ht.1 hcb_pos,
             (div_lt_one hcb_pos).2 ht.2⟩
         have hraw :=
-          segmentDom_no_conj (I := I) g hEnorm hcbD hcb0
+          Segment.Domain.segmentDom_no_conj (I := I) g hEnorm hcbD hcb0
             (t / (c * b.1)) hratio
         simpa only [smul_smul,
           div_mul_cancel₀ t hcb_pos.ne'] using hraw
@@ -395,7 +395,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
         ⟨b.2, hb_bcut⟩
       by_cases hd : 0 < d
       · obtain ⟨v, hON, hperp'⟩ :=
-          exists_perp_pos (I := I) g x uT huT_pos
+          Variation.PerpendicularFrame.exists_perp_pos (I := I) g x uT huT_pos
         have hperp : ∀ i, g.inner x uT (v i) = 0 := by
           intro i
           rw [g.symm x uT (v i)]
@@ -403,12 +403,12 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
         let Dt : ℝ → ℝ := fun t =>
           curveDensity (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm x uT)
-            (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
+            (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
         have huT_one : g.inner x uT uT = 1 := by
           simpa only [uT] using hu_inner u
         have hnoCut :
             ∀ t ∈ Set.Ioo (0 : ℝ) bcut,
-              ¬ IsConjVec (I := I) g hEnorm x
+              ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x
                 ((t • uT : TangentSpace I x) : E) := by
           intro t ht
           exact hno t ⟨ht.1, ht.2.trans_le hbcut_cb⟩
@@ -416,32 +416,32 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
             let γ := intrinsicGeodesic (I := I) g hEnorm x uT
             ∀ t ∈ Set.Ioo (0 : ℝ) bcut,
               -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) *
-                    g.inner (γ t) (curveVelocity (I := I) γ t)
-                      (curveVelocity (I := I) γ t) ≤
+                    g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                      (Connection.ParallelTransport.curveVelocity (I := I) γ t) ≤
                 ricciTensor (I := I) g (γ t)
-                  (curveVelocity (I := I) γ t)
-                  (curveVelocity (I := I) γ t) := by
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t) := by
           dsimp only
           intro t ht
-          apply ricciBoundedBelowOn_apply hRic
+          apply BonnetMyers.ricciBoundedBelowOn_apply hRic
           exact intrinsicGeodesic_mem_ball_of_lt (I := I) g hEnorm x uT
             huT_one ht.1.le (ht.2.trans hbcut_R₀)
         have hanti :
             AntitoneOn
-              (fun t => Dt t / hyperbolicDensity q d t)
+              (fun t => Dt t / HyperbolicModel.hyperbolicDensity q d t)
               (Set.Ioo (0 : ℝ) bcut) := by
           simpa only [Dt, d, huT_one, Real.sqrt_one, mul_one] using
             intrHypRatioOfFrame_on (I := I) g hEnorm x uT q bcut
               hq hd huT_pos v hON hperp hnoCut hRicCut
         have hratio :=
           hanti haWin hbWin (show a.1 ≤ b.1 from hab)
-        have hHa : 0 < hyperbolicDensity q d a.1 :=
+        have hHa : 0 < HyperbolicModel.hyperbolicDensity q d a.1 :=
           hyperbolicDensity_pos hq a.2
-        have hHb : 0 < hyperbolicDensity q d b.1 :=
+        have hHb : 0 < HyperbolicModel.hyperbolicDensity q d b.1 :=
           hyperbolicDensity_pos hq b.2
         have htrans :
-            Dt b.1 * hyperbolicDensity q d a.1 ≤
-              Dt a.1 * hyperbolicDensity q d b.1 :=
+            Dt b.1 * HyperbolicModel.hyperbolicDensity q d a.1 ≤
+              Dt a.1 * HyperbolicModel.hyperbolicDensity q d b.1 :=
           (div_le_div_iff₀ hHb hHa).1 hratio
         have hB :
             ∀ i j, g.inner x (B i) (B j) =
@@ -456,7 +456,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
               curveDensity (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
                 (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
+                  Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x
                     (a.1 • uT) (B i) t) 1 := by
           dsimp only [Dn]
           rw [hLa]
@@ -465,7 +465,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
               curveDensity (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
                 (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
+                  Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x
                     (b.1 • uT) (B i) t) 1 := by
           dsimp only [Dn]
           rw [hLb]
@@ -473,43 +473,43 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
             a.1 ^ d * Dn (a.1 • u.1) = Dt a.1 := by
           rw [hDnA]
           simpa only [d, Dt] using
-            expDens_scale (I := I) g hEnorm x uT huT_pos
+            Segment.Polar.expDens_scale (I := I) g hEnorm x uT huT_pos
               B hB v hON hperp a.2
         have hDb :
             b.1 ^ d * Dn (b.1 • u.1) = Dt b.1 := by
           rw [hDnB]
           simpa only [d, Dt] using
-            expDens_scale (I := I) g hEnorm x uT huT_pos
+            Segment.Polar.expDens_scale (I := I) g hEnorm x uT huT_pos
               B hB v hON hperp b.2
         have hGa :
-            a.1 ^ d * hyperbolicDensity (q * a.1) d 1 =
-              hyperbolicDensity q d a.1 := by
+            a.1 ^ d * HyperbolicModel.hyperbolicDensity (q * a.1) d 1 =
+              HyperbolicModel.hyperbolicDensity q d a.1 := by
           simpa only [mul_one] using
-            hyperbolicDens_scale q a.1 d 1 a.2.ne'
+            Bishop.hyperbolicDens_scale q a.1 d 1 a.2.ne'
         have hGb :
-            b.1 ^ d * hyperbolicDensity (q * b.1) d 1 =
-              hyperbolicDensity q d b.1 := by
+            b.1 ^ d * HyperbolicModel.hyperbolicDensity (q * b.1) d 1 =
+              HyperbolicModel.hyperbolicDensity q d b.1 := by
           simpa only [mul_one] using
-            hyperbolicDens_scale q b.1 d 1 b.2.ne'
+            Bishop.hyperbolicDens_scale q b.1 d 1 b.2.ne'
         have hpowa : 0 < a.1 ^ d := pow_pos a.2 d
         have hpowb : 0 < b.1 ^ d := pow_pos b.2 d
         have hreal :
-            Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1 ≤
-              Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1 := by
+            Dn (b.1 • u.1) * HyperbolicModel.hyperbolicDensity (q * a.1) d 1 ≤
+              Dn (a.1 • u.1) * HyperbolicModel.hyperbolicDensity (q * b.1) d 1 := by
           apply (mul_le_mul_iff_right₀ (mul_pos hpowa hpowb)).mp
           calc
             (a.1 ^ d * b.1 ^ d) *
-                (Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1) =
+                (Dn (b.1 • u.1) * HyperbolicModel.hyperbolicDensity (q * a.1) d 1) =
                 (b.1 ^ d * Dn (b.1 • u.1)) *
-                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by ring
-            _ = Dt b.1 * hyperbolicDensity q d a.1 := by
+                  (a.1 ^ d * HyperbolicModel.hyperbolicDensity (q * a.1) d 1) := by ring
+            _ = Dt b.1 * HyperbolicModel.hyperbolicDensity q d a.1 := by
               rw [hDb, hGa]
-            _ ≤ Dt a.1 * hyperbolicDensity q d b.1 := htrans
+            _ ≤ Dt a.1 * HyperbolicModel.hyperbolicDensity q d b.1 := htrans
             _ = (a.1 ^ d * Dn (a.1 • u.1)) *
-                (b.1 ^ d * hyperbolicDensity (q * b.1) d 1) := by
+                (b.1 ^ d * HyperbolicModel.hyperbolicDensity (q * b.1) d 1) := by
               rw [hDa, hGb]
             _ = (a.1 ^ d * b.1 ^ d) *
-                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) := by ring
+                (Dn (a.1 • u.1) * HyperbolicModel.hyperbolicDensity (q * b.1) d 1) := by ring
         simp only [F, G, Set.indicator_of_mem hbS,
           Set.indicator_of_mem haS]
         rw [← ENNReal.ofReal_mul (hDn_nonneg (b.1 • u.1)),
@@ -533,13 +533,13 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
         let Dt : ℝ → ℝ := fun t =>
           curveDensity (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm x uT)
-            (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
+            (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
         have hDt (t : ℝ) : Dt t = 1 := by
           have hgram :
               curveGram (I := I) g
                   (intrinsicGeodesic (I := I) g hEnorm x uT)
                   (fun i =>
-                    intrinsicJacobi (I := I) g hEnorm x uT (v i)) t =
+                    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x uT (v i)) t =
                 1 := by
             ext i
             exact isEmptyElim (hd0 ▸ i)
@@ -553,7 +553,7 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
               curveDensity (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
                 (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
+                  Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x
                     (a.1 • uT) (B i) t) 1 := by
           dsimp only [Dn]
           rw [hLa]
@@ -562,26 +562,26 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
               curveDensity (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
                 (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
+                  Exponential.Variation.intrinsicJacobi (I := I) g hEnorm x
                     (b.1 • uT) (B i) t) 1 := by
           dsimp only [Dn]
           rw [hLb]
         have hDa : Dn (a.1 • u.1) = 1 := by
           rw [hDnA]
           have hscale :=
-            expDens_scale (I := I) g hEnorm x uT huT_pos
+            Segment.Polar.expDens_scale (I := I) g hEnorm x uT huT_pos
               B hB v hON hperp a.2
           simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
         have hDb : Dn (b.1 • u.1) = 1 := by
           rw [hDnB]
           have hscale :=
-            expDens_scale (I := I) g hEnorm x uT huT_pos
+            Segment.Polar.expDens_scale (I := I) g hEnorm x uT huT_pos
               B hB v hON hperp b.2
           simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
-        have hGa : hyperbolicDensity (q * a.1) d 1 = 1 := by
-          simp only [hd0, hyperbolicDensity, pow_zero]
-        have hGb : hyperbolicDensity (q * b.1) d 1 = 1 := by
-          simp only [hd0, hyperbolicDensity, pow_zero]
+        have hGa : HyperbolicModel.hyperbolicDensity (q * a.1) d 1 = 1 := by
+          simp only [hd0, HyperbolicModel.hyperbolicDensity, pow_zero]
+        have hGb : HyperbolicModel.hyperbolicDensity (q * b.1) d 1 = 1 := by
+          simp only [hd0, HyperbolicModel.hyperbolicDensity, pow_zero]
         simp only [F, G, Set.indicator_of_mem hbS,
           Set.indicator_of_mem haS, hDa, hDb, hGa, hGb,
           ENNReal.ofReal_one, mul_one, le_refl]
@@ -590,11 +590,11 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
       (∫⁻ r : Set.Ioi (0 : ℝ) in
           Set.Iic (⟨R, hR⟩ : Set.Ioi (0 : ℝ)), F u r
           ∂Measure.volumeIoiPow d) *
-          ENNReal.ofReal (hyperbolicRadialVolume q d s) ≤
+          ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d s) ≤
         (∫⁻ r : Set.Ioi (0 : ℝ) in
             Set.Iic (⟨s, hs⟩ : Set.Ioi (0 : ℝ)), F u r
             ∂Measure.volumeIoiPow d) *
-          ENNReal.ofReal (hyperbolicRadialVolume q d R) := by
+          ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d R) := by
     have h :=
       setLIntegral_Iic_mul_setLIntegral_Iic_le
         (μ := Measure.volumeIoiPow d) (f := F u) (g := G)
@@ -607,21 +607,21 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
   rw [show Module.finrank ℝ E - 1 = d by rfl]
   rw [hpolar hR, hpolar hs]
   rw [mul_comm
-    (ENNReal.ofReal (hyperbolicRadialVolume q d R))
+    (ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d R))
     (∫⁻ u : Metric.sphere (0 : E) 1,
       ∫⁻ r : Set.Ioi (0 : ℝ) in
         Set.Iic (⟨s, hs⟩ : Set.Ioi (0 : ℝ)), F u r
         ∂Measure.volumeIoiPow d
       ∂(volume : Measure E).toSphere)]
   rw [← lintegral_mul_const'
-    (ENNReal.ofReal (hyperbolicRadialVolume q d s))
+    (ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d s))
     (fun u : Metric.sphere (0 : E) 1 =>
       ∫⁻ r : Set.Ioi (0 : ℝ) in
         Set.Iic (⟨R, hR⟩ : Set.Ioi (0 : ℝ)), F u r
         ∂Measure.volumeIoiPow d)
     ENNReal.ofReal_ne_top]
   rw [← lintegral_mul_const'
-    (ENNReal.ofReal (hyperbolicRadialVolume q d R))
+    (ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d R))
     (fun u : Metric.sphere (0 : E) 1 =>
       ∫⁻ r : Set.Ioi (0 : ℝ) in
         Set.Iic (⟨s, hs⟩ : Set.Ioi (0 : ℝ)), F u r
@@ -629,22 +629,22 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
     ENNReal.ofReal_ne_top]
   exact lintegral_mono hdir
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
     [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) {q s R₀ : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR₀ : s ≤ R₀)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I x y < ENNReal.ofReal R₀}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2))) :
     riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal R₀}
-        * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s)
-      ≤ ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R₀)
+        * ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s)
+      ≤ ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R₀)
         * riemannianVolumeMeasure (I := I) (M := M) g
             {y : M | riemannianEDist I x y < ENNReal.ofReal s} := by
   rcases hsR₀.lt_or_eq with hsR₀' | rfl
@@ -653,7 +653,7 @@ theorem segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
       riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I x y < ENNReal.ofReal r}
     let modelVolume : ℝ → ℝ≥0∞ := fun r =>
-      ENNReal.ofReal (hyperbolicRadialVolume q d r)
+      ENNReal.ofReal (Bishop.hyperbolicRadialVolume q d r)
     let ρ : ℕ → ℝ := fun n =>
       R₀ - (R₀ - s) * (1 / 2 : ℝ) ^ n
     let A : ℕ → Set M := fun n =>
@@ -708,8 +708,8 @@ theorem segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
         (μ := riemannianVolumeMeasure (I := I) (M := M) g) hA_mono
       rw [hA_union] at hmeasure
       simpa only [Function.comp_def, ballVolume, A] using hmeasure
-    have hmodelReal : Continuous fun r : ℝ => hyperbolicRadialVolume q d r := by
-      simpa only [hyperbolicRadialVolume] using
+    have hmodelReal : Continuous fun r : ℝ => Bishop.hyperbolicRadialVolume q d r := by
+      simpa only [Bishop.hyperbolicRadialVolume] using
         intervalIntegral.continuous_primitive
           (fun a b => (hyperbolicDen_continuous q d).intervalIntegrable a b) (0 : ℝ)
     have hmodelCont : Continuous modelVolume := by
@@ -724,7 +724,7 @@ theorem segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
         hball_tendsto
         (Or.inr ENNReal.ofReal_ne_top)
     have hmodelR₀_pos : 0 < modelVolume R₀ := by
-      exact ENNReal.ofReal_pos.2 (hyperbolicRadialVolume_pos hq hR₀)
+      exact ENNReal.ofReal_pos.2 (Bishop.hyperbolicRadialVolume_pos hq hR₀)
     have hright : Tendsto
         (fun n => modelVolume (ρ n) * ballVolume s) atTop
         (𝓝 (modelVolume R₀ * ballVolume s)) := by
@@ -741,8 +741,8 @@ theorem segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
     simpa only [ballVolume, modelVolume, d] using
       le_of_tendsto_of_tendsto hleft hright (Eventually.of_forall hcross)
   · simpa only [mul_comm] using
-      le_refl (ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s) *
+      le_refl (ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s) *
         riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal s})
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -19,7 +19,7 @@ noncomputable section
 open Bundle CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -264,7 +264,7 @@ open Bundle CovariantDerivative
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -331,7 +331,7 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
   have hd : d = pullbackFiberwiseLinearEquiv (fun y => (U y).toLinearEquiv) hU.clm_bundle_map c :=
     hconn
   rw [hd]
-  exact homBundleCovariantDerivativeGen_exteriorPower_map U hU c k
+  exact TensorNabla.homBundleCovariantDerivativeGen_exteriorPower_map U hU c k
 
 end
 

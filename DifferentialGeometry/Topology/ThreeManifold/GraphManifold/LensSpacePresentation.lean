@@ -199,16 +199,16 @@ abbrev lensComponents : (lensCutCarrier p q hpq).Components where
 
 def lensPieceTrivialization : (i : Fin 2) →
     (lensPieces p q hpq i) ≃ₘ⟮(lensCutCarrier p q hpq).model,
-      (SurfaceModel.model unitDiscSurface.{0}.kind).prod (𝓡 1)⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model unitDiscSurface.{0}.kind).prod (𝓡 1)⟯
       unitDiscSurface.{0}.Carrier × Circle
   | ⟨0, _⟩ => (sumInlRangeDiffeomorph (I := 𝓡∂ 3)).trans (lensLeftCover p q hpq).pieceDiffeo
   | ⟨1, _⟩ => (sumInrRangeDiffeomorph (I := 𝓡∂ 3)).trans (lensRightCover p q hpq).pieceDiffeo
 
 def lensFibration (i : Fin (lensComponents p q hpq).count) :
-    CircleFibration (lensCutCarrier p q hpq) ((lensComponents p q hpq).piece i) :=
-  CircleFibration.ofProductDiffeomorph unitDiscSurface (lensPieceTrivialization p q hpq i)
+    Geometrization.GraphPresentation.CircleFibration (lensCutCarrier p q hpq) ((lensComponents p q hpq).piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph unitDiscSurface (lensPieceTrivialization p q hpq i)
 
-abbrev lensPairing : TorusPairing (lensCutCarrier p q hpq) where
+abbrev lensPairing : Geometrization.GraphPresentation.TorusPairing (lensCutCarrier p q hpq) where
   count := 1
   gluing := lensGluing p q hpq
   leftParam _ := lensLeftParam p q hpq
@@ -337,22 +337,22 @@ def lensInteriorDiffeomorph :
     (contMDiff_lensInteriorBackward_val p q hpq)
 
 def lensSpaceRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier (ThreeManifold.lensSpaceFormGroup p q hpq).manifold) where
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier (ThreeManifold.lensSpaceFormGroup p q hpq).manifold) where
   cutCarrier := lensCutCarrier p q hpq
   components := lensComponents p q hpq
   fibration := lensFibration p q hpq
   pairing := lensPairing p q hpq
   externalCount := 0
-  external := BoundaryTori.empty _
-  cutExternal := BoundaryTori.empty _
+  external := Geometrization.GraphPresentation.BoundaryTori.empty _
+  cutExternal := Geometrization.GraphPresentation.BoundaryTori.empty _
   external_exhausted := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [BoundaryTori.empty_image, union_empty, lensPairing_blocks]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image, union_empty, lensPairing_blocks]
     exact lensCut_boundary p q hpq
   external_disjoint := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := lensReconstruction p q hpq
   quotient_smooth := contMDiff_lensFold p q hpq
@@ -401,7 +401,7 @@ theorem lensSpaceRawGraphPresentation_matching (t : Torus) :
 
 theorem lensSpaceRawGraphPresentation_matching_eq :
     (lensSpaceRawGraphPresentation p q hpq).pairing.matching (0 : Fin 1) =
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
 
 theorem lensSpaceRawGraphPresentation_leftParam_coordinates (t : Torus) :
     ((lensLeftCover p q hpq).pieceDiffeo ((lensLeftCover p q hpq).torusPoint t)).1.down.val =

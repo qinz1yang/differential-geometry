@@ -15,9 +15,8 @@ open scoped Manifold ContDiff Topology
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,30 +25,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace T] [PathConnectedSpace T]
 
 theorem exists_contractible_regular_family_of_pathConnected
-    (R : C(T × P, RegularLoop I Q)) (t₀ : T)
-    (initial : RegularFamily (I := I) (Q := Q) P)
+    (R : C(T × P, DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)) (t₀ : T)
+    (initial : DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := I) (Q := Q) P)
     (hinit : ∀ p, R (t₀, p) = (initial p).1) :
-    ∃ projected : C(T, RegularFamily (I := I) (Q := Q) P),
+    ∃ projected : C(T, DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := I) (Q := Q) P),
       (∀ t p, (projected t p).1 = R (t, p)) ∧
       projected t₀ = initial ∧
-      ∀ t, FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
-        FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp initial) := by
+      ∀ t, DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk (DifferentialGeometry.Topology.LoopSpace.contractibleRegularLoopInclusion.comp (projected t)) =
+        DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk (DifferentialGeometry.Topology.LoopSpace.contractibleRegularLoopInclusion.comp initial) := by
   have hcontr := DifferentialGeometry.Topology.isContractibleLoop_of_pathConnected_family
-    (regularLoopInclusion.comp R) t₀ (by
+    (DifferentialGeometry.Topology.LoopSpace.regularLoopInclusion.comp R) t₀ (by
       intro p
-      change DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop
+      change DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop
         (R (t₀, p)).toContinuousLoop
       rw [hinit]
       exact (initial p).2)
-  let lifted : C(T × P, ContractibleRegularLoop (I := I) (Q := Q)) :=
+  let lifted : C(T × P, DifferentialGeometry.Topology.LoopSpace.ContractibleRegularLoop (I := I) (Q := Q)) :=
     ⟨fun q => ⟨R q, (hcontr q.1 q.2).1⟩, R.continuous.subtype_mk _⟩
-  let projected : C(T, RegularFamily (I := I) (Q := Q) P) := lifted.curry
+  let projected : C(T, DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := I) (Q := Q) P) := lifted.curry
   have hat : projected t₀ = initial := by
     apply ContinuousMap.ext
     intro p
     exact Subtype.ext (hinit p)
   refine ⟨projected, fun _ _ => rfl, hat, fun t => ?_⟩
-  apply (FreeHomotopyClass.mk_eq_mk_iff _ _).mpr
+  apply (DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk_eq_mk_iff _ _).mpr
   let path : Path t t₀ := PathConnectedSpace.somePath t t₀
   have hh : ContinuousMap.Homotopic (projected t) initial := by
     refine ⟨⟨⟨fun q => lifted (path q.1, q.2),
@@ -61,22 +60,22 @@ theorem exists_contractible_regular_family_of_pathConnected
     · intro p
       simp only [path.target]
       exact Subtype.ext (hinit p)
-  exact (ContinuousMap.Homotopic.refl contractibleRegularLoopInclusion).comp hh
+  exact (ContinuousMap.Homotopic.refl DifferentialGeometry.Topology.LoopSpace.contractibleRegularLoopInclusion).comp hh
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem continuous_embedded_spatial_jets_of_smoothCylinder
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
     {c : P → CurveMap M}
     (hc : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a b)) c)
@@ -114,22 +113,21 @@ theorem continuous_embedded_spatial_jets_of_smoothCylinder
       (f := fun y => e.map ((c q.1).lift y q.2.1))
       (fun y => congrArg e.map ((c q.1).lift_add_period q.2.1 y)) m x
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private def regularSlice (c : CurveMap M) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) (t : J) : Width.RegularLoop I M where
+    (hc : c.SmoothOn (I := I) J) (t : J) : DifferentialGeometry.Topology.LoopSpace.RegularLoop I M where
   toContinuousLoop := ⟨fun z => c z t, by
     exact (isQuotientMap_quotient_mk' (s := QuotientAddGroup.leftRel
       (AddSubgroup.zmultiples (1 : ℝ)))).continuous_iff.mpr
@@ -139,19 +137,19 @@ private def regularSlice (c : CurveMap M) {J : Set ℝ}
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [Nonempty M]
 
 theorem exists_regular_family_of_smoothCylinder
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
     (c : P → CurveMap M)
     (hc : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a b)) c)
     (hs : ∀ p, (c p).SmoothOn (I := I) (Icc a b)) :
-    ∃ F : C(P × Icc a b, Width.RegularLoop I M),
+    ∃ F : C(P × Icc a b, DifferentialGeometry.Topology.LoopSpace.RegularLoop I M),
       (∀ p t z, F (p, t) z = c p z t) ∧
-      (∀ p t, ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift (F (p, t)).toContinuousLoop)) ∧
+      (∀ p t, ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift (F (p, t)).toContinuousLoop)) ∧
       ∀ m : ℕ, Continuous (fun q : (P × Icc a b) × ℝ =>
-        iteratedDeriv m (e.map ∘ Width.loopLift (F q.1).toContinuousLoop) q.2) := by
-  let F : P × Icc a b → Width.RegularLoop I M := fun q => regularSlice (c q.1) (hs q.1) q.2
+        iteratedDeriv m (e.map ∘ DifferentialGeometry.Topology.LoopSpace.loopLift (F q.1).toContinuousLoop) q.2) := by
+  let F : P × Icc a b → DifferentialGeometry.Topology.LoopSpace.RegularLoop I M := fun q => regularSlice (c q.1) (hs q.1) q.2
   have hF : Continuous F := by
-    apply (Width.continuous_regularLoop_iff e F).mpr
+    apply (DifferentialGeometry.Topology.LoopSpace.continuous_regularLoop_iff e F).mpr
     constructor
     · have hj : Continuous (fun q : (P × Icc a b) × ℝ =>
           e.map ((c q.1.1).lift q.2 q.1.2.1)) := by
@@ -169,20 +167,20 @@ theorem exists_regular_family_of_smoothCylinder
   · intro m
     exact continuous_embedded_spatial_jets_of_smoothCylinder e hab hc hs m
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private theorem contDiffOn_productEmbeddedCoordinates
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {c : ProductCurve M} {J : Set ℝ} (hc : c.SmoothOn (I := I) J) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => productEmbeddedCoordinates e c q.1 q.2)
       (univ ×ˢ J) := by
@@ -204,7 +202,7 @@ private theorem contDiffOn_productEmbeddedCoordinates
     simp
 
 private theorem projection_jet_norm_sub_le
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) {c d : ProductCurve M}
     (hc : c.SmoothOn (I := I) J) (hd : d.SmoothOn (I := I) J)
     (m : ℕ) (q : ℝ × ℝ) (hq : q ∈ univ ×ˢ J) :
@@ -237,7 +235,7 @@ private theorem projection_jet_norm_sub_le
       (one_mul _))
 
 theorem continuous_projection_of_smoothProductCylinder
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) {P : Type*} [TopologicalSpace P]
     {c : P → ProductCurve M}
     (hc : @Continuous P (ProductCurve M) inferInstance (smoothProductCylinderTopology e J) c)
@@ -274,15 +272,14 @@ theorem continuous_projection_of_smoothProductCylinder
   rw [sub_add_sub_cancel] at htriangle
   exact htriangle.trans (add_le_add (hproj.trans (hb q hq)) (hb₀ q hq))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -290,36 +287,36 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [Nonempty M]
 
 theorem exists_projected_regular_family
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
     (c : P → ProductCurve M)
     (hc : @Continuous P (ProductCurve M) inferInstance
       (smoothProductCylinderTopology e (Icc a b)) c)
     (hs : ∀ p, (c p).SmoothOn (I := I) (Icc a b))
-    (initial : Width.RegularFamily (I := I) (Q := M) P)
+    (initial : DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := I) (Q := M) P)
     (hinit : ∀ p z, (c p).projection z a = (initial p).1 z) :
-    ∃ projected : C(Icc a b, Width.RegularFamily (I := I) (Q := M) P),
+    ∃ projected : C(Icc a b, DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := I) (Q := M) P),
       (∀ t p z, (projected t p).1 z = (c p).projection z t) ∧
       projected ⟨a, le_rfl, hab.le⟩ = initial ∧
-      (∀ t, Width.HasContinuousSmoothLoopJets e (projected t)) ∧
-      ∀ t, FreeHomotopyClass.mk (Width.contractibleRegularLoopInclusion.comp (projected t)) =
-        FreeHomotopyClass.mk (Width.contractibleRegularLoopInclusion.comp initial) := by
+      (∀ t, DifferentialGeometry.Topology.LoopSpace.HasContinuousSmoothLoopJets e (projected t)) ∧
+      ∀ t, DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk (DifferentialGeometry.Topology.LoopSpace.contractibleRegularLoopInclusion.comp (projected t)) =
+        DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk (DifferentialGeometry.Topology.LoopSpace.contractibleRegularLoopInclusion.comp initial) := by
   have hproj := continuous_projection_of_smoothProductCylinder e (uniqueDiffOn_Icc hab) hc hs
   obtain ⟨F, hF, hsF, hjF⟩ := exists_regular_family_of_smoothCylinder e hab
     (fun p => (c p).projection) hproj (fun p => (hs p).1)
-  let R : C(Icc a b × P, Width.RegularLoop I M) :=
+  let R : C(Icc a b × P, DifferentialGeometry.Topology.LoopSpace.RegularLoop I M) :=
     ⟨fun q => F (q.2, q.1), F.continuous.comp (continuous_snd.prodMk continuous_fst)⟩
   let _ : PathConnectedSpace (Icc a b) :=
     isPathConnected_iff_pathConnectedSpace.mp ((convex_Icc a b).isPathConnected
       ⟨a, le_rfl, hab.le⟩)
   have hat : ∀ p, R (⟨a, le_rfl, hab.le⟩, p) = (initial p).1 := by
     intro p
-    apply Width.RegularLoop.toContinuousLoop_injective
+    apply DifferentialGeometry.Topology.LoopSpace.RegularLoop.toContinuousLoop_injective
     apply ContinuousMap.ext
     intro z
     exact (hF p ⟨a, le_rfl, hab.le⟩ z).trans (hinit p z)
   obtain ⟨projected, hp, hp₀, hclass⟩ :=
-    Width.exists_contractible_regular_family_of_pathConnected R ⟨a, le_rfl, hab.le⟩ initial hat
+    CurveShortening.exists_contractible_regular_family_of_pathConnected R ⟨a, le_rfl, hab.le⟩ initial hat
   refine ⟨projected, ?_, hp₀, ?_, hclass⟩
   · intro t p z
     rw [hp]
@@ -334,6 +331,6 @@ theorem exists_projected_regular_family
         ((continuous_fst.prodMk (continuous_const (y := t))).prodMk continuous_snd)
       exact h.congr fun q => by rw [hp]; rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

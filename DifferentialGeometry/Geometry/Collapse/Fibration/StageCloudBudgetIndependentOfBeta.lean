@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem stage_buffer_radius {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
     (hsgΓ : sg < Γ / 200)
@@ -76,12 +75,12 @@ theorem row_nb_cw {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
         vs < eg 1 / (20 * egpGraphConst) / 100 →
         ζ ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel st x) = x) →
-        ∃ plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ∀ st,
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane st x) = gafStageDim st ∧
@@ -89,10 +88,10 @@ theorem row_nb_cw {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg st * ρ (sel st x) / Γ st))
               ((AffineSubspace.mk' x (plane st x) :
-                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg st * ρ (sel st x) / Γ st)) ≤
               ENNReal.ofReal (Γ st * (sg st * ρ (sel st x)))) ∧
-          (∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          (∃ T' : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             T' ⊆ gafCloud P.toLocalChartFamily P.zero st ∧ T'.Finite ∧
             T'.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) ∧
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∃ i ∈ T',
@@ -103,7 +102,7 @@ theorem row_nb_cw {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
               ⋃ i ∈ T', ball i (20 * bb st * (sg st * ρ (sel st i))) ∧
             (⋃ i ∈ T', ball i (20 * bb st * (sg st * ρ (sel st i)))) ⊆
               ⋃ i ∈ T', ball i (30 * bb st * (sg st * ρ (sel st i)))) ∧
-          ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+          ∀ (I : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
             (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
             I.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -185,12 +184,12 @@ theorem exists_stageCloudPlaneApproximation_independent_of_beta {Δ ν : ℝ} (h
         vs < eg 1 / (20 * egpGraphConst) / 100 →
         ζ ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel st x) = x) →
-        ∃ plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ∀ st,
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane st x) = gafStageDim st ∧
@@ -198,10 +197,10 @@ theorem exists_stageCloudPlaneApproximation_independent_of_beta {Δ ν : ℝ} (h
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg st * ρ (sel st x) / Γ st))
               ((AffineSubspace.mk' x (plane st x) :
-                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg st * ρ (sel st x) / Γ st)) ≤
               ENNReal.ofReal (Γ st * (sg st * ρ (sel st x)))) ∧
-          (∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          (∃ T' : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             T' ⊆ gafCloud P.toLocalChartFamily P.zero st ∧ T'.Finite ∧
             T'.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) ∧
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∃ i ∈ T',
@@ -212,7 +211,7 @@ theorem exists_stageCloudPlaneApproximation_independent_of_beta {Δ ν : ℝ} (h
               ⋃ i ∈ T', ball i (20 * bb st * (sg st * ρ (sel st i))) ∧
             (⋃ i ∈ T', ball i (20 * bb st * (sg st * ρ (sel st i)))) ⊆
               ⋃ i ∈ T', ball i (30 * bb st * (sg st * ρ (sel st i)))) ∧
-          ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+          ∀ (I : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
             (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
             I.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -295,12 +294,12 @@ theorem exists_stageCloudPlaneApproximationOnInterior_independent_of_beta {Δ ν
         vs < eg 1 / (20 * egpGraphConst) / 100 →
         ζ ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel st x) = x) →
-        ∃ plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ∀ st,
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane st x) = gafStageDim st ∧
@@ -308,10 +307,10 @@ theorem exists_stageCloudPlaneApproximationOnInterior_independent_of_beta {Δ ν
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg st * ρ (sel st x) / Γ st))
               ((AffineSubspace.mk' x (plane st x) :
-                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg st * ρ (sel st x) / Γ st)) ≤
               ENNReal.ofReal (Γ st * (sg st * ρ (sel st x)))) ∧
-          ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+          ∀ (I : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
             (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
             I.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,

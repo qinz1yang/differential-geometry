@@ -16,10 +16,10 @@ open Bundle Filter Manifold Set Topology
 open scoped ENNReal Manifold
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace Geometry.Comparison.Busemann
 
-open Exponential
+
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -31,8 +31,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 section BusemannMetricCore
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -76,7 +76,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem ray_dist_real
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ)
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ)
     {s t : Real} (hs : 0 ≤ s) (hst : s ≤ t) :
     (riemannianEDist I (γ s) (γ t)).toReal = t - s := by
   calc
@@ -89,7 +89,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemannApprox_antitone
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M) :
     Antitone (fun n : ℕ => busemannApprox (I := I) γ n x) := by
   intro n m hnm
   have hnm_real : (n : Real) ≤ (m : Real) := by exact_mod_cast hnm
@@ -107,7 +107,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemannApprox_lower_bound
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x : M) (n : ℕ) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M) (n : ℕ) :
     -(riemannianEDist I (γ 0) x).toReal ≤
       busemannApprox (I := I) γ n x := by
   have hdist :
@@ -134,7 +134,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemannApprox_bddBelow
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M) :
     BddBelow (Set.range (fun n : ℕ => busemannApprox (I := I) γ n x)) := by
   refine ⟨-(riemannianEDist I (γ 0) x).toReal, ?_⟩
   rintro y ⟨n, rfl⟩
@@ -144,7 +144,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemann_le_approx
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x : M) (n : ℕ) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M) (n : ℕ) :
     busemann (I := I) γ x ≤ busemannApprox (I := I) γ n x := by
   unfold busemann
   exact csInf_le (busemannApprox_bddBelow (I := I) hray x) ⟨n, rfl⟩
@@ -153,7 +153,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem tendsto_busemannApprox
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M) :
     Tendsto (fun n : ℕ => busemannApprox (I := I) γ n x) atTop
       (nhds (busemann (I := I) γ x)) := by
   unfold busemann
@@ -179,7 +179,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemann_sub_le
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x y : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x y : M) :
     busemann (I := I) γ x - busemann (I := I) γ y ≤
       (riemannianEDist I x y).toReal := by
   have hlim :
@@ -197,7 +197,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemann_dist_le
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x y : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x y : M) :
     |busemann (I := I) γ x - busemann (I := I) γ y| ≤
       (riemannianEDist I x y).toReal := by
   rw [abs_le]
@@ -211,7 +211,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem edist_busemann_le_riemannianEDist
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) (x y : M) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x y : M) :
     edist (busemann (I := I) γ x) (busemann (I := I) γ y) ≤
       riemannianEDist I x y := by
   rw [edist_dist, Real.dist_eq,
@@ -222,7 +222,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem continuous_busemann
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) :
     Continuous (busemann (I := I) γ) := by
   apply continuous_iff_continuousAt.mpr
   intro x
@@ -236,7 +236,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
 theorem busemann_apply_ray
     {g : SmoothRiemannianMetric I M} {p : M} {γ : Real → M}
-    (hray : IsMinimizingRay (I := I) g p γ) {s : Real} (hs : 0 ≤ s) :
+    (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) {s : Real} (hs : 0 ≤ s) :
     busemann (I := I) γ (γ s) = -s := by
   obtain ⟨N, hN⟩ := exists_nat_ge s
   have hconst :
@@ -258,8 +258,8 @@ theorem busemann_apply_ray
 
 end BusemannMetricCore
 
-end Riemannian
-end Geometry
+
+end Geometry.Comparison.Busemann
 end DifferentialGeometry
 
 section BusemannHessian
@@ -428,7 +428,7 @@ private theorem eventually_le_dist_sub_busemannRay (ξ : Metric.sphere (0 : E) 1
   linarith
 
 theorem busemannFunction_busemannRay (ξ : Metric.sphere (0 : E) 1) (x : Hyperboloid E) :
-    Geometry.Metric.busemannFunction (busemannRay ξ) x =
+    DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction (busemannRay ξ) x =
       Real.log (x.time - inner ℝ x.space (ξ : E)) := by
   have hlim : Tendsto (fun t : ℝ => dist x (busemannRay ξ t) - t) Filter.atTop
       (nhds (Real.log (x.time - inner ℝ x.space (ξ : E)))) := by
@@ -442,7 +442,7 @@ theorem busemannFunction_busemannRay (ξ : Metric.sphere (0 : E) 1) (x : Hyperbo
       filter_upwards [eventually_le_dist_sub_busemannRay ξ x hε] with t ht
       linarith
   exact tendsto_nhds_unique
-    (Geometry.Metric.busemannFunction_tendsto (isometry_busemannRay ξ) x) hlim
+    (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction_tendsto (isometry_busemannRay ξ) x) hlim
 
 end DifferentialGeometry.Hyperboloid
 

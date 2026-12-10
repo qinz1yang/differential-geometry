@@ -16,16 +16,16 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem closedPrefix_flow_metric {P : OrientedThreeStage.{u}} {a s b : ℝ}
+theorem closedPrefix_flow_metric {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s b : ℝ}
     (G : P.IncomingSlab a s) (hab : a < b) (hbs : b < s) (τ : ℝ) :
     (G.closedPrefix b hab hbs).flow.metric τ = G.flow.metric τ := rfl
 
-structure RetainedCoreTimedEventChain (P : OrientedThreeStage.{u}) (g : P.Metric) where
+structure RetainedCoreTimedEventChain (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
   time : ℕ → ℝ
   time_zero : time 0 = 0
   time_gt : ∀ n : ℕ, (n : ℝ) < time (n + 1)
   time_le : ∀ n : ℕ, time (n + 1) ≤ (n : ℝ) + 1
-  stage : ℕ → OrientedThreeStage.{u}
+  stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}
   metric : (n : ℕ) → (stage n).Metric
   stage_zero : stage 0 = P
   metric_zero : HEq (metric 0) g
@@ -36,7 +36,7 @@ structure RetainedCoreTimedEventChain (P : OrientedThreeStage.{u}) (g : P.Metric
 
 namespace RetainedCoreTimedEventChain
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (C : RetainedCoreTimedEventChain P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (C : RetainedCoreTimedEventChain P g)
 
 theorem time_lt_succ (n : ℕ) : C.time n < C.time (n + 1) := by
   rcases n with _ | n
@@ -103,18 +103,18 @@ theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizo
     time_eq := fun _ => rfl
     stage_eq := fun _ => rfl
     initialMetric_heq := fun _ => HEq.rfl
-    event_eq := fun _ => MetricCutCapEvent.SamePresentation.refl _
+    event_eq := fun _ => EventData.MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }
-  · rw [ObservedHistory.restrict_horizon, hb]
+  · rw [EventData.ObservedHistory.restrict_horizon, hb]
   intro j t ht
   refine (E.restrict_stageMetric b j t ht).trans ?_
   rcases Fin.eq_castSucc_or_eq_last j with ⟨i, rfl⟩ | rfl
   · change HEq
       (E.stageMetric ((Fin.castLE (Nat.le_of_lt_succ (E.activeStage b).isLt) i).castSucc) t)
       (H.toHistory.stageMetric ((Fin.cast hc i).castSucc) t)
-    exact (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := E)
+    exact (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := E)
         (Fin.castLE (Nat.le_of_lt_succ (E.activeStage b).isLt) i) t)).trans
-      (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory)
+      (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory)
         (Fin.cast hc i) t)).symm
   · have hidxE : Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (E.activeStage b).isLt) 1)
         (Fin.last (E.restrict b).eventCount) =
@@ -134,23 +134,23 @@ theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizo
     rw [hidxE, hidxH]
     have hrestrict_time : (E.restrict b).time (Fin.last (E.restrict b).eventCount) =
         H.toHistory.horizon := by
-      rw [ObservedHistory.restrict_time_last E b ha]
+      rw [EventData.ObservedHistory.restrict_time_last E b ha]
       show E.time (Fin.last E.eventCount) = H.toHistory.horizon
       rw [show E.time (Fin.last E.eventCount) = H.time (Fin.last H.eventCount) from rfl, htime]
     have ht_eq : t = H.toHistory.horizon := by
       have h1 := ht
-      rw [ObservedHistory.mem_stageDomain_last] at h1
-      rw [ObservedHistory.restrict_horizon, hb, hrestrict_time] at h1
+      rw [EventData.ObservedHistory.mem_stageDomain_last] at h1
+      rw [EventData.ObservedHistory.restrict_horizon, hb, hrestrict_time] at h1
       exact le_antisymm h1.2 h1.1
     subst ht_eq
     have hR : H.toHistory.stageMetric (Fin.last H.eventCount) H.toHistory.horizon =
         H.toHistory.initialMetric (Fin.last H.eventCount) :=
-      ObservedHistory.stageMetric_last_of_le (H := H.toHistory) (le_of_eq htime.symm) _
+      EventData.ObservedHistory.stageMetric_last_of_le (H := H.toHistory) (le_of_eq htime.symm) _
     rw [hR]
     by_cases hlt : H.time (Fin.last H.eventCount) < T
     · have hL : E.stageMetric (Fin.last H.eventCount) H.toHistory.horizon =
           (E.finalSlab hlt).flow.metric H.toHistory.horizon :=
-        ObservedHistory.stageMetric_last_of_lt (H := E) (h := hlt) _
+        EventData.ObservedHistory.stageMetric_last_of_lt (H := E) (h := hlt) _
       rw [hL]
       have hmid : (E.finalSlab hlt).flow.metric H.toHistory.horizon =
           (S hlt).flow.metric (H.time (Fin.last H.eventCount)) := by
@@ -164,13 +164,13 @@ theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizo
         exact lt_irrefl _
       have hL : E.stageMetric (Fin.last H.eventCount) H.toHistory.horizon =
           E.initialMetric (Fin.last E.eventCount) :=
-        ObservedHistory.stageMetric_last_of_le (H := E) (not_lt.mp hnot) _
+        EventData.ObservedHistory.stageMetric_last_of_le (H := E) (not_lt.mp hnot) _
       rw [hL]
       exact HEq.rfl
 
 end RetainedCoreHistory
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 structure Layer (C : RetainedCoreTimedEventChain P g) (m : ℕ)
     (Hprev : RetainedCoreHistory.{u}) where
@@ -322,15 +322,15 @@ def layerSigma (C : RetainedCoreTimedEventChain P g) :
   | 0 => ⟨RetainedCoreHistory.atZero P g, layerZero C⟩
   | m + 1 => ⟨(layerSigma C m).2.history, layerStep C m (layerSigma C m).2⟩
 
-private theorem ObservedHistory.restrict_congr {H : ObservedHistory.{u}}
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.restrict_congr {H : EventData.ObservedHistory.{u}}
     {b b' : Icc (0 : ℝ) H.horizon} (h : b = b') :
     (H.restrict b).SamePresentation (H.restrict b') := by
   subst h
-  exact ObservedHistory.SamePresentation.refl _
+  exact EventData.ObservedHistory.SamePresentation.refl _
 
 namespace RetainedCoreTimedEventChain
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 def toRetainedCoreTimedObservationTower (C : RetainedCoreTimedEventChain P g) :
     RetainedCoreObservationTower P g where
@@ -348,10 +348,10 @@ def toRetainedCoreTimedObservationTower (C : RetainedCoreTimedEventChain P g) :
   successor n := by
     cases n with
     | zero =>
-      refine (ObservedHistory.restrict_congr (Subtype.ext rfl)).trans
+      refine (EventData.ObservedHistory.restrict_congr (Subtype.ext rfl)).trans
         (layerSigma C 0).2.restrict_prev
     | succ m =>
-      refine (ObservedHistory.restrict_congr (Subtype.ext rfl)).trans
+      refine (EventData.ObservedHistory.restrict_congr (Subtype.ext rfl)).trans
         (layerSigma C (m + 1)).2.restrict_prev
   initial_successor n := by
     cases n with
@@ -387,7 +387,7 @@ theorem toRetainedCoreTimedObservationTower_history_time_last (C : RetainedCoreT
 end RetainedCoreTimedEventChain
 
 theorem hasSurgeryContinuationTower_of_retainedCoreTimedEventChain
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (C : RetainedCoreTimedEventChain P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (C : RetainedCoreTimedEventChain P g)
     (hrecords : C.toRetainedCoreTimedObservationTower.HasUniformCutoffRecords)
     (hbfr : C.toRetainedCoreTimedObservationTower.hasBoundaryFrameReversing)
     (hctrl : C.toRetainedCoreTimedObservationTower.hasPoincareStandardDiscarded) :
@@ -397,7 +397,7 @@ theorem hasSurgeryContinuationTower_of_retainedCoreTimedEventChain
 
 namespace RetainedCoreEventChain
 
-def toRetainedCoreTimedEventChain {P : OrientedThreeStage.{u}} {g : P.Metric}
+def toRetainedCoreTimedEventChain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (C : RetainedCoreEventChain P g) : RetainedCoreTimedEventChain P g where
   time n := (n : ℝ)
   time_zero := Nat.cast_zero

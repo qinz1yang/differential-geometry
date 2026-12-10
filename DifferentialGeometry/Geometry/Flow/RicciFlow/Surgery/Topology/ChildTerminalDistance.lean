@@ -15,8 +15,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public section
 
 attribute [local instance]
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 theorem inclusion_edist_le (c : ConnectedComponents (H.stage i.succ).Carrier)
@@ -35,14 +35,14 @@ theorem inclusion_edist_le (c : ConnectedComponents (H.stage i.succ).Carrier)
     riemannianEDistOf (H.event i).outputMetric
         ((G.static b.1).inclusion u) ((G.static b.1).inclusion v) ≤
       riemannianEDistOf (G.static b.1).witness.metric u v := by
-  have hld : IsLocalDiffeomorph ThreeModel ThreeModel ∞
+  have hld : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       ((G.static b.1).inclusion : (G.static b.1).witness.Output →
         (H.stage i.succ).Carrier) := by
     obtain ⟨Q, hQng, hQns, hQimm⟩ := (G.static b.1).inclusion_smooth.isImmersion
     refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       (G.static b.1).inclusion_smooth.contMDiff (fun x => ?_) (by simp)
     exact DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
-      ThreeModel ThreeModel _ x ⟨Q, hQng, hQns, hQimm x⟩
+      DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ x ⟨Q, hQng, hQns, hQimm x⟩
   have h := DifferentialGeometry.Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
     (G.static b.1).witness.metric
     (H.event i).outputMetric
@@ -58,18 +58,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
 private theorem rfs_whole_parent_map_staticNeckPoint_of_nonneg (b : G.ChildBoundary c)
-    (z : neckCentralDomain (G.static b.1).delta) (hz : 0 ≤ z.1.1.2) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) (hz : 0 ≤ z.1.1.2) :
     K.canonicalWholeParentMap (G.staticNeckPoint c b z.1) = K.localCollapse b z := by
   obtain ⟨x, hx⟩ := G.staticNeckPoint_mem_childCore_range c b z.1 hz
   rw [← hx, K.rfs_whole_parent_map_childCore]
   apply Subtype.ext
   rw [K.localCollapse_eq b z, (G.static b.1).witness.collapse_retained z hz]
-  let w : neckRetainedCollar (G.static b.1).delta := ⟨z.1.1, hz, z.2.2⟩
+  let w : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (G.static b.1).delta := ⟨z.1.1, hz, z.2.2⟩
   have hpoint : ((G.static b.1).retainedPoint w).1 = x.1 := by
     apply Subtype.ext
     rw [(G.static b.1).retained_point_eq w z.1.2]
@@ -79,11 +79,11 @@ private theorem rfs_whole_parent_map_staticNeckPoint_of_nonneg (b : G.ChildBound
   exact (Sum.inl.inj ((G.transition.childCoreInclusionFun_eq c x).symm.trans hpres))
 
 private theorem rfs_whole_parent_map_staticNeckPoint_of_level_le (b : G.ChildBoundary c)
-    (z : neckCentralDomain (G.static b.1).delta) (hz : K.level b ≤ z.1.1.2) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) (hz : K.level b ≤ z.1.1.2) :
     K.canonicalWholeParentMap (G.staticNeckPoint c b z.1) = K.localCollapse b z := by
   by_cases h0 : 0 ≤ z.1.1.2
   · exact K.rfs_whole_parent_map_staticNeckPoint_of_nonneg b z h0
-  · let w : Sphere 2 × ↑(Icc (K.level b) 0) := ⟨z.1.1.1, z.1.1.2, hz, (not_le.mp h0).le⟩
+  · let w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (K.level b) 0) := ⟨z.1.1.1, z.1.1.2, hz, (not_le.mp h0).le⟩
     have harg : K.collarParameter b w = z := by
       apply Subtype.ext
       apply Subtype.ext
@@ -95,24 +95,24 @@ private theorem rfs_whole_parent_map_staticNeckPoint_of_level_le (b : G.ChildBou
     rw [← hpoint, K.rfs_whole_parent_map_collar, harg]
 
 private theorem exists_nhds_staticNeckPoint_eq_localCollapse (b : G.ChildBoundary c)
-    (z : neckCentralDomain (G.static b.1).delta) (hz : K.level b < z.1.1.2)
-    {U : Set (neckCentralDomain (G.static b.1).delta)} (hU : U ∈ 𝓝 z) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) (hz : K.level b < z.1.1.2)
+    {U : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta)} (hU : U ∈ 𝓝 z) :
     ∃ V ∈ 𝓝 (G.staticNeckPoint c b z.1), ∀ y ∈ V,
       ∃ w ∈ U, G.staticNeckPoint c b w.1 = y ∧
         K.canonicalWholeParentMap y = K.localCollapse b w := by
   obtain ⟨O, Φ, hO, -, -⟩ := G.exists_diffeomorph_range_staticNeck c b
   have hopen : _root_.Topology.IsOpenEmbedding (G.staticNeckPoint c b) :=
     ⟨(G.staticNeckPoint_isSmoothEmbedding c b).isEmbedding, hO ▸ O.isOpen⟩
-  have hcentral : IsOpen (neckCentralDomain (G.static b.1).delta) :=
+  have hcentral : IsOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) :=
     (isOpen_lt continuous_const continuous_subtype_val.snd).inter
       (isOpen_lt continuous_subtype_val.snd continuous_const)
   have hopen' : _root_.Topology.IsOpenEmbedding
-      (fun w : neckCentralDomain (G.static b.1).delta => G.staticNeckPoint c b w.1) :=
+      (fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta => G.staticNeckPoint c b w.1) :=
     hopen.comp hcentral.isOpenEmbedding_subtypeVal
-  let S : Set (neckCentralDomain (G.static b.1).delta) := {w | K.level b < w.1.1.2}
+  let S : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) := {w | K.level b < w.1.1.2}
   have hS : IsOpen S :=
     isOpen_lt continuous_const (continuous_subtype_val.comp continuous_subtype_val).snd
-  refine ⟨(fun w : neckCentralDomain (G.static b.1).delta => G.staticNeckPoint c b w.1) ''
+  refine ⟨(fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta => G.staticNeckPoint c b w.1) ''
       (U ∩ S), hopen'.isOpenMap.image_mem_nhds (Filter.inter_mem hU (hS.mem_nhds hz)), ?_⟩
   rintro y ⟨w, hw, rfl⟩
   exact ⟨w, hw.1, rfl, K.rfs_whole_parent_map_staticNeckPoint_of_level_le b w hw.2.le⟩
@@ -123,12 +123,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
 private theorem localCollapse_eq_tip_of_le (b : G.ChildBoundary c)
-    (w : Sphere 2 × ↑(Icc (K.level b) 0))
+    (w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (K.level b) 0))
     (hw : (w.2 : ℝ) ≤ (G.static b.1).witness.tipCoordinate) :
     K.localCollapse b (K.collarParameter b w) = K.tip b := by
   apply Subtype.ext
@@ -138,7 +138,7 @@ private theorem localCollapse_eq_tip_of_le (b : G.ChildBoundary c)
   have heq := congrArg Prod.snd (K.collarParameter_eq b w)
   exact heq ▸ hw
 
-private theorem collar_level_mem_exterior (b : G.ChildBoundary c) (y : Sphere 2) :
+private theorem collar_level_mem_exterior (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     K.collar b (y, ⟨K.level b, le_rfl, (K.level_negative b).le⟩) ∈
       (K.exterior.exterior (K.boundaryLabel b)).region := by
   have hb : K.collar b (y, ⟨K.level b, le_rfl, (K.level_negative b).le⟩) ∈
@@ -149,7 +149,7 @@ private theorem collar_level_mem_exterior (b : G.ChildBoundary c) (y : Sphere 2)
   rw [← K.exterior.intersection] at hb
   exact hb.1
 
-private theorem collar_level_notMem_core (b : G.ChildBoundary c) (y : Sphere 2) :
+private theorem collar_level_notMem_core (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     K.collar b (y, ⟨K.level b, le_rfl, (K.level_negative b).le⟩) ∉
       range (G.transition.childCoreIntoParent c) := by
   intro hx
@@ -158,17 +158,17 @@ private theorem collar_level_notMem_core (b : G.ChildBoundary c) (y : Sphere 2) 
     ⟨mem_range_self _, hx⟩
   rw [K.collar_core_intersection] at hi
   obtain ⟨y', hy'⟩ := hi
-  have hcoord := congrArg (fun w : Sphere 2 × ↑(Icc (K.level b) 0) => (w.2 : ℝ))
+  have hcoord := congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (K.level b) 0) => (w.2 : ℝ))
     (K.collar_injective b hy')
   exact (ne_of_lt (K.level_negative b)) hcoord.symm
 
 private theorem rfs_whole_parent_map_eventually_eq_tip_at_collar_level
-    (b : G.ChildBoundary c) (y : Sphere 2) :
+    (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ∀ᶠ x in 𝓝 (K.collar b (y, ⟨K.level b, le_rfl, (K.level_negative b).le⟩)),
       K.canonicalWholeParentMap x = K.tip b := by
   classical
   let : Fintype K.support.Boundary := K.support.finiteBoundary
-  let upper : Set (Sphere 2 × ↑(Icc (K.level b) 0)) :=
+  let upper : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (K.level b) 0)) :=
     {w | (G.static b.1).witness.tipCoordinate ≤ (w.2 : ℝ)}
   have hupper : IsClosed (K.collar b '' upper) := by
     apply (K.collar_isClosedEmbedding b).isClosedMap
@@ -195,7 +195,7 @@ private theorem rfs_whole_parent_map_eventually_eq_tip_at_collar_level
         (K.collar_level_mem_exterior b y) he
     · obtain ⟨w, hw, heq⟩ := hu
       have hw' := K.collar_injective b heq
-      have hcoord := congrArg (fun w : Sphere 2 × ↑(Icc (K.level b) 0) => (w.2 : ℝ)) hw'
+      have hcoord := congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (K.level b) 0) => (w.2 : ℝ)) hw'
       have hle : (G.static b.1).witness.tipCoordinate ≤ K.level b := by
         change (G.static b.1).witness.tipCoordinate ≤ (w.2 : ℝ) at hw
         change (w.2 : ℝ) = K.level b at hcoord
@@ -264,7 +264,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier}
 
@@ -273,7 +273,7 @@ namespace ComparisonSupport
 variable (K : G.ComparisonSupport c)
 
 private theorem localCollapse_edist_le (b : G.ChildBoundary c)
-    (y z : neckCentralDomain (G.static b.1).delta) :
+    (y z : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) :
     riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
         (K.localCollapse b y) (K.localCollapse b z) ≤
       riemannianEDistOf (G.static b.1).witness.metric
@@ -290,7 +290,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
@@ -298,7 +298,7 @@ private theorem mem_interior_childCore_range_or_collar (x : (G.Parent c).Carrier
     (hx : x ∈ K.support.region) :
     (∃ y : G.transition.ChildCore c, (𝓡∂ 3).IsInteriorPoint y.1 ∧
       G.transition.childCoreIntoParent c y = x) ∨
-    ∃ b : G.ChildBoundary c, ∃ w : Sphere 2 × Icc (K.level b) 0, K.collar b w = x := by
+    ∃ b : G.ChildBoundary c, ∃ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (K.level b) 0, K.collar b w = x := by
   rw [K.support_eq] at hx
   rcases hx with ⟨y, rfl⟩ | hx
   · by_cases hy : (𝓡∂ 3).IsInteriorPoint y.1
@@ -322,7 +322,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.Compar
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
@@ -332,7 +332,7 @@ private theorem exists_terminal_smooth_survivor_lift (x : G.transition.ChildCore
     ∃ U : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen,
       (H.event i).oldTerminal ⟨x.1, childCore_subset_old x⟩ ∈ U ∧
       ∃ σ : U → (H.event i).old,
-        ContMDiff ThreeModel (𝓡∂ 3) ∞ σ ∧
+        ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) ∞ σ ∧
         (∀ y, (H.event i).oldTerminal (σ y) = y.1) ∧
         ∀ y, ∃ z : (G.Parent c).Carrier, z.1 = y.1.1 ∧
           (H.event i).oldOutput (σ y) = (K.canonicalWholeParentMap z).1 := by
@@ -355,17 +355,17 @@ private theorem exists_terminal_smooth_survivor_lift (x : G.transition.ChildCore
     exact ⟨⟨z, hz⟩, hzy⟩
   choose ρ hρval using hρ
   have hρcomp : ((fun z : V => z.1.1) ∘ ρ) = (fun y : U => y.1.1) := funext hρval
-  have hρsmooth : ContMDiff ThreeModel ThreeModel ∞ ρ := by
+  have hρsmooth : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ρ := by
     intro y
     apply (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff
-      (P := ContDiffWithinAtProp ThreeModel ThreeModel ∞) ρ univ y).mp
+      (P := ContDiffWithinAtProp DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞) ρ univ y).mp
     apply (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff
-      (P := ContDiffWithinAtProp ThreeModel ThreeModel ∞)
+      (P := ContDiffWithinAtProp DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞)
       (Subtype.val ∘ ρ) univ y).mp
-    have hbase : ContMDiff ThreeModel ThreeModel ∞ (fun y : U => y.1.1) :=
+    have hbase : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : U => y.1.1) :=
       (contMDiff_subtype_val (U := (H.event i).incoming.terminalRegularOpen)).comp
         (contMDiff_subtype_val (U := U))
-    have hbase' : ContMDiff ThreeModel ThreeModel ∞ ((fun z : V => z.1.1) ∘ ρ) :=
+    have hbase' : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ((fun z : V => z.1.1) ∘ ρ) :=
       hρcomp ▸ hbase
     exact hbase' y
   refine ⟨U, hxU, σ ∘ ρ, hσ.comp hρsmooth, ?_, ?_⟩
@@ -379,17 +379,17 @@ private theorem terminal_lift_inner_eq
     (U : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
     (σ : U → (H.event i).old)
     (hσ : letI : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
-      ContMDiff ThreeModel (𝓡∂ 3) ∞ σ)
+      ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) ∞ σ)
     (hterm : ∀ y, (H.event i).oldTerminal (σ y) = y.1)
-    (y : U) (v w : TangentSpace ThreeModel y) :
+    (y : U) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
     (H.event i).outputMetric.inner ((H.event i).oldOutput (σ y))
-        (mfderiv ThreeModel ThreeModel ((H.event i).oldOutput ∘ σ) y v)
-        (mfderiv ThreeModel ThreeModel ((H.event i).oldOutput ∘ σ) y w) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.event i).oldOutput ∘ σ) y v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.event i).oldOutput ∘ σ) y w) =
       ((H.event i).terminal.metric.restrictOpen U).inner y v w := by
   let : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
   change (H.event i).outputMetric.inner ((H.event i).oldOutput (σ y))
-    (mfderiv ThreeModel ThreeModel ((H.event i).oldOutput ∘ σ) y v)
-    (mfderiv ThreeModel ThreeModel ((H.event i).oldOutput ∘ σ) y w) = _
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.event i).oldOutput ∘ σ) y v)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.event i).oldOutput ∘ σ) y w) = _
   have hO := mfderiv_comp y ((H.event i).contMDiff_oldOutput.mdifferentiableAt (by simp))
     (hσ.mdifferentiableAt (by simp))
   have hT := mfderiv_comp y
@@ -397,18 +397,18 @@ private theorem terminal_lift_inner_eq
     (hσ.mdifferentiableAt (by simp))
   have hfT : ((H.event i).oldTerminal ∘ σ) = Subtype.val := funext hterm
   rw [hfT, DifferentialGeometry.mfderiv_subtype_val] at hT
-  have hv : mfderiv (𝓡∂ 3) ThreeModel (H.event i).oldTerminal (σ y)
-      (mfderiv ThreeModel (𝓡∂ 3) σ y v) = v := by
-    exact (congrArg (fun A : ThreeSpace →L[ℝ] ThreeSpace => A v) hT).symm
-  have hw : mfderiv (𝓡∂ 3) ThreeModel (H.event i).oldTerminal (σ y)
-      (mfderiv ThreeModel (𝓡∂ 3) σ y w) = w := by
-    exact (congrArg (fun A : ThreeSpace →L[ℝ] ThreeSpace => A w) hT).symm
+  have hv : mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).oldTerminal (σ y)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) σ y v) = v := by
+    exact (congrArg (fun A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => A v) hT).symm
+  have hw : mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).oldTerminal (σ y)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) σ y w) = w := by
+    exact (congrArg (fun A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => A w) hT).symm
   rw [hO]
   change (H.event i).outputMetric.inner ((H.event i).oldOutput (σ y))
-      (mfderiv (𝓡∂ 3) ThreeModel (H.event i).oldOutput (σ y)
-        (mfderiv ThreeModel (𝓡∂ 3) σ y v))
-      (mfderiv (𝓡∂ 3) ThreeModel (H.event i).oldOutput (σ y)
-        (mfderiv ThreeModel (𝓡∂ 3) σ y w)) = _
+      (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).oldOutput (σ y)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) σ y v))
+      (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).oldOutput (σ y)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) σ y w)) = _
   rw [← (H.event i).old_metric_eq, hv, hw, hterm]
   rfl
 
@@ -416,7 +416,7 @@ private theorem terminal_lift_edist_le
     (U : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
     (σ : U → (H.event i).old)
     (hσ : letI : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
-      ContMDiff ThreeModel (𝓡∂ 3) ∞ σ)
+      ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) ∞ σ)
     (hterm : ∀ y, (H.event i).oldTerminal (σ y) = y.1)
     (y z : U) :
     riemannianEDistOf (H.event i).outputMetric ((H.event i).oldOutput (σ y))
@@ -424,21 +424,21 @@ private theorem terminal_lift_edist_le
       riemannianEDistOf ((H.event i).terminal.metric.restrictOpen U) y z := by
   let : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
   let f : U → (H.stage i.succ).Carrier := (H.event i).oldOutput ∘ σ
-  have hf : ContMDiff ThreeModel ThreeModel ∞ f := (H.event i).contMDiff_oldOutput.comp hσ
+  have hf : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f := (H.event i).contMDiff_oldOutput.comp hσ
   have hpres := terminal_lift_inner_eq (H := H) (i := i) U σ hσ hterm
-  have hinj : ∀ y, Function.Injective (mfderiv ThreeModel ThreeModel f y) := by
+  have hinj : ∀ y, Function.Injective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f y) := by
     intro y v w hvw
-    have hzero : mfderiv ThreeModel ThreeModel f y (v - w) = 0 := by
+    have hzero : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f y (v - w) = 0 := by
       rw [map_sub, hvw, sub_self]
     have heq := hpres y (v - w) (v - w)
     change (H.event i).outputMetric.inner (f y)
-      (mfderiv ThreeModel ThreeModel f y (v - w))
-      (mfderiv ThreeModel ThreeModel f y (v - w)) = _ at heq
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f y (v - w))
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f y (v - w)) = _ at heq
     rw [hzero, map_zero] at heq
     by_contra hne
     exact (ne_of_gt (((H.event i).terminal.metric.restrictOpen U).pos y (v - w)
       (sub_ne_zero.mpr hne))) heq.symm
-  have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv f hf hinj rfl
   have hdist := DifferentialGeometry.Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
     ((H.event i).terminal.metric.restrictOpen U) (H.event i).outputMetric f hlocal
@@ -500,12 +500,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
 private theorem exists_nhds_terminal_edist_le_of_level_lt (b : G.ChildBoundary c)
-    (p : neckCentralDomain (G.static b.1).delta) (hp : K.level b < p.1.1.2) :
+    (p : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta) (hp : K.level b < p.1.1.2) :
     ∃ U ∈ 𝓝 (G.staticNeckPoint c b p.1),
       (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
       ∀ y ∈ U, ∀ z ∈ U,
@@ -538,11 +538,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
-private theorem exists_nhds_terminal_edist_le_at_collar_level (b : G.ChildBoundary c) (p : Sphere 2) :
+private theorem exists_nhds_terminal_edist_le_at_collar_level (b : G.ChildBoundary c) (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ∃ U ∈ 𝓝 (K.collar b (p, ⟨K.level b, le_rfl, (K.level_negative b).le⟩)),
       (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
       ∀ y ∈ U, ∀ z ∈ U,
@@ -575,12 +575,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
 private theorem exists_nhds_terminal_edist_le_on_collar (b : G.ChildBoundary c)
-    (p : Sphere 2 × Icc (K.level b) 0) :
+    (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (K.level b) 0) :
     ∃ U ∈ 𝓝 (K.collar b p),
       (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
       ∀ y ∈ U, ∀ z ∈ U,
@@ -608,7 +608,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 

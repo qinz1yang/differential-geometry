@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology
 
@@ -26,7 +26,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresh
   {R : BoundaryRegister D T} {m : ℕ} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar m)}
-  {E : BoundaryTori W B.count}
+  {E : Geometrization.GraphPresentation.BoundaryTori W B.count}
 
 theorem internal_eq_level (model : BoundaryModel W g B) (rows : Rows W E)
     (collar : letI := model.connected₀

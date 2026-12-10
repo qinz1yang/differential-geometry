@@ -34,7 +34,8 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,19 +43,19 @@ variable (H : ObservedHistory.{u}) (first k : Fin (H.eventCount + 1)) (hle : fir
 
 private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first k hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first k hle).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle).isOpen)
 
 theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s)
     (hinit : G.flow.metric (H.time k) = H.initialMetric k) :
-    ∃ gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle),
+    ∃ gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
         ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
           gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ) ∧
       (∀ τ ∈ Ico (H.time k) s,
         gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
       IsSolutionOn ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s
             ((H.time_strictMono.monotone hle).trans_lt G.lt)) := by
   rcases eq_or_lt_of_le hle with he | hlt
   · subst he
@@ -62,22 +63,22 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
       ?_, fun _ _ => rfl, ?_⟩
     · intro j hf hl
       exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
-    · exact DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen G.flow
+    · exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen G.flow
         G.equation _
   obtain ⟨F, hslabs, hstages, hsm, hsol⟩ := H.exists_backwardSurvivor_isSolutionOn first k hlt
-  let gR : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
+  let gR : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
     fun τ => (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hlt.le)
   have ha : H.time first < H.time k := H.time_strictMono hlt
   have hb : H.time k < s := G.lt
-  have hR : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+  have hR : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × H.backwardSurvivorDomain first k hlt.le => (⟨q.2, (gR q.1).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+        TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+          (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (Ico (H.time k) s ×ˢ univ) :=
     G.smoothUpTo.restrictOpen_jointContMDiffOn (H.backwardSurvivorDomain first k hlt.le)
   have hpdeL : ∀ τ ∈ Ioo (H.time first) (H.time k), ∀ x : H.backwardSurvivorDomain first k hlt.le,
-      ∀ v w : TangentSpace ThreeModel x,
+      ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       HasDerivAt (fun σ => (F σ).inner x v w) (-2 * ricciTensor (F τ) x v w) τ := by
     intro τ hτ x v w
     have hd := (hsol.equation ⟨τ, hτ⟩ x v w).hasDerivAt (Icc_mem_nhds hτ.1 hτ.2)
@@ -85,7 +86,7 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     erw [metricRicciAt_apply_eq_ricciTensor (F τ) x v w] at hd
     exact hd
   have hpdeR : ∀ τ ∈ Ioo (H.time k) s, ∀ x : H.backwardSurvivorDomain first k hlt.le,
-      ∀ v w : TangentSpace ThreeModel x,
+      ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       HasDerivAt (fun σ => (gR σ).inner x v w) (-2 * ricciTensor (gR τ) x v w) τ := by
     intro τ hτ x v w
     have hd := (G.equation.equation ⟨τ, hτ⟩ x.val v w).hasDerivAt (Ico_mem_nhds hτ.1 hτ.2)
@@ -99,11 +100,11 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     rw [hstages k hlt.le le_rfl, H.backwardSurvivorInitialMetric_last]
     dsimp only [gR]
     rw [hinit]
-  let gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
+  let gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
     fun τ => if τ ≤ H.time k then F τ else gR τ
   have hseam : ∀ b' : ℝ, (hb'1 : H.time k < b') → b' < s →
       IsSolutionOn ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hlt.le)) (RealTimeInterval.closed (H.time first) b' (ha.trans hb'1).le) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hlt.le)) (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) b' (ha.trans hb'1).le) := by
     intro b' hb'1 hb'2
     exact isSolutionOn_ite_of_ricciFlow F gR ha hb'1 hsm
       (hR.mono (prod_mono (Icc_subset_Ico_right hb'2) subset_rfl)) hpdeL
@@ -122,7 +123,7 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     · simp only [gflow, ite_eq_right hc]
       rfl
   · apply isSolutionOn_of_local_time_restrictions
-      ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+      ({ metric := gflow } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (M := H.backwardSurvivorDomain first k hlt.le))
     intro t ht
     obtain ⟨b', htb', hb's⟩ : ∃ b', max t (H.time k) < b' ∧ b' < s :=
@@ -131,18 +132,18 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     have hk_lt : H.time k < b' := (le_max_right _ _).trans_lt htb'
     have hfirstb' : H.time first < b' := lt_of_le_of_lt ht.1 ht_lt
     refine ⟨Iio b', isOpen_Iio, ht_lt,
-      RealTimeInterval.closedOpen (H.time first) b' hfirstb', ?_, ?_, ?_⟩
+      Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) b' hfirstb', ?_, ?_, ?_⟩
     · intro τ hτ
       exact ⟨hτ.1.1, hτ.2⟩
     · intro τ hτ
       exact ⟨hτ.1.1, hτ.2⟩
     · exact isSolutionOn_timeRestrict
-        (S := ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+        (S := ({ metric := gflow } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := H.backwardSurvivorDomain first k hlt.le)))
-        (D' := RealTimeInterval.closedOpen (H.time first) b' hfirstb')
+        (D' := Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) b' hfirstb')
         (hseam b' hk_lt hb's)
         (fun τ hτ => ⟨hτ.1, hτ.2.le⟩) subset_rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

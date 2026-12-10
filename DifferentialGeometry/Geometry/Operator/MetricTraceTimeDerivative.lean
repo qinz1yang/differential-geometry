@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature (vec2)
 open scoped Manifold ContDiff BigOperators
@@ -30,7 +30,7 @@ theorem hasDerivWithinAt_metricTracePair0SAt
     (hT : ∀ v : Fin 2 → TangentSpace I x,
       HasDerivWithinAt (fun r => T r v) (Tdot v) J t) :
     HasDerivWithinAt (fun r => metricTracePair0SAt (I := I) (g r) (T r))
-      (-(inner0S (I := I) (g t) x 2 gdot (T t)) +
+      (-(DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot (T t)) +
         metricTracePair0SAt (I := I) (g t) Tdot) J t := by
   classical
   let basis := Module.finBasis ℝ (TangentSpace I x)
@@ -39,7 +39,7 @@ theorem hasDerivWithinAt_metricTracePair0SAt
     fun r => Matrix.of fun i j => (g r).inner x (basis i) (basis j)
   let B : ℝ → Matrix (Fin (Module.finrank ℝ (TangentSpace I x)))
       (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ :=
-    fun r => Matrix.of fun i j => basisInvMetric (I := I) (g r) x basis i j
+    fun r => Matrix.of fun i j => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g r) x basis i j
   let Tmat : ℝ → Matrix (Fin (Module.finrank ℝ (TangentSpace I x)))
       (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ :=
     fun r => Matrix.of fun i j =>
@@ -65,9 +65,9 @@ theorem hasDerivWithinAt_metricTracePair0SAt
       (fun a b => gdot (DifferentialGeometry.Geometry.Curvature.vec2 (basis a) (basis b)))
       J t (fun a b => hg (basis a) (basis b)) i j
     have hderiv : (-(B t * Gdot * B t)) i j =
-        -(∑ a, ∑ b, basisInvMetric (I := I) (g t) x basis i a *
+        -(∑ a, ∑ b, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis i a *
           gdot (DifferentialGeometry.Geometry.Curvature.vec2 (basis a) (basis b)) *
-            basisInvMetric (I := I) (g t) x basis b j) := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis b j) := by
       simp only [Matrix.neg_apply, Matrix.mul_apply, Finset.sum_mul]
       rw [Finset.sum_comm]
       simp only [B, Gdot, Matrix.of_apply]
@@ -86,18 +86,18 @@ theorem hasDerivWithinAt_metricTracePair0SAt
   have hBinv : B t = (G t)⁻¹ := by
     have hleft : B t * G t = 1 := by
       ext i j
-      change (∑ k, basisInvMetric (I := I) (g t) x basis i k *
+      change (∑ k, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis i k *
         (g t).inner x (basis k) (basis j)) = (if i = j then 1 else 0)
-      exact (basisInvMetric_isInverse (I := I) (g t) x basis i j).1
+      exact (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis i j).1
     exact (Matrix.inv_eq_left_inv hleft).symm
   have hfirst : (B t * TdotMat).trace =
       metricTracePair0SAt (I := I) (g t) Tdot := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) (g t) basis
-      (fun i j => basisInvMetric (I := I) (g t) x basis i j)
-      (basisInvMetric_isInverse (I := I) (g t) x basis) Tdot]
+      (fun i j => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g t) x basis i j)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis) Tdot]
     simp [Matrix.trace, Matrix.mul_apply, B, TdotMat]
   have hinner : ((B t * Gdot * B t) * Tmat t).trace =
-      inner0S (I := I) (g t) x 2 gdot (T t) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot (T t) := by
     let Bmat : Matrix (Fin (Module.finrank ℝ (TangentSpace I x)))
         (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ :=
       Matrix.of fun i j => T t (DifferentialGeometry.Geometry.Curvature.vec2 (basis i) (basis j))
@@ -107,17 +107,17 @@ theorem hasDerivWithinAt_metricTracePair0SAt
     rw [hBinv, hTmat]
     rw [trace_inv_mul_eq_sum (G t) Gdot Bmat hGsym]
     rw [← hBinv]
-    exact (inner0S_two_eq_coord (I := I) (g t) x basis (B t)
-      (basisInvMetric_isInverse (I := I) (g t) x basis) gdot (T t)).symm
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord (I := I) (g t) x basis (B t)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis) gdot (T t)).symm
   have hfun : (fun r => (B r * Tmat r).trace) =
       fun r => metricTracePair0SAt (I := I) (g r) (T r) := by
     funext r
     rw [metricTracePair0SAt_eq_sum_basis (I := I) (g r) basis
-      (fun i j => basisInvMetric (I := I) (g r) x basis i j)
-      (basisInvMetric_isInverse (I := I) (g r) x basis) (T r)]
+      (fun i j => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g r) x basis i j)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis) (T r)]
     simp [Matrix.trace, Matrix.mul_apply, B, Tmat]
   have hderiv : (-(B t * Gdot * B t) * Tmat t + B t * TdotMat).trace =
-      -inner0S (I := I) (g t) x 2 gdot (T t) +
+      -DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot (T t) +
         metricTracePair0SAt (I := I) (g t) Tdot := by
     rw [Matrix.trace_add, Matrix.neg_mul, Matrix.trace_neg, hfirst, hinner]
   have hmain := hasDerivWithinAt_trace_mul B Tmat (-(B t * Gdot * B t)) TdotMat J t hB hT
@@ -136,7 +136,7 @@ theorem hasDerivAt_metricTracePair0SAt
     (hT : ∀ v : Fin 2 → TangentSpace I x,
       HasDerivAt (fun r => T r v) (Tdot v) t) :
     HasDerivAt (fun r => metricTracePair0SAt (I := I) (g r) (T r))
-      (-(inner0S (I := I) (g t) x 2 gdot (T t)) +
+      (-(DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot (T t)) +
         metricTracePair0SAt (I := I) (g t) Tdot) t :=
   (hasDerivWithinAt_metricTracePair0SAt (J := Set.univ) g gdot T Tdot
     (fun v w => (hg v w).hasDerivWithinAt) (fun v => (hT v).hasDerivWithinAt)).hasDerivAt
@@ -149,10 +149,10 @@ theorem hasDerivWithinAt_metricTracePair0SAt_const
     (hg : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun r => (g r).inner x v w) (gdot (vec2 (I := I) v w)) J t) :
     HasDerivWithinAt (fun r => metricTracePair0SAt (I := I) (g r) T)
-      (-(inner0S (I := I) (g t) x 2 gdot T)) J t := by
+      (-(DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot T)) J t := by
   have h := hasDerivWithinAt_metricTracePair0SAt g gdot (fun _ => T) 0 hg
     (fun v => hasDerivWithinAt_const t J (T v))
-  simpa only [metricTracePair0SAt, inner0S, MetricFiberData.inner, map_zero, add_zero] using h
+  simpa only [metricTracePair0SAt, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, add_zero] using h
 
 theorem hasDerivAt_metricTracePair0SAt_const
     {x : M} {t : ℝ}
@@ -161,7 +161,7 @@ theorem hasDerivAt_metricTracePair0SAt_const
     (hg : ∀ v w : TangentSpace I x,
       HasDerivAt (fun r => (g r).inner x v w) (gdot (vec2 (I := I) v w)) t) :
     HasDerivAt (fun r => metricTracePair0SAt (I := I) (g r) T)
-      (-(inner0S (I := I) (g t) x 2 gdot T)) t :=
+      (-(DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x 2 gdot T)) t :=
   (hasDerivWithinAt_metricTracePair0SAt_const (J := Set.univ) g gdot T
     (fun v w => (hg v w).hasDerivWithinAt)).hasDerivAt (by simp)
 

@@ -945,7 +945,7 @@ section ManifoldChart
 
 universe u
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1310,12 +1310,12 @@ end DifferentialGeometry.Topology.Manifold
 
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface
 
 variable (B : CompactSurface.{u})
 variable (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model B.kind)
@@ -1989,7 +1989,7 @@ private theorem puncturedCollar_source :
       (annulusAmbient B β).source
     rw [annulusAmbient_source B β hβ]
     change ‖(planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down‖ < 3 / 4
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface.puncturePlanarCollar_apply_val p hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface.puncturePlanarCollar_apply_val p hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
     have hn := p.2.property
     change p.2.val 0 < 1 at hp
     rw [abs_of_nonneg (by linarith : 0 ≤ (1 / 2 + p.2.val 0 / 4 : ℝ))]
@@ -2012,7 +2012,7 @@ private theorem puncturedCollar_val (p : Circle × EuclideanHalfSpace 1)
   congr 1
   apply ULift.ext
   change (2 : ℝ) • (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down = _
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface.puncturePlanarCollar_apply_val p hp, smul_smul]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface.puncturePlanarCollar_apply_val p hp, smul_smul]
   congr 1
   ring
 
@@ -2440,16 +2440,16 @@ theorem _root_.DifferentialGeometry.Topology.exists_compact_surface_with_boundar
     Subtype.val_injective,
     punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CompactSurface
 
 
 open Set Metric Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 variable {C : CompactCarrier.{u}}
 
@@ -3132,6 +3132,6 @@ theorem _root_.DifferentialGeometry.Topology.exists_compact_surface_with_boundar
     exact punctureCollar_val c p hp
 
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 end

@@ -14,7 +14,7 @@ section KLimMetricTimeControl
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -25,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 end Metric
 
@@ -34,7 +34,7 @@ section Pointed
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 local instance timeControlTopology (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     TopologicalSpace F.M := F.topology
@@ -74,7 +74,7 @@ section PointedMetricTimeControl
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -83,37 +83,37 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance pointedTimeTopology {D : RealTimeInterval}
+local instance pointedTimeTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance pointedTimeCharted {D : RealTimeInterval}
+local instance pointedTimeCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance pointedTimeSmooth {D : RealTimeInterval}
+local instance pointedTimeSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance pointedTimeC1 {D : RealTimeInterval}
+private local instance pointedTimeC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance pointedTimeT2 {D : RealTimeInterval}
+private local instance pointedTimeT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
 local instance pointedTimeMetricTopology
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
 local instance pointedTimeMetricCharted
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
 private local instance pointedTimeMetricSmooth
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth
 private local instance pointedTimeMetricC1
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 F.M :=
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance pointedTimeMetricT2
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
 
 private theorem exists_pointed_metric_time_modulus_on_compact
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
-    (C : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) 0) k)
     (K : Set L.M) (hK : IsCompact K) (a : ℝ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
@@ -127,12 +127,12 @@ private theorem exists_pointed_metric_time_modulus_on_compact
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hdim := (hsource 0).dimension_ge_two
     omega⟩
-  obtain ⟨C0, hC0, hscalar⟩ := exists_pointed_scalar_bound_on_compact C hcanonical K hK
+  obtain ⟨C0, hC0, hscalar⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_scalar_bound_on_compact C hcanonical K hK
   have href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k
     rw [hcanonical k]
     rfl
-  obtain ⟨k0, hk0⟩ := exists_pointed_full_ambient_quadratic_control
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
     C href K hK 1 zero_lt_one
   refine ⟨2 * C0 * Real.exp (C0 * (-a)), by positivity, ?_⟩
   filter_upwards [hscalar, Filter.eventually_ge_atTop k0] with i hi hik
@@ -162,7 +162,7 @@ end PointedMetricTimeControl
 section PointedUniformMetricTime
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -171,29 +171,29 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance uniformTimeTopology {D : RealTimeInterval}
+local instance uniformTimeTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance uniformTimeCharted {D : RealTimeInterval}
+local instance uniformTimeCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance uniformTimeSmooth {D : RealTimeInterval}
+local instance uniformTimeSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance uniformTimeC1 {D : RealTimeInterval}
+private local instance uniformTimeC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance uniformTimeT2 {D : RealTimeInterval}
+private local instance uniformTimeT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
 local instance uniformTimeMetricTopology
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
 local instance uniformTimeMetricCharted
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
 private local instance uniformTimeMetricSmooth
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth
 private local instance uniformTimeMetricC1
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 F.M :=
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance uniformTimeMetricT2
-    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
 
 theorem pointed_metric_quadratic_uniform_on_closed_time
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -202,8 +202,8 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     {a : ℝ} (ha : a ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (hconv : ∀ t ∈ Icc a 0,
-      ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+        ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
       ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
@@ -237,7 +237,7 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
     have href (k : ℕ) : (Ct.domain k).referenceMetric = (Ct.domain k).limitMetric := by
       rw [hCt k]
       rfl
-    obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control Ct href K hK ε hε
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control Ct href K hK ε hε
     exact ⟨N, fun i hi z => (hN i hi).2 (z.1 : L.M) z.1.property z.2⟩
   obtain ⟨N0, hN0⟩ := hrelative 0 hzero 1 zero_lt_one
   have hbase : ∀ᶠ i in atTop, ∀ z : Z, |Q i 0 z - w z| ≤ w z := by

@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -126,6 +126,6 @@ theorem parseval_family_sum_bilin_eq
     (V := TangentSpace I x) W hW' e horth' B
 
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 
 end

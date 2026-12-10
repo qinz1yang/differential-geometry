@@ -32,7 +32,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -41,11 +40,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [IsManifold I 1 M] {D : RealTimeInterval}
+  [IsManifold I 1 M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] in
 theorem rescaledMetric_paraSolution
-    (S : SolutionFamily (I := I) (M := M)) (tau A : ℝ) (hA : 0 < A)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (tau A : ℝ) (hA : 0 < A)
     (s Q : ℝ) (hQ : 0 < Q) :
     rescaledMetric (I := I) (parabolicSolution S tau A hA) s (A⁻¹ * Q)
         (mul_pos (inv_pos.mpr hA) hQ) =
@@ -70,7 +69,7 @@ theorem parabolicTime_modelWindow_start (tau A s eps Q : ℝ)
   ring
 
 def KappaModelWitness.parabolic
-    {S : SolutionFamily (I := I) (M := M)} {eps kappa : ℝ} {x : M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {eps kappa : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
     (W : KappaModelWitness (I := I) eps kappa S D x (parabolicTime tau A s)) :
     KappaModelWitness (I := I) eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s := by
@@ -119,7 +118,7 @@ def KappaModelWitness.parabolic
     exact W.comparison
 
 def KappaModelWitness.ofParabolic
-    {S : SolutionFamily (I := I) (M := M)} {eps kappa : ℝ} {x : M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {eps kappa : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
     (W : KappaModelWitness (I := I) eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s) :
     KappaModelWitness (I := I) eps kappa S D x (parabolicTime tau A s) := by
@@ -178,7 +177,7 @@ def KappaModelWitness.ofParabolic
     exact W.comparison
 
 theorem isGoodPoint_paraSolution_iff
-    (S : SolutionFamily (I := I) (M := M)) (tau A : ℝ) (hA : 0 < A)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (tau A : ℝ) (hA : 0 < A)
     (htau : tau ∈ D.carrier) (s : ℝ) (x : M) (eps kappa : ℝ) :
     IsGoodPoint.{u, uE, uH} (I := I) eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s ↔
       IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x (parabolicTime tau A s) :=
@@ -186,7 +185,7 @@ theorem isGoodPoint_paraSolution_iff
     fun ⟨W⟩ => ⟨W.parabolic tau A hA htau s⟩⟩
 
 theorem isOrientedGoodPoint_paraSolution_iff
-    (orient : OrientationDatum I) (S : SolutionFamily (I := I) (M := M))
+    (orient : OrientationDatum I) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier)
     (s : ℝ) (x : M) (eps kappa : ℝ) :
     IsOrientedGoodPoint (I := I) orient eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s ↔

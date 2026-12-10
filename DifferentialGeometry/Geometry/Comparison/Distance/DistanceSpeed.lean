@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Filter Function Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Analysis.Calculus (psd_sqrt_lipschitz)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -80,7 +80,7 @@ theorem riemannianEDistOf_div_tendsto_speed
       a * Real.sqrt (g.inner p (show TangentSpace I p from w)
         (show TangentSpace I p from w))
     simpa only [abs_of_nonneg ha] using
-      sqrt_inner_smul (I := I) g p a (show TangentSpace I p from w)
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul (I := I) g p a (show TangentSpace I p from w)
   have hspeed : nE v = Real.sqrt (g.inner p v v) := rfl
   change Tendsto
     (fun h : Real ↦
@@ -109,8 +109,8 @@ theorem riemannianEDistOf_div_tendsto_speed
     simpa only [nE, map_zero, Real.sqrt_zero, Function.comp_def] using
       hnCont.continuousAt.tendsto.comp hcArg
   have hrad : ∀ᶠ h in nhds 0,
-      nE (c (tau + h)) < metricCoerciveExpRadius (I := I) g p :=
-    hnArg.eventually (Iio_mem_nhds (metricCoerciveExpRadius_pos (I := I) g p))
+      nE (c (tau + h)) < GaussLemma.metricCoerciveExpRadius (I := I) g p :=
+    hnArg.eventually (Iio_mem_nhds (GaussLemma.metricCoerciveExpRadius_pos (I := I) g p))
   refine hnSlope.congr' ?_
   filter_upwards [self_mem_nhdsWithin,
     hsrc.filter_mono inf_le_left, hrad.filter_mono inf_le_left] with h hh hs hr
@@ -136,7 +136,7 @@ theorem riemannianEDistOf_div_tendsto_speed
             (expMap (I := I) g p
               (show TangentSpace I p from c (tau + h))) =
           ENNReal.ofReal (Real.sqrt (g.inner p (c (tau + h)) (c (tau + h))))
-        exact edist_exp_eq_radius_of_metric (I := I) g p hr
+        exact GaussLemma.edist_exp_eq_radius_of_metric (I := I) g p hr
   have hnnonneg : 0 ≤ nE (c (tau + h)) := by
     dsimp only [nE]
     exact Real.sqrt_nonneg _
@@ -144,6 +144,6 @@ theorem riemannianEDistOf_div_tendsto_speed
   rw [hnSmul (inv_nonneg.mpr hhpos.le)]
   field_simp
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 end

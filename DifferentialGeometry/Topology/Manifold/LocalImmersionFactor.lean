@@ -111,7 +111,7 @@ end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open Set Filter Function Manifold
+open Set Filter Function
 open scoped ContDiff Manifold
 
 private theorem chartContDiffOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

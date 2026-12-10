@@ -44,7 +44,7 @@ end CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

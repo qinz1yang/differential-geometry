@@ -32,8 +32,8 @@ theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_of_image
     {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace E3 M]
     {u : E3 → M} {P J : Set E3} (hu : IsPLHomeomorphInto 3 u P) (hP : IsCompact P)
     (hJ : IsPolyhedron J) (hJP : J ⊆ P)
-    (hcarry : CarriesFundamentalGroupOnto (u '' J) (u '' P)) :
-    CarriesFundamentalGroupOnto J P := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' J) (u '' P)) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J P := by
   have huJ : IsPLHomeomorphInto 3 u J :=
     (hu.isPLOn.mono_of_isPolyhedron hJ hJP).isPLHomeomorphInto_of_isCompact
       hJ.isCompact (hu.injOn.mono hJP)

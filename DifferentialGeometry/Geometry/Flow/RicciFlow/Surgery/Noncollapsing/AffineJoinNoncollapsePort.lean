@@ -9,8 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
@@ -19,13 +18,13 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem exists_stage_cast_preimage {P Q : OrientedThreeStage.{u}}
+private theorem exists_stage_cast_preimage {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : P = Q) (x : P.Carrier) : ∃ y : Q.Carrier, (h.symm ▸ y) = x := by
   cases h
   exact ⟨x, rfl⟩
 
 theorem exists_noncollapsed_affine_join
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ρglobal ρtail κH κT : ℝ}
     (hρglobal : 0 < ρglobal) (hρtail : 0 < ρtail)
     (hκH : 0 < κH) (hκT : 0 < κT) :

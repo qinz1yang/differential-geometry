@@ -7,13 +7,12 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Horosp
 noncomputable section
 
 open Set Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.TransverseGeneration
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology MobiusBoundary Horospherical AsymptoticRays HorosphereProjection
-open GeodesicFlow LorentzGenerators
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open GeodesicFlow DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 variable {m : ℕ}
 
@@ -21,7 +20,7 @@ local instance : MulAction (IsometryGroup m) (HUpper (m + 1)) := poMulAction (by
 local instance : MulAction (IsometryGroup m) (BoundaryH (m + 1)) := poBoundaryMulAction (by omega)
 
 def reflectionLor (k : Fin m) : LorGrp (m + 1) :=
-  ⟨DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMatM k.castSucc, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat_mem k.castSucc⟩
+  ⟨DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMatM k.castSucc, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat_mem k.castSucc⟩
 
 def reflection (k : Fin m) : IsometryGroup m := QuotientGroup.mk' _ (reflectionLor k)
 
@@ -29,7 +28,7 @@ theorem reflection_mem_transverse (k : Fin m) : reflection k ∈ transverse := b
   rw [mem_transverse]
   have hp : matOf (reflectionLor k) *ᵥ (ptInfty : BoundaryH (m + 1)).val = ptInfty.val := by
     funext i
-    change (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat k.castSucc *ᵥ ptInfty.val) i = _
+    change (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat k.castSucc *ᵥ ptInfty.val) i = _
     rw [signMat_mulVec_apply]
     rcases i with j | j
     · refine Fin.lastCases ?_ (fun l => ?_) j
@@ -38,7 +37,7 @@ theorem reflection_mem_transverse (k : Fin m) : reflection k ∈ transverse := b
     · simp
   have hb : matOf (reflectionLor k) *ᵥ (basepointH : HUpper (m + 1)).val = basepointH.val := by
     funext i
-    change (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat k.castSucc *ᵥ (basepointH : HUpper (m + 1)).val) i = _
+    change (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat k.castSucc *ᵥ (basepointH : HUpper (m + 1)).val) i = _
     rw [signMat_mulVec_apply]
     rcases i with j | j <;> simp [basepointH, eTime]
   apply Prod.ext
@@ -47,7 +46,7 @@ theorem reflection_mem_transverse (k : Fin m) : reflection k ∈ transverse := b
     change upperize _ = _
     rw [hb, upperize, ite_eq_left (basepointH : HUpper (m + 1)).future]
   · change actB (reflectionLor k) ptInfty = ptInfty
-    exact BoundaryFixedPoints.boundary_fixed_of_eigen _ _ one_ne_zero (by simpa using hp)
+    exact LorentzModel.Boundary.boundary_fixed_of_eigen _ _ one_ne_zero (by simpa using hp)
 
 theorem normSq_single (k : Fin m) (c : ℝ) : normSq (Pi.single k c) = c ^ 2 := by
   simp [normSq, Pi.single_apply]
@@ -66,9 +65,9 @@ theorem three_unipotents (k : Fin m) :
     intro v
     simp only [matOf_mul, transLor_matOf, invertLor_matOf, ← mulVec_mulVec]
     change (transMat (Pi.single k 1) *ᵥ
-      (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat (Fin.last m) *ᵥ (transMat (Pi.single k (-1)) *ᵥ
-        (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat (Fin.last m) *ᵥ (transMat (Pi.single k 1) *ᵥ v))))) =
-      DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat k.castSucc *ᵥ (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat (Fin.last m) *ᵥ v)
+      (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat (Fin.last m) *ᵥ (transMat (Pi.single k (-1)) *ᵥ
+        (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat (Fin.last m) *ᵥ (transMat (Pi.single k 1) *ᵥ v))))) =
+      DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat k.castSucc *ᵥ (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat (Fin.last m) *ᵥ v)
     funext i
     rcases i with j | j
     · refine Fin.lastCases ?_ (fun l => ?_) j
@@ -187,4 +186,4 @@ theorem eq_top_of_transverse_and_horospherical (hm : 1 ≤ m) (H : Subgroup (Iso
   have hm' := hM ((same_tangent_iff g h).mp he.symm)
   simpa only [mul_inv_cancel_left] using H.mul_mem hh hm'
 
-end DifferentialGeometry.TransverseGeneration
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

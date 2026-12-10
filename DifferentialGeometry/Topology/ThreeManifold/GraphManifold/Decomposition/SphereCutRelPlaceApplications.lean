@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,13 +20,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_drilledSolidPlacement (Q : CompactCarrier.{u}) [ConnectedSpace Q.Carrier]
-    (G : RawGraphPresentation Q)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation Q)
     (c : PartialDiffeomorph (𝓡 3) Q.model E3 Q.Carrier ∞) (hc : closedBall 0 2 ⊆ c.source)
     (hcI : c.target ⊆ Q.interior)
     (v : PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞) (hv : closedBall 0 2 ⊆ v.source)
     (hvI : v.target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) Q.model (PlaneLift.{u} × Circle) Q.Carrier ∞)
-      (L : CompactCarrier.{u}) (η : L.Carrier → Q.Carrier) (R : RawGraphPresentation L)
+      (L : CompactCarrier.{u}) (η : L.Carrier → Q.Carrier) (R : Geometrization.GraphPresentation.RawGraphPresentation L)
       (he : R.externalCount = G.externalCount + 1) (ε : Bool)
       (Ψ : Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier)
       (Θ : solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u}) (K : Set Q.Carrier) (r : ℝ),

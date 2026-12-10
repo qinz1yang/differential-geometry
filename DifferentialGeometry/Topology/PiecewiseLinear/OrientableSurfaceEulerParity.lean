@@ -135,7 +135,7 @@ private theorem isCoboundary_of_barycentricSubdivision_union
   let I := intersectionComplex A B
   let _ : Finite I.faces := Finite.Set.subset A.faces fun _ h => h.1
   have hIconn : (SimplicialComplex.edgeGraph (barycentricSubdivision I)).Preconnected := by
-    apply edgeGraph_preconnected_of_isPreconnected_space
+    apply DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space
     rw [(barycentricSubdivision_isSubdivision I).space_eq,
       intersectionComplex_space A B fun s hs t ht => R.inter_subset_convexHull (hAR hs) (hBR ht)]
     exact hconn

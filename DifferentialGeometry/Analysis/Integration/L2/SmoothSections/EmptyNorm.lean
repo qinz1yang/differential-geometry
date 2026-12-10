@@ -9,10 +9,10 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
-namespace SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,10 +22,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem norm_eq_zero_of_isEmpty [hM : IsEmpty M] (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (V : SmoothCcTensor g r s) : ‖V‖ = 0 := by
-  rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
+  rw [SmoothCcTensor.norm_def, Pairing.tensorL2Norm_def, Pairing.tensorL2Inner,
     MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
 
-end SmoothCcTensor
-end L2
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor

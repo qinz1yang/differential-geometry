@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_late_cutoff_records_of_linked_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cutoff_records_of_linked_supply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
     (hP5 : LateLinkedRecordsSupply F q₀) {ε₀ : ℝ} (hε₀ : 0 < ε₀) :
     ∃ (T₀ : ℝ) (q : ℕ → CutoffParameters)
@@ -30,10 +30,10 @@ theorem exists_late_cutoff_records_of_linked_supply {P : OrientedThreeStage.{u}}
         ((records n e he).static b).hasCanonicalWindow) ∧
       (∀ n, (q n).modelAccuracy ≤ 1 / 2) ∧ (∀ n, (q n).modelAccuracy ≤ ε₀) ∧
       (∀ n, 2 ≤ (q n).modelOrder) ∧
-      (∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius) ∧
+      (∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) ∧
       ∀ n, (q n).delta = q₀.delta ∧ (q n).neckRadius = q₀.neckRadius ∧
         (q n).recenterConstant = q₀.recenterConstant := by
-  obtain ⟨T, hT⟩ := hP5 (StandardCap.transitionEnd + 11) (min (1 / 2) ε₀) 2
+  obtain ⟨T, hT⟩ := hP5 (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) (min (1 / 2) ε₀) 2
     (lt_min (by norm_num) hε₀)
   choose q hq using hT
   choose records hrec using fun n => (hq n).2.2.2.2.2.2.2
@@ -43,7 +43,7 @@ theorem exists_late_cutoff_records_of_linked_supply {P : OrientedThreeStage.{u}}
     fun n => ?_, fun n => ⟨(hq n).1, (hq n).2.1, (hq n).2.2.2.1⟩⟩
   linarith [(hq n).2.2.2.2.1]
 
-theorem lateCutoffRecords_of_native {Hs : ℕ → ObservedHistory.{u}}
+theorem lateCutoffRecords_of_native {Hs : ℕ → EventData.ObservedHistory.{u}}
     (N : CanonicalCurvatureHypotheses Hs) (T₀ : ℕ → ℝ) :
     ∃ records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
         GeometricCutoffRecord (Hs n) e N.params,
@@ -54,7 +54,7 @@ theorem lateCutoffRecords_of_native {Hs : ℕ → ObservedHistory.{u}}
   ⟨fun n e _ => N.records n e, fun n e _ b => N.canonical_windows n e b,
     fun n e _ => (N.records n e).old_eq_retained⟩
 
-theorem hT₀_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hT₀_of_late {Hs : ℕ → EventData.ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (R : ℕ → ℝ) (T₀ : ℝ) (hs : Tendsto (fun n => (s n : ℝ)) atTop atTop)
     (hR1 : ∀ᶠ n in atTop, 1 ≤ R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀ ≤ (s n : ℝ) - T / R n := by
@@ -63,7 +63,7 @@ theorem hT₀_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : �
   have h3 : T / R n ≤ T := div_le_self hT.le h2
   linarith
 
-theorem hlate_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hlate_of_late {Hs : ℕ → EventData.ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (R : ℕ → ℝ) (hs : Tendsto (fun n => (s n : ℝ)) atTop atTop)
     (hR1 : ∀ᶠ n in atTop, 1 ≤ R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((s n : ℝ) - T / R n) := by
@@ -74,7 +74,7 @@ theorem hlate_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : �
   rw [mul_sub, h3]
   nlinarith
 
-theorem tendsto_s_of_seed {Hs : ℕ → ObservedHistory.{u}}
+theorem tendsto_s_of_seed {Hs : ℕ → EventData.ObservedHistory.{u}}
     (t s aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < (t n : ℝ))
     (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) (has : ∀ n, aSeed n ≤ s n) :
@@ -85,7 +85,7 @@ theorem tendsto_s_of_seed {Hs : ℕ → ObservedHistory.{u}}
   have h3 := hclock n
   linarith
 
-theorem hscale_of_neckRadius {H : ObservedHistory.{u}} {q : CutoffParameters} {T₀ M : ℝ}
+theorem hscale_of_neckRadius {H : EventData.ObservedHistory.{u}} {q : CutoffParameters} {T₀ M : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
     (hΛδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       q.recenterConstant * q.delta (H.time e.succ) ≤ 1 / 2)

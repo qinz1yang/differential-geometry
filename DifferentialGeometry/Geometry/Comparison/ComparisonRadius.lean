@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem endpointHingeComparison_of_nonpos {X : Type*} [MetricSpace X]
     (κ : ℝ) (p : X) {r : ℝ} (hr : r ≤ 0) : endpointHingeComparison κ p r := by
@@ -70,4 +70,4 @@ theorem cappedEndpointComparisonRadius_le_armSum_of_bad_hinge
   exact (not_le_of_gt hbad)
     (H.modelSide_ge_dist_of_endpoint_comparison hκ hr.2.2 (lt_of_not_ge hn))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

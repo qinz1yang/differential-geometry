@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem marker_scale_on_projected_cloud
     {P X I : Type*} [MetricSpace P] [PseudoMetricSpace X]
@@ -57,7 +57,7 @@ theorem marker_scale_on_projected_cloud
   · intro σ L' hσ hL' hLσ p q hp hq hd
     obtain ⟨i, hi⟩ := hfull (f p) hp
     obtain ⟨j, hj⟩ := hfull (f q) hq
-    exact Geometry.Collapse.scale_ratio_of_any_preimages f ρ marker (fun i => ρ (center i)) hpos hlip
+    exact DifferentialGeometry.Geometry.Metric.scale_ratio_of_any_preimages f ρ marker (fun i => ρ (center i)) hpos hlip
       hbase.1 hσ hL' hLσ hi hj hd
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

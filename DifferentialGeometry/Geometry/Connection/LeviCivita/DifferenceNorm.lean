@@ -11,9 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,9 +27,9 @@ def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M) :
     Tensor0SSpace 3 I x :=
   Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (DifferentialGeometry.TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 1 2 x
+    (DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g 1 2 x
       (TensorRSSpace.toModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (connectionDifferenceTensorAt (I := I) cov cov' x)))
+        (TensorNabla.Tensor0S.connectionDifferenceTensorAt (I := I) cov cov' x)))
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDifferenceOutAt_apply (g : SmoothRiemannianMetric I M)
@@ -39,30 +38,30 @@ private theorem connectionDifferenceOutAt_apply (g : SmoothRiemannianMetric I M)
     connectionDifferenceOutAt (I := I) g cov cov' x w =
       g.inner x (w 0) (CovariantDerivative.difference cov cov' x (w 2) (w 1)) := by
   change
-    DifferentialGeometry.TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 1 2 x
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g 1 2 x
         (TensorRSSpace.toModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          (connectionDifferenceTensorAt (I := I) cov cov' x))
+          (TensorNabla.Tensor0S.connectionDifferenceTensorAt (I := I) cov cov' x))
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i)) = _
-  rw [DifferentialGeometry.TensorMetric.lowerAllUpperIndices_apply]
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices_apply]
   change
     Tensor0SSpace.eval
       (bilinearCovectorComp (I := I) (CovariantDerivative.difference cov cov' x)
         (Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          (DifferentialGeometry.TensorMetric.separableFormAt (I := I) (M := M) g x 1
+          (DifferentialGeometry.Geometry.Metric.PointwiseInner.separableFormAt (I := I) (M := M) g x 1
             (fun i : Fin 1 =>
               tangentSpaceModelContinuousLinearEquiv (I := I) x (w (Fin.castAdd 2 i))))))
         (fun j : Fin 2 => w (Fin.natAdd 1 j)) = _
   rw [bilinearCovectorComp_apply]
   change
-    DifferentialGeometry.TensorMetric.separableFormAt (I := I) (M := M) g x 1
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.separableFormAt (I := I) (M := M) g x 1
         (fun i : Fin 1 =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x (w (Fin.castAdd 2 i)))
         (fun _ : Fin 1 =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             (CovariantDerivative.difference cov cov' x
               (w (Fin.natAdd 1 (1 : Fin 2))) (w (Fin.natAdd 1 (0 : Fin 2))))) = _
-  rw [DifferentialGeometry.TensorMetric.separableFormAt_apply]
-  simp only [DifferentialGeometry.TensorMetric.modelInnerAt_apply,
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.separableFormAt_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply,
     ContinuousLinearEquiv.symm_apply_apply]
   simp
 
@@ -117,25 +116,25 @@ theorem connectionDifferenceLowAt_self (g : SmoothRiemannianMetric I M) (x : M) 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceLow_eq_lower (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     connectionDifferenceLowAt (I := I) g₁ g₂ x =
-      lowerBilin (I := I) (metricTensorField (I := I) g₁ x)
+      lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (CovariantDerivative.difference (metricCov (I := I) g₁)
           (metricCov (I := I) g₂) x) := by
   refine tensor0SSpace_ext (𝕜 := Real) 3 x fun v => ?_
   change Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x) v =
     Tensor0SSpace.eval
-      (lowerBilin (I := I) (metricTensorField (I := I) g₁ x)
+      (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (CovariantDerivative.difference (metricCov (I := I) g₁)
           (metricCov (I := I) g₂) x)) v
-  rw [connectionDifferenceLowAt_apply, lowerBilin_apply, metricTensorField_eval]
+  rw [connectionDifferenceLowAt_apply, lowerBilin_apply, MetricCompatibility.Tensor.metricTensorField_eval]
   simp
 
 def connectionDifferenceSq (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) : Real :=
-  normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x)
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceSq_def (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     connectionDifferenceSq (I := I) g₁ g₂ x =
-      normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x) := rfl
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x) := rfl
 
 end DifferentialGeometry.Geometry.Connection
 

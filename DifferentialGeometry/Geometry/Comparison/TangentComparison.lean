@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison.closure_zero {X : Type*} [MetricSpace X] {s : Set X}
     (h : fourPointComparison 0 s) : fourPointComparison 0 (closure s) := by
@@ -48,7 +48,7 @@ theorem fourPointComparison.closure_zero {X : Type*} [MetricSpace X] {s : Set X}
   simpa only [comparisonAngleNegCurvature_zero] using
     le_of_tendsto ((hang12.add hang23).add hang31) hsource
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -59,7 +59,7 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem eventually_representative_path_mem {X : Type*} [MetricSpace X] {q : X}
     {Ω : Set X} (hΩ : IsOpen Ω) (hq : q ∈ Ω)
@@ -158,4 +158,4 @@ theorem tangentCone_fourPointComparison_zero_of_local_fourPointComparison
     intro x _ a _ _ _ _ _ hax
     exact (hax (hs.elim a x)).elim
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

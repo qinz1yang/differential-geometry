@@ -19,7 +19,7 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -120,7 +120,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 def liftV (q : ℂ × Circle) : M := C.solid ((2 : ℝ) • q.1, q.2 ^ C.e₀)
 
 def liftH (t : Bool) (q : ℂ × Circle) : M :=
-  C.hostMap (hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)),
+  C.hostMap (MoveSplitCappedProfile.hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)),
     q.2 ^ (C.e₀ * C.d) * unitOf q.1 ^ C.e₁)
 
 def liftS (q : ℂ × Circle) : M := C.seam ((unitOf q.1, q.2 ^ C.e₀), (4 * ‖q.1‖ - 6) / 3)
@@ -153,9 +153,9 @@ theorem liftS_eq_liftV_of_eq (hseam0 : ∀ τ : DifferentialGeometry.Topology.To
   rw [e]
 
 theorem hostChart_point_of_le (t : Bool) {u : Circle} {ρ : ℝ} (h1 : 1 ≤ ρ) (h2 : ρ ≤ 2) :
-    hostChart C.host ((sideData C.host t).point (u, ρ)) =
+    MoveSplitCappedProfile.hostChart C.host ((sideData C.host t).point (u, ρ)) =
       planarCollarFormula 3 C.host ((u : ℂ), (4 * ρ - 6) / 3) := by
-  rw [CollarData.point_of_le_two _ h2, vRadius_of_two_le _ (by linarith)]
+  rw [MoveSplitCappedSideModelFamily.CollarData.point_of_le_two _ h2, vRadius_of_two_le _ (by linarith)]
   rw [← hostChart_collar C.host u (by linarith)]
   congr 2
   ring_nf
@@ -190,7 +190,7 @@ theorem isLocalDiffeomorphAt_liftS {q : ℂ × Circle} (h0 : q.1 ≠ 0)
   exact h3
 
 theorem isLocalDiffeomorphAt_liftH (t : Bool) {q : ℂ × Circle} (h1 : 1 < ‖q.1‖) (h3 : ‖q.1‖ < 3)
-    (hint : hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)) ∈ pantsInterior)
+    (hint : MoveSplitCappedProfile.hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)) ∈ MoveSplitCappedProfile.pantsInterior)
     (hne : C.host.val ≠ 0 → (sideData C.host t).point (q.2, ‖q.1‖) ≠ 0) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ (C.liftH t) q := by
   have h0 : q.1 ≠ 0 := norm_pos_iff.mp (by linarith)
@@ -204,7 +204,7 @@ theorem isLocalDiffeomorphAt_liftH (t : Bool) {q : ℂ × Circle} (h1 : 1 < ‖q
     (((sideData C.host t).isLocalDiffeomorphAt_point (u := q.2) ⟨h1, h3.le⟩ h3).prodMap
       ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph _))
   have a5 := a4.comp (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle)
-    ((isLocalDiffeomorphAt_hostChart C.host hne).prodMap
+    ((MoveSplitCappedModel.isLocalDiffeomorphAt_hostChart C.host hne).prodMap
       ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph _))
   exact a5.comp _ _ (C.host_local _ hint)
 
@@ -212,13 +212,13 @@ theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : DifferentialGeometry.Top
     C.seam (τ, 0) = C.solid ((3 : ℝ) • (τ.1 : ℂ), τ.2)) (t : Bool) {q : ℂ × Circle}
     (h3 : ‖q.1‖ < 3)
     (hH : 3 / 2 < ‖q.1‖ →
-      hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)) ∈ pantsInterior ∧
+      MoveSplitCappedProfile.hostChart C.host ((sideData C.host t).point (q.2, ‖q.1‖)) ∈ MoveSplitCappedProfile.pantsInterior ∧
         (C.host.val ≠ 0 → (sideData C.host t).point (q.2, ‖q.1‖) ≠ 0)) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ (C.liftMap t) q := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
   rcases lt_trichotomy ‖q.1‖ (3 / 2) with hlt | heq | hgt
   · have hU : IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 / 2} := isOpen_lt hcn continuous_const
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (C.isLocalDiffeomorphAt_liftV hlt)
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (C.isLocalDiffeomorphAt_liftV hlt)
     exact Filter.eventuallyEq_of_mem (hU.mem_nhds hlt) fun q' hq' =>
       C.liftMap_of_le t (le_of_lt hq')
   · have hδ := C.hδ
@@ -230,7 +230,7 @@ theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : DifferentialGeometry.Top
       change |‖q.1‖ - 3 / 2| < 3 * C.δ / 4
       rw [heq, sub_self, abs_zero]
       positivity
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (C.isLocalDiffeomorphAt_liftS
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (C.isLocalDiffeomorphAt_liftS
       (norm_pos_iff.mp (by linarith)) (by rw [heq]; norm_num; exact hδ))
     refine Filter.eventuallyEq_of_mem (hU.mem_nhds hqU) fun q' hq' => ?_
     have hq'' := abs_lt.mp (show |‖q'.1‖ - 3 / 2| < 3 * C.δ / 4 from hq')
@@ -239,10 +239,10 @@ theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : DifferentialGeometry.Top
     · rw [C.liftMap_of_le t h1.le, C.liftS_eq_liftV_of_eq hseam0 h1]
     · rw [C.liftMap_of_gt t h1, C.liftS_eq_liftH t h1 (by linarith) (by linarith)]
   · have hU : IsOpen {q : ℂ × Circle | 3 / 2 < ‖q.1‖} := isOpen_lt continuous_const hcn
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (C.isLocalDiffeomorphAt_liftH t (by linarith) h3 (hH hgt).1 (hH hgt).2)
     exact Filter.eventuallyEq_of_mem (hU.mem_nhds hgt) fun q' hq' => C.liftMap_of_gt t hq'
 
 end SplitCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

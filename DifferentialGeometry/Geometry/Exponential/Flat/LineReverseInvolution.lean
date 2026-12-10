@@ -10,7 +10,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -81,4 +81,4 @@ theorem affineFree_lineReverse_involution (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   exact crystallographic_lineReverse_involution γ.val.linearIsometryEquiv
     (affineFree_linear_order_cases G b hb γ hpos) hpos r q hr0 hr hq hflip
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

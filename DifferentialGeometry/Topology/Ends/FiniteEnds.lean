@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Function
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 def HasAtLeastEnds (X : Type*) [TopologicalSpace X] (k : ℕ) : Prop :=
   ∃ K : Set X, IsCompact K ∧ ∃ x : Fin k → X,
@@ -72,4 +72,4 @@ theorem not_hasAtLeastEnds_of_compact [CompactSpace X] {k : ℕ} (hk : 0 < k) :
 theorem hasAtMostTwoEnds_of_not_hasAtLeastEnds_two (h : ¬ HasAtLeastEnds X 2) :
     HasAtMostTwoEnds X := fun hthree => h (hthree.mono (by decide))
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

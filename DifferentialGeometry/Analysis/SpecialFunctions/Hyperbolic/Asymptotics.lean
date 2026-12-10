@@ -13,7 +13,7 @@ public section
 
 open Filter Topology
 
-namespace DifferentialGeometry.HyperbolicFunctions
+namespace DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic
 
 theorem tendsto_sub_log_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
     (hd : ∀ t, 0 ≤ d t) (hcosh : ∀ t, Real.cosh (d t) = Real.cosh t * A + Real.sinh t * B) :
@@ -156,4 +156,4 @@ theorem sinh_sub_add_sinh_le {T t : ℝ} (hT : 0 ≤ T) (ht0 : 0 ≤ t) (htT : t
   rw [hsum, hT2]
   exact mul_le_mul_of_nonneg_left hcosh (mul_nonneg (by norm_num) hsinh_nn)
 
-end DifferentialGeometry.HyperbolicFunctions
+end DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic

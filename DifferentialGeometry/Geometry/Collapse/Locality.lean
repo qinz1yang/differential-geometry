@@ -14,16 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -102,10 +100,10 @@ theorem sgpFull_smallBlock (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
   · rfl
 
 theorem ratio_chain (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (st : Fin 3) (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (st : Fin 3) (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {εc σ : ℝ} (hε : 0 < εc) (hσ : 0 < σ) (hσε : 128 * εc⁻¹ * σ ≤ 1 / 5) {p q : X}
-    {x y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)}
     (hpx : cgpProjMap L Z (gafStageTags L Z st) p = x) (hx : x ∈ gafCloud L Z st)
     (hy : y ∈ gafCloud L Z st) (hqy : cgpProjMap L Z (gafStageTags L Z st) q = y)
     (hmeet : (closedBall y (80 * εc⁻¹ * (σ * ρ (sel y))) ∩
@@ -150,7 +148,7 @@ theorem projMap_block_eq_zero (st : Fin 3) (i : RetainedMarkerIndex L) (q : X)
   · rw [cgpProjMap_apply_of_mem L Z hmem]
     have hb := cgpGlobalMap_markerBlock L Z i q
     rw [h0, mul_zero, zero_smul] at hb
-    exact DifferentialGeometry.Metric.withLp_prod_ext hb.1 hb.2
+    exact DifferentialGeometry.Topology.MetricSpace.withLp_prod_ext hb.1 hb.2
   · exact cgpProjMap_apply_of_not_mem L Z hmem q
 
 end Models
@@ -173,7 +171,7 @@ theorem markerCentre_scale_ge_four_fifths (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsm
   linarith [h.2]
 
 theorem whole_block_locality (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : X}
-    {x u : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x u : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) p =
       x) (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st)
     (hu : u ∈ gafCloud P.toLocalChartFamily P.zero st)

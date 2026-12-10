@@ -8,19 +8,20 @@ public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
@@ -28,7 +29,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Single
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
@@ -76,12 +77,12 @@ theorem metric_abs_le_single (hs : 0 < s)
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) φ 0 p]
     rfl
   rw [hscale] at herr
-  have hbound := abs_tensor02_apply_le_norm_mul Hm.metric
+  have hbound := DifferentialGeometry.Geometry.Metric.Convergence.abs_tensor02_apply_le_norm_mul Hm.metric
     (Geometry.Metric.Pullback.rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
       Hm.metric φ p) v
   have h0 : ∀ (L : TangentSpace (𝓡 3) p →L[ℝ] TangentSpace (𝓡 3) p →L[ℝ] ℝ),
       (((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
-        Tensor0SSpace 2 (𝓡 3) p) ![v, v] = L v v := fun L => by rfl
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 (𝓡 3) p) ![v, v] = L v v := fun L => by rfl
   have heval : Geometry.Metric.Pullback.rawPullbackError
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) Hm.metric φ p
         ![v, v] =
@@ -142,7 +143,7 @@ theorem ambient_ball_subset_image_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) �
         L ^ 2 * gb.inner (φ x) (mfderiv (𝓡 3) (𝓡 3) φ x v) (mfderiv (𝓡 3) (𝓡 3) φ x v)) :
     riemannianBallOf gb (φ y) (R / L) ⊆ φ '' riemannianClosedBallOf Hm.metric y R := by
   obtain ⟨hf, hinj⟩ := hf
-  have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens gb
+  have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens gb
     Hm.metric U (fun x : U => φ x) hf hinj ⟨y, hy⟩ hR hL
     (Hm.complete.closedEBall_isCompact y R) hsource (fun x hx v => by
       have hmd : MDifferentiableAt (𝓡 3) (𝓡 3) φ x.val :=
@@ -234,7 +235,7 @@ theorem pullbackGerm_single
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
+  · have h := Naturality.Pullback.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
@@ -249,7 +250,7 @@ theorem curvature_bridge_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
       (s⁻¹ : ℝ) • localPullInner (I := 𝓡 3) (J := 𝓡 3) (postMetric F.observation s) φ w)
     (z : Hm.Carrier) (hz : z ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹)) :
     ∃ q : SmoothRiemannianMetric (𝓡 3) Hm.Carrier,
-      (∀ j : ℕ, j ≤ 2 → metricDerivNorm j q Hm.metric Hm.metric z < δ) ∧
+      (∀ j : ℕ, j ≤ 2 → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j q Hm.metric Hm.metric z < δ) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔ SectionalBoundedBelowAt gb (φ z) κ := by
   have hzd : z ∈ U := hU hz
   obtain ⟨q, hgerm, hiff⟩ := pullbackGerm_single hf gb z hzd
@@ -326,7 +327,7 @@ private theorem singleTime_radius_bounds {C : ℝ} (hC : 1 ≤ C) :
   simpa only [one_div] using hsq
 
 theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
-    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
       (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : ℝ) (hs : 0 < s) (δ : ℝ)
       (U : TopologicalSpace.Opens Hm.Carrier) (φ : Hm.Carrier → (postStage F.observation s).Carrier),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U →
@@ -405,7 +406,7 @@ theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
         normSq0S q' z 4 (metricRm04At q' z) := rfl
     rw [h0] at hbd
     exact Real.sqrt_le_left hCpos0.le |>.mp hbd
-  have hsecq := Geometry.Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_

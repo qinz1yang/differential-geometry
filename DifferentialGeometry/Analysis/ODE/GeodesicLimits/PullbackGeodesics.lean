@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter Set Topology Metric
-open DifferentialGeometry.MetricKoszul DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
@@ -40,7 +40,7 @@ theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV 
     (C := fun y => raisedKoszulOp (b y) (fderiv ℝ b y)) hcurve
     (fun t ht => hψ.contDiffAt (hV.mem_nhds (hxV t ht)))
     (fun t ht v => by
-      rw [fderiv_fderiv_eq_raisedKoszulOp_of_pullback hV hU hb hbsymm hbco hψ hψVU hψinv hpull
+      rw [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.fderiv_fderiv_eq_raisedKoszulOp_of_pullback hV hU hb hbsymm hbco hψ hψVU hψinv hpull
         (hxV t ht) v v]
       exact sub_add_cancel _ _)
   intro t ht

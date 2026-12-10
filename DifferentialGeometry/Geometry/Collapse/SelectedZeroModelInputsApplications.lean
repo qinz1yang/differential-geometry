@@ -33,14 +33,13 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -52,13 +51,13 @@ theorem model_data_of_sectional_nonneg {N : Type u} [mN : MetricSpace N] [Charte
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
     (gN : SmoothRiemannianMetric I N) (hgN : IsMetricNorm (I := I) gN)
-    (hsec : ∀ x, SectionalBoundedBelowAt gN x 0) (n : N) :
-    ProperSpace N ∧ fourPointComparison 0 (univ : Set N) ∧
+    (hsec : ∀ x, Comparison.SectionalBoundedBelowAt gN x 0) (n : N) :
+    ProperSpace N ∧ Comparison.fourPointComparison 0 (univ : Set N) ∧
       (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
         f ⟨1, by norm_num⟩ = y ∧ ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
       ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧ ProperSpace C ∧
         ∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R → ∀ hR : 0 < R,
-          Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) mC n o δ₁) := by
+          Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) mC n o δ₁) := by
   obtain ⟨hprop, hfour, hseg⟩ := model_clauses_of_sectional_nonneg gN hgN hsec
   have hmetric : ∀ a b : N, riemannianEDistOf (I := I) gN a b = ENNReal.ofReal (dist a b) := by
     intro a b

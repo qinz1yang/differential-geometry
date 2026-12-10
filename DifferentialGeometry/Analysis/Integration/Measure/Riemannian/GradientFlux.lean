@@ -12,11 +12,10 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open Set MeasureTheory
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,8 +32,8 @@ private theorem measurable_inner_gradientFun_family_on_chart
       ContinuousOn (fun z : T × M => chartGramMatrix (g z.1) alpha z.2 i j)
         (univ ×ˢ (chartAt H alpha).source)) :
     Measurable (fun z : T × (chartAt H alpha).source =>
-      (g z.1).inner z.2 (gradientFun (g z.1) (f z.1) z.2)
-        (gradientFun (g z.1) (h z.1) z.2)) := by
+      (g z.1).inner z.2 (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (f z.1) z.2)
+        (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (h z.1) z.2)) := by
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology (chartAt H alpha).source :=
     (chartAt H alpha).secondCountableTopology_source
@@ -52,15 +51,15 @@ private theorem measurable_inner_gradientFun_family_on_chart
   have hpartial (u : T → M → ℝ) (hu : Continuous (Function.uncurry u))
       (i : Fin (Module.finrank ℝ E)) :
       Measurable (fun z : T × (chartAt H alpha).source =>
-        fderiv ℝ (scalarOnE (I := I) alpha (u z.1)) (extChartAt I alpha z.2)
-          (chartModelBasis E i)) := by
+        fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (u z.1)) (extChartAt I alpha z.2)
+          (Multilinear.Coordinates.chartModelBasis E i)) := by
     have hc : ContinuousOn
-        (Function.uncurry (fun t => scalarOnE (I := I) alpha (u t)))
+        (Function.uncurry (fun t => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (u t)))
         (univ ×ˢ (extChartAt I alpha).target) := by
       change ContinuousOn (fun z : T × E => u z.1 ((extChartAt I alpha).symm z.2)) _
       exact hu.comp_continuousOn (continuousOn_fst.prodMk
         ((continuousOn_extChartAt_symm alpha).comp continuousOn_snd Set.mapsTo_snd_prod))
-    exact (ContinuousLinearMap.measurable_apply (chartModelBasis E i)).comp
+    exact (ContinuousLinearMap.measurable_apply (Multilinear.Coordinates.chartModelBasis E i)).comp
       ((DifferentialGeometry.Analysis.Calculus.measurable_fderiv_with_param_on_open
         (isOpen_extChartAt_target (I := I) alpha) hc).comp hcoord)
   have hmatrix : Continuous (fun z : T × (chartAt H alpha).source =>
@@ -74,7 +73,7 @@ private theorem measurable_inner_gradientFun_family_on_chart
       (fun z => ⟨mem_univ _, z.2.property⟩)
   have hinv (i j : Fin (Module.finrank ℝ E)) :
       Measurable (fun z : T × (chartAt H alpha).source =>
-        chartInvGramMatrix (g z.1) alpha z.2 i j) := by
+        DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (g z.1) alpha z.2 i j) := by
     have hadj : Continuous (fun z : T × (chartAt H alpha).source =>
         (chartGramMatrix (g z.1) alpha z.2).adjugate i j) :=
       (continuous_apply j).comp ((continuous_apply i).comp hmatrix.matrix_adjugate)
@@ -84,20 +83,20 @@ private theorem measurable_inner_gradientFun_family_on_chart
       hmatrix.matrix_det.measurable.inv.mul hadj.measurable
     convert hprod using 1
     ext z
-    rw [chartInvGramMatrix, Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv,
+    rw [DifferentialGeometry.Geometry.Operator.chartInvGramMatrix, Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv,
       smul_eq_mul]
   have heq : (fun z : T × (chartAt H alpha).source =>
-      (g z.1).inner z.2 (gradientFun (g z.1) (f z.1) z.2)
-        (gradientFun (g z.1) (h z.1) z.2)) =
+      (g z.1).inner z.2 (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (f z.1) z.2)
+        (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (h z.1) z.2)) =
       (fun z : T × (chartAt H alpha).source =>
-        ∑ i, ∑ j, chartInvGramMatrix (g z.1) alpha z.2 i j *
-          fderiv ℝ (scalarOnE (I := I) alpha (f z.1)) (extChartAt I alpha z.2)
-            (chartModelBasis E j) *
-          fderiv ℝ (scalarOnE (I := I) alpha (h z.1)) (extChartAt I alpha z.2)
-            (chartModelBasis E i)) := by
+        ∑ i, ∑ j, DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (g z.1) alpha z.2 i j *
+          fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (f z.1)) (extChartAt I alpha z.2)
+            (Multilinear.Coordinates.chartModelBasis E j) *
+          fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (h z.1)) (extChartAt I alpha z.2)
+            (Multilinear.Coordinates.chartModelBasis E i)) := by
     funext z
     rw [inner_gradientFun_eq_chartGradientBilin_of_mem_source
-      (g z.1) alpha (f z.1) (h z.1) z.2.property, chartGradientBilin_apply]
+      (g z.1) alpha (f z.1) (h z.1) z.2.property, DifferentialGeometry.Geometry.Operator.chartGradientBilin_apply]
   rw [heq]
   exact Finset.measurable_sum _ fun i _ => Finset.measurable_sum _ fun j _ =>
     ((hinv i j).mul (hpartial f hf j)).mul (hpartial h hh i)
@@ -109,8 +108,8 @@ theorem measurable_inner_gradientFun_family [LindelofSpace M]
       ContinuousOn (fun z : T × M => chartGramMatrix (g z.1) alpha z.2 i j)
         (univ ×ˢ (chartAt H alpha).source)) :
     Measurable (fun z : T × M =>
-      (g z.1).inner z.2 (gradientFun (g z.1) (f z.1) z.2)
-        (gradientFun (g z.1) (h z.1) z.2)) := by
+      (g z.1).inner z.2 (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (f z.1) z.2)
+        (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (h z.1) z.2)) := by
   obtain ⟨S, hSc, hcover⟩ := isLindelof_univ.elim_countable_subcover
     (fun alpha : M => (chartAt H alpha).source)
     (fun alpha => (chartAt H alpha).open_source)
@@ -119,12 +118,12 @@ theorem measurable_inner_gradientFun_family [LindelofSpace M]
       exact mem_iUnion.mpr ⟨x, mem_chart_source H x⟩)
   intro A hA
   have heq : (fun z : T × M =>
-      (g z.1).inner z.2 (gradientFun (g z.1) (f z.1) z.2)
-        (gradientFun (g z.1) (h z.1) z.2)) ⁻¹' A =
+      (g z.1).inner z.2 (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (f z.1) z.2)
+        (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (h z.1) z.2)) ⁻¹' A =
       ⋃ alpha ∈ S, (Prod.map id ((↑) : (chartAt H alpha).source → M)) ''
         ((fun z : T × (chartAt H alpha).source =>
-          (g z.1).inner z.2 (gradientFun (g z.1) (f z.1) z.2)
-            (gradientFun (g z.1) (h z.1) z.2)) ⁻¹' A) := by
+          (g z.1).inner z.2 (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (f z.1) z.2)
+            (DifferentialGeometry.Geometry.Operator.gradientFun (g z.1) (h z.1) z.2)) ⁻¹' A) := by
     ext z
     constructor
     · intro hz
@@ -143,7 +142,7 @@ theorem measurable_inner_gradientFun_family [LindelofSpace M]
   exact hemb.measurableSet_image.mpr
     ((measurable_inner_gradientFun_family_on_chart g alpha f h hf hh (hgram alpha)) hA)
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 
@@ -151,10 +150,10 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -202,4 +201,4 @@ theorem integrable_integral_mul_inner_gradientFun_family
     integrable_integral_riemannianVolumeMeasure_of_integral_norm_le q g μ
       (hrho.aestronglyMeasurable.smul hflux) hB hbound
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

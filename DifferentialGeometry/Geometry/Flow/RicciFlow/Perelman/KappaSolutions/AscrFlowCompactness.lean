@@ -15,8 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -25,7 +24,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ascrNormalizedTopology : TopologicalSpace F.M := F.topology
 local instance ascrNormalizedCharted : ChartedSpace H F.M := F.charted
@@ -166,8 +165,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -176,7 +174,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ascrFlowTopology : TopologicalSpace F.M := F.topology
 local instance ascrFlowCharted : ChartedSpace H F.M := F.charted
@@ -187,8 +185,8 @@ local instance ascrFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
 variable {kappa : ℝ}
 
 omit [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem ascrFlow_edist_comm
     (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
     riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
@@ -234,27 +232,27 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     (hlarge : ∀ i, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
     let Y := terminalCurvatureNormalizedFlowSeq F hK x hQ
-    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧
       ∃ Phi : PointedCGHMaps (I := I) Y (L.atTime (I := I) 0) phi,
         (let _ : TopologicalSpace L.M := L.topology
          ConnectedSpace L.M) ∧
-        (∀ t ≤ (0 : ℝ), MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+        (∀ t ≤ (0 : ℝ), DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
         ∀ t ≤ (0 : ℝ),
-          ∃ C : MetricConvergenceData (I := I)
+          ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I)
               (Phi.atTime (X := Y) (L := L) (phi := phi) t),
-            (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+            (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
               (I := I) (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) ∧
             (∀ k,
               let D := C.domain k
               let _ : TopologicalSpace
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.topology
               let _ : ChartedSpace H
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.charted
               let _ : IsManifold I ∞
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.smooth
               D.referenceMetric = D.limitMetric) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -303,9 +301,9 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
       hinj hlocalInput hlowerInput
   refine ⟨L, phi, hphi, Phi, hconnected, ?_, ?_⟩
   · intro t ht
-    exact hcomplete t (by change t ∈ ancientTimeInterval.carrier; simpa using ht)
+    exact hcomplete t (by change t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier; simpa using ht)
   · intro t ht
-    exact hconvergence t (by change t ∈ ancientTimeInterval.carrier; simpa using ht)
+    exact hconvergence t (by change t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier; simpa using ht)
 
 theorem ancientKappaThree_exists_ascr_ancient_limit
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -338,27 +336,27 @@ theorem ancientKappaThree_exists_ascr_ancient_limit
         @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
             ((Y.atZero (I := I)).obj i).metric (x i) z ≤ ENNReal.ofReal A →
           (Y.term i).rmNormSq (I := I) s z ≤ 48) ∧
-      ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+      ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
         StrictMono phi ∧
         ∃ Phi : PointedCGHMaps (I := I) Y (L.atTime (I := I) 0) phi,
           (let _ : TopologicalSpace L.M := L.topology
            ConnectedSpace L.M) ∧
-          (∀ t ≤ (0 : ℝ), MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+          (∀ t ≤ (0 : ℝ), DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
           ∀ t ≤ (0 : ℝ),
-            ∃ C : MetricConvergenceData (I := I)
+            ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I)
                 (Phi.atTime (X := Y) (L := L) (phi := phi) t),
-              (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+              (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
                 (I := I) (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) ∧
               (∀ k,
                 let D := C.domain k
                 let _ : TopologicalSpace
-                  (MetricSourceDomain (I := I)
+                  (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                     (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.topology
                 let _ : ChartedSpace H
-                  (MetricSourceDomain (I := I)
+                  (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                     (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.charted
                 let _ : IsManifold I ∞
-                  (MetricSourceDomain (I := I)
+                  (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                     (Phi.atTime (X := Y) (L := L) (phi := phi) t) k) := D.smooth
                 D.referenceMetric = D.limitMetric) := by
   let hK : KLim kappa F := ancientKappaThree_toKLim F hF hdim

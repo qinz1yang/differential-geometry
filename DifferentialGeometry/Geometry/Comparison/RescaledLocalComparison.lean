@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem eventually_fourPointComparison_rescale_of_local
     {X : Type*} [m : MetricSpace X] {Ω : Set X} {q : X} {κ : ℝ}
@@ -44,4 +44,4 @@ theorem eventually_fourPointComparison_rescale_of_local
   have h := hcomp x (hmem x hx) u (hmem u hu) v (hmem v hv) w (hmem w hw) hux hvx hwx
   simpa only [MetricSpace.rescale_dist, hangle] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

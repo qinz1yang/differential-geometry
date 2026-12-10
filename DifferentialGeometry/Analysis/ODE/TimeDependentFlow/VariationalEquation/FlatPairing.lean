@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Function Bundle Filter
 open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 
 section FlatIdentity
 
@@ -81,10 +80,9 @@ namespace ODE
 
 open Bundle Set
 open scoped Manifold _root_.Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.DeTurck
+open DifferentialGeometry.Geometry.Metric.Pullback.Evaluation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -144,7 +142,7 @@ theorem variational_flow_flat_pairing_hasDerivAt
       (fun s : ℝ => g.inner (Φ_fam t x)
         (mfderiv I I (Φ_fam s : M → M) x v)
         (mfderiv I I (Φ_fam s : M → M) x w))
-      (-lieDerivMetric (I := I) g X (Φ_fam t x)
+      (-DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w)
         + metricTransportResidual (I := I) g X Φ_fam t x v w) t := by
@@ -169,7 +167,7 @@ theorem variational_flow_flat_pairing_hasDerivAt
     variational_flow_inner_total_derivative (I := I) g Φ_fam t x v w Vflat Wflat hv_flat hw_flat
   have hval :
       g.inner α Vflat dΦw + g.inner α dΦv Wflat
-        = -lieDerivMetric (I := I) g X α dΦv dΦw
+        = -DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X α dΦv dΦw
           + metricTransportResidual (I := I) g X Φ_fam t x v w := by
     have hbil1 : (g.inner α) (-nablaV + Cv)
         = -(g.inner α) nablaV + (g.inner α) Cv := by
@@ -185,9 +183,9 @@ theorem variational_flow_flat_pairing_hasDerivAt
         ContinuousLinearMap.map_neg (g.inner α dΦv) _]
     have hcartan :
         -g.inner α nablaV dΦw + -g.inner α dΦv nablaW
-          = -lieDerivMetric (I := I) g X α dΦv dΦw := by
+          = -DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X α dΦv dΦw := by
       rw [hnablaV, hnablaW]
-      exact (neg_lieDerivMetric_eq_neg_killing_sum (I := I) g X α dΦv dΦw).symm
+      exact (Parabolic.DeTurckRicci.Pullback.Cartan.neg_lieDerivMetric_eq_neg_killing_sum (I := I) g X α dΦv dΦw).symm
     have hres : g.inner α Cv dΦw + g.inner α dΦv Cw
         = metricTransportResidual (I := I) g X Φ_fam t x v w := by
       rw [metricTransportResidual, hCv, hCw, hXα]
@@ -223,7 +221,7 @@ theorem variational_flow_flat_pairing_hasDerivWithinAt
       (fun s : ℝ => g.inner (Φ_fam t x)
         (mfderiv I I (Φ_fam s : M → M) x v)
         (mfderiv I I (Φ_fam s : M → M) x w))
-      (-lieDerivMetric (I := I) g X (Φ_fam t x)
+      (-DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w)
         + metricTransportResidual (I := I) g X Φ_fam t x v w) (Set.Ici 0) t :=
@@ -318,7 +316,7 @@ theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
       HasDerivWithinAt
         (fun s : ℝ => (g_DT t).inner ((Φ_fam s : M → M) x)
           (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
-        (- lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+        (- DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
             (mfderiv I I (Φ_fam t : M → M) x v)
             (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
   intro t ht x v w
@@ -349,13 +347,13 @@ theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
     (T'v x v t) (P'v x v t) (T'w x w t) (P'w x w t)
     (hv_flat t ht x v) (hw_flat t ht x w) (hcorr_v t ht x v) (hcorr_w t ht x w)
   have hR01 : R' (0, 1)
-      = -lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+      = -DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
             (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
           + metricTransportResidual (I := I) (g_DT t)
               (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w :=
     hasDerivWithinAt_Ici_unique ht0 hpart2 hpush
   have hsum : R' (1, 0) + R' (0, 1)
-      = -lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+      = -DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w) := by
     rw [hR10, hR01]; ring
   rw [hsum] at hdiag

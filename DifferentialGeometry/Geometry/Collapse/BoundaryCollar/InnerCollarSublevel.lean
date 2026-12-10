@@ -390,7 +390,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
       norm_num [cuspDepth])).mpr rfl
   have hX0 : e.toFun (t₀, halfZero) ∈ X := (Set.ext_iff.mp e.boundary_image _).mp ⟨t₀, rfl⟩
   obtain ⟨ρ, O, hO, hρ, hρ0, hρiff, hBO, V, hV, hρV, hVin⟩ :=
-    CompactCarrier.exists_boundary_definingFunction W ⟨_, hXb _ hX0⟩
+    BoundaryCollar.exists_boundary_definingFunction W ⟨_, hXb _ hX0⟩
   set Gz : W.Carrier → ℝ := fun y => (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) ζ y (V y)) with hGz
   have hGzc : ContinuousOn Gz (e.toFun '' cuspDomain) := e.continuousOn_mfderiv_height_apply hV
   have hGzX : ∀ x ∈ X, 0 < Gz x := fun x hx => e.mfderiv_height_pos_of_mem hx (hVin x (hXb x hx))

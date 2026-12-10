@@ -63,8 +63,8 @@ theorem seedWin_or_fresh {nr : ℝ → ℝ} {c : ℕ → ℝ}
     · exact Or.inr ⟨k, hk1, hk2, lt_of_not_ge hr⟩
 
 theorem neckRadius_eq_on_band {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t) (k : ℕ) (w : ℝ)
     (hleft : (5 / 6 : ℝ) * 3 ^ k < w) (hright : w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1)) :
@@ -85,8 +85,8 @@ theorem neckRadius_eq_on_band {pBase : CutoffParameters}
   exact hstate (max k (Nat.ceil w) + 1) (Nat.succ_le_succ (le_max_left _ _))
 
 theorem seedWin_or_fresh_chain {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
     {t r : ℝ} (htime : 2 * r ^ 2 < t) (hlate : (5 / 2 : ℝ) < t) (hle : q.neckRadius t ≤ r) :

@@ -18,9 +18,8 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -30,9 +29,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 private theorem euclidean_real_id_hessian (x : ℝ) :
     hessFun (DifferentialGeometry.euclideanMetric (E := ℝ)) id x = 0 := by
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(ℝ, ℝ)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(ℝ, ℝ)) x)
   intro i
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(ℝ, ℝ)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(ℝ, ℝ)) x)
   intro j
   rw [hessFun_basis_apply, chartHessianTensor_def, chartIteratedPartialDeriv_def]
   have he : scalarOnE (I := 𝓘(ℝ, ℝ)) x id = id := by

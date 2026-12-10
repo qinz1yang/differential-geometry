@@ -13,12 +13,12 @@ noncomputable section
 open Filter
 open scoped Topology ContDiff Manifold NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Evolution.Metric
 
 section MetricCoordinates
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem solution_metric_coordinate_jets_tendsto_terminal_of_uniformCauchy
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier)
     (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E)
@@ -65,4 +65,4 @@ theorem solution_metric_coordinate_jets_tendsto_terminal_of_uniformCauchy
 
 end MetricCoordinates
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Evolution.Metric

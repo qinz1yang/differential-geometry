@@ -11,14 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem register_lipschitz {Δ Λ s' : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛs : Λ < s' / (100000000 * Δ ^ 2)) (hs' : s' < 1 / (1000000 * Δ)) :
@@ -74,7 +74,7 @@ theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
 
 section Carrier
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -82,7 +82,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement {Δ : �
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
     ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <

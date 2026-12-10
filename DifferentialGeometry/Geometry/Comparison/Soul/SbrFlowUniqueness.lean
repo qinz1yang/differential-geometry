@@ -17,16 +17,14 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,10 +45,10 @@ private theorem unit_intrinsic_dist_le
     {a b : ℝ} (hab : a ≤ b) :
     dist (intrinsicGeodesic g hEnorm p u a)
       (intrinsicGeodesic g hEnorm p u b) ≤ b - a := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p u hab
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm p u hab
   rw [hu, Real.sqrt_one, one_mul] at h
   have ht := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
-  simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
+  simpa only [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
     ENNReal.toReal_ofReal (sub_nonneg.mpr hab)] using ht
 
 private theorem affine_segment_distance_support
@@ -78,14 +76,14 @@ private theorem affine_segment_distance_support
       eta t = intrinsicGeodesic g hEnorm z
           (curveVelocity (I := I) sigma a) ((b - a) * t) :=
         intrinsicGeo_smul_apply g hEnorm z (curveVelocity (I := I) sigma a) (b - a) t
-      _ = _ := (congrFun (intrinsicGeodesic_continuation g hEnorm p u a)
+      _ = _ := (congrFun (Exponential.intrinsicGeodesic_continuation g hEnorm p u a)
         ((b - a) * t)).symm
   have htime : (b - a) * 1 + a = b := by ring
   have heta1 : eta 1 = sigma b := by
     simp only [heta, htime]
   have hspeed : g.inner z (curveVelocity (I := I) sigma a)
       (curveVelocity (I := I) sigma a) = 1 :=
-    (intrinsicGeodesic_speedSq_eq g hEnorm p u a).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm p u a).trans hu
   have hW : g.inner z W W = (b - a) ^ 2 := by
     dsimp only [W]
     rw [SmoothRiemannianMetric.metric_inner_smul_self, hspeed, mul_one]
@@ -94,7 +92,7 @@ private theorem affine_segment_distance_support
     exact sq_pos_of_ne_zero (sub_ne_zero.mpr hab)
   have hWmin : Real.sqrt (g.inner z W W) =
       (riemannianEDist I z (eta 1)).toReal := by
-    rw [hW, Real.sqrt_sq_eq_abs, heta1, Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]
+    rw [hW, Real.sqrt_sq_eq_abs, heta1, DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian]
     exact hmin.symm
   have hvel : (curveVelocity (I := I) eta 1 : E) =
       (b - a) • (curveVelocity (I := I) sigma b : E) := by
@@ -112,7 +110,7 @@ private theorem affine_segment_distance_support
   rw [heta1, hW, Real.sqrt_sq_eq_abs] at hsupp
   obtain ⟨rho, hrho, hvalue, hupper, hgrad⟩ := hsupp
   refine ⟨rho, hrho, hvalue, ?_, ?_⟩
-  · simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
+  · simpa only [DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
   · change (gradientFun g rho (sigma b) : E) = _ at hgrad ⊢
     rw [hvel] at hgrad
     exact hgrad
@@ -259,10 +257,10 @@ theorem upper_right_first_variation_of_minimizing_geodesic
       simpa only [hxi, hzeta] using hupper
     exact hpair.eventually hupper'
   intro r hr
-  exact eventually_right_slope_lt_of_upper_support hphi hvalue
+  exact Analysis.Calculus.eventually_right_slope_lt_of_upper_support hphi hvalue
     ((nhdsWithin_mono t Ioi_subset_Ici_self) hupperWithin) hr
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -273,12 +271,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 private theorem antitoneOn_max_of_upper_right_slope_nonpos_on_pos
     {f : ℝ → ℝ} {a b eps : ℝ}
@@ -286,7 +283,7 @@ private theorem antitoneOn_max_of_upper_right_slope_nonpos_on_pos
     (hbound : ∀ t ∈ Ico a b, 0 < f t → ∀ r : ℝ, 0 < r →
       ∀ᶠ s in 𝓝[>] t, slope f t s < r) :
     AntitoneOn (fun t => max (f t) eps) (Icc a b) := by
-  apply antitoneOn_of_upper_right_slope_nonpos
+  apply Analysis.Calculus.antitoneOn_of_upper_right_slope_nonpos
     (fun t ht => (hf t ht).max tendsto_const_nhds)
   intro t ht r hr
   by_cases hlarge : eps ≤ f t
@@ -334,8 +331,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -370,7 +367,7 @@ theorem antitoneOn_dist_of_right_first_variation_nonpos
     (fun _ _ => dist_nonneg)
   intro t ht hpos r hr
   have hne : xi t ≠ zeta t := dist_pos.mp hpos
-  obtain ⟨u, hu, hend⟩ := soul_unit_minimizing_initial g hEnorm (xi t) (zeta t) hpos
+  obtain ⟨u, hu, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm (xi t) (zeta t) hpos
   have hmin : dist (xi t)
       (intrinsicGeodesic g hEnorm (xi t) u (dist (xi t) (zeta t))) =
         dist (xi t) (zeta t) := by rw [hend]
@@ -387,7 +384,7 @@ theorem antitoneOn_dist_of_right_first_variation_nonpos
     (dist (xi t) (zeta t)) hpos hu hmin xi zeta t rfl hend.symm
     (X t) (Y t) (hX t ht) (hY t ht) r (hcoeff'.trans_lt hr)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -398,12 +395,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -411,8 +407,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -475,7 +471,7 @@ theorem antitoneOn_dist_of_normalized_gradient_right_derivatives
           intrinsicGeo_smul_apply g hEnorm (gamma ell)
             (curveVelocity (I := I) gamma ell) (-1) ell
       _ = gamma (-ell + ell) :=
-        (congrFun (intrinsicGeodesic_continuation g hEnorm (xi t) u ell) (-ell)).symm
+        (congrFun (Exponential.intrinsicGeodesic_continuation g hEnorm (xi t) u ell) (-ell)).symm
       _ = xi t := by simp only [neg_add_cancel, gamma, intrinsicGeodesic_zero]
   have hy0 := inner_normalized_support_nonneg_of_le_intrinsic_level
     g hEnorm F (gamma ell) (G (gamma ell)) (hsupport (gamma ell))
@@ -519,7 +515,7 @@ theorem antitoneOn_dist_fixed_of_normalized_gradient_right_derivative
     map_zero, zero_apply, add_zero]
   exact neg_nonpos.mpr hx
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -528,13 +524,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -640,4 +636,4 @@ theorem eqOn_normalized_intrinsicGeneralizedGradient_overlap
   exact (hxiLevel t ⟨ht.1, ht.2.trans_le (min_le_left b₁ b₂)⟩).trans
     (hzetaLevel t ⟨ht.1, ht.2.trans_le (min_le_right b₁ b₂)⟩).symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

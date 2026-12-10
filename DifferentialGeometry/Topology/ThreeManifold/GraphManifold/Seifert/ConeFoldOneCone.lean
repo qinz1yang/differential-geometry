@@ -16,9 +16,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -466,11 +466,11 @@ theorem foldE_local_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
 
 include hθ h₁ in
 theorem foldE_local {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have h₂ := σ.adm_two_of_cusp hθ
-  have hc : ¬ normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 :=
+  have hc : ¬ normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 :=
     not_lt.2 hcore
   have hsn := σ.sinhN_nonneg_of_mem_triangle hz
   rcases lt_trichotomy (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h0 | h0 | h0
@@ -497,6 +497,6 @@ theorem foldE_local {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
 
 end Local
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -11,19 +11,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,16 +34,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F}
+  {Φ : BoundaryStage.Slots P M F}
   {Γ Sg eg : Fin 3 → ℝ}
-  {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
+  {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
   {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  {C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
+  {C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
 
 namespace BoundarySmoothWholeFiberSpec
 
-theorem not_isBoundaryPoint_of_mem_source {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {st : Fin 3} {p : W.Carrier}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStage.BoundarySmoothWholeFiberSpec.not_isBoundaryPoint_of_mem_source {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) {st : Fin 3} {p : W.Carrier}
     (hp : p ∈ Bs.source st) : ¬ W.model.IsBoundaryPoint p := by
   intro hb
   have h5 : ENNReal.ofReal 5 < distanceToBoundary W g p := WF.source_buffered st hp
@@ -55,4 +54,4 @@ theorem not_isBoundaryPoint_of_mem_source {Bs : Bases C.toChain}
 
 end BoundarySmoothWholeFiberSpec
 
-end DifferentialGeometry.Geometry.Collapse.BoundaryStage
+end DifferentialGeometry.Geometry.Collapse.BoundaryCircle

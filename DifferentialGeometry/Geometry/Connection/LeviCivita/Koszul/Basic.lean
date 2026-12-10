@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-lemma SmoothRiemannianMetric.eq_of_inner_eq
+lemma LeviCivita.Koszul.eq_of_inner_eq
     (g : SmoothRiemannianMetric I M) {x : M} {v w : TangentSpace I x}
     (h : ∀ ζ : TangentSpace I x, g.inner x v ζ = g.inner x w ζ) : v = w := by
   have hpair : ∀ ζ : TangentSpace I x, g.inner x (v - w) ζ = 0 := by
@@ -127,7 +127,7 @@ theorem koszul_local_uniqueness
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hxs : x ∈ s) :
     cov₁ Y x (X x) = cov₂ Y x (X x) := by
   classical
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  apply LeviCivita.Koszul.eq_of_inner_eq g
   intro ζ
   obtain ⟨Z, hZx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x ζ

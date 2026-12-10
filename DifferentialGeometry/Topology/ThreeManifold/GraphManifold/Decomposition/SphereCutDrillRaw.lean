@@ -21,7 +21,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -58,7 +58,7 @@ private theorem relComponentLabel_continuous {C : CompactCarrier.{u}} (D : C.Com
     rw [relComponentIndex_eq D hy]
   exact continuousAt_const.congr heq.symm
 
-private theorem relRetainedBlock_range {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
+private theorem relRetainedBlock_range {W : CompactCarrier.{u}} (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
       (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -80,7 +80,7 @@ private theorem relRetainedBlock_range {W : CompactCarrier.{u}} (G : RawGraphPre
   exact (G.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi hb
 
 theorem relativeRetainedQuotient_connected {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
-    (G : RawGraphPresentation W)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
       (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -159,7 +159,7 @@ theorem orientation_map_differentialEquivOfBijective_eq {C K : CompactCarrier.{u
   rw [he]
   exact ho
 
-theorem drilledPort_disjoint_radial {C K : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori C n)
+theorem drilledPort_disjoint_radial {C K : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
     {ι : K.Carrier → C.Carrier} (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hO : ∀ x, x ∈ O.source → ι (O x) = x) {δ : ℝ} (hδ : 0 < δ)
@@ -176,7 +176,7 @@ theorem drilledPort_disjoint_radial {C K : CompactCarrier.{u}} {n : ℕ} (E : Bo
 
 section Presentation
 
-variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
+variable {W : CompactCarrier.{u}} (G : Geometrization.GraphPresentation.RawGraphPresentation W)
 variable (i : Fin G.components.count)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
   (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
@@ -204,7 +204,7 @@ variable (O : PartialDiffeomorph G.cutCarrier.model K.model
 variable (hOs : O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
 variable (hOt : O.target = ι ⁻¹' (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
 variable (hO : ∀ x, x ∈ O.source → ι (O x) = x)
-variable (D : K.Components) (H : ∀ j, CircleFibration K (D.piece j))
+variable (D : K.Components) (H : ∀ j, Geometrization.GraphPresentation.CircleFibration K (D.piece j))
 variable (hc : D.count = G.components.count)
 variable (hm : ∀ (j : Fin G.components.count) (x : K.Carrier),
   x ∈ D.piece (Fin.cast hc.symm j) ↔ ι x ∈ G.components.piece j)
@@ -245,7 +245,7 @@ variable (ρ : Quotient (G.fibreRetainedGluing φ h3 hI K ι hι.isEmbedding hra
 variable (hρ : ∀ x : K.Carrier,
   η (ρ (Quotient.mk'' x)) = G.reconstruction (G.pairing.quotientMap (ι x)))
 
-def relativeFibreExcisionRawPresentation : RawGraphPresentation L := by
+def relativeFibreExcisionRawPresentation : Geometrization.GraphPresentation.RawGraphPresentation L := by
   let P := G.fibreRetainedPairing φ h3 hI K ι hι.isEmbedding hrange hι.contMDiff hbij ho
     O hO hδ hδ1 hleft hright
   let V := G.fibreRetainedInteriorImage φ h3 hI K O L O_L
@@ -458,13 +458,13 @@ private theorem relativeFibreExcisionRawPresentation_externalPiece_new :
 
 end Presentation
 
-theorem exists_relativeRawFibreExcision {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
+theorem exists_relativeRawFibreExcision {W : CompactCarrier.{u}} (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
         (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
       (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
       (hI : φ.target ⊆ G.cutCarrier.interior)
-      (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : RawGraphPresentation L),
+      (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : Geometrization.GraphPresentation.RawGraphPresentation L),
       φ.target ⊆ G.components.piece i ∧
       L.kind = .withBoundary ∧
       (ConnectedSpace W.Carrier → ConnectedSpace L.Carrier) ∧
@@ -566,10 +566,10 @@ theorem solidTubeFill_mem_image {H M : Type*} [TopologicalSpace H]
   linarith
 
 theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    (G : RawGraphPresentation W) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞,
       {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧ φ.target ⊆ W.interior ∧
-      ∃ (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : RawGraphPresentation L)
+      ∃ (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : Geometrization.GraphPresentation.RawGraphPresentation L)
         (he : R.externalCount = G.externalCount + 1) (δ : ℝ) (hδ : 0 < δ)
         (O : PartialDiffeomorph W.model L.model W.Carrier L.Carrier ∞),
         δ ≤ 1 ∧ L.kind = .withBoundary ∧ ConnectedSpace L.Carrier ∧
@@ -637,7 +637,7 @@ theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpa
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components)
 
 private theorem spherePiece_cast_ne [ConnectedSpace W.Carrier] (h2 : DQ.count = 2) :
@@ -661,7 +661,7 @@ private theorem componentShellChart_target_subset_interior (t : Fin 2) :
   exact (Manifold.mem_interior_val_iff (I := X.Q.model) (x := y)).mp hval
 
 private theorem exists_sidePlacement (t : Fin 2)
-    (R : RawGraphPresentation
+    (R : Geometrization.GraphPresentation.RawGraphPresentation
       (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))))
     (v : PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : closedBall 0 2 ⊆ v.source) (hvI : v.target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -677,7 +677,7 @@ private theorem exists_sidePlacement (t : Fin 2)
       φ.target ⊆ X.Q.interior ∧
       φ.target ⊆ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm t)) ∧
       L.kind = .withBoundary ∧ ConnectedSpace L.Carrier ∧
-      Nonempty (RawGraphPresentation L) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation L) ∧
       IsSmoothEmbedding L.model X.Q.model ∞ η ∧
       (∀ x, Bijective (mfderiv L.model X.Q.model η x)) ∧
       range η = (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm t)) : Set X.Q.Carrier) \
@@ -752,9 +752,9 @@ private theorem exists_sidePlacement (t : Fin 2)
 end SphereCutCapped
 
 theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
-    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -774,7 +774,7 @@ theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Ca
       (∀ t, (φ t).target ⊆ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm t))) ∧
       Disjoint (φ 0 '' {p | ‖p.1.down‖ ≤ 1}) (φ 1 '' {p | ‖p.1.down‖ ≤ 1}) ∧
       (∀ t, (L t).kind = .withBoundary) ∧ (∀ t, ConnectedSpace (L t).Carrier) ∧
-      (∀ t, Nonempty (RawGraphPresentation (L t))) ∧
+      (∀ t, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (L t))) ∧
       (∀ t, IsSmoothEmbedding (L t).model X.Q.model ∞ (η t)) ∧
       (∀ t x, Bijective (mfderiv (L t).model X.Q.model (η t) x)) ∧
       (∀ t, range (η t) =

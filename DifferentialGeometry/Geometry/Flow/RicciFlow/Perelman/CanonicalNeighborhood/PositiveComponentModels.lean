@@ -59,31 +59,30 @@ noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def hasPositiveSecLowerBound (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) : Prop :=
+def hasPositiveSecLowerBound (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (U : Set M) : Prop :=
   ∃ c : ℝ, 0 < c ∧ SecLower g c U
 
 omit [SigmaCompactSpace M] in
 theorem hasPositiveSecLowerBound_iff_le_leastCurvatureOperatorEigenvalueAt
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (U : Set M) :
     hasPositiveSecLowerBound g U ↔ ∃ c : ℝ, 0 < c ∧ ∀ x ∈ U, c ≤
-      leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) g x
-        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) := by
+      leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x
+        (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) g x) := by
   constructor
   · rintro ⟨c, hc, h⟩
     exact ⟨c, hc, fun x hx =>
@@ -94,43 +93,43 @@ theorem hasPositiveSecLowerBound_iff_le_leastCurvatureOperatorEigenvalueAt
 theorem hasPositiveSecLowerBound_roundMetricSphereThree :
     hasPositiveSecLowerBound (M := Sphere 3)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ :=
-  ⟨1, one_pos, secLower_roundMetricSphereThree⟩
+  ⟨1, one_pos, Neck.secLower_roundMetricSphereThree⟩
 
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
-    (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
-    PositiveComponent (M := M) Set.univ :=
+    (e : Diffeomorph (𝓡 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D.Q M ∞) :
+    Neck.PositiveComponent (M := M) Set.univ :=
   Geometry.Neck.PositiveComponent.sphere
     ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph
       (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 theorem nonempty_positiveComponent_realProjectiveThree :
-    Nonempty (PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
-  ⟨positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
-    realProjectiveThreePresentation (Diffeomorph.refl ThreeSpaceModel RealProjectiveThreeSpace ∞)⟩
+    Nonempty (Neck.PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
+  ⟨Neck.positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
+    DifferentialGeometry.Topology.ThreeManifold.realProjectiveThreePresentation (Diffeomorph.refl DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel RealProjectiveThreeSpace ∞)⟩
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
-    Nonempty (PositiveComponent (M := M) Set.univ) :=
+    (P : SphericalSpaceFormQuotientModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
+    Nonempty (Neck.PositiveComponent (M := M) Set.univ) :=
   ⟨positiveComponentOfRoundSphereQuotient P.quotient P.equiv.symm⟩
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeSpaceModel) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)
-    (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)
+    (e : Diffeomorph (𝓡 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) M ∞)
     (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
-      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
-        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
+        (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
     Nonempty (CanonicalAlternative S D eps C x t Set.univ) :=
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
-    (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
+    (Neck.positiveComponentOfDiffeomorphSphereThree e) hQ hc h
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 end
@@ -140,18 +139,17 @@ end
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Algebra.Group
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
@@ -169,11 +167,11 @@ theorem finiteFundamentalGroupForcesTrivial_false :
 theorem exists_diffeomorph_sphereThree_of_subsingleton_deckGroup
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
-    (e : Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel D.Q M ∞) :
-    Nonempty (Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel (Sphere 3) M ∞) :=
+    (e : Diffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel D.Q M ∞) :
+    Nonempty (Diffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) M ∞) :=
   ⟨(RoundSphereQuotient.sphereDiffeomorphOfSubsingletonDeckGroup D).trans e⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 end

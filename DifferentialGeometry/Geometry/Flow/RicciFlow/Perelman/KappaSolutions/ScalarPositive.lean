@@ -14,10 +14,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 noncomputable section
 
 open _root_.Bundle Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -26,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance scalarPositiveTopology : TopologicalSpace F.M := F.topology
@@ -61,8 +60,8 @@ theorem ancientKappa_rmNormLeScalar (hdim : Module.finrank Real E = 3)
       algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionFamily.family] using hbound
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbound
 
 omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded (hdim : Module.finrank Real E = 3)
@@ -94,7 +93,7 @@ theorem ancientKappa_past_flat_of_scalar_eq_zero
     ∀ y : F.M, F.rmNormSq (I := I) s y = 0 := by
   let : NeZero (Module.finrank Real E) := by
     obtain ⟨r, _hr, y, hy⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric r) y (by decide : 0 < 4) (F.S.rm04 r y) hy⟩
   let : ConnectedSpace F.M := hF.connected
   let m : Real := (s + t) / 2

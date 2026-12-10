@@ -30,9 +30,9 @@ noncomputable section
 open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion lipschitzWith_rayExhaustion
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion lipschitzWith_rayExhaustion
   rayExhaustion_nonneg rayExhaustion_self)
 
 theorem lt_left_of_convexOn_Icc {ψ : ℝ → ℝ} {d : ℝ} (hψ : ConvexOn ℝ (Icc 0 d) ψ)
@@ -57,8 +57,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -188,7 +188,7 @@ theorem exists_unit_strict_outward_middle_layer
   change -infDist s (frontier C₀) < -infDist q (frontier C₀)
   linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section SoulStrictOutwardExistence
 
@@ -199,9 +199,9 @@ noncomputable section
 open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion rayExhaustion_self)
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion rayExhaustion_self)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -210,8 +210,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -257,7 +257,7 @@ theorem closedGeodesic_soul_isConnected_isCompact_charts
     inner_snd_geodesicFlow_eq_one g hr hnorm hunit,
     fun t₀ => isOpenEmbedding_restrict_proj_geodesicFlow g hr hnorm hℓ hunit hper hinj (t₀ - ℓ / 2)⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 

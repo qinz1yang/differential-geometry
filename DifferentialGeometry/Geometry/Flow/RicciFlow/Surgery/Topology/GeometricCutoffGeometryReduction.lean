@@ -13,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -22,18 +21,18 @@ universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-theorem retainedBoundary_iff_capRetained (b : E.transition.trace.tubes.Boundary) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.retainedBoundary_iff_capRetained (b : E.transition.trace.tubes.Boundary) :
     E.RetainedBoundary b ↔ E.transition.trace.capRetained b :=
   (E.transition.trace.capRetained_iff_coreBoundarySphere_mem_retainedCore b).symm
 
-theorem one_retained_side_iff_cap (α : E.transition.trace.tubes.Index) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.one_retained_side_iff_cap (α : E.transition.trace.tubes.Index) :
     (E.RetainedBoundary (α, true) ↔ ¬ E.RetainedBoundary (α, false)) ↔
       (E.transition.trace.capRetained (α, true) ↔
         E.transition.trace.capDiscarded (α, false)) := by
-  rw [retainedBoundary_iff_capRetained, retainedBoundary_iff_capRetained,
-    CutCapTopology.capDiscarded_iff_not_capRetained]
+  rw [EventData.MetricCutCapEvent.retainedBoundary_iff_capRetained, EventData.MetricCutCapEvent.retainedBoundary_iff_capRetained,
+    DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capDiscarded_iff_not_capRetained]
 
 end MetricCutCapEvent
 
@@ -43,7 +42,7 @@ theorem canonicalNominalRadius_pos {ι : Type*} {s : ι → ℝ} (hpos : ∀ a, 
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 theorem scale_const_of_scale_eq (α β : (H.event i).transition.trace.tubes.Index) :
@@ -56,21 +55,21 @@ theorem nominalRadius_eq_canonical (α : (H.event i).transition.trace.tubes.Inde
 
 end GeometricCutoffRecord
 
-theorem tube_eq_of_abs_snd_le_two {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem tube_eq_of_abs_snd_le_two {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (G : GeometricCutoffRecord H i parameters)
-    (α : (H.event i).transition.trace.tubes.Index) (z : neckBuffer (G.delta α))
+    (α : (H.event i).transition.trace.tubes.Index) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta α))
     (hz : |(z.1.2)| ≤ 2) :
-    ∃ w : TubeDomain, (H.event i).transition.trace.tubes.tube α w = ((G.neck α).chart z).1 := by
+    ∃ w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, (H.event i).transition.trace.tubes.tube α w = ((G.neck α).chart z).1 := by
   obtain ⟨hz1, hz2⟩ := abs_le.mp hz
   exact ⟨(z.1.1, ⟨z.1.2, hz1, hz2⟩),
     G.tube_eq α (z.1.1, ⟨z.1.2, hz1, hz2⟩) z.2⟩
 
-theorem pairwise_disjoint_chart_range_central {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem pairwise_disjoint_chart_range_central {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (G : GeometricCutoffRecord H i parameters)
     {α β : (H.event i).transition.trace.tubes.Index} (h : α ≠ β) :
-    Disjoint (Set.range fun z : {z : neckBuffer (G.delta α) | |(z.1.2)| ≤ 2} =>
+    Disjoint (Set.range fun z : {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta α) | |(z.1.2)| ≤ 2} =>
         (G.neck α).chart z)
-      (Set.range fun z : {z : neckBuffer (G.delta β) | |(z.1.2)| ≤ 2} =>
+      (Set.range fun z : {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta β) | |(z.1.2)| ≤ 2} =>
         (G.neck β).chart z) := by
   refine Set.disjoint_left.mpr fun p hp hq => ?_
   obtain ⟨z, rfl⟩ := hp
@@ -82,7 +81,7 @@ theorem pairwise_disjoint_chart_range_central {H : ObservedHistory.{u}} {i : Fin
 
 namespace GeometricCutoffGeometryFrontier
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem nonempty_geometricCutoffGeometryFrontier_iff_nonempty_reduction :
     Nonempty (GeometricCutoffGeometryFrontier H i parameters) ↔

@@ -206,7 +206,7 @@ theorem ambientNormalOrientation_eq_or_eq_neg_on_unit
     let _ : PreconnectedSpace SphereCylinderReturnDegree.S2 := Subtype.preconnectedSpace (isPreconnected_sphere hrank 0 1)
     exact isPreconnected_univ.prod isPreconnected_Icc
   have hsign :=
-    DifferentialGeometry.PartialDiffeomorph.tangentOrientationEquiv_eq_or_eq_neg_of_isPreconnected
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentOrientationEquiv_eq_or_eq_neg_of_isPreconnected
     c referenceCylinderOrientation o hconnected hc
   rcases hsign with h | h
   · exact Or.inl (fun z t ht => ambientNormalOrientation_eq_of_preserves c o (z,t) _

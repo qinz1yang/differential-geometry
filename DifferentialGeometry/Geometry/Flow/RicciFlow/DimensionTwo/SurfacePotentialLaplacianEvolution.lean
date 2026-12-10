@@ -12,7 +12,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (u : ℝ → C^∞⟮I, M; ℝ⟯)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
     (ut : C^∞⟮I, M; ℝ⟯) {t : ℝ} (ht : t ∈ Ioo 0 T)
@@ -34,9 +34,9 @@ theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
       (ΔG (S.metric t) ut x + S.scalar t x * ΔG (S.metric t) (u t) x) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : SigmaCompactSpace M := inferInstance
-  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
-  have hregN : (RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
-    (RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hregN : (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
+    (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
   have hg : ∀ y (a b : TangentSpace I y), HasDerivAt (fun r => (S.metric r).inner y a b)
       ((-2 : ℝ) * metricRicci (S.metric t) y (vec2 a b)) t := fun y a b =>
     metricDerivAt S hS ⟨t, hreg⟩ y a b

@@ -9,12 +9,11 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 
 noncomputable section
 
@@ -351,7 +350,7 @@ section DirectionalDeriv
 variable {Idx : Type*} [Fintype Idx]
 
 open DifferentialGeometry.Geometry.Operator (mvfderiv_mul)
-open DifferentialGeometry.Tensor.Coordinates (mvfderiv_finset_sum_real)
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility (mvfderiv_finset_sum_real)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_prod_real
@@ -535,69 +534,68 @@ end DirectionalDeriv
 
 section Leibniz
 
-open DifferentialGeometry.Tensor.Coordinates
 
 theorem inner0S_nabla {s : Nat}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
     mvfderiv (I := I)
         (fun y : M => inner0S (I := I) g y s (A y) (B y)) x (X x) =
       inner0S (I := I) g x s
-        (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x) +
+        (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x) +
         inner0S (I := I) g x s (A x)
-          (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) := by
+          (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) := by
   classical
-  set Idx : Type := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
+  set Idx : Type := DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E
     with hIdx
   set frame : Idx -> (y : M) -> TangentSpace I y :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x with hframe
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x with hframe
   set U : M -> Idx -> Idx -> Real :=
     fun y i j =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x i j (extChartAt I x y) with hU
   set cA : M -> (Fin s -> Idx) -> Real :=
     fun y I0 => A y (fun a => frame (I0 a) y) with hcAdef
   set cB : M -> (Fin s -> Idx) -> Real :=
     fun y J0 => B y (fun a => frame (J0 a) y) with hcBdef
-  have hx : x ∈ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x
+  have hx : x ∈ DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x :=
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
     simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
   have hUmdiff : ∀ i j : Idx,
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => U y i j) x := by
     intro i j
     simpa [U, Idx] using
-      DifferentialGeometry.Tensor.Coordinates.gInvComp_mdiffAt (I := I) g x i j
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvComp_mdiffAt (I := I) g x i j
   have hcAmdiff : ∀ I0 : Fin s -> Idx,
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => cA y I0) x := by
     intro I0
-    have h := DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+    have h := DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
       (I := I) (𝕜 := Real) A x I0
     exact h.mdifferentiableAt (by simp)
   have hcBmdiff : ∀ J0 : Fin s -> Idx,
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => cB y J0) x := by
     intro J0
-    have h := DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+    have h := DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
       (I := I) (𝕜 := Real) B x J0
     exact h.mdifferentiableAt (by simp)
   set Γ : Idx -> Idx -> Real :=
     fun p q =>
-      DifferentialGeometry.Tensor.Coordinates.christoffelAlongInFrame cov
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x)
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelAlongInFrame cov
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x)
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x)
         x (X x) p q with hΓ
   have hDU : ∀ p q : Idx,
       mvfderiv (I := I) (fun y => U y p q) x (X x) =
         - ((∑ c : Idx, Γ c p * U x c q) + (∑ c : Idx, Γ c q * U x p c)) := by
     intro p q
-    have hzero := DifferentialGeometry.Tensor.Coordinates.gInvCovZeroAt
+    have hzero := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvCovZeroAt
       (I := I) g cov X hmc x p q
-    unfold DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompAlongInFrame
+    unfold DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompAlongInFrame
       at hzero
     have hzero' :
         mvfderiv (I := I) (fun y => U y p q) x (X x) +
@@ -609,26 +607,26 @@ theorem inner0S_nabla {s : Nat}
       (fun y : M => inner0S (I := I) g y s (A y) (B y)) =ᶠ[𝓝 x]
         fun y : M => coordContract (U y) (cA y) (cB y) := by
     filter_upwards
-      [(DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x).mem_nhds hx]
+      [(DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet_open (I := I) x).mem_nhds hx]
       with y hy
     rw [inner0S_eq_coord (I := I) g y s
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hy)
-      (U y) (DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) g x hy)
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x hy)
+      (U y) (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvBasisAt (I := I) g x hy)
       (A y) (B y)]
     rw [← coordContract_eq_coordInner0S (I := I) (U y) (A y) (B y)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hy)]
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x hy)]
     refine congrArg₂ (fun f h => coordContract (U y) f h) ?_ ?_
     · funext I0
       simp only [tensor0SComponent, cA, frame]
       refine congrArg (fun w => A y w) ?_
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply]
     · funext J0
       simp only [tensor0SComponent, cB, frame]
       refine congrArg (fun w => B y w) ?_
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
-  rw [DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds (I := I) (x := x) (X x) hlocal]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply]
+  rw [DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) (x := x) (X x) hlocal]
   rw [mvfderiv_coordContract U cA cB (X x) hUmdiff hcAmdiff hcBmdiff]
   rw [show
       coordContractDt (U x) (fun i j => mvfderiv (I := I) (fun y => U y i j) x (X x))
@@ -645,136 +643,136 @@ theorem inner0S_nabla {s : Nat}
       mvfderiv (I := I) (fun y => cA y I0) x (X x) -
           christoffelCorrectionComp Γ (cA x) I0 =
         tensor0SComponent (I := I)
-          (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
+          (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
           (fun i => frame i x) I0 := by
     intro I0
-    have hnab := DifferentialGeometry.Tensor.Coordinates.nabla0S_coordFrame_slots_of_smooth
+    have hnab := DifferentialGeometry.Geometry.Coordinates.NablaComponents.nabla0S_coordFrame_slots_of_smooth
       (I := I) (𝕜 := Real) cov X A x I0
     have hDcA :
         mvfderiv (I := I) (fun y => cA y I0) x (X x) =
-          DifferentialGeometry.Tensor.Coordinates.coordDeriv0SAt (I := I)
+          DifferentialGeometry.Geometry.Coordinates.NablaComponents.coordDeriv0SAt (I := I)
             (fun y => X y) x (fun y => A y) I0 := by
       rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
       rfl
     have hRHS :
         tensor0SComponent (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
             (fun i => frame i x) I0 =
-          DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) I0 := by
-      rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply,
+          DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt (I := I)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) I0 := by
+      rw [DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt_apply,
         tensor0SComponent]
       refine congrArg
-        (fun w => (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) w) ?_
+        (fun w => (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) w) ?_
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
     rw [hRHS, hnab, hDcA]
     congr 1
     simp only [christoffelCorrectionComp, hΓ]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
-    rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply]
+    rw [DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt_apply]
     refine congrArg (fun w => (A x) w) ?_
     funext c
-    rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+    rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcompB : ∀ J0 : Fin s -> Idx,
       mvfderiv (I := I) (fun y => cB y J0) x (X x) -
           christoffelCorrectionComp Γ (cB x) J0 =
         tensor0SComponent (I := I)
-          (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
+          (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
           (fun i => frame i x) J0 := by
     intro J0
-    have hnab := DifferentialGeometry.Tensor.Coordinates.nabla0S_coordFrame_slots_of_smooth
+    have hnab := DifferentialGeometry.Geometry.Coordinates.NablaComponents.nabla0S_coordFrame_slots_of_smooth
       (I := I) (𝕜 := Real) cov X B x J0
     have hDcB :
         mvfderiv (I := I) (fun y => cB y J0) x (X x) =
-          DifferentialGeometry.Tensor.Coordinates.coordDeriv0SAt (I := I)
+          DifferentialGeometry.Geometry.Coordinates.NablaComponents.coordDeriv0SAt (I := I)
             (fun y => X y) x (fun y => B y) J0 := by
       rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
       rfl
     have hRHS :
         tensor0SComponent (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
             (fun i => frame i x) J0 =
-          DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) J0 := by
-      rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply,
+          DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt (I := I)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) J0 := by
+      rw [DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt_apply,
         tensor0SComponent]
       refine congrArg
-        (fun w => (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) w) ?_
+        (fun w => (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) w) ?_
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
     rw [hRHS, hnab, hDcB]
     congr 1
     simp only [christoffelCorrectionComp, hΓ]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
-    rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply]
+    rw [DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt_apply]
     refine congrArg (fun w => (B x) w) ?_
     funext c
-    rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
-  have hbasis : ∀ (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
-      (S : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x),
+    rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
+  have hbasis : ∀ (T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+      (S : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x),
       coordContract (U x)
           (fun I0 => tensor0SComponent (I := I) T (fun i => frame i x) I0)
           (fun J0 => tensor0SComponent (I := I) S (fun i => frame i x) J0) =
         inner0S (I := I) g x s T S := by
     intro T S
     rw [show (fun i => frame i x) =
-        ⇑(DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hx) from by
+        ⇑(DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x hx) from by
       funext i
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply]]
     rw [coordContract_eq_coordInner0S (I := I) (U x) T S
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hx)]
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x hx)]
     rw [← inner0S_eq_coord (I := I) g x s
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hx)
-      (U x) (DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) g x hx) T S]
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x hx)
+      (U x) (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvBasisAt (I := I) g x hx) T S]
   have hgroupA :
       coordContract (U x)
             (fun I0 => mvfderiv (I := I) (fun y => cA y I0) x (X x)) (cB x) -
           coordContract (U x) (christoffelCorrectionComp Γ (cA x)) (cB x) =
         inner0S (I := I) g x s
-          (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x) := by
+          (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x) := by
     rw [← coordContract_sub_left]
     rw [show
         (fun I0 => mvfderiv (I := I) (fun y => cA y I0) x (X x) -
             christoffelCorrectionComp Γ (cA x) I0) =
           fun I0 => tensor0SComponent (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
             (fun i => frame i x) I0 from funext hcompA]
     rw [show (cB x) =
         fun J0 => tensor0SComponent (I := I) (B x) (fun i => frame i x) J0 from rfl]
-    exact hbasis (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x)
+    exact hbasis (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x)
   have hgroupB :
       coordContract (U x) (cA x)
             (fun J0 => mvfderiv (I := I) (fun y => cB y J0) x (X x)) -
           coordContract (U x) (cA x) (christoffelCorrectionComp Γ (cB x)) =
         inner0S (I := I) g x s (A x)
-          (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) := by
+          (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) := by
     rw [← coordContract_sub_right]
     rw [show
         (fun J0 => mvfderiv (I := I) (fun y => cB y J0) x (X x) -
             christoffelCorrectionComp Γ (cB x) J0) =
           fun J0 => tensor0SComponent (I := I)
-            (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
+            (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
             (fun i => frame i x) J0 from funext hcompB]
     rw [show (cA x) =
         fun I0 => tensor0SComponent (I := I) (A x) (fun i => frame i x) I0 from rfl]
-    exact hbasis (A x) (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
+    exact hbasis (A x) (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
   linarith [hgroupA, hgroupB]
 
 theorem normSq0S_nabla {s : Nat}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
     mvfderiv (I := I)
         (fun y : M => normSq0S (I := I) g y s (T y)) x (X x) =
       2 * inner0S (I := I) g x s
-        (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X T x) (T x) := by
+        (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X T x) (T x) := by
   have hL := inner0S_nabla (I := I) cov g hmc T T X x
   have hnorm :
       (fun y : M => normSq0S (I := I) g y s (T y)) =
@@ -782,12 +780,12 @@ theorem normSq0S_nabla {s : Nat}
     funext y; rw [normSq0S_eq_inner]
   rw [hnorm, hL]
   rw [inner0S_symm (I := I) g x (T x)
-    (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X T x)]
+    (Connection.TensorNabla.nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X T x)]
   ring
 
 end Leibniz
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric

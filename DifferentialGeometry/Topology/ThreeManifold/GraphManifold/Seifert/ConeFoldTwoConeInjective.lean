@@ -13,9 +13,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -433,6 +433,6 @@ theorem foldE₂_mem_target {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ : σ
 
 end Inj
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

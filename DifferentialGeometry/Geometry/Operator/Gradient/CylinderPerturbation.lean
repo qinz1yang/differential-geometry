@@ -10,10 +10,10 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Gradient
+namespace DifferentialGeometry.Geometry.Operator.Gradient
 
 theorem gradFun_height_close_to_axis
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -89,10 +89,10 @@ theorem sqrt_inner_sub_gradFun_restricted_height_le
     rw [show v - a = -(a - v) by abel]
     simp only [map_neg, neg_apply, neg_neg]
   have hmodel : Real.sqrt (g₀.inner x (w - a) (w - a)) ≤ r + 2 * ε := by
-    have ht := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le g₀ x (w - v) (v - a)
+    have ht := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le g₀ x (w - v) (v - a)
     rw [sub_add_sub_cancel, hneg] at ht
     exact ht.trans (add_le_add hw ha)
   exact (sqrt_inner_comparison_of_metric_difference g g₀ x ε (by linarith) hsmall (w - a)).2.trans
     (mul_le_mul_of_nonneg_left hmodel (Real.sqrt_nonneg _))
 
-end DifferentialGeometry.Geometry.Gradient
+end DifferentialGeometry.Geometry.Operator.Gradient

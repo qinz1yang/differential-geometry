@@ -12,9 +12,9 @@ open scoped ContDiff
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -62,13 +62,13 @@ theorem metricRm04_gram_le_of_curvatureOp_eq_smul
       _ = (25 / 16 : ℝ) * (A * B) := by ring
       _ ≤ 2 * (A * B) := mul_le_mul_of_nonneg_right (by norm_num) hAB
   have hRm : metricRm04StandardAt G x u v v u = κ * (A * B) := by
-    rw [metricRm04StandardAt_eq_inner_riemannOp]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
     rw [hr, map_smul, smul_eq_mul]
     dsimp only [A, B]
     ring
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith only [hε]) hsmall u v v u
-  rw [hRm, hr, Geometry.Riemannian.sqrt_inner_smul,
+  rw [hRm, hr, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul,
     abs_of_nonneg (mul_nonneg (by linarith only [hκ] : 0 ≤ κ) hB)] at herr
   change |metricRm04StandardAt g x u v v u - κ * (A * B)| ≤
     ε * (360 * Real.sqrt A * Real.sqrt B * Real.sqrt B + κ * B * Real.sqrt A) * Real.sqrt A at herr

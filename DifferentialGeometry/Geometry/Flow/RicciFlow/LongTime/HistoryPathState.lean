@@ -12,15 +12,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure PathState (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
+structure PathState (H : EventData.ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     (x : (H.stageAt t).Carrier) (B r : ℝ) (j : Fin (H.eventCount + 1)) where
@@ -35,7 +34,7 @@ structure PathState (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (h
   metric : ∀ v ∈ Ico (H.time j) top, H.stageMetric j v = slab.flow.metric v
   trace : BackwardPointTrace H j (H.activeStage t) upper x
   curve : ℝ → slab.terminalRegularOpen
-  smooth : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 curve
+  smooth : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 curve
   clip : ∀ z, curve z = curve (projIcc (0 : ℝ) 1 zero_le_one z)
   center : (curve 0).val = Y.point j lower upper
   endpoint : (curve 1).val = trace.point j le_rfl upper
@@ -55,7 +54,7 @@ structure PathState (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (h
         (trace.crossing i hf hl).mem_terminalRegularRegion (H.event i)⟩
     normSq0S (H.event i).terminal.metric q 4 (metricRm04At (H.event i).terminal.metric q) ≤ B ^ 2
 
-variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+variable {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {y : (H.stageAt t).Carrier}
   {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
   {x : (H.stageAt t).Carrier} {B r : ℝ}

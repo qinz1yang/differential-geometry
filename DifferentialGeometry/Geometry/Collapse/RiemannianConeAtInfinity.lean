@@ -36,9 +36,8 @@ noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,8 +47,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_cone_at_infinity_package_of_sectional_nonneg {M : Type u} [mM : MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
@@ -63,11 +62,11 @@ theorem exists_cone_at_infinity_package_of_sectional_nonneg {M : Type u} [mM : M
         ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
       fourPointComparison 0 (univ : Set C) ∧ dimH (univ : Set C) ≤ dimH (univ : Set M) ∧
       ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-        Nonempty (@KleinerLottApprox M C (mM.rescale R⁻¹ (inv_pos.mpr hR)) mC p o ε) := by
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox M C (mM.rescale R⁻¹ (inv_pos.mpr hR)) mC p o ε) := by
   have := properSpace_of_riemannianEDistOf_eq g hmetric
-  exact exists_cone_at_infinity_package_of_fourPointComparison_zero
+  exact Approximation.exists_cone_at_infinity_package_of_fourPointComparison_zero
     (fourPointComparison_zero_univ_of_sectional_nonneg g hmetric hsec)
-    (segments_of_riemannianEDistOf_eq g hmetric) p
+    (HopfRinow.segments_of_riemannianEDistOf_eq g hmetric) p
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -77,14 +76,13 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -93,7 +91,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem model_clauses_of_sectional_nonneg {N : Type*} [MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
-    (gN : SmoothRiemannianMetric I N) (hgN : IsMetricNorm (I := I) gN)
+    (gN : SmoothRiemannianMetric I N) (hgN : TensorInner.Tangent.IsMetricNorm (I := I) gN)
     (hsec : ∀ x, SectionalBoundedBelowAt gN x 0) :
     ProperSpace N ∧ fourPointComparison 0 (univ : Set N) ∧
       ∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
@@ -104,6 +102,6 @@ theorem model_clauses_of_sectional_nonneg {N : Type*} [MetricSpace N] [ChartedSp
     exact edist_dist a b
   exact ⟨properSpace_of_riemannianEDistOf_eq gN hmetric,
     fourPointComparison_zero_univ_of_sectional_nonneg gN hmetric hsec,
-    segments_of_riemannianEDistOf_eq gN hmetric⟩
+    HopfRinow.segments_of_riemannianEDistOf_eq gN hmetric⟩
 
 end DifferentialGeometry.Geometry.Collapse

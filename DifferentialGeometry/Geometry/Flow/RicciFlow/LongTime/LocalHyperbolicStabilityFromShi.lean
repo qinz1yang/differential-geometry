@@ -12,18 +12,18 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.Bounds
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set TopologicalSpace
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hShi : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
       ∃ KShi : ℝ, 0 ≤ KShi ∧ ∀ δ' η₀ : ℝ, 0 < δ' → δ' ≤ 1 → 0 < η₀ → η₀ ≤ 1 / 2 →
       ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -31,11 +31,11 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+        (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ballU H R)),
           IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+              (fun p : ℝ × ballU H R => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
                 (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
@@ -90,7 +90,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ∀ V : TangentSpace ThreeModel
+                ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                       (φ p)),
@@ -185,7 +185,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
   rw [ckErr_gStage (F.tower.history n).toHistory first last ordered a b stages H g0 hr r.2 φ W hφ _ j p (hball hp)] at this
   exact this
 
-theorem eventually_seed_trace_edist_le_add_drift {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} :
+theorem eventually_seed_trace_edist_le_add_drift {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
         ∃ δ' T η₀ : ℝ, 0 < δ' ∧ 0 < T ∧ 0 < η₀ ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
           (U : TopologicalSpace.Opens H.Carrier)
@@ -220,7 +220,7 @@ theorem eventually_seed_trace_edist_le_add_drift {P : OrientedThreeStage.{u}} {g
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ∀ V : TangentSpace ThreeModel
+                ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                       (φ p)),

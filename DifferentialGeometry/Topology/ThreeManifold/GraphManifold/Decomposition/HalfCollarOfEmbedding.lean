@@ -58,10 +58,9 @@ noncomputable section
 open Set Function Filter Topology
 open scoped Manifold ContDiff
 open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Ehresmann
 
-namespace DifferentialGeometry.Topology.HalfCollar
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
 
@@ -218,4 +217,4 @@ theorem halfCollar_of_boundary_embedding (W : CompactCarrier.{u})
   halfCollar_of_boundary_embedding_general (J := W.model) (by simp [Module.finrank_prod])
     (CarrierModel.range_model W.kind) Φ hΦ h0
 
-end DifferentialGeometry.Topology.HalfCollar
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

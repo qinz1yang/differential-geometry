@@ -13,11 +13,11 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

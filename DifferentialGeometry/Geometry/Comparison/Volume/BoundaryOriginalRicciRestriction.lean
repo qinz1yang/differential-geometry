@@ -12,10 +12,10 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -145,11 +145,11 @@ theorem boundaryOriginal_metricRicciAt_eq_restricted_ricciTensor
     _ = ricciTensor (g.restrictOpen (I := I) U) x v w :=
       metricRicciAt_apply_eq_ricciTensor (g.restrictOpen (I := I) U) x v w
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -183,6 +183,6 @@ theorem boundaryOriginal_metricRicciLower_restrictOpen
   rw [← hinner] at h
   exact h
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

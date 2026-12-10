@@ -13,9 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -95,9 +93,9 @@ theorem metricRmNormSq_prod_real
     (hproduct : ∀ (y : M) (s : ℝ) (v w : TangentSpace I y) (a c : ℝ),
       gP.inner (y, s) (v, a) (w, c) = h.inner y v w + a * c)
     (y : M) (s : ℝ) :
-    normSq0S (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s) 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s) 4
         (metricRm04At (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s)) =
-      normSq0S (I := I) h y 4 (metricRm04At (I := I) h y) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h y 4 (metricRm04At (I := I) h y) := by
   classical
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) h y
   let Idx := Fin (Module.finrank ℝ (TangentSpace I y))
@@ -109,10 +107,10 @@ theorem metricRmNormSq_prod_real
   rw [normSq0S_identity_eq_sum_sq (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s) 4 bP hinvP,
     normSq0S_identity_eq_sum_sq (I := I) h y 4 b hinv]
   have hcomp (slots : Fin 4 → Idx ⊕ Unit) :
-      component0S (I := I.prod 𝓘(ℝ, ℝ)) bP
+      TensorField.Coordinates.component0S (I := I.prod 𝓘(ℝ, ℝ)) bP
           (metricRm04At (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s)) slots =
         metricRm04At (I := I) h y (fun a => (bP (slots a)).1) := by
-    rw [component0S_apply]
+    rw [TensorField.Coordinates.component0S_apply]
     exact surfaceProduct_curvature_fst h gP hproduct y s (fun a => bP (slots a))
   let e : (Fin 4 → Idx) → (Fin 4 → Idx ⊕ Unit) :=
     fun slots a => Sum.inl (slots a)
@@ -144,7 +142,7 @@ theorem metricRmNormSq_prod_real
         (surfaceProduct_basis_inr b s u)
     rw [hz, zero_pow (by decide : 2 ≠ 0)]
   · intro slots
-    rw [hcomp, component0S_apply]
+    rw [hcomp, TensorField.Coordinates.component0S_apply]
     simp only [e, bP, surfaceProduct_basis_inl]
 
 theorem metricAlgebraicCurvatureTensorAt_prod_real_mem_operatorCone_iff

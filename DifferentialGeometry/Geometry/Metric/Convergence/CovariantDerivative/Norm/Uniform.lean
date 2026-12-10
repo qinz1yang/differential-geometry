@@ -13,10 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.TensorField
 
 section Calculus
 
@@ -28,7 +26,7 @@ private theorem mapCInf_sub_on_open {V : Set E} (hV : IsOpen V)
     (hfc : ∀ n, ContDiffOn ℝ ∞ (f n) V) (hf₀c : ContDiffOn ℝ ∞ f₀ V)
     (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
     MapCInfConvergenceOnCompacts V (fun n y => f n y - g n y) (fun y => f₀ y - g₀ y) :=
-  DifferentialGeometry.Analysis.MapCInfConvergenceOnCompacts.sub_on_open hV hf hg hfc hf₀c hgc hg₀c
+  DifferentialGeometry.Analysis.Calculus.MapConvergence.sub_on_open hV hf hg hfc hf₀c hgc hg₀c
 
 end Calculus
 
@@ -39,11 +37,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem weighted_error_covariant_norm_tendsto
     (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
+    (A B : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
     {V : Set E} (hV : IsOpen V) (hVt : V ⊆ (extChartAt I p).target)
     {J L : Set ℝ}
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
+      (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
     (hA : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
       (fun z : ℝ × E => A z.1 ((extChartAt I p).symm z.2)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (J ×ˢ V))
@@ -60,27 +58,27 @@ theorem weighted_error_covariant_norm_tendsto
     {K : Set E} (hK : IsCompact K) (hKV : K ⊆ V)
     (z : ℕ → E) (hzK : ∀ n, z n ∈ K) {z₀ : E} (hz₀ : z₀ ∈ K)
     (hz : Tendsto z atTop (𝓝 z₀)) (a : ℕ) :
-    Tendsto (fun n => tensor02CovDerivNormWith (I := I) a
+    Tendsto (fun n => Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a
       (alpha n • A (tau n) - beta n • B (upsilon n))
       (scaleMetric (c n) (hc n) (g (upsilon n)))
       (scaleMetric (c n) (hc n) (g (upsilon n))) ((extChartAt I p).symm (z n)))
-      atTop (𝓝 (tensor02CovDerivNormWith (I := I) a
+      atTop (𝓝 (Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a
         (alpha₀ • A t - beta₀ • B u)
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) ((extChartAt I p).symm z₀))) := by
-  apply tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
+  apply Convergence.CovariantDerivative.Norm.tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
     (fun n => scaleMetric (c n) (hc n) (g (upsilon n))) (scaleMetric c₀ hc₀ (g u))
     (fun n => alpha n • A (tau n) - beta n • B (upsilon n))
     (alpha₀ • A t - beta₀ • B u) p hV hVt ?_ ?_ hK hKV z hzK hz₀ hz a
   · intro i j
     convert mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-      (G := fun s y => chartGramOnE (I := I) (g s) p i j y)
+      (G := fun s y => Coordinates.chartGramOnE (I := I) (g s) p i j y)
       hV (hgram i j) upsilon hupsilon hu hulim c hclim using 1
     · funext n y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
+      simp [Coordinates.chartGramOnE,
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
     · funext y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
+      simp [Coordinates.chartGramOnE,
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
   · intro slots
     let f (s : ℝ) (y : E) := A s ((extChartAt I p).symm y)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))

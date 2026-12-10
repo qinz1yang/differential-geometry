@@ -11,9 +11,9 @@ section
 
 open Function
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Analysis.FiniteDimensional
 
-namespace ContinuousLinearMap
+
 
 theorem bijective_of_injective
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -21,6 +21,6 @@ theorem bijective_of_injective
   have h : Injective f.toLinearMap := hf
   exact ⟨hf, LinearMap.injective_iff_surjective.mp h⟩
 
-end ContinuousLinearMap
 
-end DifferentialGeometry.Analysis
+
+end DifferentialGeometry.Analysis.FiniteDimensional

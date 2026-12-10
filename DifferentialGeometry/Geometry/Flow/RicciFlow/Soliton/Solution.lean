@@ -15,11 +15,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Soliton
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -172,7 +171,7 @@ private theorem canonical_metric_frame_contMDiffOn
   refine (hscale.mul hscalar).congr ?_
   intro q hq
   rw [canonicalMetricFamily_eq (I := I) g f sigma hcomplete hsol hq.1,
-    canonicalMetric, Diffeomorph.pullbackMetric_inner, scaleMetric_inner]
+    canonicalMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, scaleMetric_inner]
   rfl
 
 private theorem canonical_metric_chartGram_contMDiffOn
@@ -181,7 +180,7 @@ private theorem canonical_metric_chartGram_contMDiffOn
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (x : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-      (fun q : Real × M => chartGramMatrix (I := I)
+      (fun q : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
         (canonicalMetricFamily (I := I) g f sigma hcomplete hsol q.1) x q.2 i j)
       (canonicalTimeDomain sigma ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
   exact canonical_metric_frame_contMDiffOn (I := I) g f sigma hcomplete hsol
@@ -213,8 +212,8 @@ private theorem canonical_metricFamilySmoothOn
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma) :
-    MetricFamilySmoothOn (I := I) D
+    (D : Analysis.TimeInterval.RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma) :
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D
       (canonicalMetricFamily (I := I) g f sigma hcomplete hsol) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x v w
@@ -223,7 +222,7 @@ private theorem canonical_metricFamilySmoothOn
   · intro x v w
     have h := canonical_metric_coeff_contDiffOn (I := I) g f sigma hcomplete hsol x v w
     exact h.continuousOn.mono hD
-  · apply metricTensorCont_of_chartGram
+  · apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram
     intro x i j
     have h := (canonical_metric_chartGram_contMDiffOn
       (I := I) g f sigma hcomplete hsol x i j).continuousOn
@@ -243,7 +242,7 @@ def canonicalSolutionOn
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-  : SolutionFamily (I := I) (M := M) :=
+  : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   { metric := canonicalMetricFamily (I := I) g f sigma hcomplete hsol }
 
 @[simp] theorem canonicalSolutionOn_metric
@@ -265,7 +264,7 @@ theorem canonicalSolutionOn_complete
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma)
+    (D : Analysis.TimeInterval.RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma)
     {t : Real} (ht : t ∈ D.carrier) :
     RiemannianMetricComplete (I := I)
       ((canonicalSolutionOn (I := I) g f sigma hcomplete hsol).metric t) :=
@@ -275,7 +274,7 @@ theorem canonicalSolutionOn_isSolutionOn
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma) :
+    (D : Analysis.TimeInterval.RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma) :
     IsSolutionOn (I := I)
       (canonicalSolutionOn (I := I) g f sigma hcomplete hsol) D := by
   let G := canonicalMetricFamily (I := I) g f sigma hcomplete hsol

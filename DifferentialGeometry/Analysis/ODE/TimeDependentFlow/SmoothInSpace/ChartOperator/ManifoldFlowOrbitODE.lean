@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Function Bundle Filter
 open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 
 section InnerCLMBridge
 
@@ -418,7 +417,7 @@ theorem hQinner_of_flat_value_and_corrections
               (chartESectionRepr (I := I) α (X : ∀ y : M, TangentSpace I y) α) w :=
     chartLeviCivitaInnerCLM_basepoint_eq_rawFderiv_add_corrections (I := I) g α
       (X : ∀ y : M, TangentSpace I y) w hRdiff hCdiff
-  rw [RicciFlow.Pullback.trivToE_self_apply (I := I) α w] at hdecomp
+  rw [DifferentialGeometry.Geometry.Metric.LieDerivative.trivToE_self_apply (I := I) α w] at hdecomp
   rw [hcov, hdecomp, map_add, map_add, neg_add, neg_add]
   abel
 

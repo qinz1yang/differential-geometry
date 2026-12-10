@@ -11,20 +11,20 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LoopCycle
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance connectedLoopSource :
-    ConnectedSpace (NoCuts.carrier standardThreeSphereLift.{0}).Carrier := inferInstance
+    ConnectedSpace (Geometrization.carrier standardThreeSphereLift.{0}).Carrier := inferInstance
 
 theorem vertex_ne_closedZero (k : Fin loopCertificate.vertexCount)
-    (C : ClosedZeroPiece (NoCuts.carrier standardThreeSphereLift.{0})) :
+    (C : ClosedZeroPiece (Geometrization.carrier standardThreeSphereLift.{0})) :
     loopCertificate.vertex k ≠ .closedZero C := by
   change Fin 2 at k
   fin_cases k <;> intro h <;> cases h
 
 theorem not_slimOverCircle :
     ¬ ∃ (k : Fin loopCertificate.vertexCount)
-      (P : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}))
+      (P : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}))
       (p : P.Piece → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
       (hs : ∀ q, Surjective (mfderiv (𝓡∂ 3) (𝓡 1) p q))
       (fib : SlimFibre P p) (hc : (𝓡∂ 3).boundary P.Piece = ∅),
@@ -70,4 +70,4 @@ theorem exists_positive_cyclePartition_solidTorus :
   obtain ⟨_hu, hi, hr⟩ := P.toBallHandleCycle_spec loopCertificate_rimProduct j
   exact exists_solidTorus_of_ballHandleCycle_of_rimProduct (P.toBallHandleCycle j) hr hi
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LoopCycle
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -8,11 +8,10 @@ public section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -34,8 +33,8 @@ theorem covDerivAlong_velocity_norm_le_of_reference_geodesic
       (mfderiv 𝓘(ℝ, ℝ) I beta t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I beta t (1 : ℝ))) ≤ V) :
     Real.sqrt (h.inner (beta t)
-      (covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)
-      (covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)) ≤
+      (CovariantDerivativeAlong.covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)
+      (CovariantDerivativeAlong.covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)) ≤
       Real.sqrt Λ * (A * V ^ 2) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hbetaC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 beta t :=
@@ -43,13 +42,13 @@ theorem covDerivAlong_velocity_norm_le_of_reference_geodesic
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
   have hbetaMD : MDifferentiableAt 𝓘(ℝ, ℝ) I beta t :=
     hbetaC2.mdifferentiableAt (by norm_num)
-  have hacc : covDerivAlong g beta
+  have hacc : CovariantDerivativeAlong.covDerivAlong g beta
       (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t = 0 :=
     covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g beta t hbetaC2
       (IsGeodesicAt.hasGeodesicEquationAt (I := I) g hbeta)
   have hzero : Real.sqrt (g.inner (beta t)
-      (covDerivAlong g beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)
-      (covDerivAlong g beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)) ≤ 0 := by
+      (CovariantDerivativeAlong.covDerivAlong g beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)
+      (CovariantDerivativeAlong.covDerivAlong g beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)) ≤ 0 := by
     rw [hacc]
     simp
   have hnorm := covDerivAlong_norm_le_of_connection_bound g h beta
@@ -73,15 +72,15 @@ theorem abs_covDerivAlong_velocity_pairing_div_le_of_reference_geodesic
       (mfderiv 𝓘(ℝ, ℝ) I beta t (1 : ℝ))) ≤ V)
     (w : TangentSpace I (beta t)) (hw : Real.sqrt (h.inner (beta t) w w) ≤ U) :
     |h.inner (beta t)
-      (covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t) w / (2 * b)| ≤
+      (CovariantDerivativeAlong.covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t) w / (2 * b)| ≤
       (Real.sqrt Λ * (A * V ^ 2) * U) / (2 * b) := by
   have hacc := covDerivAlong_velocity_norm_le_of_reference_geodesic
     g h beta t hbeta hΛ hA hmetric hconnection hvelocity
   have hpair := DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-    h (beta t) (covDerivAlong h beta
+    h (beta t) (CovariantDerivativeAlong.covDerivAlong h beta
       (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t) w
   rw [abs_div, abs_of_pos (mul_pos (by norm_num) hb)]
   apply div_le_div_of_nonneg_right _ (mul_pos (by norm_num) hb).le
   exact hpair.trans (mul_le_mul hacc hw (Real.sqrt_nonneg _) (by positivity))
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative

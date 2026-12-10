@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -12,7 +11,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Set
 open scoped Manifold ContDiff
 
@@ -24,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [ConnectedSpace M]
 
 theorem surfaceFlow_shi_iterCov_bound (hdim : Module.finrank ℝ E = 2) {T : ℝ} {hT : 0 < T}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∀ t₀ ∈ Ioo 0 T, ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
       normSq0S (S.metric t) x (4 + q)
@@ -40,7 +39,7 @@ theorem surfaceFlow_shi_iterCov_bound (hdim : Module.finrank ℝ E = 2) {T : ℝ
   have hN : normSq0S (S.metric t) x (4 + q)
       (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) =
       nablaKRm04NormSqIntrinsic S q t x := by
-    rw [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
+    rw [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
     rfl
   rw [hN]
   have hpos : 0 < (2 * (Tst - t)) ^ (q + 2) := by positivity

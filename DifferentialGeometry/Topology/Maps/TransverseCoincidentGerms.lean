@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory Metric DifferentialGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Topology
@@ -38,8 +38,8 @@ theorem transverse_pair_segment
     morrey_transverse_paired_halfdisk_flux hu hdim ha hb hab heq hia hib htrans
   exact ⟨r, ψ₁, ψ₂, hr, h1, h2, hdisj, hseg⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem morrey_area_not_lt_of_eqOn_sphere
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

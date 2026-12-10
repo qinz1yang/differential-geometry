@@ -15,14 +15,15 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M Qb β : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (H.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (hR : 0 < R)
     (hL0 : 0 ≤ L)
@@ -41,7 +42,7 @@ theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     (hβ : 0 < β) (hstep : 2 * Ctime' * Qb * β ≤ 1) (hQb : max (max M Cg) 1 ≤ Qb)
     (haS : aSeed ≤ a) (haσ : a ≤ σ) (haL : (σ : ℝ) - L ^ 2 / R ≤ a)
     {z : (H.stageAt σ).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
     (hgrid : ∀ (j : ℕ) (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwσ : w ≤ σ),
       (w : ℝ) = σ - j * β / R →
       metricScalarAt (H.stageMetric (H.activeStage w) w)
@@ -87,16 +88,16 @@ theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
 theorem hstopE_body_deep :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
-    (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
+    (KH : Surgery.Topology.RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (_ : 0 ≤ a₀)
     (_ : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (H.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (_ : 0 < R)
     (_ : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -119,13 +120,13 @@ theorem hstopE_body_deep :
     (_ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (_ : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / 2 / Real.sqrt R)
     (_ : ρb / Real.sqrt R + 8 / ℓ * (T / R) < L / 2 / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (aSeed : ℝ))
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (aSeed : ℝ))
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
     (_ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (_ : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (_ : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
     (_ : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b, (aSeed : ℝ) < H.time e.succ →
       2 * max (3 / r ^ 2) (2 * (Qb * R)) < ((records e he).static b).neck.scale)
@@ -145,7 +146,7 @@ theorem hstopE_body_deep :
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
           z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
-      ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
+      ∀ (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (j : ℕ), 1 ≤ j → ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ tt),
         (w : ℝ) = t - j * β / R →
         metricScalarAt (H.stageMetric (H.activeStage w) w)
@@ -158,7 +159,7 @@ theorem hstopE_body_deep :
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
           z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
-      ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
+      ∀ (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ tt),
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (seedTrace.point (H.activeStage v) (H.activeStage_mono (haS'.trans hav))
@@ -168,7 +169,7 @@ theorem hstopE_body_deep :
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.Dist.exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ ρb β hC2 KH H hKH Tn aSeed σ haT pT r hsmall hclock
     seedTrace
@@ -176,7 +177,7 @@ theorem hstopE_body_deep :
     hnum q T₀ hT₀ records hOld hcan hDm hacc hm hscale hfin i hσi p' q' hyq hcross hball hgrid
   have hnc : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
-      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
+      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
         w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
     intro e he w hw
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
@@ -185,10 +186,10 @@ theorem hstopE_body_deep :
   have hprot : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
       ∀ b, w ∉ ((records e he).static b).window ''
-        {x : standardCapWindow q.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} := by
+        {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
     intro e he w hw b hmem
     obtain ⟨x, hx, hzx⟩ := hmem
-    have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
+    have hx' : ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 := hx
     exact hnc e he w hw ⟨b, x, hzx.symm, lt_of_le_of_lt hx' hDm⟩
   have hσact : H.activeStage σ = i.succ := by
     refine le_antisymm ?_ (H.le_activeStage σ i.succ (le_of_eq hσi.symm))
@@ -342,4 +343,4 @@ theorem hstopE_body_deep :
     div_le_div_of_nonneg_right (by linarith only [hL]) hsR.le
   exact hres.le.trans ((add_le_add hdy (ENNReal.ofReal_le_ofReal hq)).trans (le_of_eq (hsum _)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

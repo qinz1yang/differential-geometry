@@ -284,7 +284,7 @@ private theorem unitChartOrientation_eq (h2 : finrank ℝ EB = 2) (h1 : finrank 
     (zeroAmbientOrientation o z.val.val.proj)
   exact hb.symm.trans hm.symm
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 private theorem unitChartOrientation_locallyConstant
     (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
@@ -305,7 +305,7 @@ private theorem unitTangentCoverMap_chart (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) (c : B)
     (z : unitChartDomain (EB := EB) (F := F) (V := V) c) :
-    let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+    let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
     (Z.localTriv (achart EB c) (unitTangentCoverMap (EB := EB) h2 h1 o z.val)).2 =
       Orientation.map (Fin 2)
         (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.val.proj z.property.1).toLinearEquiv
@@ -329,7 +329,7 @@ theorem unitTangentCoverMap_continuous (h2 : finrank ℝ EB = 2) (h1 : finrank �
   let U := unitChartDomain (EB := EB) (F := F) (V := V) c
   have hx : x ∈ U := ⟨mem_chart_source EB c, mem_baseSet_trivializationAt F V c,
     mem_chart_source (ModelProd EB F) (zeroSection F V c)⟩
-  let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+  let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
   let t := Z.localTriv (achart EB c)
   have htx : unitTangentCoverMap (EB := EB) h2 h1 o x ∈ t.source := mem_chart_source EB c
   apply (t.tendsto_nhds_iff htx).mpr

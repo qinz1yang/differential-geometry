@@ -51,9 +51,8 @@ import all Mathlib.Topology.Metrizable.Basic
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Geometry.Operator
+open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace BigOperators
@@ -80,7 +79,7 @@ theorem ricciTensor_restricted_roundCylinder_eq_metric_sub_height
     rw [show Module.finrank ℝ E = 2 + 1 from Fact.out]
     norm_num)
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen RoundCylinderOperatorPerturbation.ModelWithCorners U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen RoundCylinderOperatorPerturbation.ModelWithCorners U.isOpen)
   rw [ricciTensor_restrictOpen, ricciTensor_roundCylinder,
     mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
     SmoothRiemannianMetric.restrictOpen_inner, height_derivative, height_derivative]
@@ -118,14 +117,14 @@ theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
   have hn : h.inner x N N = ‖c‖ ^ 2 := bivectorNormalAt_inner_self h x B hB c
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hg0 : 0 ≤ g.inner x N N := metric_inner_self_nonneg g x N
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       intro y hy
       have hyx : y = x := Set.mem_singleton_iff.mp hy
       subst y
       exact (hsmall 0 (by norm_num)).trans hε)
   have hg : g.inner x N N ≤ 2 * ‖c‖ ^ 2 := by
-    simpa only [hn] using ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
+    simpa only [hn] using ((Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
   have hεg : ε * g.inner x N N ≤ 2 * ε * ‖c‖ ^ 2 := by
     calc
       ε * g.inner x N N ≤ ε * (2 * ‖c‖ ^ 2) := mul_le_mul_of_nonneg_left hg hε0

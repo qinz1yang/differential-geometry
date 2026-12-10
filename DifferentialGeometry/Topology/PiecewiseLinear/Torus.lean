@@ -59,7 +59,7 @@ private theorem fundamentalGroup_map_slice_bijective
       exact ⟨p.1, by simp only [f, ← ht]⟩
   let eT := hf.toHomeomorph.trans (Homeomorph.setCongr hrange)
   let e := (φ.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex M (convex_Icc (0 : ℝ) 1) t)).trans
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex M (convex_Icc (0 : ℝ) 1) t)).trans
     eT.toHomotopyEquiv
   apply bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e
   intro z
@@ -93,7 +93,7 @@ theorem IsToroidalShell.nonempty_fundamentalGroup_mulEquiv_intProd
   obtain ⟨φ, _, _⟩ := hY
   let p := φ.symm x
   let e := φ.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex _ (convex_Icc (0 : ℝ) 1) p.2)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _ (convex_Icc (0 : ℝ) 1) p.2)
   exact ⟨(fundamentalGroupMulEquivOfHomotopyEquiv e x p.1 rfl).trans
     (fundamentalGroupTorusEquivIntProd p.1)⟩
 
@@ -112,7 +112,7 @@ theorem IsToroidalShell.nonempty_fundamentalGroup_interior_mulEquiv_intProd
   obtain ⟨φ⟩ := hY.nonempty_homeomorph_interior
   let p := φ.symm x
   let e := φ.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1) p.2)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1) p.2)
   exact ⟨(fundamentalGroupMulEquivOfHomotopyEquiv e x p.1 rfl).trans
     (fundamentalGroupTorusEquivIntProd p.1)⟩
 
@@ -584,7 +584,7 @@ private noncomputable def fundamentalGroupSolidTorusEquivInt
   let e₃ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) ≃ₕ
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-    DifferentialGeometry.HomotopyEquiv.productConvex _
+    DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) p
   let e₄ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₕ Circle :=
     circleModelHomeomorph.symm.toHomotopyEquiv

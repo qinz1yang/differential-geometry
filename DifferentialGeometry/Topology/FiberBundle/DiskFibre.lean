@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Ehresmann
+namespace DifferentialGeometry.Topology.FiberBundle
 
 variable {E F H Y : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -56,10 +56,10 @@ private theorem exists_compact_faceTrace_rankNeighborhoods_exact
   have hBc : IsCompact B := hAc.of_isClosed_subset hBclosed
     (fun x hx => ⟨hx.1, hx.2.1, le_of_eq hx.2.2⟩)
   obtain ⟨SA, hSA, hASA, hSAR⟩ := exists_compact_between hAc
-    (isOpen_spatial_surjective_mfderiv h hh)
+    (Ehresmann.isOpen_spatial_surjective_mfderiv h hh)
     (fun x hx => hreg x.2 hx.1 x.1 hx.2.1 hx.2.2)
   obtain ⟨SB, hSB, hBSB, hSBR⟩ := exists_compact_between hBc
-    (isOpen_spatial_surjective_mfderiv (fun x => (h x, T x)) (hh.prodMk_space hT))
+    (Ehresmann.isOpen_spatial_surjective_mfderiv (fun x => (h x, T x)) (hh.prodMk_space hT))
     (fun x hx => hface x.2 hx.1 x.1 hx.2.1 hx.2.2)
   obtain ⟨K, hK, hSK, _hKU⟩ := exists_compact_between (hSA.union hSB) isOpen_univ
     (subset_univ (SA ∪ SB))
@@ -118,10 +118,10 @@ private theorem exists_diffeomorph_face_of_compact_trace_core
   obtain ⟨SA, SB, K, hSA, hSB, hK, hASA, hBSB, hRA, hRB, hSK⟩ :=
     exists_compact_faceTrace_rankNeighborhoods_exact h T hh hT a c hreg hface hQ hloc
   obtain ⟨X, hX, hzero, hXA, hXB⟩ :=
-    exists_compactSupport_faceTransportField h T hh hT hSA hSB hK hSK hRA hRB
+    Ehresmann.exists_compactSupport_faceTransportField h T hh hT hSA hSB hK hSK hRA hRB
   have hsp : IsCompact (Prod.fst '' K) := hK.image continuous_fst
   obtain ⟨Ψ, hself, hcomp, hout, hflow⟩ :=
-    exists_compactSupport_ambientTransport X hX hsp hzero
+    Ehresmann.exists_compactSupport_ambientTransport X hX hsp hzero
   have hpres : ∀ s ∈ Icc (0 : ℝ) 1, ∀ y,
       (h (y, s) = a ∧ T (y, s) ≤ c → ∀ t ∈ Icc (0 : ℝ) 1,
         h (Ψ s t y, t) = a ∧ T (Ψ s t y, t) ≤ c) ∧
@@ -161,11 +161,11 @@ private theorem exists_diffeomorph_face_of_compact_trace_core
       refine ⟨Ψ 1 0 z, (hpres 1 h1 z).2 hz 0 h0, ?_⟩
       exact (hcomp 1 0 1 z).trans (hself 1 z)
 
-end DifferentialGeometry.Topology.Ehresmann
+end DifferentialGeometry.Topology.FiberBundle
 
 namespace DifferentialGeometry.Topology
 
-open Set Function Manifold
+open Set Function _root_.Manifold
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -201,7 +201,7 @@ theorem exists_ambient_diffeomorph_image_diskFibre {E F H Y : Type*}
         range ((Ψ ∘ φ₀) ∘ cellBoundaryInclusion (m + 1)) =
           {y | h (y, 1) = a ∧ T (y, 1) = c}) := by
   obtain ⟨Ψ, hK, himage, hboundary⟩ :=
-    Ehresmann.exists_diffeomorph_face_of_compact_trace_core h T hh hT a c hreg hface hQ hloc
+    DifferentialGeometry.Topology.FiberBundle.exists_diffeomorph_face_of_compact_trace_core h T hh hT a c hreg hface hQ hloc
   refine ⟨Ψ, hK, himage, hboundary, ?_⟩
   intro m φ₀ hφ₀ hr
   refine ⟨hφ₀.diffeomorph_comp Ψ, ?_, ?_⟩

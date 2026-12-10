@@ -19,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.Evolution
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.LieDerivative
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -61,7 +61,7 @@ theorem selfSimilarRicciFlow_slice_equation
       (fun q : Real × M => (Phi q.1 : M → M) q.2) (J ×ˢ Set.univ))
     (hself : ∀ (t : Real) (ht : t ∈ J),
       g t = scaleMetric (I := I) (c t) (hc t ht)
-        (Diffeomorph.pullbackMetric gbar (Phi t)))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t)))
     (hRicciFlow : ∀ t ∈ J, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun s : Real => (g s).inner x v w)
         ((-2 : Real) * ricciTensor (I := I) (g t) x v w) t)
@@ -71,9 +71,9 @@ theorem selfSimilarRicciFlow_slice_equation
       (-(deriv c t) / (2 * c t)) * (g t).inner x v w := by
   classical
   let pullbackInner : Real → Real := fun s =>
-    (Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w
   have hpullback : HasDerivAt pullbackInner
-      (lieDerivMetric (I := I) (Diffeomorph.pullbackMetric gbar (Phi t))
+      (lieDerivMetric (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t))
         (V t) x v w) t := by
     exact DifferentialGeometry.Geometry.Metric.hasDerivAt_pullbackMetric_eq_lieDerivMetric
       (I := I) J hJopen gbar Phi V hPhiDeriv hPhiJoint ht x v w
@@ -95,14 +95,14 @@ theorem selfSimilarRicciFlow_slice_equation
   have hlieValue :
       lieDerivMetric (I := I) (g t) (V t) x v w =
         c t * lieDerivMetric (I := I)
-          (Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w := by
     rw [hself t ht]
     exact lieDerivMetric_scaleMetric
       (I := I) (c t) (hc t ht)
-        (Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w
   let R : Real := ricciTensor (I := I) (g t) x v w
   let L : Real := lieDerivMetric (I := I)
-    (Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t)) (V t) x v w
   let P : Real := pullbackInner t
   change -2 * R = deriv c t * P + c t * L at hderivEq
   have halgebra : R + (1 / 2) * (c t * L) =

@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPertur
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -17,13 +15,12 @@ noncomputable section
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -65,7 +62,7 @@ theorem exists_chartInvGramMatrix_lipschitz_on_compact
     ∃ C : ℝ, 0 < C ∧ ∀ x ∈ K, ∀ k l : Fin (Module.finrank ℝ E),
       |chartInvGramMatrix (I := I) g₁ α x k l -
           chartInvGramMatrix (I := I) g₂ α x k l| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := by
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := by
   classical
   obtain ⟨M₁, hM₁_nn, hM₁⟩ :=
     exists_chartInvGramMatrix_entry_bound_on_compact (I := I) (M := M) g₁ α hK hKsub
@@ -86,16 +83,16 @@ theorem exists_chartInvGramMatrix_lipschitz_on_compact
     fun p q => (hM₁ x hx p q).trans (le_max_left _ _)
   have hM2' : ∀ p q, |chartInvGramMatrix (I := I) g₂ α x p q| ≤ M_b :=
     fun p q => (hM₂ x hx p q).trans (le_max_right _ _)
-  have h_pt := chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
+  have h_pt := DifferentialGeometry.Geometry.Metric.Coordinates.chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
     (I := I) (M := M) g₁ g₂ α hx_base hM1' hM2' k l
-  have h_gram_nn : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_nonneg (I := I) (M := M) g₁ g₂ α x
+  have h_gram_nn : 0 ≤ DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramDiffSum_nonneg (I := I) (M := M) g₁ g₂ α x
   calc |chartInvGramMatrix (I := I) g₁ α x k l -
             chartInvGramMatrix (I := I) g₂ α x k l|
       ≤ (Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 *
-          DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := h_pt
+          DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := h_pt
     _ ≤ ((Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 + 1) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x := by
         refine mul_le_mul_of_nonneg_right ?_ h_gram_nn
         linarith
 
@@ -109,14 +106,14 @@ theorem chartInvGram_pou_lip
     ∃ C : ℝ, 0 < C ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k₁ k₂ : ι, ∀ b ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ p q : Fin (Module.finrank ℝ E),
             |chartInvGramMatrix (I := I) (gSeq k₁) α b p q -
                 chartInvGramMatrix (I := I) (gSeq k₂) α b p q| ≤
-              C * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
+              C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M)
                 (gSeq k₁) (gSeq k₂) α b := by
   obtain ⟨M_b, hM_b, hM⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartInvGram_pou_bnd
+    DifferentialGeometry.Analysis.Calculus.Manifold.chartInvGram_pou_bnd
       (I := I) (M := M) gBase gSeq Λ hΛ hequiv
   let C : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 + 1
   have hC_pos : 0 < C := by
@@ -125,18 +122,18 @@ theorem chartInvGram_pou_lip
   refine ⟨C, hC_pos, ?_⟩
   intro α hα k₁ k₂ b hb p q
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pouTsupport_subset_baseSet
+    DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet
       (I := I) (M := M) α hb
-  have hpt := chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
+  have hpt := DifferentialGeometry.Geometry.Metric.Coordinates.chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
     (I := I) (M := M) (gSeq k₁) (gSeq k₂) α hb_base
       (hM α hα k₁ b hb) (hM α hα k₂ b hb) p q
-  have hdiff_nonneg : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
-      (gSeq k₁) (gSeq k₂) α b := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_nonneg _ _ _ _
+  have hdiff_nonneg : 0 ≤ DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M)
+      (gSeq k₁) (gSeq k₂) α b := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramDiffSum_nonneg _ _ _ _
   exact hpt.trans (mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) hdiff_nonneg)
 
-end DeTurckCoefficients
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram
 
 end

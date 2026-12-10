@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow

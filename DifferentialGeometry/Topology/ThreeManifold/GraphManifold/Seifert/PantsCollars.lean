@@ -12,7 +12,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem cuspHeight_zero_eq (z : ℂ) :
     cuspHeight 0 z = z.im / (4 * ((z.re - 1 / 2) ^ 2 + z.im ^ 2)) := by
@@ -189,4 +189,4 @@ theorem isCompact_pantsHexagon {h : ℝ} (hh : 1 / 2 ≤ h) : IsCompact (pantsHe
   rw [isEmbedding_coe.isInducing.isCompact_iff, coe_image_pantsHexagon hh]
   exact isCompact_hexagonSet h
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

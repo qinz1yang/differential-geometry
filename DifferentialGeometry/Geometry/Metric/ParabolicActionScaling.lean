@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman (lVelocity)
+open DifferentialGeometry.Geometry.Metric.Defs (lVelocity)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

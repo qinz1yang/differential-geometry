@@ -13,8 +13,8 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,7 +29,7 @@ theorem metricScalarAt_lifted_native
     metricScalarAt (I := I) (UniversalCover.liftedMetric (I := I) g) x' =
       metricScalarAt (I := I) g (UniversalCover.proj x') := by
   classical
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (UniversalCover.proj x')
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (UniversalCover.proj x')
   let b' : Module.Basis
       (Fin (Module.finrank ℝ (TangentSpace I (UniversalCover.proj x')))) ℝ
       (TangentSpace I x') := by
@@ -66,10 +66,10 @@ theorem universalCover_product_scalar_eq
     (y : M) (s : ℝ) :
     metricScalarAt (I := I) g (UniversalCover.proj (Phi (y, s))) =
       metricScalarAt (I := 𝓡 2) h y := by
-  let gP := Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Phi
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Phi
   have hP (z : M) (r : ℝ) (v w : TangentSpace (𝓡 2) z) (a c : ℝ) :
       gP.inner (z, r) (v, a) (w, c) = h.inner z v w + a * c :=
-    (Diffeomorph.pullbackMetricCross_inner
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) g) Phi (z, r) (v, a) (w, c)).trans
         (hproduct z r v w a c)
   have hp := Metric.metricScalarAt_product_real_of_inner_eq h gP hP y s

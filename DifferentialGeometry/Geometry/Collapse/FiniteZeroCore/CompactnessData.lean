@@ -47,20 +47,20 @@ theorem isCompactNonnegativeType_of_sphericalProduct (P : ConnectedClosedOriente
     (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hG : G.model = .sphericalProduct) :
     IsCompactNonnegativeType P := by
   obtain ⟨Γ, ⟨pr⟩, hcls⟩ :=
-    DifferentialGeometry.Geometry.SphericalProduct.exists_classified_presentation_of_universalCover
-      DifferentialGeometry.Geometry.SphericalProduct.sphericalProductUniversalCover P G hG
+    DifferentialGeometry.Geometry.Thurston.exists_classified_presentation_of_universalCover
+      DifferentialGeometry.Geometry.Thurston.sphericalProductUniversalCover P G hG
   rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
   · exact Or.inr (Or.inl
-      (DifferentialGeometry.Geometry.SphericalProduct.nonempty_diffeomorph_of_cyclic_presentation A c hA
+      (DifferentialGeometry.Geometry.Thurston.nonempty_diffeomorph_of_cyclic_presentation A c hA
         hc pr))
   · exact Or.inr (Or.inr (Or.inl
-      (DifferentialGeometry.Geometry.SphericalProduct.dihedralCylinderQuotientIsProjectiveSum P.Carrier c₁ c₂ hne
+      (DifferentialGeometry.Geometry.Thurston.dihedralCylinderQuotientIsProjectiveSum P.Carrier c₁ c₂ hne
         pr)))
 
 theorem isCompactNonnegativeType_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
     (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hG : G.model = .euclidean) :
     IsCompactNonnegativeType P :=
-  Or.inr (Or.inr (Or.inr ⟨⟨G, hG⟩, DifferentialGeometry.Topology.ThreeManifold.exists_isCoveringMap_of_euclidean P G hG⟩))
+  Or.inr (Or.inr (Or.inr ⟨⟨G, hG⟩, DifferentialGeometry.Geometry.Thurston.exists_isCoveringMap_of_euclidean P G hG⟩))
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -73,7 +73,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -130,7 +130,7 @@ theorem noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
           X y.point) ∧
         (∀ (m' : ℕ∞ω) (hmn : m' ≤ (r : ℕ∞ω) + 1) (hmr : m' + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω))
           (y : TransportedCarrier e.toHomeomorph),
-          (TransportedCarrier.metric e g hmn hmr).inner y (W y) (W y) ≤ 4) ∧
+          (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).inner y (W y) (W y) ≤ 4) ∧
         (∀ y, ℓ < ‖((TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
             e.toHomeomorph).symm y).2‖ →
           mvfderiv (I := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
@@ -165,7 +165,7 @@ theorem noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
       e.toHomeomorph)
   refine ⟨X, ℓ, A₂, e, hℓ, hA₂, hXB, hmargin, he0, W, hW, hWX, fun m' hmn hmr y => ?_, hdu, hu,
     hucpt, huW, hcore⟩
-  rw [TransportedCarrier.metric_inner, hWX y]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.metric_inner, hWX y]
   exact hXB y.point
 
 end DifferentialGeometry.Geometry.Collapse

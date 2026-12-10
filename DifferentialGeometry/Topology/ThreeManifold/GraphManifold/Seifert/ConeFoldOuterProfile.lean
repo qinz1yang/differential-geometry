@@ -15,7 +15,7 @@ open Filter
 open scoped ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerTarget (K Y₂ y : ℝ) : ℝ := Real.sqrt K - (Real.sqrt K - Y₂) * (1 + Y₂) / (1 + y)
 
@@ -168,4 +168,4 @@ theorem outerProfile_mono (hK0 : 0 < K) (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 
 
 end Profile
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

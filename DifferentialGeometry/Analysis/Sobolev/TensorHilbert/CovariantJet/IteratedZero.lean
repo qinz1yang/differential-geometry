@@ -14,8 +14,8 @@ open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

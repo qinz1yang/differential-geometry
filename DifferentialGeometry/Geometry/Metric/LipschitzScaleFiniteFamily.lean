@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [MetricSpace X]
 
@@ -54,4 +54,4 @@ theorem exists_fin_disjoint_plateau_cover {Pk : Type*}
     exact_mod_cast ncard_le_ncard_of_injOn (t := J ∩ {i | x ∈ ball i (C * ρ i)}) c
       (fun k hk => ⟨hcJ k, hdomain (c k) (hcJ k) hk⟩) hcinj.injOn hT
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

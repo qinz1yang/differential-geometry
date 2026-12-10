@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve
 
 open Bundle Function Set
 open scoped _root_.Manifold _root_.Topology Interval
@@ -36,7 +36,7 @@ theorem exists_continuous_curve_of_chartH1_segment_replacement
       (fun r ↦ extChartAt I (p j) (gamma (t j.castSucc + r)))
       (Icc (0 : Real) (partitionIntervalLength t j)))
     (i : Fin m) (hpos : t i.castSucc < t i.succ)
-    (v : timeH1 E (partitionIntervalLength t i)) (hends : v ∈ sameTimeEnds (u i))
+    (v : timeH1 E (partitionIntervalLength t i)) (hends : v ∈ Calculus.Variation.EulerLagrange.sameTimeEnds (u i))
     (htar : MapsTo v.toFun (Icc (0 : Real) (partitionIntervalLength t i))
       (extChartAt I (p i)).target) :
     ∃ gammaV : Real → M,
@@ -188,4 +188,4 @@ theorem exists_continuous_curve_of_chartH1_segment_replacement
       exact hrep j hr
   exact ⟨gammaV, hgammaV, hstart, hlast, hsrcV, hrepV⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve

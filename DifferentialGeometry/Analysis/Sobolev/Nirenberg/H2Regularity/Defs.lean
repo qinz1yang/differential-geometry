@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -301,4 +301,4 @@ theorem diffQuot_coeff_apply
   have h := diffQuot_mul (d := d) k h a v
   exact congrArg (fun f : E → ℝ => f x) h
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity

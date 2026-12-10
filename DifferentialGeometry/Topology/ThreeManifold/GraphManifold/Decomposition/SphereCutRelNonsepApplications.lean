@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -18,10 +18,10 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_of_sphereCut_nonseparating (W : CompactCarrier.{u})
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h1 : DQ.count = 1)
-    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) :
-    Nonempty (RawGraphPresentation W) := by
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨F, hFs, hFt, hF⟩ := X.exists_capComplementFold
   obtain ⟨P, v, hPR, -, -, hv, hvI, hplug⟩ := exists_fibrePlugPiece.{u}
   obtain ⟨Ψ, K, φ, L, η, Γ, c, s₀, μ, hs₀, hμ, Θ, ε, r, hK, hKI, hΨK, h3, hφI, hφd, hLk,

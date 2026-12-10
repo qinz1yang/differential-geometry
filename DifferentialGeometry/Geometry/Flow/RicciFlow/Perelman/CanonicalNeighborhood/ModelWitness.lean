@@ -6,8 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Ha
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 set_option autoImplicit false
 
@@ -17,7 +16,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 section Compactness
@@ -26,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem movingShi_of_ancient_kappa_solution
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa C Cn : Real}
@@ -51,7 +50,7 @@ theorem movingShi_of_ancient_kappa_solution
         infer_instance
       letI : SigmaCompactSpace F.M := F.sigmaCompact
       letI : T2Space F.M := F.t2
-      MovingShiBoundOn (I := I) Set.univ beta psi
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) Set.univ beta psi
         (fun _ t => F.S.metric t) N KShi := by
   have hslab : Set.Icc alpha psi ⊆ D.carrier := by
     rw [hF.carrier_eq]
@@ -67,14 +66,14 @@ theorem movingShi_of_ancient_kappa_solution
   have hbound := pointedFlowRmNormSqBounded_of_scalarBounded (I := I) F hCn hC hrm
   have hcurv : ∀ t ∈ Set.Icc alpha psi, ∀ y : F.M,
       F.rmNormSq (I := I) t y ≤ (Cn * C) ^ 2 := fun t ht y => hbound t (hslab ht) y
-  exact movingShi_complete (I := I) F hab hbp hslab hreg (hF.complete alpha halpha)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.movingShi_complete (I := I) F hab hbp hslab hreg (hF.complete alpha halpha)
     (by positivity) hcurv N
 
 theorem exists_pointed_limit_of_scalar_normalized
     {alpha b : Real} (h0 : (0 : Real) ∈ Set.Ioo alpha b)
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (hD : X.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.openInterval alpha b 0 h0)
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.openInterval alpha b 0 h0)
     (hcomplete : FlowMetricComplete (I := I) X)
     (hcurv : FlowCurvatureBoundedOnCompactWindows (I := I) X)
     (hinj : FlowScaleInjectivityBound (I := I) X)
@@ -84,10 +83,10 @@ theorem exists_pointed_limit_of_scalar_normalized
     (hnorm : ∀ k : Nat, PointedFlowScalarAtBase (I := I) (X.term k) 1) :
     ∃ L : PointedFlowData.{u, uE, uH} (I := I) X.D, ∃ subseq : Nat → Nat,
       StrictMono subseq ∧ Nonempty (SmoothCGHConverges (I := I) X L subseq) ∧
-        (∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+        (∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
           PointedFlowScalarAtBase (I := I) L 1 := by
   obtain ⟨L, subseq, hmono, hconvNe, hcompleteL⟩ :=
-    compactnessSolution (I := I) h0 X hD hcomplete hcurv hinj hconn
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.compactnessSolution (I := I) h0 X hD hcomplete hcurv hinj hconn
   obtain ⟨conv⟩ := hconvNe
   refine ⟨L, subseq, hmono, ⟨conv⟩, hcompleteL, ?_⟩
   have hzero : (0 : Real) ∈ X.D.carrier := by

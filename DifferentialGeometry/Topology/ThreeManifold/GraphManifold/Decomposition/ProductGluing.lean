@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -24,7 +24,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def rawGraphPresentationOfProductCutSystem {W : CompactCarrier.{u}} {k : CarrierModel}
-    (S : EmbeddedCutSystem W k) (C : S.ProductCertificate) : RawGraphPresentation W :=
+    (S : EmbeddedCutSystem W k) (C : S.ProductCertificate) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   (S.toElementaryPresentation C).toRaw
 
 theorem rawGraphPresentationOfProductCutSystem_seam {W : CompactCarrier.{u}}
@@ -52,7 +52,7 @@ theorem rawGraphPresentationOfProductCutSystem_counts {W : CompactCarrier.{u}}
   ⟨rfl, rfl, rfl⟩
 
 def rawGraphPresentationOfProductRefinement {W : CompactCarrier.{u}}
-    (T : TorusPresentation W) (R : T.ProductRefinement) : RawGraphPresentation W :=
+    (T : TorusPresentation W) (R : T.ProductRefinement) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   R.toElementaryPresentation.toRaw
 
 theorem rawGraphPresentationOfProductRefinement_external_collar {W : CompactCarrier.{u}}

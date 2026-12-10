@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothInterpolation
 @[expose] public section
 
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +14,6 @@ open Set MeasureTheory
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 def joinHeight (A : ℝ) : ℝ := -2 * A
 

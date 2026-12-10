@@ -16,8 +16,7 @@ noncomputable section
 
 open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
@@ -52,7 +51,7 @@ theorem morrey_forward_phase_conormal_cancellation
       Metric.closedBall (0 : ℂ) 1 ⊆ χ.source ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, r / 2 < ‖χ z‖ ∧ ‖χ z‖ < b) ∧
       χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 ∧
-      let H := ForwardPhaseAnnulus.map r b hφ hp
+      let H := Calculus.Interpolation.map r b hφ hp
       let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
       let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
       let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
@@ -77,7 +76,7 @@ theorem morrey_forward_phase_conormal_cancellation
       EqOn (diskExtension F ∘ χ) UAlt (closedHalfDisk 0 (1 / 4)) ∧
       EqOn (diskExtension F ∘ χ ∘ conj) UOuter (closedHalfDisk 0 (1 / 4)) ∧
       (∀ s ∈ Icc (-(1 / 4) : ℝ) (1 / 4), UAlt (s : ℂ) = UOuter (s : ℂ))) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+    let H := Calculus.Interpolation.map r b hφ hp
     let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
     let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
     let UOuter : ℂ → M := QOriginal ∘ (H ∘ χ ∘ conj)
@@ -90,7 +89,7 @@ theorem morrey_forward_phase_conormal_cancellation
     _, _, _, hψAlt, hψOuter, hbijAlt, hbijOuter, _, hmapsAlt, hmapsOuter, _,
     hUAlt, hUOuter, hiAlt, hiOuter, heqAlt, heqOuter, _⟩
   let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
-  let ψOuter : ℂ → ℂ := ForwardPhaseAnnulus.map r b hφ hp ∘ χ ∘ conj
+  let ψOuter : ℂ → ℂ := Calculus.Interpolation.map r b hφ hp ∘ χ ∘ conj
   have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hopenUnit : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ Metric.ball (0 : ℂ) 1 := by

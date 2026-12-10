@@ -59,16 +59,16 @@ theorem nonempty_orientedDiffeomorph_smoothConnectedSum_sphere_right
 theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
     (p q : OrientedBallChart M.toClosedOrientedManifold)
     (hpq : Disjoint (p.chart '' Metric.closedBall 0 2) (q.chart '' Metric.closedBall 0 2)) :
-    Nonempty (SelfAttachment.Quotient p.toBallChart q.toBallChart hpq
-      Manifold.antipodalAttachment.toHomeomorph ≃ₜ (connectedSum M sphereTwoTimesCircleLift).Carrier) := by
+    Nonempty (ThreeManifold.SelfAttachment.Defs.Quotient p.toBallChart q.toBallChart hpq
+      ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph ≃ₜ (connectedSum M sphereTwoTimesCircleLift).Carrier) := by
   let P : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := Classical.choice (inferInstance : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
   obtain ⟨c, d, hcd, D, hI, h0, h1, B, hc, hd, O, F, hmark⟩ := exists_positive_sphere_selfAttachment_model P
-  let R := Manifold.sphereSelfAttachmentManifold P Manifold.antipodalAttachment D hI h0 h1
-    sphereMappingTorusIsotopyRefl Manifold.sphereMappingTorusIsotopyRefl_target O
+  let R := ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentManifold P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl ThreeManifold.SelfAttachment.Sphere.sphereMappingTorusIsotopyRefl_target O
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
   let Q := R.pullback H
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
-      Manifold.antipodalAttachment.toHomeomorph) := Q.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd
+      ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph) := Q.charts
   let _ : IsManifold (𝓡 3) ∞ Q.Carrier := Q.smooth
   obtain ⟨e, hec, hed⟩ := exists_orientedBallChart_disjoint_pair standardThreeSphere c d hcd
   have heavoid : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
@@ -83,8 +83,8 @@ theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
   obtain ⟨eQ, heQ⟩ := exists_orientedBallChart_pullback_of_preservesOrientation eP F.val F.property
   have heQcore : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
-        eQ.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd
-          Manifold.antipodalAttachment.toHomeomorph ⟨e.chart x, hx⟩ := by
+        eQ.chart x = ThreeManifold.SelfAttachment.Defs.coreInclusion c.toBallChart d.toBallChart hcd
+          ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph ⟨e.chart x, hx⟩ := by
     intro x hx
     obtain ⟨hx', hmap⟩ := heP x hx
     refine ⟨hx', F.val.injective ?_⟩
@@ -109,10 +109,10 @@ theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
     change U.val.symm (V (q.chart x)) = _
     rw [hVq x hx]
     exact U.val.symm_apply_apply _
-  let H₁ := SelfAttachment.homeomorphOfChartTransport p.toBallChart q.toBallChart cS.toBallChart dS.toBallChart
-    hpq hcdS E.toHomeomorph hEp hEq Manifold.antipodalAttachment.toHomeomorph
+  let H₁ := ThreeManifold.SelfAttachment.homeomorphOfChartTransport p.toBallChart q.toBallChart cS.toBallChart dS.toBallChart
+    hpq hcdS E.toHomeomorph hEp hEq ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph
   let H₂ := selfAttachmentConnectedSumHomeomorph m e c d boundaryAttachment hec hed hcd cS dS hcS hdS hcdS
-    Manifold.antipodalAttachment.toHomeomorph eQ.toBallChart heQcore
+    ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph eQ.toBallChart heQcore
   obtain ⟨G⟩ := csTransport_diffeomorph_preservesOrientation m m eQ eP boundaryAttachment
     (Diffeomorph.refl (𝓡 3) M.Carrier ∞) F.val (fun _ _ => rfl) heQ
     (Diffeomorph.preservesOrientation_refl M.orientation)

@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped ENNReal
 
-namespace DifferentialGeometry.MetricSpace
+namespace DifferentialGeometry.Topology.MetricSpace
 
 theorem mem_eball_map_iff_of_edist_mul
     {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
@@ -21,4 +21,4 @@ theorem mem_eball_map_iff_of_edist_mul
   rw [Metric.mem_eball, Metric.mem_eball, h x p]
   exact ENNReal.mul_lt_mul_iff_right hc0 hctop
 
-end DifferentialGeometry.MetricSpace
+end DifferentialGeometry.Topology.MetricSpace

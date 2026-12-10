@@ -70,17 +70,17 @@ open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Nec
 
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open scoped Manifold ContDiff Topology InnerProductSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FixedRegionMargin.E3 := EuclideanSpace ℝ (Fin 3)
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
+abbrev StaticPinchingInsertion.FixedRegionMargin.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapShift) (u v : FixedRegionMargin.E3) :
-    metricRm04StandardAt StandardCap.metric x u v v u = (1 / 2 : ℝ) *
-      (StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2) := by
+theorem metricRm04_round_region {x : StaticPinchingInsertion.FixedRegionMargin.E3} (hx : ‖x‖ < ThreeManifold.EventData.standardCapShift) (u v : StaticPinchingInsertion.FixedRegionMargin.E3) :
+    metricRm04StandardAt Neck.metric x u v v u = (1 / 2 : ℝ) *
+      (Neck.metric.inner x u u * Neck.metric.inner x v v - Neck.metric.inner x u v ^ 2) := by
   by_cases hx0 : x = 0
   · subst x
-    rw [StandardCap.metricRm04_zero, StandardCap.metric_inner_zero, StandardCap.metric_inner_zero, StandardCap.metric_inner_zero]
+    rw [Neck.metricRm04_zero, Neck.metric_inner_zero, Neck.metric_inner_zero, Neck.metric_inner_zero]
   · have hr := norm_pos_iff.mpr hx0
     have ha := (warpingFunction_pos hr).ne'
     have hrad := radialSectionalValue_round hx
@@ -92,68 +92,68 @@ theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surge
       linarith
     have hd : 1 - deriv warpingFunction ‖x‖ ^ 2 = (1 / 2 : ℝ) * warpingFunction ‖x‖ ^ 2 :=
       (div_eq_iff (pow_ne_zero 2 ha)).mp htang
-    have hnum := metricRm04StdAt_radialBilinearField_plane StandardCap.metric (metric_eventually_radial hx0)
+    have hnum := DifferentialGeometry.Geometry.Metric.metricRm04StdAt_radialBilinearField_plane Neck.metric (metric_eventually_radial hx0)
       contDiff_warpingFunction hx0 ha u v
     have hgram := DifferentialGeometry.Geometry.Metric.radialBilinearField_gramDet warpingFunction hx0 u v
-    rw [StandardCap.metric_inner_of_ne_zero hx0, StandardCap.metric_inner_of_ne_zero hx0, StandardCap.metric_inner_of_ne_zero hx0]
+    rw [Neck.metric_inner_of_ne_zero hx0, Neck.metric_inner_of_ne_zero hx0, Neck.metric_inner_of_ne_zero hx0]
     rw [hgram]
     erw [hnum]
     rw [hdd, hd]
     ring
 
-theorem sectionalCurvature_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapShift) (u v : FixedRegionMargin.E3)
-    (hplane : StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0) :
-    sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
-  exact (sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x u v).trans
+theorem sectionalCurvature_round_region {x : StaticPinchingInsertion.FixedRegionMargin.E3} (hx : ‖x‖ < ThreeManifold.EventData.standardCapShift) (u v : StaticPinchingInsertion.FixedRegionMargin.E3)
+    (hplane : Neck.metric.inner x u u * Neck.metric.inner x v v - Neck.metric.inner x u v ^ 2 ≠ 0) :
+    sectionalCurvature Neck.metric x u v = 1 / 2 := by
+  exact (Riemann.sectionalCurvature_eq_metricRm04StandardAt_div Neck.metric x u v).trans
     ((congrArg (fun t : ℝ => t /
-      (StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2))
+      (Neck.metric.inner x u u * Neck.metric.inner x v v - Neck.metric.inner x u v ^ 2))
       (metricRm04_round_region hx u v)).trans (mul_div_cancel_right₀ _ hplane))
 
 theorem fixed_positive_region_uniform_margin (A : ℝ) :
-    ∀ x ∈ positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
-      StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
-        sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
+    ∀ x ∈ RicciFlow.Surgery.StandardCap.positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
+      Neck.metric.inner x u u * Neck.metric.inner x v v - Neck.metric.inner x u v ^ 2 ≠ 0 →
+        sectionalCurvature Neck.metric x u v = 1 / 2 := by
   have hs : 0 < Real.sqrt 2 := by positivity
   have hs2 : Real.sqrt 2 ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
-  have hhalf : (1 / 2 : ℝ) ≤ Surgery.Topology.standardCapShift := by
-    unfold Surgery.Topology.standardCapShift
+  have hhalf : (1 / 2 : ℝ) ≤ ThreeManifold.EventData.standardCapShift := by
+    unfold ThreeManifold.EventData.standardCapShift
     have hratio : 1 ≤ Real.pi / Real.sqrt 2 := (le_div_iff₀ hs).mpr (by linarith [Real.two_le_pi])
     linarith
-  have hd : deepRadius A < 1 := (fixed_radii_bounds A).2.2.1.trans_le (min_le_left _ _)
-  have hp : positiveRadius A < 1 / 2 := by
-    unfold positiveRadius
+  have hd : RicciFlow.Surgery.StandardCap.deepRadius A < 1 := (RicciFlow.Surgery.StandardCap.fixed_radii_bounds A).2.2.1.trans_le (min_le_left _ _)
+  have hp : RicciFlow.Surgery.StandardCap.positiveRadius A < 1 / 2 := by
+    unfold RicciFlow.Surgery.StandardCap.positiveRadius
     exact (div_lt_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 2)).mpr hd
   intro x hx u v hplane
   exact sectionalCurvature_round_region ((hx.trans_lt hp).trans_le hhalf) u v hplane
 
-local instance FixedRegionMargin.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace FixedRegionMargin.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FixedRegionMargin.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
+local instance StaticPinchingInsertion.FixedRegionMargin.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace FixedRegionMargin.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance StaticPinchingInsertion.FixedRegionMargin.quotientIsManifold {B : ℝ} {hB : 0 < B} :
+    IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-private local instance (O : Opens FixedRegionMargin.E3) : SigmaCompactSpace O :=
+private local instance (O : Opens StaticPinchingInsertion.FixedRegionMargin.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
 private theorem insertedMetric_Rm_inner {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (hη : 0 < η) (h : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (x : insertionBall B) (hx : ‖x.val‖ < conformalRadius (-7 * A / 4))
     (u v w z : TangentSpace (𝓡 3) x) :
     metricRm04StandardAt (insertedMetric hA hAB hη h) x u v w z =
-      η * metricRm04StandardAt StandardCap.metric x.val u v w z := by
+      η * metricRm04StandardAt Neck.metric x.val u v w z := by
   let U : Opens (insertionBall B) :=
     ⟨{y | ‖y.val‖ < conformalRadius (-7 * A / 4)},
       isOpen_lt continuous_subtype_val.norm continuous_const⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   have heq : ∀ y : insertionBall B, y ∈ U → ∀ a b : TangentSpace (𝓡 3) y,
       (insertedMetric hA hAB hη h).inner y a b =
-        (scaleMetric η hη (StandardCap.metric.restrictOpen (insertionBall B))).inner y a b := by
+        (scaleMetric η hη (Neck.metric.restrictOpen (insertionBall B))).inner y a b := by
     intro y hy a b
     rw [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
     exact insertedMetric_inner_of_inner hA hAB hη h y hy a b
   have hc := DifferentialGeometry.Geometry.Curvature.metricRm04StdAt_eq_of_eqOn_closure
-    (insertedMetric hA hAB hη h) (scaleMetric η hη (StandardCap.metric.restrictOpen (insertionBall B)))
+    (insertedMetric hA hAB hη h) (scaleMetric η hη (Neck.metric.restrictOpen (insertionBall B)))
     U heq x (subset_closure hx) u v w z
   rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04StandardAt_restrictOpen, mfderiv_subtype_val] at hc
   exact hc
@@ -165,7 +165,7 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
     (d : DifferentialGeometry.Geometry.Neck.normalizedDatum g x₀ δ k) {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹)
-    (x : {x : FixedRegionMargin.E3 // ‖x‖ ≤ transitionEnd}) (hx : x.val ∈ positiveRegion A) :
+    (x : {x : StaticPinchingInsertion.FixedRegionMargin.E3 // ‖x‖ ≤ transitionEnd}) (hx : x.val ∈ RicciFlow.Surgery.StandardCap.positiveRegion A) :
     let p := adjunctionCell (radialCapBoundary transitionEnd_pos)
       (retainedBoundary (inv_pos.mpr d.precision_pos)) x
     let out := d.positiveSideInsertionMetric hA hAB
@@ -182,24 +182,24 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
   let c := Q⁻¹ * η
   have hη : 0 < η := d.controlledMetric_cylinder_lower.1
   have hQ : 0 < Q := d.scalar_pos
-  have hpoint : (e p : FixedRegionMargin.E3) = x.val := rfl
-  have hinner : ‖(e p : FixedRegionMargin.E3)‖ < conformalRadius (-7 * A / 4) := by
+  have hpoint : (e p : StaticPinchingInsertion.FixedRegionMargin.E3) = x.val := rfl
+  have hinner : ‖(e p : StaticPinchingInsertion.FixedRegionMargin.E3)‖ < conformalRadius (-7 * A / 4) := by
     rw [hpoint]
-    exact (hx.trans_lt (fixed_radii_bounds A).2.1).trans (fixed_radii_bounds A).2.2.2
+    exact (hx.trans_lt (RicciFlow.Surgery.StandardCap.fixed_radii_bounds A).2.1).trans (RicciFlow.Surgery.StandardCap.fixed_radii_bounds A).2.2.2
   have hm (a b : TangentSpace (𝓡 3) p) :
-      out.inner p a b = c * StandardCap.metric.inner x.val (D a) (D b) := by
+      out.inner p a b = c * Neck.metric.inner x.val (D a) (D b) := by
     change (scaleMetric Q⁻¹ (inv_pos.mpr hQ)
-      (insertedQuotientMetric hA hAB hη d.controlledMetric)).inner p a b = _
-    rw [scaleMetric_inner, insertedQuotientMetric_inner]
+      (RicciFlow.Surgery.StandardCap.insertedQuotientMetric hA hAB hη d.controlledMetric)).inner p a b = _
+    rw [scaleMetric_inner, RicciFlow.Surgery.StandardCap.insertedQuotientMetric_inner]
     have h := insertedMetric_inner_of_inner hA hAB hη d.controlledMetric (e p) hinner (D a) (D b)
     change Q⁻¹ * (insertedMetric hA hAB hη d.controlledMetric).inner (e p) (D a) (D b) = _
     rw [h]
-    change Q⁻¹ * (η * StandardCap.metric.inner x.val (D a) (D b)) = c * StandardCap.metric.inner x.val (D a) (D b)
+    change Q⁻¹ * (η * Neck.metric.inner x.val (D a) (D b)) = c * Neck.metric.inner x.val (D a) (D b)
     ring
   dsimp only
   intro u v hplane
-  let G := StandardCap.metric.inner x.val (D u) (D u) * StandardCap.metric.inner x.val (D v) (D v) -
-    StandardCap.metric.inner x.val (D u) (D v) ^ 2
+  let G := Neck.metric.inner x.val (D u) (D u) * Neck.metric.inner x.val (D v) (D v) -
+    Neck.metric.inner x.val (D u) (D v) ^ 2
   have hgram : out.inner p u u * out.inner p v v - out.inner p u v ^ 2 = c ^ 2 * G := by
     rw [hm, hm, hm]
     dsimp only [G]
@@ -210,42 +210,42 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     change out.inner p u u * out.inner p v v - out.inner p u v ^ 2 = 0
     rw [hgram, h, mul_zero]
   have hs := fixed_positive_region_uniform_margin A x.val hx (D u) (D v) hG
-  have hsrc : metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) = (1 / 2 : ℝ) * G :=
-    (div_eq_iff hG).mp ((sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x.val (D u) (D v)).symm.trans hs)
+  have hsrc : metricRm04StandardAt Neck.metric x.val (D u) (D v) (D v) (D u) = (1 / 2 : ℝ) * G :=
+    (div_eq_iff hG).mp ((Riemann.sectionalCurvature_eq_metricRm04StandardAt_div Neck.metric x.val (D u) (D v)).symm.trans hs)
   have hn : metricRm04StandardAt out p u v v u =
-      c * metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) := by
+      c * metricRm04StandardAt Neck.metric x.val (D u) (D v) (D v) (D u) := by
     have hscale := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale Q⁻¹ (inv_pos.mpr hQ)
-      (insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u
+      (RicciFlow.Surgery.StandardCap.insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u
     have hp := metricRm04Standard_pullback (insertedMetric hA hAB hη d.controlledMetric) e p u v v u
     have hb := insertedMetric_Rm_inner hA hAB hη d.controlledMetric (e p) hinner (D u) (D v) (D v) (D u)
-    have hr : metricRm04StandardAt (insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u =
-        η * metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) := hp.trans hb
+    have hr : metricRm04StandardAt (RicciFlow.Surgery.StandardCap.insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u =
+        η * metricRm04StandardAt Neck.metric x.val (D u) (D v) (D v) (D u) := hp.trans hb
     exact hscale.trans ((congrArg (fun t : ℝ => Q⁻¹ * t) hr).trans (by dsimp only [c]; ring))
   change sectionalCurvature out p u v = Q / (2 * η)
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div, hn, hsrc, hgram]
+  rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, hn, hsrc, hgram]
   dsimp only [c]
   field_simp [hG, hQ.ne', hη.ne']
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end
 
 section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 abbrev StaticPinchingInsertion.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StaticPinchingInsertion.Cap := {x : StaticPinchingInsertion.E3 // ‖x‖ ≤ transitionEnd}
 local instance StaticPinchingInsertion.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) StaticPinchingInsertion.Cap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ StaticPinchingInsertion.Cap := closedBall_isManifold transitionEnd_pos
 local instance StaticPinchingInsertion.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace StaticPinchingInsertion.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+    ChartedSpace StaticPinchingInsertion.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance StaticPinchingInsertion.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
+    IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -255,14 +255,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 structure StaticInsertionAdditionalProperties (C : ℕ → ℝ)
     {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) : Prop where
-  deep_metric : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ deepRegion A → ∀ v u : TangentSpace (𝓡∂ 3) x,
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) : Prop where
+  deep_metric : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ RicciFlow.Surgery.StandardCap.deepRegion A → ∀ v u : TangentSpace (𝓡∂ 3) x,
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric).inner (w.data.capMap x)
       (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x u) =
-    (1 - Real.sqrt δ) * StandardCap.metric.inner x.val
+    (1 - Real.sqrt δ) * Neck.metric.inner x.val
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x v)
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x u)
-  positive_region : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ positiveRegion A →
+  positive_region : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ RicciFlow.Surgery.StandardCap.positiveRegion A →
     ∀ u v : TangentSpace (𝓡 3) (w.data.capMap x),
       w.data.outMetric.inner (w.data.capMap x) u u * w.data.outMetric.inner (w.data.capMap x) v v -
         w.data.outMetric.inner (w.data.capMap x) u v ^ 2 ≠ 0 →
@@ -294,9 +294,9 @@ theorem exists_staticInsertion_with_additional_properties :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ (m + 4)),
-          ∃ w : CanonicalStaticInsertionWitness d A hA D m ε,
+          ∃ w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε,
             StaticInsertionAdditionalProperties C w := by
-  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := exists_uniform_positiveCoordinate_static_estimates
+  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := StaticThresholds.exists_uniform_positiveCoordinate_static_estimates
   refine ⟨C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε
   obtain ⟨δ₀, hδ₀, hhalf, hb⟩ := hmod D hD m ε hε
@@ -305,10 +305,10 @@ theorem exists_staticInsertion_with_additional_properties :
   obtain ⟨hAB, hfit, htip, hbound⟩ := hb δ hδ hle
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   obtain ⟨hclose, hR, hHI, hder⟩ := hbound g x₀ d.oriented
-  let w := canonicalStaticInsertionWitness d A hA D hD m ε hAB hfit htip hclose
+  let w := RicciFlow.Surgery.StandardCap.canonicalStaticInsertionWitness d A hA D hD m ε hAB hfit htip hclose
   refine ⟨w, ?_⟩
   refine
-    { deep_metric := normalizedDatum_positiveSideInsertionMetric_fixed_deep d.oriented hA hAB
+    { deep_metric := RicciFlow.Surgery.StandardCap.normalizedDatum_positiveSideInsertionMetric_fixed_deep d.oriented hA hAB
       positive_region := ?_
       hamiltonIvey := ?_
       scalar_floor := fun L₀ hL₀ _ x => hL₀.trans (hR x).le
@@ -325,43 +325,43 @@ theorem exists_staticInsertion_with_additional_properties :
     have he := d.oriented_controlledMap q
     rw [he]
     exact hin _
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end
 
 section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FixedStaticInsertion.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FixedStaticInsertion.Cap := {x : FixedStaticInsertion.E3 // ‖x‖ ≤ transitionEnd}
-local instance FixedStaticInsertion.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) FixedStaticInsertion.Cap := closedBallChartedSpace transitionEnd_pos
-local instance FixedStaticInsertion.instIsManifoldCap : IsManifold (𝓡∂ 3) ∞ FixedStaticInsertion.Cap := closedBall_isManifold transitionEnd_pos
-local instance FixedStaticInsertion.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FixedStaticInsertion.E3 (InsertionQuotient hB) :=
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
+abbrev StaticPinchingInsertion.FixedStaticInsertion.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StaticPinchingInsertion.FixedStaticInsertion.Cap := {x : FixedStaticInsertion.E3 // ‖x‖ ≤ transitionEnd}
+local instance StaticPinchingInsertion.FixedStaticInsertion.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) FixedStaticInsertion.Cap := closedBallChartedSpace transitionEnd_pos
+local instance StaticPinchingInsertion.FixedStaticInsertion.instIsManifoldCap : IsManifold (𝓡∂ 3) ∞ FixedStaticInsertion.Cap := closedBall_isManifold transitionEnd_pos
+local instance StaticPinchingInsertion.FixedStaticInsertion.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FixedStaticInsertion.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FixedStaticInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance StaticPinchingInsertion.FixedStaticInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-local instance FixedStaticInsertion.instMeasurableSpaceE3 : MeasurableSpace FixedStaticInsertion.E3 := borel FixedStaticInsertion.E3
-local instance FixedStaticInsertion.instBorelSpaceE3 : BorelSpace FixedStaticInsertion.E3 := ⟨rfl⟩
-private local instance FixedStaticInsertion.instMeasurableSpaceOpens (U : Opens FixedStaticInsertion.E3) : MeasurableSpace U := borel U
-private local instance FixedStaticInsertion.instBorelSpaceOpens (U : Opens FixedStaticInsertion.E3) : BorelSpace U := ⟨rfl⟩
+local instance StaticPinchingInsertion.FixedStaticInsertion.instMeasurableSpaceE3 : MeasurableSpace FixedStaticInsertion.E3 := borel FixedStaticInsertion.E3
+local instance StaticPinchingInsertion.FixedStaticInsertion.instBorelSpaceE3 : BorelSpace FixedStaticInsertion.E3 := ⟨rfl⟩
+private local instance StaticPinchingInsertion.FixedStaticInsertion.instMeasurableSpaceOpens (U : Opens StaticPinchingInsertion.FixedStaticInsertion.E3) : MeasurableSpace U := borel U
+private local instance StaticPinchingInsertion.FixedStaticInsertion.instBorelSpaceOpens (U : Opens StaticPinchingInsertion.FixedStaticInsertion.E3) : BorelSpace U := ⟨rfl⟩
 
-local instance FixedStaticInsertion.quotientMeasurable {B : ℝ} {hB : 0 < B} :
-    MeasurableSpace (InsertionQuotient hB) := borel (InsertionQuotient hB)
-local instance FixedStaticInsertion.quotientBorel {B : ℝ} {hB : 0 < B} :
-    BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
+local instance StaticPinchingInsertion.FixedStaticInsertion.quotientMeasurable {B : ℝ} {hB : 0 < B} :
+    MeasurableSpace (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := borel (RicciFlow.Surgery.StandardCap.InsertionQuotient hB)
+local instance StaticPinchingInsertion.FixedStaticInsertion.quotientBorel {B : ℝ} {hB : 0 < B} :
+    BorelSpace (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := ⟨rfl⟩
 
-abbrev FixedStaticInsertion.S2 := Metric.sphere (0 : FixedStaticInsertion.E3) 1
-private def capTip : FixedStaticInsertion.Cap := ⟨0, by simpa using transitionEnd_pos.le⟩
-def FixedStaticInsertion.capPoint {B : ℝ} (hB : 0 < B) (x : FixedStaticInsertion.Cap) : insertionBall B :=
+abbrev StaticPinchingInsertion.FixedStaticInsertion.S2 := Metric.sphere (0 : FixedStaticInsertion.E3) 1
+private def capTip : StaticPinchingInsertion.FixedStaticInsertion.Cap := ⟨0, by simpa using transitionEnd_pos.le⟩
+def StaticPinchingInsertion.FixedStaticInsertion.capPoint {B : ℝ} (hB : 0 < B) (x : FixedStaticInsertion.Cap) : insertionBall B :=
   ⟨x.val, x.property.trans_lt (lt_add_of_pos_right transitionEnd hB)⟩
-def FixedStaticInsertion.retainedPoint {B : ℝ} (q : FixedStaticInsertion.S2 × Ico (0 : ℝ) B) : insertionBall B :=
+def StaticPinchingInsertion.FixedStaticInsertion.retainedPoint {B : ℝ} (q : FixedStaticInsertion.S2 × Ico (0 : ℝ) B) : insertionBall B :=
   ⟨(transitionEnd + q.2.val) • (q.1 : FixedStaticInsertion.E3), by
     change ‖(transitionEnd + q.2.val) • (q.1 : FixedStaticInsertion.E3)‖ < transitionEnd + B
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (add_pos_of_pos_of_nonneg transitionEnd_pos q.2.property.1),
@@ -376,18 +376,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem fixedStaticInsertion_original_cap_range {B : ℝ} (hB : 0 < B) :
     range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) =
       (radialCapAttachmentDiffeomorph transitionEnd_pos hB) ⁻¹'
-        {x : insertionBall B | ‖(x : FixedStaticInsertion.E3)‖ ≤ transitionEnd} := by
-  let D : InsertionQuotient hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall B :=
+        {x : insertionBall B | ‖(x : StaticPinchingInsertion.FixedStaticInsertion.E3)‖ ≤ transitionEnd} := by
+  let D : RicciFlow.Surgery.StandardCap.InsertionQuotient hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall B :=
     radialCapAttachmentDiffeomorph transitionEnd_pos hB
   ext p
   constructor
   · rintro ⟨x, rfl⟩
-    change ‖(D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : FixedStaticInsertion.E3)‖ ≤ transitionEnd
-    rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : FixedStaticInsertion.E3) = x.val from
+    change ‖(D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : StaticPinchingInsertion.FixedStaticInsertion.E3)‖ ≤ transitionEnd
+    rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : StaticPinchingInsertion.FixedStaticInsertion.E3) = x.val from
       radialCapAttachmentHomeomorph_cap transitionEnd_pos hB x]
     exact x.property
   · intro hp
-    let x : FixedStaticInsertion.Cap := ⟨(D p).val, hp⟩
+    let x : StaticPinchingInsertion.FixedStaticInsertion.Cap := ⟨(D p).val, hp⟩
     refine ⟨x, D.injective ?_⟩
     apply Subtype.ext
     exact radialCapAttachmentHomeomorph_cap transitionEnd_pos hB x
@@ -423,11 +423,11 @@ private theorem fixedStaticInsertion_precision_for_input_error (A : ℝ) (hA : 0
 
 private theorem fixedStaticInsertion_quotient_cap_volume_eq (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
-    riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
+    riemannianVolumeMeasure (𝓡 3) (RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos))
       (d.positiveSideInsertionMetric hA hAB)
       (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary (inv_pos.mpr d.precision_pos)))) =
     riemannianVolumeMeasure (𝓡 3) (insertionBall δ⁻¹) (d.positiveSideCollapseMetric hA hAB)
-      {x | ‖(x : FixedStaticInsertion.E3)‖ ≤ transitionEnd} := by
+      {x | ‖(x : StaticPinchingInsertion.FixedStaticInsertion.E3)‖ ≤ transitionEnd} := by
   rw [fixedStaticInsertion_original_cap_range, d.positiveSideInsertionMetric_eq_pullback_collapseMetric hA hAB]
   exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_pullbackOpen_preimage (d.positiveSideCollapseMetric hA hAB)
     (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos))
@@ -443,10 +443,10 @@ private theorem fixedStaticInsertion_cap_volume_bound (A : ℝ) (hA : 0 < A) :
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
           let hB := inv_pos.mpr d.precision_pos
           letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
-          riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
+          riemannianVolumeMeasure (𝓡 3) (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) StaticPinchingInsertion.FixedStaticInsertion.E3 Neck.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := fixedStaticInsertion_precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -457,8 +457,8 @@ private theorem fixedStaticInsertion_cap_volume_bound (A : ℝ) (hA : 0 < A) :
   dsimp only
   have hin : metricDerivENormSupOn
       {q : openCylinder δ⁻¹ | q.val.2 ∈ Icc (-2 * A) 0} 0 d.controlledMetric
-      ((roundCylinderMetric (E := FixedStaticInsertion.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
-      ((roundCylinderMetric (E := FixedStaticInsertion.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
+      ((roundCylinderMetric (E := StaticPinchingInsertion.FixedStaticInsertion.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
+      ((roundCylinderMetric (E := StaticPinchingInsertion.FixedStaticInsertion.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
     (metricDerivENormSupOn_mono (subset_univ _) (Nat.zero_le k) _ _ _).trans_lt d.controlledMetric_error_lt
   have hsum := ENNReal.add_lt_add_right (a := ENNReal.ofReal (Real.sqrt δ)) ENNReal.ofReal_ne_top hin
   rw [← ENNReal.ofReal_add hδ.le (Real.sqrt_nonneg _)] at hsum
@@ -480,13 +480,13 @@ private theorem fixedStaticInsertion_wholeCap_metric_domination (A : ℝ) (hA : 
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
         let j := adjunctionCell (radialCapBoundary transitionEnd_pos)
           (retainedBoundary (inv_pos.mpr d.precision_pos))
-        ∀ (x : FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
+        ∀ (x : StaticPinchingInsertion.FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos
             (d.oriented.positiveSideInsertionMetric hA hAB)).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * StandardCap.metric.inner x.val
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v) := by
+          2 * Neck.metric.inner x.val
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v)
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v) := by
   obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA 0 (by norm_num) 0 (1 / 2) (by norm_num)
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -497,20 +497,20 @@ private theorem fixedStaticInsertion_wholeCap_metric_domination (A : ℝ) (hA : 
   have hn := hb k (Nat.zero_le k) g x₀ d.oriented
   dsimp only
   intro x v
-  rw [d.oriented.positiveSideInsertionMetric_normalization, insertedQuotientMetric_cap]
+  rw [d.oriented.positiveSideInsertionMetric_normalization, RicciFlow.Surgery.StandardCap.insertedQuotientMetric_cap]
   let q : insertionBall δ⁻¹ := ⟨x.val, x.property.trans_lt
     (lt_add_of_pos_right transitionEnd (inv_pos.mpr hδ))⟩
-  let u : TangentSpace (𝓡 3) q := mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v
+  let u : TangentSpace (𝓡 3) q := mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v
   have hq : q ∈ {z : insertionBall δ⁻¹ | ‖z.val‖ ≤ transitionEnd + 0} := by
     change ‖x.val‖ ≤ transitionEnd + 0
     simpa only [add_zero] using x.property
   have hu := (inner_bounds_of_metricDerivENormSupOn_lt
-    (StandardCap.metric.restrictOpen (insertionBall δ⁻¹))
+    (Neck.metric.restrictOpen (insertionBall δ⁻¹))
     (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric)
     hn hq u).2
-  have hnonneg := metric_inner_self_nonneg (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) q u
+  have hnonneg := metric_inner_self_nonneg (Neck.metric.restrictOpen (insertionBall δ⁻¹)) q u
   change (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric).inner q u u ≤
-    2 * (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
+    2 * (Neck.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
 private theorem fixedStaticInsertion_ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves
@@ -540,15 +540,15 @@ private theorem fixedStaticInsertion_exists_wholeCap_metric_and_volume_bounds (A
         let j := adjunctionCell (radialCapBoundary transitionEnd_pos)
           (retainedBoundary (inv_pos.mpr d.precision_pos))
         let out := d.oriented.positiveSideInsertionMetric hA hAB
-        (∀ (x : FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
+        (∀ (x : StaticPinchingInsertion.FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos out).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * StandardCap.metric.inner x.val
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)) ∧
-        riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos)) out (range j) ≤
+          2 * Neck.metric.inner x.val
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v)
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v)) ∧
+        riemannianVolumeMeasure (𝓡 3) (RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos)) out (range j) ≤
           ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) StaticPinchingInsertion.FixedStaticInsertion.E3 Neck.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δd, hδd, hdhalf, hd⟩ := fixedStaticInsertion_wholeCap_metric_domination A hA
   obtain ⟨δv, hδv, _, hv⟩ := fixedStaticInsertion_cap_volume_bound A hA
   refine ⟨min δd δv, lt_min hδd hδv, (min_le_left _ _).trans_lt hdhalf, ?_⟩
@@ -572,50 +572,50 @@ private theorem fixedStaticInsertion_exists_wholeCap_metric_and_volume_bounds (A
 
 structure FixedStaticInsertionProperties (C : ℕ → ℝ)
     {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) : Prop where
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) : Prop where
   additional : StaticInsertionAdditionalProperties C w
   wide_embedding : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-    (wideModelMap (inv_pos.mpr d.precision_pos))
+    (RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr d.precision_pos))
   wide_local : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-    (wideModelMap (inv_pos.mpr d.precision_pos))
-  wide_cap : ∀ x : FixedStaticInsertion.Cap, wideModelMap (inv_pos.mpr d.precision_pos)
-    (FixedStaticInsertion.capPoint (inv_pos.mpr d.precision_pos) x) = w.data.capMap x
-  wide_retained : ∀ q : FixedStaticInsertion.S2 × Ico (0 : ℝ) δ⁻¹,
-    wideModelMap (inv_pos.mpr d.precision_pos) (FixedStaticInsertion.retainedPoint q) = w.data.retainedInclusion q
-  cap_metric : ∀ (x : FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
+    (RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr d.precision_pos))
+  wide_cap : ∀ x : StaticPinchingInsertion.FixedStaticInsertion.Cap, RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr d.precision_pos)
+    (StaticPinchingInsertion.FixedStaticInsertion.capPoint (inv_pos.mpr d.precision_pos) x) = w.data.capMap x
+  wide_retained : ∀ q : StaticPinchingInsertion.FixedStaticInsertion.S2 × Ico (0 : ℝ) δ⁻¹,
+    RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr d.precision_pos) (StaticPinchingInsertion.FixedStaticInsertion.retainedPoint q) = w.data.retainedInclusion q
+  cap_metric : ∀ (x : StaticPinchingInsertion.FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric).inner (w.data.capMap x)
       (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) ≤
-      2 * StandardCap.metric.inner x.val
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
-  cap_volume : riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
+      2 * Neck.metric.inner x.val
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.FixedStaticInsertion.Cap → StaticPinchingInsertion.FixedStaticInsertion.E3) x v)
+  cap_volume : riemannianVolumeMeasure (𝓡 3) (RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos))
     w.data.outMetric (range w.data.capMap) ≤
       ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-        riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
+        riemannianVolumeMeasure (𝓡 3) StaticPinchingInsertion.FixedStaticInsertion.E3 Neck.metric {x | ‖x‖ ≤ transitionEnd}
 
 theorem exists_fixed_static_insertion :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∃ δBase : ℝ, 0 < δBase ∧ δBase < 1 / 2 ∧
-      ∃ δRequest : StaticRequest → ℝ, (∀ P, 0 < δRequest P ∧ δRequest P ≤ δBase) ∧
+      ∃ δRequest : RicciFlow.Surgery.StandardCap.StaticRequest → ℝ, (∀ P, 0 < δRequest P ∧ δRequest P ≤ δBase) ∧
       ∀ (δ : ℝ), 0 < δ → δ ≤ δBase → ∀ (k : ℕ) (hk : 8 ≤ k),
         ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
-        ∃ w : CanonicalStaticInsertionWitness (d.lowerOrder hk) A hA 1 4 1,
+        ∃ w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness (d.lowerOrder hk) A hA 1 4 1,
           FixedStaticInsertionProperties C w ∧
-          ∀ P : StaticRequest, δ ≤ δRequest P → max 8 P.order ≤ k →
+          ∀ P : RicciFlow.Surgery.StandardCap.StaticRequest, δ ≤ δRequest P → max 8 P.order ≤ k →
             P.IsSatisfied w.data.outMetric (metricScalarAt g x₀) d.scalar_pos
-              (insertionBall δ⁻¹) (wideModelMap (inv_pos.mpr d.precision_pos))
-              (wideModelMap_isLocalDiffeomorph (inv_pos.mpr d.precision_pos))
-              (wideModelMap_isSmoothEmbedding (inv_pos.mpr d.precision_pos)).isEmbedding.injective
+              (insertionBall δ⁻¹) (RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr d.precision_pos))
+              (RicciFlow.Surgery.StandardCap.wideModelMap_isLocalDiffeomorph (inv_pos.mpr d.precision_pos))
+              (RicciFlow.Surgery.StandardCap.wideModelMap_isSmoothEmbedding (inv_pos.mpr d.precision_pos)).isEmbedding.injective
               w.data.tip := by
   classical
   obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := exists_staticInsertion_with_additional_properties
   obtain ⟨δb, hδb, hbhalf, hb⟩ := hmod 1 (by norm_num) 4 1 (by norm_num)
   obtain ⟨δv, hδv, _, hv⟩ := fixedStaticInsertion_exists_wholeCap_metric_and_volume_bounds A hA
-  choose δR hδR hRhalf hR using fun P : StaticRequest => exists_wideModel_request_threshold A hA P
+  choose δR hδR hRhalf hR using fun P : RicciFlow.Surgery.StandardCap.StaticRequest => RicciFlow.Surgery.StandardCap.exists_wideModel_request_threshold A hA P
   refine ⟨C, hC, A, hA, hsmall, min δb δv, lt_min hδb hδv,
     (min_le_left _ _).trans_lt hbhalf, fun P => min (min δb δv) (δR P),
     fun P => ⟨lt_min (lt_min hδb hδv) (hδR P), min_le_left _ _⟩, ?_⟩
@@ -630,18 +630,18 @@ theorem exists_fixed_static_insertion :
   refine ⟨w, ?_, ?_⟩
   · refine
       { additional := hw
-        wide_embedding := wideModelMap_isSmoothEmbedding _
-        wide_local := wideModelMap_isLocalDiffeomorph _
+        wide_embedding := RicciFlow.Surgery.StandardCap.wideModelMap_isSmoothEmbedding _
+        wide_local := RicciFlow.Surgery.StandardCap.wideModelMap_isLocalDiffeomorph _
         wide_cap := ?_
         wide_retained := ?_
         cap_metric := ?_
         cap_volume := ?_ }
     · intro x
       rw [hcapMap]
-      exact wideModelMap_cap _ x
+      exact RicciFlow.Surgery.StandardCap.wideModelMap_cap _ x
     · intro q
       rw [w.properties.retainedInclusion_eq]
-      exact wideModelMap_retained _ q
+      exact RicciFlow.Surgery.StandardCap.wideModelMap_retained _ q
     · intro x v
       rw [hcapMap, hmetric]
       exact hbounds.1 x v
@@ -654,7 +654,7 @@ theorem exists_fixed_static_insertion :
       w.properties.tip_eq.trans (congrFun w.properties.capInclusion_eq capTip)
     rw [hmetric, htip]
     exact h
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end
 
 section
@@ -662,17 +662,17 @@ open DifferentialGeometry.Geometry.Neck.StandardCap
 
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev StaticPinchingInsertionOrder.E3 := EuclideanSpace ℝ (Fin 3)
-local instance StaticPinchingInsertionOrder.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace StaticPinchingInsertionOrder.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance StaticPinchingInsertionOrder.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
+abbrev StaticPinchingInsertion.StaticPinchingInsertionOrder.E3 := EuclideanSpace ℝ (Fin 3)
+local instance StaticPinchingInsertion.StaticPinchingInsertionOrder.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace StaticPinchingInsertionOrder.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance StaticPinchingInsertion.StaticPinchingInsertionOrder.quotientIsManifold {B : ℝ} {hB : 0 < B} :
+    IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :
@@ -689,11 +689,11 @@ theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
               let out := d.positiveSideInsertionMetric hA hAB
               metricDerivENormSupOn
-                {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
-                (modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
+                {x : RicciFlow.Surgery.StandardCap.modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+                (RicciFlow.Surgery.StandardCap.modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
                   (scaleMetric (metricScalarAt g x₀) d.scalar_pos out))
-                (metric.restrictOpen (modelWindow (D + 1)))
-                (metric.restrictOpen (modelWindow (D + 1))) <
+                (metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1)))
+                (metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1))) <
                 ENNReal.ofReal ε ∧
               (∀ x, 0 < metricScalarAt out x) ∧
               (∀ a : ℝ, 0 < a →
@@ -706,18 +706,18 @@ theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :
                   2 * leastCurvatureOperatorEigenvalueAt out x
                     (metricAlgebraicCurvatureTensorAt out x)) ∈
                   fixedHamiltonIveyRegion a) ∧
-              ∀ q : InsertionQuotient (inv_pos.mpr d.precision_pos),
+              ∀ q : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos),
                 q ∈ range (adjunctionCell (radialCapBoundary transitionEnd_pos)
                   (retainedBoundary (inv_pos.mpr d.precision_pos))) →
                 (∀ j ≤ m, Real.sqrt (normSq0S out q (4 + j) (iterCov out 4 (metricRm04 out) j q)) ≤
                   C j * (metricScalarAt g x₀) ^ (1 + (j : ℝ) / 2)) ∧
                   |metricScalarAt out q| ≤ C 0 * metricScalarAt g x₀ := by
-  obtain ⟨C, hC, hder⟩ := exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
+  obtain ⟨C, hC, hder⟩ := StaticThresholds.exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
   obtain ⟨A, hA, hAsmall, δp, hδp, hδphalf, hpin⟩ :=
-    exists_normalizedDatum_positiveSideInsertionMetric_pinching
+    StaticThresholds.exists_normalizedDatum_positiveSideInsertionMetric_pinching
   refine ⟨C, hC, A, hA, hAsmall, ?_⟩
   intro D hD m ε hε
-  obtain ⟨δw, hδw, _, hwin⟩ := exists_normalizedDatum_modelWindow_error_lt A hA D hD m ε hε
+  obtain ⟨δw, hδw, _, hwin⟩ := RicciFlow.Surgery.StandardCap.exists_normalizedDatum_modelWindow_error_lt A hA D hD m ε hε
   obtain ⟨δc, hδc, _, hcurv⟩ := hder A hA m
   let δt := (2 * A + 5 * transitionEnd / 2 + 3)⁻¹
   have hδt : 0 < δt := inv_pos.mpr (by linarith [transitionEnd_pos])
@@ -749,7 +749,7 @@ theorem exists_staticInsertion_with_additional_properties_of_m_add_four_le :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
-          ∃ w : CanonicalStaticInsertionWitness d A hA D m ε,
+          ∃ w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε,
             StaticInsertionAdditionalProperties C w := by
   obtain ⟨C, hC, A, hA, hsmall, hmod⟩ :=
     exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le
@@ -761,10 +761,10 @@ theorem exists_staticInsertion_with_additional_properties_of_m_add_four_le :
   obtain ⟨hAB, hfit, htip, hbound⟩ := hb δ hδ hle
   intro k hk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   obtain ⟨hclose, hR, hHI, hder⟩ := hbound k hk g x₀ d.oriented
-  let w := canonicalStaticInsertionWitness d A hA D hD m ε hAB hfit htip hclose
+  let w := RicciFlow.Surgery.StandardCap.canonicalStaticInsertionWitness d A hA D hD m ε hAB hfit htip hclose
   refine ⟨w, ?_⟩
   refine
-    { deep_metric := normalizedDatum_positiveSideInsertionMetric_fixed_deep d.oriented hA hAB
+    { deep_metric := RicciFlow.Surgery.StandardCap.normalizedDatum_positiveSideInsertionMetric_fixed_deep d.oriented hA hAB
       positive_region := ?_
       hamiltonIvey := ?_
       scalar_floor := fun L₀ hL₀ _ x => hL₀.trans (hR x).le
@@ -783,7 +783,7 @@ theorem exists_staticInsertion_with_additional_properties_of_m_add_four_le :
     rw [he]
     exact hin _
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end
 
 section
@@ -791,21 +791,21 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 universe u v w
-abbrev FixedRecenteredInsertion.E3 := EuclideanSpace ℝ (Fin 3)
-local instance FixedRecenteredInsertion.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} :
-    ChartedSpace FixedRecenteredInsertion.E3 (InsertionQuotient hB) :=
+abbrev StaticPinchingInsertion.FixedRecenteredInsertion.E3 := EuclideanSpace ℝ (Fin 3)
+local instance StaticPinchingInsertion.FixedRecenteredInsertion.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} :
+    ChartedSpace FixedRecenteredInsertion.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FixedRecenteredInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance StaticPinchingInsertion.FixedRecenteredInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} :
+    IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 theorem exists_fixed_recentered_insertion :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
       ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∃ δBase : ℝ, 0 < δBase ∧ δBase < 1 / 4 ∧
-      ∃ δRequest : StaticRequest → ℝ, (∀ P, 0 < δRequest P ∧ δRequest P ≤ δBase) ∧
+      ∃ δRequest : RicciFlow.Surgery.StandardCap.StaticRequest → ℝ, (∀ P, 0 < δRequest P ∧ δRequest P ≤ δBase) ∧
       ∀ (δ : ℝ), 0 < δ → δ ≤ δBase → ∀ (k : ℕ) (hk : 8 ≤ k),
       ∀ {E : Type u} {H : Type v} {M : Type w}
         [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -818,13 +818,13 @@ theorem exists_fixed_recentered_insertion :
         ∃ drec : normalizedDatum g (d.offsetPoint hσ) (c * δ) k,
           drec.map = d.recenteringMap hσ hfit ∧ drec.retainedSide = true ∧
           |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤ c * δ ∧
-        ∃ out : CanonicalStaticInsertionWitness (drec.lowerOrder hk) A hA 1 4 1,
+        ∃ out : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness (drec.lowerOrder hk) A hA 1 4 1,
           FixedStaticInsertionProperties C out ∧
-          ∀ P : StaticRequest, δ ≤ δRequest P → max 8 P.order ≤ k →
+          ∀ P : RicciFlow.Surgery.StandardCap.StaticRequest, δ ≤ δRequest P → max 8 P.order ≤ k →
             P.IsSatisfied out.data.outMetric (metricScalarAt g (d.offsetPoint hσ)) drec.scalar_pos
-              (insertionBall (c * δ)⁻¹) (wideModelMap (inv_pos.mpr drec.precision_pos))
-              (wideModelMap_isLocalDiffeomorph (inv_pos.mpr drec.precision_pos))
-              (wideModelMap_isSmoothEmbedding (inv_pos.mpr drec.precision_pos)).isEmbedding.injective
+              (insertionBall (c * δ)⁻¹) (RicciFlow.Surgery.StandardCap.wideModelMap (inv_pos.mpr drec.precision_pos))
+              (RicciFlow.Surgery.StandardCap.wideModelMap_isLocalDiffeomorph (inv_pos.mpr drec.precision_pos))
+              (RicciFlow.Surgery.StandardCap.wideModelMap_isSmoothEmbedding (inv_pos.mpr drec.precision_pos)).isEmbedding.injective
               out.data.tip := by
   obtain ⟨c, δrec, hc, hδrec, hrec⟩ := exists_fixed_offset_recentering.{u, v, w}
   obtain ⟨C, hC, A, hA, hsmall, δb, hδb, _, δR, hδR, hb⟩ := exists_fixed_static_insertion.{u, v, w}
@@ -849,5 +849,5 @@ theorem exists_fixed_recentered_insertion :
   apply hreq P _ hPk
   have h : δ ≤ δR P / c := hleP.trans (min_le_right _ _)
   exact (mul_comm c δ) ▸ (le_div_iff₀ hcpos).mp h
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end

@@ -15,7 +15,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance BallNeckDeterminant.ballCharts :
+local instance Decomposition.BallNeckDeterminant.ballCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 

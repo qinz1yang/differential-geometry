@@ -6,8 +6,8 @@ public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 noncomputable def markGrid (b : ℕ → ℝ) : ℕ → ℕ → ℝ
   | 0, w => antidiagonalTupleGridWindow b (w + 1)
@@ -55,8 +55,8 @@ lemma mulConst_mono {a c a' c' : ℕ} (ha : a ≤ a') (hc : c ≤ c') :
       antidiagonalTupleGridWindowMulConst a' c' := by
   have hnn : ∀ j k : ℕ, (0 : ℝ) ≤
       Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k :=
-    fun j k => mul_nonneg (compositionGridCount_nonneg j)
-      (compositionGridCount_nonneg k)
+    fun j k => mul_nonneg (Combinatorics.compositionGridCount_nonneg j)
+      (Combinatorics.compositionGridCount_nonneg k)
   rw [antidiagonalTupleGridWindowMulConst, antidiagonalTupleGridWindowMulConst]
   have h1 : (∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
         Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k) ≤
@@ -183,7 +183,7 @@ lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
     ∀ (n : ℕ) (e : Fin n → ℕ),
       (∏ m : Fin n, b (e m)) ≤ Combinatorics.compositionGrid b (∑ m, e m)
   | 0, e => by
-      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, compositionGrid_zero]
+      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, Combinatorics.compositionGrid_zero]
   | (n + 1), e => by
       rw [Fin.prod_univ_succ, Fin.sum_univ_succ]
       have hih := prodLeGrid b hb hb0 n (fun m => e m.succ)
@@ -195,7 +195,7 @@ lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
           exact le_trans (mul_le_of_le_one_left htail hb0) hih
       | (q + 1) =>
           refine le_trans (mul_le_mul_of_nonneg_left hih (hb _)) ?_
-          have h := single_factor_mul_compositionGrid_le b hb
+          have h := Combinatorics.single_factor_mul_compositionGrid_le b hb
             (∑ m : Fin n, e m.succ) (q + 1) (by omega)
           rwa [Nat.add_comm (∑ m : Fin n, e m.succ) (q + 1)] at h
 
@@ -236,5 +236,5 @@ lemma atgLeMark1 (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) (i 
     _ = ((Finset.Nat.antidiagonalTuple n (i + 1)).card : ℝ) * markGrid b 1 i := by
         rw [Finset.sum_const, nsmul_eq_mul]
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev

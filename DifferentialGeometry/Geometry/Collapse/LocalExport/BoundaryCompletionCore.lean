@@ -13,16 +13,16 @@ section MoveBoundaryLevelMargins
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Margins
 
@@ -41,7 +41,7 @@ theorem distanceToBoundary_ne_top_of_distance_ratio {p : W.Carrier} {r n : ℝ}
 
 theorem ofReal_lt_of_near_level
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (a p : W.pieceInterior ⊤) {ρa c m C n : ℝ} (hρa : 0 < ρa) (hc : 0 ≤ c) (hm : 0 < m)
     (hCn : (c + 3) * C ≤ m * n)
     (hbcp : n * (distanceToBoundary W g a).toReal / ((distanceToBoundary W g a).toReal + 3) <
@@ -76,7 +76,7 @@ theorem ofReal_lt_of_near_level
     have h1 : C * (n * ρa) < C * (c + 3) := mul_lt_mul_of_pos_left (by linarith) hCpos
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨a⟩
-  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle a p).trans_lt hap
+  have hdist := (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle a p).trans_lt hap
   have htri := distanceToBoundary_le_add W g p.val a.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g p < ENNReal.ofReal (c + m) := by
@@ -90,7 +90,7 @@ theorem ofReal_lt_of_near_level
 
 theorem margin_level_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔn : 23 * Δ ≤ 15 * n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -101,7 +101,7 @@ theorem margin_level_completion
         a ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 20 < distanceToBoundary W g x} := by
   let _ := inducedMetricSpace ĝ
   intro p hp a hap
-  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary W g a
+  obtain ⟨s, hs, hsD⟩ := DifferentialGeometry.Geometry.Boundary.exists_pos_ofReal_le_distanceToBoundary W g a
   have hDa : 0 < distanceToBoundary W g a := (ENNReal.ofReal_pos.mpr hs).trans_le hsD
   have hvz : riemannianEDistOf ĝ a p < ENNReal.ofReal (Δ * ρ a) := by
     rw [inducedMetricSpace_hmetric ĝ a p]
@@ -114,7 +114,7 @@ theorem margin_level_completion
 
 theorem ofReal_lt_of_near_centre
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (a x : W.pieceInterior ⊤) {ρa c₀ c₁ C n : ℝ} (hρa : 0 < ρa) (hc₀ : 0 ≤ c₀) (hc01 : c₀ < c₁)
     (hCn : (c₁ + 3) * C ≤ (c₁ - c₀) * n)
     (hbcp : n * (distanceToBoundary W g a).toReal / ((distanceToBoundary W g a).toReal + 3) <
@@ -150,7 +150,7 @@ theorem ofReal_lt_of_near_centre
   have hDx : distanceToBoundary W g x ≤ ENNReal.ofReal c₀ := not_lt.mp hx
   have hxtop : distanceToBoundary W g x ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hDx
   have : Nonempty (W.pieceInterior ⊤) := ⟨a⟩
-  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle a x).trans_lt hax
+  have hdist := (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle a x).trans_lt hax
   have htri := distanceToBoundary_le_add W g a.val x.val
   have hlt : distanceToBoundary W g a < ENNReal.ofReal d := by
     calc distanceToBoundary W g a ≤ distanceToBoundary W g x + riemannianEDistOf g a.val x.val :=
@@ -165,7 +165,7 @@ theorem ofReal_lt_of_near_centre
 
 theorem ball_subset_level_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔn : 2300 * Δ ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -268,36 +268,35 @@ section MoveBoundaryPointData
 
 open Set Manifold Bundle
 open scoped ENNReal Manifold
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem completion_attained_data (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p)
     (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 5 < distanceToBoundary W g q)
     {w r L : ℝ} (hr : 0 < r) (hr2 : r ≤ 2 * ρ q) (hL : 0 ≤ L) (hn16 : 16 ≤ n) (hnL : 8 * L ≤ n)
-    (hvol : ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3))
+    (hvol : DifferentialGeometry.Geometry.Measure.ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3))
     (hsec : ∀ y ∈ riemannianBallOf g q.val (L * ρ q),
       SectionalBoundedBelowAt g y (-((L * ρ q) ^ 2)⁻¹)) :
-    ballVolume ĝ q r = ENNReal.ofReal (w * r ^ 3) ∧
+    DifferentialGeometry.Geometry.Measure.ballVolume ĝ q r = ENNReal.ofReal (w * r ^ 3) ∧
       ∀ y ∈ riemannianBallOf ĝ q (L * ρ q),
         SectionalBoundedBelowAt ĝ y (-((L * ρ q) ^ 2)⁻¹) := by
-  have hdata_u := completion_cut_local_data (a := 4) W g (pieceInteriorMetric W g ⊤)
+  have hdata_u := completion_cut_local_data (a := 4) W g (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤)
     (by norm_num) (fun _ _ => rfl) (ρ := 1) one_pos
   have hbudget : ∀ {C : ℝ}, 0 ≤ C → 24 * C ≤ n →
       ENNReal.ofReal (3 * C * ρ q + 4) < distanceToBoundary W g q :=
@@ -306,48 +305,48 @@ theorem completion_attained_data (W : CompactCarrier.{u}) [ConnectedSpace W.Carr
     (isOpen_lt_distanceToBoundary W g 4).preimage continuous_subtype_val
   have heqU : ∀ x ∈ {x : W.pieceInterior ⊤ |
       ENNReal.ofReal 4 < distanceToBoundary W g x},
-      (pieceInteriorMetric W g ⊤).inner x = ĝ.inner x :=
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x = ĝ.inner x :=
     fun x hx => (heq x hx.le).symm
   have hb_r := hbudget (C := 2 / 3) (by norm_num) (by linarith)
   have hbud_r : ENNReal.ofReal (r + 4) ≤ distanceToBoundary W g q :=
     (ENNReal.ofReal_le_ofReal (by nlinarith [hρ q])).trans hb_r.le
-  have himg_r : Subtype.val '' riemannianBallOf (pieceInteriorMetric W g ⊤) q r =
+  have himg_r : Subtype.val '' riemannianBallOf (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q r =
       riemannianBallOf g q.val r :=
-    image_val_riemannianBallOf_cut W g (pieceInteriorMetric W g ⊤) (a := 4)
+    image_val_riemannianBallOf_cut W g (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) (a := 4)
       (by norm_num) (fun _ _ => rfl) q hr.le hbud_r
   have hsub_r := riemannianBallOf_subset_lt_distanceToBoundary W g hr.le (by norm_num) hbud_r
-  have hball_u_r : riemannianBallOf (pieceInteriorMetric W g ⊤) q r ⊆
+  have hball_u_r : riemannianBallOf (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q r ⊆
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} := by
     intro y hy
     have hy' : y.val ∈ riemannianBallOf g q.val r := himg_r ▸ ⟨y, hy, rfl⟩
     exact hsub_r hy'
   have hgen_r := DifferentialGeometry.Geometry.Metric.ball_eq_and_bounds_transfer_of_eqOn_ball
-    (g := pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q hr.le hball_u_r
-  have hvol_u : ballVolume (pieceInteriorMetric W g ⊤) q r = ballVolume g q.val r := by
+    (g := Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q hr.le hball_u_r
+  have hvol_u : DifferentialGeometry.Geometry.Measure.ballVolume (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q r = DifferentialGeometry.Geometry.Measure.ballVolume g q.val r := by
     simpa using (hdata_u.2.2 q hr.le (by simpa using hbud_r)).1
   have hb_s := hbudget (C := L / 3) (by positivity) (by linarith)
   have hr' : 3 * (L / 3) * ρ q = L * ρ q := by ring
   rw [hr'] at hb_s
-  have himg_s : Subtype.val '' riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q) =
+  have himg_s : Subtype.val '' riemannianBallOf (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q (L * ρ q) =
       riemannianBallOf g q.val (L * ρ q) :=
-    image_val_riemannianBallOf_cut W g (pieceInteriorMetric W g ⊤) (a := 4)
+    image_val_riemannianBallOf_cut W g (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) (a := 4)
       (by norm_num) (fun _ _ => rfl) q (mul_nonneg hL (hρ q).le) hb_s.le
   have hsub_s := riemannianBallOf_subset_lt_distanceToBoundary W g
     (mul_nonneg hL (hρ q).le) (by norm_num) hb_s.le
-  have hball_u_s : riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q) ⊆
+  have hball_u_s : riemannianBallOf (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q (L * ρ q) ⊆
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} := by
     intro y hy
     have hy' : y.val ∈ riemannianBallOf g q.val (L * ρ q) := himg_s ▸ ⟨y, hy, rfl⟩
     exact hsub_s hy'
   have hgen_s := DifferentialGeometry.Geometry.Metric.ball_eq_and_bounds_transfer_of_eqOn_ball
-    (g := pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q
+    (g := Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q
     (mul_nonneg hL (hρ q).le) hball_u_s
   refine ⟨?_, ?_⟩
-  · simpa only [ballVolume] using hgen_r.2.1.trans hvol_u |>.trans hvol
+  · simpa only [DifferentialGeometry.Geometry.Measure.ballVolume] using hgen_r.2.1.trans hvol_u |>.trans hvol
   · intro y hy
     let κ : ℝ := -((L * ρ q) ^ 2)⁻¹
-    have hsec_u : ∀ z ∈ riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q),
-        SectionalBoundedBelowAt (pieceInteriorMetric W g ⊤) z κ := by
+    have hsec_u : ∀ z ∈ riemannianBallOf (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) q (L * ρ q),
+        SectionalBoundedBelowAt (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) z κ := by
       intro z hz
       have hzU : z ∈ {x : W.pieceInterior ⊤ |
           ENNReal.ofReal 4 < distanceToBoundary W g x} := hball_u_s hz
@@ -362,7 +361,7 @@ theorem exists_uniform_metric_model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 :
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+          ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
         (∀ p, 0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -370,7 +369,7 @@ theorem exists_uniform_metric_model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 :
         8 * L₀ ≤ n → 16 ≤ n →
         ∀ (q : W.pieceInterior ⊤), ENNReal.ofReal 5 < distanceToBoundary W g q →
         ∀ {w r : ℝ}, 0 < w → w < w₀ → 0 < r → r ≤ 2 * ρ q →
-        ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3) →
+        DifferentialGeometry.Geometry.Measure.ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3) →
         (∀ y ∈ riemannianBallOf g q.val (L₀ * ρ q),
           SectionalBoundedBelowAt g y (-((L₀ * ρ q) ^ 2)⁻¹)) →
         ∃ (Y : Type) (mY : MetricSpace Y),
@@ -380,7 +379,7 @@ theorem exists_uniform_metric_model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 :
             (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
               f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
               ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-            Nonempty (@KleinerLottApprox (W.pieceInterior ⊤) Y
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (W.pieceInterior ⊤) Y
               ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) mY q y σ) := by
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmodel⟩ :=
@@ -400,7 +399,7 @@ theorem completion_rank_le_two :
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+          ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
         (∀ p, 0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -408,7 +407,7 @@ theorem completion_rank_le_two :
         8 * L₀ ≤ n → 16 ≤ n →
         ∀ (q : W.pieceInterior ⊤), ENNReal.ofReal 5 < distanceToBoundary W g q →
         ∀ {w r : ℝ}, 0 < w → w < w₀ → 0 < r → r ≤ 2 * ρ q →
-        ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3) →
+        DifferentialGeometry.Geometry.Measure.ballVolume g q.val r = ENNReal.ofReal (w * r ^ 3) →
         (∀ y ∈ riemannianBallOf g q.val (L₀ * ρ q),
           SectionalBoundedBelowAt g y (-((L₀ * ρ q) ^ 2)⁻¹)) →
         (∀ ε : ℝ, ε ≤ threeSplittingExclusionThreshold.{u, 0} →
@@ -435,7 +434,7 @@ theorem scaledSplittingRank_completion_le_two :
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+          ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
         (∀ p, 0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -444,10 +443,10 @@ theorem scaledSplittingRank_completion_le_two :
         ∀ {w : ℝ}, 0 < w → w < w₀ → ∀ (β : ℕ → ℝ),
         β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →
         ∀ (q : W.pieceInterior ⊤), ENNReal.ofReal 5 < distanceToBoundary W g q →
-        firstVolumeScale g q.val w / 2 < ρ q →
+        Volume.firstVolumeScale g q.val w / 2 < ρ q →
         (∀ y ∈ riemannianBallOf g q.val (L₀ * ρ q),
           SectionalBoundedBelowAt g y (-((L₀ * ρ q) ^ 2)⁻¹)) →
-        @scaledSplittingRank.{u, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
+        @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingRank.{u, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
           (fun x => ρ x) (fun x => hρ x) β q ≤ 2 := by
   obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmain⟩ := completion_rank_le_two.{u}
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
@@ -455,9 +454,9 @@ theorem scaledSplittingRank_completion_le_two :
   have hd : 0 < distanceToBoundary W g q.val := (zero_le).trans_lt hq
   obtain ⟨hpos, hhit, -⟩ :=
     firstVolumeScale_spec_of_distanceToBoundary_pos W g q.val hd hw (hww.trans hw₀c)
-  have hvol : ballVolume g q.val (firstVolumeScale g q.val w) =
-      ENNReal.ofReal (w * firstVolumeScale g q.val w ^ 3) := by
-    rw [← hhit, ENNReal.ofReal_toReal (ballVolume_ne_top g _ _)]
+  have hvol : DifferentialGeometry.Geometry.Measure.ballVolume g q.val (Volume.firstVolumeScale g q.val w) =
+      ENNReal.ofReal (w * Volume.firstVolumeScale g q.val w ^ 3) := by
+    rw [← hhit, ENNReal.ofReal_toReal (Volume.ballVolume_ne_top g _ _)]
   exact (hmain W g ĝ hcomplete heq ρ hρ hbcp hnL hn16 q hq hw hww hpos (by linarith) hvol
     hsec).2 β hβ
 

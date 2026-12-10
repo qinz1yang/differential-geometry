@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 
 open Currents
 open CurrentOn
-open AreaFormula Rectifiable
+open Rectifiable
 
 noncomputable section
 

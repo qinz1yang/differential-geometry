@@ -189,14 +189,14 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Reconstruction
 
 theorem sphereDiffeomorphismIsotopyConnected_of_smaleMunkres
     (h : DifferentialGeometry.Topology.SmaleMunkresSphereIsotopy) :
     sphereDiffeomorphismIsotopyConnected := by
   intro f hf
   obtain ⟨J, hJ, -, hJ0, hJ1⟩ := h f hf
-  have hcont : Continuous fun p : Set.Icc (0 : ℝ) 1 × Sphere 2 => J (p.1 : ℝ) p.2 :=
+  have hcont : Continuous fun p : Set.Icc (0 : ℝ) 1 × DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => J (p.1 : ℝ) p.2 :=
     hJ.continuous.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
   refine ⟨⟨fun p => J (p.1 : ℝ) p.2, hcont⟩, ?_, ?_, ?_⟩
   · intro y

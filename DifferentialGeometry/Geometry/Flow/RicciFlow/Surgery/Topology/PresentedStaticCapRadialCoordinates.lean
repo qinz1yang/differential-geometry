@@ -10,15 +10,16 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+theorem hasRadialCoordinates_of_family_heq
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
-    {fixed fixed' : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
+    {fixed fixed' : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
     (hf : fixed' = fixed) (hD : D' = D) (hm : m' = m) (hε : ε' = ε)
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (S' : ∀ b : E'.RetainedBoundaryIndex, E'.PresentedStaticCap fixed' D' m' ε' b)
@@ -36,4 +37,4 @@ theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
   cases eq_of_heq hS
   exact hcoordinates
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap

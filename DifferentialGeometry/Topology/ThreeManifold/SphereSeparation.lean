@@ -15,7 +15,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
@@ -26,7 +26,7 @@ theorem exists_twoSidedSeparation_of_smoothSphere {M : Type u} [TopologicalSpace
     [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold ThreeModel ∞ M]
     [ConnectedSpace M] [SimplyConnectedSpace M]
-    (e : Sphere 2 → M) (he : IsSmoothEmbedding (𝓡 2) ThreeModel ∞ e) :
+    (e : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → M) (he : IsSmoothEmbedding (𝓡 2) ThreeModel ∞ e) :
     ∃ U V : Set M, IsOpen U ∧ IsOpen V ∧ IsConnected U ∧ IsConnected V ∧
       Disjoint U V ∧ U ∪ V = (Set.range e)ᶜ ∧
       closure U = U ∪ Set.range e ∧ closure V = V ∪ Set.range e := by

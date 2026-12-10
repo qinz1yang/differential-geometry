@@ -6,13 +6,12 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -25,9 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [T2Space M] [BoundarylessManifold I M] in
@@ -35,7 +32,7 @@ private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I 
     mvfderiv (I := I) f x v =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ)) (f x)
         (mfderiv I 𝓘(ℝ) f x v) := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) f v]
+  rw [DifferentialGeometry.Analysis.Calculus.Manifold.mvfderiv_apply_scalar (I := I) f v]
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
@@ -56,7 +53,7 @@ private lemma mfderiv_section_zero_eq_scalarFn
         scalarFn I M T := by
     funext b'
     rw [Tensor0SSpace.eval_eq]
-    rw [scalarFn_eq_apply_zero (I := I) (M := M) T b']
+    rw [Connection.Realization.scalarFn_eq_apply_zero (I := I) (M := M) T b']
     congr 1
     funext i
     exact i.elim0
@@ -71,7 +68,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
     (T : Π b : M, Tensor0SSpace 0 I b) (X : Π b : M, TangentSpace I b)
     {b : M} :
     chartTensor0SCovariantDerivative (I := I) 0 g α T X b =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 0
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0
           (leviCivitaConnection (I := I) g) T b (X b) := by
   classical
   apply tensor0SSpace_ext
@@ -79,14 +76,14 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
   change Tensor0SSpace.eval
       (chartTensor0SCovariantDerivative (I := I) 0 g α T X b) m =
     Tensor0SSpace.eval
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0
         (leviCivitaConnection (I := I) g) T b (X b)) m
   have hm : m = (fun i : Fin 0 => Fin.elim0 i) := by
     funext i; exact i.elim0
   subst hm
   rw [chartTensor0SCovariantDerivative_zero_apply
       (I := I) g α T X b (fun i : Fin 0 => Fin.elim0 i)]
-  rw [tensor0SCovariantDerivative_apply_zero
+  rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_apply_zero
       (I := I) (M := M) (leviCivitaConnection (I := I) g) T b (X b)]
   have hsymm : ∀ a : ℝ,
       (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I b) ℝ from

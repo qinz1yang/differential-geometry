@@ -17,11 +17,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
 open Bundle Set Filter Topology
 open scoped Manifold ContDiff
 
@@ -40,17 +39,17 @@ variable {T : ℝ} {hT : 0 < T}
 
 omit [I.Boundaryless] in
 theorem surfaceFlow_chartGram_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
       (Ioo 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  have hmetric := MetricFamilySmoothOn.metricCLMSection_contMDiffOn
-    (D := RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
-  exact chartGramMatrix_joint_contMDiffOn (fun t => S.metric t) (Ioo 0 T) hmetric x₀ i j
+  have hmetric := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.metricCLMSection_contMDiffOn
+    (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
+  exact DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn (fun t => S.metric t) (Ioo 0 T) hmetric x₀ i j
 
 theorem tracelessHess_frameComp_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (Mf : ℝ → TF 2)
@@ -85,7 +84,7 @@ theorem tracelessHess_frameComp_contMDiffOn
     metricFlatModelInChart_component_of_mem (S.metric p.1) x₀ hx]
 
 theorem tracelessHess_iterCov_components_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (Mf : ℝ → TF 2)
@@ -100,20 +99,20 @@ theorem tracelessHess_iterCov_components_contMDiffOn
     (tracelessHess_frameComp_contMDiffOn S hS f hf Mf hM x₀) q n
 
 theorem tracelessHess_iterCov_normSq_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (Mf : ℝ → TF 2)
     (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) (q : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => normSq0S (S.metric p.1) p.2 (2 + q)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric p.1) p.2 (2 + q)
         (iterCov (S.metric p.1) 2 (Mf p.1) q p.2)) (Ioo 0 T ×ˢ univ) :=
   family_normSq_contMDiffOn (fun t => S.metric t) (Ioo 0 T)
     (surfaceFlow_chartGram_contMDiffOn S hS) (fun t => iterCov (S.metric t) 2 (Mf t) q)
     (tracelessHess_iterCov_components_contMDiffOn S hS f hf Mf hM q)
 
 theorem tracelessHess_iterCov_apply_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (Mf : ℝ → TF 2)

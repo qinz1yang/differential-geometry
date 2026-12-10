@@ -8,20 +8,18 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem ds_tensor_eval (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ}
-    (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
+    (A : ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
     (x t : ℝ) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hV : ∀ i, DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => V i y t) x) x) :
     c.ds g (fun y τ => A τ (c.lift y τ) (fun i => V i y τ)) x t =
@@ -29,7 +27,7 @@ theorem ds_tensor_eval (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
         (Fin.cons (c.unitTangent g x t) (fun i => V i x t)) +
       ∑ i, A t (c.lift x t) (Function.update (fun j => V j x t) i (c.Ds g (V i) x t)) := by
   classical
-  have hd := tensor_eval_deriv (g t) (A t) (fun y => c.lift y t) (fun i y => V i y t) x hγ hV
+  have hd := ParallelTransport.Derivative.tensor_eval_deriv (g t) (A t) (fun y => c.lift y t) (fun i y => V i y t) x hγ hV
   change HasDerivAt (fun y => A t (c.lift y t) (fun i => V i y t))
     (totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (c.lift x t)
       (Fin.cons (c.X x t) (fun i => V i x t)) +
@@ -55,12 +53,12 @@ theorem ds_tensor_eval (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
 
 omit [I.Boundaryless] [T2Space M] in
 theorem contDiffAt_tensor_eval (c : CurveMap M) {r : ℕ}
-    (A : Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
     (x t : ℝ) (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun y => c.lift y t) x)
     (hV : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞
       (fun y => (⟨c.lift y t, V i y t⟩ : TangentBundle I M)) x) :
     ContDiffAt ℝ ∞ (fun y => A (c.lift y t) (fun i => V i y t)) x := by
-  have hh := DifferentialGeometry.TensorMultilinear.contMDiffWithinAt_section_apply_base r
+  have hh := DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiffWithinAt_section_apply_base r
     (fun y => c.lift y t) hγ.contMDiffWithinAt
     (fun y => A (c.lift y t))
     ((A.contMDiff.contMDiffAt.comp x hγ).contMDiffWithinAt (s := univ))
@@ -70,7 +68,7 @@ theorem contDiffAt_tensor_eval (c : CurveMap M) {r : ℕ}
   exact hh
 
 theorem ds_tensor_eval_update (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ}
-    (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
+    (A : ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
     (W : c.Field (I := I)) (p : Fin r) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hV : ∀ i, DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => V i y t) x) x)
@@ -115,4 +113,4 @@ theorem ds_tensor_eval_update (c : CurveMap M) (g : ℝ → SmoothRiemannianMetr
   rw [← hsum] at hd
   linarith only [hd]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

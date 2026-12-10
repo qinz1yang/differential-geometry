@@ -32,7 +32,7 @@ theorem local_reconstructed_disk_cap_energy_bound_qm
         (L : ℝ≥0∞) * edist z w) → LipschitzWith Lq q →
       MapsTo q (closedBall (0 : ℂ) 1 ∩ closedBall c s) (closedBall p η) →
       EqOn (r ∘ q) (diskExtension u) (closedBall (0 : ℂ) 1 ∩ sphere c s) →
-      ∀ (γ : freeLoop M) (τ : C(loopCircle, loopCircle)), IsWeaklyMonotoneOnce τ →
+      ∀ (γ : freeLoop M) (τ : C(loopCircle, loopCircle)), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ →
       (∀ θ, dist (diskBoundary θ : ℂ) c ≤ s → r (q (diskBoundary θ)) = γ (τ θ)) →
       (∀ θ, s ≤ dist (diskBoundary θ : ℂ) c → u (diskBoundary θ) = γ (τ θ)) →
       ∀ Λ : ℝ, 0 ≤ Λ →
@@ -277,7 +277,7 @@ theorem boundary_cap_energy_bound_qm
     change diskExtension u (circleMap (-1) ρ (-a + 2 * a * t)) ∈ N at hh
     rwa [heq] at hh
   let τ := affineCircleMap ψbar hψbar ψbar.map_add_one
-  have hτ : IsWeaklyMonotoneOnce τ :=
+  have hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ :=
     ⟨ψbar, hψbar, fun _ => rfl, Or.inl ⟨ψbar.monotone, ψbar.map_add_one⟩⟩
   have hcap (θ : loopCircle) : attachBoundaryCap f q ρ (diskBoundary θ) = e (γ (τ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ

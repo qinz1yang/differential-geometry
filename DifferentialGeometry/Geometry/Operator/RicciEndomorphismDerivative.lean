@@ -10,30 +10,22 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (tensor0SToTensorRS
-    tensorInnerPointwise
-    tensorInnerPointwise_add_left
-    tensorInnerPointwise_zero_left)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (tensor0SToTensorRS)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_zero_left)
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -883,7 +875,7 @@ noncomputable def nablaRicciEndo
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
-    (((metricFlatMap (I := I) g x).symm.toLinearMap).comp (nablaRicciBilin (I := I) g X x))
+    (((DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm.toLinearMap).comp (nablaRicciBilin (I := I) g X x))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -892,8 +884,8 @@ lemma inner_nablaRicciEndo
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v w : TangentSpace I x) :
     g.inner x (nablaRicciEndo (I := I) g X x v) w = nablaRicciBilin (I := I) g X x v w := by
   have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  change g.inner x (metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x v)) w = _
-  exact inner_metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x v) w
+  change g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x v)) w = _
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x v) w
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -921,36 +913,36 @@ theorem tensorInnerPointwise_slotSubst_sum
     tensorInnerPointwise (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel (∑ k : Fin s,
           tensor0SToTensorRS (I := I) (M := M) x
-            (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)))
+            (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)))
         (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x D)) =
       ∑ k : Fin s,
         tensorInnerPointwise (I := I) (M := M) g 0 s x
           (TensorRSSpace.toModel
             (tensor0SToTensorRS (I := I) (M := M) x
-              (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)))
+              (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)))
           (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x D)) := by
   classical
   have hsum : TensorRSSpace.toModel (∑ k : Fin s,
         tensor0SToTensorRS (I := I) (M := M) x
-          (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)) =
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) =
       ∑ k : Fin s, TensorRSSpace.toModel (E := E) (I := I) (M := M) (r := 0) (s := s)
         (x := x) (tensor0SToTensorRS (I := I) (M := M) x
-          (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)) := by
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) := by
     have hL : TensorRSSpace.toModel (∑ k : Fin s,
           tensor0SToTensorRS (I := I) (M := M) x
-            (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)) =
+            (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) =
         (TensorRSSpace.toModelL (I := I) (M := M) 0 s x) (∑ k : Fin s,
           tensor0SToTensorRS (I := I) (M := M) x
-            (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)) :=
+            (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) :=
       (TensorRSSpace.toModelL_apply _).symm
     have hmap :
         (TensorRSSpace.toModelL (I := I) (M := M) 0 s x) (∑ k : Fin s,
           tensor0SToTensorRS (I := I) (M := M) x
-            (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k T) A)) =
+            (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) =
         ∑ k : Fin s, (TensorRSSpace.toModelL (I := I) (M := M) 0 s x)
           (tensor0SToTensorRS (I := I) (M := M) x
-            (tensorSlotSubstCLM (I := I) s x
-              (tangentSlotCLM (I := I) s k T) A)) :=
+            (SlotSubstitution.tensorSlotSubstCLM (I := I) s x
+              (SlotSubstitution.tangentSlotCLM (I := I) s k T) A)) :=
       map_sum (TensorRSSpace.toModelL (I := I) (M := M) 0 s x) _ Finset.univ
     rw [hL, hmap]
     exact Finset.sum_congr rfl (fun k _ => TensorRSSpace.toModelL_apply _)
@@ -962,8 +954,8 @@ theorem tensorInnerPointwise_slotSubst_sum
       map_add' := fun a b => tensorInnerPointwise_add_left (I := I) (M := M) g 0 s x a b _ }
   exact map_sum φ _ Finset.univ
 
-end Curvature
 
-end Geometry
 
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator

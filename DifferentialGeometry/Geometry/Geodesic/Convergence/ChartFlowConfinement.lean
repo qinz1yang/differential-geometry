@@ -12,12 +12,11 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.Analysis.ODE.GeodesicLimits
-open DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -59,7 +58,7 @@ theorem geodesicFlow_chart_confinement_of_metricCP
   let U := (extChartAt I q.proj).target
   have hU : IsOpen U := isOpen_extChartAt_target q.proj
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   let coeff (G : SmoothRiemannianMetric I M) :=
     pullbackMetricCoefficients G (extChartAt I q.proj).symm
   have hb (G : SmoothRiemannianMetric I M) : ContDiffOn ℝ ∞ (coeff G) U :=
@@ -69,14 +68,14 @@ theorem geodesicFlow_chart_confinement_of_metricCP
     apply ContinuousLinearMap.isCoercive_of_posDef
     intro v hv
     apply pullbackMetricCoefficients_pos gInf
-    · let Phi := (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
+    · let Phi := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
       exact (Phi.isLocalDiffeomorphAt _ _ _ hx
         |>.mfderivToContinuousLinearEquiv (by simp)).injective
     · exact hv
-  have hc : ∀ C : Set E, IsCompact C → C ⊆ U → MapCPConvergenceOn C 1
+  have hc : ∀ C : Set E, IsCompact C → C ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn C 1
       (fun i => coeff (g i)) (coeff gInf) := by
     intro C hC hCU
-    apply mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hC hCU 1
+    apply Coordinates.mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hC hCU 1
     exact hconv _ (hC.image_of_continuousOn
       ((continuousOn_extChartAt_symm q.proj).mono hCU))
   have heTarget : e.target ⊆ U ×ˢ univ := by
@@ -102,7 +101,7 @@ theorem geodesicFlow_chart_confinement_of_metricCP
     (G.hasDerivAt_geodesicFlow_chart (r := ⊤) le_top ht q
       ((heSource _).mp hsource)).hasDerivWithinAt
   have hfield : ContDiffOn ℝ 1 (metricSpray (coeff gInf)) e.target :=
-    ((metricSpray_contDiffOn hU (hb gInf) hco).of_le (by simp)).mono heTarget
+    ((Equation.metricSpray_contDiffOn hU (hb gInf) hco).of_le (by simp)).mono heTarget
   have hfieldConv : ∀ C : Set (E × E), IsCompact C → C ⊆ e.target →
       TendstoUniformlyOn (fun i => metricSpray (coeff (g i)))
         (metricSpray (coeff gInf)) atTop C := by
@@ -138,8 +137,8 @@ theorem realZero_geodesicFlow_chart_confinement {T : ℝ} (hT : 0 ≤ T) :
     simp
   exact geodesicFlow_chart_confinement_of_metricCP (fun _i : ℕ => g) g g
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i : ℕ => p) p hT
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i : ℕ => p) p hT
     (fun _i t _ht => hdom t) (fun t _ht => hdom t)
     (fun t _ht => hchart t) tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

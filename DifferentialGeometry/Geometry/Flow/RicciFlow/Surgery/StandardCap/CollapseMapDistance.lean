@@ -35,7 +35,7 @@ section
 open Bundle Set Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 
 theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
@@ -86,16 +86,15 @@ theorem collapseMap_riemannianEDistOf_le_of_cylinder_lower {A B η : ℝ}
   intro x y
   simpa [hF, one_mul] using hmain x y
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 
 section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
@@ -113,7 +112,7 @@ theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀
         (d.positiveSideCollapseMap hA hAB p) (d.positiveSideCollapseMap hA hAB q) ≤
       riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
   have hmodel :=
-    DifferentialGeometry.RicciFlow.StandardCap.collapseMap_riemannianEDistOf_le_of_cylinder_lower
+    DifferentialGeometry.RicciFlow.Surgery.StandardCap.collapseMap_riemannianEDistOf_le_of_cylinder_lower
       hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
       d.controlledMetric_cylinder_lower.2 (d.controlledChart.symm p) (d.controlledChart.symm q)
   have hscale : ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) *
@@ -162,11 +161,10 @@ section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuotient.quotientIsManifold
 
@@ -181,12 +179,12 @@ theorem canonicalStaticInsertionWitness_collapse_riemannianEDistOf_le
     {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
     (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (p q : d.oriented.controlledImage) :
-    letI := radialCapAttachmentChartedSpace transitionEnd_pos (inv_pos.mpr d.precision_pos)
+    letI := radialCapAttachmentChartedSpace Neck.transitionEnd_pos (inv_pos.mpr d.precision_pos)
     riemannianEDistOf w.data.outMetric (w.data.collapse p) (w.data.collapse q) ≤
       riemannianEDistOf (g.restrictOpen d.oriented.controlledImage) p q := by
   rw [w.properties.collapse_eq, w.properties.outMetric_eq]
   exact DifferentialGeometry.Geometry.Neck.normalizedDatum.positiveSideQuotientCollapseMap_riemannianEDistOf_le
     d.oriented hA w.properties.cut_fit p q
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end

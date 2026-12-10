@@ -10,9 +10,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry
 
 variable {E F H G M N : Type*}
@@ -40,4 +39,4 @@ theorem gramOnEuclid_pullback
   simpa only [gramOnEuclid] using
     DifferentialGeometry.Geometry.Metric.chartGramMatrix_pullback g f hf himm α hy i j
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension

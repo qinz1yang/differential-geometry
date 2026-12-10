@@ -21,7 +21,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -68,11 +69,11 @@ theorem curvature_bound_of_initial_scalar_bound
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
     (hinit : ∀ x ∈ K, G.flow.scalar a x ≤ A)
     (hpinch : ∀ t ∈ Ico a s, ∀ x ∈ K,
-      InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x)
+      RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x)
     {b : ℝ} (hbs : b < s)
     (htime : 2 * C * A * (b - a) ≤ 1) :
     ∀ t ∈ Icc a b, ∀ x ∈ K,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (G.flow.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G.flow.metric t) x 4
         (metricRm04 (G.flow.metric t) x)) ≤
         2 * Real.sqrt 3 * (A + max (2 * A) (Real.exp 4 / a₀)) := by
   intro t ht x hx
@@ -80,14 +81,14 @@ theorem curvature_bound_of_initial_scalar_bound
   have hscalar : G.flow.scalar t x ≤ 2 * A :=
     G.scalar_le_two_mul_initial_of_time_sub_le hA hqA x (hbound x hx) (hinit x hx) htc
       ((mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) (by positivity)).trans htime)
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀ le_rfl
+  have hr := RicciFlow.Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀ le_rfl
     (hpinch t htc x hx) hscalar
   have hA2 : max (2 * A) 0 = 2 * A := max_eq_left (by positivity)
   have heq : (2 * A) / 2 = A := by ring
   rw [hA2, heq] at hr
   exact hr
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -95,10 +96,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -112,7 +114,7 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
           |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
         (∀ x ∈ Ω, G.flow.scalar a x ≤ B * Q) →
         (∀ t ∈ Ico a s, ∀ x ∈ Ω,
-          InFixedHamiltonIveyRegion (G.flow.metric t) (h t) x) →
+          RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t) (h t) x) →
         (∀ t ∈ Ico a s, P ≤ h t * Q) →
         2 * C * B * τ ≤ 1 →
         ∀ b : ℝ, b < s → b - a ≤ τ / Q →
@@ -137,7 +139,7 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
     exact (hmul.trans_eq he).trans hbudget
   have hscalar := G.scalar_le_two_mul_initial_of_time_sub_le (mul_pos hB hQ) hq x
     (hbound x hx) (hinit x hx) htc htime'
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x
+  have hr := RicciFlow.Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x
     (div_pos hP hQ) ((div_le_iff₀ hQ).mpr (hparameter t htc))
     (hpinch t htc x hx) hscalar
   have hm : max (2 * (B * Q)) 0 = 2 * (B * Q) := max_eq_left (by positivity)
@@ -148,7 +150,7 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
   dsimp only [K]
   ring
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -159,7 +161,8 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -174,8 +177,8 @@ theorem exists_curvature_bound_of_initial_scalar_bound
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x ∈ K, ∀ t ∈ Ico a s, G.riemannNorm t x ≤ B := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
-  obtain ⟨C3, hC3, hbridge⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} ThreeModel
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
+  obtain ⟨C3, hC3, hbridge⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   refine ⟨2 * C3 * (A + Phi (4 * A) + Phi 0), ?_, ?_⟩
   · have := hPhi.pos (4 * A)
     have := hPhi.pos 0
@@ -185,7 +188,7 @@ theorem exists_curvature_bound_of_initial_scalar_bound
       (hbound x hx) (hinit x hx) ht
       ((mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le a) (by positivity)).trans htime)
     exact sqrt_rmNormSq_le_of_scalar_le hC3 (hbridge P.Carrier G.flow)
-      hPhi hpinch (by simp [ThreeSpace]) ht x hA (by linarith)
+      hPhi hpinch (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) ht x hA (by linarith)
 
 theorem subset_terminalRegularRegion_of_initial_scalar_bound
     {q A : ℝ} {C : ℝ≥0} (hA : 0 < A) (hqA : q ≤ A)
@@ -210,13 +213,13 @@ theorem mem_terminalRegularRegion_of_initial_scalar_bound
     x ∈ G.terminalRegularRegion := by
   let V : Set P.Carrier := U ∩ {y | G.flow.scalar a y < 2 * A}
   have hV : IsOpen V :=
-    hU.inter (isOpen_lt (scalarSmoothOfSolution G.flow a).continuous continuous_const)
+    hU.inter (isOpen_lt (RicciFlow.scalarSmoothOfSolution G.flow a).continuous continuous_const)
   apply G.subset_terminalRegularRegion_of_initial_scalar_bound
     (A := 2 * A) (by positivity) (by linarith : q ≤ 2 * A) hV
     (fun y hy => hbound y hy.1) (fun y hy => hy.2.le)
     (by nlinarith) ⟨hx, by change G.flow.scalar a x < 2 * A; linarith⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -227,7 +230,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -238,7 +242,7 @@ theorem curvature_bound_of_initial_scalar_bound_of_initial_fixedHamiltonIveyRegi
     (hbound : ∀ x ∈ K, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
     (hinit : ∀ x ∈ K, G.flow.scalar a x ≤ A)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.metric a) a₀ x)
+    (hfixed : ∀ x, RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric a) a₀ x)
     (hlower : ∀ x, -3 / a₀ ≤ G.flow.scalar a x)
     (htime : 2 * C * A * (s - a) ≤ 1) :
     ∀ t ∈ Ico a s, ∀ x ∈ K, G.riemannNorm t x ≤
@@ -248,14 +252,14 @@ theorem curvature_bound_of_initial_scalar_bound_of_initial_fixedHamiltonIveyRegi
   have hscalar := G.scalar_le_two_mul_initial_of_time_sub_le hA hqA x
     (hbound x hx) (hinit x hx) ht
     ((mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le a) (by positivity)).trans htime)
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀
+  have hr := RicciFlow.Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀
     (by linarith [ht.1] : a₀ ≤ a₀ + t - a) (hpinch t ht x).1 hscalar
   have hA2 : max (2 * A) 0 = 2 * A := max_eq_left (by positivity)
   have heq : (2 * A) / 2 = A := by ring
   rw [hA2, heq] at hr
   exact hr
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 
 set_option autoImplicit false
@@ -263,7 +267,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -279,7 +284,7 @@ theorem exists_curvature_bound_of_scalar_bound_at_time
   let J : P.IncomingSlab τ s :=
     { lt := hτ.2
       flow := G.flow
-      equation := isSolutionOn_timeRestrict G.equation
+      equation := RicciFlow.isSolutionOn_timeRestrict G.equation
         (fun _ ht => ⟨hτ.1.trans ht.1, ht.2⟩)
         (fun _ ht => ⟨hτ.1.trans_lt ht.1, ht.2⟩)
       smoothUpTo := by
@@ -303,15 +308,16 @@ theorem subset_terminalRegularRegion_of_scalar_bound_at_time
   intro x hx
   exact ⟨U, hU, hx, τ, hτ, B, hB, hcurv⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_time
@@ -324,7 +330,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
         C * G.flow.scalar t x.val ^ 2)
     (hscalar : G.flow.scalar τ x.val ≤ Q)
     (hpinch : ∀ t ∈ Ico τ s,
-      InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x.val)
+      RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x.val)
     (htime : 2 * C * (s - τ) * Q ≤ 1) :
     ∀ t ∈ Icc τ s,
       Real.sqrt (normSq0S (L.extendedMetric t) x 4
@@ -333,7 +339,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
   let J : P.IncomingSlab τ s :=
     { lt := hτ.2
       flow := G.flow
-      equation := isSolutionOn_timeRestrict G.equation
+      equation := RicciFlow.isSolutionOn_timeRestrict G.equation
         (fun _ ht => ⟨hτ.1.trans ht.1, ht.2⟩)
         (fun _ ht => ⟨hτ.1.trans_lt ht.1, ht.2⟩)
       smoothUpTo := by
@@ -352,7 +358,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
       nlinarith [hb]
     have hs : G.flow.scalar t x.val ≤ 2 * Q :=
       J.scalar_le_two_mul_initial_of_time_sub_le hQ hqQ x.val hbound hscalar ht htime'
-    have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x.val
+    have hr := RicciFlow.Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x.val
       ha₀ le_rfl (hpinch t ht) hs
     rw [max_eq_left (by positivity : 0 ≤ 2 * Q), show 2 * Q / 2 = Q by ring] at hr
     exact hr
@@ -365,7 +371,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
     filter_upwards [Ioo_mem_nhdsLT hτ.2] with t ht
     exact hpast t ⟨ht.1.le, ht.2⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 end
 
@@ -377,7 +383,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -456,7 +463,7 @@ theorem TerminalLimitMetric.inv_max_scalar_initial_sub_terminal_le
       C * (s - a) :=
   L.inv_max_scalar_sub_terminal_le G hq x hbound ⟨le_rfl, G.lt⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 end
 
@@ -468,7 +475,7 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
 private theorem scalar_le_two_mul_of_reciprocal_bound
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -563,7 +570,7 @@ theorem inv_max_scalar_sub_endpoint_le
         ⟨A.point i.castSucc le_rfl hle, hcross.mem_terminalRegularRegion (H.event i)⟩
       have hstep := (H.event i).terminal.inv_max_scalar_initial_sub_terminal_le
         (H.event i).incoming hq p (hbound i le_rfl hl)
-      have hscalar := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
+      have hscalar := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
         (p := p) hcross
       change |(max q (metricScalarAt ((H.event i).incoming.flow.metric
         (H.time i.castSucc)) p.val))⁻¹ -
@@ -749,7 +756,7 @@ theorem mem_incoming_terminalRegularRegion_of_initial_scalar_bound
 end
 
 theorem inv_max_scalar_sub_incoming_terminal_le_on_time_window
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
+    {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
@@ -782,7 +789,7 @@ theorem inv_max_scalar_sub_incoming_terminal_le_on_time_window
     (H.event j).incoming hq p ht.1 ht.2
     (fun v hv => hderiv j le_rfl hl v ⟨ht.1.trans_lt hv.1,hv.2⟩ hv.1.le)
     (show t ∈ Ico t (H.time j.succ) from ⟨le_rfl,ht.2⟩)
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := p) hcross
+  have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := p) hcross
   rw [H.event_output j] at heq
   rw [heq] at hstep
   have htri := abs_sub_le
@@ -819,7 +826,7 @@ theorem inv_max_scalar_sub_endpoint_le_at_time
       hcross.mem_terminalRegularRegion (H.event i)⟩
   have hstep := (H.event i).terminal.inv_max_scalar_sub_terminal_le (H.event i).incoming
     hq p (hbound i hf hl) ht
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
+  have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
   rw [H.event_output i] at heq
   rw [heq] at hstep
   have htri := abs_sub_le
@@ -1029,7 +1036,7 @@ theorem inv_max_scalar_terminal_sub_le_at_time
   rw [H.event_initial k] at htail
   have hcross := A.crossing j hj (hjk.trans hk)
   rw [← hy] at hcross
-  have hscalar := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := y) hcross
+  have hscalar := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := y) hcross
   rw [H.event_output j] at hscalar
   rw [hscalar]
   have htri := abs_sub_le
@@ -1153,7 +1160,7 @@ theorem riemannNorm_le_of_terminal_scalar_le
       (H.event j).incoming.flow t y basis horth ha
   have hr := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_scalar_le
     (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi (hpinch j hf hl)
-    (by simp [ThreeSpace] : Module.finrank ℝ ThreeSpace = 3) ht
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) ht
     (A.point j.castSucc hf hl) hQ hub
   exact hr.trans_eq (by ring)
 
@@ -1176,7 +1183,7 @@ theorem riemannNorm_terminal_le_of_terminal_scalar_le
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc)
     (y : (H.event j).incoming.terminalRegularOpen) (hy : y.val = A.point j.castSucc hf hl)
     (htime : 6 * C * (H.time i.succ - H.time j.succ) * Q ≤ 1) :
-    Real.sqrt (Tensor0SBundle.normSq0S (H.event j).terminal.metric y 4
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (H.event j).terminal.metric y 4
       (metricRm04At (H.event j).terminal.metric y)) ≤
       4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
   have hQ : 0 < Q := hq.trans_le hqQ
@@ -1246,7 +1253,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
       InFixedHamiltonIveyRegion ((H.event k).incoming.flow.metric t) a₀ y.val)
     (htime : 2 * C * (H.time k.succ - τ) * Q ≤ 1) :
     ∀ t ∈ Icc (H.time k.castSucc) (H.time k.succ), τ ≤ t →
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((H.event k).terminal.extendedMetric t) y 4
         (metricRm04At ((H.event k).terminal.extendedMetric t) y)) ≤
         2 * Real.sqrt 3 * (Q + max (2 * Q) (Real.exp 4 / a₀)) := by
@@ -1268,7 +1275,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
   · rw [(H.event k).terminal.extendedMetric_before hlt,
     Geometry.Neck.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩ hτt
-  · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event k).terminal.tendsto_riemannNorm y)
     have hτk : τ < H.time k.succ := hτ.2.trans_le
       (H.time_strictMono.monotone (Fin.succ_le_succ_iff.mpr hjk))
@@ -1294,7 +1301,7 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
       InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) a₀ y.val)
     (htime : 2 * C * (H.time j.succ - H.time first) * Q ≤ 1) :
     ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((H.event j).terminal.extendedMetric t) y 4
         (metricRm04At ((H.event j).terminal.extendedMetric t) y)) ≤
         2 * Real.sqrt 3 * (Q + max (2 * Q) (Real.exp 4 / a₀)) := by
@@ -1315,7 +1322,7 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
   · rw [(H.event j).terminal.extendedMetric_before hlt,
     Geometry.Neck.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩
-  · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event j).terminal.tendsto_riemannNorm y)
     filter_upwards [Ioo_mem_nhdsLT (H.event j).incoming.lt] with t ht
     exact hpast t ⟨ht.1.le, ht.2⟩

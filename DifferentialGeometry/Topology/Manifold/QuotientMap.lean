@@ -45,7 +45,7 @@ theorem isLocalDiffeomorph_orbitQuotientMap (f : C(X, Y)) (φ : G → K)
         ((hX x).localInverse (πX x)) := hx.symm ▸ hcomp
     have hlocal := (hX x).localInverse_isLocalDiffeomorphAt.comp (K := J)
       (P := MulAction.orbitRel.Quotient K Y) hcomp'
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hlocal
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hlocal
     filter_upwards [(hX x).localInverse_eventuallyEq_right] with y hy
     exact (congrArg (f.orbitQuotientMap φ heq) hy).symm
 

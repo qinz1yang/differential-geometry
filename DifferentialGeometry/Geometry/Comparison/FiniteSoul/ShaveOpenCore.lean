@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology Pointwise
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -56,7 +56,7 @@ theorem exists_expMap_smul_mem_interior
     rw [hsrc]
     change g.inner y (a • w) (a • w) < ρ ^ 2
     have hsm : g.inner y (a • w) (a • w) = a ^ 2 * g.inner y w w :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g y a w
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g y a w
     rw [hsm]
     have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g y w
     have ha2 : a ^ 2 ≤ 1 := by nlinarith [ha.1, ha.2]
@@ -132,7 +132,7 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
         Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
     have hv : g.inner (g.geodesicFlow p s₂).proj ((s₁ - s₂) • (g.geodesicFlow p s₂).snd)
         ((s₁ - s₂) • (g.geodesicFlow p s₂).snd) < ρ ^ 2 := by
-      rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hspeed]
+      rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, hspeed]
       have h1 : (σ * |s₁ - s₂|) ^ 2 < ρ ^ 2 := by
         have h0 : 0 ≤ σ * |s₁ - s₂| := mul_nonneg hσ0 (abs_nonneg _)
         nlinarith
@@ -254,6 +254,6 @@ theorem ball_infDist_frontier_subset_interior [NeZero (Module.finrank ℝ E)]
   rw [zero_smul]
   exact g.expMap_zero hr1 y
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

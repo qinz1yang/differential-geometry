@@ -89,10 +89,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -102,7 +101,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-  {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {subseq : ℕ → ℕ} {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 local instance fixedBallLimitTopology : TopologicalSpace L.M := L.topology
 local instance fixedBallLimitCharted : ChartedSpace H L.M := L.charted
@@ -130,7 +129,7 @@ private local instance fixedBallSourceMeasurable (i : ℕ) : MeasurableSpace (X.
 private local instance fixedBallSourceBorel (i : ℕ) : BorelSpace (X.obj i).M := ⟨rfl⟩
 
 theorem pointed_ball_volume_lower_of_eventually_at_radius
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L)
     (hsourceComplete : SeqMetricComplete (I := I) X)
@@ -227,7 +226,7 @@ theorem pointed_ball_volume_lower_of_eventually_at_radius
   exact (ENNReal.mul_le_mul_iff_left hR0 ENNReal.ofReal_ne_top).1 hcross
 
 theorem pointed_ball_volume_eq_of_eventually_eq
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L)
     (hsourceComplete : SeqMetricComplete (I := I) X)
@@ -247,7 +246,7 @@ theorem pointed_ball_volume_eq_of_eventually_eq
       hsourceComplete hconnected hRic hr V (hsource.mono fun _ h => h.ge)
 
 theorem tendsto_pointed_ball_volume_of_eventually_eq
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L)
     (hsourceComplete : SeqMetricComplete (I := I) X)
@@ -277,9 +276,8 @@ section
 noncomputable section
 open Set Metric Filter Real
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
-namespace DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 universe u v
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [TopologicalSpace H]
@@ -311,14 +309,14 @@ theorem exists_rescaled_cubes_and_volume_on_original_sequence
             riemannianBallOf (scaleMetric ((ρ n)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) y (r / 2) ∧
         LipschitzWith (NNReal.sqrt 3) (distanceCoordinates 2 c) ∧
-        ENNReal.ofReal v ≤ ballVolume (scaleMetric ((ρ n)⁻¹ ^ 2)
+        ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric ((ρ n)⁻¹ ^ 2)
           (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) (p n) 2
  := by
   obtain ⟨_, _, _, _, _, _, _, a₀, A, r, _, _, _, hr, hrsmall, _, _, he, htail⟩ :=
-    exists_uniform_rescaled_volume_cubes_of_dimH_gt_two (mZ := mZ)
+    Collapse.exists_uniform_rescaled_volume_cubes_of_dimH_gt_two (mZ := mZ)
       hdim g hmetric p hρ hL hsec hconv hdimY
   obtain ⟨v, hv, hvol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_rescaled_ballVolume_lower_of_dimH_gt_two
+    DifferentialGeometry.Geometry.Comparison.Volume.eventually_rescaled_ballVolume_lower_of_dimH_gt_two
       (X := fun n => Z n) (mX := mZ) hdim g hmetric p hρ hL hsec hconv hdimY
   refine ⟨r, localVolumeCubeRadius a₀ A r, v, hr, hrsmall, he, hv, ?_⟩
   filter_upwards [htail, hvol] with n hn hnv
@@ -352,10 +350,10 @@ theorem exists_rescaled_pointed_limit_with_local_cubes_and_volume
                 riemannianBallOf (scaleMetric ((ρ (φ n))⁻¹ ^ 2)
                   (pow_pos (inv_pos.mpr (hρ (φ n))) 2) (g (φ n))) y (r / 2) ∧
             LipschitzWith (NNReal.sqrt 3) (distanceCoordinates 2 c) ∧
-            ENNReal.ofReal v ≤ ballVolume (scaleMetric ((ρ (φ n))⁻¹ ^ 2)
+            ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric ((ρ (φ n))⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (hρ (φ n))) 2) (g (φ n))) (p (φ n)) 2) := by
   obtain ⟨Y, m, x, φ, hφ, hcomplete, hproper, hconv, hdimY, hcompY, _⟩ :=
-    exists_rescaled_pointed_limit_of_sectional_buffer (mX := mZ) g hmetric p hρ hL hsec
+    Collapse.exists_rescaled_pointed_limit_of_sectional_buffer (mX := mZ) g hmetric p hρ hL hsec
   let := m
   refine ⟨Y, m, x, φ, hφ, hcomplete, hproper, ?_, ?_, hcompY, ?_⟩
   · exact hconv
@@ -366,7 +364,7 @@ theorem exists_rescaled_pointed_limit_with_local_cubes_and_volume
       (fun n => p (φ n)) (fun n => hρ (φ n)) (hL.comp hφ.tendsto_atTop)
       (fun n => hsec (φ n)) hconv hdimlo
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

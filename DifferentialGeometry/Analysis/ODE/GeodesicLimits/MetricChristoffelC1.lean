@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegula
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
 public section
 
 set_option autoImplicit false
@@ -16,7 +18,7 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
@@ -140,7 +142,7 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_contDiffOn_two {U : Set E} (hU : Is
   set V : Set ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) :=
     {p | IsCoercive p.1} with hV_def
   have hV : IsOpen V := isOpen_iff_mem_nhds.mpr fun p hp =>
-    eventually_isCoercive_of_continuousAt continuous_fst.continuousAt hp
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_isCoercive_of_continuousAt continuous_fst.continuousAt hp
   have hΦ : ContDiffOn ℝ ((1 : ℕ) : ℕ∞)
       (fun p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) => raisedKoszulOp p.1 p.2) V :=
     raisedKoszulOp_contDiffOn_of_domain contDiffOn_fst contDiffOn_snd fun p hp => hp

@@ -26,6 +26,8 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -37,7 +39,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Collar
 
@@ -109,10 +111,10 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBase.{u} kR)
     (lL : Fin kL) (lR : Fin kR) {ΦL : QL.surface.Carrier × Circle → X}
     {ΦR : QR.surface.Carrier × Circle → X}
-    (hΦL : ContMDiff ((SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ∞ ΦL)
-    (hΦR : ContMDiff ((SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ∞ ΦR)
-    (hbL : ∀ q, Bijective (mfderiv ((SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ΦL q))
-    (hbR : ∀ q, Bijective (mfderiv ((SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ΦR q))
+    (hΦL : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ∞ ΦL)
+    (hΦR : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ∞ ΦR)
+    (hbL : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ΦL q))
+    (hbR : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ΦR q))
     (hiL : InjOn (fun p : Torus × EuclideanHalfSpace 1 => ΦL (QL.collar lL (p.1.1, p.2), p.1.2))
       halfCollarSource)
     (hiR : InjOn (fun p : Torus × EuclideanHalfSpace 1 => ΦR (QR.collar lR (p.1.1, p.2), p.1.2))
@@ -256,10 +258,10 @@ structure BlockData (W : CompactCarrier.{u}) where
   kind_mem : ∀ x, kind x ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ x, PlanarBase.{u} (kind x)
   map : ∀ x, (base x).surface.Carrier × Circle → W.Carrier
-  smooth : ∀ x, ContMDiff ((SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model ∞
+  smooth : ∀ x, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model ∞
     (map x)
   mfderiv_bijective : ∀ x q, Bijective
-    (mfderiv ((SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model (map x) q)
+    (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (base x).surface.kind).prod (𝓡 1)) W.model (map x) q)
   covers : ⋃ x, range (map x) = univ
   side : γ → Bool → Σ x, Fin (kind x)
   gside : η → Bool → Σ x, Fin (kind x)
@@ -292,7 +294,7 @@ structure BlockData (W : CompactCarrier.{u}) where
       ((gmatching c t).1, halfSpacePoint s hs), (gmatching c t).2)
   gseam_interior : ∀ c, (gseam c).target ⊆ W.interior
   external_local : ∀ e (t : Torus), IsLocalDiffeomorphAt
-    ((SurfaceModel.model (base (ext e).1).surface.kind).prod (𝓡 1)) W.model ∞
+    ((Geometrization.GraphPresentation.SurfaceModel.model (base (ext e).1).surface.kind).prod (𝓡 1)) W.model ∞
     (map (ext e).1) ((base _).collar (ext e).2 (t.1, halfZero), t.2)
   overlap : ∀ x x' q q', map x q = map x' q' →
     (⟨x, q⟩ : Σ x, (base x).surface.Carrier × Circle) = ⟨x', q'⟩ ∨
@@ -446,7 +448,7 @@ def toSystem : EmbeddedPieceSystem W where
   seam_pos c t s hs hs1 := (S.allSeam_pos _ t s hs hs1).trans (S.map_collar_symm _ _ _).symm
   seam_interior c := S.allSeam_interior _
   external_local e t := (S.transport (fun x l => IsLocalDiffeomorphAt
-    ((SurfaceModel.model (S.base x).surface.kind).prod (𝓡 1)) W.model ∞
+    ((Geometrization.GraphPresentation.SurfaceModel.model (S.base x).surface.kind).prod (𝓡 1)) W.model ∞
     (S.map x) ((S.base x).collar l (t.1, halfZero), t.2)) (S.ext (((Fintype.equivFin S.ε).symm) e))).mpr
       (S.external_local _ t)
   overlap J J' q q' h := by
@@ -478,14 +480,14 @@ theorem toSystem_external_collar (e : Fin S.toSystem.externalCount)
 
 end BlockData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W}
 
-def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData.toComponentRefinement {i : Fin T.components.count}
-    (S : DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockData.toComponentRefinement {i : Fin T.components.count}
+    (S : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
     (hport : ∀ e p, p ∈ halfCollarSource →
       Subtype.val (S.map (S.ext e).1 ((S.base _).collar (S.ext e).2 (p.1.1, p.2), p.1.2)) =
         T.sideCollar (port e).val p) :
@@ -495,4 +497,4 @@ def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData.
   port_collar l p hp := (congrArg Subtype.val (S.toSystem_external_collar l _ _)).trans
     (hport _ p hp)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

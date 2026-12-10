@@ -6,16 +6,13 @@ public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
 open Bundle
 open scoped Manifold _root_.Topology ContDiff BigOperators
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,7 +25,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 noncomputable def transitionCoeffOnEuclid
     (r s : ℕ) (α β : M)
     (P₀ Q : TensorCompIdx (E := E) r s) (y : EuclN) : ℝ :=
-  transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
+  Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -37,7 +34,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     (r s : ℕ) (α β : M)
     (P₀ Q : TensorCompIdx (E := E) r s) (y : EuclN) :
     transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q y =
-      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := rfl
 
 noncomputable def chartTransitionEuclidOverlap (α β : M) : Set EuclN :=
@@ -105,11 +102,11 @@ lemma transitionCoeffOnEuclid_contDiffOn
   have h_chart_symm : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    Laplacian.MetricExtension.contMDiffOn_chart_symm (I := I) α
+    Analysis.Elliptic.contMDiffOn_chart_symm (I := I) α
   have h_tc : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q)
+      (Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q)
       ((chartAt H α).source ∩ (chartAt H β).source) :=
-    contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
+    Spectral.Tensor.EllipticBridge.ChartTransition.contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q
   have h_maps : Set.MapsTo
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β)
@@ -121,7 +118,7 @@ lemma transitionCoeffOnEuclid_contDiffOn
     have h_source : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
         (extChartAt I α).source :=
       (extChartAt I α).map_target h_target
-    rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_source
+    rwa [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at h_source
   have h_overlap_subset_target :
       chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β ⊆
         chartTargetEuclid (I := I) (M := M) α := fun y hy => hy.1
@@ -213,7 +210,7 @@ theorem tensorChartTransition_Ck_bound_on_compact_manifold
       chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β := by
     rintro y ⟨x, hx, hfx⟩
     have hx_source : x ∈ (extChartAt I α).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hK_α hx
     have hx_target : (extChartAt I α) x ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hx_source

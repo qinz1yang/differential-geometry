@@ -12,10 +12,10 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 
 section General
@@ -44,7 +44,7 @@ theorem inducedMetric_sectionalCurvature_le
   let _ := splittingFactorChartedSpace g hr hnorm e
   let _ := splittingFactor_isManifold_one g hr hnorm e
   intro z v w
-  rw [inducedMetric_sectionalCurvature_eq g hr hnorm e z v w]
+  rw [Curvature.inducedMetric_sectionalCurvature_eq g hr hnorm e z v w]
   exact hsec _ _ _
 
 end General
@@ -69,7 +69,7 @@ theorem real_inducedMetric_sectionalCurvature_nonneg
     ∀ (z : {x : M // (e x).fst = 0})
       (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ) z),
       0 ≤ (inducedMetric g hr hnorm e).sectionalCurvature z v w :=
-  inducedMetric_sectionalCurvature_nonneg g hr hnorm e hsec
+  Curvature.inducedMetric_sectionalCurvature_nonneg g hr hnorm e hsec
 
 end RankOne
 
@@ -94,10 +94,10 @@ theorem realFrame_inducedMetric_sectionalCurvature_nonneg :
       (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ ℝ - Module.finrank ℝ ℝ) → ℝ) z),
       0 ≤ (inducedMetric (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
         realFrameSplitting.{0}).sectionalCurvature z v w :=
-  inducedMetric_sectionalCurvature_nonneg (r := 2) realFrameMetric le_rfl
+  Curvature.inducedMetric_sectionalCurvature_nonneg (r := 2) realFrameMetric le_rfl
     realFrameMetric_enorm realFrameSplitting.{0}
     (fun x v w => (realFrameMetric_sectionalCurvature_eq_zero x v w).symm.le)
 
 end RealLine
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

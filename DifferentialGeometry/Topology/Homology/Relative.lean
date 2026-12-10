@@ -120,8 +120,8 @@ variable (k : Type u) [Field k]
 
 theorem finiteHomologyType_relativeChainComplex
     (hs : finiteHomologyType k (TopCat.of s)) (hX : finiteHomologyType k X) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType (relativeChainComplex X s (ModuleCat.of k k)) :=
-  DifferentialGeometry.HomologicalComplex.finiteHomologyType_last
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType (relativeChainComplex X s (ModuleCat.of k k)) :=
+  DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_last
     (relativeShortComplex X s (ModuleCat.of k k)) (relativeShortExact X s (ModuleCat.of k k)) hs hX
 
 def relativeEulerChar : ℤ :=
@@ -135,7 +135,7 @@ theorem relativeEulerChar_eq_sub
   have : ∀ n, FiniteDimensional k (S.X₁.homology n) := hs.1
   have : ∀ n, FiniteDimensional k (S.X₂.homology n) := hX.1
   have : ∀ n, FiniteDimensional k (S.X₃.homology n) := hr.1
-  have h := DifferentialGeometry.HomologicalComplex.homologyEulerChar_additive S
+  have h := DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyEulerChar_additive S
     (relativeShortExact X s (ModuleCat.of k k)) hs.2 hX.2 hr.2
   change eulerChar k X = eulerChar k (TopCat.of s) + relativeEulerChar X s k at h
   omega

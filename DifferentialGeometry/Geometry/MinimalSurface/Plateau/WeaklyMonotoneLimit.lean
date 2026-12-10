@@ -95,9 +95,9 @@ theorem monotone_of_approx {Ψ : ℝ → ℝ}
 
 theorem weaklyMonotoneOnce_closed_under_uniform_limit {ι : Type*} {l : Filter ι} [l.NeBot]
     {σ : ι → C(loopCircle, loopCircle)} {σ₀ : C(loopCircle, loopCircle)}
-    (hσ : ∀ᶠ i in l, IsWeaklyMonotoneOnce (σ i))
+    (hσ : ∀ᶠ i in l, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ i))
     (hlim : TendstoUniformly (fun i => (σ i : loopCircle → loopCircle)) σ₀ l) :
-    IsWeaklyMonotoneOnce σ₀ := by
+    DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ₀ := by
   obtain ⟨Ψ, hΨc, hΨ⟩ := exists_continuous_lift σ₀
   have key : ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 4 → ∀ᶠ i in l, ∀ ψ : ℝ → ℝ, Continuous ψ →
       (∀ t, (ψ t : loopCircle) = σ i (t : loopCircle)) → ∃ m : ℤ, ∀ t, |ψ t - m - Ψ t| < ε := by

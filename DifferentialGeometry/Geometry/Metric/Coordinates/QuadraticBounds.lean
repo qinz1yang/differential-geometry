@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Matrix
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -81,4 +81,4 @@ theorem exists_pos_mul_dotProduct_le_chartGramMatrix
     have hξ : ξ = 0 := congrArg WithLp.ofLp hv
     simp only [hξ, dotProduct_zero, mul_zero, Matrix.mulVec_zero, le_refl]
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Metric.Coordinates

@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -30,9 +30,9 @@ theorem covariantDerivative_norm_pullback
     (hU : (U : Set M) ⊆ Φ.source)
     (gM : SmoothRiemannianMetric I M) (gN : SmoothRiemannianMetric I N)
     {r : ℕ}
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
-    (B : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) r)
     (hmetric : ∀ x ∈ (U : Set M), ∀ v w : TangentSpace I x,
       gM.inner x v w = gN.inner (Φ x) (mfderiv I I (Φ : M → N) x v)
@@ -40,17 +40,17 @@ theorem covariantDerivative_norm_pullback
     (hAB : ∀ x ∈ (U : Set M), ∀ v : Fin r → TangentSpace I x,
       A x v = B (Φ x) (fun q => mfderiv I I (Φ : M → N) x (v q)))
     (a : ℕ) (x : U) :
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gM (x : M) (r + a)
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gM (x : M) (r + a)
         (iterCov gM r A a (x : M))) =
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gN (Φ x) (r + a)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gN (Φ x) (r + a)
         (iterCov gN r B a (Φ x))) := by
   classical
   let W : Opens N := ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hU⟩
   let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
-    PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   have hF : ∀ (y : U) (v : TangentSpace I y),
       mfderiv I I (F : U → W) y v = mfderiv I I (Φ : M → N) (y : M) v :=
-    fun y v => PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
+    fun y v => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
   have hmetric' : ∀ (y : U) (v w : TangentSpace I y),
       gM.inner (y : M) v w = gN.inner (F y : N)
         (mfderiv I I (F : U → W) y v) (mfderiv I I (F : U → W) y w) := by
@@ -67,7 +67,7 @@ theorem covariantDerivative_norm_pullback
       funext fun q => hF y (v q)]
     exact hAB (y : M) y.2 v
   exact congrArg Real.sqrt
-    (DifferentialGeometry.Geometry.Tensor.normSq0S_iterCov_of_metric_isometry_on_opens
+    (DifferentialGeometry.Geometry.Metric.Tensor.normSq0S_iterCov_of_metric_isometry_on_opens
       gM gN U W F hmetric' A B hAB' a x)
 
 end Connection

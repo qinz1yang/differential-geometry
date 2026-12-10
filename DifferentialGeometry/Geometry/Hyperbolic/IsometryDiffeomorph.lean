@@ -17,8 +17,8 @@ variable {M : Type u} {N : Type v}
   [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
   [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g)
@@ -62,7 +62,7 @@ theorem exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature
     rw [one_mul]
     exact congrArg ENNReal.toReal (a.edist_eq x p)
   simpa only [one_pow, one_mul] using
-    Riemannian.inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq g h f p 1
+    DifferentialGeometry.Geometry.Metric.Distance.inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq g h f p 1
       (f.contMDiff.mdifferentiable (by decide) p) hd v w
 
 end DifferentialGeometry.Geometry.Hyperbolic

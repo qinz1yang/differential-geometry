@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle TopologicalSpace
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -41,13 +41,13 @@ section TensorRegularity
 
 variable {U : TopologicalSpace.Opens M}
 
-noncomputable def _root_.DifferentialGeometry.Tensor0SBundle.totalCovDerivTensor0S (s : ℕ)
+noncomputable def totalCovDerivTensor0S (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (T : (x : M) → Tensor0SSpace s I x) (x : M) : Tensor0SSpace (s + 1) I x := by
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
   exact (trivializationAt (Tensor0SModel (s + 1) ℝ E)
     (fun x => Tensor0SSpace (s + 1) I x) x).symm x
-    (totalCovDerivTensor0SModelAt s
+    (Iterated.totalCovDerivTensor0SModelAt s
       (fderivWithin ℝ
         (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x T)
         (Set.range I) (extChartAt I x x))
@@ -55,11 +55,11 @@ noncomputable def _root_.DifferentialGeometry.Tensor0SBundle.totalCovDerivTensor
         (extChartAt I x x))
       (tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x x (T x)))
 
-theorem _root_.DifferentialGeometry.Tensor0SBundle.totalNabla0SFun_eq_totalCovDerivTensor0S (s : ℕ)
+theorem totalNabla0SFun_eq_totalCovDerivTensor0S (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (T : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
-    totalNabla0SFun s cov T x = totalCovDerivTensor0S s cov (fun y => T y) x := rfl
+    Iterated.totalNabla0SFun s cov T x = totalCovDerivTensor0S s cov (fun y => T y) x := rfl
 
 omit [FiniteDimensional ℝ E] in
 private theorem mvfderiv_tangentConstInChart_eq_fderivWithin
@@ -163,14 +163,14 @@ private theorem totalCovDerivTensor0S_apply_eq_local (s : ℕ)
     (A : (y : M) → Tensor0SSpace s I y)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (slots : Fin s → TangentSpace I x) :
-    Tensor0SBundle.totalCovDerivTensor0S s cov A x (Fin.cons (X x) slots) =
-      localCovariantDerivTensor0SAt s cov X A x slots := by
+    Connection.totalCovDerivTensor0S s cov A x (Fin.cons (X x) slots) =
+      Regularity.localCovariantDerivTensor0SAt s cov X A x slots := by
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   have hcoord : ∀ (k : ℕ) (T : Tensor0SSpace k I x) (slots : Fin k → TangentSpace I x),
       tensor0SModelAt k x x T
         (fun a => e.continuousLinearMapAt ℝ x (slots a)) = T slots := by
     intro k T slots
-    rw [tensor0SModelAt_apply]
+    rw [FixedChart.tensor0SModelAt_apply]
     congr 1
     funext a
     exact e.symmL_continuousLinearMapAt (R := ℝ)
@@ -185,27 +185,27 @@ private theorem totalCovDerivTensor0S_apply_eq_local (s : ℕ)
     funext a
     cases a using Fin.cases <;> rfl
   have htotal :
-      Tensor0SBundle.totalCovDerivTensor0S s cov A x (Fin.cons (X x) slots) =
+      Connection.totalCovDerivTensor0S s cov A x (Fin.cons (X x) slots) =
         covariantDerivTensor0SModelAt s
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
           (connectionEndomorphismInChartL cov x z Xm)
           (tensor0SModelAt s x x (A x)) vm := by
     rw [← hcoord]
     rw [hcons]
-    unfold Tensor0SBundle.totalCovDerivTensor0S
-    rw [tensor0SModelAt_trivializationAt_symm, totalCovDeriv_tensor0SModelAt_apply_cons]
+    unfold Connection.totalCovDerivTensor0S
+    rw [tensor0SModelAt_trivializationAt_symm, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons]
   have hlocal :
-      localCovariantDerivTensor0SAt s cov X A x slots =
+      Regularity.localCovariantDerivTensor0SAt s cov X A x slots =
         covariantDerivTensor0SModelAt s
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
           (connectionEndomorphismInChart cov
             (fun y => X y) x z)
           (tensor0SModelInChart s x A z) vm := by
     rw [← hcoord]
-    unfold localCovariantDerivTensor0SAt
+    unfold Regularity.localCovariantDerivTensor0SAt
     rw [tensor0SModelAt_trivializationAt_symm]
     unfold covariantDerivTensor0SModelWithin
-    rw [vector_field_model_pullback_within_eq_mpullback_within]
+    rw [Regularity.vector_field_model_pullback_within_eq_mpullback_within]
     have hX : VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x).symm
         (fun y : M => X y) (Set.range I) z = Xm := by
       simp only [z, Xm, e, VectorField.mpullbackWithin_apply]
@@ -225,7 +225,7 @@ private theorem totalCovDerivTensor0S_apply_eq_local (s : ℕ)
       cov (fun y => X y) x v
   rw [htotal, hlocal, hΓ]
   rw [show z = extChartAt I x x from rfl,
-    tensor0SModelInChart_center_eq_tensor0SModelAt]
+    FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt]
 
 theorem totalCovDerivTensor0S_apply_of_contMDiffAt (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -237,23 +237,23 @@ theorem totalCovDerivTensor0S_apply_of_contMDiffAt (s : ℕ)
         (fun z => Tensor0SSpace s I z))) x)
     (hV : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
       (fun y => (⟨y, V a y⟩ : TotalSpace E (TangentSpace I : M → Type _))) x) :
-    Tensor0SBundle.totalCovDerivTensor0S s cov A x (Fin.cons (X x) (fun a => V a x)) =
+    Connection.totalCovDerivTensor0S s cov A x (Fin.cons (X x) (fun a => V a x)) =
       mvfderiv (I := I) (fun y => A y (fun a => V a y)) x (X x) -
         ∑ a, A x (Function.update (fun b => V b x) a
           ((cov (V a) x) (X x))) := by
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun y => A y (fun a => V a y)) x :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
       (by norm_num)
   have hmodel : DifferentiableWithinAt ℝ (tensor0SModelInChart s x A)
       (Set.range I) (extChartAt I x x) :=
     tensor0SModelInChart_differentiableWithinAt_of_contMDiffAt_one s A x hA
   rw [totalCovDerivTensor0S_apply_eq_local s cov A X x (fun a => V a x)]
-  exact localCovariantDerivTensor0SAt_eval_moving cov X A V x hpair hmodel
+  exact Regularity.localCovariantDerivTensor0SAt_eval_moving cov X A V x hpair hmodel
     (fun a => (hV a).mdifferentiableAt (by norm_num))
-    (fun a => tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt_one
+    (fun a => Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt_one
       (V a) x (hV a))
-    (fun a i => tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt_one
+    (fun a i => Regularity.tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt_one
       (V a) x (hV a) i)
 
 theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
@@ -264,7 +264,7 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
       (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
         (fun q => Tensor0SSpace s I q))) ((extChartAt I x₀).symm y)) :
     tensor0SModelInChart (s + 1) x₀ (totalCovDerivTensor0S s cov A) y =
-      totalCovDerivTensor0SModelAt s
+      Iterated.totalCovDerivTensor0SModelAt s
         (fderivWithin ℝ (tensor0SModelInChart s x₀ A) (Set.range I) y)
         (connectionEndomorphismInChartL cov x₀ y)
         (tensor0SModelInChart s x₀ A y) := by
@@ -286,8 +286,8 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
   let v := slots 0
   let w : Fin s → E := Fin.tail slots
   have hslots : slots = Fin.cons v w := (Fin.cons_self_tail slots).symm
-  rw [hslots, totalCovDeriv_tensor0SModelAt_apply_cons,
-    covariantDeriv_tensor0SModelAt_apply_slots]
+  rw [hslots, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons,
+    TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots]
   let V : Fin s → (q : M) → TangentSpace I q :=
     fun a => tangentConstInChart (I := I) x₀ (w a)
   have hV : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
@@ -308,14 +308,14 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
           (Fin.cons v w) =
         totalCovDerivTensor0S s cov A p
           (Fin.cons (tangentConstInChart (I := I) x₀ v p) (fun a => V a p)) := by
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     congr 1
     funext a
     cases a using Fin.cases <;> rfl
   rw [hleft, hleibniz]
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun q => A q (fun a => V a q)) p :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
       (by norm_num)
   have hprincipal :
       mvfderiv (I := I) (fun q => A q (fun a => V a q)) p
@@ -325,7 +325,7 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
     have hfun : (fun q => A q (fun a => V a q)) ∘ (extChartAt I x₀).symm =
         fun z => tensor0SModelInChart s x₀ A z w := by
       funext z
-      rw [tensor0SModelInChart_apply]
+      rw [FixedChart.tensor0SModelInChart_apply]
       rfl
     rw [hfun]
     let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ w
@@ -337,7 +337,7 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
   congr 1
   apply Finset.sum_congr rfl
   intro a ha
-  rw [tensor0SModelInChart_apply]
+  rw [FixedChart.tensor0SModelInChart_apply]
   congr 1
   funext b
   by_cases hb : b = a
@@ -429,19 +429,19 @@ private theorem contDiffWithinAt_totalCovDerivTensor0SModelAt_general
     (hD : ContDiffWithinAt ℝ n D S x)
     (hΓ : ContDiffWithinAt ℝ n Γ S x)
     (hA : ContDiffWithinAt ℝ n A S x) :
-    ContDiffWithinAt ℝ n (fun y => totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))
+    ContDiffWithinAt ℝ n (fun y => Iterated.totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))
       S x := by
   let c : Tensor0SModel (s + 1) ℝ E ≃L[ℝ] (E →L[ℝ] Tensor0SModel s ℝ E) :=
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 1) => E) ℝ).toContinuousLinearEquiv
   have hcurried : ContDiffWithinAt ℝ n
-      (fun y => c (totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))) S x := by
+      (fun y => c (Iterated.totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))) S x := by
     refine contDiffWithinAt_clm_apply.mpr fun v => ?_
     change ContDiffWithinAt ℝ n
       (fun y => covariantDerivTensor0SModelAt s (D y v) (Γ y v) (A y)) S x
     have hcorrection := (hΓ.clm_apply (contDiffWithinAt_const (c := v))).continuousLinearMap_comp
-      (lieDerivCorrectionOpL (𝕜 := ℝ) (E := E) s)
-    simpa only [Function.comp_apply, covariantDerivTensor0SModelAt, lieDeriv_correctionOpL_apply,
-      lieDeriv_correctionL_apply] using
+      (LieDerivative.lieDerivCorrectionOpL (𝕜 := ℝ) (E := E) s)
+    simpa only [Function.comp_apply, covariantDerivTensor0SModelAt, LieDerivative.lieDeriv_correctionOpL_apply,
+      LieDerivative.lieDeriv_correctionL_apply] using
       (hD.clm_apply (contDiffWithinAt_const (c := v))).sub (hcorrection.clm_apply hA)
   simpa only [Function.comp_def, ContinuousLinearEquiv.symm_apply_apply] using
     c.symm.contDiff.comp_contDiffWithinAt hcurried

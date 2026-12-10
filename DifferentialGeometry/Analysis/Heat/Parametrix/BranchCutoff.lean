@@ -10,12 +10,12 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,20 +25,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 def cutoffHeatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (χ : M → ℝ) (N : ℕ) (t : ℝ) (q : M) : ℝ :=
   χ q * B.heatParametrix N t q
 
 def cutoffHeatParametrixResidual
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (χ : M → ℝ) (N : ℕ) (t : ℝ) (q : M) : ℝ :=
   -χ q * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
     Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
@@ -49,7 +49,7 @@ def cutoffHeatParametrixResidual
     2 * g.inner q (gradientFun g χ q) (gradientFun g (B.heatParametrix N t) q)
 
 theorem cutoffHeatParametrix_residual_on_domain
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     {χ : M → ℝ} {q : M} (hχ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 χ q)
@@ -79,7 +79,7 @@ theorem cutoffHeatParametrix_residual_on_domain
   linear_combination χ q * hres
 
 theorem cutoffHeatParametrixResidual_eq_zero_of_notMem_tsupport
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} {q : M} (hq : q ∉ tsupport χ)
     (N : ℕ) (t : ℝ) : B.cutoffHeatParametrixResidual χ N t q = 0 := by
   have he : χ =ᶠ[nhds q] fun _ => 0 := notMem_tsupport_iff_eventuallyEq.mp hq
@@ -88,7 +88,7 @@ theorem cutoffHeatParametrixResidual_eq_zero_of_notMem_tsupport
     mul_zero, map_zero, zero_apply, sub_self]
 
 theorem cutoffHeatParametrix_residual
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) 2 χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U)
@@ -110,13 +110,13 @@ theorem cutoffHeatParametrix_residual
       B.cutoffHeatParametrixResidual_eq_zero_of_notMem_tsupport hq N t, deriv_const, sub_zero]
 
 theorem hasCompactSupport_cutoffHeatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hc : HasCompactSupport χ)
     (N : ℕ) (t : ℝ) : HasCompactSupport (B.cutoffHeatParametrix χ N t) :=
   hc.mul_right
 
 theorem contMDiff_cutoffHeatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U) (N : ℕ) (t : ℝ) :
@@ -131,7 +131,7 @@ theorem contMDiff_cutoffHeatParametrix
     (hV.mem_nhds hqU))
 
 theorem inner_gradient_heatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     {q : M} (hq : q ∈ B.dom ∩ B.inv ⁻¹' U) (X : TangentSpace I q) (N : ℕ) (t : ℝ) :
@@ -157,7 +157,7 @@ theorem inner_gradient_heatParametrix
     ((B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k q hq).contMDiffAt
       (hV.mem_nhds hq)).mdifferentiableAt (by simp)
   have he : MDifferentiableAt I 𝓘(ℝ, ℝ) e q :=
-    ((contMDiffOn_branchEnergy B q hq.1).contMDiffAt
+    ((Comparison.Volume.contMDiffOn_branchEnergy B q hq.1).contMDiffAt
       (B.hom.open_target.mem_nhds hq.1)).mdifferentiableAt (by simp)
   have hb : MDifferentiableAt I 𝓘(ℝ, ℝ) (β • e) q := he.const_smul β
   have hexp : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => Real.exp ((β • e) y)) q :=
@@ -182,4 +182,4 @@ theorem inner_gradient_heatParametrix
   rw [show -(2 * t)⁻¹ * branchEnergy g B q = -branchEnergy g B q / (2 * t) by ring]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch

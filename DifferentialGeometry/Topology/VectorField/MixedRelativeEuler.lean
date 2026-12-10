@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.VectorField
 
 theorem interiorIndexSum_eq_relativeEulerChar_of_mixed

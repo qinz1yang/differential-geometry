@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Fin
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -17,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 @[expose] public section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
 instance tangentVectorBundle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -25,25 +24,22 @@ instance tangentVectorBundle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     VectorBundle ℝ E (TangentSpace I : M → Type _) :=
   TangentSpace.vectorBundle
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
 end
 
-namespace DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -58,23 +54,23 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
       (g : ∀ i, SmoothRiemannianMetric I3 (X i))
       (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
       (α : ℕ → ℝ), Tendsto α atTop atTop →
-      (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-        curvatureRadius (g i) p) →
+      (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+        CurvatureRadius.curvatureRadius (g i) p) →
     ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ → ℝ),
       (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
       (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
         ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+        ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
           curvatureDerivativeNorm (g i) k y ≤
-            A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+            A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
-      radialConeWitness (g i) K Λ w ε e T V δ ∧
+      Collapse.radialConeWitness (g i) K Λ w ε e T V δ ∧
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p ≤ 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (mN : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
         (_ : ∀ b, IsManifold I3 ∞ (N b)) (mC : ∀ b, MetricSpace (C b)) (o : ∀ b, C b),
-        (∀ b, ProperSpace (N b) ∧ ProperSpace (C b) ∧ Nonempty (RadialConeData (o b)) ∧
+        (∀ b, ProperSpace (N b) ∧ ProperSpace (C b) ∧ Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData (o b)) ∧
           (∃ n : N b, ∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R → ∀ hR : 0 < R,
             Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR))
               (mC b) n (o b) δ₁)) ∧
@@ -88,26 +84,26 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
                IsRiemannianManifold I3 N') ∧
               (∀ (x : N') (u₁ u₂ : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x u₁ u₂) ∧
               Nonempty (N b ≃ᵢ N')) ∧
-        ∃ Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
+        ∃ Z : Collapse.ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
           (∀ c (hc : c ∈ Z.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (Z.zero c hc).radius = t * ρ c ∧
-              radialConeWitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
+              Collapse.radialConeWitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
           (∀ oX : ManifoldOrientation (𝓡 3) (X i) 3, ∀ c (hc : c ∈ Z.centres),
             ∀ a ∈ Icc (1 / 5 : ℝ) 2,
-            CompactModelSublevel oX (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-            PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-            CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-            ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-            KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a}) ∧
+            Collapse.CompactModelSublevel oX (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+            Collapse.PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+            Collapse.CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+            Collapse.ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+            Collapse.KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a}) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, dist c q ≤ 10 * (Z.zero c hc).radius →
             T / 20 ≤ (Z.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ y ∈ ball c (400 * (Z.zero c hc).radius),
             SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * ((Z.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, (Z.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (Z.zero c hc).radius →
-            @HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1
               (β 1) ∧
-            @splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, (Z.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (Z.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -128,18 +124,18 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
             let η := (Z.zero c hc).radial
             let mr := (mX i).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
               (hmetric i) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
               (((mX i).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (@complete_of_compact (X i) (mX i).toUniformSpace _))
-            letI := radialScaledBundle gr lam hlam
+            letI := Collapse.radialScaledBundle gr lam hlam
             letI  : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace I3 x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
-            letI := radialScaledManifold (m := mr) gr hmr lam hlam
+            letI := Collapse.radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -171,10 +167,10 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨εa, δa, Λa, hεa, hεa4, hδa, hΛa, hAl⟩ :=
-    exists_zero_splitting_cover_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
+    Collapse.exists_zero_splitting_cover_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
       (finrank_euclideanSpace_fin) hβ hβone hβζ hζone
   obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩ :=
-    selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
+    Collapse.selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
       hβ hβζ hζone
   have hεpos : 0 < min (min εa ε₄) (min (cap / 2) (1 / 64)) :=
     lt_min (lt_min hεa hε₄) (lt_min (half_pos hcap) (by norm_num))
@@ -190,17 +186,17 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
   refine ⟨min (min εa ε₄) (min (cap / 2) (1 / 64)), min δa δ₄, max Λa Λ₄, hεpos, hε4, hεcap,
     lt_min hδa hδ₄, lt_max_of_lt_left hΛa, ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
-  obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := uniform_joint_zero_witnesses_withCarrierMetric g
+  obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := Collapse.uniform_joint_zero_witnesses_withCarrierMetric g
     hmetric hα hstand K hK A hA hder hΛ hw hwc (ε := min (min εa ε₄) (min (cap / 2) (1 / 64)))
     (δ' := min δa δ₄) (e := e) (T := T) hεpos hε64 (lt_min hδa hδ₄) he he1
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi
   refine ⟨?_, ?_⟩
-  · delta radialConeWitness
+  · delta Collapse.radialConeWitness
     intro p r hr hrw
     obtain ⟨s, hsI, hs, hWs⟩ := hi p r hr hrw
     refine ⟨s, hsI, hs, ?_⟩
-    delta radialConeWitnessAt
+    delta Collapse.radialConeWitnessAt
     obtain ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
       hcone, Ns, tNs, cNs, hNs, hhom, uc, hbuf, hKL, ⟨F, -, hF⟩, hball, -⟩ := hWs
     exact ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
@@ -226,10 +222,10 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs hWs using fun p => hi p (ρ p) (hρ p) (hρw p)
-  have hWAt : ∀ p, radialConeWitnessAt (g i) K (min (min εa ε₄) (min (cap / 2) (1 / 64))) e δ p
+  have hWAt : ∀ p, Collapse.radialConeWitnessAt (g i) K (min (min εa ε₄) (min (cap / 2) (1 / 64))) e δ p
       (ρ p) (s p) (hρ p) (hs p) := by
     intro p
-    delta radialConeWitnessAt
+    delta Collapse.radialConeWitnessAt
     obtain ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
       hcone, Ns, tNs, cNs, hNs, hhom, uc, hbuf, hKL, ⟨F, -, hF⟩, hball, -⟩ := hWs p
     exact ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
@@ -260,7 +256,7 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
   have hηs : ∀ p, _ := fun p => (hη p).choose_spec.2
   have hcorep : ∀ p, _ := fun p => (hη p).choose_spec.1
   choose O hO using fun p => (hηs p).2.2.2.2.2.2.2.2.2.2.1
-  have hrad : ∀ p, _ := fun p => radial_original_clauses_of_rescaled (I := I3) (m := mX i) (hr p)
+  have hrad : ∀ p, _ := fun p => Collapse.radial_original_clauses_of_rescaled (I := I3) (m := mX i) (hr p)
     (hηs p).2.1 (hηs p).2.2.2.2.1
   have hclose : ∀ p x, |η p x - (r p)⁻¹ * dist x p| < e := by
     intro p x
@@ -272,8 +268,8 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
       rfl
     rw [heq]
     exact h
-  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
-  have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
+  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
+  have hmod := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
   obtain ⟨J, hfin, hdisj, hmeet, hloc, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
@@ -295,7 +291,7 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
   refine ⟨Ns, C, mNs, cNs, hNs, mC, o, fun b => ⟨(hmod b).2.1, hCp b, hRCD b,
     ⟨(hhom b).symm (q b), (hmod b).2.2.2.2⟩, N b, mN b, cN b, hMN b, G b, hconn b, hRiem b,
     hsecG b, ⟨{ toEquiv := (hhom b).toEquiv, isometry_toFun := (hmod b).1 }⟩⟩, ?_⟩
-  let Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β Ns C o δ
+  let Z : Collapse.ZeroModelFamily I3 (X i) (g i) ρ hρ β Ns C o δ
       (min (min εa ε₄) (min (cap / 2) (1 / 64))) e T V :=
     { centres := J
       finite_centres := hfin
@@ -329,4 +325,4 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
       (mul_nonneg (inv_nonneg.mpr (hr c).le) dist_nonneg)))
     q' hq1 hq2 lam hlam ((le_max_right _ _).trans hΛ')
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore

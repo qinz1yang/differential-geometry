@@ -11,8 +11,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -27,7 +25,7 @@ variable [IsManifold I ∞ M]
 
 theorem exists_local_scalar_dirichlet_solution_of_harmonic_data
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -36,7 +34,7 @@ theorem exists_local_scalar_dirichlet_solution_of_harmonic_data
     (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
     (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
     (hf₀_harmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
+      Family.heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
     ∃ f : Real → M → Real,
       IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀ f := by
   have hTpos : 0 < T := by
@@ -114,7 +112,7 @@ theorem exists_local_scalar_dirichlet_solution_of_harmonic_data
         (x := q)).differentiableWithinAt
     have hres := parabolic_exp_rescale_identity (I := I) G T c X v q
       huniq (hv_space q) z (hv_grad q z) (hv_time) hscale
-    have hscale_op := heatOperatorWithDrift_const_smul (I := I) G q (X q)
+    have hscale_op := Family.heatOperatorWithDrift_const_smul (I := I) G q (X q)
       (Real.exp (c * s)) (f := f₀)
       (fun y => hf₀.mdifferentiable (by simp) y)
       (gradientFun_mdiffAt (I := I) (G.metric q) hf₀ z)
@@ -124,8 +122,8 @@ theorem exists_local_scalar_dirichlet_solution_of_harmonic_data
         exact (hasDerivWithinAt_const (x := q) (s := Set.Icc 0 T)
           (c := v q z)).derivWithin huniq]
       simp only [zero_sub]
-      rw [show heatOperatorWithDrift (I := I) G q (X q) (v q) z =
-          Real.exp (c * s) * heatOperatorWithDrift (I := I) G q (X q) f₀ z by
+      rw [show Family.heatOperatorWithDrift (I := I) G q (X q) (v q) z =
+          Real.exp (c * s) * Family.heatOperatorWithDrift (I := I) G q (X q) f₀ z by
         rw [show v q = Real.exp (c * s) • f₀ by
           funext y
           simp [v, smul_eq_mul]]

@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem MixedStage.isTerminal_linearize {Q : ConnectedClosedOrientedManifold.{u} 3}
     (σ : MixedStage Q) (hL : TorusMappingClassLinear) :
@@ -58,4 +58,4 @@ theorem mixedSplit_of_sideData (hN4m : ExistsMixedSideData.{u}) : MixedSplit.{u}
       (MixedStage.pieceEquiv_frozenEquiv D hC i)
     exact ⟨{ diffeo := L.diffeo, oriented := L.oriented, map := L.map }⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

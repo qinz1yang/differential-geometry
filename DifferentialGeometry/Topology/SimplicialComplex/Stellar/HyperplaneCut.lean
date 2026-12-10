@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdg
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 
@@ -17,7 +17,7 @@ def respectsAffineHyperplane (K : SimplicialComplex ℝ E) (f : E →ᵃ[ℝ] �
 
 omit [DecidableEq E] in
 theorem respectsAffineHyperplane.refines {K L : SimplicialComplex ℝ E} {f : E →ᵃ[ℝ] ℝ}
-    (hK : respectsAffineHyperplane K f) (hLK : simplicialRefines L K) :
+    (hK : respectsAffineHyperplane K f) (hLK : Barycentric.Subdivision.simplicialRefines L K) :
     respectsAffineHyperplane L f := by
   classical
   intro s hs
@@ -96,16 +96,16 @@ theorem exists_subdivision_respects_affineHyperplanes {ι : Type*}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (I : Finset ι)
     (f : ι → E →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
       ∀ s ∈ L.faces, s.card ≤ n + 1 := by
   classical
   induction I using Finset.induction_on with
-  | empty => exact ⟨K, hK, rfl, simplicialRefines.refl K, by simp, hd⟩
+  | empty => exact ⟨K, hK, rfl, Barycentric.Subdivision.simplicialRefines.refl K, by simp, hd⟩
   | @insert i I hi ih =>
     have hsingle : ∀ (J : SimplicialComplex ℝ E), J.faces.Finite →
         (∀ s ∈ J.faces, s.card ≤ n + 1) →
         ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = J.space ∧
-          simplicialRefines L J ∧ respectsAffineHyperplane L (f i) ∧
+          Barycentric.Subdivision.simplicialRefines L J ∧ respectsAffineHyperplane L (f i) ∧
           ∀ s ∈ L.faces, s.card ≤ n + 1 := by
       intro J hJ hJdim
       classical
@@ -113,7 +113,7 @@ theorem exists_subdivision_respects_affineHyperplanes {ι : Type*}
       induction N using Nat.strong_induction_on generalizing J with
       | ind N ih =>
         by_cases hempty : crossingEdges J (f i) = ∅
-        · exact ⟨J, hJ, rfl, simplicialRefines.refl J,
+        · exact ⟨J, hJ, rfl, Barycentric.Subdivision.simplicialRefines.refl J,
             respectsAffineHyperplane_of_crossingEdges_empty J (f i) hempty, hJdim⟩
         · obtain ⟨s, hs⟩ := Set.nonempty_iff_ne_empty.mpr hempty
           obtain ⟨d, hedge, hp⟩ := exists_edgeSubdivisionPoint_on_hyperplane (f i) hs
@@ -140,11 +140,11 @@ theorem exists_subdivision_respects_affineHyperplane (K : SimplicialComplex ℝ 
     (hK : K.faces.Finite) (f : E →ᵃ[ℝ] ℝ) {n : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
       ∀ s ∈ L.faces, s.card ≤ n + 1 := by
   obtain ⟨L, hL, hspace, href, hcut, hdim⟩ :=
     exists_subdivision_respects_affineHyperplanes K hK (Finset.univ : Finset Unit)
       (fun _ => f) hd
   exact ⟨L, hL, hspace, href, hcut () (Finset.mem_univ _), hdim⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

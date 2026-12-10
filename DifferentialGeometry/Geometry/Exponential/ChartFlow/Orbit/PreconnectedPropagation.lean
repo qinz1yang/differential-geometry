@@ -6,26 +6,23 @@ public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 section MaximalGeodesicWitnessFromLift
 
@@ -41,8 +38,8 @@ theorem exists_interval_isGeodesicOnWithInitial_of_integralCurveAt
     ∃ (ε : ℝ), 0 < ε ∧
       IsMIntegralCurveOn g_v (geodesicVectorFieldChart (I := I) g p)
         (Metric.ball (0 : ℝ) ε) ∧
-      IsGeodesicOnWithInitial (I := I) g
-        (projectCurve (I := I) g_v) (Metric.ball (0 : ℝ) ε) p v ∧
+      Geodesic.Maximal.IsGeodesicOnWithInitial (I := I) g
+        (Geodesic.Local.projectCurve (I := I) g_v) (Metric.ball (0 : ℝ) ε) p v ∧
       (∀ s ∈ Metric.ball (0 : ℝ) ε, (g_v s).proj ∈ (chartAt H p).source) := by
   classical
   have hg_int' := hg_int
@@ -65,7 +62,7 @@ theorem exists_interval_isGeodesicOnWithInitial_of_integralCurveAt
   refine ⟨min ε₀ ε₁, lt_min hε₀ hε₁, ?_, ?_, ?_⟩
   · exact hg_on.mono (_root_.Metric.ball_subset_ball (min_le_left _ _))
   · refine ⟨g_v, fun _ => rfl, hg0, ?_⟩
-    apply (isMIntegralCurveOn_geodesicVectorFieldChart_iff g p
+    apply (Geodesic.Flow.isMIntegralCurveOn_geodesicVectorFieldChart_iff g p
       (fun s hs => hε₁_sub (_root_.Metric.ball_subset_ball (min_le_right _ _) hs))).mp
     exact hg_on.mono (_root_.Metric.ball_subset_ball (min_le_left _ _))
   · intro s hs
@@ -115,13 +112,13 @@ theorem picardLift_proj_eq_maximalGeodesic_on_ball
       (geodesicVectorFieldChart (I := I) g p) 0) :
     ∃ (ε : ℝ), 0 < ε ∧
       ∀ t ∈ Metric.ball (0 : ℝ) ε,
-        maximalGeodesic (I := I) g p v t = (g_v t).proj := by
+        Geodesic.Maximal.maximalGeodesic (I := I) g p v t = (g_v t).proj := by
   classical
   obtain ⟨ε, hε, _, hgeo, _⟩ :=
     exists_interval_isGeodesicOnWithInitial_of_integralCurveAt (I := I) (g := g) (p := p)
       (v := v) hg0 hg_int
   refine ⟨ε, hε, ?_⟩
-  exact maximalGeodesic_eqOn g Metric.isOpen_ball (convex_ball (0 : ℝ) ε).isPreconnected
+  exact Geodesic.Maximal.maximalGeodesic_eqOn g Metric.isOpen_ball (convex_ball (0 : ℝ) ε).isPreconnected
     (Metric.mem_ball_self hε) hgeo
 
 end PicardLiftProjEqMaximalGeodesic
@@ -139,10 +136,10 @@ theorem chartFlowOrbitLift_proj_eq_maximalGeodesic_eventually
       (geodesicVectorFieldChart (I := I) g p) 0) :
     ∀ᶠ s in 𝓝 (0 : ℝ),
       (chartFlowOrbitLift (I := I) Φ p v s).proj =
-        maximalGeodesic (I := I) g p v s := by
+        Geodesic.Maximal.maximalGeodesic (I := I) g p v s := by
   classical
   obtain ⟨g_v, hg0, hg_int⟩ :=
-    exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) (g := g)
+    Geodesic.Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) (g := g)
       (p := p) (v := v)
   obtain ⟨ε, hε, h_max_eq⟩ :=
     picardLift_proj_eq_maximalGeodesic_on_ball (I := I) (g := g) (p := p)
@@ -154,14 +151,14 @@ theorem chartFlowOrbitLift_proj_eq_maximalGeodesic_eventually
   have h0_eq : g_v 0 = chartFlowOrbitLift (I := I) Φ p v 0 := by
     rw [hg0, hF_0]
   have hgF_ev :=
-    isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
+    Geodesic.Local.isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
       (I := I) (g := g) (α := p) (t₀ := 0)
       (f₁ := g_v) (f₂ := chartFlowOrbitLift (I := I) Φ p v)
       hp_source hg_int hF_int h0_eq
   have h_ball_nhds : Metric.ball (0 : ℝ) ε ∈ 𝓝 (0 : ℝ) :=
     Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hε)
   filter_upwards [hgF_ev, h_ball_nhds] with s hs_eq hs_ball
-  have h_max_s : maximalGeodesic (I := I) g p v s = (g_v s).proj :=
+  have h_max_s : Geodesic.Maximal.maximalGeodesic (I := I) g p v s = (g_v s).proj :=
     h_max_eq s hs_ball
   rw [h_max_s, ← hs_eq]
 
@@ -184,7 +181,7 @@ theorem exists_chartFlowOrbitLift_eventually_proj_eq_maximalGeodesic
           (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T) T,
         HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-          (chartPhaseVF (I := I) g p
+          (Geodesic.Flow.chartPhaseVF (I := I) g p
             (Φ (((extChartAt I p p, v) : E × E), s))) s) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ,
         chartFlowOrbitLift (I := I) Φ p v 0 =
@@ -195,7 +192,7 @@ theorem exists_chartFlowOrbitLift_eventually_proj_eq_maximalGeodesic
       (∀ v ∈ Metric.ball (0 : E) ρ,
         ∀ᶠ s in 𝓝 (0 : ℝ),
           (chartFlowOrbitLift (I := I) Φ p v s).proj =
-            maximalGeodesic (I := I) g p v s) := by
+            Geodesic.Maximal.maximalGeodesic (I := I) g p v s) := by
   classical
   obtain ⟨ρ, T, Φ, hρ_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, hF_0,
     _hF_proj, _hF_chartPush, hF_int⟩ :=
@@ -208,9 +205,9 @@ theorem exists_chartFlowOrbitLift_eventually_proj_eq_maximalGeodesic
 
 end HeadlineRD2
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

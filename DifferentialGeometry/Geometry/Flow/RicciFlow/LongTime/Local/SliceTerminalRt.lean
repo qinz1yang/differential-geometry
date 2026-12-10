@@ -12,11 +12,12 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem tendsto_scalar_mul_time_of_window {Kh : ℕ → ObservedHistory.{u}}
+theorem tendsto_scalar_mul_time_of_window {Kh : ℕ → EventData.ObservedHistory.{u}}
     {σ aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {t R X : ℕ → ℝ}
     (hσ : ∀ n, (σ n : ℝ) = t n) (hRn : ∀ n, R n = X n) (hRpos : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) :
@@ -28,4 +29,4 @@ theorem tendsto_scalar_mul_time_of_window {Kh : ℕ → ObservedHistory.{u}}
   have e : (fun n => R n * t n) = fun n => X n * t n := funext fun n => by rw [hRn n]
   rwa [e] at h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

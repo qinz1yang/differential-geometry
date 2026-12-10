@@ -16,12 +16,9 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -36,7 +33,7 @@ abbrev TerminalScalarBoundedAbove {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 abbrev BoundedDistanceToBasepoint {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∃ R : ℝ, ∀ i : ℕ, ∀ x : (X.term i).M,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint x ≤ R
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint x ≤ R
 
 abbrev TerminalScalarEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
@@ -46,7 +43,7 @@ abbrev TerminalScalarEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 abbrev ExhaustedWithinRadius {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (r : ℝ) : Prop :=
   ∃ R : ℝ, R < r ∧ ∀ i : ℕ, ∀ x : (X.term i).M,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint x ≤ R
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint x ≤ R
 
 abbrev NoTerminalScalarEscapeShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -209,7 +206,7 @@ theorem boundedAtDistanceShell_of_smallScale_and_exhaustion
   boundedAtDistanceShell_of_uniformTerminalScalarUpperBoundShell
     (uniformTerminalScalarUpperBoundShell_of_smallScale_and_exhaustion h)
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_forall_inv_le_of_tendsto_atTop (Q : ℕ → ℝ) {c : ℝ} (hc : 0 < c)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_forall_inv_le_of_tendsto_atTop (Q : ℕ → ℝ) {c : ℝ} (hc : 0 < c)
     (hQ : ∀ i : ℕ, 0 < Q i) (htend : Filter.Tendsto Q Filter.atTop Filter.atTop) :
     ∃ C : ℝ, 0 < C ∧ ∀ i : ℕ, (Q i)⁻¹ ≤ C := by
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (htend.eventually (Filter.eventually_ge_atTop c))
@@ -235,7 +232,7 @@ theorem exists_terminalScalarLowerBound {eps kappa sigma : ℝ} {Phi : ℝ → �
     (X : NormalizedSequence.{u} eps kappa sigma Phi) :
     ∃ c : ℝ, ∀ i : ℕ, ∀ x : (X.term i).M, c ≤ (X.term i).S.scalar 0 x := by
   obtain ⟨C, _hC, hle⟩ :=
-    exists_forall_inv_le_of_tendsto_atTop X.scale one_pos (fun i => X.scale_pos i)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_forall_inv_le_of_tendsto_atTop X.scale one_pos (fun i => X.scale_pos i)
       X.scale_tendsto
   refine ⟨-6 * Phi 0 * C, fun i x => ?_⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -254,7 +251,7 @@ theorem exists_terminalScalarLowerBound {eps kappa sigma : ℝ} {Phi : ℝ → �
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 set_option autoImplicit false
 noncomputable section
@@ -262,18 +259,17 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem terminalLimitScalarBoundFrontier_of_uniformTerminalScalarUpperBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -282,7 +278,7 @@ theorem terminalLimitScalarBoundFrontier_of_uniformTerminalScalarUpperBoundShell
   obtain ⟨epsStar, hepsStar, hbound⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X _ _ P hcanon _ _ _ _ _ _ _ => ?_⟩
   obtain ⟨C, _hC, hCbound⟩ := hbound eps heps hle X
-  refine ⟨C, fun x => DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_limit_le_of_eventually_le
+  refine ⟨C, fun x => DifferentialGeometry.Geometry.Compactness.CheegerGromov.metricScalarAt_limit_le_of_eventually_le
     P.maps P.convergence.metrics
     hcanon C (fun x => Filter.Eventually.of_forall fun i => ?_) x⟩
   exact hCbound (P.subseq i) (P.maps.partialDiffeomorph i x)
@@ -302,7 +298,7 @@ theorem
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hdiam : BoundedDistanceToBasepointShell.{u} kappa sigma Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa)
     (hescape : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi :=
   uniform_terminal_scalar_bound_of_bounded_distance_and_no_curvature_escape
@@ -370,7 +366,7 @@ theorem first_backward_slab_of_uniformRmNormSqBoundShell_and_terminalSlabAnalyti
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
         ∃ delta : ℝ, ∃ hd : 0 < delta,
-          Nonempty (BackwardExtension L (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+          Nonempty (BackwardExtension L (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
   obtain ⟨e₂, he₂, hana⟩ := h
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps heps hle X L => ?_⟩
@@ -418,7 +414,7 @@ theorem exists_terminalLimit_and_backwardExtension_of_frontiers
         BoundedAtDistance X → TerminalDerivativeBounds X →
           ∃ L : TerminalLimit X, ∃ delta : ℝ, ∃ _hd : 0 < delta,
             Nonempty (BackwardExtension L
-              (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+              (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨e₁, he₁, h₁⟩ :=
     terminal_limit_global_bound_of_compactnessFrontier_and_uniformTerminalScalarUpperBoundShell
       hPhi hcompact hscal

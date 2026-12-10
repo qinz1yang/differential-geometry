@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -115,4 +115,4 @@ theorem exists_rawFibreAmbient
   exact ⟨G.fibreAmbientRetainedHomeomorph φ h3 hI L jL hemb.isEmbedding hr K ι hι hrange,
     G.fibreAmbientRetainedHomeomorph_apply φ h3 hI L jL hemb.isEmbedding hr K ι hι hrange⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

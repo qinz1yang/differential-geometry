@@ -10,20 +10,18 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open Bundle Filter Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -41,26 +39,26 @@ theorem metricDifference_smallC0
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hga : g a = q) (hδ : 0 < δ) :
     ∃ T : Real, 0 < T ∧ a + T < b ∧
       ∀ t ∈ Set.Icc a (a + T),
-        metricCauchySchwarzBound (I := I) (M := M) q
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
           (ccTensorBilinSymm (I := I) q
             (metricDifferenceCcTensor (I := I) (M := M) q (g t))) δ := by
   let K : Set Real := Set.Ico a b
-  have hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
+  have hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x => metricTensorField (I := I) (g t) x) := by
-    apply metricTensorCont_of_chartGram (K := K) g
+    apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (K := K) g
     intro x₀ i j
     have hincl : Continuous
         (fun p : {t : Real // t ∈ K} × M => ((p.1 : Real), p.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hc : ContinuousOn
         ((fun p : Real × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j) ∘
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j) ∘
           (fun p : {t : Real // t ∈ K} × M => ((p.1 : Real), p.2)))
         {p : {t : Real // t ∈ K} × M |
           p.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} :=
@@ -152,10 +150,10 @@ theorem metricDifference_smallC0
     intro x u hu
     let p : X := ⟨(⟨x, u⟩ : TangentBundle I M), hu⟩
     have hs := (hball htsBall) p
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm]
     dsimp only [f, ts, p, MetricUnitTangent.base, MetricUnitTangent.vec] at hs
     exact @le_of_lt ℝ Real.partialOrder.toPreorder _ _ hs
-  apply metricCauchySchwarzBound_of_unit_self_bound q
+  apply Intrinsic.MetricRealization.Positivity.metricCauchySchwarzBound_of_unit_self_bound q
     (ccTensorBilinSymm (I := I) q
       (metricDifferenceCcTensor (I := I) (M := M) q (g t)))
     (ccTensorBilinSymm_symm (I := I) q
@@ -167,18 +165,18 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 theorem metricCauchySchwarzBound_between_of_reference_bounds
     (q g₀ g₁ : SmoothRiemannianMetric I M) {ε : Real}
     (hε₀ : 0 ≤ ε) (hε₁ : ε < 1)
-    (h₀ : metricCauchySchwarzBound (I := I) (M := M) q
+    (h₀ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
       (ccTensorBilinSymm (I := I) q
         (metricDifferenceCcTensor (I := I) (M := M) q g₀)) ε)
-    (h₁ : metricCauchySchwarzBound (I := I) (M := M) q
+    (h₁ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
       (ccTensorBilinSymm (I := I) q
         (metricDifferenceCcTensor (I := I) (M := M) q g₁)) ε) :
-    metricCauchySchwarzBound (I := I) (M := M) g₀
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁))
       (2 * ε / (1 - ε)) := by
   have hden : 0 < 1 - ε := sub_pos.mpr hε₁
-  apply metricCauchySchwarzBound_of_unit_self_bound g₀
+  apply Intrinsic.MetricRealization.Positivity.metricCauchySchwarzBound_of_unit_self_bound g₀
     (ccTensorBilinSymm (I := I) g₀
       (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁))
     (ccTensorBilinSymm_symm (I := I) g₀
@@ -192,7 +190,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     rw [← Real.sqrt_mul hqu_nonneg, Real.sqrt_mul_self hqu_nonneg]
   have h0u := h₀ x u u
   have h1u := h₁ x u u
-  rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at h0u h1u
+  rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)] at h0u h1u
   have h0u' : |g₀.inner x u u - q.inner x u u| ≤ ε * qu := by
     calc
       |g₀.inner x u u - q.inner x u u| ≤
@@ -213,7 +211,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
       rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
     have hv := h₀ x v v
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
     calc
       |g₀.inner x v v - q.inner x v v| ≤
           ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
@@ -228,7 +226,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
       rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
     have hv := h₁ x v v
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
     calc
       |g₁.inner x v v - q.inner x v v| ≤
           ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
@@ -243,7 +241,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
   have hclose :=
     DifferentialGeometry.Analysis.InnerProductSpace.quadraticForm_sub_le_of_close_mul
       (q.inner x) (g₀.inner x) (g₁.inner x) h0fun h1fun
-  rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
+  rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)]
   calc
     |g₁.inner x u u - g₀.inner x u u| ≤ 2 * ε * qu := hclose u
     _ ≤ 2 * ε * (1 / (1 - ε)) := by
@@ -259,19 +257,19 @@ theorem metricDifference_pair_smallC0
     (hcont₀ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₀ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hg₀ : g₀ a = q) (hg₁ : g₁ a = q) (hδ : 0 < δ) :
     ∃ T : Real, 0 < T ∧ a + T < b ∧
       ∀ t ∈ Set.Icc a (a + T),
-        metricCauchySchwarzBound (I := I) (M := M) (g₀ t)
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) (g₀ t)
           (ccTensorBilinSymm (I := I) (g₀ t)
             (metricDifferenceCcTensor (I := I) (M := M) (g₀ t) (g₁ t))) δ := by
   let ε : Real := δ / (2 + δ)

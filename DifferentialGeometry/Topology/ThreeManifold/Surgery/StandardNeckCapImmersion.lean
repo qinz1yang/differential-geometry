@@ -17,7 +17,7 @@ open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
@@ -25,7 +25,7 @@ abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
 attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (isEmbedding_standardNeckCapFun)
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance (isEmbedding_standardNeckCapFun)
 
 def capE4Embed (v : CapE3) : CapE4 :=
   WithLp.toLp 2 (snocR (fun i : Fin 3 => v.ofLp i) 0)
@@ -139,7 +139,7 @@ def capEmbedEquiv : CapE3 ≃ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
 def capEmbedCLE : CapE3 ≃L[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
   capEmbedEquiv.toContinuousLinearEquiv
 
-def capScaleFactor : ℝ := 2 * Topology.capRadius
+def capScaleFactor : ℝ := 2 * StandardNeckCutCapInstance.capRadius
 
 theorem capScaleFactor_ne_zero : capScaleFactor ≠ 0 :=
   mul_ne_zero two_ne_zero (ne_of_gt standardNeckCapRadius_pos)
@@ -172,7 +172,7 @@ private theorem capScaleFactor_sq : capScaleFactor ^ 2 = 20 / 3 := by
   norm_num
 
 private theorem capAmbientDen_pos (v : CapE3) :
-    0 < 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by positivity
+    0 < 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2 := by positivity
 
 private theorem capONB_eq_capBasis :
     (OrthonormalBasis.fromOrthogonalSpanSingleton 3
@@ -189,24 +189,24 @@ private theorem capStereographicSymm_apply (x : CapE3) :
   rw [capONB_eq_capBasis]
 
 private theorem standardNeckCapDenAmbient_eq_radius (v : CapE3) :
-    standardNeckCapDenAmbient v = 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by
+    standardNeckCapDenAmbient v = 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2 := by
   rw [standardNeckCapDenAmbient, standardNeckCapWAmbient, norm_smul,
-    show ‖Topology.capRadius‖ = Topology.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
+    show ‖StandardNeckCutCapInstance.capRadius‖ = StandardNeckCutCapInstance.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
 
 private theorem standardNeckCapUAmbient_ofLp (v : CapE3) (j : Fin 3) :
     (standardNeckCapUAmbient v).ofLp j =
-      (2 * Topology.capRadius * v.ofLp j) /
-        (1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2) := by
+      (2 * StandardNeckCutCapInstance.capRadius * v.ofLp j) /
+        (1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) := by
   rw [standardNeckCapUAmbient, standardNeckCapDenAmbient_eq_radius, standardNeckCapWAmbient,
     PiLp.smul_apply, PiLp.smul_apply]
   ring
 
 private theorem standardNeckCapCAmbient_eq_radius (v : CapE3) :
     standardNeckCapCAmbient v =
-      (1 - Topology.capRadius ^ 2 * ‖v‖ ^ 2) /
-        (1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2) := by
+      (1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) /
+        (1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) := by
   rw [standardNeckCapCAmbient, standardNeckCapDenAmbient_eq_radius, standardNeckCapWAmbient,
-    norm_smul, show ‖Topology.capRadius‖ = Topology.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
+    norm_smul, show ‖StandardNeckCutCapInstance.capRadius‖ = StandardNeckCutCapInstance.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
 
 private theorem capStereographicLast_algebra (t : ℝ) :
     (20 / 3 * t ^ 2 + 4)⁻¹ * (4 - 20 / 3 * t ^ 2) =
@@ -336,9 +336,9 @@ private theorem stereographicSymm_capStereoEquivTrue_coe (v : CapE3) :
   · simp only [standardNeckCapPointAmbient, WithLp.ofLp_toLp, PiLp.add_apply, PiLp.smul_apply,
       capE4Embed_ofLp_castSucc, capPoleTrue_ofLp_castSucc, snocR_castSucc, ite_true, smul_zero]
     rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq, capScaleFactor_sq,
-      show capScaleFactor = 2 * Topology.capRadius from rfl, add_zero]
+      show capScaleFactor = 2 * StandardNeckCutCapInstance.capRadius from rfl, add_zero]
     simp only [smul_eq_mul]
-    exact capStereographicCoord_algebra (2 * Topology.capRadius * v.ofLp j) ‖v‖
+    exact capStereographicCoord_algebra (2 * StandardNeckCutCapInstance.capRadius * v.ofLp j) ‖v‖
 
 private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
     ((stereographic' 3 capPole).symm (capStereoEquiv v) : CapE4) =
@@ -367,10 +367,10 @@ private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
         capE4Embed_ofLp_castSucc, capPole_ofLp_castSucc, snocR_castSucc, Bool.false_eq_true,
         ite_false, smul_zero]
       rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq]
-      rw [show capScaleFactor = 2 * Topology.capRadius from rfl]
+      rw [show capScaleFactor = 2 * StandardNeckCutCapInstance.capRadius from rfl]
       rw [add_zero]
       simp only [smul_eq_mul]
-      exact capStereographicCoord_algebra (2 * Topology.capRadius * v.ofLp j) ‖v‖
+      exact capStereographicCoord_algebra (2 * StandardNeckCutCapInstance.capRadius * v.ofLp j) ‖v‖
   exact (capStereographicSymm_apply (capStereoEquiv v)).trans
     ((congrArg (fun w : CapE4 =>
       (‖w‖ ^ 2 + 4)⁻¹ • (4 : ℝ) • w +
@@ -381,14 +381,14 @@ private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
 
 private theorem standardNeckCapFun_false_eq_stereographic (v : Topology.Manifold.ThreeBall) :
     ((stereographic' 3 capPole).symm (capStereoEquiv (v : CapE3)) : CapS3) =
-      standardNeckCapFun false v := by
+      StandardNeckCutCapInstance.standardNeckCapFun false v := by
   apply Subtype.ext
   rw [standardNeckCapFun_val_eq_ambient]
   exact stereographicSymm_capStereoEquiv_coe (v : CapE3)
 
 private theorem standardNeckCapFun_true_eq_stereographic (v : Topology.Manifold.ThreeBall) :
     ((stereographic' 3 capPoleTrue).symm (capStereoEquivTrue (v : CapE3)) : CapS3) =
-      standardNeckCapFun true v := by
+      StandardNeckCutCapInstance.standardNeckCapFun true v := by
   apply Subtype.ext
   rw [standardNeckCapFun_val_eq_ambient]
   exact stereographicSymm_capStereoEquivTrue_coe (v : CapE3)
@@ -426,7 +426,7 @@ private theorem capStereographicMapTrue_isImmersion :
   IsImmersion.comp capStereoEquivTrue_isImmersion capStereographicInverseTrue_isImmersion (by simp)
 
 private theorem standardNeckCapFun_false_isImmersion :
-    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun false) := by
+    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (StandardNeckCutCapInstance.standardNeckCapFun false) := by
   have h := IsImmersion.comp_of_smoothBoundary
     (Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMap_isImmersion
   refine IsImmersion.congr h ?_
@@ -434,7 +434,7 @@ private theorem standardNeckCapFun_false_isImmersion :
   exact standardNeckCapFun_false_eq_stereographic v
 
 private theorem standardNeckCapFun_true_isImmersion :
-    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun true) := by
+    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (StandardNeckCutCapInstance.standardNeckCapFun true) := by
   have h := IsImmersion.comp_of_smoothBoundary
     (Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMapTrue_isImmersion
   refine IsImmersion.congr h ?_
@@ -442,18 +442,18 @@ private theorem standardNeckCapFun_true_isImmersion :
   exact standardNeckCapFun_true_eq_stereographic v
 
 theorem standardNeckCapIsImmersion (side : Bool) :
-    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun side) := by
+    IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (StandardNeckCutCapInstance.standardNeckCapFun side) := by
   cases side
   · exact standardNeckCapFun_false_isImmersion
   · exact standardNeckCapFun_true_isImmersion
 
 theorem standardNeckCapFun_isSmoothEmbedding (side : Bool) :
-    IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun side) :=
+    IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (StandardNeckCutCapInstance.standardNeckCapFun side) :=
   ⟨standardNeckCapIsImmersion side, isEmbedding_standardNeckCapFun side⟩
 
 theorem standardNeckCapping_cap_isSmoothEmbedding :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
-    ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b) := by
+    ∀ b, IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (StandardNeckCutCapInstance.standardNeckCapping.cap b) := by
   intro b
   have hb : b = standardNeckBoundaryFalse ∨ b = standardNeckBoundaryTrue := by
     obtain ⟨a, s⟩ := b
@@ -461,12 +461,12 @@ theorem standardNeckCapping_cap_isSmoothEmbedding :
     cases s <;> simp [standardNeckBoundaryFalse, standardNeckBoundaryTrue]
   rcases hb with rfl | rfl
   · simpa only [standardNeckCapping_cap_false] using
-      IsSmoothEmbedding.comp_of_smoothBoundary (IsSmoothEmbedding.sumInl (I := ThreeModel)
-        (M := Sphere 3) (M' := Sphere 3))
+      IsSmoothEmbedding.comp_of_smoothBoundary (IsSmoothEmbedding.sumInl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (M' := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3))
         (standardNeckCapFun_isSmoothEmbedding false)
   · simpa only [standardNeckCapping_cap_true] using
-      IsSmoothEmbedding.comp_of_smoothBoundary (IsSmoothEmbedding.sumInr (I := ThreeModel)
-        (M := Sphere 3) (M' := Sphere 3))
+      IsSmoothEmbedding.comp_of_smoothBoundary (IsSmoothEmbedding.sumInr (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (M' := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3))
         (standardNeckCapFun_isSmoothEmbedding true)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

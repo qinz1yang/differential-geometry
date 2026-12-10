@@ -44,7 +44,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -59,29 +58,29 @@ theorem CutoffParameters.rescale_eval (p : CutoffParameters) (μ : ℝ) (hμ : 0
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance stageSecondCountable_P6N : SecondCountableTopology P.Carrier :=
-  ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+private local instance _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.stageSecondCountable_P6N : SecondCountableTopology P.Carrier :=
+  ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
 
-theorem castNeck_scale {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
-    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
-    (castNeck h hg N).scale = N.scale := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_scale {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
+    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) :
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck h hg N).scale = N.scale := by
   subst h
   obtain rfl := eq_of_heq hg
   rfl
 
-theorem TerminalLimitMetric.rescaleNeck_scale (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_scale (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
     (L.rescaleNeck N μ hμ).scale = μ * N.scale :=
-  castNeck_scale _ _ (N.rescale μ hμ)
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_scale _ _ (N.rescale μ hμ)
 
 end OrientedThreeStage.IncomingSlab
 
 namespace RetainedCoreHistory
 
-theorem eventually_rescaled_scalar_ge {P : ℕ → OrientedThreeStage.{u}} {a s : ℕ → ℝ}
+theorem eventually_rescaled_scalar_ge {P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℕ → ℝ}
     (G : ∀ n, (P n).IncomingSlab (a n) (s n)) {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t r : ℕ → ℝ}
     (σ : ℕ → ℝ) (y : ∀ n, (P n).Carrier) (hμ : ∀ n, 0 < a₀ + σ n)
     (hQ : ∀ n, 0 < (G n).flow.scalar (σ n) (y n))

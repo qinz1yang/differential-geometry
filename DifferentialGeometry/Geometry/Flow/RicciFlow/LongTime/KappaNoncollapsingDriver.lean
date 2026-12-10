@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -13,23 +12,23 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
-    (KH : ℕ → RetainedCoreHistory.{u})
+    (KH : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) (hone : ∀ k, 1 ≤ (aSeed k : ℝ))
     (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
-    (seedTrace : ∀ k, BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
+    (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
       ((KH k).toHistory.activeStage (Tn k)) ((KH k).toHistory.activeStage_mono (haT k)) (pT k))
     (σ : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon)
     (y : ∀ k, ((KH k).toHistory.stageAt (σ k)).Carrier)
@@ -54,11 +53,11 @@ theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤
     (hσH : ∀ k, (σ k : ℝ) < (KH k).toHistory.horizon)
     (hpin : ∀ k (τ : Icc (0 : ℝ) (KH k).toHistory.horizon)
       (x : ((KH k).toHistory.stageAt τ).Carrier),
-      InFixedHamiltonIveyRegion ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage τ) τ)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage τ) τ)
         (0 + τ) x)
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
     (recordsK : ∀ n (i : Fin (KH n).eventCount), T₀ n ≤ (KH n).time i.succ →
-      GeometricCutoffRecord (KH n).toHistory i (q n))
+      Surgery.Topology.GeometricCutoffRecord (KH n).toHistory i (q n))
     (hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (KH n).eventCount) (hi : T₀ n ≤ (KH n).time i.succ) b,
         (σ n : ℝ) - T / R n < (KH n).time i.succ →
@@ -69,10 +68,10 @@ theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (q n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (q n).modelOrder)
     {Aseed κ : ℝ} (hAs : 0 < Aseed) (nrK : ℕ → ℝ → ℝ) (TfK : ℕ → ℝ)
-    (hsupK : ∀ k, KappaSeedWindowFwd (nrK k) (Aseed + 7) κ (TfK k) (KH k).toHistory)
+    (hsupK : ∀ k, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd (nrK k) (Aseed + 7) κ (TfK k) (KH k).toHistory)
     (hTf : ∀ᶠ k in atTop, TfK k ≤ (Tn k : ℝ)) (hTn2 : ∀ k, 2 < (Tn k : ℝ))
     (hvol : ∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-      ballVolume ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage (Tn k)) (Tn k))
+      DifferentialGeometry.Geometry.Measure.ballVolume ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage (Tn k)) (Tn k))
         (pT k) 1)
     (hnr : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) → nrK k w ≤ 1)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k)
@@ -89,14 +88,14 @@ theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤
     ∀ x ∈ riemannianBallOf ((KH n).toHistory.stageMetric ((KH n).toHistory.activeStage (σ n))
         (σ n)) (y n) (D / Real.sqrt (R n)),
     ∀ (v : Icc (0 : ℝ) (KH n).toHistory.horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-    ∀ tr : BackwardPointTrace (KH n).toHistory ((KH n).toHistory.activeStage v)
+    ∀ tr : Surgery.Topology.BackwardPointTrace (KH n).toHistory ((KH n).toHistory.activeStage v)
       ((KH n).toHistory.activeStage (σ n)) ((KH n).toHistory.activeStage_mono hvt) x,
     ∀ r'' : ℝ, 0 < r'' → r'' ≤ (fun _ : ℕ => (1 : ℝ) / 200) n →
       (KH n).toHistory.isParabolicallyRmControlledBall v
         (tr.point ((KH n).toHistory.activeStage v) le_rfl
           ((KH n).toHistory.activeStage_mono hvt)) r'' →
       ENNReal.ofReal (κ * r'' ^ 3) ≤
-        Geometry.Collapse.ballVolume ((KH n).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((KH n).toHistory.stageMetric
           ((KH n).toHistory.activeStage v) v)
           (tr.point ((KH n).toHistory.activeStage v) le_rfl
             ((KH n).toHistory.activeStage_mono hvt)) r'' := by
@@ -124,7 +123,7 @@ theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤
   have hvTn : v ≤ Tn k := hvt.trans (hsT k)
   have hτw : (Tn k : ℝ) - 1 ^ 2 / 2 ≤ v := by linarith
   have hvolA : ENNReal.ofReal ((Aseed + 7)⁻¹ * 1 ^ 3) ≤
-      ballVolume ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage (Tn k)) (Tn k))
+      DifferentialGeometry.Geometry.Measure.ballVolume ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage (Tn k)) (Tn k))
         (pT k) 1 := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvol k)
     have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith)
@@ -146,6 +145,6 @@ theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤
     (tr.point ((KH k).toHistory.activeStage v) le_rfl ((KH k).toHistory.activeStage_mono hvt))
     hmem b hb0.le (by linarith) hctrl
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

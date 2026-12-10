@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -25,16 +25,16 @@ variable [SigmaCompactSpace M] [T2Space M]
 noncomputable def uhlenbeckPulledTensor0SAt
     {s : Nat} {x : M}
     (U : TangentSpace I x →L[Real] TangentSpace I x)
-    (A : Tensor0SSpace s I x) : Tensor0SSpace s I x :=
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x) : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x :=
   A.compContinuousLinearMap (fun _ : Fin s ↦ U)
 
 noncomputable def uhlenbeckPulledCovariantDerivativeAt
     {s : Nat}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (U : TangentSpace I x →L[Real] TangentSpace I x) :
-    Tensor0SSpace (s + 1) I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (s + 1) I x :=
   uhlenbeckPulledTensor0SAt (I := I) U
     (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov A x)
@@ -43,9 +43,9 @@ omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
     {s : Nat}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (DA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (DA : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
     (hDA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov A DA)
@@ -79,33 +79,33 @@ theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
         s cov A x (fun i => U (slots i)) =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (Fin.cons (X x) rest) := by rw [hcons]
-    _ = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    _ = DifferentialGeometry.Geometry.Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X A x rest := htotal
     _ = DA x (Fin.cons (X x) rest) := hreal.symm
     _ = DA x (fun i => U (slots i)) := by rw [hcons]
 
 noncomputable def uhlenbeckPulledNablaKRm04At
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (k : Nat) :
-    Tensor0SSpace (4 + k) I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (4 + k) I x :=
   uhlenbeckPulledTensor0SAt (I := I)
     (uhlenbeckEndomorphismAt (basisAt x) iota t)
-    (nablaKRm04Field (I := I) S t k x)
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledNablaKRm04At_succ
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (k : Nat) :
     uhlenbeckPulledNablaKRm04At (I := I) S basisAt iota t x (k + 1) =
       uhlenbeckPulledCovariantDerivativeAt (I := I)
-        (S.connection t) (nablaKRm04Field (I := I) S t k) x
+        (S.connection t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k) x
         (uhlenbeckEndomorphismAt (basisAt x) iota t) := by
   simp only [uhlenbeckPulledNablaKRm04At,
-    uhlenbeckPulledCovariantDerivativeAt, nablaKRm04Field_succ]
+    uhlenbeckPulledCovariantDerivativeAt, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_succ]
   rfl
 
 end DifferentialGeometry.RicciFlow

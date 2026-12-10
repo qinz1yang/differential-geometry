@@ -8,23 +8,22 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 
 section CovariantDerivativeBody
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E]
@@ -61,7 +60,7 @@ lemma tangentSectionAction_tensorInnerScalar
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    tangentSectionAction (I := I) V
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) V
         (tensorInnerScalar (I := I) (M := M) g r s W S) x =
       covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
           (Tensor0SSpace.toModel
@@ -73,7 +72,7 @@ lemma tangentSectionAction_tensorInnerScalar
             (liftedTensorSection (I := I) (M := M) g r s W x))
           (Tensor0SSpace.toModel
             (loweredCovDerivAt (I := I) (M := M) g r s S x (V x))) := by
-  rw [tangentSectionAction_def]
+  rw [DifferentialGeometry.Geometry.Operator.tangentSectionAction_def]
   exact tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (I := I) (M := M) g r s W S x (V x)
 
@@ -100,11 +99,11 @@ theorem integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
   classical
   have hV_cs : HasCompactSupport (V : ∀ x, TangentSpace I x) :=
     HasCompactSupport.of_compactSpace _
-  have hIBP := integral_tangentSectionAction_eq_neg_integral_smul_divergence
+  have hIBP := Integration.DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (I := I) (M := M) g (f := tensorInnerScalar (I := I) (M := M) g r s W S)
     hWS V hV_cs
   have hLeibniz : ∀ x : M,
-      tangentSectionAction (I := I) V
+      DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) V
           (tensorInnerScalar (I := I) (M := M) g r s W S) x =
         covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
             (Tensor0SSpace.toModel
@@ -119,7 +118,7 @@ theorem integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
     fun x => tangentSectionAction_tensorInnerScalar
       (I := I) (M := M) g r s W S V x
   have hLHS :
-      ∫ x, tangentSectionAction (I := I) V
+      ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) V
             (tensorInnerScalar (I := I) (M := M) g r s W S) x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
         ∫ x, (covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
@@ -153,9 +152,9 @@ theorem integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
   have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   have hAB_cont : Continuous
-      (tangentSectionAction (I := I) V
+      (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) V
         (tensorInnerScalar (I := I) (M := M) g r s W S)) :=
-    (tangentSectionAction_contMDiff (I := I) V hWS).continuous
+    (DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff (I := I) V hWS).continuous
   have hAB_int : Integrable
       (fun x : M => covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
               (Tensor0SSpace.toModel
@@ -180,7 +179,7 @@ theorem integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
               (Tensor0SSpace.toModel
                 (loweredCovDerivAt (I := I) (M := M) g r s S x (V x)))) := by
       refine hAB_cont.congr (fun x => ?_)
-      rw [tangentSectionAction_def]
+      rw [DifferentialGeometry.Geometry.Operator.tangentSectionAction_def]
       exact tensorInnerPointwise_hasMFDerivAt_metricCompatible
         (I := I) (M := M) g r s W S x (V x)
     exact hcont.integrable_of_hasCompactSupport
@@ -192,7 +191,7 @@ theorem integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
     have hf_cont : Continuous (tensorInnerScalar (I := I) (M := M) g r s W S) :=
       hWS.continuous
     have hdiv_cont : Continuous (divergenceG (I := I) g V) :=
-      (divergence_g_contMDiff (I := I) g V).continuous
+      (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g V).continuous
     exact (hf_cont.mul hdiv_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   rw [integral_add hAB_int hC_int, hsum]
@@ -244,7 +243,7 @@ theorem integral_tensorInner_covDeriv_integrationByParts
     have hf_cont : Continuous (tensorInnerScalar (I := I) (M := M) g r s W S) :=
       hWS.continuous
     have hdiv_cont : Continuous (divergenceG (I := I) g V) :=
-      (divergence_g_contMDiff (I := I) g V).continuous
+      (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g V).continuous
     exact (hf_cont.mul hdiv_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hcombined := integral_tensorInner_tangentAction_add_smul_divergence_eq_zero
@@ -285,14 +284,13 @@ end DifferentialGeometry
 end
 end CovariantDerivativeBody
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -300,10 +298,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

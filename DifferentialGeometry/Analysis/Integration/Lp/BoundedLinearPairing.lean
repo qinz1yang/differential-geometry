@@ -10,7 +10,7 @@ noncomputable section
 namespace MeasureTheory
 
 open Filter
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev.AEStronglyMeasurable
+open DifferentialGeometry.Analysis.Integration.Lp
   (clm_apply_of_apply_aestronglyMeasurable)
 open scoped Topology
 

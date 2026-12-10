@@ -12,12 +12,11 @@ noncomputable section
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.DifferentialGeometry.Geometry.Riemannian Riemannian.CovariantDerivativeAlong
 
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
@@ -29,7 +28,7 @@ theorem exists_orthonormal_basis_pullback (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) (q : N) :
     ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
       ∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0 := by
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gN q
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis gN q
   have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
     change Module.finrank ℝ ℂ = 2
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
@@ -181,7 +180,7 @@ theorem stability_inequality_scalar_lower (hdim : Module.finrank ℝ E = 3)
       ((((scalarCurv_contMDiff gN).div_const 2).continuous).mul (hφ.continuous.pow 2))
   have hFint : Integrable (fun q : N =>
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + (scalarCurv gN q / 2) * φ q ^ 2) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       gN hFc (hasCompactSupport_gradSq_add_WS gN hφc _)
   have hφ2c : HasCompactSupport (fun q : N => φ q ^ 2) :=
     hφc.of_isClosed_subset (isClosed_tsupport _) (by
@@ -193,7 +192,7 @@ theorem stability_inequality_scalar_lower (hdim : Module.finrank ℝ E = 3)
         exact hnot (subset_tsupport φ hne)
       exact hq (by simp [hφq]))
   have hφ2int : Integrable (fun q : N => φ q ^ 2) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       gN (hφ.continuous.pow 2) hφ2c
   have hle : ∀ q : N,
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + VJ q * φ q ^ 2 ≤

@@ -17,7 +17,7 @@ noncomputable section
 open Set Filter
 open scoped Topology commutatorElement
 
-namespace DifferentialGeometry.Zassenhaus
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 section Generators
 
@@ -91,4 +91,4 @@ theorem isNilpotent_of_contraction (d : G → ℝ) (S : Set G)
 
 end Generators
 
-end DifferentialGeometry.Zassenhaus
+end DifferentialGeometry.Topology.Algebra.Group

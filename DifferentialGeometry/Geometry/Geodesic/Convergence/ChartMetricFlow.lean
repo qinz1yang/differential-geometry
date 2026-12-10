@@ -13,12 +13,12 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
-open DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -64,14 +64,14 @@ theorem tendstoUniformlyOn_geodesicFlow_chart_of_metricCP
     apply ContinuousLinearMap.isCoercive_of_posDef
     intro v hv
     apply pullbackMetricCoefficients_pos gInf
-    · let Phi := (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
+    · let Phi := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
       exact (Phi.isLocalDiffeomorphAt _ _ _ hy
         |>.mfderivToContinuousLinearEquiv (by simp)).injective
     · exact hv
-  have hbc : ∀ K : Set E, IsCompact K → K ⊆ U → MapCPConvergenceOn K 1
+  have hbc : ∀ K : Set E, IsCompact K → K ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn K 1
       (fun i => b (g i)) (b gInf) := by
     intro K hK hKU
-    apply mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hK hKU 1
+    apply Coordinates.mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hK hKU 1
     exact hconv _ (hK.image_of_continuousOn
       ((continuousOn_extChartAt_symm q.proj).mono hKU))
   let z (G : SmoothRiemannianMetric I M) (v : TangentBundle I M) (t : ℝ) :=
@@ -131,8 +131,8 @@ theorem realZero_geodesicFlow_chart_converges (T : ℝ) :
     simp
   exact tendstoUniformlyOn_geodesicFlow_chart_of_metricCP (fun _i => g) g g
     (fun C hC epsilon hepsilon => ⟨0, fun i hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i => p) p
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i => p) p
     (fun i t ht => hdom t) (fun t ht => hdom t)
     (fun i t ht => hchart t) (fun t ht => hchart t) tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

@@ -9,8 +9,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DualMetric
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+
 
 noncomputable section
 
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def cotangentToCLM {x : M} (α : Tensor0SSpace 1 I x) :
+def cotangentToCLM {x : M} (α : TensorField.Tensor0SSpace 1 I x) :
     TangentSpace I x →L[Real] Real where
   toFun X := α (fun _ => X)
   map_add' X Y := by
@@ -45,18 +45,18 @@ def cotangentToCLM {x : M} (α : Tensor0SSpace 1 I x) :
     exact h
   cont := α.cont.comp (continuous_pi fun _ => continuous_id)
 
-def cotangentToDual {x : M} (α : Tensor0SSpace 1 I x) :
+def cotangentToDual {x : M} (α : TensorField.Tensor0SSpace 1 I x) :
     Module.Dual Real (TangentSpace I x) :=
   (cotangentToCLM (I := I) α).toLinearMap
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem cotangentToDual_apply {x : M}
-    (α : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
+    (α : TensorField.Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     cotangentToDual (I := I) α X = α (fun _ : Fin 1 => X) := by
   rfl
 
 def cotangentToDualLinear {x : M} :
-    Tensor0SSpace 1 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) where
+    TensorField.Tensor0SSpace 1 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) where
   toFun := cotangentToDual (I := I)
   map_add' α β := by
     ext X
@@ -67,7 +67,7 @@ def cotangentToDualLinear {x : M} :
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem cotangentToDualLinear_apply {x : M}
-    (α : Tensor0SSpace 1 I x) :
+    (α : TensorField.Tensor0SSpace 1 I x) :
     cotangentToDualLinear (I := I) α = cotangentToDual (I := I) α := by
   rfl
 
@@ -85,8 +85,8 @@ theorem cotangentToDualLinear_injective {x : M} :
   simpa [cotangentToDualLinear, cotangentToDual_apply, hv] using h0
 
 def dualToCotangent {x : M} (α : Module.Dual Real (TangentSpace I x)) :
-    Tensor0SSpace 1 I x :=
-  Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Tensor0SSpace 1 I x :=
+  TensorField.Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     ((continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
       (LinearMap.toContinuousLinearMap α))
 
@@ -105,16 +105,16 @@ def dualToCotangent {x : M} (α : Module.Dual Real (TangentSpace I x)) :
   simp
 
 def cotangentSharpLinear (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SSpace 1 I x →ₗ[Real] TangentSpace I x :=
-  ((tangentMetricData (I := I) g x).metric.sharp).toLinearMap.comp
+    TensorField.Tensor0SSpace 1 I x →ₗ[Real] TangentSpace I x :=
+  ((TensorInner.Fiber.tangentMetricData (I := I) g x).metric.sharp).toLinearMap.comp
     (cotangentToDualLinear (I := I) (x := x))
 
 def cotangentSharp (g : SmoothRiemannianMetric I M) (x : M)
-    (α : Tensor0SSpace 1 I x) : TangentSpace I x :=
+    (α : TensorField.Tensor0SSpace 1 I x) : TangentSpace I x :=
   cotangentSharpLinear (I := I) g x α
 
 @[simp] theorem cotangentSharpLinear_apply
-    (g : SmoothRiemannianMetric I M) (x : M) (α : Tensor0SSpace 1 I x) :
+    (g : SmoothRiemannianMetric I M) (x : M) (α : TensorField.Tensor0SSpace 1 I x) :
     cotangentSharpLinear (I := I) g x α = cotangentSharp (I := I) g x α := by
   rfl
 
@@ -123,24 +123,24 @@ theorem cotangentSharpLinear_injective
     Function.Injective (cotangentSharpLinear (I := I) g x) := by
   intro α β h
   apply cotangentToDualLinear_injective (I := I) (x := x)
-  exact ((tangentMetricData (I := I) g x).metric.sharp.injective h)
+  exact ((TensorInner.Fiber.tangentMetricData (I := I) g x).metric.sharp.injective h)
 
 def cotangentInner (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) : Real :=
+    (α β : TensorField.Tensor0SSpace 1 I x) : Real :=
   g.inner x
     (cotangentSharpLinear (I := I) g x α)
     (cotangentSharpLinear (I := I) g x β)
 
 @[simp] theorem cotangentInner_eq_sharp
     (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) :
+    (α β : TensorField.Tensor0SSpace 1 I x) :
     cotangentInner (I := I) g x α β =
       g.inner x (cotangentSharp (I := I) g x α)
         (cotangentSharp (I := I) g x β) := by
   rfl
 
 def cotangentFlatLinear (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SSpace 1 I x →ₗ[Real] Module.Dual Real (Tensor0SSpace 1 I x) where
+    TensorField.Tensor0SSpace 1 I x →ₗ[Real] Module.Dual Real (TensorField.Tensor0SSpace 1 I x) where
   toFun α :=
     { toFun := fun β => cotangentInner (I := I) g x α β
       map_add' := by
@@ -176,7 +176,7 @@ def cotangentFlatLinear (g : SmoothRiemannianMetric I M) (x : M) :
 
 @[simp] theorem cotangentFlatLinear_apply
     (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) :
+    (α β : TensorField.Tensor0SSpace 1 I x) :
     cotangentFlatLinear (I := I) g x α β =
       cotangentInner (I := I) g x α β := by
   rfl
@@ -197,14 +197,14 @@ theorem cotangentFlatLinear_injective
         cotangentFlatLinear (I := I) g x α (α - β) =
           cotangentFlatLinear (I := I) g x β (α - β) :=
       congrArg
-        (fun L : Module.Dual Real (Tensor0SSpace 1 I x) => L (α - β)) h
+        (fun L : Module.Dual Real (TensorField.Tensor0SSpace 1 I x) => L (α - β)) h
     have hdiff : cotangentFlatLinear (I := I) g x (α - β) (α - β) = 0 := by
       calc
         cotangentFlatLinear (I := I) g x (α - β) (α - β)
             = (cotangentFlatLinear (I := I) g x α -
                 cotangentFlatLinear (I := I) g x β) (α - β) := by
                 exact congrArg
-                  (fun L : Module.Dual Real (Tensor0SSpace 1 I x) => L (α - β))
+                  (fun L : Module.Dual Real (TensorField.Tensor0SSpace 1 I x) => L (α - β))
                   (map_sub (cotangentFlatLinear (I := I) g x) α β)
         _ = cotangentFlatLinear (I := I) g x α (α - β) -
               cotangentFlatLinear (I := I) g x β (α - β) := rfl
@@ -228,7 +228,7 @@ theorem cotangentFlatLinear_injective
   exact sub_eq_zero.mp hdiff
 
 def cotangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
-    MetricFiberData (Tensor0SSpace 1 I x) :=
+    MetricFiberData (TensorField.Tensor0SSpace 1 I x) :=
   MetricFiberData.ofFlat
     (cotangentFlatLinear (I := I) g x)
     (cotangentFlatLinear_injective (I := I) g x)
@@ -254,7 +254,7 @@ def cotangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
 
 theorem cotangentMetricData_inner
     (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) :
+    (α β : TensorField.Tensor0SSpace 1 I x) :
     (cotangentMetricData (I := I) g x).inner α β =
       cotangentInner (I := I) g x α β := by
   rfl
@@ -281,17 +281,17 @@ def MetricInverseInBasis {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 theorem cotangentSharp_inner
     (g : SmoothRiemannianMetric I M) (x : M)
-    (α : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
+    (α : TensorField.Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     g.inner x (cotangentSharp (I := I) g x α) X =
       cotangentToDual (I := I) α X := by
   have h :=
     congrArg
       (fun L : Module.Dual Real (TangentSpace I x) => L X)
-      ((tangentMetricData (I := I) g x).metric.flat.apply_symm_apply
+      ((TensorInner.Fiber.tangentMetricData (I := I) g x).metric.flat.apply_symm_apply
         (cotangentToDual (I := I) α))
   change
-    (tangentMetricData (I := I) g x).metric.flat
-        ((tangentMetricData (I := I) g x).metric.sharp
+    (TensorInner.Fiber.tangentMetricData (I := I) g x).metric.flat
+        ((TensorInner.Fiber.tangentMetricData (I := I) g x).metric.sharp
           (cotangentToDual (I := I) α)) X =
       cotangentToDual (I := I) α X
   exact h
@@ -305,7 +305,7 @@ theorem eq_of_inner_basis_eq
     (h : forall i : Idx, g.inner x X (basis i) = g.inner x Y (basis i)) :
     X = Y := by
   let : Fintype Idx := Fintype.ofFinite Idx
-  apply tangentFlatLinear_injective (I := I) g x
+  apply TensorInner.Fiber.tangentFlatLinear_injective (I := I) g x
   ext Z
   have hcoord (L : TangentSpace I x →ₗ[Real] Real) :
       L Z = ∑ i : Idx, basis.repr Z i • L (basis i) := by
@@ -315,15 +315,15 @@ theorem eq_of_inner_basis_eq
     intro i _
     rw [map_smul]
   calc
-    tangentFlatLinear (I := I) g x X Z
-        = ∑ i : Idx, basis.repr Z i • tangentFlatLinear (I := I) g x X (basis i) :=
-          hcoord (tangentFlatLinear (I := I) g x X)
-    _ = ∑ i : Idx, basis.repr Z i • tangentFlatLinear (I := I) g x Y (basis i) := by
+    TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x X Z
+        = ∑ i : Idx, basis.repr Z i • TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x X (basis i) :=
+          hcoord (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x X)
+    _ = ∑ i : Idx, basis.repr Z i • TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x Y (basis i) := by
           apply Finset.sum_congr rfl
           intro i _
-          rw [tangentFlatLinear_apply, tangentFlatLinear_apply, h i]
-    _ = tangentFlatLinear (I := I) g x Y Z := by
-          exact (hcoord (tangentFlatLinear (I := I) g x Y)).symm
+          rw [TensorInner.Fiber.tangentFlatLinear_apply, TensorInner.Fiber.tangentFlatLinear_apply, h i]
+    _ = TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x Y Z := by
+          exact (hcoord (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x Y)).symm
 
 theorem cotangentSharp_eq_sum_inv
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -331,7 +331,7 @@ theorem cotangentSharp_eq_sum_inv
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (β : Tensor0SSpace 1 I x) :
+    (β : TensorField.Tensor0SSpace 1 I x) :
     cotangentSharp (I := I) g x β =
       ∑ i : Idx,
         (∑ j : Idx, gInv i j * cotangentToDual (I := I) β (basis j)) •
@@ -391,13 +391,13 @@ theorem cotangentInner_eq_coord
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (α β : Tensor0SSpace 1 I x) :
+    (α β : TensorField.Tensor0SSpace 1 I x) :
     cotangentInner (I := I) g x α β =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * cotangentToDual (I := I) α (basis i) *
           cotangentToDual (I := I) β (basis j) := by
   classical
-  let D := tangentMetricData (I := I) g x
+  let D := TensorInner.Fiber.tangentMetricData (I := I) g x
   let B := D.metric.flat
   let αd : Module.Dual Real (TangentSpace I x) := cotangentToDualLinear (I := I) α
   let βd : Module.Dual Real (TangentSpace I x) := cotangentToDualLinear (I := I) β
@@ -431,7 +431,7 @@ theorem cotangentMetricData_inner_eq_coord
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (α β : Tensor0SSpace 1 I x) :
+    (α β : TensorField.Tensor0SSpace 1 I x) :
     (cotangentMetricData (I := I) g x).inner α β =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * cotangentToDual (I := I) α (basis i) *
@@ -440,5 +440,5 @@ theorem cotangentMetricData_inner_eq_coord
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent

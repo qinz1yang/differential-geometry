@@ -18,15 +18,15 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Harnack
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator.Hessian.Trace
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -50,7 +50,7 @@ def liYauQuantity (g : SmoothRiemannianMetric I M) (f : ℝ → M → ℝ) (t : 
     deriv (fun s : ℝ => f s x) t
 
 def smoothScalarSliceOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -60,7 +60,7 @@ def smoothScalarSliceOn
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 @[simp] lemma smoothScalarSliceOn_toFun
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -68,7 +68,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
     (smoothScalarSliceOn (I := I) g u hu t ht).toFun x = u t x := rfl
 
 theorem heatSolution_log_evolution
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -137,7 +137,7 @@ theorem heatSolution_log_evolution
       ring
 
 theorem liYauQuantity_eq_neg_laplacian_log
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -157,7 +157,7 @@ theorem liYauQuantity_eq_neg_laplacian_log
   ring
 
 theorem liYauQuantity_eq_neg_laplacian
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -174,7 +174,7 @@ theorem liYauQuantity_eq_neg_laplacian
 
 omit [T2Space M] in
 theorem gradientFun_time_deriv
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -243,27 +243,27 @@ theorem gradientFun_time_deriv
     exact (contDiffWithinAt_univ.mp hcd')
   have hpd : ∀ j : Fin (Module.finrank ℝ E),
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
     intro j
     have hc := fderiv_deriv_hasDerivAt_comm
       (fun r : ℝ × E => scalarOnE (I := I) α (u r.1) r.2) t
       ((extChartAt I α) x) (chartModelBasis E j) hΦ
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x))
         (fderiv ℝ (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t)
           ((extChartAt I α) x) (chartModelBasis E j)) t := by
       rw [show
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x)) =
           (fun s : ℝ => fderiv ℝ
             (fun y : E => u s ((extChartAt I α).symm y))
             ((extChartAt I α) x) (chartModelBasis E j)) by
               funext s
-              rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+              rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
               congr 1]
       exact hc
     have hfun : (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t) =
@@ -272,7 +272,7 @@ theorem gradientFun_time_deriv
       rfl
     have hval : fderiv ℝ (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t)
           ((extChartAt I α) x) (chartModelBasis E j) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x) := by
       rw [hfun]
       rfl
@@ -287,31 +287,31 @@ theorem gradientFun_time_deriv
     have hsum : ∀ j : Fin (Module.finrank ℝ E),
         HasDerivAt
           (fun s : ℝ => chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
               ((extChartAt I α) x))
           (chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
         intro j
         exact (hpd j).const_mul (chartInvGramMatrix (I := I) g α x i j)
     have hsumall : HasDerivAt
         (fun s : ℝ => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s)) ((extChartAt I α) x))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s)) ((extChartAt I α) x))
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
       exact HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => hsum j)
     simpa [gradChartCoeff_def] using hsumall
   have hsum2 : HasDerivAt
       (fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
-        gradChartCoeff (I := I) g α (u s) i x • chartBasisVecFiber (I := I) α i x)
+        gradChartCoeff (I := I) g α (u s) i x • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
       (∑ i : Fin (Module.finrank ℝ E),
         gradChartCoeff (I := I) g α (fun y : M => deriv (fun s : ℝ => u s y) t) i x •
-          chartBasisVecFiber (I := I) α i x) t := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) t := by
     exact HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
-      (hcoeff i).smul_const (chartBasisVecFiber (I := I) α i x))
+      (hcoeff i).smul_const (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
   have hcore : HasDerivAt (fun s : ℝ => gradChartLocal (I := I) g α (u s) x)
       (gradChartLocal (I := I) g α
         (fun y : M => deriv (fun s : ℝ => u s y) t) x) t := by
@@ -423,7 +423,7 @@ variable [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem scalarOnE_jointContDiffAt
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (D.regular ×ˢ univ))
@@ -431,12 +431,12 @@ theorem scalarOnE_jointContDiffAt
     (hy : y ∈ (extChartAt I α).target) :
     ContDiffAt ℝ ∞
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t, y) := by
-  exact (scalarOnE_contDiffOn_prod α hf).contDiffAt
+  exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).contDiffAt
     ((D.regular_isOpen.prod (isOpen_extChartAt_target (I := I) α)).mem_nhds ⟨ht, hy⟩)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem time_deriv_slice_contMDiff
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (D.regular ×ˢ univ))
@@ -523,7 +523,7 @@ theorem time_deriv_slice_contMDiff
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem chartLaplacianTimeDerivOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -547,23 +547,23 @@ private theorem chartLaplacianTimeDerivOn
   have hpd : ∀ (j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
     intro j y hy
     have hc := fderiv_deriv_hasDerivAt_comm
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) t y
       (chartModelBasis E j) (hΦ y hy)
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
         (fderiv ℝ (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t)
           y (chartModelBasis E j)) t := by
       rw [show
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y) =
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y) =
           (fun s : ℝ => fderiv ℝ
             (fun z : E => f s ((extChartAt I α).symm z)) y (chartModelBasis E j)) by
               funext s
-              rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+              rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
               congr 1]
       exact hc
     have hfun : (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t) =
@@ -572,7 +572,7 @@ private theorem chartLaplacianTimeDerivOn
       rfl
     have hval : fderiv ℝ (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t)
           y (chartModelBasis E j) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun w : M => deriv (fun s : ℝ => f s w) t)) y := by
       rw [hfun]
       rfl
@@ -588,19 +588,19 @@ private theorem chartLaplacianTimeDerivOn
     have hsum : ∀ j : Fin (Module.finrank ℝ E),
         HasDerivAt
           (fun s : ℝ => chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
           (chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
         intro j
         exact (hpd j y hy).const_mul (chartInvGramOnE (I := I) g α i j y)
     have hsumall : HasDerivAt
         (fun s : ℝ => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
       exact HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => hsum j)
     simpa [gradChartCoeffOnE_def] using hsumall
@@ -617,7 +617,7 @@ private theorem chartLaplacianTimeDerivOn
   have hpd_joint : ∀ (j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t, y) := by
     intro j y hy
@@ -633,7 +633,7 @@ private theorem chartLaplacianTimeDerivOn
       (f := fun (p : ℝ × E) => fun (z : E) => scalarOnE (I := I) α (f p.1) z)
       (g := fun p : ℝ × E => p.2) hf hg (by simp)
     rw [show
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
         (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) =
         (ContinuousLinearMap.apply ℝ ℝ (chartModelBasis E j)) ∘
           (fun p : ℝ × E => fderiv ℝ
@@ -650,7 +650,7 @@ private theorem chartLaplacianTimeDerivOn
     have hsum_cd : ∀ j : Fin (Module.finrank ℝ E),
         ContDiffAt ℝ ∞
           (fun p : ℝ × E => chartInvGramOnE (I := I) g α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
           (t, y) := by
       intro j
       have hgram : ContDiffAt ℝ ∞ (fun p : ℝ × E => chartInvGramOnE (I := I) g α i j p.2)
@@ -666,7 +666,7 @@ private theorem chartLaplacianTimeDerivOn
     have hsumall_cd : ContDiffAt ℝ ∞
         (fun p : ℝ × E => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t, y) := by
       exact ContDiffAt.sum (s := Finset.univ) (fun j _ => hsum_cd j)
     have hρ : ContDiffAt ℝ ∞ (fun p : ℝ × E => chartDensityOnE (I := I) g α p.2)
@@ -682,7 +682,7 @@ private theorem chartLaplacianTimeDerivOn
         (fun p : ℝ × E =>
           (∑ j : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α i j p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
             chartDensityOnE (I := I) g α p.2)
         (t, y) := hsumall_cd.mul hρ
     rw [show
@@ -691,7 +691,7 @@ private theorem chartLaplacianTimeDerivOn
         (fun p : ℝ × E =>
           (∑ j : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α i j p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                 (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
             chartDensityOnE (I := I) g α p.2) by
               funext p
@@ -699,9 +699,9 @@ private theorem chartLaplacianTimeDerivOn
     exact hprod_cd
   have hpartial : ∀ i : Fin (Module.finrank ℝ E),
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartVossWeylIntegrand (I := I) g α (f s) i) ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartVossWeylIntegrand (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) t := by
     intro i
@@ -711,13 +711,13 @@ private theorem chartLaplacianTimeDerivOn
         chartDensityOnE (I := I) g α p.2) t
       ((extChartAt I α) x) (chartModelBasis E i) (hΨ i ((extChartAt I α) x) hy)
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
         (fderiv ℝ (fun z : E => deriv (fun s : ℝ =>
           gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t)
           ((extChartAt I α) x) (chartModelBasis E i)) t := by
-      simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using hc
+      simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using hc
     have hfun : (fun z : E => deriv (fun s : ℝ =>
         gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t) =ᶠ[𝓝
           ((extChartAt I α) x)]
@@ -738,23 +738,23 @@ private theorem chartLaplacianTimeDerivOn
     have hval2 : (fderiv ℝ (fun z : E => deriv (fun s : ℝ =>
           gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t)
           ((extChartAt I α) x)) (chartModelBasis E i) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x) := by
       rw [Filter.EventuallyEq.fderiv_eq hfun]
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       rfl
     have hc1'' : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x)) t := by
       change HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
         ((fderiv ℝ (fun z : E => gradChartCoeffOnE (I := I) g α
@@ -768,32 +768,32 @@ private theorem chartLaplacianTimeDerivOn
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
             (chartModelBasis E i) := by
-        simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using hval2
+        simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using hval2
       rw [← hval2']
       exact hc1
     change HasDerivAt
-      (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
           chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => gradChartCoeffOnE (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
           chartDensityOnE (I := I) g α z) ((extChartAt I α) x)) t
     exact hc1''
   have hsumall : HasDerivAt
       (fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
           ((extChartAt I α) x))
       (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) t := by
     exact HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hpartial i)
   have hdiv : HasDerivAt
       (fun s : ℝ => (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
           ((extChartAt I α) x)) / chartDensity (I := I) g α x)
       ((∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) /
         chartDensity (I := I) g α x) t := by
     exact hsumall.div_const (chartDensity (I := I) g α x)
@@ -807,7 +807,7 @@ private theorem chartLaplacianTimeDerivOn
 omit [SigmaCompactSpace M] in
 theorem liYauQuantity_evolution_identity
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -1053,7 +1053,7 @@ theorem liYauQuantity_evolution_identity
 omit [SigmaCompactSpace M] in
 theorem liYauQuantity_evolution_inequality
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hK : 0 ≤ K)
     (hRic : ∀ x v, -K * g.inner x v v ≤ ricciTensor (I := I) g x v v)
@@ -1138,7 +1138,7 @@ theorem partialDeriv_joint_contDiffAt
     (hΦ : ContDiffAt ℝ ∞ (fun p : ℝ × E => Φ p.1 p.2) (t₀, y₀))
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
       (t₀, y₀) := by
   classical
   have hfd := ContDiffAt.fderiv
@@ -1161,7 +1161,7 @@ theorem partialDeriv_joint_contDiffAt
     change ContDiffAt ℝ ∞
         (fun p : ℝ × E => evalMap (fderiv ℝ (fun z : E => Φ p.1 z) p.2)) (t₀, y₀)
     exact hev
-  simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using happly
+  simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using happly
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSqFun_eq_chartInvGram_sum
@@ -1171,8 +1171,8 @@ theorem normGradSqFun_eq_chartInvGram_sum
     normGradSqFun (I := I) g f x =
       ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α x k i *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
   have hxsrc : x ∈ (chartAt H α).source := by
     simpa only [trivializationAt_baseSet_eq_chartAt_source (I := I) α] using hx
   have hxint : extChartAt I α x ∈ interior (extChartAt I α).target := by
@@ -1214,7 +1214,7 @@ theorem timeDeriv_joint_contDiffAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem liYauQuantity_contMDiff
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -1260,7 +1260,7 @@ theorem liYauQuantity_contMDiff
         (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t₀, (extChartAt I α) x₀) :=
       scalarOnE_jointContDiffAt (I := I) (M := M) (D := D) f hlog' α ht₀ hy₀
     have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, (extChartAt I α) x₀) :=
       fun i => partialDeriv_joint_contDiffAt (fun t z => scalarOnE (I := I) α (f t) z) hΦ i
     have hgram : ∀ (i j : Fin (Module.finrank ℝ E)), ContDiffAt ℝ ∞
@@ -1285,8 +1285,8 @@ theorem liYauQuantity_contMDiff
         normGradSqFun (I := I) g (f t) ((extChartAt I α).symm y) =
           ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α (f t)) y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (f t)) y := by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α (f t)) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (f t)) y := by
       intro t ht y hy
       have hx : (extChartAt I α).symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
         simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) α] using
@@ -1305,8 +1305,8 @@ theorem liYauQuantity_contMDiff
         liYauQuantity g f t ((extChartAt I α).symm y) =
           (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t) z) y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t) z) y) -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t) z) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t) z) y) -
             deriv (fun s : ℝ => f s ((extChartAt I α).symm y)) t := by
       intro t ht y hy
       rw [hly_def t ((extChartAt I α).symm y)]
@@ -1318,8 +1318,8 @@ theorem liYauQuantity_contMDiff
           (fun p : ℝ × E =>
             (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α k i p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) -
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) -
               deriv (fun s : ℝ => f s ((extChartAt I α).symm p.2)) p.1)
           (t₀, (extChartAt I α) x₀) := by
         refine (ContDiffAt.sum (s := Finset.univ) (fun k _ => ?_)).sub hdt
@@ -1401,7 +1401,7 @@ theorem scalarOnE_jointContDiffWithinAt
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2)
       (S ×ˢ (extChartAt I α).target) (t, y) := by
-  exact (scalarOnE_contDiffOn_prod α hf).contDiffWithinAt ⟨ht, hy⟩
+  exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).contDiffWithinAt ⟨ht, hy⟩
 
 theorem partialDeriv_joint_contDiffWithinAt
     (S : Set ℝ) (Φ : ℝ → E → ℝ)
@@ -1410,7 +1410,7 @@ theorem partialDeriv_joint_contDiffWithinAt
       (S ×ˢ Set.univ) (t₀, y₀))
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
       (S ×ˢ Set.univ) (t₀, y₀) := by
   classical
   have hfd := ContDiffWithinAt.fderivWithin
@@ -1464,7 +1464,7 @@ theorem partialDeriv_joint_contDiffWithinAt
     exact hev.congr_of_eventuallyEq heq.symm (by
       dsimp [evalMap]
       rw [fderivWithin_of_mem_nhds (Filter.univ_mem : (Set.univ : Set E) ∈ 𝓝 y₀)])
-  simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using happly
+  simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using happly
 
 omit [FiniteDimensional ℝ E] in
 theorem timeDeriv_joint_contDiffWithinAt
@@ -1502,7 +1502,7 @@ theorem timeDeriv_joint_contDiffWithinAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSqFun_contMDiffOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -1524,7 +1524,7 @@ theorem normGradSqFun_contMDiffOn
         (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t₀, (extChartAt I α) x₀) :=
       scalarOnE_jointContDiffAt (I := I) (M := M) (D := D) f hf α ht₀ hy₀
     have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, (extChartAt I α) x₀) :=
       fun i => partialDeriv_joint_contDiffAt (fun t z => scalarOnE (I := I) α (f t) z) hΦ i
@@ -1546,8 +1546,8 @@ theorem normGradSqFun_contMDiffOn
           (fun p : ℝ × E =>
             ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α k i p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
           (t₀, (extChartAt I α) x₀) := by
         refine (ContDiffAt.sum (s := Finset.univ) (fun k _ => ?_))
         refine ContDiffAt.sum (s := Finset.univ) (fun i _ => ?_)
@@ -1567,8 +1567,8 @@ theorem normGradSqFun_contMDiffOn
         change normGradSqFun (I := I) g (f z.1) ((extChartAt I α).symm z.2) =
           (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i z.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
         rw [hformula]
         refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun i _ => ?_))
         rw [← (chartInvGramOnE_def (I := I) g α k i z.2)]
@@ -1672,7 +1672,7 @@ theorem normGradSqFun_contMDiffWithinAt
       (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) := by
     exact hΦ.mono_of_mem_nhdsWithin htarget_nhd
   have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
       (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) :=
     fun i => partialDeriv_joint_contDiffWithinAt S
@@ -1706,8 +1706,8 @@ theorem normGradSqFun_contMDiffWithinAt
         (fun p : ℝ × E =>
           ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) := by
       refine ContDiffWithinAt.sum (s := Finset.univ) (fun k _ => ?_)
       refine ContDiffWithinAt.sum (s := Finset.univ) (fun i _ => ?_)
@@ -1725,8 +1725,8 @@ theorem normGradSqFun_contMDiffWithinAt
       change normGradSqFun (I := I) g (f z.1) ((extChartAt I α).symm z.2) =
         (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α k i z.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
       rw [hformula]
       refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun i _ => ?_))
       rw [← (chartInvGramOnE_def (I := I) g α k i z.2)]
@@ -1734,9 +1734,9 @@ theorem normGradSqFun_contMDiffWithinAt
       change normGradSqFun (I := I) g (f t₀) ((extChartAt I α).symm ((extChartAt I α) x₀)) =
         (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α k i ((extChartAt I α) x₀) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t₀) z)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t₀) z)
               ((extChartAt I α) x₀) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t₀) z)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t₀) z)
               ((extChartAt I α) x₀))
       simpa only [α, chartInvGramOnE_def,
         (extChartAt I α).left_inv (mem_extChartAt_source (I := I) α)] using
@@ -1838,7 +1838,7 @@ theorem normGradSqFun_contMDiffWithinAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem timeMulLogDeriv_continuousOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2096,7 +2096,7 @@ theorem timeMulLogDeriv_continuousOn
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem liYauQuantity_mul_time_continuousOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2178,8 +2178,8 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
     (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
@@ -2215,14 +2215,14 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         (LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x) τ := by
     intro τ hτ x
     have heq := hu.equation τ hτ x
-    have hbridge : laplacianAt (I := I) G τ (u τ) x =
+    have hbridge : Family.laplacianAt (I := I) G τ (u τ) x =
         LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
       have hconn : G.connection τ = leviCivitaConnection (G.metric τ) :=
         hGconn τ (D.regular_subset hτ)
       rw [laplacianAt_eq_delta (I := I) G τ (hu.sliceSmooth τ (D.regular_subset hτ)) hconn x]
       rw [hGmetric τ (D.regular_subset hτ)]
     have heq0 : HasDerivAt (fun s => u s x)
-        (laplacianAt (I := I) G τ (u τ) x) τ := by
+        (Family.laplacianAt (I := I) G τ (u τ) x) τ := by
       simpa using heq
     exact heq0.congr_deriv hbridge
   let n : ℝ := (Module.finrank ℝ E : ℝ)
@@ -2306,7 +2306,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (u : ℝ → M → ℝ)
     (hu : IsHeatOnStationary D g u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2319,7 +2319,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on
     liYauQuantity g (fun τ y => Real.log (u τ y)) t x ≤
       (Module.finrank ℝ E : ℝ) / (2 * t) := by
   exact liYau_estimate_of_nonnegative_ricci_on_of_metric_family
-    (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+    (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
     (by intro τ hτ; rfl) (by intro τ hτ; rfl)
     u hu huClosed hpos ht ht0 hslabCarrier hslabRegular x
 
@@ -2338,9 +2338,9 @@ theorem liYau_estimate_of_nonnegative_ricci
     liYauQuantity g (fun τ y => Real.log (u τ y)) t x ≤
       (Module.finrank ℝ E : ℝ) / (2 * t) := by
   classical
-  let D : RealTimeInterval := RealTimeInterval.univ 0
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let D : TimeInterval.RealTimeInterval := TimeInterval.RealTimeInterval.univ 0
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have hGmetric : ∀ τ : ℝ, G.metric τ = g := by
     intro τ
     dsimp [G]
@@ -2360,16 +2360,16 @@ theorem liYau_estimate_of_nonnegative_ricci
         contMDiff_iff_contDiff.mp (hu.comp (contMDiff_id.prodMk contMDiff_const))
       have hder : HasDerivAt (fun s => u s x) (deriv (fun s => u s x) τ) τ :=
         (ContDiff.differentiable hslice_cd (by norm_num) τ).hasDerivAt
-      have hlap : laplacianAt (I := I) G τ (u τ) x =
+      have hlap : Family.laplacianAt (I := I) G τ (u τ) x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x := by
-        change laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
+        change Family.laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
           ΔG (I := I) g
             ⟨(smoothScalarSlice (I := I) g u hu τ).toFun,
               (smoothScalarSlice (I := I) g u hu τ).smooth⟩ x
         rw [laplacianAt_eq_delta (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).smooth
           (hGconn τ) x]
         rw [hGmetric τ]
-      have hderiv : deriv (fun s => u s x) τ = laplacianAt (I := I) G τ (u τ) x := by
+      have hderiv : deriv (fun s => u s x) τ = Family.laplacianAt (I := I) G τ (u τ) x := by
         rw [hpde τ x, ← hlap]
       apply hder.congr_deriv
       simpa only [zero_mul, add_zero] using hderiv
@@ -2384,8 +2384,8 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_fam
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
     (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
@@ -2438,7 +2438,7 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (u : ℝ → M → ℝ)
     (hu : IsHeatOnStationary D g u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2453,7 +2453,7 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
         g.inner x (gradientFun (I := I) g (u t) x)
           (gradientFun (I := I) g (u t) x) / (u t x ^ 2) := by
   exact heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_family
-    (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+    (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
     (by intro τ hτ; rfl) (by intro τ hτ; rfl)
     u hu huClosed hpos ht ht0 hslabCarrier hslabRegular x
 

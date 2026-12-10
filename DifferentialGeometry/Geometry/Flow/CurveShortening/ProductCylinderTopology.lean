@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -23,11 +23,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem continuous_productCurve_of_continuous_map
     (A : QuotientProductAtlas I M) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) {P : Type*} [TopologicalSpace P]
     (c : P → ProductCurve M)
     (hc : letI := A.charts
-      @Continuous P (CurveMap (M × Surgery.Topology.Circle)) inferInstance
+      @Continuous P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) inferInstance
         (smoothCylinderTopology (A.smoothLoopEmbedding e) J) (fun p => (c p).map)) :
     @Continuous P (ProductCurve M) inferInstance (smoothProductCylinderTopology e J) c := by
   let L : (EuclideanSpace ℝ (Fin N) × ℂ) ≃L[ℝ]
@@ -71,7 +71,7 @@ theorem continuous_productCurve_of_continuous_map
     exact (L.symm.toContinuousLinearMap.norm_compContinuousMultilinearMap_le _).trans
       (mul_le_mul_of_nonneg_right (by dsimp [K]; linarith) (norm_nonneg _))
   let : TopologicalSpace (ProductCurve M) := smoothProductCylinderTopology e J
-  let : TopologicalSpace (CurveMap (M × Surgery.Topology.Circle)) :=
+  let : TopologicalSpace (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     smoothCylinderTopology eP J
   apply continuous_iff_continuousAt.mpr
   intro p
@@ -104,7 +104,7 @@ theorem continuous_productCurve_of_continuous_map
     ((hbound (c p') (c p) m q ⟨mem_univ q.1, hq.2⟩).trans
       (mul_le_mul_of_nonneg_left ((hb q hq).trans (le_max_left _ _)) hK.le)) (hb₀ q hq))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end
@@ -116,7 +116,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -125,13 +125,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem continuous_map_of_continuous_productCurve
     (A : QuotientProductAtlas I M) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) {P : Type*} [TopologicalSpace P]
     (c : P → ProductCurve M)
     (hc : @Continuous P (ProductCurve M) inferInstance
       (smoothProductCylinderTopology e J) c) :
     letI := A.charts
-    @Continuous P (CurveMap (M × Surgery.Topology.Circle)) inferInstance
+    @Continuous P (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) inferInstance
       (smoothCylinderTopology (A.smoothLoopEmbedding e) J) (fun p => (c p).map) := by
   let L : (EuclideanSpace ℝ (Fin N) × ℂ) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (N + 2)) :=
@@ -176,7 +176,7 @@ theorem continuous_map_of_continuous_productCurve
     exact (L.toContinuousLinearMap.norm_compContinuousMultilinearMap_le _).trans
       (mul_le_mul_of_nonneg_right (by dsimp [K]; linarith) (norm_nonneg _))
   let : TopologicalSpace (ProductCurve M) := smoothProductCylinderTopology e J
-  let : TopologicalSpace (CurveMap (M × Surgery.Topology.Circle)) :=
+  let : TopologicalSpace (CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     smoothCylinderTopology eP J
   apply continuous_iff_continuousAt.mpr
   intro p
@@ -209,7 +209,7 @@ theorem continuous_map_of_continuous_productCurve
     ((hbound (c p') (c p) m q ⟨mem_univ q.1, hq.2⟩).trans
       (mul_le_mul_of_nonneg_left ((hb q hq).trans (le_max_left _ _)) hK.le)) (hb₀ q hq))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end
@@ -221,7 +221,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -229,7 +229,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem smoothProductCylinderTopology_continuous_mono
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] {J K : Set ℝ}
     (hJK : J ⊆ K) (hJ : UniqueDiffOn ℝ J) (hK : UniqueDiffOn ℝ K)
     (c : P → ProductCurve M)
@@ -244,7 +244,7 @@ theorem smoothProductCylinderTopology_continuous_mono
     hJK hJ hK hmap (fun p => (c p).smoothOn_map A (hs p))
   exact continuous_productCurve_of_continuous_map A e hJ c hrestrict
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end

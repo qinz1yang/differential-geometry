@@ -10,16 +10,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+  DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem slice_post_bridge (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon)
     (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage v = j) :
@@ -44,7 +42,7 @@ theorem slice_post_bridge (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
+    refine (EventData.ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   subst hj
   exact ⟨hst', hm'⟩
@@ -61,7 +59,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
   have key : ∀ (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage v = j),
       ∀ x : (s.history.stage j).Carrier,
         (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt (s.history.stageMetric j v) x →
-        ∀ w : TangentSpace Manifold.ThreeSpaceModel x, |(show ℝ from mfderiv Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+        ∀ w : TangentSpace ThreeManifold.CapCore.ThreeSpaceModel x, |(show ℝ from mfderiv ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (s.history.stageMetric j v)) x w)| ≤
           Hp.C2 * metricScalarAt (s.history.stageMetric j v) x *
             Real.sqrt (metricScalarAt (s.history.stageMetric j v) x) *
@@ -70,7 +68,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
     obtain ⟨hst, hm⟩ := slice_post_bridge s v j hj
     exact stageMetric_transport hst hm
       (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-        ∀ w : TangentSpace Manifold.ThreeSpaceModel x, |(show ℝ from mfderiv Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
+        ∀ w : TangentSpace ThreeManifold.CapCore.ThreeSpaceModel x, |(show ℝ from mfderiv ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
           Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
             Real.sqrt (m.inner x w w))
       (fun x hx w => by
@@ -79,7 +77,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
   have main : ∀ (j : Fin (s.history.eventCount + 1)) (y : (s.history.stage j).Carrier),
       (∀ x : (s.history.stage j).Carrier,
         (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt (s.history.stageMetric j v) x →
-        ∀ w : TangentSpace Manifold.ThreeSpaceModel x, |(show ℝ from mfderiv Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+        ∀ w : TangentSpace ThreeManifold.CapCore.ThreeSpaceModel x, |(show ℝ from mfderiv ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (s.history.stageMetric j v)) x w)| ≤
           Hp.C2 * metricScalarAt (s.history.stageMetric j v) x *
             Real.sqrt (metricScalarAt (s.history.stageMetric j v) x) *
@@ -92,23 +90,23 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
     · subst hne
       have hlt : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
       intro x hx
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hy hx hk ⊢
+      rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hy hx hk ⊢
       have hx' : x ∈ riemannianClosedBallOf ((s.history.finalSlab hlt).flow.metric v) y r :=
         le_of_lt (α := ENNReal) hx
-      have : IsManifold Manifold.ThreeSpaceModel 1 (s.history.stage (Fin.last s.history.eventCount)).Carrier :=
+      have : IsManifold ThreeManifold.CapCore.ThreeSpaceModel 1 (s.history.stage (Fin.last s.history.eventCount)).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)
-      exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
+      exact Surgery.Topology.scalar_le_four_mul_of_gradient_bound
         (s.history.finalSlab hlt).flow (Cgrad := ⟨Hp.C2, hC2⟩)
         (qcan := (Hp.parameters.neckRadius v ^ 2)⁻¹)
         (fun w hw u => hk w hw u) hN hy hq hr hx'
     · obtain ⟨i, rfl⟩ := Fin.exists_castSucc_eq.mpr hne
       intro x hx
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hy hx hk ⊢
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hy hx hk ⊢
       have hx' : x ∈ riemannianClosedBallOf ((s.history.event i).incoming.flow.metric v) y r :=
         le_of_lt (α := ENNReal) hx
-      have : IsManifold Manifold.ThreeSpaceModel 1 (s.history.stage i.castSucc).Carrier :=
+      have : IsManifold ThreeManifold.CapCore.ThreeSpaceModel 1 (s.history.stage i.castSucc).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)
-      exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
+      exact Surgery.Topology.scalar_le_four_mul_of_gradient_bound
         (s.history.event i).incoming.flow (Cgrad := ⟨Hp.C2, hC2⟩)
         (qcan := (Hp.parameters.neckRadius v ^ 2)⁻¹)
         (fun w hw u => hk w hw u) hN hy hq hr hx'

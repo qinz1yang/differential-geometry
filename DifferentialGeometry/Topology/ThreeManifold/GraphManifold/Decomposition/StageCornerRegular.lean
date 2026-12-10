@@ -29,11 +29,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-open DifferentialGeometry.Topology.Manifold
 
 theorem EdgeBundle.exists_frontier_defining_function_regular {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (e : P.EdgeEnd) :

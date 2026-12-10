@@ -13,13 +13,13 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.hbdry_block_of_hvel
@@ -96,27 +96,27 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.hbarW_of_window_flux
     (M : PrescribedCuspMeridianTop cores)
     (hwin : ∀ {t₀ : ℝ} (ht₀ : M.exterior.start < t₀), t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
         G t₀ = postMetric F.observation t₀ ∧
-        (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace ThreeModel x),
+        (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
           HasDerivAt (fun r : ℝ => (G r).inner x A B)
-            (-2 * ricciTensor (I := ThreeModel) (G t) x A B) t) ∧
+            (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G t) x A B) t) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
           (fun p : ℝ × (postStage F.observation t₀).Carrier => Φ p.1 p.2) (I ×ˢ univ) ∧
         Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞ ∧
@@ -129,16 +129,16 @@ theorem PrescribedCuspMeridianTop.hbarW_of_window_flux
         ∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀.le θ)) = M.transported t ht θ) ∧
             (fun p => ι (Φ t p)) '' M.exterior.region t₀ = M.exterior.region t) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -149,7 +149,7 @@ theorem PrescribedCuspMeridianTop.hbarW_of_window_flux
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)

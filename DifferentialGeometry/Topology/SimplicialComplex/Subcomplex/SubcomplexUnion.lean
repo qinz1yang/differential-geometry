@@ -9,7 +9,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Subcomplex
 
 open Set _root_.Geometry
 
@@ -88,4 +88,4 @@ theorem affineIndependent_card_le_of_subset_affineSubspace [FiniteDimensional â„
   rw [hrank] at hcard
   exact hcard.trans (Nat.add_le_add_right hdim 1)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Subcomplex

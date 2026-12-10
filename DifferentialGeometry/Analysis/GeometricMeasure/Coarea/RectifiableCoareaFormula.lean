@@ -29,7 +29,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula (approxTangentPlane
   approxTangentPlane_eq_of_has tangentialDifferential tangentialDifferential_eq_of_has
   euclideanHausdorffMeasure_image_eq_zero_of_locallyLipschitzOn)

@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 def rankTwoPair (j : Fin 2) :
     EuclideanSpace ℝ (Fin 2) ≃ᵢ WithLp 2 (ℝ × ℝ) where
@@ -71,7 +71,7 @@ theorem rankTwoRegroup_zero {Y : Type*} [MetricSpace Y] (j : Fin 2) (y : Y) :
   have h := rankTwoRegroup_axisPoint j 0 y
   simpa only [rankTwoAxisPoint, Pi.single_zero, WithLp.toLp_zero] using h
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {q : X} {y : Y} {ν : ℝ}
 
@@ -94,6 +94,6 @@ theorem coordinateSplitting_anchor_dist
   rw [coordinateSplitting, mapTargetIsometryAt_apply, ← rankTwoRegroup_axisPoint j t y,
     (rankTwoRegroup Y j).dist_eq]
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

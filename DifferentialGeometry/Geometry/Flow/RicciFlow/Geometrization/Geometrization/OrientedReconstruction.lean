@@ -19,27 +19,27 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientedEventReconstruction
 universe u
 
-namespace OrientedEventReconstruction
+
 variable {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q}
 
 theorem componentsGeometrize (R : OrientedEventReconstruction E)
-    (retained : ComponentsGeometrize Q)
-    (discarded : ComponentsGeometrize E.discarded)
+    (retained : ThreeManifold.ComponentsGeometrize Q)
+    (discarded : ThreeManifold.ComponentsGeometrize E.discarded)
     (cycles : ∀ w, 0 < R.data.sphereProducts w →
-      Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})) :
-    ComponentsGeometrize M := by
-  have capped : ComponentsGeometrize E.capped := by
+      ThreeManifold.Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})) :
+    ThreeManifold.ComponentsGeometrize M := by
+  have capped : ThreeManifold.ComponentsGeometrize E.capped := by
     intro K
     rcases DifferentialGeometry.RicciFlow.Surgery.cap_component_retained_or_discarded E K with
       ⟨q, _, ⟨f⟩⟩ | ⟨d, _, ⟨f⟩⟩
-    · exact geometrizes_of_orientedDiffeomorph f.symm (retained _)
-    · exact geometrizes_of_orientedDiffeomorph f.symm (discarded _)
+    · exact ThreeManifold.geometrizes_of_orientedDiffeomorph f.symm (retained _)
+    · exact ThreeManifold.geometrizes_of_orientedDiffeomorph f.symm (discarded _)
   intro C
   obtain ⟨w, rfl⟩ := R.sourceComponent.surjective C
-  apply geometrizes_of_markedFactors _ _ _ ⟨R.comparison w⟩
+  apply Geometrization.geometrizes_of_markedFactors _ _ _ ⟨R.comparison w⟩
   intro P hP
   rcases List.mem_append.mp hP with hP | hP
   · obtain ⟨K, _, rfl⟩ := List.mem_map.mp hP
@@ -47,5 +47,5 @@ theorem componentsGeometrize (R : OrientedEventReconstruction E)
   · obtain ⟨hn, rfl⟩ := List.mem_replicate.mp hP
     exact cycles w (Nat.pos_of_ne_zero hn)
 
-end OrientedEventReconstruction
-end DifferentialGeometry.Topology.ThreeManifold
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientedEventReconstruction

@@ -10,8 +10,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Analysis
 open Filter _root_.Topology
@@ -702,14 +702,14 @@ theorem MapCInfConvergenceOnCompacts.pullbackForm
     (hDc : ∀ k, ContDiffOn ℝ (∞ : WithTop ℕ∞) (D k) U)
     (hDinfC : ContDiffOn ℝ (∞ : WithTop ℕ∞) Dinf U) :
     MapCInfConvergenceOnCompacts U
-      (fun k z => CheegerGromovCompactness.pullbackForm (B k z, D k z))
-      (fun z => CheegerGromovCompactness.pullbackForm (Binf z, Dinf z)) := by
+      (fun k z => MapConvergence.pullbackForm (B k z, D k z))
+      (fun z => MapConvergence.pullbackForm (Binf z, Dinf z)) := by
   have hpair : MapCInfConvergenceOnCompacts U
       (fun k z => (B k z, D k z)) (fun z => (Binf z, Dinf z)) :=
     mapCInfConvergence_prodMk hU hB hD hBc hBinfC hDc hDinfC
   apply MapCInfConvergenceOnCompacts.comp hU isOpen_univ hpair
     (mapCInfConvergence_const (U := Set.univ)
-      (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (E := V) (F := W)))
+      (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (E := V) (F := W)))
   · exact fun k => (hBc k).prodMk (hDc k)
   · exact hBinfC.prodMk hDinfC
   · exact fun _ => pullbackForm.contDiff.contDiffOn
@@ -735,9 +735,9 @@ theorem MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv
     (hmapInf : Set.MapsTo Ainf U D)
     (hmap : ∀ n, Set.MapsTo (A n) U D) :
     MapCInfConvergenceOnCompacts U
-      (fun n z ↦ _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      (fun n z ↦ _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B n (A n z), fderiv Real (A n) z))
-      (fun z ↦ _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      (fun z ↦ _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (Binf (Ainf z), fderiv Real Ainf z)) := by
   have hBA : MapCInfConvergenceOnCompacts U
       (fun n z ↦ B n (A n z)) (fun z ↦ Binf (Ainf z)) :=
@@ -792,5 +792,5 @@ theorem MapCInfConvergenceOnCompacts.ringInv
   · exact fun x hx => hunitInf x hx
   · exact fun k x hx => hunit k x hx
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise
 
-namespace DifferentialGeometry.Analysis.Sobolev.FriedrichsCommutator
+namespace DifferentialGeometry.Analysis.Sobolev.Solutions
 
 variable {d : ℕ} [NeZero d]
 
@@ -35,7 +35,7 @@ private lemma integrable_convergence_integrand
     (hφ_cont : Continuous φ) (hφ_compact : HasCompactSupport φ) (x : E) :
     Integrable (fun t : E => u t * φ (x - t)) (volume : Measure E) := by
   classical
-  rcases NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport hφ_cont hφ_compact with ⟨M, hM_nn, hM_bnd⟩
+  rcases Nirenberg.CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport hφ_cont hφ_compact with ⟨M, hM_nn, hM_bnd⟩
   have hφ_meas_sub : AEStronglyMeasurable (fun t : E => φ (x - t)) volume :=
     hφ_cont.aestronglyMeasurable.comp_measurePreserving
       ((volume : Measure E).measurePreserving_sub_left x)
@@ -101,7 +101,7 @@ lemma commutatorPointwise_eq_integral
   have h_int_u : Integrable (fun t : E => u t * φ (x - t)) volume :=
     integrable_convergence_integrand hu hφ_cont hφ_compact x
   have h_au_memLp : MemLp (fun t => a t * u t) 2 volume :=
-    NirenbergCrossBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
+    Nirenberg.CrossTermBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
   have h_int_au : Integrable (fun t : E => (a t * u t) * φ (x - t)) volume :=
     integrable_convergence_integrand h_au_memLp hφ_cont hφ_compact x
   rw [commutatorPointwise]
@@ -336,7 +336,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
     hu.aestronglyMeasurable.aemeasurable
   have hcomm_cont : Continuous (commutatorPointwise a u φ) := by
     have h_au_memLp : MemLp (fun x => a x * u x) 2 volume :=
-      NirenbergCrossBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
+      Nirenberg.CrossTermBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
     exact (ha_cont.mul (convolution_continuous_of_compact_support
       (hu.locallyIntegrable (by norm_num)) hφ_cont hφ_compact)).sub
       (convolution_continuous_of_compact_support
@@ -626,4 +626,4 @@ theorem friedrichsCommutator_tendsto_zero
   refine le_of_lt (h_lt.trans_le ?_)
   rw [div_mul_cancel₀ _ (ne_of_gt h_factor_pos)]
 
-end DifferentialGeometry.Analysis.Sobolev.FriedrichsCommutator
+end DifferentialGeometry.Analysis.Sobolev.Solutions

@@ -8,10 +8,10 @@ set_option autoImplicit false
 
 universe u
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.ExhaustsByOpen
 
-namespace ExhaustsByOpen
+
+
 
 theorem iUnion_eq_univ {M : Type u} [TopologicalSpace M]
     {U : Nat -> Set M} (hU : ExhaustsByOpen U) :
@@ -29,7 +29,7 @@ theorem exists_not_subset {M : Type u} [TopologicalSpace M]
     exact Set.iUnion_subset fun k => not_not.mp (not_exists.mp hcon k)
   exact hS (Set.eq_univ_of_univ_subset hsub)
 
-end ExhaustsByOpen
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Topology.ExhaustsByOpen

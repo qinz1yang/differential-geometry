@@ -17,12 +17,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle _root_.Manifold MeasureTheory Set
 open scoped ContDiff _root_.Manifold NNReal _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -32,10 +31,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_eq_branch
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (hZ : Z ∈ lInjDomain S D T x tau)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -77,7 +76,7 @@ theorem lCost_eq_branch
   exact ((mem_lMinDomain S T x W tau).1 hWminTau).2.symm
 
 theorem lCost_smooth
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     ∃ U : Set M, IsOpen U ∧ lExp S D T x Z tau ∈ U ∧
@@ -101,15 +100,15 @@ theorem lCost_smooth
   exact hVsub hy.2
 
 theorem lCost_hasMFDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     HasMFDerivAt I (modelWithCornersSelf Real Real)
       (fun y : M ↦ lCost S T x y tau) (lExp S D T x Z tau)
       (LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.metric (T - tau))
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau))
           (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
             (Real.sqrt tau)))) := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S D T x :=
@@ -122,12 +121,12 @@ theorem lCost_hasMFDerivAt
     (lCost_eq_branch S hS T x ⟨sigma, hsigma, hmin⟩ hdom hconj)
 
 theorem lCost_grad
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     gradientFun (I := I) (S.metric (T - tau))
         (fun y : M ↦ lCost S T x y tau) (lExp S D T x Z tau) =
-      lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) := by
   apply gradientFun_eq_of_flat
   ext V
   have hmfd := lCost_hasMFDerivAt S hS T x htau hZ
@@ -142,24 +141,24 @@ theorem lCost_grad
       (lCost S T x (lExp S D T x Z tau) tau)) hd
   have hcast :
       (LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.metric (T - tau))
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau))
           (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
             (Real.sqrt tau)))) V =
         (NormedSpace.fromTangentSpace (𝕜 := Real)
           (lCost S T x (lExp S D T x Z tau) tau)).symm
             (metricFlatEquiv (I := I) (S.metric (T - tau))
               (lExp S D T x Z tau)
-              (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
                 (Real.sqrt tau)) V) := by
     rfl
   calc
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lCost S T x (lExp S D T x Z tau) tau))
           ((LinearMap.toContinuousLinearMap
-            (metricFlatMap (I := I) (S.metric (T - tau))
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau))
               (lExp S D T x Z tau)
-              (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
                 (Real.sqrt tau)))) V) := hd'
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lCost S T x (lExp S D T x Z tau) tau))
@@ -167,16 +166,16 @@ theorem lCost_grad
             (lCost S T x (lExp S D T x Z tau) tau)).symm
               (metricFlatEquiv (I := I) (S.metric (T - tau))
                 (lExp S D T x Z tau)
-                (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
                   (Real.sqrt tau)) V)) :=
       congrArg (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lCost S T x (lExp S D T x Z tau) tau)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lCost_hess_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
     (V : TangentSpace I (lExp S D T x Z tau))
@@ -322,9 +321,9 @@ theorem lCost_hess_le
     have h0germ := hgammaGerm 0 h0Icc
     refine ⟨?_, ?_, ?_⟩
     · exact (h0germ.self_of_nhds).trans hgeoRaw.1
-    · have hvel : lVelocity (I := I) gamma 0 =
-          lVelocity (I := I) alpha 0 := by
-        unfold lVelocity
+    · have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [h0germ.mfderiv_eq
           (I := modelWithCornersSelf Real Real) (I' := I)]
         rfl
@@ -468,7 +467,7 @@ theorem lCost_hess_le
     exact hcurve.mdifferentiableAt (by simp)
   have hA : ∀ s ∈ Set.uIcc (0 : Real) b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     simpa only [alpha] using (hgeoRaw.2.2 s hs).2.2.1
   have hJacobian : IsLRegularizedJacobi S T alpha J (Set.uIcc (0 : Real) b) := by
@@ -485,7 +484,7 @@ theorem lCost_hess_le
     fun s hs ↦ by
       have hsIcc : s ∈ Set.Icc (0 : Real) b := by
         simpa only [Set.uIcc_of_le hb0.le] using hs
-      apply differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+      apply ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       simpa only [alpha] using
         (hW.of_le (by norm_num)).contMDiffAt
           (hΩ.mem_nhds (hΩsegment (by simpa only [b] using hsIcc)))
@@ -499,7 +498,7 @@ theorem lCost_hess_le
         funext r
         dsimp only [Q]
         module]
-      rw [chartRepAt_add, chartRepAt_smul]
+      rw [ParallelTransport.Derivative.chartRepAt_add, ParallelTransport.Derivative.chartRepAt_smul]
       funext r
       module
     rw [hrep]
@@ -561,7 +560,7 @@ theorem lCost_hess_le
         0 (Real.sqrt tau) := rfl
 
 theorem redLength_smooth
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     ∃ U : Set M, IsOpen U ∧ lExp S D T x Z tau ∈ U ∧
@@ -579,7 +578,7 @@ theorem redLength_smooth
   rw [div_eq_mul_inv, mul_comm]
 
 theorem redLength_hess_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
     (V : TangentSpace I (lExp S D T x Z tau))
@@ -620,15 +619,15 @@ theorem redLength_hess_le
       field_simp
 
 theorem redLength_hasMFDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     HasMFDerivAt I (modelWithCornersSelf Real Real)
       (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau)
       ((2 * Real.sqrt tau)⁻¹ • LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.metric (T - tau))
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau))
           (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
             (Real.sqrt tau)))) := by
   have hcost :=
     (lCost_hasMFDerivAt S hS T x htau hZ).const_smul
@@ -639,13 +638,13 @@ theorem redLength_hasMFDerivAt
     exact mul_comm _ _
 
 theorem redLength_grad
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     gradientFun (I := I) (S.metric (T - tau))
         (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau) =
       (2 * Real.sqrt tau)⁻¹ •
-        lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) := by
   have hfun :
       (fun y : M ↦ redLength S T x y tau) =
         (2 * Real.sqrt tau)⁻¹ • (fun y : M ↦ lCost S T x y tau) := by
@@ -660,12 +659,12 @@ theorem redLength_grad
   rfl
 
 theorem redLength_grad_ray
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     gradientFun (I := I) (S.metric (T - tau))
         (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau) =
-      lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
   rw [redLength_grad S hS T x htau hZ]
   rw [lExp_velocity_sqrt S T x Z htau]
   have hden : 2 * Real.sqrt tau ≠ 0 :=
@@ -673,7 +672,7 @@ theorem redLength_grad_ray
   exact inv_smul_smul₀ hden _
 
 theorem lCost_hasDeriv
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     HasDerivAt
@@ -712,7 +711,7 @@ theorem lCost_hasDeriv
   let endMap : E → M := fun W ↦ lExp S D T x W tau
   let Lz : E →L[Real] Real :=
     ((S.metric (T - tau)).inner y
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
         (mfderiv (modelWithCornersSelf Real E) I endMap Z)
   let c : Real := lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) b / (2 * b)
   let L : E × Real →L[Real] Real :=
@@ -790,24 +789,24 @@ theorem lCost_hasDeriv
   have htimeVelocity :
       mfderiv (modelWithCornersSelf Real Real) I
           (fun r : Real ↦ f (Z, r)) tau v.2 =
-        lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
     rw [hv2]
     rfl
   have hsum :
       mfderiv (modelWithCornersSelf Real E) I
           (fun W : E ↦ f (W, tau)) Z v.1 +
-        lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau = 0 := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau = 0 := by
     rw [← htimeVelocity]
     exact hsplit.symm.trans hExpZero
   have hspace :
       mfderiv (modelWithCornersSelf Real E) I endMap Z v.1 =
-        -lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
+        -DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
     change mfderiv (modelWithCornersSelf Real E) I
       (fun W : E ↦ f (W, tau)) Z v.1 = _
     exact eq_neg_of_add_eq_zero_left hsum
   have hvel :
-      lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
-        (2 * b) • lVelocity (I := I)
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
+        (2 * b) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
           (fun r : Real ↦ lExp S D T x Z r) tau := by
     simpa only [b] using lExp_velocity_sqrt S T x Z htau
   have hb0 : b ≠ 0 := (Real.sqrt_pos.2 htau).ne'
@@ -817,7 +816,7 @@ theorem lCost_hasDeriv
       b * (S.scalar (T - tau) y -
         lSpeedSq S T (fun r : Real ↦ lExp S D T x Z r) tau) := by
     change ((S.metric (T - tau)).inner y
-        (lVelocity (I := I) (lRegularizedCurve S D T x Z) b))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b))
           (mfderiv (modelWithCornersSelf Real E) I endMap Z v.1) +
         c * v.2 = _
     simp only [c, lRegularizedLagrangian]
@@ -829,9 +828,9 @@ theorem lCost_hasDeriv
     simp only [((S.metric (T - tau)).inner y).map_smul,
       smul_apply]
     simp only [((S.metric (T - tau)).inner y
-      (lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau)).map_smul,
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau)).map_smul,
       ((S.metric (T - tau)).inner y
-        (lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau)).map_neg,
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau)).map_neg,
       smul_eq_mul]
     field_simp [hb0]
     rw [hbsq]
@@ -892,7 +891,7 @@ theorem lCost_hasDeriv
   simpa only [A, p, y, b] using hcost
 
 theorem redLength_hasDeriv
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     HasDerivAt
@@ -938,7 +937,7 @@ theorem redLength_hasDeriv
   simpa only [y, gamma] using hred
 
 theorem redLength_hamilton_jacobi
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     deriv (fun r : Real ↦ redLength S T x (lExp S D T x Z tau) r) tau +
@@ -958,7 +957,7 @@ theorem redLength_hamilton_jacobi
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem redLength_mul
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     {tau : Real} (htau : 0 < tau) :
     (2 * Real.sqrt tau) * redLength S T x y tau = lCost S T x y tau := by
   have hden : 2 * Real.sqrt tau ≠ 0 :=
@@ -966,14 +965,14 @@ theorem redLength_mul
   exact mul_div_cancel₀ _ hden
 
 theorem redLength_diff_ae
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
       {y : M | ¬ MDifferentiableAt I (modelWithCornersSelf Real Real)
         (fun z : M ↦ redLength S T x z tau) y} = 0 := by
-  apply nondiff_null (I := I) (M := M) g
+  apply Analysis.Integration.Measure.Differentiation.nondiff_null (I := I) (M := M) g
     (fun z : M ↦ redLength S T x z tau)
   intro p
   have hcost := lCost_chart_lip (I := I) S hS T x tau htau hslab p

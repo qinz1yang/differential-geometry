@@ -16,7 +16,7 @@ section MoveDichotomy
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold
 
@@ -24,12 +24,12 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -108,23 +108,20 @@ section MoveHeightAlignment
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -220,22 +217,20 @@ section MoveTransport
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -287,11 +282,11 @@ def boundaryTransportEdge (M : BoundaryCompletion W g)
   letI := M.complete
   ∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * Bscale.rho j),
     Metric.infDist x (closure {y : W.pieceInterior ⊤ |
-        @isEdgePoint.{0, 0} _ ((inducedMetricSpace M.metric).rescale (Bscale.rho y)⁻¹
+        @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} _ ((inducedMetricSpace M.metric).rescale (Bscale.rho y)⁻¹
           (inv_pos.mpr (Bscale.rho_pos y))) y Δ b' s'}) =
       @Metric.infDist W.Carrier (inducedMetricSpace g).toPseudoMetricSpace
         x.val (@closure W.Carrier _ {y : W.Carrier |
-          @isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (Bscale.rho y)⁻¹
+          @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (Bscale.rho y)⁻¹
             (inv_pos.mpr (Bscale.rho_pos y))) y Δ b' s'})
 
 def boundaryTransportCurvature (M : BoundaryCompletion W g)

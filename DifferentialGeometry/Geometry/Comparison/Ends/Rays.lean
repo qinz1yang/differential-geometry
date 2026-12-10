@@ -15,16 +15,15 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 theorem exists_finiteHorn_transverse_axis_bound :
-    ∃ D : ℝ, 0 < D ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ D : ℝ, 0 < D ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       ∃ i, ∀ x ∈ H.subend i, 0 < metricScalarAt g x ∧
         ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
           dist x (H.axial.point s) ≤ D / Real.sqrt (metricScalarAt g x) := by
@@ -52,13 +51,13 @@ theorem exists_finiteHorn_transverse_axis_bound :
   have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
     ENNReal.toReal_ofReal hD.le] at hreal
-  change Real.sqrt (metricScalarAt g x) * Metric.metricDistance g x (H.axial.point G.crossingParameter) ≤ D at hreal
+  change Real.sqrt (metricScalarAt g x) * Neck.metricDistance g x (H.axial.point G.crossingParameter) ≤ D at hreal
   rw [← H.intrinsic] at hreal
   refine ⟨hQ, G.crossingParameter, G.crossing_mem, ?_⟩
   apply (le_div_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
   nlinarith
 
-theorem FiniteHorn.finiteHorn_subend_near_axis (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g)
+theorem FiniteHorn.finiteHorn_subend_near_axis (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g)
     {eta : ℝ} (heta : 0 < eta) :
     ∃ i, ∀ x ∈ H.subend i, ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
       dist x (H.axial.point s) < eta := by
@@ -80,7 +79,7 @@ theorem FiniteHorn.finiteHorn_subend_near_axis (g : SmoothRiemannianMetric Topol
   nlinarith
 
 
-omit [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
+omit [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
 private theorem endRay_continuousOn {E : UniformSpace.Completion W} (a : EndRay E) :
     ContinuousOn a.point (Ioc (0 : ℝ) a.length) := by
   have hlip : LipschitzOnWith 1 a.point (Ioc (0 : ℝ) a.length) := by
@@ -90,7 +89,7 @@ private theorem endRay_continuousOn {E : UniformSpace.Completion W} (a : EndRay 
       using (le_rfl : |s - t| ≤ |s - t|)
   exact hlip.continuousOn
 
-theorem FiniteHorn.finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem FiniteHorn.finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) {K : Set W} (hK : IsCompact K) :
     ∃ i, ∃ delta : ℝ, 0 < delta ∧
       ∀ x ∈ H.subend i, ∀ y ∈ K, delta ≤ dist x y := by
@@ -120,7 +119,7 @@ theorem FiniteHorn.finiteHorn_subend_separated_from_compact (g : SmoothRiemannia
     intro _x _hx y hy
     exact (hne ⟨y, hy⟩).elim
 
-theorem FiniteHorn.finiteHorn_subend_radial_small (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem FiniteHorn.finiteHorn_subend_radial_small (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) {eta : ℝ} (heta : 0 < eta) :
     ∃ i, ∀ x ∈ H.subend i, dist (x : UniformSpace.Completion W) H.endpoint < eta := by
   let r : ℝ := min (eta / 2) (H.axial.length / 2)
@@ -152,13 +151,13 @@ theorem FiniteHorn.finiteHorn_subend_radial_small (g : SmoothRiemannianMetric To
       linarith
 
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
 private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : T.height (T.map (p, q)) = q := by
   change (T.map.invFun (T.map (p, q))).2 = q
   rw [T.map.left_inv' (by rw [T.source_eq]; exact ⟨mem_univ _, hq⟩)]
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
 private theorem isConnected_upper_side (T : GlobalNeckTube W)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : IsConnected {x : W | q ≤ T.height x} := by
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
@@ -183,7 +182,7 @@ private theorem isConnected_upper_side (T : GlobalNeckTube W)
   rw [T.source_eq]
   exact ⟨hy.1, hq.1.trans_le hy.2.1, hy.2.2⟩
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
 private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
     ¬ IsCompact {x : W | (1 / 2 : ℝ) ≤ T.height x} := by
   classical
@@ -215,8 +214,8 @@ private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
 
 
 theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g)
-    {F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g)
+    {F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞}
     (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length)
     (i : ℕ) (hcenter : ∀ p : Sphere 2, F (p, 0) ∈ H.subend i) :
     ∀ x : W, x ∉ H.subend i → (1 / 2 : ℝ) < G.tube.height x := by
@@ -260,13 +259,13 @@ theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
     exact (not_isCompact_upper_half G.tube hcompact).elim
 
 theorem FiniteHorn.finiteHorn_exists_inner_collar
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) (x y : W)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) (x y : W)
     {eta : ℝ} (heta : 0 < eta) :
-    ∃ (w : W) (C : CylinderReference) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞)
+    ∃ (w : W) (C : Neck.CylinderReference) (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞)
       (p : Sphere 2) (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length),
       F (p, 0) = w ∧ univ ×ˢ Icc (-H.collarDepth) H.collarDepth ⊆ F.source ∧
       ∃ hQ : 0 < metricScalarAt g w,
-        Nonempty (Metric.Comparison.MetricComparisonOn (fun _ => C.metric 0)
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => C.metric 0)
           (fun _ => scaleMetric (metricScalarAt g w) hQ g) F
           (univ ×ˢ Icc (-H.collarDepth) H.collarDepth) {0}
           (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision) ∧
@@ -304,7 +303,7 @@ theorem FiniteHorn.finiteHorn_exists_inner_collar
     have hmul := (div_lt_iff₀ he).mp hsqrt
     nlinarith
   have hlevel : ∀ q : Sphere 2, (q, (0 : ℝ)) ∈
-      (univ ×ˢ Icc (-H.collarDepth) H.collarDepth : Set Cylinder) := by
+      (univ ×ˢ Icc (-H.collarDepth) H.collarDepth : Set Neck.Cylinder) := by
     intro q
     exact ⟨mem_univ _, by constructor <;> linarith [H.collar_depth_pos]⟩
   have hcentral (q : Sphere 2) :
@@ -338,8 +337,8 @@ theorem FiniteHorn.finiteHorn_exists_inner_collar
   · exact G.outer_side_of_center_in_subend g H i hinside y hyi
 
 theorem GlobalNeckCrossSection.endRay_meets_center
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g)
-    {F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g)
+    {F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞}
     (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length)
     (a : EndRay H.endpoint) (houter : (1 / 2 : ℝ) < G.tube.height (a.point a.length)) :
     ∃ s ∈ Ioc (0 : ℝ) a.length, ∃ p : Sphere 2, F (p, 0) = a.point s := by
@@ -377,4 +376,4 @@ theorem GlobalNeckCrossSection.endRay_meets_center
   exact hys
 
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

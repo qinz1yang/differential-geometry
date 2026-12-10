@@ -16,7 +16,7 @@ noncomputable section
 open scoped EuclideanSpace Manifold Topology
 
 local notation "sphereMetric" => DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
@@ -76,16 +76,16 @@ theorem cylinderAxialScale_mfderiv (c : ℝ) (hc : c ≠ 0)
 
 def doubleSphereCylinderMetric :
     SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
-  DifferentialGeometry.Diffeomorph.pullbackMetric
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     (scaleMetric 2 (by norm_num) unitCylinderMetric)
     (cylinderAxialScale (Real.sqrt 2) (by positivity)).symm
 
 theorem cylinderAxialScale_pullback_doubleSphereCylinderMetric :
-    DifferentialGeometry.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
         (cylinderAxialScale (Real.sqrt 2) (by positivity)) =
       scaleMetric 2 (by norm_num) unitCylinderMetric := by
-  rw [doubleSphereCylinderMetric, DifferentialGeometry.Diffeomorph.pullbackMetric_trans,
-    _root_.Diffeomorph.self_trans_symm, DifferentialGeometry.Diffeomorph.pullbackMetric_refl]
+  rw [doubleSphereCylinderMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans,
+    _root_.Diffeomorph.self_trans_symm, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
 
 end DifferentialGeometry.Geometry.Metric.Cylinder
 
@@ -108,7 +108,7 @@ theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
             (Real.sqrt 2 * (Real.sqrt 2)⁻¹) := by ring
       _ = 1 := by rw [mul_inv_cancel₀ hs]; norm_num
       _ = (Real.sqrt 2) ^ 2 * (1 / 2 : ℝ) := by rw [hsquare]; norm_num
-  have hpull := DifferentialGeometry.Diffeomorph.pullbackMetric_inner
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
     (scaleMetric 2 (by norm_num) unitCylinderMetric)
     (cylinderAxialScale (Real.sqrt 2) (by positivity)).symm (y, s) (v, a) (w, b)
   have hdiff (V : TangentSpace SpatialNeckCylinderModel (y, s)) :
@@ -145,7 +145,7 @@ namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
     scaleMetric (1 / 2) (by norm_num)
-        (DifferentialGeometry.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
           (cylinderAxialScale (Real.sqrt 2) (by positivity))) = unitCylinderMetric := by
   rw [cylinderAxialScale_pullback_doubleSphereCylinderMetric, scaleMetric_scaleMetric]
   apply SmoothRiemannianMetric.ext_inner
@@ -159,7 +159,7 @@ namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped _root_.Manifold ContDiff
 
 theorem metricScalarAt_roundCylinder_of_inner_eq

@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ} {B E J X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -84,4 +84,4 @@ theorem frame_orientation_eq_iff [PreconnectedSpace X]
   exact (isLocallyConstant_frame_orientation Z hdim γ hγ o ho b hb).apply_eq_of_preconnectedSpace
      x y ▸ Iff.rfl
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

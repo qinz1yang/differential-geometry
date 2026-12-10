@@ -17,22 +17,21 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 open scoped Classical in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
-    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : CapCore U)
+    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hinside : range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior U)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
@@ -154,14 +153,14 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoi
 
 omit [PreconnectedSpace M] in
 theorem exists_cap_union_on_finite_spatial_neck_frontier
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| < eps⁻¹)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
-    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : CapCore U)
+    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hinside : range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior U)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :
@@ -310,14 +309,14 @@ theorem exists_cap_union_on_finite_spatial_neck_frontier
 
 omit [PreconnectedSpace M] in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_incident_component_avoidance
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| < eps⁻¹)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
-    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : CapCore U)
+    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hinside : range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior U)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))

@@ -12,16 +12,15 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
-open DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type uH} [TopologicalSpace H]
@@ -29,9 +28,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 omit [CompleteSpace E] in
 theorem metricSourceCapture_of_metric_lower_crossModel
-    {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps (I := I) X P f)
-    (hcomplete : MetricComplete P) {L : ℝ} (hL : 0 < L)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} I} {P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} I}
+    {f : ℕ → ℕ} (F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X P f)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete P) {L : ℝ} (hL : 0 < L)
     (hlower : ∀ R : ℝ, 0 < R → ∀ᶠ i in Filter.atTop,
       riemannianClosedBallOf (I := I) P.metric P.basepoint R ⊆
         (F.partialDiffeomorph i).source ∧
@@ -45,7 +44,7 @@ theorem metricSourceCapture_of_metric_lower_crossModel
       riemannianBallOf (I := I) (X.obj (f i)).metric (X.obj (f i)).basepoint r ⊆
         (F.partialDiffeomorph i) '' (F.partialDiffeomorph i).source := by
   have hrs : RiemannianMetricComplete (I := I) P.metric :=
-    ⟨MetricComplete.complete P hcomplete⟩
+    ⟨CheegerGromov.Pointed.MetricComplete.complete P hcomplete⟩
   intro r hr
   have hR : 0 < L * r + 1 := by positivity
   have hrr : r ≤ (L * r + 1) / L := by
@@ -56,7 +55,7 @@ theorem metricSourceCapture_of_metric_lower_crossModel
     RiemannianMetricComplete.closedEBall_isCompact hrs P.basepoint (L * r + 1)
   filter_upwards [hlower (L * r + 1) hR] with i hi
   obtain ⟨hsrc, hbd⟩ := hi
-  have hcap := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
+  have hcap := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
     (J := I) (I := I) P.metric ((X.obj (f i)).metric) (F.partialDiffeomorph i) P.basepoint
     hR hL hK hsrc hbd
   have hbase : (F.partialDiffeomorph i) P.basepoint = (X.obj (f i)).basepoint :=
@@ -69,4 +68,4 @@ theorem metricSourceCapture_of_metric_lower_crossModel
   obtain ⟨w, hw, hwz⟩ := hcap hz'
   exact ⟨w, hsrc hw, hwz⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

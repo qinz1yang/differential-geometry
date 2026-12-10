@@ -57,9 +57,8 @@ theorem fundamentalGroup_map_bijective_of_pathConnected
     Function.Bijective (FundamentalGroup.map f x) :=
   fundamentalGroup_map_bijective_of_path f (PathConnectedSpace.somePath x x₀) h₀
 
-namespace CellAttachment
+namespace VanKampen
 
-open DifferentialGeometry.Topology
 
 noncomputable def outerPushPath
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X)
@@ -208,6 +207,6 @@ theorem fundamentalGroupCellAdjunctionLowerEquiv_toMonoidHom
       FundamentalGroup.map (cellAdjunctionLowerContinuousMap 3 φ) x := by
   rfl
 
-end CellAttachment
+end VanKampen
 
 end DifferentialGeometry.Topology

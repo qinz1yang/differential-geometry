@@ -10,13 +10,13 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Module Filter Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
 abbrev Collar (B : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B
-local instance NativeRetainedBoundary.instHasSmoothBoundaryERIHIR : HasSmoothBoundary ProductHalfSpaceBoundary.ProductEuclideanSpace ProductHalfSpaceBoundary.HalfSpaceProduct ProductHalfSpaceBoundary.SphereHalfSpaceModel := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
+local instance NativeRetainedBoundary.instHasSmoothBoundaryERIHIR : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary ProductHalfSpaceBoundary.ProductEuclideanSpace ProductHalfSpaceBoundary.HalfSpaceProduct ProductHalfSpaceBoundary.SphereHalfSpaceModel := productHalfSpaceBoundaryModel
+private local instance : Nonempty (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 local instance NativeRetainedBoundary.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
     [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.chartedSpace (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
@@ -40,7 +40,7 @@ theorem nativeFaceForward_smooth {B : ℝ} (hB : 0 < B) :
   let := halfClosedInterval_isManifold hB
   let := retainedFaceChartedSpace hB
   have hp : ContMDiff (𝓡 2) (𝓡 2) ∞ (fun b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel (Collar B) => b.val.1) :=
-    contMDiff_fst.comp (boundaryInclusion_contMDiff (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel) (M := Collar B))
+    contMDiff_fst.comp (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel) (M := Collar B))
   have he : nativeFaceForward hB =
       (fun b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel (Collar B) => retainedFaceDiffeomorph hB b.val.1) := by
     funext b

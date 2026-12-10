@@ -16,11 +16,10 @@ noncomputable section
 
 open Set Filter
 open Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal Manifold ContDiff
 
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -149,4 +148,4 @@ namespace ObservedComparisonRecord
 
 end ObservedComparisonRecord
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Extinction.Families

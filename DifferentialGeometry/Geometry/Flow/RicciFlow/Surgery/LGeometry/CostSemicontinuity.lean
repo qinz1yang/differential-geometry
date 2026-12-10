@@ -18,7 +18,8 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -57,13 +58,13 @@ private theorem continuous_stage_clock_edist
       riemannianEDistOf (H.stageMetric first (T - z.1.val ^ 2)) O z.2) := by
   have hapos := hclock a ⟨le_rfl, hab⟩
   obtain ⟨G, hG⟩ := H.exists_stage_incomingSlab_metric first (hapos.1.trans hapos.2)
-  let D := RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
-  have hcont := metricTensor_cont_restrict_of_metricFamilySmoothOn
+  let D := Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
+  have hcont := DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
     G.flow.metric G.equation.smoothMetric (Subset.refl D.carrier)
   have hJ : D.carrier.OrdConnected := by
     change (Set.Ico (H.time first) (H.stageEndTime first)).OrdConnected
     exact ordConnected_Ico
-  have hd := Geometry.Riemannian.continuousOn_riemannianEDistOf
+  have hd := DifferentialGeometry.Geometry.Comparison.continuousOn_riemannianEDistOf
     G.flow.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
   have hm : Continuous (fun z : Icc a b × (H.stage first).Carrier =>
       (T - z.1.val ^ 2, z.2)) :=
@@ -102,7 +103,7 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
     riemannianEDistOf (H.stageMetric first (T - z.1.val ^ 2)) O z.2
   let shift : X → ℝ := fun z => A * (1 - 2 * z.1.val ^ 2 / r ^ 2)
   let arg : X → ℝ := fun z => (dist z).toReal / r - shift z
-  let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+  let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
   let W : X → WithTop ℝ := fun z =>
     H.physicalWeightedCost first last hle T B r A z.1.val x O z.2
   let κ : ℝ := r - (2 * Bsharp / 3) * b ^ 3
@@ -169,14 +170,14 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
       | top => simp only [WithTop.map_top]; exact le_top
       | coe L =>
         have hZ := hshifted z L hL
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside z hz)
+        have hp := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos (hargInside z hz)
         simp only [WithTop.map_coe]
         exact WithTop.coe_le_coe.mpr (mul_nonneg hp.le (hρ.le.trans hZ))
     · simp only [W, physicalWeightedCost, dist, shift, ite_eq_right hz]
       exact le_top
   have hcompact (bound : ℝ) : IsCompact {z : X | W z ≤ (bound : WithTop ℝ)} := by
     obtain ⟨θ, hθ, hphiθ⟩ : ∃ θ : ℝ, θ < 1 / 10 ∧ bound / (2 * a * κ) < phi θ := by
-      have he := (DifferentialGeometry.Analysis.SingularBarrier.tendsto_at_pole.eventually
+      have he := (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.tendsto_at_pole.eventually
         (eventually_gt_atTop (bound / (2 * a * κ)))).and self_mem_nhdsWithin
       obtain ⟨θ, hp, hθ⟩ := he.exists
       exact ⟨θ, hθ, hp⟩
@@ -204,9 +205,9 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
       have hZ := hshifted z L hL.symm
       have hargθ : arg z < θ := by
         by_contra hnot
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
+        have hp := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn hθ harg
           (le_of_not_gt hnot)
-        have hp0 := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+        have hp0 := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg
         have hlow := mul_le_mul_of_nonneg_left hZ hp0.le
         have hmul := mul_le_mul_of_nonneg_right hp hρ.le
         have hstrict := (div_lt_iff₀ hρ).mp hphiθ
@@ -240,7 +241,7 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
         (ne_top_of_le_ne_top ENNReal.ofReal_ne_top z.property.2)).comp
         (f := fun z : K => dist z.val) (x := z) hcomp
     have hKphi : Continuous (fun z : K => phi (arg z.val)) :=
-      DifferentialGeometry.Analysis.SingularBarrier.contDiffOn.continuousOn.comp_continuous
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn.continuousOn.comp_continuous
         ((hKdist.div_const r).sub (hshift.comp continuous_subtype_val))
         (fun z => (hKarg z).trans_lt hθ)
     have hKtime : Continuous (fun z : K => z.val.1.val) := htime.comp continuous_subtype_val
@@ -251,7 +252,7 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
         (fun z : K => phi (arg z.val) * (2 * r * z.val.1.val))
         (hKphi.mul (continuous_const.mul hKtime))
         (hKphi.mul (continuous_const.mul hKtime))
-        (fun z => mul_pos (DifferentialGeometry.Analysis.SingularBarrier.pos
+        (fun z => mul_pos (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos
           ((hKarg z).trans_lt hθ)) (mul_pos (by norm_num) (ha.trans_le z.val.1.property.1)))
       convert hh using 1
       funext z
@@ -315,10 +316,10 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
     exact hW.2.1 (⟨w, hw⟩, y)
 
 theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_of_cutoff_records
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T r A a b : ℝ) (hr : 0 < r) (ha : 0 < a) (hab : a ≤ b)
@@ -381,7 +382,7 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_of_cutoff_records
     (fun j s hs y => (hfloors j s hs y).1)
     (fun j s hs y => (hfloors j s hs y).2) x O
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -396,15 +397,16 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem regularizedCost_ge_recent_half_time_of_cutoff_records
-    (H : ObservedHistory.{u}) {parameters : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) {parameters : Surgery.Topology.CutoffParameters}
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+    (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
     (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T r v : ℝ} (hr : 0 < r) (hv : 0 ≤ v)
@@ -470,7 +472,7 @@ theorem regularizedCost_ge_recent_half_time_of_cutoff_records
   exact (WithTop.coe_le_coe.mpr harith).trans
     (H.regularizedCost_ge first last hle T B 0 v p q)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 

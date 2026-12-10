@@ -14,22 +14,21 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_capped_elementary_of_side_data
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
     {P : ClosedOrientedManifold.{u} 3}
     (X : SphericalCutCapTransition Q.toClosedOrientedManifold P) (a : X.tubes.Index) {δ₂ : ℝ}
     [Subsingleton X.tubes.Index]
     (D : E.SideData h X.capping a δ₂) (hC : E.CappedConditions h a δ₂) :
     (X.cutCapVertex a false ≠ X.cutCapVertex a true →
-      ∃ (EA : ElementaryPresentation (NoCuts.carrier (X.capped.component (X.cutCapVertex a false))))
-        (EB : ElementaryPresentation (NoCuts.carrier (X.capped.component (X.cutCapVertex a true)))),
+      ∃ (EA : ElementaryPresentation (Geometrization.carrier (X.capped.component (X.cutCapVertex a false))))
+        (EB : ElementaryPresentation (Geometrization.carrier (X.capped.component (X.cutCapVertex a true)))),
         EA.complexity + EB.complexity + 1 = E.complexity) ∧
     (X.cutCapVertex a false = X.cutCapVertex a true →
-      ∃ EA : ElementaryPresentation (NoCuts.carrier (X.capped.component (X.cutCapVertex a false))),
+      ∃ EA : ElementaryPresentation (Geometrization.carrier (X.capped.component (X.cutCapVertex a false))),
         EA.complexity + 1 = E.complexity) := by
   set PS := ElementaryPresentation.cappedSystem D hC
   have hf : ∃ i, PS.pieceComp i = X.cutCapVertex a false :=

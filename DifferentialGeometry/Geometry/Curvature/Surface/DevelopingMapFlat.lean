@@ -12,14 +12,14 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {b : E → E →L[ℝ] E →L[ℝ] ℝ} {v₁ v₂ : E}
 
 theorem surfaceConnection_closed_of_flat (hE : Module.finrank ℝ E = 2) (hb : ContDiff ℝ 2 b)
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
-    (hli : LinearIndependent ℝ ![v₁, v₂]) (hflat : ∀ y, coefficientSectional b y v₁ v₂ = 0)
+    (hli : LinearIndependent ℝ ![v₁, v₂]) (hflat : ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ = 0)
     (y : E) :
     fderiv ℝ (surfaceConnectionP b v₁ v₂) y v₂ = fderiv ℝ (surfaceConnectionQ b v₁ v₂) y v₁ := by
   have h := coefficientSectional_mul_sqrt_eq_fderiv_sub hE hb hsymm hpos hli y
@@ -30,7 +30,7 @@ theorem exists_developing_of_periodic_flat' (hE : Module.finrank ℝ E = 2)
     (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) (hli : LinearIndependent ℝ ![v₁, v₂])
     (hper₁ : ∀ y, b (y + v₁) = b y) (hper₂ : ∀ y, b (y + v₂) = b y)
-    (hflat : ∀ y, coefficientSectional b y v₁ v₂ = 0) :
+    (hflat : ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ = 0) :
     ∃ (φ : E ≃ₜ ℂ) (φ' : E → E ≃L[ℝ] ℂ) (l₁ l₂ : ℂ) (K : ℝ),
       (∀ y, HasFDerivAt φ (φ' y : E →L[ℝ] ℂ) y) ∧ Continuous (fun y => (φ' y : E →L[ℝ] ℂ)) ∧
       (∀ y u w, inner ℝ (φ' y u) (φ' y w) = b y u w) ∧
@@ -43,7 +43,7 @@ theorem exists_developing_of_periodic_flat (hE : Module.finrank ℝ E = 2)
     (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) (hli : LinearIndependent ℝ ![v₁, v₂])
     (hper₁ : ∀ y, b (y + v₁) = b y) (hper₂ : ∀ y, b (y + v₂) = b y)
-    (hflat : ∀ y, coefficientSectional b y v₁ v₂ = 0) :
+    (hflat : ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ = 0) :
     ∃ (φ : E ≃ₜ ℂ) (l₁ l₂ : ℂ),
       ContDiff ℝ 1 φ ∧
       (∀ y u v, inner ℝ (fderiv ℝ φ y u) (fderiv ℝ φ y v) = b y u v) ∧
@@ -58,9 +58,9 @@ theorem exists_developing_of_periodic_flat (hE : Module.finrank ℝ E = 2)
   · rw [hfd]
     exact hin y u v
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -81,4 +81,4 @@ theorem exists_developing_const_of_closed (hE : Module.finrank ℝ E = 2)
   obtain ⟨φ, l₁, l₂, -, -, h₁, h₂⟩ := exists_developing_const hE hsymm hpos hli
   exact ⟨φ, l₁, l₂, fun y => ⟨h₁ y, h₂ y⟩⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

@@ -9,8 +9,7 @@ public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
@@ -37,8 +36,8 @@ variable [Finite ι] [T2Space M] [LocallyPathConnectedSpace M]
   (hf' : ∀ i, _root_.Topology.IsOpenEmbedding (f' i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
   (hdisj' : Pairwise fun i j => Disjoint (range (f' i)) (range (f' j)))
-  (e : ι → (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
-    DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2))
+  (e : ι → (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃
+    DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2))
   (hmap : ∀ i z, f' i z = f i ⟨(e i z.val.1, z.val.2), z.property⟩)
 
 theorem cuttingSphereComponent_map_of_sphere_reparametrization (b : ι × Bool) :
@@ -103,8 +102,8 @@ theorem cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparamet
     (hf' : ∀ i, _root_.Topology.IsOpenEmbedding (f' i))
     (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
     (hdisj' : Pairwise fun i j => Disjoint (range (f' i)) (range (f' j)))
-    (e : ι → (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
-      DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2))
+    (e : ι → (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃
+      DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2))
     (hmap : ∀ i z, f' i z = f i ⟨(e i z.val.1, z.val.2), z.property⟩)
     (b : ι × Bool) :
     cuttingSphereComponent hδ f' hf' hdisj' b ∈ scalarSublevelComponents U g f' K ↔
@@ -122,7 +121,7 @@ variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → (EuclideanSpace 
 omit [TopologicalSpace M] in
 theorem cutCore_comp_bufferedCylinderRotation :
     cutCore (fun i => f i ∘ bufferedCylinderRotation (δ i) (e i)) = cutCore f := by
-  apply cutCore_eq_of_sphere_reparametrization (fun i => (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (e i)).toEquiv)
+  apply cutCore_eq_of_sphere_reparametrization (fun i => (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (e i)).toEquiv)
   intro i z
   apply congrArg (f i)
   apply Subtype.ext
@@ -166,7 +165,7 @@ theorem cuttingSphereComponent_mem_comp_bufferedCylinderRotation
   apply cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparametrization U g K hδ hf
     (isOpenEmbedding_comp_bufferedCylinderRotation f e hf)
     hdisj (pairwise_disjoint_range_comp_bufferedCylinderRotation f e hdisj)
-    (fun i => (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (e i)).toEquiv) _ b
+    (fun i => (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (e i)).toEquiv) _ b
   intro i z
   apply congrArg (f i)
   apply Subtype.ext
@@ -175,16 +174,15 @@ theorem cuttingSphereComponent_mem_comp_bufferedCylinderRotation
 end Rotation
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] {ι : Type*}
-  (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)
-  {δ : ι → ℝ} {k : ι → ℕ} (N : ∀ i, NormalizedNeck g (δ i) (k i))
-  (e : ι → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-  (he : ∀ i, sphereDiffeo (n := 2) (e i) spherePoint = (N i).sphereMark)
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] {ι : Type*}
+  (U : Opens M) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
+  {δ : ι → ℝ} {k : ι → ℕ} (N : ∀ i, StaticCap.NormalizedNeck g (δ i) (k i))
+  (e : ι → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+  (he : ∀ i, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (e i) spherePoint = (N i).sphereMark)
   (side : ι → Bool)
 
 theorem rotatedDatum_retainedCore_image (K : ℝ) :
@@ -209,8 +207,8 @@ theorem rotatedDatum_cuttingSphereComponent_mem [Finite ι] (K : ℝ)
     cuttingSphereComponent (fun i => (N i).delta_pos) f' hf' hdisj' b ∈ scalarSublevelComponents U g f' K ↔
       cuttingSphereComponent (fun i => (N i).delta_pos) f hf hdisj b ∈ scalarSublevelComponents U g f K := by
   let : LocallyPathConnectedSpace M :=
-    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
+    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   exact cuttingSphereComponent_mem_comp_bufferedCylinderRotation (fun i => fun q : bufferedCylinder (δ i) => ((N i).chart q).val) e U g K
     (fun i => (N i).delta_pos) hf hdisj b
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

@@ -12,7 +12,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Manifold
+namespace DifferentialGeometry.Topology.Diffeomorph
 
 theorem flow_zero {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
@@ -26,4 +26,4 @@ theorem flow_apply_neg {M : Type*} [TopologicalSpace M] [ChartedSpace (Euclidean
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) : Φ t (Φ (-t) q) = q := by
   rw [← hΦadd, add_neg_cancel, flow_zero hΦadd]
 
-end DifferentialGeometry.Geometry.Manifold
+end DifferentialGeometry.Topology.Diffeomorph

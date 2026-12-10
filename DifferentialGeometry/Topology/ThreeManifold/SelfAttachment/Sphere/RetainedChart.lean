@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 variable (P : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (a : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -24,7 +24,7 @@ theorem sphereSelfAttachmentCoreMap_injective : Injective (sphereSelfAttachmentC
   obtain ⟨hp, hep⟩ := sphereSelfAttachmentCoreMap_eq P a D hI p
   obtain ⟨hq, heq⟩ := sphereSelfAttachmentCoreMap_eq P a D hI q
   rw [hep, heq] at h
-  have hx := SelfAttachment.coreInclusion_injective (stereographicSmallBallChart P)
+  have hx := Defs.coreInclusion_injective (stereographicSmallBallChart P)
     (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph h
   exact Subtype.ext (congrArg (fun x : (stereographicSmallBallChart P).DoublePunctured
     (oppositeStereographicSmallBallChart P) => x.val) hx)
@@ -79,4 +79,4 @@ theorem exists_ballChart_sphereProduct_of_retained_chart
     (sphereSelfAttachmentCoreToSphereProduct_injective P a D hI h0 h1 J hJtarget) hU
   exact ⟨c', fun x hx => ⟨hU x hx, hc' x hx⟩⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere

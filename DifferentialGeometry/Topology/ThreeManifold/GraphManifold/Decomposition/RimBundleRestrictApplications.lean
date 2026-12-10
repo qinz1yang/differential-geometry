@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -21,7 +21,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem PreparedGraphManifoldRows.restrict_base_link (Pr : PreparedGraphManifoldRows W E) :
     Subtype.val '' ((Pr.rows.circle.restrictProj Pr.globalFaces.base) ⁻¹'
@@ -48,7 +48,7 @@ theorem PreparedGraphManifoldRows.restrict_base_trivialization (Pr : PreparedGra
     Pr.globalFaces.base b x
 
 theorem sphere_restrict_base_region
-    (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+    (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
       sphereSlimPieces sphereEdgeBundle sphereCircleBundle) :
     Subtype.val '' (((spherePreparedW J).toGraphManifoldRows.rows.circle.restrictProj
         (spherePreparedW J).toGraphManifoldRows.globalFaces.base) ⁻¹'

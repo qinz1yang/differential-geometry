@@ -11,7 +11,6 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology
 namespace DifferentialGeometry.Topology
 
 theorem coe_mk_eq_exp (x : ℝ) :

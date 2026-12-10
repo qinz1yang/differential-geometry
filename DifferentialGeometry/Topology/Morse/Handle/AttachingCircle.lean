@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 
+open DifferentialGeometry.Topology.Morse.Handle.Partners
+
 public section
 
 set_option autoImplicit false
@@ -11,8 +13,8 @@ open Set Filter Function
 namespace DifferentialGeometry.Topology.Morse
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.IndexOnePartner
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Handle.Partners
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
 noncomputable section
 
@@ -218,10 +220,10 @@ theorem leftLoop_mem_bottomFace {f₁ : M → ℝ} {crit₁ : Finset M} (hf₁ :
       have hw' : morseNorm n w ≤ (D₁.chart x' hq).R := by
         linarith [D₁.r₀_lt_R x' hq, (show morseNorm n w ≤ (D₁.chart x' hq).r₀ from hw)]
       have hnf := (D₁.chart x' hq).hnorm w hw'
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hnf
-      have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D₁.chart x' hq).hk w
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hnf
+      have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart (D₁.chart x' hq).hk w
       have hw2 : morseNorm n w ^ 2 ≤ (D₁.chart x' hq).r₀ ^ 2 :=
-        pow_le_pow_left₀ (ModelField.morseNorm_nonneg w) hw 2
+        pow_le_pow_left₀ (Strip.Foundations.morseNorm_nonneg w) hw 2
       rw [hwx] at hnf
       nlinarith only [hnf, hwx, hle, hfx, hxdef, hsq, hw2, hw, hεq.1,
         sq_nonneg ‖posPart (D₁.chart x' hq).hk w‖]
@@ -277,13 +279,13 @@ theorem isLevelLoop_leftLoop (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         simp [MorseNormalChart.toE])
     rw [hs, Fin.sum_univ_two, hcirc0, hcirc1, Real.cos_sq_add_sin_sq, Real.sqrt_one]
   set L : Fin 2 → (Fin n → ℝ) →L[ℝ] ℝ := fun j =>
-    (EuclideanSpace.proj (Fin.cast hk.symm j)).comp (ModelField.negPartL (D.chart q hq).hk)
+    (EuclideanSpace.proj (Fin.cast hk.symm j)).comp (Strip.Foundations.negPartL (D.chart q hq).hk)
     with hL
   have hLsp : ∀ t (j : Fin 2),
       L j ((D.chart q hq).sphereParam ε (fun i => circ2 t (Fin.cast hk i))) =
         Real.sqrt (2 * ε) * circ2 t j := by
     intro t j
-    simp only [hL, ContinuousLinearMap.comp_apply, ModelField.negPartL_apply,
+    simp only [hL, ContinuousLinearMap.comp_apply, Strip.Foundations.negPartL_apply,
       MorseNormalChart.negPart_sphereParam, hnorm1, div_one]
     simp [MorseNormalChart.toE]
   have hmem : ∀ t, (D.chart q hq).sphereParam ε (fun i => circ2 t (Fin.cast hk i)) ∈

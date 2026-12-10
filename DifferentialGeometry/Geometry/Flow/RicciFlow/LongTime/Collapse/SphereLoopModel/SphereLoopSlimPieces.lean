@@ -9,17 +9,16 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry DifferentialGeometry.Geometry
+  DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -37,7 +36,7 @@ variable {cadj : ℝ}
   {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_pieces_nonempty
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_pieces_nonempty
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres)
     (h0 : P.zero.centres = ∅) :
@@ -93,4 +92,4 @@ theorem slim_pieces_nonempty
 
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel

@@ -21,18 +21,15 @@ noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -123,45 +120,45 @@ theorem nablaRicciBilin_chartBasis_contMDiffOn
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (α : M) (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun b : M => nablaRicciBilin (I := I) g X b (Y b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+      (fun b : M => nablaRicciBilin (I := I) g X b (Y b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (chartAt H α).source := by
   classical
   intro x₀ hx₀
-  have hbasis_source : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
+  have hbasis_source : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α j)
       (chartAt H α).source := by
-    have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
     rwa [trivializationAt_baseSet_eq_chartAt_source (I := I) α] at h
   obtain ⟨s', hs'_eq⟩ := exists_contMDiffSection_eqOn_nhd (I := I)
     (F := E) (V := fun b : M => TangentSpace I b) (n := (⊤ : ℕ∞))
-    (s := fun _ : Unit => fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+    (s := fun _ : Unit => fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
     (u := (chartAt H α).source) (p := x₀)
     (fun _ => hbasis_source) ((chartAt H α).open_source) hx₀
   set Yext : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := s' () with hYext_def
-  have hYext_eq : ∀ᶠ b in 𝓝 x₀, Yext b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b := by
+  have hYext_eq : ∀ᶠ b in 𝓝 x₀, Yext b = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b := by
     filter_upwards [hs'_eq] with b hb using hb ()
   have hrw : (fun b : M => nablaRicciBilin (I := I) g X b (Y b)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) =ᶠ[𝓝 x₀]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) =ᶠ[𝓝 x₀]
       (fun b : M => nablaRicci (I := I) g (fun c => X c) (fun c => Y c) (fun c => Yext c) b) := by
     filter_upwards [hYext_eq] with b hb
     change nablaRicci (I := I) g (fun c => X c)
           (fun c => smoothExtensionTangent (I := I) b (Y b) c)
-          (fun c => smoothExtensionTangent (I := I) b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) c) b =
+          (fun c => smoothExtensionTangent (I := I) b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) c) b =
         nablaRicci (I := I) g (fun c => X c) (fun c => Y c) (fun c => Yext c) b
     refine nablaRicci_eq_of_second_third_eq (g := g) X
       (ContMDiffSection.mk (smoothExtensionTangent (I := I) b (Y b))
         (smoothExtensionTangent_contMDiff (I := I) b (Y b))) Y
-      (ContMDiffSection.mk (smoothExtensionTangent (I := I) b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
-        (smoothExtensionTangent_contMDiff (I := I) b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))) Yext b
+      (ContMDiffSection.mk (smoothExtensionTangent (I := I) b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
+        (smoothExtensionTangent_contMDiff (I := I) b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))) Yext b
       ?_ ?_
     · change smoothExtensionTangent (I := I) b (Y b) b = Y b
       exact smoothExtensionTangent_eq (I := I) b (Y b)
-    · change smoothExtensionTangent (I := I) b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) b = Yext b
-      rw [smoothExtensionTangent_eq (I := I) b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b), hb]
+    · change smoothExtensionTangent (I := I) b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) b = Yext b
+      rw [smoothExtensionTangent_eq (I := I) b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b), hb]
   have hsmooth : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun b : M => nablaRicci (I := I) g (fun c => X c) (fun c => Y c) (fun c => Yext c) b) x₀ :=
     (nablaRicci_contMDiff (I := I) g X Y Yext).contMDiffAt
   have hAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-      (fun b : M => nablaRicciBilin (I := I) g X b (Y b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x₀ :=
+      (fun b : M => nablaRicciBilin (I := I) g X b (Y b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) x₀ :=
     hsmooth.congr_of_eventuallyEq hrw
   exact hAt.contMDiffWithinAt
 
@@ -181,7 +178,7 @@ theorem nablaRicciEndo_contMDiff
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
         (fun b : M => (nablaRicciBilin (I := I) g X b (Y b))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source :=
     fun α j => nablaRicciBilin_chartBasis_contMDiffOn (I := I) g X Y α j
   have hsmooth := metricSharp_contMDiff_total (I := I) g
@@ -189,7 +186,7 @@ theorem nablaRicciEndo_contMDiff
   refine hsmooth.congr ?_
   intro x
   change TotalSpace.mk' E x
-      (metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x (Y x))) =
+      (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (nablaRicciBilin (I := I) g X x (Y x))) =
     TotalSpace.mk' E x (nablaRicciEndo (I := I) g X x (Y x))
   congr 1
 
@@ -286,7 +283,7 @@ theorem nablaRicSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M)
       (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
       (F₃ := Tensor0SModel s ℝ E) (V₃ := fun x : M => Tensor0SSpace s I x)
       hcurriedY (nablaRicciEndo_contMDiff (I := I) g X)
-  exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+  exact OperatorField.Defs.Spectral.contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
       (nablaRicciEndo (I := I) g X x)) hG
 
@@ -309,7 +306,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 def nablaRicTraceSection (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     SmoothCcTensor g 0 (s + 1) :=
-  operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
+  OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
     (nablaRicSlotOpField (I := I) (M := M) g X s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [SigmaCompactSpace M] in
@@ -323,7 +320,7 @@ omit [I.Boundaryless] in
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x) := by
   rw [nablaRicTraceSection,
-    operatorFieldApplication_toSection (I := I) (M := M) g (s + 1) (s + 1)
+    OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g (s + 1) (s + 1)
       (nablaRicSlotOpField (I := I) (M := M) g X s) (covGrad (I := I) (M := M) g 0 s S) x]
 
 omit [SigmaCompactSpace M] in
@@ -335,31 +332,31 @@ theorem nablaRicTraceSection_apply_leadingSlot
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (nablaRicTraceSection (I := I) (M := M) g X s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) (Fin.cons v0 vs) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Fin.cons v0 vs) =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (nablaRicciEndo (I := I) g X x v0) vs) := by
   classical
   have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (nablaRicTraceSection (I := I) (M := M) g X s S).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       nablaRicSlotOpFib (I := I) (M := M) g X s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) := by
     rw [nablaRicTraceSection_toSection, nablaRicSlotOpField_toSection]
     rfl
   rw [hval]
   rw [nablaRicSlotOpFib_apply_eval (I := I) (M := M) g X s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (covGrad (I := I) (M := M) g 0 s S).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) v0 vs]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v0 vs]
   rw [tensor0S_curry_apply_eval (I := I) (M := M) (n := s)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (covGrad (I := I) (M := M) g 0 s S).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (nablaRicciEndo (I := I) g X x v0) vs]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (nablaRicciEndo (I := I) g X x v0) vs]
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -370,7 +367,7 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
         ricEndoRaisedFib (I := I) g x
           ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) := by
   classical
-  refine SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
+  refine LeviCivita.Koszul.eq_of_inner_eq g (fun ζ => ?_)
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (smoothExtensionTangent (I := I) x ζ)
       (smoothExtensionTangent_contMDiff (I := I) x ζ) with hWdef
@@ -484,13 +481,13 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
       Φ.toSection y) (w y)) (x := x) hU_at Y (X x)
   have hCL_w := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M) g s
     (fun y : M => w y) (x := x) hw_at Z (X x)
-  have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (s + 1) (s + 1)
+  have hHL := TensorNabla.TensorRS.tensorRSCovariantDerivative_apply (I := I) (M := M) (s + 1) (s + 1)
     (leviCivitaConnection (I := I) g) Φ.toSection w x (X x)
   have hfun : (fun y : M =>
-        (Tensor0SNabla.curriedSection I M
+        (Tensor0SBridge.curriedSection I M
             (fun y' : M => (show Tensor0SSpace (s + 1) I y' →L[ℝ] Tensor0SSpace (s + 1) I y' from
               Φ.toSection y') (w y')) y) (Y y)) =
-      (fun y : M => (Tensor0SNabla.curriedSection I M (fun y' : M => w y') y) (Z y)) := by
+      (fun y : M => (Tensor0SBridge.curriedSection I M (fun y' : M => w y') y) (Z y)) := by
     funext y
     change (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
         ((show Tensor0SSpace (s + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -509,7 +506,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
     at hCL_w
   rw [hCL_w]
   have hEndo := leviCivita_covDeriv_ricEndoRaisedFib (I := I) (M := M) g X Y x
-  have hcurU : (Tensor0SNabla.curriedSection I M
+  have hcurU : (Tensor0SBridge.curriedSection I M
         (fun y' : M => (show Tensor0SSpace (s + 1) I y' →L[ℝ] Tensor0SSpace (s + 1) I y' from
           Φ.toSection y') (w y')) x)
         ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) =
@@ -523,15 +520,15 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
     rw [hslot_curry, ContinuousLinearMap.comp_apply]
   have hΦgrad : (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from Φ.toSection x)
-          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
             (fun y : M => w y) x (X x)))) (Y x) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
             (fun y : M => w y) x (X x)))
         (ricEndoRaisedFib (I := I) g x (Y x)) := by
     rw [hslot_curry, ContinuousLinearMap.comp_apply]
   have hZx : Z x = ricEndoRaisedFib (I := I) g x (Y x) := rfl
-  have hcurW : (Tensor0SNabla.curriedSection I M (fun y' : M => w y') x) =
+  have hcurW : (Tensor0SBridge.curriedSection I M (fun y' : M => w y') x) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x)) := rfl
   rw [hcurU, hΦgrad, hZx, hcurW]
   rw [hEndo, map_add]
@@ -560,13 +557,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covGrad_ricTraceSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) :
     covGrad (I := I) (M := M) g 0 (s + 1) (ricTraceSection (I := I) (M := M) g s S) =
-      operatorFieldApply (I := I) (M := M) g (s + 1) (s + 2)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) (s + 2)
           (covGrad (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s))
           (covGrad (I := I) (M := M) g 0 s S) +
-        operatorFieldApply (I := I) (M := M) g (s + 2) (s + 2)
-          (slotExtend (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s))
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (s + 2)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s))
           (covGrad (I := I) (M := M) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S)) :=
-  covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 1) (s + 1)
+  OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 1) (s + 1)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [SigmaCompactSpace M] in
@@ -589,9 +586,9 @@ theorem tensorCovDerivAt_ricTraceSection_eq_nablaRicTrace_add
                 (covGrad (I := I) (M := M) g 0 s S) x
                   (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)))) := by
   rw [show ricTraceSection (I := I) (M := M) g s S =
-      operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s)
         (covGrad (I := I) (M := M) g 0 s S) from rfl]
-  rw [tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g (s + 1) (s + 1)
+  rw [OperatorField.Calculus.tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g (s + 1) (s + 1)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S) x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))]
   congr 1

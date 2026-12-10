@@ -10,16 +10,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -74,7 +72,7 @@ theorem edgePatch_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i)) w) ∧
     BijOn ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
       (C.toChain.edgePatch i) (ball 0 (11 / 2 * Δ)) ∧
-    ∃ φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ φ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * Δ)) ∧
       InvOn φ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
         (C.toChain.edgePatch i) (ball 0 (11 / 2 * Δ)) ∧
@@ -107,7 +105,7 @@ theorem edgeBase_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
       (C.toChain.finalBase 1 ∩ markedCondition
         (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
         (gafEdgeMarker P.toLocalChartFamily P.zero i) (ρ i.1) Δ) (ball 0 (11 / 2 * Δ)) ∧
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * Δ)) ∧
       InvOn ψ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
         (C.toChain.finalBase 1 ∩ markedCondition
@@ -129,7 +127,7 @@ theorem slimPatch_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w) ∧
     BijOn ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
       (C.toChain.slimPatch i) (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
-    ∃ φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ φ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       InvOn φ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         (C.toChain.slimPatch i) (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
@@ -151,7 +149,7 @@ theorem slimBase_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         (gafSlimMarker P.toLocalChartFamily P.zero i) (ρ i.1) (10 ^ 5 * Δ))
       (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       InvOn ψ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         (C.toChain.finalBase 2 ∩ markedCondition
@@ -212,7 +210,7 @@ theorem stageChain_marker_chart_row (C : StageChainWithPlanes P Kj Ξ Γ S eg c 
         (C.toChain.finalBase 0 ∩ markedCondition
           (gafCircleVector P.toLocalChartAtlas i) (gafCircleMarker P.toLocalChartAtlas i)
             (ρ i.1) 1) (ball 0 (11 / 2 * 1)) ∧
-      (∃ ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      (∃ ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧
         InvOn ψ ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i)
           (C.toChain.finalBase 0 ∩ markedCondition
@@ -244,7 +242,7 @@ theorem stageChain_marker_chart_row (C : StageChainWithPlanes P Kj Ξ Γ S eg c 
         (C.toChain.finalBase 1 ∩ markedCondition
           (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
           (gafEdgeMarker P.toLocalChartFamily P.zero i) (ρ i.1) Δ) (ball 0 (11 / 2 * Δ)) ∧
-      (∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      (∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * Δ)) ∧
         InvOn ψ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
           (C.toChain.finalBase 1 ∩ markedCondition
@@ -278,7 +276,7 @@ theorem stageChain_marker_chart_row (C : StageChainWithPlanes P Kj Ξ Γ S eg c 
           (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
           (gafSlimMarker P.toLocalChartFamily P.zero i) (ρ i.1) (10 ^ 5 * Δ))
         (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
-      (∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      (∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
         InvOn ψ ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
           (C.toChain.finalBase 2 ∩ markedCondition

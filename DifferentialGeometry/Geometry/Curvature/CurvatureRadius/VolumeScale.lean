@@ -11,14 +11,14 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open Bundle
 open Filter Set
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -36,7 +36,7 @@ theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
     0 < curvatureRadius g p := by
   have hcont : Continuous (fun y : M =>
       normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y)) :=
-    Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
   have hU : {y : M | normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y) <
       normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1} ∈ 𝓝 p :=
     hcont.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_add_one _))
@@ -69,14 +69,14 @@ theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
   have hKr : Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) ≤ (r ^ 2)⁻¹ := by
     rw [← one_div, le_div_iff₀ (pow_pos hrpos 2)]
     exact hKr2
-  have hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
+  have hP : ∀ q ∈ riemannianBallOf g p r, Comparison.SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
     intro q hq
     have hqU := hsub (riemannianBallOf_mono g p hrr₀ hq)
     have hqC : normSq0S (I := I) g q 4 (metricRm04At (I := I) (M := M) g q) ≤
         normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1 := by
       simp only [Set.mem_ofPred_eq, metricRm04_apply] at hqU
       exact hqU.le
-    have hsec := Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+    have hsec := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
       (I := I) g q hqC
     exact hsec.mono (by linarith)
   calc (0 : ℝ≥0∞) < ENNReal.ofReal r := ENNReal.ofReal_pos.mpr hrpos
@@ -192,4 +192,4 @@ theorem radius_lt_of_volumeCollapsedAtCurvatureScale
   exact (not_lt_of_ge
     ((mul_le_mul_of_nonneg_left hpow hw.le).trans hbound)) hsmall
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

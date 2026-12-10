@@ -42,7 +42,7 @@ noncomputable section
 open Filter Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 open Geometry.Operator MeasureTheory
 
@@ -69,24 +69,24 @@ theorem integral_chart_time_gradient_residual_eq_of_extension
       (fun z : ℝ × E => f (z.1, (extChartAt I α).symm z.2)))
     (hψ : LocallyLipschitzOn (Ioo a b ×ˢ W) ψ)
     (hi : Integrable (fun z : ℝ × E =>
-      chartDensity (g z.1) α ((extChartAt I α).symm z.2) *
+      Integration.Measure.Chart.chartDensity (g z.1) α ((extChartAt I α).symm z.2) *
         u (z.1, (extChartAt I α).symm z.2) *
           (deriv (fun t => ψ (t, z.2)) z.1 +
             chartGradientBilin (g z.1) α ((extChartAt I α).symm z.2)
               (fderiv ℝ (fun y => f (z.1, (extChartAt I α).symm y)) z.2)
               (fderiv ℝ (fun y => ψ (z.1, y)) z.2)))
-      ((volume.restrict (Ioc a b)).prod ((modelHaar (E := E)).restrict W))) :
-    (∫ z, chartDensity (g z.1) α ((extChartAt I α).symm z.2) *
+      ((volume.restrict (Ioc a b)).prod ((Integration.Measure.Chart.modelHaar (E := E)).restrict W))) :
+    (∫ z, Integration.Measure.Chart.chartDensity (g z.1) α ((extChartAt I α).symm z.2) *
       u (z.1, (extChartAt I α).symm z.2) *
         (deriv (fun t => ψ (t, z.2)) z.1 +
           chartGradientBilin (g z.1) α ((extChartAt I α).symm z.2)
             (fderiv ℝ (fun y => f (z.1, (extChartAt I α).symm y)) z.2)
             (fderiv ℝ (fun y => ψ (z.1, y)) z.2))
-      ∂(volume.restrict (Ioc a b)).prod ((modelHaar (E := E)).restrict W)) =
+      ∂(volume.restrict (Ioc a b)).prod ((Integration.Measure.Chart.modelHaar (E := E)).restrict W)) =
       ∫ t in Ioc a b, ∫ x, u (t, x) * (deriv (fun s => Ψ (s, x)) t +
         (g t).inner x (gradientFun (g t) (fun y => f (t, y)) x)
           (gradientFun (g t) (fun y => Ψ (t, y)) x))
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
   let ψc : ℝ × E → ℝ := fun z => Ψ (z.1, (extChartAt I α).symm z.2)
   have hψc : LocallyLipschitzOn (Ioo a b ×ˢ W) ψc := by
     intro z hz
@@ -110,19 +110,19 @@ theorem integral_chart_time_gradient_residual_eq_of_extension
     exact hext t v hv
   have hislice := (integrable_prod_iff hi.aestronglyMeasurable).mp hi |>.1
   have hiwhole : ∀ᵐ t ∂volume, t ∈ Ioo a b → Integrable
-      (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
+      (fun y => Integration.Measure.Chart.chartDensity (g t) α ((extChartAt I α).symm y) *
         (u (t, (extChartAt I α).symm y) *
           (deriv (fun s => Ψ (s, (extChartAt I α).symm y)) t +
             chartGradientBilin (g t) α ((extChartAt I α).symm y)
               (fderiv ℝ (fun v => f (t, (extChartAt I α).symm v)) y)
               (fderiv ℝ (fun v => Ψ (t, (extChartAt I α).symm v)) y))))
-      ((modelHaar (E := E)).restrict W) := by
+      ((Integration.Measure.Chart.modelHaar (E := E)).restrict W) := by
     have haeslice := (ae_restrict_iff' measurableSet_Ioc).mp hislice
     filter_upwards [haeslice] with t ht htS
     apply (ht ⟨htS.1, htS.2.le⟩).congr
     filter_upwards [ae_restrict_mem hW.measurableSet] with y hy
     rw [htime t y hy, hspace t y hy, mul_assoc]
-  have htransport := ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+  have htransport := Integration.Measure.Chart.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
     (μ := volume) g α u f Ψ isOpen_Ioo hW hWt hΨc hΨs hΨW hf hψc hiwhole
   have hmem : ∀ᵐ t ∂volume.restrict (Ioc a b), t ∈ Ioo a b := by
     rw [← restrict_Ioo_eq_restrict_Ioc]
@@ -135,4 +135,4 @@ theorem integral_chart_time_gradient_residual_eq_of_extension
   filter_upwards [ae_restrict_mem hW.measurableSet] with y hy
   rw [htime t y hy, hspace t y hy, mul_assoc]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation

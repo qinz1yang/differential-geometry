@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripD
 @[expose] public section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped ContinuousMap Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -108,7 +108,7 @@ private theorem continuous_boundaryCollarQfun (δ ε : ℝ) (hδ : 0 < δ) (hδ�
 theorem bijective_integralSingularHomologyMap_of_twoSidedCollar
     {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
     [CompactSpace B] [T2Space X]
-    {e : B → X} (c : ThreeManifold.TwoSidedCollar e)
+    {e : B → X} (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e)
     {K A : Set X} (hfront : frontier K ⊆ Set.range e)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0)
     (hAi : interior K ⊆ A) (hAK : A ⊆ K) (k : ℕ) :

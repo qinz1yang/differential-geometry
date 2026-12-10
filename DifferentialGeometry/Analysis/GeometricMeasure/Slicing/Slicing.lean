@@ -13,7 +13,6 @@ public section
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 local notation "Eucl " n:max => EuclideanSpace ℝ (Fin n)
 
@@ -21,7 +20,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Slicing
 
 open Currents
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 private theorem covector_expansion : ∀ (P k : ℕ) (α : Covector (EuclideanSpace ℝ (Fin P)) k), α = ∑ β : IncreasingMultiIndex k P, euclideanCovectorCoordinate α β • wedgeCovectors k (fun j => EuclideanSpace.proj (β j)) := by
   intro P k α

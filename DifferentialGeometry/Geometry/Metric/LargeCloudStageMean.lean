@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -351,4 +351,4 @@ theorem nearest_mean_of_zero_set (S : Set H) (r : H → ℝ) (P : H → Submodul
 
 end StageMean
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -12,8 +12,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -79,7 +78,7 @@ lemma uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem fiberInner_compUhlenbeck_isometry
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -112,7 +111,7 @@ theorem fiberInner_compUhlenbeck_isometry
     funext i
     ext v
     rfl
-  simpa only [e, hU] using inner0S_comp_of_isometry (I := I) (M := M)
+  simpa only [e, hU] using DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
     (g0 := S.metric 0) (g1 := S.metric t) (p := x) (y := x)
     e he 4 (X : Tensor04At (I := I) (M := M) x)
       (Y : Tensor04At (I := I) (M := M) x)
@@ -158,7 +157,7 @@ private theorem uhlenbeckEndomorphism_zero_eq_id
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_zero_eq_rm04
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)

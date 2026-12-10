@@ -16,10 +16,10 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ p : E3 → H.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
@@ -49,8 +49,8 @@ theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.
   let : CompleteSpace H.Carrier := H.complete.complete
   have hEg : IsMetricNorm (I := 𝓡 3) (M := H.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
-  exact ⟨_, DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEg H.basepoint hR,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_surjective g hEg H.basepoint,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg H.basepoint hR⟩
+  exact ⟨_, DifferentialGeometry.Geometry.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEg H.basepoint hR,
+    DifferentialGeometry.Geometry.Exponential.framedExpMap_surjective g hEg H.basepoint,
+    DifferentialGeometry.Geometry.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg H.basepoint hR⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic

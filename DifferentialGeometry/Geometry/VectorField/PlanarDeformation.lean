@@ -19,7 +19,7 @@ theorem exists_planar_field_deformation_of_diffeomorph
     ∃ V : ℝ × ℂ → ℂ,
       ContDiff ℝ ∞ V ∧
       (∀ p z, V (p, z) ≠ 0) ∧
-      (∀ z, V (0, z) = DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ)) z) ∧
+      (∀ z, V (0, z) = DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ)) z) ∧
       (∀ z, V (1, z) = 1) ∧
       (∃ r : ℝ, 0 < r ∧ ∀ p, mulTSupport (fun z ↦ V (p, z)) ⊆ Metric.closedBall 0 r) ∧
       ∃ D : ℝ → ℝ → Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
@@ -31,7 +31,7 @@ theorem exists_planar_field_deformation_of_diffeomorph
         (∀ p t, (D p t).symm = D p (-t)) ∧
         (∀ z t, D 0 t z = f (f.symm z + t • (1 : ℂ))) ∧
         ∀ z t, D 1 t z = z + t • (1 : ℂ) := by
-  let W : ℂ → ℂ := DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ))
+  let W : ℂ → ℂ := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ))
   have hW : ContDiff ℝ ∞ W := contDiff_pushforward_const f 1
   have hWne (z : ℂ) : W z ≠ 0 := pushforward_const_ne_zero f one_ne_zero z
   have hcompact : HasCompactSupport (fun z ↦ W z - 1) :=

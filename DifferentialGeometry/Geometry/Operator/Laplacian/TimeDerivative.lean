@@ -10,7 +10,7 @@ public section
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem laplacian_leviCivita_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
     (hg : ∀ x v w, HasDerivAt (fun r => (g r).inner x v w) (h x (vec2 v w)) t)
     (hgs : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
@@ -41,12 +41,12 @@ theorem laplacian_leviCivita_hasDerivAt
           (hessianSec (leviCivitaConnection (g t))
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g t)) (f t) (hfs t) x) -
         metricTracePair0SAt (g t)
-          (bilinearCovectorComp (leviCivitaVariation g t x) (duSec (f t) (hfs t) x))) t := by
+          (TensorField.bilinearCovectorComp (leviCivitaVariation g t x) (duSec (f t) (hfs t) x))) t := by
   let H := fun r => hessianSec (I := I) (leviCivitaConnection (g r))
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x
   let Ht := hessianSec (I := I) (leviCivitaConnection (g t))
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g t)) ft hft x
-  let C := bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
+  let C := TensorField.bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
     (duSec (I := I) (f t) (hfs t) x)
   have hH := hessianSec_leviCivita_hasDerivAt g h t hg hgs f hfs ft hft hf ht x
   have hmain := hasDerivAt_metricTracePair0SAt (I := I) g (h x) H (Ht - C) (hg x) hH
@@ -69,7 +69,7 @@ end
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
@@ -99,7 +99,7 @@ theorem laplacian_leviCivita_hasDerivAt_of_ricci_deriv
         c * inner0S (g t) x 2 (metricRicci (g t) x)
           (hessianSec (leviCivitaConnection (g t))
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g t)) (f t) (hfs t) x)) t := by
-  let h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2 := c • metricRicci (g t)
+  let h : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2 := c • metricRicci (g t)
   have hd (y : M) (v w : TangentSpace I y) :
       HasDerivAt (fun r => (g r).inner y v w) (h y (vec2 v w)) t := by
     change HasDerivAt (fun r => (g r).inner y v w) (c * metricRicci (g t) y (vec2 v w)) t
@@ -110,7 +110,7 @@ theorem laplacian_leviCivita_hasDerivAt_of_ricci_deriv
   rw [hz, sub_zero] at hl
   change HasDerivAt _ (laplacian (leviCivitaConnection (g t)) (g t) ft x -
     inner0S (g t) x 2 (c • metricRicci (g t) x) _) t at hl
-  simpa only [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left] using hl
+  simpa only [_root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_left] using hl
 
 end DifferentialGeometry.Geometry.Operator
 

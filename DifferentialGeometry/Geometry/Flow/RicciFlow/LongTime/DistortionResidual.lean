@@ -6,32 +6,31 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelT
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistQ_of_traced_sep {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
+    {Kh : ℕ → EventData.ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
     (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
@@ -39,9 +38,9 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
@@ -58,7 +57,7 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -69,8 +68,8 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
-  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨ε₀, hε₀, hC⟩ := LongTime.Dist.hdistC_of_traced_anySeed.{u}
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]
@@ -83,7 +82,7 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
   have hord' : ∀ m : ℕ, 2 ≤ (p (m + N)).modelOrder := fun m => by
     have := hord (m + N)
     omega
-  have hrad' : ∀ m : ℕ, StandardCap.transitionEnd + 10 < (p (m + N)).modelRadius := fun m =>
+  have hrad' : ∀ m : ℕ, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p (m + N)).modelRadius := fun m =>
     (hN m).2.trans_le (hrad (m + N))
   intro D T hD hT
   obtain ⟨Kc, hKc, htrDT⟩ := htr D T hD hT
@@ -104,4 +103,4 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
   rw [hmap] at key
   exact (Filter.eventually_atTop_add_nat_iff N).mp key
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

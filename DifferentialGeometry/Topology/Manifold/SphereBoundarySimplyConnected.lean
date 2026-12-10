@@ -47,7 +47,7 @@ theorem simplyConnectedSpace_of_sphere_frontier
       hconn isOpen_interior hx
   have himage : Subtype.val '' connectedComponent (⟨x, hxavoid⟩ : ((range e)ᶜ : Set M)) = interior K :=
     (connectedComponentIn_eq_image hxavoid).symm.trans hcomponent
-  have hsc := DifferentialGeometry.Topology.ThreeManifold.simplyConnectedSpace_closure_component_of_smoothSphereEmbedding
+  have hsc := DifferentialGeometry.Topology.VanKampen.simplyConnectedSpace_closure_component_of_smoothSphereEmbedding
     he (⟨x, hxavoid⟩ : ((range e)ᶜ : Set M))
   rwa [himage, hK] at hsc
 

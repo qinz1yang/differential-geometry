@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set Metric Filter Real
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι : Type*} [MetricSpace X]
 
@@ -118,4 +118,4 @@ theorem PairedAngleComparison.not_mem_anchors {δ : ℝ} {V : Set X} {a b : ι �
       one_mul, sinh_zero, mul_zero, div_zero, arccos_zero, ite_false] at h
     linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

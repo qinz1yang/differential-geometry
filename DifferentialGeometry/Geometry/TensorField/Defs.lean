@@ -13,15 +13,15 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
+
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -978,11 +978,11 @@ protected theorem TensorRSSpace.zero_apply (r s : ℕ) (x : M)
     (0 : TensorRSSpace r s I x) A = 0 := rfl
 
 end
-end Tensor0SBundle
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+end DifferentialGeometry.Geometry.TensorField
+
+namespace DifferentialGeometry.Geometry.TensorField
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -997,5 +997,5 @@ theorem tensor0SSpace_eq_zero_of_finrank_zero {s : ℕ} {x : M} (hs : 0 < s)
   ext v
   exact (Tensor0SSpace.toModel T).map_coord_zero (⟨0, hs⟩ : Fin s) (Subsingleton.elim _ _)
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField

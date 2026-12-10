@@ -23,16 +23,16 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology Pointwise
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 def componentTimeShift (c : ConnectedComponents P.Carrier) :
-    SolutionFamily (I := ThreeModel) (M := P.componentOpen c) := by
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.componentOpen c) := by
   let : CompactSpace (P.componentOpen c) := P.component_compact c
   exact (solutionOnRestrictOpen (G.flow.timeShift a) (P.componentOpen c))
 
@@ -47,15 +47,15 @@ theorem componentTimeShift_scalar (c : ConnectedComponents P.Carrier)
   exact scalar_restrictOpen (G.flow.timeShift a) (P.componentOpen c) t x
 
 theorem isSolutionOn_componentTimeShift (c : ConnectedComponents P.Carrier) :
-    IsSolutionOn (G.componentTimeShift c)
-      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) := by
+    RicciFlow.IsSolutionOn (G.componentTimeShift c)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) := by
   let : CompactSpace (P.componentOpen c) := P.component_compact c
-  apply isSolutionOn_timeRestrict (D := (RealTimeInterval.closedOpen a s G.lt).timeShift a) _
-  · rw [RealTimeInterval.timeShift_closedOpen_carrier]
+  apply RicciFlow.isSolutionOn_timeRestrict (D := (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).timeShift a) _
+  · rw [Analysis.TimeInterval.RealTimeInterval.timeShift_closedOpen_carrier]
     exact Subset.rfl
-  · rw [RealTimeInterval.timeShift_closedOpen_regular]
+  · rw [Analysis.TimeInterval.RealTimeInterval.timeShift_closedOpen_regular]
     exact Subset.rfl
-  · exact isSolutionOn_restrictOpen _ (isSolutionOn_timeShift G.equation a) (P.componentOpen c)
+  · exact isSolutionOn_restrictOpen _ (RicciFlow.isSolutionOn_timeShift G.equation a) (P.componentOpen c)
 
 theorem componentTimeShift_scalar_left_derivative (c : ConnectedComponents P.Carrier)
     (t : ℝ) (x : P.componentOpen c) :
@@ -76,4 +76,4 @@ theorem componentTimeShift_scalar_left_derivative (c : ConnectedComponents P.Car
     change z ≤ t + a at hz
     linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

@@ -5,34 +5,34 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissions
-    {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
+theorem backward_scalar_bound_of_longDepth_and_lastSlab_admissions
+    {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
-    {K : ℕ → RetainedCoreHistory.{u}}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
       ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
     (hG : ∀ n, G n = ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
-    {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n))
     {a₀ : ℕ → ℝ}
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -59,7 +59,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -71,7 +71,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -120,7 +120,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     (hκRF : ∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -143,7 +143,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     (hstaySlCF : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -155,7 +155,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
           hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
         (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -175,7 +175,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
         ∀ z ∈ riemannianBallOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
             w (Rad / Real.sqrt (metricScalarAt
               ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w)),
-        ∀ Btr : BackwardPointTrace (Kh n) first (Fin.last (Kh n).eventCount)
+        ∀ Btr : Surgery.Topology.BackwardPointTrace (Kh n) first (Fin.last (Kh n).eventCount)
           (hf.trans (Fin.castSucc_lt_last i).le) z,
         ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),
         v - B / metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
@@ -201,7 +201,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     {a₀P : ℝ} (ha₀P : 0 ≤ a₀P)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (a₀P + s) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (a₀P + s) x)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (T₀X : ℕ → ℝ) (hT₀X : ∀ n, T₀X n ≤ aSeed n)
     (hOldX : ∀ n (e : Fin (Kh n).eventCount), T₀X n ≤ (Kh n).time e.succ →
@@ -210,9 +210,9 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
         ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     (hU : ∀ B : ℝ,
-      Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
+      EventData.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
     (hUF : ∀ B : ℝ,
-      Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+      EventData.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T K : ℝ, -σ' < T → 0 ≤ K →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -223,9 +223,9 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
       ∀ x₂ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (v : ℝ) = σ n + σ' / R n →
-      ∀ (tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x₁)
-        (tr₂ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        (tr₂ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x₂),
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -236,7 +236,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  exact Topology.ObservedHistory.hbcadC_of_hclosC_sepRho (hεle := hεle) (hκ := hκ)
+  exact EventData.ObservedHistory.hbcadC_of_hclosC_sepRho (hεle := hεle) (hκ := hκ)
     (hphi := hphi) (hCg := hCg) (hfin := hfin) (hG := hG) (recordsF := recordsF) (hHI := hHI)
     (hcanK := hcanK) (hδF := hδF) (hacc := hacc) (hrad := hrad) (hord := hord)
     (hscaleK := hscaleK) (hbirthA := hbirthA) (hpinchK0 := hpinchK0) (hslabK := hslabK)
@@ -245,13 +245,13 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
     (hsT := hsT) (has := has) (pT := pT) (seedTrace := seedTrace) (L := L) (hL := hL)
     (hwin := hwin) (ρV := ρV) (hρV := hρV) (hdistQC := hdistQC) (hC2 := hC2) (r := r)
     (hgood := hgood) (hroom := hroom) (hdistσ := hdistσ) (hκR := hκR)
-    (hclosC := Topology.ObservedHistory.event_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y
+    (hclosC := EventData.ObservedHistory.event_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y
       R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hU)
     (hκRF := hκRF)
-    (hclosCF := Topology.ObservedHistory.terminal_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT
+    (hclosCF := EventData.ObservedHistory.terminal_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hUF)
     (hstaySlCF := hstaySlCF) (hrX := hrX) (hsmall := hsmall) (hclock := hclock)
     (aP := fun _ => a₀P) (haP := fun _ => ha₀P) (hpin := hpin) (hRa := hRa) (T₀X := T₀X)
     (hT₀X := hT₀X) (hOldX := hOldX) (hdfin := hdfin)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -35,14 +35,13 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v w
 
@@ -104,7 +103,7 @@ theorem exists_zero_stratum_small_core_cover_riemannian (hE : Module.finrank ℝ
         ((∀ i ∈ J, (∀ y ∈ riemannianBallOf g i (400 * r i),
               SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * (r i)⁻¹ ^ 2))) ∧
             ∃ (C : Type v) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧ ∃ δ : ℝ,
-              δ < δ' ∧ Nonempty (@KleinerLottApprox M C
+              δ < δ' ∧ Nonempty (@KleinerLottApproximation.KleinerLottApprox M C
                 (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
                 mC i o δ)) →
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
@@ -141,7 +140,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0
         (g : SmoothRiemannianMetric I M) (p : M),
       (∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       letI m := inducedMetricSpace g
-      ∀ {δ o : ℝ}, KleinerLottApprox p o δ → δ < δℓ →
+      ∀ {δ o : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δℓ →
       ∀ q ∈ ball p 1, ∀ (lam : ℝ) (hlam : 0 < lam), Λℓ ≤ lam →
         @HasEuclideanSplitting.{u, 0} M (m.rescale lam hlam) q 1 β := by
   obtain ⟨δℓ, Λℓ, hδℓ, hΛℓ, hK⟩ := exists_line_unit_ball_splitting_parameter.{u}
@@ -183,10 +182,10 @@ theorem exists_selected_model_one_end_parameter_riemannian (hE : Module.finrank 
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
       (∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-        R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox N C
+        R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox N C
           (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n₀ o δ)) →
       ∀ {δ : ℝ}, δ < δℓ →
-      Nonempty (@KleinerLottApprox M C (m.rescale ri⁻¹ (inv_pos.mpr hri)) _ i o δ) →
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox M C (m.rescale ri⁻¹ (inv_pos.mpr hri)) _ i o δ) →
       ∀ K : Set N, IsCompact K → ∀ a b : N,
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) →
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
@@ -218,7 +217,7 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
       (∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       letI := inducedMetricSpace g
       ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δσ →
+      ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δσ →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ (lam : ℝ) (hlam : 0 < lam), Λσ ≤ lam →
       (∀ y ∈ riemannianBallOf (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) q σ⁻¹,
         SectionalBoundedBelowAt (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) y (-σ)) ∧
@@ -253,7 +252,7 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
       have h1 : dist y q < σ⁻¹ / lam := hy'
       change dist y p < 400
       linarith [dist_triangle y q p, dist_comm q p]
-    have h := DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_scaleMetric
+    have h := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_scaleMetric
       ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
       (lam ^ 2) (pow_pos hlam 2)
     rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h
@@ -264,4 +263,4 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
     rw [← inducedMetricSpace_ball g] at hy ⊢
     exact _root_.Metric.ball_subset_ball (by norm_num) hy
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -12,8 +12,8 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Reindexing
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -23,30 +23,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem covGradModelEquiv_apply (r s : ℕ)
     (Φ : E →L[ℝ] TensorRSModel r s ℝ E) (D : Tensor0SModel r ℝ E)
     (v : Fin (s + 1) → E) :
-    covGradModelEquiv (E := E) r s Φ D v = Φ (v 0) D (Matrix.vecTail v) := by
+    CovariantSlot.covGradModelEquiv (E := E) r s Φ D v = Φ (v 0) D (Matrix.vecTail v) := by
   rfl
 
 theorem covGradModelEquiv_symm_apply (r s : ℕ)
     (T : TensorRSModel r (s + 1) ℝ E) (w : E) (D : Tensor0SModel r ℝ E)
     (v : Fin s → E) :
-    (covGradModelEquiv (E := E) r s).symm T w D v = T D (Fin.cons w v) := by
+    (CovariantSlot.covGradModelEquiv (E := E) r s).symm T w D v = T D (Fin.cons w v) := by
   rfl
 
 theorem covGradBundleEquiv_apply (r s : ℕ) (x : M)
     (Φ : TangentSpace I x →L[ℝ] TensorRSSpace r s I x) :
-    covGradBundleEquiv (I := I) (M := M) r s x Φ =
+    CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ =
       TensorRSSpace.ofModel
-        (covGradModelEquiv (E := E) r s
+        (CovariantSlot.covGradModelEquiv (E := E) r s
           (((tensorRSSpaceContinuousLinearEquiv (I := I) r s x : _ →L[ℝ] _).comp
             Φ : TangentSpace I x →L[ℝ] TensorRSModel r s ℝ E))) :=
   rfl
 
 theorem covGradBundleEquiv_symm_apply (r s : ℕ) (x : M)
     (T : TensorRSSpace r (s + 1) I x) :
-    (covGradBundleEquiv (I := I) (M := M) r s x).symm T =
+    (CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).symm T =
       ((tensorRSSpaceContinuousLinearEquiv (I := I) r s x).symm
           : TensorRSModel r s ℝ E →L[ℝ] TensorRSSpace r s I x).comp
-        ((covGradModelEquiv (E := E) r s).symm
+        ((CovariantSlot.covGradModelEquiv (E := E) r s).symm
           (TensorRSSpace.toModel T)) :=
   rfl
 
@@ -55,7 +55,7 @@ theorem covGradBundleEquiv_apply_toModel (r s : ℕ) (x : M)
     (D : Tensor0SSpace r I x) (v : Fin (s + 1) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) r s x Φ) D) v =
+          CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ) D) v =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
           Φ ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))) D)
@@ -68,7 +68,7 @@ theorem covGradBundleEquiv_apply_eval (r s : ℕ) (x : M)
     (D : Tensor0SSpace r I x) (v : Fin (s + 1) → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) r s x Φ) D) v =
+          CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ) D) v =
       Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ (v 0)) D)
         (Matrix.vecTail v) := by
@@ -80,7 +80,7 @@ theorem covGradBundleEquiv_symm_apply_eval (r s : ℕ) (x : M)
     (D : Tensor0SSpace r I x) (v : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          ((covGradBundleEquiv (I := I) (M := M) r s x).symm T) w) D) v =
+          ((CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).symm T) w) D) v =
       Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from T) D)
         (Fin.cons w v) := by
@@ -113,7 +113,7 @@ private theorem covGradBundle_baseSet_eq (r s : ℕ) (α : M) :
     (trivializationAt E (TangentSpace I) α).baseSet
   rw [tensorRSBundle_baseSet_eq (I := I) r s α, Set.inter_self]
 
-open DifferentialGeometry.TensorMultilinear in
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle in
 private theorem tensor0S_trivFibre_apply (n : ℕ) (α : M) {b : M}
     (hb : b ∈ (trivializationAt (Tensor0SModel n ℝ E)
       (fun x : M => Tensor0SSpace n I x) α).baseSet)
@@ -137,14 +137,14 @@ private theorem tensor0S_trivFibre_apply (n : ℕ) (α : M) {b : M}
   conv_lhs => rw [hX]
   exact hkey
 
-open DifferentialGeometry.TensorMultilinear in
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle in
 theorem covGradBundleEquiv_trivializationAt_eq (r s : ℕ) (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b) :
     (trivializationAt (TensorRSModel r (s + 1) ℝ E)
         (fun y : M => TensorRSSpace r (s + 1) I y) α
-        ⟨b, covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 =
-      covGradModelEquiv (E := E) r s
+        ⟨b, CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 =
+      CovariantSlot.covGradModelEquiv (E := E) r s
         ((trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
           (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) α
           ⟨b, Φ⟩).2) := by
@@ -167,11 +167,11 @@ theorem covGradBundleEquiv_trivializationAt_eq (r s : ℕ) (α : M) {b : M}
   have hLHS_fibre :
       (trivializationAt (TensorRSModel r (s + 1) ℝ E)
         (fun y : M => TensorRSSpace r (s + 1) I y) α
-        ⟨b, covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 =
+        ⟨b, CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 =
       ((trivializationAt (Tensor0SModel (s + 1) ℝ E)
           (fun x : M => Tensor0SSpace (s + 1) I x) α).continuousLinearMapAt ℝ b).comp
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace (s + 1) I b from
-            covGradBundleEquiv (I := I) (M := M) r s b Φ).comp
+            CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b Φ).comp
           ((trivializationAt (Tensor0SModel r ℝ E)
             (fun x : M => Tensor0SSpace r I x) α).symmL ℝ b)) := rfl
   have hG_fibre :
@@ -221,7 +221,7 @@ theorem covGradBundleEquiv_trivializationAt_eq (r s : ℕ) (α : M) {b : M}
   have hLHS :
       (trivializationAt (TensorRSModel r (s + 1) ℝ E)
         (fun y : M => TensorRSSpace r (s + 1) I y) α
-        ⟨b, covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 D v =
+        ⟨b, CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b Φ⟩).2 D v =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
             Φ ((trivializationAt E (TangentSpace I) α).symmL ℝ b (v 0))) Dr)
@@ -233,12 +233,12 @@ theorem covGradBundleEquiv_trivializationAt_eq (r s : ℕ) (α : M) {b : M}
     change ((trivializationAt (Tensor0SModel (s + 1) ℝ E)
         (fun x : M => Tensor0SSpace (s + 1) I x) α).continuousLinearMapAt ℝ b)
           ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace (s + 1) I b from
-            covGradBundleEquiv (I := I) (M := M) r s b Φ) Dr) v = _
+            CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b Φ) Dr) v = _
     rw [hclmAt_s1, tensor0S_trivFibre_apply (I := I) (M := M) (s + 1) α hb_s1]
     rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) r s b Φ Dr]
     rw [(tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
   have hRHS :
-      covGradModelEquiv (E := E) r s
+      CovariantSlot.covGradModelEquiv (E := E) r s
         ((trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
           (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) α
           ⟨b, Φ⟩).2) D v =
@@ -270,13 +270,13 @@ theorem covGradBundleEquiv_symm_trivializationAt_eq (r s : ℕ) (α : M) {b : M}
     (T : TensorRSSpace r (s + 1) I b) :
     (trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
         (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) α
-        ⟨b, (covGradBundleEquiv (I := I) (M := M) r s b).symm T⟩).2 =
-      (covGradModelEquiv (E := E) r s).symm
+        ⟨b, (CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b).symm T⟩).2 =
+      (CovariantSlot.covGradModelEquiv (E := E) r s).symm
         ((trivializationAt (TensorRSModel r (s + 1) ℝ E)
           (fun y : M => TensorRSSpace r (s + 1) I y) α ⟨b, T⟩).2) := by
   have hforward := covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb
-    ((covGradBundleEquiv (I := I) (M := M) r s b).symm T)
-  rw [(covGradBundleEquiv (I := I) (M := M) r s b).apply_symm_apply T] at hforward
+    ((CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b).symm T)
+  rw [(CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s b).apply_symm_apply T] at hforward
   rw [hforward, ContinuousLinearEquiv.symm_apply_apply]
 
 end Trivialisation
@@ -288,7 +288,7 @@ theorem covGradBundleEquiv_contMDiff_totalSpace (r s : ℕ) :
       (I.prod 𝓘(ℝ, TensorRSModel r (s + 1) ℝ E)) ∞
       (fun p : TotalSpace (E →L[ℝ] TensorRSModel r s ℝ E)
           (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) =>
-        (⟨p.1, covGradBundleEquiv (I := I) (M := M) r s p.1 p.2⟩ :
+        (⟨p.1, CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s p.1 p.2⟩ :
           TotalSpace (TensorRSModel r (s + 1) ℝ E)
             (fun y : M => TensorRSSpace r (s + 1) I y))) := by
   intro p₀
@@ -303,7 +303,7 @@ theorem covGradBundleEquiv_contMDiff_totalSpace (r s : ℕ) :
           (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) p₀.proj p).2)
         p₀ :=
       (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
-    refine (((covGradModelEquiv (E := E) r s).toContinuousLinearMap.contMDiff.contMDiffAt).comp
+    refine (((CovariantSlot.covGradModelEquiv (E := E) r s).toContinuousLinearMap.contMDiff.contMDiffAt).comp
       p₀ h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [
       ((trivializationAt E (TangentSpace I) p₀.proj).open_baseSet.preimage
@@ -319,7 +319,7 @@ theorem covGradBundleEquiv_symm_contMDiff_totalSpace (r s : ℕ) :
       (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
       (fun p : TotalSpace (TensorRSModel r (s + 1) ℝ E)
           (fun y : M => TensorRSSpace r (s + 1) I y) =>
-        (⟨p.1, (covGradBundleEquiv (I := I) (M := M) r s p.1).symm p.2⟩ :
+        (⟨p.1, (CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s p.1).symm p.2⟩ :
           TotalSpace (E →L[ℝ] TensorRSModel r s ℝ E)
             (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y))) := by
   let : TopologicalSpace (TotalSpace (TensorRSModel r (s + 1) ℝ E)
@@ -337,7 +337,7 @@ theorem covGradBundleEquiv_symm_contMDiff_totalSpace (r s : ℕ) :
           (fun y : M => TensorRSSpace r (s + 1) I y) p₀.proj p).2)
         p₀ :=
       (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
-    refine (((covGradModelEquiv (E := E) r s).symm.toContinuousLinearMap.contMDiff.contMDiffAt).comp
+    refine (((CovariantSlot.covGradModelEquiv (E := E) r s).symm.toContinuousLinearMap.contMDiff.contMDiffAt).comp
       p₀ h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [
       ((trivializationAt E (TangentSpace I) p₀.proj).open_baseSet.preimage
@@ -360,7 +360,7 @@ noncomputable def covGradBundleSmoothEquiv (r s : ℕ) :=
       (fun y : M => TensorRSSpace r (s + 1) I y) :=
     tensorRSBundleFiber r (s + 1)
   (ContMDiffVectorBundleEquiv.ofFiberwiseLinearEquiv
-    (fun x => (covGradBundleEquiv (I := I) (M := M) r s x).toLinearEquiv)
+    (fun x => (CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).toLinearEquiv)
     (covGradBundleEquiv_contMDiff_totalSpace (I := I) (M := M) r s)
     (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r s) :
       ContMDiffVectorBundleEquiv ℝ I ∞
@@ -375,18 +375,18 @@ theorem covGradBundleSmoothEquiv_baseMap (r s : ℕ) :
 
 theorem covGradBundleSmoothEquiv_fiberLinearEquiv (r s : ℕ) (x : M) :
     (covGradBundleSmoothEquiv (I := I) (M := M) r s).fiberLinearEquiv x =
-      (covGradBundleEquiv (I := I) (M := M) r s x).toLinearEquiv :=
+      (CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).toLinearEquiv :=
   rfl
 
 theorem covGradBundleSmoothEquiv_toDiffeomorph_apply (r s : ℕ) (x : M)
     (Φ : TangentSpace I x →L[ℝ] TensorRSSpace r s I x) :
     (covGradBundleSmoothEquiv (I := I) (M := M) r s).toDiffeomorph ⟨x, Φ⟩ =
-      ⟨x, covGradBundleEquiv (I := I) (M := M) r s x Φ⟩ :=
+      ⟨x, CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ⟩ :=
   rfl
 
 end SmoothEquiv
 
-end Tensor0SBundle
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Reindexing
 end

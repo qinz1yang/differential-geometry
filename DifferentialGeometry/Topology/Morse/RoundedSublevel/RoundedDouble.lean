@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Morse.Defs
 
 public section
 
-namespace DifferentialGeometry.Topology.RoundedDouble
+namespace DifferentialGeometry.Topology.Morse.RoundedSublevel
 
 
 open scoped Manifold ContDiff
@@ -120,4 +120,4 @@ theorem regular_height_zero {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞
   obtain ⟨hx, ht⟩ := (isCriticalPointAt_height_iff I hg p).mp hcrit
   exact hreg p.1 (by simpa [ht] using hp) hx
 
-end DifferentialGeometry.Topology.RoundedDouble
+end DifferentialGeometry.Topology.Morse.RoundedSublevel

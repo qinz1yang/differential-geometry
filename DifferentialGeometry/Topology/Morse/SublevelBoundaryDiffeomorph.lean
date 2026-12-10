@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Morse.SublevelEuclidean
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped _root_.Manifold ContDiff
 
 noncomputable section
@@ -26,7 +26,7 @@ def manifoldSublevelBoundaryDiffeomorph (f : M → ℝ) (a : ℝ)
     letI := manifoldSublevelEuclidean_isManifold I f a hf hreg
     letI := manifoldLevelSetChartedSpace I f a hf hreg
     BoundaryManifold (modelWithCornersEuclideanHalfSpace (m + 1)) (SublevelSpace f a)
-      ≃ₘ⟮HasSmoothBoundary.boundaryModel (modelWithCornersEuclideanHalfSpace (m + 1)),
+      ≃ₘ⟮DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (modelWithCornersEuclideanHalfSpace (m + 1)),
         𝓘(ℝ, MorseModel m)⟯ LevelSetSpace f a := by
   letI := manifoldSublevelChartedSpace I f a hf hreg
   letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
@@ -36,7 +36,7 @@ def manifoldSublevelBoundaryDiffeomorph (f : M → ℝ) (a : ℝ)
   let e := manifoldSublevelEuclideanBoundaryHomeomorph I f a hf hreg
   refine { toEquiv := e.toEquiv, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · have hc := (contMDiff_manifoldSublevelEuclideanInclusion I f a hf hreg).comp
-      (boundaryInclusion_contMDiff (I := modelWithCornersEuclideanHalfSpace (m + 1))
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := modelWithCornersEuclideanHalfSpace (m + 1))
         (M := SublevelSpace f a))
     exact contMDiff_levelSet_factor I f a hf hreg
       (fun x : BoundaryManifold (modelWithCornersEuclideanHalfSpace (m + 1)) (SublevelSpace f a) =>
@@ -44,7 +44,7 @@ def manifoldSublevelBoundaryDiffeomorph (f : M → ℝ) (a : ℝ)
       (fun x => (manifoldSublevelEuclidean_isBoundaryPoint_iff I f a hf hreg x.1).mp x.2)
   · have hc := contMDiff_levelSetSublevelInclusion (I := I) f a hf hreg
     have hce := (manifoldSublevelEuclideanDiffeomorph I f a hf hreg).contMDiff.comp hc
-    exact contMDiff_boundaryCorestrict
+    exact DifferentialGeometry.Geometry.Boundary.contMDiff_boundaryCorestrict
       (fun x : LevelSetSpace f a => (⟨x.1, le_of_eq x.2⟩ : SublevelSpace f a)) hce
       (fun x => (manifoldSublevelEuclidean_isBoundaryPoint_iff I f a hf hreg _).mpr x.2)
 

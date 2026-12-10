@@ -9,9 +9,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -21,10 +21,10 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem contMDiffOn_loopFamilyReading {a b : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (Icc a b ×ˢ univ) := by
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Icc a b ×ˢ univ) := by
   have hswap : ContDiff ℝ ∞ (fun p : ℝ × ℝ => (p.2, p.1)) := contDiff_snd.prodMk contDiff_fst
   have hG : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun q : ℝ × ℝ => γ q.2 (q.1 : Surgery.Topology.Circle)) (univ ×ˢ Icc a b) := hγ
+      (fun q : ℝ × ℝ => γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b) := hγ
   have hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (fun p : ℝ × ℝ => (p.2, p.1)) (Icc a b ×ˢ univ) :=
     (contMDiffOn_univ.mpr hswap.contMDiff).mono (subset_univ _)
@@ -34,14 +34,14 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem exists_ball_mem_chartAt {a b t₀ x₀ : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) (ht₀ : t₀ ∈ Icc a b) :
     ∃ ε > 0, ∀ p : ℝ × ℝ, p ∈ Icc a b ×ˢ (univ : Set ℝ) → dist p (t₀, x₀) < ε →
-      γ p.1 (p.2 : Surgery.Topology.Circle)
-        ∈ (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source := by
-  have hpre : (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) ⁻¹'
-      (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source
+      γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+        ∈ (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source := by
+  have hpre : (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ⁻¹'
+      (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source
       ∈ 𝓝[Icc a b ×ˢ (univ : Set ℝ)] (t₀, x₀) :=
     ((contMDiffOn_loopFamilyReading hγ).continuousOn.continuousWithinAt
         ⟨ht₀, trivial⟩).preimage_mem_nhdsWithin
-      ((chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).open_source.mem_nhds
+      ((chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).open_source.mem_nhds
         (mem_chart_source H _))
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp hpre
   exact ⟨ε, hε, fun p hp hd => hball ⟨by rwa [Metric.mem_ball], hp⟩⟩
@@ -51,20 +51,20 @@ private theorem chartReading_of_mem_Ioo {a b t₀ x₀ : ℝ}
     {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) (ht₀ : t₀ ∈ Ioo a b) :
     LoopFamilyVelocityExtensionChartReading (I := I) γ a b t₀ x₀ := by
-  set α : M := γ t₀ (x₀ : Surgery.Topology.Circle)
+  set α : M := γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   have hF : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (Icc a b ×ˢ univ) :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Icc a b ×ˢ univ) :=
     contMDiffOn_loopFamilyReading hγ
   have hInt : (t₀, x₀) ∈ interior (Icc a b ×ˢ (univ : Set ℝ)) := by
     rw [interior_prod_eq, interior_Icc]
     exact ⟨ht₀, by simp⟩
   have hAt := hF.contMDiffAt (mem_interior_iff_mem_nhds.mp hInt)
-  have hpre : (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) ⁻¹'
+  have hpre : (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ⁻¹'
       (chartAt H α).source ∈ 𝓝 (t₀, x₀) :=
     hAt.continuousAt.preimage_mem_nhds
       ((chartAt H α).open_source.mem_nhds (mem_chart_source H α))
   obtain ⟨W, hWsub, hWopen, hWmem⟩ := mem_nhds_iff.mp hpre
-  refine ⟨fun t x => extChartAt I α (γ t (x : Surgery.Topology.Circle)),
+  refine ⟨fun t x => extChartAt I α (γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)),
     W ∩ (Ioo a b ×ˢ univ), ?_, ?_, ?_, ?_⟩
   · exact hWopen.inter (isOpen_Ioo.prod isOpen_univ)
   · exact ⟨hWmem, ht₀, trivial⟩
@@ -76,9 +76,9 @@ private theorem chartReading_of_mem_Ioo {a b t₀ x₀ : ℝ}
 private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) (hab : a < b) :
     LoopFamilyVelocityExtensionChartReading (I := I) γ a b a x₀ := by
-  set α : M := γ a (x₀ : Surgery.Topology.Circle)
+  set α : M := γ a (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   have hF : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (Icc a b ×ˢ univ) :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Icc a b ×ˢ univ) :=
     contMDiffOn_loopFamilyReading hγ
   obtain ⟨ε, hε, hbox⟩ := exists_ball_mem_chartAt (I := I) hγ ⟨le_rfl, hab.le⟩
   set ρ : ℝ := ε / 2
@@ -96,7 +96,7 @@ private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → Cont
     rw [hKeq, interior_Icc]
     exact ⟨by linarith, by linarith⟩
   have hsrcK : ∀ t ∈ Icc a (a + T), ∀ x ∈ K,
-      γ t (x : Surgery.Topology.Circle) ∈ (chartAt H α).source := by
+      γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ (chartAt H α).source := by
     intro t ht x hx
     refine hbox (t, x) ⟨⟨ht.1, by linarith [ht.2, hTb]⟩, trivial⟩ ?_
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_lt_iff]
@@ -107,7 +107,7 @@ private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → Cont
     · rw [abs_lt]
       constructor <;> linarith [hx.1, hx.2, hρeq]
   have hR : ContDiffOn ℝ ∞
-      (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : Surgery.Topology.Circle)))
+      (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (Icc a (a + T) ×ˢ K) :=
     DifferentialGeometry.Geometry.contDiffOn_chartReading_of_contMDiffOn (I := I)
       (hF.mono fun p hp => ⟨⟨hp.1.1, by linarith [hp.1.2, hTb]⟩, trivial⟩)
@@ -115,12 +115,12 @@ private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → Cont
   have hsh : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (a + p.1, p.2)) (Icc 0 T ×ˢ K) :=
     ((contDiff_const.add contDiff_fst).prodMk contDiff_snd).contDiffOn
   have hg : ContDiffOn ℝ ∞
-      (fun p : ℝ × ℝ => extChartAt I α (γ (a + p.1) (p.2 : Surgery.Topology.Circle)))
+      (fun p : ℝ × ℝ => extChartAt I α (γ (a + p.1) (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (Icc 0 T ×ˢ K) :=
     hR.comp hsh fun p hp => ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩, hp.2⟩
   obtain ⟨gext, V, hVmem, hgsm, hgeq⟩ :=
     DifferentialGeometry.Analysis.borel_interval_extend_param
-      (g := fun (s : ℝ) (x : ℝ) => extChartAt I α (γ (a + s) (x : Surgery.Topology.Circle)))
+      (g := fun (s : ℝ) (x : ℝ) => extChartAt I α (γ (a + s) (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       T hT K x₀ hx₀K hg
   set V₀ : Set ℝ := interior (V ∩ K)
   have hV₀eq : V₀ = interior (V ∩ K) := rfl
@@ -149,9 +149,9 @@ private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → Cont
 private theorem chartReading_of_rightEndpoint {a b x₀ : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) (hab : a < b) :
     LoopFamilyVelocityExtensionChartReading (I := I) γ a b b x₀ := by
-  set α : M := γ b (x₀ : Surgery.Topology.Circle)
+  set α : M := γ b (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   have hF : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (Icc a b ×ˢ univ) :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Icc a b ×ˢ univ) :=
     contMDiffOn_loopFamilyReading hγ
   obtain ⟨ε, hε, hbox⟩ := exists_ball_mem_chartAt (I := I) hγ ⟨hab.le, le_rfl⟩
   set ρ : ℝ := ε / 2
@@ -169,7 +169,7 @@ private theorem chartReading_of_rightEndpoint {a b x₀ : ℝ} {γ : ℝ → Con
     rw [hKeq, interior_Icc]
     exact ⟨by linarith, by linarith⟩
   have hsrcK : ∀ t ∈ Icc (b - T) b, ∀ x ∈ K,
-      γ t (x : Surgery.Topology.Circle) ∈ (chartAt H α).source := by
+      γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ (chartAt H α).source := by
     intro t ht x hx
     refine hbox (t, x) ⟨⟨by linarith [ht.1, hTa], ht.2⟩, trivial⟩ ?_
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_lt_iff]
@@ -180,7 +180,7 @@ private theorem chartReading_of_rightEndpoint {a b x₀ : ℝ} {γ : ℝ → Con
     · rw [abs_lt]
       constructor <;> linarith [hx.1, hx.2, hρeq]
   have hR : ContDiffOn ℝ ∞
-      (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : Surgery.Topology.Circle)))
+      (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (Icc (b - T) b ×ˢ K) :=
     DifferentialGeometry.Geometry.contDiffOn_chartReading_of_contMDiffOn (I := I)
       (hF.mono fun p hp => ⟨⟨by linarith [hp.1.1, hTa], hp.1.2⟩, trivial⟩)
@@ -188,12 +188,12 @@ private theorem chartReading_of_rightEndpoint {a b x₀ : ℝ} {γ : ℝ → Con
   have hsh : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (b - p.1, p.2)) (Icc 0 T ×ˢ K) :=
     ((contDiff_const.sub contDiff_fst).prodMk contDiff_snd).contDiffOn
   have hg : ContDiffOn ℝ ∞
-      (fun p : ℝ × ℝ => extChartAt I α (γ (b - p.1) (p.2 : Surgery.Topology.Circle)))
+      (fun p : ℝ × ℝ => extChartAt I α (γ (b - p.1) (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (Icc 0 T ×ˢ K) :=
     hR.comp hsh fun p hp => ⟨⟨by linarith [hp.1.2], by linarith [hp.1.1]⟩, hp.2⟩
   obtain ⟨gext, V, hVmem, hgsm, hgeq⟩ :=
     DifferentialGeometry.Analysis.borel_interval_extend_param
-      (g := fun (s : ℝ) (x : ℝ) => extChartAt I α (γ (b - s) (x : Surgery.Topology.Circle)))
+      (g := fun (s : ℝ) (x : ℝ) => extChartAt I α (γ (b - s) (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       T hT K x₀ hx₀K hg
   set V₀ : Set ℝ := interior (V ∩ K)
   have hV₀eq : V₀ = interior (V ∩ K) := rfl
@@ -223,22 +223,22 @@ omit [FiniteDimensional ℝ E] in
 private theorem chartReading_of_eq {a x₀ : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a a)) :
     LoopFamilyVelocityExtensionChartReading (I := I) γ a a a x₀ := by
-  set α : M := γ a (x₀ : Surgery.Topology.Circle)
-  have hslice : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => γ a (x : Surgery.Topology.Circle)) :=
+  set α : M := γ a (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+  have hslice : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => γ a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     CurveMap.smooth_slice (curveOfLoopFamily γ) (I := I) hγ (t := a) ⟨le_rfl, le_rfl⟩
-  have hpre : (fun x : ℝ => γ a (x : Surgery.Topology.Circle)) ⁻¹'
+  have hpre : (fun x : ℝ => γ a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ⁻¹'
       (chartAt H α).source ∈ 𝓝 x₀ :=
     hslice.continuous.continuousAt.preimage_mem_nhds
       ((chartAt H α).open_source.mem_nhds (mem_chart_source H α))
   obtain ⟨V, hVsub, hVopen, hx₀V⟩ := mem_nhds_iff.mp hpre
-  have hR : ContDiffOn ℝ ∞ (fun x : ℝ => extChartAt I α (γ a (x : Surgery.Topology.Circle)))
+  have hR : ContDiffOn ℝ ∞ (fun x : ℝ => extChartAt I α (γ a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       V := by
     rw [← contMDiffOn_iff_contDiffOn]
     intro x hx
     refine (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-      (γ a (x : Surgery.Topology.Circle)) (hVsub hx)).comp x ?_ fun y hy => hVsub hy
+      (γ a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (hVsub hx)).comp x ?_ fun y hy => hVsub hy
     exact hslice.contMDiffAt.contMDiffWithinAt.mono (subset_univ V)
-  refine ⟨fun _ x => extChartAt I α (γ a (x : Surgery.Topology.Circle)),
+  refine ⟨fun _ x => extChartAt I α (γ a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)),
     univ ×ˢ V, ?_, ?_, ?_, ?_⟩
   · exact isOpen_univ.prod hVopen
   · exact ⟨trivial, hx₀V⟩
@@ -296,4 +296,4 @@ theorem loopFamilyVelocityExtension_exists (a b : ℝ) :
     CurveShortening.HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b :=
   fun _ hγ hi hemb => loopFamilyVelocityExtension_of_smoothOn (I := I) hγ hi hemb
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

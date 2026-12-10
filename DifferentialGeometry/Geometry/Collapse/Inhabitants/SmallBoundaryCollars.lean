@@ -49,7 +49,7 @@ noncomputable section
 
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -78,9 +78,9 @@ private theorem smallBoundary_scale (D V R w : ℝ) (hD : 0 ≤ D) (hV : 0 ≤ V
 private theorem smallBoundary_curvature_floor (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {C : ℝ} (hC : 0 < C)
     (hsec : ∀ q ∈ W.model.interior W.Carrier,
-      Geometry.Riemannian.SectionalBoundedBelowAt g q (-C)) :
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt g q (-C)) :
     ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
-      ENNReal.ofReal (1 / (C + 1)) ≤ curvatureRadius g p := by
+      ENNReal.ofReal (1 / (C + 1)) ≤ Curvature.CurvatureRadius.curvatureRadius g p := by
   let R := 1 / (C + 1)
   have hR : 0 < R := by dsimp [R]; positivity
   have hR1 : R ≤ 1 := by
@@ -98,16 +98,16 @@ private theorem smallBoundary_curvature_floor (W : CompactCarrier.{u})
     rw [← one_div]
     exact (le_div_iff₀ (pow_pos hR 2)).2 hCRR
   intro p hp
-  refine ofReal_le_curvatureRadius g hR ?_
+  refine Curvature.CurvatureRadius.ofReal_le_curvatureRadius g hR ?_
   intro q hq
   have hb : ENNReal.ofReal R ≤ distanceToBoundary W g p :=
     (ENNReal.ofReal_le_ofReal (hR1.trans (by norm_num [boundaryBufferDistance]))).trans hp.le
   exact (hsec q (riemannianBallOf_subset_interior W g hb hq)).mono (neg_le_neg hCI)
 
 private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
       (doubleCuspMetric.{u} a ha) =
-      ENNReal.ofReal (a ^ 2) • Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3)
+      ENNReal.ofReal (a ^ 2) • Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3)
         (productSet.{u} 2) (doubleCuspMetric.{u} 1 zero_lt_one) := by
   let w : ℝ → ℝ := fun r => Real.exp (doubleCuspLogProfile r)
   have hw : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ w :=
@@ -122,7 +122,7 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
     rw [doubleCuspRealMetric, SmoothRiemannianMetric.warpedProduct_inner]
     simp only [doubleCuspWarp, one_mul]
     rfl
-  have h := Integral.Measure.volume_warped_fiber_scale_pullback
+  have h := DifferentialGeometry.Geometry.Metric.WarpedProduct.volume_warped_fiber_scale_pullback
     (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Topology.Torus)
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
@@ -130,7 +130,7 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
     Hyperbolic.standardCuspTorusMetric w hw hp
     doubleCuspCoordinate.{u} doubleCuspCoordinate_smooth.{u}
     doubleCuspCoordinate_immersion.{u} a ha
-  change Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
     ((doubleCuspRealMetric a ha).pullback doubleCuspCoordinate.{u}
       doubleCuspCoordinate_smooth.{u} doubleCuspCoordinate_immersion.{u}) = _ at h
   rw [he] at h
@@ -138,12 +138,12 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
 
 private theorem smallBoundary_volume_bound :
     ∃ V : ℝ, 0 < V ∧ ∀ (a : ℝ) (ha : 0 < a),
-      Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
         (doubleCuspMetric.{u} a ha) univ ≤ ENNReal.ofReal (a ^ 2 * V) := by
-  let μ := Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
     (doubleCuspMetric.{u} 1 zero_lt_one)
   let smallBoundaryFinite : IsFiniteMeasure μ :=
-    Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   refine ⟨(μ univ).toReal + 1, by positivity, fun a ha => ?_⟩
   rw [smallBoundary_volume a ha, smul_apply, smul_eq_mul]
   change ENNReal.ofReal (a ^ 2) * μ univ ≤ _
@@ -168,7 +168,7 @@ theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
   let g := doubleCuspMetric.{u} a ha
   have hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance <
       distanceToBoundary annulusCircleCarrier.{u} g p →
-      ENNReal.ofReal R ≤ curvatureRadius g p :=
+      ENNReal.ofReal R ≤ Curvature.CurvatureRadius.curvatureRadius g p :=
     smallBoundary_curvature_floor annulusCircleCarrier.{u} g hC
       (fun p hp => doubleCuspMetric_sectional_interior a ha C (hsec a ha) p hp)
   have hvolume : boundaryVolumeCollapsed annulusCircleCarrier.{u} g w₀ :=

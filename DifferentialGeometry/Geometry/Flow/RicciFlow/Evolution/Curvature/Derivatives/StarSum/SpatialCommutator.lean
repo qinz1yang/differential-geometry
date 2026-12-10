@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -18,8 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
@@ -43,17 +42,17 @@ private theorem cotangentSharp_ortho_expand
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    cotangentSharp (I := I) g x β =
+    (β : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x β =
       ∑ e : Idx, (β (fun _ : Fin 1 => basis e)) • basis e := by
   classical
   have hinv := metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
-  rw [cotangentSharp_eq_sum_inv (I := I) g x basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_eq_sum_inv (I := I) g x basis
     (identityInvMetric (Idx := Idx)) hinv β]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
   rw [Finset.sum_eq_single i]
-  · rw [identityInvMetric_apply_self, one_mul, cotangentToDual_apply]
+  · rw [identityInvMetric_apply_self, one_mul, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
   · intro j _ hj
     rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne (fun h => hj h.symm), zero_mul]
   · intro h
@@ -64,7 +63,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
 omit [IsManifold I 1 M] in
 private theorem tensor_zero_five_vec_five_sum_last_idx
     {Idx : Type*} [Fintype Idx] {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
     (A B C D : TangentSpace I x)
     (coef : Idx → Real) (vecs : Idx → TangentSpace I x) :
     T (vec5 (I := I) A B C D (∑ e : Idx, coef e • vecs e)) =
@@ -96,7 +95,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
 omit [IsManifold I 1 M] in
 private theorem tensor04_vec4_sum_last_idx
     {Idx : Type*} [Fintype Idx] {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
     (A B C : TangentSpace I x)
     (coef : Idx → Real) (vecs : Idx → TangentSpace I x) :
     T (vec4 (I := I) A B C (∑ e : Idx, coef e • vecs e)) =
@@ -128,9 +127,9 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem slotdiffBasisEq
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (k : ℕ) {x : M}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -138,57 +137,57 @@ private theorem slotdiffBasisEq
       (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Idx) (m : Fin (4 + k) → Idx) :
-    nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+    DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
         (Fin.cons (basis a)
           (metricTraceInput (I := I) (basis b) (basis c)
             (fun i : Fin (4 + k) => basis (m i)))) -
-      nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
         (Fin.cons (basis a)
           (metricTraceInput (I := I) (basis c) (basis b)
             (fun i : Fin (4 + k) => basis (m i)))) =
       -∑ q : Fin (4 + k),
         ((∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 1 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
               (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) k x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))) +
           (∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 0 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
               (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
               (Fin.cons (basis a)
                 (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))))) := by
   classical
-  obtain ⟨Xa, hXa, hXacov⟩ := TensorLieDeriv.exists_cov_zero_at_apply (I := I)
+  obtain ⟨Xa, hXa, hXacov⟩ := TensorNabla.exists_cov_zero_at_apply (I := I)
     (S.connection (t : Real)) x (basis a)
-  obtain ⟨Vb, hVb, hVbcov⟩ := TensorLieDeriv.exists_cov_zero_at_apply (I := I)
+  obtain ⟨Vb, hVb, hVbcov⟩ := TensorNabla.exists_cov_zero_at_apply (I := I)
     (S.connection (t : Real)) x (basis b)
-  obtain ⟨Vc, hVc, hVccov⟩ := TensorLieDeriv.exists_cov_zero_at_apply (I := I)
+  obtain ⟨Vc, hVc, hVccov⟩ := TensorNabla.exists_cov_zero_at_apply (I := I)
     (S.connection (t : Real)) x (basis c)
   choose Vm hVm hVmcov using fun i : Fin (4 + k) =>
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I)
+    TensorNabla.exists_cov_zero_at_apply (I := I)
       (S.connection (t : Real)) x (basis (m i))
   have hraw := nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04 (I := I) S t k x Xa Vb Vc Vm
     (hVbcov Xa) (hVccov Xa) (fun i => hVmcov i Xa)
   have hq : ∀ q : Fin (4 + k),
       nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (Xa x) (Vb x) (Vc x) (Vm q x)
-            (cotangentSharp (I := I) (S.metric (t : Real)) x
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
               (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x))) +
         S.rm04 (t : Real) x
           (vec4 (I := I) (Vb x) (Vc x) (Vm q x)
-            (cotangentSharp (I := I) (S.metric (t : Real)) x
-              (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
+              (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                 (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x) (Xa x)))) =
         (∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 1 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
               (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) k x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))) +
           (∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 0 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
               (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
               (Fin.cons (basis a)
                 (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e)))) := by
     intro q
@@ -197,12 +196,12 @@ private theorem slotdiffBasisEq
     have hA :
         nablaRm04Field (I := I) S (t : Real) x
             (vec5 (I := I) (Xa x) (Vb x) (Vc x) (Vm q x)
-              (cotangentSharp (I := I) (S.metric (t : Real)) x
+              (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
                 (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x))) =
           ∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 1 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
               (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) k x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e)) := by
       rw [hsharpA, tensor_zero_five_vec_five_sum_last_idx]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -218,29 +217,29 @@ private theorem slotdiffBasisEq
         · simp [Function.update, hp, hVm p]
       rw [hslot]
       change
-        nablaKRm04Field (I := I) S (t : Real) k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
             (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e)) *
-          nablaKRm04Field (I := I) S (t : Real) 1 x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
             (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) =
-        nablaKRm04Field (I := I) S (t : Real) 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
             (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) *
-          nablaKRm04Field (I := I) S (t : Real) k x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
             (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))
       ring
     have hsharpB := cotangentSharp_ortho_expand (I := I) (S.metric (t : Real))
       basis horth
-      (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+      (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
         (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x) (Xa x))
     have hB :
         S.rm04 (t : Real) x
             (vec4 (I := I) (Vb x) (Vc x) (Vm q x)
-              (cotangentSharp (I := I) (S.metric (t : Real)) x
-                (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+              (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
+                (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                   (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x) (Xa x)))) =
           ∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 0 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
               (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
               (Fin.cons (basis a)
                 (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))) := by
       rw [hsharpB, tensor04_vec4_sum_last_idx]
@@ -264,48 +263,48 @@ private theorem slotdiffBasisEq
         · simp [Function.update, hp, hVm p]
       rw [hslot]
       change
-        nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
             (Fin.cons (basis a)
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))) *
-          nablaKRm04Field (I := I) S (t : Real) 0 x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
             (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) =
-        nablaKRm04Field (I := I) S (t : Real) 0 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
             (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) *
-          nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
             (Fin.cons (basis a)
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e)))
       ring
     rw [hA, hB]
   calc
-    nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+    DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
           (Fin.cons (basis a)
             (metricTraceInput (I := I) (basis b) (basis c)
               (fun i : Fin (4 + k) => basis (m i)))) -
-        nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
           (Fin.cons (basis a)
             (metricTraceInput (I := I) (basis c) (basis b)
               (fun i : Fin (4 + k) => basis (m i)))) =
         -∑ q : Fin (4 + k),
           (nablaRm04Field (I := I) S (t : Real) x
               (vec5 (I := I) (Xa x) (Vb x) (Vc x) (Vm q x)
-                (cotangentSharp (I := I) (S.metric (t : Real)) x
+                (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
                   (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x))) +
             S.rm04 (t : Real) x
               (vec4 (I := I) (Vb x) (Vc x) (Vm q x)
-                (cotangentSharp (I := I) (S.metric (t : Real)) x
-                  (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+                (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (S.metric (t : Real)) x
+                  (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                     (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x) (Xa x))))) := by
           simpa [hXa, hVb, hVc, hVm] using hraw
     _ = -∑ q : Fin (4 + k),
         ((∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 1 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
               (vec5 (I := I) (basis a) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) k x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
               (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))) +
           (∑ e : Idx,
-            nablaKRm04Field (I := I) S (t : Real) 0 x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
               (vec4 (I := I) (basis b) (basis c) (basis (m q)) (basis e)) *
-            nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
               (Fin.cons (basis a)
                 (Function.update (fun i : Fin (4 + k) => basis (m i)) q (basis e))))) := by
           congr 1
@@ -315,45 +314,45 @@ omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem curvactReduce
     [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j)
         = if i = j then (1 : Real) else 0)
     (I0 : Fin (4 + (k + 1)) → Idx) :
-    ∑ i : Idx, curvatureAction0SAt (I := I) (S.rm13 t)
-        (nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
+    ∑ i : Idx, RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (S.rm13 t)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
         (Fin.cons (basis i) (fun p : Fin (4 + k) => basis (I0 p.succ)))
       = -∑ q : Fin (4 + (k + 1)), ∑ p : Idx, ∑ i : Idx,
-          nablaKRm04Field (I := I) S t (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
               (Function.update
                 (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                   (fun l : Fin (4 + k) => basis (I0 l.succ))) q (basis p))
-            * nablaKRm04Field (I := I) S t 0 x
+            * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
               (vec4 (I := I) (basis i) (basis (I0 0))
                 (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                   (fun l : Fin (4 + k) => basis (I0 l.succ)) q) (basis p)) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) (M := M) (S.metric t) x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (S.metric t) x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) (S.metric t) basis horth
   have hcompi : ∀ i : Idx,
-      curvatureAction0SAt (I := I) (S.rm13 t)
-          (nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
+      RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (S.rm13 t)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
           (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))
         = -∑ q : Fin (4 + (k + 1)), ∑ p : Idx,
-            nablaKRm04Field (I := I) S t (k + 1) x
+            DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
                 (Function.update
                   (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ))) q (basis p))
-              * nablaKRm04Field (I := I) S t 0 x
+              * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
                 (vec4 (I := I) (basis i) (basis (I0 0))
                   (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                     (fun l : Fin (4 + k) => basis (I0 l.succ)) q) (basis p)) := by
     intro i
     rw [curvatureAction0SAt_eq_rm04 (I := I) (S.metric t) basis
       (identityInvMetric (Idx := Idx)) hinv (S.rm13 t) (S.rm04 t x)
-      (SolutionFamily.rm04LowersRm13At (I := I) S t x)
-      (nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04LowersRm13At (I := I) S t x)
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
       (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))]
     congr 1
     refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun p _ => ?_
@@ -375,8 +374,8 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem slotdiffReduce
     [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (k : ℕ) {x : M}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -385,11 +384,11 @@ private theorem slotdiffReduce
         if i = j then (1 : Real) else 0)
     (I0 : Fin (4 + (k + 1)) → Idx) :
     ∑ i : Idx,
-        (nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
             (metricTraceInput (I := I) (basis i) (basis i)
               (Fin.cons (basis (I0 0))
                 (fun l : Fin (4 + k) => basis (I0 l.succ)))) -
-          nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
             (metricTraceInput (I := I) (basis i) (basis (I0 0))
               (Fin.cons (basis i)
                 (fun l : Fin (4 + k) => basis (I0 l.succ))))) =
@@ -404,26 +403,26 @@ private theorem slotdiffReduce
         if i = j then (1 : Real) else 0 := by
     simpa using horth
   have hterm : ∀ i : Idx,
-      (nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
           (metricTraceInput (I := I) (basis i) (basis i)
             (Fin.cons (basis (I0 0))
               (fun l : Fin (4 + k) => basis (I0 l.succ)))) -
-        nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
           (metricTraceInput (I := I) (basis i) (basis (I0 0))
             (Fin.cons (basis i)
               (fun l : Fin (4 + k) => basis (I0 l.succ))))) =
         -∑ q : Fin (4 + k),
           ((∑ e : Idx,
-              nablaKRm04Field (I := I) S (t : Real) 1 x
+              DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 1 x
                 (vec5 (I := I) (basis i) (basis i) (basis (I0 0)) (basis (I0 q.succ))
                   (basis e)) *
-              nablaKRm04Field (I := I) S (t : Real) k x
+              DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x
                 (Function.update (fun l : Fin (4 + k) => basis (I0 l.succ)) q
                   (basis e))) +
             (∑ e : Idx,
-              nablaKRm04Field (I := I) S (t : Real) 0 x
+              DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 0 x
                 (vec4 (I := I) (basis i) (basis (I0 0)) (basis (I0 q.succ)) (basis e)) *
-              nablaKRm04Field (I := I) S (t : Real) (k + 1) x
+              DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x
                 (Fin.cons (basis i)
                   (Function.update (fun l : Fin (4 + k) => basis (I0 l.succ)) q
                     (basis e))))) := by
@@ -477,15 +476,15 @@ omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem curvRoute
     [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (I0 : Fin (4 + (k + 1)) → Idx) :
-    ∑ i : Idx, curvatureAction0SAt (I := I) (S.rm13 t)
-        (nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
+    ∑ i : Idx, RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (S.rm13 t)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
         (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))
       =
       -∑ q : Fin (4 + (k + 1)),
@@ -515,9 +514,9 @@ def commStarCost (n k : ℕ) : Real :=
   (n : Real) ^ 2 * (13 + 3 * k)
 
 def commStarField
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (k : ℕ) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (k : ℕ) :
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + (k + 1)) :=
   let TA :=
     (∑ q : Fin (4 + k),
@@ -537,8 +536,8 @@ def commStarField
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem commStarField_data
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] :
     StarSum2Cost (I := I) Idx S D (t : Real) (k + 1)
         (commStarField (I := I) S t k) (commStarCost (Fintype.card Idx) k) ∧
@@ -547,12 +546,12 @@ private theorem commStarField_data
             = if i = j then (1 : Real) else 0)
         (I0 : Fin (4 + (k + 1)) → Idx),
         metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
-            - totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
+            - TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 (4 + k) (S.connection (t : Real))
                 (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
-                  (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
-          = tensor0SComponent (I := I) (commStarField (I := I) S t k x)
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
+          = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) (commStarField (I := I) S t k x)
               (fun i => basis i) I0 := by
   classical
   let TA :=
@@ -576,12 +575,12 @@ private theorem commStarField_data
         if i = j then (1 : Real) else 0) →
       ∀ I0 : Fin (4 + (k + 1)) → Idx,
         metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
-            - totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
+            - TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 (4 + k) (S.connection (t : Real))
                 (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
-                  (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
-          = tensor0SComponent (I := I) (T x) (fun i => basis i) I0
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
+          = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) (T x) (fun i => basis i) I0
   refine ⟨?_, ?_⟩
   · have hTA : StarSum2Cost (I := I) Idx S D (t : Real) (k + 1) TA
         (∑ _q : Fin (4 + k), (Fintype.card Idx : Real) ^ 2) := by
@@ -637,7 +636,7 @@ private theorem commStarField_data
     ring
   · intro x basis horth I0
     let tail : Fin (4 + k) → TangentSpace I x := fun p => basis (I0 p.succ)
-    have hinvId : MetricInverseInBasis (I := I) (M := M)
+    have hinvId : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M)
         (S.metric (t : Real)) x basis (identityInvMetric (Idx := Idx)) :=
       metricInverseInBasis_identity_of_orthonormal (I := I) (S.metric (t : Real)) basis horth
     have hslots :
@@ -659,7 +658,7 @@ private theorem commStarField_data
       let Sset : Finset (Fin (4 + k)) := Finset.univ
       change (((∑ q ∈ Sset,
           starBaseField (I := I) S (t : Real) (k + 1) 1 k 0 (sigmaDiffA k q)) :
-          Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) (4 + (k + 1))) x) (fun p => basis (I0 p)) =
         ∑ q ∈ Sset,
           (starBaseField (I := I) S (t : Real) (k + 1) 1 k 0 (sigmaDiffA k q) x)
@@ -679,7 +678,7 @@ private theorem commStarField_data
       let Sset : Finset (Fin (4 + k)) := Finset.univ
       change (((∑ q ∈ Sset,
           starBaseField (I := I) S (t : Real) (k + 1) 0 (k + 1) 0 (sigmaDiffB k q)) :
-          Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) (4 + (k + 1))) x) (fun p => basis (I0 p)) =
         ∑ q ∈ Sset,
           (starBaseField (I := I) S (t : Real) (k + 1) 0 (k + 1) 0 (sigmaDiffB k q) x)
@@ -707,7 +706,7 @@ private theorem commStarField_data
           else
             starBaseField (I := I) S (t : Real) (k + 1) (k + 1) 0 0
               (sigmaCurvPos k q hq)) :
-          Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) (4 + (k + 1))) x) (fun p => basis (I0 p)) =
         ∑ q ∈ Sset,
           (if hq : q.val = 0 then
@@ -726,27 +725,27 @@ private theorem commStarField_data
           by_cases ha0 : a.val = 0 <;> simp [ha0]
     have hsplit :
         metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
-            - totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
+            - TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 (4 + k) (S.connection (t : Real))
                 (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
-                  (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))) x
                 (fun p => basis (I0 p))
           =
           ∑ i : Idx,
-            ((nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+            ((DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
                 (metricTraceInput (I := I) (basis i) (basis i)
                   (Fin.cons (basis (I0 0))
                     (fun l : Fin (4 + k) => basis (I0 l.succ)))) -
-              nablaKRm04Field (I := I) S (t : Real) (k + 3) x
+              DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x
                 (metricTraceInput (I := I) (basis i) (basis (I0 0))
                   (Fin.cons (basis i)
                     (fun l : Fin (4 + k) => basis (I0 l.succ))))) +
-              curvatureAction0SAt (I := I) (S.rm13 (t : Real))
-                (nablaKRm04Field (I := I) S (t : Real) (k + 1) x)
+              RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x)
                 (basis i) (basis (I0 0))
                 (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))) := by
-      have hraw := spatialComm_nablaKRm_split (I := I) S t k basis
+      have hraw := DifferentialGeometry.Geometry.Metric.Family.spatialComm_nablaKRm_split (I := I) S t k basis
         (identityInvMetric (Idx := Idx)) hinvId (basis (I0 0)) tail
       rw [sumDiag] at hraw
       simpa [tail, hslots, hslots'] using hraw
@@ -754,14 +753,14 @@ private theorem commStarField_data
     rw [Finset.sum_add_distrib]
     rw [slotdiffReduce (I := I) S t k basis horth I0]
     rw [curvRoute (I := I) S (t : Real) k basis horth I0]
-    simp [T, tensor0SComponent_apply, hTAp, hTBp, hTCp, Finset.sum_add_distrib]
+    simp [T, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent_apply, hTAp, hTBp, hTCp, Finset.sum_add_distrib]
     ring_nf
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem commStarField_cost
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (k : ℕ)
     {Idx : Type*} [Fintype Idx] :
     StarSum2Cost (I := I) Idx S D (t : Real) (k + 1)
       (commStarField (I := I) S t k) (commStarCost (Fintype.card Idx) k) := by
@@ -771,20 +770,20 @@ theorem commStarField_cost
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem commStarField_spec
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (k : ℕ)
     {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (x : M) (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, (S.metric (t : Real)).inner x (basis i) (basis j)
       = if i = j then (1 : Real) else 0)
     (I0 : Fin (4 + (k + 1)) → Idx) :
     metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
-          (nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
-        - totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
+        - TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (4 + k) (S.connection (t : Real))
             (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
-      = tensor0SComponent (I := I) (commStarField (I := I) S t k x)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
+      = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) (commStarField (I := I) S t k x)
           (fun i => basis i) I0 := by
   let : Fintype Idx := Fintype.ofFinite Idx
   exact (commStarField_data (I := I) S t k).2 x basis horth I0
@@ -792,27 +791,27 @@ theorem commStarField_spec
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem spatialCommStarSum
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] :
-    ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    ∃ T : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + (k + 1)),
       StarSum2Cost (I := I) Idx S D (t : Real) (k + 1) T
           (commStarCost (Fintype.card Idx) k) ∧
       ∀ (x : M) (basis : Module.Basis Idx Real (TangentSpace I x))
         (gInv : Idx → Idx → Real)
-        (_hinv : MetricInverseInBasis (I := I) (M := M)
+        (_hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M)
           (S.metric (t : Real)) x basis gInv)
         (_horth : ∀ i j : Idx, (S.metric (t : Real)).inner x (basis i) (basis j)
             = if i = j then (1 : Real) else 0)
         (I0 : Fin (4 + (k + 1)) → Idx),
         metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
-            - totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 3) x) (fun p => basis (I0 p))
+            - TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 (4 + k) (S.connection (t : Real))
                 (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
-                  (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
-          = tensor0SComponent (I := I) (T x) (fun i => basis i) I0 := by
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (fun p => basis (I0 p))
+          = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) (T x) (fun i => basis i) I0 := by
   refine ⟨commStarField (I := I) S t k,
     commStarField_cost (I := I) S t k, ?_⟩
   intro x basis _gInv _hinv horth I0

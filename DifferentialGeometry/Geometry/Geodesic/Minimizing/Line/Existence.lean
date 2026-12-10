@@ -12,15 +12,15 @@ noncomputable section
 
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section CompleteGeodesics
 
@@ -34,7 +34,7 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-local instance Existence.innerProductSpaceTangentSpace : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+local instance innerProductSpaceTangentSpace : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
   let hRb : RiemannianBundle (fun x : M ↦ TangentSpace I x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)
@@ -81,7 +81,7 @@ private theorem line_eval_continuous
   have hlaunch : Continuous (fun z : MetricUnitTangent g × ℝ ↦
       ((z.1.val, z.2) : TangentBundle I M × ℝ)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  have hexp := (intrinsicExp_smooth g hEnorm).continuous.comp
+  have hexp := (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp
     (line_scale_initial_continuous (I := I) (M := M) |>.comp hlaunch)
   apply hexp.congr
   intro z
@@ -107,7 +107,7 @@ private theorem line_eval_dist_le
     (hEnorm : IsMetricNorm (I := I) g) (u : MetricUnitTangent g)
     {s t : ℝ} (hst : s ≤ t) :
     dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) ≤ t - s := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm
     (MetricUnitTangent.base u) (MetricUnitTangent.vec u) hst
   rw [MetricUnitTangent.unit, Real.sqrt_one, one_mul] at h
   apply (ENNReal.ofReal_le_ofReal_iff (sub_nonneg.mpr hst)).mp
@@ -144,7 +144,7 @@ private theorem line_unit_initial_between
   have hfinite : riemannianEDist I p q ≠ (⊤ : ENNReal) := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q
-  obtain ⟨v, hv, hlength⟩ := minExp_of_ne_top g hEnorm p q hfinite
+  obtain ⟨v, hv, hlength⟩ := Exponential.minExp_of_ne_top g hEnorm p q hfinite
   have hlength' : Real.sqrt (g.inner p v v) = dist p q := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
       ENNReal.toReal_ofReal dist_nonneg] at hlength
@@ -227,12 +227,12 @@ private theorem line_centered_segment
   let w : MetricUnitTangent g :=
     ⟨(⟨lineEval g hEnorm v c,
        mfderiv 𝓘(ℝ, ℝ) I (lineEval g hEnorm v) c 1⟩ : TangentBundle I M),
-     (intrinsicGeodesic_speedSq_eq g hEnorm
+     (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm
        (MetricUnitTangent.base v) (MetricUnitTangent.vec v) c).trans
          (MetricUnitTangent.unit v)⟩
   have hwzero : f (MetricUnitTangent.base w) = 0 := hfc
   have hshift (s : ℝ) : lineEval g hEnorm w s = lineEval g hEnorm v (s + c) := by
-    exact congrFun (intrinsicGeodesic_continuation g hEnorm
+    exact congrFun (Exponential.intrinsicGeodesic_continuation g hEnorm
       (MetricUnitTangent.base v) (MetricUnitTangent.vec v) c).symm s
   have hleft : N < c := by
     by_contra hnot
@@ -351,6 +351,6 @@ theorem exists_minimizing_line_of_compact_level
 
 end CompleteGeodesics
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line
 
 end

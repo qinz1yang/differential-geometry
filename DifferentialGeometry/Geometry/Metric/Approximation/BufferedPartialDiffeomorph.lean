@@ -16,11 +16,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients pullbackMetricCoefficients_apply)
-open DifferentialGeometry.Geometry.MetricSmoothing (chartCoeff chartCoeff_pos contDiffOn_chartCoeff
-  injective_mfderiv_extChartAt_symm)
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing (chartCoeff)
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric (chartCoeff_pos contDiffOn_chartCoeff injective_mfderiv_extChartAt_symm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -144,7 +144,7 @@ theorem eventually_exists_partialDiffeomorph_ball
     (hdist : ∀ S ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball p S, ∀ y ∈ ball p S,
       |dist (f i x) (f i y) - dist x y| < ε)
     (hinjrad : ∀ S : ℝ, ∃ ι : ℝ, 0 < ι ∧ ∀ᶠ i in atTop, ∀ x ∈ ball (q i) S,
-      InjOn (fun v : TangentSpace I x => Riemannian.Exponential.expMap (g i) x v)
+      InjOn (fun v : TangentSpace I x => DifferentialGeometry.Geometry.Exponential.expMap (g i) x v)
         {v | Real.sqrt ((g i).inner x v v) < ι})
     (R : ℝ) :
     ∀ᶠ i in atTop, ∃ d : PartialDiffeomorph I I N (X i) m,
@@ -245,7 +245,7 @@ theorem eventually_exists_partialDiffeomorph_ball
     have hloop : (f i ∘ e.symm) (γ 0) = (f i ∘ e.symm) (γ 1) := by
       change f i (e.symm (γ 0)) = f i (e.symm (γ 1))
       rw [h0, h1, e.left_inv hxs, e.left_inv hys, hxy]
-    have hγ01 := Riemannian.Geodesic.eq_of_pullback_geodesic_loop (g i) (hmetric i) hUFo hFU hFinj
+    have hγ01 := Geodesic.Naturality.eq_of_pullback_geodesic_loop (g i) (hmetric i) hUFo hFU hFinj
       (γ := γ) (γ' := γ')
       (fun t ht => ⟨⟨(hγ t ht).1, (hγ t ht).2.1⟩, (hγ t ht).2.2.1, (hγ t ht).2.2.2.1⟩)
       hloop hι hspeed (hexpi _ hmid)

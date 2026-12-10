@@ -10,7 +10,7 @@ section
 open Set
 open scoped RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.InnerProductSpace
+namespace DifferentialGeometry.Analysis.Convex
 
 section
 
@@ -56,7 +56,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-theorem LinearIsometryEquiv.mapsTo_innerDual
+theorem mapsTo_innerDual
     (e : E ≃ₗᵢ[ℝ] F) {C : Set E} :
     MapsTo e (ProperCone.innerDual C) (ProperCone.innerDual (e '' C)) := by
   intro y hy
@@ -65,13 +65,13 @@ theorem LinearIsometryEquiv.mapsTo_innerDual
   rw [e.inner_map_map]
   with_unfolding_all exact hy hx
 
-theorem LinearIsometryEquiv.image_innerDual
+theorem image_innerDual
     (e : E ≃ₗᵢ[ℝ] F) (C : Set E) :
     e '' ProperCone.innerDual C = ProperCone.innerDual (e '' C) := by
   apply Set.Subset.antisymm
-  · exact (LinearIsometryEquiv.mapsTo_innerDual e).image_subset
+  · exact (Analysis.Convex.mapsTo_innerDual e).image_subset
   intro y hy
-  have hmap := LinearIsometryEquiv.mapsTo_innerDual e.symm hy
+  have hmap := Analysis.Convex.mapsTo_innerDual e.symm hy
   refine ⟨e.symm y, ?_, by simp⟩
   simpa using hmap
 
@@ -97,10 +97,10 @@ theorem ProperCone.innerDual_map_linearIsometryEquiv
       (C.map e.toContinuousLinearEquiv.toContinuousLinearMap : Set F) ↔
     y ∈ ((ProperCone.innerDual (C : Set E)).map
       e.toContinuousLinearEquiv.toContinuousLinearMap : Set F)
-  rw [hC, hdual, LinearIsometryEquiv.image_innerDual]
+  rw [hC, hdual, Analysis.Convex.image_innerDual]
   rfl
 
-end DifferentialGeometry.Analysis.InnerProductSpace
+end DifferentialGeometry.Analysis.Convex
 
 end
 
@@ -190,7 +190,7 @@ theorem ProperCone.IsDualElement.comp_symm
       (phi.comp e.symm.toContinuousLinearMap) := by
   intro y hy
   exact hphi (e.symm y)
-    ((DifferentialGeometry.Analysis.InnerProductSpace.ProperCone.mem_map_continuousLinearEquiv_iff
+    ((DifferentialGeometry.Analysis.Convex.ProperCone.mem_map_continuousLinearEquiv_iff
       C e y).mp hy)
 
 omit [ContinuousAdd E] [ContinuousConstSMul ℝ E] in
@@ -203,7 +203,7 @@ theorem ProperCone.dualZeroFace_map_continuousLinearEquiv
   apply ProperCone.ext
   intro y
   simp only [
-    DifferentialGeometry.Analysis.InnerProductSpace.ProperCone.mem_map_continuousLinearEquiv_iff,
+    DifferentialGeometry.Analysis.Convex.ProperCone.mem_map_continuousLinearEquiv_iff,
     ProperCone.mem_dualZeroFace, ContinuousLinearMap.comp_apply]
   rfl
 

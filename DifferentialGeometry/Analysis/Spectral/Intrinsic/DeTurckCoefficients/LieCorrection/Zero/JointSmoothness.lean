@@ -6,27 +6,19 @@ public import DifferentialGeometry.Geometry.Bundle.PullbackSection
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff Matrix
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,17 +27,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckVectorFieldCovariantDerivativeEndomorphism deTurckVectorFieldCovariantDerivativeEndomorphism_apply deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff deTurckVFCovDeriv connectionDifferenceOp_homSection_contMDiff metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_toModel metricConnectionDifferenceLoweredFib_contMDiff)
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-  (cometricDoubleTraceFib cometricDoubleTraceFib_toModel cometricDoubleTraceFib_contMDiff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckVectorFieldCovariantDerivativeEndomorphism deTurckVectorFieldCovariantDerivativeEndomorphism_apply deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff deTurckVFCovDeriv connectionDifferenceOp_homSection_contMDiff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_toModel metricConnectionDifferenceLoweredFib_contMDiff)
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace (cometricDoubleTraceFib)
+open DifferentialGeometry.Geometry.Metric.Contraction (cometricDoubleTraceFib_toModel cometricDoubleTraceFib_contMDiff)
 
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckVF_metricPerturbationPath_jointContMDiffOn metricConnectionDifferenceLowered_selfFam_aux metricConnectionDifferenceLowered_bgFam_jointContMDiffOn jointTensor0SProd_local deTurckVectorFieldCovariantDerivativeEndomorphism_metricPerturbationPath_jointContMDiffOn deTurckLieCoeffField deTurckLieCoeffField_metricPerturbationPath_jointSmooth linearizedRicciCovariantJetJointSmoothness)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (deTurckVF_metricPerturbationPath_jointContMDiffOn metricConnectionDifferenceLowered_selfFam_aux metricConnectionDifferenceLowered_bgFam_jointContMDiffOn jointTensor0SProd_local deTurckVectorFieldCovariantDerivativeEndomorphism_metricPerturbationPath_jointContMDiffOn deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckLieCoeffField)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition (linearizedRicciCovariantJetJointSmoothness)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (inverseMetricSharpField_metricPerturbationPath_jointContMDiffOn
   cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn)
-open DifferentialGeometry.Integral.L2 (SmoothCcTensor)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections (SmoothCcTensor)
 
 section LieCorrectionZeroJoint
 
@@ -89,33 +84,33 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private theorem lieCorrectionZero_toModel_g0Flat (g : SmoothRiemannianMetric I M) (x : M)
     (w t : TangentSpace I x) :
     Tensor0SSpace.toModel
-        (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I) g x w)
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
         (Fin.cons t (fun i => Fin.elim0 i)) = g.inner x w t := by
   have h1 : Tensor0SSpace.toModel
-      (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I) g x w)
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
       (Fin.cons t (fun i => Fin.elim0 i)) =
-      (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I) g x w)
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
         (fun _ : Fin 1 => t) := by
-    change (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I) g x w)
+    change (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
       (Fin.cons t (fun i => Fin.elim0 i)) = _
     congr 1
     funext j
     refine Fin.cases rfl (fun j => j.elim0) j
-  rw [h1, ← Tensor0SBundle.cotangentToDual_apply (I := I) (x := x) _ t]
-  exact DifferentialGeometry.Analysis.Sobolev.TensorHilbert.cotangentToDual_g0FlatCLM
+  rw [h1, ← DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply (I := I) (x := x) _ t]
+  exact DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM
     (I := I) g x w t
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (gP : SmoothRiemannianMetric I M)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
-        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((RicciFlow.DeTurck.deTurckVF (I := I)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1) (Z p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
@@ -124,7 +119,7 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
   have hW := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' gP
   have hι1 := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (X := fun p : M × ℝ => (RicciFlow.DeTurck.deTurckVF (I := I)
+    (X := fun p : M × ℝ => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1) hW
     (α := fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
@@ -136,8 +131,8 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
   have hι2 := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (X := fun p : M × ℝ => Z p.1) hZjoint
-    (α := fun p : M × ℝ => Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
-      ((RicciFlow.DeTurck.deTurckVF (I := I)
+    (α := fun p : M × ℝ => DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
+      ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1)
       (metricConnectionDifferenceLoweredFib (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
@@ -146,17 +141,17 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
     (inverseMetricSharpField_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ') hι2
   refine hsharp.congr (fun p hp => ?_)
   refine congrArg (fun t => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1 t) ?_
-  have hform : Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 p.1 (Z p.1)
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
-        ((RicciFlow.DeTurck.deTurckVF (I := I)
+  have hform : DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 p.1 (Z p.1)
+      (DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
+        ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1)
         (metricConnectionDifferenceLoweredFib (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)) =
-      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I)
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1
-        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((RicciFlow.DeTurck.deTurckVF (I := I)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1) (Z p.1)) := by
     apply Tensor0SSpace.toModel_injective
@@ -170,25 +165,25 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
       (metricConnectionDifferenceLoweredFib (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)
-      (Fin.cons ((RicciFlow.DeTurck.deTurckVF (I := I)
+      (Fin.cons ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
             Π b : M, TangentSpace I b) p.1)
         (Fin.cons (Z p.1) (Fin.cons (m 0) (fun i => Fin.elim0 i)))) = _
     rw [metricConnectionDifferenceLoweredFib_toModel]
     rfl
-  rw [hform, DifferentialGeometry.Analysis.Sobolev.TensorHilbert.inverseMetricSharpFib_g0FlatCLM]
+  rw [hform, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZero_connectionDifferenceVFEndo_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (gP : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) p.1
-        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((RicciFlow.DeTurck.deTurckVF (I := I)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
@@ -196,8 +191,8 @@ private theorem lieCorrectionZero_connectionDifferenceVFEndo_jointContMDiffOn
     (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
     (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
     (φ := fun p : M × ℝ =>
-      RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-        ((RicciFlow.DeTurck.deTurckVF (I := I)
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+        ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
             Π b : M, TangentSpace I b) p.1))
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
@@ -207,8 +202,8 @@ private theorem lieCorrectionZero_connectionDifferenceVFEndo_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroNEndo_metricPerturbationPath_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (E →L[ℝ] E)
@@ -228,8 +223,8 @@ private theorem lieCorrectionZeroNEndo_metricPerturbationPath_jointContMDiffOn
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem lieCorrectionZeroTraceStepFam_jointContMDiffOn (p : ℕ) (σ : Equiv.Perm (Fin (p + 2)))
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (Z : ∀ pp : M × ℝ, Tensor0SSpace (p + 2) I pp.1)
     (hZ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel (p + 2) ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel (p + 2) ℝ E)
@@ -247,7 +242,7 @@ private theorem lieCorrectionZeroTraceStepFam_jointContMDiffOn (p : ℕ) (σ : E
   refine htr.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel p ℝ E)
     (E := fun z : M => Tensor0SSpace p I z) pp.1 t) ?_
-  rw [lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
+  rw [lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.reindexContinuousLinearMap_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -281,13 +276,13 @@ private theorem lieCorrectionZeroTraceStepFixed_jointContMDiffOn (g : SmoothRiem
   refine happ.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel p ℝ E)
     (E := fun z : M => Tensor0SSpace p I z) pp.1 t) ?_
-  rw [lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
+  rw [lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.reindexContinuousLinearMap_apply]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroInsertionFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -323,8 +318,8 @@ private theorem lieCorrectionZeroInsertionFib_apply_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -340,14 +335,14 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
   have hVF := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g₀
   have hip := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (X := fun pp : M × ℝ => (RicciFlow.DeTurck.deTurckVF (I := I)
+    (X := fun pp : M × ℝ => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ : Π b : M, TangentSpace I b) pp.1) hVF
     (α := fun pp : M × ℝ => Y pp.1) hY
   have hLB := metricConnectionDifferenceLowered_selfFam_aux (I := I) g₀ T T' hδ hδ'
   have hprod := jointTensor0SProd_local (I := I) (p := 1) (q := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun pp : M × ℝ => Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
-      ((RicciFlow.DeTurck.deTurckVF (I := I)
+    (fun pp : M × ℝ => DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
+      ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ : Π b : M, TangentSpace I b) pp.1)
       (Y pp.1))
     (fun pp : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
@@ -357,20 +352,20 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
   have hprod' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
         (E := fun z : M => Tensor0SSpace 4 I z) pp.1
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
           (metricConnectionDifferenceLoweredFib (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ pp.1)
-          (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
-            ((RicciFlow.DeTurck.deTurckVF (I := I)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
+            ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ :
                 Π b : M, TangentSpace I b) pp.1) (Y pp.1))))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine hprod.congr (fun pp _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
       (E := fun z : M => Tensor0SSpace 4 I z) pp.1 t) ?_
-    rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
-  have htr := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation hδ hδ' _
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap_apply]
+  have htr := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation hδ hδ' _
     hprod'
   have hs := jointTotalSpace_smul (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (2 : ℝ) _ htr
@@ -383,8 +378,8 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -411,7 +406,7 @@ private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
   have hprod1' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 5 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 5 ℝ E)
         (E := fun z : M => Tensor0SSpace 5 I z) pp.1
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
           (metricConnectionDifferenceLoweredFib (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ pp.1) (Y pp.1)))
@@ -419,14 +414,14 @@ private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
     refine hprod1.congr (fun pp _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 5 ℝ E)
       (E := fun z : M => Tensor0SSpace 5 I z) pp.1 t) ?_
-    rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap_apply]
   have htr1 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
     hδ hδ' _ hprod1'
   have hprod2 := jointTensor0SProd_local (I := I) (p := 3) (q := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun pp : M × ℝ => lieCorrectionZeroTraceStep (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour pp.1
-      (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
+      (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
         (metricConnectionDifferenceLoweredFib (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ pp.1) (Y pp.1)))
@@ -437,13 +432,13 @@ private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
   have hprod2' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 6 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
         (E := fun z : M => Tensor0SSpace 6 I z) pp.1
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
           (metricConnectionDifferenceLoweredFib (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g_bg pp.1)
           (lieCorrectionZeroTraceStep (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour pp.1
-            (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1
               (metricConnectionDifferenceLoweredFib (I := I)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ pp.1) (Y pp.1)))))
@@ -451,10 +446,10 @@ private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
     refine hprod2.congr (fun pp _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
       (E := fun z : M => Tensor0SSpace 6 I z) pp.1 t) ?_
-    rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap_apply]
   have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
     hδ hδ' _ hprod2'
-  have htr3 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+  have htr3 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Intrinsic.DeTurck.RicciConnectionDifference.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
     hδ hδ' _ htr2
   refine htr3.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -466,8 +461,8 @@ private theorem lieCorrectionZeroMixedConnectionHalfFib_apply_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroMixedConnectionFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -485,14 +480,14 @@ private theorem lieCorrectionZeroMixedConnectionFib_apply_jointContMDiffOn
   have hswap : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) pp.1
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap 0 1) pp.1
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap 0 1) pp.1
           (lieCorrectionZeroMixedConnectionHalfFib (I := I) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g_bg pp.1 (Y pp.1))))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine hswapRaw.congr (fun pp _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
       (E := fun z : M => Tensor0SSpace 2 I z) pp.1 t) ?_
-    rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.reindexContinuousLinearMap_apply]
   have hadd := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ hhalf hswap
   have hs := jointTotalSpace_smul (I := I) (d := 2)
@@ -506,8 +501,8 @@ private theorem lieCorrectionZeroMixedConnectionFib_apply_jointContMDiffOn
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem lieCorrectionZeroRiemFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -534,15 +529,15 @@ private theorem lieCorrectionZeroRiemFib_apply_jointContMDiffOn
   have hprod' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 6 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
         (E := fun z : M => Tensor0SSpace 6 I z) pp.1
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1 (lieCorrectionZeroRiemLoweredFib (I := I) g₀ pp.1) (Y pp.1)))
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap (I := I) pp.1 (lieCorrectionZeroRiemLoweredFib (I := I) g₀ pp.1) (Y pp.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine hprod.congr (fun pp _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
       (E := fun z : M => Tensor0SSpace 6 I z) pp.1 t) ?_
-    rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.rightProductContinuousLinearMap_apply]
   have htr1 := lieCorrectionZeroTraceStepFixed_jointContMDiffOn (I := I) g₀ 4 lieCorrectionZeroRiemPerm1
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ hprod'
-  have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Spectral.ricciQuadraticPermutationSwapBlocks
+  have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
     hδ hδ' _ htr1
   have hs := jointTotalSpace_smul (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (-1 : ℝ) _ htr2
@@ -555,8 +550,8 @@ private theorem lieCorrectionZeroRiemFib_apply_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroTotalFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -582,8 +577,8 @@ private theorem lieCorrectionZeroTotalFib_apply_jointContMDiffOn
   rfl
 
 private noncomputable def lieCorrectionZeroPathTotalFib
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (pp : M × ℝ) :
     Tensor0SSpace 2 I pp.1 →L[ℝ] Tensor0SSpace 2 I pp.1 :=
   lieCorrectionZeroTotalFib (I := I) g₀
@@ -592,8 +587,8 @@ private noncomputable def lieCorrectionZeroPathTotalFib
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroPathTotalFib_apply_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -607,8 +602,8 @@ private theorem lieCorrectionZeroPathTotalFib_apply_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieCorrectionZeroPathTotalFib_jointContMDiffOn
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E →L[ℝ] Tensor0SModel 2 ℝ E)) ∞
@@ -635,8 +630,8 @@ private theorem lieCorrectionZeroPathTotalFib_jointContMDiffOn
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lieCorrectionZero_path_joint
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (fun s => lieCorrectionZeroField (I := I) (M := M) g₀

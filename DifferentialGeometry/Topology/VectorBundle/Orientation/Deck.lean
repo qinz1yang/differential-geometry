@@ -8,7 +8,7 @@ noncomputable section
 open Set Bundle
 open scoped Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ} {B F J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -55,4 +55,4 @@ theorem orientationDeck_continuous (Z : VectorBundleCore ℝ B F J)
   ext w
   exact orientationDeck_chart Z hdim (Z.indexAt z.proj) w
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

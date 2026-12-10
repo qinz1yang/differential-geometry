@@ -13,27 +13,24 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartPushedWeakPartialOnVolume
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientLipschitz
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientLipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -67,12 +64,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
 private lemma exists_density_inf_pos_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ c : ℝ, 0 < c ∧ ∀ y ∈ K, c ≤ densityOnEuclid (I := I) g α y := by
   classical
   by_cases hKne : K.Nonempty
   · have h_dens_contOn : ContinuousOn (densityOnEuclid (I := I) g α) K :=
-      (DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl.densityOnEuclid_continuousOn (I := I) g α).mono hK_in
+      (DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).mono hK_in
     obtain ⟨y₀, hy₀_mem, hy₀_min⟩ :=
       hK_compact.exists_isMinOn hKne h_dens_contOn
     have h_pos : 0 < densityOnEuclid (I := I) g α y₀ :=
@@ -89,7 +86,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
 private lemma volume_restrict_le_smul_chartPulledWeightedMeasure_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ c : ℝ, 0 < c ∧
       (volume : Measure EuclN).restrict K ≤
         ENNReal.ofReal (c⁻¹) •
@@ -137,12 +134,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
 theorem eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ C : ℝ, 0 < C ∧ ∀ (f : EuclN → ℝ),
       eLpNorm f 2 ((volume : Measure EuclN).restrict K) ≤
         ENNReal.ofReal C *
           eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨c, hc_pos, h_vol_le⟩ :=
     volume_restrict_le_smul_chartPulledWeightedMeasure_on_compact
@@ -152,18 +149,18 @@ theorem eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
   have hvol : (volume : Measure EuclN).restrict K ≤
       ENNReal.ofReal c⁻¹ •
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α) := by
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     refine h_vol_le.trans ?_
     gcongr
   have hvol' : ((volume : Measure EuclN).restrict K).restrict Set.univ ≤
       ENNReal.ofReal c⁻¹ •
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)).restrict Set.univ := by
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)).restrict Set.univ := by
     simpa using hvol
   have h := MeasureTheory.eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off
     (μ := (volume : Measure EuclN).restrict K)
     (ν := (chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (K := Set.univ) MeasurableSet.univ (le_of_lt (inv_pos.mpr hc_pos)) hvol'
     (f := f) (by simp)
   simpa using h
@@ -177,7 +174,7 @@ theorem chartPushedWeakPartialLp_smoothToH1Compl_eq_partial
         (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j)
         (smoothToH1Compl (I := I) (M := M) g v)) : EuclN → ℝ) =ᵐ[
       (chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartPushedPartial (I := I) (M := M) g α j v := by
   have h_identity := chartPushedWeakPartialLp_smoothToH1Compl
     (I := I) (M := M) g α j
@@ -191,11 +188,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
 private lemma memLp_of_chartPulledWeighted_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     {f : EuclN → ℝ}
     (hf_memLp : MemLp f 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))) :
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) :
     MemLp f 2 ((volume : Measure EuclN).restrict K) := by
   obtain ⟨C, _hC_pos, hC_bd⟩ :=
     eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
@@ -209,7 +206,7 @@ theorem chartPushedWeakPartialLp_locally_memLp
     (j : Fin (Module.finrank ℝ E))
     (u_h : H1Compl g)
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     MemLp (((chartPushedWeakPartialLp (I := I) (M := M) g α j
       (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
      ) : EuclN → ℝ))
@@ -231,30 +228,30 @@ private lemma chartPushed_lp_tendsto_of_smoothApprox
       (fun y =>
         chartPushed (I := I) (M := M) (chartAtlasPOU I M) α (v n).toFun y -
           chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            (((H1ComplToLp (I := I) (M := M) g u_h)) : M → ℝ) y) 2
+            (((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)) : M → ℝ) y) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
   classical
   have h_lp_tendsto : Tendsto (fun n =>
-      smoothToLp (I := I) (M := M) g (v n)) atTop
-      (𝓝 (H1ComplToLp (I := I) (M := M) g u_h)) := by
-    have h_compose : Tendsto (fun n => H1ComplToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) atTop
+      (𝓝 (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)) := by
+    have h_compose : Tendsto (fun n => LaplacianDomain.H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g (v n))) atTop
-        (𝓝 (H1ComplToLp (I := I) (M := M) g u_h)) :=
-      ((H1ComplToLp (I := I) (M := M) g).continuous.tendsto _).comp h_tendsto
-    have h_eq : (fun n => H1ComplToLp (I := I) (M := M) g
+        (𝓝 (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)) :=
+      ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g).continuous.tendsto _).comp h_tendsto
+    have h_eq : (fun n => LaplacianDomain.H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g (v n))) =
-        (fun n => smoothToLp (I := I) (M := M) g (v n)) := by
+        (fun n => LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) := by
       funext n
-      exact H1ComplToLp_smoothToH1Compl (I := I) (M := M) g (v n)
+      exact LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g (v n)
     rw [← h_eq]; exact h_compose
   have h_norm_tendsto : Tendsto (fun n =>
-        ‖smoothToLp (I := I) (M := M) g (v n) -
-          H1ComplToLp (I := I) (M := M) g u_h‖) atTop (𝓝 0) := by
-    have h_sub : Tendsto (fun n => smoothToLp (I := I) (M := M) g (v n) -
-        H1ComplToLp (I := I) (M := M) g u_h) atTop (𝓝 0) := by
+        ‖LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+          LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h‖) atTop (𝓝 0) := by
+    have h_sub : Tendsto (fun n => LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+        LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) atTop (𝓝 0) := by
       have := h_lp_tendsto.sub
-        (tendsto_const_nhds (x := H1ComplToLp (I := I) (M := M) g u_h))
+        (tendsto_const_nhds (x := LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h))
       simpa using this
     have hnorm := (continuous_norm.tendsto (0 :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))).comp h_sub
@@ -262,69 +259,69 @@ private lemma chartPushed_lp_tendsto_of_smoothApprox
     exact hnorm.congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
   have h_lp_eLpNorm_tendsto :
       Tendsto (fun n => eLpNorm
-        (((smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
+        (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
         (riemannianVolumeMeasure (I := I) (M := M) g)) atTop (𝓝 0) := by
     have h_eLpNorm_eq : ∀ n,
-        eLpNorm (((smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
+        eLpNorm (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) =
-          ENNReal.ofReal ‖smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h‖ := by
+          ENNReal.ofReal ‖LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h‖ := by
       intro n
       rw [Lp.norm_def]
       have h_sub_aeEq := MeasureTheory.Lp.coeFn_sub
-        (smoothToLp (I := I) (M := M) g (v n))
-        (H1ComplToLp (I := I) (M := M) g u_h)
+        (LaplacianDomain.smoothToLp (I := I) (M := M) g (v n))
+        (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)
       have h_eLp_congr := MeasureTheory.eLpNorm_congr_ae h_sub_aeEq (p := 2)
       rw [← h_eLp_congr]
       rw [ENNReal.ofReal_toReal
-        ((Lp.memLp (smoothToLp (I := I) (M := M) g (v n) -
-          H1ComplToLp (I := I) (M := M) g u_h)).eLpNorm_lt_top.ne)]
+        ((Lp.memLp (LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+          LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)).eLpNorm_lt_top.ne)]
     have h_ofReal_tendsto :
-        Tendsto (fun n => ENNReal.ofReal ‖smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h‖) atTop (𝓝 0) := by
+        Tendsto (fun n => ENNReal.ofReal ‖LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h‖) atTop (𝓝 0) := by
       have h_comp := (ENNReal.continuous_ofReal.tendsto 0).comp h_norm_tendsto
       simp only [Function.comp_def, ENNReal.ofReal_zero] at h_comp
       exact h_comp
     have h_funeq : (fun n => eLpNorm
-        (((smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
+        (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
           (riemannianVolumeMeasure (I := I) (M := M) g)) =
-        (fun n => ENNReal.ofReal ‖smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h‖) := funext h_eLpNorm_eq
+        (fun n => ENNReal.ofReal ‖LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h‖) := funext h_eLpNorm_eq
     rw [h_funeq]; exact h_ofReal_tendsto
-  set u_lim : M → ℝ := ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+  set u_lim : M → ℝ := ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
     with hu_lim_def
   have hu_lim_meas : Measurable u_lim := (Lp.stronglyMeasurable _).measurable
   have hu_meas : ∀ n, Measurable (v n).toFun := fun n =>
     (v n).smooth.continuous.measurable
   have h_aeEq_diff : ∀ n,
-      (((smoothToLp (I := I) (M := M) g (v n) -
-          H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) =ᵐ[
+      (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+          LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
       fun x => (v n).toFun x - u_lim x := by
     intro n
     have h_sub_coeFn := MeasureTheory.Lp.coeFn_sub
-      (smoothToLp (I := I) (M := M) g (v n))
-      (H1ComplToLp (I := I) (M := M) g u_h)
-    have h_smooth_coeFn : ((smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) =ᵐ[
+      (LaplacianDomain.smoothToLp (I := I) (M := M) g (v n))
+      (LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h)
+    have h_smooth_coeFn : ((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g] (v n).toFun :=
       MeasureTheory.MemLp.coeFn_toLp (v n).memLp_two
-    have h_step1 : (fun x => ((smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x) =ᵐ[
+    have h_step1 : (fun x => ((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
         fun x => (v n).toFun x - u_lim x := by
       filter_upwards [h_smooth_coeFn] with x hx
-      show ((smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x =
+      show ((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x =
         (v n).toFun x - u_lim x
       rw [hx]
-    have h_pi_form : (((smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) =ᵐ[
+    have h_pi_form : (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
-        fun x => ((smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x := by
+        fun x => ((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n)) : M → ℝ) x -
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) x := by
       filter_upwards [h_sub_coeFn] with x hx
       rfl
     exact h_pi_form.trans h_step1
@@ -332,8 +329,8 @@ private lemma chartPushed_lp_tendsto_of_smoothApprox
       Tendsto (fun n => eLpNorm (fun x => (v n).toFun x - u_lim x) 2
         (riemannianVolumeMeasure (I := I) (M := M) g)) atTop (𝓝 0) := by
     have h_funeq : (fun n => eLpNorm
-        (((smoothToLp (I := I) (M := M) g (v n) -
-            H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
+        (((LaplacianDomain.smoothToLp (I := I) (M := M) g (v n) -
+            LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) 2
           (riemannianVolumeMeasure (I := I) (M := M) g)) =
         (fun n => eLpNorm (fun x => (v n).toFun x - u_lim x) 2
           (riemannianVolumeMeasure (I := I) (M := M) g)) := by
@@ -357,7 +354,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j)
             u_h) : EuclN → ℝ) y) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
   classical
   have h_cwpL_tendsto : Tendsto (fun n => chartPushedWeakPartialLp
         (I := I) (M := M) g α j
@@ -401,7 +398,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
       simpa using this
     have hnorm := (continuous_norm.tendsto (0 :
       Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)))).comp h_sub
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)))).comp h_sub
     rw [norm_zero] at hnorm
     exact hnorm.congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
   have h_eLpNorm_eq : ∀ n,
@@ -411,7 +408,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) =
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) =
       ENNReal.ofReal ‖chartPushedPartialLp (I := I) (M := M) g α j (v n)
           (chartPushedPartial_memLp (I := I) (M := M) g α j (v n)) -
         chartPushedWeakPartialLp (I := I) (M := M) g α j
@@ -439,7 +436,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
     have h_comp := (ENNReal.continuous_ofReal.tendsto 0).comp h_norm_tendsto
     simp only [Function.comp_def, ENNReal.ofReal_zero] at h_comp
     have h_funeq : (fun n =>
@@ -449,7 +446,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) =
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) =
         (fun n => ENNReal.ofReal ‖chartPushedPartialLp (I := I) (M := M) g α j (v n)
             (chartPushedPartial_memLp (I := I) (M := M) g α j (v n)) -
           chartPushedWeakPartialLp (I := I) (M := M) g α j
@@ -463,7 +460,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
        ) : EuclN → ℝ)) =ᵐ[
           (chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)]
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
         fun y => chartPushedPartial (I := I) (M := M) g α j (v n) y -
           ((chartPushedWeakPartialLp (I := I) (M := M) g α j
               (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
@@ -479,7 +476,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartial_memLp (I := I) (M := M) g α j (v n))
          ) : EuclN → ℝ)) =ᵐ[
             (chartPulledWeightedMeasure (I := I) g α).restrict
-              (chartTargetEuclid (I := I) (M := M) α)]
+              (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
           chartPushedPartial (I := I) (M := M) g α j (v n) := by
       unfold chartPushedPartialLp
       exact MeasureTheory.MemLp.coeFn_toLp _
@@ -490,7 +487,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
               (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
            ) : EuclN → ℝ) y) =ᵐ[
           (chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)]
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
         fun y => chartPushedPartial (I := I) (M := M) g α j (v n) y -
           ((chartPushedWeakPartialLp (I := I) (M := M) g α j
               (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
@@ -513,7 +510,7 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) =ᵐ[
           (chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)]
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
         fun y => ((chartPushedPartialLp (I := I) (M := M) g α j (v n)
               (chartPushedPartial_memLp (I := I) (M := M) g α j (v n))
            ) : EuclN → ℝ) y -
@@ -530,14 +527,14 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) =
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) =
       eLpNorm
         (fun y => chartPushedPartial (I := I) (M := M) g α j (v n) y -
           ((chartPushedWeakPartialLp (I := I) (M := M) g α j
               (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
            ) : EuclN → ℝ) y) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := fun n =>
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := fun n =>
     MeasureTheory.eLpNorm_congr_ae (h_aeEq_diff n)
   have h_funeq2 : (fun n =>
         eLpNorm (((chartPushedPartialLp (I := I) (M := M) g α j (v n)
@@ -546,14 +543,14 @@ private lemma chartPushedWeakPartial_lp_tendsto_of_smoothApprox
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
          ) : EuclN → ℝ)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) =
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) =
       (fun n => eLpNorm
         (fun y => chartPushedPartial (I := I) (M := M) g α j (v n) y -
           ((chartPushedWeakPartialLp (I := I) (M := M) g α j
               (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
            ) : EuclN → ℝ) y) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) :=
     funext h_eLpNorm_funeq
   rw [← h_funeq2]; exact h_lp_eLpNorm_tendsto
 
@@ -562,7 +559,7 @@ private lemma chartPushed_eqOn_chartTarget_smoothChartExt
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
     Set.EqOn (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
       (smoothChartExt (I := I) (M := M) g α v)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   classical
   have h_toE_symm_in : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
@@ -580,7 +577,7 @@ private lemma hasWeakPartialDeriv_chartPushedPartial_smooth
     (j : Fin (Module.finrank ℝ E))
     (v : SmoothScalar g)
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
-    (hΩ_in : Ω ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hΩ_in : Ω ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
       (chartPushedPartial (I := I) (M := M) g α j v)
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun) Ω := by
@@ -637,16 +634,16 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hΩ_in_K : Ω ⊆ K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
       (((chartPushedWeakPartialLp (I := I) (M := M) g α j
         (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
        ) : EuclN → ℝ))
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω := by
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω := by
   classical
   obtain ⟨v, h_tendsto⟩ :=
-    ChartBilinearH1ComplFromDom.exists_smooth_approx_seq (I := I) (M := M) g u_h
+    ChartBilinear.exists_smooth_approx_seq (I := I) (M := M) g u_h
   obtain ⟨C_vol, _hC_vol_pos, hC_vol_bd⟩ :=
     eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
       (I := I) (M := M) g α hK_compact hK_in
@@ -657,14 +654,14 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
       eLpNorm f 2 ((volume : Measure EuclN).restrict Ω) ≤
         ENNReal.ofReal C_vol *
           eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := fun f =>
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := fun f =>
     (eLpNorm_mono_measure f h_vol_Ω_le_K).trans (hC_vol_bd f)
   set u_n_chart : ℕ → EuclN → ℝ := fun n =>
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α (v n).toFun
     with hu_n_chart_def
   set u_lim_chart : EuclN → ℝ :=
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-      ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+      ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
     with hu_lim_chart_def
   set g_n_chart : ℕ → EuclN → ℝ :=
     fun n => chartPushedPartial (I := I) (M := M) g α j (v n)
@@ -682,25 +679,25 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
   have hu_n_memLp_w : ∀ n,
       MemLp (u_n_chart n) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := fun n =>
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := fun n =>
     chartPushed_memLp_chartPulledWeightedMeasure_restrict_of_memLp
       (I := I) (M := M) g α (v n).smooth.continuous.measurable
       (v n).memLp_two
   have hu_lim_memLp_w :
       MemLp u_lim_chart 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
     chartPushed_memLp_chartPulledWeightedMeasure_restrict_of_memLp
       (I := I) (M := M) g α ((Lp.stronglyMeasurable _).measurable) (Lp.memLp _)
   have hg_n_memLp_w : ∀ n,
       MemLp (g_n_chart n) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := fun n =>
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := fun n =>
     chartPushedPartial_memLp (I := I) (M := M) g α j (v n)
   have hg_lim_memLp_w :
       MemLp g_lim_chart 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
     MeasureTheory.Lp.memLp _
   have h_weak_n : ∀ n,
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
@@ -720,9 +717,9 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     hu_n_memLp_w hg_n_memLp_w hu_lim_memLp_w hg_lim_memLp_w h_weak_n
     h_func_tendsto h_partial_tendsto
 
-end ChartPushedWeakPartialOnVolume
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
 
 end

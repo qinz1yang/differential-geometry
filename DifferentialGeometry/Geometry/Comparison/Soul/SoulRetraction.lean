@@ -16,12 +16,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,7 +37,7 @@ theorem exists_soul_homotopic_retraction
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex g S ∧
       relBoundary I S = ∅ ∧ ∃ r : C(M, M),
         range r = S ∧ ContinuousMap.Homotopic r (ContinuousMap.id M) ∧
         ∀ x ∈ S, r x = x := by
@@ -90,7 +90,7 @@ theorem exists_soul_homotopic_retraction
         exact e.apply_symm_apply x }
   exact ⟨S, hne, hcompact, hconv, hB, r, hrange, ⟨HM⟩, hfix⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 section
 
@@ -100,9 +100,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -110,8 +110,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -122,7 +122,7 @@ theorem exists_soul_set_with_exterior_products [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E ∧
       ∀ b : ℝ, 0 < b →
         ∃ e : {q : M | b ≤ Metric.infDist q S} ≃ₜ
@@ -141,6 +141,6 @@ theorem exists_soul_set_with_exterior_products [NoncompactSpace M]
   · intro q hq u hu hend
     exact hout q hq u ⟨hu, hend⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end

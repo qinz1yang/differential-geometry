@@ -52,7 +52,7 @@ theorem contMDiff_exponentialDepth (κ : ℝ) :
 
 def SmoothRiemannianMetric.exponentialWarpedEnd (g : SmoothRiemannianMetric I M)
     (κ : ℝ) : SmoothRiemannianMetric (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1) :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (halfLineMetric.warpedProduct g
       (fun r => Real.exp (-κ * r.val 0)) (contMDiff_exponentialDepth κ)
       (fun _ => Real.exp_pos _))
@@ -74,7 +74,7 @@ def SmoothRiemannianMetric.exponentialWarpedEnd (g : SmoothRiemannianMetric I M)
     congr 1
     ring
   simp only [SmoothRiemannianMetric.exponentialWarpedEnd,
-    Diffeomorph.pullbackMetricCross_inner, Diffeomorph.coe_prodComm]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, Diffeomorph.coe_prodComm]
   erw [hd, SmoothRiemannianMetric.warpedProduct_inner]
   change halfLineMetric.inner p.2 v.2 w.2 +
     Real.exp (-κ * p.2.val 0) ^ 2 * g.inner p.1 v.1 w.1 = _

@@ -136,7 +136,7 @@ theorem recentre_zero (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   exact (screwLiftChart m).symm_apply_apply v
 
 private theorem screwLiftChart_metric (m : ConnectionModel) (hm : m.baseCurvature ≤ 0) :
-    m.coneProfile.metric = Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
+    m.coneProfile.metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
       (screwLiftChart m) := by
   cases m
   · apply (flatProfile 0).metric_eq_pullbackMetricCross euclideanModelMetric (shearDiffeo 0)
@@ -173,11 +173,11 @@ private theorem screwLiftChart_metric (m : ConnectionModel) (hm : m.baseCurvatur
 
 private theorem screwLiftCoordinateShift_isometry (k : CoordinateModel)
     (a b : ModelCoordinates) :
-    Diffeomorph.pullbackMetricCross (coordinateModelMetric k)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric k)
       (coordinateShiftDiffeomorph k a b) = coordinateModelMetric k := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
   change (coordinateModelMetric k).inner (coordinateShift k a b x)
     (fderiv ℝ (coordinateShift k a b) x v) (fderiv ℝ (coordinateShift k a b) x w) = _
   rw [(coordinateShift_hasFDerivAt k a b x).fderiv]
@@ -190,40 +190,40 @@ private theorem screwLiftCoordinateShift_isometry (k : CoordinateModel)
 
 private theorem screwLiftNormalShift_isometry (m : ConnectionModel)
     (a b : ModelCoordinates) :
-    Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
       (screwLiftNormalShift m a b) = screwLiftNormalMetric m := by
   cases m
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
   · exact screwLiftCoordinateShift_isometry .hyperbolicProduct a b
   · exact screwLiftCoordinateShift_isometry .nil a b
   · exact screwLiftCoordinateShift_isometry .universalSL2 a b
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
 
 theorem recentre_isometry (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) :
-    Diffeomorph.pullbackMetric m.coneProfile.metric (recentre m hm v) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric m.coneProfile.metric (recentre m hm v) =
       m.coneProfile.metric := by
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, recentre_eq]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, recentre_eq]
   let Φ := screwLiftChart m
   let S := screwLiftNormalShift m (Φ 0) (Φ v)
-  change Diffeomorph.pullbackMetricCross m.coneProfile.metric (Φ.trans (S.trans Φ.symm)) = _
-  rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans]
-  have hinv : Diffeomorph.pullbackMetricCross m.coneProfile.metric Φ.symm =
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric (Φ.trans (S.trans Φ.symm)) = _
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
+  have hinv : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric Φ.symm =
       screwLiftNormalMetric m :=
-    (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (screwLiftChart_metric m hm).symm)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (screwLiftChart_metric m hm).symm)
   rw [hinv, screwLiftNormalShift_isometry]
   exact (screwLiftChart_metric m hm).symm
 
@@ -330,7 +330,7 @@ theorem screwDiffeomorph_zpow (θ s : ℝ) (n : ℤ) :
   exact (screwDiffeomorph_apply (θ * n) (s * n) x).symm
 
 theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
-    Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : (screwDiffeomorph θ s : ModelCoordinates → ModelCoordinates) =
@@ -340,25 +340,25 @@ theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
       (planeRotation θ : ModelCoordinates →L[ℝ] ModelCoordinates) := by
     rw [mfderiv_eq_fderiv, hfun]
     exact ((planeRotation θ).toContinuousLinearEquiv.hasFDerivAt.add_const _).fderiv
-  rw [Diffeomorph.pullbackMetric_inner, hder, hfun]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hder, hfun]
   exact P.inner_rotation θ s x v w
 
 theorem screwAt_isometry (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) (p : ℕ+) (q : ℤ) (ℓ : ℝ) :
-    Diffeomorph.pullbackMetric m.coneProfile.metric (screwAt m hm v p q ℓ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric m.coneProfile.metric (screwAt m hm v p q ℓ) =
       m.coneProfile.metric := by
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-  have hR : Diffeomorph.pullbackMetricCross m.coneProfile.metric (recentre m hm v) =
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+  have hR : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric (recentre m hm v) =
       m.coneProfile.metric := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact recentre_isometry m hm v
-  have hB : Diffeomorph.pullbackMetricCross m.coneProfile.metric
+  have hB : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric
       (screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p)) = m.coneProfile.metric := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact screwDiffeomorph_isometry _ _ _
-  have hRinv := Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hR
+  have hRinv := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hR
   unfold screwAt
-  rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans,
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
     hR, hB, hRinv]
 
 private theorem screwLiftPeriodic (θ s : ℝ) (n : ℤ) :
@@ -367,9 +367,9 @@ private theorem screwLiftPeriodic (θ s : ℝ) (n : ℤ) :
   apply Equiv.ext
   intro x
   change screwDiffeomorph (θ + n * (2 * Real.pi)) s x = screwDiffeomorph θ s x
-  apply modelCoordinates_ext
+  apply DifferentialGeometry.Topology.ThreeManifold.SolidTorus.modelCoordinates_ext
   · simp only [screwDiffeomorph_apply,
-      planeOf_add_fibreShift, planeOf_planeRotation]
+      DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_planeRotation]
     rw [Circle.exp_add, Circle.exp_int_mul_two_pi, mul_one]
   · simp only [screwDiffeomorph_apply,
       PiLp.add_apply, planeRotation_apply_two, fibreShift_apply_two]
@@ -495,15 +495,15 @@ instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
   ⟨ne_of_gt (div_pos (Fact.out : 0 < ℓ) (by positivity))⟩
 
 def scaledScrewTubeDiffeomorph (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)] :
-    ScrewQuotient (2 * Real.pi * (-a) / p) (ℓ / p)
+    DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ScrewQuotient (2 * Real.pi * (-a) / p) (ℓ / p)
       ≃ₘ⟮𝓡 3, 𝓘(ℝ, ℂ).prod (𝓡 1)⟯ openUnitDisc × Circle :=
-  (_root_.DifferentialGeometry.Topology.ScrewQuotient.untwistDiffeo _ _).trans
+  (_root_.DifferentialGeometry.Topology.ThreeManifold.SolidTorus.untwistDiffeo _ _).trans
     (discDiffeo.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
 
 theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
     (x : ModelCoordinates) :
     scaledScrewTubeDiffeomorph p a ℓ (Quotient.mk'' x) =
-      (discDiffeo ((Circle.exp (2 * Real.pi * a * x 2 / ℓ) : ℂ) * planeOf x),
+      (discDiffeo ((Circle.exp (2 * Real.pi * a * x 2 / ℓ) : ℂ) * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x),
         Circle.exp (2 * Real.pi * p * x 2 / ℓ)) := by
   have hp : (p : ℝ) ≠ 0 := by positivity
   have hℓ : ℓ ≠ 0 := ne_of_gt (Fact.out : 0 < ℓ)
@@ -533,7 +533,7 @@ theorem scaledScrewTube_fibre (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
       (T (x + fibreShift t)).2 = Circle.exp (2 * Real.pi * p * t / ℓ) * (T x).2 := by
   dsimp only
   rw [scaledScrewTubeDiffeomorph_mk, scaledScrewTubeDiffeomorph_mk]
-  simp only [discDiffeo_apply_coe, planeOf_add_fibreShift]
+  simp only [discDiffeo_apply_coe, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift]
   have hz : (x + fibreShift t) 2 = x 2 + t := by simp [fibreShift]
   rw [hz]
   have ha : 2 * Real.pi * a * (x 2 + t) / ℓ =

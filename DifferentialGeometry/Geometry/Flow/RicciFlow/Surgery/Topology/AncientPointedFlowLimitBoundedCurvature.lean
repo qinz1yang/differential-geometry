@@ -19,7 +19,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
@@ -27,9 +27,9 @@ open DifferentialGeometry.Geometry.Neck
 universe u
 
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bounds
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    (hS : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) ancientTimeInterval)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+    (hS : IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) ancientTimeInterval)
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ≤ 0, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone)
@@ -38,9 +38,9 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
       |derivWithin (fun v => metricScalarAt (G v) x) (Iic t) t| ≤
         Ctime * metricScalarAt (G t) x ^ 2) :
     ∃ C : ℝ, ∀ t ≤ 0, ∀ x : M, metricScalarAt (G t) x ≤ C := by
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M) := { metric := G }
+  let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) := { metric := G }
   have hdiff : ∀ t < 0, ∀ x : M,
       DifferentiableAt ℝ (fun v => metricScalarAt (G v) x) t := by
     intro t ht x
@@ -106,7 +106,7 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
         algebraicCurvatureOperatorNonnegativeCone := fun t ht => hcone t (le_of_lt ht)
   have hcurv : ∀ c d : ℝ, Icc c d ⊆ ancientTimeInterval.regular →
       ∃ C : ℝ, ∀ t ∈ Icc c d, ∀ x : M,
-        Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C := by
     intro c d hcd
     obtain ⟨C, hC⟩ := hwin c d hcd
     refine ⟨100 ^ 2 * C ^ 2, fun t ht x => ?_⟩
@@ -115,7 +115,7 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
       (G t) x hdim (hcone t htneg.le x)
     have h0 := metricScalarAt_nonnegative_of_curvatureOperator_nonnegative (G t) x
       (hcone t htneg.le x)
-    change Tensor0SBundle.normSq0S (G t) x 4 (metricRm04 (G t) x) ≤ 100 ^ 2 * C ^ 2
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G t) x 4 (metricRm04 (G t) x) ≤ 100 ^ 2 * C ^ 2
     exact hbound.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 (hC t ht x) 2)
       (by norm_num))
   obtain ⟨C₀, hC₀⟩ := hCs 0 le_rfl
@@ -126,22 +126,22 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
   exact hH.trans (hC₀ x)
 
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_spatialCanonicalWitness :
-    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M},
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) ancientTimeInterval →
+    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M},
+      IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) ancientTimeInterval →
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) →
       (∀ t ≤ 0, ∀ x : M,
         metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {eps C1 C2 q Ctime : ℝ}, eps ≤ eps₀ →
       (∀ t ≤ 0, ∀ x : M, q < metricScalarAt (G t) x →
-        ∃ W : SpatialCanonicalWitness (G t) eps C1 C2 x, W.capTubeHasNeckChart eps) →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G t) eps C1 C2 x, W.capTubeHasNeckChart eps) →
       (∀ t < 0, ∀ x : M, q < metricScalarAt (G t) x →
         |derivWithin (fun v => metricScalarAt (G v) x) (Iic t) t| ≤
           Ctime * metricScalarAt (G t) x ^ 2) →
       ∃ C : ℝ, ∀ t ≤ 0, ∀ x : M, metricScalarAt (G t) x ≤ C := by
   obtain ⟨eps₀, heps₀, hslice⟩ :=
-    exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness.{u}
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness.{u}
   refine ⟨eps₀, heps₀, ?_⟩
   intro M _ _ _ _ _ _ G hS hcomplete hcone eps C1 C2 q Ctime heps hW hderiv
   exact exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bounds hS
@@ -149,26 +149,26 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_spatialC
 
 section PointedLimit
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
-    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-      {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-      {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
+    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+      {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
+      {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
       MetricComplete P → ConnectedSpace P.M → ∀ {V : ℕ → Opens P.M},
       (∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) →
       ∀ {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
-        {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}, G 0 = P.metric →
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval →
+        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
+        {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M}, G 0 = P.metric →
+      IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)) ancientTimeInterval →
       ∀ {ψ : ℕ → ℕ}, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-          metricDerivNormSupOn K p
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
             (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
             ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) →
       ∀ {Q : ℕ → ℝ}, Tendsto Q atTop atTop → ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -177,7 +177,7 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
           (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x))) →
       ∀ {eps C1 C2 q Ctime : ℝ}, eps ≤ eps₀ →
       (∀ t ≤ 0, ∀ x : P.M, q < metricScalarAt (G t) x →
-        ∃ W : SpatialCanonicalWitness (G t) eps C1 C2 x, W.capTubeHasNeckChart eps) →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G t) eps C1 C2 x, W.capTubeHasNeckChart eps) →
       (∀ t < 0, ∀ x : P.M, q < metricScalarAt (G t) x →
         |derivWithin (fun v => metricScalarAt (G v) x) (Iic t) t| ≤
           Ctime * metricScalarAt (G t) x ^ 2) →
@@ -193,6 +193,6 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
 
 end PointedLimit
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

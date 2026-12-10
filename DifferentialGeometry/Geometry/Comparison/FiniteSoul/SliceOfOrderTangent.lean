@@ -11,7 +11,7 @@ noncomputable section
 open Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -173,4 +173,4 @@ theorem finiteDimensional_sliceTangent_ofOrder (hk : k ≠ 0) {S : Set M} {d : �
   apply D.injective
   exact congrArg Subtype.val hvw
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -11,10 +11,10 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -35,7 +35,7 @@ theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
   have hpointwise := finite_geodesicFlow_tendsto_on_Icc hr h g hconv p pInf hab hdom hdomInf hinit
   let q := g.geodesicFlow pInf t
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -96,4 +96,4 @@ theorem finite_geodesicFlow_tendsto_joint {r : ℕ∞} (hr : 1 ≤ r)
   simp only [ContMDiffRiemannianMetric.geodesicFlow_zero _ hr]
   exact hp
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

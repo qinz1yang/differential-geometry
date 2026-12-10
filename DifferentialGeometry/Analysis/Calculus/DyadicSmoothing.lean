@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 
 section TimeSmoothingGlue
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
@@ -300,7 +299,6 @@ end
 end TimeSmoothingGlue
 
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 

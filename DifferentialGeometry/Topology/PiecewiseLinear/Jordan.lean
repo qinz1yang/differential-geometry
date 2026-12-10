@@ -9,9 +9,9 @@ public section
 open Set Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsTopologicalCellWithInterior.mem_inside_image_boundary
+theorem mem_inside_image_boundary
     {X : Type*} [TopologicalSpace X] {D I : Set X}
     (hD : IsTopologicalCellWithInterior 2 D I)
     {f : X → Schoenflies.Plane} (hf : ContinuousOn f D) (hfi : InjOn f D)
@@ -32,4 +32,4 @@ theorem IsTopologicalCellWithInterior.mem_inside_image_boundary
   rw [← hfr, ← hi, himg.interior_eq]
   exact ⟨P, hP, rfl⟩
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.PiecewiseLinear

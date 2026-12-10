@@ -4,24 +4,23 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Flow
 
 variable [I.Boundaryless]
 
@@ -41,17 +40,17 @@ lemma chartPhaseVF_rescale
     (g : SmoothRiemannianMetric I M) (α : M)
     (a : ℝ) (x v : E) :
     chartPhaseVF (I := I) g α (x, a • v) =
-      (a • v, -(a * a) • chartChristoffelContraction (I := I) g α v v x) := by
+      (a • v, -(a * a) • Geodesic.Equation.chartChristoffelContraction (I := I) g α v v x) := by
   classical
   have h0 : chartPhaseVF (I := I) g α (x, a • v) =
-      (a • v, -chartChristoffelContraction (I := I) g α (a • v) (a • v) x) := rfl
+      (a • v, -Geodesic.Equation.chartChristoffelContraction (I := I) g α (a • v) (a • v) x) := rfl
   rw [h0]
   refine Prod.ext rfl ?_
-  have hΓ : chartChristoffelContraction (I := I) g α (a • v) (a • v) x =
-      (a * a) • chartChristoffelContraction (I := I) g α v v x :=
-    chartChristoffelContraction_smul_smul (I := I) g α a v x
-  change -chartChristoffelContraction (I := I) g α (a • v) (a • v) x =
-      -(a * a) • chartChristoffelContraction (I := I) g α v v x
+  have hΓ : Geodesic.Equation.chartChristoffelContraction (I := I) g α (a • v) (a • v) x =
+      (a * a) • Geodesic.Equation.chartChristoffelContraction (I := I) g α v v x :=
+    Geodesic.Equation.chartChristoffelContraction_smul_smul (I := I) g α a v x
+  change -Geodesic.Equation.chartChristoffelContraction (I := I) g α (a • v) (a • v) x =
+      -(a * a) • Geodesic.Equation.chartChristoffelContraction (I := I) g α v v x
   rw [hΓ, neg_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -98,7 +97,7 @@ lemma hasDerivAt_rescaled_orbit
     rw [h_rescaled_form]
     rw [chartPhaseVF_rescale (I := I) g α a z.1 z.2]
     have hpvf : chartPhaseVF (I := I) g α z =
-        (z.2, -chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
+        (z.2, -Geodesic.Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
     rw [hpvf]
     simp only [Prod.smul_mk, smul_neg, smul_smul]
     refine Prod.ext rfl ?_
@@ -106,7 +105,7 @@ lemma hasDerivAt_rescaled_orbit
   rw [← hrhs_eq]
   exact hcomp_rescale
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling

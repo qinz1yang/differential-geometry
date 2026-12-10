@@ -34,7 +34,7 @@ def exteriorPower (cov : CovariantDerivative I F V) (k : ℕ) :
   exact pullbackFiberwiseLinearEquiv
     (fun x => (_root_.exteriorPower.alternatingDualEquiv (E := V x) k).toLinearEquiv)
     (Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1)
-    (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+    (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
       (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ))
@@ -47,7 +47,7 @@ theorem exteriorPower_apply (cov : CovariantDerivative I F V) (k : ℕ)
     letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     exteriorPower cov k u x X =
       (_root_.exteriorPower.alternatingDualEquiv k).symm
-        (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+        (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
           (F [⋀^Fin k]→L[ℝ] ℝ)
           (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
           ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ)
@@ -104,7 +104,7 @@ theorem exteriorPower_ιMulti (cov : CovariantDerivative I F V) (k : ℕ)
   have hu := Bundle.ExteriorPower.mdifferentiableAt_ιMulti (IB := I) F V k Y hY
   have hmap := Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1
   have hd := (hmap.mdifferentiableAt one_ne_zero).comp x hu
-  rw [DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  rw [DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
     I M (F [⋀^Fin k]→L[ℝ] ℝ)
     (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ)
@@ -144,7 +144,7 @@ theorem exteriorPower_alternatingDualEquiv_apply
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   rw [← hZ, exteriorPower_apply, ContinuousLinearEquiv.apply_symm_apply]
-  exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  exact DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
     I M (F [⋀^Fin k]→L[ℝ] ℝ)
     (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     ℝ (Bundle.Trivial M ℝ) (CovariantDerivative.alternating cov k) (trivial I M ℝ)

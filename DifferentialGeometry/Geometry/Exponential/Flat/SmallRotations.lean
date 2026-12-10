@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instSpace : NormedSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -180,4 +180,4 @@ theorem exists_smallRotation_basis (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R ε : �
   choose a ha using hmem
   exact ⟨b, a, ha⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

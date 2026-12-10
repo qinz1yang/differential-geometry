@@ -24,7 +24,7 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -156,7 +156,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -188,7 +188,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_produc
       ∀ p, (e (η p)).val = (p, f p) := by
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
   let R := h.prod (euclideanMetric (E := ℝ))
   let e' : M → N × ℝ := Subtype.val ∘ e
   have he' : Manifold.IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e' :=
@@ -211,8 +211,8 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_produc
     DifferentialGeometry.mfderiv_subtypeVal_comp e p
   have hnorm (p : M) (m : ℕ) : metricDerivNorm m G R R (e' p) =
       metricDerivNorm m g (R.restrictOpen O) (R.restrictOpen O) (e p) := by
-    erw [← metricDerivNorm_restrictOpen G R R O m (e p)]
-    exact metricDerivNorm_eq_of_metric_eventuallyEq m (G.restrictOpen O) g
+    erw [← DerivativeNorm.Restriction.metricDerivNorm_restrictOpen G R R O m (e p)]
+    exact DerivativeNorm.metricDerivNorm_eq_of_metric_eventuallyEq m (G.restrictOpen O) g
       (R.restrictOpen O) (R.restrictOpen O) (e p) (hgerm p)
   have hRm (p : M) (u v w z : TangentSpace (J.prod 𝓘(ℝ)) (e p)) :
       metricRm04StandardAt G (e' p) u v w z = metricRm04StandardAt g (e p) u v w z := by
@@ -259,7 +259,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Manifold (IsSmoothEmbedding)
-open CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 variable {E₀ H₀ M : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
   [FiniteDimensional ℝ E₀] [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀}
   [TopologicalSpace M] [ChartedSpace H₀ M]
@@ -282,7 +282,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
     (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I₀⟯ V) (himage : ∀ q : A, f q ∈ V)
     {η c : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < c)
     (hsmall : ∀ y : V, y.val ∈ range f → ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ η)
     (hsec : ∀ (q : A) (u v : TangentSpace I q),
@@ -319,12 +319,12 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
     apply (hf.isImmersion.isImmersionAt q).mfderiv_injective (by simp)
     exact (hcomp q u).symm.trans
       ((congrArg (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q)) huv).trans (hcomp q v))
-  let G := Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
   have hinner (q : A) (v w : TangentSpace I q) :
       G.inner (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
         (mfderiv I (J.prod 𝓘(ℝ)) e q w) =
       g.inner (f q) (mfderiv I I₀ f q v) (mfderiv I I₀ f q w) := by
-    rw [Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Φ (e q)
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Φ (e q)
       (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q w), hcomp, hcomp]
     change g.inner ((Φ (e q)).val) _ _ = _
     rw [hpoint]
@@ -367,7 +367,7 @@ theorem interior_eq_empty_of_frontier_sectional_lower_bound_in_product_chart
     {K : Set M} (hK : IsCompact K) (hKV : K ⊆ V) (hfront : frontier K = range f)
     {η c : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < c)
     (hsmall : ∀ y : V, y.val ∈ frontier K → ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ η)
     (hsec : ∀ (q : A) (u v : TangentSpace I q),

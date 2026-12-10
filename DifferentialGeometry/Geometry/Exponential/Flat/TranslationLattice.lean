@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -77,4 +77,4 @@ theorem finite_affineTranslation_quotient (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
   change Finite (G ⧸ φ.ker)
   exact Finite.of_equiv φ.range (QuotientGroup.quotientKerEquivRange φ).symm.toEquiv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

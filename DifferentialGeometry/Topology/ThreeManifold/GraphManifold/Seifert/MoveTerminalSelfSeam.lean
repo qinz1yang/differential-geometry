@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -627,12 +627,12 @@ theorem selectedLocalOwnedSideEquiv_symm_val (s : T.OwnedSide i)
   exact (T.selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm
     S K hK hext hS hi s).trans hs.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure SelectedStarGroup {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (d : SeifertData) where
+    (d : Seifert.Data.SeifertData) where
   center : Fin T.components.count
   product : ProductFibredPiece T center d.k
   arm : Fin d.fillingCount → Fin T.pairing.count
@@ -641,11 +641,11 @@ structure SelectedStarGroup {W : CompactCarrier.{u}} (T : TorusPresentation W)
   arm_injective : Function.Injective arm
   solid_ne_center : ∀ l, T.leftPiece (arm l) ≠ center
   slope : ∀ l, torusUnit (T.pairing.matching (arm l)) • meridianSlope =
-    PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
+    DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
 
 namespace SelectedStarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : Seifert.Data.SeifertData}
   (G : SelectedStarGroup T d)
 
 def set : Finset (Fin T.components.count) :=
@@ -884,7 +884,7 @@ def centreSelectedGroup (hc3 : E.kind c = 3) :
     rw [he, hc3] at h1
     omega
   slope l := by
-    refine (E.armCone_spec hE hR c _).2.2.trans ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr
+    refine (E.armCone_spec hE hR c _).2.2.trans ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr
       (Or.inl ?_))
     exact coneData_fillingSlope _ _ _ _ _ l
 
@@ -974,12 +974,12 @@ theorem exists_centreSingleArmBlock (hc3 : E.kind c = 3)
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
   {c : Fin E.toTorus.components.count} {j k : Fin E.toTorus.pairing.count}
 
 theorem selfSeam_arm_ne (hj : E.IsArm c j) (hc3 : E.kind c = 3)
@@ -1235,7 +1235,7 @@ theorem selfSeam_selected_interior_connected (hj : E.IsArm c j) :
   exact ⟨Manifold.dense_manifold_interior.nonempty,
     Manifold.isPreconnected_manifold_interior⟩
 
-def selfSeamContracted (hj : E.IsArm c j) : TorusPresentation (NoCuts.carrier Q) :=
+def selfSeamContracted (hj : E.IsArm c j) : TorusPresentation (Geometrization.carrier Q) :=
   E.toTorus.contractAlong (E.selfSeamSet c j) (E.selfSeamSelected j)
     (E.selfSeam_selected_internal hj)
     (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero (E.selfSeamSet c j))
@@ -1343,17 +1343,17 @@ theorem selfSeam_good_blockedPresentation (hE : E.IsMoveFree)
   subst i
   exact hg
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
   {c : Fin E.toTorus.components.count} {j k : Fin E.toTorus.pairing.count}
   (hj : E.IsArm c j) (hc3 : E.kind c = 3)
   (hl : E.toTorus.leftPiece k = c) (hr : E.toTorus.rightPiece k = c)
 
-def selfSeamRegionGeometry : TorusPresentation.AlongPieceGeometry (NoCuts.carrier Q) :=
+def selfSeamRegionGeometry : TorusPresentation.AlongPieceGeometry (Geometrization.carrier Q) :=
   E.toTorus.alongRegionGeometry (E.selfSeamSet c j) (E.selfSeamSelected j)
     (E.selfSeam_selected_internal hj)
     (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero (E.selfSeamSet c j))
@@ -1395,7 +1395,7 @@ theorem selfSeamRegionSides_bijective :
       (E.selfSeamSet c j) (E.selfSeamSelected j))
     simp [E.selfSeamBoundarySide_card hj hc3 hl hr]
 
-def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary := by
+def selfSeamOneCutSystem : EmbeddedCutSystem (Geometrization.carrier Q) .withBoundary := by
   let G := E.selfSeamRegionGeometry hj
   let S := E.selfSeamSet c j
   let K := E.selfSeamSelected j
@@ -1539,22 +1539,22 @@ theorem selfSeamOnePieceDiffeomorph_preservesOrientation :
   let C := E.toTorus.restrictAlongCarrier S K hK hext
   let : ChartedSpace (EuclideanHalfSpace 3) C.Carrier := C.charts
   let : IsManifold C.model ∞ C.Carrier := C.smooth
-  have hG : IsOrientedFold (W := NoCuts.carrier Q) (C := C) G.map := by
+  have hG : IsOrientedFold (W := Geometrization.carrier Q) (C := C) G.map := by
     intro q
-    refine ⟨(Manifold.differentialEquivOfBijective C.model (NoCuts.carrier Q).model
+    refine ⟨(Manifold.differentialEquivOfBijective C.model (Geometrization.carrier Q).model
       G.map G.mfderiv_bijective q).toLinearEquiv, fun v => rfl, ?_⟩
-    exact Manifold.orientation_map_manifoldOrientationPullback C.model (NoCuts.carrier Q).model
+    exact Manifold.orientation_map_manifoldOrientationPullback C.model (Geometrization.carrier Q).model
       finrank_euclideanSpace_fin G.map G.smooth G.mfderiv_bijective
-      (NoCuts.carrier Q).orientation q
-  have hA : IsOrientedFold (W := NoCuts.carrier Q) (C := A.cutCarrier) A.fold := by
+      (Geometrization.carrier Q).orientation q
+  have hA : IsOrientedFold (W := Geometrization.carrier Q) (C := A.cutCarrier) A.fold := by
     intro q
     exact ⟨(Manifold.differentialEquivOfBijective CarrierModel.withBoundary.model
-      (NoCuts.carrier Q).model A.fold A.mfderiv_fold_bijective q).toLinearEquiv,
+      (Geometrization.carrier Q).model A.fold A.mfderiv_fold_bijective q).toLinearEquiv,
       fun v => rfl, A.orientation_map_cutOrientation q⟩
   exact DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp (E.selfSeamOnePieceDiffeomorph hj hc3 hl hr)
     G.map (A.fold ∘ Subtype.val)
     (fun q => (A.contMDiff_fold.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
-    (fun q => rfl) _ _ (NoCuts.carrier Q).orientation hG (hA.restrict A.contMDiff_fold _)
+    (fun q => rfl) _ _ (Geometrization.carrier Q).orientation hG (hA.restrict A.contMDiff_fold _)
 
 theorem selfSeamOnePieceDiffeomorph_collar
     (r : Fin (E.selfSeamRegionGeometry hj).torusCount)
@@ -1574,7 +1574,7 @@ theorem selfSeamOnePieceDiffeomorph_collar
     A.sideCollar_apply ⟨E.selfSeamOneIndex hj hc3 hl hr, r⟩ p]
   rfl
 
-def selfSeamOnePieceBlock {d : SeifertData}
+def selfSeamOnePieceBlock {d : Seifert.Data.SeifertData}
     (B : SeifertBlock
       (E.toTorus.restrictAlongCarrier (E.selfSeamSet c j) (E.selfSeamSelected j)
         (E.selfSeam_selected_internal hj)
@@ -1594,12 +1594,12 @@ def selfSeamOnePieceBlock {d : SeifertData}
     rw [he r p hp]
     exact E.selfSeamOnePieceDiffeomorph_collar hj hc3 hl hr (e r) p hp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 theorem seifertFactor_of_centre_selfSeam {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (hE : E.IsMoveFree)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (hE : E.IsMoveFree)
     (hR : ∀ j, E.kind (E.toTorus.rightPiece j) ≠ 1) {c : Fin E.toTorus.components.count}
     (hc : 0 < E.armCount c) {k : Fin E.toTorus.pairing.count}
     (hl : E.toTorus.leftPiece k = c) (hr : E.toTorus.rightPiece k = c) : SeifertFactor Q := by
@@ -1622,4 +1622,4 @@ theorem seifertFactor_of_centre_selfSeam {Q : ConnectedClosedOrientedManifold.{u
   subst i
   exact hP
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

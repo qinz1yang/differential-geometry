@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -58,7 +58,7 @@ theorem handle_point_cases (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem handle_rim_mem_endDisk (h : Fin D.handleCount) (b : Bool) (x : ClosedCell 2) :
     (D.handle h).map (x, iccEnd b) ∈ (D.handle h).endDisk b :=
@@ -285,7 +285,7 @@ theorem ball_image_subset_interior {k : Fin D.vertexCount} (hk : (D.vertex k).Is
 
 end DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem cycle_handle_disjoint (D : DecompositionCertificate W E) (len : ℕ)
     (handleIdx : Fin len → Fin D.handleCount) (hinj : Injective handleIdx) (σ : Fin len → Bool) :

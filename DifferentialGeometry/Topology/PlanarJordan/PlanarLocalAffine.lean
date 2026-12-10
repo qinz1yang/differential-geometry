@@ -76,7 +76,7 @@ theorem exists_diffeomorph_affine_near {e : Plane → Plane} {V : Set Plane} (hV
       id_eq, (hfd y hy).fderiv]
     exact hinv (y + p) hy
   obtain ⟨Φ, h0Φ, hΦU, hΦf⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty hU h0U hfm
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty hU h0U hfm
       hinvf
   have hΦ0 : Φ 0 = e p := by
     rw [← hΦf h0Φ]

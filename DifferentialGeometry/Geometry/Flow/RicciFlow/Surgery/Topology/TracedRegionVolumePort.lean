@@ -12,39 +12,40 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
 theorem volume_ball_ge_along_trace_of_isTracedRegion
     (H : ObservedHistory.{u}) (t v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
     (p : (H.stageAt t).Carrier) {ρ τ K κ R r : ℝ} (hK : 0 ≤ K)
     (h : H.isTracedRegion t p ρ τ K) (hv : (t : ℝ) - τ ≤ v)
-    (A : BackwardPointTrace H (H.activeStage v) (H.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage t)
       (H.activeStage_mono hvt) p)
     (hRρ : R ≤ ρ)
     (hvolume : ∀ s : ℝ, 0 < s → s ≤ R →
       ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t)
           (riemannianBallOf (H.stageMetric (H.activeStage t) t) p s))
     (hr : 0 < r) (hrR : r ≤ R) :
     ENNReal.ofReal (Real.exp (-54 * K * τ) * κ) * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
         (H.stageMetric (H.activeStage v) v)
         (riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r) := by
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
+    DifferentialGeometry.RicciFlow.Surgery.History.exists_common_flow_of_backwardTraces H t p h
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hav : a ≤ v := by change a.val ≤ v.val; rwa [ha]
   have hpU : p ∈ U := by
     rw [← SetLike.mem_coe, hU]
@@ -68,7 +69,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   have hearlier : S.metric v =
       localPullMetric (H.stageMetric (H.activeStage v) v) (f jv) (hf jv) :=
     hmetric jv v ⟨hav, hvt⟩ (H.activeStage_mem v)
-  let B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+  let B : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p :=
     { point := fun j hj hl => f ⟨j, hj, hl⟩ x
       endpoint_eq := hlast x
@@ -88,7 +89,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     rw [hU]
     exact DifferentialGeometry.riemannianBallOf_mono _ _ (hαrR.trans hRρ)
   have hterminalVolume : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel U (S.metric t)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric t)
         (riemannianBallOf (S.metric t) x (α * r)) := by
     rw [hterminal, DifferentialGeometry.Geometry.riemannianVolumeMeasure_ball_restrictOpen_eq_of_subset
       (H.stageMetric (H.activeStage t) t) U x (α * r) hsubset]
@@ -97,7 +98,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     (a := a.val) (b := t.val) (C := K ^ 2) Subset.rfl Subset.rfl hRm
     (show t.val ∈ Icc a.val t.val from ⟨hat, le_rfl⟩)
     (show v.val ∈ Icc a.val t.val from ⟨hav, hvt⟩) x (α * r)
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   norm_num only [hdim, Nat.cast_ofNat, Real.sqrt_sq hK] at hcomparison
   have htime : |(t : ℝ) - v| ≤ τ := by
     rw [abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))]
@@ -118,7 +119,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   rw [hcenter] at hmap
   have hupper : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤
       ENNReal.ofReal (Real.exp (27 * K * τ)) *
-        riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r) := by
@@ -133,11 +134,11 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   have hlower := mul_le_mul' (le_refl (ENNReal.ofReal (Real.exp (-27 * K * τ)))) hupper
   have hcancelVolume : ENNReal.ofReal (Real.exp (-27 * K * τ)) *
       (ENNReal.ofReal (Real.exp (27 * K * τ)) *
-        riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r)) =
-      riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
         (H.stageMetric (H.activeStage v) v)
         (riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r) := by
@@ -160,4 +161,4 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
           hexp, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
   rwa [hcoef] at hlower
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

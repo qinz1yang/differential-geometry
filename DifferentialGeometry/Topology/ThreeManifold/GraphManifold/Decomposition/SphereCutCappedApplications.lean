@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibrePlug_sphereCutCapped :
-    ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (n : ℕ) (E : BoundaryTori W n),
+    ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (n : ℕ) (E : Geometrization.GraphPresentation.BoundaryTori W n),
       W.kind = .withBoundary ∧ n = 2 ∧ Nonempty (SphereCutCapped W S E) := by
   obtain ⟨W, P, -, -, -, d, hW, -, -, hE, hs, hI, -, δ, hδ, hδ1, C, B, hn, h2, fold, hk, hsm,
     hsurj, ho, ht, hf, hrel, -, ⟨K⟩⟩ := exists_fibrePlugCapping.{u}
@@ -26,7 +26,7 @@ theorem exists_fibrePlug_sphereCutCapped :
     ⟨⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, fun {x y} h => (hrel x y).mp h, _, K⟩⟩⟩
 
 theorem SphereCutCapped.components_count_eq_one_iff {W : CompactCarrier.{u}}
-    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {X : SphereCutCapped W S E} {DQ : X.Q.Components} :
     DQ.count = 1 ↔
       X.spherePiece DQ (Fin.cast X.h2.symm 0) = X.spherePiece DQ (Fin.cast X.h2.symm 1) := by

@@ -15,9 +15,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic Set
 open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
@@ -59,13 +59,13 @@ theorem isOpen_image_cutInterior {M : ConnectedClosedOrientedManifold.{u} 3}
       (D.reconstructionAtlas.interiorDiffeomorph.toHomeomorph.isOpenMap _
         (hO.preimage continuous_subtype_val)))
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem noncore_point_stage {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData cores t) (ht : cores.start ≤ t)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆
       (cores.domain i t : Set (cores.model i).Carrier))
-    {Q : OrientedThreeStage.{u}} (h : postStage F.observation t = Q)
+    {Q : EventData.OrientedThreeStage.{u}} (h : postStage F.observation t = Q)
     (C : ConnectedComponents Q.Carrier)
     (dec : TorusDecomposition (Q.toClosedOrientedManifold.component C))
     (i : Fin dec.components.count)
@@ -73,14 +73,14 @@ theorem noncore_point_stage {K : ℕ} {cores : PersistentHyperbolicCores F K} {t
       Disjoint
         ((fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val : Q.Carrier)) ''
           (dec.carrier.pieceInterior (dec.components.piece i) : Set _))
-        ((fun x => cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h)
+        ((fun x => cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h)
             (cores.map c t ht ((D.truncation c).inclusion x))) ''
           ((D.truncation c).core.interior : Set _)))
     (g' : SmoothRiemannianMetric (dec.component i).model (dec.component i).Carrier)
     (p : (dec.component i).Carrier)
     (hp : ENNReal.ofReal 10 < distanceToBoundary (dec.component i) g' p) :
     ((cutPieceMap dec i p).val : Q.Carrier) ∉
-      cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h) '' ⋃ c : Fin cores.count,
+      cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h) '' ⋃ c : Fin cores.count,
         cores.map c t ht '' Set.range (D.truncation c).inclusion := by
   subst h
   rintro ⟨z, hz, hzy⟩
@@ -128,9 +128,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic Set
 open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
@@ -138,7 +138,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem noncore_point {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem noncore_point {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (B : BufferedPersistentCores F (K + 4))

@@ -5,11 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.F
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (tensor00Scalar
-    tensor0SAsRS_apply
-    tensor0SToTensorRS
-    tensor0S_uncurry_cons_eval_orthonormal_natural)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (tensor00Scalar)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (tensor0SAsRS_apply tensor0SToTensorRS tensor0S_uncurry_cons_eval_orthonormal_natural)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
@@ -17,16 +14,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -100,7 +96,7 @@ lemma curvatureCommutatorRemainderSection_slice_eq
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             (curvatureCommutatorRemainderSection (I := I) (M := M) g s S).toSection x)
-            (unitZeroSec (I := I) (M := M) x))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (smoothOrthoFrame (I := I) g x a x)) =
       ∑ i : Fin (Module.finrank ℝ E),
         nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
@@ -137,9 +133,9 @@ lemma curvatureCommutatorRemainderSection_slice_eval_value_local
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
                 (curvatureCommutatorRemainderSection (I := I) (M := M) g s S).toSection x)
-                (unitZeroSec (I := I) (M := M) x))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (smoothOrthoFrame (I := I) g x a x)))
-          (unitZeroSec (I := I) (M := M) x)) m =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       - ∑ k : Fin s,
           Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g s S x)
             (Function.update m k
@@ -156,7 +152,7 @@ lemma curvatureCommutatorRemainderSection_slice_eval_value_local
     (fun T : TensorRSSpace 0 s I x =>
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-          (unitZeroSec (I := I) (M := M) x)) m)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m)
     (curvatureCommutatorRemainderSection_slice_eq (I := I) (M := M) g s S x a)).trans ?_
   refine (eval_unit_finsum (I := I) (M := M) s x Finset.univ
     (fun i => nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
@@ -191,7 +187,7 @@ lemma curvatureCommutatorRemainderSection_value_local
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from T) D) v =
         tensor00Scalar (I := I) (M := M) x D *
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from T)
-            (unitZeroSec (I := I) (M := M) x)) v := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v := by
     intro T
     conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D]
     rw [ContinuousLinearMap.map_smul]
@@ -204,11 +200,11 @@ lemma curvatureCommutatorRemainderSection_value_local
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (curvatureCommutatorRemainderSection (I := I) (M := M) g s S₁).toSection x)
-        (unitZeroSec (I := I) (M := M) x)) (Fin.cons w m) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Fin.cons w m) =
     Tensor0SSpace.eval
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (curvatureCommutatorRemainderSection (I := I) (M := M) g s S₂).toSection x)
-        (unitZeroSec (I := I) (M := M) x)) (Fin.cons w m)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Fin.cons w m)
   rw [tensor0S_uncurry_cons_eval_orthonormal_natural (I := I) g _
     (fun a => smoothOrthoFrame (I := I) g x a x)
     (fun u => DifferentialGeometry.Geometry.Curvature.smoothOrthoFrame_parseval_expand (I := I) (M := M) g x u) w m,
@@ -223,7 +219,7 @@ lemma curvatureCommutatorRemainderSection_value_local
           (tensor0SCurry (I := I) (M := M) s x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
               (curvatureCommutatorRemainderSection (I := I) (M := M) g s S).toSection x)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (smoothOrthoFrame (I := I) g x a x)) m =
         Tensor0SSpace.eval
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
@@ -231,11 +227,11 @@ lemma curvatureCommutatorRemainderSection_value_local
               (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
                 ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
                   (curvatureCommutatorRemainderSection (I := I) (M := M) g s S).toSection x)
-                  (unitZeroSec (I := I) (M := M) x))
+                  (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
                 (smoothOrthoFrame (I := I) g x a x)))
-            (unitZeroSec (I := I) (M := M) x)) m := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
     intro S
-    rw [tensor0SAsRS_apply (I := I) (M := M) x _ (unitZeroSec (I := I) (M := M) x),
+    rw [tensor0SAsRS_apply (I := I) (M := M) x _ (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x),
       tensor00Scalar_unitZeroSec (I := I) (M := M) x, one_smul]
   rw [hbridge S₁, hbridge S₂]
   rw [curvatureCommutatorRemainderSection_slice_eval_value_local (I := I) (M := M) g s S₁ x a m,
@@ -275,11 +271,11 @@ lemma curvatureGradContractionSection_value_local
 
 omit [I.Boundaryless] in
 theorem exists_curvatureGradContractionSection_homTensorRSFieldApply (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ H_R : HomTensorRSField (E := E) (M := M) 0 (s + 1) (s + 1) I,
+    ∃ H_R : Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (s + 1) (s + 1) I,
       ∀ W : SmoothCcTensor g 0 (s + 1),
         curvatureGradContractionSection (I := I) (M := M) g s W =
-          homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R W :=
-  exists_value_local_homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1)
+          Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R W :=
+  Operator.TensorHom.exists_value_local_homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1)
     (fun W => curvatureGradContractionSection (I := I) (M := M) g s W)
     (fun W₁ W₂ x => curvatureGradContractionSection_toSection_add (I := I) (M := M) g s W₁ W₂ x)
     (fun c W x => curvatureGradContractionSection_toSection_smul (I := I) (M := M) g s c W x)
@@ -292,15 +288,15 @@ lemma pointwiseTensorCurv_toSection_add
       (pointwiseTensorCurv (I := I) (M := M) g s S₁).toSection x +
         (pointwiseTensorCurv (I := I) (M := M) g s S₂).toSection x := by
   classical
-  have hRoughGrad : rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+  have hRoughGrad : Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s (S₁ + S₂)) =
-      rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S₁) +
-        rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S₂) := by
+      Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S₁) +
+        Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S₂) := by
     rw [covGrad_add (I := I) (M := M) g 0 s S₁ S₂]
     apply SmoothCcTensor.ext; apply ContMDiffSection.ext; intro y
     rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      rawTensorConnLapSmooth_toSection_apply, rawTensorConnLapSmooth_toSection_apply,
-      rawTensorConnLapSmooth_toSection_apply]
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply, Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply,
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
     rw [show (fun z : M => (covGrad (I := I) (M := M) g 0 s S₁ +
           covGrad (I := I) (M := M) g 0 s S₂).toSection z) =
         (fun z : M => (covGrad (I := I) (M := M) g 0 s S₁).toSection z) +
@@ -318,15 +314,15 @@ lemma pointwiseTensorCurv_toSection_add
         (covGrad (I := I) (M := M) g 0 s S₂).toSection.contMDiff
         (smoothOrthoFrame_smooth (I := I) g z i) z).mdifferentiableAt (by simp)) y
   have hGradRough : covGrad (I := I) (M := M) g 0 s
-        (rawTensorConnLapSmooth (I := I) g 0 s (S₁ + S₂)) =
-      covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S₁) +
-        covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S₂) := by
+        (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s (S₁ + S₂)) =
+      covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S₁) +
+        covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S₂) := by
     rw [← covGrad_add (I := I) (M := M) g 0 s]
     refine congrArg (covGrad (I := I) (M := M) g 0 s) ?_
     apply SmoothCcTensor.ext; apply ContMDiffSection.ext; intro y
     rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      rawTensorConnLapSmooth_toSection_apply, rawTensorConnLapSmooth_toSection_apply,
-      rawTensorConnLapSmooth_toSection_apply]
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply, Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply,
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
     rw [show (fun z : M => (S₁ + S₂).toSection z) =
         (fun z : M => S₁.toSection z) + (fun z : M => S₂.toSection z) from by
       funext z; rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]]
@@ -349,13 +345,13 @@ lemma pointwiseTensorCurv_toSection_smul
     (pointwiseTensorCurv (I := I) (M := M) g s (c • S)).toSection x =
       c • (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x := by
   classical
-  have hRoughGrad : rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+  have hRoughGrad : Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s (c • S)) =
-      c • rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) := by
+      c • Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) := by
     rw [covGrad_smul (I := I) (M := M) g 0 s c S]
     apply SmoothCcTensor.ext; apply ContMDiffSection.ext; intro y
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-      rawTensorConnLapSmooth_toSection_apply, rawTensorConnLapSmooth_toSection_apply]
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply, Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
     rw [show (fun z : M => (c • covGrad (I := I) (M := M) g 0 s S).toSection z) =
         (fun z : M => c • (covGrad (I := I) (M := M) g 0 s S).toSection z) from by
       funext z; rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]]
@@ -366,13 +362,13 @@ lemma pointwiseTensorCurv_toSection_smul
         (covGrad (I := I) (M := M) g 0 s S).toSection.contMDiff
         (smoothOrthoFrame_smooth (I := I) g z i) z).mdifferentiableAt (by simp)) y
   have hGradRough : covGrad (I := I) (M := M) g 0 s
-        (rawTensorConnLapSmooth (I := I) g 0 s (c • S)) =
-      c • covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S) := by
+        (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s (c • S)) =
+      c • covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) := by
     rw [← covGrad_smul (I := I) (M := M) g 0 s]
     refine congrArg (covGrad (I := I) (M := M) g 0 s) ?_
     apply SmoothCcTensor.ext; apply ContMDiffSection.ext; intro y
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-      rawTensorConnLapSmooth_toSection_apply, rawTensorConnLapSmooth_toSection_apply]
+      Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply, Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
     rw [show (fun z : M => (c • S).toSection z) =
         (fun z : M => c • S.toSection z) from by
       funext z; rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]]
@@ -417,11 +413,11 @@ lemma curvatureCommutatorRemainderSection_toSection_smul
   rw [smul_sub]
 
 theorem exists_curvatureCommutatorRemainderSection_homTensorRSFieldApply (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ H_dR : HomTensorRSField (E := E) (M := M) 0 s (s + 1) I,
+    ∃ H_dR : Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 s (s + 1) I,
       ∀ S : SmoothCcTensor g 0 s,
         curvatureCommutatorRemainderSection (I := I) (M := M) g s S =
-          homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S :=
-  exists_value_local_homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1)
+          Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S :=
+  Operator.TensorHom.exists_value_local_homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1)
     (fun S => curvatureCommutatorRemainderSection (I := I) (M := M) g s S)
     (fun S₁ S₂ x => curvatureCommutatorRemainderSection_toSection_add (I := I) (M := M) g s S₁ S₂ x)
     (fun c S x => curvatureCommutatorRemainderSection_toSection_smul (I := I) (M := M) g s c S x)
@@ -429,13 +425,13 @@ theorem exists_curvatureCommutatorRemainderSection_homTensorRSFieldApply (g : Sm
 
 theorem exists_pointwiseTensorCurv_firstOrder_homField_section
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ (H_R : HomTensorRSField (E := E) (M := M) 0 (s + 1) (s + 1) I)
-      (H_dR : HomTensorRSField (E := E) (M := M) 0 s (s + 1) I),
+    ∃ (H_R : Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (s + 1) (s + 1) I)
+      (H_dR : Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 s (s + 1) I),
       ∀ S : SmoothCcTensor g 0 s,
         pointwiseTensorCurv (I := I) (M := M) g s S =
-          homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
+          Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
             (covGrad (I := I) (M := M) g 0 s S) +
-          homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S := by
+          Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S := by
   obtain ⟨H_R, hH_R⟩ := exists_curvatureGradContractionSection_homTensorRSFieldApply (I := I) (M := M) (E := E) g s
   obtain ⟨H_dR, hH_dR⟩ := exists_curvatureCommutatorRemainderSection_homTensorRSFieldApply (I := I) (M := M) (E := E) g s
   refine ⟨H_R, H_dR, fun S => ?_⟩

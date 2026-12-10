@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_parallel_curvatureOperatorImageLine_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -45,7 +45,7 @@ theorem exists_parallel_curvatureOperatorImageLine_at_later_time
 
 theorem exists_local_product_of_curvatureOperatorImage_rank_eq_one_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,

@@ -59,19 +59,21 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
@@ -223,20 +225,20 @@ theorem cyl_snd_le_dist (x y : sphereCylinder) : |x.2 - y.2| ≤ dist x y := by
   exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hd
 
 theorem cyl_fourPoint :
-    Comparison.Toponogov.fourPointComparison 0 (univ : Set sphereCylinder) :=
+    DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set sphereCylinder) :=
   (model_clauses_of_sectional_nonneg slimSphereMetric slimSphereMetricNorm
     slimSphereMetric_sectional_nonneg).2.1
 
 theorem cyl_lineCoordinate (x : sphereCylinder) :
-    Comparison.Toponogov.lineCoordinate slimSphereLine x = x.2 := by
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate slimSphereLine x = x.2 := by
   have hcomp := cyl_fourPoint
   let a := x.2
-  let b := Comparison.Toponogov.lineCoordinate slimSphereLine x
+  let b := DifferentialGeometry.Geometry.Comparison.lineCoordinate slimSphereLine x
   let c := dist x (slimSphereLine 0) ^ 2
   have hh (t : ℝ) : 2 * (b - a) * t ≤ c - a ^ 2 := by
     have hl := cyl_snd_le_dist x (slimSphereLine t)
     change |x.2 - t| ≤ dist x (slimSphereLine t) at hl
-    have hs := Comparison.Toponogov.sq_dist_isometry_line hcomp slimSphereLine_isometry x t
+    have hs := DifferentialGeometry.Geometry.Comparison.sq_dist_isometry_line hcomp slimSphereLine_isometry x t
     have hsq := sq_le_sq₀ (abs_nonneg (x.2 - t)) dist_nonneg |>.2 hl
     rw [sq_abs] at hsq
     dsimp [a, b, c]
@@ -270,7 +272,7 @@ theorem cyl_isometry_line (z : S2) : Isometry (fun t : ℝ => ((z, t) : sphereCy
 
 theorem cyl_sq_dist (x y : sphereCylinder) :
     dist x y ^ 2 = (x.2 - y.2) ^ 2 + sphereDist x.1 y.1 ^ 2 := by
-  have h := Comparison.Toponogov.sq_dist_calibrated_lines cyl_fourPoint
+  have h := DifferentialGeometry.Geometry.Comparison.sq_dist_calibrated_lines cyl_fourPoint
     slimSphereLine_isometry (cyl_isometry_line x.1) (cyl_isometry_line y.1)
     (fun t => by
       rw [cyl_lineCoordinate, cyl_lineCoordinate]; simp)
@@ -289,7 +291,7 @@ theorem loopCover_eq_iff {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder} :
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change ((x.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) = ((y.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [DifferentialGeometry.Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
+  rw [DifferentialGeometry.Geometry.Exponential.Flat.addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -474,7 +476,7 @@ theorem loopCoverS_eq_iff {ℓ : ℝ} (a : ℝ) (hℓ : 0 < ℓ) {x y : sphereCy
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change (((x.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) = (((y.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [DifferentialGeometry.Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
+  rw [DifferentialGeometry.Geometry.Exponential.Flat.addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -624,9 +626,9 @@ theorem exists_loop_curvature_bounds (K : ℕ) :
 
 theorem loopVolume_ge_cyl (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 0 < ε) (h2 : 2 * ε ≤ ℓ)
     (z : S2) :
-    Integral.Measure.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric
         (Metric.ball ((z, 0) : sphereCylinder) ε) ≤
-      Integral.Measure.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ hℓ)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ hℓ)
         {y | riemannianEDistOf (loopMetric ℓ hℓ) (loopCoverS ℓ a (z, 0)) y <
           ENNReal.ofReal ε} := by
   let _ : MeasurableSpace sphereCylinder := borel _
@@ -670,7 +672,7 @@ theorem loopVolume_ge_cyl (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 0 < �
     have hfun : (Φ.toPartialEquiv : sphereCylinder → SphereLoop) = loopCoverS ℓ a := hΦ
     rw [hfun]
     exact (loopCoverS_inner ℓ a hℓ x v w).symm
-  have hvol := Integral.Measure.riemannianVolumeMeasure_image_of_partialIsometry
+  have hvol := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry
     slimSphereMetric (loopMetric ℓ hℓ) Φ hmet (A := U) Metric.isOpen_ball.measurableSet
     (by rw [hs])
   have hfun : (Φ.toPartialEquiv : sphereCylinder → SphereLoop) = loopCoverS ℓ a := hΦ
@@ -691,13 +693,13 @@ theorem loopVolume_ge_cyl (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 0 < �
 theorem exists_loop_volume {ε : ℝ} (hε : 0 < ε) (z : S2) :
     ∃ w : ℝ, 0 < w ∧ ∀ (ℓ a : ℝ) (hℓ : 0 < ℓ), 2 * ε ≤ ℓ →
       ENNReal.ofReal w ≤
-        Integral.Measure.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ hℓ)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ hℓ)
           {y | riemannianEDistOf (loopMetric ℓ hℓ) (loopCoverS ℓ a (z, 0)) y <
             ENNReal.ofReal ε} := by
   have hpos : MeasureTheory.Measure.IsOpenPosMeasure
-      (Integral.Measure.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric) :=
-    Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure slimSphereMetric
-  have h0 : 0 < Integral.Measure.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric) :=
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure slimSphereMetric
+  have h0 : 0 < Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC sphereCylinder slimSphereMetric
       (Metric.ball ((z, 0) : sphereCylinder) ε) :=
     Metric.isOpen_ball.measure_pos _ ⟨(z, 0), mem_ball_self hε⟩
   obtain ⟨w, hw, hwμ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h0

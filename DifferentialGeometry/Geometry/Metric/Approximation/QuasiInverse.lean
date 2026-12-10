@@ -10,9 +10,9 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
-namespace PointedBallApprox
+
 
 theorem exists_of_injOn_of_distortion
     {X Y : Type*} [MetricSpace X] [MetricSpace Y] {q : X} {p : Y} {f : X → Y} (hfq : f q = p)
@@ -47,6 +47,6 @@ theorem exists_of_injOn_of_distortion
     rw [hspec z hzb hfz, dist_self]
     exact hε
 
-end PointedBallApprox
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

@@ -19,9 +19,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -144,7 +144,7 @@ theorem markedRestorationFill_positive
     (K S : CompactCarrier.{u})
     (hK : K.kind = .withBoundary) (hS : S.kind = .withBoundary)
     [Nonempty K.Carrier] [Nonempty S.Carrier]
-    (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+    (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
     (hι : ContMDiff K.model (𝓡 3) ∞ ι)
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
@@ -198,19 +198,19 @@ theorem markedRestorationFill_positive
       (by simp only [neg_one_mul, neg_div, sub_eq_add_neg])
   obtain ⟨OF, hOF⟩ := exists_manifoldOrientation_pullback S.model (𝓡 3) (by simp)
     F hFs hFb M.orientation
-  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfZero)
+  let p : Torus × EuclideanHalfSpace 1 := (DehnFilling.torusBase, halfZero)
   let L : TangentSpace halfCollarModel p ≃ₗ[ℝ] TangentSpace K.model (Γ.collar 0 p) :=
     carrierSurgeryPatchTangentEquiv (Γ.collar 0)
-      ((Γ.source_eq 0).symm ▸ zero_mem_halfCollarSource torusBase)
+      ((Γ.source_eq 0).symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)
   let R : TangentSpace halfCollarModel p ≃ₗ[ℝ] TangentSpace S.model (c p) :=
-    carrierSurgeryPatchTangentEquiv c (hc.symm ▸ zero_mem_halfCollarSource torusBase)
+    carrierSurgeryPatchTangentEquiv c (hc.symm ▸ zero_mem_halfCollarSource DehnFilling.torusBase)
   obtain ⟨H, hH, hHO⟩ := hO (Γ.collar 0 p)
   let J := differentialEquivOfBijective S.model (𝓡 3) F hFb (c p)
-  have hp : (torusBase, (0 : ℝ)) ∈ (regularFibreRestorationSignedTube M φ).source := by
+  have hp : (DehnFilling.torusBase, (0 : ℝ)) ∈ (regularFibreRestorationSignedTube M φ).source := by
     rw [regularFibreRestorationSignedTube_source M φ h3]
     change -1 < (0 : ℝ) ∧ (0 : ℝ) < 1
     norm_num
-  let A : TangentSpace signedCollarModel (torusBase, (0 : ℝ)) ≃ₗ[ℝ]
+  let A : TangentSpace signedCollarModel (DehnFilling.torusBase, (0 : ℝ)) ≃ₗ[ℝ]
       TangentSpace (𝓡 3) (ι (Γ.collar 0 p)) :=
     carrierSurgeryPatchTangentEquiv (regularFibreRestorationSignedTube M φ) hp
   let B := surgeryHalfSignedTangent 1 (by norm_num) p
@@ -224,7 +224,7 @@ theorem markedRestorationFill_positive
     rw [one_mul]
   have hL : L.trans H.toLinearEquiv = B.trans A := by
     have hd := restorationCollar_derivative M φ h3 (Γ.collar 0) (Γ.source_eq 0) ι
-      hι 1 hKcollar torusBase
+      hι 1 hKcollar DehnFilling.torusBase
     apply LinearEquiv.ext
     intro v
     change H.toContinuousLinearMap (L v) = A (B v)
@@ -232,7 +232,7 @@ theorem markedRestorationFill_positive
     exact congrArg (fun E => E v) hd
   have hR : R.trans J.toLinearEquiv =
       (B.trans surgerySignedNormalReflection).trans A := by
-    have hd := restorationCollar_derivative M φ h3 c hc F hFs (-1) hFcollar torusBase
+    have hd := restorationCollar_derivative M φ h3 c hc F hFs (-1) hFcollar DehnFilling.torusBase
     have heR : R.trans J.toLinearEquiv =
         (surgeryHalfSignedTangent (-1) (by norm_num) p).trans A := by
       apply LinearEquiv.ext
@@ -240,10 +240,10 @@ theorem markedRestorationFill_positive
       exact congrArg (fun E => E v) hd
     exact heR.trans (congrArg (fun E => E.trans A) (surgeryHalfSignedTangent_negative p))
   have hpoint : F (c p) = ι (Γ.collar 0 p) := by
-    rw [hFcollar p (zero_mem_halfCollarSource torusBase),
-      hKcollar p (zero_mem_halfCollarSource torusBase)]
+    rw [hFcollar p (zero_mem_halfCollarSource DehnFilling.torusBase),
+      hKcollar p (zero_mem_halfCollarSource DehnFilling.torusBase)]
     apply congrArg (regularFibreRestorationSignedTube M φ)
-    change (torusBase, (-1 : ℝ) * 0) = (torusBase, (1 : ℝ) * 0)
+    change (DehnFilling.torusBase, (-1 : ℝ) * 0) = (DehnFilling.torusBase, (1 : ℝ) * 0)
     simp
   have hJO : Orientation.map (Fin 3) J.toLinearEquiv (OF.orientation (c p)) =
       M.orientation.orientation (ι (Γ.collar 0 p)) := by
@@ -261,7 +261,7 @@ theorem markedRestorationFill_positive
   rw [hR] at hright
   have hn : Orientation.map (Fin 3) L.symm (K.orientation.orientation (Γ.collar 0 p)) =
       -Orientation.map (Fin 3) R.symm (S.orientation.orientation (c p)) :=
-    markedNative_reversing K S hK hS (Γ.collar 0) c (Γ.source_eq 0) hc hrev torusBase
+    markedNative_reversing K S hK hS (Γ.collar 0) c (Γ.source_eq 0) hc hrev DehnFilling.torusBase
   have hsamePoint : OF.orientation (c p) = S.orientation.orientation (c p) := by
     apply (Orientation.map (Fin 3) R.symm).injective
     have hh := orientation_map_trans_symm_surgerySignedNormalReflection_eq_neg B A (M.orientation.orientation (ι (Γ.collar 0 p)))
@@ -283,7 +283,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -300,7 +300,7 @@ variable (M Q : ConnectedClosedOrientedManifold.{u} 3)
       M.orientation.orientation (ι k))
   (hmem : ∀ k, ι k ∈ c.toBallChart.interior)
   (A : K.Carrier → Q.Carrier)
-  (hA : IsOrientedFold (C := K) (W := NoCuts.carrier Q) A)
+  (hA : IsOrientedFold (C := K) (W := Geometrization.carrier Q) A)
   (hsquare : ∀ k, F ⟨ι k, hmem k⟩ = A k)
 
 include hsι hO hA hsquare in

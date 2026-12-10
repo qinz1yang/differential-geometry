@@ -18,8 +18,7 @@ open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -29,11 +28,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem metric_complete
     (g : SmoothRiemannianMetric I M) :
     RiemannianMetricComplete (I := I) g := by
@@ -55,7 +54,7 @@ private theorem metric_complete
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem exists_rm_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a T : Real} (hslab : Icc a T ⊆ D.regular) :
     ∃ K : Real, ∀ q ∈ Icc a T, ∀ z : M,
       normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
@@ -63,40 +62,40 @@ private theorem exists_rm_bound
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
         (Icc a T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     let e := trivializationAt E (TangentSpace I) x₀
     have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞)
-        (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
+        (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) e.baseSet :=
       e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞)
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
     have hbridge : ∀ {x : M}, x ∈ e.baseSet →
         ∀ k : Fin (Module.finrank Real E),
-          e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k x =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k x := by
+          e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k x =
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k x := by
       intro x hx k
-      rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx]
-      unfold Bundle.Trivialization.basisAt DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
+      unfold Bundle.Trivialization.basisAt DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
       rw [Module.Basis.map_apply]
-      exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
     have h := hS.smoothMetric.frameCompSmooth
-      (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j
-    refine (h.mono (prod_mono hslab (Subset.refl _))).congr ?_
+      (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) hframe i j
+    refine (h.mono (_root_.Set.prod_mono hslab (Subset.refl _))).congr ?_
     intro p hp
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j
       ]
   obtain ⟨K, _hK, hbound⟩ :=
     DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) S.metric S.metric S.metric
       hgram hgram hgram
   refine ⟨K, ?_⟩
   intro q hq z
-  simpa only [SolutionFamily.family, SolutionFamily.rm04, metricRm04_apply,
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
     metricRm04At]
     using hbound q hq z
 
 theorem redVolume_late_low [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a₀ a omega : Real} (ha₀a : a₀ < a) (haomega : a < omega)
     (hreg : Ico a₀ omega ⊆ D.regular) (x₀ : M) :
     ∃ v₀ : ENNReal, 0 < v₀ ∧

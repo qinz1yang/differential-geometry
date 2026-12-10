@@ -20,7 +20,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -589,16 +589,16 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     rw [GradientLikeStrip.flow_flow, show T₂ + (f p + B.ε - B.c) = 0 by rw [hT₂]; ring,
       GradientLikeStrip.flow_zero]
   have hright : ∀ X, X ∈ (B.D.chart p hpc).χ '' {y | morseNorm n y < (B.D.chart p hpc).R} →
-      f X = f p + B.ε → ModelField.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) = 0 →
+      f X = f p + B.ε → Morse.Strip.Foundations.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) = 0 →
       X ∈ (B.D.chart p hpc).χ '' (B.D.chart p hpc).rightModelSphere B.ε := by
     rintro _ ⟨y, hyR, rfl⟩ hfl hJ
     have hyR' : morseNorm n y < (B.D.chart p hpc).R := hyR
     rw [(B.D.chart p hpc).χ.left_inv ((B.D.chart p hpc).hsrc y hyR'.le)] at hJ
     rw [(B.D.chart p hpc).hnorm y hyR'.le] at hfl
     have hv : posPart (B.D.chart p hpc).hk y ≠ 0 :=
-      ModelField.posPart_ne_zero_of_lt_nf _ (c := f p) (by rw [hfl]; linarith)
-    have hu : negPart (B.D.chart p hpc).hk y = 0 := (ModelField.scaledNegativePart_eq_zero_iff _ hv).1 hJ
-    have hn := ModelField.nf_sub_eq (B.D.chart p hpc).hk (f p) y
+      Morse.Strip.Foundations.posPart_ne_zero_of_lt_nf _ (c := f p) (by rw [hfl]; linarith)
+    have hu : negPart (B.D.chart p hpc).hk y = 0 := (Morse.Strip.Foundations.scaledNegativePart_eq_zero_iff _ hv).1 hJ
+    have hn := Morse.Rearrangement.nf_sub_eq (B.D.chart p hpc).hk (f p) y
     rw [hfl, hu, norm_zero] at hn
     refine ⟨y, ⟨hu, ?_⟩, rfl⟩
     linarith
@@ -828,8 +828,8 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     subst h
     exact ⟨rfl, Iff.rfl⟩
   have hgenp : ∀ (d d' : MorseNormalChart I f p) (_ : d' = d) (hl : d'.k = d.k) (X : M)
-      (j : Fin d'.k), ModelField.scaledNegativePart d'.hk (d'.χ.symm X) j =
-        ModelField.scaledNegativePart d.hk (d.χ.symm X) (Fin.cast hl j) := by
+      (j : Fin d'.k), Morse.Strip.Foundations.scaledNegativePart d'.hk (d'.χ.symm X) j =
+        Morse.Strip.Foundations.scaledNegativePart d.hk (d.χ.symm X) (Fin.cast hl j) := by
     intro d d' h hl X j
     subst h
     rfl
@@ -843,7 +843,7 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
   have hE0 : ∀ w, (w ∘ Fin.cast hk = 0 ↔ w = 0) := fun w => (hgenq _ _ (hEchart q hqc) hk w).2
   have hEmap : ∀ w (j : Fin (E.chart p hpc).k),
       (E.sardMap p hqc B.ε B.c B.ε hpc (w ∘ Fin.cast hk)) j =
-        ModelField.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm (E.flow T₂ (E.flow T₁ (x₁ w))))
+        Morse.Strip.Foundations.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm (E.flow T₂ (E.flow T₁ (x₁ w))))
           (Fin.cast hl j) := by
     intro w j
     unfold GradientLikeStrip.sardMap
@@ -857,8 +857,8 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
         (E.chart p hpc).χ '' {y | morseNorm n y < (E.chart p hpc).R}) ↔ _
     rw [hEland w, hball, Ne, hE0 w]
   have hJzero : ∀ (X : M), (∀ j : Fin (E.chart p hpc).k,
-      ModelField.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) (Fin.cast hl j) = 0) ↔
-      ModelField.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) = 0 := by
+      Morse.Strip.Foundations.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) (Fin.cast hl j) = 0) ↔
+      Morse.Strip.Foundations.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm X) = 0 := by
     intro X
     constructor
     · intro h
@@ -896,7 +896,7 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     refine ⟨hv0, fun hvK => ?_⟩
     obtain ⟨y, hy, hyz⟩ := hvK
     have hL := hEin v hv0 y hy hyz.symm
-    have hJ : ModelField.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm
+    have hJ : Morse.Strip.Foundations.scaledNegativePart (B.D.chart p hpc).hk ((B.D.chart p hpc).χ.symm
         (B.D.flow T₂ (Ch.φ (H₁ y)))) = 0 := by
       rw [← hJzero, ← hL]
       intro j
@@ -906,7 +906,7 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     have hmem := hright _ (hL ▸ hvL) (hfland _ (Ch.level _ (hKU' hH₁y))) hJ
     have hyA : y ∈ whitneyA (n - 1) ℓ := (hA y (hKU hy)).1 (by rw [hyz]; exact hLS v hv0)
     exact hH₁ y hyA (hKU hy) ((hB _ (hKU hH₁y)).1 (hRS _ hmem))
-  have hcd := SardData.congr_data hk hl hU₀o (S := S) (U := U₀)
+  have hcd := Morse.Handle.Middle.Configuration.congr_data hk hl hU₀o (S := S) (U := U₀)
     (S' := E.sardMap p hqc B.ε B.c B.ε hpc) (U' := E.sardDom p hqc B.ε B.c B.ε hpc)
     (fun w => ⟨fun h => ⟨(hagreeG w h.1.2).1.1 h.1.1, (hSz w h.1.2).2 h.2⟩,
       fun h => by
@@ -914,8 +914,8 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
         exact ⟨⟨(hagreeG w hG).1.2 h.1, hG⟩, (hSz w hG).1 h.2⟩⟩)
     (fun w hw _ => Filter.mem_of_superset (hU₀o.mem_nhds hw)
       (fun v hv => ⟨(hagreeG v hv.2).1.1 hv.1, (hagreeG v hv.2).2⟩))
-  have hw₁Z : w₁ ∈ SardData.zeros S Dom := ⟨hw₁D, hw₁n, hw₁S⟩
-  have hw₂Z : w₂ ∈ SardData.zeros S Dom := ⟨hw₂D, hw₂n, hw₂S⟩
+  have hw₁Z : w₁ ∈ Morse.Handle.Middle.Configuration.zeros S Dom := ⟨hw₁D, hw₁n, hw₁S⟩
+  have hw₂Z : w₂ ∈ Morse.Handle.Middle.Configuration.zeros S Dom := ⟨hw₂D, hw₂n, hw₂S⟩
   have hw₁K : z w₁ ∈ Ch.φ '' K := ⟨_, hP₁K, hx₁'⟩
   have hw₂K : z w₂ ∈ Ch.φ '' K := ⟨_, hP₂K, hx₂'⟩
   have hne : w₁ ≠ w₂ := by
@@ -923,7 +923,7 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     have h := hs₁
     rw [heq, hs₂] at h
     norm_num at h
-  have hZset : SardData.zeros S U₀ = SardData.zeros S Dom \ {w₁, w₂} := by
+  have hZset : Morse.Handle.Middle.Configuration.zeros S U₀ = Morse.Handle.Middle.Configuration.zeros S Dom \ {w₁, w₂} := by
     ext v
     constructor
     · rintro ⟨⟨hvD, hvG⟩, hvn, hvS⟩
@@ -944,9 +944,9 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
         exact hzinj v w₂ hv0 hw₂0 hvn hw₂n (hyz.symm.trans hx₂')
       · left
         exact hzinj v w₁ hv0 hw₁0 hvn hw₁n (hyz.symm.trans hx₁')
-  have hfin : (SardData.zeros S Dom).Finite := B.sardZeros_finite hf hp hq htr
-  have hdecomp : SardData.zeros S Dom =
-      insert w₁ (insert w₂ (SardData.zeros S Dom \ {w₁, w₂})) := by
+  have hfin : (Morse.Handle.Middle.Configuration.zeros S Dom).Finite := B.sardZeros_finite hf hp hq htr
+  have hdecomp : Morse.Handle.Middle.Configuration.zeros S Dom =
+      insert w₁ (insert w₂ (Morse.Handle.Middle.Configuration.zeros S Dom \ {w₁, w₂})) := by
     ext v
     simp only [mem_insert_iff, Set.mem_sdiff, mem_singleton_iff]
     constructor
@@ -960,26 +960,26 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
       · exact hw₁Z
       · exact hw₂Z
       · exact hv
-  have hfin' : (SardData.zeros S Dom \ {w₁, w₂}).Finite := hfin.subset sdiff_subset
-  have hn₂ : w₂ ∉ SardData.zeros S Dom \ {w₁, w₂} := fun h => h.2 (Or.inr rfl)
-  have hn₁ : w₁ ∉ insert w₂ (SardData.zeros S Dom \ {w₁, w₂}) := by
+  have hfin' : (Morse.Handle.Middle.Configuration.zeros S Dom \ {w₁, w₂}).Finite := hfin.subset sdiff_subset
+  have hn₂ : w₂ ∉ Morse.Handle.Middle.Configuration.zeros S Dom \ {w₁, w₂} := fun h => h.2 (Or.inr rfl)
+  have hn₁ : w₁ ∉ insert w₂ (Morse.Handle.Middle.Configuration.zeros S Dom \ {w₁, w₂}) := by
     rintro (h | h)
     · exact hne h
     · exact h.2 (Or.inl rfl)
   obtain ⟨_, _, htr'⟩ := htr
-  have htrS : SardData.transverse S Dom := htr'
-  change SardData.transverse (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc) ∧
-    SardData.count (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc) =
-      SardData.count S Dom ∧
-    (SardData.zeros (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc)).ncard + 2 =
-      (SardData.zeros S Dom).ncard
+  have htrS : Morse.Handle.Middle.Configuration.transverse S Dom := htr'
+  change Morse.Handle.Middle.Configuration.transverse (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc) ∧
+    Morse.Handle.Middle.Configuration.count (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc) =
+      Morse.Handle.Middle.Configuration.count S Dom ∧
+    (Morse.Handle.Middle.Configuration.zeros (E.sardMap p hqc B.ε B.c B.ε hpc) (E.sardDom p hqc B.ε B.c B.ε hpc)).ncard + 2 =
+      (Morse.Handle.Middle.Configuration.zeros S Dom).ncard
   refine ⟨hcd.1.2 fun w hw hSw => htrS w hw.1 hSw, ?_, ?_⟩
   · rw [hcd.2.1]
-    unfold SardData.count
+    unfold Morse.Handle.Middle.Configuration.count
     rw [hZset]
     conv_rhs => rw [hdecomp, finsum_mem_insert _ hn₁ (hfin'.insert w₂), finsum_mem_insert _ hn₂ hfin']
-    have h1 : SardData.sign S w₁ = 1 := hs₁
-    have h2 : SardData.sign S w₂ = -1 := hs₂
+    have h1 : Morse.Handle.Middle.Configuration.sign S w₁ = 1 := hs₁
+    have h2 : Morse.Handle.Middle.Configuration.sign S w₂ = -1 := hs₂
     rw [h1, h2]
     ring
   · rw [hcd.2.2, hZset]

@@ -30,8 +30,8 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem abs_edgeValueQuotient_sub_model_le {Δ μ τ h l d b r F G ρ : ℝ}
     (hΔ : 0 < Δ) (hl : 0 ≤ l)
@@ -124,7 +124,7 @@ theorem eventually_edgeValueComparison
   have hxΩ := hΩ x x.property
   have hr0 : 0 ≤ dist (Φ x).snd z₀ := dist_nonneg
   have hsq : dist (x : N) q ^ 2 = (Φ x).fst ^ 2 + dist (Φ x).snd z₀ ^ 2 := by
-    rw [← Φ.dist_eq, hΦq, dist_withLp_two_prod, Real.sq_sqrt (by positivity)]
+    rw [← Φ.dist_eq, hΦq, DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod, Real.sq_sqrt (by positivity)]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero, sq_abs]
   have hxp : dist (x : N) q ≤ 15 * Δ := by
     have hfst := abs_le.mp hxΩ.1

@@ -12,8 +12,8 @@ noncomputable section
 open Set Bundle TopologicalSpace Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Coordinates.Frame
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -60,21 +60,21 @@ theorem tensor0SFamilyContinuousOnSet.of_open_cover
     (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
     (fun p : P => p.1.1.2) hb hslot
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 end
 
 noncomputable section
 open Set Bundle TopologicalSpace
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Coordinates.Frame
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem MetricFamilySmoothOn.of_open_cover
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M}
     {ι : Type*} (U : ι → Opens M) (hcover : ∀ x : M, ∃ i, x ∈ U i)
     (hg : ∀ i, MetricFamilySmoothOn D (fun t => (g t).restrictOpen (U i))) :
@@ -100,11 +100,11 @@ theorem chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover
     {ι : Type*} (U : ι → Opens M) (hcover : ∀ x : M, ∃ i, x ∈ U i)
     (hg : ∀ k (x : U k) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U k => chartGramMatrix ((g p.1).restrictOpen (U k)) x p.2 i j)
+        (fun p : ℝ × U k => Coordinates.chartGramMatrix ((g p.1).restrictOpen (U k)) x p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) :
     ∀ (x : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (g p.1) x p.2 i j)
+        (fun p : ℝ × M => Coordinates.chartGramMatrix (g p.1) x p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro x i j
@@ -141,5 +141,5 @@ theorem chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover
   rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
   exact h.2
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 end

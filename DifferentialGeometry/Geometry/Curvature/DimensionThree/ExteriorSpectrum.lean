@@ -352,7 +352,7 @@ end Matrix
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open _root_.Bundle Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -394,8 +394,8 @@ omit [IsManifold I ∞ M] in
     traceNormalizedCurvatureOperatorMatrixAt (I := I) x basis A i j =
       2 * tensor04StandardAt (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) x)
-        (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-        (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) := by
   rfl
 
 omit [IsManifold I ∞ M] in
@@ -406,8 +406,8 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum
       2 * ∑ i : Fin 3,
         tensor04StandardAt (I := I) (M := M)
           (A : Tensor04At (I := I) (M := M) x)
-          (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) := by
+          (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) := by
   rw [traceNormalizedCurvatureOperatorMatrixAt,
     traceNormalizedCurvatureOperatorMatrix3_trace,
     curvatureOperatorMatrixAt_trace_eq_sectionalSum]
@@ -486,7 +486,7 @@ theorem traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
   conv_rhs => rw [Fin.sum_univ_three]
   rw [hTrace 0 0, hTrace 1 1, hTrace 2 2]
   simp only [metricAlgebraicCurvatureTensorAt_coe, tensor04StandardAt_apply,
-    Fin.sum_univ_three, delta3, Tensor.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq,
+    Fin.sum_univ_three, delta3, Analysis.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq,
     ↓reduceIte, one_mul, zero_mul]
   have hsymm := metricRm04At_mem_algebraicCurvatureTensorSubmodule
     (I := I) (M := M) g x
@@ -559,19 +559,19 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 open scoped BigOperators
 
 theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
     (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hR : AlgebraicCurvatureSymmetries3 R) (i j : Fin 3) :
     curvatureOperatorReaction3
-        (fun p q => 2 * R (Tensor.LinearAlgebra.bivectorIndex3 p).1 (Tensor.LinearAlgebra.bivectorIndex3 p).2
-          (Tensor.LinearAlgebra.bivectorIndex3 q).2 (Tensor.LinearAlgebra.bivectorIndex3 q).1) i j =
-      let a := (Tensor.LinearAlgebra.bivectorIndex3 i).1
-      let b := (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      let c := (Tensor.LinearAlgebra.bivectorIndex3 j).2
-      let d := (Tensor.LinearAlgebra.bivectorIndex3 j).1
+        (fun p q => 2 * R (Analysis.LinearAlgebra.bivectorIndex3 p).1 (Analysis.LinearAlgebra.bivectorIndex3 p).2
+          (Analysis.LinearAlgebra.bivectorIndex3 q).2 (Analysis.LinearAlgebra.bivectorIndex3 q).1) i j =
+      let a := (Analysis.LinearAlgebra.bivectorIndex3 i).1
+      let b := (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      let c := (Analysis.LinearAlgebra.bivectorIndex3 j).2
+      let d := (Analysis.LinearAlgebra.bivectorIndex3 j).1
       4 * ((-bComp delta3 R a b c d) - (-bComp delta3 R a b d c) +
         (-bComp delta3 R a c b d) - (-bComp delta3 R a d b c)) := by
   let Ric := fun p q => -standardRicci3 R p q
@@ -592,10 +592,10 @@ theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
       (curvatureOperatorMatrixOfRicci Ric)) i) j
   rw [← curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction Ric hRic] at hnorm
   change curvatureOperatorReaction3
-      (fun p q => 2 * rm Ric (Tensor.LinearAlgebra.bivectorIndex3 p).1 (Tensor.LinearAlgebra.bivectorIndex3 p).2
-        (Tensor.LinearAlgebra.bivectorIndex3 q).2 (Tensor.LinearAlgebra.bivectorIndex3 q).1) i j =
-    2 * (-2 * Bsharp Ric (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1) at hnorm
+      (fun p q => 2 * rm Ric (Analysis.LinearAlgebra.bivectorIndex3 p).1 (Analysis.LinearAlgebra.bivectorIndex3 p).2
+        (Analysis.LinearAlgebra.bivectorIndex3 q).2 (Analysis.LinearAlgebra.bivectorIndex3 q).1) i j =
+    2 * (-2 * Bsharp Ric (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1) at hnorm
   rw [← hrep] at hnorm
   rw [hnorm]
   dsimp only
@@ -619,12 +619,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem orthonormal_bivector_family (b : OrthonormalBasis (Fin 3) ℝ E) :
     Orthonormal ℝ (fun i : Fin 3 => exteriorPower.ιMulti ℝ 2
-      ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2]) := by
+      ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2]) := by
   rw [orthonormal_iff_ite]
   intro i j
   rw [exteriorPower.inner_ιMulti_ιMulti, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Tensor.LinearAlgebra.bivectorIndex3, b.inner_eq_ite]
+    simp [Analysis.LinearAlgebra.bivectorIndex3, b.inner_eq_ite]
 
 def curvatureBivectorBasis (b : OrthonormalBasis (Fin 3) ℝ E) :
     OrthonormalBasis (Fin 3) ℝ (⋀[ℝ]^2 E) :=
@@ -635,11 +635,11 @@ def curvatureBivectorBasis (b : OrthonormalBasis (Fin 3) ℝ E) :
 
 @[simp] theorem curvatureBivectorBasis_apply (b : OrthonormalBasis (Fin 3) ℝ E) (i : Fin 3) :
     curvatureBivectorBasis b i = exteriorPower.ιMulti ℝ 2
-      ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2] := by
+      ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2] := by
   exact congrFun (OrthonormalBasis.coe_mk _ _) i
 
 def bivectorOrderEmbedding (i : Fin 3) : Fin 2 ↪o Fin 3 :=
-  OrderEmbedding.ofStrictMono ![(Tensor.LinearAlgebra.bivectorIndex3 i).1, (Tensor.LinearAlgebra.bivectorIndex3 i).2]
+  OrderEmbedding.ofStrictMono ![(Analysis.LinearAlgebra.bivectorIndex3 i).1, (Analysis.LinearAlgebra.bivectorIndex3 i).2]
     (by
       intro a c h
       fin_cases a <;> fin_cases c <;> norm_num at h
@@ -653,9 +653,9 @@ def curvatureBivectorIndexEquiv : Fin 3 ≃ Set.powersetCard (Fin 3) 2 :=
       have he := Set.powersetCard.ofFinEmbEquiv.injective h
       have h0 := congrArg (fun f : Fin 2 ↪o Fin 3 => f 0) he
       have h1 := congrArg (fun f : Fin 2 ↪o Fin 3 => f 1) he
-      change (Tensor.LinearAlgebra.bivectorIndex3 i).1 = (Tensor.LinearAlgebra.bivectorIndex3 j).1 at h0
-      change (Tensor.LinearAlgebra.bivectorIndex3 i).2 = (Tensor.LinearAlgebra.bivectorIndex3 j).2 at h1
-      fin_cases i <;> fin_cases j <;> simp_all [Tensor.LinearAlgebra.bivectorIndex3]
+      change (Analysis.LinearAlgebra.bivectorIndex3 i).1 = (Analysis.LinearAlgebra.bivectorIndex3 j).1 at h0
+      change (Analysis.LinearAlgebra.bivectorIndex3 i).2 = (Analysis.LinearAlgebra.bivectorIndex3 j).2 at h1
+      fin_cases i <;> fin_cases j <;> simp_all [Analysis.LinearAlgebra.bivectorIndex3]
     · rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card, Set.powersetCard.card]
       norm_num)
 
@@ -680,23 +680,23 @@ theorem traceNormalizedCurvatureEndomorphism_toMatrix
     (hT : IsAlgCurvForm (fun x y z w => T ![x, y, z, w])) :
     LinearMap.toMatrix (curvatureBivectorBasis b).toBasis (curvatureBivectorBasis b).toBasis
       (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap =
-      fun i j => 2 * T ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
-        b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1] := by
+      fun i j => 2 * T ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2,
+        b (Analysis.LinearAlgebra.bivectorIndex3 j).2, b (Analysis.LinearAlgebra.bivectorIndex3 j).1] := by
   ext i j
   rw [LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis_repr_apply,
     OrthonormalBasis.repr_apply_apply, OrthonormalBasis.coe_toBasis,
     real_inner_comm, curvatureBivectorBasis_apply, curvatureBivectorBasis_apply]
   change ⟪exteriorPower.traceNormalizedCurvatureEndomorphism T hT
-    (exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 j).1, b (Tensor.LinearAlgebra.bivectorIndex3 j).2]),
-    exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2]⟫ = _
+    (exteriorPower.ιMulti ℝ 2 ![b (Analysis.LinearAlgebra.bivectorIndex3 j).1, b (Analysis.LinearAlgebra.bivectorIndex3 j).2]),
+    exteriorPower.ιMulti ℝ 2 ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2]⟫ = _
   rw [exteriorPower.inner_traceNormalizedCurvatureEndomorphism_ιMulti]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [hT.pair_swap (b (Tensor.LinearAlgebra.bivectorIndex3 j).1) (b (Tensor.LinearAlgebra.bivectorIndex3 j).2)
-    (b (Tensor.LinearAlgebra.bivectorIndex3 i).2) (b (Tensor.LinearAlgebra.bivectorIndex3 i).1)]
-  have ha := hT.anti_first (b (Tensor.LinearAlgebra.bivectorIndex3 i).2) (b (Tensor.LinearAlgebra.bivectorIndex3 i).1)
-    (b (Tensor.LinearAlgebra.bivectorIndex3 j).1) (b (Tensor.LinearAlgebra.bivectorIndex3 j).2)
-  have hb := hT.anti_last (b (Tensor.LinearAlgebra.bivectorIndex3 i).1) (b (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-    (b (Tensor.LinearAlgebra.bivectorIndex3 j).1) (b (Tensor.LinearAlgebra.bivectorIndex3 j).2)
+  rw [hT.pair_swap (b (Analysis.LinearAlgebra.bivectorIndex3 j).1) (b (Analysis.LinearAlgebra.bivectorIndex3 j).2)
+    (b (Analysis.LinearAlgebra.bivectorIndex3 i).2) (b (Analysis.LinearAlgebra.bivectorIndex3 i).1)]
+  have ha := hT.anti_first (b (Analysis.LinearAlgebra.bivectorIndex3 i).2) (b (Analysis.LinearAlgebra.bivectorIndex3 i).1)
+    (b (Analysis.LinearAlgebra.bivectorIndex3 j).1) (b (Analysis.LinearAlgebra.bivectorIndex3 j).2)
+  have hb := hT.anti_last (b (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+    (b (Analysis.LinearAlgebra.bivectorIndex3 j).1) (b (Analysis.LinearAlgebra.bivectorIndex3 j).2)
   linarith
 
 theorem curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorphism_toMatrix
@@ -707,8 +707,8 @@ theorem curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorph
       (curvatureOperatorReactionEndomorphism3
         (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap) =
       curvatureOperatorReaction3 (fun i j =>
-        2 * T ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
-          b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1]) := by
+        2 * T ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          b (Analysis.LinearAlgebra.bivectorIndex3 j).2, b (Analysis.LinearAlgebra.bivectorIndex3 j).1]) := by
   rw [curvatureOperatorReactionEndomorphism3_toMatrix, traceNormalizedCurvatureEndomorphism_toMatrix]
 
 theorem curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorphism_apply_eq_negative_b_comp
@@ -719,10 +719,10 @@ theorem curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorph
         (curvatureOperatorReactionEndomorphism3
           (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap) i j =
       let R := fun a c d e : Fin 3 => T ![b a, b c, b d, b e]
-      let a := (Tensor.LinearAlgebra.bivectorIndex3 i).1
-      let c := (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      let d := (Tensor.LinearAlgebra.bivectorIndex3 j).2
-      let e := (Tensor.LinearAlgebra.bivectorIndex3 j).1
+      let a := (Analysis.LinearAlgebra.bivectorIndex3 i).1
+      let c := (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      let d := (Analysis.LinearAlgebra.bivectorIndex3 j).2
+      let e := (Analysis.LinearAlgebra.bivectorIndex3 j).1
       4 * ((-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c d e) -
         (-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c e d) +
         (-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a d c e) -
@@ -755,10 +755,10 @@ private theorem inner_reaction_curvatureBivectorBasis
         (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap
         (curvatureBivectorBasis b i), curvatureBivectorBasis b j⟫ =
       let R := fun a c d e : Fin 3 => T ![b a, b c, b d, b e]
-      let a := (Tensor.LinearAlgebra.bivectorIndex3 i).1
-      let c := (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      let d := (Tensor.LinearAlgebra.bivectorIndex3 j).1
-      let e := (Tensor.LinearAlgebra.bivectorIndex3 j).2
+      let a := (Analysis.LinearAlgebra.bivectorIndex3 i).1
+      let c := (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      let d := (Analysis.LinearAlgebra.bivectorIndex3 j).1
+      let e := (Analysis.LinearAlgebra.bivectorIndex3 j).2
       4 * (DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c d e -
         DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c e d +
         DifferentialGeometry.Geometry.Curvature.bComp delta3 R a d c e -
@@ -780,12 +780,12 @@ private theorem alternating_pairs_ext
     (hF2 : ∀ a c d e, F a c d e = -F a c e d)
     (hG1 : ∀ a c d e, G a c d e = -G c a d e)
     (hG2 : ∀ a c d e, G a c d e = -G a c e d)
-    (h : ∀ i j, F (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      (Tensor.LinearAlgebra.bivectorIndex3 j).1 (Tensor.LinearAlgebra.bivectorIndex3 j).2 =
-        G (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-          (Tensor.LinearAlgebra.bivectorIndex3 j).1 (Tensor.LinearAlgebra.bivectorIndex3 j).2) (a c d e : Fin 3) :
+    (h : ∀ i j, F (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2 =
+        G (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+          (Analysis.LinearAlgebra.bivectorIndex3 j).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2) (a c d e : Fin 3) :
     F a c d e = G a c d e := by
-  have hp (a c : Fin 3) (hac : a < c) : ∃ i, Tensor.LinearAlgebra.bivectorIndex3 i = (a, c) := by
+  have hp (a c : Fin 3) (hac : a < c) : ∃ i, Analysis.LinearAlgebra.bivectorIndex3 i = (a, c) := by
     fin_cases a <;> fin_cases c <;> norm_num at hac
     · exact ⟨0, rfl⟩
     · exact ⟨1, rfl⟩
@@ -851,10 +851,10 @@ theorem endomorphismTensor_curvatureOperatorReactionEndomorphism3_basis
   have hF2 (a c d e : Fin 3) : F a c d e = -F a c e d := by
     dsimp only [F]
     rw [wedge_swap (b e) (b d), inner_neg_right]
-  have hi (i j : Fin 3) : F (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      (Tensor.LinearAlgebra.bivectorIndex3 j).1 (Tensor.LinearAlgebra.bivectorIndex3 j).2 =
-        Q (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-          (Tensor.LinearAlgebra.bivectorIndex3 j).1 (Tensor.LinearAlgebra.bivectorIndex3 j).2 := by
+  have hi (i j : Fin 3) : F (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2 =
+        Q (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+          (Analysis.LinearAlgebra.bivectorIndex3 j).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2 := by
     simpa only [curvatureBivectorBasis_apply] using inner_reaction_curvatureBivectorBasis b T hT i j
   have hvec : (![b a, b c, b d, b e] : Fin 4 → E) = Fin.append ![b a, b c] ![b d, b e] := by
     ext q
@@ -870,10 +870,10 @@ theorem endomorphismTensor_curvatureOperatorReactionEndomorphism3_eq_curvatureQu
       (curvatureOperatorReactionEndomorphism3
         (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap).toContinuousLinearMap =
       (-2 : ℝ) • curvatureQuadraticReaction b T := by
-  apply (Tensor.Multilinear.continuousMultilinearMapBasis b.toBasis 4).repr.injective
+  apply (TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b.toBasis 4).repr.injective
   ext m
-  rw [Tensor.Multilinear.continuousMultilinearMap_basis_repr,
-    Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+  rw [TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr,
+    TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
   have hvec : (fun q : Fin 4 => b (m q)) = ![b (m 0), b (m 1), b (m 2), b (m 3)] := by
     ext q
     fin_cases q <;> rfl
@@ -970,7 +970,7 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open _root_.Bundle
-open Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped _root_.Manifold ContDiff BigOperators RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -983,7 +983,7 @@ theorem endomorphismTensor_curvatureOperatorReactionEndomorphism3_pullback
     (ι : F ≃L[ℝ] TangentSpace I x)
     (hι : ∀ v w, g.inner x (ι v) (ι w) = ⟪v, w⟫)
     (hdim : Module.finrank ℝ F = 3)
-    (A : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
     (hA : IsAlgCurvForm (fun a c d e : F => A x ![ι a, ι c, ι d, ι e])) :
     exteriorPower.endomorphismTensor 2
       (curvatureOperatorReactionEndomorphism3
@@ -1097,8 +1097,8 @@ theorem traceNormalizedCurvatureEndomorphism_metric_pullback_eigenvalues_last
     apply (hRg.eigenvalues_eq_eigenvalues_iff hdg
       (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA) finrank_euclideanSpace).mpr
     rw [← Rg.toLinearMap.charpoly_toMatrix B.toBasis, traceNormalizedCurvatureEndomorphism_toMatrix]
-    have hmat : (fun i j => 2 * T ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
-        b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1]) = Rmat := by
+    have hmat : (fun i j => 2 * T ![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2,
+        b (Analysis.LinearAlgebra.bivectorIndex3 j).2, b (Analysis.LinearAlgebra.bivectorIndex3 j).1]) = Rmat := by
       ext i j
       change 2 * T _ = 2 * T _
       congr 2

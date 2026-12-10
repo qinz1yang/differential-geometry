@@ -7,23 +7,21 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_zero)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,7 +54,7 @@ private lemma sq_le_two_sq_add_sq
 
 theorem exists_genuineCurvPureRSection_l2Norm_le_covGrad
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ Cr : ℝ, 0 ≤ Cr ∧ ∀ S : SmoothCcTensor g 0 s,
+    ∃ Cr : ℝ, 0 ≤ Cr ∧ ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s,
       ‖genuineCurvatureOnlySection (I := I) (M := M) g s S‖ ≤
         Cr * ‖covGrad (I := I) (M := M) g 0 s S‖ := by
   classical
@@ -75,17 +73,17 @@ theorem exists_genuineCurvPureRSection_l2Norm_le_covGrad
     rw [Real.sq_sqrt (hkappa_nn 0 (s + 1)), hsec]
     have h := hkappa 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) x
     rw [Finset.sum_range_one,
-      DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_zero] at h
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] at h
     exact h
-  have hbound := tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
-    (covGrad (I := I) (M := M) g 0 s S) (0 : SmoothCcTensor g 0 (s + 1))
+  have hbound := Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
+    (covGrad (I := I) (M := M) g 0 s S) (0 : Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1))
     (genuineCurvatureOnlySection (I := I) (M := M) g s S) (Real.sqrt (kappa 0 (s + 1)))
       (Real.sqrt_nonneg _)
     (fun x => ?_)
   · rw [norm_zero, add_zero] at hbound; exact hbound
   · have hz : riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-        ((0 : SmoothCcTensor g 0 (s + 1)).toSection x) = 0 := by
-      rw [SmoothCcTensor.toSection_zero]
+        ((0 : Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1)).toSection x) = 0 := by
+      rw [Integration.L2.SmoothSections.SmoothCcTensor.toSection_zero]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply]
       exact riemannianFiberNormSq_zero (I := I) (M := M) g 0 (s + 1) x
     rw [hz, add_zero]; exact hpt x
@@ -93,15 +91,15 @@ theorem exists_genuineCurvPureRSection_l2Norm_le_covGrad
 omit [I.Boundaryless] in
 theorem exists_genuineDiffCurvSection_l2Norm_le_self
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ Cd : ℝ, 0 ≤ Cd ∧ ∀ S : SmoothCcTensor g 0 s,
+    ∃ Cd : ℝ, 0 ≤ Cd ∧ ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s,
       ‖genuineDiffCurvSection (I := I) (M := M) g s S‖ ≤ Cd * ‖S‖ := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g
+  obtain ⟨C, hC_nn, hC⟩ := FunctionalAnalysis.TensorField.exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g
     (s + 0) (s + 0 + 1)
     (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s))
   refine ⟨Real.sqrt C, Real.sqrt_nonneg _, fun S => ?_⟩
   have hsec : genuineDiffCurvSection (I := I) (M := M) g s S =
-      operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
         (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S := rfl
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
@@ -111,14 +109,14 @@ theorem exists_genuineDiffCurvSection_l2Norm_le_self
     intro x
     rw [Real.sq_sqrt hC_nn, hsec]
     exact hC S x
-  have hbound := tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
-    S (0 : SmoothCcTensor g 0 s)
+  have hbound := Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
+    S (0 : Integration.L2.SmoothSections.SmoothCcTensor g 0 s)
     (genuineDiffCurvSection (I := I) (M := M) g s S) (Real.sqrt C) (Real.sqrt_nonneg _)
     (fun x => ?_)
   · rw [norm_zero, add_zero] at hbound; exact hbound
   · have hz : riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((0 : SmoothCcTensor g 0 s).toSection x) = 0 := by
-      rw [SmoothCcTensor.toSection_zero]
+        ((0 : Integration.L2.SmoothSections.SmoothCcTensor g 0 s).toSection x) = 0 := by
+      rw [Integration.L2.SmoothSections.SmoothCcTensor.toSection_zero]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply]
       exact riemannianFiberNormSq_zero (I := I) (M := M) g 0 s x
     rw [hz, add_zero]; exact hpt x
@@ -127,13 +125,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem exists_ricTraceSection_l2Norm_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ Cric : ℝ, 0 ≤ Cric ∧ ∀ S : SmoothCcTensor g 0 s,
+    ∃ Cric : ℝ, 0 ≤ Cric ∧ ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s,
       ‖ricTraceSection (I := I) (M := M) g s S‖ ≤
         Cric * (‖covGrad (I := I) (M := M) g 0 s S‖ + ‖S‖) := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := exists_ricTraceSection_fiberNormSq_bound (I := I) (M := M) g
   refine ⟨C s, hC_nn s, fun S => ?_⟩
-  exact tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
+  exact Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
     (covGrad (I := I) (M := M) g 0 s S) S
     (ricTraceSection (I := I) (M := M) g s S) (C s) (hC_nn s)
     (fun x => hC s S x)
@@ -141,12 +139,12 @@ theorem exists_ricTraceSection_l2Norm_le
 theorem exists_integrated_curvatureCrossBound
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ Ccross : ℝ, 0 ≤ Ccross ∧
-      ∀ S : SmoothCcTensor g 0 s,
+      ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s,
         - tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-              (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
                   (covGrad (I := I) (M := M) g 0 s S) -
                 covGrad (I := I) (M := M) g 0 s
-                  (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+                  (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
               (covGrad (I := I) (M := M) g 0 s S).toFun ≤
           Ccross *
             (tensorL2Norm (I := I) (M := M) g 0 (s + 1)
@@ -161,12 +159,12 @@ theorem exists_integrated_curvatureCrossBound
   have hmax_nn : 0 ≤ max K_R K_dR := le_max_of_le_left hK_R_nn
   have hC_nn : 0 ≤ C := mul_nonneg (Real.sqrt_nonneg _) hmax_nn
   refine ⟨C, hC_nn, fun S => ?_⟩
-  set gradS : SmoothCcTensor g 0 (s + 1) := covGrad (I := I) (M := M) g 0 s S with hgradS_def
+  set gradS : Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1) := covGrad (I := I) (M := M) g 0 s S with hgradS_def
   have hCurvFun : (pointwiseTensorCurv (I := I) (M := M) g s S).toFun =
-      (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s S) -
         covGrad (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun := rfl
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun := rfl
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
           ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x) ≤
@@ -205,12 +203,12 @@ theorem exists_integrated_curvatureCrossBound
       (Real.sqrt_nonneg _) hmax_nn hsqrtC'
   have hL2 : ‖pointwiseTensorCurv (I := I) (M := M) g s S‖ ≤
       C * (‖covGrad (I := I) (M := M) g 0 s S‖ + ‖S‖) :=
-    tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
+    Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two (I := I) (M := M) g
       (covGrad (I := I) (M := M) g 0 s S) S
       (pointwiseTensorCurv (I := I) (M := M) g s S) C hC_nn hpt
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) (pointwiseTensorCurv (I := I) (M := M) g s S),
-    SmoothCcTensor.norm_def (I := I) (M := M) (covGrad (I := I) (M := M) g 0 s S),
-    SmoothCcTensor.norm_def (I := I) (M := M) S] at hL2
+  rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M) (pointwiseTensorCurv (I := I) (M := M) g s S),
+    Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M) (covGrad (I := I) (M := M) g 0 s S),
+    Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M) S] at hL2
   have hcs : |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S).toFun gradS.toFun| ≤
       tensorL2Norm (I := I) (M := M) g 0 (s + 1)
@@ -218,9 +216,9 @@ theorem exists_integrated_curvatureCrossBound
         tensorL2Norm (I := I) (M := M) g 0 (s + 1) gradS.toFun :=
     abs_tensorL2Inner_le (I := I) (M := M) g 0 (s + 1)
       (pointwiseTensorCurv (I := I) (M := M) g s S).toFun gradS.toFun
-      (SmoothCcTensor.memL2_toFun (I := I) (M := M) (pointwiseTensorCurv (I := I) (M := M) g s S))
-      (SmoothCcTensor.memL2_toFun (I := I) (M := M) gradS)
-      (SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
+      (Integration.L2.SmoothSections.SmoothCcTensor.memL2_toFun (I := I) (M := M) (pointwiseTensorCurv (I := I) (M := M) g s S))
+      (Integration.L2.SmoothSections.SmoothCcTensor.memL2_toFun (I := I) (M := M) gradS)
+      (Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
         (pointwiseTensorCurv (I := I) (M := M) g s S) gradS)
   set nGrad : ℝ := tensorL2Norm (I := I) (M := M) g 0 (s + 1) gradS.toFun with hnGrad_def
   set nS : ℝ := tensorL2Norm (I := I) (M := M) g 0 s S.toFun with hnS_def
@@ -230,10 +228,10 @@ theorem exists_integrated_curvatureCrossBound
   have : 0 ≤ nS := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
   have hval_eq :
       tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-        (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
             (covGrad (I := I) (M := M) g 0 s S) -
           covGrad (I := I) (M := M) g 0 s
-            (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
       tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S).toFun gradS.toFun := by

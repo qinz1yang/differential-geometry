@@ -10,9 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -59,7 +57,7 @@ theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt :
   have hpt : (K.seedTraceRescale hc hvt tr).point
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) le_rfl h2 =
       tr.point _ h1' h2' :=
-    trace_transfer_point (Hh := (K.rescale c hc).toHistory) ha.symm ht.symm
+    LongTime.trace_transfer_point (Hh := (K.rescale c hc).toHistory) ha.symm ht.symm
       (K.heq_castRescale hc t x).symm (K.traceToRescale c hc tr) _ le_rfl h2
   rw [hpt]
   refine eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
@@ -84,7 +82,7 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
           (tr.point ((K.rescale c hc).toHistory.activeStage v) le_rfl
             ((K.rescale c hc).toHistory.activeStage_mono hvt)) b →
         ENNReal.ofReal (κ * b ^ 3) ≤
-          ballVolume ((K.rescale c hc).toHistory.stageMetric
+          DifferentialGeometry.Geometry.Measure.ballVolume ((K.rescale c hc).toHistory.stageMetric
             ((K.rescale c hc).toHistory.activeStage v) v)
             (tr.point ((K.rescale c hc).toHistory.activeStage v) le_rfl
               ((K.rescale c hc).toHistory.activeStage_mono hvt)) b) :
@@ -98,7 +96,7 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt))
           (ϱ / Real.sqrt Ro) →
         ENNReal.ofReal (κ * ϱ ^ 3) ≤
-          ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric (K.toHistory.activeStage v) v))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric (K.toHistory.activeStage v) v))
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) ϱ := by
   subst hs hRR
   obtain rfl := eq_of_heq hy
@@ -130,9 +128,9 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     (ϱ / Real.sqrt (c * Ro)) (div_pos hϱ (Real.sqrt_pos.mpr (mul_pos hc hRo))) hbρ hctrl'
   rw [hpt, ← e2] at hb
   have hO := (RetainedCoreHistory.le_ballVolume_castRescale_iff hc).mp hb
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have e3 : Real.sqrt Ro * (ϱ / Real.sqrt Ro) = ϱ := mul_div_cancel₀ ϱ hsRo.ne'
-  have h := (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hdim Ro hRo
+  have h := (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hdim Ro hRo
     (g := K.toHistory.stageMetric (K.toHistory.activeStage v) v) (w := κ)
     (t := ϱ / Real.sqrt Ro)).mpr hO
   rwa [e3] at h

@@ -28,7 +28,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
 namespace CovariantDerivative

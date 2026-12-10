@@ -125,8 +125,8 @@ theorem det_sphereCylinderAnnulusEquiv_pos_iff (hrank : 1 < Module.rank ℝ E)
   let c := sphereCylinderAnnulusEquiv v Ψ
   obtain ⟨hf, hg⟩ := contDiffOn_sphereCylinderAnnulusEquiv v Ψ
   exact DifferentialGeometry.Analysis.det_fderivWithin_pos_iff_of_inverse
-    (DifferentialGeometry.Analysis.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
-    (DifferentialGeometry.Analysis.isConnected_norm_band hrank zero_lt_one (by norm_num)).isPreconnected
+    (DifferentialGeometry.Topology.ClosedBall.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
+    (DifferentialGeometry.Topology.ClosedBall.isConnected_norm_band hrank zero_lt_one (by norm_num)).isPreconnected
     c c.symm hf hg c.mapsTo (fun _ hz ↦ c.left_inv hz) hx hy
 
 end Smooth

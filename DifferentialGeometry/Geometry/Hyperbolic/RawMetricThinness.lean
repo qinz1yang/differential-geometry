@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-open Collapse _root_.DifferentialGeometry.Geometry.Riemannian Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 private theorem quadratic_bounds_from_error {a b δ : ℝ} (hδ : 0 ≤ δ)
     (hδhalf : δ ≤ 1 / 2) (ha : 0 ≤ a)
@@ -50,7 +50,7 @@ theorem exists_volume_superlevel_preimage_subset_ball_of_raw_pullback_derivative
                     (c • localPullInner h (Φ : H.Carrier → N) y - H.metric.inner y)).uncurryLeft)
                 k x) ≤ δ) →
           ENNReal.ofReal (w * (curvatureRadius (scaleMetric c hc h) (Φ p)).toReal ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure J N (scaleMetric c hc h)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J N (scaleMetric c hc h)
               (riemannianBallOf (scaleMetric c hc h) (Φ p)
                 (curvatureRadius (scaleMetric c hc h) (Φ p)).toReal) →
           p ∈ riemannianBallOf H.metric o (1 / (2 * w)) := by

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invar
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (modelInnerAt)
 
 noncomputable section
@@ -24,14 +24,12 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [InnerProductSpace ℝ E]
@@ -45,19 +43,19 @@ theorem g_inner_sqrt_uniform_upper_bound_on_compact
     {K_base : Set M} (hK_base : IsCompact K_base)
     (hK_sub : K_base ⊆ (chartAt H α).source) :
     ∃ K : ℝ, 0 < K ∧ ∀ b ∈ K_base, ∀ v : E,
-      Real.sqrt (DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b v v) ≤ K * ‖v‖ := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b v v) ≤ K * ‖v‖ := by
   classical
   have hK_sub_base : K_base ⊆ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [show ((trivializationAt E (TangentSpace I) α).baseSet : Set M) =
         (chartAt H α).source from
-      trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M) α]
+      DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M) α]
     exact hK_sub
   obtain ⟨C, hC, hbound⟩ :=
     Matrix.exists_quadraticForm_upper_bound_on_compact
       (X := M) (n := Fin (Module.finrank ℝ E)) hK_base
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)
+      (fun b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)
       (fun i j =>
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
           (I := I) g α i j).continuousOn.mono hK_sub_base)
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   let eL : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := e.toContinuousLinearMap
@@ -70,22 +68,22 @@ theorem g_inner_sqrt_uniform_upper_bound_on_compact
     linarith
   intro b hb v
   let ξ : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i
+    fun i => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v i
   have hrepr :
       (∑ i : Fin (Module.finrank ℝ E),
-        ξ i • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) = v := by
+        ξ i • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) = v := by
     simpa [ξ] using
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v
   have hmap : e v =
       ∑ i : Fin (Module.finrank ℝ E), ξ i • EuclideanSpace.single i (1 : ℝ) := by
     calc e v = e (∑ i : Fin (Module.finrank ℝ E),
-        ξ i • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) := by
+        ξ i • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
           rw [hrepr]
       _ = ∑ i : Fin (Module.finrank ℝ E),
-          ξ i • e (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) := by
+          ξ i • e (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
           simp
       _ = ∑ i : Fin (Module.finrank ℝ E), ξ i • EuclideanSpace.single i (1 : ℝ) := by
-          simp [e, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+          simp [e, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
   have hofLp_sum :
       (∑ i : Fin (Module.finrank ℝ E),
         ξ i • EuclideanSpace.single i (1 : ℝ)).ofLp =
@@ -110,14 +108,14 @@ theorem g_inner_sqrt_uniform_upper_bound_on_compact
     rw [EuclideanSpace.real_norm_sq_eq]
     rw [hmap, hofLp_sum]
     exact (Finset.sum_congr rfl fun i _ => by rw [hsingle_sum i]).symm
-  have hq : DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b v v =
+  have hq : DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b v v =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j *
             ξ i * ξ j := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
     rfl
-  have hle_q : DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b v v ≤
+  have hle_q : DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b v v ≤
       D * ‖v‖ ^ 2 := by
     rw [hq]
     have hbq := hbound b hb ξ
@@ -128,7 +126,7 @@ theorem g_inner_sqrt_uniform_upper_bound_on_compact
         _ = ‖eL‖ ^ 2 * ‖v‖ ^ 2 := by ring
     calc (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j *
               ξ i * ξ j)
         ≤ C * ‖e v‖ ^ 2 := hbq
       _ ≤ C * (‖eL‖ ^ 2 * ‖v‖ ^ 2) :=
@@ -137,9 +135,9 @@ theorem g_inner_sqrt_uniform_upper_bound_on_compact
           dsimp [D]
           ring
   have hsqrt_le :
-      Real.sqrt (DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b v v) ≤
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b v v) ≤
         Real.sqrt D * ‖v‖ := by
-    calc Real.sqrt (DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b v v)
+    calc Real.sqrt (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b v v)
         ≤ Real.sqrt (D * ‖v‖ ^ 2) := Real.sqrt_le_sqrt hle_q
       _ = Real.sqrt D * ‖v‖ := by
           rw [Real.sqrt_mul hD_nonneg, Real.sqrt_sq (norm_nonneg _)]
@@ -162,12 +160,12 @@ theorem g_inner_chartJinv_sqrt_uniform_upper_bound_on_compact
       (I := I) (M := M) g α hK_base hK_sub
   refine ⟨K, hK_pos, ?_⟩
   intro b hb v
-  rw [← DifferentialGeometry.Tensor.Coordinates.chartGramBilin_eq_innerJinv (I := I) (M := M) g α b v v]
+  rw [← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_eq_innerJinv (I := I) (M := M) g α b v v]
   exact h b hb v
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric
 
 end

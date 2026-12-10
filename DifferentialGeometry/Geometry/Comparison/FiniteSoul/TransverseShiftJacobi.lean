@@ -65,7 +65,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -304,7 +304,7 @@ theorem coefficientSectional_shiftCoeff (hr : 3 ≤ r) (hdom : g.geodesicFlowDom
     (hunit : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (ξ t) = 1)
     (hperp : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (g.geodesicFlow p t).snd = 0)
     {t₀ h₀ : ℝ} (ht₀ : t₀ ∈ J) (hG : 0 < transverseSpeedSq g p ξ (t₀, h₀)) :
-    DifferentialGeometry.Analysis.coefficientSectional (shiftCoeff g p ξ bE)
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (shiftCoeff g p ξ bE)
         (t₀ • bE 0 + h₀ • bE 1) (bE 0) (bE 1) =
       g.sectionalCurvature (transverseShift g p ξ (t₀, h₀))
         (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h₀)) t₀ 1)
@@ -350,7 +350,7 @@ theorem coefficientSectional_shiftCoeff (hr : 3 ≤ r) (hdom : g.geodesicFlowDom
       calc (3 : ℕ∞ω) = ((3 : ℕ∞) : ℕ∞ω) := by norm_num
         _ ≤ (r : ℕ∞ω) := h3r)
   obtain ⟨Φ, hy₀Φ, -, heqΦ⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn (n := 3)
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn (n := 3)
       (by norm_num) (by simp) hU₀ hy₀ h3 hinv
   have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, E) I 3 (shiftChart g p ξ bE) (t₀ • bE 0 + h₀ • bE 1) :=
     ⟨Φ, hy₀Φ, heqΦ⟩
@@ -419,7 +419,7 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
       fin_cases i <;> rfl
     rw [heq]
     exact bE.linearIndependent
-  obtain ⟨hφd, hφ''⟩ := DifferentialGeometry.Analysis.hasDerivAt_deriv_sqrt_of_geodesicParallel
+  obtain ⟨hφd, hφ''⟩ := DifferentialGeometry.Geometry.Curvature.Surface.hasDerivAt_deriv_sqrt_of_geodesicParallel
     hdim hU₁ (hbc.mono inter_subset_left) (fun y _ u v => g.symm _ _ _) hpos hli
     (fun y hy => (shiftCoeff_structure g bE hr2 hdom p hJ hV hunit hperp hy.1).2.1)
     (fun y hy => (shiftCoeff_structure g bE hr2 hdom p hJ hV hunit hperp hy.1).2.2) hy₀U₁
@@ -468,7 +468,7 @@ theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
   let bE : Module.Basis (Fin 2) ℝ E := Module.finBasisOfFinrankEq ℝ E hdim
   exact transverseShift_jacobi_of_basis g hr hdim bE hdom p hJ hV hunit hperp ht₀
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 section
 
 set_option autoImplicit false
@@ -478,7 +478,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -619,7 +619,7 @@ theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
         TangentBundle.continuousLinearMapAt_trivializationAt ht.2]
       exact hsl.trans (hDc _ _ _ _ (hpt t) (hvel t))
   have hgeo : HasDerivAt (fun t => (Y (t, 0), fderiv ℝ Y (t, 0) ((1 : ℝ), (0 : ℝ))))
-      (DifferentialGeometry.MetricKoszul.metricSpray B
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray B
         (Y (t₀, 0), fderiv ℝ Y (t₀, 0) ((1 : ℝ), (0 : ℝ)))) t₀ := by
     have h := g.hasDerivAt_geodesicFlow_chart hr1 (hmem (p, t₀)) q (mem_chart_source H x₀)
     rw [← heq t₀ hS.self_of_nhds] at h
@@ -645,7 +645,7 @@ theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
     ((g.contDiffOn_chartInner x₀).contDiffAt
       ((isOpen_extChartAt_target x₀).mem_nhds hy₀)).differentiableAt
       (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
-  have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_transverse_speed_chart hYc hgeo
+  have hker := DifferentialGeometry.Geometry.Exponential.FiniteMetric.hasDerivAt_transverse_speed_chart hYc hgeo
     hperp' hB (g.isCoercive_chartInner x₀ hy₀) (fun v w => g.chartInner_symm x₀ _ v w)
   apply hker.congr_of_eventuallyEq
   have hαh : ContinuousAt (fun h : ℝ => transverseShift g p ξ (t₀, h)) 0 :=
@@ -674,6 +674,6 @@ theorem deriv_sqrt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
   rw [hd.deriv]
   simp
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end

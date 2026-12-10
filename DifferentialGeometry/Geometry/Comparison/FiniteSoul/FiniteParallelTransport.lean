@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
 
 section TransportDefs
 
@@ -50,9 +50,9 @@ end TransportDefs
 local macro "PVF[" H:term ", " g:term ", " p:term ", " V:term ", " s:term "]" : term =>
   `(∀ t ∈ $s, ∀ q, (Bundle.ContMDiffRiemannianMetric.geodesicFlow $g $p t).proj ∈
     (chartAt $H q).source →
-    HasDerivWithinAt (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V)
-      (DifferentialGeometry.Geometry.FiniteSoul.parallelCoeffFinite $g $p q t
-        (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
+    HasDerivWithinAt (DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V)
+      (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.parallelCoeffFinite $g $p q t
+        (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
 
 section Transport
 
@@ -283,9 +283,9 @@ theorem continuousAt_parallelCoeffFinite (hr : 1 ≤ r)
   have hcont : Continuous fun σ => (g.geodesicFlow p σ).proj :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp hflow
   have hΓ : ContinuousOn (chartChristoffelFinite g q) (extChartAt I q).target :=
-    (MetricKoszul.raisedOp_contDiffOn_succ (n := 0) (isOpen_extChartAt_target q)
+    (Geodesic.Equation.raisedOp_contDiffOn_succ (n := 0) (isOpen_extChartAt_target q)
       (contDiffOn_chartCoeffFinite g (m := 0 + 1) (by exact_mod_cast le_add_self) (by norm_num) q)
-      (fun y hy => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy)).continuousOn
+      (fun y hy => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hy)).continuousOn
   have hxsrc : (g.geodesicFlow p τ).proj ∈ (extChartAt I q).source := by
     rwa [extChartAt_source]
   have hx : ContinuousAt (fun σ => extChartAt I q (g.geodesicFlow p σ).proj) τ :=
@@ -523,32 +523,32 @@ theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
     have hxsrc : (g.geodesicFlow p σ).proj ∈ (extChartAt I q).source := by rwa [extChartAt_source]
     have hxσ : extChartAt I q (g.geodesicFlow p σ).proj ∈ (extChartAt I q).target :=
       (extChartAt I q).map_source hxsrc
-    have hbC1 : ContDiffOn ℝ 1 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q).target :=
+    have hbC1 : ContDiffOn ℝ 1 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q).target :=
       contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q
-    have hbd : DifferentiableAt ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj) :=
+    have hbd : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj) :=
       (hbC1.contDiffAt ((isOpen_extChartAt_target q).mem_nhds hxσ)).differentiableAt
         (by norm_num)
     have hx := hasDerivAt_extChartAt_geodesicFlow hr g (hdom σ) hq
-    have hB : HasDerivAt (fun τ => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj))
-        (fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj)
+    have hB : HasDerivAt (fun τ => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj))
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj)
           (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (g.geodesicFlow p σ)).2) σ :=
-      HasFDerivAt.comp_hasDerivAt (l := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) σ hbd.hasFDerivAt hx
+      HasFDerivAt.comp_hasDerivAt (l := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) σ hbd.hasFDerivAt hx
     have hV' := hasDerivWithinAt_univ.mp (hV σ (mem_univ σ) q hq)
     have hW' := hasDerivWithinAt_univ.mp (hW σ (mem_univ σ) q hq)
     have hprod := (hB.clm_apply hV').clm_apply hW'
-    have hev : f =ᶠ[𝓝 σ] fun τ => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj)
+    have hev : f =ᶠ[𝓝 σ] fun τ => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj)
         (chartRepFinite g p q V τ) (chartRepFinite g p q W τ) := by
       filter_upwards [hcont.continuousAt.eventually ((chartAt H q).open_source.mem_nhds hq)]
         with τ hτ
       rw [chartRepFinite_eq_mfderiv g p V hτ, chartRepFinite_eq_mfderiv g p W hτ]
       exact inner_eq_chartCoeffFinite g hτ (V τ) (W τ)
     refine (hprod.congr_of_eventuallyEq hev).congr_deriv ?_
-    have hco : IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
-      DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hxσ
+    have hco : IsCoercive (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hxσ
     have hDsymm := fderiv_apply_symm_of_eventually hbd
-      (Filter.Eventually.of_forall fun z u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v)
+      (Filter.Eventually.of_forall fun z u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q z u v)
     have hcompat := raisedKoszulOp_add_raisedKoszulOp_flip hco
-      (fun u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q _ u v) _ hDsymm
+      (fun u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q _ u v) _ hDsymm
       (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (g.geodesicFlow p σ)).2
       (chartRepFinite g p q V σ) (chartRepFinite g p q W σ)
     simp only [parallelCoeffFinite, chartChristoffelFinite, neg_apply, map_neg, add_apply]
@@ -566,8 +566,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -686,4 +686,4 @@ theorem exists_parallelTransport_geodesicFlow
 
 end Frozen
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

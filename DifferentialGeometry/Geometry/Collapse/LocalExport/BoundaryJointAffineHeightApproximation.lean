@@ -13,23 +13,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem exists_joint_affineHeightApproximationConstants {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) :
@@ -47,7 +41,7 @@ theorem exists_joint_affineHeightApproximationConstants {θ ν : ℝ} (hθ : 0 <
       (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
         ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
           (distanceToBoundary W g p).toReal / ρ p) →

@@ -99,7 +99,7 @@ theorem firstRadialMap_eq_iff
 
 end BallChart
 
-namespace SelfAttachment
+namespace ThreeManifold.SelfAttachment
 
 abbrev CollarDomain := ConnectedSumQuotient.CollarDomain
 
@@ -107,7 +107,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] (c d : BallChart 3 I M)
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-  (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
+  (a : Defs.Sphere (n := 3) ≃ₜ Defs.Sphere (n := 3))
 
 def lowerCore (p : CollarDomain) : c.DoublePunctured d :=
   c.firstRadialMap d hdisj p.1 (max 1 (1 - p.2.val))
@@ -117,53 +117,53 @@ def upperCore (p : CollarDomain) : c.DoublePunctured d :=
   c.secondRadialMap d hdisj (a p.1) (max 1 (1 + p.2.val))
     ⟨le_max_left _ _, max_le (by norm_num) (by linarith [p.2.2.2])⟩
 
-def lowerBand (p : CollarDomain) : Band (n := 3) :=
+def lowerBand (p : CollarDomain) : Defs.Band (n := 3) :=
   (p.1, ⟨max 0 p.2.val, le_max_left _ _, max_le (by norm_num) (by linarith [p.2.2.2])⟩)
 
-def upperBand (p : CollarDomain) : Band (n := 3) :=
+def upperBand (p : CollarDomain) : Defs.Band (n := 3) :=
   (p.1, ⟨min 1 (1 + p.2.val), le_min (by norm_num) (by linarith [p.2.2.1]), min_le_left _ _⟩)
 
-def lowerCollar (p : CollarDomain) : SelfAttachment.Quotient c d hdisj a :=
-  if p.2.val ≤ 0 then coreInclusion c d hdisj a (lowerCore c d hdisj p)
-  else bandInclusion c d hdisj a (lowerBand p)
+def lowerCollar (p : CollarDomain) : Defs.Quotient c d hdisj a :=
+  if p.2.val ≤ 0 then Defs.coreInclusion c d hdisj a (lowerCore c d hdisj p)
+  else Defs.bandInclusion c d hdisj a (lowerBand p)
 
-def upperCollar (p : CollarDomain) : SelfAttachment.Quotient c d hdisj a :=
-  if 0 ≤ p.2.val then coreInclusion c d hdisj a (upperCore c d hdisj a p)
-  else bandInclusion c d hdisj a (upperBand p)
+def upperCollar (p : CollarDomain) : Defs.Quotient c d hdisj a :=
+  if 0 ≤ p.2.val then Defs.coreInclusion c d hdisj a (upperCore c d hdisj a p)
+  else Defs.bandInclusion c d hdisj a (upperBand p)
 
 theorem lowerCollar_of_nonpos (p : CollarDomain) (ht : p.2.val ≤ 0) :
     lowerCollar c d hdisj a p =
-      coreInclusion c d hdisj a
+      Defs.coreInclusion c d hdisj a
         (c.firstRadialMap d hdisj p.1 (1 - p.2.val) ⟨by linarith, by linarith [p.2.2.1]⟩) := by
   simp only [lowerCollar, ite_eq_left ht, lowerCore, max_eq_right (by linarith : 1 ≤ 1 - p.2.val)]
 
 theorem lowerCollar_of_pos (p : CollarDomain) (ht : 0 < p.2.val) :
     lowerCollar c d hdisj a p =
-      bandInclusion c d hdisj a (p.1, ⟨p.2.val, ht.le, by linarith [p.2.2.2]⟩) := by
+      Defs.bandInclusion c d hdisj a (p.1, ⟨p.2.val, ht.le, by linarith [p.2.2.2]⟩) := by
   simp only [lowerCollar, ite_eq_right (not_le.mpr ht), lowerBand, max_eq_right ht.le]
 
 theorem upperCollar_of_nonneg (p : CollarDomain) (ht : 0 ≤ p.2.val) :
     upperCollar c d hdisj a p =
-      coreInclusion c d hdisj a
+      Defs.coreInclusion c d hdisj a
         (c.secondRadialMap d hdisj (a p.1) (1 + p.2.val)
           ⟨by linarith, by linarith [p.2.2.2]⟩) := by
   simp only [upperCollar, ite_eq_left ht, upperCore, max_eq_right (by linarith : 1 ≤ 1 + p.2.val)]
 
 theorem upperCollar_of_neg (p : CollarDomain) (ht : p.2.val < 0) :
     upperCollar c d hdisj a p =
-      bandInclusion c d hdisj a (p.1, ⟨1 + p.2.val, by linarith [p.2.2.1], by linarith⟩) := by
+      Defs.bandInclusion c d hdisj a (p.1, ⟨1 + p.2.val, by linarith [p.2.2.1], by linarith⟩) := by
   simp only [upperCollar, ite_eq_right (not_le.mpr ht), upperBand,
     min_eq_right (by linarith : 1 + p.2.val ≤ 1)]
 
-theorem lowerCollar_zero (z : Sphere (n := 3)) :
+theorem lowerCollar_zero (z : Defs.Sphere (n := 3)) :
     lowerCollar c d hdisj a (z, ⟨0, by constructor <;> norm_num [ConnectedSumQuotient.collarInterval]⟩) =
-      coreInclusion c d hdisj a (c.firstBoundaryMap d hdisj z) := by
+      Defs.coreInclusion c d hdisj a (c.firstBoundaryMap d hdisj z) := by
   rw [lowerCollar_of_nonpos c d hdisj a _ le_rfl]
   simp
 
-theorem upperCollar_zero (z : Sphere (n := 3)) :
+theorem upperCollar_zero (z : Defs.Sphere (n := 3)) :
     upperCollar c d hdisj a (z, ⟨0, by constructor <;> norm_num [ConnectedSumQuotient.collarInterval]⟩) =
-      coreInclusion c d hdisj a (c.secondBoundaryMap d hdisj (a z)) := by
+      Defs.coreInclusion c d hdisj a (c.secondBoundaryMap d hdisj (a z)) := by
   rw [upperCollar_of_nonneg c d hdisj a _ le_rfl]
   simp
 
@@ -176,22 +176,22 @@ theorem continuous_lowerCollar : Continuous (lowerCollar c d hdisj a) := by
   have hband : Continuous lowerBand :=
     continuous_fst.prodMk ((continuous_const.max ht).subtype_mk _)
   apply continuous_if_le ht continuous_const
-    ((continuous_coreInclusion c d hdisj a).comp hcore).continuousOn
-    ((continuous_bandInclusion c d hdisj a).comp hband).continuousOn
+    ((Defs.continuous_coreInclusion c d hdisj a).comp hcore).continuousOn
+    ((Defs.continuous_bandInclusion c d hdisj a).comp hband).continuousOn
   intro p hp
   have hc : lowerCore c d hdisj p = c.firstBoundaryMap d hdisj p.1 := by
     apply Subtype.ext
     change c.chart ((max 1 (1 - p.2.val)) • p.1.val) = c.chart p.1.val
     rw [hp]
     norm_num
-  have hb : lowerBand p = boundaryInclusion (false, p.1) := by
+  have hb : lowerBand p = Defs.boundaryInclusion (false, p.1) := by
     refine Prod.ext (by rfl) ?_
     apply Subtype.ext
     change max 0 p.2.val = 0
     rw [hp, max_self]
   dsimp only [Function.comp_apply]
   rw [hc, hb]
-  exact (seam_eq c d hdisj a (false, p.1)).symm
+  exact (Defs.seam_eq c d hdisj a (false, p.1)).symm
 
 theorem continuous_upperCollar : Continuous (upperCollar c d hdisj a) := by
   have ht : Continuous (fun p : CollarDomain => p.2.val) :=
@@ -202,15 +202,15 @@ theorem continuous_upperCollar : Continuous (upperCollar c d hdisj a) := by
   have hband : Continuous upperBand :=
     continuous_fst.prodMk ((continuous_const.min (continuous_const.add ht)).subtype_mk _)
   apply continuous_if_le continuous_const ht
-    ((continuous_coreInclusion c d hdisj a).comp hcore).continuousOn
-    ((continuous_bandInclusion c d hdisj a).comp hband).continuousOn
+    ((Defs.continuous_coreInclusion c d hdisj a).comp hcore).continuousOn
+    ((Defs.continuous_bandInclusion c d hdisj a).comp hband).continuousOn
   intro p hp
   have hc : upperCore c d hdisj a p = c.secondBoundaryMap d hdisj (a p.1) := by
     apply Subtype.ext
     change d.chart ((max 1 (1 + p.2.val)) • (a p.1).val) = d.chart (a p.1).val
     rw [← hp]
     norm_num
-  have hb : upperBand p = boundaryInclusion (true, p.1) := by
+  have hb : upperBand p = Defs.boundaryInclusion (true, p.1) := by
     refine Prod.ext (by rfl) ?_
     apply Subtype.ext
     change min 1 (1 + p.2.val) = 1
@@ -218,7 +218,7 @@ theorem continuous_upperCollar : Continuous (upperCollar c d hdisj a) := by
     norm_num
   dsimp only [Function.comp_apply]
   rw [hc, hb]
-  exact (seam_eq c d hdisj a (true, p.1)).symm
+  exact (Defs.seam_eq c d hdisj a (true, p.1)).symm
 
-end SelfAttachment
+end ThreeManifold.SelfAttachment
 end DifferentialGeometry.Topology

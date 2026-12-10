@@ -14,8 +14,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -25,13 +23,13 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-theorem arcEnds_of_sets {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem arcEnds_of_sets {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {Cu : CuspCores W E} {pieceSet A : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (S : Bool → Set W.Carrier) (hp : pieceSet = A)
     (hs : ∀ b, slice b = S b)
@@ -64,7 +62,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem exists_slimArcEnd
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
         Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
@@ -103,7 +101,7 @@ theorem exists_slimArcEnd
     · exact Or.inl rfl
     · exact Or.inr rfl
   have hyS : D₃.arc k (iccEnd b) ∈ ({D₃.arc k 0, D₃.arc k 1} :
-      Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := hyk
+      Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := hyk
   rcases C.slim_arc_end_kinds K₃ D₃ hKF hSD hdD hfz hfp k hyS with
     ⟨hyF, -, -⟩ | ⟨-, hyC, -, -⟩
   · obtain ⟨F, hF⟩ := hz _ hyF hconn hne
@@ -172,7 +170,7 @@ theorem exists_slimArcEnd
 theorem slim_arcEnds_of_product74
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
       Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))

@@ -18,8 +18,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates.IteratedCovariant
+
 
 open scoped BigOperators
 
@@ -119,8 +119,8 @@ theorem compApproxConst_nonneg
     0 <= compApproxConst C p :=
   le_of_lt (compApproxConst_pos hC p)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates.IteratedCovariant
 
 end
 
@@ -130,8 +130,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates.IteratedCovariant
+
 
 open scoped BigOperators
 
@@ -480,5 +480,5 @@ theorem recurrence_step_bound_of_partials
     heps0 (oneStepConst_nonneg hB k s) hN (Nat.le_of_lt hk)
     (hGk k hk)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates.IteratedCovariant

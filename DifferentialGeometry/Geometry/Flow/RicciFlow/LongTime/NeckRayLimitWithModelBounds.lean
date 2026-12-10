@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -26,13 +26,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -46,23 +46,23 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
           ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
             dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
           ∀ idx : ℕ → ℕ,
-          let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+          let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
           ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
             (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
             (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
           ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
             (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-              ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+              DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
             (∀ i, r i < q.neckRadius (time i)) →
             Tendsto (fun i => (time i : ℝ)) atTop atTop →
-          let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+          let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
           let metric : ∀ i, (stage i).Metric :=
             fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
           let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
           let hQbase : ∀ i, 0 < Qbase i := fun i =>
             mul_pos (zero_lt_one.trans_le hchi)
               (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
-          let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+          let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
             { obj := fun i =>
                 { M := (stage i).Carrier
                   basepoint := anchor i
@@ -75,11 +75,11 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
               riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal Rwide →
               metricScalarAt (metric i) z / Qbase i ≤ B) →
           ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-            ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J) :
+            ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -87,17 +87,17 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
         2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
         CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+        DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon) (s : ℕ → RegularSlice F.observation),
         (∀ i, (s i).time = (t i : ℝ)) →
       ∀ (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -107,7 +107,7 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       ∃ (rho : ℝ) (hrho : 0 < rho),
-        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel,
+        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel,
         let _ : EMetricSpace Pl.M := Pl.emetricSpace
         ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
           (metricScalarAt Pl.metric Pl.basepoint = 1 ∧
@@ -137,16 +137,16 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
               (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW n : Pl.M))))) →
             ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
               Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
                 (V : TopologicalSpace.Opens P₂.M)
                 (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-                (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+                (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
                 g 0 = P₂.metric.restrictOpen V ∧
-                IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+                IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
                 (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-                  algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+                  algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
                 metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-                ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+                ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
                   (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
                   ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
                   (∀ᶠ n in atTop,
@@ -180,7 +180,7 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
     f, hf, rad, hrad, hradlim, Pl, maps, M, hbaseR, hcanonical,
     hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩ := hrest
   clear hproduce _hOldSegments _hOldDistance _hOldBlow
-  let stage : ℕ → OrientedThreeStage.{u} :=
+  let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} :=
     fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
   let metric : ∀ i, (stage i).Metric := fun i => (H (φ (ind i))).stageMetric
     ((H (φ (ind i))).activeStage (t (φ (ind i)))) (t (φ (ind i)))
@@ -192,9 +192,9 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
   let r' : ℕ → ℝ := fun i => r (φ (ind i))
   let Q' : ℕ → ℝ := fun i => Q (ind i)
   have hQ' (i : ℕ) : 0 < Q' i := hQ (ind i)
-  let U := fun i => connectedComponentOpen (I := ThreeModel) (anchor' i)
+  let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (anchor' i)
   let hp := fun i => (mem_connectedComponent : anchor' i ∈ U i)
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+  let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
     { obj := fun i =>
         { M := (stage i).Carrier
           basepoint := anchor' i
@@ -220,7 +220,7 @@ theorem neck_ray_of_local_curvature_derivative_bound_with_model_bounds (P : Orie
   have hAwork : 0 < Awork := by dsimp only [Awork]; positivity
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
-      ballVolume (metric i) (p' i) (r' i) :=
+      DifferentialGeometry.Geometry.Measure.ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]

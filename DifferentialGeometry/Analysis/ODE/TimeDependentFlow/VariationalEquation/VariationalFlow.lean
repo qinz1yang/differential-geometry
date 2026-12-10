@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cart
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 section
@@ -17,10 +16,9 @@ namespace ODE
 
 open Bundle Set
 open scoped Manifold _root_.Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.LieDerivative
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -19,11 +19,11 @@ private theorem exists_homeomorph_image_of_compact {X Y : Type*} [TopologicalSpa
   have he : Continuous e := hf.domRestrict.subtype_mk _
   exact ⟨he.homeoOfEquivCompactToT2, fun _ => rfl⟩
 
-theorem CarriesFundamentalGroupOnto.image_of_compact {X Y : Type*} [TopologicalSpace X]
+theorem _root_.DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto.image_of_compact {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {J T : Set X} {f : X → Y}
-    (hcarry : CarriesFundamentalGroupOnto J T) (hT : IsCompact T)
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hT : IsCompact T)
     (hf : ContinuousOn f T) (hinj : InjOn f T) :
-    CarriesFundamentalGroupOnto (f '' J) (f '' T) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (f '' J) (f '' T) := by
   obtain ⟨φ, hφ⟩ := exists_homeomorph_image_of_compact hT hf hinj
   refine carriesFundamentalGroupOnto_of_homeomorph_aux (image_mono hcarry.1) hcarry.1
     φ.symm ?_ hcarry
@@ -60,7 +60,7 @@ theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLCe
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {d : ℕ} {S D B K : Set M}
     (hS : IsTopologicalSolidTorus S) (hD : IsPLCellOn d D B)
     (hDS : D ⊆ S) (hK : K.Nonempty) (hKD : K ⊆ D) :
-    ¬ CarriesFundamentalGroupOnto K S := by
+    ¬ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S := by
   rintro ⟨hKS, hcarry⟩
   obtain ⟨b, hb⟩ := hK
   have hsurj := hcarry hKS ⟨b, hb⟩
@@ -160,9 +160,9 @@ theorem piercing_generators
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
-    CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Tp e) ∧
-      CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₁ e) (Tp e) ∧
-      CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Sp e) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Tp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₁ e) (Tp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Sp e) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -, -, -, -, -, -, -, -, -, hgen, -⟩ :=
     hprep
   obtain ⟨hG, -, -, htube, -⟩ := hpack

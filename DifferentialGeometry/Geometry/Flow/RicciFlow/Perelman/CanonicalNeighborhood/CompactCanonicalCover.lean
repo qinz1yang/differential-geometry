@@ -14,14 +14,14 @@ open Set Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 t : ℝ}
 
 variable {epsc : ℝ} {x : M}
@@ -31,10 +31,10 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
     (hchart : witness.capTubeHasNeckChart eps)
     (cap : LocalCap S D epsc x t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z)
     (htag : witness.alternative = CanonicalAlternative.cap cap hdepth) :
     ∃ (V : Geometry.Neck.CompactDomain M) (v : M) (neck : Geometry.Neck.SpatialNeck (S.metric t) eps v),
-      Nonempty (Geometry.Neck.CapCore V.carrier) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior V.carrier ∧ V.carrier ⊆ witness.domain.carrier ∧
       frontier V.carrier = range (fun q : Sphere 2 => neck.map (q, 1 / 2)) ∧
@@ -43,7 +43,7 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
   obtain ⟨v, nk, hmap⟩ := hchart cap hdepth htag
   obtain ⟨V, hV, hxV, hVU, hVfront⟩ :=
     cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
-  have hmodel : Nonempty (Geometry.Neck.CapCore V.carrier) := by
+  have hmodel : Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V.carrier) := by
     rw [hV]
     exact cap.nonempty_capCore_truncated_core (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
   refine ⟨V, v, nk.toSpatialNeck, hmodel, hV, hxV, hVU, ?_, ?_, ?_⟩
@@ -69,7 +69,7 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
       ∃ (K : Geometry.Neck.CompactDomain M) (v : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps v) (a : ℝ),
-        0 < metricScalarAt (S.metric t) x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
+        0 < metricScalarAt (S.metric t) x ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |a| ≤ 4 ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf (S.metric t) x
           (1000 / Real.sqrt (metricScalarAt (S.metric t) x)) ⊆ interior K.carrier := by
@@ -102,15 +102,15 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
 theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ)
         (W : ∀ x : M, CanonicalWitness S D eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
         (∀ x : M, Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps x)) ∨
           Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
           (∃ x : M, Nonempty (RoundComponent S eps x t univ)) ∨
           ∃ (K L : Set M) (p : M) (neck : Geometry.Neck.SpatialNeck (S.metric t) eps p) (level : ℝ),
-            Nonempty (Geometry.Neck.CapCore K) ∧ Nonempty (Geometry.Neck.CapCore L) ∧ |level| ≤ 4 ∧
+            Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore L) ∧ |level| ≤ 4 ∧
             frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             L ∩ K = frontier K ∧ frontier L = frontier K ∧ K ∪ L = univ := by
   obtain ⟨eta, heta, hcover⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
@@ -127,7 +127,7 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
   · exact Or.inl hn
   · exact Or.inr (Or.inr (Or.inr hc))
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem positive_component_restrictOpen
     {U : TopologicalSpace.Opens M} (c : Geometry.Neck.PositiveComponent (M := M) (U : Set M)) :
     Nonempty (Geometry.Neck.PositiveComponent (M := U) Set.univ) := by
@@ -149,7 +149,7 @@ private theorem positive_component_restrictOpen
       change F (pr.quotient z) ∈ (U : Set M)
       rw [← htgt]
       exact F.map_source (hsrc.symm ▸ mem_univ _)
-  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U hU
+  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U hU
   have hetarget : e.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target hU
   have hesource : e.source = Set.univ := rfl
   have himage : e.symm '' (U : Set M) = (Set.univ : Set U) := by
@@ -197,7 +197,7 @@ private def roundComponentRestrictOpen
   letI := R.t2
   letI := R.compact
   letI := R.connected
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   have hmap (z : R.Z) : R.map z ∈ U := by
     change (R.map z : M) ∈ (U : Set M)
@@ -220,13 +220,13 @@ private def roundComponentRestrictOpen
     apply i.right_inv'
     rw [hitarget]
     exact hmap z
-  have hdf (z : R.Z) : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F z = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z := by
+  have hdf (z : R.Z) : mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F z = mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map z := by
     have heq : (fun y => (F y : M)) = (R.map : R.Z → M) := funext hval
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, heq]
   have hscalar : (solutionOnRestrictOpen S U).scalar t x = S.scalar t (x : M) :=
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := hscalar.symm ▸ R.Q_pos
-  have hinner (z : R.Z) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel (F z)) :
+  have hinner (z : R.Z) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F z)) :
       ((solutionOnRestrictOpen S U).metric t).inner (F z) v w =
         (S.metric t).inner (R.map z) v w := by
     change ((S.metric t).restrictOpen U).inner (F z) v w = _
@@ -275,10 +275,10 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     (hchart : W.capTubeHasNeckChart eps)
     (cap : LocalCap S D eps (xU : M) t W.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ Geometry.Metric.metricDistance (S.metric t) (xU : M) z)
+      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) (xU : M) z)
     (htag : W.alternative = CanonicalAlternative.cap cap hdepth) :
     ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.metric t).restrictOpen U) eps v),
-      Nonempty (Geometry.Neck.CapCore K.carrier) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧
       Subtype.val '' K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
       (∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (nk.map z : M) = cap.tubeMap z) ∧
@@ -346,7 +346,7 @@ theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spati
     Nonempty (Geometry.Neck.PositiveComponent (M := U) univ) ∨
       (∃ z : U, Nonempty (RoundComponent (solutionOnRestrictOpen S U) eps z t univ)) ∨
       ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.metric t).restrictOpen U) eps v) (a : ℝ),
-        0 < metricScalarAt ((S.metric t).restrictOpen U) xU ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧
+        0 < metricScalarAt ((S.metric t).restrictOpen U) xU ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧
         |a| ≤ 4 ∧ frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf ((S.metric t).restrictOpen U) xU
           (1000 / Real.sqrt (metricScalarAt ((S.metric t).restrictOpen U) xU)) ⊆

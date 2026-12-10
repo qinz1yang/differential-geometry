@@ -8,9 +8,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 
 section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -23,13 +21,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -59,20 +53,20 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_coordinate_two_jet_uniform
               (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
                 ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                   ((‖iteratedFDeriv ℝ 2
-                      (chartPushedRaw I α
+                      (Integration.Measure.Chart.chartPushedRaw I α
                         (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
                       ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
                   (‖fderiv ℝ
-                      (chartPushedRaw I α
+                      (Integration.Measure.Chart.chartPushedRaw I α
                         (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
                       ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                  (chartPushedRaw I α
+                  (Integration.Measure.Chart.chartPushedRaw I α
                      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
                      ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
   obtain ⟨C_H, hC_H_nn, hH⟩ :=
-    riemannianFiberNormSq_le_raw_components_on_pouTsupport
+    Spectral.Tensor.UniformChartBounds.FiberNorm.riemannianFiberNormSq_le_raw_components_on_pouTsupport
       (I := I) (M := M) g r s α
   have hB_each : ∀ idx : Fin r → Fin n, ∀ jdx : Fin s → Fin n,
       ∃ K : ℝ, 0 ≤ K ∧
@@ -82,20 +76,20 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_coordinate_two_jet_uniform
                 ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
               chartLeviCivitaGoodSet (I := I) α →
             (tensorChartComponentRaw (I := I) (M := M) g r s
-                (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤
               K * (∑ Idx' : Fin r → Fin n,
                     ∑ Jdx' : Fin s → Fin n,
                       ((‖iteratedFDeriv ℝ 2
-                          (chartPushedRaw I α
+                          (Integration.Measure.Chart.chartPushedRaw I α
                             (tensorChartComponentRaw (I := I) (M := M) g r s
                               T₀ α Idx' Jdx'))
                           ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
                       (‖fderiv ℝ
-                          (chartPushedRaw I α
+                          (Integration.Measure.Chart.chartPushedRaw I α
                             (tensorChartComponentRaw (I := I) (M := M) g r s
                               T₀ α Idx' Jdx'))
                           ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                      (chartPushedRaw I α
+                      (Integration.Measure.Chart.chartPushedRaw I α
                          (tensorChartComponentRaw (I := I) (M := M) g r s
                            T₀ α Idx' Jdx')
                          ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) := by
@@ -124,11 +118,11 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_coordinate_two_jet_uniform
   refine ⟨C, hC_nn, ?_⟩
   intro T₀ b hb_inter
   set S : SmoothCcTensor g r s :=
-    rawTensorConnLapSmooth (I := I) g r s T₀ with hS_def
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀ with hS_def
   have hH_at := hH (S := S) (b := b) hb_inter.1
   have hS_value : S.toSection b =
       rawTensorConnLap (I := I) g r s (fun z : M => T₀.toSection z) b := by
-    rw [hS_def]; exact rawTensorConnLapSmooth_toSection_apply (I := I) g r s T₀ b
+    rw [hS_def]; exact DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) g r s T₀ b
   have hH_rewritten :
       riemannianFiberNormSq (I := I) (M := M) g r s b
           (rawTensorConnLap (I := I) g r s
@@ -144,26 +138,26 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_coordinate_two_jet_uniform
   set DataIJ : (Fin r → Fin n) → (Fin s → Fin n) → ℝ :=
     fun Idx' Jdx' =>
       (‖iteratedFDeriv ℝ 2
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx')) y‖) ^ 2 +
       (‖fderiv ℝ
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx')) y‖) ^ 2 +
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx') y) ^ 2
     with hDataIJ_def
   have hDataIJ_nn : ∀ Idx' Jdx', 0 ≤ DataIJ Idx' Jdx' := by
     intro Idx' Jdx'
     rw [hDataIJ_def]
     have h1 : 0 ≤ (‖iteratedFDeriv ℝ 2
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx')) y‖) ^ 2 :=
       sq_nonneg _
     have h2 : 0 ≤ (‖fderiv ℝ
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx')) y‖) ^ 2 :=
       sq_nonneg _
-    have h3 : 0 ≤ (chartPushedRaw I α
+    have h3 : 0 ≤ (Integration.Measure.Chart.chartPushedRaw I α
          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx' Jdx') y) ^ 2 :=
       sq_nonneg _
     linarith
@@ -181,22 +175,22 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_coordinate_two_jet_uniform
     have hS_lhs : (tensorChartComponentRaw (I := I) (M := M) g r s
             S α idx jdx b) ^ 2 =
         (tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 := by
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 := by
       rw [hS_def]
     rw [hS_lhs]
     have hRHS_eq : K_fn idx jdx * (∑ Idx' : Fin r → Fin n,
                     ∑ Jdx' : Fin s → Fin n,
                       ((‖iteratedFDeriv ℝ 2
-                          (chartPushedRaw I α
+                          (Integration.Measure.Chart.chartPushedRaw I α
                             (tensorChartComponentRaw (I := I) (M := M) g r s
                               T₀ α Idx' Jdx'))
                           ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
                       (‖fderiv ℝ
-                          (chartPushedRaw I α
+                          (Integration.Measure.Chart.chartPushedRaw I α
                             (tensorChartComponentRaw (I := I) (M := M) g r s
                               T₀ α Idx' Jdx'))
                           ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                      (chartPushedRaw I α
+                      (Integration.Measure.Chart.chartPushedRaw I α
                          (tensorChartComponentRaw (I := I) (M := M) g r s
                            T₀ α Idx' Jdx')
                          ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) =
@@ -276,8 +270,7 @@ end
 end
 
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -290,13 +283,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -376,7 +365,7 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_unif
     rw [extChartAt_source]; exact hb_source
   have h_extat_b_in_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hb_extsrc
-  have hy_in_target : y ∈ chartTargetEuclid (I := I) (M := M) α := by
+  have hy_in_target : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
     rw [hy_def]
     refine ⟨(extChartAt I α) b, h_extat_b_in_target, ?_⟩
     rfl
@@ -384,12 +373,12 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_unif
     rw [hy_def]; exact (toEuclidean (E := E)).symm_apply_apply _
   have h_per_IJ : ∀ Idx : Fin r → Fin n, ∀ Jdx : Fin s → Fin n,
       ((‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖) ^ 2 +
         (‖fderiv ℝ
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖) ^ 2 +
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx) y) ^ 2) ≤
       Lmax * (∑ j ∈ Finset.range 3,
         ‖iteratedFDeriv ℝ j
@@ -414,37 +403,37 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_unif
       rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
           Finset.sum_range_zero, zero_add]
     have h_order0 :
-        (chartPushedRaw I α u y) ^ 2 = a0 := by
+        (Integration.Measure.Chart.chartPushedRaw I α u y) ^ 2 = a0 := by
       rw [chartPushedRaw_sq_eq_compositionSq (I := I) (M := M)
           (α := α) (u := u) hy_in_target,
         ha0_def, norm_iteratedFDeriv_zero, Real.norm_eq_abs, sq_abs, ← hp_eq]
       rfl
     have h_order1 :
-        (‖fderiv ℝ (chartPushedRaw I α u) y‖) ^ 2 ≤ Lop ^ 2 * a1 := by
+        (‖fderiv ℝ (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 ≤ Lop ^ 2 * a1 := by
       rw [ha1_def, norm_iteratedFDeriv_one, hp_eq]
       exact fderiv_chartPushedRaw_sq_le_compFderivSq (I := I) (M := M)
         (α := α) (u := u) (y := y) hy_in_target
     have h_order2 :
-        (‖iteratedFDeriv ℝ 2 (chartPushedRaw I α u) y‖) ^ 2 ≤ Lop ^ 4 * a2 := by
+        (‖iteratedFDeriv ℝ 2 (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 ≤ Lop ^ 4 * a2 := by
       rw [ha2_def, hp_eq]
       exact iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq (I := I) (M := M)
         (α := α) (u := u) (y := y) hy_in_target
     rw [h_sum_eq]
-    have h_o0_le : (chartPushedRaw I α u y) ^ 2 ≤ Lmax * a0 := by
+    have h_o0_le : (Integration.Measure.Chart.chartPushedRaw I α u y) ^ 2 ≤ Lmax * a0 := by
       rw [h_order0]
       calc a0 = 1 * a0 := by ring
         _ ≤ Lmax * a0 := mul_le_mul_of_nonneg_right h_one_le_Lmax ha0_nn
-    have h_o1_le : (‖fderiv ℝ (chartPushedRaw I α u) y‖) ^ 2 ≤ Lmax * a1 := by
-      calc (‖fderiv ℝ (chartPushedRaw I α u) y‖) ^ 2
+    have h_o1_le : (‖fderiv ℝ (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 ≤ Lmax * a1 := by
+      calc (‖fderiv ℝ (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2
           ≤ Lop ^ 2 * a1 := h_order1
         _ ≤ Lmax * a1 := mul_le_mul_of_nonneg_right h_Lop2_le_Lmax ha1_nn
-    have h_o2_le : (‖iteratedFDeriv ℝ 2 (chartPushedRaw I α u) y‖) ^ 2 ≤ Lmax * a2 := by
-      calc (‖iteratedFDeriv ℝ 2 (chartPushedRaw I α u) y‖) ^ 2
+    have h_o2_le : (‖iteratedFDeriv ℝ 2 (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 ≤ Lmax * a2 := by
+      calc (‖iteratedFDeriv ℝ 2 (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2
           ≤ Lop ^ 4 * a2 := h_order2
         _ ≤ Lmax * a2 := mul_le_mul_of_nonneg_right h_Lop4_le_Lmax ha2_nn
-    calc ((‖iteratedFDeriv ℝ 2 (chartPushedRaw I α u) y‖) ^ 2 +
-          (‖fderiv ℝ (chartPushedRaw I α u) y‖) ^ 2 +
-          (chartPushedRaw I α u y) ^ 2)
+    calc ((‖iteratedFDeriv ℝ 2 (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 +
+          (‖fderiv ℝ (Integration.Measure.Chart.chartPushedRaw I α u) y‖) ^ 2 +
+          (Integration.Measure.Chart.chartPushedRaw I α u y) ^ 2)
         ≤ Lmax * a2 + Lmax * a1 + Lmax * a0 := by
           exact add_le_add (add_le_add h_o2_le h_o1_le) h_o0_le
       _ = Lmax * (a0 + a1 + a2) := by ring
@@ -452,12 +441,12 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_unif
       (∑ Idx : Fin r → Fin n,
         ∑ Jdx : Fin s → Fin n,
           ((‖iteratedFDeriv ℝ 2
-              (chartPushedRaw I α
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖) ^ 2 +
           (‖fderiv ℝ
-              (chartPushedRaw I α
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖) ^ 2 +
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx) y) ^ 2)) ≤
         Lmax * (∑ Idx : Fin r → Fin n,
                 ∑ Jdx : Fin s → Fin n,
@@ -474,14 +463,14 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_unif
       (∑ Idx : Fin r → Fin n,
         ∑ Jdx : Fin s → Fin n,
           ((‖iteratedFDeriv ℝ 2
-              (chartPushedRaw I α
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
               ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
           (‖fderiv ℝ
-              (chartPushedRaw I α
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
               ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
              ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) ≤
       C * (∑ Idx : Fin r → Fin n,

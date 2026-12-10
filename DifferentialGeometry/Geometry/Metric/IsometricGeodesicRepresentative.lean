@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 set_option autoImplicit false
 
 open Set Filter Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace Metric
 
@@ -26,7 +25,7 @@ theorem GeodesicRepresentative.map_path (σ : GeodesicRepresentative p)
 
 theorem GeodesicRepresentative.angle_map (σ τ : GeodesicRepresentative p)
     (f : X → Y) (hf : Isometry f) : (σ.map f hf).angle (τ.map f hf) = σ.angle τ := by
-  unfold GeodesicRepresentative.angle germComparisonAngle
+  unfold GeodesicRepresentative.angle DifferentialGeometry.Geometry.Comparison.germComparisonAngle
   simp only [GeodesicRepresentative.map_path, hf.dist_eq]
 
 theorem hasAnglesAt_of_isometry (f : X → Y) (hf : Isometry f)

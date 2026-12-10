@@ -22,25 +22,22 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -54,32 +51,32 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def L2Bound.scalarL2ToH0
+noncomputable def Intrinsic.Garding.MetricLaplacianDifference.scalarL2ToH0
     (g : SmoothRiemannianMetric I M) :
     TensorL2 0 0 g →ₗᵢ[Real]
-      TensorHs (I := I) (M := M) g 0 0 0 :=
-  (tensorHsZeroEquivL2 (I := I) (M := M)
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 0 :=
+  (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator
       (I := I) (M := M) g 0 0)).symm.toLinearIsometry
 
 noncomputable def lapDiff
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
-    TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
-      TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0 :=
-  (L2Bound.scalarL2ToH0 (I := I) (M := M)
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0 :=
+  (Intrinsic.Garding.MetricLaplacianDifference.scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).toContinuousLinearMap.comp
       (lapDiffL2 (I := I) (M := M) g_fam T s)
 
 omit [BoundarylessManifold I M] in
 @[simp] theorem lapDiff_apply
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real)
-    (v : TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2) :
+    (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2) :
     lapDiff (I := I) (M := M) g_fam T s v =
-      (tensorHsZeroEquivL2 (I := I) (M := M)
+      (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
         (tensorResolventL2_isCompactOperator
           (I := I) (M := M) (g_fam (T : Real)) 0 0)).symm
         (lapDiffL2 (I := I) (M := M) g_fam T s v) :=
@@ -87,18 +84,18 @@ omit [BoundarylessManifold I M] in
 
 omit [BoundarylessManifold I M] in
 theorem lapDiff_norm_eq_lapDiffL2
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
     ‖lapDiff (I := I) (M := M) g_fam T s‖ =
       ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ := by
   unfold lapDiff
-  exact (L2Bound.scalarL2ToH0 (I := I) (M := M)
+  exact (Intrinsic.Garding.MetricLaplacianDifference.scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).norm_toContinuousLinearMap_comp
 
 omit [BoundarylessManifold I M] in
 theorem lapDiff_continuousOn_of_lapDiffL2
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) {S : Set Real}
     (hcont : ContinuousOn
@@ -107,30 +104,30 @@ theorem lapDiff_continuousOn_of_lapDiffL2
       (fun s : Real => lapDiff (I := I) (M := M) g_fam T s) S := by
   change ContinuousOn
     (fun s : Real =>
-      (L2Bound.scalarL2ToH0 (I := I) (M := M)
+      (Intrinsic.Garding.MetricLaplacianDifference.scalarL2ToH0 (I := I) (M := M)
         (g_fam (T : Real))).toContinuousLinearMap.comp
           (lapDiffL2 (I := I) (M := M) g_fam T s)) S
   let post :
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
           TensorL2 0 0 (g_fam (T : Real))) →L[Real]
-        (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
-          TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
+        (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+          Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
     (ContinuousLinearMap.compL Real
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2)
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2)
       (TensorL2 0 0 (g_fam (T : Real)))
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0))
-      (L2Bound.scalarL2ToH0 (I := I) (M := M)
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0))
+      (Intrinsic.Garding.MetricLaplacianDifference.scalarL2ToH0 (I := I) (M := M)
         (g_fam (T : Real))).toContinuousLinearMap
   exact post.continuous.comp_continuousOn hcont
 
 theorem eventually_lapDiff_apply_scalarH2Core
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∀ᶠ s in nhds (0 : Real),
       ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
-        tensorHsZeroEquivL2 (I := I) (M := M)
+        Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
             (lapDiff (I := I) (M := M) g_fam T s v.1) =
@@ -141,15 +138,15 @@ theorem eventually_lapDiff_apply_scalarH2Core
   rw [lapDiff_apply, LinearIsometryEquiv.apply_symm_apply, hs v]
 
 theorem lapDiff_graph_mem_closure
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∀ᶠ s in nhds (0 : Real),
-      ∀ u : TensorHs (I := I) (M := M)
+      ∀ u : Tensor.SobolevScale.TensorHs (I := I) (M := M)
           (g_fam (T : Real)) 0 0 2,
         (u,
-            tensorHsZeroEquivL2 (I := I) (M := M)
+            Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) (g_fam (T : Real)) 0 0)
               (lapDiff (I := I) (M := M) g_fam T s u)) ∈
@@ -157,19 +154,19 @@ theorem lapDiff_graph_mem_closure
             (Set.range fun
               v : ScalarH2Core (I := I) (M := M)
                   (g_fam (T : Real)) =>
-                ((v.1 : TensorHs (I := I) (M := M)
+                ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
                     (g_fam (T : Real)) 0 0 2),
                   lapDiffCore (I := I) (M := M)
                     (g_fam (T : Real))
                     (g_fam ((T : Real) - s)) v)) := by
   filter_upwards [eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
   intro u
-  let J := tensorHsZeroEquivL2 (I := I) (M := M)
+  let J := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator
       (I := I) (M := M) (g_fam (T : Real)) 0 0)
   let graph :
-      TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →
-        TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 ×
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 ×
           TensorL2 0 0 (g_fam (T : Real)) :=
     fun w => (w, J (lapDiff (I := I) (M := M) g_fam T s w))
   have hgraph : Continuous graph :=
@@ -179,15 +176,15 @@ theorem lapDiff_graph_mem_closure
   have hu :
       u ∈ closure
         (ScalarH2Core (I := I) (M := M) (g_fam (T : Real)) :
-          Set (TensorHs (I := I) (M := M)
+          Set (Tensor.SobolevScale.TensorHs (I := I) (M := M)
             (g_fam (T : Real)) 0 0 2)) :=
-    TensorHs.mem_closure_finiteSupportSubmodule (I := I) (M := M) u
+    Tensor.SobolevScale.TensorHs.mem_closure_finiteSupportSubmodule (I := I) (M := M) u
   have hmem := mem_closure_image hgraph.continuousAt hu
   rw [Set.image_eq_range] at hmem
   change graph u ∈ closure
     (Set.range fun
       v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)) =>
-        ((v.1 : TensorHs (I := I) (M := M)
+        ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
             (g_fam (T : Real)) 0 0 2),
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v))
@@ -200,15 +197,15 @@ theorem lapDiff_graph_mem_closure
 
 omit [BoundarylessManifold I M] in
 theorem lapDiff_pairing_mem_closure
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real)
-    (u : TensorHs (I := I) (M := M)
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M)
       (g_fam (T : Real)) 0 0 2)
     (w : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)))
     (hgraph :
       (u,
-          tensorHsZeroEquivL2 (I := I) (M := M)
+          Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
             (lapDiff (I := I) (M := M) g_fam T s u)) ∈
@@ -216,24 +213,24 @@ theorem lapDiff_pairing_mem_closure
           (Set.range fun
             v : ScalarH2Core (I := I) (M := M)
                 (g_fam (T : Real)) =>
-              ((v.1 : TensorHs (I := I) (M := M)
+              ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
                   (g_fam (T : Real)) 0 0 2),
                 lapDiffCore (I := I) (M := M)
                   (g_fam (T : Real))
                   (g_fam ((T : Real) - s)) v))) :
     (u,
         inner Real
-          (tensorHsZeroEquivL2 (I := I) (M := M)
+          (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
             (lapDiff (I := I) (M := M) g_fam T s u))
-          (SmoothCcTensor.toL2
+          (Integration.L2.SmoothSections.SmoothCcTensor.toL2
             (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))) ∈
       closure
         (Set.range fun
           v : ScalarH2Core (I := I) (M := M)
               (g_fam (T : Real)) =>
-            ((v.1 : TensorHs (I := I) (M := M)
+            ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
                 (g_fam (T : Real)) 0 0 2),
               ∫ x, (ΔG (I := I) (g_fam ((T : Real) - s))
                       ⟨reprScalar0 (I := I) (M := M) v.1 v.2,
@@ -244,16 +241,16 @@ theorem lapDiff_pairing_mem_closure
                   reprScalar0 (I := I) (M := M) w.1 w.2 x
                 ∂(riemannianVolumeMeasure (I := I) (M := M)
                   (g_fam (T : Real))))) := by
-  let J := tensorHsZeroEquivL2 (I := I) (M := M)
+  let J := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator
       (I := I) (M := M) (g_fam (T : Real)) 0 0)
   let test : TensorL2 0 0 (g_fam (T : Real)) :=
-    SmoothCcTensor.toL2
+    Integration.L2.SmoothSections.SmoothCcTensor.toL2
       (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2)
   let eval :
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 ×
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 ×
           TensorL2 0 0 (g_fam (T : Real))) →
-        TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 × Real :=
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 × Real :=
     fun p => (p.1, inner Real p.2 test)
   have heval : Continuous eval :=
     continuous_fst.prodMk
@@ -263,7 +260,7 @@ theorem lapDiff_pairing_mem_closure
     closure
       (Set.range fun
         v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)) =>
-          ((v.1 : TensorHs (I := I) (M := M)
+          ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
               (g_fam (T : Real)) 0 0 2),
             ∫ x, (ΔG (I := I) (g_fam ((T : Real) - s))
                     ⟨reprScalar0 (I := I) (M := M) v.1 v.2,
@@ -282,14 +279,14 @@ theorem lapDiff_pairing_mem_closure
       (g_fam (T : Real)) (g_fam ((T : Real) - s)) v w).symm
 
 theorem lapDiff_norm_bound
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ omega : Real → Real,
       Tendsto omega (nhds 0) (nhds 0) ∧
       ∀ᶠ s in nhds (0 : Real),
-        ∀ v : TensorHs (I := I) (M := M)
+        ∀ v : Tensor.SobolevScale.TensorHs (I := I) (M := M)
             (g_fam (T : Real)) 0 0 2,
           (Function.support v.coeff).Finite →
             ‖lapDiff (I := I) (M := M) g_fam T s v‖ ≤
@@ -303,9 +300,9 @@ theorem lapDiff_norm_bound
     LinearIsometryEquiv.norm_map] using hs v hv
 
 theorem lapDiff_norm_tendsto_zero
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     Tendsto (fun s : Real => ‖lapDiff (I := I) (M := M) g_fam T s‖)
       (nhds 0) (nhds 0) := by

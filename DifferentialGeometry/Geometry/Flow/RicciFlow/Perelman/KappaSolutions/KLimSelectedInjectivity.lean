@@ -14,9 +14,8 @@ section
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -25,7 +24,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance klimSelectedLocalTopology : TopologicalSpace F.M := F.topology
 local instance klimSelectedLocalCharted : ChartedSpace H F.M := F.charted
@@ -70,14 +69,14 @@ theorem terminalCurvatureNormalizedFlowSeq_klim_three_smallBall_volume
         (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0))
         (riemannianBallOf (I := I)
           (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) y rho) := by
-  let S : SolutionFamily (I := I) (M := F.M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M) :=
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S
   let g0 : SmoothRiemannianMetric I F.M :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)
   have hmetric : S.metric 0 = g0 :=
     terminalCurvatureNormalizedFlowSeq_metric F hK x hQ i
-  let time : ancientTimeInterval.FlowTime := ⟨0, by simp⟩
-  let B : FlowMetricBall S time := ⟨y, rho, hrho⟩
+  let time : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.FlowTime := ⟨0, by simp⟩
+  let B : Noncollapsing.FlowMetricBall S time := ⟨y, rho, hrho⟩
   have hset : B.set = riemannianBallOf (I := I) g0 y rho := by
     change {z : F.M | riemannianEDistOf (I := I) (S.metric 0) y z <
       ENNReal.ofReal rho} = _
@@ -115,12 +114,11 @@ section
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal BigOperators
 
@@ -129,7 +127,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 private local instance klimSelectedInjMeasurableE : MeasurableSpace E := borel E
 private local instance klimSelectedInjBorelE : BorelSpace E := ⟨rfl⟩
@@ -143,8 +141,8 @@ local instance klimSelectedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2T
 variable {kappa : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem klimSelectedInj_edist_comm
     (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
     riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
@@ -152,8 +150,8 @@ theorem klimSelectedInj_edist_comm
   change Manifold.riemannianEDist I y z = Manifold.riemannianEDist I z y
   exact Manifold.riemannianEDist_comm (I := I) (x := y) (y := z)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
     (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3)
@@ -200,7 +198,7 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
     (Y.obj i).riemBundle_cont (I := I)
   let _ : EMetricSpace (Y.obj i).M := (Y.obj i).emetricSpace (I := I)
   have : IsRiemannianManifold I (Y.obj i).M := ⟨fun _ _ => rfl⟩
-  let _ : CompleteSpace (Y.obj i).M := MetricComplete.complete (I := I) (Y.obj i) hcomplete
+  let _ : CompleteSpace (Y.obj i).M := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (Y.obj i) hcomplete
   let _ : ConnectedSpace (Y.obj i).M := hK.connected
   let hEnorm : IsMetricNorm (I := I) (Y.obj i).metric := by
     intro y v
@@ -214,7 +212,7 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
     rw [parabolicTime_zero]
   have hRm : ∀ y : (Y.obj i).M,
       riemannianEDist I (Y.obj i).basepoint y < ENNReal.ofReal (1 / 4) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (Y.obj i).metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (Y.obj i).metric y 4
         (metricRm04At (I := I) (Y.obj i).metric y)) ≤ 7 := by
     intro y hy
     have hyOf : @riemannianEDistOf E _ _ H _ I (Y.obj i).M
@@ -231,10 +229,10 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
         ((ENNReal.toReal_lt_of_lt_ofReal hyOf).trans (hlarge i))
     have hsq := terminalCurvatureNormalizedFlowSeq_klim_three_rmNormSq_bound
       F hK hdim x hQ i (r i) (hlocal i) (s := 0) le_rfl y hyreal
-    change Tensor0SBundle.normSq0S (I := I) (M := F.M) g y 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (M := F.M) g y 4
       (metricRm04 (I := I) (M := F.M) g y) ≤ 48 at hsq
     rw [metricRm04_apply] at hsq
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04At (I := I) g y)) ≤ 7
     apply Real.sqrt_le_iff.mpr
     exact ⟨by norm_num, hsq.trans (by norm_num)⟩
@@ -291,7 +289,7 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
           (Y.obj i).basepoint y < ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [hdim,
       riemannianEDistOf_eq_riemannianEDist (I := I) (Y.obj i).metric hEnorm] using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
+  have hcgt := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
     (Y.obj i).basepoint (K := 7) (ρ := (1 / 4 : ℝ)) (R := R)
     (by norm_num) hR hRQuarter hRpi hRm
     (fun a ha haR => herror a ha (haR.trans hRj))
@@ -301,7 +299,7 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
   have hadd : R / 8 + R / 8 = R / 4 := by ring
   rw [hhalf, hadd] at hcgt
   have hinj := (selectedCGTInjRadius_le_quotient (E := E) hK.kappa_pos.le hR).trans hcgt
-  simpa only [Y, PointedRiemannianManifold.intrinsicInjRadius] using hinj
+  simpa only [Y, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using hinj
 
 theorem exists_terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound_tail
     (hK : KLim kappa F)

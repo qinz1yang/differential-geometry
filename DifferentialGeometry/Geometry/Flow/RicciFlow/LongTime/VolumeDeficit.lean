@@ -12,7 +12,7 @@ noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
@@ -21,11 +21,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 : ℝ} {q : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {q : M}
 
-theorem canonical_neck_radius_le_of_mem_domain (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
+theorem canonical_neck_radius_le_of_mem_domain (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 q)
     {z : M} (hz : z ∈ W.domain.carrier) (hRz : 0 < metricScalarAt g z) :
     30 / Real.sqrt (metricScalarAt g z) ≤
       30 * max C2 1 / Real.sqrt (metricScalarAt g q) := by
@@ -49,12 +49,12 @@ theorem canonical_neck_radius_le_of_mem_domain (W : Geometry.Neck.SpatialCanonic
   apply (div_le_div_iff₀ (Real.sqrt_pos.mpr hRz) (Real.sqrt_pos.mpr W.Q_pos)).mpr
   nlinarith
 
-theorem exists_spatialNeck_of_cap_alternative (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
+theorem exists_spatialNeck_of_cap_alternative (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 q)
     (hchart : W.capTubeHasNeckChart eps)
-    (cap : Geometry.Neck.SpatialLocalCap g eps q W.domain.carrier)
+    (cap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps q W.domain.carrier)
     (depth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (metricScalarAt g q) ≤ Geometry.Metric.metricDistance g q y)
-    (halt : W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth) :
+      10000 / Real.sqrt (metricScalarAt g q) ≤ DifferentialGeometry.Geometry.Neck.metricDistance g q y)
+    (halt : W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap cap depth) :
     ∃ z : M, Nonempty (Geometry.Neck.SpatialNeck g eps z) ∧
       riemannianEDistOf g q z + ENNReal.ofReal (30 / Real.sqrt (metricScalarAt g z)) ≤
         ENNReal.ofReal ((2 * max C1 1 + 30 * max C2 1) /
@@ -90,14 +90,14 @@ theorem exists_spatialNeck_of_cap_alternative (W : Geometry.Neck.SpatialCanonica
     _ ≤ _ := ENNReal.ofReal_le_ofReal htotal
 
 theorem exists_ball_volume_deficit_of_riemannianEDist
-    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
     ∃ z : M, ∃ b : ℝ, 0 < b ∧
       riemannianEDistOf g q z + ENNReal.ofReal b ≤
         ENNReal.ofReal ((2 * max C1 1 + 30 * max C2 1) /
           Real.sqrt (metricScalarAt g q)) ∧
-      ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * b ^ 3) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume * b ^ 3) := by
   have heps100 : eps ≤ 1 / 100 := by linarith
   cases halt : W.alternative with
   | neck data =>
@@ -119,13 +119,13 @@ theorem exists_ball_volume_deficit_of_riemannianEDist
     exact (false_of_spatialCanonicalWitness_and_spatialRoundComponent W heps hneg whole data).elim
 
 theorem exists_ball_volume_deficit_of_metricDistance
-    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
     ∃ z : M, ∃ b : ℝ, 0 < b ∧
-      Geometry.Metric.metricDistance g q z + b ≤
+      DifferentialGeometry.Geometry.Neck.metricDistance g q z + b ≤
         (2 * max C1 1 + 30 * max C2 1) / Real.sqrt (metricScalarAt g q) ∧
-      ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * b ^ 3) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume * b ^ 3) := by
   obtain ⟨z, b, hb, hd, hv⟩ := exists_ball_volume_deficit_of_riemannianEDist W heps hchart hneg
   have hfinite : riemannianEDistOf g q z ≠ ⊤ := by
     apply ne_top_of_le_ne_top ENNReal.ofReal_ne_top
@@ -139,17 +139,17 @@ theorem exists_ball_volume_deficit_of_metricDistance
 
 theorem exists_ball_volume_deficit (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     ∃ A_can η_can : ℝ, 0 < A_can ∧ 0 < η_can ∧ η_can < 1 ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {q : M}
-        (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q),
+      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {q : M}
+        (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 q),
         W.capTubeHasNeckChart eps →
         (∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) →
         ∃ z : M, ∃ b : ℝ, 0 < b ∧
           riemannianEDistOf g q z + ENNReal.ofReal b ≤
             ENNReal.ofReal (A_can / Real.sqrt (metricScalarAt g q)) ∧
-          ballVolume g z b ≤
-            ENNReal.ofReal ((1 - η_can) * euclideanThreeUnitBallVolume * b ^ 3) := by
+          DifferentialGeometry.Geometry.Measure.ballVolume g z b ≤
+            ENNReal.ofReal ((1 - η_can) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume * b ^ 3) := by
   refine ⟨2 * max C1 1 + 30 * max C2 1, 1 / 2, ?_, by norm_num, by norm_num, ?_⟩
   · nlinarith [le_max_right C1 1, le_max_right C2 1]
   · intro M _ _ _ _ _ g q W hchart hneg
@@ -158,7 +158,7 @@ theorem exists_ball_volume_deficit (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -174,9 +174,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_spatialNeck_on_high_segment
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) {ε C1 C2 α Q a b : ℝ} {γ : ℝ → M}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) {ε C1 C2 α Q a b : ℝ} {γ : ℝ → M}
     (hC2 : 1 ≤ C2) (hQ : 0 < Q) (hα : α < 1 / 11)
     (hε : 13000 * (13000 * ε) ≤ α)
     (hγ : ContinuousOn γ (Icc a b)) (hab : a ≤ b)
@@ -185,7 +185,7 @@ theorem exists_spatialNeck_on_high_segment
     (hleft : metricScalarAt g (γ a) = Q)
     (hright : 2 * C2 ^ 2 * Q < metricScalarAt g (γ b))
     (hW : ∀ v ∈ Icc a b, Q ≤ metricScalarAt g (γ v) →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 (γ v), W.capTubeHasNeckChart ε) :
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 (γ v), W.capTubeHasNeckChart ε) :
     ∃ m ∈ Ioo a b, metricScalarAt g (γ m) = 2 * C2 * Q ∧
       Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) ∧
       ∀ v ∈ Ioc m b, 2 * C2 * Q < metricScalarAt g (γ v) := by
@@ -198,7 +198,7 @@ theorem exists_spatialNeck_on_high_segment
   have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc a b) :=
     (metricScalar_smooth g).continuous.comp_continuousOn hγ
   obtain ⟨m, hm, hRm, _, _, htail⟩ :=
-    Analysis.Order.exists_last_threshold hf hab (by simpa only [hleft] using hmid) htop
+    DifferentialGeometry.Topology.Order.exists_last_threshold hf hab (by simpa only [hleft] using hmid) htop
   obtain ⟨W, hchart⟩ := hW m ⟨hm.1.le, hm.2.le⟩ (by rw [hRm]; exact hmid.le)
   have hneck : Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) :=
     W.nonempty_spatialNeck_of_minimizing_segment hchart hα hε hm.1 hm.2 hmin rfl
@@ -207,9 +207,9 @@ theorem exists_spatialNeck_on_high_segment
   exact ⟨m, hm, hRm, hneck, htail⟩
 
 theorem exists_spatialNeck_in_seed_ball
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) {ε C1 C2 α Q L ρ : ℝ} {γ : ℝ → M}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) {ε C1 C2 α Q L ρ : ℝ} {γ : ℝ → M}
     (hC2 : 1 ≤ C2) (hQ : 0 < Q) (hα : α < 1 / 11)
     (hε : 13000 * (13000 * ε) ≤ α)
     (hγ : ContinuousOn γ (Icc 0 L)) (hL : 0 ≤ L) (hlen : L < ρ)
@@ -218,7 +218,7 @@ theorem exists_spatialNeck_in_seed_ball
     (hseed : metricScalarAt g (γ 0) < Q)
     (hhigh : 2 * C2 ^ 2 * Q < metricScalarAt g (γ L))
     (hW : ∀ x ∈ riemannianBallOf g (γ 0) ρ, Q ≤ metricScalarAt g x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
     ∃ m ∈ Ioo (0 : ℝ) L, γ m ∈ riemannianBallOf g (γ 0) ρ ∧
       metricScalarAt g (γ m) = 2 * C2 * Q ∧ Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) ∧
       ∀ v ∈ Ioc m L, 2 * C2 * Q < metricScalarAt g (γ v) := by

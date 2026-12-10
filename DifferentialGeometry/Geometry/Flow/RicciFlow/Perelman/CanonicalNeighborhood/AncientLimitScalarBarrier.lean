@@ -10,9 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
@@ -22,7 +22,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance ancientLimitScalarBarrierTopology : TopologicalSpace F.M := F.topology
@@ -42,7 +42,7 @@ theorem ancientKappa_scalarLowerBarrier_lt
     (ht : t ∈ D.carrier) (htc : -c ≤ t) (x : F.M) :
     scalarLowerBarrier 3 (-3 / (2 * c)) t < F.S.scalar t x := by
   have ht0 : t ≤ 0 := by simpa only [hF.carrier_eq, Set.mem_Iic] using ht
-  have hpos : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht0 x
+  have hpos : 0 < F.S.scalar t x := KappaSolutions.ancientKappa_scalar_pos F hF ht0 x
   refine lt_of_le_of_lt ?_ hpos
   have hden : 1 - (2 / 3 : Real) * (-3 / (2 * c)) * t = (t + c) / c := by
     field_simp
@@ -70,36 +70,35 @@ theorem ancientKappa_scalar_strictLowerBound_of_compact
       (F.S.metric 0)).continuous.continuousOn
   obtain ⟨x0, -, hmin⟩ :=
     (isCompact_univ : IsCompact (Set.univ : Set F.M)).exists_isMinOn Set.univ_nonempty hcont
-  exact ⟨F.S.scalar 0 x0, ancientKappa_scalar_pos F hF le_rfl x0,
+  exact ⟨F.S.scalar 0 x0, KappaSolutions.ancientKappa_scalar_pos F hF le_rfl x0,
     fun x => hmin (Set.mem_univ x)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-  (ancientKappa_scalar_pos ancientKappa_scalarLowerBarrier_lt
-    ancientKappa_scalarBase_lowerBarrier_lt)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (ancientKappa_scalar_pos)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientKappa_scalarLowerBarrier_lt ancientKappa_scalarBase_lowerBarrier_lt)
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) {kappa : Real}
     (h : MaximalPointSlabLimitSelection.{u} hT S hS o kappa)
     {theta : Real} (htheta : 0 < theta)
     (x : Nat → M) (t : Nat → Real) (htpos : ∀ i, 0 < t i)
@@ -110,23 +109,23 @@ theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
     (hmax : ∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y : M,
       S.scalar s y ≤ S.scalar (t i) (x i))
     {c : Real} (hc : 0 < c) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : Nat → Nat),
-      StrictMono phi ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
-      PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
-      (∀ t' : Real, t' ∈ ancientTimeInterval.carrier → ∀ y : L.M,
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : Nat → Nat),
+      StrictMono phi ∧ IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa L ∧
+      PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 ∧
+      (∀ t' : Real, t' ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier → ∀ y : L.M,
         0 < L.S.scalar t' y) ∧
-      (∀ t' : Real, t' ∈ ancientTimeInterval.carrier → -c ≤ t' → ∀ y : L.M,
+      (∀ t' : Real, t' ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier → -c ≤ t' → ∀ y : L.M,
         scalarLowerBarrier 3 (-3 / (2 * c)) t' < L.S.scalar t' y) ∧
       -3 / (2 * c) < L.S.scalar 0 L.basepoint := by
   obtain ⟨L, phi, _, hphi, hanc, hconvT, _, _, _⟩ :=
     h theta htheta x t htpos htmem0 hpos htlower hscalar hmax
   obtain ⟨F0, hF0⟩ := hconvT 0 le_rfl
-  have hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 :=
+  have hbase : PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 :=
     pointedFlowScalarAtBase_of_metricConvergence_at_zero hT S hS x t htmem0 htpos hpos L phi F0 hF0
   refine ⟨L, phi, hphi, hanc, hbase, ?_, ?_, ?_⟩
   · intro t' ht' y
     exact ancientKappa_scalar_pos L hanc
-      (by simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using ht') y
+      (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using ht') y
   · exact fun t' ht' => ancientKappa_scalarLowerBarrier_lt L hanc hc ht'
   · exact ancientKappa_scalarBase_lowerBarrier_lt L hanc hc L.basepoint
 

@@ -16,8 +16,8 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_of_emetricSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (d : EMetricSpace M)
     (hdist : ∀ p q : M, @edist M d.toEDist p q = riemannianEDistOf g p q)
@@ -52,7 +52,7 @@ theorem riemannianMetricComplete_pullback_of_emetricSpace
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (d : EMetricSpace Q)
     (hdist : ∀ p q : Q, @edist Q d.toEDist p q = riemannianEDistOf g p q)
     (hcomplete : @CompleteSpace Q d.toUniformSpace) :
-    RiemannianMetricComplete (Diffeomorph.pullbackMetricCross g Φ.symm) := by
+    RiemannianMetricComplete (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) := by
   let d' : EMetricSpace A := EMetricSpace.induced Φ.symm Φ.symm.injective d
   have hcomplete' : @CompleteSpace A d'.toUniformSpace := by
     let _ : EMetricSpace Q := d

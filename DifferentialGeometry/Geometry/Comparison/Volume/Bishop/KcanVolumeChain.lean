@@ -12,11 +12,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem bishop_gromov_of_isCompact
     (g : SmoothRiemannianMetric I M) (p : M) {q r R : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hrR : r ≤ R) (hcpt : IsCompact (riemannianClosedBallOf g p R))
@@ -113,8 +113,8 @@ theorem ballVolume_ratio_of_isCompact
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intermediate_point (g : SmoothRiemannianMetric I M) {x y : M} {c D : ℝ}
     (hc : 0 ≤ c) (hcD : c < D) (hxy : riemannianEDistOf g x y < ENNReal.ofReal D) :
     ∃ z : M, riemannianEDistOf g x z ≤ ENNReal.ofReal c ∧
@@ -126,7 +126,7 @@ theorem exists_intermediate_point (g : SmoothRiemannianMetric I M) {x y : M} {c 
   push Not at hle
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := exists_lt_of_edistOf_lt g hxy
   have hφ : ContinuousOn (fun s => riemannianEDistOf g x (γ s)) (Icc 0 1) :=
-    (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
   have hmem : ENNReal.ofReal c ∈ Icc (riemannianEDistOf g x (γ 0))
       (riemannianEDistOf g x (γ 1)) := by
     rw [hγ0, hγ1, riemannianEDistOf_self]
@@ -247,4 +247,4 @@ theorem ballVolume_chain (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
           riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h1
       _ ≤ _ := h2
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

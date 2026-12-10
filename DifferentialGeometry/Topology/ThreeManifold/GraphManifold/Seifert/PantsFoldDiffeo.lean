@@ -130,7 +130,7 @@ noncomputable section
 open UpperHalfPlane Matrix DifferentialGeometry.Geometry
 open scoped MatrixGroups ComplexConjugate ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -216,10 +216,10 @@ theorem injective_fderiv_pantsFold (hJ : PantsFoldJacobianBound) {u : ℂ} (hu :
   have h1 := hcore.comp u hsm
   have hcomp := (hS (foldCore (ζ : ℂ))).comp u h1
   rw [(hcomp.congr_of_eventuallyEq (pantsFold_ofComplex_eventuallyEq hu)).fderiv]
-  exact hSinj.comp ((injective_of_det_pos (hJ _ hζ)).comp (injective_smulFDeriv w z₀))
+  exact hSinj.comp ((Analysis.LinearAlgebra.injective_of_det_pos (hJ _ hζ)).comp (injective_smulFDeriv w z₀))
 
 def pantsFoldMap (p : ModelCoordinates) : ℂ × Circle :=
-  (pantsFold (logPoint p), Circle.exp (2 * Real.pi * p 2))
+  (pantsFold (Hyperbolic.logPoint p), Circle.exp (2 * Real.pi * p 2))
 
 theorem pantsFoldMap_smul (γ : pantsGroup × Multiplicative ℤ) (p : ModelCoordinates) :
     pantsFoldMap (γ • p) = pantsFoldMap p := by
@@ -251,9 +251,9 @@ theorem injective_pantsQuotientMap (hB : PantsFoldCoreBijective) :
   apply Quot.sound
   refine MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2
     ⟨(⟨γ⁻¹, inv_mem hγ⟩, Multiplicative.ofAdd m), ?_⟩)
-  change logCoords ((γ⁻¹ : SL(2, ℤ)) • logPoint q) (q 2 + ((Multiplicative.toAdd
+  change Hyperbolic.logCoords ((γ⁻¹ : SL(2, ℤ)) • Hyperbolic.logPoint q) (q 2 + ((Multiplicative.toAdd
     (Multiplicative.ofAdd m) : ℤ) : ℝ)) = p
-  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, logCoords_logPoint]
+  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, Hyperbolic.logCoords_logPoint]
 
 theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBijective) :
     Set.range pantsQuotientMap = (pantsImage : Set (ℂ × Circle)) := by
@@ -261,8 +261,8 @@ theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBij
   constructor
   · rintro ⟨q, rfl⟩
     obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-    change planarFunction 3 (pantsFold (logPoint p)) < 0
-    have h : pantsFold (logPoint p) ∈ Set.range pantsFold := ⟨_, rfl⟩
+    change planarFunction 3 (pantsFold (Hyperbolic.logPoint p)) < 0
+    have h : pantsFold (Hyperbolic.logPoint p) ∈ Set.range pantsFold := ⟨_, rfl⟩
     rw [range_pantsFold hI hB] at h
     exact h
   · intro hy
@@ -270,21 +270,21 @@ theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBij
       rw [range_pantsFold hI hB]
       exact mem_pantsImage.1 hy
     obtain ⟨z, hz⟩ := h
-    refine ⟨Quotient.mk'' (logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
-    · change pantsFold (logPoint (logCoords z _)) = y.1
-      rw [logPoint_logCoords, hz]
-    · change Circle.exp (2 * Real.pi * logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
-      rw [logCoords_two]
+    refine ⟨Quotient.mk'' (Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
+    · change pantsFold (Hyperbolic.logPoint (Hyperbolic.logCoords z _)) = y.1
+      rw [Hyperbolic.logPoint_logCoords, hz]
+    · change Circle.exp (2 * Real.pi * Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
+      rw [Hyperbolic.logCoords_two]
       exact circleExp_liftAngle 0 y.2
 
 theorem contDiff_pantsFold_logPoint :
-    ContDiff ℝ ∞ (fun p : ModelCoordinates => pantsFold (logPoint p)) := by
-  have h : (fun p : ModelCoordinates => pantsFold (logPoint p)) =
-      (fun v : ℂ => pantsFold (ofComplex v)) ∘ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
+    ContDiff ℝ ∞ (fun p : ModelCoordinates => pantsFold (Hyperbolic.logPoint p)) := by
+  have h : (fun p : ModelCoordinates => pantsFold (Hyperbolic.logPoint p)) =
+      (fun v : ℂ => pantsFold (ofComplex v)) ∘ (fun p : ModelCoordinates => (Hyperbolic.logPoint p : ℂ)) :=
     funext fun p => by simp only [Function.comp_apply, ofComplex_apply]
   rw [h]
   exact contDiff_iff_contDiffAt.2 fun p =>
-    (contDiffAt_pantsFold_ofComplex (logPoint p).im_pos).comp p contDiff_coe_logPoint.contDiffAt
+    (contDiffAt_pantsFold_ofComplex (Hyperbolic.logPoint p).im_pos).comp p Hyperbolic.contDiff_coe_logPoint.contDiffAt
 
 theorem contMDiff_pantsFoldMap : ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsFoldMap := by
   have hc : ContDiff ℝ ∞ (fun p : ModelCoordinates => p 2) :=
@@ -304,15 +304,15 @@ theorem contMDiff_circlePlaneMap :
   contMDiff_fst.prodMk_space (contMDiff_coe_sphere.comp contMDiff_snd)
 
 def pantsFoldPlane (p : ModelCoordinates) : ℂ × ℂ :=
-  (pantsFold (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
+  (pantsFold (Hyperbolic.logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
 theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : ModelCoordinates) :
     Function.Injective (fderiv ℝ pantsFoldPlane p) := by
-  have hu : 0 < ((logPoint p : ℂ)).im := (logPoint p).im_pos
+  have hu : 0 < ((Hyperbolic.logPoint p : ℂ)).im := (Hyperbolic.logPoint p).im_pos
   have hd1 := ((contDiffAt_pantsFold_ofComplex hu).differentiableAt (by decide)).hasFDerivAt
-  have h1 : HasFDerivAt (fun q : ModelCoordinates => pantsFold (logPoint q))
-      ((fderiv ℝ (fun v : ℂ => pantsFold (ofComplex v)) (logPoint p)).comp (logPointDeriv p)) p :=
-    (hd1.comp p (hasFDerivAt_logPoint p)).congr_of_eventuallyEq
+  have h1 : HasFDerivAt (fun q : ModelCoordinates => pantsFold (Hyperbolic.logPoint q))
+      ((fderiv ℝ (fun v : ℂ => pantsFold (ofComplex v)) (Hyperbolic.logPoint p)).comp (Hyperbolic.logPointDeriv p)) p :=
+    (hd1.comp p (Hyperbolic.hasFDerivAt_logPoint p)).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun q => by simp [ofComplex_apply])
   have hθ := (Complex.ofRealCLM.hasFDerivAt.comp p
     ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) 2).hasFDerivAt.const_mul
@@ -326,9 +326,9 @@ theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : Model
   obtain ⟨hv1, hv2⟩ := hv
   have hv2' : v 2 = 0 := by simpa [Complex.exp_ne_zero, Real.pi_ne_zero] using hv2
   rw [ContinuousLinearMap.comp_apply] at hv1
-  have hl : logPointDeriv p v = 0 :=
+  have hl : Hyperbolic.logPointDeriv p v = 0 :=
     injective_fderiv_pantsFold hJ hu (hv1.trans (map_zero _).symm)
-  rw [logPointDeriv_apply] at hl
+  rw [Hyperbolic.logPointDeriv_apply] at hl
   have hre : v 0 = 0 := by simpa using congrArg Complex.re hl
   have him : (Complex.exp ((p 1 : ℝ) : ℂ)).re = 0 ∨ v 1 = 0 := by
     simpa using congrArg Complex.im hl
@@ -384,4 +384,4 @@ theorem pantsQuotientDiffeo_of_fold (hJ : PantsFoldJacobianBound) (hI : PantsFol
   exact ⟨himg ▸ DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage pantsQuotientMap hloc
     (injective_pantsQuotientMap hB)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

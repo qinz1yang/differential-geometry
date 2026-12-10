@@ -35,14 +35,14 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCutCapGeometry.Ball (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
 private abbrev ER := (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)
-private local instance : HasSmoothBoundary ER DifferentialGeometry.Manifold.ProdModel ((𝓡 2).prod (𝓡∂ 1)) := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH ((𝓡 2).prod (𝓡∂ 1))) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
+private local instance : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary ER DifferentialGeometry.Manifold.ProdModel ((𝓡 2).prod (𝓡∂ 1)) := productHalfSpaceBoundaryModel
+private local instance : Nonempty (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH ((𝓡 2).prod (𝓡∂ 1))) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) X) := BoundaryManifold.chartedSpace (I := ((𝓡 2).prod (𝓡∂ 1)))
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :

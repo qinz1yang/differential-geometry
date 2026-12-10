@@ -63,17 +63,17 @@ open Set Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-open _root_.Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
@@ -99,7 +99,7 @@ theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{
   have hEg : IsMetricNorm (I := 𝓡 3) (M := P.Carrier) g.metric := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g.metric z v
   obtain ⟨x₀⟩ := (inferInstance : Nonempty P.Carrier)
-  refine ⟨fun z => expMapIntrinsic (I := 𝓡 3) g.metric hEg x₀ z,
+  refine ⟨fun z => Intrinsic.Geodesic.expMapIntrinsic (I := 𝓡 3) g.metric hEg x₀ z,
     expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero g.metric hEg hR x₀, ?_,
     expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero g.metric hEg hR x₀⟩
   intro q
@@ -110,6 +110,6 @@ theorem isIrreducible_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_euclidean P g hg
-  exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
+  exact ThreeManifold.isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Thurston

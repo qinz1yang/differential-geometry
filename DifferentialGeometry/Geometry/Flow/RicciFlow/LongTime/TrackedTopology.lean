@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem tracked_eq_image (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem tracked_eq_image (K : EventData.ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X) :
     {z | ∃ x ∈ B, TrackedAt K hle J x z} =
       Subtype.val '' (K.backwardSurvivorMap j0 j hle j0 le_rfl hle ⁻¹' (J '' B)) := by
@@ -28,7 +28,7 @@ theorem tracked_eq_image (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1
   · rintro ⟨y, ⟨x, hx, hxy⟩, rfl⟩
     exact ⟨x, hx, y, rfl, hxy.symm⟩
 
-theorem isOpen_tracked (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem isOpen_tracked (K : EventData.ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X)
     (hJB : IsOpen (J '' B)) : IsOpen {z | ∃ x ∈ B, TrackedAt K hle J x z} := by
   rw [tracked_eq_image]
@@ -36,7 +36,7 @@ theorem isOpen_tracked (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (K.backwardSurvivorMap_isLocalDiffeomorph j0 j hle j0 le_rfl hle).contMDiff.continuous
   exact (K.backwardSurvivorDomain j0 j hle).isOpen.isOpenMap_subtype_val _ (hJB.preimage hc)
 
-theorem isPreconnected_tracked (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem isPreconnected_tracked (K : EventData.ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X)
     (hJB : IsPreconnected (J '' B)) (hsurv : ∀ x ∈ B, ∃ z, TrackedAt K hle J x z) :
     IsPreconnected {z | ∃ x ∈ B, TrackedAt K hle J x z} := by

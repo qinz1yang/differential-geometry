@@ -13,8 +13,6 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Manifold ContDiff Topology
 
@@ -56,8 +54,8 @@ theorem chain02_capGood (Γ : ClosedBirthConstants) :
   ⟨DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_firstClosedTermCeiling_at_standard Γ, DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_secondClosedTermCeiling_at_standard Γ⟩
 
 theorem chain03_ceil (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
-      surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   ⟨surgeryFirstCeiling_le_firstCeiling Γ, surgerySecondCeiling_le_secondCeiling Γ⟩
 
 theorem chain04_etaFine (Γ : ClosedBirthConstants) :
@@ -91,8 +89,8 @@ theorem chain06_footprintFields (Γ : ClosedBirthConstants) :
       (fineC_pos.{u} Γ)) (sqrt_fineC_pos.{u} Γ)))
   · exact (min_le_left _ _).trans (by norm_num)
 
-def Footprint (Γ : ClosedBirthConstants) {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : Topology.MetricCutCapEvent P Q a s) (p : P.Carrier) (q : Q.Carrier) : Prop :=
+def Footprint (Γ : ClosedBirthConstants) {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (p : P.Carrier) (q : Q.Carrier) : Prop :=
   Nonempty (E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
     (p6M.{u} Γ) (p6kk Γ))
 
@@ -169,7 +167,7 @@ theorem chain12_positive (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 �
 theorem chain13_round (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
     0 < p6FineEta Γ.epsilon ∧ p6FineEta Γ.epsilon < Γ.epsilon ∧ Γ.epsilon ≤ 1 / 2 ∧
-      p6FineEta Γ.epsilon ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈Γ.epsilon⁻¹⌉₊ ∧
+      p6FineEta Γ.epsilon ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈Γ.epsilon⁻¹⌉₊ ∧
       2 * C₁ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
       1000 * C₂ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have hε := epsilon_mem Γ
@@ -201,9 +199,9 @@ theorem chain15_badLower (Γ : ClosedBirthConstants) :
   ⟨⟨le_rfl, le_rfl⟩, coarseFine_le_fineC Γ.epsilon,
     Real.toNNReal_le_toNNReal (coarseFine_le_fineC Γ.epsilon)⟩
 
-theorem chain16_noCtimeCoupling (H : ObservedHistory.{u}) {η C1 C2 : ℝ} (Ctime : ℝ≥0)
+theorem chain16_noCtimeCoupling (H : EventData.ObservedHistory.{u}) {η C1 C2 : ℝ} (Ctime : ℝ≥0)
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
-    (hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) η C1 C2 z,
+    (hbad : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) η C1 C2 z,
       W.capTubeHasNeckChart η) :
     ¬ H.HasSpatialCanonicalTimeControl η C1 C2 Ctime v z :=
   fun h => hbad h.1
@@ -231,76 +229,76 @@ theorem chain20_capFine (Γ : ClosedBirthConstants) :
     capFine_le Γ, capFineConstant_le_secondCeiling Γ, cap_collar_constant_le_first_ceiling Γ,
     capCollarCeiling_le_secondCeiling Γ⟩
 
-def CutTubeDisjoint {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Topology.MetricCutCapEvent P Q a s)
+def CutTubeDisjoint {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (p : P.Carrier) : Prop :=
   ∀ i, Disjoint (connectedComponent p) (Set.range (E.transition.trace.tubes.tube i))
 
 section Consumers
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
 
 theorem fineGood_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+    (hgood : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
-          ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
+          ((∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
-  exact Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent h8.1 (chain09_capPrecision Γ).2 h8.2.1
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_hasMargins_or_cap_or_wholeComponent h8.1 (chain09_capPrecision Γ).2 h8.2.1
     h8.2.2.1 h8.2.2.2 hgood
 
 theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁)
     (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
     (hW : W.capTubeHasNeckChart (p6FineEta Γ.epsilon))
-    (hcap : ∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (hcap : ∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) :
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
       W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ) := by
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
   have h10' : max C₁ 9 + Real.sqrt C₂ ≤ fineFirstComparisonConstant.{u} Γ := h10.1
-  exact Geometry.Neck.fineMarginGood_of_cap h9.1 h9.2 (le_trans (add_le_add (le_max_left C₁ 9) le_rfl) h10')
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.fineMarginGood_of_cap h9.1 h9.2 (le_trans (add_le_add (le_max_left C₁ 9) le_rfl) h10')
     h10.2 h11.1 W hW hcap
 
 theorem hasMargins_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
     (hW : W.capTubeHasNeckChart (p6FineEta Γ.epsilon))
-    (hcap : ∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (C₁ + Real.sqrt C₂) (1200 * C₂) x,
+    (hcap : ∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) :
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6EtaN Γ) (C₁ + Real.sqrt C₂) (1200 * C₂) x,
       W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ) ∧
         W.domain.carrier ⊆ W'.domain.carrier :=
-  Geometry.Neck.exists_hasMargins_of_cap (chain09_capPrecision Γ).1 (chain09_capPrecision Γ).2
+  DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_hasMargins_of_cap (chain09_capPrecision Γ).1 (chain09_capPrecision Γ).2
     W hW hcap (chain11_margin.{u} Γ h1 h2 hC₁ hC₂).1
 
 theorem fineGood_cxcc (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+    (hgood : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
           W.domain.carrier = connectedComponent x := by
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
-  exact Geometry.Neck.fineGood_implies_fineMarginGood h9.1 h9.2 h10.1 h10.2 h11.2 h11.1 hgood
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.fineGood_implies_fineMarginGood h9.1 h9.2 h10.1 h10.2 h11.2 h11.1 hgood
 
 theorem fineGood_cxcc_fixed (Γ : ClosedBirthConstants)
-    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
+    (hgood : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
       (p6CoarseC.{u} (p6FineEta Γ.epsilon))
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)) x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
         (p6CoarseC.{u} (p6FineEta Γ.epsilon))
         (p6CoarseC.{u} (p6FineEta Γ.epsilon)) x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
@@ -312,18 +310,18 @@ end Consumers
 
 section EventConsumers
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapEvent P Q a s}
+theorem frequently_whole (Γ : ClosedBirthConstants) {E : EventData.MetricCutCapEvent P Q a s}
     {p : P.Carrier} {q : Q.Carrier} (hfoot : Footprint.{u} Γ E p q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
+    ∃ᶠ n in atTop, ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, W.capTubeHasNeckChart (p6FineEta Γ.epsilon) →
         W.domain.carrier = connectedComponent p := by
   obtain ⟨D⟩ := hfoot
@@ -331,55 +329,55 @@ theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapE
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
   have h5 := chain05_recover.{u} Γ
-  exact ⟨D, MetricCutCapEvent.frequently_whole_of_not_witness (ηfine := p6EtaN Γ) D
+  exact ⟨D, EventData.MetricCutCapEvent.frequently_whole_of_not_witness (ηfine := p6EtaN Γ) D
     (chain04_etaFine Γ).1 h9.1 h10.1 h10.2 h11.2 h11.1 h5.1 h5.2 hnot⟩
 
-theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapEvent P Q a s}
+theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : EventData.MetricCutCapEvent P Q a s}
     {p : P.Carrier} {q : Q.Carrier} (hfoot : Footprint.{u} Γ E p q) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
-      (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nn := by
+    ∃ᶠ n in atTop, ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
+      (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nn := by
   obtain ⟨D⟩ := hfoot
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
   have h4 := chain04_etaFine Γ
   have h5 := chain05_recover.{u} Γ
-  exact ⟨D, (MetricCutCapEvent.frequently_not_fineMargin (ηfine := p6EtaN Γ) D h4.1
-    h5.1 h5.2 hnot).mono fun n hn W => Geometry.Neck.neck_free_of_not_fineMarginGood h8.1 h4.2.2
+  exact ⟨D, (EventData.MetricCutCapEvent.frequently_not_fineMargin (ηfine := p6EtaN Γ) D h4.1
+    h5.1 h5.2 hnot).mono fun n hn W => DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.neck_free_of_not_fineMarginGood h8.1 h4.2.2
     h8.2.1 h8.2.2.1 h8.2.2.2 hn W⟩
 
 theorem frequently_not_wholeComponent (Γ : ClosedBirthConstants)
-    (E : Topology.MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
+    (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : CutTubeDisjoint.{u} E p) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
-    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+    ∃ᶠ n in atTop, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p,
-      (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
+      (∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R := by
   have h13 := chain13_round.{u} Γ hC₁ hC₂
   exact E.frequently_not_wholeComponent hcross htube hv hvt hQ h1 h2 h13.1 h13.2.1
     h13.2.2.1 h13.2.2.2.1 h13.2.2.2.2.1 h13.2.2.2.2.2 hnot
 
 theorem wholeComponent_positive (Γ : ClosedBirthConstants)
-    (E : Topology.MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
+    (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : CutTubeDisjoint.{u} E p) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hfine : ∀ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) :
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon ∧ W.domain.carrier = connectedComponent q ∧
-        ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc := by
+        ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc := by
   have h12 := chain12_positive.{u} Γ h1 h2 hC₁ hC₂
   exact E.wholeComponent_positive_transfer hcross htube hv hvt hQ h1 h2 hfine h12.2.2.1
     h12.2.2.2.1 h12.2.2.2.2.1 h12.2.2.2.2.2

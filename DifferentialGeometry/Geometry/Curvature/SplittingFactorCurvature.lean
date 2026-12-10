@@ -62,7 +62,7 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Curvature
 
 section Cross
 
@@ -116,8 +116,8 @@ theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
     {p : M} (hp : p ∈ f.source) (v w : TangentSpace I p) :
     g.sectionalCurvature p v w =
       h.sectionalCurvature (f p) (mfderiv I J f p v) (mfderiv I J f p w) := by
-  let κ := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p
-  let ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt J 3 (f p)
+  let κ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 p
+  let ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J 3 (f p)
   let T := (κ.symm.trans f).trans ψ
   have hκp : p ∈ κ.source := mem_extChartAt_source p
   have hψp : f p ∈ ψ.source := mem_extChartAt_source (f p)
@@ -153,7 +153,7 @@ theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
   obtain ⟨hc, hcsymm, hcco⟩ := chartCoefficient_properties h hm ψ.symm
   have hTsrc : ∀ y ∈ T.source, κ.symm y ∈ f.source ∧ f (κ.symm y) ∈ ψ.source :=
     fun y hy => ⟨hy.1.2, hy.2⟩
-  apply DifferentialGeometry.Analysis.coefficientSectional_transition_cross T.open_source
+  apply DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional_transition_cross T.open_source
     ψ.symm.open_source hc hcsymm hcco T.contMDiffOn.contDiffOn
     (fun y hy => ψ.map_source (hTsrc y hy).2)
     (fun y hy => by
@@ -200,8 +200,8 @@ theorem sectionalCurvature_prod_snd_of_inner
     (u : F) (z : Z) (v w : P) :
     G.sectionalCurvature (u, z) (((0 : F), v) : F × P) (((0 : F), w) : F × P) =
       h.sectionalCurvature z v w := by
-  let κ := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, P) 3 z
-  let χ := DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓘(ℝ, F).prod 𝓘(ℝ, P)) 3 (u, z)
+  let κ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, P) 3 z
+  let χ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt (𝓘(ℝ, F).prod 𝓘(ℝ, P)) 3 (u, z)
   have hκz : z ∈ κ.source := mem_extChartAt_source z
   have hχz : (u, z) ∈ χ.source := mem_extChartAt_source (u, z)
   have hχd : mfderiv (𝓘(ℝ, F).prod 𝓘(ℝ, P)) 𝓘(ℝ, F × P) χ (u, z) =
@@ -254,7 +254,7 @@ theorem sectionalCurvature_prod_snd_of_inner
     rw [hy2]
     rfl
   have hzt : (u, κ z).2 ∈ κ.symm.source := κ.map_source hκz
-  have hprod := Analysis.coefficientSectional_prod_snd κ.symm.open_source hc hcsymm hcco
+  have hprod := Coordinates.MetricJet.coefficientSectional_prod_snd κ.symm.open_source hc hcsymm hcco
     hb hzt v w
   have hleft := ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional G hm χ
     hχz (((0 : F), v) : F × P) (((0 : F), w) : F × P)
@@ -268,8 +268,8 @@ end ProductChart
 
 section Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -302,33 +302,33 @@ theorem splittingProductMetric_sectionalCurvature_eq
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (p : F × {x : M // (e x).fst = 0}) (v w : TangentSpace IP p),
-      (splittingProductMetric g hr hnorm e).sectionalCurvature p v w =
-        g.sectionalCurvature (splittingProductDiffeomorph g hr hnorm e p)
-          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p v)
-          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p w) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+      (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMetric g hr hnorm e).sectionalCurvature p v w =
+        g.sectionalCurvature (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p)
+          (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p v)
+          (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p w) := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let _ : IsManifold IZ ((r : ℕ∞ω) + 2) {x : M // (e x).fst = 0} :=
-    splittingFactor_isManifold g hr hnorm e
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold g hr hnorm e
   let _ : IsManifold IZ 3 {x : M // (e x).fst = 0} := IsManifold.of_le (factor_three_le_add_two hr)
   intro p v w
-  let Ψ := splittingProductDiffeomorph g hr hnorm e
+  let Ψ := DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e
   let f : PartialDiffeomorph IP I (F × {x : M // (e x).fst = 0}) M 3 :=
-    DifferentialGeometry.PartialDiffeomorph.ofLE Ψ.toPartialDiffeomorph (factor_three_le_add_two hr)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Ψ.toPartialDiffeomorph (factor_three_le_add_two hr)
   exact sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
-    (splittingProductMetric g hr hnorm e) g (factor_two_le_succ hr) (factor_two_le_succ hr) f
-    (fun q _ v' w' => (splittingProductMetric_inner g hr hnorm e q v' w').trans
-      (splittingProductDiffeomorph_metric g hr hnorm e q v' w').symm)
+    (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMetric g hr hnorm e) g (factor_two_le_succ hr) (factor_two_le_succ hr) f
+    (fun q _ v' w' => (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMetric_inner g hr hnorm e q v' w').trans
+      (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph_metric g hr hnorm e q v' w').symm)
     (Set.mem_univ p) v w
 
 omit [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NeZero (Module.finrank ℝ E)] in
 theorem splittingProductMap_zero (e : M ≃ᵢ WithLp 2 (F × Y)) (z : {x : M // (e x).fst = 0}) :
-    splittingProductMap e ((0 : F), z) = z.val := by
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMap e ((0 : F), z) = z.val := by
   have hz : toLp 2 ((0 : F), (e z.val).snd) = e z.val := by
     obtain ⟨x, hx⟩ := z
     change toLp 2 ((0 : F), (e x).snd) = e x
@@ -343,16 +343,16 @@ theorem splittingProductDiffeomorph_zero
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) (z : {x : M // (e x).fst = 0}) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
-    splittingProductDiffeomorph g hr hnorm e ((0 : F), z) = z.val := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
-  have h1 : (splittingProductDiffeomorph g hr hnorm e : F × {x : M // (e x).fst = 0} → M) =
-      splittingProductMap e := by
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e ((0 : F), z) = z.val := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
+  have h1 : (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e : F × {x : M // (e x).fst = 0} → M) =
+      DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMap e := by
     funext p
-    change (splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
-    rw [splittingProductDiffeomorph_toEquiv]
+    change (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
+    rw [DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph_toEquiv]
     rfl
   rw [h1]
   exact splittingProductMap_zero e z
@@ -363,18 +363,18 @@ theorem mfderiv_splittingProductDiffeomorph_zero
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (z : {x : M // (e x).fst = 0}) (v : TangentSpace IZ z),
-      mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) ((0 : F), z)
+      mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) ((0 : F), z)
           (((0 : F), v) : F × P) =
         mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z v := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let _ : IsManifold IZ ((r : ℕ∞ω) + 2) {x : M // (e x).fst = 0} :=
-    splittingFactor_isManifold g hr hnorm e
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold g hr hnorm e
   intro z v
-  let Ψ := splittingProductDiffeomorph g hr hnorm e
+  let Ψ := DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e
   let ι₀ : {x : M // (e x).fst = 0} → F × {x : M // (e x).fst = 0} := fun z' => ((0 : F), z')
   have hcomp : (Ψ : F × {x : M // (e x).fst = 0} → M) ∘ ι₀ = Subtype.val :=
     funext fun z' => splittingProductDiffeomorph_zero g hr hnorm e z'
@@ -401,22 +401,22 @@ theorem inducedMetric_sectionalCurvature_eq
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
-      (inducedMetric g hr hnorm e).sectionalCurvature z v w =
+      (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).sectionalCurvature z v w =
         g.sectionalCurvature z.val
           (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z v)
           (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z w) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let _ : IsManifold IZ ((r : ℕ∞ω) + 2) {x : M // (e x).fst = 0} :=
-    splittingFactor_isManifold g hr hnorm e
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold g hr hnorm e
   let _ : IsManifold IZ 3 {x : M // (e x).fst = 0} := IsManifold.of_le (factor_three_le_add_two hr)
   intro z v w
-  have h1 := sectionalCurvature_prod_snd_of_inner (inducedMetric g hr hnorm e)
-    (splittingProductMetric g hr hnorm e) (factor_two_le_succ hr) (factor_two_le_succ hr)
-    (splittingProductMetric_inner g hr hnorm e) (0 : F) z v w
+  have h1 := sectionalCurvature_prod_snd_of_inner (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e)
+    (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMetric g hr hnorm e) (factor_two_le_succ hr) (factor_two_le_succ hr)
+    (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductMetric_inner g hr hnorm e) (0 : F) z v w
   have h2 := splittingProductMetric_sectionalCurvature_eq g hr hnorm e ((0 : F), z)
     (((0 : F), v) : F × P) (((0 : F), w) : F × P)
   have key : ∀ p q : M, p = q → ∀ a b : E, g.sectionalCurvature p a b = g.sectionalCurvature q a b :=
@@ -433,16 +433,16 @@ theorem inducedMetric_sectionalCurvature_nonneg
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y))
     (hsec : ∀ (x : M) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
-      0 ≤ (inducedMetric g hr hnorm e).sectionalCurvature z v w := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+      0 ≤ (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).sectionalCurvature z v w := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   intro z v w
   rw [inducedMetric_sectionalCurvature_eq g hr hnorm e z v w]
   exact hsec _ _ _
 
 end Splitting
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Curvature

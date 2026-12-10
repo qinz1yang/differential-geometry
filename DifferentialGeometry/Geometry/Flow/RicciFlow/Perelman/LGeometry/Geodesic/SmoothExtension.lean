@@ -13,11 +13,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -27,12 +25,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {a b : ℝ} (hab : a < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
@@ -40,15 +38,15 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     ∃ c ∈ Ioo a b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
         IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) ∧
-        lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
-  let A := lVelocity (I := I) alpha b
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b := by
+  let A := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b
   obtain ⟨epsilon, hepsilon, V, hV, hAV, family, hfamily, hcurves⟩ :=
     exists_lRegularizedGeodesicFamily S hS T b (alpha b) A hregb
   let U := Ioo (b - epsilon) (b + epsilon)
   let beta : ℝ → M := fun r => family (A, r)
   have hbU : b ∈ U := ⟨by linarith, by linarith⟩
   have hbeta := hcurves A hAV
-  change beta b = alpha b ∧ lVelocity (I := I) beta b = A ∧
+  change beta b = alpha b ∧ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b = A ∧
     IsLRegularizedGeodesicOn S D T beta U at hbeta
   have hbetaSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U := by
     apply hfamily.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn
@@ -73,10 +71,10 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
   have had : a < d := (hd ⟨le_rfl, hdb.le⟩).2.1
   let za : ℝ → E × E := fun r =>
     (chartCurve (I := I) x alpha r,
-      chartRepAtBase (I := I) x alpha (fun t => lVelocity (I := I) alpha t) r)
+      chartRepAtBase (I := I) x alpha (fun t => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha t) r)
   let zb : ℝ → E × E := fun r =>
     (chartCurve (I := I) x beta r,
-      chartRepAtBase (I := I) x beta (fun t => lVelocity (I := I) beta t) r)
+      chartRepAtBase (I := I) x beta (fun t => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta t) r)
   have hza : ∀ r ∈ Ioo d b, HasDerivAt za (lPhaseField S T x r (za r)) r := by
     intro r hr
     have hr' := hd (Ioo_subset_Icc_self hr)
@@ -111,16 +109,16 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     (fun r hr => (hd (hcd hr)).1), beta, hbetaSmooth, hbeta.2.2, ?_, hbeta.2.1⟩
   intro r hr
   apply (extChartAt I x).injOn
-  · rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source]
+  · rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source]
     exact (hd (hcd hr)).2.2.2
-  · rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source]
+  · rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source]
     exact (hd (hcd hr)).2.2.1
   · exact (congrArg Prod.fst (heq hr)).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
@@ -128,14 +126,14 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
     ∃ c ∈ Ioo 0 b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
         IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) ∧
-        lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b := by
   exact DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     S hS T hb hC1 hregb halpha
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffOn_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {a b : ℝ} (hab : a < b)
     (hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
     (hregb : T - b ^ 2 ∈ D.regular)
@@ -155,10 +153,10 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffOn_one
   intro r hr
   exact (hbetaEq hr).trans (heq ⟨hc.1.le.trans hr.1, hr.2⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
@@ -166,7 +164,7 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
     ∃ c ∈ Ioo 0 b, ∃ gamma : ℝ → M,
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma ∧
         IsLRegularizedGeodesicOn S D T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
-        lVelocity (I := I) gamma b = lVelocity (I := I) alpha b := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b := by
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, heq, hvel⟩ :=
     exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one S hS T hb hC1 hregb halpha
   obtain ⟨rho, lo, hi, hlo, hhi, hrho, hrhoId, _, hrange⟩ :=
@@ -193,14 +191,14 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
   · intro r hr
     exact (hlocal r hr).eq_of_nhds.trans (heq hr)
   · have hlocalb := hlocal b ⟨hc.2.le, le_rfl⟩
-    unfold lVelocity at hvel ⊢
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity at hvel ⊢
     rw [hlocalb.mfderiv_eq]
     exact hvel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hregb : T - b ^ 2 ∈ D.regular)

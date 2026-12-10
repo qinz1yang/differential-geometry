@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_endpoint_directions_of_intrinsic_8_buffer
     {X : Type*} {ι : Type*} [MetricSpace X] [CompleteSpace X]
@@ -61,14 +61,14 @@ theorem exists_endpoint_directions_of_intrinsic_8_buffer
     rw [hc, hang κ hκ.le] at hcomp
     exact hcomp.trans_eq (dist_comm _ _)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem isOpen_direction_packing_of_intrinsic_8_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -121,5 +121,5 @@ theorem isOpen_direction_packing_of_intrinsic_8_buffer
   exact (by linarith : Real.pi / 2 < comparisonAngleNegCurvature 1
     (dist x.val (a i).val) (dist x.val (a j).val) (dist (a i).val (a j).val)).trans_le hle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

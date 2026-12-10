@@ -17,7 +17,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private theorem exists_tendsto_timeL2_affine_comp
@@ -63,22 +62,22 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ x, ∀ᵐ t ∂timeMeasure T,
       range (scalarH1PiToContinuous g (Q (H (t, f x + u x t)))) ⊆ K) →
@@ -120,22 +119,22 @@ private theorem tendsto_timeL2_scalarHs_composition_firstJet_of_eventually
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ᶠ x in l, ∀ᵐ t ∂timeMeasure T,
       range (scalarH1PiToContinuous g (Q (H (t, f x + u x t)))) ⊆ K) →
@@ -217,21 +216,21 @@ private theorem exists_eventually_sum_norm_le_of_tendstoUniformlyOn
 private theorem firstJet_normalized_projection_ae
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
-    (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (z : timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (y : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))) :
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (y : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     let C := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ)))
     let Hlow := C.comp (scalarHsTimeFirstJet (ι := ι) g (k + 1))
     y =ᵐ[timeMeasure T] (fun t => B (z t)) →
@@ -242,15 +241,15 @@ private theorem firstJet_normalized_projection_ae
     (ι := ι) g (show k + 1 ≤ k + 2 by omega) T v z y hy
   filter_upwards [hraw] with t ht
   have hnormalize (s : PiLp 2
-      (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ))) :
+      (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ))) :
       ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => A) (P s) =
         C (ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by exact_mod_cast (show k + 1 ≤ k + 2 by omega) :
               ((k + 1 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ))) s) := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   change ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => A)
     (P (scalarHsTimeCoordinate g _ (t, firstJetHs g _ (v + z t)))) = _
@@ -259,23 +258,23 @@ private theorem firstJet_normalized_projection_ae
 private theorem exists_eventually_firstJet_lower_order_bound
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -284,11 +283,11 @@ private theorem exists_eventually_firstJet_lower_order_bound
         (∑ i, ‖A (H (t, f x + u x t) i)‖) ≤ R) ∧
       ∀ᵐ t ∂timeMeasure T, (∑ i, ‖A (H (t, f₀ + u₀ t) i)‖) ≤ R := by
   intro P H A B hwu hwu₀
-  let Vlow := PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))
-  let Wlow := PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1))
-  let Wmid := PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 1 : ℕ) : ℝ))
+  let Vlow := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))
+  let Wlow := PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
+  let Wmid := PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k + 1 : ℕ) : ℝ))
   let C : Wmid →L[ℝ] Wlow := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; rfl : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ)))
   let Hlow : ℝ × Vlow →L[ℝ] Wlow := C.comp (scalarHsTimeFirstJet (ι := ι) g (k + 1))
   let q : X → ℝ → Wlow := fun x t => Hlow (t, B (f x) + w x t)
@@ -308,7 +307,7 @@ private theorem exists_eventually_firstJet_lower_order_bound
   have hq : TendstoUniformlyOn q q₀ l (Icc 0 T) := by
     have h := htime.add (D.uniformContinuous.comp_tendstoUniformlyOn hstate)
     have heq (t : ℝ)
-        (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))) :
+        (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))) :
         Hlow (t, 0) + D v = Hlow (t, v) := by
       change Hlow (t, 0) + Hlow (0, v) = Hlow (t, v)
       rw [← map_add]
@@ -335,26 +334,26 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet_of_tendstoUniformlyOn
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -396,26 +395,26 @@ theorem tendsto_timeL2_vectorHs_composition_firstJet_of_tendstoUniformlyOn
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (F : (Option (ι ⊕ ι) → ℝ) → (κ → ℝ)) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))) T)
-    (a₀ : timeL2 (PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) T)
+    (a₀ : timeL2 (PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -429,7 +428,7 @@ theorem tendsto_timeL2_vectorHs_composition_firstJet_of_tendstoUniformlyOn
       F (scalarH1PiToContinuous g (Q (H (t, f₀ + u₀ t))) z) j) →
     Tendsto a l (𝓝 a₀) := by
   intro P H J Q B hwu hwu₀ hRange hRange₀ hEval hEval₀
-  let E := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))
+  let E := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))
     (timeMeasure T)
   have hcoord (j : κ) : Tendsto (fun x => E (a x) j) l (𝓝 (E a₀ j)) := by
     apply tendsto_timeL2_scalarHs_composition_firstJet_of_tendstoUniformlyOn
@@ -461,7 +460,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private theorem exists_tendsto_timeL2_affine_comp_timeShift
@@ -501,22 +499,22 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ x, ∀ᵐ t ∂timeMeasure T,
       range (scalarH1PiToContinuous g (Q (H (σ x + t, f x + u x t)))) ⊆ K) →
@@ -606,22 +604,22 @@ private theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_eventu
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ᶠ x in l, ∀ᵐ t ∂timeMeasure T,
       range (scalarH1PiToContinuous g (Q (H (σ x + t, f x + u x t)))) ⊆ K) →
@@ -670,23 +668,23 @@ private theorem exists_eventually_firstJet_lower_order_bound_timeShift
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -708,7 +706,7 @@ private theorem exists_eventually_firstJet_lower_order_bound_timeShift
     (((hc.tendsto σ₀).comp hσ).eventually
       (gt_mem_nhds (lt_add_one (c σ₀)))).mono fun _ hx => hx.le
   have hshift (s t : ℝ)
-      (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) :
+      (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) :
       (∑ i, ‖A (H (s + t, v) i)‖) ≤ c s + ∑ i, ‖A (H (t, v) i)‖ := by
     have heq : H (s + t, v) = H (s, 0) + H (t, v) := by
       rw [← map_add]
@@ -736,26 +734,26 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_tendstoUniform
     (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -781,26 +779,26 @@ theorem tendsto_timeL2_vectorHs_composition_firstJet_timeShift_of_tendstoUniform
     (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
     (F : (Option (ι ⊕ ι) → ℝ) → (κ → ℝ)) {U K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (f : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (u : X → timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (u₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (a : X → timeL2 (PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))) T)
-    (a₀ : timeL2 (PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))) T)
-    (w : X → ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
-    (w₀ : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (u₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (a : X → timeL2 (PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) T)
+    (a₀ : timeL2 (PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) T)
+    (w : X → ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (w₀ : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hf : Tendsto f l (𝓝 f₀)) (hu : Tendsto u l (𝓝 u₀))
     (hw₀ : ContinuousOn w₀ (Icc 0 T)) (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
     let H := P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) => J)
     let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 1))
     (∀ x, w x =ᵐ[timeMeasure T] fun t => B (u x t)) →
     w₀ =ᵐ[timeMeasure T] (fun t => B (u₀ t)) →
@@ -814,7 +812,7 @@ theorem tendsto_timeL2_vectorHs_composition_firstJet_timeShift_of_tendstoUniform
       F (scalarH1PiToContinuous g (Q (H (σ₀ + t, f₀ + u₀ t))) z) j) →
     Tendsto a l (𝓝 a₀) := by
   intro P H J Q B hwu hwu₀ hRange hRange₀ hEval hEval₀
-  let E := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 2))
+  let E := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))
     (timeMeasure T)
   have hcoord (j : κ) : Tendsto (fun x => E (a x) j) l (𝓝 (E a₀ j)) := by
     apply tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_tendstoUniformlyOn

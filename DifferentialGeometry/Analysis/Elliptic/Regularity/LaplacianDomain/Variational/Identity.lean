@@ -13,25 +13,20 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace LaplacianDomainVariationalIdentity
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
-open DifferentialGeometry.Analysis.Laplacian.ChartPulledIntegralContinuity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalLimitGeneral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -47,13 +42,13 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 lemma densityPsi_cont
     {g : SmoothRiemannianMetric I M} {α : M}
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     Continuous (fun y : EuclN => densityOnEuclid (I := I) g α y * ψ y) := by
   classical
   refine continuous_iff_continuousAt.mpr fun y => ?_
   by_cases hy : y ∈ tsupport ψ
-  · have hy_T : y ∈ chartTargetEuclid (I := I) (M := M) α := hψ_support hy
-    have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+  · have hy_T : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := hψ_support hy
+    have hOpen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
     have h_dens : ContinuousAt (densityOnEuclid (I := I) g α) y :=
       ((densityOnEuclid_contDiffOn (I := I) g α).continuousOn).continuousAt
@@ -84,9 +79,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
 lemma densityPsi_support
     {g : SmoothRiemannianMetric I M} {α : M}
     {ψ : EuclN → ℝ}
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     tsupport (fun y : EuclN => densityOnEuclid (I := I) g α y * ψ y) ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
   refine subset_trans (closure_mono ?_) hψ_support
   intro y hy
   rw [Function.mem_support] at hy
@@ -145,12 +140,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma gradInnerSmooth_eq_smoothToLp
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerSmooth (I := I) (M := M) g ρα v =
+    GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v =
       smoothToLp (I := I) (M := M) g
         (gradInnerSmoothScalar (I := I) (M := M) g ρα v) := by
   classical
   apply MeasureTheory.Lp.ext
-  have h_grad := gradInnerSmooth_coeFn (I := I) (M := M) g ρα v
+  have h_grad := GradInner.CLM.gradInnerSmooth_coeFn (I := I) (M := M) g ρα v
   have h_lp_h : ((smoothToLp (I := I) (M := M) g
         (gradInnerSmoothScalar (I := I) (M := M) g ρα v) :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
@@ -170,13 +165,13 @@ private noncomputable def rhoOneSubLapSmoothScalar
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothMulLp_oneSubLap_eq_smoothToLp
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    smoothMulLp (I := I) (M := M) g ρα
+    SmoothScalar.smoothMulLp (I := I) (M := M) g ρα
         (smoothToLp (I := I) (M := M) g v.oneSubLapClassical) =
       smoothToLp (I := I) (M := M) g
         (rhoOneSubLapSmoothScalar (I := I) (M := M) g ρα v) := by
   classical
   apply MeasureTheory.Lp.ext
-  have h_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g ρα
+  have h_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g ρα
     (smoothToLp (I := I) (M := M) g v.oneSubLapClassical)
   have h_lp1 : ((smoothToLp (I := I) (M := M) g v.oneSubLapClassical
         : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
@@ -202,21 +197,21 @@ private noncomputable def laplacianRhoMulSmoothScalar
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
     SmoothScalar g where
   toFun := fun x : M =>
-    (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x * v.toFun x
+    (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x * v.toFun x
   smooth :=
-    (laplacianOfChartPOU (I := I) (M := M) g α).contMDiff.mul v.smooth
+    (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α).contMDiff.mul v.smooth
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothMulLp_laplacianRho_eq_smoothToLp
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    smoothMulLp (I := I) (M := M) g (laplacianOfChartPOU (I := I) (M := M) g α)
+    SmoothScalar.smoothMulLp (I := I) (M := M) g (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
         (smoothToLp (I := I) (M := M) g v) =
       smoothToLp (I := I) (M := M) g
         (laplacianRhoMulSmoothScalar (I := I) (M := M) g α v) := by
   classical
   apply MeasureTheory.Lp.ext
-  have h_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
-    (laplacianOfChartPOU (I := I) (M := M) g α)
+  have h_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
+    (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
     (smoothToLp (I := I) (M := M) g v)
   have h_lp1 : ((smoothToLp (I := I) (M := M) g v
         : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
@@ -230,7 +225,7 @@ private lemma smoothMulLp_laplacianRho_eq_smoothToLp
     MemLp.coeFn_toLp (laplacianRhoMulSmoothScalar (I := I) (M := M) g α v).memLp_two
   refine h_mul.trans ?_
   filter_upwards [h_lp1, h_lp_h] with x hx_lp1 hx_lp_h
-  change (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x *
+  change (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x *
       ((smoothToLp (I := I) (M := M) g v
         : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x =
     ((smoothToLp (I := I) (M := M) g
@@ -244,7 +239,7 @@ lemma chartPulledIntegralCLM_gradInnerSmooth_tendsto
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     {u_h : H1Compl g}
     {v : ℕ → SmoothScalar g}
     (h_tendsto : Tendsto (fun n => smoothToH1Compl (I := I) (M := M) g (v n))
@@ -253,33 +248,33 @@ lemma chartPulledIntegralCLM_gradInnerSmooth_tendsto
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (gradInnerSmooth (I := I) (M := M) g
+        (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n))) atTop
       (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (gradInnerCLM (I := I) (M := M) g
+        (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h))) := by
   classical
   have h_eq_n : ∀ n,
-      gradInnerSmooth (I := I) (M := M) g
+      GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n) =
-        gradInnerCLM (I := I) (M := M) g
+        GradInner.CLM.gradInnerCLM (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToH1Compl (I := I) (M := M) g (v n)) :=
-    fun n => (gradInnerCLM_smoothToH1Compl (I := I) (M := M) g _ (v n)).symm
+    fun n => (GradInner.CLM.gradInnerCLM_smoothToH1Compl (I := I) (M := M) g _ (v n)).symm
   have h_funeq : (fun n => chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (gradInnerSmooth (I := I) (M := M) g
+        (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n))) =
       (fun n => chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (gradInnerCLM (I := I) (M := M) g
+        (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToH1Compl (I := I) (M := M) g (v n)))) := by
     funext n; rw [h_eq_n n]
@@ -288,7 +283,7 @@ lemma chartPulledIntegralCLM_gradInnerSmooth_tendsto
     (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
     (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
     (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-    (((gradInnerCLM (I := I) (M := M) g
+    (((GradInner.CLM.gradInnerCLM (I := I) (M := M) g
         (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)).continuous.tendsto _).comp h_tendsto)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -296,7 +291,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_tendsto
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     {u_h : H1Compl g}
     {v : ℕ → SmoothScalar g}
     (h_tendsto : Tendsto (fun n => smoothToH1Compl (I := I) (M := M) g (v n))
@@ -305,29 +300,29 @@ lemma chartPulledIntegralCLM_smoothMulLp_tendsto
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
-          (laplacianOfChartPOU (I := I) (M := M) g α)
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
+          (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
           (smoothToLp (I := I) (M := M) g (v n)))) atTop
       (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
-          (laplacianOfChartPOU (I := I) (M := M) g α)
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
+          (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
           (H1ComplToLp (I := I) (M := M) g u_h)))) := by
   classical
   have h_lp_tendsto : Tendsto (fun n => smoothToLp (I := I) (M := M) g (v n))
       atTop (𝓝 (H1ComplToLp (I := I) (M := M) g u_h)) :=
     smoothToLp_tendsto_H1ComplToLp_of_h1_tendsto (I := I) (M := M) g h_tendsto
   have h_smoothMul_tendsto : Tendsto (fun n =>
-      smoothMulLp (I := I) (M := M) g
-          (laplacianOfChartPOU (I := I) (M := M) g α)
+      SmoothScalar.smoothMulLp (I := I) (M := M) g
+          (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
           (smoothToLp (I := I) (M := M) g (v n))) atTop
-      (𝓝 (smoothMulLp (I := I) (M := M) g
-        (laplacianOfChartPOU (I := I) (M := M) g α)
+      (𝓝 (SmoothScalar.smoothMulLp (I := I) (M := M) g
+        (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
         (H1ComplToLp (I := I) (M := M) g u_h))) :=
-    ((smoothMulLp (I := I) (M := M) g
-        (laplacianOfChartPOU (I := I) (M := M) g α)).continuous.tendsto _).comp
+    ((SmoothScalar.smoothMulLp (I := I) (M := M) g
+        (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)).continuous.tendsto _).comp
       h_lp_tendsto
   exact chartPulledIntegralCLM_tendsto (I := I) (M := M) g α
     (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
@@ -339,7 +334,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartPulledIntegralCLM_smoothToLp_eq_lpInner
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ} (hθ_cont : Continuous θ) (hθ_cs : HasCompactSupport θ)
-    (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hθ_support : tsupport θ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (h_smooth : SmoothScalar g) :
     chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
         (smoothToLp (I := I) (M := M) g h_smooth) =
@@ -353,13 +348,13 @@ private lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_eq_lpInner
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (v : SmoothScalar g) :
     chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToLp (I := I) (M := M) g v.oneSubLapClassical)) =
       ⟪chartPulledIntegralWeightLp (I := I) (M := M) g α
@@ -380,31 +375,31 @@ private lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_eq_lpInner
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma h1Inner_smoothToH1Compl_eq_lpInner_oneSubLap_of_laplacianDomain
     (g : SmoothRiemannianMetric I M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (w : SmoothScalar g) :
     ⟪u_h, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ =
       ⟪smoothToLp (I := I) (M := M) g w,
         H1ComplToLp (I := I) (M := M) g u_h -
-          laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ := by
+          Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ := by
   classical
   set f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩
-  have h_u_eq : (⟨u_h, hu_h⟩ : laplacianDomain (I := I) (M := M) g).val =
-      Laplacian.resolvent (I := I) (M := M) g f :=
-    (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨u_h, hu_h⟩).symm
-  have h_res := resolvent_inner_eq_lpFunctional (I := I) (M := M) g f
+    Operator.laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩
+  have h_u_eq : (⟨u_h, hu_h⟩ : Operator.laplacianDomain (I := I) (M := M) g).val =
+      Operator.resolvent (I := I) (M := M) g f :=
+    (Operator.resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨u_h, hu_h⟩).symm
+  have h_res := Operator.resolvent_inner_eq_lpFunctional (I := I) (M := M) g f
     (smoothToH1Compl (I := I) (M := M) g w)
   have h_subst : ⟪u_h, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ =
-      ⟪Laplacian.resolvent (I := I) (M := M) g f,
+      ⟪Operator.resolvent (I := I) (M := M) g f,
         smoothToH1Compl (I := I) (M := M) g w⟫_ℝ := by
-    rw [show u_h = (⟨u_h, hu_h⟩ : laplacianDomain (I := I) (M := M) g).val from rfl,
+    rw [show u_h = (⟨u_h, hu_h⟩ : Operator.laplacianDomain (I := I) (M := M) g).val from rfl,
       h_u_eq]
   rw [h_subst, h_res]
   rw [H1ComplToLp_smoothToH1Compl]
   have h_f_eq : f = H1ComplToLp (I := I) (M := M) g u_h -
-      laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ := by
+      Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ := by
     have h_lap_apply :=
-      laplacianOp_apply (I := I) (M := M) g ⟨u_h, hu_h⟩
+      Operator.laplacianOp_apply (I := I) (M := M) g ⟨u_h, hu_h⟩
     rw [h_lap_apply]
     abel
   rw [← h_f_eq]
@@ -412,7 +407,7 @@ private lemma h1Inner_smoothToH1Compl_eq_lpInner_oneSubLap_of_laplacianDomain
 private noncomputable def rhoChartWeightSmoothScalarOn
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ}
-    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α)) :
+    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     SmoothScalar g where
   toFun := fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -424,7 +419,7 @@ private noncomputable def rhoChartWeightSmoothScalarOn
     set ρα : M → ℝ := (ρα_smooth : M → ℝ)
     have hρα_subord :
         tsupport (fun y : M => (ρα_smooth : M → ℝ) y) ⊆ (chartAt H α).source :=
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
     by_cases hxsrc : x ∈ (chartAt H α).source
     · have h_open : IsOpen ((chartAt H α).source) := (chartAt H α).open_source
       have h_nhds : (chartAt H α).source ∈ 𝓝 x := h_open.mem_nhds hxsrc
@@ -432,7 +427,7 @@ private noncomputable def rhoChartWeightSmoothScalarOn
           chartPulledIntegralWeight (I := I) (M := M) g α θ y) =ᶠ[𝓝 x]
           fun y : M => ρα y *
             (θ ((toEuclidean (E := E)) ((extChartAt I α) y)) /
-              chartDensity g α y) := by
+              Integration.Measure.Chart.chartDensity g α y) := by
         filter_upwards [h_nhds] with y hy
         rw [chartPulledIntegralWeight_apply_of_mem
           (I := I) (M := M) g α θ hy]
@@ -454,17 +449,17 @@ private noncomputable def rhoChartWeightSmoothScalarOn
             (fun y : M => (toEuclidean (E := E)) ((extChartAt I α) y)) x :=
         h_eucl_contMDiff.contMDiffAt.comp x h_extChart_at
       have hxtarget : (toEuclidean (E := E)) ((extChartAt I α) x) ∈
-          chartTargetEuclid (I := I) (M := M) α := by
+          Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
         refine ⟨(extChartAt I α) x, ?_, rfl⟩
         have hxE : x ∈ (extChartAt I α).source := by
-          rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+          rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
             (I := I) (M := M)]
           exact hxsrc
         exact (extChartAt I α).map_source hxE
-      have h_target_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+      have h_target_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
         Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
       have hθ_mdOn : ContMDiffOn 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ θ
-          (chartTargetEuclid (I := I) (M := M) α) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
         (contMDiffOn_iff_contDiffOn).mpr hθ_contDiffOn
       have hθ_at : ContMDiffAt 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ θ
           ((toEuclidean (E := E)) ((extChartAt I α) x)) :=
@@ -472,23 +467,23 @@ private noncomputable def rhoChartWeightSmoothScalarOn
       have h_theta_comp_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
           (fun y : M => θ ((toEuclidean (E := E)) ((extChartAt I α) y))) x :=
         hθ_at.comp x h_chartMap_contMDiffAt
-      have h_dens_contMDiffOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (chartDensity g α)
+      have h_dens_contMDiffOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (Integration.Measure.Chart.chartDensity g α)
           (chartAt H α).source := by
         rw [show (chartAt H α).source =
             (trivializationAt E (TangentSpace I) α).baseSet from
-          (DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source
+          (DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
             (I := I) (M := M) α).symm]
-        exact DifferentialGeometry.Integral.Measure.chartDensity_contMDiffOn
+        exact DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity_contMDiffOn
           (I := I) g α
-      have h_dens_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (chartDensity g α) x :=
+      have h_dens_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (Integration.Measure.Chart.chartDensity g α) x :=
         (h_dens_contMDiffOn x hxsrc).contMDiffAt (h_open.mem_nhds hxsrc)
       have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-        rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
           (I := I) (M := M)]
         exact hxsrc
-      have h_dens_pos : 0 < chartDensity g α x :=
-        DifferentialGeometry.Integral.Measure.chartDensity_pos (I := I) g α hxbase
-      have h_dens_ne_zero : chartDensity g α x ≠ 0 := h_dens_pos.ne'
+      have h_dens_pos : 0 < Integration.Measure.Chart.chartDensity g α x :=
+        DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity_pos (I := I) g α hxbase
+      have h_dens_ne_zero : Integration.Measure.Chart.chartDensity g α x ≠ 0 := h_dens_pos.ne'
       exact hρα_at.mul (h_theta_comp_at.div₀ h_dens_at h_dens_ne_zero)
     · have hx_off : x ∉ tsupport (fun y : M => ρα y) := fun h => hxsrc (hρα_subord h)
       have h_compl_open : IsOpen ((tsupport (fun y : M => ρα y))ᶜ) :=
@@ -506,7 +501,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma rhoChartWeightSmoothScalarOn_toFun
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ}
-    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α)) :
+    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
         hθ_contDiffOn).toFun =
       fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -517,10 +512,10 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ}
     (hθ_cont : Continuous θ)
-    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α))
+    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (hθ_cs : HasCompactSupport θ)
-    (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+    (hθ_support : tsupport θ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
         (chartPulledIntegralWeightLp (I := I) (M := M) g α
           hθ_cont hθ_cs hθ_support) =
       smoothToLp (I := I) (M := M) g
@@ -528,7 +523,7 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
           hθ_contDiffOn) := by
   classical
   apply MeasureTheory.Lp.ext
-  have h_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
+  have h_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
     (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
     (chartPulledIntegralWeightLp (I := I) (M := M) g α
       hθ_cont hθ_cs hθ_support)
@@ -566,8 +561,8 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     {v : ℕ → SmoothScalar g}
     (h_tendsto : Tendsto (fun n => smoothToH1Compl (I := I) (M := M) g (v n))
       atTop (𝓝 u_h)) :
@@ -575,17 +570,17 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical))) atTop
       (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (H1ComplToLp (I := I) (M := M) g u_h -
-            laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)))) := by
+            Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)))) := by
   classical
   set θ : EuclN → ℝ := fun y : EuclN =>
     densityOnEuclid (I := I) g α y * ψ y with hθ_def
@@ -593,21 +588,21 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support
   have hθ_cs : HasCompactSupport θ :=
     densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs
-  have hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hθ_support : tsupport θ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support
   have hθ_contDiffOn : ContDiffOn ℝ ∞ θ
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (densityOnEuclid_contDiffOn (I := I) g α).mul hψ.contDiffOn
   let w_smooth : SmoothScalar g :=
     rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
       hθ_contDiffOn
   have h_clm_eq_inner_n : ∀ n,
       chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
-          (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)) =
         ⟪chartPulledIntegralWeightLp (I := I) (M := M) g α
             hθ_cont hθ_cs hθ_support,
-          smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)⟫_ℝ := by
     intro n
     unfold chartPulledIntegralCLM
@@ -615,18 +610,18 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
   have h_inner_assoc_n : ∀ n,
       ⟪chartPulledIntegralWeightLp (I := I) (M := M) g α
           hθ_cont hθ_cs hθ_support,
-        smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+        SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)⟫_ℝ =
-      ⟪smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+      ⟪SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (chartPulledIntegralWeightLp (I := I) (M := M) g α
             hθ_cont hθ_cs hθ_support),
         smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical⟫_ℝ := by
     intro n
     rw [L2.inner_def, L2.inner_def]
-    have h_lhs_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
+    have h_lhs_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
       (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
       (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)
-    have h_rhs_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
+    have h_rhs_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
       (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
       (chartPulledIntegralWeightLp (I := I) (M := M) g α
         hθ_cont hθ_cs hθ_support)
@@ -635,11 +630,11 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     have h_inner_lhs : ⟪((chartPulledIntegralWeightLp (I := I) (M := M) g α
             hθ_cont hθ_cs hθ_support :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x,
-          ((smoothMulLp (I := I) (M := M) g
+          ((SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical) :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x⟫_ℝ =
-        ((smoothMulLp (I := I) (M := M) g
+        ((SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical) :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x *
@@ -647,7 +642,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
               hθ_cont hθ_cs hθ_support :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x :=
         rfl
-    have h_inner_rhs : ⟪((smoothMulLp (I := I) (M := M) g
+    have h_inner_rhs : ⟪((SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (chartPulledIntegralWeightLp (I := I) (M := M) g α
                 hθ_cont hθ_cs hθ_support) :
@@ -656,7 +651,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x⟫_ℝ =
         ((smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x *
-          ((smoothMulLp (I := I) (M := M) g
+          ((SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (chartPulledIntegralWeightLp (I := I) (M := M) g α
                 hθ_cont hθ_cs hθ_support) :
@@ -665,7 +660,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     rw [h_inner_lhs, h_inner_rhs, hx_lhs, hx_rhs]
     ring
   have h_smooth_replace_n : ∀ n,
-      ⟪smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+      ⟪SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (chartPulledIntegralWeightLp (I := I) (M := M) g α
             hθ_cont hθ_cs hθ_support),
         smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical⟫_ℝ =
@@ -679,16 +674,16 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
         smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical⟫_ℝ =
       smoothScalarH1Inner (I := I) (M := M) (v n) w_smooth := by
     intro n
-    have h := smoothScalarH1Inner_eq_lpInner_oneSubLap (v n) w_smooth
+    have h := Operator.smoothScalarH1Inner_eq_lpInner_oneSubLap (v n) w_smooth
     rw [h, real_inner_comm]
   have h_h1_n : ∀ n,
       smoothScalarH1Inner (I := I) (M := M) (v n) w_smooth =
       ⟪smoothToH1Compl (I := I) (M := M) g (v n),
         smoothToH1Compl (I := I) (M := M) g w_smooth⟫_ℝ :=
-    fun n => (inner_smoothToH1Compl_smoothToH1Compl (v n) w_smooth).symm
+    fun n => (Operator.inner_smoothToH1Compl_smoothToH1Compl (v n) w_smooth).symm
   have h_per_n : ∀ n,
       chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
-          (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)) =
         ⟪smoothToH1Compl (I := I) (M := M) g (v n),
           smoothToH1Compl (I := I) (M := M) g w_smooth⟫_ℝ := by
@@ -719,54 +714,54 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
       ⟪u_h, smoothToH1Compl (I := I) (M := M) g w_smooth⟫_ℝ =
         ⟪smoothToLp (I := I) (M := M) g w_smooth,
           H1ComplToLp (I := I) (M := M) g u_h -
-            laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ :=
+            Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ :=
     h1Inner_smoothToH1Compl_eq_lpInner_oneSubLap_of_laplacianDomain
       (I := I) (M := M) g hu_h w_smooth
   have h_target_eq :
       ⟪smoothToLp (I := I) (M := M) g w_smooth,
         H1ComplToLp (I := I) (M := M) g u_h -
-          laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ =
+          Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ =
         chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
-          (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (H1ComplToLp (I := I) (M := M) g u_h -
-              laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) := by
+              Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) := by
     rw [← smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn (I := I) (M := M) g α
       hθ_cont hθ_contDiffOn hθ_cs hθ_support]
     have h_assoc :
-        ⟪smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+        ⟪SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (chartPulledIntegralWeightLp (I := I) (M := M) g α
               hθ_cont hθ_cs hθ_support),
           H1ComplToLp (I := I) (M := M) g u_h -
-            laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ =
+            Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ =
         ⟪chartPulledIntegralWeightLp (I := I) (M := M) g α
             hθ_cont hθ_cs hθ_support,
-          smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (H1ComplToLp (I := I) (M := M) g u_h -
-              laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)⟫_ℝ := by
+              Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)⟫_ℝ := by
       rw [L2.inner_def, L2.inner_def]
-      have h_lhs_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
+      have h_lhs_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
         (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
         (chartPulledIntegralWeightLp (I := I) (M := M) g α
           hθ_cont hθ_cs hθ_support)
-      have h_rhs_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
+      have h_rhs_mul := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g
         (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
         (H1ComplToLp (I := I) (M := M) g u_h -
-          laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)
+          Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)
       refine integral_congr_ae ?_
       filter_upwards [h_lhs_mul, h_rhs_mul] with x hx_lhs hx_rhs
       have h_inner_lhs :
-          ⟪((smoothMulLp (I := I) (M := M) g
+          ⟪((SmoothScalar.smoothMulLp (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
                 (chartPulledIntegralWeightLp (I := I) (M := M) g α
                   hθ_cont hθ_cs hθ_support) :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x,
             ((H1ComplToLp (I := I) (M := M) g u_h -
-                laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ :
+                Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x⟫_ℝ =
           ((H1ComplToLp (I := I) (M := M) g u_h -
-                laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ :
+                Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x *
-            ((smoothMulLp (I := I) (M := M) g
+            ((SmoothScalar.smoothMulLp (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
                 (chartPulledIntegralWeightLp (I := I) (M := M) g α
                   hθ_cont hθ_cs hθ_support) :
@@ -776,15 +771,15 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
           ⟪((chartPulledIntegralWeightLp (I := I) (M := M) g α
                 hθ_cont hθ_cs hθ_support :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x,
-            ((smoothMulLp (I := I) (M := M) g
+            ((SmoothScalar.smoothMulLp (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
                 (H1ComplToLp (I := I) (M := M) g u_h -
-                  laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩) :
+                  Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩) :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x⟫_ℝ =
-          ((smoothMulLp (I := I) (M := M) g
+          ((SmoothScalar.smoothMulLp (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
                 (H1ComplToLp (I := I) (M := M) g u_h -
-                  laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩) :
+                  Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩) :
               Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x *
             ((chartPulledIntegralWeightLp (I := I) (M := M) g α
                 hθ_cont hθ_cs hθ_support :
@@ -797,16 +792,16 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     rw [innerSL_apply_apply]
   rw [show (fun n : ℕ => chartPulledIntegralCLM (I := I) (M := M) g α
         hθ_cont hθ_cs hθ_support
-        (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical))) =
       fun n : ℕ =>
         ⟪smoothToH1Compl (I := I) (M := M) g (v n),
           smoothToH1Compl (I := I) (M := M) g w_smooth⟫_ℝ from
       funext h_per_n]
   rw [show chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
-      (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+      (SmoothScalar.smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
         (H1ComplToLp (I := I) (M := M) g u_h -
-          laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) =
+          Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) =
       ⟪u_h, smoothToH1Compl (I := I) (M := M) g w_smooth⟫_ℝ from ?_]
   · exact h_lim_lhs
   · rw [h_res, h_target_eq]
@@ -814,37 +809,37 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_variational_identity_clm_form
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
           (H1ComplToLp (I := I) (M := M) g u_h -
-            laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
+            Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
       (2 : ℝ) *
         chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (gradInnerCLM (I := I) (M := M) g
+          (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
             (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h) -
       chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (smoothMulLp (I := I) (M := M) g
-          (laplacianOfChartPOU (I := I) (M := M) g α)
+        (SmoothScalar.smoothMulLp (I := I) (M := M) g
+          (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
           (H1ComplToLp (I := I) (M := M) g u_h)) =
     chartPulledIntegralCLM (I := I) (M := M) g α
       (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
       (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
       (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-      (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) := by
+      (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) := by
   classical
   obtain ⟨v, h_v_tendsto⟩ :=
     exists_smooth_approx_seq (I := I) (M := M) g u_h
@@ -859,7 +854,7 @@ theorem laplacianDomain_variational_identity_clm_form
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
             (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)) -
         (2 : ℝ) *
@@ -867,36 +862,36 @@ theorem laplacianDomain_variational_identity_clm_form
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (gradInnerSmooth (I := I) (M := M) g
+            (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n)) -
         chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
-            (laplacianOfChartPOU (I := I) (M := M) g α)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
+            (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
             (smoothToLp (I := I) (M := M) g (v n)))) atTop
       (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (smoothMulLp (I := I) (M := M) g
+            (SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (H1ComplToLp (I := I) (M := M) g u_h -
-                laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
+                Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
           (2 : ℝ) *
             chartPulledIntegralCLM (I := I) (M := M) g α
               (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
               (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
               (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-              (gradInnerCLM (I := I) (M := M) g
+              (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h) -
           chartPulledIntegralCLM (I := I) (M := M) g α
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (smoothMulLp (I := I) (M := M) g
-              (laplacianOfChartPOU (I := I) (M := M) g α)
+            (SmoothScalar.smoothMulLp (I := I) (M := M) g
+              (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
               (H1ComplToLp (I := I) (M := M) g u_h)))) := by
     refine (h_lim_1.sub ?_).sub h_lim_3
     exact (tendsto_const_nhds.mul h_lim_2 : Tendsto _ _ _)
@@ -905,7 +900,7 @@ theorem laplacianDomain_variational_identity_clm_form
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
             (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)) -
         (2 : ℝ) *
@@ -913,24 +908,24 @@ theorem laplacianDomain_variational_identity_clm_form
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (gradInnerSmooth (I := I) (M := M) g
+            (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n)) -
         chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
-            (laplacianOfChartPOU (I := I) (M := M) g α)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
+            (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
             (smoothToLp (I := I) (M := M) g (v n))) =
       chartPulledIntegralCLM (I := I) (M := M) g α
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (leibnizCompensatedSource (I := I) (M := M) g α
+        (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g (v n))
-          (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n))) := by
+          (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n))) := by
     intro n
-    rw [fHLeibniz_smoothToH1Compl (I := I) (M := M) g α (v n)]
+    rw [Multiplication.fHLeibniz_smoothToH1Compl (I := I) (M := M) g α (v n)]
     simp only [ContinuousLinearMap.map_sub, ContinuousLinearMap.map_smul,
       smul_eq_mul]
   have h_lhs_smooth_form : Tendsto (fun n =>
@@ -938,46 +933,46 @@ theorem laplacianDomain_variational_identity_clm_form
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (leibnizCompensatedSource (I := I) (M := M) g α
+        (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g (v n))
-          (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n))))
+          (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n))))
       atTop
       (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (smoothMulLp (I := I) (M := M) g
+            (SmoothScalar.smoothMulLp (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
               (H1ComplToLp (I := I) (M := M) g u_h -
-                laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
+                Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
           (2 : ℝ) *
             chartPulledIntegralCLM (I := I) (M := M) g α
               (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
               (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
               (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-              (gradInnerCLM (I := I) (M := M) g
+              (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h) -
           chartPulledIntegralCLM (I := I) (M := M) g α
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (smoothMulLp (I := I) (M := M) g
-              (laplacianOfChartPOU (I := I) (M := M) g α)
+            (SmoothScalar.smoothMulLp (I := I) (M := M) g
+              (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
               (H1ComplToLp (I := I) (M := M) g u_h)))) := by
     have h_fun_eq : (fun n =>
         chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (leibnizCompensatedSource (I := I) (M := M) g α
+          (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α
             (smoothToH1Compl (I := I) (M := M) g (v n))
-            (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n)))) =
+            (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n)))) =
         (fun n =>
           chartPulledIntegralCLM (I := I) (M := M) g α
               (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
               (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
               (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-              (smoothMulLp (I := I) (M := M) g
+              (SmoothScalar.smoothMulLp (I := I) (M := M) g
                 (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
                 (smoothToLp (I := I) (M := M) g (v n).oneSubLapClassical)) -
             (2 : ℝ) *
@@ -985,14 +980,14 @@ theorem laplacianDomain_variational_identity_clm_form
                 (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
                 (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
                 (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-                (gradInnerSmooth (I := I) (M := M) g
+                (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g
                   (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) (v n)) -
             chartPulledIntegralCLM (I := I) (M := M) g α
               (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
               (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
               (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-              (smoothMulLp (I := I) (M := M) g
-                (laplacianOfChartPOU (I := I) (M := M) g α)
+              (SmoothScalar.smoothMulLp (I := I) (M := M) g
+                (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
                 (smoothToLp (I := I) (M := M) g (v n)))) := by
       funext n
       exact (h_smooth_eq_n n).symm
@@ -1002,37 +997,37 @@ theorem laplacianDomain_variational_identity_clm_form
         (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
         (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
         (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-        (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) =
+        (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) =
       chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
             (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
             (H1ComplToLp (I := I) (M := M) g u_h -
-              laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
+              Operator.laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩)) -
         (2 : ℝ) *
           chartPulledIntegralCLM (I := I) (M := M) g α
             (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
             (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
             (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-            (gradInnerCLM (I := I) (M := M) g
+            (GradInner.CLM.gradInnerCLM (I := I) (M := M) g
               (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h) -
         chartPulledIntegralCLM (I := I) (M := M) g α
           (densityPsi_cont (I := I) (M := M) (g := g) (α := α) hψ hψ_support)
           (densityPsi_cs (I := I) (M := M) (g := g) (α := α) hψ_cs)
           (densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support)
-          (smoothMulLp (I := I) (M := M) g
-            (laplacianOfChartPOU (I := I) (M := M) g α)
+          (SmoothScalar.smoothMulLp (I := I) (M := M) g
+            (Multiplication.laplacianOfChartPOU (I := I) (M := M) g α)
             (H1ComplToLp (I := I) (M := M) g u_h)) := by
-    rw [fHLeibniz_def]
+    rw [Multiplication.fHLeibniz_def]
     simp only [ContinuousLinearMap.map_sub, ContinuousLinearMap.map_smul,
       smul_eq_mul]
   exact h_rhs_eq.symm
 
-end LaplacianDomainVariationalIdentity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
 
 end

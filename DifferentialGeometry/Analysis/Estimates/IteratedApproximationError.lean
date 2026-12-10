@@ -14,8 +14,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates
+
 
 open scoped BigOperators
 
@@ -194,5 +194,5 @@ theorem sepTail_le_half_pow (j l : ℕ) : sepTail j l ≤ (1 / 2 : ℝ) ^ j := b
     _ ≤ (1 / 2 : ℝ) ^ (j + 1) * 2 := mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = (1 / 2 : ℝ) ^ j := by rw [pow_succ]; ring
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates

@@ -10,11 +10,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -82,4 +82,4 @@ theorem exists_boundary_pole_positive_family (g : SmoothRiemannianMetric I M) (p
         (mem_interior_iff_mem_nhds.mp hq.2.2)
     exact (hcq.comp q hfq).contMDiffWithinAt
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

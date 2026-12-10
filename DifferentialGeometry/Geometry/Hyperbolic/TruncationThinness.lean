@@ -92,7 +92,7 @@ theorem exists_log_radius_volume_superlevel_subset_ball_of_radius_pos
     {R : ℝ} (hR : 0 < R) :
     ∃ C > 0, ∀ w : ℝ, 0 < w → w ≤ 1 →
       {y : H.Carrier | ENNReal.ofReal (w * R ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y R)} ⊆
         riemannianBallOf H.metric o (C + Real.log (1 / w)) := by
   simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast] using
@@ -102,7 +102,7 @@ theorem exists_log_radius_volume_superlevel_subset_ball
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H) (o : H.Carrier) :
     ∃ C > 0, ∀ w : ℝ, 0 < w → w ≤ 1 →
       {y : H.Carrier | ENNReal.ofReal (8 * w) ≤
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y 2)} ⊆
         riemannianBallOf H.metric o (C + Real.log (1 / w)) := by
   simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast,
@@ -116,7 +116,7 @@ theorem exists_inv_radius_volume_superlevel_subset_ball_of_radius_pos
     {R : ℝ} (hR : 0 < R) (c : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∀ w : ℝ, 0 < w → w < δ →
       {y : H.Carrier | ENNReal.ofReal (w * R ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y R)} ⊆
         riemannianBallOf H.metric o (c / w) := by
   obtain ⟨C, _, hC⟩ := exists_log_radius_volume_superlevel_subset_ball_of_radius_pos Tr o hR
@@ -133,7 +133,7 @@ theorem exists_inv_radius_volume_superlevel_subset_ball
     (c : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∀ w : ℝ, 0 < w → w < δ →
       {y : H.Carrier | ENNReal.ofReal (8 * w) ≤
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y 2)} ⊆
         riemannianBallOf H.metric o (c / w) := by
   simpa only [show (2 : ℝ) ^ 3 = 8 by norm_num, mul_comm] using
@@ -168,7 +168,7 @@ theorem exists_metric_tolerance_volume_superlevel_preimage_subset_ball
             (mfderiv (𝓡 3) J (Φ : H.Carrier → N) x v) ≤
               a ^ 2 * H.metric.inner x v v) →
         ENNReal.ofReal (w * s ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure J N h (riemannianBallOf h (Φ p) s) →
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J N h (riemannianBallOf h (Φ p) s) →
         p ∈ riemannianBallOf H.metric o (1 / (2 * w)) := by
   obtain ⟨τ, hτ, hloc⟩ :=
     Tr.exists_inv_radius_volume_superlevel_subset_ball_of_radius_pos o
@@ -211,14 +211,14 @@ theorem exists_metric_tolerance_volume_superlevel_preimage_subset_ball
       a ^ 3 ≤ (2 : ℝ) ^ 3 := pow_le_pow_left₀ hapos.le ha2 _
       _ = 8 := by norm_num
   have hmass8 : ENNReal.ofReal (w * s ^ 3) ≤ ENNReal.ofReal 8 *
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (riemannianBallOf H.metric p 3) := by
     apply hmass.trans
     apply hhi.trans
     apply mul_le_mul'
     · simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast] using ENNReal.ofReal_le_ofReal hpow
     · exact measure_mono (riemannianBallOf_mono H.metric p hlarge3)
-  have hfinite : Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+  have hfinite : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (riemannianBallOf H.metric p 3) ≠ ⊤ :=
     ne_top_of_le_ne_top H.finite_volume.ne (measure_mono (subset_univ _))
   have hreal := ENNReal.toReal_mono
@@ -226,7 +226,7 @@ theorem exists_metric_tolerance_volume_superlevel_preimage_subset_ball
   rw [ENNReal.toReal_ofReal (mul_nonneg hw.le (pow_nonneg hspos.le _)),
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 8)] at hreal
   have hmass3 : ENNReal.ofReal ((w / 216) * (3 : ℝ) ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (riemannianBallOf H.metric p 3) := by
     rw [← ENNReal.ofReal_toReal hfinite]
     apply ENNReal.ofReal_le_ofReal

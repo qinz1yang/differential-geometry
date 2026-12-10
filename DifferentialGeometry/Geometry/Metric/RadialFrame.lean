@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialField
 noncomputable section
 open DifferentialGeometry Set
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem exists_radial_orthonormalBasis {x : (EuclideanSpace ℝ (Fin 3))} (hx : x ≠ 0) :
     ∃ b : OrthonormalBasis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3)), b 0 = NormedSpace.normalize x := by
@@ -93,4 +93,4 @@ theorem metric_inner_radialMetricBasis
       field_simp
     · simp [hi, hj, hij]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

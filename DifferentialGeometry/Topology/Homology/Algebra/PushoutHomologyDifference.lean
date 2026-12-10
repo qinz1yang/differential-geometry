@@ -14,7 +14,7 @@ public section
 
 open CategoryTheory CategoryTheory.Limits
 
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 
 variable {k : Type*} [Ring k] {ι : Type*} {c : ComplexShape ι}
   {W X Y Z : HomologicalComplex (ModuleCat k) c}
@@ -26,7 +26,7 @@ theorem exists_homology_preimage_of_pushout_eq (sq : IsPushout f g r s) [Mono f]
       _root_.HomologicalComplex.homologyMap s n y) :
     ∃ a : W.homology n, _root_.HomologicalComplex.homologyMap f n a = x ∧
       _root_.HomologicalComplex.homologyMap g n a = y := by
-  let S := DifferentialGeometry.ShortComplex.pushoutShortComplex sq
+  let S := DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex sq
   let w := _root_.HomologicalComplex.homologyMap (biprod.inl : X ⟶ X ⊞ Y) n x -
     _root_.HomologicalComplex.homologyMap (biprod.inr : Y ⟶ X ⊞ Y) n y
   have hw : _root_.HomologicalComplex.homologyMap S.g n w = 0 := by
@@ -36,10 +36,10 @@ theorem exists_homology_preimage_of_pushout_eq (sq : IsPushout f g r s) [Mono f]
       (_root_.HomologicalComplex.homologyMap (biprod.inr : Y ⟶ X ⊞ Y) n ≫
         _root_.HomologicalComplex.homologyMap S.g n) y = 0
     simpa only [← _root_.HomologicalComplex.homologyMap_comp, S,
-      DifferentialGeometry.ShortComplex.pushoutShortComplex, biprod.inl_desc,
+      DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex, biprod.inl_desc,
       biprod.inr_desc, sub_eq_zero] using hxy
   obtain ⟨a, ha⟩ := (ShortComplex.moduleCat_exact_iff _).mp
-    ((DifferentialGeometry.ShortComplex.pushoutShortExact sq).homology_exact₂ n) w hw
+    ((DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact sq).homology_exact₂ n) w hw
   refine ⟨a, ?_, ?_⟩
   · have h := congrArg (_root_.HomologicalComplex.homologyMap
       (biprod.fst : X ⊞ Y ⟶ X) n) ha
@@ -51,7 +51,7 @@ theorem exists_homology_preimage_of_pushout_eq (sq : IsPushout f g r s) [Mono f]
       (_root_.HomologicalComplex.homologyMap (biprod.inr : Y ⟶ X ⊞ Y) n ≫
         _root_.HomologicalComplex.homologyMap (biprod.fst : X ⊞ Y ⟶ X) n) y at h
     simp only [← _root_.HomologicalComplex.homologyMap_comp, S,
-      DifferentialGeometry.ShortComplex.pushoutShortComplex, biprod.lift_fst,
+      DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex, biprod.lift_fst,
       biprod.inl_fst, biprod.inr_fst, _root_.HomologicalComplex.homologyMap_id,
       _root_.HomologicalComplex.homologyMap_zero, ModuleCat.id_apply] at h
     change _root_.HomologicalComplex.homologyMap f n a = x - 0 at h
@@ -66,11 +66,11 @@ theorem exists_homology_preimage_of_pushout_eq (sq : IsPushout f g r s) [Mono f]
       (_root_.HomologicalComplex.homologyMap (biprod.inr : Y ⟶ X ⊞ Y) n ≫
         _root_.HomologicalComplex.homologyMap (biprod.snd : X ⊞ Y ⟶ Y) n) y at h
     simp only [← _root_.HomologicalComplex.homologyMap_comp, S,
-      DifferentialGeometry.ShortComplex.pushoutShortComplex, biprod.lift_snd,
+      DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex, biprod.lift_snd,
       biprod.inl_snd, biprod.inr_snd, _root_.HomologicalComplex.homologyMap_id,
       _root_.HomologicalComplex.homologyMap_zero, _root_.HomologicalComplex.homologyMap_neg,
       ModuleCat.id_apply] at h
     change -(_root_.HomologicalComplex.homologyMap g n a) = 0 - y at h
     exact neg_injective (h.trans (zero_sub y))
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

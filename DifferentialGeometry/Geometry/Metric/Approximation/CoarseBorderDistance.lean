@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem dist_withLp_eq_abs_snd_sub_of_fst_eq {z w : WithLp 2 (ℝ × ℝ)} (h : z.fst = w.fst) :
     dist z w = |z.snd - w.snd| := by
@@ -187,8 +187,8 @@ variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 
 theorem coarseBorder_distance_of_edge_maps {p : X} {q : Y} {C b s : ℝ} {hC : 0 ≤ C}
     {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
-    (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000)
     (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
@@ -223,4 +223,4 @@ theorem coarseBorder_distance_of_edge_maps {p : X} {q : Y} {C b s : ℝ} {hC : 0
 
 end
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

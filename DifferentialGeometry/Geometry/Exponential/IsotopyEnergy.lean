@@ -5,21 +5,21 @@ public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology Bundle Metric
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {HM : Type*} [TopologicalSpace HM] {I : ModelWithCorners ℝ V HM}
@@ -127,4 +127,4 @@ theorem transfer_isotopy_for_smoothing (A : CkAtlas I M)
       (hD2A (interior_subset (hD12 (hDD1 hp))))
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

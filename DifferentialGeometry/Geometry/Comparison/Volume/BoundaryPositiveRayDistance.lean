@@ -9,10 +9,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -69,7 +69,7 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
   refine ⟨hpair, ?_⟩
   intro t ht
   have hcont : Continuous (fun q : M => DifferentialGeometry.riemannianEDistOf g q (γ t : M)) :=
-    (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g (γ t : M)).congr
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g (γ t : M)).congr
       (fun q => DifferentialGeometry.riemannianEDistOf_comm g (γ t : M) q)
   have hleft := hcont.continuousAt.tendsto.comp hpole
   have hright : Tendsto (fun ε : ℝ => ENNReal.ofReal (t - ε))
@@ -87,4 +87,4 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
   filter_upwards [hnear] with ε hε
   exact hpair ε ⟨hε.1, hε.2.le.trans ht.2⟩ t ht hε.2.le
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

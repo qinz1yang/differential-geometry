@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
 universe u

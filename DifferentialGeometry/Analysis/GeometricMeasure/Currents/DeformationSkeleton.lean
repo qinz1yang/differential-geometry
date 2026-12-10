@@ -15,7 +15,6 @@ public section
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 local notation "Eucl " n:max => EuclideanSpace ℝ (Fin n)
 
@@ -23,7 +22,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 
 open CurrentOn
 open DifferentialGeometry.Analysis.GeometricMeasure.Deformation
-open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 open DifferentialGeometry.Analysis.Calculus
 
 private theorem skeleton_facts :

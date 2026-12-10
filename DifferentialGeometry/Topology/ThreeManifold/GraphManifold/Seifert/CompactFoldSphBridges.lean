@@ -17,7 +17,7 @@ open Complex Set
 open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphPairDom (t : ℝ) : Set ℂ :=
   {ζ | 0 < ‖ζ‖ + ζ.re ∧ 0 < 1 + t * ζ.re ∧ 0 < sphPairNum t ζ ∧ 0 < sphPairQ t ζ ∧ ‖ζ‖ < 2 ∧
@@ -711,4 +711,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

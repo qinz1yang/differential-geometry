@@ -9,11 +9,11 @@ noncomputable section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 open Filter Set
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -24,18 +24,18 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-namespace HalfLineMetricConvergenceData
+
 
 private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-    (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
+    {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+    (Phi : Foundations.PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
     (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
@@ -47,7 +47,7 @@ private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
         (𝓝 (chartInvGramMatrix (co.gInf 0) α x i j))) ∧
       Tendsto (fun n => metricScalarAt (co.gInf (t n)) x) atTop
         (𝓝 (metricScalarAt (co.gInf 0) x)) := by
-  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
   have hS : IsSolutionOn S (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
@@ -65,7 +65,7 @@ private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
   have hzero : (0 : ℝ) ∈ Icc a 0 := ⟨ha.le, le_rfl⟩
   constructor
   · intro i j
-    have hc := chartInvGramOnE_continuousOn_of_contMDiffOn co.gInf hmet α i j
+    have hc := DifferentialGeometry.Geometry.Metric.Family.Regularity.chartInvGramOnE_continuousOn_of_contMDiffOn co.gInf hmet α i j
     have hpath : Tendsto (fun n => (t n, extChartAt I α x)) atTop
         (𝓝[Icc a 0 ×ˢ interior (extChartAt I α).target] (0, extChartAt I α x)) :=
       tendsto_nhdsWithin_iff.mpr ⟨htend.prodMk_nhds tendsto_const_nhds,
@@ -91,7 +91,7 @@ private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
 
 section PoleEndpoint
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b) {phi : ℕ → ℕ}
@@ -108,7 +108,7 @@ local notation "θ" => (fun n : ℕ => (1 : ℝ) + 1 / ((n : ℝ) + 1))
 
 theorem pole_redLength_limit_terminal_hamilton_jacobi
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
     (co : HalfLineMetricConvergenceData Phi R bf hsrc)
@@ -213,6 +213,6 @@ theorem pole_redLength_limit_terminal_hamilton_jacobi
 
 end PoleEndpoint
 
-end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData

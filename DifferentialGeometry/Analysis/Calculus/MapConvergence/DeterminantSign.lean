@@ -13,7 +13,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm
   mapDerivNorm_nonneg)
 namespace DifferentialGeometry.Analysis
 
@@ -112,11 +112,11 @@ end
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCPConvergenceOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem MapCPConvergenceOn.eventually_det_fderiv_pos
+theorem eventually_det_fderiv_pos
     {K : Set E} {F : ℕ → E → E} (hF : MapCPConvergenceOn K 1 F id)
     (hdiff : ∀ᶠ n in atTop, ∀ x ∈ K, DifferentiableAt ℝ (F n) x) :
     ∀ᶠ n in atTop, ∀ x ∈ K, 0 < (fderiv ℝ (F n) x).det := by
@@ -127,7 +127,7 @@ theorem MapCPConvergenceOn.eventually_det_fderiv_pos
     filter_upwards [eventually_ge_atTop N, hdiff] with n hn hdn x hx
     have hbound : ‖fderiv ℝ (F n) x - ContinuousLinearMap.id ℝ E‖ < 1 := by
       rw [norm_sub_rev]
-      exact (neumannOfDerivNorm (hdn x hx) (hN n hn 1 le_rfl x hx)).trans_lt
+      exact (Inverse.neumannOfDerivNorm (hdn x hx) (hN n hn 1 le_rfl x hx)).trans_lt
         (by norm_num)
     have hpos := DifferentialGeometry.Analysis.det_id_add_pos
       (fderiv ℝ (F n) x - ContinuousLinearMap.id ℝ E) hbound
@@ -139,4 +139,4 @@ theorem MapCPConvergenceOn.eventually_det_fderiv_pos
       rw [LinearMap.det_eq_one_of_not_module_finite hfin]
       exact zero_lt_one
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCPConvergenceOn

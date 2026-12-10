@@ -10,20 +10,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-private local instance nestingSphereConnected : ConnectedSpace SpatialNeckSphere := by
+private local instance nestingSphereConnected : ConnectedSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere := by
   apply Subtype.connectedSpace
   apply isConnected_sphere
   · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
   · norm_num
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -33,9 +33,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {y1 y2 : SpatialNeckSphere}
+variable {h : SmoothRiemannianMetric I N} {y1 y2 : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p1 p2 : N} {epsilon : ℝ}
-  {W1 : SpatialNeckWitness h y1 p1 epsilon} {W2 : SpatialNeckWitness h y2 p2 epsilon}
+  {W1 : SpatialNeck.SpatialNeckWitness h y1 p1 epsilon} {W2 : SpatialNeck.SpatialNeckWitness h y2 p2 epsilon}
   (D1 : SpatialNeckSideData W1) (D2 : SpatialNeckSideData W2)
 
 theorem compact_sides_nested (hcores : Disjoint W1.core W2.core)
@@ -120,4 +120,4 @@ end CompatibleMetric
 
 end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

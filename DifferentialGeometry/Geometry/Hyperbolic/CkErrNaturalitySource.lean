@@ -34,12 +34,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -72,7 +71,7 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
       image_opens_isOpen Φ hV⟩
   have hWU : (W : Set H'.Carrier) ⊆ U' := by
     rintro y ⟨x, hx, rfl⟩; exact hx
-  let eV : Diffeomorph (𝓡 3) (𝓡 3) V W ∞ := PartialDiffeomorph.toOpensDiffeo Φ hV
+  let eV : Diffeomorph (𝓡 3) (𝓡 3) V W ∞ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hV
   have hpV : p ∈ V := hp
   have hpW : e p ∈ W := ⟨p, hpV, rfl⟩
   have hDe : ∀ z : H.Carrier, Function.Injective (mfderiv (𝓡 3) (𝓡 3) e z) := by
@@ -112,11 +111,11 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
     rw [← localPullInner_apply, hiso]
   have hDeV : ∀ (z : V) (v : TangentSpace (𝓡 3) z),
       mfderiv (𝓡 3) (𝓡 3) (eV : V → W) z v = mfderiv (𝓡 3) (𝓡 3) e (z : H.Carrier) v :=
-    fun z v => PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hV z v
+    fun z v => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hV z v
   have hmet1 : H.metric.restrictOpen V =
-      Diffeomorph.pullbackMetricCross (H'.metric.restrictOpen W) eV := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (H'.metric.restrictOpen W) eV := by
     ext z v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner, hDeV, hDeV]
     exact (hiso_apply (z : H.Carrier) v w).symm
   rw [hmet1]
@@ -127,7 +126,7 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
   rw [hpt, ← metricDerivNorm_pullbackCross]
   congr 1
   ext z v w
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   change localPullInner (I := 𝓡 3) g (fun q : V => φ (e q)) z v w =
     localPullInner (I := 𝓡 3) g (fun q : W => φ q) (eV z) _ _
   rw [localPullInner_apply, localPullInner_apply,
@@ -136,4 +135,4 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
   exact congrArg₂ (fun a b => g.inner (φ (e (z : H.Carrier))) a b)
     (hcomp (z : H.Carrier) z.2 v) (hcomp (z : H.Carrier) z.2 w)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

@@ -20,8 +20,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 section Restriction
@@ -34,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 theorem sectionalBoundedBelowAt_restrictOpen_iff
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
@@ -57,11 +57,11 @@ theorem sectionalBoundedBelowAt_restrictOpen_iff
   · intro h v w
     exact (hGram v w).trans_le ((h v w).trans_eq (hRm v w).symm)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem mem_of_mem_ball_of_isClosed
@@ -108,17 +108,17 @@ theorem curvatureDerivativesControlled_restrictOpen_of_isClosed
     [I.Boundaryless] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (hU : IsClosed (U : Set M)) {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
-    (h : curvatureDerivativesControlled g K A w₀) :
+    (h : VolumeScale.curvatureDerivativesControlled g K A w₀) :
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
-    curvatureDerivativesControlled (g.restrictOpen U) K A w₀ := by
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
+    VolumeScale.curvatureDerivativesControlled (g.restrictOpen U) K A w₀ := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   intro p w r hw hc hr hρ hv k hk q hq
   have hρM : ENNReal.ofReal r < curvatureRadius g p.val := by
     rwa [curvatureRadius_restrictOpen_of_isClosed g U hU p] at hρ
   have hvolume : ballVolume (g.restrictOpen U) p r = ballVolume g p.val r := by
-    exact Integral.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed g U hU p r
+    exact Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed g U hU p r
   have hvM : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p.val r := by
     rwa [hvolume] at hv
   have hqM : q.val ∈ riemannianBallOf g p.val r :=
@@ -126,6 +126,6 @@ theorem curvatureDerivativesControlled_restrictOpen_of_isClosed
   rw [curvatureDerivativeNorm_restrictOpen]
   exact h p.val w r hw hc hr hρM hvM k hk q.val hqM
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 end Restriction

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSeque
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 
+open DifferentialGeometry.Geometry.Comparison.Volume
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -20,15 +22,15 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u v w
 
 def closedCounterexampleRatio (n : ℕ) : ℝ :=
-  min (Riemannian.euclideanThreeUnitBallVolume / 4) (1 / (16 * (n : ℝ) ^ 4))
+  min (CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4) (1 / (16 * (n : ℝ) ^ 4))
 
 theorem closedCounterexampleRatio_pos {n : ℕ} (hn : 1 ≤ n) : 0 < closedCounterexampleRatio n := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
-  exact lt_min (by have := Riemannian.euclideanThreeUnitBallVolume_pos; positivity) (by positivity)
+  exact lt_min (by have := CurvatureRadius.euclideanThreeUnitBallVolume_pos; positivity) (by positivity)
 
 theorem closedCounterexampleRatio_lt_volume (n : ℕ) :
-    closedCounterexampleRatio n < Riemannian.euclideanThreeUnitBallVolume := by
-  have := Riemannian.euclideanThreeUnitBallVolume_pos
+    closedCounterexampleRatio n < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume := by
+  have := CurvatureRadius.euclideanThreeUnitBallVolume_pos
   exact (min_le_left _ _).trans_lt (by linarith)
 
 theorem closedCounterexampleRatio_mul_le {n : ℕ} (hn : 1 ≤ n) :
@@ -41,12 +43,12 @@ theorem closedCounterexampleRatio_mul_le {n : ℕ} (hn : 1 ≤ n) :
     _ = 1 := by field_simp
 
 def boundaryCounterexampleRatio (δStar : ℝ) (n : ℕ) : ℝ :=
-  min δStar (min (Riemannian.euclideanThreeUnitBallVolume / 8) (1 / (16 * (n : ℝ) ^ 4)))
+  min δStar (min (CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 8) (1 / (16 * (n : ℝ) ^ 4)))
 
 theorem boundaryCounterexampleRatio_pos {δStar : ℝ} (hδ : 0 < δStar) {n : ℕ} (hn : 1 ≤ n) :
     0 < boundaryCounterexampleRatio δStar n := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
-  exact lt_min hδ (lt_min (by have := Riemannian.euclideanThreeUnitBallVolume_pos; positivity)
+  exact lt_min hδ (lt_min (by have := CurvatureRadius.euclideanThreeUnitBallVolume_pos; positivity)
     (by positivity))
 
 theorem boundaryCounterexampleRatio_le (δStar : ℝ) (n : ℕ) :
@@ -55,12 +57,12 @@ theorem boundaryCounterexampleRatio_le (δStar : ℝ) (n : ℕ) :
 
 theorem boundaryCounterexampleRatio_lt_cap (δStar : ℝ) (n : ℕ) :
     boundaryCounterexampleRatio δStar n < boundaryVolumeCap := by
-  have := Riemannian.euclideanThreeUnitBallVolume_pos
+  have := CurvatureRadius.euclideanThreeUnitBallVolume_pos
   unfold boundaryVolumeCap
   exact ((min_le_right _ _).trans (min_le_left _ _)).trans_lt (by linarith)
 
 theorem boundaryCounterexampleRatio_lt_volume (δStar : ℝ) (n : ℕ) :
-    boundaryCounterexampleRatio δStar n < Riemannian.euclideanThreeUnitBallVolume :=
+    boundaryCounterexampleRatio δStar n < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume :=
   (boundaryCounterexampleRatio_lt_cap δStar n).trans boundaryVolumeCap_lt
 
 theorem boundaryCounterexampleRatio_mul_le (δStar : ℝ) {n : ℕ} (hn : 1 ≤ n) :
@@ -75,14 +77,14 @@ theorem boundaryCounterexampleRatio_mul_le (δStar : ℝ) {n : ℕ} (hn : 1 ≤ 
 
 theorem exists_closed_counterexample_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
     (Good : CompactCarrier.{u} → Prop)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
-        (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ → Good W)
+        (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ → Good W)
     {n : ℕ} (hn : 1 ≤ n) :
     ∃ (W : CompactCarrier.{u}) (_ : ConnectedSpace W.Carrier)
       (g : SmoothRiemannianMetric W.model W.Carrier),
-      (∀ p, curvatureRadius g p ≠ ⊤) ∧
+      (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) ∧
         closedCollapseHypotheses W g K A (closedCounterexampleRatio n) ∧ ¬ Good W := by
   by_contra hno
   apply h
@@ -96,16 +98,16 @@ theorem exists_boundary_counterexample_of_no_threshold (K : ℕ) (A : ℝ → �
     (hδ : 0 < δStar)
     (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
       NearlyCuspidalBoundary W g K w → Prop)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ → Good W g w₀ B)
+        boundaryVolumeCollapsed W g w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀ → Good W g w₀ B)
     {n : ℕ} (hn : 1 ≤ n) :
     ∃ (W : CompactCarrier.{u}) (_ : ConnectedSpace W.Carrier)
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio δStar n)),
       boundaryVolumeCollapsed W g (boundaryCounterexampleRatio δStar n) ∧
-        Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio δStar n) ∧
+        CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio δStar n) ∧
           ¬ Good W g (boundaryCounterexampleRatio δStar n) B := by
   by_contra hno
   apply h
@@ -118,14 +120,14 @@ theorem exists_boundary_counterexample_of_no_threshold (K : ℕ) (A : ℝ → �
 theorem closed_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier) :
-    ENNReal.ofReal (2 * (n : ℝ) * firstVolumeScale g p (n : ℝ)⁻¹) < curvatureRadius g p :=
+    ENNReal.ofReal (2 * (n : ℝ) * firstVolumeScale g p (n : ℝ)⁻¹) < CurvatureRadius.curvatureRadius g p :=
   ofReal_two_mul_firstVolumeScale_lt_of_collapsed g p (by exact_mod_cast hn)
     (closedCounterexampleRatio_mul_le hn) (h.2.1 p)
 
 theorem closed_reduce_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 2 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier)
-    {C w : ℝ} (hCn : C < n) (hwn : (n : ℝ)⁻¹ ≤ w) (hwc : w < Riemannian.euclideanThreeUnitBallVolume) :
+    {C w : ℝ} (hCn : C < n) (hwn : (n : ℝ)⁻¹ ≤ w) (hwc : w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume) :
     ∀ k ≤ K, ∀ q ∈ riemannianBallOf g p (C * firstVolumeScale g p w),
       curvatureDerivativeNorm g k q ≤
         boundaryDerivativeConstant A K C w * (firstVolumeScale g p w ^ (k + 2))⁻¹ := by
@@ -151,7 +153,7 @@ theorem curvatureDerivativeNorm_le_closedAnalyticBound {D : ClosedEarlyData}
         (2 ^ (K + 2))⁻¹ * closedAnalyticBound K (boundaryDerivativeConstant A K) R.later.scale ρ *
           (firstVolumeScale g p (closedWPrime R.later.scale) ^ (k + 2))⁻¹ := by
   intro k hk q hq
-  have hwc : closedWPrime R.later.scale < Riemannian.euclideanThreeUnitBallVolume :=
+  have hwc : closedWPrime R.later.scale < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume :=
     R.later.wPrime_lt_w.trans R.later.w_lt_volume
   have hb := closed_reduce_of_closedCollapseHypotheses hn h p hρ hw' hwc k hk q hq
   unfold closedAnalyticBound
@@ -160,7 +162,7 @@ theorem curvatureDerivativeNorm_le_closedAnalyticBound {D : ClosedEarlyData}
 theorem closed_curvatureRadius_lower_bound_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier) :
-    ENNReal.ofReal ((n : ℝ) * firstVolumeScale g p (n : ℝ)⁻¹) ≤ curvatureRadius g p := by
+    ENNReal.ofReal ((n : ℝ) * firstVolumeScale g p (n : ℝ)⁻¹) ≤ CurvatureRadius.curvatureRadius g p := by
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) (closed_standing_of_closedCollapseHypotheses hn h p).le
   have := firstVolumeScale_nonneg g p (n : ℝ)⁻¹
   have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -168,25 +170,25 @@ theorem closed_curvatureRadius_lower_bound_of_closedCollapseHypotheses {W : Comp
 
 theorem exists_closed_standing_sequence_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
     (Good : CompactCarrier.{u} → Prop)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
-        (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ → Good W) :
+        (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ → Good W) :
     ∃ (W : ℕ → CompactCarrier.{u}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
-      ∀ n, (∀ p, curvatureRadius (g n) p ≠ ⊤) ∧
+      ∀ n, (∀ p, CurvatureRadius.curvatureRadius (g n) p ≠ ⊤) ∧
         closedCollapseHypotheses (W n) (g n) K A (closedCounterexampleRatio (n + 2)) ∧
         ¬ Good (W n) ∧
         (∀ p, ENNReal.ofReal (2 * ((n + 2 : ℕ) : ℝ) * firstVolumeScale (g n) p ((n + 2 : ℕ) : ℝ)⁻¹)
-          < curvatureRadius (g n) p) ∧
+          < CurvatureRadius.curvatureRadius (g n) p) ∧
         ∀ p (C w : ℝ), C < ((n + 2 : ℕ) : ℝ) → ((n + 2 : ℕ) : ℝ)⁻¹ ≤ w →
-          w < Riemannian.euclideanThreeUnitBallVolume →
+          w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
           ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
             curvatureDerivativeNorm (g n) k q ≤
               boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
   have hmem : ∀ n : ℕ, ∃ (W : CompactCarrier.{u}) (_ : ConnectedSpace W.Carrier)
       (g : SmoothRiemannianMetric W.model W.Carrier),
-      (∀ p, curvatureRadius g p ≠ ⊤) ∧
+      (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) ∧
         closedCollapseHypotheses W g K A (closedCounterexampleRatio (n + 2)) ∧ ¬ Good W :=
     fun n => exists_closed_counterexample_of_no_threshold K A Good h (by omega)
   choose W hW g hg using hmem
@@ -196,23 +198,23 @@ theorem exists_closed_standing_sequence_of_no_threshold (K : ℕ) (A : ℝ → �
     exact closed_reduce_of_closedCollapseHypotheses (by omega) (hg n).2.1 p hCn hwn hwc
 
 theorem exists_closed_standing_sequence_of_no_aux_threshold (K : ℕ) (A : ℝ → ℝ)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
-        (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-          (Nonempty (RawGraphPresentation W) ∨
+        (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
+          (Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-                DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0))) :
+                DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0))) :
     ∃ (W : ℕ → CompactCarrier.{u}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
-      ∀ n, (∀ p, curvatureRadius (g n) p ≠ ⊤) ∧
+      ∀ n, (∀ p, CurvatureRadius.curvatureRadius (g n) p ≠ ⊤) ∧
         closedCollapseHypotheses (W n) (g n) K A (closedCounterexampleRatio (n + 2)) ∧
-        IsEmpty (RawGraphPresentation (W n)) ∧
+        IsEmpty (Geometrization.GraphPresentation.RawGraphPresentation (W n)) ∧
         (∀ g' : SmoothRiemannianMetric (W n).model (W n).Carrier,
-          ¬ DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) ∧
+          ¬ DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0) ∧
         ∀ p, ENNReal.ofReal (2 * ((n + 2 : ℕ) : ℝ) *
-          firstVolumeScale (g n) p ((n + 2 : ℕ) : ℝ)⁻¹) < curvatureRadius (g n) p := by
+          firstVolumeScale (g n) p ((n + 2 : ℕ) : ℝ)⁻¹) < CurvatureRadius.curvatureRadius (g n) p := by
   obtain ⟨W, hW, g, hg⟩ := exists_closed_standing_sequence_of_no_threshold K A _ h
   refine ⟨W, hW, g, fun n => ⟨(hg n).1, (hg n).2.1, ?_, ?_, (hg n).2.2.2.1⟩⟩
   · exact not_nonempty_iff.mp fun hne => (hg n).2.2.1 (Or.inl hne)
@@ -229,11 +231,11 @@ theorem exists_closedRegister_three_splitting_exclusion (D : ClosedEarlyData)
             γ ⟨0, by norm_num⟩ = x ∧ γ ⟨1, by norm_num⟩ = y ∧
             ∀ s t, dist (γ s) (γ t) = dist x y * dist s t) →
           dimH (univ : Set C) ≤ 2 →
-          DifferentialGeometry.Geometry.Comparison.Toponogov.fourPointComparison 0
+          DifferentialGeometry.Geometry.Comparison.fourPointComparison 0
             (univ : Set C) →
-          ∀ σ : ℝ, σ ≤ R.later.excl.β₃ → DifferentialGeometry.MetricGeometry.KleinerLottApprox z c σ →
-            ¬ DifferentialGeometry.MetricGeometry.HasEuclideanSplitting.{u, w} z 3 R.later.excl.β₃ := by
-  obtain ⟨η, hη, hηsmall, hex⟩ := DifferentialGeometry.MetricGeometry.exists_uniform_three_splitting_exclusion.{u, v, w}
+          ∀ σ : ℝ, σ ≤ R.later.excl.β₃ → DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox z c σ →
+            ¬ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{u, w} z 3 R.later.excl.β₃ := by
+  obtain ⟨η, hη, hηsmall, hex⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_uniform_three_splitting_exclusion.{u, v, w}
   obtain ⟨R⟩ := exists_closedRegister D { T with beta3UpperBound := η, beta3UpperBound_pos := hη }
   have hβ₃ : R.later.excl.β₃ < η := R.later.β₃_lt
   refine ⟨η, hη, hηsmall, R, hβ₃, ?_⟩
@@ -244,15 +246,15 @@ theorem exists_boundary_counterexample_sequence_of_no_threshold (K : ℕ) (A : �
     {δStar : ℝ} (hδ : 0 < δStar)
     (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
       NearlyCuspidalBoundary W g K w → Prop)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ → Good W g w₀ B) :
+        boundaryVolumeCollapsed W g w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀ → Good W g w₀ B) :
     ∃ (W : ℕ → CompactCarrier.{u}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
       (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
       ∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-        Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1)) ∧
+        CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1)) ∧
         ¬ Good (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) (B n) := by
   have hmem := fun n : ℕ =>
     exists_boundary_counterexample_of_no_threshold K A hδ Good h (n := n + 1) (by omega)

@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,12 +20,11 @@ noncomputable section
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -41,7 +42,7 @@ private def tangentialProjection
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (f : N → M)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x) (q : N) :
     TangentSpace 𝓘(ℝ, ℂ) q :=
-  metricSharp gN q
+  DifferentialGeometry.Geometry.Metric.metricSharp gN q
     (((g.inner (f q) (Y (f q))).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q)).toLinearMap)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] in
@@ -51,7 +52,7 @@ private theorem tangentialProjection_inner
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x) (q : N) (v : ℂ) :
     gN.inner q (tangentialProjection N gN g f Y q) v =
       g.inner (f q) (Y (f q)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v) :=
-  inner_metricSharp gN q _ v
+  DifferentialGeometry.Geometry.Metric.inner_metricSharp gN q _ v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] in
 private theorem tangentialProjection_contMDiff
@@ -66,12 +67,12 @@ private theorem tangentialProjection_contMDiff
         TangentBundle 𝓘(ℝ, ℂ) N)) := by
   apply metricSharp_contMDiff_total
   intro α j
-  have hB := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn
+  have hB := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn
     (I := 𝓘(ℝ, ℂ)) α j
   rw [trivializationAt_baseSet_eq_chartAt_source] at hB
   have hdf : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q : N => (⟨f q, mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := 𝓘(ℝ, ℂ)) α j q)⟩ : TangentBundle 𝓘(ℝ, E) M))
       (chartAt ℂ α).source :=
     (hf.contMDiff_tangentMap le_rfl).comp_contMDiffOn hB
@@ -82,7 +83,7 @@ private theorem tangentialProjection_contMDiff
     (b := f) (ψ := fun q => g.inner (f q))
     (v := fun q => Y (f q))
     (w := fun q => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
         (I := 𝓘(ℝ, ℂ)) α j q))
     (g.contMDiff.comp hf).contMDiffOn (hY.comp hf).contMDiffOn hdf
   intro q hq
@@ -129,20 +130,20 @@ private theorem projection_covariant_pairing
     (contDiffAt_chartRepAt_of_section (hY.comp hη).contMDiffAt).differentiableAt (by simp)
   have hγrep : DifferentiableAt ℝ
       (chartRepAt γ (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ t (1 : ℝ)) 0) 0 :=
-    MFDerivAlongCurve.velocity_coord_diff γ 0 (hγ.contMDiffAt.of_le (by simp))
+    ParallelTransport.Derivative.velocity_coord_diff γ 0 (hγ.contMDiffAt.of_le (by simp))
   have hηrep : DifferentiableAt ℝ
       (chartRepAt η (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t (1 : ℝ)) 0) 0 :=
-    MFDerivAlongCurve.velocity_coord_diff η 0 (hη.contMDiffAt.of_le (by simp))
+    ParallelTransport.Derivative.velocity_coord_diff η 0 (hη.contMDiffAt.of_le (by simp))
   have hS := inner_deriv_at (by simp : (1 : WithTop ℕ∞) ≤ ∞) gN γ
     (fun t => Z (γ t)) (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ t (1 : ℝ)) 0
     hγ.contMDiffAt hZrep hγrep
   have hT := inner_deriv_at (by simp : (1 : WithTop ℕ∞) ≤ ∞) g η
     (fun t => Y (η t)) (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t (1 : ℝ)) 0
     hη.contMDiffAt hYrep hηrep
-  have hZcov := covDerivAlong_eq_leviCivita_of_eventuallyEq gN γ 0
+  have hZcov := Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq gN γ 0
     (hγ.contMDiffAt.of_le (by simp)) (hZ.mdifferentiableAt (by simp))
     (Filter.EventuallyEq.rfl : (fun t => Z (γ t)) =ᶠ[𝓝 (0 : ℝ)] (fun t => Z (γ t)))
-  have hYcov := covDerivAlong_eq_leviCivita_of_eventuallyEq g η 0
+  have hYcov := Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq g η 0
     (hη.contMDiffAt.of_le (by simp)) (hY.mdifferentiableAt (by simp))
     (Filter.EventuallyEq.rfl : (fun t => Y (η t)) =ᶠ[𝓝 (0 : ℝ)] (fun t => Y (η t)))
   have hscalar :
@@ -234,7 +235,7 @@ private theorem divergence_eq_orthonormal_trace
     rw [divergence_g_eq_leviCivita_divergence_of_isInteriorPoint gN Z
       (BoundarylessManifold.isInteriorPoint : q ∈ (𝓘(ℝ, ℂ)).interior N),
       divergence_eq]
-    have ht := linearMap_trace_eq_sum_inv_inner_apply gN q b
+    have ht := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply gN q b
       (fun i j => if i = j then (1 : ℝ) else 0) hinv
       ((leviCivitaConnection gN).toFun Z.toFun q).toLinearMap
     refine ht.trans ?_
@@ -302,8 +303,8 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
       ext v
       change g.inner (U q) (Y (U q)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v) = 0
       rw [hYq, map_zero, zero_apply]
-    change metricSharp gN q _ = 0
-    rw [hα, metricSharp_def, map_zero]
+    change DifferentialGeometry.Geometry.Metric.metricSharp gN q _ = 0
+    rw [hα, DifferentialGeometry.Geometry.Metric.metricSharp_def, map_zero]
   have hdiv (q : N) : divergenceG gN Z q = T q := by
     have htrace := divergence_eq_orthonormal_trace N gN Z q (b q) (hb q)
     rw [htrace]
@@ -355,9 +356,9 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
   have hfun : divergenceG gN Z = T := funext hdiv
   constructor
   · rw [← hfun]
-    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure gN
-      (divergence_g_contMDiff gN Z).continuous (hasCompactSupport_divergence_g gN hZc)
+    exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure gN
+      (Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff gN Z).continuous (Analysis.Integration.DivergenceTheorem.Global.hasCompactSupport_divergence_g gN hZc)
   · rw [← hfun]
-    exact integral_divergence_eq_zero_of_hasCompactSupport gN Z hZc
+    exact Analysis.Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_hasCompactSupport gN Z hZc
 
 end DifferentialGeometry.Geometry

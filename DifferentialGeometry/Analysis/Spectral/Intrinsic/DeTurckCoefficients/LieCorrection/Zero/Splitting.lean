@@ -10,21 +10,16 @@ open DifferentialGeometry.Geometry.Curvature
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero
 open DifferentialGeometry.Analysis.Sobolev (deTurckLieCovariantDerivativeInsertionField)
 
 variable
@@ -81,11 +76,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 theorem nEndo_diff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x -
         lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
-      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀ :
             ∀ b : M, TangentSpace I b) x) -
-        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
+        DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g_bg :
             ∀ b : M, TangentSpace I b) x) := by
   rw [nEndo_base (I := I) (M := M) g₀ g₁ x, lieCorrectionZeroNEndo]
   abel

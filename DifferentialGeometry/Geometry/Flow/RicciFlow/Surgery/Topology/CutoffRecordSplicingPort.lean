@@ -18,13 +18,13 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (CutoffFields)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.CutoffFields (transport)
 
 private theorem transport_nominalRadius_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {E' : EventData.MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
-    {F' : {δ : ℝ} → {k : ℕ} → NormalizedNeck E'.terminal.metric δ k → ℝ → Type u}
+    {F : {δ : ℝ} → {k : ℕ} → DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {F' : {δ : ℝ} → {k : ℕ} → DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E'.terminal.metric δ k → ℝ → Type u}
     (hF : ∀ {δ r : ℝ} {k : ℕ}
-      {N : NormalizedNeck E.terminal.metric δ k} {N' : NormalizedNeck E'.terminal.metric δ k},
+      {N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E.terminal.metric δ k} {N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E'.terminal.metric δ k},
       HEq N' N → F N r → F' N' r)
     {p : CutoffParameters} (R : CutoffFields E F p) :
     HEq (CutoffFields.nominalRadius
@@ -38,7 +38,7 @@ private theorem transport_nominalRadius_heq
   rfl
 
 theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq
-    {Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -50,7 +50,7 @@ theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq
   exact transport_nominalRadius_heq _ _ _ _ _ _ _
 
 theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)

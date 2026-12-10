@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 

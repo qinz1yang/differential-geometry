@@ -12,15 +12,14 @@ noncomputable section
 open Bundle Filter Function Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Busemann
 
-open Geometry.Curvature
 open Geometry.Operator
-open Geometry.Riemannian.BonnetMyers
-open Geometry.Riemannian.Exponential
-open Integral.DivergenceTheorem
-open Integral.L2
-open Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -34,8 +33,8 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [I.Boundaryless] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
@@ -71,7 +70,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
 private theorem buse_lhs_tendsto
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    {p : M} {γ : Real → M} (hray : IsMinimizingRay (I := I) g p γ)
+    {p : M} {γ : Real → M} (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ)
     (φ : C^∞⟮I, M; Real⟯)
     (hφ : φ ∈ compactlySupportedSmoothFunctions I M) :
     Tendsto
@@ -93,7 +92,7 @@ private theorem buse_lhs_tendsto
   have hgrad_cs := hasCompactSupport_grad_g (I := I) g φ hφ
   have hΔ_cs : HasCompactSupport (ΔG (I := I) g φ) := by
     change HasCompactSupport
-      (divergenceG (I := I) g (gradG (I := I) g φ))
+      (Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g (gradG (I := I) g φ))
     exact hasCompactSupport_divergence_g (I := I) g hgrad_cs
   have hA_cont (n : Nat) : Continuous (A n) := by
     have hρn := dist_real_cont (I := I) (γ (n : Real))
@@ -126,7 +125,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
 private theorem buse_rhs_tendsto
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    {p : M} {γ : Real → M} (hray : IsMinimizingRay (I := I) g p γ)
+    {p : M} {γ : Real → M} (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ)
     (d : Nat) (φ : C^∞⟮I, M; Real⟯)
     (hφ : φ ∈ compactlySupportedSmoothFunctions I M)
     (hφ0 : ∀ x : M, 0 ≤ φ x) :
@@ -238,7 +237,7 @@ private theorem buse_test_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {γ : Real → M}
     (hd : 0 < Module.finrank Real E - 1)
     (hRic : RicciBoundedBelow (I := I) g 0)
@@ -261,14 +260,14 @@ private theorem buse_test_le
   have hgrad_cs := hasCompactSupport_grad_g (I := I) g φ hφ
   have hΔ_cs : HasCompactSupport (ΔG (I := I) g φ) := by
     change HasCompactSupport
-      (divergenceG (I := I) g (gradG (I := I) g φ))
+      (Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g (gradG (I := I) g φ))
     exact hasCompactSupport_divergence_g (I := I) g hgrad_cs
   have hΔ_zero : (∫ x, ΔG (I := I) g φ x ∂μ) = 0 := by
     simpa only [μ, Δ_g_def] using
       integral_divergence_eq_zero_of_hasCompactSupport
         (I := I) g (gradG (I := I) g φ) hgrad_cs
   filter_upwards [haway] with n hn
-  have hdist := dist_isLaplacianLEDistributionalOn
+  have hdist := Distance.dist_isLaplacianLEDistributionalOn
     (I := I) g hEnorm (γ (n : Real)) hd hRic
   dsimp only at hdist
   have hle := hdist.test_le φ hφ hn hφ0
@@ -301,11 +300,11 @@ theorem busemann_isLaplacianLEDistributionalOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {p : M} {γ : Real → M} (hray : IsMinimizingRay (I := I) g p γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {p : M} {γ : Real → M} (hray : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ)
     (hd : 0 < Module.finrank Real E - 1)
     (hRic : RicciBoundedBelow (I := I) g 0) :
-    IsLaplacianLEDistributionalOn (I := I) g (busemann (I := I) γ)
+    Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g (busemann (I := I) γ)
       (fun _ : M ↦ 0) univ := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let d : Nat := Module.finrank Real E - 1
@@ -323,4 +322,4 @@ theorem busemann_isLaplacianLEDistributionalOn
   have hle := le_of_tendsto_of_tendsto hlhs hrhs.1 htest
   simpa only [μ, d, integral_zero, zero_mul] using hle
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Busemann

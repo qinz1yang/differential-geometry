@@ -369,7 +369,7 @@ theorem hilbertSchmidtInner_conjugate_of_inner_eq_mul (e : E ≃L[ℝ] F)
 end ContinuousLinearMap
 
 namespace DifferentialGeometry
-namespace TensorMetric
+namespace Analysis.InnerProductSpace
 
 open scoped BigOperators
 
@@ -512,7 +512,7 @@ theorem norm_twoSlotContraction_le {s : ℕ}
   rw [hST]
   exact Real.sqrt_le_sqrt hSU
 
-end TensorMetric
+end Analysis.InnerProductSpace
 end DifferentialGeometry
 
 section

@@ -7,9 +7,9 @@ public section
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -179,8 +179,8 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

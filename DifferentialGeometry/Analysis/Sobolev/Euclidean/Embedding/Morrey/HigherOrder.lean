@@ -12,13 +12,13 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
+
+
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-namespace EuclideanMorrey
+
 
 variable {d : ℕ} [NeZero d]
 
@@ -1135,7 +1135,7 @@ theorem morrey_iteratedFDeriv_representative
   rw [h_chi_y] at h_φ_ns_tendsto
   exact tendsto_nhds_unique h_φ_ns_tendsto h_g_ns_tendsto
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey

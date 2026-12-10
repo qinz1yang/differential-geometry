@@ -17,10 +17,10 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
-open DifferentialGeometry.Analysis (coefficientRm04)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
 
 section Algebra
 
@@ -98,7 +98,7 @@ theorem exists_clm_coefficientRm04 {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : 
   refine ⟨(b x).comp ((ContinuousLinearMap.apply ℝ E Z).comp
     ((ContinuousLinearMap.apply ℝ (E →L[ℝ] E) Y).comp (Geometry.Connection.connectionFormCurvatureCLM
       (fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) x))), fun X W => ?_⟩
-  rw [DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco]
+  rw [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature hb hsymm hco]
   rfl
 
 theorem coefficientRm04_sum_left {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
@@ -169,26 +169,26 @@ theorem two_le_coe_add_one {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r :
 
 def finiteRm04 {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (y : M) (X Y Z W : E) : ℝ :=
-  coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y)
+  coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y) (extChartAt I y y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y W)
 
 theorem chartCoeffFinite_data (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (q : M)
     {y : E} (hy : y ∈ (extChartAt I q).target) :
-    ContDiffAt ℝ 2 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y ∧
-      (∀ᶠ z in 𝓝 y, ∀ u v : E, DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v = DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z v u) ∧
-      IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) := by
+    ContDiffAt ℝ 2 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) y ∧
+      (∀ᶠ z in 𝓝 y, ∀ u v : E, DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z u v = DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z v u) ∧
+      IsCoercive (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q y) := by
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   refine ⟨((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q).contDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)), Eventually.of_forall fun z u v =>
-      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v, DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy⟩
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q z u v, DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hy⟩
 
 theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) {q y : M}
     (hy : y ∈ (chartAt H q).source) (X Y Z W : E) :
     finiteRm04 g y X Y Z W =
-      coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q y)
+      coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q y)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y Y)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y W) := by
   have hyy : y ∈ (chartAt H y).source := mem_chart_source H y
@@ -199,9 +199,9 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     intro z hz
     rw [PartialEquiv.trans_source] at hz
     exact (extChartAt I q).map_source hz.2
-  have h := DifferentialGeometry.Analysis.coefficientRm04_transition (isOpen_transition_source y q)
+  have h := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_transition (isOpen_transition_source y q)
     (isOpen_extChartAt_target q) ((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q))
-    (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v) (fun z hz => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hz)
+    (fun z _ u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q z u v) (fun z hz => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hz)
     ((contDiffOn_ext_coord_change (I := I) (n := ∞) q y).of_le (m := 3) (by simp)) hmaps
     (fun z hz => isInvertible_fderiv_transition hz)
     (fun z hz u v => chartCoeffFinite_transition g hz u v) hmem
@@ -226,7 +226,7 @@ theorem finiteRm04_nonneg_of_sectional (hr : 1 ≤ r)
     (hsec : ∀ v w : TangentSpace I y, 0 ≤ g.sectionalCurvature y v w) (X u : E) :
     0 ≤ finiteRm04 g y X u u X := by
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
-  exact DifferentialGeometry.Geometry.MetricSmoothing.coefficientRm04_chart_nonneg_of_sectional g h2 y
+  exact DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.coefficientRm04_chart_nonneg_of_sectional g h2 y
     (mem_extChartAt_source y) hsec _ _
 
 theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
@@ -235,15 +235,15 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
     finiteRm04 g y X u u X ≤ Λ * (g.inner y X X * g.inner y u u) := by
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y with hbdef
+  set b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y with hbdef
   set x := extChartAt I y y with hx
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   have hyy : y ∈ (chartAt H y).source := mem_chart_source H y
   have hXX : g.inner y X X = b x (D X) (D X) := inner_eq_chartCoeffFinite g hyy X X
   have huu : g.inner y u u = b x (D u) (D u) := inner_eq_chartCoeffFinite g hyy u u
-  have hgram := DifferentialGeometry.Analysis.bilin_gram_nonneg (B := b x)
-    (fun p q => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g y x p q)
+  have hgram := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.bilin_gram_nonneg (B := b x)
+    (fun p q => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g y x p q)
     (fun w => by
       obtain ⟨C, hC, hCw⟩ := hco
       exact (by positivity : (0 : ℝ) ≤ C * ‖w‖ * ‖w‖).trans (hCw w)) (D X) (D u)
@@ -256,16 +256,16 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
           ((extChartAt I y).map_source (mem_extChartAt_source y)) U
         rwa [(extChartAt I y).left_inv (mem_extChartAt_source y)] at h
       have e : g.sectionalCurvature y X u =
-          DifferentialGeometry.Analysis.coefficientSectional b x (D X) (D u) :=
-        DifferentialGeometry.Geometry.MetricSmoothing.sectionalCurvature_eq_chart g h2 y
+          DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional b x (D X) (D u) :=
+        DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.sectionalCurvature_eq_chart g h2 y
           (mem_extChartAt_source y) X u
       have hK := e ▸ hsec X u
-      have hden := DifferentialGeometry.Analysis.bilin_gram_pos_of_linearIndependent
-        (fun p q => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g y x p q) hco hind
-      rw [DifferentialGeometry.Analysis.coefficientSectional_def] at hK
+      have hden := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent
+        (fun p q => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g y x p q) hco hind
+      rw [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional_def] at hK
       have h := mul_le_mul_of_nonneg_right hK hden.le
       rwa [div_mul_cancel₀ _ hden.ne'] at h
-    · rw [DifferentialGeometry.Geometry.MetricSmoothing.coefficientRm04_eq_zero_of_not_linearIndependent
+    · rw [DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.coefficientRm04_eq_zero_of_not_linearIndependent
         hb hsymm hco hind]
       exact mul_nonneg hΛ hgram
   rw [hXX, huu]
@@ -279,8 +279,8 @@ theorem finiteRm04_sum_left (hr : 1 ≤ r)
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D (∑ k, c k • X k)) (D Y) (D Z)
-      (D W) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D (X k)) (D Y)
+  change coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y) (extChartAt I y y) (D (∑ k, c k • X k)) (D Y) (D Z)
+      (D W) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y) (extChartAt I y y) (D (X k)) (D Y)
         (D Z) (D W)
   rw [map_sum]
   simp only [map_smul]
@@ -293,8 +293,8 @@ theorem finiteRm04_sum_right (hr : 1 ≤ r)
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D X) (D Y) (D Z)
-      (D (∑ k, c k • W k)) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y)
+  change coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y) (extChartAt I y y) (D X) (D Y) (D Z)
+      (D (∑ k, c k • W k)) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g y) (extChartAt I y y)
         (D X) (D Y) (D Z) (D (W k))
   rw [map_sum]
   simp only [map_smul]
@@ -302,4 +302,4 @@ theorem finiteRm04_sum_right (hr : 1 ≤ r)
 
 end Manifold
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem moveMerge' (hT : TorusMappingClassLinear) : MoveMerge.{u} := by
   intro Q E j b h
@@ -20,4 +20,4 @@ theorem moveMerge' (hT : TorusMappingClassLinear) : MoveMerge.{u} := by
       (h.complexity_of_selfSeam hl hr) hT
     exact ⟨E', by rw [hE', h.complexity_of_selfSeam hl hr]⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

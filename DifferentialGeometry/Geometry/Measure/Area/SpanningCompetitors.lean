@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -25,8 +25,8 @@ def spanningDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : fr
   {u | diskTrace u = γ ∧ ∃ L : ℝ≥0, ∀ z w : closedDisk,
     riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem spanningDiskCompetitors_nonempty [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {L : ℝ≥0}
     (hγ : ∀ s t, riemannianEDistOf g (γ s) (γ t) ≤ (L : ℝ≥0∞) * edist s t)
@@ -41,7 +41,7 @@ theorem spanningDiskCompetitors_nonempty [Nonempty M] [PreconnectedSpace M]
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Analysis.edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   let U : ℂ → M := diskExtension (fun z : closedDisk => v z)
   have hUv : LipschitzWith Cv (fun z : closedDisk => v z) :=
     fun z w => hCv z z.property w w.property

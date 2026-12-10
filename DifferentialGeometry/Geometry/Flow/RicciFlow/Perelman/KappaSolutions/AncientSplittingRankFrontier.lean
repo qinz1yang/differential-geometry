@@ -49,8 +49,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -62,7 +62,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientSplittingRankFrontierTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplittingRankFrontierCharted : ChartedSpace H F.M := F.charted
@@ -134,11 +134,11 @@ theorem ancientCurvatureOperatorConstantRankParallelKernel_of_terminal_null_plan
     refine ⟨t, ht, x, ?_⟩
     intro hz
     apply hx
-    exact (DifferentialGeometry.Tensor0SBundle.normSq0S_eq_zero_iff _ x 4 _).mpr hz
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff _ x 4 _).mpr hz
   have hcomp (t : ℝ) (ht : t ≤ 0) : RiemannianMetricComplete (F.S.metric t) :=
     ⟨hcomplete t ht⟩
-  have hcar : Set.Iic (0 : ℝ) ⊆ ancientTimeInterval.carrier := fun _ ht => ht
-  have hreg : Set.Iio (0 : ℝ) ⊆ ancientTimeInterval.regular := fun _ ht => ht
+  have hcar : Set.Iic (0 : ℝ) ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ ht => ht
+  have hreg : Set.Iio (0 : ℝ) ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ ht => ht
   have hcone (t : ℝ) (ht : t ≤ 0) (x : F.M) :
       metricAlgebraicCurvatureTensorAt (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
@@ -174,7 +174,7 @@ theorem scalar_pos_at_zero_of_constantRank_one
     intro n c v w
     have h := hcurvature 0 le_rfl x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   exact metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
     (I := I) hdim (F.S.metric 0) x hcone (hrank 0 le_rfl x)
 
@@ -183,7 +183,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
     (hfrontier : AncientNullPlaneSplittingFrontier (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -204,7 +204,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
   ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected hcomplete
     hfrontier.2
 
-open DifferentialGeometry.Geometry.Riemannian in
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo in
 theorem nonempty_terminalSurfaceProduct_of_frontier
     (hconnected : ConnectedSpace F.M)
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))

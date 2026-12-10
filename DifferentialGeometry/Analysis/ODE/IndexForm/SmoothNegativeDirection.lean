@@ -56,7 +56,7 @@ private theorem indexForm_scale
           (f := fun t => indexIntegrand R W V Z U t) (a := a) (b := b) L)
 
 private def splitWeight (c δ t : ℝ) : ℝ :=
-  DifferentialGeometry.Analysis.CutoffProfile.value
+  DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value
     (1 + (t - (c - δ)) / (2 * δ))
 
 private def smoothSplice (c δ : ℝ) (W₀ W₁ : ℝ → F) : ℝ → F :=
@@ -67,17 +67,17 @@ private def smoothSplice (c δ : ℝ) (W₀ W₁ : ℝ → F) : ℝ → F :=
 private theorem splitWeight_contDiff {c δ : ℝ} :
     ContDiff ℝ ∞ (splitWeight c δ) := by
   unfold splitWeight
-  apply DifferentialGeometry.Analysis.CutoffProfile.contDiff.comp
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.contDiff.comp
   fun_prop
 
 private theorem splitWeight_mem {c δ t : ℝ} :
     splitWeight c δ t ∈ Icc (0 : ℝ) 1 :=
-  DifferentialGeometry.Analysis.CutoffProfile.mem_Icc _
+  DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.mem_Icc _
 
 private theorem splitWeight_one {c δ t : ℝ} (hδ : 0 < δ)
     (ht : t ≤ c - δ) :
     splitWeight c δ t = 1 := by
-  apply DifferentialGeometry.Analysis.CutoffProfile.one_of_le_one
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.one_of_le_one
   have hquot :
       (t - (c - δ)) / (2 * δ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
@@ -86,7 +86,7 @@ private theorem splitWeight_one {c δ t : ℝ} (hδ : 0 < δ)
 private theorem splitWeight_zero {c δ t : ℝ} (hδ : 0 < δ)
     (ht : c + δ ≤ t) :
     splitWeight c δ t = 0 := by
-  apply DifferentialGeometry.Analysis.CutoffProfile.zero_of_two_le
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.zero_of_two_le
   have hquot :
       1 ≤ (t - (c - δ)) / (2 * δ) :=
     (le_div_iff₀ (by positivity : 0 < 2 * δ)).mpr (by linarith)
@@ -94,7 +94,7 @@ private theorem splitWeight_zero {c δ t : ℝ} (hδ : 0 < δ)
 
 private theorem splitWeight_hasDeriv {c δ t : ℝ} :
     HasDerivAt (splitWeight c δ)
-      (deriv DifferentialGeometry.Analysis.CutoffProfile.value
+      (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value
           (1 + (t - (c - δ)) / (2 * δ)) * (1 / (2 * δ))) t := by
   have harg :
       HasDerivAt (fun s : ℝ => 1 + (s - (c - δ)) / (2 * δ))
@@ -102,11 +102,11 @@ private theorem splitWeight_hasDeriv {c δ t : ℝ} :
     exact ((hasDerivAt_const t 1).add
       (((hasDerivAt_id t).sub_const (c - δ)).div_const (2 * δ))).congr_deriv (by ring)
   have hvalue :
-      HasDerivAt DifferentialGeometry.Analysis.CutoffProfile.value
-        (deriv DifferentialGeometry.Analysis.CutoffProfile.value
+      HasDerivAt DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value
+        (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value
           (1 + (t - (c - δ)) / (2 * δ)))
         (1 + (t - (c - δ)) / (2 * δ)) :=
-    ((DifferentialGeometry.Analysis.CutoffProfile.contDiff.differentiable
+    ((DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.contDiff.differentiable
       (by simp)).differentiableAt).hasDerivAt
   exact (hvalue.comp t harg).congr_of_eventuallyEq <|
     Filter.Eventually.of_forall fun s => by rfl
@@ -114,7 +114,7 @@ private theorem splitWeight_hasDeriv {c δ t : ℝ} :
 private theorem splitWeight_deriv_le
     {c δ Cη t : ℝ} (hδ : 0 < δ)
     (hCη : ∀ s : ℝ,
-      |deriv DifferentialGeometry.Analysis.CutoffProfile.value s| ≤ Cη) :
+      |deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value s| ≤ Cη) :
     |deriv (splitWeight c δ) t| ≤ Cη / (2 * δ) := by
   rw [(splitWeight_hasDeriv (c := c) (δ := δ) (t := t)).deriv, abs_mul, abs_of_pos
     (by positivity : 0 < (1 / (2 * δ) : ℝ))]
@@ -426,7 +426,7 @@ private theorem exists_deriv_bound
         ∀ t ∈ Icc (c - δ) (c + δ),
           ‖deriv (smoothSplice c δ W₀ W₁) t‖ ≤ C := by
   obtain ⟨Cη, hCη, hη, -⟩ :=
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds
   obtain ⟨M₀, hM₀, hM₀bound⟩ :=
     exists_norm_bound_of_continuousOn_Icc (deriv_continuous hW₀).continuousOn
   obtain ⟨M₁, hM₁, hM₁bound⟩ :=

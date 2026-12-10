@@ -12,7 +12,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 def planeDiskFibre : (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 : Set _) ≃ₜ ClosedCell 2 :=
   diskClosedCellHomeomorph

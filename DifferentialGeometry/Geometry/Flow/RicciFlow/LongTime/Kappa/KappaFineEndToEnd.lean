@@ -11,9 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -46,7 +43,7 @@ theorem blockIndex_le_succ {s t : ℝ} (ht : 0 < t) (hts : t ≤ 2 * s) :
     blockIndex t ≤ blockIndex s + 1 :=
   Int.clog_le_succ_of_le_mul (by norm_num) ht hts
 
-def fineCapDeltaBlock (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def fineCapDeltaBlock (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (ΛA : ℝ) (Ctime : ℝ≥0) (k : ℤ) : ℝ :=
   fineCapDelta P₀ g₀ params.fixed ΛA params.recenterConstant
     (fun _ => Real.sqrt (blockTime k / 2))
@@ -54,7 +51,7 @@ def fineCapDeltaBlock (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (fun _ => (params.neckRadius (blockTime k) ^ 2)⁻¹)
     (fun _ => params.neckRadius (blockTime k / 4)) Ctime 0
 
-theorem fineCapDeltaBlock_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem fineCapDeltaBlock_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (ΛA : ℝ) (Ctime : ℝ≥0) (k : ℤ) :
     0 < fineCapDeltaBlock P₀ g₀ params ΛA Ctime k := by
   have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) k
@@ -64,23 +61,23 @@ theorem fineCapDeltaBlock_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metri
     (lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four)
     (params.neckRadius_pos _ (by positivity))
 
-def KappaFineScale (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def KappaFineScale (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (α : ℝ → ℝ → ℝ) (Λ : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   ∀ A, 0 < A → ∀ t : ℝ, 0 < t → ∀ s ∈ Icc (t / 2) t,
     α A s ≤ fineCapDeltaBlock P₀ g₀ params (Λ A) Ctime (blockIndex t)
 
-def fineCapEnvelope (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def fineCapEnvelope (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Λ : ℝ → ℝ) (Ctime : ℝ≥0) (A s : ℝ) : ℝ :=
   min (fineCapDeltaBlock P₀ g₀ params (Λ A) Ctime (blockIndex s))
     (fineCapDeltaBlock P₀ g₀ params (Λ A) Ctime (blockIndex s + 1))
 
-theorem fineCapEnvelope_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem fineCapEnvelope_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Λ : ℝ → ℝ) (Ctime : ℝ≥0) (A s : ℝ) :
     0 < fineCapEnvelope P₀ g₀ params Λ Ctime A s :=
   lt_min (fineCapDeltaBlock_pos P₀ g₀ params _ Ctime _)
     (fineCapDeltaBlock_pos P₀ g₀ params _ Ctime _)
 
-theorem kappaFineScale_of_envelope (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem kappaFineScale_of_envelope (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) {α : ℝ → ℝ → ℝ} (Λ : ℝ → ℝ) (Ctime : ℝ≥0)
     (hα : ∀ A, 0 < A → ∀ s, 0 < s → α A s ≤ fineCapEnvelope P₀ g₀ params Λ Ctime A s) :
     KappaFineScale P₀ g₀ params α Λ Ctime := by
@@ -96,7 +93,7 @@ theorem kappaFineScale_of_envelope (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
   · rw [h]
     exact min_le_right _ _
 
-theorem surgeryActionBarrier_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_native_fineCap {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))
@@ -141,7 +138,7 @@ theorem surgeryActionBarrier_of_native_fineCap {P : OrientedThreeStage.{u}} {g :
         (hst.le.trans (le_blockTime t))
     exact inv_anti₀ (pow_pos hρT 2) (pow_le_pow_left₀ hρT.le hle 2)
 
-theorem localKappaWideSupply_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWideSupply_of_native_fineCap {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
@@ -156,7 +153,7 @@ theorem localKappaWideSupply_of_native_fineCap {P : OrientedThreeStage.{u}} {g :
       (fun A _ => weightedMinLevel_pos C A) hfine)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
@@ -172,7 +169,7 @@ theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : OrientedThreeStage.{u
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -184,7 +181,7 @@ theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : OrientedThreeStage.{u
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < N.params.neckRadius v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -193,7 +190,7 @@ theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : OrientedThreeStage.{u
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)

@@ -11,7 +11,7 @@ section
 open Set MeasureTheory Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.IntervalIntegral
 
 theorem hasDerivWithinAt_of_integral_equation
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -48,4 +48,4 @@ theorem hasDerivWithinAt_of_joint_integral_equation
   rw [hinit]
   exact heq
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.IntervalIntegral

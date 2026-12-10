@@ -18,12 +18,11 @@ noncomputable section
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
@@ -36,10 +35,10 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lScalarGradient_bound_on_compact
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular)
     {Cpt : Set M} (hCpt : IsCompact Cpt) :
@@ -56,11 +55,11 @@ theorem lScalarGradient_bound_on_compact
   have hgram : ∀ (y₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) y₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) y₀ p.2 i j)
         (D.regular ×ˢ (trivializationAt E (TangentSpace I) y₀).baseSet) := by
     intro y₀ i j
     let e := trivializationAt E (TangentSpace I : M → Type _) y₀
-    let basis := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    let basis := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
     let frame : Fin (Module.finrank ℝ E) → ∀ y, TangentSpace I y :=
       e.localFrame basis
     have hframe : IsLocalFrameOn I E ∞ frame e.baseSet := by
@@ -69,18 +68,18 @@ theorem lScalarGradient_bound_on_compact
     refine hcomp.congr ?_
     intro p hp
     have hframe_eq (k : Fin (Module.finrank ℝ E)) :
-        frame k p.2 = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y₀ k p.2 := by
+        frame k p.2 = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y₀ k p.2 := by
       dsimp only [frame]
       rw [e.localFrame_apply_of_mem_baseSet basis hp.2]
       change (e.linearEquivAt ℝ p.2 hp.2).symm (basis k) =
-        e.symmL ℝ p.2 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+        e.symmL ℝ p.2 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       dsimp only [basis]
       rw [e.linearEquivAt_symm_apply, e.symmL_apply hp.2]
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hframe_eq i, hframe_eq j]
   have hq : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ q
       (D.regular ×ˢ (univ : Set M)) := by
-    simpa only [q, SolutionFamily.family_metric] using
+    simpa only [q, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       gradSq_joint (I := I) S.metric D.regular_isOpen hgram
         S.scalar (scalar_joint (I := I) S hS)
   let f : ℝ × M → ℝ := fun p ↦ Real.sqrt (q p)
@@ -102,20 +101,20 @@ theorem lScalarGradient_bound_on_compact
   exact hcs.trans (mul_le_mul_of_nonneg_right
     (by simpa only [q] using hgrad) (Real.sqrt_nonneg _))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRegCurve_reference_integrable [I.Boundaryless]
     (gRef : SmoothRiemannianMetric I M)
-    {S : SolutionFamily (I := I) (M := M)} {T : ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ}
     {alpha : ℝ → M} {x : M} {Z : TangentSpace I x} {b : ℝ}
     (halpha : IsLRegularizedCurveOn S D T alpha (Icc (0 : ℝ) b) x Z) :
     IntegrableOn
       (fun s ↦ gRef.inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       (Icc (0 : ℝ) b) := by
   have hstate : ContinuousOn
       (fun s ↦ (TotalSpace.mk' E (alpha s)
-        (lVelocity (I := I) alpha s) : TangentBundle I M))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) : TangentBundle I M))
       (Icc (0 : ℝ) b) := by
     apply sectionAlongCurve_continuousOn_totalSpace (I := I)
     · intro s hs
@@ -128,14 +127,14 @@ theorem lRegCurve_reference_integrable [I.Boundaryless]
     ⟨cg.toRiemannianMetric⟩
   have hcont : ContinuousOn
       (fun s ↦ gRef.inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       (Icc (0 : ℝ) b) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hinner := Continuous.inner_bundle (F := E) (B := M)
       (E := (TangentSpace I : M → Type _))
       (b := fun s : Icc (0 : ℝ) b ↦ alpha s)
-      (v := fun s : Icc (0 : ℝ) b ↦ lVelocity (I := I) alpha s)
-      (w := fun s : Icc (0 : ℝ) b ↦ lVelocity (I := I) alpha s)
+      (v := fun s : Icc (0 : ℝ) b ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+      (w := fun s : Icc (0 : ℝ) b ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
       hstate.domRestrict hstate.domRestrict
     exact hinner.congr fun _ ↦ rfl
   exact hcont.integrableOn_compact isCompact_Icc
@@ -150,10 +149,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegInit_bound_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
@@ -184,7 +183,7 @@ theorem lRegInit_bound_of_rm
     lRegularizedCurve_c1On (I := I) S hS T x (Z n) (hdom n)
   have hE (n : ℕ) : IntegrableOn
       (fun s ↦ (S.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s))
       (Icc (0 : ℝ) b) :=
     lRegCurve_reference_integrable (S.metric T) (hcurve n)
   have hkin (n : ℕ) :
@@ -205,7 +204,7 @@ theorem lRegInit_bound_of_rm
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) univ (T - b ^ 2) T K
     (fun _ t ht y _ ↦ hRm t ht y)
   have hpot (n : ℕ) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
@@ -228,12 +227,12 @@ theorem lRegInit_bound_of_rm
     · intro s hs
       have hy : alpha n s ∈ Cpt := himage n ⟨s, hs, rfl⟩
       have h := hgrad (T - s ^ 2) (hback s hs) (alpha n s) hy
-        (lVelocity (I := I) (alpha n) s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
       exact h.trans (mul_le_mul_of_nonneg_right (le_max_left Cg P)
         (Real.sqrt_nonneg _))
     · intro s hs
       have h := hquad.2 0 (T - s ^ 2) (hback s hs)
-        (alpha n s) (mem_univ _) (lVelocity (I := I) (alpha n) s)
+        (alpha n s) (mem_univ _) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
       exact h.trans (mul_le_mul_of_nonneg_right (le_max_right Cg P)
         (lRegularizedSpeedSq_nonneg (I := I) S T (alpha n) s))
     · exact hkinBound n
@@ -274,10 +273,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
@@ -287,11 +286,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] in
 private theorem l_regularized_potential_lower_on_set
-    (S : SolutionFamily (I := I) (M := M)) (K T b : ℝ) (hb : 0 ≤ b)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (K T b : ℝ) (hb : 0 ≤ b)
     {Cpt : Set M}
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y ∈ Cpt,
       normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K)
@@ -304,7 +303,7 @@ private theorem l_regularized_potential_lower_on_set
     ⟨sub_le_sub_left hs2 T, sub_le_self T (sq_nonneg s)⟩
   have hscalar := scalar_abs_le_rm (I := I) (S.metric (T - s ^ 2)) y
   have hscalar' : |S.scalar (T - s ^ 2) y| ≤ P := by
-    simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, P,
       show Module.finrank ℝ (TangentSpace I y) = Module.finrank ℝ E from rfl]
       using hscalar.trans (mul_le_mul_of_nonneg_left
@@ -361,7 +360,7 @@ private theorem bounded_range_of_metric_quadratic_bound
 
 omit [I.Boundaryless] in
 private theorem l_regularized_potential_integrable
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) (alpha : ℝ → M)
     (hcarrier : ∀ s ∈ uIcc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (halphac : ContinuousOn alpha (uIcc (0 : ℝ) b)) :
@@ -379,7 +378,7 @@ private theorem l_regularized_potential_integrable
   exact ((continuous_const.mul (continuous_id.pow 2)).continuousOn.mul hscalar).intervalIntegrable
 
 private theorem l_regularized_kinetic_le_on_set
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b A K : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     {Cpt : Set M}
@@ -423,7 +422,7 @@ private theorem l_regularized_kinetic_le_on_set
   simpa only [sub_zero] using h
 
 theorem lRegInit_bound_of_compact_range
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ)
     (x : M) (b A : ℝ) (hb : 0 < b)
@@ -446,7 +445,7 @@ theorem lRegInit_bound_of_compact_range
     simpa only [alpha, uIcc_of_le hb.le] using
       lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x (Z n) hb (hdom n)
   have hcarrier : Icc (T - b ^ 2) T ⊆ D.carrier := hreg.trans D.regular_subset
-  obtain ⟨K, hRm⟩ := exists_normSq0S_le_of_isCompact
+  obtain ⟨K, hRm⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_normSq0S_le_of_isCompact
     S.metric (fun t y ↦ S.rm04 t y)
     (hS.smoothMetric.metricTensor_cont.mono hcarrier)
     (hS.rm04Cont.mono hcarrier) isCompact_Icc hCpt
@@ -455,7 +454,7 @@ theorem lRegInit_bound_of_compact_range
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) Cpt (T - b ^ 2) T K
     (fun _ t ht y hy ↦ hRm t ht y hy)
   let Bkin : ℝ := 2 * (A - (-2 * b ^ 2 * P) * b)
@@ -474,12 +473,12 @@ theorem lRegInit_bound_of_compact_range
     · intro s hs
       have hy : alpha n s ∈ Cpt := himage n ⟨s, hs, rfl⟩
       have h := hgrad (T - s ^ 2) (hback s hs) (alpha n s) hy
-        (lVelocity (I := I) (alpha n) s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
       exact h.trans (mul_le_mul_of_nonneg_right (le_max_left Cg P)
         (Real.sqrt_nonneg _))
     · intro s hs
       have h := hquad.2 0 (T - s ^ 2) (hback s hs)
-        (alpha n s) (himage n ⟨s, hs, rfl⟩) (lVelocity (I := I) (alpha n) s)
+        (alpha n s) (himage n ⟨s, hs, rfl⟩) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
       exact h.trans (mul_le_mul_of_nonneg_right (le_max_right Cg P)
         (lRegularizedSpeedSq_nonneg (I := I) S T (alpha n) s))
     · exact hkinBound n

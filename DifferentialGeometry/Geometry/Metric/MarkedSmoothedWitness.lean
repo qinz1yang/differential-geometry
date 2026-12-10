@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem dist_lt_of_selected_and_witness {X : Type*} [PseudoMetricSpace X] {w y z : X}
     {b ε ry rz : ℝ} (hb : 1 ≤ b) (hε : ε ≤ 1 / 10) (hry : 0 ≤ ry) (hrz : 0 ≤ rz)
@@ -65,4 +65,4 @@ theorem witness_dist_lt_of_full_scale {d ε S σz R : ℝ} (hε0 : 0 ≤ ε) (hS
   have h := mul_le_mul_of_nonneg_left hσz (mul_nonneg hε0 hS0)
   nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

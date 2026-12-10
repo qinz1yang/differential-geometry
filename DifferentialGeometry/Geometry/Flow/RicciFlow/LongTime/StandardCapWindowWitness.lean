@@ -5,35 +5,33 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
 open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem capWindow_witness_of_late_linked_records (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem capWindow_witness_of_late_linked_records (Γ : ClosedBirthConstants) {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric Γ.epsilon
               (LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ) (LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ)
@@ -41,8 +39,8 @@ theorem capWindow_witness_of_late_linked_records (Γ : ClosedBirthConstants) {P 
               W.capTubeHasNeckChart Γ.epsilon := by
   intro ind c hc Kh i hlate
   obtain ⟨Rcap, mcap, εcap, hεcap, hW⟩ := DifferentialGeometry.RicciFlow.LongTime.capWitness_at_retainedFirstCeiling.{u} Γ
-  filter_upwards [eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply hP5L ind c hc i hlate εcap Rcap mcap hεcap] with k hk
+  filter_upwards [LongTime.eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply hP5L ind c hc i hlate εcap Rcap mcap hεcap] with k hk
   obtain ⟨pp, Rc, hcan, hacc, hrad, hord⟩ := hk
   exact ⟨pp, Rc, fun b x => hW (Rc.static b) (hcan b) hacc hrad hord x⟩
-end ObservedHistory
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

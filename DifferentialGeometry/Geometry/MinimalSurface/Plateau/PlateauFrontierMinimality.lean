@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,8 +27,8 @@ variable [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactS
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
 theorem diskCompetitor_minimization_of_lipschitzDisk_minimization
-    (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
-    {γ : RegularLoop I Q}
+    (g : SmoothRiemannianMetric I Q) {u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q)}
+    {γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q}
     (h : ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
       diskArea g u.map ≤ diskArea g w.map) :
     ∀ v : DiskCompetitor g γ.toContinuousLoop,
@@ -37,8 +37,8 @@ theorem diskCompetitor_minimization_of_lipschitzDisk_minimization
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
 theorem lipschitzDisk_minimization_of_diskCompetitor_minimization
-    (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
-    {γ : RegularLoop I Q}
+    (g : SmoothRiemannianMetric I Q) {u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q)}
+    {γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q}
     (h : ∀ v : DiskCompetitor g γ.toContinuousLoop,
       diskArea g u.map ≤ diskArea g v.1.map) :
     ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
@@ -47,8 +47,8 @@ theorem lipschitzDisk_minimization_of_diskCompetitor_minimization
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
 theorem smoothDisk_minimization_vacuous_of_no_smoothDisk_trace
-    (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
-    {γ : RegularLoop I Q}
+    (g : SmoothRiemannianMetric I Q) {u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q)}
+    {γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q}
     (h : ∀ w : SmoothDisk (I := I) (Q := Q),
       ¬ (∀ theta, w.map (diskBoundary theta) = γ theta)) :
     ∀ w : SmoothDisk (I := I) (Q := Q),
@@ -57,8 +57,8 @@ theorem smoothDisk_minimization_vacuous_of_no_smoothDisk_trace
   fun w hw => absurd hw (h w)
 
 theorem smoothDisk_minimization_of_lipschitzDisk_minimization
-    (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
-    {γ : RegularLoop I Q}
+    (g : SmoothRiemannianMetric I Q) {u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q)}
+    {γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q}
     (h : ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
       diskArea g u.map ≤ diskArea g w.map) :
     ∀ w : SmoothDisk (I := I) (Q := Q),
@@ -69,4 +69,4 @@ theorem smoothDisk_minimization_of_lipschitzDisk_minimization
   have hle := h v (by rw [hv]; exact hw)
   rwa [hv] at hle
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

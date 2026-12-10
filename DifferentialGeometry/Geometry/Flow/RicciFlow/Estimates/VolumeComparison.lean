@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Manifold MeasureTheory Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -31,8 +31,8 @@ local instance _root_.DifferentialGeometry.RicciFlow.instMeasurableSpaceVolumeCo
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
-    {D : RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D) {a b k : ℝ} (hab : a ≤ b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     {A : Set M} (hA : MeasurableSet A)
@@ -49,7 +49,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lowe
       DifferentialGeometry.RicciFlow.metric_inner_le_exp_mul_of_ricci_lower_bound
         (I := I) (M := M) S hS hab hcar hreg x v
         (fun t ht => by
-          simpa only [DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
+          simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
             metricRicciAt_apply_eq_ricciTensor] using
             hRic t (Ioo_subset_Icc_self ht) x hx v)
   have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le

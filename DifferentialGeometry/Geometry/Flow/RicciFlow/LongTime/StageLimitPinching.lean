@@ -5,14 +5,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
@@ -27,9 +26,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 private theorem exists_cutoff_records_of_chain
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) :
     ∃ params : CutoffParameters, Nonempty (CutoffRecords F params) := by
   obtain ⟨F₀, params, _κ, records, hTower₀, -⟩ :=
@@ -62,9 +61,9 @@ private theorem tendsto_seed_scaled_age
   exact hprod.congr (fun i => (heq i).symm)
 
 theorem curvatureOperator_nonnegative_of_prepared_stage_limit
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (Hbase : ℝ) (hHbase : 0 < Hbase)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
@@ -73,9 +72,9 @@ theorem curvatureOperator_nonnegative_of_prepared_stage_limit
     (hQ : ∀ i, 0 < Q i) (hscale : ∀ i, Q i = Hbase / r i ^ 2)
     (hratio : Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0))
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps (historySliceSeq F idx t x Q hQ) L σ)
-    (Mconv : MetricConvergenceData maps)
+    (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps (historySliceSeq F idx t x Q hQ) L σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ i, Mconv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) :
     ∀ z : L.M, metricAlgebraicCurvatureTensorAt L.metric z ∈
       algebraicCurvatureOperatorNonnegativeCone := by

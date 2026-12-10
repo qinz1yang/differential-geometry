@@ -22,8 +22,8 @@ namespace Analysis
 def divergenceDensity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Module.Finite ℝ E] (ρ : E → ℝ) (X : E → E) : E → ℝ :=
   fun x => (∑ i : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv i
-      (fun y => ρ y * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i (X y)) x) /
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
+      (fun y => ρ y * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i (X y)) x) /
         ρ x
 
 private lemma setIntegral_withDensity_ofReal_eq_setIntegral_mul
@@ -58,7 +58,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
       -∫ x in U, lineDeriv ℝ φ x (X x)
         ∂(μ.withDensity (ENNReal.ofReal ∘ ρ)) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let K : Set E := tsupport φ
   have hK : IsCompact K := hφc
   obtain ⟨χ, hχ_smooth, hχ_compact, hχ_one, hχ_support, hχ_range⟩ :=
@@ -103,7 +103,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
       (hproj i).contDiffAt.comp y hX_at
     exact (hρ_at.mul hcoord_at).differentiableAt (by norm_num)
   have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      (∫ y, DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+      (∫ y, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (fun z => ρ z * b.coord i (X z)) y * φ y ∂μ =
         -∫ y, (ρ y * b.coord i (X y)) * lineDeriv ℝ φ y (b i) ∂μ) ∧
       Integrable (fun y => (ρ y * b.coord i (X y)) * lineDeriv ℝ φ y (b i)) μ := by
@@ -111,22 +111,22 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
     obtain ⟨D, hq_lip_i⟩ := hq_lip i
     have hleft_ae :
         (fun y => lineDeriv ℝ (q i) y (b i) * φ y) =ᵐ[μ]
-          (fun y => DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          (fun y => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y) := by
       refine Filter.Eventually.of_forall (fun y => ?_)
       by_cases hy : y ∈ K
       · have hline : lineDeriv ℝ (q i) y (b i) =
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
               (fun z => ρ z * b.coord i (X z)) y := by
           rw [(hq_near i hy).lineDeriv_eq, (hρXi_diff i (hφs hy)).lineDeriv_eq_fderiv]
           rfl
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         rw [hline]
       · have hφ0 : φ y = 0 := image_eq_zero_of_notMem_tsupport hy
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         simp [hφ0]
     have hright_ae :
@@ -169,7 +169,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
       ∫ x in U, divergenceDensity ρ X x * φ x
           ∂(μ.withDensity (ENNReal.ofReal ∘ ρ)) =
         ∫ x, (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) x) * φ x ∂μ := by
     rw [setIntegral_withDensity_ofReal_eq_setIntegral_mul hU hρ hρ' (fun x => divergenceDensity ρ X x * φ x)]
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero (μ := μ) (s := U)]
@@ -196,7 +196,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
       by_cases hx : x ∈ U
       · have hXexp : X x = ∑ i : Fin (Module.finrank ℝ E),
             b.coord i (X x) • b i := by
-          simpa only [b, Module.Basis.coord_apply] using (Module.Basis.sum_repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (X x)).symm
+          simpa only [b, Module.Basis.coord_apply] using (Module.Basis.sum_repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (X x)).symm
         calc
           ρ x * lineDeriv ℝ φ x (X x) =
               ρ x * fderiv ℝ φ x (X x) := by rw [hxdiff.lineDeriv_eq_fderiv]
@@ -233,16 +233,16 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
   rw [hweighted_left, hweighted_right]
   have hsum_left :
       ∫ x, (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (fun z => ρ z * b.coord i (X z)) x) * φ x ∂μ =
         ∑ i : Fin (Module.finrank ℝ E),
-          ∫ x, DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          ∫ x, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) x * φ x ∂μ := by
     rw [show (fun x => (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (fun z => ρ z * b.coord i (X z)) x) * φ x) =
         (fun x => ∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) x * φ x) by
       funext x
       rw [Finset.sum_mul]]
@@ -250,22 +250,22 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
     intro i _
     have hleft_ae :
         (fun y => lineDeriv ℝ (q i) y (b i) * φ y) =ᵐ[μ]
-          (fun y => DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          (fun y => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y) := by
       refine Filter.Eventually.of_forall (fun y => ?_)
       by_cases hy : y ∈ K
       · have hline : lineDeriv ℝ (q i) y (b i) =
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
               (fun z => ρ z * b.coord i (X z)) y := by
           rw [(hq_near i hy).lineDeriv_eq, (hρXi_diff i (hφs hy)).lineDeriv_eq_fderiv]
           rfl
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         rw [hline]
       · have hφ0 : φ y = 0 := image_eq_zero_of_notMem_tsupport hy
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         simp [hφ0]
     have hq_deriv_cont : Continuous (fun y => lineDeriv ℝ (q i) y (b i)) := by
@@ -289,7 +289,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
     exact hint.congr hleft_ae
   rw [hsum_left]
   rw [show (∑ i : Fin (Module.finrank ℝ E),
-      ∫ x, DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+      ∫ x, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
         (fun z => ρ z * b.coord i (X z)) x * φ x ∂μ) =
       ∑ i : Fin (Module.finrank ℝ E),
         -∫ x, (ρ x * b.coord i (X x)) * lineDeriv ℝ φ x (b i) ∂μ by
@@ -309,10 +309,10 @@ theorem integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ U) {X : E → E}
     (hX : ContDiffOn ℝ 1 X U) :
     Integrable (fun x => ∑ i : Fin (Module.finrank ℝ E),
-      (ρ x * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i (X x)) *
-        lineDeriv ℝ φ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) μ := by
+      (ρ x * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i (X x)) *
+        lineDeriv ℝ φ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) μ := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let K : Set E := tsupport φ
   have hK : IsCompact K := hφc
   obtain ⟨χ, hχ_smooth, hχ_compact, hχ_one, hχ_support, hχ_range⟩ :=
@@ -357,7 +357,7 @@ theorem integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
       (hproj i).contDiffAt.comp y hX_at
     exact (hρ_at.mul hcoord_at).differentiableAt (by norm_num)
   have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      (∫ y, DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+      (∫ y, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (fun z => ρ z * b.coord i (X z)) y * φ y ∂μ =
         -∫ y, (ρ y * b.coord i (X y)) * lineDeriv ℝ φ y (b i) ∂μ) ∧
       Integrable (fun y => (ρ y * b.coord i (X y)) * lineDeriv ℝ φ y (b i)) μ := by
@@ -365,22 +365,22 @@ theorem integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
     obtain ⟨D, hq_lip_i⟩ := hq_lip i
     have hleft_ae :
         (fun y => lineDeriv ℝ (q i) y (b i) * φ y) =ᵐ[μ]
-          (fun y => DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          (fun y => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y) := by
       refine Filter.Eventually.of_forall (fun y => ?_)
       by_cases hy : y ∈ K
       · have hline : lineDeriv ℝ (q i) y (b i) =
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
               (fun z => ρ z * b.coord i (X z)) y := by
           rw [(hq_near i hy).lineDeriv_eq, (hρXi_diff i (hφs hy)).lineDeriv_eq_fderiv]
           rfl
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         rw [hline]
       · have hφ0 : φ y = 0 := image_eq_zero_of_notMem_tsupport hy
         change lineDeriv ℝ (q i) y (b i) * φ y =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
             (fun z => ρ z * b.coord i (X z)) y * φ y
         simp [hφ0]
     have hright_ae :
@@ -430,8 +430,8 @@ theorem integral_sum_partialDeriv_mul_eq_neg_integral_density_mul_lineDeriv
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ U) {X : E → E}
     (hX : ContDiffOn ℝ 1 X U) :
     ∫ x in U, (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i
-          (fun y => ρ y * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i (X y)) x) *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
+          (fun y => ρ y * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i (X y)) x) *
         φ x ∂μ =
       -∫ x in U, ρ x * lineDeriv ℝ φ x (X x) ∂μ := by
   classical
@@ -444,8 +444,8 @@ theorem integral_sum_partialDeriv_mul_eq_neg_integral_density_mul_lineDeriv
   have hleft :
       ∫ x in U, ρ x * (divergenceDensity ρ X x * φ x) ∂μ =
         ∫ x in U, (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv i
-            (fun y => ρ y * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i (X y)) x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
+            (fun y => ρ y * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i (X y)) x) *
           φ x ∂μ := by
     apply MeasureTheory.setIntegral_congr_fun hU.measurableSet
     intro x hx

@@ -26,8 +26,8 @@ private theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y 
       ∫⁻ t in s, ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) := by
   exact ENNReal.ofReal_sqrt_add_mul_sq_le_lintegral volume hX hY hκ hB hXA hYB
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem HyperbolicCusp.pathELength_lower_bound (Hc : HyperbolicCusp) {c : ℝ → CuspHalfSpace}
     (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc 0 1)) {z₀ a : ℝ}
     (hslab : ∀ r ∈ Icc (0 : ℝ) 1, |(c r).2.val 0 - z₀| ≤ a) :

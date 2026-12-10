@@ -8,7 +8,7 @@ public section
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
@@ -44,7 +44,7 @@ variable [FiniteDimensional ℝ F] [IsManifold J ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric J M) (ε : ℝ) (U : Set C.domain) : Prop :=
   ∀ x ∈ U, ∀ k : ℕ, k ≤ 2 →
     metricDerivNorm k
-      (Diffeomorph.pullbackMetricCross (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart)
       ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).restrictOpen C.domain)
       ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).restrictOpen C.domain) x ≤ ε
 

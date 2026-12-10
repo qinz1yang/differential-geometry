@@ -11,9 +11,9 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 noncomputable section
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -50,4 +50,4 @@ theorem exists_fundamental_domain_volume_eq (g : SmoothRiemannianMetric I M) :
     (liftedMetric (I := I) g) g proj proj_localDiffeo honto hmetric proj_eq_iff_smul
     (fun a ha x hx => ha ((deckAct_eq_self_iff x).mp hx))
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

@@ -11,7 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff ENNReal

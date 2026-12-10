@@ -25,7 +25,7 @@ private theorem correction_one_re (f : ℂ → ℝ) (z w : ℂ) :
       fderiv ℝ f z 1 * w.re + fderiv ℝ f z Complex.I * w.im := by
   simp only [conformalEuclideanCorrection, Complex.add_re, Complex.sub_re,
     Complex.smul_re, smul_eq_mul, inner_complex, Complex.one_re,
-    Complex.one_im, DifferentialGeometry.Analysis.gradient_complex_re, Analysis.Sobolev.Euclidean.clm_complex_apply (fderiv ℝ f z) w]
+    Complex.one_im, DifferentialGeometry.Analysis.gradient_complex_re, Analysis.Elliptic.Euclidean.clm_complex_apply (fderiv ℝ f z) w]
   ring
 
 private theorem correction_I_re (f : ℂ → ℝ) (z w : ℂ) :

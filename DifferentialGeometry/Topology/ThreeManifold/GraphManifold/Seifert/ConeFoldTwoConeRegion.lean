@@ -18,9 +18,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -35,7 +35,7 @@ variable (hθ : 0 < σ.θ₂) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.c
 
 include hθ h₁ h₂ in
 theorem vertexTwo_im_lt_foldH : σ.vertexTwo.im < σ.foldH := by
-  have hw := (ConeLayout.window_before_wallTwo σ hθ h₁ h₂).1
+  have hw := (Seifert.window_before_wallTwo σ hθ h₁ h₂).1
   have hv := σ.vertexTwo_im_pos hθ
   have hH := σ.foldH_pos
   have hK := σ.constK_pos
@@ -437,7 +437,7 @@ theorem coneRegion_wall_one {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
   have hr0 : 0 ≤ r := div_nonneg (by linarith) (by linarith)
   have hwall : σ.wallOne z = 0 := by rw [wallOne, hdisc, ofReal_im]
   have hangle : discAngle (σ.discOne z) = 0 := by
-    rw [hdisc]; simp [discAngle, halfArg_zero]
+    rw [hdisc]; simp [discAngle, Analysis.Complex.halfArg_zero]
   by_cases ha : σ.etaOne z < σ.foldA₁
   · simp only [coneRegion, ha, ↓reduceIte]
     rw [apexBefore, hdisc, conj_ofReal]
@@ -451,7 +451,7 @@ theorem coneRegion_wall_one {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleConeC, angleConeBlendC, coneLambda, hangle,
         timeCutoff_eq_zero_of_le hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
-        σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
+        σ.bridgeOne_im_of_wallOne hwall, Analysis.Complex.negHalfArg_zero]
       ring
     rw [cornerConeC, hΘ, Complex.exp_pi_mul_I]
     simp only [mul_neg, mul_one, add_re, neg_re, ofReal_re]
@@ -503,7 +503,7 @@ theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = 0 := by
       rw [angleConeC, angleConeBlendC, coneLambda, hφθ,
         timeCutoff_eq_one_of_le hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoConeC,
-        σ.bridgeTwoC_im_of_wallTwo hw2, halfArg_zero]
+        σ.bridgeTwoC_im_of_wallTwo hw2, Analysis.Complex.halfArg_zero]
       have : Real.pi - (p : ℝ) * σ.θ₁ = 0 := by rw [mul_comm, hpθ]; ring
       rw [this]
       ring
@@ -514,6 +514,6 @@ theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real
 
 end Region
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

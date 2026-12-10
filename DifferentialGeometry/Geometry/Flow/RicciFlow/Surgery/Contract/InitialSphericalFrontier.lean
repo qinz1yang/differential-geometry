@@ -9,7 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,7 +36,7 @@ theorem hasInitialSphericalFrontier_iff_exists_terminalCorePresentationInput :
     exact ⟨τ, hτ, ε, P.lambda, hε, hεone, P.one_le_lambda,
       fun D hD => P.presentation D hD⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -43,7 +44,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -115,6 +117,6 @@ theorem exists_terminalCorePresentationInput_iff_eventually :
   · rintro ⟨T, ε, hT, hε, hε1, h⟩
     exact ⟨T, ε, hT, hε, hε1, h T le_rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end

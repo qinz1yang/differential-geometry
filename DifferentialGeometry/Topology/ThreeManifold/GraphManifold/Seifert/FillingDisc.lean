@@ -130,7 +130,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def seamRadius (p : ℕ) (s : ℝ) : ℝ := 3 * (1 + s / 2) ^ ((p : ℝ)⁻¹)
 
@@ -254,7 +254,7 @@ theorem isCompact_discSet : IsCompact discSet.{u} := by
   rw [discSet_eq_preimage]
   exact Homeomorph.ulift.isCompact_preimage.mpr (isCompact_closedBall 0 3)
 
-def discSurface : CompactSurface.{u} where
+def discSurface : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .withBoundary
   Carrier := discSet.{u}
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) discSet.{u})
@@ -608,4 +608,4 @@ theorem solidSet_boundary_eq (p : ℕ) [NeZero p] :
     rw [norm_smul, Circle.norm_coe, mul_one]
     norm_num
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

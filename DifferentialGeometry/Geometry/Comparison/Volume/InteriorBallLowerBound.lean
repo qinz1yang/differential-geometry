@@ -14,10 +14,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,7 +37,7 @@ theorem riemannianBallOf_volume_lower_of_nearby_center
         8 ^ Module.finrank ℝ E * r ^ Module.finrank ℝ E) ≤
       riemannianVolumeMeasure I M g (riemannianBallOf g q r) := by
   let _ : T2Space (TangentBundle I M) :=
-    DifferentialGeometry.FiberBundle.t2Space_totalSpace (F := E) (E := TangentSpace I)
+    DifferentialGeometry.Topology.FiberBundle.t2Space_totalSpace (F := E) (E := TangentSpace I)
   let n : ℕ := Module.finrank ℝ E
   let d : ℝ := ((n - 1 : ℕ) : ℝ)
   let c₀ : ℝ := Real.exp (-d) / 8 ^ n
@@ -50,7 +50,7 @@ theorem riemannianBallOf_volume_lower_of_nearby_center
     intro x hx v
     simpa only [inv_pow, mul_neg] using
       ricci_lower_of_sectionalBoundedBelowAt g x (hsec x hx) v
-  have hfirst := riemannianBallOf_volume_ratio_ge_of_ricci_lower g hcomplete p
+  have hfirst := Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g hcomplete p
     (q := s⁻¹) (inv_nonneg.mpr hs.le) (by positivity : 0 < s / 4)
     (by linarith : s / 4 ≤ s) hRic
   have he₀ : s⁻¹ * d * s = d := by field_simp [hs.ne']
@@ -78,7 +78,7 @@ theorem riemannianBallOf_volume_lower_of_nearby_center
     have hdist := (riemannianEDistOf_triangle g p q x).trans_lt (ENNReal.add_lt_add hq hx)
     rw [← ENNReal.ofReal_add (by positivity : 0 ≤ s / 4) (by positivity)] at hdist
     exact hdist.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
-  have hsecond := riemannianBallOf_volume_ratio_ge_of_ricci_lower g hcomplete q
+  have hsecond := Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g hcomplete q
     (q := s⁻¹) (inv_nonneg.mpr hs.le) hr hrs
     (fun x hx v => hRic x (houter hx) v)
   have he₁ : s⁻¹ * d * (s / 2) = d / 2 := by field_simp [hs.ne']
@@ -114,17 +114,17 @@ theorem riemannianBallOf_volume_lower_of_nearby_center
   rw [hcoef] at hresult
   exact hresult
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E E' H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -136,8 +136,8 @@ variable {E E' H H' M N : Type*}
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_inward_point_with_ball_buffer
     (h : SmoothRiemannianMetric I M) (hh : RiemannianMetricComplete h)
     (g : SmoothRiemannianMetric J N) (F : M → N) (o x : M)
@@ -227,7 +227,7 @@ theorem exists_inward_point_with_ball_buffer
       ← ENNReal.ofReal_mul hL] using hlength
   exact ⟨γ (d - η), hradial (d - η) ha, henddist, hbuffer, himage⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

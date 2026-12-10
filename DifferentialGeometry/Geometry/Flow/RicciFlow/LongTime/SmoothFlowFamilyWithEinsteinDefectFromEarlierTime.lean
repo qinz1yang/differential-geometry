@@ -11,16 +11,15 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem exists_fs_of_global_lift_strong (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ)
     (t : ℝ) (ht0 : 0 < t) (f : H.Carrier → (postStage F.observation t).Carrier)
@@ -118,7 +117,7 @@ theorem exists_fs_of_global_lift_strong (H : FiniteVolumeHyperbolicModel.{u}) (R
   · intro r hr hrs p hp
     exact liftMap_heq (F := F) n first last ordered r (stages r hr).1 (stages r hr).2 (φ p)
 
-theorem exists_smooth_flow_family_from_earlier_time {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem exists_smooth_flow_family_from_earlier_time {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hWA :
   ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ), 0 < R → 0 < ε →
         ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -257,16 +256,15 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hWA :
       ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε η₀ : ℝ), 0 < R → 0 < ε → 0 < η₀ →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -303,7 +301,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ∀ V : TangentSpace ThreeModel
+                ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                       (φ p)),
@@ -357,7 +355,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ∀ V : TangentSpace ThreeModel
+                ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                       (φ p)),

@@ -18,7 +18,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem le_monotone_quantity_of_eventually_le (n : ℕ) {α ω R Λ : ℝ} {m F : ℝ → ℝ}
     (hα : 0 < α) (hω : 0 < ω)
@@ -221,7 +221,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem integrableOn_tilt_of_eq_map {n ℓ : ℕ} {U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))}
     {V : Varifold n U} {Pv : EuclideanSpace ℝ (Fin (n + ℓ)) → Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ)))}

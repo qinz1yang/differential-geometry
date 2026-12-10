@@ -19,7 +19,7 @@ open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Turn
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -178,7 +178,7 @@ end ProductFibredPiece
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 def fibreClass (p : B.presentation.components.piece (B.piece none)) :
     FundamentalGroup W.Carrier (B.productToCarrier p) :=
@@ -336,7 +336,7 @@ theorem indecomposableNoncyclic_of_commute (hB : B.IsGoodBlock) (hp : d.ports �
     DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ (B.injective_freePort hB r (1, 1))
       (indecomposableNoncyclic_torus _).2
   have hq' : IndecomposableNoncyclic (FundamentalGroup W.Carrier (B.productToCarrier q)) :=
-    ⟨DifferentialGeometry.GroupTheory.freelyIndecomposable_of_center_nontrivial _ _ hz hq, hnc⟩
+    ⟨DifferentialGeometry.Topology.Algebra.Group.FreeProduct.freelyIndecomposable_of_center_nontrivial _ _ hz hq, hnc⟩
   have := B.connectedSpace
   have := Manifold.locallyPathConnectedSpace_of_modelWithCorners (M := W.Carrier) W.model
   have : PathConnectedSpace W.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
@@ -344,4 +344,4 @@ theorem indecomposableNoncyclic_of_commute (hB : B.IsGoodBlock) (hp : d.ports �
 
 end SeifertBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

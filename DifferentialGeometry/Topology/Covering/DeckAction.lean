@@ -11,11 +11,11 @@ open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {X : Type*} [TopologicalSpace X] [Inhabited X]
 
@@ -147,7 +147,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
@@ -195,8 +195,8 @@ noncomputable def deckDiffeo
 
 end Smooth
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover

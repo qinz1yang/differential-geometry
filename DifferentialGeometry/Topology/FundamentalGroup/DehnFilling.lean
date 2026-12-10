@@ -14,7 +14,6 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -24,7 +23,6 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace DifferentialGeometry.Geometry.Torus
 
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 end DifferentialGeometry.Geometry.Torus
@@ -32,7 +30,6 @@ end DifferentialGeometry.Geometry.Torus
 namespace DifferentialGeometry.Geometry.Torus
 
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 end DifferentialGeometry.Geometry.Torus
@@ -44,7 +41,6 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace DifferentialGeometry.Geometry.Torus
 
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 end DifferentialGeometry.Geometry.Torus
@@ -64,7 +60,6 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace DifferentialGeometry.Geometry
 
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 end DifferentialGeometry.Geometry

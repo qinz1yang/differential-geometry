@@ -22,19 +22,19 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -55,7 +55,7 @@ theorem exists_shared_edge_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : 
       ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
         dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p))
     (hκ : 0 ≤ κ) (hκΔ : ∀ p ∈ P, κ * (Δ * ρ p) ≤ 1 / 100)
-    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1) (hμ : 0 < μ) (hμ1 : μ < 1 / 100)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20) :
     ∃ F : M → ℝ, ∃ O : Set M, IsOpen O ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O ∧ (∀ x, 0 ≤ F x) ∧
@@ -78,7 +78,7 @@ theorem exists_shared_edge_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : 
     ((isOpen_lt continuous_const (continuous_infDist_pt A)).inter
       (isOpen_lt (continuous_infDist_pt A) continuous_const))
   have hC : IsCompact C := P.isCompact_biUnion fun p _ =>
-    (soul_isCompact_closedBall (I := I) g hEnorm p _).inter_right
+    (Exponential.soul_isCompact_closedBall (I := I) g hEnorm p _).inter_right
       ((isClosed_le continuous_const (continuous_infDist_pt A)).inter
         (isClosed_le (continuous_infDist_pt A) continuous_const))
   have hCpU (p : M) (hp : p ∈ P) : Cp p ⊆ U := fun x hx =>
@@ -144,7 +144,7 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
       ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
         dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p))
     (hκ : 0 ≤ κ) (hκΔ : ∀ p ∈ P, κ * (Δ * ρ p) ≤ 1 / 100)
-    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ < 1 / 100)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20)
     {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)
@@ -220,7 +220,7 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
       (hFO.contMDiffAt (hO.mem_nhds (hCO hx))).mdifferentiableAt (by simp)
     have hρx : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x :=
       (hρs.contMDiffAt (x := x)).mdifferentiableAt (by simp)
-    refine ⟨fun w => mvfderiv_div_apply hFx hρx (hρpos x).ne' w, ?_⟩
+    refine ⟨fun w => Operator.Gradient.mvfderiv_div_apply hFx hρx (hρpos x).ne' w, ?_⟩
     have hηx := hFx.div hρx (hρpos x).ne'
     have hhat : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ρ y / r) x :=
       ((hρs.div_const r).contMDiffAt (x := x)).mdifferentiableAt (by simp)
@@ -263,4 +263,4 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
     exact (mul_left_cancel₀ hr.ne' hy)
 
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

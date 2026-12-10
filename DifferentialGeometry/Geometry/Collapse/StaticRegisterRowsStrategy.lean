@@ -17,8 +17,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,8 +26,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem choose₂_spec {P : ℝ → ℝ → Prop} (h : ∃ a b, P a b) :
     P (Classical.choose h) (Classical.choose (Classical.choose_spec h)) :=
@@ -254,8 +254,7 @@ section
 
 open Set Function Metric Filter Manifold
 open scoped _root_.ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 def partialRowsScaleStrategy (D : ClosedEarlyData) : ClosedCollapseThresholds D :=
   { partialRowsStrategy D with

@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 open GraphCoveringTheory.Kurosh
 
 theorem kurosh_equiv_vertex (ι : Type v) (G : ι → Type u) [∀ i, Group (G i)]
@@ -112,4 +112,4 @@ theorem finite_subgroup_order_bound_of_finite_factors {ι : Type v}
   · obtain ⟨f, hf, _⟩ := embedding_of_le_conjugate_factor G H i g h
     exact (Nat.card_le_card_of_injective f hf).trans (hcard i)
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.FlatTorus

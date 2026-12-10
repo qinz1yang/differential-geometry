@@ -381,7 +381,7 @@ theorem absolutelyContinuousOnInterval_comp_contMDiff
       (hmaps : MapsTo (f ∘ gamma) (uIcc c d) (chartAt H' q).source) :
       AbsolutelyContinuousOnInterval ((extChartAt J q) ∘ f ∘ gamma) c d := by
     obtain ⟨t, ht0, htmono, ⟨m, hm⟩, hcharts⟩ :=
-      DifferentialGeometry.Geometry.exists_chart_subdivision (H := H) hcd
+      DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_subdivision (H := H) hcd
         (hgamma.1.mono (Icc_subset_uIcc.trans hsub))
     have hsegment (n : ℕ) : AbsolutelyContinuousOnInterval
         ((extChartAt J q) ∘ f ∘ gamma) (t n).val (t (n + 1)).val := by

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
+open DifferentialGeometry.Analysis.Schauder
+
 public section
 
 section
@@ -16,7 +18,7 @@ section
 noncomputable section
 open Set Filter
 open scoped Topology NNReal
-namespace DifferentialGeometry.Analysis.Schauder
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 private theorem derivative_uniform_cauchy
     {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -124,7 +126,7 @@ theorem tendstoUniformly_fderiv_of_holder
     TendstoUniformly (fun i => fderiv ℝ (f i)) (fderiv ℝ u) l :=
   (differentiable_holder_of_tendstoUniformly hα hf hD hu).2.2
 
-end DifferentialGeometry.Analysis.Schauder
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 end
 end
 
@@ -190,9 +192,9 @@ theorem exists_holder_fderiv_of_bounded_weak_laplacian
     tendsto_one_div_add_atTop_nhds_zero_nat
   have hun : TendstoUniformly v u atTop :=
     ContDiffBump.tendstoUniformly_normed_convolution hr (hcu.uniformContinuous_of_continuous hu)
-  have hd := differentiable_of_tendstoUniformly_of_holder_fderiv hα
+  have hd := Elliptic.Euclidean.differentiable_of_tendstoUniformly_of_holder_fderiv hα
     (fun n => (hv2 n).differentiable (by norm_num)) hvhold hun
-  have hh := holder_fderiv_of_tendstoUniformly hα
+  have hh := Elliptic.Euclidean.holder_fderiv_of_tendstoUniformly hα
     (fun n => (hv2 n).differentiable (by norm_num)) hvhold hun
   refine ⟨C, ?_, hh⟩
   exact contDiff_one_iff_fderiv.mpr ⟨hd, hh.continuous hα⟩
@@ -276,7 +278,7 @@ private theorem eq_heatSup_sub_heatDuhamel_of_weak_laplacian [Nontrivial V]
     apply BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mpr
     simpa only [hge] using ContDiffBump.tendstoUniformly_normed_convolution hr hg
   have hid (n : ℕ) : un n x = heatSup t (un n) x - heatDuhamel t (fun _ => gn n) x :=
-    eq_heatSup_sub_heatDuhamel_of_laplacian_eq (un n) (gn n) (hv2 n) (hcs n) (fun _ => rfl) ht x
+    Elliptic.Euclidean.eq_heatSup_sub_heatDuhamel_of_laplacian_eq (un n) (gn n) (hv2 n) (hcs n) (fun _ => rfl) ht x
   apply tendsto_nhds_unique
     ((BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp hun).tendsto_at x)
   have htend := ((heatSup_lipschitzWith ht x).continuous.tendsto u |>.comp hun).sub

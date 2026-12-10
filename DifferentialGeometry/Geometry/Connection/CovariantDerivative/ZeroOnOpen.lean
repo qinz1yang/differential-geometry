@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Set Filter DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open Bundle Set Filter DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
@@ -36,7 +36,7 @@ theorem metricCovariantDerivative_eq_zero_of_eq_zero_on_open
       exact hU.mem_nhds hp
     filter_upwards [hu] with y hy
     ext slots
-    rw [tensor0SModelInChart_apply, hT _ hy]
+    rw [FixedChart.tensor0SModelInChart_apply, hT _ hy]
     rfl
   have hd : fderivWithin ℝ (tensor0SModelInChart (I := I) s p T)
       (range I) (extChartAt I p p) = 0 := by
@@ -45,15 +45,15 @@ theorem metricCovariantDerivative_eq_zero_of_eq_zero_on_open
     rfl
   have h0 : tensor0SModelAt (I := I) s p p (T p) = 0 := by
     ext slots
-    rw [tensor0SModelAt_apply, hT p hp]
+    rw [FixedChart.tensor0SModelAt_apply, hT p hp]
     rfl
-  have hz : ∀ Γ, totalCovDerivTensor0SModelAt (𝕜 := ℝ) (E := E) s 0 Γ 0 = 0 := by
+  have hz : ∀ Γ, Iterated.totalCovDerivTensor0SModelAt (𝕜 := ℝ) (E := E) s 0 Γ 0 = 0 := by
     intro Γ
     ext slots
     have hslot : slots = Fin.cons (slots 0) (fun j => slots j.succ) := by
       exact (Fin.cons_self_tail slots).symm
-    rw [hslot, totalCovDeriv_tensor0SModelAt_apply_cons]
-    simp only [covariantDerivTensor0SModelAt, zero_apply, lieDerivCorrection, substituteArg,
+    rw [hslot, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons]
+    simp only [covariantDerivTensor0SModelAt, zero_apply, LieDerivative.lieDerivCorrection, LieDerivative.substituteArg,
       zero_sub, neg_apply, sum_apply, ContinuousMultilinearMap.compContinuousLinearMap_apply,
       Finset.sum_const_zero, neg_zero]
   unfold metricCovariantDerivative

@@ -14,7 +14,7 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open scoped _root_.Manifold RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -24,7 +24,7 @@ theorem metricScalarAt_roundMetric_eq (hn : 0 < n) (x : Metric.sphere (0 : E) 1)
     metricScalarAt (roundMetric (E := E) (n := n)) x = (n : ℝ) * ((n : ℝ) - 1) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; exact Nat.pos_iff_ne_zero.mp hn⟩
-  have h := DifferentialGeometry.Geometry.Riemannian.metricScalarAt_of_constant_sectional
+  have h := DifferentialGeometry.Geometry.Curvature.metricScalarAt_of_constant_sectional
     (I := 𝓡 n) (M := Metric.sphere (0 : E) 1) (roundMetric (E := E) (n := n)) x 1
     (fun u v => by
       simpa only [one_mul, pow_two] using roundMetric_sec_value (E := E) (n := n) x u v)
@@ -68,7 +68,7 @@ theorem ricciTensor_normalizedRoundSphere_eq (hn : 2 ≤ n) (x : Metric.sphere (
   have hc : 0 < (n : ℝ) * ((n : ℝ) - 1) := by
     have h1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 1 < n)
     nlinarith
-  rw [ricciTensor_scaledRoundSphere _ hc x v w]
+  rw [DifferentialGeometry.Geometry.Metric.Sphere.Round.ricciTensor_scaledRoundSphere _ hc x v w]
   have hne : (n : ℝ) ≠ 0 := by
     have : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
     exact ne_of_gt this

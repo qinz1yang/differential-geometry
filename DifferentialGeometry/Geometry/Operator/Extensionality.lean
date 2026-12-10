@@ -11,13 +11,13 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,8 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ 
 theorem operatorFieldApply_ext {a b : ℕ} {g : SmoothRiemannianMetric I M}
     {C D : SmoothCcTensor g a b}
     (h : ∀ W : SmoothCcTensor g 0 a,
-      operatorFieldApply (I := I) (M := M) g a b C W =
-        operatorFieldApply (I := I) (M := M) g a b D W) :
+      Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g a b C W =
+        Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g a b D W) :
     C = D := by
   classical
   refine SmoothCcTensor.ext ?_
@@ -44,8 +44,8 @@ theorem operatorFieldApply_ext {a b : ℕ} {g : SmoothRiemannianMetric I M}
   let W : SmoothCcTensor g 0 a :=
     { toSection := σW
       hasCompactSupport := HasCompactSupport.of_compactSpace _ }
-  have happ : (operatorFieldApply (I := I) (M := M) g a b C W).toSection x =
-      (operatorFieldApply (I := I) (M := M) g a b D W).toSection x := by
+  have happ : (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g a b C W).toSection x =
+      (Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g a b D W).toSection x := by
     rw [h W]
   have happ' :
       (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from C.toSection x)
@@ -74,10 +74,10 @@ theorem operatorFieldApply_ext {a b : ℕ} {g : SmoothRiemannianMetric I M}
 
 end DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -88,9 +88,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ 
 theorem ext_of_operatorFieldApply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {C D : SmoothCcTensor g r s}
     (h : ∀ W : SmoothCcTensor g 0 r,
-      operatorFieldApply (I := I) (M := M) g r s C W =
-        operatorFieldApply (I := I) (M := M) g r s D W) :
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g r s C W =
+        DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g r s D W) :
     C = D :=
   DifferentialGeometry.Geometry.Operator.operatorFieldApply_ext (g := g) h
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor

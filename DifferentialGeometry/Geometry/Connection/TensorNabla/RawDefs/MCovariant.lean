@@ -5,14 +5,14 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0
 
 public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -32,10 +32,10 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 theorem modelAt_mcovariantDeriv {r s : ℕ}
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s)
     (u : Set M) (x₀ : M) :
-    tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    FixedChart.tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s x₀ x₀
         (mcovariantDerivTensorRSWithin (𝕜 := 𝕜) (E := E) (H := H)
           (I := I) (M := M) (n := n) r s X ΓX T u x₀) =
@@ -44,20 +44,20 @@ theorem modelAt_mcovariantDeriv {r s : ℕ}
           (VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm
             X (Set.range I) z))
         ΓX
-        (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+        (FixedChart.tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
           (M := M) r s x₀ (fun x => T x))
         ((extChartAt I x₀).symm ⁻¹' u ∩ Set.range I)
         (extChartAt I x₀ x₀) := by
   unfold mcovariantDerivTensorRSWithin
   have hsymm : (letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
       ∀ T : TensorRSModel r s 𝕜 E,
-      tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      FixedChart.tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s x₀ x₀
         ((trivializationAt (TensorRSModel r s 𝕜 E)
           (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T) := by
     let inst := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
     intro T
-    unfold tensorRSModelAt
+    unfold FixedChart.tensorRSModelAt
     exact congrArg Prod.snd
       ((trivializationAt (TensorRSModel r s 𝕜 E)
         (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
@@ -72,7 +72,7 @@ omit [CompleteSpace 𝕜] in
 theorem mcovariantDeriv_tensor0SWithin_apply_slots {s : ℕ}
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (u : Set M) (x₀ : M) (slots : Fin s → E) :
     (tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -96,7 +96,7 @@ theorem mcovariantDeriv_tensor0SWithin_apply_slots {s : ℕ}
             (Function.update slots a (ΓX (extChartAt I x₀ x₀) (slots a))) := by
   unfold mcovariantDerivTensor0SWithin
   rw [tensor0SModelAt_trivializationAt_symm]
-  rw [covariantDeriv_tensor0SModelWithin_apply_slots]
+  rw [TensorNabla.Model.covariantDeriv_tensor0SModelWithin_apply_slots]
   simp only [tensor0SModelInChart]
   rw [extChartAt_to_inv]
   rfl
@@ -111,5 +111,5 @@ end SmoothVectorFieldRSNabla
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs

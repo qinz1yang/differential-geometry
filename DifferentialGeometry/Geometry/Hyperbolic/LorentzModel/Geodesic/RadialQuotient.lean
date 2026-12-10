@@ -10,16 +10,16 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction (poMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) Γ
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
@@ -126,17 +126,17 @@ section Smooth
 variable (hΓ : IsDiscrete (SetLike.coe Γ)) [IsCancelSMul Γ (HUpper (m + 1))]
 
 local instance : ContinuousConstSMul Γ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 local instance : ContMDiffConstSMul I ∞ Γ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 theorem contMDiff_quotientAxisRadialFlow :
     letI : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-      OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+      Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
     ContMDiff ((I).prod 𝓘(ℝ, ℝ)) I ∞
       (fun z : Q × ℝ => quotientAxisRadialFlow m Γ ξ η hne hpair z.2 z.1) := by
-  let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+  let _ := Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
   have hqp := Topology.Manifold.isLocalDiffeomorph_prod_real q hq
@@ -151,10 +151,10 @@ theorem contMDiff_quotientAxisRadialFlow :
 
 theorem contMDiffOn_quotientAxisDistance :
     letI : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-      OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+      Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (quotientAxisDistance m Γ ξ η hne hpair)
       {z : Q | quotientAxisDistance m Γ ξ η hne hpair z ≠ 0} := by
-  let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+  let _ := Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
   have hcont : Continuous (quotientAxisDistance m Γ ξ η hne hpair) :=
@@ -195,4 +195,4 @@ theorem contMDiffOn_quotientAxisDistance :
 
 end Smooth
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

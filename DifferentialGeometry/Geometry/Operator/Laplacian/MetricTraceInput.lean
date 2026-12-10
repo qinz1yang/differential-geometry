@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

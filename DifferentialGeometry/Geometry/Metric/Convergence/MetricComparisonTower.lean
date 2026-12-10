@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.Manifold
 
@@ -41,15 +41,15 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U U' : Set N} {times : Set ℝ}
+def _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : N → M} {U U' : Set N} {times : Set ℝ}
     {order order' : ℕ} {eps eps' : ℝ}
-    (C : MetricComparisonOn h g F U times order eps)
+    (C : Neck.MetricComparisonOn h g F U times order eps)
     (hU : U' ⊆ U) (horder : order' ≤ order) (heps : eps ≤ eps') :
-    MetricComparisonOn h g F U' times order' eps' where
+    Neck.MetricComparisonOn h g F U' times order' eps' where
   pullback := C.pullback
   pullback_eq s y hy := C.pullback_eq s y (hU hy)
   jet := C.jet
@@ -73,19 +73,19 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-structure MetricTransportedErrorTower {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
-    {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)
+structure MetricTransportedErrorTower {k : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
+    {order' : ℕ} {eps : ℝ} (c : Neck.MetricComparisonOn k g F V times' order' eps)
     (h : ℝ → SmoothRiemannianMetric J N) (G : N → P)
     (U : Set N) (times : Set ℝ) (order : ℕ) (K : ℝ) where
   tower : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
   zero_eq : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
+    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q))
   succ_eq : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
     tower (b + 1) s y v = derivWithin (fun a => tower b a y v) times s
   differentiableWithinAt : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s →
@@ -109,71 +109,71 @@ theorem quadratic_comparison_of_error_norm
     rcases eq_or_ne v 0 with hv | hv
     · rw [hv]; simp
     · exact (g.pos x v hv).le
-  have habs := abs_apply_le_sqrt_normSq_mul_prod g x 2 (A x) (fun _ => v)
+  have habs := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod g x 2 (A x) (fun _ => v)
   have hproduct : (∏ _j : Fin 2, Real.sqrt (g.inner x v v)) = g.inner x v v := by
     simp only [Fin.prod_univ_two, Real.mul_self_sqrt hnonneg]
   rw [hproduct, hzero (fun _ => v)] at habs
-  have hn : Real.sqrt (normSq0S (I := J) g x 2 (A x)) ≤ eps := hbound
+  have hn : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) g x 2 (A x)) ≤ eps := hbound
   have hh := abs_le.mp (habs.trans (mul_le_mul_of_nonneg_right hn hnonneg))
   constructor <;> nlinarith [hh.1, hh.2]
 
 omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.hasDerivWithinAt_jet
-    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.hasDerivWithinAt_jet
+    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (c : MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
+    (c : Neck.MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
     (hs : s ∈ times) (hx : x ∈ U)
     (hdiff : ∀ v : Fin 2 → TangentSpace J x,
       DifferentiableWithinAt ℝ (fun a => c.jet b a x v) times s) :
     HasDerivWithinAt (fun a => c.jet b a x) (c.jet (b + 1) s x) times s := by
   let basis := Module.finBasis ℝ (TangentSpace J x)
-  apply Tensor0SBundle.tensor0S_hasDerivWithinAt_of_components basis
+  apply TensorField.Coordinates.tensor0S_hasDerivWithinAt_of_components basis
   intro slots
   change HasDerivWithinAt (fun a => c.jet b a x (fun j => basis (slots j)))
     (c.jet (b + 1) s x (fun j => basis (slots j))) times s
   rw [c.jet_succ b s hs x hx]
   exact (hdiff (fun j => basis (slots j))).hasDerivWithinAt
 
-def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+def _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
+    {k : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
     {order order' : ℕ} {alpha eps K : ℝ}
-    (c₁ : MetricComparisonOn h k G U times order alpha)
-    (c₂ : MetricComparisonOn k g F V times' order' eps)
+    (c₁ : Neck.MetricComparisonOn h k G U times order alpha)
+    (c₂ : Neck.MetricComparisonOn k g F V times' order' eps)
     (T : MetricTransportedErrorTower c₂ h G U times order K)
     (hGV : ∀ y ∈ U, G y ∈ V)
-    (hG : ∀ y ∈ U, MDifferentiableAt J ThreeSpaceModel G y)
-    (hF : ∀ y ∈ U, MDifferentiableAt ThreeSpaceModel ThreeSpaceModel F (G y))
+    (hG : ∀ y ∈ U, MDifferentiableAt J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y)
+    (hF : ∀ y ∈ U, MDifferentiableAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (G y))
     (hc₁ : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
       ∀ v : Fin 2 → TangentSpace J y,
         DifferentiableWithinAt ℝ (fun a => c₁.jet b a y v) times s) :
-    MetricComparisonOn h g (fun y => F (G y)) U times order (alpha + K * eps) where
+    Neck.MetricComparisonOn h g (fun y => F (G y)) U times order (alpha + K * eps) where
   pullback s := c₁.pullback s + T.tower 0 s
   pullback_eq := by
     intro s y hy v
     have h1 : c₁.pullback s y v =
-        (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
+        (k s).inner (G y) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 0)) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 1)) :=
       c₁.pullback_eq s y hy v
-    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) :=
+    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q)) :=
       T.zero_eq s y hy v
-    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
-        c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) -
-          (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
-      c₂.jet_zero s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
-    have h4 : c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
+    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q)) =
+        c₂.pullback s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q)) -
+          (k s).inner (G y) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 0)) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 1)) :=
+      c₂.jet_zero s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q))
+    have h4 : c₂.pullback s (G y) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q)) =
         (g s).inner (F (G y))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 0)))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 1))) :=
-      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J ThreeSpaceModel G y (v q))
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (G y) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 0)))
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (G y) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v 1))) :=
+      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y (v q))
     have hchain : ∀ z : TangentSpace J y,
-        mfderiv J ThreeSpaceModel (fun r => F (G r)) y z =
-          mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y z) := by
+        mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun r => F (G r)) y z =
+          mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (G y) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel G y z) := by
       intro z
       simpa only [Function.comp_def] using
-        mfderiv_comp_apply (I := J) (I' := ThreeSpaceModel) (I'' := ThreeSpaceModel) y (hF y hy) (hG y hy) z
+        mfderiv_comp_apply (I := J) (I' := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (I'' := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) y (hF y hy) (hG y hy) z
     change c₁.pullback s y v + T.tower 0 s y v =
-      (g s).inner (F (G y)) (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 0))
-        (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 1))
+      (g s).inner (F (G y)) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun r => F (G r)) y (v 0))
+        (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun r => F (G r)) y (v 1))
     rw [h1, h2, h3, h4, hchain (v 0), hchain (v 1)]
     ring
   jet b s := c₁.jet b s + T.tower b s
@@ -214,23 +214,23 @@ end Composition
 section
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
 
 omit [SigmaCompactSpace N] in
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_succ_eq_derivWithin
-    (c : MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
+theorem _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.jet_succ_eq_derivWithin
+    (c : Neck.MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
     (hs : s ∈ times) (hx : x ∈ U) (hunique : UniqueDiffWithinAt ℝ times s)
     (hdiff : ∀ v : Fin 2 → TangentSpace I x,
       DifferentiableWithinAt ℝ (fun a => c.jet b a x v) times s) :
     c.jet (b + 1) s x = derivWithin (fun a => c.jet b a x) times s :=
-  ((DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.hasDerivWithinAt_jet c hs hx hdiff).derivWithin hunique).symm
+  ((DifferentialGeometry.Geometry.Neck.MetricComparisonOn.hasDerivWithinAt_jet c hs hx hdiff).derivWithin hunique).symm
 
 end
 

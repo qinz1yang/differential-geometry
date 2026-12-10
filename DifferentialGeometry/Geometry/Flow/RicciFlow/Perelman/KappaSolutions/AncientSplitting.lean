@@ -26,8 +26,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -37,7 +37,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{w, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{w, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance productExtensionTopology : TopologicalSpace F.M := F.topology
 local instance productExtensionCharted : ChartedSpace H F.M := F.charted
@@ -57,10 +57,10 @@ local instance productExtensionSemilocallySimplyConnected :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem ancient_fixed_universal_cover_product_of_surface_product
-    (F : PointedFlowData.{max u v, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{max u v, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hcurvature : ∀ t : ℝ, t ≤ 0 →
       PointedFlowNonnegativeCurvatureOperator (I := I) F t)
     (hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
@@ -76,11 +76,11 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
       (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ), I⟯
         UniversalCover F.M)
     (hscalar : ∀ t < 0, ∀ y : N, 0 < metricScalarAt (h t) y)
-    (hproduct : ∀ t < 0, Diffeomorph.pullbackMetricCross
+    (hproduct : ∀ t < 0, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi =
         (h t).prod (euclideanMetric (E := ℝ))) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{max u v, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{max u v, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -89,7 +89,7 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Psi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ t : ℝ, t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -130,22 +130,22 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
       𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)⟯ N := PsiM.trans PsiU
   let Psi : ((ULift.{u} N) × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M :=
     (PsiN.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans Phi
-  let U : SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
       (M := (ULift.{u} N) × ℝ) := F.S.universalCover.pullback Psi
-  have hU : IsSolutionOn U ancientTimeInterval :=
+  have hU : IsSolutionOn U DifferentialGeometry.Geometry.Neck.ancientTimeInterval :=
     IsSolutionOn.pullback F.S.universalCover (F.isSolution.universalCover F.S) Psi
   let g : ℝ → SmoothRiemannianMetric (𝓡 2) (ULift.{u} N) :=
     fun t => (U.metric t).sliceFst (0 : ℝ)
   have hUprod (t : ℝ) (ht : t < 0) :
-      U.metric t = (Diffeomorph.pullbackMetricCross (h t) PsiN).prod
+      U.metric t = (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h t) PsiN).prod
         (euclideanMetric (E := ℝ)) := by
-    change Diffeomorph.pullbackMetricCross
+    change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (I := I) (F.S.metric t))
       ((PsiN.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans Phi) = _
-    rw [← Diffeomorph.pullbackMetricCross_trans, hproduct t ht,
-      Diffeomorph.pullbackMetricCross_prodCongr, Diffeomorph.pullbackMetricCross_refl]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hproduct t ht,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prodCongr, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   have hslice (t : ℝ) (ht : t < 0) :
-      g t = Diffeomorph.pullbackMetricCross (h t) PsiN := by
+      g t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h t) PsiN := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     change ((U.metric t).sliceFst (0 : ℝ)).inner y v w = _
@@ -160,7 +160,7 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
   have hUprod0 : U.metric 0 = (g 0).prod (euclideanMetric (E := ℝ)) :=
     hU.smoothMetric.eq_sliceFst_prod_at_terminal_of_lt
       (by intro t ht; exact ht) (euclideanMetric (E := ℝ)) (0 : ℝ) hUprod'
-  have hUall : ∀ t ∈ ancientTimeInterval.carrier,
+  have hUall : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
       U.metric t = (g t).prod (euclideanMetric (E := ℝ)) := by
     intro t ht
     have ht0 : t ≤ 0 := ht
@@ -168,10 +168,10 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
     · exact hUprod' t hlt
     · exact hUprod0
   have hg : IsSolutionOn ({ metric := g } :
-      SolutionFamily (I := 𝓡 2) (M := ULift.{u} N)) ancientTimeInterval :=
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 2) (M := ULift.{u} N)) DifferentialGeometry.Geometry.Neck.ancientTimeInterval :=
     isSolutionOn_sliceFst_of_prod_euclidean U hU hUall
   let xcover : UniversalCover F.M := ⟨F.basepoint, ⟦Path.refl F.basepoint⟧⟩
-  let G : PointedFlowData.{max u v, 0, 0} (I := 𝓡 2) ancientTimeInterval := {
+  let G : PointedFlowData.{max u v, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval := {
     M := ULift.{u} N
     topology := inferInstance
     charted := inferInstance
@@ -185,7 +185,7 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
   have hpositive : ∀ t < 0, ∀ y : G.M, 0 < G.S.scalar t y := by
     intro t ht y
     change 0 < metricScalarAt (g t) y
-    rw [hslice t ht, metricScalar_cross]
+    rw [hslice t ht, DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross]
     exact hscalar t ht (PsiN y)
   have hinner : ∀ t < 0, ∀ (y : G.M) (s : ℝ)
       (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
@@ -196,11 +196,11 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
     intro t ht y s v w a c
     have heq := congrArg
       (fun m => m.inner (y, s) (v, a) (w, c)) (hUprod' t ht)
-    change (Diffeomorph.pullbackMetricCross
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi).inner
         (y, s) (v, a) (w, c) = ((g t).prod (euclideanMetric (E := ℝ))).inner
           (y, s) (v, a) (w, c) at heq
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at heq
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at heq
     have he : (euclideanMetric (E := ℝ)).inner s a c = a * c := by
       change inner ℝ a c = a * c
       rw [RCLike.inner_apply, conj_trivial, mul_comm]
@@ -220,8 +220,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -231,7 +231,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance rankProductTopology : TopologicalSpace F.M := F.topology
 local instance rankProductCharted : ChartedSpace H F.M := F.charted
@@ -253,7 +253,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem ancient_fixed_universal_cover_product_of_rank_one
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hcurvature : ∀ t : ℝ, t ≤ 0 →
       PointedFlowNonnegativeCurvatureOperator (I := I) F t)
     (hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
@@ -264,7 +264,7 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
       ⟨metricRm04At (F.S.metric s) x₀,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (F.S.metric s) x₀⟩) = 1) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -273,7 +273,7 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Psi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ t : ℝ, t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -293,12 +293,12 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
     F.S.universalCover_complete t ⟨hcomplete t ht.le⟩
   have hUb (a b : ℝ) (hab : a < b) (hb : b < 0) :
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc a b, ∀ x : UniversalCover F.M,
-        DifferentialGeometry.Tensor0SBundle.normSq0S (U.metric t) x 4
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (U.metric t) x 4
           (metricRm04At (U.metric t) x) ≤ C := by
     obtain ⟨C, hC, hc⟩ := hbounded a b hab hb.le
     refine ⟨C, hC, ?_⟩
     intro t ht x
-    change DifferentialGeometry.Tensor0SBundle.normSq0S
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
       (UniversalCover.liftedMetric (F.S.metric t)) x 4
       (metricRm04At (UniversalCover.liftedMetric (F.S.metric t)) x) ≤ C
     rw [UniversalCover.normSq0S_metricRm04At_liftedMetric]
@@ -311,7 +311,7 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
   obtain ⟨N, _htop, _hcs, _hman, _ht2, _hσ, h, Phi, _, _, _, _, hprod, hscalar⟩ :=
     exists_positive_surface_product_of_rank_one_of_complete_ancient
       U hU hdim
-      (by simpa only [ancientTimeInterval_regular] using Set.Subset.refl (Set.Iio (0 : ℝ)))
+      (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular] using Set.Subset.refl (Set.Iio (0 : ℝ)))
       hUc hUb hs x₀' hrU
   exact ancient_fixed_universal_cover_product_of_surface_product
     F hdim hconnected hcomplete hcurvature hbounded N h Phi hscalar hprod
@@ -319,7 +319,7 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
 theorem ancient_fixed_universal_cover_product_of_negative_time_null_plane
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hcurvature : ∀ t : ℝ, t ≤ 0 →
       PointedFlowNonnegativeCurvatureOperator (I := I) F t)
     (hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
@@ -333,7 +333,7 @@ theorem ancient_fixed_universal_cover_product_of_negative_time_null_plane
           ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -342,7 +342,7 @@ theorem ancient_fixed_universal_cover_product_of_negative_time_null_plane
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -366,8 +366,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -377,7 +377,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance nullProductTopology : TopologicalSpace F.M := F.topology
 local instance nullProductCharted : ChartedSpace H F.M := F.charted
@@ -398,12 +398,12 @@ local instance nullProductSemilocallySimplyConnected :
 theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_one
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hrank : ∀ t ≤ (0 : ℝ), ∀ x : F.M,
       Module.finrank ℝ (curvatureOperatorImageAt (F.S.metric t) x
         (metricAlgebraicCurvatureTensorAt (F.S.metric t) x)) = 1) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -412,7 +412,7 @@ theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -436,7 +436,7 @@ theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_
   obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, S, Phi, hconn, hsimply, hS, hc, hs, hp⟩ :=
     exists_positive_surface_global_product_on_closed_past_of_curvatureOperatorImage_rank_eq_one
       (show (0 : ℝ) ≤ 0 from le_rfl) U hU hdim hcomp hr
-  let G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval :=
+  let G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval :=
     { M := N
       topology := htop
       charted := hcs
@@ -450,7 +450,7 @@ theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_
   refine ⟨G, hconn, hsimply, fun t ht => (hc t ht).complete, hs, Phi, ?_⟩
   intro t ht y s v w a c
   have hmetric := congrArg (fun g => g.inner (y, s) (v, a) (w, c)) (hp t ht)
-  have hpb := Diffeomorph.pullbackMetricCross_inner
+  have hpb := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     (U.metric t) Phi (y, s) (v, a) (w, c)
   have hprod := SmoothRiemannianMetric.prod_inner (S.metric t)
     (euclideanMetric (E := ℝ)) (y, s) (v, a) (w, c)
@@ -465,7 +465,7 @@ theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_
 theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc a b, ∀ x : F.M,
         F.rmNormSq (I := I) t x ≤ C)
@@ -475,7 +475,7 @@ theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
       ((F.S.metric 0).inner x₀ v w) ^ 2)
     (hnull : metricRm04StandardAt (F.S.metric 0) x₀ v w w v = 0) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -484,7 +484,7 @@ theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -499,7 +499,7 @@ theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
     refine ⟨t, ht, x, ?_⟩
     intro hz
     apply hx
-    exact (DifferentialGeometry.Tensor0SBundle.normSq0S_eq_zero_iff _ x 4 _).mpr hz
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff _ x 4 _).mpr hz
   apply ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_one
     F hdim hconnected hcomplete
   intro t ht x
@@ -510,7 +510,7 @@ theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
 theorem ancient_fixed_universal_cover_product_of_null_plane
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hcurvature : ∀ t : ℝ, t ≤ 0 →
       PointedFlowNonnegativeCurvatureOperator (I := I) F t)
     (hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
@@ -524,7 +524,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane
           ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -533,7 +533,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -550,7 +550,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane
       F hdim hcurvature 0 le_rfl x₀ v₀ w₀ hplane hnull
     obtain ⟨v, w, hgram, hnullneg⟩ :=
       exists_negative_time_null_plane_of_terminal_least_eigenvalue_eq_zero
-        F.S F.isSolution hdim ancientTimeInterval_carrier ancientTimeInterval_regular
+        F.S F.isSolution hdim DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular
         (fun t ht => pointedFlow_metricAlgebraicCurvatureTensorAt_mem_nonnegativeCone
           F hcurvature t ht) x₀ hzero (s := -1) (by norm_num)
     exact ancient_fixed_universal_cover_product_of_negative_time_null_plane

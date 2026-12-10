@@ -14,15 +14,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
@@ -65,16 +65,16 @@ theorem stageMetric (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ
   intro E m v
   cases m using Fin.lastCases with
   | last =>
-    refine (ObservedHistory.stageMetric_last_of_lt (H := E) (h := hT) v).trans ?_
+    refine (EventData.ObservedHistory.stageMetric_last_of_lt (H := E) (h := hT) v).trans ?_
     refine Eq.trans ?_
-      (ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v).symm
+      (EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v).symm
     rfl
   | cast i =>
-    refine (ObservedHistory.stageMetric_castSucc_apply (H := E) i v).trans ?_
-    refine Eq.trans ?_ (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
+    refine (EventData.ObservedHistory.stageMetric_castSucc_apply (H := E) i v).trans ?_
+    refine Eq.trans ?_ (EventData.ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
     rfl
 
-private theorem isTracedRegion_of_stage_index_final_P6M (H : ObservedHistory.{u})
+private theorem isTracedRegion_of_stage_index_final_P6M (H : EventData.ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (hρ : 0 < ρ) (hδ : 0 < δ)
@@ -165,12 +165,12 @@ theorem isParabolicallyRmControlledBall
     (K.isTracedRegion hfin hT hTs τ τ' hττ p p' hp
       ((E.isParabolicallyRmControlledBall_iff_isTracedRegion τ p r).1 h))
 
-private theorem volume_ball_congr_final_P6M (H : ObservedHistory.{u})
+private theorem volume_ball_congr_final_P6M (H : EventData.ObservedHistory.{u})
     {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') (b : ℝ) :
-    riemannianVolumeMeasure ThreeModel (H.stage m).Carrier g (riemannianBallOf g p b) =
-      riemannianVolumeMeasure ThreeModel (H.stage m').Carrier (H.stageMetric m' v)
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage m).Carrier g (riemannianBallOf g p b) =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage m').Carrier (H.stageMetric m' v)
         (riemannianBallOf (H.stageMetric m' v) p' b) := by
   subst hg
   subst hm
@@ -184,7 +184,7 @@ theorem tested_noncollapse (hfin : K.time (Fin.last K.eventCount) < K.horizon)
       ∀ z ∈ U, ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
     (hend : (K.prefixAt (Fin.last K.eventCount)).time
@@ -202,7 +202,7 @@ theorem tested_noncollapse (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         ∀ (b : ℝ), 0 < b → b ≤ ρ →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                   yy b) := by
@@ -223,7 +223,7 @@ theorem tested_noncollapse (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   exact (volume_ball_congr_final_P6M K.toHistory hidx T
     (B.toHistory.stageMetric (B.toHistory.activeStage tm) T) hmet yy zz hzz.symm b).symm
 
-private theorem trace_index_final_P6M (H : ObservedHistory.{u})
+private theorem trace_index_final_P6M (H : EventData.ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
     {hle' : f' ≤ l'} {x : (H.stage l).Carrier} {x' : (H.stage l').Carrier} (hx : HEq x x')
@@ -235,7 +235,7 @@ private theorem trace_index_final_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact hK A
 
-private theorem trace_index₂_final_P6M (H : ObservedHistory.{u})
+private theorem trace_index₂_final_P6M (H : EventData.ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
     {hle' : f' ≤ l'} {x₁ x₂ : (H.stage l).Carrier} {x₁' x₂' : (H.stage l').Carrier}
@@ -306,7 +306,7 @@ theorem forall_trace₂ (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T :
       (E.activeStage_mono hvτ) x₂ from ⟨tr₂.point, tr₂.endpoint_eq, tr₂.crossing⟩)
     (hK hvτ')
 
-private theorem mem_ball_congr_final_P6M (H : ObservedHistory.{u})
+private theorem mem_ball_congr_final_P6M (H : EventData.ObservedHistory.{u})
     {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p x : (H.stage m).Carrier) (p' x' : (H.stage m').Carrier) (hp : HEq p p') (hx : HEq x x')
@@ -336,7 +336,7 @@ theorem mem_riemannianBall_of_heq (hfin : K.time (Fin.last K.eventCount) < K.hor
 
 theorem hwit (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
+    (E : EventData.ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.horizon_slab_initial_metric hfin) hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -386,7 +386,7 @@ theorem hwit (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
 
 theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
+    (E : EventData.ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.horizon_slab_initial_metric hfin) hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -400,7 +400,7 @@ theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ x ∈ riemannianBallOf (E.stageMetric (E.activeStage τ) τ) p ρ,
       ∀ (v : Icc (0 : ℝ) E.horizon) (hvt : v ≤ τ), (τ : ℝ) - θ ≤ v →
@@ -410,7 +410,7 @@ theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
         E.isParabolicallyRmControlledBall v
           (tr.point (E.activeStage v) le_rfl (E.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (E.stageMetric (E.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (E.stageMetric (E.activeStage v) v)
             (tr.point (E.activeStage v) le_rfl (E.activeStage_mono hvt)) r'' := by
   subst hE
   intro x hx v hvt hθ tr r'' hr hrρ hball
@@ -424,7 +424,7 @@ theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (fun m pt => (∀ pt' : (K.toHistory.stageAt v').Carrier, HEq pt' pt →
         K.toHistory.isParabolicallyRmControlledBall v' pt' r'') →
       ENNReal.ofReal (κ * r'' ^ 3) ≤
-        Geometry.Collapse.ballVolume (K.toHistory.stageMetric m v) pt r'')
+        DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric m v) pt r'')
     (fun hvτ' tr' hc => hK x' hx' v' hvτ' (by rw [← hττ]; exact hθ) tr' r'' hr hrρ
       (hc _ HEq.rfl)) tr
   have hc : ∀ pt' : (K.toHistory.stageAt v').Carrier,
@@ -445,7 +445,7 @@ theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
 
 theorem hbcad (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
+    (E : EventData.ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.horizon_slab_initial_metric hfin) hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -511,16 +511,16 @@ theorem hbcad (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
 
 theorem volume_ball (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
+    (E : EventData.ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.horizon_slab_initial_metric hfin) hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     (b : ℝ) :
-    riemannianVolumeMeasure ThreeModel (E.stageAt τ).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.stageAt τ).Carrier
         (E.stageMetric (E.activeStage τ) τ)
         (riemannianBallOf (E.stageMetric (E.activeStage τ) τ) p b) =
-      riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ').Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ').Carrier
         (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
         (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' b) := by
   subst hE
@@ -535,7 +535,7 @@ theorem volume_ball (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ
 
 theorem isTracedRegion' (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
+    (E : EventData.ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.horizon_slab_initial_metric hfin) hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -551,10 +551,10 @@ namespace ObservedHistory
 variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n} {htK : ∀ n, t n < (K n).horizon}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem hwit_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwit_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
@@ -592,7 +592,7 @@ theorem hwit_seq
   exact (K n).hwit ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n) (σ n)
     (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hkappa_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hkappa_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
@@ -609,7 +609,7 @@ theorem hkappa_seq
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
               (tr.point ((K n).toHistory.activeStage v) le_rfl
                 ((K n).toHistory.activeStage_mono hvt)) r'') :
@@ -623,14 +623,14 @@ theorem hkappa_seq
           (Hs n).isParabolicallyRmControlledBall v
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
   exact (K n).hkappa ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hbcad_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hbcad_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
@@ -687,7 +687,7 @@ theorem hbcad_seq
   exact (K n).hbcad ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hseed_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hseed_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
@@ -695,13 +695,13 @@ theorem hseed_seq
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {r₀ w : ℝ}
     (hK : ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((K n).toHistory.stageAt (σ n)).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((K n).toHistory.stageAt (σ n)).Carrier
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           (riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
             (σ n)) (y n) (r₀ / Real.sqrt (R n)))) :
     ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((Hs n).stageAt (ts n)).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hs n).stageAt (ts n)).Carrier
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
@@ -710,14 +710,14 @@ theorem hseed_seq
     (σ n) (hσ n) (ys n) (y n) (hys n)]
   exact hn
 
-theorem depthExtendable
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.depthExtendable
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
-    (h : DepthExtendable Hs ts ys R ψ T) :
-    DepthExtendable (fun n => (K n).toHistory) σ y R ψ T := by
+    (h : EventData.ObservedHistory.DepthExtendable Hs ts ys R ψ T) :
+    EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) σ y R ψ T := by
   intro A hA
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩

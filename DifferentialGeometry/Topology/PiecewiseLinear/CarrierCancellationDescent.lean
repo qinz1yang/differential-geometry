@@ -47,7 +47,7 @@ theorem IsPLHomeomorphInto.exists_single_carrier_trace_of_annular_disks
     (hendsA : ∀ j, Disjoint (J j) (Aa₀ ∪ Aa₁))
     (hendsB : ∀ j, Disjoint (J j) (Ba₀ ∪ Ba₁))
     (hdis : Pairwise fun j k => Disjoint (J j) (J k)) (htrace : Ab ∩ Bb = ⋃ j, J j)
-    (k : ι) (hcarry : CarriesFundamentalGroupOnto (J k) (u '' L.space))
+    (k : ι) (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J k) (u '' L.space))
     (hdisk : ∀ j, j ≠ k → ∃ D : Set M, IsPLCellOn 2 D (J j) ∧ D ⊆ Aa) :
     ∃ (K : Set M) (ψ : M ≃ₜ M), IsCompact K ∧ K ⊆ interior (u '' L.space) ∧
       EqOn ψ id Kᶜ ∧ IsPLOn 3 3 ψ (interior (u '' P)) ∧

@@ -13,9 +13,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
-open Set Topology
+open Set _root_.Topology
 open scoped Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -136,6 +136,6 @@ theorem exists_product_homeomorph {M : Type*} [TopologicalSpace M]
 
 end SphereAntipodalQuotient
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

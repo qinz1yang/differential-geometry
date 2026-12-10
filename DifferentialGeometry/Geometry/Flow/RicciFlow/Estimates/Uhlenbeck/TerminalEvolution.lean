@@ -32,7 +32,6 @@ open Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
@@ -49,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_terminal_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -78,7 +77,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_terminal_
     (riemann_tensor_hasDerivWithinAt_terminal_of_solution S hS hab hslab hreg x) hode
 
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_terminal_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)

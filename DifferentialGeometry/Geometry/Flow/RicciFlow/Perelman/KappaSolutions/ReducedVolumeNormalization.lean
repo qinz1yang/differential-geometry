@@ -17,9 +17,7 @@ open _root_.MeasureTheory
 open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 section Intrinsic
@@ -73,7 +71,7 @@ theorem intrinsicReducedVolume_eq_redVolume
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) :
     intrinsicReducedVolume S T p tau = redVolume S T p tau := rfl
 
 theorem exists_gradientRicciSoliton_isHamiltonNormalizedPotential

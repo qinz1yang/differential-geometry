@@ -60,17 +60,17 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T3Space N] in
 private theorem tangent_firstCountable : FirstCountableTopology (TangentBundle I N) := by
@@ -113,7 +113,7 @@ private theorem metricUnit_quad_tendsto
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_metricUnit_tangent_subsequence
     (hSeq : ℕ → SmoothRiemannianMetric I N) (hInf : SmoothRiemannianMetric I N)
-    (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm hInf)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm hInf)
     {C : Set N} (hC : IsCompact C)
     (hconv : MetricCPConvergenceOn C 0 hSeq hInf hInf)
     (x : ℕ → TangentBundle I N) (hx : ∀ i, (x i).proj ∈ C)
@@ -146,7 +146,7 @@ theorem exists_inverse_metricUnit_tangent_subsequence
     {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)]
     (hSeq : ℕ → SmoothRiemannianMetric I N) (hInf : SmoothRiemannianMetric I N)
-    (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm hInf)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm hInf)
     {C : Set N} (hC : IsCompact C)
     (hconv : MetricCPConvergenceOn C 0 hSeq hInf hInf)
     (g : ∀ i, SmoothRiemannianMetric I (M i))
@@ -190,7 +190,7 @@ theorem realUnit_tangent_subsequence :
     (fun i => g) g isMetricNorm_euclideanMetric (show IsCompact ({0} : Set ℝ) from isCompact_singleton)
     ?_ (fun i => g) (fun i => j) (fun i => 0) (fun i => 1) ?_ ?_ ?_ ?_
   · intro epsilon hepsilon
-    exact ⟨0, fun i hi => by rw [metricDerivNormSupOn_self]; exact hepsilon⟩
+    exact ⟨0, fun i hi => by rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩
   · intro i
     exact mem_singleton 0
   · intro i
@@ -205,4 +205,4 @@ theorem realUnit_tangent_subsequence :
     rw [real_inner_self_eq_norm_sq]
     norm_num
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

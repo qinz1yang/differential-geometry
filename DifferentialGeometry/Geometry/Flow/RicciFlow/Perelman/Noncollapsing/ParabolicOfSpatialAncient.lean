@@ -13,18 +13,18 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [IsManifold I 1 M]
-  [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 namespace FlowMetricBall
 
-theorem rmNormSq_le_of_le_of_curvatureOperator_nonnegative
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem _root_.DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq_le_of_le_of_curvatureOperator_nonnegative
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
@@ -34,8 +34,8 @@ theorem rmNormSq_le_of_le_of_curvatureOperator_nonnegative
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (hdim : Module.finrank ℝ E = 3) {s t : ℝ} (ht : t ∈ D.carrier)
     (hback : Iio t ⊆ D.regular) (hst : s ≤ t) (x : M) :
-    rmNormSq S s x ≤ 30 ^ 4 * rmNormSq S t x := by
-  have hnorm_t : 0 ≤ rmNormSq S t x := normSq0S_nonneg _ _ _ _
+    Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ 30 ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t x := by
+  have hnorm_t : 0 ≤ Noncollapsing.FlowMetricBall.rmNormSq S t x := normSq0S_nonneg _ _ _ _
   rcases hst.eq_or_lt with rfl | hlt
   · nlinarith
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -47,20 +47,20 @@ theorem rmNormSq_le_of_le_of_curvatureOperator_nonnegative
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
   have habs := scalar_abs_le_rm (I := I) (S.metric t) x
   rw [hdimx] at habs
-  have hsqrt : Real.sqrt (rmNormSq S t x) ^ 2 = rmNormSq S t x := Real.sq_sqrt hnorm_t
-  have hRt : S.scalar t x ≤ 9 * Real.sqrt (rmNormSq S t x) := by
+  have hsqrt : Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t x) ^ 2 = Noncollapsing.FlowMetricBall.rmNormSq S t x := Real.sq_sqrt hnorm_t
+  have hRt : S.scalar t x ≤ 9 * Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t x) := by
     have h := (le_abs_self _).trans habs
     norm_num at h
     exact h
-  have hsq : S.scalar s x ^ 2 ≤ (9 * Real.sqrt (rmNormSq S t x)) ^ 2 :=
+  have hsq : S.scalar s x ^ 2 ≤ (9 * Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t x)) ^ 2 :=
     pow_le_pow_left₀ hR0 (hmono.trans hRt) 2
   have hbound := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
     (S.metric s) x hdim (hR s hsreg x)
-  change rmNormSq S s x ≤ 100 ^ 2 * S.scalar s x ^ 2 at hbound
+  change Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ 100 ^ 2 * S.scalar s x ^ 2 at hbound
   nlinarith
 
-theorem isParabolicallyRmControlled_of_isSpatiallyRmControlled_of_curvatureOperator_nonnegative
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
+theorem _root_.DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.isParabolicallyRmControlled_of_isSpatiallyRmControlled_of_curvatureOperator_nonnegative
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
@@ -69,7 +69,7 @@ theorem isParabolicallyRmControlled_of_isSpatiallyRmControlled_of_curvatureOpera
       metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (hdim : Module.finrank ℝ E = 3) {time : D.FlowTime} (hback : Iio (time : ℝ) ⊆ D.regular)
-    {B B' : FlowMetricBall S time} (hcenter : B'.center = B.center)
+    {B B' : Noncollapsing.FlowMetricBall S time} (hcenter : B'.center = B.center)
     (hradius : 30 * B'.radius ≤ B.radius) (hB : B.IsSpatiallyRmControlled) :
     B'.IsParabolicallyRmControlled := by
   have hr' := B'.radius_pos
@@ -83,22 +83,22 @@ theorem isParabolicallyRmControlled_of_isSpatiallyRmControlled_of_curvatureOpera
       change riemannianEDistOf (S.metric time) B'.center x < ENNReal.ofReal B'.radius at hx
       rw [hcenter] at hx
       exact hx.trans_le (ENNReal.ofReal_le_ofReal hle)
-    have hpt := rmNormSq_le_of_le_of_curvatureOperator_nonnegative S hS hcomplete hcurv hR hdim
+    have hpt := Noncollapsing.FlowMetricBall.rmNormSq_le_of_le_of_curvatureOperator_nonnegative S hS hcomplete hcurv hR hdim
       time.property hback hs.2 x
     have hctrl := hB x hx'
-    have hnorm : 0 ≤ rmNormSq S time x := normSq0S_nonneg _ _ _ _
+    have hnorm : 0 ≤ Noncollapsing.FlowMetricBall.rmNormSq S time x := normSq0S_nonneg _ _ _ _
     have hpow : (30 * B'.radius) ^ 4 ≤ B.radius ^ 4 := pow_le_pow_left₀ (by positivity) hradius 4
-    calc B'.radius ^ 4 * rmNormSq S s x ≤ B'.radius ^ 4 * (30 ^ 4 * rmNormSq S time x) :=
+    calc B'.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ B'.radius ^ 4 * (30 ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S time x) :=
           mul_le_mul_of_nonneg_left hpt (by positivity)
-      _ = (30 * B'.radius) ^ 4 * rmNormSq S time x := by ring
-      _ ≤ B.radius ^ 4 * rmNormSq S time x := mul_le_mul_of_nonneg_right hpow hnorm
+      _ = (30 * B'.radius) ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S time x := by ring
+      _ ≤ B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S time x := mul_le_mul_of_nonneg_right hpow hnorm
       _ ≤ 1 := hctrl
 
 end FlowMetricBall
 
-open FlowMetricBall in
+open Noncollapsing.FlowMetricBall in
 theorem spatiallyKappaNoncollapsedBelowScale_of_parabolically_of_curvatureOperator_nonnegative
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
@@ -129,10 +129,10 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_parabolically_of_curvatureOperat
 
 end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.Noncollapsing
 
-open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -143,14 +143,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem pointedFlowNoncollapsedAllScales_of_parabolic_of_curvatureOperator_nonnegative
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ}
     (hdim : Module.finrank ℝ E = 3) (hcarrier : D.carrier = Iic 0)
     (hregular : D.regular = Iio 0)
-    (hcomplete : ∀ t ∈ D.carrier, MetricComplete (I := I) (F.atTime (I := I) t))
-    (hnonneg : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t)
-    (hscalar : ∃ C : ℝ, PointedFlowScalarBounded (I := I) F C)
+    (hcomplete : ∀ t ∈ D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime (I := I) t))
+    (hnonneg : ∀ t ∈ D.carrier, CanonicalNeighborhood.PointedFlowNonnegativeCurvatureOperator (I := I) F t)
+    (hscalar : ∃ C : ℝ, CanonicalNeighborhood.PointedFlowScalarBounded (I := I) F C)
     (hP : ∀ rho : ℝ, 0 < rho → ParabolicallyKappaNoncollapsedBelowScale F.S D kappa rho) :
-    PointedFlowNoncollapsedAllScales (I := I) F (kappa / 30 ^ 3) := by
+    CanonicalNeighborhood.PointedFlowNoncollapsedAllScales (I := I) F (kappa / 30 ^ 3) := by
   have hR : ∀ t ∈ D.regular, ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
@@ -183,4 +183,4 @@ theorem pointedFlowNoncollapsedAllScales_of_parabolic_of_curvatureOperator_nonne
     F.isSolution hcompleteR hcurv hR hdim hback (hP B.radius B.radius_pos)).2 time B
     (by linarith [B.radius_pos])
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.Noncollapsing

@@ -25,23 +25,23 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topol
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (reserve_quality_of_same_prepared_class)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (reserve_quality_of_same_prepared_class)
 
 theorem exists_closedBirthConstants_strong_accuracy
     (Dstar εReserve εP6 : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (hεP6 : 0 < εP6) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
       C.epsilon ≤ εP6 ∧ C.epsilon ≤ εStrong.{u} ∧
       (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
-        fixed = StaticCapScaffold.ofCollarLength A hA ∧
+        fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
         StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
       PreparedDistanceClassProvider.{u} fixed recenter Cdist ∧
-      (∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      (∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -59,12 +59,12 @@ theorem exists_closedBirthConstants_strong_accuracy
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon) ∧
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters)
-        (prepared : ClosedBirthPreparedClass pBase C P g 1)
-        (S : PreparedSpatialState pBase C P g 0 1),
+        (prepared : History.ClosedBirthPreparedClass pBase C P g 1)
+        (S : History.PreparedSpatialState pBase C P g 0 1),
         prepared.HasReserveQuality Dstar εReserve ∧
         S.prepared.HasReserveQuality Dstar εReserve ∧
         pBase.fixed = fixed ∧ pBase.recenterConstant = recenter ∧
@@ -124,7 +124,7 @@ theorem exists_closedBirthConstants_strong_accuracy
     prepareClass, analytic, ?_⟩
   intro P g
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
+    Noncollapsing.exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve
       Cdist fixed recenter prepareClass
       ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε
@@ -135,7 +135,7 @@ theorem exists_closedBirthConstants_strong_accuracy
     hqcan, hqs, hqsC, hQbirth, hQall, hQallPos,
     hcap, hrec, extension, control⟩ := prepareInitial 1 one_pos
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrong
-  let prepared : ClosedBirthPreparedClass pBase C P g 1 := {
+  let prepared : History.ClosedBirthPreparedClass pBase C P g 1 := {
     parameters := pBase
     deltaBound := δb
     radiusBound := ρb
@@ -181,7 +181,7 @@ theorem exists_closedBirthConstants_strong_accuracy
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩
   have hprepared : prepared.HasDistanceExtension Cdist := extension
   obtain ⟨S, hDistance, hS⟩ :=
-    exists_prepared_spatial_base_with_distance_scalars Cdist pBase C P g prepared rfl hprepared
+    History.PreparedSpatial.exists_prepared_spatial_base_with_distance_scalars Cdist pBase C P g prepared rfl hprepared
   have hSquality : S.prepared.HasReserveQuality Dstar εReserve := by
     rcases hS with ⟨_, _, hStage, hMetric, _, _, _, hPrepared, hShift, _⟩
     exact reserve_quality_of_same_prepared_class hStage.symm hMetric.symm
@@ -189,23 +189,23 @@ theorem exists_closedBirthConstants_strong_accuracy
   exact ⟨pBase, prepared, S, hquality, hSquality,
     hfixed, hrc, rfl, hprepared, hDistance, hS⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def epsW : ℝ := (ObservedHistory.ancientWitness_decoupled.{u}).choose
+def epsW : ℝ := (EventData.ObservedHistory.ancientWitness_decoupled.{u}).choose
 
 theorem epsW_pos : 0 < epsW.{u} :=
-  (ObservedHistory.ancientWitness_decoupled.{u}).choose_spec.1
+  (EventData.ObservedHistory.ancientWitness_decoupled.{u}).choose_spec.1
 
 theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) (εcap : ℝ) (hεcap : 0 < εcap) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
     C.epsilon ≤ εStrong.{u} ∧ C.epsilon ≤ εcap ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
-    ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
+    ∃ (pBase : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
       collarAdmitsAllOrders.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
@@ -215,7 +215,7 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
       one_pos hεcap
   refine ⟨Cdist, hCdist, C, hεs, hεcap', fun P g εReserve hεReserve => ?_⟩
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
+    Noncollapsing.exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve Cdist fixed recenter prepareClass
       C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth C.Ctime C.Cgrad C.epsilon_pos
       ⟨C.C1_ge_one, C.C2_ge_one, C.C1spatial_ge_one, C.C2spatial_ge_one, C.tauMin_pos, hεs⟩ analytic P g
@@ -225,7 +225,7 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
     hqcan, hqs, hqsC, hQbirth, hQall, hQallPos,
     hcap, hrec, extension, control⟩ := prepareInitial 1 one_pos
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrong
-  let prepared : ClosedBirthPreparedClass pBase C P g 1 := {
+  let prepared : History.ClosedBirthPreparedClass pBase C P g 1 := {
     parameters := pBase
     deltaBound := δb
     radiusBound := ρb
@@ -279,28 +279,28 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩, hcollar,
     blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-theorem hpbase_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
+theorem hpbase_accuracy (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :
     ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ εcap ∧
       ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
         ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j := by
   have hD : 0 < capWindowRadius + 1 := by
-    have hte := StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius
     positivity
   obtain ⟨Cdist, -, C, hεs, hεc, hmake⟩ :=
     exists_blockSteps_byPointCollarAcc.{u} (capWindowRadius + 1) hD 1 one_pos εcap hεcap
   exact ⟨Cdist, C, hεs, hεc, fun ε hε => hmake P g ε hε⟩
 
-theorem hpbase_epsW (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hpbase_epsW (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧
       Γ.epsilon ≤ epsW.{u} ∧
       ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧

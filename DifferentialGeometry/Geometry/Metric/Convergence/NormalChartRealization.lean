@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal ENNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 private theorem exists_extension_of_closedBall {E X : Type*} [NormedAddCommGroup E]
     (x₀ : X) {δ : ℝ} (g : closedBall (0 : E) δ → X) :
@@ -62,7 +62,7 @@ theorem exists_unique_metric_of_normal_chart_limits
     [∀ i, IsManifold 𝓘(ℝ, E) ∞ (Y i)]
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (K : ℕ)
     (p : X) (o : ∀ i, Y i) {R ε : ℕ → ℝ}
-    (F : ∀ i, PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
+    (F : ∀ i, Approximation.PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
     (g : ∀ i, DifferentialGeometry.SmoothRiemannianMetric 𝓘(ℝ, E) (Y i))
     (hg : ∀ i, letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Y i → Type _) :=
       ⟨(g i).toRiemannianMetric⟩; IsRiemannianManifold 𝓘(ℝ, E) (Y i))
@@ -165,4 +165,4 @@ theorem exists_unique_metric_of_normal_chart_limits
     (fun j => Eventually.of_forall fun i => (hin j i).2.2.2.2)
     b hbs hcv (fun _ => 1 / 2) (fun _ => one_half_pos) hlow hcompat o p F hε L hdom hmap hch
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Convergence

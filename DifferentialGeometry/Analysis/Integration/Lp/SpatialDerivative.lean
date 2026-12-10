@@ -12,7 +12,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 open Filter
 open scoped NNReal Topology
@@ -35,7 +35,7 @@ theorem norm_fderiv_comp_inl_le_of_lipschitzOn
   · rw [fderiv_zero_of_not_differentiableAt hdiff]
     simpa only [ContinuousLinearMap.zero_comp, norm_zero] using C.coe_nonneg
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.Lp
 
 namespace MeasureTheory
 
@@ -59,7 +59,7 @@ theorem memLp_fderiv_comp_inl_of_lipschitzOn
         (measurable_fderiv ℝ f)
   apply MemLp.of_bound hm.aestronglyMeasurable (C : ℝ)
   filter_upwards [ae_restrict_mem (hK.prod hJ)] with z hz
-  exact DifferentialGeometry.Analysis.Calculus.norm_fderiv_comp_inl_le_of_lipschitzOn
+  exact DifferentialGeometry.Analysis.Integration.Lp.norm_fderiv_comp_inl_le_of_lipschitzOn
     f z (hU.mem_nhds (hKU hz.1)) (hf z.2 hz.2)
 
 end MeasureTheory

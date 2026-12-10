@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle Set TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped ContDiff Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -51,13 +51,13 @@ def fixedDomainDiffeomorph (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) :
       open_target := isOpen_univ
       contMDiffOn_toFun := e.contMDiff.contMDiffOn
       contMDiffOn_invFun := e.symm.contMDiff.contMDiffOn }
-  DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ
     (Set.subset_univ (U : Set M))
 
 def fixedDomainPullbackMetric (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) (W : Opens N)
     (hU : e '' (U : Set M) ⊆ W) (g : SmoothRiemannianMetric J W) :
     SmoothRiemannianMetric I U :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (g.restrictOpenOfSubset (I := J) (V := fixedDomainImage e U) hU)
     (fixedDomainDiffeomorph e U)
 
@@ -71,9 +71,9 @@ theorem fixedDomainPullbackMetric_inner
         (mfderiv I J e (x : M) v) (mfderiv I J e (x : M) w) := by
   have hd (a : TangentSpace I x) :
       mfderiv I J (fixedDomainDiffeomorph e U) x a = mfderiv I J e (x : M) a :=
-    DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       e.toPartialDiffeomorph (Set.subset_univ (U : Set M)) x a
-  have hpull := Diffeomorph.pullbackMetricCross_inner
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     (g.restrictOpenOfSubset (I := J) (V := fixedDomainImage e U) hU)
     (fixedDomainDiffeomorph e U) x v w
   have hrestrict := SmoothRiemannianMetric.restrictSubset_inner g hU
@@ -88,7 +88,7 @@ theorem fixedDomainPullbackMetric_restrict
     (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) (W : Opens N)
     (hU : e '' (U : Set M) ⊆ W) (g : SmoothRiemannianMetric J N) :
     fixedDomainPullbackMetric e U W hU (g.restrictOpen (I := J) W) =
-      (Diffeomorph.pullbackMetricCross g e).restrictOpen (I := I) U := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e).restrictOpen (I := I) U := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hleft := (fixedDomainPullbackMetric_inner e U W hU
@@ -96,8 +96,8 @@ theorem fixedDomainPullbackMetric_restrict
       (SmoothRiemannianMetric.restrictOpen_inner g W ⟨e x, hU ⟨x, x.2, rfl⟩⟩
         (mfderiv I J e (x : M) v) (mfderiv I J e (x : M) w))
   have hright := (SmoothRiemannianMetric.restrictOpen_inner
-    (Diffeomorph.pullbackMetricCross g e) U x v w).trans
-      (Diffeomorph.pullbackMetricCross_inner g e (x : M) v w)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e) U x v w).trans
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g e (x : M) v w)
   exact hleft.trans hright.symm
 
 theorem metricDerivNorm_fixedDomainPullback
@@ -110,9 +110,9 @@ theorem metricDerivNorm_fixedDomainPullback
       metricDerivNorm (I := J) a gk gInf gRef ⟨e x, hU ⟨x, x.2, rfl⟩⟩ := by
   let V := fixedDomainImage e U
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen J W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J W.isOpen)
   let _ : IsManifold I 1 U := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 U := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) U := by
@@ -122,14 +122,14 @@ theorem metricDerivNorm_fixedDomainPullback
   let _ : IsManifold J ((∞ : WithTop ℕ∞) + 1) V := by
     simpa using (inferInstance : IsManifold J ∞ V)
   change metricDerivNorm (I := I) a
-      (Diffeomorph.pullbackMetricCross (gk.restrictOpenOfSubset (I := J) hU)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gk.restrictOpenOfSubset (I := J) hU)
         (fixedDomainDiffeomorph e U))
-      (Diffeomorph.pullbackMetricCross (gInf.restrictOpenOfSubset (I := J) hU)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gInf.restrictOpenOfSubset (I := J) hU)
         (fixedDomainDiffeomorph e U))
-      (Diffeomorph.pullbackMetricCross (gRef.restrictOpenOfSubset (I := J) hU)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gRef.restrictOpenOfSubset (I := J) hU)
         (fixedDomainDiffeomorph e U)) x = _
   rw [metricDerivNorm_pullbackCross]
-  exact metricDerivNorm_flat (I := J) (U := W) (V := V) hU
+  exact DerivativeNorm.Flat.metricDerivNorm_flat (I := J) (U := W) (V := V) hU
     gk gInf gRef a (fixedDomainDiffeomorph e U x)
 
 theorem metricDerivNormSupOn_fixedDomainPullback

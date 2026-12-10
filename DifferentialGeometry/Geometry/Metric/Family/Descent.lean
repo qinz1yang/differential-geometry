@@ -8,10 +8,10 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle Filter Set DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Filter Set
+  DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,7 +57,7 @@ private theorem chartGramMatrix_joint_contMDiffOn_of_surjective_localPullMetric
     (hpull : ∀ t ∈ A, localPullMetric (h t) f hf = g t)
     (x₀ : N) (i j : Fin (Module.finrank ℝ F)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ) ∞
-      (fun p : ℝ × N => chartGramMatrix (I := J) (h p.1) x₀ p.2 i j)
+      (fun p : ℝ × N => Coordinates.chartGramMatrix (I := J) (h p.1) x₀ p.2 i j)
       (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) := by
   intro p hp
   obtain ⟨x, hx⟩ := hsurj p.2
@@ -95,7 +95,7 @@ private theorem chartGramMatrix_joint_contMDiffOn_of_surjective_localPullMetric
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : ℝ × N => Y p.2)
     hmetric (hvec i) (hvec j)
   have heq (q : ℝ × N) (hq : q ∈ A ×ˢ V) :
-      chartGramMatrix (I := J) (h q.1) x₀ q.2 i j =
+      Coordinates.chartGramMatrix (I := J) (h q.1) x₀ q.2 i j =
       (g q.1).inner (Y q.2)
         (mfderiv J I Y q.2 (chartBasisVecFiber (I := J) x₀ i q.2))
         (mfderiv J I Y q.2 (chartBasisVecFiber (I := J) x₀ j q.2)) := by
@@ -104,7 +104,7 @@ private theorem chartGramMatrix_joint_contMDiffOn_of_surjective_localPullMetric
     apply Filter.eventuallyEq_of_mem (Y.open_source.mem_nhds hq.2.1)
     exact (hf x).localInverse_eqOn_right
   have hscalar : ContMDiffOn (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ) ∞
-      (fun q : ℝ × N => chartGramMatrix (I := J) (h q.1) x₀ q.2 i j) (A ×ˢ V) := by
+      (fun q : ℝ × N => Coordinates.chartGramMatrix (I := J) (h q.1) x₀ q.2 i j) (A ×ˢ V) := by
     intro q hq
     have hs := happ q hq
     rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
@@ -147,7 +147,7 @@ private theorem inner_eq_of_localPullMetric
 
 omit [T2Space N] in
 theorem metricFamilySmoothOn_of_surjective_localPullMetric
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     {h : ℝ → SmoothRiemannianMetric J N}
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
@@ -171,10 +171,10 @@ theorem metricFamilySmoothOn_of_surjective_localPullMetric
       inner_eq_of_localPullMetric f hf x (hpull t) v w
   · refine tensor0SFamilyContinuousOnSet.of_surjective_localPullMetric (I := I) (J := J)
       (s := 2) (K := D.carrier)
-      (k := fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x) f hf hsurj
+      (k := fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x) f hf hsurj
       hg.metricTensor_cont ?_
     intro t _ x v
-    rw [Tensor0SBundle.metricTensorField_apply, Tensor0SBundle.metricTensorField_apply,
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply, Connection.MetricCompatibility.Tensor.metricTensorField_apply,
       ← hpull t, localPullMetric_inner]
   · intro Idx _ frame u hframe i j
     have hv (k : Idx) : ContMDiffOn (𝓘(ℝ, ℝ).prod J) (J.prod 𝓘(ℝ, F)) ∞
@@ -189,4 +189,4 @@ theorem metricFamilySmoothOn_of_surjective_localPullMetric
     rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
     exact h.2
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

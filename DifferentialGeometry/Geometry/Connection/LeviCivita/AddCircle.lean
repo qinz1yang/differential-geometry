@@ -36,7 +36,7 @@ theorem leviCivitaConnection_parameterTangent_eq_zero (z : AddCircle (1 : ℝ))
   change ((0 : ℝ) / _) • parameterTangent z = 0
   rw [zero_div, zero_smul]
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 theorem covDerivAlong_parameterTangent_eq_zero {γ : ℝ → AddCircle (1 : ℝ)} {t : ℝ}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ t) :
@@ -64,7 +64,7 @@ theorem covDerivAlong_curveVelocity_of_local_lift
       (hθ.differentiableAt (by norm_num)).mdifferentiableAt).congr_of_eventuallyEq heq.symm
   have hV : DifferentiableAt ℝ
       (chartRepAt γ (fun y => parameterTangent (γ y)) x) x := by
-    apply (mdifferentiableAt_tangentField_iff.mp ?_).2
+    apply (ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp ?_).2
     exact (contMDiff_parameterTangent.mdifferentiableAt (by decide)).comp x hγ
   have hvel : ∀ᶠ y in 𝓝 x,
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ y (1 : ℝ) : ℝ) =
@@ -85,10 +85,10 @@ theorem covDerivAlong_curveVelocity_of_local_lift
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) (θ y)
     change L (deriv θ y) = deriv θ y • L 1
     simpa only [smul_eq_mul, mul_one] using L.map_smul (deriv θ y) (1 : ℝ)
-  rw [DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve flatMetric
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve flatMetric
     (fun y => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ y (1 : ℝ))
     (fun y => deriv θ y • parameterTangent (γ y)) Filter.EventuallyEq.rfl hvel]
-  rw [covDerivAlong_smulFun flatMetric γ (deriv θ) _ x
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun flatMetric γ (deriv θ) _ x
     ((hθ.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)) hV,
     covDerivAlong_parameterTangent_eq_zero hγ, smul_zero, add_zero]
 

@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Order
 
 def finiteOrderRank {X : Type*} (r : LinearOrder X) (V : Finset X) (x : X) : ℕ :=
   let _ := r
@@ -228,11 +228,10 @@ theorem orderAmalgam_lt_iff_right {X : Type*}
     exact orderAmalgamKey_lt_of_code_lt r₁ r₂ V₁ V₂ A
       (orderAmalgamCode_lt_of_mem_right r₁ r₂ hinter hagree hxV hyV hxy)
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Order
 
 namespace DifferentialGeometry.Topology
 
-open PiecewiseLinear
 
 theorem exists_linearOrder_restrict_eq {X : Type*}
     (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X)
@@ -244,10 +243,10 @@ theorem exists_linearOrder_restrict_eq {X : Type*}
         (@LT.lt X r.toLT x y ↔ @LT.lt X r₁.toLT x y)) ∧
       (∀ x ∈ V₂, ∀ y ∈ V₂,
         (@LT.lt X r.toLT x y ↔ @LT.lt X r₂.toLT x y)) := by
-  refine ⟨orderAmalgam r₁ r₂ V₁ V₂ A, ?_, ?_⟩
+  refine ⟨DifferentialGeometry.Topology.Order.orderAmalgam r₁ r₂ V₁ V₂ A, ?_, ?_⟩
   · intro x hx y hy
-    exact orderAmalgam_lt_iff_left r₁ r₂ hx hy
+    exact DifferentialGeometry.Topology.Order.orderAmalgam_lt_iff_left r₁ r₂ hx hy
   · intro x hx y hy
-    exact orderAmalgam_lt_iff_right r₁ r₂ hinter hagree hx hy
+    exact DifferentialGeometry.Topology.Order.orderAmalgam_lt_iff_right r₁ r₂ hinter hagree hx hy
 
 end DifferentialGeometry.Topology

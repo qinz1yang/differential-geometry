@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
 public section
 
 section
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem equal_side_excess_le_log_cos_of_angle_lower_bound {κ L c σ : ℝ}
     (hκ : 0 < κ) (hL : 0 < L) (hc : 0 ≤ c) (hcL : c ≤ 2 * L)
@@ -54,13 +54,13 @@ theorem equal_side_excess_bound_of_angle_lower_bound {σ L c : ℝ}
     equal_side_excess_le_log_cos_of_angle_lower_bound hσ hL hc hcL hσ.le hσ1 hangle,
     log_cos_excess_modulus_le hσ hσ1⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem opposite_endpoint_excess_bound {X : Type*} [MetricSpace X]
     {p aPlus aMinus : X} {σ L : ℝ}
@@ -101,4 +101,4 @@ theorem tendsto_opposite_endpoint_excess_zero {A : ℕ → Type*} [∀ i, Metric
         Real.rpow_add (hσpos i), Real.rpow_one]
     simpa only [hrpow] using hb.2.1.trans hb.2.2
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

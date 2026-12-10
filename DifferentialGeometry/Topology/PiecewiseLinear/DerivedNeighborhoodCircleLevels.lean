@@ -22,7 +22,7 @@ open Classical in
 theorem carriesFundamentalGroupOnto_derivedNeighborhood
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] (hLK : L.faces ⊆ K.faces) :
-    CarriesFundamentalGroupOnto L.space (derivedNeighborhood K L).space := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto L.space (derivedNeighborhood K L).space := by
   classical
   have hsub := subcomplex_space_subset_derivedNeighborhood hLK
   let H := derivedNeighborhoodHomotopyEquiv hLK

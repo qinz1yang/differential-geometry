@@ -127,7 +127,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_parabolic_inequality
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn : n ≠ 0)
     (X : Real -> (x : M) -> TangentSpace I x)
@@ -232,7 +232,7 @@ theorem exists_initialScalarMinimum_of_continuous
     initialScalarMinimum_of_isMinOn (M := M) scalar rfl hmin⟩
 
 structure ScalarLowerBoundWeakMaximumPrincipleRegularity
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (scalar : Real -> M -> Real) (K : NNReal) : Prop where
   weighted_cont : ContinuousOn
     (fun p : Real × M =>
@@ -264,10 +264,10 @@ structure ScalarLowerBoundWeakMaximumPrincipleRegularity
 
 omit [SigmaCompactSpace M] in
 theorem scalarRegularityOfSmooth
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (K : NNReal)
     (hsubset : ∀ t : Real, t ∈ Set.Icc 0 T -> t ∈ D.carrier)
     (hmetric : ∀ t : Real, t ∈ Set.Icc 0 T ->
@@ -367,7 +367,7 @@ def ScalarEvolutionAllTimesOn
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_parabolic_inequality_of_scalarEvolution_allTimes
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (scalar scalarLap ricciNormSq : Real -> M -> Real)
     (hscalar : ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
@@ -411,8 +411,8 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_allTimes
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_parabolic_inequality_of_scalarEvolution_regularTime
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (scalar scalarLap ricciNormSq : Real -> M -> Real)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
@@ -426,7 +426,7 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_regularTime
         DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G T
           (fun _t x => (0 : TangentSpace I x)) scalar t x := by
   intro t ht htpos x
-  let τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
+  let τ : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D :=
     ⟨t, hregular t ht htpos⟩
   have hwithin :
       HasDerivWithinAt
@@ -462,7 +462,7 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_regularTime
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_parabolic_inequality_of_scalarEvolutionAllTimes
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (scalar scalarLap ricciNormSq : Real -> M -> Real)
     (hscalar : ScalarEvolutionAllTimesOn (M := M) T scalar scalarLap ricciNormSq)
@@ -481,8 +481,8 @@ omit [SigmaCompactSpace M] in
 theorem scalar_parabolic_inequality_of_scalarEvolutionAllTimes_inFrame
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -523,8 +523,8 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_scalarEvolution
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn : n ≠ 0)
     (scalar scalarLap ricciNormSq : Real -> M -> Real) (K : NNReal)
@@ -590,8 +590,8 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn : n ≠ 0)
     (scalar scalarLap ricciNormSq : Real -> M -> Real) (K : NNReal)
@@ -633,7 +633,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_closedOpen
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {omega : Real} (h0ω : 0 < omega)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T) (hTω : T < omega)
     (hn : n ≠ 0)
     (scalar scalarLap ricciNormSq : Real -> M -> Real) (K : NNReal)
@@ -641,7 +641,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_closedOpen
       0 < 1 - (2 / n) * c0 * t)
     (hreg : ScalarLowerBoundWeakMaximumPrincipleRegularity (I := I) G T n c0 scalar K)
     (hevol : ScalarEvolutionEquationOn
-      (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+      (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
       scalar scalarLap ricciNormSq)
     (hlap : ScalarLaplacianRealizesHeatOperatorOn (I := I) G T scalar scalarLap)
     (hricci : ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
@@ -656,14 +656,14 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_closedOpen
       scalarLowerBarrier n c0 t <= scalar t x := by
   have hslab :
       Set.Icc 0 T ⊆
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+        (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
           h0ω).carrier := by
     intro t ht
     change t ∈ Set.Ico 0 omega
     exact ⟨ht.1, lt_of_le_of_lt ht.2 hTω⟩
   have hregular :
       ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-        t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+        t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
           h0ω).regular := by
     intro t ht htpos
     change t ∈ Set.Ioo 0 omega
@@ -674,7 +674,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_closedOpen
           DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G T
             (fun _t x => (0 : TangentSpace I x)) scalar t x :=
     scalar_parabolic_inequality_of_scalarEvolution_regularTime
-      (I := I) (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+      (I := I) (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
       G T n hT scalar scalarLap ricciNormSq hslab hregular hevol hlap hricci
   simpa only [scalarLowerBarrier, scalarLowerReaction] using
     DifferentialGeometry.Analysis.Parabolic.scalarLowerBarrier_le_of_parabolic_supersolution
@@ -688,8 +688,8 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_scalarEvolution_initialMinimum
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn : n ≠ 0)
     (scalar scalarLap ricciNormSq : Real -> M -> Real) (K : NNReal)
@@ -757,10 +757,10 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn_ne : n ≠ 0)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -859,8 +859,8 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {omega : Real} (h0ω : 0 < omega)
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T) (hTω : T < omega)
     (hn_ne : n ≠ 0)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -876,7 +876,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
     (hreg : ScalarLowerBoundWeakMaximumPrincipleRegularity (I := I) G T n c0
       (scalarTraceInFrame (I := I) S gInv frame) K)
     (hevol : ScalarEvolutionEquationOn
-      (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+      (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
       (scalarTraceInFrame (I := I) S gInv frame)
       (scalarLaplacianTraceInFrame (M := M) gInv roughLapRic)
       (ricciNormSqInFrame (I := I) S gInv frame))
@@ -895,14 +895,14 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
         scalarTraceInFrame (I := I) S gInv frame t x := by
   have hslab :
       Set.Icc 0 T ⊆
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+        (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
           h0ω).carrier := by
     intro t ht
     change t ∈ Set.Ico 0 omega
     exact ⟨ht.1, lt_of_le_of_lt ht.2 hTω⟩
   have hregular :
       ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-        t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+        t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
           h0ω).regular := by
     intro t ht htpos
     change t ∈ Set.Ioo 0 omega
@@ -917,7 +917,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
     intro t _ht x
     exact hcs t x
   exact scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
-    (I := I) (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+    (I := I) (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     G T n c0 hT hn_ne
     (scalarTraceInFrame (I := I) S gInv frame)
     (scalarLaplacianTraceInFrame (M := M) gInv roughLapRic)

@@ -27,37 +27,35 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
   RealizedFiniteHorn.metricSpace RealizedFiniteHorn.charted RealizedFiniteHorn.smooth
   RealizedFiniteHorn.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 @[expose]
 def TerminalParabolicScalarBallBoundAtSameTime {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start ρ : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) (X.term i).basepoint y ≤
+    riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t) (X.term i).basepoint y ≤
       ENNReal.ofReal ρ →
     (X.term i).S.scalar t y ≤ C
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) (Q : ℕ → ℝ) (B : ℝ) :
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) (Q : ℕ → ℝ) (B : ℝ) :
     ∀ N : ℕ, ∃ tol : ℝ, ∀ i, i < N → DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi B ≤ tol := by
   intro N
   induction N with
@@ -70,14 +68,14 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_forall_lt_resca
     · subst heq
       exact le_max_right _ _
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : ∀ i, 0 < Q i)
     (hQtend : Filter.Tendsto Q Filter.atTop Filter.atTop) (B : ℝ) :
     ∃ tol : ℝ, 0 < tol ∧ ∀ i, ∀ u ∈ Set.Icc 0 B,
       DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi u ≤ tol := by
   obtain ⟨Q₀, hQ₀, htail⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi one_pos (B := B)
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hQtend.eventually (Filter.eventually_ge_atTop Q₀))
-  obtain ⟨tol, htol⟩ := exists_forall_lt_rescalePinchingFunction_le Phi Q B N
+  obtain ⟨tol, htol⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_forall_lt_rescalePinchingFunction_le Phi Q B N
   refine ⟨max tol 1, lt_of_lt_of_le one_pos (le_max_right _ _), fun i u hu => ?_⟩
   by_cases hi : i < N
   · refine le_trans ?_ (le_max_left _ _)
@@ -92,7 +90,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
     TerminalParabolicRmBallBoundAtSameTime X start ρ := by
   obtain ⟨C, hC, hscl⟩ := hscl
   have hP : 0 < C / 4 := by linarith
-  obtain ⟨tol, htolpos, htol⟩ := pinchingTolerance_of_tendsto hPhi (fun i => X.scale_pos i)
+  obtain ⟨tol, htolpos, htol⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.pinchingTolerance_of_tendsto hPhi (fun i => X.scale_pos i)
     X.scale_tendsto (4 * (C / 4))
   have hKpos : 0 < 2 * (2 * Real.sqrt 3) * (C / 4 + tol + tol) :=
     mul_pos (by positivity : (0 : ℝ) < 2 * (2 * Real.sqrt 3)) (by linarith)
@@ -102,7 +100,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
     sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (X.term i).S t w basis horth ha
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hub : (X.term i).S.scalar t y ≤ 4 * (C / 4) := by linarith [hscl i t ht y hy]
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel) (by positivity) hbridge
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim (hcarrier i ht) y hP hub
   have hA : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (C / 4)) ≤ tol :=
     htol i (4 * (C / 4)) ⟨by linarith [hP], le_rfl⟩
@@ -113,11 +111,11 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
           DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) ≤
       2 * (2 * Real.sqrt 3) * (C / 4 + tol + tol) :=
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  have hsq : FlowMetricBall.rmNormSq (X.term i).S t y ≤
+  have hsq : Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S t y ≤
       (2 * (2 * Real.sqrt 3) * (C / 4 + tol + tol)) ^ 2 :=
     (Real.sqrt_le_iff.mp (hrm.trans hle)).2
-  have hcurv : FlowMetricBall.rmNormSq (X.term i).S t y =
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y := rfl
+  have hcurv : Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S t y =
+      curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y := rfl
   rwa [hcurv] at hsq
 
 theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTensorBound
@@ -128,7 +126,7 @@ theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTens
         TerminalParabolicScalarBallBoundAtSameTime X (-(modelDepth eps)) ρ)
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
-        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -146,20 +144,20 @@ theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTens
 @[expose] public section
 
 theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorBound
-    {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) (hK : 0 ≤ K) :
+    {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) (hK : 0 ≤ K) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-            (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+            (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
               0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
                 (X.term i).S.ricciAt s x (vec2 v v) ≤
                   ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
                     ((X.term i).S.metric s).inner x v v) →
               ∀ᶠ i in Filter.atTop, ∀ t ∈ Set.Icc (-(c / 2)) 0, ∀ y : (X.term i).M,
-                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t)
+                riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t)
                   (X.term i).basepoint y ≤ ENNReal.ofReal (c / Real.sqrt 2) →
-                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C := by
+                curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_eventually_curvDerivNormSq_le_at_boundedDistance hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -178,21 +176,21 @@ theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorB
     exact fun s hs => ⟨by linarith [hs.1, hdeep], hs.2⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hcomp : ∀ s ∈ Set.Icc t 0,
-      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) :=
+      RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)⟩
-  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := Topology.Manifold.ThreeSpaceModel)
+  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) ht.2 hK
     (fun s hs => hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)
     (fun s hs => hregular ⟨by linarith [hs.1, ht.1], hs.2⟩) hcomp
     (fun s hs => hric i s ⟨le_trans ht.1 hs.1, hs.2⟩) (X.term i).basepoint y
-  have ht_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t)
+  have ht_le : (riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((X.term i).S.metric t) (X.term i).basepoint y) (by positivity)).mp hy
-  have hzero_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
+  have hzero_le : (riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 := by
     linarith [hadd.1]
-  exact hi t ht y (by simpa only [Geometry.Metric.metricDistance] using hzero_le)
+  exact hi t ht y (by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hzero_le)
 
 theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ}
@@ -203,7 +201,7 @@ theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-        ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+        ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -229,16 +227,16 @@ theorem terminalParabolicScalarBallBoundAtSameTime_of_rmBallBoundAtSameTime
     exact mul_pos (by rw [h3]; norm_num) (Real.sqrt_pos.mpr hC)
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C, hpos, ?_⟩
   intro i t ht y hy
-  have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) 0 =
-      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) := rfl
-  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y) ≤ C := by
+  have hzero : curvCovDeriv (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) 0 =
+      metricRm04 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) := rfl
+  have hrm : normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+      (metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t) y) ≤ C := by
     have h0 := hb i t ht y hy
     rw [curvDerivNormSq, hzero, metricRm04_apply] at h0
     exact h0
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y
-  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric t) y
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdim] at hscal
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
@@ -260,7 +258,7 @@ theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBou
         TerminalParabolicScalarBallBoundAtSameTime X (-(modelDepth eps)) ρ)
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
-        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -333,8 +331,8 @@ def TerminalRmBallBoundAtZero {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def TerminalHigherDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, 1 ≤ a → ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
 
 theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBounds
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi) :
@@ -349,11 +347,11 @@ theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBound
     · obtain ⟨C, hC, hb⟩ := h0 rho hrho
       refine ⟨Real.sqrt C, fun i y hy => ?_⟩
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hy' : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
+      have hy' : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
-        (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
+        (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           ((X.term i).S.metric 0) (X.term i).basepoint y) hrho.le).mpr
-          (by simpa only [Geometry.Metric.metricDistance] using hy)
+          (by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hy)
       rw [curvDerivNorm]
       exact Real.sqrt_le_sqrt (hb i 0 ⟨le_rfl, le_rfl⟩ y hy')
     · exact hh rho hrho a (Nat.succ_le_of_lt ha)
@@ -375,7 +373,7 @@ abbrev TerminalRmBallBoundAtSameTimeShell.{v} (kappa sigma : ℝ) (Phi : ℝ →
 abbrev UniformRicciTensorBound.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
-      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -402,7 +400,7 @@ theorem terminalParabolicRmBallWindowShell_of_terminalRmBallBoundAtSameTimeShell
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps hp hle X rho hrho => ?_⟩
   have hwin := normalizedSequence_modelDepth_window X hp
   have hric' : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *

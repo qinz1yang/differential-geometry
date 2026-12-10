@@ -48,7 +48,6 @@ import all Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -56,10 +55,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -67,18 +66,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Geometry.Coordinates
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -112,10 +107,10 @@ lemma tendsto_lp_inner_integral
 
 def eigenvectorPouApprox
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (n : ℕ) : SmoothCcTensor g r s :=
-  pouSmul (I := I) (M := M) g r s α
-    (eigenvectorSmoothApprox (I := I) (M := M)
+  EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+    (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
       g r s i n).toCcTensor
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
@@ -124,14 +119,14 @@ lemma densityOnEuclid_mul_test_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (fun y => densityOnEuclid (I := I) g α y * ψ y) 2
+    MemLp (fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  have h_cd : ContDiff ℝ ∞ (fun y => densityOnEuclid (I := I) g α y * ψ y) :=
-    contDiff_mul_chartTest (I := I) (M := M) α
-      (densityOnEuclid_contDiffOn (I := I) g α) hψ hψ_support
-  have h_cs : HasCompactSupport (fun y => densityOnEuclid (I := I) g α y * ψ y) :=
-    hasCompactSupport_mul_of_hasCompactSupport (E := E) hψ_cs
+  have h_cd : ContDiff ℝ ∞ (fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y) :=
+    Elliptic.TensorRegularity.WeakSolution.contDiff_mul_chartTest (I := I) (M := M) α
+      (Elliptic.densityOnEuclid_contDiffOn (I := I) g α) hψ hψ_support
+  have h_cs : HasCompactSupport (fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y) :=
+    Elliptic.TensorRegularity.DirichletForm.hasCompactSupport_mul_of_hasCompactSupport (E := E) hψ_cs
   rw [chartLebesgueMeasure]
   exact (h_cd.continuous.memLp_of_hasCompactSupport h_cs).restrict _
 
@@ -147,7 +142,7 @@ private def principalSymbolTest
     (g : SmoothRiemannianMetric I M) (α : M)
     (ψ : EuclN → ℝ) (i' : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y => ∑ j : Fin (Module.finrank ℝ E),
-    weightedInvGramOnEuclid (I := I) g α i' j y *
+    Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y *
       (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -172,7 +167,7 @@ private lemma principalSymbolTest_memLp
     intro y hy
     rw [Function.mem_support] at hy
     by_contra hyψ
-    exact hy (euclidPartial_eq_zero_of_notMem_tsupport j hyψ)
+    exact hy (Elliptic.TensorRegularity.DirichletForm.euclidPartial_eq_zero_of_notMem_tsupport j hyψ)
   have hdψ_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (euclidPartial (E := E) j ψ) ⊆
         chartTargetEuclid (I := I) (M := M) α := by
@@ -181,18 +176,18 @@ private lemma principalSymbolTest_memLp
     intro z hz
     rw [Function.mem_support] at hz
     by_contra hz'
-    exact hz (euclidPartial_eq_zero_of_notMem_tsupport j hz')
+    exact hz (Elliptic.TensorRegularity.DirichletForm.euclidPartial_eq_zero_of_notMem_tsupport j hz')
   have hgram : ∀ j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun y => weightedInvGramOnEuclid (I := I) g α i' j y)
+      (fun y => Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y)
       (chartTargetEuclid (I := I) (M := M) α) := by
     intro j
     refine (weightedInvGramEuclid_contDiffOn (I := I) (M := M) g α i' j).congr ?_
     intro y _
-    rw [weightedInvGramEuclid_eq_weightedInvGramOnEuclid (I := I) (M := M)
+    rw [Elliptic.TensorRegularity.WeakSolution.weightedInvGramEuclid_eq_weightedInvGramOnEuclid (I := I) (M := M)
       g α i' j]
   have hpst_eq : principalSymbolTest (I := I) (M := M) g α ψ i' =
       fun y => ∑ j : Fin (Module.finrank ℝ E),
-        weightedInvGramOnEuclid (I := I) g α i' j y *
+        Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y *
           euclidPartial (E := E) j ψ y := by
     funext y
     simp only [principalSymbolTest]
@@ -200,16 +195,16 @@ private lemma principalSymbolTest_memLp
     rw [euclidPartial_def]
   rw [hpst_eq, chartLebesgueMeasure]
   have hsum_memLp : MemLp (fun y => ∑ j : Fin (Module.finrank ℝ E),
-        weightedInvGramOnEuclid (I := I) g α i' j y *
+        Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y *
           euclidPartial (E := E) j ψ y) 2 (volume : Measure EuclN) := by
     refine memLp_finsetSum (μ := (volume : Measure EuclN))
       (Finset.univ : Finset (Fin (Module.finrank ℝ E))) (fun j _ => ?_)
-    have hcd : ContDiff ℝ ∞ (fun y => weightedInvGramOnEuclid (I := I) g α i' j y *
+    have hcd : ContDiff ℝ ∞ (fun y => Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y *
         euclidPartial (E := E) j ψ y) :=
-      contDiff_mul_chartTest (I := I) (M := M) α (hgram j) (hdψ_cd j) (hdψ_support j)
-    have hcs : HasCompactSupport (fun y => weightedInvGramOnEuclid (I := I) g α i' j y *
+      Elliptic.TensorRegularity.WeakSolution.contDiff_mul_chartTest (I := I) (M := M) α (hgram j) (hdψ_cd j) (hdψ_support j)
+    have hcs : HasCompactSupport (fun y => Elliptic.weightedInvGramOnEuclid (I := I) g α i' j y *
         euclidPartial (E := E) j ψ y) :=
-      hasCompactSupport_mul_of_hasCompactSupport (E := E) (hdψ_cs j)
+      Elliptic.TensorRegularity.DirichletForm.hasCompactSupport_mul_of_hasCompactSupport (E := E) (hdψ_cs j)
     exact hcd.continuous.memLp_of_hasCompactSupport hcs
   exact hsum_memLp.restrict _
 
@@ -221,14 +216,14 @@ lemma density_coeff_test_memLp
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (fun y => densityOnEuclid (I := I) g α y * c y * ψ y) 2
+    MemLp (fun y => Elliptic.densityOnEuclid (I := I) g α y * c y * ψ y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  have hcd : ContDiff ℝ ∞ (fun y => densityOnEuclid (I := I) g α y * c y * ψ y) :=
-    contDiff_mul_chartTest (I := I) (M := M) α
-      ((densityOnEuclid_contDiffOn (I := I) g α).mul hc) hψ hψ_support
+  have hcd : ContDiff ℝ ∞ (fun y => Elliptic.densityOnEuclid (I := I) g α y * c y * ψ y) :=
+    Elliptic.TensorRegularity.WeakSolution.contDiff_mul_chartTest (I := I) (M := M) α
+      ((Elliptic.densityOnEuclid_contDiffOn (I := I) g α).mul hc) hψ hψ_support
   have hcs : HasCompactSupport
-      (fun y => densityOnEuclid (I := I) g α y * c y * ψ y) := by
+      (fun y => Elliptic.densityOnEuclid (I := I) g α y * c y * ψ y) := by
     refine HasCompactSupport.of_support_subset_isCompact
       (K := tsupport ψ) hψ_cs ?_
     intro y hy
@@ -243,8 +238,8 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 lemma pouSmul_eq_scalarSmul
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) :
-    pouSmul (I := I) (M := M) g r s α S =
-      scalarSmul (I := I) (M := M) g r s (chartAtlasPOU I M α) S := rfl
+    EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α S =
+      CovGrad.Product.scalarSmul (I := I) (M := M) g r s (chartAtlasPOU I M α) S := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -255,18 +250,18 @@ lemma density_memLp2_test_integrable
         (chartTargetEuclid (I := I) (M := M) α)))
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    Integrable (fun y => densityOnEuclid (I := I) g α y * w y * ψ y)
+    Integrable (fun y => Elliptic.densityOnEuclid (I := I) g α y * w y * ψ y)
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  have hm_memLp : MemLp (fun y => densityOnEuclid (I := I) g α y * ψ y) 2
+  have hm_memLp : MemLp (fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
     have h := densityOnEuclid_mul_test_memLp (I := I) (M := M) g α hψ hψ_cs hψ_support
     rw [chartLebesgueMeasure] at h
     exact h
   have hprod : MemLp (fun y => w y *
-      (fun y => densityOnEuclid (I := I) g α y * ψ y) y) 1
+      (fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y) y) 1
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) :=
     hw.fun_mul (r := 1) hm_memLp
@@ -287,18 +282,18 @@ lemma density_coeff_memLp2_test_integrable
         (chartTargetEuclid (I := I) (M := M) α)))
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    Integrable (fun y => densityOnEuclid (I := I) g α y * (c y * w y) * ψ y)
+    Integrable (fun y => Elliptic.densityOnEuclid (I := I) g α y * (c y * w y) * ψ y)
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  have hm_memLp : MemLp (fun y => densityOnEuclid (I := I) g α y * c y * ψ y) 2
+  have hm_memLp : MemLp (fun y => Elliptic.densityOnEuclid (I := I) g α y * c y * ψ y) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
     have h := density_coeff_test_memLp (I := I) (M := M) g α hc hψ hψ_cs hψ_support
     rw [chartLebesgueMeasure] at h
     exact h
   have hprod : MemLp (fun y => w y *
-      (fun y => densityOnEuclid (I := I) g α y * c y * ψ y) y) 1
+      (fun y => Elliptic.densityOnEuclid (I := I) g α y * c y * ψ y) y) 1
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) :=
     hw.fun_mul (r := 1) hm_memLp
@@ -310,33 +305,33 @@ lemma density_coeff_memLp2_test_integrable
 omit [CompleteSpace E] in
 lemma eigenvectorPouApprox_component_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (n : ℕ) :
-    tsupport (tensorComponentEuclid (I := I) (M := M) g r s
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s) (n : ℕ) :
+    tsupport (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀) ⊆
       chartPouKernel (I := I) (M := M) α := by
   rw [eigenvectorPouApprox,
-    ← tensorChartComponent_eq_tensorComponentEuclid_pouSmul]
+    ← EigenvectorWeakSolution.Component.tensorChartComponent_eq_tensorComponentEuclid_pouSmul]
   exact tensorChartComponent_tsupport_subset_chartPouKernel (I := I) (M := M)
     g r s _ α P₀.1 P₀.2
 
 omit [CompleteSpace E] in
 lemma eigenvectorPouApprox_tsupport_subset_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (n : ℕ) :
     tsupport (eigenvectorPouApprox (I := I) (M := M)
         g r s i α n).toFun ⊆ (chartAt H α).source :=
-  pouSmul_tsupport_subset_chartSource (I := I) (M := M) g r s α _
+  EigenvectorWeakSolution.Component.pouSmul_tsupport_subset_chartSource (I := I) (M := M) g r s α _
 
 omit [CompleteSpace E] in
 private lemma eigenvectorPouApprox_component_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (n : ℕ) :
-    ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s) (n : ℕ) :
+    ContDiff ℝ ∞ (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
       (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀) :=
-  tensorComponentEuclid_contDiff (I := I) (M := M) g r s
+  Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_contDiff (I := I) (M := M) g r s
     (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀
     (eigenvectorPouApprox_tsupport_subset_source (I := I) (M := M)
       g r s i α n)
@@ -344,11 +339,11 @@ private lemma eigenvectorPouApprox_component_contDiff
 omit [CompleteSpace E] in
 private lemma euclidPartial_eigenvectorPouApprox_component_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
     ContDiff ℝ ∞ (euclidPartial (E := E) k
-      (tensorComponentEuclid (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀)) :=
   euclidPartial_contDiff (E := E)
     (eigenvectorPouApprox_component_contDiff (I := I) (M := M)
@@ -357,11 +352,11 @@ private lemma euclidPartial_eigenvectorPouApprox_component_contDiff
 omit [CompleteSpace E] in
 private lemma euclidPartial_eigenvectorPouApprox_component_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
     HasCompactSupport (euclidPartial (E := E) k
-      (tensorComponentEuclid (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀)) := by
   classical
@@ -374,7 +369,7 @@ private lemma euclidPartial_eigenvectorPouApprox_component_hasCompactSupport
   refine hy ?_
   have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
     (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
-  have hu_evt : (tensorComponentEuclid (I := I) (M := M) g r s
+  have hu_evt : (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
       (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀)
       =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
     Filter.eventually_of_mem (hopen_c.mem_nhds hyK)
@@ -387,11 +382,11 @@ private lemma euclidPartial_eigenvectorPouApprox_component_hasCompactSupport
 omit [CompleteSpace E] in
 private lemma euclidPartial_eigenvectorPouApprox_component_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
     MemLp (euclidPartial (E := E) k
-        (tensorComponentEuclid (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀)) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
@@ -404,64 +399,64 @@ private lemma euclidPartial_eigenvectorPouApprox_component_memLp
 omit [CompleteSpace E] in
 private lemma eigenvectorChartPartialCLM_smoothApprox_coeFn_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
-    ((eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
-        (smoothToTensorH1Compl (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+    ((ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
+        (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n)) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α]
       euclidPartial (E := E) k
-        (tensorComponentEuclid (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) := by
   classical
   have hμ : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  have h1 := eigenvectorChartPartialLp_approx_coeFn (I := I) (M := M)
+  have h1 := ChartPartial.eigenvectorChartPartialLp_approx_coeFn (I := I) (M := M)
     g r s i α P₀ k n
   have h2 := chosenWeakPartialOrZero_tensorChartComponent_ae_eq (I := I) (M := M)
-    g r s (eigenvectorSmoothApprox (I := I) (M := M)
+    g r s (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
       g r s i n).toCcTensor
     α P₀.1 P₀.2 k
-  have h3 : tensorChartComponent (I := I) (M := M) g r s
-        (eigenvectorSmoothApprox (I := I) (M := M)
+  have h3 : Tensor.Components.tensorChartComponent (I := I) (M := M) g r s
+        (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
           g r s i n).toCcTensor
         α P₀.1 P₀.2 =
-      tensorComponentEuclid (I := I) (M := M) g r s
+      Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀ := by
     rw [eigenvectorPouApprox]
-    exact tensorChartComponent_eq_tensorComponentEuclid_pouSmul (I := I) (M := M)
+    exact EigenvectorWeakSolution.Component.tensorChartComponent_eq_tensorComponentEuclid_pouSmul (I := I) (M := M)
       g r s α _ P₀
   have hsmul := Lp.coeFn_smul (i.fst.val)⁻¹
-    (eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
-      (smoothToTensorH1Compl (I := I) (M := M) g r s
-        (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)))
-  have h4 : ((eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
-        (smoothToTensorH1Compl (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+    (ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
+      (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+        (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M) g r s i n)))
+  have h4 : ((ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
+        (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n)) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α]
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k
-        (tensorChartComponent (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor
           α P₀.1 P₀.2)
         (chartTargetEuclid (I := I) (M := M) α) := by
     have hcomb := hsmul.symm.trans h1
     filter_upwards [hcomb] with y hy
-    have hyeq : (i.fst.val)⁻¹ • ((eigenvectorChartPartialCLM (I := I) (M := M)
+    have hyeq : (i.fst.val)⁻¹ • ((ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M)
         g r s α P₀ k
-        (smoothToTensorH1Compl (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+        (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n)) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y =
       (i.fst.val)⁻¹ • chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k
-        (tensorChartComponent (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor
           α P₀.1 P₀.2)
         (chartTargetEuclid (I := I) (M := M) α) y := hy
@@ -472,14 +467,14 @@ private lemma eigenvectorChartPartialCLM_smoothApprox_coeFn_eq
 omit [CompleteSpace E] in
 private lemma euclidPartial_eigenvectorPouApprox_toLp_eq_clm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
     (euclidPartial_eigenvectorPouApprox_component_memLp (I := I) (M := M)
         g r s i α P₀ k n).toLp _ =
-      eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
-        (smoothToTensorH1Compl (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
+      ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
+        (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n)) := by
   refine Lp.ext ?_
   refine (MemLp.coeFn_toLp _).trans ?_
@@ -489,25 +484,25 @@ private lemma euclidPartial_eigenvectorPouApprox_toLp_eq_clm
 omit [CompleteSpace E] in
 private lemma euclidPartial_eigenvectorPouApprox_toLp_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
     Filter.Tendsto
       (fun n => (euclidPartial_eigenvectorPouApprox_component_memLp
         (I := I) (M := M) g r s i α P₀ k n).toLp _)
       atTop
       (𝓝 (i.fst.val •
-        eigenvectorChartPartialLp (I := I) (M := M)
+        ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
           g r s i α P₀ k)) := by
   classical
   have hμ : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  have h_base := eigenvectorChartPartialLp_tendsto (I := I) (M := M)
+  have h_base := ChartPartial.eigenvectorChartPartialLp_tendsto (I := I) (M := M)
     g r s i α P₀ k
   have h_scaled := h_base.const_smul i.fst.val
   have h_eq : ∀ n : ℕ, i.fst.val • ((i.fst.val)⁻¹ •
-        eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
-          (smoothToTensorH1Compl (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M)
+        ChartPartial.eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k
+          (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorSmoothApprox (I := I) (M := M)
               g r s i n))) =
       (euclidPartial_eigenvectorPouApprox_component_memLp
         (I := I) (M := M) g r s i α P₀ k n).toLp _ := by
@@ -520,21 +515,21 @@ private lemma euclidPartial_eigenvectorPouApprox_toLp_tendsto
 omit [CompleteSpace E] in
 private lemma principalIntegrand_eigenvectorPouApprox_eqOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (n : ℕ) :
     Set.EqOn
-      ((tensorPrincipalForm (I := I) (M := M) g α
+      ((Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
           (chartPouKernel_isCompact (I := I) (M := M) α)
           (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).principalIntegrand
-        (tensorComponentEuclid (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ)
       (fun y => ∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α k l y *
+          Elliptic.weightedInvGramOnEuclid (I := I) g α k l y *
             euclidPartial (E := E) k
-              (tensorComponentEuclid (I := I) (M := M) g r s
+              (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
                 (eigenvectorPouApprox (I := I) (M := M)
                   g r s i α n) α P₀)
               y *
@@ -543,32 +538,32 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
   classical
   intro y hy
   by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-  · have hPI := weightedInvGram_principalIntegrand_eq (I := I) (M := M) g α
+  · have hPI := Elliptic.TensorRegularity.DirichletForm.weightedInvGram_principalIntegrand_eq (I := I) (M := M) g α
       (chartPouKernel_isCompact (I := I) (M := M) α)
       (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-      (tensorComponentEuclid (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ hyK
     rw [← hPI, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [show weightedInvGramOnEuclid (I := I) g α k l y =
-        densityOnEuclid (I := I) g α y *
+    rw [show Elliptic.weightedInvGramOnEuclid (I := I) g α k l y =
+        Elliptic.densityOnEuclid (I := I) g α y *
           chartInvGramEuclid (I := I) g α k l y from by
-      rw [← weightedInvGramEuclid_eq_weightedInvGramOnEuclid (I := I) (M := M)
+      rw [← Elliptic.TensorRegularity.WeakSolution.weightedInvGramEuclid_eq_weightedInvGramOnEuclid (I := I) (M := M)
         g α k l]; rfl]
     ring
   · have hu_partial_zero : ∀ k : Fin (Module.finrank ℝ E),
         euclidPartial (E := E) k
-          (tensorComponentEuclid (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M)
               g r s i α n) α P₀)
           y = 0 := by
       intro k
       have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
         (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
-      have hu_evt : (tensorComponentEuclid (I := I) (M := M) g r s
+      have hu_evt : (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀)
           =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
@@ -579,10 +574,10 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
       rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
         fderiv_const_apply, zero_apply]
     have hLHS_zero :
-        (tensorPrincipalForm (I := I) (M := M) g α
+        (Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
             (chartPouKernel_isCompact (I := I) (M := M) α)
             (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).principalIntegrand
-          (tensorComponentEuclid (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M)
               g r s i α n) α P₀)
           ψ y = 0 := by
@@ -594,9 +589,9 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
     have hRHS_zero :
         (fun y => ∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α k l y *
+            Elliptic.weightedInvGramOnEuclid (I := I) g α k l y *
               euclidPartial (E := E) k
-                (tensorComponentEuclid (I := I) (M := M) g r s
+                (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
                   (eigenvectorPouApprox (I := I) (M := M)
                     g r s i α n) α P₀)
                 y *
@@ -608,28 +603,28 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
 omit [CompleteSpace E] in
 private lemma bilin_eigenvectorPouApprox_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (_hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) (n : ℕ) :
-    (tensorPrincipalForm (I := I) (M := M) g α
+    (Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
-      (tensorComponentEuclid (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ =
       ∑ i' : Fin (Module.finrank ℝ E),
         ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y) *
           euclidPartial (E := E) i'
-            (tensorComponentEuclid (I := I) (M := M) g r s
+            (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
               (eigenvectorPouApprox (I := I) (M := M)
                 g r s i α n) α P₀)
             y ∂(chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  set uₙ : EuclN → ℝ := tensorComponentEuclid (I := I) (M := M) g r s
+  set uₙ : EuclN → ℝ := Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
     (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀
     with huₙ_def
-  set Bform := tensorPrincipalForm (I := I) (M := M) g α
+  set Bform := Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
     (chartPouKernel_isCompact (I := I) (M := M) α)
     (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) with hBform_def
   have hcTE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
@@ -642,7 +637,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     intro y
     change Bform.principalIntegrand uₙ ψ y + Bform.c y * uₙ y * ψ y =
       Bform.principalIntegrand uₙ ψ y
-    rw [hBform_def, tensorPrincipalForm_c_apply (I := I) (M := M) g α
+    rw [hBform_def, Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm_c_apply (I := I) (M := M) g α
       (chartPouKernel_isCompact (I := I) (M := M) α)
       (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) y]
     simp only [zero_mul, add_zero]
@@ -654,7 +649,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     refine Finset.sum_eq_zero (fun a _ => Finset.sum_eq_zero (fun b _ => ?_))
     rw [show (fderiv ℝ ψ y) (EuclideanSpace.single b 1) =
         euclidPartial (E := E) b ψ y from (euclidPartial_def _ _ _).symm,
-      euclidPartial_eq_zero_of_notMem_tsupport (E := E) b hyψ]
+      Elliptic.TensorRegularity.DirichletForm.euclidPartial_eq_zero_of_notMem_tsupport (E := E) b hyψ]
     exact mul_zero _
   have hPI_volume_to_target :
       ∫ y, Bform.principalIntegrand uₙ ψ y ∂(volume : Measure EuclN) =
@@ -667,7 +662,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
           (∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α k l y *
+              Elliptic.weightedInvGramOnEuclid (I := I) g α k l y *
                 euclidPartial (E := E) k uₙ y *
                 euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) := by
     refine MeasureTheory.setIntegral_congr_fun hcTE_meas ?_
@@ -679,7 +674,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
           (∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α k l y *
+              Elliptic.weightedInvGramOnEuclid (I := I) g α k l y *
                 euclidPartial (E := E) k uₙ y *
                 euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) =
         ∑ i' : Fin (Module.finrank ℝ E),
@@ -697,7 +692,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
             (I := I) (M := M) g r s i α P₀ k n))
     change ∫ y, (∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α k l y *
+          Elliptic.weightedInvGramOnEuclid (I := I) g α k l y *
             euclidPartial (E := E) k uₙ y *
             euclidPartial (E := E) l ψ y)
         ∂(chartLebesgueMeasure (I := I) (M := M) α) = _
@@ -716,15 +711,15 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
 omit [CompleteSpace E] in
 lemma bilin_eigenvectorPouApprox_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     Filter.Tendsto
-      (fun n => (tensorPrincipalForm (I := I) (M := M) g α
+      (fun n => (Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
           (chartPouKernel_isCompact (I := I) (M := M) α)
           (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
-        (tensorComponentEuclid (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ)
       atTop
@@ -732,8 +727,8 @@ lemma bilin_eigenvectorPouApprox_tendsto
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
           (∑ i' : Fin (Module.finrank ℝ E),
             ∑ j' : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' j' y *
-                eigenvectorChartWeakPartial (I := I) (M := M)
+              Elliptic.weightedInvGramOnEuclid (I := I) g α i' j' y *
+                ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
                   g r s i α P₀ i' y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j' 1))
           ∂(volume : Measure EuclN))) := by
@@ -750,7 +745,7 @@ lemma bilin_eigenvectorPouApprox_tendsto
         atTop
         (𝓝 (∫ y, (mtest i' : EuclN → ℝ) y *
           ((i.fst.val •
-            eigenvectorChartPartialLp (I := I) (M := M)
+            ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
               g r s i α P₀ i' :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
           ∂(chartLebesgueMeasure (I := I) (M := M) α))) := by
@@ -766,7 +761,7 @@ lemma bilin_eigenvectorPouApprox_tendsto
         ∂(chartLebesgueMeasure (I := I) (M := M) α) =
       ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y) *
         euclidPartial (E := E) i'
-          (tensorComponentEuclid (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M)
               g r s i α n) α P₀)
           y ∂(chartLebesgueMeasure (I := I) (M := M) α) := by
@@ -779,10 +774,10 @@ lemma bilin_eigenvectorPouApprox_tendsto
         (I := I) (M := M) g r s i α P₀ i' n)] with y hy_m hy_g
     rw [hy_m, hy_g]
   have h_bilin_n : ∀ n : ℕ,
-      (tensorPrincipalForm (I := I) (M := M) g α
+      (Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
           (chartPouKernel_isCompact (I := I) (M := M) α)
           (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
-        (tensorComponentEuclid (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ =
       ∑ i' : Fin (Module.finrank ℝ E),
@@ -805,7 +800,7 @@ lemma bilin_eigenvectorPouApprox_tendsto
         (𝓝 (∑ i' : Fin (Module.finrank ℝ E),
           ∫ y, (mtest i' : EuclN → ℝ) y *
             ((i.fst.val •
-              eigenvectorChartPartialLp (I := I) (M := M)
+              ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
                 g r s i α P₀ i' :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
             ∂(chartLebesgueMeasure (I := I) (M := M) α))) :=
@@ -815,7 +810,7 @@ lemma bilin_eigenvectorPouApprox_tendsto
       ∑ i' : Fin (Module.finrank ℝ E),
         ∫ y, (mtest i' : EuclN → ℝ) y *
           ((i.fst.val •
-            eigenvectorChartPartialLp (I := I) (M := M)
+            ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
               g r s i α P₀ i' :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
           ∂(chartLebesgueMeasure (I := I) (M := M) α) =
@@ -823,23 +818,23 @@ lemma bilin_eigenvectorPouApprox_tendsto
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
           (∑ i' : Fin (Module.finrank ℝ E),
             ∑ j' : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' j' y *
-                eigenvectorChartWeakPartial (I := I) (M := M)
+              Elliptic.weightedInvGramOnEuclid (I := I) g α i' j' y *
+                ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
                   g r s i α P₀ i' y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j' 1))
           ∂(volume : Measure EuclN) := by
     have h_summand : ∀ i' : Fin (Module.finrank ℝ E),
         ∫ y, (mtest i' : EuclN → ℝ) y *
           ((i.fst.val •
-            eigenvectorChartPartialLp (I := I) (M := M)
+            ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
               g r s i α P₀ i' :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
           ∂(chartLebesgueMeasure (I := I) (M := M) α) =
         i.fst.val *
           ∫ y in chartTargetEuclid (I := I) (M := M) α,
             (∑ j' : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' j' y *
-                eigenvectorChartWeakPartial (I := I) (M := M)
+              Elliptic.weightedInvGramOnEuclid (I := I) g α i' j' y *
+                ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
                   g r s i α P₀ i' y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j' 1))
             ∂(volume : Measure EuclN) := by
@@ -849,38 +844,38 @@ lemma bilin_eigenvectorPouApprox_tendsto
           principalSymbolTest (I := I) (M := M) g α ψ i' := by
         rw [hmtest_def]; exact MemLp.coeFn_toLp _
       have h_g_ae : ((i.fst.val •
-            eigenvectorChartPartialLp (I := I) (M := M)
+            ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
               g r s i α P₀ i' :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
           =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
           fun y => i.fst.val •
-            eigenvectorChartWeakPartial (I := I) (M := M)
+            ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
               g r s i α P₀ i' y :=
         Lp.coeFn_smul i.fst.val
-          (eigenvectorChartPartialLp (I := I) (M := M)
+          (ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
             g r s i α P₀ i')
       have h_ae_prod :
           (fun y => (mtest i' : EuclN → ℝ) y *
             ((i.fst.val •
-              eigenvectorChartPartialLp (I := I) (M := M)
+              ChartPartial.eigenvectorChartPartialLp (I := I) (M := M)
                 g r s i α P₀ i' :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
           fun y => i.fst.val *
             (principalSymbolTest (I := I) (M := M) g α ψ i' y *
-              eigenvectorChartWeakPartial (I := I) (M := M)
+              ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
                 g r s i α P₀ i' y) := by
         filter_upwards [h_m_ae, h_g_ae] with y hy_m hy_g
         rw [hy_m, hy_g, smul_eq_mul]; ring
       rw [integral_congr_ae h_ae_prod, MeasureTheory.integral_const_mul]
       congr 1
       change ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y *
-          eigenvectorChartWeakPartial (I := I) (M := M)
+          ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
             g r s i α P₀ i' y)
           ∂((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) = _
       refine MeasureTheory.setIntegral_congr_fun
-        (chartTargetEuclid_measurableSet (I := I) (M := M) α) (fun y _ => ?_)
+        (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α) (fun y _ => ?_)
       simp only [principalSymbolTest]
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl (fun j' _ => ?_)
@@ -889,18 +884,18 @@ lemma bilin_eigenvectorPouApprox_tendsto
     congr 1
     have h_inner_integrable : ∀ i' : Fin (Module.finrank ℝ E),
         Integrable (fun y => ∑ j' : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i' j' y *
-            eigenvectorChartWeakPartial (I := I) (M := M)
+          Elliptic.weightedInvGramOnEuclid (I := I) g α i' j' y *
+            ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
               g r s i α P₀ i' y *
             (fderiv ℝ ψ y) (EuclideanSpace.single j' 1))
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
       intro i'
-      have hwp_memLp : MemLp (eigenvectorChartWeakPartial (I := I) (M := M)
+      have hwp_memLp : MemLp (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
           g r s i α P₀ i') 2
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
-        have h : MemLp (fun y => ((eigenvectorChartPartialLp
+        have h : MemLp (fun y => ((ChartPartial.eigenvectorChartPartialLp
             (I := I) (M := M) g r s i α P₀ i' :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) 2
             (chartLebesgueMeasure (I := I) (M := M) α) :=
@@ -912,14 +907,14 @@ lemma bilin_eigenvectorPouApprox_tendsto
         exact principalSymbolTest_memLp (I := I) (M := M) g α hψ hψ_cs
           hψ_support i'
       have hprod : MemLp (fun y => principalSymbolTest (I := I) (M := M) g α ψ i' y *
-          eigenvectorChartWeakPartial (I := I) (M := M)
+          ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
             g r s i α P₀ i' y) 1
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) :=
         hpst_memLp.fun_mul (r := 1) hwp_memLp
       have hprod_int : Integrable (fun y =>
           principalSymbolTest (I := I) (M := M) g α ψ i' y *
-            eigenvectorChartWeakPartial (I := I) (M := M)
+            ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
               g r s i α P₀ i' y)
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) :=
@@ -932,10 +927,10 @@ lemma bilin_eigenvectorPouApprox_tendsto
       ring
     rw [← MeasureTheory.integral_finsetSum _
       (fun i' _ => h_inner_integrable i')]
-  rw [show (fun n => (tensorPrincipalForm (I := I) (M := M) g α
+  rw [show (fun n => (Elliptic.TensorRegularity.WeakSolution.tensorPrincipalForm (I := I) (M := M) g α
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
-      (tensorComponentEuclid (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ) =
       (fun n => ∑ i' : Fin (Module.finrank ℝ E),
@@ -947,9 +942,9 @@ lemma bilin_eigenvectorPouApprox_tendsto
   rw [← h_limit_eq]
   exact h_sum_tendsto
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
 
 end

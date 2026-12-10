@@ -8,15 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -30,7 +29,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open ObservedHistory in
+open EventData.ObservedHistory in
 theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -92,7 +91,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
                 y b)) :
@@ -100,7 +99,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) r,
-        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a) := by
@@ -170,7 +169,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (L n).metric y)
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (L n).metric y)
         continuous_const) hsub
   have hradius : α / Real.sqrt (A * Q n) = a / Real.sqrt (Q n) := by
     rw [Real.sqrt_mul hAp.le]

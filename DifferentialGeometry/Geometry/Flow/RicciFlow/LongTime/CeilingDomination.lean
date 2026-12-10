@@ -9,10 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Manifold ContDiff
 
@@ -44,7 +42,7 @@ theorem max_fine_le (Γ : ClosedBirthConstants) :
   max_le (coarseFine_le Γ) (nine_le Γ)
 
 theorem surgeryFirstCeiling_le_firstCeiling (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
   first_ceiling_le_first_closed_term_ceiling _ Γ
 
 theorem coarseFine_le_secondCeiling (Γ : ClosedBirthConstants) :
@@ -55,7 +53,7 @@ theorem coarseFine_le_secondCeiling (Γ : ClosedBirthConstants) :
   linarith
 
 theorem surgerySecondCeiling_le_secondCeiling (Γ : ClosedBirthConstants) :
-    surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   second_ceiling_le_second_closed_term_ceiling _ Γ
 
 theorem coarseTime_le (Γ : ClosedBirthConstants) :
@@ -90,7 +88,7 @@ theorem thirteenK_mul_fineEta_le (ε : ℝ) :
   linarith
 
 theorem smallEta_le_backgroundJetSmallness (ε : ℝ) :
-    p6FineEta ε ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊ :=
+    p6FineEta ε ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊ :=
   (min_le_right _ _).trans (min_le_right _ _)
 
 theorem fineEta_lt_neckTol {ε : ℝ} (hε : 0 < ε) :

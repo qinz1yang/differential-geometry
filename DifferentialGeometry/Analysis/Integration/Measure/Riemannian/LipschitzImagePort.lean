@@ -18,7 +18,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,50 +83,50 @@ private theorem volume_image_chart_le
   have him : MeasurableSet (F '' S) :=
     measurableSet_of_isSigmaCompact (hS.image_of_continuousOn (hFcont.mono hSU))
   let w : E → ℝ≥0∞ := Ψ.source.piecewise
-    (fun y => ENNReal.ofReal (paramDensity h Ψ y)) (fun _ => 0)
+    (fun y => ENNReal.ofReal (Parametric.paramDensity h Ψ y)) (fun _ => 0)
   have hw : Measurable w := ContinuousOn.measurable_piecewise
-    (ENNReal.continuous_ofReal.comp_continuousOn (paramDensity_contOn h Ψ))
+    (ENNReal.continuous_ofReal.comp_continuousOn (Parametric.paramDensity_contOn h Ψ))
     continuousOn_const Ψ.open_source.measurableSet
   have hwF (x : E) (hx : x ∈ U) :
-      w (F x) = ENNReal.ofReal (paramDensity h Ψ (F x)) := by
+      w (F x) = ENNReal.ofReal (Parametric.paramDensity h Ψ (F x)) := by
     exact Set.piecewise_eq_of_mem _ _ _ (hFΨ hx)
-  rw [riemannianVolumeMeasure_image_param_eq h Ψ him
+  rw [Parametric.riemannianVolumeMeasure_image_param_eq h Ψ him
       (image_subset_iff.mpr (hFΨ.mono_left hSU)),
-    riemannianVolumeMeasure_image_param_eq g Φ hSm (hSU.trans hUΦ)]
+    Parametric.riemannianVolumeMeasure_image_param_eq g Φ hSm (hSU.trans hUΦ)]
   calc
-    (∫⁻ y in F '' S, ENNReal.ofReal (paramDensity h Ψ y) ∂modelHaar) =
-        ∫⁻ y in F '' S, w y ∂modelHaar := by
+    (∫⁻ y in F '' S, ENNReal.ofReal (Parametric.paramDensity h Ψ y) ∂Chart.modelHaar) =
+        ∫⁻ y in F '' S, w y ∂Chart.modelHaar := by
       apply setLIntegral_congr_fun him
       rintro y ⟨x, hx, rfl⟩
       exact (hwF x (hSU hx)).symm
-    _ ≤ ∫⁻ x in S, w (F x) * ENNReal.ofReal |(fderiv ℝ F x).det| ∂modelHaar :=
-      image_lintegral_le_of_locallyLipschitzOn modelHaar hU hSm hSU hF hLip hw
-    _ ≤ ∫⁻ x in S, ENNReal.ofReal (paramDensity g Φ x) ∂modelHaar := by
+    _ ≤ ∫⁻ x in S, w (F x) * ENNReal.ofReal |(fderiv ℝ F x).det| ∂Chart.modelHaar :=
+      image_lintegral_le_of_locallyLipschitzOn Chart.modelHaar hU hSm hSU hF hLip hw
+    _ ≤ ∫⁻ x in S, ENNReal.ofReal (Parametric.paramDensity g Φ x) ∂Chart.modelHaar := by
       apply lintegral_mono_ae
-      have hd : ∀ᵐ x ∂(modelHaar (E := E)), x ∈ U → DifferentiableAt ℝ F x := by
+      have hd : ∀ᵐ x ∂(Chart.modelHaar (E := E)), x ∈ U → DifferentiableAt ℝ F x := by
         filter_upwards [hLip.ae_differentiableWithinAt_of_mem
-          (μ := modelHaar (E := E))] with x hx
+          (μ := Chart.modelHaar (E := E))] with x hx
         exact fun hxU => (hx hxU).differentiableAt (hU.mem_nhds hxU)
       filter_upwards [ae_restrict_of_ae hd, ae_restrict_mem hSm] with x hx hxS
       have hxU := hSU hxS
       have hFx := hx hxU
       have hΦ := Φ.mdifferentiableAt one_ne_zero (hUΦ hxU)
       have hΨ := Ψ.mdifferentiableAt one_ne_zero (hFΨ hxU)
-      have hc := paramDensity_le_of_inner_mfderiv_le g h
+      have hc := Parametric.paramDensity_le_of_inner_mfderiv_le g h
         (u := Φ) (v := Ψ ∘ F) (x := x)
-        (LinearMap.ker_eq_bot.mp (paramDeriv_ker Φ (hUΦ hxU)))
+        (LinearMap.ker_eq_bot.mp (Parametric.paramDeriv_ker Φ (hUΦ hxU)))
         (inner_mfderiv_le_of_eventually_edist_le g h hΦ
           (hΨ.comp x hFx.mdifferentiableAt)
           (Filter.eventually_of_mem (hU.mem_nhds hxU) fun y hy => hshort x hxU y hy))
       rw [paramDensity_comp h hΨ hFx] at hc
       rw [hwF x hxU]
       calc
-        _ = ENNReal.ofReal (|(fderiv ℝ F x).det| * paramDensity h Ψ (F x)) := by
+        _ = ENNReal.ofReal (|(fderiv ℝ F x).det| * Parametric.paramDensity h Ψ (F x)) := by
           rw [ENNReal.ofReal_mul (abs_nonneg _), mul_comm]
         _ ≤ _ := ENNReal.ofReal_le_ofReal hc
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_open_volume_image_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : C(M, N)) (p : M)
@@ -152,8 +152,8 @@ private theorem exists_open_volume_image_le
   let : IsRiemannianManifold J N := ⟨fun _ _ => rfl⟩
   obtain ⟨V₀, hV₀, hshort⟩ := hshort
   obtain ⟨V₁, hV₁V₀, hV₁, hpV₁⟩ := mem_nhds_iff.mp hV₀
-  let Φ := (PartialDiffeomorph.extChartAt I 1 p).symm
-  let Ψ := (PartialDiffeomorph.extChartAt J 1 (f p)).symm
+  let Φ := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 1 p).symm
+  let Ψ := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J 1 (f p)).symm
   let V : Set M := V₁ ∩ Φ.target ∩ f ⁻¹' Ψ.target
   have hV : IsOpen V := (hV₁.inter Φ.open_target).inter
     (Ψ.open_target.preimage f.continuous)
@@ -172,10 +172,10 @@ private theorem exists_open_volume_image_le
   have hfLocal : LocallyLipschitzOn V f :=
     fun _ _ => ⟨1, V, self_mem_nhdsWithin, hfLip⟩
   have hΦLip : LocallyLipschitzOn U Φ :=
-    (Geometry.Riemannian.locallyLipschitzOn_extChartAt_symm (I := I) p).mono
+    (DifferentialGeometry.Geometry.Metric.locallyLipschitzOn_extChartAt_symm (I := I) p).mono
       inter_subset_left
   have hF₀Lip : LocallyLipschitzOn U F₀ :=
-    (Geometry.Riemannian.locallyLipschitzOn_extChartAt (I := J) (f p)).comp
+    (DifferentialGeometry.Geometry.Metric.locallyLipschitzOn_extChartAt (I := J) (f p)).comp
       (hfLocal.comp hΦLip (fun _ hx => hx.2)) (fun _ hx => hx.2.2)
   let F : E → E := U.piecewise F₀ (fun _ => 0)
   have hFeq (x : E) (hx : x ∈ U) : F x = F₀ x :=
@@ -279,7 +279,7 @@ theorem riemannianVolumeMeasure_image_le_of_locally_nonexpanding
         Set.mem_iInter, Set.mem_compl_iff]
       tauto
     rw [heq]
-    exact sigmaCompact_inter_closed (Geometry.isSigmaCompact_of_isOpen I (hV (enum n))) hC
+    exact sigmaCompact_inter_closed (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (hV (enum n))) hC
   calc
     riemannianVolumeMeasure (I := J) (M := N) h (f '' K) =
         riemannianVolumeMeasure (I := J) (M := N) h (⋃ n, f '' P n) := by rw [← image_iUnion, hPK]
@@ -292,4 +292,4 @@ theorem riemannianVolumeMeasure_image_le_of_locally_nonexpanding
     _ = riemannianVolumeMeasure (I := I) (M := M) g K := by
       rw [← measure_iUnion hPdisj hPm, hPK]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

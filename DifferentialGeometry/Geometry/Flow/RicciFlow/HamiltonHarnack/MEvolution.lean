@@ -953,21 +953,21 @@ theorem hamiltonCurvatureRicci_evolution
   ring_nf
 
 def hamiltonMComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) : Real :=
   divP a b + hamiltonCurvatureRicciComponent R Ric a b +
     (1 / (2 * clock.elapsed)) * Ric a b
 
 def hamiltonShiftedRicciHeatComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real) (a b : Idx) : Real :=
   (1 / (2 * clock.elapsed)) * hamiltonRicciReactionComponent R Ric a b -
     (1 / (2 * clock.elapsed ^ 2)) * Ric a b
 
 def hamiltonShiftedRicciEvolutionComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) : Real :=
   2 * ∑ c : Idx, ∑ d : Idx,
@@ -977,7 +977,7 @@ def hamiltonShiftedRicciEvolutionComponent
     (1 / (2 * clock.elapsed ^ 2)) * Ric a b
 
 theorem hamiltonShiftedRicci_evolution
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) :
     hamiltonShiftedRicciHeatComponent clock R Ric a b =
@@ -1020,7 +1020,7 @@ theorem hamiltonShiftedRicci_evolution
     hinside, hscale]
 
 def hamiltonMHeatComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -1034,7 +1034,7 @@ def hamiltonMHeatComponent
     hamiltonShiftedRicciHeatComponent clock R Ric a b
 
 def hamiltonMEvolutionReactionComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -1058,7 +1058,7 @@ section
 variable [DecidableEq Idx]
 
 theorem hamiltonM_evolution
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)

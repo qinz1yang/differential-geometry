@@ -91,13 +91,13 @@ theorem hasDerivAt_partialDeriv_comm_of_contDiffAt
     (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
     (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
     HasDerivAt
-      (fun s => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
+      (fun s => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p
         (fun y => deriv (fun s => Φ (s, y)) s₀) y₀)
       s₀ := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   exact hasDerivAt_fderiv_comm_of_contDiffAt Φ s₀ y₀
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) hΦ
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) hΦ
 
 end
 

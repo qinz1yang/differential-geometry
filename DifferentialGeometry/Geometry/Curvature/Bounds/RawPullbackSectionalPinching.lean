@@ -14,9 +14,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+open DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection
 
 universe uE uH uM uF uH' uN
 
@@ -45,7 +45,7 @@ theorem exists_pos_sectional_pinching_of_raw_pullback_derivatives
                   (c • localPullInner h (Φ : M → N) y - G.inner y)).uncurryLeft) k p) ≤ δ) →
         (∀ v w : TangentSpace I p, LinearIndependent ℝ ![v, w] →
           sectionalCurvature G p v w = -κ) →
-        SectionalBoundedBelowAt (scaleMetric c hc h) (Φ p) (-(κ + η)) ∧
+        Comparison.SectionalBoundedBelowAt (scaleMetric c hc h) (Φ p) (-(κ + η)) ∧
           ∀ v w : TangentSpace J (Φ p), LinearIndependent ℝ ![v, w] →
             sectionalCurvature (scaleMetric c hc h) (Φ p) v w ≤ -(κ - η) := by
   obtain ⟨δ, hδ, hpinch⟩ :=

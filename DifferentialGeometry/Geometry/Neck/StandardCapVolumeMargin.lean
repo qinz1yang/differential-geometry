@@ -10,33 +10,32 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 noncomputable section
 open MeasureTheory Set
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
-abbrev VolumeMargin.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap := {x : VolumeMargin.E3 // ‖x‖ ≤ transitionEnd}
+abbrev StandardCapVolumeMargin.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev Cap := {x : StandardCapVolumeMargin.E3 // ‖x‖ ≤ transitionEnd}
 private instance : CompactSpace Cap :=
   (DifferentialGeometry.Topology.Manifold.closedBallUnitHomeomorph transitionEnd_pos).symm.compactSpace
-private instance : MeasurableSpace VolumeMargin.E3 := borel VolumeMargin.E3
-private instance : BorelSpace VolumeMargin.E3 := ⟨rfl⟩
+private instance : MeasurableSpace StandardCapVolumeMargin.E3 := borel StandardCapVolumeMargin.E3
+private instance : BorelSpace StandardCapVolumeMargin.E3 := ⟨rfl⟩
 
 private theorem cap_volume_ne_top :
-    riemannianVolumeMeasure (𝓡 3) VolumeMargin.E3 Geometry.Neck.StandardCap.metric {x | ‖x‖ ≤ transitionEnd} ≠ (∞ : ℝ≥0∞) := by
-  let : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (𝓡 3) VolumeMargin.E3 Geometry.Neck.StandardCap.metric) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts Geometry.Neck.StandardCap.metric
+    riemannianVolumeMeasure (𝓡 3) StandardCapVolumeMargin.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} ≠ (∞ : ℝ≥0∞) := by
+  let : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (𝓡 3) StandardCapVolumeMargin.E3 DifferentialGeometry.Geometry.Neck.metric) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts DifferentialGeometry.Geometry.Neck.metric
   exact (isCompact_iff_compactSpace.mpr (inferInstance : CompactSpace Cap)).measure_lt_top.ne
 
 theorem cap_volume_margin_of_precision_le (δ Q : ℝ) (hδ : 0 < δ) (hQ : 0 < Q)
     (hsmall : δ ≤ Real.pi /
-      (8 * (riemannianVolumeMeasure (𝓡 3) VolumeMargin.E3 Geometry.Neck.StandardCap.metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) :
+      (8 * (riemannianVolumeMeasure (𝓡 3) StandardCapVolumeMargin.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) :
     ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-        riemannianVolumeMeasure (𝓡 3) VolumeMargin.E3 Geometry.Neck.StandardCap.metric {x | ‖x‖ ≤ transitionEnd} +
+        riemannianVolumeMeasure (𝓡 3) StandardCapVolumeMargin.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} +
       ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) ≤
       ENNReal.ofReal (2 * Real.pi / δ) * ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
-  let V := riemannianVolumeMeasure (𝓡 3) VolumeMargin.E3 Geometry.Neck.StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
+  let V := riemannianVolumeMeasure (𝓡 3) StandardCapVolumeMargin.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}
   have hV : ENNReal.ofReal V.toReal = V := ENNReal.ofReal_toReal cap_volume_ne_top
   have hp : 0 < 8 * V.toReal + 1 := by positivity
   have hbound : 8 * V.toReal + 1 ≤ 2 * Real.pi / δ := by
@@ -52,4 +51,4 @@ theorem cap_volume_margin_of_precision_le (δ Q : ℝ) (hδ : 0 < δ) (hQ : 0 < 
       (8 * V.toReal + 1) * Q ^ (-3 / 2 : ℝ) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hbound hqn
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

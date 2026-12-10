@@ -12,7 +12,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_prescribed_sphere_boundary_matching_of_degree_one
     {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

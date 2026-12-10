@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -12,17 +11,17 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem canonicalLateCore_of_jointD_gap :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -30,21 +29,21 @@ theorem canonicalLateCore_of_jointD_gap :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < ζ C n ∧ ζ C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < δ₀ C n ∧ δ₀ C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ Rn C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ m₀ C n) ∧
-    ∀ (ε : ℝ) {C1 C2 : ℝ} {Ctime : ℝ≥0} {P : OrientedThreeStage.{u}}
-      {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (Ctime₀ : ℝ≥0)
+    ∀ (ε : ℝ) {C1 C2 : ℝ} {Ctime : ℝ≥0} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+      {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} (Ctime₀ : ℝ≥0)
       (T₀ Qt : ℕ → ℝ),
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -53,7 +52,7 @@ theorem canonicalLateCore_of_jointD_gap :
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -91,14 +90,14 @@ theorem canonicalLateCore_of_jointD_gap :
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (p pF : ℕ → CutoffParameters) (Qs : ℕ → ℝ)
+        ∃ (p pF : ℕ → Surgery.Topology.CutoffParameters) (Qs : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
-              GeometricCutoffRecord (Ho n).toHistory i (p n))
+              Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n))
           (a₀ : ℝ),
-          Nonempty (∀ n i, GeometricCutoffRecord (Ho n).toHistory i (pF n)) ∧
+          Nonempty (∀ n i, Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (pF n)) ∧
           0 < a₀ ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((Ho n).initialMetric 0) a₀ x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((Ho n).initialMetric 0) a₀ x ∧
             -3 / a₀ ≤ metricScalarAt ((Ho n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
           (∀ n (i : Fin (Ho n).eventCount), max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time
@@ -122,7 +121,7 @@ theorem canonicalLateCore_of_jointD_gap :
           (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
           (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
-        ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
           ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
@@ -131,7 +130,7 @@ theorem canonicalLateCore_of_jointD_gap :
               ((Ho n).toHistory.activeStage_mono hvt))
             (ϱ / Real.sqrt (R n / c n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ) ∧
@@ -178,7 +177,7 @@ theorem canonicalLateCore_of_jointD_gap :
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))) ∧
           (∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -188,7 +187,7 @@ theorem canonicalLateCore_of_jointD_gap :
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -217,17 +216,17 @@ theorem canonicalLateCore_of_jointD_gap :
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -236,7 +235,7 @@ theorem canonicalLateCore_of_jointD_gap :
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -274,15 +273,15 @@ theorem canonicalLateCore_of_jointD_gap :
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (p pF : ℕ → CutoffParameters) (Qs T₀g : ℕ → ℝ)
+        ∃ (p pF : ℕ → Surgery.Topology.CutoffParameters) (Qs T₀g : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             T₀g n ≤ (Ho n).time i.succ →
-              GeometricCutoffRecord (Ho n).toHistory i (p n))
+              Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           (∀ B : ℝ, ∀ᶠ n in atTop, max 1 (T₀g n / c n) ≤ (σ n : ℝ) - B / R n) ∧
-          Nonempty (∀ n i, GeometricCutoffRecord (Ho n).toHistory i (pF n)) ∧
+          Nonempty (∀ n i, Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (pF n)) ∧
           (∀ n, 0 < a₀ n) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((Ho n).initialMetric 0) (a₀ n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((Ho n).initialMetric 0) (a₀ n) x ∧
             -3 / a₀ n ≤ metricScalarAt ((Ho n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
           (∀ n (i : Fin (Ho n).eventCount), T₀g n ≤ (Ho n).time i.succ →
@@ -299,9 +298,9 @@ theorem canonicalLateCore_of_jointD_gap :
         HEq (y n) yG' → (K n).time j'.castSucc < (σ n : ℝ) → (σ n : ℝ) < (K n).time j'.succ →
         ¬ ∃ (i : Fin (Ho n).eventCount) (hi : T₀g n ≤ (Ho n).time i.succ)
         (hl : i.succ ≤ j'.castSucc)
-        (A : BackwardPointTrace (Ho n).toHistory i.succ j'.castSucc hl yG')
+        (A : Surgery.Topology.BackwardPointTrace (Ho n).toHistory i.succ j'.castSucc hl yG')
         (b : ((Ho n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
@@ -310,14 +309,14 @@ theorem canonicalLateCore_of_jointD_gap :
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Kh n).isParabolicallyRmControlledBall v
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
             (ϱ / Real.sqrt (R n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n) (hRpos n) ((Kh n).stageMetric ((Kh n).activeStage v) v))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n) (hRpos n) ((Kh n).stageMetric ((Kh n).activeStage v) v))
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ϱ) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
         (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
@@ -326,7 +325,7 @@ theorem canonicalLateCore_of_jointD_gap :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -342,7 +341,7 @@ theorem canonicalLateCore_of_jointD_gap :
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
           (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -374,7 +373,7 @@ theorem canonicalLateCore_of_jointD_gap :
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))) ∧
           (∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -384,7 +383,7 @@ theorem canonicalLateCore_of_jointD_gap :
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -412,7 +411,7 @@ theorem canonicalLateCore_of_jointD_gap :
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
-  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws.{u}
+  obtain ⟨c₀, hc₀, hall⟩ := LongTime.hnotK_of_diagonal_cws.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, ?_⟩
   refine ⟨hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
@@ -427,7 +426,7 @@ theorem canonicalLateCore_of_jointD_gap :
       hdistσ hev hlt
   clear hgap
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
-    RetainedCoreHistory.eventInterior_data (K := K) σ y hev
+    Surgery.Topology.RetainedCoreHistory.eventInterior_data (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
   have hcTn : ∀ n, c n * (Tn n : ℝ) = Tno n := fun n => (Ho n).mul_rescaleTime (hc n) (Tno n)
   have hTnoT : Tendsto (fun n => (Tno n : ℝ)) atTop atTop :=
@@ -446,7 +445,7 @@ theorem canonicalLateCore_of_jointD_gap :
       ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) := fun n => by
     have e : ((K n).toHistory.event (jc n)).incoming.flow.scalar (σ n) (yGc n) =
         c n * ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) :=
-      RetainedCoreHistory.rescale_scalar ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
+      Surgery.Topology.RetainedCoreHistory.rescale_scalar ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
         (σ n) (yGc n)
     rw [(hRdef n).trans (hscc n), e, mul_div_cancel_left₀ _ (hc n).ne']
   have hhalfO : ∀ n, (Tno n : ℝ) - r n ^ 2 / 2 ≤ c n * σ n := fun n => by
@@ -482,13 +481,13 @@ theorem canonicalLateCore_of_jointD_gap :
     obtain ⟨T, -, hTsm⟩ := hsmO ε hε
     filter_upwards [hTnoT.eventually_ge_atTop T] with n hn i hti hi h
     exact hTsm _ hn n i hti hi h
-  have hsepEv := sepK_eventually_of_smallAtTn (K := Ho) (j := jc) (recordsK := recordsK)
+  have hsepEv := LongTime.sepK_eventually_of_smallAtTn (K := Ho) (j := jc) (recordsK := recordsK)
     (t := fun n => c n * σ n) (Tn := fun n => (Tno n : ℝ)) (r := r) (R := fun n => R n / c n)
     (ρn := fun n => q.neckRadius (Tno n)) hjtO htTO hhalfO htime
     (fun n => div_pos (hRpos n) (hc n)) hsel4O
     ⟨1, one_pos, Eventually.of_forall fun n => by
       exact (le_add_of_nonneg_left n.cast_nonneg).trans (hlate n)⟩
-    (fun n i hi b => hscaleK_of_diag (hCb Ctime₀ n).2
+    (fun n i hi b => LongTime.hscaleK_of_diag (hCb Ctime₀ n).2
       ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b))
     hδO hsmO' hc₀
   obtain ⟨N, hN⟩ := eventually_atTop.1 hsepEv
@@ -573,14 +572,14 @@ theorem canonicalLateCore_of_jointD_gap :
   refine ⟨?_, ?_, ?_, ?_, hκg, hscalU⟩
   · intro n j' yG' hy h1' h2' hcw
     obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
-    have hj : jc n = j' := event_eq_of_mem (K n).toHistory (hjtc n) (htjc n) h1' h2'
+    have hj : jc n = j' := LongTime.event_eq_of_mem (K n).toHistory (hjtc n) (htjc n) h1' h2'
     subst hj
     obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
     refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
     exact DifferentialGeometry.Analysis.mul_sub_le_mul_inv_of_sub_div_le (hc n)
       ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
-  · exact ⟨κd, hκd, hvolK_of_orig (Ho := Ho) hc σ y R hRpos hO⟩
-  · exact hdistC_rescaled (Ho := Ho) hc
+  · exact ⟨κd, hκd, LongTime.hvolK_of_orig (Ho := Ho) hc σ y R hRpos hO⟩
+  · exact LongTime.hdistC_rescaled (Ho := Ho) hc
       (fun n i hi => recordsK n i ((hT₀g_ge n).trans hi))
       recordsF (fun _ => ha₀) hHI (fun n i hi b => hcanK n i _ b)
       (fun n => (hacc n).trans (hζ Ctime₀ n).2) (fun n => (hRn Ctime₀ n).trans (hrad n))
@@ -592,6 +591,6 @@ theorem canonicalLateCore_of_jointD_gap :
       hRpos (fun _ => 1) hL hsm hclock hRr1 hwin le_rfl
       (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

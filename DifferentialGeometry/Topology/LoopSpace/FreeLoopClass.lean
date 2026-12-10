@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 namespace DifferentialGeometry.Topology
 
 universe u v
@@ -909,7 +909,7 @@ private theorem continuous_circleQuotLift {Y : Type v} [TopologicalSpace Y]
 private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) :
-    C(Y × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, X) where
+    C(Y × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, X) where
   toFun q := circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2)
   continuous_toFun :=
     (continuous_circleQuotLift φ hφ).comp
@@ -917,7 +917,7 @@ private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
         ((AddCircle.homeoIccQuot (1 : ℝ) 0).continuous.comp continuous_snd))
 
 private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) =
+    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
       Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0) ⟨t, Ico_subset_Icc_self ht⟩ := by
   have h := congr_fun (AddCircle.equivIccQuot_comp_mk_eq_toIcoMod (1 : ℝ) 0) t
   simp only [Function.comp_apply] at h
@@ -928,7 +928,7 @@ private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
 
 private theorem circleLift_apply {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
-    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
+    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     circleLift φ hφ q =
       circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2) := rfl
 
@@ -936,7 +936,7 @@ private theorem circleLift_coe {Y : Type v} [TopologicalSpace Y] [LocallyCompact
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt))
     (y : Y) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    circleLift φ hφ (y, (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
+    circleLift φ hφ (y, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
   rw [circleLift_apply, homeoIccQuot_coe ht]
   simp only [circleQuotLift]
 
@@ -963,7 +963,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
     (p : I^(Fin 2)) (t : I) :
     ((DifferentialGeometry.Topology.genLoopCircleCurry 1 x c :
       GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x)) p).1
-        ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
+        ((t : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = c ![p 0, p 1, t] := by
   have h := DifferentialGeometry.Topology.genLoopCircleCurry_coe 1 x c p t
   rw [cubeCircleCoordinates_one] at h
   exact h
@@ -971,7 +971,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
 theorem exists_unique_cubeAdjunct (c : GenLoop (Fin 3) X x) :
     ∃! A : GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x),
       ∀ p : I^(Fin 2), ∀ t : I,
-        (A p).1 ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
+        (A p).1 ((t : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = c ![p 0, p 1, t] := by
   refine ⟨DifferentialGeometry.Topology.genLoopCircleCurry 1 x c, ?_, ?_⟩
   · exact genLoopCircleCurry_cube_coe c
   · intro A hA
@@ -994,7 +994,7 @@ private theorem cubeAdjunct_eq_genLoopCircleCurry (c : GenLoop (Fin 3) X x) :
   ((Classical.choose_spec (exists_unique_cubeAdjunct c)).2 _ (genLoopCircleCurry_cube_coe c)).symm
 
 theorem cubeAdjunct_apply (c : GenLoop (Fin 3) X x) (p : I^(Fin 2)) (t : I) :
-    (cubeAdjunct c p).1 ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
+    (cubeAdjunct c p).1 ((t : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = c ![p 0, p 1, t] := by
   rw [cubeAdjunct_eq_genLoopCircleCurry]
   exact genLoopCircleCurry_cube_coe c p t
 
@@ -1150,7 +1150,7 @@ theorem freeLoopAdjunction_natural {Y : Type u} [TopologicalSpace Y]
     ((DifferentialGeometry.Topology.basedCirclePiTwoMulEquiv x).symm a)).symm
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [hT2 : T2Space M] [hCompact : CompactSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hConnected : ConnectedSpace M] [hSimplyConnected : SimplyConnectedSpace M]
 
 include hT2 hCompact hConnected hSimplyConnected
@@ -1167,15 +1167,15 @@ theorem rfs_free_loop_class (q : M) :
     DifferentialGeometry.Topology.freeLoop_simplyConnected_of_piTwo q
   exact ⟨hpc, hsc, freeLoopAdjunction_bijective q, forgetBasedSphere_bijective (constantLoops q)⟩
 
-def positiveBasedLoopClass (o : TangentOrientationSection M) (q : M) :
+def positiveBasedLoopClass (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (q : M) :
     HomotopyGroup (Fin 2) (ContinuousFreeLoop M) (constantLoops q) :=
   freeLoopAdjunction q (ThreeManifold.positiveHomotopyClass o q)
 
-def positiveFreeLoopClass (o : TangentOrientationSection M) : FreeSphereClass M :=
+def positiveFreeLoopClass (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) : FreeSphereClass M :=
   let q : M := Classical.choice inferInstance
   forgetBasedSphere (constantLoops q) (positiveBasedLoopClass o q)
 
-theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
+theorem positiveFreeLoopClass_eq (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (q : M) :
     positiveFreeLoopClass o = forgetBasedSphere (constantLoops q) (positiveBasedLoopClass o q) := by
   have hpc : PathConnectedSpace M := inferInstance
   let q₀ : M := Classical.choice (inferInstance : Nonempty M)
@@ -1201,7 +1201,7 @@ theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
   exact (forgetBasedSphere_homotopyGroupTransport (p.map constantLoops.continuous)
     (positiveBasedLoopClass o q₀)).symm
 
-theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : M) :
+theorem positiveFreeLoopClass_nontrivial (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (q : M) :
     positiveFreeLoopClass o ≠ FreeHomotopyClass.mk
       (ContinuousMap.const (Sphere 2) (constantLoops q)) := by
   intro h
@@ -1214,10 +1214,10 @@ theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : 
     (by simpa only [zpow_one, zpow_zero] using ha)
   norm_num at h10
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] hT2 hCompact hConnected in
+omit [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] hT2 hCompact hConnected in
 theorem every_continuousLoop_contractible (γ : ContinuousFreeLoop M) : IsContractibleLoop γ := by
   let pγ : Path (γ 0) (γ 0) :=
-    { toFun := fun u : I => γ ((u : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+    { toFun := fun u : I => γ ((u : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       continuous_toFun :=
         γ.continuous.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)
       source' := rfl
@@ -1244,19 +1244,19 @@ theorem every_continuousLoop_contractible (γ : ContinuousFreeLoop M) : IsContra
 def toContractibleLoops : C(ContinuousFreeLoop M, ContractibleContinuousLoop M) :=
   ⟨fun γ => ⟨γ, every_continuousLoop_contractible γ⟩, continuous_id.subtype_mk _⟩
 
-def positiveFreeContractibleClass (o : TangentOrientationSection M) : FreeContractibleSphereClass M :=
+def positiveFreeContractibleClass (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) : FreeContractibleSphereClass M :=
   FreeHomotopyClass.map toContractibleLoops (positiveFreeLoopClass o)
 
-theorem positiveFreeContractibleClass_inclusion (o : TangentOrientationSection M) :
+theorem positiveFreeContractibleClass_inclusion (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     FreeHomotopyClass.map contractibleLoopInclusion (positiveFreeContractibleClass o) =
       positiveFreeLoopClass o := by
   unfold positiveFreeContractibleClass
   rw [← FreeHomotopyClass.map_comp]
   exact FreeHomotopyClass.map_id _
 
-theorem positiveFreeContractibleClass_nontrivial (o : TangentOrientationSection M) (q : M) :
+theorem positiveFreeContractibleClass_nontrivial (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (q : M) :
     positiveFreeContractibleClass o ≠ FreeHomotopyClass.mk
-      (ContinuousMap.const (Sphere 2) (⟨constantLoops q, isContractibleLoop_constant q⟩ :
+      (ContinuousMap.const (Sphere 2) (⟨constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩ :
         ContractibleContinuousLoop M)) := by
   intro h
   apply positiveFreeLoopClass_nontrivial o q
@@ -1265,11 +1265,11 @@ theorem positiveFreeContractibleClass_nontrivial (o : TangentOrientationSection 
   exact hh
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] [T2Space N] [CompactSpace N]
     [ConnectedSpace N] [SimplyConnectedSpace N]
 
-theorem positiveFreeLoopClass_natural (oM : TangentOrientationSection M)
-    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
+theorem positiveFreeLoopClass_natural (oM : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
+    (oN : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
     FreeHomotopyClass.map (loopPostcompose f) (positiveFreeLoopClass oM) =
       positiveFreeLoopClass oN := by
   let q₀ : M := Classical.choice (inferInstance : Nonempty M)
@@ -1281,10 +1281,10 @@ theorem positiveFreeLoopClass_natural (oM : TangentOrientationSection M)
   rw [positiveFreeLoopClass_eq oM q₀, positiveFreeLoopClass_eq oN (f q₀),
     forgetBasedSphere_natural f (constantLoops q₀)
       (positiveBasedLoopClass oM q₀), hstep]
-  simp only [loopPostcompose_constantLoops]
+  simp only [DifferentialGeometry.Topology.Homotopy.loopPostcompose_constantLoops]
 
-theorem positiveFreeContractibleClass_natural (oM : TangentOrientationSection M)
-    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
+theorem positiveFreeContractibleClass_natural (oM : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
+    (oN : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
     FreeHomotopyClass.map (contractibleLoopPostcompose f) (positiveFreeContractibleClass oM) =
       positiveFreeContractibleClass oN := by
   unfold positiveFreeContractibleClass

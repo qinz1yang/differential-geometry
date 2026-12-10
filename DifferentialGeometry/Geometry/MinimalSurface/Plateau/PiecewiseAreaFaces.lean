@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Metric MeasureTheory Manifold
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff NNReal ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry

@@ -17,10 +17,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -58,14 +58,14 @@ theorem boundaryPoleJacobiLinear_velocity_pairing
         (fun r => (⟨γ r, covDerivAlong G γ
           (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) r⟩ :
           TangentBundle 𝓘(ℝ, E) E)) a := by
-    have hregular := contMDiffAt_covDerivAlong G (m := 1) (n := 2)
+    have hregular := Derivative.contMDiffAt_covDerivAlong G (m := 1) (n := 2)
       (by norm_num) ((hfield u a ha).of_le (by norm_num))
     exact hregular.mdifferentiableAt (by norm_num)
   have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
-      IsJacobiAt G γ (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) a := by
+      Variation.Jacobi.IsJacobiAt G γ (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) a := by
     have ham : a ∈ s := interior_subset ha
     exact (boundaryPoleJacobiLinear_jacobi (E := E) G y v u a ham).1
-  have hgeo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicOn G γ
+  have hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn G γ
       (interior s) := by
     intro a ha
     have ham : a ∈ s := interior_subset ha
@@ -92,10 +92,10 @@ theorem boundaryPoleJacobiLinear_velocity_pairing
       (fun A : TangentSpace 𝓘(ℝ, E) (γ 0) →L[ℝ] ℝ =>
         A (curveVelocity (I := 𝓘(ℝ, E)) γ 0)) hz
     exact hzApplied
-  have hlinear := inner_curveVelocity_eq_add_mul_of_isJacobiAt G γ
+  have hlinear := Variation.Jacobi.inner_curveVelocity_eq_add_mul_of_isJacobiAt G γ
     (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
     hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
-  have hderiv := inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt G γ
+  have hderiv := Variation.Jacobi.inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt G γ
     (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
     hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
   refine ⟨?_, hderiv.trans hstart⟩
@@ -116,7 +116,7 @@ theorem boundaryPoleJacobiLinear_perpendicular
   have hh := boundaryPoleJacobiLinear_velocity_pairing (E := E) G y v w t ht
   simpa only [hperp, mul_zero] using hh
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -127,12 +127,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -313,4 +312,4 @@ theorem boundaryBirth_velocity_norm
   have hvelInner := congrArg₂ (fun a b : E => G.inner (Γ q.2) a b) hvel hvel
   exact (hmetricNorm.trans (hnormMap.trans hnormPoint)).trans (hvelInner.trans henergy)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

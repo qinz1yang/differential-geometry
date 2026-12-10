@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,18 +19,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ τ ρ κ : ℝ, 0 < τ ∧ 0 < ρ ∧ 0 < κ ∧
-      ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
-        (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
-        (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
+      ∀ {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
+        (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier),
+        (∀ x : P.Carrier, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           (G.flow.metric 0).inner (φ x)
-            (mfderiv ThreeModel ThreeModel φ x v)
-            (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ x w) = g.inner x v w) →
         ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.metric t)
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier (G.flow.metric t)
                 (riemannianBallOf (G.flow.metric t) x r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
     DifferentialGeometry.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
@@ -43,47 +42,47 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     exact hmetric y v w
-  have hslab : Icc (0 : ℝ) t ⊆ (RealTimeInterval.closed 0 b G.lt.le).carrier :=
+  have hslab : Icc (0 : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed 0 b G.lt.le).carrier :=
     fun u hu => ⟨hu.1, hu.2.trans ht.2⟩
-  have hregular : Ioo (0 : ℝ) t ⊆ (RealTimeInterval.closed 0 b G.lt.le).regular :=
+  have hregular : Ioo (0 : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed 0 b G.lt.le).regular :=
     fun u hu => ⟨hu.1, hu.2.trans_le ht.2⟩
-  have hgram := fun (x₀ : P.Carrier) (i j : Fin (Module.finrank ℝ ThreeSpace)) =>
-    (chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.metric (Icc (0 : ℝ) b)
+  have hgram := fun (x₀ : P.Carrier) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) =>
+    (DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.metric (Icc (0 : ℝ) b)
       G.smoothUpTo.jointContMDiffOn S.metric φ φ.contMDiff
-      (fun u _ y v w => Diffeomorph.pullbackMetricCross_inner _ φ y v w) x₀ i j).mono
-      (prod_mono hslab subset_rfl)
+      (fun u _ y v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner _ φ y v w) x₀ i j).mono
+      (_root_.Set.prod_mono hslab subset_rfl)
   obtain ⟨y, rfl⟩ := φ.surjective x
   have hv := hbound S hS hinit hslab hregular hgram t ⟨ht.1, le_rfl⟩ htτ y r hr hrρ
   have hvolume := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross
     (G.flow.metric t) φ y r
   apply (show ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-    riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.metric t)
       (riemannianBallOf (S.metric t) y r) from by
-      simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv).trans_eq
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv).trans_eq
   exact hvolume
 
 namespace ObservedHistory
 
-theorem ball_volume_lower_bound_of_closedSlab_stage_zero
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
     (A : InitialIdentification P g H) {τ ρ κ : ℝ}
-    (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
-        (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
-        (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
+    (hbound : ∀ {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
+        (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier),
+        (∀ x : P.Carrier, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           (G.flow.metric 0).inner (φ x)
-            (mfderiv ThreeModel ThreeModel φ x v)
-            (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ x w) = g.inner x v w) →
         ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.metric t)
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier (G.flow.metric t)
                 (riemannianBallOf (G.flow.metric t) x r))
     (k : Fin (H.eventCount + 1)) (hk : k = 0) {a b : ℝ} (ha : a = H.time k)
     (G : (H.stage k).ClosedSlab a b) (hG : G.flow.metric a = H.initialMetric k)
     (t : ℝ) (ht : t ∈ Icc a b) (htτ : t ≤ τ) (x : (H.stage k).Carrier)
     (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.metric t)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage k).Carrier (G.flow.metric t)
         (riemannianBallOf (G.flow.metric t) x r) := by
   subst hk
   rw [H.time_zero] at ha
@@ -94,14 +93,14 @@ theorem ball_volume_lower_bound_of_closedSlab_stage_zero
 
 end ObservedHistory
 
-theorem exists_initial_layer_noncollapsed (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem exists_initial_layer_noncollapsed (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ κ η ρ₁ : ℝ, 0 < κ ∧ 0 < η ∧ 0 < ρ₁ ∧
       ∀ (B : ℝ) (p₀ : CutoffParameters) (δbound ρbound : ℝ), ρbound ≤ ρ₁ →
       ∀ H : RetainedCoreHistory.{u}, H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound →
       ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
         (t : ℝ) ≤ η → r ≤ 1 → H.toHistory.isParabolicallyRmControlledBall t p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
             (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
@@ -137,7 +136,7 @@ theorem exists_initial_layer_noncollapsed (P₀ : OrientedThreeStage.{u}) (g₀ 
     exact ht0
   set s := min r ρ with hs
   have hs0 : 0 < s := lt_min hr hρ
-  have hv := ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
+  have hv := EventData.ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
     (H.toHistory.activeStage t) hk rfl (H.toHistory.closedPrefixAt t hlt)
     (H.toHistory.closedPrefixAt_initial t hlt) t ⟨(H.toHistory.activeStage_time_le t), le_rfl⟩
     (htη.trans (min_le_left _ _)) p s hs0 (min_le_right _ _)
@@ -161,17 +160,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (ball_volume_lower_bound_of_closedSlab_stage_zero)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (ball_volume_lower_bound_of_closedSlab_stage_zero)
 
 theorem exists_initial_layer_all_ball_volume_lower_bound
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ρmax : ℝ} (hρmax : 0 < ρmax) :
     ∃ κ η : ℝ, 0 < κ ∧ 0 < η ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -182,7 +180,7 @@ theorem exists_initial_layer_all_ball_volume_lower_bound
       ∀ (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
         0 < r → r ≤ ρmax →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
             (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
@@ -215,7 +213,7 @@ theorem exists_initial_layer_all_ball_volume_lower_bound
     exact ht0
   have hmrρ : m * r ≤ ρ := (mul_le_mul_of_nonneg_left hrr hm.le).trans hmρ
   have hmr : m * r ≤ r := mul_le_of_le_one_left hr.le hm1
-  have hv := ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
+  have hv := EventData.ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
     (H.toHistory.activeStage t) hk rfl (H.toHistory.closedPrefixAt t hlt)
     (H.toHistory.closedPrefixAt_initial t hlt) t ⟨(H.toHistory.activeStage_time_le t), le_rfl⟩
     (htη.trans (min_le_left _ _)) p (m * r) (mul_pos hm hr) hmrρ

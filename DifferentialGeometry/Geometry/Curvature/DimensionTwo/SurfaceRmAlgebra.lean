@@ -13,7 +13,7 @@ noncomputable section
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 private def surfaceRmSlotsEquiv :
@@ -54,7 +54,7 @@ theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
       metricScalarAt (I := I) g x ^ 2 := by
   classical
   have hdimT : Module.finrank ℝ (TangentSpace I x) = 2 := hdim
-  have hb := exists_orthonormal_basis (I := I) g x
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   rw [hdimT] at hb
   obtain ⟨basis, hON⟩ := hb
   let curvature := metricCurvatureSections (I := I) g
@@ -100,18 +100,18 @@ theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
       _ = (metricScalarAt (I := I) g x / 2) * g.inner x (basis 0) (basis 0) :=
         metricRicciAt_apply_of_finrank_two g hdim x (basis 0) (basis 0)
       _ = metricScalarAt (I := I) g x / 2 := by rw [hON]; simp
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 2)) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 2)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomponent (i j k l : Fin 2) :
-      component0S (I := I) basis Rm (slots4 i j k l) =
+      TensorField.Coordinates.component0S (I := I) basis Rm (slots4 i j k l) =
         Rm (vec4 (basis i) (basis j) (basis k) (basis l)) := by
-    rw [component0S_apply]
+    rw [TensorField.Coordinates.component0S_apply]
     congr 1
     funext a
     fin_cases a <;> simp [slots4, vec4]
   have hnorm : normSq0S (I := I) g x 4 Rm = 4 * K ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 4 basis hinv Rm,
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 4 basis hinv Rm,
       surfaceRm_sum_slots]
     simp_rw [hcomponent]
     simp only [Fin.sum_univ_two, hfirstZero, hlastZero, h1010, h0101, h0110]

@@ -54,9 +54,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -75,8 +73,8 @@ variable (g : SmoothRiemannianMetric I M)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem spatialProj_coeff (σ : ℝ) (N : ℕ)
-    (W : TensorHs (I := I) (M := M) g 0 2 σ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (spatialEigenProj (I := I) (M := M) g σ N W).coeff i =
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then W.coeff i else 0 := by
   rw [spatialEigenProj_apply, finiteEigenComboHs_coeff]
@@ -84,14 +82,14 @@ theorem spatialProj_coeff (σ : ℝ) (N : ℕ)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem spatialProj_idem (σ : ℝ) (N : ℕ)
-    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+    (W : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) :
     spatialEigenProj (I := I) (M := M) g σ N
         (spatialEigenProj (I := I) (M := M) g σ N W) =
       spatialEigenProj (I := I) (M := M) g σ N W := by
   classical
   rw [spatialEigenProj_eq_finsetProjection]
   have h := HilbertBasis.finsetProjection_idempotent
-    (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ)
     (eigenIdxFinset (I := I) (M := M) g N)
   simpa only [ContinuousLinearMap.comp_apply] using congrArg (fun T => T W) h
 
@@ -105,8 +103,8 @@ theorem spatialProj_lip (σ : ℝ) (N : ℕ) :
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem timeProj_modeCoeff (σ T : ℝ) (N : ℕ)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     timeModeCoeff (I := I) (M := M)
         (timeL2EigenProj (I := I) (M := M) g σ T N f) i =
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
@@ -132,8 +130,8 @@ theorem timeProj_modeCoeff (σ T : ℝ) (N : ℕ)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem proj_solutionModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     solutionModeCoeff (I := I) (M := M) (a := a) hT
         (timeL2EigenProj (I := I) (M := M) g a T N f) i =
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
@@ -147,8 +145,8 @@ theorem proj_solutionModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem proj_derivModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     derivModeCoeff (I := I) (M := M) (a := a) hT
         (timeL2EigenProj (I := I) (M := M) g a T N f) i =
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
@@ -162,8 +160,8 @@ theorem proj_derivModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem proj_homModeCoeff {a T : ℝ} (N : ℕ)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
         (spatialEigenProj (I := I) (M := M) g (a + 2) N u₀) i =
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
@@ -186,7 +184,7 @@ theorem proj_homModeCoeff {a T : ℝ} (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem proj_solutionField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     maximalRegularitySolutionField (I := I) (M := M) a hT
         (timeL2EigenProj (I := I) (M := M) g a T N f) =
       timeL2EigenProj (I := I) (M := M) g (a + 2) T N
@@ -204,7 +202,7 @@ theorem proj_solutionField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem proj_derivField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     maximalRegularityDerivField (I := I) (M := M) a hT
         (timeL2EigenProj (I := I) (M := M) g a T N f) =
       timeL2EigenProj (I := I) (M := M) g a T N
@@ -222,7 +220,7 @@ theorem proj_derivField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem proj_homField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
     maximalRegularityHomogeneousSolutionField (I := I) (M := M) a T
         (spatialEigenProj (I := I) (M := M) g (a + 2) N u₀) =
       timeL2EigenProj (I := I) (M := M) g (a + 2) T N
@@ -240,8 +238,8 @@ theorem proj_homField_comm {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem proj_duhamel_comm {a T : ℝ} (hT : 0 < T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
         (spatialEigenProj (I := I) (M := M) g (a + 2) N u₀)
         (timeL2EigenProj (I := I) (M := M) g a T N f) =
@@ -254,21 +252,21 @@ theorem proj_duhamel_comm {a T : ℝ} (hT : 0 < T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem projDuhamel_zero {a T : ℝ} (hT : 0 < T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-        (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2))
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
         (timeL2EigenProj (I := I) (M := M) g a T N f) =
       timeL2EigenProj (I := I) (M := M) g (a + 2) T N
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2)) f) := by
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) f) := by
   have h := proj_duhamel_comm (I := I) (M := M) g hT N h_compact
-    (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2)) f
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) f
   rwa [map_zero] at h
 
 omit [BoundarylessManifold I M] in
 theorem proj_maximalRegularityOp_deriv {a T : ℝ} (hT : 0 < T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     timeH1.timeDeriv _ T
         (maximalRegularityOp (I := I) (M := M) a hT
           (timeL2EigenProj (I := I) (M := M) g a T N f)) =
@@ -281,8 +279,8 @@ theorem proj_maximalRegularityOp_deriv {a T : ℝ} (hT : 0 < T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem projSolution_mode_zero {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    {i : TensorEigenIdx (I := I) (M := M) g 0 2}
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
+    {i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2}
     (hi : i ∉ eigenIdxFinset (I := I) (M := M) g N) :
     timeModeCoeff (I := I) (M := M)
       (maximalRegularitySolutionField (I := I) (M := M) a hT
@@ -294,7 +292,7 @@ theorem projSolution_mode_zero {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 omit [BoundarylessManifold I M] in
 theorem projSolution_fixed {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     timeL2EigenProj (I := I) (M := M) g (a + 2) T N
         (maximalRegularitySolutionField (I := I) (M := M) a hT
           (timeL2EigenProj (I := I) (M := M) g a T N f)) =
@@ -318,18 +316,13 @@ end EigenProjectionDuhamelBody
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -345,16 +338,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def projNfun (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (N : ℕ)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) :
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) :
     lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) :=
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) :=
   fun u => spatialEigenProj (I := I) (M := M) g₀ (a : ℝ) N (Nfun u)
 
 omit [BoundarylessManifold I M] in
 theorem projN_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (N : ℕ)
     {L : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) :
     LipschitzWith L (projNfun (I := I) (M := M) g₀ a N Nfun) := by
   change LipschitzWith L
@@ -366,7 +359,7 @@ omit [BoundarylessManifold I M] in
 theorem projN_zero (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R D : ℝ}
     (hR : 0 ≤ R) (N : ℕ)
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hzero : ‖Nfun ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR⟩‖ ≤ D) :
     ‖projNfun (I := I) (M := M) g₀ a N Nfun
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR⟩‖ ≤ D :=
@@ -377,29 +370,29 @@ omit [BoundarylessManifold I M] in
 theorem projN_single (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (N : ℕ)
     {C₁ C₂ : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖) :
     ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖projNfun (I := I) (M := M) g₀ a N Nfun u -
           projNfun (I := I) (M := M) g₀ a N Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ := by
   intro u u'
   calc ‖projNfun (I := I) (M := M) g₀ a N Nfun u -
@@ -415,7 +408,7 @@ theorem exists_projected_partial_solution
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 < R) (N : ℕ)
     {L : ℝ≥0}
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hLip : LipschitzWith L Nfun)
     (C₁ C₂ : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
     (hzero : ‖Nfun ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR.le⟩‖ ≤ D)
@@ -423,24 +416,24 @@ theorem exists_projected_partial_solution
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖) :
     ∃ T₀ : ℝ,
       T₀ = min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
         (((R / 4) / (2 * (D + 1))) ^ 2)) ∧
       0 < T₀ ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+        (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
         let field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce
         u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             field t ∈ lowerState (I := I) (M := M) g₀ a R) ∧
           gforce =ᵐ[timeMeasure T]
@@ -460,9 +453,9 @@ omit [BoundarylessManifold I M] in
 theorem projN_nemytskii (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
     (hR : 0 ≤ R) (N : ℕ) {L : ℝ≥0} {T : ℝ}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
-    (f : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
     (hf : ∀ᵐ t ∂(timeMeasure T), f t ∈ lowerState (I := I) (M := M) g₀ a R) :
     nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR)
         (projN_lip (I := I) (M := M) g₀ a N hLip) f hf =
@@ -519,82 +512,82 @@ theorem forceMap_dist_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)
     {L C₁ C₂ : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (F F' : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hF : ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F t ∈
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F t ∈
         lowerState (I := I) (M := M) g₀ a R)
     (hF' : ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F' t ∈
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F' t ∈
         lowerState (I := I) (M := M) g₀ a R) :
     ‖nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR) hLip
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
         nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR) hLip
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
       ((C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)) * ‖F - F'‖ := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   have hfield_dist :
       ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
           maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F'‖ ≤
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F'‖ ≤
         (1 + T) * ‖F - F'‖ :=
     maximalRegularityDuhamelSolutionField_dist_le (I := I) (M := M) (h_compact := h_compact)
       (a := (a : ℝ)) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
   have hincl_dist :
       ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
             maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F')‖ ≤
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F')‖ ≤
         2 * Real.sqrt T * ‖F - F'‖ := by
     rw [map_sub,
       timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT
         hT1
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F,
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F,
       timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F']
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F']
     exact maximalRegularityDuhamelSolutionFieldHa1_dist_le (I := I) (M := M)
       (h_compact := h_compact) (a := (a : ℝ)) hT hT1
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
   calc
     ‖nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR) hLip
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
         nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR) hLip
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
         (C₁ : ℝ) * R *
             ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
               maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F'‖ +
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F'‖ +
           (C₂ : ℝ) *
             ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
               (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F -
                 maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F')‖ :=
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F')‖ :=
       nemytskiiOn_mixed (I := I) (M := M) g₀ a hR hLip hsingle _ _ hF hF'
     _ ≤ (C₁ : ℝ) * R * ((1 + T) * ‖F - F'‖) +
           (C₂ : ℝ) * (2 * Real.sqrt T * ‖F - F'‖) :=
@@ -610,33 +603,33 @@ theorem projFix_dist_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 < R) (N : ℕ)
     {L C₁ C₂ : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     (hsmall : (C₁ : ℝ) * R ≤ 1 / 8)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTlo : T ≤ 1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
-    (fstar fN : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (fstar fN : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hsB : ‖fstar‖ ≤ R / 4) (hNB : ‖fN‖ ≤ R / 4)
     (hsE : ⇑fstar =ᵐ[timeMeasure T] fun t =>
       Nfun (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) t))
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) t))
     (hNE : ⇑fN =ᵐ[timeMeasure T] fun t =>
       projNfun (I := I) (M := M) g₀ a N Nfun
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) t)) :
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) t)) :
     ‖fN - fstar‖ ≤
       (1 - ((C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)))⁻¹ *
         ‖timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar‖ := by
@@ -646,7 +639,7 @@ theorem projFix_dist_le
   have hstarFix :
       nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le) hLip
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) hSs =
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) hSs =
         fstar :=
     MeasureTheory.Lp.ext
       ((nemytskiiOn_coeFn (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
@@ -655,7 +648,7 @@ theorem projFix_dist_le
       nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
           (projN_lip (I := I) (M := M) g₀ a N hLip)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) hSN =
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) hSN =
         fN :=
     MeasureTheory.Lp.ext
       ((nemytskiiOn_coeFn (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
@@ -664,7 +657,7 @@ theorem projFix_dist_le
       nemytskiiOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
           (projN_lip (I := I) (M := M) g₀ a N hLip)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) hSs =
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) hSs =
         timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar := by
     rw [projN_nemytskii (I := I) (M := M) g₀ a hR.le N hLip _ hSs, hstarFix]
   have hcontr := forceMap_dist_le (I := I) (M := M) g₀ a hR.le
@@ -687,33 +680,33 @@ theorem projFix_le_two
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 < R) (N : ℕ)
     {L C₁ C₂ : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) *
-            max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            max ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖
-                ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u' : _)‖ *
-              ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+              ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     (hsmall : (C₁ : ℝ) * R ≤ 1 / 8)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTlo : T ≤ 1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
-    (fstar fN : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (fstar fN : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hsB : ‖fstar‖ ≤ R / 4) (hNB : ‖fN‖ ≤ R / 4)
     (hsE : ⇑fstar =ᵐ[timeMeasure T] fun t =>
       Nfun (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) t))
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) t))
     (hNE : ⇑fN =ᵐ[timeMeasure T] fun t =>
       projNfun (I := I) (M := M) g₀ a N Nfun
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ a hR.le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) t)) :
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) t)) :
     ‖fN - fstar‖ ≤
       2 * ‖timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar‖ := by
   refine (projFix_dist_le (I := I) (M := M) g₀ a hR N hLip hsingle hsmall hT hT1
@@ -727,8 +720,8 @@ theorem projFix_le_two
 
 omit [BoundarylessManifold I M] in
 theorem projFix_tendsto (g₀ : SmoothRiemannianMetric I M) {σ T K : ℝ}
-    (fstar : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 σ) T)
-    (f : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 σ) T)
+    (fstar : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 σ) T)
+    (f : ℕ → timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 σ) T)
     (hK : ∀ N, ‖f N - fstar‖ ≤
       K * ‖timeL2EigenProj (I := I) (M := M) g₀ σ T N fstar - fstar‖) :
     Tendsto f atTop (𝓝 fstar) := by
@@ -744,27 +737,27 @@ theorem projFix_tendsto (g₀ : SmoothRiemannianMetric I M) {σ T K : ℝ}
 omit [BoundarylessManifold I M] in
 theorem projField_tendsto (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
     (hT : 0 < T)
-    (f : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (fstar : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (f : ℕ → timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (fstar : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hf : Tendsto f atTop (𝓝 fstar)) :
     Tendsto (fun N => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (f N)) atTop
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (f N)) atTop
       (𝓝 (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar)) := by
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar)) := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   rw [tendsto_iff_norm_sub_tendsto_zero] at hf ⊢
   refine squeeze_zero (fun N => norm_nonneg _) (fun N =>
     maximalRegularityDuhamelSolutionField_dist_le (I := I) (M := M) (h_compact := h_compact)
       (a := (a : ℝ)) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (f N) fstar) ?_
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (f N) fstar) ?_
   simpa using hf.const_mul (1 + T)
 
 omit [BoundarylessManifold I M] in
 theorem projForce_fixed (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R T : ℝ}
     (N : ℕ)
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (u : ℝ → lowerState (I := I) (M := M) g₀ a R)
     (hg : ⇑gforce =ᵐ[timeMeasure T]
       fun t => projNfun (I := I) (M := M) g₀ a N Nfun (u t)) :
@@ -783,16 +776,16 @@ omit [BoundarylessManifold I M] in
 theorem projField_fixed (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R T : ℝ}
     (hT : 0 < T) (N : ℕ)
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (u : ℝ → lowerState (I := I) (M := M) g₀ a R)
     (hg : ⇑gforce =ᵐ[timeMeasure T]
       fun t => projNfun (I := I) (M := M) g₀ a N Nfun (u t)) :
     timeL2EigenProj (I := I) (M := M) g₀ ((a : ℝ) + 2) T N
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) =
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) =
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce := by
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   have hfix := projForce_fixed (I := I) (M := M) g₀ a N gforce u hg
   have h := projDuhamel_zero (I := I) (M := M) g₀ hT N h_compact gforce

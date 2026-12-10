@@ -15,8 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -25,11 +24,11 @@ universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem RegularCrossing.rmNormSq_eq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq
     {p : E.incoming.terminalRegularOpen} {q : Q.Carrier}
     (h : E.RegularCrossing p.val q) :
     normSq0S E.terminal.metric p 4 (metricRm04At E.terminal.metric p) =
@@ -40,24 +39,24 @@ theorem RegularCrossing.rmNormSq_eq
     ⟨(F : E.incoming.terminalRegularOpen → Q.Carrier) ''
       (U : Set E.incoming.terminalRegularOpen),
       DifferentialGeometry.image_opens_isOpen F Subset.rfl⟩
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
-  have hmet : Diffeomorph.pullbackMetricCross (E.outputMetric.restrictOpen V) e =
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
+  have hmet : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (E.outputMetric.restrictOpen V) e =
       E.terminal.metric.restrictOpen U := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    have hd := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    have hd := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       F (show (U : Set E.incoming.terminalRegularOpen) ⊆ F.source from Subset.rfl) x
-    change E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
-      (mfderiv ThreeModel ThreeModel e x w) = _
+    change E.outputMetric.inner (F x.val) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w) = _
     rw [hd v, hd w]
     exact hmetric x.val x.property v w
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hn :=
-    CheegerGromovCompactness.riemannNormSq_cross (E.outputMetric.restrictOpen V) e ⟨p, hp⟩
+    DifferentialGeometry.Geometry.Metric.Convergence.Naturality.riemannNormSq_cross (E.outputMetric.restrictOpen V) e ⟨p, hp⟩
   rw [hmet, Geometry.Neck.rmNormSq_restrictOpen,
     Geometry.Neck.rmNormSq_restrictOpen] at hn
   subst heq
@@ -95,7 +94,7 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
         (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage v) v) z)) ≤
       4 * Real.sqrt 3 * (1 + phi 1 + phi 0) *
         max (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) z) 1 := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   have hlow := H.toHistory.activeStage_time_le v
   have hnext := H.time_lt_succ_of_activeStage_eq v
   have hup := v.2.2
@@ -103,20 +102,20 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
   cases k using Fin.lastCases with
   | last =>
     obtain ⟨h, hfp⟩ := hv rfl
-    have := IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
+    have := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
       (n := ∞) (m := 1) (by decide)
     have hb :=
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+      Surgery.Topology.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
       hphi hfp hdim ⟨hlow, hup⟩ z
-    rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
     exact hb
   | cast i =>
-    have := IsManifold.of_le (I := ThreeModel) (M := (H.stage i.castSucc).Carrier)
+    have := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage i.castSucc).Carrier)
       (n := ∞) (m := 1) (by decide)
     have hb :=
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+      Surgery.Topology.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
       hphi (hpinch i) hdim ⟨hlow, hnext i rfl⟩ z
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
 private theorem isRmControlled_of_pointwise_normSq_le
@@ -144,7 +143,7 @@ private theorem isRmControlled_of_pointwise_normSq_le
   have hb := hall v huv hvt
   rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
-  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
+  have hx := EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
   rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
   exact hb
@@ -219,7 +218,7 @@ theorem capWindowPoint_of_isEmpty_backwardPointTrace {p : CutoffParameters}
     (hM : 0 < M) (hqcan : qcan ≤ M)
     (hscalar : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y ≤ M)
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd < Dcap + 1) (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap) :
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap + 1) (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap) :
     H.CapWindowPoint records (H.toHistory.activeStage t) y t Dcap θcap := by
   obtain ⟨j, hf, hl, A, b, z, x, -, hz, hxn, hx⟩ :=
     H.toHistory.exists_cap_capture records hcan (H.toHistory.activeStage_mono hut) y hy
@@ -277,7 +276,7 @@ theorem nonempty_backwardPointTrace_of_not_capWindowPoint {p : CutoffParameters}
     (hM : 0 < M) (hqcan : qcan ≤ M)
     (hscalar : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y ≤ M)
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd < Dcap + 1) (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap) :
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap + 1) (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap) :
     Nonempty (BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
       (H.toHistory.activeStage t) (H.toHistory.activeStage_mono hut) y) := by
   by_contra h
@@ -322,8 +321,8 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
     (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc)
     {Cgrad : ℝ≥0} {qcan r : ℝ}
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+        |Evolution.Curvature.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
@@ -340,7 +339,7 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
   revert y
   rw [hi]
   intro y hy hr x hx
-  rw [ObservedHistory.stageMetric_castSucc_apply] at hy hr hx ⊢
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hy hr hx ⊢
   have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.metric t) y r :=
     le_of_lt (α := ENNReal) hx
   exact (H.toHistory.event i).incoming.scalar_le_four_mul_max_of_gradient_bound_at_time hgrad hy
@@ -362,8 +361,8 @@ theorem isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace_of
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+        |Evolution.Curvature.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *

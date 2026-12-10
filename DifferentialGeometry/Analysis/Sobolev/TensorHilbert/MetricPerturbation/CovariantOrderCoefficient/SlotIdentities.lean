@@ -22,16 +22,14 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,7 +46,7 @@ private lemma termSlotFib_toModel_apply (s : ℕ) (x : M)
     (D : Tensor0SSpace (s + 1) I x) (v : Fin (s + 1 + 1) → E) :
     Tensor0SSpace.toModel (termSlotFib (I := I) (M := M) s x Term D) v =
       Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
           (Term ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))) D)
         (Matrix.vecTail v) := by
   exact termSlotFib_apply_eval (I := I) (M := M) s x Term D
@@ -66,7 +64,7 @@ theorem termSlotEndoCc_succ
           (s + 1 + 1) (s + 1 + 1 + 1)
           ((Equiv.swap (0 : Fin (s + 1 + 1 + 1)) 1).trans
             (Equiv.swap (1 : Fin (s + 1 + 1 + 1)) 2))
-          (slotExtend (I := I) (M := M) g (s + 1) (s + 1 + 1)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 1) (s + 1 + 1)
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g s A)))
         (Equiv.swap (0 : Fin (s + 1 + 1)) 1) := by
   classical
@@ -88,7 +86,7 @@ theorem termSlotEndoCc_succ
   rw [termSlotFib_toModel_apply]
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply,
     rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply,
-    ContinuousMultilinearMap.domDomCongr_apply, slotExtend_toSection]
+    ContinuousMultilinearMap.domDomCongr_apply, DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend_toSection]
   rw [show (fun k : Fin (s + 1 + 1 + 1) =>
       m (((Equiv.swap (0 : Fin (s + 1 + 1 + 1)) 1).trans
         (Equiv.swap (1 : Fin (s + 1 + 1 + 1)) 2)) k)) =
@@ -101,7 +99,7 @@ theorem termSlotEndoCc_succ
     refine Fin.cases ?_ (fun j => ?_) k
     · simp only [Fin.cons_zero]
     · simp only [Fin.cons_succ]]
-  rw [DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply_eval]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.slotExtendFib_apply_eval]
   rw [termSlotEndoCc_toSection]
   rw [show (TensorRSSpace.ofCLM
       (termSlotFib (I := I) (M := M) s x (A x)) :
@@ -126,7 +124,7 @@ theorem termSlotEndoCc_succ
             (Equiv.swap (1 : Fin (s + 1 + 1 + 1)) 2)) 0)))) from rfl]
   rw [termSlotFib_toModel_apply]
   rw [slotInsertEndoFib_apply_eval, slotInsertEndoFib_apply_eval]
-  simp only [TensorMultilinear.tensor0S_curry_toModel_apply,
+  simp only [Multilinear.Bundle.tensor0S_curry_toModel_apply,
     Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
   funext k

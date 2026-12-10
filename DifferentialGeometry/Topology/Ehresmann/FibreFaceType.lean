@@ -11,10 +11,9 @@ noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
-open DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Topology.Handle
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {E F H Y : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -48,7 +47,7 @@ theorem exists_sameDisk_faceTransport
   dsimp only
   intro κ hκ hwhole hboundary
   obtain ⟨Ψ, hsupport, htrace, hfaceImage⟩ :=
-    exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh hT a c hε hreg hface hQ hloc
+    Morse.exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh hT a c hε hreg hface hQ hloc
   refine ⟨Ψ, Ψ ∘ κ, hsupport, rfl,
     ⟨hκ.isImmersion.comp_diffeomorph Ψ, Ψ.toHomeomorph.isEmbedding.comp hκ.isEmbedding⟩, ?_, ?_⟩
   · rw [show range (Ψ ∘ κ) = Ψ '' range κ from range_comp Ψ κ, hwhole]
@@ -57,4 +56,4 @@ theorem exists_sameDisk_faceTransport
       Ψ '' (κ '' (𝓡∂ 2).boundary (ClosedCell 2)) from image_comp Ψ κ _, hboundary]
     exact hfaceImage
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Ehresmann

@@ -10,20 +10,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 open Classical in
 theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg : 0 < sg)
@@ -46,10 +44,10 @@ theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
       S.SeparatedCollarZero →
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
         (rpre : (actualSlots S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤),
@@ -59,17 +57,17 @@ theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
       (∀ a ∈ S.stageCentres 2, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
             |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
             S.slimEta a x) ∧
       (∀ a ∈ S.stageCentres 2, ∀ u,
-        blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 2, ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
           |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.slimEta a x)‖ < (eg / 2) ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.slimEta a x)
                 (mvfderiv 𝓘(ℝ, E3) (S.slimEta a) x w)‖ ≤
             (eg / 2) * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧

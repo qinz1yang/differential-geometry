@@ -12,10 +12,10 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -46,16 +46,16 @@ theorem tensor0S_hasDerivAt_of_components
             T r (fun i => basis (slots i)) *
               ∏ i : Fin s, basis.coord (slots i) (v i) := by
     funext r
-    rw [tensor0S_apply_eq_sum (I := I) basis (T r) v]
+    rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis (T r) v]
     refine Finset.sum_congr rfl fun slots _ => ?_
-    rw [component0S_apply]
+    rw [Coordinates.component0S_apply]
   rw [hfun]
   have hsum := HasDerivAt.fun_sum (u := Finset.univ) fun slots _ =>
     (hT slots).mul_const (∏ i : Fin s, basis.coord (slots i) (v i))
   refine hsum.congr_deriv ?_
-  rw [tensor0S_apply_eq_sum (I := I) basis Tdot v]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Tdot v]
   refine Finset.sum_congr rfl fun slots _ => ?_
-  rw [component0S_apply]
+  rw [Coordinates.component0S_apply]
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField

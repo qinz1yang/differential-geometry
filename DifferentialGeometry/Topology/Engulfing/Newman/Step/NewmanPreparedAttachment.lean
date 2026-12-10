@@ -29,7 +29,7 @@ theorem LocalObstacleAttachmentPreparation.exists_conclusion
       (∀ x : K.space, x.val ∈ L.space → g' x = g x) ∧
       (∀ x, dist (g' x) (g x) < ε + η) ∧
       X ∪ g' '' (Subtype.val ⁻¹' (C ∪
-        (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) ⊆ G '' U ∧
+        (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' U ∧
       IsCompact (closure {x | G x ≠ x}) := by
   let S := P.chartSetup
   let m := P.model
@@ -40,9 +40,9 @@ theorem LocalObstacleAttachmentPreparation.exists_conclusion
       hU hconn P.covered_image (.of_faces_subset P.active_faces)
       P.active_dimension P.expansion hη
   have hspace : m.source.space = K.space := m.space.trans S.space
-  have href : simplicialRefines m.source K := m.refines.trans S.refines
-  have htarget : C ∪ (convexHull ℝ (V : Set E) ∩ (skeleton K q).space) ⊆
-      P.covered.space ∪ (P.active.space ∩ (skeleton m.source q).space) := by
+  have href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines m.source K := m.refines.trans S.refines
+  have htarget : C ∪ (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space) ⊆
+      P.covered.space ∪ (P.active.space ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton m.source q).space) := by
     rw [P.covered_space, P.active_space]
     exact union_subset_union_right C
       (inter_subset_inter_right _ (href.old_skeleton_subset hspace q))

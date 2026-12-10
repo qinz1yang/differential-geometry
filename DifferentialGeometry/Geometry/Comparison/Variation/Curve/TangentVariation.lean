@@ -10,11 +10,11 @@ public section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -28,7 +28,7 @@ private theorem contDiffAt_chart_coordinates
       (fun s => (TotalSpace.mk' E (γ s) (V s) : TangentBundle I M)) x)
     (hβ : γ x ∈ (chartAt H β).source) :
     ContDiffAt ℝ 1 (fun s => A (chartRepAtBase β γ V s)) x := by
-  exact A.contDiff.contDiffAt.comp x (contDiffAt_chartRepAtBase β hV hβ)
+  exact A.contDiff.contDiffAt.comp x (Connection.ParallelTransport.Derivative.contDiffAt_chartRepAtBase β hV hβ)
 
 theorem norm_deriv_normalize_chartRepAtBase_le
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {V : ∀ s, TangentSpace I (γ s)}
@@ -51,8 +51,8 @@ theorem norm_deriv_normalize_chartRepAtBase_le
   let u := chartCurve (I := I) β γ
   let D := covDerivAlong g γ V x
   let L := (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (γ x)
-  have hdiff := mdifferentiableAt_tangentField_iff.mp hV
-  have hrep := chartRep_base_diff γ V x β hdiff.1 hβ hdiff.2
+  have hdiff := Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp hV
+  have hrep := Connection.ParallelTransport.Derivative.chartRep_base_diff γ V x β hdiff.1 hβ hdiff.2
   have hw : DifferentiableAt ℝ w x := A.differentiableAt.comp x hrep
   have hlow : 1 ≤ C * ‖w x‖ := by
     simpa only [hunit, Real.sqrt_one, w, chartRepAtBase_apply] using hlower (V x)
@@ -65,7 +65,7 @@ theorem norm_deriv_normalize_chartRepAtBase_le
   have hcoord : L D = deriv (chartRepAtBase β γ V) x +
       chartChristoffelContraction g β (deriv u x) (chartRepAtBase β γ V x) (u x) := by
     rw [show L D = L (covDerivAlong g γ V x) from rfl,
-      ← covDeriv_chartAt g γ V x β hdiff.1 hβ hdiff.2]
+      ← Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ V x β hdiff.1 hβ hdiff.2]
     have hmem : γ x ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
       rwa [TangentBundle.trivializationAt_baseSet]
     rw [(trivializationAt E (TangentSpace I) β).continuousLinearMapAt_symmL (R := ℝ) hmem]
@@ -77,7 +77,7 @@ theorem norm_deriv_normalize_chartRepAtBase_le
     rw [hd, hcoord, map_add, add_sub_cancel_right]
   have hvel : A (deriv u x) = A (L (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))) := by
     congr 1
-    exact (MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    exact (Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       hdiff.1 β hβ).symm
   have hn : ‖deriv w x‖ ≤ C * Real.sqrt (g.inner (γ x) D D) +
       K * C * Real.sqrt (g.inner (γ x) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))
@@ -132,13 +132,13 @@ theorem integral_norm_deriv_normalize_chartRepAtBase_le
     rw [uIcc_of_le hab]
     intro x hx
     exact (continuousAt_metric_norm g
-      (contMDiffAt_covDerivAlong g (m := 0) (n := 1) (by norm_num) (hV x hx)).continuousAt).continuousWithinAt
+      (Connection.ParallelTransport.Derivative.contMDiffAt_covDerivAlong g (m := 0) (n := 1) (by norm_num) (hV x hx)).continuousAt).continuousWithinAt
   have hvel : IntervalIntegrable (fun x => Real.sqrt (g.inner (γ x)
       (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ)))) volume a b := by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le hab]
     intro x hx
-    have hγ := (contMDiffAt_tangentField_iff.mp (hV x hx)).1
+    have hγ := (Connection.ParallelTransport.Derivative.contMDiffAt_tangentField_iff.mp (hV x hx)).1
     exact (continuousAt_metric_norm g (hγ.velocityLift (m := 0) (by norm_num)).continuousAt).continuousWithinAt
   let w := fun s => A (chartRepAtBase β γ V s)
   have hw (x : ℝ) (hx : x ∈ Icc a b) : ContDiffAt ℝ 1 w x :=
@@ -166,4 +166,4 @@ theorem integral_norm_deriv_normalize_chartRepAtBase_le
   simpa only [intervalIntegral.integral_add (hcov.const_mul (C ^ 2)) (hvel.const_mul (K * C)),
     intervalIntegral.integral_const_mul] using h
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

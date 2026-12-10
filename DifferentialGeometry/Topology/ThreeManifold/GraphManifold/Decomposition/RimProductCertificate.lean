@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -17,15 +17,15 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-abbrev StrongCertificate (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) :=
+abbrev StrongCertificate (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) :=
   { D : DecompositionCertificate W E // D.RimProduct }
 
 abbrev StrongClosedCertificate (W : CompactCarrier.{u}) :=
-  Σ E : BoundaryTori W 0, { D : DecompositionCertificate W E // D.RimProduct }
+  Σ E : Geometrization.GraphPresentation.BoundaryTori W 0, { D : DecompositionCertificate W E // D.RimProduct }
 
 variable {W : CompactCarrier.{u}}
 
-def StrongCertificate.toClosed {E : BoundaryTori W 0} (D : StrongCertificate W E) :
+def StrongCertificate.toClosed {E : Geometrization.GraphPresentation.BoundaryTori W 0} (D : StrongCertificate W E) :
     StrongClosedCertificate W :=
   ⟨E, D⟩
 
@@ -38,10 +38,10 @@ theorem StrongClosedCertificate.rimProduct (D : StrongClosedCertificate W) :
   D.2.2
 
 theorem StrongCertificate.raw_or_aux_nonneg (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    {n : ℕ} {E : BoundaryTori W n} (D : StrongCertificate W E) :
-    Nonempty (RawGraphPresentation W) ∨
+    {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : StrongCertificate W E) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-        DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) :=
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0) :=
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D.1 D.2
 
 theorem image_subset_interior_of_boundaryImage {v : Vertex W}
@@ -52,7 +52,7 @@ theorem image_subset_interior_of_boundaryImage {v : Vertex W}
     (n := 3) (I := 𝓡∂ 3) (J := W.model) (M := v.piece.Piece) (N := W.Carrier)
     v.piece.smooth v.piece.mfderiv_bijective h
 
-theorem StrongCertificate.hint {n : ℕ} {E : BoundaryTori W n} (D : StrongCertificate W E) :
+theorem StrongCertificate.hint {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : StrongCertificate W E) :
     ∀ k, (D.1.vertex k).IsBall → (D.1.vertex k).image ⊆ (W.interior : Set W.Carrier) := by
   intro k hk
   obtain ⟨x, hx⟩ := hk.boundaryImage_nonempty
@@ -83,8 +83,8 @@ theorem StrongCertificate.hint {n : ℕ} {E : BoundaryTori W n} (D : StrongCerti
       exact (D.1.sphereSeam c).target_interior ((D.1.sphereSeam c).collar.map_source hz)
 
 def standardStrongSphereCertificate :
-    StrongCertificate (NoCuts.carrier standardThreeSphereLift.{u})
-      (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{u})) :=
+    StrongCertificate (Geometrization.carrier standardThreeSphereLift.{u})
+      (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{u})) :=
   ⟨standardSphereCertificate, fun h => h.elim0⟩
 
 structure UpperLeafBound (Req : Type*) (Input : Req → Type*)

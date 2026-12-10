@@ -14,8 +14,6 @@ noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
@@ -24,10 +22,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_spatial_firstExit (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_prepared_spatial_firstExit (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -73,7 +71,7 @@ theorem exists_prepared_spatial_firstExit (P : OrientedThreeStage.{u}) (g : P.Me
             (A.point (H.activeStage w) (H.activeStage_mono haw)
               (H.activeStage_mono hwt)) ρ,
           qcan ≤ metricScalarAt (H.stageMetric (H.activeStage w) w) z →
-          Nonempty (Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage w) w)
+          Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage w) w)
             Γ.epsilon C1 C2 z)),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
           A.pairEDist (hat := hat) B v hav hvt < (ENNReal.ofReal D) ∧
@@ -105,7 +103,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
@@ -115,10 +112,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_prepared_firstExit_of_regular_supply
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -134,7 +131,7 @@ theorem exists_prepared_firstExit_of_regular_supply
         let C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         q.neckRadius t ≤ r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →

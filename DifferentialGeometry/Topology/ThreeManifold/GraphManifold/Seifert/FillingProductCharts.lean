@@ -20,9 +20,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SelectedStarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : Seifert.Data.SeifertData}
   (G : SelectedStarGroup T d)
   (hcover : ∀ i, i ∈ G.set) (hseams : ∀ k, k ∈ G.selected)
 
@@ -107,11 +107,11 @@ def wholeBlock : SeifertBlock W d where
   solid_port l := G.side_eq_of_solid l _ ((G.solid l).port 0).property
   slope := G.slope
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SelectedStarGroup
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-abbrev selectedNormalData (q : ℤ) : SeifertData where
+abbrev selectedNormalData (q : ℤ) : Seifert.Data.SeifertData where
   k := 3
   ports := 2
   cones := []
@@ -126,31 +126,31 @@ namespace ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-abbrev fillingSelectedPresentation (E : ElementaryPresentation (NoCuts.carrier Q))
+abbrev fillingSelectedPresentation (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     TorusPresentation (fillingProductCarrier E j) :=
   (E.toTorus.selectedLocalPresentation (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨E.toTorus.leftPiece j, E.toTorus.left_mem_seamPair j⟩).flipSeams (fun _k => !b)
 
-abbrev fillingSelectedIndex (E : ElementaryPresentation (NoCuts.carrier Q))
+abbrev fillingSelectedIndex (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     Fin ({j} : Finset (Fin E.toTorus.pairing.count)).card :=
   ⟨0, by simp⟩
 
-def fillingHostIndex (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingHostIndex (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     Fin (E.toTorus.seamPair j).card :=
   E.toTorus.subIndexOf (E.toTorus.seamPair j)
     ((E.mem_seamPair_iff j b _).mpr (Or.inr rfl))
 
-def fillingSolidIndex (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingSolidIndex (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     Fin (E.toTorus.seamPair j).card :=
   E.toTorus.subIndexOf (E.toTorus.seamPair j)
     ((E.mem_seamPair_iff j b _).mpr (Or.inl rfl))
 
-theorem fillingSelectedPresentation_left (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedPresentation_left (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.fillingSelectedPresentation j b).leftPiece (E.fillingSelectedIndex j) =
       E.fillingSolidIndex j b := by
@@ -172,7 +172,7 @@ theorem fillingSelectedPresentation_left (E : ElementaryPresentation (NoCuts.car
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
     rfl
 
-theorem fillingSelectedPresentation_right (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedPresentation_right (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.fillingSelectedPresentation j b).rightPiece (E.fillingSelectedIndex j) =
       E.fillingHostIndex j b := by
@@ -194,7 +194,7 @@ theorem fillingSelectedPresentation_right (E : ElementaryPresentation (NoCuts.ca
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
     rfl
 
-theorem fillingSelectedPresentation_matching (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedPresentation_matching (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j) =
       E.crossMap j b := by
@@ -213,7 +213,7 @@ theorem fillingSelectedPresentation_matching (E : ElementaryPresentation (NoCuts
     exact congrArg Diffeomorph.symm hm
   · exact hm
 
-def fillingSelectedPiece (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingSelectedPiece (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) {i : Fin E.toTorus.components.count}
     (hi : i ∈ E.toTorus.seamPair j) {k : ℕ} (P : ProductFibredPiece E.toTorus i k) :
     ProductFibredPiece (E.fillingSelectedPresentation j b)
@@ -222,10 +222,10 @@ def fillingSelectedPiece (E : ElementaryPresentation (NoCuts.carrier Q))
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨E.toTorus.leftPiece j, E.toTorus.left_mem_seamPair j⟩ hi)).flip (fun _k => !b)
 
-def fillingOrientedGroup (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingOrientedGroup (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     SelectedStarGroup (E.fillingSelectedPresentation j b) (selectedNormalData q) where
   center := E.fillingHostIndex j b
   product := E.fillingSelectedPiece j b
@@ -246,15 +246,15 @@ def fillingOrientedGroup (E : ElementaryPresentation (NoCuts.carrier Q))
     change Fin 1 at l
     obtain rfl : l = 0 := Subsingleton.elim l 0
     rw [E.fillingSelectedPresentation_matching j b]
-    change torusUnit (E.crossMap j b) • meridianSlope = Merge.sectionSlope q
+    change torusUnit (E.crossMap j b) • meridianSlope = Seifert.sectionSlope q
     cases b
     · simpa only [crossMap, mergeSlope, torusUnit_symm] using hq
     · exact hq
 
-theorem fillingOrientedGroup_cover (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingOrientedGroup_cover (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     ∀ i, i ∈ (E.fillingOrientedGroup j b h hk3 q hq).set := by
   intro i
   let G := E.fillingOrientedGroup j b h hk3 q hq
@@ -275,10 +275,10 @@ theorem fillingOrientedGroup_cover (E : ElementaryPresentation (NoCuts.carrier Q
         ((E.toTorus.subIndexOf_eq_iff _ _).mpr hh)
     exact hi ▸ G.center_mem
 
-theorem fillingOrientedGroup_seams (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingOrientedGroup_seams (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     ∀ k, k ∈ (E.fillingOrientedGroup j b h hk3 q hq).selected := by
   intro k
   have he : k = E.fillingSelectedIndex j := by
@@ -290,28 +290,28 @@ theorem fillingOrientedGroup_seams (E : ElementaryPresentation (NoCuts.carrier Q
     omega
   exact he ▸ (E.fillingOrientedGroup j b h hk3 q hq).arm_mem ⟨0, by change 0 < 1; decide⟩
 
-def fillingSelectedBlock (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingSelectedBlock (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     SeifertBlock (fillingProductCarrier E j) (selectedNormalData q) :=
   (E.fillingOrientedGroup j b h hk3 q hq).wholeBlock
     (E.fillingOrientedGroup_cover j b h hk3 q hq)
     (E.fillingOrientedGroup_seams j b h hk3 q hq)
 
-theorem fillingSelectedBlock_externalCount (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedBlock_externalCount (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     (E.fillingSelectedBlock j b h hk3 q hq).presentation.externalCount = 2 :=
   (E.fillingOrientedGroup j b h hk3 q hq).wholeExternal_count
     (E.fillingOrientedGroup_cover j b h hk3 q hq)
     (E.fillingOrientedGroup_seams j b h hk3 q hq)
 
-theorem fillingSelectedBlock_external_collar (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedBlock_external_collar (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q)
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q)
     (r : Fin (E.fillingSelectedBlock j b h hk3 q hq).presentation.externalCount)
     (p : Torus × EuclideanHalfSpace 1) :
     (E.fillingSelectedBlock j b h hk3 q hq).presentation.external.collar r p =
@@ -319,10 +319,10 @@ theorem fillingSelectedBlock_external_collar (E : ElementaryPresentation (NoCuts
         (fillingProduct_internal E j)
         (TorusPresentation.externalPiece_not_mem_of_closed _ _)).collar r p := rfl
 
-theorem fillingSelectedBlock_matching_linear (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedBlock_matching_linear (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) (hlin : E.IsLinearSeam j) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) (hlin : E.IsLinearSeam j) :
     ∀ m, (E.fillingSelectedBlock j b h hk3 q hq).presentation.pairing.matching
         ((E.fillingSelectedBlock j b h hk3 q hq).seam m) =
       linearTorusDiffeomorph (torusUnit
@@ -345,26 +345,26 @@ theorem fillingSelectedBlock_matching_linear (E : ElementaryPresentation (NoCuts
   exact ht
 
 theorem exists_fillingSelectedCharts_of_torusMappingClassLinear (hT : TorusMappingClassLinear)
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
-    ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
-      Nonempty (SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) := by
+    ∃ q : ℤ, E.mergeSlope j b = Seifert.sectionSlope q ∧
+      Nonempty (BlockCharts.SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
   exact ⟨q, hq, (E.fillingSelectedBlock j b h hk3 q hq).exists_charts_of_torusMappingClassLinear hT⟩
 
-theorem exists_fillingSelectedCharts_of_linear (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_fillingSelectedCharts_of_linear (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (hlin : E.IsLinearSeam j) :
-    ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
-      Nonempty (SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) := by
+    ∃ q : ℤ, E.mergeSlope j b = Seifert.sectionSlope q ∧
+      Nonempty (BlockCharts.SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
   exact ⟨q, hq, (E.fillingSelectedBlock j b h hk3 q hq).exists_charts_of_linear
     (E.fillingSelectedBlock_matching_linear j b h hk3 q hq hlin)⟩
 
-theorem fillingSelectedBlock_counts (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingSelectedBlock_counts (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ)
-    (hq : E.mergeSlope j b = Merge.sectionSlope q) :
+    (hq : E.mergeSlope j b = Seifert.sectionSlope q) :
     (E.fillingSelectedBlock j b h hk3 q hq).presentation.components.count = 2 ∧
       (E.fillingSelectedBlock j b h hk3 q hq).presentation.pairing.count = 1 ∧
       (E.fillingSelectedBlock j b h hk3 q hq).presentation.externalCount = 2 := by
@@ -374,19 +374,19 @@ theorem fillingSelectedBlock_counts (E : ElementaryPresentation (NoCuts.carrier 
   · change ({j} : Finset (Fin E.toTorus.pairing.count)).card = 1
     simp
 
-theorem exists_fillingSelectedBlock_on_carrier (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_fillingSelectedBlock_on_carrier (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) :
-    ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
+    ∃ q : ℤ, E.mergeSlope j b = Seifert.sectionSlope q ∧
       Nonempty (SeifertBlock (fillingProductCarrier E j) (selectedNormalData q)) := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
   exact ⟨q, hq, ⟨E.fillingSelectedBlock j b h hk3 q hq⟩⟩
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Partial
 variable {E F G : Type*}
@@ -495,14 +495,14 @@ theorem contMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrier → W
             Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
       obtain ⟨t, ht⟩ := he
       rw [ht]
-      exact PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
+      exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
         (by rw [T.seam_source]; exact ⟨by norm_num, by norm_num⟩) (hseam k t)
     · obtain ⟨r, t, ht⟩ := mem_iUnion.mp hb
       have ht' : T.cutMap x = T.external.collar r (t, halfZero) := by
         rw [← ht]
         exact T.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)
       rw [ht']
-      apply PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
+      apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
         (by rw [T.external.source_eq]; exact zero_mem_halfCollarSource t)
       have h := hcut.comp_contMDiffOn (T.cutExternal.collar r).contMDiffOn
       have he : EqOn (f ∘ T.external.collar r)
@@ -524,8 +524,8 @@ theorem cutRelation_iff_of_params (T : TorusPresentation W) (D : TorusPresentati
       (D.pairing.rightParam (e k) (D.pairing.matching (e k) (A k t))).val)
     (x y : T.cutCarrier.Carrier) :
     T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y) := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff T.pairing,
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff D.pairing]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff T.pairing,
+    DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff D.pairing]
   constructor
   · rintro (rfl | ⟨k, t, ht | ht⟩)
     · exact Or.inl rfl
@@ -683,12 +683,12 @@ def cutComparisonDiffeomorphOfSeamGerms (T : TorusPresentation W)
       ((T.cutComparisonHomeomorph D F hrel).symm_apply_apply _)
 
 end TorusPresentation
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def normalFillingIndex (q : ℤ) : Fin (selectedNormalData q).fillingCount :=
-  ⟨0, by simp [SeifertData.fillingCount]⟩
+  ⟨0, by simp [Seifert.Data.SeifertData.fillingCount]⟩
 
 structure NormalFillingTrivializations {W : CompactCarrier.{u}} {q : ℤ}
     (B : SeifertBlock W (selectedNormalData q)) where
@@ -716,26 +716,26 @@ structure NormalFillingTrivializations {W : CompactCarrier.{u}} {q : ℤ}
 theorem SeifertBlock.exists_normalFillingTrivializations {W : CompactCarrier.{u}} {q : ℤ}
     (B : SeifertBlock W (selectedNormalData q)) : Nonempty (NormalFillingTrivializations B) := by
   obtain ⟨δH, hδH, ΘH, hH⟩ := B.product.exists_standard_germ (planarBase 3 (Or.inr rfl))
-  have hc : (torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 0 0,
-      torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 1 0) =
+  have hc : (DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 0 0,
+      DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 1 0) =
       (1, q) ∨
-      (torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 0 0,
-        torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 1 0) =
+      (DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 0 0,
+        DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) 1 0) =
         -(1, q) := by
     have hd : (selectedNormalData q).fillingSlope (normalFillingIndex q) = (1, q) := by
       change Fin.append (fun c : Fin 0 => (( ([] : List (ℕ × ℤ))[c].1 : ℤ),
         ([] : List (ℕ × ℤ))[c].2)) (fun _n : Fin 1 => (1, q)) (Fin.natAdd 0 0) = _
       rw [Fin.append_right]
     simpa only [hd] using B.torusMatrix_meridian (normalFillingIndex q)
-  obtain ⟨C, Φ, hC, hΦ⟩ := exists_solidBasis_normalization
+  obtain ⟨C, Φ, hC, hΦ⟩ := BlockCharts.exists_solidBasis_normalization
     (torusUnit (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))
     1 q 0 1 (by ring) hc
   obtain ⟨δS, hδS, ΘS, hS⟩ := (B.solid (normalFillingIndex q)).exists_basis_germ 1 C Φ hΦ
   exact ⟨⟨δH, hδH, δS, hδS, C, hC, ΘH, ΘS, hH, hS⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {q : ℤ}
 
@@ -753,7 +753,7 @@ theorem SeifertBlock.normalPieces_cover (B : SeifertBlock W (selectedNormalData 
   · have hm : m = normalFillingIndex q := by
       apply Fin.ext
       have hb : m.val < 1 := by
-        simpa only [SeifertData.fillingCount, List.length_nil, List.length_singleton,
+        simpa only [Seifert.Data.SeifertData.fillingCount, List.length_nil, List.length_singleton,
           Nat.zero_add] using m.isLt
       exact Nat.lt_one_iff.mp hb
     subst m
@@ -797,15 +797,15 @@ theorem NormalFillingTrivializations.cutDiffeomorph_inr
       (X.solid (solidDiffeomorph.symm x)).val := by
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ}
   {B : SeifertBlock W (selectedNormalData q)}
 
 theorem NormalFillingTrivializations.model_leftCollar (X : NormalFillingTrivializations B)
     (t : Torus) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hr : r < X.solidDepth) :
-    X.cutDiffeomorph ((Merge.sectionFilling q).filledPresentation.pairing.leftCollar 0
+    X.cutDiffeomorph ((Seifert.sectionFilling q).filledPresentation.pairing.leftCollar 0
       (t, halfSpacePoint r hr0)) =
         B.presentation.pairing.leftCollar (B.seam (normalFillingIndex q))
           (linearTorusMap X.basis t, halfSpacePoint r hr0) := by
@@ -825,17 +825,17 @@ theorem NormalFillingTrivializations.matching_basis (X : NormalFillingTrivializa
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))) (t : Torus) :
     B.presentation.pairing.matching (B.seam (normalFillingIndex q))
-        (linearTorusMap X.basis t) = (Merge.sectionFilling q).matching t := by
+        (linearTorusMap X.basis t) = (Seifert.sectionFilling q).matching t := by
   rw [hlin]
   change linearTorusMap (torusUnit
     (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))
-      (linearTorusMap X.basis t) = linearTorusMap (Merge.sectionFilling q).matchingMatrix t
+      (linearTorusMap X.basis t) = linearTorusMap (Seifert.sectionFilling q).matchingMatrix t
   rw [← linearTorusMap_mul]
-  have hm : (Merge.sectionFilling q).matchingMatrix = !![-1, 0; -q, 1] := by
+  have hm : (Seifert.sectionFilling q).matchingMatrix = !![-1, 0; -q, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [ConeFilling.matchingMatrix, ConeFilling.reflectMatrix,
-        ConeFilling.chartMatrix, Merge.sectionFilling, Matrix.mul_apply, Fin.sum_univ_two]
+        ConeFilling.chartMatrix, Seifert.sectionFilling, Matrix.mul_apply, Fin.sum_univ_two]
   rw [hm]
   change linearTorusMap ((torusUnit
     (B.presentation.pairing.matching (B.seam (normalFillingIndex q))) * X.basis :
@@ -848,12 +848,12 @@ theorem NormalFillingTrivializations.model_rightCollar (X : NormalFillingTrivial
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q)))))
     (t : Torus) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hr : r < X.hostDepth) :
-    X.cutDiffeomorph ((Merge.sectionFilling q).filledPresentation.pairing.rightCollar 0
-      ((Merge.sectionFilling q).matching t, halfSpacePoint r hr0)) =
+    X.cutDiffeomorph ((Seifert.sectionFilling q).filledPresentation.pairing.rightCollar 0
+      ((Seifert.sectionFilling q).matching t, halfSpacePoint r hr0)) =
         B.presentation.pairing.rightCollar (B.seam (normalFillingIndex q))
           (B.presentation.pairing.matching (B.seam (normalFillingIndex q))
             (linearTorusMap X.basis t), halfSpacePoint r hr0) := by
-  let τ := (Merge.sectionFilling q).matching t
+  let τ := (Seifert.sectionFilling q).matching t
   have hp : (τ, halfSpacePoint r hr0) ∈ halfCollarSource := hr1
   have h := congrArg Subtype.val (X.host_collar (B.port (.inr (normalFillingIndex q)))
     (τ, halfSpacePoint r hr0) hp hr)
@@ -866,15 +866,15 @@ theorem NormalFillingTrivializations.model_rightCollar (X : NormalFillingTrivial
   rw [X.matching_basis hlin t]
   exact h.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ}
   {B : SeifertBlock W (selectedNormalData q)}
 
 def normalSeamEquiv (B : SeifertBlock W (selectedNormalData q)) :
     Fin 1 ≃ Fin B.presentation.pairing.count :=
-  (finCongr (by simp [SeifertData.fillingCount])).trans B.seam
+  (finCongr (by simp [Seifert.Data.SeifertData.fillingCount])).trans B.seam
 
 theorem normalSeamEquiv_zero (B : SeifertBlock W (selectedNormalData q)) :
     normalSeamEquiv B 0 = B.seam (normalFillingIndex q) := rfl
@@ -884,8 +884,8 @@ def NormalFillingTrivializations.innerModelDiffeomorph (X : NormalFillingTrivial
     (hlin : B.presentation.pairing.matching (B.seam (normalFillingIndex q)) =
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))) :
-    (Merge.sectionFilling q).filledSet.{u} ≃ₘ⟮𝓡∂ 3, W.model⟯ W.Carrier := by
-  let T := (Merge.sectionFilling q).filledPresentation.{u}
+    (Seifert.sectionFilling q).filledSet.{u} ≃ₘ⟮𝓡∂ 3, W.model⟯ W.Carrier := by
+  let T := (Seifert.sectionFilling q).filledPresentation.{u}
   let e : Fin T.pairing.count ≃ Fin B.presentation.pairing.count := normalSeamEquiv B
   let A : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :=
     fun _k => linearTorusDiffeomorph X.basis
@@ -924,9 +924,9 @@ def NormalFillingTrivializations.innerModelDiffeomorph (X : NormalFillingTrivial
       (lt_of_lt_of_le hrd (min_le_left _ _))
       (lt_of_lt_of_le hrd ((min_le_right _ _).trans (min_le_right _ _)))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open ElementaryPresentation
 
 def fillingCircleMulDiffeomorph (c : Circle) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
@@ -986,16 +986,16 @@ def fillingNegTorus (q : ℤ) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :
   cappingCircleNegDiffeomorph.prodCongr (fillingCircleMulDiffeomorph (fillingNegUnit ^ q))
 
 theorem sectionFilling_matching_neg (q : ℤ) (t : Torus) :
-    (Merge.sectionFilling q).matching (fillingNegTorus q t) =
-      (cappingCircleNeg ((Merge.sectionFilling q).matching t).1,
-        ((Merge.sectionFilling q).matching t).2) := by
-  have hm (p : Torus) : (Merge.sectionFilling q).matching p = (p.1⁻¹, p.1 ^ (-q) * p.2) := by
+    (Seifert.sectionFilling q).matching (fillingNegTorus q t) =
+      (cappingCircleNeg ((Seifert.sectionFilling q).matching t).1,
+        ((Seifert.sectionFilling q).matching t).2) := by
+  have hm (p : Torus) : (Seifert.sectionFilling q).matching p = (p.1⁻¹, p.1 ^ (-q) * p.2) := by
     apply Prod.ext
     · simp [ConeFilling.matching_apply, ConeFilling.matchingMatrix, ConeFilling.reflectMatrix,
-        ConeFilling.chartMatrix, Merge.sectionFilling, linearTorusMap,
+        ConeFilling.chartMatrix, Seifert.sectionFilling, linearTorusMap,
         Matrix.mul_apply, Fin.sum_univ_two]
     · simp [ConeFilling.matching_apply, ConeFilling.matchingMatrix, ConeFilling.reflectMatrix,
-        ConeFilling.chartMatrix, Merge.sectionFilling, linearTorusMap,
+        ConeFilling.chartMatrix, Seifert.sectionFilling, linearTorusMap,
         Matrix.mul_apply, Fin.sum_univ_two]
   rw [hm, hm, cappingCircleNeg_mul]
   change ((cappingCircleNeg t.1)⁻¹,
@@ -1032,8 +1032,8 @@ def NormalFillingTrivializations.innerTwoTorus (X : NormalFillingTrivializations
 
 theorem fillingNegCutDiffeomorph_leftCollar (q : ℤ) (p : Torus × EuclideanHalfSpace 1) :
     fillingNegCutDiffeomorph q
-      ((Merge.sectionFilling q).filledPresentation.pairing.leftCollar 0 p) =
-        (Merge.sectionFilling q).filledPresentation.pairing.leftCollar 0
+      ((Seifert.sectionFilling q).filledPresentation.pairing.leftCollar 0 p) =
+        (Seifert.sectionFilling q).filledPresentation.pairing.leftCollar 0
           (fillingNegTorus q p.1, p.2) := by
   change Sum.inr (solidDiffeomorph
     (fillingDiscNegDiffeomorph ((discPlanarBase 1).collar 0 (p.1.1, p.2)),
@@ -1043,13 +1043,13 @@ theorem fillingNegCutDiffeomorph_leftCollar (q : ℤ) (p : Torus × EuclideanHal
 
 theorem NormalFillingTrivializations.modelTwo_leftCollar (X : NormalFillingTrivializations B)
     (t : Torus) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hr : r < X.solidDepth) :
-    X.innerTwoCutDiffeomorph ((Merge.sectionFilling q).filledPresentation.pairing.leftCollar 0
+    X.innerTwoCutDiffeomorph ((Seifert.sectionFilling q).filledPresentation.pairing.leftCollar 0
       (t, halfSpacePoint r hr0)) =
         B.presentation.pairing.leftCollar (B.seam (normalFillingIndex q))
           (X.innerTwoTorus t, halfSpacePoint r hr0) := by
   rw [NormalFillingTrivializations.innerTwoCutDiffeomorph]
   change X.cutDiffeomorph (fillingNegCutDiffeomorph q
-    ((Merge.sectionFilling q).filledPresentation.pairing.leftCollar 0
+    ((Seifert.sectionFilling q).filledPresentation.pairing.leftCollar 0
       (t, halfSpacePoint r hr0))) = B.presentation.pairing.leftCollar
         (B.seam (normalFillingIndex q))
           (linearTorusMap X.basis (fillingNegTorus q t), halfSpacePoint r hr0)
@@ -1062,13 +1062,13 @@ theorem NormalFillingTrivializations.modelTwo_rightCollar (X : NormalFillingTriv
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q)))))
     (t : Torus) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hr : r < X.hostDepth) :
-    X.innerTwoCutDiffeomorph ((Merge.sectionFilling q).filledPresentation.pairing.rightCollar 0
-      ((Merge.sectionFilling q).matching t, halfSpacePoint r hr0)) =
+    X.innerTwoCutDiffeomorph ((Seifert.sectionFilling q).filledPresentation.pairing.rightCollar 0
+      ((Seifert.sectionFilling q).matching t, halfSpacePoint r hr0)) =
         B.presentation.pairing.rightCollar (B.seam (normalFillingIndex q))
           (B.presentation.pairing.matching (B.seam (normalFillingIndex q))
             (X.innerTwoTorus t), halfSpacePoint r hr0) := by
-  let τ : Torus := (cappingCircleNeg ((Merge.sectionFilling q).matching t).1,
-    ((Merge.sectionFilling q).matching t).2)
+  let τ : Torus := (cappingCircleNeg ((Seifert.sectionFilling q).matching t).1,
+    ((Seifert.sectionFilling q).matching t).2)
   have hp : (τ, halfSpacePoint r hr0) ∈ halfCollarSource := hr1
   have h := congrArg Subtype.val (X.host_collar (B.port (.inr (normalFillingIndex q)))
     (τ, halfSpacePoint r hr0) hp hr)
@@ -1077,12 +1077,12 @@ theorem NormalFillingTrivializations.modelTwo_rightCollar (X : NormalFillingTriv
     (τ, halfSpacePoint r hr0) = _ at h
   change X.cutDiffeomorph (Sum.inl (productDiffeomorph 3
     (cappingPantsNegDiffeomorph ((planarBase 3 (Or.inr rfl)).collar 1
-      (((Merge.sectionFilling q).matching t).1, halfSpacePoint r hr0)),
-      ((Merge.sectionFilling q).matching t).2))) = _
+      (((Seifert.sectionFilling q).matching t).1, halfSpacePoint r hr0)),
+      ((Seifert.sectionFilling q).matching t).2))) = _
   rw [X.cutDiffeomorph_inl, Diffeomorph.symm_apply_apply]
   change (X.host (cappingPantsNegDiffeomorph (planarCollar 3 (Or.inr rfl) 1
-    (((Merge.sectionFilling q).matching t).1, halfSpacePoint r hr0)),
-      ((Merge.sectionFilling q).matching t).2)).val = _
+    (((Seifert.sectionFilling q).matching t).1, halfSpacePoint r hr0)),
+      ((Seifert.sectionFilling q).matching t).2)).val = _
   rw [cappingPantsNeg_collar_one]
   change _ = B.presentation.pairing.rightCollar (B.seam (normalFillingIndex q))
     (B.presentation.pairing.matching (B.seam (normalFillingIndex q))
@@ -1095,8 +1095,8 @@ def NormalFillingTrivializations.innerTwoModelDiffeomorph (X : NormalFillingTriv
     (hlin : B.presentation.pairing.matching (B.seam (normalFillingIndex q)) =
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))) :
-    (Merge.sectionFilling q).filledSet.{u} ≃ₘ⟮𝓡∂ 3, W.model⟯ W.Carrier := by
-  let T := (Merge.sectionFilling q).filledPresentation.{u}
+    (Seifert.sectionFilling q).filledSet.{u} ≃ₘ⟮𝓡∂ 3, W.model⟯ W.Carrier := by
+  let T := (Seifert.sectionFilling q).filledPresentation.{u}
   let e : Fin T.pairing.count ≃ Fin B.presentation.pairing.count := normalSeamEquiv B
   let A : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :=
     fun _k => X.innerTwoTorus
@@ -1136,9 +1136,9 @@ def NormalFillingTrivializations.innerTwoModelDiffeomorph (X : NormalFillingTriv
       (lt_of_lt_of_le hrd (min_le_left _ _))
       (lt_of_lt_of_le hrd ((min_le_right _ _).trans (min_le_right _ _)))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem SeifertBlock.exists_innerNormalAnnulusProduct {W : CompactCarrier.{u}} {q : ℤ}
     (B : SeifertBlock W (selectedNormalData q))
@@ -1158,24 +1158,24 @@ theorem SeifertBlock.exists_innerNormalAnnulusProduct {W : CompactCarrier.{u}} {
 namespace ElementaryPresentation
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem fillingProductCarrier_linearize_of_torusMappingClassLinear (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductCarrier_linearize_of_torusMappingClassLinear (E : ElementaryPresentation (Geometrization.carrier Q))
     (hT : TorusMappingClassLinear) (j : Fin E.toTorus.pairing.count) :
     fillingProductCarrier (E.linearize hT) j = fillingProductCarrier E j := rfl
 
 end ElementaryPresentation
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerFillingSignedModel (q : ℤ) :
     PartialDiffeomorph signedCollarModel (𝓡∂ 3) (Torus × ℝ)
       ElementaryPresentation.outerCappingProductSet.{u} ∞ :=
-  (chartPolar 1).symm.trans (normalOuterTubeAtlas.{u} q 0)
+  (BlockCharts.chartPolar 1).symm.trans (normalOuterTubeAtlas.{u} q 0)
 
 theorem outerFillingSignedModel_source (q : ℤ) :
     (outerFillingSignedModel.{u} q).source = {x : Torus × ℝ | -2 < x.2 ∧ x.2 < 1 / 2} := by
   ext x
-  change (-2 < x.2 ∧ (chartPolar 1).symm x ∈ (normalOuterTubeAtlas q 0).source) ↔ _
+  change (-2 < x.2 ∧ (BlockCharts.chartPolar 1).symm x ∈ (normalOuterTubeAtlas q 0).source) ↔ _
   rw [normalOuterTubeAtlas_source]
   change (-2 < x.2 ∧ ‖(seamRadius 1 x.2 / 3) • (x.1.1 : ℂ)‖ < 5 / 4) ↔ _
   constructor
@@ -1211,9 +1211,9 @@ theorem outerFillingSignedModel_apply_val (q : ℤ) (t : Torus) (s : ℝ)
   rw [hs]
   exact normalOuterTubeAtlas_apply_val q 0 _ hn
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 def outerHostSource : TopologicalSpace.Opens (planarSet.{u} 3 × Circle) :=
   ⟨{x | ‖x.1.val.down‖ < 3},
@@ -1358,9 +1358,9 @@ def outerHostDiffeomorph (q : ℤ) :
     apply (ContMDiff.subtypeVal_comp_iff outerHostSource _).mp
     exact hbase.prodMk hfibre
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerFillingCapNormalize (x : solidSet.{u}) : ℂ × Circle :=
   (x.val.1.down / 3, x.val.2)
@@ -1450,13 +1450,13 @@ theorem outerFillingCapModel_raw (q : ℤ) (x : solidSet.{u}) :
     change (normalOuterTubeMap q 0 (outerFillingCapNormalize x)).1 =
       ElementaryPresentation.cappingOuterDiscMap
         (normalOuterDiscReparamDiffeomorph (outerFillingCapUnit x))
-    simp only [normalOuterTubeMap, solidBasisExtension, neg_zero, zpow_zero,
+    simp only [normalOuterTubeMap, BlockCharts.solidBasisExtension, neg_zero, zpow_zero,
       Circle.coe_one, mul_one]
     exact (normalOuterDiscReparamDiffeomorph_map (outerFillingCapUnit x)).symm
   · change (normalOuterTubeMap q 0 (outerFillingCapNormalize x)).2 =
       ElementaryPresentation.outerCappingCapPhase q
         (normalOuterDiscReparamDiffeomorph (outerFillingCapUnit x)) * x.val.2
-    simp only [normalOuterTubeMap, solidBasisExtension, neg_zero, zpow_zero,
+    simp only [normalOuterTubeMap, BlockCharts.solidBasisExtension, neg_zero, zpow_zero,
       Circle.coe_one, mul_one]
     rw [normalOuterDiscReparamDiffeomorph_phase]
     rfl
@@ -1525,16 +1525,16 @@ theorem outerFillingCapReparam_collar_zero (t : Torus) :
   rfl
 
 theorem sectionFilling_matching_pair (q : ℤ) (t : Torus) :
-    (Merge.sectionFilling q).matching t = (t.1⁻¹, t.1 ^ (-q) * t.2) := by
+    (Seifert.sectionFilling q).matching t = (t.1⁻¹, t.1 ^ (-q) * t.2) := by
   apply Prod.ext <;>
     simp [ConeFilling.matching_apply, ConeFilling.matchingMatrix, ConeFilling.reflectMatrix,
-      ConeFilling.chartMatrix, Merge.sectionFilling, linearTorusMap]
+      ConeFilling.chartMatrix, Seifert.sectionFilling, linearTorusMap]
 
 theorem outerFillingCutModel_boundary (q : ℤ) (t : Torus) :
     outerFillingCutModel q (Sum.inr (solidCollar.{u} 1 (t, halfZero))) =
       outerFillingCutModel q (Sum.inl (productDiffeomorph 3
-        (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1, halfZero),
-          ((Merge.sectionFilling q).matching t).2))) := by
+        (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1, halfZero),
+          ((Seifert.sectionFilling q).matching t).2))) := by
   change outerFillingCapModel q (solidCollar 1 (t, halfZero)) = _
   rw [outerFillingCapModel_raw, outerFillingCapReparam_collar_zero]
   change ElementaryPresentation.outerCappingDiscProduct q
@@ -1548,8 +1548,8 @@ theorem outerFillingCutModel_cross (q : ℤ) (a : productSet.{u} 3) (b : solidSe
     (he : outerFillingCutModel q (Sum.inl a) = outerFillingCutModel q (Sum.inr b)) :
     ∃ t : Torus, b = solidCollar 1 (t, halfZero) ∧
       a = productDiffeomorph 3
-        (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1, halfZero),
-          ((Merge.sectionFilling q).matching t).2) := by
+        (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1, halfZero),
+          ((Seifert.sectionFilling q).matching t).2) := by
   let z := (outerFillingCapReparam b).down.val
   let τ := unitOf z
   have hh := congrArg (fun y : ElementaryPresentation.outerCappingProductSet.{u} =>
@@ -1597,9 +1597,9 @@ theorem outerFillingCutModel_cross (q : ℤ) (a : productSet.{u} 3) (b : solidSe
   rw [← hb] at h
   exact he.trans h
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ} {B : SeifertBlock W (selectedNormalData q)}
 
 theorem NormalFillingTrivializations.modelOuter_rightCollar (X : NormalFillingTrivializations B)
@@ -1609,12 +1609,12 @@ theorem NormalFillingTrivializations.modelOuter_rightCollar (X : NormalFillingTr
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q)))))
     (t : Torus) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hr : r < X.hostDepth) :
     X.cutDiffeomorph (Sum.inl (productDiffeomorph 3
-      (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1,
-        halfSpacePoint r hr0), ((Merge.sectionFilling q).matching t).2))) =
+      (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1,
+        halfSpacePoint r hr0), ((Seifert.sectionFilling q).matching t).2))) =
       B.presentation.pairing.rightCollar (B.seam (normalFillingIndex q))
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))
           (linearTorusMap X.basis t), halfSpacePoint r hr0) := by
-  let τ := (Merge.sectionFilling q).matching t
+  let τ := (Seifert.sectionFilling q).matching t
   have hp : (τ, halfSpacePoint r hr0) ∈ halfCollarSource := hr1
   have h := congrArg Subtype.val (X.host_collar (B.port (.inr (normalFillingIndex q)))
     (τ, halfSpacePoint r hr0) hp hr)
@@ -1638,8 +1638,8 @@ theorem NormalFillingTrivializations.modelOuter_rightParam (X : NormalFillingTri
       linearTorusDiffeomorph (torusUnit
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q)))))
     (t : Torus) : X.cutDiffeomorph (Sum.inl (productDiffeomorph 3
-      (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1, halfZero),
-        ((Merge.sectionFilling q).matching t).2))) =
+      (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1, halfZero),
+        ((Seifert.sectionFilling q).matching t).2))) =
       (B.presentation.pairing.rightParam (B.seam (normalFillingIndex q))
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))
           (linearTorusMap X.basis t))).val := by
@@ -1698,7 +1698,7 @@ theorem NormalFillingTrivializations.outerCutMap_rel
     (x y : B.presentation.cutCarrier.Carrier) :
     B.presentation.pairing.gluing.rel x y ↔ X.outerCutMap x = X.outerCutMap y := by
   constructor
-  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff]
     rintro (rfl | ⟨k, t, h | h⟩)
     · rfl
     · rcases h with ⟨rfl, rfl⟩
@@ -1711,7 +1711,7 @@ theorem NormalFillingTrivializations.outerCutMap_rel
     change outerFillingCutModel q (X.cutDiffeomorph.symm (X.cutDiffeomorph x)) =
       outerFillingCutModel q (X.cutDiffeomorph.symm (X.cutDiffeomorph y)) at h
     rw [Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply] at h
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff]
     rcases x with x | x <;> rcases y with y | y
     · left
       change ElementaryPresentation.outerCappingHostProduct q
@@ -1738,9 +1738,9 @@ theorem NormalFillingTrivializations.outerCutMap_rel
       have he := outerFillingCapModel_injective q h
       exact congrArg X.cutDiffeomorph (congrArg Sum.inr he)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 variable {N : Type*} [TopologicalSpace N] [T2Space N]
 
@@ -1782,9 +1782,9 @@ theorem cutModelHomeomorph_cutMap (f : T.cutCarrier.Carrier → N) (hf : Continu
     T.cutModelHomeomorph f hf hrel hsur (T.cutMap x) = f x :=
   T.descendCutMap_cutMap f hrel x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ} {B : SeifertBlock W (selectedNormalData q)}
 
 def NormalFillingTrivializations.outerModelHomeomorph
@@ -1808,41 +1808,41 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_cutMap
   B.presentation.cutModelHomeomorph_cutMap X.outerCutMap X.outerCutMap_smooth.continuous
     (X.outerCutMap_rel hport hlin) X.outerCutMap_surjective x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem outerFillingSignedModel_host (q : ℤ) (t : Torus) (s : ℝ)
     (hs0 : 0 < s) (hs1 : s < 1 / 2) :
     outerFillingSignedModel.{u} q (t, s) =
       ElementaryPresentation.outerCappingHostProduct q
-        (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1,
-          halfSpacePoint s hs0.le), ((Merge.sectionFilling q).matching t).2) := by
+        (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1,
+          halfSpacePoint s hs0.le), ((Seifert.sectionFilling q).matching t).2) := by
   let y : ℂ × Circle := ((1 + s / 2) • (t.1 : ℂ), t.2)
   have hr : 0 < 1 + s / 2 := by linarith
   have hn : ‖y.1‖ = 1 + s / 2 := by
     change ‖(1 + s / 2 : ℝ) • (t.1 : ℂ)‖ = _
     rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
   have hy : 1 < ‖y.1‖ ∧ ‖y.1‖ < 5 / 4 := by rw [hn]; constructor <;> linarith
-  let A := chartConventionUnit 1 q 0 1 (by simp)
-  have ht : linearTorusMap A (unitOf y.1, y.2) = (Merge.sectionFilling q).matching t := by
+  let A := BlockCharts.chartConventionUnit 1 q 0 1 (by simp)
+  have ht : linearTorusMap A (unitOf y.1, y.2) = (Seifert.sectionFilling q).matching t := by
     have hu : unitOf y.1 = t.1 := unitOf_smul hr t.1
     rw [hu]
     dsimp [y, A]
-    simp [chartConventionUnit, PrimitiveSlope.val_unitOfDet, chartConventionMatrix,
+    simp [BlockCharts.chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet, BlockCharts.chartConventionMatrix,
       ConeFilling.matching_apply, ConeFilling.matchingMatrix, ConeFilling.reflectMatrix,
-      ConeFilling.chartMatrix, Merge.sectionFilling]
+      ConeFilling.chartMatrix, Seifert.sectionFilling]
   have hd : seamDepth 1 ‖3 * y.1‖ = s := by
     rw [norm_mul, Complex.norm_ofNat, hn]
     simp only [seamDepth, pow_one]
     ring
-  have hp : (((Merge.sectionFilling q).matching t).1, halfSpacePoint s hs0.le) ∈
+  have hp : (((Seifert.sectionFilling q).matching t).1, halfSpacePoint s hs0.le) ∈
       circleCollarSource := by change s < 1; linarith
-  have he : seamModel (normalT2IntervalDatum q) 0 (0 : Fin 3) A y =
+  have he : BlockCharts.seamModel (normalT2IntervalDatum q) 0 (0 : Fin 3) A y =
       ((planarCollar.{u} 3 (Or.inr rfl) 0
-        (((Merge.sectionFilling q).matching t).1, halfSpacePoint s hs0.le)).val.down,
-          ((Merge.sectionFilling q).matching t).2) := by
-    have hformula := seamModel_eq_planarCollarFormula (normalT2IntervalDatum q)
+        (((Seifert.sectionFilling q).matching t).1, halfSpacePoint s hs0.le)).val.down,
+          ((Seifert.sectionFilling q).matching t).2) := by
+    have hformula := BlockCharts.seamModel_eq_planarCollarFormula (normalT2IntervalDatum q)
       (0 : Fin (normalT2IntervalDatum q).fillingCount)
       (⟨0, by change 0 < 3; decide⟩ : Fin (normalT2IntervalDatum q).k) A y
     simp only [normalT2IntervalDatum_fillingSlope, Int.natAbs_one] at hformula
@@ -1857,9 +1857,9 @@ theorem outerFillingSignedModel_host (q : ℤ) (t : Torus) (s : ℝ)
   rw [hmap]
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem outerFillingSignedModel_cap (q : ℤ) (t : Torus) (s : ℝ)
     (hs0 : -1 / 2 < s) (hs1 : s ≤ 0) :
@@ -1883,9 +1883,9 @@ theorem outerFillingSignedModel_cap (q : ℤ) (t : Torus) (s : ℝ)
     normalOuterTubeAtlas q 0 (outerFillingCapNormalize _)
   rw [he]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ} {B : SeifertBlock W (selectedNormalData q)}
 
 def NormalFillingTrivializations.outerGermDepth (X : NormalFillingTrivializations B) : ℝ :=
@@ -1940,9 +1940,9 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_seam
     exact (outerFillingSignedModel_cap q t s
       (by have h := lt_of_lt_of_le (neg_lt.mpr hs'.1) hhalf; linarith) hs0').symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ} {B : SeifertBlock W (selectedNormalData q)}
 variable (X : NormalFillingTrivializations B)
     (hport : B.port (.inr (normalFillingIndex q)) = 0)
@@ -1979,9 +1979,9 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_seam_smooth (t : Torus
   rw [ht] at he
   exact he
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}} {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanHalfSpace 3) N]
 
@@ -2033,14 +2033,14 @@ theorem contMDiff_of_cutMap_seams_half (T : TorusPresentation W) (f : W.Carrier 
             Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
       obtain ⟨t, ht⟩ := he
       rw [ht]
-      exact PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
+      exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
         (by rw [T.seam_source]; exact ⟨by norm_num, by norm_num⟩) (hseam k t)
     · obtain ⟨r, t, ht⟩ := mem_iUnion.mp hb
       have ht' : T.cutMap x = T.external.collar r (t, halfZero) := by
         rw [← ht]
         exact T.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)
       rw [ht']
-      apply PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
+      apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
         (by rw [T.external.source_eq]; exact zero_mem_halfCollarSource t)
       have h := hcut.comp_contMDiffOn (T.cutExternal.collar r).contMDiffOn
       have he : EqOn (f ∘ T.external.collar r)
@@ -2053,9 +2053,9 @@ theorem contMDiff_of_cutMap_seams_half (T : TorusPresentation W) (f : W.Carrier 
         (T.external.collar r).open_source.mem_nhds
           ((T.external.source_eq r).symm ▸ zero_mem_halfCollarSource t))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {q : ℤ} {B : SeifertBlock W (selectedNormalData q)}
 variable (X : NormalFillingTrivializations B)
     (hport : B.port (.inr (normalFillingIndex q)) = 0)
@@ -2077,7 +2077,7 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_smooth :
 theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_seam_smooth (t : Torus) :
     ContMDiffAt (𝓡∂ 3) W.model ∞ (X.outerModelHomeomorph hport hlin).symm
       (outerFillingSignedModel q (t, 0)) := by
-  apply PartialDiffeomorph.contMDiffAt_of_comp_at (outerFillingSignedModel q)
+  apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (outerFillingSignedModel q)
     (X.outerModelHomeomorph hport hlin).symm
     (by rw [outerFillingSignedModel_source]; exact ⟨by norm_num, by norm_num⟩)
   have hx : X.outerBasisParam (t, 0) ∈
@@ -2095,9 +2095,9 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_seam_smooth (t
   rw [Homeomorph.symm_apply_apply] at he
   exact he.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerFillingOpenCap : TopologicalSpace.Opens (ℂ × Circle) :=
   ⟨{y | ‖y.1‖ < 1}, isOpen_lt continuous_fst.norm continuous_const⟩
@@ -2177,7 +2177,7 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_cap_smooth
     (y : ℂ × Circle) (hy : ‖y.1‖ < 1) :
     ContMDiffAt (𝓡∂ 3) W.model ∞ (X.outerModelHomeomorph hport hlin).symm
       (normalOuterTubeAtlas q 0 y) := by
-  apply PartialDiffeomorph.contMDiffAt_of_comp_at (normalOuterTubeAtlas q 0)
+  apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp_at (normalOuterTubeAtlas q 0)
     (X.outerModelHomeomorph hport hlin).symm
     (by rw [normalOuterTubeAtlas_source]; exact lt_trans hy (by norm_num))
   have hg : ContMDiff PlaneCircleModel W.model ∞
@@ -2190,9 +2190,9 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_cap_smooth
   exact (contMDiffAt_subtype_iff (f := (X.outerModelHomeomorph hport hlin).symm ∘
     normalOuterTubeAtlas q 0)).mp (hg.contMDiffAt (x := ⟨y, hy⟩))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem outerFillingSignedModel_zero (q : ℤ) (t : Torus) :
     outerFillingSignedModel.{u} q (t, 0) = normalOuterTubeAtlas q 0 ((t.1 : ℂ), t.2) := by
@@ -2202,8 +2202,8 @@ theorem outerFillingSignedModel_zero (q : ℤ) (t : Torus) :
 theorem outerFillingSignedModel_host_zero (q : ℤ) (t : Torus) :
     outerFillingSignedModel.{u} q (t, 0) =
       ElementaryPresentation.outerCappingHostProduct q
-        (planarCollar 3 (Or.inr rfl) 0 (((Merge.sectionFilling q).matching t).1, halfZero),
-          ((Merge.sectionFilling q).matching t).2) := by
+        (planarCollar 3 (Or.inr rfl) 0 (((Seifert.sectionFilling q).matching t).1, halfZero),
+          ((Seifert.sectionFilling q).matching t).2) := by
   rw [outerFillingSignedModel_cap q t 0 (by norm_num) le_rfl]
   have hz : halfSpacePoint (-(0 : ℝ)) (neg_nonneg.mpr (le_refl 0)) = halfZero := by
     exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-(0 : ℝ)) (neg_nonneg.mpr (le_refl 0))).symm.trans
@@ -2237,9 +2237,9 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_smooth :
         (ElementaryPresentation.outerCappingHostProduct_mem_hostTarget q x hx)
     · have hn : ‖x.1.val.down‖ = 3 := le_antisymm hxle (not_lt.mp hx)
       let τ := unitOf x.1.val.down
-      let t := (Merge.sectionFilling q).matching.symm (τ, x.2)
-      have ht : (Merge.sectionFilling q).matching t = (τ, x.2) :=
-        (Merge.sectionFilling q).matching.apply_symm_apply _
+      let t := (Seifert.sectionFilling q).matching.symm (τ, x.2)
+      have ht : (Seifert.sectionFilling q).matching t = (τ, x.2) :=
+        (Seifert.sectionFilling q).matching.apply_symm_apply _
       have hb : x.1 = planarCollar 3 (Or.inr rfl) 0 (τ, halfZero) := by
         apply Subtype.ext
         apply ULift.ext
@@ -2251,8 +2251,8 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_smooth :
         rw [hn] at h
         exact h.symm
       have he : x = (planarCollar 3 (Or.inr rfl) 0
-          (((Merge.sectionFilling q).matching t).1, halfZero),
-            ((Merge.sectionFilling q).matching t).2) := by
+          (((Seifert.sectionFilling q).matching t).1, halfZero),
+            ((Seifert.sectionFilling q).matching t).2) := by
         rw [ht]
         exact Prod.ext hb rfl
       rw [he, ← outerFillingSignedModel_host_zero]
@@ -2280,9 +2280,9 @@ def NormalFillingTrivializations.outerModelDiffeomorph :
   contMDiff_toFun := X.outerModelHomeomorph_smooth hport hlin
   contMDiff_invFun := X.outerModelHomeomorph_inverse_smooth hport hlin
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem SeifertBlock.exists_normalAnnulusProduct {W : CompactCarrier.{u}} {q : ℤ}
     (B : SeifertBlock W (selectedNormalData q))
@@ -2302,7 +2302,7 @@ theorem SeifertBlock.exists_normalAnnulusProduct {W : CompactCarrier.{u}} {q : �
 namespace ElementaryPresentation
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem exists_fillingProductDiffeomorph_of_linear (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_fillingProductDiffeomorph_of_linear (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (hlin : E.IsLinearSeam j) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
@@ -2312,7 +2312,7 @@ theorem exists_fillingProductDiffeomorph_of_linear (E : ElementaryPresentation (
     (E.fillingSelectedBlock_matching_linear j b h hk3 q hq hlin (normalFillingIndex q))
 
 theorem exists_fillingProductDiffeomorph_of_torusMappingClassLinear (hT : TorusMappingClassLinear)
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) := by
@@ -2325,4 +2325,4 @@ theorem exists_fillingProductDiffeomorph_of_torusMappingClassLinear (hT : TorusM
     (E.hasLinearSeams_linearize hT j)
 
 end ElementaryPresentation
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -22,7 +22,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.SingularBarrier
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 
 private theorem hasDerivAt_max_pow (n : ℕ) (hn : 2 ≤ n) (x : ℝ) :
     HasDerivAt (fun y : ℝ => (max y 0) ^ n)
@@ -309,4 +309,4 @@ theorem exists_constant (D : ℝ) (hD : 0 ≤ D) :
         2 * (deriv value u) ^ 2 / value u - deriv (deriv value) u :=
   ⟨bound D, bound_nonneg hD, fun _ hu => differential_bound hD hu⟩
 
-end DifferentialGeometry.Analysis.SingularBarrier
+end DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier

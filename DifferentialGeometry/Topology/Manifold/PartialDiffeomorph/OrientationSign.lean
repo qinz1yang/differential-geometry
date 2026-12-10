@@ -16,9 +16,8 @@ open Manifold
 open TopologicalSpace (Opens)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -57,11 +56,10 @@ theorem tangentOrientationEquiv_eq_iff_of_isPreconnected
         (by simp)).toLinearEquiv).injective.eq_iff.symm
   exact (hpoint ⟨x, hx⟩).symm.trans ((Iff.of_eq heq).trans (hpoint ⟨y, hy⟩))
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -243,4 +241,4 @@ theorem exists_manifoldOrientation_target_eq_or_opposite {n : ℕ}
     rw [ManifoldOrientation.opposite_orientation]
     simpa only [pM, pN] using hp'
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

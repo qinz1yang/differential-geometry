@@ -21,7 +21,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -154,7 +154,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -232,7 +232,7 @@ open scoped ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis
 
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -259,7 +259,7 @@ end DifferentialGeometry.Analysis
 namespace DeGiorgi
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -336,7 +336,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -361,7 +361,7 @@ theorem IsSolution.exists_continuous_closedBall_representative_of_coordinate_tra
   have hwc : ContinuousOn w (Metric.closedBall (0 : V) R) := by
     have hb : Continuous (fun x : V => C * exponentialBallBarrier R k x) :=
       continuous_const.mul (contDiff_exponentialBallBarrier R k).continuous
-    have hh := continuousOn_piecewise_of_norm_sub_le_boundary_vanishing
+    have hh := DifferentialGeometry.Topology.ContinuousMap.continuousOn_piecewise_of_norm_sub_le_boundary_vanishing
       Metric.isOpen_ball hv.continuousOn hj.continuousOn hb.continuousOn
       (fun x hx => by
         have hs : x ∈ Metric.sphere (0 : V) R := by
@@ -409,7 +409,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -553,7 +553,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -586,7 +586,7 @@ open scoped ContDiff ENNReal Topology
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 

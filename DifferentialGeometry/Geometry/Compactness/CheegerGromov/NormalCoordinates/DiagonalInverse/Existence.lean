@@ -4,23 +4,21 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff ENNReal NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -29,10 +27,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 theorem exists_normalDiagonal
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -50,17 +48,17 @@ theorem exists_normalDiagonal
     (hqWide : 6 * (q : Real) < r)
     (hqAccel : 3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
-    (herr : PhaseFlow.phaseErr (normalPhaseK h (2 * q)) <
+    (herr : PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹) :
     ∃ (δ : Real) (e : OpenPartialHomeomorph (E × E) (E × E)),
       0 < δ ∧
       δ = ((‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
-          PhaseFlow.phaseErr (normalPhaseK h (2 * q)) : NNReal) : Real) *
+          PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e ∧
-      NormalDiagFence (I := I) (X.obj k) x q e ∧
+      Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e ∧
+      Phase.NormalDiagFence (I := I) (X.obj k) x q e ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -70,8 +68,8 @@ theorem exists_normalDiagonal
             (E × E) →L[Real] (E × E))‖₊ *
           (‖((PhaseFlow.freeDiagCLE (E := E)).symm :
               (E × E) →L[Real] (E × E))‖₊⁻¹ -
-            PhaseFlow.phaseErr (normalPhaseK h (2 * q)))⁻¹ *
-          PhaseFlow.phaseErr (normalPhaseK h (2 * q))) := by
+            PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q)))⁻¹ *
+          PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q))) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -94,10 +92,10 @@ theorem exists_normalDiagonal
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   obtain ⟨Φ, hΦ0, hΦcont, hΦwithin, _hΦat, hΦbox, hΦzero,
       happrox, hΦsmooth⟩ :=
-    exists_normal_biflow (I := I) h k x hrMetric hrQuarter q hq
+    Phase.exists_normal_biflow (I := I) h k x hrMetric hrQuarter q hq
       hqWide hqAccel
   obtain ⟨e, δ, hδ, hsource, hcoe, htarget, hδeq, hinvApprox⟩ :=
     PhaseFlow.exists_quant_inv_bi hq happrox herr
@@ -116,19 +114,19 @@ theorem exists_normalDiagonal
       (fun z ↦ (z.1, (Φ z 1).1))
       (PhaseFlow.freeDiagCLE (E := E) : (E × E) →L[Real] (E × E))
       (Metric.ball (0 : E × E) q)
-      (PhaseFlow.phaseErr (normalPhaseK h (2 * q))) := by
+      (PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q))) := by
     simpa only [PhaseFlow.freeDiagCLE_coe] using
       happrox.mono_set Metric.ball_subset_closedBall
   have hinvSmooth : ContDiffOn Real ∞ e.symm e.target :=
     PhaseFlow.inv_smooth_of_approx happroxOpen (Or.inr herr)
       Metric.isOpen_ball hΦsmooth e hsource hcoe
   have hdiag : ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e z) =
+      Phase.normalPair (I := I) (X.obj k) x (e z) =
         diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x z) := by
+          (Phase.normal_enorm (I := I) (X.obj k))
+          (Phase.normalTangent (I := I) (X.obj k) x z) := by
     intro z hz
-    have hzdiag := normal_end_eq_diag (I := I) (X.obj k)
+    have hzdiag := Phase.normal_end_eq_diag (I := I) (X.obj k)
       hcomplete hconn x hrQuarter
       (hΦcont z hz) (hΦwithin z hz) (hΦbox z hz)
     rw [hcoe]
@@ -140,10 +138,10 @@ theorem exists_normalDiagonal
       Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
       ContDiffOn Real ∞ e.symm e.target ∧
       ∀ z ∈ Metric.closedBall (0 : E × E) q,
-        normalPair (I := I) (X.obj k) x (e z) =
+        Phase.normalPair (I := I) (X.obj k) x (e z) =
           diagExp (I := I) (X.obj k).metric
-            (normal_enorm (I := I) (X.obj k))
-            (normalTangent (I := I) (X.obj k) x z)
+            (Phase.normal_enorm (I := I) (X.obj k))
+            (Phase.normalTangent (I := I) (X.obj k) x z)
     exact ⟨hsource, heZero, heSmooth, htarget', hinvSmooth, hdiag⟩
   · intro z hz
     have hzNorm : ‖z‖ ≤ (q : Real) := by
@@ -156,7 +154,7 @@ theorem exists_normalDiagonal
     have hzEnd : (Φ z 1).1 ∈ Metric.ball (0 : E) r :=
       (hΦbox z hz 1 htime).1
     have hExpPos := expMapC2Radius_pos (I := I) (X.obj k).metric x
-    have hrNormal : Metric.ball (0 : E) r ⊆ normalBall (I := I) (X.obj k) x := by
+    have hrNormal : Metric.ball (0 : E) r ⊆ NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x := by
       intro v hv
       have hvQuarter := hrQuarter hv
       change v ∈ Metric.ball (0 : E)
@@ -168,10 +166,10 @@ theorem exists_normalDiagonal
     exact ⟨hzFirst', hzFirst', hzEnd'⟩
 
 theorem normalDiagAt
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -189,20 +187,20 @@ theorem normalDiagAt
     (hqWide : 6 * (q : Real) < r)
     (hqAccel : 3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
-    (herr : PhaseFlow.phaseErr (normalPhaseK h (2 * q)) <
+    (herr : PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹) :
     ∃ (δ : Real) (e : OpenPartialHomeomorph (E × E) (E × E)),
       0 < δ ∧
       δ = ((‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
-          PhaseFlow.phaseErr (normalPhaseK h (2 * q)) : NNReal) : Real) *
+          PhaseFlow.phaseErr (Phase.normalPhaseK h (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e := by
+      Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e := by
   obtain ⟨δ, e, hδ, hδeq, he, _hfence, _hinvApprox⟩ :=
     exists_normalDiagonal (I := I) h k x hcomplete hconn hrMetric hrQuarter
       q hq hqWide hqAccel herr
   exact ⟨δ, e, hδ, hδeq, he⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse

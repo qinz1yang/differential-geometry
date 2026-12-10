@@ -66,11 +66,10 @@ open Set MeasureTheory Filter
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private theorem exists_scalar0_sub_le
@@ -101,7 +100,7 @@ private theorem exists_scalar0_sub_le
     exact (scalar0_parameterDerivativeCcTensor_coe g S s).symm
   have hsq : ‖parameterDerivativeCcTensor g S‖ ^ 2 =
       ∫ z, (TensorRSField.scalar0 (parameterDerivativeCcTensor g S).toSection z) ^ 2
-        ∂riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g := by
+        ∂Riemannian.riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g := by
     rw [← real_inner_self_eq_norm_sq, SmoothCcTensor.inner_eq_integral_scalar0_mul]
     simp only [pow_two]
   have hint := hbound (fun z => (TensorRSField.scalar0
@@ -121,35 +120,35 @@ private theorem exists_scalar0_sub_le
   exact h.trans ((mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _)).trans_eq (by ring))
 theorem exists_norm_representative_sub_le_sqrt_dist
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : TensorHs g 0 0 1) (x y : ℝ),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : Tensor.SobolevScale.TensorHs g 0 0 1) (x y : ℝ),
       x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 →
       |(scalarH1ToContinuous g u) (x : AddCircle (1 : ℝ)) -
         (scalarH1ToContinuous g u) (y : AddCircle (1 : ℝ))| ≤
         C * ‖u‖ * Real.sqrt |x - y| := by
   obtain ⟨C, hC, hcore⟩ := exists_scalar0_sub_le g
-  obtain ⟨A, hA, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm g 0 0
+  obtain ⟨A, hA, hjet⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm g 0 0
   let D := ‖parameterDerivativeHs g 0‖
   have hD : 0 ≤ D := norm_nonneg _
   have hnormeq {a b : ℝ} (h : a = b) (S : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 a S‖ = ‖ccTensorToHs g 0 b S‖ := by
+      ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 a S‖ = ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 b S‖ := by
     subst b
     rfl
   have hderiv (S : SmoothCcTensor g 0 0) :
-      ‖parameterDerivativeCcTensor g S‖ ≤ A * D * ‖ccTensorToHs g 0 1 S‖ := by
-    have hd := (parameterDerivativeHs g 0).le_opNorm (ccTensorToHs g 0 ((0 : ℕ) + 1) S)
+      ‖parameterDerivativeCcTensor g S‖ ≤ A * D * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ := by
+    have hd := (parameterDerivativeHs g 0).le_opNorm (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((0 : ℕ) + 1) S)
     rw [parameterDerivativeHs_apply_ccTensorToHs] at hd
     rw [hnormeq (by norm_num : ((0 : ℕ) : ℝ) = 0),
       hnormeq (by norm_num : ((0 : ℕ) : ℝ) + 1 = 1)] at hd
     have hj := hjet (parameterDerivativeCcTensor g S)
     norm_num only [Nat.zero_add, Finset.sum_range_one,
-      DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_zero] at hj
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] at hj
     rw [hnormeq (by norm_num : ((0 : ℕ) : ℝ) = 0)] at hj
     exact hj.trans ((mul_le_mul_of_nonneg_left hd hA).trans_eq (by dsimp only [D]; ring))
   have hcore' (S : SmoothCcTensor g 0 0) (x y : ℝ)
       (hx : x ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1) :
-      |scalarH1ToContinuous g (ccTensorToHs g 0 1 S) (x : AddCircle (1 : ℝ)) -
-          scalarH1ToContinuous g (ccTensorToHs g 0 1 S) (y : AddCircle (1 : ℝ))| ≤
-        (C * A * D) * ‖ccTensorToHs g 0 1 S‖ * Real.sqrt |x - y| := by
+      |scalarH1ToContinuous g (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S) (x : AddCircle (1 : ℝ)) -
+          scalarH1ToContinuous g (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S) (y : AddCircle (1 : ℝ))| ≤
+        (C * A * D) * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ * Real.sqrt |x - y| := by
     rw [scalarH1ToContinuous_apply_ccTensorToHs,
       scalarH1ToContinuous_apply_ccTensorToHs]
     exact (hcore S x y hx hy).trans ((mul_le_mul_of_nonneg_right

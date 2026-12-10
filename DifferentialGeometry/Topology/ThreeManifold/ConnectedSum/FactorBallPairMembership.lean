@@ -58,8 +58,8 @@ theorem inl_not_mem_chart_closedBall
 
 include hc' hd' in
 theorem interiorRight_mem_pairCore_iff (x : e.interior) :
-    interiorRight m.toBallChart e.toBallChart a.val x ∈ SelfAttachment.coreInterior c'.toBallChart d'.toBallChart ↔
-      x.val ∈ SelfAttachment.coreInterior c.toBallChart d.toBallChart := by
+    interiorRight m.toBallChart e.toBallChart a.val x ∈ ThreeManifold.SelfAttachment.coreInterior c'.toBallChart d'.toBallChart ↔
+      x.val ∈ ThreeManifold.SelfAttachment.coreInterior c.toBallChart d.toBallChart := by
   change ¬ (_ ∈ c'.chart '' Metric.closedBall 0 1 ∨ _ ∈ d'.chart '' Metric.closedBall 0 1) ↔
     ¬ (x.val ∈ c.chart '' Metric.closedBall 0 1 ∨ x.val ∈ d.chart '' Metric.closedBall 0 1)
   exact not_congr (or_congr

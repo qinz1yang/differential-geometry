@@ -26,7 +26,7 @@ theorem diskExtension_dist_le_of_one_le_norm
     (u : C(closedDisk, Y)) (p : Y) {R : ℝ}
     (hboundary : ∀ θ : loopCircle, dist (u (diskBoundary θ)) p ≤ R)
     (z : ℂ) (hz : 1 ≤ ‖z‖) : dist (diskExtension u z) p ≤ R := by
-  obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one (by
+  obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one (by
     simpa only [diskRetraction] using
       DifferentialGeometry.Analysis.InnerProductSpace.norm_convexProjection_closedBall_eq_one
         (E := ℂ) hz)

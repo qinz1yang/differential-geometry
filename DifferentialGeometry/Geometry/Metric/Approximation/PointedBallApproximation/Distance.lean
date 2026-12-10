@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 public section
 
 set_option autoImplicit false
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
   {p : X} {q : Y} {R ε : ℝ}
@@ -20,4 +20,4 @@ theorem dist_lt_image_add_error (f : PointedBallApprox p q R ε)
   have h := (abs_lt.mp (f.distortion x y)).1
   linarith
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

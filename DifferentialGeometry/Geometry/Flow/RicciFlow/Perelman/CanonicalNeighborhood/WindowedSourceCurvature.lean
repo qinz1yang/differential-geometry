@@ -20,11 +20,11 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison.Distance
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -33,8 +33,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.source_curvature_bound_at_of_model
     {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -46,7 +46,7 @@ theorem WindowedModelWitness.source_curvature_bound_at_of_model
       (metricRm04At (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y)) ≤
       sourceCurvatureBound 3 K ^ 2 := by
   have hcomplete : RiemannianMetricComplete (W.model.S.metric 0) :=
-    ⟨MetricComplete.complete (W.model.atTime 0)
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))⟩
   exact W.comparison.rmNormSq_le_on_closedBall (W.model.S.metric 0) hcomplete
     W.model.basepoint (inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)) W.eps_pos.le heps4
@@ -99,7 +99,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
   have hBcompact : IsCompact B := by
     apply RiemannianMetricComplete.closedEBall_isCompact
     refine ⟨?_⟩
-    exact MetricComplete.complete (W.model.atTime 0)
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hBsource : B ⊆ W.embedding.source :=
     hBfull.trans ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
@@ -109,7 +109,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
       (ghat s) W.embedding p (L := (Real.sqrt (1 - eps))⁻¹)
       hR hL hr' hBcompact hBsource
     intro y hy v
-    have htime := ancientModel_metric_zero_le W.model W.model_ancient hs.2 y v
+    have htime := KappaSolutions.ancientModel_metric_zero_le W.model W.model_ancient hs.2 y v
     have hlower := (W.comparison.equivalence s hs y (hBfull hy) v).1
     rw [W.comparison.pullback_eq s y (hBfull hy) (fun _ => v)] at hlower
     have hfactor : (Real.sqrt (1 - eps))⁻¹ ^ 2 * (1 - eps) = 1 := by

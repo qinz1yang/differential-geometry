@@ -28,25 +28,20 @@ import all Mathlib.Topology.Metrizable.Basic
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,7 +51,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 
-private noncomputable def SobolevBound.lapDiffCcLin
+private noncomputable def Intrinsic.Garding.Scalar.Nonautonomous.lapDiffCcLin
     (q h : SmoothRiemannianMetric I M) :
     SmoothCcTensor q 0 0 →ₗ[ℝ] SmoothCcTensor q 0 0 where
   toFun := scalarLapDiffCc (I := I) q h
@@ -64,19 +59,19 @@ private noncomputable def SobolevBound.lapDiffCcLin
   map_smul' := scalarLapDiff_smul (I := I) (M := M) q h
 
 theorem lapDiff_hs_uniform
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
           ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-            ‖ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0 (m : ℝ)
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0 (m : ℝ)
                 (scalarLapDiffCc (I := I) (g_fam (T : ℝ))
                   (g_fam ((T : ℝ) - s)) U)‖ ≤
-              C * ‖ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0
+              C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0
                 ((m + 2 : ℕ) : ℝ) U‖ := by
   classical
   obtain ⟨tau, htau, htau_one, hshort⟩ :=
@@ -91,56 +86,56 @@ theorem lapDiff_hs_uniform
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
   have hbound := hC s hs
   have hnorm :
-      ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
           (scalarLapDiffCc (I := I) q (g_fam ((T : ℝ) - s)) U)‖ =
-        ‖lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m
-          (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)‖ := by
-    rw [lapDiffHs_apply_ccTensorToHs]
+        ‖LaplacianDifference.lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)‖ := by
+    rw [LaplacianDifference.lapDiffHs_apply_ccTensorToHs]
   rw [hnorm]
   calc
-    ‖lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m
-        (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)‖ ≤
-        ‖lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m‖ *
-          ‖ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖ :=
+    ‖LaplacianDifference.lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)‖ ≤
+        ‖LaplacianDifference.lapDiffHs (I := I) (M := M) q (g_fam ((T : ℝ) - s)) m‖ *
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖ :=
       ContinuousLinearMap.le_opNorm _ _
-    _ ≤ C * ‖ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖ :=
+    _ ≤ C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U‖ :=
       mul_le_mul_of_nonneg_right hbound (norm_nonneg _)
-    _ = C * ‖ccTensorToHs (I := I) (M := M) q 0 ((m + 2 : ℕ) : ℝ) U‖ := by
+    _ = C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m + 2 : ℕ) : ℝ) U‖ := by
       rw [show ((m : ℝ) + 2) = ((m + 2 : ℕ) : ℝ) by norm_num]
 
 theorem exists_uniform_lapDiffHs_apply_ccTensorToHs
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ m s, s ∈ Set.Icc (0 : ℝ) tau →
         ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+          LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
               (g_fam ((T : ℝ) - s)) m
-              (ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0
                 ((m : ℝ) + 2) U) =
-            ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0 (m : ℝ)
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) (g_fam (T : ℝ)) 0 (m : ℝ)
               (scalarLapDiffCc (I := I) (g_fam (T : ℝ))
                 (g_fam ((T : ℝ) - s)) U) := by
   obtain ⟨tau, htau, htau_one, hreg, _hbound⟩ :=
     lapDiff_hs_uniform (I := I) (M := M) g_fam hG T
   refine ⟨tau, htau, htau_one, hreg, ?_⟩
   intro m s _hs U
-  exact lapDiffHs_apply_ccTensorToHs (I := I) (M := M)
+  exact LaplacianDifference.lapDiffHs_apply_ccTensorToHs (I := I) (M := M)
     (g_fam (T : ℝ)) (g_fam ((T : ℝ) - s)) m U
 
 theorem lapDiffHs_norm
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
-          ‖lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+          ‖LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam ((T : ℝ) - s)) m‖ ≤ C := by
   classical
   obtain ⟨tau, htau, htau_one, hreg, hbound⟩ :=
@@ -154,34 +149,34 @@ theorem lapDiffHs_norm
   have hdense : DenseRange
       (ccToHsLin (I := I) (M := M) q 0 ((m : ℝ) + 2)) :=
     ccToHsLin_dense (I := I) (M := M) q 0 (by positivity)
-  unfold lapDiffHs
+  unfold LaplacianDifference.lapDiffHs
   apply LinearMap.opNorm_extendOfNorm_le hdense hC_nn
   intro W
   change
-    ‖ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ)
         (scalarLapDiffCc (I := I) q h W)‖ ≤
-      C * ‖ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W‖
+      C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) W‖
   rw [show ((m : ℝ) + 2) = ((m + 2 : ℕ) : ℝ) by norm_num]
   simpa only [q, h] using hC s hs W
 
 theorem lapDiffHs_small
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 (T : ℝ),
-      ‖lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+      ‖LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
         (g_fam t) m‖ < ε := by
   have h := tendsto_norm_laplacianDifference_zero (I := I) (M := M) g_fam hG T m
   exact (tendsto_order.1 h).2 ε hε
 
 theorem lapDiffHs_tendsto
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (m : ℕ) :
     Tendsto
-      (fun t : ℝ => lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+      (fun t : ℝ => LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
         (g_fam t) m)
       (𝓝 (T : ℝ)) (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
@@ -189,12 +184,12 @@ theorem lapDiffHs_tendsto
 
 theorem lapHs_inc
     (q h : SmoothRiemannianMetric I M) {n m : ℕ} (hnm : n ≤ m) :
-    (tensorHsInclusion (I := I) (M := M)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := q) (r := 0) (s := 0)
         (by exact_mod_cast hnm : (n : ℝ) ≤ (m : ℝ))).comp
-      (lapDiffHs (I := I) (M := M) q h m) =
-    (lapDiffHs (I := I) (M := M) q h n).comp
-      (tensorHsInclusion (I := I) (M := M)
+      (LaplacianDifference.lapDiffHs (I := I) (M := M) q h m) =
+    (LaplacianDifference.lapDiffHs (I := I) (M := M) q h n).comp
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := q) (r := 0) (s := 0)
         (by exact_mod_cast Nat.add_le_add_right hnm 2 :
           (n : ℝ) + 2 ≤ (m : ℝ) + 2)) := by
@@ -203,12 +198,12 @@ theorem lapHs_inc
   have hnmR2 : (n : ℝ) + 2 ≤ (m : ℝ) + 2 := by
     exact_mod_cast Nat.add_le_add_right hnm 2
   let L :=
-    (tensorHsInclusion (I := I) (M := M)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := q) (r := 0) (s := 0) hnmR).comp
-      (lapDiffHs (I := I) (M := M) q h m)
+      (LaplacianDifference.lapDiffHs (I := I) (M := M) q h m)
   let R :=
-    (lapDiffHs (I := I) (M := M) q h n).comp
-      (tensorHsInclusion (I := I) (M := M)
+    (LaplacianDifference.lapDiffHs (I := I) (M := M) q h n).comp
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := q) (r := 0) (s := 0) hnmR2)
   change L = R
   apply ContinuousLinearMap.ext
@@ -221,46 +216,46 @@ theorem lapHs_inc
         R ∘ ccToHsLin (I := I) (M := M) q 0 ((m : ℝ) + 2) := by
     funext U
     change
-      tensorHsInclusion (I := I) (M := M)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0) hnmR
-          (lapDiffHs (I := I) (M := M) q h m
-            (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)) =
-        lapDiffHs (I := I) (M := M) q h n
-          (tensorHsInclusion (I := I) (M := M)
+          (LaplacianDifference.lapDiffHs (I := I) (M := M) q h m
+            (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U)) =
+        LaplacianDifference.lapDiffHs (I := I) (M := M) q h n
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0) hnmR2
-            (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U))
-    rw [lapDiffHs_apply_ccTensorToHs (I := I) (M := M)]
+            (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U))
+    rw [LaplacianDifference.lapDiffHs_apply_ccTensorToHs (I := I) (M := M)]
     have hin :
-        tensorHsInclusion (I := I) (M := M)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0) hnmR2
-            (ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
-          ccTensorToHs (I := I) (M := M) q 0 ((n : ℝ) + 2) U := by
-      apply TensorHs.ext
+            (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((m : ℝ) + 2) U) =
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((n : ℝ) + 2) U := by
+      apply Tensor.SobolevScale.TensorHs.ext
       funext i
-      simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
-    rw [hin, lapDiffHs_apply_ccTensorToHs (I := I) (M := M)]
-    apply TensorHs.ext
+      simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
+    rw [hin, LaplacianDifference.lapDiffHs_apply_ccTensorToHs (I := I) (M := M)]
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+    simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   have hfun := hdense.equalizer L.continuous R.continuous heq
   exact congr_fun hfun v
 
 theorem lapDiffHs_inc
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ {n m : ℕ} (hnm : n ≤ m) s, s ∈ Set.Icc (0 : ℝ) tau →
-        (tensorHsInclusion (I := I) (M := M)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := g_fam (T : ℝ)) (r := 0) (s := 0)
             (by exact_mod_cast hnm : (n : ℝ) ≤ (m : ℝ))).comp
-          (lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+          (LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam ((T : ℝ) - s)) m) =
-        (lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+        (LaplacianDifference.lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam ((T : ℝ) - s)) n).comp
-          (tensorHsInclusion (I := I) (M := M)
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := g_fam (T : ℝ)) (r := 0) (s := 0)
             (by exact_mod_cast Nat.add_le_add_right hnm 2 :
               (n : ℝ) + 2 ≤ (m : ℝ) + 2)) := by

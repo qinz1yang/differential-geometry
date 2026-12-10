@@ -9,10 +9,9 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -71,24 +70,24 @@ theorem le_zero_ds_ds_of_isLocalMin (c : ProductCurve M) (g : ℝ → SmoothRiem
   exact mul_nonneg (le_of_lt (inv_pos.mpr hspos))
     (mul_nonneg (le_of_lt (inv_pos.mpr hspos)) hB)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s v : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

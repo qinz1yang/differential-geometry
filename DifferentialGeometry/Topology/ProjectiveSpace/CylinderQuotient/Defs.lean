@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 
 def cylinderAntipodal :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real →
@@ -33,7 +33,7 @@ noncomputable def roundTwoSphereAntipodalDiffeomorph :
       Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := by
   let : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
     ⟨by simp⟩
-  exact sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)
+  exact DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)
 
 noncomputable def cylinderAntipodalDiffeomorph :
     (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
@@ -453,6 +453,6 @@ def cylinderDiagonalQuotientMap
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     CylinderDiagonalQuotient := Quotient.mk'' x
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 
 end

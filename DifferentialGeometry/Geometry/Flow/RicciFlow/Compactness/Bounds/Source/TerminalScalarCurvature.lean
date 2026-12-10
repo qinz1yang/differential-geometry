@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 
@@ -24,11 +24,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_eventually_scalar_bound_of_terminal_convergence_of_deriv_nonneg_above
-    {D : ℕ → RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ n, IsSolutionOn (S n) (D n)) (R Rref : SmoothRiemannianMetric I M)
     {a b q0 : ℝ} {q : ℕ → ℝ} {K : Set M} (hK : IsCompact K)
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
-    (hterminal : MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R Rref)
+    (hterminal : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R Rref)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hbound : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
@@ -58,4 +58,4 @@ theorem exists_eventually_scalar_bound_of_terminal_convergence_of_deriv_nonneg_a
   exact hh.trans (max_le (hnq.trans ((le_max_left q0 (A + 1)).trans (le_max_right _ _)))
     (hterminalBound.trans ((le_max_right q0 (A + 1)).trans (le_max_right _ _))))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source

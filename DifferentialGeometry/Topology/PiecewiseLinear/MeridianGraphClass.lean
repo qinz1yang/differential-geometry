@@ -17,7 +17,7 @@ theorem IsPLHomeomorphInto.exists_PL_meridian_inclusions_of_marked_boundary_prod
     {f : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
     (hf : IsPLHomeomorphOn f (J ×ˢ Q) (frontier C)) (x : J) (y : Q)
     {S : Set M} (hS : IsTopologicalSolidTorus S) (hCS : u '' C ⊆ S)
-    (hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {(y : EuclideanSpace ℝ (Fin 3))})) S) :
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {(y : EuclideanSpace ℝ (Fin 3))})) S) :
     ∃ r : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphOn r Q (r '' Q) ∧ IsPLSphere 1 (r '' Q) ∧
       ∃ (hKC : r '' Q ⊆ C) (hKF : r '' Q ⊆ frontier C),

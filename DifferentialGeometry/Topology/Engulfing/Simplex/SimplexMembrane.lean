@@ -471,10 +471,10 @@ theorem convexHull_erase_vertex_image (v : ι → E) (hv : AffineIndependent ℝ
 
 omit [DecidableEq ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem simplexRoof_image_vertices (v : ι → E) (hv : AffineIndependent ℝ v) (B : Finset ι) :
-    simplexRoof (Finset.univ.image v) (B.image v) = ⋃ i ∈ B, simplexFacet v i := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof (Finset.univ.image v) (B.image v) = ⋃ i ∈ B, simplexFacet v i := by
   classical
   ext x
-  simp only [simplexRoof, mem_iUnion, exists_prop, Finset.mem_image]
+  simp only [DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof, mem_iUnion, exists_prop, Finset.mem_image]
   constructor
   · rintro ⟨y, ⟨i, hi, rfl⟩, hx⟩
     exact ⟨i, hi, (convexHull_erase_vertex_image v hv i) ▸ hx⟩
@@ -484,14 +484,14 @@ theorem simplexRoof_image_vertices (v : ι → E) (hv : AffineIndependent ℝ v)
 omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem SimplexSplit.finiteSimplexExpansion_roof (s : SimplexSplit ι)
     (v : ι → E) (hv : AffineIndependent ℝ v) :
-    FiniteSimplexExpansion (s.lowerRoof v) (convexHull ℝ (range v)) := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansion (s.lowerRoof v) (convexHull ℝ (range v)) := by
   classical
   have hv' : AffineIndependent ℝ ((↑) : ↑(Finset.univ.image v) → E) := by
     have h := hv.range
     have heq : range v = (Finset.univ.image v : Set E) := by simp
     rw [heq] at h
     exact h
-  have hB : ProperSimplexRoof (Finset.univ.image v) (s.right.image v) := by
+  have hB : DifferentialGeometry.Topology.SimplicialComplex.Expansion.ProperSimplexRoof (Finset.univ.image v) (s.right.image v) := by
     refine ⟨Finset.image_subset_image (Finset.subset_univ _), s.right_nonempty.image v, ?_⟩
     obtain ⟨i, hi⟩ := s.left_nonempty
     refine ⟨v i, Finset.mem_sdiff.mpr ⟨Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩, ?_⟩⟩
@@ -500,7 +500,7 @@ theorem SimplexSplit.finiteSimplexExpansion_roof (s : SimplexSplit ι)
     have heq := hv.injective hji
     subst j
     exact (Finset.mem_compl.mp hj) hi
-  have h := FiniteSimplexExpansion.simplex_of_properRoof hv' hB
+  have h := DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansion.simplex_of_properRoof hv' hB
   rw [simplexRoof_image_vertices v hv, Finset.coe_image, Finset.coe_univ, image_univ] at h
   exact h
 
@@ -511,12 +511,12 @@ theorem exists_finite_complex_adjoin_simplex {q d : ℕ}
     ∃ T J : Geometry.SimplicialComplex ℝ E,
       T.faces.Finite ∧ T.space = K.space ∪ convexHull ℝ (range v) ∧
       (∀ s ∈ T.faces, s.card ≤ max d (q + 2) + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ simplicialRefines J K := by
+      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J K := by
   classical
   let : Fintype K.faces := hK.fintype
   let V : K.faces ⊕ Unit → Finset E :=
     Sum.elim (fun s => s.1) (fun _ => Finset.univ.image v)
-  obtain ⟨T₀, hT₀, hspace₀, hparent⟩ := exists_complex_finite_convexHulls V
+  obtain ⟨T₀, hT₀, hspace₀, hparent⟩ := PiecewiseLinear.Polyhedral.Geometry.exists_complex_finite_convexHulls V
   have hnew : convexHull ℝ (V (Sum.inr ()) : Set E) = convexHull ℝ (range v) := by
     simp only [V, Sum.elim_inr, Finset.coe_image, Finset.coe_univ, image_univ]
   have hspace : T₀.space = K.space ∪ convexHull ℝ (range v) := by
@@ -545,7 +545,7 @@ theorem exists_finite_complex_adjoin_simplex {q d : ℕ}
     · change (Finset.univ.image v).card ≤ _
       exact Finset.card_image_le.trans (by simp only [Finset.card_univ, Fintype.card_fin]; omega)
   obtain ⟨T, J, hT, hTS, -, hdimT, hJ, hJT, hJS, hJref⟩ :=
-    exists_subdivision_containing_complex T₀ K hT₀ hK
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex T₀ K hT₀ hK
       (hspace.symm ▸ (subset_union_left : K.space ⊆ K.space ∪ convexHull ℝ (range v))) hdim
   exact ⟨T, J, hT, hTS.trans hspace, hdimT, hJ, hJT, hJS, hJref⟩
 
@@ -562,7 +562,7 @@ theorem exists_affine_cone_membrane_on_finite_complex {q d : ℕ}
     (hM : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 2))) 1, M), b.Nullhomotopic) :
     ∃ T J : Geometry.SimplicialComplex ℝ E,
       T.faces.Finite ∧ (∀ s ∈ T.faces, s.card ≤ max d (q + 2) + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ simplicialRefines J K ∧
+      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J K ∧
       ∃ (hspace : T.space = K.space ∪ convexHull ℝ (range v)) (F : C(T.space, M)),
         (∀ x : K.space, F ⟨x.1, hspace.symm ▸ (show x.1 ∈ K.space ∪ convexHull ℝ (range v)
           from Or.inl x.2)⟩ = f x) ∧

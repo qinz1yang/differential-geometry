@@ -16,9 +16,9 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace RSTensor
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,8 +37,8 @@ omit [FiniteDimensional ℝ E] in
     (tangentContinuousRiemannianMetric (I := I) (M := M) g).inner b = g.inner b :=
   rfl
 
-end RSTensor
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 end

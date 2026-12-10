@@ -18,12 +18,12 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Carrier
 
@@ -52,7 +52,7 @@ theorem inner_le_carrierMargin
     (hmr : ((r' : ℕ∞ω) + 1) + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω))
     (hGnorm : ∀ (y : TransportedCarrier e.toHomeomorph)
       (w : TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt ((TransportedCarrier.metric e g hmn hmr).inner y w w)))
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt ((DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).inner y w w)))
     (X : (x : M) → TangentSpace I x)
     (W : (y : TransportedCarrier e.toHomeomorph) → TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y)
     (hWX : ∀ y, mfderiv (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) I (TransportedCarrier.identity e) y (W y) =
@@ -61,9 +61,9 @@ theorem inner_le_carrierMargin
     (hXp : ∀ q, A₂ ≤ dist p q → ∀ u ∈ g.finiteMinimizingDirectionsTo {p} q,
       g.inner q (X q) u ≤ -(1 / 4)) :
     ∀ y : TransportedCarrier e.toHomeomorph, A₂ ≤ dist (⟨p⟩ : TransportedCarrier e.toHomeomorph) y →
-      ∀ v ∈ (TransportedCarrier.metric e g hmn hmr).finiteMinimizingDirectionsTo
+      ∀ v ∈ (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).finiteMinimizingDirectionsTo
         {(⟨p⟩ : TransportedCarrier e.toHomeomorph)} y,
-        (TransportedCarrier.metric e g hmn hmr).inner y (W y) v ≤ -(1 / 4) := by
+        (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).inner y (W y) v ≤ -(1 / 4) := by
   have hk : ((r - 2 : ℕ∞) : ℕ∞ω) ≠ 0 := by
     intro h0
     have h1 : (r - 2 : ℕ∞) = 0 := by exact_mod_cast h0
@@ -72,9 +72,9 @@ theorem inner_le_carrierMargin
   have hFi : Isometry (TransportedCarrier.identity e) :=
     Isometry.of_dist_eq fun _ _ => rfl
   exact inner_le_of_finiteMinimizingDirectionsTo_of_isometry g (le_trans (by norm_num) hr) hnorm
-    (TransportedCarrier.metric e g hmn hmr) hr' hGnorm
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr) hr' hGnorm
     (fun y => (TransportedCarrier.identity e).mdifferentiable hk y) hFi
-    (fun y v w => TransportedCarrier.metric_inner e g hmn hmr y v w) X W hWX ⟨p⟩ hXp
+    (fun y v w => DifferentialGeometry.Geometry.Metric.Pullback.metric_inner e g hmn hmr y v w) X W hWX ⟨p⟩ hXp
 
 end Carrier
 
@@ -100,12 +100,12 @@ theorem cms3flow2_finiteMinimizingDirectionsTo_map
       G'.inner y v w = g.inner (κ y) (mfderiv I I κ y v) (mfderiv I I κ y w))
     (T : Set N') (y : N') (v : TangentSpace I y) (hv : v ∈ G'.finiteMinimizingDirectionsTo T y) :
     mfderiv I I κ y v ∈ g.finiteMinimizingDirectionsTo (κ '' T) (κ y) :=
-  Riemannian.Exponential.mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr hgnorm G' hr'
+  DifferentialGeometry.Geometry.Exponential.mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr hgnorm G' hr'
     hG'norm (fun z => (hκ z).mdifferentiableAt one_ne_zero) (Isometry.of_dist_eq hκd) hκG hv
 
 end Interface
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section
 
@@ -116,17 +116,17 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (embeddedSliceChartedSpace)
+open DifferentialGeometry.Geometry.Comparison.Soul (embeddedSliceChartedSpace)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -232,6 +232,6 @@ theorem exists_finite_normalFlowMap_surface [NoncompactSpace M] [ConnectedSpace 
     hιonto p
   exact ⟨V, i1, i2, i3, i4, e, ℓ, hℓ, hrange, hradius⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end

@@ -6,12 +6,12 @@ public import Mathlib.Topology.Order.Compact
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Double.Rounded
 
 open Set _root_.Topology unitInterval
 open scoped ContinuousMap
 
-namespace RoundedDouble
+
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -198,6 +198,6 @@ theorem isCompact_boundary [CompactSpace X] {g : X → ℝ} (hg : Continuous g) 
     isClosed_eq ((hg.comp continuous_fst).add (continuous_snd.pow 2)) continuous_const
   exact (isCompact_filling hg).of_isClosed_subset hclosed (boundary_subset_filling g)
 
-end RoundedDouble
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Double.Rounded

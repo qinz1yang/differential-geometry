@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Analysis
   DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -217,7 +217,7 @@ end BoundaryCollar
 
 section Interior
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -365,7 +365,7 @@ theorem exists_level_isotopy (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     rintro x ⟨⟨p, hp, hpx⟩, h1, h2⟩
     exact ⟨⟨p, ⟨by linarith [hp.1], by linarith [hp.2]⟩, hpx⟩, by linarith, by linarith⟩
   obtain ⟨K', Φ, hK'c, hK'N, -, -, hid, himg, -⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_smooth hΨ hB htrans htransb
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_regularSublevel_smooth hΨ hB htrans htransb
       hS hWS hN hSN
   refine ⟨K', Φ, hK'c, fun x hx => ?_, hid, fun s t => ?_⟩
   · obtain ⟨h1, h2, h3⟩ := hK'N hx

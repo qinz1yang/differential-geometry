@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -28,7 +28,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance scalarProfileTopology : TopologicalSpace F.M := F.topology
 local instance scalarProfileCharted : ChartedSpace H F.M := F.charted
@@ -46,9 +46,9 @@ theorem scalar_profile_eq_of_shrinking_spherical_space_form_flow
   intro t ht x
   have hscale : 0 < 4 * (T - t) := by nlinarith
   have hm : F.S.metric t = scaleMetric (4 * (T - t)) hscale
-      (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
   change metricScalarAt (I := I) (F.S.metric t) x = _
-  rw [hm, metricScalarAt_scaleMetric, metricScalar_cross, Dq.gQuot_scalar]
+  rw [hm, metricScalarAt_scaleMetric, DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross, Dq.gQuot_scalar]
   norm_num
   field_simp
   ring

@@ -13,8 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ENNReal _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 universe u uE uH
 
@@ -25,12 +24,12 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem lRegularizedEnergy_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (T : Real) (alpha : Real → M) (a b A C Q : Real)
     (hab : a ≤ b) (hQ : 0 ≤ Q)
@@ -41,7 +40,7 @@ theorem lRegularizedEnergy_le
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
     (hE : IntegrableOn (fun s ↦
       gRef.inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) (Icc a b))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) (Icc a b))
     (hkin : IntervalIntegrable (lRegularizedSpeedSq S T alpha) volume a b)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hA : lRegularizedAction S T alpha a b ≤ A) :
@@ -49,7 +48,7 @@ theorem lRegularizedEnergy_le
       Q * (2 * (A - C * (b - a))) := by
   have hEint : IntervalIntegrable (fun s ↦
       gRef.inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
     exact hE
@@ -61,14 +60,14 @@ theorem lRegularizedEnergy_le
     unfold curveEnergy
     apply intervalIntegral.integral_mono_on hab hEint hQkin
     intro s hs
-    simpa only [lVelocity, lRegularizedSpeedSq] using
-      hcomp s hs (lVelocity (I := I) alpha s)
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, lRegularizedSpeedSq] using
+      hcomp s hs (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   rw [intervalIntegral.integral_const_mul] at hmono
   exact hmono.trans (mul_le_mul_of_nonneg_left
     (lRegularizedKinetic_le (I := I) S T alpha a b A C hab hpot hkin hLag hA) hQ)
 
 theorem lRegularizedRange_compact
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) gRef)
     (T : Real) (alpha : Real → M) (a b A C Q : Real)
@@ -81,7 +80,7 @@ theorem lRegularizedRange_compact
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hE : IntegrableOn (fun s ↦
       gRef.inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) (Icc a b))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) (Icc a b))
     (hkin : IntervalIntegrable (lRegularizedSpeedSq S T alpha) volume a b)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hA : lRegularizedAction S T alpha a b ≤ A) :
@@ -111,7 +110,7 @@ theorem lRegularizedRange_compact
   exact hdist.trans (ENNReal.ofReal_le_ofReal hradius)
 
 theorem lRegularizedRanges_compact
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) gRef)
     (T : Real) (alpha : Nat → Real → M) (x : M)
@@ -127,7 +126,7 @@ theorem lRegularizedRanges_compact
       ContMDiffOn (modelWithCornersSelf Real Real) I 1 (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s ↦
       gRef.inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s))
       (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
     (hLag : ∀ n, IntervalIntegrable (lRegularizedLagrangian S T (alpha n)) volume a b)

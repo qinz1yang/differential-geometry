@@ -7,6 +7,8 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
 
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
 public section
 
 open scoped Topology Manifold
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.Topology.Morse
 open Filter
 open Set
 open DifferentialGeometry.Analysis
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 noncomputable section
 
@@ -382,7 +384,7 @@ private theorem morseLemma {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*
     rw [hpb]
     rw [h1]
     exact hmain
-  rcases Completion.morse_lemma_diagonal n h hh hcrit_h w hw hdiag_h
+  rcases NormalForm.morse_lemma_diagonal n h hh hcrit_h w hw hdiag_h
     with ⟨ψ, hψsource, hψtarget, hψ0, hψsmooth, hψsymmSmooth, hψnorm⟩
   rcases mem_nhds_iff.mp hg1Eq with ⟨U, hUg, hUopen, hU0⟩
   let D : Set (MorseModel n) := ψ.target ∩ (fun y => σ (ψ y)) ⁻¹' U
@@ -694,7 +696,7 @@ theorem morse_lemma_smooth {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*
     rw [hpb]
     rw [h1]
     exact hmain
-  rcases Completion.morse_lemma_diagonal_smooth n h hh hcrit_h w hw hdiag_h
+  rcases NormalForm.morse_lemma_diagonal_smooth n h hh hcrit_h w hw hdiag_h
     with ⟨ψ, hψsource, hψtarget, hψ0, hψsmooth, hψsymmSmooth, hψLocal, hψnorm⟩
   rcases mem_nhds_iff.mp hg1Eq with ⟨U, hUg, hUopen, hU0⟩
   let D : Set (MorseModel n) := ψ.target ∩ (fun y => σ (ψ y)) ⁻¹' U

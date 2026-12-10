@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialRimBase
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,7 +16,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialSeamCoordinatesCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -102,9 +104,9 @@ theorem radialNegativePartial_source : radialNegativePartial.source =
   exact DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target
     signedCollarModel radialNegativeSeam _
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialSharedCollarCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -199,7 +201,7 @@ theorem radialSharedCollar_target_band : radialSharedCollar.target ⊆
       _ = -(3 / 16 : ℝ) := by norm_num1
 
 theorem radialSharedCollar_closure_safe : closure radialSharedCollar.target ⊆
-    (cuspNear : Set carrier.Carrier) := by
+    (RadialTorusCores.cuspNear : Set carrier.Carrier) := by
   have hc : closure radialSharedCollar.target ⊆
       {p : carrier.Carrier | -(5 / 16 : ℝ) ≤ height p ∧ height p ≤ -(3 / 16 : ℝ)} := by
     apply closure_minimal
@@ -254,4 +256,4 @@ theorem radialSharedCollar_zero : range (fun t : Torus => radialSharedCollar (t,
     rw [radialSharedCollar_apply _ hs, he]
     exact hq
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

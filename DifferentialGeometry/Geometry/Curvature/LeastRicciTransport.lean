@@ -10,7 +10,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.LinearAlgebra
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -26,12 +26,12 @@ variable {E F H H' M N : Type*}
 theorem least_ricci_eigenpair_pullback
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (μ : ℝ) (w : TangentSpace I x)
-    (hunit : (Diffeomorph.pullbackMetricCross g Φ).inner x w w = 1)
-    (heigen : ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x w = μ • w)
-    (hmin : ∀ z, (Diffeomorph.pullbackMetricCross g Φ).inner x z z = 1 →
-      μ ≤ ricciTensor (Diffeomorph.pullbackMetricCross g Φ) x z z)
+    (hunit : (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x w w = 1)
+    (heigen : ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x w = μ • w)
+    (hmin : ∀ z, (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x z z = 1 →
+      μ ≤ ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x z z)
     (hsimple : Module.End.eigenspace
-      (ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap μ =
+      (ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap μ =
         Submodule.span ℝ {w}) :
     let u := mfderiv I J Φ x w
     g.inner (Φ x) u u = 1 ∧ ricciSharp g (Φ x) u = μ • u ∧
@@ -44,14 +44,14 @@ theorem least_ricci_eigenpair_pullback
       (Φ.mfderivToContinuousLinearEquiv_coe (by decide))
   let e : TangentSpace J (Φ x) ≃ₗ[ℝ] TangentSpace I x := e0.symm
   have he : ∀ v w : TangentSpace J (Φ x),
-      ((Diffeomorph.pullbackMetricCross g Φ).inner x).toBilinForm (e v) (e w) =
+      ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x).toBilinForm (e v) (e w) =
         (g.inner (Φ x)).toBilinForm v w := by
     intro v w
     simp only [ContinuousLinearMap.toBilinForm_apply]
-    rw [Diffeomorph.pullbackMetricCross_inner, ← he0 (e v), ← he0 (e w)]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, ← he0 (e v), ← he0 (e w)]
     rw [e0.apply_symm_apply, e0.apply_symm_apply]
   have hB : ∀ v : TangentSpace J (Φ x),
-      ((ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap) (e v) =
+      ((ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap) (e v) =
         e ((1 : ℝ) • ((ricciSharp g (Φ x)).toLinearMap) v) := by
     intro v
     have h := ricciSharp_pullbackMetricCross g Φ x (e v)
@@ -66,13 +66,13 @@ theorem least_ricci_eigenpair_pullback
   have h := leastEigenpair_map_linearIsometry_smul
     (V := TangentSpace J (Φ x)) (W := TangentSpace I x)
     (A := (ricciSharp g (Φ x)).toLinearMap) (c := 1) (by norm_num)
-    e ((g.inner (Φ x)).toBilinForm) ((Diffeomorph.pullbackMetricCross g Φ).inner x).toBilinForm he
-    ((ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap) hB μ w (by simpa using hunit)
+    e ((g.inner (Φ x)).toBilinForm) ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x).toBilinForm he
+    ((ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x).toLinearMap) hB μ w (by simpa using hunit)
     heigen (by
       intro z hz
-      change (Diffeomorph.pullbackMetricCross g Φ).inner x z z = 1 at hz
-      change μ ≤ (Diffeomorph.pullbackMetricCross g Φ).inner x
-        (ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x z) z
+      change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x z z = 1 at hz
+      change μ ≤ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x
+        (ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x z) z
       rw [inner_ricciSharp]
       exact hmin z hz) hsimple
   obtain ⟨hunit', heigen', hmin', hsimple'⟩ := h

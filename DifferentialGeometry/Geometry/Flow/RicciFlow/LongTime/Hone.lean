@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
 public section
 
 open DifferentialGeometry.Analysis.Calculus
@@ -11,14 +13,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem thick_limit_model {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -76,7 +76,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
       (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
-      (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
+      (hcan : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k),
       (∃ α : Fin old → ℝ → ℝ, (∀ i t, 0 < α i t) ∧
       (∀ i, Filter.Tendsto (α i) Filter.atTop (nhds 0)) ∧
       (∀ i t (hi : sold i ≤ t), ∃ U : TopologicalSpace.Opens (Hold i).Carrier,
@@ -151,7 +151,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r))
     :
@@ -190,7 +190,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
           ∀ r : ℝ, 0 < r →
             curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) =
               ENNReal.ofReal r →
-            ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
               ENNReal.ofReal (wstar * r ^ 3)) →
     (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
@@ -242,7 +242,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
           ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -270,7 +270,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-        ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+        ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
           (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
       (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
         map t hn H.basepoint ∉

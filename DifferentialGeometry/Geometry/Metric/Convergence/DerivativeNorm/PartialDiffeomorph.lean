@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
 open scoped Manifold ContDiff _root_.Topology
 
@@ -24,9 +24,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -62,14 +62,14 @@ theorem metricDerivNorm_relative_pullback
       metricDerivNorm (I := I) a GΨ GΦ GΦ x := by
   let W : TopologicalSpace.Opens M :=
     ⟨(Φ : Q → M) '' (U : Set Q), image_opens_isOpen Φ hΦ⟩
-  let e : Diffeomorph I J U W (∞ : WithTop ℕ∞) := PartialDiffeomorph.toOpensDiffeo Φ hΦ
-  let AΦ : SmoothRiemannianMetric I U := Diffeomorph.pullbackMetricCross (A.restrictOpen W) e
+  let e : Diffeomorph I J U W (∞ : WithTop ℕ∞) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hΦ
+  let AΦ : SmoothRiemannianMetric I U := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (A.restrictOpen W) e
   have hAΦ : ∀ (z : U) (v w : TangentSpace I z),
       AΦ.inner z v w = A.inner ((Φ : Q → M) z)
         (mfderiv I J (Φ : Q → M) (z : Q) v) (mfderiv I J (Φ : Q → M) (z : Q) w) := by
     intro z v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     rfl
   have hinner : ∀ᶠ z : U in nhds x, ∀ v w : TangentSpace I z,
       AΦ.inner z v w = GΨ.inner z v w := by
@@ -106,7 +106,7 @@ theorem metricDerivNorm_relative_pullback
   have heqnorm : metricDerivNorm (I := I) a AΦ GΦ GΦ x =
       metricDerivNorm (I := I) a GΨ GΦ GΦ x :=
     metricDerivNorm_eq_of_metric_eventuallyEq (I := I) a AΦ GΨ GΦ GΦ x hinner
-  have hnorm := MetricDerivativeNorm.metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
+  have hnorm := Invariance.metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
   exact hnorm.symm.trans heqnorm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

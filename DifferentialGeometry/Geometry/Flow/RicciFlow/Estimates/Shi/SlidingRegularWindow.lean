@@ -9,9 +9,8 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Estimates.Shi
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -23,7 +22,7 @@ section Flow
 variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
 theorem shi_bound_on_sliding_regular_window
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b tau K R t : ℝ} (hab : a < b) (htau : 0 < tau) (hK : 0 < K) (hR : 0 < R)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (ht : t ∈ Set.Ioo (a + tau) b) (p : M)
@@ -39,14 +38,14 @@ theorem shi_bound_on_sliding_regular_window
       Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤
         shiLocalUniformBound (Module.finrank ℝ E) m (K * tau) R * K / Real.sqrt tau ^ m := by
   let Sco := S
-  have hSco : IsSolutionOn Sco (RealTimeInterval.closedOpen a b hab) := isSolutionOn_timeRestrict hS
+  have hSco : IsSolutionOn Sco (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := isSolutionOn_timeRestrict hS
     (fun s hs => hslab ⟨hs.1, hs.2.le⟩) hreg
   let F := timeShiftSolution (I := I) Sco (t - tau)
   have hF : IsSolutionOn F _ := isSolutionOn_timeShiftSolution hSco (t - tau)
   have hleft : a - (t - tau) < 0 := by linarith [ht.1]
   have hright : tau < b - (t - tau) := by linarith [ht.2]
   have h0 : (0 : ℝ) ∈
-      (RealTimeInterval.closedOpen (a - (t - tau)) (b - (t - tau))
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (a - (t - tau)) (b - (t - tau))
         (sub_lt_sub_right hab (t - tau))).carrier := ⟨hleft.le, htau.trans hright⟩
   have hmetric : F.metric 0 = S.metric (t - tau) := by
     change S.metric (0 + (t - tau)) = _
@@ -73,4 +72,4 @@ theorem shi_bound_on_sliding_regular_window
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Estimates.Shi

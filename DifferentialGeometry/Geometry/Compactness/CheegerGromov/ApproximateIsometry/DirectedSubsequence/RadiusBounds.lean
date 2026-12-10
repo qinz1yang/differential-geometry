@@ -10,8 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence
+
 
 section DirectedRadii
 
@@ -183,5 +183,5 @@ theorem sqrt_one_add_mul_midRadius_lt_next_openRadius {a : ℝ} (j l : ℕ) (ha0
 
 end DirectedRadii
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence

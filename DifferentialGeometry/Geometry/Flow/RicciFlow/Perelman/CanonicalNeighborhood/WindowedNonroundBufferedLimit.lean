@@ -16,31 +16,29 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 section
 open KappaSolutions
 
 theorem nonempty_positiveComponent_of_compact_nonround_pointed_limit
-    (X : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (X : ℕ → PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (kappa i) (X i))
     (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (X i))
     (orient : ∀ i, TangentOrientationSection (X i).M)
-    (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) [CompactSpace L.M]
-    {phi : ℕ → ℕ} (Phi : PointedRiemannianConvergenceMaps ⟨fun i => (X i).atTime 0⟩ L phi) :
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) [CompactSpace L.M]
+    {phi : ℕ → ℕ} (Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (X i).atTime 0⟩ L phi) :
     Nonempty (Geometry.Neck.PositiveComponent (univ : Set L.M)) := by
-  obtain ⟨N, hN⟩ := compactLimit_eventually_globalizes Phi (inferInstance : CompactSpace L.M)
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.compactLimit_eventually_globalizes Phi (inferInstance : CompactSpace L.M)
     (fun i => (hX (phi i)).connected)
   obtain ⟨_hsrc, _htgt, e, _he, _hei, _hbase, hcompact⟩ := hN N le_rfl
   let _ : CompactSpace (X (phi N)).M := hcompact
@@ -55,23 +53,23 @@ theorem nonempty_positiveComponent_of_compact_nonround_pointed_limit
 
 end
 
-variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (M i)]
+  [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_eventually_buffered_with_cap_neck_charts_of_nonround_oriented_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} {S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i)}
     (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L) (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hnotround : ∀ i, ¬ KappaSolutions.IsShrinkingSphericalSpaceFormFlow (W i).model)
@@ -93,19 +91,19 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_nonround_oriented_win
       hS W hdelta hreg L hphi F hcmp hL hnc hscalar orient ha hasmall H
 
 theorem exists_eventually_buffered_of_nonround_oriented_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} {S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i)}
     (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L) (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hnotround : ∀ i, ¬ KappaSolutions.IsShrinkingSphericalSpaceFormFlow (W i).model)

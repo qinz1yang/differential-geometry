@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def ospU (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 - 1
 
@@ -750,4 +750,4 @@ theorem exists_ospPants :
 
 end Pants
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

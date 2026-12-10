@@ -10,11 +10,11 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u u' v
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {X' : Type u'} {X : Type u} {Y : Type v} [MetricSpace X'] [MetricSpace X] [MetricSpace Y]
   {p : X} {q : Y} {δ : ℝ}
@@ -52,7 +52,7 @@ theorem transportBall_toFun (f : KleinerLottApprox p q δ) (φ : X' → X) {p' :
     (himg : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) (x : X') :
     (f.transportBall φ hp hiso himg).toFun x = f.toFun (φ x) := rfl
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
 namespace PointedBallApprox
 
@@ -68,7 +68,7 @@ theorem exists_kleinerLott_with_first_coordinate {Xs : Type u} [MetricSpace Xs] 
         ∃ x, dist x p₀ ≤ β⁻¹ + β ∧ Real.sqrt ((s - Φ x) ^ 2 + (c * dT t (τ x)) ^ 2) < β / 4)
     {Y : Type v} [MetricSpace Y] (φT : T → Y) (hφT : Surjective φT)
     (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
-    ∃ f : KleinerLottApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) β,
+    ∃ f : KleinerLottApproximation.KleinerLottApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) β,
       ∀ x, (f.toFun x).fst = Φ x := by
   obtain ⟨f, hfst, _⟩ := exists_kleinerLott_with_product_coordinates hβ hβ1 ha ha1 herr Φ τ dT
     hbase hdist hcov φT hφT hdY
@@ -76,4 +76,4 @@ theorem exists_kleinerLott_with_first_coordinate {Xs : Type u} [MetricSpace Xs] 
 
 end PointedBallApprox
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

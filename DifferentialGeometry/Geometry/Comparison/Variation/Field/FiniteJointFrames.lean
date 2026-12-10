@@ -11,9 +11,9 @@ noncomputable section
 open Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 universe uM uE uH
 
@@ -110,4 +110,4 @@ theorem exists_compatible_joint_variation_of_fields
     exact hh.trans hsingle
   · simpa only [A, frameParameter_apply] using hend
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

@@ -17,9 +17,8 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 theorem axesComplementChart_source :
     axesComplementChart.source = (range alphaCircle ∪ range betaCircle)ᶜ := by
@@ -666,7 +665,7 @@ private theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     intro t ht
     have h1 := hQt t ht
     rw [hML, hγc t (Ioo_subset_Icc_self ht), hMN _ (hcurveB t ht)] at h1
-    rw [h1, DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift]
+    rw [h1, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.alphaCircle_cexp, hlift]
   have hnotC : ∀ y : ℝ, torusCover (θ', y) ∉ C := by
     intro y hy
     obtain ⟨q, hq, hqp⟩ := hCB hy
@@ -693,7 +692,7 @@ private theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     intro v hv
     change Q.symm (φ (alphaCircle (cexp (t₀ + v)))) = _
     rcases eq_or_lt_of_le hv.1 with h0 | h0
-    · rw [← h0, add_zero, DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift, hX0]
+    · rw [← h0, add_zero, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.alphaCircle_cexp, hlift, hX0]
       have he : Φ (t₀, 0) = (θ', c 0) := by
         refine Prod.ext rfl ?_
         change (Φ (t₀, 0)).2 = ζ (t₀ + 0)
@@ -721,7 +720,7 @@ private theorem contMDiff_alphaWidth (φ : TDiff) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z => (φ (alphaCircle z)).1) :=
   contMDiff_fst.comp (φ.contMDiff.comp contMDiff_alphaCircle)
 
-private theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix φ = 1)
+private theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {s : Circle} (hs : ∀ z, heightOnCircle φ z ≠ s) {θ : Circle}
     (hθ : ∀ z, (φ (alphaCircle z)).1 = θ →
       mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0)
@@ -737,7 +736,7 @@ private theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h
   have hξ : ContDiff ℝ ∞ ξ := hγd.fst
   have hζ : ContDiff ℝ ∞ ζ := hγd.snd
   have hfg (t : ℝ) : (φ (alphaCircle (cexp t))).1 = cexp (ξ t) := by
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift, torusCover_eq]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.alphaCircle_cexp, hlift, torusCover_eq]
   obtain ⟨hh, hcross, hreg, hno'⟩ :=
     cross_hypotheses (contMDiff_alphaWidth φ) hξ hfg (cexp_rep θ) hθ hno
   have hper' : ∀ t, (fun x => ξ x - rep θ) (t + 1) = (fun x => ξ x - rep θ) t + 1 := by
@@ -780,7 +779,7 @@ private theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h
   exact exists_isotopic_height_one_of_cross_data φ hlift hper hb hd hone
 
 theorem exists_isotopic_height_one_of_forall_ne_of_push
-    (hann : ∀ φ : TDiff, torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
+    (hann : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
       ∀ θ : Circle, (∀ z, (φ (alphaCircle z)).1 = θ →
         mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0) →
       HasSameSideArcIn (fun z => (φ (alphaCircle z)).1) θ univ →
@@ -788,11 +787,11 @@ theorem exists_isotopic_height_one_of_forall_ne_of_push
         (∀ z, (ψ (alphaCircle z)).1 = θ →
           mfderiv (𝓡 1) (𝓡 1) (fun z => (ψ (alphaCircle z)).1) z ≠ 0) ∧
         {z | (ψ (alphaCircle z)).1 = θ}.ncard < {z | (φ (alphaCircle z)).1 = θ}.ncard)
-    (φ : TDiff) (h : torusMatrix φ = 1) {s : Circle} (hs : ∀ z, heightOnCircle φ z ≠ s) :
+    (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) {s : Circle} (hs : ∀ z, heightOnCircle φ z ≠ s) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 := by
   obtain ⟨θ, -, hθ⟩ := circle_exists_regular_mem (contMDiff_alphaWidth φ) isOpen_univ
     univ_nonempty
-  have key : ∀ n : ℕ, ∀ φ : TDiff, torusMatrix φ = 1 → (∀ z, heightOnCircle φ z ≠ s) →
+  have key : ∀ n : ℕ, ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → (∀ z, heightOnCircle φ z ≠ s) →
       (∀ z, (φ (alphaCircle z)).1 = θ →
         mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0) →
       {z | (φ (alphaCircle z)).1 = θ}.ncard = n →
@@ -810,7 +809,7 @@ theorem exists_isotopic_height_one_of_forall_ne_of_push
   exact key _ φ h hs hθ rfl
 
 theorem exists_isotopic_height_one_of_push
-    (hann : ∀ φ : TDiff, torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
+    (hann : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
       ∀ θ : Circle, (∀ z, (φ (alphaCircle z)).1 = θ →
         mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0) →
       HasSameSideArcIn (fun z => (φ (alphaCircle z)).1) θ univ →
@@ -818,10 +817,10 @@ theorem exists_isotopic_height_one_of_push
         (∀ z, (ψ (alphaCircle z)).1 = θ →
           mfderiv (𝓡 1) (𝓡 1) (fun z => (ψ (alphaCircle z)).1) z ≠ 0) ∧
         {z | (ψ (alphaCircle z)).1 = θ}.ncard < {z | (φ (alphaCircle z)).1 = θ}.ncard)
-    (φ : TDiff) (h : torusMatrix φ = 1) :
+    (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 := by
   obtain ⟨s, hs⟩ := exists_isRegularHeight φ
-  have key : ∀ n : ℕ, ∀ φ : TDiff, torusMatrix φ = 1 → IsRegularHeight φ s →
+  have key : ∀ n : ℕ, ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → IsRegularHeight φ s →
       {z | heightOnCircle φ z = s}.ncard = n →
       ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 := by
     intro n
@@ -838,7 +837,7 @@ theorem exists_isotopic_height_one_of_push
   exact key _ φ h hs rfl
 
 theorem isotopic_refl_of_torusMatrix_eq_one_of_push
-    (hann : ∀ φ : TDiff, torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
+    (hann : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → ∀ s : Circle, (∀ z, heightOnCircle φ z ≠ s) →
       ∀ θ : Circle, (∀ z, (φ (alphaCircle z)).1 = θ →
         mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0) →
       HasSameSideArcIn (fun z => (φ (alphaCircle z)).1) θ univ →
@@ -846,7 +845,7 @@ theorem isotopic_refl_of_torusMatrix_eq_one_of_push
         (∀ z, (ψ (alphaCircle z)).1 = θ →
           mfderiv (𝓡 1) (𝓡 1) (fun z => (ψ (alphaCircle z)).1) z ≠ 0) ∧
         {z | (ψ (alphaCircle z)).1 = θ}.ncard < {z | (φ (alphaCircle z)).1 = θ}.ncard)
-    (hrel : ∀ φ : TDiff, torusMatrix φ = 1 → ∀ U : Set Torus, IsOpen U →
+    (hrel : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → ∀ U : Set Torus, IsOpen U →
       range alphaCircle ⊆ U → (∀ p ∈ U, φ p = p) → ∀ s : Circle,
       (∀ w, (φ (betaCircle w)).1 = s →
         mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0) →
@@ -856,13 +855,13 @@ theorem isotopic_refl_of_torusMatrix_eq_one_of_push
         (∀ w, (ψ (betaCircle w)).1 = s →
           mfderiv (𝓡 1) (𝓡 1) (fun w => (ψ (betaCircle w)).1) w ≠ 0) ∧
         {w | (ψ (betaCircle w)).1 = s}.ncard < {w | (φ (betaCircle w)).1 = s}.ncard)
-    (φ : TDiff) (h : torusMatrix φ = 1) : IsotopicDiffeomorph φ torusRefl := by
+    (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) : IsotopicDiffeomorph φ torusRefl := by
   obtain ⟨ψ₁, h₁, hα₁⟩ := exists_isotopic_height_one_of_push hann φ h
-  have hm₁ : torusMatrix ψ₁ = 1 := by rw [← torusMatrix_eq_of_isotopic h₁, h]
+  have hm₁ : DehnFilling.torusMatrix ψ₁ = 1 := by rw [← torusMatrix_eq_of_isotopic h₁, h]
   obtain ⟨ψ₂, h₂, U, hU, hαU, hψ₂U⟩ := exists_isotopic_eqOn_nhds_alpha ψ₁ hm₁ hα₁
-  have hm₂ : torusMatrix ψ₂ = 1 := by rw [← torusMatrix_eq_of_isotopic h₂, hm₁]
+  have hm₂ : DehnFilling.torusMatrix ψ₂ = 1 := by rw [← torusMatrix_eq_of_isotopic h₂, hm₁]
   obtain ⟨ψ₃, h₃, V, hV, hαβV, hψ₃V⟩ :=
     exists_isotopic_eqOn_nhds_axes_of_push hrel ψ₂ hm₂ hU hαU hψ₂U
   exact h₁.trans (h₂.trans (h₃.trans (isotopic_refl_of_eqOn_nhds_axes ψ₃ hV hαβV hψ₃V)))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

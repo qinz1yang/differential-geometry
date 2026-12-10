@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.PointSelection
+namespace DifferentialGeometry.Topology.MetricSpace
 
 open Set
 
@@ -93,4 +93,4 @@ theorem exists_continuous_ball_growth_le_two {X : Type*} [MetricSpace X] [Proper
       nlinarith only [hmaxz, hprod]
     · exact (lt_of_not_ge hfz).le.trans (by linarith only [hfw])
 
-end DifferentialGeometry.Topology.PointSelection
+end DifferentialGeometry.Topology.MetricSpace

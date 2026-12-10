@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
 
 variable {V : Type*} [AddCommGroup V] [Module Real V] [TopologicalSpace V]
   [FiniteDimensional Real V]
@@ -158,4 +158,4 @@ theorem cometricDoubleTrace_eq_orthonormalFrame_sum
   rw [LinearMap.toMatrix_apply, ← hrepr (cometricContract B hB T m (e i)) i]
   exact cometricContract_apply B hB T m (e i) (e i)
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner

@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -241,4 +241,4 @@ theorem chain3_level {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw
     O₃.adjustment_level Q₃ J hQ₃ ψ₃ h₂' h₃
   exact ⟨h₁', h₂', h₃'⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

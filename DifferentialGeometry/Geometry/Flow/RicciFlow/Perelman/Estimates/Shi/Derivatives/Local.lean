@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivat
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -59,17 +59,17 @@ private theorem exists_shi_time (d : ℕ) :
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem shiError_eq_unit
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
     (hradius : B.radius = 1) (T : ℝ) :
     shiCutoffError B T = shiUnitError (Module.finrank ℝ E) T := by
   simp [FlowMetricBall.shiCutoffError, shiUnitError, hradius]
 
 private theorem shiRm1_unit
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D}
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real} (hT : 0 < T) (hTone : T ≤ 1)
     (htime : (time : Real) = T) (hradius : B.radius = 1)
@@ -102,12 +102,12 @@ private theorem shiRm1_unit
   have hRm : ∀ s ∈ Icc 0 T, ∀ y, 0 < cut.chi s y →
       nablaKRm04NormSqIntrinsic S 0 s y ≤ (1 : ℝ) ^ 2 := by
     intro s hs y hy
-    have hdist := DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall.riemannianEDistOf_lt_of_shiCutoff_pos B hs.1 hy
+    have hdist := DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.riemannianEDistOf_lt_of_shiCutoff_pos B hs.1 hy
     have hyset : y ∈ B.setAt s :=
       hdist.trans ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by linarith [B.radius_pos]))
     have hraw := hB.2 s (hTB hs) y hyset
     simpa only [hradius, one_pow, one_mul, FlowMetricBall.rmNormSq,
-      nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hraw
+      nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using hraw
   have hEstimate := nablaRm_normSq_cutoff_le hS cut hreg
     (show (0 : ℝ) ≤ 1 by norm_num) hT.le (by norm_num) hsmallCut hRm
   have hexp : Real.exp ((d : ℝ) ^ 2 * t) < 2 := by
@@ -141,9 +141,9 @@ private theorem shiRm1_unit
 
 private theorem shiRm1_scaled
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D}
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {theta : Real} (htheta : 0 < theta) (htheta_one : theta < 1)
     (hshort : Real.exp
@@ -211,19 +211,19 @@ private theorem shiRm1_scaled
       have hy' : y ∈ B.setAt s := by
         simpa only [B0, FlowMetricBall.setAt] using hy
       simpa only [B0] using hB.2 s hs' y hy'
-  let Sn : SolutionFamily (I := I) (M := M) :=
+  let Sn : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     parabolicSolution (I := I) S tau R hR
   let Bn : FlowMetricBall Sn st :=
-    parabolicBall S tau R hR htau st B0
+    Perelman.parabolicBall S tau R hR htau st B0
   have hSn : IsSolutionOn (I := I) Sn (parabolicInterval D tau R htau) := by
     exact parabolicSolution_isSolutionOn (I := I) S hS tau R hR htau
   have hBn : Bn.IsRmControlled := by
-    exact parabolicBall_rm (I := I) S tau R hR htau st B0 hB0
+    exact Perelman.parabolicBall_rm (I := I) S tau R hR htau st B0 hB0
   have hsqrtR : Real.sqrt R = B.radius⁻¹ := by
     dsimp only [R]
     rw [Real.sqrt_sq_eq_abs, abs_of_pos (inv_pos.mpr B.radius_pos)]
   have hBn_radius : Bn.radius = 1 := by
-    dsimp only [Bn, parabolicBall, B0]
+    dsimp only [Bn, Perelman.parabolicBall, B0]
     rw [hsqrtR]
     exact inv_mul_cancel₀ (ne_of_gt B.radius_pos)
   have hregn : Set.Icc 0 theta ⊆
@@ -310,9 +310,9 @@ private theorem shiRm1_scaled
 
 theorem shi_first_derivative_estimate :
     ∃ theta C : Real, 0 < theta ∧ theta < 1 ∧ 0 < C ∧
-      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
         IsSolutionOn (I := I) S D →
-        ∀ {time : RealTimeInterval.FlowTime D}
+        ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
           (B : FlowMetricBall S time), B.IsRmControlled →
           Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
           (∀ q ∈ Set.Icc
@@ -333,15 +333,15 @@ theorem shi_first_derivative_estimate :
     have hv (v : TangentSpace I x) : v = 0 := by
       apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
       exact Subsingleton.elim _ _
-    have hfield : nablaKRm04Field S q 1 x = 0 := by
+    have hfield : DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S q 1 x = 0 := by
       apply ContinuousMultilinearMap.ext
       intro v
-      change (nablaKRm04Field S q 1 x) v = 0
+      change (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S q 1 x) v = 0
       exact ContinuousMultilinearMap.map_coord_zero _ (0 : Fin (4 + 1)) (hv _)
     have hzero : nablaKRm04NormSqIntrinsic S 1 q x = 0 := by
       unfold nablaKRm04NormSqIntrinsic
       rw [hfield]
-      exact ((Tensor0SBundle.tensor0SMetricData (S.metric q) x (4 + 1)).inner_self_eq_zero_iff 0).2 rfl
+      exact ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (S.metric q) x (4 + 1)).inner_self_eq_zero_iff 0).2 rfl
     rw [hzero, Real.sqrt_zero]
     exact div_nonneg zero_le_one (pow_nonneg B.radius_pos.le 3)
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
@@ -381,9 +381,9 @@ theorem shi_first_derivative_estimate :
 
 theorem scalar_gradient_estimate :
     ∃ theta C : ℝ, 0 < theta ∧ theta < 1 ∧ 0 < C ∧
-      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
         IsSolutionOn S D →
-        ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
+        ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
           B.IsRmControlled →
           Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular →
           (∀ q ∈ Icc ((time : ℝ) - theta * B.radius ^ 2) (time : ℝ),
@@ -419,4 +419,4 @@ theorem scalar_gradient_estimate :
       apply div_le_div_of_nonneg_right _ (pow_nonneg B.radius_pos.le 3)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hK.le
 
-end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

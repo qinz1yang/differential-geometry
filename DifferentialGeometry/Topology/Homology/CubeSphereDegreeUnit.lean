@@ -12,7 +12,6 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Topology
 open DifferentialGeometry.Homology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 

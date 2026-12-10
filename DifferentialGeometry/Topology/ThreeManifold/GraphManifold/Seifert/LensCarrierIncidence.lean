@@ -25,8 +25,7 @@ open scoped Manifold ContDiff Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -129,7 +128,7 @@ theorem injective_cutMap (hext : G.externalCount = 0)
   exact injective_fundamentalGroup_map_of_comp_right v (cutMapC G) z hsurj
     (injective_pieceMapC hext hports i z)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 end
 
@@ -147,7 +146,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -199,7 +198,7 @@ theorem relativeKeptGeometry_model
           (T.contractAlongKeptIndex S K hK hext hk hconn hi)))
     (T.relativeKeptGeometry S K hK hext hk hconn hi g).model = g.model := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 end
 
@@ -214,12 +213,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (T : TorusPresentation (NoCuts.carrier Q)) (j : Fin T.pairing.count)
+  (T : TorusPresentation (Geometrization.carrier Q)) (j : Fin T.pairing.count)
   (PL : SolidTorusPiece T (T.leftPiece j)) (PR : SolidTorusPiece T (T.rightPiece j))
 
 include PL PR
@@ -285,7 +284,7 @@ end TorusPresentation
 namespace ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+  (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
   (hL : E.kind (E.toTorus.leftPiece j) = 1) (hR : E.kind (E.toTorus.rightPiece j) = 1)
 
 include hL hR in
@@ -307,15 +306,15 @@ theorem genusOne_counts_of_solidSides : E.toTorus.components.count = 2 ∧ E.com
 end ElementaryPresentation
 
 theorem delta_smul_fiber_meridian (A : GL (Fin 2) ℤ) :
-    PrimitiveSlope.delta (A • fiberSlope) meridianSlope =
+    DehnFilling.PrimitiveSlope.delta (A • fiberSlope) meridianSlope =
       ((A : Matrix (Fin 2) (Fin 2) ℤ) 1 1).natAbs := by
-  simp [meridianSlope, fiberSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.delta_mk,
-    smulVec, slopeDet]
+  simp [meridianSlope, fiberSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.delta_mk,
+    DehnFilling.smulVec, DifferentialGeometry.Topology.FundamentalGroup.slopeDet]
 
 theorem delta_smul_meridian_meridian (A : GL (Fin 2) ℤ) :
-    PrimitiveSlope.delta (A • meridianSlope) meridianSlope =
+    DehnFilling.PrimitiveSlope.delta (A • meridianSlope) meridianSlope =
       ((A : Matrix (Fin 2) (Fin 2) ℤ) 1 0).natAbs := by
-  simp [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.delta_mk, smulVec, slopeDet]
+  simp [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.delta_mk, DehnFilling.smulVec, DifferentialGeometry.Topology.FundamentalGroup.slopeDet]
 
 namespace ElementaryPresentation
 
@@ -323,14 +322,14 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count)
 
 theorem lensDistance_eq_one_of_zero_fillingDistance (h0 : E.fillingDistance j true = 0) :
-    PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)
+    DehnFilling.PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)
       meridianSlope = 1 := by
-  change PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)
+  change DehnFilling.PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)
     fiberSlope = 0 at h0
-  have he := (PrimitiveSlope.delta_eq_zero_iff _ _).mp h0
+  have he := (DehnFilling.PrimitiveSlope.delta_eq_zero_iff _ _).mp h0
   rw [he]
   decide
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

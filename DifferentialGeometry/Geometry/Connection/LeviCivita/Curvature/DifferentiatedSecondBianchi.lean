@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,11 +45,11 @@ theorem canRmSecond_nabla
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section
         (I := I) g cov hcov
-    let nablaRm04 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    let nablaRm04 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov Rm04
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -67,32 +67,32 @@ theorem canRmSecond_nabla
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section
       (I := I) g cov hcov
-  let nablaRm04 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let nablaRm04 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 cov Rm04
-      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       5 cov nablaRm04 x
-  let nablaRmCyc : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let nablaRmCyc : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5 :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) rmBianchiCyc nablaRm04
-  let nablaRmCyc2 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) rmBianchiCyc nablaRm04
+  let nablaRmCyc2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5 :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) rmBianchiCyc2 nablaRm04
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) rmBianchiCyc2 nablaRm04
   have hcyc : nablaRm04 + nablaRmCyc + nablaRmCyc2 = 0 := by
     refine DFunLike.ext _ _ fun y => ?_
     apply ContinuousMultilinearMap.ext
     intro slots
     change (nablaRm04 y + nablaRmCyc y + nablaRmCyc2 y) slots =
-      (0 : Tensor0SSpace 5 I y) slots
-    rw [add_apply, add_apply, Tensor0SSpace.zero_apply]
+      (0 : TensorField.Tensor0SSpace 5 I y) slots
+    rw [add_apply, add_apply, TensorField.Tensor0SSpace.zero_apply]
     dsimp only [nablaRmCyc, nablaRmCyc2]
     change nablaRm04 y slots + nablaRm04 y (slots ∘ rmBianchiCyc) +
       nablaRm04 y (slots ∘ rmBianchiCyc2) = 0
-    have hB := levi_civita_second_bianchi (I := I) (M := M) g (x := y)
+    have hB := Curvature.Metric.levi_civita_second_bianchi (I := I) (M := M) g (x := y)
     dsimp at hB
     have hB' := hB (slots 0) (slots 1) (slots 2) (slots 3) (slots 4)
     have h0 :
@@ -113,27 +113,27 @@ theorem canRmSecond_nabla
   have hzero :
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           5 cov
-          (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+          (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5) x = 0 := by
     let nablaZero :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         5 cov
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           5 cov hcov 0)
     have hcan : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 5 cov
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
         nablaZero := by
       exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 5 cov 0 _
     have heq : nablaZero =
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 6) :=
-      totalNabla0SRealizes_unique (I := I) hcan
-        (zero_realizes_nabla (I := I) 5 cov)
+      TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hcan
+        (MetricCompatibility.Tensor.zero_realizes_nabla (I := I) 5 cov)
     have hx := congrArg (fun T => T x) heq
     simpa [nablaZero] using hx
   have hderiv :
@@ -143,19 +143,19 @@ theorem canRmSecond_nabla
     exact hzero
   dsimp only [nablaRmCyc, nablaRmCyc2] at hderiv
   rw [totalNabla0SFun_add (I := I), totalNabla0SFun_add (I := I),
-    totalNabla0SFun_domDomCongr (I := I),
-    totalNabla0SFun_domDomCongr (I := I)] at hderiv
+    TensorNabla.Naturality.totalNabla0SFun_domDomCongr (I := I),
+    TensorNabla.Naturality.totalNabla0SFun_domDomCongr (I := I)] at hderiv
   have heval := congrArg
     (fun T => T (Fin.cons V (vec5 (I := I) A X Y Z W))) hderiv
   change nabla2Rm04 (Fin.cons V (vec5 (I := I) A X Y Z W)) +
       nabla2Rm04
         ((Fin.cons V (vec5 (I := I) A X Y Z W)) ∘
-          frontExtendEquiv rmBianchiCyc) +
+          TensorNabla.Naturality.frontExtendEquiv rmBianchiCyc) +
     nabla2Rm04
       ((Fin.cons V (vec5 (I := I) A X Y Z W)) ∘
-        frontExtendEquiv rmBianchiCyc2) = 0 at heval
+        TensorNabla.Naturality.frontExtendEquiv rmBianchiCyc2) = 0 at heval
   have h1 :
-      (Fin.cons V (vec5 (I := I) A X Y Z W)) ∘ frontExtendEquiv rmBianchiCyc =
+      (Fin.cons V (vec5 (I := I) A X Y Z W)) ∘ TensorNabla.Naturality.frontExtendEquiv rmBianchiCyc =
         Fin.cons V (vec5 (I := I) X Y A Z W) := by
     have htail :
         vec5 (I := I) A X Y Z W ∘ rmBianchiCyc =
@@ -163,9 +163,9 @@ theorem canRmSecond_nabla
       funext q
       fin_cases q <;> simp [vec5, rmBianchiCyc]
     funext q
-    rw [Function.comp_apply, cons_apply_frontExtendEquiv, htail]
+    rw [Function.comp_apply, TensorNabla.Naturality.cons_apply_frontExtendEquiv, htail]
   have h2 :
-      (Fin.cons V (vec5 (I := I) A X Y Z W)) ∘ frontExtendEquiv rmBianchiCyc2 =
+      (Fin.cons V (vec5 (I := I) A X Y Z W)) ∘ TensorNabla.Naturality.frontExtendEquiv rmBianchiCyc2 =
         Fin.cons V (vec5 (I := I) Y A X Z W) := by
     have htail :
         vec5 (I := I) A X Y Z W ∘ rmBianchiCyc2 =
@@ -173,7 +173,7 @@ theorem canRmSecond_nabla
       funext q
       fin_cases q <;> simp [vec5, rmBianchiCyc2]
     funext q
-    rw [Function.comp_apply, cons_apply_frontExtendEquiv, htail]
+    rw [Function.comp_apply, TensorNabla.Naturality.cons_apply_frontExtendEquiv, htail]
   simpa [h1, h2] using heval
 
 end DifferentialGeometry.Geometry.Connection

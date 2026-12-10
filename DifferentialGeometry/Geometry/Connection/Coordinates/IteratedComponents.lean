@@ -62,9 +62,8 @@ end DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped BigOperators
 open scoped Manifold ContDiff
 
@@ -127,7 +126,7 @@ theorem iterCovComp_eq_iteratedCovariantDerivative
               (frameComp0S (I := I) (iteratedCovariantDerivative cov hcov r T a) frame) x := by
         funext m d
         simp only [frameDirectionalDerivatives]
-        refine _root_.DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds (I := I) _ ?_
+        refine _root_.DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) _ ?_
         exact hlevela.mono fun y hy => congrFun hy m
       have hbase :
           iterCovComp (I := I) frame
@@ -143,9 +142,9 @@ theorem iterCovComp_eq_iteratedCovariantDerivative
         (iteratedCovariantDerivative cov hcov r T (a + 1))
         (by
           rw [iteratedCovariantDerivative_succ]
-          exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          exact TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (r + a) cov (iteratedCovariantDerivative cov hcov r T a)
-            (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
               (r + a) cov hcov (iteratedCovariantDerivative cov hcov r T a)))
         frame hframe hu hx n
 

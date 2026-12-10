@@ -15,9 +15,9 @@ open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,8 +25,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_circleFiberBundle_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
@@ -66,19 +66,19 @@ theorem exists_circleFiberBundle_at_scale :
           (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
           (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
           ∀ R (hR : 0 < R) (hRr : R < 100),
-            let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+            let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
             letI := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
               (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
             let U : TopologicalSpace.Opens
                 (diskPreimageOpens (ball q 200) isOpen_ball η hη.continuousOn 100) :=
-              ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+              ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                   (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-            ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+            ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                 (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
               (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-        (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+        (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
           let f := diskPreimageMap (ball q 200) isOpen_ball η hη.continuousOn 100
           letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
             (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -110,8 +110,8 @@ theorem exists_circleFiberBundle_at_scale :
   let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric r⁻¹ hrinv
   have hβpos : 0 < β := F.error_pos
-  have hEnorm : IsMetricNorm (scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g) :=
-    isMetricNorm_of_riemannianBundle _
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle _
   obtain ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle, hcircle, ζ, hζ, hsupp, hζ01, hζ1,
       hζnz⟩ :=
     hprod E H I M (scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g) hEnorm Y q a C c hlen hdim hcomp
@@ -155,7 +155,7 @@ theorem exists_circleFiberBundle_family :
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         [ConnectedSpace M] [CompactSpace M]
-        (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+        (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
         (ρ : M → ℝ) {Λ : NNReal}, LipschitzWith Λ ρ → ∀ (hρpos : ∀ p, 0 < ρ p),
         (Λ : ℝ) * 2000000 ≤ 1 / 100 →
       ∀ (S : Set M) (Y : S → Type w) [∀ p, MetricSpace (Y p)] (a : ∀ p, Y p)
@@ -200,19 +200,19 @@ theorem exists_circleFiberBundle_family :
             (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
             (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
             ∀ R (hR : 0 < R) (hRr : R < 100),
-              let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+              let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
               letI := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
                 (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
               let U : TopologicalSpace.Opens
                   (diskPreimageOpens (ball i 200) isOpen_ball η hη.continuousOn 100) :=
-                ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                  (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+                ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                  (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                     (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-              ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+              ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                   (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                  ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                  ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
                 (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-          (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+          (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
             let f := diskPreimageMap (ball i 200) isOpen_ball η hη.continuousOn 100
             letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
               (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -251,7 +251,7 @@ theorem exists_circle_cutoff_cover :
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         [ConnectedSpace M] [CompactSpace M]
-        (g : SmoothRiemannianMetric I M), IsMetricNorm (I := I) g →
+        (g : SmoothRiemannianMetric I M), DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g →
       ∀ (ρ : M → ℝ) {Λ : NNReal}, LipschitzWith Λ ρ → ∀ (hρpos : ∀ p, 0 < ρ p),
         (Λ : ℝ) * 2000000 ≤ 1 / 100 →
       ∀ (S : Set M) (Y : S → Type w) [∀ p, MetricSpace (Y p)] (a : ∀ p, Y p)

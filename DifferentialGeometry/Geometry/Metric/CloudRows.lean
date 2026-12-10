@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 section CFS0203
 
@@ -120,4 +120,4 @@ theorem exists_contDiffOn_nearest_point_projection_of_normalGraph :
 
 end CFS09
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

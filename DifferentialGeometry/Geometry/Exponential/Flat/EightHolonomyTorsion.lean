@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -64,4 +64,4 @@ theorem affineFree_card_twentyFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] 
   obtain ⟨K, _hn, hcard, _h2⟩ := affineFree_card_twentyFour_normalEight G b hb hfree hpos hc
   exact affineFree_eight_subgroup_obstruction G b hb hfree hpos K hcard
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

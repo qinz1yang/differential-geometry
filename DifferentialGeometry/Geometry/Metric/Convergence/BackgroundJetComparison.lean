@@ -16,14 +16,13 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 def backgroundJetBudget (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
-      (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2
+      (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2
 
 def backgroundJetSmallness (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
@@ -32,22 +31,22 @@ def backgroundJetSmallness (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ
 def backgroundJetConstant (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   Real.sqrt ((2 : ℝ) ^ (2 + order)) *
-    (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order)
+    (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order)
 
 section Constants
 
 variable (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ)
 
 theorem two_le_backgroundJetBudget : (2 : ℝ) ≤ backgroundJetBudget E' order := by
-  have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
-    metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
+  have hCc : (0 : ℝ) ≤ Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
+    Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
   have hord : (0 : ℝ) ≤ (order : ℝ) := Nat.cast_nonneg order
   have hprod : (0 : ℝ) ≤ Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
-      (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) :=
+      (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) :=
     mul_nonneg (Real.sqrt_nonneg _) (by nlinarith)
   have heq : backgroundJetBudget E' order =
       Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
-        (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2 :=
+        (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2 :=
     rfl
   rw [heq]
   linarith
@@ -63,8 +62,8 @@ theorem backgroundJetSmallness_pos : 0 < backgroundJetSmallness E' order :=
   lt_min (by norm_num) (inv_pos.mpr (backgroundJetBudget_pos E' order))
 
 theorem two_le_backgroundJetConstant : (2 : ℝ) ≤ backgroundJetConstant E' order := by
-  have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
-    metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
+  have hCc : (0 : ℝ) ≤ Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
+    Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
   have h4 : (4 : ℝ) ≤ (2 : ℝ) ^ (2 + order) := by
     calc (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
       _ ≤ (2 : ℝ) ^ (2 + order) := pow_le_pow_right₀ (by norm_num) (by omega)
@@ -74,7 +73,7 @@ theorem two_le_backgroundJetConstant : (2 : ℝ) ≤ backgroundJetConstant E' or
       _ ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) := Real.sqrt_le_sqrt (by norm_num at h4 ⊢; linarith)
   have heq : backgroundJetConstant E' order =
       Real.sqrt ((2 : ℝ) ^ (2 + order)) *
-        (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) := rfl
+        (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) := rfl
   rw [heq]
   nlinarith [Real.sqrt_nonneg ((2 : ℝ) ^ (2 + order))]
 
@@ -95,39 +94,39 @@ private local instance backgroundJetC2 : IsManifold J 2 N :=
 
 omit [SigmaCompactSpace N] in
 theorem tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov (g : SmoothRiemannianMetric J N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (y : N) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (y : N) :
     tensor02CovDerivNormWith (I := J) a A g g y
-      = Real.sqrt (normSq0S (I := J) g y (2 + a) (iterCov (I := J) g 2 A a y)) := by
+      = Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) g y (2 + a) (Convergence.CovariantDerivative.iterCov (I := J) g 2 A a y)) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := J) g y
-  exact DifferentialGeometry.CheegerGromovCompactness.tensor02CovDerivNormWith_eq_iterCov
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := J) g y
+  exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov
     (I := J) A g a (x := y) basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := J) g basis hON)
 
 omit [SigmaCompactSpace N] in
 theorem iterCov_metricTensorField_succ_eq_diff (h g₁ : SmoothRiemannianMetric J N) (j : ℕ) :
-    iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j + 1)
-      = iterCov (I := J) h 2
+    Convergence.CovariantDerivative.iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j + 1)
+      = Convergence.CovariantDerivative.iterCov (I := J) h 2
           (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) (j + 1) := by
   have hsplit : metricTensorField (I := J) g₁
       = (metricTensorField (I := J) g₁ - metricTensorField (I := J) h)
         + metricTensorField (I := J) h := by
     rw [sub_add_cancel]
   conv_lhs => rw [hsplit]
-  rw [iterCov_add, iterCov_metric_zero, add_zero]
+  rw [Convergence.CovariantDerivative.iterCov_add, Convergence.CovariantDerivative.iterCov_metric_zero, add_zero]
 
 omit [SigmaCompactSpace N] in
 theorem iterCov_metricTensorField_succ_eq_neg_diff (h g₁ : SmoothRiemannianMetric J N) (j : ℕ) :
-    iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j + 1)
-      = -iterCov (I := J) g₁ 2
+    Convergence.CovariantDerivative.iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j + 1)
+      = -Convergence.CovariantDerivative.iterCov (I := J) g₁ 2
           (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) (j + 1) := by
   have hsplit : metricTensorField (I := J) h
       = metricTensorField (I := J) g₁
         - (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) :=
     (sub_sub_cancel _ _).symm
   conv_lhs => rw [hsplit]
-  rw [iterCov_sub, iterCov_metric_zero, zero_sub]
+  rw [Convergence.CovariantDerivative.iterCov_sub, Convergence.CovariantDerivative.iterCov_metric_zero, zero_sub]
 
 omit [SigmaCompactSpace N] in
 theorem tensor02CovDerivNormWith_le_of_metric_close
@@ -138,14 +137,14 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     (hjets : ∀ j ≤ order, ∀ y ∈ U,
       tensor02CovDerivNormWith (I := J) j
         (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) h h y ≤ α)
-    (T : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (ha : a ≤ order)
+    (T : TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (ha : a ≤ order)
     {y : N} (hy : y ∈ U) :
     tensor02CovDerivNormWith (I := J) a T h h y ≤
       backgroundJetConstant E' order *
         ∑ k ∈ Finset.range (a + 1), tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
   classical
-  have hCc0 : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
-    metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
+  have hCc0 : (0 : ℝ) ≤ Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
+    Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
   have hord0 : (0 : ℝ) ≤ (order : ℝ) := Nat.cast_nonneg order
   have hα4 : α ≤ 1 / 4 := le_trans hα' (min_le_left _ _)
   have hbud2 : (2 : ℝ) ≤ backgroundJetBudget E' order := two_le_backgroundJetBudget E' order
@@ -163,10 +162,10 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     exact mul_le_mul_of_nonneg_right hbud2 hα.le
   have hε₂0 : 0 < ε₂ := lt_of_lt_of_le (by linarith only [hα]) hε₂ge
   have hαprod : (0 : ℝ) ≤ α * (1 - 2 * α) := mul_nonneg hα.le (by linarith only [hα4])
-  set Δ : Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
+  set Δ : TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
     metricTensorField (I := J) g₁ - metricTensorField (I := J) h with hΔdef
   have hΔnorm : ∀ x ∈ U, ∀ k, k ≤ order →
-      Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)) ≤ α := by
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)) ≤ α := by
     intro x hx k hk
     rw [← tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
     exact hjets k hk x hx
@@ -187,44 +186,44 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
       exact le_trans (mul_le_mul_of_nonneg_right hcoef hnn) hlo
     · exact le_trans hhi (mul_le_mul_of_nonneg_right (by linarith only [hα.le]) hnn)
   have hgKA : ∀ x ∈ U, ∀ j, 1 ≤ j → j ≤ order →
-      Real.sqrt (normSq0S (I := J) h x (2 + j)
-        (iterCov (I := J) h 2 (metricTensorField (I := J) g₁) j x)) ≤ 2 * α := by
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + j)
+        (Convergence.CovariantDerivative.iterCov (I := J) h 2 (metricTensorField (I := J) g₁) j x)) ≤ 2 * α := by
     intro x hx j hj1 hjp
     obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-    have hrw : iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j' + 1)
-        = iterCov (I := J) h 2 Δ (j' + 1) := by
+    have hrw : Convergence.CovariantDerivative.iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j' + 1)
+        = Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ (j' + 1) := by
       rw [hΔdef]
       exact iterCov_metricTensorField_succ_eq_diff h g₁ j'
     rw [hrw]
     exact le_trans (hΔnorm x hx (j' + 1) hjp) (by linarith only [hα.le])
-  have hstepA := iterated_covariant_derivative_norm_comparison_bound (I := J) (q₂ := 2)
+  have hstepA := Convergence.CovariantDerivative.Norm.iterated_covariant_derivative_norm_comparison_bound (I := J) (q₂ := 2)
     hU g₁ h Δ order (2 * α) (by linarith only [hα.le])
       (by linarith only [hα4]) hequivA hgKA
   have hgKB : ∀ x ∈ U, ∀ j, 1 ≤ j → j ≤ order →
-      Real.sqrt (normSq0S (I := J) g₁ x (2 + j)
-        (iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) j x)) ≤ ε₂ := by
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) g₁ x (2 + j)
+        (Convergence.CovariantDerivative.iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) j x)) ≤ ε₂ := by
     intro x hx j hj1 hjp
     obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-    have hrw : iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j' + 1)
-        = -iterCov (I := J) g₁ 2 Δ (j' + 1) := by
+    have hrw : Convergence.CovariantDerivative.iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j' + 1)
+        = -Convergence.CovariantDerivative.iterCov (I := J) g₁ 2 Δ (j' + 1) := by
       rw [hΔdef]
       exact iterCov_metricTensorField_succ_eq_neg_diff h g₁ j'
     rw [hrw]
-    simp only [ContMDiffSection.coe_neg, Pi.neg_apply, DifferentialGeometry.Tensor0SBundle.normSq0S_neg]
+    simp only [ContMDiffSection.coe_neg, Pi.neg_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_neg]
     refine le_trans (hstepA x hx (j' + 1) (Nat.succ_pos _) hjp) ?_
     have hsum : (∑ k ∈ Finset.range (j' + 1),
-        Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)))
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)))
           ≤ (order : ℝ) * α := by
       have hb : ∀ k ∈ Finset.range (j' + 1),
-          Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)) ≤ α := by
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)) ≤ α := by
         intro k hk
         exact hΔnorm x hx k (by have := Finset.mem_range.mp hk; omega)
       have h1 := Finset.sum_le_card_nsmul (Finset.range (j' + 1)) _ α hb
       rw [Finset.card_range, nsmul_eq_mul] at h1
       refine le_trans h1 (mul_le_mul_of_nonneg_right ?_ hα.le)
       exact_mod_cast (by omega : j' + 1 ≤ order)
-    have htop : Real.sqrt (normSq0S (I := J) h x (2 + (j' + 1))
-        (iterCov (I := J) h 2 Δ (j' + 1) x)) ≤ α := hΔnorm x hx (j' + 1) hjp
+    have htop : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + (j' + 1))
+        (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ (j' + 1) x)) ≤ α := hΔnorm x hx (j' + 1) hjp
     have hfac : Real.sqrt ((1 + 2 * α) ^ (2 + (j' + 1)))
         ≤ Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) := by
       refine Real.sqrt_le_sqrt ?_
@@ -233,44 +232,44 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         _ ≤ (3 / 2 : ℝ) ^ (2 + order) := pow_le_pow_right₀ (by norm_num) (by omega)
     have hfac0 : (0 : ℝ) ≤ Real.sqrt ((1 + 2 * α) ^ (2 + (j' + 1))) := Real.sqrt_nonneg _
     have hsum0 : (0 : ℝ) ≤ ∑ k ∈ Finset.range (j' + 1),
-        Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)) :=
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)) :=
       Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
-    have hbracket : Real.sqrt (normSq0S (I := J) h x (2 + (j' + 1))
-          (iterCov (I := J) h 2 Δ (j' + 1) x)) +
-            2 * α * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+    have hbracket : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + (j' + 1))
+          (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ (j' + 1) x)) +
+            2 * α * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               ∑ k ∈ Finset.range (j' + 1),
-                Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x))
-          ≤ α * (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+                Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x))
+          ≤ α * (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               (order : ℝ)) := by
-      have hmul : 2 * α * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+      have hmul : 2 * α * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
           (∑ k ∈ Finset.range (j' + 1),
-            Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)))
-          ≤ 2 * α * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+            Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)))
+          ≤ 2 * α * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               ((order : ℝ) * α) :=
         mul_le_mul_of_nonneg_left hsum
           (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hα.le) hCc0)
       nlinarith only [htop, hmul, mul_nonneg (mul_nonneg hCc0 hord0) hαprod]
-    have hbracket0 : (0 : ℝ) ≤ α * (1 + metricCovariantDerivativeComparisonConstant
+    have hbracket0 : (0 : ℝ) ≤ α * (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant
         (E := E') 2 order * (order : ℝ)) :=
       mul_nonneg hα.le (add_nonneg zero_le_one (mul_nonneg hCc0 hord0))
     have hchain : Real.sqrt ((1 + 2 * α) ^ (2 + (j' + 1))) *
-          (Real.sqrt (normSq0S (I := J) h x (2 + (j' + 1))
-            (iterCov (I := J) h 2 Δ (j' + 1) x)) +
-              2 * α * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+          (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + (j' + 1))
+            (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ (j' + 1) x)) +
+              2 * α * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
                 ∑ k ∈ Finset.range (j' + 1),
-                  Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)))
+                  Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) h x (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) h 2 Δ k x)))
         ≤ Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
-            (α * (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+            (α * (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               (order : ℝ))) :=
       le_trans (mul_le_mul_of_nonneg_left hbracket hfac0)
         (mul_le_mul_of_nonneg_right hfac hbracket0)
     refine le_trans hchain ?_
     have hbudeq : backgroundJetBudget E' order =
         Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
-          (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ))
+          (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ))
           + 2 := rfl
     rw [hε₂def, hbudeq]
-    rw [mul_comm α (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+    rw [mul_comm α (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
       (order : ℝ)), ← mul_assoc]
     exact mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 2)) hα.le
@@ -294,7 +293,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         simpa only [one_mul] using mul_le_mul_of_nonneg_right hcoef hnn
       have h2 := mul_le_mul_of_nonneg_left hlo hpos.le
       exact h1.trans (by simpa only [mul_assoc] using h2)
-  have hstepB := iterated_covariant_derivative_norm_comparison_bound (I := J) (q₂ := 2)
+  have hstepB := Convergence.CovariantDerivative.Norm.iterated_covariant_derivative_norm_comparison_bound (I := J) (q₂ := 2)
     hU h g₁ T order ε₂ hε₂0.le hε₂1 hequivB hgKB
   have hN0 : ∀ k : ℕ, (0 : ℝ) ≤ tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
     intro k
@@ -302,11 +301,11 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     exact Real.sqrt_nonneg _
   have hKeq : backgroundJetConstant E' order =
       Real.sqrt ((2 : ℝ) ^ (2 + order)) *
-        (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) := rfl
+        (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) := rfl
   rcases Nat.eq_zero_or_pos a with rfl | hapos
   · have hz : tensor02CovDerivNormWith (I := J) 0 T h h y
         ≤ Real.sqrt ((1 + ε₂) ^ 2) * tensor02CovDerivNormWith (I := J) 0 T g₁ g₁ y :=
-      sqrt_normSq0S_le_of_metric_equiv (I := J) g₁ h y 2
+      TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv (I := J) g₁ h y 2
         (le_add_of_nonneg_right hε₂0.le) (hequivB y hy) (T y)
     have hfac : Real.sqrt ((1 + ε₂) ^ 2) ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) := by
       refine Real.sqrt_le_sqrt ?_
@@ -326,7 +325,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     have hstep2 : Real.sqrt ((2 : ℝ) ^ (2 + order)) *
           tensor02CovDerivNormWith (I := J) 0 T g₁ g₁ y
         ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) *
-            (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
+            (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
             tensor02CovDerivNormWith (I := J) 0 T g₁ g₁ y := by
       nlinarith only [mul_nonneg
         (mul_nonneg (Real.sqrt_nonneg ((2 : ℝ) ^ (2 + order))) hCc0) hs0]
@@ -341,7 +340,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         _ ≤ (2 : ℝ) ^ (2 + order) := pow_le_pow_right₀ (by norm_num) (by omega)
     have hfac0 : (0 : ℝ) ≤ Real.sqrt ((1 + ε₂) ^ (2 + a)) := Real.sqrt_nonneg _
     have hconv : ∀ k : ℕ,
-        Real.sqrt (normSq0S (I := J) g₁ y (2 + k) (iterCov (I := J) g₁ 2 T k y))
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := J) g₁ y (2 + k) (Convergence.CovariantDerivative.iterCov (I := J) g₁ 2 T k y))
           = tensor02CovDerivNormWith (I := J) k T g₁ g₁ y :=
       fun k => (tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov g₁ T k y).symm
     simp only [hconv]
@@ -355,16 +354,16 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
       Finset.sum_nonneg fun k _ => hN0 k
     have hbracket :
         tensor02CovDerivNormWith (I := J) a T g₁ g₁ y +
-            ε₂ * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+            ε₂ * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               ∑ k ∈ Finset.range a, tensor02CovDerivNormWith (I := J) k T g₁ g₁ y
-          ≤ (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
+          ≤ (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
               ∑ k ∈ Finset.range (a + 1),
                 tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
       rw [hsplit]
       nlinarith only [hN0 a, hpart0, mul_nonneg hCc0 hpart0,
         mul_nonneg (mul_nonneg hCc0 (sub_nonneg.mpr hε₂1)) hpart0, mul_nonneg hCc0 (hN0 a)]
     have hbracket0 : (0 : ℝ) ≤
-        (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
+        (1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
           ∑ k ∈ Finset.range (a + 1),
             tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
       have hs0 : (0 : ℝ) ≤ ∑ k ∈ Finset.range (a + 1),
@@ -373,15 +372,15 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
       exact mul_nonneg (add_nonneg zero_le_one hCc0) hs0
     calc Real.sqrt ((1 + ε₂) ^ (2 + a)) *
           (tensor02CovDerivNormWith (I := J) a T g₁ g₁ y +
-            ε₂ * metricCovariantDerivativeComparisonConstant (E := E') 2 order *
+            ε₂ * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order *
               ∑ k ∈ Finset.range a, tensor02CovDerivNormWith (I := J) k T g₁ g₁ y)
         ≤ Real.sqrt ((1 + ε₂) ^ (2 + a)) *
-            ((1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
+            ((1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
               ∑ k ∈ Finset.range (a + 1),
                 tensor02CovDerivNormWith (I := J) k T g₁ g₁ y) :=
           mul_le_mul_of_nonneg_left hbracket hfac0
       _ ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) *
-            ((1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
+            ((1 + Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E') 2 order) *
               ∑ k ∈ Finset.range (a + 1),
                 tensor02CovDerivNormWith (I := J) k T g₁ g₁ y) :=
           mul_le_mul_of_nonneg_right hfac hbracket0
@@ -394,33 +393,33 @@ end BackgroundChange
 
 theorem _root_.DifferentialGeometry.Geometry.Metric.exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
     ∃ epsR eps' eps : ℝ,
-      0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order ∧
+      0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order ∧
       0 < eps' ∧ eps' ≤ 1 / 2 ∧ 0 ≤ eps ∧
-      Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
+      Geometry.Metric.backgroundJetConstant DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
       order ≤ ⌈epsR⁻¹⌉₊ ∧ ⌈eps'⁻¹⌉₊ ≤ order := by
   have hord : (0 : ℝ) < (order : ℝ) := by exact_mod_cast (by omega : 0 < order)
-  have hK : 0 < Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1) :=
-    mul_pos (Geometry.Metric.backgroundJetConstant_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order) (by positivity)
-  have hsmall_pos : 0 < Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2 := by
-    have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order
+  have hK : 0 < Geometry.Metric.backgroundJetConstant DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order * ((order : ℝ) + 1) :=
+    mul_pos (Geometry.Metric.backgroundJetConstant_pos DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order) (by positivity)
+  have hsmall_pos : 0 < Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2 := by
+    have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order
     linarith
   have hhalf_inv_pos : 0 < (2 * (order : ℝ))⁻¹ := by positivity
   have h2inv : (2 * (order : ℝ))⁻¹ ≤ (order : ℝ)⁻¹ :=
     (inv_le_inv₀ (by positivity : (0 : ℝ) < 2 * order) hord).mpr (by linarith)
-  have hmin_le : min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2)
+  have hmin_le : min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2)
       ≤ (order : ℝ)⁻¹ :=
     (min_le_left _ _).trans h2inv
   have hinv_ge : (order : ℝ) ≤ (min ((2 * (order : ℝ))⁻¹)
-      (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2))⁻¹ := by
+      (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2))⁻¹ := by
     have := (inv_le_inv₀ (inv_pos.mpr hord) (lt_min hhalf_inv_pos hsmall_pos)).mpr hmin_le
     rwa [inv_inv] at this
-  refine ⟨min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2),
+  refine ⟨min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2),
     (order : ℝ)⁻¹,
-    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2)) /
-      (Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2)) /
+      (Geometry.Metric.backgroundJetConstant DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact lt_min hhalf_inv_pos hsmall_pos
   · exact (min_le_right _ _).trans (le_of_lt (by
-      have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order
+      have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order
       linarith))
   · exact inv_pos.mpr hord
   · rw [← inv_eq_one_div]
@@ -429,17 +428,16 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.exists_round_transport_param
   · rw [mul_div_cancel₀ _ hK.ne']
   · calc order = ⌈(order : ℝ)⌉₊ := (Nat.ceil_natCast order).symm
       _ ≤ ⌈(min ((2 * (order : ℝ))⁻¹)
-            (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
+            (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
   · rw [inv_inv, Nat.ceil_natCast]
 
 end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Filter Set
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 section WeightedPerturbation
 
@@ -451,14 +449,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [SigmaCompactSpace M] in
 theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (A B : ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (A' : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (p : M) (R : ℝ) {K : Set M} (hK : IsCompact K)
     {J L : Set ℝ}
     (hregular : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
       V ⊆ (extChartAt I y).target ∧
       (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
+        (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
       (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
         (fun z : ℝ × E => A z.1 ((extChartAt I y).symm z.2)
           (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2)))

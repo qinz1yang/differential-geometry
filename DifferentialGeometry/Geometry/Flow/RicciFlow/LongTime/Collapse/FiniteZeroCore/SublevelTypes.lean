@@ -23,17 +23,16 @@ noncomputable section
 open Set Filter Bundle Metric Function Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -46,7 +45,7 @@ theorem exists_compactNonnegativeType_of_diffeomorph
     [IsManifold I3 ∞ Nc] (Φ : Diffeomorph I3 I3 M Nc ∞) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (G : ContMDiffRiemannianMetric I3 n E3 (TangentSpace I3 : Nc → Type _))
     (hG : ∀ (x : Nc) (u₁ u₂ : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x u₁ u₂) :
-    ∃ P : ConnectedClosedOrientedManifold.{0} 3, IsCompactNonnegativeType P ∧
+    ∃ P : ConnectedClosedOrientedManifold.{0} 3, Collapse.IsCompactNonnegativeType P ∧
       ∃ Φ' : Diffeomorph I3 I3 M P.Carrier ∞, Φ'.preservesOrientation oM P.orientation := by
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_diffeomorph_map Φ oM
   have instConn_LPA02b : ConnectedSpace Nc := Φ.toHomeomorph.connectedSpace_iff.mp inferInstance
@@ -66,32 +65,32 @@ theorem selected_sublevel_types_withCarrier
       (g : ∀ i, SmoothRiemannianMetric I3 (X i))
       (_ : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
       (α : ℕ → ℝ), Tendsto α atTop atTop →
-      (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-        curvatureRadius (g i) p) →
+      (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+        CurvatureRadius.curvatureRadius (g i) p) →
     ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ → ℝ),
       (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
       (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
         ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+        ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
           curvatureDerivativeNorm (g i) k y ≤
-            A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+            A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ oX : ∀ i, ManifoldOrientation (𝓡 3) (X i) 3,
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (_ : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
         (_ : ∀ b, IsManifold I3 ∞ (N b)) (_ : ∀ b, MetricSpace (C b)) (o : ∀ b, C b),
-        ∃ Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
+        ∃ Z : Collapse.ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
           ∀ c (hc : c ∈ Z.centres), ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
-            CompactModelSublevel (oX i) (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
-            PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
-            CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
-            ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
-            KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} := by
+            Collapse.CompactModelSublevel (oX i) (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
+            Collapse.PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
+            Collapse.CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
+            Collapse.ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
+            Collapse.KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} := by
   have hLFR54 := ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    exists_uniform_zeroModelFamily_with_carrierMetric hβ hβone hβζ hζone
+    Collapse.exists_uniform_zeroModelFamily_with_carrierMetric hβ hβone hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder oX Λ w hΛ hw hwc
   obtain ⟨V₀, hTV, δ₀, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA
@@ -185,4 +184,4 @@ theorem selected_sublevel_types_withCarrier
       exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,
         hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore

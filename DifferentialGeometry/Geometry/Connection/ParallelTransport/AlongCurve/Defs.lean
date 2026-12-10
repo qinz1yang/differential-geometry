@@ -7,25 +7,23 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace AlongCurve
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable (E) in
 @[ext] structure SectionAlongCurve where
@@ -94,7 +92,6 @@ def HasParallelTransportChart (g : SmoothRiemannianMetric I M) (α : M) (γ : �
 
 section MetricCompatibilityAlongCurve
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M}
 
@@ -104,12 +101,12 @@ def chartSectionCoord (X : ℝ → E) (i : Fin (Module.finrank ℝ E)) : ℝ →
 def chartGramAlongCurve (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (V W : ℝ → E) (t : ℝ) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
       chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
 
 end MetricCompatibilityAlongCurve
 
-end AlongCurve
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve

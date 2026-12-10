@@ -44,23 +44,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartH2NonSmooth
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
 open DifferentialGeometry.Analysis.Sobolev.Chart hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -74,8 +70,8 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 omit [CompleteSpace E] in
 private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -88,13 +84,13 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
           eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := Module.finrank ℝ E) k h
-              ((eigenvectorTensorChartBilinearData (I := I) (M := M)
+              ((VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
                 g r s i α P₀).weakPartial j)) 2
             ((volume : Measure EuclN).restrict Ω'')
           ≤ ENNReal.ofReal (MBound j k)) := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   set K_α : Set EuclN := closure Ω'' with hK_α_def
   have hK_α_compact : IsCompact K_α := hΩ''_compact_closure
@@ -126,7 +122,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E) hK_η_compact hΩ_η_open hK_η_in_Ω_η
   obtain ⟨N, hN_pos, h_fderiv_eta⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.exists_grad_bound_of_compactSupport_smooth
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_grad_bound_of_compactSupport_smooth
       hη_smooth hη_support
   have hN_nn : 0 ≤ N := hN_pos.le
   have hη_one_on_K_η : ∀ x ∈ K_η, η x = 1 := fun x hx =>
@@ -140,7 +136,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
   have hη_in_Ω' : tsupport η ⊆ Ω' := by
     refine hη_tsupp_in_Ω_η.trans ?_
     rw [hΩ_η_def, hΩ'_def]
-    exact Laplacian.thickening_mono_of_lt (by linarith) K_α
+    exact Regularity.LaplacianDomain.Chart.thickening_mono_of_lt (by linarith) K_α
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh
@@ -183,8 +179,8 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
 omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -192,14 +188,14 @@ theorem eigenvector_chartComponent_memWkp
       chartTargetEuclid (I := I) (M := M) α) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-        (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+        (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
           (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
             (I := I) (M := M) g r s) i) α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω'' := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   have h_closureΩ''_in_chart :
       closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α := by
@@ -280,9 +276,9 @@ theorem eigenvector_chartComponent_memWkp
       h_ae.symm).mp (h_wp_j_memW1p_Ω'' j)
   exact h_uChart_memWkp_two_Ω''
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 end

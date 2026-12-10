@@ -29,7 +29,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N
 
 private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
-noncomputable def Diffeomorph.pullbackInner
+noncomputable def Geometry.Metric.Pullback.Diffeomorph.pullbackInner
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   let step1 : TangentSpace I x →L[ℝ] TangentSpace I (Φ x) →L[ℝ] ℝ :=
@@ -39,7 +39,7 @@ noncomputable def Diffeomorph.pullbackInner
   precompOp.comp step1
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInner_symm
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackInner_symm
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (x : M) (v w : TangentSpace I x) :
     Diffeomorph.pullbackInner g Φ x v w
@@ -49,7 +49,7 @@ theorem Diffeomorph.pullbackInner_symm
   exact g.symm (Φ x) _ _
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInner_pos
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackInner_pos
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
     0 < Diffeomorph.pullbackInner g Φ x v v := by
@@ -72,9 +72,9 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem pullbackInner_eval
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (x : M) (v w : TangentSpace I x) :
-    Diffeomorph.pullbackInner g Φ x v w
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackInner g Φ x v w
       = g.inner (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) := by
-  unfold Diffeomorph.pullbackInner
+  unfold DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackInner
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ N] in
@@ -86,7 +86,7 @@ private theorem mfderiv_eq_mfderivCLE_apply
   exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace I (Φ x) => f v) h
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInner_isVonNBounded
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackInner_isVonNBounded
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
     ∀ x : M, Bornology.IsVonNBounded ℝ
       {v : TangentSpace I x | Diffeomorph.pullbackInner g Φ x v v < 1} := by
@@ -135,7 +135,7 @@ private theorem mfderiv_apply_section_smooth_along_diffeo
   have h := h_tangentMap.comp hY
   exact h
 
-noncomputable def Diffeomorph.pullbackMetric
+noncomputable def Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SmoothRiemannianMetric I M where
@@ -199,14 +199,14 @@ noncomputable def Diffeomorph.pullbackMetric
         ⟨y, Diffeomorph.pullbackInner g Φ y (Y y) (W y)⟩).2
     rfl
 
-theorem Diffeomorph.pullbackMetric_inner
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) (v w : TangentSpace I x) :
     (Diffeomorph.pullbackMetric g Φ).inner x v w
       = g.inner (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) :=
   pullbackInner_eval g Φ x v w
 
-theorem Diffeomorph.pullbackMetric_refl
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Diffeomorph.pullbackMetric g (_root_.Diffeomorph.refl I M ∞) = g := by
@@ -215,7 +215,7 @@ theorem Diffeomorph.pullbackMetric_refl
   rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.coe_refl, mfderiv_id]
   rfl
 
-theorem Diffeomorph.pullbackMetric_trans
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
     [T2Space M] [T2Space N]
     (g : SmoothRiemannianMetric I P) (Φ : M ≃ₘ⟮I, I⟯ N) (Ψ : N ≃ₘ⟮I, I⟯ P) :
@@ -233,7 +233,7 @@ theorem Diffeomorph.pullbackMetric_trans
   rw [hcomp]
   rfl
 
-theorem Diffeomorph.pullbackMetric_pullbackMetric_symm
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_pullbackMetric_symm
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M) :
     Diffeomorph.pullbackMetric
@@ -241,7 +241,7 @@ theorem Diffeomorph.pullbackMetric_pullbackMetric_symm
   rw [Diffeomorph.pullbackMetric_trans, Φ.symm_trans_self,
     Diffeomorph.pullbackMetric_refl]
 
-theorem Diffeomorph.pullbackMetric_symm_eq
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_symm_eq
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (γ : M ≃ₘ⟮I, I⟯ M)
     (hγ : Diffeomorph.pullbackMetric g γ = g) :
@@ -253,7 +253,7 @@ theorem Diffeomorph.pullbackMetric_symm_eq
     exact γ.apply_symm_apply x
   rw [h, Diffeomorph.pullbackMetric_refl]
 
-theorem Diffeomorph.pullbackMetric_trans_eq_of_isometry
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans_eq_of_isometry
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (γ γ' : M ≃ₘ⟮I, I⟯ M)
     (hγ : Diffeomorph.pullbackMetric g γ = g)
@@ -261,7 +261,7 @@ theorem Diffeomorph.pullbackMetric_trans_eq_of_isometry
     Diffeomorph.pullbackMetric g (γ.trans γ') = g := by
   rw [← Diffeomorph.pullbackMetric_trans, hγ', hγ]
 
-theorem Diffeomorph.pullbackInner_contMDiff
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackInner_contMDiff
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞

@@ -15,7 +15,7 @@ open Bundle Filter Manifold MeasureTheory Set
 open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

@@ -12,7 +12,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 universe u uE uH
 
@@ -25,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_eventually_contains_compacts
+theorem exists_subsequence_restriction_of_eventually_contains_compacts
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} [PreconnectedSpace P.M]
     {f : ℕ → ℕ}
@@ -56,7 +56,7 @@ theorem PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_event
   let F : PointedRiemannianConvergenceMaps X P (f ∘ sigma) := {
     partialDiffeomorph := Psi
     source_exhausts := by
-      have hVex : ExhaustsByOpen V := by
+      have hVex : DifferentialGeometry.Topology.ExhaustsByOpen V := by
         refine ⟨fun i => (hV i).1, fun i => hVmono (Nat.le_succ i), ?_⟩
         intro K hK
         obtain ⟨n, hn⟩ := hVcover K hK
@@ -76,7 +76,7 @@ theorem PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_event
     rw [hPsi]
     exact (hV i).2.1
 
-theorem PointedRiemannianConvergenceMaps.exists_subsequence_of_eventually_contains_compacts
+theorem exists_subsequence_of_eventually_contains_compacts
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} [PreconnectedSpace P.M]
     {f : ℕ → ℕ}
@@ -93,4 +93,4 @@ theorem PointedRiemannianConvergenceMaps.exists_subsequence_of_eventually_contai
       Phi hbase hsource
   exact ⟨sigma, hsigma, F, hmap, hcompact, hconnected⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

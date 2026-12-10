@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -27,7 +27,7 @@ private theorem curvature_nullity_fixed_of_uhlenbeck_isometry
     [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
     [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
     [IsContMDiffRiemannianBundle I ∞ F V]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -106,7 +106,7 @@ variable
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 private theorem curvature_nullity_fixed_metric
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (h : ContMDiffRiemannianMetric I ∞ F V)
@@ -161,7 +161,7 @@ private theorem curvature_nullity_fixed_metric
     S hS hdim ht₀ hreg ι₀ hιnew h₀ hR q hrank
 
 theorem curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_constant_rank
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b s t : ℝ} (hs : s ∈ Ioo a b) (ht : t ∈ Ioo a b)
     (hreg : Ioo a b ⊆ D.regular)
@@ -190,7 +190,7 @@ theorem curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_constant_rank
 
 omit [I.Boundaryless] in
 private theorem tensor04StdAt_continuousAt_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (x : M) (a b v w : TangentSpace I x) :
     ContinuousAt (fun r => tensor04StandardAt (metricRm04At (S.metric r) x) a b v w) t := by
   have hc : ContinuousOn
@@ -202,7 +202,7 @@ private theorem tensor04StdAt_continuousAt_of_solution
     (Filter.mem_of_superset (D.regular_isOpen.mem_nhds ht) D.regular_subset)
 
 private theorem curvature_nullity_fixed_between_endpoints
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (hR : ∀ r ∈ Icc a b, ∀ x,
@@ -262,7 +262,7 @@ private theorem curvature_nullity_fixed_between_endpoints
   exact (hinner_end a ha).trans (hinner_end b hb).symm
 
 theorem curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_rank_one_on_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {J : Set ℝ} (hJ : J.OrdConnected) (hreg : J ⊆ D.regular)
     (hR : ∀ r ∈ J, ∀ x,

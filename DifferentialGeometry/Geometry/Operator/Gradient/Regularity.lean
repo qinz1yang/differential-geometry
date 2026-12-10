@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,8 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Coordinates
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,7 +31,7 @@ private theorem gradientFun_coeff_eq_sum
     (coordinateFrameAt_isLocalFrame (I := I) x₀).coeff k y
         (gradientFun (I := I) g f y) =
       ∑ l : CoordinateIdx (𝕜 := Real) E,
-        inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
             (extChartAt I x₀ y) *
           mvfderiv (I := I) f y (coordinateFrameAt (I := I) x₀ l y) := by
   classical
@@ -40,14 +39,14 @@ private theorem gradientFun_coeff_eq_sum
     (coordinateFrameAt_isLocalFrame (I := I) x₀).toBasisAt hy
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun a b =>
-      inverseMetricFlatModelInChartComponent (I := I) g x₀ a b
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ a b
         (extChartAt I x₀ y)
   have hbasis :
       basis = coordinateFrameAtBasis (I := I) x₀ hy := by
     rfl
   have hinv : MetricInverseInBasis (I := I) g y basis gInv := by
     simpa [basis, hbasis, gInv] using
-      gInvBasisAt (I := I) g x₀ (x := y) hy
+      MetricCompatibility.gInvBasisAt (I := I) g x₀ (x := y) hy
   rw [(coordinateFrameAt_isLocalFrame (I := I) x₀).coeff_apply_of_mem
     hy (fun z : M => gradientFun (I := I) g f z) k]
   change basis.coord k (gradientFun (I := I) g f y) = _
@@ -68,7 +67,7 @@ private theorem gradientFun_coeff_eq_sum
     _ = gInv k l * mvfderiv (I := I) f y (basis l) := by
           rw [hinner]
     _ =
-          inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
             (extChartAt I x₀ y) *
           mvfderiv (I := I) f y (coordinateFrameAt (I := I) x₀ l y) := by
           rw [hbasis_l]
@@ -86,7 +85,7 @@ theorem gradientFun_contMDiffAt
   intro k
   let rhs : M -> Real := fun y =>
     ∑ l : CoordinateIdx (𝕜 := Real) E,
-      inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y) *
         mvfderiv (I := I) f y (coordinateFrameAt (I := I) x₀ l y)
   have hrhs : ContMDiffAt I 𝓘(Real, Real) ∞ rhs x₀ := by
@@ -94,9 +93,9 @@ theorem gradientFun_contMDiffAt
     have hginv :
         ContMDiffAt I 𝓘(Real, Real) ∞
           (fun y : M =>
-            inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
               (extChartAt I x₀ y)) x₀ :=
-      gInvComp_contMDiffAt (I := I) g x₀ k l
+      MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ k l
     have hframe :
         ContMDiffAt I (I.prod 𝓘(Real, E)) ∞
           (fun y : M =>
@@ -136,7 +135,7 @@ theorem gradientFun_contMDiffAt_one
   intro k
   let rhs : M -> Real := fun y =>
     ∑ l : CoordinateIdx (𝕜 := Real) E,
-      inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y) *
         mvfderiv (I := I) f y (coordinateFrameAt (I := I) x₀ l y)
   have hrhs : ContMDiffAt I 𝓘(Real, Real) 1 rhs x₀ := by
@@ -144,9 +143,9 @@ theorem gradientFun_contMDiffAt_one
     have hginv :
         ContMDiffAt I 𝓘(Real, Real) 1
           (fun y : M =>
-            inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
               (extChartAt I x₀ y)) x₀ :=
-      (gInvComp_contMDiffAt (I := I) g x₀ k l).of_le (by simp)
+      (MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ k l).of_le (by simp)
     have hframe :
         ContMDiffAt I (I.prod 𝓘(Real, E)) 1
           (fun y : M =>
@@ -207,7 +206,7 @@ theorem laplacian_congr_of_eventuallyEq
     have hmf := Filter.EventuallyEq.mfderiv_eq
       (I := I) (I' := 𝓘(Real, Real)) hy
     have hvalue := hy.eq_of_nhds
-    unfold gradientFun metricSharp mvfderiv
+    unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp mvfderiv
     rw [hmf, hvalue]
     rfl
   have hgrad_f : MDiffAt

@@ -10,16 +10,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 public section
 section KappaWireConstsSource
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -29,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
     (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
@@ -84,7 +80,7 @@ theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedB
       cap m ≤
         (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) := by
   have hQ := hcert
-  let W : ∀ n, PreparedSpatialStepRetention (T.toChain.state n) (T.toChain.state (n + 1))
+  let W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (T.toChain.state n) (T.toChain.state (n + 1))
       (T.toChain.accuracy n) (1 / ((n : ℝ) + 2)) (T.request n).epsCut (T.request n).Dcut
       (T.request n).mcut := fun n => Classical.choice (T.extension n).retention
   have hraw := T.toChain.exists_surgery_with_retained_raw_caps (fun n => (T.inv n).distance)
@@ -177,7 +173,7 @@ theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedB
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-theorem gap2_of_consts {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory.{u}}
+theorem gap2_of_consts {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {H : ℕ → EventData.ObservedHistory.{u}}
     {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : CanonicalCurvatureHypotheses H)
     (hε : N.epsilon = Γ.epsilon) (hC1 : N.C1 = chainC1 Γ) (hC2 : N.C2 = chainC2 Γ)
     (hacc : N.params.modelAccuracy = pB.modelAccuracy)
@@ -187,7 +183,7 @@ theorem gap2_of_consts {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory
   exact h
 
 theorem exists_kappa_noncollapsing_native_data_of_certified_tower {pB : CutoffParameters}
-    {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
+    {Γ : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
     {εReserve : ℝ} (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
@@ -207,7 +203,7 @@ theorem exists_kappa_noncollapsing_native_data_of_certified_tower {pB : CutoffPa
       (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
         (r n)) →
       (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
           ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
       ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
@@ -262,9 +258,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -302,8 +296,8 @@ theorem hasSmallParabolicCurvature_of_rescale (t : Icc (0 : ℝ) K.toHistory.hor
     rwa [mul_assoc] at hctl
 
 theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
-    (h : KappaSeedWindowFwd nr A κ T K.toHistory) :
-    KappaSeedWindowFwd (fun w => nr (c * w) / Real.sqrt c) A κ (T / c)
+    (h : LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr A κ T K.toHistory) :
+    LongTime.PickedBallKappaSeed.KappaSeedWindowFwd (fun w => nr (c * w) / Real.sqrt c) A κ (T / c)
       (K.rescale c hc).toHistory := by
   have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   intro t' p' r' hT ht hsm hvol hnr aSeed' haT' hclock seedTrace' v' hav' hvt' hv' x' hx' ρ' hρ0
@@ -331,7 +325,7 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
     linarith
   have hsm0 := K.hasSmallParabolicCurvature_of_rescale hc t p hsm
   have hvol0 : ENNReal.ofReal (A⁻¹ * (r' * Real.sqrt c) ^ 3) ≤
-      ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p (r' * Real.sqrt c) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p (r' * Real.sqrt c) := by
     refine (le_ballVolume_castRescale_iff hc (v := t) (p := p) (κ := A⁻¹)
       (r := r' * Real.sqrt c)).mp ?_
     rw [mul_div_cancel_right₀ _ hs.ne']
@@ -399,9 +393,9 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
 
 end RetainedCoreHistory
 
-theorem KappaSeedWindowFwd.congr_nr {nr nr' : ℝ → ℝ} {A κ T : ℝ}
-    {H : ObservedHistory.{u}} (hnr : ∀ s : ℝ, 0 ≤ s → nr s = nr' s)
-    (h : KappaSeedWindowFwd nr A κ T H) : KappaSeedWindowFwd nr' A κ T H := by
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.PickedBallKappaSeed.KappaSeedWindowFwd.congr_nr {nr nr' : ℝ → ℝ} {A κ T : ℝ}
+    {H : EventData.ObservedHistory.{u}} (hnr : ∀ s : ℝ, 0 ≤ s → nr s = nr' s)
+    (h : LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr A κ T H) : LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr' A κ T H := by
   intro t p r hT ht hsm hvol hw
   refine h t p r hT ht hsm hvol (fun w hw1 hw2 => ?_)
   have hw0 : 0 ≤ w := by nlinarith [sq_nonneg r]
@@ -417,11 +411,11 @@ universe u
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 
-theorem fresh_rescale_adapter {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fresh_rescale_adapter {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ T : ℝ}
-    (hsup : ∀ n, KappaSeedWindowFwd nr A κ T (F.tower.history n).toHistory) :
+    (hsup : ∀ n, PickedBallKappaSeed.KappaSeedWindowFwd nr A κ T (F.tower.history n).toHistory) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-      KappaSeedWindowFwd (fun w => nr (c k * w) / Real.sqrt (c k)) A κ
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => nr (c k * w) / Real.sqrt (c k)) A κ
         (T / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory :=
   fun ind _ hc k => (F.tower.history (ind k)).kappaSeedWindowFwd_rescale (hc k) (hsup (ind k))
 
@@ -432,7 +426,7 @@ theorem params_eq_q {N q d : CutoffParameters}
   fun t ht => ⟨(hN t ht).1.trans (hq t ht).1.symm, (hN t ht).2.trans (hq t ht).2.symm⟩
 
 theorem freshSupply_q_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
     (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
@@ -444,7 +438,7 @@ theorem freshSupply_q_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirt
       epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P)
     {A : ℝ} (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, 0 < Tf ∧ ∀ n,
-      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      PickedBallKappaSeed.KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory := by
   obtain ⟨F', hF', N, rad, Df, εf, cap, mf, hconst, hdiagN, hrad, hnr1, hev, hdomK3, hdomE,
     hdomU⟩ := blockData_consts_of_certifiedTower T hcert
@@ -470,7 +464,7 @@ theorem freshSupply_q_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirt
   exact (hNq (4 * s / 3) (by positivity)).2
 
 theorem hsupA_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
     (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
@@ -482,7 +476,7 @@ theorem hsupA_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstan
       epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
     ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory := by
   intro Aseed hA
@@ -490,7 +484,7 @@ theorem hsupA_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstan
     hacc₀ (A := Aseed + 7) (by linarith)
   exact ⟨κ, hκ, Tf, fresh_rescale_adapter hsup⟩
 
-theorem model_constraints_and_accuracy_of_small_epsilon {P : OrientedThreeStage.{u}} {pB : CutoffParameters}
+theorem model_constraints_and_accuracy_of_small_epsilon {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {εP6 : ℝ}
     (hεP6 : εP6 ≤ min εProf.{u}
       (epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P))
@@ -500,12 +494,12 @@ theorem model_constraints_and_accuracy_of_small_epsilon {P : OrientedThreeStage.
       pB.modelAccuracy ≤ epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P := by
   have h1 := hacc.trans hεP6
   refine ⟨⟨h1.trans (min_le_left _ _), hord, ?_⟩, h1.trans (min_le_right _ _)⟩
-  have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   unfold capWindowRadius at hrad
   linarith
 
 theorem exists_kappaSeedWindowFwd_rescaled_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ} {εP6 : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ} {εP6 : ℝ}
     (hεP6 : εP6 ≤ min εProf.{u}
       (epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P))
     (hcollar : collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos)
@@ -519,7 +513,7 @@ theorem exists_kappaSeedWindowFwd_rescaled_of_certifiedTower {pB : CutoffParamet
     (hord : 2 ≤ pB.modelOrder) :
     ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory := by
   obtain ⟨hprof, hacc₀⟩ := model_constraints_and_accuracy_of_small_epsilon hεP6 hacc hrad hord

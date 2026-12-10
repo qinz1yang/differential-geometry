@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Classical in
 def dyadicCloudCenters (n : ℕ) : Finset ℝ :=
@@ -281,4 +281,4 @@ theorem dyadicCloud_unbounded_local_count (B : ℕ) :
   rw [heq, dyadicCloud_card]
   omega
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

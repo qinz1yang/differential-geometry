@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEst
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,7 +14,6 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,7 +23,7 @@ universe u
 namespace BackwardPointTrace
 
 theorem inv_max_scalar_sub_le_of_time_local_strict
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) y)
@@ -123,7 +122,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
       have hvdom : (v : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         have hd := H.activeStage_mem v
         rw [← hi] at hd
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
       have hstep := inv_max_scalar_sub_initialMetric_at_last_stage_le_on_time_window A hM i hf hl hvdom
         (fun j hfj hjl w hw hvw hRw => by
           have haw : (a : ℝ) ≤ w := (show (a : ℝ) ≤ v from hav).trans hvw
@@ -132,13 +131,13 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
           let wI : Icc (0 : ℝ) H.horizon := ⟨w, a.2.1.trans haw, hwt.trans t.2.2⟩
           have hactive : H.activeStage wI = j.castSucc :=
             (H.mem_stageDomain_iff wI j.castSucc).mp (by
-              simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+              simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
                 (show w ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨hw.1.le, hw.2⟩))
           have hb := hstageBound wI haw hwt j.castSucc hactive (hf.trans hfj)
             (j.castSucc_lt_succ.le.trans hjl) hw.1
             (hw.2.trans_le ((H.time_strictMono.monotone hjl).trans
               (H.activeStage_time_le t)))
-          simp only [ObservedHistory.stageMetric_castSucc_apply] at hb
+          simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hb
           exact hb hRw)
       have hab : (a : ℝ) ≤ H.time (H.activeStage t) :=
         (show (a : ℝ) ≤ v from hav).trans (hvdom.2.le.trans (H.time_strictMono.monotone hl))
@@ -149,7 +148,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
         abs_of_nonneg (sub_nonneg.mpr (H.activeStage_time_le t))] at htop
       simp only [H.stageMetric_initial] at htop
       rw [hvalue_eq _ _ hi.symm (H.activeStage_mono hav) (H.activeStage_mono hvt)
-        hf (i.castSucc_lt_succ.le.trans hl) v, ObservedHistory.stageMetric_castSucc_apply]
+        hf (i.castSucc_lt_succ.le.trans hl) v, EventData.ObservedHistory.stageMetric_castSucc_apply]
       have htri := abs_sub_le
         ((max M ((H.event i).incoming.flow.scalar v
           (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹)
@@ -170,7 +169,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
   exact hrec
 
 theorem scalar_gt_of_time_local_strict
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) y)
@@ -261,7 +260,7 @@ theorem hbound_of_prefixDt (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
         C * metricScalarAt (K.toHistory.stageMetric m v) (A.point m h1 h2) ^ 2 := by
     intro m hm h1 h2 htm hqm
     subst hm
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
     rcases hDB with hD | ⟨_, hD⟩
     · exact hD _ v ⟨htm, hv2⟩ hqm
     · exact hD _ v ⟨htm, hvσ⟩ hqm
@@ -301,7 +300,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -390,7 +389,7 @@ theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
             (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.exists_hnc_of_records.{u}
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -408,7 +407,7 @@ theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
   filter_upwards [hL.eventually_ge_atTop (max (max (4 * localPropagationRadius C2')
     (2 * (Rad + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2)) 1), hwin 1 one_pos,
     hT₀ (max B 1), hsepρ (max B 1) (by positivity),
-    hnat.eventually_gt_atTop (StandardCap.transitionEnd + 10), hnat.eventually_ge_atTop 9,
+    hnat.eventually_gt_atTop (DifferentialGeometry.Geometry.Neck.transitionEnd + 10), hnat.eventually_ge_atTop 9,
     hnat.eventually_ge_atTop (6 / r ^ 2 + 1),
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually
       (ge_mem_nhds (lt_min hε₀ (by norm_num : (0 : ℝ) < 1 / 2)))]
@@ -516,7 +515,7 @@ theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
       have hT₀v : T₀ n ≤ (v' : ℝ) := hT₀n.trans (show (σ n : ℝ) - max B 1 / R n ≤ v by
         rw [hσ n]; exact hBR)
       have hacc1 : (p n).modelAccuracy ≤ min ε₀ (1 / 2) := (hacc n).trans hacn
-      have hDm' : StandardCap.transitionEnd + 10 < (p n).modelRadius := by
+      have hDm' : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius := by
         linarith only [hrad n, hTEn]
       have hncK := hnc0 (H := (K n).toHistory) (q := p n) (T₀ := T₀ n) (recordsK n)
         (hacc1.trans (min_le_left _ _)) (le_trans (by omega) (hord n)) (hcanK n)
@@ -548,17 +547,17 @@ theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
         linarith only [this, hRa n]
       have hz' := hz
       rw [← hRn n] at hz'
-      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (Qb := Qb) (R := R n)
+      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := LongTime.cstar_numerics (Qb := Qb) (R := R n)
         (Rad := Rad) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith only [hL4])
         (by linarith only [hL5])
       have hTeq : T / R n = 1 / (2 * max (Ctime' : ℝ) 1) / Qb / R n := by rw [hTdef]
       rw [← hTeq] at hnum
-      have hstay := stay_cstar_prefix_sepRho hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
+      have hstay := EventData.ObservedHistory.stay_cstar_prefix_sepRho hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
         (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (yG n)
         (hyG n) (L n) hR0 (hgood n) i first hf z hz' Btr v' hv.1 hv.2 hav hvs hLv hRa' hQbdef hTdef
         hguard hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans hav') (hOldX n) (recordsK n) hT₀v
         (hcanK n) (hacc1.trans (min_le_right _ _)) hDm' hncK hscaleK hL0 (hdσ n) hnum
-      exact ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n)
+      exact EventData.ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n)
         (has n) (seedTrace n) (y n) (R n) (L n) (hgood n) i
         (Btr.point i.castSucc hf (Fin.le_last _)) v' hav hvs hv.1 hv.2 hLv hstay hq
 

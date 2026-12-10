@@ -33,22 +33,22 @@ noncomputable section
 open Set Filter
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {X : Type*} [MetricSpace X]
 
 theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc : Isometry c)
     {σ : ℝ → X} {a : ℝ} {D : Set ℝ}
     (hσ : ∀ s : ℝ≥0, ConvexOn ℝ D (fun t => a * t ^ 2 - dist (c s) (σ t) ^ 2)) :
-    ConvexOn ℝ D (fun t => busemann c (σ t)) := by
+    ConvexOn ℝ D (fun t => Busemann.Ray.busemann c (σ t)) := by
   let F : ℝ≥0 → ℝ → ℝ := fun s t =>
     (1 / 2 * (s : ℝ)⁻¹) * (a * t ^ 2 - dist (c s) (σ t) ^ 2 + (s : ℝ) ^ 2)
   have hF (s : ℝ≥0) : ConvexOn ℝ D (F s) :=
     ((hσ s).add_const ((s : ℝ) ^ 2)).smul (by positivity)
-  have hlim (t : ℝ) : Tendsto (fun s => F s t) atTop (𝓝 (busemann c (σ t))) := by
-    have hB := tendsto_busemannApprox hc (σ t)
+  have hlim (t : ℝ) : Tendsto (fun s => F s t) atTop (𝓝 (Busemann.Ray.busemann c (σ t))) := by
+    have hB := Busemann.Ray.tendsto_busemannApprox hc (σ t)
     have hinv : Tendsto (fun s : ℝ≥0 => (s : ℝ)⁻¹) atTop (𝓝 0) :=
       tendsto_inv_atTop_zero.comp (NNReal.tendsto_coe_atTop.2 tendsto_id)
     have hcorr := ((tendsto_const_nhds :
@@ -59,7 +59,7 @@ theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc
     apply h.congr'
     filter_upwards [eventually_gt_atTop (0 : ℝ≥0)] with s hs
     have hs' : (s : ℝ) ≠ 0 := ne_of_gt hs
-    dsimp only [F, busemannApprox]
+    dsimp only [F, Busemann.Ray.busemannApprox]
     rw [dist_comm (c s) (σ t)]
     field_simp
     ring
@@ -72,12 +72,12 @@ theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc
 theorem convexOn_busemann_comp_of_convexOn_sq_sub_sq
     {c : ℝ≥0 → X} (hc : Isometry c) {σ : ℝ → X}
     (hσ : ∀ s : ℝ≥0, ConvexOn ℝ univ (fun t => t ^ 2 - dist (c s) (σ t) ^ 2)) :
-    ConvexOn ℝ univ (fun t => busemann c (σ t)) :=
+    ConvexOn ℝ univ (fun t => Busemann.Ray.busemann c (σ t)) :=
   convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := 1)
     (fun s => (hσ s).congr fun t _ => by rw [one_mul])
 
 theorem convexOn_rayExhaustion_comp (o : X) {σ : ℝ → X} {D : Set ℝ} (hD : Convex ℝ D)
-    (h : ∀ c : ℝ≥0 → X, Isometry c → c 0 = o → ConvexOn ℝ D (fun t => busemann c (σ t))) :
+    (h : ∀ c : ℝ≥0 → X, Isometry c → c 0 = o → ConvexOn ℝ D (fun t => Busemann.Ray.busemann c (σ t))) :
     ConvexOn ℝ D (fun t => rayExhaustion o (σ t)) := by
   refine ⟨hD, fun x hx y hy a b ha hb hab => ?_⟩
   have hR : 0 ≤ a • rayExhaustion o (σ x) + b • rayExhaustion o (σ y) :=
@@ -88,7 +88,7 @@ theorem convexOn_rayExhaustion_comp (o : X) {σ : ℝ → X} {D : Set ℝ} (hD :
     (add_le_add (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) ha)
       (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) hb))
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 
@@ -101,10 +101,10 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (busemann rayExhaustion busemann_ray
-  busemann_le_rayExhaustion lipschitzWith_rayExhaustion rayExhaustion_self)
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray (busemann busemann_ray)
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion busemann_le_rayExhaustion lipschitzWith_rayExhaustion rayExhaustion_self)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -113,8 +113,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -126,7 +126,7 @@ theorem convexOn_busemann_geodesicFlow
     {c : ℝ≥0 → M} (hc : Isometry c) (p : TangentBundle I M) :
     ConvexOn ℝ univ (fun t => busemann c (g.geodesicFlow p t).proj) :=
   convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := g.inner p.proj p.snd p.snd)
-    fun s => FiniteComparison.convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite g hr hnorm
+    fun s => FiniteMetric.convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite g hr hnorm
       hsec p (c s)
 
 theorem convexOn_rayExhaustion_geodesicFlow
@@ -198,7 +198,7 @@ theorem isCompact_rayExhaustion_sublevel
       refine hconv _ (dist o (x n)) dist_nonneg hoC ?_ s hs
       rw [← hflow, hend n]
       exact hx n
-    have hS := DifferentialGeometry.Geometry.Collapse.isCompact_finite_unitSphere g o
+    have hS := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.isCompact_finite_unitSphere g o
     obtain ⟨u₀, -, φ, hφ, hlim⟩ := hS.tendsto_subseq (x := u) (fun n => hu n)
     have hcontE : Continuous (fun v : E => g.expMap (⟨o, v⟩ : TangentBundle I M)) := by
       have h := (Bundle.ContMDiffRiemannianMetric.contMDiffOn_expMap_fiber g hr1 o).continuousOn
@@ -257,7 +257,7 @@ theorem isCompact_isTotallyConvexFinite_rayExhaustion_sublevel
   ⟨isCompact_rayExhaustion_sublevel g hr hnorm hsec o t,
     isTotallyConvexFinite_rayExhaustion_sublevel g hr hnorm hsec o t⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section ShaveRayExhaustion
 
@@ -268,9 +268,9 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion)
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -278,8 +278,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -316,7 +316,7 @@ theorem shave_rayExhaustion_sublevel_dim_two [ConnectedSpace M] [NoncompactSpace
   exact ⟨hB, isCompact_isTotallyConvexFinite_argmax_infDist_frontier g hr hnorm hsec hdim hCc hne
     hconv hB⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 

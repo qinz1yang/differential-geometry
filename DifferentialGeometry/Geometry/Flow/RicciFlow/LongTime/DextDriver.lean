@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,18 +13,19 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
 
-theorem curvatureOperatorLowerBoundAt_stage_of_pinched (K : RetainedCoreHistory.{u})
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem curvatureOperatorLowerBoundAt_stage_of_pinched (K : Surgery.Topology.RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
@@ -60,17 +60,17 @@ theorem curvatureOperatorLowerBoundAt_stage_of_pinched (K : RetainedCoreHistory.
 
 theorem hκR_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
-    (hW : ∀ n, KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
+    (hW : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (r ρV : ℕ → ℝ)
     (hTf : ∀ᶠ n in atTop, Tf n ≤ (Tn n : ℝ))
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hvol : ∀ n, ENNReal.ofReal (Aw⁻¹ * r n ^ 3) ≤
-      ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hρV : ∀ n, ρV n ≤ r n / 200)
     (hnr : ∀ n w, (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r n) :
@@ -94,7 +94,7 @@ theorem hκR_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {A�
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b) := by
   filter_upwards [hTf] with n hn
@@ -124,17 +124,17 @@ theorem hκR_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {A�
 
 theorem hκRF_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
-    (hW : ∀ n, KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
+    (hW : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (r ρV : ℕ → ℝ)
     (hTf : ∀ᶠ n in atTop, Tf n ≤ (Tn n : ℝ))
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hvol : ∀ n, ENNReal.ofReal (Aw⁻¹ * r n ^ 3) ≤
-      ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hρV : ∀ n, ρV n ≤ r n / 200)
     (hnr : ∀ n w, (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r n) :
@@ -158,7 +158,7 @@ theorem hκRF_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {A
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b) := by
   filter_upwards [hTf] with n hn
@@ -194,20 +194,20 @@ theorem hseed_of_tracedKappa_smallT {Hs : ℕ → ObservedHistory.{u}}
         ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (1 / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
           (Hs n).isParabolicallyRmControlledBall v
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'')
     {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hctrl : ∀ᶠ n in atTop,
       (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r₀ / Real.sqrt (R n))) :
     ∀ᶠ n in atTop,
       ENNReal.ofReal (κ * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((Hs n).stageAt (ts n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hs n).stageAt (ts n)).Carrier
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
@@ -222,7 +222,7 @@ theorem hseed_of_tracedKappa_smallT {Hs : ℕ → ObservedHistory.{u}}
   have h0 : (ts n : ℝ) - T / R n ≤ ts n := sub_le_self _ (div_pos hT (hR n)).le
   have hρ' : r₀ / Real.sqrt (R n) ≤ ρnc n := (div_le_iff₀ hsR).mpr hρ
   exact hn (ys n) hy (ts n) le_rfl h0
-    (BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
+    (Surgery.Topology.BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
     (r₀ / Real.sqrt (R n)) (div_pos hr₀ hsR) hρ' hc
 
 theorem controlled_of_traced (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
@@ -244,6 +244,6 @@ theorem controlled_of_traced (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.hori
   · rw [hsq, inv_div, le_div_iff₀ (by positivity)]
     nlinarith
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

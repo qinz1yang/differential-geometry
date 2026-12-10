@@ -10,9 +10,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 
@@ -20,7 +20,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-namespace FlowSequence
+
 
 def terminalCurvatureRescale (X : FlowSequence.{u})
     (x : ∀ i, (X.term i).M)
@@ -49,6 +49,6 @@ def terminalCurvatureRescale (X : FlowSequence.{u})
   simp only [terminalCurvatureRescale, parabolicSolution, parabolicTime, zero_add]
   rfl
 
-end FlowSequence
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+end DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence

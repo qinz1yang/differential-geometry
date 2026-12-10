@@ -10,20 +10,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Schauder
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {β : M}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {β : M}
 
 theorem exists_pos_le_curveShorteningChartDiffusionCoefficient
-    (hg : MetricFamilySmoothOn D g) (β : M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M)
     {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsCompact S)
     {j : X → (ℝ × E × E)} (hj : ContinuousOn j S)
     (hjD : MapsTo j S (curveShorteningChartFirstJetDomain D g β)) :
@@ -37,7 +36,7 @@ theorem exists_pos_le_curveShorteningChartDiffusionCoefficient
   exact ⟨_, (by simpa only [curveShorteningChartDiffusionCoefficient] using inv_pos.mpr (hjD hx).2.2), hmin⟩
 
 theorem exists_holderOnWith_curveShorteningChart_coefficients
-    (hg : MetricFamilySmoothOn D g) (β : M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M)
     {X : Type*} [PseudoMetricSpace X] {S : Set X} (hS : IsCompact S)
     {K α : ℝ≥0} {j : X → (ℝ × E × E)}
     (hj : HolderOnWith K α j S) (hα : 0 < α)
@@ -57,4 +56,4 @@ theorem exists_holderOnWith_curveShorteningChart_coefficients
     hS (hj.continuousOn hα) hjD
   exact ⟨a, A, B, ha, hapos, hA, hB⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

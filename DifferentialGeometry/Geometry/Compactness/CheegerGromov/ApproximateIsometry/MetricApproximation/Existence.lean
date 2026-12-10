@@ -10,10 +10,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 
-open Bundle
+
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -38,9 +38,9 @@ def MapMetricApproximationOn.ofBounds
     (hpb : SmoothPullbackMetricTensor (I := I) F h)
     (heps : 0 < eps) (heps1 : eps < 1)
     (hsmooth : ContMDiffOn I I (∞ : WithTop ℕ∞) F K)
-    (hc0 : ∀ x ∈ K, metricTensorErrorNorm (I := I) hpb.tensor g x ≤ eps)
+    (hc0 : ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpb.tensor g x ≤ eps)
     (hcov : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I) a hpb.tensor g g x ≤ eps) :
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a hpb.tensor g g x ≤ eps) :
     MapMetricApproximationOn (I := I) K eps p F g h where
   eps_pos := heps
   eps_lt_one := heps1
@@ -57,7 +57,7 @@ def MapMetricApproximationOn.ofZeroOrderBounds
     (hpb : SmoothPullbackMetricTensor (I := I) F h)
     (heps : 0 < eps) (heps1 : eps < 1)
     (hsmooth : ContMDiffOn I I (∞ : WithTop ℕ∞) F K)
-    (hc0 : ∀ x ∈ K, metricTensorErrorNorm (I := I) hpb.tensor g x ≤ eps) :
+    (hc0 : ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpb.tensor g x ≤ eps) :
     MapMetricApproximationOn (I := I) K eps 0 F g h :=
   MapMetricApproximationOn.ofBounds K eps 0 F g h hpb heps heps1 hsmooth hc0
     (by intro a ha ha0 x hx; omega)
@@ -71,15 +71,15 @@ def PartialDiffeomorphMetricApproximation.ofBounds
     (heps : 0 < eps) (heps1 : eps < 1)
     (hpbF : SmoothPullbackMetricTensor (I := I) (Φ : M' → N') h)
     (hsmoothF : ContMDiffOn I I (∞ : WithTop ℕ∞) (Φ : M' → N') K)
-    (hc0F : ∀ x ∈ K, metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ eps)
+    (hc0F : ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ eps)
     (hcovF : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I) a hpbF.tensor g g x ≤ eps)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a hpbF.tensor g g x ≤ eps)
     (hpbR : SmoothPullbackMetricTensor (I := I) (Φ.symm : N' → M') g)
     (hsmoothR : ContMDiffOn I I (∞ : WithTop ℕ∞) (Φ.symm : N' → M') ((Φ : M' → N') '' K))
     (hc0R : ∀ y ∈ (Φ : M' → N') '' K,
-      metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ eps)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ eps)
     (hcovR : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ y ∈ (Φ : M' → N') '' K,
-      tensor02CovDerivNormWith (I := I) a hpbR.tensor h h y ≤ eps) :
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a hpbR.tensor h h y ≤ eps) :
     PartialDiffeomorphMetricApproximation (I := I) K eps p Φ g h where
   source_sub := hsub
   forward := MapMetricApproximationOn.ofBounds K eps p (Φ : M' → N') g h hpbF heps heps1
@@ -96,11 +96,11 @@ def PartialDiffeomorphMetricApproximation.ofZeroOrderBounds
     (heps : 0 < eps) (heps1 : eps < 1)
     (hpbF : SmoothPullbackMetricTensor (I := I) (Φ : M' → N') h)
     (hsmoothF : ContMDiffOn I I (∞ : WithTop ℕ∞) (Φ : M' → N') K)
-    (hc0F : ∀ x ∈ K, metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ eps)
+    (hc0F : ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ eps)
     (hpbR : SmoothPullbackMetricTensor (I := I) (Φ.symm : N' → M') g)
     (hsmoothR : ContMDiffOn I I (∞ : WithTop ℕ∞) (Φ.symm : N' → M') ((Φ : M' → N') '' K))
     (hc0R : ∀ y ∈ (Φ : M' → N') '' K,
-      metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ eps) :
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ eps) :
     PartialDiffeomorphMetricApproximation (I := I) K eps 0 Φ g h where
   source_sub := hsub
   forward := MapMetricApproximationOn.ofZeroOrderBounds K eps (Φ : M' → N') g h
@@ -137,16 +137,16 @@ theorem exists_partial_diffeomorph_metric_approximation_of_bounds
     (hpbF : SmoothPullbackMetricTensor (I := I) F h)
     (hsmoothF : ContMDiffOn I I (∞ : WithTop ℕ∞) F (Metric.closedBall Ok r))
     (hc0F : ∀ x ∈ Metric.closedBall Ok r,
-      metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ ε)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ ε)
     (hcovF : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ x ∈ Metric.closedBall Ok r,
-      tensor02CovDerivNormWith (I := I) a hpbF.tensor g g x ≤ ε)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a hpbF.tensor g g x ≤ ε)
     (hpbR : SmoothPullbackMetricTensor (I := I) (Function.invFunOn F U) g)
     (hsmoothR : ContMDiffOn I I (∞ : WithTop ℕ∞) (Function.invFunOn F U)
       (F '' Metric.closedBall Ok r))
     (hc0R : ∀ y ∈ F '' Metric.closedBall Ok r,
-      metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ ε)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ ε)
     (hcovR : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ y ∈ F '' Metric.closedBall Ok r,
-      tensor02CovDerivNormWith (I := I) a hpbR.tensor h h y ≤ ε) :
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a hpbR.tensor h h y ≤ ε) :
     ∃ Phi : PartialDiffeomorph I I M'' N'' (∞ : WithTop ℕ∞),
       Metric.closedBall Ok r ⊆ Phi.source ∧
       Phi Ok = Oℓ ∧
@@ -155,7 +155,7 @@ theorem exists_partial_diffeomorph_metric_approximation_of_bounds
     change IsManifold I ∞ N''
     exact nManifold
   exact
-    exists_partial_diffeomorph_metric_approximation g h Ok Oℓ r ε p U hU hOkU hKU F hloc
+    PairwiseApproximation.exists_partial_diffeomorph_metric_approximation g h Ok Oℓ r ε p U hU hOkU hKU F hloc
       hinj hbase
       (MapMetricApproximationOn.ofBounds (Metric.closedBall Ok r) ε p F g h hpbF heps heps1
         hsmoothF hc0F hcovF)
@@ -179,12 +179,12 @@ theorem exists_partial_diffeomorph_metric_approximation_of_zero_order_bounds
     (hpbF : SmoothPullbackMetricTensor (I := I) F h)
     (hsmoothF : ContMDiffOn I I (∞ : WithTop ℕ∞) F (Metric.closedBall Ok r))
     (hc0F : ∀ x ∈ Metric.closedBall Ok r,
-      metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ ε)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbF.tensor g x ≤ ε)
     (hpbR : SmoothPullbackMetricTensor (I := I) (Function.invFunOn F U) g)
     (hsmoothR : ContMDiffOn I I (∞ : WithTop ℕ∞) (Function.invFunOn F U)
       (F '' Metric.closedBall Ok r))
     (hc0R : ∀ y ∈ F '' Metric.closedBall Ok r,
-      metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ ε) :
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpbR.tensor h y ≤ ε) :
     ∃ Phi : PartialDiffeomorph I I M'' N'' (∞ : WithTop ℕ∞),
       Metric.closedBall Ok r ⊆ Phi.source ∧
       Phi Ok = Oℓ ∧
@@ -195,5 +195,5 @@ theorem exists_partial_diffeomorph_metric_approximation_of_zero_order_bounds
 
 end
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

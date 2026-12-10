@@ -182,7 +182,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     rw [hrw]
     exact hGnbhd
   have hmer : ∀ s : SimplexIndex 𝒦 3,
-      CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
         (faceTorus (fun w => G w '' src (Label.vertexBall w)) s) := by
     intro s
     obtain ⟨S₁, Te, Φ, -, -, hΦ, hS₁, hTe, h₁T, hT₂, hshell, hspine, hJe⟩ := hcert s

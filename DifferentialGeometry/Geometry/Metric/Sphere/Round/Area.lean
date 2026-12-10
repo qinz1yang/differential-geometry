@@ -37,8 +37,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Metric Set Module MeasureTheory
-open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
-  modelHaar riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric (paramDensity paramGramMatrix paramGramMatrix_apply)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (modelHaar)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
 open scoped EuclideanSpace
 
@@ -192,7 +193,7 @@ noncomputable def graphBasisIndex : Fin (Module.finrank ℝ E2) ≃ Fin 2 :=
 
 theorem chartModelBasisTwo_apply_index (i : Fin 2) :
     chartModelBasisTwo i =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2) (graphBasisIndex.symm i) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2) (graphBasisIndex.symm i) := by
   rw [chartModelBasisTwo, graphBasisIndex, Basis.reindex_apply]
 
 theorem paramGramMatrix_roundMetric_sphereGraphParametrization (hv : ‖v‖ = 1)
@@ -238,8 +239,8 @@ theorem paramDensity_roundMetric_sphereGraphParametrization (hv : ‖v‖ = 1)
 private theorem sphereGraphGram_eq_reindex_chartModelBasis :
     sphereGraphGram = Matrix.reindex graphBasisIndex graphBasisIndex
       (Matrix.of fun i j =>
-        ⟪(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 i : E2),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 j : E2)⟫) := by
+        ⟪(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 i : E2),
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 j : E2)⟫) := by
   ext i j
   rw [Matrix.reindex_apply, Matrix.submatrix_apply, sphereGraphGram, Matrix.of_apply,
     Matrix.of_apply, chartModelBasisTwo_apply_index, chartModelBasisTwo_apply_index]
@@ -248,12 +249,12 @@ private theorem volume_eq_smul_modelHaar :
     (volume : Measure E2) =
       ENNReal.ofReal (Real.sqrt sphereGraphGram.det) • modelHaar (E := E2) := by
   have hdet : (Matrix.det (Matrix.of fun i j =>
-      ⟪(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 i : E2),
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 j : E2)⟫)) =
+      ⟪(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 i : E2),
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 j : E2)⟫)) =
       sphereGraphGram.det := by
     rw [sphereGraphGram_eq_reindex_chartModelBasis, Matrix.det_reindex_self]
-  have h := DifferentialGeometry.Integral.Measure.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2)
+  have h := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2)
   rw [← h, modelHaar, withDensity_const, hdet]
 
 theorem riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
@@ -262,7 +263,7 @@ theorem riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq 
         (roundMetric (E := E3) (n := 2)) (sphereGraphParametrization hv R '' ball (0 : E2) 1) =
       ∫⁻ y in ball (0 : E2) 1, ENNReal.ofReal (Real.sqrt ((1 - ‖y‖ ^ 2)⁻¹))
         ∂(volume : Measure E2) := by
-  rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_eq
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq
     (I := 𝓡 2) (M := sphere (0 : E3) 1)
     (roundMetric (E := E3) (n := 2)) isOpen_ball measurableSet_ball (Subset.rfl)
     (contMDiffOn_sphereGraphParametrization hv R) (sphereGraphParametrization_injOn hv R)]

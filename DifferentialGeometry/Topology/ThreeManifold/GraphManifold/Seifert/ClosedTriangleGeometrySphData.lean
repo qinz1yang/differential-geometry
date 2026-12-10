@@ -42,6 +42,8 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
+open DifferentialGeometry.Topology.Algebra.Group
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -52,9 +54,9 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
 
@@ -62,11 +64,11 @@ theorem closedConnectionModel_of_sph (hχ : 0 < d.orbChi) :
     d.closedConnectionModel = .spherical := by
   simp [closedConnectionModel, hχ]
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 theorem one_lt_sum_inv_holeOrder_of_sph (hχ : 0 < d.orbChi) :
@@ -92,13 +94,13 @@ def closedSphShape (hχ : 0 < d.orbChi) : CompactShape where
 theorem closedSphShape_curv (hχ : 0 < d.orbChi) :
     (C.closedSphShape hc h3 hχ).curv = .spherical := rfl
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-namespace ClosedTriangle
 
-namespace Sph
 
-variable (d : SeifertData)
+
+
+variable (d : Seifert.Data.SeifertData)
 
 def sphStep : ℝ := Real.pi * (d.orbChi : ℝ) / (d.euler : ℝ)
 
@@ -118,7 +120,7 @@ theorem sphStep_ne_zero (hc : d.ports = 0) (h3 : d.cones.length = 3) (hχ : 0 < 
   rw [sphStep]
   exact div_ne_zero (mul_ne_zero Real.pi_pos.ne' hχ'.ne') (euler_ne_zero_of_sph hc h3 hχ)
 
-theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockCharts W d)
+theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : BlockCharts.SeifertBlockCharts W d)
     (hc : d.ports = 0) (h3 : d.cones.length = 3) (hχ : 0 < d.orbChi) :
     ∃ n : ℤ, n ≠ 0 ∧ 2 * Real.pi = n * sphStep d := by
   set a : ℕ := C.holeOrder hc h3 0
@@ -205,8 +207,8 @@ theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockC
     push_cast
     linear_combination Real.pi * hkey'
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

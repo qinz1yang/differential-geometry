@@ -5,22 +5,20 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdent
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg
-  riemannianFiberNormSq_zero tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Integration.L2.Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -38,7 +36,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    tensorL2Norm (I := I) (M := M) g 0 s S.toFun ^ 2 =
+    Pairing.tensorL2Norm (I := I) (M := M) g 0 s S.toFun ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hfun : S.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
@@ -80,13 +78,13 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_three
     SmoothCcTensor.norm_def (I := I) (M := M) B,
     SmoothCcTensor.norm_def (I := I) (M := M) D,
     SmoothCcTensor.norm_def (I := I) (M := M) Curv]
-  set nA : ℝ := tensorL2Norm (I := I) (M := M) g 0 a A.toFun with hnA_def
-  set nB : ℝ := tensorL2Norm (I := I) (M := M) g 0 b B.toFun with hnB_def
-  set nD : ℝ := tensorL2Norm (I := I) (M := M) g 0 d D.toFun with hnD_def
-  set nCurv : ℝ := tensorL2Norm (I := I) (M := M) g 0 c Curv.toFun with hnCurv_def
-  have hnA_nn : 0 ≤ nA := tensorL2Norm_nonneg (I := I) (M := M) g 0 a _
-  have hnB_nn : 0 ≤ nB := tensorL2Norm_nonneg (I := I) (M := M) g 0 b _
-  have hnD_nn : 0 ≤ nD := tensorL2Norm_nonneg (I := I) (M := M) g 0 d _
+  set nA : ℝ := Pairing.tensorL2Norm (I := I) (M := M) g 0 a A.toFun with hnA_def
+  set nB : ℝ := Pairing.tensorL2Norm (I := I) (M := M) g 0 b B.toFun with hnB_def
+  set nD : ℝ := Pairing.tensorL2Norm (I := I) (M := M) g 0 d D.toFun with hnD_def
+  set nCurv : ℝ := Pairing.tensorL2Norm (I := I) (M := M) g 0 c Curv.toFun with hnCurv_def
+  have hnA_nn : 0 ≤ nA := Pairing.tensorL2Norm_nonneg (I := I) (M := M) g 0 a _
+  have hnB_nn : 0 ≤ nB := Pairing.tensorL2Norm_nonneg (I := I) (M := M) g 0 b _
+  have hnD_nn : 0 ≤ nD := Pairing.tensorL2Norm_nonneg (I := I) (M := M) g 0 d _
   have hbridgeA : nA ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 a x (A.toSection x) ∂μ := by
     rw [hnA_def, hμ_def]
@@ -213,13 +211,13 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum
   classical
   set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
   rw [SmoothCcTensor.norm_def (I := I) (M := M) Curv]
-  conv_rhs => rw [show (fun i => ‖T i‖) = fun i => tensorL2Norm (I := I) (M := M) g 0 (v i)
+  conv_rhs => rw [show (fun i => ‖T i‖) = fun i => Pairing.tensorL2Norm (I := I) (M := M) g 0 (v i)
     (T i).toFun from by
     funext i; exact SmoothCcTensor.norm_def (I := I) (M := M) (T i)]
-  set nCurv : ℝ := tensorL2Norm (I := I) (M := M) g 0 c Curv.toFun with hnCurv_def
-  set fi : ℕ → ℝ := fun i => tensorL2Norm (I := I) (M := M) g 0 (v i) (T i).toFun with hfi_def
-  have hfi_nn : ∀ i, 0 ≤ fi i := fun i => tensorL2Norm_nonneg (I := I) (M := M) g 0 (v i) _
-  have hnCurv_nn : 0 ≤ nCurv := tensorL2Norm_nonneg (I := I) (M := M) g 0 c _
+  set nCurv : ℝ := Pairing.tensorL2Norm (I := I) (M := M) g 0 c Curv.toFun with hnCurv_def
+  set fi : ℕ → ℝ := fun i => Pairing.tensorL2Norm (I := I) (M := M) g 0 (v i) (T i).toFun with hfi_def
+  have hfi_nn : ∀ i, 0 ≤ fi i := fun i => Pairing.tensorL2Norm_nonneg (I := I) (M := M) g 0 (v i) _
+  have hnCurv_nn : 0 ≤ nCurv := Pairing.tensorL2Norm_nonneg (I := I) (M := M) g 0 c _
   set gi : ℕ → M → ℝ := fun i x =>
     riemannianFiberNormSq (I := I) (M := M) g 0 (v i) x ((T i).toSection x) with hgi_def
   have hint_i : ∀ i, MeasureTheory.Integrable (gi i) μ := by
@@ -285,8 +283,8 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum
       _ = (C * S) ^ 2 := by ring
   nlinarith [hfinal_sq, hnCurv_nn, hy_nn, sq_nonneg (nCurv - C * S)]
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.Tensor
 
 end

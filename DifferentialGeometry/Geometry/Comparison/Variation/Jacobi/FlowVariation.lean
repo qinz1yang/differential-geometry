@@ -10,10 +10,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -58,7 +58,7 @@ theorem isJacobiAt_geodesicFlowVariation (g : SmoothRiemannianMetric I N)
     have hdom : (σ (φ s), t₀) ∈ g.geodesicFlowDomain := by
       have hd : (σ (φ s), ψ t₀) ∈ g.geodesicFlowDomain := hrange ⟨(s, t₀), rfl⟩
       rwa [hψtime] at hd
-    have hnative : HasGeodesicEquationAt g
+    have hnative : Geodesic.Equation.HasGeodesicEquationAt g
         (fun t => (g.geodesicFlow (σ (φ s)) t).proj) t₀ := by
       let z := σ (φ s)
       have hi := Bundle.ContMDiffRiemannianMetric.isGeodesicOnWithInitial_geodesicFlow
@@ -69,11 +69,11 @@ theorem isJacobiAt_geodesicFlowVariation (g : SmoothRiemannianMetric I N)
         (fun t => (g.geodesicFlow (σ (φ s)) t).proj) := by
       filter_upwards [hψid] with t ht
       simp only [Fhat, F, ht, id_eq]
-    have hgeo := HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    have hgeo := Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       hev.eq_of_nhds hev hnative
     have hslice : ContMDiffAt 𝓘(ℝ) I 2 (fun t => Fhat s t) t₀ :=
       (hFhat.comp (contMDiff_const.prodMk contMDiff_id)).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t₀ hslice hgeo
+    exact Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t₀ hslice hgeo
   have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     g Fhat hvariation t₀ hzero
   have hfield : (fun t => (⟨Fhat 0 t,
@@ -157,4 +157,4 @@ theorem contMDiffAt_geodesicFlowVariation (g : SmoothRiemannianMetric I N)
     · exact heq_of_eq hvalue.symm
   exact hQ.congr_of_eventuallyEq hev.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

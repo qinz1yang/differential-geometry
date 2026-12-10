@@ -11,9 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -23,12 +22,12 @@ universe u
 
 theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧
-      ∀ (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)
         (r : ℝ), 0 < r →
         (∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) p r,
           SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage v) v) p (r / 4) →
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) p (r / 4) →
         ∃ y : (H.stageAt v).Carrier,
           y ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) p (r / 4) ∧
           ∀ r' : ℝ, 0 < r' → r' ≤ θ * r →
@@ -37,7 +36,7 @@ theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
             (∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) y r',
               ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
                 ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-                  ballVolume (H.stageMetric (H.activeStage v) v) z ρ) := by
+                  DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) z ρ) := by
   obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball.{u} (w / 10) (by positivity) ε hε
   refine ⟨min (1 / 4) (θ₀ / 4), lt_min (by norm_num) (by positivity), min_le_left _ _, ?_⟩
   intro H v p r hr hsec hvol
@@ -50,7 +49,7 @@ theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     have h1 : (r ^ 2)⁻¹ ≤ ((r / 4) ^ 2)⁻¹ :=
       inv_anti₀ (by positivity) (by nlinarith)
     linarith
-  have hvol' : ENNReal.ofReal (w / 10 * (r / 4) ^ 3) ≤ ballVolume g p (r / 4) := by
+  have hvol' : ENNReal.ofReal (w / 10 * (r / 4) ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p (r / 4) := by
     have he : w / 10 * (r / 4) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
     rw [he]; exact hvol
   obtain ⟨y, hysub, hyvol⟩ := hG1 _ g p (r / 4) hr4 hsec4 hvol'

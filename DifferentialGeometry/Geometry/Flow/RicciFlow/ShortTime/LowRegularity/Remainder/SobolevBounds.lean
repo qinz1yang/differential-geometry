@@ -4,32 +4,23 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Remainder
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,12 +38,12 @@ theorem exists_ricciDeTurckRemainder_lowOrder_spectralSobolev_bounds
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-      ∃ A : LowerScaleActionCoefficients g,
+      ∃ A : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g,
         deTurckSmoothRemainder (I := I) g g T
               (lt_of_le_of_lt hδ_le (by norm_num)) hδ -
             deTurckSmoothRemainder (I := I) g g
@@ -71,24 +62,24 @@ theorem exists_ricciDeTurckRemainder_lowOrder_spectralSobolev_bounds
             (K * (1 + covariantJetNormSq (I := I) (M := M) g 3 T) ^ 6) ∧
         (∀ W : SmoothCcTensor g 0 2,
           A.firstOrderActionThirdToSecondOrder (I := I) (M := M)
-              (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
               (A.firstOrderAction (I := I) (M := M) W)) ∧
         (∀ W : SmoothCcTensor g 0 2,
           A.firstOrderActionSecondToFirstOrder (I := I) (M := M)
-              (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
               (A.firstOrderAction (I := I) (M := M) W)) ∧
-        (tensorHsInclusion (I := I) (M := M) (g := g)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
             (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
               (A.firstOrderActionThirdToSecondOrder (I := I) (M := M)) =
           (A.firstOrderActionSecondToFirstOrder (I := I) (M := M)).comp
-            (tensorHsInclusion (I := I) (M := M) (g := g)
+            (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
               (r := 0) (s := 2) (show (2 : ℝ) ≤ 3 by norm_num)) := by
   obtain ⟨κ, K, hκ, hK, hrem⟩ :=
-    ricciDeTurckRemainder_lowOrder_split (I := I) (M := M) hDim g
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.ricciDeTurckRemainder_lowOrder_split (I := I) (M := M) hDim g
   obtain ⟨C, hC, hextensions⟩ :=
-    exists_firstOrderAction_spectralSobolev_extensions (I := I) (M := M) g
+    LowRegularity.Action.exists_firstOrderAction_spectralSobolev_extensions (I := I) (M := M) g
   refine ⟨κ, K, C, hκ, hK, hC, ?_⟩
   intro T hT δ hδ_le hδ0 hδ hδZ
   obtain ⟨A, hsplit, hcap, hHi, hLo⟩ :=
@@ -100,8 +91,8 @@ theorem exists_ricciDeTurckRemainder_lowOrder_spectralSobolev_bounds
       (mul_nonneg hK (pow_nonneg (add_nonneg zero_le_one hjet) 6)) hHi hLo
   exact ⟨A, hsplit, hcap, hHiNorm, hLoNorm, hHiCore, hLoCore, hcompat⟩
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Remainder
 
 end

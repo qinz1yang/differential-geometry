@@ -10,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Riemannian.Geodesic Riemannian.CovariantDerivativeAlong
+open Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -24,7 +24,7 @@ private theorem covariantAcceleration_opens_eq_deriv_deriv_add
           (deriv (fun s => (c s : F)) t)
           (deriv (fun s => (c s : F)) t) (c t) := by
   have h := covariantAcceleration_modelCoord G c t hc
-  have heq : Riemannian.AlongCurve.chartCurve (I := 𝓘(ℝ, F)) (c t) c =
+  have heq : ParallelTransport.AlongCurve.chartCurve (I := 𝓘(ℝ, F)) (c t) c =
       fun s => (c s : F) := by
     funext s
     change extChartAt 𝓘(ℝ, F) (c t) (c s) = (c s : F)

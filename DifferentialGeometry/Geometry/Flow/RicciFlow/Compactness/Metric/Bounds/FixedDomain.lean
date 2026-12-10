@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,10 +15,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds
 
 attribute [local instance] Fintype.ofFinite
-namespace CheegerGromovCompactness
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -36,8 +35,8 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 omit [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem gammaL2_le_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -61,26 +60,26 @@ theorem gammaL2_le_of_christoffel
     Real.sqrt
         (DifferentialGeometry.Geometry.Connection.componentL2Sq3
           (fun i j k : Idx =>
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (S.connection b) frame hframe x i j k -
               baseGamma i j k)) <=
       3 * R * |b - a| +
         Real.sqrt
           (DifferentialGeometry.Geometry.Connection.componentL2Sq3
             (fun i j k : Idx =>
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (S.connection a) frame hframe x i j k -
                 baseGamma i j k)) := by
   let Gamma : Real -> Idx -> Idx -> Idx -> Real :=
     fun s i j k =>
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (S.connection s) frame hframe x i j k -
         baseGamma i j k
   let dGamma : Real -> Idx -> Idx -> Idx -> Real :=
     fun s i j k =>
       DifferentialGeometry.RicciFlow.christoffelEvolutionRHSInFrame
         (M := M) gInv nablaRic s x i j k
-  refine gammaL2_le_initial_add_regular
+  refine DifferentialGeometry.Geometry.Metric.Variation.gammaL2_le_initial_add_regular
     (Gamma := Gamma) (dGamma := dGamma)
     (nablaRic := fun s i j k => nablaRic s x i j k)
     (D := D) (a := a) (b := b) (R := R)
@@ -97,8 +96,8 @@ theorem gammaL2_le_of_christoffel
 omit [SigmaCompactSpace M] in
 theorem covOne_le_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u K : Set M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -113,7 +112,7 @@ theorem covOne_le_christoffel
         ∀ e l : Idx, gInv s x e l = if e = l then 1 else 0)
     (hevol :
       DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
-        (I := I) S D gInv frame (localFrameOneOfInf (I := I) frame hframe)
+        (I := I) S D gInv frame (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.localFrameOneOfInf (I := I) frame hframe)
         nablaRic)
     (hRic :
       ∀ s : Real, s ∈ Set.uIcc a b ->
@@ -121,26 +120,26 @@ theorem covOne_le_christoffel
           (DifferentialGeometry.Geometry.Connection.componentL2Sq3
             (fun i j k : Idx => nablaRic s x i j k)) <= R)
     (hEq_b :
-      MetricUniformEquivalentOn (I := I) K gRef (S.metric b) Cb)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef (S.metric b) Cb)
     (hinv_b :
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
         (I := I) (S.metric b) (gInv b) frame)
     (hEq_a :
-      MetricUniformEquivalentOn (I := I) K gRef (S.metric a) Ca)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef (S.metric a) Ca)
     (hinv_a :
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
         (I := I) (S.metric a) (gInv a) frame) :
-    metricCovDerivNorm (I := I) 1 (S.metric b) gRef x <=
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric b) gRef x <=
       Real.sqrt (Cb ^ 3) *
         (2 *
           (3 * R * |b - a| +
             (3 / 2 : Real) *
               (Real.sqrt (Ca ^ 3) *
-                metricCovDerivNorm (I := I) 1 (S.metric a) gRef x))) := by
-  let hframe1 := localFrameOneOfInf (I := I) frame hframe
+                DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric a) gRef x))) := by
+  let hframe1 := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.localFrameOneOfInf (I := I) frame hframe
   let baseGamma : Idx -> Idx -> Idx -> Real :=
     fun i j k =>
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe1 x i j k
   have hgamma :=
@@ -148,14 +147,14 @@ theorem covOne_le_christoffel
       (I := I) S gInv frame hframe1 nablaRic hx baseGamma
       hsub hregular hinv_id hevol hRic
   have hsq_b_raw :=
-    diffNormSq_eq_l2
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.diffNormSq_eq_l2
       (I := I) (h := S.metric b) (gRef := gRef)
       (gInv := gInv b) frame hframe1 hu hx hinv_b
       (hinv_id b Set.right_mem_uIcc)
   have hsq_b :
-      Tensor0SBundle.normSqRS
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS
           (I := I) (g := S.metric b) (x := x) 1 2
-          (Tensor0SBundle.connectionDifferenceTensorAt
+          (Connection.TensorNabla.Tensor0S.connectionDifferenceTensorAt
             (I := I)
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) (S.metric b))
@@ -163,20 +162,20 @@ theorem covOne_le_christoffel
               =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3
           (fun i j k : Idx =>
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (S.connection b) frame hframe1 x i j k -
               baseGamma i j k) := by
-    simpa [baseGamma, DifferentialGeometry.RicciFlow.SolutionFamily.family,
-      DifferentialGeometry.RicciFlow.SolutionFamily.connection] using hsq_b_raw
+    simpa [baseGamma, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using hsq_b_raw
   have hsq_a_raw :=
-    diffNormSq_eq_l2
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.diffNormSq_eq_l2
       (I := I) (h := S.metric a) (gRef := gRef)
       (gInv := gInv a) frame hframe1 hu hx hinv_a
       (hinv_id a Set.left_mem_uIcc)
   have hsq_a :
-      Tensor0SBundle.normSqRS
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS
           (I := I) (g := S.metric a) (x := x) 1 2
-          (Tensor0SBundle.connectionDifferenceTensorAt
+          (Connection.TensorNabla.Tensor0S.connectionDifferenceTensorAt
             (I := I)
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) (S.metric a))
@@ -184,27 +183,27 @@ theorem covOne_le_christoffel
               =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3
           (fun i j k : Idx =>
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (S.connection a) frame hframe1 x i j k -
               baseGamma i j k) := by
-    simpa [baseGamma, DifferentialGeometry.RicciFlow.SolutionFamily.family,
-      DifferentialGeometry.RicciFlow.SolutionFamily.connection] using hsq_a_raw
+    simpa [baseGamma, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using hsq_a_raw
   have hinvBasis_a :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (S.metric a) x (hframe.toBasisAt hx)
-        (Tensor0SBundle.identityInvMetric (Idx := Idx)) :=
-    metricInvBasisId
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricInvBasisId
       (I := I) (h := S.metric a) (gInv := gInv a)
       frame hframe hx hinv_a (hinv_id a Set.left_mem_uIcc)
   have hinvBasis_b :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (S.metric b) x (hframe.toBasisAt hx)
-        (Tensor0SBundle.identityInvMetric (Idx := Idx)) :=
-    metricInvBasisId
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricInvBasisId
       (I := I) (h := S.metric b) (gInv := gInv b)
       frame hframe hx hinv_b (hinv_id b Set.right_mem_uIcc)
   have hinit_norm :=
-    diff_le_covOne_basis_ref_lc
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.diff_le_covOne_basis_ref_lc
       (I := I) (K := K)
       (h := S.metric a) (gRef := gRef)
       hxK (C := Ca) hEq_a (hframe.toBasisAt hx) hinvBasis_a
@@ -212,19 +211,19 @@ theorem covOne_le_christoffel
       Real.sqrt
           (DifferentialGeometry.Geometry.Connection.componentL2Sq3
             (fun i j k : Idx =>
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (S.connection a) frame hframe1 x i j k -
                 baseGamma i j k)) <=
         (3 / 2 : Real) *
           (Real.sqrt (Ca ^ 3) *
-            metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) := by
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) := by
     rw [← hsq_a]
     exact hinit_norm
   have hconn :
       Real.sqrt
-          (Tensor0SBundle.normSqRS
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS
             (I := I) (g := S.metric b) (x := x) 1 2
-            (Tensor0SBundle.connectionDifferenceTensorAt
+            (Connection.TensorNabla.Tensor0S.connectionDifferenceTensorAt
               (I := I)
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                 (I := I) (S.metric b))
@@ -233,14 +232,14 @@ theorem covOne_le_christoffel
         3 * R * |b - a| +
           (3 / 2 : Real) *
             (Real.sqrt (Ca ^ 3) *
-              metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) := by
+              DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) := by
     rw [hsq_b]
     exact le_trans hgamma
       (by
         simpa [add_comm, add_left_comm, add_assoc] using
           add_le_add_left hinit_component (3 * R * |b - a|))
   have hcov :=
-    covOne_le_diff_basis_ref_lc
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOne_le_diff_basis_ref_lc
       (I := I) (K := K)
       (h := S.metric b) (gRef := gRef)
       hxK (C := Cb) hEq_b (hframe.toBasisAt hx) hinvBasis_b
@@ -252,8 +251,8 @@ theorem covOne_le_christoffel
 omit [SigmaCompactSpace M] in
 theorem covOne_le_initial
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u K : Set M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -268,7 +267,7 @@ theorem covOne_le_initial
         ∀ e l : Idx, gInv s x e l = if e = l then 1 else 0)
     (hevol :
       DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
-        (I := I) S D gInv frame (localFrameOneOfInf (I := I) frame hframe)
+        (I := I) S D gInv frame (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.localFrameOneOfInf (I := I) frame hframe)
         nablaRic)
     (hRic :
       ∀ s : Real, s ∈ Set.uIcc a b ->
@@ -276,18 +275,18 @@ theorem covOne_le_initial
           (DifferentialGeometry.Geometry.Connection.componentL2Sq3
             (fun i j k : Idx => nablaRic s x i j k)) <= R)
     (hEq_b :
-      MetricUniformEquivalentOn (I := I) K gRef (S.metric b) Cb)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef (S.metric b) Cb)
     (hinv_b :
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
         (I := I) (S.metric b) (gInv b) frame)
     (hEq_a :
-      MetricUniformEquivalentOn (I := I) K gRef (S.metric a) Ca)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef (S.metric a) Ca)
     (hinv_a :
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
         (I := I) (S.metric a) (gInv a) frame)
     (hinit :
-      metricCovDerivNorm (I := I) 1 (S.metric a) gRef x <= C1) :
-    metricCovDerivNorm (I := I) 1 (S.metric b) gRef x <=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric a) gRef x <= C1) :
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric b) gRef x <=
       Real.sqrt (Cb ^ 3) *
         (2 *
           (3 * R * |b - a| +
@@ -303,7 +302,7 @@ theorem covOne_le_initial
   have hinit_scaled :
       (3 / 2 : Real) *
           (Real.sqrt (Ca ^ 3) *
-            metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) <=
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 (S.metric a) gRef x) <=
         (3 / 2 : Real) * (Real.sqrt (Ca ^ 3) * C1) :=
     mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left hinit (Real.sqrt_nonneg _))
@@ -313,5 +312,5 @@ theorem covOne_le_initial
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds

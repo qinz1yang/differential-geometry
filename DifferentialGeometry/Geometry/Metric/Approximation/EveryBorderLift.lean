@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem endpoint_lift_estimates_of_mem_ball {X : Type*} [MetricSpace X]
     {p : X} {S : Set ℝ} {o : S} {Δ e θ t : ℝ} {Λ : NNReal} {ρ : X → ℝ}
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
     (heΔ : e ≤ 1 / (1000 * Δ)) (V : X → S)
@@ -63,9 +63,9 @@ variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {Δ β βE s η e θ t : ℝ} {Λ : NNReal} {ρ : X → ℝ}
 
 theorem isEdgePoint_of_every_interval_lift {C : ℝ} {o : Icc (0 : ℝ) C}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hC : 500 * Δ < C) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -92,9 +92,9 @@ theorem isEdgePoint_of_every_interval_lift {C : ℝ} {o : Icc (0 : ℝ) C}
     hηs hηΔ hc h13.le ho he hθ hheight
 
 theorem isEdgePoint_of_every_ray_lift {o : Ici (0 : ℝ)}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -120,4 +120,4 @@ theorem isEdgePoint_of_every_ray_lift {o : Ici (0 : ℝ)}
   exact isEdgePoint_of_ray_model F G hΔ hβE hβsmall hβdomain hs hssmall
     hηs hηΔ hc h13.le ho he hθ hheight
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -11,10 +11,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
 
-open Set Filter Bundle _root_.Manifold
+
+open Set Filter _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -22,26 +22,26 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable [NeZero (Module.finrank Real E)]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem BoundedGeometryNormalChartData.preapprox_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+theorem preapprox_tail
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (Vmetric U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (Vmetric U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
       d.chart Vmetric U C0 C1 aInf Jinf Jbarinf gInf)
     {R S T Vrad : Real} (hRS : R < S) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
@@ -68,11 +68,11 @@ theorem BoundedGeometryNormalChartData.preapprox_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-      let F := stageComparisonMap inp P Lphi s hs k l
+      let F := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l
         (chart := d.chart)
-      Nonempty (MapMetricApproximationOn (I := I)
+      Nonempty (ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I)
           (Metric.closedBall Yk.basepoint R) eps p F Yk.metric Yl.metric) ∧
-        Nonempty (MapMetricApproximationOn (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I)
           (F '' Metric.closedBall Yk.basepoint R) eps p
           (Function.invFunOn F (Metric.ball Yk.basepoint T))
           Yl.metric Yk.metric) := by
@@ -136,7 +136,7 @@ theorem BoundedGeometryNormalChartData.preapprox_tail
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let F := stageComparisonMap inp P Lphi s hs k l
+  let F := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l
     (chart := d.chart)
   let K : Set Yk.M := Metric.closedBall Yk.basepoint R
   let K' : Set Yk.M := Metric.closedBall Yk.basepoint S
@@ -149,15 +149,15 @@ theorem BoundedGeometryNormalChartData.preapprox_tail
     intro x
     have hxhat : (x : Yk.M) ∈
         Lphi.hatSourceBall inp.decay P T k := by
-      simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+      simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall x.2
     simpa only [F, Yk, Yl, Lphi] using hlocKL ⟨x, hxhat⟩
   have hinjW : Set.InjOn F W := by
     intro x hx y hy hxy
     apply hinjKL
-    · simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+    · simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall hx
-    · simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+    · simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall hy
     · exact hxy
   have hWopen : IsOpen W := by
@@ -169,25 +169,25 @@ theorem BoundedGeometryNormalChartData.preapprox_tail
         @IsOpen Yk.M
           (P (Lphi.φ k)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
           (Metric.ball Yk.basepoint T))
-    rw [ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
     exact hb
   have hK'c : IsCompact K' := by
-    simpa only [K', NetLimitData.hatSourceBall, Yk, Lphi] using
+    simpa only [K', Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
       Lphi.hatSourceCompact inp.decay P S k
   have hKK' : K ⊆ K' := _root_.Metric.closedBall_subset_closedBall hRS.le
   have hK'W : K' ⊆ W := Metric.closedBall_subset_ball hST
-  apply preapprox_pair Yk.metric Yl.metric F heps heps1 hWopen hK'c
+  apply ApproximateIsometry.MetricApproximation.preapprox_pair Yk.metric Yl.metric F heps heps1 hWopen hK'c
     hKK' hK'W hlocW hinjW
   · intro G hG a ha x hx
     apply hfwdKL G
-    · simpa only [K', NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
+    · simpa only [K', Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
     · exact ha
-    · simpa only [K, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hx
+    · simpa only [K, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hx
   · intro G hG a ha y hy
     apply hrevKL G
-    · simpa only [K', W, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
+    · simpa only [K', W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
     · exact ha
-    · simpa only [K, W, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hy
+    · simpa only [K, W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hy
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

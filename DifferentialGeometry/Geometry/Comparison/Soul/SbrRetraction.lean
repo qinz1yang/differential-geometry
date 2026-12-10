@@ -27,8 +27,8 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 section
 
@@ -38,10 +38,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Metric
 
@@ -57,8 +57,8 @@ theorem exists_nearest_superlevel
 
 end Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,14 +75,14 @@ private theorem exists_intrinsic_segment_dist_le
     ∃ v : TangentSpace I p, intrinsicGeodesic g hEnorm p v 1 = q ∧
       ∀ t : ℝ, 0 ≤ t →
         dist p (intrinsicGeodesic g hEnorm p v t) ≤ dist p q * t := by
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q (by
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p q (by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q)
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
     ENNReal.toReal_ofReal dist_nonneg] at hlen
   refine ⟨v, hv, ?_⟩
   intro t ht
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p v ht
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm p v ht
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
     intrinsicGeodesic_zero, sub_zero, hlen] at h
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg dist_nonneg ht)).mp h
@@ -192,7 +192,7 @@ theorem exists_nearest_superlevel_step
   exact ⟨y, hy, hnearest,
     nearest_superlevel_dist_le g hEnorm F hconc hC hr hrs hsT hTm q hq hx hnearest⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -206,10 +206,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Gluing
 
@@ -229,8 +229,8 @@ private theorem lipschitzWith_of_ordered_dist
 
 end Gluing
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -248,7 +248,7 @@ private theorem lipschitzWith_intrinsicGeodesic_of_speed_le
     LipschitzWith K (intrinsicGeodesic g hEnorm p v) := by
   apply lipschitzWith_of_ordered_dist
   intro s t hst
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
   rw [← IsRiemannianManifold.out (I := I), edist_dist] at h
   have hd := (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hst))).mp h
@@ -356,7 +356,7 @@ theorem exists_nearest_superlevel_euler_polygon
   have hminseg (i : ℕ) : ∃ v : TangentSpace I (node i),
       intrinsicGeodesic g hEnorm (node i) v 1 = node (i + 1) ∧
         Real.sqrt (g.inner (node i) v v) = dist (node i) (node (i + 1)) := by
-    obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm (node i) (node (i + 1)) (by
+    obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm (node i) (node (i + 1)) (by
       rw [← IsRiemannianManifold.out (I := I)]
       exact edist_ne_top _ _)
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
@@ -430,7 +430,7 @@ theorem exists_nearest_superlevel_euler_polygon
         simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hsegdist L.coe_nonneg))
     exact ⟨hlower, by linarith [ht.1]⟩
   obtain ⟨curve, hcurveLip, hcurve0, hnodes, hpieces, hlevels⟩ :=
-    DifferentialGeometry.Topology.Metric.exists_glued_mesh_curve K N time htime node segment F err herr
+    DifferentialGeometry.Topology.MetricSpace.exists_glued_mesh_curve K N time htime node segment F err herr
       (hnodelevel 0 (Nat.zero_le N)) (fun i _hi => hleft i) (fun i _hi => hright i)
       hseglip hseglevel
   have hstart : curve a = x := by simpa only [htime0, hnode0] using hcurve0
@@ -442,7 +442,7 @@ theorem exists_nearest_superlevel_euler_polygon
   intro t ht
   exact (ha.trans ht.1).trans (hlevels' t ht).1
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -456,13 +456,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -579,7 +579,7 @@ theorem exists_nearest_superlevel_euler_limit
   exact ⟨hnode0 k, hnodelevel k, hnodeC k, hstep k, hmin k, hpolyLip k,
     hpolyStart k, hpolyNodes k, hpolyPieces k, hpolyMaps k, hpolyLevels k⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -593,10 +593,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -604,8 +604,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -667,7 +667,7 @@ theorem exists_local_superlevel_step_of_positive_direction
     have heq : b * s = τ := by dsimp only [s]; field_simp [hb.ne']
     linarith
   refine ⟨intrinsicGeodesic g hEnorm y w s, hgain, ?_⟩
-  have hed := intrinsicGeodesic_riemannianEDist_le g hEnorm y w hs.le
+  have hed := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm y w hs.le
   have hd := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
     ENNReal.toReal_ofReal dist_nonneg,
@@ -679,7 +679,7 @@ theorem exists_local_superlevel_step_of_positive_direction
     _ ≤ (b / a) * s := mul_le_mul_of_nonneg_right hspeedBound.le hs.le
     _ = τ / a := by dsimp only [s]; field_simp [ha.ne', hb.ne']
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -693,10 +693,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal BigOperators
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Metric
 
@@ -705,8 +705,8 @@ variable {X : Type*} [MetricSpace X]
 
 end Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -742,7 +742,7 @@ theorem exists_nearest_superlevel_limit_with_local_speed
   obtain ⟨U, hU, hp, epsilon, hepsilon, hlocal⟩ :=
     exists_local_superlevel_step_of_positive_direction g hEnorm hF.continuous hconc
       (eta s) w hw ha0 hder
-  apply DifferentialGeometry.Topology.Metric.local_speed_of_nearest_mesh_limit F haT (fun n => phi n + 1)
+  apply DifferentialGeometry.Topology.MetricSpace.local_speed_of_nearest_mesh_limit F haT (fun n => phi n + 1)
     (fun n => Nat.succ_pos (phi n))
     (Real.toNNReal (Metric.diam {z : M | 0 ≤ F z} / (m - T)))
     (fun n => node (phi n)) (fun n => polygon (phi n)) eta hmesh
@@ -764,7 +764,7 @@ theorem exists_nearest_superlevel_limit_with_local_speed
       _hmaps, _hvalues⟩ := hpolygons (phi n)
     exact hnodes i hi
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -778,10 +778,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 private theorem exists_positive_rate_inv_lt
     {r epsilon : ℝ} (hr : 0 < r) (hepsilon : 0 < epsilon) :
@@ -795,8 +795,8 @@ private theorem exists_positive_rate_inv_lt
     dsimp only [b]
     linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -864,7 +864,7 @@ theorem exists_nearest_superlevel_limit_with_gradient_speed
     simpa only [div_eq_mul_inv, mul_comm] using hdist
   exact hquot.trans ha0inv.le
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -878,13 +878,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -974,7 +974,7 @@ theorem exists_finite_normalized_ascent_curve
     exact hzero
   exact hasMFDerivWithinAt_of_time_shift eta s ((g.inner (eta s) G G)⁻¹ • G) hzero'
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -988,13 +988,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1101,7 +1101,7 @@ theorem exists_maximal_normalized_ascent_curve
     rw [hpatch T t htT', hpatch T s hsT]
     exact hdist hsT htT' hst
   obtain ⟨q, _hqC, _hqm, hbarCont, hbarEq, _hbarEnd, hbarData⟩ :=
-    exists_continuous_level_extension_of_dist_antitone hC F hF.continuous.continuousOn
+    Analysis.Calculus.exists_continuous_level_extension_of_dist_antitone hC F hF.continuous.continuousOn
       eta ham hetaCont (fun s hs => (hetaData s hs).1)
       (fun s hs => (hetaData s hs).2) hetaDist
   let etaBar := Function.update eta m q
@@ -1128,16 +1128,16 @@ theorem exists_maximal_normalized_ascent_curve
     rw [hbarPatch U s hs, hbarPatch U t ht]
     exact hcLip U s t
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
 end
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1338,6 +1338,6 @@ theorem sharafutdinovLevelMap_hasMFDerivWithinAt_orbit {x : M} (hx : 0 ≤ F x)
     rw [← hbase] at hder
     exact hder
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

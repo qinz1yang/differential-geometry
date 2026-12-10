@@ -15,7 +15,7 @@ open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -24,9 +24,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-theorem chartKin_liminf {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartKin_liminf {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {L : Real} (hL : 0 ≤ L) (τ : Real → Real)
     (hτc : ContinuousOn τ (Icc (0 : Real) L))
     (hτregularity : MapsTo τ (Icc (0 : Real) L) D.regular)
@@ -148,9 +148,9 @@ theorem chartKin_liminf {D : RealTimeInterval}
   dsimp only [A, ALim] at hq
   simpa only [smul_apply, real_inner_smul_left] using hq
 
-theorem chartH1_norm_bound {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartH1_norm_bound {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {L : Real} (hL : 0 ≤ L) (τ : Real → Real)
     (hτc : ContinuousOn τ (Icc (0 : Real) L))
     (hτregularity : MapsTo τ (Icc (0 : Real) L) D.regular)
@@ -212,9 +212,9 @@ theorem chartH1_norm_bound {D : RealTimeInterval}
       (B := B) (c := c) hL hA0 hc (u n) Aop hcoer hint (hinit n) (hkin n)
   simpa only [C] using hbound
 
-theorem chartH1_subseq {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartH1_subseq {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {L : Real} (hL : 0 ≤ L) (τ : Real → Real)
     (hτc : ContinuousOn τ (Icc (0 : Real) L))
     (hτregularity : MapsTo τ (Icc (0 : Real) L) D.regular)
@@ -243,9 +243,9 @@ theorem chartH1_subseq {D : RealTimeInterval}
   simpa only [timeH1.inner_def, timeH1.initial_mk, timeH1.deriv_mk,
     inner_zero_right, zero_add] using hz
 
-theorem chartH1_fin {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartH1_fin {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {m : ℕ} (p : Fin m → M) (L : Fin m → Real)
     (hL : ∀ i, 0 ≤ L i) (τ : (i : Fin m) → Real → Real)
     (hτc : ∀ i, ContinuousOn (τ i) (Icc (0 : Real) (L i)))
@@ -272,4 +272,4 @@ theorem chartH1_fin {D : RealTimeInterval}
   choose C hC using hbound
   exact timeH1.compact_subseq_fin L u C hC
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram

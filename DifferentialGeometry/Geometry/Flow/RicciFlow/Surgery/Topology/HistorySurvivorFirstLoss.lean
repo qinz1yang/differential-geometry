@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
   {p : (H.stage i.castSucc).Carrier}
 
@@ -58,7 +58,8 @@ def append (A : BackwardPointTrace H first i.castSucc hle p)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -67,12 +68,12 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {X : Type v} [TopologicalSpace X] [ChartedSpace Y X]
 
 theorem exists_backwardSurvivor_chart_of_point_traces
-    (J : X → (H.stage first).Carrier) (hJ : ContMDiff I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : ContMDiff I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (f : X → (H.stage last).Carrier)
-    (A : ∀ x, BackwardPointTrace H first last hle (f x))
+    (A : ∀ x, Surgery.Topology.BackwardPointTrace H first last hle (f x))
     (hfirst : ∀ x, (A x).point first le_rfl hle = J x) :
     ∃ Ξ : X → H.backwardSurvivorDomain first last hle,
-      ContMDiff I ThreeModel ∞ Ξ ∧
+      ContMDiff I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
       (∀ x, (Ξ x).val = f x) ∧
       (∀ x, H.backwardSurvivorMap first last hle first le_rfl hle (Ξ x) = J x) ∧
       ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) (x : X),
@@ -98,9 +99,10 @@ theorem exists_backwardSurvivor_chart_of_point_traces
     rw [heq]
     exact H.backwardSurvivorMap_eq_point first last hle j hf hl ⟨f x, ⟨A x⟩⟩ (A x)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -124,7 +126,7 @@ theorem exists_first_event_of_not_subset_backwardSurvivorMap_range
   have hself : range J ⊆ range (H.backwardSurvivorMap first first le_rfl first le_rfl le_rfl) := by
     rintro _ ⟨x, rfl⟩
     let z : H.backwardSurvivorDomain first first le_rfl :=
-      ⟨J x, ⟨BackwardPointTrace.singleton H first (J x)⟩⟩
+      ⟨J x, ⟨Surgery.Topology.BackwardPointTrace.singleton H first (J x)⟩⟩
     exact ⟨z, H.backwardSurvivorMap_last first first le_rfl z⟩
   have hne : first ≠ k := by
     intro he
@@ -146,9 +148,10 @@ theorem exists_first_event_of_not_subset_backwardSurvivorMap_range
   have hjlt : j < i.succ := hji.trans_lt i.castSucc_lt_succ
   exact (not_le_of_gt hjlt) hmin
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -157,13 +160,13 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {X : Type v} [TopologicalSpace X] [ChartedSpace Y X] [IsManifold I ∞ X]
 
 theorem exists_first_event_without_regularCrossing
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (hnot : ¬ range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle)) :
     ∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc), i.succ ≤ last ∧
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorDomain first i.castSucc hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x) = J x) ∧
         ∃ x : X, ∀ q : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing (Ξ x).val q := by
@@ -181,24 +184,24 @@ theorem exists_first_event_without_regularCrossing
   choose q hq using hcross
   apply hfail
   rintro _ ⟨x, rfl⟩
-  let A : BackwardPointTrace H first i.castSucc hf (Ξ x).val := Classical.choice (Ξ x).property
+  let A : Surgery.Topology.BackwardPointTrace H first i.castSucc hf (Ξ x).val := Classical.choice (Ξ x).property
   let B := A.append (q x) (hq x)
   refine ⟨⟨q x, ⟨B⟩⟩, ?_⟩
   have hBx := H.backwardSurvivorMap_eq_point first i.succ
     (hf.trans i.castSucc_lt_succ.le) first le_rfl (hf.trans i.castSucc_lt_succ.le)
       ⟨q x, ⟨B⟩⟩ B
   have hAx := H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Ξ x) A
-  exact hBx.trans ((BackwardPointTrace.append_point_before A (q x) (hq x)
+  exact hBx.trans ((Surgery.Topology.BackwardPointTrace.append_point_before A (q x) (hq x)
     first le_rfl hf).trans (hAx.symm.trans (hbirth x)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -211,12 +214,12 @@ theorem exists_regularCrossing_of_backwardSurvivor_initial_eq
     (hbirth : ∀ x,
       H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x).val = J x)
     (x : X) (endpoint : (H.stage last).Carrier)
-    (A : BackwardPointTrace H first last hle endpoint)
+    (A : Surgery.Topology.BackwardPointTrace H first last hle endpoint)
     (hA : A.point first le_rfl hle = J x) :
     (H.event i).RegularCrossing (H.backwardSurvivorTerminalFaceMap first i hf (Ξ x)).val
       (A.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) := by
   let B := A.restrictLast hf (i.castSucc_lt_succ.le.trans hl)
-  let C : BackwardPointTrace H first i.castSucc hf (Ξ x).val.val :=
+  let C : Surgery.Topology.BackwardPointTrace H first i.castSucc hf (Ξ x).val.val :=
     Classical.choice (Ξ x).val.property
   have hfirst : B.point first le_rfl hf = C.point first le_rfl hf := by
     exact hA.trans ((hbirth x).symm.trans
@@ -226,10 +229,11 @@ theorem exists_regularCrossing_of_backwardSurvivor_initial_eq
   change (H.event i).RegularCrossing (Ξ x).val.val _
   rwa [he] at hc
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 set_option autoImplicit false
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {i : Fin H.eventCount}
   {hle : first ≤ i.castSucc}
@@ -238,7 +242,7 @@ variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {i : Fin H.e
   [TopologicalSpace X] [ChartedSpace Y X] [IsManifold I ∞ X]
 
 theorem exists_backwardSurvivor_chart_after_terminal_crossing
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (Ξ : X → H.backwardSurvivorTerminalFace first i hle)
     (hbirth : ∀ x,
       H.backwardSurvivorMap first i.castSucc hle first le_rfl hle (Ξ x).val = J x)
@@ -246,7 +250,7 @@ theorem exists_backwardSurvivor_chart_after_terminal_crossing
     (hcross : ∀ x, (H.event i).RegularCrossing
       (H.backwardSurvivorTerminalFaceMap first i hle (Ξ x)).val (ψ x)) :
     ∃ Υ : X → H.backwardSurvivorDomain first i.succ (hle.trans i.castSucc_lt_succ.le),
-      IsSmoothEmbedding I ThreeModel ∞ Υ ∧
+      IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Υ ∧
       (∀ x, (Υ x).val = ψ x) ∧
       (∀ x, H.backwardSurvivorMap first i.succ (hle.trans i.castSucc_lt_succ.le)
         first le_rfl (hle.trans i.castSucc_lt_succ.le) (Υ x) = J x) ∧
@@ -254,9 +258,9 @@ theorem exists_backwardSurvivor_chart_after_terminal_crossing
         i.castSucc hle i.castSucc_lt_succ.le (Υ x) = (Ξ x).val.val := by
   classical
   have hcross' (x : X) : (H.event i).RegularCrossing (Ξ x).val.val (ψ x) := hcross x
-  let A (x : X) : BackwardPointTrace H first i.castSucc hle (Ξ x).val.val :=
+  let A (x : X) : Surgery.Topology.BackwardPointTrace H first i.castSucc hle (Ξ x).val.val :=
     Classical.choice (Ξ x).val.property
-  let B (x : X) : BackwardPointTrace H first i.succ (hle.trans i.castSucc_lt_succ.le) (ψ x) :=
+  let B (x : X) : Surgery.Topology.BackwardPointTrace H first i.succ (hle.trans i.castSucc_lt_succ.le) (ψ x) :=
     (A x).append (ψ x) (hcross' x)
   have hBfirst (x : X) : (B x).point first le_rfl (hle.trans i.castSucc_lt_succ.le) = J x := by
     exact ((A x).append_point_before (ψ x) (hcross' x) first le_rfl hle).trans
@@ -272,7 +276,7 @@ theorem exists_backwardSurvivor_chart_after_terminal_crossing
     exact (H.backwardSurvivorMap_eq_point first i.succ (hle.trans i.castSucc_lt_succ.le)
       first le_rfl (hle.trans i.castSucc_lt_succ.le) ⟨ψ x, ⟨B x⟩⟩ (B x)).trans (hBfirst x)
   let Υ := hb.lift J hrange
-  have hΥ : IsSmoothEmbedding I ThreeModel ∞ Υ := hb.isSmoothEmbedding_lift hJ (by simp) hrange
+  have hΥ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Υ := hb.isSmoothEmbedding_lift hJ (by simp) hrange
   have hΥeq (x : X) : Υ x = ⟨ψ x, ⟨B x⟩⟩ := by
     apply hb.isEmbedding.injective
     exact (hb.comp_lift hrange x).trans
@@ -284,9 +288,10 @@ theorem exists_backwardSurvivor_chart_after_terminal_crossing
   change ((A x).append (ψ x) (hcross' x)).point i.castSucc hle _ = (Ξ x).val.val
   exact ((A x).append_point_before (ψ x) (hcross' x) i.castSucc hle le_rfl).trans (A x).endpoint_eq
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -298,7 +303,7 @@ theorem exists_first_event_trace_without_regularCrossing
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ (x : X) (p : (H.stage i.castSucc).Carrier)
-        (A : BackwardPointTrace H first i.castSucc hf p),
+        (A : Surgery.Topology.BackwardPointTrace H first i.castSucc hf p),
         A.point first le_rfl hf = J x ∧
         ∀ q : (H.stage i.succ).Carrier, ¬ (H.event i).RegularCrossing p q := by
   classical
@@ -307,7 +312,7 @@ theorem exists_first_event_trace_without_regularCrossing
   obtain ⟨y, hy, hbad⟩ := Set.not_subset.mp hfail
   obtain ⟨x, rfl⟩ := hy
   obtain ⟨z, hz⟩ := hpast i.castSucc hf le_rfl (mem_range_self x)
-  let A : BackwardPointTrace H first i.castSucc hf z.val := Classical.choice z.property
+  let A : Surgery.Topology.BackwardPointTrace H first i.castSucc hf z.val := Classical.choice z.property
   have hbirth : A.point first le_rfl hf = J x :=
     (H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf z A).symm.trans hz
   refine ⟨i, hf, hl, hpast, x, z.val, A, hbirth, ?_⟩
@@ -319,4 +324,4 @@ theorem exists_first_event_trace_without_regularCrossing
     first le_rfl (hf.trans i.castSucc_lt_succ.le) ⟨q, ⟨B⟩⟩ B).trans
     ((A.append_point_before q hcross first le_rfl hf).trans hbirth)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

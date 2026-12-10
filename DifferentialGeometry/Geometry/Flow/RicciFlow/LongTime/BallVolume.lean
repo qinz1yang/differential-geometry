@@ -14,7 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -25,11 +24,11 @@ theorem le_ballVolume_castRescale_iff {H : RetainedCoreHistory.{u}}
     {c : ℝ} (hc : 0 < c) {v : Icc (0 : ℝ) H.toHistory.horizon}
     {p : (H.toHistory.stageAt v).Carrier} {κ r : ℝ} :
     ENNReal.ofReal (κ * (r / Real.sqrt c) ^ 3) ≤
-        ballVolume ((H.rescale c hc).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H.rescale c hc).toHistory.stageMetric
           ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc v))
           (H.rescaleTime hc v)) (H.castRescale hc v p) (r / Real.sqrt c) ↔
       ENNReal.ofReal (κ * r ^ 3) ≤
-        ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p r := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p r := by
   have hmetric := (H.rescale_stage_metric c hc
     ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc v))
     (H.rescaleTime hc v)).trans
@@ -40,15 +39,15 @@ theorem le_ballVolume_castRescale_iff {H : RetainedCoreHistory.{u}}
   rw [hmetric]
   have hradius : r / Real.sqrt c = Real.sqrt c⁻¹ * r := by
     rw [Real.sqrt_inv, div_eq_mul_inv, mul_comm]
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hradius]
-  refine (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hdim c⁻¹ (inv_pos.mpr hc)
+  refine (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hdim c⁻¹ (inv_pos.mpr hc)
     (g := H.toHistory.stageMetric
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc v)) v)
     (p := H.castRescale hc v p) (w := κ) (t := r)).trans ?_
-  exact carrier_transfer (S := H.stage)
+  exact LongTime.carrier_transfer (S := H.stage)
     (Pr := fun j z => ENNReal.ofReal (κ * r ^ 3) ≤
-      ballVolume (H.toHistory.stageMetric j v) z r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.toHistory.stageMetric j v) z r)
     (H.activeStage_rescaleTime hc v) (H.heq_castRescale hc v p)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

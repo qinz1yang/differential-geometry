@@ -19,7 +19,7 @@ universe u
 
 section Transport
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
   (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
   (htransport : ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),

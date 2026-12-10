@@ -6,9 +6,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
-open Filter Set DifferentialGeometry.Tensor0SBundle
+open Filter Set DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem metricCovDeriv_component_tendsto_of_uniform_bounds
     (gSeq : ℕ → SmoothRiemannianMetric I M) (gInf R : SmoothRiemannianMetric I M)
     (hbound : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : ℝ,
-      ∀ k : ℕ, ∀ x ∈ K, metricCovDerivNorm q (gSeq k) R x ≤ C)
+      ∀ k : ℕ, ∀ x ∈ K, Bounds.metricCovDerivNorm q (gSeq k) R x ≤ C)
     (hinner : ∀ x : M, Tendsto (fun k => (gSeq k).inner x) atTop (𝓝 (gInf.inner x)))
     (q : ℕ) (x : M) (basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (slots : Fin (q + 2) → Fin (Module.finrank ℝ E)) :
@@ -30,26 +30,26 @@ theorem metricCovDeriv_component_tendsto_of_uniform_bounds
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   apply tendsto_of_subseq_tendsto
   intro rho hrho
-  obtain ⟨tau, _, htau⟩ := componentConvergence_covDeriv_of_chartCInf R gSeq hbound
+  obtain ⟨tau, _, htau⟩ := Compactness.componentConvergence_covDeriv_of_chartCInf R gSeq hbound
     rho gInf (fun x => (hinner x).comp hrho) q x basis slots
   exact ⟨tau, htau⟩
 
 theorem metricCovDerivNorm_tendsto_of_uniform_bounds
     (gSeq : ℕ → SmoothRiemannianMetric I M) (gInf R : SmoothRiemannianMetric I M)
     (hbound : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : ℝ,
-      ∀ k : ℕ, ∀ x ∈ K, metricCovDerivNorm q (gSeq k) R x ≤ C)
+      ∀ k : ℕ, ∀ x ∈ K, Bounds.metricCovDerivNorm q (gSeq k) R x ≤ C)
     (hinner : ∀ x : M, Tendsto (fun k => (gSeq k).inner x) atTop (𝓝 (gInf.inner x)))
     (q : ℕ) (x : M) :
-    Tendsto (fun k => metricCovDerivNorm q (gSeq k) R x) atTop
-      (𝓝 (metricCovDerivNorm q gInf R x)) := by
+    Tendsto (fun k => Bounds.metricCovDerivNorm q (gSeq k) R x) atTop
+      (𝓝 (Bounds.metricCovDerivNorm q gInf R x)) := by
   classical
-  obtain ⟨basis, horth⟩ := exists_orthonormal_basis R x
-  have hinv := metricInverseInBasis_of_orthonormal R basis horth
+  obtain ⟨basis, horth⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+  have hinv := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R basis horth
   have hnorm (g : SmoothRiemannianMetric I M) :
-      metricCovDerivNorm q g R x = Real.sqrt
+      Bounds.metricCovDerivNorm q g R x = Real.sqrt
         (∑ slots : Fin (q + 2) → Fin (Module.finrank ℝ (TangentSpace I x)),
           (component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
-    rw [metricCovDerivNorm, normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
+    rw [Bounds.metricCovDerivNorm, TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
   simp only [hnorm]
   apply Real.continuous_sqrt.continuousAt.tendsto.comp
   apply tendsto_finsetSum
@@ -57,4 +57,4 @@ theorem metricCovDerivNorm_tendsto_of_uniform_bounds
   exact (metricCovDeriv_component_tendsto_of_uniform_bounds gSeq gInf R hbound hinner
     q x basis slots).pow 2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm

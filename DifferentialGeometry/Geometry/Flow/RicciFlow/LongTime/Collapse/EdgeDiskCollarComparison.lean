@@ -23,32 +23,28 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instChartedN
-  EdgeProductModel.instManifoldN EdgeProductModel.instProperN EdgeProductModel.instConnectedN
-  EdgeProductModel.instBundleN EdgeProductModel.instRiemannianN EdgeProductModel.instMetricS
-  EdgeProductModel.instChartedS EdgeProductModel.instManifoldS EdgeProductModel.instBundleS
-  EdgeProductModel.instRiemannianS EdgeChart.instY
+attribute [local instance] Collapse.EdgeProductModel.instMetricN Collapse.EdgeProductModel.instChartedN
+  Collapse.EdgeProductModel.instManifoldN Collapse.EdgeProductModel.instProperN Collapse.EdgeProductModel.instConnectedN
+  Collapse.EdgeProductModel.instBundleN Collapse.EdgeProductModel.instRiemannianN Collapse.EdgeProductModel.instMetricS
+  Collapse.EdgeProductModel.instChartedS Collapse.EdgeProductModel.instManifoldS Collapse.EdgeProductModel.instBundleS
+  Collapse.EdgeProductModel.instRiemannianS Collapse.EdgeChart.instY
 
 theorem exists_edgeDiskCollar_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
@@ -65,8 +61,8 @@ theorem exists_edgeDiskCollar_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : 
         ∀ o : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p b⁻¹, SectionalBoundedBelowAt g y (-b ^ 2)) →
-        ∀ (γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : EdgeChart g hEnorm Δ σ μ b γ β E ρ F)
+        (∀ y ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g y (-b ^ 2)) →
+        ∀ (γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : Collapse.EdgeChart g hEnorm Δ σ μ b γ β E ρ F)
           (OF : Set M), c.center = p → c.Qn p = 0 →
         (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
           |dist (c.Qn x) (c.Qn y) - dist x y| ≤ τ * Δ) →
@@ -88,10 +84,10 @@ theorem exists_edgeDiskCollar_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : 
           Real.sqrt (g.inner y (gradFun g (fun z => F z / ρ z) y - gradFun g F y)
             (gradFun g (fun z => F z / ρ z) y - gradFun g F y)) ≤ 100 * Δ * Λ) →
         (∀ x ∈ ball p (20 * Δ), infDist x E < 41 / 4 * Δ →
-          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ F ρ) x) →
+          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ F ρ) x) →
         LipschitzWith Λ ρ → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ (ball p (100 * Δ)) →
-        ∃ P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β E ρ F, P.toEdgeChart = c ∧
-        ∃ Z : EdgeProductModel c K,
+        ∃ P : Collapse.EdgeDiskCollarModel g hEnorm Δ σ μ b γ β E ρ F, P.toEdgeChart = c ∧
+        ∃ Z : Collapse.EdgeProductModel c K,
           (∃ oN : ManifoldOrientation (𝓡 3) Z.N 3, ∀ (x : Z.N) (hx : x ∈ Z.j.source),
             Orientation.map (Fin 3)
               ((Z.j.isLocalDiffeomorphAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (K : ℕ∞ω) hx).mfderivToContinuousLinearEquiv
@@ -105,14 +101,14 @@ theorem exists_edgeDiskCollar_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : 
           ∃ (T : Finset Z.N) (L : Z.N → Set E3),
             (∀ x ∈ T, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ Z.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((Z.j : Z.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-                (chartCoeff Z.G x) y ≤ δ) ∧
+                (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff Z.G x) y ≤ δ) ∧
             ∀ x ∈ closedBall (Z.Θ (0, Z.s₀)) R, ∃ x' ∈ T, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
               extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x') := by
   obtain ⟨bd₀, hbd₀, hpk⟩ := exists_edgeDiskCollar_threshold hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ K hK
     hr hv A
-  obtain ⟨bc₀, hbc₀, hcm⟩ := edgeChart_productModel_threshold hΔ hμ1 hτ hτ1 hΛ K hK hr hv A hδ R
+  obtain ⟨bc₀, hbc₀, hcm⟩ := Collapse.edgeChart_productModel_threshold hΔ hμ1 hτ hτ1 hΛ K hK hr hv A hδ R
   refine ⟨min bd₀ bc₀, lt_min hbd₀ hbc₀, fun b hb hbb M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv
     hsec γ β E ρ F c OF hcp hQp hQdist hheight hQcover hEc hborder hbordercover hF hOF hCO hFs hFgrad
     hquot hHs hρL hρs => ?_⟩
@@ -122,4 +118,4 @@ theorem exists_edgeDiskCollar_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : 
   exact ⟨P, hP, hcm b hb (hbb.trans_le (min_le_right _ _)) M g hEnorm o p hvol hcurv hsec σ γ β E ρ
     F c hcp hQp hQdist hheight hborder hbordercover hF hρL⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

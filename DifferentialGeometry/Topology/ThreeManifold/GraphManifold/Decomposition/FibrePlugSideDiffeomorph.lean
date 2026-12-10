@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideFill
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -26,9 +28,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -66,7 +68,7 @@ theorem boundedPlugSideLift_ne_tube {t : Bool} {q : ℂ × Circle}
 
 variable (d : PartialDiffeomorph sphereSignedCollarModel W.model
   (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
-  (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
+  (hI : d.target ⊆ W.interior) {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
   (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
   (heq : ∀ z s, d (z, s) = E.boundedSplitTubeMap h hlin (z.down, s))
@@ -172,7 +174,7 @@ theorem boundedPlugSideRealMap_local {t : Bool} {q : ℂ × Circle}
   have hl := E.boundedPlugSideRealLift_local h hlin d hs heq hq h3 hlev
   have hp := P.isLocalDiffeomorphAt (boundedPlugCutCarrier d hs).model (𝓡∂ 3) ∞ hys
   have hc := hl.comp (𝓡∂ 3) B.SphereCapQuotient hp
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hc)
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hc)
   filter_upwards [hl.contMDiffAt.continuousAt.preimage_mem_nhds
     (B.sphereCapCoreOpen.isOpen.mem_nhds hx)] with x hx
   exact (B.sphereCapCoreOpenDiffeomorph_apply
@@ -305,7 +307,7 @@ theorem boundedPlugSideCappedMap_local (t : Bool) (q : ℂ × Circle) (h3 : ‖q
       (hct.mono (t := {q : ℂ × Circle | ‖q.1‖ < 3}) fun q (hq : ‖q.1‖ < 3) =>
         show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage
         hO3 hg.1
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (E.boundedPlugSideFakeMap_local h hlin d hs hI A hA hav heq
         (t := t) (q := q) (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
@@ -313,7 +315,7 @@ theorem boundedPlugSideCappedMap_local (t : Bool) (q : ℂ × Circle) (h3 : ‖q
     · rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [(hg.2.2.1 hV).2]
   · rcases lt_trichotomy (sgnR t * E.boundedPlugSideLevel h t q) 2 with hlt | he | hgt
-    · refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    · refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (E.boundedPlugSideFakeMap_local h hlin d hs hI A hA hav heq
         (t := t) (q := q) (by linarith) ?_)
       · exact eventuallyEq_of_mem ((E.boundedPlugSideFakeSet_open h t).mem_nhds ⟨h3, hlt⟩)
@@ -333,7 +335,7 @@ theorem boundedPlugSideCappedMap_local (t : Bool) (q : ℂ × Circle) (h3 : ‖q
         intro he
         rw [he, mul_zero] at hgt
         linarith
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (E.boundedPlugSideRealMap_local h hlin d hs hI A hA hav heq hqd h3 hne)
       exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hgt⟩) fun q' hq' =>
         E.boundedPlugSideCappedMap_real h hlin d hs hI A hA hav hq'.2
@@ -537,7 +539,7 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
     change sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
       (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
       ((E.toTorus.external.shrink hρ hρ1).collar r (τ, halfSpacePoint s hs0)) = _
-    rw [BoundaryTori.shrink_collar_apply, halfSpaceScale_halfPoint]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_collar_apply, halfSpaceScale_halfPoint]
   have hnative : E.boundedPlugSideCappedMap h hlin d hs hI
       (E.toTorus.external.shrink hρ hρ1)
       (E.toTorus.external_exhausted.trans
@@ -559,7 +561,7 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
         (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) y)) hl
   exact hnative.trans ((congrArg B.sphereCapCore hcEq).symm.trans hret.symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end
 
@@ -572,9 +574,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -596,9 +598,9 @@ theorem boundedPlugSideSolid_lift_cover (t : Bool) {z : ℂ} (hz : ‖z‖ ≤ 3
   have hs := (E.fibrePlug_solid_side_iff h hlin hn (clampDisc z, w) t).mp hside
   have hlev : 0 < sgnR t * E.boundedPlugSideLevel h t q := by
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)]
-    have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
+    have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
-    have hh := (fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR
+    have hh := (GraphManifold.Decomposition.fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR
       (w ^ (E.boundedSplitCharts h hlin).e₀)).mpr hs
     convert hh using 1
   refine ⟨q, ⟨hq3, by linarith⟩, hlev, ?_⟩
@@ -648,7 +650,7 @@ theorem boundedPlugSideHost_lift_cover (t : Bool) {z : ℂ} (hz : z ∈ planarMo
   simp only at hρ hpt
   rcases eq_or_lt_of_le hρ.1 with h32 | h32
   · subst h32
-    have key : hostChart l ((sideData l t).point (u, 3 / 2)) =
+    have key : MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, 3 / 2)) =
         planarCollarFormula 3 l ((u : ℂ), (4 * (3 / 2) - 6) / 3) :=
       (E.boundedPlugSideCharts h hlin).hostChart_point_of_le t (by norm_num) (by norm_num)
     rw [hpt, hostChart_hostInv, show (4 * (3 / 2 : ℝ) - 6) / 3 = 0 by norm_num] at key
@@ -678,10 +680,10 @@ theorem boundedPlugSideHost_lift_cover (t : Bool) {z : ℂ} (hz : z ∈ planarMo
       linarith
     · unfold boundedPlugSideLiftMap boundedPlugSideLiftPoint
       rw [ite_eq_right (by rw [hnorm]; linarith)]
-      have e1 : hostChart (E.plugHostSide h)
+      have e1 : MoveSplitCappedProfile.hostChart (E.plugHostSide h)
           ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖)) = z := by
         rw [hnorm]
-        change hostChart l ((sideData l t).point (u, ρ)) = z
+        change MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, ρ)) = z
         rw [hpt, hostChart_hostInv]
       have e2 : E.boundedPlugSideFibre h hlin q = ν := by
         unfold boundedPlugSideFibre
@@ -731,26 +733,26 @@ theorem boundedPlugSideLift_mem_side (hn : E.toTorus.pairing.count = 1) (t : Boo
       (clampDisc ((2 : ℝ) • q.1), q.2 ^ (E.boundedSplitCharts h hlin).e₀) t).mpr
     rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign (E.boundedSplitCharts h hlin).he₀]
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)] at hl
-    have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
+    have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
-    apply (fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR q.2).mp
+    apply (GraphManifold.Decomposition.fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR q.2).mp
     convert hl using 1
   · have hz := E.boundedPlugSide_hostPoint_planar h hq (lt_of_not_ge h32).le
     unfold boundedPlugSideLiftMap boundedPlugSideLiftPoint
     rw [ite_eq_right h32]
     apply (E.fibrePlug_host_side_iff h hlin hn
-      (clampPants (hostChart (E.plugHostSide h)
+      (clampPants (MoveSplitCappedProfile.hostChart (E.plugHostSide h)
         ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))),
         E.boundedPlugSideFibre h hlin q) t).mpr
     change 0 < sgnR t * stripLevel (E.plugHostSide h)
-      (hostInv (E.plugHostSide h) (clampPants (hostChart (E.plugHostSide h)
+      (hostInv (E.plugHostSide h) (clampPants (MoveSplitCappedProfile.hostChart (E.plugHostSide h)
         ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖)))).val.down)
     rw [clampPants_val hz, hostInv_hostChart]
     exact hl
 
 variable (d : PartialDiffeomorph sphereSignedCollarModel W.model
   (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
-  (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
+  (hI : d.target ⊆ W.interior) {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
   (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
   (heq : ∀ z s, d (z, s) = E.boundedSplitTubeMap h hlin (z.down, s))
@@ -1031,7 +1033,7 @@ theorem boundedPlugSideCanonicalMap_image (t : Bool) :
         t x (by have hh := mem_closedBall_zero_iff.mp hx; linarith)
       exact ⟨q, hq, he.trans hm⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end
 
@@ -1044,9 +1046,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -1196,7 +1198,7 @@ theorem boundedPlugSideComponentMap_local_boundary (t : Bool) (p : Torus) :
     have hyδ := (lt_min_iff.mp (lt_min_iff.mp (lt_min_iff.mp hy).2).2).2
     exact E.boundedPlugSideCanonicalMap_solidCollar h hlin d hs hI hc hn hρ hρ1 havρ
       t y hy1 hyρ hy3 hyδ
-  have hcomp := DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq he hh
+  have hcomp := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq he hh
   have hsc := (solidCollar.{u} 1).isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞
     (zero_mem_halfCollarSource p)
   have hf := DifferentialGeometry.isLocalDiffeomorphAt_of_comp hcomp hsc
@@ -1238,7 +1240,7 @@ theorem boundedPlugSideSolidDiffeomorph_apply (t : Bool) (x : solidSet.{u}) :
 
 def boundedPlugSideDiffeomorph (t : Bool) :
     ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮
-      (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1),
+      (Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1),
       (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier.model⟯
         E.boundedPlugSideComponent h hlin d hs hI heq hc hn hρ hρ1 havρ t :=
   solidDiffeomorph.trans (E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq
@@ -1297,7 +1299,7 @@ theorem boundedPlugSolidReflection_collar (p : Torus × EuclideanHalfSpace 1) :
 
 private def boundedPlugProductOrientation :
     ManifoldOrientation ((𝓡∂ 2).prod (𝓡 1)) (discSet.{u} × Circle) 3 :=
-  productOrientation (𝓡∂ 2) (𝓡 1) (by norm_num) (by norm_num)
+  DifferentialGeometry.productOrientation (𝓡∂ 2) (𝓡 1) (by norm_num) (by norm_num)
     (discAtlas.orientation (uliftOrientation 𝓘(ℝ, ℂ) ℂ planeOrientation)) circleOrientation
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1313,7 +1315,7 @@ theorem boundedPlugSolidReflection_negative :
       (Diffeomorph.refl (𝓡∂ 2) discSet.{u} ∞) circleInvDiffeo
       (Diffeomorph.preservesOrientation_refl
         (discAtlas.orientation (uliftOrientation 𝓘(ℝ, ℂ) ℂ planeOrientation)))
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.circleInvDiffeo_preservesOrientation
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.circleInvDiffeo_preservesOrientation
     rw [← DifferentialGeometry.productOrientation_right_opposite] at hh
     exact hh
   have : ConnectedSpace discSet.{u} := discSurface.{u}.connected
@@ -1367,6 +1369,6 @@ theorem exists_boundedPlugSidePositiveDiffeomorph (t : Bool) :
     exact E.boundedPlugSideDiffeomorph_retained_collar h hlin d hs hI heq hc hn
       hρ hρ1 havρ t (p.1, p.2⁻¹) hs0 hs1 hs3 hsδ
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end

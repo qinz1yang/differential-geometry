@@ -5,9 +5,11 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
+open DifferentialGeometry.Geometry.Metric.Convergence.Compactness
+
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,8 +17,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric
+
 
 open scoped _root_.Manifold ContDiff
 open Set _root_.Topology TopologicalSpace
@@ -31,7 +33,7 @@ variable {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H 
 
 section ApproxData
 
-open Bundle
+open _root_.Bundle
 
 variable [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
@@ -46,18 +48,18 @@ theorem chain_ball_source
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     {j : ℕ} {r : ℝ}
-    (D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+    (D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) r) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k))) :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k))) :
     ∀ k, (ballOpen b (fun _ => r) j : Set (M j)) ⊆
-      (chainComp (I := I) (Mf := M) Ψ j k).source := by
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k).source := by
   intro k x hx
   apply (D0 k).source_sub
   exact Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx).le
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 omit [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
   [∀ j, IsRiemannianManifold I (M j)] in
@@ -67,45 +69,45 @@ theorem chain_pullback_bounded_on_balls
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (radii : ℕ → ℝ)
     {j : ℕ}
-    (D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+    (D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) (radii j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
     (Dhi : ∀ p : ℕ, ∃ a : ℕ, 1 ≤ a ∧ ∀ c : ℕ,
-      Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+      Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (b (j + a)) (radii (j + a))) (1 / 2) p
-        (chainComp (I := I) (Mf := M) Ψ (j + a) c)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a) c)
         (g (j + a)) (g ((j + a) + c))))
     (himage : ∀ a : ℕ, 1 ≤ a →
-      (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
         Metric.ball (b j) (radii j) ⊆ Metric.closedBall (b (j + a)) (radii (j + a))) :
     let U := ballOpen b radii j
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let hU := chain_ball_source (I := I) b Ψ g D0
     let gSeq := chainPullbackSeq (I := I) Ψ g U hU
     ∃ gRef : ℕ → SmoothRiemannianMetric I U,
       (∀ r q : ℕ, q ≤ r → ∀ K : Set U, IsCompact K → ∃ C : Real,
         ∀ k : ℕ, ∀ z ∈ K,
-          metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C) ∧
       ∃ c : Real, 0 < c ∧ ∀ (k : ℕ) (x : U) (v : TangentSpace I x),
         c * ((g j).restrictOpen (I := I) U).inner x v v ≤ (gSeq k).inner x v v := by
   classical
   let U := ballOpen b radii j
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let hU := chain_ball_source (I := I) b Ψ g D0
   let gSeq := chainPullbackSeq (I := I) Ψ g U hU
   let a : ℕ → ℕ := fun r => (Dhi r).choose
   have ha : ∀ r, 1 ≤ a r := fun r => (Dhi r).choose_spec.1
-  have htail : ∀ r c, PartialDiffeomorphMetricApproximation (I := I)
+  have htail : ∀ r c, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j + a r)) (radii (j + a r))) (1 / 2) r
-      (chainComp (I := I) (Mf := M) Ψ (j + a r) c)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a r) c)
       (g (j + a r)) (g ((j + a r) + c)) :=
     fun r c => Classical.choice ((Dhi r).choose_spec.2 c)
   let gRef : ℕ → SmoothRiemannianMetric I U := fun r => gSeq (a r)
   refine ⟨gRef, ?_, ?_⟩
   · intro r q hqr K hK
-    apply cov_bdd_of_eventual (I := I) hK q gSeq (gRef r)
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.cov_bdd_of_eventual (I := I) hK q gSeq (gRef r)
     refine ⟨a r, max (2 * Real.sqrt (Module.finrank ℝ E : ℝ)) (1 / 2), ?_⟩
     intro k hk z hz
     let c := k - a r
@@ -114,18 +116,18 @@ theorem chain_pullback_bounded_on_balls
       omega
     have hpre := hU (a r)
     have himg :
-        (chainComp (I := I) (Mf := M) Ψ j (a r) : M j → M (j + a r)) ''
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j (a r) : M j → M (j + a r)) ''
             (U : Set (M j)) ⊆
           Metric.closedBall (b (j + a r)) (radii (j + a r)) := by
       exact himage (a r) (ha r)
     have hnext :
-        (chainComp (I := I) (Mf := M) Ψ j (a r) : M j → M (j + a r)) ''
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j (a r) : M j → M (j + a r)) ''
             (U : Set (M j)) ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j + a r) c).source :=
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a r) c).source :=
       fun y hy => (htail r c).source_sub (himg hy)
     have hfull : (U : Set (M j)) ⊆
-        (chainCompAssoc (I := I) (Mf := M) Ψ j (a r) c).source := by
-      rw [chainAssoc_source]
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j (a r) c).source := by
+      rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainAssoc_source]
       exact hU (a r + c)
     by_cases hq0 : q = 0
     · subst q
@@ -133,7 +135,7 @@ theorem chain_pullback_bounded_on_balls
         (g (j + a r)) (g ((j + a r) + c)) (htail r c).forward (by norm_num) z
       rw [chain_pullback_assoc (I := I) Ψ g U hfull (hU (a r + c))] at hb
       rw [hdecomp] at hb
-      have hb' : metricCovDerivNorm (I := I) 0 (gSeq k) (gRef r) z ≤
+      have hb' : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 (gSeq k) (gRef r) z ≤
           2 * Real.sqrt (Module.finrank ℝ E : ℝ) := by
         simpa only [gSeq, gRef, chainPullbackSeq,
           SmoothRiemannianMetric.restrictOpen_inner] using hb
@@ -143,24 +145,24 @@ theorem chain_pullback_bounded_on_balls
         (g (j + a r)) (g ((j + a r) + c)) (htail r c).forward hq1 hqr z
       rw [chain_pullback_assoc (I := I) Ψ g U hfull (hU (a r + c))] at hb
       rw [hdecomp] at hb
-      have hb' : metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ 1 / 2 := by
+      have hb' : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ 1 / 2 := by
         simpa only [gSeq, gRef, chainPullbackSeq] using hb
       exact hb'.trans (le_max_right _ _)
   · refine ⟨1 / 2, by norm_num, fun k x v => ?_⟩
     have hUK : (U : Set (M j)) ⊆ Metric.closedBall (b j) (radii j) :=
       fun y hy => Metric.mem_closedBall.mpr (Metric.mem_ball.mp hy).le
-    have hb := pullback_metric_inner_lower (I := I)
-      (chainComp (I := I) (Mf := M) Ψ j k) U (hU k) hUK
+    have hb := ApproximateIsometry.MetricApproximation.pullback_metric_inner_lower (I := I)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) U (hU k) hUK
       (g j) (g (j + k)) (D0 k).forward x v
     norm_num at hb
     change (1 / 2 : ℝ) * (g j).inner (x : M j) v v ≤
-      (PartialDiffeomorph.pullbackMetricOn (I := I)
-        (chainComp (I := I) (Mf := M) Ψ j k) U (hU k) (g (j + k))).inner x v v
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (I := I)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) U (hU k) (g (j + k))).inner x v v
     exact hb
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem chain_pullback_bounded
     (b : ∀ j, M j)
@@ -170,23 +172,23 @@ theorem chain_pullback_bounded
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     {j : ℕ}
-    (D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+    (D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) ((2 : ℝ) ^ j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
     (Dhi : ∀ p : ℕ, ∃ a : ℕ, 1 ≤ a ∧ ∀ c : ℕ,
-      Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+      Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (b (j + a)) ((2 : ℝ) ^ (j + a))) (1 / 2) p
-        (chainComp (I := I) (Mf := M) Ψ (j + a) c)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a) c)
         (g (j + a)) (g ((j + a) + c)))) :
     let U := ballOpen b (fun n => (2 : ℝ) ^ n) j
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let hU := chain_ball_source (I := I) b Ψ g D0
     let gSeq := chainPullbackSeq (I := I) Ψ g U hU
     ∃ gRef : ℕ → SmoothRiemannianMetric I U,
       (∀ r q : ℕ, q ≤ r → ∀ K : Set U, IsCompact K → ∃ C : Real,
         ∀ k : ℕ, ∀ z ∈ K,
-          metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C) ∧
       ∃ c : Real, 0 < c ∧ ∀ (k : ℕ) (x : U) (v : TangentSpace I x),
         c * ((g j).restrictOpen (I := I) U).inner x v v ≤ (gSeq k).inner x v v := by
   apply chain_pullback_bounded_on_balls b Ψ g (fun n => (2 : ℝ) ^ n) D0 Dhi
@@ -195,8 +197,8 @@ theorem chain_pullback_bounded
     chain_image_ball (I := I) b Ψ hbase g hnorm ha (D0 a)
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_chain_pullback_metric_limit
     (b : ∀ j, M j)
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
@@ -205,26 +207,26 @@ theorem exists_chain_pullback_metric_limit
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     {j : ℕ}
-    (D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+    (D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) ((2 : ℝ) ^ j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)))
     (Dhi : ∀ p : ℕ, ∃ a : ℕ, 1 ≤ a ∧ ∀ c : ℕ,
-      Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+      Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (b (j + a)) ((2 : ℝ) ^ (j + a))) (1 / 2) p
-        (chainComp (I := I) (Mf := M) Ψ (j + a) c)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a) c)
         (g (j + a)) (g ((j + a) + c)))) :
     let U := ballOpen b (fun n => (2 : ℝ) ^ n) j
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let hU := chain_ball_source (I := I) b Ψ g D0
     let gSeq := chainPullbackSeq (I := I) Ψ g U hU
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ gInf : SmoothRiemannianMetric I U,
-      MetricCInfConvergenceOnCompacts (I := I) (fun k => gSeq (φ k)) gInf
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) (fun k => gSeq (φ k)) gInf
         ((g j).restrictOpen (I := I) U) := by
   classical
   let U := ballOpen b (fun n => (2 : ℝ) ^ n) j
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let hU := chain_ball_source (I := I) b Ψ g D0
   let gSeq := chainPullbackSeq (I := I) Ψ g U hU
   obtain ⟨gRef, hbdd, hlow⟩ :=
@@ -241,17 +243,17 @@ theorem exists_chain_metric_approximations
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (hdata : ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ p : ℕ, ∃ j₀ : ℕ,
       ∀ j : ℕ, j₀ ≤ j → ∀ l : ℕ,
-        Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) (r j)) δ p
-          (chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
     ∃ j₀ : ℕ, 1 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j →
-      ∃ _D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ _D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) (r j)) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)),
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)),
         ∀ p : ℕ, ∃ a : ℕ, 1 ≤ a ∧ ∀ c : ℕ,
-          Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+          Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
             (Metric.closedBall (b (j + a)) (r (j + a))) (1 / 2) p
-            (chainComp (I := I) (Mf := M) Ψ (j + a) c)
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + a) c)
             (g (j + a)) (g ((j + a) + c))) := by
   classical
   let hzero := hdata (1 / 2) (by norm_num) (by norm_num) 0
@@ -259,9 +261,9 @@ theorem exists_chain_metric_approximations
   have hjbase := Classical.choose_spec hzero
   let j₀ := max 1 jbase
   refine ⟨j₀, le_max_left _ _, fun j hj => ?_⟩
-  let D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+  let D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) (r j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)) :=
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) (g j) (g (j + k)) :=
     fun k => Classical.choice (hjbase j (le_trans (le_max_right 1 jbase) hj) k)
   refine ⟨D0, fun p => ?_⟩
   let hp := hdata (1 / 2) (by norm_num) (by norm_num) p
@@ -274,8 +276,8 @@ theorem exists_chain_metric_approximations
     omega) c
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
   [∀ j, IsRiemannianManifold I (M j)] in
 theorem exists_chain_pullback_metric_limits_on_balls
@@ -285,31 +287,31 @@ theorem exists_chain_pullback_metric_limits_on_balls
     (r : ℕ → ℝ) (hr : ∀ j, 0 < r j)
     (hdata : ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ p : ℕ, ∃ j₀ : ℕ,
       ∀ j : ℕ, j₀ ≤ j → ∀ l : ℕ,
-        Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) (r j)) δ p
-          (chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l))))
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l))))
     (himages : ∃ J : ℕ, ∀ j : ℕ, J ≤ j → ∀ a : ℕ, 1 ≤ a →
-      (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
         Metric.ball (b j) (r j) ⊆ Metric.ball (b (j + a)) (r (j + a))) :
     ∃ j₀ : ℕ, 1 ≤ j₀ ∧
       let U : ∀ n, Opens (M (j₀ + n)) :=
         fun n => ballOpen b r (j₀ + n)
-      ∃ _D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ _D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b (j₀ + n)) (r (j₀ + n))) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
           (g (j₀ + n)) (g ((j₀ + n) + k)),
         ∃ hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
         (∀ n,
-            (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
               M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
               (U (n + 1) : Set (M (j₀ + (n + 1)))) ) ∧
           ∃ φ : ℕ → ℕ, StrictMono φ ∧
           ∃ gInf : ∀ n, SmoothRiemannianMetric I (U n),
             ∀ n,
               letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
-              MetricCInfConvergenceOnCompacts (I := I)
+                (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
+              DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
                 (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
                   (φ k - (j₀ + n)))
                 (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n)) := by
@@ -322,22 +324,22 @@ theorem exists_chain_pullback_metric_limits_on_balls
   let U : ∀ n, Opens (M (j₀ + n)) :=
     fun n => ballOpen b r (j₀ + n)
   have hpacks' : ∀ n,
-      ∃ D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b (j₀ + n)) (r (j₀ + n))) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
           (g (j₀ + n)) (g ((j₀ + n) + k)),
         ∀ p : ℕ, ∃ a : ℕ, 1 ≤ a ∧ ∀ c : ℕ,
-          Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+          Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
             (Metric.closedBall (b ((j₀ + n) + a)) (r ((j₀ + n) + a))) (1 / 2) p
-            (chainComp (I := I) (Mf := M) Ψ ((j₀ + n) + a) c)
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ ((j₀ + n) + a) c)
             (g ((j₀ + n) + a)) (g (((j₀ + n) + a) + c))) :=
     fun n => hpacks (j₀ + n) ((le_max_left _ _).trans (Nat.le_add_right j₀ n))
   choose D0 Dhi using hpacks'
   let hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source :=
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source :=
     fun n => chain_ball_source (I := I) b Ψ g (D0 n)
   let hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
         (U (n + 1) : Set (M (j₀ + (n + 1))) ) := fun n => by
     intro y hy
@@ -347,17 +349,17 @@ theorem exists_chain_pullback_metric_limits_on_balls
     fun n => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
   let P : ℕ → (ℕ → ℕ) → Prop := fun n ξ =>
     letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
     ∃ gInf : SmoothRiemannianMetric I (U n),
-      MetricCInfConvergenceOnCompacts (I := I)
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
         (fun k => gSeq n (ξ k - (j₀ + n))) gInf
         ((g (j₀ + n)).restrictOpen (I := I) (U n))
   have metric_subseq : ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
       [T2Space N] [IsManifold I ∞ N] [SigmaCompactSpace N]
       {gS : ℕ → SmoothRiemannianMetric I N} {gLim gBase : SmoothRiemannianMetric I N},
-      MetricCInfConvergenceOnCompacts (I := I) gS gLim gBase →
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) gS gLim gBase →
       ∀ {ρ : ℕ → ℕ}, StrictMono ρ →
-        MetricCInfConvergenceOnCompacts (I := I) (fun k => gS (ρ k)) gLim gBase := by
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) (fun k => gS (ρ k)) gLim gBase := by
     intro N _ _ _ _ _ gS gLim gBase hconv ρ hρ K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := hconv K hK p ε hε
     exact ⟨k₀, fun k hk => hk₀ (ρ k) (le_trans hk hρ.le_apply)⟩
@@ -365,8 +367,8 @@ theorem exists_chain_pullback_metric_limits_on_balls
       [T2Space N] [IsManifold I ∞ N] [SigmaCompactSpace N]
       {gS : ℕ → SmoothRiemannianMetric I N} {gLim gBase : SmoothRiemannianMetric I N},
       ∀ m : ℕ,
-        MetricCInfConvergenceOnCompacts (I := I) (fun k => gS (k + m)) gLim gBase →
-        MetricCInfConvergenceOnCompacts (I := I) gS gLim gBase := by
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) (fun k => gS (k + m)) gLim gBase →
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) gS gLim gBase := by
     intro N _ _ _ _ _ gS gLim gBase m hconv K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := hconv K hK p ε hε
     refine ⟨k₀ + m, fun k hk => ?_⟩
@@ -375,14 +377,14 @@ theorem exists_chain_pullback_metric_limits_on_balls
   obtain ⟨φ, hφ, hPφ⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall P
     (fun n ξ _ => by
       let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
       obtain ⟨gRef, hbdd, hlow⟩ :=
         chain_pullback_bounded_on_balls (I := I) b Ψ g r (D0 n) (Dhi n)
           (fun a ha y hy => Metric.ball_subset_closedBall
             (hJ (j₀ + n) ((le_max_right _ _).trans (Nat.le_add_right j₀ n)) a ha hy))
       have hbdd' : ∀ r q : ℕ, q ≤ r → ∀ K : Set (U n), IsCompact K → ∃ C : Real,
           ∀ k : ℕ, ∀ z ∈ K,
-            metricCovDerivNorm (I := I) q
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
               (gSeq n (ξ k - (j₀ + n))) (gRef r) z ≤ C := by
         intro r q hqr K hK
         obtain ⟨C, hC⟩ := hbdd r q hqr K hK
@@ -399,26 +401,26 @@ theorem exists_chain_pullback_metric_limits_on_balls
       exact ⟨ψ, hψ, gInf, by simpa only [Function.comp_apply] using hconv⟩)
     (fun n ξ ρ hρ hP => by
       let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
       obtain ⟨gInf, hconv⟩ := hP
       exact ⟨gInf, metric_subseq hconv hρ⟩)
     (fun n ξ m hP => by
       let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
       obtain ⟨gInf, hconv⟩ := hP
       exact ⟨gInf, metric_of_tail m hconv⟩)
   let gInf : ∀ n, SmoothRiemannianMetric I (U n) := fun n =>
     letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
     (hPφ n).choose
   refine ⟨j₀, hj₀, D0, hU, hmap, φ, hφ, gInf, fun n => ?_⟩
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
   exact (hPφ n).choose_spec
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_chain_pullback_metric_limits
     (b : ∀ j, M j)
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
@@ -428,28 +430,28 @@ theorem exists_chain_pullback_metric_limits
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (hdata : ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ p : ℕ, ∃ j₀ : ℕ,
       ∀ j : ℕ, j₀ ≤ j → ∀ l : ℕ,
-        Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) ((2 : ℝ) ^ j)) δ p
-          (chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
     ∃ j₀ : ℕ, 1 ≤ j₀ ∧
       let U : ∀ n, Opens (M (j₀ + n)) :=
         fun n => ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n)
-      ∃ _D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ _D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
           (g (j₀ + n)) (g ((j₀ + n) + k)),
         ∃ hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
         (∀ n,
-            (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
               M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
               (U (n + 1) : Set (M (j₀ + (n + 1)))) ) ∧
           ∃ φ : ℕ → ℕ, StrictMono φ ∧
           ∃ gInf : ∀ n, SmoothRiemannianMetric I (U n),
             ∀ n,
               letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
-              MetricCInfConvergenceOnCompacts (I := I)
+                (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
+              DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
                 (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
                   (φ k - (j₀ + n)))
                 (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n)) := by
@@ -460,8 +462,8 @@ theorem exists_chain_pullback_metric_limits
   obtain ⟨D⟩ := hJ j hj a
   exact chain_image_open (I := I) b Ψ hbase g hnorm ha D
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
   [∀ j, IsRiemannianManifold I (M j)] in
@@ -472,45 +474,45 @@ theorem exists_compatible_chain_pullback_metric_limits_on_balls
     (r : ℕ → ℝ) (hr : ∀ j, 0 < r j)
     (hdata : ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ p : ℕ, ∃ j₀ : ℕ,
       ∀ j : ℕ, j₀ ≤ j → ∀ l : ℕ,
-        Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) (r j)) δ p
-          (chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l))))
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l))))
     (himages : ∃ J : ℕ, ∀ j : ℕ, J ≤ j → ∀ a : ℕ, 1 ≤ a →
-      (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
         Metric.ball (b j) (r j) ⊆ Metric.ball (b (j + a)) (r (j + a))) :
     ∃ j₀ : ℕ, 1 ≤ j₀ ∧
       let U : ∀ n, Opens (M (j₀ + n)) :=
         fun n => ballOpen b r (j₀ + n)
-      ∃ _D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ _D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b (j₀ + n)) (r (j₀ + n))) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
           (g (j₀ + n)) (g ((j₀ + n) + k)),
         ∃ hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
         ∃ hmap : ∀ n,
-            (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
               M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
               (U (n + 1) : Set (M (j₀ + (n + 1)))),
           ∃ φ : ℕ → ℕ, StrictMono φ ∧
           ∃ gInf : ∀ n, SmoothRiemannianMetric I (U n),
             (∀ n,
               letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
-              MetricCInfConvergenceOnCompacts (I := I)
+                (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
+              DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
                 (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
                   (φ k - (j₀ + n)))
                 (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n))) ∧
             (∀ ε : ℝ, 0 < ε → ∀ p : ℕ, ∃ n₀ : ℕ,
               ∀ n : ℕ, n₀ ≤ n →
                 letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                  (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+                  (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
                 ∀ l q : ℕ, q ≤ p → ∀ x : U n,
-                  metricDerivNorm (I := I) q
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
                     (chainPullbackSeq (I := I) Ψ g (U n) (hU n) l)
                     (gInf n) (gInf n) x ≤ ε) ∧
             ∀ n,
-              let F : U n → U (n + 1) := PartialDiffeomorph.opensMap
-                (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+              let F : U n → U (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+                (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
               ∀ (x : U n) (v w : TangentSpace I x),
                 (gInf n).inner x v w =
                   (gInf (n + 1)).inner (F x)
@@ -525,16 +527,16 @@ theorem exists_compatible_chain_pullback_metric_limits_on_balls
   refine ⟨D₀, hU, hmap, φ, hφ, gInf, hconv, ?_, ?_⟩
   · intro ε hε p
     obtain ⟨δ, hδ0, hδ1, hδdim, hδbudget⟩ :=
-      exists_metric_reference_change_delta (E := E) p hε
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := E) p hε
     obtain ⟨jδ, hjδ⟩ := hdata δ hδ0 hδ1 p
     refine ⟨jδ, fun n hn => ?_⟩
     let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
     intro l q hqp x
     have hstage : jδ ≤ j₀ + n := by omega
-    let D : ∀ m, PartialDiffeomorphMetricApproximation (I := I)
+    let D : ∀ m, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (b (j₀ + n)) (r (j₀ + n))) δ p
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) m)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) m)
         (g (j₀ + n)) (g ((j₀ + n) + m)) :=
       fun m => Classical.choice (hjδ (j₀ + n) hstage m)
     have hUK : (U n : Set (M (j₀ + n))) ⊆
@@ -544,41 +546,41 @@ theorem exists_compatible_chain_pullback_metric_limits_on_balls
           Metric.ball (b (j₀ + n)) (r (j₀ + n)) ⊆
             Metric.closedBall (b (j₀ + n)) (r (j₀ + n)))
     have htail (m a : ℕ) (hap : a ≤ p) (y : U n) :
-        metricDerivNorm (I := I) a
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a
           (chainPullbackSeq (I := I) Ψ g (U n) (hU n) m)
           ((g (j₀ + n)).restrictOpen (I := I) (U n))
           ((g (j₀ + n)).restrictOpen (I := I) (U n)) y ≤ δ := by
       simpa only [chainPullbackSeq] using
-        pullback_metric_deriv_norm_le (I := I)
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) m) (U n) (hU n m) hUK
+        ApproximateIsometry.MetricApproximation.pullback_metric_deriv_norm_le (I := I)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) m) (U n) (hU n m) hUK
           (g (j₀ + n)) (g ((j₀ + n) + m)) (D m).forward hap y
     have hInfBase : ∀ y ∈ (Set.univ : Set (U n)), ∀ a, a ≤ p →
-        metricDerivNorm (I := I) a (gInf n)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gInf n)
           ((g (j₀ + n)).restrictOpen (I := I) (U n))
           ((g (j₀ + n)).restrictOpen (I := I) (U n)) y ≤ δ := by
       intro y _ a hap
-      exact MetricCInfConvergenceOnCompacts.metric_deriv_norm_le (I := I)
+      exact DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts.metric_deriv_norm_le (I := I)
         (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
           (φ k - (j₀ + n)))
         (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n))
         ((g (j₀ + n)).restrictOpen (I := I) (U n)) (hconv n)
         (fun k => htail (φ k - (j₀ + n)) a hap y)
-    exact metric_deriv_norm_reference_change_le (I := I) isOpen_univ
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le (I := I) isOpen_univ
       (chainPullbackSeq (I := I) Ψ g (U n) (hU n) l) (gInf n)
       ((g (j₀ + n)).restrictOpen (I := I) (U n)) p hδ0.le hδ1.le hδdim hδbudget
       (fun y _ a hap => htail l a hap y) hInfBase x (Set.mem_univ x) q hqp
   · intro n
     let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
     let _ : SigmaCompactSpace (U (n + 1)) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (U (n + 1)).isOpen)
-    let F : U n → U (n + 1) := PartialDiffeomorph.opensMap
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U (n + 1)).isOpen)
+    let F : U n → U (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
     intro x v w
-    have hleft := metricCInf_inner (I := I)
+    have hleft := DifferentialGeometry.Geometry.Metric.Convergence.metricCInf_inner (I := I)
       (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n) (φ k - (j₀ + n)))
       (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n)) (hconv n) x v w
-    have hright := metricCInf_inner (I := I)
+    have hright := DifferentialGeometry.Geometry.Metric.Convergence.metricCInf_inner (I := I)
       (fun k => chainPullbackSeq (I := I) Ψ g (U (n + 1)) (hU (n + 1))
         (φ k - (j₀ + (n + 1))))
       (gInf (n + 1)) ((g (j₀ + (n + 1))).restrictOpen (I := I) (U (n + 1)))
@@ -598,8 +600,8 @@ theorem exists_compatible_chain_pullback_metric_limits_on_balls
     have hleft' := Filter.Tendsto.congr' hevent hleft
     exact tendsto_nhds_unique hleft' hright
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_compatible_chain_pullback_metric_limits
     (b : ∀ j, M j)
@@ -610,42 +612,42 @@ theorem exists_compatible_chain_pullback_metric_limits
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (hdata : ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ p : ℕ, ∃ j₀ : ℕ,
       ∀ j : ℕ, j₀ ≤ j → ∀ l : ℕ,
-        Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+        Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b j) ((2 : ℝ) ^ j)) δ p
-          (chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j l) (g j) (g (j + l)))) :
     ∃ j₀ : ℕ, 1 ≤ j₀ ∧
       let U : ∀ n, Opens (M (j₀ + n)) :=
         fun n => ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n)
-      ∃ _D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      ∃ _D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
           (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
           (g (j₀ + n)) (g ((j₀ + n) + k)),
         ∃ hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source,
         ∃ hmap : ∀ n,
-            (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
               M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
               (U (n + 1) : Set (M (j₀ + (n + 1)))),
           ∃ φ : ℕ → ℕ, StrictMono φ ∧
           ∃ gInf : ∀ n, SmoothRiemannianMetric I (U n),
             (∀ n,
               letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
-              MetricCInfConvergenceOnCompacts (I := I)
+                (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
+              DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
                 (fun k => chainPullbackSeq (I := I) Ψ g (U n) (hU n)
                   (φ k - (j₀ + n)))
                 (gInf n) ((g (j₀ + n)).restrictOpen (I := I) (U n))) ∧
             (∀ ε : ℝ, 0 < ε → ∀ p : ℕ, ∃ n₀ : ℕ,
               ∀ n : ℕ, n₀ ≤ n →
                 letI : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-                  (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+                  (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
                 ∀ l q : ℕ, q ≤ p → ∀ x : U n,
-                  metricDerivNorm (I := I) q
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
                     (chainPullbackSeq (I := I) Ψ g (U n) (hU n) l)
                     (gInf n) (gInf n) x ≤ ε) ∧
             ∀ n,
-              let F : U n → U (n + 1) := PartialDiffeomorph.opensMap
-                (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+              let F : U n → U (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+                (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
               ∀ (x : U n) (v w : TangentSpace I x),
                 (gInf n).inner x v w =
                   (gInf (n + 1)).inner (F x)
@@ -659,5 +661,5 @@ theorem exists_compatible_chain_pullback_metric_limits
 
 end ApproxData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -31,10 +30,10 @@ variable {Q : Type u} [TopologicalSpace Q]
   [T2Space Q] [SigmaCompactSpace Q]
   [CompactSpace Q] [ConnectedSpace Q] [Inhabited Q]
   [LocallyPathConnectedSpace Q]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace Q]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace Q]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem sphereCover_one
     (hn : 1 < n)
     (g : SmoothRiemannianMetric (𝓡 n) Q)
@@ -46,20 +45,20 @@ theorem sphereCover_one
           g.inner x X Y * g.inner x X Y))
     (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p) :
     ∃ d : Diffeomorph (𝓡 n) (𝓡 n) (sphere (0 : A) 1)
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) ∞,
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) ∞,
       ∀ (x : sphere (0 : A) 1)
         (Y Z : TangentSpace (𝓡 n) x),
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+        (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
             (I := 𝓡 n)
             (DifferentialGeometry.scaleMetric
               (I := 𝓡 n) c hc g)).inner (d x)
             (mfderiv (𝓡 n) (𝓡 n)
               (d : sphere (0 : A) 1 →
-                DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+                DifferentialGeometry.Topology.Covering.UniversalCover Q)
               x Y)
             (mfderiv (𝓡 n) (𝓡 n)
               (d : sphere (0 : A) 1 →
-                DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+                DifferentialGeometry.Topology.Covering.UniversalCover Q)
               x Z) =
           (roundMetric (E := A) (n := n)).inner x Y Z := by
   classical
@@ -81,32 +80,32 @@ theorem sphereCover_one
   let : CompleteSpace Q := inferInstance
   let gUC :
       SmoothRiemannianMetric (𝓡 n)
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.liftedMetric
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
+    DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
       (I := 𝓡 n) g₁
   have :
       RegularSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.uc_regularSpace
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
+    DifferentialGeometry.Topology.Covering.UniversalCover.uc_regularSpace
       (𝓡 n)
   let : RiemannianBundle
       (fun x :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q =>
+          DifferentialGeometry.Topology.Covering.UniversalCover Q =>
         TangentSpace (𝓡 n) x) :=
     ⟨gUC.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
       (fun x :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q =>
+          DifferentialGeometry.Topology.Covering.UniversalCover Q =>
         TangentSpace (𝓡 n) x) :=
     ⟨gUC.inner, gUC.contMDiff.continuous, fun _ _ _ => rfl⟩
   let :
       PseudoEMetricSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.ucPseudoEMetricSpace
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
+    DifferentialGeometry.Topology.Covering.UniversalCover.ucPseudoEMetricSpace
       (I := 𝓡 n) (M := Q) gUC
   let :
       IsRiemannianManifold (𝓡 n)
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
     instIsRiemannianManifold (𝓡 n)
   have hEnormBase :
       ∀ (x : Q) (v : TangentSpace (𝓡 n) x),
@@ -116,7 +115,7 @@ theorem sphereCover_one
     rfl
   have hEnormCover :
       ∀ (x :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+          DifferentialGeometry.Topology.Covering.UniversalCover Q)
         (v : TangentSpace (𝓡 n) x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gUC.inner x v v)) := by
     intro x v
@@ -124,15 +123,15 @@ theorem sphereCover_one
     rfl
   let :
       CompleteSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.completeSpace_of_complete
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
+    DifferentialGeometry.Topology.Covering.UniversalCover.completeSpace_of_complete
       (I := 𝓡 n) (M := Q) g₁ hEnormBase hEnormCover
   let :
       LocallyPathConnectedSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
+        (DifferentialGeometry.Topology.Covering.UniversalCover Q) :=
     ChartedSpace.locallyPathConnectedSpace
       (EuclideanSpace ℝ (Fin n))
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+      (DifferentialGeometry.Topology.Covering.UniversalCover Q)
   let : RiemannianBundle
       (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x) :=
     roundBundle (A := A) (n := n)
@@ -157,16 +156,16 @@ theorem sphereCover_one
     simpa only using (round_enorm (A := A) (n := n))
   refine sphere_diffeo_one
     (A := A) (n := n) (J := 𝓡 n)
-    (N := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+    (N := DifferentialGeometry.Topology.Covering.UniversalCover Q)
     hn hRound gUC hEnormCover ?_ p q hpq hqneg
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.basePoint
+      (DifferentialGeometry.Topology.Covering.UniversalCover.basePoint
       (X := Q))
   change ∀ (x' :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q)
+      DifferentialGeometry.Topology.Covering.UniversalCover Q)
       (X Y Z : EuclideanSpace ℝ (Fin n)), _
   intro x' X Y Z
   exact
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.riemannOp_lift_one
+    DifferentialGeometry.Topology.Covering.UniversalCover.riemannOp_lift_one
       (I := 𝓡 n) (M := Q) g c hc hsec x' X Y Z
 
 end Geometry

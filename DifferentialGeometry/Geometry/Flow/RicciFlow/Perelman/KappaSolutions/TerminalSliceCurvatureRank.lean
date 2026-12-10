@@ -18,14 +18,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe uHF
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
   {H : Type uHF} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+  {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
   (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
 local instance terminalSliceCurvatureRankTopology : TopologicalSpace F.M := F.topology

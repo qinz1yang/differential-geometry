@@ -7,12 +7,11 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+
 
 noncomputable section
 
@@ -26,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def metricTensorField
     [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   let gInf : Bundle.ContMDiffRiemannianMetric I (∞ : WithTop ℕ∞) E
       (TangentSpace I : M -> Type _) :=
@@ -50,7 +49,7 @@ theorem metricTensorField_eval
     [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (x : M)
     (v : Fin 2 → TangentSpace I x) :
-    Tensor0SSpace.eval (metricTensorField (I := I) g x) v = g.inner x (v 0) (v 1) := by
+    TensorField.Tensor0SSpace.eval (metricTensorField (I := I) g x) v = g.inner x (v 0) (v 1) := by
   exact metricTensorField_apply g x v
 
 theorem nabla_metric_eval
@@ -62,7 +61,7 @@ theorem nabla_metric_eval
     (V : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov X
+    (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov X
       (metricTensorField (I := I) g) x)
         (fun a : Fin 2 => V a x) = 0 := by
   classical
@@ -95,7 +94,7 @@ theorem nabla_metric_eval
     rw [Fin.sum_univ_two]
     simp [A, B]
   have heval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V
       (metricTensorField (I := I) g) x
   rw [heval, hsum, hderiv]
@@ -108,13 +107,13 @@ theorem nabla_metric_zero
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
-    nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov X
+    TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov X
       (metricTensorField (I := I) g) x = 0 := by
   classical
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   let V : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -129,7 +128,7 @@ theorem nabla_metric_zero
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (basis (slots a))).choose_spec
   have hzero := nabla_metric_eval (I := I) cov g hmc X V x
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   convert hzero using 2
   · ext a
     exact (hV a).symm
@@ -141,14 +140,14 @@ theorem nabla_zero
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
-    nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X
-      (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) s) x = 0 := by
   classical
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   let V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -163,20 +162,20 @@ theorem nabla_zero
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (basis (slots a))).choose_spec
   have hzero :
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) s) x)
           (fun a : Fin s => V a x) = 0 := by
     have heval :=
-      nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+      TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) cov X V
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) s) x
     rw [heval]
     change mvfderiv (I := I) (fun _ : M => (0 : Real)) x (X x) -
       ∑ _ : Fin s, (0 : Real) = 0
     simp [mvfderiv]
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   convert hzero using 2
   · ext a
     exact (hV a).symm
@@ -186,11 +185,11 @@ theorem zero_realizes_nabla
     [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _)) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov
-      (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) s)
-      (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (s + 1)) := by
   intro X x slots
   rw [nabla_zero (I := I) s cov X x]
@@ -203,9 +202,9 @@ theorem zero_realizes_metric
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov (metricTensorField (I := I) g)
-      (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3) := by
   intro X x slots
   rw [nabla_metric_zero (I := I) cov g hmc X x]
@@ -220,13 +219,13 @@ theorem nabla_smul_metric
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     (f : M -> Real)
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f)
-    (df : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (df : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (hdf : ∀ x : M, ∀ v : TangentSpace I x,
       df x (fun _ : Fin 1 => v) = mvfderiv (I := I) f x v) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov
-      (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      (TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         f hf (metricTensorField (I := I) g))
       (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
@@ -246,14 +245,14 @@ theorem nabla_smul_metric
       (ContMDiffSection.exists_eq_at
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (slots a)).choose_spec
-  let metricSec : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let metricSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
     metricTensorField (I := I) g
   let mfun : M -> Real := fun y : M => metricSec y (fun a : Fin 2 => V a y)
   have hf_at : MDifferentiableAt I 𝓘(Real, Real) f x :=
     hf.contMDiffAt.mdifferentiableAt (by simp)
   have hm : MDifferentiableAt I 𝓘(Real, Real) mfun x := by
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt
+    exact (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       metricSec V x).mdifferentiableAt (by simp)
   have hprod :
@@ -262,17 +261,17 @@ theorem nabla_smul_metric
           mvfderiv (I := I) f x (X x) * mfun x := by
     exact Geometry.Operator.mvfderiv_mul (I := I) (f := f) (h := mfun) (X x) hf_at hm
   have hmetricReal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov metricSec
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) 3) := by
     simpa [metricSec] using zero_realizes_metric (I := I) cov g hmc
   have hmetricEval :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X V x
+    TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X V x
   have hnabla :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V
-      (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      (TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         f hf metricSec) x
   have hslots :
@@ -294,8 +293,8 @@ theorem nabla_smul_metric
         =
           mvfderiv (I := I) f x (X x) * metricSec x slots := by
           change (Bundle.continuousMultilinearMap.productFun
-              (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df x))
-              (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
+              (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df x))
+              (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
                 (Fin.cons (X x) slots) =
             mvfderiv (I := I) f x (X x) * metricSec x slots
           rw [Bundle.continuousMultilinearMap.product_fun_apply]
@@ -310,20 +309,20 @@ theorem nabla_smul_metric
             funext a
             fin_cases a <;> rfl
           rw [hleft, hright,
-            tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
-            tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+            TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+            TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
             hdf x (X x)]
       _ =
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X
-            (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+            (TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
               (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
               f hf metricSec) x slots := by
           rw [← hslots]
           rw [hnabla]
           have hfun :
               (fun p : M =>
-                (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+                (TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
                     (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
                     f hf metricSec p) (fun a : Fin 2 => V a p)) =
                 fun p : M => f p * mfun p := by
@@ -331,7 +330,7 @@ theorem nabla_smul_metric
             rfl
           have hcorr :
               (∑ a : Fin 2,
-                (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+                (TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
                     (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
                     f hf metricSec x)
                   (Function.update (fun b : Fin 2 => V b x) a
@@ -372,7 +371,7 @@ noncomputable def metricDerivsZero
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g) :
-    CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) cov (metricTensorField (I := I) g) where
   nablaA := 0
   nabla2A := 0
@@ -401,5 +400,5 @@ theorem metricDerivsZero_nabla2
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor

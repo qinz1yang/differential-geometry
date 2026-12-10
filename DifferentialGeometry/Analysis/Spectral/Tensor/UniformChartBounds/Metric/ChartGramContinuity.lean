@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -17,12 +15,12 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric
 
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -46,12 +44,12 @@ omit [T2Space M] in
 lemma chartGramMatrix_entry_continuousOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j)
+    ContinuousOn (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j)
       (chartAt H α).source := by
   have hsmooth :
-      ContMDiffOn I 𝓘(ℝ) ∞ (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j)
+      ContMDiffOn I 𝓘(ℝ) ∞ (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j)
         (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
   have h_set_eq : ((trivializationAt E (TangentSpace I) α).baseSet : Set M)
       = (chartAt H α).source :=
     trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M) α
@@ -111,8 +109,8 @@ theorem chartGramMatrix_entry_isBounded_on_compact
     (α : M) (i j : Fin (Module.finrank ℝ E))
     {K : Set M} (hK : IsCompact K) (hKsub : K ⊆ (chartAt H α).source) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ b ∈ K, |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j| ≤ C := by
-  have h_cont : ContinuousOn (fun b : M => |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j|)
+      ∀ b ∈ K, |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j| ≤ C := by
+  have h_cont : ContinuousOn (fun b : M => |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j|)
       (chartAt H α).source :=
     (chartGramMatrix_entry_continuousOn_chartSource (I := I) (M := M) g α i j).abs
   exact exists_bound_on_compact_of_continuousOn (α := α) _ h_cont hK hKsub
@@ -153,10 +151,10 @@ theorem chartInvGramMatrix_l1Sum_isBounded_on_pouTsupport
   set Kα : Set M := tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hKα_def
   have hKα_compact : IsCompact Kα :=
-    pouTsupport_isCompact (I := I) (M := M) α
+    ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α
   have hKα_sub_base :
       Kα ⊆ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α
   have hKα_sub_source : Kα ⊆ (chartAt H α).source := by
     have h_set_eq : ((trivializationAt E (TangentSpace I) α).baseSet : Set M)
         = (chartAt H α).source :=
@@ -167,9 +165,9 @@ theorem chartInvGramMatrix_l1Sum_isBounded_on_pouTsupport
       (I := I) (M := M) g α hKα_compact hKα_sub_source with ⟨C, hC_pos, hC_le⟩
   exact ⟨C, hC_pos, fun b hb => hC_le b hb⟩
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric
 
 end

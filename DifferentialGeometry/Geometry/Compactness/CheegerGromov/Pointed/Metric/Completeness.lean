@@ -17,17 +17,17 @@ universe u uE uH
 open Bundle
 open scoped Manifold ContDiff Bundle Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
-namespace MetricComplete
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem complete_of_lower
     {I : ModelWithCorners Real E H}
     (X : PointedRiemannianManifold.{u, uE, uH} (I := I))
@@ -101,8 +101,8 @@ theorem complete_of_lower
   let : @CompleteSpace X.M dS.toUniformSpace := hScomplete
   exact EMetric.completeSpace_of_edist_lower dS dT htop hc0 hctop hdist
 
-end MetricComplete
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete
 
 end

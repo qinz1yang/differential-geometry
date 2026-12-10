@@ -23,10 +23,8 @@ private theorem continuousOn_uncurry_of_time_lipschitz
   exact (htime s hs t ht x hx).trans
     (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal C) (abs_nonneg _))
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Time
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,7 +41,7 @@ theorem chartGram_jets_continuousOn_of_metric_time_lipschitz
       metricDerivNorm q (g s) (g t) R x ≤ L * |s - t|)
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
-      (chartGramOnE (I := I) (g q.1) p i j) q.2) (J ×ˢ C) := by
+      (Coordinates.chartGramOnE (I := I) (g q.1) p i j) q.2) (J ×ˢ C) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
@@ -55,12 +53,12 @@ theorem chartGram_jets_continuousOn_of_metric_time_lipschitz
     rintro y ⟨w, hw, rfl⟩
     rw [← extChartAt_source_eq_chartAt_source (I := I)]
     exact (extChartAt I p).map_target (hCt hw)
-  obtain ⟨B, hB, hjet⟩ := chartJet_sub_le (I := I) R p hKc hKchart r
+  obtain ⟨B, hB, hjet⟩ := Compactness.chartJet_sub_le (I := I) R p hKc hKchart r
   apply continuousOn_uncurry_of_time_lipschitz
-    (f := fun t y => iteratedFDeriv ℝ r (chartGramOnE (I := I) (g t) p i j) y)
+    (f := fun t y => iteratedFDeriv ℝ r (Coordinates.chartGramOnE (I := I) (g t) p i j) y)
     (J := J) (K := C) (C := B * (r + 1) * L)
   · intro t _ y hy
-    exact (((chartGramOnE_contDiffOn (I := I) (g t) p i j).contDiffAt
+    exact (((Coordinates.chartGramOnE_contDiffOn (I := I) (g t) p i j).contDiffAt
       ((isOpen_extChartAt_target (I := I) p).mem_nhds (hCt hy))).continuousAt_iteratedFDeriv
         (by exact_mod_cast le_top)).continuousWithinAt
   · intro s hs t ht y hy
@@ -80,4 +78,4 @@ theorem chartGram_jets_continuousOn_of_metric_time_lipschitz
     rw [hxy] at hb
     simpa only [mul_assoc] using hb
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Time

@@ -10,8 +10,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 noncomputable section
 
 open Set Function Filter Metric TopologicalSpace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -138,7 +138,7 @@ theorem boundedPlugSideCapMap_local (i : Fin B.sphereCount)
   have hc := (boundedPlugCapInteriorChart B i).isLocalDiffeomorphAt
     (𝓡 3) B.sphereCapCarrier.model ∞ (boundedPlugCapInteriorChart_mem B i _ (hn x hx))
   have hg := hr.comp B.sphereCapCarrier.model B.sphereCapCarrier.Carrier hc
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
   change boundedPlugSideCapMap B i y =
     boundedPlugCapInteriorChart B i (boundedPlugCapRadialDiffeomorph y)
@@ -151,7 +151,7 @@ theorem boundedPlugSideCapMap_local (i : Fin B.sphereCount)
 variable {W : CompactCarrier.{u}}
   (d : PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
-  (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
+  (hI : d.target ⊆ W.interior) {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
   (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
   (E : ElementaryPresentation W) {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -217,7 +217,7 @@ theorem boundedPlugSideBallMap_local (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
   let B := boundedPlugCutBoundary d hs hI A hA hav
   by_cases hc : ‖x‖ < 1
   · have hg := boundedPlugSideCapMap_local B i x hc
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
     filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hc] with y hy
     rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i y hy.le,
       boundedPlugSideCapMap_apply B i y hy.le]
@@ -236,7 +236,7 @@ theorem boundedPlugSideBallMap_local (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
       have hg := hl.comp B.sphereCapCarrier.model B.sphereCapCarrier.Carrier
         ((B.boundedPlugCapNormal i).isLocalDiffeomorphAt
           sphereSignedCollarModel B.sphereCapCarrier.model ∞ hn)
-      apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
+      apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
       obtain ⟨ε, hε, hε1, hnormal⟩ :=
         exists_boundedPlugSideBallMap_normal_germ d hs hI A hA hav E h hlin heq
       have hnx : |‖x‖ - 1| < ε := by simpa [he] using hε
@@ -247,7 +247,7 @@ theorem boundedPlugSideBallMap_local (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
       have hg := hl.comp B.sphereCapCarrier.model B.sphereCapCarrier.Carrier
         (boundedPlugCapShell_local d hs hI A hA hav E h hlin heq i
           (boundedPlugSidePolar x) hgt hx)
-      apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
+      apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
       filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hgt] with y hy
       exact boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i y hy
 

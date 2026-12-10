@@ -10,8 +10,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -35,5 +35,5 @@ theorem pointedLimit_noncompact_of_connected_noncompact_sources
   obtain ⟨_, _, _, _, _, _, hsourceCompact⟩ := hk0 k0 le_rfl
   exact (hnoncompact k0).noncompact_univ hsourceCompact.isCompact_univ
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -22,7 +22,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
   {D θcap q R : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
   {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -75,10 +75,10 @@ private theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_along_tra
     dsimp [θ₁]
     linarith
   obtain ⟨Cbirth, hCb, hB⟩ := hB ((θ₁ + 1) / 2) hΘ0 (by linarith) Ctime
-  let Dcap : ℝ := 2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+  let Dcap : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
     Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A + 1
-  have hDs : StandardCap.transitionEnd < Dcap := by
-    have := StandardCap.transitionEnd_pos
+  have hDs : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have : 0 ≤ Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     dsimp [Dcap]
@@ -122,7 +122,7 @@ include hphi hinit hrec hq hbirth hne hpar hscale hθcap hpinch hlast hder hnot 
 theorem depthExtendable_add_of_windowAnchorBound_at_birth
     {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar M : ℝ} (hT : 0 < Tstar) (hM : 0 ≤ M)
     (hext : ∀ T : ℝ, 0 < T → T < Tstar →
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T)
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T)
     (hanc : ∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((H (σ i)).toHistory.stageMetric
           ((H (σ i)).toHistory.activeStage (t (σ i))) (t (σ i))) (y (σ i))
@@ -136,7 +136,7 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
         metricScalarAt ((H (σ i)).toHistory.stageMetric ((H (σ i)).toHistory.activeStage w) w)
           (Bt.point ((H (σ i)).toHistory.activeStage w) le_rfl
             ((H (σ i)).toHistory.activeStage_mono hwt)) ≤ M * R (σ i)) :
-    ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ
+    EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ
       (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
   intro A hA
   have hRpos : ∀ n, 0 < R n := fun n =>
@@ -197,11 +197,11 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
     have hsc := scalar_abs_le_rm ((H n).toHistory.stageMetric ((H n).toHistory.activeStage v) v)
       (A₁.point ((H n).toHistory.activeStage v) ((H n).toHistory.activeStage_mono hva)
         ((H n).toHistory.activeStage_mono hvt))
-    have hfin : (Module.finrank ℝ (TangentSpace ThreeModel
+    have hfin : (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (A₁.point ((H n).toHistory.activeStage v) ((H n).toHistory.activeStage_mono hva)
           ((H n).toHistory.activeStage_mono hvt))) : ℝ) = 3 := by
-      change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
-      simp [ThreeSpace]
+      change ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℕ) : ℝ) = 3
+      simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     have hsq : Real.sqrt (normSq0S ((H n).toHistory.stageMetric ((H n).toHistory.activeStage v) v)
         (A₁.point ((H n).toHistory.activeStage v) ((H n).toHistory.activeStage_mono hva)
           ((H n).toHistory.activeStage_mono hvt)) 4
@@ -262,7 +262,7 @@ theorem exists_subseq_depthExtendable_all_at_birth_of_initialIdentification
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u})
     (hεW : ε ≤ crossingWindowNeckAccuracy.{u}) (σ₀ : ℕ → ℕ) (hσ₀ : StrictMono σ₀) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T →
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T := by
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T := by
   obtain ⟨ψ, hψ, hcase⟩ := exists_subseq_all_depth_or_maximal_window_at_birth
     hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch hlast hslabs hnc
     hε hεX hεW hRscalar hθcap hnot σ₀ hσ₀

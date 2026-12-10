@@ -166,12 +166,12 @@ theorem DoubleCoverDiagram.exists_projected_boundary_loop_homotopy
   have hclass : normalSystemLoopConjugacyClass S.basepoint δ r =
       normalSystemLoopConjugacyClass S.basepoint γ q := by
     calc
-      normalSystemLoopConjugacyClass S.basepoint δ r = FreeLoop.conjugacyClass δ S.basepoint :=
-        (FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong r ⟨δ, rfl⟩).symm
-      _ = FreeLoop.conjugacyClass γ S.basepoint :=
-        (FreeLoop.conjugacyClass_eq_of_homotopic ⟨B⟩ S.basepoint).symm
+      normalSystemLoopConjugacyClass S.basepoint δ r = DifferentialGeometry.Topology.LoopSpace.conjugacyClass δ S.basepoint :=
+        (DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong r ⟨δ, rfl⟩).symm
+      _ = DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ S.basepoint :=
+        (DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic ⟨B⟩ S.basepoint).symm
       _ = normalSystemLoopConjugacyClass S.basepoint γ q :=
-        FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩
+        DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩
   refine ⟨δ, r, ⟨B⟩, fun _ => rfl, ?_, ?_⟩
   · apply Subset.antisymm
     · rintro _ ⟨θ, rfl⟩

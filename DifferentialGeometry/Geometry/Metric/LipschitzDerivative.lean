@@ -8,7 +8,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry
 
@@ -37,11 +37,11 @@ theorem abs_mfderiv_le_of_lipschitz_riemannianEDist
     have hc : MDifferentiableAt 𝓘(ℝ, E) I c 0 := by
       change MDifferentiableAt 𝓘(ℝ, E) I
         (fun w : E => expMap (I := I) g x (show TangentSpace I x from w)) 0
-      exact (expMap_contMDiffAt_zero (I := I) g x).mdifferentiableAt one_ne_zero
+      exact (Smoothness.AtZero.expMap_contMDiffAt_zero (I := I) g x).mdifferentiableAt one_ne_zero
     have hcd : mfderiv 𝓘(ℝ, E) I c 0 = ContinuousLinearMap.id ℝ E := by
       change mfderiv 𝓘(ℝ, E) I
         (fun w : E => expMap (I := I) g x (show TangentSpace I x from w)) 0 = _
-      exact mfderiv_expMap_at_zero (I := I) g x
+      exact Smoothness.AtZero.mfderiv_expMap_at_zero (I := I) g x
     have hu_exp : HasMFDerivAt I 𝓘(ℝ, ℝ) u (c 0) (mfderiv I 𝓘(ℝ, ℝ) u x) := by
       rw [hc0]
       exact hux.hasMFDerivAt

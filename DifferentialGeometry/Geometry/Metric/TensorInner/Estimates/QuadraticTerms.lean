@@ -14,15 +14,14 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffSq metricDiffSq_def traceNormSq_le)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -35,31 +34,31 @@ variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private theorem routeProdSq (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
     normSq0S (I := I) g x 8
-        ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ) =
+        ((TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ) =
       normSq0S (I := I) g x 4 (A x) * normSq0S (I := I) g x 4 (B x) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  rw [Tensor0SBundle.normSq0S_domDomCongr (I := I) g x basis hinv σ]
-  exact normSq0S_product (I := I) g x basis hinv A B
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  rw [TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv σ]
+  exact TensorInner.Estimates.normSq0S_product (I := I) g x basis hinv A B
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_norm_sq_le (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
     normSq0S (I := I) g x 4 (curvatureQuadraticPairing (I := I) g σ A B x) ≤
       (Module.finrank Real E : Real) ^ 14 *
         (normSq0S (I := I) g x 4 (A x) * normSq0S (I := I) g x 4 (B x)) := by
-  let X : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let X : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 8 :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
-  let W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
+  let W : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 6 :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 6) g X
   have houter := traceNormSq_le (I := I) (s := 4) g x (W x)
@@ -68,9 +67,9 @@ theorem curvatureQuadraticPairing_norm_sq_le (g : SmoothRiemannianMetric I M) (�
       normSq0S (I := I) g x 8 (X x) =
         normSq0S (I := I) g x 4 (A x) * normSq0S (I := I) g x 4 (B x) := by
     have hXx :
-        X x = (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ := by
+        X x = (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ := by
       dsimp only [X]
-      exact Tensor0SField.domDomCongr_apply (∞ : WithTop ℕ∞) σ _ x
+      exact TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply (∞ : WithTop ℕ∞) σ _ x
     rw [hXx]
     exact routeProdSq (I := I) g σ A B x
   have hinner :
@@ -102,7 +101,7 @@ theorem curvatureQuadraticPairing_norm_sq_le (g : SmoothRiemannianMetric I M) (�
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticCombination_norm_sq_le (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
     normSq0S (I := I) g x 4 (curvatureQuadraticCombination (I := I) g A x) ≤
       16 * (Module.finrank Real E : Real) ^ 14 *
@@ -169,73 +168,73 @@ theorem curvatureQuadraticCombination_norm_sq_le (g : SmoothRiemannianMetric I M
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_sub (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
     curvatureQuadraticPairing (I := I) g σ A A - curvatureQuadraticPairing (I := I) g σ B B =
       curvatureQuadraticPairing (I := I) g σ (A - B) A + curvatureQuadraticPairing (I := I) g σ B (A - B) := by
   have hroute :
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A A) -
-        Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) B B) =
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A) +
-        Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B)) := by
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A A) -
+        TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B B) =
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A) +
+        TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B)) := by
     refine DFunLike.ext _ _ fun y => ?_
-    refine tensor0SSpace_ext (𝕜 := Real) 8 y fun V => ?_
-    change Tensor0SSpace.eval
-        ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) A A) -
-          Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) B B)) y) V =
-      Tensor0SSpace.eval
-        ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A) +
-          Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B))) y) V
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.eval_sub,
-      ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.eval_add,
-      Tensor0SField.domDomCongr_apply]
+    refine TensorField.tensor0SSpace_ext (𝕜 := Real) 8 y fun V => ?_
+    change TensorField.Tensor0SSpace.eval
+        ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+            (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A A) -
+          TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+            (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B B)) y) V =
+      TensorField.Tensor0SSpace.eval
+        ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+            (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A) +
+          TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+            (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B))) y) V
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.eval_sub,
+      ContMDiffSection.coe_add, Pi.add_apply, TensorField.Tensor0SSpace.eval_add,
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply]
     have hAA :
-        Tensor0SSpace.eval
-            ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A A y).domDomCongr σ) V =
-          Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A A y)
+        TensorField.Tensor0SSpace.eval
+            ((TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A A y).domDomCongr σ) V =
+          TensorField.Tensor0SSpace.eval (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A A y)
             (fun i => V (σ i)) := by
-      exact Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
+      exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
     have hBB :
-        Tensor0SSpace.eval
-            ((tensor0SFieldProduct (∞ : WithTop ℕ∞) B B y).domDomCongr σ) V =
-          Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) B B y)
+        TensorField.Tensor0SSpace.eval
+            ((TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B B y).domDomCongr σ) V =
+          TensorField.Tensor0SSpace.eval (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B B y)
             (fun i => V (σ i)) := by
-      exact Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
+      exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
     have hDA :
-        Tensor0SSpace.eval
-            ((tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A y).domDomCongr σ) V =
-          Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A y)
+        TensorField.Tensor0SSpace.eval
+            ((TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A y).domDomCongr σ) V =
+          TensorField.Tensor0SSpace.eval (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (A - B) A y)
             (fun i => V (σ i)) := by
-      exact Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
+      exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
     have hBD :
-        Tensor0SSpace.eval
-            ((tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B) y).domDomCongr σ) V =
-          Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B) y)
+        TensorField.Tensor0SSpace.eval
+            ((TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B) y).domDomCongr σ) V =
+          TensorField.Tensor0SSpace.eval (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) B (A - B) y)
             (fun i => V (σ i)) := by
-      exact Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
+      exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I) σ _ V
     rw [hAA, hBB, hDA, hBD]
-    rw [tensor0SField_product_eval, tensor0SField_product_eval,
-      tensor0SField_product_eval, tensor0SField_product_eval]
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.eval_sub]
+    rw [TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval,
+      TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.eval_sub]
     ring
   unfold curvatureQuadraticPairing
-  rw [← DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 4) g]
-  rw [← DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 6) g]
+  rw [← DifferentialGeometry.Geometry.Operator.traceFirstTwo_sub (I := I) (M := M) (s := 4) g]
+  rw [← DifferentialGeometry.Geometry.Operator.traceFirstTwo_sub (I := I) (M := M) (s := 6) g]
   rw [hroute]
   rw [metricTraceFirstTwoField_add (I := I) (M := M) (s := 6) g]
   rw [metricTraceFirstTwoField_add (I := I) (M := M) (s := 4) g]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) {Λ BH : Real} (hΛ0 : 0 ≤ Λ)
     (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
@@ -247,20 +246,20 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
         metricDiffSq (I := I) g₁ g₂ x *
           (normSq0S (I := I) g₁ x 4 (A x) *
             normSq0S (I := I) g₁ x 4 (B x)) := by
-  let X : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let X : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 8 :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
-  let Y1 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
+  let Y1 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 6 :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 6) g₁ X
-  let Y2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Y2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 6 :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 6) g₂ X
-  let Z1 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Z1 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ (Y1 - Y2)
-  let Z2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Z2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ Y2 -
       metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₂ Y2
@@ -281,9 +280,9 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
       normSq0S (I := I) g₁ x 8 (X x) = NA * NB := by
     rw [hNA, hNB]
     have hXx :
-        X x = (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ := by
+        X x = (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ := by
       dsimp only [X]
-      exact Tensor0SField.domDomCongr_apply (∞ : WithTop ℕ∞) σ _ x
+      exact TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply (∞ : WithTop ℕ∞) σ _ x
     rw [hXx]
     exact routeProdSq (I := I) g₁ σ A B x
   have hYD :
@@ -366,7 +365,7 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
     rw [show Z1 =
         metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ Y1 -
           metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ Y2 by
-      exact DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 4) g₁ Y1 Y2]
+      exact DifferentialGeometry.Geometry.Operator.traceFirstTwo_sub (I := I) (M := M) (s := 4) g₁ Y1 Y2]
     dsimp only [Z2]
     abel
   have hsplitx :
@@ -411,7 +410,7 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_difference_norm_sq_le (g₁ g₂ : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) {Λ BH : Real} (hΛ0 : 0 ≤ Λ)
     (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
@@ -496,7 +495,7 @@ theorem curvatureQuadraticPairing_difference_norm_sq_le (g₁ g₂ : SmoothRiema
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticCombination_difference_norm_sq_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) {Λ BH : Real} (hΛ0 : 0 ≤ Λ)
     (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)

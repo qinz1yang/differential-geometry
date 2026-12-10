@@ -39,13 +39,13 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open BusemannCocycle (poConfFactor)
-open Busemann (busemann horosphere)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann (poConfFactor)
+open DifferentialGeometry.Busemann (busemann horosphere)
 
 section
 
@@ -53,8 +53,8 @@ variable {n : ℕ} (hn : 1 ≤ n) (P : Subgroup (PO n 1)) (ξ : BoundaryH n)
   (hhor : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ ∧
     poConfFactor hn (γ : PO n 1) ξ = 1) (c : ℝ)
 
-local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMap.subAction hn P)
-local notation "π" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
+local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMaps.subAction hn P)
+local notation "π" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))
 
 theorem mem_image_horosphere_iff_quotientBusemann_eq (q : Q) :
     q ∈ π '' horosphere ξ c ↔ quotientBusemann hn P ξ hhor q = c := by
@@ -98,14 +98,14 @@ end
 
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
-local instance SmoothCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (Nat.le_add_left 1 m) P
+local instance SmoothCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) := EquivariantMaps.subAction (Nat.le_add_left 1 m) P
 
 local instance instContinuousConstSMulSmoothCylinder : ContinuousConstSMul P (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
 local instance instContMDiffConstSMulSmoothCylinder :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ P (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable [ProperlyDiscontinuousSMul P (HUpper (m + 1))]
   [IsCancelSMul P (HUpper (m + 1))]
@@ -295,4 +295,4 @@ theorem quotientOpenHoroballDiffeomorph_symm_apply_mk (p : HUpper (m + 1))
     let _ := quotientHorosphereChartedSpace P ξ hhor c
     (quotientOpenHoroballDiffeomorph P ξ hhor c q).2.val = c - B q.val := rfl
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

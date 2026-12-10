@@ -19,11 +19,11 @@ theorem christoffel_contDiffOn {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {K' : ℕ} (hb : ContDiffOn ℝ K' b U)
     (hco : ∀ x ∈ U, IsCoercive (b x)) (hK : 1 ≤ K') :
     ContDiffOn ℝ ((K' - 1 : ℕ) : ℕ∞ω)
-      (fun x => MetricKoszul.raisedKoszulOp (b x) (fderiv ℝ b x)) U := by
+      (fun x => Geodesic.Equation.MetricSpray.raisedKoszulOp (b x) (fderiv ℝ b x)) U := by
   obtain ⟨m, rfl⟩ : ∃ m, K' = m + 1 := ⟨K' - 1, by omega⟩
   rw [Nat.add_sub_cancel]
   rw [Nat.cast_add_one] at hb
-  exact MetricKoszul.raisedOp_contDiffOn_succ hU hb hco
+  exact Geodesic.Equation.raisedOp_contDiffOn_succ hU hb hco
 
 theorem exists_local_geodesic_flow_contDiffOn {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ContinuousDualEquiv E] [FiniteDimensional ℝ E] {U : Set E}
@@ -31,14 +31,14 @@ theorem exists_local_geodesic_flow_contDiffOn {E : Type*} [NormedAddCommGroup E]
     (hco : ∀ x ∈ U, IsCoercive (b x)) (hK : 2 ≤ K') {z₀ : E × E} (hz₀ : z₀.1 ∈ U) :
     ∃ (r : ℝ≥0) (ε : ℝ), 0 < (r : ℝ) ∧ 0 < ε ∧
       ∃ Φ : (E × E) × ℝ → E × E,
-        Analysis.ODE.Flow.IsLocalFlow (fun _ z => MetricKoszul.metricSpray b z) 0 z₀ r (-ε) ε Φ ∧
+        Analysis.ODE.Flow.IsLocalFlow (fun _ z => Geodesic.Equation.MetricSpray.metricSpray b z) 0 z₀ r (-ε) ε Φ ∧
         ContDiffOn ℝ ((K' - 1 : ℕ) : ℕ∞ω) Φ (closedBall z₀ (r : ℝ) ×ˢ Icc (-ε) ε) ∧
         MapsTo Φ (closedBall z₀ (r : ℝ) ×ˢ Icc (-ε) ε) (U ×ˢ univ) := by
   obtain ⟨m, rfl⟩ : ∃ m, K' = m + 1 + 1 := ⟨K' - 2, by omega⟩
   rw [Nat.cast_add_one] at hb
-  have hF : ContDiffOn ℝ (((m + 1 : ℕ) : ℕ∞) : ℕ∞ω) (MetricKoszul.metricSpray b)
+  have hF : ContDiffOn ℝ (((m + 1 : ℕ) : ℕ∞) : ℕ∞ω) (Geodesic.Equation.MetricSpray.metricSpray b)
       (U ×ˢ univ) := by
-    exact_mod_cast MetricKoszul.metricSpray_contDiffOn_succ hU hb hco
+    exact_mod_cast Geodesic.Equation.metricSpray_contDiffOn_succ hU hb hco
   have hz : z₀ ∈ U ×ˢ univ := ⟨hz₀, mem_univ _⟩
   obtain ⟨r, ε, hr, hε, Φ, hflow, hΦ, hmaps⟩ :=
     Analysis.ODE.exists_confined_isLocalFlow_contDiffOn_of_contDiffOn

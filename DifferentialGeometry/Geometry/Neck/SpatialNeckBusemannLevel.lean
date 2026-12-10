@@ -11,14 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,10 +29,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 include D
@@ -42,7 +42,7 @@ omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 private theorem lower_slice_busemann_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c)
-    (z : spatialNeckBuffer epsilon) (hz : z.val.2 = -(5 * Real.pi)) :
+    (z : SpatialNeck.spatialNeckBuffer epsilon) (hz : z.val.2 = -(5 * Real.pi)) :
     busemann c (W.embedding z) ≤ busemann c p := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hs : |-(5 * Real.pi)| < epsilon⁻¹ + 1 := by
@@ -59,7 +59,7 @@ private theorem upper_slice_busemann_ge (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)
     {c : ℝ≥0 → N} (hc : Isometry c)
-    (z : spatialNeckBuffer epsilon) (hz : z.val.2 = 5 * Real.pi) :
+    (z : SpatialNeck.spatialNeckBuffer epsilon) (hz : z.val.2 = 5 * Real.pi) :
     busemann c p ≤ busemann c (W.embedding z) := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hs : |5 * Real.pi| < epsilon⁻¹ + 1 := by
@@ -78,7 +78,7 @@ theorem busemann_level_subset_band (hEnorm : IsMetricNorm (I := I) h)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)
     {c : ℝ≥0 → N} (hc : Isometry c) :
     {q : N | busemann c q = busemann c p} ⊆
-      W.embedding '' {z : spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi} := by
+      W.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi} := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hp : |5 * Real.pi| < epsilon⁻¹ + 1 := by
     rw [abs_of_pos (by positivity : 0 < 5 * Real.pi)]
@@ -86,14 +86,14 @@ theorem busemann_level_subset_band (hEnorm : IsMetricNorm (I := I) h)
   have hn : |-(5 * Real.pi)| < epsilon⁻¹ + 1 := by rwa [abs_neg]
   have hcompl := (D.ordered_band (-(5 * Real.pi)) (5 * Real.pi) hn hp
     (by linarith [Real.pi_pos])).2.2
-  have hband : {z : spatialNeckBuffer epsilon | -(5 * Real.pi) ≤ z.val.2 ∧ z.val.2 ≤ 5 * Real.pi} =
-      {z : spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi} := by
+  have hband : {z : SpatialNeck.spatialNeckBuffer epsilon | -(5 * Real.pi) ≤ z.val.2 ∧ z.val.2 ≤ 5 * Real.pi} =
+      {z : SpatialNeck.spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi} := by
     ext z
     exact abs_le.symm
   rw [hband] at hcompl
   intro q hq
   by_contra hnot
-  have hout : q ∈ (W.embedding '' {z : spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi})ᶜ := hnot
+  have hout : q ∈ (W.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | |z.val.2| ≤ 5 * Real.pi})ᶜ := hnot
   rw [hcompl] at hout
   rcases hout with hi | ho
   · exact (D.busemann_inward_lt hEnorm hsmall hc hi).ne hq
@@ -102,12 +102,12 @@ theorem busemann_level_subset_band (hEnorm : IsMetricNorm (I := I) h)
 theorem exists_vertical_busemann_level (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)
-    {c : ℝ≥0 → N} (hc : Isometry c) (y : SpatialNeckSphere) :
-    ∃ z : spatialNeckBuffer epsilon, z.val.1 = y ∧ |z.val.2| ≤ 5 * Real.pi ∧
+    {c : ℝ≥0 → N} (hc : Isometry c) (y : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) :
+    ∃ z : SpatialNeck.spatialNeckBuffer epsilon, z.val.1 = y ∧ |z.val.2| ≤ 5 * Real.pi ∧
       busemann c (W.embedding z) = busemann c p := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hab : -(5 * Real.pi) ≤ 5 * Real.pi := by linarith [Real.pi_pos]
-  let lift : Icc (-(5 * Real.pi)) (5 * Real.pi) → spatialNeckBuffer epsilon := fun t =>
+  let lift : Icc (-(5 * Real.pi)) (5 * Real.pi) → SpatialNeck.spatialNeckBuffer epsilon := fun t =>
     ⟨(y, t.val), by
       have ht := t.property
       change -epsilon⁻¹ - 1 < t.val ∧ t.val < epsilon⁻¹ + 1
@@ -115,7 +115,7 @@ theorem exists_vertical_busemann_level (hEnorm : IsMetricNorm (I := I) h)
   have hlift : Continuous lift := by
     apply Continuous.subtype_mk
     exact continuous_const.prodMk continuous_subtype_val
-  let β : ℝ → spatialNeckBuffer epsilon := lift ∘ projIcc (-(5 * Real.pi)) (5 * Real.pi) hab
+  let β : ℝ → SpatialNeck.spatialNeckBuffer epsilon := lift ∘ projIcc (-(5 * Real.pi)) (5 * Real.pi) hab
   have hβ : Continuous β := hlift.comp continuous_projIcc
   let f : ℝ → ℝ := busemann c ∘ W.embedding ∘ β
   have hf : Continuous f := (lipschitzWith_busemann hc).continuous.comp (W.embedding.continuous.comp hβ)
@@ -136,10 +136,10 @@ theorem busemann_level_ediam_bounds (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)
     {c : ℝ≥0 → N} (hc : Isometry c) :
-    ENNReal.ofReal (11 / 12 * spatialNeckScale h p * Real.pi) ≤
+    ENNReal.ofReal (11 / 12 * SpatialNeck.spatialNeckScale h p * Real.pi) ≤
       Metric.ediam {q : N | busemann c q = busemann c p} ∧
     Metric.ediam {q : N | busemann c q = busemann c p} ≤
-      ENNReal.ofReal (11 * Real.pi * spatialNeckScale h p) := by
+      ENNReal.ofReal (11 * Real.pi * SpatialNeck.spatialNeckScale h p) := by
   constructor
   · obtain ⟨z, hz, hzband, hzlevel⟩ := D.exists_vertical_busemann_level hEnorm hsmall hsec hc (-yStar)
     have hlower := W.marked_antipodal_edist_lower hsmall z hzband hz
@@ -154,10 +154,10 @@ theorem busemann_level_diam_bounds (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)
     {c : ℝ≥0 → N} (hc : Isometry c) :
-    11 / 12 * spatialNeckScale h p * Real.pi ≤
+    11 / 12 * SpatialNeck.spatialNeckScale h p * Real.pi ≤
       Metric.diam {q : N | busemann c q = busemann c p} ∧
     Metric.diam {q : N | busemann c q = busemann c p} ≤
-      11 * Real.pi * spatialNeckScale h p := by
+      11 * Real.pi * SpatialNeck.spatialNeckScale h p := by
   obtain ⟨hlower, hupper⟩ := D.busemann_level_ediam_bounds hEnorm hsmall hsec hc
   have hfinite : Metric.ediam {q : N | busemann c q = busemann c p} ≠ ⊤ :=
     ne_of_lt (hupper.trans_lt ENNReal.ofReal_lt_top)
@@ -165,6 +165,6 @@ theorem busemann_level_diam_bounds (hEnorm : IsMetricNorm (I := I) h)
   exact ⟨(ENNReal.ofReal_le_iff_le_toReal hfinite).mp hlower,
     ENNReal.toReal_le_of_le_ofReal (by positivity) hupper⟩
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData

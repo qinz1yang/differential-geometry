@@ -74,7 +74,7 @@ def allardHypotheses (V : Varifold n U) (H : E → E) (p δ ρ : ℝ) : Prop :=
       ∀ᵐ x ∂((μHE[n] : Measure E).restrict M), 1 ≤ θ x) ∧
     (0 : E) ∈ V.supportInDomain ∧ closedBall (0 : E) ρ ⊆ U ∧
     V.weight (closedBall 0 ρ) ≤ ENNReal.ofReal ((1 + δ) *
-      (Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume n * ρ ^ n)) ∧
+      (DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume n * ρ ^ n)) ∧
     V.scaledLpNorm H p 0 ρ ≤ ENNReal.ofReal δ
 
 def regularSet (V : Varifold n U) : Set E :=

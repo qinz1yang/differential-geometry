@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle TopologicalSpace DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
@@ -25,15 +25,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem incoming_dist_le_terminal_of_ricci
-    {P : OrientedThreeStage.{u}} {b e a c C ℓ : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b e a c C ℓ : ℝ}
     (G : P.IncomingSlab b e) (L : G.TerminalLimitMetric)
     (hbc : b ≤ c) (hce : c < e) (hac : a ≤ c) (hC : 0 < C) (hℓ : 0 ≤ ℓ)
     (x y : G.terminalRegularOpen)
     (hterminal : riemannianEDistOf L.metric x y ≤ ENNReal.ofReal ℓ)
-    (hRic : ∀ v ∈ Ioo c e, ∀ z : P.Carrier, ∀ w : TangentSpace ThreeModel z,
+    (hRic : ∀ v ∈ Ioo c e, ∀ z : P.Carrier, ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (G.flow.metric v) x.val z <
           ENNReal.ofReal (Real.sqrt (3 * (v - a) / C)) ∨
         riemannianEDistOf (G.flow.metric v) y.val z <
@@ -48,15 +48,15 @@ theorem incoming_dist_le_terminal_of_ricci
           16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
         ℓ' + 16 * Real.sqrt (C / 3) * Real.sqrt (e - a) ∧
       riemannianEDistOf (G.flow.metric c) x.val y.val ≠ ⊤ := by
-    let : RiemannianBundle (TangentSpace ThreeModel : G.terminalRegularOpen → Type _) :=
+    let : RiemannianBundle (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : G.terminalRegularOpen → Type _) :=
       ⟨L.metric.toRiemannianMetric⟩
-    have hlt : riemannianEDist ThreeModel x y < ENNReal.ofReal ℓ' :=
+    have hlt : riemannianEDist DifferentialGeometry.Topology.Manifold.Background.ThreeModel x y < ENNReal.ofReal ℓ' :=
       hterminal.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hℓ.trans_lt hℓ')).mpr hℓ')
     obtain ⟨γ, hγ0, hγ1, hγ, hlen, _, _⟩ :=
       exists_lt_locally_constant_of_riemannianEDist_lt hlt zero_lt_one
     have hlen' : metricPathELength L.metric γ 0 1 < ENNReal.ofReal ℓ' := hlen
     let γ' : ℝ → P.Carrier := Subtype.val ∘ γ
-    have hγ' : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ' :=
+    have hγ' : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ' :=
       (contMDiff_subtype_val (n := 1)).comp hγ
     have hdist (v : ℝ) : riemannianEDistOf (G.flow.metric v) x.val y.val ≤
         metricPathELength (G.flow.metric v) γ' 0 1 := by
@@ -126,14 +126,14 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def traceEDist (H : ObservedHistory.{u})
+def traceEDist (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -142,7 +142,7 @@ def traceEDist (H : ObservedHistory.{u})
     (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
     (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
 
-theorem traceEDist_at_stage (H : ObservedHistory.{u})
+theorem traceEDist_at_stage (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -154,7 +154,7 @@ theorem traceEDist_at_stage (H : ObservedHistory.{u})
   subst j
   rfl
 
-theorem dist_trace_le (H : ObservedHistory.{u})
+theorem dist_trace_le (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -168,7 +168,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
         Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage v)
           (H.activeStage_mono hav) z))
     (hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), (a : ℝ) < v →
-      ∀ z : (H.stageAt v).Carrier, ∀ w : TangentSpace ThreeModel z,
+      ∀ z : (H.stageAt v).Carrier, ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal (Real.sqrt (3 * ((v : ℝ) - a) / C)) ∨
@@ -196,7 +196,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
   have hRicStage (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hva : (a : ℝ) < v) (j : Fin (H.eventCount + 1)) (hj : H.activeStage v = j)
       (haj : H.activeStage a ≤ j) (hjt : j ≤ H.activeStage t) :
-      ∀ z : (H.stage j).Carrier, ∀ w : TangentSpace ThreeModel z,
+      ∀ z : (H.stage j).Carrier, ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (riemannianEDistOf (H.stageMetric j v) (X.point j haj hjt) z <
             ENNReal.ofReal (Real.sqrt (3 * ((v : ℝ) - a) / C)) ∨
           riemannianEDistOf (H.stageMetric j v) (A.point j haj hjt) z <
@@ -327,7 +327,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
       rw [hxm, hym] at hevent
       exact hslab i.castSucc haj hjt e het (H.event i).incoming (H.event i).terminal
         (fun w hw hwe => activeStage_on_event H i w ⟨hw, hwe⟩)
-        (fun w _ => by simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc])
+        (fun w _ => by simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc])
         xm ym rfl rfl (hevent.trans hedist) v hav hvt
         (by simpa only [hj] using H.activeStage_time_le v)
         (time_lt_of_activeStage_lt H v i.succ (hj.symm ▸ i.castSucc_lt_succ))

@@ -21,23 +21,19 @@ open scoped Bundle ContDiff ENNReal Manifold Topology
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  (modelVolume euclideanUnitBallVolume collapseBallVolume_eq_comparison
-   localBishopGromov_cross_sectional_three localBishopGromov_relative_ratios_sectional_three
-   sectionalThree_volume_upper_at_modified_scale sectionalThree_volume_lower_at_modified_scale
-   ballVolume_ratio_at_curvature_scale sectional_lower_on_ball_of_le_curvatureRadius)
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+open DifferentialGeometry.Geometry.Comparison.Volume.Model (modelVolume euclideanUnitBallVolume)
+open DifferentialGeometry.Geometry.Comparison.Volume (collapseBallVolume_eq_comparison localBishopGromov_cross_sectional_three localBishopGromov_relative_ratios_sectional_three sectionalThree_volume_upper_at_modified_scale sectionalThree_volume_lower_at_modified_scale ballVolume_ratio_at_curvature_scale sectional_lower_on_ball_of_le_curvatureRadius)
+open DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_restrictOpen_iff
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
@@ -60,8 +56,8 @@ theorem sectionalBoundedBelowAt_restrictOpen_iff
   · intro h v w
     exact (hGram v w).trans_le ((h v w).trans_eq (hRm v w).symm)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (hdim : Module.finrank ℝ E = 3) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
@@ -103,8 +99,8 @@ theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
       let := inducedEMetricSpace (g.restrictOpen C)
       exact hgC.complete
     have hEnorm := isMetricNorm_of_smoothRiemannianMetric (g.restrictOpen C)
-    rw [VolumeComparison.collapseBallVolume_eq_comparison (g.restrictOpen C) hEnorm]
-    exact VolumeComparison.localBishopGromov_upper_sectional_three
+    rw [Volume.collapseBallVolume_eq_comparison (g.restrictOpen C) hEnorm]
+    exact Volume.localBishopGromov_upper_sectional_three
       (g.restrictOpen C) hEnorm hdim xC hκ hs hsecC
   have hsub : riemannianBallOf g x s ⊆ (C : Set M) :=
     Geometry.Metric.edistOf_ball_subset_connCompOpen g x s
@@ -112,7 +108,7 @@ theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
   have : BorelSpace M := ⟨rfl⟩
   have hcont : Continuous (fun q => riemannianEDistOf g x q) := by
     let : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-    exact Geometry.Riemannian.continuous_riemannianEDist g x
+    exact Comparison.Distance.continuous_riemannianEDist g x
   have hmeas : MeasurableSet (riemannianBallOf g x s) :=
     (isOpen_lt hcont continuous_const).measurableSet
   have hvol := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
@@ -123,8 +119,8 @@ theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
 
 section MovedInstances
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section ComparisonMoves
 
@@ -136,7 +132,7 @@ private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
     (h : ∀ [NeZero (Module.finrank ℝ E)] [PseudoEMetricSpace M]
       [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
       [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [CompleteSpace M],
-      IsMetricNorm (I := I) g → P) : P := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g → P) : P := by
   have : T3Space M := by
     let := Manifold.metrizableSpace I M
     infer_instance
@@ -247,8 +243,8 @@ theorem ballVolume_lt_top_of_riemannianMetricComplete {g : SmoothRiemannianMetri
     ballVolume g p r < ⊤ := by
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  have : IsFiniteMeasureOnCompacts (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+  have : IsFiniteMeasureOnCompacts (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   have hsub : riemannianBallOf g p r ⊆ riemannianClosedBallOf g p r := fun q hq => by
     change riemannianEDistOf (I := I) g p q < ENNReal.ofReal r at hq
     exact hq.le
@@ -288,7 +284,7 @@ theorem ballVolume_lower_near_curvature_scale
     intro x hx
     exact sectional_lower_on_ball_of_le_curvatureRadius g p hR hscale
       (riemannianBallOf_mono g p (half_le_self hR.le) hx)
-  have hnear := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_lower_of_nearby_center g hg p q
+  have hnear := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_lower_of_nearby_center g hg p q
     (s := R / 2) (w := w * Real.exp (-4) / 8) (half_pos hR) hr
     (by linarith : r ≤ (R / 2) / 2)
     (by simpa only [show (R / 2) / 4 = R / 8 by ring] using hq) hsec
@@ -346,7 +342,7 @@ theorem ballVolume_rescaled_two_le_of_buffer [CompleteSpace M'] (hdim : Module.f
       lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal h2L)
     refine (hsec y hy').mono (neg_le_neg ?_)
     exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) h2L 2)
-  have hupper := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume_rescaled_two_le_of_attained g hg hdim p hw hr hρ hrρ hvol hsec2
+  have hupper := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_rescaled_two_le_of_attained g hg hdim p hw hr hρ hrρ hvol hsec2
   have hscale : scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g =
       scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g := by
     simp only [inv_pow]
@@ -367,20 +363,20 @@ end MovedInstances
 
 
 theorem ballVolume_le_modelVolume_three {M : Type*} [TopologicalSpace M]
-    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g) (x : M)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (hg : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g) (x : M)
     {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
     (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
     ballVolume g x s ≤ ENNReal.ofReal (modelVolume (-κ) 3 s) := by
-  exact ballVolume_le_modelVolume_of_sectional_lower_on_ball g hg (by simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]) x hκ hs hsec
+  exact ballVolume_le_modelVolume_of_sectional_lower_on_ball g hg (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) x hκ hs hsec
 
 end DifferentialGeometry.Geometry.Comparison.Volume
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open MeasureTheory Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -391,11 +387,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem riemannianVolumeMeasure_riemannianClosedBallOf_lt_top {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g) (p : M) (r : ℝ) :
-    riemannianVolumeMeasure I M g (riemannianClosedBallOf g p r) < ⊤ := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g (riemannianClosedBallOf g p r) < ⊤ := by
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+  have : IsFiniteMeasureOnCompacts (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) :=
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   exact (hg.closedEBall_isCompact p r).measure_lt_top
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Geometry.Comparison.Volume

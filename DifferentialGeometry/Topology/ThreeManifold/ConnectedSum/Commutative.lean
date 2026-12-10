@@ -353,14 +353,14 @@ theorem nonempty_diffeomorph_connectedSum_comm (M : ConnectedClosedOrientedManif
   ⟨connectedSumCommDiffeomorph M N⟩
 
 theorem nonempty_diffeomorph_connectedSum_sphere_left
-    (X : ConnectedClosedOrientedManifold.{u} 3) (P : SphereUnitFilling.S3)
+    (X : ConnectedClosedOrientedManifold.{u} 3) (P : ThreeManifold.ConnectedSum.SphereUnitFilling.S3)
     (h : ∃ d : OrientedBallChart standardThreeSphereLift.{u}.toClosedOrientedManifold,
       ∀ u : csE3, ULift.down (d.toBallChart.chart u)
-        = (SphereUnitFilling.sphereBallChart P).chart u) :
+        = (ThreeManifold.ConnectedSum.SphereUnitFilling.sphereBallChart P).chart u) :
     Nonempty ((connectedSum standardThreeSphereLift.{u} X).toClosedOrientedManifold.Carrier
       ≃ₘ⟮𝓡 3, 𝓡 3⟯ X.toClosedOrientedManifold.Carrier) := by
   obtain ⟨e₁⟩ := nonempty_diffeomorph_connectedSum_comm standardThreeSphereLift.{u} X
-  obtain ⟨e₂⟩ := ConnectedSumUnit.nonempty_diffeomorph_connectedSum_sphere_right X P h
+  obtain ⟨e₂⟩ := ThreeManifold.ConnectedSum.nonempty_diffeomorph_connectedSum_sphere_right X P h
   exact ⟨e₁.trans e₂⟩
 
 end DifferentialGeometry.Topology

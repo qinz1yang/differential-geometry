@@ -15,7 +15,7 @@ noncomputable section
 open Module
 open scoped ComplexOrder
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -23,7 +23,7 @@ theorem finite_orthogonal_sum_eq_zero (K : Type*) [instG : Group K] [instF : Fin
     (rho : K →* Matrix (Fin 3) (Fin 3) ℝ)
     (ho : ∀ g, (rho g).transpose * rho g = 1)
     (ht : (∑ g : K, (rho g).trace) = 0) : (∑ g : K, rho g) = 0 :=
-  DifferentialGeometry.Geometry.OrthogonalThree.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
+  DifferentialGeometry.Geometry.Affine.Crystallographic.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
     K rho ho ht
 
 theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
@@ -85,7 +85,7 @@ theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     norm_num at he
     exact he.symm
   have hsum :=
-    DifferentialGeometry.Geometry.OrthogonalThree.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
+    DifferentialGeometry.Geometry.Affine.Crystallographic.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
       H rho ho ht
   have hlin : (∑ a : H, a.val.toLinearMap) = 0 := by
     apply (LinearMap.toMatrix e.toBasis e.toBasis).injective
@@ -96,4 +96,4 @@ theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
   have he := congrArg (fun f : E3 →ₗ[ℝ] E3 => f u) hlin
   simpa only [LinearMap.sum_apply, LinearMap.zero_apply] using he
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

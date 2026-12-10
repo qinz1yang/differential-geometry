@@ -42,7 +42,7 @@ private theorem exists_embedded_disk_approximation
         Tendsto (fun j => fderiv ℝ (w j) z) atTop (𝓝 (fderiv ℝ (e ∘ diskExtension v) z)) := by
   let _ : Nonempty M := ⟨v ⟨0, by simp⟩⟩
   obtain ⟨N, n, e, r, U, hNv, he, hesupp, _, _, hU, heNU, hr, hleftN⟩ :=
-    exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
       (isCompact_range v.continuous) (Set.range_nonempty v)
   have hleft (p : M) (hp : p ∈ Set.range v) : r (e p) = p := hleftN p (hNv hp)
   have heU : e '' Set.range v ⊆ U := image_mono hNv |>.trans heNU
@@ -65,7 +65,7 @@ private theorem exists_embedded_disk_approximation
     rw [diskExtension_coe]
     exact congrArg e (congrArg (fun f : freeLoop M => f θ) htrace)
   obtain ⟨w, B, hB, hws, hwtr, hwD, hwu, hwd⟩ :=
-    exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv hLip γe hγe htre
+    Calculus.exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv hLip γe hγe htre
   obtain ⟨K, hK, hKU, heK, hwK⟩ := exists_isCompact_mapsTo_of_tendstoUniformlyOn
     ((isCompact_range v.continuous).image he.continuous) hU heU
       (fun z _ => ⟨diskExtension v z, mem_range_self (diskRetraction z), rfl⟩) hwu

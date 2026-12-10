@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLi
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -15,8 +14,6 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -25,17 +22,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem dcapU_pos (m : ℕ) :
-    StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + m := by
+    DifferentialGeometry.Geometry.Neck.transitionEnd < DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m := by
   have : (0 : ℝ) ≤ m := m.cast_nonneg
   linarith
 
 def capPtU (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -52,7 +49,7 @@ def capPtU (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -60,11 +57,11 @@ def capPtU (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y) :
     ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop :=
   fun A s y => ∃ m : ℕ,
-    kcapPt Hp hKcap (fun _ => StandardCap.transitionEnd + 1 + m) (fun _ => dcapU_pos m) A s y
+    kcapPt Hp hKcap (fun _ => DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m) (fun _ => dcapU_pos m) A s y
 
 theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -81,7 +78,7 @@ theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProf
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -98,7 +95,7 @@ theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProf
   refine ⟨(hKcap A hA).choose, 1, 0, hspec.1, le_rfl, ?_⟩
   intro s _ y _ _ hc z hz
   obtain ⟨m, hc⟩ := hc
-  have hT' := (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose_spec
+  have hT' := (hspec.2.2 (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m) (dcapU_pos m)).choose_spec
   rw [kcapPt, dite_eq_left hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
@@ -127,7 +124,7 @@ theorem htrace_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
         (B : BackwardPointTrace (sliceHistory F (s i)).toHistory j.succ
           (Fin.last (sliceHistory F (s i)).eventCount) hl (y i))
         (b : ((sliceHistory F (s i)).toHistory.event j).RetainedBoundaryIndex)
-        (x : standardCapWindow p.modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < D i + 1 ∧
           (s i).time - (sliceHistory F (s i)).time j.succ ≤
             θ * (((records j hj).static b).neck.scale)⁻¹) :
@@ -156,7 +153,7 @@ theorem htrace_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
           Nonempty (BackwardPointTrace (sliceHistory F (s i)).toHistory first
             (Fin.last (sliceHistory F (s i)).eventCount) (Fin.le_last first) w.val) := by
   obtain ⟨phi, hphi, hpin⟩ := slice_pinching Hp
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   refine RetainedCoreHistory.traced_buffer_of_chain_traces (fun i => sliceHistory F (s i))
     (fun i => (s i).time) (fun i => sliceSlab F (s i))
     (fun i => ⟨y i, mem_slice_terminalRegularOpen F (s i) (y i)⟩) hQ (Kc := 1) (lam := 0)
@@ -189,7 +186,7 @@ theorem htrace_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
 
 theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -206,7 +203,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -244,21 +241,21 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
           Nonempty (BackwardPointTrace (sliceHistory F (s i)).toHistory first
             (Fin.last (sliceHistory F (s i)).eventCount) (Fin.le_last first) w.val) := by
   classical
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hspec := (hKcap A hA).choose_spec.choose_spec.choose_spec
   have hθ : 0 < (hKcap A hA).choose_spec.choose_spec.choose := hspec.2.1
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-    (StandardCap.transitionEnd + 1) (by linarith)
+    (DifferentialGeometry.Geometry.Neck.transitionEnd + 1) (by linarith)
   have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min (by norm_num) hε₀
   choose T5 hT5 using fun m : ℕ =>
-    hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
+    hP5 (32 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
   let T' : ℕ → ℝ := fun m =>
-    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose
+    (hspec.2.2 (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + m) (dcapU_pos m)).choose
   let Thr : ℕ → ℝ := fun m => max (T' m) (T5 m + (hKcap A hA).choose_spec.choose_spec.choose)
   let Pn : ℕ → ℕ → Prop := fun n m => ∀ m' ≤ m, Thr m' ≤ (s n).time
   let mn : ℕ → ℕ := fun n => Nat.findGreatest (Pn n) n
   let D : ℕ → ℝ := fun n =>
-    if Pn n 0 then StandardCap.transitionEnd + 1 + (mn n : ℝ) else 0
+    if Pn n 0 then DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + (mn n : ℝ) else 0
   have hD : Tendsto D atTop atTop := by
     rw [tendsto_atTop]
     intro b
@@ -285,7 +282,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
     by_contra h0
     simp only [D, h0, ↓reduceIte] at hDn
     exact lt_irrefl _ hDn
-  have hDeq : D n = StandardCap.transitionEnd + 1 + (mn n : ℝ) := by simp only [D, h0, ↓reduceIte]
+  have hDeq : D n = DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + (mn n : ℝ) := by simp only [D, h0, ↓reduceIte]
   have hPm : Pn n (mn n) := Nat.findGreatest_spec (Nat.zero_le n) h0
   have hThr := hPm (mn n) le_rfl
   have hT'le : T' (mn n) ≤ (s n).time := (le_max_left _ _).trans hThr
@@ -305,7 +302,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
   have hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow := fun i hi b =>
     linkedCanonicalWindow_hasCanonicalWindow _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn n : ℝ) := Nat.cast_nonneg _
-  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by linarith
+  have hmodel : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ p.modelRadius := by linarith
   refine ⟨p, records, hcan, fun i hi b z => hsc _ hmodel (hζp.trans (min_le_right _ _)) hmp _
     (hcan i hi b) z, hζp.trans (min_le_left _ _), by rw [hDeq]; linarith, ?_⟩
   rw [hDeq]

@@ -7,11 +7,11 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
 noncomputable section
 
-open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.PointwiseInner
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -28,8 +28,8 @@ noncomputable def covariantTensorInnerPointwise :
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           covariantTensorInnerPointwise s g x
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
 
 lemma tensorInnerPointwise_0s_zero_arity
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -44,8 +44,8 @@ lemma tensorInnerPointwise_0s_succ
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           covariantTensorInnerPointwise (I := I) (M := M) s g x
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := rfl
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := rfl
 
 noncomputable def tensorInnerPointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
@@ -59,7 +59,7 @@ noncomputable def tensorPointwiseNorm
     (S : TensorRSModel r s ℝ E) : ℝ :=
   Real.sqrt (tensorInnerPointwise (I := I) (M := M) g r s x S S)
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.PointwiseInner
 
 end

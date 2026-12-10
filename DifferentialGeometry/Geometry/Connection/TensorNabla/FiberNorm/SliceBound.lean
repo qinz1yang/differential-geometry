@@ -6,23 +6,20 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.TensorMetric (fiberNormSqComponent riemannianFiberNormSq
-  riemannianFiberNormSq_eq_sum_component_sq_of_basis
-  riemannianFiberNormSq_covGradBundleEquiv_symm_eq_sum_slice riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (riemannianFiberNormSq_covGradBundleEquiv_symm_eq_sum_slice)
+open DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +32,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_covGradBundleEquiv_symm_slice_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (T : TensorRSSpace r (s + 1) I x)
+    (T : TensorField.TensorRSSpace r (s + 1) I x)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hBorth : ∀ i j : Fin (Module.finrank ℝ E),
       g.inner x (B i x) (B j x) = if i = j then (1 : ℝ) else 0)
@@ -57,6 +54,6 @@ theorem riemannianFiberNormSq_covGradBundleEquiv_symm_slice_le
     (Finset.mem_univ i)
 
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm

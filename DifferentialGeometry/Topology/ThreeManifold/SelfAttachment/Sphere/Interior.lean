@@ -46,6 +46,8 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Quotient
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 section
 
@@ -54,7 +56,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 theorem exists_stereographic_cylinder_reparametrization :
     ∃ D : ℝ ≃ₘ[ℝ] ℝ, StrictMono D ∧ D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1 ∧
@@ -85,7 +87,7 @@ theorem unitIntervalRestriction_apply (D : ℝ ≃ₘ[ℝ] ℝ)
     (unitIntervalRestriction D hI t).val = D t.val :=
   Diffeomorph.ofImageIcc_apply D hI t
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 end
 end
 section
@@ -95,26 +97,26 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-abbrev SphereGluing.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev SphereGluing.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev SphereGluing.S2 := Metric.sphere (0 : SphereGluing.E3) 1
-abbrev SphereGluing.S3 := Metric.sphere (0 : SphereGluing.E4) 1
+abbrev Interior.SphereGluing.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Interior.SphereGluing.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Interior.SphereGluing.S2 := Metric.sphere (0 : SphereGluing.E3) 1
+abbrev Interior.SphereGluing.S3 := Metric.sphere (0 : SphereGluing.E4) 1
 
-def sphereSelfAttachmentMonodromy (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2 :=
-  (sphereAntipodalDiffeomorph (E := SphereGluing.E3) (n := 2)).trans a.symm
+def sphereSelfAttachmentMonodromy (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2 :=
+  (sphereAntipodalDiffeomorph (E := Interior.SphereGluing.E3) (n := 2)).trans a.symm
 
-abbrev SphereSelfAttachment (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) :=
-  SelfAttachment.Quotient (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+abbrev SphereSelfAttachment (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) :=
+  Defs.Quotient (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
     (stereographicSmallBallChart_disjoint P) a.toHomeomorph
 
-def doubleCylinderSphereSelfAttachmentHomeomorph (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) :
-    DoubleCylinder.Space (sphereSelfAttachmentMonodromy a) ≃ₜ SphereSelfAttachment P a := by
+def doubleCylinderSphereSelfAttachmentHomeomorph (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) :
+    SelfAttachment.Space (sphereSelfAttachmentMonodromy a) ≃ₜ SphereSelfAttachment P a := by
   apply adjunctionSpaceHomeomorphOfHomeomorph
-    SelfAttachment.boundaryInclusion (DoubleCylinder.attachingMap (sphereSelfAttachmentMonodromy a))
-    SelfAttachment.boundaryInclusion
-    (SelfAttachment.attachingMap (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+    Defs.boundaryInclusion (SelfAttachment.attachingMap (sphereSelfAttachmentMonodromy a))
+    Defs.boundaryInclusion
+    (Defs.attachingMap (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
       (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
     (Homeomorph.refl _) (Homeomorph.refl _) (sphereDoublePuncturedHomeomorph P)
   · intro q
@@ -132,51 +134,51 @@ def doubleCylinderSphereSelfAttachmentHomeomorph (P : SphereGluing.S3) (a : Sphe
       rw [neg_neg]
 
 theorem doubleCylinderSphereSelfAttachmentHomeomorph_core
-    (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) (p : DoubleCylinder.Cylinder) :
+    (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) (p : SelfAttachment.Cylinder) :
     doubleCylinderSphereSelfAttachmentHomeomorph P a
-      (DoubleCylinder.core (sphereSelfAttachmentMonodromy a) p) =
-        SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+      (SelfAttachment.core (sphereSelfAttachmentMonodromy a) p) =
+        Defs.coreInclusion (stereographicSmallBallChart P)
           (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P)
           a.toHomeomorph (sphereDoublePuncturedHomeomorph P p) := rfl
 
 theorem doubleCylinderSphereSelfAttachmentHomeomorph_band
-    (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) (p : DoubleCylinder.Cylinder) :
+    (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) (p : SelfAttachment.Cylinder) :
     doubleCylinderSphereSelfAttachmentHomeomorph P a
-      (DoubleCylinder.band (sphereSelfAttachmentMonodromy a) p) =
-        SelfAttachment.bandInclusion (stereographicSmallBallChart P)
+      (SelfAttachment.band (sphereSelfAttachmentMonodromy a) p) =
+        Defs.bandInclusion (stereographicSmallBallChart P)
           (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P)
           a.toHomeomorph p := rfl
 
-def sphereSelfAttachmentMappingTorusHomeomorph (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) :
+def sphereSelfAttachmentMappingTorusHomeomorph (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) :
     SphereSelfAttachment P a ≃ₜ SphereMappingTorus (sphereSelfAttachmentMonodromy a) :=
   (doubleCylinderSphereSelfAttachmentHomeomorph P a).symm.trans
-    (DoubleCylinder.mappingTorusHomeomorph (sphereSelfAttachmentMonodromy a))
+    (SelfAttachment.mappingTorusHomeomorph (sphereSelfAttachmentMonodromy a))
 
 theorem sphereSelfAttachmentMappingTorusHomeomorph_core
-    (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) (p : DoubleCylinder.Cylinder) :
+    (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) (p : SelfAttachment.Cylinder) :
     sphereSelfAttachmentMappingTorusHomeomorph P a
-      (SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+      (Defs.coreInclusion (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P)
         a.toHomeomorph (sphereDoublePuncturedHomeomorph P p)) =
-      DoubleCylinder.coreToMappingTorus (sphereSelfAttachmentMonodromy a) p := by
+      SelfAttachment.coreToMappingTorus (sphereSelfAttachmentMonodromy a) p := by
   rw [← doubleCylinderSphereSelfAttachmentHomeomorph_core]
   rw [sphereSelfAttachmentMappingTorusHomeomorph, Homeomorph.trans_apply,
     Homeomorph.symm_apply_apply]
   rfl
 
 theorem sphereSelfAttachmentMappingTorusHomeomorph_band
-    (P : SphereGluing.S3) (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) (p : DoubleCylinder.Cylinder) :
+    (P : Interior.SphereGluing.S3) (a : Interior.SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.SphereGluing.S2) (p : SelfAttachment.Cylinder) :
     sphereSelfAttachmentMappingTorusHomeomorph P a
-      (SelfAttachment.bandInclusion (stereographicSmallBallChart P)
+      (Defs.bandInclusion (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P)
         a.toHomeomorph p) =
-      DoubleCylinder.bandToMappingTorus (sphereSelfAttachmentMonodromy a) p := by
+      SelfAttachment.bandToMappingTorus (sphereSelfAttachmentMonodromy a) p := by
   rw [← doubleCylinderSphereSelfAttachmentHomeomorph_band]
   rw [sphereSelfAttachmentMappingTorusHomeomorph, Homeomorph.trans_apply,
     Homeomorph.symm_apply_apply]
   rfl
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 end
 end
 section
@@ -188,7 +190,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-namespace DoubleCylinder
+namespace ThreeManifold.SelfAttachment.Sphere
 
 variable (f : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -196,8 +198,8 @@ variable (f : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo)
 
 def reparametrizationHomeomorph : Space f ≃ₜ Space f := by
   apply adjunctionSpaceHomeomorphOfHomeomorph
-    SelfAttachment.boundaryInclusion (attachingMap f)
-    SelfAttachment.boundaryInclusion (attachingMap f)
+    Defs.boundaryInclusion (attachingMap f)
+    Defs.boundaryInclusion (attachingMap f)
     (Homeomorph.refl _) (Homeomorph.refl _)
     ((Homeomorph.refl SphereTwo).prodCongr (Diffeomorph.ofImageIcc D hI).toHomeomorph)
   · intro q
@@ -211,45 +213,45 @@ def reparametrizationHomeomorph : Space f ≃ₜ Space f := by
 
 theorem reparametrizationHomeomorph_core (p : Cylinder) :
     reparametrizationHomeomorph f D hI h0 h1 (core f p) =
-      core f (p.1, Manifold.unitIntervalRestriction D hI p.2) := rfl
+      core f (p.1, SelfAttachment.Sphere.unitIntervalRestriction D hI p.2) := rfl
 
 theorem reparametrizationHomeomorph_band (p : Cylinder) :
     reparametrizationHomeomorph f D hI h0 h1 (band f p) = band f p := rfl
 
-end DoubleCylinder
+end ThreeManifold.SelfAttachment.Sphere
 
-namespace Manifold
+namespace ThreeManifold.SelfAttachment.Sphere
 
-abbrev Collar.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Collar.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev Collar.S2 := Metric.sphere (0 : Collar.E3) 1
-abbrev Collar.S3 := Metric.sphere (0 : Collar.E4) 1
+abbrev _root_.DifferentialGeometry.Topology.Manifold.Collar.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Topology.Manifold.Collar.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev _root_.DifferentialGeometry.Topology.Manifold.Collar.S2 := Metric.sphere (0 : Collar.E3) 1
+abbrev _root_.DifferentialGeometry.Topology.Manifold.Collar.S3 := Metric.sphere (0 : Collar.E4) 1
 
 variable (P : Collar.S3) (a : Collar.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Collar.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
 
 def sphereSelfAttachmentReparametrizedHomeomorph :
-    DoubleCylinder.Space (sphereSelfAttachmentMonodromy a) ≃ₜ SphereSelfAttachment P a :=
-  (DoubleCylinder.reparametrizationHomeomorph (sphereSelfAttachmentMonodromy a) D hI h0 h1).trans
+    SelfAttachment.Space (sphereSelfAttachmentMonodromy a) ≃ₜ SphereSelfAttachment P a :=
+  (SelfAttachment.Sphere.reparametrizationHomeomorph (sphereSelfAttachmentMonodromy a) D hI h0 h1).trans
     (doubleCylinderSphereSelfAttachmentHomeomorph P a)
 
-theorem sphereSelfAttachmentReparametrizedHomeomorph_core (p : DoubleCylinder.Cylinder) :
+theorem sphereSelfAttachmentReparametrizedHomeomorph_core (p : SelfAttachment.Cylinder) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-      (DoubleCylinder.core (sphereSelfAttachmentMonodromy a) p) =
-      SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+      (SelfAttachment.core (sphereSelfAttachmentMonodromy a) p) =
+      Defs.coreInclusion (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph
         (sphereDoublePuncturedHomeomorph P (p.1, unitIntervalRestriction D hI p.2)) := by
   rw [sphereSelfAttachmentReparametrizedHomeomorph, Homeomorph.trans_apply,
-    DoubleCylinder.reparametrizationHomeomorph_core, doubleCylinderSphereSelfAttachmentHomeomorph_core]
+    SelfAttachment.Sphere.reparametrizationHomeomorph_core, doubleCylinderSphereSelfAttachmentHomeomorph_core]
 
-theorem sphereSelfAttachmentReparametrizedHomeomorph_band (p : DoubleCylinder.Cylinder) :
+theorem sphereSelfAttachmentReparametrizedHomeomorph_band (p : SelfAttachment.Cylinder) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-      (DoubleCylinder.band (sphereSelfAttachmentMonodromy a) p) =
-      SelfAttachment.bandInclusion (stereographicSmallBallChart P)
+      (SelfAttachment.band (sphereSelfAttachmentMonodromy a) p) =
+      Defs.bandInclusion (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph p := by
   rw [sphereSelfAttachmentReparametrizedHomeomorph, Homeomorph.trans_apply,
-    DoubleCylinder.reparametrizationHomeomorph_band, doubleCylinderSphereSelfAttachmentHomeomorph_band]
+    SelfAttachment.Sphere.reparametrizationHomeomorph_band, doubleCylinderSphereSelfAttachmentHomeomorph_band]
 
 def reversedCollarParameter (p : Topology.sphereMappingTorusSeamDomain) : SelfAttachment.CollarDomain :=
   (p.val.1, ⟨-p.val.2, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
@@ -261,14 +263,14 @@ def sphereSelfAttachmentLowerCollar (p : Topology.sphereMappingTorusSeamDomain) 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam
     (p : Topology.sphereMappingTorusSeamDomain) (hgerm : D p.val.2 = p.val.2 / 15) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-      (DoubleCylinder.lowerSeam (sphereSelfAttachmentMonodromy a) p) =
+      (SelfAttachment.lowerSeam (sphereSelfAttachmentMonodromy a) p) =
       sphereSelfAttachmentLowerCollar P a p := by
-  unfold DoubleCylinder.lowerSeam
+  unfold SelfAttachment.lowerSeam
   split_ifs with ht
   · rw [sphereSelfAttachmentReparametrizedHomeomorph_core]
     rw [sphereSelfAttachmentLowerCollar, SelfAttachment.lowerCollar_of_nonpos _ _ _ _ _
       (by change -p.val.2 ≤ 0; linarith)]
-    apply congrArg (SelfAttachment.coreInclusion _ _ _ _)
+    apply congrArg (Defs.coreInclusion _ _ _ _)
     apply Subtype.ext
     change (stereographic' 3 P).symm
       (((1 / 2 : ℝ) + (8 - 1 / 2) * D p.val.2) • -p.val.1.val) =
@@ -285,7 +287,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually
     (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Collar.S2) :
     (fun p : Topology.sphereMappingTorusSeamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-        (DoubleCylinder.lowerSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
+        (SelfAttachment.lowerSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
           𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)]
       sphereSelfAttachmentLowerCollar P a := by
   have ht : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => p.val.2) :=
@@ -322,13 +324,13 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
     (p : Topology.sphereMappingTorusSeamDomain)
     (hgerm : D (1 + p.val.2) = (16 / (2 - (1 + p.val.2)) - 1) / 15) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-      (DoubleCylinder.upperSeam (sphereSelfAttachmentMonodromy a) p) =
+      (SelfAttachment.upperSeam (sphereSelfAttachmentMonodromy a) p) =
       sphereSelfAttachmentUpperCollar P a p := by
-  unfold DoubleCylinder.upperSeam
+  unfold SelfAttachment.upperSeam
   split_ifs with ht
   · rw [sphereSelfAttachmentReparametrizedHomeomorph_band]
     by_cases hz : p.val.2 = 0
-    · have hseam := SelfAttachment.seam_eq (stereographicSmallBallChart P)
+    · have hseam := Defs.seam_eq (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph
         (true, sphereSelfAttachmentMonodromy a p.val.1)
       rw [sphereSelfAttachmentUpperCollar, SelfAttachment.upperCollar_of_nonneg _ _ _ _ _
@@ -341,14 +343,14 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
         change (oppositeStereographicSmallBallChart P).chart
           ((1 + -p.val.2) • (a ((sphereSelfAttachmentMonodromy a) p.val.1)).val) = _
         rw [hz]
-        norm_num [SelfAttachment.attachingMap]
+        norm_num [Defs.attachingMap]
     · rw [sphereSelfAttachmentUpperCollar, SelfAttachment.upperCollar_of_neg _ _ _ _ _
         (by change -p.val.2 < 0; have := lt_of_le_of_ne ht (Ne.symm hz); linarith)]
       congr 1
   · rw [sphereSelfAttachmentReparametrizedHomeomorph_core]
     rw [sphereSelfAttachmentUpperCollar, SelfAttachment.upperCollar_of_nonneg _ _ _ _ _
       (by change 0 ≤ -p.val.2; linarith)]
-    apply congrArg (SelfAttachment.coreInclusion _ _ _ _)
+    apply congrArg (Defs.coreInclusion _ _ _ _)
     apply Subtype.ext
     change (stereographic' 3 P).symm
       (((1 / 2 : ℝ) + (8 - 1 / 2) * D (1 + p.val.2)) • -p.val.1.val) =
@@ -366,7 +368,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually
     (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Collar.S2) :
     (fun p : Topology.sphereMappingTorusSeamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
-        (DoubleCylinder.upperSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
+        (SelfAttachment.upperSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
           𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)]
       sphereSelfAttachmentUpperCollar P a := by
   have ht : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => 1 + p.val.2) :=
@@ -378,7 +380,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually
   filter_upwards [hgerm.comp_tendsto htend] with p hp
   exact sphereSelfAttachmentReparametrizedHomeomorph_upperSeam P a D hI h0 h1 p hp
 
-end Manifold
+end ThreeManifold.SelfAttachment.Sphere
 end DifferentialGeometry.Topology
 end
 end
@@ -389,15 +391,15 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-abbrev Smooth.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Smooth.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev Smooth.S2 := Metric.sphere (0 : Smooth.E3) 1
-abbrev Smooth.S3 := Metric.sphere (0 : Smooth.E4) 1
-abbrev Smooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Interior.Smooth.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Interior.Smooth.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Interior.Smooth.S2 := Metric.sphere (0 : Smooth.E3) 1
+abbrev Interior.Smooth.S3 := Metric.sphere (0 : Smooth.E4) 1
+abbrev Interior.Smooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-variable (P : Smooth.S3) (a : Smooth.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Smooth.S2)
+variable (P : Interior.Smooth.S3) (a : Interior.Smooth.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.Smooth.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
@@ -416,89 +418,89 @@ def sphereSelfAttachmentChartedSpace :
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
-    (DoubleCylinder.mappingTorusHomeomorph (sphereSelfAttachmentMonodromy a))
+    (SelfAttachment.mappingTorusHomeomorph (sphereSelfAttachmentMonodromy a))
   exact DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
     (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
 
 theorem sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt
-    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Smooth.S2) :
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Interior.Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt Smooth.CollarModel Smooth.CollarModel ∞ (sphereSelfAttachmentLowerCollar P a)
+    IsLocalDiffeomorphAt Interior.Smooth.CollarModel Interior.Smooth.CollarModel ∞ (sphereSelfAttachmentLowerCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  have hbase := DoubleCylinder.lowerSeam_isLocalDiffeomorph J'
+  have hbase := SelfAttachment.lowerSeam_isLocalDiffeomorph J'
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Interior.Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually P a D hI h0 h1 hlow z
-  exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
+  exact LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
     (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain))
 
 theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
-    (hJ : ContMDiff Smooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff Smooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Smooth.S2) :
+    (hJ : ContMDiff Interior.Smooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Interior.Smooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Interior.Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt Smooth.CollarModel Smooth.CollarModel ∞ (sphereSelfAttachmentUpperCollar P a)
+    IsLocalDiffeomorphAt Interior.Smooth.CollarModel Interior.Smooth.CollarModel ∞ (sphereSelfAttachmentUpperCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  have hbase := DoubleCylinder.upperSeam_isLocalDiffeomorph J' hJ hJi
+  have hbase := SelfAttachment.upperSeam_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Interior.Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually P a D hI h0 h1 hupp z
-  exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
+  exact LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
     (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain))
 
 theorem sphereSelfAttachment_isManifold :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsManifold Smooth.CollarModel ∞ (SphereSelfAttachment P a) := by
+    IsManifold Interior.Smooth.CollarModel ∞ (SphereSelfAttachment P a) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
-  let _ : IsManifold Smooth.CollarModel ∞ (SphereMappingTorus J'.target) :=
+  let _ : IsManifold Interior.Smooth.CollarModel ∞ (SphereMappingTorus J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := Smooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
+      (I := Interior.Smooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
-  let _ : IsManifold Smooth.CollarModel ∞ (DoubleCylinder.Space J'.target) :=
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
+  let _ : IsManifold Interior.Smooth.CollarModel ∞ (SelfAttachment.Space J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := Smooth.CollarModel) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+      (I := Interior.Smooth.CollarModel) (n := ∞) (SelfAttachment.mappingTorusHomeomorph J'.target)
   exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-    (I := Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
+    (I := Interior.Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
 
 def SphereSelfAttachmentDiffeomorph : Type :=
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  Diffeomorph Smooth.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞
+  Diffeomorph Interior.Smooth.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞
 
 def sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle :
     SphereSelfAttachmentDiffeomorph P a D hI h0 h1 J hJtarget := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
-  let _ : IsManifold Smooth.CollarModel ∞ (SphereMappingTorus J'.target) :=
+  let _ : IsManifold Interior.Smooth.CollarModel ∞ (SphereMappingTorus J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := Smooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
+      (I := Interior.Smooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
-  let _ : IsManifold Smooth.CollarModel ∞ (DoubleCylinder.Space J'.target) :=
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
+  let _ : IsManifold Interior.Smooth.CollarModel ∞ (SelfAttachment.Space J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := Smooth.CollarModel) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+      (I := Interior.Smooth.CollarModel) (n := ∞) (SelfAttachment.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   let F := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
+    (I := Interior.Smooth.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Smooth.CollarModel) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (I := Interior.Smooth.CollarModel) (n := ∞) (SelfAttachment.mappingTorusHomeomorph J'.target)
   exact (F.trans G).trans (sphereMappingTorusDiffeomorphSphereTwoTimesCircle J'.flatten)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 end
 end
 
@@ -507,7 +509,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 abbrev Interior.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Interior.E4 := EuclideanSpace ℝ (Fin 4)
@@ -520,14 +522,14 @@ variable (P : Interior.S3) (a : Interior.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
 
-def sphereSelfAttachmentCoreInterior (p : DoubleCylinder.Interior) : SphereSelfAttachment P a :=
-  SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+def sphereSelfAttachmentCoreInterior (p : SelfAttachment.Interior) : SphereSelfAttachment P a :=
+  Defs.coreInclusion (stereographicSmallBallChart P)
     (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph
     (sphereDoublePuncturedHomeomorph P
       (p.val.1, unitIntervalRestriction D hI ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩))
 
-def sphereSelfAttachmentBandInterior (p : DoubleCylinder.Interior) : SphereSelfAttachment P a :=
-  SelfAttachment.bandInclusion (stereographicSmallBallChart P)
+def sphereSelfAttachmentBandInterior (p : SelfAttachment.Interior) : SphereSelfAttachment P a :=
+  Defs.bandInclusion (stereographicSmallBallChart P)
     (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph
     (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
 
@@ -539,20 +541,20 @@ theorem sphereSelfAttachmentCoreInterior_isLocalDiffeomorph
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  have hbase := DoubleCylinder.interiorCore_isLocalDiffeomorph J' hJ hJi
+  have hbase := SelfAttachment.interiorCore_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := Interior.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq : (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
-      DoubleCylinder.interiorCore (sphereSelfAttachmentMonodromy a) =
+      SelfAttachment.interiorCore (sphereSelfAttachmentMonodromy a) =
         sphereSelfAttachmentCoreInterior P a D hI := by
     funext p
     exact sphereSelfAttachmentReparametrizedHomeomorph_core P a D hI h0 h1
       (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
   change IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
-    DoubleCylinder.interiorCore (sphereSelfAttachmentMonodromy a)) at hcomp
+    SelfAttachment.interiorCore (sphereSelfAttachmentMonodromy a)) at hcomp
   rwa [heq] at hcomp
 
 theorem sphereSelfAttachmentBandInterior_isLocalDiffeomorph
@@ -563,20 +565,20 @@ theorem sphereSelfAttachmentBandInterior_isLocalDiffeomorph
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SelfAttachment.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  have hbase := DoubleCylinder.interiorBand_isLocalDiffeomorph J' hJ hJi
+  have hbase := SelfAttachment.interiorBand_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := Interior.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq : (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
-      DoubleCylinder.interiorBand (sphereSelfAttachmentMonodromy a) =
+      SelfAttachment.interiorBand (sphereSelfAttachmentMonodromy a) =
         sphereSelfAttachmentBandInterior P a := by
     funext p
     exact sphereSelfAttachmentReparametrizedHomeomorph_band P a D hI h0 h1
       (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
   change IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
-    DoubleCylinder.interiorBand (sphereSelfAttachmentMonodromy a)) at hcomp
+    SelfAttachment.interiorBand (sphereSelfAttachmentMonodromy a)) at hcomp
   rwa [heq] at hcomp
 
 private def cylinderReparametrization : Diffeomorph Interior.CollarModel Interior.CollarModel (Interior.S2 × ℝ) (Interior.S2 × ℝ) ∞ where
@@ -591,14 +593,14 @@ private def cylinderReparametrization : Diffeomorph Interior.CollarModel Interio
     ((sphereAntipodalDiffeomorph (E := Interior.E3) (n := 2)).contMDiff.comp contMDiff_fst).prodMk
       (D.symm.contMDiff.comp contMDiff_snd)
 
-def sphereDoublePuncturedInterior (p : DoubleCylinder.Interior) : Interior.S3 :=
+def sphereDoublePuncturedInterior (p : SelfAttachment.Interior) : Interior.S3 :=
   (sphereDoublePuncturedHomeomorph P
     (p.val.1, unitIntervalRestriction D hI ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)).val
 
 theorem sphereDoublePuncturedInterior_isLocalDiffeomorph :
     IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞ (sphereDoublePuncturedInterior P D hI) := by
-  have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open DoubleCylinder.Interior
-    ((cylinderReparametrization D).isLocalDiffeomorph.isLocalDiffeomorphOn DoubleCylinder.Interior)
+  have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open SelfAttachment.Interior
+    ((cylinderReparametrization D).isLocalDiffeomorph.isLocalDiffeomorphOn SelfAttachment.Interior)
   intro p
   have hmem : D p.val.2 ∈ Icc (0 : ℝ) 1 := by
     rw [← hI]
@@ -621,13 +623,13 @@ def sphereDoublePuncturedInteriorImage : TopologicalSpace.Opens Interior.S3 :=
     (sphereDoublePuncturedInterior_isLocalDiffeomorph P D hI).isOpenMap.isOpen_range⟩
 
 def sphereDoublePuncturedInteriorDiffeomorph :
-    Diffeomorph Interior.CollarModel (𝓡 3) DoubleCylinder.Interior (sphereDoublePuncturedInteriorImage P D hI) ∞ := by
+    Diffeomorph Interior.CollarModel (𝓡 3) SelfAttachment.Interior (sphereDoublePuncturedInteriorImage P D hI) ∞ := by
   have hloc : IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞
-      (fun p : DoubleCylinder.Interior =>
+      (fun p : SelfAttachment.Interior =>
         (⟨sphereDoublePuncturedInterior P D hI p, ⟨p, rfl⟩⟩ : sphereDoublePuncturedInteriorImage P D hI)) := by
     intro p
     exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
-      (fun q : DoubleCylinder.Interior => show sphereDoublePuncturedInterior P D hI q ∈
+      (fun q : SelfAttachment.Interior => show sphereDoublePuncturedInterior P D hI q ∈
         sphereDoublePuncturedInteriorImage P D hI from ⟨q, rfl⟩)
       (sphereDoublePuncturedInterior_isLocalDiffeomorph P D hI p)
   exact hloc.diffeomorphOfBijective ⟨fun p q hpq =>
@@ -635,17 +637,17 @@ def sphereDoublePuncturedInteriorDiffeomorph :
       rintro ⟨q, p, hp⟩
       exact ⟨p, Subtype.ext hp⟩⟩
 
-theorem sphereDoublePuncturedInteriorDiffeomorph_apply (p : DoubleCylinder.Interior) :
+theorem sphereDoublePuncturedInteriorDiffeomorph_apply (p : SelfAttachment.Interior) :
     (sphereDoublePuncturedInteriorDiffeomorph P D hI p).val = sphereDoublePuncturedInterior P D hI p := by
   have hloc : IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞
-      (fun p : DoubleCylinder.Interior =>
+      (fun p : SelfAttachment.Interior =>
         (⟨sphereDoublePuncturedInterior P D hI p, ⟨p, rfl⟩⟩ : sphereDoublePuncturedInteriorImage P D hI)) := by
     intro p
     exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
-      (fun q : DoubleCylinder.Interior => show sphereDoublePuncturedInterior P D hI q ∈
+      (fun q : SelfAttachment.Interior => show sphereDoublePuncturedInterior P D hI q ∈
         sphereDoublePuncturedInteriorImage P D hI from ⟨q, rfl⟩)
       (sphereDoublePuncturedInterior_isLocalDiffeomorph P D hI p)
-  have hbij : Function.Bijective (fun p : DoubleCylinder.Interior =>
+  have hbij : Function.Bijective (fun p : SelfAttachment.Interior =>
       (⟨sphereDoublePuncturedInterior P D hI p, ⟨p, rfl⟩⟩ : sphereDoublePuncturedInteriorImage P D hI)) :=
     ⟨fun p q hpq => sphereDoublePuncturedInterior_injective P D hI
       (congrArg (fun x : sphereDoublePuncturedInteriorImage P D hI => x.val) hpq), by
@@ -670,7 +672,7 @@ theorem sphereSelfAttachmentCoreMap_isLocalDiffeomorph
 
 theorem sphereSelfAttachmentCoreMap_eq (p : sphereDoublePuncturedInteriorImage P D hI) :
     ∃ hp, sphereSelfAttachmentCoreMap P a D hI p =
-      SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+      Defs.coreInclusion (stereographicSmallBallChart P)
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P)
         a.toHomeomorph ⟨p.val, hp⟩ := by
   let x := (sphereDoublePuncturedInteriorDiffeomorph P D hI).symm p
@@ -682,6 +684,6 @@ theorem sphereSelfAttachmentCoreMap_eq (p : sphereDoublePuncturedInteriorImage P
     rw [sphereDoublePuncturedInteriorDiffeomorph_apply] at h
     exact h
   refine ⟨hval ▸ q.property, ?_⟩
-  exact congrArg (SelfAttachment.coreInclusion _ _ _ _) (Subtype.ext hval)
+  exact congrArg (Defs.coreInclusion _ _ _ _) (Subtype.ext hval)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere

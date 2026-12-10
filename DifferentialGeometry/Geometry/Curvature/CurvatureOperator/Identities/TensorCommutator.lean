@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -18,8 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 section General
 
@@ -84,7 +82,7 @@ theorem tensorRicciCommutator
       riemannSec (tensorCov (I := I) g r s) X Y T x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  exact (riemannSec_def (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x).symm
+  exact (riemannSec_def (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_identity_tensor_commutator_eq_riemannOp
@@ -114,7 +112,7 @@ theorem tensorRicciCommutator_swap
       - riemannSec (tensorCov (I := I) g r s) Y X T x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  exact riemannSec_swap (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x
+  exact riemannSec_swap (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -125,7 +123,7 @@ theorem tensorRicciCommutator_self
     riemannSec (tensorCov (I := I) g r s) X X T x = 0 := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  exact riemannSec_self_eq_zero (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X T x
+  exact riemannSec_self_eq_zero (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X T x
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -138,7 +136,7 @@ lemma tensorSecondCovDeriv_def
         (tensorCov (I := I) g r s).toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g)
   change cov.toFun (covApply cov Y T) x (X x) -
     cov.toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) = _

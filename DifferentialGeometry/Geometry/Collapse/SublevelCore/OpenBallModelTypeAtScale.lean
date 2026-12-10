@@ -47,16 +47,15 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,29 +74,29 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
-    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, Comparison.SectionalBoundedBelowAt g x 0)
     (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
     (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
       ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
         (j (k + i₀)).source,
       ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
-          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
           (g.restrictOpen _) (g.restrictOpen _))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
-      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
   obtain ⟨V, ℓ, hℓ, A₂, hA₂, hVB, hVdir, u, hu, hucpt, -, hsmooth, hdu, hcore⟩ :=
     exists_point_outward_normalFlow_openCore g hNorm
-      (fun x => (sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) n
+      (fun x => (Comparison.sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) n
   set T₀ : ℝ := ℓ + 1 with hT₀def
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
   set τ : ℝ := radialSmoothingConeError ((1 / 64) / 4) / 2 with hτdef
@@ -121,7 +120,7 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
   have hR : 0 < R := by linarith
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hsecN : ∀ y ∈ Metric.ball n (400 * R),
-      SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := fun y _ =>
+      Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := fun y _ =>
     (hsec y).mono (by have := sq_nonneg R⁻¹; nlinarith)
   obtain ⟨ζ, hζclose, hζlip, Wζ, hWζ, hcollarW, hζW⟩ :=
     exists_point_distance_core_function_at_scale g hmetricN hR (hR₁ R hR hR1).some Hc hsecN
@@ -168,7 +167,7 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     hdim (scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g) (isMetricNorm_of_riemannianBundle _)
     ⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ ⟨n, hnU⟩ ?hbuf
     (fun k => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2)
-      (PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
     (fun k => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq (k + i₀)))
     (fun k => isMetricNorm_of_riemannianBundle _)
     (fun k => (openSubtypePartialDiffeomorph I _ hU).trans (j (k + i₀))) hsrc hpull ?hconv
@@ -255,23 +254,23 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
 omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
-    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, Comparison.SectionalBoundedBelowAt g x 0)
     (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
     (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
       ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
         (j (k + i₀)).source,
       ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
-          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
           (g.restrictOpen _) (g.restrictOpen _))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
-      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ₁ ∈ Icc (1 / 5 : ℝ) 2,
       ∀ ρ₂ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M i) (M i) ∞,
         Ψ.source = Metric.ball (j i n) (ρ₁ * R) ∧ Ψ.target = Metric.ball (j i n) (ρ₂ * R) := by

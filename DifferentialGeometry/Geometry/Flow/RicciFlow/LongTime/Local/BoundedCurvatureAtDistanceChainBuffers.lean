@@ -13,20 +13,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_on_region
+theorem scalar_le_six_mul_on_ball_of_gradient_bound_on_region
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           C * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (p : P.Carrier)
@@ -51,27 +52,27 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
       exact hz.le)
   rwa [hL] at h
 
-theorem OrientedThreeStage.ClosedSlab.eventually_moving_ball_subset_of_terminal_ball
+theorem eventually_moving_ball_subset_of_terminal_ball
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T) (U : Set P.Carrier)
     (p : P.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hUT : riemannianBallOf (A.flow.metric T) p (2 * ρ) ⊆ U) :
     ∀ᶠ t in 𝓝[<] T, riemannianBallOf (A.flow.metric t) p ρ ⊆ U := by
-  have hleft : (RealTimeInterval.closed a T A.lt.le).carrier ∈ 𝓝[<] T := by
+  have hleft : (Analysis.TimeInterval.RealTimeInterval.closed a T A.lt.le).carrier ∈ 𝓝[<] T := by
     refine mem_of_superset (Ioo_mem_nhdsLT A.lt) ?_
     intro t ht
     exact ⟨ht.1.le, ht.2.le⟩
   exact DifferentialGeometry.Geometry.Metric.eventually_ball_subset_of_terminal_ball
-    (g := A.flow.metric) (J := (RealTimeInterval.closed a T A.lt.le).carrier)
+    (g := A.flow.metric) (J := (Analysis.TimeInterval.RealTimeInterval.closed a T A.lt.le).carrier)
     ⟨A.lt.le, le_rfl⟩ hleft A.equation.smoothMetric.metricTensor_cont p U hρ (by linarith)
-    ((isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (A.flow.metric T) p)
+    ((isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (A.flow.metric T) p)
       continuous_const).isCompact) hUT
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static
+theorem scalar_le_six_mul_on_ball_of_gradient_bound_static
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           C * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (p : P.Carrier)
@@ -84,8 +85,9 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
     (A.eventually_moving_ball_subset_of_terminal_ball U p
       (by have := localPropagationRadius_pos C.coe_nonneg; positivity) hUT) hp
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab

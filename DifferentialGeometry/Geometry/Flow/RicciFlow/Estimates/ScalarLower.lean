@@ -11,10 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -26,10 +25,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem le_scalar_of_initial_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T c K : ℝ} (hT : 0 < T)
     (hslab : Icc 0 T ⊆ D.carrier)
@@ -40,7 +39,7 @@ theorem le_scalar_of_initial_le
         (S.rm04 t x)) ≤ K)
     (h0 : ∀ x : M, c ≤ S.scalar 0 x) :
     ∀ t ∈ Icc 0 T, ∀ x : M, c ≤ S.scalar t x := by
-  let G := flowG S
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG S
   have hQs := smoothOfSolution S hS
   have hnorm : ∀ t ∈ Icc 0 T, ∀ x : M,
       nablaKRm04NormSqIntrinsic S 0 t x ≤ K ^ 2 := by
@@ -51,7 +50,7 @@ theorem le_scalar_of_initial_le
   let q : ℝ → M → ℝ := fun t x => c - S.scalar t x
   have hcont : ContinuousOn (fun p : ℝ × M => q p.1 p.2)
       (Icc 0 T ×ˢ (univ : Set M)) :=
-    continuousOn_const.sub (hS.scalarCont.mono (prod_mono hslab subset_rfl))
+    continuousOn_const.sub (hS.scalarCont.mono (_root_.Set.prod_mono hslab subset_rfl))
   have htime : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt ℝ (fun r => q r x) (Icc 0 T) t := by
     intro t ht _hp x
@@ -70,7 +69,7 @@ theorem le_scalar_of_initial_le
     have hs' : |S.scalar t x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (normSq0S (I := I) (S.metric t) x 4
           (S.rm04 t x)) := by
-      simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
         metricRm04_apply, hd] using hs
     have hle : |S.scalar t x| ≤
         (Module.finrank ℝ E : ℝ) ^ 2 * K :=
@@ -85,7 +84,7 @@ theorem le_scalar_of_initial_le
     have hevolution := hQs.scalarEvolution G (fun _ => rfl) (fun _ => rfl)
       ⟨t, htreg⟩ x
     have hd : derivWithin (fun r => S.scalar r x) (Icc 0 T) t =
-        laplacianAt G t (S.scalar t) x +
+        Family.laplacianAt G t (S.scalar t) x +
           2 * normSq0S (S.metric t) x 2 (S.ricci t x) :=
       (hevolution.hasDerivAt (D.regular_mem_nhds htreg)).hasDerivWithinAt.derivWithin
         ((uniqueDiffOn_Icc hT) t ht)
@@ -95,10 +94,10 @@ theorem le_scalar_of_initial_le
       (gradientFun_mdiffAt (G.metric t) (scalarSmoothOfSolution S t) x)
     change parabolicOperatorWithDrift G T (fun _ _ => 0)
       (fun r y => c - S.scalar r y) t x ≤ 0
-    rw [hpq, parabolicOperatorWithDrift_eq, hd, heatOperatorWithDrift_zero_drift]
+    rw [hpq, parabolicOperatorWithDrift_eq, hd, Family.heatOperatorWithDrift_zero_drift]
     have hn := normSq0S_nonneg (S.metric t) x 2 (S.ricci t x)
-    change -(laplacianAt G t (S.scalar t) x + 2 * _ -
-      laplacianAt G t (S.scalar t) x) ≤ 0
+    change -(Family.laplacianAt G t (S.scalar t) x + 2 * _ -
+      Family.laplacianAt G t (S.scalar t) x) ≤ 0
     linarith only [hn]
   have hb := DifferentialGeometry.Analysis.nonpositive_of_heat_subsolution_and_cutoffs G T hT q
     (c + (Module.finrank ℝ E : ℝ) ^ 2 * K)

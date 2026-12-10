@@ -9,9 +9,8 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -43,9 +42,9 @@ noncomputable def tensorSlotSubstCLM (n : ℕ) (b : M)
           : Tensor0SSpace n I b →L[ℝ]
             ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ))
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -57,9 +56,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def slotInsertEndoFib (s : ℕ) (k : Fin s) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) :
     Tensor0SSpace s I x →L[ℝ] Tensor0SSpace s I x :=
-  Connection.tensorSlotSubstCLM (I := I) (M := M) s x
-    (Connection.tangentSlotCLM (I := I) s k Λ)
+  SlotSubstitution.tensorSlotSubstCLM (I := I) (M := M) s x
+    (SlotSubstitution.tangentSlotCLM (I := I) s k Λ)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 end

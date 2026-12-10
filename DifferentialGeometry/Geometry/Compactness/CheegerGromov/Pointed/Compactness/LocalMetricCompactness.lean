@@ -8,11 +8,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -27,7 +27,7 @@ theorem exists_local_pointed_metric_compactness
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -37,7 +37,7 @@ theorem exists_local_pointed_metric_compactness
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
     ∃ P : MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
@@ -56,7 +56,7 @@ theorem exists_local_pointed_metric_compactness
     exact ⟨C, hC, hc⟩
   · intro r hr
     obtain ⟨η, hη, hbound⟩ :=
-      exists_uniform_injectivity_radius_on_ball_of_local_jets
+      BoundedGeometry.InjectivityRadiusDecay.exists_uniform_injectivity_radius_on_ball_of_local_jets
         X hcomplete hconnected hinj hjets r hr
     refine ⟨η, hη, ?_⟩
     filter_upwards [hbound] with i hi
@@ -68,6 +68,6 @@ theorem exists_local_pointed_metric_compactness
     apply hi x
     rwa [PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X.obj i)] at hx
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

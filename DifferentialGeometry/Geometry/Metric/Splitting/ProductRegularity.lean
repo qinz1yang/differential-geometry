@@ -28,10 +28,10 @@ noncomputable section
 open Bundle Set Filter WithLp
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -60,7 +60,7 @@ def splittingProductDiffeomorph
   let : IsManifold I ((r : ℕ∞ω) + 2) M := IsManifold.of_le (n := ∞) (by
     simpa only [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe] using
       (show r + 2 ≤ (⊤ : ℕ∞) from le_top))
-  apply MetricIsometry.upgradeMetricDiffeomorph (splittingProductMetric g hr hnorm e) g
+  apply DifferentialGeometry.Geometry.Metric.Isometry.upgradeMetricDiffeomorph (splittingProductMetric g hr hnorm e) g
     (splittingProductInitialDiffeomorph g hr hnorm e) hr
   intro p v w
   exact (splittingProductMetric_inner g hr hnorm e p v w).trans
@@ -132,4 +132,4 @@ def realProductDiffeomorph :=
   splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
     realFrameSplitting.{0}
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

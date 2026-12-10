@@ -12,7 +12,7 @@ open ContinuousMap Function
 
 namespace DifferentialGeometry.Topology
 
-namespace ContractibleLoop
+namespace LoopSpace.FamilyPrecomposition.ContractibleLoop
 
 variable {Q : Type*} [TopologicalSpace Q]
 
@@ -30,7 +30,7 @@ theorem precompose_comp (ψ χ : C(loopCircle, loopCircle)) :
     precompose (Q := Q) (ψ.comp χ) = (precompose χ).comp (precompose ψ) := rfl
 
 @[simp] theorem precompose_constants (ψ : C(loopCircle, loopCircle)) (q : Q) :
-    precompose ψ (constants q) = constants q := rfl
+    precompose ψ (ContractibleLoop.constants q) = ContractibleLoop.constants q := rfl
 
 def precomposeHomotopy {ψ χ : C(loopCircle, loopCircle)} (H : ψ.Homotopy χ) :
     (precompose (Q := Q) ψ).Homotopy (precompose χ) where
@@ -44,9 +44,9 @@ def precomposeHomotopy {ψ χ : C(loopCircle, loopCircle)} (H : ψ.Homotopy χ) 
   map_zero_left γ := by apply Subtype.ext; ext θ; exact congrArg γ.val (H.apply_zero θ)
   map_one_left γ := by apply Subtype.ext; ext θ; exact congrArg γ.val (H.apply_one θ)
 
-end ContractibleLoop
+end LoopSpace.FamilyPrecomposition.ContractibleLoop
 
-namespace LoopFamily
+namespace LoopSpace.FamilyPrecomposition.LoopFamily
 
 variable {Q : Type*} [TopologicalSpace Q]
 
@@ -85,7 +85,7 @@ theorem precompose_eq_of_homotopic {ψ χ : C(loopCircle, loopCircle)}
     exact (classOf_eq_iff _ _).mpr
       ⟨(ContractibleLoop.precomposeHomotopy H).compContinuousMap Γ⟩
 
-end LoopFamily
+end LoopSpace.FamilyPrecomposition.LoopFamily
 
 theorem circleMap_homotopic_id_of_degree_one_lift
     (ψ : C(loopCircle, loopCircle)) {f : ℝ → ℝ} (hf : Continuous f)
@@ -107,7 +107,7 @@ theorem circleMap_homotopic_id_of_degree_one_lift
       simp }
   exact ⟨H.symm⟩
 
-theorem LoopFamily.precompose_eq_of_degree_one_lift
+theorem LoopSpace.FamilyPrecomposition.LoopFamily.precompose_eq_of_degree_one_lift
     {Q : Type*} [TopologicalSpace Q] (ψ : C(loopCircle, loopCircle))
     {f : ℝ → ℝ} (hf : Continuous f) (hp : ∀ t, f (t + 1) = f t + 1)
     (hl : ∀ t : ℝ, (f t : loopCircle) = ψ (t : loopCircle)) (ξ : loopFamilyClass Q) :

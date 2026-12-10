@@ -10,11 +10,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -34,7 +34,7 @@ private theorem dist_intrinsicGeodesic_le
     (p : M) (v : TangentSpace I p) {s t : ℝ} (hst : s ≤ t) :
     dist (intrinsicGeodesic g hEnorm p v s) (intrinsicGeodesic g hEnorm p v t) ≤
       Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
   rw [← IsRiemannianManifold.out (I := I), edist_dist] at h
   exact (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hst))).mp h
@@ -151,4 +151,4 @@ theorem infDist_gradient_smooth_outward_on
     exact ⟨gradient_infDist_normSq_eq_one g hEnorm hS hSne (hpos q hq) hd,
       fun _ hu hend => gradient_infDist_inner_minimizing g hEnorm (hpos q hq) hd hu hend⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

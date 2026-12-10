@@ -15,8 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -28,8 +27,8 @@ variable [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
 
 theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_parabolic_closed_flow_limit
     [I.Boundaryless] [CompactSpace M]
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
@@ -42,7 +41,7 @@ theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_para
     {L : PointedFlowData.{u, uE, uH} (I := I) D}
     {subseq : Nat → Nat}
     (h : SmoothCGHConverges (I := I)
-      (parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
         hcarrier hregular basepoint) L subseq)
     (hscale : Tendsto (fun k => scale (subseq k)) atTop atTop)
     {T t₀ : Real}
@@ -86,7 +85,7 @@ theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_para
   let _ : CompactSpace L.M := hcompact
   let _ : ConnectedSpace L.M := hconnected
   have hcone :=
-    CheegerGromovCompactness.SmoothCGHConverges.curvatureOperator_nonnegative_of_parabolic_closed_flow
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.curvatureOperator_nonnegative_of_parabolic_closed_flow
       (I := I) S hS time scale hscalePos htimeMem hcarrier hregular basepoint h
         hscale htime ht₀T hslab hreg hdim
   exact

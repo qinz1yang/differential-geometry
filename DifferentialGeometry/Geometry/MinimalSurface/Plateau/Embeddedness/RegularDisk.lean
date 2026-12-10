@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Metric Filter Topology Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
@@ -239,7 +238,7 @@ private theorem morrey_regular_collision_graph_germs_of_no_transverse
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -379,7 +378,7 @@ private theorem actual_disk_image_germs_of_height_germ_eq
     let proj := chartLeadingPlaneProjection g p (U a) B
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B i).re)
     ∀ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ),
       (∀ v : E, v = lift (proj v) + (Q N v) • N) →

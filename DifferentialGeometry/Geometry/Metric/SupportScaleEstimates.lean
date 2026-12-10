@@ -17,7 +17,7 @@ noncomputable section
 open Set Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -32,9 +32,9 @@ theorem support_scale_buffer_of_lipschitz {ρ : X → ℝ} {Λ : NNReal}
       ball z ((C + 4 * L) * ρ z) ⊆ U ∧
       ∀ x ∈ ball p (L * ρ p), Uᶜ.Nonempty →
         (b - C - 4 * L) * ρ z ≤ infDist x Uᶜ := by
-  obtain ⟨hratio, hdist⟩ := DifferentialGeometry.MetricGeometry.scale_ratio_of_support_meeting hρ hp hz
+  obtain ⟨hratio, hdist⟩ := DifferentialGeometry.Geometry.Metric.scale_ratio_of_support_meeting hρ hp hz
     hC hbudget (hmeet.mono (inter_subset_inter_left _ hS))
-  obtain ⟨hball, hdomain, hmargin⟩ := DifferentialGeometry.MetricGeometry.support_meeting_ball_buffer hp hz hL
+  obtain ⟨hball, hdomain, hmargin⟩ := DifferentialGeometry.Geometry.Metric.support_meeting_ball_buffer hp hz hL
     hratio.1 hgap hS hU hmeet
   exact ⟨hratio, hdist, hball, hdomain, hmargin⟩
 
@@ -59,16 +59,16 @@ theorem support_shell_subsingleton_of_disjoint_balls {ι : Type*} {ρ : X → �
     have hb := (hvalue j x hx).2
     rw [mem_closedBall, dist_comm]
     apply ((div_lt_iff₀ (hR0 j)).mp (show dist (z j) x / R j < 37 / 40 by linarith)).le
-  refine ⟨DifferentialGeometry.MetricGeometry.subsingleton_zero_supports_meeting_ball hρ hpos z R S hL
+  refine ⟨DifferentialGeometry.Geometry.Metric.subsingleton_zero_supports_meeting_ball hρ hpos z R S hL
     (θ := 37 / 40) (by norm_num) hΛ (by linarith) (by norm_num; linarith)
     hR hlocal hsupport hdisjoint, ?_⟩
   intro j hj
-  exact DifferentialGeometry.MetricGeometry.radial_support_test_ball_buffer hρ (hpos p) (hpos (z j)) hL
+  exact DifferentialGeometry.Geometry.Metric.radial_support_test_ball_buffer hρ (hpos p) (hpos (z j)) hL
     hΛ hT (hR j) he (hlocal j p) (herror j) (hvalue j) hj
 
-end DifferentialGeometry.Geometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 open Set Metric
-namespace DifferentialGeometry.Geometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 variable {X : Type*} [PseudoMetricSpace X]
 theorem weak_bottom_point_height_lt :
     ∃ τ : ℝ, τ ∈ Ioo 0 (1 / 100) ∧
@@ -86,7 +86,7 @@ theorem weak_bottom_point_height_lt :
     ∀ z ∈ E ∩ ball p (120 * Δ), (Q z).snd < Δ / 10 := by
   refine ⟨1 / 1000000, by norm_num, ?_⟩
   intro p Δ δ C hΔ hδ hδsmall hC Q E W hQp hQdist hcover hWz hWheight hWdist z hz
-  exact DifferentialGeometry.MetricGeometry.padded_strip_height_lt_of_half_plane_model hΔ hδ
+  exact DifferentialGeometry.Geometry.Metric.Approximation.padded_strip_height_lt_of_half_plane_model hΔ hδ
     (by linarith) hC Q (W z) hQp (hWz z hz) hQdist hcover (hWheight z hz)
     (hWdist z hz) hz.2
 
@@ -110,7 +110,7 @@ theorem weak_edge_profile_alternative {E ι : Type*}
     (∃ y ∈ ball p (L * ρ p), 3 * Δ / 20 ≤ P y / ρ y) ∧
       ∀ x ∈ ball p (L * ρ p),
         P x / ρ x ∈ Icc (Δ / 10) (181 * Δ / 20) ∧ infDist x A / ρ x < 50 * Δ := by
-  rcases DifferentialGeometry.MetricGeometry.weak_edge_quotient_alternative hP hρ hK hPnonneg hpos hL hΔ
+  rcases DifferentialGeometry.Geometry.Metric.weak_edge_quotient_alternative hP hρ hK hPnonneg hpos hL hΔ
     hsmall hLsmall hq hvq hnear with hlow | hhigh
   · left
     intro x hx
@@ -119,4 +119,4 @@ theorem weak_edge_profile_alternative {E ι : Type*}
       s u v (by rw [hheight x hx]; exact hlow x hx)
   · exact Or.inr hhigh
 
-end DifferentialGeometry.Geometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -17,11 +17,11 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set Metric
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 namespace DifferentialGeometry.Geometry.Comparison
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -42,7 +42,7 @@ theorem exists_minimizing_path_in_ball
     refine ⟨fun _t => p, contMDiff_const.contMDiffOn, rfl, rfl, ?_, ?_⟩
     · exact fun _t _ht => mem_ball_self hL
     · simp [pathELength_eq_lintegral_mfderiv_Icc, mfderiv_const]
-  obtain ⟨v, hv, hn⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing g hmetric p x
+  obtain ⟨v, hv, hn⟩ := Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing g hmetric p x
   let γ := intrinsicGeodesic g hmetric p v
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
     (intrinsicGeodesic_contMDiffOn g hmetric p v).mono (subset_univ _)
@@ -60,7 +60,7 @@ theorem exists_minimizing_path_in_ball
       calc
         _ ≤ ∫⁻ _ in Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (g.inner p v v)) :=
           setLIntegral_mono' measurableSet_Icc
-            (fun t _ht => intrinsicGeodesic_velocity_enorm_le g hmetric p v t)
+            (fun t _ht => Exponential.intrinsicGeodesic_velocity_enorm_le g hmetric p v t)
         _ = edist p x := by rw [setLIntegral_const, hn', Real.volume_Icc]; simp
     · rw [IsRiemannianManifold.out (I := I)]
       exact riemannianEDist_le_pathELength hγ h0 h1 zero_le_one
@@ -189,12 +189,12 @@ end
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

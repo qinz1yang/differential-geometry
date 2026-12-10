@@ -107,12 +107,12 @@ namespace CircleRegion
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
 theorem exists_roundedBase_surfaces :
-    ∃ (m : ℕ) (B : Fin m → CompactSurface.{u}) (ι : ∀ j, (B j).Carrier → R.Base),
+    ∃ (m : ℕ) (B : Fin m → Geometrization.GraphPresentation.CompactSurface.{u}) (ι : ∀ j, (B j).Carrier → R.Base),
       (∀ j, (B j).kind = .withBoundary) ∧
-      (∀ j, ContMDiff (SurfaceModel.model (B j).kind) (𝓡 2) ∞ (ι j)) ∧
+      (∀ j, ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model (B j).kind) (𝓡 2) ∞ (ι j)) ∧
       (∀ j, Injective (ι j)) ∧ (⋃ j, range (ι j)) = R.roundedBase ∧
       Pairwise (fun j j' => Disjoint (range (ι j)) (range (ι j'))) ∧
-      ∀ j b, (SurfaceModel.model (B j).kind).IsBoundaryPoint b ↔ R.rounding (ι j b) = 0 := by
+      ∀ j b, (Geometrization.GraphPresentation.SurfaceModel.model (B j).kind).IsBoundaryPoint b ↔ R.rounding (ι j b) = 0 := by
   let e := Finite.equivFin (ConnectedComponents R.roundedBase)
   refine ⟨Nat.card (ConnectedComponents R.roundedBase), fun k => R.roundedBaseSurface (e.symm k),
     fun k => R.roundedBaseIncl (e.symm k), fun k => R.roundedBaseSurface_kind _,

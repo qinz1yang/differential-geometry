@@ -49,6 +49,8 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
 public section
 
 section
@@ -56,9 +58,8 @@ section
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open MeasureTheory Set
@@ -77,12 +78,12 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hom_integral_eq
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     (∫ τ in (0:ℝ)..s, (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) τ)
-      = (Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * s) - 1) * u₀.coeff i := by
-  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+      = (Real.exp (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * s) - 1) * u₀.coeff i := by
+  set lam := Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set c := u₀.coeff i with hc_def
   have hderiv : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
       fun t => -lam * (Real.exp (-lam * t) * c) :=
@@ -117,13 +118,13 @@ private theorem hom_integral_eq
 omit [BoundarylessManifold I M] in
 private theorem coeffFun_u_eq
     {g_bg : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g_bg 0 2 (a + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g_bg 0 2 a) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a + 2))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 a) T)
     (hT : 0 < T)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     (timeH1.toFun (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce) s).coeff i
-      = Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * s) * u₀.coeff i
+      = Real.exp (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * s) * u₀.coeff i
         + ∫ τ in (0:ℝ)..s, (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) τ := by
   have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, hs.1.trans hs.2⟩
   set u := maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce with hu_def
@@ -174,8 +175,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem duhamel_integral_abs_le
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ} (hT : 0 ≤ T)
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     |∫ τ in (0:ℝ)..s, (derivModeCoeff (I := I) (M := M) (a := a) hT gforce i) τ|
       ≤ Real.sqrt T * ‖derivModeCoeff (I := I) (M := M) (a := a) hT gforce i‖ := by
@@ -194,37 +195,37 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem u0_coeff_sq_summable
     {g : SmoothRiemannianMetric I M} {a : ℝ} (ha2 : 0 ≤ a + 2)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
-    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 => (u₀.coeff i) ^ 2) := by
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 => (u₀.coeff i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => sq_nonneg _) (fun i => ?_) u₀.weighted_summable
-  have hw : (1:ℝ) ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) := by
-    rw [tensorSobolevWeight]
-    exact Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i) ha2
+  have hw : (1:ℝ) ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) := by
+    rw [Tensor.SobolevScale.tensorSobolevWeight]
+    exact Real.one_le_rpow (Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i) ha2
   calc (u₀.coeff i)^2 = 1 * (u₀.coeff i)^2 := by ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i)^2 :=
+    _ ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i)^2 :=
         mul_le_mul_of_nonneg_right hw (sq_nonneg _)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hom_majorant_summable
     {g : SmoothRiemannianMetric I M} {a : ℝ} (ha2 : 0 ≤ a + 2)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 2)
     {σ : ℝ} (hσ : 0 ≤ σ) {ε : ℝ} (hε : 0 < ε) :
-    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
-        * Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+        * Real.exp (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
   have hheat := summable_weighted_heat_trace (I := I) (M := M) htail σ hσ hε
   have hu0 := u0_coeff_sq_summable (I := I) (M := M) ha2 u₀
-  have hmaj : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      (1/2 : ℝ) * (tensorSobolevWeight (I := I) (M := M) i σ
-          * Real.exp (-(2 * (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε)) + (u₀.coeff i)^2)) :=
+  have hmaj : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      (1/2 : ℝ) * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ
+          * Real.exp (-(2 * (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * ε)) + (u₀.coeff i)^2)) :=
     ((hheat.add hu0).mul_left (1/2))
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hmaj
   · positivity
-  · set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
-    set wσ := tensorSobolevWeight (I := I) (M := M) i σ with hwσ
-    have hwσ_nn : 0 ≤ wσ := tensorSobolevWeight_nonneg (I := I) (M := M) i σ
+  · set lam := Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+    set wσ := Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ with hwσ
+    have hwσ_nn : 0 ≤ wσ := Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ
     set A : ℝ := Real.sqrt (wσ * Real.exp (-(2 * lam * ε))) with hA
     set B : ℝ := |u₀.coeff i| with hB
     have hexp_sqrt : Real.sqrt (Real.exp (-(2 * lam * ε))) = Real.exp (-lam * ε) := by
@@ -246,8 +247,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem derivModeCoeff_norm_le_two
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ} (hT : 0 ≤ T)
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖derivModeCoeff (I := I) (M := M) (a := a) hT gforce i‖
       ≤ 2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖ := by
   rw [derivModeCoeff]
@@ -257,45 +258,45 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem duhamel_majorant_summable
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 2)
     (hforce : ∀ d : ℝ, Summable (forcingMass (I := I) (M := M) gforce d))
     {σ : ℝ} :
-    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
         * (Real.sqrt T * (2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖))) := by
   obtain ⟨p, hp_pos, htp⟩ := htail
   have hfm := hforce (σ + p)
-  have hmaj : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+  have hmaj : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt T * (forcingMass (I := I) (M := M) gforce (σ + p) i
-        + (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p))) :=
+        + (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p))) :=
     (hfm.add htp).mul_left (Real.sqrt T)
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hmaj
   · positivity
-  · set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
-    set wσ := tensorSobolevWeight (I := I) (M := M) i σ with hwσ
+  · set lam := Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+    set wσ := Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ with hwσ
     set nm := ‖timeModeCoeff (I := I) (M := M) gforce i‖ with hnm
     have hbase_pos : (0:ℝ) < 1 + lam := by
       have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-    set A : ℝ := Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + p)) * nm with hA
+    set A : ℝ := Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + p)) * nm with hA
     set B : ℝ := Real.sqrt ((1 + lam) ^ (-p)) with hB
-    have hw_split : tensorSobolevWeight (I := I) (M := M) i (σ + p) * (1 + lam) ^ (-p) = wσ := by
-      rw [hwσ, tensorSobolevWeight, tensorSobolevWeight, hlam, ← Real.rpow_add hbase_pos]
+    have hw_split : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + p) * (1 + lam) ^ (-p) = wσ := by
+      rw [hwσ, Tensor.SobolevScale.tensorSobolevWeight, Tensor.SobolevScale.tensorSobolevWeight, hlam, ← Real.rpow_add hbase_pos]
       congr 1; ring
     have hAB_eq : Real.sqrt wσ * nm = A * B := by
       rw [hA, hB]
-      rw [show Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + p)) * nm
+      rw [show Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + p)) * nm
             * Real.sqrt ((1 + lam) ^ (-p))
-          = (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + p))
+          = (Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + p))
               * Real.sqrt ((1 + lam) ^ (-p))) * nm by ring,
-        ← Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)) ((1+lam)^(-p)),
+        ← Real.sqrt_mul (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)) ((1+lam)^(-p)),
         hw_split]
     have : 0 ≤ A :=
       mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
     have : 0 ≤ B := Real.sqrt_nonneg _
     have hkey : 2 * A * B ≤ A^2 + B^2 := two_mul_le_add_sq A B
     have hA2 : A^2 = forcingMass (I := I) (M := M) gforce (σ + p) i := by
-      rw [hA, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)),
+      rw [hA, mul_pow, Real.sq_sqrt (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)),
         forcingMass, hnm]
     have hB2 : B^2 = (1 + lam) ^ (-p) := by
       rw [hB, Real.sq_sqrt (Real.rpow_nonneg hbase_pos.le _)]
@@ -313,10 +314,10 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem tsum_singleModeCLM_coeff
     {g : SmoothRiemannianMetric I M} {σ : ℝ}
-    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (hsum : Summable (fun j => singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j
       (c j)))
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (∑' j, singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j (c j)).coeff i = c
       i := by
   classical
@@ -342,7 +343,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem continuousOn_coeffFun_u
     {g_bg : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
     ContinuousOn (fun s => (timeH1.toFun u s).coeff i) (Set.Icc (0:ℝ) T) := by
   have hcomp : ContinuousOn
       (fun s => coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i
@@ -357,17 +358,17 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem norm_singleModeCLM_eq
     {g : SmoothRiemannianMetric I M} {σ : ℝ}
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (c : ℝ) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) (c : ℝ) :
     ‖singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) i c‖
-      = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |c| := by
+      = Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * |c| := by
   rw [singleModeCLM_apply, norm_smul, norm_tensorHsBasisVec (I := I) (M := M) i,
     Real.norm_eq_abs, mul_comm]
 
 omit [BoundarylessManifold I M] in
 theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
     (g_bg : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)) T)
     (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (hu : u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT u₀ gforce)
@@ -377,10 +378,10 @@ theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
     (hbase : Summable (solutionFieldMass (I := I) (M := M) hT.le gforce (a : ℝ)))
     (σ : ℝ) (haσ : (a : ℝ) ≤ σ) :
     ∀ ε : ℝ, 0 < ε →
-      ∃ uσ : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 σ,
+      ∃ uσ : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ,
         ContinuousOn uσ (Set.Icc ε T) ∧
           ∀ s ∈ Set.Icc ε T,
-            tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) haσ
+            Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) haσ
               (uσ s) = timeH1.toFun u s := by
   intro ε hε
   have ha0 : (0:ℝ) ≤ (a:ℝ) := Nat.cast_nonneg a
@@ -393,26 +394,26 @@ theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
   have hforce : ∀ d : ℝ, Summable (forcingMass (I := I) (M := M) gforce d) := by
     intro d
     exact hcouple d (solutionFieldMass_summable_all (I := I) (M := M) hT.le gforce hcouple hbase (d + 1))
-  set cfun : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ → ℝ :=
+  set cfun : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ → ℝ :=
     fun i s => (timeH1.toFun u s).coeff i with hcfun_def
-  set Mhom : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
-      * Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i| with hMhom_def
-  set Mduh : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
+  set Mhom : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
+    fun i => Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+      * Real.exp (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i| with hMhom_def
+  set Mduh : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
+    fun i => Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
       * (Real.sqrt T * (2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖)) with hMduh_def
   have hMhom_sum : Summable Mhom :=
     hom_majorant_summable (I := I) (M := M) ha2 u₀ htail hσ0 hε
   have hMduh_sum : Summable Mduh :=
     duhamel_majorant_summable (I := I) (M := M) gforce htail hforce
-  set Maj : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ := fun i => Mhom i + Mduh i with hMaj_def
+  set Maj : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ := fun i => Mhom i + Mduh i with hMaj_def
   have hMaj_sum : Summable Maj := hMhom_sum.add hMduh_sum
   have hbound : ∀ i, ∀ s ∈ Set.Icc ε T,
       ‖singleModeCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := σ) i (cfun i s)‖ ≤ Maj
         i := by
     intro i s hsεT
     have hsT : s ∈ Set.Icc (0:ℝ) T := ⟨le_trans hε.le hsεT.1, hsεT.2⟩
-    set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+    set lam := Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
     have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
     have hval : cfun i s
         = Real.exp (-lam * s) * u₀.coeff i
@@ -420,7 +421,7 @@ theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
       rw [hcfun_def, hu]
       exact coeffFun_u_eq (I := I) (M := M) u₀ gforce hT i hsT
     rw [norm_singleModeCLM_eq]
-    set wσsqrt := Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) with hwσsqrt
+    set wσsqrt := Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) with hwσsqrt
     have hwσsqrt_nn : 0 ≤ wσsqrt := Real.sqrt_nonneg _
     have hexp_mono : Real.exp (-lam * s) ≤ Real.exp (-lam * ε) := by
       apply Real.exp_le_exp.mpr
@@ -462,9 +463,9 @@ theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
     exact (singleModeCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := σ)
       i).continuous.comp_continuousOn hcfcont
   · intro s hs
-    refine TensorHs.ext ?_
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext i
-    rw [tensorHsInclusion_coeff_apply,
+    rw [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply,
       tsum_singleModeCLM_coeff (I := I) (M := M) (fun j => cfun j s) (hsummable s hs) i]
 
 

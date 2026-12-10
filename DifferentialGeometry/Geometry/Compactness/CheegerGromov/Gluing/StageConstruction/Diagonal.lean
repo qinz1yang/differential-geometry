@@ -13,23 +13,22 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing
+namespace StageConstruction
 
-open Filter Set Bundle _root_.Manifold
+open Filter Set _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 structure NestedSubseq where
   sigma : Nat → Nat → Nat
@@ -40,30 +39,30 @@ structure NestedSubseq where
   sigma_succ : ∀ m, sigma (m + 1) = sigma m ∘ tau m
 
 structure StageConvergenceSelection
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (r : Real) (hr : 0 ≤ r) where
   phi : Nat → Nat
   phi_strict : StrictMono phi
-  U : LiveSlot L inp.pack r → Set E
-  C0 : LiveSlot L inp.pack r → Set E
-  C1 : LiveSlot L inp.pack r → Set E
-  aInf : (alpha : LiveSlot L inp.pack r) →
+  U : CenterMap.LiveSlot L inp.pack r → Set E
+  C0 : CenterMap.LiveSlot L inp.pack r → Set E
+  C1 : CenterMap.LiveSlot L inp.pack r → Set E
+  aInf : (alpha : CenterMap.LiveSlot L inp.pack r) →
     Fin (inp.pack.A r) → E → Real
-  Jinf : (alpha : LiveSlot L inp.pack r) →
-    InterSlot L inp.pack r alpha → E → E
-  Jbarinf : (alpha : LiveSlot L inp.pack r) →
-    InterSlot L inp.pack r alpha → E → E
-  gInf : LiveSlot L inp.pack r →
+  Jinf : (alpha : CenterMap.LiveSlot L inp.pack r) →
+    Gluing.Transition.InterSlot L inp.pack r alpha → E → E
+  Jbarinf : (alpha : CenterMap.LiveSlot L inp.pack r) →
+    Gluing.Transition.InterSlot L inp.pack r alpha → E → E
+  gInf : CenterMap.LiveSlot L inp.pack r →
     E → (E →L[Real] E →L[Real] Real)
-  convergence : HasStageJetConvergence inp P L hr phi phi_strict U C0 C1
+  convergence : StageComparison.HasStageJetConvergence inp P L hr phi phi_strict U C0 C1
     aInf Jinf Jbarinf gInf
 
 theorem HasStageRefine.payload_nonempty
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (r : Real) (hr : 0 ≤ r)
     (h : HasStageRefine inp P L r hr) :
     Nonempty (StageConvergenceSelection inp P L r hr) := by
@@ -71,33 +70,33 @@ theorem HasStageRefine.payload_nonempty
   exact ⟨⟨phi, hphi, U, C0, C1, aInf, Jinf, Jbarinf, gInf, hdata⟩⟩
 
 structure StageConvergenceSelectionOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (r : Real) (hr : 0 ≤ r) where
   phi : Nat → Nat
   phi_strict : StrictMono phi
-  V : LiveSlot L inp.pack r → Set E
-  U : LiveSlot L inp.pack r → Set E
-  C0 : LiveSlot L inp.pack r → Set E
-  C1 : LiveSlot L inp.pack r → Set E
-  aInf : (alpha : LiveSlot L inp.pack r) →
+  V : CenterMap.LiveSlot L inp.pack r → Set E
+  U : CenterMap.LiveSlot L inp.pack r → Set E
+  C0 : CenterMap.LiveSlot L inp.pack r → Set E
+  C1 : CenterMap.LiveSlot L inp.pack r → Set E
+  aInf : (alpha : CenterMap.LiveSlot L inp.pack r) →
     Fin (inp.pack.A r) → E → Real
-  Jinf : (alpha : LiveSlot L inp.pack r) →
-    InterSlot L inp.pack r alpha → E → E
-  Jbarinf : (alpha : LiveSlot L inp.pack r) →
-    InterSlot L inp.pack r alpha → E → E
-  gInf : LiveSlot L inp.pack r →
+  Jinf : (alpha : CenterMap.LiveSlot L inp.pack r) →
+    Gluing.Transition.InterSlot L inp.pack r alpha → E → E
+  Jbarinf : (alpha : CenterMap.LiveSlot L inp.pack r) →
+    Gluing.Transition.InterSlot L inp.pack r alpha → E → E
+  gInf : CenterMap.LiveSlot L inp.pack r →
     E → (E →L[Real] E →L[Real] Real)
-  convergence : HasStageJetConvergenceOn inp P L hr phi phi_strict chart
+  convergence : StageComparison.HasStageJetConvergenceOn inp P L hr phi phi_strict chart
     V U C0 C1 aInf Jinf Jbarinf gInf
 
 theorem HasStageRefineOn.payload_nonempty
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (r : Real) (hr : 0 ≤ r)
     (h : HasStageRefineOn inp P L chart r hr) :
     Nonempty (StageConvergenceSelectionOn inp P L chart r hr) := by
@@ -111,9 +110,9 @@ structure StageSubsequence where
   sigma_strict : StrictMono sigma
 
 noncomputable def choosePayload
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0)
     (S : StageSubsequence) (m : Nat) :
     StageConvergenceSelection inp P (L0.subseq S.sigma_strict) (m : Real)
@@ -121,39 +120,39 @@ noncomputable def choosePayload
   Classical.choice <| HasStageRefine.payload_nonempty inp P
     (L0.subseq S.sigma_strict) (m : Real) (Nat.cast_nonneg m) <|
       hseed.refine inp P L0 (L0.subseq S.sigma_strict)
-        (NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
+        (Covering.GoodCovering.Sequence.NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
         (m : Real) (Nat.cast_nonneg m)
 
 noncomputable def nextState
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0)
     (S : StageSubsequence) (m : Nat) : StageSubsequence :=
   let d := choosePayload inp P L0 hseed S m
   ⟨S.sigma ∘ d.phi, S.sigma_strict.comp d.phi_strict⟩
 
 noncomputable def stageSubsequence
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0) : Nat → StageSubsequence
   | 0 => ⟨id, strictMono_id⟩
   | m + 1 => nextState inp P L0 hseed
       (stageSubsequence inp P L0 hseed m) m
 
 noncomputable def radiusConvergenceSelection
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0) (m : Nat) :=
   choosePayload inp P L0 hseed
     (stageSubsequence inp P L0 hseed m) m
 
 noncomputable def stageNested
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0) : NestedSubseq where
   sigma m := (stageSubsequence inp P L0 hseed m).sigma
   tau m := (radiusConvergenceSelection inp P L0 hseed m).phi
@@ -165,9 +164,9 @@ noncomputable def stageNested
     rfl
 
 def HasRadiusTail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0)
     (psi : Nat → Nat) (q : Nat) : Prop :=
   let S := stageSubsequence inp P L0 hseed q
@@ -176,14 +175,14 @@ def HasRadiusTail
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
         (d.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
-    HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
+    StageComparison.HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
       d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
 
 theorem HasStageSeed.exists_radius_diag
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (hseed : HasStageSeed inp P L0) :
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi),
       ∀ q : Nat, HasRadiusTail inp P L0 hseed psi q := by
@@ -202,23 +201,23 @@ theorem HasStageSeed.exists_radius_diag
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
         (dsel.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
-    HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
+    StageComparison.HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) (dsel.phi ∘ rho) (dsel.phi_strict.comp hrho)
       dsel.U dsel.C0 dsel.C1 dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf
   refine ⟨rho, hrho, ?_, ?_⟩
   · intro n
     have hstep := congrArg L0.φ (hfactor n)
-    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
+    simpa only [Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
       stageNested] using hstep.symm
   · exact dsel.convergence.subseq inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) dsel.phi_strict dsel.U dsel.C0 dsel.C1 dsel.aInf
       dsel.Jinf dsel.Jbarinf dsel.gInf hrho
 
 noncomputable def choosePayloadOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart)
     (S : StageSubsequence) (m : Nat) :
     StageConvergenceSelectionOn inp P (L0.subseq S.sigma_strict) chart
@@ -227,43 +226,43 @@ noncomputable def choosePayloadOn
     (L0.subseq S.sigma_strict) chart (m : Real)
     (Nat.cast_nonneg m) <|
       hseed.refine inp P L0 chart (L0.subseq S.sigma_strict)
-        (NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
+        (Covering.GoodCovering.Sequence.NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
         (m : Real) (Nat.cast_nonneg m)
 
 noncomputable def nextStateOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart)
     (S : StageSubsequence) (m : Nat) : StageSubsequence :=
   let d := choosePayloadOn inp P L0 chart hseed S m
   ⟨S.sigma ∘ d.phi, S.sigma_strict.comp d.phi_strict⟩
 
 noncomputable def stageSubsequenceOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart) : Nat → StageSubsequence
   | 0 => ⟨id, strictMono_id⟩
   | m + 1 => nextStateOn inp P L0 chart hseed
       (stageSubsequenceOn inp P L0 chart hseed m) m
 
 noncomputable def radiusConvergenceSelectionOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart) (m : Nat) :=
   choosePayloadOn inp P L0 chart hseed
     (stageSubsequenceOn inp P L0 chart hseed m) m
 
 noncomputable def stageNestedOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart) : NestedSubseq where
   sigma m := (stageSubsequenceOn inp P L0 chart hseed m).sigma
   tau m := (radiusConvergenceSelectionOn inp P L0 chart hseed m).phi
@@ -277,10 +276,10 @@ noncomputable def stageNestedOn
     rfl
 
 def HasRadiusTailOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart)
     (psi : Nat → Nat) (q : Nat) : Prop :=
   let S := stageSubsequenceOn inp P L0 chart hseed q
@@ -289,15 +288,15 @@ def HasRadiusTailOn
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
         (d.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
-    HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
+    StageComparison.HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
       chart d.V d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
 
 theorem HasStageSeedOn.exists_radius_diag
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart) :
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi),
       ∀ q : Nat, HasRadiusTailOn inp P L0 chart hseed psi q := by
@@ -316,36 +315,36 @@ theorem HasStageSeedOn.exists_radius_diag
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
         (dsel.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
-    HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
+    StageComparison.HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) (dsel.phi ∘ rho) (dsel.phi_strict.comp hrho)
       chart dsel.V dsel.U dsel.C0 dsel.C1 dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf
   refine ⟨rho, hrho, ?_, ?_⟩
   · intro n
     have hstep := congrArg L0.φ (hfactor n)
-    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
+    simpa only [Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
       stageNestedOn] using hstep.symm
   · exact dsel.convergence.subseq inp P (L0.subseq S.sigma_strict)
       (Nat.cast_nonneg q) dsel.phi_strict chart dsel.V dsel.U dsel.C0 dsel.C1
       dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf hrho
 
-theorem MetricCompactBase.exists_stage_diag
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_stage_diag
+    (b : MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
-    ∃ (inp : MetricCompactnessAssumptions (I := I) X)
-        (L0 : NetLimitData inp.decay inp.D
-          (properMetricsOfCompleteConnected (I := I) hcomplete hconn))
-        (hseed : HasStageSeed inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0)
+    ∃ (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+        (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D
+          (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn))
+        (hseed : HasStageSeed inp (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0)
         (psi : Nat → Nat) (_hpsi : StrictMono psi),
-      ∀ q : Nat, HasRadiusTail inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn)
+      ∀ q : Nat, HasRadiusTail inp (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn)
         L0 hseed psi q := by
   obtain ⟨inp, L0, hseed⟩ := b.exists_stage_seed hcomplete hconn
   obtain ⟨psi, hpsi, htail⟩ :=
-    hseed.exists_radius_diag inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn)
+    hseed.exists_radius_diag inp (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn)
       L0
   exact ⟨inp, L0, hseed, psi, hpsi, htail⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end StageConstruction
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing

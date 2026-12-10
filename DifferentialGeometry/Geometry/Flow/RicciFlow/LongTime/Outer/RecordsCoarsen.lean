@@ -26,9 +26,9 @@ universe u
 theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
-    ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.εStrong.{u} ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
+    ∃ (pBase : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
       ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by
@@ -36,7 +36,7 @@ theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ
     exists_closedBirthConstants_strong.{u} Dstar 1 hDstar one_pos
   refine ⟨Cdist, hCdist, C, hεs, fun P g εReserve hεReserve => ?_⟩
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
+    Noncollapsing.exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve Cdist fixed recenter prepareClass
       C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth C.Ctime C.Cgrad C.epsilon_pos
       ⟨C.C1_ge_one, C.C2_ge_one, C.C1spatial_ge_one, C.C2spatial_ge_one, C.tauMin_pos, hεs⟩ analytic P g
@@ -46,7 +46,7 @@ theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ
     hqcan, hqs, hqsC, hQbirth, hQall, hQallPos,
     hcap, hrec, extension, control⟩ := prepareInitial 1 one_pos
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrong
-  let prepared : ClosedBirthPreparedClass pBase C P g 1 := {
+  let prepared : History.ClosedBirthPreparedClass pBase C P g 1 := {
     parameters := pBase
     deltaBound := δb
     radiusBound := ρb
@@ -96,7 +96,7 @@ theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ
     blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 theorem pBase_bounds_of_reserve {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {prepared : ClosedBirthPreparedClass pBase C P g 1}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {prepared : History.ClosedBirthPreparedClass pBase C P g 1}
     {Dstar εReserve : ℝ} (hbase : prepared.parameters = pBase)
     (hres : prepared.HasReserveQuality Dstar εReserve) :
     pBase.modelAccuracy ≤ εReserve ∧ Dstar ≤ pBase.modelRadius ∧ 2 ≤ pBase.modelOrder := by
@@ -104,7 +104,7 @@ theorem pBase_bounds_of_reserve {pBase : CutoffParameters} {C : ClosedBirthConst
   rw [hbase] at hD hε hm
   exact ⟨hε, hD, hm⟩
 
-theorem a12_of_astra_byPoint (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12_of_astra_byPoint (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ) (hcMax : 0 < cMax)
     (εReq : ClosedBirthConstants → ℝ) (hεReq : ∀ C, 0 < εReq C)
     (hS8 : ∀ (Cdist : ℝ≥0) (C : ClosedBirthConstants) (pBase : CutoffParameters)
@@ -145,23 +145,23 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def coarsenRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
+def coarsenRecords {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {D : ℝ} {m : ℕ} (hD : 0 < D)
     (hDq : D ≤ q.modelRadius) (hm : m ≤ q.modelOrder) (records : CutoffRecords F q)
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow) :
     CutoffRecords F (q.withModelWindow D m q.modelAccuracy hD q.modelAccuracy_pos) :=
   fun n i => (records n i).restrictModelWindow (hwin n i) hD hDq hm le_rfl
 
-theorem coarsenRecords_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem coarsenRecords_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {D : ℝ} {m : ℕ} (hD : 0 < D)
     (hDq : D ≤ q.modelRadius) (hm : m ≤ q.modelOrder) (records : CutoffRecords F q)
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
-    (hcap : StandardCap.transitionEnd < D + 1) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1) :
     ∀ n i b, ((coarsenRecords hD hDq hm records hwin n i).static b).hasCanonicalWindow :=
   fun n i b => (records n i).hasCanonicalWindow_restrictModelWindow (hwin n i) hD hDq hm
     le_rfl hcap b
 
-theorem exists_uniform_stageDegreeBound (P : OrientedThreeStage.{u}) :
+theorem exists_uniform_stageDegreeBound (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ N : ℕ, 0 < N ∧ ∀ {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) (j),
       DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N := by
   obtain ⟨N, hN, hb⟩ := DifferentialGeometry.RicciFlow.Surgery.initial_finite_freeFactor_bound P
@@ -170,9 +170,9 @@ theorem exists_uniform_stageDegreeBound (P : OrientedThreeStage.{u}) :
       q)⟩
 
 theorem localKappaWindow_zero_of_narrowTuple_records_ge (D : ℝ)
-    (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
+    (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A : ℝ}, 0 < A →
       D ≤ q.modelRadius → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
       ∀ records : CutoffRecords F q,
@@ -185,25 +185,25 @@ theorem localKappaWindow_zero_of_narrowTuple_records_ge (D : ℝ)
   obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_narrowTuple_records.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F δ α q A hA hDq hacc hord records hwin hanti hcanon hdeg hS7 hwide
-  have hte := StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hDpos : 0 < D := by linarith
-  have hcap : StandardCap.transitionEnd < D + 1 := by linarith
+  have hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1 := by linarith
   exact hE (q := q.withModelWindow D 2 q.modelAccuracy hDpos q.modelAccuracy_pos) hA rfl
     hacc le_rfl (coarsenRecords hDpos hDq hord records hwin)
     (coarsenRecords_window hDpos hDq hord records hwin hcap) hanti hcanon hdeg hS7 hwide
 
-theorem rawSurgery_ext {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem rawSurgery_ext {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F F' : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (h : F.tower = F'.tower) : F = F' := by
   cases F
   cases F'
   cases h
   rfl
 
-theorem localKappaWindow_of_chain (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
+theorem localKappaWindow_of_chain (D : ℝ) (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D)
     (C : ClosedBirthConstants) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {pBase : CutoffParameters} {P : OrientedThreeStage.{u}} {g : P.Metric}
-      (S : PreparedSpatialChain pBase C P g), D ≤ pBase.modelRadius →
+    ∀ {pBase : CutoffParameters} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+      (S : History.PreparedSpatialChain pBase C P g), D ≤ pBase.modelRadius →
       pBase.modelAccuracy ≤ ε₀ → 2 ≤ pBase.modelOrder →
       (∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) (j),
         DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
@@ -236,18 +236,18 @@ theorem localKappaWindow_of_chain (D : ℝ) (hD : 4 * StandardCap.transitionEnd 
       exact hord
     exact hE hA hDq haccQ hordQ records hwin hρanti hcan (hdeg F) hsup.2.2.2.2.2.2.1 hwide
 
-theorem a12_of_astra_byPoint_window (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (Dstar : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ Dstar) (cMax : ℝ) (hcMax : 0 < cMax)
+theorem a12_of_astra_byPoint_window (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (Dstar : ℝ) (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ Dstar) (cMax : ℝ) (hcMax : 0 < cMax)
     (εK : ClosedBirthConstants → ℝ) (hεK : ∀ C, 0 < εK C)
     (hK : ∀ {pBase : CutoffParameters} {C : ClosedBirthConstants}
-      (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+      (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
       pBase.modelAccuracy ≤ εK C → Dstar ≤ pBase.modelRadius → 2 ≤ pBase.modelOrder →
       LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius)
     (hclosure : ∀ {pBase : CutoffParameters} {C : ClosedBirthConstants}
-      (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+      (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       F.tower = S.tower → pBase.modelAccuracy ≤ εK C → Dstar ≤ pBase.modelRadius →
       2 ≤ pBase.modelOrder →
       (∀ A : ℝ, 0 < A → ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt F (fun _ => 0) A κ'') →
@@ -257,7 +257,7 @@ theorem a12_of_astra_byPoint_window (P : OrientedThreeStage.{u}) (g : P.Metric)
       AntitoneOn δ (Set.Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ) := by
-  have hte := StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hDstar : 0 < Dstar := by linarith
   obtain ⟨N, hN, hdegN⟩ := exists_uniform_stageDegreeBound.{u} P
   have hex := fun C : ClosedBirthConstants => localKappaWindow_of_chain.{u} Dstar hD C N hN

@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -26,7 +26,7 @@ theorem jacobi_radial_pairing
     (J : ∀ t, TangentSpace I (γ t)) {w : TangentSpace I (γ 0)}
     {s : Set ℝ} (hs : Convex ℝ s)
     (hγ : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
-    (hgeo : IsGeodesicOn g γ (interior s))
+    (hgeo : Geodesic.Equation.IsGeodesicOn g γ (interior s))
     (hJ : ∀ t ∈ s, MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
       (fun r => (TotalSpace.mk' E (γ r) (J r) : TangentBundle I M)) t)
     (hDJ : ∀ t ∈ s, MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
@@ -47,4 +47,4 @@ theorem jacobi_radial_pairing
   · simpa only [hJ0, hD0, map_zero, zero_apply, zero_add, sub_zero] using hlin
   · simpa only [hD0] using hder
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

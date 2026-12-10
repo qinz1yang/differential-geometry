@@ -7,17 +7,16 @@ public section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_mul_le_of_metric_comparison
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b c C a : ℝ} (ha : 0 ≤ a) (hc : 1 ≤ c) (hC : 1 ≤ C)
     (hsource : ∀ s ∈ Icc 0 a, b - s ^ 2 ∈ D.carrier)
     (htarget : ∀ s ∈ Icc 0 (c * a), -(s ^ 2) ∈ D.carrier)
@@ -56,19 +55,19 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
   have hpoint (s : ℝ) (hs : s ∈ Icc 0 a) :
       lRegularizedLagrangian S b (fun r => alpha (c * r)) s ≤
         (C * c ^ 2) * lRegularizedLagrangian S 0 alpha (c * s) := by
-    have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
+    have hv := DifferentialGeometry.Geometry.Metric.Defs.lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.metric (b - s ^ 2)).inner (alpha (c * s))
-          (c • lVelocity (I := I) alpha (c * s))
-          (c • lVelocity (I := I) alpha (c * s)) =
+          (c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s))
+          (c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s)) =
         c ^ 2 * (S.metric (b - s ^ 2)).inner (alpha (c * s))
-          (lVelocity (I := I) alpha (c * s))
-          (lVelocity (I := I) alpha (c * s)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s)) := by
       simp only [map_smul, smul_apply, smul_eq_mul]
       ring
     have hkin := mul_le_mul_of_nonneg_left
-      (hmetric s hs (alpha (c * s)) (lVelocity (I := I) alpha (c * s)))
+      (hmetric s hs (alpha (c * s)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s)))
       (sq_nonneg c)
     have hscal := mul_le_mul_of_nonneg_left (hscalar s hs (alpha (c * s)))
       (by positivity : 0 ≤ 2 * s ^ 2)
@@ -98,7 +97,7 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
   exact hint.trans_eq (by rw [← mul_assoc, hcoeff])
 
 theorem lRegularizedAction_mul_le_add_of_metric_antitone
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b c a R : ℝ} (ha : 0 ≤ a) (hcpos : 0 < c) (hc : c ≤ 1)
     (hshift : (1 - c ^ 2) * a ^ 2 ≤ -b)
     (hcarrier : D.carrier = Iic 0)
@@ -149,19 +148,19 @@ theorem lRegularizedAction_mul_le_add_of_metric_antitone
       nlinarith only [hscaled]
     have htarget : -(s ^ 2) ≤ 0 := neg_nonpos.mpr (sq_nonneg s)
     have hsource : b - (c * s) ^ 2 ≤ 0 := horder.trans htarget
-    have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
+    have hv := DifferentialGeometry.Geometry.Metric.Defs.lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.metric (-(s ^ 2))).inner (alpha (c * s))
-          (c • lVelocity (I := I) alpha (c * s))
-          (c • lVelocity (I := I) alpha (c * s)) =
+          (c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s))
+          (c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s)) =
         c ^ 2 * (S.metric (-(s ^ 2))).inner (alpha (c * s))
-          (lVelocity (I := I) alpha (c * s))
-          (lVelocity (I := I) alpha (c * s)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s)) := by
       simp only [map_smul, smul_apply, smul_eq_mul]
       ring
     have hkin := mul_le_mul_of_nonneg_left
-      (hmetric (alpha (c * s)) (lVelocity (I := I) alpha (c * s))
+      (hmetric (alpha (c * s)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s))
         hsource htarget horder) (sq_nonneg c)
     have hpot0 := mul_le_mul_of_nonneg_left
       (hscalar _ htarget (alpha (c * s))).2

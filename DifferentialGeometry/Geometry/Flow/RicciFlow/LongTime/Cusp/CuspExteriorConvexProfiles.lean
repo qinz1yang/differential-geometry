@@ -9,9 +9,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -19,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem PersistentCuspExterior.exists_eventual_sublevel
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (C : PersistentHyperbolicCores F K) (E : PersistentCuspExterior C) (tmin : ℝ) :
     ∃ T : ℝ, E.start ≤ T ∧ ∀ (t : ℝ), T ≤ t →

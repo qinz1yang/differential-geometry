@@ -26,14 +26,14 @@ noncomputable section
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,7 +83,7 @@ theorem exists_unit_strict_outward_of_fields (g : SmoothRiemannianMetric I M)
   obtain ⟨W, hWout⟩ := hfields r hr0 (min_le_left _ _)
   obtain ⟨n, hnS, hn⟩ := hScomp.exists_infDist_eq_dist hSne q
   have hqn : 0 < dist q n := by rw [← hn]; exact hpos
-  obtain ⟨u₀, hu₀, hu₀n⟩ := soul_unit_minimizing_initial (I := I) g hEnorm q n hqn
+  obtain ⟨u₀, hu₀, hu₀n⟩ := Exponential.soul_unit_minimizing_initial (I := I) g hEnorm q n hqn
   have hneg : g.inner q (W q) u₀ < 0 :=
     hWout q hq8 u₀ hu₀ (by rw [hn, hu₀n]; exact hnS)
   obtain ⟨c, hc, hcunit⟩ := exists_unit_of_inner_neg g q (W q) u₀ hneg
@@ -147,7 +147,7 @@ theorem exists_soul_strict_outward_tube_of_finrank_three [NoncompactSpace M]
     exists_soul_strict_outward_tube g hEnorm hsec p
   exact ⟨S, hSne, hScomp, hconv, hB, by omega, hstrict⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -158,7 +158,7 @@ noncomputable section
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 open DifferentialGeometry.Topology.VectorBundle
 
@@ -237,11 +237,11 @@ theorem mvfderiv_discCoreRadius_eq_one_of_ray
 
 end Generic
 
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -345,7 +345,7 @@ theorem exists_point_outward_normalFlow_diffeomorph [NoncompactSpace M]
         (∀ q, g.inner q (V q) (V q) ≤ 4) ∧
         ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => ϕ z.1 z.2) ∧
         (∀ q, IsMIntegralCurve (fun t => ϕ t q) V) ∧
-        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
           g.inner q (V q) w ≤ -(1 / 4)) ∧
         let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
         let _ := embeddedSliceChartedSpace hS
@@ -443,7 +443,7 @@ theorem exists_point_outward_normalFlow_diffeomorph [NoncompactSpace M]
       rw [hVapply]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul]
       nlinarith [mul_nonpos_of_nonneg_of_nonpos h1 hW.le]
-  have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+  have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
       g.inner q (V q) w ≤ -(1 / 4) := by
     intro q hq w hw
     rw [hVX q (hχ1 q (by rw [mem_ball, dist_comm]; linarith))]
@@ -522,7 +522,7 @@ theorem exists_point_outward_normalFlow_radius [NoncompactSpace M]
         (∀ q, g.inner q (V q) (V q) ≤ 4) ∧
         ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => ϕ z.1 z.2) ∧
         (∀ q, IsMIntegralCurve (fun t => ϕ t q) V) ∧
-        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
           g.inner q (V q) w ≤ -(1 / 4)) ∧
         ∃ u : M → ℝ, Continuous u ∧ (∀ T, IsCompact {x | u x ≤ T}) ∧ (∀ x, 0 ≤ u x) ∧
           (∀ q ∈ S, u q = 0) ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ u {x | 0 < u x} ∧
@@ -564,7 +564,7 @@ theorem exists_point_outward_normalFlow_openCore [NoncompactSpace M]
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
     ∃ V : Cₛ^∞⟮I; E, TangentSpace I⟯, ∃ ℓ : ℝ, 0 < ℓ ∧ ∃ A₂ : ℝ, 0 < A₂ ∧
       (∀ q, g.inner q (V q) (V q) ≤ 4) ∧
-      (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+      (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
         g.inner q (V q) w ≤ -(1 / 4)) ∧
       ∃ u : M → ℝ, Continuous u ∧ (∀ T, IsCompact {x | u x ≤ T}) ∧ (∀ x, 0 ≤ u x) ∧
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ u {x | 0 < u x} ∧
@@ -612,7 +612,7 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
         (∀ q, g.inner q (V q) (V q) ≤ 4) ∧
         ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => ϕ z.1 z.2) ∧
         (∀ q, IsMIntegralCurve (fun t => ϕ t q) V) ∧
-        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
           g.inner q (V q) w ≤ -(1 / 4)) ∧
         (∀ q : M, ℓ / 3 ≤ infDist q S → ∀ u : TangentSpace I q, g.inner q u u = 1 →
           intrinsicGeodesic g hEnorm q u (infDist q S) ∈ S → g.inner q (V q) u < 0) ∧
@@ -736,7 +736,7 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
       rw [hVapply]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul]
       nlinarith [mul_nonpos_of_nonneg_of_nonpos h1 hW.le]
-  have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+  have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
       g.inner q (V q) w ≤ -(1 / 4) := by
     intro q hq w hw
     rw [hVX q (hχ1 q (by rw [mem_ball, dist_comm]; linarith))]
@@ -819,4 +819,4 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
     rw [he, he]
     exact normalFlowMap_ray g hEnorm S ϕ hℓ.le ht s v hv
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

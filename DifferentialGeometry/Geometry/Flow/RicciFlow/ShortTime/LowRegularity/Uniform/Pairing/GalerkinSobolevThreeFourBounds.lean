@@ -9,17 +9,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open DifferentialGeometry.Analysis.Spectral
   (finiteEigenComboHs smoothCcToTensorHs)
 
@@ -48,22 +46,22 @@ theorem galerkin_background_action_sobolev_three_four_pairing_bounds_of_low_view
                 ‖smoothCcToTensorHs (I := I) (M := M) g
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
-                    (ccTensorBilinSymm (I := I) g T) δ),
+                    (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ),
               ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
                 (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
-                ‖galerkinLowView (I := I) (M := M) g 1
+                ‖Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinLowView (I := I) (M := M) g 1
                     (finiteEigenComboHs (I := I) (M := M) g F c
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      (c i * (Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
                         hR hδ_lt hreal F c).coeff i)| ≤
                   η3 * (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
                   G3 * ((∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) ^ 2)) ∧
             (∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hδ_lt : δ < 1)
@@ -71,28 +69,28 @@ theorem galerkin_background_action_sobolev_three_four_pairing_bounds_of_low_view
                 ‖smoothCcToTensorHs (I := I) (M := M) g
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
-                    (ccTensorBilinSymm (I := I) g T) δ),
+                    (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ),
               ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
                 (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
-                ‖galerkinLowView (I := I) (M := M) g 1
+                ‖Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinLowView (I := I) (M := M) g 1
                     (finiteEigenComboHs (I := I) (M := M) g F c
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
+                      (c i * (Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
                         hR hδ_lt hreal F c).coeff i)| ≤
                   η4 * (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) +
                   G4 * ((∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) *
                       (∑ i ∈ F,
-                        tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
+                        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
                           (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) ^ 2)) := by
   intro η3 η4 hη3 hη4
   obtain ⟨δ3, hδ3, hδ3third, hpair3⟩ :=
@@ -135,22 +133,22 @@ theorem galerkin_background_action_sobolev_three_four_pairing_bounds_of_low_view
                 ‖smoothCcToTensorHs (I := I) (M := M) g
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
-                    (ccTensorBilinSymm (I := I) g T) δ),
+                    (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ),
               ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
                 (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
-                ‖galerkinLowView (I := I) (M := M) g 1
+                ‖Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinLowView (I := I) (M := M) g 1
                     (finiteEigenComboHs (I := I) (M := M) g F c
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      (c i * (Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
                         hR hδ_lt hreal F c).coeff i)| ≤
                   (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
                   G3 * ((∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) ^ 2)) ∧
             (∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hδ_lt : δ < 1)
@@ -158,28 +156,28 @@ theorem galerkin_background_action_sobolev_three_four_pairing_bounds_of_low_view
                 ‖smoothCcToTensorHs (I := I) (M := M) g
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
-                    (ccTensorBilinSymm (I := I) g T) δ),
+                    (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ),
               ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
                 (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
-                ‖galerkinLowView (I := I) (M := M) g 1
+                ‖Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinLowView (I := I) (M := M) g 1
                     (finiteEigenComboHs (I := I) (M := M) g F c
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
+                      (c i * (Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
                         hR hδ_lt hreal F c).coeff i)| ≤
                   (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) +
                   G4 * ((∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) *
                       (∑ i ∈ F,
-                        tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
+                        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
                           (c i) ^ 2) +
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
                         (c i) ^ 2) ^ 2)) := by
   obtain ⟨δ3, hδ3, hδ3third, hpair3⟩ :=
     galerkin_background_action_sobolev_three_pairing_bound_of_low_view_norm_le_for_smaller_perturbations (I := I) (M := M) hDim gBase hΛ one_pos
@@ -212,6 +210,6 @@ theorem galerkin_background_action_sobolev_three_four_pairing_bounds_of_low_view
       (hRR0.trans ((min_le_left _ _).trans (min_le_right _ _)))
       hδ_lt hreal F c hmem
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

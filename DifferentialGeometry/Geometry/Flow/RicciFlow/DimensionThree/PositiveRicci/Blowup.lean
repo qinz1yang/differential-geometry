@@ -11,11 +11,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Closed
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -23,8 +20,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci
+
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
@@ -62,7 +59,7 @@ noncomputable def hamiltonRescaledSolution
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M) (hsel : hamiltonBlowupPointSelection (I := I) P Q) (i : Nat) :
-    SolutionFamily (I := I) (M := M) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   parabolicSolution (I := I) P.S (Q.time i) (hamiltonBlowupScale (I := I) P Q i)
     (hsel.1 i)
 
@@ -74,10 +71,10 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_identity
     (Q : HamiltonBlowup M) (hsel : hamiltonBlowupPointSelection (I := I) P Q) (i : Nat) :
     DifferentialGeometry.RicciFlow.ParabolicTraceFreeRicciNormSqScaling (M := M)
       (DifferentialGeometry.RicciFlow.traceFreeRicciNormSq P.S.scalar
-        (DifferentialGeometry.RicciFlow.ricciNorm (I := I) P.S))
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) P.S))
       (DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
         (hamiltonRescaledSolution (I := I) P Q hsel i).scalar
-        (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
           (hamiltonRescaledSolution (I := I) P Q hsel i)))
       (Q.time i) (hamiltonBlowupScale (I := I) P Q i) := by
   intro s x
@@ -113,7 +110,7 @@ structure HamiltonSourceRealization
     letI : T2Space (L.sourceTerm i).M := (L.sourceTerm i).t2
     forall t : Real, t ∈ L.D.carrier ->
       (L.sourceTerm i).S.metric t =
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)).metric t)
           (L.sourceToOrig i)
 
@@ -153,7 +150,7 @@ def hamiltonPinchingEstimate
     0 < epsilon /\ epsilon < 1 /\ 0 <= C /\
       DifferentialGeometry.RicciFlow.PinchEstimateOn (M := M)
         (DifferentialGeometry.RicciFlow.traceFreeRicciNormSq P.S.scalar
-          (DifferentialGeometry.RicciFlow.ricciNorm (I := I) P.S))
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) P.S))
         P.S.scalar
         (DifferentialGeometry.RicciFlow.pinchWeight (M := M) P.S.scalar epsilon)
         C P.D.carrier
@@ -180,7 +177,7 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_at_zero_bound
         ∀ i : Nat, ∀ x : M,
           DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
               (hamiltonRescaledSolution (I := I) P Q hsel i).scalar
-              (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+              (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
                 (hamiltonRescaledSolution (I := I) P Q hsel i)) 0 x ≤
             C * hamiltonBlowupScale (I := I) P Q i ^ (-epsilon) := by
   rcases hpinch with ⟨epsilon, C, hepsilon0, hepsilon1, hC, hest⟩
@@ -191,7 +188,7 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_at_zero_bound
   let q : Real :=
     DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
       (hamiltonRescaledSolution (I := I) P Q hsel i).scalar
-      (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
         (hamiltonRescaledSolution (I := I) P Q hsel i)) 0 x
   have hR : 0 < R := hsel.1 i
   have htime : 0 < Q.time i := hsel.2.1 i
@@ -237,10 +234,10 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_at_zero_bound
       (scalar := P.S.scalar)
       (scalarR := (hamiltonRescaledSolution (I := I) P Q hsel i).scalar)
       (q := DifferentialGeometry.RicciFlow.traceFreeRicciNormSq P.S.scalar
-        (DifferentialGeometry.RicciFlow.ricciNorm (I := I) P.S))
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) P.S))
       (qR := DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
         (hamiltonRescaledSolution (I := I) P Q hsel i).scalar
-        (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
           (hamiltonRescaledSolution (I := I) P Q hsel i)))
       (τ := Q.time i) (R := R) hR hscalarDisplay
       (by simpa only [R] using hamilton_rescaled_tracefree_ricci_norm_sq_identity (I := I) P Q hsel i)
@@ -287,7 +284,7 @@ private theorem hamilton_rm_scalar_ctl
     (hM : isClosedThreeManifold (I := I) (M := M))
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     (hnonnegative : hamiltonRicciNonnegative (I := I) P omega)
     {t : Real} {x : M} (htD : t ∈ P.D.carrier) :
     0 <= hamiltonScalar (I := I) P t x ∧
@@ -295,7 +292,7 @@ private theorem hamilton_rm_scalar_ctl
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P t x) ^ 2 := by
   classical
   rcases hM with ⟨_hcompact, _hconnected, _hboundaryless, hdim⟩
-  have htD' : t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+  have htD' : t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
     h0ω).carrier := by
     simpa [hD] using htD
   have ht0 : 0 <= t := htD'.1
@@ -308,11 +305,11 @@ private theorem hamilton_rm_scalar_ctl
       DifferentialGeometry.Geometry.Curvature.RicciNonnegAt (I := I) (P.S.ricciAt t x) := by
     intro v
     simpa [DifferentialGeometry.Geometry.Curvature.vec2,
-      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
       hricOn t ⟨ht0, le_rfl⟩ x v
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt t x) :=
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S t x
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S t x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P t x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P t x) ^ 2 := by
@@ -322,7 +319,7 @@ private theorem hamilton_rm_scalar_ctl
         (Ric := P.S.ricciAt t x) (scalar := P.S.scalar t x)
         (Rm04 := P.S.rm04 t x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P t x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3
@@ -336,7 +333,7 @@ private theorem hamilton_rm_scalar_ctl
       have htr :=
         DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.metric t)
           (P.S.ricciAt t x) horth
-      simpa [DifferentialGeometry.RicciFlow.SolutionFamily.scalar_apply] using htr
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply] using htr
     have hscalar_eq :
         P.S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
       DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag
@@ -423,7 +420,7 @@ theorem hamilton_scalar_blowup
     (hM : isClosedThreeManifold (I := I) (M := M))
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     (hnonnegative : hamiltonRicciNonnegative (I := I) P omega) :
     hamiltonScalarBlowup (I := I) P := by
   intro A
@@ -459,7 +456,7 @@ theorem exists_hamilton_blowup_point_sequence
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     (hscalarBlowup : hamiltonScalarBlowup (I := I) P) :
     exists Q : HamiltonBlowup M, hamiltonBlowupPointSelection (I := I) P Q := by
   classical
@@ -606,7 +603,7 @@ theorem hamilton_fixed_pinching
     {g0 : SmoothRiemannianMetric I M}
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω) :
     hamiltonFixedPinching (I := I) P omega := by
   rcases hM with ⟨hcompact, hconnected, hboundaryless, hdim⟩
   let : CompactSpace M := hcompact
@@ -664,7 +661,7 @@ theorem hamilton_ricci_nonnegative
     {g0 : SmoothRiemannianMetric I M}
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω) :
     hamiltonRicciNonnegative (I := I) P omega := by
   rcases hM with ⟨hcompact, hconnected, hboundaryless, hdim⟩
   let : CompactSpace M := hcompact
@@ -716,7 +713,7 @@ theorem hamilton_rescaled_ricci_nonnegative
     (g0 : SmoothRiemannianMetric I M)
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q) :
     hamiltonRescaledRicciNonnegative (I := I) P Q := by
@@ -755,10 +752,10 @@ theorem hamilton_rescaled_ricci_nonnegative
     ⟨htau0, htauT⟩
   have hraw := hnonneg (hamiltonRescaledTime (I := I) P Q i s) htau x v
   simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricci,
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
-      DifferentialGeometry.RicciFlow.SolutionFamily.ricci,
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using hraw
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hraw
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -769,7 +766,7 @@ theorem hamilton_scalar_positive
     (g0 : SmoothRiemannianMetric I M)
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω) :
     ∀ t : Real, t ∈ P.D.carrier -> ∀ x : M, 0 < P.S.scalar t x := by
   classical
   rcases hM with ⟨hcompact, _hconnected, hboundaryless, hdim⟩
@@ -800,7 +797,7 @@ theorem hamilton_scalar_positive
       (I := I) (M := M) h0ω P hD c0 hc0 K T hTω hPole
   have hevol :
       DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
-        (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
+        (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
         (hamiltonScalar (I := I) P)
         (hamiltonScalarLaplacian (I := I) P)
         (hamiltonRicciNormSq (I := I) P) :=
@@ -851,7 +848,7 @@ theorem hamilton_scalar_positive
       (DifferentialGeometry.RicciFlow.InitialScalarMinimum.lowerBound (M := M) hinit_min) hF
   intro t htD x
   have ht_closed :
-      t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
+      t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega
         h0ω).carrier := by
     simpa [hD] using htD
   rcases ht_closed with ⟨ht0, htω⟩
@@ -884,7 +881,7 @@ theorem hamilton_pinching_implies_pinch_estimate
     (g0 : SmoothRiemannianMetric I M)
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω) :
     hamiltonPinchingEstimate (I := I) P := by
   rcases hM with ⟨hcompact, hconnected, hboundaryless, hdim⟩
   let : CompactSpace M := hcompact
@@ -932,11 +929,11 @@ theorem hamilton_rescaled_curvature_bound
       DifferentialGeometry.Geometry.Curvature.RicciNonnegAt (I := I) (P.S.ricciAt τ x) := by
     intro v
     simpa [τ, DifferentialGeometry.Geometry.Curvature.vec2,
-      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
       hric i s x v hsleft hsright
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt τ x) :=
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S τ x
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S τ x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P τ x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P τ x) ^ 2 := by
@@ -946,7 +943,7 @@ theorem hamilton_rescaled_curvature_bound
         (Ric := P.S.ricciAt τ x) (scalar := P.S.scalar τ x)
         (Rm04 := P.S.rm04 τ x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution, τ] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P τ x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3
@@ -960,7 +957,7 @@ theorem hamilton_rescaled_curvature_bound
       have htr :=
         DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.metric τ)
           (P.S.ricciAt τ x) horth
-      simpa [DifferentialGeometry.RicciFlow.SolutionFamily.scalar_apply] using htr
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply] using htr
     have hscalar_eq :
         P.S.scalar τ x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
       DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag
@@ -1033,7 +1030,7 @@ theorem hamilton_blowup_scale_tendsto_at_top
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
       0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q) :
@@ -1062,7 +1059,7 @@ theorem hamilton_rescaled_pinching_error_tendsto_zero
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+    (hD : P.D = DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
       0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -1086,5 +1083,5 @@ theorem hamilton_rescaled_pinching_error_tendsto_zero
     (tendsto_rpow_neg_atTop hepsilon).comp hscale
   simpa only [mul_zero] using tendsto_const_nhds.mul hpow
 
-end HamiltonPositiveRicci
-end DifferentialGeometry.RicciFlow
+
+end DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci

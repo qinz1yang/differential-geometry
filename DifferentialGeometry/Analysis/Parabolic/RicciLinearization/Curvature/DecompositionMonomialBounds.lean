@@ -40,30 +40,27 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
-  fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq)
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -168,8 +165,8 @@ private lemma one_div_mul_pow_arith {t : ℝ} (ht : t ≠ 0) (D u : ℝ) :
     (1 / t) * (D * (u / t ^ 3)) = D * (u / t ^ 4) := by
   field_simp
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
@@ -177,7 +174,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δ : ℝ} (hδ1 : δ < 1)
-    (hδP : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+    (hδP : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
     (W : Π b : M, Tensor0SSpace 2 I b) {δW : ℝ} (hδW0 : 0 ≤ δW)
     (hW : ∀ (y : M) (v w : TangentSpace I y),
       |Tensor0SSpace.eval (W y) ![v, w]| ≤
@@ -186,12 +183,12 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM
-            (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x)) ≤
+            (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x)) ≤
       (deTurckTermFibreConst (Module.finrank ℝ E) * (δW / (1 - δ) ^ 2)) ^ 2 := by
   classical
   have h1mδ : (0 : ℝ) < 1 - δ := by linarith
   obtain ⟨n, e, hn, horth, hpars, hriemannianFiberNormSq⟩ :=
-    exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
+    CurvatureOperator.Bounds.CovariantTwoTensor.exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
   have hnE : n = Module.finrank ℝ E := hn
   subst hnE
   have hcomp : ∀ u : TangentSpace I x,
@@ -223,7 +220,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
       fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
           (show TensorRSSpace 4 2 I x from
             TensorRSSpace.ofCLM
-              (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+              (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
           (Module.finrank ℝ E) e K J =
         V (K (σ.symm 0)) (K (σ.symm 1)) *
           ((if K (σ.symm 2) = J 0 then (1 : ℝ) else 0) *
@@ -232,19 +229,19 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
     have hcomp_eval : fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM
-            (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+            (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
         (Module.finrank ℝ E) e K J =
         Tensor0SSpace.eval
-          ((curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x)
+          ((DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x)
             (coframeS (I := I) (M := M) g₀ x 4 e K))
           (fun i => e (J i)) := by
       unfold fiberNormSqComponent coframeS
       rfl
     rw [hcomp_eval]
-    rw [show curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x =
-        curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+    rw [show DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x =
+        DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
           (smoothOrthoFrame (I := I) g₁ x) x from rfl]
-    rw [curvatureDecompositionMonomialFibFixedFrame_eval]
+    rw [DifferentialGeometry.Geometry.Operator.Curvature.curvatureDecompositionMonomialFibFixedFrame_eval]
     have hterm : ∀ a b : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
             (coframeS (I := I) (M := M) g₀ x 4 e K)
@@ -330,7 +327,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
         (fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
           (show TensorRSSpace 4 2 I x from
             TensorRSSpace.ofCLM
-              (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+              (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
           (Module.finrank ℝ E) e K J) ^ 2 =
         (V (K (σ.symm 0)) (K (σ.symm 1))) ^ 2 := by
     intro K
@@ -338,7 +335,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
         (fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
           (show TensorRSSpace 4 2 I x from
             TensorRSSpace.ofCLM
-              (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+              (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
           (Module.finrank ℝ E) e K J) ^ 2 =
         (V (K (σ.symm 0)) (K (σ.symm 1))) ^ 2 *
           ((if K (σ.symm 2) = J 0 then (1 : ℝ) else 0) *
@@ -408,7 +405,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
       intro a
       rw [Finset.sum_congr rfl (fun l _ => by rw [hq_eq a l])]
       rw [hpars (∑ b, Wm a b • smoothOrthoFrame (I := I) g₁ x b x)]
-      exact DifferentialGeometry.TensorMetric.weight_row_g0norm_le
+      exact DifferentialGeometry.Geometry.Operator.Tensor.weight_row_g0norm_le
         (I := I) (M := M) g₀ g₁ x h1mδ hδW0 hcomp
         (fun a => smoothOrthoFrame (I := I) g₁ x a x) hBackground1 (W x) (hW x) a
     calc ∑ k, ∑ l, (V k l) ^ 2 = ∑ l, ∑ k, (V k l) ^ 2 := Finset.sum_comm
@@ -426,19 +423,19 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
   have hriemannianFiberNormSq_eq := hriemannianFiberNormSq
     (show TensorRSSpace 4 2 I x from
       TensorRSSpace.ofCLM
-        (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+        (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
   rw [hriemannianFiberNormSq_eq]
   have hsummand : ∀ (K : Fin 4 → Fin (Module.finrank ℝ E))
       (J : Fin 2 → Fin (Module.finrank ℝ E)),
       fiberNormSqSummand (I := I) (M := M) g₀ x 4 2
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM
-            (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+            (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
         (Module.finrank ℝ E) e K J =
       (fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM
-            (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+            (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
         (Module.finrank ℝ E) e K J) ^ 2 :=
     fun K J => fiberNormSqSummand_eq_component_sq (I := I) (M := M) g₀ x 4 2 _ _ e K J
   calc ∑ K : Fin 4 → Fin (Module.finrank ℝ E),
@@ -446,7 +443,7 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
         fiberNormSqSummand (I := I) (M := M) g₀ x 4 2
           (show TensorRSSpace 4 2 I x from
             TensorRSSpace.ofCLM
-              (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+              (DifferentialGeometry.Geometry.Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
           (Module.finrank ℝ E) e K J
       = ∑ K : Fin 4 → Fin (Module.finrank ℝ E),
           (V (K (σ.symm 0)) (K (σ.symm 1))) ^ 2 := by
@@ -461,8 +458,8 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
         rw [mul_pow, sq_de_turck_term_fibre_const, div_pow]
         ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_curvatureDecompositionMonomialBiContrFib_le
@@ -470,7 +467,7 @@ theorem riemannianFiberNormSq_curvatureDecompositionMonomialBiContrFib_le
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δ : ℝ} (hδ1 : δ < 1)
-    (hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδP : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δ)
     (W : Π b : M, Tensor0SSpace 2 I b) {δW : ℝ} (hδW0 : 0 ≤ δW)
     (hW : ∀ (y : M) (v w : TangentSpace I y),
@@ -480,15 +477,15 @@ theorem riemannianFiberNormSq_curvatureDecompositionMonomialBiContrFib_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM
-            (curvatureDecompositionMonomialBiContrFib (I := I) (M := M) g₁ W σ x)) ≤
+            (DifferentialGeometry.Geometry.Operator.Curvature.curvatureDecompositionMonomialBiContrFib (I := I) (M := M) g₁ W σ x)) ≤
       (deTurckTermFibreConst (Module.finrank ℝ E) * (δW / (1 - δ) ^ 2)) ^ 2 := by
-  simpa only [curvatureDecompositionMonomialBiContrFib] using
+  simpa only [DifferentialGeometry.Geometry.Operator.Curvature.curvatureDecompositionMonomialBiContrFib] using
     riemannianFiberNormSq_curvatureActionMonomialTrace_le
       (I := I) (M := M) g₀ g₁ P htie hδ1 hδP W hδW0 hW σ x
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature
 
 end

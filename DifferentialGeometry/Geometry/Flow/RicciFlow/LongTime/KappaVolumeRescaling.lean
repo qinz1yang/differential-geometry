@@ -14,36 +14,37 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+variable (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-def uncastRescale (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.uncastRescale (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (z : ((K.rescale c hc).toHistory.stageAt v).Carrier) :
     (K.toHistory.stageAt (K.unscaleTime hc v)).Carrier :=
   cast (congrArg (fun j => (K.stage j).Carrier) (K.activeStage_unscale hc v)) z
 
-theorem heq_uncastRescale (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.heq_uncastRescale (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (z : ((K.rescale c hc).toHistory.stageAt v).Carrier) :
     HEq (K.uncastRescale hc v z) z :=
   cast_heq _ _
 
-theorem castRescale_surj (v : Icc (0 : ℝ) K.toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.castRescale_surj (v : Icc (0 : ℝ) K.toHistory.horizon)
     (xS : ((K.rescale c hc).toHistory.stageAt (K.rescaleTime hc v)).Carrier) :
     ∃ x, K.castRescale hc v x = xS :=
   ⟨cast (congrArg (fun j => (K.stage j).Carrier) (K.activeStage_rescaleTime hc v)) xS, by
-    unfold castRescale
+    unfold Surgery.Topology.RetainedCoreHistory.castRescale
     exact (cast_cast _ _ _).trans (cast_eq _ _)⟩
 
-theorem ball_of_castRescale (v : Icc (0 : ℝ) K.toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.ball_of_castRescale (v : Icc (0 : ℝ) K.toHistory.horizon)
     (p x : (K.toHistory.stageAt v).Carrier) {ρ : ℝ}
     (hx : K.castRescale hc v x ∈ riemannianBallOf ((K.rescale c hc).toHistory.stageMetric
         ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v))
@@ -63,22 +64,22 @@ theorem ball_of_castRescale (v : Icc (0 : ℝ) K.toHistory.horizon)
   by_contra hn
   exact absurd h1 (not_lt.mpr (mul_le_mul' le_rfl (not_lt.mp hn)))
 
-def traceOfRescaleAt {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.traceOfRescaleAt {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
-    (B : BackwardPointTrace (K.rescale c hc).toHistory
+    (B : Surgery.Topology.BackwardPointTrace (K.rescale c hc).toHistory
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc a))
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc t))
       ((K.rescale c hc).toHistory.activeStage_mono (K.rescaleTime_mono hc hat))
       (K.castRescale hc t x)) :
-    BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
+    Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
       (K.toHistory.activeStage_mono hat) x :=
   backwardPointTraceCast (Hh := K.toHistory) (K.activeStage_rescaleTime hc a)
     (K.activeStage_rescaleTime hc t) (K.heq_castRescale hc t x)
     (K.traceOfRescale c hc B)
 
-theorem traceOfRescaleAt_point {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.traceOfRescaleAt_point {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
-    (B : BackwardPointTrace (K.rescale c hc).toHistory
+    (B : Surgery.Topology.BackwardPointTrace (K.rescale c hc).toHistory
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc a))
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc t))
       ((K.rescale c hc).toHistory.activeStage_mono (K.rescaleTime_mono hc hat))
@@ -92,9 +93,9 @@ theorem traceOfRescaleAt_point {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : 
     (K.activeStage_rescaleTime hc t) (K.heq_castRescale hc t x)
     (K.traceOfRescale c hc B) j h1 h2
 
-theorem isRmControlled_of_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.isRmControlled_of_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
-    (B : BackwardPointTrace (K.rescale c hc).toHistory
+    (B : Surgery.Topology.BackwardPointTrace (K.rescale c hc).toHistory
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc a))
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc t))
       ((K.rescale c hc).toHistory.activeStage_mono (K.rescaleTime_mono hc hat))
@@ -141,11 +142,11 @@ theorem isRmControlled_of_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat
       DifferentialGeometry.heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
         _ _ (K.traceOfRescaleAt_point hc hat B _ _ _ hf'
           (i.castSucc_lt_succ.le.trans hl')).symm
-    rw [← OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc
+    rw [← DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc
       (b * Real.sqrt c) _ xO hx, hb]
     exact hB.2 i hf' hl'
 
-theorem ctrl_of_rescale (v : Icc (0 : ℝ) K.toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.ctrl_of_rescale (v : Icc (0 : ℝ) K.toHistory.horizon)
     (z : (K.toHistory.stageAt v).Carrier) {b : ℝ}
     (h : (K.rescale c hc).toHistory.isParabolicallyRmControlledBall (K.rescaleTime hc v)
       (K.castRescale hc v z) b) :
@@ -169,15 +170,15 @@ theorem ctrl_of_rescale (v : Icc (0 : ℝ) K.toHistory.horizon)
     obtain ⟨B, hB⟩ := htr _ hx'
     exact ⟨K.traceOfRescaleAt hc hat B, K.isRmControlled_of_rescale hc hat B hB⟩
 
-theorem le_ballVolume_scale_castRescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.le_ballVolume_scale_castRescale {K : Surgery.Topology.RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
     {v : Icc (0 : ℝ) K.toHistory.horizon}
     {z : (K.toHistory.stageAt v).Carrier} {Ro : ℝ} (hRo : 0 < Ro) (hR : 0 < c * Ro)
     {κ ϱ : ℝ} :
-    ENNReal.ofReal (κ * ϱ ^ 3) ≤ ballVolume (scaleMetric (c * Ro) hR
+    ENNReal.ofReal (κ * ϱ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (c * Ro) hR
         ((K.rescale c hc).toHistory.stageMetric
           ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v))
           (K.rescaleTime hc v))) (K.castRescale hc v z) ϱ ↔
-      ENNReal.ofReal (κ * ϱ ^ 3) ≤ ballVolume (scaleMetric Ro hRo
+      ENNReal.ofReal (κ * ϱ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric Ro hRo
         (K.toHistory.stageMetric (K.toHistory.activeStage v) v)) z ϱ := by
   have hmetric := (K.rescale_stage_metric c hc
     ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v))
@@ -195,22 +196,22 @@ theorem le_ballVolume_scale_castRescale {K : RetainedCoreHistory.{u}} {c : ℝ} 
   rw [hmetric']
   exact carrier_transfer (S := K.stage)
     (Pr := fun j w => ENNReal.ofReal (κ * ϱ ^ 3) ≤
-      ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric j v)) w ϱ)
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric j v)) w ϱ)
     (K.activeStage_rescaleTime hc v) (K.heq_castRescale hc v z)
 
-theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     (p : (K.toHistory.stageAt t).Carrier) {Ro : ℝ} (hRo : 0 < Ro) {κ D L B : ℝ}
     (hO : ∀ x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p
         (D / Real.sqrt Ro),
       ∀ (v : Icc (0 : ℝ) K.toHistory.horizon) (hvt : v ≤ t), (t : ℝ) - B / Ro ≤ v →
-      ∀ tr : BackwardPointTrace K.toHistory (K.toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage v)
         (K.toHistory.activeStage t) (K.toHistory.activeStage_mono hvt) x,
       ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt))
           (ϱ / Real.sqrt Ro) →
         ENNReal.ofReal (κ * ϱ ^ 3) ≤
-          ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric (K.toHistory.activeStage v) v))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric Ro hRo (K.toHistory.stageMetric (K.toHistory.activeStage v) v))
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) ϱ)
     (s : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (y : ((K.rescale c hc).toHistory.stageAt s).Carrier) {R : ℝ} (hR : 0 < R)
@@ -219,7 +220,7 @@ theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     ∀ x ∈ riemannianBallOf ((K.rescale c hc).toHistory.stageMetric
         ((K.rescale c hc).toHistory.activeStage s) s) y (D / Real.sqrt R),
     ∀ (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon) (hvt : v ≤ s), (s : ℝ) - B / R ≤ v →
-    ∀ tr : BackwardPointTrace (K.rescale c hc).toHistory
+    ∀ tr : Surgery.Topology.BackwardPointTrace (K.rescale c hc).toHistory
       ((K.rescale c hc).toHistory.activeStage v) ((K.rescale c hc).toHistory.activeStage s)
       ((K.rescale c hc).toHistory.activeStage_mono hvt) x,
     ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
@@ -227,7 +228,7 @@ theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
         (tr.point ((K.rescale c hc).toHistory.activeStage v) le_rfl
           ((K.rescale c hc).toHistory.activeStage_mono hvt)) (ϱ / Real.sqrt R) →
       ENNReal.ofReal (κ * ϱ ^ 3) ≤
-        ballVolume (scaleMetric R hR ((K.rescale c hc).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric R hR ((K.rescale c hc).toHistory.stageMetric
           ((K.rescale c hc).toHistory.activeStage v) v))
           (tr.point ((K.rescale c hc).toHistory.activeStage v) le_rfl
             ((K.rescale c hc).toHistory.activeStage_mono hvt)) ϱ := by
@@ -275,12 +276,12 @@ theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     rw [hsR]
     field_simp
   rw [e] at hctrl
-  exact (le_ballVolume_scale_castRescale hc hRo hR).mpr
+  exact (Surgery.Topology.RetainedCoreHistory.le_ballVolume_scale_castRescale hc hRo hR).mpr
     (hO x hx v hvt hv (K.traceOfRescaleAt hc hvt tr) ϱ hϱ hϱL hctrl)
 
 end RetainedCoreHistory
 
-theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
+theorem hvolK_of_orig {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) {κ : ℝ}
@@ -292,7 +293,7 @@ theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (
       ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon) (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
         (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
           B / (R n / c n) ≤ v →
-      ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
         ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
         ((Ho n).toHistory.activeStage_mono hvt) x,
       ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
@@ -300,7 +301,7 @@ theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (
           (tr.point ((Ho n).toHistory.activeStage v) le_rfl ((Ho n).toHistory.activeStage_mono hvt))
           (ϱ / Real.sqrt (R n / c n)) →
         ENNReal.ofReal (κ * ϱ ^ 3) ≤
-          ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
             ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
             (tr.point ((Ho n).toHistory.activeStage v) le_rfl
               ((Ho n).toHistory.activeStage_mono hvt)) ϱ) :
@@ -310,7 +311,7 @@ theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon) (hvt : v ≤ σ n),
         (σ n : ℝ) - B / R n ≤ v →
-      ∀ tr : BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
+      ∀ tr : Surgery.Topology.BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v)
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n))
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt) x,
@@ -320,7 +321,7 @@ theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (
             (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt))
           (ϱ / Real.sqrt (R n)) →
         ENNReal.ofReal (κ * ϱ ^ 3) ≤
-          ballVolume (scaleMetric (R n) (hRpos n)
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n) (hRpos n)
             (((Ho n).rescale (c n) (hc n)).toHistory.stageMetric
               (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) v))
             (tr.point (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) le_rfl
@@ -333,7 +334,7 @@ theorem hvolK_of_orig {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (
         ((Ho n).heq_uncastRescale (hc n) (σ n) (y n)))
       (mul_div_cancel₀ (R n) (hc n).ne')
 
-theorem volume_lower_bound_of_rescaled_history {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+theorem volume_lower_bound_of_rescaled_history {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     (hc : ∀ n, 0 < c n)
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier)
@@ -348,7 +349,7 @@ theorem volume_lower_bound_of_rescaled_history {Ho : ℕ → RetainedCoreHistory
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon) (hvt : v ≤ σ n),
         (σ n : ℝ) - B / R n ≤ v →
-      ∀ tr : BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
+      ∀ tr : Surgery.Topology.BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v)
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n))
         (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt) x,
@@ -358,11 +359,11 @@ theorem volume_lower_bound_of_rescaled_history {Ho : ℕ → RetainedCoreHistory
             (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt))
           (ϱ / Real.sqrt (R n)) →
         ENNReal.ofReal (d.kappa * ϱ ^ 3) ≤
-          ballVolume (scaleMetric (R n) (hRpos n)
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n) (hRpos n)
             (((Ho n).rescale (c n) (hc n)).toHistory.stageMetric
               (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) v))
             (tr.point (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) le_rfl
               (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt)) ϱ :=
   ⟨d.kappa_pos, hvolK_of_orig hc σ y R hRpos d.volume_ge⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

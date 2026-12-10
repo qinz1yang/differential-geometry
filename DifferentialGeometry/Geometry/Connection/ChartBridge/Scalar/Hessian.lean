@@ -26,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def abstractHessianLin (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
@@ -127,8 +125,8 @@ lemma traceFun_abstractHessianBilin_def
     traceFun (I := I) (M := M) (abstractHessianBilin (I := I) g f) x =
       ∑ i : Fin (Module.finrank ℝ E),
         abstractHessian (I := I) g f x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) := by
   unfold traceFun
   simp only [abstractHessianBilin_apply]
 
@@ -140,8 +138,8 @@ lemma frobeniusSqFun_abstractHessianBilin_def
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           (abstractHessian (I := I) g f x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j))^2 := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j))^2 := by
   unfold frobeniusSqFun
   simp only [abstractHessianBilin_apply]
 
@@ -169,8 +167,8 @@ def chartHessianMatrixIdentity
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) : Prop :=
   ∀ i j : Fin (Module.finrank ℝ E),
     abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
       chartHessianTensor (I := I) g x f i j x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -185,7 +183,7 @@ theorem hessFun_eq_abstractHessianBilin_of_matrix_identity
   rw [hessFun_apply]
   rw [abstractHessianBilin_apply]
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x with hb_def
   have h_abs : abstractHessian (I := I) g f x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -255,8 +253,8 @@ theorem traceFun_hessFun_eq_traceFun_abstractHessianBilin_of_matrix_identity
   refine Finset.sum_congr rfl ?_
   intro i _
   exact hessFun_eq_abstractHessianBilin_of_matrix_identity (I := I) g f x hM
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -272,8 +270,8 @@ theorem frobeniusSqFun_hessFun_eq_frobeniusSqFun_abstractHessianBilin_of_matrix_
   refine Finset.sum_congr rfl ?_
   intro j _
   rw [hessFun_eq_abstractHessianBilin_of_matrix_identity (I := I) g f x hM
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)]
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -287,18 +285,18 @@ theorem chartHessianTensor_eq_inner_cov_gradFun_basis_of_matrix_identity
     chartHessianTensor (I := I) g x f i j x =
       g.inner x ((leviCivitaConnection (I := I) g).toFun
                     (fun b => gradFun (I := I) g f b) x
-                    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) := by
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) := by
   rw [← hM i j]
   exact (abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)).symm
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)).symm
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 lemma trivToE_self_eq_centeredChartTangentEquiv (x : M) :
     (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).toContinuousLinearMap := by
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).toContinuousLinearMap := by
   classical
   have htriv : (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap := by
@@ -310,12 +308,12 @@ lemma trivToE_self_eq_centeredChartTangentEquiv (x : M) :
     exact mfderiv_extChartAt_self (I := I) (x := x)
   rw [htriv]
   ext v
-  exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply (I := I) x v).symm
+  exact (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply (I := I) x v).symm
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 lemma trivToE_self_apply (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x v := by
+    trivToE (I := I) x x v = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x v := by
   rw [trivToE_self_eq_centeredChartTangentEquiv (I := I) x]
   rfl
 
@@ -323,20 +321,20 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
 lemma trivFromE_self_apply (x : M) (w : E) :
     trivFromE (I := I) x x w =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm w := by
-  apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).injective
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm w := by
+  apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).injective
   rw [← trivToE_self_apply (I := I) x]
   rw [(trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ)
     (FiberBundle.mem_baseSet_trivializationAt' x) w]
-  exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).apply_symm_apply w |>.symm
+  exact (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).apply_symm_apply w |>.symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma chartBasisVecFiber_self
     (x : M) (i : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x =
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i := by
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
-  rw [trivFromE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x =
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i := by
+  unfold DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
+  rw [trivFromE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartE_section_repr_chartBasisVec_pullback_constOn
@@ -344,31 +342,31 @@ private lemma chartE_section_repr_chartBasisVec_pullback_constOn
     (hy : (extChartAt I x).symm y ∈
         (trivializationAt E (TangentSpace I) x).baseSet) :
     (chartESectionRepr (I := I) x
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) y =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) y =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
   classical
   change chartESectionRepr (I := I) x
-      (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ((extChartAt I x).symm y) =
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+      (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) ((extChartAt I x).symm y) =
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
   change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ ((extChartAt I x).symm y)
       ((trivializationAt E (TangentSpace I) x).symmL ℝ ((extChartAt I x).symm y)
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
   exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL hy _
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartBasisVec_mdifferentiableAt_self
     (x : M) (j : Fin (Module.finrank ℝ E)) :
-    MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x := by
+    MDiffAt (T% (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b)) x := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   have hcontMDiff_on :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x j
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x j
   have hopen : IsOpen (trivializationAt E (TangentSpace I) x).baseSet :=
     (trivializationAt E (TangentSpace I) x).open_baseSet
   have hcontMDiff_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) x j) x :=
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) x j) x :=
     (hcontMDiff_on x hbase).contMDiffAt (hopen.mem_nhds hbase)
   exact hcontMDiff_at.mdifferentiableAt (by simp)
 
@@ -379,11 +377,11 @@ private lemma mvfderiv_chartBasisVec_apply_of_mem
     (hb_chart : b ∈ (chartAt H x).source)
     (hb_int : extChartAt I x b ∈ interior ((extChartAt I x).target : Set E)) :
     mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b) := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b) := by
   classical
   have hf_at : MDiffAt f b := (hf b).mdifferentiableAt (by simp)
-  change (mfderiv I 𝓘(ℝ, ℝ) f b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) = _
+  change (mfderiv I 𝓘(ℝ, ℝ) f b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) = _
   exact mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) x hf_at
     hb_chart hb_int j
 
@@ -393,9 +391,9 @@ private lemma mvfderiv_chartBasisVec_eventuallyEq
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (j : Fin (Module.finrank ℝ E)) :
     (fun b : M => mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) =ᶠ[𝓝 x]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b)) =ᶠ[𝓝 x]
       (fun b : M =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b)) := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b)) := by
   classical
   set S : Set M :=
     (chartAt H x).source ∩
@@ -430,12 +428,12 @@ private lemma mvfderiv_pairing_chartBasisVec_apply_basis
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     mvfderiv (I := I) (fun b => mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b)) x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) =
       chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) := by
   classical
   set scalarAlong : M → ℝ := fun b => mvfderiv (I := I) f b
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b)
   have hev_raw := mvfderiv_chartBasisVec_eventuallyEq (I := I) hf x j
   have hf_smooth_target : ContDiffOn ℝ ∞ (scalarOnE (I := I) x f)
       (extChartAt I x).target :=
@@ -452,7 +450,7 @@ private lemma mvfderiv_pairing_chartBasisVec_apply_basis
   have hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x hxtgt
   set g : M → ℝ :=
-    fun b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b) with hg_def
+    fun b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) (extChartAt I x b) with hg_def
   have hev : scalarAlong =ᶠ[𝓝 x] g := by
     simpa [scalarAlong, g] using hev_raw
   have hu_smooth_at : ContDiffAt ℝ ∞ (scalarOnE (I := I) x f) (extChartAt I x x) :=
@@ -464,23 +462,23 @@ private lemma mvfderiv_pairing_chartBasisVec_apply_basis
       (extChartAt I x x) :=
     hfd_contDiffOn.contDiffAt (hopen_int.mem_nhds hxint)
   have hPD_contDiffAt : ContDiffAt ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) := by
     have hcomp_eq :
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) =
-          (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) :
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) =
+          (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) :
             (E →L[ℝ] ℝ) →L[ℝ] ℝ) ∘
           (fderiv ℝ (scalarOnE (I := I) x f)) := by
       funext y
       rfl
     rw [hcomp_eq]
-    exact (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)).contDiff.contDiffAt.comp
+    exact (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)).contDiff.contDiffAt.comp
       (extChartAt I x x) hfd_contDiffAt
   have hphi_mdiff : MDiffAt (extChartAt I x) x :=
     mdifferentiableAt_extChartAt (I := I) (x := x) hxsrc
   have hPD_mdiff_at : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) := by
     have hd : DifferentiableAt ℝ
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) :=
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) (extChartAt I x x) :=
       hPD_contDiffAt.differentiableAt (by simp)
     rw [mdifferentiableAt_iff_differentiableAt]
     exact hd
@@ -491,24 +489,24 @@ private lemma mvfderiv_pairing_chartBasisVec_apply_basis
     refine ⟨interior ((extChartAt I x).target : Set E),
       interior_subset, hopen_int, hxint⟩
   have hcompose_eq : (g ∘ (extChartAt I x).symm) =ᶠ[𝓝 (extChartAt I x x)]
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) := by
     filter_upwards [htgt_nhds] with y hy
-    change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)
+    change DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)
         (extChartAt I x ((extChartAt I x).symm y)) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) y
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) y
     rw [(extChartAt I x).right_inv hy]
   have hg_value :
-      mvfderiv (I := I) g x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+      mvfderiv (I := I) g x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) =
         chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) := by
     rw [mfderiv_scalar_eq_chart_fderiv (I := I) x g hxsrc hxint hg_mdiff
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)]
     rw [hcompose_eq.fderiv_eq]
-    simp only [trivToE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+    simp only [trivToE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
       ContinuousLinearEquiv.apply_symm_apply]
     rw [chartIteratedPartialDeriv_def]
     rfl
   change mvfderiv (I := I) scalarAlong x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) = _
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) = _
   have hmvfderiv : mvfderiv (I := I) scalarAlong x = mvfderiv (I := I) g x := by
     unfold mvfderiv
     rw [hev.self_of_nhds, Filter.EventuallyEq.mfderiv_eq hev]
@@ -521,7 +519,7 @@ private lemma fderiv_chartE_chartBasisVec_self_eq_zero
     [I.Boundaryless]
     (x : M) (j : Fin (Module.finrank ℝ E)) :
     fderiv ℝ (chartESectionRepr (I := I) x
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm)
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm)
         (extChartAt I x x) = 0 := by
   classical
   have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
@@ -552,48 +550,48 @@ private lemma fderiv_chartE_chartBasisVec_self_eq_zero
     exact (trivializationAt E (TangentSpace I) x).open_baseSet
   have hconstOn : ∀ y ∈ V,
       (chartESectionRepr (I := I) x
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) y =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) y =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
     intro y hy
     obtain ⟨_hy_target, hy_pre⟩ := hy
     rw [Set.mem_preimage] at hy_pre
     exact chartE_section_repr_chartBasisVec_pullback_constOn (I := I) x j hy_pre
   have hev : (chartESectionRepr (I := I) x
-      (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) =ᶠ[𝓝
+      (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) ∘ (extChartAt I x).symm) =ᶠ[𝓝
         (extChartAt I x x)]
-      (fun _ : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j : E)) := by
+      (fun _ : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j : E)) := by
     filter_upwards [hopen_V.mem_nhds hxV] with y hy
     exact hconstOn y hy
   rw [hev.fderiv_eq]
-  exact fderiv_const_apply ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+  exact fderiv_const_apply ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma christoffelCorrection_self_basis_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
-    christoffelCorrection (I := I) g x x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+    christoffelCorrection (I := I) g x x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g x i j k (extChartAt I x x) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
-  rw [christoffelCorrection_apply (I := I) g x x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
-  simp only [trivToE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+  rw [christoffelCorrection_apply (I := I) g x x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)]
+  simp only [trivToE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
     ContinuousLinearEquiv.apply_symm_apply]
   rw [show (∑ i' : Fin (Module.finrank ℝ E),
         ∑ j' : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i' *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) j' *
-                chartChristoffel (I := I) g x i' j' k (extChartAt I x x)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i' *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) j' *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x i' j' k (extChartAt I x x)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g x i j k (extChartAt I x x) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k from ?_]
+        ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k from ?_]
   classical
   have hrepr_basis : ∀ (r s : Fin (Module.finrank ℝ E)),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) r)) s =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) r)) s =
         if r = s then (1 : ℝ) else 0 := by
     intro r s
     rw [Module.Basis.repr_self]
@@ -602,14 +600,14 @@ private lemma christoffelCorrection_self_basis_apply
     · simp [h]
   rw [Finset.sum_eq_single i (fun i' _ hi'_ne_i => ?_) (fun hi_mem => ?_)]
   · rw [Finset.sum_eq_single j (fun j' _ hj'_ne_j => ?_) (fun hj_mem => ?_)]
-    · have hrepr_ii : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i = 1 := by
+    · have hrepr_ii : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i = 1 := by
         rw [hrepr_basis i i, ite_eq_left rfl]
-      have hrepr_jj : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) j = 1 := by
+      have hrepr_jj : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) j = 1 := by
         rw [hrepr_basis j j, ite_eq_left rfl]
       rw [hrepr_ii, hrepr_jj]
       refine Finset.sum_congr rfl (fun k _ => ?_)
       ring_nf
-    · have hrepr_jj' : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) j' = 0 := by
+    · have hrepr_jj' : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) j' = 0 := by
         rw [hrepr_basis j j', ite_eq_right (fun h => hj'_ne_j h.symm)]
       refine Finset.sum_eq_zero (fun k _ => ?_)
       rw [hrepr_jj']
@@ -617,7 +615,7 @@ private lemma christoffelCorrection_self_basis_apply
     · exact (hj_mem (Finset.mem_univ j)).elim
   · refine Finset.sum_eq_zero (fun j' _ => ?_)
     refine Finset.sum_eq_zero (fun k _ => ?_)
-    have hrepr_ii' : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i' = 0 := by
+    have hrepr_ii' : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i' = 0 := by
       rw [hrepr_basis i i', ite_eq_right (fun h => hi'_ne_i h.symm)]
     rw [hrepr_ii']
     simp
@@ -630,30 +628,30 @@ private lemma leviCivitaConnection_chartBasisVec_self_basis_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     (leviCivitaConnection (I := I) g).toFun
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g x i j k (extChartAt I x x) •
-          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+          DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
-  have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x :=
+  have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b)) x :=
     chartBasisVec_mdifferentiableAt_self (I := I) x j
   rw [leviCivitaConnection_chart_apply (I := I) g x hx_good hY_at
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)]
   rw [chartLeviCivita_apply (I := I) g x
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) hx_good
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) hx_good
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)]
   rw [fderiv_chartE_chartBasisVec_self_eq_zero (I := I) x j]
   rw [show
         chartESectionRepr (I := I) x
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j from by
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) x =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j from by
       change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x
           ((trivializationAt E (TangentSpace I) x).symmL ℝ x
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
       exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL
         (FiberBundle.mem_baseSet_trivializationAt' x) _]
   rw [christoffelCorrection_self_basis_apply (I := I) g x i j]
@@ -661,7 +659,7 @@ private lemma leviCivitaConnection_chartBasisVec_self_basis_apply
   rw [map_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [(trivFromE (I := I) x x).map_smul]
-  rw [trivFromE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
+  rw [trivFromE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -672,11 +670,11 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_self_basis
     (i j : Fin (Module.finrank ℝ E)) :
     mvfderiv (I := I) f x
         ((leviCivitaConnection (I := I) g).toFun
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) =
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b) x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) x f) (extChartAt I x x) := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) x f) (extChartAt I x x) := by
   classical
   rw [leviCivitaConnection_chartBasisVec_self_basis_apply (I := I) g x i j]
   have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
@@ -690,31 +688,31 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_self_basis
   have h_distribute :
       mvfderiv (I := I) f x
           (∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g x i j k (extChartAt I x x) •
-              DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+              DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
         ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g x i j k (extChartAt I x x) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) *
             mvfderiv (I := I) f x
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) := by
     rw [map_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [show (mvfderiv (I := I) f x)
-            (chartChristoffel (I := I) g x i j k (extChartAt I x x) •
-              DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
-          chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
+              DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) •
             (mvfderiv (I := I) f x)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) from
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) from
         (mvfderiv (I := I) f x).map_smul
-          (chartChristoffel (I := I) g x i j k (extChartAt I x x))
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)]
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)]
     rw [smul_eq_mul]
   have h_summand : ∀ (k : Fin (Module.finrank ℝ E)),
-      mvfderiv (I := I) f x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) x f) (extChartAt I x x) := by
+      mvfderiv (I := I) f x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) x f) (extChartAt I x x) := by
     intro k
     rw [mfderiv_scalar_eq_chart_fderiv (I := I) x f hxsrc hxint hf_at
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)]
-    simp only [trivToE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)]
+    simp only [trivToE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
       ContinuousLinearEquiv.apply_symm_apply]
     rfl
   refine h_distribute.trans ?_
@@ -732,26 +730,26 @@ theorem chartHessianMatrixIdentity_holds [I.Boundaryless]
   rw [abstractHessian_apply]
   set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f with hθ_def
   set Y : Π b : M, TangentSpace I b :=
-    fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b with hY_def
+    fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j b with hY_def
   have hθ_at : MDiffAtCotangent θ x := by
     have hext_smooth := cotangentCov_mvfderiv_smooth (I := I) hf
     exact (hext_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x := chartBasisVec_mdifferentiableAt_self (I := I) x j
   have hpair := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ_at hY_at
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-  have hYx : Y x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j := by
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+  have hYx : Y x = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j := by
     exact chartBasisVecFiber_self (I := I) x j
   rw [hYx] at hpair
   have hLHS := mvfderiv_pairing_chartBasisVec_apply_basis (I := I) hf x i j
   have hRHS_2 := mvfderiv_LeviCivita_chartBasisVec_self_basis (I := I) g hf x i j
   have hkey :
       ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
         mvfderiv (I := I) (fun b => θ b (Y b)) x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) -
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) -
           θ x ((leviCivitaConnection (I := I) g).toFun Y x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)) := by
     linarith [hpair]
   rw [hkey]
   rw [hLHS, hRHS_2]
@@ -814,25 +812,25 @@ theorem hessFun_congr
     filter_upwards [htend.eventually h] with y hy
     exact hy
   have hpartial (j : Fin (Module.finrank ℝ E)) :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) =ᶠ[𝓝 y₀]
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f') := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) =ᶠ[𝓝 y₀]
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f') := by
     filter_upwards [hscalar.fderiv (𝕜 := ℝ)] with y hy
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [hy]
   have hfirst (j : Fin (Module.finrank ℝ E)) :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) y₀ =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f') y₀ := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) y₀ =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f') y₀ := by
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [hscalar.fderiv_eq (𝕜 := ℝ)]
   have hiter (i j : Fin (Module.finrank ℝ E)) :
       chartIteratedPartialDeriv (I := I) x f i j y₀ =
         chartIteratedPartialDeriv (I := I) x f' i j y₀ := by
     change (fderiv ℝ
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) y₀)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f)) y₀)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
       (fderiv ℝ
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f')) y₀)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f')) y₀)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
     rw [(hpartial j).fderiv_eq (𝕜 := ℝ)]
   have htensor (i j : Fin (Module.finrank ℝ E)) :
       chartHessianTensor (I := I) g x f i j x =
@@ -984,15 +982,15 @@ private lemma mvfderiv_chartBasisVec_alpha_apply_of_mem
     (j : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b) := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b) := by
   classical
   have hf_at : MDiffAt f b := (hf b).mdifferentiableAt (by simp)
   have hb_chart : b ∈ (chartAt H α).source :=
     chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
   have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-  change (mfderiv I 𝓘(ℝ, ℝ) f b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) = _
+  change (mfderiv I 𝓘(ℝ, ℝ) f b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) = _
   exact mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) α hf_at
     hb_chart hb_int j
 
@@ -1002,9 +1000,9 @@ private lemma mvfderiv_chartBasisVec_alpha_eventuallyEq
     (j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     (fun b : M => mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) =ᶠ[𝓝 x]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) =ᶠ[𝓝 x]
       (fun b : M =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b)) := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b)) := by
   classical
   have hopen : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_isOpen (I := I) α
@@ -1018,8 +1016,8 @@ private lemma mvfderiv_pairing_chartBasisVec_alpha_apply
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     mvfderiv (I := I) (fun b => mvfderiv (I := I) f b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
       chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x) := by
   classical
   have hev := mvfderiv_chartBasisVec_alpha_eventuallyEq (I := I) hf α j hx
@@ -1038,7 +1036,7 @@ private lemma mvfderiv_pairing_chartBasisVec_alpha_apply
   have hxint : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx
   set g : M → ℝ :=
-    fun b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b) with hg_def
+    fun b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) (extChartAt I α b) with hg_def
   have hu_smooth_at : ContDiffAt ℝ ∞ (scalarOnE (I := I) α f) (extChartAt I α x) :=
     hf_smooth_int.contDiffAt (hopen_int.mem_nhds hxint)
   have hfd_contDiffOn : ContDiffOn ℝ ∞ (fderiv ℝ (scalarOnE (I := I) α f))
@@ -1048,22 +1046,22 @@ private lemma mvfderiv_pairing_chartBasisVec_alpha_apply
       (extChartAt I α x) :=
     hfd_contDiffOn.contDiffAt (hopen_int.mem_nhds hxint)
   have hPD_contDiffAt : ContDiffAt ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) := by
     have hcomp_eq :
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) =
-          (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) :
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) =
+          (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) :
             (E →L[ℝ] ℝ) →L[ℝ] ℝ) ∘
           (fderiv ℝ (scalarOnE (I := I) α f)) := by
       funext y; rfl
     rw [hcomp_eq]
-    exact (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)).contDiff.contDiffAt.comp
+    exact (ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)).contDiff.contDiffAt.comp
       (extChartAt I α x) hfd_contDiffAt
   have hphi_mdiff : MDiffAt (extChartAt I α) x :=
     mdifferentiableAt_extChartAt (I := I) (x := α) hxchart
   have hPD_mdiff_at : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) := by
     have hd : DifferentiableAt ℝ
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) :=
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) (extChartAt I α x) :=
       hPD_contDiffAt.differentiableAt (by simp)
     rw [mdifferentiableAt_iff_differentiableAt]
     exact hd
@@ -1075,30 +1073,30 @@ private lemma mvfderiv_pairing_chartBasisVec_alpha_apply
       interior_subset, hopen_int, hxint⟩
   have hg_value :
       (mfderiv I 𝓘(ℝ) g x : TangentSpace I x →L[ℝ] _)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
         chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x) := by
     rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) α
         hg_mdiff hxchart hxint i]
     have hscalar_eq : (scalarOnE (I := I) α g) =ᶠ[𝓝 (extChartAt I α x)]
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) := by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) := by
       filter_upwards [htgt_nhds] with y hy
       change g ((extChartAt I α).symm y) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y
-      change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y
+      change DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)
           (extChartAt I α ((extChartAt I α).symm y)) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y
       rw [(extChartAt I α).right_inv hy]
-    change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α g) (extChartAt I α x) =
+    change DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α g) (extChartAt I α x) =
         chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x)
-    have h_pd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α g) (extChartAt I α x) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
+    have h_pd : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α g) (extChartAt I α x) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
           (extChartAt I α x) := by
       change (fderiv ℝ (scalarOnE (I := I) α g) (extChartAt I α x))
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-        (fderiv ℝ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+        (fderiv ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
             (extChartAt I α x))
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       congr 1
       exact Filter.EventuallyEq.fderiv_eq hscalar_eq
     rw [h_pd]
@@ -1114,15 +1112,15 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
 lemma chartBasisVec_alpha_mdifferentiableAt
     (α : M) (j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x := by
+    MDiffAt (T% (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) x := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have hcontMDiff_on := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+  have hcontMDiff_on := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
   have hopen : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
     (trivializationAt E (TangentSpace I) α).open_baseSet
   have hcontMDiff_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j) x :=
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α j) x :=
     (hcontMDiff_on x hbase).contMDiffAt (hopen.mem_nhds hbase)
   exact hcontMDiff_at.mdifferentiableAt (by simp)
 
@@ -1131,7 +1129,7 @@ lemma fderiv_chartE_chartBasisVec_alpha_eq_zero [I.Boundaryless]
     (α : M) (j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     fderiv ℝ (chartESectionRepr (I := I) α
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm)
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm)
         (extChartAt I α x) = 0 := by
   classical
   have hxchart : x ∈ (chartAt H α).source :=
@@ -1160,69 +1158,69 @@ lemma fderiv_chartE_chartBasisVec_alpha_eq_zero [I.Boundaryless]
     exact (trivializationAt E (TangentSpace I) α).open_baseSet
   have hconstOn : ∀ y ∈ V,
       (chartESectionRepr (I := I) α
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm) y =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm) y =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
     intro y hy
     obtain ⟨_hy_target, hy_pre⟩ := hy
     rw [Set.mem_preimage] at hy_pre
     change trivToE (I := I) α ((extChartAt I α).symm y)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y)) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
-    have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y) =
-        trivFromE (I := I) α ((extChartAt I α).symm y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y)) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
+    have heq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y) =
+        trivFromE (I := I) α ((extChartAt I α).symm y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := rfl
     rw [heq]
-    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hy_pre ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hy_pre ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
   have hev : (chartESectionRepr (I := I) α
-      (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm) =ᶠ[𝓝
+      (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) ∘ (extChartAt I α).symm) =ᶠ[𝓝
         (extChartAt I α x)]
-      (fun _ : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j : E)) := by
+      (fun _ : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j : E)) := by
     filter_upwards [hopen_V.mem_nhds hxV] with y hy
     exact hconstOn y hy
   rw [hev.fderiv_eq]
-  exact fderiv_const_apply ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+  exact fderiv_const_apply ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma chartE_section_repr_chartBasisVec_alpha_apply
     (α : M) (j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     chartESectionRepr (I := I) α
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) x =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
   classical
   unfold chartESectionRepr
-  change trivToE (I := I) α x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
-  have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x =
-      trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
+  change trivToE (I := I) α x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
+  have heq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x =
+      trivFromE (I := I) α x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := rfl
   rw [heq]
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma christoffelCorrection_alpha_basis_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    christoffelCorrection (I := I) g α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+    christoffelCorrection (I := I) g α x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k (extChartAt I α x) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) •
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
-  rw [christoffelCorrection_apply (I := I) g α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
+  rw [christoffelCorrection_apply (I := I) g α x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)]
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have h_round : trivToE (I := I) α x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-    have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x =
-        trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := rfl
+  have h_round : trivToE (I := I) α x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+    have heq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x =
+        trivFromE (I := I) α x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := rfl
     rw [heq]
-    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   rw [h_round]
   have hrepr_basis : ∀ (r s : Fin (Module.finrank ℝ E)),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) r)) s =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) r)) s =
         if r = s then (1 : ℝ) else 0 := by
     intro r s
     rw [Module.Basis.repr_self]
@@ -1231,14 +1229,14 @@ private lemma christoffelCorrection_alpha_basis_apply
     · simp [h]
   rw [Finset.sum_eq_single i (fun i' _ hi'_ne_i => ?_) (fun hi_mem => ?_)]
   · rw [Finset.sum_eq_single j (fun j' _ hj'_ne_j => ?_) (fun hj_mem => ?_)]
-    · have hrepr_ii : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i = 1 := by
+    · have hrepr_ii : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i = 1 := by
         rw [hrepr_basis i i, ite_eq_left rfl]
-      have hrepr_jj : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) j = 1 := by
+      have hrepr_jj : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) j = 1 := by
         rw [hrepr_basis j j, ite_eq_left rfl]
       rw [hrepr_ii, hrepr_jj]
       refine Finset.sum_congr rfl (fun k _ => ?_)
       ring_nf
-    · have hrepr_jj' : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) j' = 0 := by
+    · have hrepr_jj' : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) j' = 0 := by
         rw [hrepr_basis j j', ite_eq_right (fun h => hj'_ne_j h.symm)]
       refine Finset.sum_eq_zero (fun k _ => ?_)
       rw [hrepr_jj']
@@ -1246,7 +1244,7 @@ private lemma christoffelCorrection_alpha_basis_apply
     · exact (hj_mem (Finset.mem_univ j)).elim
   · refine Finset.sum_eq_zero (fun j' _ => ?_)
     refine Finset.sum_eq_zero (fun k _ => ?_)
-    have hrepr_ii' : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i' = 0 := by
+    have hrepr_ii' : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i' = 0 := by
       rw [hrepr_basis i i', ite_eq_right (fun h => hi'_ne_i h.symm)]
     rw [hrepr_ii']
     simp
@@ -1260,24 +1258,24 @@ lemma leviCivitaConnection_chartBasisVec_alpha_basis_apply [I.Boundaryless]
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     (leviCivitaConnection (I := I) g).toFun
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k (extChartAt I α x) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x := by
   classical
-  have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x :=
+  have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) x :=
     chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
   rw [leviCivitaConnection_chart_apply (I := I) g α hx hY_at
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)]
   rw [chartLeviCivita_apply (I := I) g α
-        (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) hx
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
+        (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) hx
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)]
   rw [fderiv_chartE_chartBasisVec_alpha_eq_zero (I := I) α j hx]
   rw [show
         chartESectionRepr (I := I) α
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j from
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) x =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j from
       chartE_section_repr_chartBasisVec_alpha_apply (I := I) α j hx]
   simp only [zero_apply, zero_add]
   rw [christoffelCorrection_alpha_basis_apply (I := I) g α i j hx]
@@ -1296,35 +1294,35 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_alpha_basis [I.Boundaryless]
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     mvfderiv (I := I) f x
         ((leviCivitaConnection (I := I) g).toFun
-          (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) =
+          (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
   classical
   rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α i j hx]
   have h_distribute :
       mvfderiv (I := I) f x
           (∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α i j k (extChartAt I α x) •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
         ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k (extChartAt I α x) *
-            mvfderiv (I := I) f x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) := by
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+            mvfderiv (I := I) f x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) := by
     rw [map_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [show (mvfderiv (I := I) f x)
-            (chartChristoffel (I := I) g α i j k (extChartAt I α x) •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
-          chartChristoffel (I := I) g α i j k (extChartAt I α x) •
-            (mvfderiv (I := I) f x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) from
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) •
+            (mvfderiv (I := I) f x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) from
         (mvfderiv (I := I) f x).map_smul
-          (chartChristoffel (I := I) g α i j k (extChartAt I α x))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)]
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)]
     rw [smul_eq_mul]
   have h_summand : ∀ (k : Fin (Module.finrank ℝ E)),
-      mvfderiv (I := I) f x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
+      mvfderiv (I := I) f x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
     intro k
     exact mvfderiv_chartBasisVec_alpha_apply_of_mem (I := I) hf α k hx
   refine h_distribute.trans ?_
@@ -1340,30 +1338,30 @@ theorem chartAlphaMatrixIdentity_holds_on_goodSet [I.Boundaryless]
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (i j : Fin (Module.finrank ℝ E)) :
     abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       chartHessianTensor (I := I) g α f i j x := by
   classical
   rw [abstractHessian_apply]
   set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f with hθ_def
   set Y : Π b : M, TangentSpace I b :=
-    fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b with hY_def
+    fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b with hY_def
   have hθ_at : MDiffAtCotangent θ x := by
     have hext_smooth := cotangentCov_mvfderiv_smooth (I := I) hf
     exact (hext_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x :=
     chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
   have hpair := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ_at hY_at
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-  have hYx : Y x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x := rfl
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+  have hYx : Y x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x := rfl
   have hkey :
       ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
         mvfderiv (I := I) (fun b => θ b (Y b)) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) -
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) -
           θ x ((leviCivitaConnection (I := I) g).toFun Y x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) := by
     rw [← hYx]
     linarith [hpair]
   rw [hkey]
@@ -1381,8 +1379,8 @@ theorem chartAlphaMatrixIdentity_holds [I.Boundaryless]
     (hx : x ∈ (chartAt H α).source)
     (i j : Fin (Module.finrank ℝ E)) :
     abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       chartHessianTensor (I := I) g α f i j x := by
   classical
   have hx_source_ext : x ∈ (extChartAt I α).source := by

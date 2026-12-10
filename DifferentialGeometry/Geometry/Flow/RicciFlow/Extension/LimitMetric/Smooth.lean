@@ -31,8 +31,8 @@ structure SmoothMetricLimit
   tendsto_left :
     ∀ (x₀ x : M) (i j : Fin (Module.finrank ℝ E)),
       Tendsto (fun s : ℝ =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j) (𝓝[<] omega)
-        (𝓝 (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) limitMetric x₀ x i j))
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j) (𝓝[<] omega)
+        (𝓝 (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) limitMetric x₀ x i j))
   ricci_match :
     ∀ (x : M) (v w : TangentSpace I x),
       Tendsto
@@ -49,12 +49,12 @@ theorem restart_short_time (gomega : SmoothRiemannianMetric I M) :
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
           (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
           (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (r s).inner x v w)
@@ -298,14 +298,14 @@ structure SmoothMetricGluing
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (gluedFamily (I := I) g_fam r omega p.1) x₀ p.2 i j)
         (Set.Ioo α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
   gram_cont :
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (gluedFamily (I := I) g_fam r omega p.1) x₀ p.2 i j)
         (Set.Ico α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
   metric_match :
@@ -327,7 +327,7 @@ theorem ricci_flow_extends_construction
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (r p.1) x₀ p.2 i j)
           (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun u : ℝ => (r u).inner x v w)
@@ -340,12 +340,12 @@ theorem ricci_flow_extends_construction
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
           (Set.Ioo α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
           (Set.Ico α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ t ∈ Set.Ico α (omega + ε), ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (g_ext s).inner x v w)

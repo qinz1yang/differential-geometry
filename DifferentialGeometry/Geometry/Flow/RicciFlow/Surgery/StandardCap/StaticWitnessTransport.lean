@@ -49,7 +49,7 @@ noncomputable section
 section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.Surgery.StandardCap DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.datumIsometry
@@ -153,24 +153,22 @@ end DifferentialGeometry.Geometry.Neck.datumIsometry
 end
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 abbrev StaticWitnessTransport.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : StaticWitnessTransport.E3 // ‖x‖ ≤ transitionEnd}
 private local instance : ChartedSpace (EuclideanHalfSpace 3) Cap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ Cap := closedBall_isManifold transitionEnd_pos
 local instance instChartedSpaceStaticWitnessTransport {B : ℝ} {hB : 0 < B} :
-    ChartedSpace StaticWitnessTransport.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+    ChartedSpace StaticWitnessTransport.E3 (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldStaticWitnessTransport {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
+    IsManifold (𝓡 3) ∞ (RicciFlow.Surgery.StandardCap.InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -180,16 +178,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-theorem CanonicalStaticInsertionWitness.canonical_window_close
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.canonical_window_close
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) :
     metricDerivENormSupOn
-      {x : modelWindow (D + 1) | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
-      (modelWindowPullback (inv_pos.mpr d.precision_pos) w.properties.window_fit
+      {x : RicciFlow.Surgery.StandardCap.modelWindow (D + 1) | (riemannianEDistOf Neck.metric 0 x.val).toReal < D} m
+      (RicciFlow.Surgery.StandardCap.modelWindowPullback (inv_pos.mpr d.precision_pos) w.properties.window_fit
         (scaleMetric (metricScalarAt g x₀) d.scalar_pos
           (d.oriented.positiveSideInsertionMetric hA w.properties.cut_fit)))
-      (StandardCap.metric.restrictOpen (modelWindow (D + 1))) (StandardCap.metric.restrictOpen (modelWindow (D + 1))) <
+      (Neck.metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1))) (Neck.metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1))) <
       ENNReal.ofReal ε := by
-  simpa only [w.properties.outMetric_eq, w.properties.windowMap_eq, modelWindowPullback] using
+  simpa only [w.properties.outMetric_eq, w.properties.windowMap_eq, RicciFlow.Surgery.StandardCap.modelWindowPullback] using
     w.properties.window_close
 
 variable {E' H' N : Type*}
@@ -200,8 +198,8 @@ variable {E' H' N : Type*}
   {g' : SmoothRiemannianMetric J N} {x₀' : N} {d' : normalizedDatum g' x₀' δ k}
 
 structure StaticInsertionGeometryEq
-    (w : CanonicalStaticInsertionWitness d A hA D m ε)
-    (w' : CanonicalStaticInsertionWitness d' A hA D m ε) : Prop where
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε)
+    (w' : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d' A hA D m ε) : Prop where
   quotient : w'.data.quotientDiffeomorph = w.data.quotientDiffeomorph
   gluing : w'.data.gluingDiffeomorph = w.data.gluingDiffeomorph
   capInclusion : w'.data.capInclusion = w.data.capInclusion
@@ -214,8 +212,8 @@ structure StaticInsertionGeometryEq
   profile : w'.data.profile = w.data.profile
 
 theorem canonicalStaticInsertionWitness_geometry_eq
-    (w : CanonicalStaticInsertionWitness d A hA D m ε)
-    (w' : CanonicalStaticInsertionWitness d' A hA D m ε) : StaticInsertionGeometryEq w w' := by
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε)
+    (w' : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d' A hA D m ε) : StaticInsertionGeometryEq w w' := by
   have hc : w'.data.capInclusion = w.data.capInclusion :=
     w'.properties.capInclusion_eq.trans w.properties.capInclusion_eq.symm
   have hcap : w'.data.capMap = w.data.capMap :=
@@ -234,17 +232,17 @@ theorem canonicalStaticInsertionWitness_geometry_eq
   · rw [w'.properties.tip_eq, w.properties.tip_eq, hc]
   · rw [w'.properties.deepMap_eq, w.properties.deepMap_eq, hcap]
 
-def CanonicalStaticInsertionWitness.transportIsometry
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) (F : datumIsometry d d') (hD : 0 < D) :
-    CanonicalStaticInsertionWitness d' A hA D m ε := by
-  apply canonicalStaticInsertionWitness d' A hA D hD m ε w.properties.cut_fit w.properties.window_fit
+def _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.transportIsometry
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (F : datumIsometry d d') (hD : 0 < D) :
+    RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d' A hA D m ε := by
+  apply RicciFlow.Surgery.StandardCap.canonicalStaticInsertionWitness d' A hA D hD m ε w.properties.cut_fit w.properties.window_fit
   · exact w.properties.profileTip_eq ▸ w.properties.profileTip_location
   · rw [F.oriented.modelWindowPullback_eq hA w.properties.cut_fit w.properties.window_fit]
     exact w.canonical_window_close
 
 theorem canonicalStaticInsertionWitness_isometry_laws
-    (w : CanonicalStaticInsertionWitness d A hA D m ε)
-    (w' : CanonicalStaticInsertionWitness d' A hA D m ε) (F : datumIsometry d d') :
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε)
+    (w' : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d' A hA D m ε) (F : datumIsometry d d') :
     StaticInsertionGeometryEq w w' ∧ w'.data.outMetric = w.data.outMetric ∧
       ∀ p : d.oriented.controlledImage,
         w'.data.collapse (F.oriented.controlledImageMap p) = w.data.collapse p := by
@@ -255,22 +253,22 @@ theorem canonicalStaticInsertionWitness_isometry_laws
     rw [w'.properties.collapse_eq, w.properties.collapse_eq]
     exact F.oriented.positiveSideQuotientCollapseMap_eq hA w.properties.cut_fit p
 
-def CanonicalStaticInsertionWitness.rescale
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c) (hD : 0 < D) :
-    CanonicalStaticInsertionWitness (d.rescaled c hc) A hA D m ε := by
-  apply canonicalStaticInsertionWitness (d.rescaled c hc) A hA D hD m ε
+def _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.rescale
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c) (hD : 0 < D) :
+    RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness (d.rescaled c hc) A hA D m ε := by
+  apply RicciFlow.Surgery.StandardCap.canonicalStaticInsertionWitness (d.rescaled c hc) A hA D hD m ε
     w.properties.cut_fit w.properties.window_fit
   · exact w.properties.profileTip_eq ▸ w.properties.profileTip_location
   · change metricDerivENormSupOn _ m
-      (modelWindowPullback (inv_pos.mpr d.precision_pos) w.properties.window_fit
+      (RicciFlow.Surgery.StandardCap.modelWindowPullback (inv_pos.mpr d.precision_pos) w.properties.window_fit
         (scaleMetric (metricScalarAt (scaleMetric c hc g) x₀) (d.oriented.rescaled c hc).scalar_pos
           ((d.oriented.rescaled c hc).positiveSideInsertionMetric hA w.properties.cut_fit))) _ _ < _
     rw [d.oriented.rescaled_modelWindowPullback c hc hA w.properties.cut_fit w.properties.window_fit]
     exact w.canonical_window_close
 
 theorem canonicalStaticInsertionWitness_rescaling_laws
-    (w : CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c)
-    (w' : CanonicalStaticInsertionWitness (d.rescaled c hc) A hA D m ε) :
+    (w : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c)
+    (w' : RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness (d.rescaled c hc) A hA D m ε) :
     StaticInsertionGeometryEq w w' ∧ w'.data.outMetric = scaleMetric c hc w.data.outMetric ∧
       ∀ p : d.oriented.controlledImage, w'.data.collapse p = w.data.collapse p := by
   refine ⟨canonicalStaticInsertionWitness_geometry_eq w w', ?_, ?_⟩
@@ -280,5 +278,5 @@ theorem canonicalStaticInsertionWitness_rescaling_laws
   · intro p
     rw [w'.properties.collapse_eq, w.properties.collapse_eq]
     exact d.oriented.rescaled_positiveSideQuotientCollapseMap c hc hA w.properties.cut_fit p
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
 end

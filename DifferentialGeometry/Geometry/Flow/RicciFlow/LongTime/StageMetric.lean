@@ -23,10 +23,9 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter TopologicalSpace
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 
@@ -34,7 +33,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
-theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
+theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : ThreeManifold.EventData.OrientedThreeStage.{u}}
     (e : A = B) (W : Opens H.Carrier) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (φ : H.Carrier → N) (ψ : N → B.Carrier) (hψ : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ)
@@ -54,7 +53,7 @@ theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : Or
   exact DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective hφy hψy
     hev (hinj y hy)
 
-variable (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordered : first ≤ last)
+variable (K : EventData.ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordered : first ≤ last)
   (a b : ℝ)
   (stages : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ico a b →
     first ≤ K.activeStage r ∧ K.activeStage r ≤ last)
@@ -147,7 +146,7 @@ end Generic
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem ckErr_gStage_eq_post (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)

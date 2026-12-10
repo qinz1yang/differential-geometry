@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

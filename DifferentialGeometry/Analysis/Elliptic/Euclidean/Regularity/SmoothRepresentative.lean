@@ -15,7 +15,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -70,7 +70,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -93,7 +93,7 @@ private theorem exists_contDiffOn_ae_eq_global
       rw [closure_ball x (half_pos hr).ne']
       exact hhalf
     obtain ⟨f, hf, huf⟩ :=
-      EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
         Metric.isOpen_ball (fun k => hu.memWkp k hΩ Metric.isOpen_ball hball hsubball B
           (rho := 1) one_ne_zero (by intro y hy i j; rw [hcoeff hy, one_mul]))
     exact ⟨Metric.ball x (r / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (half_pos hr),
@@ -142,7 +142,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -167,7 +167,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)

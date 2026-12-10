@@ -765,7 +765,7 @@ theorem exists_cycle_frontier_of_boundary_difference {S A : Set E}
   rw [hMC] at hxM
   exact closure_mono (fun _ hy => by exact hy.2) hxM
 
-namespace SpineCarrier
+
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -785,6 +785,6 @@ theorem exists_frontier_cycle_of_homologous_cycles {S A : Set E3}
     (integralSingularChainsIn_mono 1 (inter_subset_inter_right A interior_subset) hz)
     hzc hw hwc hb hbd
 
-end SpineCarrier
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

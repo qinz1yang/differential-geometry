@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_of_endpoint_hinges
     {X : Type*} [MetricSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -75,4 +75,4 @@ theorem fourPointComparison_of_endpoint_hinges
     germComparisonAngle κ (γ 2) (γ 0) at h20
   exact (add_le_add (add_le_add h01 h12) h20).trans hthree
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

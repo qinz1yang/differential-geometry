@@ -12,10 +12,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,16 +27,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem exists_radius_busemann_ray_gt (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g)
     (p : M) (A : ℝ) :
     ∃ R : ℝ, 0 < R ∧ ∀ x : M, R < dist p x →
       ∃ c : ℝ≥0 → M, Isometry c ∧ c 0 = p ∧ A < busemann c x := by
   obtain ⟨R, hR, hbound⟩ :=
-    (isCompact_rayBusemannSublevel g hEnorm hsec p A).isBounded.subset_closedBall_lt 0 p
+    (Soul.isCompact_rayBusemannSublevel g hEnorm hsec p A).isBounded.subset_closedBall_lt 0 p
   refine ⟨R, hR, ?_⟩
   intro x hx
-  have hnot : x ∉ rayBusemannSublevel p A := by
+  have hnot : x ∉ Soul.SoulConvexCore.rayBusemannSublevel p A := by
     intro hmem
     have hdist := hbound hmem
     rw [Metric.mem_closedBall, dist_comm] at hdist
@@ -45,4 +45,4 @@ theorem exists_radius_busemann_ray_gt (g : SmoothRiemannianMetric I M)
   push Not at hnot
   exact hnot
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray

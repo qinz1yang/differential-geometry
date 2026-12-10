@@ -17,7 +17,7 @@ noncomputable section
 
 open Complex Filter
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Analysis.Complex
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Analysis

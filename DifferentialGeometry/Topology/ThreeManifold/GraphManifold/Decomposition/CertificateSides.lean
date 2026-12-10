@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def externalCollarSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
+def externalCollarSet {W : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) : Set W.Carrier :=
   ⋃ i, (E.collar i).target
 
 def signedHalfSource (b : Bool) : Set (Torus × ℝ) :=
@@ -119,7 +119,7 @@ end CircleRegion
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 def torusSideSet (c : Fin D.torusSeamCount) (b : Bool) : Set W.Carrier :=
   (D.torusSide c b).elim D.circ.region fun k => (D.vertex k).image

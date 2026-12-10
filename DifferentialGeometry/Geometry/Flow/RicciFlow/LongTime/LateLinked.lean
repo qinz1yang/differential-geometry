@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_late_linked_records_supply_of_same_construction_retention_supply {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus T) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower ∧

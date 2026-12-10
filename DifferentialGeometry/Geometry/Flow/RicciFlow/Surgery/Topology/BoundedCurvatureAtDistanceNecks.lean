@@ -19,7 +19,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -37,11 +37,11 @@ open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {x : M}
 
-theorem SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
+theorem nonempty_spatialNeck_of_minimizing_segment
     (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart eps)
     (halpha : alpha < 1 / 11) (heps : 13000 * (13000 * eps) ≤ alpha)
     {γ : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
@@ -76,7 +76,7 @@ theorem SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
       linarith [nk.eps_small]
     obtain ⟨out, _, hout⟩ := nk.exists_at_coordinate_of_tolerance hα₁ le_rfl nk.center hshift
     have hfront : frontier data.core.carrier =
-        range (fun z : Sphere 2 => out.map (z, 1 / 2)) := by
+        range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => out.map (z, 1 / 2)) := by
       rw [← data.inner_boundary]
       ext y
       constructor
@@ -101,9 +101,10 @@ theorem SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
   | positive whole _ _ => exact absurd (whole ▸ hcomp) hnotA
   | round whole _ => exact absurd (whole ▸ hcomp) hnotA
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -117,7 +118,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
     {eps C1 C2 alpha q Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤ alpha)
     (hW : ∀ y, q < A.flow.scalar b y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric b) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (A.flow.metric b) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {γ : ℝ → (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen} {l t r : ℝ}
     (hlt : l < t) (htr : t < r)
@@ -150,7 +151,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
   have hls : Real.sqrt Q * (l / Real.sqrt Q) = l := mul_div_cancel₀ l hs.ne'
   have hrs : Real.sqrt Q * (r / Real.sqrt Q) = r := mul_div_cancel₀ r hs.ne'
   obtain ⟨W, hWn⟩ := hW (γ t).val hq
-  obtain ⟨nk⟩ := Geometry.Neck.SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
+  obtain ⟨nk⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
     W hWn halpha heps
     (a := l / Real.sqrt Q) (t := t / Real.sqrt Q) (b := r / Real.sqrt Q) (γ := γc)
     (div_lt_div_of_pos_right hlt hs) (div_lt_div_of_pos_right htr hs) hmin'
@@ -164,11 +165,11 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
       rw [hU]
       trivial)).scaleMetric Q hQ⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -204,14 +205,14 @@ private theorem scalar_comparisons_of_normalized_escape_bounds
     _ < E := hEQ
 
 theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
     (htime : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (hgradient : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -223,19 +224,19 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
             metric := scaleMetric ((A i).flow.scalar (s i) (x i).val)
               (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
@@ -244,13 +245,13 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
       (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
         (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric)
       (x (f n)) (r n) ⊆ F.target n)
-    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace ThreeModel y,
+    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (1 - ε) * Pl.metric.inner y v v ≤
         (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
           (zero_lt_one.trans_le (hQ (f n)))
           ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric).inner (F.map n y)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v))
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v))
     (z : ∀ n, ((A (f n)).restrictIncoming le_rfl (A (f n)).lt le_rfl).terminalRegularOpen)
     (hfinite : ∀ n, riemannianEDistOf
       (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
@@ -276,7 +277,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
   have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)
   have hLscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A i).flow.scalar (s i) y.val :=
-    metricScalarAt_restrictOpen _ _ _
+    RicciRestriction.metricScalarAt_restrictOpen _ _ _
   have hXscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (scaleMetric (Q i) (hQpos i) (L i).metric) y =
         metricScalarAt (L i).metric y / Q i := by
@@ -288,7 +289,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence F M hcanonical hR hRrho hcompact
+      Convergence.exists_eventually_scalar_bound_on_ball_of_pointed_convergence F M hcanonical hR hRrho hcompact
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
     exact hn y hy
@@ -378,27 +379,27 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
       hmin' hq hleft hright
 
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i, Perelman.PhiAlmostNonnegative
       ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow (Ico (a i) (s i)) Phi)
-    {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
             metric := scaleMetric ((A i).flow.scalar (s i) (x i).val)
               (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hQlim : Tendsto (fun n => (A (f n)).flow.scalar (s (f n)) (x (f n)).val) atTop atTop) :
-    ∀ (z : Pl.M) (v w : TangentSpace ThreeModel z),
+    ∀ (z : Pl.M) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       0 ≤ metricRm04StandardAt Pl.metric z v w w v := by
   have hQpos : ∀ i, 0 < (A i).flow.scalar (s i) (x i).val := fun i => zero_lt_one.trans_le (hQ i)
-  apply sectional_nonnegative_of_pointed_admissible_pinching
+  apply DifferentialGeometry.Geometry.Compactness.CheegerGromov.sectional_nonnegative_of_pointed_admissible_pinching
     M hcanonical hPhi (fun i => (A i).flow.scalar (s i) (x i).val) hQpos hQlim
   intro i y
   have hp :=

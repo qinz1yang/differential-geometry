@@ -44,7 +44,7 @@ theorem isLocalDiffeomorphAt_of_ambient_chart_eq
   let _ := C'.toChartedSpace
   let ψ := C.partialDiffeomorphOfAmbient C' φ x₀ y₀ hK
   have hlocal := ψ.isLocalDiffeomorphAt (𝓡∂ n) (𝓡∂ m) ∞ hx
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hlocal
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hlocal
   filter_upwards [(φ.open_source.preimage continuous_subtype_val).mem_nhds hx] with y hy
   apply Subtype.ext
   exact (hf y hy).trans (C.partialDiffeomorphOfAmbient_apply_val C' φ x₀ y₀ hK y hy).symm

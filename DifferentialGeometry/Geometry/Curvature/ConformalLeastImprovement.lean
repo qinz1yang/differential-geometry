@@ -10,9 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.JoinJets
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
@@ -151,14 +149,14 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
     change 0 ≤ -deriv (deriv f) (x : Metric.Cyl (E := E)).2
     linarith only [hp0, hprel]
   let B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalLeastImprovement.CylinderModel x) :=
-    (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x).choose.reindex (finCongr (by
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis h x).choose.reindex (finCongr (by
       change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3
       simp))
   have hB : OrthonormalBasisAt h x B := by
     intro i j
     unfold B
     rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply,
-      (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x).choose_spec]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis h x).choose_spec]
     simp only [Equiv.apply_eq_iff_eq, delta3]
   let B' := conformalBasisAt F x B
   have hB' : OrthonormalBasisAt h' x B' := conformalBasisAt_orthonormal h F hF x B hB
@@ -170,11 +168,11 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
   let Q := InnerProductSpace.rankOne ℝ v v
   have hunit := (restricted_height_geometry U x).1
   have hparallel := (restricted_height_geometry U x).2
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hsmall 0 (by norm_num)).trans hhalf)
   have hl := inner_gradFun_le_of_metricUniformEquivalentOn h g
-    (metricUniformEquivalentOn_symm heq) u (Set.mem_singleton x)
+    (Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq) u (Set.mem_singleton x)
   have hq := norm_sq_bivectorDifferentialAt h u x B hB
   rw [hunit, ← hq] at hl
   have hs : 1 / 2 ≤ s := by

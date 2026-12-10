@@ -10,8 +10,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -26,10 +26,10 @@ theorem metricTensorField_conformal_convexComb_sub
     (η : ℝ) (hη : 0 < η) :
     metricTensorField (conformalMetricOfContDiff (h.convexComb (scaleMetric η hη g₀) χ hχ hχ01) F hF) -
       metricTensorField (conformalMetricOfContDiff g₀ F hF) =
-    tensor0SFieldSmulByFun ∞ (fun x => Real.exp (2 * F x) * χ x)
+    TensorField.Coordinates.tensor0SFieldSmulByFun ∞ (fun x => Real.exp (2 * F x) * χ x)
       ((Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul hF)).mul hχ)
       (metricTensorField h - metricTensorField g₀) +
-    (η - 1) • tensor0SFieldSmulByFun ∞ (fun x => Real.exp (2 * F x) * (1 - χ x))
+    (η - 1) • TensorField.Coordinates.tensor0SFieldSmulByFun ∞ (fun x => Real.exp (2 * F x) * (1 - χ x))
       ((Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul hF)).mul
         (contMDiff_const.sub hχ)) (metricTensorField g₀) := by
   apply DFunLike.ext
@@ -50,11 +50,11 @@ theorem metricTensorField_conformal_convexComb_sub
 variable [T2Space M]
 
 private theorem exists_all_orders_bound (R : SmoothRiemannianMetric I M) {r : ℕ}
-    (T : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) {K : Set M} (hK : IsCompact K) :
+    (T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) {K : Set M} (hK : IsCompact K) :
     ∃ C : ℝ, 0 < C ∧ ∀ j ≤ k, ∀ x ∈ K,
-      Real.sqrt (normSq0S R x (r + j) (iterCov R r T j x)) ≤ C := by
+      Real.sqrt (TensorInner.FiberMetric.normSq0S R x (r + j) (iterCov R r T j x)) ≤ C := by
   classical
-  have hb := fun j => DifferentialGeometry.Geometry.Tensor.exists_pos_bound_iterCov_on_compact R T j hK
+  have hb := fun j => DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_iterCov_on_compact R T j hK
   choose C hCpos hC using hb
   have hn : (Finset.range (k + 1)).Nonempty := ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ k)⟩
   refine ⟨(Finset.range (k + 1)).sup' hn C,
@@ -64,23 +64,23 @@ private theorem exists_all_orders_bound (R : SmoothRiemannianMetric I M) {r : �
 
 private theorem exists_weight_bound (R : SmoothRiemannianMetric I M)
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) (k : ℕ) {K : Set M} (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (r : ℕ) (T : Tensor0SField (I := I) (M := M) ∞ r)
+    ∃ C : ℝ, 0 < C ∧ ∀ (r : ℕ) (T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r)
       (ε : ℝ), 0 ≤ ε →
-      (∀ j ≤ k, ∀ x ∈ K, Real.sqrt (normSq0S R x (r + j) (iterCov R r T j x)) ≤ ε) →
+      (∀ j ≤ k, ∀ x ∈ K, Real.sqrt (TensorInner.FiberMetric.normSq0S R x (r + j) (iterCov R r T j x)) ≤ ε) →
       ∀ j ≤ k, ∀ x ∈ K,
-        Real.sqrt (normSq0S R x (r + j)
-          (iterCov R r (tensor0SFieldSmulByFun ∞ φ hφ T) j x)) ≤ C * ε := by
+        Real.sqrt (TensorInner.FiberMetric.normSq0S R x (r + j)
+          (iterCov R r (TensorField.Coordinates.tensor0SFieldSmulByFun ∞ φ hφ T) j x)) ≤ C * ε := by
   obtain ⟨Cφ, hCφpos, hCφ⟩ := exists_all_orders_bound R
-    (Tensor0SField.fromScalarField ∞ φ hφ) k hK
+    (TensorField.Coordinates.Field.Tensor0SField.fromScalarField ∞ φ hφ) k hK
   refine ⟨2 ^ k * Cφ, mul_pos (by positivity) hCφpos, ?_⟩
   intro r T ε hε hT j hj x hx
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-  have hinv : MetricInverseInBasis R x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hb := metricInverseInBasis_of_orthonormal R basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis R x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have hb := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R basis hON
     intro i l
-    simpa [identityInvMetric, diagonalInvMetric] using hb i l
-  refine (iterCov_smulF_le R x basis hinv j φ hφ T).trans ?_
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hb i l
+  refine (Convergence.DerivativeNorm.iterCov_smulF_le R x basis hinv j φ hφ T).trans ?_
   calc
     _ ≤ ∑ c ∈ Finset.range (j + 1), (j.choose c : ℝ) * Cφ * ε := by
       apply Finset.sum_le_sum
@@ -113,7 +113,7 @@ theorem exists_metricDerivENormSupOn_conformal_convexComb_bound
   let ψ : M → ℝ := fun x => Real.exp (2 * F x) * (1 - χ x)
   have hψ : ContMDiff I 𝓘(ℝ) ∞ ψ :=
     (Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul hF)).mul (contMDiff_const.sub hχ)
-  let Tψ := tensor0SFieldSmulByFun ∞ ψ hψ (metricTensorField g₀)
+  let Tψ := TensorField.Coordinates.tensor0SFieldSmulByFun ∞ ψ hψ (metricTensorField g₀)
   obtain ⟨Cφ, hCφpos, hCφ⟩ := exists_weight_bound R φ hφ k hK
   obtain ⟨Cψ, hCψpos, hCψ⟩ := exists_all_orders_bound R Tψ k hK
   refine ⟨max Cφ Cψ, hCφpos.trans_le (le_max_left _ _), ?_⟩
@@ -124,44 +124,44 @@ theorem exists_metricDerivENormSupOn_conformal_convexComb_bound
       metricDerivENormSupOn_eq_ofReal_of_isCompact hK]
     exact ENNReal.ofReal_ne_top
   have hT : ∀ j ≤ k, ∀ x ∈ K,
-      Real.sqrt (normSq0S R x (2 + j)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + j)
         (iterCov R 2 (metricTensorField h - metricTensorField g₀) j x)) ≤ N.toReal := by
     intro j hj x hx
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-    have hinv : MetricInverseInBasis R x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hb := metricInverseInBasis_of_orthonormal R basis hON
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis R x basis
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+      have hb := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R basis hON
       intro i l
-      simpa [identityInvMetric, diagonalInvMetric] using hb i l
-    rw [← metricDerivNorm_eq_iterCov h g₀ R j basis hinv]
+      simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hb i l
+    rw [← Convergence.DerivativeNorm.metricDerivNorm_eq_iterCov h g₀ R j basis hinv]
     exact (ENNReal.ofReal_le_iff_le_toReal hN).mp
       (ofReal_metricDerivNorm_le_sup K k h g₀ R hj hx)
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
-  have hpoint : metricDerivNorm j
+  have hpoint : Convergence.metricDerivNorm j
       (conformalMetricOfContDiff (h.convexComb (scaleMetric η hη g₀) χ hχ hχ01) F hF)
       (conformalMetricOfContDiff g₀ F hF) R x ≤ max Cφ Cψ * (N.toReal + |η - 1|) := by
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-    have hinv : MetricInverseInBasis R x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hb := metricInverseInBasis_of_orthonormal R basis hON
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis R x basis
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+      have hb := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R basis hON
       intro i l
-      simpa [identityInvMetric, diagonalInvMetric] using hb i l
-    rw [metricDerivNorm_eq_iterCov _ _ R j basis hinv,
+      simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hb i l
+    rw [Convergence.DerivativeNorm.metricDerivNorm_eq_iterCov _ _ R j basis hinv,
       metricTensorField_conformal_convexComb_sub, iterCov_add,
-      DifferentialGeometry.Geometry.Tensor.iterCov_smul]
-    change Real.sqrt (normSq0S R x (2 + j)
-      (iterCov R 2 (tensor0SFieldSmulByFun ∞ φ hφ
+      DifferentialGeometry.Geometry.Metric.Tensor.iterCov_smul]
+    change Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + j)
+      (iterCov R 2 (TensorField.Coordinates.tensor0SFieldSmulByFun ∞ φ hφ
           (metricTensorField h - metricTensorField g₀)) j x +
         (η - 1) • iterCov R 2 Tψ j x)) ≤ _
     calc
-      _ ≤ Real.sqrt (normSq0S R x (2 + j)
-          (iterCov R 2 (tensor0SFieldSmulByFun ∞ φ hφ
+      _ ≤ Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + j)
+          (iterCov R 2 (TensorField.Coordinates.tensor0SFieldSmulByFun ∞ φ hφ
             (metricTensorField h - metricTensorField g₀)) j x)) +
-          Real.sqrt (normSq0S R x (2 + j) ((η - 1) • iterCov R 2 Tψ j x)) :=
-        sqrt_normSq0S_add_le R _ _ basis hinv
+          Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + j) ((η - 1) • iterCov R 2 Tψ j x)) :=
+        Convergence.DerivativeNorm.sqrt_normSq0S_add_le R _ _ basis hinv
       _ ≤ Cφ * N.toReal + |η - 1| * Cψ := by
-        rw [sqrt_normSq0S_smul]
+        rw [TensorInner.Tensor0S.sqrt_normSq0S_smul]
         exact add_le_add
           (hCφ 2 (metricTensorField h - metricTensorField g₀) N.toReal
             ENNReal.toReal_nonneg hT j hj x hx)

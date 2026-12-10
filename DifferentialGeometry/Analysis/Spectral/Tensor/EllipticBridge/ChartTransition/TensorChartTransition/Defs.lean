@@ -8,21 +8,17 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,7 +40,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 def transitionCoeff
     (r s : ℕ) (γ α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) (x : M) : ℝ :=
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (x : M) : ℝ :=
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
   let _ : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
@@ -55,14 +51,14 @@ def transitionCoeff
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
+  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
     (((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
         (rsTriv (E := E) (I := I) (M := M) r s α) x)
-      (tensorChartBasisElement (E := E) r s Q.1 Q.2))
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2))
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 
 end

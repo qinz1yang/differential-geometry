@@ -11,18 +11,18 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicFaithful (basepointH)
-open HyperbolicAction (poMulAction)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open MobiusBoundary (ptInfty)
-open Busemann (horosphere)
-open BusemannCocycle (poConfFactor)
-open Horospherical (Horizontal)
-open TranslationLattices (latticeGroup)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (basepointH)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations (ptInfty)
+open DifferentialGeometry.Busemann (horosphere)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann (poConfFactor)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal)
+open DifferentialGeometry.TranslationLattices (latticeGroup)
 open _root_.Topology
 
 variable {m : ℕ}
@@ -138,32 +138,32 @@ private theorem isLocalDiffeomorph_quotientLattice (Λ : Submodule ℤ (Horizont
 private theorem continuous_translation_lattice :
     Continuous (TranslationLattices.translation : Horizontal m → PO (m + 1) 1) := by
   change Continuous (fun u : Horizontal m =>
-    DifferentialGeometry.LorentzGenerators.translation (fun i => u i))
-  exact DifferentialGeometry.LorentzGenerators.continuous_translation.comp
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.translation (fun i => u i))
+  exact DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.continuous_translation.comp
     (EuclideanSpace.equiv (Fin m) ℝ).continuous
 
 private theorem continuous_horizontal_smul_basepoint :
     Continuous (fun g : PO (m + 1) 1 =>
-      Horospherical.horizontal (g • (basepointH : HUpper (m + 1)))) := by
-  exact continuous_horizontal.comp
+      Horosphere.horizontal (g • (basepointH : HUpper (m + 1)))) := by
+  exact Horosphere.continuous_horizontal.comp
     ((ContinuousAction.continuous_po_smul (Nat.le_add_left 1 m)).comp
       (continuous_id.prodMk continuous_const))
 
 private theorem horizontal_translation_smul_basepoint (u : Horizontal m) :
-    Horospherical.horizontal
+    Horosphere.horizontal
       (TranslationLattices.translation u • (basepointH : HUpper (m + 1))) = u := by
-  rw [TranslationLattices.translation_smul, Horospherical.horizontal_ofCoords]
-  have hb : Horospherical.horizontal (basepointH : HUpper (m + 1)) = 0 := by
+  rw [TranslationLattices.translation_smul, Horosphere.horizontal_ofCoords]
+  have hb : Horosphere.horizontal (basepointH : HUpper (m + 1)) = 0 := by
     ext i
-    change Horospherical.height (basepointH : HUpper (m + 1)) *
-      MobiusBoundary.horizOf (basepointH : HUpper (m + 1)).val i = 0
-    simp [basepointH, HyperbolicFaithful.eTime, MobiusBoundary.horizOf]
+    change Horosphere.height (basepointH : HUpper (m + 1)) *
+      LorentzModel.Boundary.MobiusTransformations.horizOf (basepointH : HUpper (m + 1)).val i = 0
+    simp [basepointH, LorentzModel.eTime, LorentzModel.Boundary.MobiusTransformations.horizOf]
   rw [hb, zero_add]
 
 private theorem isEmbedding_translation_lattice :
     IsEmbedding (TranslationLattices.translation : Horizontal m → PO (m + 1) 1) :=
   IsEmbedding.of_leftInverse (f := fun g : PO (m + 1) 1 =>
-      Horospherical.horizontal (g • (basepointH : HUpper (m + 1))))
+      Horosphere.horizontal (g • (basepointH : HUpper (m + 1))))
     (fun u => horizontal_translation_smul_basepoint u)
     continuous_horizontal_smul_basepoint continuous_translation_lattice
 
@@ -186,7 +186,7 @@ private theorem isDiscrete_latticeGroup (Λ : Submodule ℤ (Horizontal m))
 variable (P : Subgroup (PO (m + 1) 1))
 
 local instance HorosphereCoordinates.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) P
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) P
 
 theorem isCancelSMul_of_conjugate_lattice
     (a : PO (m + 1) 1) (Λ : Submodule ℤ (Horizontal m))
@@ -204,8 +204,8 @@ theorem isCancelSMul_of_conjugate_lattice
   have hc : TranslationLattices.translation (u.toAdd : Horizontal m) • (a • p) = a • p := by
     rw [hu, mul_smul, mul_smul, inv_smul_smul, hp]
   have hz : (u.toAdd : Horizontal m) = 0 := by
-    have hx := congrArg Horospherical.horizontal hc
-    rw [TranslationLattices.translation_smul, Horospherical.horizontal_ofCoords] at hx
+    have hx := congrArg Horosphere.horizontal hc
+    rw [TranslationLattices.translation_smul, Horosphere.horizontal_ofCoords] at hx
     exact add_eq_left.mp hx
   have hg1 : (MulAut.conj a) (γ : PO (m + 1) 1) = 1 := by
     change a * (γ : PO (m + 1) 1) * a⁻¹ = 1
@@ -220,7 +220,7 @@ private theorem isDiscrete_of_conjugate_lattice (a : PO (m + 1) 1)
     IsDiscrete (P : Set (PO (m + 1) 1)) := by
   have hdiscL : IsDiscrete (latticeGroup Λ : Set (PO (m + 1) 1)) :=
     isDiscrete_latticeGroup Λ
-  have h := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.isDiscrete_map_conj
+  have h := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.isDiscrete_map_conj
     (n := m + 1) a⁻¹ hdiscL
   have hcomp : (MulAut.conj a⁻¹).toMonoidHom.comp (MulAut.conj a).toMonoidHom =
       MonoidHom.id (PO (m + 1) 1) := by
@@ -234,7 +234,7 @@ theorem properlyDiscontinuous_of_conjugate_lattice (a : PO (m + 1) 1)
     (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ]
     (hP : Subgroup.map (MulAut.conj a).toMonoidHom P = latticeGroup Λ) :
     ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P
     (isDiscrete_of_conjugate_lattice P a Λ hP)
 
 theorem exists_quotientHorosphere_diffeomorph_flatTorus
@@ -249,7 +249,7 @@ theorem exists_quotientHorosphere_diffeomorph_flatTorus
     let _ : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
       properlyDiscontinuous_of_conjugate_lattice P a Λ hP
     let _ : IsCancelSMul P (HUpper (m + 1)) := isCancelSMul_of_conjugate_lattice P a Λ hP
-    let _ := quotientHorosphereChartedSpace P ξ hhor c
+    let _ := Horosphere.quotientHorosphereChartedSpace P ξ hhor c
     let _ := flatTorusChartedSpace Λ
     Nonempty (Diffeomorph (𝓘(ℝ, Fin m → ℝ)) (𝓘(ℝ, Horizontal m))
       (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1))) '' horosphere ξ c)
@@ -257,22 +257,22 @@ theorem exists_quotientHorosphere_diffeomorph_flatTorus
   let _ : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
     properlyDiscontinuous_of_conjugate_lattice P a Λ hP
   let _ : IsCancelSMul P (HUpper (m + 1)) := isCancelSMul_of_conjugate_lattice P a Λ hP
-  let _ := quotientHorosphereChartedSpace P ξ hhor c
+  let _ := Horosphere.quotientHorosphereChartedSpace P ξ hhor c
   let _ := flatTorusChartedSpace Λ
   let p : Horizontal m → (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1))) ''
-      horosphere ξ c) := quotientHorosphereCoordinates P ξ c a ha
+      horosphere ξ c) := Horosphere.quotientHorosphereCoordinates P ξ c a ha
   let q : Horizontal m → (Horizontal m ⧸ Λ) := Submodule.Quotient.mk (p := Λ)
   have hp : IsLocalDiffeomorph (𝓘(ℝ, Horizontal m)) (𝓘(ℝ, Fin m → ℝ)) ∞ p :=
-    isLocalDiffeomorph_quotientHorosphereCoordinates P ξ hhor c a ha
+    Horosphere.isLocalDiffeomorph_quotientHorosphereCoordinates P ξ hhor c a ha
   have hs : Function.Surjective p :=
-    quotientHorosphereCoordinates_surjective P ξ c a ha
+    Horosphere.quotientHorosphereCoordinates_surjective P ξ c a ha
   have hq : IsLocalDiffeomorph (𝓘(ℝ, Horizontal m)) (𝓘(ℝ, Horizontal m)) ∞ q :=
     isLocalDiffeomorph_quotientLattice Λ
   have ht : Function.Surjective q := Submodule.Quotient.mk_surjective (p := Λ)
   have hfib : ∀ x y, p x = p y ↔ q x = q y := by
     intro x y
-    rw [quotientHorosphereCoordinates_eq_iff_sub_mem P ξ c a ha Λ hP x y]
+    rw [Horosphere.quotientHorosphereCoordinates_eq_iff_sub_mem P ξ c a ha Λ hP x y]
     exact (Submodule.Quotient.eq (p := Λ)).symm
   exact ⟨(IsLocalDiffeomorph.exists_diffeomorph_of_fibers hp hs hq ht hfib).choose⟩
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

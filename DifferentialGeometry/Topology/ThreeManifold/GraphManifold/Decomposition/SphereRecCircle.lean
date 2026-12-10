@@ -434,7 +434,7 @@ end CircleRegion
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 def liftDomain (R : CircleRegion W) (h : (R.domain : Set W.Carrier) ⊆ S.zeroSphereᶜ) :
@@ -445,11 +445,11 @@ def liftCircleRegion (R : CircleRegion W) (h : (R.domain : Set W.Carrier) ⊆ S.
     CircleRegion X.Q :=
   R.ofDomainDiffeomorph (X.liftDomain R h)
     (X.transport_image_subset_interior R.domain_interior)
-    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo X.transport h).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo X.transport h).symm
 
 theorem liftCircleRegion_proj (R : CircleRegion W)
     (h : (R.domain : Set W.Carrier) ⊆ S.zeroSphereᶜ) (y : X.liftDomain R h) :
-    (X.liftCircleRegion R h).proj y = R.proj ((DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo X.transport h).symm y) :=
+    (X.liftCircleRegion R h).proj y = R.proj ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo X.transport h).symm y) :=
   rfl
 
 theorem val_image_proj_preimage_liftCircleRegion (R : CircleRegion W)
@@ -458,7 +458,7 @@ theorem val_image_proj_preimage_liftCircleRegion (R : CircleRegion W)
       X.transport '' (Subtype.val '' (R.proj ⁻¹' A)) := by
   have h1 := R.val_image_proj_preimage_ofDomainDiffeomorph (X.liftDomain R h)
     (X.transport_image_subset_interior R.domain_interior)
-    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo X.transport h).symm A
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo X.transport h).symm A
   rw [image_image]
   exact h1
 
@@ -476,7 +476,7 @@ end SphereCutCapped
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 def seamAvoidingSet (c : Fin D.sphereSeamCount) : Set D.circ.Base :=
   {b | ∀ x : D.circ.domain, D.circ.proj x = b → x.val ∉ (D.sphereSeam c).zeroSphere}

@@ -13,11 +13,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Metric Set
 open scoped ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -34,8 +34,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance VolumeLowerBound.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 local instance VolumeLowerBound.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -50,7 +50,7 @@ theorem intrinsicInj_ge_vol
     (hRpi : R ≤ Real.pi / Real.sqrt K)
     (hRmBall :
       ∀ y : M, y ∈ Metric.eball p (ENNReal.ofReal (3 * R / 4)) →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           y 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g y)) ≤ K)
@@ -69,10 +69,10 @@ theorem intrinsicInj_ge_vol
     ENNReal.ofReal (r₀ / 2) * v /
         (((volume : Measure
             (EuclideanSpace Real (Fin (Module.finrank Real E)))).toSphere Set.univ) *
-          ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) s) +
+          ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) s) +
         (volume : Measure E).toSphere Set.univ *
-          ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s)))
-      ≤ intrinsicInjRadius (I := I) g hEnorm p := by
+          ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s)))
+      ≤ InjectivityRadius.intrinsicInjRadius (I := I) g hEnorm p := by
   classical
   let V : ENNReal :=
     riemannianVolumeMeasure (I := I) (M := M) g
@@ -81,22 +81,22 @@ theorem intrinsicInj_ge_vol
   let D : ENNReal :=
     ((volume : Measure
         (EuclideanSpace Real (Fin (Module.finrank Real E)))).toSphere Set.univ) *
-      ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) s) +
+      ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) s) +
     (volume : Measure E).toSphere Set.univ *
-      ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s))
+      ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s))
   have hRm :
       ∀ z : E, ‖z‖ < 3 * R / 4 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (intrinsicFramedExp (I := I) g hEnorm p z) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g
             (intrinsicFramedExp (I := I) g hEnorm p z))) ≤ K := by
     intro z hz
-    exact hRmBall _ (intrinsicFrame_mem_eball (I := I) g hEnorm p hz)
+    exact hRmBall _ (Exponential.Intrinsic.Framed.intrinsicFrame_mem_eball (I := I) g hEnorm p hz)
   have hno : ∀ z, z ∈ ball (0 : E) (r₀ + s) → z ≠ 0 →
       ∀ t, t ∈ Ioo (0 : Real) 1 →
-        ¬ IsConjVec (I := I) g hEnorm p
-          ((t • normalFrame (I := I) g p z : TangentSpace I p) : E) := by
+        ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
+          ((t • Exponential.NormalCoordinates.normalFrame (I := I) g p z : TangentSpace I p) : E) := by
     intro z hz hz0 t ht
     have htz : t • z ∈ ball (0 : E) R := by
       rw [Metric.mem_ball, dist_zero_right] at hz ⊢
@@ -107,7 +107,7 @@ theorem intrinsicInj_ge_vol
         _ = ‖z‖ := one_mul _
         _ < r₀ + s := hz
         _ < R := by linarith
-    have hraw := framedExp_not_conj (I := I) g hEnorm p (t • z)
+    have hraw := Exponential.Intrinsic.Framed.framedExp_not_conj (I := I) g hEnorm p (t • z)
       (hloc ⟨t • z, htz⟩)
     simpa only [map_smul] using hraw
   have hvolV : v ≤ V := by
@@ -115,13 +115,13 @@ theorem intrinsicInj_ge_vol
   have hV :
       V ≤ ((volume : Measure
           (EuclideanSpace Real (Fin (Module.finrank Real E)))).toSphere Set.univ) *
-        ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) s) := by
+        ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) s) := by
     simpa only [V] using
-      (segmentBall_vol_le_euclidean (I := I) g hEnorm p hq hs hRic)
+      (Volume.Segment.Ball.segmentBall_vol_le_euclidean (I := I) g hEnorm p hq hs hRic)
   have hP :
       P ≤ (volume : Measure E).toSphere Set.univ *
         ENNReal.ofReal
-          (hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s)) := by
+          (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank Real E - 1) (r₀ + s)) := by
     simpa only [P] using
       (intrinsicPullVol_le_hyperbolic (I := I) g hEnorm p hq
         (add_pos hr₀ hs) hno hRic)
@@ -129,14 +129,14 @@ theorem intrinsicInj_ge_vol
     simpa only [D] using add_le_add hV hP
   have hcgt :
       ENNReal.ofReal (r₀ / 2) * V / (V + P) ≤
-        intrinsicInjRadius (I := I) g hEnorm p := by
+        InjectivityRadius.intrinsicInjRadius (I := I) g hEnorm p := by
     simpa only [V, P] using
       (intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) (K := K) (R := R) (r₀ := r₀)
         (s := s) g hEnorm p hK hR hRpi hRm hloc hr₀ hfit hquarter)
   change ENNReal.ofReal (r₀ / 2) * v / D ≤
-    intrinsicInjRadius (I := I) g hEnorm p
+    InjectivityRadius.intrinsicInjRadius (I := I) g hEnorm p
   exact
     (ENNReal.div_le_div
       (mul_le_mul_right hvolV (ENNReal.ofReal (r₀ / 2))) hDen).trans hcgt
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius

@@ -44,42 +44,42 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.VectorField
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 def graphLift (γ : ℝ → ContinuousFreeLoop E) : ℝ × ℝ → ℝ × E :=
-  fun q => (q.1, γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+  fun q => (q.1, γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 def velocityLift (γ : ℝ → ContinuousFreeLoop E) (q : ℝ × ℝ) : E :=
-  deriv (fun s : ℝ => γ s (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.1
+  deriv (fun s : ℝ => γ s (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.1
 
 omit [FiniteDimensional ℝ E] in
 theorem velocityLift_eq_of_graphLift_eq {γ : ℝ → ContinuousFreeLoop E}
-    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ t z)) {y y' : ℝ × ℝ}
+    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z)) {y y' : ℝ × ℝ}
     (h : graphLift γ y = graphLift γ y') : velocityLift γ y = velocityLift γ y' := by
   have h1 : y.1 = y'.1 := congrArg (fun z : ℝ × E => z.1) h
-  have h2 : γ y.1 (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) =
-      γ y'.1 (y'.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := congrArg (fun z : ℝ × E => z.2) h
-  have h3 : γ y.1 (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) =
-      γ y.1 (y'.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by rw [← h1] at h2; exact h2
-  have hz : (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = (y'.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := hemb y.1 h3
-  have hfun : (fun s : ℝ => γ s (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
-      (fun s : ℝ => γ s (y'.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have h2 : γ y.1 (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+      γ y'.1 (y'.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := congrArg (fun z : ℝ × E => z.2) h
+  have h3 : γ y.1 (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+      γ y.1 (y'.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by rw [← h1] at h2; exact h2
+  have hz : (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (y'.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := hemb y.1 h3
+  have hfun : (fun s : ℝ => γ s (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      (fun s : ℝ => γ s (y'.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     funext s
     rw [hz]
   simp only [velocityLift, h1, hfun]
 
 omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_graphLift {γ : ℝ → ContinuousFreeLoop E} {O : Set (ℝ × ℝ)}
-    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) O) :
+    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) O) :
     ContDiffOn ℝ ∞ (graphLift γ) O := by
   have hfst : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => q.1) O := contDiff_fst.contDiffOn
   have h := hfst.prodMk hγ
   exact h
 
 theorem exists_local_velocityExtension {γ : ℝ → ContinuousFreeLoop E} {O : Set (ℝ × ℝ)}
-    (hO : IsOpen O) (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) O)
+    (hO : IsOpen O) (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) O)
     {p : ℝ × ℝ} (hp : p ∈ O)
     (hinj : Function.Injective (fderiv ℝ (graphLift γ) p)) :
     ∃ V W σ, IsOpen V ∧ p ∈ V ∧ V ⊆ O ∧ IsOpen W ∧ graphLift γ p ∈ W ∧
@@ -102,7 +102,7 @@ theorem exists_local_velocityExtension {γ : ℝ → ContinuousFreeLoop E} {O : 
     rw [hleft y hyV]
 
 theorem coe_add_intCast_period (x : ℝ) (k : ℤ) :
-    ((x + (k : ℝ) : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+    ((x + (k : ℝ) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
   rw [show x + (k : ℝ) = x + k • (1 : ℝ) by simp [zsmul_eq_mul]]
   rw [AddCircle.coe_add, AddCircle.coe_zsmul, AddCircle.coe_period (1 : ℝ), smul_zero, add_zero]
 
@@ -115,14 +115,14 @@ theorem graphLift_add_intCast {γ : ℝ → ContinuousFreeLoop E} (t x : ℝ) (k
 omit [FiniteDimensional ℝ E] in
 theorem velocityLift_add_intCast {γ : ℝ → ContinuousFreeLoop E} (t x : ℝ) (k : ℤ) :
     velocityLift γ (t, x + (k : ℝ)) = velocityLift γ (t, x) := by
-  have hfun : (fun s : ℝ => γ s ((x + (k : ℝ) : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
-      (fun s : ℝ => γ s (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have hfun : (fun s : ℝ => γ s ((x + (k : ℝ) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      (fun s : ℝ => γ s (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     funext s
     rw [coe_add_intCast_period]
   simp only [velocityLift, hfun]
 
-theorem exists_lift_mem_Ico (z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
-    ∃ x : ℝ, x ∈ Ico (0 : ℝ) 1 ∧ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = z := by
+theorem exists_lift_mem_Ico (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
+    ∃ x : ℝ, x ∈ Ico (0 : ℝ) 1 ∧ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z := by
   have hp : (0 : ℝ) < 1 := by norm_num
   refine ⟨((QuotientAddGroup.equivIcoMod hp 0 z : Set.Ico (0:ℝ) (0 + 1)) : ℝ), ?_, ?_⟩
   · simpa using (QuotientAddGroup.equivIcoMod hp 0 z).2
@@ -130,33 +130,33 @@ theorem exists_lift_mem_Ico (z : DifferentialGeometry.RicciFlow.Surgery.Topology
     rw [QuotientAddGroup.equivIcoMod_symm_apply] at h
     exact h
 
-theorem exists_lift_mem_Icc (z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
-    ∃ x : ℝ, x ∈ Icc (0 : ℝ) 1 ∧ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = z := by
+theorem exists_lift_mem_Icc (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
+    ∃ x : ℝ, x ∈ Icc (0 : ℝ) 1 ∧ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z := by
   obtain ⟨x, hx, hxz⟩ := exists_lift_mem_Ico z
   exact ⟨x, ⟨hx.1, hx.2.le⟩, hxz⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem continuous_graphLift {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) :
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :
     Continuous (graphLift γ) := by
   rw [← continuousOn_univ]
   exact (contDiffOn_graphLift hγ.contDiffOn).continuousOn
 
 omit [FiniteDimensional ℝ E] in
 theorem contDiff_velocityLift {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) :
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :
     ContDiff ℝ ∞ (velocityLift γ) := by
   have hjoint : ContDiff ℝ ∞
-      (fun p : (ℝ × ℝ) × ℝ => γ p.2 (p.1.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+      (fun p : (ℝ × ℝ) × ℝ => γ p.2 (p.1.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     hγ.comp (contDiff_snd.prodMk contDiff_fst.snd)
   have h1 : ContDiff ℝ ∞
-      (fun q : ℝ × ℝ => fderiv ℝ (fun s : ℝ => γ s (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.1) :=
+      (fun q : ℝ × ℝ => fderiv ℝ (fun s : ℝ => γ s (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.1) :=
     ContDiff.fderiv
-      (f := fun (q : ℝ × ℝ) (s : ℝ) => γ s (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+      (f := fun (q : ℝ × ℝ) (s : ℝ) => γ s (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       hjoint contDiff_fst (by simp : (∞ : ℕ∞ω) + 1 ≤ ∞)
   have h2 : ContDiff ℝ ∞
       (fun q : ℝ × ℝ =>
-        (fderiv ℝ (fun s : ℝ => γ s (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.1) (1 : ℝ)) :=
+        (fderiv ℝ (fun s : ℝ => γ s (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.1) (1 : ℝ)) :=
     h1.clm_apply contDiff_const
   convert h2 using 1
   funext q
@@ -164,9 +164,9 @@ theorem contDiff_velocityLift {γ : ℝ → ContinuousFreeLoop E}
 
 theorem exists_local_target_extension {γ : ℝ → ContinuousFreeLoop E} {A : Set (ℝ × ℝ)}
     (hA : IsCompact A)
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (hi : ∀ q : ℝ × ℝ, Function.Injective (fderiv ℝ (graphLift γ) q))
-    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ t z))
+    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (p : ℝ × ℝ) :
     ∃ U g, IsOpen U ∧ graphLift γ p ∈ U ∧ ContDiffOn ℝ ∞ g U ∧
       ∀ y ∈ A, graphLift γ y ∈ U → g (graphLift γ y) = velocityLift γ y := by
@@ -197,11 +197,11 @@ theorem exists_local_target_extension {γ : ℝ → ContinuousFreeLoop E} {A : S
       graphLift γ '' (A ∩ (V'ᶜ ∩ (graphLift γ) ⁻¹' Metric.closedBall (graphLift γ p) r)) := by
     rintro ⟨y, hy, hyeq⟩
     have h1 : y.1 = p.1 := congrArg (fun z : ℝ × E => z.1) hyeq
-    have h2 : γ p.1 (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) =
-        γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+    have h2 : γ p.1 (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+        γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       have := congrArg (fun z : ℝ × E => z.2) hyeq
       simpa only [graphLift, h1] using this
-    have h3 : (y.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := hemb p.1 h2
+    have h3 : (y.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := hemb p.1 h2
     have h4 : y.2 - p.2 ∈ AddSubgroup.zmultiples (1 : ℝ) :=
       (QuotientAddGroup.eq_iff_sub_mem.mp h3)
     obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp h4
@@ -237,11 +237,11 @@ theorem exists_contDiff_eqOn_of_localCover {ι : Type*} {K : Set (ℝ × E)} (hK
     hK hUo hcover hg hcons
 
 theorem exists_contDiff_loopFamilyVelocity (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E)
-    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ t z))
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (hi : ∀ q : ℝ × ℝ, Function.Injective (fderiv ℝ (graphLift γ) q)) :
     ∃ X : ℝ → E → E, ContDiff ℝ ∞ (fun q : ℝ × E => X q.1 q.2) ∧
-      ∀ t ∈ Icc a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+      ∀ t ∈ Icc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
         X t (γ t z) = deriv (fun s : ℝ => γ s z) t := by
   classical
   set A : Set (ℝ × ℝ) := Icc a b ×ˢ Icc (0 : ℝ) 1 with hAdef
@@ -271,7 +271,7 @@ theorem exists_contDiff_loopFamilyVelocity (a b : ℝ) (γ : ℝ → ContinuousF
     obtain ⟨x, hxIcc, hxz⟩ := exists_lift_mem_Icc z
     have hyA : (t, x) ∈ A := ⟨ht, hxIcc⟩
     have hGx := hGvel (t, x) hyA
-    have hfun : (fun s : ℝ => γ s (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = (fun s : ℝ => γ s z) := by
+    have hfun : (fun s : ℝ => γ s (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = (fun s : ℝ => γ s z) := by
       funext s
       rw [hxz]
     have hpair : (t, γ t z) = graphLift γ (t, x) := by
@@ -286,44 +286,44 @@ theorem exists_contDiff_loopFamilyVelocity (a b : ℝ) (γ : ℝ → ContinuousF
 
 omit [FiniteDimensional ℝ E] in
 theorem fderiv_graphLift_apply {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (q : ℝ × ℝ) :
     fderiv ℝ (graphLift γ) q =
       (ContinuousLinearMap.fst ℝ ℝ ℝ).prod
-        (fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q) := by
+        (fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q) := by
   have hΓ : DifferentiableAt ℝ
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q :=
     (hγ.differentiable (by norm_num)).differentiableAt
   rw [show graphLift γ = fun p : ℝ × ℝ =>
-    (p.1, γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) from rfl]
+    (p.1, γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) from rfl]
   rw [(differentiableAt_fst (p := q)).fderiv_prodMk hΓ, fderiv_fst]
 
 omit [FiniteDimensional ℝ E] in
 theorem injective_fderiv_graphLift_of_slice_deriv_ne {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     {q : ℝ × ℝ}
-    (hne : deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.2 ≠ 0) :
+    (hne : deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.2 ≠ 0) :
     Function.Injective (fderiv ℝ (graphLift γ) q) := by
   have hg : DifferentiableAt ℝ
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q :=
     (hγ.differentiable (by norm_num)).differentiableAt
   have hiff := DifferentialGeometry.Analysis.injective_fderiv_prod_mk_fst (g :=
-    fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) hg
+    fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) hg
   have hslice : fderiv ℝ
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q (0, 1) =
-      deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.2 := by
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q (0, 1) =
+      deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.2 := by
     have hin : HasFDerivAt (fun y : ℝ => (q.1, y)) (ContinuousLinearMap.inr ℝ ℝ ℝ) q.2 :=
       hasFDerivAt_prodMk_right q.1 q.2
     have hcomp := hg.hasFDerivAt.comp q.2 hin
-    have hslice' : (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
-        (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∘
+    have hslice' : (fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+        (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∘
           (fun y : ℝ => (q.1, y)) := rfl
     rw [← fderiv_apply_one_eq_deriv
-      (f := fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (x := q.2),
+      (f := fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (x := q.2),
       hslice', hcomp.fderiv]
     simp [ContinuousLinearMap.comp_apply]
   have hne' : fderiv ℝ
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q (0, 1) ≠ 0 := by
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q (0, 1) ≠ 0 := by
     rwa [hslice]
   exact hiff.mpr hne'
 

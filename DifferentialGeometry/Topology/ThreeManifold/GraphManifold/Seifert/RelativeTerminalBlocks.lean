@@ -18,11 +18,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure RelativeGrouping {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
-    (T : TorusPresentation (NoCuts.carrier Q)) (n : ℕ) where
-  data : Fin n → SeifertData
+    (T : TorusPresentation (Geometrization.carrier Q)) (n : ℕ) where
+  data : Fin n → Seifert.Data.SeifertData
   group : ∀ a, SelectedStarGroup T (data a)
   arm_pos : ∀ a, 0 < (data a).fillingCount
   good : ∀ a, GoodData.{u} (data a)
@@ -44,7 +44,7 @@ structure RelativeGrouping {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : Mix
 
 structure RelativeGroupedPresentation {Q : ConnectedClosedOrientedManifold.{u} 3}
     (σ : MixedStage Q) where
-  base : TorusPresentation (NoCuts.carrier Q)
+  base : TorusPresentation (Geometrization.carrier Q)
   protectedIndex : σ.ProtSeam ↪ Fin base.pairing.count
   protected_seam : ∀ j, base.seam (protectedIndex j) = σ.toTorus.seam j.val
   protected_matching : ∀ j, base.pairing.matching (protectedIndex j) =
@@ -60,7 +60,7 @@ structure RelativeGroupedPresentation {Q : ConnectedClosedOrientedManifold.{u} 3
 namespace RelativeGrouping
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
-  {T : TorusPresentation (NoCuts.carrier Q)} {n : ℕ}
+  {T : TorusPresentation (Geometrization.carrier Q)} {n : ℕ}
 
 def finish (Γ : RelativeGrouping σ T 0) : RelativeGroupedPresentation σ where
   base := T
@@ -86,7 +86,7 @@ include Γ in
 theorem firstKind : T.cutCarrier.kind = .withBoundary :=
   T.cutCarrier_kind_of_pos (Fin.pos ((Γ.group 0).arm ⟨0, Γ.arm_pos 0⟩))
 
-def next : TorusPresentation (NoCuts.carrier Q) :=
+def next : TorusPresentation (Geometrization.carrier Q) :=
   (Γ.group 0).relativeSelectedContraction Γ.firstExternal Γ.firstKind
 
 theorem firstDisjoint (a : Fin n) : Disjoint (Γ.group a.succ).set Γ.firstSet :=
@@ -268,9 +268,9 @@ end RelativeGrouping
 
 theorem RelativeGrouping.exists_groupedPresentation
     {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q} :
-    ∀ n {T : TorusPresentation (NoCuts.carrier Q)}, RelativeGrouping σ T n →
+    ∀ n {T : TorusPresentation (Geometrization.carrier Q)}, RelativeGrouping σ T n →
       Nonempty (RelativeGroupedPresentation σ)
   | 0, _, Γ => ⟨Γ.finish⟩
   | n + 1, _, Γ => RelativeGrouping.exists_groupedPresentation n Γ.nextGrouping
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

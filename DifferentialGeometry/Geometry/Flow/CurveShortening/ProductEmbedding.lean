@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {M : Type*}
 
@@ -147,4 +147,4 @@ omit [FiniteDimensional ℝ E] in
     · intro x t ht
       simp only [toProductCurve_velocity, toProductCurve_curvatureVector, toProductField, hc.equation x t ht]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

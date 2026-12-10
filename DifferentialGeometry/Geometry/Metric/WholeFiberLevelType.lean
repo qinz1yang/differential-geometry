@@ -10,7 +10,7 @@ open Set Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem surjective_of_right_inverse_perturbation {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -118,4 +118,4 @@ theorem nonempty_homeomorph_level_of_straightLine {η g : Y → F}
     rw [sub_self, zero_smul, one_smul, zero_add]
   exact ⟨((Homeomorph.setCongr h0).symm.trans φ.toHomeomorph).trans (Homeomorph.setCongr h1)⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

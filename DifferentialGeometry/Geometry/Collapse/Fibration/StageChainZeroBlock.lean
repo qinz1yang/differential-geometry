@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -101,13 +100,13 @@ theorem gafStageQ_starProjection_zeroTag {X : Type} [MetricSpace X] [ChartedSpac
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (st : Fin 3)
-    (i : P.zero.finite_centres.toFinset) (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
+    (i : P.zero.finite_centres.toFinset) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
         P.zero => ℝ²)) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection z (.inr (.inr (.inr (.inl i))) :
         GlobalBlockIndex P.toLocalChartFamily P.zero) = z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex
             P.toLocalChartFamily P.zero) := by
   classical
-  rw [gafStageQ_starProjection, blockRestrict_apply]
+  rw [gafStageQ_starProjection, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   simp only [gafStage_zeroTag_mem P st i, ↓reduceIte]
 
 theorem StageChain.contributor_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -119,11 +118,11 @@ theorem StageChain.contributor_zero {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset) {p : X} (hp : 200 * (P.zero.zero i.1
-        ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) {x : BlockSpace (fun _ : GlobalBlockIndex
+        ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex
             P.toLocalChartFamily P.zero => ℝ²)}
     (hxp : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap
         P.toLocalChartFamily P.zero p) = x)
-    (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st) {y : BlockSpace (fun _ : GlobalBlockIndex
+    (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st) {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex
         P.toLocalChartFamily P.zero => ℝ²)} (hy : y ∈ gafCloud P.toLocalChartFamily P.zero st)
     (hw : (closedBall y (80 * (Ξ st)⁻¹ * (S st * ρ (C.sel st y))) ∩
         ball x (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st x)))).Nonempty) :
@@ -191,7 +190,7 @@ theorem StageChain.contributor_zero {X : Type} [MetricSpace X] [ChartedSpace E3 
     linarith only [hp, hpre, hρxy, hRT]
   rw [← C.hsel st y hyE]
   classical
-  rw [cgpProjMap, blockRestrict_apply]
+  rw [cgpProjMap, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   simp only [gafStage_zeroTag_mem P st i, ↓reduceIte]
   exact original_zero_block P.toLocalChartAtlasWithResidual hT0 (by linarith only [he])
     (by linarith only [hεr.1]) i key
@@ -215,11 +214,11 @@ theorem StageChain.slot_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
                     P.zero p)))))).Nonempty →
       C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
                 p)
     (hx : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap
-        P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero st) {z : BlockSpace
+        P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero st) {z : DifferentialGeometry.Geometry.Metric.BlockSpace
             (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hz : z ∈ ball ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap
         P.toLocalChartFamily P.zero p)) (S st * ρ (C.sel st ((gafStageQ P.toLocalChartFamily P.zero
@@ -233,11 +232,11 @@ theorem StageChain.slot_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
                     P.zero p)))))).Nonempty →
       (LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² ×
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² ×
             ℝ)))ᗮ.starProjection y = 0 ∧
       C.plane st y ≤ (LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))ᗮᗮ
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))ᗮᗮ
             := fun y hy hwy =>
     Submodule.starProjection_orthogonal_ker_eq_zero_and_le_of_le _ _ (C.contributor_zero st i hp rfl hx hy hwy) (hZB st p hp y hy
         hwy)
@@ -265,10 +264,10 @@ theorem StageChain.stage_step {X : Type} [MetricSpace X] [ChartedSpace E3 X]
                     P.zero p)))))).Nonempty →
       C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
-                p) (ψ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ) (w :
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+                p) (ψ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ) (w :
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hw : w (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) = 0)
     (hloc : ψ w ≠ 0 → (gafStageQ P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap
         P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero st ∧
@@ -307,7 +306,7 @@ theorem StageChain.zeroBlock_eq_zero {X : Type} [MetricSpace X] [ChartedSpace E3
                     P.zero p)))))).Nonempty →
       C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
                 p) :
     C.g₁ p (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) = 0 ∧ C.g₂ p (.inr
@@ -395,7 +394,7 @@ theorem StageChain.zeroBlock_error_lt {X : Type} [MetricSpace X] [ChartedSpace E
                     P.zero p)))))).Nonempty →
       C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) (p
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) (p
             : X) :
     ‖C.g₁ p (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) - cgpGlobalMap
         P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily
@@ -434,7 +433,7 @@ theorem StageChain.zeroBlock_error_lt {X : Type} [MetricSpace X] [ChartedSpace E
     have : 0 < c 2 := by linarith only [hc0, hc1, hc2]
     positivity
   obtain ⟨k4, k5, k6⟩ := C.stage_error_lt
-  have hbound : ∀ (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (cf : ℝ),
+  have hbound : ∀ (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (cf : ℝ),
       cf ≤ c 2 →
       (∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ < cf * ρ q) →
       (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p → f p (.inr

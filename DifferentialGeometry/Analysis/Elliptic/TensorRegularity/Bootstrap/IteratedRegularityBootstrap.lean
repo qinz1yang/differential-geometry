@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -13,22 +12,21 @@ open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergIteration
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -248,7 +246,7 @@ theorem tsupport_iteratedPerturbedSource_subset
         (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single (idx 0) 1)).trans
           hu_S
       have h_ps_S : tsupport (perturbedSource (d := d) B u f (idx 0)) ⊆ S :=
-        Elliptic.Regularity.Iterated.tsupport_perturbedSource_subset (d := d) B hS_closed hu_S hf_S (idx 0)
+        Elliptic.TensorRegularity.Bootstrap.tsupport_perturbedSource_subset (d := d) B hS_closed hu_S hf_S (idx 0)
       exact ih hS_closed h_du_S h_ps_S (fun i : Fin m => idx i.succ)
 
 omit [NeZero d] in
@@ -516,7 +514,7 @@ private theorem smooth_cc_wkp2_wkpNorm_le
     rw [wkpNorm_zero, ← hs_eLp_sq]
   refine h_engine_le.trans ?_
   rw [ENNReal.ofReal_mul hC_nn,
-    (DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.sqrt_ofReal_eq_ofReal_sqrt hD_nn).symm]
+    (DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.sqrt_ofReal_eq_ofReal_sqrt hD_nn).symm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have hD_split : ENNReal.ofReal D =
       ENNReal.ofReal
@@ -565,32 +563,32 @@ local notation "dimE" => Module.finrank ℝ E
 private theorem tensorComponent_aPriori_succ
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
-    (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s)
+    (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+    (m : ℕ) (P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     (hK_Ω'' : K ⊆ Ω'') :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
-        tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-      (∀ Q : CompIdx E r s,
-        tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
+      (∀ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+        tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
+      (∀ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+        tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
       (∀ v : SmoothCcTensor g r s,
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-          tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
       iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
-          (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
+          (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
         ENNReal.ofReal C *
           (iteratedWeakSobolevNorm (d := dimE) m 2
-              (tensorComponentWeakRHS (I := I) (M := M)
+              (WeakSolution.tensorComponentWeakRHS (I := I) (M := M)
                 g r s T F α P₀) Ω'' +
             iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-              (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'') := by
+              (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'') := by
   classical
-  set B := tensorPrincipalForm (I := I) (M := M) g α hK hK_target with hB_def
+  set B := WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target with hB_def
   obtain ⟨N, hN_ne_top, hN⟩ := iteratedWeakSobolevNorm_succ_le (d := dimE) m hΩ''_open
   have hN_toReal_nn : 0 ≤ N.toReal := ENNReal.toReal_nonneg
   have hN_eq : N = ENNReal.ofReal N.toReal :=
@@ -598,25 +596,25 @@ private theorem tensorComponent_aPriori_succ
   obtain ⟨Cw, hCw_nn, hCw⟩ :=
     smooth_cc_wkp2_wkpNorm_le (d := dimE) B hΩ''_open hΩ''_compact_closure
   obtain ⟨Cs, hCs_nn, hCs⟩ :=
-    Elliptic.Regularity.Iterated.wkpNorm_iteratedPerturbedSource_le (d := dimE) B m hΩ''_open
+    Elliptic.TensorRegularity.Bootstrap.wkpNorm_iteratedPerturbedSource_le (d := dimE) B m hΩ''_open
       hΩ''_compact_closure
   refine ⟨((dimE : ℝ) ^ m) * Cw * (Cs + 1) + N.toReal, by positivity, ?_⟩
   intro T F hT_support hF_support hT_K hF_K hweak
-  set u := tensorComponentEuclid (I := I) (M := M) g r s T α P₀ with hu_def
-  set RHS := tensorComponentWeakRHS (I := I) (M := M)
+  set u := WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀ with hu_def
+  set RHS := WeakSolution.tensorComponentWeakRHS (I := I) (M := M)
     g r s T F α P₀ with hRHS_def
   have hu_cd : ContDiff ℝ (⊤ : ℕ∞) u :=
-    tensorComponentEuclid_contDiff (I := I) (M := M) g r s T α P₀ hT_support
+    WeakSolution.tensorComponentEuclid_contDiff (I := I) (M := M) g r s T α P₀ hT_support
   have hu_compact : HasCompactSupport u :=
-    tensorComponentEuclid_hasCompactSupport (I := I) (M := M)
+    WeakSolution.tensorComponentEuclid_hasCompactSupport (I := I) (M := M)
       g r s T α P₀ hT_support
   have hu_K : tsupport u ⊆ K := hT_K P₀
   have hu_Ω'' : tsupport u ⊆ Ω'' := hu_K.trans hK_Ω''
   have hRHS_cd : ContDiff ℝ (⊤ : ℕ∞) RHS :=
-    tensorComponentWeakRHS_contDiff (I := I) (M := M)
+    WeakSolution.tensorComponentWeakRHS_contDiff (I := I) (M := M)
       g r s T F α P₀ hT_support hF_support
   have hRHS_u : tsupport RHS ⊆ tsupport u :=
-    tensorComponentWeakRHS_tsupport_subset (I := I) (M := M) g r s T F α hK
+    WeakSolution.tensorComponentWeakRHS_tsupport_subset (I := I) (M := M) g r s T F α hK
       hK_target P₀ hT_support hF_support hu_K hweak
   have hRHS_compact : HasCompactSupport RHS :=
     HasCompactSupport.of_support_subset_isCompact hu_compact.isCompact
@@ -742,75 +740,75 @@ private theorem tensorComponent_aPriori_succ
 theorem tensorComponent_aPriori_succ_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
-    (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (m : ℕ)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
-    (hΩ''_target : Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hΩ''_target : Ω'' ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (hK_Ω'' : K ⊆ Ω'') :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
-        tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-      (∀ Q : CompIdx E r s,
-        tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
+      (∀ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+        tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
+      (∀ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+        tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
       (∀ v : SmoothCcTensor g r s,
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-          tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
-      (∑ P : CompIdx E r s,
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
+      (∑ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
         iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
-          (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
+          (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
         ENNReal.ofReal C *
-          ((∑ Q : CompIdx E r s,
+          ((∑ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
               iteratedWeakSobolevNorm (d := dimE) m 2
-                (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-            ∑ P : CompIdx E r s,
+                (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
+            ∑ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-                (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
+                (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
   classical
-  have h_succ : ∀ P₀ : CompIdx E r s, ∃ C : ℝ, 0 ≤ C ∧
+  have h_succ : ∀ P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s, ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T F : SmoothCcTensor g r s),
         tsupport T.toFun ⊆ (chartAt H α).source →
         tsupport F.toFun ⊆ (chartAt H α).source →
-        (∀ P : CompIdx E r s,
-          tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-        (∀ Q : CompIdx E r s,
-          tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
+        (∀ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+          tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
+        (∀ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+          tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
         (∀ v : SmoothCcTensor g r s,
           ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
               ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-            tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
+            Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
         iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
-            (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
+            (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
           ENNReal.ofReal C *
             (iteratedWeakSobolevNorm (d := dimE) m 2
-                (tensorComponentWeakRHS (I := I) (M := M)
+                (WeakSolution.tensorComponentWeakRHS (I := I) (M := M)
                   g r s T F α P₀) Ω'' +
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-                (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'') :=
+                (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'') :=
     fun P₀ => tensorComponent_aPriori_succ (I := I) (M := M) g r s α hK
       hK_target m P₀ hΩ''_open hΩ''_compact_closure hK_Ω''
   choose Cstep hCstep_nn hCstep using h_succ
-  have h_source : ∀ P₀ : CompIdx E r s, ∃ Kc : ℝ, 0 ≤ Kc ∧
+  have h_source : ∀ P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s, ∃ Kc : ℝ, 0 ≤ Kc ∧
       ∀ (T F : SmoothCcTensor g r s),
         tsupport T.toFun ⊆ (chartAt H α).source →
         tsupport F.toFun ⊆ (chartAt H α).source →
-        (∀ P : CompIdx E r s,
-          tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-        (∀ Q : CompIdx E r s,
-          tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
+        (∀ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+          tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
+        (∀ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+          tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
         iteratedWeakSobolevNorm (d := dimE) m 2
-            (tensorComponentWeakRHS (I := I) (M := M)
+            (WeakSolution.tensorComponentWeakRHS (I := I) (M := M)
               g r s T F α P₀) Ω'' ≤
           ENNReal.ofReal Kc *
-            ((∑ Q : CompIdx E r s,
+            ((∑ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
                 iteratedWeakSobolevNorm (d := dimE) m 2
-                  (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-              ∑ P : CompIdx E r s,
+                  (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
+              ∑ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
                 iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-                  (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
+                  (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
     intro P₀
     obtain ⟨Kc, hKc_nn, hKc⟩ :=
       tensorComponentWeakRHS_wkpNorm_le (I := I) (M := M) g r s α hK hK_target
@@ -818,27 +816,27 @@ theorem tensorComponent_aPriori_succ_sum
     refine ⟨Kc, hKc_nn, fun T F hT_support hF_support hT_K hF_K => ?_⟩
     exact hKc T F hT_support hF_support hT_K hF_K hΩ''_open hΩ''_target
   choose Ksrc hKsrc_nn hKsrc using h_source
-  refine ⟨∑ P₀ : CompIdx E r s, (Cstep P₀) * (Ksrc P₀ + 1),
+  refine ⟨∑ P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s, (Cstep P₀) * (Ksrc P₀ + 1),
     Finset.sum_nonneg (fun P₀ _ =>
       mul_nonneg (hCstep_nn P₀) (by linarith [hKsrc_nn P₀])), ?_⟩
   intro T F hT_support hF_support hT_K hF_K hweak
-  set SF : ℝ≥0∞ := ∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) m 2
-    (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'' with hSF_def
-  set ST : ℝ≥0∞ := ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-    (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' with hST_def
-  have h_per : ∀ P₀ : CompIdx E r s,
+  set SF : ℝ≥0∞ := ∑ Q : DirichletForm.CovChartMetricGramInv.CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) m 2
+    (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'' with hSF_def
+  set ST : ℝ≥0∞ := ∑ P : DirichletForm.CovChartMetricGramInv.CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+    (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' with hST_def
+  have h_per : ∀ P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
       iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
-          (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
+          (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
         ENNReal.ofReal ((Cstep P₀) * (Ksrc P₀ + 1)) * (SF + ST) := by
     intro P₀
     have h_step := hCstep P₀ T F hT_support hF_support hT_K hF_K hweak
     have h_source := hKsrc P₀ T F hT_support hF_support hT_K hF_K
     rw [← hSF_def, ← hST_def] at h_source
     have h_u_le_ST : iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤ ST :=
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤ ST :=
       Finset.single_le_sum
-        (f := fun P : CompIdx E r s => iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-          (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'')
+        (f := fun P : DirichletForm.CovChartMetricGramInv.CompIdx E r s => iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+          (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'')
         (fun P _ => zero_le) (Finset.mem_univ P₀)
     refine h_step.trans ?_
     rw [ENNReal.ofReal_mul (hCstep_nn P₀), mul_assoc]
@@ -848,10 +846,10 @@ theorem tensorComponent_aPriori_succ_sum
       rw [ENNReal.ofReal_add (hKsrc_nn P₀) (by norm_num : (0 : ℝ) ≤ 1),
         ENNReal.ofReal_one]]
     calc iteratedWeakSobolevNorm (d := dimE) m 2
-            (tensorComponentWeakRHS (I := I) (M := M)
+            (WeakSolution.tensorComponentWeakRHS (I := I) (M := M)
               g r s T F α P₀) Ω'' +
           iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
-            (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω''
+            (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω''
         ≤ ENNReal.ofReal (Ksrc P₀) * (SF + ST) + (SF + ST) :=
           add_le_add h_source
             (h_u_le_ST.trans (le_add_self : ST ≤ SF + ST))
@@ -863,9 +861,9 @@ theorem tensorComponent_aPriori_succ_sum
 
 end TensorAPriori
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 end

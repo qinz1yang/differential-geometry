@@ -20,10 +20,9 @@ noncomputable section
 
 open _root_.Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -130,7 +129,7 @@ private theorem surfaceSoliton_square_continuous
         (hessTensorAt (I := I) g (F : M → ℝ) x -
           (ΔG (I := I) g F x / 2) • metricTensor0S (I := I) g x)) := by
   have hchart : Continuous (fun b : M => chartHessFrobeniusSq (I := I) g (F : M → ℝ) b) :=
-    DifferentialGeometry.Analysis.Laplacian.continuous_chartHessFrobeniusSq
+    DifferentialGeometry.Geometry.Curvature.Bochner.continuous_chartHessFrobeniusSq
       (I := I) g F.contMDiff
   have hdelta : Continuous (fun b : M => (ΔG (I := I) g F b) ^ 2 / 2) :=
     ((((Δ_g_contMDiff (I := I) g F).continuous).pow 2)).div_const 2

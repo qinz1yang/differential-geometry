@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 structure SmoothSubmersion (W : CompactCarrier.{u}) (k : ℕ) where
   Base : Type u
@@ -114,14 +114,14 @@ structure EdgeHeightSubmersion (W : CompactCarrier.{u}) extends SmoothSubmersion
   height_smooth : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ height
   level : ℝ
 
-structure SmoothDecompositionGeometry (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure SmoothDecompositionGeometry (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   zero : ZeroDomains W
   cusp : CuspCores W E
   slim : SlimSubmersion W
   edge : EdgeHeightSubmersion W
   circle : SmoothSubmersion W 2
 
-structure CutChoice {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+structure CutChoice {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (A : SmoothDecompositionGeometry W E) where
   K₃ : Set A.slim.Base
   D₃ : Set A.slim.Base

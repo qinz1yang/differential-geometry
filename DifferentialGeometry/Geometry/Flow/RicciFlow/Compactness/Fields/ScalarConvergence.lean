@@ -16,20 +16,20 @@ noncomputable section
 open Set Bundle Manifold Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : ℕ → ℕ}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
+theorem tendstoUniformlyOn_scalar
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -40,19 +40,19 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -61,7 +61,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (K : Set P.M)
@@ -120,7 +120,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   have hbddSeqC : ∀ (k : ℕ), kgrow ≤ k → ∀ (t : ℝ),
       t ∈ Set.Icc beta psi → ∀ (x : P.M), x ∈ K →
         ∀ (a : ℕ) (ha : a ≤ 2),
-          metricCovDerivNorm (I := I) a
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
             (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) R x ≤ C a ha := by
     intro k hk t ht x hx a ha
     exact hC a ha (co.φ k) t ht x
@@ -128,7 +128,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   have hbddSeq : ∀ (k : ℕ), kgrow ≤ k → ∀ (t : ℝ),
       t ∈ Set.Icc beta psi → ∀ (x : P.M), x ∈ K →
         ∀ a : ℕ, a ≤ 2 →
-          metricCovDerivNorm (I := I) a
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
             (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) R x ≤ B0 := by
     intro k hk t ht x hx a ha
     exact (hbddSeqC k hk t ht x hx a ha).trans
@@ -140,31 +140,31 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   have hkbaseConv : kconv ≤ kbase := le_max_right _ _
   have hbddInf : ∀ (t : ℝ), t ∈ Set.Icc beta psi →
       ∀ (x : P.M), x ∈ K → ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a (co.gInf t) R x ≤ B0 := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R x ≤ B0 := by
     intro t ht x hx a ha
-    have hdiff : metricDerivNorm (I := I) a (co.gInf t)
+    have hdiff : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
         (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x < 1 := by
-      rw [metricDerivNorm_symm (I := I) a (co.gInf t)
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm (I := I) a (co.gInf t)
         (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x]
-      exact (derivNorm_le_sup (I := I) hK ha
+      exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK ha
         (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) (co.gInf t) R hx).trans_lt
           (hkconv kbase hkbaseConv t ht)
-    have htri := covNorm_le_add (I := I) a (co.gInf t)
+    have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) a (co.gInf t)
       (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x
     calc
-      metricCovDerivNorm (I := I) a (co.gInf t) R x
-          ≤ metricCovDerivNorm (I := I) a
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R x
+          ≤ DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
               (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x +
-            metricDerivNorm (I := I) a (co.gInf t)
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
               (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x := htri
       _ ≤ Cmax + 1 := add_le_add
         ((hbddSeqC kbase hkbaseGrow t ht x hx a ha).trans (hCmax a ha)) hdiff.le
       _ ≤ B0 := le_max_right _ _
   have hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc beta psi →
-      metricDerivNormSupOn (I := I) K 2
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K 2
         (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) R < ε :=
     fun ε hε => eventually_atTop.mpr (co.convergence K hK 2 ε hε)
-  have hmetric := tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
+  have hmetric := Compactness.CheegerGromov.Limit.Metric.tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
     (I := I) (M := P.M) (R := R)
     (gSeq := fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
     (gInf := co.gInf) (β := beta) (ψ := psi) (K := K) hK lam B0 hlam
@@ -181,7 +181,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   rw [gSeqExt_scalar (I := I) Φ R bf hsrc htgt (co.φ k) t x hxgrow] at hdist
   simpa only [Prod.fst, Prod.snd, Function.comp_apply] using hdist
 
-theorem FlowMetricConvergenceData.continuousOn_scalar
+theorem continuousOn_scalar
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -192,19 +192,19 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -213,7 +213,7 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (K : Set P.M)
@@ -267,7 +267,7 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
       bf.grow_subset (co.φ k)
         (hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k)) hx)
     have hmap : ContinuousOn (fun x : P.M ↦ Φ.map (co.φ k) x) K := by
-      simpa only [PointedCGHMaps.map] using
+      simpa only [Foundations.PointedCGHMaps.map] using
         (Φ.partialDiffeomorph (co.φ k)).contMDiffOn_toFun.continuousOn.mono hKsrc
     have hpair : ContinuousOn
         (fun q : ℝ × P.M ↦ (q.1, Φ.map (co.φ k) q.2)) S :=
@@ -281,7 +281,7 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
       (X.term (subseq (co.φ k))).isSolution.scalarCont.comp hpair hmaps
   exact hscalar.continuousOn hscalarCont.frequently
 
-theorem FlowMetricConvergenceData.tendstoUniformly_scalar
+theorem tendstoUniformly_scalar
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -292,19 +292,19 @@ theorem FlowMetricConvergenceData.tendstoUniformly_scalar
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -313,7 +313,7 @@ theorem FlowMetricConvergenceData.tendstoUniformly_scalar
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     {Q : Type*} (tau : Q → ℝ)
@@ -403,5 +403,5 @@ theorem FlowMetricConvergenceData.tendstoUniformly_scalar
     (fun q => ⟨htau q, hlimK q⟩)
   simpa only [scalarSeq, scalarLim, Function.comp_apply] using h
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

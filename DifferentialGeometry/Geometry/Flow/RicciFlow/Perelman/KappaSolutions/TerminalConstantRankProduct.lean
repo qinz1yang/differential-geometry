@@ -40,7 +40,7 @@ section TerminalConstantRankReaction
 
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -48,7 +48,7 @@ universe uH
 
 variable {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
 local instance terminalConstantRankReactionTopology : TopologicalSpace F.M := F.topology
 local instance terminalConstantRankReactionCharted : ChartedSpace H F.M := F.charted
@@ -77,7 +77,7 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim {kappa : ℝ}
     (terminalRmSub F x) (terminal_mem_nonnegativeCone F hK x) a
 
 theorem curvatureOperatorImageAt_finrank_ne_two_of_constantRankParallelKernel
-    (hker : TerminalConstantRankParallelKernel (I := I) F) :
+    (hker : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     ∀ x : F.M, Module.finrank ℝ
       (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
         (terminalRmSub F x)) ≠ 2 := by
@@ -120,7 +120,7 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ima
     htwo _ hrank ha
 
 theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_constantRankParallelKernel
-    (hker : TerminalConstantRankParallelKernel (I := I) F) :
+    (hker : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
       curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
           (terminalRmSub F x) a = 0 →
@@ -132,7 +132,7 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_constantRan
 
 theorem terminalConstantRank_derivedData_hypotheses_of_kLim {kappa : ℝ}
     (hK : KLim (I := I) kappa F)
-    (hker : TerminalConstantRankParallelKernel (I := I) F) :
+    (hker : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     (∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
         0 ≤ (twoFormMetricData (I := I) (F.S.metric 0) x).inner
           (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
@@ -165,17 +165,15 @@ section CurvatureRank
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe uHF
 
 variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
 local instance terminalRankSplittingTopology : TopologicalSpace F.M := F.topology
 local instance terminalRankSplittingCharted : ChartedSpace H F.M := F.charted
@@ -241,17 +239,15 @@ end CurvatureRank
 
 section TerminalConstantRankProduct
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering
 open scoped _root_.Manifold ContDiff
 
 variable {H : Type} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, 0} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, 0} (I := I) D)
 
 local instance terminalConstantRankProductTopology : TopologicalSpace F.M := F.topology
 local instance terminalConstantRankProductCharted : ChartedSpace H F.M := F.charted
@@ -272,7 +268,7 @@ local instance terminalConstantRankProductSemilocallySimplyConnected :
 theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     [ConnectedSpace F.M] {kappa : ℝ}
     (hK : KLim (I := I) kappa F)
-    (hker : TerminalConstantRankParallelKernel (I := I) F) :
+    (hker : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     DifferentialGeometry.RicciFlow.DimensionThree.CurvatureTimeSliceGlobalAlternative
       (I := I) (M := F.M) (F.S.metric 0) := by
   obtain ⟨hnonneg, hnull, hrank, hkernel⟩ :=
@@ -283,7 +279,7 @@ theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     (I := I) (M := F.M) (F.S.metric 0) hcomplete hnonneg hnull hrank hkernel
 
 theorem terminalNullPlaneRankNeTwo_of_terminalConstantRankParallelKernel
-    (hker : TerminalConstantRankParallelKernel (I := I) F) :
+    (hker : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     TerminalNullPlaneRankNeTwo (I := I) F := by
   obtain ⟨q, hq, hconst, _⟩ := hker
   have hq2 : q ≠ 2 := by rcases hq with h | h | h <;> omega

@@ -15,17 +15,16 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-  [IsManifold ThreeModel ∞ X] [T2Space X]
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
 
 private theorem csInf_two_mul_matrix_rayleigh_eq
-    (g : SmoothRiemannianMetric ThreeModel X) (x : X)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (x : X)
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x))
     (hB : OrthonormalBasisAt g x B) :
     sInf {r : ℝ | ∃ v : Fin 3 → ℝ, (∑ i, (v i)^2) = 1 ∧
       r = 2 * ∑ i, ∑ j, v i * tensor04CurvatureOperatorMatrixAt B (metricRm04At g x) i j * v j} =
@@ -34,7 +33,7 @@ private theorem csInf_two_mul_matrix_rayleigh_eq
   have hquad (v : Fin 3 → ℝ) :
       (∑ i, ∑ j, v i * tensor04CurvatureOperatorMatrixAt B (metricRm04At g x) i j * v j) =
       algebraicCurvatureOperatorQuadraticEval A v
-        (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).2) := by
+        (fun i => B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Analysis.LinearAlgebra.bivectorIndex3 i).2) := by
     rw [algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad]
     apply Finset.sum_congr rfl
     intro i _
@@ -54,14 +53,14 @@ private theorem csInf_two_mul_matrix_rayleigh_eq
       · rw [hquad, heq]
     · rintro r ⟨v, hv, rfl⟩
       have hb := leastCurvatureOperatorEigenvalueAt_mul_identity_le g x B hB A v
-        (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (fun i => B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Analysis.LinearAlgebra.bivectorIndex3 i).2)
       rw [algebraicCurvatureIdentityQuadraticEval_bivectorBasis g x B hB, hv, mul_one] at hb
       rw [hquad]
       exact mul_le_mul_of_nonneg_left hb (by norm_num)
   exact hleast.csInf_eq
 
 theorem inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
-    (g : SmoothRiemannianMetric ThreeModel X) (a : ℝ) (x : X) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (a : ℝ) (x : X) :
     InFixedHamiltonIveyRegion g a x ↔
       (metricScalarAt g x, 2 * leastCurvatureOperatorEigenvalueAt g x
         (metricAlgebraicCurvatureTensorAt g x)) ∈ fixedHamiltonIveyRegion a := by
@@ -84,17 +83,17 @@ theorem inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
     exact h
 
 theorem exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound
-    [CompactSpace X] (g : SmoothRiemannianMetric ThreeModel X) :
+    [CompactSpace X] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) :
     ∃ a : ℝ, 0 < a ∧ (∀ x : X, InFixedHamiltonIveyRegion g a x) ∧
       ∀ x : X, -3 / a ≤ metricScalarAt g x := by
   obtain ⟨a,ha,hbound⟩ := DimensionThree.exists_pos_fixedHamiltonIveyRegion_of_compact
-    g (by simp [ThreeSpace])
+    g (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact ⟨a,ha,fun x => (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion g a x).mpr
     (hbound x).1,fun x => (hbound x).2⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Surgery.Topology
 
@@ -103,19 +102,19 @@ universe u
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X],
-        ∀ (S : SolutionFamily (I := ThreeModel) (M := X))
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X],
+        ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
           (W : Set ℝ) (a : ℝ → ℝ),
           (∀ t ∈ W, a₀ ≤ a t) →
           (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.metric t) (a t) x) →
-          PhiAlmostNonnegative S W Phi := by
+          Perelman.PhiAlmostNonnegative S W Phi := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
     exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion ha₀
   refine ⟨Phi, hPhi, ?_⟩
   intro X _ _ _ _ S W a ha hregion
-  apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    S W Phi (by simp [ThreeSpace])).mpr
+  apply (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
+    S W Phi (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mpr
   intro t ht x
   have hr := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
     (S.metric t) (a t) x).mp (hregion t ht x)
@@ -126,7 +125,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonI
       (S.metric t) x⟩) ≤ Phi (S.scalar t x) at hb
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Analysis.Convex
 
@@ -134,15 +133,15 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-  [IsManifold ThreeModel ∞ X] [T2Space X]
+variable {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
 
 private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
-    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
     {t A : ℝ} (hA : 0 < A) (x : X)
     (hfixed : InFixedHamiltonIveyRegion (S.metric t) A x)
     (hscalar : -3 / A ≤ S.scalar t x)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x))
     (hB : OrthonormalBasisAt (S.metric t) x B) :
     curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt (S.metric t) x) ∈
       hamiltonIveyConvexMatrixRegion (2 * A)⁻¹ 0 := by
@@ -158,7 +157,7 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
     rfl
   have htrace : M.trace = S.scalar t x / 2 := by
     rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
-    have h := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt S B hB
+    have h := DifferentialGeometry.Geometry.Metric.Family.scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt S B hB
     change S.scalar t x = 2 * ∑ i, orderedSectionalCurvaturesAt x B C i at h
     linarith
   apply (mem_hamiltonIveyConvexMatrixRegion_initial_iff hK).mpr
@@ -188,7 +187,7 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
     linarith
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
-    [CompactSpace X] {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    [CompactSpace X] {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
     (hS : IsSolutionOn S D) {u T A : ℝ} (hT : 0 ≤ T) (hA : 0 < A)
     (hslab : Icc u (u + T) ⊆ D.carrier) (hreg : Ioo u (u + T) ⊆ D.regular)
     (hfixed : ∀ x, InFixedHamiltonIveyRegion (S.metric u) A x)
@@ -199,7 +198,7 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
   let K := (2 * A)⁻¹
   have hK : 0 < K := by dsimp [K]; positivity
   have hprop := curvatureOperatorRegionPropagationOn_of_initial_region S hS hT hK hslab hreg
-    (by simp [ThreeSpace]) (fun x B hB =>
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) (fun x B hB =>
       curvatureOperatorMatrixAt_mem_initial_of_fixed_region S hA x (hfixed x) (hscalar x) B hB)
   obtain ⟨hlo, hbar⟩ := scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn S hprop
   intro t ht x
@@ -240,9 +239,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
 
 namespace OrientedThreeStage
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem IncomingSlab.fixedHamiltonIveyRegion_and_scalar_lower (G : P.IncomingSlab a s)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.fixedHamiltonIveyRegion_and_scalar_lower (G : P.IncomingSlab a s)
     {A : ℝ} (hA : 0 < A)
     (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.metric a) A x)
     (hscalar : ∀ x, -3 / A ≤ G.flow.scalar a x) :
@@ -263,7 +262,8 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 open Bundle Manifold Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -271,22 +271,22 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.inFixedHamiltonIveyRegion_of_tendsto
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {A : ℝ → ℝ} {A₀ : ℝ} (hA₀ : 0 < A₀) (hA : Tendsto A (𝓝[<] s) (𝓝 A₀))
-    (hregion : ∀ᶠ t in 𝓝[<] s, InFixedHamiltonIveyRegion (G.flow.metric t) (A t) x.1) :
-    InFixedHamiltonIveyRegion L.metric A₀ x := by
-  apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion L.metric A₀ x).mpr
+    (hregion : ∀ᶠ t in 𝓝[<] s, RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t) (A t) x.1) :
+    RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion L.metric A₀ x := by
+  apply (RicciFlow.Surgery.Topology.inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion L.metric A₀ x).mpr
   apply mem_fixedHamiltonIveyRegion_of_tendsto hA₀ hA (L.tendsto_metricScalarAt x)
     ((L.tendsto_leastCurvatureOperatorEigenvalueAt x).const_mul 2)
   filter_upwards [hregion] with t ht
-  exact (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
+  exact (RicciFlow.Surgery.Topology.inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
     (G.flow.metric t) (A t) x.1).mp ht
 
 theorem TerminalLimitMetric.fixedHamiltonIveyRegion_and_scalar_lower
     (L : G.TerminalLimitMetric) {A : ℝ} (hA : 0 < A)
     (hincoming : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      InFixedHamiltonIveyRegion (G.flow.metric t) (A + t - a) x ∧
+      RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t) (A + t - a) x ∧
         -3 / (A + t - a) ≤ metricScalarAt (G.flow.metric t) x) :
     ∀ x : G.terminalRegularOpen,
-      InFixedHamiltonIveyRegion L.metric (A + s - a) x ∧
+      RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion L.metric (A + s - a) x ∧
         -3 / (A + s - a) ≤ metricScalarAt L.metric x := by
   have hAs : 0 < A + s - a := by linarith [G.lt]
   have hparam : Tendsto (fun t : ℝ => A + t - a) (𝓝[<] s) (𝓝 (A + s - a)) :=
@@ -301,30 +301,31 @@ theorem TerminalLimitMetric.fixedHamiltonIveyRegion_and_scalar_lower
     filter_upwards [Ioo_mem_nhdsLT G.lt] with t ht
     exact (hincoming t ⟨ht.1.le, ht.2⟩ x.1).2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
     (E : MetricCutCapEvent P Q a s)
     (hcurvature : ∀ b : ℝ, 0 < b →
-      (∀ x, InFixedHamiltonIveyRegion E.terminal.metric b x) →
-      ∀ x, InFixedHamiltonIveyRegion E.outputMetric b x)
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion E.terminal.metric b x) →
+      ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion E.outputMetric b x)
     (hpreserve : ∀ B : ℝ, B ≤ 0 →
       (∀ x, B ≤ metricScalarAt E.terminal.metric x) →
       ∀ x, B ≤ metricScalarAt E.outputMetric x)
     {A : ℝ} (hA : 0 < A)
     (hincoming : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      InFixedHamiltonIveyRegion (E.incoming.flow.metric t) (A + t - a) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (E.incoming.flow.metric t) (A + t - a) x ∧
         -3 / (A + t - a) ≤ metricScalarAt (E.incoming.flow.metric t) x) :
     (∀ x : E.incoming.terminalRegularOpen,
-      InFixedHamiltonIveyRegion E.terminal.metric (A + s - a) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion E.terminal.metric (A + s - a) x ∧
         -3 / (A + s - a) ≤ metricScalarAt E.terminal.metric x) ∧
     ∀ x : Q.Carrier,
-      InFixedHamiltonIveyRegion E.outputMetric (A + s - a) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion E.outputMetric (A + s - a) x ∧
         -3 / (A + s - a) ≤ metricScalarAt E.outputMetric x := by
   have hterminal := E.terminal.fixedHamiltonIveyRegion_and_scalar_lower hA hincoming
   have hAs : 0 < A + s - a := by linarith [E.incoming.lt]
@@ -333,12 +334,12 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       hpreserve _ (div_nonpos_of_nonpos_of_nonneg (by norm_num) hAs.le)
         (fun y => (hterminal y).2) x⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_output_of_incoming
     (G : GeometricCutoffRecord H i parameters) {A : ℝ} (hA : 0 < A)
@@ -362,7 +363,8 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_output_of_incoming
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -370,20 +372,20 @@ section
 
 variable (H : ObservedHistory.{u})
   (hcurvature : ∀ i : Fin H.eventCount, ∀ b : ℝ, 0 < b →
-    (∀ x, InFixedHamiltonIveyRegion (H.event i).terminal.metric b x) →
-    ∀ x, InFixedHamiltonIveyRegion (H.event i).outputMetric b x)
+    (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.event i).terminal.metric b x) →
+    ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.event i).outputMetric b x)
   (hpreserve : ∀ i : Fin H.eventCount, ∀ B : ℝ, B ≤ 0 →
     (∀ x, B ≤ metricScalarAt (H.event i).terminal.metric x) →
     ∀ x, B ≤ metricScalarAt (H.event i).outputMetric x)
   {a₀ : ℝ} (ha₀ : 0 < a₀)
-  (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+  (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
   (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
 
 include hcurvature hpreserve ha₀ hfixed hscalar
 
 private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
     ∀ j : Fin (H.eventCount + 1), ∀ x : (H.stage j).Carrier,
-      InFixedHamiltonIveyRegion (H.initialMetric j) (a₀ + H.time j) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric j) (a₀ + H.time j) x ∧
         -3 / (a₀ + H.time j) ≤ metricScalarAt (H.initialMetric j) x := by
   intro j
   induction j using Fin.induction with
@@ -393,7 +395,7 @@ private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
   | succ i ih =>
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hfixed' : ∀ x,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
+        Surgery.Topology.InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
           (a₀ + H.time i.castSucc) x := by
       intro x
       rw [H.event_initial]
@@ -416,20 +418,20 @@ private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
     (∀ j : Fin (H.eventCount + 1), ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
-      InFixedHamiltonIveyRegion (H.stageMetric j t) (a₀ + t) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric j t) (a₀ + t) x ∧
         -3 / (a₀ + t) ≤ metricScalarAt (H.stageMetric j t) x) ∧
     ∀ i : Fin H.eventCount, ∀ x : (H.event i).incoming.terminalRegularOpen,
-      InFixedHamiltonIveyRegion (H.event i).terminal.metric (a₀ + H.time i.succ) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.event i).terminal.metric (a₀ + H.time i.succ) x ∧
         -3 / (a₀ + H.time i.succ) ≤ metricScalarAt (H.event i).terminal.metric x := by
   have hinit := H.fixedHamiltonIveyRegion_and_scalar_lower_initialMetric
     hcurvature hpreserve ha₀ hfixed hscalar
   have hincoming (i : Fin H.eventCount) :
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ x : (H.stage i.castSucc).Carrier,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t) (a₀ + t) x ∧
+        Surgery.Topology.InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t) (a₀ + t) x ∧
           -3 / (a₀ + t) ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x := by
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hf : ∀ x,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
+        Surgery.Topology.InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
           (a₀ + H.time i.castSucc) x := by
       intro x
       rw [H.event_initial]
@@ -445,7 +447,7 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
     have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by
       rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     have hp := (H.event i).incoming.fixedHamiltonIveyRegion_and_scalar_lower hA hf hs t ht x
-    change InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
+    change Surgery.Topology.InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
         (a₀ + H.time i.castSucc + t - H.time i.castSucc) x ∧
       -3 / (a₀ + H.time i.castSucc + t - H.time i.castSucc) ≤
         metricScalarAt ((H.event i).incoming.flow.metric t) x at hp
@@ -462,11 +464,11 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
       · let G := H.finalSlab hlast
         have hA : 0 < a₀ + H.time (Fin.last H.eventCount) :=
           add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
-        have hf : ∀ x, InFixedHamiltonIveyRegion
+        have hf : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion
             (G.flow.metric (H.time (Fin.last H.eventCount)))
             (a₀ + H.time (Fin.last H.eventCount)) x := by
           intro x
-          change InFixedHamiltonIveyRegion
+          change Surgery.Topology.InFixedHamiltonIveyRegion
             ((H.finalSlab hlast).flow.metric (H.time (Fin.last H.eventCount))) _ x
           rw [H.final_initial]
           exact (hinit _ x).1
@@ -481,14 +483,14 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
             (H.horizon - H.time (Fin.last H.eventCount)) = H.horizon := by
           rw [← add_sub_assoc, add_comm (H.time (Fin.last H.eventCount)),
             add_sub_assoc, sub_self, add_zero]
-        have hp := fixedHamiltonIveyRegion_and_scalar_lower_on_slab G.flow G.equation
+        have hp := Surgery.Topology.fixedHamiltonIveyRegion_and_scalar_lower_on_slab G.flow G.equation
           (T := H.horizon - H.time (Fin.last H.eventCount)) (sub_nonneg.mpr hlast.le) hA
           (by intro v hv; exact ⟨hv.1, by simpa only [hend] using hv.2⟩)
           (by intro v hv; exact ⟨hv.1, by simpa only [hend] using hv.2⟩)
           hf hs t ⟨ht.1, by simpa only [hend] using ht.2⟩ x
         have heq : a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount) =
             a₀ + t := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
-        change InFixedHamiltonIveyRegion (G.flow.metric t)
+        change Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric t)
             (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) x ∧
           -3 / (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) ≤
             metricScalarAt (G.flow.metric t) x at hp
@@ -502,7 +504,7 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hin : ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
         ∀ x : (H.stage i.castSucc).Carrier,
-          InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
+          Surgery.Topology.InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
             (a₀ + H.time i.castSucc + t - H.time i.castSucc) x ∧
           -3 / (a₀ + H.time i.castSucc + t - H.time i.castSucc) ≤
             metricScalarAt ((H.event i).incoming.flow.metric t) x := by
@@ -518,28 +520,28 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
 
 end
 
-variable (H : ObservedHistory.{u}) {parameters : CutoffParameters}
-  (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+variable (H : ObservedHistory.{u}) {parameters : Surgery.Topology.CutoffParameters}
+  (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
   {a₀ : ℝ} (ha₀ : 0 < a₀)
-  (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+  (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
   (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
 
 include records ha₀ hfixed hscalar
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower :
     (∀ j : Fin (H.eventCount + 1), ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
-      InFixedHamiltonIveyRegion (H.stageMetric j t) (a₀ + t) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric j t) (a₀ + t) x ∧
         -3 / (a₀ + t) ≤ metricScalarAt (H.stageMetric j t) x) ∧
     ∀ i : Fin H.eventCount, ∀ x : (H.event i).incoming.terminalRegularOpen,
-      InFixedHamiltonIveyRegion (H.event i).terminal.metric (a₀ + H.time i.succ) x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.event i).terminal.metric (a₀ + H.time i.succ) x ∧
         -3 / (a₀ + H.time i.succ) ≤ metricScalarAt (H.event i).terminal.metric x :=
   H.fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
     (fun i => (records i).curvature_preserving) (fun i => (records i).scalar_preserving)
     ha₀ hfixed hscalar
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -547,12 +549,12 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 universe u
 
 theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
-    {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
+    {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
     {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, a₀ ≤ a → ∀ R ν : ℝ,
       (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
-    (g : SmoothRiemannianMetric ThreeModel X) {a : ℝ} (ha : a₀ ≤ a) (x : X)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) {a : ℝ} (ha : a₀ ≤ a) (x : X)
     (hfixed : InFixedHamiltonIveyRegion g a x) :
     curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x)
       (Phi (metricScalarAt g x)) := by
@@ -568,7 +570,7 @@ theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
 theorem exists_admissiblePinchingFunction_for_observedHistories_of_preservation
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-      ∀ (H : ObservedHistory.{u}),
+      ∀ (H : EventData.ObservedHistory.{u}),
         (∀ i : Fin H.eventCount, ∀ b : ℝ, 0 < b →
           (∀ x, InFixedHamiltonIveyRegion (H.event i).terminal.metric b x) →
           ∀ x, InFixedHamiltonIveyRegion (H.event i).outputMetric b x) →
@@ -596,10 +598,10 @@ theorem exists_admissiblePinchingFunction_for_observedHistories_of_preservation
     have hstart : H.time j ≤ t := by
       cases j using Fin.lastCases with
       | cast i =>
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at ht
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at ht
         exact ht.1
       | last =>
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at ht
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at ht
         exact ht.1
     have htime : 0 ≤ t := (H.time_nonneg j).trans hstart
     exact curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound
@@ -611,7 +613,7 @@ theorem exists_admissiblePinchingFunction_for_observedHistories_of_preservation
 theorem exists_admissiblePinchingFunction_for_observedHistories
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters),
         (∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) →
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
         (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
@@ -629,7 +631,7 @@ theorem exists_admissiblePinchingFunction_for_observedHistories
     hbound H (fun i => (records i).curvature_preserving)
       (fun i => (records i).scalar_preserving) hfixed hscalar⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -640,7 +642,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_bound
     (A : InitialIdentification P g H) {a : ℝ}
@@ -648,7 +650,7 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_bound
     (hlower : ∀ x, -3 / a ≤ metricScalarAt g x) :
     (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a x) ∧
       ∀ x, -3 / a ≤ metricScalarAt (H.initialMetric 0) x := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   have hcurv (x : P.Carrier) :=
     curvature_of_injective_local_isometry g (H.initialMetric 0) A.map
       A.map.isLocalDiffeomorph A.map.injective (fun x v w => (A.metric_eq x v w).symm) x
@@ -670,9 +672,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_pos_fixedHamiltonIveyRegion_for_identified_histories
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a : ℝ, 0 < a ∧
-      ∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      ∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a x) ∧
           ∀ x, -3 / a ≤ metricScalarAt (H.initialMetric 0) x := by
   obtain ⟨a, ha, hfixed, hlower⟩ := exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound g
@@ -686,21 +688,21 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Surgery.Topology
 universe u
 
 theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (parameters : CutoffParameters),
         (∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
         G.flow.metric (H.time last) = H.initialMetric last →
-        PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi := by
+        Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi := by
   obtain ⟨a₀, ha₀, hfixed, hlower⟩ := exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound g
   obtain ⟨Phi, hPhi, hphi⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u} ha₀
@@ -711,11 +713,11 @@ theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
   have hstart : H.time last ∈ H.stageDomain last := by
     cases last using Fin.lastCases with
     | last =>
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] using
         (show H.time (Fin.last H.eventCount) ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon from
           ⟨le_rfl, H.time_le_horizon⟩)
     | cast j =>
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
         (show H.time j.castSucc ∈ Ico (H.time j.castSucc) (H.time j.succ) from
           ⟨le_rfl, H.time_strictMono j.castSucc_lt_succ⟩)
   have hstage (x : (H.stage last).Carrier) :
@@ -738,4 +740,4 @@ theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
     simpa only [show a₀ + H.time last + t - H.time last = a₀ + t by ring] using
       (hfuture t ht x).1
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -22,8 +22,8 @@ theorem exists_blockSteps_byPointCollar (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax
     (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
     C.epsilon ≤ εStrong.{u} ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
-    ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
+    ∃ (pBase : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
       collarAdmitsAllOrders.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
@@ -32,7 +32,7 @@ theorem exists_blockSteps_byPointCollar (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax
       -⟩ := exists_closedBirthConstants_strong.{u} Dstar 1 hDstar one_pos
   refine ⟨Cdist, hCdist, C, hεs, fun P g εReserve hεReserve => ?_⟩
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
+    Noncollapsing.exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve Cdist fixed recenter prepareClass
       C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth C.Ctime C.Cgrad C.epsilon_pos
       ⟨C.C1_ge_one, C.C2_ge_one, C.C1spatial_ge_one, C.C2spatial_ge_one, C.tauMin_pos, hεs⟩ analytic P g
@@ -42,7 +42,7 @@ theorem exists_blockSteps_byPointCollar (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax
     hqcan, hqs, hqsC, hQbirth, hQall, hQallPos,
     hcap, hrec, extension, control⟩ := prepareInitial 1 one_pos
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrong
-  let prepared : ClosedBirthPreparedClass pBase C P g 1 := {
+  let prepared : History.ClosedBirthPreparedClass pBase C P g 1 := {
     parameters := pBase
     deltaBound := δb
     radiusBound := ρb
@@ -96,25 +96,25 @@ theorem exists_blockSteps_byPointCollar (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩, hcollar,
     blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-theorem hpbase_strong (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hpbase_strong (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧
       ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
         ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j := by
   have hD : 0 < capWindowRadius + 1 := by
-    have hte := StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius
     positivity
   obtain ⟨Cdist, -, C, hεs, hmake⟩ :=
     exists_blockSteps_byPointCollar.{u} (capWindowRadius + 1) hD 1 one_pos
   exact ⟨Cdist, C, hεs, fun ε hε => hmake P g ε hε⟩
 
-theorem hpbase_of_provider (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hpbase_of_provider (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧

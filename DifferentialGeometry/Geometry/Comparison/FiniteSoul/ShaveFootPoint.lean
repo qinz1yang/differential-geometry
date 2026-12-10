@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -20,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -122,7 +122,7 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
     refine ⟨?_, ?_⟩
     · have h : g.inner P.proj ((-1 : ℝ) • P.snd) ((-1 : ℝ) • P.snd) =
           (-1) ^ 2 * g.inner P.proj P.snd P.snd :=
-        DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g P.proj (-1) P.snd
+        DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g P.proj (-1) P.snd
       rw [h, hvp1]; norm_num
     · rw [infDist_singleton, hdist, mem_singleton_iff,
         g.expMap_smul_eq_proj_geodesicFlow hr1 _ _ l (hmem _)]
@@ -173,7 +173,7 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
   rw [g.geodesicFlow_zero hr1] at hp0
   exact hfoot.2 hp0
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 
@@ -183,7 +183,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -192,8 +192,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -228,6 +228,6 @@ theorem expMap_smul_notMem_interior_of_foot
   rw [h]
   exact mul_nonneg hs hξ
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

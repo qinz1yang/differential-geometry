@@ -12,9 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
@@ -23,12 +21,12 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mem_lRegularizedDomain_of_complete_of_gradient_ricci_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     {B A G K : ℝ} (hB : 0 ≤ B) (hA : 0 ≤ A) (hG : 0 ≤ G) (hK : 0 ≤ K)
@@ -79,8 +77,8 @@ theorem mem_lRegularizedDomain_of_complete_of_gradient_ricci_bounds
         (fun q hq => by
           rw [abs_of_nonneg (hsub hq).1]
           exact (hsub hq).2)
-        (fun q hq => hgrad q (hsub hq) (alpha q) (lVelocity (I := I) alpha q))
-        (fun q hq => hric q (hsub hq) (alpha q) (lVelocity (I := I) alpha q))
+        (fun q hq => hgrad q (hsub hq) (alpha q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q))
+        (fun q hq => hric q (hsub hq) (alpha q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q))
       have hexp : Real.exp (k * s) ≤ Real.exp (k * B) :=
         Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hs.2 hk.le)
       calc
@@ -97,16 +95,16 @@ theorem mem_lRegularizedDomain_of_complete_of_gradient_ricci_bounds
     (fun q hq hqdom _hprefix => hspeed q hq hqdom)
     (by dsimp only [r]; linarith)).1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mem_lRegularizedDomain_of_complete_of_scalar_gradient_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     (hg : RiemannianMetricComplete (S.metric T))
     {B C G : ℝ} (hB : 0 ≤ B) (hG : 0 ≤ G)
     (hslab : Icc (T - B ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - B ^ 2) T, ∀ y : M,
-      Tensor0SBundle.normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ C)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ C)
     (hgrad : ∀ t ∈ Icc (T - B ^ 2) T, ∀ y : M, ∀ v : TangentSpace I y,
       |(S.metric t).inner y (gradientFun (S.metric t) (S.scalar t) y) v| ≤
         G * Real.sqrt ((S.metric t).inner y v v)) :
@@ -121,7 +119,7 @@ theorem mem_lRegularizedDomain_of_complete_of_scalar_gradient_bound
   have hric : ∀ t ∈ Icc (T - B ^ 2) T, ∀ y : M, ∀ v : TangentSpace I y,
       |ricciTensor (S.metric t) y v v| ≤ P * (S.metric t).inner y v v := by
     intro t ht y v
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hRm t ht y)
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hRm t ht y)
   have hpde := metricPDE_Icc S hS
     (fun t ht => D.regular_subset (hslab ht))
     (fun t ht => hslab ⟨ht.1.le, ht.2.le⟩)
@@ -150,7 +148,7 @@ theorem mem_lRegularizedDomain_of_complete_of_scalar_gradient_bound
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htime (by positivity)))
       hnonneg)
   · intro q hq y v
-    simpa only [SolutionFamily.ricciAt,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using hric (T - q ^ 2) (hclock q hq) y v
 
 end DifferentialGeometry.RicciFlow.Perelman

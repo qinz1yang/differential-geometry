@@ -30,8 +30,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     (g G : SmoothRiemannianMetric I M) (x : M) {delta R K : ℝ}
@@ -73,7 +73,7 @@ theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     rw [← map_sub]
     exact (abs_metric_inner_le_sqrt_metric_quadratic G x u d).trans
       (mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _))
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   change |g.inner x u r - G.inner x u r0| ≤ _
   calc
     _ ≤ |g.inner x u r - G.inner x u r| + |G.inner x u r - G.inner x u r0| :=
@@ -262,8 +262,8 @@ end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Coordinates
 
 omit [BoundarylessManifold I M] in
 private theorem reference_inner_bounds_of_unit (g G : SmoothRiemannianMetric I M)
@@ -379,7 +379,7 @@ end
 
 section
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem metricRm04_lt_mul_gram_of_curvature_null_pair
     (g G : SmoothRiemannianMetric I M) (x : M) {ε c : ℝ}
@@ -431,7 +431,7 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
   have hhalf : A * B / 2 ≤ g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
     nlinarith [mul_nonneg (show 0 ≤ 1 / 2 - 2 * ε by linarith) hAB.le]
   have hzero : metricRm04StandardAt G x u v v u = 0 := by
-    rw [metricRm04StandardAt_eq_inner_riemannOp]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
     simp only [hnull, map_zero]
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith) hsmall u v v u

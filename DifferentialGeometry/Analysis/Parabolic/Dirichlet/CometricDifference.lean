@@ -14,19 +14,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Sobolev.DirichletHs
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -57,7 +57,7 @@ private lemma metricComparisonEndomorphism_gradFun
     metricComparisonEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
         (gradFun (I := CometricDifference.halfSpaceModel n) q f x) =
       gradFun (I := CometricDifference.halfSpaceModel n) h f x := by
-  exact DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h f x
+  exact DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.metricComparisonEndomorphism_gradFun q h f x
 
 omit [T2Space M] [CompactSpace M] in
 private lemma dirichletCometricDifferenceForm_integrand
@@ -68,18 +68,18 @@ private lemma dirichletCometricDifferenceForm_integrand
         q.inner x (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x)
           (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x) =
       q.inner x
-        (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
           (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
         (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x) := by
-  rw [← DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h u.toFun x,
-    ← DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h v.toFun x]
+  rw [← DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.metricComparisonEndomorphism_gradFun q h u.toFun x,
+    ← DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.metricComparisonEndomorphism_gradFun q h v.toFun x]
   rw [h.symm x
     (metricComparisonEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
       (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
     (metricComparisonEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
       (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x))]
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
-    cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+    cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   rw [q.symm x
     (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x)
     (metricComparisonEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
@@ -91,7 +91,7 @@ def dirichletCometricDifferenceForm
     (q h : SmoothRiemannianMetric (CometricDifference.halfSpaceModel n) M)
     (u v : SmoothScalarDirichlet q) : ℝ :=
   ∫ x, q.inner x
-      (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
         (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
       (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x)
     ∂(riemannianVolumeMeasure (I := CometricDifference.halfSpaceModel n) (M := M) q)
@@ -100,7 +100,7 @@ private lemma dirichletCometricDifferenceForm_integrable
     (q h : SmoothRiemannianMetric (CometricDifference.halfSpaceModel n) M)
     (u v : SmoothScalarDirichlet q) :
     Integrable (fun x => q.inner x
-        (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
           (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
         (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x))
       (riemannianVolumeMeasure (I := CometricDifference.halfSpaceModel n) (M := M) q) := by
@@ -141,10 +141,10 @@ private lemma dirichletCometricDifferenceForm_integrable
   exact dirichletCometricDifferenceForm_integrand q h u v x
 
 theorem dirichletCometricDifferenceForm_time_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := CometricDifference.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := CometricDifference.halfSpaceModel n) (M := M) D G.metric)
     (q : SmoothRiemannianMetric (CometricDifference.halfSpaceModel n) M)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
@@ -162,7 +162,7 @@ theorem dirichletCometricDifferenceForm_time_cont
       (fun t : ℝ => ∫ x, (G.metric t).inner x
         (gradFun (I := CometricDifference.halfSpaceModel n) (G.metric t) u.toFun x)
         (gradFun (I := CometricDifference.halfSpaceModel n) (G.metric t) v.toFun x) ∂μ) K :=
-    integral_contOn_compact μ
+    Integration.Measure.Parametric.integral_contOn_compact μ
       (fun t x => (G.metric t).inner x
         (gradFun (I := CometricDifference.halfSpaceModel n) (G.metric t) u.toFun x)
         (gradFun (I := CometricDifference.halfSpaceModel n) (G.metric t) v.toFun x)) hK
@@ -187,7 +187,7 @@ theorem dirichletCometricDifferenceForm_time_cont
           (HasCompactSupport.of_compactSpace _)
     unfold dirichletCometricDifferenceForm
     change (∫ x, q.inner x
-        (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q (G.metric t) x
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q (G.metric t) x
           (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
         (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x) ∂μ) = _
     rw [show c = ∫ x, q.inner x
@@ -244,14 +244,14 @@ theorem dirichletCometricDifferenceForm_symm
   unfold dirichletCometricDifferenceForm
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   change q.inner x
-      (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
         (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x))
       (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x) =
     q.inner x
-      (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
         (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x))
       (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x)
-  rw [metricComparisonDifferenceEndomorphism_g0_self_adjoint
+  rw [DifferentialGeometry.Geometry.Metric.metricComparisonDifferenceEndomorphism_g0_self_adjoint
     (I := CometricDifference.halfSpaceModel n) q h x
     (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x)
     (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x)]
@@ -360,7 +360,7 @@ private lemma abs_integral_le_of_memLp_two
     _ ≤ k * ((eLpNorm f 2 μ).toReal * (eLpNorm g 2 μ).toReal) :=
       mul_le_mul_of_nonneg_left
         ((le_abs_self _).trans
-          (DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hf hg)) hk
+          (DifferentialGeometry.Analysis.Integration.L2.abs_integral_mul_le_eLpNorm_two hf hg)) hk
     _ ≤ k * (U * V) :=
       mul_le_mul_of_nonneg_left (mul_le_mul hfU hgV ENNReal.toReal_nonneg hU) hk
     _ = k * U * V := (mul_assoc _ _ _).symm
@@ -385,7 +385,7 @@ theorem abs_dirichletCometricDifferenceForm_le_norm
     intro y a b
     exact ((add_comm (q.inner y a b) (h.inner y a b - q.inner y a b)).trans
       (sub_add_cancel (h.inner y a b) (q.inner y a b))).symm
-  exact abs_inner_metricComparisonDifferenceEndomorphism_le
+  exact DifferentialGeometry.Geometry.Metric.abs_inner_metricComparisonDifferenceEndomorphism_le
       q h (fun y => h.inner y - q.inner y) htie
       hdelta_lt hdelta_nn hdelta x
       (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x)
@@ -474,7 +474,7 @@ noncomputable def dirichletCometricDifferenceLaplacian
     {delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : metricCauchySchwarzBound (I := CometricDifference.halfSpaceModel n) q
       (fun x => h.inner x - q.inner x) delta) :
-    DirichletHs q 1 →L[ℝ] DirichletHs q (-1) :=
+    Sobolev.DirichletHs q 1 →L[ℝ] Sobolev.DirichletHs q (-1) :=
   dirichletBilinearFormToHs q
     (-dirichletCometricDifferenceFormCompl q h hdelta_lt hdelta_nn hdelta)
 
@@ -483,7 +483,7 @@ noncomputable def dirichletCometricDifferenceLaplacian
     {delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : metricCauchySchwarzBound (I := CometricDifference.halfSpaceModel n) q
       (fun x => h.inner x - q.inner x) delta)
-    (u : DirichletHs q 1) :
+    (u : Sobolev.DirichletHs q 1) :
     dirichletCometricDifferenceLaplacian q h hdelta_lt hdelta_nn hdelta u =
       (dirichletHsNegOneEquivH1Dual q).symm
         (-dirichletCometricDifferenceFormCompl q h hdelta_lt hdelta_nn hdelta
@@ -494,7 +494,7 @@ theorem dirichletHsNegOneEquivH1Dual_cometricDifferenceLaplacian
     {delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : metricCauchySchwarzBound (I := CometricDifference.halfSpaceModel n) q
       (fun x => h.inner x - q.inner x) delta)
-    (u : DirichletHs q 1) :
+    (u : Sobolev.DirichletHs q 1) :
     dirichletHsNegOneEquivH1Dual q
         (dirichletCometricDifferenceLaplacian q h
           hdelta_lt hdelta_nn hdelta u) =
@@ -534,44 +534,44 @@ theorem dirichletCometricDifferenceForm_eq_neg_integral_divergence
     WithBoundary.gradGWithBoundarySection (I := CometricDifference.halfSpaceModel n) q v.smooth v.interior_support
   have haction (x : M) :
       q.inner x
-          (metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+          (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
             (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x))
           (gradFun (I := CometricDifference.halfSpaceModel n) q u.toFun x) =
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
           (I := CometricDifference.halfSpaceModel n) X u.toFun x := by
     rw [WithBoundary.tangentSectionAction_grad_g_with_boundary_eq_inner (I := CometricDifference.halfSpaceModel n) q X x]
-    have hgrad : metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
+    have hgrad : DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := CometricDifference.halfSpaceModel n) q h x
         (gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x) =
         gradFun (I := CometricDifference.halfSpaceModel n) h v.toFun x - gradFun (I := CometricDifference.halfSpaceModel n) q v.toFun x := by
-      have he := DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h v.toFun x
+      have he := DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.metricComparisonEndomorphism_gradFun q h v.toFun x
       rw [metricComparisonEndomorphism_eq_diff_add_id] at he
       exact eq_sub_of_add_eq he
     rw [hgrad]
     rfl
   have hibp :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary_of_hasCompactSupport
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary_of_hasCompactSupport
       (I := CometricDifference.halfSpaceModel n) q u.smooth (HasCompactSupport.of_compactSpace _) u.interior_support X
   calc
     dirichletCometricDifferenceForm q h u v = dirichletCometricDifferenceForm q h v u :=
       dirichletCometricDifferenceForm_symm q h u v
-    _ = ∫ x, DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+    _ = ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
         (I := CometricDifference.halfSpaceModel n) X u.toFun x
           ∂riemannianVolumeMeasure (I := CometricDifference.halfSpaceModel n) (M := M) q :=
       integral_congr_ae (Filter.Eventually.of_forall haction)
-    _ = -∫ x, u.toFun x * DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergenceGWithBoundary (I := CometricDifference.halfSpaceModel n) q X x
+    _ = -∫ x, u.toFun x * DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := CometricDifference.halfSpaceModel n) q X x
         ∂riemannianVolumeMeasure (I := CometricDifference.halfSpaceModel n) (M := M) q := hibp
     _ = _ := by
       congr 1
       apply integral_congr_ae
       apply Filter.Eventually.of_forall
       intro x
-      change u.toFun x * DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergenceGWithBoundary
+      change u.toFun x * DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary
         (I := CometricDifference.halfSpaceModel n) q X x = u.toFun x * divergence (I := CometricDifference.halfSpaceModel n)
           (leviCivitaConnection (I := CometricDifference.halfSpaceModel n) q) X x
       by_cases hx : u.toFun x = 0
       · simp only [hx, zero_mul]
       · have hxi := u.interior_support (subset_tsupport u.toFun hx)
-        rw [DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint
+        rw [DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint
           (I := CometricDifference.halfSpaceModel n) q X hxi,
           divergence_g_eq_leviCivita_divergence_of_isInteriorPoint (I := CometricDifference.halfSpaceModel n) q X hxi]
 
@@ -633,12 +633,12 @@ theorem dirichletHsNegOneEquivH1Dual_cometricDifferenceLaplacian_apply_smooth
     {delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : metricCauchySchwarzBound (I := CometricDifference.halfSpaceModel n) q
       (fun x => h.inner x - q.inner x) delta)
-    (u : DirichletHs q 1) (v : SmoothScalarDirichlet q) :
+    (u : Sobolev.DirichletHs q 1) (v : SmoothScalarDirichlet q) :
     dirichletHsNegOneEquivH1Dual q
         (dirichletCometricDifferenceLaplacian q h hdelta_lt hdelta_nn hdelta u)
         (smoothToH1ComplDirichlet q v) =
-      ∫ x, dirichletHsZeroEquivL2 q
-          (dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
+      ∫ x, Sobolev.dirichletHsZeroEquivL2 q
+          (Sobolev.dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
         divergence (I := CometricDifference.halfSpaceModel n) (leviCivitaConnection (I := CometricDifference.halfSpaceModel n) q)
           (WithBoundary.gradGWithBoundarySection (I := CometricDifference.halfSpaceModel n) h v.smooth v.interior_support -
             WithBoundary.gradGWithBoundarySection (I := CometricDifference.halfSpaceModel n) q v.smooth v.interior_support) x

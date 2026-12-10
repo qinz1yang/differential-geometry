@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Allard
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace Varifold
 
@@ -686,7 +686,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem setLIntegral_map_embedding {α β : Type*} [MeasurableSpace α]
     [MeasurableSpace β] (e : α → β) (he : MeasurableEmbedding e) (μ : Measure α)

@@ -47,7 +47,7 @@ omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
 theorem ModelAtlas.pullback [T2Space M]
     {g : SmoothRiemannianMetric J N} {h : SmoothRiemannianMetric K P}
     (hg : ModelAtlas g h) (f : M ≃ₘ⟮I, J⟯ N) :
-    ModelAtlas (Diffeomorph.pullbackMetricCross g f) h := by
+    ModelAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) h := by
   intro x
   obtain ⟨e, hx, he⟩ := hg (f x)
   let d := e.trans f.symm.toPartialDiffeomorph
@@ -63,7 +63,7 @@ theorem ModelAtlas.pullback [T2Space M]
     have hder (u : TangentSpace K y) :
         mfderiv I J f (d y) (mfderiv K I d y u) = mfderiv K J e y u := by
       rw [← mfderiv_comp_apply y (f.mdifferentiable (by decide) (d y)) hd, hcomp]
-    rw [Diffeomorph.pullbackMetricCross_inner, hder, hder]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hder, hder]
     change g.inner (f (f.symm (e y))) _ _ = _
     rw [f.apply_symm_apply]
     exact he y hyE v w
@@ -77,7 +77,7 @@ theorem CompleteModelAtlas.pullback
     [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric J N} {h : SmoothRiemannianMetric K P}
     (hg : CompleteModelAtlas g h) (f : M ≃ₘ⟮I, J⟯ N) :
-    CompleteModelAtlas (Diffeomorph.pullbackMetricCross g f) h :=
+    CompleteModelAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) h :=
   ⟨DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross hg.1 f,
     hg.2.pullback f⟩
 

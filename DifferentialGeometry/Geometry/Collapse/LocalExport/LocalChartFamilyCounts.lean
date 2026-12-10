@@ -12,9 +12,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +21,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace LocalChartFamilyQ
 
@@ -57,7 +56,7 @@ theorem active_count_of_buffer
   set Q : ℝ := 4 * (10 + 2 * (C₀ * Δc) + Δc / 3) with hQdef
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := by rw [hQdef]; positivity
-  have h := count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
+  have h := Comparison.Volume.count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
     (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget) le_rfl hQΔ
     (fun j hj => hS j (hJ.mem_toFinset.mp hj))
     (by

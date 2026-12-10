@@ -14,7 +14,7 @@ open scoped Topology Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

@@ -5,21 +5,18 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
-namespace ConnectionLaplacian
+namespace DifferentialGeometry.Geometry.Connection.Laplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,9 +61,9 @@ theorem connLaplacianMixed_scalar_eq_function
   refine ⟨connLaplacianFunction (I := I) g hf x, rfl, ?_⟩
   exact connLaplacianMixed_def (I := I) g 0 0 T x
 
-end ConnectionLaplacian
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.Laplacian
 
 end

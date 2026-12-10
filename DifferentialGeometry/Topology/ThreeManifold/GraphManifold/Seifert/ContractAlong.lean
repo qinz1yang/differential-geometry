@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -58,7 +58,7 @@ def restrictAlongGluing
 
 def restrictAlongPairing
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    TorusPairing (T.subCarrier S) where
+    Geometrization.GraphPresentation.TorusPairing (T.subCarrier S) where
   count := K.card
   gluing := T.restrictAlongGluing S K hK
   leftParam j := (T.restrictPairing S).leftParam (T.alongKeptIndex S K hK j)
@@ -235,7 +235,7 @@ def alongBoundarySide (j : Fin (Fintype.card (T.AlongBoundarySide S K))) :
     T.AlongBoundarySide S K := (Fintype.equivFin (T.AlongBoundarySide S K)).symm j
 
 def restrictAlongBoundaryTori :
-    BoundaryTori (T.subCarrier S) (Fintype.card (T.AlongBoundarySide S K)) where
+    Geometrization.GraphPresentation.BoundaryTori (T.subCarrier S) (Fintype.card (T.AlongBoundarySide S K)) where
   collar j := T.subCollar S (T.alongBoundarySide S K j).val
     (T.alongBoundarySide S K j).property.1
   source_eq j := T.subCollar_source S (T.alongBoundarySide S K j).val
@@ -600,4 +600,4 @@ theorem crossingSurface_subset_alongOmittedSurface
     · exact hl (hK k hmem).1
   exact Set.mem_iUnion₂.mpr ⟨k, Finset.mem_compl.mpr hnot, hs⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

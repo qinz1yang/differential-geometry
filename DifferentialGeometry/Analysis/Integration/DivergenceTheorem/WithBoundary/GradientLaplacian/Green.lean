@@ -12,10 +12,10 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian
+
+
+
 
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -49,10 +49,10 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
   have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
     tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hh hh_int
   have h_ibp :=
-    integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
+    Divergence.integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
       (I := I) g hf hf_int X hX_cs hX_int
   have hLHS_eq : ∀ x : M,
-      tangentSectionAction (I := I) X f x =
+      DirectionalDerivative.tangentSectionAction (I := I) X f x =
         g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
     intro x
     rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
@@ -60,15 +60,15 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
       g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
     exact g.symm x _ _
   have hRHS_eq : ∀ x : M,
-      f x * divergenceGWithBoundary (I := I) g X x =
+      f x * Divergence.divergenceGWithBoundary (I := I) g X x =
         f x * ΔGWithBoundary (I := I) g hh hh_int x := by
     intro x; rfl
-  have hLHS_int : ∫ x, tangentSectionAction (I := I) X f x
+  have hLHS_int : ∫ x, DirectionalDerivative.tangentSectionAction (I := I) X f x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall hLHS_eq)
-  have hRHS_int : ∫ x, f x * divergenceGWithBoundary (I := I) g X x
+  have hRHS_int : ∫ x, f x * Divergence.divergenceGWithBoundary (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -128,7 +128,7 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
   rw [integral_sub h_int_fΔh h_int_hΔf]
   rw [h_eq, sub_self]
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian

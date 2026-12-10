@@ -45,7 +45,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
@@ -64,11 +64,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 omit [CompleteSpace E] in
 theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric I M) (p : M)
     {n w' ρ : ℝ} (hn : 0 < n)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
-    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
+    (hstand : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p)
+    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * Comparison.Volume.firstVolumeScale g p w') :
     ∀ y ∈ riemannianBallOf (normalizedCenterMetric g ρ hρ) p (n / 4),
-      SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((n / 4) ^ 2)⁻¹) := by
-  have hu : 0 < firstVolumeScale g p w' := by linarith
+      Comparison.SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((n / 4) ^ 2)⁻¹) := by
+  have hu : 0 < Comparison.Volume.firstVolumeScale g p w' := by linarith
   exact normalizedCenterMetric_sectional_buffer g p hn hu hρ hρu
     (DifferentialGeometry.Geometry.Metric.ofReal_mul_firstVolumeScale_le_of_curvatureRadius_bound g p hn hstand hwn).le
 
@@ -77,14 +77,14 @@ theorem normalizedCenterMetric_derivative_bounds_of_standing
     (hderiv : curvatureDerivativesControlled g K A δ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
     (hn : 1 < n) (hδn : δ * n ^ 4 ≤ 1)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
+    (hstand : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p)
     (hwn : n⁻¹ ≤ w') (hwc : w' < euclideanThreeUnitBallVolume)
-    (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
+    (hρ : 0 < ρ) (hρu : ρ ≤ 2 * Comparison.Volume.firstVolumeScale g p w') :
     ∀ R, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g ρ hρ) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g ρ hρ) k y ≤
           (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2) w' := by
-  have hu : 0 < firstVolumeScale g p w' := by linarith
+  have hu : 0 < Comparison.Volume.firstVolumeScale g p w' := by linarith
   have hnpos : 0 < n := zero_lt_one.trans hn
   have hw' : 0 < w' := (inv_pos.mpr hnpos).trans_le hwn
   have hAnn : ∀ C, 0 < C → 0 ≤ boundaryDerivativeConstant A K C w' := by
@@ -112,30 +112,30 @@ variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem volume_lower_at_modified_scale_of_standing (p : W.Carrier) {n w' ρ : ℝ}
     (hn : 1 ≤ n)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
-    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w')
-    (hdepth : ENNReal.ofReal (firstVolumeScale g p w') < distanceToBoundary W g p) :
+    (hstand : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p)
+    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * Comparison.Volume.firstVolumeScale g p w')
+    (hdepth : ENNReal.ofReal (Comparison.Volume.firstVolumeScale g p w') < distanceToBoundary W g p) :
     0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
-      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
+      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g p ρ).toReal / ρ ^ 3 := by
   have hnpos : 0 < n := zero_lt_one.trans_le hn
   have hw' : 0 < w' := (inv_pos.mpr hnpos).trans_le hwn
-  have hu : 0 < firstVolumeScale g p w' := by linarith
-  have hscale : ENNReal.ofReal (firstVolumeScale g p w') < curvatureRadius g p := by
+  have hu : 0 < Comparison.Volume.firstVolumeScale g p w' := by linarith
+  have hscale : ENNReal.ofReal (Comparison.Volume.firstVolumeScale g p w') < CurvatureRadius.curvatureRadius g p := by
     refine (ENNReal.ofReal_le_ofReal ?_).trans_lt
       (DifferentialGeometry.Geometry.Metric.ofReal_mul_firstVolumeScale_le_of_curvatureRadius_bound g p hnpos hstand hwn)
     nlinarith
-  exact volume_lower_at_modified_scale_of_distanceToBoundary W g p hw' hu hρ hρu hdepth
-    (ballVolume_firstVolumeScale_eq_of_pos g p hw' hu)
-    (fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hscale hq)
+  exact Comparison.Volume.BishopGromovBoundaryBuffer.volume_lower_at_modified_scale_of_distanceToBoundary W g p hw' hu hρ hρu hdepth
+    (Comparison.Volume.ballVolume_firstVolumeScale_eq_of_pos g p hw' hu)
+    (fun q hq => CurvatureRadius.sectionalBoundedBelowAt_of_lt_curvatureRadius g hscale hq)
 
 theorem volume_lower_at_modified_scale_of_standing_of_ten_lt (p : W.Carrier) {n w' ρ : ℝ}
     (hn : 1 ≤ n)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
-    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w')
+    (hstand : ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p)
+    (hwn : n⁻¹ ≤ w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * Comparison.Volume.firstVolumeScale g p w')
     (hd : ENNReal.ofReal 10 < distanceToBoundary W g p)
-    (hR : curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :
+    (hR : CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :
     0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
-      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
+      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g p ρ).toReal / ρ ^ 3 := by
   refine volume_lower_at_modified_scale_of_standing W g p hn hstand hwn hρ hρu ?_
   by_cases htop : distanceToBoundary W g p = ⊤
   · rw [htop]
@@ -146,11 +146,11 @@ theorem volume_lower_at_modified_scale_of_standing_of_ten_lt (p : W.Carrier) {n 
   have hD : 10 < D := (ENNReal.ofReal_lt_ofReal_iff'.mp hd).1
   rw [← ENNReal.ofReal_add (by linarith) (by norm_num)] at hR
   have hnpos : 0 < n := zero_lt_one.trans_le hn
-  have h2 : 2 * n * firstVolumeScale g p n⁻¹ < D + 3 :=
+  have h2 : 2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹ < D + 3 :=
     (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mp (hstand.trans_le hR)
-  have hle := firstVolumeScale_anti_of_le g p (inv_pos.mpr hnpos) hwn
+  have hle := Comparison.Volume.firstVolumeScale_anti_of_le g p (inv_pos.mpr hnpos) hwn
   apply (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr
-  have h0 := firstVolumeScale_nonneg g p w'
+  have h0 := Comparison.Volume.firstVolumeScale_nonneg g p w'
   nlinarith
 
 end Carrier

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RescaledBalls
 public section
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -19,18 +18,15 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -65,7 +61,7 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
 
 theorem zero_ball_transport
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n V : ℝ} (hV : 0 ≤ V)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -106,12 +102,12 @@ theorem zero_ball_transport
 
 theorem zero_curvature_transport
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     {c : W.pieceInterior ⊤} {R κ : ℝ} (hR : 0 ≤ R)
     (hq : ENNReal.ofReal (400 * R + 4) ≤ distanceToBoundary W g c)
     (hsec : ∀ y ∈ @Metric.ball _ (inducedMetricSpace ĝ).toPseudoMetricSpace c (400 * R),
-      SectionalBoundedBelowAt ĝ y κ) :
-    ∀ y ∈ riemannianBallOf g c.val (400 * R), SectionalBoundedBelowAt g y κ := by
+      Comparison.SectionalBoundedBelowAt ĝ y κ) :
+    ∀ y ∈ riemannianBallOf g c.val (400 * R), Comparison.SectionalBoundedBelowAt g y κ := by
   intro y hy
   have hD := riemannianBallOf_subset_lt_distanceToBoundary W g (by positivity)
     (by norm_num) hq hy
@@ -142,13 +138,13 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤))
         (hcomp : ∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
           ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
         ∃ (N C : (W n).pieceInterior ⊤ → Type) (_ : ∀ a, MetricSpace (N a))
@@ -162,7 +158,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -183,7 +179,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
             let η := (F.zero c hc).radial
             let mr := (inducedMetricSpace (ĝ n)).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (ĝ n)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
               (m := inducedMetricSpace (ĝ n)) (ĝ n) (inducedMetricSpace_hmetric (ĝ n)) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
@@ -194,7 +190,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -211,7 +207,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ) ∧
           (∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres),
             Subtype.val '' Metric.ball c (400 * (F.zero c hc).radius) =
               riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) ∧
@@ -319,7 +315,6 @@ end
 end
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -331,18 +326,15 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -364,13 +356,13 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤))
         (hcomp : ∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
           ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
         ∃ (N C : (W n).pieceInterior ⊤ → Type) (_ : ∀ a, MetricSpace (N a))
@@ -384,7 +376,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -405,7 +397,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
             let η := (F.zero c hc).radial
             let mr := (inducedMetricSpace (ĝ n)).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (ĝ n)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
               (m := inducedMetricSpace (ĝ n)) (ĝ n) (inducedMetricSpace_hmetric (ĝ n)) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
@@ -416,7 +408,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -433,7 +425,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ) ∧
           (∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres),
             Subtype.val '' Metric.ball c (400 * (F.zero c hc).radius) =
               riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) ∧
@@ -539,14 +531,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -568,13 +560,13 @@ theorem eventually_zero_shell_coordinate_original :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
         (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
           ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
         ∃ (N C : (W n).pieceInterior ⊤ → Type) (_ : ∀ a, MetricSpace (N a))
@@ -600,7 +592,7 @@ theorem eventually_zero_shell_coordinate_original :
                         (riemannianEDistOf (g n) c.val q.val).toReal)))) ∧
           ∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
-              SectionalBoundedBelowAt (g n) y
+              Comparison.SectionalBoundedBelowAt (g n) y
                 (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2)) := by
   obtain ⟨δStar, hδStar, h⟩ := eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ
   refine ⟨δStar, hδStar, fun K hK A hA β hβ hβ1 ζ cap hβζ hζ1 hcap => ?_⟩

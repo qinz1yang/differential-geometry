@@ -14,9 +14,9 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+
 
 variable {d : ℕ}
 
@@ -282,6 +282,6 @@ theorem quasiMeasurePreserving_of_jacobian_lower_bound {d : ℕ}
   rw [Measure.restrict_apply hs] at hs_zero
   exact hpre_null hs hs_zero
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure

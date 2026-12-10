@@ -41,9 +41,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff BigOperators
 
 universe u uE uH
@@ -61,11 +60,11 @@ section Solution
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-def curvatureNormalizedSolution (S : SolutionFamily (I := I) (M := M))
+def curvatureNormalizedSolution (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 Q : ℝ) (hQ : 0 < Q) :
-    SolutionFamily (I := I) (M := M) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   (parabolicSolution S t0 Q hQ)
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
@@ -73,10 +72,10 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
 variable [T2Space M]
 
 theorem isSolutionOn_curvatureNormalizedSolution
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
-    IsSolutionOn (curvatureNormalizedSolution S t0 Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) := by
+    IsSolutionOn (curvatureNormalizedSolution S t0 Q hQ) (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) := by
   have ht0le : t0 ≤ 0 := by simpa only [hcar, Set.mem_Iic] using ht0
   apply isSolutionOn_timeRestrict (parabolicSolution_isSolutionOn S hS t0 Q hQ ht0)
   · intro s hs
@@ -95,7 +94,7 @@ section Pointed
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance normalizationTopologyDefs : TopologicalSpace F.M := F.topology
@@ -129,7 +128,7 @@ section RetainedEvent
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance retainedNormalizationTopologyDefs : TopologicalSpace F.M := F.topology

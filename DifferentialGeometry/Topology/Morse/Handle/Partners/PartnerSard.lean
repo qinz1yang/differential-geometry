@@ -11,12 +11,12 @@ set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -139,7 +139,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
     (hr₀ : (D.chart q hq).r₀ ^ 2 < 2 * ε') (hR' : 2 * ε < (D.chart q hq).R' ^ 2)
     (hmodel : ∀ y, morseNorm n y ^ 2 ≤ 2 * ε → posPart (D.chart q hq).hk y = 0 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart q hq).χ.symm ((D.chart q hq).χ y)
-        (D.V ((D.chart q hq).χ y)) = ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y) :
+        (D.V ((D.chart q hq).χ y)) = Strip.Foundations.modelField (D.chart q hq).k (D.chart q hq).r₀ y) :
     leftLoop D q hq hk ε' c = leftLoop D q hq hk ε c ∧
       (∀ y ∈ (D.chart q hq).leftModelSphere ε',
         D.flow (ε - ε') ((D.chart q hq).χ y) ∈
@@ -152,18 +152,18 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
   have hmsq : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       morseNorm n (c • y) ^ 2 = c ^ 2 * (2 * ε') := by
     intro y hy c
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-      (D.chart q hq).hk, ← ModelField.negPartL_apply (y := c • y),
-      ContinuousLinearMap.map_smul, ModelField.negPartL_apply,
-      ← ModelField.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
-      ModelField.posPartL_apply, hy.1, smul_zero, norm_zero, norm_smul, mul_pow, hy.2,
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
+      (D.chart q hq).hk, ← Strip.Foundations.negPartL_apply (y := c • y),
+      ContinuousLinearMap.map_smul, Strip.Foundations.negPartL_apply,
+      ← Strip.Foundations.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      Strip.Foundations.posPartL_apply, hy.1, smul_zero, norm_zero, norm_smul, mul_pow, hy.2,
       Real.norm_eq_abs, sq_abs]
     ring
   have hpos0 : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       posPart (D.chart q hq).hk (c • y) = 0 := by
     intro y hy c
-    rw [← ModelField.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
-      ModelField.posPartL_apply, hy.1, smul_zero]
+    rw [← Strip.Foundations.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      Strip.Foundations.posPartL_apply, hy.1, smul_zero]
   have hball : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ s ∈ Icc 0 (ε - ε'),
       Real.sqrt (1 + s / ε') • y ∈ Metric.ball (0 : Fin n → ℝ) (D.chart q hq).R' ∧
         (D.chart q hq).r₀ ^ 2 < morseNorm n (Real.sqrt (1 + s / ε') • y) ^ 2 := by
@@ -209,21 +209,21 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         rw [hms]; linarith [hτ.2]
       have hr : (D.chart q hq).r₀ / 2 ≤ morseNorm n (g • y) := by
         have h1 : (D.chart q hq).r₀ < morseNorm n (g • y) := by
-          apply lt_of_pow_lt_pow_left₀ 2 (ModelField.morseNorm_nonneg _)
+          apply lt_of_pow_lt_pow_left₀ 2 (Strip.Foundations.morseNorm_nonneg _)
           rw [hms]; linarith only [hτ.1, hr₀, hδ]
         linarith only [h1, hr₀pos]
-      have hdesc : ModelField.modelDesc (D.chart q hq).k (g • y) = g • y := by
+      have hdesc : Strip.Foundations.modelDesc (D.chart q hq).k (g • y) = g • y := by
         have hz := hpos0 y hy g
-        have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
-          (D.chart q hq).hk (ModelField.modelDesc (D.chart q hq).k (g • y))
-        rw [ModelField.negPart_modelDesc, ModelField.posPart_modelDesc, hz, neg_zero] at h1
-        have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
+        have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
+          (D.chart q hq).hk (Strip.Foundations.modelDesc (D.chart q hq).k (g • y))
+        rw [Strip.Foundations.negPart_modelDesc, Strip.Foundations.posPart_modelDesc, hz, neg_zero] at h1
+        have h2 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
           (D.chart q hq).hk (g • y)
         rw [hz] at h2
         exact h1.symm.trans h2
-      have hfield : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ (g • y) =
+      have hfield : Strip.Foundations.modelField (D.chart q hq).k (D.chart q hq).r₀ (g • y) =
           (2 * ε' + 2 * τ)⁻¹ • (g • y) := by
-        rw [ModelField.modelField, hdesc, ModelField.theta_eq hr₀pos hr, hms]
+        rw [Strip.Foundations.modelField, hdesc, Strip.Foundations.theta_eq hr₀pos hr, hms]
       have hmod := hmodel (g • y) (by rw [hms]; linarith [hτ.2]) (hpos0 y hy g)
       have hder : HasDerivAt (fun τ => Real.sqrt (1 + τ / ε') • y)
           ((2 * ε' + 2 * τ)⁻¹ • (g • y)) τ := by
@@ -297,7 +297,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         congr 1
         field_simp
       rw [h1, MorseNormalChart.sphereParam, MorseNormalChart.sphereParam,
-        ← ModelField.recombineL_apply, ← ModelField.recombineL_apply, ← map_smul, Prod.smul_mk,
+        ← Strip.Foundations.recombineL_apply, ← Strip.Foundations.recombineL_apply, ← map_smul, Prod.smul_mk,
         smul_zero, smul_smul, h2, mul_div_assoc]
     have hflow : D.flow (ε - ε') ((D.chart q hq).χ ((D.chart q hq).sphereParam ε' w)) =
         (D.chart q hq).χ ((D.chart q hq).sphereParam ε w) := by
@@ -305,7 +305,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
       · have hz : ∀ e, (D.chart q hq).sphereParam e w = 0 := by
           intro e
           rw [hw0, MorseNormalChart.sphereParam, MorseNormalChart.toE, map_zero, smul_zero,
-            ← ModelField.recombineL_apply, Prod.mk_zero_zero, map_zero]
+            ← Strip.Foundations.recombineL_apply, Prod.mk_zero_zero, map_zero]
         rw [hz, hz, (D.chart q hq).hχ0, D.flow_crit hq]
       · rw [hmain _ ((D.chart q hq).sphereParam_mem_leftModelSphere hε'.le hw0) _
           ⟨sub_nonneg.2 hε'ε, le_rfl⟩, hscale]
@@ -315,8 +315,8 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
   · intro y hy
     refine ⟨Real.sqrt (1 + (ε - ε') / ε') • y, ⟨hpos0 y hy _, ?_⟩,
       (hmain y hy _ ⟨sub_nonneg.2 hε'ε, le_rfl⟩).symm⟩
-    rw [← ModelField.negPartL_apply (y := Real.sqrt (1 + (ε - ε') / ε') • y),
-      ContinuousLinearMap.map_smul, ModelField.negPartL_apply, norm_smul, mul_pow, hy.2,
+    rw [← Strip.Foundations.negPartL_apply (y := Real.sqrt (1 + (ε - ε') / ε') • y),
+      ContinuousLinearMap.map_smul, Strip.Foundations.negPartL_apply, norm_smul, mul_pow, hy.2,
       Real.norm_eq_abs, sq_abs,
       Real.sq_sqrt (by have := div_nonneg (sub_nonneg.2 hε'ε) hε'.le; linarith only [this])]
     field_simp
@@ -333,7 +333,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         hzz'
       rw [← heq] at hzr
       have : morseNorm n z' ^ 2 ≤ (D.chart x hq).r₀ ^ 2 :=
-        pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) hz' 2
+        pow_le_pow_left₀ (Strip.Foundations.morseNorm_nonneg _) hz' 2
       linarith only [this, hzr]
     · exact (D.disjoint x hx q hq hxq).notMem_of_mem_left
         (D.closedSmallBall_subset_image_ball x hx hmem) (mem_image_of_mem _ hzb)
@@ -363,11 +363,11 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hy' : morseNorm n y ≤ (D.chart p hp).r₀ := hy
     have hyR : morseNorm n y ≤ (D.chart p hp).R := hy'.trans (D.r₀_lt_R p hp).le
     rw [(D.chart p hp).hnorm y hyR,
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk y
     have h2 : morseNorm n y ^ 2 ≤ (D.chart p hp).r₀ ^ 2 :=
-      pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) hy' 2
+      pow_le_pow_left₀ (Strip.Foundations.morseNorm_nonneg _) hy' 2
     nlinarith only [h1, h2, hr₀, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
   have hlevT : ∀ t, f (D.flow (c - (f p + ε)) (γ t)) = f p + ε := by
     intro t
@@ -401,19 +401,19 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       · exact hballs x hx hxp _ hmem ⟨hl1, hl2⟩
   refine ⟨hfree', ?_⟩
   have hlevJ : ∀ y : Fin n → ℝ, morseNorm n y ≤ (D.chart p hp).R → ∀ L, f p < L →
-      f ((D.chart p hp).χ y) = L → ModelField.scaledNegativePart (D.chart p hp).hk y = 0 →
+      f ((D.chart p hp).χ y) = L → Strip.Foundations.scaledNegativePart (D.chart p hp).hk y = 0 →
       posPart (D.chart p hp).hk y ≠ 0 ∧ negPart (D.chart p hp).hk y = 0 ∧
         morseNorm n y ^ 2 = 2 * (L - f p) := by
     intro y hyR L hL hfy hJ
     rw [(D.chart p hp).hnorm y hyR,
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfy
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfy
     have hv : posPart (D.chart p hp).hk y ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hfy
       nlinarith only [hfy, hL, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
-    have hu := (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv).1 hJ
+    have hu := (Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv).1 hJ
     refine ⟨hv, hu, ?_⟩
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk, hu]
     rw [hu, norm_zero] at hfy
     rw [norm_zero]
@@ -421,8 +421,8 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   obtain ⟨t₀, hdom₀, hzero₀, huniq, v, hv, hv0⟩ := h
   obtain ⟨y₀, hy₀R, hy₀eq⟩ := hdom₀
   have hy₀R' : morseNorm n y₀ ≤ (D.chart p hp).R := le_of_lt hy₀R
-  have hJ₀ : ModelField.scaledNegativePart (D.chart p hp).hk y₀ = 0 := by
-    have h0 : ModelField.scaledNegativePart (D.chart p hp).hk
+  have hJ₀ : Strip.Foundations.scaledNegativePart (D.chart p hp).hk y₀ = 0 := by
+    have h0 : Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t₀))) = 0 := hzero₀
     rw [← hy₀eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₀ hy₀R')] at h0
     exact h0
@@ -443,15 +443,15 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   · change D.flow (c - (f p + ε')) (γ t₀) ∈ (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}
     rw [hflowT', ← hy₁eq]
     exact ⟨y₁, hy₁R, rfl⟩
-  · change ModelField.scaledNegativePart (D.chart p hp).hk
+  · change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
       ((D.chart p hp).χ.symm (D.flow (c - (f p + ε')) (γ t₀))) = 0
     rw [hflowT', ← hy₁eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₁ hy₁R.le)]
-    simp [ModelField.scaledNegativePart, hy₁b]
+    simp [Strip.Foundations.scaledNegativePart, hy₁b]
   · intro t hdom hzero
     have hdom' : D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)) ∈
         (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R} := by
       rw [← hflowT']; exact hdom
-    have hzero' : ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
+    have hzero' : Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
         (D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)))) = 0 := by
       rw [← hflowT']; exact hzero
     set w := D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)) with hw
@@ -511,10 +511,10 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     · change D.flow (c - (f p + ε)) (γ t) ∈
         (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}
       exact ⟨y₃, hy₃R, hy₃eq⟩
-    · change ModelField.scaledNegativePart (D.chart p hp).hk
+    · change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t))) = 0
       rw [← hy₃eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₃ hy₃R.le)]
-      simp [ModelField.scaledNegativePart, hu₃]
+      simp [Strip.Foundations.scaledNegativePart, hu₃]
   · refine ⟨v, hv.congr_of_eventuallyEq ?_, hv0⟩
     set O := (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} with hO
     have hOopen : IsOpen O := D.isOpen_modelBall p hp
@@ -529,20 +529,20 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         exact ⟨z, lt_of_le_of_lt hz.1 hy₀rm, hzeq⟩
       exact hcontF.continuousAt.eventually_mem (hOopen.mem_nhds hmem)
     filter_upwards [htube] with t ht
-    change ModelField.scaledNegativePart (D.chart p hp).hk
+    change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε')) (γ t))) =
-      ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t)))
+      Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t)))
     rw [hflowT']
     set z := D.flow (c - (f p + ε)) (γ t) with hz
     have hd : ∀ s ∈ Icc 0 (ε - ε'),
-        HasDerivAt (fun s => ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)))
+        HasDerivAt (fun s => Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)))
           0 s := by
       intro s hs
       have hY := GradientLikeStrip.hasDerivAt_symm_flow (D := D) hp (ht s hs)
       have hsymm : morseNorm n ((D.chart p hp).χ.symm (D.flow s z)) < D.rm p hp :=
         (D.chart p hp).symm_mem ((D.chart p hp).lt_subset_ball (D.rm_lt_R' p hp).le) (ht s hs)
       have hnf := (D.chart p hp).f_eq_nf_symm (D.modelBall_subset_image_le p hp (ht s hs))
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hnf
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hnf
       have hlo := (hband t s hs).1
       rw [← hz] at hlo
       have hvs : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)) ≠ 0 := by
@@ -550,12 +550,12 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         rw [h0, norm_zero] at hnf
         nlinarith only [hnf, hlo, hε',
           sq_nonneg ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z))‖]
-      have hJd : HasFDerivAt (ModelField.scaledNegativePart (D.chart p hp).hk)
-          (fderiv ℝ (ModelField.scaledNegativePart (D.chart p hp).hk) ((D.chart p hp).χ.symm (D.flow s z)))
+      have hJd : HasFDerivAt (Strip.Foundations.scaledNegativePart (D.chart p hp).hk)
+          (fderiv ℝ (Strip.Foundations.scaledNegativePart (D.chart p hp).hk) ((D.chart p hp).χ.symm (D.flow s z)))
           ((D.chart p hp).χ.symm (D.flow s z)) :=
-        ((ModelField.contDiffAt_scaledNegativePart (D.chart p hp).hk hvs).differentiableAt (by simp)).hasFDerivAt
+        ((Strip.Foundations.contDiffAt_scaledNegativePart (D.chart p hp).hk hvs).differentiableAt (by simp)).hasFDerivAt
       have := hJd.comp_hasDerivAt s hY
-      rw [ModelField.fderiv_scaledNegativePart_modelField (D.chart p hp).hk _ hvs] at this
+      rw [Strip.Foundations.fderiv_scaledNegativePart_modelField (D.chart p hp).hk _ hvs] at this
       exact this
     have hconst := constant_of_has_deriv_right_zero
       (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
@@ -578,7 +578,7 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
   have hT1 : c - (f₁ p + ε) = T := by rw [hfp]
   have hJiso : ∀ (k₁ k : ℕ) (_ : k₁ = k) (h₁ : k₁ ≤ n) (h : k ≤ n),
       ∃ e : EuclideanSpace ℝ (Fin k) ≃L[ℝ] EuclideanSpace ℝ (Fin k₁),
-        ∀ y, ModelField.scaledNegativePart h₁ y = e (ModelField.scaledNegativePart h y) := by
+        ∀ y, Strip.Foundations.scaledNegativePart h₁ y = e (Strip.Foundations.scaledNegativePart h y) := by
     intro k₁ k hkk h₁ h
     subst hkk
     exact ⟨ContinuousLinearEquiv.refl ℝ _, fun y => rfl⟩
@@ -614,8 +614,8 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
     refine ⟨y, ?_, hyeq⟩
     have hyR : morseNorm n y ≤ (D.chart p hp).R := le_of_lt hy
     have hfy := (D.chart p hp).hnorm y hyR
-    rw [hyeq, hlevel, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfy
-    have hJ0 : ModelField.scaledNegativePart (D.chart p hp).hk y = 0 := by
+    rw [hyeq, hlevel, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfy
+    have hJ0 : Strip.Foundations.scaledNegativePart (D.chart p hp).hk y = 0 := by
       have h0 := hzero₀
       simp only [rightFun] at h0
       rw [← hyeq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y hyR)] at h0
@@ -625,9 +625,9 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
       rw [h0, norm_zero] at hfy
       nlinarith only [hfy, hε, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
     have hneg : negPart (D.chart p hp).hk y = 0 :=
-      (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hpos).1 hJ0
+      (Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hpos).1 hJ0
     rw [hneg, norm_zero] at hfy
-    have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
+    have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
     rw [hneg, norm_zero] at hsq
     have hR1pos : 0 ≤ (D₁.chart p hp₁).R := (D₁.chart p hp₁).R_pos.le
     refine lt_of_pow_lt_pow_left₀ 2 hR1pos ?_
@@ -848,8 +848,8 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
       simp [morseNorm, WithLp.toLp_smul, norm_smul, abs_of_pos ht01.1]
     rw [hsm]
     have := (D.chart x hx).hr₀
-    have := ModelField.morseNorm_nonneg z
-    nlinarith only [ht01.1, ht01.2, hz', (D.chart x hx).hr₀, ModelField.morseNorm_nonneg z]
+    have := Strip.Foundations.morseNorm_nonneg z
+    nlinarith only [ht01.1, ht01.2, hz', (D.chart x hx).hr₀, Strip.Foundations.morseNorm_nonneg z]
   have hlevC : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ x (hx : x ∈ crit),
       y ∉ D.closedSmallBall x hx := by
     intro y hy x hx hyx
@@ -1063,9 +1063,9 @@ private theorem meetsRightOnce_of_shrunk_partner
     apply hother x hx hxp hxq ((D.chart x hx).χ (t • z)) ⟨t • z, ?_, rfl⟩
       (Ioo_subset_Icc_self hmemI)
     change morseNorm n (t • z) < (D.chart x hx).r₀
-    rw [CancelModel.morseNorm_smul, abs_of_pos ht0]
+    rw [Cancellation.Setup.morseNorm_smul, abs_of_pos ht0]
     nlinarith only [hz', ht0, ht1, (D.chart x hx).hr₀,
-      ModelField.morseNorm_nonneg z]
+      Strip.Foundations.morseNorm_nonneg z]
   have hw : ∀ t : ℝ, (fun i => circ2 t (Fin.cast hkq i)) ≠ 0 := by
     intro t h
     have h0 : Real.cos (2 * Real.pi * t) = 0 := by
@@ -1468,6 +1468,6 @@ end Sard
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

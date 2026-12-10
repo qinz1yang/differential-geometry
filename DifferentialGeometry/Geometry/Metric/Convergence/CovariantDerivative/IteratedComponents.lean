@@ -14,7 +14,6 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 open DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -22,8 +21,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 
 open scoped Manifold ContDiff BigOperators
 

@@ -43,9 +43,8 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -98,7 +97,7 @@ theorem exists_rescaled_pointed_limit_of_sectional_buffer
     (fun i => riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i)
       (hρ i)) p
     (fun i => (L i ^ 2)⁻¹) L hκ hκzero hL
-    (fun i => sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i)
+    (fun i => Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i)
       (hsec i))
 
 end Sequence

@@ -99,7 +99,6 @@ end
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.ODE
 
 open Set Filter
 open scoped Topology

@@ -14,14 +14,14 @@ open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem eventCount_le_of_isPrefixOf {H J : ObservedHistory.{u}}
+theorem eventCount_le_of_isPrefixOf {H J : EventData.ObservedHistory.{u}}
     (hp : H.IsPrefixOf J) : H.eventCount ≤ J.eventCount := by
   rw [← hp.presentation.count_eq]
   exact Nat.le_of_lt_succ (J.activeStage _).isLt
 
 theorem nominal_bound_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
     (f : Nonempty E.transition.trace.tubes.Index → ℝ)
     (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
@@ -40,7 +40,7 @@ theorem nominal_bound_of_samePresentation
   exact hbound
 
 theorem nominalRadius_le_of_prefix
-    {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
+    {H J : EventData.ObservedHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
     (records : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i pJ)
     (hp : H.IsPrefixOf J) (hn : H.eventCount ≤ J.eventCount)
@@ -71,7 +71,7 @@ theorem nominalRadius_le_of_prefix
     (hbound j (by rw [← hE.eventTime_eq]; exact hafter))
 
 theorem nominalRadius_le_of_prefixChain
-    {Hs : ℕ → ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
+    {Hs : ℕ → EventData.ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     {a : ℕ → ℝ} (ha : Antitone a)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))

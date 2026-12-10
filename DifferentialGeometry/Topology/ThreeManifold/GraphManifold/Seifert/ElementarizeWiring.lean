@@ -55,12 +55,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (L : ℝ) [Fact (0 < L)]
 
@@ -217,7 +217,7 @@ theorem collarPieceMap_eq_comp (K : Torus × Set.Icc (0 : ℝ) L → X) :
 
 theorem contMDiff_collarPieceMap {K : Torus × Set.Icc (0 : ℝ) L → X}
     (hK : ContMDiff (torusModel.prod (𝓡∂ 1)) I ∞ K) :
-    ContMDiff ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod (𝓡 1)) I ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod (𝓡 1)) I ∞
       (collarPieceMap L K) :=
   hK.comp (annulusProduct L).contMDiff
 
@@ -226,7 +226,7 @@ theorem bijective_mfderiv_collarPieceMap
     (hK : ContMDiff (torusModel.prod (𝓡∂ 1)) I ∞ K)
     (hKb : ∀ q, Function.Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) I K q))
     (q : (planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) :
-    Function.Bijective (mfderiv ((SurfaceModel.model
+    Function.Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model
       (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod (𝓡 1)) I (collarPieceMap L K) q) :=
   DifferentialGeometry.Topology.Manifold.bijective_mfderiv_comp_diffeomorph_symm (annulusProduct L) hK q (hKb _)
 
@@ -267,4 +267,4 @@ theorem collarPieceMap_collar_one (K : Torus × Set.Icc (0 : ℝ) L → X) (t v 
   congr
   exact Subtype.ext h2'
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

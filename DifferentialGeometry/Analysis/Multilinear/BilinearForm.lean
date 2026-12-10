@@ -9,9 +9,9 @@ section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Multilinear
+namespace DifferentialGeometry.Analysis.Multilinear
+
+
 
 theorem abs_bilinForm_le_of_unit_self_le
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -93,13 +93,13 @@ theorem abs_bilinForm_le_of_unit_self_le
   calc r * s * |A u z| ≤ r * s * δ := mul_le_mul_of_nonneg_left (hpair u z hu hz) (mul_nonneg hr hs)
     _ = δ * ‖v‖ * ‖w‖ := by simp [r, s]; ring
 
-end Multilinear
-end Tensor
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Multilinear
+
+end DifferentialGeometry.Analysis.Multilinear
+
+namespace DifferentialGeometry.Analysis.Multilinear
+
+
 
 private lemma bilin_apply_sum_smul
     {ι V : Type*} [Fintype ι] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -170,6 +170,6 @@ theorem abs_bilinForm_le_sum_sq_mul_norm
   have habsle : |B v w| ≤ |Real.sqrt S * ‖v‖ * ‖w‖| := (sq_le_sq.mp hmain_sq)
   rwa [abs_of_nonneg htarget_nonneg] at habsle
 
-end Multilinear
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Multilinear

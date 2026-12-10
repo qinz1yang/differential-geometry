@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open _root_.Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -18,8 +18,8 @@ open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 

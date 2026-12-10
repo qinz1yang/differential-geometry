@@ -7,7 +7,8 @@ public section
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -65,4 +66,4 @@ theorem activeStage_eq_castSucc (e : Fin H.eventCount)
   have := H.time_strictMono.monotone hs
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

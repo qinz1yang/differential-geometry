@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -100,4 +100,4 @@ theorem nonneg_h01_of_smooth_stab (hΩ : IsOpen Ω) {W : E → ℝ} (hWm : Measu
       exact (hderiv.continuous.memLp_of_hasCompactSupport ((hφc n).fderiv_apply (𝕜 := ℝ) _)).restrict Ω
     ).integrable_sq)] at h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

@@ -9,7 +9,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Compactness
 
 theorem isCompact_slab_preimage_of_subset_compact {X : Type*} [TopologicalSpace X] [T2Space X]
     {O : TopologicalSpace.Opens X} {C : Set X} (hC : IsCompact C) (hCO : C ⊆ O)
@@ -39,4 +39,4 @@ theorem isCompact_slab_preimage_of_subset_compact {X : Type*} [TopologicalSpace 
     have : H y ≤ e := hyH
     linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Compactness

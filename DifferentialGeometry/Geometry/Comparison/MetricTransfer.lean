@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_image_iff_of_dist_eq
     {X Y : Type*} [MetricSpace X] [MetricSpace Y] {κ : ℝ}
@@ -72,4 +72,4 @@ theorem germComparisonAngle_comp_of_dist_eq_on
   have heS : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Ioc (0 : ℝ) S := Ioc_mem_nhdsGT hS
   filter_upwards [heR.prod_inl _, heS.prod_inr _] with z hs ht using hdist z.1 hs z.2 ht
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

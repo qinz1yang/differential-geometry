@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 open DifferentialGeometry
 
@@ -25,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-namespace PointedRiemannianConvergenceMaps
+
 
 theorem eventually_ball_subset_of_limit_ball_subset
     {X : PointedRiemannianSeq.{u, uE, uH} I}
@@ -58,6 +58,6 @@ theorem eventually_ball_subset_of_limit_ball_subset
   rw [hx0] at hn
   exact hU n (key (X.obj (f n)).metric (X.obj (f n)).basepoint (F.map n z) w hn hw)
 
-end PointedRiemannianConvergenceMaps
 
-end DifferentialGeometry.CheegerGromovCompactness
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

@@ -13,7 +13,7 @@ noncomputable section
 section MoveCuspCollarBalls
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,8 +35,8 @@ theorem div_sqrt_one_sub_le_of_le_hundredth (hδ : δ ≤ 1 / 100) {r : ℝ} (hr
   rw [div_eq_mul_inv, mul_comm]
   exact mul_le_mul_of_nonneg_right (inv_sqrt_one_sub_le_of_le_hundredth hδ) hr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.riemannianBallOf_subset_image_height_window (e : CuspEmbedding W g K δ X)
     (hδ : δ < 1) {p : CuspHalfSpace} {r : ℝ}
     (hp : p.2.val 0 + r / Real.sqrt (1 - δ) < cuspDepth) :
@@ -100,8 +100,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.exists_slab_lift_of_pathELength_lt {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {γ : ℝ → W.Carrier}
@@ -173,8 +173,8 @@ theorem CuspEmbedding.exists_slab_lift_of_pathELength_lt {W : CompactCarrier.{u}
   rw [hcq]
   exact abs_lt.mpr ⟨by linarith [hqV.1], by linarith [hqV.2]⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.frozen_le_riemannianEDistOf {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} {z₀ a : ℝ} (hup : z₀ + a < cuspDepth)
@@ -214,7 +214,7 @@ end MoveCuspCollarLowerDistance
 section MoveCuspTorusDiameter
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -253,8 +253,8 @@ theorem CuspEmbedding.torus_inner_le_four_mul_pullback (e : CuspEmbedding W g K 
   have hH0 : 0 ≤ e.cusp.metric.inner p v v := metric_inner_self_nonneg _ _ _
   nlinarith [Real.exp_pos (p.2.val 0)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.torus_riemannianEDistOf_le_of_lt (e : CuspEmbedding W g K δ X)
     (hδ : δ ≤ 1 / 100) {x y : Topology.Torus} {r : ℝ} (hr : r ≤ 1 / 2)
     (hxy : riemannianEDistOf g (e.toFun (x, halfZero)) (e.toFun (y, halfZero)) <
@@ -378,7 +378,7 @@ theorem NearlyCuspidalBoundary.torus_riemannianEDistOf_le_two_mul
 
 theorem NearlyCuspidalBoundary.torus_area_le_four_pi_mul_sq (B : NearlyCuspidalBoundary W g K δ)
     (hδ : δ ≤ 1 / 100) (i : Fin B.count) :
-    (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+    (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
       (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 :=
   torus_area_le_four_pi_mul_sq_of_dist_le_two_mul (B.collar i).cusp
     (B.torus_riemannianEDistOf_le_two_mul hδ i)

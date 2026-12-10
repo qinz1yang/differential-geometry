@@ -9,7 +9,7 @@ open DifferentialGeometry.Analysis.Complex
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
+open Set Metric Schoenflies
 namespace DifferentialGeometry.Topology.PlanarJordan
 
 theorem exists_lift_of_bijective (u₀ : C(loopCircle, Circle)) (hb : Function.Bijective u₀) :

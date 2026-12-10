@@ -58,15 +58,15 @@ theorem gram_pos_of_sub_smul_ne_zero {E H : Type*} [NormedAddCommGroup E]
 
 section MetricNorm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem abs_inner_sub_inner_le_of_inner_ge {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {y : M} {U W : TangentSpace I y} {c : ℝ}
     (hU : g.inner y U U = 1) (hW : g.inner y W W = 1) (hc : 1 - c ≤ g.inner y U W)
     (X : TangentSpace I y) :

@@ -86,16 +86,15 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem map_energy_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
@@ -115,4 +114,4 @@ theorem map_energy_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
   rw [c.map_curvatureSq_eq A g lambda hlambda hc hi x t ht,
     c.map_speed_eq A g lambda hlambda hc x t ht]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

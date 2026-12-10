@@ -35,7 +35,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -53,41 +52,41 @@ end CurveMap
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M] [nonemptyM : Nonempty M]
   [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def curveShorteningTerminalClosure (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
-  ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : CurveMap M) (K : ℝ), 0 ≤ K →
-    CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T) →
+  ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (K : ℝ), 0 ≤ K →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T) →
     (∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) →
-    ∃ closed : CurveMap M,
-      CurveMap.IsSolutionOn (I := I) closed B.family.metric (Icc a T) ∧
+    ∃ closed : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M,
+      DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn (I := I) closed B.family.metric (Icc a T) ∧
       ∀ z t, t ∈ Ico a T → closed z t = c z t
 
 omit compactM nonemptyM hBoundary in
 def curveShorteningContinuation (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
-  ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : CurveMap M)
-    (hc : CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T)) (K : ℝ), 0 ≤ K →
+  ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
+    (hc : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T)) (K : ℝ), 0 ≤ K →
     (∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) →
-    ∃ cT : SmoothImmersion (I := I) (M := M),
-      (∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
-        letI := smoothImmersionTopology e
+    ∃ cT : DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (I := I) (M := M),
+      (∀ (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
+        letI := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothImmersionTopology e
         Tendsto
           (fun t : {t : ℝ // t ∈ Ico a T} =>
-            SmoothImmersion.slice c hc.smooth hc.immersed t.1 t.2)
+            DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.slice c hc.smooth hc.immersed t.1 t.2)
           (Filter.comap Subtype.val (𝓝[<] T)) (𝓝 cT)) ∧
-      (∃ closed : CurveMap M, closed.IsSolutionOn B.family.metric (Icc a T) ∧
+      (∃ closed : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, closed.IsSolutionOn B.family.metric (Icc a T) ∧
         (∀ z t, t ∈ Ico a T → closed z t = c z t) ∧ (∀ z, closed z T = cT.map z)) ∧
-      (T < b → ∃ τ > 0, T + τ ≤ b ∧ ∃ extended : CurveMap M,
+      (T < b → ∃ τ > 0, T + τ ≤ b ∧ ∃ extended : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M,
         extended.IsSolutionOn B.family.metric (Icc a (T + τ)) ∧
         (∀ z t, t ∈ Ico a T → extended z t = c z t))
 
 omit compactM nonemptyM hBoundary in
 def curveShorteningExtension (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
-  ∀ (T : ℝ), a < T → T < b → ∀ (c : CurveMap M) (K : ℝ), 0 ≤ K →
-    CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T) →
+  ∀ (T : ℝ), a < T → T < b → ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (K : ℝ), 0 ≤ K →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn (I := I) c B.family.metric (Ico a T) →
     (∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) →
-    ∃ τ > 0, T + τ ≤ b ∧ ∃ extended : CurveMap M,
-      CurveMap.IsSolutionOn (I := I) extended B.family.metric (Icc a (T + τ)) ∧
+    ∃ τ > 0, T + τ ≤ b ∧ ∃ extended : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M,
+      DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn (I := I) extended B.family.metric (Icc a (T + τ)) ∧
       ∀ z t, t ∈ Ico a T → extended z t = c z t
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

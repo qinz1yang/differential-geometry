@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
 public section
 
 noncomputable section
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -16,8 +15,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem parametricJacobian_eq_riemannianAreaDensity (g : SmoothRiemannianMetric I Q)
     (U : ℂ → Q) (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
@@ -57,8 +56,8 @@ theorem diskArea_eq_riemannianDiskArea (g : SmoothRiemannianMetric I Q) (u : Dis
   simp only [diskExtension, dite_eq_left hw, Geometry.diskExtension, Function.comp_apply]
   rw [Geometry.diskRetraction_coe ⟨w, hw⟩]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem parametricJacobian_eq_zero_of_subsingleton_model (I : ModelWithCorners ℝ E H)
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [Subsingleton E]
@@ -78,13 +77,13 @@ theorem eventuallyEq_const_of_subsingleton_model (I : ModelWithCorners ℝ E H)
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [Subsingleton E]
     {X : Type*} [TopologicalSpace X] {u : X → Q} {x : X} (hu : ContinuousAt u x) :
     u =ᶠ[𝓝 x] (fun _ => u x) := by
-  let _ : Subsingleton H := Metric.CurveVariation.subsingleton_of_subsingleton_model I ‹Subsingleton E›
+  let _ : Subsingleton H := DifferentialGeometry.Geometry.Metric.subsingleton_of_subsingleton_model I ‹Subsingleton E›
   filter_upwards [hu ((chartAt H (u x)).open_source.mem_nhds (mem_chart_source H (u x)))]
     with y hy
   exact (chartAt H (u x)).injOn hy (mem_chart_source H (u x)) (Subsingleton.elim _ _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem parametricJacobian_eq_zero_of_eventuallyEq_const (I : ModelWithCorners ℝ E H)
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]

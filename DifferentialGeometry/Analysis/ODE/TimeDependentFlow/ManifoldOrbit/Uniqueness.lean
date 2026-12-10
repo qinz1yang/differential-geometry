@@ -158,12 +158,10 @@ end
 section
 
 
-open DifferentialGeometry.Geometry.Curvature
 
 open Set Function Filter Metric Bundle
 open scoped Topology NNReal ContDiff Manifold
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -462,12 +460,10 @@ end DifferentialGeometry.Analysis.ODE
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
 
 open Set Function Filter Metric Bundle
 open scoped Topology NNReal ContDiff Manifold
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -21,8 +21,8 @@ theorem riemannianLoopDistance_self (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
     riemannianLoopDistance g γ γ = 0 := by
   simp [riemannianLoopDistance, riemannianEDistOf_self]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuous_riemannianLoopDistance {X : Type*} [TopologicalSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ Δ : X → freeLoop M}
     (hΓ : Continuous Γ) (hΔ : Continuous Δ) :
@@ -31,7 +31,7 @@ theorem continuous_riemannianLoopDistance {X : Type*} [TopologicalSpace X]
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Analysis.edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   have hd (γ₀ γ₁ : freeLoop M) : (riemannianLoopDistance g γ₀ γ₁ : ℝ) = dist γ₀ γ₁ := by
     rw [riemannianLoopDistance_eq_iSup]
     change (⨆ θ, (edist (γ₀ θ) (γ₁ θ)).toReal) = dist γ₀ γ₁
@@ -39,8 +39,8 @@ theorem continuous_riemannianLoopDistance {X : Type*} [TopologicalSpace X]
       (ContinuousMap.dist_eq_iSup (f := γ₀) (g := γ₁)).symm
   exact (hΓ.dist hΔ).congr (fun x => (hd (Γ x) (Δ x)).symm)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [PreconnectedSpace M] in
 theorem eventually_forall_riemannianEDist_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ : freeLoop M) {ε : ℝ≥0∞} (hε : 0 < ε) :

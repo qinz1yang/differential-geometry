@@ -2,15 +2,16 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCoveringDerivative
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -167,13 +168,13 @@ end ProductCurve
 omit [CompleteSpace E] in
 theorem product_solution_lift_of_smoothBase_of_localLift (A : QuotientProductAtlas I M)
     [T2Space M] [I.Boundaryless] (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
-    (hlambda : 0 < lambda) (c : CurveMap (M × Surgery.Topology.Circle)) {s u : ℝ} (hsu : s < u)
+    (hlambda : 0 < lambda) (c : CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) {s u : ℝ} (hsu : s < u)
     {J : Set ℝ} (hJ : J = Ico s u ∨ J = Icc s u)
     (hbase : CurveMap.SmoothOn (I := I) (fun z t => (c z t).1) J)
     (hcircle : ∀ x t, ∃ localLift : ℝ × ℝ → ℝ,
       ContDiffWithinAt ℝ ∞ localLift (univ ×ˢ univ) (x, t) ∧
       ∀ᶠ p in 𝓝[univ ×ˢ univ] (x, t),
-        (localLift p : Surgery.Topology.Circle) = (c (p.1 : Surgery.Topology.Circle) p.2).2)
+        (localLift p : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (c (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2).2)
     (hc : letI := A.charts
       letI := A.smoothManifold
       c.IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
@@ -182,17 +183,17 @@ theorem product_solution_lift_of_smoothBase_of_localLift (A : QuotientProductAtl
       ∀ z t, t ∈ J → ĉ.map z t = c z t := by
   let := A.charts
   let := A.smoothManifold
-  set f : ℝ × ℝ → Surgery.Topology.Circle :=
-    fun p => (c (p.1 : Surgery.Topology.Circle) p.2).2 with hf
+  set f : ℝ × ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle :=
+    fun p => (c (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2).2 with hf
   have hper : ∀ p : ℝ × ℝ, f (p.1 + 1, p.2) = f p := by
     intro p
-    have h1 : ((p.1 + 1 : ℝ) : Surgery.Topology.Circle) = (p.1 : Surgery.Topology.Circle) := by
+    have h1 : ((p.1 + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       rw [AddCircle.coe_add, AddCircle.coe_period, add_zero]
     simp only [f]
     rw [h1]
   have hloc : ∀ q ∈ (univ : Set ℝ) ×ˢ (univ : Set ℝ), ∃ φ : ℝ × ℝ → ℝ,
       ContDiffWithinAt ℝ ∞ φ ((univ : Set ℝ) ×ˢ univ) q ∧
-      (fun p => (φ p : Surgery.Topology.Circle)) =ᶠ[𝓝[(univ : Set ℝ) ×ˢ univ] q] f :=
+      (fun p => (φ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝[(univ : Set ℝ) ×ˢ univ] q] f :=
     fun q _ => hcircle q.1 q.2
   obtain ⟨y, d, hy_smooth, hy_lift, hy_inc⟩ :=
     DifferentialGeometry.Topology.exists_contDiffOn_addCircle_lift_of_periodic
@@ -205,7 +206,7 @@ theorem product_solution_lift_of_smoothBase_of_localLift (A : QuotientProductAtl
   have hĉsm : ĉ.SmoothOn (I := I) J := by
     refine ⟨?_, ?_⟩
     · change ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => (c (p.1 : Surgery.Topology.Circle) p.2).1) (univ ×ˢ J)
+        (fun p : ℝ × ℝ => (c (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2).1) (univ ×ˢ J)
       exact hbase
     · change ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => yfun p.1 p.2) (univ ×ˢ J)
       exact hy_smooth.mono fun p _ => ⟨mem_univ p.1, mem_univ p.2⟩
@@ -259,4 +260,4 @@ theorem not_isSolutionOn_of_eq_const {c : CurveMap M} {p : M} (h : ∀ x t, c.li
 
 end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

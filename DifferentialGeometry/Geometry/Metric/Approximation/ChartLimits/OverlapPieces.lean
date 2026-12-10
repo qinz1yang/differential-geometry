@@ -13,9 +13,9 @@ noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem openPartialHomeomorph_limit_laws_of_radial_chart
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
@@ -264,7 +264,7 @@ theorem exists_coefficient_and_transition_limits_of_countable_pieces
         pullbackMetricCoefficients (g i) (Φ a i) u w v :=
     Eventually.of_forall fun i u _ v w => hsymm_all a i u v w
   obtain ⟨σ, b, hσ, hb, ht⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_normalized_atlas_finite_subsequence
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.exists_normalized_atlas_finite_subsequence
       K hK src tgt hV hW hWV (fun a i => pullbackMetricCoefficients (g i) (Φ a i))
       (fun j i u => (Φ (tgt j) i).symm (Φ (src j) i u))
       (fun j => ((ψ (src j)).trans (ψ (tgt j)).symm : E → E)) A
@@ -298,7 +298,7 @@ private theorem bilinearComp_identity_of_eventual_pullback
         (ContinuousLinearMap.bilinearComp_apply (C (k + N) (Θ (k + N) z))
           (fderiv ℝ (Θ (k + N)) z) (fderiv ℝ (Θ (k + N)) z) v w)
   have hident :=
-    DifferentialGeometry.CheegerGromovCompactness.bilinear_pullback_identity_of_mapCP_convergence
+    DifferentialGeometry.Analysis.Calculus.MapConvergence.bilinear_pullback_identity_of_mapCP_convergence
       (U := U) (V := V) (B := fun k => B (k + N)) (Binf := b)
       (C := fun k => C (k + N)) (Cinf := c) (Φ := fun k => Θ (k + N)) (Φinf := T) hU hV
       (fun D hD hDU => (hB D hD hDU).comp_subseq hshift)
@@ -359,4 +359,4 @@ theorem mapCPConvergenceOn_of_isOpen_sUnion_eq
     exact hQO
   exact mapCPConvergenceOn_of_isCompact_subset_sUnion hSo hloc hQ hQS
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

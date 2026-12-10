@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -23,11 +23,11 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
       (∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) →
       Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
         C.union.Piece))
-    (hS5 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hS5 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → ∀ c : Fin D.sphereSeamCount,
       ∃ (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -36,7 +36,7 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
           D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧
           (D.RimProduct → D'.RimProduct))
-    (hN2 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hN2 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → D.sphereSeamCount = 0 →
       ∀ {k : Fin D.vertexCount}, k ∈ D.badVertexSet →
@@ -47,14 +47,14 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
         {hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}},
       D.vertex k = .zero P (.puncturedRP3 c f hf hr) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
             (X.componentTori DQ i),
           D'.sphereSeamCount = 0 ∧ D'.badVertexCount < D.badVertexCount ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D'.RimProduct))
-    (hN3 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hN3 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → D.sphereSeamCount = 0 →
       ∀ {k : Fin D.vertexCount}, k ∈ D.badVertexSet →
@@ -62,7 +62,7 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
         {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece},
       D.vertex k = .slim P (.sphereInterval e) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -70,22 +70,22 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
           D'.sphereSeamCount = 0 ∧ D'.badVertexCount < D.badVertexCount ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D'.RimProduct))
     (hA4 : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-      {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (X : SphereCutCapped W S E) (DQ : X.Q.Components), DQ.count = 2 →
-      (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
+      (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
     (hA3 : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-      {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (X : SphereCutCapped W S E) (DQ : X.Q.Components), DQ.count = 1 →
-      (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
-    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : BoundaryTori W n}
+      (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
+    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hprod : D.RimProduct) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   suffices h : ∀ (m : ℕ) (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ}
-      {E : BoundaryTori W n} (D : DecompositionCertificate W E), D.sphereMeasure = m →
-      (∀ k C, D.vertex k ≠ .closedZero C) → D.RimProduct → Nonempty (RawGraphPresentation W) from
+      {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E), D.sphereMeasure = m →
+      (∀ k C, D.vertex k ≠ .closedZero C) → D.RimProduct → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) from
     h _ W D rfl hnz hprod
   intro m
   induction m using Nat.strong_induction_on with
@@ -114,11 +114,11 @@ theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_o
       (∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) →
       Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
         C.union.Piece))
-    (hS5 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hS5 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → ∀ c : Fin D.sphereSeamCount,
       ∃ (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -127,7 +127,7 @@ theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_o
           D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧
           (D.RimProduct → D'.RimProduct))
-    (hN2 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hN2 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → D.sphereSeamCount = 0 →
       ∀ {k : Fin D.vertexCount}, k ∈ D.badVertexSet →
@@ -138,14 +138,14 @@ theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_o
         {hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}},
       D.vertex k = .zero P (.puncturedRP3 c f hf hr) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
             (X.componentTori DQ i),
           D'.sphereSeamCount = 0 ∧ D'.badVertexCount < D.badVertexCount ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D'.RimProduct))
-    (hN3 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (hN3 : ∀ {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (D : DecompositionCertificate W E) [ConnectedSpace W.Carrier],
       (∀ k C, D.vertex k ≠ .closedZero C) → D.sphereSeamCount = 0 →
       ∀ {k : Fin D.vertexCount}, k ∈ D.badVertexSet →
@@ -153,7 +153,7 @@ theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_o
         {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece},
       D.vertex k = .slim P (.sphereInterval e) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -161,20 +161,20 @@ theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_o
           D'.sphereSeamCount = 0 ∧ D'.badVertexCount < D.badVertexCount ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D'.RimProduct))
     (hA4 : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-      {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (X : SphereCutCapped W S E) (DQ : X.Q.Components), DQ.count = 2 →
-      (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
+      (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
     (hA3 : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-      {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
       (X : SphereCutCapped W S E) (DQ : X.Q.Components), DQ.count = 1 →
-      (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
-    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : BoundaryTori W n}
+      (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
+    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) (hprod : D.RimProduct) :
-    Nonempty (RawGraphPresentation W) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-        DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) := by
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0) := by
   by_cases hz : ∃ k C, D.vertex k = .closedZero C
   · exact Or.inr (D.boundary_eq_empty_and_exists_nonneg_of_closedZero hz)
   · exact Or.inl (nonempty_rawGraphPresentation_of_rimProduct_of_steps hL1 hS5 hN2 hN3 hA4 hA3 W D

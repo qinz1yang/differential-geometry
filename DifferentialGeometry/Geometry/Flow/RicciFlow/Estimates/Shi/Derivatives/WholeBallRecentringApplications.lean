@@ -23,7 +23,7 @@ open scoped Manifold ContDiff ENNReal
 namespace FILL910
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem exists_shi_whole_ball_bound_of_order_le (N : ℕ) {τ C₀ : ℝ} (hτ : 0 < τ)
     (hC₀ : 0 < C₀) :
     ∃ B : ℝ, 0 ≤ B ∧
-      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ {t s : ℝ}, 0 < s →
       Icc (t - τ * s ^ 2) t ⊆ D.carrier → Ioo (t - τ * s ^ 2) t ⊆ D.regular →
       ∀ p : M, IsCompact (riemannianClosedBallOf (S.metric t) p (3 * s / 2)) →

@@ -16,8 +16,8 @@ namespace DifferentialGeometry.Klein
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem inner_kleinLin (k : ℤ) (v w : E3) :
     inner ℝ (Klein.kleinLin k v) (Klein.kleinLin k w) = inner ℝ v w := by
@@ -29,11 +29,11 @@ theorem inner_kleinLin (k : ℤ) (v w : E3) :
   linear_combination (w 1 * v 1) * h
 
 theorem pullback_euclideanMetric_smul_kleinGroup (P : Klein.KleinPeriods) (g : Klein.KleinGroup P) :
-    Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
       (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) g) = euclideanMetric (E := E3) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   have hd : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) g) x =
       Klein.kleinLin g.k := by
     rw [mfderiv_eq_fderiv]

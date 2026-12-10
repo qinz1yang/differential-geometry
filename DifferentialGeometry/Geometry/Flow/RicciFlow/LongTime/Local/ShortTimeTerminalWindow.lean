@@ -11,13 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,15 +31,15 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBwθ : ∀ n, θ ≤ Bw n)
-    (H : ℕ → RetainedCoreHistory.{u})
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
-      GeometricCutoffRecord (H n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (p n))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hscale : ∀ n i hi b z, ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
@@ -56,11 +57,11 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U n, ∀ B : BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+      ∀ z ∈ U n, ∀ B : Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
         (Fin.le_last first) z,
       ∀ v ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
@@ -77,8 +78,8 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
         Ctime * (G n).flow.scalar v x ^ 2)
     (hgrad : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, Perelman.PhiAlmostNonnegative
@@ -97,15 +98,15 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       ∀ (b : ℝ), 0 < b → b ≤ ρ n →
         B.toHistory.isParabolicallyRmControlledBall tm yy b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) yy b))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hT : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
-      (B : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
+      (B : Surgery.Topology.BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       B.point j.succ le_rfl hl = ((records n j hT).static b).window x ∧
         ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hT).static b).neck.scale)⁻¹)
@@ -185,7 +186,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
-    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
+    Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (a n) (hT0 n) (hpinch n) (hpinchG n) (U n) (hslabs n) (hder n) le_rfl (hradius n) (y n)
     (hnot n) (pc n)
@@ -233,7 +234,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       _ ≤ Bw n * max (q n) ((G n).flow.scalar (t n) (y n)) :=
           mul_le_mul_of_nonneg_left (hQy n) (hBwpos n).le
       _ = max (q n) ((G n).flow.scalar (t n) (y n)) * Bw n := mul_comm _ _
-  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
+  obtain ⟨B, hB⟩ := Surgery.Topology.RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq U a hat
     hslabs
     (fun n y' hy' t' ht' hat' hq' => hder n y' hy' t' ht' hat' hq')
@@ -337,26 +338,26 @@ theorem short_time_scalar_bound {θ : ℝ} (hθ : 0 < θ) : ShortTimeScalarBound
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
-    unfold coneAccuracy at hεle
+    unfold Surgery.Topology.coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
+  have hDn (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd < DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n := by
     linarith [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
-    exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-      (StandardCap.transitionEnd + 1 + n) (hDn n)
+    Surgery.Topology.exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (hDn n)
   by_contra hcon
   push Not at hcon
   choose H hend s G hG t ht hts y q ρ hq hqy hΛ hΛt p T₀ hT0 records hcan hRrad hord hζ U hUy
     hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
-    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
+    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
       (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) (by linarith [hn0 n])
       (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
-  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
+  have hradius (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     exact hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by
     exact (hζ n).trans (min_le_left _ _)
@@ -368,7 +369,7 @@ theorem short_time_scalar_bound {θ : ℝ} (hθ : 0 < θ) : ShortTimeScalarBound
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _)) (hord n)
       ((records n i hi).static b) (hcan n i hi b) w
   refine false_of_terminal_counterexamples_age_C11KS2 heps hκ hphi hA hθ rfl
-    (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun _ => θ)
+    (fun n => DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) ?_ (fun _ => θ)
     (fun _ => le_rfl) H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc
     hρ (fun n => by
@@ -376,4 +377,4 @@ theorem short_time_scalar_bound {θ : ℝ} (hθ : 0 < θ) : ShortTimeScalarBound
       exact absurd h3 (not_le.mpr (hnot n j hT hl B b x h1 h2))) z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

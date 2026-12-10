@@ -11,15 +11,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -43,24 +38,24 @@ theorem exists_lipschitz_principalCometricOperatorH2
           gU.inner y v w =
             g.inner y v w +
               ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖principalCometricOperatorH2 (I := I) (M := M) g gT -
             principalCometricOperatorH2 (I := I) (M := M) g gU‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
+          C * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
+            Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
   obtain ⟨ρLip, C, hρLip, hC, hLip⟩ :=
     lowRegularityPrincipalOperatorH2_lipschitz_bound (I := I) (M := M) hDim g
   obtain ⟨ρCore, _, hρCore, _, hCore⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
+    MetricPerturbation.exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
   let ρ : ℝ := min ρLip ρCore
   have hρ : 0 < ρ := lt_min hρLip hρCore
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T U gT gU hTtie hUtie hT hU
   let TH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
+    Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
   let UH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
+    Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
   have hTLip : ‖TH2‖ ≤ ρLip :=
     hT.trans (min_le_left ρLip ρCore)
   have hULip : ‖UH2‖ ≤ ρLip :=
@@ -70,10 +65,10 @@ theorem exists_lipschitz_principalCometricOperatorH2
   have hUCore : ‖UH2‖ ≤ ρCore :=
     hU.trans (min_le_right ρLip ρCore)
   have hTsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g TH2‖ < 1 :=
+      ‖MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g TH2‖ < 1 :=
     (hCore TH2 hTCore).1.trans_lt (by norm_num)
   have hUsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g UH2‖ < 1 :=
+      ‖MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g UH2‖ < 1 :=
     (hCore UH2 hUCore).1.trans_lt (by norm_num)
   have hTcore :=
     lowRegularityPrincipalOperatorH2_apply_smoothCore (I := I) (M := M)
@@ -84,6 +79,6 @@ theorem exists_lipschitz_principalCometricOperatorH2
   rw [← hTcore, ← hUcore]
   exact hLip TH2 UH2 hTLip hULip
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

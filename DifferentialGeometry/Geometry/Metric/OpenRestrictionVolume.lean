@@ -17,7 +17,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Manifold Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,10 +38,10 @@ private local instance openRestrictionVolumeSubtypeBorel (U : Opens M) :
 theorem riemannianVolumeMeasure_apply_eq_chart_of_subset_source
     (g : SmoothRiemannianMetric I M) (a : M)
     {A : Set M} (hA : A ⊆ (chartAt H a).source) :
-    riemannianVolumeMeasure (I := I) (M := M) g A = chartLocalMeasure (I := I) g a A := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A = chartLocalMeasure (I := I) g a A := by
   calc
-    riemannianVolumeMeasure (I := I) (M := M) g A =
-        (riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H a).source A :=
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A =
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H a).source A :=
       (Measure.restrict_eq_self _ hA).symm
     _ = (chartLocalMeasure (I := I) g a).restrict (chartAt H a).source A :=
       congrArg (fun mu : Measure M => mu A)
@@ -78,14 +78,14 @@ private theorem openRestrictionVolume_chart_density
     chartDensity (I := I) (g.restrictOpen U) a x =
       chartDensity (I := I) g (a : M) (x : M) := by
   have hGram :
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) (g.restrictOpen U) a x =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) g (a : M) (x : M) := by
     let _ : Nonempty U := ⟨a⟩
     rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hx
     ext i j
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen g U a x
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_restrictOpen g U a x
       hx i j
   unfold chartDensity
   rw [hGram]
@@ -108,7 +108,7 @@ private theorem openRestrictionVolume_chart_apply
           A.indicator (1 : U → ℝ≥0∞) ((extChartAt I a).symm y)
         ∂modelHaar (E := E) := by
     rw [← lintegral_indicator_one hA]
-    exact chartLocalMeasure_lintegral (g.restrictOpen U) a (measurable_const.indicator hA)
+    exact Analysis.Integration.Measure.Riemannian.chartLocalMeasure_lintegral (g.restrictOpen U) a (measurable_const.indicator hA)
   have hright :
       chartLocalMeasure (I := I) g (a : M) ((Subtype.val : U → M) '' A) =
       ∫⁻ y in (extChartAt I (a : M)).target,
@@ -118,13 +118,13 @@ private theorem openRestrictionVolume_chart_apply
             ((extChartAt I (a : M)).symm y)
         ∂modelHaar (E := E) := by
     rw [← lintegral_indicator_one himage]
-    exact chartLocalMeasure_lintegral g (a : M) (measurable_const.indicator himage)
+    exact Analysis.Integration.Measure.Riemannian.chartLocalMeasure_lintegral g (a : M) (measurable_const.indicator himage)
   rw [hleft, hright]
   have hTU : MeasurableSet (extChartAt I a).target :=
-    measurableSet_extChartAt_target a
+    Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target a
   have hTM : MeasurableSet (extChartAt I (a : M)).target :=
-    measurableSet_extChartAt_target (a : M)
-  have hsub := Convergence.extChartAt_opens_target_subset (I := I) U a
+    Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target (a : M)
+  have hsub := Coordinates.extChartAt_opens_target_subset (I := I) U a
   have hextend (f : E → ℝ≥0∞) :
       ∫⁻ y in (extChartAt I a).target, f y ∂modelHaar (E := E) =
         ∫⁻ y in (extChartAt I (a : M)).target,
@@ -167,8 +167,8 @@ private theorem openRestrictionVolume_chart_apply
 
 theorem riemannianVolumeMeasure_restrictOpen_eq_comap
     (g : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U] :
-    riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) =
-      Measure.comap (Subtype.val : U → M) (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) =
+      Measure.comap (Subtype.val : U → M) (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hval : MeasurableEmbedding (Subtype.val : U → M) :=
     U.isOpenEmbedding'.measurableEmbedding
   obtain ⟨S, hScount, hScover⟩ :=
@@ -188,29 +188,29 @@ theorem riemannianVolumeMeasure_restrictOpen_eq_comap
     rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hx
     exact hx.2
   calc
-    riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) (A ∩ (chartAt H a).source) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) (A ∩ (chartAt H a).source) =
         chartLocalMeasure (I := I) (g.restrictOpen U) a (A ∩ (chartAt H a).source) :=
       riemannianVolumeMeasure_apply_eq_chart_of_subset_source (g.restrictOpen U) a hsource
     _ = chartLocalMeasure (I := I) g (a : M)
         ((Subtype.val : U → M) '' (A ∩ (chartAt H a).source)) :=
       openRestrictionVolume_chart_apply g U a hB hsource
-    _ = riemannianVolumeMeasure (I := I) (M := M) g
+    _ = Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((Subtype.val : U → M) '' (A ∩ (chartAt H a).source)) :=
       (riemannianVolumeMeasure_apply_eq_chart_of_subset_source g (a : M) hsourceM).symm
 
 theorem riemannianVolumeMeasure_restrictOpen_apply
     (g : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U]
     (A : Set U) :
-    riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) A =
-      riemannianVolumeMeasure (I := I) (M := M) g ((Subtype.val : U → M) '' A) := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) A =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g ((Subtype.val : U → M) '' A) := by
   rw [riemannianVolumeMeasure_restrictOpen_eq_comap]
   exact U.isOpenEmbedding'.measurableEmbedding.comap_apply _ A
 
 theorem map_riemannianVolumeMeasure_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U] :
     Measure.map (Subtype.val : U → M)
-        (riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U)) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict (U : Set M) := by
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U)) =
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict (U : Set M) := by
   rw [riemannianVolumeMeasure_restrictOpen_eq_comap,
     U.isOpenEmbedding'.measurableEmbedding.map_comap, Subtype.range_coe]
 

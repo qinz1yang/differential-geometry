@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 

@@ -11,9 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open MeasureTheory Filter Topology Set DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature

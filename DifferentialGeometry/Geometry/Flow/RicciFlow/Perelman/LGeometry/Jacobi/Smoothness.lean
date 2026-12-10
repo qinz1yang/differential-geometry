@@ -13,7 +13,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -24,14 +23,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedJacobi_smooth
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (V : TangentSpace I x) :
     ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I.tangent ∞

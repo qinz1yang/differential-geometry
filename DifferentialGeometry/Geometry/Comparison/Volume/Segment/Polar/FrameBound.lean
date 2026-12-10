@@ -12,12 +12,12 @@ noncomputable section
 open Bundle Filter Function Manifold Matrix Set
 open scoped ContDiff Manifold Matrix RealInnerProductSpace Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Exponential.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -28,8 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -48,11 +48,11 @@ private theorem curveDensity_basis_eq_orthogonalComplement
     (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0)
     (hperp : ∀ i, g.inner p u (v i) = 0) :
     curveDensity (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
         (fun i t => intrinsicJacobi (I := I) g hEnorm p u
           (B i) t) 1 =
       curveDensity (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
         (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) 1 := by
   classical
   let d : Nat := Module.finrank Real E - 1
@@ -138,12 +138,12 @@ private theorem curveDensity_basis_eq_orthogonalComplement
   have hcoord (i : Option (Fin d)) :
       Bs i = ∑ k, Cb k i • Ba k := by
     simpa only [Cb, Module.Basis.toMatrix_apply] using (Ba.sum_repr (Bs i)).symm
-  have hCb := curveDensity_recomb (I := I) g (fun _ : Real => p)
+  have hCb := Variation.Jacobi.curveDensity_recomb (I := I) g (fun _ : Real => p)
     (fun i (_ : Real) => Ba i) (fun i (_ : Real) => Bs i) 0 Cb hcoord
   have hdet_basis : |Cb.det| = 1 := by
     rw [dens_one Ba hBaON, dens_one Bs hBsON, mul_one] at hCb
     exact hCb.symm
-  let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
+  let γ : Real → M := Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u
   let Vt : Fin d → ∀ t, TangentSpace I (γ t) :=
     fun i => intrinsicJacobi (I := I) g hEnorm p u
       (v ⟨i, by simpa only [d] using i.2⟩)
@@ -156,7 +156,7 @@ private theorem curveDensity_basis_eq_orthogonalComplement
         ell⁻¹ • intrinsicJacobi (I := I) g hEnorm p u u 1 := by
     let L :=
       mfderiv 𝓘(Real, E) I
-        (fun b : E => expMapIntrinsic (I := I) g hEnorm p
+        (fun b : E => Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from b))
         (show E from u)
     have hcol (w : TangentSpace I p) :
@@ -190,7 +190,7 @@ private theorem curveDensity_basis_eq_orthogonalComplement
     simp [C]
   have hCabs : |C.det| = ell⁻¹ := by
     rw [hCdet, abs_of_pos (inv_pos.2 hell)]
-  have hscale := curveDensity_recomb (I := I) g γ
+  have hscale := Variation.Jacobi.curveDensity_recomb (I := I) g γ
     (velocityJacobianFrame (I := I) g hEnorm p u
       (fun j => v ⟨j, by simpa only [d] using j.2⟩))
     Va 1 C hrec
@@ -206,7 +206,7 @@ private theorem curveDensity_basis_eq_orthogonalComplement
   rw [show |Ba.det Bs| = 1 by
     rw [Ba.det_apply]
     exact hdet_basis, one_mul] at hbasis
-  have hreindex := curveDensity_reindex (I := I) g γ
+  have hreindex := Variation.Jacobi.curveDensity_reindex (I := I) g γ
     (fun i t => intrinsicJacobi (I := I) g hEnorm p u
       (B i) t) 1 e
   calc
@@ -238,10 +238,10 @@ theorem expDens_scale
     {t : Real} (ht : 0 < t) :
     t ^ (Module.finrank Real E - 1) *
         curveDensity (I := I) g
-          (intrinsicGeodesic (I := I) g hEnorm p (t • u))
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (t • u))
           (fun i s => intrinsicJacobi (I := I) g hEnorm p (t • u) (B i) s) 1 =
       curveDensity (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
         (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t := by
   have hinner :
       g.inner p (t • u) (t • u) = t ^ 2 * g.inner p u u := by
@@ -272,15 +272,15 @@ theorem expDens_le_hyperbolic
     (q : Real)
     (hq : 0 ≤ q) (hu : u ≠ 0)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) 1,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
     curveDensity (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
         (fun i t => intrinsicJacobi (I := I) g hEnorm p u
           (B i) t) 1 ≤
-      hyperbolicDensity (q * Real.sqrt (g.inner p u u))
+      HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u))
         (Module.finrank Real E - 1) 1 := by
   have hu_pos : 0 < g.inner p u u := g.pos p u hu
   by_cases hd : 0 < Module.finrank Real E - 1
@@ -300,12 +300,12 @@ theorem expDens_le_hyperbolic
     rw [curveDensity_basis_eq_orthogonalComplement (I := I) g hEnorm p u hu_pos B hB v hON hperp]
     have hgram :
         curveGram (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm p u)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
             (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) 1 = 1 := by
       ext i
       exact isEmptyElim (hd0 ▸ i)
     rw [curveDensity, hgram, Matrix.det_one, Real.sqrt_one]
-    simp only [hd0, hyperbolicDensity, pow_zero, le_refl]
+    simp only [hd0, HyperbolicModel.hyperbolicDensity, pow_zero, le_refl]
 
 open DifferentialGeometry.Geometry.Curvature in
 omit [T2Space (TangentBundle I M)] in
@@ -319,26 +319,26 @@ theorem expDens_le_hyperbolic_on
     (q : Real)
     (hq : 0 ≤ q) (hu : u ≠ 0)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) 1,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : ∀ t ∈ Set.Ioo (0 : Real) 1,
       -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
-          g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (curveVelocity (I := I)
-              (intrinsicGeodesic (I := I) g hEnorm p u) t)
-            (curveVelocity (I := I)
-              (intrinsicGeodesic (I := I) g hEnorm p u) t) ≤
+          g.inner (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u t)
+            (Connection.ParallelTransport.curveVelocity (I := I)
+              (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t)
+            (Connection.ParallelTransport.curveVelocity (I := I)
+              (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t) ≤
         ricciTensor (I := I) g
-          (intrinsicGeodesic (I := I) g hEnorm p u t)
-          (curveVelocity (I := I)
-            (intrinsicGeodesic (I := I) g hEnorm p u) t)
-          (curveVelocity (I := I)
-            (intrinsicGeodesic (I := I) g hEnorm p u) t)) :
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u t)
+          (Connection.ParallelTransport.curveVelocity (I := I)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t)
+          (Connection.ParallelTransport.curveVelocity (I := I)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t)) :
     curveDensity (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
         (fun i t => intrinsicJacobi (I := I) g hEnorm p u
           (B i) t) 1 ≤
-      hyperbolicDensity (q * Real.sqrt (g.inner p u u))
+      HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u))
         (Module.finrank Real E - 1) 1 := by
   have hu_pos : 0 < g.inner p u u := g.pos p u hu
   by_cases hd : 0 < Module.finrank Real E - 1
@@ -358,11 +358,11 @@ theorem expDens_le_hyperbolic_on
     rw [curveDensity_basis_eq_orthogonalComplement (I := I) g hEnorm p u hu_pos B hB v hON hperp]
     have hgram :
         curveGram (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm p u)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
             (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) 1 = 1 := by
       ext i
       exact isEmptyElim (hd0 ▸ i)
     rw [curveDensity, hgram, Matrix.det_one, Real.sqrt_one]
-    simp only [hd0, hyperbolicDensity, pow_zero, le_refl]
+    simp only [hd0, HyperbolicModel.hyperbolicDensity, pow_zero, le_refl]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar

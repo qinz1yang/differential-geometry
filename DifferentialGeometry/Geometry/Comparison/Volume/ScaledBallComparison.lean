@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -34,15 +34,15 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompleteSpace M]
 
 theorem ballVolume_mul_scale_le_model_ratio
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (p : M) {q r s R : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hs : 0 < s) (hsR : s ≤ R)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I p y < ENNReal.ofReal (R * r)}
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / r) ^ 2)))) :
-    ballVolume g p (R * r) ≤
-      ENNReal.ofReal (modelVolume (-(q ^ 2)) (Module.finrank ℝ E) R /
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) s) * ballVolume g p (s * r) := by
+    AsymptoticVolumeRatio.ballVolume g p (R * r) ≤
+      ENNReal.ofReal (Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) R /
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) s) * AsymptoticVolumeRatio.ballVolume g p (s * r) := by
   let n := Module.finrank ℝ E
   have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n)
   have hR : 0 < R := hs.trans_le hsR
@@ -50,22 +50,22 @@ theorem ballVolume_mul_scale_le_model_ratio
   have hc := localBishopGromov_cross g hEnorm p (-((q / r) ^ 2)) R₀ hRic
     (mul_pos hs hr) (mul_le_mul_of_nonneg_right hsR hr.le)
     (by rw [bishopGromovRadius_of_nonpos (neg_nonpos.mpr (sq_nonneg _))])
-  have hpos : 0 < modelVolume (-((q / r) ^ 2)) n (s * r) :=
-    modelVolume_pos hn (mul_pos hs hr)
+  have hpos : 0 < Volume.Model.modelVolume (-((q / r) ^ 2)) n (s * r) :=
+    Volume.Model.modelVolume_pos hn (mul_pos hs hr)
       ⟨(mul_pos hs hr).le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
   have hd := (ENNReal.le_div_iff_mul_le
     (Or.inl (ENNReal.ofReal_pos.mpr hpos).ne') (Or.inl ENNReal.ofReal_ne_top)).mpr hc
   rw [ENNReal.mul_div_right_comm, ← ENNReal.ofReal_div_of_pos hpos] at hd
-  have heq : modelVolume (-((q / r) ^ 2)) n (R * r) /
-      modelVolume (-((q / r) ^ 2)) n (s * r) =
-      modelVolume (-(q ^ 2)) n R / modelVolume (-(q ^ 2)) n s := by
+  have heq : Volume.Model.modelVolume (-((q / r) ^ 2)) n (R * r) /
+      Volume.Model.modelVolume (-((q / r) ^ 2)) n (s * r) =
+      Volume.Model.modelVolume (-(q ^ 2)) n R / Volume.Model.modelVolume (-(q ^ 2)) n s := by
     rw [modelVolume_doubling_scale q r R n hq hr hn,
       modelVolume_doubling_scale q r s n hq hr hn]
     exact mul_div_mul_left _ _ (pow_ne_zero n hr.ne')
   rw [heq] at hd
   exact hd
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 section
 
 set_option autoImplicit false
@@ -75,7 +75,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,30 +83,30 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-open _root_.Metric DifferentialGeometry.Integral.Measure
+open _root_.Metric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem exists_finite_scale_cover_of_ricci_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {Δ C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (hΔ : 0 < Δ) (hC : 0 ≤ C) (hq : 0 ≤ q)
     (hselection : (Λ : ℝ) * Δ ≤ 1 / 100) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
-    (hRic : ∀ p ∈ S, ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ p ∈ S, BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball p ((3 * C + 2 * (Δ / 3)) * ρ p))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ p) ^ 2)))) :
     ∃ J : Set M, J ⊆ S ∧ J.Finite ∧ J.PairwiseDisjoint (fun p => ball p (Δ * ρ p / 3)) ∧
       (∀ p ∈ S, ∃ i ∈ J, ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i)) ∧
       ∀ x : M, ((J ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * (Δ / 3)) /
-          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (Δ / 3) := by
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * (Δ / 3)) /
+          Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (Δ / 3) := by
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
@@ -116,14 +116,14 @@ theorem exists_finite_scale_cover_of_ricci_bound
   have hs : 0 < Δ / 3 := by positivity
   have hsD : Δ / 3 ≤ D := by dsimp only [D]; linarith
   have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
-    modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+  have hm (t : ℝ) (ht : 0 < t) : 0 < Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+    Volume.Model.modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
   have hball (p : M) (r : ℝ) :
       {y : M | riemannianEDist I p y < ENNReal.ofReal r} = ball p r := by
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm p y ▸ Iff.rfl
-  apply DifferentialGeometry.MetricGeometry.exists_finite_scale_cover_with_multiplicity μ S hρ hρpos hΔ hC
+  apply DifferentialGeometry.Geometry.Metric.exists_finite_scale_cover_with_multiplicity μ S hρ hρpos hΔ hC
     (div_nonneg (hm D (hs.trans_le hsD)).le (hm _ hs).le) hselection hoverlap
   · intro p _
     exact ENNReal.toReal_pos (measure_ball_pos μ p (div_pos (mul_pos hΔ (hρpos p)) (by norm_num))).ne' (measure_ne_top μ _)
@@ -133,8 +133,8 @@ theorem exists_finite_scale_cover_of_ricci_bound
     have hric := hRic p hp
     rw [← hball p (D * ρ p)] at hric
     have hc := ballVolume_mul_scale_le_model_ratio g hEnorm p hq (hρpos p) hs hsD hric
-    have hv (r : ℝ) : ballVolume g p r = μ (ball p r) := by
-      simp only [ballVolume, μ, hball]
+    have hv (r : ℝ) : AsymptoticVolumeRatio.ballVolume g p r = μ (ball p r) := by
+      simp only [AsymptoticVolumeRatio.ballVolume, μ, hball]
     rw [hv, hv] at hc
     have hc' := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μ _)) hc
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal
@@ -142,7 +142,7 @@ theorem exists_finite_scale_cover_of_ricci_bound
     have hid : (Δ / 3) * ρ p = Δ * ρ p / 3 := by ring
     simpa only [hid, D, Measure.real] using hc'
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -154,7 +154,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -162,28 +162,28 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-open _root_.Metric DifferentialGeometry.Integral.Measure
+open _root_.Metric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem card_le_of_ricci_bound_of_disjoint_finset
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (J : Finset M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ i ∈ J, 0 < ρ i)
     (ha : 0 < a) (hC : 0 ≤ C) (hq : 0 ≤ q) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
     (hdisj : (J : Set M).PairwiseDisjoint (fun i => ball i (a * ρ i)))
-    (hRic : ∀ i ∈ J, ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ i ∈ J, BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball i ((3 * C + 2 * a) * ρ i))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ i) ^ 2))))
     (x : M) (hx : ∀ i ∈ J, x ∈ ball i (C * ρ i)) :
-    (J.card : ℝ) ≤ modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
-      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+    (J.card : ℝ) ≤ Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+      Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
@@ -192,14 +192,14 @@ theorem card_le_of_ricci_bound_of_disjoint_finset
   let D := 3 * C + 2 * a
   have haD : a ≤ D := by dsimp only [D]; linarith
   have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
-    modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+  have hm (t : ℝ) (ht : 0 < t) : 0 < Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+    Volume.Model.modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
   have hball (p : M) (r : ℝ) :
       {y : M | riemannianEDist I p y < ENNReal.ofReal r} = ball p r := by
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm p y ▸ Iff.rfl
-  apply DifferentialGeometry.MetricGeometry.card_le_of_lipschitz_scale_ball_overlap μ J hρ hρpos ha.le hC
+  apply DifferentialGeometry.Geometry.Metric.card_le_of_lipschitz_scale_ball_overlap μ J hρ hρpos ha.le hC
     (div_nonneg (hm D (ha.trans_le haD)).le (hm _ ha).le) hoverlap hdisj
   · intro i hi
     exact ENNReal.toReal_pos (measure_ball_pos μ i (mul_pos ha (hρpos i hi))).ne'
@@ -210,8 +210,8 @@ theorem card_le_of_ricci_bound_of_disjoint_finset
     have hric := hRic i hi
     rw [← hball i (D * ρ i)] at hric
     have hc := ballVolume_mul_scale_le_model_ratio g hEnorm i hq (hρpos i hi) ha haD hric
-    have hv (r : ℝ) : ballVolume g i r = μ (ball i r) := by
-      simp only [ballVolume, μ, hball]
+    have hv (r : ℝ) : AsymptoticVolumeRatio.ballVolume g i r = μ (ball i r) := by
+      simp only [AsymptoticVolumeRatio.ballVolume, μ, hball]
     rw [hv, hv] at hc
     have hc' := ENNReal.toReal_mono
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μ _)) hc
@@ -221,20 +221,20 @@ theorem card_le_of_ricci_bound_of_disjoint_finset
   · exact hx
 
 theorem ncard_le_of_ricci_bound_of_pairwiseDisjoint
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (J : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (ha : 0 < a) (hC : 0 ≤ C) (hq : 0 ≤ q) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
     (hdisj : J.PairwiseDisjoint (fun i => ball i (a * ρ i)))
-    (hRic : ∀ i ∈ J, ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ i ∈ J, BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball i ((3 * C + 2 * a) * ρ i))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ i) ^ 2))))
     (x : M) :
     ((J ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤
-      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+      Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   classical
-  obtain ⟨N, hN⟩ := DifferentialGeometry.MetricGeometry.exists_ncard_bound_of_pairwiseDisjoint_scale_balls
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Metric.exists_ncard_bound_of_pairwiseDisjoint_scale_balls
     hρ.continuous hρpos ha
   have hJ : J.Finite := (hN J hdisj).1
   let T := J ∩ {i | x ∈ ball i (C * ρ i)}
@@ -250,12 +250,12 @@ theorem ncard_le_of_ricci_bound_of_pairwiseDisjoint
   exact hh
 
 theorem maximal_scale_selection_of_ricci_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (ha : 0 < a) (hC : 0 ≤ C) (hq : 0 ≤ q)
     (hsmall : (Λ : ℝ) * a ≤ 1 / 2) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
-    (hRic : ∀ p ∈ S, ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ p ∈ S, BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball p ((3 * C + 2 * a) * ρ p))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ p) ^ 2)))) :
     (∃ J : Set M, Maximal (fun K : Set M => K ⊆ S ∧
@@ -264,14 +264,14 @@ theorem maximal_scale_selection_of_ricci_bound
       K.PairwiseDisjoint (fun i => ball i (a * ρ i))) J →
       J.Finite ∧ S ⊆ ⋃ i ∈ J, ball i (4 * a * ρ i) ∧
       ∀ x : M, ((J ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
-          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
-  obtain ⟨_, hex, hall⟩ := DifferentialGeometry.MetricGeometry.lipschitz_scale_maximal_selection S hρ hρpos ha hsmall
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+          Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+  obtain ⟨_, hex, hall⟩ := DifferentialGeometry.Geometry.Metric.lipschitz_scale_maximal_selection S hρ hρpos ha hsmall
   refine ⟨hex, fun J hJ => ⟨(hall J hJ).1, (hall J hJ).2, fun x => ?_⟩⟩
   exact ncard_le_of_ricci_bound_of_pairwiseDisjoint g hEnorm J hρ hρpos ha hC hq hoverlap hJ.1.2
     (fun i hi => hRic i (hJ.1.1 hi)) x
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -283,7 +283,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -291,29 +291,29 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-open _root_.Metric DifferentialGeometry.Integral.Measure
+open _root_.Metric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem ncard_supports_meeting_ball_le_of_ricci_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a q : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
     (ha : 0 < a) (hq : 0 ≤ q) (hbudget : Λ * max R C ≤ 1 / 4)
     (hS : ∀ j ∈ J, S j ⊆ closedBall (c j) (C * ρ (c j)))
     (hdisj : (J : Set ι).PairwiseDisjoint fun j => ball (c j) (a * ρ (c j))) (p : M)
-    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (c j) (4 * (R + 2 * C + a) * ρ (c j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ (c j)) ^ 2)))) :
     ({j | j ∈ J ∧ (S j ∩ ball p (R * ρ p)).Nonempty}.ncard : ℝ) ≤
-      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+      Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
@@ -322,14 +322,14 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound
   let D := 4 * (R + 2 * C + a)
   have haD : a ≤ D := by dsimp only [D]; linarith
   have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
-    modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+  have hm (t : ℝ) (ht : 0 < t) : 0 < Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+    Volume.Model.modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
   have hball (x : M) (r : ℝ) :
       {y : M | riemannianEDist I x y < ENNReal.ofReal r} = ball x r := by
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm x y ▸ Iff.rfl
-  apply DifferentialGeometry.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
+  apply DifferentialGeometry.Geometry.Metric.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
     (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le) hbudget hS hdisj p
   · intro j _ _
     exact ENNReal.toReal_pos (measure_ball_pos μ (c j) (mul_pos ha (hρpos (c j)))).ne'
@@ -340,8 +340,8 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound
     have hric := hRic j hj hmeet
     rw [← hball (c j) (D * ρ (c j))] at hric
     have hcmp := ballVolume_mul_scale_le_model_ratio g hEnorm (c j) hq (hρpos (c j)) ha haD hric
-    have hv (r : ℝ) : ballVolume g (c j) r = μ (ball (c j) r) := by
-      simp only [ballVolume, μ, hball]
+    have hv (r : ℝ) : AsymptoticVolumeRatio.ballVolume g (c j) r = μ (ball (c j) r) := by
+      simp only [AsymptoticVolumeRatio.ballVolume, μ, hball]
     rw [hv, hv] at hcmp
     have hcmp' := ENNReal.toReal_mono
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μ _)) hcmp
@@ -350,19 +350,19 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound
     simpa only [D, Measure.real] using hcmp'
 
 theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ R C a q : ℝ} (hΔ : 0 < Δ)
     (hR : 0 ≤ R) (hC : 0 ≤ C) (ha : 0 < a) (hq : 0 ≤ q)
     (hbudget : Λ * max (R * Δ) (C * Δ) ≤ 1 / 4)
     (hS : ∀ j ∈ J, S j ⊆ closedBall (c j) (C * Δ * ρ (c j)))
     (hdisj : (J : Set ι).PairwiseDisjoint fun j => ball (c j) (a * Δ * ρ (c j))) (p : M)
-    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * Δ * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (c j) (4 * (R + 2 * C + a) * Δ * ρ (c j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / (Δ * ρ (c j))) ^ 2)))) :
     ({j | j ∈ J ∧ (S j ∩ ball p (R * Δ * ρ p)).Nonempty}.ncard : ℝ) ≤
-      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+      Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
   have h := ncard_supports_meeting_ball_le_of_ricci_bound g hEnorm J c S hρ hρpos
     (R := R * Δ) (C := C * Δ) (a := a * Δ) (q := q / Δ) (by positivity) (by positivity)
@@ -375,13 +375,13 @@ theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound
       rw [h1, h2]
       exact hr)
   have h1 : 4 * (R * Δ + 2 * (C * Δ) + a * Δ) = Δ * (4 * (R + 2 * C + a)) := by ring
-  rw [h1, mul_comm a Δ, modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
-    modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
+  rw [h1, mul_comm a Δ, Volume.Model.modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
+    Volume.Model.modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
     mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
   exact h
 
 theorem edge_comparison_list_card_le
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {ιe ιs : Type*} (Je : Finset ιe) (Js : Finset ιs) (ce : ιe → M) (cs : ιs → M)
     (Se : ιe → Set M) (Ss : ιs → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ} (hΔ : 1 ≤ Δ)
@@ -390,18 +390,18 @@ theorem edge_comparison_list_card_le
     (hSs : ∀ j ∈ Js, Ss j ⊆ closedBall (cs j) (901002 * Δ * ρ (cs j)))
     (hdisje : (Je : Set ιe).PairwiseDisjoint fun j => ball (ce j) (Δ * ρ (ce j) / 3))
     (hdisjs : (Js : Set ιs).PairwiseDisjoint fun j => ball (cs j) (Δ * ρ (cs j) / 3)) (p : M)
-    (hRice : ∀ j ∈ Je, (Se j ∩ ball p (20 * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRice : ∀ j ∈ Je, (Se j ∩ ball p (20 * Δ * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (ce j) (4 * (20 + 2 * 15 + 1 / 3) * Δ * ρ (ce j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((1 / (Δ * ρ (ce j))) ^ 2))))
-    (hRics : ∀ j ∈ Js, (Ss j ∩ ball p (20 * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRics : ∀ j ∈ Js, (Ss j ∩ ball p (20 * Δ * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (cs j) (4 * (20 + 2 * 901002 + 1 / 3) * Δ * ρ (cs j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((1 / (Δ * ρ (cs j))) ^ 2)))) :
     ({j | j ∈ Je ∧ (Se j ∩ ball p (20 * Δ * ρ p)).Nonempty}.ncard : ℝ) +
         {j | j ∈ Js ∧ (Ss j ∩ ball p (20 * Δ * ρ p)).Nonempty}.ncard ≤
-      modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (20 + 2 * 15 + 1 / 3)) /
-          modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
-        modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (20 + 2 * 901002 + 1 / 3)) /
-          modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
+      Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (20 + 2 * 15 + 1 / 3)) /
+          Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
+        Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (20 + 2 * 901002 + 1 / 3)) /
+          Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
   have hΛ0 := NNReal.coe_nonneg Λ
   have hcore (x : M) : 1 / 3 * Δ * ρ x = Δ * ρ x / 3 := by ring
   have hbudget (C : ℝ) (hC0 : 0 ≤ C) (hC : C ≤ 901002) : (Λ : ℝ) * max (20 * Δ) (C * Δ) ≤ 1 / 4 := by
@@ -430,7 +430,7 @@ theorem ncard_meeting_le_of_ball_subset {κ : Type*} (J : Finset κ) (S : κ →
   exact_mod_cast Set.ncard_le_ncard hsub hfin
 
 theorem two_stratum_list_card_le
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {ι₂ ιe ιs : Type*} (J₂ : Finset ι₂) (Je : Finset ιe) (Js : Finset ιs)
     (c₂ : ι₂ → M) (ce : ιe → M) (cs : ιs → M)
     (S₂ : ι₂ → Set M) (Se : ιe → Set M) (Ss : ιs → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -442,24 +442,24 @@ theorem two_stratum_list_card_le
     (hdisj₂ : (J₂ : Set ι₂).PairwiseDisjoint fun j => ball (c₂ j) (ρ (c₂ j) / 3))
     (hdisje : (Je : Set ιe).PairwiseDisjoint fun j => ball (ce j) (Δ * ρ (ce j) / 3))
     (hdisjs : (Js : Set ιs).PairwiseDisjoint fun j => ball (cs j) (Δ * ρ (cs j) / 3)) (p : M)
-    (hRic₂ : ∀ j ∈ J₂, (S₂ j ∩ ball p (10 * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRic₂ : ∀ j ∈ J₂, (S₂ j ∩ ball p (10 * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (c₂ j) (4 * (10 + 2 * 10 + 1 / 3) * ρ (c₂ j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((1 / ρ (c₂ j)) ^ 2))))
-    (hRice : ∀ j ∈ Je, (Se j ∩ ball p (10 * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRice : ∀ j ∈ Je, (Se j ∩ ball p (10 * Δ * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (ce j) (4 * (10 + 2 * 15 + 1 / 3) * Δ * ρ (ce j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((1 / (Δ * ρ (ce j))) ^ 2))))
-    (hRics : ∀ j ∈ Js, (Ss j ∩ ball p (10 * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := I) g
+    (hRics : ∀ j ∈ Js, (Ss j ∩ ball p (10 * Δ * ρ p)).Nonempty → BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball (cs j) (4 * (10 + 2 * 901002 + 1 / 3) * Δ * ρ (cs j)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((1 / (Δ * ρ (cs j))) ^ 2)))) :
     ({j | j ∈ J₂ ∧ (S₂ j ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) +
         {j | j ∈ Je ∧ (Se j ∩ ball p (10 * ρ p)).Nonempty}.ncard +
         {j | j ∈ Js ∧ (Ss j ∩ ball p (10 * ρ p)).Nonempty}.ncard ≤
-      modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 10 + 1 / 3)) /
-          modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
-        modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 15 + 1 / 3)) /
-          modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
-        modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 901002 + 1 / 3)) /
-          modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
+      Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 10 + 1 / 3)) /
+          Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
+        Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 15 + 1 / 3)) /
+          Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) +
+        Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 901002 + 1 / 3)) /
+          Volume.Model.modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
   have hΛ0 := NNReal.coe_nonneg Λ
   have hcore (x : M) : 1 / 3 * Δ * ρ x = Δ * ρ x / 3 := by ring
   have hbudget (C : ℝ) (hC0 : 0 ≤ C) (hC : C ≤ 901002) :
@@ -483,7 +483,7 @@ theorem two_stratum_list_card_le
     (by simpa only [hcore] using hdisjs) p hRics
   linarith [ncard_meeting_le_of_ball_subset Je Se hball, ncard_meeting_le_of_ball_subset Js Ss hball]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -495,7 +495,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -503,23 +503,23 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-open _root_.Metric DifferentialGeometry.Integral.Measure
+open _root_.Metric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem exists_fin_bounded_multiplicity_cover_of_ricci_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (ha : 0 < a) (hC : 0 ≤ C) (hq : 0 ≤ q)
     (hsmall : (Λ : ℝ) * a ≤ 1 / 2) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
-    (hRic : ∀ p ∈ S, ricciBoundedBelowOn (I := I) g
+    (hRic : ∀ p ∈ S, BonnetMyers.ricciBoundedBelowOn (I := I) g
       (ball p ((3 * C + 2 * a) * ρ p))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ p) ^ 2))))
     {Pk : Type*} (center : Pk → M) (plateau domain : Pk → Set M)
@@ -531,8 +531,8 @@ theorem exists_fin_bounded_multiplicity_cover_of_ricci_bound
         (ball (center (F l)) (a * ρ (center (F l))))) ∧
       S ⊆ ⋃ k, plateau (F k) ∧
       ∀ x : M, (({k | x ∈ domain (F k)} : Set (Fin n)).ncard : ℝ) ≤
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
-          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+        Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+          Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   classical
   rcases S.eq_empty_or_nonempty with hS | ⟨p₀, hp₀⟩
   · subst hS
@@ -541,8 +541,8 @@ theorem exists_fin_bounded_multiplicity_cover_of_ricci_bound
     rw [show ({k | x ∈ domain (Fin.elim0 k)} : Set (Fin 0)) = ∅ from
       eq_empty_of_forall_notMem fun k => k.elim0, ncard_empty, Nat.cast_zero]
     have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-    have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
-      modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+    have hm (t : ℝ) (ht : 0 < t) : 0 < Volume.Model.modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+      Volume.Model.modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
     exact div_nonneg (hm _ (by linarith)).le (hm a ha).le
   have : Nonempty Pk := ⟨(hpacket p₀ hp₀).choose⟩
   choose! pk hpk using hpacket
@@ -551,11 +551,11 @@ theorem exists_fin_bounded_multiplicity_cover_of_ricci_bound
   obtain ⟨hJfin, hcover, hmult⟩ := hall J hJ
   have hJS : J ⊆ S := hJ.1.1
   obtain ⟨n, F, hFJ, hinj, hdisj, hcov, hm⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_fin_disjoint_plateau_cover center plateau domain pk hJfin
+    DifferentialGeometry.Geometry.Metric.exists_fin_disjoint_plateau_cover center plateau domain pk hJfin
       (fun i hi => (hpk i (hJS hi)).1) hJ.1.2 hcover
       (fun i hi => (hpk i (hJS hi)).2.1) (fun i hi => (hpk i (hJS hi)).2.2) hmult
   exact ⟨n, F, fun k => hJS (hFJ k), hinj, hdisj, hcov, hm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end

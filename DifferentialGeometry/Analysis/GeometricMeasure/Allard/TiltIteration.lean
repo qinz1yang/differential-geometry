@@ -17,7 +17,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
-open Varifold Geometry.Riemannian.VolumeComparison
+open Varifold DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

@@ -39,7 +39,7 @@ universe u
 
 namespace RetainedCoreEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a b : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
 
 theorem toMetricCutCapEvent_rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     (E.rescale r hr).toMetricCutCapEvent = E.toMetricCutCapEvent.rescale r hr :=
@@ -80,7 +80,7 @@ theorem rescale_incoming_initial (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0
       (H.rescale r hr).initialMetric (Fin.last (H.rescale r hr).eventCount) := by
   change (G.rescale r hr).flow.metric (H.time (Fin.last H.eventCount) / r) =
     scaleMetric r⁻¹ (inv_pos.mpr hr) (H.initialMetric (Fin.last H.eventCount))
-  rw [OrientedThreeStage.IncomingSlab.rescale_metric, mul_div_cancel₀ _ hr.ne', hG]
+  rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.rescale_metric, mul_div_cancel₀ _ hr.ne', hG]
 
 theorem rescale_hend (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     (hend : H.time (Fin.last H.eventCount) = H.horizon) :
@@ -89,16 +89,16 @@ theorem rescale_hend (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
   change H.time (Fin.last H.eventCount) / r = H.horizon / r
   rw [hend]
 
-theorem rescale_scalar {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem rescale_scalar {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar t x = r * G.flow.scalar (r * t) x := by
   change DifferentialGeometry.Geometry.Curvature.metricScalarAt
       ((G.rescale r hr).flow.metric t) x = _
-  rw [OrientedThreeStage.IncomingSlab.rescale_metric,
+  rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.rescale_metric,
     DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv]
   rfl
 
-theorem rescale_scalar_mul_time {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem rescale_scalar_mul_time {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar (t / r) x * (t / r) = G.flow.scalar t x * t := by
   rw [rescale_scalar, mul_div_cancel₀ _ hr.ne']

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
 
 structure SeifertData where
   k : ℕ
@@ -96,4 +96,4 @@ private def pantsExample : SeifertData :=
 
 end SeifertData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data

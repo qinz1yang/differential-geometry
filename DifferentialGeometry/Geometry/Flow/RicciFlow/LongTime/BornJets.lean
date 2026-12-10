@@ -10,15 +10,13 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -36,20 +34,20 @@ theorem stage_jets_of_output_window (H : RetainedCoreHistory.{u}) {p : CutoffPar
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (j : Fin (H.toHistory.eventCount + 1)) (hj : e.succ = j)
     (b : (H.toHistory.event e).RetainedBoundaryIndex) (k : ℕ) {X : ℝ}
-    (x : standardCapWindow p.modelRadius)
-    (hcap : curvDerivNormSq k (H.toHistory.event e).outputMetric
+    (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)
+    (hcap : CurvatureOperator.Derivatives.curvDerivNormSq k (H.toHistory.event e).outputMetric
       (((records e).static b).window x) ≤ X)
     (q : (H.toHistory.stage j).Carrier) (hq : HEq (((records e).static b).window x) q) :
-    curvDerivNormSq k (H.toHistory.stageMetric j (H.toHistory.time j)) q ≤ X := by
+    CurvatureOperator.Derivatives.curvDerivNormSq k (H.toHistory.stageMetric j (H.toHistory.time j)) q ≤ X := by
   subst hj
   rw [H.toHistory.stageMetric_initial, ← H.toHistory.event_output e, ← eq_of_heq hq]
   exact hcap
 
-theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hBorn_linked (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -84,8 +82,8 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
                 (H.activeStage_mono hut) x,
               B.isRmBoundedBy (hat := hut) (K * Q) ∧
               ∃ (b : (H.event e).RetainedBoundaryIndex)
-                (z : standardCapWindow params.modelRadius),
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                 HEq (((records n e).static b).window z)
                   (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                 ((records n e).static b).neck.scale ≤ c * Q
@@ -96,13 +94,13 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
           Born x) →
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
-          curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J
+          CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J
     := by
   refine ⟨1 / 2, by norm_num, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb params records hmR hmO hmA
     hpar hlink hold hdel hrec R Rwide θ K c hR hRR hθ hK hc k
-  have hTE := StandardCap.transitionEnd_pos
-  have hZD : 2 * (StandardCap.transitionEnd + 10) < params.modelRadius := by
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  have hZD : 2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < params.modelRadius := by
     rw [hmR]
     unfold capWindowRadius at hrad
     linarith only [hrad, hTE]
@@ -122,7 +120,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (hdel.eventually (Iio_mem_nhds (div_pos hδmin hrc)))
   let θ1 : ℝ := θ / 2
   have hθ1 : 0 < θ1 := half_pos hθ
-  let L0 : ℝ := Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1)
+  let L0 : ℝ := Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * K * θ1)
   have hL0 : 1 ≤ L0 := Real.one_le_exp (mul_nonneg (mul_nonneg (sq_nonneg _) hK.le) hθ1.le)
   obtain ⟨ρ0, hρ0, hρ0R, hfitρ⟩ := smallPatch_radius_fit hRR hL0 hc hZD
   let R0 : ℝ := ρ0 / (2 * L0)
@@ -193,7 +191,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
       ∃ (v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t), v ≤ a' ∧
         ∃ B : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) x,
           B.isRmBoundedBy (hat := hvt) (K * Q)) →
-      curvDerivNorm k (scaleMetric Q hQ gt) w ≤ max (Jt k) (max (Real.sqrt Bsh) Jcap) := by
+      CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ gt) w ≤ max (Jt k) (max (Real.sqrt Bsh) Jcap) := by
     intro hall''
     have htr := bornPatch_isTracedRegion H t w hρ a a' hat haa' ha't hlt' hall''
     rw [hdepth'] at htr
@@ -211,8 +209,8 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
             (H.activeStage_mono hut) x,
           B.isRmBoundedBy (hat := hut) (K * Q) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ c * Q)
@@ -299,35 +297,35 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have hSu : Sf.metric us =
         localPullMetric (H.stageMetric (H.activeStage us) us) (f ja) (hf ja) :=
       hmetric ja us ⟨le_rfl, hust⟩ (H.activeStage_mem us)
-    have hcarS : Icc (us : ℝ) t ⊆ (RealTimeInterval.closed us.val t.val hust).carrier :=
+    have hcarS : Icc (us : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed us.val t.val hust).carrier :=
       fun _ h => h
-    have hregS : Ioo (us : ℝ) t ⊆ (RealTimeInterval.closed us.val t.val hust).regular :=
+    have hregS : Ioo (us : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed us.val t.val hust).regular :=
       fun _ h => h
     have hcmp := (riemannianEDistOf_exp_bounds_of_curvature_bound Sf hSf hcarS hregS hRm
       (s := (us : ℝ)) (t := (t : ℝ)) ⟨le_rfl, hust⟩ ⟨hust, le_rfl⟩ xU pU).2
     have hQt : Q * ((t : ℝ) - us) ≤ θ1 := by
       have h := (lt_div_iff₀ hQ).mp hdeepc
       simpa only [mul_comm] using h.le
-    have hexp : Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt ((K * Q) ^ 2) *
+    have hexp : Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt ((K * Q) ^ 2) *
         |(us : ℝ) - t|) ≤ L0 := by
-      change _ ≤ Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1)
+      change _ ≤ Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * K * θ1)
       apply Real.exp_le_exp.mpr
       rw [Real.sqrt_sq (mul_pos hK hQ).le, abs_sub_comm, abs_of_pos (sub_pos.mpr hlt)]
       have h1 : K * Q * ((t : ℝ) - us) ≤ K * θ1 := by
         calc K * Q * ((t : ℝ) - us) = K * (Q * ((t : ℝ) - us)) := by ring
           _ ≤ K * θ1 := mul_le_mul_of_nonneg_left hQt hK.le
-      calc (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * Q) * ((t : ℝ) - us)
-          = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * Q * ((t : ℝ) - us)) := by ring
-        _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * θ1) :=
+      calc (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * (K * Q) * ((t : ℝ) - us)
+          = (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * (K * Q * ((t : ℝ) - us)) := by ring
+        _ ≤ (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * (K * θ1) :=
           mul_le_mul_of_nonneg_left h1 (sq_nonneg _)
-        _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1 := by ring
+        _ = (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * K * θ1 := by ring
     have hdt : riemannianEDistOf (Sf.metric t) pU xU < ENNReal.ofReal ρ := by
       rw [hterm]
       exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset gt U
         pU xU (fun x hx => hUmem x hx) hxs
     have hdus : riemannianEDistOf (Sf.metric us) xU pU ≤ ENNReal.ofReal (L0 * ρ) := by
       calc riemannianEDistOf (Sf.metric us) xU pU
-          ≤ ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
+          ≤ ENNReal.ofReal (Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 *
               Real.sqrt ((K * Q) ^ 2) * |(us : ℝ) - t|)) *
             riemannianEDistOf (Sf.metric t) xU pU := hcmp
         _ ≤ ENNReal.ofReal L0 * ENNReal.ofReal ρ := by
@@ -348,7 +346,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
       exact add_le_add le_rfl h1
     have hinit : ∀ j, 1 ≤ j → j ≤ k → ∀ x : U,
         riemannianEDistOf (Sf.metric us) pU x ≤ ENNReal.ofReal (R0 / Real.sqrt Q) →
-        curvDerivNormSq j (H.stageMetric (H.activeStage us) us)
+        CurvatureOperator.Derivatives.curvDerivNormSq j (H.stageMetric (H.activeStage us) us)
           (f ⟨H.activeStage us, le_rfl, H.activeStage_mono hust⟩ x) ≤ A j * Q ^ (2 + j) := by
       intro j _ hjk x hx
       have hdS : riemannianEDistOf (Sf.metric us) xU x ≤
@@ -381,7 +379,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
       have hj := stage_jets_of_output_window (F.tower.history n) (records n) es
         (H.activeStage us) hes2 bs j x'
         (hjets j ((records n es).static bs) (hlink n es bs) (hcapδ j hjk) x' hx'D) (f ja x) hx'eq
-      change curvDerivNormSq j (H.stageMetric (H.activeStage us) (H.time (H.activeStage us)))
+      change CurvatureOperator.Derivatives.curvDerivNormSq j (H.stageMetric (H.activeStage us) (H.time (H.activeStage us)))
         (f ja x) ≤ _ at hj
       rw [htus] at hj
       exact hj.trans (hscale_pow j)
@@ -395,7 +393,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
       change riemannianEDistOf gt w x < ENNReal.ofReal ρ
       have hx' : riemannianEDistOf gt w x ≤ ENNReal.ofReal (ρ / 2) := hx
       exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith only [hρ]))
-    have hfit : ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
+    have hfit : ENNReal.ofReal (Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 *
         Real.sqrt (K ^ 2 * Q ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q) ≤
         (Rbig : ℝ≥0∞) := by
       rw [← mul_pow]
@@ -403,7 +401,7 @@ theorem hBorn_linked (P : OrientedThreeStage.{u}) (g : P.Metric) :
       have heqR : L0 * (R0 / Real.sqrt Q) = ρ / 2 := by
         change L0 * (ρ0 / (2 * L0) / Real.sqrt Q) = ρ0 / Real.sqrt Q / 2
         field_simp
-      calc ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
+      calc ENNReal.ofReal (Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 *
             Real.sqrt ((K * Q) ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q)
           ≤ ENNReal.ofReal L0 * ENNReal.ofReal (R0 / Real.sqrt Q) :=
             mul_le_mul' (ENNReal.ofReal_le_ofReal hexp) le_rfl

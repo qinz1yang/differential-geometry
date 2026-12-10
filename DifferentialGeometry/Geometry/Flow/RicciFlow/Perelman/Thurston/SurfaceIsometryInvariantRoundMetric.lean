@@ -19,9 +19,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set MeasureTheory
 open scoped Manifold ContDiff
 
@@ -33,8 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem a5_decay_of_iii [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
     (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm)
     (hiii : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
@@ -43,7 +43,7 @@ theorem a5_decay_of_iii [NeZero (Module.finrank ℝ E)] [CompactSpace M] [Connec
         ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (a : ℝ → ℝ) (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
-      (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (Mf : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
       (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ C₀ c : ℝ) (_ : t₀ ∈ Ioo 0 Tm) (_ : 0 < c)
@@ -72,15 +72,15 @@ end
 
 end
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open Set
 open scoped Manifold ContDiff
@@ -94,8 +94,8 @@ theorem surfaceFlow_scalar_curvature_rate {E : Type*} [NormedAddCommGroup E] [In
     [I.Boundaryless] {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
     (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ :=
@@ -113,7 +113,7 @@ theorem exists_isometryInvariant_roundMetric {N : Type*} [TopologicalSpace N]
         metricRm04StandardAt h₁ y X Y Y X =
           1 * (h₁.inner y X X * h₁.inner y Y Y - h₁.inner y X Y * h₁.inner y X Y)) ∧
       ∀ φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N,
-        Diffeomorph.pullbackMetric h φ = h → Diffeomorph.pullbackMetric h₁ φ = h₁ :=
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h φ = h → DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h₁ φ = h₁ :=
   exists_isometryInvariant_roundMetric_of_a5
     (fun hTm S hS hscal hmax =>
       surfaceFlow_ha5_of_scalar_rate finrank_euclideanSpace_fin hTm S hS hscal

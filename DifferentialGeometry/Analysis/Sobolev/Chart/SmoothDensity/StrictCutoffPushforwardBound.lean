@@ -30,19 +30,19 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 private noncomputable def pou
     [T2Space M] [SigmaCompactSpace M] (γ : M) : M → ℝ :=
-  ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+  ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
     : C^∞⟮I, M; ℝ⟯) : M → ℝ)
 
 private lemma pou_smooth
     [T2Space M] [SigmaCompactSpace M] (γ : M) :
     ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ (pou (I := I) (M := M) γ) :=
-  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+  (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
     : C^∞⟮I, M; ℝ⟯).contMDiff
 
 private lemma pou_tsupport_subset
     [T2Space M] [SigmaCompactSpace M] (γ : M) :
     tsupport (pou (I := I) (M := M) γ) ⊆ (chartAt H γ).source :=
-  DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ
+  DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M γ
 
 private lemma hasCompactSupport_chartStrictCutoff
     [T2Space M] [CompactSpace M] (α : M) :
@@ -70,25 +70,25 @@ private lemma strictCutoff_mul_v_eq_finset_sum
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (α : M) (v : M → ℝ) (x : M) :
     chartStrictCutoff (I := I) (M := M) α x * v x =
-      ∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+      ∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
               (I := I) (M := M),
         pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x) := by
   classical
   have h_sum_one :
-      ∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+      ∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
               (I := I) (M := M),
         pou (I := I) (M := M) γ x = 1 := by
     unfold pou
-    exact chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
+    exact Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   calc
     chartStrictCutoff (I := I) (M := M) α x * v x =
-        (∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+        (∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
                 (I := I) (M := M),
           pou (I := I) (M := M) γ x) *
           (chartStrictCutoff (I := I) (M := M) α x * v x) := by
       rw [h_sum_one]; ring
-    _ = ∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+    _ = ∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
               (I := I) (M := M),
           pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x) := by
@@ -97,19 +97,19 @@ private lemma strictCutoff_mul_v_eq_finset_sum
 private lemma chartPushedRaw_strictCutoff_eq_finset_sum
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (α : M) (v : M → ℝ) (y : EuclN) :
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => chartStrictCutoff (I := I) (M := M) α x * v x) y =
-      ∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+      ∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
               (I := I) (M := M),
-        chartPushedRaw (I := I) (M := M) α
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)) y := by
   classical
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
     have h_sum_decomp : chartStrictCutoff (I := I) (M := M) α x * v x =
-        ∑ γ ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+        ∑ γ ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
                 (I := I) (M := M),
           pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x) :=
@@ -117,14 +117,14 @@ private lemma chartPushedRaw_strictCutoff_eq_finset_sum
     rw [h_sum_decomp]
     refine Finset.sum_congr rfl ?_
     intro γ _
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
     have h_zero : ∀ γ : M,
-        chartPushedRaw (I := I) (M := M) α
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)) y = 0 := by
       intro γ
-      exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
     rw [Finset.sum_eq_zero (fun γ _ => h_zero γ)]
 
 private lemma chartPushedRaw_pou_strictCutoff_v_zero_of_disjoint
@@ -132,14 +132,14 @@ private lemma chartPushedRaw_pou_strictCutoff_v_zero_of_disjoint
     (γ α : M) (v : M → ℝ)
     (hKM_empty : tsupport (pou (I := I) (M := M) γ) ∩
       tsupport (chartStrictCutoff (I := I) (M := M) α) = ∅) :
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)) =
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   funext y
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
     have hx_not_in :
         x ∉ tsupport (pou (I := I) (M := M) γ) ∩
@@ -147,7 +147,7 @@ private lemma chartPushedRaw_pou_strictCutoff_v_zero_of_disjoint
       rw [hKM_empty]
       exact Set.notMem_empty x
     exact prod_pou_strictCutoff_v_eq_zero_off (I := I) (M := M) γ α v hx_not_in
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
 
 private theorem cross_chart_strictCutoff_pushedRaw_joint
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
@@ -158,22 +158,22 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     ∃ C : ℝ, 0 < C ∧ ∀ {v : M → ℝ}, MemWkpChart (I := I) (M := M) k p v →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         (chartTargetEuclid (I := I) (M := M) α) ∧
       HasCompactSupport
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x))) ∧
       tsupport
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x))) ⊆
         chartTargetEuclid (I := I) (M := M) α ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         (chartTargetEuclid (I := I) (M := M) α)
@@ -181,7 +181,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p
           (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v)
           (chartTargetEuclid (I := I) (M := M) γ) := by
   classical
   let _ := g
@@ -229,9 +229,9 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
   set K_E_γ : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K_M with hKEγ_def
   have hKEα_compact : IsCompact K_E_α :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
   have hKEα_subset_target : K_E_α ⊆ Ωα_target := by
     intro y hy
     rcases hy with ⟨x, hxK, hxy⟩
@@ -303,16 +303,16 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     fun y hy => (hη_γ_local_support hy).1
   have hη_γ_local_support_target : tsupport η_γ_local ⊆ Ωγ_target :=
     fun y hy => (hη_γ_local_support hy).2
-  set η_α_E : EuclN → ℝ := chartCutoffEuclidean (I := I) (M := M) α
+  set η_α_E : EuclN → ℝ := Tools.chartCutoffEuclidean (I := I) (M := M) α
     (chartStrictCutoff (I := I) (M := M) α) with hη_α_E_def
   have hη_α_E_smooth : ContDiff ℝ (⊤ : ℕ∞) η_α_E :=
-    contDiff_etaEuclid (I := I) (M := M) α
+    Tools.contDiff_etaEuclid (I := I) (M := M) α
       (chartStrictCutoff (I := I) (M := M) α)
       (chartStrictCutoff_contMDiff (I := I) (M := M) α)
       (hasCompactSupport_chartStrictCutoff (I := I) (M := M) α)
       (chartStrictCutoff_tsupport_subset (I := I) (M := M) α)
   have hη_α_E_compact : HasCompactSupport η_α_E :=
-    hasCompactSupport_etaEuclid (I := I) (M := M) α
+    Tools.hasCompactSupport_etaEuclid (I := I) (M := M) α
       (chartStrictCutoff (I := I) (M := M) α)
       (hasCompactSupport_chartStrictCutoff (I := I) (M := M) α)
       (chartStrictCutoff_tsupport_subset (I := I) (M := M) α)
@@ -363,7 +363,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     have hKchg_pos : 0 < (1 / Φ.jacobianLowerBound) ^ (1 / p.toReal) :=
       Real.rpow_pos_of_pos hjLB_inv_pos _
     rw [hK_chain_def]
-    unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder.wkpCompositionConstant
+    unfold DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder.wkpCompositionConstant
     have h_zero_in : (0 : ℕ) ∈ Finset.range (k + 1) :=
       Finset.mem_range.mpr (Nat.zero_lt_succ _)
     have h_at_zero : (Fintype.card (Fin 0 → Fin (Module.finrank ℝ E)) : ℝ) = 1 := by
@@ -390,7 +390,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
   intro v hv_mem
   set chartPushedγV : EuclN → ℝ :=
     chartPushed (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v
     with hchartPushedγV_def
   have hchartPushedγV_mem :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -462,31 +462,31 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
       (d := Module.finrank ℝ E) hp_one hΩα_open hΩα_target_open
       hΩα_subset_target hψ_total_mem_Ωα hψ_total_support_Ωα hψ_total_compact
   have h_pointwise_eq : ∀ y ∈ Ωα_target,
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)) y = ψ_total y := by
     intro y hy_target
     set z : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hz_def
     have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
       have := hy_target
-      rw [hΩα_target_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
+      rw [hΩα_target_def, Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
       exact this
     have hz_source : z ∈ (extChartAt I α).source :=
       (extChartAt I α).map_target hsymm_target
     have hz_chartα : z ∈ (chartAt H α).source := by
-      rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)] at hz_source
       exact hz_source
-    have h_LHS_eq : chartPushedRaw (I := I) (M := M) α
+    have h_LHS_eq : Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)) y =
         pou (I := I) (M := M) γ z *
           (chartStrictCutoff (I := I) (M := M) α z * v z) := by
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
     rw [h_LHS_eq]
     have hη_α_E_y : η_α_E y = chartStrictCutoff (I := I) (M := M) α z := by
       rw [hη_α_E_def]
-      exact etaEuclid_apply_of_mem (I := I) (M := M) α
+      exact Tools.etaEuclid_apply_of_mem (I := I) (M := M) α
         (chartStrictCutoff (I := I) (M := M) α) hy_target
     have hψ_total_unfold : ψ_total y =
         η_α_local y * η_α_E y * (η_γ_local (Φ.toFun y) * chartPushedγV (Φ.toFun y)) := rfl
@@ -504,11 +504,11 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
           have hx_chart : x ∈ (chartAt H α).source := hx_inter.1
           have hx_chart_γ : x ∈ (chartAt H γ).source := hx_inter.2
           have hx_α_ext : x ∈ (extChartAt I α).source := by
-            rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+            rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
               (I := I) (M := M)]
             exact hx_chart
           have hz_α_ext : z ∈ (extChartAt I α).source := by
-            rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+            rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
               (I := I) (M := M)]
             exact hz_chartα
           have h_x_eq_chart : extChartAt I α x = (toEuclidean (E := E)).symm y := by
@@ -534,7 +534,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
             chartPushedγV ((toEuclidean (E := E)) (extChartAt I γ z)) =
               pou (I := I) (M := M) γ z * v z := by
           rw [hchartPushedγV_def]
-          change ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+          change ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
             : C^∞⟮I, M; ℝ⟯) : M → ℝ)
             ((extChartAt I γ).symm
               ((toEuclidean (E := E)).symm
@@ -544,7 +544,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
                 ((toEuclidean (E := E)) (extChartAt I γ z)))) = _
           rw [(toEuclidean (E := E)).symm_apply_apply]
           have hz_ext_γ : z ∈ (extChartAt I γ).source := by
-            rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+            rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
               (I := I) (M := M)]
             exact hz_chartγ
           rw [(extChartAt I γ).left_inv hz_ext_γ]
@@ -599,7 +599,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
           have hy_in_support : y ∈ Function.support η_α_local := by
             simp only [Function.mem_support, ne_eq, h_ne_zero, not_false_eq_true]
           exact hy_in_support_η_α (subset_tsupport _ hy_in_support)
-  have h_ae_eq : (chartPushedRaw (I := I) (M := M) α
+  have h_ae_eq : (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x))) =ᵐ[volume.restrict Ωα_target]
       ψ_total := by
@@ -608,7 +608,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     intro y hy; exact h_pointwise_eq y hy
   have h_pushed_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p
-      (chartPushedRaw (I := I) (M := M) α
+      (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)))
       Ωα_target := by
@@ -616,20 +616,20 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
       (d := Module.finrank ℝ E) hp_one hΩα_target_open h_ae_eq.symm).mp ?_
     exact hψ_total_mem_Ωα_target
   have h_pushedRaw_support_KE_α :
-      tsupport (chartPushedRaw (I := I) (M := M) α
+      tsupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x))) ⊆ K_E_α := by
     have h_zero_off_KE_α :
         ∀ y : EuclN, y ∉ K_E_α →
-        chartPushedRaw (I := I) (M := M) α
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)) y = 0 := by
       intro y hy_off
       by_cases hy_target : y ∈ Ωα_target
-      · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
         set z : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hz_def
         have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-          rw [hΩα_target_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+          rw [hΩα_target_def, Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
           exact hy_target
         have hz_not_in_KM : z ∉ K_M := by
           intro hz_in_KM
@@ -641,9 +641,9 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
           rw [h_z_chart]
           exact (toEuclidean (E := E)).apply_symm_apply y
         exact prod_pou_strictCutoff_v_eq_zero_off γ α v hz_not_in_KM
-      · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target
+      · exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target
     have h_support_sub : Function.support
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x))) ⊆ K_E_α := by
       intro y hy
@@ -651,12 +651,12 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
       exact hy (h_zero_off_KE_α y hy_off)
     exact closure_minimal h_support_sub hKEα_compact.isClosed
   have h_pushedRaw_compact : HasCompactSupport
-      (chartPushedRaw (I := I) (M := M) α
+      (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x))) :=
     hKEα_compact.of_isClosed_subset (isClosed_tsupport _) h_pushedRaw_support_KE_α
   have h_pushedRaw_support_Ωα_target :
-      tsupport (chartPushedRaw (I := I) (M := M) α
+      tsupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x))) ⊆ Ωα_target :=
     h_pushedRaw_support_KE_α.trans hKEα_subset_target
@@ -685,7 +685,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
       ENNReal.ofReal K_chain *
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p ψ_γ_local Ω_γ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
+    DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
       hp_one hp_top hΩα_open hΩγ_open Φ k (le_refl k)
       hψ_γ_local_mem_Ωγ hψ_γ_local_compact hψ_γ_local_support_in_Ωγ
   have h_chain_step_target :
@@ -832,35 +832,35 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
     ∃ C : ℝ, 0 < C ∧ ∀ {v : M → ℝ}, MemWkpChart (I := I) (M := M) k p v →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => chartStrictCutoff (I := I) (M := M) α x * v x))
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ ENNReal.ofReal C *
         wkpNormChart (I := I) (M := M) k p v := by
   classical
   set S : Finset M :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M)
+    DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
     with hS_def
   have h_per_γ : ∀ γ : M, ∃ Cγ : ℝ, 0 < Cγ ∧
       ∀ {v : M → ℝ}, MemWkpChart (I := I) (M := M) k p v →
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) k p
-          (chartPushedRaw (I := I) (M := M) α
+          (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (fun x => pou (I := I) (M := M) γ x *
               (chartStrictCutoff (I := I) (M := M) α x * v x)))
           (chartTargetEuclid (I := I) (M := M) α) ∧
         HasCompactSupport
-          (chartPushedRaw (I := I) (M := M) α
+          (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (fun x => pou (I := I) (M := M) γ x *
               (chartStrictCutoff (I := I) (M := M) α x * v x))) ∧
         tsupport
-          (chartPushedRaw (I := I) (M := M) α
+          (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (fun x => pou (I := I) (M := M) γ x *
               (chartStrictCutoff (I := I) (M := M) α x * v x))) ⊆
           chartTargetEuclid (I := I) (M := M) α ∧
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p
-          (chartPushedRaw (I := I) (M := M) α
+          (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (fun x => pou (I := I) (M := M) γ x *
               (chartStrictCutoff (I := I) (M := M) α x * v x)))
           (chartTargetEuclid (I := I) (M := M) α)
@@ -868,7 +868,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v)
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v)
             (chartTargetEuclid (I := I) (M := M) γ) := fun γ =>
     cross_chart_strictCutoff_pushedRaw_joint (I := I) (M := M) g k hp_one hp_top γ α
   let Cγ : M → ℝ := fun γ => (h_per_γ γ).choose
@@ -876,14 +876,14 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
   have hCγ_bound : ∀ γ : M, ∀ {v : M → ℝ}, MemWkpChart (I := I) (M := M) k p v →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         (chartTargetEuclid (I := I) (M := M) α) ∧
       HasCompactSupport _ ∧ tsupport _ ⊆ _ ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         (chartTargetEuclid (I := I) (M := M) α)
@@ -891,7 +891,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p
           (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v)
           (chartTargetEuclid (I := I) (M := M) γ) := fun γ => (h_per_γ γ).choose_spec.2
   by_cases hS_empty : S = ∅
   · refine ⟨1, one_pos, ?_⟩
@@ -900,7 +900,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
     have h_sum_one : ∑ γ ∈ S, pou (I := I) (M := M) γ α = 1 := by
       unfold pou
       rw [hS_def]
-      exact chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) α
+      exact Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) α
     rw [hS_empty, Finset.sum_empty] at h_sum_one
     exact absurd h_sum_one (by norm_num)
   have hS_nonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hS_empty
@@ -912,39 +912,39 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
   refine ⟨Cmax, hCmax_pos, ?_⟩
   intro v hv
   have h_pw_sum : ∀ y : EuclN,
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => chartStrictCutoff (I := I) (M := M) α x * v x) y =
       ∑ γ ∈ S,
-        chartPushedRaw (I := I) (M := M) α
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)) y :=
     fun y => chartPushedRaw_strictCutoff_eq_finset_sum (I := I) (M := M) α v y
   set Ωα_target : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩα_target_def
   have hΩα_target_open : IsOpen Ωα_target := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_pw_eq : (chartPushedRaw (I := I) (M := M) α
+  have h_pw_eq : (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
       (fun x => chartStrictCutoff (I := I) (M := M) α x * v x)) =
     (fun y : EuclN => ∑ γ ∈ S,
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)) y) := funext h_pw_sum
   rw [h_pw_eq]
   have h_per_γ_mem : ∀ γ ∈ S,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         Ωα_target := fun γ _ => (hCγ_bound γ hv).1
   have h_triangle := wkpNorm_finset_sum_le_chartTarget (I := I) (M := M) (α := α)
     k hp_one (S := S) (f := fun γ y =>
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)) y) h_per_γ_mem
   refine h_triangle.trans ?_
   have h_bound_each : ∀ γ ∈ S,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         Ωα_target ≤
@@ -952,7 +952,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p
           (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v)
           (chartTargetEuclid (I := I) (M := M) γ) := by
     intro γ hγ
     refine (hCγ_bound γ hv).2.2.2.trans ?_
@@ -962,7 +962,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
   have h_sum_bound : ∑ γ ∈ S,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (chartPushedRaw (I := I) (M := M) α
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         Ωα_target ≤
@@ -971,7 +971,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ v)
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ v)
             (chartTargetEuclid (I := I) (M := M) γ) := Finset.sum_le_sum h_bound_each
   refine h_sum_bound.trans ?_
   rw [← Finset.mul_sum]

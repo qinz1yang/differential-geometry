@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter DifferentialGeometry
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Measure
 open scoped Manifold Topology ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -59,8 +59,8 @@ theorem exists_open_riemannianEDistOf_le_of_ae_mfderiv
   refine ⟨φ.source ∩ (fun x => A (φ x)) ⁻¹' B, hUo, hpU, ?_⟩
   simpa only [← pow_add, show 2 + 2 = (4 : ℕ) from rfl] using hback (K ^ 2) hsharp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eVariationOn_comp_le_of_ae_mfderiv
     (γ : ℝ → M) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -101,8 +101,8 @@ theorem eVariationOn_comp_le_of_ae_mfderiv
   exact ge_of_tendsto hlim hev
 
 omit hf in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eVariationOn_comp_le_of_locallyLipschitz_ae_mfderiv
     (γ : ℝ → M) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -120,8 +120,8 @@ theorem eVariationOn_comp_le_of_locallyLipschitz_ae_mfderiv
     ((locallyLipschitz_iff_local_riemannianEDistOf_le g h f).mp hloc) hdf γ a b hγ
 
 omit hf in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem boundedVariationOn_comp_of_locallyLipschitz_ae_mfderiv
     (γ : ℝ → M) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩

@@ -15,7 +15,7 @@ open scoped ContDiff Topology
 namespace DifferentialGeometry
 namespace Analysis
 
-open CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 private theorem fderiv_inv_of_local
     {X : Type*}

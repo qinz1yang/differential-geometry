@@ -134,9 +134,9 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
 
-namespace MobiusCover
+
 
 def modelOf (z : ℂ) (s : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[(2 + s * z.re) * (z ^ 2).re, (2 + s * z.re) * (z ^ 2).im, s * z.im]
@@ -239,36 +239,36 @@ theorem norm_eq_of_ht (w : ℂ) : ‖w‖ = (5 * ht w + 7) / 4 := by
   rw [ht]
   ring
 
-theorem deck_eq_smul_dir (w : ℂ) : MobiusCover.deck w = -((7 / 2 - ‖w‖) • dir w) := by
-  rw [MobiusCover.deck, dir, smul_smul, div_eq_mul_inv]
+theorem deck_eq_smul_dir (w : ℂ) : PlanarBundleMobiusCover.deck w = -((7 / 2 - ‖w‖) • dir w) := by
+  rw [PlanarBundleMobiusCover.deck, dir, smul_smul, div_eq_mul_inv]
 
-theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖MobiusCover.deck w‖ = 7 / 2 - ‖w‖ := by
+theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖PlanarBundleMobiusCover.deck w‖ = 7 / 2 - ‖w‖ := by
   rw [deck_eq_smul_dir w, norm_neg, norm_smul,
     norm_dir (ne_zero_of_mem_annulus hw), mul_one, Real.norm_eq_abs, abs_of_pos]
   linarith [hw.2]
 
-theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : MobiusCover.deck w ∈ annulus := by
+theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : PlanarBundleMobiusCover.deck w ∈ annulus := by
   rw [annulus, mem_ofPred_eq, norm_deck hw]
   constructor <;> linarith [hw.1, hw.2]
 
-theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (MobiusCover.deck w) = -dir w := by
+theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (PlanarBundleMobiusCover.deck w) = -dir w := by
   rw [dir, norm_deck hw, deck_eq_smul_dir w, smul_neg, smul_smul,
     inv_mul_cancel₀ (by linarith [hw.2]), one_smul]
 
-theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (MobiusCover.deck w) = -ht w := by
+theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (PlanarBundleMobiusCover.deck w) = -ht w := by
   rw [ht, ht, norm_deck hw]
   ring
 
-theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (MobiusCover.deck w) = model w := by
+theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (PlanarBundleMobiusCover.deck w) = model w := by
   rw [model, model, dir_deck hw, ht_deck hw, modelOf_neg]
 
-theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : MobiusCover.deck (MobiusCover.deck w) = w := by
+theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : PlanarBundleMobiusCover.deck (PlanarBundleMobiusCover.deck w) = w := by
   have hd := deck_mem_annulus hw
-  rw [deck_eq_smul_dir (MobiusCover.deck w), norm_deck hw, dir_deck hw]
+  rw [deck_eq_smul_dir (PlanarBundleMobiusCover.deck w), norm_deck hw, dir_deck hw]
   rw [show (7 / 2 - (7 / 2 - ‖w‖) : ℝ) = ‖w‖ by ring, smul_neg, neg_neg, norm_smul_dir]
 
 theorem eq_or_eq_deck_of_model_eq {w w' : ℂ} (hw : w ∈ annulus) (hw' : w' ∈ annulus)
-    (h : model w = model w') : w' = w ∨ w' = MobiusCover.deck w := by
+    (h : model w = model w') : w' = w ∨ w' = PlanarBundleMobiusCover.deck w := by
   rcases eq_of_modelOf_eq (norm_dir (ne_zero_of_mem_annulus hw))
     (norm_dir (ne_zero_of_mem_annulus hw')) (abs_ht_le hw) (abs_ht_le hw') h with
     ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -300,7 +300,7 @@ theorem model_unwrap (z : Circle) (t : unitInterval) : model (unwrap z t) = mobi
   rw [model, dir_unwrap, ht_unwrap, mobiusPoint_eq_modelOf]
 
 theorem unwrap_symm (z : Circle) (t : unitInterval) :
-    unwrap (-z) (unitInterval.symm t) = MobiusCover.deck (unwrap z t) := by
+    unwrap (-z) (unitInterval.symm t) = PlanarBundleMobiusCover.deck (unwrap z t) := by
   rw [deck_eq_smul_dir (unwrap z t), dir_unwrap,
     norm_unwrap, unwrap, unitInterval.coe_symm_eq, Circle.coe_neg, smul_neg]
   congr 2
@@ -396,7 +396,7 @@ theorem contDiffAt_ht {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ ht w :=
 theorem contDiffAt_model {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ model w :=
   contDiff_modelOf.contDiffAt.comp w ((contDiffAt_dir hw).prodMk (contDiffAt_ht hw))
 
-theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ MobiusCover.deck w :=
+theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ PlanarBundleMobiusCover.deck w :=
   (((contDiffAt_const.sub (contDiffAt_norm ℝ hw)).div (contDiffAt_norm ℝ hw)
     (norm_ne_zero_iff.mpr hw)).smul contDiffAt_id).neg
 
@@ -467,7 +467,7 @@ def annEmb (x : annulusSurface.{u}.Carrier) : ℂ := annulusPlanarBase.{u}.embed
 theorem annEmb_apply (x : annulusSurface.{u}.Carrier) : annEmb x = x.val.down := rfl
 
 theorem isSmoothEmbedding_annEmb :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞
       annEmb.{u} :=
   annulusPlanarBase.{u}.isSmoothEmbedding
 
@@ -489,23 +489,23 @@ theorem continuous_annMk {X : Type*} [TopologicalSpace X] {f : X → ℂ} (hf : 
   (continuous_uliftUp.comp hf).subtype_mk _
 
 def annDeck (x : annulusSurface.{u}.Carrier) : annulusSurface.{u}.Carrier :=
-  annMk (MobiusCover.deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
+  annMk (PlanarBundleMobiusCover.deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
 
-theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = MobiusCover.deck (annEmb x) :=
+theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = PlanarBundleMobiusCover.deck (annEmb x) :=
   rfl
 
 theorem annDeck_annDeck (x : annulusSurface.{u}.Carrier) : annDeck (annDeck x) = x :=
   injective_annEmb (deck_deck (annEmb_mem x))
 
 theorem continuous_deck_annEmb :
-    Continuous fun x : annulusSurface.{u}.Carrier => MobiusCover.deck (annEmb x) :=
+    Continuous fun x : annulusSurface.{u}.Carrier => PlanarBundleMobiusCover.deck (annEmb x) :=
   continuous_iff_continuousAt.mpr fun x =>
     (contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x))).continuousAt.comp
       isSmoothEmbedding_annEmb.isEmbedding.continuous.continuousAt
 
 theorem contMDiff_annDeck :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind)
-      (SurfaceModel.model annulusSurface.{u}.kind) ∞ annDeck.{u} := by
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞ annDeck.{u} := by
   refine (ContMDiff.iff_comp_isImmersion isSmoothEmbedding_annEmb.isImmersion).mpr
     ⟨continuous_annMk continuous_deck_annEmb _, fun x => ?_⟩
   exact (contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x))).comp_contMDiffAt
@@ -520,7 +520,7 @@ theorem isOpen_sheet (z₀ : ℂ) : IsOpen (sheet.{u} z₀) :=
 theorem re_annDeck (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x) * conj z₀).re =
       -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖) * (annEmb x * conj z₀).re := by
-  rw [annEmb_annDeck, MobiusCover.deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
+  rw [annEmb_annDeck, PlanarBundleMobiusCover.deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
   ring
 
 theorem re_annDeck_neg_iff (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
@@ -547,7 +547,7 @@ theorem re_annDeck_eq_zero_iff (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
 
 section Cover
 
-variable {B : CompactSurface.{u}} {E : B.Carrier → EuclideanSpace ℝ (Fin 3)}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {E : B.Carrier → EuclideanSpace ℝ (Fin 3)}
 
 theorem model_mem_range (hrange : range E = mobiusModel) (x : annulusSurface.{u}.Carrier) :
     model (annEmb x) ∈ range E :=
@@ -560,7 +560,7 @@ theorem E_cover (hrange : range E = mobiusModel) (x : annulusSurface.{u}.Carrier
     E (cover hrange x) = model (annEmb x) :=
   (model_mem_range hrange x).choose_spec
 
-variable (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model B.kind)
+variable (hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
   𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel)
 
 omit hE hrange in
@@ -579,7 +579,7 @@ theorem continuous_cover : Continuous (cover.{u} hrange) := by
 
 include hE in
 theorem contMDiff_cover :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) (SurfaceModel.model B.kind) ∞
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (cover.{u} hrange) := by
   refine (ContMDiff.iff_comp_isImmersion hE.isImmersion).mpr
     ⟨continuous_cover hE hrange, fun x => ?_⟩
@@ -696,7 +696,7 @@ theorem annEmb_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier
 include hE in
 theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier}
     (hb : b ∈ cover.{u} hrange '' sheet z₀) :
-    ContMDiffAt (SurfaceModel.model B.kind) (SurfaceModel.model annulusSurface.{u}.kind) ∞
+    ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞
       (localSection (E := E) z₀) b := by
   have hO := isOpen_cover_image_sheet hE hrange z₀
   have hev : (fun b' => annEmb (localSection (E := E) z₀ b')) =ᶠ[𝓝 b]
@@ -704,7 +704,7 @@ theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Ca
     filter_upwards [hO.mem_nhds hb] with b' hb'
     exact annEmb_localSection hrange hz₀ hb'
   obtain ⟨x, hx, rfl⟩ := hb
-  have hsm : ContMDiffAt (SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞
+  have hsm : ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞
       (fun b' => localInv z₀ (E b')) (cover hrange x) := by
     have h1 := contDiffAt_localInv hz₀ (annEmb_mem x) hx
     rw [← E_cover hrange x] at h1
@@ -718,12 +718,12 @@ theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Ca
 
 include hE in
 theorem contMDiffOn_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) :
-    ContMDiffOn (SurfaceModel.model B.kind) (SurfaceModel.model annulusSurface.{u}.kind) ∞
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞
       (localSection (E := E) z₀) (cover.{u} hrange '' sheet z₀) :=
   fun _ hb => (contMDiffAt_localSection hE hrange hz₀ hb).contMDiffWithinAt
 
 end Cover
 
-end MobiusCover
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover

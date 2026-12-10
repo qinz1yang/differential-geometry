@@ -47,15 +47,15 @@ private theorem sphereOutwardDeterminant_eq_basisFunDet
 theorem sphereOutwardDeterminant_sphereDiffeo
     (e : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4))) (x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
     (b : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x)) :
-    sphereOutwardDeterminant 3 (sphereDiffeo (n := 3) e x)
-        (b.map (((sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
+    sphereOutwardDeterminant 3 (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x)
+        (b.map (((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv)) =
       LinearMap.det (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4)))
         * sphereOutwardDeterminant 3 x b := by
   have hv : (fun j => Fin.cases (motive := fun _ => (EuclideanSpace ℝ (Fin 4)))
-        ((sphereDiffeo (n := 3) e x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) : (EuclideanSpace ℝ (Fin 4)))
-        (fun k => dIncl (n := 3) (sphereDiffeo (n := 3) e x)
-          ((b.map (((sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
+        ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) : (EuclideanSpace ℝ (Fin 4)))
+        (fun k => dIncl (n := 3) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x)
+          ((b.map (((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
             (by simp) x).toLinearEquiv)) k)) j) =
       (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) ∘
         (fun j => Fin.cases (motive := fun _ => (EuclideanSpace ℝ (Fin 4))) (x : (EuclideanSpace ℝ (Fin 4)))
@@ -63,54 +63,54 @@ theorem sphereOutwardDeterminant_sphereDiffeo
     funext j
     induction j using Fin.cases with
     | zero =>
-      simp only [Function.comp_apply, Fin.cases_zero, sphereDiffeo_coe]
+      simp only [Function.comp_apply, Fin.cases_zero, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
       rfl
     | succ k =>
       simp only [Function.comp_apply, Fin.cases_succ, Module.Basis.map_apply,
         ContinuousLinearEquiv.coe_toLinearEquiv]
       exact mfderiv_incl_sphereDiffeo (n := 3) e x (b k)
-  rw [sphereOutwardDeterminant_eq_basisFunDet (sphereDiffeo (n := 3) e x) _,
+  rw [sphereOutwardDeterminant_eq_basisFunDet (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x) _,
     sphereOutwardDeterminant_eq_basisFunDet x b, hv, Module.Basis.det_comp]
 
-namespace Geometry
+namespace Topology.Manifold
 
 theorem sphereDiffeo_preservesOrientation_of_det_eq_one
     (e : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4)))
     (hdet : LinearMap.det (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) = 1) :
-    (sphereDiffeo (n := 3) e).preservesOrientation
+    (SphereOrthogonalAction.sphereDiffeo (n := 3) e).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)) := by
   intro x
   let L : TangentSpace (𝓡 3) x ≃ₗ[ℝ]
-      TangentSpace (𝓡 3) (sphereDiffeo (n := 3) e x) :=
-    (((sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
+      TangentSpace (𝓡 3) (SphereOrthogonalAction.sphereDiffeo (n := 3) e x) :=
+    (((SphereOrthogonalAction.sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
   let b : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x) :=
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
   have hkey : b.orientation = (sphereOrientation 3 (by decide)).orientation x ↔
       (b.map L).orientation =
-        (sphereOrientation 3 (by decide)).orientation (sphereDiffeo (n := 3) e x) := by
+        (sphereOrientation 3 (by decide)).orientation (SphereOrthogonalAction.sphereDiffeo (n := 3) e x) := by
     rw [sphereOrientation_characterization 3 (by decide) x b,
       sphereOrientation_characterization 3 (by decide) _ (b.map L),
       sphereOutwardDeterminant_sphereDiffeo, hdet, one_mul]
   rcases b.orientation_eq_or_eq_neg
     ((sphereOrientation 3 (by decide)).orientation x) with hb | hb
   · have hmap : (b.map L).orientation =
-        (sphereOrientation 3 (by decide)).orientation (sphereDiffeo (n := 3) e x) :=
+        (sphereOrientation 3 (by decide)).orientation (SphereOrthogonalAction.sphereDiffeo (n := 3) e x) :=
       hkey.mp hb.symm
     change Orientation.map (Fin 3) L ((sphereOrientation 3 (by decide)).orientation x) =
-      (sphereOrientation 3 (by decide)).orientation (sphereDiffeo (n := 3) e x)
+      (sphereOrientation 3 (by decide)).orientation (SphereOrthogonalAction.sphereDiffeo (n := 3) e x)
     rw [hb, ← Module.Basis.orientation_map b L]
     exact hmap
   · have hne : b.orientation ≠ (sphereOrientation 3 (by decide)).orientation x := by
       intro h
       exact Module.Ray.ne_neg_self b.orientation (h.trans hb)
     change Orientation.map (Fin 3) L ((sphereOrientation 3 (by decide)).orientation x) =
-      (sphereOrientation 3 (by decide)).orientation (sphereDiffeo (n := 3) e x)
+      (sphereOrientation 3 (by decide)).orientation (SphereOrthogonalAction.sphereDiffeo (n := 3) e x)
     rw [hb, Orientation.map_neg, ← Module.Basis.orientation_map b L]
     rcases Module.Basis.orientation_eq_or_eq_neg (b.map L)
-      ((sphereOrientation 3 (by decide)).orientation (sphereDiffeo (n := 3) e x)) with
+      ((sphereOrientation 3 (by decide)).orientation (SphereOrthogonalAction.sphereDiffeo (n := 3) e x)) with
       hcon | hcon
     · exact absurd (hkey.mpr hcon.symm) hne
     · exact hcon.symm
 
-end Geometry
+end Topology.Manifold
 end DifferentialGeometry

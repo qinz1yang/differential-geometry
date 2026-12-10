@@ -130,7 +130,7 @@ theorem bounded_measurable_unit_gauge_with_weak_equation
       ‖A w‖ ≤ B)
     (hk : 4 * R * B < 1 / 2) :
     ∃ P : C(closedBall a R, V →L[ℂ] V),
-      P = 1 + CauchyTransform.boundedCoefficientCauchyTransform hR A hA hB hbound P ∧
+      P = 1 + DifferentialGeometry.Analysis.Complex.CauchyTransform.boundedCoefficientCauchyTransform hR A hA hB hbound P ∧
       ‖P - 1‖ ≤ (4 * R * B) / (1 - 4 * R * B) ∧
       (∀ z : closedBall a R, IsUnit (P z)) ∧
       (let P₀ : ℂ → V →L[ℂ] V := fun z =>
@@ -148,7 +148,7 @@ theorem bounded_measurable_unit_gauge_with_weak_equation
            -(∫ w : closedBall a R, (φ (w : ℂ) : ℂ) • (A w * P w)
              ∂(volume.comap ((↑) : closedBall a R → ℂ)))) := by
   obtain ⟨P, hP, hnear, hunit, hintegral⟩ :=
-    CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A hA B hB hbound hk
+    DifferentialGeometry.Analysis.Complex.CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A hA B hB hbound hk
   refine ⟨P, hP, hnear, hunit, ?_⟩
   dsimp only
   refine ⟨fun z => (hintegral z).symm, ?_, ?_⟩

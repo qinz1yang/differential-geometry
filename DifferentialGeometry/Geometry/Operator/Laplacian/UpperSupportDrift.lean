@@ -12,7 +12,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Geometry.Operator.Laplacian
 
 open scoped ContDiff
 
@@ -35,13 +35,13 @@ theorem fderiv_mul_fderiv_apply
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Geometry.Operator.Laplacian
 
 namespace DifferentialGeometry.Geometry.Operator
 
 open Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped ContDiff Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -80,7 +80,7 @@ theorem sum_partialDeriv_chartDensity_invGram_mul_partialDeriv
   simp only [sum_apply]
   apply Finset.sum_congr rfl
   intro j _
-  exact DifferentialGeometry.Analysis.Calculus.fderiv_mul_fderiv_apply
+  exact DifferentialGeometry.Geometry.Operator.Laplacian.fderiv_mul_fderiv_apply
     (hc i j) hψ (chartModelBasis E j) (chartModelBasis E i)
 
 end DifferentialGeometry.Geometry.Operator
@@ -88,8 +88,8 @@ end DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Operator
 
 open Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped ContDiff Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -122,7 +122,7 @@ theorem sum_chartDensity_invGram_mul_iteratedFDeriv_two
     intro j _
     ring
   have hpos : 0 < chartDensityOnE g a y :=
-    chartDensity_pos g a (extChartAt_symm_mem_trivializationAt_baseSet a hy)
+    chartDensity_pos g a (Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a hy)
   have hsum := sum_partialDeriv_chartDensity_invGram_mul_partialDeriv g a hy hf
   rw [Finset.sum_add_distrib] at hsum
   unfold chartVossWeylLaplacian
@@ -139,8 +139,8 @@ end DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Operator
 
 open Set Filter
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped ContDiff Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

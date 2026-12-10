@@ -13,9 +13,8 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
-open Geometry.Curvature
 
 universe u uE uH
 
@@ -27,9 +26,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_inverse_segment
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem basepoint_distance_eq_of_tendsto_inverse_segment
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {Q : PointedRiemannianManifold.{u, uE, uH} I} [ConnectedSpace Q.M]
     {chi : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X Q chi)
@@ -56,34 +55,34 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
   let : IsContinuousRiemannianBundle E (fun x : Q.M => TangentSpace I x) := Q.riemBundle_cont
   let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace I Q.M
   let : T3Space Q.M := inferInstance
-  let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I)
-  have hnorm : Geometry.Riemannian.IsMetricNorm Q.metric :=
-    Geometry.Riemannian.isMetricNorm_of_riemannianBundle Q.metric
+  let : MetricSpace Q.M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I)
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm Q.metric :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle Q.metric
   let : IsRiemannianManifold I Q.M := ⟨fun x y => by
-    rw [edist_dist, Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I)]
-    exact ENNReal.ofReal_toReal (Geometry.Riemannian.Exponential.riemannianEDist_ne_top x y)⟩
+    rw [edist_dist, DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I)]
+    exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top x y)⟩
   let : ∀ i, ConnectedSpace (M i) := fun i => hconnected i
   let : ∀ i, RiemannianBundle (fun x : M i => TangentSpace I x) := fun i => ⟨(g i).toRiemannianMetric⟩
   let : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x) :=
     fun i => ⟨⟨(g i).inner, (g i).contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   let : ∀ i, TopologicalSpace.MetrizableSpace (M i) := fun i => Manifold.metrizableSpace I (M i)
   let : ∀ i, T3Space (M i) := fun i => inferInstance
-  let : ∀ i, MetricSpace (M i) := fun i => Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I)
+  let : ∀ i, MetricSpace (M i) := fun i => DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I)
   let : ∀ i, IsRiemannianManifold I (M i) := fun i => ⟨fun x y => by
-    rw [edist_dist, Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I)]
-    exact ENNReal.ofReal_toReal (Geometry.Riemannian.Exponential.riemannianEDist_ne_top x y)⟩
-  have hnorms (i : ℕ) : Geometry.Riemannian.IsMetricNorm (g i) :=
-    Geometry.Riemannian.isMetricNorm_of_riemannianBundle (g i)
+    rw [edist_dist, DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I)]
+    exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top x y)⟩
+  have hnorms (i : ℕ) : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (g i) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g i)
   have hdist (i : ℕ) (x y : M i) : dist x y = (riemannianEDistOf (g i) x y).toReal := by
     rw [riemannianEDistOf_eq_riemannianEDist (g i) (hnorms i)]
-    exact Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I) x y
+    exact DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I) x y
   let G : ∀ i, PartialDiffeomorph I I Q.M (M i) ∞ := fun i => F.partialDiffeomorph i
   have hupper : ∀ K : Set Q.M, IsCompact K → ∀ L : ℝ, 1 < L → ∀ᶠ i in atTop,
       (∀ x ∈ K, ContMDiffAt I I 1 (G i) x) ∧
       ∀ x ∈ K, ∀ v : TangentSpace I x,
         ‖mfderiv I I (G i) x v‖ₑ ≤ ENNReal.ofReal L * ‖v‖ₑ := by
     intro K hK L hL
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C hreference K hK
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C hreference K hK
       (L ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with i hi
     refine ⟨fun x hx => ((G i).contMDiffOn_toFun.contMDiffAt
@@ -105,7 +104,7 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
         (1 - e) * Q.metric.inner x v v ≤ (g i).inner (G i x)
           (mfderiv I I (G i) x v) (mfderiv I I (G i) x v) := by
     intro K hK e he
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C hreference K hK e he
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C hreference K hK e he
     filter_upwards [eventually_ge_atTop N] with i hi
     refine ⟨(hN i hi).1, fun x hx v => ?_⟩
     have hh := (abs_le.mp ((hN i hi).2 x hx v)).1
@@ -168,7 +167,7 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
     apply hh.congr'
     filter_upwards [hb] with i hi
     exact (hdeltaDist i hi s hs t ht).symm
-  have hresult := PartialDiffeomorph.tendsto_dist_symm_curve_of_compact_metric_bounds
+  have hresult := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.tendsto_dist_symm_curve_of_compact_metric_bounds
     G Q.metric g hnorm hnorms hlower hupper delta hdeltaLip
     (hfull.mono fun _ h _ ht => (h _ ht).1)
     ⟨K, hK, hfull.mono fun _ h _ ht => (h _ ht).2⟩ hdistlim
@@ -185,8 +184,8 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
   have hqlim := (tendsto_const_nhds : Tendsto (fun _ : ℕ => Q.basepoint) atTop (𝓝 Q.basepoint)).dist hq
   have heq : dist Q.basepoint q = d := tendsto_nhds_unique hqlim hresult
   rw [← heq, riemannianEDistOf_eq_riemannianEDist Q.metric hnorm]
-  exact (Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I) Q.basepoint q).symm
+  exact (DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I) Q.basepoint q).symm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 end

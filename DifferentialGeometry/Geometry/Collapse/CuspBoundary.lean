@@ -10,9 +10,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
 open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse

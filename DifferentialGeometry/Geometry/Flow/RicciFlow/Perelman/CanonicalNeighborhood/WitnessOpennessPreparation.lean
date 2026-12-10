@@ -54,10 +54,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -66,8 +66,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.exists_common_source_slab
@@ -85,27 +85,27 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) :
     ∃ (U : TopologicalSpace.Opens W.model.M)
-      (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2),
+      (A B : ℕ → ℝ → Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2),
       riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
         (modelRadius eps + 1) ⊆ U ∧ (U : Set W.model.M) ⊆ W.embedding.source ∧
-      (∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      (∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         A 0 s y v = (S.metric s).inner (W.embedding y)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1))) ∧
-      (∀ s, B 0 s = metricTensorField (W.model.S.metric s)) ∧
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 0)) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 1))) ∧
+      (∀ s, B 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (W.model.S.metric s)) ∧
       (∀ q s, s ∈ Icc c b → ∀ y,
         HasDerivWithinAt (fun r => A q r y) (A (q + 1) s y) (Icc c b) s) ∧
       (∀ q s, s ∈ Icc (-2 * modelDepth eps - 1) 0 → ∀ y,
         HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y)
           (Icc (-2 * modelDepth eps - 1) 0) s) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (W.model.atTime 0)
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   let K := riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps + 1)
   have hK : IsCompact K := RiemannianMetricComplete.closedEBall_isCompact hcomplete _ _
   obtain ⟨chi, hchi, _hcompact, hchiOne, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := Topology.Manifold.ThreeSpaceModel) hK W.embedding.open_source W.buffered_ball
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hK W.embedding.open_source W.buffered_ball
   obtain ⟨V, hV, hKV, hVone⟩ := mem_nhdsSet_iff_exists.mp hchiOne
   let U : TopologicalSpace.Opens W.model.M := ⟨V ∩ W.embedding.source, hV.inter W.embedding.open_source⟩
   have hKU : K ⊆ U := fun y hy => ⟨hKV hy, W.buffered_ball hy⟩
@@ -114,10 +114,10 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
   obtain ⟨A, hA₀, _hout, hA⟩ := exists_closedWindow_pullback_metric_time_tower S hS
     hac hcb hslab hreg W.embedding chi hchi hsupp
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
-  have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.carrier := by
+  have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     intro r hr
     exact hr.2
-  have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.regular := by
+  have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
     intro r hr
     exact hr.2
   obtain ⟨B, hB₀, hB⟩ := exists_closedWindow_metric_time_fields W.model.S W.model.isSolution
@@ -189,9 +189,9 @@ theorem WindowedModelWitness.eventually_admissible_recentering
     have hh := hscalar.tendsto.comp hInvLim
     rw [hcone] at hh
     exact hh
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (W.model.atTime 0)
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hBuff := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.metric 0) hcomplete
     W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source

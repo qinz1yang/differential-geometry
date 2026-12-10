@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -65,10 +64,10 @@ private theorem bracket_const_eq_zero (z v w : E) :
 
 omit [FiniteDimensional Real E] in
 private theorem tangentConst_model (z v : E) :
-    DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)) =
+    DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)) =
       constantModelVectorField v := by
   funext y
-  unfold TensorLieDeriv.tangentConstInChart
+  unfold TensorNabla.tangentConstInChart
   rw [TangentBundle.symmL_trivializationAt_eq_core
     (I := 𝓘(Real, E)) (b₀ := z) (b := y) (by
       rw [chartAt_self_eq]
@@ -89,7 +88,7 @@ theorem const_flat_eq_koszul
             (constantModelVectorField w) z)
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) z).symm v))) =
-      MetricKoszul.koszulCov (fderiv Real B z) v w := by
+      Geodesic.Equation.koszulCov (fderiv Real B z) v w := by
   apply ContinuousLinearMap.ext
   intro u
   have hv := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self
@@ -100,9 +99,9 @@ theorem const_flat_eq_koszul
     (I := 𝓘(Real, E)) z (constantModelVectorField u z)
   have hKos := leviCivitaConnection_inner_eq_koszulScalar
     (I := 𝓘(Real, E)) g
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)))
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField w z)))
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField u z))) z hv hw hu
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)))
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField w z)))
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField u z))) z hv hw hu
   rw [tangentConst_model z v, tangentConst_model z w,
     tangentConst_model z u] at hKos
   have hwu :
@@ -140,7 +139,7 @@ theorem const_flat_eq_koszul
   simp only [map_zero, sub_zero, add_zero] at hKos
   rw [dir_const_eval2 hBdiff u v w, dir_const_eval2 hBdiff u w v,
     dir_const_eval2 hBdiff w u v] at hKos
-  rw [MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply]
   exact hKos
 
 theorem const_flat_eq_nhds
@@ -154,7 +153,7 @@ theorem const_flat_eq_nhds
             (constantModelVectorField w) z)
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) z).symm v))) =
-      MetricKoszul.koszulCov (fderiv Real B z) v w := by
+      Geodesic.Equation.koszulCov (fderiv Real B z) v w := by
   classical
   obtain ⟨U, hU_mem, hU_eq⟩ := hB.exists_mem
   let B' : E → E →L[Real] E →L[Real] Real :=
@@ -187,7 +186,7 @@ theorem const_cov_eq_nhds
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
-      MetricKoszul.koszulVec hco (fderiv Real B z) v w := by
+      Geodesic.Equation.koszulVec hco (fderiv Real B z) v w := by
   calc
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
         ((leviCivitaConnection (I := 𝓘(Real, E)) g
@@ -201,9 +200,9 @@ theorem const_cov_eq_nhds
               ((tangentSpaceModelContinuousLinearEquiv
                 (I := 𝓘(Real, E)) z).symm v)))) :=
       (hco.sharp_apply _).symm
-    _ = hco.sharp (MetricKoszul.koszulCov (fderiv Real B z) v w) := by
+    _ = hco.sharp (Geodesic.Equation.koszulCov (fderiv Real B z) v w) := by
       rw [const_flat_eq_nhds g B hB hBdiff v w]
-    _ = MetricKoszul.koszulVec hco (fderiv Real B z) v w := rfl
+    _ = Geodesic.Equation.koszulVec hco (fderiv Real B z) v w := rfl
 
 theorem const_cov_eq_koszul
     (g : SmoothRiemannianMetric 𝓘(Real, E) E)
@@ -216,7 +215,7 @@ theorem const_cov_eq_koszul
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
-      MetricKoszul.koszulVec hco (fderiv Real B z) v w := by
+      Geodesic.Equation.koszulVec hco (fderiv Real B z) v w := by
   exact const_cov_eq_nhds g B (Filter.Eventually.of_forall hB) hBdiff hco v w
 
 theorem cov_eq_fderiv_add
@@ -238,7 +237,7 @@ theorem cov_eq_fderiv_add
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
       fderiv Real V z v +
-        MetricKoszul.koszulVec hco (fderiv Real B z) v (V z) := by
+        Geodesic.Equation.koszulVec hco (fderiv Real B z) v (V z) := by
   let Vfield : (y : E) → TangentSpace 𝓘(Real, E) y := fun y ↦
     (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) y).symm (V y)
   have hzgood : z ∈ chartLeviCivitaGoodSet (I := 𝓘(Real, E)) z :=
@@ -252,9 +251,9 @@ theorem cov_eq_fderiv_add
     exact (tangentSpaceModelContinuousLinearEquiv
       (I := 𝓘(Real, E)) y).apply_symm_apply (V y)
   have hcorr :
-      Geometry.Riemannian.Geodesic.chartChristoffelContraction
+      DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
           (I := 𝓘(Real, E)) g z v (V z) z =
-        MetricKoszul.koszulVec hco (fderiv Real B z) v (V z) := by
+        Geodesic.Equation.koszulVec hco (fderiv Real B z) v (V z) := by
     rw [← const_cov_eq_contr g z z v (V z)]
     exact const_cov_eq_nhds g B hB hBdiff hco v (V z)
   change tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z

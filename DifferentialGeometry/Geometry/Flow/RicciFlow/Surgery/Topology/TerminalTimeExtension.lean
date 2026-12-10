@@ -52,14 +52,15 @@ import all Mathlib.Topology.VectorBundle.Constructions
 noncomputable section
 
 open Filter Set Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -67,7 +68,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def TerminalLimitMetric.extendedMetric (L : G.TerminalLimitMetric) (t : ℝ) :
-    SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen :=
   if t < s then (G.flow.metric t).restrictOpen G.terminalRegularOpen else L.metric
 
 @[simp] theorem TerminalLimitMetric.extendedMetric_terminal (L : G.TerminalLimitMetric) :
@@ -95,38 +96,38 @@ private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 
   exact hprod.trans_lt (half_lt_self hε)
 
 private theorem chartGramPi_jets_continuousOn
-    (g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
-    (p : G.terminalRegularOpen) {J : Set ℝ} {V : Set ThreeSpace}
-    (hVt : V ⊆ (extChartAt ThreeModel p).target) (r : ℕ)
-    (hjets : ∀ i j : Fin (Module.finrank ℝ ThreeSpace), ContinuousOn
-      (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen)
+    (p : G.terminalRegularOpen) {J : Set ℝ} {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hVt : V ⊆ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) (r : ℕ)
+    (hjets : ∀ i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), ContinuousOn
+      (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
+        (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j) q.2)
       (J ×ˢ V)) :
-    ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-      (chartGramPi (I := ThreeModel) (g q.1) p) q.2) (J ×ˢ V) := by
-  let L₁ : (∀ _ : Fin (Module.finrank ℝ ThreeSpace), ThreeSpace [×r]→L[ℝ] ℝ) ≃ₗᵢ[ℝ]
-      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
+    ContinuousOn (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
+      (chartGramPi (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p) q.2) (J ×ˢ V) := by
+  let L₁ : (∀ _ : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace [×r]→L[ℝ] ℝ) ≃ₗᵢ[ℝ]
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ℝ) :=
     ContinuousMultilinearMap.piₗᵢ _ _
-  let L₂ : (∀ _ : Fin (Module.finrank ℝ ThreeSpace),
-      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → ℝ)) ≃ₗᵢ[ℝ]
-      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
+  let L₂ : (∀ _ : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ℝ)) ≃ₗᵢ[ℝ]
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ℝ) :=
     ContinuousMultilinearMap.piₗᵢ _ _
   have hrows : ContinuousOn (fun q i => L₁ (fun j => iteratedFDeriv ℝ r
-      (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2)) (J ×ˢ V) := by
+      (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j) q.2)) (J ×ˢ V) := by
     exact continuousOn_pi.mpr fun i => L₁.continuous.comp_continuousOn
       (continuousOn_pi.mpr fun j => hjets i j)
   have hmatrix := L₂.continuous.comp_continuousOn hrows
   refine hmatrix.congr fun q hq => ?_
-  have hentryCD (i j : Fin (Module.finrank ℝ ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
-      (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2 :=
-    ((chartGramOnE_contDiffOn (I := ThreeModel) (g q.1) p i j).contDiffAt
-      ((isOpen_extChartAt_target (I := ThreeModel) p).mem_nhds (hVt hq.2))).of_le
+  have hentryCD (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
+      (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j) q.2 :=
+    ((chartGramOnE_contDiffOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j).contDiffAt
+      ((isOpen_extChartAt_target (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).mem_nhds (hVt hq.2))).of_le
         (by exact_mod_cast le_top)
-  have hrowCD (i : Fin (Module.finrank ℝ ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
-      (fun z j => chartGramOnE (I := ThreeModel) (g q.1) p i j z) q.2 :=
+  have hrowCD (i : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
+      (fun z j => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j z) q.2 :=
     contDiffAt_pi' fun j => hentryCD i j
-  rw [show chartGramPi (I := ThreeModel) (g q.1) p =
-      (fun z i j => chartGramOnE (I := ThreeModel) (g q.1) p i j z) from rfl,
+  rw [show chartGramPi (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p =
+      (fun z i j => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j z) from rfl,
     iteratedFDeriv_pi hrowCD le_rfl]
   simp only [L₁, L₂, ContinuousMultilinearMap.piₗᵢ_apply]
   apply congrArg ContinuousMultilinearMap.pi
@@ -134,60 +135,60 @@ private theorem chartGramPi_jets_continuousOn
   exact iteratedFDeriv_pi (fun j => hentryCD i j) le_rfl
 
 private theorem chartGramPi_contDiffOn_of_spatialJets
-    (g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
-    (p : G.terminalRegularOpen) {a b : ℝ} {V : Set ThreeSpace}
-    (hab : a < b) (hV : IsOpen V) (hVt : V ⊆ (extChartAt ThreeModel p).target)
-    (hjets : ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ ThreeSpace), ContinuousOn
-      (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2) (Icc a b ×ˢ V))
-    (hpde : ∀ t ∈ Ioo a b, ∀ x : G.terminalRegularOpen, ∀ v w : TangentSpace ThreeModel x,
-      HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (I := ThreeModel) (g t) x v w) t) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => chartGramPi (I := ThreeModel) (g q.1) p q.2)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen)
+    (p : G.terminalRegularOpen) {a b : ℝ} {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hab : a < b) (hV : IsOpen V) (hVt : V ⊆ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target)
+    (hjets : ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), ContinuousOn
+      (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
+        (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p i j) q.2) (Icc a b ×ˢ V))
+    (hpde : ∀ t ∈ Ioo a b, ∀ x : G.terminalRegularOpen, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) x v w) t) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => chartGramPi (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g q.1) p q.2)
       (Icc a b ×ˢ V) := by
-  let Gm : ℝ → ThreeSpace → (Fin (Module.finrank ℝ ThreeSpace) → Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
-    fun t => chartGramPi (I := ThreeModel) (g t) p
-  let Ω : Set (MatJet ThreeSpace (Module.finrank ℝ ThreeSpace)) :=
+  let Gm : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ℝ) :=
+    fun t => chartGramPi (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) p
+  let Ω : Set (Coordinates.MetricJet.MatJet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :=
     {z | (Matrix.of z.1).det ≠ 0}
   have hstatic (t : ℝ) : ContDiffOn ℝ ∞ (Gm t) V :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-      (chartGramOnE_contDiffOn (I := ThreeModel) (g t) p i j).mono hVt
-  have hdet : Continuous (fun z : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) =>
+      (chartGramOnE_contDiffOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) p i j).mono hVt
+  have hdet : Continuous (fun z : Coordinates.MetricJet.MatJet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =>
       (Matrix.of z.1).det) :=
-    (contDiff_det_of_entries (fun z : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) =>
-        Matrix.of z.1) (fun i j => contDiff_jetVal i j)).continuous
+    (contDiff_det_of_entries (fun z : Coordinates.MetricJet.MatJet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =>
+        Matrix.of z.1) (fun i j => Coordinates.MetricJet.contDiff_jetVal i j)).continuous
   have hΩ : IsOpen Ω := by
     simpa only [Ω, Set.mem_ofPred_eq] using
       (isOpen_ne_fun hdet (continuous_const : Continuous
-        (fun _ : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) => (0 : ℝ))))
-  have hΦ : ContDiffOn ℝ ∞ (jetRicciFlow (chartModelBasis ThreeSpace)) Ω :=
-    fun z hz => (contDiffAt_jetRicciFlow (chartModelBasis ThreeSpace) hz).contDiffWithinAt
-  have hmap : MapsTo (fun q : ℝ × ThreeSpace => jet2 (Gm q.1) q.2) (Icc a b ×ˢ V) Ω := by
+        (fun _ : Coordinates.MetricJet.MatJet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) => (0 : ℝ))))
+  have hΦ : ContDiffOn ℝ ∞ (Coordinates.MetricJet.jetRicciFlow (Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) Ω :=
+    fun z hz => (Coordinates.MetricJet.contDiffAt_jetRicciFlow (Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) hz).contDiffWithinAt
+  have hmap : MapsTo (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => jet2 (Gm q.1) q.2) (Icc a b ×ˢ V) Ω := by
     rintro ⟨t, y⟩ ⟨_, hy⟩
-    have hbase : (extChartAt ThreeModel p).symm y ∈
-        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet := by
+    have hbase : (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y ∈
+        (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet := by
       rw [trivializationAt_baseSet_eq_chartAt_source]
-      have hs := (extChartAt ThreeModel p).map_target (hVt hy)
-      rwa [extChartAt_source_eq_chartAt_source (I := ThreeModel)] at hs
+      have hs := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).map_target (hVt hy)
+      rwa [extChartAt_source_eq_chartAt_source (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)] at hs
     have heq : Matrix.of (jet2 (Gm t) y).1 =
-        chartGramMatrix (I := ThreeModel) (g t) p ((extChartAt ThreeModel p).symm y) := by
+        chartGramMatrix (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) p ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y) := by
       ext i j
       rfl
     change (Matrix.of (jet2 (Gm t) y).1).det ≠ 0
     rw [heq]
-    exact (chartGramMatrix_det_pos (I := ThreeModel) (g t) p hbase).ne'
+    exact (chartGramMatrix_det_pos (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) p hbase).ne'
   have htime : ∀ t ∈ Ioo a b, ∀ y ∈ V,
-      HasDerivAt (fun s => Gm s y) (jetRicciFlow (chartModelBasis ThreeSpace) (jet2 (Gm t) y)) t := by
+      HasDerivAt (fun s => Gm s y) (Coordinates.MetricJet.jetRicciFlow (Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (jet2 (Gm t) y)) t := by
     intro t ht y hy
     have hyt := hVt hy
-    have hyint : y ∈ interior (extChartAt ThreeModel p).target :=
-      (isOpen_extChartAt_target (I := ThreeModel) p).interior_eq.symm ▸ hyt
-    have hsrc := (extChartAt ThreeModel p).map_target hyt
-    have hxy := (extChartAt ThreeModel p).right_inv hyt
-    have hbase : (extChartAt ThreeModel p).symm y ∈
-        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet := by
-      rw [trivializationAt_baseSet_eq_chartAt_source, ← extChartAt_source_eq_chartAt_source (I := ThreeModel)]
+    have hyint : y ∈ interior (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target :=
+      (isOpen_extChartAt_target (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).interior_eq.symm ▸ hyt
+    have hsrc := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).map_target hyt
+    have hxy := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).right_inv hyt
+    have hbase : (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y ∈
+        (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet := by
+      rw [trivializationAt_baseSet_eq_chartAt_source, ← extChartAt_source_eq_chartAt_source (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)]
       exact hsrc
-    have hgood : (extChartAt ThreeModel p).symm y ∈ chartLeviCivitaGoodSet (I := ThreeModel) p :=
+    have hgood : (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y ∈ chartLeviCivitaGoodSet (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p :=
       mem_chartLeviCivitaGoodSet_iff.mpr ⟨hsrc, hbase, by simpa only [hxy] using hyint⟩
     have hAt := (hstatic t).contDiffAt (hV.mem_nhds hy)
     have hG1 : ∀ᶠ z in 𝓝 y, DifferentiableAt ℝ (Gm t) z := by
@@ -196,47 +197,47 @@ private theorem chartGramPi_contDiffOn_of_spatialJets
     have hG2 : DifferentiableAt ℝ (fun z => fderiv ℝ (Gm t) z) y :=
       (hAt.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)
     refine hasDerivAt_pi.mpr fun i => hasDerivAt_pi.mpr fun j => ?_
-    have hmetric := hpde t ht ((extChartAt ThreeModel p).symm y)
-      (chartBasisVecFiber (I := ThreeModel) p i ((extChartAt ThreeModel p).symm y))
-      (chartBasisVecFiber (I := ThreeModel) p j ((extChartAt ThreeModel p).symm y))
-    have hentry := chartGramEntryPDE_of_metricPDE (I := ThreeModel) g p hgood hxy i j
+    have hmetric := hpde t ht ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p i ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p j ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y))
+    have hentry := chartGramEntryPDE_of_metricPDE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g p hgood hxy i j
       (sL := Ioo a b) hmetric.hasDerivWithinAt
-    have hflow := jetRicciFlow_chartGram (I := ThreeModel) (g t) p hyint
+    have hflow := jetRicciFlow_chartGram (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g t) p hyint
       (hAt.differentiableAt (by simp)) hG1 hG2 i j
     exact (hentry.hasDerivAt (isOpen_Ioo.mem_nhds ht)).congr_deriv hflow.symm
   exact (DifferentialGeometry.Analysis.contDiffOn_and_equation_Icc_of_spatial_jets
-    Gm a b hab V hV (jetRicciFlow (chartModelBasis ThreeSpace)) Ω hΩ hΦ hmap
+    Gm a b hab V hV (Coordinates.MetricJet.jetRicciFlow (Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) Ω hΩ hΦ hmap
       (fun t _ => hstatic t)
     (fun r => chartGramPi_jets_continuousOn g p hVt r (hjets r)) htime).1
 
 theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen)
-    (hxchart : x ∈ (chartAt ThreeSpace p).source) :
-    ∃ W : Set ThreeSpace, IsOpen W ∧ extChartAt ThreeModel p x ∈ W ∧
-      W ⊆ (extChartAt ThreeModel p).target ∧
-      ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ ThreeSpace),
+    (hxchart : x ∈ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p).source) :
+    ∃ W : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, IsOpen W ∧ extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p x ∈ W ∧
+      W ⊆ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target ∧
+      ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
         TendstoUniformlyOn (fun t => iteratedFDeriv ℝ r
-          (chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := ThreeModel) L.metric p i j))
+          (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric t) p i j))
+          (iteratedFDeriv ℝ r (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) L.metric p i j))
           (𝓝[<] s) W := by
   let _ : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   obtain ⟨K, hK, hxK, hKchart⟩ := exists_compact_between isCompact_singleton
-    (chartAt ThreeSpace p).open_source (singleton_subset_iff.mpr hxchart)
-  let W : Set ThreeSpace := (extChartAt ThreeModel p).target ∩
-    (extChartAt ThreeModel p).symm ⁻¹' interior K
-  have hW : IsOpen W := (continuousOn_extChartAt_symm (I := ThreeModel) p).isOpen_inter_preimage
-    (isOpen_extChartAt_target (I := ThreeModel) p) isOpen_interior
-  have hxs : x ∈ (extChartAt ThreeModel p).source := by
+    (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p).open_source (singleton_subset_iff.mpr hxchart)
+  let W : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target ∩
+    (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm ⁻¹' interior K
+  have hW : IsOpen W := (continuousOn_extChartAt_symm (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).isOpen_inter_preimage
+    (isOpen_extChartAt_target (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p) isOpen_interior
+  have hxs : x ∈ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).source := by
     simpa only [extChartAt_source] using hxchart
-  have hxW : extChartAt ThreeModel p x ∈ W := by
-    refine ⟨(extChartAt ThreeModel p).map_source hxs, ?_⟩
-    change (extChartAt ThreeModel p).symm (extChartAt ThreeModel p x) ∈ interior K
-    rw [(extChartAt ThreeModel p).left_inv hxs]
+  have hxW : extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p x ∈ W := by
+    refine ⟨(extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).map_source hxs, ?_⟩
+    change (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p x) ∈ interior K
+    rw [(extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).left_inv hxs]
     exact hxK (mem_singleton x)
   refine ⟨W, hW, hxW, inter_subset_left, ?_⟩
   intro r i j
-  obtain ⟨C, hC, hbound⟩ := chartJet_sub_le (I := ThreeModel) L.metric p hK hKchart r
+  obtain ⟨C, hC, hbound⟩ := Compactness.chartJet_sub_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) L.metric p hK hKchart r
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
   let δ := ε / (2 * (C + 1) * ((r : ℝ) + 1))
@@ -251,9 +252,9 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
   have htime : ∀ᶠ t in 𝓝[<] s, t < s := self_mem_nhdsWithin
   filter_upwards [hall, htime] with t ht hts
   intro y hy
-  let z := (extChartAt ThreeModel p).symm y
+  let z := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y
   have hzK : z ∈ K := interior_subset hy.2
-  have hzy : extChartAt ThreeModel p z = y := (extChartAt ThreeModel p).right_inv hy.1
+  have hzy : extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p z = y := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).right_inv hy.1
   have hsum : (∑ q ∈ Finset.range (r + 1), metricDerivNorm q
       ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric z) ≤
       ((r : ℝ) + 1) * δ := by
@@ -271,46 +272,46 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
 theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b)
     (p : G.terminalRegularOpen) (r : ℕ)
-    (i j : Fin (Module.finrank ℝ ThreeSpace)) :
-    ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-      (chartGramOnE (I := ThreeModel) (L.extendedMetric q.1) p i j) q.2)
-      (Icc b s ×ˢ (extChartAt ThreeModel p).target) := by
+    (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
+    ContinuousOn (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
+      (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric q.1) p i j) q.2)
+      (Icc b s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) := by
   rintro ⟨t, y⟩ ⟨ht, hy⟩
   by_cases hts : t = s
   · subst t
-    have hxchart : (extChartAt ThreeModel p).symm y ∈ (chartAt ThreeSpace p).source := by
-      simpa only [extChartAt_source] using (extChartAt ThreeModel p).map_target hy
+    have hxchart : (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y ∈ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p).source := by
+      simpa only [extChartAt_source] using (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).map_target hy
     obtain ⟨W, hW, hyW, _, hlim⟩ := L.chartGram_jets_tendsto_terminal
-      p ((extChartAt ThreeModel p).symm y) hxchart
-    rw [(extChartAt ThreeModel p).right_inv hy] at hyW
+      p ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm y) hxchart
+    rw [(extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).right_inv hy] at hyW
     have hspatial : ContinuousAt
-        (iteratedFDeriv ℝ r (chartGramOnE (I := ThreeModel) L.metric p i j)) y :=
-      ((chartGramOnE_contDiffOn (I := ThreeModel) L.metric p i j).contDiffAt
-        ((isOpen_extChartAt_target (I := ThreeModel) p).mem_nhds hy)).continuousAt_iteratedFDeriv
+        (iteratedFDeriv ℝ r (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) L.metric p i j)) y :=
+      ((chartGramOnE_contDiffOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) L.metric p i j).contDiffAt
+        ((isOpen_extChartAt_target (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).mem_nhds hy)).continuousAt_iteratedFDeriv
         (by exact_mod_cast le_top)
     have hlim' : TendstoUniformlyOn (fun t => iteratedFDeriv ℝ r
-        (chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j))
-        (iteratedFDeriv ℝ r (chartGramOnE (I := ThreeModel) (L.extendedMetric s) p i j))
+        (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric t) p i j))
+        (iteratedFDeriv ℝ r (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric s) p i j))
         (𝓝[<] s) W := by simpa only [L.extendedMetric_terminal] using hlim r i j
     have hlocal := continuousWithinAt_prod_of_tendstoUniformlyOn hlim'
       (by simpa only [L.extendedMetric_terminal] using hspatial.continuousWithinAt)
-    have hfull : ContinuousWithinAt (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := ThreeModel) (L.extendedMetric q.1) p i j) q.2)
-        (Iic s ×ˢ (univ : Set ThreeSpace)) (s, y) := by
+    have hfull : ContinuousWithinAt (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
+        (chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric q.1) p i j) q.2)
+        (Iic s ×ˢ (univ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (s, y) := by
       simpa only [ContinuousWithinAt, nhdsWithin_prod_eq, nhdsWithin_univ,
         nhdsWithin_eq_nhds.mpr (hW.mem_nhds hyW)] using hlocal
     exact hfull.mono (fun q hq => ⟨hq.1.2, mem_univ _⟩)
   · have htreg : t ∈ Ico a s := ⟨hab.trans ht.1, lt_of_le_of_ne ht.2 hts⟩
-    have hsmooth := chartGramOnE_joint_contDiffOn
+    have hsmooth := DifferentialGeometry.Geometry.Metric.Family.chartGramOnE_joint_contDiffOn
       (fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen) (Ico a s)
       (G.smoothUpTo.restrictOpen_jointContMDiffOn G.terminalRegularOpen) p i j
     have hjet := DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
-      (G := fun t y => chartGramOnE (I := ThreeModel)
+      (G := fun t y => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen) p i j y)
       (isOpen_extChartAt_target p) hsmooth r
     have hlocal := hjet.continuousOn (t, y) ⟨htreg, hy⟩
-    have hregion : (Ico a s ×ˢ (extChartAt ThreeModel p).target) ∈
-        𝓝[Icc b s ×ˢ (extChartAt ThreeModel p).target] (t, y) := by
+    have hregion : (Ico a s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) ∈
+        𝓝[Icc b s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target] (t, y) := by
       filter_upwards [self_mem_nhdsWithin,
         nhdsWithin_le_nhds (continuous_fst.continuousAt.preimage_mem_nhds
           (Iio_mem_nhds htreg.2))] with q hq htq
@@ -322,17 +323,17 @@ theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
 
 theorem TerminalLimitMetric.extendedMetric_hasDerivAt
     (L : G.TerminalLimitMetric) {t : ℝ} (ht : t ∈ Ioo a s)
-    (x : G.terminalRegularOpen) (v w : TangentSpace ThreeModel x) :
+    (x : G.terminalRegularOpen) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivAt (fun u => (L.extendedMetric u).inner x v w)
       (-2 * ricciTensor (L.extendedMetric t) x v w) t := by
-  have hd := metricDerivAt G.flow G.equation ⟨t, ht⟩ x.1 v w
+  have hd := RicciFlow.metricDerivAt G.flow G.equation ⟨t, ht⟩ x.1 v w
   have hric := metricRicciAt_apply_eq_ricciTensor (G.flow.metric t) x.1 v w
-  dsimp only [SolutionFamily.ricciAt] at hd
+  dsimp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] at hd
   erw [hric] at hd
   have hderiv : HasDerivAt
       (fun u => ((G.flow.metric u).restrictOpen G.terminalRegularOpen).inner x v w)
       (-2 * ricciTensor ((G.flow.metric t).restrictOpen G.terminalRegularOpen) x v w) t := by
-    simpa only [SolutionFamily.family_metric, SmoothRiemannianMetric.restrictOpen_inner,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, SmoothRiemannianMetric.restrictOpen_inner,
       DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
       DifferentialGeometry.mfderiv_subtype_val_apply] using hd
   rw [L.extendedMetric_before ht.2]
@@ -342,10 +343,10 @@ theorem TerminalLimitMetric.extendedMetric_hasDerivAt
 
 theorem TerminalLimitMetric.chartGram_contDiffOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
-    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ ThreeSpace)) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace =>
-      chartGramOnE (I := ThreeModel) (L.extendedMetric q.1) p i j q.2)
-      (Icc b s ×ˢ (extChartAt ThreeModel p).target) := by
+    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
+      chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric q.1) p i j q.2)
+      (Icc b s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) := by
   have hpde := fun t (ht : t ∈ Ioo b s) x v w =>
     L.extendedMetric_hasDerivAt ⟨hab.trans_lt ht.1, ht.2⟩ x v w
   have hfull := chartGramPi_contDiffOn_of_spatialJets L.extendedMetric p hbs
@@ -355,58 +356,58 @@ theorem TerminalLimitMetric.chartGram_contDiffOn_closed
 
 theorem TerminalLimitMetric.extendedMetric_jointContMDiffOn
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × G.terminalRegularOpen =>
         (⟨q.2, (L.extendedMetric q.1).inner q.2⟩ :
-          TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ]
-              TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ]
+              TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (Icc b s ×ˢ (univ : Set G.terminalRegularOpen)) := by
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on L.extendedMetric (Icc b s)
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on L.extendedMetric (Icc b s)
   intro p i j
   have hgram := L.chartGram_contDiffOn_closed hab hbs p i j
   have hsource {y : G.terminalRegularOpen}
-      (hy : y ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
-      y ∈ (extChartAt ThreeModel p).source := by
+      (hy : y ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet) :
+      y ∈ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).source := by
     rwa [extChartAt_source_eq_chartAt_source,
-      ← trivializationAt_baseSet_eq_chartAt_source (I := ThreeModel)]
-  have harg : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ × ThreeSpace)) ∞
-      (fun q : ℝ × G.terminalRegularOpen => (q.1, extChartAt ThreeModel p q.2))
-      (Icc b s ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) := by
+      ← trivializationAt_baseSet_eq_chartAt_source (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)]
+  have harg : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (𝓘(ℝ, ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ∞
+      (fun q : ℝ × G.terminalRegularOpen => (q.1, extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p q.2))
+      (Icc b s ×ˢ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet) := by
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
     exact contMDiffOn_fst.prodMk
-      ((contMDiffOn_extChartAt (I := ThreeModel) (x := p)).comp contMDiffOn_snd
+      ((contMDiffOn_extChartAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x := p)).comp contMDiffOn_snd
         (fun q hq => by
           simpa only [Set.mem_preimage, trivializationAt_baseSet_eq_chartAt_source] using hq.2))
   have hh := hgram.contMDiffOn.comp harg (fun q hq =>
-    ⟨hq.1, (extChartAt ThreeModel p).map_source (hsource hq.2)⟩)
+    ⟨hq.1, (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).map_source (hsource hq.2)⟩)
   apply hh.congr
   intro q hq
   change chartGramMatrix (L.extendedMetric q.1) p q.2 i j =
     chartGramMatrix (L.extendedMetric q.1) p
-      ((extChartAt ThreeModel p).symm (extChartAt ThreeModel p q.2)) i j
-  rw [(extChartAt ThreeModel p).left_inv (hsource hq.2)]
+      ((extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).symm (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p q.2)) i j
+  rw [(extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).left_inv (hsource hq.2)]
 
 theorem TerminalLimitMetric.chartGram_timeJets_contDiffOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
-    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ ThreeSpace)) (m : ℕ) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => iteratedDerivWithin m
-      (fun t => chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j q.2)
-      (Icc b s) q.1) (Icc b s ×ˢ (extChartAt ThreeModel p).target) :=
+    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (m : ℕ) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedDerivWithin m
+      (fun t => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric t) p i j q.2)
+      (Icc b s) q.1) (Icc b s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) :=
   DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
     (L.chartGram_contDiffOn_closed hab hbs p i j) m
 
 theorem TerminalLimitMetric.hasDerivWithinAt_chartGram_timeJet
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
-    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ ThreeSpace)) (m : ℕ)
-    {t : ℝ} (ht : t ∈ Icc b s) {y : ThreeSpace}
-    (hy : y ∈ (extChartAt ThreeModel p).target) :
+    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (m : ℕ)
+    {t : ℝ} (ht : t ∈ Icc b s) {y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hy : y ∈ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) :
     HasDerivWithinAt (iteratedDerivWithin m
-      (fun u => chartGramOnE (I := ThreeModel) (L.extendedMetric u) p i j y) (Icc b s))
+      (fun u => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric u) p i j y) (Icc b s))
       (iteratedDerivWithin (m + 1)
-        (fun u => chartGramOnE (I := ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
+        (fun u => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
       (Icc b s) t :=
   DifferentialGeometry.Analysis.hasDerivWithinAt_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
@@ -414,67 +415,67 @@ theorem TerminalLimitMetric.hasDerivWithinAt_chartGram_timeJet
 
 theorem TerminalLimitMetric.chartGram_mixedJets_contDiffOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
-    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ ThreeSpace)) (r m : ℕ) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
+    (p : G.terminalRegularOpen) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (r m : ℕ) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => iteratedFDeriv ℝ r
       (fun y => iteratedDerivWithin m
-        (fun t => chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j y)
-          (Icc b s) q.1) q.2) (Icc b s ×ˢ (extChartAt ThreeModel p).target) :=
-  Perelman.KappaSolutions.spatial_iteratedFDeriv_contDiffOn
+        (fun t => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric t) p i j y)
+          (Icc b s) q.1) q.2) (Icc b s ×ˢ (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p).target) :=
+  DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
     (G := fun t y => iteratedDerivWithin m
-      (fun u => chartGramOnE (I := ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
+      (fun u => chartGramOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
     (isOpen_extChartAt_target p) (L.chartGram_timeJets_contDiffOn_closed hab hbs p i j m) r
 
 theorem TerminalLimitMetric.metricTensor_contDiffOn_time
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s) (x : G.terminalRegularOpen) :
     ContDiffOn ℝ ∞ (fun t => metricTensorField (L.extendedMetric t) x) (Icc c s) := by
   classical
-  let V := (extChartAt ThreeModel x).target
-  have hxV : extChartAt ThreeModel x x ∈ V :=
-    (extChartAt ThreeModel x).map_source (mem_extChartAt_source x)
+  let V := (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel x).target
+  have hxV : extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel x x ∈ V :=
+    (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel x).map_source (mem_extChartAt_source x)
   have hgram := L.chartGram_contDiffOn_closed hac hcb x
-  have hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet :=
-    mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) x
-  let basis := chartBasisFamily (I := ThreeModel) x hx
-  have hc (slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace)) :
+  have hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x).baseSet :=
+    mem_baseSet_trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x
+  let basis := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x hx
+  have hc (slots : Fin 2 → Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
       ContDiffOn ℝ ∞
-        (fun t => component0S (I := ThreeModel) basis
+        (fun t => DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) basis
           (metricTensorField (L.extendedMetric t) x) slots)
         (Icc c s) := by
     have hm := (hgram (slots 0) (slots 1)).comp
       (contDiffOn_id.prodMk contDiffOn_const) (fun _ ht => ⟨ht, hxV⟩)
     apply hm.congr
     intro t _ht
-    simp only [Function.comp_def, id_eq, component0S_apply, metricTensorField_apply,
-      basis, chartBasisFamily_apply, chartGramOnE, chartGramMatrix_apply]
-    erw [(extChartAt ThreeModel x).left_inv (mem_extChartAt_source x)]
+    simp only [Function.comp_def, id_eq, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, metricTensorField_apply,
+      basis, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply, chartGramOnE, chartGramMatrix_apply]
+    erw [(extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel x).left_inv (mem_extChartAt_source x)]
   have hsum : ContDiffOn ℝ ∞
-      (fun t => ∑ slots, component0S (I := ThreeModel) basis
+      (fun t => ∑ slots, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) basis
         (metricTensorField (L.extendedMetric t) x) slots •
-        tensor0SBasis (I := ThreeModel) basis 2 slots) (Icc c s) :=
+        DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SBasis (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) basis 2 slots) (Icc c s) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
-  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+  simpa only [← DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 private theorem exists_metric_timeJet_field
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s)
     (q : ℕ) {t : ℝ} (ht : t ∈ Icc c s) :
-    ∃ B : Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
+    ∃ B : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
       ∀ x, B x = iteratedDerivWithin q
         (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t := by
   obtain ⟨B, -, hB⟩ := DifferentialGeometry.Geometry.Metric.exists_time_derivative_fields
-    (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
     (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
   exact ⟨B q t, fun x => (hB q t ht x).1⟩
 
 theorem TerminalLimitMetric.exists_time_derivative_fields
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
+    ∃ B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
       (∀ t, B 0 t = metricTensorField (L.extendedMetric t)) ∧
       ∀ q t, t ∈ Icc c s → ∀ x,
         B q t x = iteratedDerivWithin q
           (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c s) t :=
   DifferentialGeometry.Geometry.Metric.exists_time_derivative_fields
-    (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
     (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

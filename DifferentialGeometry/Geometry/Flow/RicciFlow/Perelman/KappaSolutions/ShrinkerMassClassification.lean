@@ -26,7 +26,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator (normGradSqFun gradientFun normGradSqFun_def
   normGradSqFun_transContinuousLinearEquiv)
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -113,7 +113,7 @@ private theorem curvatureOperatorNonnegative_of_pullbackCross
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
     [T2Space N]
     (g : SmoothRiemannianMetric I L.M) (Φ : N ≃ₘ⟮J, I⟯ L.M)
-    (k : SmoothRiemannianMetric J N) (hpull : Diffeomorph.pullbackMetricCross g Φ = k)
+    (k : SmoothRiemannianMetric J N) (hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ = k)
     (hnco : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
       0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt (I := I) g x (v i) (w i) (w j) (v j)) :
     ∀ x : N, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace J x),
@@ -135,8 +135,8 @@ private theorem round_three_shrinker_of_metric_transport
     [ConnectedSpace L.M] [CompactSpace L.M]
     (g : SmoothRiemannianMetric I L.M) (k : SmoothRiemannianMetric J L.M)
     (f : C^∞⟮I, L.M; ℝ⟯) (u : C^∞⟮J, L.M; ℝ⟯) (Φ : L.M ≃ₘ⟮I, J⟯ L.M)
-    (hpull : Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k)
-    (hpullk : Diffeomorph.pullbackMetricCross (I := I) (J := J) k Φ = g)
+    (hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k)
+    (hpullk : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) k Φ = g)
     (hucomp : u = f.comp Φ.symm.toContMDiffMap) (hu : (u : L.M → ℝ) = f)
     (hdim : Module.finrank ℝ E' = 3)
     (hsc : ∀ x : L.M, metricScalarAt (I := J) k x = metricScalarAt (I := I) g x)
@@ -187,7 +187,7 @@ private theorem round_three_shrinker_of_metric_transport
   have hinner : g.inner x v v = k.inner (Φ x)
       ((mfderiv I J (Φ : L.M → L.M) x) v)
       ((mfderiv I J (Φ : L.M → L.M) x) v) := by
-    have h := Diffeomorph.pullbackMetricCross_inner (I := I) (J := J) k Φ x v v
+    have h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (I := I) (J := J) k Φ x v v
     rw [hpullk] at h
     exact h
   exact hric.trans ((hricciJ (Φ x) ((mfderiv I J (Φ : L.M → L.M) x) v)).trans
@@ -218,10 +218,10 @@ theorem normalized_nonflat_three_shrinker_round
   have hΦ : (Φ : L.M → L.M) = id := rfl
   have hΦsymm : ((Φ.symm : L.M → L.M)) = id := rfl
   have hu : (u : L.M → ℝ) = f := rfl
-  have hpull : Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k :=
-    Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
       (SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g LL)
-  have hpullk : Diffeomorph.pullbackMetricCross (I := I) (J := J) k Φ = g :=
+  have hpullk : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) k Φ = g :=
     SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g LL
   let _ : CompactSpace L.M := hcompact
   have hdimJ : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 :=
@@ -264,18 +264,18 @@ def NoncompactShrinkerIsometryModels
     (g : SmoothRiemannianMetric I L.M) (f : C^∞⟮I, L.M; ℝ⟯) : Prop :=
   (∃ e : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ≃ₘ⟮
         (𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ L.M,
-      Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
         ∀ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ,
           f (e x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ e : (RealProjectivePlane × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ L.M,
-      Diffeomorph.pullbackMetricCross g e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           ((DifferentialGeometry.scaleMetric 2 (by norm_num)
               (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
             (euclideanMetric (E := ℝ))) ∧
         ∀ x : RealProjectivePlane × ℝ, f (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (∃ e : (CylinderDiagonalQuotient) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ L.M,
-      Diffeomorph.pullbackMetricCross g e = cylinderDiagonalQuotientMetric ∧
-        ∀ x : CylinderDiagonalQuotient, f (e x) = cylinderDiagonalQuotientPotential x)
+    (∃ e : (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ L.M,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = cylinderDiagonalQuotientMetric ∧
+        ∀ x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient, f (e x) = cylinderDiagonalQuotientPotential x)
 
 def NoncompactShrinkerModelMasses : Prop :=
   (normalizedShrinkerMass (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
@@ -291,8 +291,8 @@ def NoncompactShrinkerModelMasses : Prop :=
       (fun x : RealProjectivePlane × ℝ => 1 + x.2 ^ 2 / 4) =
     ENNReal.ofReal (Real.exp (-1))) ∧
   (normalizedShrinkerMass (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
-      (M := CylinderDiagonalQuotient) cylinderDiagonalQuotientMetric
-      (fun x : CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) =
+      (M := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient) cylinderDiagonalQuotientMetric
+      (fun x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) =
     ENNReal.ofReal (Real.exp (-1)))
 
 theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
@@ -309,7 +309,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
   rcases hmodels with ⟨e, hmetric, hpot⟩ | ⟨e, hmetric, hpot⟩ | ⟨e, hmetric, hpot⟩
   · refine Or.inr (Or.inl ?_)
     calc normalizedShrinkerMass L.metric f
-        = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
+        = normalizedShrinkerMass (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
           normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
             (J := (𝓡 2).prod 𝓘(ℝ, ℝ))
@@ -324,7 +324,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
       _ = ENNReal.ofReal (2 * Real.exp (-1)) := hmasses.1
   · refine Or.inr (Or.inr ?_)
     calc normalizedShrinkerMass L.metric f
-        = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
+        = normalizedShrinkerMass (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
           normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
             (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (N := RealProjectivePlane × ℝ)
@@ -340,13 +340,13 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
       _ = ENNReal.ofReal (Real.exp (-1)) := hmasses.2.1
   · refine Or.inr (Or.inr ?_)
     calc normalizedShrinkerMass L.metric f
-        = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
+        = normalizedShrinkerMass (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
           normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
-            (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (N := CylinderDiagonalQuotient)
+            (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (N := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient)
             hfin L.metric f e
       _ = normalizedShrinkerMass cylinderDiagonalQuotientMetric
-            (fun x : CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) := by
+            (fun x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) := by
           rw [hmetric]
           congr 1 with x
           exact hpot x

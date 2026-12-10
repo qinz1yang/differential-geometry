@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,11 +13,13 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (H : ObservedHistory.{u})
 
@@ -26,7 +27,7 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt s).Carrier) {Q L θ Rad : ℝ} (hQ : 0 < Q)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s),
@@ -44,7 +45,7 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg
     (hθ : θ ≤ L ^ 2) (hwin : (aSeed : ℝ) ≤ s - θ / Q)
     (hdist : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
               (H.activeStage_mono (hvs.trans hsT)))
@@ -55,7 +56,7 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg
             ENNReal.ofReal (L / Real.sqrt Q)) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
         Cg * Q ≤ metricScalarAt (H.stageMetric (H.activeStage v) v)
           (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) →
         H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
@@ -71,14 +72,14 @@ theorem derivative_footprint_on_window_traces_Cg
     (y : (H.stageAt s).Carrier) {Q θ Rad : ℝ}
     (hgoodW : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
         Cg * Q ≤ metricScalarAt (H.stageMetric (H.activeStage v) v)
           (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) →
         H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
           (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs))) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
         H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →
         Cg * Q < metricScalarAt (H.stageMetric (H.activeStage v) v)
           (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) →
@@ -92,7 +93,7 @@ theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt s).Carrier) {Q L Rad : ℝ} (hQ : 0 < Q)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s),
@@ -121,6 +122,6 @@ theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
       (div_le_div_of_nonneg_right hRad (Real.sqrt_nonneg Q)))
   exact (riemannianEDistOf_triangle _ _ y x).trans (add_le_add le_rfl hyx)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

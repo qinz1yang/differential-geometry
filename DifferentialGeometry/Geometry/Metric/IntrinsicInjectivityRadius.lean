@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E F M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,8 +23,8 @@ variable {E F M : Type*}
   [T2Space M] [SigmaCompactSpace M]
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def intrinsicInjectivityRadiusOf
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g) (p : M) : ENNReal := by
@@ -48,6 +48,6 @@ def intrinsicInjectivityRadiusOf
     intrinsicInjectivityRadiusOf g hcomplete p = intrinsicInjectivityRadius g hcomplete p := by
   rfl
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 end

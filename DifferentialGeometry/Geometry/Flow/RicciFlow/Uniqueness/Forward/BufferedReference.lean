@@ -19,8 +19,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 section InnerProductModel
@@ -32,9 +32,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_reference_of_innerProductSpace
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a₀ a b R₁ R₂ : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier)
@@ -59,7 +59,7 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
         ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt R₂) *
           (S₂.metric t).inner x v v := by
     intro t ht x v
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound S₂ x v (hcurv₂ t ht x)
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S₂ x v (hcurv₂ t ht x)
   have hcomplete₂a : RiemannianMetricComplete (I := I) (S₂.metric a) :=
     complete_of_ricBound S₂ hS₂ hcarrier₂ hregular₂ hric₂ hcomplete₂
       ⟨hbuffer.le, hab.le⟩
@@ -82,7 +82,7 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
         (S₁.metric a) (S₂.metric t) Λ₂ := by
       rw [hinit]
       exact heq₂ t (Ioo_subset_Icc_self ht)
-    exact ((metricUniformEquivalentOn_symm (heq₁ t (Ioo_subset_Icc_self ht))).trans
+    exact ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm (heq₁ t (Ioo_subset_Icc_self ht))).trans
       heq₂').2 x (mem_univ x) v
   obtain ⟨B, _, hdensity⟩ := forwardUniqueDensity_uniform_bound_on_closed_interval
     S₁ S₂ hS₁ hS₂ hab hcarrier₁ hcarrier₂' hregular₁ hregular₂'
@@ -90,29 +90,29 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
   obtain ⟨D₁', D₂', _, _, hderiv₁, hderiv₂⟩ :=
     exists_uniform_curvature_first_second_derivative_bounds_on_slab S₂ hS₂
       hbuffer hab.le hcarrier₂ hregular₂ hcomplete₂ hR₂ hcurv₂
-  have hjoint {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+  have hjoint {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
       (hS : IsSolutionOn S D) (hr : Ioo a b ⊆ D.regular) :
       ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (I := I) (S.metric p.1) α p.2 i j)
           (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    apply chartGramMatrix_joint_contMDiffOn
+    apply DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn
     intro p hp
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hr hp.1))).contMDiffWithinAt
-  have hpde {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+  have hpde {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
       (hS : IsSolutionOn S D) (hr : Ioo a b ⊆ D.regular) :
       ∀ t ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (S.metric s).inner x v w)
           (-2 * ricciTensor (S.metric t) x v w) (Ici a) t := by
     intro t ht x v w
-    simpa only [SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       (metricDerivAt S hS ⟨t, hr ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   have hr₁ : Ioo a b ⊆ D₁.regular := fun t ht => hregular₁ ⟨ht.1, ht.2.le⟩
   have hr₂ : Ioo a b ⊆ D₂.regular := fun t ht => hregular₂' ⟨ht.1, ht.2.le⟩
-  obtain ⟨q, hq, hRic⟩ := Geometry.Riemannian.BonnetMyers.exists_ricciBoundedBelow_of_normSqRm_le
+  obtain ⟨q, hq, hRic⟩ := DifferentialGeometry.Geometry.Comparison.BonnetMyers.exists_ricciBoundedBelow_of_normSqRm_le
     (S₁.metric a) (hcurv₁ a (left_mem_Icc.mpr hab.le))
   have hzero : ∀ x : M,
       Tendsto (fun t => forwardUniqueDensity S₁.metric S₂.metric t x)
@@ -134,9 +134,9 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
     (fun t ht => hdensity t (Ioo_subset_Icc_self ht)) hzero
 
 private theorem forward_unique_on_Icc_of_buffered_reference_innerProductSpace
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a₀ a b R₁ R₂ : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier)
@@ -178,9 +178,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_reference
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a₀ a b R₁ R₂ : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier)
@@ -200,15 +200,15 @@ theorem forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U₁ : SolutionFamily (I := J) (M := M) := S₁.pullback Φ.symm
-  let U₂ : SolutionFamily (I := J) (M := M) := S₂.pullback Φ.symm
+  let U₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S₁.pullback Φ.symm
+  let U₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S₂.pullback Φ.symm
   have hU₁ : IsSolutionOn U₁ D₁ := hS₁.pullback S₁ Φ.symm
   have hU₂ : IsSolutionOn U₂ D₂ := hS₂.pullback S₂ Φ.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
   have hcompleteU : RiemannianMetricComplete (I := J) (U₂.metric a₀) :=
     RiemannianMetricComplete.pullbackCross (S₂.metric a₀) Φ.symm hcomplete₂
-  have hcurv_trans (S : SolutionFamily (I := I) (M := M))
+  have hcurv_trans (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
       {K : Set ℝ} {R : ℝ}
       (hc : ∀ t ∈ K, ∀ x : M,
         normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ R) :
@@ -216,30 +216,30 @@ theorem forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_
         normSq0S (I := J) ((S.pullback Φ.symm).metric t) x 4
           ((S.pullback Φ.symm).rm04 t x) ≤ R := by
     intro t ht x
-    change normSq0S (I := J) (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm)
+    change normSq0S (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm)
       x 4 (metricRm04At (I := J)
-        (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) x) ≤ R
-    rw [riemannNormSq_cross]
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) x) ≤ R
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.riemannNormSq_cross]
     exact hc t ht (Φ.symm x)
   have hinitU : U₁.metric a = U₂.metric a := by
-    change Diffeomorph.pullbackMetricCross (S₁.metric a) Φ.symm =
-      Diffeomorph.pullbackMetricCross (S₂.metric a) Φ.symm
+    change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S₁.metric a) Φ.symm =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S₂.metric a) Φ.symm
     rw [hinit]
   have heq := forward_unique_on_Icc_of_buffered_reference_innerProductSpace
     U₁ U₂ hU₁ hU₂ hbuffer hab hcarrier₁ hcarrier₂ hregular₁ hregular₂
     hcompleteU hR₁ hR₂ (hcurv_trans S₁ hcurv₁) (hcurv_trans S₂ hcurv₂) hinitU
   intro t ht
   have hpull := congrArg (fun g : SmoothRiemannianMetric J M =>
-    Diffeomorph.pullbackMetricCross g Φ) (heq t ht)
-  change Diffeomorph.pullbackMetricCross ((S₁.metric t).transContinuousLinearEquiv e) Φ =
-    Diffeomorph.pullbackMetricCross ((S₂.metric t).transContinuousLinearEquiv e) Φ at hpull
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (heq t ht)
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S₁.metric t).transContinuousLinearEquiv e) Φ =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S₂.metric t).transContinuousLinearEquiv e) Φ at hpull
   exact (SmoothRiemannianMetric.pullback_transContinuousLinearEquiv (S₁.metric t) e).symm.trans
     (hpull.trans (SmoothRiemannianMetric.pullback_transContinuousLinearEquiv (S₂.metric t) e))
 
 theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_reference
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a₀ a b R₁ R₂ : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier)
@@ -267,7 +267,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -278,10 +278,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem forward_unique_on_closedOpen_of_complete_bounded_curvature_of_buffered_reference
-    {D : RealTimeInterval} {a b s c R : ℝ} (hsc : s < c)
-    (U : SolutionFamily (I := I) (M := M))
-    (S : SolutionFamily (I := I) (M := M))
-    (hU : IsSolutionOn U (RealTimeInterval.closedOpen s c hsc)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s c R : ℝ} (hsc : s < c)
+    (U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hU : IsSolutionOn U (Analysis.TimeInterval.RealTimeInterval.closedOpen s c hsc)) (hS : IsSolutionOn S D)
     (hs : s ∈ Ioo a b) (hcb : c < b)
     (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))

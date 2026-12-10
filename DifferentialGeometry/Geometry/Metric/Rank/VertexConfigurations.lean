@@ -11,11 +11,11 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Rank
 
 theorem exists_images_of_vertices_with_sources {X : Type*} [MetricSpace X] {W Y : Type*}
     [MetricSpace W] [MetricSpace Y] {n : ℕ} {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
-    (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
+    (f : Approximation.KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
     (π : X → W)
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |dist x y - dist (π x) (π y)| ≤ εm)
     {ι : Type*} (v : ι → EuclideanSpace ℝ (Fin n)) (hv : ∀ i, ‖v i‖ ≤ 5) :
@@ -60,7 +60,7 @@ variable {X : Type*} [MetricSpace X]
 
 theorem exists_images_of_vertices {W Y : Type*} [MetricSpace W] [MetricSpace Y] {n : ℕ}
     {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
-    (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
+    (f : Approximation.KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
     (π : X → W)
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |dist x y - dist (π x) (π y)| ≤ εm)
     {ι : Type*} (v : ι → EuclideanSpace ℝ (Fin n)) (hv : ∀ i, ‖v i‖ ≤ 5) :
@@ -111,9 +111,9 @@ theorem norm_sq_comb3 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ 
 theorem exists_regular_triangle_named (hn : 2 ≤ n) (r : ℝ) :
     ∃ a b c : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = r ^ 2 ∧ ‖b‖ ^ 2 = r ^ 2 ∧ ‖c‖ ^ 2 = r ^ 2 ∧
       ‖a - b‖ ^ 2 = 3 * r ^ 2 ∧ ‖a - c‖ ^ 2 = 3 * r ^ 2 ∧ ‖b - c‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨u₀, u₁, h₀, h₁, h₀₁⟩ := DifferentialGeometry.MetricGeometry.exists_orthonormal_two hn
+  obtain ⟨u₀, u₁, h₀, h₁, h₀₁⟩ := DifferentialGeometry.Geometry.Metric.Rank.exists_orthonormal_two hn
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have key := DifferentialGeometry.MetricGeometry.norm_sq_comb2 h₀ h₁ h₀₁
+  have key := DifferentialGeometry.Geometry.Metric.Rank.norm_sq_comb2 h₀ h₁ h₀₁
   have hsub : ∀ a b a' b' : ℝ, a • u₀ + b • u₁ - (a' • u₀ + b' • u₁) =
       (a - a') • u₀ + (b - b') • u₁ := fun a b a' b' => by module
   refine ⟨r • u₀ + (0 : ℝ) • u₁, (-r / 2) • u₀ + (Real.sqrt 3 * r / 2) • u₁,
@@ -128,7 +128,7 @@ theorem exists_regular_triangle_named (hn : 2 ≤ n) (r : ℝ) :
 theorem exists_regular_triangle (hn : 2 ≤ n) (r : ℝ) :
     ∃ v : Fin 3 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = r ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := DifferentialGeometry.MetricGeometry.exists_regular_triangle_named hn r
+  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := DifferentialGeometry.Geometry.Metric.Rank.exists_regular_triangle_named hn r
   refine ⟨![a, b, c], fun i => ?_, fun i j hij => ?_⟩
   · fin_cases i
     · simpa using ha
@@ -150,8 +150,8 @@ theorem exists_regular_tetrahedron_named (hn : 3 ≤ n) (t : ℝ) :
       ‖c‖ ^ 2 = 3 * t ^ 2 ∧ ‖d‖ ^ 2 = 3 * t ^ 2 ∧ ‖a - b‖ ^ 2 = 8 * t ^ 2 ∧
       ‖a - c‖ ^ 2 = 8 * t ^ 2 ∧ ‖a - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖b - c‖ ^ 2 = 8 * t ^ 2 ∧
       ‖b - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖c - d‖ ^ 2 = 8 * t ^ 2 := by
-  obtain ⟨u₀, u₁, u₂, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂⟩ := DifferentialGeometry.MetricGeometry.exists_orthonormal_three hn
-  have key := DifferentialGeometry.MetricGeometry.norm_sq_comb3 h₀ h₁ h₂ h₀₁ h₀₂ h₁₂
+  obtain ⟨u₀, u₁, u₂, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂⟩ := DifferentialGeometry.Geometry.Metric.Rank.exists_orthonormal_three hn
+  have key := DifferentialGeometry.Geometry.Metric.Rank.norm_sq_comb3 h₀ h₁ h₂ h₀₁ h₀₂ h₁₂
   have hsub : ∀ a b c a' b' c' : ℝ,
       a • u₀ + b • u₁ + c • u₂ - (a' • u₀ + b' • u₁ + c' • u₂) =
         (a - a') • u₀ + (b - b') • u₁ + (c - c') • u₂ := fun a b c a' b' c' => by module
@@ -163,7 +163,7 @@ theorem exists_regular_tetrahedron (hn : 3 ≤ n) (t : ℝ) :
     ∃ v : Fin 4 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = 3 * t ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 8 * t ^ 2 := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, hab, hac, had, hbc, hbd, hcd⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_regular_tetrahedron_named hn t
+    DifferentialGeometry.Geometry.Metric.Rank.exists_regular_tetrahedron_named hn t
   refine ⟨![a, b, c, d], fun i => ?_, fun i j hij => ?_⟩
   · fin_cases i
     · simpa using ha
@@ -180,4 +180,4 @@ theorem exists_regular_tetrahedron (hn : 3 ≤ n) (t : ℝ) :
 
 end Frames
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Rank

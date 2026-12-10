@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -19,12 +18,10 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,34 +40,34 @@ local instance tensorRSRiemannianNormedAddCommGroup
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ M_F : ℝ, 0 ≤ M_F ∧
       ∀ (T : Π b' : M, TensorRSSpace r s I b') {b : M},
         b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ (k : Fin (Module.finrank ℝ E)) (i : Fin r),
           ‖chartTensorRSInputSlotCorrection (I := I) r s g α T
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i‖ ≤
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i‖ ≤
             M_F * ‖T b‖ := by
   classical
   let _ : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have hK_compact : IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    pouTsupport_isCompact (I := I) (M := M) α
+    Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub : tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆ (chartAt H α).source := by
     intro x hx; exact chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
   obtain ⟨Cto, hCto_pos, hCto_bound⟩ :=
-    tensorRSChartFiberToModel_opNorm_isBounded_on_compact
+    Spectral.Tensor.UniformChartBounds.tensorRSChartFiberToModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cfrom, hCfrom_pos, hCfrom_bound⟩ :=
-    tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
+    Spectral.Tensor.UniformChartBounds.tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
     christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport (I := I) (M := M) g r α
@@ -79,7 +76,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
   intro T b hb k i
   set Y : TensorRSSpace r s I b :=
     chartTensorRSInputSlotCorrection (I := I) r s g α T
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i with hY_def
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
     rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
@@ -101,12 +98,12 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b Y =
         (inputSlotChartKernel (I := I) g r s α
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) i b)
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             (T b)) :=
     chartTensorRSInputSlotCorrection_chart_kernel_factorization
-      (I := I) (M := M) g r s α T (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
+      (I := I) (M := M) g r s α T (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
       (hK_sub hb) i
   have h_kernel :
       ‖(trivializationAt (TensorRSModel r s ℝ E)
@@ -115,7 +112,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
     refine le_trans (inputSlotChartKernel_apply_norm_le (I := I) (M := M)
-      g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b _) ?_
+      g r s α (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) i b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k i) (norm_nonneg _)
   have h_to :
       ‖(trivializationAt (TensorRSModel r s ℝ E)
@@ -137,34 +134,34 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ M_F : ℝ, 0 ≤ M_F ∧
       ∀ (T : Π b' : M, TensorRSSpace r s I b') {b : M},
         b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ (k : Fin (Module.finrank ℝ E)) (l : Fin s),
           ‖chartTensorRSOutputSlotCorrection (I := I) r s g α T
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l‖ ≤
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l‖ ≤
             M_F * ‖T b‖ := by
   classical
   let _ : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have hK_compact : IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    pouTsupport_isCompact (I := I) (M := M) α
+    Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub : tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆ (chartAt H α).source := by
     intro x hx; exact chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
   obtain ⟨Cto, hCto_pos, hCto_bound⟩ :=
-    tensorRSChartFiberToModel_opNorm_isBounded_on_compact
+    Spectral.Tensor.UniformChartBounds.tensorRSChartFiberToModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cfrom, hCfrom_pos, hCfrom_bound⟩ :=
-    tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
+    Spectral.Tensor.UniformChartBounds.tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
     slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
@@ -173,7 +170,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
   intro T b hb k l
   set Y : TensorRSSpace r s I b :=
     chartTensorRSOutputSlotCorrection (I := I) r s g α T
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l with hY_def
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
     rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
@@ -195,12 +192,12 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b Y =
         (outputSlotChartKernel (I := I) g r s α
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) l b)
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             (T b)) :=
     chartTensorRSOutputSlotCorrection_chart_kernel_factorization
-      (I := I) (M := M) g r s α T (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
+      (I := I) (M := M) g r s α T (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
       (hK_sub hb) l
   have h_kernel :
       ‖(trivializationAt (TensorRSModel r s ℝ E)
@@ -209,7 +206,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
     refine le_trans (outputSlotChartKernel_apply_norm_le (I := I) (M := M)
-      g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b _) ?_
+      g r s α (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) l b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k l) (norm_nonneg _)
   have h_to :
       ‖(trivializationAt (TensorRSModel r s ℝ E)

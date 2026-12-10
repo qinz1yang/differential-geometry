@@ -9,17 +9,15 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hTrans : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t →
@@ -32,16 +30,16 @@ theorem volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages {P : Oriente
         ¬ SectionalBoundedBelowAt (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
             (postMetric F.observation t)) (B.map i t ht y) (-(1 / 8 : ℝ)) ∧
         ∀ r : ℝ, 0 < r → r ^ 2 ≤ 8 →
-          ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
             (postMetric F.observation t)) (B.map i t ht y) r ≤
-          ENNReal.ofReal 2 * ballVolume (B.model i).metric y 4) :
+          ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume (B.model i).metric y 4) :
     ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t (ht : B.start ≤ t), T ≤ t →
       ∀ trunc : (i : Fin B.count) → HyperbolicTruncation (B.model i),
         (∀ i, riemannianClosedBallOf (B.model i).metric (B.model i).basepoint
             ((B.accuracy t)⁻¹ / 2) ⊆ Set.range (trunc i).inclusion) →
         ∀ x : (postStage F.observation t).Carrier,
           x ∉ ⋃ i : Fin B.count, B.map i t ht '' Set.range (trunc i).inclusion →
-          volumeCollapsedAtCurvatureScale
+          CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale
             (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
               (postMetric F.observation t)) w x := by
   intro w hw
@@ -79,7 +77,7 @@ theorem volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages {P : Oriente
       rw [div_le_iff₀ hnpos]
       rw [div_le_iff₀ hwc] at hNw
       nlinarith [mul_le_mul_of_nonneg_right hn hwc.le]
-    calc _ ≤ ENNReal.ofReal 2 * ballVolume (B.model i).metric y 4 := hvol
+    calc _ ≤ ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume (B.model i).metric y 4 := hvol
       _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal (4 / (B.accuracy t)⁻¹) := by gcongr
       _ = ENNReal.ofReal (8 / (B.accuracy t)⁻¹) := by
           rw [← ENNReal.ofReal_mul (by norm_num)]

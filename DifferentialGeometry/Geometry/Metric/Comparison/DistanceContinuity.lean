@@ -22,16 +22,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private def pullbackSeminormWithin (g : SmoothRiemannianMetric I M) (ψ : F → M) (s : Set F) (x : F) :
     Seminorm ℝ F :=
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   (normSeminorm ℝ (TangentSpace I (ψ x))).comp
     (mfderivWithin 𝓘(ℝ, F) I ψ s x).toLinearMap
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem pullbackSeminormWithin_apply (g : SmoothRiemannianMetric I M) (ψ : F → M) (s : Set F)
     (x v : F) :
     pullbackSeminormWithin g ψ s x v = Real.sqrt (g.inner (ψ x)
@@ -67,8 +67,8 @@ private theorem continuous_pullbackSeminormWithin
   refine hspeed.congr fun q => ?_
   exact (pullbackSeminormWithin_apply (g q.1.1.1) ψ s q.1.2.1 q.2).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem continuousAt_riemannianEDistOf_center_of_continuous_metric
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} {t : ℝ}
     (ht : K ∈ 𝓝 t) (hquad : Continuous (metricTimeBundleQuad g K)) (O : M) :

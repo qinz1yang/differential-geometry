@@ -55,9 +55,9 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
+open DifferentialGeometry.Geometry.Neck
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -69,16 +69,16 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem scale_metric_deriv_norm
     (c : ℝ) (hc : 0 < c) (g R : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     metricDerivNorm m (scaleMetric c hc g) g R x =
-      |c - 1| * metricCovDerivNorm m g R x := by
+      |c - 1| * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm m g R x := by
   have hdiff : metricDiffCovDerivAt m (scaleMetric c hc g) g R x =
-      (c - 1) • metricCovDeriv g R m x := by
+      (c - 1) • Convergence.CovariantDerivative.metricCovDeriv g R m x := by
     simp only [metricDiffCovDerivAt, metricCovDeriv_scaleMetric_left,
       ContMDiffSection.coe_smul, Pi.smul_apply, sub_smul, one_smul]
   rw [metricDerivNorm, hdiff, sqrt_normSq0S_smul]
   rfl
 
 theorem parabolicRescale_metricDerivNormSupOn_tendsto_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (c : ℕ → ℝ) (hc : ∀ i, 0 < c i) (hctop : Tendsto c atTop (𝓝 1))
     (R : SmoothRiemannianMetric I M) (T : ℝ) (hT : 0 < T)
     (K : Set M) (hK : IsCompact K) (order : ℕ) :
@@ -91,20 +91,20 @@ theorem parabolicRescale_metricDerivNormSupOn_tendsto_zero
     S hS (by linarith : -2 * T < 0) (by intro s hs; exact hs.2)
       (by intro s hs; exact hs.2) R hK order
   have hbounded (q : ℕ) : ∃ B : ℝ, 0 ≤ B ∧
-      ∀ x ∈ K, metricCovDerivNorm q (S.metric 0) R x ≤ B := by
-    obtain ⟨B, hB⟩ := metricCovDerivNorm_bddOn hK q (S.metric 0) R
+      ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (S.metric 0) R x ≤ B := by
+    obtain ⟨B, hB⟩ := Convergence.CovariantDerivative.metricCovDerivNorm_bddOn hK q (S.metric 0) R
     exact ⟨max B 0, le_max_right _ _, fun x hx => (hB x hx).trans (le_max_left _ _)⟩
   choose B hB hbound using hbounded
   let A := (∑ q ∈ Finset.range (order + 1), B q) + L * (2 * T)
   have hA : 0 ≤ A := add_nonneg (Finset.sum_nonneg fun q _ => hB q) (by positivity)
   have hcov : ∀ q ≤ order, ∀ t ∈ Icc (-2 * T) 0, ∀ x ∈ K,
-      metricCovDerivNorm q (S.metric t) R x ≤ A := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (S.metric t) R x ≤ A := by
     intro q hq t ht x hx
     have htime := hlip q hq t ht 0 ⟨by linarith, le_rfl⟩ x hx
     have habs : |t - 0| ≤ 2 * T := by rw [sub_zero, abs_of_nonpos ht.2]; linarith [ht.1]
     have hBsum : B q ≤ ∑ j ∈ Finset.range (order + 1), B j :=
       Finset.single_le_sum (fun j _ => hB j) (Finset.mem_range.mpr (by omega))
-    exact (covNorm_le_add q (S.metric t) (S.metric 0) R x).trans
+    exact (Convergence.CovariantDerivative.covNorm_le_add q (S.metric t) (S.metric 0) R x).trans
       (add_le_add ((hbound q x hx).trans hBsum)
         (htime.trans (mul_le_mul_of_nonneg_left habs hL)))
   have herror : Tendsto (fun i => |c i - 1| * A + L * T * |(c i)⁻¹ - 1|)
@@ -128,10 +128,10 @@ theorem parabolicRescale_metricDerivNormSupOn_tendsto_zero
     apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
     rw [abs_of_nonpos hs.2]
     linarith [hs.1]
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K order _ _ R
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall K order _ _ R
     (|c i - 1| * A + L * T * |(c i)⁻¹ - 1|) (by positivity) ?_) herr
   intro q hq x hx
-  have hh := metricDerivNorm_triangle q (scaleMetric (c i) (hc i) (S.metric (s / c i)))
+  have hh := Convergence.CovariantDerivative.metricDerivNorm_triangle q (scaleMetric (c i) (hc i) (S.metric (s / c i)))
     (S.metric (s / c i)) (S.metric s) R x
   rw [scale_metric_deriv_norm] at hh
   exact hh.trans (add_le_add

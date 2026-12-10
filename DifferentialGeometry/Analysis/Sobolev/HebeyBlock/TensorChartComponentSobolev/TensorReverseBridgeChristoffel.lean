@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
@@ -20,11 +20,9 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,7 +39,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_le_h1Norm_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (T : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (tensorChartComponentScalar (I := I) (M := M)
@@ -50,7 +48,7 @@ theorem tensorChartComponentScalar_eLpNorm_le_h1Norm_uniform
           ENNReal.ofReal C * ENNReal.ofReal ‖T‖ := by
   classical
   obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar_eLpNorm_le
+    DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.tensorChartComponentScalar_eLpNorm_le
       (I := I) (M := M) g r s
   refine ⟨C₀, hC₀_nn, ?_⟩
   intro T α Idx Jdx
@@ -65,7 +63,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hGrad : ∃ C_grad : ℝ, 0 ≤ C_grad ∧
-      ∀ (T : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (T : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (fun b : M => Real.sqrt
@@ -79,7 +77,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C_grad * ENNReal.ofReal ‖T‖) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (T : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         wkpNormChart (I := I) (M := M) 1 2
@@ -94,7 +92,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
       (fun T Idx Jdx => by
         rw [(show (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ from (by rw [show (‖T‖₊ : ℝ≥0∞) = ‖T‖ₑ from (eNorm_eq_nnNorm T).symm, ← ofReal_norm]))]
         exact hGrad_le T α Idx Jdx)
-  set S : Finset M := chartAtlasPOUActiveFinset (I := I) (M := M)
+  set S : Finset M := Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOUActiveFinset (I := I) (M := M)
     with hS_def
   set Cα : M → ℝ := fun α => Classical.choose (hper_α α) with hCα_def
   have hCα_nn : ∀ α : M, 0 ≤ Cα α :=
@@ -122,12 +120,12 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
     rw [← (show (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ from (by rw [show (‖T‖₊ : ℝ≥0∞) = ‖T‖ₑ from (eNorm_eq_nnNorm T).symm, ← ofReal_norm]))]
     exact h_per.trans h_envelope
   · have h_zero :=
-      chartAtlasPOU_eq_zero_of_notMem_activeFinset
+      Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOU_eq_zero_of_notMem_activeFinset
         (I := I) (M := M) hα
     have h_scalar_zero :
         tensorChartComponentScalar (I := I) (M := M)
             g r s T.toCcTensor α Idx Jdx = 0 :=
-      tensorChartComponentScalar_eq_zero_of_pou_zero
+      Spectral.Tensor.NormEstimates.TensorComponent.tensorChartComponentScalar_eq_zero_of_pou_zero
         (I := I) (M := M) g r s α h_zero T.toCcTensor Idx Jdx
     rw [h_scalar_zero]
     have h_wkp_zero :

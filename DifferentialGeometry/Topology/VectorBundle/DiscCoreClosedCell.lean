@@ -16,7 +16,6 @@ open DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.VectorBundle
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 
 local instance cellCharts (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=

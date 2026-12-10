@@ -10,11 +10,10 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open NormalCoordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -31,22 +30,22 @@ theorem normalGram_zero
 theorem radialJacobi_inner_eventually_eq_normalGram
     (g : SmoothRiemannianMetric I M) (p : M) (x : E)
     (i j : Fin (Module.finrank ℝ E)) :
-    (fun t => g.inner (radialCurve g p x t)
-      (radialJacobiField g p x (chartModelBasis E i) t)
-      (radialJacobiField g p x (chartModelBasis E j) t)) =ᶠ[𝓝 0]
+    (fun t => g.inner (Exponential.radialCurve g p x t)
+      (Exponential.Variation.radialJacobiField g p x (chartModelBasis E i) t)
+      (Exponential.Variation.radialJacobiField g p x (chartModelBasis E j) t)) =ᶠ[𝓝 0]
       fun t => t ^ 2 * normalGramMatrix g p (t • x) i j := by
-  have htx : ∀ᶠ t : ℝ in 𝓝 0, ‖t • x‖ < expMapC2Radius g p :=
+  have htx : ∀ᶠ t : ℝ in 𝓝 0, ‖t • x‖ < Exponential.GaussLemma.expMapC2Radius g p :=
     (isOpen_lt (by fun_prop) continuous_const).mem_nhds (by
-      simpa using expMapC2Radius_pos g p)
+      simpa using Exponential.GaussLemma.expMapC2Radius_pos g p)
   filter_upwards [htx] with t ht
-  rw [normalGram_radial g p (mem_expMapDiffeo_source_of_norm_lt_radius g p ht) ht,
+  rw [normalGram_radial g p (Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius g p ht) ht,
     radialJacobi_scale g p x (chartModelBasis E i) t,
     radialJacobi_scale g p x (chartModelBasis E j) t,
     radialJacobi_one_smul g p (t • x) (chartModelBasis E i) t ht,
     radialJacobi_one_smul g p (t • x) (chartModelBasis E j) t ht]
   let β : E →L[ℝ] E →L[ℝ] ℝ := g.inner (Exponential.expMap g p (t • x))
-  let v : E := radialJacobiField g p (t • x) (chartModelBasis E i) 1
-  let w : E := radialJacobiField g p (t • x) (chartModelBasis E j) 1
+  let v : E := Exponential.Variation.radialJacobiField g p (t • x) (chartModelBasis E i) 1
+  let w : E := Exponential.Variation.radialJacobiField g p (t • x) (chartModelBasis E j) 1
   change β (t • v) (t • w) = t ^ 2 * β v w
   rw [β.map_smul, smul_apply, (β v).map_smul]
   simp only [smul_eq_mul, pow_two, mul_assoc]
@@ -114,9 +113,9 @@ private theorem iteratedFDeriv_two_normalGram_entry_zero
         (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
         (chartModelBasis E j) := by
   let L : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight x
-  let U := Metric.ball (0 : E) (expMapC2Radius g p)
+  let U := Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius g p)
   have hU : IsOpen U := Metric.isOpen_ball
-  have hzero : L 0 ∈ U := by simpa [L, U] using expMapC2Radius_pos g p
+  have hzero : L 0 ∈ U := by simpa [L, U] using Exponential.GaussLemma.expMapC2Radius_pos g p
   have hG := contDiffOn_pi.mp (contDiffOn_pi.mp (contDiffOn_normalGramMatrix g p) i) j
   have hcomp := L.iteratedFDerivWithin_comp_right hG hU.uniqueDiffOn
     (hU.preimage L.continuous).uniqueDiffOn hzero (i := 2) (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
@@ -148,4 +147,4 @@ theorem iteratedFDeriv_two_normalGram_zero
     exact h
   exact heq.symm.trans (iteratedFDeriv_two_normalGram_entry_zero g p x i j)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

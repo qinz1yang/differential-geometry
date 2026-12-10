@@ -18,9 +18,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance edgeCellCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -71,7 +71,7 @@ def cellPt (w : ClosedCell 2) (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
 
 theorem rho2_cellPt (w : ClosedCell 2) (t : ℝ) :
     rho2 (cellPt w t) = ‖w.val‖ ^ 2 := by
-  simp [rho2, cellPt, DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+  simp [rho2, cellPt, DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
 
 theorem rho2_cellPt_le (w : ClosedCell 2) (t : ℝ) : rho2 (cellPt w t) ≤ 1 := by
   rw [rho2_cellPt]
@@ -129,7 +129,7 @@ theorem exists_cell {y : Wc.Carrier} (hy : y ∈ edgeParent)
   set x := edgeInv y.val with hx
   have hn : ‖pair (x 0) (x 1)‖ ≤ 1 := by
     have h : ‖pair (x 0) (x 1)‖ ^ 2 ≤ 1 := by
-      rw [DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+      rw [DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
       simpa [rho2] using hρ
     nlinarith [norm_nonneg (pair (x 0) (x 1))]
   refine ⟨⟨pair (x 0) (x 1), hn⟩, ?_⟩
@@ -341,4 +341,4 @@ theorem edgeProper (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K) :
       have := w.2
       nlinarith [norm_nonneg w.val]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

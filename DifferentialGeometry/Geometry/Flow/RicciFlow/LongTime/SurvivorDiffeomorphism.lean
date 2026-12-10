@@ -10,16 +10,17 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem image_old_subset_terminalRegularOpen (E : MetricCutCapEvent P Q a s) :
     Subtype.val '' E.old ⊆ (E.incoming.terminalRegularOpen : Set P.Carrier) := by
@@ -28,21 +29,21 @@ theorem image_old_subset_terminalRegularOpen (E : MetricCutCapEvent P Q a s) :
 
 theorem exists_survivorJ (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) :
-    ∃ J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
+    ∃ J : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier Q.Carrier ∞,
       J.source = interior (Subtype.val '' E.old) ∧ J p = q ∧
       (∀ x ∈ J.source, E.RegularCrossing x (J x)) ∧
       ∀ (x : P.Carrier) (hx : x ∈ E.incoming.terminalRegularOpen), x ∈ J.source →
-        ∀ v w : TangentSpace ThreeModel x,
-          E.outputMetric.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-            (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w := by
+        ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          E.outputMetric.inner (J x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w := by
   have hp : p ∈ E.incoming.terminalRegularOpen := hcross.mem_terminalRegularRegion E
   obtain ⟨F, hsrc, -, hFp, -, hcrossF, hmetric⟩ :=
     RegularCrossing.exists_survivor_partialDiffeomorph E (p := ⟨p, hp⟩) hcross
-  let iΩ := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
+  let iΩ := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     E.incoming.terminalRegularOpen ⟨⟨p, hp⟩⟩
   let J := iΩ.symm.trans F
   obtain ⟨hJsource, hJapply⟩ :=
-    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_trans ThreeModel
+    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_trans DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       E.incoming.terminalRegularOpen ⟨⟨p, hp⟩⟩ F
   have hJsrc : J.source = interior (Subtype.val '' E.old) := by
     rw [hJsource, hsrc]
@@ -72,11 +73,11 @@ theorem exists_survivorJ (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.
     have hfun : (fun y : E.incoming.terminalRegularOpen => J y) =
         (F : E.incoming.terminalRegularOpen → Q.Carrier) :=
       funext fun y => hJapply y
-    have hres := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
+    have hres := DifferentialGeometry.mfderiv_restrict_open (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (J : P.Carrier → Q.Carrier) E.incoming.terminalRegularOpen ⟨x, hx⟩
     rw [hfun] at hres
-    have hd : mfderiv ThreeModel ThreeModel (J : P.Carrier → Q.Carrier) x =
-        mfderiv ThreeModel ThreeModel (F : E.incoming.terminalRegularOpen → Q.Carrier) ⟨x, hx⟩ :=
+    have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (J : P.Carrier → Q.Carrier) x =
+        mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : E.incoming.terminalRegularOpen → Q.Carrier) ⟨x, hx⟩ :=
       hres.symm
     rw [hd, hJapply ⟨x, hx⟩]
     exact hmetric ⟨x, hx⟩ (hxF hxJ) v w
@@ -90,7 +91,7 @@ theorem nonempty_footprintData_of_crossing {E : MetricCutCapEvent P Q a s} {p : 
     (v : ℕ → ℝ) (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q)
     (hfoot : ∀ᶠ n in atTop,
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (E.incoming.flow.metric (v n)) p
+      riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (E.incoming.flow.metric (v n)) p
         ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
           Real.sqrt (metricScalarAt (E.incoming.flow.metric (v n)) p)) ⊆ U) :
     Nonempty (E.BufferedFootprintData p q ηout C1 C2 m k) := by
@@ -101,6 +102,6 @@ theorem nonempty_footprintData_of_crossing {E : MetricCutCapEvent P Q a s} {p : 
   exact ⟨BufferedFootprintData.ofTerminal hη hC1 hC2 hm0 hm1 hk hcross J hJ U hK
     hUK hKJ hKΩ (fun x hx hxK => hiso x hx (hKJ hxK)) v hv hvt hQ hfoot⟩
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

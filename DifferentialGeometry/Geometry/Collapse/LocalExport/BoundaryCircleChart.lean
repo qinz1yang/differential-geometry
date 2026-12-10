@@ -18,7 +18,7 @@ noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,7 +26,7 @@ open DifferentialGeometry.Topology.Manifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable (W : CompactCarrier.{0})
 
@@ -39,7 +39,7 @@ theorem isInteriorPoint_val_interior (x : W.pieceInterior ⊤) :
 
 theorem isSmoothEmbedding_val_interior :
     IsSmoothEmbedding (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) := by
-  have hloc := isLocalDiffeomorph_pieceInterior_val W ⊤
+  have hloc := Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤
   refine isSmoothEmbedding_of_injective_mfderiv_of_interior
     (by simp) hloc.contMDiff Topology.IsEmbedding.subtypeVal (fun x => ?_)
     (fun x => isInteriorPoint_val_interior W x)
@@ -58,10 +58,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 open DifferentialGeometry.Topology
 
@@ -70,10 +68,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

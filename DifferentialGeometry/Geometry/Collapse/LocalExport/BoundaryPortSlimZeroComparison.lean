@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +24,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
   LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
@@ -76,7 +76,7 @@ theorem exists_zero_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
   obtain ⟨-, -, h1, h2, -⟩ :=
     ((zero_centres_unique_and_shell_of_large_ball P hΛ hΔ hLΛ he hT i).2 k hk hmeet).2.1 i hii
   have hstrat := (P.slim.centres_subset hi).2.1
-  have hrank := (scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
+  have hrank := (DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
   rw [hβ2] at hrank
   let Si := P.slim.centre i hi
   let _ := Si.instZ
@@ -161,7 +161,7 @@ theorem intrinsic_geodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
       ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y) :
     let mr := mX.rescale R⁻¹ (inv_pos.mpr hR)
     let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-    let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX) g hmetric hR
+    let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX) g hmetric hR
     let := mr.rescale lam hlam
     letI := (mr.rescale_completeSpace_iff lam hlam).mpr
       ((mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr

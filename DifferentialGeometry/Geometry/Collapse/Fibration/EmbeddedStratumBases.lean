@@ -13,8 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +21,8 @@ section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -37,7 +35,7 @@ theorem StageChain.map_close_to_original
     {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : StageChain P Kj Ξ Γ S eg c cw) {cadj : ℝ}
     (hc : c 2 < cadj) :
     C.E = C.Ψ₃ ∘ C.Ψ₂ ∘ C.Ψ₁ ∘ cgpGlobalMap P.toLocalChartFamily P.zero ∧
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         C.E ∧
       (∀ p, ‖C.E p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < cadj * ρ p) ∧
       ∃ Hd : ℝ, Hd < cadj ∧ ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) C.E p w -
@@ -51,7 +49,7 @@ theorem StageChainWithPlanes.adjusted
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     {cadj : ℝ} (hc : c 2 < cadj) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         C.E ∧
       (∀ p, ‖C.E p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < cadj * ρ p) ∧
       ∃ Hd : ℝ, Hd < cadj ∧ ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) C.E p w -
@@ -64,8 +62,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -80,7 +78,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts P Ξ S eg cw}
 
 theorem exists_plateau_preimage (B : StageBases C) (st : Fin 3)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.markedBase st) :
     ∃ p, p ∈ gafStagePlateau P.toLocalChartAtlas st ∧ C.stageMap st p = w := by
   rcases (by decide : ∀ s : Fin 3, s = 0 ∨ s = 1 ∨ s = 2) st with rfl | rfl | rfl
@@ -96,7 +94,7 @@ theorem exists_plateau_preimage (B : StageBases C) (st : Fin 3)
 
 theorem finalBase_subset_stageQ (B : StageBases C) (st : Fin 3) :
     C.finalBase st ⊆ (gafStageQ P.toLocalChartFamily P.zero st : Set
-      (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := by
+      (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := by
   rintro _ ⟨w, hw, rfl⟩
   obtain ⟨p, -, rfl⟩ := B.exists_plateau_preimage st hw
   rw [← C.factor st p]
@@ -156,7 +154,7 @@ theorem stageQ_eq_iff_stageMap_eq (B : StageBases C) {st : Fin 3} {p p' : X}
 
 theorem bases_embedded (B : StageBases C) :
     (∀ st, C.finalBase st ⊆ (gafStageQ P.toLocalChartFamily P.zero st : Set
-      (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) ∧
+      (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) ∧
     (∀ st, C.finalBase st = C.laterTransport st '' C.markedBase st) ∧
     (∀ j : P.toLocalChartFamily.circle.finite_centres.toFinset, C.circlePatch j =
       {w | w ∈ (C.slot 0).zeroSet ∧ 9 / 10 * ρ j.1 < gafCircleMarker P.toLocalChartAtlas j w ∧
@@ -224,7 +222,7 @@ theorem stagePatchCoverings (B : StageBases C) :
     (∀ j : P.toLocalChartFamily.circle.finite_centres.toFinset, type_of% (B.circlePatch_smoothCoveringBall j)) ∧
     (∀ j : P.edge.finite_centres.toFinset, type_of% (B.edgePatch_smoothCoveringBall j)) ∧
     (∀ j : P.slim.finite_centres.toFinset, type_of% (B.slimPatch_smoothCoveringBall j)) ∧
-    (∀ (st : Fin 3) (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+    (∀ (st : Fin 3) (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       w ∈ C.markedBase st → ∃ p, p ∈ gafStagePlateau P.toLocalChartAtlas st ∧
         C.stageMap st p = w) ∧
     (∀ (st : Fin 3) (p p' : X), p ∈ gafStageDomain5 P.toLocalChartAtlas st →

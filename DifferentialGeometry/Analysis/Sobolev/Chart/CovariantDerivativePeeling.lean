@@ -6,30 +6,23 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.TensorI
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Spectral
+namespace Sobolev.Chart
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise norm_eq_sqrt_tensorInnerPointwise)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -94,14 +87,14 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma iteratedFDeriv_euclidPartial_norm_le
     {u : EuclN → ℝ} {O : Set EuclN} (hO : IsOpen O) (hu : ContDiffOn ℝ ∞ u O)
     (m : Fin (Module.finrank ℝ E)) (l : ℕ) {y : EuclN} (hy : y ∈ O) :
-    ‖iteratedFDeriv ℝ l (fun z => euclidPartial (E := E) m u z) y‖ ≤
+    ‖iteratedFDeriv ℝ l (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m u z) y‖ ≤
       ‖iteratedFDeriv ℝ (l + 1) u y‖ := by
   classical
   have h_cdAt : ContDiffAt ℝ ∞ u y := hu.contDiffAt (hO.mem_nhds hy)
-  have h_ev : (fun z => euclidPartial (E := E) m u z) =ᶠ[nhds y]
+  have h_ev : (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m u z) =ᶠ[nhds y]
       (fun z => fderiv ℝ u z (EuclideanSpace.single m 1)) := by
     filter_upwards with z
-    rw [euclidPartial_def]
+    rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def]
   rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_ev l).self_of_nhds]
   have h_fderiv_cdAt : ContDiffAt ℝ (∞ : WithTop ℕ∞) (fun z => fderiv ℝ u z) y := by
     have hle : (∞ : WithTop ℕ∞) + 1 ≤ (∞ : WithTop ℕ∞) := by
@@ -123,7 +116,7 @@ lemma iteratedFDeriv_euclidPartial_norm_le
         rw [h_single_norm, one_mul]
     _ = ‖iteratedFDeriv ℝ (l + 1) u y‖ := h_fderiv_iter
 
-end Spectral
+end Sobolev.Chart
 end Analysis
 end DifferentialGeometry
 
@@ -140,17 +133,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise norm_eq_sqrt_tensorInnerPointwise)
 
 omit [BoundarylessManifold I M] in
@@ -160,7 +148,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
       ∀ (X : SmoothCcTensor g r s) (p l : ℕ), l + p ≤ P →
         ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
           (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+          ∀ y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
             ‖iteratedFDeriv ℝ l
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                   (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
@@ -183,7 +171,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
   have hmain : ∀ p l : ℕ, l + p ≤ P →
       ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-        ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
               (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                 (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
@@ -205,8 +193,8 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
           g r s X α Idx Jdx (by omega) y
     | succ p ih =>
         intro l hlP Idx Jdx y hy
-        have hy_mem : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-          chartImagePOUTsupport_subset_target (I := I) (M := M) α hy
+        have hy_mem : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α :=
+          Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α hy
         set Z : SmoothCcTensor g r (s + p) :=
           iteratedCovGrad (I := I) g r s p X with hZ_def
         set m0 : Fin (Module.finrank ℝ E) := Jdx 0 with hm0_def
@@ -214,11 +202,11 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
           Matrix.vecTail Jdx with hJtail_def
         have hsplit : tensorComponentEuclideanChart (I := I) (M := M) g r (s + (p + 1))
               (iteratedCovGrad (I := I) g r s (p + 1) X) α Idx Jdx =ᶠ[nhds y]
-            (fun z => euclidPartial (E := E) m0
+            (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m0
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z +
               covDerivLowerOrderTerm (I := I) (M := M) g r (s + p) Z α m0 Idx Jtail z) := by
-          have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-            chartTargetEuclid_isOpen (I := I) (M := M) α
+          have h_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+            Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
           filter_upwards [h_open.mem_nhds hy_mem] with z hz
           have hJcons : (Matrix.vecCons m0 Jtail :
               Fin (s + p + 1) → Fin (Module.finrank ℝ E)) = Jdx := by
@@ -228,7 +216,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
             · simp [hJtail_def, Matrix.vecTail]
           have hstep := fderiv_rawPullR_single_eq (I := I) (M := M) g r (s + p) Z α m0 Idx
             Jtail hz
-          rw [euclidPartial_def]
+          rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def]
           have hcovGrad_eq :
               tensorComponentEuclideanChart (I := I) (M := M) g r (s + (p + 1))
                   (iteratedCovGrad (I := I) g r s (p + 1) X) α Idx Jdx z =
@@ -242,20 +230,20 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
           ring
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hsplit l).self_of_nhds]
         have hA_cdAt : ContDiffAt ℝ ∞
-            (fun z => euclidPartial (E := E) m0
+            (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m0
               (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z) y := by
-          have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-            chartTargetEuclid_isOpen (I := I) (M := M) α
+          have h_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+            Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
           have hraw_cdAt : ContDiffAt ℝ ∞
               (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) y :=
             rawPullR_contDiffAt (I := I) (M := M) g r (s + p) Z α Idx Jtail hy_mem
-          have hev : (fun z => euclidPartial (E := E) m0
+          have hev : (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m0
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z)
                   =ᶠ[nhds y]
               (fun z => fderiv ℝ (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α
                 Idx Jtail) z
                 (EuclideanSpace.single m0 1)) := by
-            filter_upwards with z; rw [euclidPartial_def]
+            filter_upwards with z; rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def]
           refine ContDiffAt.congr_of_eventuallyEq ?_ hev
           have h_fderiv_cdAt : ContDiffAt ℝ (∞ : WithTop ℕ∞)
               (fun z => fderiv ℝ (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α
@@ -269,11 +257,11 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
         have hB_cdAt : ContDiffAt ℝ ∞
             (fun z => covDerivLowerOrderTerm (I := I) (M := M) g r (s + p) Z α m0 Idx Jtail z)
             y := by
-          have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-            chartTargetEuclid_isOpen (I := I) (M := M) α
+          have h_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+            Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
           have h_cdOn := covDerivComponent_lowerOrder_contDiffOn (I := I) (M := M)
             g r (s + p) Z α m0 Idx Jtail
-            (fun Idx' Jdx' => chartPushedRaw_tensorChartComponentRaw_contDiffOn
+            (fun Idx' Jdx' => TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
               (I := I) (M := M) g r (s + p) Z α Idx' Jdx')
           exact h_cdOn.contDiffAt (h_open.mem_nhds hy_mem)
         have hjle : (l : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
@@ -283,14 +271,14 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
           with hRHS_def
         have hRHS_nn : 0 ≤ RHS := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
         have hA : ‖iteratedFDeriv ℝ l
-              (fun z => euclidPartial (E := E) m0
+              (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m0
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z) y‖ ≤
             Cp p * RHS := by
-          have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-            chartTargetEuclid_isOpen (I := I) (M := M) α
+          have h_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+            Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
           have heuclid := iteratedFDeriv_euclidPartial_norm_le (E := E)
             (u := tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail)
-            (O := chartTargetEuclid (I := I) (M := M) α) h_open
+            (O := Chart.chartTargetEuclid (I := I) (M := M) α) h_open
             (rawPullR_contDiffOn (I := I) (M := M) g r (s + p) Z α Idx Jtail) m0 l hy_mem
           refine heuclid.trans ?_
           have hih := ih (l + 1) (by omega) Idx Jtail y hy
@@ -416,7 +404,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
         have hCp_succ : Cp (p + 1) = Cp p + Npair * (2 : ℝ) ^ P * Γ * Cp p := by
           simp only [hCp_def]; rw [pow_succ, hCstep_def]; ring
         calc ‖iteratedFDeriv ℝ l
-                (fun z => euclidPartial (E := E) m0
+                (fun z => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m0
                   (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z) y‖
                     +
               ‖iteratedFDeriv ℝ l

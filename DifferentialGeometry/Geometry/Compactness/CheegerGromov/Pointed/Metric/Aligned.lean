@@ -8,12 +8,12 @@ set_option autoImplicit false
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem ProperMetricOn.metric_complete (Y : PointedRiemannianManifold I)
+theorem metric_complete (Y : PointedRiemannianManifold I)
     (P : ProperMetricOn Y) : MetricComplete Y := by
   have hem :
       (letI : MetricSpace Y.M := P.ms; (inferInstance : PseudoEMetricSpace Y.M)) =
@@ -36,7 +36,7 @@ theorem ProperMetricOn.metric_complete (Y : PointedRiemannianManifold I)
   let : ProperSpace Y.M := P.proper
   infer_instance
 
-theorem ProperMetricOn.properSpace_aligned (Y : PointedRiemannianManifold I)
+theorem properSpace_aligned (Y : PointedRiemannianManifold I)
     (P : ProperMetricOn Y) :
     let : MetricSpace Y.M := P.alignedMetricSpace Y
     ProperSpace Y.M := by
@@ -51,4 +51,4 @@ theorem ProperMetricOn.properSpace_aligned (Y : PointedRiemannianManifold I)
   rw [P.top_eq Y] at hc
   exact hc
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn

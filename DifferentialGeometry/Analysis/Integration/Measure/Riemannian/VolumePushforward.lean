@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry Manifold MeasureTheory Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 section Generic
 
@@ -48,10 +48,10 @@ private theorem mfderiv_apply_symm_comp (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N
 omit [FiniteDimensional ℝ F] in
 private theorem localPullInner_pullbackMetricCross_symm_comp (g : SmoothRiemannianMetric J N)
     (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X) :
-    localPullInner (I := I') (J := I) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
+    localPullInner (I := I') (J := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
       localPullInner (I := I') (J := J) g f x := by
   ext a b
-  rw [localPullInner_apply, localPullInner_apply, Diffeomorph.pullbackMetricCross_inner,
+  rw [localPullInner_apply, localPullInner_apply, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     mfderiv_apply_symm_comp, mfderiv_apply_symm_comp]
   have hx : ψ ((ψ.symm ∘ f) x) = f x := by simp
   rw [hx]
@@ -78,7 +78,7 @@ private local instance borelTarget : BorelSpace M := ⟨rfl⟩
 private theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)
     (hBs : B ⊆ (chartAt H α).source ∩ I.interior M) :
-    riemannianVolumeMeasure I₀ M₀ (Diffeomorph.pullbackMetricCross g ψ) (ψ ⁻¹' B) =
+    riemannianVolumeMeasure I₀ M₀ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ ⁻¹' B) =
       riemannianVolumeMeasure I M g B := by
   have hUo : IsOpen (interior (extChartAt I α).target) := isOpen_interior
   have hUt : interior (extChartAt I α).target ⊆ (extChartAt I α).target := interior_subset
@@ -119,23 +119,23 @@ private theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetr
       simpa only [mem_preimage, Diffeomorph.apply_symm_apply] using hy
     · intro hx
       exact ⟨ψ x, hx, ψ.symm_apply_apply x⟩
-  have hparam : paramDensity (I := I₀) (Diffeomorph.pullbackMetricCross g ψ)
+  have hparam : Parametric.paramDensity (I := I₀) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)
         (ψ.symm ∘ (extChartAt I α).symm) =
-      paramDensity (I := I) g (extChartAt I α).symm := by
+      Parametric.paramDensity (I := I) g (extChartAt I α).symm := by
     funext w
-    have hG : paramGramMatrix (I := I₀) (Diffeomorph.pullbackMetricCross g ψ)
+    have hG : Parametric.paramGramMatrix (I := I₀) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)
           (ψ.symm ∘ (extChartAt I α).symm) w =
-        paramGramMatrix (I := I) g (extChartAt I α).symm w := by
+        Parametric.paramGramMatrix (I := I) g (extChartAt I α).symm w := by
       ext i j
       have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) w →L[ℝ] TangentSpace 𝓘(ℝ, E) w →L[ℝ] ℝ =>
-        L (Tensor.Coordinates.chartModelBasis E i) (Tensor.Coordinates.chartModelBasis E j))
+        L (Multilinear.Coordinates.chartModelBasis E i) (Multilinear.Coordinates.chartModelBasis E j))
         (localPullInner_pullbackMetricCross_symm_comp (I' := 𝓘(ℝ, E)) g ψ
           (extChartAt I α).symm w)
-      rw [paramGramMatrix_apply, paramGramMatrix_apply]
+      rw [Parametric.paramGramMatrix_apply, Parametric.paramGramMatrix_apply]
       exact h
-    rw [paramDensity_apply, paramDensity_apply, hG]
-  have h1 := riemannianVolumeMeasure_image_eq g hUo hK hKU hf hinj
-  have h2 := riemannianVolumeMeasure_image_eq (Diffeomorph.pullbackMetricCross g ψ) hUo hK hKU
+    rw [Parametric.paramDensity_apply, Parametric.paramDensity_apply, hG]
+  have h1 := Parametric.riemannianVolumeMeasure_image_eq g hUo hK hKU hf hinj
+  have h2 := Parametric.riemannianVolumeMeasure_image_eq (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) hUo hK hKU
     hf₀ hinj₀
   rw [himg] at h1
   rw [himg₀, hparam] at h2
@@ -144,12 +144,12 @@ private theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetr
 theorem map_riemannianVolumeMeasure_pullbackMetricCross
     (g : SmoothRiemannianMetric I M) (ψ : M₀ ≃ₘ⟮I₀, I⟯ M)
     (hM : riemannianVolumeMeasure I M g (I.boundary M) = 0)
-    (hM₀ : riemannianVolumeMeasure I₀ M₀ (Diffeomorph.pullbackMetricCross g ψ)
+    (hM₀ : riemannianVolumeMeasure I₀ M₀ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)
       (I₀.boundary M₀) = 0) :
     Measure.map ψ (riemannianVolumeMeasure I₀ M₀
-      (Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure I M g := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure I M g := by
   let μ₀ : Measure M₀ := riemannianVolumeMeasure I₀ M₀
-    (Diffeomorph.pullbackMetricCross g ψ)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)
   let μ : Measure M := riemannianVolumeMeasure I M g
   change Measure.map ψ μ₀ = μ
   obtain ⟨S, hSc, hS⟩ : ∃ S : Set M, S.Countable ∧
@@ -189,4 +189,4 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross
 
 end Volume
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

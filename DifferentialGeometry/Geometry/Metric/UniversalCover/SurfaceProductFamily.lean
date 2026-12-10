@@ -12,7 +12,7 @@ universe uN
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -25,7 +25,7 @@ variable [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
 variable [LocallyPathConnectedSpace M]
-variable [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+variable [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
 variable [Inhabited M]
 
 structure SurfaceProductFamily
@@ -43,7 +43,7 @@ structure SurfaceProductFamily
   F : Diffeomorph
     ((𝓘(Real, Fin 2 → Real)).prod
       𝓘(Real, Real)) I (N × Real)
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+      (DifferentialGeometry.Topology.Covering.UniversalCover M)
     (↑(⊤ : ℕ∞) : WithTop ℕ∞)
   isometry : ∀ (t : ι) (y : N) (s : Real)
       (u v : TangentSpace
@@ -196,7 +196,7 @@ theorem SurfaceProductFamily.pullbackMetric_eq_prod
         (↑(⊤ : ℕ∞) : WithTop ℕ∞) data.N := data.manifoldN
     let _ : T2Space data.N := data.t2N
     ∀ t : ι,
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (I := (𝓘(Real, Fin 2 → Real)).prod
             𝓘(Real, Real))
           (J := I) (liftedMetric (I := I) (g t)) data.F =
@@ -213,7 +213,7 @@ theorem SurfaceProductFamily.pullbackMetric_eq_prod
   refine SmoothRiemannianMetric.ext_inner
     (I := (𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (M := data.N × Real) ?_
   intro z u v
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
   have hflat : (euclideanMetric (E := Real)).inner z.2 u.2 v.2 = u.2 * v.2 :=
     (DifferentialGeometry.euclideanMetric_inner z.2 u.2 v.2).trans
       (by
@@ -237,7 +237,7 @@ theorem SurfaceProductFamily.surface_scalar_eq_lifted
           (I := 𝓘(Real, Fin 2 → Real))
           (data.surfaceMetric t) y =
         metricScalarAt (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) (g t)) (data.F (y, s)) := by
   dsimp
   let _ : TopologicalSpace data.N := data.topologyN
@@ -253,7 +253,7 @@ theorem SurfaceProductFamily.surface_scalar_eq_lifted
         metricScalarAt (data.surfaceMetric t) y := by
     rw [metricScalarAt_productMetric,
       metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := Real)) (by simp), add_zero]
-  have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+  have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
     (I := (𝓘(Real, Fin 2 → Real)).prod
       𝓘(Real, Real))
     (J := I) (g := liftedMetric (I := I) (g t)) (Phi := data.F)
@@ -318,18 +318,18 @@ theorem surface_metric_unique_of_pullback_eq_prod
     (F : Diffeomorph
       ((𝓘(Real, Fin 2 → Real)).prod
         𝓘(Real, Real)) I (N × Real)
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+      (DifferentialGeometry.Topology.Covering.UniversalCover M)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞))
     (h₁ h₂ : ι → SmoothRiemannianMetric
       (𝓘(Real, Fin 2 → Real)) N)
     (hh₁ : ∀ t : ι,
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (I := (𝓘(Real, Fin 2 → Real)).prod
             𝓘(Real, Real))
           (J := I) (liftedMetric (I := I) (g t)) F =
         (h₁ t).prod (euclideanMetric (E := Real)))
     (hh₂ : ∀ t : ι,
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (I := (𝓘(Real, Fin 2 → Real)).prod
             𝓘(Real, Real))
           (J := I) (liftedMetric (I := I) (g t)) F =
@@ -356,6 +356,6 @@ theorem surface_metric_unique_of_pullback_eq_prod
       (he.trans (DifferentialGeometry.SmoothRiemannianMetric.prod_inner (h₂ t)
         (euclideanMetric (E := Real)) (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real)))))
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

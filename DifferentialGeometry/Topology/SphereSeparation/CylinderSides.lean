@@ -32,7 +32,7 @@ theorem radial_sides_of_cylinder_chart {S : Set X} (d : SphereSides S)
     ((convex_ball (0 : E) r).isConnected ⟨0, mem_ball_self hr⟩).prod
       (isConnected_Ioo htime) |>.image Ψ Ψ.continuous.continuousOn
   have hannulus : IsConnected ((norm : E → ℝ) ⁻¹' Ioo r R) :=
-    DifferentialGeometry.Analysis.isConnected_preimage_norm hrank (isConnected_Ioo hR)
+    DifferentialGeometry.Topology.ClosedBall.isConnected_preimage_norm hrank (isConnected_Ioo hR)
       (fun _ hx => hr.le.trans hx.1.le)
   have hV : IsConnected V :=
     (hannulus.prod (isConnected_Ioo htime)).image Ψ Ψ.continuous.continuousOn

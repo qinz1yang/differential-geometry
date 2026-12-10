@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E F H G M N : Type*}
@@ -50,13 +50,13 @@ theorem connectionDifference_map_of_local_isometry_on
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) (gamma 0) u
   let V : ∀ s, TangentSpace I (gamma s) := fun s ↦ Y (gamma s)
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V 0) 0 :=
-    chartRepAt_restrict_differentiableAt
+    ParallelTransport.Derivative.chartRepAt_restrict_differentiableAt
       (hgamma.of_le (WithTop.coe_le_coe.mpr (le_top : (1 : ℕ∞) ≤ ⊤))) Y
       (Y.contMDiff.of_le (WithTop.coe_le_coe.mpr (le_top : (1 : ℕ∞) ≤ ⊤))) 0
   have hgammaU : gamma 0 ∈ U := hx
-  have hnat₁ := covDerivAlong_map_of_local_isometry_on g₁ h₁ hU hf hmetric₁
+  have hnat₁ := ParallelTransport.Naturality.covDerivAlong_map_of_local_isometry_on g₁ h₁ hU hf hmetric₁
     gamma V hgammaU hgamma.contMDiffAt hV
-  have hnat₂ := covDerivAlong_map_of_local_isometry_on g₂ h₂ hU hf hmetric₂
+  have hnat₂ := ParallelTransport.Naturality.covDerivAlong_map_of_local_isometry_on g₂ h₂ hU hf hmetric₂
     gamma V hgammaU hgamma.contMDiffAt hV
   have hdiff := congrArg₂ (fun a b : F ↦ a - b) hnat₁ hnat₂
   have hgammaD : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma 0 :=
@@ -73,8 +73,8 @@ theorem connectionDifference_map_of_local_isometry_on
       covDerivAlong h₂ (fun s ↦ f (gamma s))
         (fun s ↦ mfderiv I J f (gamma s) (V s)) 0 :=
     ((mfderiv I J f (gamma 0)).map_sub _ _).trans hdiff
-  have hsource := covAlong_diff g₁ g₂ gamma V 0 hgammaD
-  have htarget := covAlong_diff h₁ h₂ (fun s ↦ f (gamma s))
+  have hsource := ParallelTransport.Derivative.covAlong_diff g₁ g₂ gamma V 0 hgammaD
+  have htarget := ParallelTransport.Derivative.covAlong_diff h₁ h₂ (fun s ↦ f (gamma s))
     (fun s ↦ mfderiv I J f (gamma s) (V s)) 0 htargetD
   have htransport :=
     (congrArg (fun z : E ↦ (mfderiv I J f (gamma 0) z : F)) hsource.symm).trans

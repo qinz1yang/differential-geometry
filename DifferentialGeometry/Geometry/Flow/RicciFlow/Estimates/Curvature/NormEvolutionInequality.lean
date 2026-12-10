@@ -23,7 +23,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem Rm04NormHeatEquationOn.exists_hasDerivAt_le_of_reaction_bound
-    {D : RealTimeInterval} {u lap nabla reaction : ℝ → M → ℝ} {C : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {u lap nabla reaction : ℝ → M → ℝ} {C : ℝ}
     (hheat : Rm04NormHeatEquationOn (D := D) u lap nabla reaction)
     (hnabla : ∀ t : D.RegularTime, ∀ x : M, 0 ≤ nabla (t : ℝ) x)
     (hreaction : ∀ t : D.RegularTime, ∀ x : M, reaction (t : ℝ) x ≤ C * u (t : ℝ) x) :
@@ -37,7 +37,7 @@ theorem Rm04NormHeatEquationOn.exists_hasDerivAt_le_of_reaction_bound
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem Rm04NormHeatEquationOn.exists_hasDerivAt_le_of_rpow_reaction_bound
-    {D : RealTimeInterval} {u lap nabla reaction : ℝ → M → ℝ} {C K : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {u lap nabla reaction : ℝ → M → ℝ} {C K : ℝ}
     (hC : 0 ≤ C)
     (hheat : Rm04NormHeatEquationOn (D := D) u lap nabla reaction)
     (hu : ∀ t : D.RegularTime, ∀ x : M, 0 ≤ u (t : ℝ) x)
@@ -62,7 +62,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_solution.exists_hasDerivAt_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : ℝ → Tensor04Section (I := I) (M := M))
     (gInv : ℝ → InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)

@@ -52,9 +52,8 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
 
 variable {E E' E'' H H' H'' M N : Type*}
@@ -67,8 +66,8 @@ variable {E E' E'' H H' H'' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section InnerBounds
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
@@ -152,7 +151,7 @@ private theorem exists_distance_comparison_of_quadratic_bounds
   let r := s / 10
   have hr : 0 < r := by positivity
   have hc (t : ℝ) (hts : t ≤ 8 * s) : IsCompact (riemannianClosedBallOf g p t) :=
-    hcompact.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p) continuous_const)
+    hcompact.of_isClosed_subset (isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const)
       (riemannianClosedBallOf_mono _ _ hts)
   have hr2 : r ≤ 2 * s := by dsimp [r]; linarith
   have hsub : riemannianClosedBallOf g p r ⊆ riemannianClosedBallOf g p (2 * s) :=
@@ -160,7 +159,7 @@ private theorem exists_distance_comparison_of_quadratic_bounds
   refine ⟨r, hr, by dsimp [r]; linarith, hc r (by linarith), ?_, ?_⟩
   · filter_upwards [hsource, hmetricconv (1 / 4) (by norm_num)] with i hi hmi
     refine ⟨hsub.trans hi, ?_⟩
-    apply DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+    apply DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
       g (Hn i) (C i) p hr (by norm_num : 0 < (2 : ℝ)) (by linarith)
       (hc r (by linarith)) (hsub.trans hi)
     intro y hy v
@@ -400,7 +399,7 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
   · filter_upwards [hcaptureC, hdomain] with n hcap hn
     exact ⟨hcap.1, hcap.2, hn.2.2.2⟩
   have hdist : Tendsto (fun n => riemannianEDistOf gInf p (u n)) atTop (𝓝 0) := by
-    have hh := (Geometry.Riemannian.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hu
+    have hh := (Comparison.Distance.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hu
     change Tendsto (fun n => riemannianEDistOf gInf p (u n)) atTop
       (𝓝 (riemannianEDistOf gInf p p)) at hh
     simpa only [riemannianEDistOf_self] using hh
@@ -424,13 +423,12 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ => bot_le) hbound
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 section
 open Manifold
 
 namespace DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -572,14 +570,14 @@ theorem exists_inverse_composition_of_localPullMetric
     intro z hz
     exact ⟨hsource (hinner hz), hAsource z hz⟩
   have hcompact : IsCompact (riemannianClosedBallOf gW w (R / 4)) :=
-    hcpt.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gW w) continuous_const) hinner
+    hcpt.of_isClosed_subset (isClosed_le (Comparison.Distance.continuous_riemannianEDist gW w) continuous_const) hinner
   have hlower : ∀ z ∈ riemannianClosedBallOf gW w (R / 4), ∀ v : TangentSpace Iw z,
       gW.inner z v v ≤ (2 : ℝ)^2 *
         gN.inner (A z) (mfderiv Iw J A z v) (mfderiv Iw J A z v) := by
     intro z hz v
     have hn := metric_inner_self_nonneg gW z v
     nlinarith [(hbound z (hinner hz) v).1]
-  have hc := DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+  have hc := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     gW gN A w (by positivity : 0 < R / 4) (by norm_num : (0 : ℝ) < 2)
     (by linarith : R / 16 < (R / 4) / 2) hcompact (fun z hz => hsource (hinner hz)) hlower
   refine ⟨B,hBs,hBt,hBf,hfB,hBsymm,?_,hDsource,?_,?_⟩

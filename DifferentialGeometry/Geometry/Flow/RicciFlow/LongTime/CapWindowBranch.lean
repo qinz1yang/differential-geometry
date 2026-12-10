@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem RetainedCoreHistory.capWindow_branch_of_records (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -43,16 +43,16 @@ theorem RetainedCoreHistory.capWindow_branch_of_records (C : ℝ≥0) :
     ∀ v : ℝ, K.time e.castSucc < v → v < K.time e.succ →
       (K.toHistory.event e).incoming.DerivativeBoundBefore C qcan v →
     ∀ w : (K.stage e.castSucc).Carrier, K.CapWindowPoint records e.castSucc w v Dw (1 / 2) →
-    ∃ (Ξ : standardCapWindow D₂ → (K.stage e.castSucc).Carrier)
-      (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+    ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → (K.stage e.castSucc).Carrier)
+      (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
       Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dw + 1 ∧
       ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
         τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-        ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+        ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
           metricDerivNorm m (localPullMetric (scaleMetric lam hlam
               (K.toHistory.stageMetric e.castSucc v)) Ξ hΞ)
-            ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η := by
+            ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     RetainedCoreHistory.exists_capWindow_embedding_standard_close.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩
@@ -63,7 +63,7 @@ theorem RetainedCoreHistory.capWindow_branch_of_records (C : ℝ≥0) :
   have h := hP' K p₀ δb ρb records hrec hδ hR hm hζ qcan a₀ hq hHI hlow hbirth e.castSucc
     (K.time e.succ) (K.toHistory.event e).incoming (K.event_initial e) hslab v hv1 hv2 hder w hcw
   obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, i, b, Q, τw, hτw, hcl⟩ := h
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

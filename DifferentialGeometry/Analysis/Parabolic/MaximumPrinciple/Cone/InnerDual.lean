@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 universe u uE uH uF
@@ -33,8 +32,8 @@ abbrev innerDualScalarization (u : Real → M → F) (y : F) : Real → M → Re
   innerScalarization u y
 
 def IsInnerDualHeatPotSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (potential : Real → M → Real)
     (C : ProperCone Real F)
     (u : Real → M → F) : Prop :=
@@ -42,8 +41,8 @@ def IsInnerDualHeatPotSupersolutionOn
     IsHeatPotSupersolutionOn D G potential (innerScalarization u y)
 
 abbrev IsInnerDualHeatSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (C : ProperCone Real F)
     (u : Real → M → F) : Prop :=
   IsInnerDualHeatPotSupersolutionOn D G (fun _ _ ↦ 0) C u
@@ -52,19 +51,19 @@ omit [CompleteSpace E] in
 theorem properCone_heat_pot_supersolution_mem_of_potential_le
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (potential : Real → M → Real)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (hsol : IsInnerDualHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G potential C u)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G potential C u)
     (B : Real)
     (hpotential : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, potential t x ≤ B)
     (hinit : ∀ x : M, u 0 x ∈ C) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, u t x ∈ C := by
   have hsol' : IsDualHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G potential C u := by
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G potential C u := by
     intro phi hphi
     let y : F := (InnerProductSpace.toDual Real F).symm phi
     have hy : y ∈ ProperCone.innerDual (C : Set F) := by
@@ -86,12 +85,12 @@ omit [CompleteSpace E] in
 theorem properCone_heat_supersolution_mem
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (hsol : IsInnerDualHeatSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G C u)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G C u)
     (hinit : ∀ x : M, u 0 x ∈ C) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, u t x ∈ C := by
   exact properCone_heat_pot_supersolution_mem_of_potential_le
@@ -111,7 +110,6 @@ open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff
 
@@ -130,14 +128,14 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (y : F) (hy : y ∈ ProperCone.innerDual (C : Set F))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
     (hgrad_cont : ∀ rho : M → Real,
@@ -150,7 +148,7 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -168,7 +166,7 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero
     change inner Real y (u t x) = inner Real (u t x) y
     exact real_inner_comm (u t x) y
   have hsol' : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi) := by
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi) := by
     rw [hscalar]
     exact hsol
   have hzero' : dualScalarization u phi tau x₀ = 0 := by
@@ -184,14 +182,14 @@ theorem properCone_mem_innerDualZeroFace_of_terminal_eq_zero
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (y : F) (hy : y ∈ ProperCone.innerDual (C : Set F))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
     (hgrad_cont : ∀ rho : M → Real,
@@ -204,7 +202,7 @@ theorem properCone_mem_innerDualZeroFace_of_terminal_eq_zero
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -224,18 +222,18 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero_of_metricFamily
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (y : F) (hy : y ∈ ProperCone.innerDual (C : Set F))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -259,18 +257,18 @@ theorem properCone_mem_innerDualZeroFace_of_terminal_eq_zero_of_metricFamilySmoo
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (y : F) (hy : y ∈ ProperCone.innerDual (C : Set F))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (innerScalarization u y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))

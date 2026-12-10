@@ -42,15 +42,15 @@ def isSphericalSpaceForm : Prop :=
 
 section ExistsDiffeomorph
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.Manifold
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
 theorem exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel N)
+    (P : SphericalSpaceFormQuotientModel CapCore.ThreeSpaceModel N)
     [Subsingleton P.quotient.Γ] :
-    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) N ∞) :=
+    Nonempty (Diffeomorph (𝓡 3) CapCore.ThreeSpaceModel (Sphere 3) N ∞) :=
   ⟨((P.quotient.proj_isLocalDiffeomorph_of_subsingleton_deckGroup).diffeomorphOfBijective
       ⟨P.quotient.proj_injective_of_subsingleton_deckGroup, P.quotient.proj_surjective⟩).trans
     P.equiv.symm⟩
@@ -78,11 +78,11 @@ theorem spherical_space_form_admits_constant_positive_sectional_curvature
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := by
     rw [finrank_euclideanSpace_fin]; infer_instance
   obtain ⟨c, hc, hsec⟩ := S.quotient.gQuot_constPosSec
-  refine ⟨Diffeomorph.pullbackMetricCross S.quotient.gQuot S.equiv, c, hc, fun x X Y => ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross S.quotient.gQuot S.equiv, c, hc, fun x X Y => ?_⟩
   rw [metricRm04Standard_pullbackCross S.quotient.gQuot S.equiv x X Y Y X, hsec,
-    ← Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x X X,
-    ← Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x Y Y,
-    ← Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x X Y]
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x X X,
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x Y Y,
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner S.quotient.gQuot S.equiv x X Y]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem constant_positive_sectional_curvature_iff_spherical_space_form
@@ -96,15 +96,15 @@ theorem constant_positive_sectional_curvature_iff_spherical_space_form
   · exact spherical_space_form_admits_constant_positive_sectional_curvature
       (I := I) (M := M)
 
-namespace Neck
+namespace Metric.Sphere.Quotient
 
 open DifferentialGeometry.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
 theorem exists_subsingleton_deckGroup_iff_exists_injective_proj :
-    (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Subsingleton P.quotient.Γ) ↔
-      (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Function.Injective P.quotient.proj) := by
+    (∃ P : SphericalSpaceFormQuotientModel CapCore.ThreeSpaceModel M, Subsingleton P.quotient.Γ) ↔
+      (∃ P : SphericalSpaceFormQuotientModel CapCore.ThreeSpaceModel M, Function.Injective P.quotient.proj) := by
   constructor
   · rintro ⟨P, hP⟩
     exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mp hP⟩
@@ -122,6 +122,6 @@ theorem not_subsingleton_fundamentalGroup_of_not_subsingleton_deckGroup
     (h : ¬ Subsingleton D.Γ) : ¬ Subsingleton (FundamentalGroup D.Q x₀) :=
   fun h' => h (subsingleton_deckGroup_of_subsingleton_fundamentalGroup D x₀ h')
 
-end Neck
+end Metric.Sphere.Quotient
 
 end DifferentialGeometry.Geometry

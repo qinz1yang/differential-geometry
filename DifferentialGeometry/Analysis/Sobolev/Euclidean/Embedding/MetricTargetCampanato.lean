@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter MeasureTheory Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 variable {A X ι : Type*} [PseudoMetricSpace A] [MeasurableSpace A]
   {μ : Measure A} [Measure.IsOpenPosMeasure μ]
@@ -33,7 +33,7 @@ theorem exists_uniformContinuous_ae_eq_of_truncated_distance_modulus
   have hSdense : Dense S := Measure.dense_of_ae hSae
   let fS : S → X := fun x => f x
   have hfS : UniformContinuous fS :=
-    uniformContinuous_of_dense_truncated_distance_modulus ha hω (fun i x y => by
+    DifferentialGeometry.Topology.uniformContinuous_of_dense_truncated_distance_modulus ha hω (fun i x y => by
       change |min (dist (f x) (a i)) 1 - min (dist (f y) (a i)) 1| ≤ ω (dist x y)
       rw [← x.property i, ← y.property i]
       exact hmod i x y)
@@ -41,7 +41,7 @@ theorem exists_uniformContinuous_ae_eq_of_truncated_distance_modulus
   filter_upwards [hSae] with x hx
   exact hSdense.extend_of_ind hfS ⟨x, hx⟩
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 end
 
@@ -55,7 +55,7 @@ noncomputable section
 open Set Filter MeasureTheory Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 variable {A X ι : Type*} [PseudoMetricSpace A] [MeasurableSpace A] [BorelSpace A]
   {μ : Measure A} [Measure.IsOpenPosMeasure μ]
@@ -89,7 +89,7 @@ theorem exists_continuousOn_ae_eq_of_truncated_distance_modulus_on_open
   filter_upwards [hFeq] with x hx
   simpa only [G, dite_eq_left x.property] using hx
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 end
 
@@ -162,7 +162,7 @@ theorem exists_continuousOn_ae_eq_of_uniform_dyadic_probe_energy
       (continuousAt_id.rpow_const (Or.inr hα.le))
     simpa only [Real.zero_rpow hα.ne', mul_zero] using hc.tendsto.const_mul H
   obtain ⟨F, hF, hFae⟩ :=
-    DifferentialGeometry.Topology.exists_continuousOn_ae_eq_of_truncated_distance_modulus_on_open
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.exists_continuousOn_ae_eq_of_truncated_distance_modulus_on_open
       (μ := volume) isOpen_ball ha v w hwae' hω
       (fun i x hx y hy => by simpa only [dist_eq_norm] using hwh i x hx y hy)
   exact ⟨Ω, F, isOpen_ball, mem_ball_self (half_pos hr), hsmall.trans hball, hF, hFae⟩

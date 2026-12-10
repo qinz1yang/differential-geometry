@@ -26,7 +26,7 @@ theorem IsTopologicalSolidTorus.nontrivial_integralSingularHomology_one
   let p : D := ⟨0, by simp [D]⟩
   let e : S ≃ₕ T := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D T).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex T (convex_closedBall _ _) p))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex T (convex_closedBall _ _) p))
   obtain ⟨eH⟩ :=
     DifferentialGeometry.Topology.nontrivial_integralSingularHomology_one_of_homotopyEquiv_circle
       (E := EuclideanSpace ℝ (Fin 2)) (by simp) e

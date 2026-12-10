@@ -31,10 +31,10 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+
+
+
 
 section ChartDerivative
 
@@ -57,8 +57,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -66,13 +66,13 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 structure ExponentialInverseBranch
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) where
   hom : PartialDiffeomorph 𝓘(Real, E) I E M ∞
   hom_eq :
     EqOn
       (fun u : E =>
-        expMapIntrinsic (I := I) g hEnorm p
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm u))
       hom
       hom.source
@@ -81,19 +81,19 @@ namespace ExponentialInverseBranch
 
 def inv
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : ExponentialInverseBranch (I := I) g hEnorm p) : M → E :=
   B.hom.symm
 
 def dom
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : ExponentialInverseBranch (I := I) g hEnorm p) : Set M :=
   B.hom.target
 
 end ExponentialInverseBranch
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch

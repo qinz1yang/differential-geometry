@@ -18,14 +18,13 @@ open Set Metric Filter Topology
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem modelSide_ge_dist_of_complete_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
-    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     {p q : X} {L : ℝ} (hcomplete : IsComplete (closedBall p L))
     (H : MinimizingHinge p q) (hsum : dist H.center p + dist H.center q < 3 * L / 11) :
     dist p q ≤ H.modelSide κ :=
@@ -38,18 +37,17 @@ end Metric.MinimizingHinge
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem comparisonAngle_le_of_complete_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
-    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     {p q : X} {L : ℝ} (hcomplete : IsComplete (closedBall p L))
     (H : MinimizingHinge p q) (hsum : dist H.center p + dist H.center q < 3 * L / 11)
     (ha : 0 < dist H.center p) (hb : 0 < dist H.center q) :
-    comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤ H.germAngle κ :=
+    DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤ H.germAngle κ :=
   comparisonAngle_le_of_complete_refined_budget_buffer hκ hcurves hlocal hcomplete H
     (by
       have hnonneg : 0 ≤ dist H.center p + dist H.center q := by positivity
@@ -57,7 +55,7 @@ theorem comparisonAngle_le_of_complete_budget_buffer
 
 end Metric.MinimizingHinge
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem endpointHingeComparison_of_complete_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -71,7 +69,7 @@ theorem endpointHingeComparison_of_complete_budget_buffer
   exact endpointHingeComparison_of_complete_refined_budget_buffer hκ hcurves hlocal hcomplete
     x R S γ β hR hS (by nlinarith [hsum, hR.le, hS.le]) hγend hγrad hβrad hγmin hβmin
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -79,7 +77,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_ball_of_complete_vertex_budget_buffers
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -191,4 +189,4 @@ theorem fourPointComparison_ambient_ball_of_intrinsic_16_buffer :
       (by rw [dist_self]; linarith : dist o o + 4 * R < 16 * R)
       (hmem a ha) (hmem b hb)).symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

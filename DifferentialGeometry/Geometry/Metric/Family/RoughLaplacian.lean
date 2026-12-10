@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -15,9 +15,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -34,13 +34,13 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem totalNabla_metricTraceFirstTwo_iteratedCurvature
     [FiniteDimensional Real E]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) (S.metric t) x basis gInv)
     (X : TangentSpace I x) (tail : Fin (4 + k) -> TangentSpace I x) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.connection t)
         (metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
           (nablaKRm04Field (I := I) S t (k + 2))) x (Fin.cons X tail) =
@@ -50,7 +50,7 @@ theorem totalNabla_metricTraceFirstTwo_iteratedCurvature
             (Fin.cons X (metricTraceInput (I := I) (basis i) (basis j) tail)) := by
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (S.connection t) (S.metric t) := by
-    simpa [SolutionFamily.connection, metricCov] using
+    simpa [SolutionBasic.SolutionFamily.connection, metricCov] using
       leviCivitaConnection_isMetricCompatible (I := I) (S.metric t)
   refine (nabla_metricTraceFirstTwo0S (I := I) (M := M) (S.connection t)
     (S.metric t) hmc (nablaKRm04Field (I := I) S t (k + 2)) basis gInv hinv X
@@ -64,7 +64,7 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem spatialComm_nablaKRm_traceDiff
     [FiniteDimensional Real E]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -73,7 +73,7 @@ theorem spatialComm_nablaKRm_traceDiff
     metricTraceFirstTwo0STensor (I := I) (S.metric t)
         (nablaKRm04Field (I := I) S t (k + 3) x)
         (Fin.cons X tail) -
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.connection t)
         (metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
           (nablaKRm04Field (I := I) S t (k + 2))) x (Fin.cons X tail) =
@@ -100,9 +100,9 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem spatialComm_nablaKRm_split
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -112,7 +112,7 @@ theorem spatialComm_nablaKRm_split
     metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
         (nablaKRm04Field (I := I) S (t : Real) (k + 3) x)
         (Fin.cons X tail) -
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.connection (t : Real))
         (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
           (nablaKRm04Field (I := I) S (t : Real) (k + 2))) x (Fin.cons X tail) =
@@ -122,7 +122,7 @@ theorem spatialComm_nablaKRm_split
                 (metricTraceInput (I := I) (basis i) (basis j) (Fin.cons X tail)) -
               nablaKRm04Field (I := I) S (t : Real) (k + 3) x
                 (metricTraceInput (I := I) (basis i) X (Fin.cons (basis j) tail))) +
-            curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+            RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (S.rm13 (t : Real))
               (nablaKRm04Field (I := I) S (t : Real) (k + 1) x)
               (basis i) X (Fin.cons (basis j) tail)) := by
   rw [spatialComm_nablaKRm_traceDiff (I := I) S (t : Real) k basis gInv hinv X tail]
@@ -139,4 +139,4 @@ theorem spatialComm_nablaKRm_split
   rw [hCC]
   linarith [h]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

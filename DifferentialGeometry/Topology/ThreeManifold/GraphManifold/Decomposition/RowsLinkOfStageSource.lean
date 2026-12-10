@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -37,7 +37,7 @@ theorem stageSetSrc {k : ℕ} {Q : SmoothSubmersion W k} {q : W.Carrier → Bs} 
 
 section Slim
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
   {Rw : Rows W E} {q : W.Carrier → Bs} {ι : A.slim.Base → Bs} {src : Set W.Carrier}
 
 theorem slimLinkSrc_of_stage (L : RowsZeroSlimLink A D Rw)
@@ -58,7 +58,7 @@ end Slim
 
 section Edge
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
   {Rw : Rows W E} {q : W.Carrier → Bs} {ι : A.edge.Base → Bs} {Hs : W.Carrier → ℝ}
   {lvl : ℝ} {edgeParent : Set W.Carrier}
 
@@ -152,7 +152,7 @@ end Edge
 
 section Circle
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
   {Rw : Rows W E} {q : W.Carrier → Bs} {ι : A.circle.Base → Bs} {src0 : Set W.Carrier}
 
 theorem circleLinkSrc_of_stage (L : RowsCircleLink A D Rw)
@@ -210,7 +210,7 @@ end Circle
 
 section CutSets
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
 
 theorem edgeSetSrc_of_stage {q : W.Carrier → Bs} {ι : A.edge.Base → Bs}
     {Hs : W.Carrier → ℝ} {lvl : ℝ} {edgeParent : Set W.Carrier}

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantSte
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,7 +14,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
@@ -28,9 +27,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_nablaRicci_eq (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (a b c : TangentSpace I x) :
-    totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x (Fin.cons a (vec2 b c)) =
+    TensorNabla.Iterated.totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x (Fin.cons a (vec2 b c)) =
       mvfderiv (I := I) (S.scalar t) x a / 2 * (S.metric t).inner x b c := by
   have hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => S.scalar t y / 2) :=
     (scalarSmoothOfSolution S t).div_const 2
@@ -40,8 +39,8 @@ theorem surfaceFlow_nablaRicci_eq (hdim : Module.finrank ℝ E = 2)
     have e : (![v, w] : Fin 2 → TangentSpace I y) = vec2 v w := by
       funext i; fin_cases i <;> rfl
     rw [e]
-    simp only [SolutionFamily.ricci, metricRicci_apply,
-      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.scalar, SolutionFamily.scalar
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci_apply,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
       ]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim _ _ _
   have h := covStep_two_of_eq_smul_metric (S.metric t) (S.ricci t) hφ hP x a b c
@@ -59,26 +58,26 @@ theorem surfaceFlow_nablaRicci_eq (hdim : Module.finrank ℝ E = 2)
   ring
 
 theorem surfaceFlow_leviCivitaVariation_pair (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {t : ℝ} (ht : t ∈ Ioo 0 T) (x : M) (v w z : TangentSpace I x) :
     (S.metric t).inner x (leviCivitaVariation S.metric t x w v) z =
       (-(mvfderiv (I := I) (S.scalar t) x v * (S.metric t).inner x w z) -
         mvfderiv (I := I) (S.scalar t) x w * (S.metric t).inner x v z +
         mvfderiv (I := I) (S.scalar t) x z * (S.metric t).inner x v w) / 2 := by
-  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
   have h := leviCivita_variation_pair_eq_neg_ricci_cov_deriv S hS ⟨t, hreg⟩ x v w z
-  change _ = -totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
+  change _ = -TensorNabla.Iterated.totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
         (Fin.cons v (vec2 w z)) -
-      totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
+      TensorNabla.Iterated.totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
         (Fin.cons w (vec2 v z)) +
-      totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
+      TensorNabla.Iterated.totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
         (Fin.cons z (vec2 v w)) at h
   rw [h, surfaceFlow_nablaRicci_eq hdim, surfaceFlow_nablaRicci_eq hdim,
     surfaceFlow_nablaRicci_eq hdim]
   ring
 
 theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t : ℝ} (ht : t ∈ Ioo 0 T) (ft : M → ℝ) (hft : ContMDiff I 𝓘(ℝ, ℝ) ∞ ft)
@@ -90,13 +89,13 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
           mvfderiv (I := I) (S.scalar t) x (gradFun (S.metric t) (f t) x) *
             (S.metric t).inner x v w) / 2) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
-  have hregN : (RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
-    (RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hregN : (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
+    (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
   have hg : ∀ y (a b : TangentSpace I y), HasDerivAt (fun r => (S.metric r).inner y a b)
       (((-2 : ℝ) • S.ricci t) y (vec2 a b)) t := by
     intro y a b
-    simpa [ContMDiffSection.coe_smul, Tensor0SSpace.smul_apply, SolutionFamily.ricciAt] using metricDerivAt S hS ⟨t, hreg⟩ y a b
+    simpa [ContMDiffSection.coe_smul, Tensor0SSpace.smul_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using metricDerivAt S hS ⟨t, hreg⟩ y a b
   have hgs : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ y,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
         (fun p : ℝ × M => (S.metric p.1).inner p.2 (Y p.2) (Z p.2)) (t, y) := by

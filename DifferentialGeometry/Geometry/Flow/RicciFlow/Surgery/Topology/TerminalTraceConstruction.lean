@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem inv_max_initial_sub_terminal_le
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
     (x : (H.event i).incoming.terminalRegularOpen)
     (A : BackwardPointTrace H first i.castSucc hle x.val)
@@ -41,7 +41,7 @@ private theorem inv_max_initial_sub_terminal_le
     (hderiv i hle le_rfl x.val)
 
 private theorem exists_backwardPointTrace_of_crossing_time_lower_bound
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Qend Qcap : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend < Qcap)
@@ -112,8 +112,8 @@ private theorem exists_backwardPointTrace_of_crossing_time_lower_bound
       (sub_le_sub_left hct _) C.coe_nonneg
   exact Analysis.le_of_abs_inv_max_sub_inv_max_le hq hqend hendcap.le hscalar hrec hbudget
 
-theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_cap_scalar_lower_bound
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_to_terminal_of_cap_scalar_lower_bound
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Qend Qcap : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend < Qcap)
@@ -143,8 +143,8 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_cap_scalar_lowe
   exact ⟨A, fun j hf hl t ht => hA j hf hl t ht
     ((H.time_strictMono.monotone hf).trans ht.1)⟩
 
-theorem ObservedHistory.exists_backwardPointTrace_to_terminal_on_time_window
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_to_terminal_on_time_window
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Qend Qcap : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend < Qcap)
@@ -175,8 +175,8 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_on_time_window
   change first.val + 1 ≤ j.val + 1
   exact Nat.succ_le_succ hf
 
-theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_scalar_le_three_halves
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_to_terminal_of_scalar_le_three_halves
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqQ : q ≤ Q)
@@ -209,8 +209,8 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_scalar_le_three
   exact H.exists_backwardPointTrace_to_terminal_of_cap_scalar_lower_bound i first hle x
     hq (by linarith) (by linarith) hscalar hbudget hderiv hOld hcap
 
-theorem ObservedHistory.exists_backwardPointTrace_on_window_of_scalar_le_three_halves
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_on_window_of_scalar_le_three_halves
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqQ : q ≤ Q)
@@ -246,7 +246,7 @@ theorem ObservedHistory.exists_backwardPointTrace_on_window_of_scalar_le_three_h
 
 namespace ObservedHistory
 
-theorem exists_backwardPointTrace_or_cap (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_or_cap (H : EventData.ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (endpoint : (H.stage last).Carrier)
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -276,7 +276,7 @@ theorem exists_backwardPointTrace_or_cap (H : ObservedHistory.{u})
           by_cases hcap : A.point j.succ le_rfl hl ∈ (H.event j).capRegion
           · obtain ⟨b, z, hb⟩ := hcap
             have hret : (H.event j).RetainedBoundary b := by
-              rw [MetricCutCapEvent.retainedBoundary_iff_capRetained]
+              rw [EventData.MetricCutCapEvent.retainedBoundary_iff_capRetained]
               rcases (H.event j).transition.trace.cap_retained_or_discarded b with h | h
               · exact h
               · obtain ⟨d, hd⟩ := h z
@@ -287,7 +287,7 @@ theorem exists_backwardPointTrace_or_cap (H : ObservedHistory.{u})
             exact Or.inl ⟨A.prepend p.val hp⟩
         · exact Or.inr ⟨k, j.castSucc_lt_succ.le.trans hf, hk, A, b, z, hz⟩
 
-private theorem scalar_lt_two_of_inv_max_time_window_bound
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_lt_two_of_inv_max_time_window_bound
     {q Q θ dt R Rlast : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hqQ : q ≤ Q) (hbudget : 6 * C * θ ≤ 1)
     (hdtle : dt < θ / Q) (hscalar : Rlast ≤ (3 / 2 : ℝ) * Q)
@@ -313,7 +313,7 @@ private theorem scalar_lt_two_of_inv_max_time_window_bound
   exact DifferentialGeometry.Analysis.lt_of_abs_inv_max_sub_inv_max_lt hq
     (by linarith only [hqQ, hQ]) (by linarith only [hQ]) hscalar hrec hsmall
 
-private theorem cap_scale_age_bounds_of_scalar_lt_two
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.cap_scale_age_bounds_of_scalar_lt_two
     {Q θ dt scale R : ℝ} (hQ : 0 < Q) (hθsmall : θ ≤ 1 / 4)
     (hdt : 0 < dt) (hdtle : dt < θ / Q) (hscalePos : 0 < scale)
     (hcapBound : scale / 2 ≤ R) (hlow : R < 2 * Q) :
@@ -327,8 +327,8 @@ private theorem cap_scale_age_bounds_of_scalar_lt_two
       _ < 4 * θ := mul_lt_mul_of_pos_left hdtQ (by norm_num)
   exact ⟨hscale, mul_pos hscalePos hdt, hage, hage.trans_le (by linarith only [hθsmall])⟩
 
-theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
-    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_or_recent_presented_cap_on_time_window
+    (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen)
@@ -347,7 +347,7 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
         C * G.flow.scalar t x.val ^ 2)
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc,
@@ -383,19 +383,19 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
       ((hbirth.le.trans (H.time_strictMono.monotone hk)).trans ht.1.le))
     (fun t ht => hfinal t ht ((hbirth.le.trans (H.time_strictMono.monotone hl)).trans ht.1.le))
   have hlow : metricScalarAt (H.initialMetric j.succ) (A.point j.succ le_rfl hl) < 2 * Q :=
-    scalar_lt_two_of_inv_max_time_window_bound hq hqQ hbudget hdtle hscalar hrec
+    EventData.ObservedHistory.scalar_lt_two_of_inv_max_time_window_bound hq hqQ hbudget hdtle hscalar hrec
   rw [← H.event_output j] at hlow
   have hpoint : A.point j.succ le_rfl hl =
       (S j hf hl b).inclusion ((S j hf hl b).witness.cap z) :=
     Sum.inl_injective (hz.symm.trans ((S j hf hl b).cap_eq z))
   have hcapBound := hcap j hf hl b z
   rw [(S j hf hl b).scalar_eq (H.event j), ← hpoint] at hcapBound
-  have hbounds := cap_scale_age_bounds_of_scalar_lt_two hQ hθsmall hdt hdtle
+  have hbounds := EventData.ObservedHistory.cap_scale_age_bounds_of_scalar_lt_two hQ hθsmall hdt hdtle
     (S j hf hl b).neck.scale_pos hcapBound hlow
   exact Or.inr ⟨j, hf, hl, A, b, z, hz, hpoint, hlow, hbounds⟩
 
-theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
-    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
+    (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen)
@@ -414,7 +414,7 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
         C * G.flow.scalar t x.val ^ 2)
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc,
@@ -440,8 +440,8 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
     (fun j hf hl y t ht _ => hderiv j hf hl y t ht)
     (fun t ht _ => hfinal t ht) hOld S hcap
 
-theorem exists_backwardPointTrace_or_recent_presented_cap
-    (H : ObservedHistory.{u}) (first i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_or_recent_presented_cap
+    (H : EventData.ObservedHistory.{u}) (first i : Fin H.eventCount)
     (hle : first.castSucc ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -455,7 +455,7 @@ theorem exists_backwardPointTrace_or_recent_presented_cap
         C * (H.event j).incoming.flow.scalar t y ^ 2)
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first.castSucc ≤ j.castSucc,
@@ -508,7 +508,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem BackwardPointTrace.max_scalar_initial_le_terminal_of_deriv_nonneg
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
     (x : (H.event i).incoming.terminalRegularOpen)
     (A : BackwardPointTrace H first i.castSucc hle x.val) {q : ℝ}
@@ -531,8 +531,8 @@ theorem BackwardPointTrace.max_scalar_initial_le_terminal_of_deriv_nonneg
   rw [H.event_initial i] at hfinal
   exact hbefore.trans hfinal
 
-private theorem ObservedHistory.exists_backwardPointTrace_of_scalar_deriv_nonneg_of_cap_scalar_gt
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_of_scalar_deriv_nonneg_of_cap_scalar_gt
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Q : ℝ}
     (hq : q ≤ Q) (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ Q)
@@ -560,8 +560,8 @@ private theorem ObservedHistory.exists_backwardPointTrace_of_scalar_deriv_nonneg
       exact (le_max_right _ _).trans (hbound.trans (max_le hq hscalar))
     exact False.elim ((hcap j hjf hji b z _ hborn).not_ge hlow)
 
-theorem ObservedHistory.exists_backwardPointTrace_scalar_bound_of_scalar_deriv_nonneg_of_cap_scalar_gt
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardPointTrace_scalar_bound_of_scalar_deriv_nonneg_of_cap_scalar_gt
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ i.castSucc)
     (x : (H.event i).incoming.terminalRegularOpen) {q Q : ℝ}
     (hq : q ≤ Q) (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ Q)

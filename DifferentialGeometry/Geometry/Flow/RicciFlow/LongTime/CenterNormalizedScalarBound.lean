@@ -7,9 +7,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
 
+open DifferentialGeometry.RicciFlow.EventData
+
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -17,12 +18,11 @@ noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,28 +42,28 @@ private theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < R
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hRc) (Real.sqrt_pos.2 hR)]
   nlinarith [Real.sqrt_nonneg R]
 
-theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
-    (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (hεle : ε ≤ Surgery.Topology.coneAccuracy) (hC2 : 0 ≤ C2)
+    (q : Surgery.Topology.CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (recQ : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e q)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e q)
     (hrecent : ∀ ε' : ℝ, 0 < ε' → ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t →
       ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (recQ n i).nominalRadius h ≤ ε' * q.neckRadius t)
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) :
     ∃ Θ : ℕ → ℝ, ∀ Aseed : ℝ, 1 < Aseed →
@@ -76,7 +76,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt (Tn k)).Carrier
             ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
             (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
               (pT k) 1)) →
@@ -84,7 +84,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
         (∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
           q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1) →
         (∀ k, Θ k ≤ c k * (Tn k : ℝ)) →
-      ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+      ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
         (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
         (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -133,9 +133,9 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
         ∀ x₂ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
             (Dw / Real.sqrt (Rc n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ t n), (v : ℝ) = t n + σ' / Rc n →
-        ∀ (tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+        ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
             ((Kh n).activeStage_mono hvt) x₁)
-          (tr₂ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+          (tr₂ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
             ((Kh n).activeStage_mono hvt) x₂),
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * Rc n →
@@ -158,7 +158,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
   intro Aseed hA ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS hΘ seedTrace σ y
     R hsT has L hRpos hRr hL haS hroomT hgate hceil t y' hat hts Rc Cc B hCc hB hRc1 hRc2 hRcr
     hradiiC hclose hcompR hgood'
-  let K : ℕ → RetainedCoreHistory.{u} := fun n =>
+  let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale (c n) (hc n)
   have hRcpos : ∀ n, 0 < Rc n := fun n => by linarith only [hRc1 n, hRpos n]
   have hR1 : ∀ n, (1 : ℝ) ≤ Rc n := fun n => by
@@ -250,7 +250,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     have e : 2 * L' n ^ 2 / R n = 2 * (L' n ^ 2 / R n) := by ring
     exact max_eq_left (by norm_num; linarith only [hn, hdiv, e])
   have hρK : ∀ n, R n ≤ c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ := fun n => by
-    rw [← RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)]
+    rw [← Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)]
     exact hceil n
   have hTΘ : ∀ n, max 0 (ΘH n) ≤ c n * (Tn n : ℝ) / 2 := fun n => by
     have := hΘ n
@@ -287,7 +287,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
   let T₀K : ℕ → ℝ := fun n =>
     max 1 (max (max 0 (ΘH n)) (c n * (sh n - L' n / R n)) / c n)
   let recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i ((pp n).rescale (c n) (hc n)) :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i ((pp n).rescale (c n) (hc n)) :=
     fun n => (F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n)
   have hcanK : ∀ n i hi b, ((recK n i hi).static b).hasCanonicalWindow := fun n =>
     (F.tower.history (ind n)).hcanK_rescale (hc n) (recKHo n) (hcanHo n)
@@ -370,11 +370,11 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
       linarith only [hN, h1, h2])
     (Filter.Eventually.of_forall fun n => le_trans (Nat.le_add_left 2 n) (hpord n))
     (by
-      obtain ⟨N, hN⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
+      obtain ⟨N, hN⟩ := exists_nat_gt (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
       filter_upwards [eventually_ge_atTop N] with n hn
       have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
       have h2 : (n : ℝ) + 1 ≤ (pp n).modelRadius := hpD n
-      change StandardCap.transitionEnd + 10 < (pp n).modelRadius
+      change DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (pp n).modelRadius
       linarith only [hN, hNn, h2])
     hsep hT₀K
   obtain ⟨κ, hκ, Tf, hsupK⟩ := hsupA (Aseed + 3) (by linarith only [hA])
@@ -385,7 +385,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     rw [div_le_iff₀ (hc k), mul_comm]
     linarith only [hN, h1, hTc k]
   have hvolW : ∀ k, ENNReal.ofReal ((Aseed + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
       (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hvol k)
   have hκR1 := ObservedHistory.hκR_K Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
@@ -410,7 +410,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
         ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
@@ -431,7 +431,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     have h1 : (1 : ℝ) ≤ T₀K n := le_max_left _ _
     have h2 := (ha₀K n).le
     linarith only [h1, h2]
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+  have hrecF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (recQ (ind n) i).rescale (c n) (hc n)
   have hpinchK0 := (hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
     ha₀K hT₀K1 hHIK).1
@@ -545,28 +545,28 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     hRa (fun _ => 0)
     (ObservedHistory.hT₀X_zero aSeed) (ObservedHistory.hOldX_kernel K _)
 
-theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbcadC {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
-    (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (hεle : ε ≤ Surgery.Topology.coneAccuracy) (hC2 : 0 ≤ C2)
+    (q : Surgery.Topology.CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (recQ : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e q)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e q)
     (hrecent : ∀ ε' : ℝ, 0 < ε' → ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t →
       ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (recQ n i).nominalRadius h ≤ ε' * q.neckRadius t)
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) :
     ∃ Θ : ℕ → ℝ, ∀ Aseed : ℝ, 1 < Aseed →
@@ -579,7 +579,7 @@ theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt (Tn k)).Carrier
             ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
             (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
               (pT k) 1)) →
@@ -587,7 +587,7 @@ theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
           q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1) →
         (∀ k, Θ k ≤ c k * (Tn k : ℝ)) →
-      ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+      ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
         (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
         (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -635,9 +635,9 @@ theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ x₂ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
             (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ t n), (v : ℝ) = t n + σ' / R n →
-        ∀ (tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+        ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
             ((Kh n).activeStage_mono hvt) x₁)
-          (tr₂ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+          (tr₂ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
             ((Kh n).activeStage_mono hvt) x₂),
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -657,4 +657,4 @@ theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => by linarith [hRpos k]) (fun k => by linarith [hRpos k]) hRr hradii hclose hcompR
     hgood'
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

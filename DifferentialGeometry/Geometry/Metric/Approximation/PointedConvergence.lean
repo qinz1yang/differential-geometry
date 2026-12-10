@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExample
 
 @[expose] public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter
 
@@ -102,4 +102,4 @@ theorem iff_eventually_open_approx [CompleteSpace Y] :
 
 end PointedGHConverges
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

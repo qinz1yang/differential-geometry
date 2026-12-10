@@ -14,20 +14,21 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   three_term_sq_le_weighted_product)
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp ccTensorToHs ccTensorToHs_smul covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_sub_le deTurckLieTopOrderPairingFamily
-  exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound pair_sum_sq_le
-  deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily
-  lieCorrectionZeroMixedConnection lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle pureTrace slotExtend slotExtendIter slotExtend_sub)
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.OperatorField (ccOperatorFieldComp)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_smul)
+open DifferentialGeometry.Analysis.Spectral (covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_sub_le deTurckLieTopOrderPairingFamily exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound pair_sum_sq_le deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily lieCorrectionZeroMixedConnection lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle pureTrace)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (slotExtend)
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication (slotExtendIter)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral (slotExtend_sub)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 
 variable
@@ -38,7 +39,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNormSq_difference_bound
+theorem exists_deTurckLieCovariantDerivative_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, ∃ B : ℝ → ℝ,
@@ -51,11 +52,11 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D3 N : ℝ),
@@ -73,11 +74,11 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
           ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-              lieDecompositionQ lieDecompositionEps s) -
+              Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) -
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-              lieDecompositionQ lieDecompositionEps s)) ≤
+              Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s)) ≤
         (B R * (1 + A) ^ 2 * (D3 + N)) ^ 2 := by
   obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   obtain ⟨ρp, Cp, hρp, hCp, hlcvp⟩ :=
@@ -163,7 +164,7 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
             ![(-1 : ℝ), -1, 1] s =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) := by
     rw [hgmT]
@@ -179,7 +180,7 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
             ![(-1 : ℝ), -1, 1] s =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
     rw [hgmU]
@@ -189,26 +190,26 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
   have htel :
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) -
         (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) =
       (-1 : ℝ) • (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
             cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) +
         ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
               (slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-            rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
               (slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) := by
     simpa only [smul_sub] using
@@ -225,7 +226,7 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
       (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU) ≤ Bp ^ 2 :=
     hlcvb Q gmU hQtie hQnb
   have hXT : covariantJetNormSq (I := I) (M := M) g 2
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
         (slotExtendIter (I := I) (M := M) g 0 4 2
           (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) ≤
       Dx R * (pl2 * pl2) := by
@@ -234,10 +235,10 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
     simp only [pl2]
     ring
   have hXD : covariantJetNormSq (I := I) (M := M) g 2
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-        rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) ≤
       Cx R * ((pl2 * pl2) * D3 ^ 2) := by
@@ -253,7 +254,7 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
       (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
           cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)))) ≤
       Ca * Cp ^ 2 * Dx R * ((pl2 * pl2) * u) := by
@@ -271,10 +272,10 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
   have hT2b : covariantJetNormSq (I := I) (M := M) g 2
       (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-          rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) ≤
       Ca * Bp ^ 2 * Cx R * ((pl2 * pl2) * u) := by
@@ -293,15 +294,15 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
       (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
             cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) +
         ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
               (slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-            rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
               (slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) ≤
       Bh R * ((pl2 * pl2) * u) := by
@@ -320,6 +321,6 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
   simp only [pl2, u, B]
   exact pair_sum_sq_le (hBhnn R hR) hD3 hN
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 end

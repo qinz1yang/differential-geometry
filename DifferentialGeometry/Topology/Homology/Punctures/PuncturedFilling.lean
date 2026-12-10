@@ -42,7 +42,7 @@ theorem isChartDisk.isHomotopyEquivInclusion_sdiff_halfDisk (he : isChartDisk e)
     exact absurd hv (not_lt.2 h)
   · exact disjoint_sdiff_left
 
-namespace SingularPair
+namespace Homology.Punctures
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -79,7 +79,7 @@ def relativeHomologyPuncturedFillingIso (he : isChartDisk e) (hD : range e ⊆ B
           (Subtype.val ⁻¹' (e '' diskSphere n)) k ≅
         relativeHomology R (TopCat.of (B \ e '' halfDisk n : Set M))
           (Subtype.val ⁻¹' (range e \ e '' halfDisk n)) k :=
-    relativeHomologyIsoOfHomotopyEquivInclusion R hS hcollar hsub
+    Relative.relativeHomologyIsoOfHomotopyEquivInclusion R hS hcollar hsub
       (image_diskSphere_subset_range_sdiff_halfDisk he)
       (he.isHomotopyEquivInclusion_sdiff_halfDisk hD)
       he.isHomotopyEquivInclusion_image_diskSphere k
@@ -88,20 +88,20 @@ def relativeHomologyPuncturedFillingIso (he : isChartDisk e) (hD : range e ⊆ B
           (Subtype.val ⁻¹' (range e \ e '' halfDisk n)) k ≅
         relativeHomology R (TopCat.of (B \ e '' halfDisk n : Set M))
           (Subtype.val ⁻¹' (range e)) k :=
-    relativeHomologyIsoOfEq R _ hpair k
+    Relative.relativeHomologyIsoOfEq R _ hpair k
   let φ₃ :
       relativeHomology R (TopCat.of (B \ e '' halfDisk n : Set M))
           (Subtype.val ⁻¹' (range e)) k ≅
         relativeHomology R (TopCat.of (Subtype.val ⁻¹' (B \ e '' halfDisk n) : Set B))
           (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e))) k :=
-    (relativeHomologyIsoOfSubtypeSubtype R (show B \ e '' halfDisk n ⊆ B from sdiff_subset)
+    (Relative.relativeHomologyIsoOfSubtypeSubtype R (show B \ e '' halfDisk n ⊆ B from sdiff_subset)
       (range e) k).symm
   let φ₄ :
       relativeHomology R (TopCat.of (Subtype.val ⁻¹' (B \ e '' halfDisk n) : Set B))
           (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e))) k ≅
         relativeHomology R (TopCat.of ((Subtype.val ⁻¹' (e '' halfDisk n))ᶜ : Set B))
           (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e))) k :=
-    relativeHomologyIsoOfHomeomorphMemIff R
+    Relative.relativeHomologyIsoOfHomeomorphMemIff R
       (Homeomorph.setCongr
         (s := (Subtype.val ⁻¹' (B \ e '' halfDisk n) : Set B))
         (t := ((Subtype.val ⁻¹' (e '' halfDisk n))ᶜ : Set B)) hset)
@@ -112,7 +112,7 @@ def relativeHomologyPuncturedFillingIso (he : isChartDisk e) (hD : range e ⊆ B
       relativeHomology R (TopCat.of ((Subtype.val ⁻¹' (e '' halfDisk n))ᶜ : Set B))
           (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e))) k ≅
         relativeHomology R (TopCat.of B) (Subtype.val ⁻¹' (range e)) k :=
-    excisionClosedIso R (X := TopCat.of B) (Subtype.val ⁻¹' (e '' halfDisk n))
+    Relative.excisionClosedIso R (X := TopCat.of B) (Subtype.val ⁻¹' (e '' halfDisk n))
       (Subtype.val ⁻¹' (range e)) hexc k
   exact φ₁ ≪≫ φ₂ ≪≫ φ₃ ≪≫ φ₄ ≪≫ φ₅
 
@@ -131,7 +131,7 @@ theorem relHomologyVanishes_puncturedFilling (he : isChartDisk e) (hD : range e 
     relHomologyVanishes (B \ e '' diskInterior n : Set M) (Subtype.val ⁻¹' (e '' diskSphere n)) :=
   isZero_relativeHomology_puncturedFilling integerCoefficients he hD hB
 
-end SingularPair
+end Homology.Punctures
 
 end DifferentialGeometry.Topology
 

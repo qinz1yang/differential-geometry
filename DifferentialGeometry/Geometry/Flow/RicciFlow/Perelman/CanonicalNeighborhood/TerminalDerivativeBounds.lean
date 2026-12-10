@@ -13,8 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -24,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i m : ℕ) : ∃ C : ℝ, ∀ y : (X.term i).M,
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
+      CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨K0, hK0⟩ := X.source_bound i
   let T := X.depth i
   let K := max K0 1
@@ -42,13 +42,13 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     rw [X.regular_eq i]
     intro t ht
     exact ⟨lt_of_le_of_lt (neg_le_neg hT2) ht.1, ht.2⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((X.term i).S.metric (-(T / 2))) :=
     ⟨X.complete i (-(T / 2)) (hcarrier ⟨by linarith only [hT], by linarith only [hT]⟩)⟩
   have hrm : ∀ t ∈ Icc (-T) 0, ∀ y : (X.term i).M,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
     intro t ht y
-    have hbound : curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K0 :=
+    have hbound : CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K0 :=
       hK0 t (hcarrier ht) y
     have hK0le : K0 ≤ K := le_max_left _ _
     have hKone : 1 ≤ K := le_max_right _ _

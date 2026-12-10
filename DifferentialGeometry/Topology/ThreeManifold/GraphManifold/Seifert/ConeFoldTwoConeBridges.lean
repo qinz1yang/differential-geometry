@@ -13,9 +13,9 @@ open Complex Filter
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -436,6 +436,6 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
     (DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv2 hz.1 hzv2) (him.neg : ContDiffAt ℝ ∞ σ.wallZeroC z) hq hz.1
     (coneHeight_pos hv2 hz.1) (σ.cofZeroC_pos hθ hz)
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

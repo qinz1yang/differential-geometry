@@ -310,7 +310,7 @@ theorem metric_equiv_Icc_on_of_abs_ricciTensor_le
     rw [Real.norm_eq_abs, Real.norm_eq_abs,
       abs_of_nonneg (sub_nonneg.mpr hs.1)] at hmvt
     exact hmvt
-  exact CheegerGromovCompactness.exp_bounds_of_abs_log_sub_le (hpos a) (hpos s) hlog
+  exact DifferentialGeometry.Geometry.Metric.Variation.exp_bounds_of_abs_log_sub_le (hpos a) (hpos s) hlog
 
 end FamilyComparison
 

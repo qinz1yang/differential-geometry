@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Filter
 open scoped Topology UniformConvergence NNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 private theorem exists_chart_limit_of_eventual_bilipschitz
     {A X : Type*} [MetricSpace A] [CompactSpace A] [MetricSpace X] [ProperSpace X]
@@ -110,4 +110,4 @@ theorem exists_bilipschitz_chart_limits_of_approximations
   exact ⟨hPg.1, hPg.2.1, hPg.2.2.1, hφ.tendsto_atTop.eventually (hdom a),
     hconv, hPg.2.2.2⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

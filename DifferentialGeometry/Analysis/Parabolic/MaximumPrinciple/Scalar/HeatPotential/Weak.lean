@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -29,9 +28,9 @@ omit [CompleteSpace E] in
 private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, V t x <= C)
     (hinit : forall x : M, 0 <= u 0 x)
@@ -60,7 +59,7 @@ private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
       forall x : M,
         DifferentiableWithinAt Real (fun s : Real => J s x) (Set.Icc 0 T') t := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
     have hscale : DifferentiableAt Real (fun s : Real => Real.exp (-C * s)) t := by
@@ -70,7 +69,7 @@ private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
   have hJ_mdiff : forall t : Real, t ∈ Set.Icc 0 T' -> 0 < t ->
       forall x : M, MDifferentiableAt I 𝓘(Real, Real) (J t) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans hT'lt.le⟩
     have hJsmooth : ContMDiff I 𝓘(Real, Real) ∞ (J t) := by
@@ -85,7 +84,7 @@ private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
       forall x : M, MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (J t) y) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans hT'lt.le⟩
     have hJsmooth : ContMDiff I 𝓘(Real, Real) ∞ (J t) := by
@@ -103,11 +102,11 @@ private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
     have hT'pos : 0 < T' := lt_of_lt_of_le htpos ht.2
     have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T') t :=
       uniqueDiffOn_Icc hT'pos t ht
-    have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier :=
-      (RealTimeInterval.closed 0 T hT).regular_subset htreg
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier :=
+      (TimeInterval.RealTimeInterval.closed 0 T hT).regular_subset htreg
     have husmooth := hsol.sliceSmooth t htcarrier
     have hu_space : forall y : M,
         MDifferentiableAt I 𝓘(Real, Real) (u t) y :=
@@ -131,7 +130,7 @@ private theorem heat_pot_supersolution_nonneg_on_strict_subinterval
         (hsol.timeDiff t htreg x).derivWithin huniq
       rw [parabolicOperatorWithDrift_eq, hderiv]
       rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl]
-      rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
+      rw [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt]
       linarith [hsol.equation_ge t htreg x]
     rw [show J = (fun s y => Real.exp (-C * s) * u s y) from rfl]
     rw [parabolic_exp_rescale_identity (I := I) G T' C X u t huniq
@@ -156,9 +155,9 @@ omit [CompleteSpace E] in
 theorem heat_pot_supersolution_nonneg
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, V t x <= C)
     (hinit : forall x : M, 0 <= u 0 x) :
@@ -188,7 +187,7 @@ theorem heat_pot_supersolution_nonneg
     exact hshort T' hT'nonneg hT'lt t ⟨ht.1, htT'⟩ x
   have hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc (0 : Real) T ×ˢ Set.univ) := by
-    simpa only [RealTimeInterval.closed] using hsol.jointCont
+    simpa only [TimeInterval.RealTimeInterval.closed] using hsol.jointCont
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htT | htT
   · have ht_eq : t = T := htT
@@ -229,9 +228,9 @@ omit [CompleteSpace E] in
 theorem heat_pot_nonneg
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, V t x <= C)
     (hinit : forall x : M, 0 <= u 0 x) :
@@ -242,9 +241,9 @@ theorem heat_pot_nonneg
 omit [CompleteSpace E] in
 private theorem heat_pot_exp_rescale_barrier_operator_nonneg
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C c : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, |V t x| <= C)
     (hu_nonneg : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, 0 <= u t x)
@@ -261,11 +260,11 @@ private theorem heat_pot_exp_rescale_barrier_operator_nonneg
   have hT'pos : 0 < T' := lt_of_lt_of_le htpos ht.2
   have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T') t :=
     uniqueDiffOn_Icc hT'pos t ht
-  have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+  have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
     change t ∈ Set.Ioo 0 T
     exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
-  have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier :=
-    (RealTimeInterval.closed 0 T hT).regular_subset htreg
+  have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier :=
+    (TimeInterval.RealTimeInterval.closed 0 T hT).regular_subset htreg
   have husmooth := hsol.sliceSmooth t htcarrier
   have hu_space : forall y : M,
       MDifferentiableAt I 𝓘(Real, Real) (u t) y :=
@@ -314,11 +313,11 @@ private theorem heat_pot_exp_rescale_barrier_operator_nonneg
       parabolicOperatorWithDrift (I := I) G T' X u t x = V t x * u t x := by
     have hderiv :
         derivWithin (fun s : Real => u s x) (Set.Icc 0 T') t =
-          laplacianAt (I := I) G t (u t) x + V t x * u t x :=
+          Family.laplacianAt (I := I) G t (u t) x + V t x * u t x :=
       (hsol.equation t htreg x).hasDerivWithinAt.derivWithin huniq
     rw [parabolicOperatorWithDrift_eq, hderiv]
     rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl]
-    rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
+    rw [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt]
     ring
   have hz_reaction :
       parabolicOperatorWithDrift (I := I) G T' X z t x =
@@ -343,9 +342,9 @@ omit [CompleteSpace E] in
 private theorem heat_pot_exp_rescale_lower_bound_on_strict_subinterval
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C c : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, |V t x| <= C)
     (hc_le : forall x : M, c <= u 0 x)
@@ -381,7 +380,7 @@ private theorem heat_pot_exp_rescale_lower_bound_on_strict_subinterval
       forall x : M,
         DifferentiableWithinAt Real (fun s : Real => w s x) (Set.Icc 0 T') t := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
     have hscale : DifferentiableAt Real (fun s : Real => Real.exp (C * s)) t := by
@@ -394,7 +393,7 @@ private theorem heat_pot_exp_rescale_lower_bound_on_strict_subinterval
   have hw_mdiff : forall t : Real, t ∈ Set.Icc 0 T' -> 0 < t ->
       forall x : M, MDifferentiableAt I 𝓘(Real, Real) (w t) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans hT'lt.le⟩
     have hwsmooth : ContMDiff I 𝓘(Real, Real) ∞ (w t) := by
@@ -409,7 +408,7 @@ private theorem heat_pot_exp_rescale_lower_bound_on_strict_subinterval
       forall x : M, MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (w t) y) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans hT'lt.le⟩
     have hwsmooth : ContMDiff I 𝓘(Real, Real) ∞ (w t) := by
@@ -438,9 +437,9 @@ omit [CompleteSpace E] in
 theorem heat_pot_pos
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 <= T) (V u : Real -> M -> Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (C : Real)
     (hV : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, |V t x| <= C)
     (hinit : forall x : M, 0 < u 0 x) :
@@ -456,7 +455,7 @@ theorem heat_pot_pos
     simpa [htzero] using hinit x
   have hTpos : 0 < T := lt_of_le_of_ne hT (Ne.symm hTzero)
   have h0carrier :
-      0 ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+      0 ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
     change 0 ∈ Set.Icc (0 : Real) T
     exact Set.left_mem_Icc.mpr hT
   have hu0_cont : Continuous (u 0) :=
@@ -550,9 +549,9 @@ omit [CompleteSpace E] in
 theorem heat_nonneg
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T) (u : Real → M → Real)
-    (hsol : IsHeatOn (RealTimeInterval.closed 0 T hT) G u)
+    (hsol : IsHeatOn (TimeInterval.RealTimeInterval.closed 0 T hT) G u)
     (hinit : ∀ x : M, 0 ≤ u 0 x) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, 0 ≤ u t x := by
   exact heat_pot_nonneg (I := I) G hT (fun _ _ => 0) u hsol 0
@@ -562,9 +561,9 @@ omit [CompleteSpace E] in
 theorem heat_pos
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T) (u : Real → M → Real)
-    (hsol : IsHeatOn (RealTimeInterval.closed 0 T hT) G u)
+    (hsol : IsHeatOn (TimeInterval.RealTimeInterval.closed 0 T hT) G u)
     (hinit : ∀ x : M, 0 < u 0 x) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, 0 < u t x := by
   exact heat_pot_pos (I := I) G hT (fun _ _ => 0) u hsol 0
@@ -583,7 +582,6 @@ noncomputable section
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -600,9 +598,9 @@ omit [CompleteSpace E] in
 theorem heat_pot_hopf_boundary_point_on_compact_annulus
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {S : Real} (hS : 0 ≤ S) (V u : Real → M → Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 S hS) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 S hS) G V u)
     {tau : Real} (htau : tau ∈ Set.Ioo 0 S)
     (L : Real)
     (rho : M → Real)
@@ -619,7 +617,7 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 tau, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t
+        Family.heatOperatorWithDrift (I := I) G t
           (fun y => (0 : TangentSpace I y)) rho x ≤ B)
     (hV_lower : ∀ t ∈ Set.Icc 0 tau,
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R}, L ≤ V t x)
@@ -646,14 +644,14 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
   have hu_time : ∀ t ∈ Set.Icc 0 tau, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 tau) t := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 S hS).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 S hS).regular := by
       change t ∈ Set.Ioo 0 S
       exact ⟨htpos, lt_of_le_of_lt ht.2 htau.2⟩
     exact (hsol.equation t htreg x).differentiableAt.differentiableWithinAt
   have hu_mdiff : ∀ t ∈ Set.Icc 0 tau, 0 < t → ∀ x : M,
       MDifferentiableAt I (modelWithCornersSelf Real Real) (u t) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 S hS).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 S hS).carrier := by
       change t ∈ Set.Icc 0 S
       exact ⟨ht.1, ht.2.trans htau.2.le⟩
     exact (hsol.sliceSmooth t htcarrier).mdifferentiable (by simp) x
@@ -661,7 +659,7 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
       MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (u t) y) x := by
     intro t ht _htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 S hS).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 S hS).carrier := by
       change t ∈ Set.Icc 0 S
       exact ⟨ht.1, ht.2.trans htau.2.le⟩
     exact gradientFun_mdiffAt (I := I) (G.metric t)
@@ -670,17 +668,17 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
         0 ≤ parabolicOperatorWithDrift (I := I) G tau X u t x - V t x * u t x := by
     intro t ht htpos x _hx
-    have htreg : t ∈ (RealTimeInterval.closed 0 S hS).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 S hS).regular := by
       change t ∈ Set.Ioo 0 S
       exact ⟨htpos, lt_of_le_of_lt ht.2 htau.2⟩
     have huniq : UniqueDiffWithinAt Real (Set.Icc 0 tau) t :=
       (uniqueDiffOn_Icc htau.1).uniqueDiffWithinAt ht
     have hderiv : derivWithin (fun s => u s x) (Set.Icc 0 tau) t =
-        laplacianAt (I := I) G t (u t) x + V t x * u t x :=
+        Family.laplacianAt (I := I) G t (u t) x + V t x * u t x :=
       (hsol.equation t htreg x).hasDerivWithinAt.derivWithin huniq
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift X
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift X
     rw [hderiv]
-    simp only [driftTerm_zero_drift, add_zero]
+    simp only [Family.driftTerm_zero_drift, add_zero]
     linarith
   exact scalar_hopf_boundary_point_with_potential_on_compact_annulus
     (I := I) G htau.1 X V L rho hrho hr hrR heta hK hkappa hinit
@@ -692,9 +690,9 @@ omit [CompleteSpace E] in
 theorem heat_hopf_boundary_point_on_compact_annulus
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {S : Real} (hS : 0 ≤ S) (u : Real → M → Real)
-    (hsol : IsHeatOn (RealTimeInterval.closed 0 S hS) G u)
+    (hsol : IsHeatOn (TimeInterval.RealTimeInterval.closed 0 S hS) G u)
     {tau : Real} (htau : tau ∈ Set.Ioo 0 S)
     (rho : M → Real)
     (hrho : ContMDiff I (modelWithCornersSelf Real Real) ∞ rho)
@@ -710,7 +708,7 @@ theorem heat_hopf_boundary_point_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 tau, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t
+        Family.heatOperatorWithDrift (I := I) G t
           (fun y => (0 : TangentSpace I y)) rho x ≤ B)
     (hu_nonneg : ∀ t ∈ Set.Icc 0 tau,
       ∀ x ∈ {x | r ≤ rho x ∧ rho x ≤ R}, 0 ≤ u t x)
@@ -737,12 +735,12 @@ omit [CompleteSpace E] in
 theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {S : Real} (hS : 0 ≤ S) (V u : Real → M → Real)
-    (hsol : IsHeatPotOn (RealTimeInterval.closed 0 S hS) G V u)
+    (hsol : IsHeatPotOn (TimeInterval.RealTimeInterval.closed 0 S hS) G V u)
     {tau : Real} (htau : tau ∈ Set.Ioo 0 S)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -776,7 +774,7 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
       (gradientFun (I := I) (G.metric z.1) rho z.2)
       (gradientFun (I := I) (G.metric z.1) rho z.2)
   let ell : Real × M → Real := fun z =>
-    |laplacianAt (I := I) G z.1 rho z.2|
+    |Family.laplacianAt (I := I) G z.1 rho z.2|
   have hpK : p ∈ K := by
     have hpcl : p ∈ closure K := frontier_subset_closure hp
     rw [hK.isClosed.closure_eq] at hpcl
@@ -809,11 +807,11 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     change q pm ≤ q (t, x)
     exact hpmin (show (t, x) ∈ Q from ⟨ht, interior_subset hx⟩)
   have hlap_upper : ∀ t ∈ Set.Icc 0 tau, 0 < t →
-      ∀ x ∈ interior K, laplacianAt (I := I) G t rho x ≤ B := by
+      ∀ x ∈ interior K, Family.laplacianAt (I := I) G t rho x ≤ B := by
     intro t ht _htpos x hx
     have habs : ell (t, x) ≤ ell pB :=
       hpBmax (show (t, x) ∈ Q from ⟨ht, interior_subset hx⟩)
-    change |laplacianAt (I := I) G t rho x| ≤ B at habs
+    change |Family.laplacianAt (I := I) G t rho x| ≤ B at habs
     exact (le_abs_self _).trans habs
   let kappa : Real := (R - r) / tau ^ 2 + 1
   have htau_sq : 0 < tau ^ 2 := sq_pos_of_pos htau.1
@@ -841,10 +839,10 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     exact lt_add_one _
   have hheat_upper : ∀ t ∈ Set.Icc 0 tau, 0 < t →
       ∀ x ∈ interior K,
-        heatOperatorWithDrift (I := I) G t
+        Family.heatOperatorWithDrift (I := I) G t
           (fun y => (0 : TangentSpace I y)) rho x ≤ B := by
     intro t ht htpos x hx
-    simpa only [heatOperatorWithDrift, driftTerm_zero_drift, add_zero] using
+    simpa only [Family.heatOperatorWithDrift, Family.driftTerm_zero_drift, add_zero] using
       hlap_upper t ht htpos x hx
   have hgrad_boundary : 0 < (G.metric tau).inner p
       (gradientFun (I := I) (G.metric tau) rho p)
@@ -861,12 +859,12 @@ omit [CompleteSpace E] in
 theorem heat_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {S : Real} (hS : 0 ≤ S) (u : Real → M → Real)
-    (hsol : IsHeatOn (RealTimeInterval.closed 0 S hS) G u)
+    (hsol : IsHeatOn (TimeInterval.RealTimeInterval.closed 0 S hS) G u)
     {tau : Real} (htau : tau ∈ Set.Ioo 0 S)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))

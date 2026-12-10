@@ -16,8 +16,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_convex_source_riemannian_lipschitz
     (g : SmoothRiemannianMetric I M) {f : V → M} {s S : Set V}
     (hf : ContMDiffOn 𝓘(ℝ, V) I 1 f s) (hs : UniqueMDiffOn 𝓘(ℝ, V) s)

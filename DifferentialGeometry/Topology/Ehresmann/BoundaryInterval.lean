@@ -17,8 +17,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

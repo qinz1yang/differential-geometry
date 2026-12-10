@@ -10,10 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,9 +42,9 @@ theorem derivWithin_Ici_scalar_eq_Iic {t : ℝ} (ht : t ∈ Ioo a s) (x : P.Carr
     derivWithin (fun v => G.flow.scalar v x) (Ici t) t =
       derivWithin (fun v => G.flow.scalar v x) (Iic t) t := by
   have hd := (G.equation.scalarTime
-    (show t ∈ (RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1.le, ht.2⟩)
+    (show t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1.le, ht.2⟩)
     Subset.rfl x).differentiableAt
-    ((RealTimeInterval.closedOpen a s G.lt).regular_mem_nhds ht)
+    ((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_mem_nhds ht)
   rw [hd.derivWithin (uniqueDiffWithinAt_Ici t), hd.derivWithin (uniqueDiffWithinAt_Iic t)]
 
 private theorem scalar_continuousWithinAt_Ici {t₀ : ℝ} (ht₀ : t₀ ∈ Ico a s) (y : P.Carrier) :
@@ -57,8 +58,8 @@ private theorem derivWithin_Ici_continuousAt {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 
     ContinuousAt (fun z : ℝ × P.Carrier =>
       derivWithin (fun v => G.flow.scalar v z.2) (Ici z.1) z.1) (t₀, y) := by
   have hc := (G.flow.scalar_time_derivWithin_Iic_continuousOn G.equation).continuousAt
-    (((RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
-      (show (t₀, y) ∈ (RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
+    (((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
+      (show (t₀, y) ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
         ⟨ht₀, mem_univ y⟩))
   refine hc.congr ?_
   filter_upwards [(isOpen_Ioo.prod isOpen_univ).mem_nhds
@@ -126,8 +127,8 @@ theorem exists_derivativeBoundBefore_extend {C : ℝ≥0} {q t₀ : ℝ} (hC : 0
     (fun h' => absurd h' ht₀.1.ne') (fun h' => absurd h' ht₀.1.ne') h
 
 theorem scalarDifferential_eq_inner_gradientFun (t : ℝ) (x : P.Carrier)
-    (v : TangentSpace ThreeModel x) :
-    Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v =
+    (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v =
       (G.flow.metric t).inner x
         (gradientFun (G.flow.metric t) (G.flow.scalar t) x) v := by
   rw [inner_gradientFun]
@@ -135,8 +136,8 @@ theorem scalarDifferential_eq_inner_gradientFun (t : ℝ) (x : P.Carrier)
 
 theorem inner_gradientFun_scalar_le_sq_of_abs_scalarDifferential_le {t K : ℝ} (x : P.Carrier)
     (hK : 0 ≤ K)
-    (h : ∀ v : TangentSpace ThreeModel x,
-      |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
+    (h : ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤
         K * Real.sqrt ((G.flow.metric t).inner x v v)) :
     (G.flow.metric t).inner x (gradientFun (G.flow.metric t) (G.flow.scalar t) x)
       (gradientFun (G.flow.metric t) (G.flow.scalar t) x) ≤ K ^ 2 := by
@@ -157,8 +158,8 @@ theorem abs_scalarDifferential_le_of_inner_gradientFun_le_sq {t K : ℝ} (x : P.
     (h : (G.flow.metric t).inner x
       (gradientFun (G.flow.metric t) (G.flow.scalar t) x)
       (gradientFun (G.flow.metric t) (G.flow.scalar t) x) ≤ K ^ 2)
-    (v : TangentSpace ThreeModel x) :
-    |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
+    (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤
       K * Real.sqrt ((G.flow.metric t).inner x v v) := by
   rw [G.scalarDifferential_eq_inner_gradientFun]
   refine (DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
@@ -171,8 +172,8 @@ private theorem gradient_normSq_continuousAt {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 
       (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
       (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)) (t₀, y) :=
   (G.flow.scalar_gradient_norm_sq_contMDiffOn G.equation).continuousOn.continuousAt
-    (((RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
-      (show (t₀, y) ∈ (RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
+    (((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
+      (show (t₀, y) ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
         ⟨ht₀, mem_univ y⟩))
 
 theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} (hC : 0 < C)
@@ -182,8 +183,8 @@ theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} 
         (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
         (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)) (Ici a ×ˢ univ) (a, y))
     (hstart : t₀ = a → ∀ y : P.Carrier, q < G.flow.scalar a y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow a y v| ≤
           C * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
             Real.sqrt ((G.flow.metric a).inner y v v))
     (h : G.GradientBoundBefore C q t₀) :
@@ -262,4 +263,4 @@ theorem exists_derivative_gradientBoundBefore_extend {Ctime Cgrad : ℝ≥0} {q 
   · exact G.derivativeBoundBefore_mono (by linarith [min_le_left η₁ η₂]) h₁
   · exact G.gradientBoundBefore_mono (by linarith [min_le_right η₁ η₂]) h₂
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

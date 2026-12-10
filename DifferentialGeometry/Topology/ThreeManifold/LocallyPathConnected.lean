@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 

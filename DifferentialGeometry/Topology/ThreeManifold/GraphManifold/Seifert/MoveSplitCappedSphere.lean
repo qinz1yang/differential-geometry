@@ -60,7 +60,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Clamp
 
@@ -87,7 +87,7 @@ theorem isLocalDiffeomorphAt_clampLift (x₀ : K) {z : ℂ} (hz : ULift.up z ∈
         (uliftDiffeomorph (I := 𝓘(ℝ, ℂ)) (M := ℂ)) := by
       refine Filter.eventuallyEq_of_mem (hU.mem_nhds hz) fun w hw => ?_
       exact clampLift_val x₀ (interior_subset hw)
-    exact IsLocalDiffeomorphAt.of_eventuallyEq heq
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq
       ((uliftDiffeomorph (I := 𝓘(ℝ, ℂ)) (M := ℂ)).isLocalDiffeomorph z)
 
 end Clamp
@@ -99,18 +99,18 @@ variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 section PieceChart
 
 variable (i : Fin T.components.count) {k : ℕ} (B : PlanarBase.{u} k)
-  (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+  (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
     T.cutCarrier.model⟯ T.components.piece i) (g : ℂ → B.surface.Carrier)
 
 def pieceChart (q : ℂ × Circle) : W.Carrier := T.cutMap (Θ (g q.1, q.2) : T.cutCarrier.Carrier)
 
 theorem pieceChart_isInteriorPoint {q : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1) :
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1) :
     T.cutCarrier.model.IsInteriorPoint (Θ (g q.1, q.2) : T.cutCarrier.Carrier) ∧
       IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) T.cutCarrier.model ∞
         (fun q : ℂ × Circle => (Θ (g q.1, q.2) : T.cutCarrier.Carrier)) q := by
   have h1 : IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1))
-      ((SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞ (Prod.map g id) (q.1, q.2) :=
+      ((Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞ (Prod.map g id) (q.1, q.2) :=
     hg.prodMap ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph q.2)
   have h2 := h1.comp _ _ (Θ.isLocalDiffeomorph _)
   have h3 := h2.comp _ _ (DifferentialGeometry.isLocalDiffeomorph_subtype_val
@@ -118,13 +118,13 @@ theorem pieceChart_isInteriorPoint {q : ℂ × Circle}
   refine ⟨(h3.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint, h3⟩
 
 theorem isLocalDiffeomorphAt_pieceChart {q : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1) :
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model ∞ (T.pieceChart i B Θ g) q := by
   obtain ⟨hint, hloc⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
   exact hloc.comp _ _ (T.isLocalDiffeomorphAt_cutMap hint)
 
 theorem pieceChart_injOn {q q' : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1)
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1)
     (hgi : g q.1 = g q'.1 → q.1 = q'.1) (h : T.pieceChart i B Θ g q = T.pieceChart i B Θ g q') :
     q = q' := by
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
@@ -133,9 +133,9 @@ theorem pieceChart_injOn {q q' : ℂ × Circle}
   exact Prod.ext (hgi e.1) e.2
 
 theorem pieceChart_ne {i' : Fin T.components.count} (hii : i ≠ i') {k' : ℕ} (B' : PlanarBase.{u} k')
-    (Θ' : (B'.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B'.surface.kind).prod (𝓡 1),
+    (Θ' : (B'.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B'.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i') (g' : ℂ → B'.surface.Carrier) {q q' : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1) :
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1) :
     T.pieceChart i B Θ g q ≠ T.pieceChart i' B' Θ' g' q' := by
   intro h
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
@@ -147,7 +147,7 @@ theorem pieceChart_ne {i' : Fin T.components.count} (hii : i ≠ i') {k' : ℕ} 
 
 theorem cutMap_ne_pieceChart {y : T.cutCarrier.Carrier}
     (hy : y ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier) {q : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1) :
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1) :
     T.cutMap y ≠ T.pieceChart i B Θ g q := by
   intro h
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
@@ -169,10 +169,10 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W) {j : Fin E.toTo
 structure SplitData (h : E.IsSplitSeam j b) where
   δ : ℝ
   hδ : 0 < δ
-  ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+  ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
     (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
       E.toTorus.components.piece (E.seamPiece j b)
-  ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+  ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
     pantsPlanarBase.{u}.surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
       E.toTorus.components.piece (E.hostPiece j b)
   hV : ∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -221,27 +221,27 @@ theorem up_mem_interior_discSet {z : ℂ} (hz : ‖z‖ < 3) :
     exact le_of_lt hw
   · exact isOpen_lt (continuous_norm.comp contMDiff_planeLift_down.continuous) continuous_const
 
-theorem up_mem_interior_planarSet {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) :
+theorem up_mem_interior_planarSet {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) :
     (ULift.up z : PlaneLift.{u}) ∈ interior (planarSet.{u} 3) := by
-  refine interior_maximal (t := {w : PlaneLift.{u} | w.down ∈ SplitTube.pantsInterior}) ?_ ?_
-    (show (ULift.up z : PlaneLift.{u}) ∈ {w : PlaneLift.{u} | w.down ∈ SplitTube.pantsInterior}
+  refine interior_maximal (t := {w : PlaneLift.{u} | w.down ∈ MoveSplitCappedProfile.pantsInterior}) ?_ ?_
+    (show (ULift.up z : PlaneLift.{u}) ∈ {w : PlaneLift.{u} | w.down ∈ MoveSplitCappedProfile.pantsInterior}
       from hz)
   · intro w hw
     rw [mem_planarSet_iff (Or.inr rfl)]
-    exact SplitTube.pantsInterior_subset hw
-  · exact SplitTube.isOpen_pantsInterior.preimage contMDiff_planeLift_down.continuous
+    exact Seifert.pantsInterior_subset hw
+  · exact Seifert.isOpen_pantsInterior.preimage contMDiff_planeLift_down.continuous
 
 def clampDisc : ℂ → (discPlanarBase.{u} 1).surface.Carrier := clampLift discBase0
 
 def clampPants : ℂ → pantsPlanarBase.{u}.surface.Carrier := clampLift pantsBase0
 
 theorem isLocalDiffeomorphAt_clampDisc {z : ℂ} (hz : ‖z‖ < 3) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) ∞
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) ∞
       clampDisc z :=
   isLocalDiffeomorphAt_clampLift discAtlas discBase0 (up_mem_interior_discSet hz)
 
-theorem isLocalDiffeomorphAt_clampPants {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
+theorem isLocalDiffeomorphAt_clampPants {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
       clampPants z :=
   isLocalDiffeomorphAt_clampLift (planarAtlas 3) pantsBase0 (up_mem_interior_planarSet hz)
 
@@ -285,7 +285,7 @@ theorem pantsCollar_eq (l : Fin 3) {θ : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 :
 
 section Instance
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool}
 
 def solidMap (h : E.IsSplitSeam j b) : ℂ × Circle → Q.Carrier :=
@@ -398,7 +398,7 @@ theorem seamMap_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Torus
   rfl
 
 theorem hostMap_local (h : E.IsSplitSeam j b) {q : ℂ × Circle}
-    (hq : q.1 ∈ SplitTube.pantsInterior) :
+    (hq : q.1 ∈ MoveSplitCappedProfile.pantsInterior) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ (E.hostMap h) q :=
   E.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampPants hq)
 
@@ -407,7 +407,7 @@ theorem solidMap_local (h : E.IsSplitSeam j b) {q : ℂ × Circle} (hq : ‖q.1�
   E.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampDisc hq)
 
 def splitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
-    SplitTube.SplitCharts Q.Carrier where
+    Seifert.SplitCharts Q.Carrier where
   host := E.hostSide h
   e₀ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1
   e₁ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 1 0
@@ -436,8 +436,8 @@ def splitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
   host_inj q q' hq hq' heq := by
     refine E.toTorus.pieceChart_injOn _ _ _ _ (isLocalDiffeomorphAt_clampPants hq) ?_ heq
     intro he
-    have h1 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq)
-    have h2 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq')
+    have h1 := clampPants_val.{u} (Seifert.pantsInterior_subset hq)
+    have h2 := clampPants_val.{u} (Seifert.pantsInterior_subset hq')
     have := congrArg (fun x : pantsPlanarBase.{u}.surface.Carrier =>
       (x : planarSet.{u} 3).val) he
     change (clampPants.{u} q.1 : planarSet.{u} 3).val =
@@ -463,23 +463,23 @@ end Instance
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-def splitSeamTube (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
+def splitSeamTube (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
     SphericalTubeSystem Q.toClosedOrientedManifold :=
-  SplitTube.SplitCharts.tubeSystem (Q := Q.toClosedOrientedManifold) (E.splitCharts h hlin)
+  Seifert.SplitCharts.tubeSystem (Q := Q.toClosedOrientedManifold) (E.splitCharts h hlin)
 
-def splitSeamSphere (E : ElementaryPresentation (NoCuts.carrier Q))
+def splitSeamSphere (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → Q.Carrier :=
   (E.splitCharts h hlin).sphere
 
-theorem splitSeamSphere_isSmoothEmbedding (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem splitSeamSphere_isSmoothEmbedding (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) :
     Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (E.splitSeamSphere j b h hlin) :=
   (E.splitCharts h hlin).isSmoothEmbedding_sphere
 
-theorem tubeMiddleSphere_splitSeamTube (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem tubeMiddleSphere_splitSeamTube (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) :
     tubeMiddleSphere (E.splitSeamTube j b h hlin) () = E.splitSeamSphere j b h hlin :=
@@ -487,4 +487,4 @@ theorem tubeMiddleSphere_splitSeamTube (E : ElementaryPresentation (NoCuts.carri
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -165,7 +165,7 @@ theorem bilinear_left_representative_memLp
     exact (DifferentialGeometry.Analysis.dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound
       (fun t => B t x) (hB x) hCx).aestronglyMeasurable
   have hmeas : AEStronglyMeasurable (fun t => A t (u t)) (timeMeasure T) :=
-    AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       A hA u (Lp.aestronglyMeasurable u)
   refine MemLp.of_le_mul (c := max 0 C) (Lp.memLp u) ?_ ?_
   · refine hmeas.congr (Eventually.of_forall fun t => ?_)
@@ -341,7 +341,7 @@ theorem integrable_bilinear_clm_apply_right
     (F t).bilinearComp (ContinuousLinearMap.id ℝ X) ((S t).comp L)
   have hA : ∀ x y, AEStronglyMeasurable (fun t => A t x y) (timeMeasure T) := by
     intro x y
-    apply AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    apply Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       (fun t => F t x) (hF x) (fun t => S t (L y))
     exact (memLp_of_continuousOn (hS.clm_apply continuousOn_const)).aestronglyMeasurable
   obtain ⟨CS, hCS⟩ := isCompact_Icc.exists_bound_of_continuousOn hS

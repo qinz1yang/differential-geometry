@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -197,4 +197,4 @@ theorem affineFree_normal_four_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ
       normal_four_and_three_cyclic G b hb hfree hpos r horder hn g hg3 hgn
     exact cyclic_four_and_three_impossible G b hb hpos r horder g hg3 hgn
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Set Filter Metric Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section Patches
 
@@ -61,7 +61,7 @@ theorem eventually_buffer_chart_comparison (g : ∀ i, SmoothRiemannianMetric I 
     (j : ∀ i, PartialDiffeomorph I I N (X i) K) {m : ℕ}
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ (x : N) (L' : Set E), IsCompact L' → L' ⊆ (extChartAt I x).target →
-      MapCPConvergenceOn L' m
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' m
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ (extChartAt I x).symm))
         (chartCoeff G x))
     {B : Set N} (hB : IsCompact B) {ε : ℝ} (hε : 0 < ε) :
@@ -71,7 +71,7 @@ theorem eventually_buffer_chart_comparison (g : ∀ i, SmoothRiemannianMetric I 
         extChartAt I x' x ∈ interior (L x')) ∧
       ∀ᶠ i in atTop, B ⊆ (j i).source ∧ ∀ x ∈ S,
         (extChartAt I x).symm '' L x ⊆ (j i).source ∧
-        ∀ k ≤ m, ∀ y ∈ L x, mapDerivNorm k
+        ∀ k ≤ m, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
           (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ (extChartAt I x).symm))
           (chartCoeff G x) y ≤ ε := by
   obtain ⟨S, L, hL, hcov⟩ := exists_finite_chart_patches (I := I) hB
@@ -94,4 +94,4 @@ theorem eventually_abs_dist_sub_lt_of_isBounded {N : Type*} [PseudoMetricSpace N
   filter_upwards [hdist R ε hε] with i hi x hx y hy
   exact hi x (hR hx) y (hR hy)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

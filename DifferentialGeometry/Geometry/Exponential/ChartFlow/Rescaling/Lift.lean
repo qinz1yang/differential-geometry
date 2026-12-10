@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -18,19 +16,18 @@ open scoped Topology NNReal Manifold ContDiff
 open TangentBundle
   (chartFiberCoord extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section Definition
 
@@ -86,7 +83,7 @@ theorem chartFlowOrbitLiftRescaled_zero
   rw [hzero, hΦ_initial]
   change (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
       ((extChartAt I p p, t' • v) : E × E) = (⟨p, t' • v⟩ : TangentBundle I M)
-  exact chartFlowOrbitLift_zero (I := I) (Φ := fun _ => ((extChartAt I p p, t' • v) : E × E))
+  exact Orbit.chartFlowOrbitLift_zero (I := I) (Φ := fun _ => ((extChartAt I p p, t' • v) : E × E))
     p (t' • v) rfl
 
 end InitialValue
@@ -106,7 +103,7 @@ theorem chartFlowOrbitLiftRescaled_proj
   unfold chartFlowOrbitLiftRescaled
   have hresc_target := rescaleChartOrbit_mem_chartTargetInterior (I := I) (p := p)
     t' hΦ_target
-  have h := extChartAt_tangent_zero_symm_proj (I := I) (p := p)
+  have h := Orbit.extChartAt_tangent_zero_symm_proj (I := I) (p := p)
     (z := rescaleChartOrbit (E := E) t' (Φ (((extChartAt I p p, v) : E × E), t' * s)))
     hresc_target
   rw [h]
@@ -123,7 +120,7 @@ theorem chartFlowOrbitLiftRescaled_proj_mem_chartAt_source
   unfold chartFlowOrbitLiftRescaled
   have hresc_target := rescaleChartOrbit_mem_chartTargetInterior (I := I) (p := p)
     t' hΦ_target
-  exact chartAt_source_of_extChartAt_tangent_zero_symm (I := I) (p := p) hresc_target
+  exact Orbit.chartAt_source_of_extChartAt_tangent_zero_symm (I := I) (p := p) hresc_target
 
 end ProjectionIdentity
 
@@ -198,7 +195,7 @@ private lemma local_lift_eventuallyEq_chartFlowOrbitLiftRescaled
     {g_local : ℝ → TangentBundle I M}
     (hg_local_s₀ : g_local s₀ = chartFlowOrbitLiftRescaled (I := I) Φ p t' v s₀)
     (hg_local_int : IsMIntegralCurveAt g_local
-      (geodesicVectorFieldChart (I := I) g p) s₀) :
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) s₀) :
     g_local =ᶠ[𝓝 s₀] chartFlowOrbitLiftRescaled (I := I) Φ p t' v := by
   classical
   have hresc_target_s₀ :=
@@ -209,7 +206,7 @@ private lemma local_lift_eventuallyEq_chartFlowOrbitLiftRescaled
   have hg_local_s₀_source : (g_local s₀).proj ∈ (chartAt H p).source := by
     rw [hg_local_s₀]; exact hF_s₀_source
   have hd_gloc :=
-    eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
+    Orbit.eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
       (g := g) (α := p) (s₀ := s₀) (f := g_local) hg_local_s₀_source hg_local_int
   set c₁ : ℝ → E × E := fun τ : ℝ =>
     extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M) (g_local (s₀ + τ)) with hc₁_def
@@ -231,7 +228,7 @@ private lemma local_lift_eventuallyEq_chartFlowOrbitLiftRescaled
         (g_local (s₀ + 0)) = z₀
     rw [add_zero, hg_local_s₀]
     unfold chartFlowOrbitLiftRescaled
-    exact extChartAt_tangent_zero_apply_symm (I := I) p hresc_target_s₀
+    exact Orbit.extChartAt_tangent_zero_apply_symm (I := I) p hresc_target_s₀
   have htranslate : Tendsto (fun τ : ℝ => s₀ + τ) (𝓝 0) (𝓝 s₀) := by
     have h1 : ContinuousAt (fun τ : ℝ => s₀ + τ) 0 :=
       (continuous_const.add continuous_id).continuousAt
@@ -316,7 +313,7 @@ private lemma local_lift_eventuallyEq_chartFlowOrbitLiftRescaled
           (g_local (s₀ + τ)))) τ
     exact hcomp
   have hc_eq : c₁ =ᶠ[𝓝 (0 : ℝ)] c₂ :=
-    chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
+    Orbit.chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
       (c₁ := c₁) (c₂ := c₂) (z₀ := z₀) hz₀_interior hc₁_zero hc₂_zero hd_c₁ hd_c₂
   have htranslate_inv : Tendsto (fun s : ℝ => s - s₀) (𝓝 s₀) (𝓝 0) := by
     have h1 : ContinuousAt (fun s : ℝ => s - s₀) s₀ :=
@@ -348,7 +345,7 @@ private lemma local_lift_eventuallyEq_chartFlowOrbitLiftRescaled
     rw [← h₁, hs_c_eq, h₂]
   have hgloc_chsrc : g_local s ∈
       (chartAt (ModelProd H E) (⟨p, (0 : E)⟩ : TangentBundle I M)).source :=
-    (mem_chartAt_modelProd_zero_source_iff (I := I) p (g_local s)).mpr hs_gloc_source
+    (Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p (g_local s)).mpr hs_gloc_source
   have hgloc_extsrc : g_local s ∈
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).source := by
     rw [extChartAt_source]; exact hgloc_chsrc
@@ -380,7 +377,7 @@ theorem chartFlowOrbitLiftRescaled_isMIntegralCurveAt_of_mem_Ioo
           (Φ (((extChartAt I p p, v) : E × E), s))) s)
     {s₀ : ℝ} (hs₀ : s₀ ∈ Set.Ioo (-T / t') (T / t')) :
     IsMIntegralCurveAt (chartFlowOrbitLiftRescaled (I := I) Φ p t' v)
-      (geodesicVectorFieldChart (I := I) g p) s₀ := by
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) s₀ := by
   classical
   have hts₀ : t' * s₀ ∈ Set.Ioo (-T) T :=
     mul_mem_Ioo_of_pos_of_lt ht'_pos hs₀
@@ -391,21 +388,21 @@ theorem chartFlowOrbitLiftRescaled_isMIntegralCurveAt_of_mem_Ioo
     chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p v t' s₀ hΦ_target_s₀
   have hsmooth : ContMDiffAt I.tangent I.tangent.tangent ∞
       (fun w : TangentBundle I M =>
-        (⟨w, geodesicVectorFieldChart (I := I) g p w⟩ :
+        (⟨w, Geodesic.Equation.geodesicVectorFieldChart (I := I) g p w⟩ :
           TangentBundle I.tangent (TangentBundle I M)))
       (chartFlowOrbitLiftRescaled (I := I) Φ p t' v s₀) :=
-    geodesicVectorFieldChart_contMDiffAt (I := I) g p
+    Geodesic.Equation.geodesicVectorFieldChart_contMDiffAt (I := I) g p
       (p₀ := chartFlowOrbitLiftRescaled (I := I) Φ p t' v s₀) hF_s₀_source
   have hsmooth1 : ContMDiffAt I.tangent I.tangent.tangent 1
       (fun w : TangentBundle I M =>
-        (⟨w, geodesicVectorFieldChart (I := I) g p w⟩ :
+        (⟨w, Geodesic.Equation.geodesicVectorFieldChart (I := I) g p w⟩ :
           TangentBundle I.tangent (TangentBundle I M)))
       (chartFlowOrbitLiftRescaled (I := I) Φ p t' v s₀) :=
     hsmooth.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
   obtain ⟨g_local, hg_local_s₀, hg_local_int⟩ :=
     exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
       (I := I.tangent) (M := TangentBundle I M)
-      (v := geodesicVectorFieldChart (I := I) g p)
+      (v := Geodesic.Equation.geodesicVectorFieldChart (I := I) g p)
       (t₀ := s₀) (x₀ := chartFlowOrbitLiftRescaled (I := I) Φ p t' v s₀) hsmooth1
   have hd_phase_ev : ∀ᶠ s in 𝓝 s₀,
       HasDerivAt
@@ -448,7 +445,7 @@ theorem chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo
         (chartPhaseVF (I := I) g p
           (Φ (((extChartAt I p p, v) : E × E), s))) s) :
     IsMIntegralCurveOn (chartFlowOrbitLiftRescaled (I := I) Φ p t' v)
-      (geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T / t') (T / t')) := by
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T / t') (T / t')) := by
   apply IsMIntegralCurveAt.isMIntegralCurveOn
   intro s₀ hs₀
   exact chartFlowOrbitLiftRescaled_isMIntegralCurveAt_of_mem_Ioo (I := I) g p v
@@ -482,7 +479,7 @@ private lemma rescaled_lift_witness_data
     chartFlowOrbitLiftRescaled (I := I) Φ p t' v 0 =
       (⟨p, t' • v⟩ : TangentBundle I M) ∧
     IsMIntegralCurveOn (chartFlowOrbitLiftRescaled (I := I) Φ p t' v)
-      (geodesicVectorFieldChart (I := I) g p)
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p)
       (Set.Ioo (-T / t') (T / t')) := by
   refine ⟨?_, ?_⟩
   · exact chartFlowOrbitLiftRescaled_zero (I := I) p v t' hΦ_initial
@@ -505,7 +502,7 @@ theorem chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
           (Φ (((extChartAt I p p, v) : E × E), s))) s)
     {s : ℝ} (hs : s ∈ Set.Ioo (-T / t') (T / t')) :
     (chartFlowOrbitLiftRescaled (I := I) Φ p t' v s).proj =
-      maximalGeodesic (I := I) g p (t' • v) s := by
+      Geodesic.Maximal.maximalGeodesic (I := I) g p (t' • v) s := by
   classical
   obtain ⟨hF0, hF_int⟩ :=
     rescaled_lift_witness_data (I := I) (g := g) (p := p) (v := v)
@@ -530,11 +527,11 @@ theorem chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
     exact chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p v t' u
       (hΦ_target_Icc (t' * u)
         (Set.Ioo_subset_Icc_self (mul_mem_Ioo_of_pos_of_lt ht'_pos hu)))
-  have hgeo : IsGeodesicOnWithInitial (I := I) g
+  have hgeo : Geodesic.Maximal.IsGeodesicOnWithInitial (I := I) g
       (fun u => (chartFlowOrbitLiftRescaled (I := I) Φ p t' v u).proj) J p (t' • v) :=
     ⟨_, fun _ => rfl, hF0,
       (isMIntegralCurveOn_geodesicVectorFieldChart_iff g p hsrc).mp hF_int⟩
-  exact (maximalGeodesic_eqOn g hJ_open hJ_conn h0_J hgeo hs).symm
+  exact (Geodesic.Maximal.maximalGeodesic_eqOn g hJ_open hJ_conn h0_J hgeo hs).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartFlowOrbitLiftRescaled_proj_at_one
@@ -570,9 +567,9 @@ theorem chartFlowOrbitLiftRescaled_proj_at_one
 
 end ProjectionAtOne
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
 
 end

@@ -34,12 +34,13 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+
 @[expose] public section
 
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -51,8 +52,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry
 namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace Exponential.Cartan
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -70,8 +71,8 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
   [T2Space (TangentBundle I' M')]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -87,12 +88,12 @@ def cartanMap
     {g : SmoothRiemannianMetric I M}
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
     (p' : M') (i : E ≃L[ℝ] E) (x : M) : M' :=
-  expMapIntrinsic (I := I') g' hEnorm' p'
+  Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
     (show TangentSpace I' p' from i ((B.inv (p, x)).snd : E))
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)]
@@ -101,7 +102,7 @@ theorem cartanMap_smooth
     {g : SmoothRiemannianMetric I M}
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
@@ -120,9 +121,9 @@ theorem cartanMap_smooth
     hi.comp_contMDiffOn hinv
   have hexp : ContMDiff 𝓘(ℝ, E) I' ∞
       (fun u : E =>
-        expMapIntrinsic (I := I') g' hEnorm' p'
+        Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
           (show TangentSpace I' p' from u)) :=
-    intrinsicFiber_smooth (I := I') g' hEnorm' p'
+    Intrinsic.intrinsicFiber_smooth (I := I') g' hEnorm' p'
   exact (hexp.comp_contMDiffOn hmid).congr fun _ _ => rfl
 
 omit [T2Space (TangentBundle I M)]
@@ -131,11 +132,11 @@ omit [T2Space (TangentBundle I M)]
   [ConnectedSpace M'] in
 theorem cartanMap_sq
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (p' : M') (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -156,10 +157,10 @@ theorem cartanMap_sq
   let invf : M → E := fun z => ((B.inv (p, z)).snd : E)
   let midf : M → E := (fun z : E => i z) ∘ invf
   let expf : E → M := fun u =>
-    expMapIntrinsic (I := I) g hEnorm p
+    Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
       (show TangentSpace I p from u)
   let expf' : E → M' := fun u =>
-    expMapIntrinsic (I := I') g' hEnorm' p'
+    Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
       (show TangentSpace I' p' from u)
   let u : E := invf x
   let w : E := mfderiv I 𝓘(ℝ, E) invf x Y
@@ -178,7 +179,7 @@ theorem cartanMap_sq
   have hmid : MDifferentiableAt I 𝓘(ℝ, E) midf x := by
     exact hiDiff.comp x hinv
   have hexpInf : ContMDiffAt 𝓘(ℝ, E) I' ∞ expf' (midf x) :=
-    (intrinsicFiber_smooth (I := I') g' hEnorm' p').contMDiffAt
+    (Intrinsic.intrinsicFiber_smooth (I := I') g' hEnorm' p').contMDiffAt
   have hexp' : MDifferentiableAt 𝓘(ℝ, E) I' expf' (midf x) :=
     hexpInf.mdifferentiableAt (by simp)
   have hmidDeriv :
@@ -208,8 +209,8 @@ theorem cartanMap_sq
   have hright :
       mfderiv 𝓘(ℝ, E) I expf u w = Y := by
     have hx' : x ∈ (B.fixed p).dom := by
-      simpa only [DiagonalInverseBranch.fixed_target] using hx
-    have h := exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
+      simpa only [DiagonalExponential.DiagonalInverseBranch.fixed_target] using hx
+    have h := Inverse.exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
     dsimp only at h
     simp only [ContinuousLinearEquiv.symm_apply_apply] at h
     change
@@ -238,11 +239,11 @@ omit [T2Space (TangentBundle I M)]
   [ConnectedSpace M'] in
 theorem cartanMap_inner
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (p' : M') (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -261,7 +262,7 @@ theorem cartanMap_inner
         (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y)
         (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Z) =
       g.inner x Y Z := by
-  exact inner_eq_of_diag g g' x (cartanMap B p g' hEnorm' p' i x)
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_diag g g' x (cartanMap B p g' hEnorm' p' i x)
     (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x)
     (cartanMap_sq g hEnorm g' hEnorm' B p p' i hi hR hR' hx) Y Z
 
@@ -355,11 +356,11 @@ def cartanPartialDiffeomorph
     {g : SmoothRiemannianMetric I M}
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
+    {p : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p)
     {g' : SmoothRiemannianMetric I' M'}
     {hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w))}
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
+    {p' : M'} (B' : DiagonalExponential.DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E) :
     PartialDiffeomorph I I' M M' ∞ :=
   let L : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
@@ -372,11 +373,11 @@ theorem cartanPartialDiffeomorph_coe
     {g : SmoothRiemannianMetric I M}
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
+    {p : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p)
     {g' : SmoothRiemannianMetric I' M'}
     {hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w))}
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
+    {p' : M'} (B' : DiagonalExponential.DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E) :
     (cartanPartialDiffeomorph B B' i : M → M') =
       cartanMap B p g' hEnorm' p' i := by
@@ -389,11 +390,11 @@ theorem cartanPartialDiffeomorph_center_mem_source
     {g : SmoothRiemannianMetric I M}
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
+    {p : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p)
     {g' : SmoothRiemannianMetric I' M'}
     {hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w))}
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
+    {p' : M'} (B' : DiagonalExponential.DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E) :
     p ∈ (cartanPartialDiffeomorph B B' i).source := by
   change
@@ -410,12 +411,12 @@ omit [T2Space (TangentBundle I M)]
   [ConnectedSpace M'] in
 theorem cartanPartialDiffeomorph_inner
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
+    {p : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p)
+    {p' : M'} (B' : DiagonalExponential.DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -442,21 +443,20 @@ theorem cartanPartialDiffeomorph_inner
   exact cartanMap_inner g hEnorm g' hEnorm' B p p' i hi hR hR'
     hdom Y Z
 
-end Exponential
-end Riemannian
+
+end Exponential.Cartan
 end Geometry
 end DifferentialGeometry
 
 section CartanScaled
 
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 open scoped EuclideanSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -473,8 +473,8 @@ variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E H'}
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -488,7 +488,7 @@ namespace DifferentialGeometry.Geometry
 
 theorem expDiff_sq_xfer_smul (κ : ℝ)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (v : TangentSpace I' x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x v v)))
@@ -554,15 +554,15 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
     mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
   let V' : ∀ t : ℝ, TangentSpace I' (γ' t) := fun t =>
     mfderiv 𝓘(ℝ, ℝ) I' γ' t (1 : ℝ)
-  have hFvar : IsSmoothVariation (I := I) Fvar := by
+  have hFvar : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) Fvar := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun q : ℝ × ℝ => Fvar q.1 q.2)
-    exact (intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
+    exact (Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
       ENat.LEInfty.out
-  have hFvar' : IsSmoothVariation (I := I') Fvar' := by
+  have hFvar' : Comparison.Variation.Coordinates.IsSmoothVariation (I := I') Fvar' := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I' (8 : ℕ)
       (fun q : ℝ × ℝ => Fvar' q.1 q.2)
-    exact (intrinsicVar_smooth (I := I') g' hEnorm' p' (i u) (i w)).of_le
+    exact (Exponential.Intrinsic.intrinsicVar_smooth (I := I') g' hEnorm' p' (i u) (i w)).of_le
       ENat.LEInfty.out
   have hcentral : Fvar 0 = γ := by
     funext t
@@ -595,7 +595,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
     exact intrinsicGeodesic_zero (I := I') g' hEnorm' p'
       (show TangentSpace I' p' from i u)
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g p
   have hseed : ∀ a b,
       g.inner (γ 0) (basis a) (basis b) =
@@ -636,7 +636,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hVpar : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I) g γ V t = 0 := by
     intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    apply Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t
       (hγ.contMDiffAt.of_le (by norm_num))
     simpa only [γ] using
@@ -645,7 +645,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hVpar' : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I') g' γ' V' t = 0 := by
     intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    apply Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I') g' γ' t
       (hγ'.contMDiffAt.of_le (by norm_num))
     simpa only [γ'] using
@@ -661,7 +661,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
       g.inner (γ t) (frame a t) (V t) = g.inner p (basis a) u := by
     intro t ht a
     have hconst :=
-      parallel_transport_preserves_inner_product (I := I) g γ
+      ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I) g γ
         (N := 2) (by norm_num) hγ2
         (frame a) V (hframeDiff a) hVdiff (hframePar a) hVpar t ht
     rw [hframe0 a, hγ0] at hconst
@@ -671,7 +671,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
         g.inner p (basis a) u := by
     intro t ht a
     have hconst :=
-      parallel_transport_preserves_inner_product (I := I') g' γ'
+      ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I') g' γ'
         (N := 2) (by norm_num) hγ2'
         (frame' a) V' (hframeDiff' a) hVdiff' (hframePar' a) hVpar' t ht
     rw [hframe0' a, hγ0'] at hconst
@@ -680,12 +680,12 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hspeed : ∀ t : ℝ,
       g.inner (γ t) (V t) (V t) = g.inner p u u := by
     intro t
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
+    exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
       (show TangentSpace I p from u) t
   have hspeed' : ∀ t : ℝ,
       g'.inner (γ' t) (V' t) (V' t) = g.inner p u u := by
     intro t
-    exact (intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
       (show TangentSpace I' p' from i u) t).trans (hi u u)
   let a0 : Fin (Module.finrank ℝ (TangentSpace I p)) →
       Fin (Module.finrank ℝ (TangentSpace I p)) → ℝ := fun a b =>
@@ -774,11 +774,11 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
     change DifferentiableAt ℝ (chartRepAt (I := I') γ'
       (fun s => covDerivAlong (I := I') g' γ' Y' s) t) t at h
     exact h
-  have hJ : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I) g γ Y t := by
+  have hJ : ∀ t ∈ Icc (0 : ℝ) 1, Comparison.Variation.Jacobi.IsJacobiAt (I := I) g γ Y t := by
     intro t _
     simpa only [γ, Y, Fvar, zero_smul, add_zero] using
       intrinsic_jacobi (I := I) g hEnorm p u w t
-  have hJ' : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I') g' γ' Y' t := by
+  have hJ' : ∀ t ∈ Icc (0 : ℝ) 1, Comparison.Variation.Jacobi.IsJacobiAt (I := I') g' γ' Y' t := by
     intro t _
     simpa only [γ', Y', Fvar', zero_smul, add_zero] using
       intrinsic_jacobi (I := I') g' hEnorm' p' (i u) (i w) t
@@ -807,7 +807,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hcoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
       g.inner (γ t) (frame a t) (Y t) =
         g'.inner (γ' t) (frame' a t) (Y' t) := by
-    apply jacobi_coord_xfer (I := I) (I' := I') (n := (8 : ℕ))
+    apply Comparison.Variation.Jacobi.jacobi_coord_xfer (I := I) (I' := I') (n := (8 : ℕ))
       (by norm_num) g γ g' γ' frame frame' Y Y' hC
       (fun t _ => hγ.contMDiffAt) (fun t _ => hγ'.contMDiffAt)
       hframeDiff hframeDiff' hframePar hframePar' hframeON hframeON'
@@ -827,10 +827,10 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hnormY :
       g'.inner (γ' 1) (Y' 1) (Y' 1) =
         g.inner (γ 1) (Y 1) (Y 1) := by
-    rw [inner_self_eq_sum_sq (I := I') g' (γ' 1)
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq (I := I') g' (γ' 1)
         (by rw [Fintype.card_fin]; rfl)
         (fun a => frame' a 1) (hframeON' 1 (by norm_num)),
-      inner_self_eq_sum_sq (I := I) g (γ 1)
+      DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq (I := I) g (γ 1)
         (by rw [Fintype.card_fin]; rfl)
         (fun a => frame a 1) (hframeON 1 (by norm_num))]
     exact Finset.sum_congr rfl fun a _ => by
@@ -845,11 +845,11 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
 
 theorem cartanMap_sq_smul (κ : ℝ)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (p' : M') (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -865,9 +865,9 @@ theorem cartanMap_sq_smul (κ : ℝ)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
     {x : M} (hx : (p, x) ∈ B.dom) (Y : TangentSpace I x) :
-    g'.inner (cartanMap B p g' hEnorm' p' i x)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y) =
+    g'.inner (Exponential.Cartan.cartanMap B p g' hEnorm' p' i x)
+        (mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x Y)
+        (mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x Y) =
       g.inner x Y Y := by
   let invf : M → E := fun z => ((B.inv (p, z)).snd : E)
   let midf : M → E := (fun z : E => i z) ∘ invf
@@ -895,7 +895,7 @@ theorem cartanMap_sq_smul (κ : ℝ)
   have hmid : MDifferentiableAt I 𝓘(ℝ, E) midf x := by
     exact hiDiff.comp x hinv
   have hexpInf : ContMDiffAt 𝓘(ℝ, E) I' ∞ expf' (midf x) :=
-    (intrinsicFiber_smooth (I := I') g' hEnorm' p').contMDiffAt
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I') g' hEnorm' p').contMDiffAt
   have hexp' : MDifferentiableAt 𝓘(ℝ, E) I' expf' (midf x) :=
     hexpInf.mdifferentiableAt (by simp)
   have hmidDeriv :
@@ -910,7 +910,7 @@ theorem cartanMap_sq_smul (κ : ℝ)
       i.toContinuousLinearMap (mfderiv I 𝓘(ℝ, E) invf x Y)
     exact hchain
   have hmapDeriv :
-      mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y =
+      mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x Y =
         mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w) := by
     have hchain :=
       mfderiv_comp_apply
@@ -918,7 +918,7 @@ theorem cartanMap_sq_smul (κ : ℝ)
         (g := expf') (f := midf) (x := x)
         hexp' hmid Y
     rw [hmidDeriv] at hchain
-    have hfun : cartanMap B p g' hEnorm' p' i = expf' ∘ midf := by
+    have hfun : Exponential.Cartan.cartanMap B p g' hEnorm' p' i = expf' ∘ midf := by
       funext z
       rfl
     rw [hfun]
@@ -934,8 +934,8 @@ theorem cartanMap_sq_smul (κ : ℝ)
   have hright :
       mfderiv 𝓘(ℝ, E) I expf u w = Y := by
     have hx' : x ∈ (B.fixed p).dom := by
-      simpa only [DiagonalInverseBranch.fixed_target] using hx
-    have h := exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
+      simpa only [Exponential.DiagonalExponential.DiagonalInverseBranch.fixed_target] using hx
+    have h := Exponential.Inverse.exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
     have hinvFun : (B.fixed p).inv = invf := by
       rfl
     rw [hinvFun] at h
@@ -981,11 +981,11 @@ theorem cartanMap_sq_smul (κ : ℝ)
 
 theorem cartanMap_inner_smul (κ : ℝ)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
+    {c : M} (B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
     (p' : M') (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -1002,28 +1002,28 @@ theorem cartanMap_inner_smul (κ : ℝ)
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
     {x : M} (hx : (p, x) ∈ B.dom)
     (Y Z : TangentSpace I x) :
-    g'.inner (cartanMap B p g' hEnorm' p' i x)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Z) =
+    g'.inner (Exponential.Cartan.cartanMap B p g' hEnorm' p' i x)
+        (mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x Y)
+        (mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x Z) =
       g.inner x Y Z := by
-  exact inner_eq_of_diag g g' x (cartanMap B p g' hEnorm' p' i x)
-    (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x)
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_diag g g' x (Exponential.Cartan.cartanMap B p g' hEnorm' p' i x)
+    (mfderiv I I' (Exponential.Cartan.cartanMap B p g' hEnorm' p' i) x)
     (cartanMap_sq_smul κ g hEnorm g' hEnorm' B p p' i hi hR hR' hx) Y Z
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Cartan
 
 open DifferentialGeometry.Geometry
 
 theorem cartanPartialDiffeomorph_inner_smul (κ : ℝ)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
+    {p : M} (B : DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p)
+    {p' : M'} (B' : DiagonalExponential.DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
@@ -1052,6 +1052,6 @@ theorem cartanPartialDiffeomorph_inner_smul (κ : ℝ)
   exact cartanMap_inner_smul κ g hEnorm g' hEnorm' B p p' i hi hR hR'
     hdom Y Z
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Cartan
 
 end CartanScaled

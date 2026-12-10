@@ -15,48 +15,47 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 section FlowOn
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-def flowOn (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) :
-    SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N) :=
+def flowOn (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := N) :=
   { metric := g }
 
 end FlowOn
 
-structure TerminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (D : RealTimeInterval) where
-  solution : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
+structure TerminalBackwardSlab {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (D : Analysis.TimeInterval.RealTimeInterval) where
+  solution : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.space.M)
   isSolution : IsSolutionOn solution D
   terminal : solution.metric 0 = L.space.metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution D
+  convergence : Compactness.Limits.ConvergesOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subsequenceMaps L.maps subseq strictMono) solution D
   complete : ∀ t ∈ D.carrier,
-    MetricComplete { L.space with metric := solution.metric t }
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete { L.space with metric := solution.metric t }
   nonnegative : ∀ t ∈ D.carrier, SecLower (solution.metric t) 0 Set.univ
   compact_time_bound : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
-    ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq solution t x ≤ C
+    ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, Noncollapsing.FlowMetricBall.rmNormSq solution t x ≤ C
 
-def TerminalBackwardSlab.pointed {X : FlowSequence.{u}} {depthBound : ℝ}
-    {L : StaticTerminalLimit X depthBound} {D : RealTimeInterval}
-    (B : TerminalBackwardSlab L D) : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D where
+def TerminalBackwardSlab.pointed {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    {L : Compactness.Limits.StaticTerminalLimit X depthBound} {D : Analysis.TimeInterval.RealTimeInterval}
+    (B : TerminalBackwardSlab L D) : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D where
   M := L.space.M
   topology := L.space.topology
   charted := L.space.charted
@@ -68,8 +67,8 @@ def TerminalBackwardSlab.pointed {X : FlowSequence.{u}} {depthBound : ℝ}
   S := B.solution
   isSolution := B.isSolution
 
-theorem TerminalBackwardSlab.pointed_atTime_zero {X : FlowSequence.{u}} {depthBound : ℝ}
-    {L : StaticTerminalLimit X depthBound} {D : RealTimeInterval}
+theorem TerminalBackwardSlab.pointed_atTime_zero {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    {L : Compactness.Limits.StaticTerminalLimit X depthBound} {D : Analysis.TimeInterval.RealTimeInterval}
     (B : TerminalBackwardSlab L D) : B.pointed.atTime 0 = L.space :=
   congrArg
     (fun m =>
@@ -81,35 +80,35 @@ theorem TerminalBackwardSlab.pointed_atTime_zero {X : FlowSequence.{u}} {depthBo
          t2 := L.space.t2
          t2TangentBundle := L.space.t2TangentBundle
          basepoint := L.space.basepoint
-         metric := m } : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel))
+         metric := m } : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
     B.terminal
 
-def IsSlabLimit {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) : Prop :=
+def IsSlabLimit {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧ ∃ k : ℕ → ℕ, ∃ hk : StrictMono k,
-    ConvergesOn (subsequenceMaps L.maps k hk)
+    Compactness.Limits.ConvergesOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
-         g) (RealTimeInterval.closed (-delta) 0 (by linarith))
+         g) (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))
 
-def SlabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) (k : ℕ → ℕ)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) : Prop :=
+def SlabComparison {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) (k : ℕ → ℕ)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M) : Prop :=
   ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
     Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
       ∀ᶠ i in Filter.atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun s => g s)
           (fun s => (X.term (L.subseq (k i))).S.metric s)
           (L.maps.partialDiffeomorph (k i)) K (Set.Icc a b) order eps)
 
-theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
+theorem convergesOn_of_slabComparison {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) :
-    ConvergesOn (subsequenceMaps L.maps k hk)
+    Compactness.Limits.ConvergesOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
-         g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
+         g) (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   intro K hK a b hab hsub order eps heps
   obtain ⟨k0, hk0⟩ := L.maps.source_subset hK
   filter_upwards [hcomp K hK a b hab hsub order eps heps,
@@ -117,59 +116,59 @@ theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
   refine ⟨fun t ht => L.window_subset_carrier hle _ (hsub ht), ?_, hi⟩
   exact hk0 (k i) (hik0.trans (StrictMono.le_apply hk))
 
-theorem isSlabLimit_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
+theorem isSlabLimit_of_slabComparison {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} (hg0 : g 0 = L.space.metric)
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M} (hg0 : g 0 = L.space.metric)
     (hcomp : SlabComparison L delta k g) :
     IsSlabLimit L delta hd g :=
   ⟨hg0, k, hk, convergesOn_of_slabComparison L hd hle hk hcomp⟩
 
-def SlabLimitExists {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) : Prop :=
-  ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, g 0 = L.space.metric ∧
+def SlabLimitExists {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) : Prop :=
+  ∃ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M, g 0 = L.space.metric ∧
     ∃ k : ℕ → ℕ, StrictMono k ∧ SlabComparison L delta k g
 
-def SlabLimitIsFlow {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
+def SlabLimitIsFlow {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
+  ∀ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     IsSolutionOn (flowOn (N := L.space.M)
-       g) (RealTimeInterval.closed (-delta) 0 (by linarith))
+       g) (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))
 
-def SlabLimitSliceGeometry {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
-    (∀ t ∈ Set.Icc (-delta) 0, MetricComplete { L.space with metric := g t }) ∧
+def SlabLimitSliceGeometry {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
+  ∀ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
+    (∀ t ∈ Set.Icc (-delta) 0, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete { L.space with metric := g t }) ∧
       ∀ t ∈ Set.Icc (-delta) 0, SecLower (g t) 0 Set.univ
 
-def SlabLimitCurvatureBound {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
+def SlabLimitCurvatureBound {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
+  ∀ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∃ C : ℝ,
       ∀ t ∈ Set.Icc a b, ∀ x : L.space.M,
-        FlowMetricBall.rmNormSq (flowOn (N := L.space.M)
+        Noncollapsing.FlowMetricBall.rmNormSq (flowOn (N := L.space.M)
            g) t x ≤ C
 
-theorem exists_terminalBackwardFlow_of_delta {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
+theorem exists_terminalBackwardFlow_of_delta {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound)
     (h1 : SlabLimitExists L delta) (h2 : SlabLimitIsFlow L delta hd) :
-    ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
+    ∃ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M,
       IsSlabLimit L delta hd g ∧
         IsSolutionOn (flowOn (N := L.space.M)
-           g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
+           g) (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   obtain ⟨g, hg0, k, hk, hcomp⟩ := h1
   have hlim : IsSlabLimit L delta hd g :=
     isSlabLimit_of_slabComparison L hd hle hk hg0 hcomp
   exact ⟨g, hlim, h2 g hlim⟩
 
-theorem exists_terminalBackwardSlab_of_delta {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
+theorem exists_terminalBackwardSlab_of_delta {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound)
     (h1 : SlabLimitExists L delta) (h2 : SlabLimitIsFlow L delta hd)
     (h3 : SlabLimitSliceGeometry L delta hd) (h4 : SlabLimitCurvatureBound L delta hd) :
     Nonempty (TerminalBackwardSlab L
-      (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+      (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨g, hlim, hflow⟩ := exists_terminalBackwardFlow_of_delta L hd hle h1 h2
   have hgeometry := h3 g hlim
   have hbound := h4 g hlim
@@ -188,33 +187,33 @@ theorem exists_terminalBackwardSlab_of_delta {X : FlowSequence.{u}} {depthBound 
   · exact fun t ht => hgeometry.2 t ht
   · exact fun a b hab hsub => hbound a b hab hsub
 
-def TerminalSlabAnalyticInputs {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) : Prop :=
+def TerminalSlabAnalyticInputs {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) : Prop :=
   ∃ delta : ℝ, ∃ hd : 0 < delta, delta ≤ depthBound ∧
     SlabLimitExists L delta ∧ SlabLimitIsFlow L delta hd ∧
       SlabLimitSliceGeometry L delta hd ∧ SlabLimitCurvatureBound L delta hd
 
-theorem exists_terminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
-    (L : StaticTerminalLimit X depthBound) (h : TerminalSlabAnalyticInputs L) :
+theorem exists_terminalBackwardSlab {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) (h : TerminalSlabAnalyticInputs L) :
     ∃ delta : ℝ, ∃ hd : 0 < delta,
       Nonempty (TerminalBackwardSlab L
-        (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+        (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨delta, hd, hle, h1, h2, h3, h4⟩ := h
   exact ⟨delta, hd, exists_terminalBackwardSlab_of_delta L hd hle h1 h2 h3 h4⟩
 
 theorem terminalJetContinuous_of_terminalBackwardSlab
-    {X : FlowSequence.{u}}
-    {depthBound : ℝ} {L : StaticTerminalLimit X depthBound} {delta : ℝ}
+    {X : Compactness.Foundations.FlowSequence.{u}}
+    {depthBound : ℝ} {L : Compactness.Limits.StaticTerminalLimit X depthBound} {delta : ℝ}
     (hd : 0 < delta)
-    (B : TerminalBackwardSlab L (RealTimeInterval.closed (-delta) 0 (by linarith))) :
-    TerminalJetContinuous (I := Topology.Manifold.ThreeSpaceModel) B.pointed 0 := by
+    (B : TerminalBackwardSlab L (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) :
+    TerminalJetContinuous (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) B.pointed 0 := by
   intro k x v
   exact solution_nablaKRm04_eval_continuousWithinAt_terminal
     B.solution B.isSolution (a := -delta) (b := 0)
     (by linarith) (fun t ht => ht) (fun t ht => ht) k x v
 
-def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
-    FlowSequence.{u} where
+def _root_.DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) :
+    Compactness.Foundations.FlowSequence.{u} where
   interval _ := Y.D
   term i := Y.term i
 
@@ -231,7 +230,7 @@ def TerminalLimit.toStatic {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {Y : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit Y)
     {depthBound : ℝ} (hdepth : depthBound ≤ 2 * modelDepth eps)
     (hb : TerminalSlabBounds L depthBound) :
-    StaticTerminalLimit Y.toFlowSequence depthBound where
+    Compactness.Limits.StaticTerminalLimit Y.toFlowSequence depthBound where
   carrier_window i := by
     rw [Y.carrier_eq i]
     have h := Y.depth_buffer i
@@ -258,7 +257,7 @@ def TerminalLimit.toStatic {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def TerminalBackwardSlab.toBackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {Y : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit Y}
     {depthBound : ℝ} {hdepth : depthBound ≤ 2 * modelDepth eps}
-    {hb : TerminalSlabBounds L depthBound} {D : RealTimeInterval}
+    {hb : TerminalSlabBounds L depthBound} {D : Analysis.TimeInterval.RealTimeInterval}
     (B : TerminalBackwardSlab (L.toStatic hdepth hb) D) : BackwardExtension L D where
   solution := B.solution
   isSolution := B.isSolution
@@ -277,7 +276,7 @@ theorem first_backward_slab_of_terminal {eps kappa sigma : ℝ} {Phi : ℝ → �
     (h : TerminalSlabAnalyticInputs (L.toStatic hdepth hb)) :
     ∃ delta : ℝ, ∃ hd : 0 < delta,
       Nonempty (BackwardExtension L
-        (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+        (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨delta, hd, hslab⟩ := exists_terminalBackwardSlab (L.toStatic hdepth hb) h
   exact ⟨delta, hd, ⟨TerminalBackwardSlab.toBackwardExtension hslab.some⟩⟩
 
@@ -294,7 +293,7 @@ theorem first_backward_slab_of_terminal_limit_slab_inputs {kappa sigma : ℝ} {P
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
         ∃ delta : ℝ, ∃ hd : 0 < delta,
-          Nonempty (BackwardExtension L (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+          Nonempty (BackwardExtension L (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨epsStar, hpos, hI⟩ := h
   refine ⟨epsStar, hpos, fun eps heps hle X L => ?_⟩
   obtain ⟨depthBound, hdepth, hb, _hd0, han⟩ := hI eps heps hle X L

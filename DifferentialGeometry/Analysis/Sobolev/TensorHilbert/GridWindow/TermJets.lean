@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Mar
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 
 noncomputable section
@@ -15,14 +15,14 @@ set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open MeasureTheory Set Filter Topology Bundle Manifold ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,8 +37,8 @@ def HasCovariantJetGrowthBound (g : SmoothRiemannianMetric I M)
     (u : ℕ) (K : ℕ → ℝ) : Prop :=
   ∀ (i : ℕ) (x : M),
     riemannianFiberNormSq (I := I) (M := M) g r (c + i) x
-        ((iteratedCovGrad (I := I) g r c i X).toSection x) ≤
-      K i * Combinatorics.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g P x) u i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c i X).toSection x) ≤
+      K i * Sobolev.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g P x) u i
 
 omit [BoundarylessManifold I M] in
 theorem iteratedCovGrad_norm_sq_le_of_jetGrowthBound (g : SmoothRiemannianMetric I M) :
@@ -47,29 +47,24 @@ theorem iteratedCovGrad_norm_sq_le_of_jetGrowthBound (g : SmoothRiemannianMetric
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (P.toSection x) ≤ Λ₀ ^ 2) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 (2 + 1) x
-          ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) ≤ Λ₁ ^ 2) →
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 P).toSection x) ≤ Λ₁ ^ 2) →
         ∀ {r c : ℕ} (X : SmoothCcTensor g r c) {K : ℕ → ℝ}, (∀ i, 0 ≤ K i) →
           HasCovariantJetGrowthBound (I := I) (M := M) g P X 2 K →
           ∀ n : ℕ,
-            ‖iteratedCovGrad (I := I) g r c n X‖ ^ 2 ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c n X‖ ^ 2 ≤
               K n * (K0 n * (1 + Λ₁ ^ 2)) *
                 (1 + ∑ j ∈ Finset.range (n + 2),
-                  ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
+                  ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
   exact markedGridWindow_jet_bound (I := I) (M := M) g
 
 end DifferentialGeometry.Analysis.Sobolev
 
-namespace DifferentialGeometry.Integral.Connection
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -86,9 +81,9 @@ theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
         HasMarkedGridWindow (I := I) (M := M) g₀ P
-          (connectionDifferenceSection (I := I) g₁ g₀) 1 Kcd := by
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀) 1 Kcd := by
   classical
   obtain ⟨Ktop, hKtop_nn, Kc, hKc_nn, hts⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le (I := I) (M := M) g₀ hδ₀
@@ -99,14 +94,14 @@ theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
     (Kc := fun j => 2 * Kc j) (fun j => by have := hKc_nn j; linarith) ?_
   intro j x
   set Hd : SmoothCcTensor g₀ 1 (2 + j) :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
-      (iteratedCovGrad (I := I) g₀ 1 2 j (raisedKoszul (I := I) g₀ g₁))
-      (sharpFlatEndoCc (I := I) g₀ g₁) with hHd_def
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j (Tensor.CovGrad.ConnectionDifference.raisedKoszul (I := I) g₀ g₁))
+      (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g₀ g₁) with hHd_def
   obtain ⟨h1, h2⟩ := hts g₁ P htie hδ_le hδ0 hδ j x
   have hsplit_eq :
-      (iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀)).toSection x =
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)).toSection x =
         Hd.toSection x +
-          (iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀) -
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀) -
             Hd).toSection x := by
     simp only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]; abel
   rw [hsplit_eq]
@@ -115,7 +110,7 @@ theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
   have h1' : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x (Hd.toSection x) ≤
       Ktop * covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (j + 1) := h1
   have h2' : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀) -
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀) -
           Hd).toSection x) ≤
       Kc j * ∑ k ∈ Finset.range j,
         covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (j - k) *
@@ -130,20 +125,20 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
         HasMarkedGridWindow (I := I) (M := M) g₀ P
           (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁) 2 K := by
   classical
   obtain ⟨Kcd, hKcd_nn, hcd⟩ := connectionDifferenceMark (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Kft, hKft_nn, hft⟩ := fourTrAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kft, hKft_nn, hft⟩ := RicciDeTurck.ConnectionDifference.OrderOne.fourTrAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   choose S4 hS4_nn hS4 using
     (fun (ρ : Equiv.Perm (Fin 4)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
-        (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ ρ)))
+      Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ ρ)))
   choose S3 hS3_nn hS3 using
     (fun (ρ : Equiv.Perm (Fin 3)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
-        (iteratedCovGrad (I := I) g₀ 3 3 i (permCoeff (I := I) (M := M) g₀ ρ)))
+      Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 3 i (permCoeff (I := I) (M := M) g₀ ρ)))
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
   set SP4 : ℕ → ℝ := fun i => ∑ ρ : Equiv.Perm (Fin 4), S4 ρ i with hSP4_def
@@ -199,23 +194,23 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
     exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerContractionInputSwap
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP)
   have hIns : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁) 1 KIns := by
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g₀ g₁) 1 KIns := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
-      (connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g₀ g₁) ?_
-    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P connectionDifferenceContractionInputCycleZeroTwoOne
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g₀ g₁) ?_
+    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContractionInputCycleZeroTwoOne
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP))
   have hShapeA : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
       HasMarkedGridWindow (I := I) (M := M) g₀ P
         (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') 2 KA := by
     intro ρ ρ'
     have hinner : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
           (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁)) 1 KIC := by
       simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hSP3_nn hKInn_nn (hP3 ρ') hInn
     have hmid : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
+          (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
             (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁))) 2 KMA := by
       simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKIns_nn hKIC_nn hIns hinner
     simpa only [doublyPermutedConnectionDifferenceQuadraticCoefficient, hKA_def] using
@@ -225,8 +220,8 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
       HasMarkedGridWindow (I := I) (M := M) g₀ P (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ) 2 KB := by
     intro ρ
     have hmid : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
+          (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
           (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁)) 2 KMB := by
       simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKIns_nn hKInn_nn hIns hInn
     simpa only [permutedConnectionDifferenceQuadraticCoefficient, hKB_def] using
@@ -258,7 +253,7 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
     intro i
     exact le_of_eq (by ring)
   have hFT : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁) 0 Kft :=
+      (RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g₀ g₁) 0 Kft :=
     hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun n y => hft g₁ P htie hδ_le hδ0 hδ n y)
   simpa only [ricciConnectionDifferenceQuadraticTerm] using
     hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
@@ -271,15 +266,15 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_covariantJetNormSq_bound (
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_hP0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
           (P.toSection x) ≤ 1)
         (i : ℕ),
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
           (K0 i + K2 i * ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + j) P‖ ^ 2) *
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (1 + j) P‖ ^ 2) *
             (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   obtain ⟨KA, hKA_nn, hAA⟩ := exists_ricciConnectionDifferenceQuadraticTerm_markWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨K0', hK0'_nn, hjet⟩ := iteratedCovGrad_norm_sq_le_of_jetGrowthBound (I := I) (M := M) g₀
@@ -289,13 +284,13 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_covariantJetNormSq_bound (
     fun i => mul_nonneg (mul_nonneg (hKA_nn i) (hK0'_nn i)) hcg_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0 i
   set H3 : ℝ := ∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + j) P‖ ^ 2 with hH3_def
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (1 + j) P‖ ^ 2 with hH3_def
   have hH3_nn : 0 ≤ H3 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   set Λ₁ : ℝ := Real.sqrt (cg * H3) with hΛ₁_def
   have hΛ₁0 : 0 ≤ Λ₁ := Real.sqrt_nonneg _
   have hΛ₁sq : Λ₁ ^ 2 = cg * H3 := Real.sq_sqrt (mul_nonneg hcg_nn hH3_nn)
   have hcap : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) ≤ Λ₁ ^ 2 := by
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) ≤ Λ₁ ^ 2 := by
     intro x
     rw [hΛ₁sq]
     exact hcg P x
@@ -309,6 +304,6 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_covariantJetNormSq_bound (
   rw [hΛ₁sq]
   ring
 
-end DifferentialGeometry.Integral.Connection
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow
 
 end

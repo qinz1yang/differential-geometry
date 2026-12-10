@@ -44,11 +44,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting DifferentialGeometry.Manifold
   DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -146,17 +146,17 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
       TopologicalSpace.metrizableSpace_of_t3_secondCountable ZE
     let _ : MetricSpace ZE := TopologicalSpace.metrizableSpaceMetric ZE
     obtain ⟨s, A, -, hA, -⟩ :=
-      exists_smoothCarrier_metric_with_derivative_orders (E := E2) (X := ZE) (K := k + 1)
+      Compactness.CheegerGromov.Limit.SmoothCarrier.exists_smoothCarrier_metric_with_derivative_orders (E := E2) (X := ZE) (K := k + 1)
         (by omega) hE
     exact ⟨s, A, hA⟩
   let _ : MetricSpace ZE := (inferInstance : MetricSpace Z)
-  let S := SmoothCarrier A
-  have hCs : ContMDiff (𝓡 2) (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) (SmoothCarrier.toBase A) :=
-    SmoothCarrier.contMDiff_toBase_of_chartAt A (chartAt E2) (fun y => mem_range_self y) hA
-  have hCs' : ContMDiff (𝓡 2) (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) (SmoothCarrier.ofBase A) :=
-    SmoothCarrier.contMDiff_ofBase_of_chartAt A (chartAt E2) (fun y => mem_range_self y) hA
+  let S := Compactness.CheegerGromov.Limit.SmoothCarrier A
+  have hCs : ContMDiff (𝓡 2) (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) (Compactness.CheegerGromov.Limit.SmoothCarrier.toBase A) :=
+    Compactness.CheegerGromov.Limit.SmoothCarrier.contMDiff_toBase_of_chartAt A (chartAt E2) (fun y => mem_range_self y) hA
+  have hCs' : ContMDiff (𝓡 2) (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) (Compactness.CheegerGromov.Limit.SmoothCarrier.ofBase A) :=
+    Compactness.CheegerGromov.Limit.SmoothCarrier.contMDiff_ofBase_of_chartAt A (chartAt E2) (fun y => mem_range_self y) hA
   let f : Diffeomorph (𝓡 2) (𝓡 2) S ZE ((k + 2 : ℕ) : ℕ∞ω) :=
-    ⟨SmoothCarrier.equivBase A, hCs, hCs'⟩
+    ⟨Compactness.CheegerGromov.Limit.SmoothCarrier.equivBase A, hCs, hCs'⟩
   let Φ : Diffeomorph (𝓡 2) 𝓘(ℝ, P) S Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
   have hS : IsManifold (𝓡 2) ((k + 1 + 1 : ℕ) : ℕ∞ω) S :=
     IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
@@ -167,11 +167,11 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   have hn2 : (2 : ℕ∞ω) ≤ ((k + 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ k + 1 by omega)
   have hsecS : ∀ (x : S) (v w : TangentSpace (𝓡 2) x), 0 ≤ κ.sectionalCurvature x v w := by
     intro x v w
-    rw [sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross κ h' hn2 hn2
-      (DifferentialGeometry.PartialDiffeomorph.ofLE Φ.toPartialDiffeomorph
+    rw [Curvature.sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross κ h' hn2 hn2
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ.toPartialDiffeomorph
         (by exact_mod_cast (show 3 ≤ k + 2 by omega)))
       (fun q _ v' w' => hκ q v' w') (mem_univ x) v w]
-    exact inducedMetric_sectionalCurvature_nonneg G hk hnorm e hsec _ _ _
+    exact Curvature.inducedMetric_sectionalCurvature_nonneg G hk hnorm e hsec _ _ _
   have hinner : ∀ (x : S) (v w : TangentSpace (𝓡 2) x),
       κ.inner x v w = (inducedMetric G hk hnorm e).inner (Φ.toHomeomorph x)
         (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v)
@@ -194,7 +194,7 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   have h1S : IsManifold (𝓡 2) 1 S := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have hnormS : ∀ (x : S) (w : TangentSpace (𝓡 2) x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (κ.inner x w w)) :=
-    fun x w => enorm_tangent_eq_sqrt_inner κ x w
+    fun x w => Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner κ x w
   have hiso : ∀ (x : S) (v : TangentSpace (𝓡 2) x),
       ‖mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v‖ₑ = ‖v‖ₑ := by
     intro x v
@@ -203,7 +203,7 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
           ENNReal.ofReal (Real.sqrt ((inducedMetric G hk hnorm e).inner
             (Φ.toHomeomorph x) (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v)
             (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v))) :=
-        enorm_tangent_eq_sqrt_inner (inducedMetric G hk hnorm e) _ _
+        Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner (inducedMetric G hk hnorm e) _ _
       _ = ENNReal.ofReal (Real.sqrt (κ.inner x v v)) :=
         congrArg (fun a : ℝ => ENNReal.ofReal (Real.sqrt a)) (hinner x v v).symm
       _ = ‖v‖ₑ := (hnormS x v).symm

@@ -18,13 +18,12 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
+open DifferentialGeometry.Topology.Manifold.Background
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -85,7 +84,7 @@ theorem exists_convergence_of_diagonal
   obtain ⟨T, hT, hKT, _⟩ := exists_compact_between hK isOpen_univ (subset_univ K)
   let W : Opens L.M := ⟨interior T, isOpen_interior⟩
   obtain ⟨Cp, hCp, hCpbound⟩ :=
-    exists_uniform_iterated_covariant_derivative_add_norm_bound (I := ThreeModel) p
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.exists_uniform_iterated_covariant_derivative_add_norm_bound (I := ThreeModel) p
   let δ := ε / 4
   have hδ : 0 < δ := by positivity
   have hδhalf : δ ≤ 1 / 2 := by dsimp [δ]; linarith
@@ -107,9 +106,9 @@ theorem exists_convergence_of_diagonal
   apply PartialDiffeomorphMetricApproximation.trans_forward
     (Φ.partialDiffeomorph n) (B (σ n)).symm D₁.source_sub D₂.source_sub hWV hK hKT
     hδhalf Cp hCp hCpbound L.metric (X.obj (σ n)).metric (Y.obj (σ n)).metric D₁ D₂ ε
-  · have hfrac := (ratio_div_one_sub_bounds_of_le_half hδ hδhalf).2.2.2.2
+  · have hfrac := (ApproximateIsometry.MetricApproximation.Composition.ratio_div_one_sub_bounds_of_le_half hδ hδhalf).2.2.2.2
     dsimp [δ] at hfrac
     linarith
   · exact hε1
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -15,10 +15,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EquivalenceReverse
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,9 +30,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.Chart
 
 local notation "EuclN_E" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -98,15 +95,15 @@ noncomputable def chartTargetUnitSqSumSupOnPouTsupport
     (α : M) : ℝ := by
   classical
   set Kα : Set M := tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hKα_def
   by_cases hKα_ne : Kα.Nonempty
   · have hKα_compact : IsCompact Kα := (isClosed_tsupport _).isCompact
     have hKα_sub : Kα ⊆ (chartAt H α).source :=
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
     have hKα_base : Kα ⊆ (trivializationAt E (TangentSpace I) α).baseSet := by
       intro x hx
-      rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
       exact hKα_sub hx
     have h_cont : ContinuousOn
         (fun x : M => ∑ i : Fin (Module.finrank ℝ E),
@@ -127,16 +124,16 @@ lemma chartTargetUnitSqSumSupOnPouTsupport_nonneg
   classical
   unfold chartTargetUnitSqSumSupOnPouTsupport
   set Kα : Set M := tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hKα_def
   by_cases hKα_ne : Kα.Nonempty
   · rw [dite_eq_left hKα_ne]
     have hKα_compact : IsCompact Kα := (isClosed_tsupport _).isCompact
     have hKα_sub : Kα ⊆ (chartAt H α).source :=
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
     have hKα_base : Kα ⊆ (trivializationAt E (TangentSpace I) α).baseSet := by
       intro x hx
-      rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
       exact hKα_sub hx
     have h_cont : ContinuousOn
         (fun x : M => ∑ i : Fin (Module.finrank ℝ E),
@@ -182,7 +179,7 @@ lemma chartTargetUnitSqSum_le_sup
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) {x : M}
     (hx : x ∈ tsupport
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     ∑ i : Fin (Module.finrank ℝ E),
         g.inner x
@@ -192,16 +189,16 @@ lemma chartTargetUnitSqSum_le_sup
   classical
   unfold chartTargetUnitSqSumSupOnPouTsupport
   set Kα : Set M := tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hKα_def
   have hKα_ne : Kα.Nonempty := ⟨x, hx⟩
   rw [dite_eq_left hKα_ne]
   have hKα_compact : IsCompact Kα := (isClosed_tsupport _).isCompact
   have hKα_sub : Kα ⊆ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
   have hKα_base : Kα ⊆ (trivializationAt E (TangentSpace I) α).baseSet := by
     intro y hy
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hKα_sub hy
   have h_cont : ContinuousOn
       (fun y : M => ∑ i : Fin (Module.finrank ℝ E),
@@ -215,7 +212,7 @@ lemma chartTargetUnitSqSum_le_sup
     (hKα_compact.image_of_continuousOn h_cont).bddAbove
   exact hImage.choose_spec ⟨x, hx, rfl⟩
 
-end EquivalenceReverse
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart

@@ -35,7 +35,7 @@ noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -98,7 +98,7 @@ private theorem diskMapCovariantPartial_map_localIso
       (hs.mem_nhds hz0)).comp 0 hline
   have hfield : DifferentiableAt ℝ (chartRepAt curve field 0) 0 :=
     (contDiffAt_chartRepAt_of_section hsection).differentiableAt (by simp)
-  have hnat := covDerivAlong_map_localIso_of_mdifferentiableAt
+  have hnat := Connection.ParallelTransport.Naturality.covDerivAlong_map_localIso_of_mdifferentiableAt
     (g.pullback p hp himm) g hps
     (fun x a b => SmoothRiemannianMetric.pullback_inner g p hp himm x a b)
     curve field 0 hcurve hfield
@@ -106,7 +106,7 @@ private theorem diskMapCovariantPartial_map_localIso
       covDerivAlong g (fun t => p (curve t))
         (fun t => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) p (curve t) (field t)) 0 =
       diskMapCovariantPartial g (p ∘ U) z v w := by
-    apply DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
     · exact Eventually.of_forall fun _ => rfl
     · filter_upwards [hline.continuousAt.preimage_mem_nhds (hs.mem_nhds hz0)] with t ht
       exact (diskMapPartial_comp_of_mdifferentiableAt p hp

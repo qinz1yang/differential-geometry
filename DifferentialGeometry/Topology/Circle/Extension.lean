@@ -17,7 +17,7 @@ open scoped ContDiff Manifold
 
 namespace Circle
 
-open DifferentialGeometry.Topology.PeriodicCurve
+open DifferentialGeometry.Topology.Embedding
   (exists_compactly_supported_ambient_isotopy_of_increasing_lift) in
 theorem exists_diffeomorph_extension
     (Q : Diffeomorph (𝓡 1) (𝓡 1) Circle Circle ∞) :

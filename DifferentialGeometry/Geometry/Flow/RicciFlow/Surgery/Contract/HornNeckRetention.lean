@@ -15,7 +15,8 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,7 +33,7 @@ theorem cuttingSphereComponent_mem_of_central_horn_matching
     (f : ∀ j, bufferedCylinder (δ j) → D.stage.Carrier)
     (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
     (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-    (ν : P.HornCutIndex → Sphere 2 ≃ Sphere 2)
+    (ν : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j q, q ∈ controlledCylinder (δ j) →
       f j q = (P.horn j.1.val j.2 (ν j q.val.1, a j.1.val j.2 - q.val.2)).val)
     (j : P.HornCutIndex) (side : Bool) :
@@ -72,7 +73,7 @@ theorem retainedCore_terminal_of_central_horn_matching
     (δ : P.HornCutIndex → ℝ) (hδ : ∀ j, 0 < δ j) (hδ1 : ∀ j, δ j < 1)
     (a : ∀ c, P.hornIndex c → ℝ) (ha : ∀ c e, 0 < a c e)
     (f : ∀ j, bufferedCylinder (δ j) → D.stage.Carrier)
-    (ν : P.HornCutIndex → Sphere 2 ≃ Sphere 2)
+    (ν : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j q, q ∈ controlledCylinder (δ j) →
       f j q = (P.horn j.1.val j.2 (ν j q.val.1, a j.1.val j.2 - q.val.2)).val) :
     MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
@@ -96,7 +97,7 @@ theorem retained_oriented_neck_family_of_horn_matching
     (a : ∀ c, P.hornIndex c → ℝ) (ha : ∀ c e, δ⁻¹ + 1 < a c e)
     (x : P.HornCutIndex → D.slab.terminalRegularOpen) (k : P.HornCutIndex → ℕ)
     (d : ∀ j, normalizedDatum D.terminal.metric (x j) δ (k j))
-    (ν : P.HornCutIndex → Sphere 2 ≃ Sphere 2)
+    (ν : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j (q : bufferedCylinder δ),
       (d j).oriented.map q = P.horn j.1.val j.2 (ν j q.val.1, a j.1.val j.2 - q.val.2)) :
     let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j).oriented
@@ -144,4 +145,4 @@ theorem retained_oriented_neck_family_of_horn_matching
     P.retainedCore_terminal_of_central_horn_matching (fun _ => δ) (fun _ => hδ)
       (fun _ => hδ1) a (fun c e => zero_lt_one.trans (ham c e)) f ν hm⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

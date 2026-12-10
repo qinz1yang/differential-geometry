@@ -15,8 +15,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 universe u
@@ -24,19 +23,19 @@ universe u
 variable {M : Type u} {N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-variable {Mm : Type u} [TopologicalSpace Mm] [ChartedSpace ThreeSpace Mm] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Mm]
+variable {Mm : Type u} [TopologicalSpace Mm] [ChartedSpace ThreeSpace Mm] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Mm]
   [T2Space Mm] [SigmaCompactSpace Mm]
 
 omit [T2Space P] [SigmaCompactSpace P] [T2Space Mm] [SigmaCompactSpace Mm] in
 theorem StrongNeck.axial_fderiv_eq_of_right_trans
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {ym₀ ym₁ : P} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {ym₀ ym₁ : P} {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {x₀ x₁ : Mm}
     {nk₀ : StrongNeck Sm Dm eps ym₀ t₀} {nk₁ : StrongNeck Sm Dm eps ym₁ t₀}
     {nk₀' : StrongNeck S D eps x₀ t} {nk₁' : StrongNeck S D eps x₁ t}
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞)
     (h₁ : nk₁'.map = nk₁.map.trans e) (h₀ : nk₀'.map = nk₀.map.trans e)
     {z : Cylinder} (hz : z ∈ nk₀'.map.source) (hzs : nk₀.map z ∈ e.source) :
     fderiv ℝ (fun a : ℝ => (nk₁'.map.symm (nk₀'.map (z.1, a))).2) z.2 1 =
@@ -61,11 +60,11 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
   exact congrArg (fun A : ℝ →L[ℝ] ℝ => A 1) hev.fderiv_eq
 
 def orderedNeckChainTransport
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {V : Set P}
     (c : OrderedNeckChain Sm Dm eps t₀ V)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hV : V ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hV : V ⊆ e.source)
     (necks : ∀ i, StrongNeck S D eps (e (c.centers i)) t)
     (hmap : ∀ i, (necks i).map = (c.necks i).map.trans e) :
     OrderedNeckChain S D eps t (e '' V) where
@@ -110,11 +109,11 @@ def orderedNeckChainTransport
     exact hsrc
 
 def LocalCap.map
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym t₀ Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
     LocalCap (M := Mm) S D eps (e ym) t (e '' Um) := by
   have hcoreU : L.core.carrier ⊆ Um := Set.subset_union_left.trans L.union_eq.ge
@@ -141,7 +140,7 @@ def LocalCap.map
     core_inside := ?_
     center_inside := ?_
     coreModel := Classical.choice
-      (CapCore.image_of_partialDiffeomorph L.coreModel e hcore)
+      (DifferentialGeometry.Topology.ThreeManifold.CapCore.image_of_partialDiffeomorph L.coreModel e hcore)
     tube := e '' L.tube
     tubeMap := L.tubeMap.trans e
     tube_domain := ?_
@@ -194,38 +193,38 @@ def LocalCap.map
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_tube
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).tube = e '' L.tube := rfl
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_core_carrier
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).core.carrier =
       e '' L.core.carrier := rfl
 
 omit [T2Space Mm] [SigmaCompactSpace Mm] in
-theorem nonempty_orderedNeckChain_of_swept_eq {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)} {eps t : ℝ} {x : Mm} {V : Set Mm}
+theorem nonempty_orderedNeckChain_of_swept_eq {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)} {eps t : ℝ} {x : Mm} {V : Set Mm}
     (nt : StrongNeck S D eps x t) (hV : V = nt.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) :
     Nonempty (OrderedNeckChain S D eps t V) :=
   ⟨hV.symm ▸ OrderedNeckChain.single nt⟩
 
 def LocalCap.mapOfNeckFamily
-    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+    {Dm : Analysis.TimeInterval.RealTimeInterval} {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (necks : ∀ i, StrongNeck S D eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) :
     LocalCap (M := Mm) S D eps (e ym) t (e '' Um) :=
@@ -234,31 +233,31 @@ def LocalCap.mapOfNeckFamily
       (Set.subset_union_right.trans L.union_eq.ge |>.trans hU) necks hmap)
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
-theorem canonicalAlternative_transport_cap {Dm : RealTimeInterval}
-    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+theorem canonicalAlternative_transport_cap {Dm : Analysis.TimeInterval.RealTimeInterval}
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S D eps t (e '' L.tube)) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y) :
     Nonempty (CanonicalAlternative S D eps C x t (e '' Um)) := by
   subst hbase
   exact ⟨CanonicalAlternative.cap
     (LocalCap.map L e hU chain) deep⟩
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
-theorem canonicalAlternative_transport_cap_of_necks {Dm : RealTimeInterval}
-    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
+theorem canonicalAlternative_transport_cap_of_necks {Dm : Analysis.TimeInterval.RealTimeInterval}
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Mm)}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
     (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (necks : ∀ i, StrongNeck S D eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y) :
     Nonempty (CanonicalAlternative S D eps C x t (e '' Um)) :=
   canonicalAlternative_transport_cap L e hU
     (orderedNeckChainTransport L.chain e

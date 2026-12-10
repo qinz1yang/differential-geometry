@@ -23,7 +23,7 @@ omit [FiniteDimensional ℝ E] in
 theorem edgeGraph_barycentricSubdivision_preconnected
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (h : IsPreconnected K.space) :
     (SimplicialComplex.edgeGraph (barycentricSubdivision K)).Preconnected := by
-  refine edgeGraph_preconnected_of_isPreconnected_space (barycentricSubdivision K) ?_
+  refine DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space (barycentricSubdivision K) ?_
   rw [(barycentricSubdivision_isSubdivision K).space_eq]
   exact h
 

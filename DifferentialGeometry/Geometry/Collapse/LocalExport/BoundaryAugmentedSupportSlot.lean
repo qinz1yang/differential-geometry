@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -232,10 +232,10 @@ private theorem boundarySupportList_height_zero_BCG8b
 
 end BoundaryCollar
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem LocalChartFamilyWithEdgeFamilyOn.boundary_support_lists (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier]

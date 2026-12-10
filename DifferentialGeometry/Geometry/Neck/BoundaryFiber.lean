@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem cylindricalChart.exists_boundaryLevel_sphere_parametrization
     {E H W F H' M : Type*}

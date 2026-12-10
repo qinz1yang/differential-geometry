@@ -42,7 +42,7 @@ theorem scalar_eq_two_of_tracelessHess_eq_zero (hdim : Module.finrank ℝ E = 2)
     rw [hf x] at h1
     change hessFun (I := I) k f x v w - (metricScalarAt k x - 2) / 2 * k.inner x v w = 0 at h1
     linarith
-  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.complete_surface_shrinker_compact_constant_scalar k (-f) two_pos hdim
+  exact (DifferentialGeometry.Geometry.Metric.RicciSoliton.complete_surface_shrinker_compact_constant_scalar k (-f) two_pos hdim
     (RiemannianMetricComplete.of_compact k) hsol hpos).2
 
 end DifferentialGeometry.Geometry.Curvature

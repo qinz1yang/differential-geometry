@@ -14,12 +14,12 @@ set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -194,21 +194,21 @@ theorem exists_cutoff_shrunk [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         rw [hE3 q hq hqS]; linarith only [hleD q hq, hmpos]
       have hr₀ : 0 < (E.chart q hq).r₀ := (E.chart q hq).hr₀
       let g : (Fin n → ℝ) → ℝ := fun y =>
-        ModelField.theta (m / 2 / 2) y / ModelField.theta (E.chart q hq).r₀ y
+        Strip.Foundations.theta (m / 2 / 2) y / Strip.Foundations.theta (E.chart q hq).r₀ y
       let h : (Fin n → ℝ) → ℝ := fun y => g y - 1
       have hgc : ContDiff ℝ ∞ g :=
-        (ModelField.contDiff_theta hr).div (ModelField.contDiff_theta hr₀)
-          fun y => (ModelField.theta_pos hr₀ y).ne'
+        (Strip.Foundations.contDiff_theta hr).div (Strip.Foundations.contDiff_theta hr₀)
+          fun y => (Strip.Foundations.theta_pos hr₀ y).ne'
       have hhc : ContDiff ℝ ∞ h := hgc.sub contDiff_const
       have hgpos' : ∀ y, 0 < g y := fun y =>
-        div_pos (ModelField.theta_pos hr y) (ModelField.theta_pos hr₀ y)
+        div_pos (Strip.Foundations.theta_pos hr y) (Strip.Foundations.theta_pos hr₀ y)
       have hh0 : ∀ y, (E.chart q hq).r₀ / 2 ≤ morseNorm n y → h y = 0 := by
         intro y hy
-        have ht : ModelField.theta (m / 2 / 2) y = ModelField.theta (E.chart q hq).r₀ y := by
-          rw [ModelField.theta_eq hr (by linarith only [hy, hleq]), ModelField.theta_eq hr₀ hy]
+        have ht : Strip.Foundations.theta (m / 2 / 2) y = Strip.Foundations.theta (E.chart q hq).r₀ y := by
+          rw [Strip.Foundations.theta_eq hr (by linarith only [hy, hleq]), Strip.Foundations.theta_eq hr₀ hy]
         change g y - 1 = 0
         simp only [g]
-        rw [ht, div_self (ModelField.theta_pos hr₀ y).ne', sub_self]
+        rw [ht, div_self (Strip.Foundations.theta_pos hr₀ y).ne', sub_self]
       set K : Set (Fin n → ℝ) := {y | morseNorm n y ≤ (E.chart q hq).r₀ / 2} with hKdef
       have hKc : IsCompact K := isCompact_morseNorm_le _
       have hKb : K ⊆ Metric.ball 0 (E.chart q hq).R' :=
@@ -247,16 +247,16 @@ theorem exists_cutoff_shrunk [SigmaCompactSpace M] (hf : MorseStrip I f a b)
             lt_of_le_of_lt (show morseNorm n y ≤ _ from hyK)
               (GradientLikeStrip.half_r₀_lt_rm (D := E) (p := q) (hp := hq))
           have hshr : GradientLikeStrip.shrinkY (D := E) q hq (m / 2 / 2) y =
-              h y • ModelField.modelField (E.chart q hq).k (E.chart q hq).r₀ y := by
-            have := (ModelField.theta_pos hr₀ y).ne'
-            have e : (g y - 1) * ModelField.theta (E.chart q hq).r₀ y =
-                ModelField.theta (m / 2 / 2) y - ModelField.theta (E.chart q hq).r₀ y := by
+              h y • Strip.Foundations.modelField (E.chart q hq).k (E.chart q hq).r₀ y := by
+            have := (Strip.Foundations.theta_pos hr₀ y).ne'
+            have e : (g y - 1) * Strip.Foundations.theta (E.chart q hq).r₀ y =
+                Strip.Foundations.theta (m / 2 / 2) y - Strip.Foundations.theta (E.chart q hq).r₀ y := by
               simp only [g]
               field_simp
-            change ModelField.theta (m / 2 / 2) y • ModelField.modelDesc (E.chart q hq).k y -
-              ModelField.theta (E.chart q hq).r₀ y • ModelField.modelDesc (E.chart q hq).k y =
-              (g y - 1) • (ModelField.theta (E.chart q hq).r₀ y •
-                ModelField.modelDesc (E.chart q hq).k y)
+            change Strip.Foundations.theta (m / 2 / 2) y • Strip.Foundations.modelDesc (E.chart q hq).k y -
+              Strip.Foundations.theta (E.chart q hq).r₀ y • Strip.Foundations.modelDesc (E.chart q hq).k y =
+              (g y - 1) • (Strip.Foundations.theta (E.chart q hq).r₀ y •
+                Strip.Foundations.modelDesc (E.chart q hq).k y)
             rw [smul_smul, e, sub_smul]
           have hVy := GradientLikeStrip.V_chart_eq (D := E) q hq hyrm
           have hpush : (mfderiv 𝓘(ℝ, Fin n → ℝ) I (E.chart q hq).χ y)
@@ -356,7 +356,7 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         (negPart (D.chart r hr).hk y = 0 ∨ posPart (D.chart r hr).hk y = 0) →
         mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart r hr).χ.symm ((D.chart r hr).χ y)
           (D'.V ((D.chart r hr).χ y)) =
-            ModelField.modelField (D.chart r hr).k (D'.chart r hr).r₀ y) ∧
+            Strip.Foundations.modelField (D.chart r hr).k (D'.chart r hr).r₀ y) ∧
       ∀ x, x ∉ D.closedSmallBalls → f x ∈ Icc a b →
         (f x ∉ Ioo a₃ b₃ ∨ ∃ t, (∀ s ∈ uIcc 0 t, f (D.flow s x) ∈ Ioo a₂ b₂) ∧
           ∃ r hr, r ∉ P₁ ∧ f r ∈ Ioo a₂ b₂ ∧ D.flow t x ∈ D.smallBall r hr) →
@@ -555,12 +555,12 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       filter_upwards [h1, h2] with x' h1' h2'
       rw [← hflowconst x' t h1']
       exact hμ0 r hr hP hrI _ h2'
-  have hgf : ∀ x, (∀ᶠ x' in 𝓝 x, μ x' = 0) → (Rearrange.rearranged f μ ρ) =ᶠ[𝓝 x] f :=
+  have hgf : ∀ x, (∀ᶠ x' in 𝓝 x, μ x' = 0) → (Rearrangement.rearranged f μ ρ) =ᶠ[𝓝 x] f :=
     fun x h => by
       filter_upwards [h] with x' hx'
-      rw [Rearrange.rearranged_apply, hx', zero_mul, add_zero]
-  have hevd : ∀ x, (Rearrange.rearranged f μ ρ) =ᶠ[𝓝 x] f →
-      mfderiv I 𝓘(ℝ, ℝ) (Rearrange.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x :=
+      rw [Rearrangement.rearranged_apply, hx', zero_mul, add_zero]
+  have hevd : ∀ x, (Rearrangement.rearranged f μ ρ) =ᶠ[𝓝 x] f →
+      mfderiv I 𝓘(ℝ, ℝ) (Rearrangement.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x :=
     fun _ hev => hev.mfderiv_eq
   have hnot : ∀ r hr (y : Fin n → ℝ), morseNorm n y < (D.chart r hr).R' → ∀ p hp (ρ' : ℝ),
       ρ' ≤ (D.chart p hp).R' → (p = r → ρ' ≤ morseNorm n y) →
@@ -583,8 +583,8 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hD'ball : ∀ p hp, D'.smallBall p hp =
       (D.chart p hp).χ '' {z | morseNorm n z < (Ds.chart p hp).r₀} := fun p hp => by
     rw [GradientLikeStrip.smallBall, (hD'c p hp).1, (hD'c p hp).2.2.1, hDsχ p hp]
-  have hM1u : ∀ x, f x ∈ Icc a b → (Rearrange.rearranged f μ ρ) x = f x →
-      mfderiv I 𝓘(ℝ, ℝ) (Rearrange.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x →
+  have hM1u : ∀ x, f x ∈ Icc a b → (Rearrangement.rearranged f μ ρ) x = f x →
+      mfderiv I 𝓘(ℝ, ℝ) (Rearrangement.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x →
       (∀ p hp, x ∉ (D.chart p hp).χ '' {z | morseNorm n z < (Ds.chart p hp).r₀}) →
       D'.V x = Ds.V x := by
     intro x hx hgx hd hball
@@ -693,7 +693,7 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         rw [closure_Ioi] at this
         exact this h
   have hdnot : ∀ x, f x ∉ Ioo a₃ b₃ →
-      mfderiv I 𝓘(ℝ, ℝ) (Rearrange.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
+      mfderiv I 𝓘(ℝ, ℝ) (Rearrangement.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
     as_aux_lemma =>
       intro x hx
       by_cases hxI : f x ∈ Ioo a₂ b₂
@@ -701,13 +701,13 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
           (hμ.contMDiffAt (hBo.mem_nhds hxI)).mdifferentiableAt (by simp)
         apply ContinuousLinearMap.ext
         intro v
-        have := Rearrange.mfderiv_rearranged_apply hfs hμx hρ v
+        have := Rearrangement.mfderiv_rearranged_apply hfs hμx hρ v
         rw [hρid _ hx, hderiv1 _ hx, sub_self, sub_self, mul_zero, zero_mul, add_zero,
           add_zero, one_mul] at this
         exact this
-      · have hev := Rearrange.rearranged_eventuallyEq_of_notMem (μ := μ) hfc hρid ⟨ha₃, hb₃⟩ hxI
+      · have hev := Rearrangement.rearranged_eventuallyEq_of_notMem (μ := μ) hfc hρid ⟨ha₃, hb₃⟩ hxI
         exact hevd x hev
-  refine ⟨Rearrange.rearranged f μ ρ, D', ρ₀ ^ 2, by positivity, hρ₀ε, hmod, hstrip, hcritIff,
+  refine ⟨Rearrangement.rearranged f μ ρ, D', ρ₀ ^ 2, by positivity, hρ₀ε, hmod, hstrip, hcritIff,
     hidxEq, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro s hs hP hsI
     rw [hval s, hμ1 s hs hP hsI s ((D.chart s hs).p_mem_image_lt (hρrpos s hs))]
@@ -777,10 +777,10 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       rintro p hp ⟨z, hz, hzx⟩
       exact (D.notMem_closedSmallBalls_iff.1 hx) p hp
         ⟨z, (le_of_lt hz).trans (hDsr₀ p hp), hzx⟩
-    have hkey : Rearrange.rearranged f μ ρ x = f x ∧
-        mfderiv I 𝓘(ℝ, ℝ) (Rearrange.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
+    have hkey : Rearrangement.rearranged f μ ρ x = f x ∧
+        mfderiv I 𝓘(ℝ, ℝ) (Rearrangement.rearranged f μ ρ) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
       rcases hor with h | ⟨t, hseg, r, hr, hP, hrI, ht⟩
-      · exact ⟨Rearrange.rearranged_eq_of_notMem hρid h, hdnot x h⟩
+      · exact ⟨Rearrangement.rearranged_eq_of_notMem hρid h, hdnot x h⟩
       · have hev := hgf x (hμzero r hr hP hrI x t hseg
           (image_mono (s := {z | morseNorm n z < (D.chart r hr).r₀})
             (t := {z | morseNorm n z < ρr r hr}) (fun z (hz : morseNorm n z < (D.chart r hr).r₀) =>
@@ -823,8 +823,8 @@ theorem exists_top_index_one [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       have hev : f₁ =ᶠ[𝓝 x] f := by
         filter_upwards [hop.mem_nhds hxI] with y hy
         exact hmod₁.eqOn (fun h => hy (Ioo_subset_Icc_self h))
-      exact ⟨MonotoneShift.isCriticalPointAt_congr_nhds hev,
-        fun _ => MonotoneShift.morseIndex_congr_nhds hev⟩
+      exact ⟨Rearrangement.isCriticalPointAt_congr_nhds hev,
+        fun _ => Rearrangement.morseIndex_congr_nhds hev⟩
   set crit : Finset M := (hf₁.finite_critical.subset fun x hx =>
     ⟨Ioo_subset_Icc_self hx.1, hx.2⟩ :
       {x | f₁ x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x}.Finite).toFinset with hcritdef
@@ -845,7 +845,7 @@ theorem exists_top_index_one [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   obtain ⟨hpMc, hpMi⟩ := (hmem₁ pM).1 hpM
   have hmM : f₁ pm ≤ f₁ pM := hpMmax pm hpm
   have hpmp : f₁ pm ≤ f₁ p := hpmmin p ((hmem₁ p).2 ⟨hpcrit, hpi⟩)
-  obtain ⟨δ, hδ, hgap⟩ := DistinctSelfIndexing.exists_index_gap hf₁ hsi₁
+  obtain ⟨δ, hδ, hgap⟩ := Rearrangement.exists_index_gap hf₁ hsi₁
   have hpmab := ((hcrit pm).1 hpmc).1
   have hpMab := ((hcrit pM).1 hpMc).1
   obtain ⟨δ', hδ'def⟩ : ∃ δ' : ℝ, δ' = min δ (min (f₁ pm - a) (b - f₁ pM)) := ⟨_, rfl⟩
@@ -1075,6 +1075,6 @@ end Moves
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

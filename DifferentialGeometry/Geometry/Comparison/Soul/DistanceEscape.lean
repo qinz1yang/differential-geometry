@@ -10,16 +10,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 private theorem growth_of_upper_support {f : ℝ → ℝ} {a b c : ℝ}
     (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
@@ -34,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -106,11 +103,11 @@ theorem exists_uniform_infDist_outward_margin
   have hb : Continuous b :=
     (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
   have hv : Continuous (fun z => (⟨b z, v z⟩ : TangentBundle I M)) := continuous_subtype_val
-  have hscale := Collapse.continuous_tangent_smul (I := I)
+  have hscale := Soul.continuous_tangent_smul (I := I)
     (f := fun z => Metric.infDist (b z) S) hv ((Metric.continuous_infDist_pt S).comp hb)
   have hend : Continuous (fun z => expMapIntrinsic g hEnorm (b z)
       (Metric.infDist (b z) S • v z)) :=
-    (intrinsicExp_smooth g hEnorm).continuous.comp hscale
+    (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp hscale
   let F : MetricUnitTangent (I := I) g → ℝ := fun z => g.inner (b z) (V (b z)) (v z)
   have hF : Continuous F := continuous_metric_inner g (hV.comp hb) hv
   let T : Set (MetricUnitTangent (I := I) g) :=
@@ -140,7 +137,7 @@ theorem isCompact_infDist_sublevel
     {S : Set M} (hS : IsCompact S) (hSne : S.Nonempty) (R : ℝ) :
     IsCompact {q : M | Metric.infDist q S ≤ R} := by
   obtain ⟨p, hp⟩ := hSne
-  apply (soul_isCompact_closedBall g hEnorm p (R + Metric.diam S)).of_isClosed_subset
+  apply (Exponential.soul_isCompact_closedBall g hEnorm p (R + Metric.diam S)).of_isClosed_subset
     (isClosed_le (Metric.continuous_infDist_pt S) continuous_const)
   intro q hq
   exact (Metric.dist_le_infDist_add_diam hS.isBounded hp).trans (add_le_add hq le_rfl)
@@ -343,4 +340,4 @@ theorem exists_complete_infDist_escape_flow
     tendsto_infDist_atTop_of_outward_integralCurve g hEnorm hS hSne V
       V.contMDiff.continuous hγ hb hout hstart⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -31,9 +31,9 @@ private theorem rawBoundary_pieces {N : CompactCarrier.{u}}
       (T.Component (Fin.cast hc.symm 0)).orientation)
     (hposD : eD.preservesOrientation D.orientation
       (T.Component (Fin.cast hc.symm 1)).orientation)
-    (GC : RawGraphPresentation C) (GD : RawGraphPresentation D) :
-    Nonempty (∀ i, RawGraphPresentation (T.Component i)) := by
-  have hR : ∀ i : Fin T.components.count, Nonempty (RawGraphPresentation (T.Component i)) := by
+    (GC : Geometrization.GraphPresentation.RawGraphPresentation C) (GD : Geometrization.GraphPresentation.RawGraphPresentation D) :
+    Nonempty (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) := by
+  have hR : ∀ i : Fin T.components.count, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) := by
     intro i
     have hi : i.val < 2 := hc ▸ i.isLt
     have hcases : i = Fin.cast hc.symm 0 ∨ i = Fin.cast hc.symm 1 := by
@@ -45,7 +45,7 @@ private theorem rawBoundary_pieces {N : CompactCarrier.{u}}
     · exact ⟨GD.transport eD hposD⟩
   exact ⟨fun i => Classical.choice (hR i)⟩
 
-variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+variable {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hrev : ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
     (boundaryPortLeftCollar C D hC hD E1)
@@ -55,7 +55,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem exists_rawBoundary
     (hbC : C.model.boundary C.Carrier = E1.image)
     (hbD : D.model.boundary D.Carrier = E2.image)
-    (GC : RawGraphPresentation C) (GD : RawGraphPresentation D) :
+    (GC : Geometrization.GraphPresentation.RawGraphPresentation C) (GD : Geometrization.GraphPresentation.RawGraphPresentation D) :
     ∃ N : CompactCarrier.{u}, N.kind = .withBoundary ∧ ConnectedSpace N.Carrier ∧
       ∃ T : TorusPresentation N, ∃ δ : ℝ, ∃ hδ : 0 < δ, ∃ hδ1 : δ ≤ 1,
         ∃ hcut : T.cutCarrier = C.withBoundarySum D hC hD,
@@ -81,9 +81,9 @@ theorem exists_rawBoundary
                     T.external.collar (Fin.cast hn.symm i) p =
                       e ((boundaryPortPairing C D hC hD E1 E2 f hrev).quotientMap
                         (Sum.inr (E2.collar i.succ (p.1, halfSpaceScale hδ p.2))))) ∧
-                  ∃ R : ∀ i, RawGraphPresentation (T.Component i),
+                  ∃ R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i),
                     ∃ ε : ℝ, ∃ hε : 0 < ε, ∃ _hε1 : ε ≤ 1,
-                      ∃ G : RawGraphPresentation N, ∃ hcount : G.externalCount = n,
+                      ∃ G : Geometrization.GraphPresentation.RawGraphPresentation N, ∃ hcount : G.externalCount = n,
                         ∃ edge : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃
                             Fin G.pairing.count,
                           (∀ i p, p ∈ halfCollarSource →

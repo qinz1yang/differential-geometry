@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -28,7 +28,7 @@ def chartLeadingPlaneProjection
     (b : Fin (Module.finrank ℝ E) → ℂ) : E →L[ℝ] ℂ :=
   let A := (chartModelBasis E).equivFunL.symm (fun i => (b i).re)
   let C := (chartModelBasis E).equivFunL.symm (fun i => -(b i).im)
-  let Q := chartGramBilin g p x
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
   (2 * Q A A)⁻¹ •
     (Complex.ofRealCLM.comp (Q A) +
       Complex.I • Complex.ofRealCLM.comp (Q C))
@@ -88,10 +88,10 @@ private theorem chart_fderiv_eq_leadingRealDifferential
   have hX : ContDiffAt ℝ 1 X z :=
     ((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := 1) hsrc).comp z hU).contDiffAt
   have hcoord (i : Fin (Module.finrank ℝ E)) (v : ℂ) :
-      fderiv ℝ (fun q => chartCoordCLM E i (X q)) z v =
-        chartCoordCLM E i (fderiv ℝ X z v) := by
+      fderiv ℝ (fun q => DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (X q)) z v =
+        DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z v) := by
     have h := congrArg (fun L : ℂ →L[ℝ] ℝ => L v)
-      ((chartCoordCLM E i).hasFDerivAt.comp z
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i).hasFDerivAt.comp z
         (hX.differentiableAt (by norm_num)).hasFDerivAt).fderiv
     simpa only [Function.comp_def, ContinuousLinearMap.comp_apply] using h
   apply ContinuousLinearMap.ext
@@ -99,22 +99,22 @@ private theorem chart_fderiv_eq_leadingRealDifferential
   apply (chartModelBasis E).equivFunL.injective
   ext i
   have hgrad : chartComplexGradient p U i z =
-      (⟨chartCoordCLM E i (fderiv ℝ X z 1) / 2,
-        -chartCoordCLM E i (fderiv ℝ X z Complex.I) / 2⟩ : ℂ) := by
-    change (⟨fderiv ℝ (fun q => chartCoordCLM E i (X q)) z 1 / 2,
-      -fderiv ℝ (fun q => chartCoordCLM E i (X q)) z Complex.I / 2⟩ : ℂ) = _
+      (⟨DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z 1) / 2,
+        -DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z Complex.I) / 2⟩ : ℂ) := by
+    change (⟨fderiv ℝ (fun q => DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (X q)) z 1 / 2,
+      -fderiv ℝ (fun q => DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (X q)) z Complex.I / 2⟩ : ℂ) = _
     rw [hcoord, hcoord]
   have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
     apply Complex.ext <;> simp
-  have hd : chartCoordCLM E i (fderiv ℝ X z v) =
-      v.re * chartCoordCLM E i (fderiv ℝ X z 1) +
-        v.im * chartCoordCLM E i (fderiv ℝ X z Complex.I) := by
+  have hd : DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z v) =
+      v.re * DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z 1) +
+        v.im * DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z Complex.I) := by
     conv_lhs => rw [hv]
     simp only [map_add, map_smul, smul_eq_mul]
-  change chartCoordCLM E i (fderiv ℝ X z v) = _
+  change DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (fderiv ℝ X z v) = _
   rw [hd]
   simp [leadingRealDifferential, leadingRealVector, leadingNegImVector, hgrad,
-    smul_eq_mul, chartCoordCLM_apply, chartModelBasis_repr_equivFunL_symm]
+    smul_eq_mul, DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, chartModelBasis_repr_equivFunL_symm]
   ring
 
 theorem chartComplexGradient_leading_isotropic
@@ -128,17 +128,17 @@ theorem chartComplexGradient_leading_isotropic
     (hB : ContinuousAt B a)
     (hfactor : ∀ᶠ z in 𝓝 a,
       (fun i => chartComplexGradient p U i z) = (z - a) ^ m • B z) :
-    (∑ i, ∑ j, (chartGramMatrix g p (U a) i j : ℂ) * B a i * B a j) = 0 := by
+    (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U a) i j : ℂ) * B a i * B a j) = 0 := by
   classical
   let Q : ℂ → ℂ := fun z =>
-    ∑ i, ∑ j, (chartGramMatrix g p (U z) i j : ℂ) * B z i * B z j
+    ∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j : ℂ) * B z i * B z j
   have hUa := (hU.contMDiffAt (hs.mem_nhds ha)).continuousAt
   have hb : U a ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).baseSet := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hsrc
   have hG (i j : Fin (Module.finrank ℝ E)) :
-      ContinuousAt (fun z => (chartGramMatrix g p (U z) i j : ℂ)) a :=
+      ContinuousAt (fun z => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j : ℂ)) a :=
     Complex.continuous_ofReal.continuousAt.comp
-      (((chartGramMatrix_entry_contMDiffOn g p i j).contMDiffAt
+      (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn g p i j).contMDiffAt
         ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).open_baseSet.mem_nhds hb)).continuousAt.comp hUa)
   have hBi (i : Fin (Module.finrank ℝ E)) : ContinuousAt (fun z => B z i) a :=
     (continuous_apply i).continuousAt.comp hB
@@ -160,7 +160,7 @@ theorem chartComplexGradient_leading_isotropic
       simpa only [Pi.smul_apply, smul_eq_mul] using congrFun hf i
     have hmul : ((z - a) ^ m * (z - a) ^ m) * Q z = 0 := by
       calc
-        _ = ∑ i, ∑ j, (chartGramMatrix g p (U z) i j : ℂ) *
+        _ = ∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j : ℂ) *
             chartComplexGradient p U i z * chartComplexGradient p U j z := by
           simp only [Q, Finset.mul_sum, heval]
           apply Finset.sum_congr rfl
@@ -179,14 +179,14 @@ theorem chartComplexGradient_leading_isotropic
 
 private theorem chartGramBilin_symm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p x : M) (v w : E) :
-    chartGramBilin g p x v w = chartGramBilin g p x w v := by
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x v w = DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x w v := by
   classical
-  rw [chartGramBilin_apply, chartGramBilin_apply, Finset.sum_comm]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  have hG : chartGramMatrix g p x j i = chartGramMatrix g p x i j :=
+  have hG : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x j i = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j :=
     g.symm x _ _
   rw [hG]
   ring
@@ -194,7 +194,7 @@ private theorem chartGramBilin_symm
 theorem chartGramBilin_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source) {v : E} (hv : v ≠ 0) :
-    0 < chartGramBilin g p x v v := by
+    0 < DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x v v := by
   classical
   have hb : x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).baseSet := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hsrc
@@ -203,9 +203,9 @@ theorem chartGramBilin_pos
     apply hv
     apply (chartModelBasis E).equivFun.injective
     simpa only [map_zero] using hc
-  have hpos := (chartGramMatrix_posDef g p hb).dotProduct_mulVec_pos hc
+  have hpos := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef g p hb).dotProduct_mulVec_pos hc
   convert hpos using 1
-  rw [chartGramBilin_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
   simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -217,16 +217,16 @@ private theorem leading_directions_metric
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0) :
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0) :
     let A := leadingRealVector b
     let C := leadingNegImVector b
-    let Q := chartGramBilin g p x
+    let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
     0 < Q A A ∧ Q A A = Q C C ∧ Q A C = 0 ∧ Q C A = 0 := by
   classical
   let A := leadingRealVector b
   let C := leadingNegImVector b
-  let Q := chartGramBilin g p x
-  let G := chartGramMatrix g p x
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
+  let G := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x
   have hA (i : Fin (Module.finrank ℝ E)) :
       (chartModelBasis E).equivFun A i = (b i).re := by
     exact congrFun ((chartModelBasis E).equivFunL.apply_symm_apply
@@ -236,13 +236,13 @@ private theorem leading_directions_metric
     exact congrFun ((chartModelBasis E).equivFunL.apply_symm_apply
       (fun j => -(b j).im)) i
   have hAA : Q A A = ∑ i, ∑ j, G i j * (b i).re * (b j).re := by
-    simp only [Q, chartGramBilin_apply, hA, G]
+    simp only [Q, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, hA, G]
   have hCC : Q C C = ∑ i, ∑ j, G i j * (-(b i).im) * (-(b j).im) := by
-    simp only [Q, chartGramBilin_apply, hC, G]
+    simp only [Q, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, hC, G]
   have hAC : Q A C = ∑ i, ∑ j, G i j * (b i).re * (-(b j).im) := by
-    simp only [Q, chartGramBilin_apply, hA, hC, G]
+    simp only [Q, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, hA, hC, G]
   have hCA : Q C A = ∑ i, ∑ j, G i j * (-(b i).im) * (b j).re := by
-    simp only [Q, chartGramBilin_apply, hA, hC, G]
+    simp only [Q, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, hA, hC, G]
   have htermRe (i j : Fin (Module.finrank ℝ E)) :
       ((G i j : ℂ) * b i * b j).re =
         G i j * (b i).re * (b j).re -
@@ -297,12 +297,12 @@ private theorem leading_projection_normalization
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0) :
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0) :
     (chartLeadingPlaneProjection g p x b).comp (leadingRealDifferential b) =
       ContinuousLinearMap.id ℝ ℂ := by
   let A := leadingRealVector b
   let C := leadingNegImVector b
-  let Q := chartGramBilin g p x
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
   let proj := chartLeadingPlaneProjection g p x b
   obtain ⟨hpos, hequal, hAC, hCA⟩ := leading_directions_metric g hsrc hb hnull
   change 0 < Q A A at hpos
@@ -509,11 +509,11 @@ theorem chartLeadingPlaneProjection_exists_graph_germs
     (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
     (hnull : (∑ i, ∑ j,
-      (chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
     (hreg : ∀ z ∈ s, z ≠ a →
       (fderiv ℝ (fun w => chartLeadingPlaneProjection g p (U a) b
         (extChartAt 𝓘(ℝ, E) p (U w))) z).IsInvertible) :
-    let Q := chartGramBilin g p (U a)
+    let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
@@ -532,7 +532,7 @@ theorem chartLeadingPlaneProjection_exists_graph_germs
           ∀ y ∈ e.target,
             X (e.symm y) = X a + lift (y - F a) + h y • N := by
   classical
-  let Q := chartGramBilin g p (U a)
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p (U a)
   let proj := chartLeadingPlaneProjection g p (U a) b
   let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
   let F : ℂ → ℂ := fun z => proj (X z)
@@ -748,7 +748,7 @@ theorem chartComplexGradient_leading_graph_slope
     (hB : DifferentiableAt ℝ B a) (hBne : B a ≠ 0)
     (hfactor : ∀ᶠ z in 𝓝 a,
       (fun i => chartComplexGradient p U i z) = (z - a) ^ m • B z) :
-    let Q := chartGramBilin g p (U a)
+    let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) (B a)
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
@@ -767,7 +767,7 @@ theorem chartComplexGradient_leading_graph_slope
           ∀ y ∈ e.target,
             e.symm y ∈ Metric.ball a ρ → e.symm y ≠ a →
             ‖fderiv ℝ h y‖ ≤ (2 * C₀ * ‖Q N‖) * ‖e.symm y - a‖ := by
-  let Q := chartGramBilin g p (U a)
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p (U a)
   let proj := chartLeadingPlaneProjection g p (U a) (B a)
   let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
   let F : ℂ → ℂ := fun z => proj (X z)
@@ -871,13 +871,13 @@ theorem chartLeadingPlaneProjection_normal_coefficient_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0) :
-    ∑ i, (chartGramBilin g p x N (chartModelBasis E i) : ℂ) * b i = 0 := by
+    ∑ i, (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x N (chartModelBasis E i) : ℂ) * b i = 0 := by
   classical
   let A := leadingRealVector b
   let C := leadingNegImVector b
-  let Q := chartGramBilin g p x
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
   obtain ⟨hpos, _, _, _⟩ := leading_directions_metric g hsrc hb hnull
   change 0 < Q A A at hpos
   have hscale : (2 * Q A A)⁻¹ ≠ 0 :=
@@ -1017,17 +1017,17 @@ theorem chartLeadingPlaneProjection_lift_normal_gram
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
-    (hunit : chartGramBilin g p x N N = 1) :
-    let Q := chartGramBilin g p x
+    (hunit : DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x N N = 1) :
+    let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
     let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     ∃ κ : ℝ, 0 < κ ∧ ∀ (v w : ℂ) (s t : ℝ),
       Q (lift v + s • N) (lift w + t • N) =
         κ * (v.re * w.re + v.im * w.im) + s * t := by
   classical
-  let Q := chartGramBilin g p x
+  let Q := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g p x
   let A := leadingRealVector b
   let C := leadingNegImVector b
   let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm

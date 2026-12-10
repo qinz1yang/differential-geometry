@@ -16,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -60,17 +60,17 @@ omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem towerHeatSolution
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0) (hT0Omega : t0 < omega)
     (hdim : Module.finrank Real E = 3) (k : Nat) :
-    let D' := RealTimeInterval.closedOpen t0 omega hT0Omega
+    let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega
     let S' := S
     TowerHeatBoundOn (D := D')
       (nablaKRm04NormSqIntrinsic (I := I) S')
       (nablaKNormLap (I := I) S') (towerSolutionConst k) k := by
   classical
-  let D' := RealTimeInterval.closedOpen t0 omega hT0Omega
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega
   let S' := S
   change TowerHeatBoundOn (D := D')
     (nablaKRm04NormSqIntrinsic (I := I) S')
@@ -123,7 +123,7 @@ theorem towerHeatSolution
     simpa [S', D', gInvAll, gInvDtAll] using hreg0
   let gInv : Real -> Fin 3 -> Fin 3 -> Real := fun r => gInvAll r x
   have hinv : ∀ r : Real,
-      MetricInverseInBasis (I := I) (S'.metric r) x basis (gInv r) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S'.metric r) x basis (gInv r) := by
     intro r i j
     constructor
     · simpa [gInv, gInvAll, basis, metricCompInFrame,
@@ -132,11 +132,11 @@ theorem towerHeatSolution
     · simpa [gInv, gInvAll, basis, metricCompInFrame,
         IsLocalFrameOn.toBasisAt_coe] using
           (hreg.nondegenerateGram r x hx i j).2
-  have hinvId : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 3)) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
-  have hgInv : gInv (t : Real) = identityInvMetric (Idx := Fin 3) :=
-    MetricInverseInBasis.unique (I := I) g x basis _ _ (by simpa [g] using hinv (t : Real)) hinvId
+  have hinvId : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+  have hgInv : gInv (t : Real) = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.unique (I := I) g x basis _ _ (by simpa [g] using hinv (t : Real)) hinvId
   let ric : Fin 3 -> Fin 3 -> Real := fun i j =>
     S'.ricciAt (t : Real) x (vec2 (I := I) (basis i) (basis j))
   have hInvEvolution :=
@@ -151,14 +151,14 @@ theorem towerHeatSolution
     simpa [gInv, gInvAll, ric, basis, inverseMetricEvolutionRHSInFrame,
       raisedRicciCompInFrame_apply, ricciCompInFrame,
       IsLocalFrameOn.toBasisAt_coe] using hInvEvolution t x hx i j
-  let Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Tdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x :=
-    metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-        (nablaKRm04Field (I := I) S' (t : Real) (k + 2) x) + T x
+    metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) (k + 2) x) + T x
   have hT : ∀ I0 : Fin (4 + k) -> Fin 3,
       HasDerivWithinAt
         (fun r : Real => tensor0SComponent (I := I)
-          (nablaKRm04Field (I := I) S' r k x) (fun i => basis i) I0)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' r k x) (fun i => basis i) I0)
         (tensor0SComponent (I := I) Tdot (fun i => basis i) I0)
         D'.carrier (t : Real) := by
     intro I0
@@ -169,11 +169,11 @@ theorem towerHeatSolution
     simpa [stNormSq, nablaKRm04NormSqIntrinsic] using
       (compNormSqMulti_orthoBasis_eq_normSq0S (I := I)
         (S'.metric (t : Real)) basis (by simpa [g] using horth)
-        (nablaKRm04Field (I := I) S' (t : Real) j x))
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) j x))
   have hresid : ∀ m : Fin (4 + k) -> Fin 3,
       |tensor0SComponent (I := I)
           (Tdot - metricTrace0S2TensorInBasis (I := I) basis (gInv (t : Real))
-            (nablaKRm04Field (I := I) S' (t : Real) (k + 2) x))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) (k + 2) x))
           (fun i => basis i) m| ≤
         resStarCost k * ∑ j ∈ Finset.range (k + 1),
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S' j (t : Real) x) *
@@ -181,22 +181,22 @@ theorem towerHeatSolution
     intro m
     have hcancel :
         Tdot - metricTrace0S2TensorInBasis (I := I) basis (gInv (t : Real))
-            (nablaKRm04Field (I := I) S' (t : Real) (k + 2) x) = T x := by
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) (k + 2) x) = T x := by
       rw [hgInv]
       dsimp only [Tdot]
       abel
     rw [hcancel]
     simpa [S', D', basis, IsLocalFrameOn.toBasisAt_coe, hst] using
       hres x hx m
-  have hlevel : compNormSqMulti (fun I0 : Fin (4 + k) -> Fin 3 =>
-      tensor0SComponent (I := I) (nablaKRm04Field (I := I) S' (t : Real) k x)
+  have hlevel : DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti (fun I0 : Fin (4 + k) -> Fin 3 =>
+      tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) k x)
         (fun i => basis i) I0) ≤
       nablaKRm04NormSqIntrinsic (I := I) S' k (t : Real) x := by
     exact le_of_eq (by
       simpa [tensor0SComponent_apply, nablaKRm04NormSqIntrinsic] using
         (compNormSqMulti_orthoBasis_eq_normSq0S (I := I)
           (S'.metric (t : Real)) basis (by simpa [g] using horth)
-          (nablaKRm04Field (I := I) S' (t : Real) k x)))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S' (t : Real) k x)))
   have hRic : ∀ p q : Fin 3, |ric p q| ≤
       (Fintype.card (Fin 3) : Real) *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S' 0 (t : Real) x) := by
@@ -210,7 +210,7 @@ theorem towerHeatSolution
     exact metricRicciComp_le (I := I) (g := S'.metric (t : Real))
       basis (by simpa [g] using horth) p q
   have hheat := nablaKNormHeatAt (I := I) S' k t x basis gInv ric Tdot
-    (fun r => by simpa [MetricInverseInBasis, MetricInverseInBasis] using hinv r)
+    (fun r => by simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis] using hinv r)
     hT hgInvDt
   have hreact0 := nablaKReactionAt_le (I := I) S' (t : Real) x basis
     (gInv (t : Real)) ric Tdot

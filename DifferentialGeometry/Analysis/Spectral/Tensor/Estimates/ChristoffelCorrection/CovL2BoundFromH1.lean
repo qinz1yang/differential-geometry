@@ -8,21 +8,21 @@ public import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise_nonneg)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_nonneg)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -46,28 +46,28 @@ private lemma
       K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     (hw_support : tsupport w ⊆ K_M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s) (b : M),
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (b : M),
         w b ^ 2 *
             (∑ i : Fin (Module.finrank ℝ E),
-              ‖chartRSTwistInv (I := I) (M := M) α b r s
+              ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                   (TensorRSSpace.toModel
-                    (tensorCovDerivAt (I := I) (M := M) g r s S b
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2) ≤
-          C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
+                    (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2) ≤
+          C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
   classical
   obtain ⟨C, hC_nn, h_sum⟩ :=
-    exists_sum_chartRSTwistInv_cov_sq_norm_le_const_mul_tensorCovDerivPointwiseInner_on_compact
+    TrivProj.exists_sum_chartRSTwistInv_cov_sq_norm_le_const_mul_tensorCovDerivPointwiseInner_on_compact
       (I := I) (M := M) g r s α hK_M_compact hK_M_sub_baseSet
   refine ⟨C, hC_nn, ?_⟩
   intro S b
   set SqSum : ℝ :=
     ∑ i : Fin (Module.finrank ℝ E),
-      ‖chartRSTwistInv (I := I) (M := M) α b r s
+      ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 with hSqSum_def
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 with hSqSum_def
   set Q : ℝ :=
-    tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b with hQ_def
+    Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b with hQ_def
   have hSqSum_nn : 0 ≤ SqSum := by
     rw [hSqSum_def]
     refine Finset.sum_nonneg ?_
@@ -75,7 +75,7 @@ private lemma
     exact sq_nonneg _
   have hQ_nn : 0 ≤ Q := by
     rw [hQ_def]
-    exact tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s S b
+    exact Variational.tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s S b
   by_cases hb : b ∈ K_M
   · have hw_b_nn : 0 ≤ w b := hw_nn b
     have hw_b_le_one : w b ≤ 1 := hw_le_one b
@@ -136,16 +136,16 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma integral_tensorCovDerivPointwiseInner_le_h1NormSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) :
-    ∫ b, tensorCovDerivPointwiseInner (I := I) (M := M) g r s
+    (S : Variational.SmoothCcTensorH1 g r s) :
+    ∫ b, Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s
         S.toCcTensor S.toCcTensor b
       ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
       ‖S‖ ^ 2 := by
   classical
   have h_norm_sq :
       ‖S‖ ^ 2 =
-        tensorH1Inner (I := I) (M := M) g r s S.toCcTensor S.toCcTensor :=
-    SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M) S
+        Variational.tensorH1Inner (I := I) (M := M) g r s S.toCcTensor S.toCcTensor :=
+    Variational.SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M) S
   have h_l2_nn :
       0 ≤ tensorL2Inner (I := I) (M := M) g r s
             S.toCcTensor.toFun S.toCcTensor.toFun := by
@@ -153,7 +153,7 @@ private lemma integral_tensorCovDerivPointwiseInner_le_h1NormSq
     refine integral_nonneg ?_
     intro b
     exact tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
-  rw [h_norm_sq, tensorH1Inner_def]
+  rw [h_norm_sq, Variational.tensorH1Inner_def]
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -169,17 +169,17 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
       K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     (hw_support : tsupport w ⊆ K_M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s),
+      ∀ (S : Variational.SmoothCcTensorH1 g r s),
         (eLpNorm
             (fun b : M =>
               w b *
                 Real.sqrt
                   (∑ i : Fin (Module.finrank ℝ E),
-                    ‖chartRSTwistInv (I := I) (M := M) α b r s
+                    ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                         (TensorRSSpace.toModel
-                          (tensorCovDerivAt (I := I) (M := M) g r s
+                          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
                             S.toCcTensor b
-                            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
+                            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
             2 (riemannianVolumeMeasure (I := I) (M := M) g)) ^ 2 ≤
           ENNReal.ofReal (C * ‖S‖ ^ 2) := by
   classical
@@ -192,10 +192,10 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
   set ρ : M → ℝ := w with hρ_def
   set SqSum : M → ℝ := fun b : M =>
     ∑ i : Fin (Module.finrank ℝ E),
-      ‖chartRSTwistInv (I := I) (M := M) α b r s
+      ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 with hSqSum_def
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 with hSqSum_def
   set f : M → ℝ := fun b : M => ρ b * Real.sqrt (SqSum b) with hf_def
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
   have hSqSum_nn : ∀ b : M, 0 ≤ SqSum b := by
@@ -205,7 +205,7 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
     intro i _
     exact sq_nonneg _
   have h_pt_sq : ∀ b : M, (f b) ^ 2 ≤
-      C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s
+      C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s
         S.toCcTensor S.toCcTensor b := by
     intro b
     have h_eq : (f b) ^ 2 = ρ b ^ 2 * SqSum b := by
@@ -216,16 +216,16 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
   have hSqSum_cont : ContinuousOn SqSum K_M := by
     rw [hSqSum_def]
     refine continuousOn_finsetSum _ (fun i _ => ?_)
-    have htriv := (tensorCovDeriv_chartBasis_trivImage_contMDiffOn
+    have htriv := (Variational.tensorCovDeriv_chartBasis_trivImage_contMDiffOn
       (I := I) (M := M) g r s S.toCcTensor α i).continuousOn
     have hcov : ContinuousOn
-        (fun b : M => chartRSTwistInv (I := I) (M := M) α b r s
+        (fun b : M => ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
         (trivializationAt E (TangentSpace I) α).baseSet := by
       refine htriv.congr (fun b hb => ?_)
-      rw [← triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+      rw [← TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
         (I := I) (M := M) r s α hb]
       have hbRS : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).baseSet := by
@@ -253,15 +253,15 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
     rw [← hf_indicator]
     exact (aestronglyMeasurable_indicator_iff hK_meas).2 hf_restrict
   have h_grad_int :
-      Integrable (tensorCovDerivPointwiseInner
+      Integrable (Variational.tensorCovDerivPointwiseInner
         (I := I) (M := M) g r s S.toCcTensor S.toCcTensor) μ :=
-    tensorCovDerivPointwiseInner_integrable
+    Variational.tensorCovDerivPointwiseInner_integrable
       (I := I) (M := M) g r s S.toCcTensor S.toCcTensor
-  have h_grad_nn : ∀ b : M, 0 ≤ tensorCovDerivPointwiseInner
+  have h_grad_nn : ∀ b : M, 0 ≤ Variational.tensorCovDerivPointwiseInner
       (I := I) (M := M) g r s S.toCcTensor S.toCcTensor b := fun b =>
-    tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s _ b
+    Variational.tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s _ b
   have h_int_le :
-      ∫ b, tensorCovDerivPointwiseInner
+      ∫ b, Variational.tensorCovDerivPointwiseInner
         (I := I) (M := M) g r s S.toCcTensor S.toCcTensor b ∂μ ≤
       ‖S‖ ^ 2 :=
     integral_tensorCovDerivPointwiseInner_le_h1NormSq
@@ -281,17 +281,17 @@ theorem exists_eLpNorm_chartWeight_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_c
       K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     (hw_support : tsupport w ⊆ K_M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s),
+      ∀ (S : Variational.SmoothCcTensorH1 g r s),
         eLpNorm
             (fun b : M =>
               w b *
                 Real.sqrt
                   (∑ i : Fin (Module.finrank ℝ E),
-                    ‖chartRSTwistInv (I := I) (M := M) α b r s
+                    ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                         (TensorRSSpace.toModel
-                          (tensorCovDerivAt (I := I) (M := M) g r s
+                          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
                             S.toCcTensor b
-                            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
+                            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
             2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
@@ -321,17 +321,17 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_eLpNorm_chartPartitionOfUnity_mul_sqrt_sum_chartRSTwistInv_covariantNorm_sq_le_const_mul_h1SobolevNorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s),
+      ∀ (S : Variational.SmoothCcTensorH1 g r s),
         eLpNorm
             (fun b : M =>
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
                 Real.sqrt
                   (∑ i : Fin (Module.finrank ℝ E),
-                    ‖chartRSTwistInv (I := I) (M := M) α b r s
+                    ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                         (TensorRSSpace.toModel
-                          (tensorCovDerivAt (I := I) (M := M) g r s
+                          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
                             S.toCcTensor b
-                            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
+                            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2))
             2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) :=
   exists_eLpNorm_chartWeight_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_const_mul_h1Norm
@@ -343,13 +343,13 @@ theorem exists_eLpNorm_chartPartitionOfUnity_mul_sqrt_sum_chartRSTwistInv_covari
     ((isClosed_tsupport _).isCompact)
     (by
       intro x hx
-      rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
-      exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α hx)
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
+      exact (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α hx)
     (subset_rfl)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
 end

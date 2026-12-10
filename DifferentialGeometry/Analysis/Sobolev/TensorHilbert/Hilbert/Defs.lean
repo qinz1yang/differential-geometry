@@ -10,25 +10,23 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.Weig
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicSobolev
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -181,7 +179,7 @@ noncomputable def hkOneTerm
 noncomputable def sobolevHkInner
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) : ℝ :=
-  ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
     ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range (2 * k + 1),
@@ -256,7 +254,7 @@ private lemma hkIntegrand_continuousOn
       have h_raw_smoothOn : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
           (tensorChartComponentRaw (I := I) (M := M) g r s U α IJ.1 IJ.2)
           ((chartAt H α).source) :=
-        tensorChartComponentRaw_contMDiffOn_chart_source
+        DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
           (I := I) (M := M) g r s U α IJ.1 IJ.2
       have h_raw_pull_contDiffOn :
           ContDiffOn ℝ ∞
@@ -328,20 +326,20 @@ private lemma hkIntegrand_zero_off_compact
     (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     hkIntegrand (I := I) (M := M) T S α IJ j basisIdx y = 0 := by
   classical
   have hpush_zero :
       chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
         α (fun _ : M => (1 : ℝ)) y = 0 :=
-    chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
+    Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
       α (fun _ => 1) hy_target hy_off
   have hpush_unfold :
       chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
           α (fun _ : M => (1 : ℝ)) y =
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
     simp [chartPushed]
   have hPOU_y : (chartAtlasPOU I M α : M → ℝ)
@@ -354,14 +352,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma hkIntegrand_zero_of_notMem_finset
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) {α : M}
-    (hα : α ∉ chartAtlasPOUFinset (I := I) (M := M))
+    (hα : α ∉ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)))
     (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E))
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     hkIntegrand (I := I) (M := M) T S α IJ j basisIdx y = 0 := by
   have hPOU_zero : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 :=
-    fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
+    fun x => Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
   unfold hkIntegrand
   rw [hPOU_zero, zero_mul]
 
@@ -369,7 +367,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma hkOneTerm_zero_of_notMem_finset
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) {α : M}
-    (hα : α ∉ chartAtlasPOUFinset (I := I) (M := M))
+    (hα : α ∉ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)))
     (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E)) :
@@ -397,11 +395,11 @@ private lemma hkIntegrand_integrableOn
         Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
   classical
   set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartImagePOUTsupport (I := I) (M := M) α with hK_def
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
   have hT_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
@@ -760,7 +758,7 @@ private lemma hkInner_self_eq_normSq_toReal
                 ∂(volume :
                   Measure (EuclideanSpace ℝ
                     (Fin (Module.finrank ℝ E))))) =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           ∑ j ∈ Finset.range (2 * k + 1),
@@ -783,7 +781,7 @@ private lemma hkInner_self_eq_normSq_toReal
     refine tsum_eq_sum ?_
     intro α hα
     have hPOU_zero : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 :=
-      fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
+      fun x => Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
     refine Finset.sum_eq_zero ?_
     intro IJ _
     refine Finset.sum_eq_zero ?_
@@ -811,7 +809,7 @@ private lemma hkInner_self_eq_normSq_toReal
   rw [htsum_eq]
   unfold sobolevHkInner
   have h_each_lt_top :
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ∀ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E)),
       IJ ∈ (Finset.univ :
@@ -951,20 +949,20 @@ abbrev TensorPouSobolevHilbert
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) : Type _ :=
   UniformSpace.Completion (SmoothCcTensorHs g r s k)
 
-namespace SmoothCcTensor
+
 
 noncomputable def toHs {g : SmoothRiemannianMetric I M} {r s : ℕ} (k : ℕ)
     (T : SmoothCcTensor g r s) :
     TensorPouSobolevHilbert (I := I) (M := M) g r s k :=
   ((⟨T⟩ : SmoothCcTensorHs g r s k) : TensorPouSobolevHilbert g r s k)
 
-end SmoothCcTensor
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPouSobolevHilbert_norm_eq
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ)
     (T : SmoothCcTensor g r s) :
-    ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) k T‖ =
+    ‖Hilbert.toHs (g := g) (r := r) (s := s) k T‖ =
       (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal := by
   classical
   change ‖((⟨T⟩ : SmoothCcTensorHs g r s k) :
@@ -985,9 +983,9 @@ theorem tensorPouSobolevHilbert_norm_eq
   rw [ENNReal.toReal_pow]
   exact Real.sqrt_sq (ENNReal.toReal_nonneg)
 
-end IntrinsicSobolev
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 end

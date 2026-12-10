@@ -9,8 +9,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
@@ -18,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedKappa_of_window_margin {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ Astar κ : ℝ} (hA₀ : 0 < A₀) (hA₀le : A₀ ≤ Astar)
     (hW : LocalKappaWindowAt F (fun _ => 0) Astar κ) (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -28,7 +26,7 @@ theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A₀⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -75,7 +73,7 @@ theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage v) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+          DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
             ((F.tower.history (ind n)).toHistory.activeStage v) v)
             (tr.point ((F.tower.history (ind n)).toHistory.activeStage v) le_rfl
               ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) r'' :=
@@ -87,7 +85,7 @@ theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
       (l := atTop) (t := fun n => (t n : ℝ)) (s := fun n => (s n : ℝ))
       (r := r) (Q := R) hR).mp hmargin) hdist
 
-theorem distance_bound_of_sublinear_error {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem distance_bound_of_sublinear_error {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -157,10 +155,10 @@ theorem distance_bound_of_sublinear_error {P : OrientedThreeStage.{u}} {g : P.Me
     linarith
   linarith
 
-attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
-  CheegerGromovCompactness.PointedRiemannianManifold.charted
-  CheegerGromovCompactness.PointedRiemannianManifold.smooth
-  CheegerGromovCompactness.PointedRiemannianManifold.t2
-  CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -12,8 +12,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,31 +21,31 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [SigmaCompactSpace M] in
 private theorem actual_curvature_tower_bound [I.Boundaryless] [CompactSpace M]
-    (F : SolutionFamily (I := I) (M := M))
+    (F : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hF : DifferentialGeometry.RicciFlow.IsSolutionOn F D)
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) (k : ℕ) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc a b, ∀ p : M,
-      normSq0S (F.metric t) p (4 + k) (nablaKRm04Field F t k p) ≤ L := by
+      normSq0S (F.metric t) p (4 + k) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F t k p) ≤ L := by
   obtain ⟨alpha, omega, halpha, homega, hlarge⟩ :=
     DifferentialGeometry.Topology.exists_Icc_superset_subset_of_isOpen
       hab D.regular_isOpen hreg
   have hao : alpha < omega := halpha.trans (hab.trans homega)
   let F' := F
-  have hF' : DifferentialGeometry.RicciFlow.IsSolutionOn F' (RealTimeInterval.closedOpen alpha omega hao) :=
+  have hF' : DifferentialGeometry.RicciFlow.IsSolutionOn F' (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hao) :=
     isSolutionOn_timeRestrict hF
       (fun t ht => D.regular_subset (hlarge ⟨ht.1, ht.2.le⟩))
       (fun t ht => hlarge ⟨ht.1.le, ht.2.le⟩)
   have hcont : ContinuousOn (fun p : ℝ × M =>
-      normSq0S (F.metric p.1) p.2 (4 + k) (nablaKRm04Field F p.1 k p.2))
+      normSq0S (F.metric p.1) p.2 (4 + k) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F p.1 k p.2))
       (Icc a b ×ˢ (univ : Set M)) := by
     have hh := (towerNorm_joint hF' k).continuousOn.mono
       (show Icc a b ×ˢ (univ : Set M) ⊆ Ioo alpha omega ×ˢ univ from
         fun p hp => ⟨⟨halpha.trans_le hp.1.1, hp.1.2.trans_lt homega⟩, hp.2⟩)
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov, F']
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov, F']
       using hh
   have hcompact := (isCompact_Icc : IsCompact (Icc a b)).prod
     (isCompact_univ : IsCompact (univ : Set M))
@@ -58,13 +58,13 @@ private theorem actual_curvature_tower_bound [I.Boundaryless] [CompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem rfs_csf_background [I.Boundaryless] [CompactSpace M]
-    (F : SolutionFamily (I := I) (M := M))
+    (F : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hF : DifferentialGeometry.RicciFlow.IsSolutionOn F D)
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) :
     ∃ B : RicciBackground (I := I) (M := M) D a b,
       B.family = F ∧
       ∀ m : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ p : M,
-        normSq0S (F.metric t) p (4 + m) (nablaKRm04Field F t m p) ≤ K ^ 2 := by
+        normSq0S (F.metric t) p (4 + m) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F t m p) ≤ K ^ 2 := by
   obtain ⟨L0, hL0, h0⟩ := actual_curvature_tower_bound F hF hab hreg 0
   obtain ⟨L1, hL1, h1⟩ := actual_curvature_tower_bound F hF hab hreg 1
   let n : ℝ := Module.finrank ℝ E
@@ -74,18 +74,18 @@ theorem rfs_csf_background [I.Boundaryless] [CompactSpace M]
   have hr0 : ∀ t ∈ Icc a b, ∀ p : M,
       normSq0S (F.metric t) p 2 (F.ricciAt t p) ≤ n ^ 4 * L0 := by
     intro t ht p
-    have hh := ricTower_normSq_le F t 0 p
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le F t 0 p
     change normSq0S (F.metric t) p 2 (F.ricciAt t p) ≤
-      n ^ 4 * normSq0S (F.metric t) p 4 (nablaKRm04Field F t 0 p) at hh
+      n ^ 4 * normSq0S (F.metric t) p 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F t 0 p) at hh
     exact hh.trans (mul_le_mul_of_nonneg_left (h0 t ht p) (pow_nonneg hn _))
   have hr1 : ∀ t ∈ Icc a b, ∀ p : M,
       normSq0S (F.metric t) p 3
-        (totalNabla0SFun 2 (F.connection t) (F.ricci t) p) ≤ n ^ 5 * L1 := by
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 2 (F.connection t) (F.ricci t) p) ≤ n ^ 5 * L1 := by
     intro t ht p
-    have hh := ricTower_normSq_le F t 1 p
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le F t 1 p
     change normSq0S (F.metric t) p 3
-      (totalNabla0SFun 2 (F.connection t) (F.ricci t) p) ≤
-        n ^ 5 * normSq0S (F.metric t) p 5 (nablaKRm04Field F t 1 p) at hh
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 2 (F.connection t) (F.ricci t) p) ≤
+        n ^ 5 * normSq0S (F.metric t) p 5 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F t 1 p) at hh
     exact hh.trans (mul_le_mul_of_nonneg_left (h1 t ht p) (pow_nonneg hn _))
   refine ⟨{
     family := F
@@ -118,7 +118,7 @@ theorem rfs_csf_background [I.Boundaryless] [CompactSpace M]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor_abs_eval_le_of_unit_slots (g : SmoothRiemannianMetric I M)
-    (p : M) (r : ℕ) (T : Tensor0SSpace r I p) (K : ℝ) (hK : 0 ≤ K)
+    (p : M) (r : ℕ) (T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I p) (K : ℝ) (hK : 0 ≤ K)
     (hbound : normSq0S g p r T ≤ K ^ 2)
     (v : Fin r → TangentSpace I p) (hv : ∀ i, g.inner p (v i) (v i) ≤ 1) :
     |T v| ≤ K := by
@@ -129,7 +129,7 @@ private theorem tensor_abs_eval_le_of_unit_slots (g : SmoothRiemannianMetric I M
       exact Real.sqrt_nonneg _
     · intro i _
       exact Real.sqrt_le_iff.mpr ⟨by norm_num, by simpa using hv i⟩
-  exact (abs_apply_le_sqrt_normSq_mul_prod g p r T v).trans
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod g p r T v).trans
     ((mul_le_mul_of_nonneg_left hprod (Real.sqrt_nonneg _)).trans (by simpa using hsqrt))
 
 omit [SigmaCompactSpace M] in
@@ -138,11 +138,11 @@ theorem RicciBackground.exists_curvature_derivative_bounds
     (B : RicciBackground (I := I) (M := M) D a b) :
     ∃ C : ℝ, B.C ≤ C ∧
       (∀ t ∈ Icc a b, ∀ p : M, normSq0S (B.family.metric t) p 5
-        (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) p) ≤ C ^ 2) ∧
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) p) ≤ C ^ 2) ∧
       (∀ t ∈ Icc a b, ∀ p : M, normSq0S (B.family.metric t) p 4
-        (totalNabla0SFun 3 (B.family.connection t)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
           (covStep (B.family.metric t) 2 (B.family.ricci t)) p) ≤ C ^ 2) := by
-  let F : SolutionFamily (I := I) (M := M) := B.family
+  let F : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := B.family
   obtain ⟨_, _, hbound⟩ := rfs_csf_background F B.equation B.lt B.regular
   obtain ⟨K1, hK1, h1⟩ := hbound 1
   obtain ⟨K2, _, h2⟩ := hbound 2
@@ -159,14 +159,14 @@ theorem RicciBackground.exists_curvature_derivative_bounds
   · intro t ht p
     have hh := h1 t ht p
     change normSq0S (B.family.metric t) p 5
-      (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) p) ≤ K1 ^ 2 at hh
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) p) ≤ K1 ^ 2 at hh
     exact hh.trans (pow_le_pow_left₀ hK1 hK1C 2)
   · intro t ht p
-    have hh := ricTower_normSq_le F t 2 p
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le F t 2 p
     change normSq0S (B.family.metric t) p 4
-        (totalNabla0SFun 3 (B.family.connection t)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
           (covStep (B.family.metric t) 2 (B.family.ricci t)) p) ≤
-      (Module.finrank ℝ E : ℝ) ^ 6 * normSq0S (B.family.metric t) p 6 (nablaKRm04Field F t 2 p) at hh
+      (Module.finrank ℝ E : ℝ) ^ 6 * normSq0S (B.family.metric t) p 6 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field F t 2 p) at hh
     have hNbound := (mul_le_mul_of_nonneg_left (h2 t ht p)
       (by positivity : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 6))
     exact (hh.trans hNbound).trans (hNC.trans (by nlinarith only [hC]))

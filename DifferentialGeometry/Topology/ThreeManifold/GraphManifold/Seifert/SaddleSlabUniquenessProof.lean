@@ -129,11 +129,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe w uN uN'
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem exists_radius {R R' δ : ℝ} (hR : 0 < R) (hR' : 0 < R') (hδ : 0 < δ) :
     ∃ r : ℝ, 0 < r ∧ 16 * r < R ∧ 16 * r < R' ∧ 2 * r ^ 2 < δ := by
@@ -308,4 +308,4 @@ theorem exists_planarBase_of_saddleSlab_upper'
   exists_planarBase_of_saddleSlab_upper.{w} oneSaddleSlabUniqueness.{uN, 0} I hdim hf hab hreg hp
     hnd hidx huniq hcpt hconn hup
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

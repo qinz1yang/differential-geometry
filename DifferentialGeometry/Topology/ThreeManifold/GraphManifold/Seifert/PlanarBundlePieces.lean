@@ -131,7 +131,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section PieceAtlas
 
@@ -142,11 +142,11 @@ theorem PlanarBase.collar_mem_source {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k
 
 theorem PlanarBase.isInteriorPoint_collar {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k) (t : Circle)
     {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
-    (SurfaceModel.model Q.surface.kind).IsInteriorPoint (Q.collar l (t, halfSpacePoint s hs.le)) := by
+    (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).IsInteriorPoint (Q.collar l (t, halfSpacePoint s hs.le)) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro hb
   have hb' : Q.collar l (t, halfSpacePoint s hs.le) ∈
-      (SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hb
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hb
   rw [Q.boundary_exhausted] at hb'
   obtain ⟨j, t', hj⟩ := mem_iUnion.mp hb'
   have hsrc := Q.collar_mem_source l t hs.le hs1
@@ -164,17 +164,17 @@ theorem PlanarBase.isInteriorPoint_collar {k : ℕ} (Q : PlanarBase.{u} k) (l : 
       exact (Q.collar l).map_source hsrc
     exact Set.disjoint_left.mp hd ((Q.collar j).map_source hsrc') h1
 
-variable {B : CompactSurface.{u}} {k : ℕ} (Q : PlanarBase.{u} k)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {k : ℕ} (Q : PlanarBase.{u} k)
   {ι : Q.surface.Carrier → B.Carrier}
-  (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-    (SurfaceModel.model B.kind) ∞ ι)
-  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ ι)
+  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞)
   (hc : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Fin k → Bool)
   (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
   (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
     ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
-  (hint : ∀ q, (SurfaceModel.model B.kind).IsInteriorPoint (ι q))
+  (hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (ι q))
 
 include hcol in
 theorem piece_zero_eq (l : Fin k) (t : Circle) :
@@ -190,16 +190,16 @@ theorem isClosed_range_piece : IsClosed (range ι) :=
 
 include hι hint in
 theorem interior_range_piece_of_isInteriorPoint {q : Q.surface.Carrier}
-    (hq : (SurfaceModel.model Q.surface.kind).IsInteriorPoint q) : ι q ∈ interior (range ι) :=
+    (hq : (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).IsInteriorPoint q) : ι q ∈ interior (range ι) :=
   mem_interior_range_of_isInteriorPoint hι hq (hint q)
 
 include hι hc hcol hint in
 theorem closure_interior_range_piece : closure (interior (range ι)) = range ι := by
   refine subset_antisymm (closure_minimal interior_subset (isClosed_range_piece Q hι)) ?_
   rintro _ ⟨q, rfl⟩
-  rcases (SurfaceModel.model Q.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
+  rcases (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
   · exact subset_closure (interior_range_piece_of_isInteriorPoint Q hι hint hq)
-  have hq' : q ∈ (SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hq
+  have hq' : q ∈ (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hq
   rw [Q.boundary_exhausted] at hq'
   obtain ⟨l, t, rfl⟩ := mem_iUnion.mp hq'
   let g : ℝ → B.Carrier := fun s => c l (σ l t, if b l then s else -s)
@@ -236,9 +236,9 @@ theorem frontier_range_piece_subset :
   intro x hx
   have hxK : x ∈ range ι := (isClosed_range_piece Q hι).frontier_subset hx
   obtain ⟨q, rfl⟩ := hxK
-  rcases (SurfaceModel.model Q.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
+  rcases (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
   · exact absurd (interior_range_piece_of_isInteriorPoint Q hι hint hq) hx.2
-  have hq' : q ∈ (SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hq
+  have hq' : q ∈ (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hq
   rw [Q.boundary_exhausted] at hq'
   obtain ⟨l, t, rfl⟩ := mem_iUnion.mp hq'
   exact mem_iUnion.mpr ⟨l, σ l t, (piece_zero_eq Q c b σ hcol l t).symm⟩
@@ -261,7 +261,7 @@ theorem disjoint_zero_piece : Pairwise (fun i j => Disjoint
 
 include hι hc hcol hint in
 theorem nonempty_pieceAtlas :
-    Nonempty (SmoothBoundaryAtlas (SurfaceModel.model B.kind) 2 (range ι)) :=
+    Nonempty (SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 2 (range ι)) :=
   DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_smoothBoundaryAtlas_of_collars c (fun l q => by rw [hc]; norm_num)
     (disjoint_zero_piece Q hι c b σ hcol) (closure_interior_range_piece Q hι c hc b σ hcol hint)
     (frontier_range_piece_subset Q hι c b σ hcol hint)
@@ -273,11 +273,11 @@ end PieceAtlas
 
 section PieceDiffeo
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {k : ℕ} (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
-  (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-    (SurfaceModel.model F.base.kind) ∞ ι)
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
 
 include hι in
 theorem connectedSpace_range_piece : ConnectedSpace (range ι) :=
@@ -285,9 +285,9 @@ theorem connectedSpace_range_piece : ConnectedSpace (range ι) :=
 
 def pieceDiffeo :
     letI := connectedSpace_range_piece F Q hι
-    Q.surface.Carrier ≃ₘ⟮SurfaceModel.model Q.surface.kind,
-      SurfaceModel.model (CircleFibration.restrictBase F A hK).kind⟯
-      (CircleFibration.restrictBase F A hK).Carrier :=
+    Q.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind⟯
+      (Seifert.restrictBase F A hK).Carrier :=
   letI := connectedSpace_range_piece F Q hι
   { toEquiv := hι.isEmbedding.toHomeomorph.toEquiv
     contMDiff_toFun := by
@@ -296,7 +296,7 @@ def pieceDiffeo :
         hι.contMDiff
     contMDiff_invFun := by
       let _ := A.toChartedSpace
-      have h : ContMDiff (𝓡∂ 2) (SurfaceModel.model Q.surface.kind) ∞
+      have h : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞
           (fun y : range ι => hι.isEmbedding.toHomeomorph.symm y) := by
         apply (ContMDiff.iff_comp_isImmersion hι.isImmersion).mpr
         refine ⟨hι.isEmbedding.toHomeomorph.symm.continuous, ?_⟩
@@ -312,27 +312,27 @@ end PieceDiffeo
 
 section PieceProduct
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ)) (Q : PlanarBase.{u} k)
   {ι : Q.surface.Carrier → F.base.Carrier}
-  (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-    (SurfaceModel.model F.base.kind) ∞ ι)
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
 
 include hk hι in
 theorem exists_restrictProduct :
     letI := connectedSpace_range_piece F Q hι
-    ∃ Ψ : (⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier) ≃ₘ⟮
-        (CircleFibration.restrictTotal F A hK).model,
-        (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle,
+    ∃ Ψ : (⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier) ≃ₘ⟮
+        (Seifert.restrictTotal F A hK).model,
+        (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle,
       ∀ y, ι (Ψ y).1 = F.projection y.val.val := by
   let _ := connectedSpace_range_piece F Q hι
-  obtain ⟨Ψ, hΨ⟩ := circleBundlesOverPlanarBases_planar (CircleFibration.restrictTotal F A hK) ⊤
-    (CircleFibration.restrict F A hK) k hk Q (pieceDiffeo F Q hι A hK).symm
+  obtain ⟨Ψ, hΨ⟩ := circleBundlesOverPlanarBases_planar (Seifert.restrictTotal F A hK) ⊤
+    (Seifert.restrict F A hK) k hk Q (pieceDiffeo F Q hι A hK).symm
   refine ⟨Ψ, fun y => ?_⟩
   rw [hΨ y, ← pieceDiffeo_apply_val F Q hι A hK]
-  let z : (CircleFibration.restrictBase F A hK).Carrier :=
-    (CircleFibration.restrict F A hK).projection y
+  let z : (Seifert.restrictBase F A hK).Carrier :=
+    (Seifert.restrict F A hK).projection y
   have h2 : (pieceDiffeo F Q hι A hK) ((pieceDiffeo F Q hι A hK).symm z) = z :=
     Diffeomorph.apply_symm_apply _ z
   exact congrArg (Subtype.val (p := fun x => x ∈ range ι)) h2
@@ -341,12 +341,12 @@ end PieceProduct
 
 section PieceMap
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {k : ℕ} (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
-  (Ψ : (⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier)
-    ≃ₘ⟮(CircleFibration.restrictTotal F A hK).model,
-      (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (Ψ : (⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier)
+    ≃ₘ⟮(Seifert.restrictTotal F A hK).model,
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
 
 def pieceMap (p : Q.surface.Carrier × Circle) : U := ((Ψ.symm p).val).val
 
@@ -354,7 +354,7 @@ theorem pieceMap_mem (p : Q.surface.Carrier × Circle) :
     F.projection (pieceMap F Q A hK Ψ p) ∈ range ι := ((Ψ.symm p).val).2
 
 def pieceLift (x : U) (hx : F.projection x ∈ range ι) :
-    (⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier) :=
+    (⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier) :=
   ⟨⟨x, hx⟩, trivial⟩
 
 theorem pieceMap_pieceLift (x : U) (hx : F.projection x ∈ range ι) :
@@ -376,37 +376,37 @@ theorem range_pieceMap : range (pieceMap F Q A hK Ψ) = F.projection ⁻¹' rang
   · intro hx
     exact ⟨_, pieceMap_pieceLift F Q A hK Ψ x hx⟩
 
-theorem contMDiff_pieceMap : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+theorem contMDiff_pieceMap : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
     (fun p => (pieceMap F Q A hK Ψ p).val) := by
-  have h1 : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
-      (CircleFibration.restrictTotal F A hK).model ∞ (fun p => (Ψ.symm p).val) :=
+  have h1 : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+      (Seifert.restrictTotal F A hK).model ∞ (fun p => (Ψ.symm p).val) :=
     contMDiff_subtype_val.comp Ψ.symm.contMDiff
-  exact contMDiff_subtype_val.comp ((CircleFibration.contMDiff_restrictTotal_val F A hK).comp h1)
+  exact contMDiff_subtype_val.comp ((Seifert.contMDiff_restrictTotal_val F A hK).comp h1)
 
 theorem bijective_mfderiv_pieceMap (p : Q.surface.Carrier × Circle) :
-    Function.Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
+    Function.Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
       (fun p => (pieceMap F Q A hK Ψ p).val) p) := by
-  let T := (CircleFibration.restrictTotal F A hK)
+  let T := (Seifert.restrictTotal F A hK)
   let y := Ψ.symm p
-  have hΨd : MDifferentiableAt ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model
+  have hΨd : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model
       Ψ.symm p :=
     Ψ.symm.contMDiff.mdifferentiableAt (by simp)
   have hv1 : MDifferentiableAt T.model T.model
       (Subtype.val : (⊤ : TopologicalSpace.Opens T.Carrier) → T.Carrier) y :=
     (contMDiff_subtype_val (I := T.model) (n := ∞)).mdifferentiableAt (by simp)
   have hv2 : MDifferentiableAt T.model C.model (fun z : T.Carrier => (z.val : U)) y.val :=
-    (CircleFibration.contMDiff_restrictTotal_val F A hK).mdifferentiableAt (by simp)
+    (Seifert.contMDiff_restrictTotal_val F A hK).mdifferentiableAt (by simp)
   have hv3 : MDifferentiableAt C.model C.model (Subtype.val : U → C.Carrier) y.val.val :=
     (contMDiff_subtype_val (I := C.model) (n := ∞)).mdifferentiableAt (by simp)
   have H := hv3.hasMFDerivAt.comp p (hv2.hasMFDerivAt.comp p (hv1.hasMFDerivAt.comp p
     hΨd.hasMFDerivAt))
-  have hc : mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
+  have hc : mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
       (fun p => (pieceMap F Q A hK Ψ p).val) p =
       (mfderiv C.model C.model (Subtype.val : U → C.Carrier) y.val.val).comp
         ((mfderiv T.model C.model (fun z : T.Carrier => (z.val : U)) y.val).comp
           ((mfderiv T.model T.model
             (Subtype.val : (⊤ : TopologicalSpace.Opens T.Carrier) → T.Carrier) y).comp
-            (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model Ψ.symm p))) :=
+            (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model Ψ.symm p))) :=
     H.mfderiv
   rw [hc]
   have b1 : Function.Bijective
@@ -415,13 +415,13 @@ theorem bijective_mfderiv_pieceMap (p : Q.surface.Carrier × Circle) :
     exact Function.bijective_id
   have b2 : Function.Bijective
       (mfderiv T.model C.model (fun z : T.Carrier => (z.val : U)) y.val) :=
-    (CircleFibration.totalAtlas F A).mfderiv_subtypeVal_bijective y.val
+    (Seifert.totalAtlas F A).mfderiv_subtypeVal_bijective y.val
   have b3 : Function.Bijective (mfderiv T.model T.model
       (Subtype.val : (⊤ : TopologicalSpace.Opens T.Carrier) → T.Carrier) y) := by
     rw [mfderiv_subtype_val (I := T.model) ⊤ y]
     exact Function.bijective_id
   have b4 : Function.Bijective
-      (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model Ψ.symm p) :=
+      (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model Ψ.symm p) :=
     (Ψ.symm.mfderivToContinuousLinearEquiv (by simp) p).bijective
   exact b1.comp (b2.comp (b3.comp b4))
 
@@ -499,14 +499,14 @@ theorem collarT_collar (t : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   rw [h]
 
 theorem contMDiffOn_collarS :
-    ContMDiffOn (SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ (collarS Q l)
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ (collarS Q l)
       (Q.collar l).target := by
   have h1 : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun h : EuclideanHalfSpace 1 => h.val 0) :=
     (EuclideanSpace.proj (0 : Fin 1)).contDiff.contMDiff.comp (𝓡∂ 1).contMDiff
   exact h1.comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn (Q.collar l).contMDiffOn_invFun)
 
 theorem contMDiffOn_collarT :
-    ContMDiffOn (SurfaceModel.model Q.surface.kind) (𝓡 1) ∞ (collarT Q l) (Q.collar l).target :=
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡 1) ∞ (collarT Q l) (Q.collar l).target :=
   contMDiff_fst.comp_contMDiffOn (Q.collar l).contMDiffOn_invFun
 
 end CollarShift
@@ -544,9 +544,9 @@ theorem pieceCollarPull_of_le {w : ℝ} (hw : 0 < w) (l : Fin k) {q : Q.surface.
   rw [h1]
   exact collar_collarT Q l hq
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {ι : Q.surface.Carrier → F.base.Carrier}
-  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) (b : Fin k → Bool) (L : ∀ l, LiftedBicollar F (c l))
   (w : ℝ) (Φ₀ : Q.surface.Carrier × Circle → U)
 
@@ -666,16 +666,16 @@ theorem projection_pieceSyncMap (hι0 : ∀ p, F.projection (Φ₀ p) = ι p.1)
     exact hι0 _
 
 theorem contMDiffOn_pieceCollarPull (l : Fin k) :
-    ContMDiffOn (SurfaceModel.model Q.surface.kind) (SurfaceModel.model Q.surface.kind) ∞
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞
       (pieceCollarPull Q w l) (Q.collar l).target := by
   let g : Q.surface.Carrier → ℝ := fun q => collarS Q l q * (1 - pieceBump w (collarS Q l q))
-  have hg : ContMDiffOn (SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ g (Q.collar l).target := by
+  have hg : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ g (Q.collar l).target := by
     have h1 := contMDiffOn_collarS Q l
-    have h2 : ContMDiffOn (SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞
+    have h2 : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞
         (fun q => pieceBump w (collarS Q l q)) (Q.collar l).target :=
       (contDiff_pieceBump w).contMDiff.comp_contMDiffOn h1
     exact h1.mul (contMDiffOn_const.sub h2)
-  have hφ : ContMDiffOn (SurfaceModel.model Q.surface.kind) circleCollarModel ∞
+  have hφ : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) circleCollarModel ∞
       (fun q => (collarT Q l q, Manifold.halfSpaceOneLift (g q))) (Q.collar l).target :=
     (contMDiffOn_collarT Q l).prodMk (Manifold.contMDiffOn_halfSpaceOneLift.comp hg
       fun q _ => collarShrink_nonneg w (collarS_nonneg Q l q))
@@ -693,10 +693,10 @@ theorem contMDiffOn_pieceCollarPull (l : Fin k) :
     (lt_of_le_of_lt (collarShrink_le w (collarS_nonneg Q l q)) (collarS_lt_one Q l hq))
 
 theorem contMDiffOn_pieceSyncTime (l : Fin k) :
-    ContMDiffOn (SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ (pieceSyncTime Q b w l)
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞ (pieceSyncTime Q b w l)
       (Q.collar l).target := by
   have h1 := contMDiffOn_collarS Q l
-  have h2 : ContMDiffOn (SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞
+  have h2 : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) 𝓘(ℝ, ℝ) ∞
       (fun q => pieceBump w (collarS Q l q)) (Q.collar l).target :=
     (contDiff_pieceBump w).contMDiff.comp_contMDiffOn h1
   exact contMDiffOn_const.mul (h1.mul h2)
@@ -714,23 +714,23 @@ theorem isCompact_collarStrip (l : Fin k) (hw1 : w / 2 < 1) :
     fun p => ?_
   exact Q.collar_mem_source l _ _ (lt_of_le_of_lt p.2.2.2 hw1)
 
-theorem contMDiff_pieceSyncMap (hΦ₀ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+theorem contMDiff_pieceSyncMap (hΦ₀ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
     C.model ∞ Φ₀) (hw : 0 < w) (hw1 : w / 2 < 1) :
-    ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
       (pieceSyncMap Q F c b L w Φ₀) := by
   intro p
   by_cases hq : ∃ l, p.1 ∈ (Q.collar l).target
   · obtain ⟨l, hl⟩ := hq
     have hO : (Q.collar l).target ×ˢ (univ : Set Circle) ∈ 𝓝 p :=
       ((Q.collar l).open_target.prod isOpen_univ).mem_nhds ⟨hl, mem_univ _⟩
-    have hform : ContMDiffOn ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    have hform : ContMDiffOn ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
         (fun p : Q.surface.Carrier × Circle =>
           (L l).flow (pieceSyncTime Q b w l p.1) (Φ₀ (pieceCollarPull Q w l p.1, p.2)))
         ((Q.collar l).target ×ˢ univ) := by
-      have hfst : ContMDiffOn ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
-          (SurfaceModel.model Q.surface.kind) ∞ (Prod.fst : Q.surface.Carrier × Circle → _)
+      have hfst : ContMDiffOn ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+          (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ (Prod.fst : Q.surface.Carrier × Circle → _)
           ((Q.collar l).target ×ˢ univ) := contMDiffOn_fst
-      have hsnd : ContMDiffOn ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) (𝓡 1) ∞
+      have hsnd : ContMDiffOn ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) (𝓡 1) ∞
           (Prod.snd : Q.surface.Carrier × Circle → Circle) ((Q.collar l).target ×ˢ univ) :=
         contMDiffOn_snd
       have ht := (contMDiffOn_pieceSyncTime Q b w l).comp hfst (fun p hp => hp.1)
@@ -772,12 +772,12 @@ end SyncMap
 
 section PieceAngle
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {k : ℕ} (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
-  (Ψ : (⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier)
-    ≃ₘ⟮(CircleFibration.restrictTotal F A hK).model,
-      (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (Ψ : (⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier)
+    ≃ₘ⟮(Seifert.restrictTotal F A hK).model,
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
 
 open Classical in
 def pieceAngle (x : U) : Circle :=
@@ -807,18 +807,18 @@ theorem pieceMap_pieceAngle (hΨ : ∀ y, ι (Ψ y).1 = F.projection y.val.val)
   exact pieceMap_pieceLift F Q A hK Ψ x hxK
 
 theorem contMDiff_pieceAngle_comp {X : Type*} [TopologicalSpace X]
-    [ChartedSpace (ModelProd (SurfaceModel.Space Q.surface.kind) (EuclideanSpace ℝ (Fin 1))) X]
+    [ChartedSpace (ModelProd (Geometrization.GraphPresentation.SurfaceModel.Space Q.surface.kind) (EuclideanSpace ℝ (Fin 1))) X]
     {f : X → U}
-    (hf : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ f)
+    (hf : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ f)
     (hfK : ∀ x, F.projection (f x) ∈ range ι) :
-    ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) (𝓡 1) ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) (𝓡 1) ∞
       (fun x => pieceAngle F Q A hK Ψ (f x)) := by
-  let T := CircleFibration.restrictTotal F A hK
+  let T := Seifert.restrictTotal F A hK
   let g : X → T.Carrier := fun x => ⟨f x, hfK x⟩
-  have hg : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model ∞ g :=
-    (CircleFibration.contMDiff_restrictTotal_iff F A hK g).mpr hf
+  have hg : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model ∞ g :=
+    (Seifert.contMDiff_restrictTotal_iff F A hK g).mpr hf
   let g' : X → (⊤ : TopologicalSpace.Opens T.Carrier) := fun x => ⟨g x, trivial⟩
-  have hg' : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model ∞ g' :=
+  have hg' : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) T.model ∞ g' :=
     (ContMDiff.subtypeVal_comp_iff ⊤ g').mp hg
   have h := contMDiff_snd.comp (Ψ.contMDiff.comp hg')
   refine h.congr fun x => ?_
@@ -829,9 +829,9 @@ end PieceAngle
 section SyncInv
 
 variable {k : ℕ} (Q : PlanarBase.{u} k)
-  {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+  {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {ι : Q.surface.Carrier → F.base.Carrier}
-  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) (b : Fin k → Bool) (L : ∀ l, LiftedBicollar F (c l))
   (w : ℝ) (Φ₀ : Q.surface.Carrier × Circle → U)
 
@@ -916,21 +916,21 @@ theorem projection_pieceSyncInv (hι0 : ∀ p, F.projection (Φ₀ p) = ι p.1)
         abs_of_nonneg (collarShrink_nonneg w hs0)]
       nlinarith
 
-theorem contMDiff_pieceSyncInv (hΦ₀ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+theorem contMDiff_pieceSyncInv (hΦ₀ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
     C.model ∞ Φ₀) (hw : 0 < w) (hw1 : w / 2 < 1) :
-    ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
       (pieceSyncInv Q F c b L w Φ₀) := by
   intro p
   by_cases hq : ∃ l, p.1 ∈ (Q.collar l).target
   · obtain ⟨l, hl⟩ := hq
     have hO : (Q.collar l).target ×ˢ (univ : Set Circle) ∈ 𝓝 p :=
       ((Q.collar l).open_target.prod isOpen_univ).mem_nhds ⟨hl, mem_univ _⟩
-    have hform : ContMDiffOn ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    have hform : ContMDiffOn ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
         (fun p : Q.surface.Carrier × Circle =>
           (L l).flow (-pieceSyncTime Q b w l p.1) (Φ₀ p))
         ((Q.collar l).target ×ˢ univ) := by
-      have hfst : ContMDiffOn ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
-          (SurfaceModel.model Q.surface.kind) ∞ (Prod.fst : Q.surface.Carrier × Circle → _)
+      have hfst : ContMDiffOn ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+          (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ (Prod.fst : Q.surface.Carrier × Circle → _)
           ((Q.collar l).target ×ˢ univ) := contMDiffOn_fst
       have ht := ((contMDiffOn_pieceSyncTime Q b w l).comp hfst (fun p hp => hp.1)).neg
       exact (L l).smooth.comp_contMDiffOn (ht.prodMk hΦ₀.contMDiffOn)
@@ -969,14 +969,14 @@ end SyncInv
 
 section Synced
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {k : ℕ} (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
-  (Ψ : (⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier)
-    ≃ₘ⟮(CircleFibration.restrictTotal F A hK).model,
-      (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (Ψ : (⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier)
+    ≃ₘ⟮(Seifert.restrictTotal F A hK).model,
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ Q.surface.Carrier × Circle)
   (hΨ : ∀ y, ι (Ψ y).1 = F.projection y.val.val) (hιi : Function.Injective ι)
-  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) (b : Fin k → Bool) (L : ∀ l, LiftedBicollar F (c l))
   (w : ℝ) (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
   (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
@@ -990,7 +990,7 @@ theorem projection_pieceMap (p : Q.surface.Carrier × Circle) :
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 
-theorem contMDiff_pieceMap_opens : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+theorem contMDiff_pieceMap_opens : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
     C.model ∞ (pieceMap F Q A hK Ψ) :=
   (ContMDiff.subtypeVal_comp_iff U _).mp (contMDiff_pieceMap F Q A hK Ψ)
 
@@ -1027,8 +1027,8 @@ theorem pieceSyncMap_pieceSyncInv (p : Q.surface.Carrier × Circle) :
     rw [syncMap_of_not_mem Q F c b L w _ hq, syncInv_of_not_mem Q F c b L w _ hq,
       pieceMap_pieceAngle F Q A hK Ψ hΨ hιi hπ, pieceAngle_pieceMap]
 
-def pieceSyncH : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
-    (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ (Q.surface.Carrier × Circle) where
+def pieceSyncH : (Q.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+    (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ (Q.surface.Carrier × Circle) where
   toFun p := (p.1, pieceAngle F Q A hK Ψ (pieceSyncMap Q F c b L w (pieceMap F Q A hK Ψ) p))
   invFun p := (p.1, pieceAngle F Q A hK Ψ (pieceSyncInv Q F c b L w (pieceMap F Q A hK Ψ) p))
   left_inv p := Prod.ext rfl (pieceSyncInv_pieceSyncMap F Q A hK Ψ hΨ hιi c b L w σ hcol hw hwL p)
@@ -1059,21 +1059,21 @@ end Synced
 private theorem syncedPiece_transport {k : ℕ} (Q : PlanarBase.{u} k)
     {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
     (f g : Q.surface.Carrier × Circle → U)
-    (H : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
-      (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ (Q.surface.Carrier × Circle))
-    (hf : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    (H : (Q.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ (Q.surface.Carrier × Circle))
+    (hf : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
       (fun p => (f p).val))
     (hinj : Function.Injective f)
     (hderiv : ∀ p, Function.Bijective
-      (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
+      (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
         (fun p => (f p).val) p))
     (hcomp : ∀ p, g p = f (H p)) :
-    ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
       (fun p => (g p).val) ∧
     Topology.IsClosedEmbedding g ∧
-    (∀ p, Function.Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+    (∀ p, Function.Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
       C.model (fun p => (g p).val) p)) ∧ range g = range f := by
-  have hsm : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ g :=
+  have hsm : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ g :=
     (((ContMDiff.subtypeVal_comp_iff U f).mp hf).comp H.contMDiff).congr hcomp
   have hginj : Function.Injective g := by
     intro p p' h
@@ -1096,23 +1096,23 @@ section Main
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
+theorem exists_syncedPiece (F : Geometrization.GraphPresentation.CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
     (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
-    (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-      (SurfaceModel.model F.base.kind) ∞ ι)
-    (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+    (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+    (c : Fin k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞)
     (hc : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Fin k → Bool)
     (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
     (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
       ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
-    (hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
+    (hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
     (L : ∀ l, LiftedBicollar F (c l)) :
     ∃ Φ : Q.surface.Carrier × Circle → U,
-      ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+      ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
         (fun q => (Φ q).val) ∧
       Topology.IsClosedEmbedding Φ ∧
-      (∀ q, Function.Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+      (∀ q, Function.Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1))
         C.model (fun q => (Φ q).val) q)) ∧
       (∀ q, F.projection (Φ q) = ι q.1) ∧ range Φ = F.projection ⁻¹' range ι ∧
       ∃ δ > 0, ∀ l t v s (hs : 0 ≤ s), s < δ →
@@ -1160,4 +1160,4 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
 
 end Main
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

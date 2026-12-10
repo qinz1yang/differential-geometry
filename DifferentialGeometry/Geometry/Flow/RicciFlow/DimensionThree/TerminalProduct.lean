@@ -15,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem product_flow_metric_eq_of_terminal_scalar_constant
-    (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hprod : ∀ t ∈ Icc a b, S.metric t =
@@ -30,10 +30,10 @@ theorem product_flow_metric_eq_of_terminal_scalar_constant
         (1 + σ * (b - t)) * (S.metric b).inner (x,0) (v,0) (w,0) + c * d := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := S
-  have hU : IsSolutionOn U (RealTimeInterval.closed a b hab.le) := isSolutionOn_timeRestrict hS hcar hreg
-  let T : SolutionFamily (I := I) (M := M) :=
+  have hU : IsSolutionOn U (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) := isSolutionOn_timeRestrict hS hcar hreg
+  let T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := fun t => (S.metric t).sliceFst (0 : ℝ) }
-  have hT : IsSolutionOn T (RealTimeInterval.closed a b hab.le) := isSolutionOn_sliceFst_of_prod_euclidean U hU hprod
+  have hT : IsSolutionOn T (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) := isSolutionOn_sliceFst_of_prod_euclidean U hU hprod
   have hscalar (x : M) : T.scalar b x = σ := by
     have hh := hterminal x
     change metricScalarAt (S.metric b) (x,0) = σ at hh
@@ -77,10 +77,10 @@ namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem product_flow_metric_inner_eq_affine_ricci_of_terminal_scalar_constant
-    (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hprod : ∀ t ∈ Icc a b, S.metric t =

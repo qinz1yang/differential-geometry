@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,9 +13,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -24,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 
@@ -45,7 +44,7 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) → ∀ᶠ n in atTop,
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) →
       ∀ hpos : ∀ n, 0 < metricScalarAt (s n).metric (y n),
       ∀ R : ℝ, 0 < R → R < ρ - (Real.sqrt 2)⁻¹ / 4 → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
@@ -70,14 +69,14 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) → ∀ᶠ n in atTop,
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) →
-      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
-          (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM)
-          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
+      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ LM) (_ : T2Space LM)
+          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
         ∃ φ : ∀ k, LM → (s (f k)).stage.Carrier,
           (∃ src : ℕ → Set LM, (∀ k, IsOpen (src k)) ∧ (∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k) ∧
-            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn ThreeModel ThreeModel ∞ (φ k) (src k))) ∧
+            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k) (src k))) ∧
           (∀ k, φ k x₀ = y (f k)) ∧
           (∀ x : LM, riemannianEDistOf gL x₀ x < ENNReal.ofReal (ρ - (Real.sqrt 2)⁻¹ / 4)) ∧
           (∀ r : ℝ, r < ρ - (Real.sqrt 2)⁻¹ / 4 → IsCompact (riemannianClosedBallOf gL x₀ r)) ∧
@@ -116,7 +115,7 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf
           (scaleMetric (metricScalarAt (s n).metric (y n)) (hpos n) (s n).metric) (y n) r,
         ENNReal.ofReal (κ * a ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel (s n).stage.Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier
             (scaleMetric (metricScalarAt (s n).metric (y n)) (hpos n) (s n).metric)
             (riemannianBallOf (scaleMetric (metricScalarAt (s n).metric (y n)) (hpos n)
               (s n).metric) x a) := by
@@ -155,13 +154,13 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
           (by linarith only [hr, hrR])).mpr (by linarith only [hrR]))
       have h := hn x hx'
       have h' : ENNReal.ofReal v * ENNReal.ofReal (a / Real.sqrt Q) ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
             (riemannianBallOf (s n).metric x (a / Real.sqrt Q)) := by
         rw [← ENNReal.ofReal_pow (div_pos hapos hsQ).le, ← ENNReal.ofReal_mul hv.le]
         exact h
       have hiff := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
         (s n).metric Q (hpos n) x (a / Real.sqrt Q) (ENNReal.ofReal v)
-      simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, e2] at hiff
+      simp only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, e2] at hiff
       rw [ENNReal.ofReal_mul hv.le, ENNReal.ofReal_pow hapos.le]
       exact hiff.mpr h'
   have hsec : ∀ r : ℝ, r < ρ - (Real.sqrt 2)⁻¹ / 4 → ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
@@ -187,13 +186,13 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
       rw [neg_div, neg_inj]
       exact mul_div_cancel_right₀ ε (ne_of_gt (hpos n))
     simpa only [hεQ] using
-      (DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_scaleMetric
+      (DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_scaleMetric
         (g := (s n).metric)
         (Ksec := -(ε * metricScalarAt (s n).metric (y n))) (x := w)
         (hn w hw') (metricScalarAt (s n).metric (y n)) (hpos n))
   obtain ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, src, hPHI, hbase, hrad0, hcl, -, -, hscal,
       hradial, hpair, hsecL, hscb⟩ :=
-    sliceLocalCompactness (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.sliceLocalCompactness (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y
       (fun n => metricScalarAt (s n).metric (y n)) hpos hRb hcompact
       (hShi A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1 hpos) hvol hsec
   have hconv : ∀ k (a b : (s (f k)).stage.Carrier),

@@ -10,17 +10,17 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CM" => SpatialNeckCylinderModel
 
 universe u
 
-def dihedralGroup (c₁ c₂ : ℝ) : Subgroup CylinderIsometry :=
+def dihedralGroup (c₁ c₂ : ℝ) : Subgroup SphereLine.CylinderIsometry :=
   Subgroup.closure
     {(LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₁),
       (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₂)}
@@ -49,20 +49,20 @@ def cylinderAffineDiffeomorph (a l : ℝ) (hl : l ≠ 0) :
     contMDiff_fst.prodMk
       (((contDiff_id.sub contDiff_const).div_const l).contMDiff.comp contMDiff_snd)
 
-def AffineIntertwines (a l : ℝ) (γ γ' : CylinderIsometry) : Prop :=
+def AffineIntertwines (a l : ℝ) (γ γ' : SphereLine.CylinderIsometry) : Prop :=
   ∀ p, cylinderAct γ (cylinderAffine a l p) = cylinderAffine a l (cylinderAct γ' p)
 
 theorem affineIntertwines_one (a l : ℝ) : AffineIntertwines a l 1 1 := by
   intro p
   rw [cylinderAct_one, cylinderAct_one]
 
-theorem AffineIntertwines.mul {a l : ℝ} {γ₁ γ₁' γ₂ γ₂' : CylinderIsometry}
+theorem AffineIntertwines.mul {a l : ℝ} {γ₁ γ₁' γ₂ γ₂' : SphereLine.CylinderIsometry}
     (h₁ : AffineIntertwines a l γ₁ γ₁') (h₂ : AffineIntertwines a l γ₂ γ₂') :
     AffineIntertwines a l (γ₁ * γ₂) (γ₁' * γ₂') := by
   intro p
   rw [cylinderAct_mul, cylinderAct_mul, h₂, h₁]
 
-theorem AffineIntertwines.inv {a l : ℝ} {γ γ' : CylinderIsometry}
+theorem AffineIntertwines.inv {a l : ℝ} {γ γ' : SphereLine.CylinderIsometry}
     (h : AffineIntertwines a l γ γ') : AffineIntertwines a l γ⁻¹ γ'⁻¹ := by
   intro p
   have hp := h (cylinderAct γ'⁻¹ p)
@@ -80,9 +80,9 @@ theorem affineIntertwines_reflection (c₀ a l : ℝ) :
       vsub_eq_sub, vadd_eq_add]
     ring
 
-theorem exists_affineIntertwines_of_mem_closure {a l : ℝ} {g₁ g₂ g₁' g₂' : CylinderIsometry}
+theorem exists_affineIntertwines_of_mem_closure {a l : ℝ} {g₁ g₂ g₁' g₂' : SphereLine.CylinderIsometry}
     (h₁ : AffineIntertwines a l g₁ g₁') (h₂ : AffineIntertwines a l g₂ g₂')
-    {γ : CylinderIsometry} (hγ : γ ∈ Subgroup.closure {g₁, g₂}) :
+    {γ : SphereLine.CylinderIsometry} (hγ : γ ∈ Subgroup.closure {g₁, g₂}) :
     ∃ γ' ∈ Subgroup.closure {g₁', g₂'}, AffineIntertwines a l γ γ' := by
   induction hγ using Subgroup.closure_induction with
   | mem x hx =>
@@ -98,9 +98,9 @@ theorem exists_affineIntertwines_of_mem_closure {a l : ℝ} {g₁ g₂ g₁' g�
     obtain ⟨x', hx', hxx⟩ := hx
     exact ⟨x'⁻¹, Subgroup.inv_mem _ hx', hxx.inv⟩
 
-theorem exists_affineIntertwines_of_mem_closure' {a l : ℝ} {g₁ g₂ g₁' g₂' : CylinderIsometry}
+theorem exists_affineIntertwines_of_mem_closure' {a l : ℝ} {g₁ g₂ g₁' g₂' : SphereLine.CylinderIsometry}
     (h₁ : AffineIntertwines a l g₁ g₁') (h₂ : AffineIntertwines a l g₂ g₂')
-    {γ' : CylinderIsometry} (hγ : γ' ∈ Subgroup.closure {g₁', g₂'}) :
+    {γ' : SphereLine.CylinderIsometry} (hγ : γ' ∈ Subgroup.closure {g₁', g₂'}) :
     ∃ γ ∈ Subgroup.closure {g₁, g₂}, AffineIntertwines a l γ γ' := by
   induction hγ using Subgroup.closure_induction with
   | mem x hx =>
@@ -151,4 +151,4 @@ def CylinderQuotientPresentation.normalizeDihedral {Z : Type*} [TopologicalSpace
       obtain ⟨γ, hγ, hint⟩ := exists_affineIntertwines_of_mem_closure' h₁ h₂ hγ'
       exact ⟨γ, hγ, hint a⟩
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

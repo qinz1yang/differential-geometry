@@ -33,7 +33,7 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 namespace DifferentialGeometry.Analysis.Parabolic
 
 structure ShiFixedCutoff
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T eps : Real) where
   chi : Real → M → Real
   support : Set M
@@ -50,7 +50,7 @@ structure ShiFixedCutoff
       Nonempty (ParabolicCutoffLowerSupportAt (I := I) G T eps chi t x)
 
 private def ShiFixedCutoff.toParabolicCutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps : Real} (cut : ShiFixedCutoff (I := I) G T eps) :
     ParabolicCutoff (I := I) G T eps where
   chi := cut.chi
@@ -83,7 +83,7 @@ theorem bernsteinMaximumBound_mono {c C C' eps eps' T T' : Real}
     (mul_nonneg (by norm_num) (heps.trans heps'))
 
 theorem bernstein_maximum_of_cutoff_of_initial_bound
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C η A : Real}
     (cut : ParabolicCutoff (I := I) G T eps)
     (F : Real → M → Real)
@@ -208,9 +208,9 @@ theorem bernstein_maximum_of_cutoff_of_initial_bound
         filter_upwards [heq] with z hz
         exact congrArg (fun q =>
           (⟨z, q⟩ : TotalSpace E (TangentSpace I : M → Type _))) hz
-      have hlap_nonpos : laplacianAt (I := I) G t0
+      have hlap_nonpos : Family.laplacianAt (I := I) G t0
           (fun y : M => low.phi t0 y * F t0 y) x0 ≤ 0 :=
-        laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G t0
+        Family.laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G t0
           hspace_max BoundarylessManifold.isInteriorPoint
           hprod_sp.self_of_nhds hprod_sp hprod_grad
       have hgrad_zero : gradientFun (I := I) (G.metric t0)
@@ -235,13 +235,13 @@ theorem bernstein_maximum_of_cutoff_of_initial_bound
       have hpara_nonneg : 0 ≤ parabolicOperatorWithDrift (I := I) G T
           (fun _ y => (0 : TangentSpace I y))
           (fun s y => low.phi s y * F s y) t0 x0 := by
-        have hheat : heatOperatorWithDrift (I := I) G t0
+        have hheat : Family.heatOperatorWithDrift (I := I) G t0
             (fun y : M => (0 : TangentSpace I y))
             (fun y : M => low.phi t0 y * F t0 y) x0 =
-              laplacianAt (I := I) G t0
+              Family.laplacianAt (I := I) G t0
                 (fun y : M => low.phi t0 y * F t0 y) x0 := by
-          unfold heatOperatorWithDrift
-          rw [driftTerm_zero_drift]
+          unfold Family.heatOperatorWithDrift
+          rw [Family.driftTerm_zero_drift]
           ring
         rw [parabolicOperatorWithDrift_eq, hheat]
         linarith
@@ -251,7 +251,7 @@ theorem bernstein_maximum_of_cutoff_of_initial_bound
         hphi_sp (Filter.Eventually.of_forall hF_sp)
         low.grad_diff (hF_grad t0 ht0 ht0pos x0)
       rw [hprod_rule] at hpara_nonneg
-      simp only [gradientAt_eq] at hpara_nonneg
+      simp only [Family.gradientAt_eq] at hpara_nonneg
       have hpF : low.phi t0 x0 • gradientFun (I := I) (G.metric t0) (F t0) x0 =
           -(F t0 x0 • gradientFun (I := I) (G.metric t0) (low.phi t0) x0) := by
         rw [eq_neg_iff_add_eq_zero, ← gradientFun_mul (I := I) (G.metric t0)
@@ -365,7 +365,7 @@ theorem bernstein_maximum_of_cutoff_of_initial_bound
     rw [cut.support_zero t ht x hx, zero_mul]
     exact hZ0
 theorem bernstein_maximum_of_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C : Real}
     (cut : ParabolicCutoff (I := I) G T eps)
     (F : Real → M → Real)
@@ -399,7 +399,7 @@ end DifferentialGeometry.Analysis.Parabolic
 namespace DifferentialGeometry.Analysis.Parabolic
 
 theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C η A : Real}
     (cut : ShiFixedCutoff (I := I) G T eps)
     (F : Real → M → Real)
@@ -435,7 +435,7 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
     DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_of_fixed_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C : Real}
     (cut : ShiFixedCutoff (I := I) G T eps)
     (F : Real → M → Real)
@@ -468,7 +468,7 @@ theorem bernstein_maximum_of_fixed_cutoff
     DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_sq_of_fixed_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C : Real}
     (cut : ShiFixedCutoff (I := I) G T eps)
     (F : Real → M → Real)

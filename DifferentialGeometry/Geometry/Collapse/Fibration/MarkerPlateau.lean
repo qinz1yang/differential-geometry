@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -19,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -36,10 +36,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 open Classical in
 theorem marker_stageQ (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3} {t : GlobalBlockIndex L Z}
-    (ht : t ∈ gafStageTags L Z st) (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    (ht : t ∈ gafStageTags L Z st) (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) t ((gafStageQ L Z st).starProjection y) =
       blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) t y := by
-  rw [gafStageQ_starProjection, blockMarkerCLM_apply, blockMarkerCLM_apply, blockRestrict_apply]
+  rw [gafStageQ_starProjection, blockMarkerCLM_apply, blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   simp [ht]
 
 namespace StageChain
@@ -121,15 +121,15 @@ theorem edge_plateau {vs ζ Λz : ℝ}
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) (C.E p) = ρ i.1 := by
   let tag : GlobalBlockIndex P.toLocalChartFamily P.zero :=
     cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))
-  let v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+  let v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) tag
-  let proj : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+  let proj : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
-  let psi : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
+  let psi : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
     gafStageTwoCutoff P.toLocalChartFamily P.zero
-  let g1p : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) := C.g₁ p
-  let x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+  let g1p : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) := C.g₁ p
+  let x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p
   let r : ℝ := S 1 * ρ (C.sel 1 x)
   have hpsi : psi g1p = 1 := by

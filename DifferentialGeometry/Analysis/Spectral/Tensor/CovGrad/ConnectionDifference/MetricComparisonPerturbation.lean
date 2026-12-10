@@ -6,19 +6,18 @@ public section
 
 section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -32,18 +31,18 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem metricComparisonSlotInsertion_metricPerturbationPath_eq
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) δ)
     {t : ℝ} (ht : t ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ)) :
-    slotInsertEndoCc (I := I) (M := M) g 2
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 2
         (metricComparisonEndomorphismField (I := I) (M := M)
           (metricPerturbationPath (I := I) g T 0 hδ hδZ t) g) =
-      slotInsertEndoCc (I := I) (M := M) g 2
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 2
           (metricComparisonEndomorphismField (I := I) (M := M) g g) +
-        t • slotInsertEndoCc (I := I) (M := M) g 2
+        t • Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 2
           (symmRaiseEndo (I := I) (M := M) g T) := by
   have htie : ∀ (x : M) (u v : TangentSpace I x),
       (metricPerturbationPath (I := I) g T 0 hδ hδZ t).inner x u v =
@@ -56,7 +55,7 @@ theorem metricComparisonSlotInsertion_metricPerturbationPath_eq
         ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2) x u v := by
     intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero, ccTensorBilin_zero]
+    rw [ccTensorBilinSymm_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
     simp
   have hrev : metricComparisonEndomorphismField (I := I) (M := M)
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) g -
@@ -94,17 +93,17 @@ theorem metricComparisonSlotInsertion_metricPerturbationPath_eq
       intro v
       rw [metricComparisonEndomorphismField_apply, add_apply]
       rw [show metricComparisonDifferenceEndomorphismField (I := I) gm g x =
-          metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
+          DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
       have hself :
           metricComparisonEndomorphism (I := I) g g x =
             ContinuousLinearMap.id ℝ (TangentSpace I x) := by
         apply ContinuousLinearMap.ext
         intro w
-        rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM,
+        rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM,
           ContinuousLinearMap.id_apply]
       rw [metricComparisonEndomorphismField_apply]
       change metricComparisonEndomorphism (I := I) gm g x v =
-        metricComparisonDifferenceEndomorphism (I := I) gm g x v +
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) gm g x v +
           metricComparisonEndomorphism (I := I) g g x v
       rw [hself, ContinuousLinearMap.id_apply]
       exact metricComparisonEndomorphism_eq_diff_add_id (I := I) gm g x v
@@ -126,7 +125,7 @@ theorem metricComparisonSlotInsertion_metricPerturbationPath_eq
           metricComparisonEndomorphismField (I := I) (M := M) g g :=
         (sub_eq_iff_eq_add.mp hrev)
       _ = _ := add_comm _ _
-  rw [hfull, slotInsertEndoCc_add, slotInsertEndoCc_smul]
+  rw [hfull, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_add, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_smul]
 
 end DifferentialGeometry.Analysis.Spectral
 

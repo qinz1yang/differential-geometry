@@ -5,9 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -16,8 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality
+open DifferentialGeometry.Geometry.Coordinates.Connection
 
 open scoped Manifold ContDiff BigOperators
 
@@ -442,7 +440,7 @@ theorem exists_iterated_covariant_component_bound_under_metric_connection_change
         (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y')
-        (frameComp0S (I := I) (metricTensorField (I := I) gK)
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) gK)
           (fun a y' => e₀.localFrame basisE a y')) j y) ≤ K)
     {Q : ℕ} (B : M → (Fin (Q + 1) → Idx) → Real)
     (hB : ∀ k : Fin (Q + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => B y k) e₀.baseSet)

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFam
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,18 +15,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem exists_model_witness_at_scale_on_completion_succ :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
@@ -43,17 +38,17 @@ theorem exists_model_witness_at_scale_on_completion_succ :
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
         (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p),
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         ∀ (p : (W n).pieceInterior ⊤), ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p →
         ∃ s ∈ Icc T V, ∃ hs : 0 < s,
           (∀ y ∈ Metric.ball p (400 * (s * ρ p)),
-            SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * ρ p)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * (s * ρ p)⁻¹ ^ 2))) ∧
           ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
-            Nonempty (@KleinerLottApprox ((W n).pieceInterior ⊤) C
+            Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox ((W n).pieceInterior ⊤) C
               ((inducedMetricSpace (ĝ n)).rescale (s * ρ p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ p))))
               mC p o δ) := by
   obtain ⟨δS, hδS, hmain⟩ := uniform_joint_zero_witnesses_boundary_succ

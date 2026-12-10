@@ -13,7 +13,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem finite_joint_cutoff_strict_error {E V ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -73,4 +73,4 @@ theorem graph_coverage_and_rank {V E H : Type*}
     (fun z => (Q.le_opNorm z).trans (mul_le_of_le_one_left (norm_nonneg _) hQ))
     hgraph p hp hσ hΓ hB he hrlow hrhigh hebudget hcurv hreg hsecond hcoord happrox hcover
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

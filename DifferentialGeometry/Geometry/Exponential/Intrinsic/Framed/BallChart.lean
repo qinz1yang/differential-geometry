@@ -32,11 +32,11 @@ noncomputable section
 open Bundle Set
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
-open NormalCoordinates
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
 universe u uE uH
 
@@ -49,16 +49,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-namespace Exponential
-namespace ExponentialInverseBranch
+namespace Inverse.Branch.ExponentialInverseBranch
+
 
 noncomputable def framed
     {g : SmoothRiemannianMetric I M}
@@ -130,19 +130,19 @@ theorem framed_eq_intr
   have hframe :
       (tangentSpaceModelContinuousLinearEquiv (I := I) p).symm
           (intrinsicFrameCLE (I := I) g p z) =
-        normalFrame (I := I) g p z := by
+        NormalCoordinates.normalFrame (I := I) g p z := by
     exact (tangentSpaceModelContinuousLinearEquiv_symm_apply
       (I := I) p (intrinsicFrameCLE (I := I) g p z)).trans rfl
-  rw [intrinsicFrame_apply, framed_apply]
-  exact (congrArg (expMapIntrinsic (I := I) g hEnorm p) hframe.symm).trans
+  rw [Intrinsic.Framed.intrinsicFrame_apply, framed_apply]
+  exact (congrArg (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p) hframe.symm).trans
     (B.hom_eq hz)
 
-end ExponentialInverseBranch
-end Exponential
 
-namespace NormalCoordinates
+end Inverse.Branch.ExponentialInverseBranch
 
-open Exponential
+namespace Intrinsic.Framed
+
+open DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem intrinsicFrame_localAt
@@ -150,7 +150,7 @@ theorem intrinsicFrame_localAt
     (hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (p : M) (B : ExponentialInverseBranch (I := I) g hEnorm p) {z : E}
-    (hz : (normalFrame (I := I) g p z : E) ∈ B.hom.source) :
+    (hz : (NormalCoordinates.normalFrame (I := I) g p z : E) ∈ B.hom.source) :
     IsLocalDiffeomorphAt (modelWithCornersSelf Real E) I ∞
       (intrinsicFramedExp (I := I) g hEnorm p) z := by
   refine ⟨B.framed, ?_, B.framed_eq_intr⟩
@@ -165,7 +165,7 @@ theorem intrinsicFrame_localOn
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (p : M) (U : Set E)
     (hbranch : ∀ z ∈ U, ∃ B : ExponentialInverseBranch (I := I) g hEnorm p,
-      (normalFrame (I := I) g p z : E) ∈ B.hom.source) :
+      (NormalCoordinates.normalFrame (I := I) g p z : E) ∈ B.hom.source) :
     IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
       (intrinsicFramedExp (I := I) g hEnorm p) U := by
   intro z
@@ -192,13 +192,13 @@ def IntrinsicBallChart.toNormalBallChart
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (p : M) {r : Real} (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (hr : 0 < r) :
-    NormalBallChart (I := I) p := by
+    NormalBall.NormalBallChart (I := I) p := by
   have hsub : Metric.ball (0 : E) r ⊆ c.hom.source := by
     rw [c.source_eq]
   have hzero : c.hom 0 = p := by
     rw [c.hom_eq (Metric.mem_ball.mpr (by simpa using hr))]
     exact intrinsicFrame_zero (I := I) g hEnorm p
-  exact NormalBallChart.ofHigher (I := I) hr c.hom hsub hzero
+  exact NormalBall.NormalBallChart.ofHigher (I := I) hr c.hom hsub hzero
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem exists_intrinsic_ball_chart
@@ -212,13 +212,13 @@ theorem exists_intrinsic_ball_chart
       (Metric.ball (0 : E) r)) :
     Nonempty (IntrinsicBallChart (I := I) g hEnorm p r) := by
   obtain ⟨Φ, hsource, htarget, hEq⟩ :=
-    Geometry.Riemannian.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
+    Comparison.NormalCoordinates.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
       hloc Metric.isOpen_ball hinj
   exact ⟨⟨Φ, hsource, htarget, hEq⟩⟩
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+end Intrinsic.Framed
+
+
+end DifferentialGeometry.Geometry.Exponential
 
 end

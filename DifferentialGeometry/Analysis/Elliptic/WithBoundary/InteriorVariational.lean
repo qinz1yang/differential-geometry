@@ -12,17 +12,17 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
   borel _
@@ -131,9 +131,9 @@ theorem resolventInterior_inner_eq_lpFunctional
   rw [ContinuousLinearMap.comp_apply, H1ComplInteriorRieszRepr_inner,
     lpFunctionalCLMInterior_apply]
 
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

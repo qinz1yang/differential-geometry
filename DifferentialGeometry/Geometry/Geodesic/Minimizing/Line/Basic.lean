@@ -11,11 +11,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ENNReal Manifold
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line
 
-open Geodesic
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,8 +27,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 section IsMinimizingLineDef
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 def IsMinimizingLine
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) : Prop :=
@@ -40,8 +40,8 @@ end IsMinimizingLineDef
 
 namespace IsMinimizingLine
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem isGeodesic
@@ -51,8 +51,8 @@ theorem isGeodesic
     IsGeodesic (I := I) g γ :=
   hγ.1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem edist_eq
@@ -63,8 +63,8 @@ theorem edist_eq
     riemannianEDist I (γ s) (γ t) = ENNReal.ofReal (t - s) :=
   hγ.2 hst
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] in
@@ -77,8 +77,8 @@ theorem positive_ray
   intro s t _ hst
   exact hγ.edist_eq hst
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] in
@@ -94,6 +94,6 @@ theorem negative_ray
 
 end IsMinimizingLine
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line

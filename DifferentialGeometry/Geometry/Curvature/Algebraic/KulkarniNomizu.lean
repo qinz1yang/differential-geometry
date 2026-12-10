@@ -9,9 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Curvature
+namespace DifferentialGeometry.Geometry.Curvature.Algebraic
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
@@ -41,4 +40,4 @@ theorem kulkarni_isAlgCurvForm (G S : LinearMap.BilinForm ℝ V)
     rw [hG.eq w v, hG.eq w u, hG.eq v u, hS.eq w v, hS.eq w u, hS.eq v u]
     ring
 
-end DifferentialGeometry.Tensor.Curvature
+end DifferentialGeometry.Geometry.Curvature.Algebraic

@@ -40,11 +40,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Integration
 
 open _root_.Bundle MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -60,25 +60,25 @@ theorem integral_divergence_mul_heatKernel_diagonal_eq_zero_of_conformal
     (hn : Module.finrank Real E = 2) (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : Geometry.IsConformalVectorField g X) {t : Real} (ht : 0 < t) :
-    (∫ x, divergenceG g X x * heatKernel g t x x
+    (∫ x, divergenceG g X x * Heat.Kernel.heatKernel g t x x
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
-  have hdiv := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
-    (divergence_g_contMDiff g X).continuous
+  have hdiv := DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+    (DivergenceTheorem.Local.divergence_g_contMDiff g X).continuous
     (HasCompactSupport.of_compactSpace (divergenceG g X))
-  rw [integral_mul_heatKernel_diagonal g ht hdiv]
+  rw [Heat.Kernel.integral_mul_heatKernel_diagonal g ht hdiv]
   calc
-    _ = ∑' _i : ScalarTensorEigenIdx g, (0 : Real) := by
+    _ = ∑' _i : Heat.Smoothing.Scalar.ScalarTensorEigenIdx g, (0 : Real) := by
       apply tsum_congr
       intro i
-      have h := integral_divergence_mul_sq_eq_zero_of_conformal_of_eigenfunction hn g
-        ⟨(scalarEigenFunction g i).toFun, (scalarEigenFunction g i).smooth⟩ X hX
+      have h := DivergenceTheorem.integral_divergence_mul_sq_eq_zero_of_conformal_of_eigenfunction hn g
+        ⟨(Spectral.Scalar.scalarEigenFunction g i).toFun, (Spectral.Scalar.scalarEigenFunction g i).smooth⟩ X hX
         (fun x => congrArg (fun u => u.toFun x) (scalarEigenFunction_laplacian_eq g i))
-      change (∫ x, divergenceG g X x * (scalarEigenFunction g i).toFun x ^ 2
+      change (∫ x, divergenceG g X x * (Spectral.Scalar.scalarEigenFunction g i).toFun x ^ 2
         ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 at h
       rw [h, mul_zero]
     _ = 0 := tsum_zero
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Integration
 end
 end
 
@@ -87,11 +87,11 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration
 
-open DifferentialGeometry.Integral.Measure
-open DivergenceTheorem
-open Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Heat.Kernel
 open Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -115,8 +115,8 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   have hdiv : Integrable (divergenceG g X) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
-      (divergence_g_contMDiff g X).continuous (HasCompactSupport.of_compactSpace _)
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+      (DivergenceTheorem.Local.divergence_g_contMDiff g X).continuous (HasCompactSupport.of_compactSpace _)
   have hzero {t : ℝ} (ht : 0 < t) :
       (∫ x, divergenceG g X x * (heatKernel g t x x - 1 / (4 * Real.pi * t)) ∂μ) = 0 := by
     have hkernel : Continuous (fun x => heatKernel g t x x) :=
@@ -124,14 +124,14 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
         (continuous_const.prodMk (continuous_id.prodMk continuous_id))
         (fun _ => ⟨ht, mem_univ _⟩)
     have hprod : Integrable (fun x => divergenceG g X x * heatKernel g t x x) μ :=
-      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
-        ((divergence_g_contMDiff g X).continuous.mul hkernel)
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+        ((DivergenceTheorem.Local.divergence_g_contMDiff g X).continuous.mul hkernel)
         (HasCompactSupport.of_compactSpace _)
     simp_rw [mul_sub]
     rw [integral_sub hprod (hdiv.mul_const _), integral_mul_const,
       integral_divergence_mul_heatKernel_diagonal_eq_zero_of_conformal hn g X hX ht,
-      integral_divergence_eq_zero_of_compact g X, zero_mul, sub_zero]
-  have hlim := tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound
+      DivergenceTheorem.Global.integral_divergence_eq_zero_of_compact g X, zero_mul, sub_zero]
+  have hlim := Heat.Parametrix.tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound
     (g := g) (T := T) hT hlocal hdiv
   have hzlim : Tendsto (fun t => ∫ x, divergenceG g X x *
       (heatKernel g t x x - 1 / (4 * Real.pi * t)) ∂μ) (𝓝[>] 0) (𝓝 0) := by
@@ -140,10 +140,10 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
     exact (hzero ht).symm
   have hpair : (∫ x, divergenceG g X x * Geometry.Curvature.metricScalarAt g x ∂μ) = 0 :=
     (div_eq_zero_iff.mp (tendsto_nhds_unique hlim hzlim)).resolve_right (by positivity)
-  have hibp := integral_tangentSectionAction_eq_neg_integral_smul_divergence g
+  have hibp := DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence g
     (Geometry.Curvature.metricScalar_smooth g) X (HasCompactSupport.of_compactSpace X)
   simp_rw [inner_gradientFun]
-  change (∫ x, tangentSectionAction X (Geometry.Curvature.metricScalarAt g) x ∂μ) = 0
+  change (∫ x, DirectionalDerivative.tangentSectionAction X (Geometry.Curvature.metricScalarAt g) x ∂μ) = 0
   rw [hibp]
   have hpair' : (∫ x, Geometry.Curvature.metricScalarAt g x * divergenceG g X x ∂μ) = 0 := by
     simpa only [mul_comm] using hpair
@@ -159,6 +159,6 @@ theorem kazdan_warner
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   exact integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_heatKernel_bound
     g hn X hX zero_lt_one
-    (exists_heatKernel_diagonal_sub_leading_local_bound g hn 1)
+    (Heat.Parametrix.exists_heatKernel_diagonal_sub_leading_local_bound g hn 1)
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration

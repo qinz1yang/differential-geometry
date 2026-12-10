@@ -9,15 +9,13 @@ public section
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,18 +32,18 @@ omit [SigmaCompactSpace M] in
 theorem nablaKReactionAt_le
     [Module.Finite ℝ E]
     {k : ℕ} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv ric : Idx → Idx → Real)
-    (Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x)
     (w : ℕ → Real → M → Real)
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (hgInv : gInv = identityInvMetric (Idx := Idx))
-    (hlevel : compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+    (hgInv : gInv = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))
+    (hlevel : DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
           (fun i => basis i) I0) ≤ w k t x)
     (hRic : ∀ p q : Idx, |ric p q| ≤
       (Fintype.card Idx : Real) * Real.sqrt (w 0 t x))
@@ -53,7 +51,7 @@ theorem nablaKReactionAt_le
     (hresid : ∀ m : Fin (4 + k) → Idx,
       |tensor0SComponent (I := I)
           (Tdot - metricTrace0S2TensorInBasis (I := I) basis gInv
-            (nablaKRm04Field (I := I) S t (k + 2) x))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
           (fun i => basis i) m| ≤
         Cres * ∑ j ∈ Finset.range (k + 1),
           Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x)) :
@@ -64,12 +62,12 @@ theorem nablaKReactionAt_le
   rw [nablaKReactionAt_eq (I := I) S k t x basis gInv ric Tdot horth hgInv]
   refine le_trans (reaction_contract_le
     (fun I0 : Fin (4 + k) → Idx =>
-      tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+      tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
         (fun i => basis i) I0)
     (fun m : Fin (4 + k) → Idx =>
       tensor0SComponent (I := I)
         (Tdot - metricTrace0S2TensorInBasis (I := I) basis gInv
-          (nablaKRm04Field (I := I) S t (k + 2) x))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
         (fun i => basis i) m)
     ric (fun j => w j t x) hlevel hRic Cres hCres hresid) ?_
   rw [towerReactionSum]
@@ -82,25 +80,25 @@ omit [SigmaCompactSpace M] in
 theorem nablaKReaction_le
     [Module.Finite ℝ E]
     {k : ℕ} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basis : (x : M) → Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real → M → Idx → Idx → Real)
     (ric : Real → M → Idx → Idx → Real)
-    (Tdot : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k)
+    (Tdot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k)
       x)
     (t : Real) (x : M) (w : ℕ → Real → M → Real)
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis x i) (basis x j) = if i = j then (1 : Real) else 0)
-    (hgInv : gInv t x = identityInvMetric (Idx := Idx))
-    (hlevel : compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x) (fun i => basis x i) I0)
+    (hgInv : gInv t x = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))
+    (hlevel : DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x) (fun i => basis x i) I0)
         ≤ w k t x)
     (hRic : ∀ p q : Idx, |ric t x p q| ≤ (Fintype.card Idx : Real) * Real.sqrt (w 0 t x))
     (Cres : Real) (hCres : 0 ≤ Cres)
     (hresid : ∀ m : Fin (4 + k) → Idx,
         |tensor0SComponent (I := I)
             (Tdot t x - metricTrace0S2TensorInBasis (I := I) (basis x) (gInv t x)
-              (nablaKRm04Field (I := I) S t (k + 2) x)) (fun i => basis x i) m|
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x)) (fun i => basis x i) m|
           ≤ Cres * ∑ j ∈ Finset.range (k + 1),
               Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x)) :
     |nablaKRm04ReactionIntrinsic (I := I) S k basis gInv ric Tdot t x|
@@ -114,12 +112,12 @@ theorem nablaKReaction_le
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem towerHeatBoundOn_of_heatReact
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {w wLap : ℕ → Real → M → Real}
     {c : Real} {k : ℕ}
     {nablaKRmNormLap reaction : Real → M → Real}
     (hHeatEq : NablaRm04NormHeatEquationOn (D := D) (w k) nablaKRmNormLap (w (k + 1)) reaction)
-    (hReact : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hReact : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
         (x : M),
       |reaction (t : Real) x| ≤ towerReactionSum (M := M) w c k (t : Real) x)
     (hLap : ∀ (t : Real) (x : M), nablaKRmNormLap t x = wLap k t x) :

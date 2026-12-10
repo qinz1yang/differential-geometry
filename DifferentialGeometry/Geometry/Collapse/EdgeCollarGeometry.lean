@@ -19,6 +19,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDis
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExistence
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 set_option autoImplicit false
@@ -34,17 +36,16 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -69,8 +70,8 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
         (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : IsMetricNorm g),
         ∀ o : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
-        (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p b⁻¹, SectionalBoundedBelowAt g y (-b ^ 2)) →
+        (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, Curvature.CurvatureOperator.Derivatives.curvDerivNorm k g y ≤ A R) →
+        (∀ y ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g y (-b ^ 2)) →
         ∀ (σ γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : EdgeChart g hEnorm Δ σ μ b γ β E ρ F),
         c.center = p → c.Qn p = 0 →
         (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -94,9 +95,9 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
           ∃ (T : Finset Z.N) (L : Z.N → Set E3),
             (∀ x ∈ T, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ Z.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((Z.j : Z.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-                (chartCoeff Z.G x) y ≤ δ) ∧
+                (FiniteMetric.Smoothing.chartCoeff Z.G x) y ≤ δ) ∧
             ∀ x ∈ closedBall (Z.Θ (0, Z.s₀)) R, ∃ x' ∈ T, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
               extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x') := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
@@ -178,7 +179,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
     rfl
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, -, -, ⟨oS⟩, hsecS, hRS, heΘ, hpull, -⟩ :=
-    ExactSplitting.exists_productChart_of_metricSplitting G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
+    Comparison.Splitting.exists_productChart_of_metricSplitting G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
   let _ := mS
   let _ := cS
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ0.toRiemannianMetric⟩
@@ -299,16 +300,16 @@ section MoveEdgeDiskCollarFibre
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Packet
 
@@ -423,18 +424,17 @@ section MoveEdgeLowSmoothingCharts
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Analysis
 
 universe u w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
@@ -461,8 +461,8 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       let A : Set M := closure
         {x | @isEdgePoint.{uM, w} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
@@ -495,7 +495,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
         ∀ x ∈ ball p (20 * Δ), infDist x A < 41 / 4 * Δ →
           ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ (fun x => F x / ρ p) (fun x => ρ x / ρ p)) x) ∧
         ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-          ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+          ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
               (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b)
             (Qn : M → WithLp 2 (ℝ × ℝ)),
           (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
@@ -540,7 +540,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
           ∃ hq : 99 / 100 ≤ ρ x / ρ p ∧ ρ x / ρ p ≤ 101 / 100,
             (letI := (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ x / ρ p)⁻¹
               (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-              ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+              ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
                 ∀ y, Φ.toFun y = @planeComparisonMap M
                   (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Qn p x Δ (ρ x / ρ p) y) ∧
             let J := Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
@@ -578,7 +578,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
       (∀ t : ℝ, |t| ≤ 100 * (Δ * ρ p) → ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) ∧
       ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-        ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+        ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
             (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b),
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           ∀ z, (Q z).fst = ρ p * (Fp.toFun z).fst := fun p hp =>
@@ -599,12 +599,12 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
       (hQ p hp).2.2.2.1 (hQ p hp).2.2.2.2.2.1 (hQ p hp).2.2.2.2.2.2.1, ?_⟩
   · change (ρ p)⁻¹ * (Q p z).fst = _
     rw [hrel z, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hscale' : Δ * (Λ : ℝ) ≤ 1 / 1000000 := by
     have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 1000000 * Δ)).mp hscale
     nlinarith
-  have hρ' := lipschitzWith_normalized_scale hρ hr
+  have hρ' := DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale hρ hr
   have hpA : p ∈ A := (hQ p hp).2.2.2.2.1
   intro hmetric gR hnR f hfs hfL hfval htest
   refine ⟨?_, fun x hx hfx hη hη' => ?_⟩
@@ -643,8 +643,8 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, 0} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       let A : Set M := closure
         {x | @isEdgePoint.{uM, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
@@ -713,7 +713,7 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs p (hJE p hp)).choose_spec.2.2.2.2.1
   have hL := (hcent p hp).2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hQprops, hcl⟩ := (hcent p hp).2.2
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
   have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)

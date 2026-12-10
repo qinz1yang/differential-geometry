@@ -17,10 +17,9 @@ open scoped Manifold ContDiff Topology ENNReal Bundle
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -45,10 +44,10 @@ theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
     (hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr Real.pi_lt_four))
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 private theorem spatial_neck_transverse_edist_le
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p q : Sphere 2) :
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
@@ -59,7 +58,7 @@ private theorem spatial_neck_transverse_edist_le
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -82,7 +81,7 @@ private theorem spatial_neck_transverse_edist_le
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
 theorem SpatialNeck.edist_same_fiber_le
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p : Sphere 2)
     (ha : a ∈ Ioo (-eps⁻¹) eps⁻¹) (hb : b ∈ Ioo (-eps⁻¹) eps⁻¹) :
     riemannianEDistOf g (nk.map (p, a)) (nk.map (p, b)) ≤
@@ -104,7 +103,7 @@ theorem SpatialNeck.edist_same_fiber_le
   rwa [heq]
 
 theorem SpatialNeck.image_slab_subset_closedBall
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps r : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps r : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (hr : 0 ≤ r) (hsmall : r < eps⁻¹) :
     nk.map '' (univ ×ˢ Icc (-r) r) ⊆ riemannianClosedBallOf g x
       ((r + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) := by
@@ -144,7 +143,7 @@ theorem SpatialNeck.image_slab_subset_closedBall
   rwa [heq]
 
 theorem SpatialNeck.image_window_subset_ball
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) :
     nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ riemannianBallOf g x
       ((eps⁻¹ + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) := by
@@ -162,7 +161,7 @@ theorem SpatialNeck.image_window_subset_ball
     (Real.sqrt_pos.mpr nk.Q_pos)
 
 theorem SpatialNeck.central_sphere_subset_closedBall
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) :
     nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆
       riemannianClosedBallOf g x (7 / Real.sqrt (metricScalarAt g x)) := by
@@ -178,7 +177,7 @@ theorem SpatialNeck.central_sphere_subset_closedBall
 variable [T2Space M]
 
 theorem SpatialNeck.ball_subset_image_slab
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps r : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps r : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (hr : 0 < r) (hsmall : r < eps⁻¹) :
     riemannianBallOf g x
       (r * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) ⊆ nk.map '' (univ ×ˢ Icc (-r) r) := by

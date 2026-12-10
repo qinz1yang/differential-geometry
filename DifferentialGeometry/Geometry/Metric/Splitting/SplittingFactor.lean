@@ -27,7 +27,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold WithLp
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
 variable {M F Y : Type*} [MetricSpace M] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [MetricSpace Y]
@@ -64,8 +64,8 @@ theorem splittingFactorProductEquiv_apply (e : M ≃ᵢ WithLp 2 (F × Y))
     (p : WithLp 2 (F × {x : M // (e x).fst = 0})) :
     splittingFactorProductEquiv e p = e.symm (toLp 2 (p.fst, (e p.snd.val).snd)) := rfl
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -267,4 +267,4 @@ theorem mfderiv_val_comp_carrier
 
 end Carrier
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

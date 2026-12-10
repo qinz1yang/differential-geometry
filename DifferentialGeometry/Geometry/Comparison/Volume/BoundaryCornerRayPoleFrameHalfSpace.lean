@@ -15,14 +15,12 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 def halfSpaceMetric : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
   (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))).pullback
@@ -111,6 +109,6 @@ theorem halfSpace_corner_ray_pole_frame :
       (boundaryPoleFlowFamily G halfY v (r + a)) (Z i (r + a)),
     fun r hr => (hdom r hr).1, hFpar, hFON, hFperp⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

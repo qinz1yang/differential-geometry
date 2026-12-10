@@ -12,8 +12,8 @@ noncomputable section
 open scoped InnerProductSpace
 open Module
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
+
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -70,5 +70,5 @@ theorem linearMap_trace_eq_sum_inner_dualBasis
     _ = inner ℝ (A v) (b i) :=
       LinearMap.adjoint_inner_right A v (b i)
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner

@@ -13,8 +13,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -24,7 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientSplittingReductionTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplittingReductionCharted : ChartedSpace H F.M := F.charted
@@ -48,7 +48,7 @@ theorem negativeTimeUniversalCoverSplitting_iff_ancient_fixed_universal_cover_pr
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t)) :
     NegativeTimeUniversalCoverSplitting (I := I) F ↔
       (let _ : ConnectedSpace F.M := hconnected
-       ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+       ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
         let _ : TopologicalSpace G.M := G.topology
         let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
         let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -91,7 +91,7 @@ theorem nullPlaneUniversalCoverSplitting_iff_ancient_fixed_universal_cover_produ
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     NullPlaneUniversalCoverSplitting (I := I) F ↔
       (let _ : ConnectedSpace F.M := hconnected
-       ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+       ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
         let _ : TopologicalSpace G.M := G.topology
         let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
         let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth

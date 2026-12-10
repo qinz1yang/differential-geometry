@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_regular_height_of_labeled_sphere_product
     {E H W M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

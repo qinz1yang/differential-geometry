@@ -12,14 +12,14 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a₀ : A} {b₀ : B}
     {n : ℕ} {δ ε τ : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), a₀)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), a₀)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) (hτn : 40 * (n : ℝ) * τ ^ 2 ≤ 1) :
     ∃ Aₒ : EuclideanSpace ℝ (Fin n) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n), ∀ x ∈ ball p τ⁻¹,
       ‖(ψ.toFun x).fst‖ ≤ τ⁻¹ / 2 →
@@ -75,4 +75,4 @@ theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a
     _ ≤ τ + 24 * n * τ := add_le_add hclose hfc
     _ = (24 * n + 1) * τ := by ring
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

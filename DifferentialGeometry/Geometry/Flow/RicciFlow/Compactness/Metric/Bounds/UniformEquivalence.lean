@@ -15,8 +15,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -28,8 +28,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem ricciFlow_metric_hasDerivAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     {t : Real} (ht : t ∈ D.regular) (x : M) (v : TangentSpace I x) :
     HasDerivAt
@@ -41,8 +41,8 @@ theorem ricciFlow_metric_hasDerivAt
   exact hwithin.hasDerivAt (D.regular_mem_nhds ht)
 omit [SigmaCompactSpace M] in
 theorem ricci_directional_quotient_interval_integrable_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) (t0 t : Real)
     (hsub : Set.uIcc t0 t ⊆ D.carrier) :
@@ -62,7 +62,7 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
       (Set.uIcc t0 t) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hev :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.eval_continuous
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous
       (hA := hS.ricciCont) (P := {s : Real // s ∈ Set.uIcc t0 t})
       (τ := Subtype.val) (b := fun _ => x) continuous_subtype_val
       (fun p => hsub p.2) continuous_const (v := fun _ _ => v) (fun _ => continuous_const)
@@ -76,8 +76,8 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
   have hden : ContinuousOn (fun s : Real => (S.metric s).inner x v v) (Set.uIcc t0 t) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hev :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.eval_continuous
-      (hA := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.metricTensor_cont
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous
+      (hA := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.metricTensor_cont
         hS.smoothMetric)
       (P := {s : Real // s ∈ Set.uIcc t0 t})
       (τ := Subtype.val) (b := fun _ => x) continuous_subtype_val
@@ -85,7 +85,7 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
     refine hev.congr ?_
     intro p
     simp only [Set.domRestrict]
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   exact hnum.div hden (fun s _ => ne_of_gt ((S.metric s).pos x v hv))
 
 section FixedDomain
@@ -94,8 +94,8 @@ variable [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem metricLogDerivativeInput_of_solutions
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i) D)
     (K : Set M) (β ψ t0 A : Real)
     (hwin : Set.Icc β ψ ⊆ D.regular)
@@ -114,7 +114,7 @@ theorem metricLogDerivativeInput_of_solutions
                 (S i).ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) /
                 ((S i).metric s).inner x v v)
             MeasureTheory.volume t0 t) :
-    MetricLogDerivativeAssumptions (I := I) K β ψ t0
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricLogDerivativeAssumptions (I := I) K β ψ t0
       (fun i s => (S i).metric s)
       (fun i t x => (S i).ricciAt t x) A where
   quad_bound := ⟨hA, fun i t ht x hx v => hquad i t ht x hx v⟩
@@ -124,8 +124,8 @@ theorem metricLogDerivativeInput_of_solutions
 
 omit [SigmaCompactSpace M] in
 theorem metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i) D)
     (K : Set M) (β ψ t0 C A : Real)
     (gRef : SmoothRiemannianMetric I M)
@@ -135,7 +135,7 @@ theorem metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable
     (hA : 0 <= A)
     (hequiv0 :
       forall i : Nat,
-        MetricUniformEquivalentOn (I := I) K gRef ((S i).metric t0) C)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef ((S i).metric t0) C)
     (hquad :
       forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ -> forall x : M, x ∈ K ->
         forall v : TangentSpace I x,
@@ -150,18 +150,18 @@ theorem metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable
                 (S i).ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) /
                 ((S i).metric s).inner x v v)
             MeasureTheory.volume t0 t) :
-    MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
       (fun i s => (S i).metric s)
-      (fun t : Real => metricEquivalenceFactor C A t t0) :=
-  metricUniformEquivalentOnWindow_of_log_derivative_bound (I := I) K β ψ t0 C A gRef
+      (fun t : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor C A t t0) :=
+  DifferentialGeometry.Geometry.Metric.Convergence.Window.metricUniformEquivalentOnWindow_of_log_derivative_bound (I := I) K β ψ t0 C A gRef
     (fun i s => (S i).metric s) (fun i t x => (S i).ricciAt t x)
     ht0 hC hequiv0
     (metricLogDerivativeInput_of_solutions (I := I) S hS K β ψ t0 A hwin hA hquad hint)
 
 omit [SigmaCompactSpace M] in
 theorem metric_uniform_equivalent_on_window_of_solutions
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i) D)
     (K : Set M) (β ψ t0 C A : Real)
     (gRef : SmoothRiemannianMetric I M)
@@ -171,15 +171,15 @@ theorem metric_uniform_equivalent_on_window_of_solutions
     (hA : 0 <= A)
     (hequiv0 :
       forall i : Nat,
-        MetricUniformEquivalentOn (I := I) K gRef ((S i).metric t0) C)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef ((S i).metric t0) C)
     (hquad :
       forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ -> forall x : M, x ∈ K ->
         forall v : TangentSpace I x,
           |(S i).ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)| <=
             A * ((S i).metric t).inner x v v) :
-    MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
       (fun i s => (S i).metric s)
-      (fun t : Real => metricEquivalenceFactor C A t t0) := by
+      (fun t : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor C A t t0) := by
   exact metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable S hS K β ψ t0 C A gRef hwin ht0 hC hA hequiv0 hquad
     (fun i _x _hx v hv t ht =>
       ricci_directional_quotient_interval_integrable_of_solution
@@ -188,5 +188,5 @@ theorem metric_uniform_equivalent_on_window_of_solutions
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds

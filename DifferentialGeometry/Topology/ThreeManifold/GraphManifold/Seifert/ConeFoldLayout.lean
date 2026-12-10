@@ -14,9 +14,9 @@ open Complex
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ConeLayout
+
 
 def coreCentre : ℂ := ⟨-(201 / 1000), 993 / 1000⟩
 
@@ -392,6 +392,6 @@ theorem window_before_wallTwo (σ : ConeShape) (hθ : 0 < σ.θ₂)
   · rw [ConeShape.tTwo, div_le_iff₀ h1pos]
     nlinarith
 
-end ConeLayout
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

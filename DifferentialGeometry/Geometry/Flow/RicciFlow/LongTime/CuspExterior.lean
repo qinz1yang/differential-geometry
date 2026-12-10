@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-structure PersistentCuspExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure PersistentCuspExterior {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   truncation : (i : Fin cores.count) → HyperbolicTruncation (cores.model i)
   start : ℝ
@@ -23,7 +23,7 @@ structure PersistentCuspExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
     riemannianBallOf (cores.model i).metric
       (cores.model i).basepoint (cores.accuracy t)⁻¹
 
-def PersistentCuspExterior.region {P : OrientedThreeStage.{u}} {g : P.Metric}
+def PersistentCuspExterior.region {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (t : ℝ) : Set (postStage F.observation t).Carrier :=
   if ht : E.start ≤ t then
@@ -31,7 +31,7 @@ def PersistentCuspExterior.region {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((E.truncation i).inclusion '' ((E.truncation i).core.interior : Set (E.truncation i).core.Carrier)))ᶜ
   else univ
 
-structure PrescribedCuspMeridian {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure PrescribedCuspMeridian {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   exterior : PersistentCuspExterior cores
   model : Fin cores.count
@@ -39,7 +39,7 @@ structure PrescribedCuspMeridian {P : OrientedThreeStage.{u}} {g : P.Metric}
   loop : freeLoop Torus
   embedded : Topology.IsEmbedding loop
   smooth : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop)
-  geodesic : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+  geodesic : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
     ((exterior.truncation model).cusp port).torusMetric (loopLift loop)
   primitive : ∃ e : FundamentalGroup Torus (loop 0) ≃*
       Multiplicative ℤ × Multiplicative ℤ, e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)
@@ -53,7 +53,7 @@ structure PrescribedCuspMeridian {P : OrientedThreeStage.{u}} {g : P.Metric}
   spans : ∀ t (ht : exterior.start ≤ t), ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
     isExteriorSpanningDisk (exterior.region t) (transported t ht) u
 
-def PrescribedCuspMeridian.loopAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
+def PrescribedCuspMeridian.loopAfter {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (M : PrescribedCuspMeridian cores) (T : ℝ) (hT : M.exterior.start ≤ T)
     (t : ℝ) (ht : T ≤ t) : freeLoop (postStage F.observation t).Carrier :=

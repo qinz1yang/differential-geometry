@@ -323,7 +323,7 @@ private theorem isLocalDiffeomorphAt_uncappingInteriorMap_outer_of_eq
   have hg' : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (C.coreBoundaryExtension b e v) y.val := hy.symm ▸ hg
   have hloc := (DifferentialGeometry.isLocalDiffeomorph_subtype_val C.uncappingInterior y).comp
     (𝓡 3) M.Carrier hg'
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := (C.coreBoundaryExtension b e v) ∘ Subtype.val) _ hloc
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := (C.coreBoundaryExtension b e v) ∘ Subtype.val) _ hloc
   have htarget : ∀ᶠ w : C.uncappingInterior in 𝓝 y, w.val ∈ Q.target :=
     continuous_subtype_val.continuousAt.preimage_mem_nhds (Q.open_target.mem_nhds hyQ)
   have hVin : ∀ᶠ w : C.uncappingInterior in 𝓝 y, Q.symm w.val ∈ V :=

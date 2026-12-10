@@ -46,12 +46,11 @@ end
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -59,7 +58,6 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -82,10 +80,10 @@ theorem secComp_zero_kernel
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     secChartComp (I := I) (M := M) r s S α Idx Jdx y = 0 := by
   rw [secComp_apply_mem (I := I) (M := M) r s S α Idx Jdx hy_target]
-  have hzero := chartPushed_eq_zero_off_chartImagePOUTsupport
+  have hzero := Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport
     (I := I) (M := M) α
     (secCompRaw (I := I) (M := M) r s S α Idx Jdx)
     hy_target hy_off
@@ -107,7 +105,7 @@ theorem secCompLimit_ae_zero
         h_cauchy α Idx Jdx =ᵐ[
       (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)] 0 := by
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)] 0 := by
   have h_v := secCompLimit_tendsto (I := I) (M := M)
     r s k hp u h_cauchy α Idx Jdx
   have h_eLp : Tendsto
@@ -135,12 +133,12 @@ theorem secCompLimit_ae_zero
     exact h_eLp_le_wkp.trans (hN n hn)
   have hΩ : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have hC : MeasurableSet (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
+  have hC : MeasurableSet (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
   have hzero : ∀ n, ∀ᵐ y ∂(volume : Measure
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α),
-      y ∉ chartImagePOUTsupport (I := I) (M := M) α →
+      y ∉ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α →
         secChartComp (I := I) (M := M) r s (u n).1 α Idx Jdx y = 0 := by
     intro n
     filter_upwards [ae_restrict_mem hΩ] with y hy hyC
@@ -150,13 +148,13 @@ theorem secCompLimit_ae_zero
   have h' : ∀ᵐ x ∂((volume : Measure
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α)).restrict
-          (chartImagePOUTsupport (I := I) (M := M) α)ᶜ,
+          (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)ᶜ,
       secCompLimit (I := I) (M := M) r s k hp u h_cauchy α Idx Jdx x = 0 :=
     (ae_restrict_iff' hC.compl).2 h
   change ∀ᵐ x ∂(volume : Measure
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α),
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α),
       secCompLimit (I := I) (M := M) r s k hp u h_cauchy α Idx Jdx x = 0
   simpa only [Measure.restrict_restrict hC.compl, Set.sdiff_eq, Set.inter_comm] using h'
 
@@ -180,7 +178,7 @@ theorem secCompRep_ae
         h_cauchy α Idx Jdx := by
   unfold secCompRep
   exact compactRep_ae
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
     (secCompLimit_ae_zero (I := I) (M := M)
       r s k hp hp_top u h_cauchy α Idx Jdx)
 
@@ -264,10 +262,10 @@ theorem secCompRep_support
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tsupport (secCompRep (I := I) (M := M) r s k hp u
       h_cauchy α Idx Jdx) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
+      Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α := by
   unfold secCompRep
   exact compactRep_support
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed _
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed _
 
 end Tensor
 end Sobolev

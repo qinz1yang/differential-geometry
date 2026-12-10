@@ -13,27 +13,27 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem exists_tolerance_alternative_eq_neck_of_spatialNeck (C1 C2 : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧
-    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-      [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+      [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
       (epsc epsb eps : ℝ) (y : M) (W : SpatialCanonicalWitness g epsc C1 C2 y),
       W.capTubeHasNeckChart epsb → epsb ≤ 1 / 1000 → eps ≤ eta →
-      Nonempty (SpatialNeck g eps y) →
+      Nonempty (Neck.SpatialNeck g eps y) →
       ∃ neck : SpatialLocalNeck g epsc y W.domain.carrier,
         W.alternative = SpatialCanonicalAlternative.neck neck := by
   set C := max C2 1 with hCdef
   set D := 4 * max C1 0 with hDdef
   have hC : 0 < C := lt_of_lt_of_le one_pos (le_max_right _ _)
-  obtain ⟨eta₀, heta₀, hsep⟩ := exists_neck_cap_separation_tolerance_of_subset
+  obtain ⟨eta₀, heta₀, hsep⟩ := Neck.exists_neck_cap_separation_tolerance_of_subset
     (C := C) (D := D) (c := C⁻¹) hC (by positivity) (inv_pos.mpr hC)
   set r := 4 * max C1 1 with hrdef
   have hr : 0 < r := by positivity
@@ -148,4 +148,4 @@ theorem exists_tolerance_alternative_eq_neck_of_spatialNeck (C1 C2 : ℝ) :
     exact disjoint_left.mp hdisj (interior_subset W.center_inside)
       ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

@@ -16,13 +16,12 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,28 +29,29 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} : Prop :=
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
-      {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
+      {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
       {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
         ((K n).time (Fin.last (K n).eventCount)) (K n).horizon} →
       (_ : ∀ n, G n = ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl) →
-      {Q T₀ tK : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
+      {Q T₀ tK : ℕ → ℝ} → {p pF : ℕ → Surgery.Topology.CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (p n)} →
-      (_ : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) →
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)} →
+      (_ : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) →
       {yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier} →
       {a₀ : ℕ → ℝ} →
-      (_ : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+      (_ : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (_ : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (_ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -75,10 +75,10 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         (G n).flow.scalar (t n) (yG n)) →
       (_ : ∀ n, ¬ ∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
         (hl : i.succ ≤ Fin.last (K n).eventCount)
-        (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl
           (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤
@@ -93,27 +93,27 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
           (Kh n).isParabolicallyRmControlledBall v
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
             (ϱ / Real.sqrt (R n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               (scaleMetric (R n) (hRpos n) ((Kh n).stageMetric ((Kh n).activeStage v) v))
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ϱ) →
       {aP : ℝ} → (haP : 0 < aP) →
       (hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
         ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, aP ≤ a ∧
-          InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x) →
+          Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (hTnK : ∀ n, (Tn n : ℝ) ≤ tK n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
-      (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)) →
       (L : ℕ → ℝ) → (_ : Tendsto L atTop atTop) →
       (Cg : ℝ) → (_ : 2 ≤ Cg) →
@@ -137,7 +137,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -175,7 +175,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) →
       (_ : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -185,7 +185,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -227,7 +227,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) →
       (hclosGF : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -237,7 +237,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -299,7 +299,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) →
         (∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -309,7 +309,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -351,7 +351,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) →
         (∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -361,7 +361,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -398,9 +398,9 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
         ∀ x₂ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (v : ℝ) = σ n + σ' / R n →
-        ∀ (tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvt) x₁)
-          (tr₂ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+          (tr₂ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvt) x₂),
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -422,7 +422,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
 theorem rings_body_with_decoupled_witness {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
-    (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
+    (hεX : ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ Surgery.Topology.crossingNeckAccuracy.{u})
     {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁) (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
     (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
@@ -435,8 +435,8 @@ theorem rings_body_with_decoupled_witness {η₁ : ℝ}
   intro σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace
     L hL Cg _hCg hgood hwin hdistC _κ _Aκ hκ _r _ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hanchor0
     hbcadC hclock hsmall hhalf ha₀ hRa hRQ hsel
-  have hRt := tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
-  have hparams := exists_params Q
+  have hRt := LongTime.Local.tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
+  have hparams := LongTime.exists_params Q
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := hparams
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
@@ -479,10 +479,10 @@ theorem rings_body_with_decoupled_witness {η₁ : ℝ}
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
       (hi : T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ)
       (hl : i.succ ≤ Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
-      (A : BackwardPointTrace ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i.succ
+      (A : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i.succ
         (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hl (yG n))
       (b : (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
           (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).window x ∧
@@ -565,13 +565,13 @@ theorem rings_body_with_decoupled_witness {η₁ : ℝ}
       (fun _ => rfl) (ts := ts) (σ := σ) hσ' Tn aSeed haT hsT has pT seedTrace hclock hsmall hhalf
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ := hseedData
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
-  have hpinX := hpinX_of_initial (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
+  have hpinX := LongTime.hpinX_of_initial (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (fun n => (K n).prefixAt_time_last _)
     (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     htl htK (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) ha₀ hHI' Hs rfl
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (p n) := fun n e he =>
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (p n) := fun n e he =>
     ((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) e he).extendHorizon
       (t n) (((K n).prefixAt_time_last (Fin.last (K n).eventCount)).symm.le.trans (htl n).le)
       ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -648,6 +648,6 @@ theorem rings_body_with_decoupled_witness {η₁ : ℝ}
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX
     hsepE hfinE hsel
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

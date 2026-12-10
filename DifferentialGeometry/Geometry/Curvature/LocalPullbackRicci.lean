@@ -28,8 +28,8 @@ set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -65,10 +65,10 @@ theorem metricRm04StdAt_localPullMetric
   have hU : (U : Set M) ⊆ Phi.source := Set.Subset.rfl
   let V : Opens N := ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
   let Psi : U ≃ₘ⟮I, J⟯ V :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
   let xu : U := ⟨x, hx⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hrange : Set.range Psi = Set.univ := Psi.surjective.range_eq
   let : SigmaCompactSpace V := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range Psi.continuous)
@@ -83,10 +83,10 @@ theorem metricRm04StdAt_localPullMetric
       hnear.mfderiv_eq
     ext v
     rw [hdf]
-    exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       Phi hU y v
   have hmetric : (localPullMetric (I := I) (J := J) g f hf).restrictOpen U =
-      Diffeomorph.pullbackMetricCross (g.restrictOpen V) Psi := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Psi := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     have hv : (mfderiv I J Psi y v : F) = mfderiv I J f (y : M) v :=
@@ -98,7 +98,7 @@ theorem metricRm04StdAt_localPullMetric
     have hs := congrArg₂ (fun u z : F => g.inner (f (y : M)) u z) hv hw
     have hl := localPullMetric_inner g f hf (y : M)
       (v : TangentSpace I (y : M)) (w : TangentSpace I (y : M))
-    have hr := Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Psi y v w
+    have hr := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Psi y v w
     exact hl.trans (hr.trans (hp.trans hs)).symm
   have h := metricRm04Standard_pullbackCross (g.restrictOpen V) Psi xu X Y Z W
   rw [← hmetric] at h

@@ -11,7 +11,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 theorem finite_isFreeGroup_subsingleton (G : Type u) [Group G]
     [IsFreeGroup G] [Finite G] : Subsingleton G := by
@@ -74,4 +74,4 @@ theorem finite_coprodI_exists_surjective_factor {ι : Type u} (M : ι → Type v
   exact ⟨i, hi, coprodI_of_surjective_of_others_trivial M i
     (finite_coprodI_other_subsingleton M i)⟩
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

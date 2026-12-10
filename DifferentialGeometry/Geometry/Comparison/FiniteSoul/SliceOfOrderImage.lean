@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry (coneDeriv hasFDerivAt_cone coneDeriv_injective)
 
@@ -155,9 +155,9 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   obtain ⟨c, hac, hcW', hHc⟩ : ∃ c : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E (k : WithTop ℕ∞),
       j a ∈ c.source ∧ c.source ⊆ W' ∧ EqOn H c c.source := by
     rcases eq_or_ne k ⊤ with rfl | hktop
-    · exact Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    · exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
         (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hW'open haW' hHW' hinv
-    · exact Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    · exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
         (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) (by exact_mod_cast hk) (by exact_mod_cast hktop)
         hW'open haW' hHW' (hinv _ haW')
   let V : Set F := j ⁻¹' c.source
@@ -230,7 +230,7 @@ theorem IsEmbeddedSliceOfOrder.smul_image {k : ℕ∞} {S : Set E} {d : ℕ}
     IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (k : WithTop ℕ∞) d ((fun x : E => t • x) '' S) := by
   let e : E ≃L[ℝ] E := ContinuousLinearEquiv.smulLeft (Units.mk0 t ht)
   let P : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E (k : WithTop ℕ∞) :=
-    DifferentialGeometry.PartialDiffeomorph.ofLE e.toDiffeomorph.toPartialDiffeomorph
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e.toDiffeomorph.toPartialDiffeomorph
       (by exact_mod_cast le_top)
   have him := hS.image P (fun x _ => mem_univ x)
   have heq : (P : E → E) '' S = (fun x : E => t • x) '' S := Set.image_congr' (fun _ => rfl)
@@ -358,4 +358,4 @@ theorem IsEmbeddedSliceOfOrder.exists_open_inter_subset {k : WithTop ℕ∞} (hk
 
 end Carrier
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

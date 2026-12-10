@@ -8,8 +8,8 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Filter _root_.Topology
 
@@ -34,7 +34,7 @@ theorem exists_c_inf_convergent_subsequence
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
         MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf :=
-  exists_cInf_subseq Φ hΦ hbdd
+  Compactness.exists_cInf_subseq Φ hΦ hbdd
 
 omit [FiniteDimensional ℝ E] in
 theorem comp_eq_id_of_mapCInfConvergenceOnCompacts
@@ -66,9 +66,9 @@ theorem exists_smooth_inverse_limit_subsequence
         MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf ∧
         MapCInfConvergenceOnCompacts Set.univ (fun k => Ψ (φ k)) Ψinf ∧
         (∀ x, Ψinf (Φinf x) = x) ∧ (∀ y, Φinf (Ψinf y) = y) := by
-  obtain ⟨φ1, Φinf, hφ1, hΦinf, hΦconv⟩ := exists_cInf_subseq Φ hΦ hbΦ
+  obtain ⟨φ1, Φinf, hφ1, hΦinf, hΦconv⟩ := Compactness.exists_cInf_subseq Φ hΦ hbΦ
   obtain ⟨φ2, Ψinf, hφ2, hΨinf, hΨconv⟩ :=
-    exists_cInf_subseq (fun k => Ψ (φ1 k)) (fun k => hΨ (φ1 k)) (hbΨ.comp_subseq φ1)
+    Compactness.exists_cInf_subseq (fun k => Ψ (φ1 k)) (fun k => hΨ (φ1 k)) (hbΨ.comp_subseq φ1)
   have hΦconv' : MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ1 (φ2 k))) Φinf :=
     hΦconv.comp_subseq hφ2
   refine ⟨φ1 ∘ φ2, Φinf, Ψinf, hφ1.comp hφ2, hΦinf, hΨinf, hΦconv', hΨconv, ?_, ?_⟩
@@ -148,7 +148,7 @@ theorem exists_c_inf_convergent_subsequence_on
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) Φinf U ∧
         MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf :=
-  exists_cInf_subseq_on hU Φ hΦ hbdd
+  Compactness.exists_cInf_subseq_on hU Φ hΦ hbdd
 
 theorem exists_smooth_inverse_limit_subsequence_on
     {U : Set E} {V : Set F} (hU : IsOpen U) (hV : IsOpen V)
@@ -163,9 +163,9 @@ theorem exists_smooth_inverse_limit_subsequence_on
         MapCInfConvergenceOnCompacts V (fun k => Ψ (φ k)) Ψinf ∧
         (∀ x ∈ U, Φinf x ∈ V → Ψinf (Φinf x) = x) ∧
         (∀ y ∈ V, Ψinf y ∈ U → Φinf (Ψinf y) = y) := by
-  obtain ⟨φ1, Φinf, hφ1, hΦinf, hΦconv⟩ := exists_cInf_subseq_on hU Φ hΦ hbΦ
+  obtain ⟨φ1, Φinf, hφ1, hΦinf, hΦconv⟩ := Compactness.exists_cInf_subseq_on hU Φ hΦ hbΦ
   obtain ⟨φ2, Ψinf, hφ2, hΨinf, hΨconv⟩ :=
-    exists_cInf_subseq_on hV (fun k => Ψ (φ1 k)) (fun k => hΨ (φ1 k)) (hbΨ.comp_subseq φ1)
+    Compactness.exists_cInf_subseq_on hV (fun k => Ψ (φ1 k)) (fun k => hΨ (φ1 k)) (hbΨ.comp_subseq φ1)
   have hΦconv' : MapCInfConvergenceOnCompacts U (fun k => Φ (φ1 (φ2 k))) Φinf :=
     hΦconv.comp_subseq hφ2
   refine ⟨φ1 ∘ φ2, Φinf, Ψinf, hφ1.comp hφ2, hΦinf, hΨinf, hΦconv', hΨconv, ?_, ?_⟩
@@ -176,5 +176,5 @@ theorem exists_smooth_inverse_limit_subsequence_on
     exact comp_eq_id_of_mapCInfConvergenceOnCompacts_on hU hΦconv' hΦinf.continuousOn hΨconv
       (fun k y' hy' => hRight (φ1 (φ2 k)) y' hy') hy hΨy
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

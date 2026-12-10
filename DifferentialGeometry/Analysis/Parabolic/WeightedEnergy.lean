@@ -7,19 +7,19 @@ public import DifferentialGeometry.Geometry.TensorField.Smoothness
 @[expose] public section
 section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise_eq_inner0S
-  tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS (tensorInnerPointwise_eq_inner0S)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Elliptic
+namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral DifferentialGeometry.RicciFlow
+open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -31,13 +31,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (χ : C^∞⟮I, M; ℝ⟯) (hχ : HasCompactSupport (χ : M → ℝ))
-    (S : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
+    (S : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
     {η : ℝ} (hη : 0 < η) :
     let A := metricNabla0S (I := I) g S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 s x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
     let μ := riemannianVolumeMeasure (I := I) (M := M) g
     (∫ x, χ x ^ 2 * inner0S (I := I) g x s
       (roughLap0SField (I := I) g S x) (S x) ∂μ) ≤
@@ -46,28 +46,28 @@ theorem integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport
   classical
   dsimp only
   let A := metricNabla0S (I := I) g S
-  let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 s x
+  let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   obtain ⟨Sc, hSc, hSeq⟩ := (unitScalarRSLiftCₛ (I := I) S).exists_compactly_supported_eq_nhdsSet hχ
   obtain ⟨Ac, hAc, hAeq⟩ := (unitScalarRSLiftCₛ (I := I) A).exists_compactly_supported_eq_nhdsSet hχ
-  have hsupport {k : ℕ} (F : Cₛ^∞⟮I; TensorRSModel 0 k ℝ E,
-      fun x : M => TensorRSSpace 0 k I x⟯)
+  have hsupport {k : ℕ} (F : Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 k ℝ E,
+      fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 k I x⟯)
       (hF : IsCompact (closure {x : M | F x ≠ 0})) :
-      HasCompactSupport (fun x => TensorRSSpace.toModel (F x)) := by
+      HasCompactSupport (fun x => DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (F x)) := by
     apply HasCompactSupport.of_support_subset_isCompact hF
     intro x hx
     apply subset_closure
     intro hzero
-    exact hx (by simp [hzero, TensorRSSpace.toModel_zero])
+    exact hx (by simp [hzero, DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel_zero])
   let S₀ : SmoothCcTensor g 0 s := ⟨Sc, hsupport Sc hSc⟩
   let A₀ : SmoothCcTensor g 0 (s + 1) := ⟨Ac, hsupport Ac hAc⟩
-  let B₀ := prependCovGradSlot (I := I) g 0 s χ S₀
-  have hB (x : M) : B₀.toSection x (unitZeroSec (I := I) x) = B x := by
-    rw [show B₀ = prependCovGradSlot (I := I) g 0 s χ S₀ from rfl,
-      prependCovGradSlot_toSection_apply]
+  let B₀ := Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g 0 s χ S₀
+  have hB (x : M) : B₀.toSection x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) x) = B x := by
+    rw [show B₀ = Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g 0 s χ S₀ from rfl,
+      Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot_toSection_apply]
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
     · have hS : ∀ᶠ y in 𝓝 x, Sc y = unitScalarRSLiftCₛ (I := I) S y :=
         (nhds_le_nhdsSet hx) hSeq
@@ -116,13 +116,13 @@ theorem integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport
         η * (χ x ^ 2 * normSq0S (I := I) g x (s + 1) (A x)) +
           η⁻¹ * normSq0S (I := I) g x (s + 1) (B x) := by
     have hp := normSq0S_nonneg (I := I) g x (s + 1) ((η * χ x) • A x + B x)
-    rw [_root_.DifferentialGeometry.Tensor0SBundle.normSq0S_add,
+    rw [_root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add,
       normSq0S_eq_inner,
-      _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left,
-      _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_right,
+      _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_left,
+      _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_right,
       ← normSq0S_eq_inner,
-      _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left,
-      _root_.DifferentialGeometry.Tensor0SBundle.inner0S_comm g x (s + 1) (A x) (B x)] at hp
+      _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_left,
+      _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_comm g x (s + 1) (A x) (B x)] at hp
     have hdiv := div_nonneg hp hη.le
     have halgebra (a b c : ℝ) :
         ((η * χ x) * ((η * χ x) * a) + 2 * ((η * χ x) * b) + c) / η =
@@ -137,7 +137,7 @@ theorem integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport
   rw [integral_neg, integral_const_mul,
     integral_add (hAA.const_mul η) (hBB.const_mul η⁻¹),
     integral_const_mul, integral_const_mul] at hi
-  have hg := integral_sq_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSupport
+  have hg := Elliptic.integral_sq_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSupport
     (I := I) g s χ hχ S A
   change (∫ x, χ x ^ 2 * inner0S (I := I) g x s
       (roughLap0SField (I := I) g S x) (S x) ∂μ) =
@@ -149,24 +149,23 @@ theorem integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport
       η⁻¹ * (∫ x, normSq0S (I := I) g x (s + 1) (B x) ∂μ)
   linarith
 
-end DifferentialGeometry.Analysis.Elliptic
+end DifferentialGeometry.Analysis.Parabolic
 end
 end
 
 noncomputable section
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
+open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 open scoped _root_.Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -176,20 +175,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 noncomputable def cutoffGradientTerm
     (χ : C^∞⟮I, M; ℝ⟯)
-    (S : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) (x : M) :
-    Tensor0SSpace 5 I x :=
-  (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    (S : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) (x : M) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 5 I x :=
+  (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
     ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
       (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-    (unitZeroSec (I := I) (M := M) x)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
 
 theorem cutoff_energy_deriv_le
     (g : SmoothRiemannianMetric I M)
     (χ : C^∞⟮I, M; ℝ⟯) (hχ : HasCompactSupport (χ : M → ℝ))
-    (S : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
-    (U : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5)
-    (F : (x : M) → Tensor0SSpace 4 I x)
-    (Sdot : ℝ → (x : M) → Tensor0SSpace 4 I x)
+    (S : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
+    (U : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5)
+    (F : (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (Sdot : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
     (energy : ℝ → ℝ) (ρ rateRest R : ℝ → M → ℝ)
     {t ε δ η C_A C_U C_rem C_rest : ℝ}
     (hε : 0 < ε) (hη : 0 < η)
@@ -228,9 +227,9 @@ theorem cutoff_energy_deriv_le
     exact hx (by simp [hzero])
   have hiR := hi (hRcont)
   have hiE := hi (hρcont)
-  have hiL := hi ((contMDiff_inner0S (I := I) (M := M) g
+  have hiL := hi ((DifferentialGeometry.Geometry.TensorField.contMDiff_inner0S (I := I) (M := M) g
     (roughLap0SField (I := I) g S) S).continuous)
-  have hiV := hi ((contMDiff_inner0S (I := I) (M := M) g
+  have hiV := hi ((DifferentialGeometry.Geometry.TensorField.contMDiff_inner0S (I := I) (M := M) g
     (covDiv0SField (I := I) g U) S).continuous)
   have hiD := hi (normSq0S_cont (I := I) (M := M) g A)
   have hpoint (x : M) : χ x ^ 2 * R t x ≤
@@ -243,7 +242,7 @@ theorem cutoff_energy_deriv_le
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
     · have hr := hRate x hx
       have hm := hF x hx
-      have hpair := _root_.DifferentialGeometry.Tensor0SBundle.two_inner0S_le
+      have hpair := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.two_inner0S_le
         (I := I) g x 4 (F x) (S x)
       have hs := hS x hx
       have heq : R t x = rateRest t x +

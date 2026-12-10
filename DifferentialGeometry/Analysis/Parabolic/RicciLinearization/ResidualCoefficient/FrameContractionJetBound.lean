@@ -11,30 +11,23 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.B
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,7 +50,7 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
   obtain ⟨C, hC, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   let Km : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (movingMetricPairTraceOperator (I := I) (M := M) g g)
+    (Tensor.CovGrad.Metric.MovingPairTrace.movingMetricPairTraceOperator (I := I) (M := M) g g)
   let fr : ℝ := Module.finrank ℝ E
   let K : ℝ := C * Km * (fr * fr)
   have hKm : 0 ≤ Km := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
@@ -69,11 +62,11 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
   let τ : Equiv.Perm (Fin 4) :=
     Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ
   let D : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g τ G
+    Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g τ G
   let S : SmoothCcTensor g 2 6 :=
-    slotExtendIter (I := I) (M := M) g 0 4 2 D
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2 D
   let R : SmoothCcTensor g 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation S
+    Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation S
   have hD :
       covariantJetNormSq (I := I) (M := M) g 2 D =
         covariantJetNormSq (I := I) (M := M) g 2 G := by
@@ -84,11 +77,11 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
         fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 D) := by
     have hfr : (0 : ℝ) ≤ Module.finrank ℝ E := Nat.cast_nonneg _
     change covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4 D)) ≤
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4 D)) ≤
       fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 D)
     exact (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 5
-        (Φ := slotExtend (I := I) (M := M) g 0 4 D)).trans
+        (Φ := OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4 D)).trans
       (mul_le_mul_of_nonneg_left
         (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 4 (Φ := D)) hfr)
   have hR :
@@ -96,32 +89,32 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
         covariantJetNormSq (I := I) (M := M) g 2 S := by
     simpa only [R] using
       covariantJetNormSq_rsDomDomCongrSection (I := I) (M := M) g
-        CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation S
+        TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation S
   have href :
       decompositionKernelContractionMonomialField
           (I := I) (M := M) g g G σ =
-        ccOperatorFieldComp (I := I) (M := M) g 2 6 2
-          (movingMetricPairTraceOperator (I := I) (M := M) g g) R := by
-    have htrace : secondMetricPairTraceOperator (I := I) (M := M) g g =
-        movingMetricPairTraceOperator (I := I) (M := M) g g := by
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+          (Tensor.CovGrad.Metric.MovingPairTrace.movingMetricPairTraceOperator (I := I) (M := M) g g) R := by
+    have htrace : TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g g =
+        Tensor.CovGrad.Metric.MovingPairTrace.movingMetricPairTraceOperator (I := I) (M := M) g g := by
       apply SmoothCcTensor.ext
       apply ContMDiffSection.ext
       intro x
       rfl
-    have hperm : CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation = CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation := by
+    have hperm : TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation = TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation := by
       rfl
     have hbase :=
-      decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp
+      TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp
         (I := I) (M := M) g g G σ
     rw [htrace, hperm] at hbase
     simpa only [R, S, D, τ] using hbase
   rw [href]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
-          (movingMetricPairTraceOperator (I := I) (M := M) g g) R) ≤
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+          (Tensor.CovGrad.Metric.MovingPairTrace.movingMetricPairTraceOperator (I := I) (M := M) g g) R) ≤
       C * covariantJetNormSq (I := I) (M := M) g 2
-          (movingMetricPairTraceOperator (I := I) (M := M) g g) *
+          (Tensor.CovGrad.Metric.MovingPairTrace.movingMetricPairTraceOperator (I := I) (M := M) g g) *
         covariantJetNormSq (I := I) (M := M) g 2 R :=
       happ _ _
     _ = C * Km * covariantJetNormSq (I := I) (M := M) g 2 S := by
@@ -134,9 +127,9 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
       simp only [K]
       ring
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
 end

@@ -49,7 +49,6 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
@@ -85,7 +84,7 @@ theorem cuttingCollar_orientation_ratio {L : ℝ} (hL : 0 < L)
             (radialCollarOrientationMap L (cuttingCollarWidth (δ b.1)))
             (radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos (hδ b.1))) q).symm.toLinearEquiv.trans K.toLinearEquiv)
           (Orientation.reindex ℝ BufferedBoundaryOrientation.E3 (finCongr (by simp)) oE) =
-            (DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation o).orientation
+            (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation o).orientation
               (f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q)) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
@@ -121,7 +120,7 @@ theorem cuttingCollar_orientation_ratio {L : ℝ} (hL : 0 < L)
         exact tangentOrientationEquiv_symm C.symm.toLinearEquiv _
       rw [hC]
       exact cutCoreSmoothOrientation_pushforward (𝓡 3) (by simp) hδ f hf hdisj hs o _
-    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation_apply]
+    rw [DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation_apply]
     exact DifferentialGeometry.orientation_map_inverse_trans_of_tangentOrientationEquiv
       (by simp) R.toLinearEquiv K.toLinearEquiv oc hR hK
 
@@ -139,11 +138,9 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 abbrev E1 := EuclideanSpace ℝ (Fin 1)
 
@@ -230,7 +227,7 @@ theorem mfderiv_buffered_outward_eq_neg_collar
   rw [heq]
   exact map_neg (mfderiv BufferedBoundaryOrientation.CollarModel (𝓡 3) (f b.1) p) (0, Topology.boolSign b.2)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -244,11 +241,9 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace BufferedBoundaryOrientation.E3 M]
   [IsManifold (𝓡 3) ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ}
@@ -275,7 +270,7 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
         (cuttingCollarSmoothOrientation (𝓡 3) (by simp) hδ f hf hdisj hs b o).val q) →
     ∀ (z : BufferedBoundaryOrientation.S2) (v w : BufferedBoundaryOrientation.E2),
       let β := (T).boundarySphere b ∘ a
-      let oo := (TangentOrientationSection.ofSmoothOrientation o).orientation (β z)
+      let oo := (Background.TangentOrientationSection.ofSmoothOrientation o).orientation (β z)
       0 < (oo.someBasis (by change Fintype.card (Fin 3) = Module.finrank ℝ BufferedBoundaryOrientation.E3; simp)).det
         ![mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3) (originalTubularMap (hδ b.1) (hδ1 b.1) (f b.1))
             (a z, TubeSystem.boundaryLevel b.2)
@@ -309,7 +304,7 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
   have hh := basisDet_boundary_pos_iff_signed_of_radial_frame A.toLinearEquiv R.toLinearEquiv K.toLinearEquiv
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
     (Orientation.reindex ℝ BufferedBoundaryOrientation.E3 (finCongr (by simp)) oE)
-    ((TangentOrientationSection.ofSmoothOrientation o).orientation
+    ((Background.TangentOrientationSection.ofSmoothOrientation o).orientation
       (f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q))) (by simp)
     (if b.2 then (1 : ℝˣ) else -1) hL.ne' hratio hA z.val
     (mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z v)
@@ -327,7 +322,7 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
       (a z, Topology.boolSign b.2 + Topology.boolSign b.2 * 0)
     congr 1
     cases b.2 <;> norm_num [TubeSystem.boundaryLevel, Topology.boolSign]
-  change 0 < (((TangentOrientationSection.ofSmoothOrientation o).orientation (β z)).someBasis _).det _ ↔ _
+  change 0 < (((Background.TangentOrientationSection.ofSmoothOrientation o).orientation (β z)).someBasis _).det _ ↔ _
   rw [hp]
   erw [hout, htv, htw]
   have hKa (x : BufferedBoundaryOrientation.E2 × E1) : K.toLinearEquiv x = mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3)
@@ -338,7 +333,7 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
   · rfl
   · cases b.2 <;> simp
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 

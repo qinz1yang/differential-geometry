@@ -12,17 +12,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
 
-open Bundle _root_.Manifold Set TopologicalSpace
+
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped ContDiff _root_.Manifold NNReal _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -30,15 +28,15 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-namespace BoundedGeometryNormalChartData
+
 
 omit [CompleteSpace E] in
 theorem exists_center_of_mass_scale
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
     (hre : hd.RealizesDistance)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M) :
@@ -47,11 +45,11 @@ theorem exists_center_of_mass_scale
         (E × E) →L[Real] (E × E))‖₊
     let T : NNReal := N⁻¹
     ∃ aMin : Real, 0 < aMin ∧
-      ∀ {D : Real} (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-        (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
-        ∃ q : LiveSlot L pb r → NNReal,
-          ∃ δ : LiveSlot L pb r → Real,
-            (∀ gamma : LiveSlot L pb r,
+      ∀ {D : Real} (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+        (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
+        ∃ q : Gluing.CenterMap.LiveSlot L pb r → NNReal,
+          ∃ δ : Gluing.CenterMap.LiveSlot L pb r → Real,
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
               let rho := aMin * hd.mu Rgamma
               0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
@@ -63,10 +61,10 @@ theorem exists_center_of_mass_scale
                 N * (T - PhaseFlow.phaseErr
                     (d.phaseK (2 * q gamma)))⁻¹ *
                     PhaseFlow.phaseErr (d.phaseK (2 * q gamma)) < 1 / 24) ∧
-            ∀ᶠ n in Filter.atTop, ∀ gamma : LiveSlot L pb r,
+            ∀ᶠ n in Filter.atTop, ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
               let rho := aMin * hd.mu Rgamma
-              let x := seqCenterD hd P L n (gamma.1 : Nat)
+              let x := Gluing.CenterMap.seqCenterD hd P L n (gamma.1 : Nat)
               letI : TopologicalSpace (X.obj (L.φ n)).M :=
                 (X.obj (L.φ n)).topology
               letI : ChartedSpace H (X.obj (L.φ n)).M :=
@@ -79,10 +77,10 @@ theorem exists_center_of_mass_scale
               letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
                 (X.obj (L.φ n)).t2TangentBundle
               ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-                IsNormalDiag (I := I) (X.obj (L.φ n))
+                NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ n))
                     (hcomplete.complete (L.φ n))
                     x (q gamma) (δ gamma) e (c := d.chart (L.φ n) x) ∧
-                  NormalDiagFence (I := I) (X.obj (L.φ n))
+                  NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ n))
                     x (q gamma) e (c := d.chart (L.φ n) x) ∧
                   ApproximatesLinearOn
                     (e.symm : E × E → E × E)
@@ -102,7 +100,7 @@ theorem exists_center_of_mass_scale
     d.exists_min_scale hcomplete hconn
   refine ⟨aMin, haMin, ?_⟩
   intro D P L pb r
-  have hslot : ∀ gamma : LiveSlot L pb r,
+  have hslot : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       ∃ (q : NNReal) (δ : Real),
         let Rgamma := L.rInf (gamma.1 : Nat) + 1
         let rho := aMin * hd.mu Rgamma
@@ -123,9 +121,9 @@ theorem exists_center_of_mass_scale
             letI : T2Space (TangentBundle I (X.obj k).M) :=
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-              IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+              NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
                   x q δ e (c := d.chart k x) ∧
-                NormalDiagFence (I := I) (X.obj k) x q e
+                NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn
                   (e.symm : E × E → E × E)
@@ -171,15 +169,15 @@ theorem exists_center_of_mass_scale
     rcases hdata gamma with
       ⟨hq, hδ, hrho, hqMin, hqWide, hqAcc, herr, hinvErr, _hbranch⟩
     exact ⟨hq, hδ, hrho, hqMin, hqWide, hqAcc, herr, hinvErr⟩
-  filter_upwards [liveCenters_rInf hd P hre L pb r] with n hn
+  filter_upwards [Gluing.Source.liveCenters_rInf hd P hre L pb r] with n hn
   intro gamma
   rcases hdata gamma with
     ⟨_hq, _hδ, _hrho, _hqMin, _hqWide, _hqAcc, _herr, _hinvErr,
       hbranch⟩
-  exact hbranch (L.φ n) (seqCenterD hd P L n (gamma.1 : Nat))
+  exact hbranch (L.φ n) (Gluing.CenterMap.seqCenterD hd P L n (gamma.1 : Nat))
     (hn gamma).le
 
-end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

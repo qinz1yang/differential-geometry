@@ -15,22 +15,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem boundary_decomposition_zero_sublevels
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
@@ -46,7 +41,7 @@ theorem boundary_decomposition_zero_sublevels
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -55,21 +50,21 @@ theorem boundary_decomposition_zero_sublevels
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
       ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
       ∀ δ₀ : ℝ, 0 < δ₀ → δ₀ ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
-        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
-        (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (B : ∀ n, Collapse.NearlyCuspidalBoundary (W n) (g n) K (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))),
+        (∀ n, Collapse.boundaryVolumeCollapsed (W n) (g n) (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (∀ n, curvatureDerivativesControlled (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        BoundaryCollarCompletionWithOrientation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
+        Collapse.BoundaryCollarCompletionWithOrientation (W n) (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
           (n : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN :=
-  exists_boundaryCollar_and_zeroModelRankTwoZeroSublevelsLocalChartFamily K hK A hA
+  LocalExport.exists_boundaryCollar_and_zeroModelRankTwoZeroSublevelsLocalChartFamily K hK A hA
 
 theorem boundary_decomposition_zero_sublevels_succ
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
@@ -85,7 +80,7 @@ theorem boundary_decomposition_zero_sublevels_succ
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -94,23 +89,23 @@ theorem boundary_decomposition_zero_sublevels_succ
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
       ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
       ∀ δ₀ : ℝ, 0 < δ₀ → δ₀ ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
-        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
-        (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (B : ∀ n, Collapse.NearlyCuspidalBoundary (W n) (g n) K (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))),
+        (∀ n, Collapse.boundaryVolumeCollapsed (W n) (g n) (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (∀ n, curvatureDerivativesControlled (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        BoundaryCollarCompletionWithOrientation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
+        Collapse.BoundaryCollarCompletionWithOrientation (W n) (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
           ((n + 1 : ℕ) : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ'
           βd εN := by
   obtain ⟨δ3, hδ3, a₂, ha₂, hT3⟩ := boundary_decomposition_zero_sublevels K hK A hA
-  obtain ⟨δP, hδP, hpair⟩ := volume_and_curvature_data_at_scale.{0}
+  obtain ⟨δP, hδP, hpair⟩ := Collapse.volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ3 δP, lt_min hδ3 hδP, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   specialize hT3 γ hγ hγ1
   obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3
@@ -141,7 +136,7 @@ theorem boundary_decomposition_zero_sublevels_succ
   specialize hT3 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
   obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ := hT3
   refine ⟨V, hTV, δ, hδ, hδδ', fun Lmax hLmax βd εN hβd hεN => ?_⟩
-  obtain ⟨hw', hw'c⟩ := volume_bounds hΛ hw hwc
+  obtain ⟨hw', hw'c⟩ := Collapse.volume_bounds hΛ hw hwc
   have hK2 : 2 ≤ K := le_trans (by decide) hK
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   refine ((hev Lmax hLmax βd εN hβd hεN).and ((hnR.eventually_ge_atTop 3).and
@@ -155,11 +150,11 @@ theorem boundary_decomposition_zero_sublevels_succ
     refine (inv_le_comm₀ hn0 hw').mpr ?_
     rw [hcast]
     exact hn.2.2.trans (le_add_of_nonneg_right zero_le_one)
-  exact BoundaryCollarCompletionWithOrientation.mono_index (idx := (n : ℝ))
+  exact Collapse.BoundaryCollarCompletionWithOrientation.mono_index (idx := (n : ℝ))
     (fun ρ hρ hρw p hp => (hpair (W n) (g n) K _ hK2
-      (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
-      ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-      (hcoll n) (hder n) hA hn3 (boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n))
+      (Collapse.boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
+      ((Collapse.boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
+      (hcoll n) (hder n) hA hn3 (Collapse.boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n))
       hinv hw'c p (hρ p) (hρw p).le).2.2.2 hp) hn.1
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

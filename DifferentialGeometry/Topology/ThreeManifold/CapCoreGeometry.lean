@@ -117,10 +117,10 @@ section CapCoreBallReplacement
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 
 universe u
@@ -130,9 +130,9 @@ variable {Z M : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T3Spac
 
 theorem CapCore.nonempty_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω)
-    (b : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
-    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
-    (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
+    (b : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
+    (G : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hG : closedBall (0 : ThreeSpace) 1 ⊆ G.source)
     (hbΩ : b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -142,8 +142,8 @@ theorem CapCore.nonempty_ball_replacement
       G '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪
       G '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ (J : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
-        (D : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace ThreeSpace ∞),
+      ∃ (J : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
+        (D : Diffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace ThreeSpace ∞),
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪ G '' closedBall (0 : ThreeSpace) 1 ∧
         D '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
@@ -151,21 +151,21 @@ theorem CapCore.nonempty_ball_replacement
         ∃ O : Set Z, IsOpen O ∧ Ω \ b '' Metric.ball (0 : ThreeSpace) 1 ⊆ O ∧
           O ⊆ P.source ∧ EqOn J P O := by
   obtain ⟨J, D, hJ, hJimage, hD, hcap, O, hO, hKO, hOP, hJP⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_ball_replacement_eqOn_complement
+    DifferentialGeometry.Topology.ThreeManifold.exists_partialDiffeomorph_ball_replacement_eqOn_complement
       b P G hb hG cap.isCompact_carrier hbΩ hP hboundary hinter
   refine ⟨?_, J, D, hJ, hJimage, hD, hcap, O, hO, hKO, hOP, hJP⟩
   rw [← hJimage]
   exact cap.image_of_partialDiffeomorph J hJ
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Topology.ThreeManifold
 
 section
 
 open Set Metric Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 
 universe u
@@ -175,8 +175,8 @@ variable {Z M : Type u} {ι : Type*}
 
 theorem CapCore.nonempty_finite_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω) (s : Finset ι)
-    (b : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
-    (G : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
+    (b : ι → PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
+    (G : ι → PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hb : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (b i).source)
     (hG : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (G i).source)
     (hbΩ : ∀ i ∈ s, b i '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -184,7 +184,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       (b i '' closedBall (0 : ThreeSpace) 1) (b j '' closedBall (0 : ThreeSpace) 1)))
     (hdisG : (s : Set ι).Pairwise (fun i j => Disjoint
       (G i '' closedBall (0 : ThreeSpace) 1) (G j '' closedBall (0 : ThreeSpace) 1)))
-    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+    (P : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
     (hP : Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1 ⊆ P.source)
     (hboundary : ∀ i ∈ s,
       P '' (b i '' sphere (0 : ThreeSpace) 1) = G i '' sphere (0 : ThreeSpace) 1)
@@ -192,7 +192,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       G i '' closedBall (0 : ThreeSpace) 1 ⊆ G i '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
       ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ J : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞,
+      ∃ J : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel Z M ∞,
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
           ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1 ∧
@@ -202,13 +202,13 @@ theorem CapCore.nonempty_finite_ball_replacement
         ∃ O : Set Z, IsOpen O ∧ (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ⊆ O ∧
           O ⊆ P.source ∧ EqOn J P O := by
   obtain ⟨J,hJ,himage,hballs,O,hO,hKO,hOP,hJP⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_finite_ball_replacement_eqOn_complement
+    DifferentialGeometry.Topology.ThreeManifold.exists_partialDiffeomorph_finite_ball_replacement_eqOn_complement
       s b G hb hG cap.isCompact_carrier hbΩ hdisb hdisG P hP hboundary hinter
   refine ⟨?_,J,hJ,himage,hballs,O,hO,hKO,hOP,hJP⟩
   rw [← himage]
   exact cap.image_of_partialDiffeomorph J hJ
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 end
@@ -223,22 +223,21 @@ open Set Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 
-variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
+variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ Z]
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation.nonempty_realProjectiveThree_homeomorph
-    (pr : ProjectivePresentation Z) : Nonempty (RealProjectiveThreeSpace ≃ₜ Z) := by
-  have hloc : IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation.nonempty_realProjectiveThree_homeomorph
+    (pr : ThreeManifold.ProjectivePresentation Z) : Nonempty (RealProjectiveThreeSpace ≃ₜ Z) := by
+  have hloc : IsLocalDiffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel ∞ pr.quotient := by
     intro x
     apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
       isOpen_univ (mem_univ x) pr.smooth.contMDiffOn
-    exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeSpaceModel pr.quotient x).toLinearMap
+    exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel pr.quotient x).toLinearMap
       (pr.local_diffeo x)).toContinuousLinearEquiv, rfl⟩
   let f : C(Sphere 3, Z) := ⟨pr.quotient, pr.smooth.continuous⟩
   let q : C(Sphere 3, RealProjectiveThreeSpace) :=
@@ -252,15 +251,15 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation
     (realProjectiveSpaceQuotientMap_eq_iff (x := x) (y := y)).trans (pr.fibers x y).symm
   exact ⟨(hq.homeomorph.symm.trans (Homeomorph.Quotient.congrRight hker)).trans hf.homeomorph⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation.not_simplyConnectedSpace_ball_complement
-    (pr : ProjectivePresentation Z)
-    (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation.not_simplyConnectedSpace_ball_complement
+    (pr : ThreeManifold.ProjectivePresentation Z)
+    (ball : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
     (hball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source) :
     ¬ SimplyConnectedSpace ((ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ : Set Z) := by
   intro h
-  obtain ⟨d⟩ := ProjectivePresentation.nonempty_realProjectiveThree_homeomorph pr
+  obtain ⟨d⟩ := ThreeManifold.ProjectivePresentation.nonempty_realProjectiveThree_homeomorph pr
   let _ : T2Space Z := d.t2Space
-  let c : BallChart 3 ThreeSpaceModel Z := ⟨ball, hball⟩
+  let c : BallChart 3 ThreeManifold.CapCore.ThreeSpaceModel Z := ⟨ball, hball⟩
   let _ : SimplyConnectedSpace Z := c.simplyConnectedSpace_iff_punctured.mpr h
   let _ : SimplyConnectedSpace RealProjectiveThreeSpace := d.toHomotopyEquiv.simplyConnectedSpace
   let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
@@ -271,15 +270,14 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem nonempty_capCore_preimage_opens {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {X : Set N} (cap : CapCore X)
     (O : TopologicalSpace.Opens N) (hXO : X ⊆ O) :
     Nonempty (CapCore (Subtype.val ⁻¹' X : Set O)) := by
   obtain ⟨x, hx⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := CapCore.ThreeSpaceModel) O
     ⟨⟨x, hXO hx⟩⟩
   have hinc_target : inc.target = (O : Set N) :=
     O.openPartialHomeomorphSubtypeCoe_target _
@@ -299,11 +297,11 @@ private theorem nonempty_capCore_preimage_opens {N : Type*} [TopologicalSpace N]
   exact hinc_target.symm ▸ hXO hy
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [ChartedSpace ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
 
 theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set M}
     (cap : CapCore K) :
-    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
+    ∃ F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
       F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
   cases cap with
@@ -311,7 +309,7 @@ theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set
   | projective Z pr b hb F hF hK =>
     have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
       (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
-    exact ((DifferentialGeometry.Geometry.Neck.ProjectivePresentation.not_simplyConnectedSpace_ball_complement pr) b hb
+    exact ((DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation.not_simplyConnectedSpace_ball_complement pr) b hb
       (DifferentialGeometry.Topology.Manifold.simplyConnectedSpace_ball_complement_of_closed_image
         b F hb1 hF
         (CapCore.isCompact_carrier (CapCore.projective Z pr b hb F hF rfl)).isClosed)).elim
@@ -320,15 +318,15 @@ end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_ball_of_componentwiseSimplyConnected
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_ball_of_componentwiseSimplyConnected
     (hsc : ∀ x : M, SimplyConnectedSpace (connectedComponent x))
-    {K : Set M} (cap : CapCore K) :
-    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
+    {K : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) :
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
       F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace ThreeSpace M
@@ -341,7 +339,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_ball_of_compone
     cap U hKU
   obtain ⟨F, hF, hFK⟩ :=
     DifferentialGeometry.Topology.ThreeManifold.exists_ball_of_simplyConnected_capCore capU
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U
     ⟨⟨x, hKU hx⟩⟩
   refine ⟨F.trans inc, (fun z hz => ⟨hF hz, mem_univ _⟩), ?_⟩
   change (inc ∘ F) '' Metric.closedBall (0 : ThreeSpace) 1 = K
@@ -448,17 +446,17 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 private theorem exists_partial_diffeomorph_with_cap_core_of_punctured_projective_diffeomorph
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (ball : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace RealProjectiveThreeSpace ∞)
+    (e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮ThreeManifold.CapCore.ThreeSpaceModel, ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (ball : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace RealProjectiveThreeSpace ∞)
     (hball : _root_.Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
     (hcenter : ball 0 = realProjectiveThreeSpacePuncture) :
-    ∃ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel RealProjectiveThreeSpace M ∞,
+    ∃ F : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel RealProjectiveThreeSpace M ∞,
       F.source = {q | q ≠ realProjectiveThreeSpacePuncture} ∧
       (∀ q : PuncturedRealProjectiveThreeSpace, F q.val = e q) ∧
       Nonempty (CapCore (F '' (ball '' _root_.Metric.ball (0 : ThreeSpace) 1)ᶜ)) := by
@@ -469,8 +467,8 @@ private theorem exists_partial_diffeomorph_with_cap_core_of_punctured_projective
       ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
     let y := twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture (z,0)
     exact ⟨⟨realProjectiveSpaceQuotientMap y.val,y.property⟩⟩
-  let G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M RealProjectiveThreeSpace ∞ :=
-    PartialDiffeomorph.liftTargetOpen (U := O) e.symm.toPartialDiffeomorph rfl
+  let G : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel M RealProjectiveThreeSpace ∞ :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (U := O) e.symm.toPartialDiffeomorph rfl
   let F := G.symm
   have hFsource : F.source = {q | q ≠ realProjectiveThreeSpacePuncture} := rfl
   have hFe (q : PuncturedRealProjectiveThreeSpace) : F q.val = e q := by
@@ -488,8 +486,8 @@ private theorem exists_partial_diffeomorph_with_cap_core_of_punctured_projective
     exact hq ⟨0, by simp, hcenter.trans heq.symm⟩
   let Z := ULift.{u} RealProjectiveThreeSpace
   let : ChartedSpace ThreeSpace Z := Topology.uliftChartedSpace _ _
-  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z := Topology.isManifold_ulift Topology.Manifold.ThreeSpaceModel _
-  let lift : RealProjectiveThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel,Topology.Manifold.ThreeSpaceModel⟯ Z := Topology.uliftDiffeomorph Topology.Manifold.ThreeSpaceModel _
+  let : IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ Z := Topology.isManifold_ulift ThreeManifold.CapCore.ThreeSpaceModel _
+  let lift : RealProjectiveThreeSpace ≃ₘ⟮ThreeManifold.CapCore.ThreeSpaceModel,ThreeManifold.CapCore.ThreeSpaceModel⟯ Z := Topology.uliftDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel _
   let bp := ball.trans lift.toPartialDiffeomorph
   let fp := lift.symm.toPartialDiffeomorph.trans F
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
@@ -539,9 +537,9 @@ private theorem exists_partial_diffeomorph_with_cap_core_of_punctured_projective
 
 theorem nonempty_cap_core_diagonal_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (d : ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
-    Nonempty (CapCore (d '' (Geometry.cylinderDiagonalQuotientMap ''
+    Nonempty (CapCore (d '' (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap ''
       (univ ×ˢ Icc (-L) L)))) := by
   let E := Geometry.cylinderDiagonalQuotientDiffeomorph
   let e := E.symm.trans d
@@ -551,17 +549,17 @@ theorem nonempty_cap_core_diagonal_slab
     (by rw [realProjectiveThreeAffineBall_apply, realProjectiveThreeAffineBallMap_zero])
   have heq : F '' (realProjectiveThreeAffineBall L hL.ne' ''
       _root_.Metric.ball (0 : ThreeSpace) 1)ᶜ =
-      d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
+      d '' (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
     rw [realProjectiveThreeAffineBall_complement_eq_slab_image hL, Set.image_image,
       Set.image_image]
     apply Set.image_congr
     intro p hp
-    have hh := hFe (E (Geometry.cylinderDiagonalQuotientMap p))
-    have hproj : (E (Geometry.cylinderDiagonalQuotientMap p)).val =
+    have hh := hFe (E (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))
+    have hproj : (E (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)).val =
         realProjectiveSpaceQuotientMap
           (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture p).val := rfl
     rw [hproj] at hh
-    change F _ = d (E.symm (E (Geometry.cylinderDiagonalQuotientMap p))) at hh
+    change F _ = d (E.symm (E (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))) at hh
     simpa only [Diffeomorph.symm_apply_apply] using hh
   rw [heq] at hcore
   exact hcore
@@ -577,18 +575,18 @@ section PartialDiffeomorphConnected
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
 universe u
 
-theorem PartialDiffeomorph.image_connectedComponent_of_subset_source {M N : Type u}
+theorem Topology.ThreeManifold.PartialDiffeomorph.image_connectedComponent_of_subset_source {M N : Type u}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [CompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [T2Space N]
-    (e : _root_.PartialDiffeomorph Topology.Manifold.ThreeSpaceModel
-      Topology.Manifold.ThreeSpaceModel M N ∞)
+    (e : _root_.PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel
+      ThreeManifold.CapCore.ThreeSpaceModel M N ∞)
     {x : M} (h : connectedComponent x ⊆ e.source) :
     (e : M → N) '' connectedComponent x = connectedComponent (e x) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M

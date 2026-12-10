@@ -21,8 +21,8 @@ variable {E M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem norm_deriv_comp_le_mul_riemannianCurveSpeed
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {P : M → F} {C : ℝ≥0}
     (hP : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 P)
@@ -41,8 +41,8 @@ private theorem norm_deriv_comp_le_mul_riemannianCurveSpeed
 
 variable [FiniteDimensional ℝ E] [T3Space M] [CompleteSpace F]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_curve_energy_bound_of_contMDiff_of_hasCompactSupport
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {P : M → F}
     (hP : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 P) (hPc : HasCompactSupport P) :

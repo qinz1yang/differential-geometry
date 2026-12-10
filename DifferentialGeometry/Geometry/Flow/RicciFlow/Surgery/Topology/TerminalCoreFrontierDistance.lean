@@ -17,7 +17,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -47,13 +48,14 @@ theorem TerminalLimitMetric.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefo
     L.eventually_riemannianEDistOf_lt x y hxy] with t ht hxt hyt hd
   exact DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
     (g := G.flow.metric t) (f := G.flow.scalar t)
-    ((scalarSmoothOfSolution G.flow t).of_le (by simp))
+    ((RicciFlow.scalarSmoothOfSolution G.flow t).of_le (by simp))
     Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
     (show riemannianEDistOf (G.flow.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -87,4 +89,4 @@ theorem ofReal_lt_riemannianEDistOf_frontier_of_gradientBoundBefore {D : OneStep
   exact D.terminal.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefore hgrad hqm hxμ hwμ hball
 
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

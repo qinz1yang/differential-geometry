@@ -23,7 +23,7 @@ theorem exists_circle_variation_of_periodic_lipschitz
     ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, |t| < ε →
       ∃ δ : loopCircle ≃ₜ loopCircle,
         (∀ s : ℝ, δ (s : loopCircle) = ((s + t * ψ s : ℝ) : loopCircle)) ∧
-        IsWeaklyMonotoneOnce (⟨δ, δ.continuous⟩ : C(loopCircle, loopCircle)) ∧
+        DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (⟨δ, δ.continuous⟩ : C(loopCircle, loopCircle)) ∧
         ∃ K L : ℝ≥0, LipschitzWith K δ ∧ LipschitzWith L δ.symm := by
   refine ⟨(2 * ((C : ℝ) + 1))⁻¹, inv_pos.mpr (by positivity), ?_⟩
   intro t ht
@@ -50,7 +50,7 @@ theorem exists_circle_variation_of_periodic_lipschitz
     have hc := mul_le_mul_of_nonneg_right hsmall.le (sub_nonneg.mpr hxy)
     dsimp only [F]
     nlinarith
-  obtain ⟨e, L, he, hL⟩ := DifferentialGeometry.Analysis.exists_homeomorph_affinePeriodic_of_lowerSlope
+  obtain ⟨e, L, he, hL⟩ := DifferentialGeometry.Topology.Homeomorph.exists_homeomorph_affinePeriodic_of_lowerSlope
     hfc hfp (by norm_num : (0 : ℝ) < 1 / 2) hlower
   have hep : ∀ s, e (s + 1) = e s + 1 := by simpa only [he] using hfp
   have hemono : Monotone e := by
@@ -94,7 +94,7 @@ theorem mem_weaklyMonotoneDiskCompetitors_comp_of_boundary_reparametrization
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : u ∈ weaklyMonotoneDiskCompetitors g γ)
     (φ : C(closedDisk, closedDisk)) {K : ℝ≥0} (hφ : LipschitzWith K φ)
-    (δ : C(loopCircle, loopCircle)) (hδ : IsWeaklyMonotoneOnce δ)
+    (δ : C(loopCircle, loopCircle)) (hδ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce δ)
     (hboundary : ∀ θ, φ (diskBoundary θ) = diskBoundary (δ θ)) :
     u.comp φ ∈ weaklyMonotoneDiskCompetitors g γ ∧
       diskTrace (u.comp φ) = (diskTrace u).comp δ := by
@@ -117,7 +117,7 @@ theorem disk_energy_inf_le_comp_of_boundary_reparametrization
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : u ∈ weaklyMonotoneDiskCompetitors g γ)
     (φ : C(closedDisk, closedDisk)) {K : ℝ≥0} (hφ : LipschitzWith K φ)
-    (δ : C(loopCircle, loopCircle)) (hδ : IsWeaklyMonotoneOnce δ)
+    (δ : C(loopCircle, loopCircle)) (hδ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce δ)
     (hboundary : ∀ θ, φ (diskBoundary θ) = diskBoundary (δ θ)) :
     sInf ((fun v : C(closedDisk, M) => riemannianDiskEnergy g v) ''
       weaklyMonotoneDiskCompetitors g γ) ≤ riemannianDiskEnergy g (u.comp φ) := by
@@ -180,7 +180,7 @@ private theorem isWeaklyMonotoneOnce_symm_of_circle_variation
     {t : ℝ} (ht : |t| * (C : ℝ) < 1 / 2)
     (δ : loopCircle ≃ₜ loopCircle)
     (hδ : ∀ s : ℝ, δ (s : loopCircle) = ((s + t * ψ s : ℝ) : loopCircle)) :
-    IsWeaklyMonotoneOnce (⟨δ.symm, δ.symm.continuous⟩ : C(loopCircle, loopCircle)) := by
+    DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (⟨δ.symm, δ.symm.continuous⟩ : C(loopCircle, loopCircle)) := by
   let F : ℝ → ℝ := fun s => s + t * ψ s
   have hfc : Continuous F := continuous_id.add (continuous_const.mul hψ.continuous)
   have hfp : ∀ s, F (s + 1) = F s + 1 := by
@@ -199,7 +199,7 @@ private theorem isWeaklyMonotoneOnce_symm_of_circle_variation
     have hc := mul_le_mul_of_nonneg_right ht.le (sub_nonneg.mpr hxy)
     dsimp only [F]
     nlinarith
-  obtain ⟨e, L, he, hL⟩ := exists_homeomorph_affinePeriodic_of_lowerSlope
+  obtain ⟨e, L, he, hL⟩ := DifferentialGeometry.Topology.Homeomorph.exists_homeomorph_affinePeriodic_of_lowerSlope
     hfc hfp (by norm_num : (0 : ℝ) < 1 / 2) hlower
   have heperiod : ∀ s, e (s + 1) = e s + 1 := by simpa only [he] using hfp
   have hemono : Monotone e := by
@@ -210,7 +210,7 @@ private theorem isWeaklyMonotoneOnce_symm_of_circle_variation
   have helift : ∀ s : ℝ, δ (s : loopCircle) = (e s : loopCircle) := by
     intro s
     rw [hδ, he]
-  exact isWeaklyMonotoneOnce_symm_of_monotone_lift δ e helift hemono heperiod
+  exact DifferentialGeometry.Topology.LoopSpace.isWeaklyMonotoneOnce_symm_of_monotone_lift δ e helift hemono heperiod
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

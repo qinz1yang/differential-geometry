@@ -15,9 +15,9 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+
+
 
 universe u
 
@@ -25,7 +25,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace MFDerivAlongCurve
+
 
 theorem chartCoord_mfderiv_along_curve_eq_fderiv
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
@@ -290,8 +290,8 @@ theorem exists_finite_chartPullback_subcover
     chartPullback_cover_compact (γ := γ)
   exact hs.elim_finite_subcover_image hopen hcover
 
-end MFDerivAlongCurve
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative

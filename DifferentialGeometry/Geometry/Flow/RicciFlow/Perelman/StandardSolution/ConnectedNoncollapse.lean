@@ -51,11 +51,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -175,14 +174,14 @@ variable {E F M : Type*}
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_connected
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (time : RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) (time : ℝ) ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) (time : ℝ) ⊆ D.regular)
@@ -195,10 +194,10 @@ theorem fixed_terminal_ball_noncollapsed_connected
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
       intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
         (hcomplete 0 ⟨le_rfl, hT.le⟩) p)
-    (B : FlowMetricBall S time)
+    (B : Noncollapsing.FlowMetricBall S time)
     (hballSlab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
-      B.radius ^ 4 * FlowMetricBall.rmNormSq S t z ≤ 1) :
+      B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t z ≤ 1) :
     B.IsKappaNoncollapsed
       (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c) := by
   let n := Module.finrank ℝ E

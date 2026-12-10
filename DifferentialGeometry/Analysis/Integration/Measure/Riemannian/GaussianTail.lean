@@ -12,12 +12,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 universe u uE uH
 
@@ -33,8 +33,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem volume_edistOf_ball_le
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -99,8 +99,8 @@ private theorem volume_edistOf_ball_le
     hmodel r hrpos.le] at hvol
   simpa only [C, n, mul_assoc, mul_left_comm, mul_comm] using hvol
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lintegral_gaussian_riemannianEDistOf_le [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -131,7 +131,7 @@ theorem lintegral_gaussian_riemannianEDistOf_le [ConnectedSpace M]
     (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
   let : MetricSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace
       (I := I) (M := M)
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro x v
@@ -150,7 +150,7 @@ theorem lintegral_gaussian_riemannianEDistOf_le [ConnectedSpace M]
       ext y
       simp only [Metric.mem_ball, mem_ofPred_eq]
       rw [dist_comm]
-      rw [DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+      rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
         (I := I) (M := M) p y]
       exact (ENNReal.lt_ofReal_iff_toReal_lt
         (riemannianEDistOf_ne_top (I := I) g p y)).symm
@@ -163,7 +163,7 @@ theorem lintegral_gaussian_riemannianEDistOf_le [ConnectedSpace M]
       dist p y = (riemannianEDistOf (I := I) g p y).toReal := by
     rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
     exact
-      DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+      DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
         (I := I) (M := M) p y
   have htail : (Metric.ball p (N : ℝ))ᶜ =
       {y : M | (N : ℝ) ≤
@@ -174,7 +174,7 @@ theorem lintegral_gaussian_riemannianEDistOf_le [ConnectedSpace M]
   rw [htail] at hgauss
   simpa only [hdist, C, n] using hgauss
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 
@@ -187,12 +187,12 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 universe u uE uH
 
@@ -278,7 +278,7 @@ theorem exists_uniform_exp_neg_tail_bound_of_quadratic_lower_bound
     (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
   let : MetricSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace
       (I := I) (M := M)
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro x v
@@ -292,7 +292,7 @@ theorem exists_uniform_exp_neg_tail_bound_of_quadratic_lower_bound
       ext y
       simp only [Metric.mem_ball, mem_ofPred_eq]
       rw [dist_comm]
-      rw [DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+      rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
         (I := I) (M := M) p y]
       exact (ENNReal.lt_ofReal_iff_toReal_lt
         (riemannianEDistOf_ne_top (I := I) g p y)).symm
@@ -302,7 +302,7 @@ theorem exists_uniform_exp_neg_tail_bound_of_quadratic_lower_bound
       dist p y = (riemannianEDistOf (I := I) g p y).toReal := by
     rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
     exact
-      DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+      DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
         (I := I) (M := M) p y
   have hgen := hN M (riemannianVolumeMeasure (I := I) (M := M) g) p ell hball
     (fun x => by
@@ -310,7 +310,7 @@ theorem exists_uniform_exp_neg_tail_bound_of_quadratic_lower_bound
       exact hlower x)
   simpa only [hdist] using hgen
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 

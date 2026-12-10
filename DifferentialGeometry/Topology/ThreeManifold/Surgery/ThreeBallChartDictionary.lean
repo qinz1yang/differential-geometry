@@ -16,7 +16,7 @@ open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -24,7 +24,7 @@ abbrev ChartE3 := EuclideanSpace ℝ (Fin 3)
 
 abbrev ChartE4 := EuclideanSpace ℝ (Fin 4)
 
-def standardNeckCapWAmbient (v : ChartE3) : ChartE3 := capRadius • v
+def standardNeckCapWAmbient (v : ChartE3) : ChartE3 := StandardNeckCutCapInstance.capRadius • v
 
 def standardNeckCapDenAmbient (v : ChartE3) : ℝ := 1 + ‖standardNeckCapWAmbient v‖ ^ 2
 
@@ -38,14 +38,14 @@ def standardNeckCapPointAmbient (side : Bool) (v : ChartE3) : ChartE4 :=
   WithLp.toLp 2 (snocR (fun i : Fin 3 => (standardNeckCapUAmbient v).ofLp i)
     (if side then -standardNeckCapCAmbient v else standardNeckCapCAmbient v))
 
-theorem standardNeckCapRadius_sq : capRadius ^ 2 = 5 / 3 := by
-  rw [capRadius, Real.sq_sqrt (by norm_num)]
+theorem standardNeckCapRadius_sq : StandardNeckCutCapInstance.capRadius ^ 2 = 5 / 3 := by
+  rw [StandardNeckCutCapInstance.capRadius, Real.sq_sqrt (by norm_num)]
 
-theorem standardNeckCapRadius_pos : 0 < capRadius :=
+theorem standardNeckCapRadius_pos : 0 < StandardNeckCutCapInstance.capRadius :=
   Real.sqrt_pos.mpr (by norm_num)
 
 theorem standardNeckCapFun_val_eq_ambient (side : Bool) (v : Topology.Manifold.ThreeBall) :
-    (standardNeckCapFun side v).1 = standardNeckCapPointAmbient side (v : ChartE3) := rfl
+    (StandardNeckCutCapInstance.standardNeckCapFun side v).1 = standardNeckCapPointAmbient side (v : ChartE3) := rfl
 
 private theorem standardNeckCapWAmbient_zero : standardNeckCapWAmbient (0 : ChartE3) = 0 := by
   rw [standardNeckCapWAmbient]
@@ -87,7 +87,7 @@ abbrev standardNeckCapInclProjection : (i : Fin 4) → ChartE3 →L[ℝ] ℝ :=
     (fun j => PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j) i
 
 abbrev standardNeckCapFrameProj : Fin 4 → (ChartE3 →L[ℝ] ℝ) :=
-  (2 * capRadius) •
+  (2 * StandardNeckCutCapInstance.capRadius) •
     (standardNeckCapInclProjection : (i : Fin 4) → ChartE3 →L[ℝ] ℝ)
 
 abbrev standardNeckCapIncl : ChartE3 →L[ℝ] ChartE4 :=
@@ -116,13 +116,13 @@ private theorem standardNeckCapInclProjection_frame (k : Fin 3) :
 
 private theorem standardNeckCapFrameProj_frame (k : Fin 3) :
     (ContinuousLinearMap.pi standardNeckCapFrameProj) (EuclideanSpace.single k (1 : ℝ))
-      = (2 * capRadius) •
+      = (2 * StandardNeckCutCapInstance.capRadius) •
           Pi.single (M := fun _ : Fin 4 => ℝ) (Fin.castSucc k) (1 : ℝ) := by
   have h := standardNeckCapInclProjection_frame k
   funext i
   rw [ContinuousLinearMap.pi_apply]
   rw [show standardNeckCapFrameProj i =
-      (2 * capRadius) • standardNeckCapInclProjection i from rfl, smul_apply]
+      (2 * StandardNeckCutCapInstance.capRadius) • standardNeckCapInclProjection i from rfl, smul_apply]
   rw [show (standardNeckCapInclProjection i) (EuclideanSpace.single k (1 : ℝ))
       = ((ContinuousLinearMap.pi standardNeckCapInclProjection)
           (EuclideanSpace.single k (1 : ℝ))) i from
@@ -131,20 +131,20 @@ private theorem standardNeckCapFrameProj_frame (k : Fin 3) :
 
 theorem standardNeckCapAmbientDeriv_basis (k : Fin 3) :
     standardNeckCapAmbientDeriv (EuclideanSpace.single k (1 : ℝ)) =
-      (2 * capRadius) •
+      (2 * StandardNeckCutCapInstance.capRadius) •
         EuclideanSpace.single (Fin.castSucc k) (1 : ℝ) := by
   rw [standardNeckCapAmbientDeriv, ContinuousLinearMap.comp_apply,
     standardNeckCapFrameProj_frame k]
   rfl
 
 theorem standardNeckCapAmbientDeriv_eq_smul_incl :
-    standardNeckCapAmbientDeriv = (2 * capRadius) • standardNeckCapIncl := by
+    standardNeckCapAmbientDeriv = (2 * StandardNeckCutCapInstance.capRadius) • standardNeckCapIncl := by
   apply ContinuousLinearMap.ext
   intro v
   rw [standardNeckCapAmbientDeriv, standardNeckCapIncl, ContinuousLinearMap.comp_apply,
     smul_apply, ContinuousLinearMap.comp_apply]
   have hpi : (ContinuousLinearMap.pi standardNeckCapFrameProj) v =
-      (2 * capRadius) •
+      (2 * StandardNeckCutCapInstance.capRadius) •
         (ContinuousLinearMap.pi standardNeckCapInclProjection) v := by
     funext i
     rw [ContinuousLinearMap.pi_apply, Pi.smul_apply, ContinuousLinearMap.pi_apply]
@@ -153,18 +153,18 @@ theorem standardNeckCapAmbientDeriv_eq_smul_incl :
   exact map_smul _ _ _
 
 private theorem standardNeckCapDenAmbient_eq (v : ChartE3) :
-    standardNeckCapDenAmbient v = 1 + capRadius ^ 2 * ‖v‖ ^ 2 := by
+    standardNeckCapDenAmbient v = 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2 := by
   rw [standardNeckCapDenAmbient, standardNeckCapWAmbient, norm_smul,
-    show ‖capRadius‖ = capRadius from
+    show ‖StandardNeckCutCapInstance.capRadius‖ = StandardNeckCutCapInstance.capRadius from
       Real.norm_of_nonneg (Real.sqrt_nonneg (5 / 3)),
     mul_pow, standardNeckCapRadius_sq]
 
 private def standardNeckCapAmbientS (v : ChartE3) : ℝ :=
-  2 * capRadius / (1 + capRadius ^ 2 * ‖v‖ ^ 2)
+  2 * StandardNeckCutCapInstance.capRadius / (1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2)
 
 private def standardNeckCapAmbientT (v : ChartE3) : ℝ :=
-  (1 - capRadius ^ 2 * ‖v‖ ^ 2) /
-    (1 + capRadius ^ 2 * ‖v‖ ^ 2)
+  (1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) /
+    (1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2)
 
 private def standardNeckCapAmbientLast (side : Bool) (v : ChartE3) : ℝ :=
   if side then -standardNeckCapCAmbient v else standardNeckCapCAmbient v
@@ -187,7 +187,7 @@ private theorem standardNeckCapCAmbient_eq (v : ChartE3) :
     standardNeckCapCAmbient v = standardNeckCapAmbientT v := by
   rw [standardNeckCapCAmbient, standardNeckCapAmbientT, standardNeckCapDenAmbient_eq,
     standardNeckCapWAmbient, norm_smul,
-    show ‖capRadius‖ = capRadius from
+    show ‖StandardNeckCutCapInstance.capRadius‖ = StandardNeckCutCapInstance.capRadius from
       Real.norm_of_nonneg (Real.sqrt_nonneg (5 / 3)),
     mul_pow, standardNeckCapRadius_sq]
 
@@ -210,11 +210,11 @@ private theorem standardNeckCapInclProjection_castSucc (j : Fin 3) :
 
 private theorem standardNeckCapAmbientDeriv_apply (v : ChartE3) (i : Fin 4) :
     (standardNeckCapAmbientDeriv v).ofLp i =
-      Fin.lastCases 0 (fun j : Fin 3 => (2 * capRadius) * v.ofLp j) i := by
+      Fin.lastCases 0 (fun j : Fin 3 => (2 * StandardNeckCutCapInstance.capRadius) * v.ofLp j) i := by
   change ((ContinuousLinearMap.pi standardNeckCapFrameProj) v) i = _
   rw [ContinuousLinearMap.pi_apply]
   rw [show standardNeckCapFrameProj i =
-      (2 * capRadius) • standardNeckCapInclProjection i from rfl, smul_apply]
+      (2 * StandardNeckCutCapInstance.capRadius) • standardNeckCapInclProjection i from rfl, smul_apply]
   cases i using Fin.lastCases with
   | last =>
       rw [standardNeckCapInclProjection_last, Fin.lastCases_last]
@@ -225,7 +225,7 @@ private theorem standardNeckCapAmbientDeriv_apply (v : ChartE3) (i : Fin 4) :
 
 private theorem standardNeckCapAmbientDeriv_norm_sq (v : ChartE3) :
     ‖standardNeckCapAmbientDeriv v‖ ^ 2 =
-      (2 * capRadius) ^ 2 * ‖v‖ ^ 2 := by
+      (2 * StandardNeckCutCapInstance.capRadius) ^ 2 * ‖v‖ ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc]
   simp only [standardNeckCapAmbientDeriv_apply, Fin.sum_univ_three, Fin.lastCases_castSucc,
     Fin.lastCases_last]
@@ -243,7 +243,7 @@ private theorem standardNeckCapPointAmbient_eq_stereo (side : Bool) :
     funext i
     cases i using Fin.lastCases with
     | last =>
-      have hden : 4 + (2 * capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      have hden : 4 + (2 * StandardNeckCutCapInstance.capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
       conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_last]
       rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
       simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
@@ -255,7 +255,7 @@ private theorem standardNeckCapPointAmbient_eq_stereo (side : Bool) :
       rw [standardNeckCapRadius_sq]
       ring
     | cast j =>
-      have hden : 4 + (2 * capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      have hden : 4 + (2 * StandardNeckCutCapInstance.capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
       conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_castSucc]
       rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
       simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
@@ -275,7 +275,7 @@ private theorem standardNeckCapPointAmbient_eq_stereo (side : Bool) :
     funext i
     cases i using Fin.lastCases with
     | last =>
-      have hden : 4 + (2 * capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      have hden : 4 + (2 * StandardNeckCutCapInstance.capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
       conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_last]
       rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
       simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
@@ -287,7 +287,7 @@ private theorem standardNeckCapPointAmbient_eq_stereo (side : Bool) :
       rw [standardNeckCapRadius_sq]
       ring
     | cast j =>
-      have hden : 4 + (2 * capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      have hden : 4 + (2 * StandardNeckCutCapInstance.capRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
       conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_castSucc]
       rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
       simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
@@ -312,11 +312,11 @@ private theorem hasFDerivAt_standardNeckCapAmbientNormSq :
 
 private theorem hasFDerivAt_standardNeckCapAmbientDen :
     HasFDerivAt (𝕜 := ℝ)
-      (fun v : ChartE3 => 1 + capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
+      (fun v : ChartE3 => 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
   have h1 : HasFDerivAt (𝕜 := ℝ)
-      (fun v : ChartE3 => capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
+      (fun v : ChartE3 => StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
     simpa using hasFDerivAt_standardNeckCapAmbientNormSq.const_mul
-      (capRadius ^ 2)
+      (StandardNeckCutCapInstance.capRadius ^ 2)
   simpa using h1.const_add 1
 
 private theorem hasFDerivAt_standardNeckCapAmbientDenInv :
@@ -324,7 +324,7 @@ private theorem hasFDerivAt_standardNeckCapAmbientDenInv :
   have hden : HasFDerivAt (𝕜 := ℝ) standardNeckCapDenAmbient 0 0 := by
     have h := hasFDerivAt_standardNeckCapAmbientDen
     rw [show standardNeckCapDenAmbient =
-        fun v : ChartE3 => 1 + capRadius ^ 2 * ‖v‖ ^ 2 from
+        fun v : ChartE3 => 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2 from
       funext standardNeckCapDenAmbient_eq]
     exact h
   have h0 : standardNeckCapDenAmbient (0 : ChartE3) ≠ 0 := by
@@ -336,9 +336,9 @@ private theorem hasFDerivAt_standardNeckCapAmbientDenInv :
 private theorem hasFDerivAt_standardNeckCapAmbientS :
     HasFDerivAt (𝕜 := ℝ) standardNeckCapAmbientS 0 0 := by
   have h := hasFDerivAt_standardNeckCapAmbientDenInv.const_mul
-    (2 * capRadius)
+    (2 * StandardNeckCutCapInstance.capRadius)
   have hfun : standardNeckCapAmbientS =
-      fun v : ChartE3 => (2 * capRadius) *
+      fun v : ChartE3 => (2 * StandardNeckCutCapInstance.capRadius) *
         (standardNeckCapDenAmbient v)⁻¹ := by
     funext v
     rw [standardNeckCapAmbientS, standardNeckCapDenAmbient_eq, div_eq_mul_inv]
@@ -348,21 +348,21 @@ private theorem hasFDerivAt_standardNeckCapAmbientS :
 private theorem hasFDerivAt_standardNeckCapAmbientT :
     HasFDerivAt (𝕜 := ℝ) standardNeckCapAmbientT 0 0 := by
   have hnum : HasFDerivAt (𝕜 := ℝ)
-      (fun v : ChartE3 => 1 - capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
+      (fun v : ChartE3 => 1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
     have h1 : HasFDerivAt (𝕜 := ℝ)
-        (fun v : ChartE3 => capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
+        (fun v : ChartE3 => StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) 0 0 := by
       simpa using hasFDerivAt_standardNeckCapAmbientNormSq.const_mul
-        (capRadius ^ 2)
+        (StandardNeckCutCapInstance.capRadius ^ 2)
     simpa using h1.const_sub 1
   have hprod := hnum.mul hasFDerivAt_standardNeckCapAmbientDenInv
   have hfun : standardNeckCapAmbientT = fun v : ChartE3 =>
-      (1 - capRadius ^ 2 * ‖v‖ ^ 2) *
+      (1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) *
         (standardNeckCapDenAmbient v)⁻¹ := by
     funext v
     rw [standardNeckCapAmbientT, standardNeckCapDenAmbient_eq, div_eq_mul_inv]
-  rw [show ((fun v : ChartE3 => 1 - capRadius ^ 2 * ‖v‖ ^ 2) *
+  rw [show ((fun v : ChartE3 => 1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) *
       fun v : ChartE3 => (standardNeckCapDenAmbient v)⁻¹) =
-      fun v : ChartE3 => (1 - capRadius ^ 2 * ‖v‖ ^ 2) *
+      fun v : ChartE3 => (1 - StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) *
         (standardNeckCapDenAmbient v)⁻¹ from by
     funext v
     rw [Pi.mul_apply]] at hprod
@@ -387,13 +387,13 @@ private theorem hasFDerivAt_standardNeckCapAmbientLast (side : Bool) :
 
 private theorem hasFDerivAt_standardNeckCapAmbientComponent (j : Fin 3) :
     HasFDerivAt (𝕜 := ℝ) (standardNeckCapAmbientComponent j)
-      ((2 * capRadius) •
+      ((2 * StandardNeckCutCapInstance.capRadius) •
         PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j) 0 := by
   have hproj : HasFDerivAt (𝕜 := ℝ) (fun v : ChartE3 => v.ofLp j)
       (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j) 0 := by
     simpa using (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j).hasFDerivAt
   have h := hasFDerivAt_standardNeckCapAmbientS.mul hproj
-  have h0 : standardNeckCapAmbientS (0 : ChartE3) = 2 * capRadius := by
+  have h0 : standardNeckCapAmbientS (0 : ChartE3) = 2 * StandardNeckCutCapInstance.capRadius := by
     rw [standardNeckCapAmbientS]
     norm_num
   have hz : (0 : ChartE3).ofLp j = 0 := rfl
@@ -437,7 +437,7 @@ private theorem hasFDerivAt_ofLp_standardNeckCapPointAmbient (side : Bool) :
       rfl
     rw [hfun]
     rw [show standardNeckCapFrameProj (Fin.castSucc j) =
-        (2 * capRadius) •
+        (2 * StandardNeckCutCapInstance.capRadius) •
           PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j from by
       rw [standardNeckCapFrameProj, Pi.smul_apply,
         show standardNeckCapInclProjection (Fin.castSucc j) =
@@ -478,15 +478,15 @@ private theorem snocR_eq_lastCases {n : ℕ} (f : Fin n → ℝ) (a : ℝ) :
   · rw [snocR_castSucc, Fin.lastCases_castSucc]
 
 private theorem contDiff_standardNeckCapDenTerm :
-    ContDiff ℝ ∞ (fun v : ChartE3 => capRadius ^ 2 * ‖v‖ ^ 2) :=
+    ContDiff ℝ ∞ (fun v : ChartE3 => StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) :=
   contDiff_const.mul (contDiff_id.norm_sq (𝕜 := ℝ))
 
 private theorem contDiff_standardNeckCapDen :
-    ContDiff ℝ ∞ (fun v : ChartE3 => 1 + capRadius ^ 2 * ‖v‖ ^ 2) :=
+    ContDiff ℝ ∞ (fun v : ChartE3 => 1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2) :=
   contDiff_const.add contDiff_standardNeckCapDenTerm
 
 private theorem standardNeckCapDenNe (v : ChartE3) :
-    1 + capRadius ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+    1 + StandardNeckCutCapInstance.capRadius ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
 
 private theorem contDiff_standardNeckCapUAmbient : ContDiff ℝ ∞ standardNeckCapUAmbient := by
   have h : ContDiff ℝ ∞ (standardNeckCapAmbientS • (id : ChartE3 → ChartE3)) :=
@@ -528,7 +528,7 @@ def standardNeckCapAmbient (side : Bool) (v : Topology.Manifold.ThreeBall) : Cha
 
 theorem standardNeckCapAmbient_eq (side : Bool) :
     standardNeckCapAmbient side =
-      fun v : Topology.Manifold.ThreeBall => ((standardNeckCapFun side v : Sphere 3) : ChartE4) := by
+      fun v : Topology.Manifold.ThreeBall => ((StandardNeckCutCapInstance.standardNeckCapFun side v : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) : ChartE4) := by
   funext v
   exact (standardNeckCapFun_val_eq_ambient side v).symm
 
@@ -538,46 +538,46 @@ theorem contMDiff_standardNeckCapAmbient (side : Bool) :
     Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.contMDiff
 
 theorem contMDiff_standardNeckCapFun (side : Bool) :
-    ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun side) := by
-  have hmem : ∀ v : Topology.Manifold.ThreeBall, standardNeckCapAmbient side v ∈ Sphere 3 := by
+    ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (StandardNeckCutCapInstance.standardNeckCapFun side) := by
+  have hmem : ∀ v : Topology.Manifold.ThreeBall, standardNeckCapAmbient side v ∈ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 := by
     intro v
     rw [standardNeckCapAmbient_eq side]
-    exact (standardNeckCapFun side v).2
+    exact (StandardNeckCutCapInstance.standardNeckCapFun side v).2
   have h := (contMDiff_standardNeckCapAmbient side).codRestrict_sphere (n := 3) hmem
-  rwa [show Set.codRestrict (standardNeckCapAmbient side) (Sphere 3) hmem =
-      standardNeckCapFun side from
+  rwa [show Set.codRestrict (standardNeckCapAmbient side) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) hmem =
+      StandardNeckCutCapInstance.standardNeckCapFun side from
     funext fun v => Subtype.ext (standardNeckCapFun_val_eq_ambient side v).symm] at h
 
 theorem mdifferentiableAt_standardNeckCapFun (side : Bool) :
-    MDifferentiableAt (𝓡∂ 3) (𝓡 3) (standardNeckCapFun side) 0 :=
+    MDifferentiableAt (𝓡∂ 3) (𝓡 3) (StandardNeckCutCapInstance.standardNeckCapFun side) 0 :=
   (contMDiff_standardNeckCapFun side).contMDiffAt.mdifferentiableAt (by norm_num)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (standardNeckCapSum standardNeckCapSum_eq_inl_of standardNeckCapSum_eq_inr_of)
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance (standardNeckCapSum standardNeckCapSum_eq_inl_of standardNeckCapSum_eq_inr_of)
 
 abbrev standardNeckBoundaryFalse : standardNeckTubeSystem.Boundary := (PUnit.unit, false)
 
 abbrev standardNeckBoundaryTrue : standardNeckTubeSystem.Boundary := (PUnit.unit, true)
 
 theorem standardNeckCapping_cap_apply_false (v : Topology.Manifold.ThreeBall) :
-    standardNeckCapping.cap standardNeckBoundaryFalse v = Sum.inl (standardNeckCapFun false v) := by
-  rw [show standardNeckCapping.cap standardNeckBoundaryFalse =
+    StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse v = Sum.inl (StandardNeckCutCapInstance.standardNeckCapFun false v) := by
+  rw [show StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse =
       standardNeckCapSum standardNeckBoundaryFalse from rfl, standardNeckCapSum_eq_inl_of (by simp)]
   rfl
 
 theorem standardNeckCapping_cap_apply_true (v : Topology.Manifold.ThreeBall) :
-    standardNeckCapping.cap (PUnit.unit, true) v = Sum.inr (standardNeckCapFun true v) := by
-  rw [show standardNeckCapping.cap (PUnit.unit, true) =
+    StandardNeckCutCapInstance.standardNeckCapping.cap (PUnit.unit, true) v = Sum.inr (StandardNeckCutCapInstance.standardNeckCapFun true v) := by
+  rw [show StandardNeckCutCapInstance.standardNeckCapping.cap (PUnit.unit, true) =
       standardNeckCapSum (PUnit.unit, true) from rfl, standardNeckCapSum_eq_inr_of (by simp)]
   rfl
 
 theorem standardNeckCapping_cap_false :
-    ⇑(standardNeckCapping.cap standardNeckBoundaryFalse) =
-      (Sum.inl : Sphere 3 → Sphere 3 ⊕ Sphere 3) ∘ standardNeckCapFun false :=
+    ⇑(StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) =
+      (Sum.inl : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∘ StandardNeckCutCapInstance.standardNeckCapFun false :=
   funext standardNeckCapping_cap_apply_false
 
 theorem standardNeckCapping_cap_true :
-    ⇑(standardNeckCapping.cap (PUnit.unit, true)) =
-      (Sum.inr : Sphere 3 → Sphere 3 ⊕ Sphere 3) ∘ standardNeckCapFun true :=
+    ⇑(StandardNeckCutCapInstance.standardNeckCapping.cap (PUnit.unit, true)) =
+      (Sum.inr : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∘ StandardNeckCutCapInstance.standardNeckCapFun true :=
   funext standardNeckCapping_cap_apply_true
 
 theorem mfderiv_standardNeckCapPointAmbient (side : Bool) :
@@ -611,48 +611,48 @@ theorem mfderiv_standardNeckCapAmbient (side : Bool) :
   rw [hfun]
   exact hcomp.mfderiv
 
-theorem mdifferentiableAt_standardSphere_val (z : Sphere 3) :
-    MDifferentiableAt (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) z :=
+theorem mdifferentiableAt_standardSphere_val (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :
+    MDifferentiableAt (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4) z :=
   (contMDiff_coe_sphere (n := 3) (m := ∞)).mdifferentiableAt (by simp : (∞ : ℕ∞ω) ≠ 0)
 
 theorem mfderiv_standardNeckCapping_apply_false
     (v : TangentSpace (𝓡∂ 3) (0 : Topology.Manifold.ThreeBall)) :
-    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) (standardNeckCapFun false 0))
-        ((mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap standardNeckBoundaryFalse) 0) v)
+    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4) (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+        ((mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0) v)
       = (mfderiv (𝓡∂ 3) (𝓘(ℝ, ChartE4)) (standardNeckCapAmbient false) 0) v := by
-  have hcap : (mfderiv (𝓡∂ 3) ThreeModel
-        (standardNeckCapping.cap standardNeckBoundaryFalse) 0) v
-      = (mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun false) 0) v := by
+  have hcap : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0) v
+      = (mfderiv (𝓡∂ 3) (𝓡 3) (StandardNeckCutCapInstance.standardNeckCapFun false) 0) v := by
     rw [standardNeckCapping_cap_false,
       mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInl (standardNeckCapFun false 0))
+        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInl (StandardNeckCutCapInstance.standardNeckCapFun false 0))
         (mdifferentiableAt_standardNeckCapFun false) v]
-    exact congrFun (congrArg DFunLike.coe (mfderiv_sumInl (M := Sphere 3) (M' := Sphere 3)
-      (I := ThreeModel) (p := (Sum.inl (standardNeckCapFun false 0) : Sphere 3 ⊕ Sphere 3))
-      (q := standardNeckCapFun false 0)))
-      ((mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun false) 0) v)
+    exact congrFun (congrArg DFunLike.coe (mfderiv_sumInl (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (M' := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (p := (Sum.inl (StandardNeckCutCapInstance.standardNeckCapFun false 0) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3))
+      (q := StandardNeckCutCapInstance.standardNeckCapFun false 0)))
+      ((mfderiv (𝓡∂ 3) (𝓡 3) (StandardNeckCutCapInstance.standardNeckCapFun false) 0) v)
   rw [hcap]
   exact (mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-    (mdifferentiableAt_standardSphere_val (standardNeckCapFun false 0))
+    (mdifferentiableAt_standardSphere_val (StandardNeckCutCapInstance.standardNeckCapFun false 0))
     (mdifferentiableAt_standardNeckCapFun false) v).symm
 
 theorem mfderiv_standardNeckCapping_apply_true
     (v : TangentSpace (𝓡∂ 3) (0 : Topology.Manifold.ThreeBall)) :
-    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) (standardNeckCapFun true 0))
-        ((mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap (PUnit.unit, true)) 0) v)
+    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4) (StandardNeckCutCapInstance.standardNeckCapFun true 0))
+        ((mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (StandardNeckCutCapInstance.standardNeckCapping.cap (PUnit.unit, true)) 0) v)
       = (mfderiv (𝓡∂ 3) (𝓘(ℝ, ChartE4)) (standardNeckCapAmbient true) 0) v := by
-  have hcap : (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap (PUnit.unit, true)) 0) v
-      = (mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun true) 0) v := by
+  have hcap : (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (StandardNeckCutCapInstance.standardNeckCapping.cap (PUnit.unit, true)) 0) v
+      = (mfderiv (𝓡∂ 3) (𝓡 3) (StandardNeckCutCapInstance.standardNeckCapFun true) 0) v := by
     rw [standardNeckCapping_cap_true,
       mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInr (standardNeckCapFun true 0))
+        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInr (StandardNeckCutCapInstance.standardNeckCapFun true 0))
         (mdifferentiableAt_standardNeckCapFun true) v]
-    exact congrFun (congrArg DFunLike.coe (mfderiv_sumInr (M := Sphere 3) (M' := Sphere 3)
-      (I := ThreeModel) (q' := standardNeckCapFun true 0)))
-      ((mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun true) 0) v)
+    exact congrFun (congrArg DFunLike.coe (mfderiv_sumInr (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (M' := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (q' := StandardNeckCutCapInstance.standardNeckCapFun true 0)))
+      ((mfderiv (𝓡∂ 3) (𝓡 3) (StandardNeckCutCapInstance.standardNeckCapFun true) 0) v)
   rw [hcap]
   exact (mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-    (mdifferentiableAt_standardSphere_val (standardNeckCapFun true 0))
+    (mdifferentiableAt_standardSphere_val (StandardNeckCutCapInstance.standardNeckCapFun true 0))
     (mdifferentiableAt_standardNeckCapFun true) v).symm
 
 abbrev standardNeckCapChartVector (k : Fin 3) : TangentSpace (𝓘(ℝ, ChartE3)) (0 : ChartE3) :=
@@ -662,47 +662,47 @@ theorem standardNeckCapChartVector_eq_single (k : Fin 3) :
     standardNeckCapChartVector k = EuclideanSpace.single k (1 : ℝ) := rfl
 
 theorem standardNeckCapping_frame_dictionary_false
-    (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
-    (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) (k : Fin 3) :
-    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) (standardNeckCapFun false 0))
-        (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-              (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-          (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-              (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+    (hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0))
+    (hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0)) (k : Fin 3) :
+    (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4) (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+        (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+              (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+          (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+              (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
           (standardNeckCapChartVector k))
-      = (2 * capRadius) •
+      = (2 * StandardNeckCutCapInstance.capRadius) •
           EuclideanSpace.single (Fin.castSucc k) (1 : ℝ) := by
-  have hLE : (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-        (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+  have hLE : (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+        (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
         (standardNeckCapChartVector k))
-      = (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap standardNeckBoundaryFalse) 0)
-          (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm)
+      = (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0)
+          (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm)
             (standardNeckCapChartVector k)) := by
     simp only [LinearEquiv.trans_apply, LinearEquiv.ofBijective_apply]
     rfl
   rw [hLE, mfderiv_standardNeckCapping_apply_false]
   have hstep : (mfderiv (𝓡∂ 3) (𝓘(ℝ, ChartE4)) (standardNeckCapAmbient false) 0)
-      (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm)
+      (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm)
         (standardNeckCapChartVector k))
       = standardNeckCapAmbientDeriv (standardNeckCapChartVector k) := by
     rw [mfderiv_standardNeckCapAmbient]
     change standardNeckCapAmbientDeriv
         ((mfderiv (𝓡∂ 3) (𝓘(ℝ, ChartE3)) (Subtype.val : Topology.Manifold.ThreeBall → ChartE3) 0)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-              (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+              (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm
             (standardNeckCapChartVector k)))
       = standardNeckCapAmbientDeriv (standardNeckCapChartVector k)
     congr 1
-    exact show (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi)
-        ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm
+    exact show (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi)
+        ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm
           (standardNeckCapChartVector k)) = standardNeckCapChartVector k from
       LinearEquiv.apply_symm_apply _ _
   rw [hstep]
@@ -740,18 +740,18 @@ private theorem standardNeckCapAmbientBaseFrame :
 theorem standardNeckCapFrame_det :
     (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
         (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (Fin.cons ((2 * capRadius) • EuclideanSpace.single 0 (1 : ℝ))
-            (Fin.cons ((2 * capRadius) • EuclideanSpace.single 1 (1 : ℝ))
-              (Fin.cons ((2 * capRadius) • EuclideanSpace.single 2 (1 : ℝ))
+          (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 0 (1 : ℝ))
+            (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 1 (1 : ℝ))
+              (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 2 (1 : ℝ))
                 ![])))) =
-      -((2 * capRadius) ^ 3) := by
+      -((2 * StandardNeckCutCapInstance.capRadius) ^ 3) := by
   have hframe :
       (![EuclideanSpace.single (Fin.last 3) (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 0 (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 1 (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 0 (1 : ℝ),
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 1 (1 : ℝ),
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
       (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-        (fun i : Fin 3 => (2 * capRadius) •
+        (fun i : Fin 3 => (2 * StandardNeckCutCapInstance.capRadius) •
           EuclideanSpace.single (Fin.castSucc i) (1 : ℝ)) : Fin 4 → ChartE4) := by
     funext i
     cases i using Fin.cases with
@@ -765,32 +765,32 @@ theorem standardNeckCapFrame_det :
             | succ j => fin_cases j; rfl
   change (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
       (![EuclideanSpace.single (Fin.last 3) (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 0 (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 1 (1 : ℝ),
-        (2 * capRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
-    -((2 * capRadius) ^ 3)
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 0 (1 : ℝ),
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 1 (1 : ℝ),
+        (2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
+    -((2 * StandardNeckCutCapInstance.capRadius) ^ 3)
   have hdet := Module.Basis.det_cons_last_smul
     (b := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis) (n := 3)
-    (a := 2 * capRadius)
+    (a := 2 * StandardNeckCutCapInstance.capRadius)
   have hdet' :
       (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
         (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (fun i : Fin 3 => (2 * capRadius) •
+          (fun i : Fin 3 => (2 * StandardNeckCutCapInstance.capRadius) •
             EuclideanSpace.single (Fin.castSucc i) (1 : ℝ))) =
-        (-1 : ℝ) ^ 3 * (2 * capRadius) ^ 3 := by
+        (-1 : ℝ) ^ 3 * (2 * StandardNeckCutCapInstance.capRadius) ^ 3 := by
     simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] using hdet
   rw [hframe, hdet']
   norm_num
 
-theorem standardNeckCapFrame_det_neg : -((2 * capRadius) ^ 3) < 0 := by
-  have h : (0 : ℝ) < 2 * capRadius := by
+theorem standardNeckCapFrame_det_neg : -((2 * StandardNeckCutCapInstance.capRadius) ^ 3) < 0 := by
+  have h : (0 : ℝ) < 2 * StandardNeckCutCapInstance.capRadius := by
     have := standardNeckCapRadius_pos
     linarith
-  have h3 : (0 : ℝ) < (2 * capRadius) ^ 3 := pow_pos h 3
+  have h3 : (0 : ℝ) < (2 * StandardNeckCutCapInstance.capRadius) ^ 3 := pow_pos h 3
   linarith
 
 theorem standardNeckCapFun_false_zero_val :
-    (standardNeckCapFun false 0).1 = EuclideanSpace.single (Fin.last 3) (1 : ℝ) := by
+    (StandardNeckCutCapInstance.standardNeckCapFun false 0).1 = EuclideanSpace.single (Fin.last 3) (1 : ℝ) := by
   rw [standardNeckCapFun_val_eq_ambient,
     show ((0 : Topology.Manifold.ThreeBall) : ChartE3) = (0 : ChartE3) from rfl,
     standardNeckCapPointAmbient_false_zero]
@@ -798,78 +798,78 @@ theorem standardNeckCapFun_false_zero_val :
 theorem standardNeckCapFrame_det_not_pos :
     ¬ (0 < (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
         (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (Fin.cons ((2 * capRadius) • EuclideanSpace.single 0 (1 : ℝ))
-            (Fin.cons ((2 * capRadius) • EuclideanSpace.single 1 (1 : ℝ))
-              (Fin.cons ((2 * capRadius) • EuclideanSpace.single 2 (1 : ℝ))
+          (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 0 (1 : ℝ))
+            (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 1 (1 : ℝ))
+              (Fin.cons ((2 * StandardNeckCutCapInstance.capRadius) • EuclideanSpace.single 2 (1 : ℝ))
                 ![]))))) := by
   rw [standardNeckCapFrame_det]
   exact not_lt.mpr standardNeckCapFrame_det_neg.le
 
 theorem standardNeckCapDictionaryFrame_det
-    (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
-    (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
+    (hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0))
+    (hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
     (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
         (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-              (standardNeckCapFun false 0))
-              (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                    (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                    (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+          (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+              (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+              (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                    (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                    (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                 (standardNeckCapChartVector 0)))
-            (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-                (standardNeckCapFun false 0))
-                (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                  (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                      (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+            (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+                (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+                (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                  (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                      (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                   (standardNeckCapChartVector 1)))
-              (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-                  (standardNeckCapFun false 0))
-                  (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                    (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                        (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+              (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+                  (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+                  (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                        (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                    (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                        (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                     (standardNeckCapChartVector 2)))
                 ![])))) =
-      -((2 * capRadius) ^ 3) := by
+      -((2 * StandardNeckCutCapInstance.capRadius) ^ 3) := by
   rw [standardNeckCapping_frame_dictionary_false hi hj 0,
     standardNeckCapping_frame_dictionary_false hi hj 1,
     standardNeckCapping_frame_dictionary_false hi hj 2]
   exact standardNeckCapFrame_det
 
 theorem standardNeckCapDictionaryFrame_det_not_pos
-    (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
-    (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
+    (hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0))
+    (hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
     ¬ (0 < (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
         (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-              (standardNeckCapFun false 0))
-              (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                    (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                    (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+          (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+              (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+              (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                    (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                    (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                 (standardNeckCapChartVector 0)))
-            (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-                (standardNeckCapFun false 0))
-                (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                  (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                      (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+            (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+                (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+                (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                  (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                      (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                   (standardNeckCapChartVector 1)))
-              (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4)
-                  (standardNeckCapFun false 0))
-                  (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-                    (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-                        (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
+              (Fin.cons ((mfderiv (𝓡 3) (𝓡 4) (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → ChartE4)
+                  (StandardNeckCutCapInstance.standardNeckCapFun false 0))
+                  (((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                        (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).toLinearMap hi).symm.trans
+                    (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+                        (StandardNeckCutCapInstance.standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj))
                     (standardNeckCapChartVector 2)))
                 ![]))))) := by
   rw [standardNeckCapDictionaryFrame_det hi hj]
   exact not_lt.mpr standardNeckCapFrame_det_neg.le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

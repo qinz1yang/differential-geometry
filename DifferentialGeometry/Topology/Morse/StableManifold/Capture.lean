@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
@@ -36,17 +36,17 @@ theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   obtain ⟨E, hE1, hE2, hE3, hE4⟩ := GradientLikeStrip.exists_shrinkAll hf D hρ hle
   have hρ2 : (0 : ℝ) < ρ / 2 := by positivity
   set g : ∀ p ∈ crit, (Fin n → ℝ) → ℝ := fun p hp y =>
-    ModelField.theta (ρ / 2) y / ModelField.theta (D.chart p hp).r₀ y - 1 with hg
+    Strip.Foundations.theta (ρ / 2) y / Strip.Foundations.theta (D.chart p hp).r₀ y - 1 with hg
   have hg_smooth : ∀ p hp, ContDiff ℝ ∞ (g p hp) := fun p hp =>
-    ((ModelField.contDiff_theta hρ2).div (ModelField.contDiff_theta (D.chart p hp).hr₀)
-      (fun y => (ModelField.theta_pos (D.chart p hp).hr₀ y).ne')).sub contDiff_const
+    ((Strip.Foundations.contDiff_theta hρ2).div (Strip.Foundations.contDiff_theta (D.chart p hp).hr₀)
+      (fun y => (Strip.Foundations.theta_pos (D.chart p hp).hr₀ y).ne')).sub contDiff_const
   have hg_zero : ∀ p hp y, ¬ morseNorm n y ≤ (D.chart p hp).r₀ / 2 → g p hp y = 0 := by
     intro p hp y hy
     replace hy := not_le.1 hy
     have h1 := hle p hp
     have h2 := (D.chart p hp).hr₀
     simp only [hg]
-    rw [ModelField.theta_eq hρ2 (by linarith), ModelField.theta_eq (D.chart p hp).hr₀ hy.le]
+    rw [Strip.Foundations.theta_eq hρ2 (by linarith), Strip.Foundations.theta_eq (D.chart p hp).hr₀ hy.le]
     have h3 : 0 < morseNorm n y := by linarith
     have h4 : (morseNorm n y ^ 2)⁻¹ ≠ 0 := by positivity
     rw [div_self h4, sub_self]
@@ -65,7 +65,7 @@ theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     · obtain ⟨y, hy, rfl⟩ := hx
       rw [MorseNormalChart.pushFun_apply_chart _ hy]
       simp only [hg, add_sub_cancel]
-      exact div_pos (ModelField.theta_pos hρ2 y) (ModelField.theta_pos (D.chart p hp).hr₀ y)
+      exact div_pos (Strip.Foundations.theta_pos hρ2 y) (Strip.Foundations.theta_pos (D.chart p hp).hr₀ y)
     · rw [MorseNormalChart.pushFun_apply_of_notMem _ hx]
       norm_num
   have hφpos : ∀ x, 0 < φ x := fun x => Finset.prod_pos fun p _ => hfac_pos p.1 p.2 x
@@ -134,11 +134,11 @@ theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have hDm := D.model p hp y hymr
       have hEm := E.model p hp y (by rw [hE3 p hp]; exact hymr)
       rw [(hE1 p hp).1, (hE1 p hp).2.1, hE2 p hp] at hEm
-      have key : ModelField.modelField d.k (ρ / 2) y =
-          (1 + g p hp y) • ModelField.modelField d.k d.r₀ y := by
-        rw [ModelField.modelField, ModelField.modelField, smul_smul]
+      have key : Strip.Foundations.modelField d.k (ρ / 2) y =
+          (1 + g p hp y) • Strip.Foundations.modelField d.k d.r₀ y := by
+        rw [Strip.Foundations.modelField, Strip.Foundations.modelField, smul_smul]
         congr 1
-        have := ModelField.theta_pos d.hr₀ y
+        have := Strip.Foundations.theta_pos d.hr₀ y
         simp only [hg]
         rw [add_sub_cancel]
         exact (div_mul_cancel₀ _ this.ne').symm
@@ -200,8 +200,8 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
       obtain ⟨y, hy, hyx⟩ := hmem
       have hy' : morseNorm n y < Real.sqrt (2 * e r) := hy
       have hysq : morseNorm n y ^ 2 < 2 * e r :=
-        (Real.lt_sqrt (ModelField.morseNorm_nonneg y)).1 hy'
-      have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+        (Real.lt_sqrt (Strip.Foundations.morseNorm_nonneg y)).1 hy'
+      have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
         (D.chart r hr).hk y
       have hrm0 := D.rm_pos r hr
       have hrm8 := (her r hr).2
@@ -244,24 +244,24 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
           refine ⟨w, hw1, hw2, ?_, ?_⟩
           · rw [← hwx, (D.chart r hr).χ.left_inv ((D.chart r hr).hsrc w (hw1.trans hyR))]
           · rw [← hwx]; exact (D.chart r hr).hnorm w (hw1.trans hyR)
-        have hm : ∀ u ∈ Icc (-T) 0, m ≤ ModelField.theta (D.chart r hr).r₀
+        have hm : ∀ u ∈ Icc (-T) 0, m ≤ Strip.Foundations.theta (D.chart r hr).r₀
             ((D.chart r hr).χ.symm (D.flow u (D.flow s z))) *
             morseNorm n ((D.chart r hr).χ.symm (D.flow u (D.flow s z))) ^ 2 := by
           intro u hu
           obtain ⟨w, hw1, hw2, hwe, hwf⟩ := hγeq u hu.2
           rw [hwe]
-          have hth := ModelField.theta_ge_of_le hr₀ hw1
+          have hth := Strip.Foundations.theta_ge_of_le hr₀ hw1
           have hbu : f (D.flow u (D.flow s z)) ≤ c := by
             rw [D.flow_flow]; exact hbdz _ (by linarith only [hu.2, hs.2])
           have hsqw :=
-            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+            DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
               (D.chart r hr).hk w
           rw [hw2, norm_zero] at hsqw
-          rw [hwf, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hw2,
+          rw [hwf, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hw2,
             norm_zero] at hbu
           have hw2c : 2 * (f r - c) ≤ morseNorm n w ^ 2 := by nlinarith only [hbu, hsqw]
-          exact mul_le_mul hth hw2c (by linarith only [hcr]) (ModelField.theta_pos hr₀ w).le
-        have hlin := ModelField.nf_le_linear_of_rate (D.chart r hr).hk (f r) hγ hm 0
+          exact mul_le_mul hth hw2c (by linarith only [hcr]) (Strip.Foundations.theta_pos hr₀ w).le
+        have hlin := Strip.nf_le_linear_of_rate (D.chart r hr).hk (f r) hγ hm 0
           ⟨by linarith, le_rfl⟩
         obtain ⟨w0, -, -, hw0e, hw0f⟩ := hγeq 0 le_rfl
         obtain ⟨wT, -, -, hwTe, hwTf⟩ := hγeq (-T) (by linarith)
@@ -280,7 +280,7 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
         have hball : 2 * e r + 2 * ‖negPart (D.chart r hr).hk y‖ ^ 2 < D.rm r hr ^ 2 := by
           linarith only [hNlt, (her r hr).2, he0]
         have hnfy : morseNormalForm (D.chart r hr).hk (f r) y < f r + e r := by
-          rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
+          rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
           nlinarith only [hPN, sq_nonneg ‖negPart (D.chart r hr).hk y‖]
         obtain ⟨t, ht0, hft, -, -⟩ :=
           GradientLikeStrip.exists_exit_asc hfs hr (hepos r hr) hball hv0 hnfy.le

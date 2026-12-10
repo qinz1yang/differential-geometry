@@ -29,10 +29,9 @@ abbrev Plancherel.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {g : SmoothRiemannianMetric (Plancherel.halfSpaceModel n) M}
 

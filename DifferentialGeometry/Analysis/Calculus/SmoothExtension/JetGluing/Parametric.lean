@@ -13,9 +13,9 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace SmoothExtension
+namespace DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing
+
+
 
 variable {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -299,9 +299,9 @@ theorem contDiffOn_glue_of_jet_param
   contDiffOn_glue_of_jet_param_of_uniqueDiffOn hV.uniqueDiffOn
     (by rw [hV.interior_eq]; exact subset_closure) fL fR hL hR hjet
 
-end SmoothExtension
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing
 
 end
 
@@ -310,9 +310,9 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace SmoothExtension
+namespace DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing
+
+
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -344,8 +344,8 @@ theorem contDiff_if_le_of_jet_match
   have hcomp := h.comp hpath (fun t _ => ⟨Set.mem_univ _, Set.mem_univ _⟩)
   simpa only [Function.comp_def, contDiffOn_univ] using hcomp
 
-end SmoothExtension
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing
 
 end

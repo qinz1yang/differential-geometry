@@ -12,16 +12,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] threeMetric threeUniform threeEMetric threePseudoMetric threeBundle
   threeRiemannian threeContinuous threeComplete
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 attribute [local instance] DifferentialGeometry.Geometry.Collapse.instSigmaCompactSpaceSphereCylinderRechart
 
@@ -38,10 +38,10 @@ theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
   obtain ⟨o⟩ := exists_slimSphereThree_orientation
   obtain ⟨A, hA⟩ := exists_slimSphereThree_curvature_bounds 5
   let p := sphereCylinderRechartDiffeomorph (slimSphereLine 0)
-  let μ := Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
     sphereCylinderRechart slimSphereThreeMetric
   let volumePositive : MeasureTheory.Measure.IsOpenPosMeasure μ :=
-    Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure slimSphereThreeMetric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure slimSphereThreeMetric
   have hvol0 : 0 < μ (ball p 1) := isOpen_ball.measure_pos μ ⟨p, mem_ball_self zero_lt_one⟩
   obtain ⟨v, hv, hvμ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hvol0
   have hvreal : 0 < (v : ℝ) := by exact_mod_cast hv
@@ -64,13 +64,13 @@ theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
   have hβ1 : β < 1 := hβbound.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   let α := e.toKleinerLottApprox he hβ hβ1
   have derivatives : ∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ 5,
-      ∀ x ∈ ball p R, CheegerGromovCompactness.curvDerivNorm k slimSphereThreeMetric x ≤ A :=
+      ∀ x ∈ ball p R, Curvature.CurvatureOperator.Derivatives.curvDerivNorm k slimSphereThreeMetric x ≤ A :=
     fun R hR hRβ k hk x hx => hA k hk x
   have sectional : ∀ x ∈ ball p β⁻¹,
       SectionalBoundedBelowAt slimSphereThreeMetric x (-β ^ 2) := by
     intro x hx v w
     exact (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg β))
-      (sectionalCurvatureDenominator_nonneg slimSphereThreeMetric x v w)).trans
+      (Curvature.Riemann.sectionalCurvatureDenominator_nonneg slimSphereThreeMetric x v w)).trans
         (by simpa only [zero_mul] using slimSphereThree_sectional_nonneg x v w)
   obtain ⟨P⟩ := (packet β hβ hβP' sphereCylinderRechart slimSphereThreeMetric
     slimSphereThreeMetricNorm o p hvol derivatives sectional Y y α hdiam).1
@@ -79,4 +79,4 @@ theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
     hvol derivatives sectional Y y α hdiam P.toSlimChart with ⟨Q, -, -, S, -⟩
   exact ⟨Δ, β, hΔ, hβ, hβτ, hβ1, Y, mY, y, p, α, hdiam, P, Q, ⟨S⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

@@ -8,8 +8,8 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.HessianComm
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.Geometry.Curvature
 
 
@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -200,8 +200,8 @@ private theorem curvatureAction_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
@@ -213,15 +213,15 @@ private theorem curvatureAction_basis
         U W A B C D := by
   classical
   rw [curvatureAction0SAt_eq_rm04 (I := I) g basis
-    (identityInvMetric (Idx := Idx)) hinv Rm13 Rm04 hLower]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) hinv Rm13 Rm04 hLower]
   have hdelta (slots : Fin 4 -> TangentSpace I x) (q : Fin 4) (p : Idx) :
-      (∑ r : Idx, identityInvMetric p r *
+      (∑ r : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric p r *
         Rm04 (Function.update slots q (basis r))) =
         Rm04 (Function.update slots q (basis p)) := by
     rw [Finset.sum_eq_single p]
-    · rw [identityInvMetric_apply_self, one_mul]
+    · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     · intro r _ hr
-      rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne (fun h => hr h.symm),
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (fun h => hr h.symm),
         zero_mul]
     · intro h
       exact absurd (Finset.mem_univ p) h
@@ -261,8 +261,8 @@ private theorem canRmActionSum
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (A B C D : TangentSpace I x) :
     let cov := leviCivitaConnection (I := I) g
     let hcov :=
@@ -375,8 +375,8 @@ private theorem canRic_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (a b : Idx) :
     let cov := leviCivitaConnection (I := I) g
     let hcov :=
@@ -413,18 +413,18 @@ private theorem canRic_basis
       (CovariantDerivative.ricciSection_eq_trace
         (I := I) (M := M) cov hcov y)]
   have hTrace := ricciFirstTraceAt_of_curvatureTensor_section
-    (I := I) g basis (identityInvMetric (Idx := Idx)) hinv
+    (I := I) g basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) hinv
     Ric Rm13 Rm04 hRic13 hLower
   have h := hTrace a b
-  simpa [cov, hcov, Rm04, Ric, identityInvMetric, diagonalInvMetric] using h
+  simpa [cov, hcov, Rm04, Ric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem canRawLowering
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (a b c d : Idx) :
     let cov := leviCivitaConnection (I := I) g
     let hcov :=
@@ -515,7 +515,7 @@ theorem canRmRicci
       CovariantDerivative.rm04Section (I := I) g cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -531,7 +531,7 @@ theorem canRmRicci
     CovariantDerivative.rm04Section (I := I) g cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -565,7 +565,7 @@ theorem canRmHessComm
       CovariantDerivative.rm04Section (I := I) g cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -595,14 +595,14 @@ theorem canRmHessComm
     CovariantDerivative.rm04Section (I := I) g cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       5 cov nablaRm04 x
   let N := fun U W X Y Z Q : TangentSpace I x =>
     nabla2Rm04 (Fin.cons U (vec5 (I := I) W X Y Z Q))
-  have hSymm := levi_civita_second_covariant_riemann_symmetries (I := I) (M := M) g (x := x)
+  have hSymm := Curvature.Metric.levi_civita_second_covariant_riemann_symmetries (I := I) (M := M) g (x := x)
   have hBianchi := canRmSecond_nabla (I := I) (M := M) g (x := x)
   have hRicci := canRmRicci (I := I) (M := M) g (x := x)
   dsimp [cov, hcov, Rm13, Rm04, nablaRm04, nabla2Rm04] at hSymm hRicci
@@ -629,8 +629,8 @@ theorem canRmHessComm
         curvatureAction0SAt (I := I) Rm13 (Rm04 x) U W
           (vec4 (I := I) X Y Z Q) := by
     have h := hRicci U W (vec4 (I := I) X Y Z Q)
-    rw [metricTraceInput_eq_finCons, finCons_vec4_eq_vec5,
-      metricTraceInput_eq_finCons, finCons_vec4_eq_vec5] at h
+    rw [metricTraceInput_eq_finCons, Curvature.Metric.finCons_vec4_eq_vec5,
+      metricTraceInput_eq_finCons, Curvature.Metric.finCons_vec4_eq_vec5] at h
     simpa [cov, hcov, Rm13, Rm04, nablaRm04, nabla2Rm04, N] using h
   rw [comm_eq A B C V D V, comm_eq A V B C D V,
     comm_eq A V B D C V, comm_eq B V A C D V,
@@ -643,8 +643,8 @@ theorem canRicHessSum
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (A B C D : TangentSpace I x) :
     let cov := leviCivitaConnection (I := I) g
     let hcov :=
@@ -658,14 +658,14 @@ theorem canRicHessSum
       CovariantDerivative.ricciSection (I := I) (M := M) cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         5 cov nablaRm04 x
     let nablaRic :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov Ric)
     let nabla2Ric :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -702,14 +702,14 @@ theorem canRicHessSum
     CovariantDerivative.ricciSection (I := I) (M := M) cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       5 cov nablaRm04 x
   let nablaRic :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov Ric)
   let nabla2Ric :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -719,10 +719,10 @@ theorem canRicHessSum
   have trace_eq (U W X Y : TangentSpace I x) :
       nabla2Ric (vec4 (I := I) U W X Y) =
         ∑ i : Idx, N U W (basis i) X Y (basis i) := by
-    have h := levi_civita_second_covariant_ricci_eq_riemann_trace (I := I) (M := M) g basis
-      (identityInvMetric (Idx := Idx)) hinv U W X Y
+    have h := Curvature.Metric.levi_civita_second_covariant_ricci_eq_riemann_trace (I := I) (M := M) g basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) hinv U W X Y
     simpa [cov, hcov, Rm04, Ric, nablaRm04, nabla2Rm04, nablaRic,
-      nabla2Ric, N, identityInvMetric, diagonalInvMetric] using h
+      nabla2Ric, N, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h
   have hsum :
       (∑ i : Idx, (-N A B (basis i) C D (basis i) -
           N A C (basis i) B D (basis i) + N A D (basis i) B C (basis i) +
@@ -755,8 +755,8 @@ theorem hamiltonRm04Id
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (m : Fin 4 -> Idx) :
     let cov := leviCivitaConnection (I := I) g
     let hcov :=
@@ -768,14 +768,14 @@ theorem hamiltonRm04Id
       CovariantDerivative.ricciSection (I := I) (M := M) cov hcov
     let nablaRm04 :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           4 cov hcov Rm04)
     let nabla2Rm04 :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         5 cov nablaRm04 x
     let nablaRic :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov Ric)
     let nabla2Ric :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -818,14 +818,14 @@ theorem hamiltonRm04Id
     CovariantDerivative.ricciSection (I := I) (M := M) cov hcov
   let nablaRm04 :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 cov Rm04 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      4 cov Rm04 (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         4 cov hcov Rm04)
   let nabla2Rm04 :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       5 cov nablaRm04 x
   let nablaRic :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov Ric)
   let nabla2Ric :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)

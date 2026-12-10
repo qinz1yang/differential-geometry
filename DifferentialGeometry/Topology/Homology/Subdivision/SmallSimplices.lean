@@ -12,9 +12,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Subdivision
 
-open AffChain
 
 variable (R : ModuleCat.{u} ℤ) (X : TopCat.{u})
 
@@ -337,4 +336,4 @@ theorem isIso_homologyMap_small (n : ℕ) :
 
 end cover
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Subdivision

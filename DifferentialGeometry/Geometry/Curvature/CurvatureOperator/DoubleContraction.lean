@@ -13,8 +13,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Connection.Realization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,18 +31,18 @@ noncomputable def curvatureDoubleContraction
   haveI : FiniteDimensional ℝ (Tensor0SSpace 2 I x) := inferInstance
   LinearMap.toContinuousLinearMap
     { toFun := fun D =>
-        curvatureActionMonomialTrace (I := I) (M := M) g (fun _ : M => D) σ x (Gs x)
+        Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g (fun _ : M => D) σ x (Gs x)
       map_add' := by
         intro D D'
         ext G
-        simp [curvatureActionMonomialTrace, curvatureActionMonomialFrameTrace,
-          curvatureActionMonomialCLM, Tensor0SSpace.eval_add, add_smul,
+        simp [Operator.Curvature.curvatureActionMonomialTrace, Operator.Curvature.curvatureActionMonomialFrameTrace,
+          Operator.Curvature.curvatureActionMonomialCLM, Tensor0SSpace.eval_add, add_smul,
           Finset.sum_add_distrib, smul_eq_mul]
       map_smul' := by
         intro c D
         ext G
-        simp [curvatureActionMonomialTrace, curvatureActionMonomialFrameTrace,
-          curvatureActionMonomialCLM, Tensor0SSpace.eval_smul, smul_smul,
+        simp [Operator.Curvature.curvatureActionMonomialTrace, Operator.Curvature.curvatureActionMonomialFrameTrace,
+          Operator.Curvature.curvatureActionMonomialCLM, Tensor0SSpace.eval_smul, smul_smul,
           Finset.smul_sum, smul_eq_mul] }
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -67,7 +66,7 @@ theorem contMDiff_curvatureDoubleContraction
   have hY : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) b (Y b)) := Y.contMDiff
-  have htrace := curvatureDecompositionMonomialBiContrFib_contMDiff (I := I) (M := M)
+  have htrace := Operator.Curvature.curvatureDecompositionMonomialBiContrFib_contMDiff (I := I) (M := M)
     g Y hY σ
   have happ := ContMDiff.clm_bundle_apply (𝕜 := ℝ) (n := (∞ : WithTop ℕ∞))
     (F₁ := Tensor0SModel 4 ℝ E) (F₂ := Tensor0SModel 2 ℝ E)
@@ -76,7 +75,7 @@ theorem contMDiff_curvatureDoubleContraction
     (IM := I) (IB := I) (b := id)
     (ϕ := fun y : M =>
       (show Tensor0SSpace 4 I y →L[ℝ] Tensor0SSpace 2 I y from
-        TensorRSSpace.ofCLM (curvatureActionMonomialTrace (I := I) (M := M) g Y σ y)))
+        TensorRSSpace.ofCLM (Operator.Curvature.curvatureActionMonomialTrace (I := I) (M := M) g Y σ y)))
     (v := fun y : M => Gs y)
     htrace hGs
   refine happ.congr ?_

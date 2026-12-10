@@ -10,12 +10,12 @@ set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -174,12 +174,12 @@ theorem exists_nocommon_radius (hf : MorseStrip I f a b)
     have hr₀R'x : dx.r₀ < dx.R' := D.r₀_lt_R' x hx
     have hy'R : morseNorm n y' ≤ dx.R := by linarith only [hy', hr'x, hr₀Rx]
     have hfw : f w = morseNormalForm dx.hk (f x) y' := by rw [← hy'eq]; exact dx.hnorm y' hy'R
-    have hsq' := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have hsq' := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       dx.hk y'
-    have hsplit' := DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split
+    have hsplit' := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split
       dx.hk (f x) y'
     have hy'sq : morseNorm n y' ^ 2 < r' ^ 2 :=
-      pow_lt_pow_left₀ hy' (ModelField.morseNorm_nonneg y') two_ne_zero
+      pow_lt_pow_left₀ hy' (Strip.Foundations.morseNorm_nonneg y') two_ne_zero
     have hfw_up : f w < f x + r' ^ 2 := by
       rw [hfw, hsplit']
       linarith only [hsq', hy'sq, sq_nonneg ‖negPart dx.hk y'‖, sq_nonneg ‖posPart dx.hk y'‖]
@@ -198,12 +198,12 @@ theorem exists_nocommon_radius (hf : MorseStrip I f a b)
     have hr₀rmq : d.r₀ < D.rm q hq := D.r₀_lt_rm q hq
     have hrmR'q : D.rm q hq < d.R' := D.rm_lt_R' q hq
     have hyR : morseNorm n y ≤ d.R := by linarith only [hy, hr'q, hr₀Rq]
-    have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       d.hk y
-    have hsplit := DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split
+    have hsplit := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split
       d.hk (f q) y
     have hysq : morseNorm n y ^ 2 < r' ^ 2 :=
-      pow_lt_pow_left₀ hy (ModelField.morseNorm_nonneg y) two_ne_zero
+      pow_lt_pow_left₀ hy (Strip.Foundations.morseNorm_nonneg y) two_ne_zero
     have hfz : f (d.χ y) = morseNormalForm d.hk (f q) y := d.hnorm y hyR
     rcases le_or_gt t 0 with ht | ht
     · have h1 := GradientLikeStrip.le_f_flow_of_nonpos (D := D) hfs (d.χ y) ht
@@ -556,7 +556,7 @@ theorem exists_small_partner {p q : M}
   have hmodel2 : ∀ y, morseNorm n y ^ 2 ≤ 2 * εq → posPart (D₂.chart q hq).hk y = 0 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (D₂.chart q hq).χ.symm ((D₂.chart q hq).χ y)
         (D₂.V ((D₂.chart q hq).χ y)) =
-          ModelField.modelField (D₂.chart q hq).k (D₂.chart q hq).r₀ y := by
+          Strip.Foundations.modelField (D₂.chart q hq).k (D₂.chart q hq).r₀ y := by
     intro y hy _
     refine D₂.model q hq y ?_
     rw [hrm2 q hq]
@@ -787,7 +787,7 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         (negPart (D.chart r hr).hk y = 0 ∨ posPart (D.chart r hr).hk y = 0) →
         mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart r hr).χ.symm ((D.chart r hr).χ y)
           (D'.V ((D.chart r hr).χ y)) =
-            ModelField.modelField (D.chart r hr).k (D'.chart r hr).r₀ y) ∧
+            Strip.Foundations.modelField (D.chart r hr).k (D'.chart r hr).r₀ y) ∧
       ∀ x, x ∉ D.closedSmallBalls → f x ∈ Icc a b →
         (f x ∉ Ioo (f p + 5 * δ) (f q + 7 * δ / 2) ∨
           ∃ t, (∀ s ∈ uIcc 0 t, f (D.flow s x) ∈ Ioo (f p + 4 * δ) (f q + 4 * δ)) ∧
@@ -985,12 +985,12 @@ private theorem isolate_small_ball_bound {g : M → ℝ}
   have hz' : morseNorm n z ≤ (D'.chart x hx).r₀ := hz
   have hr₀R := D'.r₀_lt_R x hx
   rw [(D'.chart x hx).hnorm z (hz'.trans hr₀R.le),
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
     add_sub_cancel_left]
   have hsq :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D'.chart x hx).hk z
-  have hmn := ModelField.morseNorm_nonneg (n := n) z
+  have hmn := Strip.Foundations.morseNorm_nonneg (n := n) z
   have h1 : morseNorm n z ^ 2 < 2 * δ := by
     exact (pow_lt_pow_left₀ (hz'.trans_lt hr₀R) hmn two_ne_zero).trans (hRδ x hx)
   rw [abs_lt]
@@ -1616,6 +1616,6 @@ theorem partner_target (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryl
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

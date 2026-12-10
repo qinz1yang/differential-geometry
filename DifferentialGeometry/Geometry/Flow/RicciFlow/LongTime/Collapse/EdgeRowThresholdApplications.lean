@@ -13,21 +13,19 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -49,7 +47,7 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p b⁻¹, SectionalBoundedBelowAt g y (-b ^ 2)) →
+        (∀ y ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g y (-b ^ 2)) →
         ∀ (Y : Type) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
           (Q : M → WithLp 2 (ℝ × ℝ)) (E : Set M) (F f ρ : M → ℝ) (OF Of : Set M),
@@ -74,7 +72,7 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
           Real.sqrt (g.inner y (gradFun g (fun z => F z / ρ z) y - gradFun g F y)
             (gradFun g (fun z => F z / ρ z) y - gradFun g F y)) ≤ 100 * Δ * Λ) →
         (∀ x ∈ ball p (20 * Δ), infDist x E < 41 / 4 * Δ →
-          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ F ρ) x) →
+          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ F ρ) x) →
         LipschitzWith Λ ρ → ρ p = 1 → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ (ball p (100 * Δ)) →
         IsOpen Of → closedBall p (100 * Δ) ⊆ Of → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ f Of →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -83,11 +81,11 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
           ∀ w : TangentSpace 𝓘(ℝ, E3) x, g.inner x w w = 1 →
           intrinsicGeodesic g hEnorm x w (dist x x') = x' →
           |mvfderiv 𝓘(ℝ, E3) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
-        Nonempty ({y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ
+        Nonempty ({y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ Collapse.edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ
           ClosedCell 2) ∧
-        CompactSpace {y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ edgeRowHeight Δ F ρ y ≤ 4 * Δ} ∧
+        CompactSpace {y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ Collapse.edgeRowHeight Δ F ρ y ≤ 4 * Δ} ∧
         ConnectedSpace
-          {y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ edgeRowHeight Δ F ρ y ≤ 4 * Δ} := by
+          {y : M // y ∈ ball p (100 * Δ) ∧ f y = 0 ∧ Collapse.edgeRowHeight Δ F ρ y ≤ 4 * Δ} := by
   obtain ⟨b₀, hb₀, hmain⟩ := edgeSourceSlab_disk_bundle_threshold hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1
     hΛ K hK hr hv A
   refine ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α Q E F
@@ -105,10 +103,10 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
-  let T := subtypeFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := edgeRowHeight Δ F ρ)
+  let T := subtypeFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := Collapse.edgeRowHeight Δ F ρ)
     (c := 4 * Δ) (fun y hy => _root_.Metric.ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
     T.connectedSpace_iff.mp hconn⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

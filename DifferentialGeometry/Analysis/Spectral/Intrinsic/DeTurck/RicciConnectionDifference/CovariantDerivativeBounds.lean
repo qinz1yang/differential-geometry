@@ -7,32 +7,28 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDi
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -56,10 +52,10 @@ private lemma ric_perm_riemannianFiberNormSq (g : SmoothRiemannianMetric I M)
     (j : Nat) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
         ((iteratedCovGrad (I := I) g 0 s j
-          (domDomCongrSection (I := I) g sigma Q)).toSection x) =
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g sigma Q)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
         ((iteratedCovGrad (I := I) g 0 s j Q).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+  Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma Q j x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -79,12 +75,12 @@ theorem tensorL2Norm_le_of_riemannianFiberNormSq_le
         riemannianFiberNormSq (I := I) (M := M) g rb sb x
           (B.toSection x))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    (integrable_riemannianFiberNormSq_toSection
+    (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g rb sb B).const_mul (c ^ 2)
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g ra sa A _ hint hpt
   rw [integral_const_mul,
-    ← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+    ← Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g rb sb B,
     DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm]
     at hsq
@@ -100,12 +96,12 @@ private theorem ric_perm_norm_le
     (g : SmoothRiemannianMetric I M) {s : Nat}
     (Q : SmoothCcTensor g 0 s) (sigma : Equiv.Perm (Fin s)) (j : Nat) :
     ‖iteratedCovGrad (I := I) g 0 s j
-        (domDomCongrSection (I := I) g sigma Q)‖ ≤
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g sigma Q)‖ ≤
       ‖iteratedCovGrad (I := I) g 0 s j Q‖ := by
   have h := tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) (c := 1)
     g 0 (s + j) 0 (s + j)
     (iteratedCovGrad (I := I) g 0 s j
-      (domDomCongrSection (I := I) g sigma Q))
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g sigma Q))
     (iteratedCovGrad (I := I) g 0 s j Q) (by norm_num)
     (fun x => by
       simpa only [one_pow, one_mul] using
@@ -118,15 +114,15 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
       ∀ (gm : SmoothRiemannianMetric I M)
         (P W : SmoothCcTensor g 0 2)
         (_hWsymm : ∀ (x : M) (u v : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g W x u v =
-            smoothCcTensorBilinForm (I := I) g W x v u)
+          Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g W x u v =
+            Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g W x v u)
         (_htie : ∀ (y : M) (u v : TangentSpace I y),
           gm.inner y u v = g.inner y u v +
             ccTensorBilinSymm (I := I) g P y u v)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta →
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g 0 3 x
@@ -173,17 +169,17 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
     secondSlotInsertionCoefficient (I := I) (M := M) g
       (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 W
   let Phi : SmoothCcTensor g 2 4 :=
-    slotExtendIter (I := I) (M := M) g 0 2 2 WR
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 WR
   let Q : SmoothCcTensor g 0 4 :=
     Spectral.pairProd4 (I := I) (M := M) g W WR
   let U : SmoothCcTensor g 0 5 :=
-    operatorFieldApply (I := I) (M := M) g 2 5
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) W
   let V : SmoothCcTensor g 0 5 :=
-    operatorFieldApply (I := I) (M := M) g 3 5
-      (slotExtend (I := I) (M := M) g 2 4 Phi)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 5
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4 Phi)
       (covGrad (I := I) (M := M) g 0 2 W)
-  have hWfix : ccTensor02Symm (I := I) (M := M) g W = W :=
+  have hWfix : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W = W :=
     ccTensor02Symm_eq_self (I := I) (M := M) g W hWsymm
   have hW0raw := riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative
     (I := I) (M := M) g W hdelta0 hWbound x
@@ -264,13 +260,13 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
       _ = d ^ 4 * F * delta ^ 2 * W0 := by ring
   have hprod : covGrad (I := I) (M := M) g 0 4 Q = U + V := by
     change covGrad (I := I) (M := M) g 0 4
-        (operatorFieldApply (I := I) (M := M) g 2 4 Phi W) =
-      operatorFieldApply (I := I) (M := M) g 2 5
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 4 Phi W) =
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 5
           (covGrad (I := I) (M := M) g 2 4 Phi) W +
-        operatorFieldApply (I := I) (M := M) g 3 5
-          (slotExtend (I := I) (M := M) g 2 4 Phi)
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4 Phi)
           (covGrad (I := I) (M := M) g 0 2 W)
-    exact covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 2 4 Phi W
+    exact OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 2 4 Phi W
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 5 x
       (U.toSection x) ≤ d ^ 4 * D0 * delta ^ 2 * W1 := by
     refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 5
@@ -374,8 +370,8 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
       _ = _ := by rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem ricciBase_l2 (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
@@ -384,12 +380,12 @@ theorem ricciBase_l2 (g : SmoothRiemannianMetric I M) :
           gm.inner y u v = g.inner y u v +
             ccTensorBilinSymm (I := I) g P y u v)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) delta →
         ‖ricciConnectionDifferenceLoweredReindex (I := I) (M := M) g gm‖ ≤
           C * ‖iteratedCovGrad (I := I) g 0 2 1 P‖ := by
   obtain ⟨C, hC0, hconn⟩ :=
-    connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad_of_lt_one
+    Tensor.CovGrad.ConnectionDifference.FibreBounds.connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad_of_lt_one
       (I := I) (M := M) g (δ₀ := 1 / 2)
         (show (1 / 2 : Real) < 1 by norm_num)
   refine ⟨C, hC0, ?_⟩
@@ -400,25 +396,25 @@ theorem ricciBase_l2 (g : SmoothRiemannianMetric I M) :
   intro x
   let instTens : Bundle.RiemannianBundle
       (fun y : M => TensorRSSpace 0 3 I y) :=
-    tensorRSRiemannianBundle (I := I) (M := M) g 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 3
   have hraw := hconn gm P hdelta hdelta0 htie hPbound x
   have hbase :
       riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((ricciConnectionDifferenceLoweredReindex (I := I) (M := M) g gm).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-          ((metricLoweredConnectionDifferenceCoefficient (I := I) g gm).toSection x) := by
+          ((Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm).toSection x) := by
     simpa only [ricciConnectionDifferenceLoweredReindex, iteratedCovGrad_zero] using
       ric_perm_riemannianFiberNormSq (I := I) (M := M) g
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) (finRotate 3) 0 x
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm) (finRotate 3) 0 x
   calc
     riemannianFiberNormSq (I := I) (M := M) g 0 3 x
         ((ricciConnectionDifferenceLoweredReindex (I := I) (M := M) g gm).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-        ((metricLoweredConnectionDifferenceCoefficient (I := I) g gm).toSection x) := hbase
+        ((Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm).toSection x) := hbase
     _ = riemannianFiberNormSq (I := I) (M := M) g 1 2 x
-        ((connectionDifferenceSection (I := I) gm g).toSection x) := by
+        ((ConnectionDifference.connectionDifferenceSection (I := I) gm g).toSection x) := by
       simpa only [iteratedCovGrad_zero, Nat.add_zero] using
-        metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g gm 0 x
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g gm 0 x
     _ ≤ C ^ 2 *
         ‖((iteratedCovGrad (I := I) g 0 2 1 P).toSection x :
           TensorRSSpace 0 3 I x)‖ ^ 2 := hraw
@@ -435,14 +431,14 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
       0 < delta0 ∧ delta0 < 1 / 2 ∧ 0 ≤ K ∧
       ∀ (W : SmoothCcTensor g 0 2)
         (_hWsymm : ∀ (x : M) (u v : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g W x u v =
-            smoothCcTensorBilinForm (I := I) g W x v u)
+          Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g W x u v =
+            Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g W x v u)
         {delta s : Real}, 0 ≤ delta → delta ≤ delta0 →
-        (hWbound : metricCauchySchwarzBound (I := I) (M := M) g
+        (hWbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta) →
         s ∈ Set.Icc (0 : Real) 1 →
         (-2 : Real) *
-            (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
+            (⟪W, OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
               (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g
                 (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W⟫_ℝ : Real) ≤
           (1 / 8 : Real) *
@@ -477,7 +473,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
   let R : SmoothCcTensor g 0 4 :=
     ricciCovariantDerivativeConnectionDifferenceFluxReindex (I := I) (M := M) g gm W
   let S : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) R
+    Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) R
   let Base : SmoothCcTensor g 0 3 :=
     ricciConnectionDifferenceLoweredReindex (I := I) (M := M) g gm
   let Adj : SmoothCcTensor g 0 3 :=
@@ -493,7 +489,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
         ccTensorBilinSymm (I := I) g P y u v := by
     intro y u v
     have hpath := metricPerturbationPath_inner_of_mem (I := I) (M := M)
-      g W 0 hWbound (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
+      g W 0 hWbound (Intrinsic.MetricRealization.Reconstruction.gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
       hsSmall y u v
     simpa only [gm, metricPerturbationPathFromZero, P, convexPerturbation, smul_zero,
       zero_add] using hpath
@@ -504,11 +500,11 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
     have hprod : 0 ≤ (1 - s) * (1 + s) :=
       mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
     nlinarith
-  have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
+  have hPraw := Intrinsic.MetricRealization.Reconstruction.gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s W hWbound
   have hrad : |s| * delta ≤ delta := by
     nlinarith only [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
-  have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
+  have hPbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
     metricCauchySchwarzBound_ccTensorBilinSymm_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
@@ -524,7 +520,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
     rw [SmoothCcTensor.toSection_smul]
     change riemannianFiberNormSq (I := I) (M := M) g 0 3 y
         (s • (iteratedCovGrad (I := I) g 0 2 1 W).toSection y) ≤ _
-    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul]
     exact mul_le_of_le_one_left
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 3 y _) hs2
   have hPnorm : ‖iteratedCovGrad (I := I) g 0 2 1 P‖ = s * ‖D‖ := by
@@ -610,18 +606,18 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
           (mul_le_mul_of_nonneg_right hs.2 (norm_nonneg D)) hCb0
       _ = Cb * ‖D‖ := by ring
   have hgreen :
-      (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
+      (⟪W, OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) =
         -⟪Adj, Base⟫_ℝ := by
-    change tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-        (operatorFieldApply (I := I) (M := M) g 2 2
+    change Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W).toFun =
-      -tensorL2Inner (I := I) (M := M) g 0 3 Adj.toFun Base.toFun
+      -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 3 Adj.toFun Base.toFun
     simpa only [Adj, S, R, Base, ricciCovariantDerivativeConnectionDifferenceAdjoint] using
       ricciCovariantDerivativeConnectionDifference_green_identity (I := I) (M := M) g gm W hWsymm
   have hpair :
       (-2 : Real) *
-          (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
+          (⟪W, OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
             (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) ≤
         2 * ‖Adj‖ * ‖Base‖ := by
     rw [hgreen]
@@ -633,7 +629,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
         mul_le_mul_of_nonneg_left (abs_real_inner_le_norm Adj Base) (by norm_num)
       _ = 2 * ‖Adj‖ * ‖Base‖ := by ring
   have hbound := habs delta
-    (fun W' => operatorFieldApply (I := I) (M := M) g 2 2
+    (fun W' => OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
       (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W')
     (fun _ => Adj) (fun _ => Base)
     (fun W' => iteratedCovGrad (I := I) g 0 2 1 W') W
@@ -655,7 +651,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
   dsimp only [gm] at hbound ⊢
   calc
     (-2 : Real) *
-        (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
+        (⟪W, OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g
             (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W⟫_ℝ : Real) ≤
       (1 / 8 : Real) *

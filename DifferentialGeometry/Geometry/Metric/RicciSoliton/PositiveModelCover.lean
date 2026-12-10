@@ -18,8 +18,8 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -83,7 +83,7 @@ private theorem normalizedGradientRicciSoliton_potential_eq_one_of_compact_of_fi
         simp only [hlap x, mul_zero]] at hgreen
     simpa using hgreen
   have henergyIntegrable : Integrable (normGradSqFun (I := I) g f) mu :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (normGradSqFun_continuous (I := I) g f.contMDiff)
         (HasCompactSupport.of_compactSpace _)
   have hae : normGradSqFun (I := I) g f =ᵐ[mu] 0 :=

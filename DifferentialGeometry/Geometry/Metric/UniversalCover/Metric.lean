@@ -20,11 +20,11 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -33,14 +33,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 omit [I.Boundaryless] in
 theorem uc_regularSpace (I : ModelWithCorners ℝ E H) :
     RegularSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) := by
   have : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) I
   infer_instance
@@ -49,7 +49,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem liftedMetric_inner_eq (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     ∀ (v w : E),
       g.inner (proj x') v w =
         (liftedMetric (I := I) g).inner x' v w :=
@@ -95,7 +95,7 @@ theorem liftedMetric_transContinuousLinearEquiv
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem liftedMetric_transContinuousLinearEquiv_symm
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
-    Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g)
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I (UniversalCover M) e).symm =
       liftedMetric (I := I.transContinuousLinearEquiv e)
         (g.transContinuousLinearEquiv e) :=
@@ -103,10 +103,10 @@ theorem liftedMetric_transContinuousLinearEquiv_symm
 
 end ModelChange
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

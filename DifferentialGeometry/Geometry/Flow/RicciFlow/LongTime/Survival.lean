@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Comparison.Distance
+   DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -31,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 end helper
 
-theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) {p : E.incoming.terminalRegularOpen} {q : Q.Carrier} {R r : ℝ}
+theorem terminal_ball_survives {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) {p : E.incoming.terminalRegularOpen} {q : Q.Carrier} {R r : ℝ}
     (hcross : E.RegularCrossing p.val q) (hr : 0 ≤ r) (hrR : r < R)
     (hprot : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
     ∀ x ∈ riemannianClosedBallOf E.terminal.metric p r,
@@ -50,10 +50,10 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     exact heq ▸ F.map_source hxs
   have hcpt : IsCompact (riemannianClosedBallOf E.outputMetric q R) :=
     (isClosed_le (continuous_riemannianEDist E.outputMetric q) continuous_const).isCompact
-  have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
+  have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
       E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
-        (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
-    PartialDiffeomorph.inner_symm_of_inner
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y w) :=
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.inner_symm_of_inner
       E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm) hy v w
   have hcenter : F.symm q = p := by
     rw [← hpq]
@@ -61,7 +61,7 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have hclosed : (F.symm : Q.Carrier → E.incoming.terminalRegularOpen) ''
       riemannianClosedBallOf E.outputMetric q r = riemannianClosedBallOf E.terminal.metric p r := by
     rw [← hcenter]
-    exact DifferentialGeometry.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
+    exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
       E.outputMetric E.terminal.metric F.symm q hr hrR hcpt htarget
       (fun y hy v => (hinverse y (htarget hy) v v).symm)
   intro x hx
@@ -73,7 +73,7 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have h2 : F (F.symm y) = y := F.right_inv' hyt
   exact (congrArg (fun z => E.RegularCrossing (F.symm y).val z) h2).mp hc
 
-theorem event_survival {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem event_survival {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (hslab : ∀ {u w : P.Carrier} {Kb ℓ R : ℝ}, 0 ≤ Kb → 0 ≤ ℓ →
       Real.exp (9 * Kb * (s - a)) * ℓ < R →
       (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.metric t) u R,

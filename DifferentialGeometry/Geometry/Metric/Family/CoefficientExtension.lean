@@ -7,8 +7,7 @@ public section
 
 noncomputable section
 open Bundle Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -24,21 +23,21 @@ private theorem inner_eq_chartGram_sum
       ((trivializationAt E (TangentSpace I) p).symmL ℝ y w) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         (chartModelBasis E).repr v i * (chartModelBasis E).repr w j *
-          chartGramMatrix g p y i j := by
+          Coordinates.chartGramMatrix g p y i j := by
   classical
   let b := chartModelBasis E
   let e := trivializationAt E (TangentSpace I) p
-  have hv : e.symmL ℝ y v = ∑ i, b.repr v i • chartBasisVecFiber (I := I) p i y := by
+  have hv : e.symmL ℝ y v = ∑ i, b.repr v i • Coordinates.Frame.chartBasisVecFiber (I := I) p i y := by
     conv_lhs => rw [← b.sum_repr v]
     simp only [map_sum, map_smul]
     rfl
-  have hw : e.symmL ℝ y w = ∑ i, b.repr w i • chartBasisVecFiber (I := I) p i y := by
+  have hw : e.symmL ℝ y w = ∑ i, b.repr w i • Coordinates.Frame.chartBasisVecFiber (I := I) p i y := by
     conv_lhs => rw [← b.sum_repr w]
     simp only [map_sum, map_smul]
     rfl
   rw [hv, hw]
-  have hL : g.inner y (∑ i, b.repr v i • chartBasisVecFiber (I := I) p i y) =
-      ∑ i, b.repr v i • g.inner y (chartBasisVecFiber (I := I) p i y) := by
+  have hL : g.inner y (∑ i, b.repr v i • Coordinates.Frame.chartBasisVecFiber (I := I) p i y) =
+      ∑ i, b.repr v i • g.inner y (Coordinates.Frame.chartBasisVecFiber (I := I) p i y) := by
     rw [map_sum]
     exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
   rw [hL, sum_apply]
@@ -47,7 +46,7 @@ private theorem inner_eq_chartGram_sum
   simp only [smul_apply, smul_eq_mul, map_sum]
   apply Finset.sum_congr rfl
   intro j _
-  rw [map_smul, smul_eq_mul, chartGramMatrix_apply]
+  rw [map_smul, smul_eq_mul, Coordinates.chartGramMatrix_apply]
   ring
 
 omit [T2Space M] in
@@ -74,13 +73,13 @@ theorem exists_local_metric_coefficient_extension
       open_target := isOpen_extChartAt_target p
       continuousOn_toFun := continuousOn_extChartAt p
       continuousOn_invFun := continuousOn_extChartAt_symm p }
-  let F := fun t y i j => chartGramOnE (I := I) (g (a + t)) p i j y
+  let F := fun t y i j => Coordinates.chartGramOnE (I := I) (g (a + t)) p i j y
   have hF : ContDiffOn ℝ ∞ (Function.uncurry F) (Icc 0 (b - a) ×ˢ c.target) := by
     apply contDiffOn_pi.mpr
     intro i
     apply contDiffOn_pi.mpr
     intro j
-    exact (chartGramOnE_joint_contDiffOn g (Icc a b) hg p i j).comp
+    exact (Family.chartGramOnE_joint_contDiffOn g (Icc a b) hg p i j).comp
       ((contDiff_const.add contDiff_fst).prodMk contDiff_snd).contDiffOn
       (fun q hq => ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, hq.2⟩)
   have hp : p ∈ c.source := mem_extChartAt_source p
@@ -118,10 +117,10 @@ theorem exists_local_metric_coefficient_extension
     have he := hEq (t - a) htime (c y) (hWW₀ hy.2)
     dsimp [A]
     rw [he]
-    change ∑ i, ∑ j, _ * chartGramOnE (g (a + (t - a))) p i j (c y) = _
+    change ∑ i, ∑ j, _ * Coordinates.chartGramOnE (g (a + (t - a))) p i j (c y) = _
     rw [show a + (t - a) = t by ring]
     have hc : c.symm (c y) = y := c.left_inv hy.1
-    change (∑ i, ∑ j, _ * chartGramMatrix (g t) p (c.symm (c y)) i j) = _
+    change (∑ i, ∑ j, _ * Coordinates.chartGramMatrix (g t) p (c.symm (c y)) i j) = _
     rw [hc]
     exact (inner_eq_chartGram_sum (g t) p y v w).symm
 

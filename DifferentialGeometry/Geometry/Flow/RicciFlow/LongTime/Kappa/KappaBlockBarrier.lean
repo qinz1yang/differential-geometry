@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -33,7 +32,7 @@ theorem kappaLevel_mono {A A' : ℝ} (h : A ≤ A') :
     Real.exp (cutoffBarrierConst (max A' 1) / 2 + 32 / Real.sqrt 2) + 1
   linarith
 
-theorem surgeryActionBarrier_of_windowConsts {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_windowConsts {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hΛ : ∀ A, 0 < A → 0 < Λ A)
@@ -76,7 +75,7 @@ theorem surgeryActionBarrier_of_windowConsts {P : OrientedThreeStage.{u}} {g : P
     rw [Real.sq_sqrt (by positivity)]
     ring
   have hball' : H.isParabolicallyRmControlledBall t x r₀ :=
-    ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ (hr₀nr.trans hϱ₀)
+    EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ (hr₀nr.trans hϱ₀)
   have hrt : r ≤ Real.sqrt ((t : ℝ) / 2) := Real.le_sqrt_of_sq_le (by nlinarith)
   refine fineWindowBarrier_slice (A := Aact) R hid N.params (N.records n) N.Ctime hE0 hr₀
     hqcan0 hρ t (Real.sqrt ((t : ℝ) / 2)) hE ?_ ?_ ?_ ?_ x hball' hBf _ q ?_ ?_
@@ -104,7 +103,7 @@ theorem surgeryActionBarrier_of_windowConsts {P : OrientedThreeStage.{u}} {g : P
     have hrE : r ≤ E := hrt.trans hE
     nlinarith [mul_le_mul_of_nonneg_left hrE hΛA.le]
 
-def k3BlockConsts (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
+def k3BlockConsts (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
     (Ctime : ℝ≥0) (m : ℕ) (rad : ℝ) : ℝ × ℝ × ℝ × ℕ :=
   fineBarrierConsts P₀ g₀ (Real.sqrt ((3 : ℝ) ^ m))
     (weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) (12 * (3 : ℝ) ^ m) *
@@ -121,7 +120,7 @@ theorem block_le_succ_of_time {m₀ m' : ℕ} {s : ℝ}
   rw [pow_succ] at hpow
   linarith
 
-theorem k3Window_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem k3Window_of_blocks {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -256,7 +255,7 @@ theorem k3Window_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     · intro i b hi1 hi2
       exact absurd ⟨i, hi1, hi2.le⟩ hex
 
-theorem surgeryActionBarrier_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_blocks {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)

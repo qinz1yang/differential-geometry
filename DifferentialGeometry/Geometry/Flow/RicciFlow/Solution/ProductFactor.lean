@@ -54,7 +54,7 @@ private theorem metricRm04At_prod_real_horizontal
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem scalar_prod_real_slice
-    (S : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
     (t : ℝ)
     (hprod : S.metric t =
       ((S.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ)))
@@ -68,20 +68,20 @@ private theorem scalar_prod_real_slice
 
 set_option backward.isDefEq.respectTransparency false in
 theorem isSolutionOn_sliceFst_of_prod_euclidean
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D)
     (hprod : ∀ t ∈ D.carrier, S.metric t =
       ((S.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ))) :
     IsSolutionOn ({ metric := fun t =>
-      (S.metric t).sliceFst (0 : ℝ) } : SolutionFamily (I := I) (M := M)) D := by
+      (S.metric t).sliceFst (0 : ℝ) } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) D := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g : ℝ → SmoothRiemannianMetric I M :=
     fun t => (S.metric t).sliceFst (0 : ℝ)
   let Y : M → M × ℝ := fun x => (x, 0)
   have hY : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞ Y :=
     contMDiff_id.prodMk contMDiff_const
-  have hmetric : MetricFamilySmoothOn D g := hS.smoothMetric.sliceFst 0
+  have hmetric : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g := hS.smoothMetric.sliceFst 0
   have hscalar (t : ℝ) (ht : t ∈ D.carrier) (x : M) :
       S.scalar t (x, 0) = metricScalarAt (g t) x :=
     scalar_prod_real_slice S t (hprod t ht) x
@@ -96,8 +96,8 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     have hder' : HasDerivAt
         (fun s : ℝ => (S.metric s).inner (x, 0) (v, 0) (w, 0))
         (-2 * ricciTensor (S.metric t) (x, 0) (v, 0) (w, 0)) t := by
-      simpa only [SolutionFamily.ricciAt,
-        metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using hder
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+        metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hder
     rw [hric] at hder'
     exact hder'
   · have hmap : Continuous (fun p : ℝ × M => (p.1, Y p.2)) :=
@@ -109,7 +109,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
   · intro t ht x
     exact (hS.scalarTime ht (Subset.refl _) (x, 0)).congr
       (fun s hs => (hscalar s hs x).symm) (hscalar t ht x).symm
-  · have hpull := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
+  · have hpull := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
       (fun t x => S.ricci t x) hS.ricciCont Y (hY.of_le (by norm_num))
     apply hpull.congr
     intro t ht x
@@ -120,7 +120,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     simp only [Y, mfderiv_prod_left]
     rw [hprod t ht]
     exact metricRicciAt_prod_real_horizontal (g t) x v
-  · have hpull := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
+  · have hpull := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
       (fun t x => S.rm04 t x) hS.rm04Cont Y (hY.of_le (by norm_num))
     apply hpull.congr
     intro t ht x

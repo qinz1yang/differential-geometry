@@ -22,11 +22,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace
 open scoped _root_.Topology _root_.Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -47,9 +46,9 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
       g.inner x v w = g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) :
-    mfderiv I J f (γ t) (covDerivAlong (I := I) g γ V t) =
-      covDerivAlong (I := J) g' (fun s => f (γ s))
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ V t) t) :
+    mfderiv I J f (γ t) (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g γ V t) =
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g' (fun s => f (γ s))
         (fun s => mfderiv I J f (γ s) (V s)) t := by
   classical
   obtain ⟨Φ, htΦ, hfΦ⟩ := hld (γ t)
@@ -60,7 +59,7 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
   let Un : Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hUΦ⟩
   let Ψ : Diffeomorph I J U Un ∞ :=
-    PartialDiffeomorph.toOpensDiffeo Φ hUΦ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ
   let γtU : U := ⟨γ t, htΦ, mem_chart_source H (γ t)⟩
   let γU : ℝ → U := fun s =>
     if hs : γ s ∈ (U : Set M) then ⟨γ s, hs⟩ else γtU
@@ -82,16 +81,16 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
     exact heq.mfderiv_eq.symm
   have hmetric :
       g.restrictOpen (I := I) U =
-        Diffeomorph.pullbackMetricCross (I := I) (J := J)
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
           (g'.restrictOpen (I := J) Un) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     dsimp only [Ψ]
     rw [SmoothRiemannianMetric.restrictOpen_inner,
-      Diffeomorph.pullbackMetricCross_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
       hΦmfd x]
     change g.inner (x : M) v w =
       g'.inner ((Ψ x : Un) : N)
@@ -101,9 +100,9 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
       exact (hfΦ x.property.1).symm
     rw [hval]
     exact hpres (x : M) v w
-  have hVU : DifferentiableAt ℝ (chartRepAt (I := I) γU VU t) t := by
-    have h1 : chartRepAt (I := I) γU VU t =ᶠ[𝓝 t]
-        chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t := by
+  have hVU : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γU VU t) t := by
+    have h1 : Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γU VU t =ᶠ[𝓝 t]
+        Derivative.CovariantDerivativeAlong.chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t := by
       have hn : ∀ᶠ s in 𝓝 t,
           ((γU s : U) : M) ∈ (chartAt H ((γU t : U) : M)).source :=
         (((continuous_subtype_val.continuousAt.comp hγU_diff.continuousAt).tendsto).eventually
@@ -116,36 +115,36 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
           ℝ ((γU s : U) : M) (VU s)
       exact congrArg (fun L => L (VU s))
         (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open (I := I) U (γU t) (γU s) hs)
-    have h2 : chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t =ᶠ[𝓝 t]
-        chartRepAt (I := I) γ V t :=
-      chartRep_congr_curve (I := I)
+    have h2 : Derivative.CovariantDerivativeAlong.chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t =ᶠ[𝓝 t]
+        Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ V t :=
+      Derivative.chartRep_congr_curve (I := I)
         (γ := fun s => ((γU s : U) : M)) (γ' := γ) VU V hγU_val
         (Filter.Eventually.of_forall fun _ => rfl)
     exact ((h1.trans h2).differentiableAt_iff).mpr hV
   have hnat := covDerivAlong_pullback (I := I) (J := J)
     (g'.restrictOpen (I := J) Un) Ψ γU VU t hγU_diff hVU
-  have hleft : (covDerivAlong (I := I) g γ V t : E) =
-      (covDerivAlong (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+  have hleft : (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g γ V t : E) =
+      (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
           (g'.restrictOpen (I := J) Un) Ψ) γU VU t : E) := by
     rw [← hmetric]
     rw [DifferentialGeometry.Geometry.covDerivAlong_restrictOpen g U γU VU t
       hγU_diff.continuousAt]
-    exact covDerivAlong_congr_curve (I := I) (γ := γ) (γ' := Subtype.val ∘ γU) g V
+    exact Derivative.covDerivAlong_congr_curve (I := I) (γ := γ) (γ' := Subtype.val ∘ γU) g V
       (fun s => VU s) hγU_val.symm
       (Filter.Eventually.of_forall fun _ => rfl)
   have hΨmf : mfderiv I J f (γ t) = mfderiv I J (Ψ : U → Un) (γU t) := by
     ext v
     change mfderiv I J f (γ t) v =
-      mfderiv I J (PartialDiffeomorph.toOpensDiffeo Φ hUΦ : U → Un) (γU t) v
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hUΦ (γU t) v]
+      mfderiv I J (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ : U → Un) (γU t) v
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hUΦ (γU t) v]
     rw [show ((γU t : U) : M) = γ t from hγU_val.eq_of_nhds, hΦmfd γtU]
     rfl
   have hfield : ∀ᶠ s in 𝓝 t,
       ((mfderiv I J (Ψ : U → Un) (γU s) (VU s)) : F) =
         ((mfderiv I J f (γ s) (V s)) : F) := by
     filter_upwards [hmem] with s hs
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hUΦ (γU s) (VU s)]
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hUΦ (γU s) (VU s)]
     rw [show ((γU s : U) : M) = γ s from by simp only [γU, dite_eq_left hs],
       hΦmfd ⟨γ s, hs⟩]
     rfl
@@ -158,39 +157,39 @@ theorem covDerivAlong_map_localIso_of_mdifferentiableAt
     change (Φ : M → N) ((γU s : U) : M) = f (γ s)
     rw [hγUs]
     exact (hfΦ hs.1).symm
-  let A : TangentSpace I (γU t) := covDerivAlong (I := I)
-    (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+  let A : TangentSpace I (γU t) := Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
       (g'.restrictOpen (I := J) Un) Ψ) γU VU t
   let Wt : ∀ s, TangentSpace J (Ψ (γU s)) :=
     fun s => mfderiv I J (Ψ : U → Un) (γU s) (VU s)
-  have hstep1 : mfderiv I J f (γ t) (covDerivAlong (I := I) g γ V t) =
+  have hstep1 : mfderiv I J f (γ t) (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g γ V t) =
       mfderiv I J (Ψ : U → Un) (γU t) A := by
     rw [hleft, hΨmf]
     rfl
   have hstep2 : mfderiv I J (Ψ : U → Un) (γU t) A =
-      covDerivAlong (I := J) (g'.restrictOpen (I := J) Un)
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) (g'.restrictOpen (I := J) Un)
         (fun s => Ψ (γU s)) Wt t := hnat
-  have hstep3 : covDerivAlong (I := J) (g'.restrictOpen (I := J) Un)
+  have hstep3 : Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) (g'.restrictOpen (I := J) Un)
         (fun s => Ψ (γU s)) Wt t =
-      covDerivAlong (I := J) g' (fun s => ((Ψ (γU s) : Un) : N)) Wt t :=
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g' (fun s => ((Ψ (γU s) : Un) : N)) Wt t :=
     DifferentialGeometry.Geometry.covDerivAlong_restrictOpen g' Un
       (fun s => Ψ (γU s)) Wt t hcont
-  have hstep4 : covDerivAlong (I := J) g' (fun s => ((Ψ (γU s) : Un) : N)) Wt t =
-      covDerivAlong (I := J) g' (fun s => f (γ s))
+  have hstep4 : Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g' (fun s => ((Ψ (γU s) : Un) : N)) Wt t =
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g' (fun s => f (γ s))
         (fun s => mfderiv I J f (γ s) (V s)) t :=
-    covDerivAlong_congr_curve (I := J) g'
+    Derivative.covDerivAlong_congr_curve (I := J) g'
       (γ := fun s => ((Ψ (γU s) : Un) : N))
       (γ' := fun s => f (γ s)) Wt
       (fun s => mfderiv I J f (γ s) (V s)) hmap hfield
   exact hstep1.trans (hstep2.trans (hstep3.trans hstep4))
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 open _root_.Bundle Filter Set TopologicalSpace
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -212,9 +211,9 @@ theorem covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt
       g.inner x v w = h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) {t : ℝ}
     (ht : gamma t ∈ U) (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t) :
-    mfderiv I J f (gamma t) (covDerivAlong g gamma V t) =
-      covDerivAlong h (fun s ↦ f (gamma s))
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) t) :
+    mfderiv I J f (gamma t) (Derivative.CovariantDerivativeAlong.covDerivAlong g gamma V t) =
+      Derivative.CovariantDerivativeAlong.covDerivAlong h (fun s ↦ f (gamma s))
         (fun s ↦ mfderiv I J f (gamma s) (V s)) t := by
   classical
   let O : Opens M := ⟨U, hU⟩
@@ -238,9 +237,9 @@ theorem covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt
     change g.inner (x : M) v w = _
     rw [DifferentialGeometry.mfderiv_restrict_open (I := I) (J := J) f O x]
     exact hmetric x x.2 v w
-  have hVO : DifferentiableAt ℝ (chartRepAt (I := I) gammaO VO t) t := by
-    have hchart : chartRepAt (I := I) gammaO VO t =ᶠ[𝓝 t]
-        chartRepAt (I := I) (fun s ↦ (gammaO s : M)) VO t := by
+  have hVO : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gammaO VO t) t := by
+    have hchart : Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gammaO VO t =ᶠ[𝓝 t]
+        Derivative.CovariantDerivativeAlong.chartRepAt (I := I) (fun s ↦ (gammaO s : M)) VO t := by
       have hn : ∀ᶠ s in 𝓝 t,
           (gammaO s : M) ∈ (chartAt H (gammaO t : M)).source :=
         (continuous_subtype_val.continuousAt.comp hgammaO.continuousAt).eventually
@@ -253,17 +252,17 @@ theorem covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt
           ℝ (gammaO s : M) (VO s)
       exact congrArg (fun L => L (VO s))
         (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open O (gammaO t) (gammaO s) hs)
-    have hrep := chartRep_congr_curve (I := I)
+    have hrep := Derivative.chartRep_congr_curve (I := I)
       (γ := fun s ↦ (gammaO s : M)) (γ' := gamma) VO V heq
       (Eventually.of_forall fun _ ↦ rfl)
     exact ((hchart.trans hrep).differentiableAt_iff).mpr hV
   have hnat := covDerivAlong_map_localIso_of_mdifferentiableAt (g.restrictOpen O) h hfO hmetricO
     gammaO VO t hgammaO hVO
-  have hleft : (covDerivAlong (g.restrictOpen O) gammaO VO t : E) =
-      covDerivAlong g gamma V t :=
+  have hleft : (Derivative.CovariantDerivativeAlong.covDerivAlong (g.restrictOpen O) gammaO VO t : E) =
+      Derivative.CovariantDerivativeAlong.covDerivAlong g gamma V t :=
     (DifferentialGeometry.Geometry.covDerivAlong_restrictOpen g O gammaO VO t
       hgammaO.continuousAt).trans
-        (covDerivAlong_congr_curve g VO V heq (Eventually.of_forall fun _ ↦ rfl))
+        (Derivative.covDerivAlong_congr_curve g VO V heq (Eventually.of_forall fun _ ↦ rfl))
   have hmf : (mfderiv I J (fun x : O ↦ f (x : M)) (gammaO t) : E →L[ℝ] F) =
       (mfderiv I J f (gamma t) : E →L[ℝ] F) := by
     have hrestrict : (mfderiv I J (fun x : O ↦ f (x : M)) (gammaO t) : E →L[ℝ] F) =
@@ -283,17 +282,17 @@ theorem covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt
     filter_upwards [heq] with s hs
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact congrArg (fun x : M ↦ mfderiv I J f x (V s)) hs
-  have hright := covDerivAlong_congr_curve h
+  have hright := Derivative.covDerivAlong_congr_curve h
     (fun s ↦ mfderiv I J (fun x : O ↦ f (x : M)) (gammaO s) (VO s))
     (fun s ↦ mfderiv I J f (gamma s) (V s)) hmap hfield
-  have hstart : (mfderiv I J f (gamma t) (covDerivAlong g gamma V t) : F) =
+  have hstart : (mfderiv I J f (gamma t) (Derivative.CovariantDerivativeAlong.covDerivAlong g gamma V t) : F) =
       mfderiv I J (fun x : O ↦ f (x : M)) (gammaO t)
-        (covDerivAlong (g.restrictOpen O) gammaO VO t) := by
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (g.restrictOpen O) gammaO VO t) := by
     exact (congrArg (fun z : E ↦ (mfderiv I J f (gamma t) z : F)) hleft.symm).trans
-      (congrArg (fun L : E →L[ℝ] F ↦ L (covDerivAlong (g.restrictOpen O) gammaO VO t))
+      (congrArg (fun L : E →L[ℝ] F ↦ L (Derivative.CovariantDerivativeAlong.covDerivAlong (g.restrictOpen O) gammaO VO t))
         hmf.symm)
   exact hstart.trans (hnat.trans hright)
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 end

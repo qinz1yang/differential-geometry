@@ -17,11 +17,10 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -29,14 +28,14 @@ universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 section Bookkeeping
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0)
     (hlo : -(B * (2 * Hd + s)) ≤ u) (hhi : u ≤ 0) :
     DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Icc (-(2 * Hd)) 0 := by
@@ -50,7 +49,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardCarr
     dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0) (hlo : -(B * (2 * Hd + s)) < u) (hhi : u < 0) :
     DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Ioo (-(2 * Hd)) 0 := by
   constructor
@@ -67,25 +66,25 @@ end Bookkeeping
 
 section Crossing
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] [PreconnectedSpace M]
-    {S : DifferentialGeometry.RicciFlow.SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {s : ℝ} {z y : M} {A B D₀ : ℝ}
     (hA : S.scalar s z ≤ A) (hAB : A < B) (hBy : B ≤ S.scalar s y)
-    (hD₀ : 0 ≤ D₀) (hd : Geometry.Metric.metricDistance (S.metric s) z y ≤ D₀) :
+    (hD₀ : 0 ≤ D₀) (hd : DifferentialGeometry.Geometry.Neck.metricDistance (S.metric s) z y ≤ D₀) :
     ∃ w : M, S.scalar s w = B ∧
-      Geometry.Metric.metricDistance (S.metric s) z w ≤ D₀ + 1 ∧
-      Geometry.Metric.metricDistance (S.metric s) w y ≤ D₀ + 1 := by
+      DifferentialGeometry.Geometry.Neck.metricDistance (S.metric s) z w ≤ D₀ + 1 ∧
+      DifferentialGeometry.Geometry.Neck.metricDistance (S.metric s) w y ≤ D₀ + 1 := by
   obtain ⟨w, hw, hzw, hwy⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_eq_of_le_of_le_of_metricDistance_le
       (S.metric s)
-      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := Topology.Manifold.ThreeSpaceModel) S s).continuous
-      hA hAB hBy hD₀ (by simpa only [Geometry.Metric.metricDistance] using hd)
-  exact ⟨w, hw, by simpa only [Geometry.Metric.metricDistance] using hzw,
-    by simpa only [Geometry.Metric.metricDistance] using hwy⟩
+      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) S s).continuous
+      hA hAB hBy hD₀ (by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hd)
+  exact ⟨w, hw, by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hzw,
+    by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hwy⟩
 
 end Crossing
 
@@ -99,8 +98,8 @@ def RecenteredAnchorEscapeData (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (A D 
         ((X n).term i).S.scalar s z ≤ A ∧
         ((X n).term i).S.scalar s w = max (A + 1) 3 ∧
         (n : ℝ) + 1 ≤ ((X n).term i).S.scalar s y ∧
-        Geometry.Metric.metricDistance (((X n).term i).S.metric s) z w ≤ D ∧
-        Geometry.Metric.metricDistance (((X n).term i).S.metric s) w y ≤ D
+        DifferentialGeometry.Geometry.Neck.metricDistance (((X n).term i).S.metric s) z w ≤ D ∧
+        DifferentialGeometry.Geometry.Neck.metricDistance (((X n).term i).S.metric s) w y ≤ D
 
 def RecenteredAnchorEscape (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ eps A D : ℝ, 0 < eps → 0 < A → 0 ≤ D →
@@ -112,8 +111,8 @@ end Renormalization
 
 section Producer
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     RecenteredAnchorEscape.{u} kappa sigma Phi := by
   intro eps A D heps hA hD X hX
@@ -125,7 +124,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     have h1 : A + 1 ≤ B := le_max_left _ _
     linarith
   choose i hi hdep hsca s hs z w y hz hw hy hzw hwy using hX
-  have smoothOne : ∀ n : ℕ, IsManifold Topology.Manifold.ThreeSpaceModel 1 ((X n).term (i n)).M := fun n =>
+  have smoothOne : ∀ n : ℕ, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 ((X n).term (i n)).M := fun n =>
     inferInstance
   have hdepth_pos : ∀ n, 0 < (X n).depth (i n) := fun n => (X n).depth_pos (i n)
   have hdepth_buf : ∀ n, eps⁻¹ ≤ (X n).depth (i n) := fun n => (X n).depth_buffer (i n)
@@ -150,8 +149,8 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       linarith
     have hstep2 : (n : ℝ) ≤ B * ((X n).depth (i n) + s n) := by nlinarith [hdep n, hge]
     exact max_le hstep1 hstep2
-  let Dfun : ℕ → RealTimeInterval := fun n =>
-    RealTimeInterval.closed (-(2 * depthFn n)) 0 (by have := depthFn_pos n; linarith)
+  let Dfun : ℕ → Analysis.TimeInterval.RealTimeInterval := fun n =>
+    Analysis.TimeInterval.RealTimeInterval.closed (-(2 * depthFn n)) 0 (by have := depthFn_pos n; linarith)
   have hcarSub : ∀ n, (Dfun n).carrier ⊆
       (DifferentialGeometry.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
         (hmem n)).carrier := by
@@ -163,7 +162,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       linarith [h2.1]
     rw [DifferentialGeometry.RicciFlow.parabolicInterval_carrier,
       (X n).carrier_eq (i n)]
-    exact parabolicTime_mem_backwardCarrier hBpos (hs0 n) hle h2.2
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_mem_backwardCarrier hBpos (hs0 n) hle h2.2
   have hregSub : ∀ n, (Dfun n).regular ⊆
       (DifferentialGeometry.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
         (hmem n)).regular := by
@@ -175,7 +174,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       linarith [h2.1]
     rw [DifferentialGeometry.RicciFlow.parabolicInterval_regular,
       (X n).regular_eq (i n)]
-    exact parabolicTime_mem_backwardRegular hBpos (hs0 n) hle h2.2
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_mem_backwardRegular hBpos (hs0 n) hle h2.2
   have depthFn_tendsto : Filter.Tendsto depthFn Filter.atTop Filter.atTop :=
     Filter.tendsto_atTop_mono (fun n => le_max_right _ _) tendsto_natCast_atTop_atTop
   have scaleFn_pos : ∀ n, 0 < B * (X n).scale (i n) := fun n =>
@@ -184,7 +183,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       Filter.atTop Filter.atTop := by
     refine Filter.tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     nlinarith [hsca n, hB3]
-  let termFn : ∀ n, PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (Dfun n) := fun n => {
+  let termFn : ∀ n, PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Dfun n) := fun n => {
     M := ((X n).term (i n)).M
     topology := ((X n).term (i n)).topology
     charted := ((X n).term (i n)).charted
@@ -217,7 +216,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       let := smoothOne n
       have htpar : DifferentialGeometry.RicciFlow.parabolicTime (s n) B t ∈
           ((X n).interval (i n)).carrier := hcarSub n ht
-      have hcomp := MetricComplete.complete_of_lower
+      have hcomp := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete_of_lower
         (((X n).term (i n)).atTime (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t))
         ((X n).complete (i n) (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t) htpar)
         (scaleMetric B hBpos (((X n).term (i n)).atTime
@@ -318,14 +317,14 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   obtain ⟨C, hC⟩ := hbd (Real.sqrt B * D + 1) (by positivity)
   obtain ⟨n, hn⟩ := exists_nat_gt (B * (C + 1) + 1)
   let := smoothOne n
-  have hdist : Geometry.Metric.metricDistance ((termFn n).S.metric 0) (termFn n).basepoint (y n) ≤
+  have hdist : DifferentialGeometry.Geometry.Neck.metricDistance ((termFn n).S.metric 0) (termFn n).basepoint (y n) ≤
       Real.sqrt B * D + 1 := by
-    change Geometry.Metric.metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
+    change DifferentialGeometry.Geometry.Neck.metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
       ((X n).term (i n)).S (s n) B hBpos).metric 0) (w n) (y n) ≤
         Real.sqrt B * D + 1
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
     simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
-    rw [Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric]
+    rw [DifferentialGeometry.Geometry.Neck.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric]
     have hwy' : (riemannianEDistOf (((X n).term (i n)).S.metric (s n)) (w n) (y n)).toReal ≤ D :=
       hwy n
     nlinarith [Real.sqrt_nonneg B, hwy']
@@ -363,7 +362,7 @@ theorem recenteredScalarBoundBeyondRadius_of_boundedAtDistanceShell
       n ≤ i ∧ n ≤ X.depth i ∧ n ≤ X.scale i ∧
       s ∈ Set.Icc (-(X.depth i / 2)) 0 ∧
       (X.term i).S.scalar s z ≤ A ∧
-      Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D ∧
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric s) z y ≤ D ∧
       max ((n : ℝ) + 1) (max (A + 1) 3) < (X.term i).S.scalar s y := by
     intro n
     obtain ⟨X, hX⟩ := hno (max ((n : ℝ) + 1) (max (A + 1) 3))

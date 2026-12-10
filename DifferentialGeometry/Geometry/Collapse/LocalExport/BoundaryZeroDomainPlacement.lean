@@ -10,18 +10,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -38,7 +36,7 @@ theorem zspDomain_subset_ball
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (k : Z.finite_centres.toFinset) (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -67,7 +65,7 @@ theorem closedBall_subset_interior_zspDomain
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (k : Z.finite_centres.toFinset) (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -111,8 +109,8 @@ theorem isClosed_zspDomain
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (k : Z.finite_centres.toFinset) (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -125,7 +123,7 @@ theorem isClosed_zspDomain
 
 end Generic
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -175,7 +173,7 @@ theorem actualZeroDomain_subset_ball (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ
   have hlt : dist x k.1 < S.zeroRadius k := by
     change dist x k.1 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
     nlinarith
-  have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
+  have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g S.completion.metric
     S.completion.inner_le k.1 x
   rw [inducedMetricSpace_hmetric S.completion.metric, dist_comm] at h1
   exact lt_of_le_of_lt h1 ((ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hlt)).mpr hlt)

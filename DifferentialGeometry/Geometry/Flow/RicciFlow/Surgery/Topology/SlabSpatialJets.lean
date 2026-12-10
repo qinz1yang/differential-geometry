@@ -10,21 +10,22 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates.Connection DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (P : OrientedThreeStage.{u})
 
 private theorem localFrame_euclidean_eq_chartVector (p x : P.Carrier)
-    (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
+    (hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet)
     (i : Fin 3) :
-    (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).localFrame
+    (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).localFrame
         (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis i x = P.chartVector p x i := by
   rw [Trivialization.localFrame_apply_of_mem_baseSet _ _ hx]
-  change _ = (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ x _
+  change _ = (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).symmL ℝ x _
   rw [Trivialization.symmL_apply _ hx]
   simp [Trivialization.basisAt]
 
@@ -42,21 +43,21 @@ theorem MetricSmoothUpTo.toSmoothMetricFamilyUpTo {g : ℝ → P.Metric} {J : Se
 theorem MetricSmoothUpTo.exists_covariantComponent_extension
     {g : ℝ → P.Metric} {J : Set ℝ} (hg : P.MetricSmoothUpTo g J)
     (gRef : P.Metric) (p : P.Carrier) {t : ℝ} (ht : t ∈ J) (a : ℕ) :
-    let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
+    let e := trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p
     let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
     let frame := e.localFrame b
     let chr := fun x => christoffelSymbolInFrame (leviCivitaConnection gRef)
-      frame (e.isLocalFrameOn_localFrame_baseSet ThreeModel 1 b) x
+      frame (e.isLocalFrameOn_localFrame_baseSet DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 b) x
     ∃ U : Set P.Carrier, IsOpen U ∧ p ∈ U ∧ U ⊆ e.baseSet ∧
       ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧
         ∃ A : ℝ × P.Carrier → (Fin (2 + a) → Fin 3) → ℝ,
-          (∀ n, ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
+          (∀ n, ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q => A q n) (V ×ˢ U)) ∧
           ∀ s ∈ V ∩ J, ∀ x ∈ U, ∀ n,
-            A (s, x) n = iterCovComp (I := ThreeModel) frame chr
+            A (s, x) n = iterCovComp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) frame chr
               (frameComp0S (metricTensorField (g s)) frame) a x n := by
   intro e b frame chr
-  exact SmoothMetricFamily.exists_covariantComponent_extension (I := ThreeModel) b
+  exact Convergence.CovariantDerivative.exists_covariantComponent_extension (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) b
     (hg.toSmoothMetricFamilyUpTo P) gRef p ht a
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

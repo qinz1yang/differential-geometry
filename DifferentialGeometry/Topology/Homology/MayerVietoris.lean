@@ -93,7 +93,7 @@ theorem singularMayerVietorisConnectingMap_representative
     (biprod.inl : K ⟶ K ⊞ L).f (n + 1) a +
       (biprod.inr : L ⟶ K ⊞ L).f (n + 1) b
   have hw : (subspaceSmallShortComplex X s t R).g.f (n + 1) w = c.val := by
-    dsimp [w, subspaceSmallShortComplex, DifferentialGeometry.ShortComplex.pushoutShortComplex]
+    dsimp [w, subspaceSmallShortComplex, DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex]
     simp only [map_add, ← ModuleCat.comp_apply, ← HomologicalComplex.comp_f,
       biprod.inl_desc, biprod.inr_desc]
     exact hc
@@ -201,12 +201,12 @@ private theorem homologyBiprodEquiv_difference (n : ℕ)
   apply Prod.ext
   · dsimp only [homologyBiprodEquiv, Equiv.coe_fn_mk]
     rw [homology_map_comp_apply]
-    dsimp only [subspaceSmallShortComplex, DifferentialGeometry.ShortComplex.pushoutShortComplex]
+    dsimp only [subspaceSmallShortComplex, DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex]
     rw [biprod.lift_fst]
     rfl
   · dsimp only [homologyBiprodEquiv, Equiv.coe_fn_mk]
     rw [homology_map_comp_apply]
-    dsimp only [subspaceSmallShortComplex, DifferentialGeometry.ShortComplex.pushoutShortComplex]
+    dsimp only [subspaceSmallShortComplex, DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex]
     rw [biprod.lift_snd, HomologicalComplex.homologyMap_neg]
     rfl
 
@@ -218,7 +218,7 @@ private theorem small_homology_sum (n : ℕ)
         ((homologyBiprodEquiv _ _ n).symm p)) =
       singularMayerVietorisSumMap R X s t n p := by
   dsimp only [homologyBiprodEquiv, Equiv.symm, Equiv.coe_fn_mk,
-    subspaceSmallShortComplex, DifferentialGeometry.ShortComplex.pushoutShortComplex]
+    subspaceSmallShortComplex, DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex]
   rw [map_add, homology_map_comp_apply, homology_map_comp_apply,
     biprod.inl_desc, biprod.inr_desc, map_add, homology_map_comp_apply,
     homology_map_comp_apply]

@@ -99,10 +99,10 @@ theorem isLocalDiffeomorphAt_inr_comp
     rw [show g y = ⟨(f y).val, hy⟩ from dite_eq_left hy]
   have hgl : IsLocalDiffeomorphAt I (𝓡 3) ∞ g x :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun y => (g y).property)
-      (IsLocalDiffeomorphAt.of_eventuallyEq hg hf)
+      (DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hg hf)
   have hcomp := hgl.comp (K := 𝓡 3) (P := s.toConnectedClosedOrientedManifold.Carrier)
     (s.interiorRight_localDiffeomorph (g x))
-  apply IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
   filter_upwards [hnb] with y hy
   change ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.val.toHomeomorph (f y) =
     ConnectedSumQuotient.interiorRight c.toBallChart d.toBallChart a.val (g y)
@@ -124,10 +124,10 @@ theorem isLocalDiffeomorphAt_inl_comp
     rw [show g y = ⟨(f y).val, hy⟩ from dite_eq_left hy]
   have hgl : IsLocalDiffeomorphAt I (𝓡 3) ∞ g x :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun y => (g y).property)
-      (IsLocalDiffeomorphAt.of_eventuallyEq hg hf)
+      (DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hg hf)
   have hcomp := hgl.comp (K := 𝓡 3) (P := s.toConnectedClosedOrientedManifold.Carrier)
     (s.interiorLeft_localDiffeomorph (g x))
-  apply IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
   filter_upwards [hnb] with y hy
   change ConnectedSumQuotient.inl c.toBallChart d.toBallChart a.val.toHomeomorph (f y) =
     ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.val (g y)

@@ -9,7 +9,7 @@ public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 

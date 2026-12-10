@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 instance configurationCircleFacesEmpty (b : Bool) : IsEmpty (configurationRows b).CircleFace := by
   refine ⟨?_⟩
@@ -60,7 +60,7 @@ def configurationGlobalFaces (b : Bool) : GlobalFaceFunctions (configurationRows
   canonical_near_corner e := e.1.elim
 
 def configurationPrepared (b : Bool) : Prepared (configurationW b)
-    (BoundaryTori.empty (configurationW b)) where
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) where
   rows := configurationRows b
   globalFaces := configurationGlobalFaces b
 
@@ -196,4 +196,4 @@ def configurationSeamLink (b : Bool) : SeamFacesLink (configurationRows b)
   kind_torus {c} := c.elim0
   kind_external {i} := i.elim0
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

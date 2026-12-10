@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 section Tube
 
@@ -85,19 +85,19 @@ theorem bufferedEdgeCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞
     (herr : ∀ p, ‖f p - F p‖ ≤ e * ρ p)
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32)
     (t : X → ℝ) (h : ℝ → ℝ) (hhI : ∀ s, h s ∈ Icc (0 : ℝ) 1)
-    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
     (hedgeblock : ∀ p, (∃ i, p ∈ U i) →
-      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
-      x2 (F p) = ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
-    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ)) :
-    ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) {z | 0 < xρ z} ∧
-      (∀ z, cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z ∈ Icc (0 : ℝ) 1) ∧
+      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
+      x2 (F p) = ρ p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
+    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 (t p / Δ)) :
+    ContDiffOn ℝ ∞ (Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) {z | 0 < xρ z} ∧
+      (∀ z, Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z ∈ Icc (0 : ℝ) 1) ∧
       (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * Δ ∧ t p < 6 * Δ) →
-        cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 (f p) = 1) ∧
+        Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 (f p) = 1) ∧
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • f p) ∧
-        ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ((1 - s) • F p + s • f p)‖ ≤
+        ‖fderiv ℝ (Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ((1 - s) • F p + s • f p)‖ ≤
           10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) ∧
-      (∀ p, f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) →
+      (∀ p, f p ∈ tsupport (Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) →
         (∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) ∧
         (3 / 5 : ℝ) * (σ * ρ p) ≤ σ * ρ (sel p) ∧ σ * ρ (sel p) ≤ (5 / 3 : ℝ) * (σ * ρ p) ∧
         ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
@@ -105,14 +105,14 @@ theorem bufferedEdgeCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞
         segment ℝ (π (F p)) (π (f p)) ⊆ ball (π (F p)) (σ * ρ (sel p))) := by
   have hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p :=
     fun p => (herr p).trans (mul_le_mul_of_nonneg_right he4 (hρ p).le)
-  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := bufferedEdgeCutoff_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
+  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := Analysis.Calculus.Cutoff.bufferedEdgeCutoff_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
     hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h
     hhI hhg hxρF hedgeblock hedge
   refine ⟨hsmooth, hval, hplat, hseg, fun p hp => ?_⟩
   obtain ⟨i, hpU, hη7, ht7⟩ := hsupp p hp
   have hΔ0 : 0 < Δ := by linarith
   have hζ1 : ζ i p = 1 := by
-    rw [hedge i p hpU (by linarith), cfsRamp_eq_zero hχ0 (by norm_num) ?_, sub_zero]
+    rw [hedge i p hpU (by linarith), Analysis.Calculus.Cutoff.cfsRamp_eq_zero hχ0 (by norm_num) ?_, sub_zero]
     rw [div_le_iff₀ hΔ0]
     linarith
   have hfull : m i (π (F p)) = R i := by
@@ -145,28 +145,28 @@ theorem edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 :
     (herr : ∀ p, ‖f p - F p‖ ≤ e * ρ p)
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32)
     (t : X → ℝ) (h : ℝ → ℝ) (hhI : ∀ s, h s ∈ Icc (0 : ℝ) 1)
-    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
     (hedgeblock : ∀ p, (∃ i, p ∈ U i) →
-      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
-      x2 (F p) = ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
-    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ))
+      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
+      x2 (F p) = ρ p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
+    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 (t p / Δ))
     {k : H → H}
     [∀ z, Decidable (z ∈ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
       (fun p => σ * ρ (sel p)))]
     (hk : ContDiffOn ℝ ∞ k ({z | 0 < xρ z} ∩ cfsProjectedTube π F
       {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ} (fun p => σ * ρ (sel p)))) :
     ∃ V : Set H, IsOpen V ∧ range f ⊆ V ∧ V ⊆ {z | 0 < xρ z} ∧
-      closure (Function.support (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ∩ V) ∩ V ⊆
+      closure (Function.support (Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ∩ V) ∩ V ⊆
         cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
           (fun p => σ * ρ (sel p)) ∧
       ContDiffOn ℝ ∞ ((cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
         (fun p => σ * ρ (sel p))).piecewise
-          (fun z => z + cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) V ∧
+          (fun z => z + Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) V ∧
       (∀ z ∈ V, z ∉ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
-        (fun p => σ * ρ (sel p)) → cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z = 0) ∧
+        (fun p => σ * ρ (sel p)) → Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z = 0) ∧
       EqOn ((cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
         (fun p => σ * ρ (sel p))).piecewise
-          (fun z => z + cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) id
+          (fun z => z + Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
           (fun p => σ * ρ (sel p))) := by
   obtain ⟨hsmooth, -, -, hseg, hloc⟩ := bufferedEdgeCutoff_properties hχ hχ0 hχ1 hχI hχmono hP1 hP N u v
@@ -199,13 +199,13 @@ theorem bufferedSlimCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞
     (he4 : e ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5) (he3 : e ≤ 3 * σ / 10)
     (herr : ∀ p, ‖f p - F p‖ ≤ e * ρ p)
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32) :
-    ContDiff ℝ ∞ (cfsUniformAxisCutoff χ ℓ R u v) ∧
-      (∀ z, cfsUniformAxisCutoff χ ℓ R u v z ∈ Icc (0 : ℝ) 1) ∧
-      (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * ℓ) → cfsUniformAxisCutoff χ ℓ R u v (f p) = 1) ∧
+    ContDiff ℝ ∞ (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) ∧
+      (∀ z, Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v z ∈ Icc (0 : ℝ) 1) ∧
+      (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * ℓ) → Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v (f p) = 1) ∧
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1,
-        ‖fderiv ℝ (cfsUniformAxisCutoff χ ℓ R u v) ((1 - s) • F p + s • f p)‖ ≤
+        ‖fderiv ℝ (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) ((1 - s) • F p + s • f p)‖ ≤
           10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) ∧
-      (∀ p, f p ∈ tsupport (cfsUniformAxisCutoff χ ℓ R u v) →
+      (∀ p, f p ∈ tsupport (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) →
         (∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ) ∧
         (3 / 5 : ℝ) * (σ * ρ p) ≤ σ * ρ (sel p) ∧ σ * ρ (sel p) ≤ (5 / 3 : ℝ) * (σ * ρ p) ∧
         ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
@@ -213,7 +213,7 @@ theorem bufferedSlimCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞
         segment ℝ (π (F p)) (π (f p)) ⊆ ball (π (F p)) (σ * ρ (sel p))) := by
   have hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p :=
     fun p => (herr p).trans (mul_le_mul_of_nonneg_right he4 (hρ p).le)
-  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ
+  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := Analysis.Calculus.Cutoff.uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ
     R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hplateau hpert hZM
   refine ⟨hsmooth, hval, hplat, hseg, fun p hp => ?_⟩
   have hcore := hsupp p hp
@@ -251,16 +251,16 @@ theorem slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 :
     (hk : ContDiffOn ℝ ∞ k (univ ∩ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
       (fun p => σ * ρ (sel p)))) :
     ∃ V : Set H, IsOpen V ∧ range f ⊆ V ∧ V ⊆ univ ∧
-      closure (Function.support (cfsUniformAxisCutoff χ ℓ R u v) ∩ V) ∩ V ⊆
+      closure (Function.support (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) ∩ V) ∩ V ⊆
         cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ} (fun p => σ * ρ (sel p)) ∧
       ContDiffOn ℝ ∞ ((cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
         (fun p => σ * ρ (sel p))).piecewise
-          (fun z => z + cfsUniformAxisCutoff χ ℓ R u v z • k z) id) V ∧
+          (fun z => z + Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v z • k z) id) V ∧
       (∀ z ∈ V, z ∉ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
-        (fun p => σ * ρ (sel p)) → cfsUniformAxisCutoff χ ℓ R u v z = 0) ∧
+        (fun p => σ * ρ (sel p)) → Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v z = 0) ∧
       EqOn ((cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
         (fun p => σ * ρ (sel p))).piecewise
-          (fun z => z + cfsUniformAxisCutoff χ ℓ R u v z • k z) id) id
+          (fun z => z + Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
           (fun p => σ * ρ (sel p))) := by
   obtain ⟨hsmooth, -, -, -, hloc⟩ := bufferedSlimCutoff_properties hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R
@@ -285,9 +285,9 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 theorem cfsUniformAxisCutoff_comp_of_factor (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ)
     (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ) (π : H → H)
     (hu : ∀ i z, u i (π z) = u i z) (hv : ∀ i z, v i (π z) = v i z) :
-    cfsUniformAxisCutoff χ ℓ R u v ∘ π = cfsUniformAxisCutoff χ ℓ R u v := by
+    Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v ∘ π = Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v := by
   funext z
-  simp only [Function.comp_apply, cfsUniformAxisCutoff, cfsAxisGate, hu, hv]
+  simp only [Function.comp_apply, Analysis.Calculus.Cutoff.cfsUniformAxisCutoff, Analysis.Calculus.Cutoff.cfsAxisGate, hu, hv]
 
 theorem slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrthogonalProjection]
     [Q₂.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {Pm : H → H} (hPm : ∀ z, Pm z ∈ Q₃)
@@ -295,12 +295,12 @@ theorem slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrthogonal
     (hu : ∀ i z, u i (Q₂.starProjection z) = u i z)
     (hv : ∀ i z, v i (Q₂.starProjection z) = v i z) (x : H) :
     Q₂.starProjection
-        (DifferentialGeometry.Analysis.adjustmentMap Q₃ Pm (cfsUniformAxisCutoff χ ℓ R u v) x) =
-      DifferentialGeometry.Analysis.adjustmentMap Q₃ Pm (cfsUniformAxisCutoff χ ℓ R u v)
+        (DifferentialGeometry.Analysis.adjustmentMap Q₃ Pm (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) x) =
+      DifferentialGeometry.Analysis.adjustmentMap Q₃ Pm (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v)
         (Q₂.starProjection x) := by
   have hfac := cfsUniformAxisCutoff_comp_of_factor χ ℓ R u v Q₂.starProjection hu hv
   have h := DifferentialGeometry.Analysis.starProjection_adjustmentMap_of_le Q₃ h32 hPm
-    (cfsUniformAxisCutoff χ ℓ R u v) x
+    (Analysis.Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) x
   rw [hfac] at h
   exact h
 
@@ -373,7 +373,7 @@ theorem parameter_choice (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ
               (10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4) * (L₀ + H) +
             Ξ j (Γ j) * (L₀ + H) + ν + 2 * H < c j ∧
           Ξ j (Γ j) * (L₀ + H) + H < 1 / 2 := by
-  obtain ⟨hκ, -, -⟩ := cfs_kappa_facts hP1 N
+  obtain ⟨hκ, -, -⟩ := Calculus.Cutoff.cfs_kappa_facts hP1 N
   have hb : (0 : ℝ) ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 := by positivity
   obtain ⟨c, Γ, S, e, h⟩ := exists_three_stage_adjustment_choice Ξ hΞpos hΞ C hcadj hb hκ hL hΩ hC
   obtain ⟨-, ⟨-, hc1t, hc1k, -, -⟩, ⟨-, hc0t, hc0k, -, -⟩, hstage⟩ := h
@@ -443,12 +443,12 @@ theorem edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
     (herr : ∀ p, ‖f p - F p‖ ≤ e * ρ p)
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32)
     (t : X → ℝ) (h : ℝ → ℝ) (hhI : ∀ s, h s ∈ Icc (0 : ℝ) 1)
-    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
     (hedgeblock : ∀ p, (∃ i, p ∈ U i) →
-      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
-      x2 (F p) = ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
-    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ)) (p : X)
-    (hp : f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2)) :
+      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
+      x2 (F p) = ρ p * (h (t p / Δ) * Analysis.Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
+    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - Analysis.Calculus.Cutoff.cfsRamp χ 8 9 (t p / Δ)) (p : X)
+    (hp : f p ∈ tsupport (Analysis.Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2)) :
     f p ∈ cfsProjectedTube π F {q | ∃ i, q ∈ U i ∧ ‖η i q‖ < 7 * Δ ∧ t q < 7 * Δ}
       (fun q => σ * ρ (sel q)) := by
   obtain ⟨-, -, -, -, hloc⟩ := bufferedEdgeCutoff_properties (χ := χ) (P := P) (X := X) (Δ := Δ)
@@ -461,4 +461,4 @@ theorem edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
       rw [dist_eq_norm]
       exact lt_of_le_of_lt hd (half_lt_self (mul_pos hσ (hρ (sel p)))))⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

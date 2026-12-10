@@ -41,6 +41,8 @@ import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.UniformSpace.Pi
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 noncomputable section
@@ -48,12 +50,11 @@ open scoped Manifold ContDiff Topology
 namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private theorem hasDerivAt_scalarH1ToContinuous_of_order
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)
-    (u : TensorHs g 0 0 ((n : ℝ) + 1)) (x : ℝ) :
+    (u : Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) (x : ℝ) :
     HasDerivAt
       (fun t : ℝ => scalarH1ToContinuous g
         (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) u)
@@ -66,12 +67,12 @@ private theorem hasDerivAt_scalarH1ToContinuous_of_order
     (tensorHsInclusion (by norm_num; linarith : ((1 : ℕ) : ℝ) + 1 ≤ (n : ℝ) + 1) u) x
   have hder := parameterDerivativeHs_tensorHsInclusion g (n := 1) (m := n)
     hn u
-  rw [hder, ← tensorHsInclusion_trans_apply] at h
-  simpa only [← tensorHsInclusion_trans_apply] using h
+  rw [hder, ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] at h
+  simpa only [← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using h
 
 theorem contDiff_scalarH1ToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (n : ℕ) (u : TensorHs g 0 0 ((n : ℝ) + 1)) :
+    (n : ℕ) (u : Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) :
     ContDiff ℝ n (fun t : ℝ => scalarH1ToContinuous g
       (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) u)
       (t : AddCircle (1 : ℝ))) := by
@@ -100,11 +101,11 @@ theorem contDiff_scalarH1ToContinuous
         have h := ih (tensorHsInclusion
           (by norm_num : (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ))
           (parameterDerivativeHs g (n + 1) u))
-        simpa only [← tensorHsInclusion_trans_apply] using h
+        simpa only [← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using h
 
 theorem deriv_scalarH1ToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {n : ℕ} (hn : 1 ≤ n) (u : TensorHs g 0 0 ((n : ℝ) + 1)) :
+    {n : ℕ} (hn : 1 ≤ n) (u : Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) :
     deriv (fun t : ℝ => scalarH1ToContinuous g
       (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) u)
       (t : AddCircle (1 : ℝ))) =
@@ -116,7 +117,7 @@ theorem deriv_scalarH1ToContinuous
 
 theorem contDiff_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (n : ℕ) (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+    (n : ℕ) (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
     ContDiff ℝ n (fun t : ℝ => scalarH1PiToContinuous g
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -129,7 +130,7 @@ theorem contDiff_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
 theorem deriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
     deriv (fun t : ℝ => scalarH1PiToContinuous g
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -149,8 +150,8 @@ theorem deriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
 theorem tendstoUniformly_iteratedDeriv_scalarH1ToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) {α : Type*} {l : Filter α}
-    {U : α → TensorHs g 0 0 ((n : ℝ) + 1)}
-    {u : TensorHs g 0 0 ((n : ℝ) + 1)} (h : Filter.Tendsto U l (𝓝 u)) :
+    {U : α → Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)}
+    {u : Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)} (h : Filter.Tendsto U l (𝓝 u)) :
     TendstoUniformly
       (fun a => iteratedDeriv n (fun t : ℝ => scalarH1ToContinuous g
         (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) (U a))
@@ -174,13 +175,13 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1ToContinuous
       have hL := (L.continuous.tendsto u).comp h
       have hrec := ih hL
       simpa only [Function.comp_apply, L, ContinuousLinearMap.comp_apply,
-        ← tensorHsInclusion_trans_apply] using hrec
+        ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using hrec
 
 theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) {α : Type*} {l : Filter α}
-    {U : α → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))}
-    {u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))}
+    {U : α → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))}
+    {u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))}
     (h : Filter.Tendsto U l (𝓝 u)) :
     TendstoUniformly
       (fun a => iteratedDeriv n (fun t : ℝ => scalarH1PiToContinuous g
@@ -193,7 +194,7 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
           tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1)) u)
         (t : AddCircle (1 : ℝ)))) l := by
-  let F : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) → ℝ → ι → ℝ :=
+  let F : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) → ℝ → ι → ℝ :=
     fun v t => scalarH1PiToContinuous g
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -201,7 +202,7 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
       (t : AddCircle (1 : ℝ))
   change TendstoUniformly (fun a => iteratedDeriv n (F (U a)))
     (iteratedDeriv n (F u)) l
-  have hF (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+  have hF (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
       ContDiff ℝ n (F v) :=
     contDiff_scalarH1PiToContinuous g n v
   have hpi : (∀ i : ι, TendstoUniformly
@@ -230,7 +231,7 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
     rw [hcomp, ContinuousLinearMap.iteratedFDeriv_comp_left p
       (hH.contDiffAt (x := x)) (i := m) le_rfl]
     rfl
-  have hG (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+  have hG (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
       (fun t : ℝ => F v t i) =
         fun t : ℝ => scalarH1ToContinuous g
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -238,7 +239,7 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
           (t : AddCircle (1 : ℝ)) := by
     funext t
     simp only [F, scalarH1PiToContinuous_apply, ContinuousLinearMap.piLpMap_apply]
-  have hstep (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) (t : ℝ) :
+  have hstep (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) (t : ℝ) :
       iteratedDeriv n (F v) t i =
         iteratedDeriv n (fun s : ℝ => scalarH1ToContinuous g
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -252,11 +253,11 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
   exact tendstoUniformly_iteratedDeriv_scalarH1ToContinuous
     (U := fun a => (U a) i) (u := u i) g n
     (((PiLp.continuous_apply (p := 2)
-      (β := fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) i).tendsto u).comp h)
+      (β := fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) i).tendsto u).comp h)
 
 theorem continuous_iteratedDeriv_scalarH1ToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    Continuous (fun p : TensorHs g 0 0 ((n : ℝ) + 1) × ℝ =>
+    Continuous (fun p : Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1) × ℝ =>
       iteratedDeriv n (fun t : ℝ => scalarH1ToContinuous g
         (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) p.1)
         (t : AddCircle (1 : ℝ))) p.2) := by
@@ -269,7 +270,7 @@ theorem continuous_iteratedDeriv_scalarH1ToContinuous
 
 theorem continuous_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    Continuous (fun p : (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) × ℝ =>
+    Continuous (fun p : (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) × ℝ =>
       iteratedDeriv n (fun t : ℝ => scalarH1PiToContinuous g
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
           tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -286,8 +287,8 @@ theorem contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) {s : Set X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
-    (w : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
+    (w : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)))
     (hw : ContinuousOn w s)
     (hwu : ∀ t ∈ s, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)

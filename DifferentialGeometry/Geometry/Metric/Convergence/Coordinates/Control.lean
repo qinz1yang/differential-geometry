@@ -12,7 +12,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Contr
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -21,9 +20,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 open scoped Manifold ContDiff BigOperators
 
@@ -80,16 +79,16 @@ omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
 theorem tensorComp_mdiffOn {r : ℕ}
     (e₀ : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e₀]
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (basisE : Module.Basis Idx Real E) (k : Fin r → Idx) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I) T
         (fun a y' => e₀.localFrame basisE a y') y k) e₀.baseSet := by
   intro y hy
-  have hT : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
-      (fun b : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
-        (E := fun x : M => Tensor0SSpace r I x) b (T b)) y :=
+  have hT : ContMDiffAt I (I.prod 𝓘(ℝ, TensorField.Tensor0SModel r ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (TensorField.Tensor0SModel r ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace r I x) b (T b)) y :=
     T.contMDiff.contMDiffAt
   have hv : ∀ i : Fin r,
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
@@ -97,7 +96,7 @@ theorem tensorComp_mdiffOn {r : ℕ}
           (e₀.localFrame basisE (k i) b)) y :=
     fun i => (frame_e_mdiffOn e₀ basisE (k i)).contMDiffAt
       (e₀.open_baseSet.mem_nhds hy)
-  have h := TensorMultilinear.contMDiffAt_section_apply
+  have h := TensorField.Multilinear.Bundle.contMDiffAt_section_apply
     (T := fun b : M => T b) hT
     (v := fun (i : Fin r) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt
@@ -125,16 +124,16 @@ theorem gCompField_mdiffOn
       (fun y => frameComp0S (I := I) (metricTensorField (I := I) g)
         (fun a y' => e₀.localFrame basisE a y') y k) e₀.baseSet := by
   intro y hy
-  have hT : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
-        (E := fun x : M => Tensor0SSpace 2 I x) b (metricTensorField (I := I) g b)) y :=
+  have hT : ContMDiffAt I (I.prod 𝓘(ℝ, TensorField.Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (TensorField.Tensor0SModel 2 ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace 2 I x) b (metricTensorField (I := I) g b)) y :=
     (metricTensorField (I := I) g).contMDiff.contMDiffAt
   have hv : ∀ i : Fin 2,
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b
           (e₀.localFrame basisE (k i) b)) y :=
     fun i => (frame_e_mdiffOn e₀ basisE (k i)).contMDiffAt (e₀.open_baseSet.mem_nhds hy)
-  have h := TensorMultilinear.contMDiffAt_section_apply
+  have h := TensorField.Multilinear.Bundle.contMDiffAt_section_apply
     (T := fun b : M => metricTensorField (I := I) g b) hT
     (v := fun (i : Fin 2) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt
@@ -300,7 +299,7 @@ theorem koszulComp_at
   have htfR : DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt (I := I)
       (leviCivitaConnection (I := I) gRef) y :=
     leviCivitaConnection_isTorsionFree (I := I) gRef y
-  have hkos := Tensor0SBundle.koszul_difference (I := I)
+  have hkos := LeviCivita.Koszul.koszul_difference (I := I)
     (leviCivitaConnection (I := I) gK) (leviCivitaConnection (I := I) gRef)
     gK hmcK htfK htfR X Y Z
   rw [hX, hY, hZ] at hkos
@@ -328,7 +327,7 @@ theorem koszulComp_at
           (Fin.snoc (fun i : Fin 2 => idx (Fin.castAdd 1 i)) d) *
           frameComp0S (I := I) (metricTensorField (I := I) gK) frame y
             (Fin.snoc (fun j : Fin 1 => idx (Fin.natAdd 2 j)) d) =
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame
             (leviCivitaConnection (I := I) gK) (leviCivitaConnection (I := I) gRef)
             frame hframe y (idx 0) (idx 1) d *
           gK.inner y (frame (idx 2) y) (frame d y) := by
@@ -345,19 +344,19 @@ theorem koszulComp_at
         simp [Fin.snoc]
       simp only [e0, e1, e2]
       rw [frameComp0S_apply, metricTensorField_apply, f0, f1,
-        ← DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame_eq_sub
+        ← DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame_eq_sub
           (leviCivitaConnection (I := I) gK) (leviCivitaConnection (I := I) gRef)
           frame hframe (idx 0) (idx 1) d hframe_b]
     rw [Finset.sum_congr rfl fun d _ => hsum d]
     have hlin : (∑ d : Idx,
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame
               (leviCivitaConnection (I := I) gK)
                 (leviCivitaConnection (I := I) gRef)
               frame hframe y (idx 0) (idx 1) d *
             gK.inner y (frame (idx 2) y) (frame d y)) =
         gK.inner y (frame (idx 2) y)
           (∑ d : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame
                 (leviCivitaConnection (I := I) gK)
                   (leviCivitaConnection (I := I) gRef)
                 frame hframe y (idx 0) (idx 1) d • frame d y) := by
@@ -365,7 +364,7 @@ theorem koszulComp_at
       refine Finset.sum_congr rfl fun d _ => ?_
       rw [ContinuousLinearMap.map_smul, smul_eq_mul]
     rw [hlin,
-      ← DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifference_expansion
+      ← DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifference_expansion
         (leviCivitaConnection (I := I) gK) (leviCivitaConnection (I := I) gRef)
         frame hframe hy (idx 0) (idx 1),
       gK.symm y]
@@ -374,7 +373,7 @@ theorem koszulComp_at
   have hbr : ∀ (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
       (v0 v1 v2 : Idx) (w : Fin 3 → Idx),
       W y = frame v0 y → w 0 = v0 → w 1 = v1 → w 2 = v2 →
-      Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
           (leviCivitaConnection (I := I) gRef) W
           (metricTensorField (I := I) gK) y
           (fun q : Fin 2 => if q = 0 then frame v1 y else frame v2 y) =
@@ -385,7 +384,7 @@ theorem koszulComp_at
     intro W v0 v1 v2 w hW hw0 hw1 hw2
     have h1' : iterCov (I := I) gRef 2 (metricTensorField (I := I) gK) 1 y
         (Fin.cons (W y) (fun q : Fin 2 => if q = 0 then frame v1 y else frame v2 y)) =
-      Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
           (leviCivitaConnection (I := I) gRef) W
           (metricTensorField (I := I) gK) y
           (fun q : Fin 2 => if q = 0 then frame v1 y else frame v2 y) :=
@@ -441,7 +440,7 @@ theorem ginv_compL2_le
       exact Finset.sum_pos' (fun e _ => mul_self_nonneg _)
         ⟨i, Finset.mem_univ i, mul_self_pos.mpr hi⟩
     exact lt_of_lt_of_le (mul_pos hc hvv) (hquad v)
-  have hbound := DifferentialGeometry.Matrix.frobenius_norm_inv_le_of_quadratic_lower_bound
+  have hbound := DifferentialGeometry.Analysis.Matrix.frobenius_norm_inv_le_of_quadratic_lower_bound
     (gramE (I := I) e₀ g basisE y) hpos hc hquad
   have hsum : compL2Sq (ginvCompField (I := I) e₀ g basisE y) =
       ∑ i : Idx, ∑ j : Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ i j) ^ 2 := by
@@ -463,29 +462,29 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem compL2_tower_eq
     (gRef : SmoothRiemannianMetric I M) {r : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
     {y : M} (hy : y ∈ u)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
-      (Tensor0SBundle.identityInvMetric (Idx := Idx)))
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (j : ℕ) :
     compL2 (iterCovComp (I := I) frame
         (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) =
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
         (iterCov (I := I) gRef r T j y)) := by
   rw [compL2]
   congr 1
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gRef y (r + j)
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) gRef y (r + j)
     (hframe.toBasisAt hy) hinv (iterCov (I := I) gRef r T j y)]
   simp only [compL2Sq]
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [iterCovComp_eq_iterCov (I := I) gRef T frame hframe hu j hy n]
   congr 1
-  rw [Tensor0SBundle.component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply]
   congr 1
   funext q
   rw [IsLocalFrameOn.toBasisAt_coe]

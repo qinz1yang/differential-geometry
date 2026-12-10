@@ -10,25 +10,25 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-structure BufferedCanonical (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+structure BufferedCanonical (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (alpha C H : ℝ) (x : M) (t : ℝ) where
   tolerance : ℝ
   tolerance_pos : 0 < tolerance
@@ -40,44 +40,44 @@ structure BufferedCanonical (S : SolutionFamily (I := Topology.Manifold.ThreeSpa
   a_pos : 0 < a
   margin_pos : 0 < margin
   radial_margin : b ≤ (2 - margin) * a
-  inner_ball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ witness.domain.carrier
-  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b
+  inner_ball : riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x a ⊆ witness.domain.carrier
+  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x b
   scalar_reserve : ∀ y ∈ witness.domain.carrier,
     C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x
   rm_reserve : ∀ y ∈ witness.domain.carrier,
-    Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x
+    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) < C * S.scalar t x
   volume_reserve : witness.alternative.requiresVolume →
     ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) witness.domain.carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) witness.domain.carrier
   cap_collar : ∀ cap : LocalCap S D tolerance x t witness.domain.carrier,
     (∃ hdepth : ∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y,
       witness.alternative = CanonicalAlternative.cap cap hdepth) →
     ∃ (v : M) (neck : StrongNeck S D alpha v t),
       v ∈ cap.tube ∧ C⁻¹ * S.scalar t x ≤ S.scalar t v ∧ S.scalar t v ≤ C * S.scalar t x ∧
       (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-        H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
+        H / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z) ∧
       (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
         ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
+          DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
 
 theorem CanonicalWitness.exists_bufferedCanonical_with_witness
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S D tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S D tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
       ∃ (v : M) (neck : StrongNeck S D alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            Geometry.Metric.metricDistance (S.metric t) y z ≤
+            DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
     ∃ B : BufferedCanonical S D alpha (max C1 C2 + 1) H x t,
       B.tolerance = tolerance ∧ HEq B.witness
@@ -129,22 +129,22 @@ theorem CanonicalWitness.exists_bufferedCanonical_with_witness
   exact hcap cap ⟨hdepth, halteq'⟩
 
 theorem CanonicalWitness.exists_bufferedCanonical
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S D tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S D tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
       ∃ (v : M) (neck : StrongNeck S D alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            Geometry.Metric.metricDistance (S.metric t) y z ≤
+            DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
     Nonempty (BufferedCanonical S D alpha (max C1 C2 + 1) H x t) := by
   obtain ⟨B, _, _⟩ := W.exists_bufferedCanonical_with_witness htol hcap
@@ -160,11 +160,11 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps A C alpha H : ℝ} {p : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_neck

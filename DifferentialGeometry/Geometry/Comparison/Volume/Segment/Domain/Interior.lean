@@ -14,10 +14,10 @@ noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,16 +29,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [local instance] DifferentialGeometry.Integral.Measure.borelMeasurableSpace
-attribute [local instance] VolumeDensity.instBorelSpace_differentialGeometry
+attribute [local instance] DifferentialGeometry.Analysis.Integration.Measure.Riemannian.borelMeasurableSpace
+attribute [local instance] Exponential.instBorelSpace_differentialGeometry
 local instance Interior.instMeasTangent (x : M) :
     MeasurableSpace (TangentSpace I x) := borel _
 private local instance instBorelTangent (x : M) :
     BorelSpace (TangentSpace I x) := ⟨rfl⟩
 
 omit [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def SegmentInt [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
   (g : SmoothRiemannianMetric I M)
@@ -48,8 +48,8 @@ def SegmentInt [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace 
   {v | ∃ c : ℝ, 1 < c ∧ c • v ∈ SegmentDom (I := I) g hEnorm x}
 
 omit [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mem_segmentInt [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -61,8 +61,8 @@ theorem mem_segmentInt [PseudoEMetricSpace M] [IsRiemannianManifold I M]
       ∃ c : ℝ, 1 < c ∧ c • v ∈ SegmentDom (I := I) g hEnorm x :=
   Iff.rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentInt_subset [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -79,8 +79,8 @@ theorem segmentInt_subset [ConnectedSpace M] [PseudoEMetricSpace M]
   have h := segmentDom_smul (I := I) g hEnorm hcv hs0 hs1
   simpa only [smul_smul, inv_mul_cancel₀ hc0.ne', one_smul] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentInt_smul [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -97,8 +97,8 @@ theorem segmentInt_smul [ConnectedSpace M] [PseudoEMetricSpace M]
   simpa only [smul_smul, mul_comm] using
     (segmentDom_smul (I := I) g hEnorm hcv hs0 hs1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem measurableSet_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -134,8 +134,8 @@ theorem measurableSet_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
   rw [hEq]
   exact MeasurableSet.biUnion (Set.to_countable Q) fun q _ => hA q
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -221,30 +221,30 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
     ring
   let γv : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x u
   let γw : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x z
-  have hγv_geo : Geodesic.IsGeodesic (I := I) g γv :=
+  have hγv_geo : Geodesic.Equation.IsGeodesic (I := I) g γv :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm x u
-  have hγw_geo : Geodesic.IsGeodesic (I := I) g γw :=
+  have hγw_geo : Geodesic.Equation.IsGeodesic (I := I) g γw :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm x z
   have hγv_cont : Continuous γv :=
     intrinsicGeodesic_continuous (I := I) g hEnorm x u
   have hγw_cont : Continuous γw :=
     intrinsicGeodesic_continuous (I := I) g hEnorm x z
   have hγv_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γv :=
-    isGeodesic_contMDiff (I := I) g hγv_geo hγv_cont
+    Exponential.isGeodesic_contMDiff (I := I) g hγv_geo hγv_cont
   have hγw_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γw :=
-    isGeodesic_contMDiff (I := I) g hγw_geo hγw_cont
+    Exponential.isGeodesic_contMDiff (I := I) g hγw_geo hγw_cont
   have hγv_unit (t : ℝ) :
       g.inner (γv t)
           (mfderiv 𝓘(ℝ, ℝ) I γv t 1)
           (mfderiv 𝓘(ℝ, ℝ) I γv t 1) = 1 := by
     simpa only [γv, hu_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t)
+      (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t)
   have hγw_unit (t : ℝ) :
       g.inner (γw t)
           (mfderiv 𝓘(ℝ, ℝ) I γw t 1)
           (mfderiv 𝓘(ℝ, ℝ) I γw t 1) = 1 := by
     simpa only [γw, hz_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t)
+      (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t)
   have hγvL :
       γv L = expMapIntrinsic (I := I) g hEnorm x v := by
     calc
@@ -264,12 +264,12 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
   let a : TangentSpace I (γv L) :=
     mfderiv 𝓘(ℝ, ℝ) I γv L (1 : ℝ)
   let σ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm (γv L) a
-  have hσ_geo : Geodesic.IsGeodesic (I := I) g σ :=
+  have hσ_geo : Geodesic.Equation.IsGeodesic (I := I) g σ :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm (γv L) a
   have hσ_cont : Continuous σ :=
     intrinsicGeodesic_continuous (I := I) g hEnorm (γv L) a
   have hσ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ σ :=
-    isGeodesic_contMDiff (I := I) g hσ_geo hσ_cont
+    Exponential.isGeodesic_contMDiff (I := I) g hσ_geo hσ_cont
   have ha_unit : g.inner (γv L) a a = 1 := by
     convert hγv_unit L using 1
   have hσ_unit (t : ℝ) :
@@ -277,11 +277,11 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
           (mfderiv 𝓘(ℝ, ℝ) I σ t 1)
           (mfderiv 𝓘(ℝ, ℝ) I σ t 1) = 1 := by
     simpa only [σ, ha_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t)
+      (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t)
   have hcontv :
       (fun s => γv (s + L)) = σ := by
     simpa only [γv, a, σ] using
-      (intrinsicGeodesic_continuation (I := I) g hEnorm x u L)
+      (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x u L)
   have hcvscale : (c * L) • u = c • v := by
     rw [mul_smul, hLu]
   have hσell :
@@ -305,12 +305,12 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
             (expMapIntrinsic (I := I) g hEnorm x (c • v))).toReal := by
       calc
         c * L = Real.sqrt (g.inner x (c • v) (c • v)) := by
-          rw [sqrt_gInner_smul_self (I := I) g x hc0.le v]
+          rw [Exponential.sqrt_gInner_smul_self (I := I) g x hc0.le v]
         _ = (riemannianEDist I x
             (expMapIntrinsic (I := I) g hEnorm x (c • v))).toReal :=
           (mem_segmentDom (I := I)).mp hcv
     rw [← ENNReal.ofReal_toReal
-      (riemannianEDist_ne_top (I := I) x
+      (Exponential.riemannianEDist_ne_top (I := I) x
         (expMapIntrinsic (I := I) g hEnorm x (c • v)))]
     congr 1
     exact hreal.symm
@@ -327,7 +327,7 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
   have hmatch :
       mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ) =
         mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) :=
-    broken_minimizer_velocity_match (I := I) g hEnorm hLpos hell
+    Exponential.broken_minimizer_velocity_match (I := I) g hEnorm hLpos hell
       (hγw_geo.isGeodesicOn (Icc 0 L))
       (hσ_geo.isGeodesicOn (Icc 0 ell))
       hγw_smooth hσ_smooth
@@ -341,7 +341,7 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
         (mfderiv 𝓘(ℝ, ℝ) I γv L (1 : ℝ) : E) := by
     rw [hmatch, hσvelocity]
   have hcontw :=
-    intrinsicGeodesic_continuation (I := I) g hEnorm x z L
+    Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x z L
   have hfoot : γw L = γv L :=
     hγwL.trans (heq.symm.trans hγvL.symm)
   have hcontw' :
@@ -385,8 +385,8 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
     _ = L • z := congrArg (fun y : E => L • y) huz.symm
     _ = w := hLz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentInt_no_conj [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -395,17 +395,17 @@ theorem segmentInt_no_conj [PseudoEMetricSpace M]
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     {x : M} {v : TangentSpace I x}
     (hv : v ∈ SegmentInt (I := I) g hEnorm x) :
-    ¬ IsConjVec (I := I) g hEnorm x (v : E) := by
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x (v : E) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hv0 : v = 0
   · subst v
-    simp only [IsConjVec, not_not]
+    simp only [ConjugatePoint.IsConjVec, not_not]
     change Function.Injective fun w : E =>
       mfderiv 𝓘(ℝ, E) I
         (fun b : E => expMapIntrinsic (I := I) g hEnorm x
           (show TangentSpace I x from b))
         (0 : E) w
-    rw [mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm x]
+    rw [Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm x]
     exact Function.injective_id
   obtain ⟨c, hc, hcv⟩ := hv
   have hc0 : 0 < c := one_pos.trans hc
@@ -417,8 +417,8 @@ theorem segmentInt_no_conj [PseudoEMetricSpace M]
   simpa only [smul_smul, inv_mul_cancel₀ hc0.ne', one_smul] using hno
 
 omit [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentEnd_ray_sub [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -448,8 +448,8 @@ theorem segmentEnd_ray_sub [PseudoEMetricSpace M]
     exact haD
 
 omit [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentEnd_zero [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -528,6 +528,6 @@ theorem segmentEnd_zero [ConnectedSpace M] [PseudoEMetricSpace M]
           lintegral_indicator_one hA
         _ = 0 := hAzero
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
 end

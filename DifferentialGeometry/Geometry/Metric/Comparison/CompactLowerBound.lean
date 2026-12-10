@@ -31,13 +31,13 @@ theorem metric_lower_on
         c * gRef.inner x v v ≤ h.inner x v v := by
   obtain ⟨c, hc, hbound⟩ :=
     tensor02_lower_on_of_positive_definite (I := I) (M := M) hK gRef
-      (Tensor0SBundle.metricTensorField (I := I) h)
+      (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) h)
       (fun x _ v hv => by
-        simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using
+        simpa only [tensorQuadraticForm, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply] using
           h.pos x v hv)
   refine ⟨c, hc, ?_⟩
   intro x hx v
-  simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using hbound x hx v
+  simpa only [tensorQuadraticForm, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply] using hbound x hx v
 
 omit [SigmaCompactSpace M] in
 theorem metric_lower_bound_of_compact [CompactSpace M]
@@ -48,15 +48,15 @@ theorem metric_lower_bound_of_compact [CompactSpace M]
     metric_lower_on (I := I) (M := M) isCompact_univ h gRef
   exact ⟨c, hc, fun x v => hbound x (Set.mem_univ x) v⟩
 
-namespace Geometry.Curvature
+namespace Geometry.Metric.Family.MetricFamilySmoothOn
 
 open _root_.Bundle
 
 omit [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem MetricFamilySmoothOn.exists_chart_inner_bounds_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_chart_inner_bounds_on_compact
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (hJc : IsCompact J)
     (α : M) {K : Set E} (hK : K ⊆ (extChartAt I α).target)
@@ -135,10 +135,10 @@ theorem MetricFamilySmoothOn.exists_chart_inner_bounds_on_compact
   · simpa only [hAeval p hp] using (hbound p hp v).2
 
 omit [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem MetricFamilySmoothOn.exists_pos_mul_norm_sq_le_chart_inner
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_pos_mul_norm_sq_le_chart_inner
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (hJc : IsCompact J)
     (α : M) {K : Set E} (hK : K ⊆ (extChartAt I α).target)
@@ -151,10 +151,10 @@ theorem MetricFamilySmoothOn.exists_pos_mul_norm_sq_le_chart_inner
   exact ⟨c, hc, fun p hp v => (hbound p hp v).1⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem MetricFamilySmoothOn.exists_chart_norm_comparison_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_chart_norm_comparison_on_compact
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (hJc : IsCompact J)
     {ι : Type*} [Finite ι] (α : ι → M) (K : ι → Set E)
@@ -186,6 +186,6 @@ theorem MetricFamilySmoothOn.exists_chart_norm_comparison_on_compact
   exact hlow'.trans (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (hCi i))
     (Real.sqrt_nonneg _))
 
-end Geometry.Curvature
+end Geometry.Metric.Family.MetricFamilySmoothOn
 
 end DifferentialGeometry

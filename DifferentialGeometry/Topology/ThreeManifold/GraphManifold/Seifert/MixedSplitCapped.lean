@@ -15,9 +15,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight isLocalDiffeomorphAt_clampDisc
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (sideHeight isLocalDiffeomorphAt_clampDisc
   isLocalDiffeomorphAt_clampPants pieceChart_ne_cutMap)
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -78,18 +78,18 @@ theorem tubeMap_ne_cutMap {q : S2 × ℝ} (hq : |q.2| < 3) {k : Fin σ.toTorus.c
     (hy : y ∈ σ.toTorus.components.piece k) :
     (σ.splitCharts S hlin).tubeMap q ≠ σ.toTorus.cutMap y := by
   set C := σ.splitCharts S hlin
-  rcases lt_trichotomy (SplitTube.seamHeight (SplitTube.heightOf q.1)) 0 with h1 | h1 | h1
+  rcases lt_trichotomy (MoveSplitCappedProfile.seamHeight (MoveSplitCappedCharts.heightOf q.1)) 0 with h1 | h1 | h1
   · rw [C.tubeMap_of_neg h1]
-    have hn : ‖(SplitTube.capModel C.e₀ (SplitTube.SplitCharts.side q) q).1‖ < 3 := by
-      simp only [SplitTube.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
-      have := (SplitTube.seamHeight_neg_iff q.1).mp h1
+    have hn : ‖(MoveSplitCappedModel.capModel C.e₀ (Seifert.SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      have := (Seifert.seamHeight_neg_iff q.1).mp h1
       linarith
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampDisc hn) hkV hy
-  · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
+  · rw [C.tubeMap_of_zero h1, Seifert.SplitCharts.seamModel_of_zero h1]
     exact σ.seamMap_zero_ne_cutMap (h := h) _ hkV hkH hy
   · rw [C.tubeMap_of_pos h1]
-    have hmem := (SplitTube.hostChart_strip_mem C.host
-      (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
+    have hmem := (Seifert.hostChart_strip_mem C.host
+      (Seifert.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampPants hmem) hkH hy
 
 theorem seam_zero_eq_cutMap (c : Fin σ.toTorus.pairing.count) (τ : Torus) :
@@ -108,30 +108,30 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin σ.toTorus.pai
     (hc : c ≠ j) (τ : Torus) : (σ.splitCharts S hlin).tubeMap q ≠ σ.toTorus.seam c (τ, 0) := by
   set C := σ.splitCharts S hlin
   have hy := (σ.toTorus.sideCollar_zero_mem (σ.seamSide c true) τ).1
-  rcases lt_trichotomy (SplitTube.seamHeight (SplitTube.heightOf q.1)) 0 with h1 | h1 | h1
+  rcases lt_trichotomy (MoveSplitCappedProfile.seamHeight (MoveSplitCappedCharts.heightOf q.1)) 0 with h1 | h1 | h1
   · rw [C.tubeMap_of_neg h1, σ.seam_zero_eq_cutMap c τ]
-    have hn : ‖(SplitTube.capModel C.e₀ (SplitTube.SplitCharts.side q) q).1‖ < 3 := by
-      simp only [SplitTube.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
-      have := (SplitTube.seamHeight_neg_iff q.1).mp h1
+    have hn : ‖(MoveSplitCappedModel.capModel C.e₀ (Seifert.SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      have := (Seifert.seamHeight_neg_iff q.1).mp h1
       linarith
     exact (σ.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampDisc hn)).symm
-  · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
+  · rw [C.tubeMap_of_zero h1, Seifert.SplitCharts.seamModel_of_zero h1]
     intro he
-    have hmem : σ.seamCoord j b ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
-        SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
+    have hmem : σ.seamCoord j b ((ThreeManifold.unitOf (MoveSplitCappedCharts.planeOf q.1),
+        MoveSplitCappedCharts.tubeFibre C.e₀ (Seifert.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).source := by
       rw [σ.toTorus.seam_source, seamCoord_apply, neg_zero]
       change -1 < sideHeight b 0 ∧ sideHeight b 0 < 1
       cases b <;> simp [sideHeight]
-    have h2 : C.seam ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
-        SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
+    have h2 : C.seam ((ThreeManifold.unitOf (MoveSplitCappedCharts.planeOf q.1),
+        MoveSplitCappedCharts.tubeFibre C.e₀ (Seifert.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).target := (σ.toTorus.seam j).map_source' hmem
     rw [he] at h2
     exact Set.disjoint_left.mp (σ.toTorus.seam_disjoint (Ne.symm hc)) h2
       (σ.seam_zero_mem_target c τ)
   · rw [C.tubeMap_of_pos h1, σ.seam_zero_eq_cutMap c τ]
-    have hmem := (SplitTube.hostChart_strip_mem C.host
-      (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
+    have hmem := (Seifert.hostChart_strip_mem C.host
+      (Seifert.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact (σ.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampPants hmem)).symm
 
 theorem disjoint_seamTorus_surgeryRegion {k : Fin σ.toTorus.pairing.count} (hk : k ≠ j) :
@@ -187,4 +187,4 @@ theorem exists_cappedConditions (hT : T = σ.splitSeamTube S hlin) :
   · intro c hc τ s hs
     exact _root_.DifferentialGeometry.Topology.SphericalTubeSystem.mem_core_of_forall_tube_ne (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

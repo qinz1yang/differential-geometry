@@ -81,7 +81,7 @@ theorem exists_contMDiff_transverse_of_topForms {e : S → M}
     rfl
   have hν0 (s : S) : ν s ≠ 0 :=
     topFormNormal_ne_zero I J e η Ω (he.isImmersionAt s) (hη0 s) (hΩ0 s)
-  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν hν0
+  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν hν0
   refine ⟨V, ?_, hpos, ?_⟩
   · intro x
     apply Bundle.contMDiffAt_totalSpace_iff.mpr

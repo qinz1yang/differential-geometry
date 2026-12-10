@@ -16,14 +16,16 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent.PresentedStaticCap
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D accuracy : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D accuracy : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
 theorem recenter_fields_of_neck_heq
     (S : E.PresentedStaticCap fixed D m accuracy b)
@@ -43,10 +45,10 @@ theorem recenter_fields_of_neck_heq
     S.delta = c * δ ∧ S.order = j ∧
       S.neck.sphereMark = dHigh.toNormalizedNeck.sphereMark ∧
       |S.neck.scale / dHigh.toNormalizedNeck.scale - 1| ≤ c * δ ∧
-      (∀ q : neckBuffer S.delta,
-        (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ neckBuffer δ) ∧
-      (∀ q : neckBuffer S.delta,
-        ∀ hq : (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ neckBuffer δ,
+      (∀ q : StaticCap.neckBuffer S.delta,
+        (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ StaticCap.neckBuffer δ) ∧
+      (∀ q : StaticCap.neckBuffer S.delta,
+        ∀ hq : (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ StaticCap.neckBuffer δ,
         S.neck.chart q = dHigh.toNormalizedNeck.chart
           ⟨(q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)), hq⟩) := by
   rcases S with ⟨δS, kS, N, rest⟩
@@ -87,10 +89,10 @@ theorem recenter_fields_of_neck_heq_terminal
     S.delta = c * δ ∧ S.order = j ∧
       S.neck.sphereMark = dHigh.toNormalizedNeck.sphereMark ∧
       |S.neck.scale / dHigh.toNormalizedNeck.scale - 1| ≤ c * δ ∧
-      (∀ q : neckBuffer S.delta,
-        (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ neckBuffer δ) ∧
-      (∀ q : neckBuffer S.delta,
-        ∀ hq : (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ neckBuffer δ,
+      (∀ q : StaticCap.neckBuffer S.delta,
+        (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ StaticCap.neckBuffer δ) ∧
+      (∀ q : StaticCap.neckBuffer S.delta,
+        ∀ hq : (q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)) ∈ StaticCap.neckBuffer δ,
         HEq (S.neck.chart q) (dHigh.toNormalizedNeck.chart
           ⟨(q.1.1, (if side then (1 : ℝ) else -1) * (1 + q.1.2)), hq⟩)) := by
   subst G
@@ -99,5 +101,5 @@ theorem recenter_fields_of_neck_heq_terminal
     d dHigh hHigh side hfit dCap hmap hside hdelta horder hneck hratio
   exact ⟨hd, ho, hm, hr, hb, fun q hq => heq_of_eq (hc q hq)⟩
 
-end MetricCutCapEvent.PresentedStaticCap
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap

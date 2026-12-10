@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion
 
 private theorem closure_strict_subgraph {X : Type*} [TopologicalSpace X]
     (α : X → ℝ) (hα : Continuous α) :
@@ -28,13 +28,13 @@ private theorem closure_strict_subgraph {X : Type*} [TopologicalSpace X]
     simp
   rw [← hlt, ← e.image_closure, closure_prod_eq, closure_univ, closure_Iio, hle]
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 variable (m : ℕ) (P : Subgroup (PO (m + 1) 1))
 
-local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (by omega) P
+local instance : MulAction P (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) P
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient P (HUpper (m + 1))
@@ -45,43 +45,43 @@ variable (ξ η : BoundaryH (m + 1)) (hne : ξ ≠ η)
     (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (γ : PO (m + 1) 1) ξ ∈ ({ξ, η} : Set (BoundaryH (m + 1))) ∧
     (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (γ : PO (m + 1) 1) η ∈ ({ξ, η} : Set (BoundaryH (m + 1))))
 
-local notation "R" => quotientAxisDistance m P ξ η hne hpair
-local notation "O" => axisOffCore m P ξ η hne hpair
+local notation "R" => Geodesic.quotientAxisDistance m P ξ η hne hpair
+local notation "O" => Geodesic.axisOffCore m P ξ η hne hpair
 local notation "S" => {z : Q // R z = Real.arsinh 1}
-local notation "C" => q '' axis ξ η
+local notation "C" => q '' Geodesic.axis ξ η
 
 variable [DiscreteTopology P] [IsCancelSMul P (HUpper (m + 1))]
 
 local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) P
+  Orbifolds.properlyDiscontinuous_subAction (by omega) P
     (isDiscrete_iff_discreteTopology.mpr inferInstance)
 local instance : ContinuousConstSMul P (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 local instance : ContMDiffConstSMul I ∞ P (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 local instance : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) Q := MulAction.instChartedSpaceQuotient
 local instance : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) O :=
   @TopologicalSpace.Opens.instChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) Q _ _
     (inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) Q)) O
-local instance : ChartedSpace (Fin m → ℝ) S := axisSectionChartedSpace m P ξ η hne hpair
+local instance : ChartedSpace (Fin m → ℝ) S := Geodesic.axisSectionChartedSpace m P ξ η hne hpair
 
 def axisProductMap (z : S × ℝ) : Q :=
-  ((axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm z).val
+  ((Geodesic.axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm z).val
 
 local notation "A" => axisProductMap m P ξ η hne hpair
 
 private theorem axisProductMap_injective : Function.Injective A := by
   intro x y hxy
-  exact (axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm.injective (Subtype.ext hxy)
+  exact (Geodesic.axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm.injective (Subtype.ext hxy)
 
 private theorem continuous_axisProductMap : Continuous A :=
-  continuous_subtype_val.comp (axisProductDiffeomorph m P ξ η hne hpair).toHomeomorph.symm.continuous
+  continuous_subtype_val.comp (Geodesic.axisProductDiffeomorph m P ξ η hne hpair).toHomeomorph.symm.continuous
 
 private theorem isOpenMap_axisProductMap : IsOpenMap A :=
-  ((O).isOpen.isOpenMap_subtype_val).comp (axisProductDiffeomorph m P ξ η hne hpair).toHomeomorph.symm.isOpenMap
+  ((O).isOpen.isOpenMap_subtype_val).comp (Geodesic.axisProductDiffeomorph m P ξ η hne hpair).toHomeomorph.symm.isOpenMap
 
 private theorem axisProductMap_not_mem_core (z : S × ℝ) : A z ∉ C :=
-  ((axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm z).property
+  ((Geodesic.axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm z).property
 
 private theorem range_axisProductMap : Set.range A = Cᶜ := by
   ext z
@@ -89,8 +89,8 @@ private theorem range_axisProductMap : Set.range A = Cᶜ := by
   · rintro ⟨w, rfl⟩
     exact axisProductMap_not_mem_core m P ξ η hne hpair w
   · intro hz
-    exact ⟨axisProductDiffeomorph m P ξ η hne hpair ⟨z, hz⟩,
-      congrArg Subtype.val ((axisProductDiffeomorph m P ξ η hne hpair).symm_apply_apply ⟨z, hz⟩)⟩
+    exact ⟨Geodesic.axisProductDiffeomorph m P ξ η hne hpair ⟨z, hz⟩,
+      congrArg Subtype.val ((Geodesic.axisProductDiffeomorph m P ξ η hne hpair).symm_apply_apply ⟨z, hz⟩)⟩
 
 def axisGraphInward (α : S → ℝ) : Set Q := C ∪ A '' {z : S × ℝ | z.2 < α z.1}
 
@@ -168,12 +168,12 @@ theorem exists_pos_radius_sublevel_subset_axisGraphInward [CompactSpace S]
   by_cases hzC : z ∈ C
   · exact Or.inl hzC
   · let w : O := ⟨z, hzC⟩
-    let d := axisProductDiffeomorph m P ξ η hne hpair
+    let d := Geodesic.axisProductDiffeomorph m P ξ η hne hpair
     have ht : (d w).2 < c := by
-      rw [axisProductDiffeomorph_snd]
+      rw [Geodesic.axisProductDiffeomorph_snd]
       change Real.log (Real.sinh (R z)) < c
       have hpos : 0 < Real.sinh (R z) :=
-        Real.sinh_pos_iff.mpr (quotientAxisDistance_pos_of_mem_axisOffCore m P ξ η hne hpair w)
+        Real.sinh_pos_iff.mpr (Geodesic.quotientAxisDistance_pos_of_mem_axisOffCore m P ξ η hne hpair w)
       apply (Real.log_lt_iff_lt_exp hpos).mpr
       have hs := Real.sinh_lt_sinh.mpr hz
       rwa [Real.sinh_arsinh] at hs
@@ -187,12 +187,12 @@ theorem isOpen_axisGraphInward [CompactSpace S] (α : S → ℝ) (hα : Continuo
     · rintro z (hz | hz)
       · left
         change R z < δ
-        rw [(quotientAxisDistance_eq_zero_iff_mem_image_axis m P ξ η hne hpair z).mpr hz]
+        rw [(Geodesic.quotientAxisDistance_eq_zero_iff_mem_image_axis m P ξ η hne hpair z).mpr hz]
         exact hδ
       · exact Or.inr hz
     · exact Set.union_subset hsub (fun z hz => Or.inr hz)
   rw [he]
-  exact (isOpen_lt (continuous_quotientAxisDistance m P ξ η hne hpair) continuous_const).union
+  exact (isOpen_lt (Geodesic.continuous_quotientAxisDistance m P ξ η hne hpair) continuous_const).union
     (isOpenMap_axisProductMap m P ξ η hne hpair _ (isOpen_lt continuous_snd (hα.comp continuous_fst)))
 
 theorem closure_axisGraphInward (α : S → ℝ) (hα : Continuous α) : closure (U α) = K α := by
@@ -214,27 +214,27 @@ theorem frontier_axisGraphInward [CompactSpace S] (α : S → ℝ) (hα : Contin
 
 theorem mem_axisGraphInward_iff (α : S → ℝ) (z : Q) :
     z ∈ U α ↔ z ∈ C ∨ ∃ s : S, ∃ t : ℝ, t < α s ∧
-      quotientAxisRadialFlow m P ξ η hne hpair t s.val = z := by
+      Geodesic.quotientAxisRadialFlow m P ξ η hne hpair t s.val = z := by
   change (z ∈ C ∨ ∃ w : S × ℝ, w.2 < α w.1 ∧ A w = z) ↔ _
   simp only [Prod.exists]
   rfl
 
 theorem mem_axisGraphClosed_iff (α : S → ℝ) (z : Q) :
     z ∈ K α ↔ z ∈ C ∨ ∃ s : S, ∃ t : ℝ, t ≤ α s ∧
-      quotientAxisRadialFlow m P ξ η hne hpair t s.val = z := by
+      Geodesic.quotientAxisRadialFlow m P ξ η hne hpair t s.val = z := by
   change (z ∈ C ∨ ∃ w : S × ℝ, w.2 ≤ α w.1 ∧ A w = z) ↔ _
   simp only [Prod.exists]
   rfl
 
 theorem axisGraph_eq_range_flow (α : S → ℝ) :
-    G α = Set.range (fun s : S => quotientAxisRadialFlow m P ξ η hne hpair (α s) s.val) := rfl
+    G α = Set.range (fun s : S => Geodesic.quotientAxisRadialFlow m P ξ η hne hpair (α s) s.val) := rfl
 
 theorem mem_axisGraphInward_flow_iff (α : S → ℝ) (s : S) (t : ℝ) :
-    quotientAxisRadialFlow m P ξ η hne hpair t s.val ∈ U α ↔ t < α s :=
+    Geodesic.quotientAxisRadialFlow m P ξ η hne hpair t s.val ∈ U α ↔ t < α s :=
   mem_axisGraphInward_map_iff m P ξ η hne hpair α (s, t)
 
 theorem mem_axisGraphClosed_flow_iff (α : S → ℝ) (s : S) (t : ℝ) :
-    quotientAxisRadialFlow m P ξ η hne hpair t s.val ∈ K α ↔ t ≤ α s :=
+    Geodesic.quotientAxisRadialFlow m P ξ η hne hpair t s.val ∈ K α ↔ t ≤ α s :=
   mem_axisGraphClosed_map_iff m P ξ η hne hpair α (s, t)
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion

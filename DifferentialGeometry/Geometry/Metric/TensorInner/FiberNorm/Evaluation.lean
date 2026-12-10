@@ -12,9 +12,9 @@ open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -88,24 +88,24 @@ private lemma sum_coeff_sq
 lemma normSq0S_flatTensor
     (g : SmoothRiemannianMetric I M) (x : M) (r : ℕ)
     (a : Fin r → TangentSpace I x) :
-    normSq0S (I := I) g x r (flatTensor (I := I) (M := M) g x r a) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x r (flatTensor (I := I) (M := M) g x r a) =
       ∏ i : Fin r, g.inner x (a i) (a i) := by
   classical
   obtain ⟨n, e, bse, _hn, hbse, horth, hpars, _hrepr, _hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
+    OrthonormalFrame.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have horthB : ∀ i j : Fin n,
       g.inner x (bse i) (bse j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     rw [hbse i, hbse j]
     exact horth i j
-  have hinv : MetricInverseInBasis (I := I) g x bse identityInvMetric :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g bse horthB
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x r bse hinv]
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x bse DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g bse horthB
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x r bse hinv]
   have hcomp : ∀ K : Fin r → Fin n,
-      component0S (I := I) bse (flatTensor (I := I) (M := M) g x r a) K =
+      Coordinates.component0S (I := I) bse (flatTensor (I := I) (M := M) g x r a) K =
         ∏ i : Fin r, g.inner x (a i) (bse (K i)) := by
     intro K
-    rw [component0S_apply]
+    rw [Coordinates.component0S_apply]
     change Tensor0SSpace.eval (flatTensor (I := I) (M := M) g x r a)
       (fun i => bse (K i)) = ∏ i : Fin r, g.inner x (a i) (bse (K i))
     rw [flatTensor_eval]
@@ -126,7 +126,7 @@ lemma flatTensor_one_eq_g0FlatCLM
     funext i
     fin_cases i
     rfl
-  rw [hv, g0FlatCLM_apply, dualToCotangent_apply, Fin.prod_univ_one]
+  rw [hv, DifferentialGeometry.Geometry.Metric.g0FlatCLM_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent_apply, Fin.prod_univ_one]
   rfl
 
 theorem abs_tensor_flat_eval_le_fibreNorm_mul_prod_sqrt

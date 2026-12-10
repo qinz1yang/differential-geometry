@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance carrierChartsCircleRows :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -57,4 +57,4 @@ def radialCircleRestriction : CircleRestrictionLink radialCircleBundle radialCir
       exact q.property
   proj_eq x := ⟨x.property, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

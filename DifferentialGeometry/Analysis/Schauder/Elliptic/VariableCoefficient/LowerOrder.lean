@@ -627,7 +627,7 @@ theorem norm_lowerOrderTerm_le
     (hb : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hc : ∀ x, ‖c x‖ ≤ Bc)
     (hdu : ∀ x, ‖du x‖ ≤ Mdu) (hu : ∀ x, ‖u x‖ ≤ Mu) :
-    ‖lowerOrderTerm b c u du‖ ≤ lowerOrderSupConst Bb Bc Mdu Mu := by
+    ‖lowerOrderTerm b c u du‖ ≤ Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu := by
   rw [lowerOrderTerm]
   refine (norm_add_le _ _).trans ?_
   have hb' := norm_driftTerm_le b du Bb Mdu hb hdu
@@ -651,7 +651,7 @@ theorem lowerOrderTerm_holderWith
     (hcNorm : ∀ x, ‖c x‖ ≤ Bc)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
     (huNorm : ∀ x, ‖u x‖ ≤ Mu) :
-    HolderWith (lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+    HolderWith (Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (lowerOrderTerm b c u du : EuclideanSpace ℝ n → F) := by
   exact (driftTerm_holderWith b du Kb Bb Mdu hb hbNorm hdu hduNorm).add
     (potentialTerm_holderWith c u hc hu hcNorm huNorm)
@@ -744,16 +744,16 @@ theorem nondivergence_schauder_estimate_of_small_oscillation
         (∑ i, ∑ j, omega i j) < 1) :
     eContDiffHolderGaugeOn 2 alpha Set.univ (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
-        (KL + lowerOrderHolderConst
+        (KL + Nondivergence.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
-        (BL + lowerOrderSupConst Bb Bc Mdu Mu) u) /
+        (BL + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu) u) /
         (1 - spdLaplacianSchauderDefectConst
           (fun i j ↦ a i j x0) hA alpha
             (∑ i, ∑ j, (omega i j + Ka i j))
             (∑ i, ∑ j, omega i j)) : NNReal) := by
   exact variable_coefficient_schauder_estimate_of_lower_order_source
-    (Klo := lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu)
-    (Blo := lowerOrderSupConst Bb Bc Mdu Mu)
+    (Klo := Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu)
+    (Blo := Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
     halpha0 halpha1 a x0 hA b c u du d2u huDeriv hduDeriv
     hLBound hLHolder
     (norm_lowerOrderTerm_le b c u du Bb Bc Mdu Mu

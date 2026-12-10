@@ -6,12 +6,12 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
+namespace Regularity
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set
 open scoped Manifold ContDiff Topology
 
 noncomputable section
@@ -28,12 +28,12 @@ theorem totalNabla0S_eval_tangentConstInChart_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (slots : Fin (s + 1) -> Fin (Module.finrank Real E)) :
     ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (fun p : M =>
-        (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov α p)
           (fun a : Fin (s + 1) =>
             tangentConstInChart (𝕜 := Real) (I := I) x₀
@@ -90,7 +90,7 @@ theorem totalNabla0S_eval_tangentConstInChart_contMDiffAt
     | succ a =>
         simp [Fin.cons_succ]
   rw [hslots]
-  exact totalNabla0SFun_apply_section
+  exact Iterated.totalNabla0SFun_apply_section
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     s cov X α p
     (fun a : Fin s =>
@@ -101,26 +101,26 @@ theorem totalNabla0S_regularity (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
-    TotalNabla0SRegular (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Iterated.TotalNabla0SRegular (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov α := by
-  let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
+  let := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) (s + 1)
-  let F : (p : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I)
+  let F : (p : M) -> TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (s + 1) p :=
     fun p : M =>
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov α p
   let d := Module.finrank Real E
   let b : Module.Basis (Fin d) Real E := Module.finBasis Real E
   have hsec :
-      ContMDiff I (I.prod 𝓘(Real, Tensor0SModel (s + 1) Real E))
+      ContMDiff I (I.prod 𝓘(Real, TensorField.Tensor0SModel (s + 1) Real E))
         (∞ : WithTop ℕ∞)
         (fun p : M =>
           (⟨p, F p⟩ :
-            TotalSpace (Tensor0SModel (s + 1) Real E)
-              (fun p : M => Tensor0SSpace (s + 1) I p))) := by
+            TotalSpace (TensorField.Tensor0SModel (s + 1) Real E)
+              (fun p : M => TensorField.Tensor0SSpace (s + 1) I p))) := by
     refine (contMDiff_multilinearSection_iff_coord (TangentSpace I)
       (∞ : WithTop ℕ∞) b F).mpr ?_
     intro σ x₀
@@ -133,14 +133,14 @@ theorem totalNabla0S_regularity (s : ℕ)
     have hx₀ : x₀ ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x₀
     filter_upwards [e.open_baseSet.mem_nhds hx₀] with p hp
     rw [continuousMultilinearMap_basis_repr]
-    change ((trivializationAt (Tensor0SModel (s + 1) Real E)
-        (fun p : M => Tensor0SSpace (s + 1) I p) x₀
+    change ((trivializationAt (TensorField.Tensor0SModel (s + 1) Real E)
+        (fun p : M => TensorField.Tensor0SSpace (s + 1) I p) x₀
         ⟨p, F p⟩).2)
         (fun a : Fin (s + 1) => b (σ a)) =
       F p
         (fun a : Fin (s + 1) =>
           tangentConstInChart (𝕜 := Real) (I := I) x₀ (b (σ a)) p)
-    change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) p
+    change (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) p
         (F p)).compContinuousLinearMap
         (fun _ : Fin (s + 1) =>
           (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p)
@@ -149,101 +149,101 @@ theorem totalNabla0S_regularity (s : ℕ)
         (fun a : Fin (s + 1) =>
           tangentConstInChart (𝕜 := Real) (I := I) x₀ (b (σ a)) p)
     rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+      TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
     congr
   exact hsec
 
-noncomputable def CanonicalSpatialDerivs0S.ofSmoothConnection {s : ℕ}
+noncomputable def _root_.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
-    CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
+    Iterated.CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) cov A := by
   let hreg1 := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
     s cov hcov A
-  let nablaA := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I)
+  let nablaA := Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) s cov A hreg1
   let hreg2 := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
     (s + 1) cov hcov nablaA
   refine
     { nablaA := nablaA
-      nabla2A := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I)
+      nabla2A := Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) (s + 1) cov nablaA hreg2
       first := ?_
       second := ?_ }
-  · exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
+  · exact Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) s cov A hreg1
-  · exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
+  · exact Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (s + 1) cov nablaA hreg2
 
-theorem CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr {s : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
       (∞ : WithTop ℕ∞))
     (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
-      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA := by
-  exact CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
-    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
+      (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA := by
+  exact Iterated.CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
 
-theorem CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr {s : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
       (∞ : WithTop ℕ∞))
     (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
-      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A := by
-  exact CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
-    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
+      (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A := by
+  exact Iterated.CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
 
-theorem CanonicalSpatialDerivs0S.ofSmoothConnection_congr {s : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_congr {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
       (∞ : WithTop ℕ∞))
     (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
-        (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA ∧
-      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
-        (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A :=
-  ⟨CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr D C hD hC A hDC,
-    CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr D C hD hC A hDC⟩
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
+        (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA ∧
+      (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
+        (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A :=
+  ⟨Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr D C hD hC A hDC,
+    Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr D C hD hC A hDC⟩
 
-theorem CanonicalSpatialDerivs0S.ofSmoothConnection_congr_transport {s : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_congr_transport {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
       (∞ : WithTop ℕ∞))
     (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
-    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).changeConnection C hDC =
-      CanonicalSpatialDerivs0S.ofSmoothConnection C hC A := by
-  apply CanonicalSpatialDerivs0S.ext
-  · exact CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr D C hD hC A hDC
-  · exact CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr D C hD hC A hDC
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).changeConnection C hDC =
+      Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection C hC A := by
+  apply Iterated.CanonicalSpatialDerivs0S.ext
+  · exact Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr D C hD hC A hDC
+  · exact Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr D C hD hC A hDC
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+end Regularity
+end DifferentialGeometry.Geometry.Connection.TensorNabla

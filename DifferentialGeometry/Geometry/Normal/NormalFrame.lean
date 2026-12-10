@@ -8,7 +8,6 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.Geometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -18,7 +17,7 @@ variable [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Normal
 
 open DifferentialGeometry.Geometry
 
@@ -155,4 +154,4 @@ theorem contMDiffOn_actualNormalFrame_transition
       (actualNormalFrameDomain (k := k) p ∩ actualNormalFrameDomain (k := k) q) := by
   exact contMDiffOn_normalFrame_transition hemb p q
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Normal

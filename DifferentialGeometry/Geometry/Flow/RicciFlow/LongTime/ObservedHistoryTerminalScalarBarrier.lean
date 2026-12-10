@@ -15,7 +15,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
   DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
 
@@ -23,22 +22,22 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem closed_scalar_continuousWithinAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (y : P.Carrier) {c : ℝ} (hc : c ∈ Icc a b) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Icc a b) c := by
-  set φ := extChartAt ThreeModel y with hφ
+  set φ := extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel y with hφ
   set W := interior φ.target with hWdef
-  let F : ℝ × ThreeSpace → ℝ := fun z =>
-    DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
+  let F : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → ℝ := fun z =>
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) y
       (metricScalarAt (G.flow.metric z.1)) z.2
   have hF : ContDiffOn ℝ ∞ F (Icc a b ×ˢ W) :=
-    scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
       (G.flow.chartGramFamilySmoothWithinOn_of_jointContMDiffOn G.smoothUpTo.jointContMDiffOn y)
   have hW : W = φ.target := (isOpen_extChartAt_target y).interior_eq
   have hya : (c, φ y) ∈ Icc a b ×ˢ W := ⟨hc, by rw [hW]; exact mem_extChartAt_target y⟩
   have hfun : (fun v => G.flow.scalar v y) = fun v => F (v, φ y) := by
     funext v
-    exact (DifferentialGeometry.Tensor.Coordinates.scalarOnE_extChartAt y _
+    exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_extChartAt y _
       (mem_extChartAt_source y)).symm
   rw [hfun]
   have hpair : ContinuousWithinAt (fun v : ℝ => (v, φ y)) (Icc a b) c :=
@@ -48,19 +47,19 @@ theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ
   exact ContinuousWithinAt.comp (g := F) (f := fun v : ℝ => (v, φ y))
     (hF.continuousOn.continuousWithinAt hya) hpair hmaps
 
-theorem closed_hasDerivAt_scalar {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem closed_hasDerivAt_scalar {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ioo a b) (y : P.Carrier) :
     HasDerivAt (fun v => G.flow.scalar v y) (scalarEvolutionRate (G.flow.metric t) y) t := by
   have h := scalar_curvature_evolution G.flow G.equation ⟨t, ht⟩ y
-  have hnhds : (RealTimeInterval.closed a b G.lt.le).carrier ∈ 𝓝 t :=
+  have hnhds : (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le).carrier ∈ 𝓝 t :=
     mem_of_superset (Ioo_mem_nhds ht.1 ht.2) Ioo_subset_Icc_self
   refine (h.hasDerivAt hnhds).congr_deriv ?_
   rw [scalarEvolutionRate_def]
-  simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt
     ]
   rfl
 
-theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ → ℝ}
+theorem top_stage_barrier (H : EventData.ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ → ℝ}
     (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1)
     (hP2e : ∀ (i : Fin H.eventCount) (y : (H.stage i.castSucc).Carrier),
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -94,9 +93,9 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
       intro hj hlt y hy t ht hat htu
       have h : H.time (Fin.last H.eventCount) < H.horizon := hlt.trans_le u.2.2
       have hm : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab h).flow.metric := by
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, h, dite_true]
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, h, dite_true]
       have hd : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
-        simpa [ObservedHistory.stageDomain] using ht
+        simpa [EventData.ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
       have hbar := Analysis.ODE.le_inv_sub_of_derivWithin_le_sq (f := fun v => (H.finalSlab h).flow.scalar v y) (θ := θ)
         (a := max a0 (H.time (Fin.last H.eventCount))) (b := (u : ℝ)) (M := M) (β := β) (C := C)
@@ -120,15 +119,15 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
           ext; simp [hj]
         rw [he] at h; exact h
       have hm : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
       have hd : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
-        simpa [ObservedHistory.stageDomain] using ht
+        simpa [EventData.ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
       have hbar := Analysis.ODE.le_inv_sub_of_derivWithin_le_sq
         (f := fun v => (H.event i).incoming.flow.scalar v y) (θ := θ)
         (a := max a0 (H.time i.castSucc)) (b := (u : ℝ)) (M := M) (β := β) (C := C)
         (max_le ha0u hlt.le) hC hβ hβM
-        (fun v hv => (OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time (H.event i).incoming y
+        (fun v hv => (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time (H.event i).incoming y
           ⟨(le_max_right _ _).trans hv.1, lt_of_le_of_lt hv.2 hnext⟩).mono
           (Icc_subset_Ico_right hnext |>.trans (Ico_subset_Ico_left (le_max_right _ _))))
         (fun v hv => ((H.event i).incoming.hasDerivAt_scalar_scalarEvolutionRate

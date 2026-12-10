@@ -127,9 +127,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -250,7 +250,7 @@ theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
   have hga : (D.f (γ a)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
     have hn : ‖γ a‖ = a := σ.norm_ray ha0.le
     rw [(D.f_outer (γ a) (by rw [hn]; exact ha0) (by rw [hn]; exact haR)).2, hγ,
-      outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
+      DifferentialGeometry.Geometry.Euclidean.outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
   obtain ⟨t, ht, htu⟩ := intermediate_value_Icc' har hcont
     (show u ∈ Icc (D.f (γ r)).re (D.f (γ a)).re from ⟨hu, by rw [hga]; linarith⟩)
   exact ⟨t, by linarith [ht.1], ht.2, htu⟩
@@ -270,7 +270,7 @@ theorem exists_real_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanTwo)
   have hga : (D.f (a : ℂ)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
     have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     rw [(D.f_outer (a : ℂ) (by rw [hn]; exact ha0) (by rw [hn]; exact haR)).2,
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.outerGerm_real _ ha0, ofReal_re]
+      DifferentialGeometry.Geometry.Euclidean.outerGerm_real _ ha0, ofReal_re]
   obtain ⟨x, hx, hxu⟩ := intermediate_value_Icc har hcont
     (show u ∈ Icc (D.f (a : ℂ)).re (D.f (r : ℂ)).re from ⟨by rw [hga]; linarith, hu⟩)
   exact ⟨x, by linarith [hx.1], hx.2, hxu⟩
@@ -351,6 +351,6 @@ theorem re_f_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (h1 : z ≠ σ.vertexO
 
 end FoldData
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

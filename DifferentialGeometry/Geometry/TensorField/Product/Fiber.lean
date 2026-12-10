@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Product
+open DifferentialGeometry.Analysis.TensorProduct
 
 noncomputable section
 

@@ -6,19 +6,18 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Calculus.Manifold
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -35,22 +34,22 @@ theorem exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
-              g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-                       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) * ξ i * ξ j) ≤
+              g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
+                       (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) * ξ i * ξ j) ≤
             C * (∑ i : Fin (Module.finrank ℝ E), (ξ i)^2) := by
   classical
   obtain ⟨C, hC, hbound⟩ :=
     Matrix.exists_quadraticForm_upper_bound_on_compact
       (X := M) (n := Fin (Module.finrank ℝ E)) (pouTsupport_isCompact (I := I) (M := M) α)
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)
+      (fun b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)
       (fun i j =>
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
           (I := I) g α i j).continuousOn.mono
             (pouTsupport_subset_baseSet (I := I) (M := M) α))
   exact ⟨C, hC, fun hb ξ => hbound _ hb ξ⟩
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.Manifold
 
 end

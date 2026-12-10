@@ -20,16 +20,15 @@ noncomputable section
 open Bundle Set Filter Metric WithLp Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -48,11 +47,11 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
-        ∀ c : SlimChart g hEnorm Δ σ α,
+        ∀ c : Collapse.SlimChart g hEnorm Δ σ α,
           ConnectedSpace {x // x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} ∧
           (Nonempty ({x // x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} ≃ₜ
               Metric.sphere (0 : E3) 1) ∨
@@ -77,7 +76,7 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
     simpa using hβ.pow 2
   obtain ⟨φ, hφ, N, mN, cN, _hMN, G, q, j, oN, _hprop, _hconn, _hRiem, -, hbase, hexh, hconv, hdist,
       hcov, -, -, hsecG, W, mW, w, _hWp, -, e, -, hU⟩ :=
-    exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
+    Compactness.CheegerGromov.Finite.exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
       (Eventually.of_forall fun n => by rw [hball]; exact hvol n)
       (fun R hR => by
         filter_upwards [hL.eventually (eventually_gt_atTop R)] with n hn k hk y hy
@@ -94,10 +93,10 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
       TendstoUniformlyOn (fun i x => ((α (φ i)).toFun (j i x)).fst) (fun x => (e x).fst) atTop C :=
     fun C hC => hU C hC.isBounded
   have hβφ : Tendsto (fun i => β (φ i)) atTop (𝓝 0) := hβ.comp hφ.tendsto_atTop
-  have _ : CompactSpace W := compactSpace_splitting_factor_of_limit q
+  have _ : CompactSpace W := DifferentialGeometry.Geometry.Metric.Approximation.compactSpace_splitting_factor_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
-  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := splitting_factor_dist_le_of_limit q
+  have hDW : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ := DifferentialGeometry.Geometry.Metric.Approximation.splitting_factor_dist_le_of_limit q
     (fun i => (j i : N → M (φ i))) (fun i => p (φ i)) hpt hdist (fun i => α (φ i)) hβφ
     (fun i => hD (φ i)) e hU'
   have hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -108,7 +107,7 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
     exact hi
   obtain ⟨S, mS, cS, iS, -, hconnS, -, htype, hev⟩ :=
     exists_sphere_or_torus_eventually_slimChart_zeroLevel (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4)
-      (finiteMetricReindex K hK4 G) (finiteMetricReindex_enorm K hK4 G)
+      (Collapse.finiteMetricReindex K hK4 G) (Collapse.finiteMetricReindex_enorm K hK4 G)
       (fun x v w => hsecG x v w) oN (fun i => g (φ i)) (fun i => hEnorm (φ i))
       (fun i => hmetric (φ i)) (by omega : 2 ≤ K) q j hexh
       (fun x L hL hLt => (hconv x L hL hLt).mono_order (by omega)) hdist hcover e hΔ hσ hσ1 hDW
@@ -122,7 +121,7 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
   · obtain ⟨d⟩ := ht
     exact hni.2.false (ψ.trans d.toHomeomorph)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 set_option autoImplicit false
 
@@ -131,16 +130,15 @@ noncomputable section
 open Bundle Set Filter Metric WithLp Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -158,18 +156,18 @@ theorem exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold {Δ σ : 
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
-        Nonempty (SlimZeroLevelChart g hEnorm Δ σ α) ∧
-          ∀ c : SlimChart g hEnorm Δ σ α, ∃ P : SlimZeroLevelChart g hEnorm Δ σ α, P.toSlimChart = c := by
-  obtain ⟨β₁, hβ₁, hchart⟩ := exists_slimChart.{0, 0, u, w} hΔ hσ hσ1
+        Nonempty (Collapse.SlimZeroLevelChart g hEnorm Δ σ α) ∧
+          ∀ c : Collapse.SlimChart g hEnorm Δ σ α, ∃ P : Collapse.SlimZeroLevelChart g hEnorm Δ σ α, P.toSlimChart = c := by
+  obtain ⟨β₁, hβ₁, hchart⟩ := Collapse.exists_slimChart.{0, 0, u, w} hΔ hσ hσ1
   obtain ⟨β₂, hβ₂, htype⟩ := slimChart_zeroLevel_sphere_or_torus_threshold.{u, w} hΔ hσ hσ1 K hK
     hr hv A
   refine ⟨min β₁ β₂, lt_min hβ₁ hβ₂, ?_⟩
   intro β hβ hβ₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α hD
-  have hevery : ∀ c : SlimChart g hEnorm Δ σ α, ∃ P : SlimZeroLevelChart g hEnorm Δ σ α,
+  have hevery : ∀ c : Collapse.SlimChart g hEnorm Δ σ α, ∃ P : Collapse.SlimZeroLevelChart g hEnorm Δ σ α,
       P.toSlimChart = c := by
     intro c
     obtain ⟨hconn, hty⟩ := htype β hβ (hβ₀.trans_le (min_le_right _ _)) M g hEnorm o p hvol
@@ -180,4 +178,4 @@ theorem exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold {Δ σ : 
   obtain ⟨P, -⟩ := hevery c
   exact ⟨⟨P⟩, hevery⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

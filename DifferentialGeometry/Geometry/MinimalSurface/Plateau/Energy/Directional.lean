@@ -31,8 +31,8 @@ private def chartDirectionalEnergyDensity (g : SmoothRiemannianMetric 𝓘(ℝ, 
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ w)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ w)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousOn_chartDirectionalEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) :
     ContinuousOn (fun q : E × E => chartDirectionalEnergyDensity g p q.1 q.2)

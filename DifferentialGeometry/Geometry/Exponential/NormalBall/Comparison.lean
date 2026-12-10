@@ -14,12 +14,11 @@ universe u uE uH
 
 open Set Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -27,8 +26,8 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -38,22 +37,22 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 omit [CompleteSpace E] in
-theorem NormalBallChart.MetricEquivOn.dist_join_le
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+theorem dist_join_le
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M} (c : NormalBallChart (I := I) p) {U : Set E}
     (h : c.MetricEquivOn g U) {x y : M} {t : Real}
     (ht : t ∈ Set.Icc (0 : Real) 1)
-    (hjoin : Set.MapsTo (minJoin (I := I) g hEnorm x y)
+    (hjoin : Set.MapsTo (Comparison.Convexity.minJoin (I := I) g hEnorm x y)
       (Set.Icc (0 : Real) t) (c.hom.target ∩ c.inv ⁻¹' U)) :
-    dist (c.inv x) (c.inv (minJoin (I := I) g hEnorm x y t)) ≤
+    dist (c.inv x) (c.inv (Comparison.Convexity.minJoin (I := I) g hEnorm x y t)) ≤
       Real.sqrt 2 * (riemannianEDist I x y).toReal * t := by
-  let w : TangentSpace I x := minimizingVec (I := I) g hEnorm x y
-  let gamma : Real → M := minJoin (I := I) g hEnorm x y
+  let w : TangentSpace I x := Comparison.Convexity.minimizingVec (I := I) g hEnorm x y
+  let gamma : Real → M := Comparison.Convexity.minJoin (I := I) g hEnorm x y
   let eta : Real → E := c.inv ∘ gamma
   let d : Real := (riemannianEDist I x y).toReal
   have hd : 0 ≤ d := ENNReal.toReal_nonneg
   have hgammaCont : Continuous gamma := by
-    simpa only [gamma] using minJoin_cont (I := I) g hEnorm x y
+    simpa only [gamma] using Comparison.Convexity.minJoin_cont (I := I) g hEnorm x y
   have hdiff : ∀ s ∈ Set.Icc (0 : Real) t, DifferentiableAt Real eta s := by
     intro s hs
     have hgammaDiff : MDifferentiableAt 𝓘(Real, Real) I gamma s := by
@@ -123,7 +122,7 @@ theorem NormalBallChart.MetricEquivOn.dist_join_le
         g.inner x w w = (Real.sqrt (g.inner x w w)) ^ 2 :=
           (Real.sq_sqrt hnonneg).symm
         _ = d ^ 2 := by
-          rw [minimizingVec_len (I := I) g hEnorm x y]
+          rw [Comparison.Convexity.minimizingVec_len (I := I) g hEnorm x y]
     have hspeed : g.inner (gamma s)
           (mfderiv 𝓘(Real, Real) I gamma s 1)
           (mfderiv 𝓘(Real, Real) I gamma s 1) = d ^ 2 := by
@@ -159,13 +158,13 @@ theorem NormalBallChart.MetricEquivOn.dist_join_le
     dsimp only [eta, Function.comp_apply]
     have hgammaZero : gamma 0 = x := by
       dsimp only [gamma]
-      exact minJoin_zero (I := I) g hEnorm x y
+      exact Comparison.Convexity.minJoin_zero (I := I) g hEnorm x y
     rw [hgammaZero]
     exact norm_sub_rev _ _
   rw [hend]
   have ht_abs : |t| = t := abs_of_nonneg ht.1
   simpa only [Real.norm_eq_abs, sub_zero, ht_abs, d, mul_assoc] using hmean
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall

@@ -20,10 +20,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -34,32 +33,32 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance roundJetTopology {D : RealTimeInterval}
+local instance roundJetTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance roundJetCharted {D : RealTimeInterval}
+local instance roundJetCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance roundJetSmooth {D : RealTimeInterval}
+local instance roundJetSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance roundJetC1 {D : RealTimeInterval}
+private local instance roundJetC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance roundJetC2 {D : RealTimeInterval}
+private local instance roundJetC2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance roundJetT2 {D : RealTimeInterval}
+local instance roundJetT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance roundJetSigma {D : RealTimeInterval}
+private local instance roundJetSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance roundJetTangentT2 {D : RealTimeInterval}
+private local instance roundJetTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
-theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
+theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ} (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3) {K : ℝ} (hKpos : 0 < K)
     (hcurv : ∀ q : ℝ, q ≤ 0 → ∀ z : F.M, F.rmNormSq (I := I) q z ≤ K ^ 2)
     {s : ℝ} (hs : s ≤ 0) (m : ℕ) (y : F.M) :
-    curvDerivNorm (I := I) m (F.S.metric s) y ≤
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (F.S.metric s) y ≤
       shiLocalUniformBound 3 m K (Real.sqrt K) * K := by
   let _ : ConnectedSpace F.M := hK.connected
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -70,7 +69,7 @@ theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
   have hacar : s - 1 ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using ha
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (s - 1)) :=
-    ⟨MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
+    ⟨Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
       (hK.complete (s - 1) hacar)⟩
   have hball : IsCompact {z : F.M |
       riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
@@ -80,7 +79,7 @@ theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
   have hlocal : ∀ q ∈ Set.Icc (s - 1) s, ∀ z : F.M,
       riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
+          CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
     intro q hq z _
     change F.rmNormSq (I := I) q z ≤ K ^ 2
     exact hcurv q (hq.2.trans hs) z
@@ -93,27 +92,27 @@ theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
   have hcenter : riemannianEDistOf (I := I) (F.S.metric (s - 1)) y y ≤
       ENNReal.ofReal (Real.sqrt K / (2 * Real.sqrt K)) :=
     (riemannianEDistOf_self (I := I) (F.S.metric (s - 1)) y).le.trans bot_le
-  have hb := shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
+  have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
     hK.dimension_ge_two (a := s - 1) (b := s) (K := K) (R := Real.sqrt K)
     (by linarith) hKpos hsqrt hcarrier hregular y hball hlocal
     m s ⟨by linarith, le_rfl⟩ y hcenter
-  change curvDerivNorm (I := I) m (F.S.metric s) y ≤
+  change CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (F.S.metric s) y ≤
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
 theorem exists_mixed_jet_bound_of_rmNormSq_bound
     (hdim : Module.finrank ℝ E = 3) {K : ℝ} (hKpos : 0 < K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (kappa : ℝ) (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (kappa : ℝ) (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F →
         (∀ s : ℝ, s ≤ 0 → ∀ z : F.M, F.rmNormSq (I := I) s z ≤ K ^ 2) →
         ∀ t : ℝ, t ≤ 0 → ∀ y : F.M,
-          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
-          mixedCurvatureNorm F.S D p q t y ≤ C := by
+          DifferentiableWithinAt ℝ (fun s => Evolution.Curvature.mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+          Evolution.Curvature.mixedCurvatureNorm F.S D p q t y ≤ C := by
   classical
-  choose P hP using fun j : ℕ => exists_mixed_curvature_jet_polynomials 3 p j
+  choose P hP using fun j : ℕ => Evolution.Curvature.exists_mixed_curvature_jet_polynomials 3 p j
   let B : ℕ → ℝ := fun j => shiLocalUniformBound 3 j K (Real.sqrt K) * K
-  refine ⟨1 + curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
+  refine ⟨1 + Evolution.Curvature.curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro kappa D F hK hcurv t ht y
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -122,9 +121,9 @@ theorem exists_mixed_jet_bound_of_rmNormSq_bound
   have hON : ∀ i j, (F.S.metric t).inner y (basis i) (basis j) =
       if i = j then 1 else 0 := horth
   have hactual : DifferentiableWithinAt ℝ
-        (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S D p q t y) slots =
-        MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
+        (fun s => Evolution.Curvature.mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+      ∀ slots, component0S (I := I) basis (Evolution.Curvature.mixedCurvatureTensor F.S D p q t y) slots =
+        MvPolynomial.eval (Evolution.Curvature.curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
     rcases lt_or_eq_of_le ht with htneg | rfl
     · have htr : t ∈ D.regular := by simpa only [hK.regular_eq, Set.mem_Iio] using htneg
       obtain ⟨hdiff, hcomp⟩ := hP q F.S F.isSolution t htr y basis
@@ -132,12 +131,12 @@ theorem exists_mixed_jet_bound_of_rmNormSq_bound
     · have hreg : Set.Ioo (-1 : ℝ) 0 ⊆ D.regular := by
         intro s hs
         simpa only [hK.regular_eq, Set.mem_Iio] using hs.2
-      exact mixedCurvature_polynomial_terminal_of_regular F.S F.isSolution p
+      exact Evolution.Curvature.mixedCurvature_polynomial_terminal_of_regular F.S F.isSolution p
         (by norm_num : (-1 : ℝ) < 0) hK.carrier_eq hreg P y basis
         (fun j s hs => hP j F.S F.isSolution s (hreg hs) y basis) q
   refine ⟨hactual.1, ?_⟩
-  have hbound := norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
-    (mixedCurvatureTensor F.S D p q t y) hactual.2 B
+  have hbound := Evolution.Curvature.norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
+    (Evolution.Curvature.mixedCurvatureTensor F.S D p q t y) hactual.2 B
     (fun j _ => klim_curvDerivNorm_le_of_rmNormSq_bound F hK hdim hKpos hcurv ht j y)
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
@@ -149,11 +148,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-variable (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Neck.ancientTimeInterval)
 
 theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F)
+    (hF : IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (x : F.M) (z : F.M) :
     (universalNormalizedFlow F hF ht x).S.scalar 0 z = 1 := by
   have hQ : 0 < F.S.scalar t x :=
@@ -169,7 +168,7 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
 
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
-  obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := Topology.Manifold.ThreeSpaceModel)
+  obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three (K := 2) (by norm_num) a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hround t ht x
@@ -179,17 +178,17 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
       (universalNormalizedFlow_isAncientKappaSolution F hF ht x) Topology.Manifold.finrank_threeSpace_eq_three
   have hcurv : ∀ s : ℝ, s ≤ 0 → ∀ z : (universalNormalizedFlow F hF ht x).M,
-      (universalNormalizedFlow F hF ht x).rmNormSq (I := Topology.Manifold.ThreeSpaceModel) s z ≤ (2 : ℝ) ^ 2 := by
+      (universalNormalizedFlow F hF ht x).rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) s z ≤ (2 : ℝ) ^ 2 := by
     intro s hs z
     have hterm : (universalNormalizedFlow F hF ht x).S.scalar 0 z ≤ 1 :=
       le_of_eq (sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one F hF hround ht x z)
     exact (KLim.rmNormSq_le_of_terminal_scalar_le (universalNormalizedFlow F hF ht x) hG
       Topology.Manifold.finrank_threeSpace_eq_three hs z hterm).trans (by norm_num)
-  have hnorm := (hbound kappa ancientTimeInterval (universalNormalizedFlow F hF ht x)
+  have hnorm := (hbound kappa Neck.ancientTimeInterval (universalNormalizedFlow F hF ht x)
     hG hcurv 0 le_rfl x).2
-  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) a b 0 x ≤ C :=
+  have hnorm' : Evolution.Curvature.mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale

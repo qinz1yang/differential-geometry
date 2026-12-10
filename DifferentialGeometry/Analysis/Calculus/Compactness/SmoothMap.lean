@@ -17,8 +17,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
 
 open Filter _root_.Topology
 
@@ -135,7 +135,7 @@ theorem exists_cInf_subseq_on
         ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) Φinf U ∧
-        MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf := by
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf := by
   classical
   have : LocallyCompactSpace U := hU.locallyCompactSpace
   have hbddW : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
@@ -239,7 +239,7 @@ theorem exists_cInf_subseq_on
   refine ⟨φ, Φinf, hφ, hsmooth, ?_⟩
   intro K hK hKU p ε hε
   have key : ∀ r : ℕ, r ≤ p → ∀ᶠ k in atTop, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
     intro r _hr
     have huniform := hGuniformE r K hK hKU
     rw [Metric.tendstoUniformlyOn_iff] at huniform
@@ -254,10 +254,10 @@ theorem exists_cInf_subseq_on
         (((hΦ (φ k)).contDiffWithinAt hxU).of_le (by exact_mod_cast le_top))
         ((hsmooth.contDiffWithinAt hxU).of_le (by exact_mod_cast le_top))
         hU.uniqueDiffOn hxU
-    rw [mapDerivNorm, e1, e2, hid r x hxU, ← dist_eq_norm, dist_comm]
+    rw [MapConvergence.mapDerivNorm, e1, e2, hid r x hxU, ← dist_eq_norm, dist_comm]
     exact le_of_lt (hk x hx)
   have hfin : ∀ᶠ k in atTop, ∀ r ∈ Set.Iic p, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
     (Set.finite_Iic p).eventually_all.2 (fun r hr => key r (Set.mem_Iic.mp hr))
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp hfin
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (Set.mem_Iic.mpr hr) x hx⟩
@@ -268,7 +268,7 @@ theorem exists_cInf_subseq
         ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
-        MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
+        MapConvergence.MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
   obtain ⟨φ, Φinf, hφ, hsmooth, hconv⟩ :=
     exists_cInf_subseq_on (U := Set.univ) isOpen_univ Φ
       (fun k => (hΦ k).contDiffOn)
@@ -277,15 +277,15 @@ theorem exists_cInf_subseq
 
 end MapArzelaAscoli
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness
 
 section BilinearForm
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
 
 open Filter _root_.Topology
 
@@ -303,13 +303,13 @@ theorem exists_smooth_bilinear_form_limit_subsequence_on
       a * ‖v‖ ^ 2 ≤ g k z v v ∧ g k z v v ≤ b * ‖v‖ ^ 2) :
     ∃ (φ : ℕ → ℕ) (gInf : E → (E →L[ℝ] E →L[ℝ] ℝ)),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) gInf U ∧
-        MapCInfConvergenceOnCompacts U (fun k => g (φ k)) gInf ∧
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => g (φ k)) gInf ∧
         ∀ z ∈ U, ∀ v : E,
           a * ‖v‖ ^ 2 ≤ gInf z v v ∧ gInf z v v ≤ b * ‖v‖ ^ 2 := by
   obtain ⟨φ, gInf, hφ, hsmooth, hconv⟩ := exists_cInf_subseq_on hU g hg hbdd
   refine ⟨φ, gInf, hφ, hsmooth, hconv, fun z hz v => ?_⟩
   have htend : Tendsto (fun k => g (φ k) z) atTop (𝓝 (gInf z)) :=
-    tendsto_of_cInf hconv hz
+    MapConvergence.tendsto_of_cInf hconv hz
   have hcont : Continuous (fun c : E →L[ℝ] E →L[ℝ] ℝ => c v v) := by
     fun_prop
   have htendv : Tendsto (fun k => g (φ k) z v v) atTop (𝓝 (gInf z v v)) :=
@@ -320,6 +320,6 @@ theorem exists_smooth_bilinear_form_limit_subsequence_on
     le_of_tendsto htendv
       (Filter.Eventually.of_forall fun k => (hab (φ k) z hz v).2)⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness
 end BilinearForm

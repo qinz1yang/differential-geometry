@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff BigOperators InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -27,7 +27,7 @@ theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     (hsec : ∀ u v : TangentSpace I x,
       metricRm04StandardAt g x u v v u =
         κ * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2)) :
-    normSq0S g x 4 (metricRm04At g x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x) =
       2 * (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * κ ^ 2 := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
@@ -50,7 +50,7 @@ theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     exact metricRm04StandardAt_eq_of_constant_sectional_numerator
       g x κ hsec X Y Z W
   rw [normSq0S_identity_eq_sum_sq g x 4 basis hinv]
-  simp_rw [component0S_apply]
+  simp_rw [TensorField.Coordinates.component0S_apply]
   rw [sum_fin_succ_fun 3]
   simp_rw [sum_fin_succ_fun 2, sum_fin_succ_fun 1, sum_fin_one_fun]
   have hgen := normSq_eq_of_constant_curvature
@@ -80,7 +80,7 @@ theorem curvDerivNormSq_zero_eq_of_constant_sectional_numerator
         κ * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2)) :
     curvDerivNormSq 0 g x =
       2 * (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * κ ^ 2 := by
-  change normSq0S g x 4 (metricRm04At g x) = _
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x) = _
   exact normSq0S_metricRm04At_eq_of_constant_sectional_numerator g x κ hsec
 
 theorem curvatureDerivativeNorm_zero_sq_eq_of_constant_sectional_numerator

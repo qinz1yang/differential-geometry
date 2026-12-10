@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -36,12 +36,12 @@ theorem uniform_injectivity_and_unit_ball_curvature (n K : ℕ) (hn : 2 ≤ n) {
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
       ⟨by simpa using (show n ≠ 0 by omega)⟩
   obtain ⟨ι, hι, hi⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_uniform_injectivityRadius_of_base_ball_volume
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.exists_uniform_injectivityRadius_of_base_ball_volume
       n (by omega) hr hv (show 0 < S+1 by linarith) hA
   refine ⟨ι, hι, ?_⟩
   intro P hcomplete hvol hcurv z hz
   have hRm : ∀ y ∈ riemannianBallOf P.metric P.basepoint (2*(S+1)+r+2),
-      Real.sqrt (Tensor0SBundle.normSq0S P.metric y 4 (metricRm04At P.metric y)) ≤ A := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric y 4 (metricRm04At P.metric y)) ≤ A := by
     intro y hy
     have hy' : y ∈ riemannianBallOf P.metric P.basepoint (2*S+r+4) := by
       simpa only [show 2*(S+1)+r+2 = 2*S+r+4 by ring] using hy
@@ -59,4 +59,4 @@ theorem uniform_injectivity_and_unit_ball_curvature (n K : ℕ) (hn : 2 ≤ n) {
     _ = ENNReal.ofReal (S+2) := by rw [← ENNReal.ofReal_add (by linarith) (by norm_num)]; congr 1; ring
     _ ≤ ENNReal.ofReal (2*S+r+4) := ENNReal.ofReal_le_ofReal (by linarith)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

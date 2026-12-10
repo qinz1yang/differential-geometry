@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.GradientHolder
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.WeakHarmonicMap
 
+open DifferentialGeometry.Analysis.Elliptic.Euclidean
+
 public section
 
 noncomputable section
@@ -15,8 +17,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -131,8 +132,7 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Schauder
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -264,12 +264,12 @@ theorem exists_contDiffOn_two_chart_of_minimizing_sequence
     simpa only [Real.dist_eq, dist_eq_norm, PiLp.sub_apply, Real.norm_eq_abs, α] using
       hn.trans (hHolder k x (hρc hx) y (hρc hy))
   let a (k i j : Fin (Module.finrank ℝ E)) (y : H) :=
-    chartChristoffel g p i j k ((toEuclidean (E := E)).symm y)
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i j k ((toEuclidean (E := E)).symm y)
   let T := chartTargetEuclid (I := 𝓘(ℝ, E)) p
   have hT : IsOpen T := chartTargetEuclid_isOpen p
   have ha (k i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ 1 (a k i j) T := by
     have hh := chartChristoffel_contDiffOn_interior g p i j k
-    have ht : ContDiffOn ℝ ∞ (chartChristoffel g p i j k) (extChartAt 𝓘(ℝ, E) p).target := by
+    have ht : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel g p i j k) (extChartAt 𝓘(ℝ, E) p).target := by
       simpa only [(isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p).interior_eq] using hh
     exact (ht.of_le (by norm_cast)).comp (toEuclidean (E := E)).symm.contDiff.contDiffOn
       (fun y hy => toEuclidean_symm_mem_target hy)
@@ -323,7 +323,7 @@ theorem exists_contDiffOn_two_chart_of_minimizing_sequence
   have hresult (k : Fin (Module.finrank ℝ E)) : ∃ K : ℝ≥0,
       ContDiffOn ℝ 2 (fun x => z x k) (Metric.ball x₀ (ρ / 4)) ∧
       HolderOnWith K α (iteratedFDeriv ℝ 2 (fun x => z x k)) (Metric.ball x₀ (ρ / 4)) := by
-    have hh := exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_ball
+    have hh := WeakLaplacian.exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_ball
       Metric.isOpen_ball (hza k) (hFLp k) (hdivF k) (hGeq k) (half_pos hρ) hsub
       hα hα1 ((hKu k).mono hsubc) ((hKF k).mono hsubc) (fun j => (hGH k j).mono hsubc)
     simpa only [show ρ / 2 / 2 = ρ / 4 by ring] using hh
@@ -343,8 +343,7 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Schauder
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -418,10 +417,10 @@ theorem exists_contDiffOn_chart_of_minimizing_sequence
   have hsubp : Metric.ball x₀ R ⊆ Metric.ball x₀ ρp := Metric.ball_subset_closedBall.trans hBp
   have hsubc : Metric.ball x₀ R ⊆ Metric.ball x₀ ρc := Metric.ball_subset_closedBall.trans hBc
   have hzR : ContDiffOn ℝ 2 z (Metric.ball x₀ R) := hz2.mono hsubc
-  obtain ⟨K, hK⟩ := exists_holderOnWith_iteratedFDeriv_of_components Metric.isOpen_ball hzR
+  obtain ⟨K, hK⟩ := WeakLaplacian.exists_holderOnWith_iteratedFDeriv_of_components Metric.isOpen_ball hzR
     (fun k => ⟨C k, (hC k).mono hsubc⟩)
   let A (q : V × H × (V →L[ℝ] H)) : H := WithLp.toLp 2 (fun k => -(∑ j : Fin 2,
-    ∑ a, ∑ b, chartChristoffel g p a b k ((toEuclidean (E := E)).symm q.2.1) *
+    ∑ a, ∑ b, Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm q.2.1) *
       (q.2.2 (EuclideanSpace.single j 1)) a * (q.2.2 (EuclideanSpace.single j 1)) b))
   let T : Set (V × H × (V →L[ℝ] H)) := Set.univ ×ˢ (chartTargetEuclid (I := 𝓘(ℝ, E)) p) ×ˢ Set.univ
   have hT : IsOpen T := isOpen_univ.prod ((chartTargetEuclid_isOpen p).prod isOpen_univ)
@@ -449,7 +448,7 @@ theorem exists_contDiffOn_chart_of_minimizing_sequence
     rfl
   have hdivp (k : Fin (Module.finrank ℝ E)) :
       DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ a, ∑ b,
-        chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
           (hz a).weakGrad x j * (hz b).weakGrad x j))
         (hz k).weakGrad (Metric.ball x₀ ρp) := by
     intro φ hφ hφc hφs
@@ -464,7 +463,7 @@ theorem exists_contDiffOn_chart_of_minimizing_sequence
     filter_upwards [ae_all_iff.mpr hpartial, ae_restrict_mem Metric.isOpen_ball.measurableSet]
       with x hx hxB
     change -(∑ j : Fin 2, ∑ a, ∑ b,
-      chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+      Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
         (hz a).weakGrad x j * (hz b).weakGrad x j) = A (x, z x, fderiv ℝ z x) k
     simp only [A, hx, hcolumn _ x hxB]
   refine ⟨R, hR, hBp.trans (Metric.ball_subset_closedBall.trans hρpB), ?_⟩
@@ -482,8 +481,7 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Schauder
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -611,10 +609,9 @@ open Set Filter MeasureTheory Manifold InnerProductSpace
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped ContDiff Topology Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -695,7 +692,7 @@ theorem diskMapTension_representative_eq_zero_of_minimizing_sequence
   have hZ2 : ContDiffOn ℝ 2 Z (Metric.ball x₀ R) :=
     (hZsmooth.of_le (by norm_cast)).mono hsubc
   let Γ (k a b : Fin (Module.finrank ℝ E)) (y : H) :=
-    chartChristoffel g p a b k ((toEuclidean (E := E)).symm y)
+    Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm y)
   let D (k : Fin (Module.finrank ℝ E)) (x : V) := DeGiorgi.smoothGradField (fun y => Z y k) x
   have hDae (k : Fin (Module.finrank ℝ E)) :
       (hz k).weakGrad =ᵐ[volume.restrict (Metric.ball x₀ R)] D k := by
@@ -768,7 +765,7 @@ theorem diskMapTension_representative_eq_zero_of_minimizing_sequence
     rw [Complex.orthonormalBasisOneI.repr_self]
   change Laplacian.laplacian ((fun x => Z x k) ∘ e) ζ =
     -(∑ j : Fin 2, ∑ a, ∑ b,
-      chartChristoffel g p a b k ((toEuclidean (E := E)).symm (Z (e ζ))) *
+      Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (Z (e ζ))) *
         (fderiv ℝ (Z ∘ e) ζ (Complex.orthonormalBasisOneI j)) a *
         (fderiv ℝ (Z ∘ e) ζ (Complex.orthonormalBasisOneI j)) b)
   rw [LinearIsometryEquiv.laplacian_comp]

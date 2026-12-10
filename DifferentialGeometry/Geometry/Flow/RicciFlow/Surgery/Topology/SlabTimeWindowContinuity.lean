@@ -45,10 +45,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -91,7 +92,7 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
         ∀ x : P.Carrier,
           |G.flow.scalar t x - G.flow.scalar t' x| ≤ ζ ∧
           |G.riemannNorm t x - G.riemannNorm t' x| ≤ ζ ∧
-          ∀ v : TangentSpace ThreeModel x,
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
             (G.flow.metric t).inner x v v ≤ (1 + ζ) * (G.flow.metric t').inner x v v := by
   have hsc : ContinuousOn (fun z : ℝ × P.Carrier => G.flow.scalar z.1 z.2) (Ico a s ×ˢ univ) :=
     G.equation.scalarCont
@@ -149,7 +150,7 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
       have hn : 0 ≤ G.riemannNorm r x := Real.sqrt_nonneg _
       rw [riemannNorm] at hle hn
       nlinarith only [hsq, hle, hn, hK'0]
-    have hcmp := (metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
+    have hcmp := (RicciFlow.metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
       (a := max a (t₀ - δ)) (b := t₀ + δ) (C := K' ^ 2)
       (fun r hr => (hmem r hr).1)
       (fun r hr => ⟨(le_max_left _ _).trans_lt hr.1,
@@ -186,7 +187,7 @@ theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < 
         G.flow.scalar t x * η ≤ ζ ∧
         |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ ζ ∧
         |G.riemannNorm t x - G.riemannNorm t₀ x| ≤ ζ ∧
-        ∀ v : TangentSpace ThreeModel x,
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           (G.flow.metric t).inner x v v ≤ Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
           (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v := by
   have ht₀' : t₀ ∈ Ico a s := ⟨ht₀.1.le, ht₀.2⟩
@@ -223,4 +224,4 @@ theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < 
   · exact ((h₃ t₀ hm₀ t hmt x).2.2 v).trans (mul_le_mul_of_nonneg_right hζ'e
       (metric_inner_self_nonneg (G.flow.metric t) x v))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

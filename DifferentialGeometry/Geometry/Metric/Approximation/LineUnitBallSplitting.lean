@@ -9,14 +9,15 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem fourPointComparison_rescale_iff {X : Type*} {m : MetricSpace X} {c κ : ℝ} (hc : 0 < c)
     (hκ : 0 ≤ κ) {Ω : Set X} :
@@ -105,9 +106,9 @@ theorem pi_sub_lt_comparisonAngle_of_scaled_chord {σ θ s c lam : ℝ} (hσ : 0
     linarith
   rwa [sq_sqrt hσ.le] at hfinal
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -130,7 +131,7 @@ theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
         comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) →
       ∃ (Z : Type) (m : MetricSpace Z), letI := m
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), z)) β),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (fun j => dist o (aPlus j) - dist x (aPlus j)))
@@ -144,7 +145,7 @@ theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
     (ha : lam * dist q a = σ⁻¹) (hb : lam * dist q b = σ⁻¹)
     (hangle : π - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
       (lam * dist a b)) :
-    @HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
+    @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
   have hball := MetricSpace.rescale_ball m lam hlam q (σ⁻¹ / lam)
   have hc : lam * (σ⁻¹ / lam) = σ⁻¹ := by field_simp
   rw [hc] at hball
@@ -173,9 +174,9 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
       ∀ p : X, dimH (ball p 2) ≤ n →
       fourPointComparison ((1 / 60) ^ 2) (ball p 7) →
-      ∀ {δ o : ℝ}, KleinerLottApprox p o δ → δ < δℓ →
+      ∀ {δ o : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δℓ →
       ∀ q ∈ ball p 1, ∀ (lam : ℝ) (hlam : 0 < lam), Λℓ ≤ lam →
-        @HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
+        @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
   obtain ⟨σ, hσ, hσone, hAC55⟩ := exists_prescribed_splitting_parameter.{u} hn hβ hβone
   obtain ⟨θ, hθ, hθone, hθbudget⟩ := exists_annular_strainer_angle hσ hσone
   have hcosθ : 0 < 1 - cos θ := by
@@ -247,4 +248,4 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
     change dist w p < 7
     linarith [dist_triangle w q p]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

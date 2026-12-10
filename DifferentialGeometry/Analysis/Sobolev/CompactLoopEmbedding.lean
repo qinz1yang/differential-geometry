@@ -46,7 +46,6 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev
@@ -100,7 +99,7 @@ private theorem continuous_of_ambientJet_bound
 
 omit [IsManifold I ∞ M] in
 theorem continuous_sobolevClass_of_smoothImmersion
-    {D : Type*} (e : DifferentialGeometry.RicciFlow.Extinction.Width.SmoothLoopEmbedding
+    {D : Type*} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding
       (I := I) (Q := M) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (sigma : ℝ)
     (map : D → AddCircle (1 : ℝ) → M)
@@ -112,10 +111,10 @@ theorem continuous_sobolevClass_of_smoothImmersion
     @Continuous _ _ (ambientJetTopology (N := N) D
       (fun d y => e.map (map d y))) inferInstance
       (fun d => WithLp.toLp 2
-        (fun i => ccTensorToHs g 0 sigma (scalarCc g (phi i d)))) := by
+        (fun i => TensorHilbert.CovariantJet.ccTensorToHs g 0 sigma (scalarCc g (phi i d)))) := by
   let : TopologicalSpace D := ambientJetTopology (N := N) D (fun d y => e.map (map d y))
   have hcoord : ∀ i : Fin N, Continuous
-      (fun d => ccTensorToHs g 0 sigma (scalarCc g (phi i d))) := by
+      (fun d => TensorHilbert.CovariantJet.ccTensorToHs g 0 sigma (scalarCc g (phi i d))) := by
     intro i
     obtain ⟨m, C, hC, hbound⟩ :=
       AddCircle.exists_norm_sub_sobolev_le_iteratedDeriv_sup g sigma
@@ -138,7 +137,7 @@ theorem continuous_sobolevClass_of_smoothImmersion
     exact (PiLp.norm_iteratedDeriv_apply_sub_le
       (hd.of_le (by exact_mod_cast le_top)).contDiffAt
       (hc.of_le (by exact_mod_cast le_top)).contDiffAt i).trans (hcd j hj x hx)
-  exact (PiLp.continuous_toLp 2 (fun _ : Fin N => TensorHs g 0 0 sigma)).comp
+  exact (PiLp.continuous_toLp 2 (fun _ : Fin N => Tensor.SobolevScale.TensorHs g 0 0 sigma)).comp
     (continuous_pi hcoord)
 
 end DifferentialGeometry.Analysis.Sobolev

@@ -54,8 +54,8 @@ private theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
   rw [inv_eq_one_div, inv_eq_one_div]
   linarith
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : ℝ}
     (hr : 0 ≤ r) (heta : 0 < eta)

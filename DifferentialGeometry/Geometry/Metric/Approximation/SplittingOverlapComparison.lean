@@ -16,17 +16,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Metric
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_raw_factor_data_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B}
     {j k : ℕ} {δ ε τ a : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) (ha2 : 2 * a ≤ τ⁻¹) :
     ∃ Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
         WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))),
@@ -49,8 +49,8 @@ theorem exists_raw_factor_data_of_splittingCompatible {p : X} {a₀ : A} {b₀ :
 theorem exists_coisometry_overlap_comparison_of_splittingCompatible
     {T : X → Type*} [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)]
     [∀ x, CompleteSpace (T x)] {p : X} {a₀ : A} {b₀ : B} {j k : ℕ} {δ₁ ε τ a : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) (S D : Set X) (ha0 : 0 < a)
     (ha : 20 * (j : ℝ) * τ ≤ a) (ha2 : 2 * a ≤ τ⁻¹) (hS : S ⊆ ball p τ⁻¹)
     (hSa : ∀ x ∈ S, ‖(ψ.toFun x).fst‖ ≤ a)
@@ -88,8 +88,8 @@ theorem exists_coisometry_overlap_comparison_of_splittingCompatible
 theorem norm_sub_comp_le_of_splittingCompatible_common_endpoints
     {TX : X → Type*} [∀ x, NormedAddCommGroup (TX x)] [∀ x, InnerProductSpace ℝ (TX x)]
     [∀ x, CompleteSpace (TX x)] {p : X} {a₀ : A} {b₀ : B} {j k : ℕ} {δ₁ ε τ a L T s H α : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) (ha0 : 0 < a) (ha : 20 * (j : ℝ) * τ ≤ a)
     (ha2 : 2 * a ≤ τ⁻¹) (hHτ : H ≤ τ⁻¹) (hHε : H ≤ ε⁻¹) (hHa : H + ε ≤ a)
     (hT : 0 ≤ T) (hα : 0 ≤ α) (hs : T + 2 * (3 * ε) < s) (hH : L + s + 3 * (3 * ε) < H)
@@ -144,12 +144,12 @@ theorem exists_overlap_coisometry_parameter_riemannian {j k : ℕ}
       (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) → ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (KleinerLottApprox p
+        ∃ w : W, Nonempty (KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B) (p' : M)
         {C ε₁ ε₂ : ℝ}, 0 ≤ C → dist p' p ≤ C →
-      ∀ (φ : KleinerLottApprox p' (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) ε₁)
-        (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε₂),
+      ∀ (φ : KleinerLottApproximation.KleinerLottApprox p' (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) ε₁)
+        (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε₂),
         ε₁ ≤ recenterTolerance σ C → 3 * ε₂ ≤ σ →
         ∃ Λ : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j), ∃ c,
           Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
@@ -165,7 +165,7 @@ theorem exists_overlap_coisometry_parameter_riemannian {j k : ℕ}
     (hprop M g hmetric p hsec hno A B (φ.toFun p).snd b₀ φ' ψ') ha0 ha ha2
   refine ⟨Λ, c + (φ.toFun p).fst, hΛ, fun x hx hxa => ?_⟩
   have h := hal x hx hxa
-  simp only [φ', ψ', KleinerLottApprox.recenterEuclidean_apply, KleinerLottApprox.weaken_toFun,
+  simp only [φ', ψ', KleinerLottApproximation.KleinerLottApprox.recenterEuclidean_apply, KleinerLottApproximation.KleinerLottApprox.weaken_toFun,
     WithLp.toLp_fst] at h
   convert h using 2
   abel
@@ -191,15 +191,15 @@ theorem exists_scaled_raw_coisometry_parameter_riemannian {j k : ℕ}
       (∀ x y, riemannianEDistOf g x y = ENNReal.ofReal (dist x y)) → ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (mW : MetricSpace W), letI _residualExclusionMetric := mW
-        ∃ w : W, Nonempty (KleinerLottApprox p
+        ∃ w : W, Nonempty (KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [_mA : MetricSpace A] [_mB : MetricSpace B] (q : A) (b : B)
         (p' : M) {ε₁ ε₂ c : ℝ} (hc : 0 < c),
       (1 / 2 : ℝ) ≤ c → c ≤ 2 → dist p p' ≤ C → ε₁ ≤ η → 3 * ε₂ ≤ σ →
-      ∀ (φ : @KleinerLottApprox M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
+      ∀ (φ : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
           (mM.rescale c⁻¹ (inv_pos.mpr hc)) inferInstance p' (WithLp.toLp 2 (0, q)) ε₁)
-        (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε₂),
-      let raw := @KleinerLottApprox.toFun M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
+        (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε₂),
+      let raw := @KleinerLottApproximation.KleinerLottApprox.toFun M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
         (mM.rescale c⁻¹ (inv_pos.mpr hc)) inferInstance p' (WithLp.toLp 2 (0, q)) ε₁ φ
       ∃ Λ : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j),
       Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
@@ -214,7 +214,7 @@ theorem exists_scaled_raw_coisometry_parameter_riemannian {j k : ℕ}
     A B mA mB q b p' ε₁ ε₂ c hc hcmin hcmax hp hε₁ hε₂ φ ψ
   obtain ⟨Φ, hΦ⟩ := exists_reference_scaled_raw_splitting hc φ p hcmin hcmax hσ hσone
     C hC hp hε₁
-  let raw := @KleinerLottApprox.toFun M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
+  let raw := @KleinerLottApproximation.KleinerLottApprox.toFun M (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
     (mM.rescale c⁻¹ (inv_pos.mpr hc)) inferInstance p' (WithLp.toLp 2 (0, q)) ε₁ φ
   let scaledResidualMetric : MetricSpace A := mA.rescale c hc
   let Ψ := ψ.weaken hε₂ hσone
@@ -245,8 +245,8 @@ theorem exists_scaled_raw_coisometry_parameter_riemannian {j k : ℕ}
 
 end ScaledRawParameter
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section CenteredAffine
 
@@ -263,14 +263,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*}
     [MetricSpace A] [MetricSpace B]
-    (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hmetric : TensorInner.Tangent.IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin j)) (G : M → EuclideanSpace ℝ (Fin k))
     {p : M} {a₀ : A} {b₀ : B} {δ₁ ε τ a L T s H₀ α : ℝ}
-    (φ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+    (φ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
-    (ψ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+    (ψ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
-    (hcomp : DifferentialGeometry.MetricGeometry.SplittingCompatible φ ψ τ) (ha0 : 0 < a)
+    (hcomp : DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatible φ ψ τ) (ha0 : 0 < a)
     (ha : 20 * (j : ℝ) * τ ≤ a) (ha2 : 2 * a ≤ τ⁻¹) (hHτ : H₀ ≤ τ⁻¹) (hHε : H₀ ≤ ε⁻¹)
     (hHa : H₀ + ε ≤ a) (hL : 0 < L) (hT : 0 ≤ T) (hα : 0 ≤ α) (hs : T + 2 * (3 * ε) < s)
     (hH : L + s + 3 * (3 * ε) < H₀)
@@ -294,7 +294,7 @@ theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*}
             (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
               (s - 2 * (3 * ε))) ^ 2))) := by
   obtain ⟨Λ, b, hΛ, hval, hd⟩ :=
-    DifferentialGeometry.MetricGeometry.norm_sub_comp_le_of_splittingCompatible_common_endpoints
+    DifferentialGeometry.Geometry.Metric.Approximation.norm_sub_comp_le_of_splittingCompatible_common_endpoints
       (TX := fun x : M => TangentSpace I x) φ ψ hcomp ha0 ha ha2 hHτ hHε hHa hT hα hs hH
       (minimizingInitialDirections g hmetric) (minimizingInitialDirections_nonempty g hmetric)
       (fun _x _y _w hw => hw.1) (mvfderiv I F) (mvfderiv I G) hDF hDG htestF htestG
@@ -306,19 +306,19 @@ theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*}
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg _)) hF hG hd) x hx).2⟩
 
 theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetric I M)
-    (hmetric : IsMetricNorm g) {j k : ℕ}
+    (hmetric : TensorInner.Tangent.IsMetricNorm g) {j k : ℕ}
     (hj : 1 ≤ j) (hjk : j ≤ k) (hkn : k ≤ Module.finrank ℝ E)
     {τ ν a : ℝ} (hτ : 0 < τ) (hτone : τ < 1) (hν : 0 < ν) (hνone : ν < 1)
     (ha0 : 0 < a) (ha : 20 * (j : ℝ) * τ ≤ a) (ha2 : 2 * a ≤ τ⁻¹) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+        ∃ w : W, Nonempty (DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B)
-        (φ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+        (φ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) σ)
-        (ψ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+        (ψ : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) σ)
         (F : M → EuclideanSpace ℝ (Fin j)) (G : M → EuclideanSpace ℝ (Fin k))
         {L T s H₀ α : ℝ}, H₀ ≤ τ⁻¹ → H₀ ≤ σ⁻¹ → H₀ + σ ≤ a → 0 < L → 0 ≤ T → 0 ≤ α →
@@ -344,7 +344,7 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
                 (s - 2 * (3 * σ))) + (α + (3 * (3 * σ) + 2 * ((1 + 24 * j) * τ)) /
                   (s - 2 * (3 * σ))) ^ 2))) := by
   obtain ⟨σ, hσ, hσone, hprop⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
       hj hjk hkn hτ hτone hν hνone
   exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
     hs hH hF hG hDF hDG htestF htestG =>
@@ -355,7 +355,7 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
 
 end CenteredAffine
 
-attribute [instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

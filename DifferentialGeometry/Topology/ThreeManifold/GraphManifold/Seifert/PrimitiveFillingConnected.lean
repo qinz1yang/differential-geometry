@@ -133,7 +133,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation
 
 variable {W : CompactCarrier.{u}} {n r : ℕ} (B : PrimitiveFillingPresentation W n r)
 
@@ -206,4 +206,4 @@ theorem connectedSpace : ConnectedSpace W.Carrier := by
   exact isPreconnected_iUnion ⟨z, mem_iInter.mpr fun i => Or.inl hz⟩ fun i =>
     (hI none).isPreconnected.union' (hmeet i) (hI i).isPreconnected
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation

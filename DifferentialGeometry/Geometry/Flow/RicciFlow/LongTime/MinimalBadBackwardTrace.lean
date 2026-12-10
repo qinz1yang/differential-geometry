@@ -12,9 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.RicciFlow.Surgery.Topology
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-theorem minimal_bad_history (H : ObservedHistory.{u})
+theorem minimal_bad_history (H : EventData.ObservedHistory.{u})
     (D G : ∀ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier → ℝ → Prop) {ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) (hfloor : ∀ v y r, D v y r → ρ ≤ r)
     (hstep : ∀ v y r, D v y r →
@@ -36,7 +36,7 @@ theorem minimal_bad_history (H : ObservedHistory.{u})
     (fun _ hi hIH => hstep _ _ _ hi fun w z r' hw hr' hrr hD' => hIH ⟨w, z, r'⟩ hw hr' hrr hD')
     ⟨v, y, r⟩ hD
 
-theorem tracedRegion_mono {H : ObservedHistory.{u}} {U : Icc (0 : ℝ) H.horizon}
+theorem tracedRegion_mono {H : EventData.ObservedHistory.{u}} {U : Icc (0 : ℝ) H.horizon}
     {x : (H.stageAt U).Carrier} {r κ τ₁ τ₂ K κ' τ₁' τ₂' K' : ℝ} (hr : 0 < r)
     (hκ' : 0 < κ') (hκ : κ' ≤ κ) (hτ₁' : 0 < τ₁') (hτ₁ : τ₁' ≤ τ₁) (hτ₂' : 0 < τ₂')
     (hτ₂ : τ₂' ≤ τ₂) (hK : 0 ≤ K) (hKK : K ≤ K')
@@ -67,7 +67,7 @@ theorem tracedRegion_mono {H : ObservedHistory.{u}} {U : Icc (0 : ℝ) H.horizon
     (mul_le_mul_of_nonneg_right hτ₂ hr2.le) (by positivity)
     (mul_le_mul_of_nonneg_right hKK (inv_nonneg.mpr hr2.le))
 
-theorem exists_uniform_traced_regions_on_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniform_traced_regions_on_slice {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) {ε θ C K τ₁ τ₂ κ Λ b T : ℝ} (hθ1 : θ ≤ 1 / 2)
     (hΛ : 0 < Λ) (hΛb : Λ * b ^ 2 ≤ 1 / 2) (hTs : T ≤ s.time)
@@ -88,7 +88,7 @@ theorem exists_uniform_traced_regions_on_slice {P : OrientedThreeStage.{u}} {g :
             ((sliceTowerHistory s).activeStage u) u) x r,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory s).stageMetric
+              DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage u) u) z ρ) →
         (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ u)
           (X : BackwardPointTrace (sliceTowerHistory s)
@@ -111,7 +111,7 @@ theorem exists_uniform_traced_regions_on_slice {P : OrientedThreeStage.{u}} {g :
             ((sliceTowerHistory s).activeStage u) u) x r,
         ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
           ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-            ballVolume ((sliceTowerHistory s).stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage u) u) z ρ)) →
       (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ u)
         (X : BackwardPointTrace (sliceTowerHistory s)
@@ -137,7 +137,7 @@ theorem exists_uniform_traced_regions_on_slice {P : OrientedThreeStage.{u}} {g :
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)

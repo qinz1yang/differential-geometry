@@ -28,23 +28,23 @@ theorem localPullMetric_scaleMetric [T2Space M]
   intro x v w
   simp only [localPullMetric_inner, scaleMetric_inner]
 
-theorem Diffeomorph.pullbackMetricCross_scaleMetric
+theorem Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric
     [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (c : Real) (hc : 0 < c) :
-    Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ =
-      scaleMetric c hc (Diffeomorph.pullbackMetricCross g Φ) := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ =
+      scaleMetric c hc (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  simp only [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner]
+  simp only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner]
 
-theorem Diffeomorph.inner_sqrt_smul_mfderiv [T2Space M]
+theorem Geometry.Metric.Diffeomorph.inner_sqrt_smul_mfderiv [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (c : Real) (hc : 0 < c) (x : M) (v w : TangentSpace I x) :
     g.inner (Φ x) (Real.sqrt c • mfderiv I J Φ x v)
       (Real.sqrt c • mfderiv I J Φ x w) =
-        (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ).inner x v w := by
-  rw [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner]
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ).inner x v w := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner]
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [← mul_assoc, Real.mul_self_sqrt hc.le]
 

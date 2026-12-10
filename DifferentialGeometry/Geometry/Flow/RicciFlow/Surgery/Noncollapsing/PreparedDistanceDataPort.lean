@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
@@ -25,7 +25,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def PreparedGeometricObservationExtensionWithNative
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
     (p₀ : CutoffParameters) (δb ρb : ℝ) : Prop :=
     ∀ (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (p : CutoffParameters)
@@ -51,10 +51,10 @@ def PreparedGeometricObservationExtensionWithNative
       K.IsCanonicalCutoffRecordFamily pB δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)
@@ -111,7 +111,7 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
@@ -120,8 +120,8 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def PreparedClassProviderWithNative
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (fixed : StaticCapScaffold) (recenter : ℝ) : Prop :=
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ) : Prop :=
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -130,7 +130,7 @@ def PreparedClassProviderWithNative
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -141,7 +141,7 @@ def PreparedClassProviderWithNative
 
 theorem PreparedGeometricObservationExtensionWithNative.forget
     {certificate : RetainedCoreHistory.{u} → Prop}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
     {p₀ : CutoffParameters} {δb ρb : ℝ}
     (h : PreparedGeometricObservationExtensionWithNative certificate P g B ε κ p₀ δb ρb) :
     PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb := by
@@ -165,7 +165,7 @@ theorem PreparedGeometricObservationExtensionWithNative.forget
   exact nativeProjectionh19.2
 
 theorem PreparedGeometricObservationExtension.withTrue
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
     {p₀ : CutoffParameters} {δb ρb : ℝ}
     (h : PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb) :
     PreparedGeometricObservationExtensionWithNative (fun _ => True)
@@ -191,9 +191,9 @@ theorem PreparedGeometricObservationExtension.withTrue
   exact nativeProjectionh19
 
 theorem PreparedClassProviderWithNative.of_weak
-    {fixed : StaticCapScaffold} {recenter : ℝ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {recenter : ℝ}
     (h :
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -202,7 +202,7 @@ theorem PreparedClassProviderWithNative.of_weak
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -237,9 +237,9 @@ theorem PreparedClassProviderWithNative.of_weak
 
 theorem PreparedClassProviderWithNative.forget
     {certificate : RetainedCoreHistory.{u} → Prop}
-    {fixed : StaticCapScaffold} {recenter : ℝ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {recenter : ℝ}
     (h : PreparedClassProviderWithNative certificate fixed recenter) :
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -248,7 +248,7 @@ theorem PreparedClassProviderWithNative.forget
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -288,21 +288,21 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 def PreparedGeometricObservationExtensionWithDistance
     (Cdist : ℝ≥0)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
     (p₀ : CutoffParameters) (δb ρb : ℝ) : Prop :=
     PreparedGeometricObservationExtensionWithNative
       (fun K => ∀ i : Fin K.eventCount,
         (K.toHistory.event i).HasUniformDistanceScalar Cdist) P g B ε κ p₀ δb ρb
 
 theorem PreparedGeometricObservationExtensionWithDistance.toNative
-    {Cdist : ℝ≥0} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {Cdist : ℝ≥0} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {B ε κ : ℝ} {p₀ : CutoffParameters} {δb ρb : ℝ}
     (h : PreparedGeometricObservationExtensionWithDistance Cdist P g B ε κ p₀ δb ρb) :
     PreparedGeometricObservationExtensionWithNative
@@ -311,15 +311,15 @@ theorem PreparedGeometricObservationExtensionWithDistance.toNative
   exact h
 
 theorem PreparedGeometricObservationExtensionWithDistance.forget
-    {Cdist : ℝ≥0} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {Cdist : ℝ≥0} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {B ε κ : ℝ} {p₀ : CutoffParameters} {δb ρb : ℝ}
     (h : PreparedGeometricObservationExtensionWithDistance Cdist P g B ε κ p₀ δb ρb) :
     PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb := by
   exact PreparedGeometricObservationExtensionWithNative.forget h
 
 def PreparedDistanceClassProvider
-    (fixed : StaticCapScaffold) (recenter : ℝ) (Cdist : ℝ≥0) : Prop :=
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ) (Cdist : ℝ≥0) : Prop :=
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -328,8 +328,8 @@ def PreparedDistanceClassProvider
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      p₀.modelAccuracy ≤ 1 / 2 ∧ Geometry.Neck.StandardCap.standardCapL + 1 ≤ p₀.modelRadius ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      p₀.modelAccuracy ≤ 1 / 2 ∧ DifferentialGeometry.Geometry.Neck.standardCapL + 1 ≤ p₀.modelRadius ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -339,7 +339,7 @@ def PreparedDistanceClassProvider
       PreparedGeometricObservationExtensionWithDistance Cdist P g B ε κ p₀ δb ρb
 
 theorem PreparedDistanceClassProvider.toNative
-    {Cdist : ℝ≥0} {fixed : StaticCapScaffold} {recenter : ℝ}
+    {Cdist : ℝ≥0} {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {recenter : ℝ}
     (h : PreparedDistanceClassProvider.{u} fixed recenter Cdist) :
     PreparedClassProviderWithNative.{u}
       (fun K => ∀ i : Fin K.eventCount,

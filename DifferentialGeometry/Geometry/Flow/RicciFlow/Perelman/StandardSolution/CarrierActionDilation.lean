@@ -21,7 +21,6 @@ noncomputable section
 
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval
@@ -33,19 +32,19 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-variable [FiniteDimensional ℝ E] {D : RealTimeInterval}
+variable [FiniteDimensional ℝ E] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private def dilatedActionIntegrand
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ)
     (alpha : ℝ → M) (b u : ℝ) : ℝ :=
   b * ((1 / 2 : ℝ) * (B / b) ^ 2 *
       (S.metric (T - (b * u) ^ 2)).inner (alpha (B * u))
-        (lVelocity (I := I) alpha (B * u))
-        (lVelocity (I := I) alpha (B * u)) +
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * u))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * u)) +
     2 * (b * u) ^ 2 * S.scalar (T - (b * u) ^ 2) (alpha (B * u)))
 
 private theorem lRegAction_dilate_eq_unit
-    (S : SolutionFamily (I := I) (M := M)) (T B b : ℝ) (hb : b ≠ 0)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B b : ℝ) (hb : b ≠ 0)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     lRegularizedAction S T (fun s : ℝ ↦ alpha (B * s / b)) 0 b =
@@ -72,27 +71,27 @@ private theorem lRegAction_dilate_eq_unit
       intro u _hu
       have hscale : (B / b) * (b * u) = B * u := by
         field_simp [hb]
-      have hvel := lVelocity_comp_mul_of_mdifferentiableAt
+      have hvel := DifferentialGeometry.Geometry.Metric.Defs.lVelocity_comp_mul_of_mdifferentiableAt
         (I := I) alpha (B / b) (b * u)
         (halpha.contMDiffAt.mdifferentiableAt (by simp))
       let g := S.metric (T - (b * u) ^ 2)
       have hquad : g.inner (alpha ((B / b) * (b * u)))
-          (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u))
-          (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u)) =
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u)) =
           (B / b) ^ 2 * g.inner (alpha ((B / b) * (b * u)))
-            (lVelocity (I := I) alpha ((B / b) * (b * u)))
-            (lVelocity (I := I) alpha ((B / b) * (b * u))) := by
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha ((B / b) * (b * u)))
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha ((B / b) * (b * u))) := by
         rw [hvel]
         simp only [map_smul, smul_apply, smul_eq_mul]
         ring
       have hquad' := hquad.trans (congrArg (fun v : ℝ ↦
         (B / b) ^ 2 * g.inner (alpha v)
-          (lVelocity (I := I) alpha v) (lVelocity (I := I) alpha v)) hscale)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha v) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha v)) hscale)
       have hpot := congrArg
         (fun v : ℝ ↦ S.scalar (T - (b * u) ^ 2) (alpha v)) hscale
       change b * ((1 / 2 : ℝ) * g.inner (alpha ((B / b) * (b * u)))
-          (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u))
-          (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u)) +
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u)) +
         2 * (b * u) ^ 2 * S.scalar (T - (b * u) ^ 2)
           (alpha ((B / b) * (b * u)))) = _
       rw [hquad', hpot]
@@ -100,8 +99,8 @@ private theorem lRegAction_dilate_eq_unit
       ring
 
 theorem lRegAction_dilation_tendsto_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T B : ℝ) (hB : 0 < B)
     (hslab : Icc (T - B ^ 2) T ⊆ D.carrier)
@@ -129,7 +128,7 @@ theorem lRegAction_dilation_tendsto_on_carrier
   let timeLift : P → {t : ℝ // t ∈ D.carrier} := fun q ↦
     ⟨T - (q.1.1 * q.1.2) ^ 2, hslab (hclock q)⟩
   let velLift : P → TangentBundle I M := fun q ↦
-    ⟨alpha (B * q.1.2), lVelocity (I := I) alpha (B * q.1.2)⟩
+    ⟨alpha (B * q.1.2), DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2)⟩
   have hbcont : Continuous (fun q : P ↦ q.1.1) :=
     continuous_fst.comp continuous_subtype_val
   have hucont : Continuous (fun q : P ↦ q.1.2) :=
@@ -140,22 +139,22 @@ theorem lRegAction_dilation_tendsto_on_carrier
     continuous_const.mul hucont
   have hvel : Continuous velLift := by
     exact
-      (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (n := (1 : WithTop ℕ∞)) (by simp) halpha).comp hparam
   have hbase : Continuous (fun q : P ↦ alpha (B * q.1.2)) :=
     halpha.continuous.comp hparam
-  have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
     (I := I) (M := M) S.metric hMet
     (K := D.carrier) (fun _ ht ↦ ht)
   have hkin : Continuous (fun q : P ↦
       (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
-        (lVelocity (I := I) alpha (B * q.1.2))
-        (lVelocity (I := I) alpha (B * q.1.2))) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2))) := by
     have h := hquad.comp (htime.prodMk hvel)
     change Continuous (fun q : P ↦
       (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
-        (lVelocity (I := I) alpha (B * q.1.2))
-        (lVelocity (I := I) alpha (B * q.1.2))) at h
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2))) at h
     exact h
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hratio : Continuous (fun q : P ↦ B / q.1.1) :=
@@ -165,8 +164,8 @@ theorem lRegAction_dilation_tendsto_on_carrier
     change Continuous (fun q : P ↦ q.1.1 *
       ((1 / 2 : ℝ) * (B / q.1.1) ^ 2 *
           (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
-            (lVelocity (I := I) alpha (B * q.1.2))
-            (lVelocity (I := I) alpha (B * q.1.2)) +
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2))
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (B * q.1.2)) +
         2 * (q.1.1 * q.1.2) ^ 2 *
           S.scalar (T - (q.1.1 * q.1.2) ^ 2) (alpha (B * q.1.2))))
     exact hbcont.mul (((continuous_const.mul (hratio.pow 2)).mul hkin).add

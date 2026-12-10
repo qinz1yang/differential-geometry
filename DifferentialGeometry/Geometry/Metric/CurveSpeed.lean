@@ -19,8 +19,8 @@ open scoped Topology ContDiff Manifold Bundle ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_le_of_curve_speed_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -39,8 +39,8 @@ theorem riemannianEDistOf_le_of_curve_speed_bound
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem riemannian_curve_edist_le_of_speed_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}
@@ -73,7 +73,7 @@ end DifferentialGeometry.Geometry
 noncomputable section
 open Filter
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -109,7 +109,7 @@ theorem inner_mfderiv_self_eq_sq_of_edist_eq_on_interval
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   have hdiff : MDifferentiableAt 𝓘(ℝ) I γ t :=
     (hγ.contMDiffAt (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt (by decide)
-  have hspeed := riemannianEDistOf_div_tendsto_speed g γ t hdiff
+  have hspeed := Comparison.Distance.riemannianEDistOf_div_tendsto_speed g γ t hdiff
   have hlimit : Tendsto
       (fun h : ℝ => (riemannianEDistOf g (γ (t + h)) (γ t)).toReal / h)
       (𝓝[>] (0 : ℝ)) (𝓝 c) := by
@@ -132,12 +132,12 @@ theorem inner_mfderiv_self_eq_one_of_edist_eq_on_interval
   simpa only [one_pow] using inner_mfderiv_self_eq_sq_of_edist_eq_on_interval g
     (c := 1) zero_le_one hγ ht (by simpa only [one_mul] using hdist)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -202,7 +202,7 @@ theorem exists_speed_sq_le_of_periodic (g : SmoothRiemannianMetric I M) (f : ℝ
 
 section FamilyContinuity
 
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.Defs
 
 variable {F E H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -280,7 +280,7 @@ end FamilyContinuity
 
 section ParameterRay
 
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.Defs
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -309,9 +309,9 @@ end ParameterRay
 
 section PhaseState
 
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Defs
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -340,7 +340,7 @@ theorem continuousAt_lPhaseState_of_contMDiffAt_one
       (fun t => lVelocity (I := I) alpha t) =ᶠ[𝓝 b]
         (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) := by
     filter_upwards [hsrc, hC1'] with r hr hCr
-    exact DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (hCr.mdifferentiableAt (by norm_num)) (alpha b) hr
   have hderiv : ContinuousAt
       (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) b :=
@@ -351,7 +351,7 @@ end PhaseState
 
 section CompDiffeomorph
 
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.Defs
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

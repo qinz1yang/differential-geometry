@@ -50,10 +50,10 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -62,7 +62,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 private local instance centerTopology : TopologicalSpace F.M := F.topology
 private local instance centerCharted : ChartedSpace H F.M := F.charted
@@ -77,7 +77,7 @@ private theorem exists_redLength_le_half_finrank_of_innerProductSpace
     ∃ q : F.M, redLength F.S b p q tau ≤ (Module.finrank ℝ E : ℝ) / 2 := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
@@ -101,7 +101,7 @@ private theorem exists_redLength_le_half_finrank_of_innerProductSpace
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
         (F.S.metric t) z).mpr
       intro n c a d
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator t htc z n c a d
     have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
       (F.S.metric t) z hop
@@ -121,7 +121,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -131,7 +131,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance normedCenterTopology : TopologicalSpace F.M := F.topology
 local instance normedCenterCharted : ChartedSpace H F.M := F.charted

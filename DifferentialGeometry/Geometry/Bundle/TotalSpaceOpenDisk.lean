@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Geometry.Bundle.VectorBundle
 
 section FiberScaling
 
@@ -30,7 +30,7 @@ theorem contMDiffOn_totalSpace_smul_of_contMDiffOn {f : TotalSpace F V → ℝ}
     {s : Set (TotalSpace F V)} (hf : ContMDiffOn (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ f s) :
     ContMDiffOn (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) ∞
       (fun z : TotalSpace F V => (⟨z.proj, f z • z.snd⟩ : TotalSpace F V)) s :=
-  (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp_contMDiffOn
+  (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp_contMDiffOn
     (hf.prodMk contMDiffOn_id)
 
 theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)
@@ -113,4 +113,4 @@ theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)
     rfl, rfl, fun _ => rfl, fun _ => rfl⟩
 
 end FiberScaling
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Geometry.Bundle.VectorBundle

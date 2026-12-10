@@ -46,9 +46,7 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -60,8 +58,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "D" => EuclideanSpace ℝ (Fin 2)
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_smooth_canonical_chart_of_minimizing_disk_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -83,7 +81,7 @@ theorem exists_smooth_canonical_chart_of_minimizing_disk_limit
       ContDiffOn ℝ ∞ w (ball (0 : D) r) ∧
       ∃ hw : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => w x i) (ball (0 : D) r),
         ∀ k, DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-          chartChristoffel g p i l k ((toEuclidean (E := E)).symm (w x)) *
+          Connection.ChartBridge.Christoffel.chartChristoffel g p i l k ((toEuclidean (E := E)).symm (w x)) *
             (hw i).weakGrad x j * (hw l).weakGrad x j)) (hw k).weakGrad (ball (0 : D) r) := by
   classical
   let e := Complex.orthonormalBasisOneI.repr.symm
@@ -173,16 +171,16 @@ theorem exists_smooth_canonical_chart_of_minimizing_disk_limit
   intro k
   have hg (i : Fin (Module.finrank ℝ E)) : (hw i).weakGrad = (hz₁ i).weakGrad := hgrad i
   change DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-    chartChristoffel g p i l k (L.symm (w x)) *
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i l k (L.symm (w x)) *
       (hw i).weakGrad x j * (hw l).weakGrad x j)) (hw k).weakGrad (ball (0 : D) r)
   have hdiv' : DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-    chartChristoffel g p i l k (L.symm (z x + y₀)) *
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i l k (L.symm (z x + y₀)) *
       (hz₁ i).weakGrad x j * (hz₁ l).weakGrad x j)) (hz₁ k).weakGrad (ball (0 : D) r) := hdiv k
   simpa only [hg, hwz] using hdiv'
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem contMDiffOn_and_diskMapTension_eq_zero_of_minimizing_disk_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -278,7 +276,7 @@ theorem contMDiffOn_and_diskMapTension_eq_zero_of_minimizing_disk_limit
   apply diskMapTension_eq_zero_of_shifted_chart_weak_divergence g hU hr hsrc hwsm' hw'
   intro k
   have h : DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-      chartChristoffel g (V (e b) : M) i l k ((toEuclidean (E := E)).symm
+      Connection.ChartBridge.Christoffel.chartChristoffel g (V (e b) : M) i l k ((toEuclidean (E := E)).symm
         (toEuclidean (extChartAt 𝓘(ℝ, E) (V (e b) : M) (V (e (b + x)) : M)))) *
         (hw i).weakGrad x j * (hw l).weakGrad x j)) (hw k).weakGrad
           (ball (0 : EuclideanSpace ℝ (Fin 2)) r) := hPDE k

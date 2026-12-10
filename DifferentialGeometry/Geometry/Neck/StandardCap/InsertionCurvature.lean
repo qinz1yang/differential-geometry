@@ -7,17 +7,13 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
@@ -41,13 +37,13 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
     simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : InsertionCurvature.E3) (conformalRadius (-A))
   have hpos : ∀ x ∈ {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
-      Geometry.Neck.StandardCap.metric.inner x u u * Geometry.Neck.StandardCap.metric.inner x v v - Geometry.Neck.StandardCap.metric.inner x u v ^ 2 ≠ 0 →
-      0 < sectionalCurvature Geometry.Neck.StandardCap.metric x u v := by
+      DifferentialGeometry.Geometry.Neck.metric.inner x u u * DifferentialGeometry.Geometry.Neck.metric.inner x v v - DifferentialGeometry.Geometry.Neck.metric.inner x u v ^ 2 ≠ 0 →
+      0 < sectionalCurvature DifferentialGeometry.Geometry.Neck.metric x u v := by
     intro x hx u v hplane
     have hr : conformalRadius (-A) < transitionEnd := by
       simpa only [conformalRadius_zero] using strictMono_conformalRadius (neg_neg_of_pos hA)
-    exact Geometry.Neck.StandardCap.sectionalCurvature_pos (lt_of_le_of_lt hx hr) u v hplane
-  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn Geometry.Neck.StandardCap.metric hK hpos
+    exact DifferentialGeometry.Geometry.Neck.sectionalCurvature_pos (lt_of_le_of_lt hx hr) u v hplane
+  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn DifferentialGeometry.Geometry.Neck.metric hK hpos
   obtain ⟨C, hC, hnorm⟩ := exists_insertedMetric_core_error_bound A hA 2
   refine ⟨ε / C, div_pos hε hC, ?_⟩
   intro B hAB η hη h hsmall x hx u v hplane

@@ -20,17 +20,10 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,8 +33,8 @@ local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Mo
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -104,8 +97,8 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
               ∃ Q : SlimSurfaceFactor P,
                 let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-                let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-                  ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+                let z₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+                  ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
                 let _ := regularFiberChartedSpace f z₀
                   (contMDiff_realSlabMap isOpen_ball
                     (c.contMDiffOn_coord.mono
@@ -138,8 +131,8 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
         ∃ c : SlimChart gR hnR Δ σs αs,
           let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
             c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-          let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-            ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+          let z₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+            ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
           let _ := regularFiberChartedSpace f z₀
             (contMDiff_realSlabMap isOpen_ball
               (c.contMDiffOn_coord.mono

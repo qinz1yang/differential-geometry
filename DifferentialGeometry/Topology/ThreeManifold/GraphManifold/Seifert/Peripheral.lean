@@ -128,7 +128,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def planarHoleCenter (k : ℕ) : ℝ := if k = 2 then 0 else 3 / 2
 
@@ -356,7 +356,7 @@ end ProductFibredPiece
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem product_incompressible (B : SeifertBlock W d) (hk : 2 ≤ d.k) :
     (B.presentation.pieceBoundaryTori (B.piece none)).incompressible :=
@@ -426,7 +426,7 @@ theorem t2Interval_isGoodBlock {W : CompactCarrier.{u}} (B : T2Interval W) : B.I
   B.isGoodBlock_of_fillingCount_eq_zero le_rfl rfl
 
 def FilledBlockGoodness : Prop :=
-  ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d), 0 < d.ports →
+  ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (B : SeifertBlock W d), 0 < d.ports →
     ¬ d.IsSolidTorus → B.IsGoodBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

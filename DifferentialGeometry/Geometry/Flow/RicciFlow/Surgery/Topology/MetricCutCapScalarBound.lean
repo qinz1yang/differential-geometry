@@ -50,22 +50,19 @@ import all Mathlib.Tactic.Ring.Common
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
   DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 abbrev SeamS2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -125,7 +122,7 @@ variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
-variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
+variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, StandardCap.CanonicalStaticInsertionWitness (d b) A hA D m ε)
 
 omit [SigmaCompactSpace M] in
 theorem finiteFullPreparedMetric_restrict_retainedInterior :
@@ -133,15 +130,15 @@ theorem finiteFullPreparedMetric_restrict_retainedInterior :
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-    (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w).restrictOpenOfSubset inf_le_left =
-      finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet := by
+    (StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w).restrictOpenOfSubset inf_le_left =
+      StandardCap.finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   apply SmoothRiemannianMetric.ext_inner
   intro q v z
-  exact finiteGluedMetric_inner_old I hδ f hf hdisj hs U g R hRet
+  exact StandardCap.finiteGluedMetric_inner_old I hδ f hf hdisj hs U g R hRet
     (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)
     x₀ order d₀ hOriginal hrec d hmap hside w
     (fun b => (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
@@ -152,7 +149,7 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+    let gRet := StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Ψ := finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet
     ∀ q : SeamOld,
       metricScalarAt gRet (Opens.inclusion inf_le_left q) = metricScalarAt g (Ψ q) ∧
@@ -173,8 +170,8 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
   let : SecondCountableTopology SeamOld := hi.isEmbedding.secondCountableTopology
   let : LocallyCompactSpace SeamOld := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) SeamOld
   let : SigmaCompactSpace SeamOld := inferInstance
-  let old := finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  let old := StandardCap.finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
+  let gRet := StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let inc : SeamOld → SeamRet := Opens.inclusion inf_le_left
   dsimp only
   intro q
@@ -183,7 +180,7 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
       x₀ order d₀ hOriginal hrec d hmap hside w) q
   have horiginal := curvature_of_injective_local_isometry old g F hlocal
     (injective_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet)
-    (finiteOldMetric_inner I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet) q
+    (StandardCap.finiteOldMetric_inner I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet) q
   exact ⟨hglobal.1.symm.trans horiginal.1, hglobal.2.symm.trans horiginal.2⟩
 
 omit [SigmaCompactSpace M] in
@@ -193,7 +190,7 @@ theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (c * precision b.val.1)⁻¹) :=
       halfClosedIntervalChartedSpace (inv_pos.mpr (d b).precision_pos)
-    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+    let gRet := StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
     let Ψ := retainedCoreDomainMap f R U hRet ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
     (∀ (q : SeamS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel q),
@@ -206,11 +203,11 @@ theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   dsimp only
-  have h := finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc
+  have h := StandardCap.finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc
     x₀ order d₀ hOriginal hrec d hmap hside w b
   exact ⟨fun q v => (h q v v).le, fun q v => (h q v v).ge⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -219,17 +216,17 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
   DifferentialGeometry.Topology.ThreeManifold.Surgery
   DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricScalarBound.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricScalarBound.E3 (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -265,25 +262,25 @@ variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdi
   b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-  CanonicalStaticInsertionWitness (d b) A hA D m ε)
+  StandardCap.CanonicalStaticInsertionWitness (d b) A hA D m ε)
 
 theorem finiteFullPreparedMetric_scalar_le_of_retained_bound {C : ℕ → ℝ}
-    (hw : ∀ b : Boundary, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : Boundary, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (K : ℝ) (hin : ∀ p : retainedCore f R,
       metricScalarAt g (retainedCoreDomainMap f R U hRet p) ≤ K) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricScalarBound.E3 Q :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 Q :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
+    let gRet := StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w
     ∀ q : Ret, metricScalarAt gRet q ≤
       max K (sSup (range (fun b : Boundary =>
         C 0 * metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))))) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullMetricScalarBound.E3 Q :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 Q :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -325,7 +322,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_retained_bound {C : ℕ → ℝ}
         (finiteCapFullInsertionDiffeomorph_symm_cap I Fact.out transitionEnd_pos hδ f hf hdisj
           hs b (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).2.le
           (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1 x)).trans hx
-    have hscalar := (finiteFullPreparedMetric_witness_scalar I hδ f hf hdisj hs U g R hRet
+    have hscalar := (StandardCap.finiteFullPreparedMetric_witness_scalar I hδ f hf hdisj hs U g R hRet
       c hc x₀ order d₀ hOriginal hrec d hmap hside w hw b').2
       ((w b').data.capMap x) ⟨x, rfl⟩
     rw [hplaced] at hscalar
@@ -338,7 +335,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_retained_bound {C : ℕ → ℝ}
     exact hsup.trans (le_max_right _ _)
 
 theorem finiteFullPreparedMetric_scalar_le_of_neck_scale_bound {C : ℕ → ℝ}
-    (hw : ∀ b : Boundary, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : Boundary, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (hC : 0 ≤ C 0)
     (hratio : ∀ b : Boundary,
       |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
@@ -348,16 +345,16 @@ theorem finiteFullPreparedMetric_scalar_le_of_neck_scale_bound {C : ℕ → ℝ}
       metricScalarAt g (retainedCoreDomainMap f R U hRet p) ≤ K)
     (hscale : ∀ b : Boundary, metricScalarAt g (x₀ b.val.1) ≤ Qmax) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricScalarBound.E3 Q :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 Q :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
+    let gRet := StandardCap.finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w
     ∀ q : Ret, metricScalarAt gRet q ≤ max K (2 * C 0 * Qmax) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullMetricScalarBound.E3 Q :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound.E3 Q :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -387,7 +384,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_neck_scale_bound {C : ℕ → ℝ}
           C 0 * (2 * Qmax) := mul_le_mul_of_nonneg_left hoffset hC
       _ = 2 * C 0 * Qmax := by ring
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -395,7 +392,7 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
   DifferentialGeometry.Topology.ThreeManifold.Surgery
   DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
@@ -403,7 +400,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 abbrev MetricCutCapScalarBound.E3 := EuclideanSpace ℝ (Fin 3)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace MetricCutCapScalarBound.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -444,8 +441,8 @@ variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   CanonicalStaticInsertionWitness (d b) A hA D m ε)
 
-theorem MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric
-    {C : ℕ → ℝ} (hw : ∀ b : Boundary, StaticInsertionAdditionalProperties C (w b))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric
+    {C : ℕ → ℝ} (hw : ∀ b : Boundary, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (hC : 0 ≤ C 0)
     (hratio : ∀ b : Boundary,
       |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
@@ -461,9 +458,9 @@ theorem MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     ∀ [CompactSpace Ret] (oRet : SmoothOrientation (𝓡 3) Ret)
-      {P : OrientedThreeStage} {a s : ℝ}
-      (event : MetricCutCapEvent P
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) a s),
+      {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage} {a s : ℝ}
+      (event : EventData.MetricCutCapEvent P
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) a s),
       event.outputMetric = finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
         x₀ order d₀ hOriginal hrec d hmap hside w →
       ∀ q : Ret, metricScalarAt event.outputMetric q ≤ max K (2 * C 0 * Qmax) := by

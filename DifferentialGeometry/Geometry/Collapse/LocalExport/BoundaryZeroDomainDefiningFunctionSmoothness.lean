@@ -11,20 +11,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -56,7 +54,7 @@ theorem e_lt_E : e < 1 / 40 := by
   exact he
 
 theorem contMDiff_zeroBindMap_E :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
       C.toChain.zeroBindMap := by
   obtain ⟨hΛ, hΔ0, hμ, hτ, hΔΛ, hV, hβ1, hb, he10, -⟩ := C.std
   exact C.toChain.contMDiff_zeroBindMap hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he10
@@ -68,7 +66,7 @@ theorem contMDiff_cgpGlobalMap_E :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
       (globalBlockMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -108,7 +106,7 @@ theorem zeroRatio_regular (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    let f : (↥(W.pieceInterior ⊤) → BlockSpace (fun _ : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero => ℝ²)) :=
+    let f : (↥(W.pieceInterior ⊤) → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero => ℝ²)) :=
       C.toChain.zeroBindMap
     ∀ z ∈ zeroFace S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero k f,
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y =>
@@ -119,7 +117,7 @@ theorem zeroRatio_regular (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  let f : (↥(W.pieceInterior ⊤) → BlockSpace (fun _ : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero => ℝ²)) :=
+  let f : (↥(W.pieceInterior ⊤) → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero => ℝ²)) :=
     C.toChain.zeroBindMap
   have hf : f = C.toChain.zeroBindMap := rfl
   exact (exists_definingFunction_on_faceNeighborhood S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero k
@@ -194,7 +192,7 @@ theorem contMDiff_zeroDefinerW (k : S.ZeroIdx) :
     ((Set.Finite.mem_toFinset _).mp k.2)).center ((1 / 2 + e) *
       (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)).image
     continuous_subtype_val
-  have hext := DifferentialGeometry.Manifold.contMDiff_extend_zero_pieceInterior W hK
+  have hext := DifferentialGeometry.Topology.ThreeManifold.Geometrization.contMDiff_extend_zero_pieceInterior W hK
     (W.pieceInterior ⊤).isOpen (image_subset_iff.mpr fun x _ => x.2) subset_rfl
     (fun x hx => mem_image_of_mem _ (C.tsupport_zspDefiner_sub k hx))
     ((C.contMDiff_zspDefiner_E k).sub contMDiff_const).contMDiffOn

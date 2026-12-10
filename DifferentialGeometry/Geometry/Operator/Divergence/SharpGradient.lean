@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -35,18 +35,18 @@ variable [T2Space M]
 omit [I.Boundaryless] in
 private theorem nabla0SFun_last_two_symm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hT : ∀ (x : M) (v w : TangentSpace I x),
       T x (vec2 (I := I) v w) = T x (vec2 (I := I) w v))
-    (nablaT : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaT : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
-    (hTreal : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hTreal : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov T nablaT)
     (x : M) (X Y Z : TangentSpace I x) :
     nablaT x (vec3 (I := I) X Y Z) = nablaT x (vec3 (I := I) X Z Y) := by
   classical
-  rw [← Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X Y Z, ← Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X Z Y]
+  rw [← Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3 (I := I) X Y Z, ← Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3 (I := I) X Z Y]
   obtain ⟨Xs, hXs⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   obtain ⟨Ys, hYs⟩ := ContMDiffSection.exists_eq_at
@@ -67,17 +67,17 @@ private theorem nabla0SFun_last_two_symm
     fin_cases a
     · simp only [Fin.isValue, Fin.zero_eta, reduceIte, hZs, vec2, V2]
     · simp only [Fin.isValue, Fin.mk_one, one_ne_zero, reduceIte, hYs, vec2, V2]
-  have h1 := nabla0SFun_eval_smooth_slots (I := I) cov Xs V1 T x
-  have h2 := nabla0SFun_eval_smooth_slots (I := I) cov Xs V2 T x
+  have h1 := TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (I := I) cov Xs V1 T x
+  have h2 := TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (I := I) cov Xs V2 T x
   rw [hV1] at h1
   rw [hV2] at h2
-  have h1' : nabla0SFun (I := I) 2 cov Xs T x (vec2 (I := I) Y Z) =
+  have h1' : TensorNabla.nabla0SFun (I := I) 2 cov Xs T x (vec2 (I := I) Y Z) =
       nablaT x (Fin.cons X (vec2 (I := I) Y Z)) := by
     rw [← hTreal Xs x (vec2 (I := I) Y Z)]
     congr 1
     funext a
     rw [hXs]
-  have h2' : nabla0SFun (I := I) 2 cov Xs T x (vec2 (I := I) Z Y) =
+  have h2' : TensorNabla.nabla0SFun (I := I) 2 cov Xs T x (vec2 (I := I) Z Y) =
       nablaT x (Fin.cons X (vec2 (I := I) Z Y)) := by
     rw [← hTreal Xs x (vec2 (I := I) Z Y)]
     congr 1
@@ -115,26 +115,26 @@ private theorem nabla0SFun_last_two_symm
 
 noncomputable def nablaTensor
     (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
-  totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (metricCov (I := I) (M := M) g) T
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 (metricCov (I := I) (M := M) g) (metricCov_smooth (I := I) (M := M) g) T)
 
 theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hT : ∀ (x : M) (v w : TangentSpace I x),
       T x (vec2 (I := I) v w) = T x (vec2 (I := I) w v))
     (f : M -> Real) (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f)
     (x : M) :
     divergence (I := I) (metricCov (I := I) (M := M) g)
-        (fun y : M => cotangentSharp (I := I) g y
-          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 y (T y)
+        (fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g y
+          (TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 y (T y)
             (gradientFun (I := I) g f y))) x =
       metricTraceFirstTwo0SAt (I := I) g (nablaTensor (I := I) (M := M) g T x)
           (fun _ : Fin 1 => gradientFun (I := I) g f x) +
@@ -147,23 +147,23 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
   let G : (y : M) -> TangentSpace I y := fun y => gradientFun (I := I) g f y
   let Gsec := gradG (I := I) g ⟨f, hf⟩
   let nablaT := nablaTensor (I := I) (M := M) g T
-  let hTreal := totalNabla0S_realizes (I := I) (𝕜 := Real) 2 cov T
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) 2 cov hcov T)
-  let alpha := partialEval0SField (I := I) (s := 1) T Gsec
-  let nablaAlpha := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    1 cov alpha (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+  let hTreal := TensorNabla.Iterated.totalNabla0S_realizes (I := I) (𝕜 := Real) 2 cov T
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) 2 cov hcov T)
+  let alpha := Bochner.Tensor.Norm.partialEval0SField (I := I) (s := 1) T Gsec
+  let nablaAlpha := TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    1 cov alpha (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       1 cov hcov alpha)
-  let hAlphaReal := totalNabla0S_realizes (I := I) (𝕜 := Real) 1 cov alpha
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) 1 cov hcov alpha)
+  let hAlphaReal := TensorNabla.Iterated.totalNabla0S_realizes (I := I) (𝕜 := Real) 1 cov alpha
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) 1 cov hcov alpha)
   let Ysec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
-    ContMDiffSection.mk (fun y => cotangentSharp (I := I) g y (alpha y))
+    ContMDiffSection.mk (fun y => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g y (alpha y))
       (cotangentSharp_gen_contMDiff_total (I := I) g
         (fun a j => cotangentSection_chartComponent_contMDiffOn (I := I) alpha a j))
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
   let delta : Fin (Module.finrank Real (TangentSpace I x)) ->
       Fin (Module.finrank Real (TangentSpace I x)) -> Real :=
     fun i j => if i = j then 1 else 0
-  have hinv : MetricInverseInBasis (I := I) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hmc : IsMetricCompatible (I := I) cov g := by
     rw [show cov = metricCov (I := I) (M := M) g by rfl]
@@ -177,10 +177,10 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (basis i)).choose_spec
   have hsharp (i : Fin (Module.finrank Real (TangentSpace I x))) :
       cov Ysec.toFun x (basis i) =
-        cotangentSharp (I := I) g x
-          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x
+          (TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
             (nablaAlpha x) (basis i)) := by
-    have h0 := cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
+    have h0 := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
       (I := I) cov g hmc alpha nablaAlpha hAlphaReal (X i) x
       (Ysec.contMDiff.contMDiffAt.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
     simpa only [Ysec, hX i] using h0
@@ -188,17 +188,17 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
       g.inner x (cov Ysec.toFun x (basis i)) (basis i) =
         nablaT x (vec3 (I := I) (basis i) (G x) (basis i)) +
           T x (vec2 (I := I) (cov G x (basis i)) (basis i)) := by
-    rw [hsharp i, cotangentSharp_inner_eval, tensor0S_curry_apply_cons]
+    rw [hsharp i, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner_eval, tensor0S_curry_apply_cons]
     calc
       nablaAlpha x (Fin.cons (basis i) (fun _ : Fin 1 => basis i)) =
-          nabla0SFun (I := I) 1 cov (X i) alpha x (fun _ : Fin 1 => basis i) := by
+          TensorNabla.nabla0SFun (I := I) 1 cov (X i) alpha x (fun _ : Fin 1 => basis i) := by
         simpa only [hX i] using (hAlphaReal (X i) x (fun _ : Fin 1 => basis i))
       _ = (freezeFirstTwoArgs0S (I := I) (nablaT x) (basis i) (G x) +
-            tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x (T x)
+            TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x (T x)
               (cov G x (basis i)))
             (fun _ : Fin 1 => basis i) := by
-        rw [show alpha = partialEval0SField (I := I) (s := 1) T Gsec by rfl]
-        rw [nabla_partialEval0S (I := I) cov T nablaT hTreal (X i) Gsec x]
+        rw [show alpha = Bochner.Tensor.Norm.partialEval0SField (I := I) (s := 1) T Gsec by rfl]
+        rw [Bochner.Tensor.Norm.nabla_partialEval0S (I := I) cov T nablaT hTreal (X i) Gsec x]
         rw [hX i]
         rfl
       _ = nablaT x (vec3 (I := I) (basis i) (G x) (basis i)) +
@@ -232,7 +232,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     simp only [Hess]
     simp_rw [hessSec_inner_cov (I := I) cov hcov g hmc f hf x]
     simp only [mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul, gradientFun_eq,
-      metricSharp_def, Finset.sum_ite_eq, Finset.mem_univ, reduceIte, delta, D, G]
+      DifferentialGeometry.Geometry.Metric.metricSharp_def, Finset.sum_ite_eq, Finset.mem_univ, reduceIte, delta, D, G]
   have hsum (i : Fin (Module.finrank Real (TangentSpace I x))) :
       T x (vec2 (I := I) (D (basis i)) (basis i)) =
         ∑ j, g.inner x (D (basis i)) (basis j) *
@@ -244,7 +244,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     simp only [map_smul]
     apply Finset.sum_congr rfl
     intro j _
-    rw [Tensor0SSpace.smul_apply, smul_eq_mul]
+    rw [TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
     rw [tensor0S_curry_one_apply]
   have hinner_final :
       inner02 (I := I) g x (T x) Hess =

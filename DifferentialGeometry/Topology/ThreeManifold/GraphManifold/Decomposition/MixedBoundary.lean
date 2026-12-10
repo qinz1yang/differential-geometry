@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -32,13 +32,13 @@ instance : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ClosureSphere.{u} :=
 
 instance : IsManifold (𝓡 2) ∞ ClosureSphere.{u} := isManifold_ulift _ _
 
-namespace Decomposition.ClosureSphere
+namespace Decomposition
 
 instance instPreconnectedSpace : PreconnectedSpace ClosureSphere.{u} :=
   ((Homeomorph.connectedSpace_iff (Homeomorph.ulift (X := SphereTwo))).mpr
     (inferInstance : ConnectedSpace SphereTwo)).toPreconnectedSpace
 
-end Decomposition.ClosureSphere
+end Decomposition
 
 abbrev sphereHalfCollarModel := (𝓡 2).prod (𝓡∂ 1)
 
@@ -52,7 +52,7 @@ def sphereSignedCollarSource : Set (ClosureSphere.{u} × ℝ) :=
 
 structure MixedBoundaryCertificate (C : CompactCarrier.{u}) where
   torusCount : ℕ
-  tori : BoundaryTori C torusCount
+  tori : Geometrization.GraphPresentation.BoundaryTori C torusCount
   sphereCount : ℕ
   sphere : Fin sphereCount → PartialDiffeomorph sphereHalfCollarModel C.model
     (ClosureSphere.{u} × EuclideanHalfSpace 1) C.Carrier ∞
@@ -103,7 +103,7 @@ theorem boundary_eq_tori_of_sphereCount_zero (h : B.sphereCount = 0) :
     exact Fin.elim0 (h ▸ i)
   rw [hempty, union_empty]
 
-def ofTori {n : ℕ} (E : BoundaryTori C n)
+def ofTori {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) : MixedBoundaryCertificate C where
   torusCount := n
   tori := E
@@ -116,7 +116,7 @@ def ofTori {n : ℕ} (E : BoundaryTori C n)
   exhausted := by
     simpa only [iUnion_of_empty, union_empty] using hb
 
-theorem ofTori_collar {n : ℕ} (E : BoundaryTori C n)
+theorem ofTori_collar {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) (i : Fin n)
     (p : Torus × EuclideanHalfSpace 1) : (ofTori E hb).tori.collar i p = E.collar i p := rfl
 

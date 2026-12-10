@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSu
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 universe u

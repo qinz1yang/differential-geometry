@@ -19,30 +19,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischarge
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -99,7 +91,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoff_mul_fChart_memLp_two
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
     (hχ_cs : HasCompactSupport χ)
     (hχ_support_in : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -152,11 +144,11 @@ theorem cutoff_mul_fChart_memLp_two
   rw [h_indicator_eq] at h_indicator_lp
   exact h_indicator_lp
 
-end ChartBilinearH1Compl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
 end
 end CutoffSource
 
@@ -167,10 +159,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -309,10 +301,10 @@ theorem exists_eLpNorm_lowerOrder_le_wkpNorm_one
       rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) 0 2 Ω u]
       simp only [p, wkpNorm_zero]
 
-end ChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
 
 end
 end LowerOrderBoundsSource
@@ -323,30 +315,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischarge
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -390,7 +374,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_diffQuot_weakPartial_energy_le
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     (B : SmoothEllipticBilinearForm
       (Module.finrank ℝ E) (Set.univ : Set EuclN))
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
@@ -445,10 +429,10 @@ theorem weighted_diffQuot_weakPartial_energy_le
             ∂(volume : Measure EuclN)| +
         |∫ x in (Set.univ : Set EuclN),
             (densityOnEuclid (I := I) g α x * D.fChart x) *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x| +
         |∫ x in (Set.univ : Set EuclN), B.c x * D.uChart x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
               ∂(volume : Measure EuclN)| := by
   classical
@@ -766,13 +750,13 @@ theorem weighted_diffQuot_weakPartial_energy_le
     linarith only [h_subst]
   have h_test_support_in_cthick_h :
       Function.support
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart) ⊆
       Metric.cthickening |h| (tsupport η) := by
     intro x hx
     rw [Function.mem_support] at hx
     have h_unfold :
-        DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart x =
         DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := Module.finrank ℝ E) k (-h)
@@ -825,13 +809,13 @@ theorem weighted_diffQuot_weakPartial_energy_le
   have h_c_term_eq :
       cTermChartBilinear (I := I) (M := M) D K_0 η k h =
       ∫ x in (Set.univ : Set EuclN), B.c x * D.uChart x *
-        DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart x
         ∂(volume : Measure EuclN) := by
     unfold cTermChartBilinear
     have h_support_in_cthick_h_K_0 :
         Function.support
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart) ⊆
         Metric.cthickening |h| K_0 := by
       rw [hK_0_def]; exact h_test_support_in_cthick_h
@@ -845,11 +829,11 @@ theorem weighted_diffQuot_weakPartial_energy_le
       Metric.isClosed_cthickening.measurableSet
     have h_F_zero_off : ∀ x ∉ Metric.cthickening |h| K_0,
         B.c x * D.uChart x *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x) = 0 := by
       intro x hx
       have h_test_zero :
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x = 0 := by
         by_contra h_ne
         exact hx (h_support_in_cthick_h_K_0 h_ne)
@@ -857,12 +841,12 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_step_a :
         (∫ x in Metric.cthickening |h| K_0,
           densityOnEuclid (I := I) g α x * D.uChart x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
             ∂(volume : Measure EuclN)) =
         (∫ x in Metric.cthickening |h| K_0,
           B.c x * D.uChart x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
           ∂(volume : Measure EuclN)) := by
       refine setIntegral_congr_fun h_cthick_h_K_0_meas ?_
@@ -876,13 +860,13 @@ theorem weighted_diffQuot_weakPartial_energy_le
       fTermChartBilinear (I := I) (M := M) D K_0 η k h =
       ∫ x in (Set.univ : Set EuclN),
         (densityOnEuclid (I := I) g α x * D.fChart x) *
-        DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           (d := Module.finrank ℝ E) k h η D.uChart x
         ∂(volume : Measure EuclN) := by
     unfold fTermChartBilinear
     have h_support_in_cthick_h_K_0 :
         Function.support
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart) ⊆
         Metric.cthickening |h| K_0 := by
       rw [hK_0_def]; exact h_test_support_in_cthick_h
@@ -890,11 +874,11 @@ theorem weighted_diffQuot_weakPartial_energy_le
       Metric.isClosed_cthickening.measurableSet
     have h_F_zero_off : ∀ x ∉ Metric.cthickening |h| K_0,
         (densityOnEuclid (I := I) g α x * D.fChart x) *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x) = 0 := by
       intro x hx
       have h_test_zero :
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x = 0 := by
         by_contra h_ne
         exact hx (h_support_in_cthick_h_K_0 h_ne)
@@ -902,12 +886,12 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_step_a :
         (∫ x in Metric.cthickening |h| K_0,
           densityOnEuclid (I := I) g α x * D.fChart x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
           ∂(volume : Measure EuclN)) =
         (∫ x in Metric.cthickening |h| K_0,
           (densityOnEuclid (I := I) g α x * D.fChart x) *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
           ∂(volume : Measure EuclN)) := by
       rfl
@@ -1061,12 +1045,12 @@ theorem weighted_diffQuot_weakPartial_energy_le
   set A_f : ℝ :=
     ∫ x in (Set.univ : Set EuclN),
       (densityOnEuclid (I := I) g α x * D.fChart x) *
-      DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         (d := Module.finrank ℝ E) k h η D.uChart x
       ∂(volume : Measure EuclN) with hA_f_def
   set A_c : ℝ :=
     ∫ x in (Set.univ : Set EuclN), B.c x * D.uChart x *
-      DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         (d := Module.finrank ℝ E) k h η D.uChart x
       ∂(volume : Measure EuclN) with hA_c_def
   have h_principal_in_A :
@@ -1090,8 +1074,8 @@ theorem weighted_diffQuot_weakPartial_energy_le
     exact energy_error_triangle_le A_1 A_2 A_3 A_f A_c
   exact h_LHS_le_principal_A.trans h_triangle
 
-end ChartBilinearH1Compl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain

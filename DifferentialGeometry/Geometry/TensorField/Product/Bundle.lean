@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.TensorField.Product.Pretrivializatio
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Product
+open DifferentialGeometry.Analysis.TensorProduct
 
 open scoped Topology
 open scoped TensorProduct

@@ -147,12 +147,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 section ModelCoordinates
 
@@ -217,7 +217,7 @@ theorem fibrePullbackProjection_square (x : FibrePullbackTotal F B' b) :
 
 instance fibrePullbackCompact : CompactSpace (FibrePullbackTotal F B' b) := by
   apply isCompact_iff_compactSpace.mp
-  apply DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.isCompact_preimage F
+  apply DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.isCompact_preimage F
   exact (isCompact_range b.continuous).isClosed
 
 def fibrePullbackInclusion : C(FibrePullbackTotal F B' b, C.Carrier) :=
@@ -1467,4 +1467,4 @@ theorem fibreRestrictionRadialCollar_zero (t : Torus) :
 
 end RadialCollar
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration

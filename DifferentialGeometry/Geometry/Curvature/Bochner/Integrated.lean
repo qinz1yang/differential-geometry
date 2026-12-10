@@ -9,15 +9,13 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Geometry.Curvature.Bochner
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -217,7 +215,7 @@ private theorem integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad_of_neZero
             simp only [grad_g_apply]
             exact g.symm x _ _
       _ = -∫ x, Lap x * Lap x ∂μ :=
-        green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
+        Analysis.Integration.DivergenceTheorem.Green.green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
           (I := I) g hΔf hf (HasCompactSupport.of_compactSpace _)
       _ = -∫ x, LapSq x ∂μ := by
         congr 1
@@ -289,6 +287,6 @@ theorem integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad
     exact integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad_of_neZero (I := I) g hf
 
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.Bochner

@@ -13,27 +13,26 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
-variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K)}
+  {R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+variable (S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : Collapse.ClosedStrategyBelow T (Collapse.closedStrategyCompleteC (Collapse.earlyDataShared K)))
+  (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+  (hεr : εr < 1 / 2) (A : Collapse.SmoothStageBases S) (zero : Collapse.ZeroDomainExit S)
 
 end At
 
@@ -43,13 +42,13 @@ theorem register_yields_closed_rows_of_cut_facts_and_junction_rims (K : ℕ) (hK
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2))) :
+    ∃ T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K),
+      ∀ R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
-          ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∀ (Ab : SmoothStageBases S)
-              (zero : ZeroDomainExit S)
+          ∀ x₀ : M.X, ∃ S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ N : Collapse.ClosedRowsNumerics R εr, ∀ (Ab : Collapse.SmoothStageBases S)
+              (zero : Collapse.ZeroDomainExit S)
               (X : SlimExit (S.closedStagesAt N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt N.strategy_below N.eps_lt Ab zero).cut)
               (facts : EdgeCutFacts
@@ -58,7 +57,7 @@ theorem register_yields_closed_rows_of_cut_facts_and_junction_rims (K : ℕ) (hK
               (cf : CircleCutFacts
                 (S.closedStagesAt N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt N.strategy_below N.eps_lt Ab zero).cut)
-              (faces : JunctionFaceExitWithCharts
+              (faces : Collapse.JunctionFaceExitWithCharts
                 (S.closedStagesAt N.strategy_below N.eps_lt Ab zero)
                 (S.slimCutExit N.strategy_below N.eps_lt Ab zero X)
                 (S.edgeExitAt2 N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero facts)
@@ -76,9 +75,9 @@ theorem register_yields_closed_rows_of_cut_facts_and_junction_rims (K : ℕ) (hK
                     cf))),
               (∀ e, CornerDescent faces.facts rims e) →
               (∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) →
-              ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
-                Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
+              ∃ Rw : Rows (Wseq m) (Geometrization.GraphPresentation.BoundaryTori.empty (Wseq m)),
+                Collapse.ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
+                Nonempty (StrongCertificate (Wseq m) (Geometrization.GraphPresentation.BoundaryTori.empty (Wseq m))) := by
   obtain ⟨T, hR⟩ := register_yields_closed_rows_gate K hK A hA Wseq gseq hf hg
   refine ⟨T, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, h0, h14, n, hn⟩ := hR R
@@ -89,4 +88,4 @@ theorem register_yields_closed_rows_of_cut_facts_and_junction_rims (K : ℕ) (hK
   exact ⟨S, hx, N, fun Ab zero =>
     S.closed_rows_of_cut_facts_and_junction_rims N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

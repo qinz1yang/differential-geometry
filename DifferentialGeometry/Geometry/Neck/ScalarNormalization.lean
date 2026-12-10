@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section

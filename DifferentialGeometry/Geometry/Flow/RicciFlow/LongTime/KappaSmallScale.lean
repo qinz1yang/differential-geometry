@@ -10,8 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -20,12 +19,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem volume_ge_small_scale_of_controlled :
-    ∃ c : ℝ, 0 < c ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+    ∃ c : ℝ, 0 < c ∧ ∀ (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       (x : (H.stageAt t).Carrier) {ℓ κ r : ℝ}, 0 ≤ κ →
       H.isParabolicallyRmControlledBall t x ℓ →
-      ENNReal.ofReal (κ * ℓ ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ℓ →
+      ENNReal.ofReal (κ * ℓ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ℓ →
       0 < r → r ≤ ℓ →
-      ENNReal.ofReal (c * κ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x r := by
+      ENNReal.ofReal (c * κ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x r := by
   let c : ℝ := Real.exp (-6) / 8
   have hc : 0 < c := by dsimp [c]; positivity
   refine ⟨c, hc, ?_⟩
@@ -40,7 +39,7 @@ theorem volume_ge_small_scale_of_controlled :
     have h := hB.1 t hat le_rfl
     rw [B.endpoint_eq] at h
     exact h
-  have hcmp := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_ge_of_rm_le
+  have hcmp := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ballVolume_ge_of_rm_le
     (H.stageMetric (H.activeStage t) t) (RiemannianMetricComplete.of_compact _) x
     (r := r) (R := ℓ) hr hrℓ hRm
   have hratio : c * κ * r ^ 3 = c * (r / ℓ) ^ 3 * (κ * ℓ ^ 3) := by
@@ -49,11 +48,11 @@ theorem volume_ge_small_scale_of_controlled :
       = ENNReal.ofReal (c * (r / ℓ) ^ 3) * ENNReal.ofReal (κ * ℓ ^ 3) := by
         rw [hratio, ENNReal.ofReal_mul (by positivity)]
     _ ≤ ENNReal.ofReal (c * (r / ℓ) ^ 3) *
-          ballVolume (H.stageMetric (H.activeStage t) t) x ℓ := by gcongr
-    _ ≤ ballVolume (H.stageMetric (H.activeStage t) t) x r := hcmp
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ℓ := by gcongr
+    _ ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x r := hcmp
 
 theorem localKappaWindow_small_scale :
-    ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+    ∃ c : ℝ, 0 < c ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ}, 0 ≤ κ →
       LocalKappaWindowAt F nr A κ →
       ∃ T : ℝ, 0 < T ∧
@@ -62,7 +61,7 @@ theorem localKappaWindow_small_scale :
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t), (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
           (H.activeStage_mono haT) p,
@@ -75,7 +74,7 @@ theorem localKappaWindow_small_scale :
         H.isParabolicallyRmControlledBall v x (nr v / 100) →
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ nr v / 100 →
           ENNReal.ofReal (c * κ * r'' ^ 3) ≤
-            ballVolume (H.stageMetric (H.activeStage v) v) x r'' := by
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x r'' := by
   obtain ⟨c, hc, hsmall⟩ := volume_ge_small_scale_of_controlled.{u}
   refine ⟨c, hc, ?_⟩
   intro P g F nr A κ hκ hW

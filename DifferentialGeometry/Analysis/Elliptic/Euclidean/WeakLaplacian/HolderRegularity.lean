@@ -188,7 +188,7 @@ noncomputable section
 open Set
 open scoped NNReal ENNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Schauder
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 variable {X V ι : Type*} [PseudoEMetricSpace X] [Fintype ι]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -199,7 +199,7 @@ theorem exists_holderOnWith_piLp_of_components
     (hf : ∀ i, ∃ K : ℝ≥0, HolderOnWith K α (fun x => f x i) s) :
     ∃ K : ℝ≥0, HolderOnWith K α f s := by
   obtain ⟨K, hK⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_holderOnWith_pi_of_components
+    DifferentialGeometry.Analysis.Schauder.Holder.exists_holderOnWith_pi_of_components
       (Y := fun _ : ι => ℝ) (f := fun x i => f x i) hf
   let e := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm
   have hh := e.lipschitzWith.holderWith.comp_holderOnWith hK
@@ -237,7 +237,7 @@ theorem exists_holderOnWith_iteratedFDeriv_of_components
       (ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin n => V) ℝ F (S i))
   choose K hK using hterm
   refine ⟨∑ i, K i, ?_⟩
-  have hh := holderWith_finset_sum Finset.univ (fun i _ => (hK i).holderWith)
+  have hh := Schauder.holderWith_finset_sum Finset.univ (fun i _ => (hK i).holderWith)
   have hh' : HolderOnWith (∑ i, K i) α (fun x => ∑ i, (S i).compContinuousMultilinearMap
       (iteratedFDeriv ℝ n (fun x => f x i) x)) Ω :=
     HolderWith.restrict_iff.mp hh
@@ -269,7 +269,7 @@ theorem exists_holderOnWith_iteratedFDeriv_clm_comp
   rw [he x hx, he y hy]
   exact hC x hx y hy
 
-end DifferentialGeometry.Analysis.Schauder
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end
 
@@ -277,7 +277,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology NNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Schauder
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ProperSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -316,7 +316,7 @@ theorem exists_holderOnWith_iteratedFDeriv_firstJet_comp_on_closedBall
     intro x hx
     dsimp only
     rw [heD x hx]
-  obtain ⟨C, hC⟩ := exists_holderOnWith_iteratedFDerivWithin_firstJet_comp
+  obtain ⟨C, hC⟩ := Schauder.exists_holderOnWith_iteratedFDerivWithin_firstJet_comp
     (isCompact_closedBall c R) (convex_closedBall c R) hs (hu.mono hball) hα hα1 hJ hU
     (fun x hx => by dsimp only; rw [heD x hx]; exact huU hx) hA
   refine ⟨C, ?_⟩
@@ -327,7 +327,7 @@ theorem exists_holderOnWith_iteratedFDeriv_firstJet_comp_on_closedBall
     iteratedFDerivWithin_eq_iteratedFDeriv hs (hf y hy) hy] at ht
   exact ht
 
-end DifferentialGeometry.Analysis.Schauder
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end
 
@@ -339,7 +339,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped ENNReal ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -393,7 +393,7 @@ theorem integral_laplacian_mul_cutoff_eq_of_hasWeakDiv
     hdiv.mul_cutoff_univ (fun j => (hu.weakGrad_component_memLp j).locallyIntegrable (by norm_num))
       (hf.locallyIntegrable (by norm_num)) hη hηc hηs
   have hparts (j : Fin d) : DeGiorgi.HasWeakPartialDeriv j (fun x => H x j) (fun x => Q x j) univ :=
-    hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
+    Sobolev.hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
       (hu.isWeakGrad j) (hD j) (hDc j) (hDs j)
   have hdivQ : DeGiorgi.HasWeakDiv B Q univ :=
     DeGiorgi.hasWeakDiv_of_hasWeakPartialDeriv
@@ -405,16 +405,16 @@ theorem integral_laplacian_mul_cutoff_eq_of_hasWeakDiv
     (hA.locallyIntegrable (by norm_num)) (hB.locallyIntegrable (by norm_num))
   have hgrad : DeGiorgi.HasWeakGrad (P + Q) (fun x => η x * u x) univ := by
     intro j
-    exact hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
+    exact Sobolev.hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
       (hu.isWeakGrad j) hη hηc hηs
-  have hmain := integral_mul_laplacian_eq_of_hasWeakDiv
+  have hmain := Sobolev.Euclidean.integral_mul_laplacian_eq_of_hasWeakDiv
     ((hmul hu.memLp hη.continuous hηc hηs).locallyIntegrable (by norm_num))
     (fun j => ((hP j).add (hQ j)).locallyIntegrable (by norm_num)) hgrad hdivPQ
     (show DeGiorgi.IsSmoothTestOn univ φ from ⟨hφ, hφc, subset_univ _⟩)
   simp only [Measure.restrict_univ] at hmain
   have hrhs (x : E) : (A + B) x = η x * f x + 2 * (∑ j, D j x * hu.weakGrad x j) +
       Laplacian.laplacian η x * u x := by
-    rw [laplacian_eq_sum_euclidean_fderiv (hη.contDiffAt.of_le (by norm_cast)), Finset.sum_mul]
+    rw [Sobolev.Euclidean.laplacian_eq_sum_euclidean_fderiv (hη.contDiffAt.of_le (by norm_cast)), Finset.sum_mul]
     simp only [Pi.add_apply, A, B, Finset.sum_add_distrib, DD, D]
     ring
   calc
@@ -426,7 +426,7 @@ theorem integral_laplacian_mul_cutoff_eq_of_hasWeakDiv
       rw [hrhs x]
       ring)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end
 
@@ -434,7 +434,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -451,14 +451,14 @@ theorem hasWeakDiv_fderiv_single_of_hasWeakDiv
   let G (x : V) : V := WithLp.toLp 2 fun j => fderiv ℝ (D j) x (EuclideanSpace.single l 1)
   have hparts (j : Fin d) : DeGiorgi.HasWeakPartialDeriv l (fun x => G x j)
       (fun x => DeGiorgi.smoothGradField u x j) Ω :=
-    hasWeakPartialDeriv_of_contDiffOn hΩ (hD j) l
+    Sobolev.Euclidean.hasWeakPartialDeriv_of_contDiffOn hΩ (hD j) l
   have hF (j : Fin d) : LocallyIntegrableOn (fun x => DeGiorgi.smoothGradField u x j) Ω volume :=
     (hD j).continuousOn.locallyIntegrableOn hΩ.measurableSet
   have hG (j : Fin d) : LocallyIntegrableOn (fun x => G x j) Ω volume := by
     have hc := ((hD j).continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply
       (continuousOn_const (c := EuclideanSpace.single l 1))
     exact hc.locallyIntegrableOn hΩ.measurableSet
-  have hh := hdiv.comm_of_locallyIntegrableOn (hasWeakPartialDeriv_of_contDiffOn hΩ hf l)
+  have hh := hdiv.comm_of_locallyIntegrableOn (Sobolev.Euclidean.hasWeakPartialDeriv_of_contDiffOn hΩ hf l)
     hparts hF hG
   apply hh.congr_ae EventuallyEq.rfl
   filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
@@ -529,7 +529,7 @@ theorem hasWeakDiv_iteratedFDeriv_apply_of_contDiffOn
         ext j
         exact congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single j 1)) hgerm.fderiv_eq
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end
 
@@ -539,7 +539,7 @@ noncomputable section
 open MeasureTheory Set Filter Metric
 open scoped ENNReal NNReal ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 open DifferentialGeometry.Analysis.Schauder
 
 variable {d : ℕ}
@@ -572,7 +572,7 @@ theorem exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_concentric_
     have heq : Laplacian.laplacian (β : V → ℝ) = fun x => ∑ j : Fin d,
         fderiv ℝ (D j) x (EuclideanSpace.single j 1) := by
       funext x
-      exact laplacian_eq_sum_euclidean_fderiv β.contDiff.contDiffAt
+      exact Sobolev.Euclidean.laplacian_eq_sum_euclidean_fderiv β.contDiff.contDiffAt
     rw [heq]
     exact ContDiff.sum fun j _ => ((hD j).fderiv_right (by simp)).clm_apply contDiff_const
   have hLc : HasCompactSupport (Laplacian.laplacian (β : V → ℝ)) :=
@@ -659,7 +659,7 @@ theorem exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_ball
   exact exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_concentric_balls
       hΩ hu hf hdiv hG (half_pos hR) (half_lt_self hR) hball hα hα1 huH hfH hGH
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end
 
@@ -667,7 +667,7 @@ noncomputable section
 open Set Filter MeasureTheory Metric
 open scoped Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 open DifferentialGeometry.Analysis.Schauder
 
 variable {d : ℕ}
@@ -708,7 +708,7 @@ theorem exists_holder_iteratedFDeriv_add_two_of_weak_laplacian
     have hw1 : ContDiffOn ℝ 1 w Ω := contDiffOn_iteratedFDeriv_apply hΩ hu _
     have hg0 : ContDiffOn ℝ 0 g Ω :=
       contDiffOn_iteratedFDeriv_apply hΩ (by simpa only [Nat.add_zero] using hf) _
-    obtain ⟨hw, hDw⟩ := exists_memW1pWitness_of_contDiffOn_closedBall hΩ hw1 hball 2
+    obtain ⟨hw, hDw⟩ := Sobolev.Euclidean.exists_memW1pWitness_of_contDiffOn_closedBall hΩ hw1 hball 2
     let G := DeGiorgi.smoothGradField w
     have hGeq : G = (hw.weakGrad) := by
       funext x
@@ -767,6 +767,6 @@ theorem exists_holder_iteratedFDeriv_add_two_of_weak_laplacian
       simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] using hKH v)
   exact ⟨C, hu2, hC⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian
 
 end

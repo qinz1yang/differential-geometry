@@ -48,13 +48,13 @@ theorem dist_le_abs_fst_add_abs_snd (a b : WithLp 2 (ℝ × ℝ)) :
 
 theorem dist_toLp_same_snd {W : Type*} [PseudoMetricSpace W] (t t' : ℝ) (w : W) :
     dist (WithLp.toLp 2 (t, w)) (WithLp.toLp 2 (t', w)) = |t - t'| := by
-  rw [Collapse.dist_withLp_two_prod]
+  rw [DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq]
   rw [sq_abs, show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero, Real.sqrt_sq_eq_abs]
 
 theorem dist_toLp_zero_fst {W : Type*} [PseudoMetricSpace W] (w w' : W) :
     dist (WithLp.toLp 2 ((0 : ℝ), w)) (WithLp.toLp 2 ((0 : ℝ), w')) = dist w w' := by
-  rw [Collapse.dist_withLp_two_prod]
+  rw [DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self]
   rw [show (0 : ℝ) ^ 2 = 0 by norm_num, zero_add, Real.sqrt_sq dist_nonneg]
 
@@ -322,7 +322,7 @@ def halfPlaneChart (x : WithLp 2 (ℝ × ℝ≥0)) : WithLp 2 (ℝ × ℝ) :=
 
 theorem dist_halfPlaneChart (x y : WithLp 2 (ℝ × ℝ≥0)) :
     dist (halfPlaneChart x) (halfPlaneChart y) = dist x y := by
-  rw [Collapse.dist_withLp_two_prod, Collapse.dist_withLp_two_prod]
+  rw [DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod, DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod]
   simp only [halfPlaneChart, WithLp.toLp_fst, WithLp.toLp_snd]
   rfl
 
@@ -356,7 +356,7 @@ theorem halfPlane_exists_approximate_isometry {Δ τ : ℝ} (hΔ : 1 ≤ Δ) (h�
         refine ⟨WithLp.toLp 2 (z.fst, ⟨z.snd, hz2.1⟩), ?_, ?_⟩
         · change dist _ q < 200 * Δ
           rw [← dist_halfPlaneChart, hQq,
-            Collapse.dist_withLp_two_prod]
+            DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod]
           simp only [halfPlaneChart, WithLp.toLp_fst, WithLp.toLp_snd]
           change Real.sqrt (dist z.fst (0 : ℝ) ^ 2 + dist z.snd (0 : ℝ) ^ 2) < 200 * Δ
           rw [Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, sq_abs, sq_abs,

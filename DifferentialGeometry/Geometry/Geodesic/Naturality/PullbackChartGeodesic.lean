@@ -11,9 +11,10 @@ noncomputable section
 open Bundle Set Filter Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp raisedKoszulOp_eq koszulVec)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation (raisedKoszulOp_eq koszulVec)
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients pullbackMetricCoefficients_apply)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -26,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem chartChristoffelContraction_eq_koszulVec (g : SmoothRiemannianMetric I M) (α : M)
     (v : E) :
     have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-    chartChristoffelContraction g α v v (extChartAt I α α) =
+    Equation.chartChristoffelContraction g α v v (extChartAt I α α) =
       koszulVec (g.isCoercive_chartInner α (mem_extChartAt_target α))
         (fderiv ℝ (g.chartInner α) (extChartAt I α α)) v v := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -35,7 +36,7 @@ theorem chartChristoffelContraction_eq_koszulVec (g : SmoothRiemannianMetric I M
       (⟨α, v⟩ : TangentBundle I M))
   have h' : -(raisedKoszulOp (g.chartInner α (extChartAt I α α))
       (fderiv ℝ (g.chartInner α) (extChartAt I α α)) v v) =
-      -chartChristoffelContraction g α v v (extChartAt I α α) := h
+      -Equation.chartChristoffelContraction g α v v (extChartAt I α α) := h
   rw [raisedKoszulOp_eq (g.isCoercive_chartInner α (mem_extChartAt_target α))] at h'
   exact (neg_inj.mp h').symm
 
@@ -52,7 +53,7 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
     {γ γ' : ℝ → E} {t : ℝ} (hγt : γ t ∈ U) (hd : ∀ᶠ s in 𝓝 t, HasDerivAt γ (γ' s) s)
     (hd' : HasDerivAt γ' (-(raisedKoszulOp (pullbackMetricCoefficients g F (γ t))
       (fderiv ℝ (pullbackMetricCoefficients g F) (γ t)) (γ' t) (γ' t))) t) :
-    HasGeodesicEquationAt g (fun s => F (γ s)) t := by
+    Equation.HasGeodesicEquationAt g (fun s => F (γ s)) t := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set α : M := F (γ t) with hα
   set e := extChartAt I α with he
@@ -107,7 +108,7 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
       by ext a; rfl⟩
   have hcC1 : ContDiffOn ℝ 1 c e.target :=
     (g.contDiffOn_chartInner (r := ⊤) α).of_le (by exact_mod_cast le_top)
-  have hkey := DifferentialGeometry.Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
+  have hkey := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
     hU'o (isOpen_extChartAt_target α) hcC1 (fun z _ u v => g.chartInner_symm α z u v)
     (fun z hz => g.isCoercive_chartInner α hz) hφ (fun y hy => e.map_source hy.2) hinvφ hpull
     htU' (γ' t) (γ' t)
@@ -140,7 +141,7 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
     change fderiv ℝ (fderiv ℝ φ) (γ t) (γ' t) (γ' t) +
         fderiv ℝ φ (γ t) (-(raisedKoszulOp (pullbackMetricCoefficients g F (γ t))
           (fderiv ℝ (pullbackMetricCoefficients g F) (γ t)) (γ' t) (γ' t))) +
-        chartChristoffelContraction g α (fderiv ℝ φ (γ t) (γ' t)) (fderiv ℝ φ (γ t) (γ' t))
+        Equation.chartChristoffelContraction g α (fderiv ℝ φ (γ t) (γ' t)) (fderiv ℝ φ (γ t) (γ' t))
           (extChartAt I α α) = 0
     rw [hcc, hkey, map_neg, ← raisedKoszulOp_eq (g.isCoercive_chartInner α (mem_extChartAt_target α))]
     change _ - raisedKoszulOp (c (e α)) (fderiv ℝ c (e α)) _ _ + _ +
@@ -173,8 +174,8 @@ theorem mfderiv_comp_curve_apply_one {F : E → M} {U : Set E} (hU : IsOpen U)
 variable [CompleteSpace M]
 
 omit [DifferentialGeometry.ContinuousDualEquiv E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
     g.geodesicFlowDomain = univ := by
@@ -185,12 +186,12 @@ theorem geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g : SmoothRiemannianMet
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
   exact g.geodesicFlowDomain_eq_univ_of_one_le (r := ⊤) le_top
-    (isMetricNorm_of_riemannianBundle g)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g)
 
 variable [T2Space (TangentBundle I M)]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {F : E → M} {U : Set E} (hU : IsOpen U) (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U)
@@ -227,7 +228,7 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
   have hγ₁U : ∀ s ∈ J, γ₁ s ∈ U := fun s hs => (hγ _ (Ioo_subset_Icc_self (hJ s hs))).1
   have hγ₁d : ∀ s ∈ J, HasDerivAt γ₁ (γ₁' s) s := fun s hs =>
     (hint _ (hJ s hs)).1.comp_add_const s (1 / 2)
-  have hgeo : IsGeodesicOn g (fun s => F (γ₁ s)) J := by
+  have hgeo : Equation.IsGeodesicOn g (fun s => F (γ₁ s)) J := by
     intro s hs
     refine hasGeodesicEquationAt_comp_of_pullback g hU hF hinj (γ' := γ₁') (hγ₁U s hs) ?_ ?_
     · filter_upwards [isOpen_Ioo.mem_nhds hs] with r hr
@@ -238,7 +239,7 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
       (hγ₁d s hs).continuousAt).continuousWithinAt
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hγc : ContinuousOn γ (Icc 0 1) := fun t ht => (hγ t ht).2.1.continuousWithinAt
-  have hgeo0 : IsGeodesicOn g (fun t => F (γ t)) (Ioo (0 : ℝ) 1) := by
+  have hgeo0 : Equation.IsGeodesicOn g (fun t => F (γ t)) (Ioo (0 : ℝ) 1) := by
     intro t ht
     refine hasGeodesicEquationAt_comp_of_pullback g hU hF hinj (γ' := γ')
       (hγ t (Ioo_subset_Icc_self ht)).1 ?_ ?_
@@ -259,10 +260,10 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     rw [hsnd0]
     change pullbackMetricCoefficients g F (γ (1 / 2)) (γ' (1 / 2)) (γ' (1 / 2)) < _
     exact hspeed
-  have hnorm0 : IsMetricNorm (I := I) (M := M) g :=
-    isMetricNorm_of_riemannianBundle (I := I) (M := M) g
+  have hnorm0 : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := I) (M := M) g
   have hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun t => F (γ t)) (Ioo (0 : ℝ) 1) :=
-    HopfRinow.isGeodesicOn_contMDiffOn_one g isOpen_Ioo hgeo0
+    Comparison.HopfRinow.isGeodesicOn_contMDiffOn_one g isOpen_Ioo hgeo0
       (hcont0.mono Ioo_subset_Icc_self)
   have hspeedSq : ∀ t ∈ Ioo (0 : ℝ) 1,
       g.inner (F (γ t)) (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ))
@@ -271,7 +272,7 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
         (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ)) := by
     intro t ht
-    exact (HopfRinow.isGeodesicOn_speedSq_const g (t₀ := 1 / 2) (t₁ := t)
+    exact (Comparison.HopfRinow.isGeodesicOn_speedSq_const g (t₀ := 1 / 2) (t₁ := t)
       isOpen_Ioo hgeo0 hC1 (fun r hr =>
         ⟨(lt_min (by norm_num) ht.1).trans_le hr.1,
           hr.2.trans_lt (max_lt (by norm_num) ht.2)⟩)).symm
@@ -334,4 +335,4 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
 
 end Loop
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Naturality

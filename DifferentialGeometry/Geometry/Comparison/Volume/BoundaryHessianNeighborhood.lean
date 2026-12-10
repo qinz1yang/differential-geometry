@@ -25,7 +25,7 @@ noncomputable section
 open Set Metric NormedSpace
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -80,7 +80,7 @@ theorem exists_boundary_hessian_correction (B : E →L[ℝ] E →L[ℝ] ℝ) (l 
       exact hne ⟨v, mem_sphere_zero_iff_norm.mpr hv, le_of_not_gt hn⟩
     nlinarith [sq_nonneg (l v)]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end BoundaryHessianCorrection
@@ -95,7 +95,7 @@ open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -168,7 +168,7 @@ theorem exists_boundary_defining_hessian_correction (g : SmoothRiemannianMetric 
     have hfactor : u y - C * (u y) ^ 2 = u y * (1 - C * u y) := by ring
     rw [hfactor, mul_nonneg_iff_of_pos_right (by linarith : 0 < 1 - C * u y)]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end BoundaryDefiningHessian
@@ -181,7 +181,7 @@ open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -272,4 +272,4 @@ theorem exists_boundary_defining_hessian_neighborhood
   · intro y hy
     exact hδsign ((Metric.mem_ball.mp hy).trans_le (min_le_right r δ))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

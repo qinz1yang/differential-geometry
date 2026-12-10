@@ -24,9 +24,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open scoped EuclideanSpace
 
@@ -59,7 +59,7 @@ theorem exists_standard_comparison_of_cap_window_trace_late
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -73,34 +73,34 @@ theorem exists_standard_comparison_of_cap_window_trace_late
       (d : normalizedDatum (H.toHistory.event j).terminal.metric x₀ δ kd)
       (w : StandardCap.CanonicalStaticInsertionWitness d p.fixed.collarLength p.fixed.collar_pos
         p.modelRadius p.modelOrder p.modelAccuracy),
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
         ((records j hj).static b).neck.scale * (H.initialMetric j.succ).inner
           (((records j hj).static b).window x)
-          (mfderiv ThreeModel ThreeModel ((records j hj).static b).window x v)
-          (mfderiv ThreeModel ThreeModel ((records j hj).static b).window x z)) ∧
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((records j hj).static b).window x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((records j hj).static b).window x z)) ∧
     ∃ hDD : D ≤ p.modelRadius,
-    ∃ z : standardCapWindow D, z.val = x.val ∧
+    ∃ z : StaticCap.standardCapWindow D, z.val = x.val ∧
     ∃ hy : y ∈ G.terminalRegularRegion,
-    ∃ Ξ : standardCapWindow D →
+    ∃ Ξ : StaticCap.standardCapWindow D →
         H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G,
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Ξ ∧
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
       (∀ v, H.toHistory.backwardSurvivorMap j.succ k hl j.succ le_rfl hl (Ξ v).val =
         ((records j hj).static b).window
           (TopologicalSpace.Opens.inclusion
-            (show standardCapWindow D ≤ standardCapWindow p.modelRadius from fun w hv =>
+            (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow p.modelRadius from fun w hv =>
               (show ‖w‖ < D + 1 from hv).trans_le (add_le_add hDD (le_refl 1))) v)) ∧
       H.toHistory.backwardSurvivorIncomingMap j.succ k hl G (Ξ z) = ⟨y, hy⟩ ∧
-      ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-        (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+        (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G))
-        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D)),
         (∀ (i : Fin H.eventCount) (hf : j.succ ≤ i.castSucc) (hi : i.succ ≤ k),
           ∀ τ ∈ Icc (H.time i.castSucc) (H.time i.succ),
             gflow τ = (H.toHistory.backwardSurvivorSlabMetric j.succ k hl i hf hi τ).restrictOpen
               (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G)) ∧
         (∀ τ ∈ Icc (H.time k) t,
           gflow τ = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L τ) ∧
-        IsSolutionOn S (RealTimeInterval.closed 0
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0
             (((records j hj).static b).neck.scale * (t - H.time j.succ))
             (mul_nonneg ((records j hj).static b).neck.scale_pos.le
               (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans hkt.le)))) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
@@ -108,34 +108,34 @@ theorem exists_standard_comparison_of_cap_window_trace_late
           localPullMetric (scaleMetric ((records j hj).static b).neck.scale
             ((records j hj).static b).neck.scale_pos
             (gflow (H.time j.succ + τ / ((records j hj).static b).neck.scale))) Ξ hΞ) ∧
-        (∀ (v : standardCapWindow D) (i l : Fin (Module.finrank ℝ ThreeSpace)),
-          ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
+        (∀ (v : StaticCap.standardCapWindow D) (i l : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+          ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
+            (fun z : ℝ × StaticCap.standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
             (Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)) ×ˢ
-              (trivializationAt ThreeSpace (TangentSpace ThreeModel) v).baseSet)) ∧
+              (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) v).baseSet)) ∧
         (∀ τ ∈ Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)),
-          ∀ v : standardCapWindow D,
+          ∀ v : StaticCap.standardCapWindow D,
             normSq0S (S.metric τ) v 4 (S.rm04 τ v) ≤ P ^ 2 ∧
               |S.scalar τ v| ≤ Creset) ∧
         ∃ Q : StandardSolution,
           ENNReal.ofReal (((records j hj).static b).neck.scale * (t - H.time j.succ)) <
             Q.val.lifetime ∧
           ∀ τ ∈ Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)),
-            (∀ i ≤ N, ∀ v : standardCapWindow D,
+            (∀ i ≤ N, ∀ v : StaticCap.standardCapWindow D,
               metricDerivNorm i (S.metric τ)
-                ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-                (StandardCap.metric.restrictOpen (standardCapWindow D)) v < ε) ∧
-            ∀ i ≤ 2, ∀ v : standardCapWindow D,
+                ((Q.val.metric τ).restrictOpen (StaticCap.standardCapWindow D))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) v < ε) ∧
+            ∀ i ≤ 2, ∀ v : StaticCap.standardCapWindow D,
               metricDerivNorm i (S.metric τ)
-                ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-                (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
+                ((Q.val.metric τ).restrictOpen (StaticCap.standardCapWindow D))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
-    ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace.{u, 0, 0, u}
+    EventData.ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace.{u, 0, 0, u}
       Θ C hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hwindow⟩ :=
-    hwindow (I := ThreeModel) D ε η hD hε hη N
+    hwindow (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) D ε η hD hε hη N
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p T₀ records hcanonical hRp hmp hζp pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ
     hHI hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
@@ -151,10 +151,10 @@ theorem exists_standard_comparison_of_cap_window_trace_late
   let G := F.restrictIncoming le_rfl F.lt le_rfl
   let L := F.endpointTerminalLimitMetric (H.stage k)
   have hreg : G.terminalRegularRegion = univ := F.terminalRegularRegion_eq_univ (H.stage k)
-  have hmetric : ∀ x' (v z : TangentSpace ThreeModel x'), w.windowMetric.inner x' v z =
+  have hmetric : ∀ x' (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x'), w.windowMetric.inner x' v z =
       q * (H.initialMetric j.succ).inner (Sc.window x')
-        (mfderiv ThreeModel ThreeModel Sc.window x' v)
-        (mfderiv ThreeModel ThreeModel Sc.window x' z) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Sc.window x' v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Sc.window x' z) := by
     intro x' v z
     have ho : (H.toHistory.event j).outputMetric = H.initialMetric j.succ := H.event_output j
     rw [hwmetric x' v z, ho]
@@ -177,10 +177,10 @@ theorem exists_standard_comparison_of_cap_window_trace_late
       mul_le_mul_of_nonneg_left hage hq.le
     rw [mul_comm θcap, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
     exact h1.trans hθ
-  have hxz : (⟨x.val, hxD⟩ : standardCapWindow D).val = x.val := rfl
+  have hxz : (⟨x.val, hxD⟩ : StaticCap.standardCapWindow D).val = x.val := rfl
   have hanchor' : A.point j.succ le_rfl hl =
       Sc.window (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow p.modelRadius from fun w hv =>
+        (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow p.modelRadius from fun w hv =>
           (show ‖w‖ < D + 1 from hv).trans_le (add_le_add hDD (le_refl 1)))
         ⟨x.val, hxD⟩) := hanchor
   refine ⟨G, L, fun _ => rfl, hreg, rfl, x₀, δ, kd, d, w, hmetric, hDD, ⟨x.val, hxD⟩, hxz, ?_⟩
@@ -213,21 +213,21 @@ theorem exists_capWindow_embedding_standard_close_late (C : ℝ≥0) :
     ∀ w : (H.stage k).Carrier,
       (∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
         (A : BackwardPointTrace H.toHistory j.succ k hl w)
-        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : StaticCap.standardCapWindow p.modelRadius),
         A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dw + 1 ∧
           t - H.time j.succ ≤ 1 / 2 * (((records j hj).static b).neck.scale)⁻¹) →
-    ∃ (Ξ : standardCapWindow D₂ → (H.stage k).Carrier)
-      (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+    ∃ (Ξ : StaticCap.standardCapWindow D₂ → (H.stage k).Carrier)
+      (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : StaticCap.standardCapWindow D₂),
       Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dw + 1 ∧
       ∃ (i : Fin H.eventCount) (hi : T₀ ≤ H.time i.succ)
         (b : (H.toHistory.event i).RetainedBoundaryIndex)
         (Q : StandardSolution) (τw : ℝ), τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-        ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+        ∀ (u : StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
           metricDerivNorm m
             (localPullMetric (scaleMetric ((records i hi).static b).neck.scale
               ((records i hi).static b).neck.scale_pos (Gk.flow.metric t)) Ξ hΞ)
-            ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
+            ((Q.val.metric τw).restrictOpen (StaticCap.standardCapWindow D₂))
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D₂)) u < ε := by
   obtain ⟨Pb, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace_late.{u} (1 / 2) C (by norm_num)
       (by norm_num)

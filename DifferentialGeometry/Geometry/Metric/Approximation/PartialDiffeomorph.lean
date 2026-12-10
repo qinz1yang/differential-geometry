@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u uE uH
 
@@ -32,20 +32,20 @@ theorem exists_partial_diffeomorph_metric_approximation_of_subset
     (hloc : IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F U)
     (hinj : Set.InjOn F U)
     (eps : ℝ) (p : ℕ)
-    (hfwd : MapMetricApproximationOn (I := I) K eps p F g h)
-    (hrev : MapMetricApproximationOn (I := I) (F '' K) eps p
+    (hfwd : Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I) K eps p F g h)
+    (hrev : Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I) (F '' K) eps p
       (Function.invFunOn F U) h g) :
     ∃ Phi : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞),
       K ⊆ Phi.source ∧
       Set.EqOn (Phi : M → N) F U ∧
-      Nonempty (PartialDiffeomorphMetricApproximation (I := I) K eps p Phi g h) := by
+      Nonempty (Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I) K eps p Phi g h) := by
   obtain ⟨Φ, hsrc, htgt, hEq⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
+    DifferentialGeometry.Geometry.Comparison.NormalCoordinates.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
       hloc hU hinj
   have hKsub : K ⊆ Φ.source := by rw [hsrc]; exact hKU
   have hev_fwd : ∀ x ∈ K, (Φ : M → N) =ᶠ[nhds x] F := fun x hx =>
     Filter.eventuallyEq_of_mem (hU.mem_nhds (hKU hx)) hEq
-  have fwdΦ : MapMetricApproximationOn (I := I) K eps p (Φ : M → N) g h :=
+  have fwdΦ : Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I) K eps p (Φ : M → N) g h :=
     hfwd.congr hev_fwd
   have hsymmEq : Set.EqOn (Φ.symm : N → M) (Function.invFunOn F U) Φ.target := by
     intro z hz
@@ -58,7 +58,7 @@ theorem exists_partial_diffeomorph_metric_approximation_of_subset
     rw [h1, h2]
   have hsetEq : (Φ : M → N) '' K = F '' K :=
     Set.EqOn.image_eq (fun x hx => hEq (hKU hx))
-  have revΦ : MapMetricApproximationOn (I := I) ((Φ : M → N) '' K) eps p
+  have revΦ : Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I) ((Φ : M → N) '' K) eps p
       (Φ.symm : N → M) h g := by
     rw [hsetEq]
     refine hrev.congr (fun y hy => ?_)
@@ -67,4 +67,4 @@ theorem exists_partial_diffeomorph_metric_approximation_of_subset
   exact ⟨Φ, hKsub, hEq,
     ⟨{ source_sub := hKsub, forward := fwdΦ, reverse := revΦ }⟩⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Approximation

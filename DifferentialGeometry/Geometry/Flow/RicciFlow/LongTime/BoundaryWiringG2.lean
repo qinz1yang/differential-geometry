@@ -22,8 +22,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Set
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -110,8 +110,8 @@ theorem not_sectionalBoundedBelowAt_collar {W : CompactCarrier.{u}}
         g.inner (e.toFun z) a b' ^ 2) := hcurv
   nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_add_S16 {W : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (γ : ℝ → W.Carrier) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
@@ -128,7 +128,7 @@ theorem exists_point_dist_one {W : CompactCarrier.{u}}
       riemannianEDistOf g p q + ENNReal.ofReal 1 < ENNReal.ofReal r := by
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := exists_lt_of_edistOf_lt g hr
   have hc : Continuous fun q : W.Carrier => riemannianEDistOf g b q :=
-    continuous_riemannianEDist g b
+    Distance.continuous_riemannianEDist g b
   have hcont : ContinuousOn (fun t => riemannianEDistOf g b (γ t)) (Icc (0 : ℝ) 1) :=
     hc.comp_continuousOn hγ.continuousOn
   have hmem : ENNReal.ofReal 1 ∈

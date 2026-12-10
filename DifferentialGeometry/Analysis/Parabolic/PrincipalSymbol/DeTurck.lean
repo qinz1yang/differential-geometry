@@ -7,19 +7,16 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.Princ
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace RicciLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,9 +31,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
 lemma centeredChartTangentBasis_repr_add (x : M)
     (v₁ v₂ : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₁ i +
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₂ i := by
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₁ i +
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₂ i := by
   rw [← Module.Basis.coord_apply, ← Module.Basis.coord_apply, ← Module.Basis.coord_apply,
     map_add]
 
@@ -45,8 +42,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
 lemma centeredChartTangentBasis_repr_smul (x : M) (a : ℝ)
     (v : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (a • v) i =
-      a * (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i := by
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (a • v) i =
+      a * (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v i := by
   rw [← Module.Basis.coord_apply, ← Module.Basis.coord_apply, map_smul, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -58,9 +55,9 @@ def ricciSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (fun v w : TangentSpace I x =>
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-            ricciSymbolComp (I := I) g x ξ t i k)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v i *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w k *
+            RicciLinearization.Symbol.ricciSymbolComp (I := I) g x ξ t i k)
     (fun v₁ v₂ w => by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -98,9 +95,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     ricciSymbolOutput (I := I) g x ξ t v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-            ricciSymbolComp (I := I) g x ξ t i k := rfl
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v i *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w k *
+            RicciLinearization.Symbol.ricciSymbolComp (I := I) g x ξ t i k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma ricciSymbolOutput_add (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -113,7 +110,7 @@ lemma ricciSymbolOutput_add (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [ricciSymbolComp_add]
+  rw [RicciLinearization.Symbol.ricciSymbolComp_add]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -127,7 +124,7 @@ lemma ricciSymbolOutput_smul (g : SmoothRiemannianMetric I M) (x : M) (ξ : E) (
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [ricciSymbolComp_smul]
+  rw [RicciLinearization.Symbol.ricciSymbolComp_smul]
   ring
 
 end Output
@@ -153,13 +150,13 @@ theorem ricciSymbol_apply_apply (g : SmoothRiemannianMetric I M) (x : M) (ξ : E
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i k : Fin (Module.finrank ℝ E)) :
     (ricciSymbol (I := I) g x ξ t)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
-      ricciSymbolComp (I := I) g x ξ t i k := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
+      RicciLinearization.Symbol.ricciSymbolComp (I := I) g x ξ t i k := by
   classical
   rw [ricciSymbol_apply, ricciSymbolOutput_apply_apply]
-  rw [(DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr_self,
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr_self]
+  rw [(DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr_self,
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr_self]
   rw [Finset.sum_eq_single i]
   · rw [Finset.sum_eq_single k]
     · rw [Finsupp.single_eq_same, Finsupp.single_eq_same]
@@ -180,17 +177,17 @@ theorem ricciSymbol_apply_eq_closedForm (g : SmoothRiemannianMetric I M) (x : M)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i k : Fin (Module.finrank ℝ E)) :
     (ricciSymbol (I := I) g x ξ t)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
-      (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-          raisedFormContraction (I := I) g x ξ t k) +
-        (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k *
-          raisedFormContractionSnd (I := I) g x ξ t i) -
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
+      (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
+          RicciLinearization.Symbol.raisedFormContraction (I := I) g x ξ t k) +
+        (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k *
+          RicciLinearization.Symbol.raisedFormContractionSnd (I := I) g x ξ t i) -
         (1 / 2 : ℝ) * (metricCovectorNormSq (I := I) g x ξ *
-          formComp (I := I) x t i k) -
-        (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * formMetricTrace (I := I) g x t) := by
-  rw [ricciSymbol_apply_apply, ricciSymbolComp_eq_closedForm]
+          RicciLinearization.Symbol.formComp (I := I) x t i k) -
+        (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * RicciLinearization.Symbol.formMetricTrace (I := I) g x t) := by
+  rw [ricciSymbol_apply_apply, RicciLinearization.Symbol.ricciSymbolComp_eq_closedForm]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem ricciSymbol_apply_symm (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -201,33 +198,30 @@ theorem ricciSymbol_apply_symm (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     ricciSymbolOutput_apply_apply, Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [ricciSymbolComp_symm (I := I) g x ξ t ht k i]
+  rw [RicciLinearization.Symbol.ricciSymbolComp_symm (I := I) g x ξ t ht k i]
   ring
 
 end Bundle
 
-end RicciLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol
 
 end
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace DeTurckLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -247,9 +241,9 @@ def deTurckCorrectionSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ :
     (fun v w : TangentSpace I x =>
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-            deTurckCorrectionSymbolComp (I := I) g x ξ t i j)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v i *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w j *
+            DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp (I := I) g x ξ t i j)
     (fun v₁ v₂ w => by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -287,9 +281,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     deTurckCorrectionSymbolOutput (I := I) g x ξ t v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-            deTurckCorrectionSymbolComp (I := I) g x ξ t i j := rfl
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v i *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w j *
+            DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp (I := I) g x ξ t i j := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma deTurckCorrectionSymbolOutput_add (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -304,7 +298,7 @@ lemma deTurckCorrectionSymbolOutput_add (g : SmoothRiemannianMetric I M) (x : M)
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [deTurckCorrectionSymbolComp_add]
+  rw [DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp_add]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -319,7 +313,7 @@ lemma deTurckCorrectionSymbolOutput_smul (g : SmoothRiemannianMetric I M) (x : M
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [deTurckCorrectionSymbolComp_smul]
+  rw [DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp_smul]
   ring
 
 end Output
@@ -347,13 +341,13 @@ theorem deTurckCorrectionSymbol_apply_apply (g : SmoothRiemannianMetric I M) (x 
     (ξ : E) (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i j : Fin (Module.finrank ℝ E)) :
     (deTurckCorrectionSymbol (I := I) g x ξ t)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
-      deTurckCorrectionSymbolComp (I := I) g x ξ t i j := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
+      DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp (I := I) g x ξ t i j := by
   classical
   rw [deTurckCorrectionSymbol_apply, deTurckCorrectionSymbolOutput_apply_apply]
-  rw [(DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr_self,
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr_self]
+  rw [(DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr_self,
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr_self]
   rw [Finset.sum_eq_single i]
   · rw [Finset.sum_eq_single j]
     · rw [Finsupp.single_eq_same, Finsupp.single_eq_same]
@@ -374,15 +368,15 @@ theorem deTurckCorrectionSymbol_apply_eq_closedForm (g : SmoothRiemannianMetric 
     (x : M) (ξ : E) (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i j : Fin (Module.finrank ℝ E)) :
     (deTurckCorrectionSymbol (I := I) g x ξ t)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
           raisedFormContractionSnd (I := I) g x ξ t j +
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j *
           raisedFormContractionSnd (I := I) g x ξ t i -
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j *
           formMetricTrace (I := I) g x t := by
-  rw [deTurckCorrectionSymbol_apply_apply, deTurckCorrectionSymbolComp_eq_closedForm]
+  rw [deTurckCorrectionSymbol_apply_apply, DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp_eq_closedForm]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem deTurckCorrectionSymbol_apply_symm (g : SmoothRiemannianMetric I M) (x : M)
@@ -394,14 +388,14 @@ theorem deTurckCorrectionSymbol_apply_symm (g : SmoothRiemannianMetric I M) (x :
     deTurckCorrectionSymbolOutput_apply_apply, Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [deTurckCorrectionSymbolComp_symm (I := I) g x ξ t j i]
+  rw [DeTurckLinearization.PrincipalSymbol.deTurckCorrectionSymbolComp_symm (I := I) g x ξ t j i]
   ring
 
 end Bundle
 
-end DeTurckLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol
 
 end
 
@@ -410,13 +404,10 @@ noncomputable section
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -465,8 +456,8 @@ theorem deTurckSymbol_apply_apply_eq_isotropic_of_symm (g : SmoothRiemannianMetr
     (x : M) (ξ : E) (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) (i k : Fin (Module.finrank ℝ E)) :
     (deTurckSymbol (I := I) g x ξ t)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) =
       metricCovectorNormSq (I := I) g x ξ * formComp (I := I) x t i k := by
   rw [deTurckSymbol_apply_apply]
   rw [ricciSymbol_apply_eq_closedForm (I := I) g x ξ t i k,
@@ -480,16 +471,16 @@ theorem deTurckSymbol_apply_eq_smul_of_symm (g : SmoothRiemannianMetric I M)
     (ht : ∀ v w, t v w = t w v) :
     deTurckSymbol (I := I) g x ξ t =
       metricCovectorNormSq (I := I) g x ξ • t := by
-  refine LinearMap.ext_basis (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) (fun i k => ?_)
+  refine LinearMap.ext_basis (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) (fun i k => ?_)
   calc (deTurckSymbol (I := I) g x ξ t)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
       = metricCovectorNormSq (I := I) g x ξ * formComp (I := I) x t i k :=
         deTurckSymbol_apply_apply_eq_isotropic_of_symm (I := I) g x ξ t ht i k
     _ = (metricCovectorNormSq (I := I) g x ξ • t)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) := by
         rw [LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul, formComp_def]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -512,5 +503,5 @@ theorem deTurckSymbol_eq_neg_laplacianSymbolCoeff_smul_of_symm
   rw [deTurckSymbol_apply_eq_smul_of_symm (I := I) g x ξ t ht, deTurckSymbolCoeff_apply,
     neg_neg]
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol

@@ -12,7 +12,6 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open _root_.Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.VectorField
 
 section Connection
 

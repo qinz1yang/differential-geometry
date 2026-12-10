@@ -145,7 +145,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev PlaneLift : Type u := ULift.{u} ℂ
 
@@ -515,7 +515,7 @@ theorem planarSet_eq_preimage {k : ℕ} (hk : k = 2 ∨ k = 3) :
   ext w
   exact mem_planarSet_iff hk w
 
-def planarSurface (k : ℕ) (hk : k = 2 ∨ k = 3) : CompactSurface.{u} where
+def planarSurface (k : ℕ) (hk : k = 2 ∨ k = 3) : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .withBoundary
   Carrier := planarSet.{u} k
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) (planarSet.{u} k))
@@ -874,11 +874,11 @@ def planarBase (k : ℕ) (hk : k = 2 ∨ k = 3) : PlanarBase.{u} k where
       exact ⟨⟨ULift.up z, (mem_planarSet_iff.{u} hk (ULift.up z)).mpr hz⟩, rfl⟩
   embedding_collar j t := planarCollar_zero_val.{u} hk j t
 
-def annulusSurface : CompactSurface.{u} := planarSurface 2 (Or.inl rfl)
+def annulusSurface : Geometrization.GraphPresentation.CompactSurface.{u} := planarSurface 2 (Or.inl rfl)
 
 def annulusPlanarBase : PlanarBase.{u} 2 := planarBase 2 (Or.inl rfl)
 
-def pantsSurface : CompactSurface.{u} := planarSurface 3 (Or.inr rfl)
+def pantsSurface : Geometrization.GraphPresentation.CompactSurface.{u} := planarSurface 3 (Or.inr rfl)
 
 def pantsPlanarBase : PlanarBase.{u} 3 := planarBase 3 (Or.inr rfl)
 
@@ -1037,7 +1037,7 @@ theorem productCollar_apply (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k)
   rfl
 
 def productBoundaryTori (k : ℕ) (hk : k = 2 ∨ k = 3) :
-    BoundaryTori (productCarrier.{u} k hk) k where
+    Geometrization.GraphPresentation.BoundaryTori (productCarrier.{u} k hk) k where
   collar := productCollar k hk
   source_eq _ := rfl
   boundary_zero j t := by
@@ -1197,4 +1197,4 @@ instance productSetTwoSigmaCompact : SigmaCompactSpace (productSet.{u} 2) :=
 instance annulusCircleCarrierConnected : ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

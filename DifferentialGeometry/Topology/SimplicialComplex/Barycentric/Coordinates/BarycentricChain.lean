@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
 
 
 open Set
@@ -119,4 +119,4 @@ theorem isFaceChain.affineIndependent_centroids {v : ι → E} (hv : AffineIndep
       subst C
       exact affineIndependent_of_subsingleton ℝ _
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

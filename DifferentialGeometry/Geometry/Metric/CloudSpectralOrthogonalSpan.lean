@@ -13,7 +13,7 @@ noncomputable section
 open Set Metric Module
 open scoped BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Analysis
 
@@ -144,4 +144,4 @@ theorem span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
     (fun _ => ⊥) one_pos z (mem_ball.mpr
       (lt_trans (mem_ball.mp hz) (by norm_num : (1 : ℝ) / 100 < 1 * 1)))).1 y hy
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

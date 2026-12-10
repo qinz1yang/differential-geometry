@@ -48,17 +48,17 @@ theorem ballCutoff_comp_linear_derivative_bounds (L : E →L[ℝ] ℝ)
 theorem ballCutoff_comp_linear_half_radius_derivative_bounds (L : E →L[ℝ] ℝ)
     (hL : ‖L‖ ≤ 1) (center d : ℝ) (hd : 0 < d) (x : E) :
     ‖fderiv ℝ (fun y => ballCutoff center (d / 2) d (L y)) x‖ ≤
-        4 * CutoffProfile.derivBound / d ∧
+        4 * Calculus.Cutoff.Profile.derivBound / d ∧
       ‖fderiv ℝ (fderiv ℝ (fun y => ballCutoff center (d / 2) d (L y))) x‖ ≤
-        16 * CutoffProfile.derivBound / d ^ 2 := by
+        16 * Calculus.Cutoff.Profile.derivBound / d ^ 2 := by
   have hr : 0 ≤ d / 2 := by positivity
   have hrR : d / 2 < d := by linarith
   have h := ballCutoff_comp_linear_derivative_bounds L center (d / 2) d hr hrR x
-  have he₁ : ballCutoffFDerivBound (d / 2) d = (8 / 3 : ℝ) * CutoffProfile.derivBound / d := by
+  have he₁ : ballCutoffFDerivBound (d / 2) d = (8 / 3 : ℝ) * Calculus.Cutoff.Profile.derivBound / d := by
     dsimp only [ballCutoffFDerivBound]
     field_simp
     ring
-  have he₂ : ballCutoffFDeriv2Bound (d / 2) d = (88 / 9 : ℝ) * CutoffProfile.derivBound / d ^ 2 := by
+  have he₂ : ballCutoffFDeriv2Bound (d / 2) d = (88 / 9 : ℝ) * Calculus.Cutoff.Profile.derivBound / d ^ 2 := by
     dsimp only [ballCutoffFDeriv2Bound]
     field_simp
     ring
@@ -70,8 +70,8 @@ theorem ballCutoff_comp_linear_half_radius_derivative_bounds (L : E →L[ℝ] �
   rw [he₁, he₂] at h
   constructor
   · refine (h.1.trans hb₁).trans ?_
-    exact div_le_div_of_nonneg_right (by nlinarith [CutoffProfile.derivBound_nonneg]) hd.le
+    exact div_le_div_of_nonneg_right (by nlinarith [Calculus.Cutoff.Profile.derivBound_nonneg]) hd.le
   · refine (h.2.trans hb₂).trans ?_
-    exact div_le_div_of_nonneg_right (by nlinarith [CutoffProfile.derivBound_nonneg]) (sq_nonneg d)
+    exact div_le_div_of_nonneg_right (by nlinarith [Calculus.Cutoff.Profile.derivBound_nonneg]) (sq_nonneg d)
 
 end DifferentialGeometry.Analysis

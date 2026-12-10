@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -92,6 +92,6 @@ lemma inner_metricSharp_right (g : SmoothRiemannianMetric I M) (x : M)
   rw [g.symm x w (metricSharp (I := I) g x α)]
   exact inner_metricSharp (I := I) g x α w
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric
 
 end

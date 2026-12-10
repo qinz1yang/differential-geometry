@@ -8,19 +8,18 @@ public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
+section
 
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -33,8 +32,8 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I
     [SigmaCompactSpace M] in
 theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SSpace 2 I x) :
-    cometricDoubleTraceFib (I := I) h 0 x D =
-      cometricDoubleTraceFib (I := I) q 0 x
+    CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x D =
+      CometricDoubleTrace.cometricDoubleTraceFib (I := I) q 0 x
         (slotExtendPointwise (I := I) (M := M) 1 1 x
           ((g0FlatCLM (I := I) q x).comp (inverseMetricSharpFib (I := I) h x)) D) := by
   classical
@@ -43,12 +42,12 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
   intro mm
   beta_reduce
   rw [cometricDoubleTraceFib_toModel (I := I) h 0 x D]
-  rw [modelDoubleTrace_apply (E := E) 0 (cometricLmodel (I := I) h x)]
+  rw [modelDoubleTrace_apply (E := E) 0 (CometricDoubleTrace.cometricLmodel (I := I) h x)]
   rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) h x
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (Tensor0SSpace.toModel D) mm]
   rw [cometricDoubleTraceFib_toModel (I := I) q 0 x]
-  rw [modelDoubleTrace_apply (E := E) 0 (cometricLmodel (I := I) q x)]
+  rw [modelDoubleTrace_apply (E := E) 0 (CometricDoubleTrace.cometricLmodel (I := I) q x)]
   rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) q x
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (Tensor0SSpace.toModel
@@ -69,7 +68,7 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
               (inverseMetricSharpFib (I := I) h x
                 (g0FlatCLM (I := I) q x (smoothOrthoFrame (I := I) q x a x)))) mm)) := by
     intro a
-    rw [slotExtendFib_apply_eval]
+    rw [OperatorField.Basic.Spectral.slotExtendFib_apply_eval]
     rw [ContinuousLinearMap.comp_apply, g0FlatCLM_apply]
     change q.inner x
         (inverseMetricSharpFib (I := I) h x
@@ -79,17 +78,17 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
     rw [q.symm x]
     rw [← cotangentToDual_g0FlatCLM (I := I) q x
       (smoothOrthoFrame (I := I) q x a x)]
-    rw [← cotangentToDualLinear_apply]
+    rw [← TensorInner.Cotangent.cotangentToDualLinear_apply]
     rw [← inverseMetricSharpFib_inner (I := I) h x
       (g0FlatCLM (I := I) q x (smoothOrthoFrame (I := I) q x a x))]
     rw [h.symm x]
-    rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_apply]
+    rw [inverseMetricSharpFib_inner, TensorInner.Cotangent.cotangentToDualLinear_apply, TensorInner.Cotangent.cotangentToDual_apply]
     change Tensor0SSpace.eval
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D
           (smoothOrthoFrame (I := I) q x a x))
         (fun _ => inverseMetricSharpFib (I := I) h x
           (g0FlatCLM (I := I) q x (smoothOrthoFrame (I := I) q x a x))) = _
-    rw [TensorMultilinear.tensor0S_curry_apply_eval]
+    rw [Multilinear.Bundle.tensor0S_curry_apply_eval]
     rw [← Tensor0SSpace.toModel_apply_tangent]
     congr 1
     funext i
@@ -109,7 +108,7 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) h x c x) := by
     intro a
-    have hexp := orthonormal_tangent_expansion (I := I) (M := M) h x
+    have hexp := OrthonormalFrame.orthonormal_tangent_expansion (I := I) (M := M) h x
       (fun c => smoothOrthoFrame (I := I) h x c x) horthH
       (inverseMetricSharpFib (I := I) h x
         (g0FlatCLM (I := I) q x (smoothOrthoFrame (I := I) q x a x)))
@@ -129,7 +128,7 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
       _ = _ := by
         refine Finset.sum_congr rfl fun c _ => ?_
         congr 1
-        rw [h.symm x, inverseMetricSharpFib_inner, cotangentToDualLinear_apply,
+        rw [h.symm x, inverseMetricSharpFib_inner, TensorInner.Cotangent.cotangentToDualLinear_apply,
           cotangentToDual_g0FlatCLM]
   have horthQ : ∀ i j : Fin (Module.finrank ℝ E),
       q.inner x (smoothOrthoFrame (I := I) q x i x)
@@ -146,7 +145,7 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
     intro c
     simpa only [map_sum, map_smul] using congrArg
       (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-        (orthonormal_tangent_expansion (I := I) (M := M) q x
+        (OrthonormalFrame.orthonormal_tangent_expansion (I := I) (M := M) q x
           (fun a => smoothOrthoFrame (I := I) q x a x) horthQ
           (smoothOrthoFrame (I := I) h x c x))
   symm
@@ -228,9 +227,9 @@ theorem trace_change_metric (q h : SmoothRiemannianMetric I M) (x : M)
           rfl
         rw [← hlin, hQexp c]
 
-end TensorMetric
+end
 
-namespace TensorMetric
+
 
 section Pure
 
@@ -334,6 +333,6 @@ theorem trace_change_inner
 
 end Pure
 
-end TensorMetric
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner

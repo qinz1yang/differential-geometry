@@ -14,8 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +25,7 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 noncomputable def tensor0SCurryTwo {x : M}
-    (Ric : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x) :
+    (Ric : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ :
     (TangentSpace I x [×1]→L[ℝ] ℝ) →L[ℝ] (TangentSpace I x →L[ℝ] ℝ))).comp
@@ -34,7 +34,7 @@ noncomputable def tensor0SCurryTwo {x : M}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem tensor0SCurryTwo_apply {x : M}
-    (Ric : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (Ric : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     (X Y : TangentSpace I x) :
     tensor0SCurryTwo Ric X Y = Ric (fun i : Fin 2 => if i = 0 then X else Y) := by
   have hfun : (fun i : Fin 2 => if i = 0 then X else Y) = Fin.cons X (fun _ => Y) := by
@@ -85,7 +85,7 @@ theorem hasDerivWithinAt_of_inner_basis_hasDerivWithinAt {Idx : Type*} [Fintype 
         continuousWithinAt_pi.mpr fun j => (hPDE (basis i) (basis j)).continuousWithinAt
     have hprod : Matrix.of (basisInvMetric (I := I) (g t) x basis) * G t = 1 := by
       ext i j
-      exact (basisInvMetric_isInverse (I := I) (g t) x basis i j).1
+      exact (TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g t) x basis i j).1
     have hdet : (G t).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
     have hinverse : ContinuousAt Ring.inverse (G t).det := by
       simpa only [Ring.inverse_eq_inv'] using (continuousAt_inv₀ hdet)
@@ -98,7 +98,7 @@ theorem hasDerivWithinAt_of_inner_basis_hasDerivWithinAt {Idx : Type*} [Fintype 
       symm
       apply Matrix.inv_eq_left_inv
       ext i j
-      exact (basisInvMetric_isInverse (I := I) (g r) x basis i j).1
+      exact (TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis i j).1
     have hfun : (fun r => basisInvMetric (I := I) (g r) x basis p l) =
         fun r => (G r)⁻¹ p l := by
       funext r

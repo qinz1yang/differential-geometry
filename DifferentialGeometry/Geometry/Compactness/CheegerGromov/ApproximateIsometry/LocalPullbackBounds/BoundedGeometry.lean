@@ -15,38 +15,36 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
+
 
 open Set Filter _root_.Topology
-open Bundle _root_.Manifold
+open _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 omit [CompleteSpace E] in
-theorem BoundedGeometryNormalChartData.source_stay
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+theorem source_stay
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (hdata : HasSupportedCenterMapConvergenceOn (I := I) inp P L r hr phi hphi d.chart
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (hdata : Gluing.CenterMap.Convergence.HasSupportedCenterMapConvergenceOn (I := I) inp P L r hr phi hphi d.chart
       U C0 C1 aInf Jinf Jbarinf)
-    (alpha : LiveSlot L inp.pack r) {R S eta : Real}
+    (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) {R S eta : Real}
     (hRS : R < S) (heta : 0 < eta)
     (kn : Nat → Nat) (z : Nat → E) (zInf : E)
     (hzconv : Tendsto z atTop (𝓝 zInf))
@@ -61,7 +59,7 @@ theorem BoundedGeometryNormalChartData.source_stay
       letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
       letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
       (d.chart (Lphi.φ (kn n))
-        (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom (z n) ∈
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom (z n) ∈
           Lphi.hatSourceBall inp.decay P R (kn n)) :
     ∃ q : Real, 0 < q ∧
       let V := Metric.ball zInf q
@@ -79,7 +77,7 @@ theorem BoundedGeometryNormalChartData.source_stay
           letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
           Set.MapsTo
             (d.chart (Lphi.φ (kn n))
-              (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom
+              (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom
             W (Lphi.hatSourceBall inp.decay P S (kn n)) := by
   classical
   obtain ⟨_hU, _hC0, _hC1, hC01, hC1U⟩ :=
@@ -96,7 +94,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
     let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
     (d.chart (Lphi.φ (kn n))
-      (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom
   let y0 : ∀ n, (X.obj (Lphi.φ (kn n))).M := fun n =>
     (X.obj (Lphi.φ (kn n))).basepoint
   let : ∀ n, PseudoMetricSpace ((X.obj (Lphi.φ (kn n))).M) := fun n =>
@@ -110,7 +108,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     let : T2Space Yk.M := Yk.t2
     let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
     let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
-    simpa only [chi, y0, NetLimitData.hatSourceBall, Metric.mem_closedBall, Lphi, Yk] using hsource n
+    simpa only [chi, y0, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall, Lphi, Yk] using hsource n
   have hLip : ∀ n x y, x ∈ Metric.closedBall (z n) eta →
       y ∈ Metric.closedBall (z n) eta →
       dist (chi n x) (chi n y) ≤ Real.sqrt 2 * dist x y := by
@@ -122,7 +120,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     let : T2Space Yk.M := Yk.t2
     let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
     let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
-    let ck := seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
+    let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
     let chiK := d.chart (Lphi.φ (kn n)) ck
     obtain ⟨hRad, _hMaps⟩ :=
       hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf (kn n) alpha
@@ -135,7 +133,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     have hseg : segment ℝ x y ⊆ U alpha :=
       ((convex_closedBall (z n) eta).segment_subset hx hy).trans
         ((hbuffer n).trans hIntU)
-    have hman := NormalBallChart.MetricEquivOn.hom_dist_le
+    have hman := CheegerGromov.NormalCoordinates.hom_dist_le
       (J := I) Yk (P (Lphi.φ (kn n))) chiK hEquiv hUsrc hseg
     simpa only [chi, chiK, ck, Lphi, Yk] using hman
   obtain ⟨q, hq, hWint, hstay⟩ :=
@@ -148,7 +146,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     exact isCompact_closedBall zInf q
   · rw [closure_ball zInf hq.ne']
     exact Metric.closedBall_subset_ball (by linarith)
-  · simpa only [chi, y0, NetLimitData.hatSourceBall, Lphi] using hstay
+  · simpa only [chi, y0, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Lphi] using hstay
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

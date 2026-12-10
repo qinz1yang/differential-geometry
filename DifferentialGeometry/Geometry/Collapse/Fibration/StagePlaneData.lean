@@ -15,7 +15,6 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis
 
 section Data
 
@@ -85,28 +84,28 @@ section Blocks
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)] {X E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem stagePlane_le_ker_marker (model : ι → E → BlockSpace V)
-    (prune : ι → BlockSpace V →L[ℝ] BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
+theorem stagePlane_le_ker_marker (model : ι → E → DifferentialGeometry.Geometry.Metric.BlockSpace V)
+    (prune : ι → DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
     {c : ℝ} (hd : DifferentiableAt ℝ (prune a ∘ model a) (coord a q))
     (hloc : (fun u => ((prune a ∘ model a) u t).snd) =ᶠ[𝓝 (coord a q)] fun _ => c) :
     stagePlane model prune coord a q ≤
-      LinearMap.ker ((blockMarkerCLM (V := V) t : BlockSpace V →L[ℝ] ℝ) :
-        BlockSpace V →ₗ[ℝ] ℝ) :=
+      LinearMap.ker ((blockMarkerCLM (V := V) t : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace V →ₗ[ℝ] ℝ) :=
   range_fderiv_le_ker_blockMarkerCLM t hd hloc
 
-def blockProjCLM (t : κ) : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
+def blockProjCLM (t : κ) : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
   PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (V i × ℝ)) t
 
 omit [Fintype κ] in
-theorem blockProjCLM_apply (t : κ) (y : BlockSpace V) : blockProjCLM t y = y t := rfl
+theorem blockProjCLM_apply (t : κ) (y : DifferentialGeometry.Geometry.Metric.BlockSpace V) : blockProjCLM t y = y t := rfl
 
-theorem stagePlane_le_ker_proj (model : ι → E → BlockSpace V)
-    (prune : ι → BlockSpace V →L[ℝ] BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
+theorem stagePlane_le_ker_proj (model : ι → E → DifferentialGeometry.Geometry.Metric.BlockSpace V)
+    (prune : ι → DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
     (hd : DifferentiableAt ℝ (prune a ∘ model a) (coord a q))
     (hloc : (fun u => (prune a ∘ model a) u t) =ᶠ[𝓝 (coord a q)] fun _ => 0) :
     stagePlane model prune coord a q ≤
-      LinearMap.ker ((blockProjCLM (V := V) t : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ)) :
-        BlockSpace V →ₗ[ℝ] WithLp 2 (V t × ℝ)) := by
+      LinearMap.ker ((blockProjCLM (V := V) t : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ)) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace V →ₗ[ℝ] WithLp 2 (V t × ℝ)) := by
   rintro _ ⟨h, rfl⟩
   rw [LinearMap.mem_ker]
   have h1 : HasFDerivAt (fun u => blockProjCLM (V := V) t ((prune a ∘ model a) u))
@@ -127,7 +126,7 @@ theorem ratio_ge_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {�
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X} (ha : 0 < ρ a)
     (ht : 0 < ρ t) (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t)
     (hCa : Λ * Ca ≤ 1 / 200) (hCt : Λ * Ct ≤ 1 / 200) : 99 / 100 * ρ a ≤ ρ t := by
-  have h := DifferentialGeometry.Geometry.Metric.ratio_of_common_point hρL hΛ hqa hqt
+  have h := DifferentialGeometry.Geometry.Neck.StandardCap.ratio_of_common_point hρL hΛ hqa hqt
   have h1 : (1 - 1 / 200) * ρ a ≤ (1 - Λ * Ca) * ρ a :=
     mul_le_mul_of_nonneg_right (by linarith) ha.le
   have h2 : (1 + Λ * Ct) * ρ t ≤ (1 + 1 / 200) * ρ t :=

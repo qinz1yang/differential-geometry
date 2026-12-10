@@ -21,12 +21,11 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open CurveShortening
 
 def diskLogPotential (kappa : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * ∫ w in Metric.closedBall (0 : ℂ) 1,
@@ -254,46 +253,46 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-def SmoothDisk.conformalFactor (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.conformalFactor (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (z : Disk) : ℝ :=
   g.inner (u.map z) (u.differential z 1) (u.differential z 1)
 
-def SmoothDisk.sectionalDensity (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.sectionalDensity (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (z : Disk) : ℝ :=
   if 0 < u.conformalFactor g z then
     sectionalCurvature (I := I) g (u.map z)
       (u.differential z 1) (u.differential z Complex.I) * u.conformalFactor g z
   else 0
 
-def SmoothDisk.inwardConormal (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.inwardConormal (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (z : Disk) : TangentSpace I (u.map z) :=
   if 0 < u.conformalFactor g z then
     -(Real.sqrt (u.conformalFactor g z))⁻¹ • u.differential z (z : ℂ)
   else 0
 
-def SmoothDisk.boundarySpeed (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundarySpeed (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (x : ℝ) : ℝ :=
-  let z := diskBoundary (x : Surgery.Topology.Circle)
+  let z := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   let V := u.differential z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ)))
   Real.sqrt (g.inner (u.map z) V V)
 
-def SmoothDisk.boundaryFluxDensity (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) (x : ℝ) : ℝ :=
-    let z := diskBoundary (x : Surgery.Topology.Circle)
+    let z := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     g.inner (u.map z) (V z) (u.inwardConormal g z) * u.boundarySpeed g x
 
-def SmoothDisk.boundaryFlux (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundaryFlux (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) : ℝ :=
   ∫ x in (0 : ℝ)..1, u.boundaryFluxDensity g V x
 
-def SmoothDisk.boundaryCurvatureDensity (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
-    (sigma : SmoothWeaklyMonotoneCircleMap)
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundaryCurvatureDensity (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (sigma.map theta)) (x : ℝ) : ℝ := by
-  let z := diskBoundary (x : Surgery.Topology.Circle)
+  let z := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   let c : CurveMap Q := fun theta _ => γ theta
   have V : TangentSpace I (u.map z) := by
-    change TangentSpace I (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+    change TangentSpace I (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     rw [htrace, sigma.lift_eq]
     exact c.curvatureVector (fun _ => g) (sigma.lift x) 0
   exact g.inner (u.map z) V (u.inwardConormal g z) * u.boundarySpeed g x
@@ -310,7 +309,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(�
   [T2Space M] [CompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
-theorem SmoothDisk.sectionalDensity_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.sectionalDensity_eq (u : MinimalSurface.Plateau.SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U)
     {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :
@@ -337,8 +336,8 @@ theorem SmoothDisk.sectionalDensity_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q :=
         (Metric.closedBall (0 : ℂ) 1) z Complex.I := rfl
   simp only [DifferentialGeometry.Geometry.diskMapSectionalDensity,
     DifferentialGeometry.Geometry.diskMapConformalCoefficient,
-    DifferentialGeometry.Geometry.diskMapPartial, SmoothDisk.sectionalDensity,
-    SmoothDisk.conformalFactor, DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hzcb]
+    DifferentialGeometry.Geometry.diskMapPartial, MinimalSurface.Plateau.SmoothDisk.sectionalDensity,
+    MinimalSurface.Plateau.SmoothDisk.conformalFactor, DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hzcb]
   rw [hUz, hmf]
   simp only [← hwin, hd1, hdI]
   rw [← DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map ⟨z, hzcb⟩]
@@ -357,20 +356,20 @@ theorem SmoothDisk.sectionalDensity_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q :=
     rw [le_antisymm (not_lt.mp hpos) hnn, mul_zero]
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
-theorem SmoothDisk.sectionalDensity_ae_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.sectionalDensity_ae_eq (u : MinimalSurface.Plateau.SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U) :
     (fun z => DifferentialGeometry.Geometry.diskMapSectionalDensity g U z) =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) 1)]
       DifferentialGeometry.Geometry.Measure.diskExtension (u.sectionalDensity g) := by
   filter_upwards [DifferentialGeometry.Geometry.ae_disk_interior] with z hz
-  exact SmoothDisk.sectionalDensity_eq u g U hU hz
+  exact MinimalSurface.Plateau.SmoothDisk.sectionalDensity_eq u g U hU hz
 
 end StandardModelDensity
 
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
 include hBoundary hT2 hCompact
 
-def SmoothDisk.metricVariationDensity (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.metricVariationDensity (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : ℝ → SmoothRiemannianMetric I Q) (J : Set ℝ) (t₀ : ℝ) (z : Disk) : ℝ :=
   if 0 < u.conformalFactor (g t₀) z then
     derivWithin (fun t => (g t).inner (u.map z) (u.differential z 1) (u.differential z 1)) J t₀ +
@@ -378,15 +377,15 @@ def SmoothDisk.metricVariationDensity (u : SmoothDisk (I := I) (Q := Q))
       (u.differential z Complex.I) (u.differential z Complex.I)) J t₀
   else 0
 
-def SmoothDisk.isotopyVelocity (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.isotopyVelocity (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (Phi : ℝ → Diffeomorph I I Q Q ∞) (J : Set ℝ) (t₀ : ℝ)
     (hid : ∀ q, Phi t₀ q = q) : ∀ z : Disk, TangentSpace I (u.map z) := by
   intro z
   simpa only [hid] using
     mfderivWithin 𝓘(ℝ, ℝ) I (fun t => Phi t (u.map z)) J t₀ 1
 
-def SmoothDisk.transportedArea (u : SmoothDisk (I := I) (Q := Q))
+def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.transportedArea (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : ℝ → SmoothRiemannianMetric I Q) (Phi : ℝ → Diffeomorph I I Q Q ∞) (t : ℝ) : ℝ :=
   diskArea (g t) (fun z => Phi t (u.map z))
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

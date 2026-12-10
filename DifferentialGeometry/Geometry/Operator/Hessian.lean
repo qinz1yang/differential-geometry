@@ -17,7 +17,7 @@ open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -47,10 +47,10 @@ theorem lieDerivMetric_gradField_eq_two_hess
     (φ : N → ℝ) (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
     (x : N) (w : TangentSpace I x)
     (hw : mfderiv I 𝓘(ℝ, ℝ) ρ x w = 0) :
-    RicciFlow.DeTurck.lieDerivMetric G
+    DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G
       (smulGradSection G ρ φ hρ hφ) x w w =
       2 * (φ x * hessFun (I := I) G ρ x w w) := by
-  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+  rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
   have hgrad :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=

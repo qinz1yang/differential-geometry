@@ -10,14 +10,14 @@ set_option autoImplicit false
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_trace_ball_bound_of_restriction (H : ObservedHistory.{u})
+theorem seed_trace_ball_bound_of_restriction (H : EventData.ObservedHistory.{u})
     (cut : Icc (0 : ℝ) H.horizon) {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {y : ((H.restrict cut).stageAt t).Carrier}
     (Y : BackwardPointTrace (H.restrict cut) ((H.restrict cut).activeStage a)
@@ -43,7 +43,7 @@ theorem seed_trace_ball_bound_of_restriction (H : ObservedHistory.{u})
   have hvt' : v' ≤ t := hvt
   obtain ⟨q', rfl⟩ := restrictPoint_surjective H cut v' q
   have hc := traceAtOfRestriction_point_heq H cut (hat := hat) Y v' hav' hvt'
-  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
+  have hq' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
     hc.symm (restrictPoint_heq H cut v' q').symm R).mpr hq
   have heq := rmNormSq_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
     (restrictPoint_heq H cut v' q').symm

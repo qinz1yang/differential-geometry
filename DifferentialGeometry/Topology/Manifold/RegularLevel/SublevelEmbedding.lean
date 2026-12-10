@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry.Topology.Morse DifferentialGeometry.Manifold.RegularLevel
+open Set Manifold DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.RegularLevel

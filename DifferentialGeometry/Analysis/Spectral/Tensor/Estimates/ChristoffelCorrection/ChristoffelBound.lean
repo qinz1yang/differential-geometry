@@ -14,18 +14,17 @@ noncomputable section
 open Bundle Manifold Set Filter Topology
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartImage_pouTsupport_isCompact
@@ -41,7 +40,7 @@ theorem chartImage_pouTsupport_isCompact
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α
   have h_tsupp_sub_extSource :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
@@ -69,7 +68,7 @@ theorem chartImage_pouTsupport_subset_target
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α
   have hx_source : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source]
     exact h_tsupp_sub_source hx
@@ -94,33 +93,33 @@ theorem chartChristoffel_bdd_on_compact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : E,
       y ∈ K →
         ∀ i j k : Fin (Module.finrank ℝ E),
-          |chartChristoffel (I := I) g α i j k y| ≤ C := by
+          |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y| ≤ C := by
   classical
   have h_cont :
       ∀ i j k : Fin (Module.finrank ℝ E),
-        ContinuousOn (fun y : E => |chartChristoffel (I := I) g α i j k y|) K := by
+        ContinuousOn (fun y : E => |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y|) K := by
     intro i j k
     have h_smooth :
-        ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+        ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
           (interior ((extChartAt I α).target : Set E)) :=
       chartChristoffel_contDiffOn_interior (I := I) g α i j k
     have h_cont_int :
-        ContinuousOn (chartChristoffel (I := I) g α i j k)
+        ContinuousOn (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
           (interior ((extChartAt I α).target : Set E)) :=
       h_smooth.continuousOn
     have h_cont_K :
-        ContinuousOn (chartChristoffel (I := I) g α i j k) K :=
+        ContinuousOn (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k) K :=
       h_cont_int.mono hK_sub_interior
     exact continuous_abs.continuousOn.comp h_cont_K (mapsTo_image _ _)
   have h_bound :
       ∀ i j k : Fin (Module.finrank ℝ E),
         ∃ Cijk : ℝ, 0 ≤ Cijk ∧
-          ∀ y ∈ K, |chartChristoffel (I := I) g α i j k y| ≤ Cijk := by
+          ∀ y ∈ K, |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y| ≤ Cijk := by
     intro i j k
     by_cases hKne : K.Nonempty
     · obtain ⟨y₀, hy₀_mem, hy₀_max⟩ :=
         hK_compact.exists_isMaxOn hKne (h_cont i j k)
-      refine ⟨|chartChristoffel (I := I) g α i j k y₀|, abs_nonneg _, ?_⟩
+      refine ⟨|ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y₀|, abs_nonneg _, ?_⟩
       intro y hy
       exact hy₀_max hy
     · refine ⟨0, le_refl _, ?_⟩
@@ -162,12 +161,12 @@ theorem chartChristoffel_bdd_on_pou_tsupport
         (tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) →
         ∀ i j k : Fin (Module.finrank ℝ E),
-          |chartChristoffel (I := I) g α i j k y| ≤ C :=
+          |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y| ≤ C :=
   chartChristoffel_bdd_on_compact (I := I) (M := M) g α
     (chartImage_pouTsupport_isCompact (I := I) (M := M) α)
     (chartImage_pouTsupport_subset_interior_target (I := I) (M := M) α)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection

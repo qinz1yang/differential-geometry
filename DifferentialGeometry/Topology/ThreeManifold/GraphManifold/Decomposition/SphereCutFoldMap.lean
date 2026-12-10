@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
 
@@ -55,7 +55,7 @@ private theorem exists_smul_of_mem_foldShell {y : EuclideanSpace ℝ (Fin 3)} (h
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {E : BoundaryTori W 0}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {E : Geometrization.GraphPresentation.BoundaryTori W 0}
   (X : SphereCutCapped W S E)
 
 def coreInv (x : X.Q.Carrier) : X.C.Carrier :=
@@ -551,7 +551,7 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
     have h4 := S.collar.isLocalDiffeomorphAt sphereSignedCollarModel W.model ∞ hsrc
     have hΦ : IsLocalDiffeomorphAt X.Q.model W.model ∞ Φ (X.shellChart j y) :=
       ((h1.comp _ _ h2').comp _ _ h3).comp _ _ h4
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hΦ
+    refine LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hΦ
     have hUo : IsOpen (X.shellChart j '' (Metric.ball 0 2 ∩ (Metric.closedBall 0 1)ᶜ)) :=
       (X.shellChart j).toOpenPartialHomeomorph.isOpen_image_of_subset_source
         (Metric.isOpen_ball.inter Metric.isClosed_closedBall.isOpen_compl)
@@ -585,7 +585,7 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
         ((X.shellChart j).contMDiffOn.continuousOn.mono
           ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans
             (X.closedBall_subset_shellChart_source j)))
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (X.isLocalDiffeomorphAt_coreFold hint)
+    refine LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (X.isLocalDiffeomorphAt_coreFold hint)
     filter_upwards [hcpt.isClosed.isOpen_compl.mem_nhds hx32] with x' hx'
     exact X.foldMap_eq_coreFold j hx'
 

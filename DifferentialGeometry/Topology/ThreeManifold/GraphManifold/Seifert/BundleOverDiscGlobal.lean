@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Cocycle
 
@@ -304,16 +304,16 @@ end Disc
 
 private theorem discCircleCocycleTrivial : DiscCircleCocycleTrivial.{u} := by
   intro B P ⟨e⟩ n V hcov g hsm hcoc
-  have : LocallyPathConnectedSpace (SurfaceModel.Space B.kind) :=
+  have : LocallyPathConnectedSpace (Geometrization.GraphPresentation.SurfaceModel.Space B.kind) :=
     match B.kind with
     | .closed => inferInstanceAs (LocallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)))
     | .withBoundary => inferInstanceAs (LocallyPathConnectedSpace (EuclideanHalfSpace 2))
   have : LocallyPathConnectedSpace B.Carrier :=
-    ChartedSpace.locallyPathConnectedSpace (SurfaceModel.Space B.kind) B.Carrier
+    ChartedSpace.locallyPathConnectedSpace (Geometrization.GraphPresentation.SurfaceModel.Space B.kind) B.Carrier
   let ε : B.Carrier → ℂ := fun y => P.embedding (e y)
   have hε : _root_.Topology.IsEmbedding ε :=
     P.isSmoothEmbedding.isEmbedding.comp e.toHomeomorph.isEmbedding
-  have hεs : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞ ε :=
+  have hεs : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞ ε :=
     P.isSmoothEmbedding.contMDiff.comp e.contMDiff
   have hrange : range ε = Metric.closedBall 0 3 := by
     rw [← planarModel_one, ← P.range_embedding]
@@ -331,98 +331,98 @@ section DiscConsequences
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-theorem PrincipalAtlas.isGloballyTrivial_of_planarBase {F : CircleFibration C U}
+theorem PrincipalAtlas.isGloballyTrivial_of_planarBase {F : Geometrization.GraphPresentation.CircleFibration C U}
     (PA : PrincipalAtlas F) (P : PlanarBase.{u} 1)
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-      SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) :
-    CircleFibration.IsGloballyTrivial F :=
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) :
+    Seifert.IsGloballyTrivial F :=
   PA.isGloballyTrivial discCircleCocycleTrivial P e
 
 theorem circleBundlesOverDiscStandard_iff_nonempty_principalAtlas :
     CircleBundlesOverDiscStandard.{u} ↔
       ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier)
-        (F : CircleFibration C U) (P : PlanarBase.{u} 1),
-        Nonempty (F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-          SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) → Nonempty (PrincipalAtlas F) :=
+        (F : Geometrization.GraphPresentation.CircleFibration C U) (P : PlanarBase.{u} 1),
+        Nonempty (F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+          Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) → Nonempty (PrincipalAtlas F) :=
   circleBundlesOverDiscStandard_iff_principalAtlas discCircleCocycleTrivial
 
 end DiscConsequences
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def CircleFibration.totalAtlas (F : CircleFibration C U) {K : Set F.base.Carrier}
-    (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) :
+def totalAtlas (F : Geometrization.GraphPresentation.CircleFibration C U) {K : Set F.base.Carrier}
+    (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 K) :
     SmoothBoundaryAtlas C.model 3 (F.projection ⁻¹' K) where
-  ambientChart x := Classical.choose (CircleFibration.exists_totalChart F A x)
-  mem_source x := (Classical.choose_spec (CircleFibration.exists_totalChart F A x)).1
-  mem_iff x := (Classical.choose_spec (CircleFibration.exists_totalChart F A x)).2
+  ambientChart x := Classical.choose (Geometrization.GraphPresentation.CircleFibration.exists_totalChart F A x)
+  mem_source x := (Classical.choose_spec (Geometrization.GraphPresentation.CircleFibration.exists_totalChart F A x)).1
+  mem_iff x := (Classical.choose_spec (Geometrization.GraphPresentation.CircleFibration.exists_totalChart F A x)).2
 
-variable (F : CircleFibration C U) {K : Set F.base.Carrier}
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) (hK : IsClosed K)
+variable (F : Geometrization.GraphPresentation.CircleFibration C U) {K : Set F.base.Carrier}
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 K) (hK : IsClosed K)
 
-def CircleFibration.restrictBase [ConnectedSpace K] : CompactSurface.{u} where
+def restrictBase [ConnectedSpace K] : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .withBoundary
   Carrier := K
   charts := A.toChartedSpace
   smooth := A.isManifold
   compact := isCompact_iff_compactSpace.mp hK.isCompact
 
-def CircleFibration.restrictTotal : CompactCarrier.{u} where
+def restrictTotal : CompactCarrier.{u} where
   kind := .withBoundary
   Carrier := F.projection ⁻¹' K
-  charts := (CircleFibration.totalAtlas F A).toChartedSpace
-  smooth := (CircleFibration.totalAtlas F A).isManifold
-  compact := isCompact_iff_compactSpace.mp (CircleFibration.isCompact_preimage F hK)
-  orientation := (CircleFibration.totalAtlas F A).orientation (C.orientation.restrictOpen U)
+  charts := (Seifert.totalAtlas F A).toChartedSpace
+  smooth := (Seifert.totalAtlas F A).isManifold
+  compact := isCompact_iff_compactSpace.mp (Geometrization.GraphPresentation.CircleFibration.isCompact_preimage F hK)
+  orientation := (Seifert.totalAtlas F A).orientation (C.orientation.restrictOpen U)
 
-theorem CircleFibration.contMDiff_restrictTotal_val :
-    ContMDiff (CircleFibration.restrictTotal F A hK).model C.model ∞
-      (fun z : (CircleFibration.restrictTotal F A hK).Carrier => z.val) :=
-  (CircleFibration.totalAtlas F A).contMDiff_subtype_val
+theorem contMDiff_restrictTotal_val :
+    ContMDiff (Seifert.restrictTotal F A hK).model C.model ∞
+      (fun z : (Seifert.restrictTotal F A hK).Carrier => z.val) :=
+  (Seifert.totalAtlas F A).contMDiff_subtype_val
 
-theorem CircleFibration.contMDiff_restrictTotal_iff {E' H' X : Type*} [NormedAddCommGroup E']
+theorem contMDiff_restrictTotal_iff {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] (f : X → (CircleFibration.restrictTotal F A hK).Carrier) :
-    ContMDiff J (CircleFibration.restrictTotal F A hK).model ∞ f ↔
+    [ChartedSpace H' X] (f : X → (Seifert.restrictTotal F A hK).Carrier) :
+    ContMDiff J (Seifert.restrictTotal F A hK).model ∞ f ↔
       ContMDiff J C.model ∞ (fun x => (f x).val) :=
-  (CircleFibration.totalAtlas F A).contMDiff_iff_subtype_val f
+  (Seifert.totalAtlas F A).contMDiff_iff_subtype_val f
 
 section Restrict
 
 variable [ConnectedSpace K]
 
-def CircleFibration.restrictProjection :
-    C(↥(⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier),
-      (CircleFibration.restrictBase F A hK).Carrier) :=
+def restrictProjection :
+    C(↥(⊤ : TopologicalSpace.Opens (Seifert.restrictTotal F A hK).Carrier),
+      (Seifert.restrictBase F A hK).Carrier) :=
   ⟨fun z => ⟨F.projection z.val.val, z.val.2⟩,
     (F.projection.continuous.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
       _⟩
 
-def CircleFibration.restrictOpen (N : TopologicalSpace.Opens F.base.Carrier) :
-    TopologicalSpace.Opens (CircleFibration.restrictBase F A hK).Carrier :=
+def restrictOpen (N : TopologicalSpace.Opens F.base.Carrier) :
+    TopologicalSpace.Opens (Seifert.restrictBase F A hK).Carrier :=
   ⟨Subtype.val ⁻¹' (N : Set F.base.Carrier), N.isOpen.preimage continuous_subtype_val⟩
 
-theorem CircleFibration.contMDiff_restrictBase_val :
-    ContMDiff (SurfaceModel.model (CircleFibration.restrictBase F A hK).kind)
-      (SurfaceModel.model F.base.kind) ∞
-      (fun z : (CircleFibration.restrictBase F A hK).Carrier => z.val) :=
+theorem contMDiff_restrictBase_val :
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
+      (fun z : (Seifert.restrictBase F A hK).Carrier => z.val) :=
   A.contMDiff_subtype_val
 
-theorem CircleFibration.contMDiff_restrictBase_iff {E' H' X : Type*} [NormedAddCommGroup E']
+theorem contMDiff_restrictBase_iff {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] (f : X → (CircleFibration.restrictBase F A hK).Carrier) :
-    ContMDiff J (SurfaceModel.model (CircleFibration.restrictBase F A hK).kind) ∞ f ↔
-      ContMDiff J (SurfaceModel.model F.base.kind) ∞ (fun x => (f x).val) :=
+    [ChartedSpace H' X] (f : X → (Seifert.restrictBase F A hK).Carrier) :
+    ContMDiff J (Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind) ∞ f ↔
+      ContMDiff J (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ (fun x => (f x).val) :=
   A.contMDiff_iff_subtype_val f
 
-def CircleFibration.restrictLocalChart (N : TopologicalSpace.Opens F.base.Carrier)
+def restrictLocalChart (N : TopologicalSpace.Opens F.base.Carrier)
     (τ : TopologicalSpace.Opens.comap F.projection N ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (N × Circle))
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (N × Circle))
     (hτ : ∀ x, ((τ x).1 : F.base.Carrier) = F.projection x.val) :
-    TopologicalSpace.Opens.comap (CircleFibration.restrictProjection F A hK)
-        (CircleFibration.restrictOpen F A hK N) ≃ₘ⟮(CircleFibration.restrictTotal F A hK).model,
-      (SurfaceModel.model (CircleFibration.restrictBase F A hK).kind).prod (𝓡 1)⟯
-      (CircleFibration.restrictOpen F A hK N × Circle) where
+    TopologicalSpace.Opens.comap (Seifert.restrictProjection F A hK)
+        (Seifert.restrictOpen F A hK N) ≃ₘ⟮(Seifert.restrictTotal F A hK).model,
+      (Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind).prod (𝓡 1)⟯
+      (Seifert.restrictOpen F A hK N × Circle) where
   toFun z := (⟨⟨F.projection z.val.val.val, z.val.val.2⟩, z.2⟩, (τ ⟨z.val.val.val, z.2⟩).2)
   invFun q := ⟨⟨⟨(τ.symm (⟨q.1.val.val, q.1.2⟩, q.2)).val, by
       change F.projection _ ∈ K
@@ -452,40 +452,40 @@ def CircleFibration.restrictLocalChart (N : TopologicalSpace.Opens F.base.Carrie
     · change (τ _).2 = q.2
       rw [h, Diffeomorph.apply_symm_apply]
   contMDiff_toFun := by
-    have hval : ContMDiff (CircleFibration.restrictTotal F A hK).model C.model ∞
-        (fun z : TopologicalSpace.Opens.comap (CircleFibration.restrictProjection F A hK)
-          (CircleFibration.restrictOpen F A hK N) => z.val.val.val) :=
-      (CircleFibration.contMDiff_restrictTotal_val F A hK).comp
+    have hval : ContMDiff (Seifert.restrictTotal F A hK).model C.model ∞
+        (fun z : TopologicalSpace.Opens.comap (Seifert.restrictProjection F A hK)
+          (Seifert.restrictOpen F A hK N) => z.val.val.val) :=
+      (Seifert.contMDiff_restrictTotal_val F A hK).comp
         (contMDiff_subtype_val.comp contMDiff_subtype_val)
     refine ContMDiff.prodMk ?_ ?_
     · apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-      exact (CircleFibration.contMDiff_restrictBase_iff F A hK _).mpr (F.smooth.comp hval)
-    · have hι : ContMDiff (CircleFibration.restrictTotal F A hK).model C.model ∞
-          (fun z : TopologicalSpace.Opens.comap (CircleFibration.restrictProjection F A hK)
-            (CircleFibration.restrictOpen F A hK N) =>
+      exact (Seifert.contMDiff_restrictBase_iff F A hK _).mpr (F.smooth.comp hval)
+    · have hι : ContMDiff (Seifert.restrictTotal F A hK).model C.model ∞
+          (fun z : TopologicalSpace.Opens.comap (Seifert.restrictProjection F A hK)
+            (Seifert.restrictOpen F A hK N) =>
             (⟨z.val.val.val, z.2⟩ : TopologicalSpace.Opens.comap F.projection N)) :=
         (ContMDiff.subtypeVal_comp_iff _ _).mp hval
       exact contMDiff_snd.comp (τ.contMDiff.comp hι)
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    apply (CircleFibration.contMDiff_restrictTotal_iff F A hK _).mpr
-    have h1 : ContMDiff ((SurfaceModel.model (CircleFibration.restrictBase F A hK).kind).prod
-        (𝓡 1)) (SurfaceModel.model F.base.kind) ∞
-        (fun q : CircleFibration.restrictOpen F A hK N × Circle => q.1.val.val) :=
-      (CircleFibration.contMDiff_restrictBase_val F A hK).comp
+    apply (Seifert.contMDiff_restrictTotal_iff F A hK _).mpr
+    have h1 : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind).prod
+        (𝓡 1)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
+        (fun q : Seifert.restrictOpen F A hK N × Circle => q.1.val.val) :=
+      (Seifert.contMDiff_restrictBase_val F A hK).comp
         (contMDiff_subtype_val.comp contMDiff_fst)
-    have h2 : ContMDiff ((SurfaceModel.model (CircleFibration.restrictBase F A hK).kind).prod
-        (𝓡 1)) (SurfaceModel.model F.base.kind) ∞
-        (fun q : CircleFibration.restrictOpen F A hK N × Circle =>
+    have h2 : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind).prod
+        (𝓡 1)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
+        (fun q : Seifert.restrictOpen F A hK N × Circle =>
           (⟨q.1.val.val, q.1.2⟩ : N)) :=
       (ContMDiff.subtypeVal_comp_iff _ _).mp h1
     exact contMDiff_subtype_val.comp (τ.symm.contMDiff.comp (h2.prodMk contMDiff_snd))
 
 
-def CircleFibration.restrict : CircleFibration (CircleFibration.restrictTotal F A hK) ⊤ where
-  base := CircleFibration.restrictBase F A hK
-  projection := CircleFibration.restrictProjection F A hK
+def restrict : Geometrization.GraphPresentation.CircleFibration (Seifert.restrictTotal F A hK) ⊤ where
+  base := Seifert.restrictBase F A hK
+  projection := Seifert.restrictProjection F A hK
   surjective k := by
     obtain ⟨x, hx⟩ := F.surjective k.val
     have hxK : x ∈ F.projection ⁻¹' K := by
@@ -493,23 +493,23 @@ def CircleFibration.restrict : CircleFibration (CircleFibration.restrictTotal F 
       rw [hx]
       exact k.2
     exact ⟨⟨⟨x, hxK⟩, trivial⟩, Subtype.ext hx⟩
-  smooth := (CircleFibration.contMDiff_restrictBase_iff F A hK _).mpr
-    (F.smooth.comp ((CircleFibration.contMDiff_restrictTotal_val F A hK).comp
+  smooth := (Seifert.contMDiff_restrictBase_iff F A hK _).mpr
+    (F.smooth.comp ((Seifert.contMDiff_restrictTotal_val F A hK).comp
       contMDiff_subtype_val))
-  neighborhood k := CircleFibration.restrictOpen F A hK (F.neighborhood k.val)
+  neighborhood k := Seifert.restrictOpen F A hK (F.neighborhood k.val)
   mem_neighborhood k := F.mem_neighborhood k.val
-  trivialization k := CircleFibration.restrictLocalChart F A hK (F.neighborhood k.val)
+  trivialization k := Seifert.restrictLocalChart F A hK (F.neighborhood k.val)
     (F.trivialization k.val) (F.projection_trivialization k.val)
   projection_trivialization _ _ := rfl
 
 
 
 private def PrincipalAtlas.restrict (PA : PrincipalAtlas F) :
-    PrincipalAtlas (CircleFibration.restrict F A hK) where
+    PrincipalAtlas (Seifert.restrict F A hK) where
   count := PA.count
-  domain i := CircleFibration.restrictOpen F A hK (PA.domain i)
+  domain i := Seifert.restrictOpen F A hK (PA.domain i)
   covers y := PA.covers y.val
-  chart i := CircleFibration.restrictLocalChart F A hK (PA.domain i) (PA.chart i) (PA.chart_fst i)
+  chart i := Seifert.restrictLocalChart F A hK (PA.domain i) (PA.chart i) (PA.chart_fst i)
   chart_fst _ _ := rfl
   transition i j y := PA.transition i j y.val
   chart_snd i j x hi hj := PA.chart_snd i j x.val.val hi hj
@@ -518,4 +518,4 @@ private def PrincipalAtlas.restrict (PA : PrincipalAtlas F) :
 
 end Restrict
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

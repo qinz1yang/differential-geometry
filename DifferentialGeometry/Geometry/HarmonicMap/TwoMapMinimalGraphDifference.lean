@@ -11,9 +11,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry Bundle
-open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
@@ -234,7 +234,7 @@ theorem two_original_maps_graph_height_difference_on
     (hunit : chartGramBilin g p p₀ N N = 1)
     (hprojN : chartLeadingPlaneProjection g p p₀ b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
         (fun i => (2 : ℝ) * (chartLeadingPlaneProjection g p p₀ b v * b i).re) +
         (chartGramBilin g p p₀ N v) • N)
     {U₁ U₂ : ℂ → M} {a₁ a₂ : ℂ}
@@ -263,7 +263,7 @@ theorem two_original_maps_graph_height_difference_on
       (extChartAt 𝓘(ℝ, E) p (U₂ (r₂ y)) - extChartAt 𝓘(ℝ, E) p p₀)) :
     let xa := extChartAt 𝓘(ℝ, E) p p₀
     let proj := chartLeadingPlaneProjection g p p₀ b
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     (∀ y ∈ O, ∀ t ∈ Icc (0 : ℝ) 1,
       (1 - t) • (xa + lift (y - proj xa) + h₂ y • N) +

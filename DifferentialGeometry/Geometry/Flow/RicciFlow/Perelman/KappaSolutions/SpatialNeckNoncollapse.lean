@@ -12,10 +12,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter _root_.MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u
@@ -28,8 +27,8 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
     ∃ kappa : ℝ, 0 < kappa ∧
       ∀ {X : PointedRiemannianSeq.{u,0,0} (I := ThreeModel)}
         {L : PointedRiemannianManifold.{u,0,0} (I := ThreeModel)} {subseq : ℕ → ℕ}
-        (Phi : PointedRiemannianConvergenceMaps (I := ThreeModel) X L subseq)
-        (C : MetricConvergenceData Phi),
+        (Phi : Convergence.PointedRiemannianConvergenceMaps (I := ThreeModel) X L subseq)
+        (C : Convergence.MetricConvergenceData Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) →
         MetricComplete (I := ThreeModel) L →
         (∀ z : L.M, ∀ᶠ i in atTop, ∃ eps : ℝ,
@@ -42,9 +41,9 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
   obtain ⟨kappa,hkappa,hvolume⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   refine ⟨kappa,hkappa,?_⟩
   intro X L subseq Phi C hcanonical hcomplete hneck
-  have hlim := tensor_noncollapsed_of_eventually_pointed_canonical_convergence_at_mapped_centers
+  have hlim := DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_eventually_pointed_canonical_convergence_at_mapped_centers
     C hcanonical hcomplete kappa ?_
-  · simpa only [ThreeSpace, finrank_euclideanSpace_fin] using hlim
+  · simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace_fin] using hlim
   · intro z r hr
     filter_upwards [hneck z] with i hi
     obtain ⟨eps,⟨nk⟩⟩ := hi
@@ -54,7 +53,7 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr hr
     have hvol := hvolume nk r hr (hcurv _ hcenter)
-    simpa only [ThreeSpace, finrank_euclideanSpace_fin,
+    simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace_fin,
       ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le] using hvol
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

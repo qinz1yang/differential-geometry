@@ -11,8 +11,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [CompactSpace X] {μ : Measure X} [IsFiniteMeasure μ]
@@ -59,7 +59,7 @@ theorem integral_boundedFactorGrid (b : X → ℕ → ℝ) (hcont : ∀ l : ℕ,
     apply MeasureTheory.integrable_finsetSum
     intro e _; exact boundedFactorCell_integrable b hcont n e
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev
 
 end

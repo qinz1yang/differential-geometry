@@ -12,16 +12,14 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem sphere2_antipodal_riemannianEDist_lower (p : SpatialNeckSphere) :
     ENNReal.ofReal Real.pi ≤ riemannianEDistOf (I := 𝓡 2)

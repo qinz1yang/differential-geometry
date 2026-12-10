@@ -15,19 +15,19 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 theorem radialCircleProj_isOpenMap : IsOpenMap radialCircleBundle.proj :=
   radialCircleBundle.isOpenMap_proj
 
 theorem radialRowSet_iff_residualFn_nonpos_of_mem_residualNear {x : carrier.Carrier}
-    (hx : x ∈ radialSlims.residualNear radialResidualFace) :
-    x ∈ radialSlims.rowSet (radialSlims.residualOwner radialResidualFace) ↔
-      radialSlims.residualFn radialResidualFace x ≤ 0 :=
-  SlimPieces.vertexSide (S := radialSlims) (F := radialResidualFace) hx
+    (hx : x ∈ RadialTorusSlimCores.radialSlims.residualNear radialResidualFace) :
+    x ∈ RadialTorusSlimCores.radialSlims.rowSet (RadialTorusSlimCores.radialSlims.residualOwner radialResidualFace) ↔
+      RadialTorusSlimCores.radialSlims.residualFn radialResidualFace x ≤ 0 :=
+  SlimPieces.vertexSide (S := RadialTorusSlimCores.radialSlims) (F := radialResidualFace) hx
 
 theorem radialCut_cornerFacts_nonempty : Nonempty (CornerCutFacts radialCutFaces radialCutRims) :=
   exists_cornerCutFacts (fun (e : radialCutRows.edge.EdgeEnd) => isEmptyElim e)
     (fun (e : radialCutRows.edge.EdgeEnd) => isEmptyElim e)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

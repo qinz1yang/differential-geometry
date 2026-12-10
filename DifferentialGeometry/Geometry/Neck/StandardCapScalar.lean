@@ -19,21 +19,21 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 theorem metricScalarAt_eq_div_of_scaled_inner
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N]
-    {D : ℝ} (gW : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+    {D : ℝ} (gW : SmoothRiemannianMetric ThreeModel (StaticCap.standardCapWindow D))
     (h : SmoothRiemannianMetric ThreeModel N)
-    (J : standardCapWindow D → N) (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
+    (J : StaticCap.standardCapWindow D → N) (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
     {q : ℝ} (hq : 0 < q)
     (hinner : ∀ x v z, gW.inner x v z =
       q * h.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
         (mfderiv ThreeModel ThreeModel J x z))
-    (x : standardCapWindow D) :
+    (x : StaticCap.standardCapWindow D) :
     metricScalarAt gW x = metricScalarAt h (J x) / q := by
   have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ J := by
     obtain ⟨Q, hQng, hQns, hQimm⟩ := hJ.isImmersion
@@ -51,6 +51,6 @@ theorem metricScalarAt_eq_div_of_scaled_inner
   exact metricScalarAt_pullbackMetricOfInjectiveLocalDiffeomorph_scale
     h J hlocal hJ.isEmbedding.injective q hq x
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Neck
 
 end

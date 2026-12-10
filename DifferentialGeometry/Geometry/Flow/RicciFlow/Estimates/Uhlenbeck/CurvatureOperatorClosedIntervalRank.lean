@@ -14,8 +14,6 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_of_uhlenbeck_Icc
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {T : ℝ} (hT : 0 < T) (hcarrier : Icc 0 T ⊆ D.carrier)
     (hregular : Ioo 0 T ⊆ D.regular)

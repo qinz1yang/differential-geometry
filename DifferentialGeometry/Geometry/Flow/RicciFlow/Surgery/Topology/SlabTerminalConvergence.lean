@@ -28,11 +28,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (P : OrientedThreeStage.{u})
@@ -42,7 +42,7 @@ theorem MetricSmoothUpTo.metricDerivNorm_continuousOn
     (gInf gRef : P.Metric) (a : ℕ) :
     ContinuousOn (fun q : ℝ × P.Carrier => metricDerivNorm a (g q.1) gInf gRef q.2)
       (J ×ˢ univ) := by
-  exact continuousOn_metricDerivNorm_of_smoothMetricFamily (I := ThreeModel)
+  exact DerivativeNorm.continuousOn_metricDerivNorm_of_smoothMetricFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis (hg.toSmoothMetricFamilyUpTo P) gInf gRef a
 
 theorem MetricSmoothUpTo.terminal_convergence {g : ℝ → P.Metric} {u v : ℝ}
@@ -50,7 +50,7 @@ theorem MetricSmoothUpTo.terminal_convergence {g : ℝ → P.Metric} {u v : ℝ}
     {K : Set P.Carrier} (hK : IsCompact K) (a : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico u v, ∀ t ∈ Ioo d v, ∀ x ∈ K,
       metricDerivNorm a (g t) (g v) (g v) x < ε := by
-  have h := tendstoUniformlyOn_metricDerivNorm_of_smoothMetricFamily (I := ThreeModel)
+  have h := DerivativeNorm.tendstoUniformlyOn_metricDerivNorm_of_smoothMetricFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis (hg.toSmoothMetricFamilyUpTo P) a huv
     (subset_rfl : Icc u v ⊆ Icc u v) hK
   rw [Metric.tendstoUniformlyOn_iff] at h
@@ -79,15 +79,15 @@ theorem ClosedSlab.endpoint_terminalMetricConverges {u v : ℝ} (G : P.ClosedSla
       ((G.flow.metric v).restrictOpen
         (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularOpen) := by
   let : SecondCountableTopology P.Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let F := G.restrictIncoming le_rfl G.lt le_rfl
   let : LocallyCompactSpace F.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace F.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace F.terminalRegularOpen
   intro K hK a ε hε
   have hc : IsCompact (Subtype.val '' K : Set P.Carrier) := hK.image continuous_subtype_val
   obtain ⟨d, hd, hbound⟩ := G.smoothUpTo.terminal_convergence P G.lt hc a hε
   refine ⟨d, hd, fun t ht x hx => ?_⟩
-  rw [metricDerivNorm_restrictOpen]
+  rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
   exact hbound t ht x.1 ⟨x, hx, rfl⟩
 
 def ClosedSlab.endpointTerminalLimitMetric {u v : ℝ} (G : P.ClosedSlab u v) :
@@ -96,9 +96,10 @@ def ClosedSlab.endpointTerminalLimitMetric {u v : ℝ} (G : P.ClosedSlab u v) :
     (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularOpen
   converges := G.endpoint_terminalMetricConverges P
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -114,7 +115,7 @@ theorem ClosedSlab.endpointTerminalLimitMetric_extendedMetric_of_le
   · rw [IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 end
 
@@ -125,7 +126,8 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -157,7 +159,7 @@ theorem ClosedSlab.mem_scaled_endpoint_closedBall_iff
   rw [A.riemannianEDistOf_endpointTerminalLimitMetric x y]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 end
 end

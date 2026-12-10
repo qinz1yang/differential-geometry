@@ -27,10 +27,10 @@ noncomputable section
 open Bundle Set WithLp
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem fst_eq_affine_of_line {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [MetricSpace Y] (a u : F) (hu : ‖u‖ = 1) (y : Y) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -38,7 +38,7 @@ theorem fst_eq_affine_of_line {F Y : Type*} [NormedAddCommGroup F] [InnerProduct
       (toLp 2 (a + (0 : ℝ) • u, y) : WithLp 2 (F × Y)).fst +
         ((s - 0) / (1 - 0)) • ((toLp 2 (a + (1 : ℝ) • u, y) : WithLp 2 (F × Y)).fst -
           (toLp 2 (a + (0 : ℝ) • u, y) : WithLp 2 (F × Y)).fst) := by
-  refine DifferentialGeometry.MetricGeometry.fst_eq_affine_of_dist_eq_mul (c := fun s => toLp 2 (a + s • u, y))
+  refine DifferentialGeometry.Geometry.Metric.fst_eq_affine_of_dist_eq_mul (c := fun s => toLp 2 (a + s • u, y))
     (lam := 1) one_pos (fun s _ s' _ => ?_) hs
   have h := (WithLp.isometry_prodMk_right (E := F) y).dist_eq (a + s • u) (a + s' • u)
   rw [h, dist_eq_norm, add_sub_add_left_eq_sub, ← sub_smul, norm_smul, hu, mul_one,
@@ -69,4 +69,4 @@ theorem contMDiff_real_splitting_fst
     ContMDiff I 𝓘(ℝ, ℝ) ((r : ℕ∞ω) + 2) (fun x => (e x).fst) :=
   contMDiff_splitting_fst g hr hnorm e
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

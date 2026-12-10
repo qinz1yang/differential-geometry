@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem normal_cube_zpowers_inverseNormalizer (H : Type*) [instH : Group H]
     (r : H) (hr3 : r ^ 3 = 1) (hrn : r ≠ 1) (hn : (Subgroup.zpowers r).Normal) :
@@ -58,4 +58,4 @@ theorem exists_normal_three_of_card_six (H : Type*) [instH : Group H] [instF : F
     omega
   exact ⟨r, hr, Subgroup.normal_of_index_eq_two hi⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

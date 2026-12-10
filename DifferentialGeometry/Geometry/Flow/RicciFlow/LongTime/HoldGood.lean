@@ -5,19 +5,16 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -25,7 +22,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem oldGood_of_single {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem oldGood_of_single {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)

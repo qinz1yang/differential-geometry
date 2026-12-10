@@ -201,7 +201,7 @@ theorem exists_family_linearMap_finrank_ne_two_not_constant :
     omega
 
 
-namespace ContinuousLinearMap
+namespace LinearAlgebra
 
 theorem ne_zero_of_finrank_range {E F : Type*} [TopologicalSpace E] [AddCommMonoid E]
     [Module ℝ E] [TopologicalSpace F] [AddCommMonoid F] [Module ℝ F] (f : E →L[ℝ] F) {k : ℕ}
@@ -213,6 +213,6 @@ theorem ne_zero_of_finrank_range {E F : Type*} [TopologicalSpace E] [AddCommMono
   rw [hb, finrank_bot] at h
   exact hk h.symm
 
-end ContinuousLinearMap
+end LinearAlgebra
 
 end DifferentialGeometry.Analysis

@@ -13,11 +13,13 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace TerminalCorePresentation
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
@@ -80,7 +82,7 @@ theorem truncatedCore_inter_tail_subset_slice
     (c : ConnectedComponents D.slab.terminalRegularOpen)
     (t : P.hornIndex c → ℝ) (ht : ∀ e, 0 < t e) (e : P.hornIndex c) :
     P.truncatedCore c t ∩ P.hornTail c e (t e) ⊆
-      range (fun y : Sphere 2 => P.horn c e (y, t e)) := by
+      range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, t e)) := by
   rintro x ⟨hx, p, hp, hpx⟩
   rcases hx with hx | hx
   · have hpos : 0 < p.2 := lt_of_lt_of_le (ht e) hp.2
@@ -101,10 +103,10 @@ theorem truncatedCore_frontier_subset_slices
     (c : ConnectedComponents D.slab.terminalRegularOpen) (hc : c ∈ P.component)
     (t : P.hornIndex c → ℝ) (ht : ∀ e, 0 < t e) :
     frontier (P.truncatedCore c t) ⊆
-      ⋃ e, range (fun y : Sphere 2 => P.horn c e (y, t e)) := by
+      ⋃ e, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, t e)) := by
   let : Finite (P.hornIndex c) := P.hornIndex_finite c
   let : LocallyPathConnectedSpace D.slab.terminalRegularOpen :=
-    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
+    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   let C : Set D.slab.terminalRegularOpen := {x | ConnectedComponents.mk x = c}
   have hopen : IsOpen C :=
     (isOpen_discrete ({c} : Set (ConnectedComponents D.slab.terminalRegularOpen))).preimage
@@ -118,14 +120,14 @@ theorem truncatedCore_frontier_subset_slices
     (fun e e' hne => P.horn_range_disjoint c e e' hne) (fun e => P.horn_meets_core c e)
     (P.horn_covers_component c hc) t ht
   have hslice : (⋃ e, P.horn c e '' (univ ×ˢ ({t e} : Set ℝ))) =
-      ⋃ e, range (fun y : Sphere 2 => P.horn c e (y, t e)) := by
+      ⋃ e, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, t e)) := by
     ext x
     simp
   simpa only [TerminalCorePresentation.truncatedCore, C, hslice] using hgen.2
 
-end TerminalCorePresentation
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -136,7 +138,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -152,7 +155,7 @@ theorem truncatedRegion_isCompact (t : ∀ c, P.hornIndex c → ℝ) :
 theorem truncatedRegion_frontier_subset_slices (t : ∀ c, P.hornIndex c → ℝ)
     (ht : ∀ c e, 0 < t c e) :
     frontier (P.truncatedRegion t) ⊆
-      ⋃ c ∈ P.component, ⋃ e, range (fun y : Sphere 2 => P.horn c e (y, t c e)) := by
+      ⋃ c ∈ P.component, ⋃ e, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, t c e)) := by
   intro x hx
   have hxK := (P.truncatedRegion_isCompact t).isClosed.frontier_subset hx
   obtain ⟨c, hc, hxC⟩ := mem_iUnion₂.mp hxK
@@ -176,7 +179,7 @@ theorem low_subset_truncatedRegion (t : ∀ c, P.hornIndex c → ℝ) :
 theorem ambient_truncatedRegion_frontier_subset_slices
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e) :
     frontier ((Subtype.val : D.slab.terminalRegularOpen → D.stage.Carrier) '' P.truncatedRegion t) ⊆
-      ⋃ c ∈ P.component, ⋃ e, range (fun y : Sphere 2 => (P.horn c e (y, t c e)).val) := by
+      ⋃ c ∈ P.component, ⋃ e, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (P.horn c e (y, t c e)).val) := by
   erw [← DifferentialGeometry.Topology.Embedding.image_frontier_of_isOpenEmbedding_of_isCompact
     D.slab.terminalRegularOpen.isOpen.isOpenEmbedding_subtypeVal (P.truncatedRegion_isCompact t)]
   rintro x ⟨y, hy, rfl⟩
@@ -184,6 +187,6 @@ theorem ambient_truncatedRegion_frontier_subset_slices
     simpa only [mem_iUnion, mem_range] using P.truncatedRegion_frontier_subset_slices t ht hy
   exact mem_iUnion₂.mpr ⟨c, hc, mem_iUnion.mpr ⟨e, z, congrArg Subtype.val hz⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end

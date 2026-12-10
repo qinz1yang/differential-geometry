@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -78,7 +78,7 @@ theorem exists_unit_product_lift {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs, abs_of_nonneg ht,
       mul_one]
   have hy1 : dist ys (sp.toFun x) = t :=
-    (DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd
+    (DifferentialGeometry.Topology.MetricSpace.WithLp.dist_toLp_eq_dist_of_same_snd
       ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ys (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), a)) < β⁻¹ - β := by
     rw [← hbase]
@@ -156,4 +156,4 @@ theorem exists_offset_lift {p : X} {q : Y} {β : ℝ}
     rw [abs_le] at hd
     constructor <;> linarith [hd.1, hd.2]
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

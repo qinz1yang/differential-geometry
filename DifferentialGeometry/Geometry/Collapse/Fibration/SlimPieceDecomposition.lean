@@ -12,7 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -70,8 +69,8 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
 
 theorem exists_face_halfChart
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) {Tb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
-    {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (hεr : εr < 1 / 2) {Tb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
+    {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hyF : y ∈ C.slimFacePoints)
     (hyT : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs)) :
     ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
@@ -89,7 +88,7 @@ theorem exists_face_halfChart
   have hψs := (C.slimParam_spec i).1
   set U : Set ℝ := C.slimAtlas.dom i ∩ C.slimParam i ⁻¹'
     (G ∩ OT ∩ N ∩ {w | (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0}) with hU
-  have hvopen : IsOpen {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
+  have hvopen : IsOpen {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
       (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0} :=
     isOpen_ne_fun (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).continuous continuous_const
@@ -219,7 +218,7 @@ theorem exists_compact_slim_base_and_interior_domain
       (C.slim_regular hεr) (hfront.trans subset_union_right)
   set Tb := ⋃ r, C.slimAtlas.param (c' r) '' Icc (a r) (b' r) with hTb
   have hch : ∀ y : Tb, ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs Tb,
-      (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
+      (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
     C.slimAtlas.exists_halfChart_of_cover (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
   choose ch hch using hch
   obtain ⟨K₃, hK₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain ⟨ch, hch⟩ hcpt
@@ -241,7 +240,7 @@ theorem exists_compact_slim_base_and_interior_domain
       · exact (hab r).2.2.2 hyF
   have hch' : ∀ y : ↥(Tb ∩ C.slimC3),
       ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
-        (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
+        (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
     rintro ⟨y, hyT, hyC⟩
     by_cases hyi : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 :
         Set C.slimBs)

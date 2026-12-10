@@ -22,7 +22,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def horoCurve (z : ℂ) (t : ℝ) : ℂ := z / (1 - 4 * (t : ℂ) * z)
 
@@ -108,7 +108,7 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 def angleZeroHole (z : ℂ) : ℝ :=
-  halfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeZero z).re - 3 / 2)
+  DifferentialGeometry.Geometry.Euclidean.halfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeZero z).re - 3 / 2)
     (σ.bridgeZero z).im
 
 theorem bridgeZero_eq_twoCircle (z : ℂ) :
@@ -200,7 +200,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     exact this
   have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := 3 / 2) (b := 0) (by norm_num) hA₀pos hB hx' hPd
     hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleZeroHole (horoCurve z t)) = fun t : ℝ => halfArg A₀
+  have he : (fun t : ℝ => σ.angleZeroHole (horoCurve z t)) = fun t : ℝ => DifferentialGeometry.Geometry.Euclidean.halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
         (outerCofactor K (3 / 2) (y t) η₀ (1 / y t))).re - 3 / 2)
       (DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
@@ -237,7 +237,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     linarith
 
 def angleTwoHole (z : ℂ) : ℝ :=
-  negHalfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeTwo z).re - 3 / 2)
+  Analysis.Complex.negHalfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeTwo z).re - 3 / 2)
     (σ.bridgeTwo z).im
 
 theorem isOpen_domTwo : IsOpen σ.domTwo := by
@@ -480,7 +480,7 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     exact σ.bridgeTwo_hole_pos hθ hz
   have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := 3 / 2) (b := -(3 / 2)) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleTwoHole (horoCurve z t)) = fun t : ℝ => negHalfArg A₀
+  have he : (fun t : ℝ => σ.angleTwoHole (horoCurve z t)) = fun t : ℝ => Analysis.Complex.negHalfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
         (innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t)))).re - 3 / 2)
       (DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
@@ -582,15 +582,15 @@ theorem angleZeroHole_le_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
     · exact (innerBridge_im_pos σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1) (σ.etaOne_pos hz.1)
         (σ.cofTwo_pos hz) h).le
   have hβ0 : 0 ≤ σ.angleZeroHole z := by
-    unfold angleZeroHole halfArg
+    unfold angleZeroHole DifferentialGeometry.Geometry.Euclidean.halfArg
     have := Real.arctan_nonneg.2 (div_nonneg hI0 hp0.le)
     linarith
   have hγπ : σ.angleTwoHole z ≤ Real.pi := by
-    unfold angleTwoHole negHalfArg
+    unfold angleTwoHole Analysis.Complex.negHalfArg
     have := Real.arctan_nonneg.2 (div_nonneg hI2 hp2.le)
     linarith
-  have hcos0 := halfArg_cos hG hp0 h0
-  have hcos2 := negHalfArg_cos hG hp2 h2
+  have hcos0 := DifferentialGeometry.Geometry.Euclidean.halfArg_cos hG hp0 h0
+  have hcos2 := Analysis.Complex.negHalfArg_cos hG hp2 h2
   have hR : (σ.bridgeTwo z).re < (σ.bridgeZero z).re := by
     have n0 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZero hz.1)
     have n2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
@@ -603,8 +603,8 @@ theorem angleZeroHole_le_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
     nlinarith
   by_contra hc
   have hlt : σ.angleTwoHole z < σ.angleZeroHole z := not_le.1 hc
-  have hγ0 : 0 ≤ σ.angleTwoHole z := le_of_lt negHalfArg_mem.1
-  have hβπ : σ.angleZeroHole z ≤ Real.pi := (halfArg_mem _ _ _).2.le
+  have hγ0 : 0 ≤ σ.angleTwoHole z := le_of_lt Analysis.Complex.negHalfArg_mem.1
+  have hβπ : σ.angleZeroHole z ≤ Real.pi := (Analysis.Complex.halfArg_mem _ _ _).2.le
   have := Real.cos_le_cos_of_nonneg_of_le_pi hγ0 hβπ hlt.le
   rw [angleZeroHole, angleTwoHole, hcos0, hcos2] at this
   have : (σ.bridgeZero z).re - 3 / 2 ≤ (σ.bridgeTwo z).re - 3 / 2 := by
@@ -714,7 +714,7 @@ theorem cornerZero_eq_bridgeZero {a b : ℝ} (hab : a < b) {z : ℂ} (hz : 0 < z
 
 theorem cornerZero_eq_bridgeTwo (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : ℂ}
     (hz : z ∈ σ.domTwo) (hX : horoX z ≤ a) : σ.cornerZero a b z = σ.bridgeTwo z := by
-  have hp := negHalfArg_polar (σ.holeModulus_pos z) (σ.bridgeTwo_hole_pos hθ hz)
+  have hp := Analysis.Complex.negHalfArg_polar (σ.holeModulus_pos z) (σ.bridgeTwo_hole_pos hθ hz)
     (σ.bridgeTwo_hole_sq hθ hz)
   rw [cornerZero, angleHole, timeCutoff_eq_zero_of_le hab hX]
   simp only [zero_mul, sub_zero, one_mul, zero_add]
@@ -727,7 +727,7 @@ theorem cornerZero_refl_zero {a b : ℝ} (hab : a < b) {z : ℂ} (hX : b ≤ hor
   have e1 : Geometry.Hyperbolic.cuspZeroHeight (σ.refl 0 z) = Geometry.Hyperbolic.cuspZeroHeight z := by
     simp [Geometry.Hyperbolic.cuspZeroHeight, ConeShape.refl, normSq_apply]
   have hβ : σ.angleZeroHole (σ.refl 0 z) = -σ.angleZeroHole z := by
-    rw [angleZeroHole, angleZeroHole, σ.bridgeZero_refl_zero, e1, conj_re, conj_im, halfArg_neg]
+    rw [angleZeroHole, angleZeroHole, σ.bridgeZero_refl_zero, e1, conj_re, conj_im, Analysis.Complex.halfArg_neg]
   rw [cornerZero, cornerZero, angleHole, angleHole, timeCutoff_eq_one_of_le hab hX,
     timeCutoff_eq_one_of_le hab hX', hβ, e1]
   simp only [one_mul, sub_self, zero_mul, add_zero, map_add, map_mul, Complex.conj_ofReal,
@@ -742,7 +742,7 @@ theorem cornerZero_refl_two (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : 
   have e1 := σ.cuspZeroHeight_refl_two hθ hz
   have hγ : σ.angleTwoHole (σ.refl 2 z) = 2 * Real.pi - σ.angleTwoHole z := by
     rw [angleTwoHole, angleTwoHole, σ.bridgeTwo_refl_two hθ hz, e1, conj_re, conj_im,
-      negHalfArg_neg]
+      Analysis.Complex.negHalfArg_neg]
   rw [cornerZero, cornerZero, angleHole, angleHole, timeCutoff_eq_zero_of_le hab hX,
     timeCutoff_eq_zero_of_le hab hX', hγ, e1]
   simp only [zero_mul, sub_zero, one_mul, zero_add, map_add, map_mul, Complex.conj_ofReal,
@@ -751,4 +751,4 @@ theorem cornerZero_refl_two (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : 
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -48,13 +48,11 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
@@ -216,14 +214,14 @@ private theorem smoothRadialMap_mfderiv (A : ℝ) (q : CollapseMap.S2 × ℝ) (v
     mdifferentiableAt_id.prodMap
       ((contDiff_collapseRadius A).contMDiff.mdifferentiable (by decide) q.2)
   have h := congrArg (fun D => D v) (mfderiv_comp (I := CollapseMap.CylinderModel) (I' := CollapseMap.CylinderModel) (I'' := 𝓡 3) q
-    ((DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap_smooth (E := CollapseMap.E3) (n := 2)).mdifferentiable
+    ((DifferentialGeometry.Geometry.Metric.euclideanPolarMap_smooth (E := CollapseMap.E3) (n := 2)).mdifferentiable
       (by decide) _) hprod)
   change mfderiv CollapseMap.CylinderModel (𝓡 3) (smoothRadialMap A) q v =
-    mfderiv CollapseMap.CylinderModel (𝓡 3) DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap
+    mfderiv CollapseMap.CylinderModel (𝓡 3) DifferentialGeometry.Geometry.Metric.euclideanPolarMap
       (q.1, collapseRadius A q.2)
       (mfderiv CollapseMap.CylinderModel CollapseMap.CylinderModel (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v) at h
   rw [radial_product_mfderiv] at h
-  exact h.trans (DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap_mfderiv
+  exact h.trans (DifferentialGeometry.Geometry.Metric.euclideanPolarMap_mfderiv
     (n := 2) (q.1, collapseRadius A q.2) (v.1, deriv (collapseRadius A) q.2 * v.2))
 
 theorem collapseMap_mfderiv_of_tip_lt {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
@@ -285,8 +283,8 @@ private theorem locallyLipschitz_scalarMultiplication :
     LocallyLipschitz (fun q : ℝ × CollapseMap.E3 => q.1 • q.2) :=
   smooth_scalarMultiplication.locallyLipschitz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem locallyLipschitz_ambientClamp (A : ℝ) : LocallyLipschitz (ambientClamp A) := by
   have hpair : LocallyLipschitz (fun q : CollapseMap.E3 × ℝ => (max 0 (collapseRadius A q.2), q.1)) :=
     (lipschitz_ambientScalar A).locallyLipschitz.prodMk
@@ -359,8 +357,8 @@ theorem collapseMap_local_intrinsic_bound {A B : ℝ} (hA : 0 < A) (hAB : 2 * A 
     g k (collapseMap hA hAB) p (continuous_collapseMap hA hAB).continuousAt
     (collapseMap_coordinate_lipschitz hA hAB g k p)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem locallyLipschitz_collapseMap {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (hη : 0 < η) (g : SmoothRiemannianMetric CollapseMap.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     (let cg := g.toContinuousRiemannianMetric

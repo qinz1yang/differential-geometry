@@ -30,18 +30,18 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Module Manifold TopologicalSpace
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev Collar (B : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B
-local instance NativeCoreBoundaryOrientation.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel ((𝓡 2).prod (𝓡∂ 1)) := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH ((𝓡 2).prod (𝓡∂ 1))) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
-local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
+local instance FiniteCap.NativeCoreBoundaryOrientation.instHasSmoothBoundary : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel ((𝓡 2).prod (𝓡∂ 1)) := productHalfSpaceBoundaryModel
+private local instance : Nonempty (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH ((𝓡 2).prod (𝓡∂ 1))) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
+local instance FiniteCap.NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) X) := BoundaryManifold.chartedSpace (I := ((𝓡 2).prod (𝓡∂ 1)))
-local instance NativeCoreBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
+local instance FiniteCap.NativeCoreBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) X) := BoundaryManifold.isManifold (I := ((𝓡 2).prod (𝓡∂ 1)))
-abbrev NativeCoreBoundaryOrientation.Ball (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
-local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
+abbrev FiniteCap.NativeCoreBoundaryOrientation.Ball (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
+local instance FiniteCap.NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.isManifold (I := 𝓡∂ 3)
@@ -179,7 +179,7 @@ def nativeCoreBoundaryAttachingDiffeomorph (b : ι × Bool) :
     letI := closedBall_isManifold hL
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L) ≃ₘ⟮𝓡 2, 𝓡 2⟯ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
+    BoundaryManifold (𝓡∂ 3) (FiniteCap.NativeCoreBoundaryOrientation.Ball L) ≃ₘ⟮𝓡 2, 𝓡 2⟯ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
@@ -191,7 +191,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_apply (b : ι × Bool) :
     letI := closedBall_isManifold hL
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
+    ∀ x : BoundaryManifold (𝓡∂ 3) (FiniteCap.NativeCoreBoundaryOrientation.Ball L),
       (nativeCoreBoundaryAttachingDiffeomorph I hdim hδ f hf hdisj hs hL b x).val.val =
         cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj
           ⟨b, closedBallBoundaryDiffeomorph hL x⟩ := by
@@ -208,7 +208,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_coherence (b : ι × Bool) :
     letI := closedBall_isManifold hL
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
+    ∀ x : BoundaryManifold (𝓡∂ 3) (FiniteCap.NativeCoreBoundaryOrientation.Ball L),
       finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x.val⟩ =
         finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
           (nativeCoreBoundaryAttachingDiffeomorph I hdim hδ f hf hdisj hs hL b x).val.val := by
@@ -235,7 +235,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_reverses_orientation (b : ι × B
     letI := closedBall_isManifold hL
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
+    ∀ x : BoundaryManifold (𝓡∂ 3) (FiniteCap.NativeCoreBoundaryOrientation.Ball L),
       tangentOrientationEquiv ((nativeCoreBoundaryAttachingDiffeomorph I hdim hδ f hf hdisj hs hL b).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
         ((closedBallBoundarySmoothOrientation hL (oE b)).val x) =
           -(nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val

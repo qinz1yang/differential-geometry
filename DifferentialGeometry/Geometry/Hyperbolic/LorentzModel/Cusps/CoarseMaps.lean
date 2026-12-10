@@ -14,12 +14,12 @@ public section
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.CuspCoarseMaps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary Busemann
-open BoundaryStabilizer CuspTruncation MatchedCusps TranslatedCusps PseudoIsometry
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Busemann
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary PseudoIsometry
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ Λ : Subgroup (PO n 1)} {f : Γ ≃* Λ} {r : ℝ}
 
@@ -233,7 +233,7 @@ theorem exists_twoSided_pseudoIsometry (T : MatchedTruncation hn Γ Λ f r)
   obtain ⟨Φ, Ψ, E, E', hΦu, hΨu, hΦe, hΨe, hE, hE', hleft, hright, hΦ, hΨ⟩ :=
     exists_twoSided_uniform_maps T hΓ hΛ hre hgeomΓ hgeomΛ
   obtain ⟨K, C, C', hq, hq'⟩ :=
-    DifferentialGeometry.MetricSpace.exists_isQuasiIsometry_of_twoSided_uniformCoarseInverse
+    DifferentialGeometry.Topology.CoarseGeometry.MetricSpace.exists_isQuasiIsometry_of_twoSided_uniformCoarseInverse
       hΦu hΨu hE hE' hleft hright
   exact ⟨Φ, Ψ, K, C, C', E, E', ⟨hq.hK, hq.hC, hq.upper, hq.lower⟩,
     ⟨hq'.hK, hq'.hC, hq'.upper, hq'.lower⟩, hΦu, hΨu, hΦe, hΨe, hleft, hright, hΦ, hΨ⟩
@@ -246,28 +246,28 @@ theorem exists_equivariant_controlled_boundary_extension
     (hgeomΛ : ∀ x : HUpper n, ElementaryGeometry hn (Margulis.smallSubgroup hn Λ ε x)) :
     ∃ (Φ : HUpper n → HUpper n) (K C : ℝ) (φ : BoundaryH n ≃ₜ BoundaryH n),
       UniformContinuous Φ ∧ IsPseudoIsometry K C Φ ∧ IsFEquivariant f hn Φ ∧
-      BoundaryDistortion.HasCrossRatioControl φ ∧
-      BoundaryDistortion.HasCrossRatioControl φ.symm ∧
+      LorentzModel.Boundary.HasCrossRatioControl φ ∧
+      LorentzModel.Boundary.HasCrossRatioControl φ.symm ∧
       (∀ (γ : Γ) (ξ : BoundaryH n),
         φ ((poBoundaryMulAction hn).smul (γ : PO n 1) ξ) =
           (poBoundaryMulAction hn).smul (f γ : PO n 1) (φ ξ)) ∧
-      (∀ ξ : BoundaryH n, BoundaryTopology.ConvergesToBoundary
-        (fun k : ℕ => Φ (BoundaryTopology.geodesicRay ξ (k : ℝ))) (φ ξ)) := by
+      (∀ ξ : BoundaryH n, LorentzModel.Boundary.Topology.ConvergesToBoundary
+        (fun k : ℕ => Φ (LorentzModel.Boundary.Topology.geodesicRay ξ (k : ℝ))) (φ ξ)) := by
   obtain ⟨Φ, Ψ, K, C, C', E, E', hPI, hPI', hΦu, _, hΦe, _, hleft, hright, _, _⟩ :=
     exists_twoSided_pseudoIsometry T hΓ hΛ hre hgeomΓ hgeomΛ
-  refine ⟨Φ, K, C, BoundaryHomeomorph.bExtHomeomorph hPI hPI' hleft hright hn,
+  refine ⟨Φ, K, C, LorentzModel.Boundary.bExtHomeomorph hPI hPI' hleft hright hn,
     hΦu, hPI, hΦe,
-    BoundaryDistortion.bExtHomeomorph_hasCrossRatioControl hPI hPI' hleft hright hn,
-    BoundaryDistortion.bExtHomeomorph_symm_hasCrossRatioControl hPI hPI' hleft hright hn,
+    LorentzModel.Boundary.bExtHomeomorph_hasCrossRatioControl hPI hPI' hleft hright hn,
+    LorentzModel.Boundary.bExtHomeomorph_symm_hasCrossRatioControl hPI hPI' hleft hright hn,
     ?_, ?_⟩
   · intro γ ξ
-    simp only [BoundaryHomeomorph.bExtHomeomorph_apply]
-    exact BoundaryExtension.bExt_equivariant hPI
-      (BoundaryHomeomorph.gromovCauchy_image_ray hPI hn) hn hΦe γ ξ
+    simp only [LorentzModel.Boundary.bExtHomeomorph_apply]
+    exact LorentzModel.Boundary.bExt_equivariant hPI
+      (LorentzModel.Boundary.gromovCauchy_image_ray hPI hn) hn hΦe γ ξ
   · intro ξ
-    rw [BoundaryHomeomorph.bExtHomeomorph_apply]
+    rw [LorentzModel.Boundary.bExtHomeomorph_apply]
     simpa only [MorseStability.rayTo_basepointH_eq_geodesicRay] using
-      BoundaryExtension.bExt_spec (BoundaryHomeomorph.gromovCauchy_image_ray hPI hn) ξ
+      LorentzModel.Boundary.bExt_spec (LorentzModel.Boundary.gromovCauchy_image_ray hPI hn) ξ
 
 theorem exists_equivariant_homeomorph_boundary_extension
     (T : MatchedTruncation hn Γ Λ f r)
@@ -280,10 +280,10 @@ theorem exists_equivariant_homeomorph_boundary_extension
       (∀ (γ : Γ) (ξ : BoundaryH n),
         φ ((poBoundaryMulAction hn).smul (γ : PO n 1) ξ) =
           (poBoundaryMulAction hn).smul (f γ : PO n 1) (φ ξ)) ∧
-      (∀ ξ : BoundaryH n, BoundaryTopology.ConvergesToBoundary
-        (fun k : ℕ => Φ (BoundaryTopology.geodesicRay ξ (k : ℝ))) (φ ξ)) := by
+      (∀ ξ : BoundaryH n, LorentzModel.Boundary.Topology.ConvergesToBoundary
+        (fun k : ℕ => Φ (LorentzModel.Boundary.Topology.geodesicRay ξ (k : ℝ))) (φ ξ)) := by
   obtain ⟨Φ, K, C, φ, hΦu, hPI, hΦe, _, _, hφe, hφc⟩ :=
     exists_equivariant_controlled_boundary_extension T hΓ hΛ hre hgeomΓ hgeomΛ
   exact ⟨Φ, K, C, φ, hΦu, hPI, hΦe, hφe, hφc⟩
 
-end DifferentialGeometry.CuspCoarseMaps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

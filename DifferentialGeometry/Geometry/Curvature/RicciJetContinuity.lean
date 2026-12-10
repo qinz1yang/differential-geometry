@@ -10,8 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -26,7 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
     (v : TangentSpace I q) {ε' : ℝ} (hε' : 0 < ε') :
     ∃ δ : ℝ, 0 < δ ∧ ∀ u : SmoothRiemannianMetric I M,
-      (∀ a : ℕ, a ≤ 2 → metricDerivNorm a u G G q < δ) →
+      (∀ a : ℕ, a ≤ 2 → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a u G G q < δ) →
       |ricciTensor u q v v - ricciTensor G q v v| < ε' ∧
         |u.inner q v v - G.inner q v v| < ε' := by
   classical
@@ -38,7 +37,7 @@ theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
     simp only [add_sub_cancel_right]
     exact Finset.single_le_sum (fun i _ => hnorm i)
       (Finset.mem_range.mpr (show a < 3 by omega))
-  obtain ⟨C, hC, hRic⟩ := ricciSub_le_dNorm G q (1 / 2) B (by norm_num) hB v v
+  obtain ⟨C, hC, hRic⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ricciSub_le_dNorm G q (1 / 2) B (by norm_num) hB v v
   have hGnn (w : TangentSpace I q) : 0 ≤ G.inner q w w := by
     by_cases hw : w = 0
     · simp [hw]
@@ -54,10 +53,10 @@ theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
     ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_left _ _)
   have hδ4 : δ ≤ ε' / (G.inner q v v + 1) :=
     ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_right _ _)
-  have hsmall (a : ℕ) (ha : a ≤ 2) : metricDerivNorm a u G G q ≤ δ := (hu a ha).le
+  have hsmall (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a u G G q ≤ δ := (hu a ha).le
   have hdiff (w : TangentSpace I q) :
       |u.inner q w w - G.inner q w w| ≤ δ * G.inner q w w := by
-    have hd := metricDifference_abs_le u G G q w w
+    have hd := DifferentialGeometry.Geometry.Metric.Convergence.metricDifference_abs_le u G G q w w
     rw [mul_assoc, Real.mul_self_sqrt (hGnn w)] at hd
     exact hd.trans (mul_le_mul_of_nonneg_right (hsmall 0 (by omega)) (hGnn w))
   have hlowu (w : TangentSpace I q) : (1 / 2) * G.inner q w w ≤ u.inner q w w := by
@@ -66,14 +65,14 @@ theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
   have hlowG (w : TangentSpace I q) : (1 / 2) * G.inner q w w ≤ G.inner q w w := by
     nlinarith [hGnn w]
   have hbu (a : ℕ) (ha : a ≤ 2) : metricCovDerivNorm a u G q ≤ B := by
-    have hh := covNorm_le_add a u G G q
+    have hh := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add a u G G q
     have hs := hself a ha
     have he := (hsmall a ha).trans hδ2
     linarith
   have hbG (a : ℕ) (ha : a ≤ 2) : metricCovDerivNorm a G G q ≤ B := by
     linarith [hself a ha]
   have hric := hRic u G hlowu hlowG hbu hbG
-  have hsum : (∑ a ∈ Finset.range 3, metricDerivNorm a u G G q) ≤ 3 * δ := by
+  have hsum : (∑ a ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a u G G q) ≤ 3 * δ := by
     calc _ ≤ ∑ _a ∈ Finset.range 3, δ := Finset.sum_le_sum (fun a ha =>
           hsmall a (by have := Finset.mem_range.mp ha; omega))
       _ = _ := by simp

@@ -26,7 +26,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_endpoint_representatives_of_complete_local_comparison
     {X ι : Type*} [MetricSpace X] [CompleteSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -103,7 +103,7 @@ theorem PairedAngleComparison.exists_directions_of_complete_local_comparison
     exact (hpacket.cross q (mem_singleton q) j l hjl _ hs _ ht).trans_le
       (hbound (j, s) (l, t))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -112,7 +112,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_isGδ_orthogonal_direction_frames_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
@@ -188,7 +188,7 @@ theorem exists_dense_isGδ_orthogonal_direction_frames_of_local_comparison_and_d
     (Eventually.of_forall (fun k i j hij s t => (hcross k i j hij s t).le))
   exact ⟨v, hvopp, hvcross⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -197,7 +197,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_global_tangent_dimH_and_directions_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -230,11 +230,11 @@ theorem exists_global_tangent_dimH_and_directions_of_local_comparison_and_dimH
   obtain ⟨hT, hdir, hgeo⟩ := hpoint q
   exact ⟨hT, hdir.le, hgeo⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_euclidean_tangents_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -294,4 +294,4 @@ theorem exists_dense_euclidean_tangents_of_local_comparison_and_dimH
     obtain ⟨v, hopposite, hcross⟩ := hframe q hq
     exact hpointwise q v hopposite (fun i j hij => hcross i j hij true true)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

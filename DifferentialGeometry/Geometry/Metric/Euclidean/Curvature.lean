@@ -14,8 +14,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
-open DifferentialGeometry.Tensor.Coordinates
+open Connection Curvature
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]

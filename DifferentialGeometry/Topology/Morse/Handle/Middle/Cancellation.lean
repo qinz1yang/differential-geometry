@@ -12,7 +12,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 namespace DifferentialGeometry.Topology
@@ -326,15 +326,15 @@ theorem exists_lowered_stage (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
       exact B.hlev y ⟨by linarith [hy.1], hy.2⟩
     have hreach : ∀ y : EuclideanSpace ℝ (Fin (ℓ + 1)), y ≠ 0 → ∃ s, 0 ≤ s ∧
         f (B.D.flow s ((B.D.chart q hqc).χ ((B.D.chart q hqc).sphereParam B.ε
-          (Handle.reidx y)))) ≤ B.c := by
+          (Morse.Handle.Middle.Configuration.reidx y)))) ≤ B.c := by
       intro y hy
       refine ⟨f q - B.ε - B.c, by rw [hfq]; linarith, ?_⟩
-      have hw : (Handle.reidx y : Fin (B.D.chart q hqc).k → ℝ) ≠ 0 := by
+      have hw : (Morse.Handle.Middle.Configuration.reidx y : Fin (B.D.chart q hqc).k → ℝ) ≠ 0 := by
         intro h0
         apply hy
         ext i
         have := congrFun h0 ⟨i.1, by rw [hk]; exact i.2⟩
-        simp only [Handle.reidx, i.isLt, dite_true] at this
+        simp only [Morse.Handle.Middle.Configuration.reidx, i.isLt, dite_true] at this
         exact this
       have hmem := (B.D.chart q hqc).sphereParam_mem_leftModelSphere hBε.le hw
       have hsub' := B.D.leftSphere_subset_level hf.smooth q hqc (hRB q hqc)
@@ -538,18 +538,18 @@ theorem exists_merged_stage (B : BlockConfig I f a b ℓ) {q₂ : M} (hq₂ : q�
         hχ₂ hqc hμ₀ hε₀ hε₁ (by linarith [hrm₀ q hqc]) (by linarith [(hεr q hqc).2])
         (by rw [hgq]; exact hcβ₀) (by rw [hqβ]; linarith) hsub ?_ y hy).symm
       intro w hw
-      have hw' : (Handle.reidx w : Fin (D₀.chart q hqc).k → ℝ) ≠ 0 := by
+      have hw' : (Morse.Handle.Middle.Configuration.reidx w : Fin (D₀.chart q hqc).k → ℝ) ≠ 0 := by
         intro h0
         apply hw
         ext j
         have := congrFun h0 ⟨j, by rw [hμ₀]; exact j.isLt⟩
         have hj : (j : ℕ) ≤ ℓ := Nat.lt_succ_iff.mp j.isLt
-        simpa [Handle.reidx, hj] using this
+        simpa [Morse.Handle.Middle.Configuration.reidx, hj] using this
       have hz := GradientLikeStrip.f_chart_of_mem_leftModelSphere' hqc (hrm₀ q hqc)
         ((D₀.chart q hqc).sphereParam_mem_leftModelSphere hε₀.le hw')
       refine ⟨g q - ε₀ - B.c, by linarith, ?_⟩
       have hfl := GradientLikeStrip.f_flow_eq_sub_of_levels (D := D₀) hg.smooth
-        (x := (D₀.chart q hqc).χ ((D₀.chart q hqc).sphereParam ε₀ (Handle.reidx w)))
+        (x := (D₀.chart q hqc).χ ((D₀.chart q hqc).sphereParam ε₀ (Morse.Handle.Middle.Configuration.reidx w)))
         (T := g q - ε₀ - B.c) (by rw [hz, hgq]; constructor <;> linarith)
         (by rw [hz]; constructor <;> linarith) (by
           intro y hy
@@ -595,8 +595,8 @@ theorem exists_merged_stage (B : BlockConfig I f a b ℓ) {q₂ : M} (hq₂ : q�
 theorem exists_slide_classes (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n) (hV₀ : PathConnectedSpace (f ⁻¹' {a})) {q₁ q₂ : M}
     (hq₁ : q₁ ∈ B.upperIndexCriticalPoints) (hq₂ : q₂ ∈ B.upperIndexCriticalPoints) (hne : q₁ ≠ q₂) {δ : ℤ} (hδ : δ = 1 ∨ δ = -1)
-    (gD' : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
-      (ULift.down ⁻¹' diskSphere (ℓ + 1)) (ℓ + 1)) (hgD' : Handle.isGen gD') :
+    (gD' : Homology.relativeHomology Homology.integerCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
+      (ULift.down ⁻¹' diskSphere (ℓ + 1)) (ℓ + 1)) (hgD' : Morse.Handle.Middle.Homology.isGen gD') :
     ∃ g : M → ℝ, ModifiedWithin f a b g ∧ MorseStrip I g a b ∧ sameCritIn I f g a b ∧
       ModifiedWithin f B.c b g ∧
       ∃ B' : BlockConfig I g a b ℓ, B'.crit = B.crit ∧ B'.c = B.c ∧ B'.α = B.α ∧ B'.ε ≤ B.ε ∧
@@ -604,17 +604,17 @@ theorem exists_slide_classes (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
           (B'.D.chart x hx').k = (B.D.chart x hx).k) ∧
         (∃ φ : M → ℝ, Continuous φ ∧ (∃ m M₀ : ℝ, 0 < m ∧ ∀ x, m ≤ φ x ∧ φ x ≤ M₀) ∧
           ∀ z, f z ≤ B.c → B'.D.V z = φ z • B.D.V z) ∧
-        Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
-            (B'.D.leftSphereMap q₁ (ℓ + 1) B'.ε B.c) (Handle.boundaryGen gD') =
-          Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
-              (B.D.leftSphereMap q₁ (ℓ + 1) B.ε B.c) (Handle.boundaryGen gD') +
-            δ • Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
-              (B.D.leftSphereMap q₂ (ℓ + 1) B.ε B.c) (Handle.boundaryGen gD') ∧
+        Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
+            (B'.D.leftSphereMap q₁ (ℓ + 1) B'.ε B.c) (Morse.Handle.Middle.Homology.boundaryGen gD') =
+          Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
+              (B.D.leftSphereMap q₁ (ℓ + 1) B.ε B.c) (Morse.Handle.Middle.Homology.boundaryGen gD') +
+            δ • Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
+              (B.D.leftSphereMap q₂ (ℓ + 1) B.ε B.c) (Morse.Handle.Middle.Homology.boundaryGen gD') ∧
         ∀ q ∈ B.upperIndexCriticalPoints, q ≠ q₁ →
-          Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
-              (B'.D.leftSphereMap q (ℓ + 1) B'.ε B.c) (Handle.boundaryGen gD') =
-            Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
-              (B.D.leftSphereMap q (ℓ + 1) B.ε B.c) (Handle.boundaryGen gD') := by
+          Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
+              (B'.D.leftSphereMap q (ℓ + 1) B'.ε B.c) (Morse.Handle.Middle.Homology.boundaryGen gD') =
+            Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a})
+              (B.D.leftSphereMap q (ℓ + 1) B.ε B.c) (Morse.Handle.Middle.Homology.boundaryGen gD') := by
   classical
   have hq₁c : q₁ ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq₁).1
   have hq₂c : q₂ ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq₂).1
@@ -683,14 +683,14 @@ theorem exists_slide_classes (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
       · intro h; exact absurd h.2 (not_le.2 hx.1)
     · simp only [mem_preimage, hmod₁c.eqOn hx]
   have hsing : g₁ ⁻¹' {a} = f ⁻¹' {a} := hmod₁.preimage_singleton_left
-  have hSne : ∀ z ∈ SingularPair.unitSphere ℓ, z ≠ 0 := by
+  have hSne : ∀ z ∈ Homology.Spheres.unitSphere ℓ, z ≠ 0 := by
     intro z hz h
     subst h
     simp at hz
   have key : ∀ {F G : EuclideanSpace ℝ (Fin (ℓ + 1)) → M}, (∀ y, y ≠ 0 → F y = G y) →
-      Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a}) F (Handle.boundaryGen gD') =
-        Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a}) G (Handle.boundaryGen gD') :=
-    fun h => Handle.sphereClass_congr _ _ (fun z hz => h z (hSne z hz)) _
+      Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a}) F (Morse.Handle.Middle.Homology.boundaryGen gD') =
+        Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a}) G (Morse.Handle.Middle.Homology.boundaryGen gD') :=
+    fun h => Morse.Handle.Middle.Homology.sphereClass_congr _ _ (fun z hz => h z (hSne z hz)) _
   have hclass' := hclass
   rw [hIcc, hsing] at hclass'
   refine ⟨g, hmod₁.trans hmod₂, hg, hsame₁.trans hmod₁ hsame₂, hmod₁c.trans hmod₂c, B', hB'crit,
@@ -768,22 +768,22 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
   have hq₁₀ : q₁ ∈ B₀.upperIndexCriticalPoints := by rw [hQ₀]; exact hq₁
   have hq₂₀ : q₂ ∈ B₀.upperIndexCriticalPoints := by rw [hQ₀]; exact hq₂
   have hp₀₀ : p₀ ∈ B₀.lowerIndexCriticalPoints := by rw [hP₀]; exact hp₀
-  obtain ⟨gD', hgD', hgS⟩ := Handle.exists_disc_generator.{u_2} ℓ (by omega)
-  have hgen : ∃ gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift.{u_2} (Disk ℓ)))
-      (ULift.down ⁻¹' diskSphere ℓ) ℓ, Handle.isGen gD := by
+  obtain ⟨gD', hgD', hgS⟩ := Morse.Handle.Middle.Homology.exists_disc_generator.{u_2} ℓ (by omega)
+  have hgen : ∃ gD : Homology.relativeHomology Homology.integerCoefficients (TopCat.of (ULift.{u_2} (Disk ℓ)))
+      (ULift.down ⁻¹' diskSphere ℓ) ℓ, Morse.Handle.Middle.Homology.isGen gD := by
     obtain ⟨k, hk⟩ : ∃ k, ℓ = k + 1 := ⟨ℓ - 1, by omega⟩
     subst hk
-    obtain ⟨g, hg, -⟩ := Handle.exists_disc_generator k (by omega)
+    obtain ⟨g, hg, -⟩ := Morse.Handle.Middle.Homology.exists_disc_generator k (by omega)
     exact ⟨g, hg⟩
   obtain ⟨gD, hgD⟩ := hgen
   obtain ⟨s₀, hs₀, hsum₀⟩ := B₀.sphereClass_eq_sum hf htr₀ (by omega)
-    (by rw [hα₀, hεB₀]; exact hε₁a) (Handle.boundaryGen gD') hgS gD hgD
+    (by rw [hα₀, hεB₀]; exact hε₁a) (Morse.Handle.Middle.Homology.boundaryGen gD') hgS gD hgD
   obtain ⟨g, hmod, hg, hsame, hmodc, B', hcrit', hc', hα', hε', hchart', hφ', hcl₁, hcl⟩ :=
     B₀.exists_slide_classes hf hℓ hℓn hV₀ hq₁₀ hq₂₀ hne hs gD' hgD'
   obtain ⟨B'', hcrit'', htr'', hc'', hα'', -, hε'', hchart'', hsph'', hφ''⟩ :=
     B'.exists_transverse hg
   obtain ⟨s₂, hs₂, hsum₂⟩ := B''.sphereClass_eq_sum hg htr'' (by omega)
-    (by rw [hα'', hα', hα₀]; linarith only [hε₁a, hε', hε'', hεB₀]) (Handle.boundaryGen gD') hgS gD hgD
+    (by rw [hα'', hα', hα₀]; linarith only [hε₁a, hε', hε'', hεB₀]) (Morse.Handle.Middle.Homology.boundaryGen gD') hgS gD hgD
   have hgf : ∀ y, f y ≤ B₀.c → g y = f y := fun y hy =>
     hmodc.eqOn (show y ∈ (f ⁻¹' Ioo B₀.c b)ᶜ from fun h => absurd hy (not_le.2 h.1))
   have hXc : g ⁻¹' Icc a B₀.c = f ⁻¹' Icc a B₀.c := by
@@ -827,8 +827,8 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
       (∃ φ : M → ℝ, Continuous φ ∧ (∃ m M₀ : ℝ, 0 < m ∧ ∀ x, m ≤ φ x ∧ φ x ≤ M₀) ∧
         ∀ z, f z ≤ B₀.α → D₂.V z = φ z • B₀.D.V z) →
       (∀ y, g y ≤ B₀.α - ε₂ → ∀ x hx, y ∉ D₂.smallBall x hx) →
-      ∀ p ∈ B₀.lowerIndexCriticalPoints, Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (D₂.leftDiscMap p ℓ ε₂ a) gD =
-        Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
+      ∀ p ∈ B₀.lowerIndexCriticalPoints, Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (D₂.leftDiscMap p ℓ ε₂ a) gD =
+        Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
     intro c₂ D₂ hc₂ ε₂ hε₂ hε₂B hχ hrm₂ hφ hU₂ p hp
     subst hc₂
     obtain ⟨hpc, hpidx⟩ := (BlockConfig.mem_lowerIndexCriticalPoints B₀).1 hp
@@ -846,8 +846,8 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
     rw [max_eq_left hε₂B, hfp, hα₀, hεB₀]
     exact hε₁a
   have hdisc'' : ∀ p ∈ B₀.lowerIndexCriticalPoints,
-      Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B''.D.leftDiscMap p ℓ B''.ε a) gD =
-        Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
+      Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B''.D.leftDiscMap p ℓ B''.ε a) gD =
+        Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
     refine hdisc B''.crit B''.D (hcrit''.trans hcrit') B''.ε B''.hε (hε''.trans hε')
       (fun x hx hx'' => ?_) B''.hrm ?_ (fun y hy x hx => hlow g B'' y (by rw [hα'', hα']; exact hy) x hx)
     · have hx' : x ∈ B'.crit := by rw [hcrit']; exact hx
@@ -866,20 +866,20 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
       rw [hφ₂ z (by rw [hgz, hα']; exact hz), hφ₁ z hz', smul_smul]
   have hmain : ∀ q ∈ B.upperIndexCriticalPoints,
       ∑ p ∈ B.lowerIndexCriticalPoints, (s₂ * B''.count p q) •
-          Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD =
+          Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD =
         ∑ p ∈ B.lowerIndexCriticalPoints, (s₀ * colOp (B₀.count p) q₁ q₂ s q) •
-          Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
+          Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD := by
     intro q hq
     have hq'' : q ∈ B''.upperIndexCriticalPoints := by rw [hQ'']; exact hq
     have hq' : q ∈ B'.upperIndexCriticalPoints := by rw [hQ']; exact hq
     have hq0 : q ∈ B₀.upperIndexCriticalPoints := by rw [hQ₀]; exact hq
     have e2 := hsum₂ q hq''
     rw [hc'', hc', hXc, hV, hP''] at e2
-    have hS : Handle.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
-          (B''.D.leftSphereMap q (ℓ + 1) B''.ε B₀.c) (Handle.boundaryGen gD') =
-        Handle.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
-          (B'.D.leftSphereMap q (ℓ + 1) B'.ε B₀.c) (Handle.boundaryGen gD') := by
-      refine Handle.sphereClass_congr _ _ (fun z hz => ?_) _
+    have hS : Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
+          (B''.D.leftSphereMap q (ℓ + 1) B''.ε B₀.c) (Morse.Handle.Middle.Homology.boundaryGen gD') =
+        Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
+          (B'.D.leftSphereMap q (ℓ + 1) B'.ε B₀.c) (Morse.Handle.Middle.Homology.boundaryGen gD') := by
+      refine Morse.Handle.Middle.Homology.sphereClass_congr _ _ (fun z hz => ?_) _
       have hz0 : z ≠ 0 := by
         intro h0
         rw [h0] at hz
@@ -887,14 +887,14 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
       have := hsph'' q hq' z hz0
       rwa [hc'] at this
     calc ∑ p ∈ B.lowerIndexCriticalPoints, (s₂ * B''.count p q) •
-          Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD
+          Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B₀.D.leftDiscMap p ℓ B₀.ε a) gD
         = ∑ p ∈ B.lowerIndexCriticalPoints, (s₂ * B''.count p q) •
-          Handle.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B''.D.leftDiscMap p ℓ B''.ε a) gD :=
+          Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a}) (B''.D.leftDiscMap p ℓ B''.ε a) gD :=
           Finset.sum_congr rfl (fun p hp => by rw [hdisc'' p (by rw [hP₀]; exact hp)])
-      _ = Handle.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
-          (B''.D.leftSphereMap q (ℓ + 1) B''.ε B₀.c) (Handle.boundaryGen gD') := e2.symm
-      _ = Handle.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
-          (B'.D.leftSphereMap q (ℓ + 1) B'.ε B₀.c) (Handle.boundaryGen gD') := hS
+      _ = Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
+          (B''.D.leftSphereMap q (ℓ + 1) B''.ε B₀.c) (Morse.Handle.Middle.Homology.boundaryGen gD') := e2.symm
+      _ = Morse.Handle.Middle.Homology.sphereClass (f ⁻¹' Icc a B₀.c) (f ⁻¹' {a})
+          (B'.D.leftSphereMap q (ℓ + 1) B'.ε B₀.c) (Morse.Handle.Middle.Homology.boundaryGen gD') := hS
       _ = _ := by
         by_cases hqq : q = q₁
         · rw [hqq, hcl₁, hsum₀ q₁ hq₁₀, hsum₀ q₂ hq₂₀, hP₀]
@@ -1329,8 +1329,8 @@ theorem simplyConnected_level_diff_leftSphere (hf : MorseStrip I f a b)
       EuclideanSpace.single j (Real.sqrt (2 * B.ε))
     let y : Fin n → ℝ := recombine (B.D.chart q hqc).hk 0 v
     have hy : y ∈ (B.D.chart q hqc).rightModelSphere B.ε := by
-      refine ⟨DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine _ _ _, ?_⟩
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine]
+      refine ⟨DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine _ _ _, ?_⟩
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine]
       have hv : ‖v‖ = Real.sqrt (2 * B.ε) := by
         simp only [v, PiLp.norm_single, Real.norm_eq_abs]
         exact abs_of_nonneg (Real.sqrt_nonneg _)

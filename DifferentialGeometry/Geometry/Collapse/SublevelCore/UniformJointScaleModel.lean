@@ -11,17 +11,17 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,15 +41,15 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
     [∀ b, CompleteSpace (N b)]
     [∀ b, IsContinuousRiemannianBundle E (fun x : N b => TangentSpace I x)]
     [∀ b, T2Space (TangentBundle I (N b))] [mC : ∀ b, MetricSpace (C b)]
-    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, IsMetricNorm (I := I) (gN b))
+    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (gN b))
     (hsecN : ∀ b x, SectionalBoundedBelowAt (gN b) x 0)
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
       Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b) ∧
         (∃ jm : ∀ j, PartialDiffeomorph I I (N b) (M (a (k j))) ∞, (∀ j, jm j (n b) = z (k j)) ∧
@@ -58,7 +58,7 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
               Set (N b)) ⊆ (jm (l + i₀)).source,
             ∀ K : Set (⟨Metric.ball (n b) r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens (N b)),
               IsCompact K → MetricCPConvergenceOn K 1
-                (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
+                (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
                   (scaleMetric ((ρ (a (k (l + i₀))) (z (k (l + i₀))))⁻¹ ^ 2)
                     (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k (l + i₀))))))
                 ((gN b).restrictOpen _) ((gN b).restrictOpen _)) ∧
@@ -112,7 +112,7 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
     (M := fun j => M (a (k j))) (fun j => g (a (k j))) (fun j => hmetric (a (k j)))
     (fun j => ρ (a (k j)) (z (k j))) (fun j => hρ _ _) hGH (Hc b) (hcone b) Hb hHb hsec
     hδ hδ1 hε hε1 he he1
-  have hGH' : @PointedGHConverges (fun j => M (a (k j)))
+  have hGH' : @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
       (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
       (N b) (mN b) (fun j => jm j (n b)) (n b) := by
     have hf : (fun j => jm j (n b)) = fun j => z (k j) := funext hjn
@@ -130,7 +130,7 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
     hdim (gN b) (hgN b) (hsecN b) (n b) (Hc b) (hcone b)
     (fun j => scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ _ _)) 2)
       (g (a (k j))))
-    (fun j => isMetricNorm_of_riemannianBundle _) jm hGH' hA1 Hb hHb
+    (fun j => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle _) jm hGH' hA1 Hb hHb
     (fun i y hy => hsec i y (hjn i ▸ hy))
   set R : ℝ := max (max R₁ R₂) T with hRdef
   have hR1 : R₁ ≤ R := (le_max_left _ _).trans (le_max_left _ _)
@@ -163,15 +163,15 @@ theorem exists_uniform_radius_ball_model_type {mdim : ℕ}
     [∀ b, CompleteSpace (N b)]
     [∀ b, IsContinuousRiemannianBundle E (fun x : N b => TangentSpace I x)]
     [∀ b, T2Space (TangentBundle I (N b))] [mC : ∀ b, MetricSpace (C b)]
-    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, IsMetricNorm (I := I) (gN b))
+    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (gN b))
     (hsecN : ∀ b x, SectionalBoundedBelowAt (gN b) x 0)
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
       Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b) ∧
         (∃ jm : ∀ j, PartialDiffeomorph I I (N b) (M (a (k j))) ∞, (∀ j, jm j (n b) = z (k j)) ∧
@@ -180,7 +180,7 @@ theorem exists_uniform_radius_ball_model_type {mdim : ℕ}
               Set (N b)) ⊆ (jm (l + i₀)).source,
             ∀ K : Set (⟨Metric.ball (n b) r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens (N b)),
               IsCompact K → MetricCPConvergenceOn K 1
-                (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
+                (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
                   (scaleMetric ((ρ (a (k (l + i₀))) (z (k (l + i₀))))⁻¹ ^ 2)
                     (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k (l + i₀))))))
                 ((gN b).restrictOpen _) ((gN b).restrictOpen _)) ∧

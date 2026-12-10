@@ -8,11 +8,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Rad
 
 noncomputable section
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open Hyperbolic (HUpper LorVec lorB tc)
-open HyperbolicBoundary (BoundaryH)
-open AsymptoticRays (rayTo dirTo)
+open DifferentialGeometry.Hyperbolic (HUpper LorVec lorB tc)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.AsymptoticRays (rayTo dirTo)
 
 variable {n : ℕ}
 
@@ -117,12 +117,12 @@ theorem isPathConnected_setOf_dist_axisFoot_eq
 
 section Quotient
 
-open ProjectiveOrthogonalGroup (PO)
-open HyperbolicBoundary (poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (poBoundaryMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-local instance TubeLevel.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance TubeLevel.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) Γ
 
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
 local notation "q" => Quotient.mk (MulAction.orbitRel Γ (HUpper (m + 1)))
@@ -149,4 +149,4 @@ theorem isPathConnected_setOf_quotientAxisDistance_eq
 
 end Quotient
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

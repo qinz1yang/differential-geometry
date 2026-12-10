@@ -12,15 +12,14 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse Set Filter
+open Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hband_of_canonicalLateCore {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hband_of_canonicalLateCore {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : CanonicalLateCore F ε C1 C2) :
     ∀ A : ℝ, 1 < A → ∀ rbar : ℝ, 0 < rbar → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
@@ -28,26 +27,26 @@ theorem hband_of_canonicalLateCore {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → rbar * Real.sqrt t < r → 2 * r ^ 2 < (t : ℝ) →
           hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε := by
   intro A hA rbar _
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h A (zero_lt_one.trans hA)
   exact ⟨K₁, T, hK₁, hT, fun n t p r hTt _ ht hs hv y hy hK _ => hB n t p r hTt ht hs hv y hy hK⟩
 
-theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem selected_of_pureClass {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A : ℝ}
     (hP6' : ∀ (ind : ℕ → ℕ),
-      let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
         (r : ℕ → ℝ), (∀ k, 0 < r k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tn k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tn k : ℝ)) →
         (∀ k, hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤
-          ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - r k ^ 2) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -79,18 +78,18 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) < (Kh k).time j.succ) ∧
           ∀ k : ℕ, (k : ℝ) + 1 < R k) ∨
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧ (σ k : ℝ) < (Kh k).horizon) ∨
-        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+        (∀ k, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ε C1 C2 (y k), W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M)) →
       False) :
     ∀ (ind : ℕ → ℕ),
-      let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
         (r : ℕ → ℝ), (∀ k, 0 < r k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tn k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tn k : ℝ)) →
         (∀ k, hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤
-          ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - r k ^ 2) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -126,7 +125,7 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
         (∀ k, (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < (σ (φ k) : ℝ) ∧
           (σ (φ k) : ℝ) < (Kh (φ k)).horizon) ∨
-        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh (φ k)).stageMetric
+        (∀ k, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh (φ k)).stageMetric
             ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
           W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R (φ k) ≤ M) → False := by
@@ -144,7 +143,7 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroom.comp hφt) (hradii.comp hφt) hcls
-  have hpos := ObservedHistory.exists_strictMono_interior_or_boundary (Kh := Kh) σ y hsel
+  have hpos := EventData.ObservedHistory.exists_strictMono_interior_or_boundary (Kh := Kh) σ y hsel
   obtain ⟨ψ, hψ, hcls⟩ := hpos
   rcases hcls with hev | hfin | hbd
   · rcases DifferentialGeometry.Topology.Sequences.exists_strict_mono_lt_or_bdd
@@ -155,19 +154,19 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr (Or.inl hbd)))
 
-theorem canonicalLateCore_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_pureClass {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6' : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-      let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
         (r : ℕ → ℝ), (∀ k, 0 < r k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tn k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tn k : ℝ)) →
         (∀ k, hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤
-          ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - r k ^ 2) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -199,7 +198,7 @@ theorem canonicalLateCore_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metri
           (σ k : ℝ) < (Kh k).time j.succ) ∧
           ∀ k : ℕ, (k : ℝ) + 1 < R k) ∨
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧ (σ k : ℝ) < (Kh k).horizon) ∨
-        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+        (∀ k, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ε C1 C2 (y k), W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M)) →
       False) :

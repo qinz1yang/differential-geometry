@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Integration
 
 noncomputable section
 
@@ -98,7 +97,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private theorem neg_mul_le_abs_of_mem_unit_interval (a x : ℝ)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : -a * x ≤ |a| := by
@@ -199,7 +198,7 @@ theorem integrable_mul_exp_neg_mul_dist_of_exponential_ball_growth
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   exact hx.trans (by simpa only [Real.norm_eq_abs] using le_abs_self K)
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 
@@ -208,7 +207,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem integrable_exp_neg_mul_of_dist_sub_le_of_exponential_ball_growth
     {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
@@ -253,7 +252,7 @@ theorem integrable_mul_exp_neg_mul_of_dist_sub_le_of_exponential_ball_growth
     μ q hC hdecay hgap hball hρ hlower
   exact hg.bdd_mul hf hbound
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 
@@ -262,12 +261,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -279,8 +277,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem integrable_exp_neg_mul_of_riemannianEDistOf_sub_le [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -305,13 +303,13 @@ theorem integrable_exp_neg_mul_of_riemannianEDistOf_sub_le [ConnectedSpace M]
     (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
   let : MetricSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hdist (x : M) : dist p x = (riemannianEDistOf (I := I) g p x).toReal := by
     rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
-    exact DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+    exact DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
       (I := I) (M := M) p x
   let C : ℝ≥0∞ :=
     (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ
@@ -335,8 +333,8 @@ theorem integrable_exp_neg_mul_of_riemannianEDistOf_sub_le [ConnectedSpace M]
     (riemannianVolumeMeasure (I := I) (M := M) g) p (measure_ne_top _ _) hdecay hgap hball hρ
   simpa only [hdist] using hlower
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem integrable_exp_neg_mul_riemannianEDistOf [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -353,7 +351,7 @@ theorem integrable_exp_neg_mul_riemannianEDistOf [ConnectedSpace M]
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   have hcont : Continuous (fun x => riemannianEDistOf (I := I) g p x) := by
     simpa only [riemannianEDistOf] using
-      DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p
+      DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p
   have hcontReal : Continuous (fun x => (riemannianEDistOf (I := I) g p x).toReal) :=
     ENNReal.continuousOn_toReal.comp_continuous hcont
       (fun x => riemannianEDistOf_ne_top (I := I) g p x)
@@ -361,7 +359,7 @@ theorem integrable_exp_neg_mul_riemannianEDistOf [ConnectedSpace M]
     hcontReal.measurable.aemeasurable (offset := 0)
     (Filter.Eventually.of_forall fun x => by simp)
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end
 
@@ -370,10 +368,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -385,8 +383,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 local instance DistanceExponential.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem integrable_sq_of_exp_riemannianDistance_bound
     [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g) (p : M)
@@ -418,8 +416,8 @@ theorem integrable_sq_of_exp_riemannianDistance_bound
     abs_of_pos (mul_pos (Real.exp_pos _) (Real.exp_pos _))]
   exact heta.trans_eq hrewrite
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem integrable_mul_sq_of_exp_riemannianDistance_bound
     [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g) (p : M)
@@ -437,4 +435,4 @@ theorem integrable_mul_sq_of_exp_riemannianDistance_bound
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (integrable_sq_of_exp_riemannianDistance_bound g hcomplete p hq hRic hgap hη hbound).bdd_mul hf hK
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

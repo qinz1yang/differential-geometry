@@ -5,33 +5,24 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConn
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg
     riemannianFiberNormSq_add_le riemannianFiberNormSq_sub_le)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Coefficients
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,17 +40,17 @@ theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient
       ∀ (g gm : SmoothRiemannianMetric I M)
         (P : SmoothCcTensor g 0 2) {δ : ℝ},
         δ ≤ 1 / 3 → 0 ≤ δ →
-        gFibreOpBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ →
         (∀ (y : M) (v w : TangentSpace I y),
           gm.inner y v w =
             g.inner y v w + ccTensorBilinSymm (I := I) g P y v w) →
         ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g 4 4 x
-          ((ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x) ≤ K := by
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x) ≤ K := by
   refine ⟨(27 / 4 : ℝ) * (Module.finrank ℝ E : ℝ) ^ 5, by positivity, ?_⟩
   intro g gm P δ hδ_le hδ0 hP htie x
-  exact DifferentialGeometry.Geometry.Connection.ricciConnectionPrincipalCoefficient_fiberNormSq_le
+  exact DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionPrincipalCoefficient_fiberNormSq_le
     (I := I) (M := M) g gm hδ0 hδ_le hP htie x
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -70,14 +61,14 @@ theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiber
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ}, δ ≤ 1 / 3 → 0 ≤ δ →
-        ∀ (hTδ : gFibreOpBound (I := I) (M := M) g
+        ∀ (hTδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-          (hδZ : gFibreOpBound (I := I) (M := M) g
+          (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g
               (0 : SmoothCcTensor g 0 2)) δ)
           {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-            ((ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g
+            ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hTδ hδZ s) T).toSection x) ≤
           (K * (δ / (1 - δ))) ^ 2 := by
   obtain ⟨KD, hKD0, hKD⟩ := exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient_le (I := I) (M := M)
@@ -95,29 +86,29 @@ theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiber
         g.inner y v w + ccTensorBilinSymm (I := I) g P y v w :=
     fun y v w => metricPerturbationPath_inner_of_mem
       (I := I) g T 0 hTδ hδZ hsmem y v w
-  have hP : gFibreOpBound (I := I) (M := M) g
+  have hP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hTδ hδZ hs.1 hs.2 using 1
     ring
-  have hA := ricciConnectionDifferenceDerivativeTransposedCoefficient_fiberNormSq_le (I := I) (M := M) g T hT
+  have hA := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient_fiberNormSq_le (I := I) (M := M) g T hT
     hδ_lt hδ0 hTδ hδZ s hs x
   have hD := hKD g gm P hδ_le hδ0 hP htie x
-  have hc := riemannianFiberNormSq_compRS_le_mul
+  have hc := OperatorField.riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 4 4 2 x
-    ((ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T).toSection x)
-    ((ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x)
-  rw [← operatorFieldComposition_toSection] at hc
+    ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T).toSection x)
+    ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x)
+  rw [← OperatorField.operatorFieldComposition_toSection] at hc
   have hprod := mul_le_mul hA hD
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 4 x _)
     (sq_nonneg (2 * deTurckTermFibreConst (Module.finrank ℝ E) *
       (δ / (1 - δ))))
   calc
     _ ≤ riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-          ((ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T).toSection x) *
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g 4 4 x
-          ((ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x) := by
-      simpa only [ricciConnectionDifferenceTopOrderCoefficient, gm] using hc
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm).toSection x) := by
+      simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient, gm] using hc
     _ ≤ (2 * deTurckTermFibreConst (Module.finrank ℝ E) *
           (δ / (1 - δ))) ^ 2 * KD := hprod
     _ ≤ (2 * deTurckTermFibreConst (Module.finrank ℝ E) *
@@ -136,17 +127,17 @@ theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ}, δ ≤ 1 / 3 → 0 ≤ δ →
-        ∀ (hδ : gFibreOpBound (I := I) (M := M) g
+        ∀ (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-          (hδZ : gFibreOpBound (I := I) (M := M) g
+          (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g
               (0 : SmoothCcTensor g 0 2)) δ)
           {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
         let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
         riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-            ((lieDecomposition2 (I := I) (M := M) g T hδ hδZ s +
+            ((Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hδ hδZ s +
               (-2 * s : ℝ) •
-                ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
           (K * (δ / (1 - δ) ^ 2)) ^ 2 := by
   obtain ⟨KR, hKR0, hR⟩ := exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiberNormSq_le (I := I) (M := M)
   let KL := 4 * deTurckTermFibreConst (Module.finrank ℝ E)
@@ -172,15 +163,15 @@ theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
     (mul_nonneg hKR0 hr1) (mul_le_mul_of_nonneg_left hr12 hKR0) 2)
   have hRs : riemannianFiberNormSq (I := I) (M := M) g 4 2 x
       (((-2 * s : ℝ) •
-        ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
         4 * (KR * r2) ^ 2 := by
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-      DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul]
     calc
       (-2 * s) ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-          ((ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) ≤
         4 * riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-          ((ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) := by
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x) := by
             apply mul_le_mul_of_nonneg_right
               (by nlinarith [hs.1, hs.2])
               (riemannianFiberNormSq_nonneg
@@ -189,9 +180,9 @@ theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
         mul_le_mul_of_nonneg_left hR2 (by norm_num)
   have hsum := riemannianFiberNormSq_add_le
     (I := I) (M := M) g 4 2 x
-    ((lieDecomposition2 (I := I) (M := M) g T hδ hδZ s).toSection x)
+    ((Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hδ hδZ s).toSection x)
     (((-2 * s : ℝ) •
-      ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T).toSection x)
   have htarget : (Real.sqrt K0 * r2) ^ 2 = K0 * r2 ^ 2 := by
     rw [mul_pow, Real.sq_sqrt hK0]
   rw [htarget]
@@ -200,6 +191,6 @@ theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
     Pi.add_apply] at hsum ⊢
   linarith
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Coefficients
 
 end

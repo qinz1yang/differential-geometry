@@ -14,8 +14,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -37,7 +37,7 @@ private theorem PartialStandardSolution.terminal_edist_le
   have hquad : ∀ z : (EuclideanSpace ℝ (Fin 3)), ∀ v : TangentSpace (𝓡 3) z,
       (S.metric t).inner z v v ≤ (1 : ℝ) * (S.metric a).inner z v v := by
     intro z v
-    have hanti := Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+    have hanti := RicciFlow.Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
       S.toSolutionOn S.isSolutionOn hslab hreg (fun s hs z v => by
         change 0 ≤ metricRicciAt (S.metric s) z (vec2 v v)
         rw [metricRicciAt_apply_eq_ricciTensor]
@@ -56,7 +56,7 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
           metricScalarAt (S.metric t) y ≤ A) →
         ∀ m : ℕ, ∀ s ∈ Icc (t - tau / 2) t,
           ∀ y ∈ riemannianClosedBallOf (S.metric t) p r,
-            curvDerivNorm (I := 𝓡 3) m (S.metric s) y ≤ C m := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := 𝓡 3) m (S.metric s) y ≤ C m := by
   let B := max A 1
   have hB : 0 < B := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   let K := 100 * (T * B / tau)
@@ -90,7 +90,7 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
     exact (S.complete a (hdom ⟨le_rfl, hat.le⟩)).closedEBall_isCompact y rho
   have hcurv : ∀ v ∈ Icc a t, ∀ z : (EuclideanSpace ℝ (Fin 3)),
       riemannianEDistOf (S.metric a) y z ≤ ENNReal.ofReal (rad / Real.sqrt K) →
-        curvDerivNormSq (I := 𝓡 3) 0 (S.metric v) z ≤ K ^ 2 := by
+        CurvatureOperator.Derivatives.curvDerivNormSq (I := 𝓡 3) 0 (S.metric v) z ≤ K ^ 2 := by
     intro v hv z hz
     rw [hrad_eq] at hz
     have hzR : z ∈ riemannianClosedBallOf (S.metric t) p R := by
@@ -127,7 +127,7 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
       _ ≤ 100 ^ 2 * metricScalarAt (S.metric v) z ^ 2 := hRm
       _ ≤ 100 ^ 2 * (T * B / tau) ^ 2 := mul_le_mul_of_nonneg_left hsq (sq_nonneg _)
       _ = K ^ 2 := by dsimp only [K]; ring
-  have hshi := Perelman.KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets
+  have hshi := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets
     S.toSolutionOn S.isSolutionOn (by simp) hat hK hrad hdom hreg y hball hcurv
     m s ⟨by dsimp [a]; linarith only [htau, hs.1], hs.2⟩ y
     (by rw [riemannianEDistOf_self]; exact bot_le)
@@ -147,9 +147,8 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -161,7 +160,7 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
         (∀ y ∈ riemannianClosedBallOf (S.metric t) p R,
           metricScalarAt (S.metric t) y ≤ A) →
         ∀ y ∈ riemannianClosedBallOf (S.metric t) p r,
-          HasInjRadiusAt (S.pointedFlow.atTime t) y eta := by
+          Bounds.HasInjRadiusAt (S.pointedFlow.atTime t) y eta := by
   let B := max A 1
   have hB : 0 < B := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   let K := 100 ^ 2 * B ^ 2
@@ -187,7 +186,7 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
       _ = 1 := by norm_num
   have hkappa : 0 < standardParabolicNoncollapseCoeff / 1000000 :=
     div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity
+  obtain ⟨iota, hiota, hinj⟩ := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity
     (I := 𝓡 3) hkappa
   refine ⟨iota * rho, mul_pos hiota hrho, ?_⟩
   intro S t ht htaut ht1 p hscalar y hy
@@ -210,14 +209,14 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
         (sq_le_sq₀ (by linarith : 0 ≤ metricScalarAt (S.metric t) z) hB.le |>.mpr hRz)
         (by positivity))
     exact (mul_le_mul_of_nonneg_left hbound (pow_nonneg hrho.le 4)).trans hscaled
-  let ball : FlowMetricBall S.toSolutionOn ⟨t, ht⟩ := ⟨y, rho, hrho⟩
+  let ball : Noncollapsing.FlowMetricBall S.toSolutionOn ⟨t, ht⟩ := ⟨y, rho, hrho⟩
   have hvol := (S.spatially_noncollapsed_of_time_ge ⟨t, ht⟩ htaut ht1 ball hrhotau hcurv).2
   have hvol' : ENNReal.ofReal ((standardParabolicNoncollapseCoeff / 1000000) *
       rho ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≤ riemannianVolumeMeasure (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (S.metric t) (riemannianBallOf (S.metric t) y rho) := by
     rw [ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hrho.le]
     exact hvol
-  exact hasInjRadiusAt_of_expMap_injOn (S.pointedFlow.atTime t) y (mul_pos hiota hrho)
+  exact Bounds.hasInjRadiusAt_of_expMap_injOn (S.pointedFlow.atTime t) y (mul_pos hiota hrho)
     (hinj (EuclideanSpace ℝ (Fin 3)) (S.metric t) (S.complete t ht) y rho hrho hcurv hvol')
 
 end DifferentialGeometry.RicciFlow
@@ -226,7 +225,7 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -251,10 +250,10 @@ theorem exists_standard_terminal_pairwise_metric_approximation_within_radius
         ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
           ∃ F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞,
             F (point (phi k)) = point (phi l) ∧
-            Nonempty (PartialDiffeomorphMetricApproximation
+            Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf ((S (phi k)).metric (time (phi k))) (point (phi k)) r)
               eps m F ((S (phi k)).metric (time (phi k))) ((S (phi l)).metric (time (phi l)))) ∧
-            Nonempty (PartialDiffeomorphMetricApproximation
+            Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf ((S (phi l)).metric (time (phi l))) (point (phi l)) r)
               eps m F.symm ((S (phi l)).metric (time (phi l))) ((S (phi k)).metric (time (phi k)))) := by
   let Y := standardTerminalMetricSequence S time point
@@ -298,8 +297,8 @@ theorem exists_standard_terminal_pointed_convergence_within_radius
     ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ radius : ℕ → ℝ,
       (∀ k, 0 < radius k ∧ radius k < rho) ∧ Tendsto radius atTop (𝓝 rho) ∧
       ∃ L : PointedRiemannianManifold (𝓡 3),
-      ∃ maps : PointedRiemannianConvergenceMaps X L phi,
-      ∃ C : PointedRiemannianConverges X L phi maps,
+      ∃ maps : Convergence.PointedRiemannianConvergenceMaps X L phi,
+      ∃ C : Convergence.PointedRiemannianConverges X L phi maps,
         (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
         (∀ k, maps.target k = riemannianBallOf ((S (phi k)).metric (time (phi k)))
           (point (phi k)) (radius k)) ∧
@@ -325,8 +324,8 @@ theorem exists_standard_terminal_pointed_convergence_within_radius
   have hconn : ∀ k, ConnectedSpace (Y.obj k).M := fun _ => by
     change ConnectedSpace (EuclideanSpace ℝ (Fin 3))
     infer_instance
-  let P : ∀ k, ProperMetricOn (Y.obj k) := fun k =>
-    properMetricOn (Y.obj k) (hc.complete k) (hconn k)
+  let P : ∀ k, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn (Y.obj k) := fun k =>
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.properMetricOn (Y.obj k) (hc.complete k) (hconn k)
   obtain ⟨g, hg, radius, hrad, hradlim, L, maps, C, hcanonical, htargets, hradial, hmetrics⟩ :=
     exists_pointed_convergence_within_radius_and_radial_bound (I := 𝓡 3) P hrho (by
       intro r hr hrrho eps heps heps1 m

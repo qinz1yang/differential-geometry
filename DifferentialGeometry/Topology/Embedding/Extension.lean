@@ -116,7 +116,7 @@ end
 section
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Embedding
 
 open Set Filter
 
@@ -201,7 +201,7 @@ private theorem exists_contDiff_extension_halfspace_local
     exact ⟨mem_univ _, hz⟩
   exact hGeq.comp_tendsto ht
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Embedding
 
 namespace Manifold
 
@@ -282,7 +282,7 @@ theorem IsImmersionAtOfComplement.exists_contDiffOn_local_extension_halfspace
       ContDiffOn ℝ ∞ G U ∧ ∀ y, f y ∈ U → G (f y) = g y := by
   apply h.exists_contDiffOn_local_extension_of_model_extension hf hg
   intro W φ z hW hφ hz
-  exact DifferentialGeometry.Analysis.exists_contDiff_extension_halfspace_local hW hφ hz
+  exact DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_halfspace_local hW hφ hz
 
 theorem IsSmoothEmbedding.exists_contDiffOn_local_extension_halfspace
     {d : ℕ} {M : Type*} [TopologicalSpace M]
@@ -394,7 +394,7 @@ private theorem exists_contDiff_extension_prod_halfspace_chart
     rw [I.image_eq]
     exact ⟨hq.1.2, hq.2.2⟩
   obtain ⟨H, hH, hHeq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_extension_prod_halfspace_local
+    DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_prod_halfspace_local
       (isOpen_univ.prod hB) hread (show (p, (c.extend I) x) ∈ univ ×ˢ B from ⟨mem_univ _, hxB⟩)
   refine ⟨H, hH, ?_⟩
   have ht : Tendsto (fun q : P × M => (q.1, (c.extend I) q.2)) (𝓝 (p, x))
@@ -481,7 +481,7 @@ theorem IsImmersionAtOfComplement.exists_contDiffOn_local_extension_prod_halfspa
   apply h.exists_contDiffOn_local_extension_of_model_extension hf hg
   intro W φ z hW hφ hz
   rw [ModelWithCorners.range_prod, (𝓘(ℝ, P)).range_eq_univ] at hφ ⊢
-  exact DifferentialGeometry.Analysis.exists_contDiff_extension_prod_halfspace_local hW hφ hz
+  exact DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_prod_halfspace_local hW hφ hz
 
 theorem IsSmoothEmbedding.exists_contDiffOn_local_extension_prod_halfspace
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]

@@ -13,14 +13,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace OrientedThreeStage
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_initial_curvature_bound (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ η K : ℝ, 0 < η ∧ ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.metric 0 = g →
@@ -35,6 +36,7 @@ theorem exists_uniform_initial_curvature_bound (P : OrientedThreeStage.{u}) (g :
 
 
 namespace IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
@@ -66,6 +68,6 @@ theorem exists_uniform_initial_canonicalOn_derivativeBoundOn (P : OrientedThreeS
     ⟨fun _ _ _ _ => G.canonicalOn_of_scalar_le (hle qcan hq s G hG),
       fun _ => G.derivativeBoundOn_of_scalar_le (hle qcan hq s G hG)⟩⟩
 
-end OrientedThreeStage
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

@@ -27,13 +27,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem inner_riemannOp_localPullMetric_le
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (x : M) {K : ℝ}
-    (hRm : Real.sqrt (Tensor0SBundle.normSq0S g (f x) 4
+    (hRm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g (f x) 4
       (metricRm04At g (f x))) ≤ K)
     (X Y : TangentSpace I x) :
     let gPull := localPullMetric g f hf
     gPull.inner x (riemannOp (leviCivitaConnection gPull) x X Y Y) X ≤
       K * gPull.inner x X X * gPull.inner x Y Y := by
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis g (f x)
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g (f x)
   have hbound := riemann_quad_le g basis hON hRm
     (mfderiv I J f x X) (mfderiv I J f x Y)
   change (localPullMetric g f hf).inner x

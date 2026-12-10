@@ -31,10 +31,9 @@ namespace DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -43,8 +42,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem calabiDist_sharp_hess_support_on_minimizing_lens
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -70,22 +69,22 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
   let r : Real := (riemannianEDist I O x).toReal
   have hdist_ne : riemannianEDist I O x ≠ 0 := by
     intro hzero
-    exact hOx (riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
+    exact hOx (Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
   have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
-  obtain ⟨v, hexp, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm O x hfin
+  obtain ⟨v, hexp, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
   obtain ⟨tail, _hleft, hell⟩ :=
     exists_calabiTail_fraction (I := I) g hEnorm v hexp hlen hr rfl s hs hs_half
   let rho : M → Real := fun y =>
-    tail.initialLength + branchRadius (I := I) g tail.branch y
+    tail.initialLength + Exponential.Inverse.branchRadius (I := I) g tail.branch y
   have hrad_x :
-      branchRadius (I := I) g tail.branch x = tail.terminalLength := by
+      Exponential.Inverse.branchRadius (I := I) g tail.branch x = tail.terminalLength := by
     calc
-      branchRadius (I := I) g tail.branch x =
-          branchRadius (I := I) g tail.branch
+      Exponential.Inverse.branchRadius (I := I) g tail.branch x =
+          Exponential.Inverse.branchRadius (I := I) g tail.branch
             (expMapIntrinsic (I := I) g hEnorm tail.splitPoint tail.endpointVector) :=
-        congrArg (branchRadius (I := I) g tail.branch) tail.exp_eq.symm
+        congrArg (Exponential.Inverse.branchRadius (I := I) g tail.branch) tail.exp_eq.symm
       _ = Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector) :=
-        branchRadius_exp (I := I) tail.branch tail.source_mem
+        Exponential.Inverse.branchRadius_exp (I := I) tail.branch tail.source_mem
       _ = tail.terminalLength := tail.endpointVector_norm
   have hrho_x : rho x = r := by
     dsimp only [rho]
@@ -93,14 +92,14 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
   have hupper : ∀ᶠ y in nhds x, (riemannianEDist I O y).toReal ≤ rho y := by
     filter_upwards [tail.branch.hom.open_target.mem_nhds tail.target_mem] with y hy
     have hdist : riemannianEDist I O y ≤
-        ENNReal.ofReal tail.initialLength + ENNReal.ofReal (branchRadius (I := I) g tail.branch y) :=
+        ENNReal.ofReal tail.initialLength + ENNReal.ofReal (Exponential.Inverse.branchRadius (I := I) g tail.branch y) :=
       Manifold.riemannianEDist_triangle.trans
         (add_le_add tail.initial_edist.le (tail.branch.edist_le_radius hy))
     have hreal := ENNReal.toReal_mono
       (ENNReal.add_ne_top.mpr ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩) hdist
     rwa [ENNReal.toReal_add ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top,
       ENNReal.toReal_ofReal tail.initialLength_nonneg,
-      ENNReal.toReal_ofReal (show 0 ≤ branchRadius (I := I) g tail.branch y
+      ENNReal.toReal_ofReal (show 0 ≤ Exponential.Inverse.branchRadius (I := I) g tail.branch y
         from Real.sqrt_nonneg _)] at hreal
   have hpx_upper :
       riemannianEDist I tail.splitPoint x ≤ ENNReal.ofReal tail.terminalLength := by
@@ -162,7 +161,7 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
     have hed :
         riemannianEDist I (eta 0) (eta tail.terminalLength) ≤
           ENNReal.ofReal (arcLength (I := I) g eta 0 tail.terminalLength) :=
-      Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
+      Comparison.Variation.Curve.riemannianEDist_le_arcLength
         (I := I) g tail.terminalLength_pos.le heta
         (fun t _ => hEnorm (eta t) _)
     have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
@@ -171,7 +170,7 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
         ENNReal.toReal_ofReal heta_nonneg] at hreal
       exact hreal
     dsimp only [gamma]
-    rw [arcLength_radial (I := I) g hEnorm tail.splitPoint e,
+    rw [HalfSquaredDistance.arcLength_radial (I := I) g hEnorm tail.splitPoint e,
       he_unit, Real.sqrt_one, sub_zero, mul_one]
     exact hell_le
   have hsrc :
@@ -186,7 +185,7 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
     apply hsec (gamma t)
     have hleft : riemannianEDist I tail.splitPoint (gamma t) ≤ ENNReal.ofReal t := by
       simpa only [intrinsicGeodesic_zero, he_unit, Real.sqrt_one, one_mul, sub_zero] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint e
+        Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint e
           (s := (0 : ℝ)) (t := t) ht.1
     have hright : riemannianEDist I (gamma t) x ≤ ENNReal.ofReal (tail.terminalLength - t) := by
       calc
@@ -195,7 +194,7 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
           congrArg (riemannianEDist I (gamma t)) hend.symm
         _ ≤ ENNReal.ofReal (tail.terminalLength - t) := by
           simpa only [he_unit, Real.sqrt_one, one_mul] using
-            intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint e
+            Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint e
               (s := t) (t := tail.terminalLength) ht.2
     refine le_antisymm ?_ Manifold.riemannianEDist_triangle
     have htriangle : riemannianEDist I O (gamma t) ≤
@@ -220,19 +219,19 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
     rw [hscale, ← expMapIntrinsic_def]
     exact tail.exp_eq
   have hcomp :=
-    Geometry.Riemannian.branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
+    Comparison.Toponogov.branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
       (I := I) g hEnorm tail.splitPoint e tail.terminalLength tail.branch tail.terminalLength_pos he_unit
         hsrc hmin hsec_tail
   rw [hend'] at hcomp
   obtain ⟨U, hUopen, hxU, hbrU⟩ :=
-    branchRadius_open (I := I) tail.branch tail.source_mem
+    Exponential.Inverse.branchRadius_open (I := I) tail.branch tail.source_mem
       (Real.sqrt_pos.mp (tail.endpointVector_norm.symm ▸ tail.terminalLength_pos))
   rw [tail.exp_eq] at hxU
   have hhess := hessFun_add_const (I := I) g tail.initialLength hUopen hbrU hxU
   have hbrDiff := (hbrU x hxU).contMDiffAt (hUopen.mem_nhds hxU) |>.mdifferentiableAt
     (by simp)
   have hgrad : gradientFun (I := I) g rho x =
-      gradientFun (I := I) g (branchRadius (I := I) g tail.branch) x := by
+      gradientFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
     dsimp only [rho]
     rw [gradientFun_add (I := I) g mdifferentiableAt_const hbrDiff,
       gradientFun_const, zero_add]
@@ -240,7 +239,7 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
     hrho_x, hupper, ?_⟩
   intro Y
   change hessFun (I := I) g
-    (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x Y Y ≤ _
+    (fun y => tail.initialLength + Exponential.Inverse.branchRadius (I := I) g tail.branch y) x Y Y ≤ _
   rw [hhess, hgrad, ← hell]
   exact hcomp Y
 
@@ -261,10 +260,9 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -275,8 +273,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -297,18 +295,18 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q u
   have hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
     intrinsicGeodesic_contMDiff (I := I) g hEnorm q u
-  have hgeo : Geometry.Riemannian.Geodesic.IsGeodesic (I := I) g gamma :=
+  have hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := I) g gamma :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm q u
   have hspeed (t : ℝ) : g.inner (gamma t)
-      (curveVelocity (I := I) gamma t) (curveVelocity (I := I) gamma t) = 1 := by
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
+      (ParallelTransport.curveVelocity (I := I) gamma t) (ParallelTransport.curveVelocity (I := I) gamma t) = 1 := by
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
   have hdistCont : Continuous (fun t => (riemannianEDist I p (gamma t)).toReal) := by
     apply continuous_iff_continuousAt.mpr
     intro t
-    apply (ENNReal.continuousAt_toReal (riemannianEDist_ne_top (I := I) p (gamma t))).comp
+    apply (ENNReal.continuousAt_toReal (Exponential.riemannianEDist_ne_top (I := I) p (gamma t))).comp
       (f := fun z : ℝ => riemannianEDist I p (gamma z))
     simpa only [Function.comp_def, riemannianEDist_comm] using
-      ((continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
+      ((Exponential.continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
   apply convexOn_of_approx_lower_support
     (f := fun t => t ^ 2 - (riemannianEDist I p (gamma t)).toReal ^ 2) hD
     ((continuous_id.pow 2).sub (hdistCont.pow 2)).continuousOn
@@ -344,10 +342,10 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
       linarith
     have hs_one : s < 1 := lt_of_le_of_lt hs_half (by norm_num)
     let r : ℝ := (riemannianEDist I p (gamma x)).toReal
-    have hfin := riemannianEDist_ne_top (I := I) p (gamma x)
+    have hfin := Exponential.riemannianEDist_ne_top (I := I) p (gamma x)
     have hdist_ne : riemannianEDist I p (gamma x) ≠ 0 := by
       intro hzero
-      exact hpx (riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
+      exact hpx (Exponential.riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
     have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
     obtain ⟨rho, U, hU, hxU, hrho, hvalue, hupper, hhess⟩ :=
       calabiDist_sharp_hess_support_on_minimizing_lens (I := I) g hEnorm (hsec x hxD) hpx hfin s hs hs_half
@@ -368,7 +366,7 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
       nlinarith
     · have hfirst : deriv w x =
           g.inner (gamma x) (gradientFun (I := I) g rho (gamma x))
-            (curveVelocity (I := I) gamma x) := by
+            (ParallelTransport.curveVelocity (I := I) gamma x) := by
         rw [inner_gradientFun]
         have hd := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
           I rho gamma x
@@ -377,9 +375,9 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
         with_unfolding_all exact hd.deriv
       have hsecond : deriv (deriv w) x =
           hessFun (I := I) g rho (gamma x)
-            (curveVelocity (I := I) gamma x) (curveVelocity (I := I) gamma x) := by
-        exact deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
-      have hbound := hhess (curveVelocity (I := I) gamma x)
+            (ParallelTransport.curveVelocity (I := I) gamma x) (ParallelTransport.curveVelocity (I := I) gamma x) := by
+        exact Hessian.deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
+      have hbound := hhess (ParallelTransport.curveVelocity (I := I) gamma x)
       rw [hspeed x, ← hfirst, ← hsecond] at hbound
       change deriv (deriv w) x ≤ (1 - (deriv w x) ^ 2) / ((1 - s) * r) at hbound
       have hden_pos : 0 < (1 - s) * r := mul_pos (sub_pos.mpr hs_one) hr
@@ -409,11 +407,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -421,8 +419,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -504,7 +502,7 @@ theorem comparisonAngle_shortening_of_sectional_nonnegative_on_minimizing_lenses
       (x := intrinsicGeodesic (I := I) g hEnorm o v b1)] at hsecond
   exact hfirst.trans hsecond
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.Ends
 end
 end
 
@@ -515,64 +513,63 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 section PathELengthAdd
 variable {X : Type u} [MetricSpace X] [ChartedSpace ThreeSpace X]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel X)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel X)
     (gamma : ℝ → X) {a s b : ℝ} (has : a ≤ s) (hsb : s ≤ b) :
     metricPathELength g gamma a s + metricPathELength g gamma s b =
       metricPathELength g gamma a b := by
-  let : RiemannianBundle (fun x : X => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : X => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
 
 end PathELengthAdd
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_completeSpace_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+theorem exists_finiteHorn_compact_completeSpace_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
-          ∃ (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
+          ∃ (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
             RiemannianMetricComplete g' ∧ IsOpen U ∧ IsCompact K ∧ 0 < eta ∧
             K ⊆ U ∧ A ∪ B ⊆ U ∧
             (∀ z ∈ U, g'.inner z = g.inner z) ∧
-            (∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
+            (∀ z (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
             ∀ x ∈ A, ∀ y ∈ B,
               riemannianEDistOf g' x y = ENNReal.ofReal (dist x y) ∧
               (∀ z : W, dist x z + dist z y ≤ dist x y + eta →
                 z ∈ H.subend outer ∩ K) ∧
               ∀ gamma : ℝ → W,
-                ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+                ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
                 gamma 0 = x → gamma 1 = y →
                 metricPathELength g gamma 0 1 ≤
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
                 ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
   obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
-  obtain ⟨Hmin, _hHmin, hmin⟩ := Geometry.Neck.exists_finiteHorn_deep_minimizer_depth (W := W)
+  obtain ⟨Hmin, _hHmin, hmin⟩ := Comparison.Ends.exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer
   obtain ⟨j, hj, _hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
-  obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H outer
-  obtain ⟨k, hk⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
+  obtain ⟨d, hd, hrays⟩ := Comparison.Ends.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨delta, hdelta, hball⟩ := Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H outer
+  obtain ⟨k, hk⟩ := Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
@@ -593,7 +590,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
     have h := hsave g H ((le_max_left _ _).trans hdepth) a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K₀, hK₀, hcapture⟩ :=
-    Geometry.Neck.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
+    Comparison.Ends.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
   let eta : ℝ := min eps (delta / 4)
   have heta : 0 < eta := lt_min heps (by positivity)
   let K : Set W := K₀ ∪ (A ∪ B)
@@ -617,7 +614,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
       gcongr
       exact min_le_left _ _)
   have htrap : ∀ x ∈ A, ∀ y ∈ B, ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
     intro x hx y hy gamma hsmooth hstart hend hnear s hs
@@ -646,21 +643,21 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
     (fun z hz => heq z (hKU hz)) hle
     (fun gamma hsmooth hstart hend hnear s hs =>
       (htrap x hx y hy gamma hsmooth hstart hend hnear s hs).2)
-  refine ⟨hdist.trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
+  refine ⟨hdist.trans (Comparison.Ends.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.auxiliary_sectional_nonnegative_of_distance_add
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) {U : Set W}
+theorem auxiliary_sectional_nonnegative_of_distance_add
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g)
+    (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) {U : Set W}
     (hU : IsOpen U) (heq : ∀ z ∈ U, g'.inner z = g.inner z)
-    (hle : ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v)
+    (hle : ∀ z (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v)
     {x y : W} (hdist : riemannianEDistOf g' x y = ENNReal.ofReal (dist x y))
     {eta : ℝ} (heta : 0 ≤ eta)
     (hcapture : ∀ z : W, dist x z + dist z y ≤ dist x y + eta → z ∈ U)
     {z : W} (hz : riemannianEDistOf g' x z + riemannianEDistOf g' z y =
       riemannianEDistOf g' x y) :
-    metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g' z ∈ tensor04SectionalNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := W) := by
+    metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' z ∈ tensor04SectionalNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W) := by
   have hsum := (add_le_add (edistOf_mono g g' hle x z)
     (edistOf_mono g g' hle z y)).trans_eq (hz.trans hdist)
   rw [H.edist_eq_ofReal_dist, H.edist_eq_ofReal_dist,
@@ -676,25 +673,25 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.auxiliary_sectional_nonnegativ
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using H.nonnegative z (mem_univ z) v w
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.compact_completeSpace_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem compact_completeSpace_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
-          ∃ (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
+          ∃ (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
             RiemannianMetricComplete g' ∧ IsOpen U ∧ IsCompact K ∧ 0 < eta ∧
             K ⊆ U ∧ A ∪ B ⊆ U ∧
             (∀ z ∈ U, g'.inner z = g.inner z) ∧
-            (∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
+            (∀ z (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
             ∀ x ∈ A, ∀ y ∈ B,
               riemannianEDistOf g' x y = ENNReal.ofReal (dist x y) ∧
               (∀ z : W, dist x z + dist z y ≤ dist x y + eta →
                 z ∈ H.subend outer ∩ K) ∧
               ∀ gamma : ℝ → W,
-                ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+                ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
                 gamma 0 = x → gamma 1 = y →
                 metricPathELength g gamma 0 1 ≤
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
@@ -713,9 +710,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.compact_completeSpace_of_endRa
     intro z hz
     rw [H.subend_eq outer]
     exact (closure_minimal hsub hclosed hz).trans_lt hjheight
-  obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H outer
-  obtain ⟨k, hk⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
+  obtain ⟨d, hd, hrays⟩ := Comparison.Ends.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨delta, hdelta, hball⟩ := Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H outer
+  obtain ⟨k, hk⟩ := Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
@@ -736,7 +733,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.compact_completeSpace_of_endRa
     have h := hsave a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K₀, hK₀, hcapture⟩ :=
-    Geometry.Neck.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
+    Comparison.Ends.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
   let eta : ℝ := min eps (delta / 4)
   have heta : 0 < eta := lt_min heps (by positivity)
   let K : Set W := K₀ ∪ (A ∪ B)
@@ -760,7 +757,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.compact_completeSpace_of_endRa
       gcongr
       exact min_le_left _ _)
   have htrap : ∀ x ∈ A, ∀ y ∈ B, ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
     intro x hx y hy gamma hsmooth hstart hend hnear s hs
@@ -789,10 +786,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.compact_completeSpace_of_endRa
     (fun z hz => heq z (hKU hz)) hle
     (fun gamma hsmooth hstart hend hnear s hs =>
       (htrap x hx y hy gamma hsmooth hstart hend hnear s hs).2)
-  refine ⟨hdist.trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
+  refine ⟨hdist.trans (Comparison.Ends.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Ends
 end
 end
 
@@ -801,22 +798,22 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_complete_metric_segments
     {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace ThreeSpace W]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] [ConnectedSpace W]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (hcomplete : RiemannianMetricComplete g)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] [ConnectedSpace W]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (hcomplete : RiemannianMetricComplete g)
     (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ) (hL : ∀ k, 0 < L k)
     (hstart : arm 0 0 = arm 1 0)
     (hmetric : ∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k),
@@ -824,25 +821,25 @@ private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_co
     (hsec : ∀ s ∈ Icc 0 (L 0), ∀ t ∈ Icc 0 (L 1), ∀ y : W,
       riemannianEDistOf g (arm 0 s) y + riemannianEDistOf g y (arm 1 t) =
         riemannianEDistOf g (arm 0 s) (arm 1 t) →
-      metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g y ∈ tensor04SectionalNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := W))
+      metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y ∈ tensor04SectionalNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W))
     (a1 a2 b1 b2 : ℝ) (ha1 : 0 < a1) (ha12 : a1 ≤ a2) (haL : a2 ≤ L 0)
     (hb1 : 0 < b1) (hb12 : b1 ≤ b2) (hbL : b2 ≤ L 1) :
     comparisonAngle a2 b2 (riemannianEDistOf g (arm 0 a2) (arm 1 b2)).toReal ≤
       comparisonAngle a1 b1 (riemannianEDistOf g (arm 0 a1) (arm 1 b1)).toReal := by
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel W
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W
   let : T3Space W := inferInstance
-  let : RiemannianBundle (fun x : W => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : W => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : W => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : W => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace W := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel W
+  let : EMetricSpace W := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W
   let : CompleteSpace W := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g :=
+  have hEnorm : IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
-  have hdistOf (x y : W) : riemannianEDistOf g x y = riemannianEDist Topology.Manifold.ThreeSpaceModel x y :=
+  have hdistOf (x y : W) : riemannianEDistOf g x y = riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y :=
     riemannianEDistOf_eq_riemannianEDist g hEnorm x y
   have hnmetric (k : Fin 2) (s t : Icc (0 : ℝ) (L k)) :
-      riemannianEDist Topology.Manifold.ThreeSpaceModel (arm k s) (arm k t) = ENNReal.ofReal |(s : ℝ) - t| := by
+      riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (arm k s) (arm k t) = ENNReal.ofReal |(s : ℝ) - t| := by
     rw [← hdistOf]
     exact hmetric k s s.property t t.property
   obtain ⟨u, hu, huall⟩ := exists_intrinsicGeodesic_eq_metric_segment g hEnorm (hL 0)
@@ -850,7 +847,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_co
   obtain ⟨v, hv, hvall⟩ := exists_intrinsicGeodesic_eq_metric_segment g hEnorm (hL 1)
     (fun s : Icc (0 : ℝ) (L 1) => arm 1 s) (hnmetric 1)
   let o : W := arm 0 0
-  let v₀ : TangentSpace Topology.Manifold.ThreeSpaceModel o := (v : ThreeSpace)
+  let v₀ : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel o := (v : ThreeSpace)
   have hv₀ : g.inner o v₀ v₀ = 1 :=
     (congrArg (fun p => g.inner p (v : ThreeSpace) (v : ThreeSpace)) hstart).trans hv
   have hgeo₀ (s : ℝ) (hs : s ∈ Icc 0 (L 0)) :
@@ -861,12 +858,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_co
       (congrArg (fun p => intrinsicGeodesic g hEnorm p (v : ThreeSpace) t) hstart.symm)
   have ha2 : 0 < a2 := ha1.trans_le ha12
   have hb2 : 0 < b2 := hb1.trans_le hb12
-  have hminA : (riemannianEDist Topology.Manifold.ThreeSpaceModel o (intrinsicGeodesic g hEnorm o u a2)).toReal = a2 := by
+  have hminA : (riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel o (intrinsicGeodesic g hEnorm o u a2)).toReal = a2 := by
     rw [← hgeo₀ a2 ⟨ha2.le, haL⟩]
     have h := congrArg ENNReal.toReal (hnmetric 0 ⟨0, ⟨le_rfl, (hL 0).le⟩⟩
       ⟨a2, ⟨ha2.le, haL⟩⟩)
     simpa only [zero_sub, abs_neg, abs_of_pos ha2, ENNReal.toReal_ofReal ha2.le] using h
-  have hminB : (riemannianEDist Topology.Manifold.ThreeSpaceModel o (intrinsicGeodesic g hEnorm o v₀ b2)).toReal = b2 := by
+  have hminB : (riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel o (intrinsicGeodesic g hEnorm o v₀ b2)).toReal = b2 := by
     rw [← hgeo₁ b2 ⟨hb2.le, hbL⟩]
     have h := congrArg ENNReal.toReal (hnmetric 1 ⟨0, ⟨le_rfl, (hL 1).le⟩⟩
       ⟨b2, ⟨hb2.le, hbL⟩⟩)
@@ -885,13 +882,13 @@ private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_co
     ← hdistOf] using h
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_arm_comparison_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+theorem exists_finiteHorn_arm_comparison_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ inner : ℕ,
         ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
-          (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
+          (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
           (∀ k s, s ∈ Icc 0 (L k) → arm k s ∈ H.subend inner) →
           arm 0 0 = arm 1 0 →
           (∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k),
@@ -900,7 +897,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_arm_comparis
             0 < b1 → b1 ≤ b2 → b2 ≤ L 1 →
             comparisonAngle a2 b2 (dist (arm 0 a2) (arm 1 b2)) ≤
               comparisonAngle a1 b1 (dist (arm 0 a1) (arm 1 b1)) := by
-  obtain ⟨H₀, hH₀, hcomplete⟩ := Geometry.Neck.exists_finiteHorn_compact_completeSpace_depth (W := W)
+  obtain ⟨H₀, hH₀, hcomplete⟩ := Comparison.Ends.exists_finiteHorn_compact_completeSpace_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨inner, _hbuffer, hfamily⟩ := hcomplete g H hdepth 0
@@ -929,9 +926,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_arm_comparis
   have hsec (s : ℝ) (hs : s ∈ Icc 0 (L 0)) (t : ℝ) (ht : t ∈ Icc 0 (L 1))
       (y : W) (hy : riemannianEDistOf g' (arm 0 s) y + riemannianEDistOf g' y (arm 1 t) =
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
-      metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := W) := by
+      metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
-    exact Geometry.Neck.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
+    exact Comparison.Ends.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy
   have h := Geometry.Comparison.comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
     a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
@@ -942,8 +939,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_arm_comparis
   simpa only [hd₁, hd₂, ENNReal.toReal_ofReal dist_nonneg] using h
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.arm_comparison_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem FiniteHorn.arm_comparison_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∃ inner : ℕ,
@@ -963,7 +960,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.arm_comparison_of_e
   rw [H.tube.map.toPartialEquiv.image_source_eq_target, H.tube.target_eq] at himage
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   obtain ⟨inner, _hbuffer, hfamily⟩ :=
-    Geometry.Neck.compact_completeSpace_of_endRay_dist_lt_sum g H hsave 0
+    Comparison.Ends.compact_completeSpace_of_endRay_dist_lt_sum g H hsave 0
   refine ⟨inner, ?_⟩
   intro arm L hmem hstart hmetric a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
   have hL (k : Fin 2) : 0 < L k := by
@@ -1000,9 +997,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.arm_comparison_of_e
   have hsec (s : ℝ) (hs : s ∈ Icc 0 (L 0)) (t : ℝ) (ht : t ∈ Icc 0 (L 1))
       (y : W) (hy : riemannianEDistOf g' (arm 0 s) y + riemannianEDistOf g' y (arm 1 t) =
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
-      metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := W) := by
+      metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
-    exact Geometry.Neck.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
+    exact Comparison.Ends.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy
   have h := Geometry.Comparison.comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
     a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
@@ -1012,4 +1009,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.arm_comparison_of_e
     (arm 1 b2) (hSarm 1 b2 ⟨(hb1.trans_le hb12).le, hbL⟩)).1
   simpa only [hd₁, hd₂, ENNReal.toReal_ofReal dist_nonneg] using h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Ends

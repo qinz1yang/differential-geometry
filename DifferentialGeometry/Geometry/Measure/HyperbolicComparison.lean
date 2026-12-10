@@ -6,9 +6,9 @@ public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 @[expose] public section
 
 open scoped Manifold ContDiff Bundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,8 +22,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
 private local instance : BorelSpace (Hyperboloid E) := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianVolumeMeasure_ball_hyperbolicComparison
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
@@ -39,7 +39,7 @@ theorem riemannianVolumeMeasure_ball_hyperbolicComparison
     letI : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
     letI : CompleteSpace M := hg.complete
     ∀ (i : E ≃ₗᵢ[ℝ] TangentSpace I p) (x : Hyperboloid E) (r : ℝ),
-      riemannianVolumeMeasure I M g (riemannianBallOf g (hyperbolicComparison g hg p i x) r) =
+      riemannianVolumeMeasure I M g (riemannianBallOf g (Exponential.hyperbolicComparison g hg p i x) r) =
         riemannianVolumeMeasure 𝓘(ℝ, E) (Hyperboloid E) Hyperboloid.riemannianMetric
           (Metric.ball x r) := by
   let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
@@ -52,18 +52,18 @@ theorem riemannianVolumeMeasure_ball_hyperbolicComparison
   let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   intro i x r
-  let F := hyperbolicComparison g hg p i
-  let e := hyperbolicComparisonIsometryEquiv g hg p hR i
+  let F := Exponential.hyperbolicComparison g hg p i
+  let e := Exponential.hyperbolicComparisonIsometryEquiv g hg p hR i
   have he (z : Hyperboloid E) : e z = F z :=
-    hyperbolicComparisonIsometryEquiv_apply g hg p hR i z
+    Exponential.hyperbolicComparisonIsometryEquiv_apply g hg p hR i z
   have hF : Function.Injective F := by
     intro z w hzw
     apply e.injective
     simpa only [he] using hzw
   have hvolume := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (S := Metric.ball x r) Hyperboloid.riemannianMetric g F
-    (isLocalDiffeomorph_hyperbolicComparison g hg p hR i) hF
-    (fun z u v => (hyperbolicComparison_inner g hg p hR i z u v).symm)
+    (Exponential.isLocalDiffeomorph_hyperbolicComparison g hg p hR i) hF
+    (fun z u v => (Exponential.hyperbolicComparison_inner g hg p hR i z u v).symm)
     Metric.isOpen_ball.measurableSet
   have hdist (z w : Hyperboloid E) : riemannianEDistOf g (F z) (F w) = edist z w := by
     change edist (F z) (F w) = edist z w
@@ -84,4 +84,4 @@ theorem riemannianVolumeMeasure_ball_hyperbolicComparison
   rw [himage] at hvolume
   exact hvolume.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Measure

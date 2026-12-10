@@ -8,26 +8,20 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -45,9 +39,9 @@ theorem firstOrderKernel_jet_bound_background
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (_hδ0 : 0 ≤ δ) (_hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
+        (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (i : ℕ) (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -55,14 +49,14 @@ theorem firstOrderKernel_jet_bound_background
             (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g_bg T
               (0 : SmoothCcTensor g 0 2) hδg hδZ s) ≤
           Kk i * (1 + ∑ j ∈ Finset.range (i + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
   have h30 : (0 : ℝ) ≤ 1 / 3 := by norm_num
   have h31 : (1 / 3 : ℝ) < 1 := by norm_num
   have hΛ₀0 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) * (1 / 3) :=
     mul_nonneg (Nat.cast_nonneg _) h30
   obtain ⟨Kw, hKw_nn, hw⟩ := low1AntidiagonalTupleGridWindowBackground (I := I) (M := M) g g_bg h31
-  obtain ⟨Kint, hKint_nn, hint⟩ := antidiagonalTupleGridWindow_bound_to_covariant_jet_bound (I := I) (M := M) g hΛ₀0
+  obtain ⟨Kint, hKint_nn, hint⟩ := TensorHilbert.GridWindow.antidiagonalTupleGridWindow_bound_to_covariant_jet_bound (I := I) (M := M) g hΛ₀0
   refine ⟨fun i => ∑ q ∈ Finset.range (i + 1),
       Kw q * (∑ k ∈ Finset.range (q + 2), Kint k),
     fun i => Finset.sum_nonneg (fun q _ => mul_nonneg (hKw_nn q)
@@ -72,10 +66,10 @@ theorem firstOrderKernel_jet_bound_background
   have hTsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (T.toSection x) ≤ ((Module.finrank ℝ E : ℝ) * (1 / 3)) ^ 2 := by
     intro x
-    have h := riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
+    have h := FunctionalAnalysis.TensorField.riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
       (I := I) (M := M) g h30 T hδ_le hδ0 hδg x
-    have hsT : ccTensor02Symm (I := I) (M := M) g T = T := by
-      simpa only [ccTensor02Symm] using
+    have hsT : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T = T := by
+      simpa only [Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm] using
         ccTensor02Symm_eq_self (I := I) (M := M) g T hT
     rwa [hsT] at h
   have hs0 : (0 : ℝ) ≤ s := hs.1
@@ -83,7 +77,7 @@ theorem firstOrderKernel_jet_bound_background
   have hs2 : s ^ 2 ≤ 1 := by nlinarith
   have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hP : gFibreOpBound (I := I) (M := M) g
+  have hP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (convexPerturbation (I := I) g T 0 s)) δ := by
     intro y v w
@@ -107,7 +101,7 @@ theorem firstOrderKernel_jet_bound_background
       ((Module.finrank ℝ E : ℝ) * (1 / 3)) ^ 2 := by
     intro x
     rw [hcz, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+      Pi.smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul]
     nlinarith [hTsup x, riemannianFiberNormSq_nonneg
       (I := I) (M := M) g 0 2 x (T.toSection x), hs2]
   have hPjet : ∀ n : ℕ, covariantJetNormSq (I := I) (M := M) g n
@@ -118,16 +112,16 @@ theorem firstOrderKernel_jet_bound_background
     nlinarith [covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T, hs2]
   have heq : ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g_bg T
         (0 : SmoothCcTensor g 0 2) hδg hδZ s =
-      (-2 : ℝ) • linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g
+      (-2 : ℝ) • ConnectionDifference.linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδg hδZ s) +
-        deTurckLieFirstOrderCoeff (I := I) (M := M) g
+        DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g_bg := rfl
-  have hq : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g 3 2 q
+  have hq : ∀ q : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g 3 2 q
         (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g_bg T
           (0 : SmoothCcTensor g 0 2) hδg hδZ s)‖ ^ 2 ≤
       Kw q * (∑ k ∈ Finset.range (q + 2), Kint k) *
         (1 + ∑ j ∈ Finset.range (q + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T 0 s)‖ ^ 2) := by
     intro q
     refine hint (convexPerturbation (I := I) g T 0 s) hPsup 3 2 q 2 _ (Kw q)
@@ -137,28 +131,28 @@ theorem firstOrderKernel_jet_bound_background
     exact hw (metricPerturbationPath (I := I) g T 0 hδg hδZ s)
       (convexPerturbation (I := I) g T 0 s) htie hδ_le hδ0 hP hPsup q x
   have hPS : ∀ q : ℕ, q ≤ i →
-      (∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j
+      (∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T 0 s)‖ ^ 2) ≤
-        ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
+        ∑ j ∈ Finset.range (i + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
     intro q hqi
-    have h1 : (∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j
+    have h1 : (∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T 0 s)‖ ^ 2) ≤
-        ∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
+        ∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
       hPjet (q + 1)
     refine h1.trans ?_
     exact Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_mono (by omega)) (fun _ _ _ => sq_nonneg _)
   have hS_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   unfold covariantJetNormSq
-  calc ∑ q ∈ Finset.range (i + 1), ‖iteratedCovGrad (I := I) g 3 2 q
+  calc ∑ q ∈ Finset.range (i + 1), ‖CovariantGradient.iteratedCovGrad (I := I) g 3 2 q
           (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g_bg T
             (0 : SmoothCcTensor g 0 2) hδg hδZ s)‖ ^ 2
       ≤ ∑ q ∈ Finset.range (i + 1),
           Kw q * (∑ k ∈ Finset.range (q + 2), Kint k) *
             (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
         refine Finset.sum_le_sum (fun q hqm => ?_)
         refine (hq q).trans ?_
         refine mul_le_mul_of_nonneg_left ?_
@@ -168,7 +162,7 @@ theorem firstOrderKernel_jet_bound_background
     _ = (∑ q ∈ Finset.range (i + 1),
           Kw q * (∑ k ∈ Finset.range (q + 2), Kint k)) *
           (1 + ∑ j ∈ Finset.range (i + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
         rw [Finset.sum_mul]
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields

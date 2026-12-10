@@ -16,10 +16,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Distribution
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -64,8 +63,8 @@ theorem hasDerivAt_of_chart_weighted_weak_equation
 
 theorem hasDerivAt_of_metricFamilySmoothOn_chart_weak_equation
     {μ : Measure (ℝ × E)} [Measure.IsAddHaarMeasure μ]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {J : Set ℝ} (hJ : IsOpen J)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {J : Set ℝ} (hJ : IsOpen J)
     (hJreg : J ⊆ D.regular) {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ))
@@ -95,10 +94,10 @@ theorem hasDerivAt_of_metricFamilySmoothOn_chart_weak_equation
       (fun y => ⟨ht, mem_univ y⟩)
   apply hasDerivAt_of_chart_weighted_weak_equation (μ := μ) g u α hx
     (hJ.prod isOpen_interior) hT ⟨ht, hxtarget⟩ huslice hρ
-  · exact (chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn hg hJreg hu α).of_le
+  · exact (DifferentialGeometry.Geometry.Metric.Family.chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn hg hJreg hu α).of_le
       (by simp)
   · intro i
-    exact (chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn hg hJreg
+    exact (DifferentialGeometry.Geometry.Metric.Family.chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn hg hJreg
       hJ.uniqueDiffOn hu α i).of_le (by simp)
   · exact hweak
 

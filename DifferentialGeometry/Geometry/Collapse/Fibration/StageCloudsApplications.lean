@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
@@ -181,7 +181,7 @@ theorem ambient_scale_marker_mdifferentiable_close_and_deriv_bound
     {k Kj : ℕ} {Tc : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (O : CloudManifold k Kj εc cw (gafCloud P.toLocalChartFamily P.zero 0) Tc
       (fun x => sg * ρ (sel x)) plane) :
-    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+    let χ : X → ℝ := fun p => Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
       (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
       (cgpGlobalMap P.toLocalChartFamily P.zero p)
     let zρ : X → ℝ := fun p =>

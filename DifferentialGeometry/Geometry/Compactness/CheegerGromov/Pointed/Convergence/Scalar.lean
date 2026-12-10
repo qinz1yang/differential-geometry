@@ -10,12 +10,12 @@ public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -77,7 +77,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     TendstoUniformlyOn
       (fun k x => metricScalarAt (I := I) (X.obj (subseq k)).metric (Phi.map k x))
       (fun x => metricScalarAt (I := I) L.metric x) atTop K := by
-  obtain ⟨A, hA0, hA⟩ := Geometry.Tensor.exists_pos_bound_norm_on_compact
+  obtain ⟨A, hA0, hA⟩ := DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_norm_on_compact
     L.metric (metricRicci L.metric) hK
   let n : ℝ := Module.finrank ℝ E
   let Kb : ℝ := n * A
@@ -112,26 +112,26 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource hx⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k K) :=
     metric_source_compact_set_is_compact (I := I) Phi k hK hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k K) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) hx
     exact ht.trans hsup.le
   have hKbU (v : TangentSpace I xu) :
       |ricciTensor (I := I) gU xu v v| ≤ Kb * gU.inner xu v v := by
-    have hr := ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
+    have hr := RicciRestriction.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
     erw [mfderiv_subtype_val_apply] at hr
     change ricciTensor (I := I) gU xu v v = ricciTensor (I := I) L.metric x v v at hr
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb x hx v
-  have hb := Geometry.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu
@@ -140,7 +140,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     calc
       _ = metricScalarAt (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
-          (metricSourceTargetDiffeomorph Phi k xu) := metricScalarAt_pullback _ _ _
+          (metricSourceTargetDiffeomorph Phi k xu) := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback _ _ _
       _ = _ := by
         have hr := metricScalarAt_restrictOpen (X.obj (subseq k)).metric
           (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k xu)
@@ -186,18 +186,18 @@ theorem pointedScalar_tendsto_of_inverse_tendsto
     (Phi.partialDiffeomorph n).right_inv hn
   rw [hinv]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -258,26 +258,26 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource (Set.mem_singleton x)⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k {x}) :=
     metric_source_compact_set_is_compact (I := I) Phi k isCompact_singleton hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k {x}) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) (Set.mem_singleton x)
     exact ht.trans hsup.le
   have hKbU (v : TangentSpace I xu) :
       |ricciTensor (I := I) gU xu v v| ≤ Kb * gU.inner xu v v := by
-    have hr := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
+    have hr := DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
     erw [mfderiv_subtype_val_apply] at hr
     change ricciTensor (I := I) gU xu v v = ricciTensor (I := I) L.metric x v v at hr
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb v
-  have hb := Geometry.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu
@@ -286,7 +286,7 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
     calc
       _ = metricScalarAt (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
-          (metricSourceTargetDiffeomorph Phi k xu) := metricScalarAt_pullback _ _ _
+          (metricSourceTargetDiffeomorph Phi k xu) := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback _ _ _
       _ = _ := by
         have hr := metricScalarAt_restrictOpen (X.obj (subseq k)).metric
           (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k xu)
@@ -344,18 +344,18 @@ theorem scalar_base_eq_in_canonicalMetricCompactness
   pointedScalar_base_eq_of_metricCG_canonical_domains C.compactness.convergence.metrics
     C.domain_eq_canonical (fun k => hbase (C.compactness.subseq k))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -422,7 +422,7 @@ theorem pointedScalar_uniform_on_compact_of_canonical_domains
   have hdomain : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi :=
     funext hcanonical
   rw [hdomain] at hconv
-  have hU := CheegerGromovCompactness.pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
+  have hU := Convergence.pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     hK hconv
   intro epsilon hepsilon
   have he := Metric.tendstoUniformlyOn_iff.mp hU epsilon hepsilon
@@ -457,13 +457,13 @@ theorem exists_pointed_scalar_bound_on_compact
       abs_add_le _ _
     _ ≤ max R 0 + 1 := by linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -503,4 +503,4 @@ theorem exists_positive_pointed_scalar_bounds_on_compact
   dsimp only [c] at *
   linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

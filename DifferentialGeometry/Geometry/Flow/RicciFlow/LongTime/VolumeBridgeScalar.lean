@@ -8,18 +8,17 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-private theorem lower_transport {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
+private theorem lower_transport {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) {r : ℝ}
     (h : ∀ x : A.Carrier, r ≤ metricScalarAt mA x) : ∀ x : B.Carrier, r ≤ metricScalarAt mB x := by
   subst hAB
   cases eq_of_heq hm
   exact h
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem postMetric_lower_on_observe (O : ObservationTower P g) (B : ℝ → ℝ)
     (hlow : ∀ t, 0 ≤ t → ∀ x : (postStage O t).Carrier, B t ≤ metricScalarAt (postMetric O t) x)
@@ -38,7 +37,7 @@ theorem postMetric_lower_on_observe (O : ObservationTower P g) (B : ℝ → ℝ)
     rw [hobs]
   have hmetric : HEq (postMetric O t.1)
       ((O.observe t.1 ht0).stageMetric (Fin.last (O.observe t.1 ht0).eventCount) t.1) := by
-    have hm : ∀ {H H' : ObservedHistory}, H = H' → ∀ τ : ℝ,
+    have hm : ∀ {H H' : EventData.ObservedHistory}, H = H' → ∀ τ : ℝ,
         HEq (H.stageMetric (Fin.last H.eventCount) τ) (H'.stageMetric (Fin.last H'.eventCount) τ) := by
       intro H H' h τ
       cases h

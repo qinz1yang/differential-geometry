@@ -16,7 +16,6 @@ open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -95,8 +94,8 @@ private theorem exists_approximate_geodesic
         mul_le_mul_of_nonneg_left hℓlt.le (sub_nonneg.mpr hab)
   exact ⟨γ, hγc, hγ0, hγ1, hγd⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_sphere_point_near_completion_point
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
@@ -190,7 +189,7 @@ theorem exists_smooth_geodesic_minimizer_of_completion_point_avoidance
       metricPathELength g gamma 0 1 = ENNReal.ofReal (dist p q) ∧
       (∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
         metricPathELength g gamma a b = ENNReal.ofReal (b - a) * ENNReal.ofReal (dist p q)) ∧
-      Riemannian.Geodesic.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
+      Geodesic.Equation.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
       ∀ s ∈ Icc (0 : ℝ) 1,
         g.inner (gamma s) (mfderiv 𝓘(ℝ, ℝ) I gamma s 1)
           (mfderiv 𝓘(ℝ, ℝ) I gamma s 1) = dist p q ^ 2 := by

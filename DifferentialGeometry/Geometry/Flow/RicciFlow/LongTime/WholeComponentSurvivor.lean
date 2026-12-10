@@ -13,38 +13,39 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old)) :
-    ∃ J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
+    ∃ J : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier Q.Carrier ∞,
       J p = q ∧ connectedComponent p ⊆ J.source ∧
       (J : P.Carrier → Q.Carrier) '' connectedComponent p = connectedComponent q ∧
       (∀ (x : P.Carrier) (hx : x ∈ E.incoming.terminalRegularOpen), x ∈ J.source →
-        ∀ v w : TangentSpace ThreeModel x,
-          E.outputMetric.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-            (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w) ∧
+        ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          E.outputMetric.inner (J x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w) ∧
       ∀ (k : ℕ) (δ : ℝ), 0 < δ → ∀ᶠ t in 𝓝[<] s,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.metric t)
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => E.incoming.flow.metric t)
           (fun _ => E.outputMetric) J (connectedComponent p) {0} k δ) := by
-  have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
+  have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ hcross
   have hsub : connectedComponent p ⊆ J.source := hJsrc ▸ hcomp
   have hΩ : connectedComponent p ⊆ E.incoming.terminalRegularOpen :=
     hcomp.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen)
   refine ⟨J, hJ, hsub, ?_, hiso, fun k δ hδ => ?_⟩
-  · rw [DifferentialGeometry.PartialDiffeomorph.image_connectedComponent_of_subset_source J hsub, hJ]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.PartialDiffeomorph.image_connectedComponent_of_subset_source J hsub, hJ]
   · let U : Opens P.Carrier := ⟨connectedComponent p, isOpen_connectedComponent⟩
     exact E.eventually_comparison_of_terminal J U
       isClosed_connectedComponent.isCompact subset_rfl hsub hΩ
@@ -59,6 +60,6 @@ theorem positiveComponent_of_survivor (E : MetricCutCapEvent P Q a s) {p : P.Car
   rw [← himage]
   exact Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data J hsub
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

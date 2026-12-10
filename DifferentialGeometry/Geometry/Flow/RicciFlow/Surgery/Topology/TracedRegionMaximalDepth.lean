@@ -11,11 +11,13 @@ noncomputable section
 
 open Set Filter
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def DepthExtendable (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (σ : ℕ → ℕ) (T : ℝ) : Prop :=
@@ -46,6 +48,6 @@ protected theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
   refine ⟨K, hK, ?_⟩
   exact (hev.and hσ).mono fun i ⟨hi, he⟩ => he ▸ hi
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

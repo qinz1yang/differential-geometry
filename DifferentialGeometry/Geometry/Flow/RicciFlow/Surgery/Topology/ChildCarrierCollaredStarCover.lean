@@ -21,6 +21,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDesce
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -31,13 +33,15 @@ open Set Topology
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem isClosed_range_childCap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) : IsClosed (Set.range (E.childCap c b)) :=
@@ -145,9 +149,10 @@ structure ChildCarrierCollaredStarCover (c : ConnectedComponents Q.Carrier) : Ty
     ((E.childCoreInclusionRestrict c core_subset_U).comp retraction).Homotopic
       (ContinuousMap.id ↥U)
   ball_homotopy_V : ∀ b, Nonempty (↥(V b) ≃ₕ Topology.Manifold.ThreeBall)
-  sphere_homotopy_inter : ∀ b, Nonempty (↥(U ∩ V b) ≃ₕ Sphere 2)
+  sphere_homotopy_inter : ∀ b, Nonempty (↥(U ∩ V b) ≃ₕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
 
 namespace ChildCarrierCollaredStarCover
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : SmoothCutCapTransition P Q D N} {c : ConnectedComponents Q.Carrier}
   (d : E.ChildCarrierCollaredStarCover c)
@@ -163,7 +168,7 @@ theorem simplyConnectedSpace_V (b : E.ChildCapBoundary c) : SimplyConnectedSpace
 
 theorem simplyConnectedSpace_inter (b : E.ChildCapBoundary c) :
     SimplyConnectedSpace ↥(d.U ∩ d.V b) :=
-  @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ ↥(Sphere 2) _ _
+  @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ ↥(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) _ _
     DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace
     (Classical.choice (d.sphere_homotopy_inter b))
 
@@ -277,6 +282,6 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
            ball_homotopy_V := fun b => (IsEmpty.false b).elim
            sphere_homotopy_inter := fun b => (IsEmpty.false b).elim }⟩
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

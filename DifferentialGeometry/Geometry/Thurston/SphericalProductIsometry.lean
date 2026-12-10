@@ -15,11 +15,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -47,7 +47,7 @@ theorem ricciTensor_sphericalProductModelMetric (p : SpatialNeckCylinder)
     (V W : TangentSpace CI p) :
     ricciTensor sphericalProductModelMetric p V W = (gS).inner p.1 V.1 W.1 := by
   have h1 := ricciTensor_productMetric gS (DifferentialGeometry.euclideanMetric (E := ℝ)) p V W
-  have h2 := ricciTensor_roundSphere (E := E3) (n := 2) p.1 V.1 W.1
+  have h2 := DifferentialGeometry.Geometry.Metric.Sphere.Round.ricciTensor_roundSphere (E := E3) (n := 2) p.1 V.1 W.1
   have h3 := ricciTensor_line_eq_zero (DifferentialGeometry.euclideanMetric (E := ℝ)) p.2 V.2 W.2
   calc ricciTensor sphericalProductModelMetric p V W =
         ricciTensor ((gS).prod (DifferentialGeometry.euclideanMetric (E := ℝ))) p V W := by
@@ -72,11 +72,11 @@ theorem isometry_components (p : SpatialNeckCylinder) (V W : E2 × ℝ) :
 include hΦ in
 theorem mfderiv_vertical_fst_eq_zero (p : SpatialNeckCylinder) :
     (mfderiv CI CI Φ p ((0, 1) : E2 × ℝ)).1 = 0 := by
-  have hpull : Diffeomorph.pullbackMetricCross sphericalProductModelMetric Φ =
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross sphericalProductModelMetric Φ =
       sphericalProductModelMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x V W
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact hΦ x V W
   have h := ricciTensor_pullbackMetricCross sphericalProductModelMetric Φ p
     ((0, 1) : E2 × ℝ) ((0, 1) : E2 × ℝ)
@@ -150,7 +150,7 @@ theorem isometry_scaled (p : SpatialNeckCylinder) (lam : ℝ) (v w : E2) (a c : 
 
 include hΦ in
 theorem exists_cylinderIsometry_of_isometry :
-    ∃ γ : CylinderIsometry, ∀ p : SpatialNeckCylinder, Φ p = cylinderAct γ p := by
+    ∃ γ : SphereLine.CylinderIsometry, ∀ p : SpatialNeckCylinder, Φ p = cylinderAct γ p := by
   obtain ⟨e, ε, c, hε, hform⟩ := Metric.Cylinder.cylinderDeck_exists_orthogonal_product Φ
     (T := 1) (t₀ := 1 / 2) (t₁ := 0) (by norm_num)
     (fun t _ p v w a c => isometry_scaled Φ hΦ p _ v w a c)
@@ -175,4 +175,4 @@ theorem exists_cylinderIsometry_of_isometry :
       simp only [vsub_eq_sub, vadd_eq_add]
       ring
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

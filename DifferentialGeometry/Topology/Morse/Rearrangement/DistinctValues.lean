@@ -17,9 +17,9 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-namespace DistinctValues
+namespace Morse.Rearrangement
 
-open MorseExistence
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
 
 theorem isCriticalPointAt_add_const_iff {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) (c : ℝ) (x : M) :
     DifferentialGeometry.Topology.Morse.IsCriticalPointAt I (fun y => g y + c) x ↔ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := by
@@ -32,7 +32,7 @@ theorem isCriticalPointAt_add_const_iff {g : M → ℝ} (hg : ContMDiff I 𝓘(�
 omit [I.Boundaryless] [IsManifold I ∞ M] in
 theorem hessianAt_add_const (g : M → ℝ) (c : ℝ) (x : M) :
     hessianAt I (fun y => g y + c) x = hessianAt I g x :=
-  MonotoneShift.chartHessianAt_add_const (fun y => g ((extChartAt I x).symm y)) _ c
+  Rearrangement.chartHessianAt_add_const (fun y => g ((extChartAt I x).symm y)) _ c
 
 theorem isNondegenerateCriticalPointAt_add_const_iff {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (c : ℝ) (x : M) :
@@ -57,16 +57,16 @@ def localShape (g g' : M → ℝ) (ε : ℝ) (x : M) : Prop :=
 theorem localShape.isCriticalPointAt_iff {g g' : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ}
     {x : M} (h : localShape I g g' ε x) : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g' x ↔ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := by
   rcases h with h | h | h
-  · exact MonotoneShift.isCriticalPointAt_congr_nhds h
-  · exact (MonotoneShift.isCriticalPointAt_congr_nhds h).trans (isCriticalPointAt_add_const_iff hg ε x)
+  · exact Rearrangement.isCriticalPointAt_congr_nhds h
+  · exact (Rearrangement.isCriticalPointAt_congr_nhds h).trans (isCriticalPointAt_add_const_iff hg ε x)
   · exact iff_of_false h.2 h.1
 
 theorem localShape.isNondegenerateCriticalPointAt_iff {g g' : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} {x : M} (h : localShape I g g' ε x) :
     DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g' x ↔ DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g x := by
   rcases h with h | h | h
-  · exact MonotoneShift.isNondegenerateCriticalPointAt_congr_nhds h
-  · exact (MonotoneShift.isNondegenerateCriticalPointAt_congr_nhds h).trans
+  · exact Rearrangement.isNondegenerateCriticalPointAt_congr_nhds h
+  · exact (Rearrangement.isNondegenerateCriticalPointAt_congr_nhds h).trans
       (isNondegenerateCriticalPointAt_add_const_iff hg ε x)
   · exact iff_of_false (fun hn => h.2 hn.1) (fun hn => h.1 hn.1)
 
@@ -74,8 +74,8 @@ omit [I.Boundaryless] [IsManifold I ∞ M] in
 theorem localShape.morseIndex_eq {g g' : M → ℝ} {ε : ℝ} {x : M} (h : localShape I g g' ε x)
     (hc : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x) : morseIndex I g' x = morseIndex I g x := by
   rcases h with h | h | h
-  · exact MonotoneShift.morseIndex_congr_nhds h
-  · exact (MonotoneShift.morseIndex_congr_nhds h).trans (morseIndex_add_const g ε x)
+  · exact Rearrangement.morseIndex_congr_nhds h
+  · exact (Rearrangement.morseIndex_congr_nhds h).trans (morseIndex_add_const g ε x)
   · exact absurd hc h.1
 
 theorem morseStrip_of_localShape {g g' : M → ℝ} (hg : MorseStrip I g a b)
@@ -260,9 +260,9 @@ theorem exists_bump_shift (hf : MorseStrip I f a b) {p : M} (hp : f p ∈ Ioo a 
 theorem eventually_notMem_finite {F : Set ℝ} (hF : F.Finite) : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), ε ∉ F :=
   hF.eventually_nhdsWithin_ne_notMem 0
 
-end DistinctValues
+end Morse.Rearrangement
 
-open DistinctValues in
+open DifferentialGeometry.Topology.Morse.Rearrangement in
 variable (I) in
 theorem exists_distinct_critical_values [T2Space M] (hf : MorseStrip I f a b) :
     ∃ g : M → ℝ, ModifiedWithin f a b g ∧ MorseStrip I g a b ∧

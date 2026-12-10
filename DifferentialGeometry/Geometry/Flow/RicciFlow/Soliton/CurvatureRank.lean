@@ -42,8 +42,8 @@ theorem canonicalMetric_metricCurvatureOperatorRankAt
   have hdim' (y : M) : Module.finrank ℝ (TangentSpace I y) = 3 := by
     rw [show Module.finrank ℝ (TangentSpace I y) = Module.finrank ℝ E from rfl]
     exact hdim
-  rw [canonicalMetric, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+  rw [canonicalMetric, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     metricCurvatureOperatorRankAt_localPull _ _ _ _ (hdim' x) (hdim' (Φ x)),
     metricCurvatureOperatorRankAt_scaleMetric _ _ _ _ (hdim' (Φ x))]
 
@@ -78,7 +78,7 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t
@@ -136,7 +136,7 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t

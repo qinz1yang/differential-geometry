@@ -127,12 +127,12 @@ theorem hessian_add_sum_sq {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀
     exact (h1.add h2).contDiffAt
   have hHess : DifferentialGeometry.Topology.Morse.chartHessianAt G x₀ = QuadraticMap.weightedSumSquares ℝ W := by
     ext v
-    rw [MonotoneShift.chartHessianAt_apply, hH, QuadraticMap.weightedSumSquares_apply]
+    rw [Rearrangement.chartHessianAt_apply, hH, QuadraticMap.weightedSumSquares_apply]
     apply Finset.sum_congr rfl
     intro j _
     rw [smul_eq_mul]
     ring
-  have hFH : DifferentialGeometry.Topology.Morse.chartHessianAt F x₀ = DifferentialGeometry.Topology.Morse.chartHessianAt G x₀ := MorseExistence.chartHessianAt_congr hF
+  have hFH : DifferentialGeometry.Topology.Morse.chartHessianAt F x₀ = DifferentialGeometry.Topology.Morse.chartHessianAt G x₀ := Strip.Foundations.chartHessianAt_congr hF
   refine ⟨?_, ?_, ?_⟩
   · rw [hF.fderiv_eq, hD]
     ext z
@@ -143,7 +143,7 @@ theorem hessian_add_sum_sq {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀
     by_cases hj : j = i₀
     · simp [hj]
     · simp [hj, hx₀j j hj]
-  · rw [hFH, MorseExistence.separatingLeft_assoc_iff hGc]
+  · rw [hFH, Strip.Foundations.separatingLeft_assoc_iff hGc]
     intro v hv
     funext j
     have h := hv (Pi.single j 1)

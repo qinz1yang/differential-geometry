@@ -8,7 +8,6 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -17,20 +16,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem metricFamilySmoothOn_parameterPullback
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ} (hT : IsOpen T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
-    (D' : RealTimeInterval) (hopen : D'.carrier = D'.regular)
+    (D' : Analysis.TimeInterval.RealTimeInterval) (hopen : D'.carrier = D'.regular)
     (hsub : D'.carrier ⊆ T ∩ D.regular) :
-    MetricFamilySmoothOn D' (fun t => Diffeomorph.pullbackMetric (G t) (Φ t)) := by
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D' (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)) := by
   have hcoeff : ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E) x),
-      ContDiffOn ℝ ∞ (fun t => (Diffeomorph.pullbackMetric (G t) (Φ t)).inner x v w)
+      ContDiffOn ℝ ∞ (fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)).inner x v w)
         D'.regular := by
     intro x v w
     rw [← contMDiffOn_iff_contDiffOn]
@@ -46,7 +45,7 @@ theorem metricFamilySmoothOn_parameterPullback
       ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
         (fun x => TotalSpace.mk' E x (Z x)) u →
       ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => (Diffeomorph.pullbackMetric (G q.1) (Φ q.1)).inner q.2 (W q.2) (Z q.2))
+        (fun q : ℝ × M => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G q.1) (Φ q.1)).inner q.2 (W q.2) (Z q.2))
         (D'.regular ×ˢ u) := by
     intro u W Z hW hZ q hq
     exact contMDiffWithinAt_parameterPullbackPairing hG hT hΦ
@@ -59,14 +58,14 @@ theorem metricFamilySmoothOn_parameterPullback
   · intro x v w
     rw [hopen]
     exact (hcoeff x v w).continuousOn
-  · apply metricTensorCont_of_chartGram
+  · apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram
     intro x i j
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     have hp := (hpair
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓘(ℝ, E)) x i)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓘(ℝ, E)) x j)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn x i)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn x j)).continuousOn
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) x j)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn x j)).continuousOn
     have hc : Continuous (fun q : {t : ℝ // t ∈ D'.carrier} × M => (q.1.val, q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hm : MapsTo (fun q : {t : ℝ // t ∈ D'.carrier} × M => (q.1.val, q.2))
@@ -86,7 +85,6 @@ section
 
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -94,15 +92,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 theorem contMDiffOn_parameterPullbackQuadratic_of_uniqueDiffOn
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {Phi : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : UniqueDiffOn ℝ T) (hTsub : T ⊆ D.regular)
     (hPhi : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Phi p.1 p.2) (T ×ˢ univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ, E))) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × TangentBundle 𝓘(ℝ, E) M =>
-        (Diffeomorph.pullbackMetric (G q.1) (Phi q.1)).inner q.2.proj q.2.2 q.2.2)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G q.1) (Phi q.1)).inner q.2.proj q.2.2 q.2.2)
       (T ×ˢ univ) := by
   intro q hq
   let tau : ℝ × TangentBundle 𝓘(ℝ, E) M → ℝ := fun p => p.1

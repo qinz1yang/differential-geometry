@@ -11,15 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
@@ -57,8 +56,8 @@ theorem fibre_smooth_type (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (
   obtain ⟨hman, -, hcpt, hconn, htype, -⟩ :=
     P.smooth_fibre_type hΔ le_rfl (SlimChart.zeroPoint hΔ)
   refine ⟨_, _, i₀, hman, hcpt, hconn, htype, fun a ha => ?_⟩
-  let a' : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-    ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
+  let a' : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+    ⟨a, DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
   obtain ⟨ι, hsm, hemb, hinj, hrange⟩ := P.exists_embedding_fibre hΔ a'
   refine ⟨ι, hsm, hemb, hinj, ?_⟩
   rw [hrange]

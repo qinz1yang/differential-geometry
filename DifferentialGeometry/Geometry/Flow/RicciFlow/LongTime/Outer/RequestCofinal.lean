@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology
@@ -31,7 +31,7 @@ theorem requestCofinal_cofinal (j : ℕ) (cap : ℝ) :
   ⟨le_rfl, le_rfl, le_rfl⟩
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem budgetChoice_cofinal (j : ℕ) :
     ∀ X : BlockState pBase C P g j,
@@ -71,7 +71,7 @@ theorem requestCofinal_eventually {ε : ℝ} (hε : 0 < ε) (D : ℝ) (m : ℕ) 
 theorem fine_request_of_cofinal {j : ℕ} {X : BlockState pBase C P g j}
     {Y : BlockState pBase C P g (j + 1)} {d eta : ℝ} {req : BlockRequest}
     (hcof : RequestCofinal j req)
-    (W : PreparedSpatialStepRetention X Y d eta req.epsCut req.Dcut req.mcut) :
+    (W : History.PreparedSpatial.PreparedSpatialStepRetention X Y d eta req.epsCut req.Dcut req.mcut) :
     W.fineParameters.modelAccuracy ≤ 1 / ((j : ℝ) + 2) ∧
       (j : ℝ) + 1 ≤ W.fineParameters.modelRadius ∧ j ≤ W.fineParameters.modelOrder :=
   ⟨W.fine_accuracy.trans hcof.1, hcof.2.1.trans W.fine_radius, hcof.2.2.trans W.fine_order⟩
@@ -81,7 +81,7 @@ variable {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
 theorem tower_fine_request_eventually
     (T : BlockTower pBase C P g Cdist cMax Dstar εReserve)
     (hcof : ∀ j, RequestCofinal j (T.request j)) {ε : ℝ} (hε : 0 < ε) (D : ℝ) (m : ℕ) :
-    ∀ᶠ j : ℕ in atTop, ∀ W : PreparedSpatialStepRetention (T.block j) (T.block (j + 1))
+    ∀ᶠ j : ℕ in atTop, ∀ W : History.PreparedSpatial.PreparedSpatialStepRetention (T.block j) (T.block (j + 1))
         (T.accuracy j) (1 / ((j : ℝ) + 2)) (T.request j).epsCut (T.request j).Dcut
         (T.request j).mcut,
       W.fineParameters.modelAccuracy ≤ ε ∧ D ≤ W.fineParameters.modelRadius ∧

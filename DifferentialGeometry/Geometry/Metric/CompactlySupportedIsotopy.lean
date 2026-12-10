@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
@@ -13,11 +13,11 @@ open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
 namespace DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Generic1
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,7 +60,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
           ∃ (X : ∀ p : Hm.Carrier, TangentSpace (𝓡 3) p) (Ψ : ℝ → ℝ → Hm.Carrier → Hm.Carrier)
             (C : Set Hm.Carrier),
             ContMDiff (𝓡 3) (𝓡 3).tangent ∞ (secBundle X) ∧ CkSmall Hm.metric A X k ε ∧
-            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic Hm.metric hE p (X p) = Φ p) ∧
+            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, Intrinsic.Geodesic.expMapIntrinsic Hm.metric hE p (X p) = Φ p) ∧
             IsCompact C ∧ ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
               (fun q : (ℝ × ℝ) × Hm.Carrier => Ψ q.1.1 q.1.2 q.2) ∧
             (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
@@ -77,7 +77,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
               riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
   withHyperbolicModelInstances% Hm as hE,
-    DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
+    DifferentialGeometry.Geometry.Metric.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
       Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
 

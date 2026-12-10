@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLink
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
 import all Mathlib.Data.Nat.Find
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
 public section
 
 open DifferentialGeometry.Analysis.Calculus
@@ -15,9 +17,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
@@ -27,15 +27,13 @@ section HpiEndS
 set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped Manifold ContDiff ENNReal
 
 
-theorem discrete_from_endS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem discrete_from_endS {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
@@ -120,7 +118,7 @@ theorem discrete_from_endS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r)) :
     ∃ (β : ℝ → ℝ) (Tth : ℝ) (I : ℕ), ∀ i : ℕ, I ≤ i → ∀ T : ℝ, T = (S.slices i).time →
@@ -171,7 +169,7 @@ theorem discrete_from_endS {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) ∧
         ∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -198,7 +196,7 @@ theorem discrete_from_endS {P : OrientedThreeStage.{u}} {g : P.Metric}
     hTth (S.slices i).time hTpos hTth' g₁ hg₁
   exact ⟨f, E, η, ρ, ν, h, fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)⟩
 
-theorem exists_min_count_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_min_count_limit {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (w : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hex : ∃ H : FiniteVolumeHyperbolicModel.{u}, IsWThickLimit F w H) :
@@ -219,7 +217,7 @@ theorem exists_min_count_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end HpiEndS
 
-theorem exists_persistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_persistentModelPatch {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
@@ -323,7 +321,7 @@ theorem exists_persistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r)) :
     ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -344,7 +342,7 @@ theorem exists_persistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-        ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+        ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
           (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) := by
   classical
   obtain ⟨Trc, hTrc⟩ := hrc_of_decay Hp hdec

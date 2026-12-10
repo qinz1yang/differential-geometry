@@ -330,7 +330,7 @@ theorem NormalPlus.exists_residualBall
     have hcoord :
         (∃ z ∈ N, z ∈ frontier (C arc.1.2) ∧ z ∈ R₀ ∧ z ∉ chart '' tgtD arc.1.1) ∧
         ∃ z ∈ N, z ∈ frontier (C arc.1.2) ∧ z ∉ R₀ := by
-      rcases SimplicialComplex.mem_claw_or_mem_claw_of_mem_segment htabcd hx hy' hpxy with
+      rcases TetraClaws.mem_claw_or_mem_claw_of_mem_segment htabcd hx hy' hpxy with
         hcl | hcl
       · have hVBM : V arc.1.2 ⊆ B₁ := fun z hz =>
           mem_iUnion₂.mpr ⟨arc.1.2, ⟨p, hp, hcl⟩, hz⟩

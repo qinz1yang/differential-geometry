@@ -12,13 +12,13 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem isOpen_childCap_image_of_disjoint_boundary (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) {W : Set Topology.Manifold.ThreeBall} (hW : IsOpen W)
@@ -55,7 +55,7 @@ theorem isOpen_childCap_image_of_disjoint_boundary (c : ConnectedComponents Q.Ca
   exact isOpen_induced_iff.mpr ⟨_, hQ, Set.preimage_image_eq _ Subtype.val_injective⟩
 
 noncomputable def childCapSeam (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    C(Sphere 2, E.ChildCore c) where
+    C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, E.ChildCore c) where
   toFun y := ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩
   continuous_toFun :=
     Continuous.subtype_mk ((E.trace.tubes.coreBoundarySphere b.1).continuous.comp
@@ -126,6 +126,6 @@ theorem nonempty_childCarrierCoreCapCover_of_isEmpty_childCapBoundary
       intro x
       exact hρ x), hcomp ▸ ContinuousMap.Homotopic.refl _⟩
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

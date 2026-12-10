@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -12,13 +11,10 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci
 
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,7 +24,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 def chartPushforwardFrameVec (α : M) (i : Fin (Module.finrank ℝ E)) (x : M) :
     TangentSpace I x :=
-  (trivializationAt E (TangentSpace I) α).symmL ℝ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+  (trivializationAt E (TangentSpace I) α).symmL ℝ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
 
 def chartFComponentOnE
     (F : SmoothRiemannianMetric I M →
@@ -44,23 +40,23 @@ def IsMetricPerturbationFamily
     (gfam : ℝ → SmoothRiemannianMetric I M) : Prop :=
   gfam 0 = g₀ ∧
     (∀ (i j : Fin (Module.finrank ℝ E)) {y : E}, y ∈ interior (extChartAt I α).target →
-      HasDerivAt (fun s : ℝ => chartGramOnE (I := I) (gfam s) α i j y) (h i j y) 0) ∧
+      HasDerivAt (fun s : ℝ => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gfam s) α i j y) (h i j y) 0) ∧
     (∀ (i j : Fin (Module.finrank ℝ E)) {y : E},
         y ∈ interior (extChartAt I α).target →
         ContDiffAt ℝ ∞
-          (fun p : ℝ × E => chartGramOnE (I := I) (gfam p.1) α i j p.2) (0, y)) ∧
+          (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gfam p.1) α i j p.2) (0, y)) ∧
     (∀ (i j p : Fin (Module.finrank ℝ E)) {y : E},
         y ∈ interior (extChartAt I α).target →
         HasDerivAt
-          (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartGramOnE (I := I) (gfam s) α i j) y)
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h i j) y) 0) ∧
+          (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gfam s) α i j) y)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (h i j) y) 0) ∧
     (∀ (i j p q : Fin (Module.finrank ℝ E)) {y : E},
         y ∈ interior (extChartAt I α).target →
         HasDerivAt
           (fun s : ℝ =>
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (chartGramOnE (I := I) (gfam s) α i j)) y)
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h i j)) y) 0)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gfam s) α i j)) y)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q (h i j)) y) 0)
 
 def IsFirstOrderInPerturbation
     (R : ChartMetricPerturbation E → M → Fin (Module.finrank ℝ E) →
@@ -68,7 +64,7 @@ def IsFirstOrderInPerturbation
   ∀ (α : M) (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E))
       {y : E}, y ∈ interior (extChartAt I α).target →
       (∀ a b, h a b y = 0) →
-      (∀ p a b, DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h a b) y = 0) →
+      (∀ p a b, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (h a b) y = 0) →
       R h α i j y = 0
 
 def IsChartLinearizationSecondOrderPart
@@ -94,28 +90,28 @@ def symbolTestPerturbation (x : M) (α : M) (ξ : E)
   toFun c d := fun y =>
     (1 / 2 : ℝ) *
       ((∑ a : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ a *
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a)) ^ 2 *
-      formComp (I := I) x t c d
-  symmetric c d y := by rw [formComp_symm (I := I) x t ht c d]
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ a *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a)) ^ 2 *
+      RicciLinearization.Symbol.formComp (I := I) x t c d
+  symmetric c d y := by rw [RicciLinearization.Symbol.formComp_symm (I := I) x t ht c d]
   contDiff c d := by
     have hsum : ContDiff ℝ ∞ (fun y : E =>
         ∑ a : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ a *
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) := by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ a *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) := by
       refine ContDiff.sum (fun a _ => ?_)
       refine contDiff_const.mul ?_
-      have hlin : (fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) =
-          fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a (y - extChartAt I α x) := by
+      have hlin : (fun y : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) =
+          fun y : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a (y - extChartAt I α x) := by
         funext y; rw [Module.Basis.coord_apply]
       rw [hlin]
-      exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.contDiff).comp
+      exact (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.contDiff).comp
         (contDiff_id.sub contDiff_const)
     exact ContDiff.mul (ContDiff.mul contDiff_const (hsum.pow 2)) contDiff_const
 
 private def testLinear (x α : M) (ξ : E) (y : E) : ℝ :=
   ∑ a : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ a * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ a * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -123,7 +119,7 @@ private lemma symbolTestPerturbation_apply (x α : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ) (ht : ∀ v w, t v w = t w v)
     (c d : Fin (Module.finrank ℝ E)) (y : E) :
     symbolTestPerturbation (I := I) x α ξ t ht c d y =
-      (1 / 2 : ℝ) * (testLinear (I := I) x α ξ y) ^ 2 * formComp (I := I) x t c d := rfl
+      (1 / 2 : ℝ) * (testLinear (I := I) x α ξ y) ^ 2 * RicciLinearization.Symbol.formComp (I := I) x t c d := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -145,11 +141,11 @@ private lemma testLinear_differentiableAt (x α : M) (ξ : E) (y : E) :
     DifferentiableAt ℝ (testLinear (I := I) x α ξ) y := by
   refine DifferentiableAt.fun_sum (fun a _ => ?_)
   refine (differentiableAt_const _).mul ?_
-  have hlin : (fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) =
-      fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a (y - extChartAt I α x) := by
+  have hlin : (fun y : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) =
+      fun y : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a (y - extChartAt I α x) := by
     funext z; rw [Module.Basis.coord_apply]
   rw [hlin]
-  exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.differentiableAt).comp y
+  exact (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.differentiableAt).comp y
     ((differentiableAt_id).sub (differentiableAt_const _))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -157,14 +153,14 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
 lemma partialDeriv_symbolTestPerturbation_self (x α : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ) (ht : ∀ v w, t v w = t w v)
     (p c d : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p
         (symbolTestPerturbation (I := I) x α ξ t ht c d) (extChartAt I α x) = 0 := by
   have hfun : (symbolTestPerturbation (I := I) x α ξ t ht c d) =
-      fun y => ((1 / 2 : ℝ) * formComp (I := I) x t c d) *
+      fun y => ((1 / 2 : ℝ) * RicciLinearization.Symbol.formComp (I := I) x t c d) *
         (testLinear (I := I) x α ξ y) ^ 2 := by
     funext y; rw [symbolTestPerturbation_apply]; ring
   rw [hfun]
-  rw [partialDeriv_const_mul (E := E) ((1 / 2 : ℝ) * formComp (I := I) x t c d)
+  rw [Calculus.PartialDerivative.partialDeriv_const_mul (E := E) ((1 / 2 : ℝ) * RicciLinearization.Symbol.formComp (I := I) x t c d)
       (fun y => (testLinear (I := I) x α ξ y) ^ 2)
       (((testLinear_differentiableAt (I := I) x α ξ
         (extChartAt I α x)).pow 2))]
@@ -172,7 +168,7 @@ lemma partialDeriv_symbolTestPerturbation_self (x α : M) (ξ : E)
       fun y => (testLinear (I := I) x α ξ y) * (testLinear (I := I) x α ξ y) := by
     funext y; ring
   rw [hpow,
-    partialDeriv_mul (E := E) (testLinear (I := I) x α ξ) (testLinear (I := I) x α ξ)
+    Calculus.PartialDerivative.partialDeriv_mul (E := E) (testLinear (I := I) x α ξ) (testLinear (I := I) x α ξ)
       (testLinear_differentiableAt (I := I) x α ξ (extChartAt I α x))
       (testLinear_differentiableAt (I := I) x α ξ (extChartAt I α x)),
     testLinear_self]
@@ -182,24 +178,24 @@ def IsPrincipalSymbolOfSecondOrderPart
     (g₀ : SmoothRiemannianMetric I M)
     (P : ChartMetricPerturbation E → M → Fin (Module.finrank ℝ E) →
          Fin (Module.finrank ℝ E) → E → ℝ)
-    (σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M) : Prop :=
+    (σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M) : Prop :=
   ∀ (x : M) (ξ : E), ξ ≠ 0 →
     ∀ t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ,
       (∀ v w, t v w = t w v) →
         (∀ ht : ∀ v w, t v w = t w v, ∀ i j : Fin (Module.finrank ℝ E),
             P (symbolTestPerturbation (I := I) x x ξ t ht) x i j (extChartAt I x x) =
-              - (σ x ξ t) (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-                (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)) ∧
+              - (σ x ξ t) (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)) ∧
           σ x ξ t =
-              (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) •
+              (- DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ) •
                 t ∧
-            0 < DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ
+            0 < DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ
 
 def HasPrincipalSymbol
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g₀ : SmoothRiemannianMetric I M)
-    (σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M) : Prop :=
+    (σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M) : Prop :=
   ∃ P : ChartMetricPerturbation E → M → Fin (Module.finrank ℝ E) →
         Fin (Module.finrank ℝ E) → E → ℝ,
     IsChartLinearizationSecondOrderPart (I := I) F g₀ P ∧
@@ -210,14 +206,14 @@ theorem HasPrincipalSymbol.isotropic_of
     {F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)}
     {g₀ : SmoothRiemannianMetric I M}
-    {σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M}
+    {σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M}
     (h : HasPrincipalSymbol (I := I) F g₀ σ)
     (x : M) (ξ : E) (hξ : ξ ≠ 0)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) :
     σ x ξ t =
-        (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t ∧
-      0 < DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ := by
+        (- DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ) • t ∧
+      0 < DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ := by
   obtain ⟨_, _, hσ⟩ := h
   exact (hσ x ξ hξ t ht).2
 
@@ -226,13 +222,13 @@ theorem HasPrincipalSymbol.symbol_apply_eq_neg_normSq_smul
     {F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)}
     {g₀ : SmoothRiemannianMetric I M}
-    {σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M}
+    {σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M}
     (h : HasPrincipalSymbol (I := I) F g₀ σ)
     (x : M) (ξ : E) (hξ : ξ ≠ 0)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) :
     σ x ξ t =
-      (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t :=
+      (- DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ) • t :=
   (h.isotropic_of x ξ hξ t ht).1
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -250,7 +246,7 @@ theorem not_hasPrincipalSymbol_zero_operator [I.Boundaryless]
     (hfam : ∀ (h : ChartMetricPerturbation E),
       ∃ gfam : ℝ → SmoothRiemannianMetric I M,
         IsMetricPerturbationFamily (I := I) g₀ x h gfam) :
-    ¬ ∃ σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M,
+    ¬ ∃ σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M,
         HasPrincipalSymbol (I := I)
           (fun (_ : SmoothRiemannianMetric I M) (_ : M) => (0 :
             TangentSpace I _ →L[ℝ] TangentSpace I _ →L[ℝ] ℝ)) g₀ σ := by
@@ -263,8 +259,8 @@ theorem not_hasPrincipalSymbol_zero_operator [I.Boundaryless]
       ((extChartAt I x).map_source hx_source)
   obtain ⟨gfam, hfam0, hfam_deriv, hfam_smooth, hfam_jet1, hfam_jet2⟩ := hfam hξt
   have hσ_zero : ∀ i j : Fin (Module.finrank ℝ E),
-      (σ x ξ t) (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) = 0 := by
+      (σ x ξ t) (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) = 0 := by
     intro i j
     have hsymbol := (hσ x ξ hξ t ht).1 ht i j
     have hderiv0 :
@@ -288,21 +284,21 @@ theorem not_hasPrincipalSymbol_zero_operator [I.Boundaryless]
     rw [hP0] at hsymbol
     linarith [hsymbol]
   have hσt_zero : σ x ξ t = 0 := by
-    refine LinearMap.ext_basis (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) (fun i j => ?_)
+    refine LinearMap.ext_basis (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) (fun i j => ?_)
     exact hσ_zero i j
   have hσt_isotropic := (hσ x ξ hξ t ht).2.1
   rw [hσt_zero] at hσt_isotropic
   have hnorm_pos := (hσ x ξ hξ t ht).2.2
-  have htneg : (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
+  have htneg : (- DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ)
       • t = 0 := hσt_isotropic.symm
-  have hcoeff_ne : (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
+  have hcoeff_ne : (- DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.metricCovectorNormSq (I := I) g₀ x ξ)
       ≠ 0 := by
     rw [neg_ne_zero]
     exact ne_of_gt hnorm_pos
   exact ht0 ((smul_eq_zero.mp htneg).resolve_left hcoeff_ne)
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci
 
 end

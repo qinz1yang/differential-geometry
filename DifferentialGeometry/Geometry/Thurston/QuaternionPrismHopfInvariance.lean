@@ -19,14 +19,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionPrism
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
-open DifferentialGeometry.Geometry.QuaternionProjective
-open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -56,11 +52,10 @@ theorem rotate_axis :
       axisI]
   nlinarith [halfRoot_sq]
 
-end DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
+end DifferentialGeometry.Geometry.Thurston
 
-open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -82,7 +77,7 @@ def axisBase (q : QH) : E3 :=
 def prismProjectedHopfCover
     (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
   projectedHopf
-    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x)
 
 theorem axisBase_leftAction (g : UQ) (q : QH)
     (h : star (g : QH) * axisI * (g : QH) = axisI ∨
@@ -119,10 +114,10 @@ theorem axisBase_leftAction (g : UQ) (q : QH)
 
 theorem rotatedHopfVector (x : Metric.sphere (0 : E4) 1) :
     ((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down :
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x)))).down :
       E3) = axisBase (s3Quat x) := by
-  let y := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x
+  let y := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x
   have hrot : s3Quat (y : E4) =
       (rotateUnit : QH) * s3Quat x := by
     change s3Quat (quaternionLeftHom rotateUnit (x : E4)) = _
@@ -137,7 +132,7 @@ theorem rotatedHopfVector (x : Metric.sphere (0 : E4) 1) :
     exact hy
   calc
     _ = ambientHopf (conjugateAmbient (y : E4)) := hopfMap_lift_ambient
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient y)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient y)
     _ = quaternionHopfBase
           (star ((rotateUnit : QH) * s3Quat x)) := by
       rw [hpoint]
@@ -158,26 +153,26 @@ theorem rotatedHopfVector (x : Metric.sphere (0 : E4) 1) :
 theorem prismProjectedHopfCover_invariant (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) (x : Metric.sphere (0 : E4) 1) :
     prismProjectedHopfCover
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
           (quaternionLeftHom (value n q)) x) =
       prismProjectedHopfCover x := by
   have haxis := value_normalizes_axisI n q
   have hbase := axisBase_leftAction (value n q) (s3Quat x) haxis
   have hact : s3Quat
-      ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (quaternionLeftHom (value n q)) x : Metric.sphere (0 : E4) 1)) =
       (value n q : QH) * s3Quat x :=
     quaternionLeftHom_apply (value n q) (x : E4)
   change realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
-            (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+            (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
               (quaternionLeftHom (value n q)) x))))).down =
     realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x)))).down
   apply realProjectivePlaneQuotientMap_eq_iff.mpr
   rcases hbase with hbase | hbase
   · left
@@ -188,4 +183,4 @@ theorem prismProjectedHopfCover_invariant (n : ℕ) [NeZero n]
     rw [rotatedHopfVector, rotatedHopfVector, hact]
     exact hbase
 
-end DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
+end DifferentialGeometry.Geometry.Thurston

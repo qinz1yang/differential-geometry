@@ -10,14 +10,13 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -31,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem exists_intrinsicGeodesic_eqOn_Icc
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
+    (hgeo : Equation.IsGeodesicOn (I := I) g gamma (Icc a b))
     (hcont : ContinuousOn gamma (Icc a b)) :
     ∃ (q : M) (v : TangentSpace I q) (r : ℝ),
       EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) := by
@@ -47,8 +46,8 @@ theorem exists_intrinsicGeodesic_eqOn_Icc
     constructor <;> linarith [ht.1, ht.2]
   have hdcont : ContinuousOn delta (Icc (a - r) (b - r)) :=
     hcont.comp (continuous_id.add continuous_const).continuousOn hmap
-  have hdgeo : Geodesic.IsGeodesicOn (I := I) g delta (Ioo (a - r) (b - r)) := by
-    have h := Geodesic.isGeodesicOn_comp_affine (I := I) (c := 1) (d := r) hgeo
+  have hdgeo : Equation.IsGeodesicOn (I := I) g delta (Ioo (a - r) (b - r)) := by
+    have h := Equation.isGeodesicOn_comp_affine (I := I) (c := 1) (d := r) hgeo
     intro t ht
     simpa only [one_mul] using h t (by
       change 1 * t + r ∈ Icc a b

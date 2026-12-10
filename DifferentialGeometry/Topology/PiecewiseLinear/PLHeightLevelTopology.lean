@@ -345,7 +345,7 @@ theorem exists_spanning_disk_of_mem_heightSingularPoints {E : Type*}
     change e (π x) ∈ W
     rw [(hfixed x).mpr (hJ.2 hxJ).2]
     exact hKW (hJ.2 hxJ).1
-  have hAW : A ⊆ e ⁻¹' W := subset_of_isCompact_of_frontier_subset_open_convex
+  have hAW : A ⊆ e ⁻¹' W := Analysis.Convex.subset_of_isCompact_of_frontier_subset_open_convex
     hA.isPolyhedron.isCompact (hW.preimage hecont) (hWconv.affine_preimage e)
     ((hJ.1.nonempty.image π).mono hJW) (hAfr.trans_le hJW)
   have hepp : e (π p) = p := (hfixed p).mpr rfl

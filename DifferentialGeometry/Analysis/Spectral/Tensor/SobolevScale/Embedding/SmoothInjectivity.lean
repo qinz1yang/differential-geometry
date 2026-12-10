@@ -15,8 +15,7 @@ import all Mathlib.Order.Notation
 
 public section
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 
 noncomputable section
 
@@ -25,9 +24,8 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,7 +37,7 @@ variable
 
 omit [BoundarylessManifold I M] in
 theorem ccToHs_injective (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) :
-    Function.Injective (ccTensorToHs (I := I) (M := M) g s σ) := by
+    Function.Injective (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s σ) := by
   intro S T hST
   apply SmoothCcTensor.smoothCcTensor_eq_of_toL2_eq S T
   let hcompact := tensorResolventL2_isCompactOperator
@@ -48,7 +46,7 @@ theorem ccToHs_injective (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) :
     (I := I) (M := M) hcompact).repr.injective
   ext i
   have hi := congrArg (fun u => u.coeff i) hST
-  simpa only [ccTensorToHs_coeff, tensorL2Coeff] using hi
+  simpa only [Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff, Tensor.SobolevScale.tensorL2Coeff] using hi
 
 end DifferentialGeometry.Analysis.Spectral
 

@@ -12,13 +12,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Compactness
 
-namespace CheegerGromovCompactness
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open Filter
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,7 +44,7 @@ theorem exists_subseq_tendsto_of_uniform_local_bounds
     (hbdd : ∀ rho : ℕ → ℕ, StrictMono rho →
       ∀ t ∈ Set.Icc 0 Θ, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
         ∃ C : Real, ∀ n : ℕ, ∀ z ∈ K,
-          metricCovDerivNorm (I := I) q (g (rho n) t) gRef z ≤ C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (g (rho n) t) gRef z ≤ C)
     (hlow : ∀ rho : ℕ → ℕ, StrictMono rho →
       ∀ t ∈ Set.Icc 0 Θ, ∀ x : M,
         ∃ c : Real, 0 < c ∧ ∀ᶠ n in atTop,
@@ -70,11 +69,11 @@ theorem exists_subseq_tendsto_of_uniform_local_bounds
     obtain ⟨n, hn⟩ := hu.exists_dist_lt (⟨t, ht⟩ : Set.Icc 0 Θ) hδ
     refine ⟨n, ?_⟩
     simpa [e, Subtype.dist_eq, Real.dist_eq, abs_sub_comm] using hn
-  exact exists_metric_subsequence_tendsto_uniformly_on_compacts_and_time_of_eventual_pointwise_lower
+  exact Window.exists_metric_subsequence_tendsto_uniformly_on_compacts_and_time_of_eventual_pointwise_lower
     (I := I) hne 0 Θ gRef g e he hdense hgLip hbdd hlow
 
-end CheegerGromovCompactness
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Compactness
 
 end

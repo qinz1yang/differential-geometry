@@ -10,7 +10,7 @@ public section
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +27,7 @@ universe u
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ)
     (H : HyperbolicCusp) (f : CuspHalfSpace → W.Carrier) : Prop :=
   ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
-    tensor0SFiberNorm H.metric p (2 + k)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p (2 + k)
       (iteratedMetricCovariantDerivative H.metric 2 (cuspMetricError g H f) k p) ≤ δ
 
 structure CuspEmbedding (W : CompactCarrier.{u})
@@ -63,7 +63,7 @@ structure NearlyCuspidalBoundary (W : CompactCarrier.{u})
 
 @[expose] def boundaryVolumeCollapsed (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ) : Prop :=
-  ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p → Riemannian.volumeCollapsedAtCurvatureScale g w p
+  ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p → CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale g w p
 
 @[expose] def CuspEmbedding.weaken {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ₁ δ₂ : ℝ}

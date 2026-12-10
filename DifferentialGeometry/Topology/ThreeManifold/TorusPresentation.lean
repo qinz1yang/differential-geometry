@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace TorusPresentation
+
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -238,18 +238,17 @@ theorem region_subset_of_internal (j : Fin T.pairing.count)
       exact ⟨e, t, ht⟩
     exact (hext e (T.mem_of_mem_subPiece _ hxS (T.external_owned e ⟨t, ht⟩))).elim
 
-end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold
+
 
 variable {W : CompactCarrier.{u}}
 
-theorem TorusPresentation.isConnected_region_seamPair
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (j : Fin T.pairing.count)
+theorem isConnected_region_seamPair
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W) (j : Fin T.pairing.count)
     (hint : ∀ k, T.leftPiece k ∈ T.seamPair j → T.rightPiece k ∈ T.seamPair j → k = j)
     (hext : ∀ i, T.externalPiece i ∉ T.seamPair j) :
     IsConnected (Set.range (T.restrictMap (T.seamPair j)) \ T.crossingSurface (T.seamPair j)) := by
@@ -288,4 +287,4 @@ theorem TorusPresentation.isConnected_region_seamPair
   obtain ⟨y, hy1, hy2⟩ := hmeet false
   exact ((hU _).union (hmeet true) hK).union ⟨y, Or.inr hy2, hy1⟩ (hU _)
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.ThreeManifold

@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -294,7 +294,7 @@ theorem doubleCuspCollar_boundary_preimage {i : Fin 2} {p : CuspHalfSpace}
 
 private theorem doubleCusp_nabla_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
-    (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
+    (T : (p : CuspHalfSpace) → TensorField.Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0)
     {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 := by
   have h :=
@@ -304,7 +304,7 @@ private theorem doubleCusp_nabla_zero_on_open
 
 private theorem doubleCusp_iterated_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
-    (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
+    (T : (p : CuspHalfSpace) → TensorField.Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0) (k : ℕ) :
     ∀ p ∈ U, iteratedMetricCovariantDerivative g s T k p = 0 :=
   DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
@@ -343,7 +343,7 @@ def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
   boundary_preimage := doubleCuspCollar_boundary_preimage.{u} (i := i)
   metric_error k hk p hp := by
     rw [doubleCuspMetricError_iterated_zero a ha i k hp]
-    simp [tensor0SFiberNorm, normSq0S, inner0S, MetricFiberData.inner]
+    simp [tensor0SFiberNorm, normSq0S, inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 theorem doubleCuspEmbedding_torusMetric (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     (doubleCuspEmbedding.{u} a ha K i).cusp.torusMetric =

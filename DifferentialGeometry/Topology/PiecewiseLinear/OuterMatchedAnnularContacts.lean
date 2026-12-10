@@ -38,8 +38,8 @@ theorem exists_outer_region_of_empty_annular_bands
     (hJL : Disjoint J L) (hJend : Disjoint J (A₀ ∪ A₁))
     (hLend : Disjoint L (A₀ ∪ A₁))
     (hJendB : Disjoint J (B₀ ∪ B₁)) (hLendB : Disjoint L (B₀ ∪ B₁))
-    (hJcarry : CarriesFundamentalGroupOnto J (Sp e))
-    (hLcarry : CarriesFundamentalGroupOnto L (Sp e))
+    (hJcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J (Sp e))
+    (hLcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto L (Sp e))
     {D F : Set (EuclideanSpace ℝ (Fin 3))}
     {v w : EuclideanSpace ℝ (Fin 3) → M₂}
     (hv : IsPLHomeomorphInto 3 v D) (hw : IsPLHomeomorphInto 3 w F)

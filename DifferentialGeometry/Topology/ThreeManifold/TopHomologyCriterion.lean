@@ -17,22 +17,22 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem absoluteToRelative_family_injective
-    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [T2Space M] [CompactSpace M] :
     Function.Injective (fun a : Topology.IntegralHomology M 3 =>
-      fun x : M => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 a) := by
-  let uliftChart := (Homeomorph.ulift (X := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).symm.toOpenPartialHomeomorph
-  let : ChartedSpace (ULift.{u} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) M :=
-    { atlas := (fun e : OpenPartialHomeomorph M DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace => e.trans uliftChart) ''
-        atlas DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M
-      chartAt := fun x => (chartAt DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace x).trans uliftChart
+      fun x : M => DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 a) := by
+  let uliftChart := (Homeomorph.ulift (X := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)).symm.toOpenPartialHomeomorph
+  let : ChartedSpace (ULift.{u} DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) M :=
+    { atlas := (fun e : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => e.trans uliftChart) ''
+        atlas DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M
+      chartAt := fun x => (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace x).trans uliftChart
       mem_chart_source := fun x => by
         rw [OpenPartialHomeomorph.trans_source]
-        exact ⟨mem_chart_source DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace x, trivial⟩
-      chart_mem_atlas := fun x => ⟨chartAt DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace x, chart_mem_atlas DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace x, rfl⟩ }
+        exact ⟨mem_chart_source DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace x, trivial⟩
+      chart_mem_atlas := fun x => ⟨chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace x, chart_mem_atlas DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace x, rfl⟩ }
   exact DifferentialGeometry.Topology.integralAbsoluteToRelative_family_injective
-    (E := ULift.{u} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) 3 (by
-      rw [(ULift.moduleEquiv (R := ℝ) (M := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).finrank_eq]
+    (E := ULift.{u} DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 3 (by
+      rw [(ULift.moduleEquiv (R := ℝ) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)).finrank_eq]
       simp)
 
 end DifferentialGeometry.Topology.ThreeManifold
@@ -57,34 +57,34 @@ open DifferentialGeometry.Topology
 
 def EuclideanStandardSimplexDegreeOne : Prop :=
   ∃ φ : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) →ₗ[ℤ] ℤ,
-    φ DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u} = 1
+    φ DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u} = 1
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 theorem localOrientationClass_generator_of_degreeOne
-    (h : EuclideanStandardSimplexDegreeOne.{u}) (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) := by
+    (h : EuclideanStandardSimplexDegreeOne.{u}) (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) :
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x) := by
   obtain ⟨φ, hφ⟩ := h
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_euclideanStandardSimplex o x
+  exact DifferentialGeometry.Topology.ThreeManifold.localOrientationClass_generator_of_euclideanStandardSimplex o x
     (Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ)
 
 theorem localOrientationClass_generator_iff_simplexLocalClass
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (S : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedChartSimplex o x) :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ↔
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (S : DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex o x) :
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x) ↔
       Function.Bijective (fun z : ℤ => z • S.localClass) := by
-  rw [DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_spec o x S]
+  rw [DifferentialGeometry.Topology.ThreeManifold.localOrientationClass_spec o x S]
 
 theorem euclideanStandardSimplexClass_generator_iff_degreeOne :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u}) ↔
       EuclideanStandardSimplexDegreeOne.{u} := by
   let e := integralEuclideanLocalTopEquiv (liftedSphereSpace.{u} 1) 1
     (liftedSphereSpace_finrank 1) 0
   constructor
   · intro h
-    have hu : IsUnit (e DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) :=
+    have hu : IsUnit (e DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u}) :=
       (Topology.euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv e).mp h
-    obtain ⟨φ, -, hφ⟩ := (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_exists_surjective_functional e _).mp hu
+    obtain ⟨φ, -, hφ⟩ := (DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_exists_surjective_functional e _).mp hu
     exact ⟨φ, hφ⟩
   · intro h
     obtain ⟨φ, hφ⟩ := h
@@ -162,7 +162,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 open DifferentialGeometry.Topology
 
@@ -185,7 +185,7 @@ theorem of_apply_eq_one {φ : IntegralHomology M 3 →ₗ[ℤ] ℤ} {a : Integra
 
 end HasTopHomologyDegreeFunctional
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
 omit [IsManifold ThreeModel ∞ M] in
@@ -323,7 +323,7 @@ theorem nonempty_linearEquiv_int_iff_exists_ne_zero_generator (x₀ : M)
       ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
         x₀).mp h₃))
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem exists_ne_zero_topHomologyClass_of_isSphereHurewiczIsomorphism
     (x : M) (c : integralSingularHomology 3 (liftedHomotopySphere.{u} 2))
     (hc : IsSphereHurewiczIsomorphism 2 M x c)
@@ -358,10 +358,10 @@ theorem hasTopHomologyDegreeFunctional_sphereThree :
     (integralSphereTopHomologyEquiv 2 (EuclideanSpace ℝ (Fin 4)) (by simp))
 
 theorem not_hasTopHomologyDegreeFunctional_threeSpace :
-    ¬ HasTopHomologyDegreeFunctional ThreeSpace := by
+    ¬ HasTopHomologyDegreeFunctional DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
   rintro ⟨φ, hφ⟩
   obtain ⟨a, ha⟩ := hφ 1
-  have hsub : Subsingleton (IntegralHomology ThreeSpace 3) :=
+  have hsub : Subsingleton (IntegralHomology DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace 3) :=
     subsingleton_integralHomology_three_threeSpace
   have hzero : φ a = 0 := by rw [hsub.allEq a 0, map_zero]
   rw [hzero] at ha
@@ -371,10 +371,10 @@ theorem not_forall_hasTopHomologyDegreeFunctional_of_subsingleton :
     ¬ (∀ (X : Type) [TopologicalSpace X],
         Subsingleton (IntegralHomology X 3) → HasTopHomologyDegreeFunctional X) :=
   fun h => not_hasTopHomologyDegreeFunctional_threeSpace
-    (h ThreeSpace subsingleton_integralHomology_three_threeSpace)
+    (h DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace subsingleton_integralHomology_three_threeSpace)
 
 def ClosedThreeManifoldTopHomologyDegreeInput : Prop :=
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M], HasTopHomologyDegreeFunctional M
 
 def ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier : Prop :=
@@ -382,7 +382,7 @@ def ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier : Prop :=
     ClosedThreeManifoldTopHomologyDegreeInput.{u}
 
 theorem closedThreeManifoldTopHomologyDegreeInput_of_forall_nonempty_linearEquiv_int
-    (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M],
       Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
     ClosedThreeManifoldTopHomologyDegreeInput.{u} :=
@@ -392,7 +392,7 @@ theorem closedThreeManifoldTopHomologyDegreeInput_of_forall_nonempty_linearEquiv
 
 theorem nonempty_linearEquiv_int_of_closedThreeManifoldInfiniteCyclicTopHomologyFrontier
     (h : ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier.{u})
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
   (nonempty_linearEquiv_int_iff_hasTopHomologyDegreeFunctional (M := M) x₀

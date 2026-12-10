@@ -37,6 +37,8 @@ import all Mathlib.Tactic.Push
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -46,11 +48,11 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 universe u
 
-namespace ElementaryPresentation
+
 
 section Collars
 
@@ -66,7 +68,7 @@ theorem pieceMap_shrink_collar {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 
 end Collars
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 theorem cutMap_sideCollar_hostPort (l : Fin 3) (τ : Torus) {r : ℝ} (hr : 0 ≤ r)
@@ -134,7 +136,7 @@ def cappedBase (hC : E.CappedConditions h a δ₂) :
 
 def cappedMap (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂) :
     ∀ i : E.CappedPiece j b, (cappedBase hC i).surface.Carrier × Circle → N.Carrier
-  | .inl k => fun q => SplitTube.coreMap K (E.pieceMap k.1 q)
+  | .inl k => fun q => Seifert.coreMap K (E.pieceMap k.1 q)
   | .inr t => D.solid t
 
 namespace SideData
@@ -228,7 +230,7 @@ def cappedCollarPoint (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a 
 theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     (c : E.CappedSeam j) (β : Bool) (τ : Torus) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     cappedCollarPoint D hC τ.1 (halfSpacePoint r hr) τ.2 (cappedSide D c β) =
-      SplitTube.coreMap K (E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c.1 β)
+      Seifert.coreMap K (E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c.1 β)
         (sideTwist D c β τ, halfSpacePoint (δ₂ * r) (mul_nonneg hC.pos.le hr)))) := by
   have hδr : δ₂ * r < (E.splitData h).δ := by
     have := hC.lt_split
@@ -247,7 +249,7 @@ theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedCondit
       ← E.cutMap_sideCollar_hostPort h _ _ (mul_nonneg hC.pos.le hr) hδr hδr1,
       hostPortOf, Equiv.apply_symm_apply]
   · rw [cappedSide_of_not_host D c hH, sideTwist_of_not_host D c hH]
-    change SplitTube.coreMap K (E.pieceMap (E.seamPiece c.1 β)
+    change Seifert.coreMap K (E.pieceMap (E.seamPiece c.1 β)
       (((E.piece (E.seamPiece c.1 β)).base.shrink hC.pos hC.le_one).collar
         ((E.piece (E.seamPiece c.1 β)).port.symm ⟨E.seamSide c.1 β, E.sidePiece_seamSide c.1 β⟩)
         (τ.1, halfSpacePoint r hr), τ.2)) = _
@@ -271,7 +273,7 @@ theorem seam_eq_sideCollar_false (c : Fin E.toTorus.pairing.count) (τ : Torus) 
   simp [leftOfSide, sideHeight]
 
 def cappedSeamFun (D : E.SideData h K a δ₂) (c : E.CappedSeam j) (p : Torus × ℝ) : N.Carrier :=
-  SplitTube.coreMap K (E.toTorus.seam c.1 (sideTwist D c true p.1, δ₂ * p.2))
+  Seifert.coreMap K (E.toTorus.seam c.1 (sideTwist D c true p.1, δ₂ * p.2))
 
 theorem seam_core (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     (c : E.CappedSeam j) {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
@@ -295,7 +297,7 @@ theorem isLocalDiffeomorphOn_cappedSeamFun (D : E.SideData h K a δ₂)
   obtain ⟨hsrc, hcore, hne⟩ := seam_core D hC c x.2
   have hg := ((sideTwist D c true).prodCongr (realScale hC.pos)).isLocalDiffeomorph x.1
   have hs := (E.toTorus.seam c.1).isLocalDiffeomorphAt _ _ ∞ hsrc
-  have hcm := SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
+  have hcm := Seifert.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
     (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, hcore⟩ hne)
   exact (hg.comp _ _ hs).comp _ _ hcm
 
@@ -304,7 +306,7 @@ theorem injOn_cappedSeamFun (D : E.SideData h K a δ₂) (hC : E.CappedCondition
   intro p hp p' hp' he
   obtain ⟨hsrc, hcore, -⟩ := seam_core D hC c hp
   obtain ⟨hsrc', hcore', -⟩ := seam_core D hC c hp'
-  have h1 := SplitTube.coreMap_injOn K hcore hcore' he
+  have h1 := Seifert.coreMap_injOn K hcore hcore' he
   have h2 := (E.toTorus.seam c.1).toPartialEquiv.injOn hsrc hsrc' h1
   have h3 := ((sideTwist D c true).prodCongr (realScale hC.pos)).injective h2
   exact h3
@@ -340,7 +342,7 @@ theorem cappedSeam_neg (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a
     cappedSeam D hC c (τ, s) = cappedCollarPoint D hC τ.1 (halfSpacePoint (-s) (neg_nonneg.2 hs)) τ.2
       (cappedSide D c true) := by
   rw [cappedCollarPoint_side D hC c true τ _ (by linarith), cappedSeam_apply]
-  change SplitTube.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
+  change Seifert.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
   have hδ := hC.pos
   have hδ1 := hC.le_one
   rw [show δ₂ * s = -(δ₂ * -s) by ring, E.seam_eq_sideCollar_true c.1 _ (by nlinarith)
@@ -351,7 +353,7 @@ theorem cappedSeam_pos (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a
     cappedSeam D hC c (τ, s) = cappedCollarPoint D hC (cappedMatching D c τ).1 (halfSpacePoint s hs)
       (cappedMatching D c τ).2 (cappedSide D c false) := by
   rw [cappedCollarPoint_side D hC c false _ hs h1, cappedSeam_apply]
-  change SplitTube.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
+  change Seifert.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
   have hδ := hC.pos
   have hδ1 := hC.le_one
   rw [E.seam_eq_sideCollar_false c.1 _ (by nlinarith) (by nlinarith)]
@@ -385,19 +387,19 @@ theorem pieceMap_core (hC : E.CappedConditions h a δ₂)
 
 theorem exists_cappedSeam_of_sideCollar (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     {c : Fin E.toTorus.pairing.count} (hc : c ≠ j) (β : Bool) (τ : Torus) :
-    ∃ τ', SplitTube.coreMap K (E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c β)
+    ∃ τ', Seifert.coreMap K (E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c β)
       (τ, halfZero))) = cappedSeam D hC ⟨c, hc⟩ (τ', 0) := by
   cases β
   · refine ⟨(sideTwist D ⟨c, hc⟩ true).symm ((E.toTorus.pairing.matching c).symm τ), ?_⟩
     rw [cappedSeam_apply]
-    change _ = SplitTube.coreMap K (E.toTorus.seam c (sideTwist D ⟨c, hc⟩ true
+    change _ = Seifert.coreMap K (E.toTorus.seam c (sideTwist D ⟨c, hc⟩ true
       ((sideTwist D ⟨c, hc⟩ true).symm ((E.toTorus.pairing.matching c).symm τ)), δ₂ * 0))
     rw [Diffeomorph.apply_symm_apply, mul_zero,
       E.seam_eq_sideCollar_false c _ le_rfl one_pos, Diffeomorph.apply_symm_apply]
     rfl
   · refine ⟨(sideTwist D ⟨c, hc⟩ true).symm τ, ?_⟩
     rw [cappedSeam_apply]
-    change _ = SplitTube.coreMap K (E.toTorus.seam c (sideTwist D ⟨c, hc⟩ true
+    change _ = Seifert.coreMap K (E.toTorus.seam c (sideTwist D ⟨c, hc⟩ true
       ((sideTwist D ⟨c, hc⟩ true).symm τ), δ₂ * 0))
     rw [Diffeomorph.apply_symm_apply, mul_zero, ← neg_zero,
       E.seam_eq_sideCollar_true c _ le_rfl one_pos]
@@ -437,14 +439,14 @@ theorem seamPoint_of_pieceMap_eq_solid (D : E.SideData h K a δ₂) (hC : E.Capp
     (k : {k : Fin E.toTorus.components.count // k ≠ E.seamPiece j b ∧ k ≠ E.hostPiece j b})
     (q : (E.piece k.1).base.surface.Carrier × Circle) (t : Bool)
     (q' : (discPlanarBase.{u} 1).surface.Carrier × Circle)
-    (he : SplitTube.coreMap K (E.pieceMap k.1 q) = D.solid t q') :
-    ∃ c τ, SplitTube.coreMap K (E.pieceMap k.1 q) = cappedSeam D hC c (τ, 0) := by
+    (he : Seifert.coreMap K (E.pieceMap k.1 q) = D.solid t q') :
+    ∃ c τ, Seifert.coreMap K (E.pieceMap k.1 q) = cappedSeam D hC c (τ, 0) := by
   obtain ⟨hcore, hne⟩ := pieceMap_core hC k q
   rcases D.image t q' with ⟨w, hw⟩ | ⟨y, hy, hycore, hyq⟩
-  · rw [hw, SplitTube.coreMap_of_mem K hcore] at he
+  · rw [hw, Seifert.coreMap_of_mem K hcore] at he
     exact absurd he (K.coreInclusion_ne_cap_of_forall_ne ⟨_, hcore⟩ hne _ w)
   · rw [hyq] at he
-    have hcut := SplitTube.coreMap_injOn K hcore hycore he
+    have hcut := Seifert.coreMap_injOn K hcore hycore he
     have hy' : ((E.piece k.1).trivialization q).val ≠ y := by
       intro hxy
       have hk := ((E.piece k.1).trivialization q).2
@@ -456,8 +458,8 @@ theorem seamPoint_of_pieceMap_eq_solid (D : E.SideData h K a δ₂) (hC : E.Capp
     have hd : d ≠ j := ne_of_mem_block k.2 ((E.piece k.1).trivialization q).2 hb
     refine ⟨⟨d, hd⟩, (sideTwist D ⟨d, hd⟩ true).symm τ, ?_⟩
     rw [cappedSeam_apply]
-    change SplitTube.coreMap K (E.toTorus.cutMap ((E.piece k.1).trivialization q).val) =
-      SplitTube.coreMap K (E.toTorus.seam d (sideTwist D ⟨d, hd⟩ true
+    change Seifert.coreMap K (E.toTorus.cutMap ((E.piece k.1).trivialization q).val) =
+      Seifert.coreMap K (E.toTorus.seam d (sideTwist D ⟨d, hd⟩ true
         ((sideTwist D ⟨d, hd⟩ true).symm τ), δ₂ * 0))
     rw [Diffeomorph.apply_symm_apply, mul_zero, hτ]
 
@@ -565,13 +567,13 @@ theorem cappedMap_covers (D : E.SideData h K a δ₂) (hC : E.CappedConditions h
       obtain ⟨t, q, hq⟩ := D.core_mem z.val hreg (by rw [hz]; exact y.2)
       refine mem_iUnion.mpr ⟨.inr t, q, ?_⟩
       change D.solid t q = _
-      rw [hq, hz, SplitTube.coreMap_val]
+      rw [hq, hz, Seifert.coreMap_val]
     · push Not at hk
       obtain ⟨q, hq⟩ := (E.piece k).trivialization.surjective z
       have hq : (E.piece k).trivialization q = z := hq
       refine mem_iUnion.mpr ⟨.inl ⟨k, hk⟩, q, ?_⟩
-      change SplitTube.coreMap K (E.toTorus.cutMap ((E.piece k).trivialization q).val) = _
-      rw [hq, hz, SplitTube.coreMap_val]
+      change Seifert.coreMap K (E.toTorus.cutMap ((E.piece k).trivialization q).val) = _
+      rw [hq, hz, Seifert.coreMap_val]
   · obtain ⟨⟨a', t'⟩, w, rfl⟩ := mem_iUnion.mp hx
     obtain rfl := hC.index a'
     obtain ⟨q, hq⟩ := D.cap_mem t' w
@@ -580,18 +582,18 @@ theorem cappedMap_covers (D : E.SideData h K a δ₂) (hC : E.CappedConditions h
 theorem isLocalDiffeomorphAt_coreMap_pieceMap (hC : E.CappedConditions h a δ₂)
     (k : {k : Fin E.toTorus.components.count // k ≠ E.seamPiece j b ∧ k ≠ E.hostPiece j b})
     (q : (E.piece k.1).base.surface.Carrier × Circle) :
-    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (SplitTube.coreMap K) (E.pieceMap k.1 q) :=
-  SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, (pieceMap_core hC k q).1⟩
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (Seifert.coreMap K) (E.pieceMap k.1 q) :=
+  Seifert.isLocalDiffeomorphAt_coreMap K ⟨_, (pieceMap_core hC k q).1⟩
     (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, (pieceMap_core hC k q).1⟩
       (pieceMap_core hC k q).2)
 
 theorem contMDiff_pieceMap (k : Fin E.toTorus.components.count) :
-    ContMDiff ((SurfaceModel.model (E.piece k).base.surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (E.piece k).base.surface.kind).prod (𝓡 1)) (𝓡 3) ∞
       (E.pieceMap k) :=
   E.toTorus.quotient_smooth.comp (contMDiff_subtype_val.comp (E.piece k).trivialization.contMDiff)
 
 theorem cappedMap_smooth (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂) :
-    ∀ i : E.CappedPiece j b, ContMDiff ((SurfaceModel.model (cappedBase hC i).surface.kind).prod
+    ∀ i : E.CappedPiece j b, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (cappedBase hC i).surface.kind).prod
       (𝓡 1)) (𝓡 3) ∞ (cappedMap D hC i)
   | .inl k => fun q => (isLocalDiffeomorphAt_coreMap_pieceMap (K := K) hC k q).contMDiffAt.comp q
       ((E.contMDiff_pieceMap k.1) q)
@@ -600,8 +602,8 @@ theorem cappedMap_smooth (D : E.SideData h K a δ₂) (hC : E.CappedConditions h
 theorem bijective_mfderiv_coreMap_pieceMap (hC : E.CappedConditions h a δ₂)
     (k : {k : Fin E.toTorus.components.count // k ≠ E.seamPiece j b ∧ k ≠ E.hostPiece j b})
     (q : (E.piece k.1).base.surface.Carrier × Circle) :
-    Bijective (mfderiv ((SurfaceModel.model (E.piece k.1).base.surface.kind).prod (𝓡 1)) (𝓡 3)
-      (SplitTube.coreMap K ∘ E.pieceMap k.1) q) := by
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (E.piece k.1).base.surface.kind).prod (𝓡 1)) (𝓡 3)
+      (Seifert.coreMap K ∘ E.pieceMap k.1) q) := by
   have hcm := isLocalDiffeomorphAt_coreMap_pieceMap (K := K) hC k q
   rw [mfderiv_comp q (hcm.mdifferentiableAt (by simp))
     ((E.contMDiff_pieceMap k.1).mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
@@ -609,7 +611,7 @@ theorem bijective_mfderiv_coreMap_pieceMap (hC : E.CappedConditions h a δ₂)
 
 theorem cappedMap_mfderiv_bijective (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂) :
     ∀ (i : E.CappedPiece j b) (q : (cappedBase hC i).surface.Carrier × Circle),
-      Bijective (mfderiv ((SurfaceModel.model (cappedBase hC i).surface.kind).prod (𝓡 1)) (𝓡 3)
+      Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (cappedBase hC i).surface.kind).prod (𝓡 1)) (𝓡 3)
         (cappedMap D hC i) q)
   | .inl k, q => bijective_mfderiv_coreMap_pieceMap hC k q
   | .inr t, q => D.mfderiv_bijective t q
@@ -621,8 +623,8 @@ theorem cappedMap_overlap (D : E.SideData h K a δ₂) (hC : E.CappedConditions 
       (⟨i, q⟩ : Σ i, (cappedBase hC i).surface.Carrier × Circle) = ⟨i', q'⟩ ∨
         ∃ c t, cappedMap D hC i q = cappedSeam D hC c (t, 0)
   | .inl k, .inl k', q, q', he => by
-    change SplitTube.coreMap K (E.pieceMap k.1 q) = SplitTube.coreMap K (E.pieceMap k'.1 q') at he
-    have hcut := SplitTube.coreMap_injOn K (pieceMap_core hC k q).1 (pieceMap_core hC k' q').1 he
+    change Seifert.coreMap K (E.pieceMap k.1 q) = Seifert.coreMap K (E.pieceMap k'.1 q') at he
+    have hcut := Seifert.coreMap_injOn K (pieceMap_core hC k q).1 (pieceMap_core hC k' q').1 he
     by_cases hxy : ((E.piece k.1).trivialization q).val = ((E.piece k'.1).trivialization q').val
     · left
       have hk : k = k' := Subtype.ext (E.toTorus.eq_of_mem_piece
@@ -636,8 +638,8 @@ theorem cappedMap_overlap (D : E.SideData h K a δ₂) (hC : E.CappedConditions 
       have hd : d ≠ j := ne_of_mem_block k.2 ((E.piece k.1).trivialization q).2 hb
       refine ⟨⟨d, hd⟩, (sideTwist D ⟨d, hd⟩ true).symm τ, ?_⟩
       rw [cappedSeam_apply]
-      change SplitTube.coreMap K (E.toTorus.cutMap ((E.piece k.1).trivialization q).val) =
-        SplitTube.coreMap K (E.toTorus.seam d (sideTwist D ⟨d, hd⟩ true
+      change Seifert.coreMap K (E.toTorus.cutMap ((E.piece k.1).trivialization q).val) =
+        Seifert.coreMap K (E.toTorus.seam d (sideTwist D ⟨d, hd⟩ true
           ((sideTwist D ⟨d, hd⟩ true).symm τ), δ₂ * 0))
       rw [Diffeomorph.apply_symm_apply, mul_zero, hτ]
   | .inl k, .inr t, q, q', he => Or.inr (seamPoint_of_pieceMap_eq_solid D hC k q t q' he)
@@ -707,6 +709,6 @@ theorem pieceComp_cappedSystem_inr (D : E.SideData h X.capping a δ₂)
 
 end Transition
 
-end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

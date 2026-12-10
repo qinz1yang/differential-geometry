@@ -15,17 +15,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -82,7 +80,7 @@ theorem slim_list_bounds (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ h�
     nlinarith
   have hb : 250 * (((Real.toNNReal Λ : NNReal) : ℝ) * (95 / 100 * (1000000 * Δ))) ≤ 1 := by
     rw [hΛc]; nlinarith
-  obtain ⟨hs1, hs2, hd, -⟩ := support_meeting_sharp_bounds L.lipschitz_scale (hρ i) (hρ j)
+  obtain ⟨hs1, hs2, hd, -⟩ := DifferentialGeometry.Geometry.Metric.support_meeting_sharp_bounds L.lipschitz_scale (hρ i) (hρ j)
     (a := 95 / 100 * (1000000 * Δ)) (c := 95 / 100 * (1000000 * Δ)) (by positivity)
     (by positivity) hb hb ⟨x, hxj, hx2⟩
   refine ⟨hjc, hs1, hs2, hd.trans_le ?_⟩
@@ -100,7 +98,7 @@ theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U�
         ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (splitMap (S.centre i hi) x) < δ := by
   let _ := (S.centre i hi).instZ
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X (S.centre i hi).Z
+  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.distortion_and_coverage_on_ball X (S.centre i hi).Z
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i (S.centre i hi).z (β 1) δ (1000000 * Δ)
     (by linarith) (S.centre i hi).split hβ
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
@@ -132,7 +130,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   set τ : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτ
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := kleinerLott_reference_parameters hΔ hE hH hτ
   have hkn : (1 : ℕ) ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; norm_num
-  obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
+  obtain ⟨σ, hσ, hσ1, hprop⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ0 hτ1 hβ₂ hβ₂1
     ha0 ha ha2
   obtain ⟨η, hη, hprop⟩ := hprop (2 * (1000000 * Δ)) (by positivity)
@@ -150,7 +148,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     linarith only [this]
   have hβH : β 1 ≤ 1 / (2 * (H + 1)) :=
     hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
+  have hmR := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g with hgR
   have hsecR : ∀ y, (ρ i)⁻¹ * dist y i < σ⁻¹ → SectionalBoundedBelowAt gR y (-σ) := by
@@ -169,7 +167,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     have hr2 : 0 ≤ (ρ i)⁻¹ ^ 2 := by positivity
     nlinarith only [mul_le_mul_of_nonneg_right hσ2 hr2]
   have hstrat := (Q.slim.centres_subset hi).2.1
-  have hrank := (scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
+  have hrank := (DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
   rw [hβ2] at hrank
   have hdR : (ρ i)⁻¹ * dist i j ≤ 2 * (1000000 * Δ) := by
     rw [inv_mul_le_iff₀ hri]

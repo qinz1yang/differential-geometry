@@ -14,18 +14,16 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -35,9 +33,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 def arcLength (g : SmoothRiemannianMetric I M) (η : ℝ → M) (a b : ℝ) : ℝ :=
   ∫ t in a..b,
@@ -77,9 +73,9 @@ lemma arcLength_slice_eq_integral_sqrt_speedSq
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private lemma speedSq_eq_chartGramAlongCurve
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
     speedSq (I := I) g f s t
-      = chartGramAlongCurve (I := I) g (f s t) (fun v : ℝ => f s v)
+      = AlongCurve.chartGramAlongCurve (I := I) g (f s t) (fun v : ℝ => f s v)
           (fun v : ℝ =>
             fderiv ℝ (fun w : ℝ => extChartAt I (f s t) (f s w)) v (1 : ℝ))
           (fun v : ℝ =>
@@ -101,7 +97,7 @@ private lemma speedSq_eq_chartGramAlongCurve
       (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ) : E)
         = (trivializationAt E (TangentSpace I) α).symmL ℝ
             ((fun u : ℝ => f s u) t) (D t) := by
-    have h := MFDerivAlongCurve.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
+    have h := Derivative.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
       (I := I) (M := M)
       (γ := fun u : ℝ => f s u) (hslice.mdifferentiableAt (by norm_num)) α hsrc
     have hcomp : ((extChartAt I α) ∘ (fun u : ℝ => f s u))
@@ -119,13 +115,13 @@ private lemma speedSq_eq_chartGramAlongCurve
   rw [chartGramAlongCurve_def]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   have hroundtrip :
-      DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α i j
-          (chartCurve (I := I) α (fun v : ℝ => f s v) t)
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α α i j := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j
+          (AlongCurve.chartCurve (I := I) α (fun v : ℝ => f s v) t)
+        = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α α i j := by
     rw [chartCurve_def]
-    change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α
+    change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α
         ((extChartAt I α).symm (extChartAt I α (f s t))) i j
-      = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α α i j
+      = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α α i j
     rw [hα] at *
     rw [extChartAt_to_inv]
   rw [hroundtrip]
@@ -133,7 +129,7 @@ private lemma speedSq_eq_chartGramAlongCurve
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private lemma mfderiv_partial_t_eq
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
+    (f : ℝ → ℝ → M) (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
     (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (fun p : ℝ × ℝ => f p.1 p.2) (s, t))
       ((0, 1) : ℝ × ℝ)
     = (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t) (1 : ℝ) := by
@@ -227,7 +223,7 @@ theorem velocity_mdiff_at
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma velocity_totalSpace_contMDiff
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f) :
+    (f : ℝ → ℝ → M) (hf : Coordinates.IsSmoothVariation (I := I) f) :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) (7 : ℕ)
       (fun p : ℝ × ℝ =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
@@ -239,15 +235,15 @@ lemma velocity_totalSpace_contMDiff
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma velocity_totalSpace_continuous
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f) :
+    (f : ℝ → ℝ → M) (hf : Coordinates.IsSmoothVariation (I := I) f) :
     Continuous (fun p : ℝ × ℝ =>
       (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (f p.1 p.2) (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)) :
           TangentBundle I M)) :=
   (velocity_totalSpace_contMDiff (I := I) (M := M) f hf).continuous
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma continuous_g_inner_along_param
@@ -272,7 +268,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
     [SigmaCompactSpace M] in
 lemma speedSq_continuous
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     Continuous (fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2) := by
   have hvel := velocity_totalSpace_continuous (I := I) (M := M) f hf
   exact continuous_g_inner_along_param (I := I) (M := M) g hvel hvel
@@ -281,7 +277,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
     [SigmaCompactSpace M] in
 theorem speed_positivity_on_regular_variation
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (hf0 : ∀ t ∈ Set.Icc (0 : ℝ) L, speedSq (I := I) g f 0 t = 1) :
     ∃ δ > (0 : ℝ), ∃ c > (0 : ℝ), ∀ s ∈ Set.Ioo (-δ) δ, ∀ t ∈ Set.Icc 0 L,
       c ≤ Real.sqrt
@@ -310,9 +306,9 @@ theorem speed_positivity_on_regular_variation
   have h := hle s hsU t ht
   simpa [G, speedSq] using h
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 end

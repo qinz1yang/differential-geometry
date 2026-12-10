@@ -11,21 +11,19 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCo
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,7 +39,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma rsTriv_baseSet (r s : ℕ) (α : M) :
-    (rsTriv (E := E) (I := I) (M := M) r s α).baseSet = (chartAt H α).source := by
+    (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α).baseSet = (chartAt H α).source := by
   classical
   change ((trivializationAt (Tensor0SModel r ℝ E)
         (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
@@ -58,8 +56,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma tensorTrivProj_eq_clmAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) (x : M) :
-    tensorTrivProj (I := I) (M := M) g r s S α x =
-      (rsTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α x =
+      (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
         (S.toSection x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -68,10 +66,10 @@ private lemma coordChangeL_apply_eq_clmAt_symmL
     (r s : ℕ) (γ α : M) {x : M}
     (hxγ : x ∈ (chartAt H γ).source) (hxα : x ∈ (chartAt H α).source)
     (w : TensorRSModel r s ℝ E) :
-    ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-        (rsTriv (E := E) (I := I) (M := M) r s α) x) w =
-      (rsTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
-        ((rsTriv (E := E) (I := I) (M := M) r s γ).symmL ℝ x w) := by
+    ((TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+        (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α) x) w =
+      (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
+        ((TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).symmL ℝ x w) := by
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
   let _ : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
@@ -82,9 +80,9 @@ private lemma coordChangeL_apply_eq_clmAt_symmL
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  have hxγ' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
+  have hxγ' : x ∈ (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rsTriv_baseSet]; exact hxγ
-  have hxα' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s α).baseSet := by
+  have hxα' : x ∈ (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α).baseSet := by
     rw [rsTriv_baseSet]; exact hxα
   rw [Bundle.Trivialization.coordChangeL_apply _ _ ⟨hxγ', hxα'⟩,
     Bundle.Trivialization.continuousLinearMapAt_apply,
@@ -97,10 +95,10 @@ private lemma tensorTrivProj_chartTransition
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (γ α : M) {x : M}
     (hxγ : x ∈ (chartAt H γ).source) (hxα : x ∈ (chartAt H α).source) :
-    tensorTrivProj (I := I) (M := M) g r s S α x =
-      ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-          (rsTriv (E := E) (I := I) (M := M) r s α) x)
-        (tensorTrivProj (I := I) (M := M) g r s S γ x) := by
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α x =
+      ((TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+          (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α) x)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S γ x) := by
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
   let _ : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
@@ -111,7 +109,7 @@ private lemma tensorTrivProj_chartTransition
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  have hxγ' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
+  have hxγ' : x ∈ (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rsTriv_baseSet]; exact hxγ
   rw [tensorTrivProj_eq_clmAt (I := I) (M := M) g r s S γ x,
     coordChangeL_apply_eq_clmAt_symmL (E := E) (I := I) (M := M) r s γ α
@@ -125,8 +123,8 @@ private lemma contMDiffOn_rsCoordChangeL (r s : ℕ) (γ α : M) :
     ContMDiffOn I (modelWithCornersSelf ℝ
         (TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E)) ∞
       (fun x : M =>
-        ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-          (rsTriv (E := E) (I := I) (M := M) r s α) x :
+        ((TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+          (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α) x :
           TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E))
       ((chartAt H γ).source ∩ (chartAt H α).source) := by
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
@@ -142,16 +140,16 @@ private lemma contMDiffOn_rsCoordChangeL (r s : ℕ) (γ α : M) :
   have h := contMDiffOn_coordChangeL (n := (∞ : WithTop ℕ∞)) (IB := I)
     (F := TensorRSModel r s ℝ E)
     (E := fun y : M => TensorRSSpace r s I y)
-    (rsTriv (E := E) (I := I) (M := M) r s γ)
-    (rsTriv (E := E) (I := I) (M := M) r s α)
+    (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ)
+    (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α)
   rwa [rsTriv_baseSet, rsTriv_baseSet] at h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma contMDiffOn_transitionCoeff
-    (r s : ℕ) (γ α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
+    (r s : ℕ) (γ α : M) (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ContMDiffOn I (modelWithCornersSelf ℝ ℝ) ∞
-      (transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q)
+      (TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q)
       ((chartAt H γ).source ∩ (chartAt H α).source) := by
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
@@ -161,17 +159,17 @@ lemma contMDiffOn_transitionCoeff
   have hcoord_app : ContMDiffOn I
       (modelWithCornersSelf ℝ (TensorRSModel r s ℝ E)) ∞
       (fun x : M =>
-        ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-          (rsTriv (E := E) (I := I) (M := M) r s α) x :
+        ((TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+          (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α) x :
           TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E)
-            (tensorChartBasisElement (E := E) r s Q.1 Q.2))
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2))
       ((chartAt H γ).source ∩ (chartAt H α).source) :=
     hcoord.clm_apply contMDiffOn_const
   have hproj : ContMDiff
       (modelWithCornersSelf ℝ (TensorRSModel r s ℝ E))
       (modelWithCornersSelf ℝ ℝ) ∞
-      (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2) :=
-    (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2).contMDiff
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P₀.1 P₀.2) :=
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P₀.1 P₀.2).contMDiff
   exact hproj.comp_contMDiffOn hcoord_app
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -179,12 +177,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 theorem tensorChartComponentRaw_eq_transitionCoeff_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (γ α : M)
-    (P₀ : TensorCompIdx (E := E) r s)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {x : M} (hx : x ∈ (chartAt H γ).source ∩ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
-      ∑ Q : TensorCompIdx (E := E) r s,
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
-          tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := by
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := by
   classical
   let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
@@ -192,66 +190,66 @@ theorem tensorChartComponentRaw_eq_transitionCoeff_sum
     tensorRSModelNormedSpace r s
   have hexpand (f : TensorRSModel r s ℝ E →L[ℝ] ℝ)
       (v : TensorRSModel r s ℝ E) :
-      f v = ∑ Q : TensorCompIdx (E := E) r s,
-        f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
-          tensorChartComponentProjection (E := E) r s Q.1 Q.2 v := by
+      f v = ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2) *
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Q.1 Q.2 v := by
     calc
       f v = f (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            tensorChartComponentProjection (E := E) r s Idx Jdx v •
-              tensorChartBasisElement (E := E) r s Idx Jdx) :=
-        congrArg f (tensorRSModel_eq_sum_basis (E := E) r s v)
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx v •
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Idx Jdx) :=
+        congrArg f (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s v)
       _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            f (tensorChartBasisElement (E := E) r s Idx Jdx) *
-              tensorChartComponentProjection (E := E) r s Idx Jdx v := by
+            f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Idx Jdx) *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx v := by
         simp only [map_sum, map_smul, smul_eq_mul, mul_comm]
-      _ = ∑ Q : TensorCompIdx (E := E) r s,
-          f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
-            tensorChartComponentProjection (E := E) r s Q.1 Q.2 v :=
+      _ = ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2) *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Q.1 Q.2 v :=
         (Finset.sum_product'
           (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
           (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
           (f := fun Idx Jdx =>
-            f (tensorChartBasisElement (E := E) r s Idx Jdx) *
-              tensorChartComponentProjection (E := E) r s Idx Jdx v)).symm
+            f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Idx Jdx) *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx v)).symm
   let L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
-    (rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-      (rsTriv (E := E) (I := I) (M := M) r s α) x
+    (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+      (TensorChartTransition.rsTriv (E := E) (I := I) (M := M) r s α) x
   let p : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
   let f : TensorRSModel r s ℝ E →L[ℝ] ℝ := p.comp L.toContinuousLinearMap
   calc
-    tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
-        p (tensorTrivProj (I := I) (M := M) g r s S α x) :=
-      tensorChartComponentRaw_def (I := I) (M := M) g r s S α P₀.1 P₀.2 x
-    _ = f (tensorTrivProj (I := I) (M := M) g r s S γ x) :=
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
+        p (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α x) :=
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def (I := I) (M := M) g r s S α P₀.1 P₀.2 x
+    _ = f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S γ x) :=
       congrArg p (tensorTrivProj_chartTransition (E := E) (I := I) (M := M)
         g r s S γ α hx.1 hx.2)
-    _ = ∑ Q : TensorCompIdx (E := E) r s,
-        f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
-          tensorChartComponentProjection (E := E) r s Q.1 Q.2
-            (tensorTrivProj (I := I) (M := M) g r s S γ x) := hexpand f _
-    _ = ∑ Q : TensorCompIdx (E := E) r s,
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
-          tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := rfl
+    _ = ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        f (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2) *
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Q.1 Q.2
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S γ x) := hexpand f _
+    _ = ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem tensorChartComponentRaw_chartTransition_decomp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (γ α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
-    ∃ c : TensorCompIdx (E := E) r s → M → ℝ,
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ∃ c : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → M → ℝ,
       (∀ Q, ContMDiffOn I (modelWithCornersSelf ℝ ℝ) ∞ (c Q)
         ((chartAt H γ).source ∩ (chartAt H α).source)) ∧
       ∀ x ∈ (chartAt H γ).source ∩ (chartAt H α).source,
-        tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
-          ∑ Q : TensorCompIdx (E := E) r s,
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             c Q x *
-              tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := by
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := by
   classical
-  refine ⟨transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀, ?_, ?_⟩
+  refine ⟨TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀, ?_, ?_⟩
   · intro Q
     exact contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
   · intro x hx
@@ -262,7 +260,7 @@ section UniformBound
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartAtlasPOU_tsupport_eq_empty_of_notMem_finset
-    {γ : M} (hγ : γ ∉ chartAtlasPOUFinset (I := I) (M := M)) :
+    {γ : M} (hγ : γ ∉ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) = ∅ := by
   classical
@@ -272,14 +270,14 @@ private lemma chartAtlasPOU_tsupport_eq_empty_of_notMem_finset
     ext x
     simp only [Function.mem_support, ne_eq, Set.mem_empty_iff_false, iff_false,
       Decidable.not_not]
-    exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_weight_zero_of_notMem
+    exact DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem
       (I := I) (M := M) hγ x
   unfold tsupport
   rw [h_support_empty, closure_empty]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pouTsupport_inter_eq_empty_of_left_notMem_finset
-    {γ : M} (hγ : γ ∉ chartAtlasPOUFinset (I := I) (M := M)) (α : M) :
+    {γ : M} (hγ : γ ∉ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)) (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
       tsupport (fun x : M =>
@@ -290,7 +288,7 @@ private lemma pouTsupport_inter_eq_empty_of_left_notMem_finset
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pouTsupport_inter_eq_empty_of_right_notMem_finset
-    (γ : M) {α : M} (hα : α ∉ chartAtlasPOUFinset (I := I) (M := M)) :
+    (γ : M) {α : M} (hα : α ∉ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
       tsupport (fun x : M =>
@@ -311,7 +309,7 @@ private lemma exists_uniform_bound_on_pouTsupport_fintype
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
       |g γ α k b| ≤ K := by
   classical
-  let s := chartAtlasPOUFinset (I := I) (M := M)
+  let s := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   let ι := ↥(s.product (@Finset.univ κ (Fintype.ofFinite κ)))
   let U : ι → Set M := fun i => (chartAt H i.1.1).source
   let ρ : ι → C(M, ℝ) := fun i =>
@@ -353,16 +351,16 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem transitionCoeff_le_uniform_on_pouTsupport
     (r s : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧
-      ∀ γ α : M, ∀ P₀ Q : TensorCompIdx (E := E) r s, ∀ b : M,
+      ∀ γ α : M, ∀ P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s, ∀ b : M,
         b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
           tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K := by
+        |TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K := by
   obtain ⟨K, hK, hle⟩ := exists_uniform_bound_on_pouTsupport_fintype
     (I := I) (M := M)
-    (κ := TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)
-    (fun γ α k b => transitionCoeff (E := E) (I := I) (M := M) r s γ α k.1 k.2 b)
+    (κ := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s × DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+    (fun γ α k b => TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α k.1 k.2 b)
     (fun γ α k =>
       (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s γ α k.1 k.2).continuousOn)
   exact ⟨K, hK, fun γ α P₀ Q b hb => hle γ α (P₀, Q) b hb⟩
@@ -441,9 +439,9 @@ theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
 
 end UniformBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
 end

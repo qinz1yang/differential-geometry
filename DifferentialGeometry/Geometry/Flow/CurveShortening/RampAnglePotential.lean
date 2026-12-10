@@ -8,19 +8,18 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-protected theorem ProductCurve.inner_self_nonneg (c : ProductCurve M)
+protected theorem inner_self_nonneg (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) (V : c.Field (I := I)) :
     0 ≤ c.inner g lambda x t (V x t) (V x t) := by
   rw [ProductCurve.inner]
@@ -29,7 +28,7 @@ protected theorem ProductCurve.inner_self_nonneg (c : ProductCurve M)
   nlinarith [sq_nonneg ((V x t).2)]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem ProductCurve.inner_unitTangent_self_le_one (c : ProductCurve M)
+theorem inner_unitTangent_self_le_one (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
     c.inner g lambda x t (c.unitTangent g lambda x t) (c.unitTangent g lambda x t) ≤ 1 := by
   rw [ProductCurve.unitTangent]
@@ -51,7 +50,7 @@ theorem ProductCurve.inner_unitTangent_self_le_one (c : ProductCurve M)
     norm_num
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem ProductCurve.first_component_inner_le_one (c : ProductCurve M)
+theorem first_component_inner_le_one (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
     (g t).inner (c.projection.lift x t) (c.unitTangent g lambda x t).1
       (c.unitTangent g lambda x t).1 ≤ 1 := by
@@ -64,4 +63,4 @@ theorem ProductCurve.first_component_inner_le_one (c : ProductCurve M)
   have hle := ProductCurve.inner_unitTangent_self_le_one c g lambda x t
   nlinarith [sq_nonneg lambda, sq_nonneg ((c.unitTangent g lambda x t).2), hsplit, hle]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

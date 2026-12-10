@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 namespace DifferentialGeometry.Geometry
 
@@ -89,7 +89,7 @@ theorem neg_ricci_trace_eq
     (fun u v => g.inner x u v) (fun u v => ricciTensor (I := 𝓘(ℝ, E)) g x u v)
     (sectionalCurvature (I := 𝓘(ℝ, E)) g x) (metricScalarAt (I := 𝓘(ℝ, E)) g x)
     (by simp) (by simp) (g.pos x) (inner_smul_smul g x) (ricciTensor_smul_smul g x)
-    (fun s hs u v => sectionalCurvature_smul_smul (I := 𝓘(ℝ, E)) g x hs hs u v)
+    (fun s hs u v => Riemann.sectionalCurvature_smul_smul (I := 𝓘(ℝ, E)) g x hs hs u v)
     (Curvature.ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal
       g x hdim) v w hvw heq
 

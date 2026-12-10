@@ -105,7 +105,7 @@ theorem exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
     (hinj : Set.InjOn T K) (hlocal : ∀ x ∈ K, (fderiv ℝ T x).det ≠ 0) :
     ∃ U0 V0 : Set E, IsOpen U0 ∧ IsOpen V0 ∧ K ⊆ U0 ∧ U0 ⊆ U ∧
       T '' K ⊆ V0 ∧ V0 ⊆ V ∧
-      ∃ Φ : SmoothDiffeoBoundedAtOrder d U0 V0 k,
+      ∃ Φ : Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder d U0 V0 k,
         (∀ x ∈ U0, Φ.toFun x = T x) ∧ ∀ x ∈ K, Φ.toFun x = T x := by
   classical
   obtain ⟨W, hW_open, hK_W, hW_U, hT_inj_W, hdet_W⟩ :=
@@ -226,10 +226,10 @@ theorem exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
         intro hχ0
         exact hy (by simp [invExt, hχ0])))
   obtain ⟨MT, hMT_pos, hMT⟩ :=
-    iter_deriv_bound_of_eq_const_offCompactSupport_atOrder (d := d)
+    Chart.ChartTransition.iter_deriv_bound_of_eq_const_offCompactSupport_atOrder (d := d)
       hText_smooth (y₀ := 0) (by simpa using hText_compact) k
   obtain ⟨MI, hMI_pos, hMI⟩ :=
-    exists_iter_deriv_bound_of_smooth_compactSupport_atOrder (d := d) hInv_smooth hInv_compact k
+    Chart.ChartTransition.exists_iter_deriv_bound_of_smooth_compactSupport_atOrder (d := d) hInv_smooth hInv_compact k
   let Mbd : ℝ := max MT MI + 1
   have hMbd_pos : 0 < Mbd := by
     dsimp [Mbd]
@@ -328,8 +328,8 @@ theorem exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
       filter_upwards [hU0_open.mem_nhds hx.1] with y hy using hText_eq_U0 y hy
     rw [heq_nhds.fderiv_eq]
     exact hc_lower x (subset_closure hx.1)
-  let Φ : SmoothDiffeoBoundedAtOrder d U0s V0 k :=
-    SmoothDiffeoBoundedAtOrder.mkFromConcrete (d := d) Text invExt
+  let Φ : Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder d U0s V0 k :=
+    Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder.mkFromConcrete (d := d) Text invExt
       hText_smooth hInv_smooth hText_bij hInv_bij hleft hright
       Mbd hMbd_pos hText_bound hInv_bound c hc hjac
   have hU0s_U : U0s ⊆ U := fun x hx => hW_U (hU0_W hx.1)

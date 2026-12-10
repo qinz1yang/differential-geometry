@@ -12,7 +12,8 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -38,11 +39,11 @@ theorem backwardMaps_comp_inclusion_eq (H : ObservedHistory.{u})
     f ⟨j, hja, hjt⟩ ∘ Opens.inclusion (inf_le_left : U ⊓ V ≤ U) =
       g ⟨j, hjb, hjt⟩ ∘ Opens.inclusion (inf_le_right : U ⊓ V ≤ V) := by
   funext z
-  let A : BackwardPointTrace H j (H.activeStage t) hjt (z : (H.stageAt t).Carrier) :=
+  let A : Surgery.Topology.BackwardPointTrace H j (H.activeStage t) hjt (z : (H.stageAt t).Carrier) :=
     { point := fun i hi hl => f ⟨i, hja.trans hi, hl⟩ (Opens.inclusion inf_le_left z)
       endpoint_eq := hlf _
       crossing := fun i hi hl => hcf i (hja.trans hi) hl _ }
-  let B : BackwardPointTrace H j (H.activeStage t) hjt (z : (H.stageAt t).Carrier) :=
+  let B : Surgery.Topology.BackwardPointTrace H j (H.activeStage t) hjt (z : (H.stageAt t).Carrier) :=
     { point := fun i hi hl => g ⟨i, hjb.trans hi, hl⟩ (Opens.inclusion inf_le_right z)
       endpoint_eq := hlg _
       crossing := fun i hi hl => hcg i (hjb.trans hi) hl _ }
@@ -52,20 +53,20 @@ theorem restrictOpenOfSubset_eq_of_backward_maps (H : ObservedHistory.{u})
     {a b t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hbt : b ≤ t)
     {U V : Opens (H.stageAt t).Carrier}
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U → (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hcf : ∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
         (hl : i.succ ≤ H.activeStage t), ∀ x : U,
       (H.event i).RegularCrossing (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x))
     (hlf : ∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val)
     (g : (j : H.StageInterval (H.activeStage b) (H.activeStage t)) → V → (H.stage j.val).Carrier)
-    (hg : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (g j))
+    (hg : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (g j))
     (hcg : ∀ (i : Fin H.eventCount) (hi : H.activeStage b ≤ i.castSucc)
         (hl : i.succ ≤ H.activeStage t), ∀ x : V,
       (H.event i).RegularCrossing (g ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
         (g ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x))
     (hlg : ∀ x : V, g ⟨H.activeStage t, H.activeStage_mono hbt, le_rfl⟩ x = x.val)
-    (S : ℝ → SmoothRiemannianMetric ThreeModel U) (T : ℝ → SmoothRiemannianMetric ThreeModel V)
+    (S : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U) (T : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
     (hS : ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
       ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
         S v = localPullMetric (H.stageMetric j.val v) (f j) (hf j))
@@ -87,7 +88,7 @@ theorem restrictOpenOfSubset_eq_of_backward_maps (H : ObservedHistory.{u})
   exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
     (H.backwardMaps_comp_inclusion_eq hat hbt f hcf hlf g hcg hlg _ hja hjb hjt)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace FILL910
 
@@ -95,17 +96,17 @@ universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_compatible_common_flows (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (ρ τ K : ℕ → ℝ)
     (h : ∀ k, H.isTracedRegion t p (ρ k) (τ k) (K k)) :
     ∃ (a : ℕ → Icc (0 : ℝ) H.horizon) (hat : ∀ k, a k ≤ t), (∀ k, (a k).val = t.val - τ k) ∧
       ∃ (U : ℕ → Opens (H.stageAt t).Carrier)
-        (S : ∀ k, SolutionFamily (I := ThreeModel) (M := U k)),
+        (S : ∀ k, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U k)),
         (∀ k, (U k : Set (H.stageAt t).Carrier) =
           riemannianBallOf (H.stageMetric (H.activeStage t) t) p (ρ k)) ∧
-        (∀ k, IsSolutionOn (S k) (RealTimeInterval.closed (a k).val t.val (hat k))) ∧
+        (∀ k, IsSolutionOn (S k) (Analysis.TimeInterval.RealTimeInterval.closed (a k).val t.val (hat k))) ∧
         (∀ k, ∀ v ∈ Icc (a k).val t.val, v ∈ H.stageDomain (H.activeStage t) →
           (S k).metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
         (∀ k, ∀ v ∈ Icc (a k).val t.val, ∀ x : U k,
@@ -121,17 +122,17 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
   exact H.restrictOpenOfSubset_eq_of_backward_maps (hat k) (hat l) (f k) (hf k) (hcross k)
     (hlast k) (f l) (hf l) (hcross l) (hlast l) _ _ (hmetric k) (hmetric l) v hv
 
-theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.eventually_compatible_common_flows (H : ℕ → ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.eventually_compatible_common_flows (H : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (p : ∀ n, ((H n).stageAt (t n)).Carrier)
     (ρ τ K : ℕ → ℝ)
     (h : ∀ k, ∀ᶠ n in atTop, (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k)) :
     ∃ (a : ∀ (_ : ℕ) (n : ℕ), Icc (0 : ℝ) (H n).horizon) (hat : ∀ k n, a k n ≤ t n)
       (U : ∀ (_ : ℕ) (n : ℕ), Opens ((H n).stageAt (t n)).Carrier)
-      (S : ∀ k n, SolutionFamily (I := ThreeModel) (M := U k n)),
+      (S : ∀ k n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U k n)),
       (∀ k, ∀ᶠ n in atTop, (a k n).val = (t n).val - τ k ∧
         (U k n : Set ((H n).stageAt (t n)).Carrier) =
           riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (p n) (ρ k) ∧
-        IsSolutionOn (S k n) (RealTimeInterval.closed (a k n).val (t n).val (hat k n)) ∧
+        IsSolutionOn (S k n) (Analysis.TimeInterval.RealTimeInterval.closed (a k n).val (t n).val (hat k n)) ∧
         (∀ v ∈ Icc (a k n).val (t n).val, v ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           (S k n).metric v =
             ((H n).stageMetric ((H n).activeStage (t n)) v).restrictOpen (U k n)) ∧
@@ -144,19 +145,19 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
   classical
   have key : ∀ (k n : ℕ), ∃ (a : Icc (0 : ℝ) (H n).horizon) (hat : a ≤ t n)
       (U : Opens ((H n).stageAt (t n)).Carrier)
-      (S : SolutionFamily (I := ThreeModel) (M := U)),
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
       (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k) →
         a.val = (t n).val - τ k ∧
         (U : Set ((H n).stageAt (t n)).Carrier) =
           riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (p n) (ρ k) ∧
-        IsSolutionOn S (RealTimeInterval.closed a.val (t n).val hat) ∧
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val (t n).val hat) ∧
         (∀ v ∈ Icc a.val (t n).val, v ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           S.metric v = ((H n).stageMetric ((H n).activeStage (t n)) v).restrictOpen U) ∧
         (∀ v ∈ Icc a.val (t n).val, ∀ x : U,
           normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K k ^ 2) ∧
         ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) → U →
             ((H n).stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : U,
               ((H n).event i).RegularCrossing

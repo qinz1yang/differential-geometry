@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff
 
 namespace Bundle

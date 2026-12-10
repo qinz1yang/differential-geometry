@@ -17,6 +17,9 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -27,7 +30,7 @@ section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff ENNReal
 
@@ -49,8 +52,8 @@ theorem exists_collar_localization_of_distanceToBoundary_le
       (B.collar i).toFun (y, halfZero) ∈ W.model.boundary W.Carrier ∧
       (B.collar i).toFun (y, halfZero) ∈ B.component i ∧
       riemannianEDistOf g p ((B.collar i).toFun (y, halfZero)) < ENNReal.ofReal 11 ∧
-      curvatureRadius g p ≤ ENNReal.ofReal 13 ∧
-      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius g p →
+      CurvatureRadius.curvatureRadius g p ≤ ENNReal.ofReal 13 ∧
+      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius g p →
         r < 13 ∧ riemannianClosedBallOf g p r ⊆
           (B.collar i).toFun '' {x : CuspHalfSpace | x.2.val 0 < 25} := by
   classical
@@ -110,7 +113,7 @@ theorem exists_collar_localization_of_distanceToBoundary_le
         ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
           EuclideanSpace ℝ (Fin 1)) = 3
       norm_num [Module.finrank_prod, finrank_euclideanSpace_fin]
-    obtain ⟨basis, hON⟩ := exists_orthonormal_basis e.cusp.metric z
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis e.cusp.metric z
     let i₀ : Fin (Module.finrank ℝ (TangentSpace halfCollarModel z)) :=
       ⟨0, by rw [hdim]; norm_num⟩
     let i₁ : Fin (Module.finrank ℝ (TangentSpace halfCollarModel z)) :=
@@ -179,8 +182,8 @@ theorem exists_collar_localization_of_distanceToBoundary_le
     exact (not_lt_of_ge hplane) (hcurv'.trans
       (mul_lt_mul_of_pos_right
         (by norm_num : -(1 / 8 : ℝ) < -((13 : ℝ) ^ 2)⁻¹) hgram))
-  have hR : curvatureRadius g p ≤ ENNReal.ofReal 13 :=
-    curvatureRadius_le_of_not_sectionalBoundedBelowAt g (by norm_num) hdist.le hsec
+  have hR : CurvatureRadius.curvatureRadius g p ≤ ENNReal.ofReal 13 :=
+    CurvatureRadius.curvatureRadius_le_of_not_sectionalBoundedBelowAt g (by norm_num) hdist.le hsec
   have hδ1 : δ < 1 := by linarith only [hδ]
   have hden : 0 < 1 - δ := sub_pos.mpr hδ1
   have hinv : (1 - δ)⁻¹ ≤ (100 : ℝ) / 99 := by
@@ -229,8 +232,8 @@ end
 section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.ThreeManifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology BigOperators
 
@@ -243,7 +246,7 @@ private abbrev fixedCuspInterior : Opens CuspHalfSpace :=
 
 private local instance : SigmaCompactSpace fixedCuspInterior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen halfCollarModel fixedCuspInterior.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen halfCollarModel fixedCuspInterior.isOpen)
 
 private theorem cusp_reference_derivative_norm_le_one
     (H : HyperbolicCusp) (j : ℕ) (p : CuspHalfSpace) :
@@ -262,7 +265,7 @@ private theorem cusp_reference_derivative_norm_le_one
         induction k with
         | zero =>
             change covStep H.metric 4 (metricRm04 H.metric) = 0
-            exact covStep_metricRm04_eq_zero_of_constant_sectional H.metric
+            exact Curvature.Metric.covStep_metricRm04_eq_zero_of_constant_sectional H.metric
               (-(1 / 4 : ℝ)) (DifferentialGeometry.Geometry.Hyperbolic.cusp_constant_sectional_curvature H)
         | succ k ih => rw [iterCov_succ, ih, covStep_zero]
       have hz : iterCov H.metric 4 (metricRm04 H.metric) (j + 1) p = 0 := by
@@ -329,7 +332,7 @@ private theorem curvatureDerivativeNorm_eq_of_local_pullback
     (j : ℕ) (p : O) :
     curvatureDerivativeNorm q j p.val = curvatureDerivativeNorm g j (Φ p.val) := by
   let : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen halfCollarModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen halfCollarModel O.isOpen)
   let V : Opens W.Carrier :=
     ⟨(Φ : CuspHalfSpace → W.Carrier) '' (O : Set CuspHalfSpace), image_opens_isOpen Φ hO⟩
   let D : Diffeomorph halfCollarModel W.model O V ∞ := Φ.toOpensDiffeo hO
@@ -394,7 +397,7 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
     ext a b
     exact hmetric z hz a b
   have herror (k : ℕ) (hk : k ≤ j + 2) :
-      metricDerivNorm k q e.cusp.metric e.cusp.metric p ≤ 1 / 2 := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k q e.cusp.metric e.cusp.metric p ≤ 1 / 2 := by
     rw [metricDerivNorm_eq_raw_pullbackError_of_map_jets (n := j + 2)
       g e.cusp.metric q hpint hepint hΦp.symm hf hΦ
       (fun i hi => (hΦjets i (by omega)).symm) hgerm k hk]
@@ -402,9 +405,9 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
   let pP : fixedCuspInterior := ⟨p, hpint⟩
   let G := e.cusp.metric.restrictOpen fixedCuspInterior
   let qP := q.restrictOpen fixedCuspInterior
-  have hsmall (k : ℕ) (hk : k ≤ j + 2) : metricDerivNorm k qP G G pP ≤ 1 / 2 := by
+  have hsmall (k : ℕ) (hk : k ≤ j + 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k qP G G pP ≤ 1 / 2 := by
     dsimp only [qP, G]
-    rw [metricDerivNorm_restrictOpen]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact herror k hk
   have hreference : ∀ s ≤ j, Real.sqrt (normSq0S G pP (4 + s)
       (iterCov G 4 (metricRm04 G) s pP)) ≤ 1 := by
@@ -485,7 +488,7 @@ theorem exists_bound_curvatureDerivativeNorm_near_cuspidalBoundary (K : ℕ) :
       (_ : NearlyCuspidalBoundary W g (K + 4) δ),
       δ ≤ 1 / 10000 →
       ∀ p : W.Carrier, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius g p →
+      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius g p →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianClosedBallOf g p r,
         curvatureDerivativeNorm g k q ≤ A * (r ^ (k + 2))⁻¹ := by
   obtain ⟨C, hC, hbound⟩ :=

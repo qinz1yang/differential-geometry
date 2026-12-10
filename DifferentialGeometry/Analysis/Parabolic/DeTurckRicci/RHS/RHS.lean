@@ -8,30 +8,22 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,18 +40,18 @@ theorem covDerivConnectionDifference_tens (g₂ g₁ : SmoothRiemannianMetric I 
       covDerivConnectionDifference (I := I) g₂ g₁ X' Y' Z' x := by
   classical
   have hflat : ∀ p q : TangentSpace I x,
-      (g0FlatCLM (I := I) g₂ x p) (fun _ : Fin 1 => q) = g₂.inner x p q := by
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₂ x p) (fun _ : Fin 1 => q) = g₂.inner x p q := by
     intro p q
-    rw [show (g0FlatCLM (I := I) g₂ x p) (fun _ : Fin 1 => q) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₂ x p) q from
+    rw [show (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₂ x p) (fun _ : Fin 1 => q) =
+        cotangentToDual (I := I) (x := x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₂ x p) q from
       (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₂ x p q]
+    rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM (I := I) g₂ x p q]
   obtain ⟨om, hom⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) x
-    (g0FlatCLM (I := I) g₂ x
+    (F := DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E) (V := fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I y) x
+    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₂ x
       (covDerivConnectionDifference (I := I) g₂ g₁ X Y Z x - covDerivConnectionDifference (I := I) g₂ g₁ X' Y' Z' x))
-  have h1 := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₂ om X Z Y x
-  have h2 := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₂ om X' Z' Y' x
+  have h1 := ConnectionDifference.connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₂ om X Z Y x
+  have h2 := ConnectionDifference.connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₂ om X' Z' Y' x
   rw [hX, hY, hZ] at h1
   have h3 : om x (fun _ : Fin 1 => covDerivConnectionDifference (I := I) g₂ g₁ X Y Z x) =
       om x (fun _ : Fin 1 => covDerivConnectionDifference (I := I) g₂ g₁ X' Y' Z' x) := by
@@ -81,8 +73,8 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
         g₀.inner y u u ≤ Λ * gBase.inner y u u)
     (hC₀ : ∀ (y : M) (p q : TangentSpace I y),
       Real.sqrt (gBase.inner y
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase y p q)
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase y p q)) ≤
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase y p q)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase y p q)) ≤
         C₀ * Real.sqrt (gBase.inner y p p) * Real.sqrt (gBase.inner y q q))
     (hC₁ : ∀ (y : M) (p q r : TangentSpace I y),
       Real.sqrt (gBase.inner y
@@ -100,12 +92,12 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
     |g₀.inner x
         (covDerivConnectionDifference (I := I) gBase g₀ (smoothExtensionTangent (I := I) x v)
             (smoothExtensionTangent (I := I) x b) (smoothExtensionTangent (I := I) x b) x
-          + (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-                (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b b) v
-              - DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b
-                  (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v)
-              - DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-                  (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v) b)) w|
+          + (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b b) v
+              - DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b
+                  (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v)
+              - DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+                  (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v) b)) w|
       ≤ (C₁ + 3 * C₀ ^ 2) * Λ ^ 4 * Real.sqrt (g₀.inner x v v) *
           Real.sqrt (g₀.inner x w w) := by
   classical
@@ -150,8 +142,8 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
   have hAle : ∀ (p q : TangentSpace I x) (cp cq : ℝ), 0 ≤ cp →
       Real.sqrt (gBase.inner x p p) ≤ cp → Real.sqrt (gBase.inner x q q) ≤ cq →
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x p q)
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x p q)) ≤
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x p q)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x p q)) ≤
         C₀ * cp * cq := by
     intro p q cp cq hcp hp hq
     refine le_trans (hC₀ x p q) ?_
@@ -183,39 +175,39 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
           mul_le_mul_of_nonneg_left hbB (mul_nonneg hbase0 hΛ0.le)
       _ = C₁ * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by ring
   have hPbound : Real.sqrt (gBase.inner x
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b b)
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b b)) ≤
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b b)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b b)) ≤
       C₀ * Λ * Λ :=
     hAle b b Λ Λ hΛ0.le hbB hbB
   have hRbound : Real.sqrt (gBase.inner x
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v)
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v)) ≤
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v)) ≤
       C₀ * Λ * (Λ * Real.sqrt (g₀.inner x v v)) :=
     hAle b v Λ (Λ * Real.sqrt (g₀.inner x v v)) hΛ0.le hbB hvB
   have hQ1 : Real.sqrt (gBase.inner x
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b b) v)
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b b) v)) ≤
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b b) v)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b b) v)) ≤
       C₀ ^ 2 * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by
     have h := hAle _ v (C₀ * Λ * Λ) (Λ * Real.sqrt (g₀.inner x v v))
       (by positivity) hPbound hvB
     calc _ ≤ C₀ * (C₀ * Λ * Λ) * (Λ * Real.sqrt (g₀.inner x v v)) := h
       _ = C₀ ^ 2 * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by ring
   have hQ2 : Real.sqrt (gBase.inner x
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v))
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v))) ≤
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v))
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v))) ≤
       C₀ ^ 2 * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by
     have h := hAle b _ Λ (C₀ * Λ * (Λ * Real.sqrt (g₀.inner x v v))) hΛ0.le hbB hRbound
     calc _ ≤ C₀ * Λ * (C₀ * Λ * (Λ * Real.sqrt (g₀.inner x v v))) := h
       _ = C₀ ^ 2 * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by ring
   have hQ3 : Real.sqrt (gBase.inner x
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v) b)
-      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-        (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x b v) b)) ≤
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v) b)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x b v) b)) ≤
       C₀ ^ 2 * Λ ^ 3 * Real.sqrt (g₀.inner x v v) := by
     have h := hAle _ b (C₀ * Λ * (Λ * Real.sqrt (g₀.inner x v v))) Λ
       (by positivity) hRbound hbB
@@ -238,7 +230,7 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
 
 noncomputable def vfZeroC (Λ : ℝ) : ℝ :=
   (Module.finrank ℝ E : ℝ) *
-    ((connectionDifferenceOneC Λ + 3 * connectionDifferenceZeroC Λ ^ 2) * Λ ^ 4)
+    ((Bounds.connectionDifferenceOneC Λ + 3 * Bounds.connectionDifferenceZeroC Λ ^ 2) * Λ ^ 4)
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformCovDerivVF_of
@@ -250,22 +242,22 @@ theorem uniformCovDerivVF_of
     (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
     ∀ (x : M) (v w : TangentSpace I x),
       |g₀.inner x ((leviCivitaConnection (I := I) g₀).toFun
-          (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
+          (fun b : M => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₀ gBase :
             Π b : M, TangentSpace I b) b) x v) w| ≤
         vfZeroC (E := E) Λ * Real.sqrt (g₀.inner x v v) *
           Real.sqrt (g₀.inner x w w) := by
   classical
-  let C₀ : ℝ := connectionDifferenceZeroC Λ
-  let C₁ : ℝ := connectionDifferenceOneC Λ
+  let C₀ : ℝ := Bounds.connectionDifferenceZeroC Λ
+  let C₁ : ℝ := Bounds.connectionDifferenceOneC Λ
   have hC₀0 : 0 ≤ C₀ := by
-    dsimp [C₀, connectionDifferenceZeroC]
+    dsimp [C₀, Bounds.connectionDifferenceZeroC]
     positivity
   have hC₁0 : 0 ≤ C₁ := by
-    dsimp [C₁, connectionDifferenceOneC]
+    dsimp [C₁, Bounds.connectionDifferenceOneC]
     positivity
-  have hC₀ := connectionDifferenceSup_le (I := I) (M := M)
+  have hC₀ := Bounds.connectionDifferenceSup_le (I := I) (M := M)
     gBase g₀ hΛ hcomp hjet1
-  have hC₁ := covConnectionDifference_le (I := I) (M := M)
+  have hC₁ := Bounds.covConnectionDifference_le (I := I) (M := M)
     gBase g₀ hΛ hcomp hjet1 hjet2
   have hΛ0 : (0 : ℝ) < Λ := lt_of_lt_of_le one_pos hΛ
   have hκ0 : (0 : ℝ) ≤ (C₁ + 3 * C₀ ^ 2) * Λ ^ 4 := by
@@ -273,23 +265,23 @@ theorem uniformCovDerivVF_of
     have h2 : (0 : ℝ) ≤ Λ ^ 4 := by positivity
     exact mul_nonneg h1 h2
   intro x v w
-  rw [DifferentialGeometry.RicciFlow.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
+  rw [DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
     map_sum, sum_apply]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   have hterm : ∀ i ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
       |g₀.inner x
         (covDerivConnectionDifference (I := I) gBase g₀ (smoothExtensionTangent (I := I) x v)
             (smoothOrthoFrame (I := I) g₀ x i) (smoothOrthoFrame (I := I) g₀ x i) x
-          + (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-                (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
+          + (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
                   (smoothOrthoFrame (I := I) g₀ x i x)
                   (smoothOrthoFrame (I := I) g₀ x i x)) v
-              - DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
+              - DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
                   (smoothOrthoFrame (I := I) g₀ x i x)
-                  (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
+                  (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
                     (smoothOrthoFrame (I := I) g₀ x i x) v)
-              - DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
-                  (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x
+              - DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
+                  (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x
                     (smoothOrthoFrame (I := I) g₀ x i x) v)
                   (smoothOrthoFrame (I := I) g₀ x i x))) w| ≤
         (C₁ + 3 * C₀ ^ 2) * Λ ^ 4 * Real.sqrt (g₀.inner x v v) *
@@ -342,16 +334,16 @@ theorem uniformCovDerivVF
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (x : M) (v w : TangentSpace I x),
         |g₀.inner x ((leviCivitaConnection (I := I) g₀).toFun
-            (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
+            (fun b : M => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₀ gBase :
               Π b : M, TangentSpace I b) b) x v) w| ≤
           K * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   refine ⟨vfZeroC (E := E) Λ, ?_,
     uniformCovDerivVF_of (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2⟩
-  dsimp [vfZeroC, connectionDifferenceZeroC, connectionDifferenceOneC]
+  dsimp [vfZeroC, Bounds.connectionDifferenceZeroC, Bounds.connectionDifferenceOneC]
   positivity
 
 noncomputable def rhsZeroC (Λ Kb : ℝ) : ℝ :=
-  2 * ricciZeroC (E := E) Λ Kb + 2 * vfZeroC (E := E) Λ
+  2 * Bounds.ricciZeroC (E := E) Λ Kb + 2 * vfZeroC (E := E) Λ
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformRHSBilin_of
@@ -371,21 +363,21 @@ theorem uniformRHSBilin_of
         rhsZeroC (E := E) Λ Kb * Real.sqrt (g₀.inner x v v) *
           Real.sqrt (g₀.inner x w w) := by
   classical
-  let Kr : ℝ := ricciZeroC (E := E) Λ Kb
+  let Kr : ℝ := Bounds.ricciZeroC (E := E) Λ Kb
   let Kl : ℝ := vfZeroC (E := E) Λ
-  have hKr := ricciBilin_of (I := I) (M := M) gBase g₀ hΛ
+  have hKr := Bounds.ricciBilin_of (I := I) (M := M) gBase g₀ hΛ
     hKb0 hKb hcomp hjet1 hjet2
   have hKl := uniformCovDerivVF_of (I := I) (M := M)
     gBase g₀ hΛ hcomp hjet1 hjet2
   intro x v w
   dsimp [rhsZeroC, Kr, Kl]
   rw [deTurckRicciRHS_apply (I := I) gBase g₀ x v w,
-    DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric (I := I) g₀
-      (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase) x v w]
+    DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric (I := I) g₀
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₀ gBase) x v w]
   have h1 := hKr x v w
   have h2 := hKl x v w
   have h3 : |g₀.inner x v ((leviCivitaConnection (I := I) g₀).toFun
-        (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
+        (fun b : M => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₀ gBase :
           Π b : M, TangentSpace I b) b) x w)| ≤
       Kl * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
     rw [g₀.symm x v _]
@@ -410,16 +402,16 @@ theorem uniformRHSBilin
         |deTurckRicciRHS (I := I) gBase g₀ x v w| ≤
           K * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
-  have hCd0 : 0 ≤ riemannDiffC Λ Λ Λ := by
-    unfold riemannDiffC
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+  have hCd0 : 0 ≤ Bounds.riemannDiffC Λ Λ Λ := by
+    unfold Bounds.riemannDiffC
     positivity
-  have : 0 ≤ ricciZeroC (E := E) Λ Kb := by
-    dsimp [ricciZeroC]
+  have : 0 ≤ Bounds.ricciZeroC (E := E) Λ Kb := by
+    dsimp [Bounds.ricciZeroC]
     exact mul_nonneg (Nat.cast_nonneg _) <|
       mul_nonneg (sq_nonneg _) (add_nonneg hCd0 (Real.sqrt_nonneg _))
   have : 0 ≤ vfZeroC (E := E) Λ := by
-    dsimp [vfZeroC, connectionDifferenceZeroC, connectionDifferenceOneC]
+    dsimp [vfZeroC, Bounds.connectionDifferenceZeroC, Bounds.connectionDifferenceOneC]
     positivity
   refine ⟨rhsZeroC (E := E) Λ Kb, ?_,
     uniformRHSBilin_of (I := I) (M := M) gBase g₀ hΛ
@@ -430,15 +422,15 @@ theorem uniformRHSBilin
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem rhsZeroC_nonneg {Kb Λ : ℝ} (hΛ : 1 ≤ Λ) :
     0 ≤ rhsZeroC (E := E) Λ Kb := by
-  have hCd0 : 0 ≤ riemannDiffC Λ Λ Λ := by
-    unfold riemannDiffC
+  have hCd0 : 0 ≤ Bounds.riemannDiffC Λ Λ Λ := by
+    unfold Bounds.riemannDiffC
     positivity
-  have : 0 ≤ ricciZeroC (E := E) Λ Kb := by
-    dsimp [ricciZeroC]
+  have : 0 ≤ Bounds.ricciZeroC (E := E) Λ Kb := by
+    dsimp [Bounds.ricciZeroC]
     exact mul_nonneg (Nat.cast_nonneg _) <|
       mul_nonneg (sq_nonneg _) (add_nonneg hCd0 (Real.sqrt_nonneg _))
   have : 0 ≤ vfZeroC (E := E) Λ := by
-    dsimp [vfZeroC, connectionDifferenceZeroC, connectionDifferenceOneC]
+    dsimp [vfZeroC, Bounds.connectionDifferenceZeroC, Bounds.connectionDifferenceOneC]
     positivity
   dsimp [rhsZeroC]
   linarith
@@ -474,16 +466,16 @@ theorem uniformRHSFib_of
   have hK₀ := uniformRHSBilin_of (I := I) (M := M) gBase g₀ hΛ
     hKb0 hKb hcomp hjet1 hjet2
   intro x
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  rw [riemannianFiberNormSq0_unit_eq (I := I) g₀ 2 x (deTurckRHSSection (I := I) gBase g₀)]
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₀ x
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.riemannianFiberNormSq0_unit_eq (I := I) g₀ 2 x (deTurckRHSSection (I := I) gBase g₀)]
   have hcompbound : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x)),
-      |Tensor0SBundle.component0S (I := I) basis
-          (ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) slots| ≤ K₀ := by
+      |DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) slots| ≤ K₀ := by
     intro slots
-    have hval : Tensor0SBundle.component0S (I := I) basis
-        (ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) slots =
+    have hval : DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) slots =
         deTurckRicciRHS (I := I) gBase g₀ x (basis (slots 0)) (basis (slots 1)) := by
-      rw [Tensor0SBundle.component0S_apply,
+      rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply,
         ← deTurckRHSSection_eval (I := I) gBase g₀ x (fun a => basis (slots a))]
       rfl
     rw [hval]
@@ -493,9 +485,9 @@ theorem uniformRHSFib_of
     have h1 : g₀.inner x (basis (slots 1)) (basis (slots 1)) = 1 := by
       rw [hON (slots 1) (slots 1)]; simp
     rwa [h0, h1, Real.sqrt_one, mul_one, mul_one] at h
-  have hnormsq := Tensor0SBundle.normSq0S_le_card_of_component_bound (I := I) g₀ x 2 basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON)
-    (ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) K₀ hK₀0 hcompbound
+  have hnormsq := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g₀ x 2 basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON)
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x) K₀ hK₀0 hcompbound
   have hcard : (Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) : ℝ) =
       (Module.finrank ℝ E : ℝ) ^ 2 := by
     have hc : Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) =
@@ -504,8 +496,8 @@ theorem uniformRHSFib_of
       rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
     rw [hc]; push_cast; ring
   rw [hcard] at hnormsq
-  calc Tensor0SBundle.normSq0S (I := I) g₀ x 2
-        (ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x)
+  calc DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x 2
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ccUnitField (I := I) g₀ 2 (deTurckRHSSection (I := I) gBase g₀) x)
       ≤ (Module.finrank ℝ E : ℝ) ^ 2 * K₀ ^ 2 := hnormsq
     _ = ksupZeroC (E := E) Λ Kb ^ 2 := by
       dsimp [ksupZeroC, K₀]
@@ -523,7 +515,7 @@ theorem uniformRHSFib
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
           ((deTurckRHSSection (I := I) gBase g₀).toSection x) ≤ K ^ 2 := by
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   exact ⟨ksupZeroC (E := E) Λ Kb, ksupZeroC_nonneg (E := E) hΛ,
     uniformRHSFib_of (I := I) (M := M) gBase g₀ hΛ
       hKb0 hKb hcomp hjet1 hjet2⟩
@@ -543,7 +535,7 @@ theorem uniformKsupZero_of
     (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 0
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0
           (deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤
         ksupZeroC (E := E) Λ Kb ^ 2 := by
   exact uniformRHSFib_of (I := I) (M := M) gBase g₀ hΛ
@@ -559,15 +551,15 @@ theorem uniformKsupZero
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 0
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0
             (deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ K ^ 2 := by
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   exact ⟨ksupZeroC (E := E) Λ Kb, ksupZeroC_nonneg (E := E) hΛ,
     uniformKsupZero_of (I := I) (M := M) gBase g₀ hΛ
       hKb0 hKb hcomp hjet1 hjet2⟩
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
 end

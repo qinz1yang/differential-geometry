@@ -14,14 +14,13 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def)
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -46,7 +45,7 @@ theorem metric_eq_of_energy_zero_noncompact
       (fun x => density_nonneg (I := I) g₁ g₂ t x) hidens).mp hE
   let : (riemannianMeasureFamily (I := I) (M := M) g₁ t).IsOpenPosMeasure := by
     rw [riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
+    exact Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
   have hden : (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x) = 0 :=
     (Continuous.ae_eq_iff_eq (riemannianMeasureFamily (I := I) (M := M) g₁ t)
       hdcont continuous_const).mp hden_ae
@@ -54,12 +53,12 @@ theorem metric_eq_of_energy_zero_noncompact
     intro x
     have hmnn : (0 : ℝ) ≤ metricDiffSq (I := I) (g₁ t) (g₂ t) x := by
       rw [metricDiffSq_def]
-      exact normSq0S_nonneg (g₁ t) x 2 _
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (g₁ t) x 2 _
     have hmle := metricDiffSq_le_dens g₁ g₂ t x
     rw [congrFun hden x] at hmle
     exact le_antisymm hmle hmnn
   have hcont : Continuous (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) :=
-    DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) (M := M) (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
   have hfun : (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) = fun _ => (0 : ℝ) :=
     funext hpoint
   refine DifferentialGeometry.metric_eq_of_integral_density_eq_zero (I := I) (M := M)

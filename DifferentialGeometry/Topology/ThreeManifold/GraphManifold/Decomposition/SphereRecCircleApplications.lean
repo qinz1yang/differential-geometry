@@ -25,7 +25,7 @@ theorem CircleRegion.exists_restrictBase {W : CompactCarrier.{u}} (R : CircleReg
     R.rounded_restrictBase hcorner hround hchart, R.restrictBase_domain hcorner hround hchart⟩
 
 theorem DecompositionCertificate.exists_liftedCircleRegion {W : CompactCarrier.{u}} {n : ℕ}
-    {E : BoundaryTori W n} (D : DecompositionCertificate W E) (c : Fin D.sphereSeamCount)
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E) (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) :
     ∃ R' : CircleRegion X.Q, R'.region = X.transport '' D.circ.region ∧
       R'.rounded = X.transport '' D.circ.rounded :=

@@ -22,10 +22,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 structure BlockLookahead {j : ℕ} (X : BlockState pBase C P g j) where
-  nextClass : ClosedBirthPreparedClass pBase C (X.native.stage (Fin.last X.native.eventCount))
+  nextClass : History.ClosedBirthPreparedClass pBase C (X.native.stage (Fin.last X.native.eventCount))
     (X.native.initialMetric (Fin.last X.native.eventCount))
     ((3 : ℝ) ^ (j + 1) - X.history.time (Fin.last X.history.eventCount))
   rNext : ℝ
@@ -74,7 +74,7 @@ structure ReadyForNextBlock (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) {j : 
 structure PhysicalExtension {j : ℕ} (X : BlockState pBase C P g j)
     (Y : BlockState pBase C P g (j + 1)) (ℓ : BlockLookahead X)
     (req : BlockRequest) (d : ℝ) : Prop where
-  successor : PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d
+  successor : History.PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d
   accuracy_pos : 0 < d
   accuracy_lt_one : d < 1
   accuracy_le_cap : d ≤ req.accuracyCap
@@ -84,7 +84,7 @@ structure PhysicalExtension {j : ℕ} (X : BlockState pBase C P g j)
   nativeMetric_heq : HEq Y.nativeMetric (X.native.initialMetric (Fin.last X.native.eventCount))
   radius_eq : Y.radius = ℓ.rNext
   prepared_heq : HEq Y.prepared ℓ.nextClass
-  retention : Nonempty (PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2))
+  retention : Nonempty (History.PreparedSpatial.PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2))
     req.epsCut req.Dcut req.mcut)
 
 variable (pBase C P g)
@@ -116,9 +116,9 @@ structure BlockTower (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) where
 
 variable {pBase C P g}
 
-theorem preparedClass_heq_transport {P Q : OrientedThreeStage.{u}} {g : P.Metric}
-    {g' : Q.Metric} {B B' : ℝ} {K : ClosedBirthPreparedClass pBase C P g B}
-    {K' : ClosedBirthPreparedClass pBase C Q g' B'} (hP : P = Q) (hg : HEq g g') (hB : B = B')
+theorem preparedClass_heq_transport {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {g' : Q.Metric} {B B' : ℝ} {K : History.ClosedBirthPreparedClass pBase C P g B}
+    {K' : History.ClosedBirthPreparedClass pBase C Q g' B'} (hP : P = Q) (hg : HEq g g') (hB : B = B')
     (hK : HEq K K') (Dstar εReserve : ℝ) :
     K.Qall = K'.Qall ∧
       (K.HasReserveQuality Dstar εReserve ↔ K'.HasReserveQuality Dstar εReserve) := by
@@ -176,7 +176,7 @@ namespace BlockTower
 variable {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
 
 def toChain (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) :
-    PreparedSpatialChain pBase C P g where
+    History.PreparedSpatialChain pBase C P g where
   state := T.block
   accuracy := T.accuracy
   accuracy_pos n := (T.extension n).accuracy_pos
@@ -242,13 +242,13 @@ theorem exists_chain_of_blockSteps {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ
   exact ⟨T, hT, hT⟩
 
 theorem exists_blockState_base (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepared : ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
+    (prepared : History.ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
     (hprepared : prepared.HasDistanceExtension Cdist) :
     ∃ X : BlockState pBase C P g 0, X.DistanceData Cdist ∧
       X.history = RetainedCoreHistory.atZero P g ∧ X.radius ≤ 1 ∧
       X.radius * Real.sqrt X.prepared.Qall ≤ 100 * cMax ∧ HEq X.prepared prepared := by
   obtain ⟨S, hdist, hhist, -, -, -, -, -, -, hprep, -, -, hrad, hfit, -, -⟩ :=
-    exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin Cdist cMax hcMax
+    History.PreparedSpatial.exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin Cdist cMax hcMax
       pBase C P g prepared hbase hprepared
   exact ⟨S, hdist, hhist, hrad, hfit, hprep⟩
 
@@ -264,13 +264,13 @@ theorem timeDerivativeControl_zero (X : BlockState pBase C P g 0) :
   linarith [hs'.1, hs'.2]
 
 theorem exists_inv_base (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) (hcMax : 0 < cMax)
-    (prepared : ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
+    (prepared : History.ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
     (hprepared : prepared.HasDistanceExtension Cdist)
     (hres : prepared.HasReserveQuality Dstar εReserve) :
     ∃ X : BlockState pBase C P g 0, Inv Cdist cMax Dstar εReserve X ∧
       X.history = RetainedCoreHistory.atZero P g ∧ X.radius ≤ 1 := by
   obtain ⟨S, hdist, hhist, -, hstage, hmetric, -, -, -, hprep, hshift, -, hrad, hfit, -, -⟩ :=
-    exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin Cdist cMax hcMax
+    History.PreparedSpatial.exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin Cdist cMax hcMax
       pBase C P g prepared hbase hprepared
   obtain ⟨-, hR⟩ := preparedClass_heq_transport hstage hmetric
     (by rw [hshift, sub_zero]) hprep Dstar εReserve

@@ -4,20 +4,20 @@ public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_add_right tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right tensorInnerPointwise_symm)
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.Pairing
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -338,8 +338,8 @@ theorem tensorL2Norm_add_le
         Real.sqrt_le_sqrt h_sumSq_le
     _ = Real.sqrt a + Real.sqrt c := hSqAC
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 end

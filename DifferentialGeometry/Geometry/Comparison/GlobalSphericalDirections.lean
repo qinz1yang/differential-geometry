@@ -17,7 +17,7 @@ noncomputable section
 open Set Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem sine_interpolation_square {a b : ℝ}
     (hD : Real.sin a + Real.sin b ≠ 0) :
@@ -172,12 +172,12 @@ theorem sine_weighted_cosine_comparison_of_cone_comparison
     _ ≤ D*((1-t)*Real.cos (dist q z)+t*Real.cos (dist x z)) := hmul
     _ = _ := by rw [mul_add,← mul_assoc,← mul_assoc,hweight,htweight]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem sphericalComparisonAngle_le_of_weighted_cosine
     {a b B C c : ℝ} (ha : 0 < a) (hb : 0 < b) (hA : a + b < Real.pi)
@@ -241,14 +241,14 @@ theorem sphericalComparisonAngle_le_of_shortening_right
   simpa only [sphericalComparisonAngle_comm (dist q x),
     sphericalComparisonAngle_comm (dist q u), dist_comm x z, dist_comm u z] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointSphericalComparison_univ_of_cone_comparison
     {Y : Type*} [MetricSpace Y]
@@ -308,7 +308,7 @@ theorem fourPointSphericalComparison_univ_of_cone_comparison
     (by linarith : dist p w < Real.pi / 2)
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 
@@ -316,7 +316,7 @@ open Set Metric Filter Topology
 
 universe u
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem global_spherical_direction_comparison_of_local_comparison_and_dimH
     {X : Type u} [MetricSpace X] [CompleteSpace X]
@@ -366,4 +366,4 @@ theorem global_spherical_direction_comparison_of_intrinsic_eight_comparison_and_
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

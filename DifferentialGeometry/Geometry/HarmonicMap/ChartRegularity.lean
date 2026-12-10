@@ -83,10 +83,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Metric
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -97,8 +95,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_centered_chart_of_local_minimality
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (y₀ : H)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞)
@@ -126,7 +124,7 @@ theorem exists_smooth_centered_chart_of_local_minimality
               (WithLp.toLp 2 (fun i => (hq i).weakGrad x j)))) :
     ∃ r : ℝ, 0 < r ∧ r < R ∧ ContDiffOn ℝ ∞ z (ball (0 : V) r) ∧
       (∀ k, DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-        chartChristoffel g p i l k ((toEuclidean (E := E)).symm (z x + y₀)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p i l k ((toEuclidean (E := E)).symm (z x + y₀)) *
           (hz i).weakGrad x j * (hz l).weakGrad x j)) (hz k).weakGrad (ball (0 : V) r)) := by
   let ψ : H → M := fun y => Φ ((toEuclidean (E := E)).symm y)
   let Ψc : H → M := fun y =>
@@ -166,12 +164,12 @@ theorem exists_smooth_centered_chart_of_local_minimality
   obtain ⟨_, _, _, hPDE⟩ := exists_weak_chart_equation_of_centered_metric_variation g p y₀
     (hzc.mono hclosed) (hmap.mono_left hclosed) hzs hEL
   let A (k i l : Fin (Module.finrank ℝ E)) (y : H) :=
-    chartChristoffel g p i l k ((toEuclidean (E := E)).symm (y + y₀))
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i l k ((toEuclidean (E := E)).symm (y + y₀))
   let W := (fun y : H => y + y₀) ⁻¹' chartTargetEuclid (I := 𝓘(ℝ, E)) p
   have hW : IsOpen W := (chartTargetEuclid_isOpen p).preimage (continuous_id.add continuous_const)
   have hA (k i l : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (A k i l) W := by
     have hh := chartChristoffel_contDiffOn_interior g p i l k
-    have ht : ContDiffOn ℝ ∞ (chartChristoffel g p i l k) (extChartAt 𝓘(ℝ, E) p).target := by
+    have ht : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel g p i l k) (extChartAt 𝓘(ℝ, E) p).target := by
       simpa only [(isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p).interior_eq] using hh
     exact ht.comp ((toEuclidean (E := E)).symm.contDiff.comp
       (contDiff_id.add contDiff_const)).contDiffOn
@@ -188,7 +186,7 @@ theorem exists_smooth_centered_chart_of_local_minimality
   have hGeq (i : Fin (Module.finrank ℝ E)) :
       G i =ᵐ[volume.restrict (ball (0 : V) s)] (hzs i).weakGrad :=
     ae_restrict_of_ae_restrict_of_subset hsub₀ (hG i)
-  obtain ⟨r, hr, hrs, hzsm⟩ := exists_contDiffOn_of_quadratic_weak_system hs hzs
+  obtain ⟨r, hr, hrs, hzsm⟩ := Analysis.Elliptic.Euclidean.exists_contDiffOn_of_quadratic_weak_system hs hzs
     (hz1.mono hsub₀) hGeq (by norm_num : (0 : ℝ≥0) < 1 / 8)
     (by norm_num : (1 / 8 : ℝ≥0) < 1) C hC
     (fun i x hx y hy => hHolder i x (hsub₀ hx) y (hsub₀ hy))

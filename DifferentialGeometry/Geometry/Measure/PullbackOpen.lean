@@ -24,7 +24,7 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 open Set Manifold MeasureTheory Bundle TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -69,7 +69,7 @@ private theorem pullParam_density [T2Space M] {U : Opens E}
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) U) (D : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ U)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E U 1)
     {w : E} (hw : w ∈ Ψ.source) :
-    paramDensity (Diffeomorph.pullbackMetricCross g D) (pullParam D Ψ) w =
+    paramDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g D) (pullParam D Ψ) w =
       paramDensity g Ψ w := by
   have he : (D ∘ pullParam D Ψ : E → U) = Ψ := funext fun z => D.apply_symm_apply (Ψ z)
   have hd := congrArg (β := E →L[ℝ] E) (fun f : E → U => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f w) he
@@ -78,13 +78,13 @@ private theorem pullParam_density [T2Space M] {U : Opens E}
   rw [paramDensity_apply, paramDensity_apply]
   congr 2
   ext i j
-  simp only [paramGramMatrix_apply, Diffeomorph.pullbackMetricCross_inner]
+  simp only [paramGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   have hv (v : E) : mfderiv I 𝓘(ℝ, E) D (pullParam D Ψ w)
       (mfderiv 𝓘(ℝ, E) I (pullParam D Ψ) w v) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ w v :=
     congrArg (fun L => L v) hd
   rw [hv, hv]
-  exact congrArg (fun x => g.inner x (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) (congrFun he w)
+  exact congrArg (fun x => g.inner x (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) (congrFun he w)
 
 omit [IsManifold I ∞ M] in
 theorem diffeo_sigmaCompact {U : Opens E} (D : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ U) :
@@ -98,8 +98,8 @@ theorem riemannianVolumeMeasure_pullbackOpen_preimage {U : Opens E}
     {S : Set U} (hS : MeasurableSet S) :
     letI : T2Space M := D.toHomeomorph.isEmbedding.t2Space
     letI : SigmaCompactSpace M := diffeo_sigmaCompact D
-    riemannianVolumeMeasure I M (Diffeomorph.pullbackMetricCross g D) (D ⁻¹' S) =
-      riemannianVolumeMeasure 𝓘(ℝ, E) U g S := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g D) (D ⁻¹' S) =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E) U g S := by
   let : T2Space M := D.toHomeomorph.isEmbedding.t2Space
   let : SecondCountableTopology M := D.toHomeomorph.secondCountableTopology
   let : LocallyCompactSpace M := D.toHomeomorph.isClosedEmbedding.locallyCompactSpace

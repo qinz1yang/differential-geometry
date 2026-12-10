@@ -30,9 +30,9 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion lipschitzWith_rayExhaustion)
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion lipschitzWith_rayExhaustion)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -41,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -302,9 +302,9 @@ theorem exists_unit_strict_outward_of_descent
         exact hcomp
   obtain ⟨P, t₀, ht₀, hgood, hP0, hPd⟩ := claim Finset.univ (by rw [hw1]; exact one_pos)
   rw [hw1, hsum, smul_zero] at hPd
-  obtain ⟨ρ, hρ, -, hlip⟩ := DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite
+  obtain ⟨ρ, hρ, -, hlip⟩ := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_ball_dist_chart_symm_le_finite
     g hnorm q (κ := 2) one_lt_two
-  set cN : ℝ := Real.sqrt ‖DifferentialGeometry.Geometry.Collapse.finiteMetricFormAt g q‖ with hcN
+  set cN : ℝ := Real.sqrt ‖DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricFormAt g q‖ with hcN
   have hcN0 : 0 ≤ cN := Real.sqrt_nonneg _
   set ε : ℝ := κ₀ / (4 * ((L : ℝ) + 1) * (2 * cN + 1)) with hε
   have hε0 : 0 < ε := by positivity
@@ -325,9 +325,9 @@ theorem exists_unit_strict_outward_of_descent
   have hdist : dist (P t) q ≤ 2 * cN * (ε * t) := by
     have h := hlip _ h2 _ (mem_ball_self hρ)
     rw [κ.left_inv hPs, κ.left_inv hqs] at h
-    have hN := DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt_le_mul_norm g q
+    have hN := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt_le_mul_norm g q
       (κ (P t) - a₀)
-    calc dist (P t) q ≤ 2 * DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt g q
+    calc dist (P t) q ≤ 2 * DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt g q
           (κ (P t) - a₀) := h
       _ ≤ 2 * (cN * ‖κ (P t) - a₀‖) := mul_le_mul_of_nonneg_left hN zero_le_two
       _ ≤ 2 * cN * (ε * t) := by
@@ -432,4 +432,4 @@ theorem exists_unit_strict_outward_rayExhaustion
   obtain ⟨δ, hδ, hdrop⟩ := (hK u hu).2
   exact ⟨δ, hδ, fun _ _ => mem_univ _, hdrop⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

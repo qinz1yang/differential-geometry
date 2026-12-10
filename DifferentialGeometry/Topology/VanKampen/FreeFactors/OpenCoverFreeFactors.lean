@@ -17,11 +17,11 @@ universe u
 theorem isFreeFactor_connected_overlap {X : Type u} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     [PathConnectedSpace U] [PathConnectedSpace V] [SimplyConnectedSpace ↥(U ∩ V)]
-    (x : U) : DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup U x) (FundamentalGroup X x.val) := by
+    (x : U) : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup U x) (FundamentalGroup X x.val) := by
   let z : ↥(U ∩ V) := Classical.choice inferInstance
   let e := fundamentalGroupEquivFreeProduct U V hU hV hcover z.val z.property
-  have h := DifferentialGeometry.GroupTheory.isFreeFactor_coprodI (fundamentalGroupFactor U V z.val z.property) false
-  have h' : DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup U (leftBasepoint U z.val z.property.1))
+  have h := DifferentialGeometry.Topology.Algebra.Group.FreeProduct.isFreeFactor_coprodI (fundamentalGroupFactor U V z.val z.property) false
+  have h' : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup U (leftBasepoint U z.val z.property.1))
       (FundamentalGroup X z.val) := h.congr (MulEquiv.refl _) e
   let p : Path (leftBasepoint U z.val z.property.1) x := PathConnectedSpace.somePath _ _
   exact h'.congr (FundamentalGroup.fundamentalGroupMulEquivOfPath p)
@@ -32,7 +32,7 @@ theorem isFreeFactor_separated_bridge {X : Type u} [TopologicalSpace X]
     (hdisj : Disjoint A B) (hcover : (A ∪ B) ∪ V = univ)
     [PathConnectedSpace A] [PathConnectedSpace B] [SimplyConnectedSpace V]
     [SimplyConnectedSpace ↥(A ∩ V)] [SimplyConnectedSpace ↥(B ∩ V)]
-    (x : A) : DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup A x) (FundamentalGroup X x.val) := by
+    (x : A) : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup A x) (FundamentalGroup X x.val) := by
   let a : ↥(A ∩ V) := Classical.choice inferInstance
   let b : ↥(B ∩ V) := Classical.choice inferInstance
   let : PathConnectedSpace ↥(A ∪ V) := pathConnectedSpace_union A V ⟨a.val, a.property⟩

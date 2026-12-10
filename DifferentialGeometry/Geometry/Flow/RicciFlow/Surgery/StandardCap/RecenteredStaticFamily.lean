@@ -46,18 +46,18 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w z
-abbrev RecenteredStaticFamily.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3 := EuclideanSpace ℝ (Fin 3)
 
-private local instance : MeasurableSpace RecenteredStaticFamily.E3 := borel RecenteredStaticFamily.E3
-private local instance : BorelSpace RecenteredStaticFamily.E3 := ⟨rfl⟩
-local instance RecenteredStaticFamily.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace RecenteredStaticFamily.E3 (InsertionQuotient hB) :=
+private local instance : MeasurableSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3 := borel DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3
+private local instance : BorelSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3 := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance RecenteredStaticFamily.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 private local instance {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
@@ -93,8 +93,8 @@ theorem exists_uniform_recentered_static_preparation_of_recentering (c δrec : �
             d'.map = d.recenteringMap hσ hfit ∧ d'.retainedSide = true ∧
             |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤ c * δ ∧
             ∃ out : CanonicalStaticInsertionWitness d' A hA D m ε,
-              StaticInsertionAdditionalProperties C out := by
-  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := exists_staticInsertion_with_additional_properties.{u, v, w}
+              DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C out := by
+  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.exists_staticInsertion_with_additional_properties.{u, v, w}
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc
   have hcollar : StaticCollarAdmits.{u, v, w} A hA := by
     intro D hD m ε hε
@@ -157,12 +157,12 @@ theorem exists_uniform_recentered_static_family_volume_bound_of_recentering (c �
           (∀ i, metricScalarAt g (x₀ i) / 2 ≤ metricScalarAt g ((d₀ i).offsetPoint (hσ i))) ∧
           (∀ i, metricScalarAt g ((d₀ i).offsetPoint (hσ i)) ≤
             (3 / 2 : ℝ) * metricScalarAt g (x₀ i)) ∧
-          (∀ i, StaticInsertionAdditionalProperties C (w i)) ∧
+          (∀ i, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w i)) ∧
           (∀ i, riemannianVolumeMeasure (𝓡 3)
             (InsertionQuotient (inv_pos.mpr (d i).precision_pos))
             (w i).data.outMetric (range (w i).data.capMap) ≤
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
-                riemannianVolumeMeasure (𝓡 3) RecenteredStaticFamily.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
+                riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
     exists_uniform_recentered_static_preparation_of_recentering.{u, v, w} c δrec hc hδrec hrec
   obtain ⟨δv, hδv, _, hvolume⟩ :=
@@ -206,4 +206,4 @@ theorem exists_uniform_recentered_static_family_volume_bound_of_recentering (c �
   exact hvolume (c * δ i) (d i).precision_pos hvsmall (m + 4) g ((d₀ i).offsetPoint (hσ i))
     (d i) D m ε (w i) (metricScalarAt g (x₀ i)) (d₀ i).scalar_pos (hb i).1
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

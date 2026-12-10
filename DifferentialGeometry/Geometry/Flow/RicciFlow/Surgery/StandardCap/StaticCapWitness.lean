@@ -60,22 +60,22 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Background.ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k}
-  {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
+  {fixed : StaticCap.StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-namespace CanonicalStaticInsertionWitness
+
 
 variable (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
 
 def toStaticCapWitness (hD : 0 < D) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
+    DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness
       d.oriented.toNormalizedNeck fixed D m ε := by
   letI := neckRetainedCollarChartedSpace d.precision_pos
   letI := neckRetainedCollar_isManifold d.precision_pos
@@ -84,15 +84,15 @@ def toStaticCapWitness (hD : 0 < D) :
   letI := standardCapCoreChartedSpace
   letI := standardCapCore_isManifold
   letI := w.properties.secondCountable
-  letI := uliftChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos))
-  letI := isManifold_ulift ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
+  letI := uliftChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos))
+  letI := isManifold_ulift Background.ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
   letI := staticCapInsertionQuotientChartedSpace d.precision_pos
-  let e : InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮ThreeModel, ThreeModel⟯
+  let e : InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮Background.ThreeModel, Background.ThreeModel⟯
       ULift.{u} (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
-    uliftDiffeomorph ThreeModel _
+    uliftDiffeomorph Background.ThreeModel _
   let up : C(InsertionQuotient (inv_pos.mpr d.precision_pos),
       ULift.{u} (InsertionQuotient (inv_pos.mpr d.precision_pos))) := ⟨e, e.continuous⟩
-  let liftedMetric := Diffeomorph.pullbackMetricCross w.data.outMetric e.symm
+  let liftedMetric := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross w.data.outMetric e.symm
   refine
     { radius_pos := hD
       accuracy_pos := w.accuracy_pos
@@ -102,7 +102,7 @@ def toStaticCapWitness (hD : 0 < D) :
       outputSmooth := inferInstance
       outputHausdorff := inferInstance
       outputCountable := e.toHomeomorph.symm.secondCountableTopology
-      attaching := Diffeomorph.refl (𝓡 2) (Sphere 2) ∞
+      attaching := Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞
       quotientCharts := staticCapInsertionQuotientChartedSpace d.precision_pos
       quotientSmooth := staticCapInsertionQuotient_isManifold d.precision_pos
       quotientPresentation :=
@@ -189,16 +189,16 @@ def toStaticCapWitness (hD : 0 < D) :
   · intro x V W
     change w.retainedMetric.inner x V W =
       liftedMetric.inner (e (w.retainedMap x))
-        (mfderiv (𝓡∂ 3) ThreeModel (e ∘ w.retainedMap) x V)
-        (mfderiv (𝓡∂ 3) ThreeModel (e ∘ w.retainedMap) x W)
+        (mfderiv (𝓡∂ 3) Background.ThreeModel (e ∘ w.retainedMap) x V)
+        (mfderiv (𝓡∂ 3) Background.ThreeModel (e ∘ w.retainedMap) x W)
     rw [DifferentialGeometry.Geometry.Metric.pullbackMetricCross_symm_comp_inner
       w.data.outMetric e w.retainedMap w.retainedMap_contMDiff]
     exact w.retained_metric_output x V W
   · intro x V W
     change w.windowMetric.inner x V W = metricScalarAt g x₀ *
       liftedMetric.inner (e (w.window x))
-        (mfderiv ThreeModel ThreeModel (e ∘ w.window) x V)
-        (mfderiv ThreeModel ThreeModel (e ∘ w.window) x W)
+        (mfderiv Background.ThreeModel Background.ThreeModel (e ∘ w.window) x V)
+        (mfderiv Background.ThreeModel Background.ThreeModel (e ∘ w.window) x W)
     rw [DifferentialGeometry.Geometry.Metric.pullbackMetricCross_symm_comp_inner
       w.data.outMetric e w.window w.window_smooth.contMDiff]
     exact w.window_inner x V W
@@ -223,18 +223,18 @@ def toStaticCapWitness (hD : 0 < D) :
       Diffeomorph.symm_apply_apply]
     exact h
 
-theorem window_eq_retainedMap (x : neckRetainedCollar δ)
-    (hx : (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
-    w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ =
+theorem window_eq_retainedMap (x : StaticCap.neckRetainedCollar δ)
+    (hx : (DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ StaticCap.standardCapWindow D) :
+    w.window ⟨(DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), hx⟩ =
       w.retainedMap x := by
   change w.data.windowMap _ = w.data.retainedInclusion (x.val.1, ⟨x.val.2, x.property⟩)
   rw [w.properties.windowMap_eq, w.properties.retainedInclusion_eq]
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos
     (inv_pos.mpr d.precision_pos)).injective
   apply Subtype.ext
-  have hwindow := congrArg (fun y : insertionBall δ⁻¹ => (y : ThreeSpace))
+  have hwindow := congrArg (fun y : insertionBall δ⁻¹ => (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     (modelWindowMap_realization (inv_pos.mpr d.precision_pos) w.properties.window_fit
-      ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩)
+      ⟨(DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), hx⟩)
   exact hwindow.trans
     (radialCapAttachmentHomeomorph_retained transitionEnd_pos
       (inv_pos.mpr d.precision_pos) (x.val.1, ⟨x.val.2, x.property⟩)).symm
@@ -246,9 +246,9 @@ theorem toStaticCapWitness_hasRadialCoordinates (hD : 0 < D) :
     change ULift.up (w.window ⟨x, hx⟩) = ULift.up (w.capChart ⟨x, hc⟩)
     exact congrArg ULift.up (w.windowMap_eq_capChart x hx hc)
   · intro x hx
-    change ULift.up (w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+    change ULift.up (w.window ⟨(DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), hx⟩) =
       ULift.up (w.retainedMap x)
     exact congrArg ULift.up (w.window_eq_retainedMap x hx)
 
-end CanonicalStaticInsertionWitness
-end DifferentialGeometry.RicciFlow.StandardCap
+
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness

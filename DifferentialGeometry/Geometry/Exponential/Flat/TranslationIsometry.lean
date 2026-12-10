@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Function MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -24,8 +24,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
@@ -55,14 +55,14 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     {p : M} {y z : E} :
-    expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from y) =
-        expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z) ↔
-      ∀ w : E, expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w + (z - y)) =
-        expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+    Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from y) =
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z) ↔
+      ∀ w : E, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w + (z - y)) =
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) := by
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   have hcov : IsCoveringMap F :=
     expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero (I := I) g hEnorm hR p
   have hsurj : Surjective F :=
@@ -85,14 +85,14 @@ theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2)
 
 theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     ∃ Λ : AddSubgroup E, DiscreteTopology Λ ∧
       ∀ y z : E,
-        expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from y) =
-            expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z) ↔ z - y ∈ Λ := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from y) =
+            Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z) ↔ z - y ∈ Λ := by
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   let Λ : AddSubgroup E :=
     { carrier := {c | ∀ w, F (w + c) = F w}
       add_mem' := by
@@ -129,13 +129,13 @@ theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [Connec
 
 theorem flat_exists_translation_isometryEquiv (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u : E) :
     ∃ τ : M ≃ᵢ M, ∀ w : E,
-      τ (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w)) =
-        expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w + u) := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+      τ (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w)) =
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w + u) := by
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   have hloc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ F :=
     expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero (I := I) g hEnorm hR p
   have hsurj : Surjective F :=
@@ -210,4 +210,4 @@ theorem flat_exists_translation_isometryEquiv (hdim : Module.finrank ℝ E = 2) 
       right_inv := fun q => by simpa using hτinv (-u) q }
   exact ⟨⟨eqv, fun a b => hτdist u a b⟩, fun w => hτ u w⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

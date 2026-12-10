@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem one_le_pairedChartDistortion {n : ℕ} (hn : 1 ≤ n) : 1 ≤ pairedChartDistortion n := by
   simpa only [Nat.cast_one, sqrt_one] using sqrt_le_pairedChartDistortion hn
@@ -69,7 +69,7 @@ theorem exists_centered_chart_near_of_intrinsic_local_comparison
     ((exists_local_fourPointComparison_intrinsicBall_iff hcurves o hL
       ⟨o, mem_ball_self hL⟩).mp hlocal) hε
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section PairedCompactPatch
 
@@ -78,7 +78,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -110,6 +110,6 @@ theorem exists_compact_closedBall_in_open_set
   exact isCompact_closedBall_of_chart hsr hsc (ε := L⁻¹)
     (inv_pos.mpr (show 0 < L from pairedChartDistortion_pos n)) hfLip hlo
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end PairedCompactPatch

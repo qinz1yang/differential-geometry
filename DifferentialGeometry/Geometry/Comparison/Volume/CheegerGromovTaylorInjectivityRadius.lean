@@ -12,17 +12,11 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe uE
@@ -106,4 +100,4 @@ theorem selectedCGTInjRadius_le_quotient {kappa R : ℝ}
     ENNReal.ofReal_pow (by positivity : 0 ≤ R / 8)]
   exact ENNReal.div_le_div le_rfl hden
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

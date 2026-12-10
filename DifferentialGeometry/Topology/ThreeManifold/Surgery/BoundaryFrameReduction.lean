@@ -8,14 +8,14 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappi
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}}
+variable {P Q D N : EventData.OrientedThreeStage.{u}}
 
 theorem smooth_boundarySphere_ofSmoothCutCapTransition (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
@@ -26,7 +26,7 @@ theorem smooth_boundarySphere_ofSmoothCutCapTransition (X : SmoothCutCapTransiti
       (z, DifferentialGeometry.Topology.SphericalTubeSystem.boundaryLevel b.2))
   exact (X.tube_smooth b.1).contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-def SmoothCutCapTransition.attachingFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
+def attachingFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
   ∀ (b : (SphericalTubeSystem.ofSmoothCutCapTransition X).Boundary)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (v w : TangentSpace (𝓡 2) z),
@@ -47,12 +47,12 @@ def SmoothCutCapTransition.attachingFrameReversing (X : SmoothCutCapTransition P
             (Subtype.val : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
               EuclideanSpace ℝ (Fin 3)) z) w) ![]))) < 0
 
-theorem SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversing
+theorem boundaryFrameReversing_iff_attachingFrameReversing
     (X : SmoothCutCapTransition P Q D N)
     (h : (SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     X.boundaryFrameReversing ↔
-      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X := by
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.attachingFrameReversing X := by
   constructor
   · intro hX b z v w
     have hh := h b (X.attaching b z)
@@ -79,13 +79,13 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversin
       ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) w] at hh
     exact hh.trans (hX b z v w)
 
-theorem SmoothCutCapTransition.boundaryFrameReversing_of_attachingFrameReversing
+theorem boundaryFrameReversing_of_attachingFrameReversing
     (X : SmoothCutCapTransition P Q D N)
     (h : (SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation)
-    (hX : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X) :
+    (hX : DifferentialGeometry.Topology.ThreeManifold.Surgery.attachingFrameReversing X) :
       X.boundaryFrameReversing :=
-  (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversing
+  (DifferentialGeometry.Topology.ThreeManifold.Surgery.boundaryFrameReversing_iff_attachingFrameReversing
     X h).mpr hX
 
 def FrameReversingFactor (c : ℝ) : Prop :=
@@ -110,15 +110,15 @@ theorem not_frameReversingFactor_one : ¬ FrameReversingFactor (1 : ℝ) :=
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-theorem SmoothCutCapTransition.attachingFrameReversing_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+theorem attachingFrameReversing_of_attaching_eq_refl
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞) :
-    DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X := by
+    DifferentialGeometry.Topology.ThreeManifold.Surgery.attachingFrameReversing X := by
   intro b z v w
   have hz : X.attaching b z = z := by rw [h b, Diffeomorph.coe_refl]; rfl
   have hA : mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z =
@@ -128,4 +128,4 @@ theorem SmoothCutCapTransition.attachingFrameReversing_of_attaching_eq_refl
   rw [hA, hz]
   simp only [ContinuousLinearMap.id_apply]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

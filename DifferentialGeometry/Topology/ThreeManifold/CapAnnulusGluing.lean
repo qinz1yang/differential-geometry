@@ -424,7 +424,7 @@ private theorem isLocalDiffeomorphAt_annulusSeamMap (a : T.Index)
   have ht := T.isLocalDiffeomorphAt_reparametrizedTube a Ψ
     (p := seamReparametrization L hL (z, 0)) (by change -(L / 4) * 0 ∈ Ioo (-1 : ℝ) 1; norm_num)
   have hc := h.comp (𝓡 3) M.Carrier ht
-  exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
     (annulusSeamMap_eventuallyEq T a Ψ L hL ρ δ hδ hρ z) hc
 
 theorem isLocalDiffeomorphAt_annulus_seam_of_eventuallyEq (a : T.Index)

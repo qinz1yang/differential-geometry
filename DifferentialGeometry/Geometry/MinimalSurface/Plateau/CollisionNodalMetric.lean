@@ -18,9 +18,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem exists_modelMetric (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ ∞ b)
     (hsymm : ∀ y v w, b y v w = b y w v) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) :
     ∃ g : SmoothRiemannianMetric 𝓘(ℝ, E) E, ∀ y v w, g.inner y v w = b y v w := by
-  refine ⟨Riemannian.smoothMetricOfBilinearField b hsymm hpos hb, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField b hsymm hpos hb, ?_⟩
   intro y v w
-  exact Riemannian.smoothMetricOfBilinearField_inner b hsymm hpos hb y v w
+  exact DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField_inner b hsymm hpos hb y v w
 
 def stdForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     E →L[ℝ] E →L[ℝ] ℝ :=

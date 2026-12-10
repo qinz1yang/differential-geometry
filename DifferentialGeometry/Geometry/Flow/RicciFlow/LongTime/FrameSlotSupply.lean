@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.EventuallyDominates
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,21 +15,19 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def R4HnotC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def R4HnotC {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) : Prop :=
   ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n, 0 < δ₀ n) ∧
   ∀ (Aseed : ℝ),
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -38,7 +35,7 @@ def R4HnotC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometr
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, 2 < (Tn k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -101,16 +98,16 @@ def R4HnotC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometr
               4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
               (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
       ∀ (Q : ℕ → ℝ), (∀ k, R k ≤ Q k) →
-      let K : ℕ → RetainedCoreHistory.{u} := fun k =>
+      let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k =>
         (F.tower.history (ind k)).rescale (c k) (hc k)
-      ∀ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+      ∀ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
         (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-          GeometricCutoffRecord (K n).toHistory i (qK n))
-        (pF : ℕ → CutoffParameters) (a₀K : ℕ → ℝ),
+          Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n))
+        (pF : ℕ → Surgery.Topology.CutoffParameters) (a₀K : ℕ → ℝ),
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n : ℕ, (qK n).modelAccuracy ≤ ζ n) → (∀ n : ℕ, Rn n ≤ (qK n).modelRadius) →
       (∀ n : ℕ, m₀ n ≤ (qK n).modelOrder) →
-      (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
         -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
         (pF n).delta ((K n).time i.succ) ≤ δ₀ n) →
@@ -122,11 +119,11 @@ def R4HnotC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometr
       (∀ n, T₀K n ≤ (aSeed n : ℝ)) →
       pointwiseCapWindowAvoidanceResidual K t y' qK T₀K recordsK
 
-def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (Θ' : ℕ → ℝ) : Prop :=
+def R4Slot {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (Θ' : ℕ → ℝ) : Prop :=
   ∀ (Aseed : ℝ),
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -134,7 +131,7 @@ def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, 2 < (Tn k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -220,17 +217,17 @@ theorem sepBound {R : ℕ → ℝ} (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (C 
       (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C) hR1 hlim)
   exact ⟨N, fun n hn s hs => hN n hn s hs⟩
 
-theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_cutoffSlot_of_engine {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
-    (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (q : Surgery.Topology.CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (recQ : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hrecent : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply recQ)
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
@@ -265,7 +262,7 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     nlinarith [hc n, mul_pos (hc n) (sub_pos.2 h2)]
   have hRρ : ∀ n, R n ≤ c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ := fun n => by
     have := hceil n
-    rwa [RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n)] at this
+    rwa [Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n)] at this
   have hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       (aSeed n : ℝ) ≤ ((Tn n : ℝ) - 1 ^ 2 / 2 + L n ^ 2 / R n) - T / R n := by
     intro T hT
@@ -374,4 +371,4 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     Tn aSeed haT pT seedTrace hslabT hclock hone hsm σ t y' hsT hat hts hRpos hRr hL i hslab hclose
     hcmp hcmpL hTnS hgood' hfinK hsep hT₀K (fun n => div_pos ha₀ (hc n)) hT₀X h3
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

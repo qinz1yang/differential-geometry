@@ -8,16 +8,12 @@ public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
-open DifferentialGeometry.Analysis.ODE
 
-open DifferentialGeometry.Integral.Measure
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -160,7 +156,7 @@ private theorem flow_chartBasis_section_contMDiffWithinAt_of_jointSmooth
       (fun p : ℝ × M =>
         (TotalSpace.mk' E (Φ p.1 p.2)
           (mfderiv I I (fun y : M => Φ p.1 y) p.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
           : TangentBundle I M))
       (Set.Ioo lo hi ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
@@ -201,12 +197,12 @@ private theorem flow_chartBasis_section_contMDiffWithinAt_of_jointSmooth
     (x₀ := (t₀, b₀))
     hf hg ht₀b₀ hu le_rfl uniqueMDiffOn_univ
   have hv : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) (m : ℕ)
-      (fun q : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) x₀ i q.2 : TangentBundle I M))
+      (fun q : ℝ × M => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) x₀ i q.2 : TangentBundle I M))
       S (t₀, b₀) := by
     have hcb : ContMDiffWithinAt I (I.prod 𝓘(ℝ, E)) (m : ℕ)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) x₀ i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) x₀ i)
         (trivializationAt E (TangentSpace I) x₀).baseSet b₀ :=
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ i b₀ hb₀).of_le hmtop
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ i b₀ hb₀).of_le hmtop
     have hsnd : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) I (m : ℕ)
         (fun q : ℝ × M => q.2) S (t₀, b₀) := contMDiffWithinAt_snd
     have hmaps2 : Set.MapsTo (fun q : ℝ × M => q.2) S
@@ -220,7 +216,7 @@ private theorem flow_chartBasis_section_contMDiffWithinAt_of_jointSmooth
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (b₁ := fun q : ℝ × M => q.2) (b₂ := fun q : ℝ × M => Φ q.1 q.2)
     (ϕ := fun q : ℝ × M => mfderiv I I (fun y : M => Φ q.1 y) q.2)
-    (v := fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.2)
+    (v := fun q : ℝ × M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i q.2)
     (m₀ := (t₀, b₀)) (s := S) (n := (m : ℕ))
     ?_ hv hb₂
   · exact hkey
@@ -261,7 +257,7 @@ theorem forward_flow_existence_smooth_neighborhood_of_jointsmooth_field
         ContinuousOn (fun p : ℝ × M =>
           (TotalSpace.mk' E (Φ p.1 p.2)
             (mfderiv I I (fun y : M => Φ p.1 y) p.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
           (Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∃ lo hi : ℝ, lo < 0 ∧ T < hi ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2)
@@ -331,7 +327,7 @@ theorem forward_flow_existence_smooth_neighborhood_of_jointsmooth_field
         (fun p : ℝ × M =>
           (TotalSpace.mk' E (Φ p.1 p.2)
             (mfderiv I I (fun y : M => Φ p.1 y) p.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
         (Set.Ioo lo hi ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       intro p hp
       exact flow_chartBasis_section_contMDiffWithinAt_of_jointSmooth Φ hΦsm x₀ i 0 p.1 hp.1 p.2 hp.2
@@ -357,7 +353,7 @@ theorem forward_flow_existence_onesided_of_jointsmooth_field
         ContinuousOn (fun p : ℝ × M =>
           (TotalSpace.mk' E (Φ p.1 p.2)
             (mfderiv I I (fun y : M => Φ p.1 y) p.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
           (Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) := by
   obtain ⟨Φ, hΦ0, hdiffeo, hode, hcont0, hbundle0, horbit, hsection, -⟩ :=
     forward_flow_existence_smooth_neighborhood_of_jointsmooth_field (I := I) X_DT T hT hsmooth0

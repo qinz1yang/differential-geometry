@@ -22,15 +22,14 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
 theorem exists_surgery_with_spatial_control
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
@@ -57,7 +56,7 @@ theorem exists_surgery_with_spatial_control
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
@@ -110,8 +109,8 @@ theorem exists_surgery_with_spatial_control
     intro n
     obtain ⟨hn, _, hR⟩ := (hnext n).2
     exact ⟨hn, hR⟩
-  obtain ⟨hc, hOld⟩ := all_record_fields_of_successors T p old hfields
-  have hpast := all_parameter_values_of_successors p (fun n t ht => by
+  obtain ⟨hc, hOld⟩ := Surgery.all_record_fields_of_successors T p old hfields
+  have hpast := Surgery.all_parameter_values_of_successors p (fun n t ht => by
     obtain ⟨_, hp, _⟩ := (hnext n).2
     exact hp t ht)
   have hmark : ∀ m n : ℕ, m ≤ n → (T.initial m).IsPrefixOf (T.initial n) := by
@@ -169,7 +168,7 @@ theorem exists_surgery_with_spatial_control
     rw [hr] at hx
     exact S.observation_canonical n t x hx
   · intro n i
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl (hstatic' n).1.symm (hstatic' n).2.1.symm
       (hstatic' n).2.2.1.symm (hstatic' n).2.2.2.1.symm
       (old n i).static (records n i).static (hrecord n i).2.2.2.2 (hwin n i)
@@ -196,7 +195,7 @@ theorem exists_surgery_with_spatial_control
       hn.2.2.2.1.trans (hk.trans hm.2.2.2.1.symm),
       hn.2.2.2.2.trans (hs.trans hm.2.2.2.2.symm)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 end
 
 end
@@ -207,15 +206,14 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
 theorem exists_surgery_with_spatial_control_and_decay
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
@@ -242,7 +240,7 @@ theorem exists_surgery_with_spatial_control_and_decay
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
@@ -306,7 +304,7 @@ theorem exists_surgery_with_spatial_control_and_decay
     (Nat.le_ceil t).trans (Nat.cast_le.mpr (le_max_right n (Nat.ceil t)))
   have hp : (S.tower.history n).toHistory.IsPrefixOf (S.tower.history m).toHistory :=
     (hOld n m hnm).1.1
-  have hE := event_samePresentation_of_prefix hp (hc hnm) i
+  have hE := PreparedSpatial.event_samePresentation_of_prefix hp (hc hnm) i
   have hi' : (S.tower.history m).time (i.castLE (hc hnm)).succ ∈ Icc (t / 2) t := by
     have ht : (S.tower.history m).toHistory.time (i.castLE (hc hnm)).succ =
         (S.tower.history n).toHistory.time i.succ := hE.eventTime_eq
@@ -317,4 +315,4 @@ theorem exists_surgery_with_spatial_control_and_decay
     ((hOld n m hnm).2 i).1.symm
     (hlocal t htt m htm (i.castLE (hc hnm)) hi')
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain

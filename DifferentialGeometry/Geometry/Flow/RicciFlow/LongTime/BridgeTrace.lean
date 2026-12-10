@@ -13,14 +13,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem top_scalar {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem top_scalar {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) (q' : (s.history.stageAt (sliceTop s)).Carrier)
     (q : s.stage.Carrier) (hq : HEq q' q) :
     metricScalarAt s.metric q = metricScalarAt ((sliceTowerHistory s).stageMetric
@@ -39,7 +39,7 @@ theorem top_scalar {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
   exact DifferentialGeometry.RicciFlow.LongTime.metricScalarAt_heq hstage hmetric (x := q) (y := _)
     (hq.symm.trans (restrictPoint_heq _ _ _ q').symm)
 
-theorem toRestriction_point_heq (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
+theorem toRestriction_point_heq (H : EventData.ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage (restrictTime H cut a))
@@ -59,7 +59,7 @@ theorem toRestriction_point_heq (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H
   rw [hA] at h
   exact h.symm
 
-theorem toRestriction_scalar (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
+theorem toRestriction_scalar (H : EventData.ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage (restrictTime H cut a))

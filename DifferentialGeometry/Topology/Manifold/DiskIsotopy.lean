@@ -20,7 +20,6 @@ open Set Metric Topology Schoenflies
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.Topology.PlanarJordan
 

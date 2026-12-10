@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Metric
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace Set Manifold
+open DifferentialGeometry.Geometry.Metric.Convergence TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -128,12 +128,12 @@ theorem exists_local_embedding_comparison_of_hyperbolic_models (H : FiniteVolume
   let h : SmoothRiemannianMetric (𝓡 3) V := H.metric.restrictOpen V
   let hW : SmoothRiemannianMetric (𝓡 3) W := H'.metric.restrictOpen W
   let k : SmoothRiemannianMetric (𝓡 3) V :=
-    Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) hW e
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) hW e
   let g1 : SmoothRiemannianMetric (𝓡 3) V :=
     gN.pullbackOfImmersion (I := 𝓡 3) (fun z : V => f z) hFV hinjfV
   let gφW : SmoothRiemannianMetric (𝓡 3) W :=
     gN.pullbackOfImmersion (I := 𝓡 3) (fun y : W => φ y) hFW hinjφW'
-  have hg1 : g1 = Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) gφW e :=
+  have hg1 : g1 = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) gφW e :=
     Pullback.pullbackOfImmersion_eq_cross gN e (fun z : V => f z) (fun y : W => φ y) hFV hinjfV hFW
       hinjφW' (fun x => by
         change φ (a x) = f x
@@ -150,7 +150,7 @@ theorem exists_local_embedding_comparison_of_hyperbolic_models (H : FiniteVolume
       Pullback.rawNorm_eq_metricDerivNorm gN H'.metric φ W hφW hφinjW j ⟨a x, x, rfl⟩] at h1
     have h2 : metricDerivNorm j g1 k k x = metricDerivNorm j gφW hW hW (e x) := by
       rw [hg1]
-      exact metricDerivNorm_pullbackCross gφW hW hW e j x
+      exact Naturality.metricDerivNorm_pullbackCross gφW hW hW e j x
     rw [h2]
     exact lt_of_lt_of_le h1 (min_le_right _ _)
   refine ⟨hrange, hAsm, ?_⟩
@@ -179,7 +179,7 @@ theorem exists_local_embedding_comparison_of_hyperbolic_models (H : FiniteVolume
       rwa [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at hvw
     rw [Pullback.pullbackOfImmersion_eq_cross H'.metric e _ (Subtype.val : W → H'.Carrier) hG hGinj
       contMDiff_subtype_val hvalinj (fun x => (hAa x).symm)]
-    change _ = Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) (H'.metric.restrictOpen W) e
+    change _ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) (H'.metric.restrictOpen W) e
     rw [Pullback.restrictOpen_eq_pullback_val H'.metric W]
   have hfinal := h3 h g1 k hi hii ⟨p, hp⟩ j hj
   exact (congrArg (fun g => metricDerivNorm j g (H.metric.restrictOpen V)

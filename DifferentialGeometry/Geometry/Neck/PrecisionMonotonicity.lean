@@ -11,39 +11,38 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 theorem neckBuffer_le_of_le {δ δ' : ℝ} (hδ : 0 < δ) (h : δ ≤ δ') :
-    neckBuffer δ' ≤ neckBuffer δ := by
+    StaticCap.neckBuffer δ' ≤ StaticCap.neckBuffer δ := by
   intro x hx
   have hinv : δ'⁻¹ ≤ δ⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le hδ h
   exact ⟨(sub_le_sub_right (neg_le_neg hinv) 1).trans_lt hx.1,
     hx.2.trans_le (add_le_add hinv (le_refl 1))⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeModel M} {δ δ' : ℝ} {k : ℕ}
+def StaticCap.NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ δ' : ℝ} {k : ℕ}
     (N : NormalizedNeck g δ k) (h : δ ≤ δ') (h' : δ' < 1) :
     NormalizedNeck g δ' k := by
   have hle : neckBuffer δ' ≤ neckBuffer δ := neckBuffer_le_of_le N.delta_pos h
   have hincl : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞
       (TopologicalSpace.Opens.inclusion hle) :=
         _root_.DifferentialGeometry.Geometry.Neck.isSmoothEmbedding_opens_inclusion hle
-  have hchart : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
+  have hchart : IsSmoothEmbedding NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun x : neckBuffer δ' => N.chart (TopologicalSpace.Opens.inclusion hle x)) :=
     IsSmoothEmbedding.comp N.chart_smooth hincl (by decide)
   have hcont : Continuous
@@ -78,13 +77,13 @@ def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
   · intro x V W
     change (N.normalizedMetric.restrictOpenOfSubset hle).inner x V W =
       N.scale * (g.inner (N.chart (TopologicalSpace.Opens.inclusion hle x))
-        (mfderiv NeckCylinderModel ThreeModel
+        (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((N.chart : neckBuffer δ → M) ∘ TopologicalSpace.Opens.inclusion hle) x V)
-        (mfderiv NeckCylinderModel ThreeModel
+        (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((N.chart : neckBuffer δ → M) ∘ TopologicalSpace.Opens.inclusion hle) x W))
     rw [SmoothRiemannianMetric.restrictSubset_inner]
     rw [N.normalized_inner (TopologicalSpace.Opens.inclusion hle x) V W]
-    have hmd : MDifferentiableAt NeckCylinderModel ThreeModel
+    have hmd : MDifferentiableAt NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (N.chart : neckBuffer δ → M) (TopologicalSpace.Opens.inclusion hle x) :=
       N.chart_smooth.contMDiff.mdifferentiableAt (by simp)
     have hmd' : MDifferentiableAt NeckCylinderModel NeckCylinderModel
@@ -99,29 +98,29 @@ def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
     rfl
   · have hsc : SigmaCompactSpace ↥(neckBuffer δ) :=
       isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
     rw [← SmoothRiemannianMetric.restrictOpen_flat roundCylinderMetric hle]
-    rw [CheegerGromovCompactness.metricDerivNormSupOn_restrictOpenOfSubset hle N.normalizedMetric
+    rw [Neck.metricDerivNormSupOn_restrictOpenOfSubset hle N.normalizedMetric
       (roundCylinderMetric.restrictOpen (neckBuffer δ))
       (roundCylinderMetric.restrictOpen (neckBuffer δ)) (neckClosedTest δ') k]
     refine lt_of_le_of_lt ?_ (lt_of_lt_of_le N.closeness h)
-    refine CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall
+    refine DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall
       (TopologicalSpace.Opens.inclusion hle '' neckClosedTest δ') k
       N.normalizedMetric (roundCylinderMetric.restrictOpen (neckBuffer δ))
       (roundCylinderMetric.restrictOpen (neckBuffer δ))
-      (CheegerGromovCompactness.metricDerivNormSupOn (neckClosedTest δ) k N.normalizedMetric
+      (DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (neckClosedTest δ) k N.normalizedMetric
         (roundCylinderMetric.restrictOpen (neckBuffer δ))
         (roundCylinderMetric.restrictOpen (neckBuffer δ)))
-      (CheegerGromovCompactness.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
+      (DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
     intro a ha x hx
-    exact CheegerGromovCompactness.derivNorm_le_sup (isCompact_neckClosedTest δ) ha _ _ _
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (isCompact_neckClosedTest δ) ha _ _ _
       (hsub hx)
 
-theorem NormalizedNeck.nonempty_monoDelta {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeModel M} {δ δ' : ℝ} {k : ℕ}
+theorem StaticCap.NormalizedNeck.nonempty_monoDelta {M : Type u} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ δ' : ℝ} {k : ℕ}
     (h : δ ≤ δ') (h' : δ' < 1) (hn : Nonempty (NormalizedNeck g δ k)) :
     Nonempty (NormalizedNeck g δ' k) :=
   hn.map fun N => N.monoDelta h h'
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

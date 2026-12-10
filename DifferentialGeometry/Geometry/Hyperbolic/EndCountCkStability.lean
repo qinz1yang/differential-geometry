@@ -12,15 +12,14 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem pointwise_of_sSup
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (o : H.Carrier) {η : ℝ} (hη : 0 < η)
@@ -78,13 +77,13 @@ theorem pointwise_of_sSup
   rw [edist_dist]
   exact (ENNReal.ofReal_lt_ofReal_iff hη).2 hlt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem S0_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
-          Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier →
+          DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier →
           ∀ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
             riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ U →
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
@@ -151,13 +150,13 @@ theorem two_le_sum_inv_factorial (n : ℕ) :
   have e1 : ((Nat.factorial (0 + 1) : ℕ) : ℝ)⁻¹ = 1 := by norm_num [Nat.factorial]
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem allSmallDelta_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
-          Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier →
+          DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier →
           ∀ (δ : ℝ) (k : ℕ), 0 < δ →
             δ ≤ min (ξ / 2) (min (1 / (2 * ((n : ℝ) + 1)))
               (ξ / (2 * max 1 (∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹)))) →
@@ -206,7 +205,7 @@ theorem allSmallDelta_endCount :
 theorem adapter_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
-        Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier →
+        DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier →
         ∀ (δ : ℝ) (k : ℕ), 0 < δ → δ ≤ δ₀ → ⌈δ⁻¹⌉₊ ≤ k →
         ∀ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
           riemannianClosedBallOf H.metric o δ⁻¹ ⊆ U →

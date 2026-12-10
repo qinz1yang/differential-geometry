@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -20,12 +20,12 @@ open scoped _root_.Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
 
 theorem
-  FlowMetricConvergenceData.exists_eventually_connection_difference_norm_bound_of_limit_equivalence
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+  exists_eventually_connection_difference_norm_bound_of_limit_equivalence
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -35,14 +35,14 @@ theorem
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      MetricFamilySmoothOn X.D co.gInf)
+      DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular)
     {K : Set P.M} (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K)
     {L : ℝ} (hL : 1 ≤ L)
     (hlimit : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (co.gInf t) L) :
+      ∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R (co.gInf t) L) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -77,7 +77,7 @@ theorem
   intro k hk s hs t ht x hx u w
   have hk₁ : N₁ ≤ k := (le_max_left _ _).trans hk
   have hk₂ : N₂ ≤ k := (le_max_right _ _).trans hk
-  have hbound := connectionDifference_norm_le_of_reference_metric_bounds R
+  have hbound := Connection.Convergence.connectionDifference_norm_le_of_reference_metric_bounds R
     (gSeqExt Φ R bf hsrc (co.φ k) s)
     (gSeqExt Φ R bf hsrc (co.φ k) t)
     (hN₂ k hk₂ s hs) (hN₂ k hk₂ t ht)
@@ -87,8 +87,8 @@ theorem
   dsimp [A]
   ring
 
-theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_bound
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_connection_difference_norm_bound
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -98,7 +98,7 @@ theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_b
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      MetricFamilySmoothOn X.D co.gInf)
+      DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular)
     {K : Set P.M} (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K) :
     letI : TopologicalSpace P.M := P.topology
@@ -124,10 +124,10 @@ theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_b
   let : SigmaCompactSpace P.M := P.sigmaCompact
   have hcarrier : Icc a b ⊆ X.D.carrier := fun _ ht => X.D.regular_subset (hreg ht)
   obtain ⟨L, hL, hlimit⟩ :=
-    exists_metric_uniform_equivalent_on_compact_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_uniform_equivalent_on_compact_of_metricFamilySmoothOn
       co.gInf hG isCompact_Icc hcarrier hK R
   exact
   FlowMetricConvergenceData.exists_eventually_connection_difference_norm_bound_of_limit_equivalence
     Φ R bf hsrc co hG hreg hK hL hlimit
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

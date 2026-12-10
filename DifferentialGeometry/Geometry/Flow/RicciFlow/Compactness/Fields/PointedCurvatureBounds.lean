@@ -9,10 +9,10 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Fields
 
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -22,9 +22,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
@@ -32,8 +32,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem eventually_pointed_image_in_ball
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P phi)
-    (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps X P phi)
+    (C : Convergence.MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     (hcomplete : MetricComplete P) {A : ℝ} (hA : 0 ≤ A) :
     ∀ᶠ i in atTop, riemannianClosedBallOf P.metric P.basepoint A ⊆ F.source i ∧
@@ -50,11 +50,11 @@ private theorem eventually_pointed_image_in_ball
   rwa [hbase] at h
 
 theorem exists_eventually_pointed_extension_curvature_bound
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     (hcomplete : MetricComplete P)
     (G : ℕ → ℝ → SmoothRiemannianMetric I P.M)
@@ -67,11 +67,11 @@ theorem exists_eventually_pointed_extension_curvature_bound
     (hlocal : ∀ A : ℝ, 0 < A → ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
       ∀ t ∈ times, ∀ x : (X.term i).M,
         riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
-          ENNReal.ofReal A → curvDerivNorm p ((X.term i).S.metric t) x ≤ B)
+          ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm p ((X.term i).S.metric t) x ≤ B)
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ times,
       ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint A,
-        curvDerivNorm p (G i t) x ≤ B := by
+        CurvatureOperator.Derivatives.curvDerivNorm p (G i t) x ≤ B := by
   have hmetricComplete : RiemannianMetricComplete (I := I) P.metric :=
     ⟨MetricComplete.complete P hcomplete⟩
   let K := riemannianClosedBallOf (I := I) P.metric P.basepoint A
@@ -82,20 +82,20 @@ theorem exists_eventually_pointed_extension_curvature_bound
     hphi.eventually hb] with i hGi hFi hbi
   obtain ⟨U, hU, hKU, hUF, hpair⟩ := hGi
   intro t ht x hx
-  have heq := curvDerivNorm_eq_of_local_pullback (G i t)
+  have heq := CurvatureOperator.Derivatives.curvDerivNorm_eq_of_local_pullback (G i t)
     ((X.term (phi i)).S.metric t) (F.partialDiffeomorph i) ⟨U, hU⟩
     hUF (hpair t) p ⟨x, hKU hx⟩
-  change curvDerivNorm p (G i t) x =
-    curvDerivNorm p ((X.term (phi i)).S.metric t) (F.map i x) at heq
+  change CurvatureOperator.Derivatives.curvDerivNorm p (G i t) x =
+    CurvatureOperator.Derivatives.curvDerivNorm p ((X.term (phi i)).S.metric t) (F.map i x) at heq
   rw [heq]
   exact hbi t ht (F.map i x) ((hFi.2 x hx).trans (ENNReal.ofReal_le_ofReal (by linarith)))
 
 theorem exists_eventually_pointed_extension_uniform_equivalence
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     (hcomplete : MetricComplete P)
     (G : ℕ → ℝ → SmoothRiemannianMetric I P.M)
@@ -112,14 +112,14 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
           ENNReal.ofReal A → (X.term i).rmNormSq t x ≤ Q)
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn (riemannianClosedBallOf P.metric P.basepoint A)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (riemannianClosedBallOf P.metric P.basepoint A)
         P.metric (G i t) B := by
   have hmetricComplete : RiemannianMetricComplete (I := I) P.metric :=
     ⟨MetricComplete.complete P hcomplete⟩
   let K := riemannianClosedBallOf (I := I) P.metric P.basepoint A
   have hK : IsCompact K := hmetricComplete.closedEBall_isCompact P.basepoint A
   obtain ⟨Q, _hQ, hQ⟩ := hlocal (2 * A + 1) (by linarith)
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href K hK
+  obtain ⟨N, hN⟩ := Convergence.exists_pointed_full_ambient_quadratic_control C href K hK
     (1 / 2) (by norm_num)
   let D : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt Q
   have hD : 0 ≤ D := by dsimp only [D]; positivity
@@ -133,16 +133,16 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
   obtain ⟨U, _hU, hKU, _hUF, hpair⟩ := hGi
   let V := riemannianClosedBallOf (I := I) ((X.term (phi i)).S.metric 0)
     (X.term (phi i)).basepoint (2 * A + 1)
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => (X.term (phi i)).S)
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (fun _ => (X.term (phi i)).S)
     V a b Q (fun _ t ht x hx => hQi t ht x hx)
-  have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
+  have hEq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metric_uniform_equivalent_on_closed_interval_of_solution
     (X.term (phi i)).S (X.term (phi i)).isSolution hab hcarrier hregular hzero hD
     (fun t ht x hx v => hquad.2 0 t ht x hx v)
   have hEqB (t : ℝ) (ht : t ∈ Icc a b) :
-      MetricUniformEquivalentOn V ((X.term (phi i)).S.metric 0)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn V ((X.term (phi i)).S.metric 0)
         ((X.term (phi i)).S.metric t) B₀ := by
-    apply metricUniformEquivalentOn_of_le (hEq 0 t ht)
-    simp only [metricEquivalenceFactor, one_mul, sub_zero]
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (hEq 0 t ht)
+    simp only [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor, one_mul, sub_zero]
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonneg_left
       (abs_le.mpr ⟨by linarith [ht.1, hzero.2], by linarith [ht.2, hzero.1]⟩)
@@ -181,4 +181,4 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
       _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ hBpos.ne', one_mul]
   · nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Fields

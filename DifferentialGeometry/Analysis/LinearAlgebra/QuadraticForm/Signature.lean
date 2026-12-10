@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 section
 
-namespace DifferentialGeometry.QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 theorem neg_one_pow_sigNeg_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
@@ -36,4 +36,4 @@ theorem sigPos_add_sigNeg_eq_finrank {E : Type*} [NormedAddCommGroup E] [NormedS
   rw [hrad, finrank_bot, add_zero] at h
   exact h
 
-end DifferentialGeometry.QuadraticForm
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

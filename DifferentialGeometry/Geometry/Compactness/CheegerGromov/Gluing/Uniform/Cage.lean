@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uni
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -12,35 +11,34 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData
 
-open Filter Set Bundle _root_.Manifold
+
+open Filter Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace NetLimitData
+
 
 omit [Module.Finite ℝ E] in
 theorem uniformHatCageComp
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (rho :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
@@ -75,7 +73,7 @@ theorem uniformHatCageComp
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hcenter : forall gamma : Fin (pb.A r),
       seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
     (hR :
@@ -87,7 +85,7 @@ theorem uniformHatCageComp
         (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         4 * L.lamInf (gamma : Nat) <
-          metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
+          Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
     (hrad : forall a b : Nat, forall x : (X.obj (L.φ n)).M,
       x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
         0 < radSeq a b x)
@@ -158,16 +156,16 @@ theorem uniformHatCageComp
         decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
         x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill
               (fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
               (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y) x)
             join (pSeq a b x) (radSeq a b x))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -223,17 +221,17 @@ theorem uniformHatCageComp
         forall x : (X.obj (L.φ n)).M,
           x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
             dist x
-              (centerAverageOn (I := I) (X.obj (L.φ n)).metric
+              (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
                 (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                 (fun y : (X.obj (L.φ n)).M =>
                   fun gamma : Fin (pb.A r) => rho gamma y)
-                (centerAverage.activeFill
+                (CenterOfMass.Average.centerAverage.activeFill
                   (fun y : (X.obj (L.φ n)).M =>
                     fun gamma : Fin (pb.A r) => rho gamma y)
                   (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y))
                 join (pSeq a b) (radSeq a b)
                 (fun y : (X.obj (L.φ n)).M => y)
-                (fun y hy => centerAverage.inputOfFill (I := I)
+                (fun y hy => CenterOfMass.Average.centerAverage.inputOfFill (I := I)
                   (g := (X.obj (L.φ n)).metric)
                   (μ := fun y : (X.obj (L.φ n)).M =>
                     fun gamma : Fin (pb.A r) => rho gamma y)
@@ -267,9 +265,9 @@ theorem uniformHatCageComp
 omit [Module.Finite ℝ E] in
 theorem uniform_hat_source_cage_subset_normalChartAt_source
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (mu : (X.obj (L.φ n)).M -> Fin (pb.A r) -> Real)
     (hmu :
@@ -279,7 +277,7 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
       letI : SigmaCompactSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).sigmaCompact
       letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
       letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
-      centerAverage.WeightDataOn
+      CenterOfMass.Average.centerAverage.WeightDataOn
         (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
         (fun gamma : Fin (pb.A r) =>
           (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
@@ -297,7 +295,7 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hsrcK :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
@@ -354,15 +352,15 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
         decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
         x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill mu (pointsSeq a b)
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
               (fun y : (X.obj (L.φ n)).M => y) x)
             join x (radSeq a b x))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -418,14 +416,14 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
         forall x : (X.obj (L.φ n)).M,
           x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
             dist x
-              (centerAverageOn (I := I) (X.obj (L.φ n)).metric
+              (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
                 (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                 mu
-                (centerAverage.activeFill mu (pointsSeq a b)
+                (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                   (fun y : (X.obj (L.φ n)).M => y))
                 join (fun y : (X.obj (L.φ n)).M => y) (radSeq a b)
                 (fun y : (X.obj (L.φ n)).M => y)
-                (fun y hy => centerAverage.inputOfFillSelf (I := I)
+                (fun y hy => CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
                   (g := (X.obj (L.φ n)).metric) (μ := mu)
                   (points := pointsSeq a b) (join := join)
                   (r := radSeq a b) (qstar := fun y : (X.obj (L.φ n)).M => y)
@@ -459,7 +457,7 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
     decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   let sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M :=
     fun gamma => NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma
-  exact centerAverage.uniformTwoIdDataSelf (I := I)
+  exact CenterOfMass.Average.centerAverage.uniformTwoIdDataSelf (I := I)
     (g := (X.obj (L.φ n)).metric) (join := join)
     (s := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
     (USeq := fun _ _ gamma =>
@@ -487,9 +485,9 @@ theorem uniform_hat_source_cage_subset_normalChartAt_source
 omit [Module.Finite ℝ E] in
 theorem uniformHatCageSelfComp
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (rho :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
@@ -523,7 +521,7 @@ theorem uniformHatCageSelfComp
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hcenter : forall gamma : Fin (pb.A r),
       seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
     (hR :
@@ -535,7 +533,7 @@ theorem uniformHatCageSelfComp
         (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         4 * L.lamInf (gamma : Nat) <
-          metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
+          Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
     (hrad : forall a b : Nat, forall x : (X.obj (L.φ n)).M,
       x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
         0 < radSeq a b x)
@@ -582,16 +580,16 @@ theorem uniformHatCageSelfComp
         decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
         x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill
               (fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
               (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y) x)
             join x (radSeq a b x))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -647,17 +645,17 @@ theorem uniformHatCageSelfComp
         forall x : (X.obj (L.φ n)).M,
           x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
             dist x
-              (centerAverageOn (I := I) (X.obj (L.φ n)).metric
+              (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
                 (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                 (fun y : (X.obj (L.φ n)).M =>
                   fun gamma : Fin (pb.A r) => rho gamma y)
-                (centerAverage.activeFill
+                (CenterOfMass.Average.centerAverage.activeFill
                   (fun y : (X.obj (L.φ n)).M =>
                     fun gamma : Fin (pb.A r) => rho gamma y)
                   (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y))
                 join (fun y : (X.obj (L.φ n)).M => y) (radSeq a b)
                 (fun y : (X.obj (L.φ n)).M => y)
-                (fun y hy => centerAverage.inputOfFillSelf (I := I)
+                (fun y hy => CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
                   (g := (X.obj (L.φ n)).metric)
                   (μ := fun y : (X.obj (L.φ n)).M =>
                     fun gamma : Fin (pb.A r) => rho gamma y)
@@ -692,7 +690,7 @@ theorem uniformHatCageSelfComp
       (by simpa [sourceK] using hKU)
       (by simpa [sourceK] using hKV)
 
-end NetLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData

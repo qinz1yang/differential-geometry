@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem retained_band_data (N : ℕ) (i : Fin (F.observation.history N).eventCount)
     {p : CutoffParameters} (R : GeometricCutoffRecord (F.observation.history N) i p)
@@ -50,7 +50,7 @@ theorem retained_band_data (N : ℕ) (i : Fin (F.observation.history N).eventCou
       (F.observation.history N).time i.succ - d ≤ s →
       ∀ h1 : s < (F.observation.history N).time i.succ,
       IsOpen (Set.range (postSliceChart F N (R.backward b.1.1) h0 h1)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F N (R.backward b.1.1) h0 h1)
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F N (R.backward b.1.1) h0 h1)
         (Set.range (postSliceChart F N (R.backward b.1.1) h0 h1)) ∧
       ∀ c₀ w : ℝ, |c₀| + w ≤ (R.delta b.1.1)⁻¹ →
         closure {x : (postStage F.observation s).Carrier |
@@ -62,8 +62,8 @@ theorem retained_band_data (N : ℕ) (i : Fin (F.observation.history N).eventCou
           3 / 5 ≤ metricScalarAt (postSliceMetric F N (R.backward b.1.1) s) x) ∧
         (∀ x ∈ Set.range (postSliceChart F N (R.backward b.1.1) h0 h1),
           |postSliceHeight F N (R.backward b.1.1) h0 h1 x - c₀| < w →
-          ∀ v : TangentSpace ThreeModel x,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
             (postSliceHeight F N (R.backward b.1.1) h0 h1) x v) ^ 2 ≤
             2 * (postSliceMetric F N (R.backward b.1.1) s).inner x v v) :=
     fun b => slice_band_estimates_center_post F N (R.backward b.1.1)
@@ -135,7 +135,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem hpkt_of_leaves {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
@@ -205,7 +205,7 @@ theorem hpkt_of_leaves {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           range ((⟨Subtype.val, continuous_subtype_val⟩ :
             C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀ := by
-  obtain ⟨Bc, hBc⟩ := exists_late_collar H hdec
+  obtain ⟨Bc, hBc⟩ := Cusp.exists_late_collar H hdec
   obtain ⟨Bδ, hBδ⟩ := hdec (1 / 40000) (by norm_num)
   obtain ⟨Tn, hTn⟩ := M.eventually_scalar_neg_on_collar
   obtain ⟨T6, hT6⟩ := h6E

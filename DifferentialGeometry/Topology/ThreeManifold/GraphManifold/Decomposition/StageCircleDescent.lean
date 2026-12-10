@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -75,7 +75,7 @@ theorem exists_descended_of_fibreConst (R : CircleBundle W)
 
 section Corner
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A}
 
 theorem cornerT_descends (R : CutRows A D) (N : TopologicalSpace.Opens R.circle.Base)

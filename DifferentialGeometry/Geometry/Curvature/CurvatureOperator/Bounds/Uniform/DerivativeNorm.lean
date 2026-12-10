@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -16,14 +15,11 @@ noncomputable section
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,13 +71,13 @@ private lemma nablaBaseSlotCurv_chartBasisVec_alpha_value
     (p q r s : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (Sp Sq Sr : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hSp : (Sp : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x)
-    (hSq : (Sq : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q x)
-    (hSr : (Sr : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r x) :
-    nablaBaseSlotCurv (I := I) g Sp Sq Sr x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) =
+    (hSp : (Sp : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x)
+    (hSq : (Sq : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α q x)
+    (hSr : (Sr : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α r x) :
+    nablaBaseSlotCurv (I := I) g Sp Sq Sr x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) =
       ∑ l : Fin (Module.finrank ℝ E),
         nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
   classical
   obtain ⟨Xp, Up, hXp_sm, hUp_open, hxUp, hUp_good, hXp_eq⟩ :=
     exists_globalSmooth_chartBasisVec_ext_alpha (I := I) α p hx
@@ -96,44 +92,44 @@ private lemma nablaBaseSlotCurv_chartBasisVec_alpha_value
   have hxU : x ∈ U := ⟨⟨⟨hxUp, hxUq⟩, hxUr⟩, hxUs⟩
   have hU_good : U ⊆ chartLeviCivitaGoodSet (I := I) α :=
     fun y hy => hUp_good hy.1.1.1
-  have hXp_eqU : ∀ y ∈ U, Xp y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p y :=
+  have hXp_eqU : ∀ y ∈ U, Xp y = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p y :=
     fun y hy => hXp_eq y hy.1.1.1
-  have hXq_eqU : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y :=
+  have hXq_eqU : ∀ y ∈ U, Xq y = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α q y :=
     fun y hy => hXq_eq y hy.1.1.2
-  have hXr_eqU : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y :=
+  have hXr_eqU : ∀ y ∈ U, Xr y = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α r y :=
     fun y hy => hXr_eq y hy.1.2
-  have hXs_eqU : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y :=
+  have hXs_eqU : ∀ y ∈ U, Xs y = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s y :=
     fun y hy => hXs_eq y hy.2
   set Pp : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ContMDiffSection.mk Xp hXp_sm with hPp_def
   set Pq : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ContMDiffSection.mk Xq hXq_sm with hPq_def
   set Pr : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ContMDiffSection.mk Xr hXr_sm with hPr_def
-  have hPp_x : (Pp : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x :=
+  have hPp_x : (Pp : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x :=
     hXp_eqU x hxU
-  have hPq_x : (Pq : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q x :=
+  have hPq_x : (Pq : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α q x :=
     hXq_eqU x hxU
-  have hPr_x : (Pr : Π b : M, TangentSpace I b) x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r x :=
+  have hPr_x : (Pr : Π b : M, TangentSpace I b) x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α r x :=
     hXr_eqU x hxU
   rw [nablaBaseSlotCurv_eq_of_leftMidRight (I := I) g Sp Pp Sq Pq Sr Pr x
       (hSp.trans hPp_x.symm) (hSq.trans hPq_x.symm) (hSr.trans hPr_x.symm)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x)]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x)]
   rw [nablaBaseSlotCurv_eq_nablaCurvSec]
   have hacted :
       nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
           (fun b => smoothExtensionTangent (I := I) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) b) x =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) b) x =
         nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
           (fun b => Xs b) x := by
     set Es : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
       ContMDiffSection.mk (smoothExtensionTangent (I := I) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x))
-        (smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x))
+        (smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x))
       with hEs_def
     set Ps : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ContMDiffSection.mk Xs hXs_sm with hPs_def
     have hval : (Es : Π b : M, TangentSpace I b) x = (Ps : Π b : M, TangentSpace I b) x := by
       rw [hEs_def, hPs_def]
-      change smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) x = Xs x
+      change smoothExtensionTangent (I := I) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) x = Xs x
       rw [smoothExtensionTangent_eq, hXs_eqU x hxU]
-    exact nablaCurvSec_eq_of_acted_eq (g := g) Pp Pq Pr Es Ps x hval
+    exact Operator.nablaCurvSec_eq_of_acted_eq (g := g) Pp Pq Pr Es Ps x hval
   rw [hacted]
   exact nablaCurvSec_chartBasisVec_alpha_frame_expand (I := I) g α p q r s hx
     hXp_sm hXq_sm hXr_sm hXs_sm hU_open hxU hU_good hXp_eqU hXq_eqU hXr_eqU hXs_eqU
@@ -242,26 +238,26 @@ private lemma nablaBaseSlotCurv_finsetSum_smul_acted
   induction t using Finset.induction_on with
   | empty =>
       rw [Finset.sum_empty, Finset.sum_empty]
-      have h := nablaBaseSlotCurv_add_acted (I := I) g X Y Z x 0 0
+      have h := Operator.nablaBaseSlotCurv_add_acted (I := I) g X Y Z x 0 0
       rw [add_zero] at h
       exact add_eq_left.mp h.symm
   | insert a s ha ih =>
-      rw [Finset.sum_insert ha, nablaBaseSlotCurv_add_acted,
-        nablaBaseSlotCurv_smul_acted, ih, Finset.sum_insert ha]
+      rw [Finset.sum_insert ha, Operator.nablaBaseSlotCurv_add_acted,
+        Operator.nablaBaseSlotCurv_smul_acted, ih, Finset.sum_insert ha]
 
 private def chartFrameExtSection
     (α : M) (p : Fin (Module.finrank ℝ E)) (x : M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ContMDiffSection.mk (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x))
-    (smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x))
+  ContMDiffSection.mk (smoothExtensionTangent (I := I) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x))
+    (smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma chartFrameExtSection_value
     (α : M) (p : Fin (Module.finrank ℝ E)) (x : M) :
     (chartFrameExtSection (I := I) α p x : Π b : M, TangentSpace I b) x =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x := by
-  change smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) x = _
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x := by
+  change smoothExtensionTangent (I := I) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x) x = _
   rw [smoothExtensionTangent_eq]
 
 private lemma sum4_weighted_smul_sum {ι : Type*} [Fintype ι]
@@ -326,50 +322,50 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
       ∑ l : Fin (Module.finrank ℝ E),
         (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
           ∑ r : Fin (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sp x) p *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sq x) q *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sr x) r *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr w s *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sp x) p *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sq x) q *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sr x) r *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr w s *
               nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
   classical
   let n := Module.finrank ℝ E
-  let a : Fin n → ℝ := fun p => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sp x) p
-  let b : Fin n → ℝ := fun q => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sq x) q
-  let c : Fin n → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sr x) r
-  let ev : Fin n → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr w s
+  let a : Fin n → ℝ := fun p => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sp x) p
+  let b : Fin n → ℝ := fun q => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sq x) q
+  let c : Fin n → ℝ := fun r => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Sr x) r
+  let ev : Fin n → ℝ := fun s => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr w s
   let P : Fin n → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     fun p => chartFrameExtSection (I := I) α p x
   have hdecomp (S : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
       (S : Π z : M, TangentSpace I z) x =
         (∑ p : Fin n,
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr
             (S x) p • P p : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
     rw [ContMDiffSection.finset_sum_apply]
-    refine ((DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr
+    refine ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).sum_repr
       (S x)).symm.trans ?_
     refine Finset.sum_congr rfl (fun p _ => ?_)
     rw [ContMDiffSection.coe_smul, Pi.smul_apply, chartFrameExtSection_value,
-      DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
   have hSp_decomp := hdecomp Sp
   have hSq_decomp := hdecomp Sq
   have hSr_decomp := hdecomp Sr
-  have hw_decomp : w = ∑ s : Fin n, ev s • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x := by
-    refine ((DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr
+  have hw_decomp : w = ∑ s : Fin n, ev s • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x := by
+    refine ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).sum_repr
       w).symm.trans ?_
     refine Finset.sum_congr rfl (fun s _ => ?_)
-    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
   rw [nablaBaseSlotCurv_eq_of_leftMidRight (I := I) g Sp (∑ p : Fin n, a p • P p)
       Sq (∑ q : Fin n, b q • P q) Sr (∑ r : Fin n, c r • P r) x hSp_decomp hSq_decomp hSr_decomp w]
   conv_lhs => rw [hw_decomp]
   rw [nablaBaseSlotCurv_finsetSum_smul_acted]
   have hper_s : ∀ s : Fin n,
       nablaBaseSlotCurv (I := I) g (∑ p : Fin n, a p • P p) (∑ q : Fin n, b q • P q)
-          (∑ r : Fin n, c r • P r) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) =
+          (∑ r : Fin n, c r • P r) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) =
         ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n,
           (a p * b q * c r) •
             nablaBaseSlotCurv (I := I) g (P p) (P q) (P r) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) := by
     intro s
     rw [nablaBaseSlotCurv_finsetSum_left]
     refine Finset.sum_congr rfl (fun p _ => ?_)
@@ -381,10 +377,10 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
     rw [nablaBaseSlotCurv_smul_Z, smul_smul, smul_smul]
   rw [Finset.sum_congr rfl (fun s _ => by rw [hper_s s])]
   have hPval : ∀ (p q r s : Fin n),
-      nablaBaseSlotCurv (I := I) g (P p) (P q) (P r) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) =
+      nablaBaseSlotCurv (I := I) g (P p) (P q) (P r) x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α s x) =
         ∑ l : Fin n,
           nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
     intro p q r s
     exact nablaBaseSlotCurv_chartBasisVec_alpha_value (I := I) g α p q r s hx (P p) (P q) (P r)
       (chartFrameExtSection_value (I := I) α p x) (chartFrameExtSection_value (I := I) α q x)
@@ -392,7 +388,7 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
   simp_rw [hPval]
   exact sum4_weighted_smul_sum a b c ev
     (fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x))
-    (fun l => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x)
+    (fun l => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x)
 
 private def nablaChartRiemannEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (p q r s l : Fin (Module.finrank ℝ E)) :
@@ -420,7 +416,7 @@ private lemma nablaChartRiemannEuclid_contDiffOn
     refine hE.comp ?_ ?_
     · exact (toEuclidean (E := E)).symm.contDiff.contDiffOn
     · intro y hy
-      exact DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
+      exact DifferentialGeometry.Analysis.Elliptic.toEuclidean_symm_mem_target
         (I := I) (M := M) hy
   exact hcomp
 
@@ -498,11 +494,11 @@ private lemma chartCoord_sq_sum_le
     (hcgbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
       cg * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
     (v : TangentSpace I x) :
-    (∑ p : Fin (Module.finrank ℝ E), (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v p ^ 2) ≤
+    (∑ p : Fin (Module.finrank ℝ E), (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).repr v p ^ 2) ≤
       cg⁻¹ * g.inner x v v := by
-  set ξ : Fin (Module.finrank ℝ E) → ℝ := fun p => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v p
+  set ξ : Fin (Module.finrank ℝ E) → ℝ := fun p => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).repr v p
     with hξ_def
   have hlow : cg * (∑ p, ξ p ^ 2) ≤ g.inner x v v := by
     rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx v]; exact hcgbound ξ
@@ -542,12 +538,12 @@ private lemma W_chartFrame_expand
         (∑ i : Fin (Module.finrank ℝ E),
           ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
           ∑ r : Fin (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (B i x) p *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (B i x) q *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Ba x) r *
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr u s *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (B i x) p *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (B i x) q *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr (Ba x) r *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hxbase).repr u s *
               nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
   classical
   rw [Finset.sum_congr rfl (fun i _ => nablaBaseSlotCurv_chartCoord_expand (I := I) g α hx hxbase
     (B i) (B i) Ba u)]
@@ -682,12 +678,12 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
       |nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)| ≤ CR)
     (hCGbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j ≤
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j ≤
         CG * ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2)
     (hcgbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
       cg * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (Ba : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hBon : ∀ i : Fin (Module.finrank ℝ E), g.inner x (B i x) (B i x) = 1)
@@ -699,10 +695,10 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
       CG * CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u := by
   classical
   let bi : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i p
-    => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr (B i x) p
-  let ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
+    => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr (B i x) p
+  let ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr
                                                       (Ba x) r
-  let du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u s
+  let du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr u s
   let R : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin
     (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)
@@ -712,21 +708,21 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
       bi i p * bi i q * ca r * du s * R p q r s l
   have hWexp :
       (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u) =
-        ∑ l : Fin (Module.finrank ℝ E), coeff l • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+        ∑ l : Fin (Module.finrank ℝ E), coeff l • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
     rw [W_chartFrame_expand (I := I) g α hx_good hx_base B Ba u]
   have hgnorm_le :
       g.inner x (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u)
           (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u) ≤
         CG * ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 := by
     rw [hWexp]
-    have hdot := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x coeff
-    have heq : g.inner x (∑ l : Fin (Module.finrank ℝ E), coeff l • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l
+    have hdot := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x coeff
+    have heq : g.inner x (∑ l : Fin (Module.finrank ℝ E), coeff l • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l
       x)
-          (∑ l' : Fin (Module.finrank ℝ E), coeff l' • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l' x) =
-        ∑ l : Fin (Module.finrank ℝ E), ∑ l' : Fin (Module.finrank ℝ E), DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g
+          (∑ l' : Fin (Module.finrank ℝ E), coeff l' • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l' x) =
+        ∑ l : Fin (Module.finrank ℝ E), ∑ l' : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g
           α x l l' * coeff l * coeff l' := by
       rw [← hdot]
-      simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
+      simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
       refine Finset.sum_congr rfl (fun l _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun l' _ => ?_)
@@ -754,12 +750,12 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
     ∃ Kw : M → ℝ, Continuous Kw ∧ (∀ x : M, 0 ≤ Kw x) ∧
       ∀ (x : M) (a : Fin (Module.finrank ℝ E)) (u : TangentSpace I x),
         g.inner x
-            (nablaBaseSlotCurvFrameSumCLM (I := I) g
+            (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
               (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                 (smoothOrthoFrame_smooth (I := I) g x i))
               (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
                 (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-            (nablaBaseSlotCurvFrameSumCLM (I := I) g
+            (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
               (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                 (smoothOrthoFrame_smooth (I := I) g x i))
               (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -777,14 +773,14 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
   have hCG_ex : ∀ α : M, ∃ C : ℝ, 0 ≤ C ∧
       ∀ b ∈ tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
-          ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j ≤ C * ∑ i, ξ i ^ 2 := by
+          ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j ≤ C * ∑ i, ξ i ^ 2 := by
     intro α
     obtain ⟨C, hC0, hCbound⟩ :=
-      exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport (I := I) g α
+      Analysis.Calculus.Manifold.exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport (I := I) g α
     refine ⟨C, hC0, fun b hb ξ => ?_⟩
     refine le_trans (le_of_eq ?_) (hCbound hb ξ)
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   choose CR hCR0 hCRbound using hCR_ex
   choose CG hCG0 hCGbound using hCG_ex
   choose cg hcg0 hcgbound using fun α =>
@@ -797,16 +793,16 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
       (mul_nonneg (mul_nonneg (hCG0 α) (sq_nonneg (CR α)))
         (pow_nonneg (Nat.cast_nonneg (Module.finrank ℝ E)) 7))
       (pow_nonneg (inv_nonneg.mpr (hcg0 α).le) 4)
-  refine ⟨fun _ => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Kα α, continuous_const,
+  refine ⟨fun _ => ∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα α, continuous_const,
     fun _ => Finset.sum_nonneg (fun α _ => hKα_nonneg α), ?_⟩
   intro x a u
-  simp only [nablaBaseSlotCurvFrameSumCLM_apply]
-  have hsum := DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+  simp only [Operator.nablaBaseSlotCurvFrameSumCLM_apply]
+  have hsum := DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one
     (I := I) (M := M) x
-  have hex_pos : ∃ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have hex_pos : ∃ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ((chartAtlasPOU I M) α) x ≠ 0 := by
     by_contra hno
-    have hzero : ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    have hzero : ∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M) α) x = 0 :=
       Finset.sum_eq_zero (fun α hα => by
         by_contra hne; exact hno ⟨α, hα, hne⟩)
@@ -843,7 +839,7 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
       (smoothOrthoFrame_smooth (I := I) g x i))
     (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
       (smoothOrthoFrame_smooth (I := I) g x a)) hBon hBaon u
-  have hKα_le : Kα α ≤ ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β :=
+  have hKα_le : Kα α ≤ ∑ β ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα β :=
     Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_mem
   have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
   exact hpt.trans (mul_le_mul_of_nonneg_right hKα_le hguu_nonneg)
@@ -853,12 +849,12 @@ theorem exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound
     ∃ Kw : ℝ, 0 ≤ Kw ∧
       ∀ (x : M) (a : Fin (Module.finrank ℝ E)) (u : TangentSpace I x),
         g.inner x
-            (nablaBaseSlotCurvFrameSumCLM (I := I) g
+            (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
               (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                 (smoothOrthoFrame_smooth (I := I) g x i))
               (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
                 (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-            (nablaBaseSlotCurvFrameSumCLM (I := I) g
+            (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
               (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                 (smoothOrthoFrame_smooth (I := I) g x i))
               (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -876,12 +872,12 @@ theorem exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound
   have huu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) (M := M) g x u
   calc
     g.inner x
-        (nablaBaseSlotCurvFrameSumCLM (I := I) g
+        (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
           (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame_smooth (I := I) g x i))
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
             (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-        (nablaBaseSlotCurvFrameSumCLM (I := I) g
+        (Operator.nablaBaseSlotCurvFrameSumCLM (I := I) g
           (fun i => ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame_smooth (I := I) g x i))
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
@@ -889,8 +885,8 @@ theorem exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound
         ≤ Kw x * g.inner x u u := hKw_bound x a u
     _ ≤ max C₀ 0 * g.inner x u u := mul_le_mul_of_nonneg_right hKw_le huu_nonneg
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
 end

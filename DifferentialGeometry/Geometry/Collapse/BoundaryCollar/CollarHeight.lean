@@ -138,7 +138,7 @@ section
 open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+  DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry.Collapse
 

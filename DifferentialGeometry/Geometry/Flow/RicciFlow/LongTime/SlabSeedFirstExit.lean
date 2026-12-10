@@ -25,7 +25,7 @@ theorem RetainedCoreHistory.edist_le_add_of_ricci (K : RetainedCoreHistory.{u})
     (hs : K.time (Fin.last K.eventCount) < s) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier)
     (hRic : ∀ r ∈ Ioo s t, ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-      ∀ ξ : TangentSpace ThreeModel z,
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r)
           p z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r)
@@ -37,7 +37,7 @@ theorem RetainedCoreHistory.edist_le_add_of_ricci (K : RetainedCoreHistory.{u})
       riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  ObservedHistory.edist_le_add_of_local_ricci_upper_bound
+  EventData.ObservedHistory.edist_le_add_of_local_ricci_upper_bound
     ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow
     ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation hst hℓ
     (fun _ hr => ⟨hs.le.trans hr.1, lt_of_le_of_lt hr.2 ht⟩)
@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.edist_le_add_of_ricci_stage (K : RetainedCoreHistory
     (hs : K.time (Fin.last K.eventCount) < s) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier)
     (hRic : ∀ r ∈ Ioo s t, ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-      ∀ ξ : TangentSpace ThreeModel z,
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.eventCount) r) p z <
           ENNReal.ofReal ℓ ∨
         riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.eventCount) r) q z <
@@ -65,14 +65,13 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -91,7 +90,7 @@ theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.
     (hRic : ∀ s ∈ Ioo a t,
       (∀ s' ∈ Icc s t, riemannianEDistOf
           (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s') p q < X) →
-      ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+      ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           p z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
@@ -112,7 +111,7 @@ theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.
       (fun r hr z ξ hz => hRic r ⟨hs.1.trans_lt hr.1, hr.2⟩
         (fun s' hs' => hG s' ⟨hr.1.trans_le hs'.1, hs'.2⟩) z ξ hz))
     (fun s hs hG => by
-      obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left
+      obtain ⟨s₁, has₁, hs₁, hnear⟩ := LongTime.Local.edist_lt_near_left
         ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow
         ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation hs.1
         (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hs.2) ht⟩) p q
@@ -142,7 +141,7 @@ theorem RetainedCoreHistory.ricci_seed_or_scal_restrict (K : RetainedCoreHistory
       riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           x z < ENNReal.ofReal ℓ →
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s z ≤ C * Q) :
-    ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           (seedTrace.point (Fin.last K.eventCount) h1 h2) z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
@@ -223,7 +222,7 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * Kc ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := LongTime.Dist.seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt Kc := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -241,7 +240,7 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt Kc * max B 0 := by positivity
     linarith
-  have hdrift := drift_le (by linarith : (0 : ℝ) < Kc) hR hRQ hτB
+  have hdrift := LongTime.Local.drift_le (by linarith : (0 : ℝ) < Kc) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=

@@ -56,7 +56,7 @@ theorem isStandardFactor_of_sphericalStructure (P : ConnectedClosedOrientedManif
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
 universe u
 
@@ -65,4 +65,4 @@ def SphericalProductStandardConnectedSum : Prop :=
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier),
     g.model = .sphericalProduct → isStandardConnectedSum P.Carrier
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Thurston

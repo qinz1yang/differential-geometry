@@ -10,21 +10,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-def cuspEnd (b : Bool) (t : Torus) : cuspSet := cuspProduct (t, GraphManifold.iccEnd b)
+def cuspEnd (b : Bool) (t : Torus) : RadialTorusCusp.cuspSet := RadialTorusCusp.cuspProduct (t, GraphManifold.iccEnd b)
 
 theorem cuspEnd_continuous (b : Bool) : Continuous (cuspEnd b) :=
-  cuspProduct.continuous.comp (continuous_id.prodMk continuous_const)
+  RadialTorusCusp.cuspProduct.continuous.comp (continuous_id.prodMk continuous_const)
 
 theorem cuspEnd_height (b : Bool) (t : Torus) :
     cliffordHeight (cuspEnd b t).val = if b then -(1 / 4 : ℝ) else 0 := by
-  change cliffordHeight (cliffordSeam.{0} (cuspProductParam (t, GraphManifold.iccEnd b))) = _
-  rw [cuspProductPoint_height]
+  change cliffordHeight (cliffordSeam.{0} (RadialTorusCusp.cuspProductParam (t, GraphManifold.iccEnd b))) = _
+  rw [RadialTorusCusp.cuspProductPoint_height]
   have hval : (GraphManifold.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
   rw [hval]
   cases b
@@ -40,7 +39,7 @@ theorem cuspEnd_range (b : Bool) :
   · rintro ⟨t, rfl⟩
     exact cuspEnd_height b t
   · intro hp
-    have ht : (cuspProductInv p).2 = GraphManifold.iccEnd b := by
+    have ht : (RadialTorusCusp.cuspProductInv p).2 = GraphManifold.iccEnd b := by
       apply Subtype.ext
       change -4 * cliffordHeight p.val = (GraphManifold.iccEnd b).val
       rw [hp]
@@ -50,50 +49,50 @@ theorem cuspEnd_range (b : Bool) :
       · change -4 * (0 : ℝ) = 0
         simp
       · norm_num
-    refine ⟨(cuspProductInv p).1, ?_⟩
-    change cuspProductMap ((cuspProductInv p).1, GraphManifold.iccEnd b) = p
+    refine ⟨(RadialTorusCusp.cuspProductInv p).1, ?_⟩
+    change RadialTorusCusp.cuspProductMap ((RadialTorusCusp.cuspProductInv p).1, GraphManifold.iccEnd b) = p
     rw [← ht]
-    exact cuspProduct_right_inv p
+    exact RadialTorusCusp.cuspProduct_right_inv p
 
 theorem cusp_boundary_eq_ends :
-    (𝓡∂ 3).boundary cuspSet = range (cuspEnd false) ∪ range (cuspEnd true) := by
+    (𝓡∂ 3).boundary RadialTorusCusp.cuspSet = range (cuspEnd false) ∪ range (cuspEnd true) := by
   rw [cuspEnd_range false, cuspEnd_range true]
   ext p
   change (𝓡∂ 3).IsBoundaryPoint p ↔ cliffordHeight p.val = 0 ∨
     cliffordHeight p.val = -(1 / 4 : ℝ)
-  exact cusp_boundary_iff.trans or_comm
+  exact RadialTorusCusp.cusp_boundary_iff.trans or_comm
 
-theorem cuspEnd_in_boundary (b : Bool) : range (cuspEnd b) ⊆ (𝓡∂ 3).boundary cuspSet := by
+theorem cuspEnd_in_boundary (b : Bool) : range (cuspEnd b) ⊆ (𝓡∂ 3).boundary RadialTorusCusp.cuspSet := by
   rw [cusp_boundary_eq_ends]
   cases b
   · exact subset_union_left
   · exact subset_union_right
 
-def cuspEndPoint (b : Bool) : cuspSet := cuspEnd b (1, 1)
+def cuspEndPoint (b : Bool) : RadialTorusCusp.cuspSet := cuspEnd b (1, 1)
 
 theorem cuspEndPoint_height (b : Bool) :
     cliffordHeight (cuspEndPoint b).val = if b then -(1 / 4 : ℝ) else 0 :=
   cuspEnd_height b (1, 1)
 
 theorem cuspEnd_component (b : Bool) :
-    connectedComponentIn ((𝓡∂ 3).boundary cuspSet) (cuspEndPoint b) = range (cuspEnd b) := by
+    connectedComponentIn ((𝓡∂ 3).boundary RadialTorusCusp.cuspSet) (cuspEndPoint b) = range (cuspEnd b) := by
   have hlt41 : -(1 / 4 : ℝ) < -(1 / 8 : ℝ) := by norm_num
   have hlt80 : -(1 / 8 : ℝ) < 0 := by norm_num
-  let C := connectedComponentIn ((𝓡∂ 3).boundary cuspSet) (cuspEndPoint b)
-  have hpoint : cuspEndPoint b ∈ (𝓡∂ 3).boundary cuspSet :=
+  let C := connectedComponentIn ((𝓡∂ 3).boundary RadialTorusCusp.cuspSet) (cuspEndPoint b)
+  have hpoint : cuspEndPoint b ∈ (𝓡∂ 3).boundary RadialTorusCusp.cuspSet :=
     cuspEnd_in_boundary b (mem_range_self (1, 1))
   have hmem : cuspEndPoint b ∈ C := mem_connectedComponentIn hpoint
-  have hsub : C ⊆ (𝓡∂ 3).boundary cuspSet := connectedComponentIn_subset _ _
-  have hcont : Continuous (fun p : cuspSet => cliffordHeight p.val) :=
+  have hsub : C ⊆ (𝓡∂ 3).boundary RadialTorusCusp.cuspSet := connectedComponentIn_subset _ _
+  have hcont : Continuous (fun p : RadialTorusCusp.cuspSet => cliffordHeight p.val) :=
     contMDiff_cliffordHeight.continuous.comp continuous_subtype_val
   have hcover : C ⊆ {p | cliffordHeight p.val < -(1 / 8 : ℝ)} ∪
       {p | -(1 / 8 : ℝ) < cliffordHeight p.val} := by
     intro p hp
-    have hh := cusp_boundary_iff.mp (hsub hp)
+    have hh := RadialTorusCusp.cusp_boundary_iff.mp (hsub hp)
     rcases hh with hh | hh
     · exact Or.inl (show cliffordHeight p.val < -(1 / 8 : ℝ) from hh.symm ▸ hlt41)
     · exact Or.inr (show -(1 / 8 : ℝ) < cliffordHeight p.val from hh.symm ▸ hlt80)
-  have hdis : Disjoint {p : cuspSet | cliffordHeight p.val < -(1 / 8 : ℝ)}
+  have hdis : Disjoint {p : RadialTorusCusp.cuspSet | cliffordHeight p.val < -(1 / 8 : ℝ)}
       {p | -(1 / 8 : ℝ) < cliffordHeight p.val} := by
     refine Set.disjoint_left.mpr ?_
     intro p hp hq
@@ -105,7 +104,7 @@ theorem cuspEnd_component (b : Bool) :
   apply Set.Subset.antisymm
   · intro p hp
     rw [cuspEnd_range]
-    have hh := cusp_boundary_iff.mp (hsub hp)
+    have hh := RadialTorusCusp.cusp_boundary_iff.mp (hsub hp)
     cases b
     · have hx : cliffordHeight (cuspEndPoint false).val = 0 := cuspEndPoint_height false
       have hv : -(1 / 8 : ℝ) < cliffordHeight p.val := by
@@ -135,18 +134,18 @@ theorem cuspEnd_component (b : Bool) :
   · exact (isPreconnected_range (cuspEnd_continuous b)).subset_connectedComponentIn
       (mem_range_self (1, 1)) (cuspEnd_in_boundary b)
 
-def cuspModelFace (b : Bool) : ModelBoundaryFace cuspPiece :=
+def cuspModelFace (b : Bool) : ModelBoundaryFace RadialTorusCusp.cuspPiece :=
   ⟨range (cuspEnd b), cuspEndPoint b, cuspEnd_in_boundary b (mem_range_self (1, 1)),
     (cuspEnd_component b).symm⟩
 
-theorem cuspModelFace_cases (F : ModelBoundaryFace cuspPiece) :
+theorem cuspModelFace_cases (F : ModelBoundaryFace RadialTorusCusp.cuspPiece) :
     F = cuspModelFace false ∨ F = cuspModelFace true := by
   obtain ⟨p, hp, hF⟩ := F.property
-  rcases cusp_boundary_iff.mp hp with hh | hh
+  rcases RadialTorusCusp.cusp_boundary_iff.mp hp with hh | hh
   · right
     apply Subtype.ext
     rw [hF]
-    change connectedComponentIn ((𝓡∂ 3).boundary cuspSet) p = range (cuspEnd true)
+    change connectedComponentIn ((𝓡∂ 3).boundary RadialTorusCusp.cuspSet) p = range (cuspEnd true)
     rw [← cuspEnd_component true]
     symm
     apply connectedComponentIn_eq
@@ -155,11 +154,11 @@ theorem cuspModelFace_cases (F : ModelBoundaryFace cuspPiece) :
   · left
     apply Subtype.ext
     rw [hF]
-    change connectedComponentIn ((𝓡∂ 3).boundary cuspSet) p = range (cuspEnd false)
+    change connectedComponentIn ((𝓡∂ 3).boundary RadialTorusCusp.cuspSet) p = range (cuspEnd false)
     rw [← cuspEnd_component false]
     symm
     apply connectedComponentIn_eq
     rw [cuspEnd_component false, cuspEnd_range false]
     exact hh
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -5,16 +5,15 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.Naturality.Pullback
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,18 +35,18 @@ theorem trace_free_ricci_norm_sq_cross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
     DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf
         (metricScalarAt (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)
         (normSq0S (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           x 2
           (metricRicci (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)) =
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)) =
       DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf
         (metricScalarAt (I := J) g (Phi x))
         (normSq0S (I := J) g (Phi x) 2
           (metricRicci (I := J) g (Phi x))) := by
-  rw [metricScalar_cross (I := I) (J := J),
-    ricciNormSq_cross (I := I) (J := J)]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross (I := I) (J := J),
+    DifferentialGeometry.Geometry.Metric.Convergence.Naturality.ricciNormSq_cross (I := I) (J := J)]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Naturality.Pullback

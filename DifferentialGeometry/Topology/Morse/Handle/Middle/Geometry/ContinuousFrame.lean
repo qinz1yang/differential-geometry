@@ -16,7 +16,7 @@ open Set
 
 noncomputable section
 
-namespace DifferentialGeometry.Bundle
+namespace DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry
 
 theorem exists_continuous_kernel_frame {d N r s : ℕ} {K : Set (Fin d → ℝ)}
     (hK : IsCompact K) (hKc : Convex ℝ K)
@@ -111,6 +111,6 @@ theorem exists_continuous_kernel_frame {d N r s : ℕ} {K : Set (Fin d → ℝ)}
   have h := (hF y hy).2 i
   rw [hrange y hy, LinearMap.mem_ker, Matrix.mulVecLin_apply] at h
   exact h
-end DifferentialGeometry.Bundle
+end DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry
 
 end

@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 theorem rank_lt_of_nontrivial_split {G A B : Type u}
     [Group G] [Group A] [Group B] [Group.FG G] [Group.FG A] [Group.FG B]
@@ -43,10 +43,10 @@ theorem finiteIndecomposablePresentation_of_fg (G : Type u)
       obtain ⟨hFA, hFB⟩ := fg_factors_of_equiv_coprod e
       let := hFA
       let := hFB
-      obtain ⟨hra, hrb⟩ := DifferentialGeometry.GroupTheory.rank_lt_of_nontrivial_split e
+      obtain ⟨hra, hrb⟩ := DifferentialGeometry.Topology.Algebra.Group.FreeProduct.rank_lt_of_nontrivial_split e
       rw [hn] at hra hrb
       exact finiteIndecomposablePresentation_combine e
         (ih (Group.rank A) hra A rfl) (ih (Group.rank B) hrb B rfl)
   exact aux (Group.rank G) G rfl
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

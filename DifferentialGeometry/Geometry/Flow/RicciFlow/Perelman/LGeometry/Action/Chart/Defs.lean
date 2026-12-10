@@ -16,7 +16,6 @@ open MeasureTheory
 open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,20 +25,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lChartLagrangian
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : Real :=
   inner Real
-    (((1 / 2 : Real) • chartGramOp (I := I) (S.family D) p
+    (((1 / 2 : Real) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
       (T - (a + r) ^ 2, u.toFun r)) (u.deriv r))
     (u.deriv r) +
   2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
     ((extChartAt I p).symm (u.toFun r))
 
 noncomputable def lChartAction
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) : Real :=
   ∫ r in (0 : Real)..L, lChartLagrangian S D T a p u r
 

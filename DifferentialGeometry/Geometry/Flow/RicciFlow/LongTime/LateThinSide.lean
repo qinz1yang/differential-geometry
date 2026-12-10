@@ -13,9 +13,9 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic Set
 open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open scoped Manifold ContDiff ENNReal
 
 universe u
@@ -27,7 +27,7 @@ theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 
     (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) (K : ℕ) (w : ℝ)
-    (hG2 : CollarNegativePlane.{u} K) (hfin : ∀ p, curvatureRadius h p ≠ ⊤)
+    (hG2 : CollarNegativePlane.{u} K) (hfin : ∀ p, CurvatureRadius.curvatureRadius h p ≠ ⊤)
     (hbd : (D.component i).model.boundary (D.component i).Carrier ≠ ∅ →
       Nonempty (NearlyCuspidalBoundary (D.component i) h (K + 4) (1 / 10000)))
     (hB : (D.component i).model.boundary (D.component i).Carrier ≠ ∅ →
@@ -36,7 +36,7 @@ theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 
       volumeCollapsedAtCurvatureScale g w (cutPieceMap D i p)) :
     hasThinVolumeGeometry (D.component i) h K w := by
   have hlt : ∀ p, ENNReal.ofReal 10 < distanceToBoundary (D.component i) h p →
-      curvatureRadius h p < distanceToBoundary (D.component i) h p := by
+      CurvatureRadius.curvatureRadius h p < distanceToBoundary (D.component i) h p := by
     intro p hD
     by_cases ht : distanceToBoundary (D.component i) h p = ⊤
     · rw [ht]; exact lt_top_iff_ne_top.mpr (hfin p)
@@ -53,7 +53,7 @@ theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 
       volumeCollapsedAtCurvatureScale h w p := by
     intro p hD r hr0 hcr
     have hl := hlt p hD
-    have heq : curvatureRadius g (cutPieceMap D i p) = curvatureRadius h p :=
+    have heq : CurvatureRadius.curvatureRadius g (cutPieceMap D i p) = CurvatureRadius.curvatureRadius h p :=
       curvatureRadius_cutPieceMap_eq_of_lt g D i h hind hl
     have hd : ENNReal.ofReal r ≤ distanceToBoundary (D.component i) h p := by
       rw [← hcr]; exact hl.le
@@ -65,7 +65,7 @@ theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 
     exact ENNReal.ofReal_lt_top
   · exact Or.inr ⟨hB hb, fun p hp => hv p hp⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exists_late_cut_family_thin
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
@@ -84,7 +84,7 @@ theorem exists_late_cut_family_thin
           (B.accuracy (slices j).time)⁻¹)
     (hG2 : CollarNegativePlane.{u} K)
     (hNP : ∀ (W : CompactCarrier.{u}) (h : SmoothRiemannianMetric W.model W.Carrier),
-      NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
+      NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
     (hNCB : ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
       ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
         (∀ c : Fin B.count,
@@ -132,10 +132,10 @@ theorem exists_late_cut_family_thin
     (fun j C i =>
       ¬ (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
             ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
+          DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow
             (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
               (realDec B base level two_le slices htimes hball j C) i) 0) ∧
-        ∀ p, curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
+        ∀ p, CurvatureRadius.curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
           (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
     (fun _ _ _ _ hi => hi.2) ?_
   intro w hw _
@@ -150,19 +150,19 @@ theorem exists_late_cut_family_thin
     (realDec B base level two_le slices htimes hball j C).components.connected i
   by_cases hcn : ((realDec B base level two_le slices htimes hball j C).component i).model.boundary
         ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow
         (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
           (realDec B base level two_le slices htimes hball j C) i) 0
   · exact Or.inr ⟨fun h => h.1 hcn, hcn.1, hcn.2⟩
-  · have hfin : ∀ p, curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
+  · have hfin : ∀ p, CurvatureRadius.curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
         (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤ := by
-      by_cases hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
+      by_cases hsec : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow
           (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec B base level two_le slices htimes hball j C) i) 0
       · obtain ⟨B₀⟩ := h₁ j hj hN1 C i hnc (fun hb => hcn ⟨hb, hsec⟩)
         obtain ⟨q, hq⟩ := hNP _ _ B₀
-        exact fun p htop => hq (((curvatureRadius_eq_top_iff p).mp htop q).mono (by norm_num))
-      · exact fun p htop => hsec ((curvatureRadius_eq_top_iff p).mp htop)
+        exact fun p htop => hq (((CurvatureRadius.curvatureRadius_eq_top_iff p).mp htop q).mono (by norm_num))
+      · exact fun p htop => hsec ((CurvatureRadius.curvatureRadius_eq_top_iff p).mp htop)
     exact Or.inl ⟨⟨hcn, hfin⟩, hasThinVolumeGeometry_of_piece _ _ i _
       (Geometry.Metric.Pullback.isInducedCutMetric_cutMetric _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
       (h₂ j hj hN2 C i hnc) (h₃ j hj hN3 C i hnc)⟩

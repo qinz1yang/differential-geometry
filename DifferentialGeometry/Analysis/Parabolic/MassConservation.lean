@@ -15,7 +15,7 @@ open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -47,26 +47,26 @@ theorem weighted_heat_equation_mass_eq
   exact (hclosed hs).trans (hclosed ⟨le_rfl, hτ.le⟩).symm
 
 theorem weighted_heat_equation_mass_deriv
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     {u : ℝ → M → ℝ}
     {U : Set ℝ} (hU : IsOpen U)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (G.metric p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hu_joint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (U ×ˢ Set.univ))
     {t : ℝ} (htU : t ∈ U)
     (hderiv : ∀ x : M, HasDerivAt (fun s : ℝ => u s x)
-      (laplacianAt (I := I) G t (u t) x -
+      (Family.laplacianAt (I := I) G t (u t) x -
         (1 / 2 : ℝ) * traceTimeDerivMetricAt (I := I) G t x * u t x) t)
-    (hgreen : (∫ x, laplacianAt (I := I) G t (u t) x
+    (hgreen : (∫ x, Family.laplacianAt (I := I) G t (u t) x
       ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 0) :
     HasDerivAt
       (fun s : ℝ => ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s)) 0 t := by
-  have hvar := DifferentialGeometry.Integral.Measure.first_var_joint
+  have hvar := DifferentialGeometry.Analysis.Integration.Measure.Family.first_var_joint
     (I := I) (M := M) (g_fam := fun s => G.metric s) (f := u)
     (U := U) (t := t) hU htU
     (by simpa only [metricFamilyForMeasure] using hgram)
@@ -76,7 +76,7 @@ theorem weighted_heat_equation_mass_deriv
               (1 / 2 : ℝ) * traceTimeDerivMetricAt (I := I) G t x * u t x)
           ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 0 := by
     calc
-      _ = ∫ x, laplacianAt (I := I) G t (u t) x
+      _ = ∫ x, Family.laplacianAt (I := I) G t (u t) x
             ∂(volumeMeasureFamily (I := I) (M := M) G t) := by
           apply integral_congr_ae
           filter_upwards with x
@@ -98,7 +98,7 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -112,7 +112,7 @@ variable [IsManifold I ∞ M]
 
 theorem conj_heat_mass_one
     [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) {a b : Real}
     (hg : MetricFamilyRegularAt (I := I)

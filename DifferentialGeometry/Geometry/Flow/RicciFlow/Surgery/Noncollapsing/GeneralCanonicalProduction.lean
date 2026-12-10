@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.Manifold
 open scoped _root_.Manifold ContDiff ENNReal NNReal
@@ -30,7 +30,7 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def GeometricHorizonProduction (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ) (Inv : RetainedCoreHistory.{u} → Prop),
       0 < v ∧ Inv (RetainedCoreHistory.atZero P g) ∧
       ∀ H : RetainedCoreHistory.{u}, InitialIdentification P g H.toHistory → Inv H →
@@ -45,16 +45,16 @@ def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Pro
             (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                 (H.coreEvent i).outputMetric univ +
                   ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.toMetricCutCapEvent.incoming.flow.metric
@@ -69,15 +69,15 @@ def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Pro
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry E.toMetricCutCapEvent ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F
 
 theorem geometric_horizon_production_of_strong
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
-    (hstep : UniformDebitSurgeryStepStrong P₀ g₀)
-    (hcn : CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (hstep : CanonicalNeighborhood.UniformDebitSurgeryStepStrong P₀ g₀)
+    (hcn : CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀) :
     GeometricHorizonProduction P₀ g₀ := by
   obtain ⟨εbar, hεbar, hcn⟩ := hcn
   intro B hB
@@ -122,17 +122,17 @@ theorem geometric_horizon_production_of_strong
     DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry E.toMetricCutCapEvent hbfr hctrl, hdebit⟩
 
 theorem geometric_horizon_production
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hcn : CanonicalNeighborhoodsThroughSurgeryStrong P g) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (hcn : CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g) :
     GeometricHorizonProduction P g :=
-  geometric_horizon_production_of_strong P g (uniform_debit_surgery_step P g) hcn
+  geometric_horizon_production_of_strong P g (Contract.uniform_debit_surgery_step P g) hcn
 
 end
 end DifferentialGeometry.RicciFlow.Surgery
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
@@ -141,14 +141,14 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem prefix_stage_zero_eq {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+private theorem prefix_stage_zero_eq {H K : EventData.ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     K.stage 0 = H.stage 0 := by
   have hh := h.presentation.stage_eq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
+  simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_stage_zero] using hh
 
 theorem initial_scalar_barrier_for_stage
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ c : ℝ, 0 < c ∧ InitialScalarBarrier g c := by
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ c : ℝ, 0 < c ∧ Extinction.Families.InitialScalarBarrier g c := by
   cases isEmpty_or_nonempty P.Carrier with
   | inl h =>
     let := h
@@ -158,7 +158,7 @@ theorem initial_scalar_barrier_for_stage
     exact exists_initialScalarBarrier_of_compact g
 
 theorem finite_geometric_horizon_of_production
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hproduce : GeometricHorizonProduction P g) (B : ℝ) (hB : 0 < B) :
     ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
       (p : CutoffParameters), K.horizon = B ∧
@@ -185,13 +185,13 @@ theorem finite_geometric_horizon_of_production
         (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin H.eventCount,
         ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
             (H.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
             (H.coreEvent i).terminal.metric F}
   have hzero : H₀ ∈ S := by
-    refine ⟨ObservedHistory.IsPrefixOf.refl _, hB.le, rfl, hInv, p₀, rfl, rfl, rfl, rfl, rfl,
+    refine ⟨EventData.ObservedHistory.IsPrefixOf.refl _, hB.le, rfl, hInv, p₀, rfl, rfl, rfl, rfl, rfl,
       ⟨fun i => Fin.elim0 i⟩, fun i => Fin.elim0 i, fun i => Fin.elim0 i,
       fun i => Fin.elim0 i⟩
   have hex : ∀ H ∈ S, ∃ p : CutoffParameters,
@@ -204,10 +204,10 @@ theorem finite_geometric_horizon_of_production
         (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin H.eventCount,
         ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
             (H.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
             (H.coreEvent i).terminal.metric F := fun H hH => hH.2.2.2.2
   choose p hfixed hradius horder haccuracy hrecenter hrecords hbfr hctrl hdebit using hex
   have hclosed : ∀ H ∈ S, H.horizon < B →
@@ -215,7 +215,7 @@ theorem finite_geometric_horizon_of_production
         (H.time (Fin.last H.eventCount)) s), s ≤ B →
         G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
           (hinit : E.toMetricCutCapEvent.incoming.flow.metric
@@ -313,8 +313,8 @@ theorem finite_geometric_horizon_of_production
         (hbfr J hJ i) (hctrl J hJ i)
 
 theorem finite_geometric_horizon
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hcn : CanonicalNeighborhoodsThroughSurgeryStrong P g) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (hcn : CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g) (B : ℝ) (hB : 0 < B) :
     ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
       (p : CutoffParameters), K.horizon = B ∧
       (InitialIdentification.atZero P g).IsPrefixOf A ∧
@@ -335,15 +335,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem general_strong_canonical_of_history_degree
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hdegree : ∃ N : ℕ, 0 < N ∧ UniformHistoryDegreeBound P g N) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P g := by
+    CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g := by
   obtain ⟨N,hN,hbound⟩ := hdegree
   exact general_strong_canonical_of_small_scale P g
-    (smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound P g N hN hbound)
+    (Noncollapsing.smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound P g N hN hbound)
 
 theorem finite_geometric_horizon_of_history_degree
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hdegree : ∃ N : ℕ, 0 < N ∧ UniformHistoryDegreeBound P g N) (B : ℝ) (hB : 0 < B) :
     ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
       (p : CutoffParameters), K.horizon = B ∧
@@ -364,32 +364,32 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-def InitialFiniteFreeFactorBound (P : OrientedThreeStage.{u}) (N : ℕ) : Prop :=
+def InitialFiniteFreeFactorBound (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (N : ℕ) : Prop :=
   ∀ (p : P.Carrier) (G : Type u) [Group G], Finite G →
-    DifferentialGeometry.GroupTheory.IsFreeFactor G (FundamentalGroup P.Carrier p) → Nat.card G ≤ N
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor G (FundamentalGroup P.Carrier p) → Nat.card G ≤ N
 
-theorem completed_history_freeFactor {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem completed_history_freeFactor {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (H : RetainedCoreHistory.{u}) (hinit : InitialIdentification P g H.toHistory)
-    (hc : ∀ i : Fin H.eventCount, Nonempty (SmoothCutCapCompletion (H.coreEvent i).transition))
+    (hc : ∀ i : Fin H.eventCount, Nonempty (ThreeManifold.Surgery.SmoothCutCapCompletion (H.coreEvent i).transition))
     (j : Fin (H.eventCount + 1)) (q : (H.stage j).Carrier) :
-    ∃ p : P.Carrier, DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
+    ∃ p : P.Carrier, DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
       (FundamentalGroup P.Carrier p) := by
   induction j using Fin.induction with
   | zero =>
       let e := fundamentalGroupMulEquivOfHomotopyEquiv
         hinit.map.symm.toHomeomorph.toHomotopyEquiv q (hinit.map.symm q) rfl
-      exact ⟨hinit.map.symm q, (DifferentialGeometry.GroupTheory.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
+      exact ⟨hinit.map.symm q, (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
   | succ i ih =>
       obtain ⟨h⟩ := hc i
       obtain ⟨p, hp⟩ := DifferentialGeometry.Topology.SphericalCutCapTransition.retained_freeFactor
-        (SphericalCutCapTransition.ofSmoothCutCapTransition (H.coreEvent i).transition h) q
+        (ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.coreEvent i).transition h) q
       obtain ⟨p₀, h₀⟩ := ih p
       exact ⟨p₀, hp.trans h₀⟩
 
-theorem stage_degree_of_freeFactor_ancestry {P Q : OrientedThreeStage.{u}} (N : ℕ)
+theorem stage_degree_of_freeFactor_ancestry {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} (N : ℕ)
     (hb : InitialFiniteFreeFactorBound P N)
     (ha : ∀ q : Q.Carrier, ∃ p : P.Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup Q.Carrier q) (FundamentalGroup P.Carrier p)) :
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup Q.Carrier q) (FundamentalGroup P.Carrier p)) :
     StageFiniteDegreeBound Q N := by
   intro U x hU y hfinite
   let M := Q.toClosedOrientedManifold
@@ -403,23 +403,23 @@ theorem stage_degree_of_freeFactor_ancestry {P Q : OrientedThreeStage.{u}} (N : 
     (hp.congr a.symm (MulEquiv.refl _))
 
 theorem uniformHistoryDegree_of_completed_freeFactorBound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ)
     (hb : InitialFiniteFreeFactorBound P N)
     (hc : ∀ (H : RetainedCoreHistory.{u}) {B : ℝ} {p : CutoffParameters} {δ ρ : ℝ},
       H.InCutoffClass g B p δ ρ → ∀ i : Fin H.eventCount,
-        Nonempty (SmoothCutCapCompletion (H.coreEvent i).transition)) :
+        Nonempty (ThreeManifold.Surgery.SmoothCutCapCompletion (H.coreEvent i).transition)) :
     UniformHistoryDegreeBound P g N := by
   intro H B p δ ρ hH j
   exact stage_degree_of_freeFactor_ancestry N hb
     (completed_history_freeFactor H hH.1.some (hc H hH) j)
 
 theorem general_strong_canonical_of_completed_freeFactorBound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ) (hN : 0 < N)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ) (hN : 0 < N)
     (hb : InitialFiniteFreeFactorBound P N)
     (hc : ∀ (H : RetainedCoreHistory.{u}) {B : ℝ} {p : CutoffParameters} {δ ρ : ℝ},
       H.InCutoffClass g B p δ ρ → ∀ i : Fin H.eventCount,
-        Nonempty (SmoothCutCapCompletion (H.coreEvent i).transition)) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P g :=
+        Nonempty (ThreeManifold.Surgery.SmoothCutCapCompletion (H.coreEvent i).transition)) :
+    CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g :=
   general_strong_canonical_of_history_degree P g
     ⟨N, hN, uniformHistoryDegree_of_completed_freeFactorBound P g N hb hc⟩
 
@@ -432,7 +432,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem initial_component_card_bound (P : OrientedThreeStage.{u}) :
+theorem initial_component_card_bound (P : ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ N : ℕ, 0 < N ∧ ∀ p : P.Carrier, Nat.card (FundamentalGroup P.Carrier p) ≤ N := by
   classical
   let M := P.toClosedOrientedManifold
@@ -453,36 +453,36 @@ theorem initial_component_card_bound (P : OrientedThreeStage.{u}) :
   have hs : d c ≤ ∑ a, d a := Finset.single_le_sum (fun a _ => Nat.zero_le (d a)) (Finset.mem_univ c)
   omega
 
-theorem initial_freeFactorBound_of_finite_groups (P : OrientedThreeStage.{u})
+theorem initial_freeFactorBound_of_finite_groups (P : ThreeManifold.EventData.OrientedThreeStage.{u})
     (hf : ∀ p : P.Carrier, Finite (FundamentalGroup P.Carrier p)) :
     ∃ N : ℕ, 0 < N ∧ InitialFiniteFreeFactorBound P N := by
   obtain ⟨N, hN, hb⟩ := initial_component_card_bound P
   refine ⟨N, hN, ?_⟩
   intro p G hG hfinite hfactor
   let := hf p
-  rcases DifferentialGeometry.GroupTheory.finite_freeFactor_card_dichotomy hfactor with hcard | hcard
+  rcases DifferentialGeometry.Topology.Algebra.Group.FreeProduct.finite_freeFactor_card_dichotomy hfactor with hcard | hcard
   · rw [hcard]
     omega
   · rw [hcard]
     exact hb p
 
 theorem uniformHistoryDegree_of_finite_initial_groups
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hf : ∀ p : P.Carrier, Finite (FundamentalGroup P.Carrier p))
     (hc : ∀ (H : RetainedCoreHistory.{u}) {B : ℝ} {p : CutoffParameters} {δ ρ : ℝ},
       H.InCutoffClass g B p δ ρ → ∀ i : Fin H.eventCount,
-        Nonempty (SmoothCutCapCompletion (H.coreEvent i).transition)) :
+        Nonempty (ThreeManifold.Surgery.SmoothCutCapCompletion (H.coreEvent i).transition)) :
     ∃ N : ℕ, 0 < N ∧ UniformHistoryDegreeBound P g N := by
   obtain ⟨N, hN, hb⟩ := initial_freeFactorBound_of_finite_groups P hf
   exact ⟨N, hN, uniformHistoryDegree_of_completed_freeFactorBound P g N hb hc⟩
 
 theorem general_strong_canonical_of_finite_initial_groups
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hf : ∀ p : P.Carrier, Finite (FundamentalGroup P.Carrier p))
     (hc : ∀ (H : RetainedCoreHistory.{u}) {B : ℝ} {p : CutoffParameters} {δ ρ : ℝ},
       H.InCutoffClass g B p δ ρ → ∀ i : Fin H.eventCount,
-        Nonempty (SmoothCutCapCompletion (H.coreEvent i).transition)) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P g :=
+        Nonempty (ThreeManifold.Surgery.SmoothCutCapCompletion (H.coreEvent i).transition)) :
+    CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g :=
   general_strong_canonical_of_history_degree P g
     (uniformHistoryDegree_of_finite_initial_groups P g hf hc)
 
@@ -495,45 +495,45 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem retained_history_freeFactor {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem retained_history_freeFactor {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (H : RetainedCoreHistory.{u}) (hinit : InitialIdentification P g H.toHistory)
     (j : Fin (H.eventCount + 1)) (q : (H.stage j).Carrier) :
-    ∃ p : P.Carrier, DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
+    ∃ p : P.Carrier, DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
       (FundamentalGroup P.Carrier p) := by
   induction j using Fin.induction with
   | zero =>
       let e := fundamentalGroupMulEquivOfHomotopyEquiv
         hinit.map.symm.toHomeomorph.toHomotopyEquiv q (hinit.map.symm q) rfl
-      exact ⟨hinit.map.symm q, (DifferentialGeometry.GroupTheory.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
+      exact ⟨hinit.map.symm q, (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
   | succ i ih =>
       obtain ⟨p, hp⟩ := DifferentialGeometry.RicciFlow.Surgery.smooth_retained_freeFactor (H.coreEvent i).transition q
       obtain ⟨p₀, h₀⟩ := ih p
       exact ⟨p₀, hp.trans h₀⟩
 
 theorem uniformHistoryDegree_of_initial_freeFactorBound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ)
     (hb : InitialFiniteFreeFactorBound P N) : UniformHistoryDegreeBound P g N := by
   intro H B p δ ρ hH j
   exact stage_degree_of_freeFactor_ancestry N hb
     (retained_history_freeFactor H hH.1.some j)
 
 theorem strong_canonical_of_initial_freeFactorBound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ) (hN : 0 < N)
-    (hb : InitialFiniteFreeFactorBound P N) : CanonicalNeighborhoodsThroughSurgeryStrong P g :=
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (N : ℕ) (hN : 0 < N)
+    (hb : InitialFiniteFreeFactorBound P N) : CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g :=
   general_strong_canonical_of_history_degree P g
     ⟨N, hN, uniformHistoryDegree_of_initial_freeFactorBound P g N hb⟩
 
 theorem uniform_history_degree_of_finite_initial_groups
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hf : ∀ p : P.Carrier, Finite (FundamentalGroup P.Carrier p)) :
     ∃ N : ℕ, 0 < N ∧ UniformHistoryDegreeBound P g N := by
   obtain ⟨N, hN, hb⟩ := initial_freeFactorBound_of_finite_groups P hf
   exact ⟨N, hN, uniformHistoryDegree_of_initial_freeFactorBound P g N hb⟩
 
 theorem strong_canonical_of_finite_initial_groups
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hf : ∀ p : P.Carrier, Finite (FundamentalGroup P.Carrier p)) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P g :=
+    CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g :=
   general_strong_canonical_of_history_degree P g
     (uniform_history_degree_of_finite_initial_groups P g hf)
 
@@ -546,7 +546,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem initial_finite_freeFactor_bound (P : OrientedThreeStage.{u}) :
+theorem initial_finite_freeFactor_bound (P : ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ N : ℕ, 0 < N ∧ InitialFiniteFreeFactorBound P N := by
   classical
   let M := P.toClosedOrientedManifold
@@ -556,8 +556,8 @@ theorem initial_finite_freeFactor_bound (P : OrientedThreeStage.{u}) :
     fun c => Classical.choice inferInstance
   have h : ∀ c : ConnectedComponents M.Carrier, ∃ N : ℕ, 1 ≤ N ∧
       ∀ (A : Type u) [Group A] [Finite A],
-      DifferentialGeometry.GroupTheory.IsFreeFactor A (FundamentalGroup P.Carrier (x c).val) → Nat.card A ≤ N :=
-    fun c => DifferentialGeometry.GroupTheory.exists_finite_freeFactor_order_bound
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor A (FundamentalGroup P.Carrier (x c).val) → Nat.card A ≤ N :=
+    fun c => DifferentialGeometry.Topology.Algebra.Group.FreeProduct.exists_finite_freeFactor_order_bound
       (initial_finiteIndecomposablePresentation P (x c).val)
   choose d hd hb using h
   refine ⟨1 + ∑ c, d c, by omega, ?_⟩
@@ -568,14 +568,14 @@ theorem initial_finite_freeFactor_bound (P : OrientedThreeStage.{u}) :
   let e := (DifferentialGeometry.RicciFlow.Surgery.componentFundamentalGroupEquiv M c y).symm.trans
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y (x c)).trans
       (DifferentialGeometry.RicciFlow.Surgery.componentFundamentalGroupEquiv M c (x c)))
-  have he : DifferentialGeometry.GroupTheory.IsFreeFactor A (FundamentalGroup P.Carrier (x c).val) :=
+  have he : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor A (FundamentalGroup P.Carrier (x c).val) :=
     hfactor.congr (MulEquiv.refl A) e
   have hcard := hb c A he
   have hs : d c ≤ ∑ a, d a :=
     Finset.single_le_sum (fun a _ => Nat.zero_le (d a)) (Finset.mem_univ c)
   omega
 
-theorem general_uniform_history_degree (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem general_uniform_history_degree (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ N : ℕ, 0 < N ∧ UniformHistoryDegreeBound P g N := by
   obtain ⟨N, hN, hb⟩ := initial_finite_freeFactor_bound P
   exact ⟨N, hN, uniformHistoryDegree_of_initial_freeFactorBound P g N hb⟩
@@ -589,17 +589,17 @@ open scoped Manifold
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem general_small_scale_noncollapsing (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    SmallScaleNoncollapsingThroughSurgery P g := by
+theorem general_small_scale_noncollapsing (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    Noncollapsing.SmallScaleNoncollapsingThroughSurgery P g := by
   obtain ⟨N, hN, hb⟩ := general_uniform_history_degree P g
-  exact smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound P g N hN hb
+  exact Noncollapsing.smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound P g N hN hb
 
-theorem general_strong_canonical (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P g :=
+theorem general_strong_canonical (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    CanonicalNeighborhood.CanonicalNeighborhoodsThroughSurgeryStrong P g :=
   general_strong_canonical_of_small_scale P g (general_small_scale_noncollapsing P g)
 
 theorem general_finite_geometric_horizon
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
       (p : CutoffParameters), K.horizon = B ∧
       (InitialIdentification.atZero P g).IsPrefixOf A ∧
@@ -611,8 +611,8 @@ theorem general_finite_geometric_horizon
   finite_geometric_horizon P g (general_strong_canonical P g) B hB
 
 theorem finite_geometric_horizon_of_small_scale
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hsmall : SmallScaleNoncollapsingThroughSurgery P g) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (hsmall : Noncollapsing.SmallScaleNoncollapsingThroughSurgery P g) (B : ℝ) (hB : 0 < B) :
     ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
       (p : CutoffParameters), K.horizon = B ∧
       (InitialIdentification.atZero P g).IsPrefixOf A ∧

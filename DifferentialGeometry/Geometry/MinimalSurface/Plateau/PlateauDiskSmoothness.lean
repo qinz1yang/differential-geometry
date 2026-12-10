@@ -15,9 +15,9 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter Topology DifferentialGeometry
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 section StandardModel
 
@@ -40,17 +40,17 @@ def smoothDiskOfSmoothDiskExtension {u : C(Disk, Q)} {U : ℂ → Q}
       agrees := ?_ }⟩
     intro w hw
     rw [heq ⟨w, hw.2⟩]
-    exact (diskExtension_coe u ⟨w, hw.2⟩).symm
+    exact (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨w, hw.2⟩).symm
 
 omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
 theorem SmoothDisk.differential_eq_diskMapPartial (w : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     {U : ℂ → Q} (h : Geometry.SmoothDiskExtension (E := E) w.map U) (z : Disk) (v : ℂ) :
     (w.differential z v : E) = (Geometry.diskMapPartial U z v : E) := by
   obtain ⟨heq, N, hN, hDN, hUN⟩ := h
-  have hcongr : EqOn (diskExtension (⇑w.map)) U (Metric.closedBall (0 : ℂ) 1) := by
+  have hcongr : EqOn (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map)) U (Metric.closedBall (0 : ℂ) 1) := by
     intro y hy
-    rw [diskExtension_coe w.map ⟨y, hy⟩, heq ⟨y, hy⟩]
-  have h1 : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension (⇑w.map))
+    rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe w.map ⟨y, hy⟩, heq ⟨y, hy⟩]
+  have h1 : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map))
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) =
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (Metric.closedBall (0 : ℂ) 1) (z : ℂ) :=
     mfderivWithin_congr_of_mem hcongr z.property
@@ -60,7 +60,7 @@ theorem SmoothDisk.differential_eq_diskMapPartial (w : SmoothDisk (I := 𝓘(ℝ
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (z : ℂ) :=
     hmd.hasMFDerivAt.hasMFDerivWithinAt.mfderivWithin
       (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt
-  change mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension (⇑w.map))
+  change mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map))
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (z : ℂ) v
   exact congrArg (fun (L : ℂ →L[ℝ] E) => (L v : E)) (h1.trans h2)
 
@@ -69,7 +69,7 @@ theorem SmoothDisk.diskSmoothUpToBoundary (w : SmoothDisk (I := 𝓘(ℝ, E)) (Q
     Geometry.DiskSmoothUpToBoundary (E := E) w.map :=
   w.contMDiffOn_extension.congr fun z hz =>
     (Geometry.diskExtension_coe w.map ⟨z, hz⟩).trans
-      (diskExtension_coe w.map ⟨z, hz⟩).symm
+      (DifferentialGeometry.Geometry.Measure.diskExtension_coe w.map ⟨z, hz⟩).symm
 
 theorem SmoothDisk.isConformalAt_iff_diskMapConformalAt
     (w : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -117,7 +117,7 @@ def DiskLocalExtension.ofSmoothDiskExtension {u : C(Disk, Q)} {U : ℂ → Q}
     smooth := hN.2.2
     agrees := fun w hw => by
       rw [h.1 ⟨w, hw.2⟩]
-      exact (diskExtension_coe u ⟨w, hw.2⟩).symm }
+      exact (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨w, hw.2⟩).symm }
 
 omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
 @[simp] theorem DiskLocalExtension.of_smoothDiskExtension_map
@@ -142,13 +142,13 @@ theorem SmoothDisk.diskMapTension_eq_zero_of_isHarmonic
 theorem SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
     (w : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (hw : w.IsHarmonic g) {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :
-    (Geometry.diskMapTension g (diskExtension (⇑w.map)) z : E) = 0 := by
+    (Geometry.diskMapTension g (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map)) z : E) = 0 := by
   have hz' : z ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hz
   let F := Classical.choice (w.smooth ⟨z, hz'⟩)
   have h0 : diskLocalTension g F.map z = 0 := hw ⟨z, hz'⟩ F
   have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
     Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-  have hgerm : F.map =ᶠ[𝓝 z] diskExtension (⇑w.map) := by
+  have hgerm : F.map =ᶠ[𝓝 z] DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map) := by
     filter_upwards [F.isOpen_domain.mem_nhds F.mem_domain, hmem] with y hyd hyb
     exact F.agrees ⟨hyd, hyb⟩
   rw [← diskLocalTension_eq_diskMapTension, ← diskLocalTension_congr_germ g F.map _ z hgerm]
@@ -157,15 +157,15 @@ theorem SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
 theorem SmoothDisk.isHarmonic_of_diskMapTension_eq_zero_interior
     (w : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (h : ∀ z ∈ Metric.ball (0 : ℂ) 1,
-      (Geometry.diskMapTension g (diskExtension (⇑w.map)) z : E) = 0) (z : Disk) (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) :
+      (Geometry.diskMapTension g (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map)) z : E) = 0) (z : Disk) (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) :
     ∀ F : DiskLocalExtension (I := 𝓘(ℝ, E)) w.map z, diskLocalTension g F.map (z : ℂ) = 0 := by
   intro F
   have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 (z : ℂ) :=
     Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-  have hgerm : F.map =ᶠ[𝓝 (z : ℂ)] diskExtension (⇑w.map) := by
+  have hgerm : F.map =ᶠ[𝓝 (z : ℂ)] DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map) := by
     filter_upwards [F.isOpen_domain.mem_nhds F.mem_domain, hmem] with y hyd hyb
     exact F.agrees ⟨hyd, hyb⟩
-  rw [diskLocalTension_congr_germ g F.map (diskExtension (⇑w.map)) (z : ℂ) hgerm,
+  rw [diskLocalTension_congr_germ g F.map (DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map)) (z : ℂ) hgerm,
     diskLocalTension_eq_diskMapTension]
   exact h z hz
 
@@ -187,13 +187,13 @@ theorem SmoothDisk.isHarmonic_of_diskMapTension_eq_zero_on_ball
   obtain ⟨heq, N, hN, hDN, hU⟩ := h
   intro z F
   have hgermU (w' : ℂ) (hw' : w' ∈ Metric.ball (0 : ℂ) 1) :
-      U =ᶠ[𝓝 w'] diskExtension (⇑w.map) := by
+      U =ᶠ[𝓝 w'] DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map) := by
     filter_upwards [Metric.isOpen_ball.mem_nhds hw'] with y hy
     have hyb : y ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hy
-    rw [diskExtension_coe w.map ⟨y, hyb⟩]
+    rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe w.map ⟨y, hyb⟩]
     exact heq ⟨y, hyb⟩
   have hgermF (w' : ℂ) (hw' : w' ∈ Metric.ball (0 : ℂ) 1)
-      (hwd : w' ∈ F.domain) : F.map =ᶠ[𝓝 w'] diskExtension (⇑w.map) := by
+      (hwd : w' ∈ F.domain) : F.map =ᶠ[𝓝 w'] DifferentialGeometry.Geometry.Measure.diskExtension (⇑w.map) := by
     filter_upwards [F.isOpen_domain.mem_nhds hwd,
       Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hw') Metric.ball_subset_closedBall]
       with y hyd hyb
@@ -233,7 +233,7 @@ theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
     IsSignedWeaklyMonotoneTrace u γ ↔ Geometry.DiskWeakJordanTrace γ u := by
   constructor
   · rintro ⟨φ, hφ, hm, ht⟩
-    have hper : Function.Periodic (fun t : ℝ => (φ t : Surgery.Topology.Circle)) 1 :=
+    have hper : Function.Periodic (fun t : ℝ => (φ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) 1 :=
       hm.elim (fun h => periodic_circle_coe h.2)
         (fun h => DifferentialGeometry.Topology.periodic_circle_coe_of_sub_one h.2)
     obtain ⟨σ, hσ⟩ := DifferentialGeometry.Topology.circleMapOfLift hφ hper
@@ -242,14 +242,14 @@ theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
     refine QuotientAddGroup.induction_on θ ?_
     intro t
     simp only [Topology.diskTrace, ContinuousMap.comp_apply,
-      diskBoundary_eq_topologicalDiskBoundary]
+      Area.diskBoundary_eq_topologicalDiskBoundary]
     exact (ht t).trans (congrArg γ (hσ t)).symm
   · rintro ⟨σ, ⟨φ, hφ, hσ, hm⟩, htrace⟩
     refine ⟨φ, hφ, hm, fun t => ?_⟩
-    have h1 : u (diskBoundary (t : Surgery.Topology.Circle)) = γ (σ (t : Surgery.Topology.Circle)) := by
+    have h1 : u (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = γ (σ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have h2 := congrArg (fun f : C(Topology.loopCircle, Q) => f (t : Topology.loopCircle)) htrace
       simpa only [Topology.diskTrace, ContinuousMap.comp_apply,
-        diskBoundary_eq_topologicalDiskBoundary] using h2
+        Area.diskBoundary_eq_topologicalDiskBoundary] using h2
     exact h1.trans (congrArg γ (hσ t)).symm
 
 end Trace
@@ -260,10 +260,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
-theorem isSmoothEmbeddedLoop_of_regularLoop (γ : RegularLoop 𝓘(ℝ, E) Q)
-    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
-    (himm : ∀ t : ℝ, loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0) :
+theorem isSmoothEmbeddedLoop_of_regularLoop (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
+    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t : ℝ, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0) :
     Geometry.IsSmoothEmbeddedLoop (E := E) γ.toContinuousLoop :=
   (Geometry.isSmoothEmbeddedLoop_iff γ.toContinuousLoop).mpr ⟨hsmooth, hemb, himm⟩
 
@@ -286,8 +286,8 @@ section StandardDensity
 variable [CompactSpace Q] [T3Space Q]
 
 theorem smooth_exact_disk_density_stdModel
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : RegularLoop 𝓘(ℝ, E) Q)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
     (v : DiskCompetitor g γ.toContinuousLoop) :
     ∃ w : ℕ → SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
@@ -320,9 +320,9 @@ def SmoothDisk.compDiffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
       smooth := Φ.contMDiff.comp_contMDiffOn F.smooth
       agrees := ?_ }⟩
     intro w hw
-    simp only [diskExtension, dite_eq_left hw.2, F.agrees ⟨hw.1, hw.2⟩, ContinuousMap.coe_mk]
+    simp only [DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hw.2, F.agrees ⟨hw.1, hw.2⟩, ContinuousMap.coe_mk]
 
-def InteriorSmoothDisk.compDiffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
+def PlateauClassical.InteriorSmoothDisk.compDiffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
     (u : InteriorSmoothDisk (I := I₁) (Q := M₁)) : InteriorSmoothDisk (I := I₂) (Q := M₂) where
   map := ⟨fun z => Φ (u.map z), Φ.continuous.comp u.map.continuous⟩
   smooth z hz := by
@@ -335,7 +335,7 @@ def InteriorSmoothDisk.compDiffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
       smooth := Φ.contMDiff.comp_contMDiffOn F.smooth
       agrees := ?_ }⟩
     intro w hw
-    simp only [diskExtension, dite_eq_left hw.2, F.agrees ⟨hw.1, hw.2⟩, ContinuousMap.coe_mk]
+    simp only [DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hw.2, F.agrees ⟨hw.1, hw.2⟩, ContinuousMap.coe_mk]
 
 omit [IsManifold I₁ ∞ M₁] [IsManifold I₂ ∞ M₂] in
 theorem IsSignedWeaklyMonotoneTrace.comp_diffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
@@ -352,4 +352,4 @@ theorem SmoothDisk.comp_diffeomorph_map (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
 
 end Transport
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

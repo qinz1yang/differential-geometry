@@ -22,18 +22,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -49,7 +47,7 @@ theorem not_compactSpace_pieceInterior_top {W : CompactCarrier.{u}}
   rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
   exact h
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -72,19 +70,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 
-namespace BoundaryStage
-namespace BoundaryStageChainWithBounds
+namespace LocalExport
+
 
 theorem face_param
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F))
-    (hzt : ∀ st, zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale)
-        (F := F) => ℝ²)) ∞ (BoundaryStage.BoundaryStageChain.zeroBindMap C.toChain))
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F))
+    (hzt : ∀ st, BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale)
+        (F := F) => ℝ²)) ∞ (Collapse.BoundaryStage.zeroBindMap C.toChain))
     {Hd : ℝ} (hHd : Hd < 1 / 100)
     (hder : letI := inducedMetricSpace M.metric
       let _ := M.complete
@@ -92,7 +90,7 @@ theorem face_param
       let _ := F.instChartedN
       let _ := F.instMetricC
       ∀ p (v : TangentSpace 𝓘(ℝ, E3) p),
-      ‖mvfderiv 𝓘(ℝ, E3) (BoundaryStage.BoundaryStageChain.zeroBindMap C.toChain) p v -
+      ‖mvfderiv 𝓘(ℝ, E3) (Collapse.BoundaryStage.zeroBindMap C.toChain) p v -
           mvfderiv 𝓘(ℝ, E3)
             (globalBlockMap F.toLocalChartFamilyWithEdgeFamilyOn F.zero) p v‖ ≤
         Hd * Real.sqrt (M.metric.inner p v v))
@@ -111,9 +109,9 @@ theorem face_param
   have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ1]
   have hT0 : 0 < T := by linarith only [hT1]
   have hδ₀ : 200 * c 2 / T < 1 / 1000 :=
-    BoundaryStage.BoundaryStageChain.delta_zero_lt C.toChain hΔ1 hT
-  have hZE := BoundaryStage.BoundaryStageChain.zeroBind C.toChain hmap hcore hT0 he k hzt
-  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BoundaryIntTag (M := M)
+    Collapse.BoundaryStage.delta_zero_lt C.toChain hΔ1 hT
+  have hZE := BoundaryStage.FacesLabelsLayer.BoundaryStageChain.zeroBind C.toChain hmap hcore hT0 he k hzt
+  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BoundaryStage.BoundaryIntTag (M := M)
         (Bscale := Bscale) (F := F) => ℝ²)) ∞
       (globalBlockMap F.toLocalChartFamilyWithEdgeFamilyOn F.zero) :=
     contMDiff_globalBlockMap F.toLocalChartFamilyWithEdgeFamilyOn F.zero hΛ hΔ0 hμ hτ hΔΛ
@@ -140,7 +138,7 @@ theorem face_param
     linarith
   obtain ⟨K', Φ, hK', hband, hcont, h0, hid, hdom, hface⟩ :=
     exists_supported_isotopy_zeroDomain F.toLocalChartFamilyWithEdgeFamilyOn F.zero k
-      (BoundaryStage.BoundaryStageChain.zeroBindMap C.toChain) hf hF hδ₀ hZE hHd hder hεr he hS
+      (Collapse.BoundaryStage.zeroBindMap C.toChain) hf hF hδ₀ hZE hHd hder hεr he hS
   let Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier :=
     extendDiffeomorph (Φ 1) hK' (fun x hx => hid 1 x hx)
   have himg : ∀ A : Set (W.pieceInterior ⊤),
@@ -148,21 +146,21 @@ theorem face_param
     rw [image_image, image_image]
     refine image_congr fun x _ => ?_
     rw [extendDiffeomorph_apply, extendInterior_apply_val]
-  have hface_act : Ψ '' (Subtype.val '' {q | zeroRadial M Bscale F k q = 2 / 5}) =
+  have hface_act : Ψ '' (Subtype.val '' {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) =
       C.toChain.actualZeroFace k := by
     rw [himg]
     change Subtype.val '' (Φ 1 '' {q |
       (F.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q = 2 / 5}) =
         C.toChain.actualZeroFace k
-    rw [hface, ← BoundaryStage.BoundaryStageChain.actualZeroFace_eq_image C.toChain
+    rw [hface, ← BoundaryStage.FacesLabelsLayer.BoundaryStageChain.actualZeroFace_eq_image C.toChain
       hmap hcore hT1 he k hzt]
   rw [← hface_act]
   have hstd : CompactSpace (W.pieceInterior ⊤) ∨
       (∃ e₀ : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} →
           W.pieceInterior ⊤,
-        IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧ range e₀ = {q | zeroRadial M Bscale F k q = 2 / 5}) ∨
+        IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧ range e₀ = {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) ∨
       (∃ e₀ : Topology.Torus → W.pieceInterior ⊤, IsSmoothEmbedding torusModel (𝓡 3) ∞ e₀ ∧
-        range e₀ = {q | zeroRadial M Bscale F k q = 2 / 5}) := by
+        range e₀ = {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) := by
     exact F.zero_face_standard_param ((Set.Finite.mem_toFinset _).mp k.2)
       ⟨by norm_num, by norm_num⟩
   obtain ⟨-, -, -, hbd⟩ := (P.cusp.collar ⟨0, P.cusp.count_pos⟩).boundary_param
@@ -193,10 +191,10 @@ theorem face_param
 
 
 theorem face_param_of_transport
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F))
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F))
     (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier)
-    (hΨ : Ψ '' (Subtype.val '' {q | zeroRadial M Bscale F k q = 2 / 5}) =
+    (hΨ : Ψ '' (Subtype.val '' {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) =
       C.toChain.actualZeroFace k) :
     (∃ e : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → W.Carrier,
         IsSmoothEmbedding (𝓡 2) W.model ∞ e ∧ range e = C.toChain.actualZeroFace k) ∨
@@ -211,9 +209,9 @@ theorem face_param_of_transport
   have hstd : CompactSpace (W.pieceInterior ⊤) ∨
       (∃ e₀ : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} →
           W.pieceInterior ⊤,
-        IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧ range e₀ = {q | zeroRadial M Bscale F k q = 2 / 5}) ∨
+        IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧ range e₀ = {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) ∨
       (∃ e₀ : Topology.Torus → W.pieceInterior ⊤, IsSmoothEmbedding torusModel (𝓡 3) ∞ e₀ ∧
-        range e₀ = {q | zeroRadial M Bscale F k q = 2 / 5}) := by
+        range e₀ = {q | BoundaryStage.zeroRadial M Bscale F k q = 2 / 5}) := by
     exact F.zero_face_standard_param ((Set.Finite.mem_toFinset _).mp k.2)
       ⟨by norm_num, by norm_num⟩
   obtain ⟨-, -, -, hbd⟩ := (P.cusp.collar ⟨0, P.cusp.count_pos⟩).boundary_param
@@ -243,8 +241,8 @@ theorem face_param_of_transport
     · rw [range_comp, range_comp, hr₀]
 
 
-end BoundaryStageChainWithBounds
-end BoundaryStage
+
+end LocalExport
 
 end
 namespace BoundaryStageChainWithBounds
@@ -261,8 +259,8 @@ theorem face_param (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
       ∃ e : Circle × Circle → W.Carrier, IsSmoothEmbedding ((𝓡 1).prod (𝓡 1)) W.model ∞ e ∧
         range e = C.toChain.actualZeroFace k := by
   let C' : BoundaryStage.WithBounds S.boundaryCollar
-      (BoundaryStage.BoundaryCompletion.ofSupply S.completion) (BoundaryStage.BoundaryScale.ofSupply S)
-      (BoundaryStage.BoundaryCharts.ofSupply S) (BoundaryStage.Slots.ofSupply S (actualSlots S))
+      (BoundaryStage.OfSupply.BoundaryCompletion.ofSupply S.completion) (BoundaryStage.OfSupply.BoundaryScale.ofSupply S)
+      (BoundaryStage.OfSupply.BoundaryCharts.ofSupply S) (BoundaryStage.Slots.ofSupply S (actualSlots S))
       (BoundaryStage.AugmentedPlaneModel.ofSupply S DP) Kj Ξ c cw bcut bder κ cadj :=
     BoundaryStage.WithBounds.ofSupply S C
   obtain ⟨Ψ, -, hΨ⟩ := C.exists_transport_to_actualZeroDomain hεr k
@@ -272,12 +270,12 @@ theorem face_param (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
     exact BoundaryStage.Chain.actualZeroFace_ofSupply (S := S) (Φ := actualSlots S)
       (D := DP.toBoundaryAugmentedData) C.toChain k
   have hΨ' : Ψ '' (Subtype.val '' {q | BoundaryStage.zeroRadial
-      (BoundaryStage.BoundaryCompletion.ofSupply S.completion) (BoundaryStage.BoundaryScale.ofSupply S)
-      (BoundaryStage.BoundaryCharts.ofSupply S) k q = 2 / 5}) = C'.toChain.actualZeroFace k := by
+      (BoundaryStage.OfSupply.BoundaryCompletion.ofSupply S.completion) (BoundaryStage.OfSupply.BoundaryScale.ofSupply S)
+      (BoundaryStage.OfSupply.BoundaryCharts.ofSupply S) k q = 2 / 5}) = C'.toChain.actualZeroFace k := by
     rw [hface]
     simpa only [BoundarySupplyCore.zeroRadial, BoundaryStage.zeroRadial,
-      BoundaryStage.BoundaryCharts.ofSupply_eq] using hΨ
-  rcases BoundaryStage.BoundaryStageChainWithBounds.face_param_of_transport C' k Ψ hΨ'
+      BoundaryStage.OfSupply.BoundaryCharts.ofSupply_eq] using hΨ
+  rcases Collapse.LocalExport.face_param_of_transport C' k Ψ hΨ'
     with ⟨e, he, hr⟩ | ⟨e, he, hr⟩
   · exact Or.inl ⟨e, he, hr.trans hface⟩
   · exact Or.inr ⟨e, he, hr.trans hface⟩

@@ -5,16 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
 
 theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
     (hB : 2 * B ≤ (a₀ + s) * Q) (ht : s - B / Q ≤ t) :
@@ -25,4 +23,4 @@ theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
     linarith
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

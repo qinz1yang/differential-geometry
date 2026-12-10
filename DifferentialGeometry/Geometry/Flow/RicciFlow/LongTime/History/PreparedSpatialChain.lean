@@ -18,13 +18,13 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History
 universe u
 
-structure PreparedSpatialChain (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) where
+structure PreparedSpatialChain (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
   state : ∀ n : ℕ, PreparedSpatialState pBase C P g
-    (preparedSpatialHorizon n) ((3 : ℝ) ^ n)
+    (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)
   accuracy : ℕ → ℝ
   accuracy_pos : ∀ n, 0 < accuracy n
   accuracy_lt_one : ∀ n, accuracy n < 1
@@ -35,8 +35,8 @@ structure PreparedSpatialChain (pBase : CutoffParameters) (C : ClosedBirthConsta
   initial_radius_le : (state 0).radius ≤ 1
 
 namespace PreparedSpatialChain
-variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
 def observationTime (n : ℕ) : Icc (0 : ℝ) (S.state (n + 1)).history.horizon :=
@@ -44,7 +44,7 @@ def observationTime (n : ℕ) : Icc (0 : ℝ) (S.state (n + 1)).history.horizon 
     rw [(S.state (n + 1)).horizon_eq]
     exact (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n).le⟩
 
-def observation (n : ℕ) : ScaffoldState pBase P g C.epsilon n where
+def observation (n : ℕ) : Surgery.ScaffoldState pBase P g C.epsilon n where
   history := (S.state (n + 1)).history.restrict (S.observationTime n)
   initial := (S.state (n + 1)).initial.restrict (S.observationTime n)
   horizon_eq := rfl
@@ -52,7 +52,7 @@ def observation (n : ℕ) : ScaffoldState pBase P g C.epsilon n where
   records := (S.state (n + 1)).history.restrictRecords (S.observationTime n)
     (S.state (n + 1)).records
   static_eq := (S.state (n + 1)).static_eq
-  control := history_control_restrict (S.state (n + 1)).eventControl (S.observationTime n)
+  control := Surgery.history_control_restrict (S.state (n + 1)).eventControl (S.observationTime n)
   windows := (S.state (n + 1)).history.canonicalWindows_restrictRecords
     (S.observationTime n) (S.state (n + 1)).records (S.state (n + 1)).windows
   linked := fun i b => (S.state (n + 1)).linked
@@ -64,7 +64,7 @@ def observation (n : ℕ) : ScaffoldState pBase P g C.epsilon n where
     (S.observationTime n) (S.state (n + 1)).noncollapsed (S.observationTime n).2.2
 
 theorem observation_successor (n : ℕ) :
-    ScaffoldSuccessor (S.observation n) (S.observation (n + 1)) := by
+    Surgery.ScaffoldSuccessor (S.observation n) (S.observation (n + 1)) := by
   let L := S.state (n + 1)
   let R := S.state (n + 2)
   let a := S.observationTime n
@@ -118,7 +118,7 @@ theorem observation_canonical (n : ℕ)
     (hx : ((S.observation n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
       ((S.observation n).history.toHistory.stageMetric
         ((S.observation n).history.toHistory.activeStage t) t) x) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       ((S.observation n).history.toHistory.stageMetric
         ((S.observation n).history.toHistory.activeStage t) t)
       C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
@@ -133,19 +133,19 @@ theorem observation_canonical (n : ℕ)
       ((H.restrict a).toHistory.stageMetric ((H.restrict a).toHistory.activeStage t) t)
       (H.toHistory.stageMetric (H.toHistory.activeStage tH) tH) :=
     H.toHistory.restrict_sliceMetric a t
-  let xH := overlapCastPoint hstage x
-  have hpoint : HEq x xH := (overlapCastPoint_heq hstage x).symm
-  have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
+  let xH := Surgery.overlapCastPoint hstage x
+  have hpoint : HEq x xH := (Surgery.overlapCastPoint_heq hstage x).symm
+  have hscalar := SpatialCanonicalWitness.metricScalarAt_eq_of_heq hstage hmetric hpoint
   have hxH : ((S.state (n + 1)).parameters.neckRadius tH ^ 2)⁻¹ <
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage tH) tH) xH := by
     rw [← hscalar]
     exact hx
-  have htH : (tH : ℝ) < preparedSpatialHorizon (n + 1) :=
+  have htH : (tH : ℝ) < Surgery.preparedSpatialHorizon (n + 1) :=
     t.2.2.trans_lt (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n)
   obtain ⟨W, hW⟩ := (S.state (n + 1)).canonical tH htH xH hxH
-  obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage.symm
+  obtain ⟨W', hW', _⟩ := Surgery.overlap_spatialWitness_transport hstage.symm
     hmetric.symm hpoint.symm W hW
   exact ⟨W', hW'⟩
 
 end PreparedSpatialChain
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History

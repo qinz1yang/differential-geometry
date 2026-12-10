@@ -11,16 +11,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Geometry
+namespace Connection.OperatorField.Defs.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMultilinear
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -240,13 +239,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
         slotExtendPointwise (I := I) (M := M) r s x
           (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)) := rfl
 
-end Spectral
-end Analysis
-end DifferentialGeometry
 
-namespace DifferentialGeometry.Integral.Connection
+end Connection.OperatorField.Defs.Spectral
+end DifferentialGeometry.Geometry
 
-open DifferentialGeometry.TensorMultilinear
+namespace DifferentialGeometry.Geometry.OperatorField.Defs.Connection
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -286,6 +285,6 @@ abbrev slotExtendFib (r s : ℕ) (x : M)
   rw [slotExtendPointwise, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-end DifferentialGeometry.Integral.Connection
+end DifferentialGeometry.Geometry.OperatorField.Defs.Connection
 
 end

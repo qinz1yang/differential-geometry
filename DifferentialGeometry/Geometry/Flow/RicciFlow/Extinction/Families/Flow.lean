@@ -14,11 +14,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 section
 
@@ -28,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -38,10 +37,10 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
     (lambda : ℝ) (hlambda : 0 < lambda) :
-    ∃ solutions : Sphere 2 → ProductCurve Q,
+    ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       ∃ projected : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
         (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
           (solutions p).degree = 1 ∧
@@ -56,7 +55,7 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
   obtain ⟨solutions, hcont, hsol⟩ :=
     exists_continuous_prepared_ramp_family_on_Icc B lambda hlambda e prepared hsmooth
   obtain ⟨projected, hproj, hstart, hsmooth', hclass⟩ :=
-    exists_projected_regular_family e B.lt solutions hcont (fun p => (hsol p).1.smooth)
+    DifferentialGeometry.Geometry.Flow.CurveShortening.exists_projected_regular_family e B.lt solutions hcont (fun p => (hsol p).1.smooth)
       prepared (fun p z => congrArg Prod.fst ((hsol p).2.2.2 z))
   exact ⟨solutions, projected, hcont, hsol, hproj, hstart, hsmooth', hclass⟩
 
@@ -64,7 +63,7 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_ramp_uniform_bounds_of_product_bounds
     (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
-    (hproduct : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hproduct : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
@@ -74,27 +73,27 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
           Real.exp (B.B₀ * (t - a)) * L₀ ∧
         c.totalCurvature B.family.metric lambda t + c.length B.family.metric lambda t ≤
           Real.exp ((B.C + B.B₀) * (t - a)) * (Theta₀ + L₀))
-    (harea : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (harea : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
         (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-        (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        (∀ t ∈ Icc a b, 0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
             rampAbar B.B₀ B.C L₀ Theta₀ Ainit a b) ∧
         (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             rampCup B.B₀ B.C L₀ Theta₀ Ainit a b * (t - s))) :
     let delta := b - a
     let Lbar := Real.exp (B.B₀ * delta) * L₀
     let Thetabar := (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * delta)
     let Abar := Real.exp (2 * B.B₀ * delta) * (Ainit + delta * Thetabar)
     let Cup := Real.exp (2 * B.B₀ * delta) * (2 * B.B₀ * Abar + Thetabar)
-    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
@@ -102,16 +101,16 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) := by
   dsimp only [rampThetabar, rampAbar, rampCup]
   intro lambda hlambda hlambda_one c hsol _hramp _hdeg γ hγ hctr hlen0 hcurv0 hAinit0
@@ -137,7 +136,7 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
           (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * (b - a)) := by
         rw [mul_comm (Real.exp ((B.C + B.B₀) * (t - a))) (Theta₀ + L₀)]
         exact mul_le_mul_of_nonneg_left hexp hTnn
-      have hlen_nn := ProductCurve.length_nonneg B.family.metric lambda t c
+      have hlen_nn := DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_nonneg B.family.metric lambda t c
       linarith [(hkeys t ht).2.2, hstep, hlen_nn]
     exact ⟨hlen_le, hcurv_le, (hrange t ht).1, (hrange t ht).2⟩
   · have hb := (hkeys b ⟨B.lt.le, le_rfl⟩).2.1
@@ -146,7 +145,7 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ Q] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
-private theorem productCurve_slice_y_sub_const (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+private theorem productCurve_slice_y_sub_const (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     ∃ k : ℝ, ∀ x, c.y x t - c₀.y x t₀ = k := by
@@ -160,13 +159,13 @@ private theorem productCurve_slice_y_sub_const (c c₀ : ProductCurve Q) (t t₀
     exact continuousOn_univ.mp h.continuousOn
   refine DifferentialGeometry.Topology.sub_eq_const_of_coe_eq hcy hc₀y ?_
   intro x
-  rw [AddCircle.coe_sub, c.lift_eq x t, c₀.lift_eq x t₀, hmap (x : Surgery.Topology.Circle),
+  rw [AddCircle.coe_sub, c.lift_eq x t, c₀.lift_eq x t₀, hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
     sub_self]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
 private theorem productCurve_slice_speed_eq (g : SmoothRiemannianMetric I Q) (lambda : ℝ)
-    (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+    (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     ∀ x, c.speed (fun _ => g) lambda x t = c₀.speed (fun _ => g) lambda x t₀ := by
@@ -177,22 +176,22 @@ private theorem productCurve_slice_speed_eq (g : SmoothRiemannianMetric I Q) (la
   have hd : ∀ x, deriv (fun z : ℝ => c.y z t) x = deriv (fun z : ℝ => c₀.y z t₀) x := by
     intro x
     rw [hky, deriv_add_const]
-  have hM : (fun y : ℝ => (c.map (y : Surgery.Topology.Circle) t).1) =
-      fun y : ℝ => (c₀.map (y : Surgery.Topology.Circle) t₀).1 := by
+  have hM : (fun y : ℝ => (c.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1) =
+      fun y : ℝ => (c₀.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t₀).1 := by
     funext y
-    exact congrArg Prod.fst (hmap (y : Surgery.Topology.Circle))
+    exact congrArg Prod.fst (hmap (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   intro x
-  have hxM : (c.map (x : Surgery.Topology.Circle) t).1 =
-      (c₀.map (x : Surgery.Topology.Circle) t₀).1 :=
-    congrArg Prod.fst (hmap (x : Surgery.Topology.Circle))
-  simp only [ProductCurve.speed, ProductCurve.inner, ProductCurve.X, ProductCurve.projection,
-    CurveMap.lift, CurveMap.X]
+  have hxM : (c.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1 =
+      (c₀.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t₀).1 :=
+    congrArg Prod.fst (hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.X, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.projection,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.lift, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.X]
   rw [hM, hxM, hd x]
   rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace Q] hT2 hCompact hConnected hBoundary in
 private theorem productCurve_slice_curvatureSq_eq (g : SmoothRiemannianMetric I Q) (lambda : ℝ)
-    (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+    (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     ∀ x, c.curvatureSq (fun _ => g) lambda x t =
@@ -206,23 +205,23 @@ private theorem productCurve_slice_curvatureSq_eq (g : SmoothRiemannianMetric I 
       linarith [hk w]
     rw [hky, deriv_add_const]
   have hspd := productCurve_slice_speed_eq g lambda c c₀ t t₀ hc hc₀ hmap
-  have hM : (fun y : ℝ => (c.map (y : Surgery.Topology.Circle) t).1) =
-      fun y : ℝ => (c₀.map (y : Surgery.Topology.Circle) t₀).1 := by
+  have hM : (fun y : ℝ => (c.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1) =
+      fun y : ℝ => (c₀.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t₀).1 := by
     funext y
-    exact congrArg Prod.fst (hmap (y : Surgery.Topology.Circle))
+    exact congrArg Prod.fst (hmap (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   have hUT : ∀ z : ℝ,
       ((c.unitTangent (fun _ => g) lambda z t).1 : E) =
         ((c₀.unitTangent (fun _ => g) lambda z t₀).1 : E) := by
     intro z
-    simp only [ProductCurve.unitTangent, ProductCurve.X, ProductCurve.projection, CurveMap.lift,
-      CurveMap.X]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.X, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.projection, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.lift,
+      DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.X]
     rw [hM, hspd z]
     rfl
   have hUT2 : ∀ z : ℝ,
       (c.unitTangent (fun _ => g) lambda z t).2 =
         (c₀.unitTangent (fun _ => g) lambda z t₀).2 := by
     intro z
-    simp only [ProductCurve.unitTangent, ProductCurve.X]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.X]
     rw [hspd z, congrFun hY z]
     rfl
   have hfield1 : (fun z : ℝ => (c.unitTangent (fun _ => g) lambda z t).1) =
@@ -230,43 +229,43 @@ private theorem productCurve_slice_curvatureSq_eq (g : SmoothRiemannianMetric I 
   have hfield2 : (fun z : ℝ => (c.unitTangent (fun _ => g) lambda z t).2) =
       fun z : ℝ => (c₀.unitTangent (fun _ => g) lambda z t₀).2 := funext hUT2
   intro x
-  have hxM : (c.map (x : Surgery.Topology.Circle) t).1 =
-      (c₀.map (x : Surgery.Topology.Circle) t₀).1 :=
-    congrArg Prod.fst (hmap (x : Surgery.Topology.Circle))
-  simp only [ProductCurve.curvatureSq, ProductCurve.curvatureVector, ProductCurve.Ds,
-    ProductCurve.Dx, ProductCurve.normSq, ProductCurve.inner,
-    ProductCurve.projection, CurveMap.lift]
+  have hxM : (c.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).1 =
+      (c₀.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t₀).1 :=
+    congrArg Prod.fst (hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureSq, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureVector, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.Ds,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.Dx, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.normSq, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.projection, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.lift]
   rw [hfield1, hfield2, hM, hxM, hspd x]
   rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace Q] hT2 hCompact hConnected hBoundary in
 private theorem productCurve_slice_curvature_eq (g : SmoothRiemannianMetric I Q) (lambda : ℝ)
-    (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+    (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     ∀ x, c.curvature (fun _ => g) lambda x t = c₀.curvature (fun _ => g) lambda x t₀ := by
   intro x
-  rw [ProductCurve.curvature, ProductCurve.curvature]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvature, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvature]
   exact congrArg Real.sqrt (productCurve_slice_curvatureSq_eq g lambda c c₀ t t₀ hc hc₀ hmap x)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
 private theorem productCurve_slice_length_eq (g : SmoothRiemannianMetric I Q) (lambda : ℝ)
-    (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+    (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     c.length (fun _ => g) lambda t = c₀.length (fun _ => g) lambda t₀ := by
-  simp only [ProductCurve.length, ProductCurve.integral]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   refine intervalIntegral.integral_congr (fun x _ => ?_)
   rw [one_mul, one_mul, productCurve_slice_speed_eq g lambda c c₀ t t₀ hc hc₀ hmap x]
 
 omit [CompleteSpace E] [SigmaCompactSpace Q] hT2 hCompact hConnected hBoundary in
 private theorem productCurve_slice_totalCurvature_eq (g : SmoothRiemannianMetric I Q) (lambda : ℝ)
-    (c c₀ : ProductCurve Q) (t t₀ : ℝ)
+    (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (t t₀ : ℝ)
     (hc : c.SmoothOn (I := I) {t}) (hc₀ : c₀.SmoothOn (I := I) {t₀})
     (hmap : ∀ z, c.map z t = c₀.map z t₀) :
     c.totalCurvature (fun _ => g) lambda t = c₀.totalCurvature (fun _ => g) lambda t₀ := by
-  simp only [ProductCurve.totalCurvature, ProductCurve.integral]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   refine intervalIntegral.integral_congr (fun x _ => ?_)
   rw [productCurve_slice_curvature_eq g lambda c c₀ t t₀ hc hc₀ hmap x,
     productCurve_slice_speed_eq g lambda c c₀ t t₀ hc hc₀ hmap x]
@@ -275,7 +274,7 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_prepared_family_solution_initial_bounds
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda L₀ Theta₀ : ℝ)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
-    (solutions : Sphere 2 → ProductCurve Q)
+    (solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q)
     (hinitial : ∀ p, (initialRamp (prepared p).1).SmoothOn (I := I) {0} ∧
       (initialRamp (prepared p).1).length (fun _ => B.family.metric a) lambda 0 ≤ L₀ ∧
       (initialRamp (prepared p).1).totalCurvature (fun _ => B.family.metric a) lambda 0 ≤ Theta₀)
@@ -337,7 +336,7 @@ theorem rfs_ramp_uniform_bounds_of_frontier
     let Thetabar := (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * delta)
     let Abar := Real.exp (2 * B.B₀ * delta) * (Ainit + delta * Thetabar)
     let Cup := Real.exp (2 * B.B₀ * delta) * (2 * B.B₀ * Abar + Thetabar)
-    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
@@ -345,16 +344,16 @@ theorem rfs_ramp_uniform_bounds_of_frontier
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) := by
   refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀
     (fun lambda hlambda hlambda_one c hsol hlen hcurv t ht => ?_)
@@ -374,10 +373,10 @@ theorem rfs_prepared_family_flow_of_frontier (B : RicciBackground (I := I) (M :=
       lambda)
     (hprojected : RampFamilyProjectedDeformation (I := I) (Q := Q) (D := D) (a := a) (b := b) B e
       prepared lambda) :
-    ∃ solutions : Sphere 2 → ProductCurve Q,
+    ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       ∃ projected : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
         (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
           (solutions p).degree = 1 ∧
@@ -400,7 +399,7 @@ theorem rfs_ramp_uniform_bounds (B : RicciBackground (I := I) (M := Q) D a b)
     let Thetabar := (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * delta)
     let Abar := Real.exp (2 * B.B₀ * delta) * (Ainit + delta * Thetabar)
     let Cup := Real.exp (2 * B.B₀ * delta) * (2 * B.B₀ * Abar + Thetabar)
-    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
@@ -408,16 +407,16 @@ theorem rfs_ramp_uniform_bounds (B : RicciBackground (I := I) (M := Q) D a b)
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) := by
   have hcurv : curveShorteningTotalCurvatureBound (I := I) (M := Q) B := by
     intro lambda hlambda _ c hc t ht
@@ -435,8 +434,8 @@ theorem rfs_ramp_uniform_bounds (B : RicciBackground (I := I) (M := Q) D a b)
       (mul_le_mul_of_nonneg_left (add_le_add htot hlen) (Real.exp_nonneg _))
   · have hagree : ∀ z t, t ∈ Icc a b → γ t z = c.projection z t :=
       fun z t ht => hγ t ht z
-    have hγsmooth : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
-      rw [CurveMap.SmoothOn]
+    have hγsmooth : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
+      rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.SmoothOn]
       refine hsol.smooth.1.congr ?_
       intro p hp
       exact hagree (p.1 : AddCircle (1 : ℝ)) p.2 hp.2
@@ -453,7 +452,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [T2Space Q] [CompactSpace Q] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem rfs_ramp_area_bounds (B : RicciBackground (I := I) (M := Q) D a b)
     (Ainit : ℝ) (hAinit : 0 ≤ Ainit) : RampAreaBounds B Ainit := by
@@ -466,8 +465,8 @@ theorem rfs_ramp_area_bounds (B : RicciBackground (I := I) (M := Q) D a b)
       (uniqueDiffOn_Icc B.lt) hc B.lt Subset.rfl Subset.rfl a t
       ⟨le_rfl, B.lt.le⟩ ht
   have hagree : ∀ z t, t ∈ Icc a b → γ t z = c.projection z t := fun z t ht => hγ t ht z
-  have hγsmooth : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
-    rw [CurveMap.SmoothOn]
+  have hγsmooth : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.SmoothOn]
     refine hsol.smooth.1.congr ?_
     intro p hp
     exact hagree (p.1 : AddCircle (1 : ℝ)) p.2 hp.2

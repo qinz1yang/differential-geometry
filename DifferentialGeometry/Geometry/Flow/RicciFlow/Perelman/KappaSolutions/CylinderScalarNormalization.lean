@@ -20,7 +20,7 @@ open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Cylinder
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped _root_.Manifold ContDiff BigOperators
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
@@ -46,13 +46,13 @@ theorem cylinder_parameter_eq_one_of_scalar_base_one
         (mfderiv CylinderI I d (x, s) (w, b)) =
           (2 * T) * (sphereMetric).inner x v w + a * b)
     (p : M) (hscalar : metricScalarAt (I := I) g p = 1) : T = 1 := by
-  let gP := Diffeomorph.pullbackMetricCross g d
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d
   have hinner : ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       gP.inner (x, s) (v, a) (w, b) =
         (2 * T) * (sphereMetric).inner x v w + a * b := by
     intro x s v w a b
-    exact (Diffeomorph.pullbackMetricCross_inner g d (x, s) (v, a) (w, b)).trans
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g d (x, s) (v, a) (w, b)).trans
       (hproduct x s v w a b)
   have hvalue := metricScalarAt_roundCylinder_of_inner_eq gP (2 * T)
     (by positivity) hinner (d.symm p)
@@ -95,7 +95,7 @@ theorem exists_marked_normalized_cylinder
     (p : M) (hscalar : metricScalarAt (I := I) (g 0) p = 1) :
     ∃ (yStar : SphereTwo) (e : Cylinder ≃ₘ⟮CylinderI, I⟯ M),
       e (yStar, 0) = p ∧
-      Diffeomorph.pullbackMetricCross (g 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
         (g t).inner (e (x, s)) (mfderiv CylinderI I e (x, s) (v, a))
@@ -124,7 +124,7 @@ theorem exists_marked_normalized_cylinder
   rcases z with ⟨x, s⟩
   rcases V with ⟨v, a⟩
   rcases W with ⟨w, b⟩
-  have hpull := Diffeomorph.pullbackMetricCross_inner (g 0) e (x, s) (v, a) (w, b)
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g 0) e (x, s) (v, a) (w, b)
   have hzero := hmetric 0 le_rfl x s v w a b
   have hmodel := DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner x s v w a b
   exact hpull.trans (hzero.trans (by simpa only [sub_zero, mul_one] using hmodel.symm))

@@ -11,9 +11,7 @@ section
 noncomputable section
 
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -44,7 +42,7 @@ theorem exists_weak_chart_equation_of_centered_metric_variation
     ∃ hw : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => (z x + y₀) i) (Metric.ball c r),
       (∀ i, (hw i).weakGrad = (hz i).weakGrad) ∧
       (∀ k, IntegrableOn (fun x => ∑ j : Fin 2, ∑ a, ∑ b,
-        chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x + y₀)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x + y₀)) *
           (DeGiorgi.weakGradientColumn hz x j) a *
           (DeGiorgi.weakGradientColumn hz x j) b) (Metric.ball c r)) ∧
       ∀ k (ζ : V → ℝ), ContDiff ℝ ∞ ζ → tsupport ζ ⊆ Metric.ball c r →
@@ -52,7 +50,7 @@ theorem exists_weak_chart_equation_of_centered_metric_variation
           (DeGiorgi.weakGradientColumn hz x j) k *
             fderiv ℝ ζ x (EuclideanSpace.single j 1)) =
           ∫ x in Metric.ball c r, ζ x * (∑ j : Fin 2, ∑ a, ∑ b,
-            chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x + y₀)) *
+            Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x + y₀)) *
               (DeGiorgi.weakGradientColumn hz x j) a *
               (DeGiorgi.weakGradientColumn hz x j) b) := by
   let U := chartTargetEuclid (I := 𝓘(ℝ, E)) p
@@ -62,7 +60,7 @@ theorem exists_weak_chart_equation_of_centered_metric_variation
   let B := pullbackMetricCoefficients g Ψ
   let Bc := pullbackMetricCoefficients g Ψc
   have hU : IsOpen U := chartTargetEuclid_isOpen p
-  have hΨ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ Ψ U := Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p
+  have hΨ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ Ψ U := DifferentialGeometry.Analysis.Elliptic.contMDiffOn_chart_symm p
   have hcoeff (y : F) (hy : y + y₀ ∈ U) : Bc y = B (y + y₀) := by
     ext ξ η
     have h := pullbackMetricCoefficients_fderiv_of_eventuallyEq

@@ -14,10 +14,10 @@ noncomputable section
 namespace DifferentialGeometry.Topology.VectorBundle
 
 open Bundle _root_.Manifold Set Module
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 theorem three_orientation_isLocallyConstant_frame_agrees
@@ -25,18 +25,18 @@ theorem three_orientation_isLocallyConstant_frame_agrees
     (γ : X → M) (hγ : Continuous γ)
     (b : (x : X) → Basis (Fin 3) ℝ (TangentSpace ThreeModel (γ x)))
     (hb : ∀ i : Fin 3, Continuous (fun x =>
-      TotalSpace.mk' ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i))) :
+      TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i))) :
     IsLocallyConstant (fun x => o.orientation (γ x) = (b x).orientation) := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   let O : DifferentialGeometry.ManifoldOrientation ThreeModel M 3 :=
     { dimension_eq := hdim
       orientation := o.orientation
       locally_constant := o.locally_constant }
-  have ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := ThreeSpace)
+  have ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
       (TangentSpace ThreeModel) o.orientation :=
     DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation
       (I := ThreeModel) (M := M) O
-  have h := DifferentialGeometry.VectorBundle.isLocallyConstant_frame_orientation
+  have h := DifferentialGeometry.Topology.Orientation.VectorBundle.isLocallyConstant_frame_orientation
     (tangentBundleCore ThreeModel M) hdim γ hγ o.orientation ho b hb
   have hfun : (fun x => o.orientation (γ x) = (b x).orientation) =
       (fun x => (b x).orientation = o.orientation (γ x)) := by
@@ -50,7 +50,7 @@ theorem three_orientation_frame_orientation_eq_of_loop
     [PreconnectedSpace X] (γ : X → M) (hγ : Continuous γ)
     (b : (x : X) → Basis (Fin 3) ℝ (TangentSpace ThreeModel (γ x)))
     (hb : ∀ i : Fin 3, Continuous (fun x =>
-      TotalSpace.mk' ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i)))
+      TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i)))
     (a z : X) (hloop : γ a = γ z) :
     (b a).orientation = (b z).orientation := by
   have hsign := (three_orientation_isLocallyConstant_frame_agrees o γ hγ b hb).apply_eq_of_preconnectedSpace a z

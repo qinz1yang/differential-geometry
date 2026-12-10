@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
+namespace DifferentialGeometry.Topology.Manifold.RegularLevel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -89,7 +89,7 @@ theorem source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph
     exact hs.of_comp
   rwa [hjy] at h
 
-end DifferentialGeometry.Topology.Manifold.SmoothApproximation
+end DifferentialGeometry.Topology.Manifold.RegularLevel
 
 namespace DifferentialGeometry.Topology.Manifold.RegularLevel
 
@@ -123,9 +123,9 @@ theorem nonempty_diffeomorph_regularSublevel {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
       (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular (by omega) j hj hf hφ hF1
+      (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular (by omega) j hj hf hφ hF1
         (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-      (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     Nonempty ({x : M // φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))} ≃ₘ^((r - 1 : ℕ) : WithTop ℕ∞)⟮
       𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) := by
@@ -138,9 +138,9 @@ theorem nonempty_diffeomorph_regularSublevel {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
   let c₁ := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular (by omega) j hj hf hφ hF1
+    (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular (by omega) j hj hf hφ hF1
       (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-    (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
   have hr1 : (((r - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ (r : WithTop ℕ∞) := by
     exact_mod_cast Nat.sub_le r 1
@@ -200,9 +200,9 @@ theorem nonempty_diffeomorph_regularSublevel {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
       (n := ((r - 1 : ℕ) : ℕ∞))).mpr
     have hval := (regularSublevel_contMDiff_val (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular (by omega) j hj hf hφ hF1
+      (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular (by omega) j hj hf hφ hF1
         (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-      (DifferentialGeometry.Topology.Manifold.SmoothApproximation.source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (DifferentialGeometry.Topology.Manifold.RegularLevel.source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)).of_le
       (show (((r - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
     exact P.symm.contMDiff.comp (hjsymm.comp_contMDiff hval

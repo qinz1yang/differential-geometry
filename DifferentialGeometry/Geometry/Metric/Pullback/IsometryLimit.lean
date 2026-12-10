@@ -71,17 +71,17 @@ theorem pullbackMetric_eq_of_tendsto_smul {h₁ : SmoothRiemannianMetric 𝓘(�
     (hconv : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, MM2) x),
       Tendsto (fun k => lam k * (g k).inner x v w) atTop (𝓝 (h₁.inner x v w)))
     (φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N)
-    (hφ : ∀ᶠ k in atTop, Diffeomorph.pullbackMetric (g k) φ = g k) :
-    Diffeomorph.pullbackMetric h₁ φ = h₁ := by
+    (hφ : ∀ᶠ k in atTop, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g k) φ = g k) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h₁ φ = h₁ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   have hleft := hconv (φ x) (mfderiv 𝓘(ℝ, MM2) 𝓘(ℝ, MM2) φ x v)
     (mfderiv 𝓘(ℝ, MM2) 𝓘(ℝ, MM2) φ x w)
   have hseq : (fun k => lam k * (g k).inner (φ x) (mfderiv 𝓘(ℝ, MM2) 𝓘(ℝ, MM2) φ x v)
       (mfderiv 𝓘(ℝ, MM2) 𝓘(ℝ, MM2) φ x w)) =ᶠ[atTop] fun k => lam k * (g k).inner x v w := by
     filter_upwards [hφ] with k hk
-    rw [← Diffeomorph.pullbackMetric_inner, hk]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hk]
   exact tendsto_nhds_unique (hleft.congr' hseq) (hconv x v w)
 
 end DifferentialGeometry.Geometry

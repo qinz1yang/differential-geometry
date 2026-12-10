@@ -50,8 +50,8 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection.Realization
 open scoped Manifold ContDiff BigOperators
@@ -121,24 +121,24 @@ private theorem metricTraceFirstTwo0STensor_eq_sum_orthonormal
       ∑ i : Idx, T (metricTraceInput (I := I) (basis i) (basis i) tail) := by
   rw [metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
-      (identityInvMetric (Idx := Idx))
-      (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth)]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth)]
   unfold metricTrace0S2InBasis
-  simp [identityInvMetric, diagonalInvMetric]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
 
 omit [CompleteSpace E] [T2Space M] in
 theorem tensor0SFieldProduct_apply
     {s q : ℕ}
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) s)
-    (B : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) q)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) s)
+    (B : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) q)
     (x : M) :
-    tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x =
+    Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x =
       Tensor0SSpace.product (A x) (B x) := by
   apply tensor0SSpace_ext (s + q) x
   intro v
   change tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + q) x
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) v = _
-  unfold tensor0SFieldProduct MultilinearSection.product
+      (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) v = _
+  unfold Coordinates.tensor0SFieldProduct MultilinearSection.product
   change Bundle.continuousMultilinearMap.productFun
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x (A x))
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) q x (B x)) v = _
@@ -217,14 +217,14 @@ private theorem curvatureOperatorPairingAt_eq_sum_orthonormal
             a ![basis i, basis j] *
             b ![basis (tail 0), basis (tail 1)] := by
   rw [curvatureOperatorPairingAt,
-    DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis
-      (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth),
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 4 basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth),
     sum_curvatureOperatorSlotEquiv]
   refine congrArg (fun z => -(1 / 2 : Real) * z) ?_
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
   refine Finset.sum_congr rfl fun tail _ => ?_
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   rw [Tensor0SSpace.product_apply]
   let v : Fin 4 → TangentSpace I x :=
     fun q => basis (![i, j, tail 0, tail 1] q)
@@ -268,7 +268,7 @@ private theorem curvatureOperatorContractedTensorAt_skew
   classical
   let addV : AddCommGroup (TangentSpace I x) := inferInstance
   let modV : Module Real (TangentSpace I x) := inferInstance
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ addV modV D.toCore
@@ -352,7 +352,7 @@ private theorem curvatureOperatorContractedFormAt_toMultilinear
 
 noncomputable def twoFormTensorSection
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2) :
-    Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 2 := by
+    Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 2 := by
   letI := tensor0SBundleTopology (I := I) (M := M) 2
   exact a.toMultilinearSection
 
@@ -366,20 +366,20 @@ private theorem twoFormTensorSection_apply
 
 private noncomputable def curvatureOperatorContractedSection
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2) :
     MultilinearSection Real E I (TangentSpace I : M → Type _) ∞ 2 :=
   (-1 / 2 : Real) •
     metricTraceFirstTwoField (I := I) (M := M) g
       (metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) curvatureOperatorInterleave
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) curvatureOperatorInterleave
+          (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A
             (twoFormTensorSection (I := I) a))))
 
 omit [CompleteSpace E] [T2Space M] in
 private theorem curvatureOperatorContractedSection_apply
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2)
     (x : M) :
     curvatureOperatorContractedSection (I := I) g A a x =
@@ -388,16 +388,16 @@ private theorem curvatureOperatorContractedSection_apply
   change (-1 / 2 : Real) •
       metricTraceFirstTwoField (I := I) (M := M) g
         (metricTraceFirstTwoField (I := I) (M := M) g
-          (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) curvatureOperatorInterleave
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) A
+          (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) curvatureOperatorInterleave
+            (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A
               (twoFormTensorSection (I := I) a)))) x = _
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwoField_apply,
-    Tensor0SField.domDomCongr_apply]
+    Coordinates.Field.Tensor0SField.domDomCongr_apply]
   rw [tensor0SFieldProduct_apply, twoFormTensorSection_apply]
 
 private noncomputable def curvatureOperatorAppliedSection
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2) :
     AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2 :=
   (curvatureOperatorContractedSection (I := I) g A a).alternatization
@@ -405,7 +405,7 @@ private noncomputable def curvatureOperatorAppliedSection
 omit [CompleteSpace E] [T2Space M] in
 private theorem curvatureOperatorAppliedSection_apply
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2)
     (x : M) :
@@ -443,14 +443,14 @@ private theorem curvatureOperatorContractedTensorAt_pairing
     (A : Tensor0SSpace 4 I x)
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (a b : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
-    inner0S (I := I) g x 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
         (curvatureOperatorContractedTensorAt (I := I) g x A a)
         (twoFormTensorAt (I := I) b) =
       curvatureOperatorPairingAt (I := I) g x ⟨A, hA⟩ a b := by
   classical
   let addV : AddCommGroup (TangentSpace I x) := inferInstance
   let modV : Module Real (TangentSpace I x) := inferInstance
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ addV modV D.toCore
@@ -465,10 +465,10 @@ private theorem curvatureOperatorContractedTensorAt_pairing
     change D.inner (basis i) (basis j) = if i = j then (1 : Real) else 0
     rw [← D.toCore_inner]
     exact basis.inner_eq_ite i j
-  have hinv := metricInverseInBasis_identity_of_orthonormal
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     (I := I) g basis.toBasis horth
   have hleft :
-      inner0S (I := I) g x 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
           (curvatureOperatorContractedTensorAt (I := I) g x A a)
           (twoFormTensorAt (I := I) b) =
         (-1 / 2 : Real) *
@@ -477,8 +477,8 @@ private theorem curvatureOperatorContractedTensorAt_pairing
               A ![basis i, basis j, basis (tail 0), basis (tail 1)] *
                 a ![basis i, basis j] *
                 b ![basis (tail 0), basis (tail 1)] := by
-    rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis.toBasis hinv]
-    simp only [component0S_apply, twoFormTensorAt_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 2 basis.toBasis hinv]
+    simp only [Coordinates.component0S_apply, twoFormTensorAt_apply]
     simp_rw [curvatureOperatorContractedTensorAt_apply_orthonormal
       (I := I) g x basis.toBasis horth]
     rw [Finset.mul_sum]
@@ -579,7 +579,7 @@ theorem curvatureOperatorEndomorphismAt_elementaryCovector_apply
 
 noncomputable def curvatureOperatorEndomorphismField
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     ∀ x : M, (TangentSpace I x [⋀^Fin 2]→L[Real] Real) →L[Real]
       TangentSpace I x [⋀^Fin 2]→L[Real] Real :=
@@ -588,7 +588,7 @@ noncomputable def curvatureOperatorEndomorphismField
 omit [CompleteSpace E] [T2Space M] in
 @[simp] theorem curvatureOperatorEndomorphismField_apply
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (x : M) :
     curvatureOperatorEndomorphismField (I := I) g A hA x =
@@ -598,7 +598,7 @@ omit [CompleteSpace E] [T2Space M] in
 omit [CompleteSpace E] in
 theorem curvatureOperatorEndomorphismField_contMDiff
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     ContMDiff I
       (I.prod 𝓘(Real,
@@ -624,7 +624,7 @@ theorem curvatureOperatorEndomorphismField_contMDiff
 
 noncomputable def curvatureOperatorImageSubbundle
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (k : ℕ)
     (hrank : ∀ x, Module.finrank Real
@@ -644,7 +644,7 @@ noncomputable def curvatureOperatorImageSubbundle
 omit [CompleteSpace E] in
 @[simp] theorem curvatureOperatorImageSubbundle_fiber
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (k : ℕ)
     (hrank : ∀ x, Module.finrank Real
@@ -660,7 +660,7 @@ omit [CompleteSpace E] in
 omit [CompleteSpace E] in
 @[simp] theorem curvatureOperatorImageSubbundle_rank
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (k : ℕ)
     (hrank : ∀ x, Module.finrank Real

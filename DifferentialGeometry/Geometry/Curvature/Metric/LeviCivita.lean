@@ -12,11 +12,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Tensor.Coordinates
+open Bundle Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+  DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 open CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -59,9 +58,9 @@ theorem connectionRiemannCurvatureField_tangentConst_eq_riemannOp
     [ContMDiffCovariantDerivative cov ∞]
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)
     (x : M) (X Y Z : TangentSpace I x) :
-    connectionRiemannCurvatureField cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x
+    connectionRiemannCurvatureField cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x
       = riemannOp cov x X Y Z := by
   obtain ⟨Xc, hXc, hXcx⟩ :=
     exists_contMDiffSection_eventuallyEq_tangentConstAt (I := I) x X
@@ -92,7 +91,7 @@ theorem ricciCurvatureAt_leviCivita_apply_eq_ricciTensor
   change ricciFromRm13At
       (riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₂ x) (vec2 v w) =
     ricciTensor (I := I) g x v w
-  rw [ricciFromRm13At_apply_basis_trace (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
+  rw [ricciFromRm13At_apply_basis_trace (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x)
       (riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₂ x) v w]
   rw [ricciTensor_apply_basisSum]
   refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -120,9 +119,9 @@ theorem metricScalarAt_eq_zero_of_ricciTensor_eq_zero
     (hRic : ∀ v w : TangentSpace I x, ricciTensor (I := I) g x v w = 0) :
     metricScalarAt (I := I) g x = 0 := by
   have hRicci : metricRicciAt (I := I) g x = 0 := by
-    apply Tensor0SBundle.ext0S_basis (centeredChartTangentBasis (I := I) x)
+    apply DifferentialGeometry.Geometry.TensorField.Coordinates.ext0S_basis (centeredChartTangentBasis (I := I) x)
     intro slots
-    simp only [Tensor0SBundle.component0S_apply]
+    simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply]
     change metricRicciAt (I := I) g x
       (fun a : Fin 2 => centeredChartTangentBasis (I := I) x (slots a)) = 0
     have hslots :
@@ -135,7 +134,7 @@ theorem metricScalarAt_eq_zero_of_ricciTensor_eq_zero
     rw [hslots, metricRicciAt_apply_eq_ricciTensor]
     exact hRic _ _
   rw [metricScalarAt_def, hRicci]
-  rw [show (0 : Tensor0SBundle.Tensor0SSpace 2 I x) =
+  rw [show (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) =
       (0 : Real) • Geometry.Operator.metricTensor0S (I := I) g x by simp,
     Geometry.Operator.metricTracePair0SAt_smul]
   ring

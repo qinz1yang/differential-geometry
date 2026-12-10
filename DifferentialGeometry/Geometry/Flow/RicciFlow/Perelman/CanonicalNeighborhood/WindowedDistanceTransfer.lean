@@ -14,9 +14,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -25,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.metricDistance_embedding_bounds
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
@@ -36,16 +35,16 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
     {y z : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (hz : z ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho) :
-    Real.sqrt (1 - delta) * Geometry.Metric.metricDistance (W.model.S.metric 0) y z ≤
-        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
+    Real.sqrt (1 - delta) * DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z ≤
+        Real.sqrt (S.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ∧
-      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
+      Real.sqrt (S.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ≤
-        Real.sqrt (1 + delta) * Geometry.Metric.metricDistance (W.model.S.metric 0) y z := by
+        Real.sqrt (1 + delta) * DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z := by
   let g := W.model.S.metric 0
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
   have hcomplete : RiemannianMetricComplete g :=
-    ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
   have hc : IsCompact (riemannianClosedBallOf g W.model.basepoint (modelRadius delta)) :=
     RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint _
   have hsource : riemannianClosedBallOf g W.model.basepoint (modelRadius delta) ⊆
@@ -55,12 +54,12 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hequiv : ∀ a ∈ riemannianClosedBallOf g W.model.basepoint (modelRadius delta),
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel a,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel a,
       (1 - delta) * g.inner a v v ≤
-          ghat.inner (W.embedding a) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding a v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding a v) ∧
-        ghat.inner (W.embedding a) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding a v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding a v) ≤ (1 + delta) * g.inner a v v := by
+          ghat.inner (W.embedding a) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding a v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding a v) ∧
+        ghat.inner (W.embedding a) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding a v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding a v) ≤ (1 + delta) * g.inner a v v := by
     intro a ha v
     have h := W.comparison.equivalence 0 ht0 a ha v
     rw [W.comparison.pullback_eq 0 a ha (fun _ => v)] at h
@@ -69,11 +68,11 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
     exact inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have h := Geometry.Comparison.crossModel_toReal_transfer g ghat W.embedding W.model.basepoint hR
     W.eps_pos.le W.eps_lt_one hrho hc hsource hequiv hroom y hy z hz
-  change Real.sqrt (1 - delta) * Geometry.Metric.metricDistance g y z ≤
-      Geometry.Metric.metricDistance ghat (W.embedding y) (W.embedding z) ∧
-    Geometry.Metric.metricDistance ghat (W.embedding y) (W.embedding z) ≤
-      Real.sqrt (1 + delta) * Geometry.Metric.metricDistance g y z at h
-  simpa only [g, ghat, rescaledMetric, parabolicTime_zero, Geometry.Metric.metricDistance, edistOf_scale,
+  change Real.sqrt (1 - delta) * DifferentialGeometry.Geometry.Neck.metricDistance g y z ≤
+      DifferentialGeometry.Geometry.Neck.metricDistance ghat (W.embedding y) (W.embedding z) ∧
+    DifferentialGeometry.Geometry.Neck.metricDistance ghat (W.embedding y) (W.embedding z) ≤
+      Real.sqrt (1 + delta) * DifferentialGeometry.Geometry.Neck.metricDistance g y z at h
+  simpa only [g, ghat, rescaledMetric, parabolicTime_zero, DifferentialGeometry.Geometry.Neck.metricDistance, edistOf_scale,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] using h
 
 theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
@@ -83,12 +82,12 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
     {y z : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (hz : z ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho) :
-    Geometry.Metric.metricDistance (W.model.S.metric 0) y z / 2 ≤
-        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
+    DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z / 2 ≤
+        Real.sqrt (S.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ∧
-      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
+      Real.sqrt (S.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ≤
-        2 * Geometry.Metric.metricDistance (W.model.S.metric 0) y z := by
+        2 * DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z := by
   have hminus : 0 < 1 - delta := by linarith
   have hplus : 0 ≤ 1 + delta := by linarith [W.eps_pos]
   have hsminus : 0 < Real.sqrt (1 - delta) := Real.sqrt_pos.mpr hminus
@@ -105,7 +104,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
       _ = Real.sqrt (1 - delta) * (6 * rho) := by ring
       _ < _ := mul_lt_mul_of_pos_left hroom hsminus
   obtain ⟨hlower, hupper⟩ := W.metricDistance_embedding_bounds hrho hroom' hy hz
-  have hdist : 0 ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) y z := ENNReal.toReal_nonneg
+  have hdist : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z := ENNReal.toReal_nonneg
   have hlow : 1 / 2 ≤ Real.sqrt (1 - delta) := by nlinarith
   have hupp : Real.sqrt (1 + delta) ≤ 2 := by nlinarith
   constructor
@@ -121,16 +120,16 @@ theorem WindowedModelWitness.metricDistance_image_bounds
     (hball : A ⊆
       riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (hdepth : ∀ y ∈ A,
-      2 * H ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y)
+      2 * H ≤ DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) W.model.basepoint y)
     (hdiam : ∀ y ∈ A,
       ∀ z ∈ A,
-      2 * Geometry.Metric.metricDistance (W.model.S.metric 0) y z ≤ C) :
+      2 * DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) y z ≤ C) :
     A ⊆ W.embedding.source ∧
       (∀ y ∈ W.embedding '' A,
-      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) ∧
+      H / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y) ∧
       ∀ y ∈ W.embedding '' A,
         ∀ z ∈ W.embedding '' A,
-        Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
+        DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
   have hQ : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.scalar_pos
   have hbase : W.model.basepoint ∈ riemannianClosedBallOf
       (W.model.S.metric 0) W.model.basepoint rho := by

@@ -18,39 +18,39 @@ universe u
 
 theorem exists_surgery_with_decaying_accuracy_of_existence_core
     (hE : ∃ C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants,
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
-      ∃ (pBase : CutoffParameters) (base : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g 0 1),
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
+      ∃ (pBase : CutoffParameters) (base : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g 0 1),
         base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
         ∀ (budget : ∀ (n : ℕ)
-        (L : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g
+        (L : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g
           (DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
-        DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
           (L.native.stage (Fin.last L.native.eventCount))
           (L.native.initialMetric (Fin.last L.native.eventCount))
           ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) → ℝ → ℝ),
         (∀ n L future r, 0 < budget n L future r) →
-      ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+      ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
         S.state 0 = base ∧
-        ∀ n, ∃ (future : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        ∀ n, ∃ (future : DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
             ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
             ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))
             ((3 : ℝ) ^ (n + 1) -
               (S.state n).history.time (Fin.last (S.state n).history.eventCount))) (r : ℝ),
           0 < r ∧ (S.state (n + 1)).radius = r ∧
           HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hP6 : ∀ (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) (pBase : CutoffParameters)
-      (base : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g 0 1),
+      (base : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g 0 1),
       ∃ (budget : ∀ (n : ℕ)
-        (L : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g
+        (L : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g
           (DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
-        DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
           (L.native.stage (Fin.last L.native.eventCount))
           (L.native.initialMetric (Fin.last L.native.eventCount))
           ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) → ℝ → ℝ),
         (∀ n L future r, 0 < budget n L future r) ∧
-        ∀ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g, S.state 0 = base →
-          (∀ n, ∃ (future : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        ∀ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g, S.state 0 = base →
+          (∀ n, ∃ (future : DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
               ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
               ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))
               ((3 : ℝ) ^ (n + 1) -
@@ -71,19 +71,19 @@ theorem exists_surgery_with_decaying_accuracy_of_existence_core
   exact exists_surgery_with_decaying_accuracy_of_chain S (hS8 S hS0 hS)
 
 theorem exists_surgery_with_decaying_accuracy_of_existence
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hP6 : ∀ (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) (pBase : CutoffParameters)
-      (base : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g 0 1),
+      (base : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g 0 1),
       ∃ (budget : ∀ (n : ℕ)
-        (L : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g
+        (L : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState pBase C P g
           (DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
-        DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
           (L.native.stage (Fin.last L.native.eventCount))
           (L.native.initialMetric (Fin.last L.native.eventCount))
           ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) → ℝ → ℝ),
         (∀ n L future r, 0 < budget n L future r) ∧
-        ∀ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g, S.state 0 = base →
-          (∀ n, ∃ (future : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthPreparedClass pBase C
+        ∀ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g, S.state 0 = base →
+          (∀ n, ∃ (future : DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass pBase C
               ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
               ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))
               ((3 : ℝ) ^ (n + 1) -
@@ -98,12 +98,12 @@ theorem exists_surgery_with_decaying_accuracy_of_existence
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
   exists_surgery_with_decaying_accuracy_of_existence_core
-    DifferentialGeometry.RicciFlow.Surgery.exists_prepared_spatial_chains_from_initial.{u} P g hP6
+    DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial.exists_prepared_spatial_chains_from_initial.{u} P g hP6
 
 theorem exists_surgery_with_decaying_accuracy_of_existence_allChains
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hP6 : ∀ (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) (pBase : CutoffParameters)
-      (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g),
+      (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g),
       ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
         LargerBallScalarLargeSupply F (chainDiagonal S).delta
           (diagonalAccuracy (chainDiagonal S).delta)) :

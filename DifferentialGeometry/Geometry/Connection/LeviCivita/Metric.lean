@@ -21,8 +21,8 @@ noncomputable def leviCivitaConnection (g : SmoothRiemannianMetric I M) :
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   CovariantDerivative.leviCivitaConnection I M
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem leviCivitaConnection_isMetricCompatible (g : SmoothRiemannianMetric I M) :
     IsMetricCompatible (leviCivitaConnection g) g := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -44,8 +44,8 @@ theorem leviCivitaConnection_isLeviCivita (g : SmoothRiemannianMetric I M) :
     IsLeviCivita (leviCivitaConnection g) g :=
   ⟨leviCivitaConnection_isMetricCompatible g, leviCivitaConnection_isTorsionFree g⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem leviCivitaConnection_inner_eq_koszulScalar
     (g : SmoothRiemannianMetric I M)
     (X Y Z : (p : M) → TangentSpace I p) (x : M)
@@ -73,10 +73,10 @@ theorem leviCivitaConnection_inner_eq_koszulScalar_tangent
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :
     g.inner x (leviCivitaConnection g Y x (X x)) v =
-      (1 / 2 : ℝ) * koszulScalar g X Y (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x := by
-  have h := leviCivitaConnection_inner_eq_koszulScalar g X Y (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x
+      (1 / 2 : ℝ) * koszulScalar g X Y (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x := by
+  have h := leviCivitaConnection_inner_eq_koszulScalar g X Y (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x
     hX hY (DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self x v)
-  simpa only [TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt] using h
+  simpa only [TensorNabla.tangentConstInChart_self_continuousLinearMapAt] using h
 
 theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

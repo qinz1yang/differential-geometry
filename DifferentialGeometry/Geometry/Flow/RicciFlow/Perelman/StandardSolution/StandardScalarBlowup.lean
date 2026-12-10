@@ -12,24 +12,24 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolutio
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardScalarBlowup.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 open DifferentialGeometry.RicciFlow (nonempty_standard_tangent_orientation)
 open DifferentialGeometry.RicciFlow (regular_on_Ioo_of_Icc_subset_domain)
 
 private theorem standard_high_scalar_gradient_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : StandardScalarBlowup.E3) (t : ℝ),
+      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
         ∀ v : TangentSpace (𝓡 3) x,
-          |scalarDifferential S.toSolutionOn t x v| ≤
+          |Evolution.Curvature.scalarDifferential S.toSolutionOn t x v| ≤
             2 * C * metricScalarAt (S.metric t) x * Real.sqrt (metricScalarAt (S.metric t) x) *
               Real.sqrt ((S.metric t).inner x v v) := by
   obtain ⟨C, hC, hderiv⟩ := exists_windowedModelWitness_scalar_derivative_bounds
@@ -46,7 +46,7 @@ private theorem standard_high_scalar_gradient_bound :
 
 private theorem PartialStandardSolution.metric_le_initial
     (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain)
-    (x : StandardScalarBlowup.E3) (v : TangentSpace (𝓡 3) x) :
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (v : TangentSpace (𝓡 3) x) :
     (S.metric t).inner x v v ≤ (S.metric 0).inner x v v := by
   have ht' := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hslab : Icc 0 t ⊆ S.domain := fun s hs =>
@@ -55,7 +55,7 @@ private theorem PartialStandardSolution.metric_le_initial
   have hreg : Ioo 0 t ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular := fun s hs =>
     (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt ht'.2⟩
-  have hanti := Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+  have hanti := RicciFlow.Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
     S.toSolutionOn S.isSolutionOn hslab hreg
     (fun s hs y w => by
       change 0 ≤ metricRicciAt (S.metric s) y (vec2 w w)
@@ -66,10 +66,10 @@ private theorem PartialStandardSolution.metric_le_initial
 theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_sequence
     (S : PartialStandardSolution) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTl : ENNReal.ofReal T ≤ S.lifetime)
-    (x : StandardScalarBlowup.E3) (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ico 0 T)
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ico 0 T)
     (hlim : Tendsto time atTop (𝓝 T))
     {B : ℝ} (hB : ∀ᶠ n in atTop, metricScalarAt (S.metric (time n)) x ≤ B) :
-    x ∈ terminalRegularRegion S.metric 0 T := by
+    x ∈ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T := by
   have hdomain (s : ℝ) (hs : s ∈ Ico 0 T) : s ∈ S.domain :=
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hs.1).mpr hs.2).trans_le hTl⟩
@@ -98,9 +98,9 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_sequ
   have hBQ : 2 * B ≤ Q := (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one)
   let r := localPropagationRadius C / Real.sqrt Q
   have hr : 0 < r := div_pos (localPropagationRadius_pos hC.le) (Real.sqrt_pos.mpr hQ)
-  let U : TopologicalSpace.Opens StandardScalarBlowup.E3 :=
+  let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 :=
     ⟨{y | riemannianEDistOf (S.metric 0) x y < ENNReal.ofReal r},
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric 0) x) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric 0) x) continuous_const⟩
   have hxU : x ∈ U := by
     change riemannianEDistOf (S.metric 0) x x < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
@@ -113,7 +113,7 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_sequ
     apply scalar_le_on_ball_of_gradient_bound S.toSolutionOn hC.le hQ
     · intro z hz v
       change 2 * Q ≤ metricScalarAt (S.metric s) z at hz
-      change |scalarDifferential S.toSolutionOn s z v| ≤
+      change |Evolution.Curvature.scalarDifferential S.toSolutionOn s z v| ≤
         2 * C * (metricScalarAt (S.metric s) z * Real.sqrt (metricScalarAt (S.metric s) z)) *
           Real.sqrt ((S.metric s).inner z v v)
       have hb := hgradient S z s (hdomain s hsT) hs.1 (hs.2.trans_le hT1)
@@ -133,11 +133,11 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_sequ
 theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_at_tendsto
     (S : PartialStandardSolution) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTl : ENNReal.ofReal T ≤ S.lifetime)
-    (x : StandardScalarBlowup.E3) (point : ℕ → StandardScalarBlowup.E3) (hpoint : Tendsto point atTop (𝓝 x))
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (hpoint : Tendsto point atTop (𝓝 x))
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ico 0 T)
     (hlim : Tendsto time atTop (𝓝 T))
     {B : ℝ} (hB : ∀ᶠ n in atTop, metricScalarAt (S.metric (time n)) (point n) ≤ B) :
-    x ∈ terminalRegularRegion S.metric 0 T := by
+    x ∈ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T := by
   have hdomain (s : ℝ) (hs : s ∈ Ico 0 T) : s ∈ S.domain :=
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hs.1).mpr hs.2).trans_le hTl⟩
@@ -150,7 +150,7 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_at_t
   let r := localPropagationRadius C / Real.sqrt Q
   have hr : 0 < r := div_pos (localPropagationRadius_pos hC.le) (Real.sqrt_pos.mpr hQ)
   have hdist : Tendsto (fun n => riemannianEDistOf (S.metric 0) x (point n)) atTop (𝓝 0) := by
-    have hc := (Geometry.Riemannian.continuous_riemannianEDist (S.metric 0) x).continuousAt.tendsto.comp hpoint
+    have hc := (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric 0) x).continuousAt.tendsto.comp hpoint
     change Tendsto (fun n => riemannianEDistOf (S.metric 0) x (point n)) atTop
       (𝓝 (riemannianEDistOf (S.metric 0) x x)) at hc
     simpa only [riemannianEDistOf_self] using hc
@@ -163,7 +163,7 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_at_t
   apply scalar_le_on_ball_of_gradient_bound S.toSolutionOn hC.le hQ
   · intro z hz v
     change 2 * Q ≤ metricScalarAt (S.metric (time n)) z at hz
-    change |scalarDifferential S.toSolutionOn (time n) z v| ≤
+    change |Evolution.Curvature.scalarDifferential S.toSolutionOn (time n) z v| ≤
       2 * C * (metricScalarAt (S.metric (time n)) z * Real.sqrt (metricScalarAt (S.metric (time n)) z)) *
         Real.sqrt ((S.metric (time n)).inner z v v)
     have hb := hgradient S z (time n) (hdomain _ (htime n)) hnLate.le
@@ -178,8 +178,8 @@ theorem PartialStandardSolution.mem_terminalRegularRegion_of_bounded_scalar_at_t
 theorem PartialStandardSolution.scalar_tendsto_atTop_at_nonregular_point
     (S : PartialStandardSolution) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTl : ENNReal.ofReal T ≤ S.lifetime)
-    (x : StandardScalarBlowup.E3) (hx : x ∉ terminalRegularRegion S.metric 0 T)
-    (point : ℕ → StandardScalarBlowup.E3) (hpoint : Tendsto point atTop (𝓝 x))
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (hx : x ∉ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T)
+    (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3) (hpoint : Tendsto point atTop (𝓝 x))
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ico 0 T)
     (hlim : Tendsto time atTop (𝓝 T)) :
     Tendsto (fun n => metricScalarAt (S.metric (time n)) (point n)) atTop atTop := by
@@ -195,18 +195,18 @@ theorem PartialStandardSolution.scalar_tendsto_atTop_at_nonregular_point
 
 section
 
-open _root_.MeasureTheory DifferentialGeometry.Integral.Measure
+open _root_.MeasureTheory DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-private local instance : MeasurableSpace StandardScalarBlowup.E3 := borel StandardScalarBlowup.E3
-private local instance : BorelSpace StandardScalarBlowup.E3 := ⟨rfl⟩
+private local instance : MeasurableSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 := borel DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3
+private local instance : BorelSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 := ⟨rfl⟩
 
 private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regular_point
     (S : PartialStandardSolution) {T : ℝ} (hT : 0 < T)
-    (hTl : ENNReal.ofReal T ≤ S.lifetime) {y : StandardScalarBlowup.E3}
-    (hy : y ∈ terminalRegularRegion S.metric 0 T) :
+    (hTl : ENNReal.ofReal T ≤ S.lifetime) {y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3}
+    (hy : y ∈ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T) :
     ∃ r v a : ℝ, 0 < r ∧ r ≤ 1 ∧ 0 < v ∧ a ∈ Ico 0 T ∧
       ∀ t ∈ Ico a T, ENNReal.ofReal v ≤
-        riemannianVolumeMeasure (𝓡 3) StandardScalarBlowup.E3 (S.metric t) (Metric.ball y r) := by
+        riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 (S.metric t) (Metric.ball y r) := by
   obtain ⟨U, hyU, a, ha, K, hK, hbound⟩ := hy
   obtain ⟨r₀, hr₀, hball⟩ := Metric.isOpen_iff.mp U.isOpen y hyU
   let r := min r₀ 1
@@ -218,7 +218,7 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
   let V := Real.sqrt (Λ ^ 3)
   have hΛ : 0 < Λ := Real.exp_pos _
   have hV : 0 < V := by dsimp [V]; positivity
-  let μ := riemannianVolumeMeasure (𝓡 3) StandardScalarBlowup.E3 (S.metric a)
+  let μ := riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 (S.metric a)
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
   have hpos : 0 < μ B := Metric.isOpen_ball.measure_pos μ ⟨y, Metric.mem_ball_self hr⟩
   obtain ⟨c, _, hc, hcμ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hpos
@@ -251,7 +251,7 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
       (metric_inner_self_nonneg _ _ _))
   have hμ := volumeMeasure_restrict_le (S.metric t) (S.metric a) hΛ
     Metric.isOpen_ball.measurableSet hquad
-  have hcomp : μ B ≤ ENNReal.ofReal V * riemannianVolumeMeasure (𝓡 3) StandardScalarBlowup.E3 (S.metric t) B := by
+  have hcomp : μ B ≤ ENNReal.ofReal V * riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 (S.metric t) B := by
     simpa only [Measure.restrict_apply_univ, smul_apply, smul_eq_mul,
       finrank_euclideanSpace, Fintype.card_fin, V] using hμ univ
   rw [ENNReal.ofReal_div_of_pos hV]
@@ -261,13 +261,13 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
 theorem PartialStandardSolution.terminalRegularRegion_eq_bot_or_top
     (S : PartialStandardSolution) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (hTl : ENNReal.ofReal T ≤ S.lifetime) :
-    terminalRegularRegion S.metric 0 T = ⊥ ∨ terminalRegularRegion S.metric 0 T = ⊤ := by
-  by_cases htop : terminalRegularRegion S.metric 0 T = ⊤
+    DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T = ⊥ ∨ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T = ⊤ := by
+  by_cases htop : DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T = ⊤
   · exact Or.inr htop
   left
   apply bot_unique
   intro y hy
-  obtain ⟨x, hx⟩ : ∃ x : StandardScalarBlowup.E3, x ∉ terminalRegularRegion S.metric 0 T := by
+  obtain ⟨x, hx⟩ : ∃ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3, x ∉ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 T := by
     by_contra h
     apply htop
     apply top_unique
@@ -303,7 +303,7 @@ theorem PartialStandardSolution.terminalRegularRegion_eq_bot_or_top
   have hcollapse := standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top
     (fun _ : ℕ => S) (fun _ => x) time hdomain (half_pos hT) hlate hblow hD
   have hpositive : ∀ᶠ n in atTop, ENNReal.ofReal v ≤
-      riemannianVolumeMeasure (𝓡 3) StandardScalarBlowup.E3 (S.metric (time n))
+      riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3 (S.metric (time n))
         (riemannianBallOf (S.metric (time n)) x D) := by
     filter_upwards [htimeLimit.eventually (Ioi_mem_nhds ha.2)] with n hn
     apply (hvolume (time n) ⟨hn.le, (htime n).2⟩).trans
@@ -337,7 +337,7 @@ private theorem standard_scalar_lower_bound_of_inverse_max_bound
 
 theorem exists_standard_scalar_lower_bound_at_nonregular_point :
     ∃ c : ℝ, 0 < c ∧ ∀ (S : PartialStandardSolution), 1 ≤ S.lifetime →
-      ∀ (x : StandardScalarBlowup.E3), x ∉ terminalRegularRegion S.metric 0 1 →
+      ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3), x ∉ DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric 0 1 →
         ∀ t ∈ Ico (0 : ℝ) 1, c / (1 - t) ≤ metricScalarAt (S.metric t) x := by
   obtain ⟨C, hC, hderivative⟩ := exists_standard_high_scalar_time_derivative_bound
   obtain ⟨Q₀, hQ₀, hderiv⟩ := hderivative (1 / 2) (by norm_num)
@@ -406,7 +406,7 @@ theorem exists_standard_scalar_lower_bound_at_nonregular_point :
 theorem exists_standard_scalar_bound_on_ball_of_scalar_le
     {tau : ℝ} (htau : 0 < tau) (A : ℝ) :
     ∃ r B : ℝ, 0 < r ∧ 0 < B ∧ ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → tau ≤ t → t < 1 → ∀ x : StandardScalarBlowup.E3,
+      t ∈ S.domain → tau ≤ t → t < 1 → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup.E3,
         metricScalarAt (S.metric t) x ≤ A →
         ∀ y ∈ riemannianClosedBallOf (S.metric t) x r,
           metricScalarAt (S.metric t) y ≤ B := by
@@ -423,7 +423,7 @@ theorem exists_standard_scalar_bound_on_ball_of_scalar_le
   apply scalar_le_on_ball_of_gradient_bound S.toSolutionOn hC.le hQ
   · intro z hz v
     change 2 * Q ≤ metricScalarAt (S.metric t) z at hz
-    change |scalarDifferential S.toSolutionOn t z v| ≤
+    change |Evolution.Curvature.scalarDifferential S.toSolutionOn t z v| ≤
       2 * C * (metricScalarAt (S.metric t) z * Real.sqrt (metricScalarAt (S.metric t) z)) *
         Real.sqrt ((S.metric t).inner z v v)
     have hb := hgradient S z t ht htaut ht1 (hQ₀Q.trans (by linarith)) v

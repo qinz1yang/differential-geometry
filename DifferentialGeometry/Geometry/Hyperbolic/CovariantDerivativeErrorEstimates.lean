@@ -10,7 +10,7 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -22,24 +22,24 @@ theorem covariantDerivative_comparison_pointwise
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
     (f : H.Carrier → H'.Carrier) (hΦf : (Φ : H.Carrier → H'.Carrier) = f) (a : ℕ)
     (x : (⟨Φ.source, Φ.open_source⟩ : Opens H.Carrier)) :
-    CheegerGromovCompactness.metricDerivNorm a
-      (DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn Φ
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ
         ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩) x =
     ckErr H H'.metric 1 f a (x : H.Carrier) := by
-  let A : (p : H.Carrier) → Tensor0SSpace 2 (𝓡 3) p := fun p =>
+  let A : (p : H.Carrier) → TensorField.Tensor0SSpace 2 (𝓡 3) p := fun p =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
       ((1 : ℝ) • localPullInner H'.metric f p - H.metric.inner p)).uncurryLeft
   have hA : ∀ (y : (⟨Φ.source, Φ.open_source⟩ : Opens H.Carrier))
       (v : Fin 2 → TangentSpace (𝓡 3) y),
-      (metricTensorField (DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn Φ
+      (metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ
           ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric) -
         metricTensorField (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)) y v =
         A (y : H.Carrier) v := by
     intro y v
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-      metricTensorField_apply, DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn_inner,
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.sub_apply,
+      metricTensorField_apply, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     change _ = (((1 : ℝ) • localPullInner H'.metric f (y : H.Carrier) -
       H.metric.inner (y : H.Carrier) : TangentSpace (𝓡 3) (y : H.Carrier) →L[ℝ]
@@ -47,7 +47,7 @@ theorem covariantDerivative_comparison_pointwise
     rw [← hΦf]
     simp only [one_smul]
     rfl
-  exact CheegerGromovCompactness.metricDerivNorm_eq_raw_on_open H.metric
+  exact DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_eq_raw_on_open H.metric
     ⟨Φ.source, Φ.open_source⟩ _ A hA a x
 
 theorem covariantDerivative_comparison_chain
@@ -56,11 +56,11 @@ theorem covariantDerivative_comparison_chain
     (f : H.Carrier → H'.Carrier) (hΦf : (Φ : H.Carrier → H'.Carrier) = f)
     (K : Set H.Carrier) (N : ℕ) (ε : ℕ → ℝ)
     (herr : ∀ a : ℕ, a ≤ N → ∀ p ∈ K, ckErr H H'.metric 1 f a p ≤ ε a) :
-    DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn Φ K N H.metric H'.metric ≤
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricCkErrorOn Φ K N H.metric H'.metric ≤
       ∑ a ∈ Finset.range (N + 1), ENNReal.ofReal (((a.factorial : ℝ))⁻¹ * ε a) := by
-  apply DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn_le_sum_of_metricDerivErrorOn_le Φ
+  apply DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricCkErrorOn_le_sum_of_metricDerivErrorOn_le Φ
   intro a ha
-  dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
+  dsimp only [DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricDerivErrorOn]
   refine iSup₂_le fun x hx => ?_
   rw [covariantDerivative_comparison_pointwise H H' Φ f hΦf a x]
   exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
@@ -73,12 +73,12 @@ theorem isMetricApproximationOn_of_ckErr_chain
     (hε0 : ∀ a : ℕ, a ≤ N → 0 ≤ ε a)
     (hsum : ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹ * ε a < ξ)
     (herr : ∀ a : ℕ, a ≤ N → ∀ p ∈ K, ckErr H H'.metric 1 f a p ≤ ε a) :
-    DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ K N ξ
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ K N ξ
       H.metric H'.metric := by
-  apply DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
+  apply DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
     Φ hK hε0 hsum
   intro a ha
-  dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
+  dsimp only [DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricDerivErrorOn]
   refine iSup₂_le fun x hx => ?_
   rw [covariantDerivative_comparison_pointwise H H' Φ f hΦf a x]
   exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
@@ -109,12 +109,12 @@ theorem ckErr_le_of_isMetricApproximationOn
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
     (f : H.Carrier → H'.Carrier) (hΦf : (Φ : H.Carrier → H'.Carrier) = f)
     (K : Set H.Carrier) (N : ℕ) {ξ : ℝ}
-    (h : DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ K N ξ
+    (h : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ K N ξ
       H.metric H'.metric)
     (a : ℕ) (ha : a ≤ N) (p : H.Carrier) (hp : p ∈ K) :
     ckErr H H'.metric 1 f a p ≤ (a.factorial : ℝ) * ξ := by
   have hle :=
-    DifferentialGeometry.PartialDiffeomorph.metricDerivNorm_le_factorial_mul_of_isMetricApproximationOn
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricDerivNorm_le_factorial_mul_of_isMetricApproximationOn
       (Φ := Φ) (K := K) (k := N) (ξ := ξ) (g := H.metric) (h := H'.metric) h a ha hp
   simpa only [covariantDerivative_comparison_pointwise H H' Φ f hΦf a
     ⟨p, h.1 hp⟩] using hle

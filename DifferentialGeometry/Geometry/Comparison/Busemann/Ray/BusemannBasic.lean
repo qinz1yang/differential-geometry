@@ -18,7 +18,7 @@ noncomputable section
 open Set Filter
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {X : Type*} [MetricSpace X]
 
@@ -123,7 +123,7 @@ theorem tendstoUniformlyOn_busemannApprox {c : ℝ≥0 → X} (hc : Isometry c)
     (lipschitzWith_busemann hc).continuous.continuousOn
     (fun x _ => tendsto_busemannApprox hc x)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 
 section MetricOppositeRaysMerge
@@ -134,7 +134,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {X : Type*} [MetricSpace X]
 
@@ -232,7 +232,7 @@ theorem exists_isometry_of_opposite_minimizing_rays {alpha beta : ℝ → X} {p 
   · intro t ht
     exact oppositeRayLine_neg_of_nonneg hcenter ht
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 

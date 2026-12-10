@@ -23,113 +23,112 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diagonal_projection_translate
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M) (a : ℝ) :
-    ∃ e : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞,
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_partialDiffeomorph_diagonal_projection_translate
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M) (a : ℝ) :
+    ∃ e : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder M ∞,
       e.source = univ ×ˢ Ioi (-a) ∧
-      e.target = (fun z : Neck.Cylinder => d (cylinderDiagonalQuotientMap (z.1, z.2 + a))) ''
+      e.target = (fun z : Neck.Cylinder => d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + a))) ''
         (univ ×ˢ Ioi (-a)) ∧
-      ∀ z : Neck.Cylinder, e z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
-  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
-  have hj : IsLocalDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ j :=
+      ∀ z : Neck.Cylinder, e z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
+  let j : Neck.Cylinder → M := (d ∘ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
+  have hj : IsLocalDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ j :=
     isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
+      (isLocalDiffeomorph_comp d.isLocalDiffeomorph DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (Metric.Cylinder.cylinderLineTranslation a).isLocalDiffeomorph
   have hinj : InjOn j (univ ×ˢ Ioi (-a)) := by
     intro z hz w hw heq
-    have hq : cylinderDiagonalQuotientMap (z.1, z.2 + a) =
-        cylinderDiagonalQuotientMap (w.1, w.2 + a) := d.injective heq
-    rcases cylinderDiagonalQuotientMap_eq_iff.mp hq with h | h
+    have hq : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + a) =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (w.1, w.2 + a) := d.injective heq
+    rcases DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp hq with h | h
     · exact (Metric.Cylinder.cylinderLineTranslation a).injective h
     · have hh := congrArg Prod.snd h
       change z.2 + a = -(w.2 + a) at hh
       have hz' : -a < z.2 := hz.2
       have hw' : -a < w.2 := hw.2
       linarith
-  obtain ⟨e, hs, ht, he⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨e, hs, ht, he⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hj.isLocalDiffeomorphOn _) (isOpen_univ.prod isOpen_Ioi)
     ⟨(ProjectiveSpace.sphereEquator 0, -a + 1), mem_univ _, by change -a < -a + 1; linarith⟩ hinj
   exact ⟨e, hs, ht, congrFun he⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_projection_translate
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.localPullMetric_diagonal_projection_translate
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     (a t : ℝ) (ht : t < 1)
-    (hmetric : localPullMetric (Diffeomorph.pullbackMetricCross g d) cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) :
-    let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
+    (hmetric : localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) :
+    let j : Neck.Cylinder → M := (d ∘ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
     let hj := isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
+      (isLocalDiffeomorph_comp d.isLocalDiffeomorph DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (Metric.Cylinder.cylinderLineTranslation a).isLocalDiffeomorph
     localPullMetric g j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   dsimp only
-  have hfun : localPullMetric g ((d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a)
+  have hfun : localPullMetric g ((d ∘ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a)
       (isLocalDiffeomorph_comp
-        (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
+        (isLocalDiffeomorph_comp d.isLocalDiffeomorph DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph)
         (Metric.Cylinder.cylinderLineTranslation a).isLocalDiffeomorph) =
-      Diffeomorph.pullbackMetricCross
-        (localPullMetric (Diffeomorph.pullbackMetricCross g d) cylinderDiagonalQuotientMap
-          cylinderDiagonalQuotientMap_isLocalDiffeomorph) (Metric.Cylinder.cylinderLineTranslation a) := by
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
-      Diffeomorph.pullbackMetricCross_eq_localPullMetric]
-    rw [localPullMetric_comp g d cylinderDiagonalQuotientMap d.isLocalDiffeomorph
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph
-        (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)]
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+          DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph) (Metric.Cylinder.cylinderLineTranslation a) := by
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+    rw [localPullMetric_comp g d DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap d.isLocalDiffeomorph
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+        (isLocalDiffeomorph_comp d.isLocalDiffeomorph DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph)]
     rw [localPullMetric_comp]
   rw [hfun, hmetric, Metric.Cylinder.scalarOneShrinkingCylinderMetric_pullback_lineTranslation]
 
 omit [SigmaCompactSpace M] in
 theorem exists_strongNeck_diagonal_projection_translate
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+      localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Sphere 2) (a : ℝ) (ha : eps⁻¹ ≤ a) :
-    ∃ nk : StrongNeck S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap (p, a))) 0,
+    ∃ nk : StrongNeck S Neck.ancientTimeInterval eps (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a))) 0,
       nk.center = p ∧ nk.map.source = univ ×ˢ Ioi (-a) ∧
-      ∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
-  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
+      ∀ z : Neck.Cylinder, nk.map z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
+  let j : Neck.Cylinder → M := (d ∘ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
   let hj := isLocalDiffeomorph_comp
-    (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
+    (isLocalDiffeomorph_comp d.isLocalDiffeomorph DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (Metric.Cylinder.cylinderLineTranslation a).isLocalDiffeomorph
   have hlocal (t : ℝ) (ht : t ≤ 0) : localPullMetric (S.metric t) j hj =
       Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) :=
-    DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_projection_translate (S.metric t) d a t _ (hmetric t ht)
-  have hscalar : S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) = 1 := by
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.localPullMetric_diagonal_projection_translate (S.metric t) d a t _ (hmetric t ht)
+  have hscalar : S.scalar 0 (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a))) = 1 := by
     have hh := metricScalarAt_localPull (S.metric 0) j hj (p, 0)
     rw [hlocal 0 le_rfl, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero,
       DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_scalar] at hh
-    change metricScalarAt (S.metric 0) (d (cylinderDiagonalQuotientMap (p, a))) = 1
+    change metricScalarAt (S.metric 0) (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a))) = 1
     simpa only [j, Function.comp_apply, Metric.Cylinder.cylinderLineTranslation_apply, zero_add] using hh.symm
-  have hQ : 0 < S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) := by rw [hscalar]; norm_num
-  obtain ⟨e, he_source, _he_target, he⟩ := DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diagonal_projection_translate d a
+  have hQ : 0 < S.scalar 0 (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a))) := by rw [hscalar]; norm_num
+  obtain ⟨e, he_source, _he_target, he⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_partialDiffeomorph_diagonal_projection_translate d a
   have hmap : (e : Neck.Cylinder → M) = j := funext he
   let C : Neck.CylinderReference := {
     metric := fun t => localPullMetric (S.metric t) j hj
     inner_eq := fun t ht y v w => by
       rw [hlocal t ht]
       exact Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t _ y.1 y.2 v.1 w.1 v.2 w.2 }
-  have hscale : rescaledMetric S 0 (S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a)))) hQ =
+  have hscale : rescaledMetric S 0 (S.scalar 0 (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a)))) hQ =
       S.metric := by
     funext s
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     simp only [rescaledMetric, hscalar, parabolicTime, zero_add, div_one, scaleMetric_inner, one_mul]
-  let nk : StrongNeck S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap (p, a))) 0 := {
+  let nk : StrongNeck S Neck.ancientTimeInterval eps (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p, a))) 0 := {
     eps_pos := heps
     eps_small := hsmall
     Q_pos := hQ
@@ -152,7 +151,7 @@ theorem exists_strongNeck_diagonal_projection_translate
       jet_succ := by intro b s hs y hy v; simp
       equivalence := by
         intro s hs y hy v
-        have hnn := HasCurvDerivBound.inner_self_nonneg (C.metric s) y v
+        have hnn := Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg (C.metric s) y v
         simp only [metricTensorField_apply]
         have hmul : 0 ≤ eps * (C.metric s).inner y v v := mul_nonneg heps.le hnn
         constructor
@@ -165,9 +164,9 @@ theorem exists_strongNeck_diagonal_projection_translate
       close := by
         intro b c hbc s hs y hy
         have hz : tensor02CovDerivNormWith b 0 (C.metric s) (C.metric s) y = 0 := by
-          rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
-          simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-            MetricFiberData.inner, map_zero, Real.sqrt_zero]
+          rw [tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
+          simp only [ContMDiffSection.coe_zero, Pi.zero_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+            DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero]
         exact hz.le.trans heps.le } }
   exact ⟨nk, rfl, he_source, he⟩
 

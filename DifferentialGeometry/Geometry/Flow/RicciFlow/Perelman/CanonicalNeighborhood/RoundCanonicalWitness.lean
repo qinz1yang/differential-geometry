@@ -55,6 +55,8 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.VectorBundle.Constructions
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
+
 public section
 
 noncomputable section
@@ -70,13 +72,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open _root_.Bundle
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_constant_curvature :
-    ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_constant_curvature :
+    ∀ z (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       metricRm04At roundSphereThreeMetric z (fun i : Fin 4 => ![v, w, w, v] i) =
         (1 / 6 : ℝ) * (roundSphereThreeMetric.inner z v v *
           roundSphereThreeMetric.inner z w w -
@@ -87,13 +88,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_constant_curv
     fin_cases i <;> simp [vec4]
   rw [hvec, ← metricRm04StandardAt_apply]
   simp only [roundSphereThreeMetric]
-  rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := Topology.Manifold.ThreeSpaceModel) 6 (by norm_num)
+  rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 6 (by norm_num)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) z v w w v,
     roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) z v w]
   simp only [scaleMetric_inner]
   ring
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_scalar_one (z : RoundSphereThree) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_scalar_one (z : RoundSphereThree) :
     metricScalarAt roundSphereThreeMetric z = 1 := by
   rw [metricScalarAt_of_constant_sectional roundSphereThreeMetric z (1 / 6)
     (fun u v => by
@@ -101,54 +102,54 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_scalar_one (z
         funext i
         fin_cases i <;> simp [vec4]
       simpa only [metricRm04StandardAt_apply, hfun] using
-        roundSphereThree_constant_curvature z u v)]
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_constant_curvature z u v)]
   norm_num
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_ball_eq_univ (x : RoundSphereThree) :
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_roundSphereThree_ball_eq_univ (x : RoundSphereThree) :
     ∃ R : ℝ, 0 < R ∧
       (Set.univ : Set RoundSphereThree) ⊆ riemannianBallOf roundSphereThreeMetric x R := by
-  let : RiemannianBundle (fun y : RoundSphereThree => TangentSpace Topology.Manifold.ThreeSpaceModel y) :=
+  let : RiemannianBundle (fun y : RoundSphereThree => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :=
     ⟨roundSphereThreeMetric.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace
-      (fun y : RoundSphereThree => TangentSpace Topology.Manifold.ThreeSpaceModel y) :=
+      (fun y : RoundSphereThree => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :=
     ⟨roundSphereThreeMetric.inner, roundSphereThreeMetric.contMDiff.continuous,
       fun _ _ _ => rfl⟩
   have hfin : ∀ y : RoundSphereThree,
-      Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y ≠ ⊤ := by
+      Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y ≠ ⊤ := by
     intro y
-    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x y ≠ ⊤
-    exact riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x y
+    change riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric x y ≠ ⊤
+    exact riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric x y
   have hcontOn := continuousOn_riemannianEDist_toReal_on_finite
-    (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric x
   have hfinite_set : {q : RoundSphereThree |
-      Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
+      Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
     ext q
     simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact hfin q
   have hcont : Continuous (fun y : RoundSphereThree =>
-      (Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y).toReal) :=
+      (Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y).toReal) :=
     continuousOn_univ.mp (by simpa only [hfinite_set] using hcontOn)
   obtain ⟨y₀, _, hmax⟩ :=
     isCompact_univ.exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
-  refine ⟨max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 + 1,
+  refine ⟨max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 + 1,
     by positivity, fun y hy => ?_⟩
-  change Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y <
-    ENNReal.ofReal (max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 + 1)
+  change Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y <
+    ENNReal.ofReal (max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 + 1)
   apply (ENNReal.lt_ofReal_iff_toReal_lt (hfin y)).mpr
-  have hle : (Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y).toReal ≤
-      max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 :=
+  have hle : (Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y).toReal ≤
+      max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 :=
     (hmax trivial).trans (le_max_left _ _)
   exact hle.trans_lt (lt_add_one _)
 
 theorem roundSphereThree_solution_scalar (t : ℝ)
     (x : RoundSphereThree) :
     (roundSphereThreeSolution).scalar t x = 1 := by
-  change metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x = 1
-  exact roundSphereThree_scalar_one x
+  change metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric x = 1
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_scalar_one x
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_secLower_zero :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_secLower_zero :
     SecLower roundSphereThreeMetric 0 (Set.univ : Set RoundSphereThree) := by
   intro y hy v w
   rw [zero_mul]
@@ -158,24 +159,24 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_secLower_zero
         funext i
         fin_cases i <;> simp [vec4]
       rw [← hvec]
-      exact roundSphereThree_constant_curvature y a b) v w
+      exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_constant_curvature y a b) v w
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
-    curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
+    curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := RoundSphereThree)
         roundSphereThreeMetric y) 0 := by
   simpa using (secLower_iff_curvatureOperatorLowerBoundAt (M := RoundSphereThree)
     roundSphereThreeMetric (by simp [ThreeSpace]) 0 Set.univ).mp
-      roundSphereThree_secLower_zero y trivial
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_secLower_zero y trivial
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
 theorem roundSphereThree_scalarDifferential_zero (x : RoundSphereThree)
-    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    scalarDifferential (I := Topology.Manifold.ThreeSpaceModel)
+    (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    Evolution.Curvature.scalarDifferential (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (roundSphereThreeSolution) 0 x v = 0 := by
-  simp only [scalarDifferential]
+  simp only [Evolution.Curvature.scalarDifferential]
   have h : (fun y : RoundSphereThree =>
       (roundSphereThreeSolution).scalar 0 y) = fun _ => 1 := by
     funext y
@@ -210,16 +211,16 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
     connected := inferInstance
     metric := roundSphereThreeMetric
     p := x
-    scalar_one := roundSphereThree_scalar_one
-    constant_curvature := roundSphereThree_constant_curvature
-    map := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) RoundSphereThree
+    scalar_one := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_scalar_one
+    constant_curvature := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_constant_curvature
+    map := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) RoundSphereThree
     source_eq := rfl
     target_eq := rfl
     center_eq := rfl
     Q_pos := hQ
     comparison := ?_
     metric_bounds := ?_ }⟩
-  · convert Metric.Comparison.metricComparisonOnRefl (M := RoundSphereThree)
+  · convert DifferentialGeometry.Geometry.Metric.Convergence.metricComparisonOnRefl (M := RoundSphereThree)
       (g := fun _ => roundSphereThreeMetric)
       Set.univ ({0} : Set ℝ) (⌈eps⁻¹⌉₊) heps using 1
     funext s
@@ -231,14 +232,14 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
         roundSphereThreeMetric.inner y v w = roundSphereThreeMetric.inner y v w
     rw [hs, one_mul]
   · intro z v
-    have hmap : ((↑(PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) RoundSphereThree).toPartialEquiv) :
+    have hmap : ((↑(DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) RoundSphereThree).toPartialEquiv) :
         RoundSphereThree → RoundSphereThree) = id := by
       funext y
       rfl
     rw [hmap]
     simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq]
     rw [roundSphereThree_solution_scalar]
-    simp only [roundSphereThreeSolution, SolutionFamily.const]
+    simp only [roundSphereThreeSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const]
     simp only [one_mul]
     have hnn : 0 ≤ roundSphereThreeMetric.inner z v v :=
       metric_inner_self_nonneg roundSphereThreeMetric z v
@@ -247,15 +248,15 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
 theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     {eps : ℝ} (heps : 0 < eps) (heps_one : eps < 1) :
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      Nonempty (CanonicalWitness (roundSphereThreeSolution) (RealTimeInterval.univ 0)
+      Nonempty (CanonicalWitness (roundSphereThreeSolution) (Analysis.TimeInterval.RealTimeInterval.univ 0)
         eps C1 C2 x 0) := by
-  obtain ⟨R, hRpos, hRball⟩ := exists_roundSphereThree_ball_eq_univ x
+  obtain ⟨R, hRpos, hRball⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_roundSphereThree_ball_eq_univ x
   obtain ⟨RC⟩ := nonempty_roundComponent_roundSphereThree heps x
   have hQ : 0 < (roundSphereThreeSolution).scalar 0 x := by
     simpa only [roundSphereThree_solution_scalar] using (zero_lt_one : (0 : ℝ) < 1)
   have hmax_one : 1 ≤ max R 1 := le_max_right R 1
   have hmax_nonneg : 0 ≤ max R 1 := zero_le_one.trans hmax_one
-  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, one_le_sqrt_three, ?_⟩
+  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.one_le_sqrt_three, ?_⟩
   refine ⟨{
     Q_pos := hQ
     time_mem := Set.mem_univ 0
@@ -286,7 +287,7 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
   · intro y hy
     exact Set.mem_univ y
   · intro y hy
-    exact riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x
+    exact riemannianBallOf_mono (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric x
       (by
         apply (le_max_left R 1).trans
         simpa only [one_mul] using
@@ -295,18 +296,18 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
   · intro y hy
     rw [roundSphereThree_solution_scalar, roundSphereThree_solution_scalar]
     constructor
-    · simpa only [mul_one] using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · simpa only [mul_one] using one_le_sqrt_three
+    · simpa only [mul_one] using inv_le_one_of_one_le₀ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.one_le_sqrt_three
+    · simpa only [mul_one] using DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.one_le_sqrt_three
   · intro y hy
     rw [roundSphereThree_solution_scalar]
-    have hnn : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel)
+    have hnn : curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
         ((roundSphereThreeSolution).metric 0) y
-        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree)
+        (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := RoundSphereThree)
           ((roundSphereThreeSolution).metric 0) y) 0 := by
-      change curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric y
-        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree)
+      change curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) roundSphereThreeMetric y
+        (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := RoundSphereThree)
           roundSphereThreeMetric y) 0
-      exact roundSphereThree_curvatureOperatorLowerBoundAt y
+      exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.roundSphereThree_curvatureOperatorLowerBoundAt y
     have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
       (S := roundSphereThreeSolution) (by simp [ThreeSpace])
       0 y hnn

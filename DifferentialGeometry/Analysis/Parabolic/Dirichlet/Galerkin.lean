@@ -18,12 +18,11 @@ open scoped Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
@@ -47,7 +46,7 @@ theorem dirichletMass_time_cont
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletMass (g t) u v) K := by
   unfold dirichletMass
-  apply integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK hcont
+  apply Integration.Measure.Family.integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK hcont
   exact (u.smooth.continuous.mul v.smooth.continuous).continuousOn.comp
     continuousOn_snd (fun _ _ => Set.mem_univ _)
 
@@ -82,26 +81,26 @@ private lemma tangentSectionAction_family_continuousOn
 
 theorem dirichletEnergy_time_cont
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletEnergy (G.metric t) u v) K := by
   unfold dirichletEnergy
-  apply integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK
+  apply Integration.Measure.Family.integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK
   · exact fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j
   · exact WithBoundary.gradient_inner_continuousOn_of_tsupport_subset_interior
       hG hKreg u.smooth v.smooth u.interior_support
 
 theorem dirichletDrift_time_cont
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
@@ -114,7 +113,7 @@ theorem dirichletDrift_time_cont
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletDrift (G.metric t) (X t) u v) K := by
   unfold dirichletDrift
-  apply integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK
+  apply Integration.Measure.Family.integral_family_cont (I := modelWithCornersEuclideanHalfSpace n) (M := M) hK
   · exact fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j
   · have haction := tangentSectionAction_family_continuousOn X hX u.smooth
     have hv : ContinuousOn (fun p : ℝ × M => v.toFun p.2)
@@ -131,10 +130,10 @@ theorem dirichletDrift_time_cont
 
 theorem dirichletWeakForm_time_cont
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
@@ -253,10 +252,10 @@ def dirichletFinWeakForm
 
 theorem dirichletFinWeakForm_cont
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
@@ -529,10 +528,10 @@ theorem dirichletFinWeakForm_exists
 
 theorem dirichletGalerkin_solution_exists
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)

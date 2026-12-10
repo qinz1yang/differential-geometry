@@ -19,22 +19,19 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 structure BoundaryCompletionData (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) where
@@ -43,9 +40,9 @@ structure BoundaryCompletionData (W : CompactCarrier.{0}) [ConnectedSpace W.Carr
   isOpen_agree : IsOpen agree
   far_subset_agree :
     {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ agree
-  inner_eq_on_agree : ∀ x ∈ agree, metric.inner x = (pieceInteriorMetric W g ⊤).inner x
+  inner_eq_on_agree : ∀ x ∈ agree, metric.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x
   inner_le : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-    (pieceInteriorMetric W g ⊤).inner x v v ≤ metric.inner x v v
+    (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ metric.inner x v v
   complete : @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace metric).toUniformSpace
 
 structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
@@ -72,8 +69,8 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
   scale_spec :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ rho ∧
     (∀ x y, ENNReal.ofReal |rho x - rho y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
-    (∀ p, firstVolumeScale g p w / 2 < rho p ∧
-      rho p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+    (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 < rho p ∧
+      rho p < 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
     (∀ (i : Fin boundaryCollar.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       rho ((boundaryCollar.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
     (∀ p, 0 < distanceToBoundary W g p →

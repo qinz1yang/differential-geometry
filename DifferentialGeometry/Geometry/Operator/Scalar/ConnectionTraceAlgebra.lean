@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,9 +14,8 @@ namespace DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff
 
 variable {M : Type*}
@@ -35,17 +32,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem connTraceAction_coord
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (potential : M -> Real)
     (x₀ : M) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀) :
-    DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
-        (I := I) (DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A)
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
+        (I := I) (DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A)
         potential x =
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         (∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
                 (extChartAt I x₀ x) *
               componentRS (I := I) (coordinateFrameAtBasis (I := I) x₀ hx)
                 (A x) (fun _ : Fin 1 => p)
@@ -54,42 +51,42 @@ theorem connTraceAction_coord
             (coordinateFrameAt (I := I) x₀ p x) := by
   classical
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
-    DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A
+    DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A
   let frame := coordinateFrameAt (I := I) x₀
   let hframe := coordinateFrameAt_isLocalFrame (I := I) x₀
   have hX :
       X x = ∑ p : CoordinateIdx (𝕜 := Real) E,
         hframe.coeff p x (X x) • frame p x := by
     simpa [X, frame, hframe] using hframe.coeff_sum_eq (fun y : M => X y) hx
-  rw [DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction_def]
+  rw [DifferentialGeometry.Geometry.Operator.tangentSectionAction_def]
   change mvfderiv (I := I) potential x (X x) = _
   rw [hX, map_sum]
   refine Finset.sum_congr rfl ?_
   intro p _
   rw [map_smul]
   have hcoeff :=
-    DifferentialGeometry.Tensor.RSTensor.connTraceField_coord (I := I) g A x₀ hx p
+    DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField_coord (I := I) g A x₀ hx p
   rw [hcoeff]
   exact smul_eq_mul ..
 
 def connTraceRawDiv
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2) : M -> Real :=
   fun x =>
-    DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
-      (I := I) g (DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A) x
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
+      (I := I) g (DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A) x
 
 def connTraceAction
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (potential : M -> Real) : M -> Real :=
   fun x =>
     ∑ p : CoordinateIdx (𝕜 := Real) E,
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x i j
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
               (extChartAt I x x) *
             componentRS (I := I)
               (coordinateFrameAtBasis (I := I) x (coordinateFrameAt_mem (I := I) x))
@@ -109,7 +106,7 @@ def gammaActionTrace
     ∑ p : CoordinateIdx (𝕜 := Real) E,
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x i j
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
               (extChartAt I x x) *
             christoffelVariation x p i j) *
         gradPotential x p
@@ -123,7 +120,7 @@ def gammaRawDivergenceTrace
   fun x =>
     ∑ i : CoordinateIdx (𝕜 := Real) E,
       ∑ j : CoordinateIdx (𝕜 := Real) E,
-        inverseMetricFlatModelInChartComponent (I := I) g x i j
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
             (extChartAt I x x) *
           (∑ p : CoordinateIdx (𝕜 := Real) E,
             nablaChristoffelVariation x p p i j)
@@ -404,7 +401,7 @@ def christoffelWeightedDivergenceTrace
   fun x =>
     ∑ i : CoordinateIdx (𝕜 := Real) E,
       ∑ j : CoordinateIdx (𝕜 := Real) E,
-        inverseMetricFlatModelInChartComponent (I := I) g x i j
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
             (extChartAt I x x) *
           christoffelWeightedDivergenceInFrame nablaChristoffelVariation
             christoffelVariation gradPotential x i j
@@ -430,7 +427,7 @@ theorem weightedTrace_eq
   rw [show
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x i j
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
               (extChartAt I x x) *
             ((∑ p : CoordinateIdx (𝕜 := Real) E,
                 nablaChristoffelVariation x p p i j) -
@@ -438,13 +435,13 @@ theorem weightedTrace_eq
                 christoffelVariation x p i j * gradPotential x p)) =
         (∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                 (extChartAt I x x) *
               (∑ p : CoordinateIdx (𝕜 := Real) E,
                 nablaChristoffelVariation x p p i j)) -
           (∑ i : CoordinateIdx (𝕜 := Real) E,
             ∑ j : CoordinateIdx (𝕜 := Real) E,
-              inverseMetricFlatModelInChartComponent (I := I) g x i j
+              MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                   (extChartAt I x x) *
                 (∑ p : CoordinateIdx (𝕜 := Real) E,
                   christoffelVariation x p i j * gradPotential x p)) by
@@ -453,7 +450,7 @@ theorem weightedTrace_eq
   calc
     (∑ i : CoordinateIdx (𝕜 := Real) E,
       ∑ j : CoordinateIdx (𝕜 := Real) E,
-        inverseMetricFlatModelInChartComponent (I := I) g x i j
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
             (extChartAt I x x) *
           (∑ p : CoordinateIdx (𝕜 := Real) E,
             christoffelVariation x p i j * gradPotential x p))
@@ -461,7 +458,7 @@ theorem weightedTrace_eq
       ∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
           ∑ p : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                 (extChartAt I x x) *
               christoffelVariation x p i j * gradPotential x p := by
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -473,21 +470,21 @@ theorem weightedTrace_eq
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                 (extChartAt I x x) *
               christoffelVariation x p i j * gradPotential x p := by
         calc
           (∑ i : CoordinateIdx (𝕜 := Real) E,
             ∑ j : CoordinateIdx (𝕜 := Real) E,
               ∑ p : CoordinateIdx (𝕜 := Real) E,
-                inverseMetricFlatModelInChartComponent (I := I) g x i j
+                MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                     (extChartAt I x x) *
                   christoffelVariation x p i j * gradPotential x p)
               =
             ∑ i : CoordinateIdx (𝕜 := Real) E,
               ∑ p : CoordinateIdx (𝕜 := Real) E,
                 ∑ j : CoordinateIdx (𝕜 := Real) E,
-                  inverseMetricFlatModelInChartComponent (I := I) g x i j
+                  MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                       (extChartAt I x x) *
                     christoffelVariation x p i j * gradPotential x p := by
               refine Finset.sum_congr rfl fun i _ => ?_
@@ -496,7 +493,7 @@ theorem weightedTrace_eq
             ∑ p : CoordinateIdx (𝕜 := Real) E,
               ∑ i : CoordinateIdx (𝕜 := Real) E,
                 ∑ j : CoordinateIdx (𝕜 := Real) E,
-                  inverseMetricFlatModelInChartComponent (I := I) g x i j
+                  MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                       (extChartAt I x x) *
                     christoffelVariation x p i j * gradPotential x p := by
               rw [Finset.sum_comm]
@@ -504,7 +501,7 @@ theorem weightedTrace_eq
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         (∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
                 (extChartAt I x x) *
               christoffelVariation x p i j) *
           gradPotential x p := by
@@ -515,11 +512,11 @@ theorem weightedTrace_eq
 
 theorem connTraceAction_eq
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (potential : M -> Real) (x : M) :
-    DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
-        (I := I) (DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A)
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
+        (I := I) (DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A)
         potential x =
       connTraceAction (I := I) g A potential x := by
   simpa [connTraceAction] using
@@ -528,7 +525,7 @@ theorem connTraceAction_eq
 
 theorem connTraceAction_eq_gamma
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (potential : M -> Real)
     (christoffelVariation :
@@ -562,7 +559,7 @@ theorem connTraceAction_eq_gamma
 
 theorem christoffelWeightedDivergenceTrace_eq_connTrace_sub_action
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (potential : M -> Real)
     (nablaChristoffelVariation :

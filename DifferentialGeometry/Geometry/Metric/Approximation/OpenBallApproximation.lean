@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -82,4 +82,4 @@ def toOpenBall (f : PointedBallApprox p q R ε)
     linarith [f.error_pos]
 
 end PointedBallApprox
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

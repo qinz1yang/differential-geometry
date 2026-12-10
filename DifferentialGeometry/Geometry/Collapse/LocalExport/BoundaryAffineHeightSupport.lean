@@ -27,7 +27,6 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -132,7 +131,7 @@ noncomputable section
 
 open Set Filter Function Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis
+   DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -144,8 +143,8 @@ section FirstExit
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.exists_abs_height_sub_lt_of_edist_lt (e : CuspEmbedding W g K δ X)
     {p : CuspHalfSpace} {s : ℝ} (hs : 0 < s) (hps : p.2.val 0 + s < cuspDepth) {y : W.Carrier}
     (hy : riemannianEDistOf g (e.toFun p) y < ENNReal.ofReal (Real.sqrt (1 - δ) * s)) :
@@ -408,16 +407,16 @@ noncomputable section
 
 open Set Function Metric Bundle
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ} {p : X}
     {a : Y} {ε : ℝ}
@@ -570,7 +569,7 @@ theorem exists_test_direction (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
   change ∃ w : TangentSpace 𝓘(ℝ, E3) x, gR.inner x w w = 1 ∧
     intrinsicGeodesic gR hnR x w (@dist X mR.toDist x z) = z
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top gR hnR x z (by
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top gR hnR x z (by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3))]
     exact edist_ne_top x z)
   rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), @edist_dist X mR.toPseudoMetricSpace,

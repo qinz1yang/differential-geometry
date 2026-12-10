@@ -11,11 +11,11 @@ open Bundle Manifold Set Metric Function
 open DifferentialGeometry.Manifold DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold.LinearModelChange
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "L" => EuclideanSpace.equiv (Fin 2) ℝ
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) ∞ Z]
@@ -59,4 +59,4 @@ theorem exists_edge_model_disk_piModel :
   · exact (isSmoothEmbedding_toLinearModelChange_iff (X := Z) (I₀ := 𝓡∂ 2) L).mpr hb
   · exact hrange
   · exact hboundary
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

@@ -52,21 +52,21 @@ section PowersBasic
 open Manifold MeasureTheory
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis.Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 theorem laplacianDomainPow_le_of_le
     (g : SmoothRiemannianMetric I M) {k j : ℕ} (hjk : j ≤ k)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g k) :
-    u_h ∈ laplacianDomainPow (I := I) (M := M) g j := by
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g k) :
+    u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g j := by
   classical
   obtain ⟨d, hd⟩ : ∃ d : ℕ, k = j + d := Nat.exists_eq_add_of_le hjk
   subst hd
@@ -77,76 +77,76 @@ theorem laplacianDomainPow_le_of_le
   | succ d ih =>
       have h_succ_eq : j + (d + 1) = (j + d) + 1 := by ring
       rw [h_succ_eq] at hu_h
-      have hu_h_jd : u_h ∈ laplacianDomainPow (I := I) (M := M) g (j + d) := by
-        rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_mem_iff] at hu_h
+      have hu_h_jd : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g (j + d) := by
+        rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_mem_iff] at hu_h
         obtain ⟨f, hf⟩ := hu_h
         by_cases h_jd_zero : j + d = 0
         · rw [h_jd_zero]
-          rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_zero]
+          rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_zero]
           exact Submodule.mem_top
         · obtain ⟨n, hn⟩ : ∃ n : ℕ, j + d = n + 1 :=
             Nat.exists_eq_succ_of_ne_zero h_jd_zero
           rw [hn] at hf ⊢
-          rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_succ_apply] at hf
-          rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_mem_iff]
-          refine ⟨DifferentialGeometry.Analysis.Laplacian.resolventL2
+          rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2_succ_apply] at hf
+          rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_mem_iff]
+          refine ⟨DifferentialGeometry.Analysis.Spectral.Scalar.resolventL2
             (I := I) (M := M) g f, ?_⟩
           rw [hf]
           congr 1
-          have h1 : DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
+          have h1 : DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2
               (I := I) (M := M) g n
-              (DifferentialGeometry.Analysis.Laplacian.resolventL2
+              (DifferentialGeometry.Analysis.Spectral.Scalar.resolventL2
                 (I := I) (M := M) g f) =
-            DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
+            DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2
               (I := I) (M := M) g (n + 1) f := by
-            rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_add]
+            rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2_add]
             rfl
-          have h2 : DifferentialGeometry.Analysis.Laplacian.resolventL2
+          have h2 : DifferentialGeometry.Analysis.Spectral.Scalar.resolventL2
               (I := I) (M := M) g
-              (DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
+              (DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2
                 (I := I) (M := M) g n f) =
-            DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
+            DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2
               (I := I) (M := M) g (n + 1) f := by
-            rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_succ_apply]
+            rw [DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.iteratedResolventL2_succ_apply]
           rw [h1, h2]
       exact ih hu_h_jd
 
 theorem laplacianDomainPow_succ_exists_resolvent_preimage
     (g : SmoothRiemannianMetric I M) {k : ℕ} (hk_pos : 1 ≤ k)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g (k + 1)) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g (k + 1)) :
     ∃ v_h : H1Compl (I := I) (M := M) g,
-      v_h ∈ laplacianDomainPow (I := I) (M := M) g k ∧
+      v_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g k ∧
       H1ComplToLp (I := I) (M := M) g v_h =
-        laplacianDomain.preimage (I := I) (M := M) g
-          ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+        Operator.laplacianDomain.preimage (I := I) (M := M) g
+          ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g k hu_h⟩ := by
   classical
-  rw [laplacianDomainPow_succ_mem_iff] at hu_h
+  rw [Iterated.laplacianDomainPow_succ_mem_iff] at hu_h
   obtain ⟨f, hf⟩ := hu_h
   obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := Nat.exists_eq_succ_of_ne_zero (by omega)
   have h_apply :
-      iteratedResolventL2 (I := I) (M := M) g (k' + 1) f =
-        resolventL2 (I := I) (M := M) g
-          (iteratedResolventL2 (I := I) (M := M) g k' f) :=
-    iteratedResolventL2_succ_apply (I := I) (M := M) g k' f
-  have h_resolventL2_apply : resolventL2 (I := I) (M := M) g
-        (iteratedResolventL2 (I := I) (M := M) g k' f) =
+      Iterated.iteratedResolventL2 (I := I) (M := M) g (k' + 1) f =
+        Spectral.Scalar.resolventL2 (I := I) (M := M) g
+          (Iterated.iteratedResolventL2 (I := I) (M := M) g k' f) :=
+    Iterated.iteratedResolventL2_succ_apply (I := I) (M := M) g k' f
+  have h_resolventL2_apply : Spectral.Scalar.resolventL2 (I := I) (M := M) g
+        (Iterated.iteratedResolventL2 (I := I) (M := M) g k' f) =
       H1ComplToLp (I := I) (M := M) g
-        (Laplacian.resolvent (I := I) (M := M) g
-          (iteratedResolventL2 (I := I) (M := M) g k' f)) := by
+        (Operator.resolvent (I := I) (M := M) g
+          (Iterated.iteratedResolventL2 (I := I) (M := M) g k' f)) := by
     rfl
-  refine ⟨Laplacian.resolvent (I := I) (M := M) g
-    (iteratedResolventL2 (I := I) (M := M) g k' f), ?_, ?_⟩
-  · rw [laplacianDomainPow_succ_mem_iff]
+  refine ⟨Operator.resolvent (I := I) (M := M) g
+    (Iterated.iteratedResolventL2 (I := I) (M := M) g k' f), ?_, ?_⟩
+  · rw [Iterated.laplacianDomainPow_succ_mem_iff]
     refine ⟨f, rfl⟩
-  · apply resolvent_injective (I := I) (M := M) g
-    rw [resolvent_laplacianDomain_preimage_eq]
+  · apply Operator.resolvent_injective (I := I) (M := M) g
+    rw [Operator.resolvent_laplacianDomain_preimage_eq]
     rw [← h_resolventL2_apply]
     rw [← h_apply]
     exact hf.symm
 
-end DifferentialGeometry.Analysis.Laplacian
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
 end PowersBasic
 
 section ChartHm
@@ -156,22 +156,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace IteratedChartHmBootstrap
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.IteratedMixedPartials
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -286,7 +283,7 @@ theorem chartPushed_memWkp_m_plus_two_of_mthMixed_chart_H_two
 theorem chartPushed_memWkp_two_of_laplacianDomainPow_one
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 1) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 1) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
@@ -295,7 +292,7 @@ theorem chartPushed_memWkp_two_of_laplacianDomainPow_one
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
-  have h := (iteratedH2Regularity_one (I := I) (M := M) g hu_h).1
+  have h := (Iterated.Bootstrap.iteratedH2Regularity_one (I := I) (M := M) g hu_h).1
   exact h α
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -368,10 +365,10 @@ theorem memWkpChart_m_plus_two_of_chartPushed_memWkp_m_plus_two
   intro α
   exact h_chart_pushed_memWkp α
 
-end IteratedChartHmBootstrap
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
 end ChartHm
 
 section ChartHmJump
@@ -379,30 +376,26 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace IteratedChartHmJump
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.IteratedMixedPartials
-open DifferentialGeometry.Analysis.Laplacian.IteratedDifferentiatedData
-open DifferentialGeometry.Analysis.Laplacian.IteratedVariationalIdentityStep
-open DifferentialGeometry.Analysis.Laplacian.IteratedBaseFChartRegularityB
-open DifferentialGeometry.Analysis.Laplacian.IteratedEffectiveSourceSuccessorRegularity
-open DifferentialGeometry.Analysis.Laplacian.IteratedChartHmBootstrap
-open DifferentialGeometry.Analysis.Laplacian.IteratedVariationalIdentitySuccessorSource
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.CanonicalDerivedChartBilinearH1ComplData
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -471,13 +464,13 @@ private structure LevelBundle
   fChartEffective_ae_zero_off_K :
     data.diffChartForcing =ᵐ[(volume : Measure EuclN).restrict
       (Chart.chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α)]
+        Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ))
 
 private def buildLevelZero
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (m : ℕ)
     {n : ℕ} (dirs : Fin n → Fin (Module.finrank ℝ E))
     (h_chart_H_m_plus_1_u :
@@ -488,8 +481,8 @@ private def buildLevelZero
     (h_chart_H_m_RHS :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) m 2
-        ((laplacianDomain.preimage (I := I) (M := M) g
-            ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+        ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+            ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) :
     LevelBundle (I := I) (M := M) g α dirs u_h m 0 :=
@@ -501,25 +494,25 @@ private def buildLevelZero
       change DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m - 0) 2
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).fChart
         (Chart.chartTargetEuclid (I := I) (M := M) α)
       rw [Nat.sub_zero]
       exact base_f_chart_memWkp_m
         (I := I) (M := M) g α m
-        (laplacianDomainPow_succ_subset_laplacianDomain
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)
         h_chart_H_m_plus_1_u h_chart_H_m_RHS
     fChartEffective_ae_zero_off_K := by
       change (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M)
-        g α (laplacianDomainPow_succ_subset_laplacianDomain
+        g α (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)).fChart =ᵐ[
         (volume : Measure EuclN).restrict
           (Chart.chartTargetEuclid (I := I) (M := M) α \
-            chartImagePOUTsupport (I := I) (M := M) α)]
+            Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ))
       have h_ae := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
-        (laplacianDomainPow_succ_subset_laplacianDomain
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)
       filter_upwards [h_ae] with y hy using hy }
 
@@ -611,14 +604,14 @@ private def buildLevelStep
   have h_D_next_ae_zero :
       D_next.diffChartForcing =ᵐ[(volume : Measure EuclN).restrict
         (Chart.chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) := by
     rw [h_next_fChartEffective_eq]
     have h_diff_open : IsOpen
         (Chart.chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α) :=
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
       (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).sdiff
-        (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+        (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
     refine (ae_restrict_iff' h_diff_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro y hy
@@ -633,7 +626,7 @@ private def buildLevelStep
 private def buildLevel
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (m : ℕ)
     {n : ℕ} (dirs : Fin n → Fin (Module.finrank ℝ E))
     (h_chart_H_m_plus_1_u :
@@ -644,8 +637,8 @@ private def buildLevel
     (h_chart_H_m_RHS :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) m 2
-        ((laplacianDomain.preimage (I := I) (M := M) g
-            ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+        ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+            ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
     (j : ℕ) (hj : j ≤ m) :
@@ -664,7 +657,7 @@ private def buildLevel
 private theorem chosenMthMixed_memWkp_two_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (m : ℕ)
     (h_chart_H_m_plus_1_u :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
@@ -674,8 +667,8 @@ private theorem chosenMthMixed_memWkp_two_two
     (h_chart_H_m_RHS :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) m 2
-        ((laplacianDomain.preimage (I := I) (M := M) g
-            ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+        ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+            ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
     (dirs : Fin m → Fin (Module.finrank ℝ E)) :
@@ -693,16 +686,16 @@ private theorem chosenMthMixed_memWkp_two_two
     h_chart_H_m_plus_1_u α
   obtain ⟨Ω'', hΩ''_open, hKα_in_Ω'', hΩ''_compact_closure,
       h_closureΩ''_in_chart, h_memWkp_22_Ω''⟩ :=
-    DifferentialGeometry.Analysis.Laplacian.IteratedNirenbergInterior.iteratedDerivedChartBilinear_memWkp_two_two_interior
+    DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.iteratedDerivedChartBilinear_memWkp_two_two_interior
       (I := I) (M := M) g α m B_m.data h_chart_H_m_plus_1_at_α
   rw [h_directions] at h_memWkp_22_Ω''
   set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set Kα : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hKα_def
+  set Kα : Set EuclN := Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hKα_def
   have hΩ_open : IsOpen Ω := Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hKα_compact : IsCompact Kα :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
   have hKα_in_Ω : Kα ⊆ Ω :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
   have hΩ''_in_Ω : Ω'' ⊆ Ω := fun y hy => h_closureΩ''_in_chart (subset_closure hy)
   have h_parent_m :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -725,7 +718,7 @@ private theorem chosenMthMixed_memWkp_two_two
 theorem chartPushed_memWkp_succ_jump
     (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (h_chart_H_m_plus_1_u :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) (m + 1) 2
@@ -734,8 +727,8 @@ theorem chartPushed_memWkp_succ_jump
     (h_chart_H_m_RHS :
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) m 2
-        ((laplacianDomain.preimage (I := I) (M := M) g
-            ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+        ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+            ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -765,10 +758,10 @@ theorem chartPushed_memWkp_succ_jump
   exact chartPushed_memWkp_m_plus_two_step (I := I) (M := M) g α u_h m
     h_chart_H_m_plus_1_at_α h_top_memWkp_two
 
-end IteratedChartHmJump
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
 end ChartHmJump
 
 section Host
@@ -776,20 +769,18 @@ open Bundle Manifold MeasureTheory Set Filter Topology Function
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.IteratedChartHmJump
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedMemWkpFour
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
@@ -798,7 +789,7 @@ variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 theorem memWkpChart_two_k_of_laplacianDomainPow
     (g : SmoothRiemannianMetric I M) :
     ∀ (k : ℕ) {u_h : H1Compl (I := I) (M := M) g},
-      u_h ∈ laplacianDomainPow (I := I) (M := M) g k →
+      u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g k →
       DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
         (I := I) (M := M) (2 * k) 2
         ((H1ComplToLp (I := I) (M := M) g u_h :
@@ -809,14 +800,14 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
       intro u_h _hu_h
       have h_eq : (2 : ℕ) * 0 = 0 := by norm_num
       rw [h_eq]
-      exact iteratedH2Regularity_zero (I := I) (M := M) g u_h
+      exact Iterated.Bootstrap.iteratedH2Regularity_zero (I := I) (M := M) g u_h
   | succ k ih =>
       intro u_h hu_h
       match k, hu_h with
       | 0, hu_h =>
           have h_eq : (2 : ℕ) * 1 = 2 := by norm_num
           rw [h_eq]
-          exact (iteratedH2Regularity_one (I := I) (M := M) g hu_h).1
+          exact (Iterated.Bootstrap.iteratedH2Regularity_one (I := I) (M := M) g hu_h).1
       | 1, hu_h =>
           have h_eq : (2 : ℕ) * 2 = 4 := by norm_num
           rw [h_eq]
@@ -826,10 +817,10 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
       | k' + 2, hu_h =>
           set kk : ℕ := k' + 2 with hkk_def
           have hkk_ge_2 : 2 ≤ kk := by omega
-          have hu_h_kk : u_h ∈ laplacianDomainPow (I := I) (M := M) g kk :=
+          have hu_h_kk : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g kk :=
             laplacianDomainPow_le_of_le (I := I) (M := M) g
               (Nat.le_succ kk) hu_h
-          have hu_h_2 : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2 :=
+          have hu_h_2 : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2 :=
             laplacianDomainPow_le_of_le (I := I) (M := M) g hkk_ge_2 hu_h_kk
           have h_u_kk : DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
               (I := I) (M := M) (2 * kk) 2
@@ -847,12 +838,12 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
             ih hv_h_kk
           have h_preimage_2kk : DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
               (I := I) (M := M) (2 * kk) 2
-              ((laplacianDomain.preimage (I := I) (M := M) g
-                  ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+              ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+                  ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                     (I := I) (M := M) g kk hu_h⟩ :
                 Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
-            rw [show (laplacianDomain.preimage (I := I) (M := M) g
-                  ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+            rw [show (Operator.laplacianDomain.preimage (I := I) (M := M) g
+                  ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                     (I := I) (M := M) g kk hu_h⟩) =
                 H1ComplToLp (I := I) (M := M) g v_h from hv_h_eq.symm]
             exact h_v_kk
@@ -869,17 +860,17 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
           have h_chart_H_m1_RHS :
               DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
                 (I := I) (M := M) m₁ 2
-                ((laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g 1 hu_h_2⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
             have h_eq_preimage :
-                (laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g 1 hu_h_2⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =
-                (laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g kk hu_h⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) := by
               congr 1
@@ -919,17 +910,17 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
           have h_chart_H_m2_RHS :
               DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
                 (I := I) (M := M) m₂ 2
-                ((laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g 1 hu_h_2⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
             have h_eq_preimage :
-                (laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g 1 hu_h_2⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =
-                (laplacianDomain.preimage (I := I) (M := M) g
-                    ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (Operator.laplacianDomain.preimage (I := I) (M := M) g
+                    ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                       (I := I) (M := M) g kk hu_h⟩ :
                   Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) := by
               congr 1
@@ -960,7 +951,7 @@ theorem memWkpChart_two_k_of_laplacianDomainPow
 theorem chartPushed_memWkp_two_k_of_laplacianDomainPow
     (g : SmoothRiemannianMetric I M) (α : M) (k : ℕ)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g k) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g k) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (2 * k) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
@@ -974,7 +965,7 @@ theorem chartPushed_memWkp_two_k_of_laplacianDomainPow
 theorem laplacianDomainPow_memWkpChart_two_k
     (g : SmoothRiemannianMetric I M) (k : ℕ)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g k) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g k) :
     DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
       (I := I) (M := M) (2 * k) 2
       ((H1ComplToLp (I := I) (M := M) g u_h :
@@ -992,17 +983,17 @@ theorem laplacianDomainPow_memWkpChart_two_k
 theorem memWkpChart_preimage_of_laplacianDomainPow_succ
     (g : SmoothRiemannianMetric I M) (k : ℕ)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g (k + 1)) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g (k + 1)) :
     MemWkpChart (I := I) (M := M) (2 * k) 2
-      ((laplacianDomain.preimage (I := I) (M := M) g
-          ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+      ((Operator.laplacianDomain.preimage (I := I) (M := M) g
+          ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g k hu_h⟩ :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
   by_cases hk : k = 0
   · subst k
-    simpa only [Nat.mul_zero] using memWkpChart_zero_of_lp (I := I) (M := M) g
-      (laplacianDomain.preimage (I := I) (M := M) g
-        ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+    simpa only [Nat.mul_zero] using Iterated.Bootstrap.memWkpChart_zero_of_lp (I := I) (M := M) g
+      (Operator.laplacianDomain.preimage (I := I) (M := M) g
+        ⟨u_h, Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 0 hu_h⟩)
   · obtain ⟨v_h, hv_mem, hv_eq⟩ :=
       laplacianDomainPow_succ_exists_resolvent_preimage
@@ -1010,9 +1001,9 @@ theorem memWkpChart_preimage_of_laplacianDomainPow_succ
     rw [← hv_eq]
     exact memWkpChart_two_k_of_laplacianDomainPow (I := I) (M := M) g k hv_mem
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers
 end Host
 
 end

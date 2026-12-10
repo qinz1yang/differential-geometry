@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 set_option autoImplicit false
 

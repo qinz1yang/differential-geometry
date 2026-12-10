@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.RicciFlow.Perelman
 
@@ -26,8 +26,8 @@ private theorem first_variation_pair_of_local_isometry
     (hη : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (fun z : ℝ × ℝ => η z.1 z.2) (0, r))
     (heq : (fun z : ℝ × ℝ => β z.1 z.2) =ᶠ[𝓝 (0, r)]
       f ∘ (fun z => η z.1 z.2)) :
-    h.inner (β 0 r) (lVelocity (I := I) (fun z => β z r) 0) (lVelocity (I := I) (β 0) r) =
-      g.inner (η 0 r) (lVelocity (I := I) (fun z => η z r) 0) (lVelocity (I := I) (η 0) r) := by
+    h.inner (β 0 r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => β z r) 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (β 0) r) =
+      g.inner (η 0 r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => η z r) 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (η 0) r) := by
   have hpoint : β 0 r = f (η 0 r) := heq.self_of_nhds
   have hηvar : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun z => η z r) 0 :=
     hη.comp 0 (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
@@ -37,14 +37,14 @@ private theorem first_variation_pair_of_local_isometry
     heq.comp_tendsto (continuous_id.prodMk continuous_const).continuousAt.tendsto
   have heqtime : β 0 =ᶠ[𝓝 r] f ∘ η 0 :=
     heq.comp_tendsto (continuous_const.prodMk continuous_id).continuousAt.tendsto
-  have hvar : lVelocity (I := I) (fun z => β z r) 0 =
-      mfderiv I I f (η 0 r) (lVelocity (I := I) (fun z => η z r) 0) := by
-    unfold lVelocity
+  have hvar : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => β z r) 0 =
+      mfderiv I I f (η 0 r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => η z r) 0) := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heqvar.mfderiv_eq, mfderiv_comp 0 ((hf _).contMDiffAt.mdifferentiableAt (by simp)) hηvar]
     rfl
-  have htime : lVelocity (I := I) (β 0) r =
-      mfderiv I I f (η 0 r) (lVelocity (I := I) (η 0) r) := by
-    unfold lVelocity
+  have htime : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (β 0) r =
+      mfderiv I I f (η 0 r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (η 0) r) := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heqtime.mfderiv_eq, mfderiv_comp r ((hf _).contMDiffAt.mdifferentiableAt (by simp)) hηtime]
     rfl
   rw [hmetric, localPullMetric_inner, hpoint, hvar, htime]
@@ -53,8 +53,8 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
     {n : ℕ} (M : Fin (n + 1) → Type*)
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval)
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ)
     (α : (i : Fin (n + 1)) → ℝ → ℝ → M i)
@@ -84,15 +84,15 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
       lRegularizedAction (S i) T (α i z) (t i.castSucc) (t i.succ))
       (((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
         (α (Fin.last n) 0 (t (Fin.last (n + 1))))
-        (lVelocity (I := I) (fun z => α (Fin.last n) z (t (Fin.last (n + 1)))) 0)
-        (lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α (Fin.last n) z (t (Fin.last (n + 1)))) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
       ((S 0).metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
-        (lVelocity (I := I) (fun z => α 0 z (t 0)) 0) (lVelocity (I := I) (α 0 0) (t 0)) -
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α 0 z (t 0)) 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α 0 0) (t 0)) -
       ∑ i : Fin (n + 1), ∫ s in t i.castSucc..t i.succ,
         lRegularizedEulerPair (S i) T (α i 0) s
-          (lVelocity (I := I) (fun z => α i z s) 0)) 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z s) 0)) 0 := by
   let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).metric (T - r ^ 2)).inner (α i 0 r)
-    (lVelocity (I := I) (fun z => α i z r) 0) (lVelocity (I := I) (α i 0) r)
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z r) 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α i 0) r)
   have hmatch (i : Fin n) : pair i.castSucc (t i.castSucc.succ) = pair i.succ (t i.succ.castSucc) := by
     have htime : i.succ.castSucc = i.castSucc.succ := Fin.ext rfl
     rw [htime]
@@ -122,9 +122,8 @@ end
 noncomputable section
 
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -145,12 +144,12 @@ private theorem second_variation_pair_of_local_isometry
       f ∘ (fun z => η z.1 z.2)) :
     h.inner (β 0 r)
       (covDerivAlong h (fun u => β u r)
-        (fun u => lVelocity (I := I) (fun v => β v r) u) 0)
-      (lVelocity (I := I) (β 0) r) =
+        (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => β v r) u) 0)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (β 0) r) =
       g.inner (η 0 r)
         (covDerivAlong g (fun u => η u r)
-          (fun u => lVelocity (I := I) (fun v => η v r) u) 0)
-        (lVelocity (I := I) (η 0) r) := by
+          (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => η v r) u) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (η 0) r) := by
   have hpoint : β 0 r = f (η 0 r) := heq.self_of_nhds
   have hηvar : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun u => η u r) 0 :=
     hη.comp 0 (contMDiffAt_id.prodMk contMDiffAt_const)
@@ -160,39 +159,39 @@ private theorem second_variation_pair_of_local_isometry
     heq.comp_tendsto (continuous_id.prodMk continuous_const).continuousAt.tendsto
   have heqtime : β 0 =ᶠ[𝓝 r] f ∘ η 0 :=
     heq.comp_tendsto (continuous_const.prodMk continuous_id).continuousAt.tendsto
-  have htime : lVelocity (I := I) (β 0) r =
-      mfderiv I I f (η 0 r) (lVelocity (I := I) (η 0) r) := by
-    unfold lVelocity
+  have htime : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (β 0) r =
+      mfderiv I I f (η 0 r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (η 0) r) := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heqtime.mfderiv_eq,
       mfderiv_comp r ((hf _).contMDiffAt.mdifferentiableAt (by simp)) hηtime]
     rfl
   have hvel : ∀ᶠ u in 𝓝 0,
-      lVelocity (I := I) (fun v => β v r) u =
-        lVelocity (I := I) (fun v => f (η v r)) u := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => β v r) u =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => f (η v r)) u := by
     filter_upwards [heqvar.eventuallyEq_nhds] with u hu
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hu.mfderiv_eq]
     rfl
-  have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve h
-    (fun u => lVelocity (I := I) (fun v => β v r) u)
-    (fun u => lVelocity (I := I) (fun v => f (η v r)) u) heqvar hvel
-  have hnat := covDerivAlong_velocity_map_of_local_isometry_on g h isOpen_univ
+  have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve h
+    (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => β v r) u)
+    (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => f (η v r)) u) heqvar hvel
+  have hnat := DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.covDerivAlong_velocity_map_of_local_isometry_on g h isOpen_univ
     (fun x => hf x)
     (fun x _ v w => by rw [hmetric, localPullMetric_inner])
     (fun u => η u r) (mem_univ _) hηvar
   change mfderiv I I f (η 0 r)
       (covDerivAlong g (fun u => η u r)
-        (fun u => lVelocity (I := I) (fun v => η v r) u) 0) =
+        (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => η v r) u) 0) =
     covDerivAlong h (fun u => f (η u r))
-      (fun u => lVelocity (I := I) (fun v => f (η v r)) u) 0 at hnat
+      (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v => f (η v r)) u) 0 at hnat
   rw [hcov, ← hnat, hpoint, htime, hmetric, localPullMetric_inner]
 
 theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
     {n : ℕ} (M : Fin (n + 1) → Type*)
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval)
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ)
     (α : (i : Fin (n + 1)) → ℝ → ℝ → M i)
@@ -223,25 +222,25 @@ theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
       (fun z : ℝ => deriv (fun y : ℝ => ∑ i : Fin (n + 1),
         lRegularizedAction (S i) T (α i y) (t i.castSucc) (t i.succ)) z)
       (2 * (∑ i : Fin (n + 1), lRegularizedIndex (S i) T (α i 0)
-          (fun s => lVelocity (I := I) (fun z => α i z s) 0)
-          (fun s => lVelocity (I := I) (fun z => α i z s) 0) (t i.castSucc) (t i.succ)) +
+          (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z s) 0)
+          (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z s) 0) (t i.castSucc) (t i.succ)) +
         ((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
           (α (Fin.last n) 0 (t (Fin.last (n + 1))))
           (covDerivAlong (I := I) ((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2))
             (fun z => α (Fin.last n) z (t (Fin.last (n + 1))))
-            (fun z => lVelocity (I := I) (fun y => α (Fin.last n) y (t (Fin.last (n + 1)))) z) 0)
-          (lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
+            (fun z => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun y => α (Fin.last n) y (t (Fin.last (n + 1)))) z) 0)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
         ((S 0).metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
           (covDerivAlong (I := I) ((S 0).metric (T - (t 0) ^ 2))
-            (fun z => α 0 z (t 0)) (fun z => lVelocity (I := I) (fun y => α 0 y (t 0)) z) 0)
-          (lVelocity (I := I) (α 0 0) (t 0))) 0 := by
+            (fun z => α 0 z (t 0)) (fun z => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun y => α 0 y (t 0)) z) 0)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α 0 0) (t 0))) 0 := by
   let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).metric (T - r ^ 2)).inner (α i 0 r)
     (covDerivAlong (I := I) ((S i).metric (T - r ^ 2))
-      (fun z => α i z r) (fun z => lVelocity (I := I) (fun y => α i y r) z) 0)
-    (lVelocity (I := I) (α i 0) r)
+      (fun z => α i z r) (fun z => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun y => α i y r) z) 0)
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (α i 0) r)
   let index (i : Fin (n + 1)) := lRegularizedIndex (S i) T (α i 0)
-    (fun s => lVelocity (I := I) (fun z => α i z s) 0)
-    (fun s => lVelocity (I := I) (fun z => α i z s) 0) (t i.castSucc) (t i.succ)
+    (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z s) 0)
+    (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z => α i z s) 0) (t i.castSucc) (t i.succ)
   have hmatch (i : Fin n) : pair i.castSucc (t i.castSucc.succ) = pair i.succ (t i.succ.castSucc) := by
     have htime : i.succ.castSucc = i.castSucc.succ := Fin.ext rfl
     rw [htime]

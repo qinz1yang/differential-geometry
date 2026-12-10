@@ -13,7 +13,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Topology InnerProductSpace BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -32,7 +32,7 @@ theorem hausdorffDist_image_graph_le (F : M → H) (η : M → E) (D : Set M)
       ((fun v => F p + fderiv ℝ Φ (P (F p)) v) '' (univ : Set E) ∩
         closedBall (F p) (r / Γ)) ≤ Γ * r := by
   have hr : 0 < r := by linarith
-  have h := DifferentialGeometry.MetricGeometry.hausdorffDist_coordinate_graph_coverage_le F η D Φ P hP
+  have h := DifferentialGeometry.Geometry.Metric.Approximation.hausdorffDist_coordinate_graph_coverage_le F η D Φ P hP
     hgraph (F '' D) (F p) ⟨p, hp, rfl⟩ (div_pos hr hΓ) hB he hreg hsecond
     (by
       rintro y ⟨⟨q, hq, rfl⟩, _⟩
@@ -41,13 +41,13 @@ theorem hausdorffDist_image_graph_le (F : M → H) (η : M → E) (D : Set M)
       intro u hu
       obtain ⟨q, hq, hη⟩ := hcover u hu
       exact ⟨q, hq, hη, ⟨q, hq, rfl⟩⟩)
-  have hb := DifferentialGeometry.MetricGeometry.graph_coverage_relative_error_le hσ hΓ hB hrlow hrhigh
+  have hb := DifferentialGeometry.Analysis.Calculus.graph_coverage_relative_error_le hσ hΓ hB hrlow hrhigh
     hebudget hcurv
   exact h.trans ((div_le_iff₀ hr).mp hb)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem exists_controlled_marker_radius {P X ι : Type*} [PseudoMetricSpace P] [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
@@ -65,14 +65,14 @@ theorem exists_controlled_marker_radius {P X ι : Type*} [PseudoMetricSpace P] [
   have hs (j : ι) (p : P) (hp : 0 < marker j (f p)) :
       3 * R j / 4 ≤ ρ p ∧ ρ p ≤ 5 * R j / 4 := by
     rw [hR j]
-    exact DifferentialGeometry.MetricGeometry.scale_bounds_on_closedBall hρ (hpos (c j)) (hsmall j)
+    exact DifferentialGeometry.Geometry.Metric.scale_bounds_on_closedBall hρ (hpos (c j)) (hsmall j)
       (hsupport j p hp)
   let chosen (x : range f) : P := x.property.choose
   have hchosen (x : range f) : f (chosen x) = x.val := x.property.choose_spec
   refine ⟨fun x => σ * ρ (chosen x), fun x => mul_pos hσ (hpos (chosen x)),
     fun x => ⟨chosen x, hchosen x, rfl⟩, ?_⟩
   intro x y
-  simpa only [hchosen] using DifferentialGeometry.MetricGeometry.radius_control_of_retained_markers f ρ marker R
+  simpa only [hchosen] using DifferentialGeometry.Geometry.Metric.radius_control_of_retained_markers f ρ marker R
     hpositive hmarker hfull hs hσ.le hσhalf (chosen x) (chosen y)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

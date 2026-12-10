@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballCus
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +11,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -141,7 +140,7 @@ theorem isGeodesicOn_warp_curve {M : Type*} [TopologicalSpace M] [ChartedSpace E
     (m ev : E3) (hev2 : ev 2 = 0) (hm2 : m 2 = 0) (hev : ev 0 * ev 0 + ev 1 * ev 1 = 1)
     (R : ℝ) (hR : 0 < R) (J : Set ℝ)
     (hJ : ∀ τ ∈ J, m + scF R τ • ev + scH R τ • kvec ∈ U) :
-    Geodesic.IsGeodesicOn (I := 𝓡 3) g (fun τ => F (m + scF R τ • ev + scH R τ • kvec)) J := by
+    Geodesic.Equation.IsGeodesicOn (I := 𝓡 3) g (fun τ => F (m + scF R τ • ev + scH R τ • kvec)) J := by
   refine warp_curve_geodesic (EuclideanSpace.proj 0) (EuclideanSpace.proj 1)
       (EuclideanSpace.proj 2) proj_coord_inj g hU hF ?_
       m ev kvec rfl rfl rfl hev2 hm2 hev
@@ -162,7 +161,7 @@ theorem scCurve_geodesic {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicC
         (mfderiv 𝓘(ℝ, E2) torusModel cov x w) = inner ℝ v w)
     {x0 x1 : E2} (hne : x1 ≠ x0) {R : ℝ} (hR : 0 < R) {a : ℝ}
     (hHge : ∀ τ ∈ Icc (-a) a, 1 ≤ scH R τ) :
-    Geodesic.IsGeodesicOn (I := 𝓡 3) Hm.metric
+    Geodesic.Equation.IsGeodesicOn (I := 𝓡 3) Hm.metric
       (fun τ => ψ (cuspChart cov (scCurve x0 x1 R τ))) (Ioo (-a) a) := by
   have hU : IsOpen {x : E3 | 0 < x 2} :=
     isOpen_lt continuous_const (EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).continuous

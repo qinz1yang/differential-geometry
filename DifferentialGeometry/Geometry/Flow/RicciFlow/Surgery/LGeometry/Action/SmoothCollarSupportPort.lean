@@ -11,11 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
@@ -77,11 +78,11 @@ private theorem exists_admissible_endpoint_clock_neighborhood
 
 private theorem contDiffOn_fixed_clock_action
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {X : Type uX} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
+    {X : Type uX} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (f : P × ℝ → X)
-    (hf : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 f)
+    (hf : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 f)
     {V : Set P} (hV : IsOpen V) {K : Set ℝ} (hK : IsOpen K)
     (hKconn : IsPreconnected K) (ha : a ∈ K) (hb : b ∈ K)
     (hreg : ∀ r ∈ K, T - r ^ 2 ∈ D.regular) (Kout : Set ℝ) :
@@ -95,28 +96,28 @@ private theorem contDiffOn_fixed_clock_action
 
 private theorem exists_joint_action_endpoint_branch
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    {X : Type uX} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
+    {X : Type uX} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
     (tail : P × ℝ → X)
-    (htail : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 tail)
-    (g : SmoothRiemannianMetric ThreeModel X) (q : X) (v : ℝ)
-    (Bframe : P ≃L[ℝ] ThreeSpace)
+    (htail : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 tail)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (q : X) (v : ℝ)
+    (Bframe : P ≃L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (hexp : (fun z => tail (z, v)) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap g q (show TangentSpace ThreeModel q from Bframe z)))
+      (fun z => expMap g q (show TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q from Bframe z)))
     (A : P × ℝ → ℝ) {V : Set P} (hV : IsOpen V) (h0 : (0 : P) ∈ V)
     {K J : Set ℝ} (hJ : IsOpen J) (hvJ : v ∈ J) (hJK : J ⊆ K)
     (hA : ContDiffOn ℝ 2 A (V ×ˢ K)) :
     ∃ (U : Set (X × ℝ)) (psi : X × ℝ → P) (F : X × ℝ → ℝ),
       IsOpen U ∧ (q, v) ∈ U ∧
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U ∧
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U ∧
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
       psi (q, v) = 0 ∧ F (q, v) = A (0, v) ∧
       ∀ x ∈ U, psi x ∈ V ∧ x.2 ∈ J ∧
         tail (psi x, x.2) = x.1 ∧ F x = A (psi x, x.2) := by
-  have htail2 : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 2 tail (0, v) :=
+  have htail2 : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 2 tail (0, v) :=
     htail.contMDiffAt.of_le (by norm_num)
   obtain ⟨hcenter, hloc⟩ :=
-    DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
       g q Bframe htail2 hexp
   let W : Set (P × ℝ) := V ×ˢ J
   let U : Set (X × ℝ) := hloc.localInverse.source ∩ hloc.localInverse ⁻¹' W
@@ -136,13 +137,13 @@ private theorem exists_joint_action_endpoint_branch
   let F : X × ℝ → ℝ := fun x => A (hloc.localInverse x)
   have hInv := hloc.contMDiffOn_localInverse.mono
     (inter_subset_left : U ⊆ hloc.localInverse.source)
-  have hpsi : ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U :=
+  have hpsi : ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U :=
     (contMDiff_fst.contMDiffOn (s := univ)).comp hInv (fun _ _ => mem_univ _)
   have hact : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 A W := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact contMDiffOn_iff_contDiffOn.mpr
       (hA.mono (fun _ hx => ⟨hx.1, hJK hx.2⟩))
-  have hF : ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U :=
+  have hF : ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U :=
     hact.comp hInv (fun _ hx => hx.2)
   refine ⟨U, psi, F, hUopen, hqU, hpsi, hF, ?_, ?_, ?_⟩
   · change (hloc.localInverse (q, v)).1 = 0
@@ -182,20 +183,20 @@ theorem exists_smooth_collar_cost_support
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
       hi jf < v →
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) →
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jl) 0 (lo jl) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
       H.regularizedExtendedAction first last T Bfloor 0 v gamma =
         H.regularizedCost first last hle T Bfloor 0 v (gamma jl 0) (gamma jf v) →
     ∀ (W : (i : Eevent) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
+      (FC : (i : Eevent) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
-      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
-      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
+      (DO : Jstage → Analysis.TimeInterval.RealTimeInterval) (DS : Eevent → Analysis.TimeInterval.RealTimeInterval) (DT : Analysis.TimeInterval.RealTimeInterval)
+      (SO : (j : Jstage) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => FC i z.val))
       (ordinary : (j : Jstage) → P × ℝ → (H.stage j.val).Carrier)
       (survivor : (i : Eevent) → P × ℝ → W i) (tail : P × ℝ → (H.stage first).Carrier),
       (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
@@ -210,9 +211,9 @@ theorem exists_smooth_collar_cost_support
         (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => FC i z.val) (hnew i)) →
-      (∀ j, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (ordinary j)) →
-      (∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (survivor i)) →
-      ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 tail →
+      (∀ j, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 (ordinary j)) →
+      (∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 (survivor i)) →
+      ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 tail →
     ∀ (V : Set P), IsOpen V → (0 : P) ∈ V →
     ∀ (KO : Jstage → Set ℝ) (KS : Eevent → Set ℝ) (KT : Set ℝ),
       (∀ j, IsOpen (KO j) ∧ IsPreconnected (KO j) ∧ lo j ∈ KO j ∧ hi j ∈ KO j) →
@@ -233,10 +234,10 @@ theorem exists_smooth_collar_cost_support
       (∀ i, EqOn (fun r => FC i (survivor i (0, r)).val) (gamma (jn i))
         (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
-    ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
+    ∀ (Bframe : P ≃L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[𝓝 (0 : P)]
         (fun z => expMap (ST.metric (T - v ^ 2)) (gamma jf v)
-          (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
+          (show TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jf v) from Bframe z)) →
     let action : P × ℝ → ℝ := fun z =>
       H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
       (∑ j : Jstage, lRegularizedAction (SO j) T (fun r => ordinary j (z.1, r)) (lo j) (hi j)) +
@@ -249,8 +250,8 @@ theorem exists_smooth_collar_cost_support
       (∀ w ∈ Jclock, 0 < w ∧ hi jf < w ∧ T - w ^ 2 ∈ H.stageDomain first) ∧
       ContDiffOn ℝ 2 action (V ×ˢ KT) ∧
       IsOpen U ∧ (gamma jf v, v) ∈ U ∧
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U ∧
-      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U ∧
+      ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
       psi (gamma jf v, v) = 0 ∧
       F (gamma jf v, v) = ∑ j : Jstage, H.stageRegularizedAction j.val T (gamma j)
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) ∧
@@ -287,12 +288,12 @@ theorem exists_smooth_collar_cost_support
     rw [uIcc_of_le hlo0, uIcc_of_le (hlo0.trans hloEnd)]
     exact Icc_subset_Icc le_rfl hloEnd)
   have hOrd1 (z : P) (j : Jstage) :
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (fun r => ordinary j (z, r)) :=
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (fun r => ordinary j (z, r)) :=
     ((hOrd j).comp (contMDiff_const.prodMk contMDiff_id)).of_le (by norm_num)
   have hSurv1 (z : P) (i : Eevent) :
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (fun r => survivor i (z, r)) :=
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (fun r => survivor i (z, r)) :=
     ((hSurv i).comp (contMDiff_const.prodMk contMDiff_id)).of_le (by norm_num)
-  have hTail1 (z : P) : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (fun r => tail (z, r)) :=
+  have hTail1 (z : P) : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (fun r => tail (z, r)) :=
     (hTail.comp (contMDiff_const.prodMk contMDiff_id)).of_le (by norm_num)
   have hclockO (j : Jstage) (r : ℝ) (hr : r ∈ Icc (lo j) (hi j)) :
       T - r ^ 2 ∈ (DO j).carrier :=
@@ -357,4 +358,4 @@ theorem exists_smooth_collar_cost_support
   have hh := hbound (psi x) hz x.2 hw
   rwa [hend, ← hvalue] at hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

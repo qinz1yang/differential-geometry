@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Function Metric Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition (pieceBoundary)
 
@@ -21,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -55,7 +55,7 @@ def ClosedChainOrientedRowsSource.zeroDomainExitOfExits {K : ℕ}
     (hout : ∀ k, S.zeroDomain k ⊆ S.zeroOuterBall k) : ZeroDomainExit S := by
   refine ⟨zeroDomainsOfExits (ι := S.ZeroCentreIndex) M.ψ M.boundary_empty Q Ψ S.zeroDomain N F
     hΨ hdisj hN hFs hreg hle hfr hzn, ?_⟩
-  refine DifferentialGeometry.Topology.GraphManifold.zero_link_of_exits M.ψ.toEquiv _
+  refine DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.zero_link_of_exits M.ψ.toEquiv _
     S.zeroDomain S.zeroInnerBall S.zeroOuterBall S.zero
     (by exact finEquivOfFintype _) F N ?_ ?_ ?_ ?_ ?_ ?_ hN ?_ hFeq
   · exact fun i => zeroDomainsOfExits_range M.ψ M.boundary_empty Q Ψ _ N F hΨ hdisj hN hFs

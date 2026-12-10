@@ -54,7 +54,7 @@ namespace Geometry
 
 theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
     (e : SpaceFormGroup.RoundSphereE4 ≃ₗᵢ[ℝ] SpaceFormGroup.RoundSphereE4)
-    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, sphereDiffeo (n := 3) e x ≠ x) :
+    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x ≠ x) :
     LinearMap.det (e.toLinearEquiv : SpaceFormGroup.RoundSphereE4 →ₗ[ℝ] SpaceFormGroup.RoundSphereE4) = 1 := by
   classical
   let b := stdOrthonormalBasis ℝ SpaceFormGroup.RoundSphereE4
@@ -117,10 +117,10 @@ theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
 
 theorem sphereDiffeo_preservesOrientation_of_fixed_point_free
     (e : SpaceFormGroup.RoundSphereE4 ≃ₗᵢ[ℝ] SpaceFormGroup.RoundSphereE4)
-    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, sphereDiffeo (n := 3) e x ≠ x) :
-    (sphereDiffeo (n := 3) e).preservesOrientation
+    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x ≠ x) :
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)) :=
-  sphereDiffeo_preservesOrientation_of_det_eq_one e
+  DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one e
     (linearIsometryEquiv_det_eq_one_of_fixed_point_free e hfree)
 
 theorem roundSphereQuotient_subgroup_finite
@@ -143,7 +143,7 @@ noncomputable def sphericalSpaceFormGroupOfRoundSphereQuotient
     by_cases h1 : γ₀ = 1
     · subst h1
       rw [map_one]
-      exact sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
         change LinearMap.det (1 : SpaceFormGroup.RoundSphereE4 →ₗ[ℝ] SpaceFormGroup.RoundSphereE4) = 1
         exact LinearMap.det_id)
     · exact sphereDiffeo_preservesOrientation_of_fixed_point_free _
@@ -151,7 +151,7 @@ noncomputable def sphericalSpaceFormGroupOfRoundSphereQuotient
   free := by
     intro γ x hγx
     obtain ⟨γ₀, hγ₀⟩ := γ.2
-    have hx : sphereDiffeo (n := 3) (D.ρ γ₀) x = x := by
+    have hx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (D.ρ γ₀) x = x := by
       rw [hγ₀]
       exact hγx
     have h1 : γ₀ = 1 := D.action_free γ₀ x hx
@@ -162,7 +162,7 @@ variable (D : RoundSphereQuotient (SpaceFormGroup.RoundSphereE4) 3)
 theorem orbitMk_eq_iff (x y : SpaceFormGroup.RoundSphereS3) :
     (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection x =
         (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection y ↔
-      ∃ γ : D.Γ, sphereDiffeo (n := 3) (D.ρ γ) x = y := by
+      ∃ γ : D.Γ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (D.ρ γ) x = y := by
   rw [Topology.SphericalSpaceFormGroup.projection_eq_iff]
   constructor
   · rintro ⟨γ, hγ⟩

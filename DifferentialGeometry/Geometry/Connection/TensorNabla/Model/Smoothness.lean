@@ -5,14 +5,14 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnec
 
 public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Model
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -45,17 +45,17 @@ theorem contDiffWithinAt_covariantDeriv_tensor0SModelWithin (s : ℕ)
     hα.of_le (le_trans le_self_add hmn)
   have hCorrectionOp :
       ContDiffWithinAt 𝕜 m
-        (fun y => lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) u x := by
+        (fun y => LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) u x := by
     let h := hΓ.continuousLinearMap_comp
-      (lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) s)
+      (LieDerivative.lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) s)
     exact h.congr_of_eventuallyEq
       (Eventually.of_forall fun y ↦
-        (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX y)).symm)
-      (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX x)).symm
+        (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX y)).symm)
+      (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX x)).symm
   have hCorrection :
       ContDiffWithinAt 𝕜 m
-        (fun y => lieDerivCorrection (𝕜 := 𝕜) (E := E) s (ΓX y) (α y)) u x := by
-    simpa [lieDerivCorrectionL] using hCorrectionOp.clm_apply hα_m
+        (fun y => LieDerivative.lieDerivCorrection (𝕜 := 𝕜) (E := E) s (ΓX y) (α y)) u x := by
+    simpa [LieDerivative.lieDerivCorrectionL] using hCorrectionOp.clm_apply hα_m
   simpa [covariantDerivTensor0SModelWithin, covariantDerivTensor0SModelAt] using
     hprincipal.sub hCorrection
 
@@ -78,29 +78,29 @@ theorem contDiffWithinAt_covariantDeriv_tensorRSModelWithin (r s : ℕ)
     hT.of_le (le_trans le_self_add hmn)
   have hCorrectionS :
       ContDiffWithinAt 𝕜 m
-        (fun y => lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) u x := by
+        (fun y => LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) u x := by
     let h := hΓ.continuousLinearMap_comp
-      (lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) s)
+      (LieDerivative.lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) s)
     exact h.congr_of_eventuallyEq
       (Eventually.of_forall fun y ↦
-        (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX y)).symm)
-      (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX x)).symm
+        (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX y)).symm)
+      (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := s) (ΓX x)).symm
   have hCorrectionR :
       ContDiffWithinAt 𝕜 m
-        (fun y => lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) u x := by
+        (fun y => LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) u x := by
     let h := hΓ.continuousLinearMap_comp
-      (lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) r)
+      (LieDerivative.lieDerivCorrectionOpL (𝕜 := 𝕜) (E := E) r)
     exact h.congr_of_eventuallyEq
       (Eventually.of_forall fun y ↦
-        (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := r) (ΓX y)).symm)
-      (lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := r) (ΓX x)).symm
+        (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := r) (ΓX y)).symm)
+      (LieDerivative.lieDeriv_correctionOpL_apply (𝕜 := 𝕜) (E := E) (s := r) (ΓX x)).symm
   have hOut :
       ContDiffWithinAt 𝕜 m
-        (fun y => (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)).comp (T y)) u x :=
+        (fun y => (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)).comp (T y)) u x :=
     hCorrectionS.clm_comp hT_m
   have hIn :
       ContDiffWithinAt 𝕜 m
-        (fun y => (T y).comp (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y))) u x :=
+        (fun y => (T y).comp (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y))) u x :=
     hT_m.clm_comp hCorrectionR
   simpa [covariantDerivTensorRSModelWithin, covariantDerivTensorRSModelAt] using
     (hprincipal.sub hOut).add hIn
@@ -109,5 +109,5 @@ end ModelCovariantDerivative
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Model

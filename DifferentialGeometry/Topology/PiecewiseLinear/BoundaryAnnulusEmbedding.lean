@@ -31,11 +31,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem inclEuclidean_three_eq_normalFirstEquiv (w : EuclideanSpace ℝ (Fin 2)) :
-    EuclideanHalfSpaceInstance.inclEuclidean 3 w = normalFirstEquiv 2 (w, 0) := by
-  have h := EuclideanHalfSpaceInstance.inclEuclideanCLM_succ_apply 2 w
+    DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean 3 w = normalFirstEquiv 2 (w, 0) := by
+  have h := DifferentialGeometry.Geometry.Boundary.Model.inclEuclideanCLM_succ_apply 2 w
   exact h
 
 theorem isSmoothEmbedding_coe_of_boundary_openPartialHomeomorph
@@ -43,7 +43,7 @@ theorem isSmoothEmbedding_coe_of_boundary_openPartialHomeomorph
     [IsManifold (𝓡∂ 3) ∞ M] {N : Type*} [TopologicalSpace N]
     [ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) ℝ) N]
     [IsManifold ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ N]
-    (F : OpenPartialHomeomorph N (BoundaryManifold (𝓡∂ 3) M)) (hFs : F.source = univ)
+    (F : OpenPartialHomeomorph N (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M)) (hFs : F.source = univ)
     (hF : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ F univ)
     (hFi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       F.symm F.target) :
@@ -74,9 +74,9 @@ theorem isSmoothEmbedding_coe_of_boundary_openPartialHomeomorph
   set y := F x with hydef
   let b := chartAt (HasSmoothBoundary.boundaryH (I := 𝓡∂ 3)) y
   have hb : b ∈ IsManifold.maximalAtlas (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
-      (BoundaryManifold (𝓡∂ 3) M) := IsManifold.chart_mem_maximalAtlas y
-  have hbeq : b = BoundaryManifold.boundaryChart (I := 𝓡∂ 3) y :=
-    BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := 𝓡∂ 3) y
+      (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M) := IsManifold.chart_mem_maximalAtlas y
+  have hbeq : b = DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := 𝓡∂ 3) y :=
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := 𝓡∂ 3) y
   let ψ := chartAt (EuclideanHalfSpace 3) (y : M)
   let α : OpenPartialHomeomorph N (ModelProd (EuclideanSpace ℝ (Fin 1)) ℝ) :=
     (F.trans b).transHomeomorph Φ₀
@@ -98,13 +98,13 @@ theorem isSmoothEmbedding_coe_of_boundary_openPartialHomeomorph
       (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b.symm b.target :=
     contMDiffOn_symm_of_mem_maximalAtlas hb
   have hαmax : α ∈ IsManifold.maximalAtlas ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ N := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn α ?_ ?_
+    refine DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn α ?_ ?_
     · rw [hαs]
       exact hΦ₀.comp_contMDiffOn (hbsm.comp (hF.mono (subset_univ _)) fun z hz => hz.2)
     · exact hFi.comp (hbsi.comp hΦ₀i.contMDiffOn fun u hu => ((hαt u).mp hu).1)
         fun u hu => ((hαt u).mp hu).2
   have hψmax : ψ ∈ IsManifold.maximalAtlas (𝓡∂ 3) ∞ M := IsManifold.chart_mem_maximalAtlas _
-  have hsrcM : ∀ p : BoundaryManifold (𝓡∂ 3) M, p ∈ b.source → (p : M) ∈ ψ.source := by
+  have hsrcM : ∀ p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M, p ∈ b.source → (p : M) ∈ ψ.source := by
     intro p hp
     rw [hbeq] at hp
     exact hp
@@ -123,9 +123,9 @@ theorem isSmoothEmbedding_coe_of_boundary_openPartialHomeomorph
     have hFeq : F (α.symm (((𝓡 1).prod 𝓘(ℝ, ℝ)).symm u)) = b.symm (Λ.symm u) := by
       change F (F.symm (b.symm (Φ₀.symm (((𝓡 1).prod 𝓘(ℝ, ℝ)).symm u)))) = _
       rw [hw, F.right_inv hwF]
-    have hmemψ : ((b.symm (Λ.symm u) : BoundaryManifold (𝓡∂ 3) M) : M) ∈ ψ.source :=
+    have hmemψ : ((b.symm (Λ.symm u) : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M) : M) ∈ ψ.source :=
       hsrcM _ (b.map_target hwb)
-    have hincl := BoundaryManifold.inclH_boundaryChart_apply (I := 𝓡∂ 3) y
+    have hincl := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.inclH_boundaryChart_apply (I := 𝓡∂ 3) y
       (b.symm (Λ.symm u)) hmemψ
     rw [← hbeq, b.right_inv hwb] at hincl
     change (𝓡∂ 3) (ψ ((F (α.symm (((𝓡 1).prod 𝓘(ℝ, ℝ)).symm u)) : M))) =

@@ -17,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : ℝ}
     (hr : 0 ≤ r) (heta : 0 < eta)
@@ -42,8 +42,8 @@ private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_eq_of_le_of_le_of_metricDistance_le [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f)
     {z y : M} {A B D : ℝ} (hz : f z ≤ A) (hAB : A < B) (hy : B ≤ f y)

@@ -128,7 +128,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -136,11 +136,11 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem pullbackRange_complement {C : CompactCarrier.{u}}
-    (F : CircleFibration C ⊤) (B : CompactSurface.{u})
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) (B : Geometrization.GraphPresentation.CompactSurface.{u})
     (b : C(B.Carrier, F.base.Carrier)) (hb : Injective b)
-    (hsm : ContMDiff (SurfaceModel.model B.kind) (SurfaceModel.model F.base.kind) ∞ b)
-    (hbij : ∀ y, Bijective (mfderiv (SurfaceModel.model B.kind)
-      (SurfaceModel.model F.base.kind) b y))
+    (hsm : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ b)
+    (hbij : ∀ y, Bijective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) b y))
     (V : Set F.base.Carrier) (hV : range b = Vᶜ) :
     range (F.fibreRestrictionInclusion B b hb hsm hbij) =
       {x : C.Carrier | F.projection ⟨x, trivial⟩ ∈ V}ᶜ := by
@@ -153,12 +153,12 @@ private theorem pullbackRange_complement {C : CompactCarrier.{u}}
     exact ⟨⟨x, trivial⟩, hx, rfl⟩
 
 private def fibreExcisionComparison {C : CompactCarrier.{u}}
-    (F : CircleFibration C ⊤) (B : CompactSurface.{u})
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) (B : Geometrization.GraphPresentation.CompactSurface.{u})
     (b : C(B.Carrier, F.base.Carrier))
-    (hb : IsSmoothEmbedding (SurfaceModel.model B.kind)
-      (SurfaceModel.model F.base.kind) ∞ b)
-    (hbij : ∀ y, Bijective (mfderiv (SurfaceModel.model B.kind)
-      (SurfaceModel.model F.base.kind) b y))
+    (hb : IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ b)
+    (hbij : ∀ y, Bijective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) b y))
     (K : CompactCarrier.{u}) (ι : K.Carrier → C.Carrier)
     (hι : IsSmoothEmbedding K.model C.model ∞ ι)
     (hrange : range ι = range (F.fibreRestrictionInclusion B b hb.isEmbedding.injective
@@ -198,12 +198,12 @@ private def fibreExcisionComparison {C : CompactCarrier.{u}}
 
 theorem exists_fibredExcisionRaw
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CircleFibration (NoCuts.carrier M) ⊤) :
+    (F : Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier M) ⊤) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
         (PlaneLift.{u} × Circle) M.Carrier ∞,
     {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧
     ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-      (G : RawGraphPresentation K),
+      (G : Geometrization.GraphPresentation.RawGraphPresentation K),
       K.kind = .withBoundary ∧
       IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
       range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
@@ -217,7 +217,7 @@ theorem exists_fibredExcisionRaw
         p ∈ halfCollarSource →
         ι (G.external.collar i p) =
           φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
-  let C := NoCuts.carrier M
+  let C := Geometrization.carrier M
   let : SecondCountableTopology M.Carrier := C.secondCountable
   obtain ⟨β, φ, hβ, hsource, hφI, hβI, hproj, htarget, hclosed, hopen⟩ :=
     F.exists_saturatedRegularFibreTube
@@ -228,7 +228,7 @@ theorem exists_fibredExcisionRaw
   obtain ⟨B, b, γ, hBk, hbrange, hb, hbij, hγsource, hγ, hBboundary⟩ :=
     F.exists_fibreBaseExcision rfl β hβ hβI
   obtain ⟨K, ι, E, hKk, hι, hιrange, hKboundary, hιbij, hιO, hE⟩ :=
-    CircleFibration.exists_fibreExcisionCarrier_of_tube φ hφ M.orientation
+    Geometrization.GraphPresentation.CircleFibration.exists_fibreExcisionCarrier_of_tube φ hφ M.orientation
   let R := F.fibreRestrictionCarrier B b hb.isEmbedding.injective hb.contMDiff hbij
   let r := F.fibreRestrictionInclusion B b hb.isEmbedding.injective hb.contMDiff hbij
   have hrange : range ι = range r := by

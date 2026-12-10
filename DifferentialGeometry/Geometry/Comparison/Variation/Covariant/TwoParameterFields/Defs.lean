@@ -12,10 +12,10 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+
+
+
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -26,11 +26,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable def covFst
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
@@ -147,7 +144,7 @@ noncomputable def jacobianVarForce
           covSnd (I := I) g f
             (fun s w => varFst (I := I) f s w) 0 v) t)
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields

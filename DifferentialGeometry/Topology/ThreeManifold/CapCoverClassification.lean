@@ -122,10 +122,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-abbrev ProjectiveCapCylinder.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ProjectiveCapCylinder.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev ProjectiveCapCylinder.S2 := Metric.sphere (0 : ProjectiveCapCylinder.E3) 1
-abbrev ProjectiveCapCylinder.S3 := Metric.sphere (0 : ProjectiveCapCylinder.E4) 1
+abbrev ThreeManifold.CapCoverClassification.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.CapCoverClassification.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev ThreeManifold.CapCoverClassification.S2 := Metric.sphere (0 : CapCoverClassification.E3) 1
+abbrev ThreeManifold.CapCoverClassification.S3 := Metric.sphere (0 : CapCoverClassification.E4) 1
 abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 universe u
@@ -137,58 +137,58 @@ section ScaledCaps
 open _root_.Metric
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
-  (c : OrientedBallChart M.toClosedOrientedManifold) (b : ProjectiveCapCylinder.E3 → M.Carrier)
+  (c : OrientedBallChart M.toClosedOrientedManifold) (b : ThreeManifold.CapCoverClassification.E3 → M.Carrier)
   (hchart : ∀ x, c.chart x = b ((4 / 5 : ℝ) • x))
 
-private theorem scaled_ball_image (b : ProjectiveCapCylinder.E3 → M.Carrier) :
-    (fun x => b ((4 / 5 : ℝ) • x)) '' ball (0 : ProjectiveCapCylinder.E3) (5 / 4) = b '' ball (0 : ProjectiveCapCylinder.E3) 1 := by
-  change (b ∘ fun x : ProjectiveCapCylinder.E3 => (4 / 5 : ℝ) • x) '' ball 0 (5 / 4) = _
+private theorem scaled_ball_image (b : ThreeManifold.CapCoverClassification.E3 → M.Carrier) :
+    (fun x => b ((4 / 5 : ℝ) • x)) '' ball (0 : ThreeManifold.CapCoverClassification.E3) (5 / 4) = b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1 := by
+  change (b ∘ fun x : ThreeManifold.CapCoverClassification.E3 => (4 / 5 : ℝ) • x) '' ball 0 (5 / 4) = _
   rw [image_comp, Metric.smul_image_ball (by norm_num : (4 / 5 : ℝ) ≠ 0)]
   norm_num
 
 include hchart
 
 private theorem chart_image_ball_five_fourths_eq_of_scaled :
-    c.chart '' ball (0 : ProjectiveCapCylinder.E3) (5 / 4) = b '' ball (0 : ProjectiveCapCylinder.E3) 1 := by
-  have hfun : (c.chart : ProjectiveCapCylinder.E3 → M.Carrier) = (fun x => b ((4 / 5 : ℝ) • x)) := funext hchart
+    c.chart '' ball (0 : ThreeManifold.CapCoverClassification.E3) (5 / 4) = b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1 := by
+  have hfun : (c.chart : ThreeManifold.CapCoverClassification.E3 → M.Carrier) = (fun x => b ((4 / 5 : ℝ) • x)) := funext hchart
   rw [hfun]
   exact scaled_ball_image b
 
 private theorem mem_outerPunctured_iff_of_scaled (x : c.toBallChart.Punctured) :
-    x ∈ outerPunctured c ↔ x.val ∈ (b '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by
-  change x.val ∉ c.chart '' ball (0 : ProjectiveCapCylinder.E3) (5 / 4) ↔ _
+    x ∈ outerPunctured c ↔ x.val ∈ (b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by
+  change x.val ∉ c.chart '' ball (0 : ThreeManifold.CapCoverClassification.E3) (5 / 4) ↔ _
   rw [chart_image_ball_five_fourths_eq_of_scaled c b hchart]
   rfl
 
 private theorem exists_outerPunctured_iff_of_scaled (x : M.Carrier) :
-    (∃ y : outerPunctured c, y.val.val = x) ↔ x ∈ (b '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by
+    (∃ y : outerPunctured c, y.val.val = x) ↔ x ∈ (b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by
   constructor
   · rintro ⟨y,rfl⟩
     exact (mem_outerPunctured_iff_of_scaled c b hchart y.val).mp y.property
   · intro hx
-    have hx' : x ∉ c.chart '' ball (0 : ProjectiveCapCylinder.E3) (5 / 4) := by
+    have hx' : x ∉ c.chart '' ball (0 : ThreeManifold.CapCoverClassification.E3) (5 / 4) := by
       rwa [chart_image_ball_five_fourths_eq_of_scaled c b hchart]
-    have hp : x ∉ c.chart '' ball (0 : ProjectiveCapCylinder.E3) 1 := by
+    have hp : x ∉ c.chart '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1 := by
       exact fun h => hx' ((image_mono (_root_.Metric.ball_subset_ball (by norm_num))) h)
     exact ⟨⟨⟨x,hp⟩,hx'⟩,rfl⟩
 
 private theorem range_outerPunctured_val_of_scaled :
-    range (fun x : outerPunctured c => x.val.val) = (b '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by
+    range (fun x : outerPunctured c => x.val.val) = (b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by
   ext x
   exact exists_outerPunctured_iff_of_scaled c b hchart x
 
 private theorem range_outerPunctured_map_of_scaled {P : Type*} (F : M.Carrier → P) :
-    range (fun x : outerPunctured c => F x.val.val) = F '' (b '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by
+    range (fun x : outerPunctured c => F x.val.val) = F '' (b '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by
   rw [← range_outerPunctured_val_of_scaled c b hchart]
   exact range_comp F (fun x : outerPunctured c => x.val.val)
 
-private theorem outerLeftBoundary_val_of_scaled (z : ProjectiveCapCylinder.S2) :
+private theorem outerLeftBoundary_val_of_scaled (z : ThreeManifold.CapCoverClassification.S2) :
     (outerLeftBoundary c z).val.val = b z.val := by
   change c.chart ((5 / 4 : ℝ) • z.val) = _
   rw [hchart,smul_smul]
   norm_num
 
-private theorem outerRightBoundary_val_of_scaled (a : BoundaryAttachment) (z : ProjectiveCapCylinder.S2) :
+private theorem outerRightBoundary_val_of_scaled (a : BoundaryAttachment) (z : ThreeManifold.CapCoverClassification.S2) :
     (outerRightBoundary c a z).val.val = b (a.val z).val :=
   outerLeftBoundary_val_of_scaled c b hchart (a.val z)
 
@@ -198,36 +198,36 @@ private theorem standard_of_marked_ball_complements
     {M N : ConnectedClosedOrientedManifold.{u} 3}
     (c : OrientedBallChart M.toClosedOrientedManifold)
     (d : OrientedBallChart N.toClosedOrientedManifold)
-    (b₀ : ProjectiveCapCylinder.E3 → M.Carrier) (b₁ : ProjectiveCapCylinder.E3 → N.Carrier)
+    (b₀ : ThreeManifold.CapCoverClassification.E3 → M.Carrier) (b₁ : ThreeManifold.CapCoverClassification.E3 → N.Carrier)
     (hc : ∀ x, c.chart x = b₀ ((4 / 5 : ℝ) • x))
     (hd : ∀ x, d.chart x = b₁ ((4 / 5 : ℝ) • x))
-    {P : Type u} [TopologicalSpace P] [ChartedSpace ProjectiveCapCylinder.E3 P] [T2Space P]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeManifold.CapCoverClassification.E3 P] [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) N.Carrier P ∞)
-    (T : PartialDiffeomorph CollarModel (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph CollarModel (𝓡 3) (ThreeManifold.CapCoverClassification.S2 × ℝ) P ∞)
     (hF₀ : (b₀ '' Metric.ball 0 1)ᶜ ⊆ F₀.source)
     (hF₁ : (b₁ '' Metric.ball 0 1)ᶜ ⊆ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hdisj : Disjoint (F₀ '' (b₀ '' Metric.ball 0 1)ᶜ)
       (F₁ '' (b₁ '' Metric.ball 0 1)ᶜ))
-    (hcross₀ : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+    (hcross₀ : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₀ '' (b₀ '' Metric.ball 0 1)ᶜ → q.2 = 0)
-    (hcross₁ : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+    (hcross₁ : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₁ '' (b₁ '' Metric.ball 0 1)ᶜ → q.2 = 1)
-    (hcover : range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1, q.2.val)) ∪
+    (hcover : range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1, q.2.val)) ∪
       (F₀ '' (b₀ '' Metric.ball 0 1)ᶜ ∪ F₁ '' (b₁ '' Metric.ball 0 1)ᶜ) = univ)
-    (hzero : ∀ z : ProjectiveCapCylinder.S2, F₀ (b₀ z) = T (z, 0))
-    (hone : ∀ z : ProjectiveCapCylinder.S2, F₁ (b₁ (boundaryAttachment.val z)) = T (z, 1))
+    (hzero : ∀ z : ThreeManifold.CapCoverClassification.S2, F₀ (b₀ z) = T (z, 0))
+    (hone : ∀ z : ThreeManifold.CapCoverClassification.S2, F₁ (b₁ (boundaryAttachment.val z)) = T (z, 1))
     (hM : isPoincareStandard M.Carrier) (hN : isPoincareStandard N.Carrier) :
     isPoincareStandard P := by
   have hcmem (x : outerPunctured c) : x.val.val ∈ (b₀ '' Metric.ball 0 1)ᶜ :=
     (mem_outerPunctured_iff_of_scaled c b₀ hc x.val).mp x.property
   have hdmem (x : outerPunctured d) : x.val.val ∈ (b₁ '' Metric.ball 0 1)ᶜ :=
     (mem_outerPunctured_iff_of_scaled d b₁ hd x.val).mp x.property
-  have hz (z : ProjectiveCapCylinder.S2) : T (z, 0) = F₀ (outerLeftBoundary c z).val.val := by
+  have hz (z : ThreeManifold.CapCoverClassification.S2) : T (z, 0) = F₀ (outerLeftBoundary c z).val.val := by
     rw [outerLeftBoundary_val_of_scaled c b₀ hc]
     exact (hzero z).symm
-  have ho (z : ProjectiveCapCylinder.S2) : T (z, 1) = F₁ (outerRightBoundary d boundaryAttachment z).val.val := by
+  have ho (z : ThreeManifold.CapCoverClassification.S2) : T (z, 1) = F₁ (outerRightBoundary d boundaryAttachment z).val.val := by
     rw [outerRightBoundary_val_of_scaled d b₁ hd]
     exact (hone z).symm
   apply isPoincareStandard_of_outer_caps_cylinder_cover c d F₀ F₁ T
@@ -255,45 +255,45 @@ private theorem standard_of_marked_ball_complements
       range_outerPunctured_map_of_scaled d b₁ hd] using hcover
 
 private theorem sphere_image_subset_ball_complement
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ProjectiveCapCylinder.E3 Z]
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeManifold.CapCoverClassification.E3 Z]
     (b : BallChart 3 (𝓡 3) Z) :
-    b.chart '' Metric.sphere (0 : ProjectiveCapCylinder.E3) 1 ⊆ (b.chart '' Metric.ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by
+    b.chart '' Metric.sphere (0 : ThreeManifold.CapCoverClassification.E3) 1 ⊆ (b.chart '' Metric.ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by
   rintro x ⟨q, hq, rfl⟩
   exact (b.boundaryMap ⟨q, hq⟩).property
 
 theorem isPoincareStandard_of_projective_ball_complements_cylinder_cover
     {Z₀ Z₁ P : Type u}
-    [TopologicalSpace Z₀] [ChartedSpace ProjectiveCapCylinder.E3 Z₀] [IsManifold (𝓡 3) ∞ Z₀]
-    [TopologicalSpace Z₁] [ChartedSpace ProjectiveCapCylinder.E3 Z₁] [IsManifold (𝓡 3) ∞ Z₁]
-    [TopologicalSpace P] [ChartedSpace ProjectiveCapCylinder.E3 P] [T2Space P]
-    (p₀ : ProjectiveCapCylinder.S3 → Z₀) (p₁ : ProjectiveCapCylinder.S3 → Z₁)
+    [TopologicalSpace Z₀] [ChartedSpace ThreeManifold.CapCoverClassification.E3 Z₀] [IsManifold (𝓡 3) ∞ Z₀]
+    [TopologicalSpace Z₁] [ChartedSpace ThreeManifold.CapCoverClassification.E3 Z₁] [IsManifold (𝓡 3) ∞ Z₁]
+    [TopologicalSpace P] [ChartedSpace ThreeManifold.CapCoverClassification.E3 P] [T2Space P]
+    (p₀ : ThreeManifold.CapCoverClassification.S3 → Z₀) (p₁ : ThreeManifold.CapCoverClassification.S3 → Z₁)
     (hp₀ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p₀)
     (hp₁ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p₁)
     (hsurj₀ : Surjective p₀) (hsurj₁ : Surjective p₁)
-    (hfibers₀ : ∀ x y : ProjectiveCapCylinder.S3, p₀ x = p₀ y ↔ x = y ∨ (x : ProjectiveCapCylinder.E4) = -(y : ProjectiveCapCylinder.E4))
-    (hfibers₁ : ∀ x y : ProjectiveCapCylinder.S3, p₁ x = p₁ y ↔ x = y ∨ (x : ProjectiveCapCylinder.E4) = -(y : ProjectiveCapCylinder.E4))
-    (b₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) ProjectiveCapCylinder.E3 Z₀ ∞)
-    (b₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) ProjectiveCapCylinder.E3 Z₁ ∞)
+    (hfibers₀ : ∀ x y : ThreeManifold.CapCoverClassification.S3, p₀ x = p₀ y ↔ x = y ∨ (x : ThreeManifold.CapCoverClassification.E4) = -(y : ThreeManifold.CapCoverClassification.E4))
+    (hfibers₁ : ∀ x y : ThreeManifold.CapCoverClassification.S3, p₁ x = p₁ y ↔ x = y ∨ (x : ThreeManifold.CapCoverClassification.E4) = -(y : ThreeManifold.CapCoverClassification.E4))
+    (b₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeManifold.CapCoverClassification.E3 Z₀ ∞)
+    (b₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeManifold.CapCoverClassification.E3 Z₁ ∞)
     (hb₀ : Metric.closedBall 0 2 ⊆ b₀.source)
     (hb₁ : Metric.closedBall 0 2 ⊆ b₁.source)
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) Z₀ P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) Z₁ P ∞)
-    (T : PartialDiffeomorph CollarModel (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph CollarModel (𝓡 3) (ThreeManifold.CapCoverClassification.S2 × ℝ) P ∞)
     (hF₀ : (b₀ '' Metric.ball 0 1)ᶜ ⊆ F₀.source)
     (hF₁ : (b₁ '' Metric.ball 0 1)ᶜ ⊆ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hdisj : Disjoint (F₀ '' (b₀ '' Metric.ball 0 1)ᶜ)
       (F₁ '' (b₁ '' Metric.ball 0 1)ᶜ))
-    (hcross₀ : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+    (hcross₀ : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₀ '' (b₀ '' Metric.ball 0 1)ᶜ → q.2 = 0)
-    (hcross₁ : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+    (hcross₁ : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₁ '' (b₁ '' Metric.ball 0 1)ᶜ → q.2 = 1)
-    (hcover : range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1, q.2.val)) ∪
+    (hcover : range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1, q.2.val)) ∪
       (F₀ '' (b₀ '' Metric.ball 0 1)ᶜ ∪ F₁ '' (b₁ '' Metric.ball 0 1)ᶜ) = univ)
-    (hboundary₀ : F₀ '' (b₀ '' Metric.sphere (0 : ProjectiveCapCylinder.E3) 1) =
-      range (fun q : ProjectiveCapCylinder.S2 => T (q, 0)))
-    (hboundary₁ : F₁ '' (b₁ '' Metric.sphere (0 : ProjectiveCapCylinder.E3) 1) =
-      range (fun q : ProjectiveCapCylinder.S2 => T (q, 1))) :
+    (hboundary₀ : F₀ '' (b₀ '' Metric.sphere (0 : ThreeManifold.CapCoverClassification.E3) 1) =
+      range (fun q : ThreeManifold.CapCoverClassification.S2 => T (q, 0)))
+    (hboundary₁ : F₁ '' (b₁ '' Metric.sphere (0 : ThreeManifold.CapCoverClassification.E3) 1) =
+      range (fun q : ThreeManifold.CapCoverClassification.S2 => T (q, 1))) :
     isPoincareStandard P := by
   obtain ⟨o₀, e₀, _, _, _⟩ :=
     SphericalSpaceFormGroup.exists_oriented_antipodal_diffeomorph_of_presentation
@@ -334,13 +334,13 @@ theorem isPoincareStandard_of_projective_ball_complements_cylinder_cover
   have hdisj' : Disjoint (F₀ '' (b₀' '' Metric.ball 0 1)ᶜ)
       (F₁ '' (b₁' '' Metric.ball 0 1)ᶜ) := by
     rwa [himage₀, himage₁]
-  have hcross₀' : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+  have hcross₀' : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₀ '' (b₀' '' Metric.ball 0 1)ᶜ → q.2 = 0 := by
     simpa only [himage₀] using hcross₀
-  have hcross₁' : ∀ q : ProjectiveCapCylinder.S2 × unitInterval,
+  have hcross₁' : ∀ q : ThreeManifold.CapCoverClassification.S2 × unitInterval,
       T (q.1, q.2.val) ∈ F₁ '' (b₁' '' Metric.ball 0 1)ᶜ → q.2 = 1 := by
     simpa only [himage₁] using hcross₁
-  have hcover' : range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1, q.2.val)) ∪
+  have hcover' : range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1, q.2.val)) ∪
       (F₀ '' (b₀' '' Metric.ball 0 1)ᶜ ∪ F₁ '' (b₁' '' Metric.ball 0 1)ᶜ) = univ := by
     rwa [himage₀, himage₁]
   rcases B₀'.exists_oriented_scaled (4 / 5) (by norm_num) (by norm_num) with
@@ -409,7 +409,7 @@ private theorem exists_scaled_ball_chart (b : PartialDiffeomorph 𝓘(ℝ, E) I 
 
 end PartialDiffeomorph
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 private theorem compl_image_ball_subset {E Z : Type*} [PseudoMetricSpace E]
     (b : E → Z) (c : E) {r R : ℝ} (h : r ≤ R) :
@@ -446,7 +446,7 @@ private theorem ballComplementRadialCollar_image_unit_slab
     (b : PartialDiffeomorph 𝓘(ℝ, E) I E Z ∞)
     (F : PartialDiffeomorph I J Z P ∞)
     (v : sphere (0 : E) 1) {R : ℝ} (hR : 1 < R) :
-    ballComplementRadialCollar (n := n) b F v R hR.ne' '' (univ ×ˢ Icc (0 : ℝ) 1) =
+    DifferentialGeometry.Topology.Manifold.ballComplementRadialCollar (n := n) b F v R hR.ne' '' (univ ×ˢ Icc (0 : ℝ) 1) =
       F '' (b '' (closedBall (0 : E) R \ ball (0 : E) 1)) := by
   ext y
   constructor
@@ -456,7 +456,7 @@ private theorem ballComplementRadialCollar_image_unit_slab
     have hn : ‖(R + (1 - R) * t) • (z : E)‖ = R + (1 - R) * t := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [hr.1]),
         norm_eq_of_mem_sphere, mul_one]
-    rw [ballComplementRadialCollar_apply]
+    rw [DifferentialGeometry.Topology.Manifold.ballComplementRadialCollar_apply]
     refine ⟨b ((R + (1 - R) * t) • (z : E)),
       ⟨(R + (1 - R) * t) • (z : E), ?_, rfl⟩, rfl⟩
     simp only [mem_sdiff, mem_closedBall_zero_iff, mem_ball_zero_iff, hn]
@@ -478,12 +478,12 @@ private theorem ballComplementRadialCollar_image_unit_slab
       dsimp [t]
       field_simp [sub_ne_zero.mpr hR.ne']
       ring
-    refine ⟨(sphereDirection v x, t), ⟨mem_univ _, ht⟩, ?_⟩
-    rw [ballComplementRadialCollar_apply, heq, norm_smul_sphereDirection v hx0]
+    refine ⟨(DifferentialGeometry.Topology.Manifold.sphereDirection v x, t), ⟨mem_univ _, ht⟩, ?_⟩
+    rw [DifferentialGeometry.Topology.Manifold.ballComplementRadialCollar_apply, heq, DifferentialGeometry.Topology.Manifold.norm_smul_sphereDirection v hx0]
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
@@ -515,14 +515,14 @@ private theorem ballComplementRadialCollar_time_eq_zero_of_mem_outer_complement
     (hb : closedBall (0 : E) R ⊆ b.source)
     (hF : (b '' ball (0 : E) 1)ᶜ ⊆ F.source)
     (q : sphere (0 : E) 1 × ℝ) (hq : q.2 ∈ Icc (0 : ℝ) 1)
-    (hmem : ballComplementRadialCollar (n := n) b F v R hR.ne' q ∈
+    (hmem : DifferentialGeometry.Topology.Manifold.ballComplementRadialCollar (n := n) b F v R hR.ne' q ∈
       F '' (b '' ball (0 : E) R)ᶜ) : q.2 = 0 := by
   have hr : 1 ≤ R + (1 - R) * q.2 := by nlinarith [hq.2]
   have hn : ‖(R + (1 - R) * q.2) • (q.1 : E)‖ = R + (1 - R) * q.2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
       norm_eq_of_mem_sphere, mul_one]
   have hqs : b ((R + (1 - R) * q.2) • (q.1 : E)) ∈ F.source :=
-    (unit_slab_subset_ballComplementRadialCollar_source (n := n) b F v hR hb hF
+    (DifferentialGeometry.Topology.Manifold.unit_slab_subset_ballComplementRadialCollar_source (n := n) b F v hR hb hF
       ⟨mem_univ _, hq⟩).2
   rcases hmem with ⟨y, hy, heq⟩
   have hys : y ∈ F.source := hF (fun hy1 =>
@@ -543,7 +543,7 @@ private theorem ballComplementRadialCollar_time_eq_one_of_mem_inner_sphere
     (hb : closedBall (0 : E) R ⊆ b.source)
     (hF : (b '' ball (0 : E) 1)ᶜ ⊆ F.source)
     (q : sphere (0 : E) 1 × ℝ) (hq : q.2 ∈ Icc (0 : ℝ) 1)
-    (hmem : ballComplementRadialCollar (n := n) b F v R hR.ne' q ∈
+    (hmem : DifferentialGeometry.Topology.Manifold.ballComplementRadialCollar (n := n) b F v R hR.ne' q ∈
       F '' (b '' sphere (0 : E) 1)) : q.2 = 1 := by
   have hr : R + (1 - R) * q.2 ∈ Icc (1 : ℝ) R := by
     constructor <;> nlinarith [hq.1, hq.2]
@@ -551,7 +551,7 @@ private theorem ballComplementRadialCollar_time_eq_one_of_mem_inner_sphere
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [hr.1]),
       norm_eq_of_mem_sphere, mul_one]
   have hqs : b ((R + (1 - R) * q.2) • (q.1 : E)) ∈ F.source :=
-    (unit_slab_subset_ballComplementRadialCollar_source (n := n) b F v hR hb hF
+    (DifferentialGeometry.Topology.Manifold.unit_slab_subset_ballComplementRadialCollar_source (n := n) b F v hR hb hF
       ⟨mem_univ _, hq⟩).2
   rcases hmem with ⟨_, ⟨w, hw, rfl⟩, heq⟩
   have hws : w ∈ b.source :=
@@ -581,7 +581,7 @@ private theorem disjoint_image_outer_ball_complement_image_inner_sphere
   rw [← hwy]
   exact ⟨w, (sphere_subset_ball hR) hw, rfl⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Topology
 
@@ -610,17 +610,17 @@ private theorem frontier_ball_complement_image
 
 theorem isPoincareStandard_of_projective_ball_complement_cover
     {Z₀ Z₁ P : Type u}
-    [TopologicalSpace Z₀] [ChartedSpace ProjectiveCapCylinder.E3 Z₀] [IsManifold (𝓡 3) ∞ Z₀]
-    [TopologicalSpace Z₁] [ChartedSpace ProjectiveCapCylinder.E3 Z₁] [IsManifold (𝓡 3) ∞ Z₁]
-    [TopologicalSpace P] [ChartedSpace ProjectiveCapCylinder.E3 P] [T2Space P]
-    (p₀ : ProjectiveCapCylinder.S3 → Z₀) (p₁ : ProjectiveCapCylinder.S3 → Z₁)
+    [TopologicalSpace Z₀] [ChartedSpace ThreeManifold.CapCoverClassification.E3 Z₀] [IsManifold (𝓡 3) ∞ Z₀]
+    [TopologicalSpace Z₁] [ChartedSpace ThreeManifold.CapCoverClassification.E3 Z₁] [IsManifold (𝓡 3) ∞ Z₁]
+    [TopologicalSpace P] [ChartedSpace ThreeManifold.CapCoverClassification.E3 P] [T2Space P]
+    (p₀ : ThreeManifold.CapCoverClassification.S3 → Z₀) (p₁ : ThreeManifold.CapCoverClassification.S3 → Z₁)
     (hp₀ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p₀)
     (hp₁ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p₁)
     (hsurj₀ : Surjective p₀) (hsurj₁ : Surjective p₁)
-    (hfibers₀ : ∀ x y : ProjectiveCapCylinder.S3, p₀ x = p₀ y ↔ x = y ∨ (x : ProjectiveCapCylinder.E4) = -(y : ProjectiveCapCylinder.E4))
-    (hfibers₁ : ∀ x y : ProjectiveCapCylinder.S3, p₁ x = p₁ y ↔ x = y ∨ (x : ProjectiveCapCylinder.E4) = -(y : ProjectiveCapCylinder.E4))
-    (b₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) ProjectiveCapCylinder.E3 Z₀ ∞)
-    (b₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) ProjectiveCapCylinder.E3 Z₁ ∞)
+    (hfibers₀ : ∀ x y : ThreeManifold.CapCoverClassification.S3, p₀ x = p₀ y ↔ x = y ∨ (x : ThreeManifold.CapCoverClassification.E4) = -(y : ThreeManifold.CapCoverClassification.E4))
+    (hfibers₁ : ∀ x y : ThreeManifold.CapCoverClassification.S3, p₁ x = p₁ y ↔ x = y ∨ (x : ThreeManifold.CapCoverClassification.E4) = -(y : ThreeManifold.CapCoverClassification.E4))
+    (b₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeManifold.CapCoverClassification.E3 Z₀ ∞)
+    (b₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeManifold.CapCoverClassification.E3 Z₁ ∞)
     (hb₀ : Metric.closedBall 0 2 ⊆ b₀.source)
     (hb₁ : Metric.closedBall 0 2 ⊆ b₁.source)
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) Z₀ P ∞)
@@ -642,29 +642,29 @@ theorem isPoincareStandard_of_projective_ball_complement_cover
   let : T2Space Z₁ := e₁.toHomeomorph.t2Space
   let : CompactSpace Z₀ := e₀.toHomeomorph.compactSpace
   let : CompactSpace Z₁ := e₁.toHomeomorph.compactSpace
-  let : Fact (Module.finrank ℝ ProjectiveCapCylinder.E3 = 2 + 1) := ⟨by simp⟩
-  have hb₀1 : closedBall (0 : ProjectiveCapCylinder.E3) 1 ⊆ b₀.source :=
+  let : Fact (Module.finrank ℝ ThreeManifold.CapCoverClassification.E3 = 2 + 1) := ⟨by simp⟩
+  have hb₀1 : closedBall (0 : ThreeManifold.CapCoverClassification.E3) 1 ⊆ b₀.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hb₀
-  have hb₁1 : closedBall (0 : ProjectiveCapCylinder.E3) 1 ⊆ b₁.source :=
+  have hb₁1 : closedBall (0 : ThreeManifold.CapCoverClassification.E3) 1 ⊆ b₁.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hb₁
   have hfr₀ := frontier_ball_complement_image b₀ F₀ hb₀1 hF₀
   have hfr₁ := frontier_ball_complement_image b₁ F₁ hb₁1 hF₁
   obtain ⟨R,hR,bR,hbRsrc,hbR,hbRapply,hbRball,hbRsphere⟩ :=
     PartialDiffeomorph.exists_scaled_ball_chart b₀ hb₀
-  have hb₀R : closedBall (0 : ProjectiveCapCylinder.E3) R ⊆ b₀.source :=
+  have hb₀R : closedBall (0 : ThreeManifold.CapCoverClassification.E3) R ⊆ b₀.source :=
     (_root_.Metric.closedBall_subset_closedBall (by linarith)).trans hbRsrc
-  have hsub : (b₀ '' ball (0 : ProjectiveCapCylinder.E3) R)ᶜ ⊆ (b₀ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ :=
-    Manifold.compl_image_ball_subset b₀ 0 hR.le
-  have hFR : (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ ⊆ F₀.source := by
+  have hsub : (b₀ '' ball (0 : ThreeManifold.CapCoverClassification.E3) R)ᶜ ⊆ (b₀ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ :=
+    ThreeManifold.compl_image_ball_subset b₀ 0 hR.le
+  have hFR : (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ ⊆ F₀.source := by
     rw [hbRball]
     exact hsub.trans hF₀
-  let v : ProjectiveCapCylinder.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let v : ThreeManifold.CapCoverClassification.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   let T := Manifold.ballComplementRadialCollar (n := 2) b₀ F₀ v R hR.ne'
   have hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source :=
     Manifold.unit_slab_subset_ballComplementRadialCollar_source b₀ F₀ v hR hb₀R hF₀
-  have hTi : T '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ F₀ '' (b₀ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ :=
+  have hTi : T '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ F₀ '' (b₀ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ :=
     Manifold.ballComplementRadialCollar_image_unit_slab_subset b₀ F₀ v hR hb₀R
-  have hTr : range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1,q.2.val)) =
+  have hTr : range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1,q.2.val)) =
       T '' (univ ×ˢ Icc (0 : ℝ) 1) := by
     ext y
     constructor
@@ -672,40 +672,40 @@ theorem isPoincareStandard_of_projective_ball_complement_cover
       exact ⟨(q.1,q.2.val),⟨mem_univ _,q.2.property⟩,rfl⟩
     · rintro ⟨q,hq,rfl⟩
       exact ⟨(q.1,⟨q.2,hq.2⟩),rfl⟩
-  have hdis : Disjoint (F₀ '' (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ)
-      (F₁ '' (b₁ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ) := by
+  have hdis : Disjoint (F₀ '' (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ)
+      (F₁ '' (b₁ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ) := by
     rw [hbRball,disjoint_left]
     intro y hy₀ hy₁
-    have hyK : y ∈ F₀ '' (b₀ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := image_mono hsub hy₀
-    have hys : y ∈ F₀ '' (b₀ '' sphere (0 : ProjectiveCapCylinder.E3) 1) := by
+    have hyK : y ∈ F₀ '' (b₀ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := image_mono hsub hy₀
+    have hys : y ∈ F₀ '' (b₀ '' sphere (0 : ThreeManifold.CapCoverClassification.E3) 1) := by
       rw [hfr₀,← hinter]
       exact ⟨hy₁,hyK⟩
     exact (disjoint_left.mp
-      (Manifold.disjoint_image_outer_ball_complement_image_inner_sphere b₀ F₀ hR hb₀1 hF₀)) hy₀ hys
-  have hc₀ (q : ProjectiveCapCylinder.S2 × unitInterval)
-      (hq : T (q.1,q.2.val) ∈ F₀ '' (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ) : q.2 = 0 := by
+      (ThreeManifold.disjoint_image_outer_ball_complement_image_inner_sphere b₀ F₀ hR hb₀1 hF₀)) hy₀ hys
+  have hc₀ (q : ThreeManifold.CapCoverClassification.S2 × unitInterval)
+      (hq : T (q.1,q.2.val) ∈ F₀ '' (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ) : q.2 = 0 := by
     apply Subtype.ext
-    exact Manifold.ballComplementRadialCollar_time_eq_zero_of_mem_outer_complement
+    exact ThreeManifold.ballComplementRadialCollar_time_eq_zero_of_mem_outer_complement
       b₀ F₀ v hR hb₀R hF₀ (q.1,q.2.val) q.2.property (by simpa only [hbRball] using hq)
-  have hc₁ (q : ProjectiveCapCylinder.S2 × unitInterval)
-      (hq : T (q.1,q.2.val) ∈ F₁ '' (b₁ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ) : q.2 = 1 := by
+  have hc₁ (q : ThreeManifold.CapCoverClassification.S2 × unitInterval)
+      (hq : T (q.1,q.2.val) ∈ F₁ '' (b₁ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ) : q.2 = 1 := by
     apply Subtype.ext
-    apply Manifold.ballComplementRadialCollar_time_eq_one_of_mem_inner_sphere (n := 2)
+    apply ThreeManifold.ballComplementRadialCollar_time_eq_one_of_mem_inner_sphere (n := 2)
       b₀ F₀ v hR hb₀R hF₀ (q.1,q.2.val) q.2.property
     rw [hfr₀,← hinter]
     exact ⟨hq,hTi ⟨(q.1,q.2.val),⟨mem_univ _,q.2.property⟩,rfl⟩⟩
-  have hdecomp : F₀ '' (b₀ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ =
-      (F₀ '' (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ) ∪ range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1,q.2.val)) := by
-    rw [hbRball,hTr,Manifold.ballComplementRadialCollar_image_unit_slab b₀ F₀ v hR]
-    rw [Manifold.compl_image_ball_eq_union_annulus b₀ 0 hR.le (b₀.injOn.mono hb₀R),image_union]
-  have hcov : range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1,q.2.val)) ∪
-      (F₀ '' (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ ∪ F₁ '' (b₁ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ) = univ := by
+  have hdecomp : F₀ '' (b₀ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ =
+      (F₀ '' (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ) ∪ range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1,q.2.val)) := by
+    rw [hbRball,hTr,ThreeManifold.ballComplementRadialCollar_image_unit_slab b₀ F₀ v hR]
+    rw [ThreeManifold.compl_image_ball_eq_union_annulus b₀ 0 hR.le (b₀.injOn.mono hb₀R),image_union]
+  have hcov : range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1,q.2.val)) ∪
+      (F₀ '' (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ ∪ F₁ '' (b₁ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ) = univ := by
     rw [hdecomp] at hcover
     calc
-      _ = (F₀ '' (bR '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ ∪ range (fun q : ProjectiveCapCylinder.S2 × unitInterval => T (q.1,q.2.val))) ∪
-          F₁ '' (b₁ '' ball (0 : ProjectiveCapCylinder.E3) 1)ᶜ := by rw [union_left_comm, ← union_assoc]
+      _ = (F₀ '' (bR '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ ∪ range (fun q : ThreeManifold.CapCoverClassification.S2 × unitInterval => T (q.1,q.2.val))) ∪
+          F₁ '' (b₁ '' ball (0 : ThreeManifold.CapCoverClassification.E3) 1)ᶜ := by rw [union_left_comm, ← union_assoc]
       _ = univ := hcover
-  have hbd₀ : F₀ '' (bR '' sphere (0 : ProjectiveCapCylinder.E3) 1) = range (fun q : ProjectiveCapCylinder.S2 => T (q,0)) := by
+  have hbd₀ : F₀ '' (bR '' sphere (0 : ThreeManifold.CapCoverClassification.E3) 1) = range (fun q : ThreeManifold.CapCoverClassification.S2 => T (q,0)) := by
     ext y
     constructor
     · rintro ⟨_,⟨z,hz,rfl⟩,rfl⟩
@@ -716,7 +716,7 @@ theorem isPoincareStandard_of_projective_ball_complement_cover
       refine ⟨bR z,⟨z,z.property,rfl⟩,?_⟩
       change F₀ (bR z) = F₀ (b₀ ((R+(1-R)*0) • z.val))
       rw [hbRapply,mul_zero,add_zero]
-  have hbd₁ : F₁ '' (b₁ '' sphere (0 : ProjectiveCapCylinder.E3) 1) = range (fun q : ProjectiveCapCylinder.S2 => T (q,1)) := by
+  have hbd₁ : F₁ '' (b₁ '' sphere (0 : ThreeManifold.CapCoverClassification.E3) 1) = range (fun q : ThreeManifold.CapCoverClassification.S2 => T (q,1)) := by
     rw [hfr₁,hfrontier,← hfr₀]
     ext y
     constructor
@@ -740,9 +740,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -754,10 +754,9 @@ namespace DifferentialGeometry.Topology.SphericalCapping
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -765,26 +764,26 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 section
 
-variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+variable [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem isLocalDiffeomorph_quotient_of_projectivePresentation
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold Manifold.ThreeSpaceModel ∞ Z] (pr : Geometry.Neck.ProjectivePresentation Z) :
-    IsLocalDiffeomorph (𝓡 3) Manifold.ThreeSpaceModel ∞ pr.quotient := by
+    [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ Z] (pr : DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation Z) :
+    IsLocalDiffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel ∞ pr.quotient := by
   intro x
   apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     isOpen_univ (mem_univ x) pr.smooth.contMDiffOn
-  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) Manifold.ThreeSpaceModel pr.quotient x).toLinearMap
+  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel pr.quotient x).toLinearMap
     (pr.local_diffeo x)).toContinuousLinearEquiv, rfl⟩
 
 theorem nonempty_positiveComponent_of_ball_cap_cover
-    {K : Set M} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : Geometry.Neck.CapCore K)
+    (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
     Nonempty (Geometry.Neck.PositiveComponent (univ : Set M)) := by
   have hBK : IsConnected (B '' Metric.closedBall (0 : ThreeSpace) 1) :=
-    Geometry.Neck.capCore_isConnected_image_closedBall B hB
+    DifferentialGeometry.Topology.ThreeManifold.capCore_isConnected_image_closedBall B hB
   have hK := cap.isConnected_carrier
   have hclosedK : IsClosed K := cap.isCompact_carrier.isClosed
   have hmeet : (B '' Metric.closedBall (0 : ThreeSpace) 1 ∩ K).Nonempty := by
@@ -817,7 +816,7 @@ theorem nonempty_positiveComponent_of_ball_cap_cover
   cases cap with
   | ball A hA hK =>
     obtain ⟨e, _⟩ :=
-      DifferentialGeometry.Topology.Manifold.exists_sphere_diffeomorph_of_ball_chart_cover
+      DifferentialGeometry.Topology.ThreeManifold.exists_sphere_diffeomorph_of_ball_chart_cover
         A B hA hB (hK.symm ▸ hcover)
     exact ⟨Geometry.Neck.positiveComponentOfDiffeomorphSphereThree e.symm⟩
   | projective Z pr b hb F hF hK =>
@@ -844,33 +843,32 @@ theorem isPoincareStandard_of_positiveComponent
       (isPoincareStandard_of_antipodal_presentation
         pr.quotient (isLocalDiffeomorph_quotient_of_projectivePresentation pr) pr.onto pr.fibers)
 
-variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+variable [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 end DifferentialGeometry.Topology.SphericalCapping
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology.SphericalCapping
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem isPoincareStandard_of_ball_cap_cover_generic
-    {K : Set M} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : Geometry.Neck.CapCore K)
+    (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
     isPoincareStandard M := by
   obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover
   exact isPoincareStandard_of_positiveComponent W
 
 theorem isPoincareStandard_of_capCore_cover
-    {K L : Set M} (capK : Geometry.Neck.CapCore K) (capL : Geometry.Neck.CapCore L)
+    {K L : Set M} (capK : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (capL : DifferentialGeometry.Topology.ThreeManifold.CapCore L)
     (hinter : L ∩ K = frontier K)
     (hcover : K ∪ L = univ) : isPoincareStandard M := by
   have hfrontier : frontier L = frontier K := by
@@ -894,7 +892,7 @@ theorem isPoincareStandard_of_capCore_cover
   | projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK =>
     cases capL with
     | ball B hB hL =>
-      have cap : Geometry.Neck.CapCore K := Geometry.Neck.CapCore.projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK
+      have cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K := DifferentialGeometry.Topology.ThreeManifold.CapCore.projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK
       apply isPoincareStandard_of_ball_cap_cover_generic B hB cap
       rw [hL, union_comm]
       exact hcover

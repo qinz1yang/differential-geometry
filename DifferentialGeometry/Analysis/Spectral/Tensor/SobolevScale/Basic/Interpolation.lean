@@ -60,9 +60,9 @@ private theorem norm_piLpMap_interpolation_of_norm_sq
         (fun _ => sq_nonneg _) (fun _ => sq_nonneg _)
         (hasSum_fintype _).summable (hasSum_fintype _).summable hθ hθ1
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -99,12 +99,12 @@ private theorem weight_interpolation (i : TensorEigenIdx (I := I) (M := M) g r s
 private theorem norm_sq_inclusion_interpolation {a b θ : ℝ} (hab : a ≤ b)
     (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (u : TensorHs (I := I) (M := M) g r s b) :
-    ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show (1 - θ) * a + θ * b ≤ b by nlinarith) u‖ ^ 2 ≤
-      (‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab u‖ ^ 2) ^ (1 - θ) *
+      (‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab u‖ ^ 2) ^ (1 - θ) *
         (‖u‖ ^ 2) ^ θ := by
   rw [norm_sq_eq_tsum, norm_sq_eq_tsum, norm_sq_eq_tsum]
-  simp only [tensorHsInclusion_coeff_apply]
+  simp only [SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   rcases eq_or_lt_of_le hθ with heq | hθ
   · have hθ0 : θ = 0 := heq.symm
     subst θ
@@ -122,9 +122,9 @@ private theorem norm_sq_inclusion_interpolation {a b θ : ℝ} (hab : a ≤ b)
 theorem norm_inclusion_interpolation {a b θ : ℝ} (hab : a ≤ b)
     (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (u : TensorHs (I := I) (M := M) g r s b) :
-    ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show (1 - θ) * a + θ * b ≤ b by nlinarith) u‖ ≤
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab u‖ ^ (1 - θ) *
+      ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab u‖ ^ (1 - θ) *
         ‖u‖ ^ θ := by
   apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg
     (Real.rpow_nonneg (norm_nonneg _) _) (Real.rpow_nonneg (norm_nonneg _) _))).mp
@@ -136,12 +136,12 @@ theorem norm_piLpMap_inclusion_interpolation {ι : Type*} [Fintype ι]
     {a b θ : ℝ} (hab : a ≤ b) (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s b)) :
     ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show (1 - θ) * a + θ * b ≤ b by nlinarith)) u‖ ≤
       ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab) u‖ ^ (1 - θ) *
+        SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab) u‖ ^ (1 - θ) *
           ‖u‖ ^ θ := by
   exact norm_piLpMap_interpolation_of_norm_sq
     _ _ hθ hθ1 (norm_sq_inclusion_interpolation hab hθ hθ1) u
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs

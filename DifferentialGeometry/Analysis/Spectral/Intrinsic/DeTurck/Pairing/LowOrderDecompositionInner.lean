@@ -9,15 +9,14 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Geometry.Connection
 
 variable
@@ -40,9 +39,9 @@ theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferen
             metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g) := by
   have hperm (gm : SmoothRiemannianMetric I M) :
       lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm =
-        rsDomDomCongrSection (I := I) (M := M) g 1 4
-          Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
-          (slotExtend (I := I) (M := M) g 0 3
+        DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 1 4
+          Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 3
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)) := by
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
@@ -51,11 +50,11 @@ theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferen
     intro d
     apply Tensor0SSpace.toModel_injective
     beta_reduce
-    rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
+    rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
     exact toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend
       (I := I) (M := M) g gm x d
-  rw [hperm gT, hperm gU, ← DifferentialGeometry.Analysis.Sobolev.rsDomDomCongr_sub,
-    ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
+  rw [hperm gT, hperm gU, ← DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongr_sub,
+    ← OperatorField.Basic.Spectral.slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
 end DifferentialGeometry.Analysis.Spectral

@@ -17,9 +17,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (sideHeight)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -79,7 +79,7 @@ def crossUnit : Bool → GL (Fin 2) ℤ
   | false => (torusUnit (σ.toTorus.pairing.matching j))⁻¹
 
 theorem fillingDistance_eq_crossUnit :
-    ∀ b, σ.fillingDistance j b = PrimitiveSlope.delta (σ.crossUnit j b • meridianSlope) fiberSlope
+    ∀ b, σ.fillingDistance j b = DehnFilling.PrimitiveSlope.delta (σ.crossUnit j b • meridianSlope) fiberSlope
   | true => rfl
   | false => σ.fillingDistance_false j
 
@@ -113,8 +113,8 @@ variable {k : ℕ} (B : PlanarBase.{u} k) (i : Fin σ.toTorus.components.count) 
   (hk : σ.kind i = k)
 
 def baseDiffeo :
-    B.surface.Carrier ≃ₘ⟮SurfaceModel.model B.surface.kind,
-      SurfaceModel.model (σ.piece i hi).base.surface.kind⟯ (σ.piece i hi).base.surface.Carrier :=
+    B.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model (σ.piece i hi).base.surface.kind⟯ (σ.piece i hi).base.surface.Carrier :=
   B.isSmoothEmbedding.diffeomorphOfRangeEq (σ.piece i hi).base.isSmoothEmbedding (by
     rw [B.range_embedding, (σ.piece i hi).base.range_embedding, hk])
 
@@ -123,7 +123,7 @@ theorem embedding_baseDiffeo (x : B.surface.Carrier) :
   B.isSmoothEmbedding.comp_diffeomorphOfRangeEq (σ.piece i hi).base.isSmoothEmbedding _ x
 
 def standardTriv :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       σ.toTorus.cutCarrier.model⟯ σ.toTorus.components.piece i :=
   ((σ.baseDiffeo B i hi hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (σ.piece i hi).trivialization
@@ -150,7 +150,7 @@ theorem pieceCollar_standardPort_zero (l : Fin k) (t : Torus) :
   rw [baseDiffeo_collar_zero]
 
 theorem exists_standardTriv :
-    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       B.surface.kind).prod (𝓡 1), σ.toTorus.cutCarrier.model⟯ σ.toTorus.components.piece i,
         ∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
           σ.toTorus.pieceCollar i (σ.standardPort i hi hk l) p =
@@ -168,10 +168,10 @@ variable {j : Fin σ.toTorus.pairing.count} {b : Bool}
 
 theorem exists_standardSplit (h : σ.IsSplitSeam j b) :
     ∃ δ > (0 : ℝ),
-      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), σ.toTorus.cutCarrier.model⟯
           σ.toTorus.components.piece (σ.seamPiece j b),
-      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         pantsPlanarBase.{u}.surface.kind).prod (𝓡 1), σ.toTorus.cutCarrier.model⟯
           σ.toTorus.components.piece (σ.hostPiece j b),
         (∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -192,11 +192,11 @@ theorem exists_standardSplit (h : σ.IsSplitSeam j b) :
 
 end Split
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight sideHeight_not sideHeight_neg clampDisc
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (sideHeight sideHeight_not sideHeight_neg clampDisc
   clampPants clampDisc_val clampPants_val discCollar_eq pantsCollar_eq
   isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants)
 
@@ -208,10 +208,10 @@ section SplitData
 structure SplitData (h : σ.IsSplitSeam j b) where
   δ : ℝ
   hδ : 0 < δ
-  ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+  ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
     (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), σ.toTorus.cutCarrier.model⟯
       σ.toTorus.components.piece (σ.seamPiece j b)
-  ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+  ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
     pantsPlanarBase.{u}.surface.kind).prod (𝓡 1), σ.toTorus.cutCarrier.model⟯
       σ.toTorus.components.piece (σ.hostPiece j b)
   hV : ∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -363,7 +363,7 @@ theorem seamMap_pos {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsL
   rfl
 
 theorem hostMap_local {h : σ.IsSplitSeam j b} (S : σ.SplitData h) {q : ℂ × Circle}
-    (hq : q.1 ∈ SplitTube.pantsInterior) :
+    (hq : q.1 ∈ MoveSplitCappedProfile.pantsInterior) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ (σ.hostMap S) q :=
   σ.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampPants hq)
 
@@ -373,7 +373,7 @@ theorem solidMap_local {h : σ.IsSplitSeam j b} (S : σ.SplitData h) {q : ℂ ×
   σ.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampDisc hq)
 
 def splitCharts {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsLinearSeam j) :
-    SplitTube.SplitCharts Q.Carrier where
+    Seifert.SplitCharts Q.Carrier where
   host := σ.hostSide h
   e₀ := (σ.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1
   e₁ := (σ.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 1 0
@@ -402,8 +402,8 @@ def splitCharts {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsLinea
   host_inj q q' hq hq' heq := by
     refine σ.toTorus.pieceChart_injOn _ _ _ _ (isLocalDiffeomorphAt_clampPants hq) ?_ heq
     intro he
-    have h1 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq)
-    have h2 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq')
+    have h1 := clampPants_val.{u} (Seifert.pantsInterior_subset hq)
+    have h2 := clampPants_val.{u} (Seifert.pantsInterior_subset hq')
     have := congrArg (fun x : pantsPlanarBase.{u}.surface.Carrier =>
       (x : planarSet.{u} 3).val) he
     change (clampPants.{u} q.1 : planarSet.{u} 3).val =
@@ -429,7 +429,7 @@ end Instance
 
 def splitSeamTube {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsLinearSeam j) :
     SphericalTubeSystem Q.toClosedOrientedManifold :=
-  SplitTube.SplitCharts.tubeSystem (Q := Q.toClosedOrientedManifold) (σ.splitCharts S hlin)
+  Seifert.SplitCharts.tubeSystem (Q := Q.toClosedOrientedManifold) (σ.splitCharts S hlin)
 
 def splitSeamSphere {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsLinearSeam j) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → Q.Carrier :=
@@ -439,4 +439,4 @@ theorem tubeMiddleSphere_splitSeamTube {h : σ.IsSplitSeam j b} (S : σ.SplitDat
     (hlin : σ.IsLinearSeam j) :
     tubeMiddleSphere (σ.splitSeamTube S hlin) () = σ.splitSeamSphere S hlin := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

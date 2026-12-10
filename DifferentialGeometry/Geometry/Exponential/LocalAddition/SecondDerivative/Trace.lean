@@ -4,14 +4,13 @@ public import DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDeri
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+namespace DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative
 
 open DifferentialGeometry.Analysis
 
@@ -35,17 +34,17 @@ noncomputable def traceSecondDerivative {n : ℕ}
     (e : Fin n → E) : E :=
   ∑ i, ∑ j, c i j •
     fderiv ℝ
-      (fderiv ℝ (fun x ↦ targetCoordinates (I := I) g p (x, v x))) z
+      (fderiv ℝ (fun x ↦ Coordinates.targetCoordinates (I := I) g p (x, v x))) z
       (e i) (e j)
 
 theorem traceSecondDerivative_eq {n : ℕ}
     (g : SmoothRiemannianMetric I M) (p : M)
     (v : E → E) (z : E) (c : Fin n → Fin n → ℝ)
     (e : Fin n → E)
-    (hF : ContDiffAt ℝ 2 (targetCoordinates (I := I) g p) (z, v z))
+    (hF : ContDiffAt ℝ 2 (Coordinates.targetCoordinates (I := I) g p) (z, v z))
     (hv : ContDiffAt ℝ 2 v z) :
     traceSecondDerivative (I := I) g p v z c e =
-      partialFDeriv₂ (targetCoordinates (I := I) g p) z (v z)
+      partialFDeriv₂ (Coordinates.targetCoordinates (I := I) g p) z (v z)
           (∑ i, ∑ j, c i j •
             fderiv ℝ (fderiv ℝ v) z (e i) (e j)) +
         traceRemainder (I := I) g p v z c e := by
@@ -60,16 +59,16 @@ theorem traceRemainder_eq_blocks {n : ℕ}
     (e : Fin n → E) :
     traceRemainder (I := I) g p v z c e =
       (∑ i, ∑ j, c i j •
-        fderiv ℝ (fderiv ℝ (targetCoordinates (I := I) g p)) (z, v z)
+        fderiv ℝ (fderiv ℝ (Coordinates.targetCoordinates (I := I) g p)) (z, v z)
           (e i, 0) (e j, 0)) +
       (∑ i, ∑ j, c i j •
-        fderiv ℝ (fderiv ℝ (targetCoordinates (I := I) g p)) (z, v z)
+        fderiv ℝ (fderiv ℝ (Coordinates.targetCoordinates (I := I) g p)) (z, v z)
           (e i, 0) (0, fderiv ℝ v z (e j))) +
       (∑ i, ∑ j, c i j •
-        fderiv ℝ (fderiv ℝ (targetCoordinates (I := I) g p)) (z, v z)
+        fderiv ℝ (fderiv ℝ (Coordinates.targetCoordinates (I := I) g p)) (z, v z)
           (0, fderiv ℝ v z (e i)) (e j, 0)) +
       (∑ i, ∑ j, c i j •
-        fderiv ℝ (fderiv ℝ (targetCoordinates (I := I) g p)) (z, v z)
+        fderiv ℝ (fderiv ℝ (Coordinates.targetCoordinates (I := I) g p)) (z, v z)
           (0, fderiv ℝ v z (e i)) (0, fderiv ℝ v z (e j))) := by
   classical
   simp only [traceRemainder]
@@ -80,11 +79,11 @@ theorem inverse_partialFDeriv₂_traceSecondDerivative_sub_remainder {n : ℕ}
     (g : SmoothRiemannianMetric I M) (p : M)
     (v : E → E) (z : E) (c : Fin n → Fin n → ℝ)
     (e : Fin n → E)
-    (hF : ContDiffAt ℝ 2 (targetCoordinates (I := I) g p) (z, v z))
+    (hF : ContDiffAt ℝ 2 (Coordinates.targetCoordinates (I := I) g p) (z, v z))
     (hv : ContDiffAt ℝ 2 v z)
     (hJ : (partialFDeriv₂
-      (targetCoordinates (I := I) g p) z (v z)).IsInvertible) :
-    (partialFDeriv₂ (targetCoordinates (I := I) g p) z (v z)).inverse
+      (Coordinates.targetCoordinates (I := I) g p) z (v z)).IsInvertible) :
+    (partialFDeriv₂ (Coordinates.targetCoordinates (I := I) g p) z (v z)).inverse
         (traceSecondDerivative (I := I) g p v z c e -
           traceRemainder (I := I) g p v z c e) =
       ∑ i, ∑ j, c i j •
@@ -96,30 +95,30 @@ theorem inverse_partialFDeriv₂_traceSecondDerivative_sub_remainder {n : ℕ}
 theorem exists_traceSecondDerivative_recovery_on_closedBall
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r > 0,
-      IsCompact (Metric.closedBall (zeroCoordinates (I := I) p) r) ∧
+      IsCompact (Metric.closedBall (Coordinates.zeroCoordinates (I := I) p) r) ∧
       ContinuousOn
         (fun w : E × E ↦
           (partialFDeriv₂
-            (targetCoordinates (I := I) g p) w.1 w.2).inverse)
-        (Metric.closedBall (zeroCoordinates (I := I) p) r) ∧
+            (Coordinates.targetCoordinates (I := I) g p) w.1 w.2).inverse)
+        (Metric.closedBall (Coordinates.zeroCoordinates (I := I) p) r) ∧
       ∀ (n : ℕ) (v : E → E) (z : E)
           (c : Fin n → Fin n → ℝ) (e : Fin n → E),
-        (z, v z) ∈ Metric.closedBall (zeroCoordinates (I := I) p) r →
-        ContDiffAt ℝ 2 (targetCoordinates (I := I) g p) (z, v z) →
+        (z, v z) ∈ Metric.closedBall (Coordinates.zeroCoordinates (I := I) p) r →
+        ContDiffAt ℝ 2 (Coordinates.targetCoordinates (I := I) g p) (z, v z) →
         ContDiffAt ℝ 2 v z →
         (partialFDeriv₂
-            (targetCoordinates (I := I) g p) z (v z)).inverse
+            (Coordinates.targetCoordinates (I := I) g p) z (v z)).inverse
             (traceSecondDerivative (I := I) g p v z c e -
               traceRemainder (I := I) g p v z c e) =
           ∑ i, ∑ j, c i j •
             fderiv ℝ (fderiv ℝ v) z (e i) (e j) := by
   obtain ⟨r, hr, hcompact, hinv, hcont⟩ :=
-    exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall (I := I) g p
+    Coordinates.exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall (I := I) g p
   refine ⟨r, hr, hcompact, hcont, ?_⟩
   intro n v z c e hstate hF hv
   exact inverse_partialFDeriv₂_traceSecondDerivative_sub_remainder (I := I) g p v z c e hF hv
     (hinv (z, v z) hstate)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+end DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative
 
 end

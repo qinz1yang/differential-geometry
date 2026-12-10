@@ -12,23 +12,20 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Operator.Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.TensorMultilinear
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,7 +61,7 @@ lemma tensorLeadingSlotEvalCLM_toModel (s : ℕ) (x : M) (p : TangentSpace I x)
     Tensor0SSpace.toModel (tensorLeadingSlotEvalCLM (I := I) (M := M) s x p G) v =
       Tensor0SSpace.toModel G
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x p) v) :=
-  TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+  Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
     (I := I) (M := M) (T := G) (v0 := p) (vs := v)
 
 def tensorLeadingPairSlotEvalCLM (s : ℕ) (x : M) (p q : TangentSpace I x) :
@@ -154,7 +151,7 @@ theorem slotPerm4Fib_apply_section_contMDiff (σ : Equiv.Perm (Fin 4))
         (E := fun z : M => Tensor0SSpace 4 I z) x
         (tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x))) := by
   classical
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  let _ := TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   have heq : (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
       (E := fun z : M => Tensor0SSpace 4 I z) x
       (tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x))) =
@@ -289,10 +286,10 @@ private lemma pairEvaluationScalarCLM_apply (s : ℕ) (x : M) (G : Tensor0SSpace
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)) := by
   rw [pairEvaluationScalarCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     ContinuousLinearMap.comp_apply, toModelEvalCLM_apply,
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) (s + 1) x G) p)
       (v0 := q) (vs := v),
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := G) (v0 := p)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)]
 
@@ -380,7 +377,7 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x (Y x))) := by
   classical
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  let _ := TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   let Yσ : Π x : M, Tensor0SSpace 4 I x :=
     fun x => tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x)
   have hYσ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
@@ -397,7 +394,7 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
     intro a b
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)]) := by
-      have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+      have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
         (fun b => W b) hW
         (![fun z => B a z, fun z => B b z])
         (by
@@ -413,23 +410,23 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
     have hfeed1 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 3 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
           (E := fun z : M => Tensor0SSpace 3 I z) x
-          (Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
+          (Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
             (fun z => Yσ z) (fun z => B a z) x)) :=
-      Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 3)
+      Connection.TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 3)
         (fun z => Yσ z) hYσ (fun z => B a z) (hB a)
     let Z3 : Π x : M, Tensor0SSpace 3 I x :=
-      fun x => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
+      fun x => Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
         (fun z => Yσ z) (fun z => B a z) x
     have hfeed2 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) x
-          (Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
+          (Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 2)
             (fun z => Z3 z) (fun z => B b z) x)) :=
-      Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 2)
+      Connection.TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 2)
         (fun z => Z3 z) hfeed1 (fun z => B b z) (hB b)
     have hsmul := ContMDiff.smul_section
       (f := fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)])
-      (s := fun x : M => Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
+      (s := fun x : M => Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 2)
         (fun z => Z3 z) (fun z => B b z) x)
       hscalar hfeed2
     refine hsmul.congr ?_
@@ -461,17 +458,17 @@ def curvatureActionMonomialTrace (g₁ : SmoothRiemannianMetric I M)
     (W : Π b : M, Tensor0SSpace 2 I b) (σ : Equiv.Perm (Fin 4)) (x : M) :
     Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
   curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
-    (smoothOrthoFrame (I := I) g₁ x) x
+    (Connection.smoothOrthoFrame (I := I) g₁ x) x
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
     [CompleteSpace E] in
 theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     (g₁ : SmoothRiemannianMetric I M) (W : Π b : M, Tensor0SSpace 2 I b)
     (σ : Equiv.Perm (Fin 4)) (x₀ : M) {y : M}
-    (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
+    (hy : y ∈ Connection.smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
     curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ y =
       curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
-        (smoothOrthoFrame (I := I) g₁ x₀) y := by
+        (Connection.smoothOrthoFrame (I := I) g₁ x₀) y := by
   classical
   apply ContinuousLinearMap.ext
   intro G
@@ -497,8 +494,8 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     rw [pairEvaluationScalarCLM_apply, pairEvaluationScalarCLM_apply, slotPerm4Fib_toModel,
       ContinuousMultilinearMap.domDomCongr_apply]
     rfl
-  rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
-    hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
+  rw [hrewrite (fun a => Connection.smoothOrthoFrame (I := I) g₁ y a y),
+    hrewrite (fun a => Connection.smoothOrthoFrame (I := I) g₁ x₀ a y)]
   let K : LinearMap.BilinForm ℝ (TangentSpace I y) :=
     { toFun := fun p =>
         { toFun := fun q =>
@@ -516,7 +513,7 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
           map_smul' := by intro c q; simp }
       map_add' := by intro p p'; ext q; simp
       map_smul' := by intro c p; ext q; simp }
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g₁ y).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g₁ y).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I y) := D.toCore
   let : NormedAddCommGroup (TangentSpace I y) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I y) _ _ _ D.toCore
@@ -524,18 +521,18 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     @InnerProductSpace.ofCore ℝ (TangentSpace I y) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace I y, g₁.inner y v w = inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g₁ y) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g₁ y) v w]
     change D.inner v w = inner ℝ v w
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   let B : Fin (Module.finrank ℝ E) → TangentSpace I y :=
-    fun a => smoothOrthoFrame (I := I) g₁ y a y
+    fun a => Connection.smoothOrthoFrame (I := I) g₁ y a y
   let C : Fin (Module.finrank ℝ E) → TangentSpace I y :=
-    fun a => smoothOrthoFrame (I := I) g₁ x₀ a y
+    fun a => Connection.smoothOrthoFrame (I := I) g₁ x₀ a y
   have hB : ∀ i j, g₁.inner y (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j
+    fun i j => Connection.smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j
   have hC : ∀ i j, g₁.inner y (C i) (C j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j
+    fun i j => Connection.smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j
   have hONB : Orthonormal ℝ B := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -566,7 +563,7 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     intro i
     change (OrthonormalBasis.mk hONC hspanC) i = C i
     rw [OrthonormalBasis.coe_mk]
-  have hmain := DifferentialGeometry.TensorMetric.sum_orthonormalBasis_bilin_mul_invariant
+  have hmain := DifferentialGeometry.Geometry.Metric.TensorInner.sum_orthonormalBasis_bilin_mul_invariant
     K L eB eC
   simpa [K, L, eB, eC, heB, heC] using hmain
 
@@ -589,24 +586,24 @@ theorem curvatureDecompositionMonomialBiContrFib_contMDiff (g₁ : SmoothRiemann
       (fun x : M => TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
         (E := fun z : M => TensorRSSpace 4 2 I z) x
         (TensorRSSpace.ofCLM (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
-          (smoothOrthoFrame (I := I) g₁ x₀) x))) x₀ := by
+          (Connection.smoothOrthoFrame (I := I) g₁ x₀) x))) x₀ := by
     have h_glob : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 4 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
           (E := fun z : M => TensorRSSpace 4 2 I z) x
           (TensorRSSpace.ofCLM (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
-            (smoothOrthoFrame (I := I) g₁ x₀) x))) := by
+            (Connection.smoothOrthoFrame (I := I) g₁ x₀) x))) := by
       apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
         (F₁ := Tensor0SModel 4 ℝ E) (V₁ := fun z : M => Tensor0SSpace 4 I z)
         (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun z : M => Tensor0SSpace 2 I z)
         (φ := fun x : M => curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
-          (smoothOrthoFrame (I := I) g₁ x₀) x)
+          (Connection.smoothOrthoFrame (I := I) g₁ x₀) x)
       intro Y
       exact curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff (I := I) (M := M)
-        W hW σ (smoothOrthoFrame (I := I) g₁ x₀)
-        (fun i => smoothOrthoFrame_smooth (I := I) g₁ x₀ i) Y
+        W hW σ (Connection.smoothOrthoFrame (I := I) g₁ x₀)
+        (fun i => Connection.smoothOrthoFrame_smooth (I := I) g₁ x₀ i) Y
     exact h_glob x₀
   refine h_fixed.congr_of_eventuallyEq ?_
-  filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x₀] with y hy
+  filter_upwards [Connection.smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x₀] with y hy
   exact congrArg (TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
     (E := fun z : M => TensorRSSpace 4 2 I z) y)
     (congrArg TensorRSSpace.ofCLM
@@ -677,10 +674,10 @@ theorem curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         curvatureActionKernelCLM (I := I) (M := M) x
           (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
-            ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-              (smoothOrthoFrame (I := I) g₁ x b x : E)])
+            ![(Connection.smoothOrthoFrame (I := I) g₁ x a x : E),
+              (Connection.smoothOrthoFrame (I := I) g₁ x b x : E)])
           σ₁ σ₂ σ₃ σ₄
-          (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) := by
+          (Connection.smoothOrthoFrame (I := I) g₁ x a x) (Connection.smoothOrthoFrame (I := I) g₁ x b x) := by
   classical
   rw [curvatureActionKernelCoeffField, SmoothCcTensor.toSection_smul,
     SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
@@ -690,9 +687,9 @@ theorem curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum
       (Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x) :=
     fun σ a b => curvatureActionMonomialCLM (I := I) (M := M) x
       (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
-        ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-          (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ
-      (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) with hF_def
+        ![(Connection.smoothOrthoFrame (I := I) g₁ x a x : E),
+          (Connection.smoothOrthoFrame (I := I) g₁ x b x : E)]) σ
+      (Connection.smoothOrthoFrame (I := I) g₁ x a x) (Connection.smoothOrthoFrame (I := I) g₁ x b x) with hF_def
   have hfib : ∀ σ : Equiv.Perm (Fin 4),
       ((curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ).toSection x :
         TensorRSSpace 4 2 I x) =
@@ -747,8 +744,8 @@ abbrev curvatureDecompositionKernelCoeffField (g₀ g₁ : SmoothRiemannianMetri
 
 end FrameSum
 
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.Curvature
 
 end

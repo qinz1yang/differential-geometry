@@ -13,7 +13,7 @@ open Set Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Geometry.Affine
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Geometry.Affine
 
 namespace DifferentialGeometry.Geometry.Neck
 

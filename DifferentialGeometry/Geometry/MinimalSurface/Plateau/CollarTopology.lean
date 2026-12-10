@@ -10,8 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry

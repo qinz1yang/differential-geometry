@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem curvDeriv_of_seed (Hp : AnalyticSurgeryProfile F δ)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
@@ -27,7 +27,7 @@ theorem curvDeriv_of_seed (Hp : AnalyticSurgeryProfile F δ)
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →

@@ -17,9 +17,9 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
+
+
 
 theorem lintegral_eq_of_partitionOfUnity_eqOn_support
     {X i : Type*} [MeasurableSpace X] [TopologicalSpace X] [OpensMeasurableSpace X]
@@ -97,9 +97,9 @@ theorem lintegral_eq_of_partitionOfUnity_eqOn_support
             exact rho.sum_eq_one (Set.mem_univ x)
           rw [hsum, _root_.ENNReal.ofReal_one, one_mul]
 
-end Measure
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 end
 
@@ -110,10 +110,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Bundle Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -128,17 +128,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 lemma chartAtlasPOU_finset_sum_eq_one
     [T2Space M] [CompactSpace M]
     (x : M) :
-    ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x = 1 := by
+    ∑ α ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : M → ℝ) x = 1 := by
   classical
   have hsubset :
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).finsupport x ⊆
-        DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M) := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).finsupport x ⊆
+        DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) := by
     intro α hα
-    rw [DifferentialGeometry.Integral.Measure.chartAtlasPOU_finset_mem]
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOU_finset_mem]
     rw [SmoothPartitionOfUnity.mem_finsupport] at hα
     exact ⟨x, hα⟩
-  exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).sum_finsupport' x
+  exact (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).sum_finsupport' x
     (Set.mem_univ x) hsubset
 
 theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
@@ -147,25 +147,25 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
     (α : M)
     {F : M → ℝ≥0∞} (hF : Measurable F)
     (hF_support : ∀ x, x ∉ (chartAt H α).source → F x = 0) :
-    ∫⁻ x, F x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) =
-      ∫⁻ x, F x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α) := by
+    ∫⁻ x, F x ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)) =
+      ∫⁻ x, F x ∂(DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
   classical
   have h_each : ∀ β : M,
       ∫⁻ x, ENNReal.ofReal
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x) * F x
-          ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g β) =
+            ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β : M → ℝ) x) * F x
+          ∂(DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g β) =
         ∫⁻ x, ENNReal.ofReal
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x) * F x
-          ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α) := by
+            ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β : M → ℝ) x) * F x
+          ∂(DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro β
     by_cases hβ : β = α
     · subst β
       rfl
-    · apply DifferentialGeometry.Integral.Measure.chartLocalMeasure_lintegral_eq_of_support_in_overlap
+    · apply DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartLocalMeasure_lintegral_eq_of_support_in_overlap
         (I := I) g β α
-      · exact ((DifferentialGeometry.Integral.Measure.measurable_ofReal_pou_weight
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β)).mul hF
+      · exact ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.measurable_ofReal_pou_weight
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) β)).mul hF
       · intro x hx_not_overlap
         simp only [Set.mem_inter_iff, not_and] at hx_not_overlap
         by_cases hxβ : x ∈ (chartAt H β).source
@@ -173,27 +173,27 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
           rw [hF_support x hxα]
           simp
         · have hρβ_zero :
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x = 0 := by
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β : M → ℝ) x = 0 := by
             have hsub :=
-              DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate (I := I) (M := M) β
+              DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate (I := I) (M := M) β
             have hxnotsupp : x ∉ tsupport
-                (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) := by
+                (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β : M → ℝ) := by
               intro hcontra
               exact hxβ (hsub hcontra)
             exact image_eq_zero_of_notMem_tsupport hxnotsupp
           rw [hρβ_zero]
           simp
-  have h := DifferentialGeometry.Analysis.Measure.lintegral_eq_of_partitionOfUnity_eqOn_support
-    (rho := (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).toPartitionOfUnity)
-    (mu_i := fun β : M => DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g β)
-    (nu := DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α)
+  have h := DifferentialGeometry.Analysis.Integration.Measure.Chart.lintegral_eq_of_partitionOfUnity_eqOn_support
+    (rho := (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).toPartitionOfUnity)
+    (mu_i := fun β : M => DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g β)
+    (nu := DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α)
     (F := F) hF
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M))
+    (DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
     (fun β hβ x =>
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_weight_zero_of_notMem
+      DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem
         (I := I) (M := M) hβ x)
     h_each
-  simpa [DifferentialGeometry.Integral.Measure.riemannianMeasure_def] using h
+  simpa [DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure_def] using h
 
 def pullbackToM
     (I : ModelWithCorners ℝ E H) (α : M)
@@ -262,19 +262,19 @@ lemma pullbackToM_chartPushed
     (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
     (α : M) (u : M → ℝ) :
     pullbackToM (M := M) I α
-      (chartPushed (I := I) (M := M) ρ α u) =
+      (Sobolev.Chart.chartPushed (I := I) (M := M) ρ α u) =
         fun x => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x := by
   classical
   funext x
   by_cases hx : x ∈ (chartAt H α).source
   · rw [pullbackToM_apply_of_mem (M := M) (I := I) α _ hx]
-    unfold chartPushed
+    unfold Sobolev.Chart.chartPushed
     have htoeucl : toEuclidean.symm (toEuclidean (extChartAt I α x)) = extChartAt I α x := by
       simp
     rw [htoeucl]
     have hsymm : (extChartAt I α).symm (extChartAt I α x) = x := by
       apply (extChartAt I α).left_inv
-      rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)]
       exact hx
     rw [hsymm]
@@ -287,7 +287,7 @@ lemma pullbackToM_chartPushed
     rw [hρα_zero]
     ring
 
-end Chart
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Chart

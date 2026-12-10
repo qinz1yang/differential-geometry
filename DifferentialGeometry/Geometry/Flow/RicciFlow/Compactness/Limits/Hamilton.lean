@@ -4,9 +4,11 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.CanonicalCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.InjectivityRadius
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,8 +16,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -30,7 +32,7 @@ theorem compactnessSolution
     {α b : Real} (h0 : (0 : Real) ∈ Set.Ioo α b)
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (hD : X.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.openInterval
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.openInterval
         α b 0 h0)
     (hcomplete : FlowMetricComplete (I := I) X)
     (hcurv : FlowCurvatureBoundedOnCompactWindows (I := I) X)
@@ -49,7 +51,7 @@ theorem compactnessSolution
     exact h0
   have hcomplete0 : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
     hcomplete.at_time hzero
-  let hgeom0 : SeqBoundedGeometry (I := I) (X.atZero (I := I)) :=
+  let hgeom0 : Bounds.SeqBoundedGeometry (I := I) (X.atZero (I := I)) :=
     FlowCurvatureBoundedOnCompactWindows.atZeroGeomOpen (I := I) h0 X hD hcomplete hcurv
   have hconn0 : ∀ k : Nat,
       letI : TopologicalSpace ((X.atZero (I := I)).obj k).M :=
@@ -58,17 +60,17 @@ theorem compactnessSolution
     intro k
     change @ConnectedSpace (X.term k).M (X.term k).topology
     exact hconn k
-  let seed : MetricCompactSeed (I := I) (X.atZero (I := I)) :=
+  let seed : Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactSeed (I := I) (X.atZero (I := I)) :=
     metricCompactSeedOfBoundedGeometry (I := I) (X.atZero (I := I))
       hcomplete0 hgeom0 hinj hconn0
-  have hd : Nonempty (BoundedGeometryNormalChartData (I := I) (X.atZero (I := I)) seed.decay) :=
-    nonempty_bounded_geometry_normal_chart_data (I := I) (X.atZero (I := I))
+  have hd : Nonempty (Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (X.atZero (I := I)) seed.decay) :=
+    Compactness.CheegerGromov.BoundedGeometry.NormalChart.nonempty_bounded_geometry_normal_chart_data (I := I) (X.atZero (I := I))
       hcomplete0 hconn0 hgeom0 seed.decay seed.realizes
   let canon : CanonicalMetricCompactness (I := I) (X.atZero (I := I)) :=
     seed.higherRegularityCanonicalMetricCompactness (Classical.choice hd) hcomplete0 hconn0
   obtain ⟨d, hcompleteL⟩ :=
-    exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness (I := I) canon h0 hD hcomplete hcurv
-  let mc' : MetricCompactLimit (I := I) (X.atZero (I := I)) :=
+    Fields.exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness (I := I) canon h0 hD hcomplete hcurv
+  let mc' : Convergence.MetricCompactLimit (I := I) (X.atZero (I := I)) :=
     canon.compactness.compSubseq d.φ d.strictMono
   refine ⟨d.limit.L, mc'.subseq, mc'.strictMono, ?_, hcompleteL⟩
   exact ⟨SmoothCGHConverges.ofRestrictPullback (I := I)
@@ -85,5 +87,5 @@ theorem compactnessSolution
      letI : T2Space d.limit.L.M := d.limit.L.t2
      d.limit.L.S.metric) d.limit.convergence⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits

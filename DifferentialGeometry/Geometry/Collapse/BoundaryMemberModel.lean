@@ -20,9 +20,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +49,7 @@ private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)
     (hBs : B ⊆ (chartAt H α).source ∩ I.interior M) :
-    riemannianVolumeMeasure I₀ M₀ (Diffeomorph.pullbackMetricCross g ψ) (ψ ⁻¹' B) =
+    riemannianVolumeMeasure I₀ M₀ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ ⁻¹' B) =
       riemannianVolumeMeasure I M g B := by
   have hUo : IsOpen (interior (extChartAt I α).target) := isOpen_interior
   have hUt : interior (extChartAt I α).target ⊆ (extChartAt I α).target := interior_subset
@@ -90,8 +90,8 @@ theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
       simpa only [mem_preimage, Diffeomorph.apply_symm_apply] using hy
     · intro hx
       exact ⟨ψ x, hx, ψ.symm_apply_apply x⟩
-  have h1 := riemannianVolumeMeasure_image_eq g hUo hK hKU hf hinj
-  have h2 := riemannianVolumeMeasure_image_eq (Diffeomorph.pullbackMetricCross g ψ) hUo hK hKU
+  have h1 := Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq g hUo hK hKU hf hinj
+  have h2 := Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) hUo hK hKU
     hf₀ hinj₀
   rw [himg] at h1
   rw [himg₀, paramDensity_pullbackMetricCross] at h2
@@ -104,7 +104,7 @@ variable {W₀ : CompactCarrier.{v}} {W : CompactCarrier.{u}}
 theorem cuspMetricError_pullback (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (Hc : HyperbolicCusp)
     (f : CuspHalfSpace → W.Carrier) :
-    cuspMetricError (Diffeomorph.pullbackMetricCross g ψ) Hc (ψ.symm ∘ f) =
+    cuspMetricError (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) Hc (ψ.symm ∘ f) =
       cuspMetricError g Hc f := by
   funext p
   unfold cuspMetricError
@@ -113,7 +113,7 @@ theorem cuspMetricError_pullback (g : SmoothRiemannianMetric W.model W.Carrier)
 def CuspEmbedding.pullback {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (e : CuspEmbedding W g K δ X) :
-    CuspEmbedding W₀ (Diffeomorph.pullbackMetricCross g ψ) K δ (ψ ⁻¹' X) where
+    CuspEmbedding W₀ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) K δ (ψ ⁻¹' X) where
   cusp := e.cusp
   toFun := ψ.symm ∘ e.toFun
   contMDiffOn := (ψ.symm.contMDiff.of_le (by exact_mod_cast le_top)).comp_contMDiffOn e.contMDiffOn
@@ -146,7 +146,7 @@ def CuspEmbedding.pullback {g : SmoothRiemannianMetric W.model W.Carrier} {K : �
 
 def NearlyCuspidalBoundary.pullback {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {δ : ℝ} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (B : NearlyCuspidalBoundary W g K δ) :
-    NearlyCuspidalBoundary W₀ (Diffeomorph.pullbackMetricCross g ψ) K δ where
+    NearlyCuspidalBoundary W₀ (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) K δ where
   count := B.count
   count_pos := B.count_pos
   component i := ψ ⁻¹' B.component i
@@ -171,11 +171,11 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) :
     Measure.map ψ (riemannianVolumeMeasure W₀.model W₀.Carrier
-      (Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure W.model W.Carrier g := by
-  exact DifferentialGeometry.Integral.Measure.map_riemannianVolumeMeasure_pullbackMetricCross g ψ
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure W.model W.Carrier g := by
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.map_riemannianVolumeMeasure_pullbackMetricCross g ψ
     (riemannianVolumeMeasure_boundary_carrierModel_eq_zero W.kind g)
     (riemannianVolumeMeasure_boundary_carrierModel_eq_zero W₀.kind
-      (Diffeomorph.pullbackMetricCross g ψ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ))
 
 end CarrierVolume
 
@@ -206,7 +206,7 @@ theorem inner_eq (x : M.W₀.Carrier) (a b : TangentSpace M.W₀.model x) :
       g.inner (M.ψ x) (mfderiv M.W₀.model W.model M.ψ x a)
         (mfderiv M.W₀.model W.model M.ψ x b) := by
   rw [M.metric_eq]
-  exact Diffeomorph.pullbackMetricCross_inner g M.ψ x a b
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g M.ψ x a b
 
 theorem ball_eq_preimage (p : M.W₀.Carrier) (r : ℝ) :
     riemannianBallOf M.g₀ p r = M.ψ ⁻¹' riemannianBallOf g (M.ψ p) r := by
@@ -216,45 +216,45 @@ theorem ball_eq_preimage (p : M.W₀.Carrier) (r : ℝ) :
   rw [M.edist_eq]
 
 theorem ballVolume_eq (p : M.W₀.Carrier) (r : ℝ) :
-    ballVolume M.g₀ p r = ballVolume g (M.ψ p) r := by
+    DifferentialGeometry.Geometry.Measure.ballVolume M.g₀ p r = DifferentialGeometry.Geometry.Measure.ballVolume g (M.ψ p) r := by
   have hmeas : MeasurableSet (riemannianBallOf g (M.ψ p) r) :=
-    (isOpen_lt (Riemannian.continuous_riemannianEDist g (M.ψ p)) continuous_const).measurableSet
-  rw [ballVolume, ballVolume, M.ball_eq_preimage, M.metric_eq,
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g (M.ψ p)) continuous_const).measurableSet
+  rw [DifferentialGeometry.Geometry.Measure.ballVolume, DifferentialGeometry.Geometry.Measure.ballVolume, M.ball_eq_preimage, M.metric_eq,
     ← Measure.map_apply M.ψ.continuous.measurable hmeas,
     map_riemannianVolumeMeasure_pullbackMetricCross]
 
 theorem firstVolumeScale_eq (p : M.W₀.Carrier) (w : ℝ) :
-    firstVolumeScale M.g₀ p w = firstVolumeScale g (M.ψ p) w := by
-  unfold firstVolumeScale
+    Comparison.Volume.firstVolumeScale M.g₀ p w = Comparison.Volume.firstVolumeScale g (M.ψ p) w := by
+  unfold Comparison.Volume.firstVolumeScale
   simp only [M.ballVolume_eq]
 
 theorem curvatureRadius_eq (p : M.W₀.Carrier) :
-    curvatureRadius M.g₀ p = curvatureRadius g (M.ψ p) := by
-  have hback : Diffeomorph.pullbackMetricCross M.g₀ M.ψ.symm = g := by
-    rw [M.metric_eq, Diffeomorph.pullbackMetricCross_trans, Diffeomorph.symm_trans_self,
-      Diffeomorph.pullbackMetricCross_refl]
+    CurvatureRadius.curvatureRadius M.g₀ p = CurvatureRadius.curvatureRadius g (M.ψ p) := by
+  have hback : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross M.g₀ M.ψ.symm = g := by
+    rw [M.metric_eq, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, Diffeomorph.symm_trans_self,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   apply le_antisymm
   · refine iSup_le fun r => iSup_le fun hr => iSup_le fun hb => ?_
     apply le_iSup_of_le r
     apply le_iSup_of_le hr
     have hbd : ∀ y ∈ riemannianBallOf g (M.ψ p) r,
-        SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹) := by
+        Comparison.SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹) := by
       intro y hy
       have hyS : M.ψ.symm y ∈ riemannianBallOf M.g₀ p r := by
         rw [M.ball_eq_preimage]
         simpa only [mem_preimage, Diffeomorph.apply_symm_apply] using hy
       have hbS := hb (M.ψ.symm y) hyS
       simpa only [hback, Diffeomorph.apply_symm_apply] using
-        sectionalBoundedBelowAt_pullbackMetricCross M.g₀ M.ψ.symm y hbS
+        Naturality.Pullback.sectionalBoundedBelowAt_pullbackMetricCross M.g₀ M.ψ.symm y hbS
     exact le_iSup_of_le hbd le_rfl
   · refine iSup_le fun r => iSup_le fun hr => iSup_le fun hb => ?_
     apply le_iSup_of_le r
     apply le_iSup_of_le hr
     have hbd : ∀ y ∈ riemannianBallOf M.g₀ p r,
-        SectionalBoundedBelowAt M.g₀ y (-(r ^ 2)⁻¹) := by
+        Comparison.SectionalBoundedBelowAt M.g₀ y (-(r ^ 2)⁻¹) := by
       intro y hy
       rw [M.metric_eq]
-      apply sectionalBoundedBelowAt_pullbackMetricCross g M.ψ y
+      apply Naturality.Pullback.sectionalBoundedBelowAt_pullbackMetricCross g M.ψ y
       exact hb (M.ψ y) ((M.ball_eq_preimage p r).le hy)
     exact le_iSup_of_le hbd le_rfl
 
@@ -380,7 +380,7 @@ theorem nonempty_boundaryModel (W : CompactCarrier.{u}) [ConnectedSpace W.Carrie
     W₀ := W₀
     connected₀ := cS
     ψ := ψ
-    g₀ := Diffeomorph.pullbackMetricCross g ψ
+    g₀ := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ
     metric_eq := rfl
     B₀ := B.pullback ψ
     count_eq := rfl

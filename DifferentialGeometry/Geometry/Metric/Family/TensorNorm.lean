@@ -14,12 +14,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,25 +30,25 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 theorem continuous_normSq0S_family
     {s : Nat} {K : Set Real}
     (g : Real → SmoothRiemannianMetric I M)
-    (A : (t : Real) → (x : M) → Tensor0SSpace s I x)
+    (A : (t : Real) → (x : M) → TensorField.Tensor0SSpace s I x)
     (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
-      (fun t x => metricTensorField (I := I) (g t) x))
+      (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A) :
     Continuous
       (fun q : {t : Real // t ∈ K} × M ↦
-        normSq0S (I := I) (g q.1.1) q.2 s (A q.1.1 q.2)) := by
+        TensorInner.FiberMetric.normSq0S (I := I) (g q.1.1) q.2 s (A q.1.1 q.2)) := by
   classical
   unfold tensor0SFamilyContinuousOnSet at hA
   rw [continuous_iff_continuousAt] at hA ⊢
   intro q₀
   let e := trivializationAt E (TangentSpace I : M → Type _) q₀.2
-  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   have hx₀ : q₀.2 ∈ e.baseSet := by
     simpa only [e] using
       mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) q₀.2
   let Gm : ({t : Real // t ∈ K} × M) →
       Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
-    fun q ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1.1) q₀.2 q.2
+    fun q ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1.1) q₀.2 q.2
   have hopen : {q : {t : Real // t ∈ K} × M | q.2 ∈ e.baseSet} ∈ nhds q₀ := by
     exact (e.open_baseSet.preimage continuous_snd).mem_nhds hx₀
   have hGmEnt : ∀ i j : Fin (Module.finrank Real E),
@@ -58,20 +58,20 @@ theorem continuous_normSq0S_family
     rw [FiberBundle.continuousAt_totalSpace] at hcoord
     let idx : Fin 2 → Fin (Module.finrank ℝ E) := ![i, j]
     have hval := continuousAt_pi.1
-      ((eval0SContinuousLinearEquiv (E := E) 2).continuous.continuousAt.comp hcoord.2) idx
+      ((TensorField.Coordinates.eval0SContinuousLinearEquiv (E := E) 2).continuous.continuousAt.comp hcoord.2) idx
     convert hval using 1
     funext q
     dsimp only [Function.comp_apply]
-    rw [eval0SContinuousLinearEquiv_apply]
-    change _ = metricTensorField (I := I) (g q.1.1) q.2
+    rw [TensorField.Coordinates.eval0SContinuousLinearEquiv_apply]
+    change _ = MetricCompatibility.Tensor.metricTensorField (I := I) (g q.1.1) q.2
       (fun k : Fin 2 => e.symmL ℝ q.2 (b (idx k)))
-    rw [metricTensorField_apply]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hGmc : ContinuousAt Gm q₀ :=
     continuousAt_pi.2 fun i ↦ continuousAt_pi.2 fun j ↦ hGmEnt i j
   have hdetne : (Gm q₀).det ≠ 0 := by
     exact ne_of_gt
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g q₀.1.1) q₀.2 hx₀)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g q₀.1.1) q₀.2 hx₀)
   have hGinvc : ContinuousAt (fun q ↦ (Gm q)⁻¹) q₀ := by
     exact (continuousAt_matrix_inv (Gm q₀) (by
       have heq : (Ring.inverse : ℝ → ℝ) = Inv.inv := by
@@ -86,8 +86,8 @@ theorem continuous_normSq0S_family
   rw [FiberBundle.continuousAt_totalSpace] at hcoord
   have hmodel : ContinuousAt
       (fun q : {t : Real // t ∈ K} × M ↦
-        (trivializationAt (Tensor0SModel s Real E)
-          (fun x : M ↦ Tensor0SSpace s I x) q₀.2
+        (trivializationAt (TensorField.Tensor0SModel s Real E)
+          (fun x : M ↦ TensorField.Tensor0SSpace s I x) q₀.2
             ⟨q.2, A q.1.1 q.2⟩).2) q₀ := by
     exact hcoord.2
   have hslots : ∀ idx : Fin s → Fin (Module.finrank Real E),
@@ -98,29 +98,29 @@ theorem continuous_normSq0S_family
     intro idx
     have heval : ContinuousAt
         (fun q : {t : Real // t ∈ K} × M ↦
-          eval0SContinuousLinearEquiv (E := E) s
-            ((trivializationAt (Tensor0SModel s Real E)
-              (fun x : M ↦ Tensor0SSpace s I x) q₀.2
+          TensorField.Coordinates.eval0SContinuousLinearEquiv (E := E) s
+            ((trivializationAt (TensorField.Tensor0SModel s Real E)
+              (fun x : M ↦ TensorField.Tensor0SSpace s I x) q₀.2
                 ⟨q.2, A q.1.1 q.2⟩).2) idx) q₀ := by
-      have hall := (eval0SContinuousLinearEquiv (E := E) s).continuous.continuousAt.comp hmodel
+      have hall := (TensorField.Coordinates.eval0SContinuousLinearEquiv (E := E) s).continuous.continuousAt.comp hmodel
       exact continuousAt_pi.1 hall idx
     have heq :
         (fun q : {t : Real // t ∈ K} × M ↦
-          eval0SContinuousLinearEquiv (E := E) s
-            ((trivializationAt (Tensor0SModel s Real E)
-              (fun x : M ↦ Tensor0SSpace s I x) q₀.2
+          TensorField.Coordinates.eval0SContinuousLinearEquiv (E := E) s
+            ((trivializationAt (TensorField.Tensor0SModel s Real E)
+              (fun x : M ↦ TensorField.Tensor0SSpace s I x) q₀.2
                 ⟨q.2, A q.1.1 q.2⟩).2) idx) =
           fun q ↦ A q.1.1 q.2
             (fun k : Fin s ↦ e.symmL Real q.2 (b (idx k))) := by
       funext q
-      rw [eval0SContinuousLinearEquiv_apply]
+      rw [TensorField.Coordinates.eval0SContinuousLinearEquiv_apply]
       change
-        ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s q.2
+        ((TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s q.2
           (A q.1.1 q.2)).compContinuousLinearMap
           (fun _ : Fin s ↦ e.symmL Real q.2))
             (fun k : Fin s ↦ b (idx k)) = _
       rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-      rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+      rw [TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
     rw [heq] at heval
     exact heval
   have hF : ContinuousAt
@@ -137,7 +137,7 @@ theorem continuous_normSq0S_family
     exact (hp.mul (hslots I₀)).mul (hslots J₀)
   have hev :
       (fun q : {t : Real // t ∈ K} × M ↦
-        normSq0S (I := I) (g q.1.1) q.2 s (A q.1.1 q.2)) =ᶠ[nhds q₀]
+        TensorInner.FiberMetric.normSq0S (I := I) (g q.1.1) q.2 s (A q.1.1 q.2)) =ᶠ[nhds q₀]
       fun q ↦
         ∑ I₀ : Fin s → Fin (Module.finrank Real E),
           ∑ J₀ : Fin s → Fin (Module.finrank Real E),
@@ -145,28 +145,28 @@ theorem continuous_normSq0S_family
               (A q.1.1 q.2 (fun a : Fin s ↦ e.symmL Real q.2 (b (I₀ a)))) *
               (A q.1.1 q.2 (fun a : Fin s ↦ e.symmL Real q.2 (b (J₀ a)))) := by
     filter_upwards [hopen] with q hq
-    have hinv : MetricInverseInBasis (I := I) (g q.1.1) q.2
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) q₀.2 hq)
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (g q.1.1) q.2
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) q₀.2 hq)
         (fun i j ↦ (Gm q)⁻¹ i j) := by
       simpa only [Gm, chartInvGramMatrix] using
         chartInvGram_inverse (I := I) (g q.1.1) q₀.2 hq
-    rw [normSq0S_eq_coord (I := I) (g q.1.1) q.2 s
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) q₀.2 hq)
+    rw [TensorInner.FiberMetric.normSq0S_eq_coord (I := I) (g q.1.1) q.2 s
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) q₀.2 hq)
       (fun i j ↦ (Gm q)⁻¹ i j) hinv (A q.1.1 q.2)]
-    unfold coordInner0S
+    unfold TensorInner.FiberMetric.coordInner0S
     refine Finset.sum_congr rfl fun I₀ _ ↦ Finset.sum_congr rfl fun J₀ _ ↦ ?_
-    rw [tensor0SComponent_apply, tensor0SComponent_apply]
+    rw [TensorInner.FiberMetric.tensor0SComponent_apply, TensorInner.FiberMetric.tensor0SComponent_apply]
     have hI :
-        (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) q₀.2 hq (I₀ a)) =
+        (fun a : Fin s => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) q₀.2 hq (I₀ a)) =
           fun a : Fin s => e.symmL Real q.2 (b (I₀ a)) := by
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
       rfl
     have hJ :
-        (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) q₀.2 hq (J₀ a)) =
+        (fun a : Fin s => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) q₀.2 hq (J₀ a)) =
           fun a : Fin s => e.symmL Real q.2 (b (J₀ a)) := by
       funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
       rfl
     rw [hI, hJ]
   exact hF.congr hev.symm
@@ -174,30 +174,30 @@ theorem continuous_normSq0S_family
 theorem exists_normSq0S_le_of_isCompact
     {s : ℕ} {K : Set ℝ} {L : Set M}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (A : (t : ℝ) → (x : M) → Tensor0SSpace s I x)
+    (A : (t : ℝ) → (x : M) → TensorField.Tensor0SSpace s I x)
     (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
-      (fun t x => metricTensorField (I := I) (g t) x))
+      (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A)
     (hK : IsCompact K) (hL : IsCompact L) :
-    ∃ C : ℝ, ∀ t ∈ K, ∀ x ∈ L, normSq0S (g t) x s (A t x) ≤ C := by
+    ∃ C : ℝ, ∀ t ∈ K, ∀ x ∈ L, TensorInner.FiberMetric.normSq0S (g t) x s (A t x) ≤ C := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hc := continuous_normSq0S_family g A hg hA
   obtain ⟨C, hC⟩ := bddAbove_def.mp
     ((isCompact_univ.prod hL).bddAbove_image hc.continuousOn)
   exact ⟨C, fun t ht x hx => hC _ ⟨(⟨t, ht⟩, x), ⟨mem_univ _, hx⟩, rfl⟩⟩
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.Family
 
 end
 
 noncomputable section
 
 open Bundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -207,15 +207,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem tendsto_normSq0S_of_chart_components
     {T : Type*} {l : Filter T} {s : ℕ}
     (g : T → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
-    (x : M) (A : T → Tensor0SSpace s I x) (A₀ : Tensor0SSpace s I x)
-    (hg : ∀ i j : CoordinateIdx (𝕜 := ℝ) E,
+    (x : M) (A : T → TensorField.Tensor0SSpace s I x) (A₀ : TensorField.Tensor0SSpace s I x)
+    (hg : ∀ i j : Coordinates.CoordinateIdx (𝕜 := ℝ) E,
       Tendsto (fun t => chartGramMatrix (I := I) (g t) x x i j) l
         (𝓝 (chartGramMatrix (I := I) g₀ x x i j)))
-    (hA : ∀ slots : Fin s → CoordinateIdx (𝕜 := ℝ) E,
-      Tendsto (fun t => A t (fun j => chartBasisVecFiber (I := I) x (slots j) x))
-        l (𝓝 (A₀ (fun j => chartBasisVecFiber (I := I) x (slots j) x)))) :
-    Tendsto (fun t => normSq0S (I := I) (g t) x s (A t)) l
-      (𝓝 (normSq0S (I := I) g₀ x s A₀)) := by
+    (hA : ∀ slots : Fin s → Coordinates.CoordinateIdx (𝕜 := ℝ) E,
+      Tendsto (fun t => A t (fun j => Coordinates.Frame.chartBasisVecFiber (I := I) x (slots j) x))
+        l (𝓝 (A₀ (fun j => Coordinates.Frame.chartBasisVecFiber (I := I) x (slots j) x)))) :
+    Tendsto (fun t => TensorInner.FiberMetric.normSq0S (I := I) (g t) x s (A t)) l
+      (𝓝 (TensorInner.FiberMetric.normSq0S (I := I) g₀ x s A₀)) := by
   classical
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
@@ -233,20 +233,20 @@ theorem tendsto_normSq0S_of_chart_components
           exact Ring.inverse_eq_inv a
         rw [heq]
         exact continuousAt_inv₀ hdet)).tendsto.comp hG
-  have hInvEntry (i j : CoordinateIdx (𝕜 := ℝ) E) :
+  have hInvEntry (i j : Coordinates.CoordinateIdx (𝕜 := ℝ) E) :
       Tendsto (fun t => chartInvGramMatrix (I := I) (g t) x x i j) l
         (𝓝 (chartInvGramMatrix (I := I) g₀ x x i j)) :=
     tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hInv i) j
-  have heq (h : SmoothRiemannianMetric I M) (B : Tensor0SSpace s I x) :
-      normSq0S (I := I) h x s B =
-      ∑ a : Fin s → CoordinateIdx (𝕜 := ℝ) E,
-        ∑ b : Fin s → CoordinateIdx (𝕜 := ℝ) E,
+  have heq (h : SmoothRiemannianMetric I M) (B : TensorField.Tensor0SSpace s I x) :
+      TensorInner.FiberMetric.normSq0S (I := I) h x s B =
+      ∑ a : Fin s → Coordinates.CoordinateIdx (𝕜 := ℝ) E,
+        ∑ b : Fin s → Coordinates.CoordinateIdx (𝕜 := ℝ) E,
           (∏ j : Fin s, chartInvGramMatrix (I := I) h x x (a j) (b j)) *
-            B (fun j => chartBasisVecFiber (I := I) x (a j) x) *
-            B (fun j => chartBasisVecFiber (I := I) x (b j) x) := by
-    rw [normSq0S_eq_coord (I := I) h x s (chartBasisFamily (I := I) x hx)
+            B (fun j => Coordinates.Frame.chartBasisVecFiber (I := I) x (a j) x) *
+            B (fun j => Coordinates.Frame.chartBasisVecFiber (I := I) x (b j) x) := by
+    rw [TensorInner.FiberMetric.normSq0S_eq_coord (I := I) h x s (Coordinates.Frame.chartBasisFamily (I := I) x hx)
       _ (chartInvGram_inverse (I := I) h x hx)]
-    simp only [coordInner0S, tensor0SComponent, chartBasisFamily_apply]
+    simp only [TensorInner.FiberMetric.coordInner0S, TensorInner.FiberMetric.tensor0SComponent, Coordinates.Frame.chartBasisFamily_apply]
   have hsum := tendsto_finsetSum Finset.univ fun a (_ : a ∈ Finset.univ) =>
     tendsto_finsetSum Finset.univ fun b (_ : b ∈ Finset.univ) =>
       ((tendsto_finsetProd Finset.univ fun j (_ : j ∈ Finset.univ) =>
@@ -257,18 +257,18 @@ theorem tendsto_normSq0S_of_chart_components
 theorem tendsto_normSq0S_zero_of_chart_components
     {T : Type*} {l : Filter T} {s : ℕ}
     (g : T → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
-    (x : M) (A : T → Tensor0SSpace s I x)
-    (hg : ∀ i j : CoordinateIdx (𝕜 := ℝ) E,
+    (x : M) (A : T → TensorField.Tensor0SSpace s I x)
+    (hg : ∀ i j : Coordinates.CoordinateIdx (𝕜 := ℝ) E,
       Tendsto (fun t => chartGramMatrix (I := I) (g t) x x i j) l
         (𝓝 (chartGramMatrix (I := I) g₀ x x i j)))
-    (hA : ∀ slots : Fin s → CoordinateIdx (𝕜 := ℝ) E,
-      Tendsto (fun t => A t (fun j => chartBasisVecFiber (I := I) x (slots j) x))
+    (hA : ∀ slots : Fin s → Coordinates.CoordinateIdx (𝕜 := ℝ) E,
+      Tendsto (fun t => A t (fun j => Coordinates.Frame.chartBasisVecFiber (I := I) x (slots j) x))
         l (𝓝 0)) :
-    Tendsto (fun t => normSq0S (I := I) (g t) x s (A t)) l (𝓝 0) := by
+    Tendsto (fun t => TensorInner.FiberMetric.normSq0S (I := I) (g t) x s (A t)) l (𝓝 0) := by
   have h := tendsto_normSq0S_of_chart_components g g₀ x A 0 hg
-    (fun slots => by simpa only [Tensor0SSpace.zero_apply] using hA slots)
-  simpa only [(normSq0S_eq_zero_iff (I := I) g₀ x s 0).mpr rfl] using h
+    (fun slots => by simpa only [TensorField.Tensor0SSpace.zero_apply] using hA slots)
+  simpa only [(TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) g₀ x s 0).mpr rfl] using h
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

@@ -7,9 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.C
 
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -20,8 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -51,7 +49,7 @@ def nabla3FrameTupleF
     (nabla3InnerSlotsF (I := I) frame x d₂ m)
 
 def nablaLapCommReactionTermF
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (a b c : Idx) (m : Fin 4 → Idx) :
     Real :=
@@ -67,9 +65,9 @@ omit [Fintype Idx] [DecidableEq Idx] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapCommF_pointwise
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (a b c : Idx) (m : Fin 4 → Idx) :
@@ -88,7 +86,7 @@ theorem nablaLapCommF_pointwise
   linarith [hR2]
 
 def roughLapNablaRmCompF
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (gInv : Idx → Idx → Real)
     (c : Idx) (m : Fin 4 → Idx) :
@@ -99,7 +97,7 @@ def roughLapNablaRmCompF
         (nabla3FrameTupleF (I := I) frame x₀ a b c m)
 
 def nablaRoughLapRmCompF
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (gInv : Idx → Idx → Real)
     (c : Idx) (m : Fin 4 → Idx) :
@@ -113,9 +111,9 @@ omit [DecidableEq Idx] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapCommF_trace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (gInv : Idx → Idx → Real)
@@ -135,9 +133,9 @@ theorem nablaLapCommF_trace
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapCommF_orthonormalTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Idx → (x : M) → TangentSpace I x)
     (gInv : Idx → Idx → Real)
@@ -163,7 +161,7 @@ section OrthonormalFrame
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 private theorem exists_orthoFrameAt
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,
         (S.metric t).inner x₀ (frame i x₀) (frame j x₀) =
@@ -211,9 +209,9 @@ theorem deltaInvMetric_orthonormal {Idx : Type*} [DecidableEq Idx]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapComm_orthoFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor.Product
+namespace DifferentialGeometry.Geometry.TensorField.Product
 
 noncomputable section
 
@@ -114,4 +114,4 @@ end smooth
 
 end
 
-end DifferentialGeometry.Tensor.Product
+end DifferentialGeometry.Geometry.TensorField.Product

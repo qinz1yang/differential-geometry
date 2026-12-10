@@ -6,12 +6,12 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
 open Bundle MeasureTheory
 open Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -26,8 +26,8 @@ theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : Geometry.IsConformalVectorField g X) {k : Real}
     (hK : ∀ x, ΔG g u x + K x * Real.exp (2 * u x) = k)
-    (hdiv : ∀ x, ΔG g ⟨divergenceG g X, divergence_g_contMDiff g X⟩ x =
-      -(2 * k) * divergenceG g X x)
+    (hdiv : ∀ x, ΔG g ⟨Integration.DivergenceTheorem.Local.Formula.divergenceG g X, Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩ x =
+      -(2 * k) * Integration.DivergenceTheorem.Local.Formula.divergenceG g X x)
     (hXK : ∀ x, 0 ≤ tangentSectionAction X K x) :
     tangentSectionAction X K = 0 := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
@@ -36,7 +36,7 @@ theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
   have hcont : Continuous f := (tangentSectionAction_contMDiff X K.contMDiff).continuous.mul
     (Real.continuous_exp.comp (continuous_const.mul u.contMDiff.continuous))
   have hint : Integrable f μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont
       (HasCompactSupport.of_compactSpace f)
   have hz : f =ᵐ[μ] 0 := (integral_eq_zero_iff_of_nonneg
     (fun x => mul_nonneg (hXK x) (Real.exp_pos _).le) hint).mp
@@ -46,4 +46,4 @@ theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
   funext x
   exact (mul_eq_zero.mp (congrFun heq x)).resolve_right (Real.exp_ne_zero _)
 
-end DifferentialGeometry.Analysis.Laplacian
+end DifferentialGeometry.Analysis.Elliptic

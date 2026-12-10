@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Metric
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,13 +22,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 noncomputable def metricVariationReaction
     (g : SmoothRiemannianMetric I M) (x : M)
-    (Q W : Tensor0SSpace 2 I x) : ℝ :=
+    (Q W : TensorField.Tensor0SSpace 2 I x) : ℝ :=
   metricVariationPairing0S (I := I) g x 2 Q W W
 
 theorem hasDerivAt_normSq_metricFamily {x : M} {t : ℝ}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (W : ℝ → Tensor0SSpace 2 I x) (Wdot : Tensor0SSpace 2 I x)
-    (Q : Tensor0SSpace 2 I x)
+    (W : ℝ → TensorField.Tensor0SSpace 2 I x) (Wdot : TensorField.Tensor0SSpace 2 I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : ℝ => (g r).inner x X Y)

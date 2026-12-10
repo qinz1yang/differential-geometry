@@ -12,10 +12,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,19 +30,19 @@ omit [SigmaCompactSpace M] in
 theorem ricciLowerAt_of_rm
     (g : SmoothRiemannianMetric I M) {x : M} {Rm : ℝ}
     (hRm :
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x)) ≤ Rm)
     (v : TangentSpace I x) :
     -((Module.finrank ℝ E : ℝ) ^ 2 * Rm) * g.inner x v v ≤
       ricciTensor (I := I) g x v v := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have hxbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact mem_chart_source H x
   have hrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E :=
     ((trivializationAt E (TangentSpace I) x).linearEquivAt ℝ x hxbase).finrank_eq
-  let A : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+  let A : ℝ := Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
     (metricRm04At (I := I) (M := M) g x))
   have hcomp : ∀ i j,
       |metricRicciAt (I := I) (M := M) g x
@@ -87,10 +87,10 @@ theorem ricciLowerAt_of_rm
     hquad.trans (mul_le_mul_of_nonneg_right hcoef hinner)
   simpa only [neg_mul] using (abs_le.mp habs).1
 
-end BonnetMyers
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end
 
@@ -101,11 +101,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Volume
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 universe u
 
@@ -135,7 +135,7 @@ theorem ballVolume_ge_of_rm_le
       exact hRm y hy
     have hsq : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ (R ^ 2)⁻¹ :=
       (Real.sqrt_le_sqrt hN4).trans_eq (Real.sqrt_sq (by positivity))
-    have hlow := DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm
+    have hlow := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm
       (I := I) g hsq v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
@@ -149,7 +149,7 @@ theorem ballVolume_ge_of_rm_le
       field_simp
       norm_num
     exact (mul_le_mul_of_nonneg_right hcoef hinner).trans hlow
-  have hmain := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower
+  have hmain := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower
     g hg x (q := 3 / R) (by positivity) hr hrR hRic
   have hc : Real.exp (-(3 / R * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * R)) *
       (r / (2 * R)) ^ Module.finrank ℝ E = Real.exp (-6) / 8 * (r / R) ^ 3 := by
@@ -179,6 +179,6 @@ theorem exists_ballVolume_ge_of_rm_le
   intro x r R hr hrR hRm
   exact ballVolume_ge_of_rm_le g hg x hr hrR hRm
 
-end DifferentialGeometry.Geometry.Comparison.Volume
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 end
 end

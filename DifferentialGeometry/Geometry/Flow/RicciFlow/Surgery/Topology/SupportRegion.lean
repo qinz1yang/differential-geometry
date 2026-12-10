@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 noncomputable abbrev supportRegion (G : GeometricCutoffRecord H i parameters)
     (c : ConnectedComponents (H.stage i.succ).Carrier) : Set (G.Parent c).Carrier :=
@@ -53,13 +53,13 @@ theorem isConnected_supportRegion (G : GeometricCutoffRecord H i parameters)
     exact himg
   have hC : ∀ b : G.ChildBoundary c, IsConnected (Set.range (G.collarMap c b)) := by
     intro b
-    let : ConnectedSpace (Sphere 2) :=
+    let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
       Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
         (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
     let : ConnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
       { toPreconnectedSpace := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
         toNonempty := ⟨⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩⟩ }
-    have hdom : IsConnected (Set.univ : Set (Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0))) :=
+    have hdom : IsConnected (Set.univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0))) :=
       connectedSpace_iff_univ.mp inferInstance
     simpa only [Set.image_univ] using
       hdom.image (G.collarMap c b) (G.collarMap c b).continuous.continuousOn
@@ -109,20 +109,20 @@ theorem isConnected_supportRegion (G : GeometricCutoffRecord H i parameters)
 
 noncomputable def levelSphere (G : GeometricCutoffRecord H i parameters)
     (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) :
-    C(Sphere 2, (G.Parent c).Carrier) :=
+    C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (G.Parent c).Carrier) :=
   (G.collarMap c b).comp
-    ⟨fun y : Sphere 2 =>
+    ⟨fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       (y, ⟨G.comparisonLevel c b, le_rfl, (G.comparisonLevel_negative c b).le⟩),
       continuous_id.prodMk continuous_const⟩
 
 theorem levelSphere_apply (G : GeometricCutoffRecord H i parameters)
-    (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) (y : Sphere 2) :
+    (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     levelSphere G c b y =
       G.collarMap c b (y, ⟨G.comparisonLevel c b, le_rfl,
         (G.comparisonLevel_negative c b).le⟩) := rfl
 
 theorem levelSphere_mem_supportRegion (G : GeometricCutoffRecord H i parameters)
-    (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) (y : Sphere 2) :
+    (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     levelSphere G c b y ∈ supportRegion G c :=
   Or.inr (Set.mem_iUnion.mpr ⟨b, Set.mem_range_self _⟩)
 

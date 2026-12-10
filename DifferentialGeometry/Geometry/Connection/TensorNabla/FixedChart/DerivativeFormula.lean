@@ -10,8 +10,8 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Ra
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -24,21 +24,21 @@ def corrBilin (σ : ℕ) :
   (ContinuousLinearMap.flipₗᵢ ℝ E (Tensor0SModel σ ℝ E)
       (Tensor0SModel σ ℝ E)).toContinuousLinearEquiv.toContinuousLinearMap.comp
     (ContinuousLinearMap.compL ℝ E (E →L[ℝ] E)
-      (Tensor0SModel σ ℝ E →L[ℝ] Tensor0SModel σ ℝ E) (lieDerivCorrectionOpL σ))
+      (Tensor0SModel σ ℝ E →L[ℝ] Tensor0SModel σ ℝ E) (LieDerivative.lieDerivCorrectionOpL σ))
 
 theorem corrBilin_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) (X : E) :
     haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-    corrBilin (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
+    corrBilin (E := E) σ Γ α X = LieDerivative.lieDerivCorrection σ (Γ X) α := by
   simp [corrBilin]
 
 theorem eq_curry_totalCov_add (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ E)
     (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) :
     haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Dα = continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (σ + 1) => E) ℝ
-        (totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin (E := E) σ Γ α := by
+        (Iterated.totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin (E := E) σ Γ α := by
   ext X slots
   simp only [add_apply, continuousMultilinearCurryLeftEquiv_apply,
-    totalCovDeriv_tensor0SModelAt_apply_cons, corrBilin_apply,
+    Iterated.totalCovDeriv_tensor0SModelAt_apply_cons, corrBilin_apply,
     covariantDeriv_tensor0SModelAt_apply, sub_apply]
   ring
 

@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -18,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section
 
@@ -26,7 +25,7 @@ variable [T2Space M]
 
 omit [T2Space M] in
 theorem lCost_le_lRegularizedAction_of_scalar_nonneg
-    (S : SolutionFamily (I := I) (M := M)) {T tau : ℝ} (htau : 0 ≤ tau)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {T tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ z : M, 0 ≤ S.scalar (T - s) z)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lCost S T (alpha 0) (alpha (Real.sqrt tau)) tau ≤
@@ -44,7 +43,7 @@ theorem lCost_le_lRegularizedAction_of_scalar_nonneg
 end
 
 theorem exists_lRegularizedAction_lt_of_lCost_lt
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 ≤ tau)
     (hreach : ∃ alpha : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y)
@@ -62,11 +61,11 @@ theorem exists_lRegularizedAction_lt_of_lCost_lt
   rw [← lLength_squareRootReparametrization_eq_lRegularizedAction S T alpha tau htau, hr]
   exact hlt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected
     [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 < tau) (A : ℝ) (hA : lCost S T x y tau < A) :
     ∃ alpha : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧

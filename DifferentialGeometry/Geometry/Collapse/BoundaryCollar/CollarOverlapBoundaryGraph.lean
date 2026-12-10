@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,7 +28,7 @@ def annulusCircleDiffeomorphOfTorusUnit
 
 theorem NearlyCuspidalBoundary.product_or_disjoint [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
-    (B.count = 2 ∧ ∃ G : RawGraphPresentation W,
+    (B.count = 2 ∧ ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
       ∃ e' : Fin B.count ≃ Fin G.externalCount,
         ∀ i, Set.range (G.external.torusMap (e' i)) = B.component i) ∨
@@ -50,7 +50,7 @@ theorem NearlyCuspidalBoundary.exists_boundary_graph_conclusion_of_overlap
     (hδ : δ ≤ 1 / 1000) {i j : Fin B.count} (hij : i ≠ j)
     (hover : ((B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92} ∩
       (B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}).Nonempty) :
-    ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ k, Set.range (G.external.torusMap (e k)) = B.component k := by
   obtain ⟨-, -, -, -, -, -, D, -, -, -⟩ := B.product_unit hK hδ0 hδ hij hover
   exact exists_boundary_graph_conclusion_of_product B (annulusCircleDiffeomorphOfTorusUnit D)

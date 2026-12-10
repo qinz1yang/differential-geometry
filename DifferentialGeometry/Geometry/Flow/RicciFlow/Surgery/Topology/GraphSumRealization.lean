@@ -9,54 +9,56 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Topology (SphericalCutCapTransition)
 
-variable {P Q D N : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q D N : EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem SmoothCutCapTransition.componentConnectedSumDecomposition_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
+theorem componentConnectedSumDecomposition_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition X h).componentConnectedSumDecomposition :=
+    (hglue : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
+    (hcount : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
+    (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).componentConnectedSumDecomposition :=
   SphericalCutCapTransition.componentConnectedSumDecomposition_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     _ hglue hcount
 
-theorem SmoothCutCapTransition.graphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
+theorem graphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition X h).graphSumRealization :=
+    (hglue : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
+    (hcount : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
+    (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).graphSumRealization :=
   SphericalCutCapTransition.graphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     _ hglue hcount
 
-theorem SmoothCutCapTransition.sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
+theorem sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X)
     (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition X h).sphericalGraphSumRealization S :=
+    (hglue : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentGluing)
+    (hcount : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
+    (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).sphericalGraphSumRealization S :=
   SphericalCutCapTransition.sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
     _ S hS hglue hcount
 
-theorem SmoothCutCapTransition.componentConnectedSumDecomposition_of_cutComponentPieceGluing_of_cutCapSummandCountDeterminedOnCutComponents
+theorem componentConnectedSumDecomposition_of_cutComponentPieceGluing_of_cutCapSummandCountDeterminedOnCutComponents
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X)
     (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
     (hinj : ∀ C : ConnectedComponents P.toClosedOrientedManifold.Carrier,
-      Function.Injective ((SphericalCutCapTransition.ofSmoothCutCapTransition X h).cappedFactor C))
-    (hpiece : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentPieceGluing S)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition X h).componentConnectedSumDecomposition :=
+      Function.Injective ((SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cappedFactor C))
+    (hpiece : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutComponentPieceGluing S)
+    (hcount : (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).cutCapSummandCountDeterminedOnCutComponents) :
+    (SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h).componentConnectedSumDecomposition :=
   SphericalCutCapTransition.componentConnectedSumDecomposition_of_cutComponentPieceGluing_of_cutCapSummandCountDeterminedOnCutComponents
     _ S hS hinj hpiece hcount
 
 namespace RetainedCoreEventData
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end RetainedCoreEventData
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

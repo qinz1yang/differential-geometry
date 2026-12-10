@@ -13,11 +13,10 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,14 +26,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
@@ -68,7 +67,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
   have hreg : D.regular ∈ 𝓝 t₀ :=
     D.regular_isOpen.mem_nhds (W.regular ⟨ht₀.1, ht₀.2.le⟩)
   obtain ⟨hIntT, hFluxT, hDerivT⟩ :=
-    SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
+    MinimalSurface.Plateau.SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
       hTopen ht₀T Phi hPhi hid
   have hdiff₁ (z : Disk) : DifferentiableAt ℝ (fun t : ℝ =>
       (W.family.metric t).inner (u.map z) (u.differential z (1 : ℂ))
@@ -89,7 +88,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
         u.metricVariationDensity W.family.metric T t₀ ⟨z, hz⟩ from dite_eq_left hz,
       show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
-    simp only [SmoothDisk.metricVariationDensity]
+    simp only [MinimalSurface.Plateau.SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
         derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
@@ -130,25 +129,25 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
     W t₀ ht₀ gamma hgamma hctr u sigma htrace hmin Phi
     hid hboundary
-    (SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀ u hconformal)
+    (MinimalSurface.Plateau.SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀ u hconformal)
     hFluxIcc hderivIcc
 
 theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (hdensity : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
-      ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
+      ∃ w : ℕ → MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = gamma t₀ theta) ∧
           Tendsto (fun j => diskArea (W.family.metric t₀) (w j).map) atTop
             (𝓝 (diskArea (W.family.metric t₀) v.1.map)))
@@ -174,33 +173,33 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density
         (loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
-  let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
-    DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q :=
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
+    DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy.compactSpace c
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma
      hctr u sigma htrace hconformal hharmonic
-    (diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
+    (MinimalSurface.Plateau.diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
       hdensity)
     Phi hPhi hid hboundary
 
 theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openIsotopy
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (hdensity : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
-      ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
+      ∃ w : ℕ → MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = gamma t₀ theta) ∧
           Tendsto (fun j => diskArea (W.family.metric t₀) (w j).map) atTop
             (𝓝 (diskArea (W.family.metric t₀) v.1.map)))
@@ -227,18 +226,18 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openI
         (loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
-  let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
-    DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q :=
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
+    DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy.compactSpace c
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy c W t₀ ht₀
     gamma hgamma hctr u sigma htrace hconformal hharmonic
-    (diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
+    (MinimalSurface.Plateau.diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
       hdensity)
     Phi T hTopen hTsub hPhi hid hboundary
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 end
 
@@ -247,28 +246,28 @@ section
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 open DifferentialGeometry.Geometry.Measure
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 theorem rfs_plateau_upper_comparison
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [hBoundary : I.Boundaryless] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
-    [SigmaCompactSpace Q] {D : RealTimeInterval} {a b : ℝ}
+    [SigmaCompactSpace Q] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
+    (hmin : ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -299,27 +298,27 @@ theorem rfs_plateau_upper_comparison
       diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.1.map := by
     intro v
     have hγtsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞
-        (loopLift (gamma t₀).toContinuousLoop) := by
+        (DifferentialGeometry.Topology.LoopSpace.loopLift (gamma t₀).toContinuousLoop) := by
       have h := CurveMap.space_slice_contMDiffOn
         (curveOfLoopFamily (fun v => (gamma v).toContinuousLoop)) (Icc a b) hgamma t₀ ht₀Icc
       rwa [contMDiffOn_univ] at h
-    obtain ⟨vj, hvj, hlim⟩ := smooth_exact_disk_density
+    obtain ⟨vj, hvj, hlim⟩ := MinimalSurface.Plateau.smooth_exact_disk_density
       (W.family.metric t₀) (regularLoopSlice (fun v => (gamma v).toContinuousLoop)
         hgamma t₀ ht₀Icc) hγtsmooth v
     exact ge_of_tendsto' hlim (fun j => hmin (vj j) (hvj j))
-  let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
-    DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q :=
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
+    DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy.compactSpace c
   obtain ⟨hint, hflux, hderiv⟩ :=
-    SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc c W.smooth u
+    MinimalSurface.Plateau.SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc c W.smooth u
       hconformal hharmonic ht₀ W.regular Phi hPhi hid
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
     W t₀ ht₀ gamma hgamma hctr u sigma htrace hmin'
     Phi hid hboundary hint hflux hderiv
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 end
 

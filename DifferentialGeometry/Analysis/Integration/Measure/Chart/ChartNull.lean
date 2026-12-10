@@ -11,10 +11,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,7 +40,7 @@ theorem chartLocalMeasure_null_of_chart_image_null
     measure_eq_zero_iff_ae_notMem.mp hNzero
   have hchart : ∀ᵐ x ∂chartLocalMeasure (I := I) g α,
       x ∈ (chartAt H α).source → extChartAt I α x ∉ N :=
-    ae_chart_of_haar (I := I) g α hN.compl hhaar
+    Family.ae_chart_of_haar (I := I) g α hN.compl hhaar
   have hout : chartLocalMeasure (I := I) g α
       ((chartAt H α).source)ᶜ = 0 :=
     chartLocalMeasure_apply_of_disjoint_source (I := I) g α
@@ -87,7 +87,7 @@ theorem riemannianMeasure_null_of_chartLocalMeasure
     refine MeasureTheory.Measure.ext (fun B hB => ?_)
     rw [MeasureTheory.Measure.sum_apply _ hB,
       MeasureTheory.Measure.sum_apply _ hB]
-    refine Integral.Measure.tsum_subtype_eq_of_support_subset ?_
+    refine Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset ?_
     intro α hα
     by_contra hnot
     exact hα (by
@@ -101,6 +101,6 @@ theorem riemannianMeasure_null_of_chartLocalMeasure
     (chartLocalMeasure (I := I) g α.val)
     (fun x : M => ENNReal.ofReal (ρ α.val x))) (hA α.val)
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 end

@@ -17,9 +17,8 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped CompactlySupported ENNReal Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Integral.Measure
 
 variable {ι : Type*} {l : Filter ι}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -215,6 +214,6 @@ theorem tendsto_integral_map_riemannianVolume_withDensity_of_tendstoLocallyUnifo
   rw [hlim]
   exact hmain.congr' hleft.symm
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end

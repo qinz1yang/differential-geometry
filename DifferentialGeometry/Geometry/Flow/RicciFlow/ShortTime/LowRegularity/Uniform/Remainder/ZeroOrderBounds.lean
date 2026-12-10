@@ -16,25 +16,19 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,12 +41,12 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
     (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        gFibreOpBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal)) :
     deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩ =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ)
-        (deTurckRHSSection (I := I) g_bg g₀) := by
+        (DeTurckRicci.RHS.deTurckRHSSection (I := I) g_bg g₀) := by
   classical
   have hmem : (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩ :
       lowerState (I := I) (M := M) g₀ 1 R) ∈ smoothCore (I := I) (M := M) g₀ R :=
@@ -63,7 +57,7 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
           smoothCore (I := I) (M := M) g₀ R)) = 0 := by
     rw [coreRep_spec]
   have hsymm : smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
-      (ccTensor02Symm (I := I) (M := M) g₀
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
         (coreRep (I := I) (M := M) g₀
           (⟨⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩, hmem⟩ :
             smoothCore (I := I) (M := M) g₀ R))) =
@@ -78,7 +72,7 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
     rw [hrep, norm_zero] at hle
     exact norm_le_zero_iff.mp hle
   have hb0 : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ := by
+      (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ := by
     refine hreal (0 : SmoothCcTensor g₀ 0 2) ?_
     rw [smoothCcToTensorHs_zero, norm_zero]
     exact hR.le
@@ -89,7 +83,7 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
         (smoothCore_dense (I := I) (M := M) g₀ hR).extend_eq hcore
           ⟨⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩, hmem⟩
     _ = deTurckSmoothN (I := I) (M := M) g₀ g_bg 1
-          (ccTensor02Symm (I := I) (M := M) g₀
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
             (coreRep (I := I) (M := M) g₀
               ⟨⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩, hmem⟩)) hδ
           (hreal _ (coreSymm_h2 (I := I) (M := M) g₀
@@ -98,37 +92,37 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
           (0 : SmoothCcTensor g₀ 0 2) hδ hb0 :=
         deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g₀ g_bg 1 _ _ hδ _ hδ hb0 hsymm
     _ = smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ)
-          (deTurckRHSSection (I := I) g_bg g₀) :=
+          (DeTurckRicci.RHS.deTurckRHSSection (I := I) g_bg g₀) :=
         deTurckSmoothN_zero (I := I) (M := M) g₀ g_bg 1 hδ hb0
 
 omit [BoundarylessManifold I M] in
 private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) S‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖ ^ 2 := by
+      ‖S‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖ ^ 2 := by
   classical
   have hsum0 :
       Summable (fun m :
-          TensorSpectral.TensorEigenIdx
+          Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2 =>
         (TensorEigenIdx.lambda
             (I := I) (M := M) m) ^ 0 *
-          (tensorL2Coeff (I := I) (M := M)
+          (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 S) m) ^ 2) := by
-    simpa only [pow_zero, one_mul, tensorSobolevWeight_zero, ccTensorToHs_coeff] using
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (0 : ℝ) S).weighted_summable
+    simpa only [pow_zero, one_mul, Tensor.SobolevScale.tensorSobolevWeight_zero, TensorHilbert.CovariantJet.ccTensorToHs_coeff] using
+      (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (0 : ℝ) S).weighted_summable
   have hsum1 :
       Summable (fun m :
-          TensorSpectral.TensorEigenIdx
+          Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2 =>
         (TensorEigenIdx.lambda
             (I := I) (M := M) m) ^ 1 *
-          (tensorL2Coeff (I := I) (M := M)
+          (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 S) m) ^ 2) := by
     have hfull :=
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) S).weighted_summable
+      (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) S).weighted_summable
     refine Summable.of_nonneg_of_le ?_ ?_ hfull
     · intro m
       have hlam : (0 : ℝ) ≤
@@ -149,58 +143,58 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
                 (I := I) (M := M) m := by
         linarith
       have hweight :
-          tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) =
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) =
             1 +
               TensorEigenIdx.lambda
                 (I := I) (M := M) m := by
-        unfold tensorSobolevWeight
+        unfold Tensor.SobolevScale.tensorSobolevWeight
         rw [Real.rpow_one]
-      rw [pow_one, hweight, ccTensorToHs_coeff]
+      rw [pow_one, hweight, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
       exact mul_le_mul_of_nonneg_right hle (sq_nonneg _)
   rw [Nat.cast_one]
   rw [← norm_ccHs_eq_smoothHs (I := I) (M := M) g₀ (1 : ℝ) S,
-    ccToHs_norm_sq]
+    TensorHilbert.CovariantJet.ccToHs_norm_sq]
   calc
     ∑' m :
-        TensorSpectral.TensorEigenIdx
+        Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2,
-      tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) *
-        (tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) *
+        (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
           (SmoothCcTensor.toL2 S) m) ^ 2 =
         ∑' m, (
           (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 0 *
-              (tensorL2Coeff (I := I) (M := M)
+              (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                 (SmoothCcTensor.toL2 S) m) ^ 2 +
             (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 1 *
-              (tensorL2Coeff (I := I) (M := M)
+              (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                 (SmoothCcTensor.toL2 S) m) ^ 2) := by
           refine tsum_congr (fun m => ?_)
-          unfold tensorSobolevWeight
+          unfold Tensor.SobolevScale.tensorSobolevWeight
           rw [Real.rpow_one]
           ring
     _ =
         (∑' m,
           (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 0 *
-            (tensorL2Coeff (I := I) (M := M)
+            (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 S) m) ^ 2) +
         ∑' m,
           (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 1 *
-            (tensorL2Coeff (I := I) (M := M)
+            (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 S) m) ^ 2 :=
       Summable.tsum_add hsum0 hsum1
-    _ = ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖ ^ 2 := by
-      rw [← rawIter_tsum (I := I) (M := M) g₀ 2 0 S,
-        ← covIter_tsum (I := I) (M := M) g₀ 2 0 S,
-        rawTensorConnLapIter_zero, SmoothCcTensor.norm_toL2]
+    _ = ‖S‖ ^ 2 + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖ ^ 2 := by
+      rw [← TensorHilbert.CovariantJet.rawIter_tsum (I := I) (M := M) g₀ 2 0 S,
+        ← TensorHilbert.CovariantJet.covIter_tsum (I := I) (M := M) g₀ 2 0 S,
+        DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter_zero, SmoothCcTensor.norm_toL2]
 
 def zeroStateRemainderBound (Ksup Λ volBase : ℝ) (n : ℕ) : ℝ :=
   Real.sqrt 2 * (2 * (Ksup * Real.sqrt (Real.sqrt (Λ ^ n) * volBase)))
@@ -211,23 +205,23 @@ theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (hsup : ∀ j : ℕ, j ≤ 1 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j
-            (deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+            (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ)
-        (deTurckRHSSection (I := I) gBase g₀)‖ ≤
+        (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ ≤
       zeroStateRemainderBound Ksup Λ
         ((riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ)
         (Module.finrank ℝ E) := by
   classical
   have hvol₀nn : 0 ≤ (riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ :=
     ENNReal.toReal_nonneg
-  let S := deTurckRHSSection (I := I) gBase g₀
+  let S := DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀
   have hjet_sq := hsOne_sq (I := I) (M := M) g₀ S
-  have hcross : 0 ≤ ‖S‖ * ‖covGrad (I := I) (M := M) g₀ 0 2 S‖ :=
+  have hcross : 0 ≤ ‖S‖ * ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖ :=
     mul_nonneg (norm_nonneg _) (norm_nonneg _)
   have hjet0 :
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) S‖ ≤
-        ‖S‖ + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖ := by
+        ‖S‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖ := by
     apply le_of_sq_le_sq
     · rw [hjet_sq]
       nlinarith
@@ -236,34 +230,34 @@ theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
   have hjet :
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) S‖ ≤
         Real.sqrt 2 * ∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j S‖ := by
     calc
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) S‖ ≤
-          ‖S‖ + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖ := hjet0
-      _ = 1 * (‖S‖ + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖) := by ring
+          ‖S‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖ := hjet0
+      _ = 1 * (‖S‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖) := by ring
       _ ≤ Real.sqrt 2 *
-          (‖S‖ + ‖covGrad (I := I) (M := M) g₀ 0 2 S‖) :=
+          (‖S‖ + ‖CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S‖) :=
         mul_le_mul_of_nonneg_right hsqrt (add_nonneg (norm_nonneg _) (norm_nonneg _))
       _ = Real.sqrt 2 * ∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j S‖ := by
         simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-          iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
+          CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.add_zero]
   have hterm : ∀ j ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (deTurckRHSSection (I := I) gBase g₀)‖ ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ ≤
         Ksup * Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ) := by
     intro j hj
     have hj1 : j ≤ 1 := by
       have hj2 : j < 2 := Finset.mem_range.mp hj
       omega
-    exact DifferentialGeometry.Analysis.Integral.L2.tensorL2Norm_le_of_fibreNormSq_le
-      (I := I) (M := M) (S := iteratedCovGrad (I := I) g₀ 0 2 j
-        (deTurckRHSSection (I := I) gBase g₀)) hKsup (hsup j hj1)
+    exact DifferentialGeometry.Analysis.Integration.L2.Tensor.tensorL2Norm_le_of_fibreNormSq_le
+      (I := I) (M := M) (S := CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+        (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)) hKsup (hsup j hj1)
   have hsum : ∑ j ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (deTurckRHSSection (I := I) gBase g₀)‖ ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ ≤
         2 * (Ksup *
           Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ)) := by
     calc ∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j (deTurckRHSSection (I := I) gBase g₀)‖ ≤
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ ≤
           ∑ _j ∈ Finset.range 2, Ksup *
             Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ) :=
           Finset.sum_le_sum hterm
@@ -284,9 +278,9 @@ theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
     have hmul := mul_le_mul_of_nonneg_left hsqrtvol hKsup
     linarith
   calc ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ)
-        (deTurckRHSSection (I := I) gBase g₀)‖ ≤
+        (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ ≤
       Real.sqrt 2 * ∑ j ∈ Finset.range 2,
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j (deTurckRHSSection (I := I) gBase g₀)‖ := hjet
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)‖ := hjet
     _ ≤ Real.sqrt 2 * (2 * (Ksup *
         Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ))) :=
         mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg 2)
@@ -301,14 +295,14 @@ theorem zero_state_remainder_uniform_bound (gBase g₀ : SmoothRiemannianMetric 
     (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        gFibreOpBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ gBase hδ hreal))
     {Λ Ksup : ℝ} (hKsup : 0 ≤ Ksup)
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (hsup : ∀ j : ℕ, j ≤ 1 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j
-            (deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+            (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
     ‖deTurckRemainderOnLowerState (I := I) (M := M) g₀ gBase hR hδ hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩‖ ≤
       zeroStateRemainderBound Ksup Λ
@@ -322,25 +316,25 @@ theorem bounded_deTurck_remainder_zero_uniform_bound (gBase g₀ : SmoothRiemann
     (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
-        gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        gFibreOpBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ gBase hδ
-      (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal)))
+      (Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal)))
     {Λ Ksup : ℝ} (hKsup : 0 ≤ Ksup)
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (hsup : ∀ j : ℕ, j ≤ 1 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j
-            (deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
-    ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ gBase hδ hCtop hB1 hρ hP hreal
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+            (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g₀)).toSection x) ≤ Ksup ^ 2) :
+    ‖Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ gBase hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
-          (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤
+          (Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤
       zeroStateRemainderBound Ksup Λ
         ((riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ)
         (Module.finrank ℝ E) :=
-  zero_state_remainder_uniform_bound (I := I) (M := M) gBase g₀ (lowRegularityStateRadius_pos hCtop hB1 hρ hP) hδ
-    (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal)
+  zero_state_remainder_uniform_bound (I := I) (M := M) gBase g₀ (Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP) hδ
+    (Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal)
     hcore hKsup hEq hsup
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
 end

@@ -10,38 +10,38 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hFront_of_collar {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem hFront_of_collar {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp) {Dc : ℝ}
     (hlocal : ∀ y ∈ frontier (range (H.event i).oldOutput),
       ∃ (b : (H.event i).RetainedBoundaryIndex)
-        (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
+        (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
           (R.static b).inclusion ((R.static b).witness.retained c) = y)
     (hwin : ∀ (b : (H.event i).RetainedBoundaryIndex)
-        (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 →
-      ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
+        (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 →
+      ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.retained c)) :
     ∀ y ∈ frontier (range (H.event i).oldOutput),
-      ∃ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      ∃ (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
         (R.static b).window x = y ∧ ‖x.val‖ < Dc + 1 := by
   intro y hy
   obtain ⟨b, c, hc, rfl⟩ := hlocal y hy
   obtain ⟨x, hx, hxe⟩ := hwin b c hc
   exact ⟨b, x, hxe, hx⟩
 
-theorem barrier_of_frontier_windows {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem barrier_of_frontier_windows {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp) {Dc : ℝ}
     (hFront : ∀ y ∈ frontier (range (H.event i).oldOutput),
-      ∃ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      ∃ (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
         (R.static b).window x = y ∧ ‖x.val‖ < Dc + 1)
     {U : Set (H.stage i.succ).Carrier} (hU : IsPreconnected U)
-    (hfree : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+    (hfree : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < Dc + 1 → (R.static b).window x ∉ U)
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y) :
@@ -50,12 +50,12 @@ theorem barrier_of_frontier_windows {H : ObservedHistory.{u}} {pp : CutoffParame
   obtain ⟨b, w, hw, hn⟩ := hFront q hqF
   exact hfree b w hn (hw ▸ hqU)
 
-theorem preconnected_subset_interior_oldOutput_of_no_cap_event {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem preconnected_subset_interior_oldOutput_of_no_cap_event {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
     (hFront : ∀ (j : Fin H.eventCount) (hj : T₀ - θ ≤ H.time j.succ),
       ∀ y ∈ frontier (range (H.event j).oldOutput),
-        ∃ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+        ∃ (b : (H.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
           ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dc + 1)
     (c : ∀ i : Fin H.eventCount, W i → (H.stage i.succ).Carrier)
     (CAPat : Fin H.eventCount → Prop) (hno : ∀ i, ¬ CAPat i)
@@ -63,7 +63,7 @@ theorem preconnected_subset_interior_oldOutput_of_no_cap_event {H : ObservedHist
       ∀ (hW : W i) (U : Set (H.stage i.succ).Carrier),
       U ⊆ riemannianBallOf (H.event i).outputMetric (c i hW) (20 * r) →
       (∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ (9 * K) / r ^ 2) →
-      (∃ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (∃ (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
         ‖x.val‖ < Dc + 1 ∧ ((records i hi).static b).window x ∈ U) → CAPat i)
     (hold : ∀ (i : Fin H.eventCount) (hW : W i), ¬ (T₀ - θ ≤ H.time i.succ) →
       ∀ U : Set (H.stage i.succ).Carrier,
@@ -85,13 +85,13 @@ theorem preconnected_subset_interior_oldOutput_of_no_cap_event {H : ObservedHist
     exact hno i (hAbs i hi hW U hUb hs ⟨b, w, hw, hmem⟩)
   · exact hold i hW hi U hUb hU hs x y hy hc
 
-theorem preconnected_subset_interior_oldOutput_of_no_cap_event_young {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem preconnected_subset_interior_oldOutput_of_no_cap_event_young {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (hyoung : ∀ i, W i → T₀ - θ ≤ H.time i.succ)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
     (hFront : ∀ (j : Fin H.eventCount) (hj : T₀ - θ ≤ H.time j.succ),
       ∀ y ∈ frontier (range (H.event j).oldOutput),
-        ∃ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+        ∃ (b : (H.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
           ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dc + 1)
     (c : ∀ i : Fin H.eventCount, W i → (H.stage i.succ).Carrier)
     (CAPat : Fin H.eventCount → Prop) (hno : ∀ i, ¬ CAPat i)
@@ -99,7 +99,7 @@ theorem preconnected_subset_interior_oldOutput_of_no_cap_event_young {H : Observ
       ∀ (hW : W i) (U : Set (H.stage i.succ).Carrier),
       U ⊆ riemannianBallOf (H.event i).outputMetric (c i hW) (20 * r) →
       (∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ (9 * K) / r ^ 2) →
-      (∃ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (∃ (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
         ‖x.val‖ < Dc + 1 ∧ ((records i hi).static b).window x ∈ U) → CAPat i) :
     ∀ (i : Fin H.eventCount) (hW : W i) (U : Set (H.stage i.succ).Carrier),
       U ⊆ riemannianBallOf (H.event i).outputMetric (c i hW) (20 * r) → IsPreconnected U →

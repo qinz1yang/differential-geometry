@@ -156,10 +156,10 @@ theorem exists_newman_problem_of_protected_model
     · rintro ⟨x, hx, rfl⟩
       exact ⟨e.symm x, hx, rfl⟩
   · let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-      (isCompact_space_of_finite_faces K hK)
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
     rw [← hRset, ← hPspace]
-    exact (((isCompact_space_of_finite_faces R (hG.subset hRG)).union
-      (isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
+    exact (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces R (hG.subset hRG)).union
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
         continuous_subtype_val).isCompact
 
 
@@ -302,7 +302,7 @@ theorem exists_simplex_step_of_protected_model
       π F hfactor hRcompact hX hV hπfixed hπtarget b.chart hA hB₀ hU hB₀U hUA
       c hrr' hr' hsource hrange s v hv b.chart
       (fun x hx => hbuffer (hFS (mem_image_of_mem F hx))) hFS havoid
-      (isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
       hattach' hroof' hcolumns' hconclusion hε
   refine ⟨G, h, hfix.mono subset_union_left, hBfix, hnear, ?_, hcompact,
     hfix.mono subset_union_right⟩
@@ -334,7 +334,7 @@ theorem NewmanInnerModel.exists_cell_step (d : NewmanInnerModel K L H F X raw Y 
     (hQd : ∀ s ∈ Q.faces, s.card ≤ p + 1)
     (hHQ : H.space ⊆ Q.space) (hQHY : Q.space ⊆ H.space ∪ Y)
     (σ B : Finset E) (hσK : σ ∈ K.faces) (hσd : σ.card ≤ q + 2)
-    (hattach : SimplexAttachment Q.space σ B) (hσY : convexHull ℝ (σ : Set E) ⊆ Y)
+    (hattach : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment Q.space σ B) (hσY : convexHull ℝ (σ : Set E) ⊆ Y)
     (g : C(K.space, M)) (hg : d.good g)
     {V : Set M} (hV : IsOpen V) (hconn : NewmanConnectivity M V p)
     (hcover : X ∪ g '' (Subtype.val ⁻¹' Q.space) ⊆ V)
@@ -405,7 +405,7 @@ theorem NewmanInnerModel.exists_cell_step (d : NewmanInnerModel K L H F X raw Y 
     rintro _ ⟨y, hy, rfl⟩
     rw [m.lowerRoof_eq] at hy
     obtain ⟨x, hx, rfl⟩ := hy
-    have hxσ := simplexRoof_subset σ B hx
+    have hxσ := DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof_subset σ B hx
     have hxK := K.convexHull_subset_space hσK hxσ
     have hc := hcoords ⟨x, hxK⟩ (d.block_local (hσY hxσ))
     exact ⟨⟨x, hxK⟩, hattach.roof_subset hx,
@@ -476,14 +476,14 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
     (hfixed : InjOn F (Subtype.val ⁻¹' L.space))
     {U : Set M} (hU : IsOpen U) (hconn : NewmanConnectivity M U p)
     (hstart : X ∪ F '' (Subtype.val ⁻¹' H.space) ⊆ U)
-    (hYpoly : isSubcomplexSpace K Y)
+    (hYpoly : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K Y)
     (hYdim : ∀ s ∈ K.faces, convexHull ℝ (s : Set E) ⊆ Y → s.card ≤ q + 2)
-    (hexp : FiniteSimplexExpansionIn K H.space (H.space ∪ Y))
+    (hexp : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K H.space (H.space ∪ Y))
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (g : C(K.space, M)) (G : M ≃ₜ M), d.good g ∧
       EqOn g F (Subtype.val ⁻¹' L.space) ∧
       (∀ x, dist (g x) (F x) < ε) ∧
-      X ∪ g '' (Subtype.val ⁻¹' (H.space ∪ (Y ∩ (skeleton K q).space))) ⊆ G '' U ∧
+      X ∪ g '' (Subtype.val ⁻¹' (H.space ∪ (Y ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' U ∧
       IsCompact (closure {x | G x ≠ x}) := by
   classical
   obtain ⟨J, hJK, hJspace⟩ := hYpoly
@@ -491,7 +491,7 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
       (hsHY : convexHull ℝ (s : Set E) ⊆ H.space ∪ Y) :
       convexHull ℝ (s : Set E) ⊆ H.space ∨ convexHull ℝ (s : Set E) ⊆ Y := by
     rw [← hJspace] at hsHY ⊢
-    exact (simplicialRefines.refl K).convexHull_subset_or_of_subset_union hHK hJK hs hsHY
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.refl K).convexHull_subset_or_of_subset_union hHK hJK hs hsHY
   have hstep : mapSkeletalSimplexStep K L X U d.good H.space (H.space ∪ Y) p q := by
     intro C σ B _hCcompact hCpoly hHC _hCK hCp hσ hσd ha hregion g G hg hcover η hη
     rcases hdich σ hσ (subset_union_right.trans hregion) with hσH | hσY
@@ -510,7 +510,7 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
       have hQHY : Q.space ⊆ H.space ∪ Y := by
         rw [hQspace]
         exact subset_union_left.trans hregion
-      have haQ : SimplexAttachment Q.space σ B := by rwa [hQspace]
+      have haQ : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment Q.space σ B := by rwa [hQspace]
       have hcoverQ : X ∪ g '' (Subtype.val ⁻¹' Q.space) ⊆ G '' U := by rwa [hQspace]
       obtain ⟨g', G', hg', hfix, hnear, hnew, hcompact⟩ :=
         d.exists_cell_step hlower hqp hK hLK hd hX hp hdata hfixed Q hQK hQd hHQ hQHY
@@ -519,14 +519,14 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
       rw [hQspace] at hnew
       exact (union_subset_union_right X (image_mono
         (preimage_mono (union_subset_union_right C inter_subset_left)))).trans hnew
-  have hHpoly : isSubcomplexSpace K H.space := .of_faces_subset hHK
+  have hHpoly : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K H.space := .of_faces_subset hHK
   have hHYK : H.space ∪ Y ⊆ K.space :=
     union_subset (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := H) hHK)
       (d.block_local.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := d.localComplex) d.local_subcomplex))
-  have hHsk : H.space ⊆ (skeleton K p).space := by
+  have hHsk : H.space ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space := by
     intro x hx
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
-    exact (skeleton K p).convexHull_subset_space ⟨hHK hs, hHd s hs⟩ hxs
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).convexHull_subset_space ⟨hHK hs, hHd s hs⟩ hxs
   have hbound : ∀ s ∈ K.faces, convexHull ℝ (s : Set E) ⊆ H.space ∪ Y →
       convexHull ℝ (s : Set E) ⊆ H.space ∨ s.card ≤ q + 2 := by
     intro s hs hsub
@@ -536,7 +536,7 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
       hstep hexp (hHpoly.isCompact hK) hHpoly hHYK subset_rfl hHsk hbound hstart hε
   refine ⟨g, G, hg, fun x hx => hfix x hx, hnear, ?_, hcompact⟩
   have heq : skeletalCovered K H.space (H.space ∪ Y) q =
-      H.space ∪ (Y ∩ (skeleton K q).space) := by
+      H.space ∪ (Y ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space) := by
     ext x
     simp only [skeletalCovered, mem_union, mem_inter_iff]
     tauto

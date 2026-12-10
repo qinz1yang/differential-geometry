@@ -13,7 +13,7 @@ noncomputable section
 open Set Topology Filter
 open scoped ContinuousMap unitInterval
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {S : Type*} [TopologicalSpace S] {X : Type*} [TopologicalSpace X] {e : S → X}
 
@@ -231,4 +231,4 @@ theorem simplyConnectedSpace_negativeCover
       right_inv := h.negativeCover_deformationRetract }
   exact he.simplyConnectedSpace_iff.mp ‹SimplyConnectedSpace (closure h.negativeSide)›
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

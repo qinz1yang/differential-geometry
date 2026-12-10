@@ -15,12 +15,12 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Center
 noncomputable section
 
 open Set Filter MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology Pointwise symmDiff
 
-namespace DifferentialGeometry.HomogeneousSpaceDynamics
+namespace DifferentialGeometry.Analysis.Ergodic
 
-open DifferentialGeometry.HomogeneousSpaceMeasure
+open DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 variable {G : Type*} [Group G]
 
@@ -103,8 +103,8 @@ variable (disc : IsDiscrete (SetLike.coe Γ))
 include hn disc
 
 theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
-  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space hn
-  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
+  let : T3Space (PO n 1) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t3Space hn
+  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t2Space_orbitQuotient hn Γ disc
   let : SecondCountableTopology (FrameQuotient Γ) :=
     ContinuousConstSMul.secondCountableTopology (Γ := Γ) (T := PO n 1)
   let L := unitary (MatrixSum (Fin n) (Fin 1) ℝ)
@@ -126,7 +126,7 @@ theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
 
 theorem po_quotient_innerRegular (ν : Measure (FrameQuotient Γ)) [IsFiniteMeasure ν] :
     ν.InnerRegular := by
-  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
+  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t2Space_orbitQuotient hn Γ disc
   let : SecondCountableTopology (FrameQuotient Γ) :=
     ContinuousConstSMul.secondCountableTopology (Γ := Γ) (T := PO n 1)
   let := quotient_locallyCompact Γ
@@ -140,7 +140,7 @@ theorem ae_right_of_tendsto_conjugate (ν : Measure (FrameQuotient Γ))
     (ha : ∀ᶠ i in l, right Γ (a i) ⁻¹' U =ᵐ[ν] U)
     (hc : Tendsto (fun i => a i * g * (a i)⁻¹) l (𝓝 1)) :
     right Γ g ⁻¹' U =ᵐ[ν] U := by
-  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
+  let : T2Space (FrameQuotient Γ) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t2Space_orbitQuotient hn Γ disc
   let := po_quotient_borel hn Γ disc
   let := po_quotient_innerRegular hn Γ disc ν
   let := smulInvariant_of_right Γ ν hr
@@ -152,4 +152,4 @@ theorem ae_right_of_tendsto_conjugate (ν : Measure (FrameQuotient Γ))
 
 end PO
 
-end DifferentialGeometry.HomogeneousSpaceDynamics
+end DifferentialGeometry.Analysis.Ergodic

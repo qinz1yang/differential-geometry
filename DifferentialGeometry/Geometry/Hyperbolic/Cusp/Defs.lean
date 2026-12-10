@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+   DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic

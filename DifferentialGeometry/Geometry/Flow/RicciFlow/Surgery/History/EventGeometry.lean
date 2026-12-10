@@ -35,7 +35,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 set_option autoImplicit false
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem finite_prefix_exact (T : ObservationTower P g) (b : ℝ) (hb : 0 ≤ b) :
     (T.observe b hb).eventTimes = T.eventTimes ∩ Ioc 0 b ∧
@@ -48,7 +48,7 @@ theorem non_event_time_after (T : ObservationTower P g) (B : ℝ) :
     (T.eventTimes_finite_Icc (max B 0) (max B 0 + 1))
   exact ⟨t, ht.1, ht.2, fun he => hn ⟨he, ht.1.le, ht.2.le⟩⟩
 
-theorem time_lt_of_non_event (H : ObservedHistory.{u})
+theorem time_lt_of_non_event (H : EventData.ObservedHistory.{u})
     (hpos : 0 < H.horizon) (hn : H.horizon ∉ H.eventTimes) :
     H.time (Fin.last H.eventCount) < H.horizon := by
   apply lt_of_le_of_ne H.time_le_horizon
@@ -91,7 +91,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 set_option autoImplicit false
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem late_prefix_with_initial (T : ObservationTower P g) (B : ℝ) :
     ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ T.eventTimes ∧
@@ -177,7 +177,7 @@ set_option autoImplicit false
 universe u
 
 theorem marked_late_or_empty_prefixes
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) :
     (∃ (a : ℝ) (ha : 0 ≤ a) (A : InitialIdentification P g (T.observe a ha)),
       A = T.observeInitial a ha ∧
       (∀ (b : ℝ) (hb : 0 ≤ b), a ≤ b →
@@ -301,10 +301,10 @@ def HasMarkedDiscardedReconstruction
           Nonempty (Fin D.atCap.presentation.factors.length)
 
 def MetricEventGeometry
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : Topology.MetricCutCapEvent P Q a s) : Prop :=
-  ∃ hc : SmoothCutCapCompletion E.transition,
-    let X := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) : Prop :=
+  ∃ hc : ThreeManifold.Surgery.SmoothCutCapCompletion E.transition,
+    let X := DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
     HasMarkedDiscardedReconstruction X ∧
     (X.presentation : E.capped.Carrier → Q.Carrier ⊕ E.discarded.Carrier) = E.transition.presentation ∧
     (∀ x : E.transition.trace.tubes.core,
@@ -314,14 +314,14 @@ def MetricEventGeometry
         (E.discarded.toClosedOrientedManifold.component C).toClosedOrientedManifold)
 
 theorem metric_event_geometry
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : Topology.MetricCutCapEvent P Q a s)
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.poincareStandardDiscarded) : MetricEventGeometry E := by
   let hc := E.transition.toSmoothCutCapCompletion hbfr
-  let X := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+  let X := DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
   have hx : X.poincareControlled :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition_poincareControlled E.transition hc hctrl
+    DifferentialGeometry.Topology.ThreeManifold.Surgery.ofSmoothCutCapTransition_poincareControlled E.transition hc hctrl
   refine ⟨hc,marked_reconstruction_with_discarded_geometry X hx,rfl,?_,?_⟩
   · exact hc.coreInclusion_eq
   · exact metric_event_discarded_geometry E hctrl

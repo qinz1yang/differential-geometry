@@ -15,7 +15,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
@@ -28,8 +28,8 @@ variable [I.Boundaryless]
 variable [SigmaCompactSpace M]
 
 theorem exists_common_solution_subsequence_on_open_sets_of_initial_convergence
-    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
@@ -37,21 +37,21 @@ theorem exists_common_solution_subsequence_on_open_sets_of_initial_convergence
     (hreg : ∀ n, Ioo (a n) (b n) ⊆ (D n).regular)
     (hgram : ∀ n k (x : U n) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S n k).metric p.1) x p.2 i j)
         (Icc (a n) (b n) ×ˢ (trivializationAt E (TangentSpace I) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric (a n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ n : ℕ,
       ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (a n) = R n ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
       (∀ (x : U n) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (g p.1) x p.2 i j)
           (Icc (a n) (b n) ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
         ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
@@ -59,13 +59,13 @@ theorem exists_common_solution_subsequence_on_open_sets_of_initial_convergence
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g t) (R n) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (a n) = R n ∧
-      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
+      IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
       (∀ (x : U n) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (g p.1) x p.2 i j)
           (Icc (a n) (b n) ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
       ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →

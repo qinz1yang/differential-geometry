@@ -16,9 +16,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeBase
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance edgeBaseCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -170,21 +170,21 @@ theorem cbase_domain : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1
         exact ⟨⟨by linarith, by linarith⟩, hU⟩
 
 def circleStage : SmoothSubmersion Wc 2 where
-  Base := RadialBand.radialCircleBundle.Base
-  parent := RadialBand.radialCircleBundle.domain
-  parent_interior := RadialBand.radialCircleBundle.domain_interior
-  proj := RadialBand.radialCircleBundle.proj
-  proj_smooth := RadialBand.radialCircleBundle.proj_smooth
-  proj_submersion := RadialBand.radialCircleBundle.proj_submersion
+  Base := Models.radialCircleBundle.Base
+  parent := Models.radialCircleBundle.domain
+  parent_interior := Models.radialCircleBundle.domain_interior
+  proj := Models.radialCircleBundle.proj
+  proj_smooth := Models.radialCircleBundle.proj_smooth
+  proj_submersion := Models.radialCircleBundle.proj_submersion
 
-def stageGeometry (Z : ZeroDomains Wc) : SmoothDecompositionGeometry Wc RadialBand.boundary where
+def stageGeometry (Z : ZeroDomains Wc) : SmoothDecompositionGeometry Wc Models.boundary where
   zero := Z
-  cusp := RadialBand.radialCuspCores
+  cusp := RadialTorusCores.radialCuspCores
   slim := SlimSubmersion.empty Wc
   edge := edgeStage
   circle := circleStage
 
-def qOfBase (b : circleStage.Base) : ℂ := modelPlaneComplex b.val.val
+def qOfBase (b : circleStage.Base) : ℂ := SolidTorus.modelPlaneComplex b.val.val
 
 def circleC1 : Set circleStage.Base :=
   {b | 5 / 8 ≤ ‖qOfBase b‖ ^ 2 ∧ ‖qOfBase b‖ ^ 2 ≤ 15 / 16 ∧ (qOfBase b).re ≤ 4 / 5}
@@ -271,4 +271,4 @@ theorem edgeFacts (Z : ZeroDomains Wc) :
   cbase_compact := cbase_compact
   cbase_domain := cbase_domain
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeBase

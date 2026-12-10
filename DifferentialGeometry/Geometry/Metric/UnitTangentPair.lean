@@ -9,7 +9,7 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -86,4 +86,4 @@ abbrev OrthonormalTangentPair (g : SmoothRiemannianMetric I M) :=
     g.inner (SameBaseUnitTangentPair.base g p)
       (SameBaseUnitTangentPair.first g p) (SameBaseUnitTangentPair.second g p) = 0}
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

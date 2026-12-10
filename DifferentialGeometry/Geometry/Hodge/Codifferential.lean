@@ -11,18 +11,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Forms
+namespace DifferentialGeometry.Geometry.Hodge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 def codifferentialOfVectorField
     (g : SmoothRiemannianMetric I M)
@@ -39,7 +38,7 @@ theorem codifferentialOfVectorField_contMDiff [I.Boundaryless] [T2Space M]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiff I 𝓘(ℝ) ∞ (codifferentialOfVectorField (I := I) g X) := by
   have hdiv : ContMDiff I 𝓘(ℝ) ∞ (divergenceG (I := I) g X) :=
-    divergence_g_contMDiff (I := I) g X
+    Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X
   have hneg : ContMDiff I 𝓘(ℝ) ∞ (fun y : M => -divergenceG (I := I) g X y) :=
     hdiv.neg
   exact hneg
@@ -51,7 +50,7 @@ theorem codifferentialOfVectorField_add [I.Boundaryless] (g : SmoothRiemannianMe
         codifferentialOfVectorField (I := I) g Y y := by
   change -divergenceG (I := I) g (X + Y) y =
     -divergenceG (I := I) g X y + -divergenceG (I := I) g Y y
-  rw [divergence_g_add (I := I) g X Y y]
+  rw [Analysis.Integration.DivergenceTheorem.Global.divergence_g_add (I := I) g X Y y]
   ring
 
 theorem codifferentialOfVectorField_zero [I.Boundaryless] (g : SmoothRiemannianMetric I M) (y : M) :
@@ -59,7 +58,7 @@ theorem codifferentialOfVectorField_zero [I.Boundaryless] (g : SmoothRiemannianM
         (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) y = 0 := by
   change -divergenceG (I := I) g
       (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) y = 0
-  rw [divergence_g_zero (I := I) g y]
+  rw [Analysis.Integration.DivergenceTheorem.Global.divergence_g_zero (I := I) g y]
   exact neg_zero
 
 def formLaplacianScalar [I.Boundaryless] (g : SmoothRiemannianMetric I M) {f : M → ℝ}
@@ -102,7 +101,7 @@ theorem formLaplacianScalar_zero [I.Boundaryless] (g : SmoothRiemannianMetric I 
   change -DifferentialGeometry.Geometry.Operator.ΔG (I := I) g ⟨_, h0⟩ y = 0
   rw [DifferentialGeometry.Geometry.Operator.Δ_g_def (I := I) g ⟨_, h0⟩ y]
   rw [hgrad_zero]
-  rw [divergence_g_zero (I := I) g y]
+  rw [Analysis.Integration.DivergenceTheorem.Global.divergence_g_zero (I := I) g y]
   exact neg_zero
 
 theorem formLaplacianScalar_add [I.Boundaryless] (g : SmoothRiemannianMetric I M)
@@ -134,11 +133,11 @@ theorem formLaplacianScalar_add [I.Boundaryless] (g : SmoothRiemannianMetric I M
   rw [DifferentialGeometry.Geometry.Operator.Δ_g_def (I := I) g ⟨_, hf⟩ y]
   rw [DifferentialGeometry.Geometry.Operator.Δ_g_def (I := I) g ⟨_, hh⟩ y]
   rw [hgrad_sum]
-  rw [divergence_g_add (I := I) g
+  rw [Analysis.Integration.DivergenceTheorem.Global.divergence_g_add (I := I) g
         (gradG (I := I) g ⟨_, hf⟩) (gradG (I := I) g ⟨_, hh⟩) y]
   ring
 
-end Forms
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Hodge

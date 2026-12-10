@@ -53,9 +53,9 @@ open DifferentialGeometry.Analysis.Elliptic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.DimensionTwo
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 noncomputable section
 
@@ -63,10 +63,9 @@ open _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 private theorem surfaceFlow_continuousOn_Iic_of_slabs
@@ -88,7 +87,7 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 local instance surfaceFlowMeasurable : MeasurableSpace M := borel M
 local instance surfaceFlowBorel : BorelSpace M := ⟨rfl⟩
@@ -98,7 +97,7 @@ section FlowContinuity
 variable [Nonempty M]
 
 theorem surfaceFlow_integrals_continuousOn_compact
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {K : Set Real} (hK : IsCompact K) (hKD : K ⊆ D.carrier) :
     ContinuousOn (fun t => surfaceArea (S.metric t)) K ∧
       ContinuousOn (fun t => totalScalarCurvature (S.metric t)) K ∧
@@ -119,7 +118,7 @@ theorem surfaceFlow_integrals_continuousOn_compact
     surfaceEntropy_continuousOn hK hGram hScalar⟩
 
 theorem ancientSurfaceFlow_integrals_continuousOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval) :
     ContinuousOn (fun t => surfaceArea (S.metric t)) (Set.Iic 0) ∧
       ContinuousOn (fun t => totalScalarCurvature (S.metric t)) (Set.Iic 0) ∧
       ContinuousOn (fun t => surfaceEntropy (S.metric t)) (Set.Iic 0) := by
@@ -139,7 +138,7 @@ section ConservedQuantities
 variable [I.Boundaryless] [Nonempty M]
 
 theorem ancientSurfaceFlow_totalScalar_eq_terminal
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ≤ 0) :
     totalScalarCurvature (S.metric t) = totalScalarCurvature (S.metric 0) := by
   have hcont : ContinuousOn (fun s => totalScalarCurvature (S.metric s))
@@ -150,7 +149,7 @@ theorem ancientSurfaceFlow_totalScalar_eq_terminal
   exact (hconstant 0 ⟨ht, le_rfl⟩).symm
 
 theorem ancientSurfaceFlow_area_eq_terminal_sub
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ≤ 0) :
     surfaceArea (S.metric t) = surfaceArea (S.metric 0) -
       totalScalarCurvature (S.metric 0) * t := by
@@ -184,7 +183,7 @@ variable [I.Boundaryless] [ConnectedSpace M]
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem surfaceEntropy_hasDerivAt_two_squares
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
@@ -209,7 +208,7 @@ theorem surfaceEntropy_hasDerivAt_two_squares
     (surfaceEntropy_static_two_squares g hdim (hpositive t ht) f hfEquation)
 
 theorem surfaceEntropy_deriv_nonpos
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
@@ -220,7 +219,7 @@ theorem surfaceEntropy_deriv_nonpos
     hdim (hpositive t ht) f hfEquation
 
 theorem ancientSurfaceEntropy_antitoneOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ≤ 0, ∀ x : M, 0 < S.scalar s x) :
     AntitoneOn (fun s => surfaceEntropy (S.metric s)) (Set.Iic 0) := by
@@ -240,4 +239,4 @@ end EntropyFlow
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.DimensionTwo

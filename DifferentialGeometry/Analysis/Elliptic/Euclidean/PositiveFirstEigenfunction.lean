@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Analysis.Spectral.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -589,4 +589,4 @@ theorem exists_positive_first_eigenfunction [NeZero d]
   · have := hmin v hv0 hv
     rwa [hinr, hint] at this
 
-end DifferentialGeometry.Analysis.Spectral.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction

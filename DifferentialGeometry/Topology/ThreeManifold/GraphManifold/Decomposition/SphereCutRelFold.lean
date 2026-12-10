@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 theorem cappedCarrier_nonempty : Nonempty X.Q.Carrier :=
@@ -162,7 +162,7 @@ theorem capComplementFold_core (y : X.C.Carrier) :
 end SphereCutCapped
 
 theorem SphereCutCapped.exists_capComplementFold {W : CompactCarrier.{u}} {S : SphereSeam W}
-    {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) :
+    {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (X : SphereCutCapped W S E) :
     ∃ F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞,
       F.source = (⋃ j, range (X.capping.cap j))ᶜ ∧
       F.target = (range fun z => S.collar (z, 0))ᶜ ∧

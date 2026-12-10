@@ -16,7 +16,7 @@ public import Mathlib.Algebra.Notation
 
 section ShuffleSplitSource
 
-namespace DifferentialGeometry.ShuffleSplit
+namespace DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
@@ -142,7 +142,7 @@ theorem permCongr_inv_mul {α β : Type*}
   simp only [Equiv.Perm.coe_mul, Function.comp_apply, Equiv.permCongr_apply,
     h_inv, Equiv.symm_apply_apply]
 
-end DifferentialGeometry.ShuffleSplit
+end DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle
 
 end ShuffleSplitSource
 
@@ -194,7 +194,7 @@ theorem shuffle_side_well_defined_right
 
 noncomputable def finSuccSumOptionEquiv {m n : ℕ} :
     Fin (m + 1) ⊕ Fin (n + 1) ≃ Option (Fin m ⊕ Fin (n + 1)) :=
-  (Equiv.sumCongr (finSuccEquiv' 0) (Equiv.refl _)).trans ShuffleSplit.optionSumEquiv
+  (Equiv.sumCongr (finSuccEquiv' 0) (Equiv.refl _)).trans Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv
 
 @[simp] theorem finSuccSumOptionEquiv_inl_zero {m n : ℕ} :
     (finSuccSumOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _)
@@ -237,7 +237,7 @@ theorem restrictComplement_sign
     (hfix : σ (Sum.inl 0) = Sum.inl 0) :
     Equiv.Perm.sign (restrictComplement σ) = Equiv.Perm.sign σ := by
   unfold restrictComplement
-  rw [ShuffleSplit.removeNone_sign, Equiv.Perm.sign_permCongr]
+  rw [Analysis.Multilinear.Alternating.Shuffle.removeNone_sign, Equiv.Perm.sign_permCongr]
   change finSuccSumOptionEquiv (σ (finSuccSumOptionEquiv.symm none)) = none
   rw [finSuccSumOptionEquiv_symm_none, hfix, finSuccSumOptionEquiv_inl_zero]
 
@@ -250,7 +250,7 @@ theorem restrictComplement_sumCongr_mem
   intro x ⟨a, ha⟩; subst ha
   set σ_opt := Equiv.permCongr finSuccSumOptionEquiv (Equiv.Perm.sumCongr τ_l τ_r)
   have h_fix : σ_opt none = none := by simp [σ_opt, Equiv.permCongr_apply, hτ_fix]
-  have h_oc := ShuffleSplit.optionCongr_removeNone_of_fix_none σ_opt h_fix
+  have h_oc := Analysis.Multilinear.Alternating.Shuffle.optionCongr_removeNone_of_fix_none σ_opt h_fix
   suffices h : ∃ a', σ_opt (some (Sum.inl a)) = some (Sum.inl a') by
     obtain ⟨a', ha'⟩ := h
     have h_eq := congr_fun (congr_arg DFunLike.coe h_oc) (some (Sum.inl a))
@@ -273,7 +273,7 @@ theorem restrictComplement_sumCongr_mem
   refine ⟨a', ?_⟩
   change (finSuccSumOptionEquiv (Equiv.Perm.sumCongr τ_l τ_r
     (finSuccSumOptionEquiv.symm (some (Sum.inl a))))) = some (Sum.inl a')
-  change ShuffleSplit.optionSumEquiv
+  change Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv
     (Sum.map (finSuccEquiv' 0) id
       (Sum.map τ_l τ_r
         (Sum.map (finSuccEquiv' 0).symm id
@@ -346,8 +346,8 @@ theorem shuffleLeftRestrictRepresentative_respects_leftRel
   have h_rc_mul : (restrictComplement n1)⁻¹ * restrictComplement n2 =
       restrictComplement (n1⁻¹ * n2) := by
     unfold restrictComplement
-    rw [ShuffleSplit.permCongr_inv_mul (finSuccSumOptionEquiv) n1 n2,
-      ShuffleSplit.removeNone_inv_mul _ _ h_n1_none h_n2_none]
+    rw [Analysis.Multilinear.Alternating.Shuffle.permCongr_inv_mul (finSuccSumOptionEquiv) n1 n2,
+      Analysis.Multilinear.Alternating.Shuffle.removeNone_inv_mul _ _ h_n1_none h_n2_none]
   change (restrictComplement n1)⁻¹ * restrictComplement n2 ∈ _
   rw [h_rc_mul]
   have : restrictComplement (n1⁻¹ * n2) =
@@ -364,7 +364,7 @@ noncomputable def shuffleLeftExtendRepresentative
 theorem shuffleLeftExtendRepresentative_fixes (σ' : Equiv.Perm (Fin m ⊕ Fin (n + 1))) :
     shuffleLeftExtendRepresentative σ' (Sum.inl 0) = Sum.inl 0 := by
   unfold shuffleLeftExtendRepresentative
-  simp [Equiv.permCongr_apply, finSuccSumOptionEquiv, ShuffleSplit.optionSumEquiv,
+  simp [Equiv.permCongr_apply, finSuccSumOptionEquiv, Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv,
     Equiv.optionCongr_apply]
 
 theorem shuffleLeftExtendRepresentative_isLeft (σ' : Equiv.Perm (Fin m ⊕ Fin (n + 1))) :
@@ -446,11 +446,11 @@ theorem shuffleLeftExtendRepresentative_respects_leftRel
   ext (a | b)
   · simp only [shuffleLeftExtendRepresentative, Equiv.permCongr_apply, Equiv.sumCongr_apply, Sum.map_inl,
       Equiv.optionCongr_apply, liftPermSucc]
-    simp only [finSuccSumOptionEquiv, ShuffleSplit.optionSumEquiv,
+    simp only [finSuccSumOptionEquiv, Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv,
       Equiv.symm_trans_apply]
     rcases h : (finSuccEquiv' (0 : Fin (m + 1))) a with _ | a' <;> simp [h]
   · simp [shuffleLeftExtendRepresentative, Equiv.permCongr_apply, Equiv.sumCongr_apply,
-      Equiv.optionCongr_apply, finSuccSumOptionEquiv, ShuffleSplit.optionSumEquiv]
+      Equiv.optionCongr_apply, finSuccSumOptionEquiv, Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv]
 
 theorem shuffleLeftRestrictRepresentative_extendRepresentative
     (σ' : Equiv.Perm (Fin m ⊕ Fin (n + 1))) :
@@ -553,8 +553,8 @@ theorem shuffleLeftRestrict_subtype_of_inv
     (finSuccSumOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _).symm (some z) =
       Sum.map Fin.succ id z := by
   rcases z with a | b
-  · simp [finSuccSumOptionEquiv, ShuffleSplit.optionSumEquiv]
-  · simp [finSuccSumOptionEquiv, ShuffleSplit.optionSumEquiv]
+  · simp [finSuccSumOptionEquiv, Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv]
+  · simp [finSuccSumOptionEquiv, Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv]
 
 theorem restrictComplement_lift
     (ν : Equiv.Perm (Fin (m + 1) ⊕ Fin (n + 1)))
@@ -600,7 +600,7 @@ noncomputable def finSumSuccOptionEquiv {m n : ℕ} :
     (finSumSuccOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _) (Sum.inl a) =
       some (Sum.inl a) := by
   simp [finSumSuccOptionEquiv, Equiv.sumComm, finSuccSumOptionEquiv,
-    ShuffleSplit.optionSumEquiv]
+    Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv]
 
 @[simp] theorem finSumSuccOptionEquiv_inr_succ {m n : ℕ}
     (b : Fin n) :
@@ -609,7 +609,7 @@ noncomputable def finSumSuccOptionEquiv {m n : ℕ} :
   have h : (finSuccEquiv' (0 : Fin (n + 1))) b.succ = some b :=
     finSuccEquiv'_above (Fin.zero_le _)
   simp [finSumSuccOptionEquiv, Equiv.sumComm, finSuccSumOptionEquiv,
-    ShuffleSplit.optionSumEquiv, h]
+    Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv, h]
 
 @[simp] theorem finSumSuccOptionEquiv_symm_some_inl {m n : ℕ}
     (a : Fin (m + 1)) :
@@ -648,7 +648,7 @@ theorem restrictComplementRight_sign
     (hfix : σ (Sum.inr 0) = Sum.inr 0) :
     Equiv.Perm.sign (restrictComplementRight σ) = Equiv.Perm.sign σ := by
   unfold restrictComplementRight
-  rw [ShuffleSplit.removeNone_sign, Equiv.Perm.sign_permCongr]
+  rw [Analysis.Multilinear.Alternating.Shuffle.removeNone_sign, Equiv.Perm.sign_permCongr]
   change finSumSuccOptionEquiv (σ (finSumSuccOptionEquiv.symm none)) = none
   rw [finSumSuccOptionEquiv_symm_none, hfix, finSumSuccOptionEquiv_inr_zero]
 
@@ -729,7 +729,7 @@ theorem restrictComplementRight_sumCongr_mem
     (Equiv.Perm.sumCongr τ_l τ_r)
   have h_fix : σ_opt none = none := by
     simp [σ_opt, Equiv.permCongr_apply, hτ_fix]
-  have h_oc := ShuffleSplit.optionCongr_removeNone_of_fix_none σ_opt h_fix
+  have h_oc := Analysis.Multilinear.Alternating.Shuffle.optionCongr_removeNone_of_fix_none σ_opt h_fix
   suffices h : ∃ a', σ_opt (some (Sum.inl a)) = some (Sum.inl a') by
     obtain ⟨a', ha'⟩ := h
     have h_eq := congr_fun (congr_arg DFunLike.coe h_oc) (some (Sum.inl a))
@@ -744,14 +744,14 @@ theorem restrictComplementRight_sumCongr_mem
   have h_fwd : (finSumSuccOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _)
       (Sum.inl a) = some (Sum.inl a) := by
     simp [finSumSuccOptionEquiv, Equiv.sumComm, finSuccSumOptionEquiv,
-      ShuffleSplit.optionSumEquiv, Equiv.optionCongr_apply]
+      Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv, Equiv.optionCongr_apply]
   have h_bwd : (finSumSuccOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _).symm
       (some (Sum.inl a)) = Sum.inl a :=
     (finSumSuccOptionEquiv).injective (by rw [h_fwd]; exact (h_fwd).symm.symm)
   have h_fwd_τ : (finSumSuccOptionEquiv : Fin (m + 1) ⊕ Fin (n + 1) ≃ _)
       (Sum.inl (τ_l a)) = some (Sum.inl (τ_l a)) := by
     simp [finSumSuccOptionEquiv, Equiv.sumComm, finSuccSumOptionEquiv,
-      ShuffleSplit.optionSumEquiv, Equiv.optionCongr_apply]
+      Analysis.Multilinear.Alternating.Shuffle.optionSumEquiv, Equiv.optionCongr_apply]
   change (Equiv.permCongr finSumSuccOptionEquiv (Equiv.Perm.sumCongr τ_l τ_r))
     (some (Sum.inl a)) = some (Sum.inl (τ_l a))
   rw [Equiv.permCongr_apply, h_bwd]
@@ -821,8 +821,8 @@ theorem shuffleRightRestrictRepresentative_respects_leftRel
       restrictComplementRight n2 =
       restrictComplementRight (n1⁻¹ * n2) := by
     unfold restrictComplementRight
-    rw [ShuffleSplit.permCongr_inv_mul (finSumSuccOptionEquiv) n1 n2,
-      ShuffleSplit.removeNone_inv_mul _ _ h_n1_none h_n2_none]
+    rw [Analysis.Multilinear.Alternating.Shuffle.permCongr_inv_mul (finSumSuccOptionEquiv) n1 n2,
+      Analysis.Multilinear.Alternating.Shuffle.removeNone_inv_mul _ _ h_n1_none h_n2_none]
   change (restrictComplementRight n1)⁻¹ *
     restrictComplementRight n2 ∈ _
   rw [h_rc_mul]

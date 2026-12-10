@@ -26,7 +26,7 @@ theorem HasPositiveSectionalCurvature.positive_ricci_metric
     (hdim : 2 ≤ Module.finrank ℝ E) : positiveRicciMetric g := by
   intro x v hv
   rw [metricRicciAt_apply_eq_ricciTensor]
-  apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_pos_of_sec g x (by omega)
+  apply DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_pos_of_sec g x (by omega)
     (fun a b ha hb hab ↦ ?_) hv
   apply hsec x a b
   rw [LinearIndependent.pair_iff' ha]

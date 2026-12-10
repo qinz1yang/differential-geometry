@@ -17,7 +17,7 @@ open Set Filter
 
 noncomputable section
 
-namespace MorseExistence
+namespace Morse.Strip.Foundations
 
 section Euclid
 
@@ -884,9 +884,8 @@ end Step
 
 end Manifold
 
-end MorseExistence
+end Morse.Strip.Foundations
 
-open MorseExistence
 
 theorem exists_morseStrip_proof {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*}
     [TopologicalSpace M]
@@ -901,7 +900,7 @@ theorem exists_morseStrip_proof {n : ℕ} {H : Type*} [TopologicalSpace H] {M : 
   obtain ⟨δ, hδ, hδab, hcollar⟩ : ∃ δ > 0, δ ≤ b - a ∧ ∀ x, f x ∈ Icc a b →
       (f x ≤ a + δ ∨ b - δ ≤ f x) → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
     have hclosed : IsClosed {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
-      have := (isOpen_regular hf).isClosed_compl
+      have := (Morse.Strip.Foundations.isOpen_regular hf).isClosed_compl
       convert this using 1
       ext x; simp
     have hCrit : IsCompact (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
@@ -1011,7 +1010,7 @@ theorem exists_morseStrip_proof {n : ℕ} {H : Type*} [TopologicalSpace H] {M : 
         fun c hc => absurd hc (Finset.notMem_empty c)⟩
     | insert c s hcs ih =>
       obtain ⟨g, hg, hgf, hgb, hgR, hgB⟩ := ih
-      obtain ⟨g', hg', hg'g, hg'b, hg'old, hg'new⟩ := step hg
+      obtain ⟨g', hg', hg'g, hg'b, hg'old, hg'new⟩ := Morse.Strip.Foundations.step hg
         (ι := {q // q ∈ tR} ⊕ {c' // c' ∈ s})
         (Cs := Sum.elim
           (fun q => R ∩ (extChartAt I q.1).symm '' Metric.closedBall (extChartAt I q.1 q.1) (r q.1))

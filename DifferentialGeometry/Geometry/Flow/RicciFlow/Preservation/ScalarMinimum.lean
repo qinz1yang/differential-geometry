@@ -13,9 +13,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold ContDiff
 
@@ -27,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M] [CompactSpace M]
 
 theorem scalar_lower_bound_of_compact
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b c : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hinit : ∀ x : M, c ≤ S.scalar a x) :
@@ -35,7 +34,7 @@ theorem scalar_lower_bound_of_compact
   let S' := S.timeShift a
   have hS' : IsSolutionOn S' (D.timeShift a) := isSolutionOn_timeShift hS a
   let T := b - a
-  let G := flowG S'
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG S'
   have hslab' : Icc 0 T ⊆ (D.timeShift a).carrier := by
     intro t ht
     exact hslab ⟨by dsimp [T] at ht; linarith [ht.1],
@@ -61,7 +60,7 @@ theorem scalar_lower_bound_of_compact
     have huniq := (uniqueDiffOn_Icc hT) t ⟨ht.1.le, ht.2.le⟩
     have hevolution := scalar_curvature_evolution S' hS' ⟨t, hregular' ht⟩ x
     have hd : derivWithin (fun r => S'.scalar r x) (Icc 0 T) t =
-        laplacianAt G t (S'.scalar t) x +
+        Family.laplacianAt G t (S'.scalar t) x +
           2 * normSq0S (S'.metric t) x 2 (S'.ricci t x) :=
       (hevolution.mono hslab').derivWithin huniq
     have hw := parabolic_sub_time_curve_identity G T (fun _ _ => 0)
@@ -72,10 +71,10 @@ theorem scalar_lower_bound_of_compact
     have hconst : derivWithin (fun _ : ℝ => c) (Icc 0 T) t = 0 :=
       (hasDerivWithinAt_const (x := t) (s := Icc 0 T) (c := c)).derivWithin huniq
     rw [hw, hconst, sub_zero, parabolicOperatorWithDrift_eq, hd,
-      heatOperatorWithDrift_zero_drift]
+      Family.heatOperatorWithDrift_zero_drift]
     have hn := normSq0S_nonneg (S'.metric t) x 2 (S'.ricci t x)
-    change 0 ≤ laplacianAt G t (S'.scalar t) x + 2 * _ -
-      laplacianAt G t (S'.scalar t) x
+    change 0 ≤ Family.laplacianAt G t (S'.scalar t) x + 2 * _ -
+      Family.laplacianAt G t (S'.scalar t) x
     linarith only [hn]
   have hw := strict_barrier_nonnegative_of_positive_time_interior G T (fun _ _ => 0) w
     hwcont hwinit
@@ -89,7 +88,7 @@ theorem scalar_lower_bound_of_compact
   simpa [w, S', sub_nonneg] using hw'
 
 theorem exists_scalar_le_at_earlier_time_of_compact
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (y : M) :

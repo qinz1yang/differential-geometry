@@ -14,7 +14,7 @@ noncomputable section
 open Metric
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.NearOneSqrt
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 section Algebra
 
@@ -184,4 +184,4 @@ theorem commute_sqrtNearOne {C X : 𝔸} (hX : X ∈ ball (1 : 𝔸) (sqrtRadius
 
 end Complete
 
-end DifferentialGeometry.Analysis.NearOneSqrt
+end DifferentialGeometry.Analysis.InnerProductSpace

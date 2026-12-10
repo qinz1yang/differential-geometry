@@ -14,7 +14,6 @@ noncomputable section
 namespace DifferentialGeometry
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
 private theorem bilinear_prod_eq_of_reflection
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -162,9 +161,9 @@ private theorem mfderiv_prod_reflection (p : M × ℝ) (v : E × ℝ) :
 theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflection
     (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (htranslate : ∀ c : ℝ,
-      Diffeomorph.pullbackMetricCross G
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G
         ((Diffeomorph.refl I M ∞).prodCongr (Topology.translateDiffeomorph c)) = G)
-    (hreflect : Diffeomorph.pullbackMetricCross G
+    (hreflect : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G
       ((Diffeomorph.refl I M ∞).prodCongr
         (LinearIsometryEquiv.neg ℝ : ℝ ≃ₗᵢ[ℝ] ℝ).toContinuousLinearEquiv.toDiffeomorph) = G) :
     G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ))
@@ -174,7 +173,7 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflecti
   · intro x r c v w
     have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
       g.inner (x, r) v w) (htranslate c)
-    erw [Diffeomorph.pullbackMetricCross_inner] at h
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     change G.inner (x, r + c)
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
         (fun z : M × ℝ => (z.1, z.2 + c)) (x, r) v)
@@ -185,7 +184,7 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflecti
   · intro x r v w
     have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
       g.inner (x, r) v w) hreflect
-    erw [Diffeomorph.pullbackMetricCross_inner] at h
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     change G.inner (x, -r)
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
         (fun z : M × ℝ => (z.1, -z.2)) (x, r) v)

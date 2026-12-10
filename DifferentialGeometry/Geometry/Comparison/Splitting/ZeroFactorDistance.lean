@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold WithLp MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -30,18 +30,18 @@ private theorem zero_inducedMetric_enorm_val
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     letI : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-      ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+      ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
     ∀ (z : {x : M // (e x).fst = 0}) (v : TangentSpace IZ z),
       ‖mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z v‖ₑ = ‖v‖ₑ := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-    ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+    ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
   intro z v
-  rw [hnorm, ← inducedMetric_inner g hr hnorm e z v v]
+  rw [hnorm, ← DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric_inner g hr hnorm e z v v]
   change ENNReal.ofReal (Real.sqrt (inner ℝ v v)) = ‖v‖ₑ
   rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
 
@@ -50,20 +50,20 @@ private theorem zero_ambient_edist_le_induced_riemannianEDist
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     letI : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-      ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+      ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
     ∀ z w : {x : M // (e x).fst = 0}, edist z w ≤ riemannianEDist IZ z w := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-    ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+    ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
   intro z w
   rw [riemannianEDist_def]
   refine le_iInf fun γ => le_iInf fun hγ => ?_
   have hi : ContMDiff IZ I 1 (Subtype.val : {x : M // (e x).fst = 0} → M) :=
-    (contMDiff_splittingFactor_val g hr hnorm e).of_le (by
+    (DifferentialGeometry.Geometry.Metric.Splitting.contMDiff_splittingFactor_val g hr hnorm e).of_le (by
       simpa only [← WithTop.coe_ofNat, ← WithTop.coe_one, ← WithTop.coe_add,
         WithTop.coe_le_coe] using
         (show (1 : ℕ∞) ≤ r + 2 from le_add_of_le_right (by norm_num)))
@@ -157,15 +157,15 @@ private theorem zero_induced_riemannianEDist_le_ambient_edist
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     letI : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-      ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+      ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
     ∀ z w : {x : M // (e x).fst = 0}, riemannianEDist IZ z w ≤ edist z w := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-    ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+    ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
   let : IsManifold I ((r : ℕ∞ω) + 2) M := IsManifold.of_le (n := ∞) (by
     simpa only [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe] using
       (show r + 2 ≤ (⊤ : ℕ∞) from le_top))
@@ -173,7 +173,7 @@ private theorem zero_induced_riemannianEDist_le_ambient_edist
     simpa only [← WithTop.coe_ofNat, ← WithTop.coe_one, ← WithTop.coe_add,
       WithTop.coe_le_coe] using
       (show (1 : ℕ∞) ≤ r + 2 from le_add_of_le_right (by norm_num))
-  have hi := (contMDiff_splittingFactor_val g hr hnorm e).of_le horder
+  have hi := (DifferentialGeometry.Geometry.Metric.Splitting.contMDiff_splittingFactor_val g hr hnorm e).of_le horder
   intro z w
   obtain ⟨γ, hγ, hstart, hend, hzero, hunit⟩ :=
     zero_exists_unit_segment_in_splittingFactor g hr hnorm e z w
@@ -193,8 +193,8 @@ private theorem zero_induced_riemannianEDist_le_ambient_edist
   have hα : ContMDiffOn 𝓘(ℝ, ℝ) IZ 1 α (Icc 0 L) := by
     intro s hs
     exact DifferentialGeometry.Manifold.RegularZero.contMDiffWithinAt_manifold_lift_of_le
-      horder (by simp) (fun x => (e x).fst) (splitting_regularZero_input g hr hnorm e).1
-      (splitting_regularZero_input g hr hnorm e).2 clipped (hclip s hs) hclipzero
+      horder (by simp) (fun x => (e x).fst) (DifferentialGeometry.Geometry.Metric.Splitting.splitting_regularZero_input g hr hnorm e).1
+      (DifferentialGeometry.Geometry.Metric.Splitting.splitting_regularZero_input g hr hnorm e).2 clipped (hclip s hs) hclipzero
   have hα0 : α 0 = z := by
     apply Subtype.ext
     simpa only [α, clipped, projIcc_left] using hstart
@@ -232,15 +232,15 @@ theorem zero_isRiemannianManifold_inducedMetric
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     letI : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-      ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+      ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
     IsRiemannianManifold IZ {x : M // (e x).fst = 0} := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
-    ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
+    ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).toRiemannianMetric⟩
   exact ⟨fun z w => le_antisymm
     (zero_ambient_edist_le_induced_riemannianEDist g hr hnorm e z w)
     (zero_induced_riemannianEDist_le_ambient_edist g hr hnorm e z w)⟩
@@ -287,17 +287,17 @@ theorem isRiemannianManifold_inducedMetric_coordinate_level
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) (c : F) :
-    letI := splittingFactorChartedSpace g hr hnorm (coordinateShiftIsometry e c)
-    letI := splittingFactor_isManifold_one g hr hnorm (coordinateShiftIsometry e c)
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm (coordinateShiftIsometry e c)
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm (coordinateShiftIsometry e c)
     letI : RiemannianBundle
         (TangentSpace IZ : {x : M // (coordinateShiftIsometry e c x).fst = 0} → Type _) :=
-      ⟨(inducedMetric g hr hnorm (coordinateShiftIsometry e c)).toRiemannianMetric⟩
+      ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm (coordinateShiftIsometry e c)).toRiemannianMetric⟩
     IsRiemannianManifold IZ {x : M // (coordinateShiftIsometry e c x).fst = 0} := by
-  let _ := splittingFactorChartedSpace g hr hnorm (coordinateShiftIsometry e c)
-  let _ := splittingFactor_isManifold_one g hr hnorm (coordinateShiftIsometry e c)
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm (coordinateShiftIsometry e c)
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm (coordinateShiftIsometry e c)
   let : RiemannianBundle
       (TangentSpace IZ : {x : M // (coordinateShiftIsometry e c x).fst = 0} → Type _) :=
-    ⟨(inducedMetric g hr hnorm (coordinateShiftIsometry e c)).toRiemannianMetric⟩
+    ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm (coordinateShiftIsometry e c)).toRiemannianMetric⟩
   exact zero_isRiemannianManifold_inducedMetric g hr hnorm (coordinateShiftIsometry e c)
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Comparison.Splitting

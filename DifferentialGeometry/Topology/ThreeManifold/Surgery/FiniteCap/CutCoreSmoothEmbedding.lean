@@ -15,7 +15,7 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold IsManifold
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev ImmCollarE3 := EuclideanSpace ℝ (Fin 3)
@@ -140,7 +140,7 @@ theorem cutCore_ambientInclusion_isImmersionAt_interior (x : coreInteriorDomain 
   let c := cutCoreInteriorHalfChart I hdim f x
   let d := (chartAt H x.val).transHomeomorph (ψ.symm.trans ψ₀)
   have hd : d ∈ maximalAtlas I ∞ M := by
-    apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+    apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact ((coreAmbientNormalizingHomeomorph_contMDiff I hdim 0 1 (by norm_num)).comp
         (coreAmbientNormalizingHomeomorph_symm_contMDiff I hdim a 1 (by norm_num))).comp_contMDiffOn
           (contMDiffOn_chart (I := I) (n := ∞) (x := x.val))

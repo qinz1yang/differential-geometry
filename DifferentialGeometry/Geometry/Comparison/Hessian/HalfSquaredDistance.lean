@@ -5,6 +5,8 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -17,19 +19,18 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry
+namespace Comparison.Hessian
 
-open Bundle _root_.Manifold Set TopologicalSpace
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped BigOperators ContDiff _root_.Manifold NNReal _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -48,16 +49,16 @@ private local instance : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
 
 namespace IsNormalDiag
 
-theorem inv_cov_coord
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_cov_coord
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) Y x) (v : E) :
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) Y x) (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -77,12 +78,12 @@ theorem inv_cov_coord
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let B := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     mfderiv 𝓘(Real, E) I
         (fun u : E => expMapDiffeo (I := I) Y.metric x u) z
         (((DifferentialGeometry.Geometry.Curvature.metricCov (I := 𝓘(Real, E)) (M := E)
-          (normalTotal (I := I) Y x)).toFun
+          (Compactness.CheegerGromov.NormalCoordinates.Metric.normalTotal (I := I) Y x)).toFun
           (fun u : E => (e.symm (u, xi)).2) z) v) =
       ((DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := Y.M) Y.metric).toFun
         (fun y : Y.M => (B.inv
@@ -110,9 +111,9 @@ theorem inv_cov_coord
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   dsimp only
-  let B := toBranch (I := I) Y hcomplete x hq he
+  let B := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   let pt : Y.M := expMapDiffeo (I := I) Y.metric x xi
   let y0 : Y.M := expMapDiffeo (I := I) Y.metric x z
   let Vloc : E → E := fun u => (e.symm (u, xi)).2
@@ -130,9 +131,9 @@ theorem inv_cov_coord
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e a) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x a) at heData
+      Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) Y x (e a) =
+        Exponential.Variation.Smoothness.diagExp (I := I) Y.metric (Compactness.CheegerGromov.NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (Compactness.CheegerGromov.NormalCoordinates.Phase.normalTangent (I := I) Y x a) at heData
   have hpair : ContDiffOn Real ∞ (fun u : E => (u, xi)) Umod :=
     (contDiff_id.prodMk contDiff_const).contDiffOn
   have hsymm : ContDiffOn Real ∞ (fun u : E => e.symm (u, xi)) Umod :=
@@ -157,11 +158,11 @@ theorem inv_cov_coord
   have hSopen : IsOpen S := by
     change IsOpen ((fun y : Y.M => (y, pt)) ⁻¹' B.hom.target)
     exact B.hom.open_target.preimage (continuous_id.prodMk continuous_const)
-  have htransport := branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
-  have hpairDom : normalPair (I := I) Y x (z, xi) ∈ B.dom := by
+  have htransport := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
+  have hpairDom : Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) Y x (z, xi) ∈ B.dom := by
     rw [← htransport.2.1]
     refine ⟨(z, xi), hw, ?_⟩
-    exact normalPairHome_apply (I := I) Y x (z, xi)
+    exact Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.normalPairHome_apply (I := I) Y x (z, xi)
   have hyS : y0 ∈ S := by
     with_unfolding_all
       exact hpairDom
@@ -179,13 +180,13 @@ theorem inv_cov_coord
   have hZext : (fun y : Y.M => Zext y) =ᶠ[nhds y0]
       Zloc := by
     filter_upwards [hZexts] with y hy using hy ()
-  let UQ := normalQuarter (I := I) Y x
-  let WQ := normalQuarterImage (I := I) Y x
-  let : SigmaCompactSpace UQ := (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+  let UQ := Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) Y x
+  let WQ := Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarterImage (I := I) Y x
+  let : SigmaCompactSpace UQ := (letI := (Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
     sigmaCompactSpace_of_locallyCompact_secondCountable)
-  let : SigmaCompactSpace WQ := normalQuarterImageSigma (I := I) Y x
+  let : SigmaCompactSpace WQ := Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
   let zQ : UQ := ⟨z, hzQ⟩
-  let Phi := normalQuarterDiffeo (I := I) Y x
+  let Phi := Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarterDiffeo (I := I) Y x
   have hback : Filter.Tendsto (fun a : WQ => ((Phi.symm a : UQ) : E))
       (nhds (Phi zQ)) (nhds z) := by
     have hc : ContinuousAt (fun a : WQ => ((Phi.symm a : UQ) : E))
@@ -219,20 +220,20 @@ theorem inv_cov_coord
       DifferentialGeometry.Geometry.Curvature.pushFwdSectionCross_apply_at_image]
     rw [haZ, haV]
     have hInv := htransport.2.2 (((u : E), xi)) haU
-    have hfst := symm_fst_eq (I := I) Y hcomplete hconn x he hf haU
-    have hInv' : B.inv (normalPair (I := I) Y x ((u : E), xi)) =
-        normalTangent (I := I) Y x ((u : E), (e.symm ((u : E), xi)).2) := by
+    have hfst := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.symm_fst_eq (I := I) Y hcomplete hconn x he hf haU
+    have hInv' : B.inv (Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) Y x ((u : E), xi)) =
+        Compactness.CheegerGromov.NormalCoordinates.Phase.normalTangent (I := I) Y x ((u : E), (e.symm ((u : E), xi)).2) := by
       rw [hInv]
       congr 1
       exact Prod.ext hfst rfl
-    change (B.inv (normalPair (I := I) Y x ((u : E), xi))).snd =
+    change (B.inv (Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) Y x ((u : E), xi))).snd =
       mfderiv 𝓘(Real, E) I (Phi : UQ → WQ) u (Vloc (u : E))
     rw [hInv']
     change mfderiv 𝓘(Real, E) I
         (fun a : E => expMapDiffeo (I := I) Y.metric x a) (u : E)
         (Vloc (u : E)) = _
-    exact (quarterDiffeo_mfd (I := I) Y x u (Vloc (u : E))).symm
-  have hmap := normal_cov_map (I := I) Y x Vext Zext zQ v hEq
+    exact (Compactness.CheegerGromov.NormalCoordinates.Metric.quarterDiffeo_mfd (I := I) Y x u (Vloc (u : E))).symm
+  have hmap := Compactness.CheegerGromov.NormalCoordinates.Metric.normal_cov_map (I := I) Y x Vext Zext zQ v hEq
   have hVlocAt : MDifferentiableAt 𝓘(Real, E)
       (𝓘(Real, E).prod 𝓘(Real, E)) (T% VTan) z :=
     (hVsec.contMDiffAt (hUopen.mem_nhds hzU)).mdifferentiableAt (by simp)
@@ -241,7 +242,7 @@ theorem inv_cov_coord
       (T% fun u : E => Vext u) z :=
     Vext.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hsrc := DifferentialGeometry.Geometry.Curvature.metricCov_congr_nhds
-    (I := 𝓘(Real, E)) (M := E) (normalTotal (I := I) Y x)
+    (I := 𝓘(Real, E)) (M := E) (Compactness.CheegerGromov.NormalCoordinates.Metric.normalTotal (I := I) Y x)
     hVextAt hVlocAt hVext
   have hZlocAt : MDifferentiableAt I I.tangent
       (T% Zloc) y0 :=
@@ -255,19 +256,19 @@ theorem inv_cov_coord
   with_unfolding_all
     exact hmap
 
-theorem hess_inv_coord
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.hess_inv_coord
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x)
     (v w : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -292,7 +293,7 @@ theorem hess_inv_coord
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let dExp := mfderiv 𝓘(Real, E) I
@@ -312,11 +313,11 @@ theorem hess_inv_coord
           (expMapDiffeo (I := I) (X.obj k).metric x xi))
         (expMapDiffeo (I := I) (X.obj k).metric x z)
         (dExp v) (dExp w) =
-      -normalCoordMetric (I := I) (X.obj k) x z
+      -Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z
         ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z)
           (((DifferentialGeometry.Geometry.Curvature.metricCov
             (I := 𝓘(Real, E)) (M := E)
-            (normalTotal (I := I) (X.obj k) x)).toFun
+            (Compactness.CheegerGromov.NormalCoordinates.Metric.normalTotal (I := I) (X.obj k) x)).toFun
             (fun u : E => (tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) u).symm (e.symm (u, xi)).2) z)
             ((tangentSpaceModelContinuousLinearEquiv
@@ -345,12 +346,12 @@ theorem hess_inv_coord
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρ hρq hρmetric hρexp hpairs
-  let B := toBranch (I := I) (X.obj k) hcomplete x hq he
+  let B := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   let pt : (X.obj k).M :=
     expMapDiffeo (I := I) (X.obj k).metric x xi
   let y0 : (X.obj k).M :=
@@ -362,7 +363,7 @@ theorem hess_inv_coord
   let K : E :=
     ((DifferentialGeometry.Geometry.Curvature.metricCov
       (I := 𝓘(Real, E)) (M := E)
-      (normalTotal (I := I) (X.obj k) x)).toFun Vloc z) v
+      (Compactness.CheegerGromov.NormalCoordinates.Metric.normalTotal (I := I) (X.obj k) x)).toFun Vloc z) v
   let Z : (y : (X.obj k).M) → TangentSpace I y := fun y =>
     show TangentSpace I y from (B.inv (y, pt)).snd
   let S : Set (X.obj k).M :=
@@ -371,14 +372,14 @@ theorem hess_inv_coord
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt
-      ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+      ((Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
         continuous_const) continuous_const
   have hyS : y0 ∈ S := by
     with_unfolding_all
       exact hpairs
   have hdom : ∀ y ∈ S, (y, pt) ∈ B.dom := by
     intro y hy
-    exact (inv_is_min (I := I) hb k hcomplete hconn x hq he hf
+    exact (Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x hq he hf
       hρ hρq hρmetric hρexp (by
         with_unfolding_all
           exact hy)).choose_spec.1
@@ -398,9 +399,9 @@ theorem hess_inv_coord
       simp
     rw [← hZneg]
     simpa using happ
-  have hhess := hess_half_inv (I := I) hb k hcomplete hconn x hq he hf
+  have hhess := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.hess_half_inv (I := I) hb k hcomplete hconn x hq he hf
     (dExp v) (dExp w) hρ hρq hρmetric hρexp hpairs
-  have hcov := inv_cov_coord (I := I) (X.obj k) hcomplete hconn x
+  have hcov := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_cov_coord (I := I) (X.obj k) hcomplete hconn x
     hq he hf hw hzQ v
   have hcov' :
       (leviCivitaConnection (I := I) (X.obj k).metric).toFun Z y0 (dExp v) =
@@ -410,7 +411,7 @@ theorem hess_inv_coord
   have hmain :
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y0 (dExp v) (dExp w) =
-      -normalCoordMetric (I := I) (X.obj k) x z K w := by
+      -Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z K w := by
     calc
       hessFun (I := I) (X.obj k).metric
           (CenterOfMass.halfSqDist pt) y0 (dExp v) (dExp w) =
@@ -427,20 +428,20 @@ theorem hess_inv_coord
               rw [ContinuousLinearMap.map_neg, neg_apply]
       _ = -((X.obj k).metric.inner y0 (dExp K) (dExp w)) := by
               rw [hcov']
-      _ = -normalCoordMetric (I := I) (X.obj k) x z K w := by
-              rw [normal_coord_metric_apply (I := I)]
+      _ = -Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z K w := by
+              rw [Compactness.CheegerGromov.NormalCoordinates.Metric.normal_coord_metric_apply (I := I)]
   with_unfolding_all
     exact hmain
 
-theorem inv_cov_expand
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_cov_expand
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (x : (X.obj k).M) {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x)) (v : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -452,15 +453,15 @@ theorem inv_cov_expand
     (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z)
         (((DifferentialGeometry.Geometry.Curvature.metricCov
           (I := 𝓘(Real, E)) (M := E)
-          (normalTotal (I := I) (X.obj k) x)).toFun
+          (Compactness.CheegerGromov.NormalCoordinates.Metric.normalTotal (I := I) (X.obj k) x)).toFun
           (fun u : E => (tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) u).symm (e.symm (u, xi)).2) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
       fderiv Real (fun u : E => (e.symm (u, xi)).2) z v +
-        MetricKoszul.koszulVec
+        Geodesic.Equation.koszulVec
           ((hb.metric_equiv k x).coercive hzMetric)
-          (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z)
+          (fderiv Real (Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x) z)
           v (e.symm (z, xi)).2 := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -479,7 +480,7 @@ theorem inv_cov_expand
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let V : E → E := fun u => (e.symm (u, xi)).2
   let VTan : (u : E) → TangentSpace 𝓘(Real, E) u := fun u => V u
   have heData := he
@@ -489,10 +490,10 @@ theorem inv_cov_expand
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e a) =
-        diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x a) at heData
+      Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (e a) =
+        Exponential.Variation.Smoothness.diagExp (I := I) (X.obj k).metric
+          (Compactness.CheegerGromov.NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))
+          (Compactness.CheegerGromov.NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x a) at heData
   have hInvAt : ContDiffAt Real ∞ (e.symm : E × E → E × E) (z, xi) :=
     (heData.2.2.2.2.1 (z, xi) hw).contDiffAt
       (e.open_target.mem_nhds hw)
@@ -508,26 +509,26 @@ theorem inv_cov_expand
   have hzQuarter : z ∈ Metric.ball (0 : E)
       (expMapC2Radius (I := I) (X.obj k).metric x / 4) := by
     exact hzQ
-  have hcov := normal_cov_eq_fderiv (I := I) (X.obj k) x z hzQuarter
+  have hcov := Compactness.CheegerGromov.NormalCoordinates.Metric.normal_cov_eq_fderiv (I := I) (X.obj k) x z hzQuarter
     ((hb.metric_equiv k x).coercive hzMetric) V hVmd v
   simpa only [V, VTan, DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
 
-theorem halfSqDist_hess_lower_bound
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E)) e.target eta)
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x)) (v : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -552,7 +553,7 @@ theorem halfSqDist_hess_lower_bound
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let dExp := mfderiv 𝓘(Real, E) I
@@ -569,7 +570,7 @@ theorem halfSqDist_hess_lower_bound
         ENNReal.ofReal (ρ / 2) →
     (1 - 4 * (eta : Real) -
         12 * hb.metricC 1 * (q : Real)) *
-        normalCoordMetric (I := I) (X.obj k) x z v v ≤
+        Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z v v ≤
       hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist
           (expMapDiffeo (I := I) (X.obj k).metric x xi))
@@ -599,19 +600,19 @@ theorem halfSqDist_hess_lower_bound
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρ hρq hρmetric hρexp hpairs
   let V : E → E := fun u ↦ (e.symm (u, xi)).2
   let A : E →L[Real] E := fderiv Real V z
-  let K : E := MetricKoszul.koszulVec
+  let K : E := Geodesic.Equation.koszulVec
     ((hb.metric_equiv k x).coercive hzMetric)
-    (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z)
+    (fderiv Real (Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x) z)
     v (e.symm (z, xi)).2
   let g : E →L[Real] E →L[Real] Real :=
-    normalCoordMetric (I := I) (X.obj k) x z
+    Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z
   have heData := he
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -619,10 +620,10 @@ theorem halfSqDist_hess_lower_bound
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e a) =
-        diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x a) at heData
+      Compactness.CheegerGromov.NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (e a) =
+        Exponential.Variation.Smoothness.diagExp (I := I) (X.obj k).metric
+          (Compactness.CheegerGromov.NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))
+          (Compactness.CheegerGromov.NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x a) at heData
   have hInvDiff : DifferentiableAt Real
       (e.symm : E × E → E × E) (z, xi) :=
     ((heData.2.2.2.2.1 (z, xi) hw).contDiffAt
@@ -662,7 +663,7 @@ theorem halfSqDist_hess_lower_bound
       |g ((A + ContinuousLinearMap.id Real E) v) v| ≤
           2 * ‖(A + ContinuousLinearMap.id Real E) v‖ * ‖v‖ := by
             dsimp only [g]
-            exact NormalCoordMetricEquivOn.abs_apply_le
+            exact Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricEquivOn.abs_apply_le
               (hb.metric_equiv k x) hzMetric _ _
       _ ≤ 2 * ((eta : Real) * ‖v‖) * ‖v‖ := by
         gcongr
@@ -673,7 +674,7 @@ theorem halfSqDist_hess_lower_bound
     calc
       |g K v| ≤ 2 * ‖K‖ * ‖v‖ := by
         dsimp only [g]
-        exact NormalCoordMetricEquivOn.abs_apply_le
+        exact Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricEquivOn.abs_apply_le
           (hb.metric_equiv k x) hzMetric _ _
       _ ≤ 2 * (3 * hb.metricC 1 * ‖v‖ * (q : Real)) * ‖v‖ := by
         gcongr
@@ -702,9 +703,9 @@ theorem halfSqDist_hess_lower_bound
           g v v + g K v) := by rw [hAg]
       _ = g v v - g ((A + ContinuousLinearMap.id Real E) v) v -
           g K v := by ring
-  have hhess := hess_inv_coord (I := I) hb k hcomplete hconn x hq he hf
+  have hhess := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.hess_inv_coord (I := I) hb k hcomplete hconn x hq he hf
     hw hzQ v v hρ hρq hρmetric hρexp hpairs
-  have hcov := inv_cov_expand (I := I) hb k hcomplete x he hw hzQ
+  have hcov := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.inv_cov_expand (I := I) hb k hcomplete x he hw hzQ
     hzMetric v
   have hhess' :
       hessFun (I := I) (X.obj k).metric
@@ -725,17 +726,17 @@ theorem halfSqDist_hess_lower_bound
     (le_abs_self _).trans hKabs
   nlinarith
 
-theorem halfSqDist_hess_lower_bound_one_sixth
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E)) e.target eta)
@@ -743,7 +744,7 @@ theorem halfSqDist_hess_lower_bound_one_sixth
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x)) (v : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -768,7 +769,7 @@ theorem halfSqDist_hess_lower_bound_one_sixth
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let dExp := mfderiv 𝓘(Real, E) I
@@ -784,7 +785,7 @@ theorem halfSqDist_hess_lower_bound_one_sixth
         (expMapDiffeo (I := I) (X.obj k).metric x xi)) <
         ENNReal.ofReal (ρ / 2) →
     (1 / 6 : Real) *
-        normalCoordMetric (I := I) (X.obj k) x z v v ≤
+        Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z v v ≤
       hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist
           (expMapDiffeo (I := I) (X.obj k).metric x xi))
@@ -814,12 +815,12 @@ theorem halfSqDist_hess_lower_bound_one_sixth
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρ hρq hρmetric hρexp hpairs
-  have hlower := halfSqDist_hess_lower_bound (I := I) hb k hcomplete hconn x hq he hf
+  have hlower := Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound (I := I) hb k hcomplete hconn x hq he hf
     happrox hw hzQ hzMetric v hρ hρq hρmetric hρexp hpairs
   have hqReal : 0 < (q : Real) := by exact_mod_cast hq
   have hqCoef : 12 * hb.metricC 1 * (q : Real) ≤ (2 / 3 : Real) := by
@@ -831,23 +832,22 @@ theorem halfSqDist_hess_lower_bound_one_sixth
       1 - 4 * (eta : Real) - 12 * hb.metricC 1 * (q : Real) := by
     nlinarith
   have hquad := hb.metric_equiv k x z hzMetric v
-  have hg0 : 0 ≤ normalCoordMetric (I := I) (X.obj k) x z v v :=
+  have hg0 : 0 ≤ Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z v v :=
     (mul_nonneg (by norm_num) (sq_nonneg ‖v‖)).trans hquad.1
   exact (mul_le_mul_of_nonneg_right hcoef hg0).trans hlower
 
 end IsNormalDiag
 
-end CheegerGromovCompactness
+end Comparison.Hessian
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-namespace Geometry.Riemannian
+namespace Comparison.Hessian
 
 open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped BigOperators ContDiff _root_.Manifold NNReal _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -855,8 +855,8 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def constSeq (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     PointedRiemannianSeq.{u, uE, uH} (I := I) where
@@ -864,20 +864,20 @@ def constSeq (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
 
 theorem hessian_halfSqDist_lower_bound
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hb : NormalCoordMetricBounds (I := I) (constSeq Y))
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) (constSeq Y))
     (hcomplete : MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
     (x : Y.M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q δ e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E)) e.target eta)
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) Y x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) Y x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius 0 x)) (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -906,7 +906,7 @@ theorem hessian_halfSqDist_lower_bound
     0 < ρ →
     2 * ρ < (q : Real) →
     ρ ≤ hb.radius 0 x →
-    ρ / 2 ≤ metricCoerciveExpRadius (I := I) Y.metric x →
+    ρ / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius (I := I) Y.metric x →
     max
       (riemannianEDist I x
         (expMapDiffeo (I := I) Y.metric x z))
@@ -915,26 +915,26 @@ theorem hessian_halfSqDist_lower_bound
         ENNReal.ofReal (ρ / 2) →
     (1 - 4 * (eta : Real) -
         12 * hb.metricC 1 * (q : Real)) *
-        normalCoordMetric (I := I) Y x z v v ≤
+        Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z v v ≤
       hessFun (I := I) Y.metric
         (CenterOfMass.halfSqDist
           (expMapDiffeo (I := I) Y.metric x xi))
         (expMapDiffeo (I := I) Y.metric x z)
         (dExp v) (dExp v) := by
-  exact IsNormalDiag.halfSqDist_hess_lower_bound (X := constSeq Y) (k := 0)
+  exact Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound (X := constSeq Y) (k := 0)
     hb hcomplete hconn x hq he hf happrox hw hzQ hzMetric v
 
 theorem hessian_halfSqDist_sixth
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hb : NormalCoordMetricBounds (I := I) (constSeq Y))
+    (hb : Compactness.CheegerGromov.NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) (constSeq Y))
     (hcomplete : MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
     (x : Y.M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q δ e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (he : Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q δ e)
+    (hf : Compactness.CheegerGromov.NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E)) e.target eta)
@@ -942,7 +942,7 @@ theorem hessian_halfSqDist_sixth
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
     {z xi : E} (hw : (z, xi) ∈ e.target)
-    (hzQ : z ∈ normalQuarter (I := I) Y x)
+    (hzQ : z ∈ Compactness.CheegerGromov.NormalCoordinates.Metric.normalQuarter (I := I) Y x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius 0 x)) (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -971,25 +971,25 @@ theorem hessian_halfSqDist_sixth
     0 < ρ →
     2 * ρ < (q : Real) →
     ρ ≤ hb.radius 0 x →
-    ρ / 2 ≤ metricCoerciveExpRadius (I := I) Y.metric x →
+    ρ / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius (I := I) Y.metric x →
     max
       (riemannianEDist I x
         (expMapDiffeo (I := I) Y.metric x z))
       (riemannianEDist I x
         (expMapDiffeo (I := I) Y.metric x xi)) <
         ENNReal.ofReal (ρ / 2) →
-    (1 / 6 : Real) * normalCoordMetric (I := I) Y x z v v ≤
+    (1 / 6 : Real) * Compactness.CheegerGromov.NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z v v ≤
       hessFun (I := I) Y.metric
         (CenterOfMass.halfSqDist
           (expMapDiffeo (I := I) Y.metric x xi))
         (expMapDiffeo (I := I) Y.metric x z)
         (dExp v) (dExp v) := by
-  exact IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (X := constSeq Y) (k := 0)
+  exact Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (X := constSeq Y) (k := 0)
     hb hcomplete hconn x hq he hf happrox heta hqAcc hw hzQ hzMetric v
 
-end Geometry.Riemannian
+end Comparison.Hessian
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry
 
 section
 
@@ -1002,13 +1002,13 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry
+namespace Comparison.Hessian
 
-open Exponential
-open Variation
-open CovariantDerivativeAlong
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -1017,8 +1017,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1026,7 +1026,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) (L : Real)
     (hL : 0 < L)
     (hu : g.inner p u u = 1)
@@ -1035,31 +1035,31 @@ theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
       ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
       η 0 = p →
       η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g
+      Variation.Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
+        Variation.Curve.arcLength (I := I) g η 0 L)
     (hsec : ∀ t ∈ Set.Icc (0 : Real) L,
       ∀ Z : TangentSpace I
           (intrinsicGeodesic (I := I) g hEnorm p u t),
         0 ≤ metricRm04StandardAt (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u t) Z
-          (curveVelocity (I := I)
+          (ParallelTransport.curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t)
-          (curveVelocity (I := I)
+          (ParallelTransport.curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t) Z) :
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-    let J := intrinsicJacobi (I := I) g hEnorm p u w
+    let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
     g.inner (γ L) (covDerivAlong (I := I) g γ J L) (J L) ≤
       g.inner (γ L) (J L) (J L) / L := by
   classical
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   dsimp only
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
-  let J := intrinsicJacobi (I := I) g hEnorm p u w
+  let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
   have hγ : ContMDiff 𝓘(Real, Real) I ∞ γ := intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
-  have hgeo : Geodesic.IsGeodesic (I := I) g γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
-  have hunit0 : g.inner (γ 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 0).trans hu
+  have hgeo : Geodesic.Equation.IsGeodesic (I := I) g γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
+  have hunit0 : g.inner (γ 0) (ParallelTransport.curveVelocity (I := I) γ 0) (ParallelTransport.curveVelocity (I := I) γ 0) = 1 :=
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 0).trans hu
   obtain ⟨F, hFdiff, hFpar, hFON, hFperp, hFbundle⟩ :=
     exists_parallel_perp_frame (I := I) g γ hγ hL (hgeo.isGeodesicOn (Icc 0 L)) hunit0
   let e : Fin (Module.finrank Real E - 1) → ∀ t, TangentSpace I (γ t) := fun i => (F i).toFun
@@ -1084,14 +1084,14 @@ theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
       DifferentialGeometry.Analysis.ODE.indexForm (perpCurvOp (I := I) g γ e) 0 L z dz z dz :=
     hbound.trans_eq hidx
   have hnorm : inner Real c c = g.inner (γ L) (J L) (J L) := by
-    have hspeed : 0 < g.inner (γ L) (curveVelocity (I := I) γ L) (curveVelocity (I := I) γ L) := by
-      have heq : g.inner (γ L) (curveVelocity (I := I) γ L) (curveVelocity (I := I) γ L) = 1 :=
-        (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u L).trans hu
+    have hspeed : 0 < g.inner (γ L) (ParallelTransport.curveVelocity (I := I) γ L) (ParallelTransport.curveVelocity (I := I) γ L) := by
+      have heq : g.inner (γ L) (ParallelTransport.curveVelocity (I := I) γ L) (ParallelTransport.curveVelocity (I := I) γ L) = 1 :=
+        (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u L).trans hu
       rw [heq]
       exact zero_lt_one
-    have hperp : g.inner (γ L) (J L) (curveVelocity (I := I) γ L) = 0 := by
+    have hperp : g.inner (γ L) (J L) (ParallelTransport.curveVelocity (I := I) γ L) = 0 := by
       rw [g.symm]
-      exact intrinsicJacobi_perp_ne (I := I) g hEnorm p u w hL.ne' huw
+      exact Exponential.Variation.intrinsicJacobi_perp_ne (I := I) g hEnorm p u w hL.ne' huw
     have hlift := perpLift_coeff (I := I) g e J L (by rw [Fintype.card_fin]) hspeed
       (fun i => hFperp L ⟨hL.le, le_rfl⟩ i) hperp
       (fun i j => hFON L ⟨hL.le, le_rfl⟩ i j)
@@ -1107,12 +1107,12 @@ theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
       infer_instance
     change 0 ≤ g.inner (γ t)
       ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
-        (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
+        (perpFrameLift (I := I) e z t) (ParallelTransport.curveVelocity (I := I) γ t) (ParallelTransport.curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e z t)
     rw [g.symm]
     have hriem := eq_inner_riem (I := I) g (γ t)
-      (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)
+      (perpFrameLift (I := I) e z t) (ParallelTransport.curveVelocity (I := I) γ t)
+      (ParallelTransport.curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)
     rw [← hriem]
     exact hsec t ht _
   have hint : IntervalIntegrable (DifferentialGeometry.Analysis.ODE.indexIntegrand
@@ -1134,7 +1134,7 @@ theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
   rw [halg] at hmono
   exact hbound'.trans hmono
 
-theorem _root_.DifferentialGeometry.Analysis.bilinear_le_of_orthogonal_decomposition
+theorem bilinear_le_of_orthogonal_decomposition
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
     (Q : F →L[Real] F →L[Real] Real)
     (T : F →ₗ[Real] F →ₗ[Real] Real)
@@ -1158,9 +1158,9 @@ theorem _root_.DifferentialGeometry.Analysis.bilinear_le_of_orthogonal_decomposi
     exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg a) hQVV)
   exact hT.trans_le (hZZ.trans ((div_le_div_iff_of_pos_right hL).2 hnorm))
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+end Comparison.Hessian
+end DifferentialGeometry.Geometry
 
 end
 

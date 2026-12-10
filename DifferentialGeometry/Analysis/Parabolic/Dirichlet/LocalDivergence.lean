@@ -15,10 +15,9 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,8 +30,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {J : Set ℝ} (hJc : IsCompact J) (hreg : J ⊆ D.regular)
     {μ : Measure ℝ} [IsLocallyFiniteMeasure μ] (hμ : ∀ᵐ t ∂μ, t ∈ J)
     (q : SmoothRiemannianMetric I_hs M) (u : Lp (H1ComplDirichlet q) 2 μ)
@@ -44,7 +43,7 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
     (hH : ∀ i j, ∀ᵐ t ∂μ.restrict S, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀) :
     let A := fun i j (p : ℝ × EuStd) =>
-      Laplacian.MetricExtension.weightedInvGramOnEuclid (I := I_hs) (g p.1) α i j p.2
+      Analysis.Elliptic.weightedInvGramOnEuclid (I := I_hs) (g p.1) α i j p.2
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ i u
     ∃ F : Lp ℝ 2 ((μ.restrict S).prod (volume.restrict Ω₀)),
       (F =ᵐ[(μ.restrict S).prod (volume.restrict Ω₀)] fun p => ∑ i, ∑ j,
@@ -57,7 +56,7 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
             fderiv ℝ φ p (0, EuclideanSpace.single j 1)
               ∂(μ.restrict S).prod (volume.restrict Ω₀) := by
   intro A V
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -69,7 +68,7 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
   have hW (i) : W i =ᵐ[(μ.restrict S).prod (volume.restrict Ω₀)] V i := (hV i).coeFn_toLp
   have hrestrict : μ.restrict J = μ := Measure.restrict_eq_self_of_ae_mem hμ
   have hA (i j) : MemLp (A i j) ∞ ((μ.restrict S).prod (volume.restrict Ω₀)) := by
-    have hb := Laplacian.MetricExtension.weightedInvGramOnEuclid_family_memLp_top (G := G)
+    have hb := Parabolic.Dirichlet.weightedInvGramOnEuclid_family_memLp_top (G := G)
       hG hJc hreg α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j
       (μ.prod volume)
     rw [← Measure.prod_restrict, hrestrict] at hb
@@ -77,14 +76,14 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
   have hDA (i j) : MemLp
       (fun p => fderiv ℝ (fun x => A i j (p.1, x)) p.2 (EuclideanSpace.single j 1))
       ∞ ((μ.restrict S).prod (volume.restrict Ω₀)) := by
-    have hb := Laplacian.MetricExtension.weightedInvGramOnEuclid_family_fderiv_memLp_top
+    have hb := Parabolic.Dirichlet.weightedInvGramOnEuclid_family_fderiv_memLp_top
       (G := G) hG hJc hreg α hΩ.measurableSet hΩc hΩs i j j (μ.prod volume)
     rw [← Measure.prod_restrict, hrestrict] at hb
     exact hb.mono_measure hmeasure
   have hAsmooth (i j) : ∀ᵐ t ∂μ.restrict S,
       ContDiffOn ℝ (⊤ : ℕ∞) (fun x => A i j (t, x)) Ω₀ :=
     Eventually.of_forall fun t =>
-      (Laplacian.MetricExtension.weightedInvGramOnEuclid_contDiffOn (g t) α i j).mono
+      (Analysis.Elliptic.weightedInvGramOnEuclid_contDiffOn (g t) α i j).mono
         (hsub.trans (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
   have hweak (i j) : ∀ᵐ t ∂μ.restrict S, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H i j (t, x)) (fun x => W i (t, x)) Ω₀ := by

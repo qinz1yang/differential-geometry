@@ -12,7 +12,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 variable {X : Type*} [MeasurableSpace X]
 
@@ -219,7 +219,7 @@ theorem integral_exp_le_of_exponential_tail
   (integrable_exp_and_integral_le_of_exponential_tail μ f hf
     hmoment hmoment_decay hbound htail).2
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 end
 
@@ -270,10 +270,10 @@ theorem integral_rpow_mul_integral_rpow_neg_le_of_exponential_tails
       (muPlus.real Set.univ + BPlus * p / (decay - p)) *
         (muMinus.real Set.univ + BMinus * p / (decay - p)) := by
   have hplus :=
-    DifferentialGeometry.Analysis.Measure.integrable_exp_and_integral_le_of_exponential_tail
+    DifferentialGeometry.Analysis.Integration.Measure.Estimates.integrable_exp_and_integral_le_of_exponential_tail
       muPlus (fun x => Real.log (u x) - c) hmeasPlus hp hpdecay hBPlus htailPlus
   have hminus :=
-    DifferentialGeometry.Analysis.Measure.integrable_exp_and_integral_le_of_exponential_tail
+    DifferentialGeometry.Analysis.Integration.Measure.Estimates.integrable_exp_and_integral_le_of_exponential_tail
       muMinus (fun x => -(Real.log (u x) - c)) hmeasMinus.neg
         hp hpdecay hBMinus htailMinus
   let Aplus : ℝ := muPlus.real Set.univ + BPlus * p / (decay - p)

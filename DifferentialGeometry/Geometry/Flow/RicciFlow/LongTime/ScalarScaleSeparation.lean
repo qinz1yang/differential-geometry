@@ -13,11 +13,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem scalar_congr (H : ObservedHistory.{u}) {v w : Icc (0 : ℝ) H.horizon} (h : v = w)
+theorem scalar_congr (H : EventData.ObservedHistory.{u}) {v w : Icc (0 : ℝ) H.horizon} (h : v = w)
     {z : (H.stageAt v).Carrier} {z' : (H.stageAt w).Carrier} (hz : HEq z z') :
     metricScalarAt (H.stageMetric (H.activeStage v) v) z =
       metricScalarAt (H.stageMetric (H.activeStage w) w) z' := by
@@ -25,13 +26,14 @@ theorem scalar_congr (H : ObservedHistory.{u}) {v w : Icc (0 : ℝ) H.horizon} (
   rw [eq_of_heq hz]
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem eventSlabsDerivative_mono (H : RetainedCoreHistory.{u}) {Ctime : ℝ≥0} {Θ Θ' : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_mono (H : Surgery.Topology.RetainedCoreHistory.{u}) {Ctime : ℝ≥0} {Θ Θ' : ℝ}
     (h : Θ ≤ Θ') {k : Fin (H.eventCount + 1)} (hd : H.EventSlabsDerivative Ctime Θ k) :
     H.EventSlabsDerivative Ctime Θ' k :=
   fun j hj y t ht hR => hd j hj y t ht (h.trans_lt hR)
 
-theorem scalar_uncastRescale (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.scalar_uncastRescale (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     (v : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (y : ((K.rescale c hc).toHistory.stageAt v).Carrier) :
     metricScalarAt ((K.rescale c hc).toHistory.stageMetric
@@ -41,20 +43,20 @@ theorem scalar_uncastRescale (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c
         (K.uncastRescale hc v y) := by
   obtain ⟨w, rfl⟩ : ∃ w, K.rescaleTime hc w = v := ⟨_, K.rescale_unscaleTime hc v⟩
   obtain ⟨x, rfl⟩ := K.castRescale_surj hc w y
-  have h2 := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.scalar_congr K.toHistory (K.unscale_rescaleTime hc w)
+  have h2 := _root_.DifferentialGeometry.RicciFlow.LongTime.scalar_congr K.toHistory (K.unscale_rescaleTime hc w)
     ((K.heq_uncastRescale hc _ _).trans (K.heq_castRescale hc w x))
   rw [h2]
   exact K.scalar_castRescale hc w x
 
 end RetainedCoreHistory
 
-def origScalar (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+def origScalar (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     (σ : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (y : ((K.rescale c hc).toHistory.stageAt σ).Carrier) : ℝ :=
   metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage (K.unscaleTime hc σ))
     (K.unscaleTime hc σ)) (K.uncastRescale hc σ y)
 
-theorem div_eq_origScalar (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+theorem div_eq_origScalar (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     (σ : Icc (0 : ℝ) (K.rescale c hc).toHistory.horizon)
     (y : ((K.rescale c hc).toHistory.stageAt σ).Carrier) {R : ℝ}
     (hR : R = metricScalarAt ((K.rescale c hc).toHistory.stageMetric
@@ -63,7 +65,7 @@ theorem div_eq_origScalar (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
   rw [hR, K.scalar_uncastRescale hc σ y, mul_div_cancel_left₀ _ hc.ne']
   rfl
 
-theorem rescaled_scalar_lt_iff_original_scalar_lt (Ho : ℕ → RetainedCoreHistory.{u}) {c : ℕ → ℝ}
+theorem rescaled_scalar_lt_iff_original_scalar_lt (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) {c : ℕ → ℝ}
     (hc : ∀ n, 0 < c n) {Θ : ℕ → ℝ}
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
@@ -81,10 +83,10 @@ theorem rescaled_scalar_lt_iff_original_scalar_lt (Ho : ℕ → RetainedCoreHist
     rwa [mul_comm (Θ n) (c n)] at h'
 
 
-theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
-    (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : Surgery.Topology.CutoffParameters}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g)
+    (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
     (hRdef : ∀ n, R n = metricScalarAt (((Ho n).rescale (c n) (hc n)).toHistory.stageMetric
@@ -94,7 +96,7 @@ theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : Cutoff
     ∀ n, c n * DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon < R n :=
   (rescaled_scalar_lt_iff_original_scalar_lt Ho hc σ y R hRdef).2 hsep
 
-theorem exists_Qs_slab (Ho : ℕ → RetainedCoreHistory.{u}) (Ctime₀ : ℝ≥0)
+theorem exists_Qs_slab (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (Ctime₀ : ℝ≥0)
     (c Θ R Q Cb : ℕ → ℝ) {ι : ℕ → Type*} (scale : ∀ n, ι n → ℝ)
     (hslab : ∀ n, (Ho n).EventSlabsDerivative Ctime₀ (Θ n) (Fin.last (Ho n).eventCount))
     (hJ : ∀ n, c n * Θ n < R n) (hΘQ : ∀ n, Θ n ≤ Q n)
@@ -110,4 +112,4 @@ theorem exists_Qs_slab (Ho : ℕ → RetainedCoreHistory.{u}) (Ctime₀ : ℝ≥
     exact (mul_le_mul_of_nonneg_left (max_le_max le_rfl (hΘQ n)) h0).trans (hQa n b)
   · exact (max_le_max (hΘQ n) le_rfl).trans (hQb n b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

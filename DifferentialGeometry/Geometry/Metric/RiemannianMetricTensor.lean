@@ -57,12 +57,12 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Metric
 noncomputable section
 
-open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Geometry.TensorField
 
-open scoped Manifold Topology Bundle ContDiff
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,8 +80,8 @@ noncomputable def toTensor02Fiber {x : M}
 private lemma to02Tensor_trivialization_eq {x₀ x : M}
     (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    (trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-      (fun y => Tensor0SBundle.Tensor0SSpace 2 I y) x₀
+    (trivializationAt (TensorField.Tensor0SModel 2 ℝ E)
+      (fun y => TensorField.Tensor0SSpace 2 I y) x₀
       ⟨x, toTensor02Fiber (I := I) (M := M) A⟩).2
       =
     (((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)) ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp
@@ -129,13 +129,13 @@ theorem contMDiffOn_toTensor0S {S : Set ℝ}
         p.1 (A p))
       ((Set.univ : Set M) ×ˢ S)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x) p.1
+      (I.prod 𝓘(ℝ, TensorField.Tensor0SModel 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (TensorField.Tensor0SModel 2 ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace 2 I x) p.1
         (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp
           (A p)).uncurryLeft))
       ((Set.univ : Set M) ×ˢ S) := by
-  let := Tensor0SBundle.tensor0SBundleTopology
+  let := TensorField.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   intro p₀ hp₀
   rw [_root_.Bundle.contMDiffWithinAt_totalSpace_iff]
@@ -155,7 +155,7 @@ theorem contMDiffOn_toTensor0S {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) p₀ :=
     (contMDiffWithinAt_const (c := eCLM)).clm_comp htriv.2
   have hconverted : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
+      𝓘(ℝ, TensorField.Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ => uCLM (eCLM.comp
         ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
@@ -180,9 +180,9 @@ def _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I 1 M] [hM : IsManifold I (n + 1) M]
     (g : _root_.Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M -> Type _)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (I := I) (M := M) (n := n) 2 := by
-  unfold Tensor0SBundle.Tensor0SField
-  letI := Tensor0SBundle.tensor0SBundleTopology
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (I := I) (M := M) (n := n) 2 := by
+  unfold Coordinates.Field.Tensor0SField
+  letI := TensorField.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
   let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
@@ -190,7 +190,7 @@ def _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S
   exact ⟨fun x => toTensor02Fiber (I := I) (M := M) (gI x), by
     rcases hM with ⟨⟩
     let : IsManifold I (n + 1) M := IsManifold.mk
-    have := Tensor0SBundle.tensor0SBundle_smooth
+    have := TensorField.tensor0SBundle_smooth
       (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := n) 2
     intro x₀
     refine (contMDiffAt_section_iff (F := Tensor0SModel 2 ℝ E)
@@ -228,4 +228,4 @@ theorem _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S_apply
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Metric

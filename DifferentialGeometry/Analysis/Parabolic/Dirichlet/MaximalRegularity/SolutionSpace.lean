@@ -27,8 +27,7 @@ abbrev SolutionSpace.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
   (kernelIntegral_time_le_one spectralHomogeneousMode
     spectralHomogeneousDerivMode spectralHomogeneousDerivMode_eq_smul
@@ -39,7 +38,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
     maximalRegularitySolutionFieldOfSpectral_coeff
     maximalRegularityOp_solves_of_spectral)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {g : SmoothRiemannianMetric (SolutionSpace.halfSpaceModel n) M}
 variable {a T : ℝ}
@@ -606,7 +605,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -631,16 +630,16 @@ theorem maximalRegularityDuhamelMap_exists_timeH1_deriv_of_nonautonomous_equatio
     ∃ w : timeH1 (DirichletHs g a) T,
       w.toFunL2 = u.deriv ∧
       (∀ t ∈ Icc (0 : ℝ) T, w.toFun t =
-        dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t) ∧
+        DirichletHs.dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t) ∧
       (w.deriv =ᵐ[timeMeasure T] fun t =>
-        dirichletHsLaplacian g a (v.deriv t) +
+        DirichletHs.dirichletHsLaplacian g a (v.deriv t) +
           _root_.deriv A t (v.toFun t) + A t (v.deriv t) + F.deriv t) ∧
       ContDiffOn ℝ 1 u.toFun (Icc (0 : ℝ) T) ∧
       (∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt u.toFun
-        (dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t)
+        (DirichletHs.dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t)
           (Icc (0 : ℝ) T) t) := by
   intro u
-  let L : DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := dirichletHsLaplacian g a
+  let L : DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := DirichletHs.dirichletHsLaplacian g a
   let B : ℝ → DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := fun t => L + A t
   have hB : ContDiffOn ℝ 1 B (Icc (0 : ℝ) T) := contDiffOn_const.add hA
   have hBm : AEStronglyMeasurable B (timeMeasure T) := aestronglyMeasurable_const.add hAm

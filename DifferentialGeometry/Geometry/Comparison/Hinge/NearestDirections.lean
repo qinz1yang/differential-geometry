@@ -11,27 +11,27 @@ public section
 noncomputable section
 open Bundle Manifold Set Real Metric
 open scoped ContDiff
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Collapse
-  (dist_intrinsicGeodesic_le_mul riemannianEDist_toReal_eq_dist_of_isRiemannian)
+open DifferentialGeometry.Geometry.Geodesic (dist_intrinsicGeodesic_le_mul)
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing (riemannianEDist_toReal_eq_dist_of_isRiemannian)
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Comparison.Hinge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {p x y : M} {A : Set M} {k R : ℝ} (hk : 0 < k)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) {p x y : M} {A : Set M} {k R : ℝ} (hk : 0 < k)
     (hsec : ∀ z ∈ ball p R, SectionalBoundedBelowAt g z (-k ^ 2))
     (ha : 0 < infDist x A) (hℓ : 0 < dist x y)
     (hR : dist x p + 2 * infDist x A + dist x y < R)
@@ -97,7 +97,7 @@ theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
     rw [comparisonAngleNegCurvature, ite_eq_right (pow_ne_zero 2 hk.ne'), Real.sqrt_sq hk.le]
     rfl
   rw [hrel] at hhinge
-  have hcs := abs_inner_le_sqrt_mul_sqrt g x v w
+  have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x v w
   rw [hvu, hwu, Real.sqrt_one, mul_one] at hcs
   have hcos : g.inner x v w ≤ cos (comparisonAngleNegCurvature (k ^ 2) a ℓ c) := by
     have h := Real.cos_le_cos_of_nonneg_of_le_pi
@@ -115,4 +115,4 @@ theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       exact mul_le_mul_of_nonneg_left (by linarith) hcpos.le
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Comparison.Hinge

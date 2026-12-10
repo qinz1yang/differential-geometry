@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -43,4 +43,4 @@ theorem curvatureOperatorImageAt_finrank_liftedMetric
     metricCurvatureOperatorRankAt_lifted_eq g x' hdim]
   exact metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank g (proj x') hdim
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

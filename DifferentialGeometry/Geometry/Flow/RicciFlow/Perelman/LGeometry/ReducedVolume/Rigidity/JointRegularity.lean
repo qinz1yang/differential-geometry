@@ -16,17 +16,16 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem contDiffAt_lRegularizedAction_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : E} {b : ℝ}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ContDiffAt ℝ ∞
@@ -128,7 +127,7 @@ theorem contDiffAt_lRegularizedAction_lRegularizedCurve
   exact ((hA z (Set.mem_univ z)).contDiffAt Filter.univ_mem).congr_of_eventuallyEq heq.symm
 
 theorem contDiffAt_lRegularizedAction_lRegularizedCurve_sqrt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : E} {tau : ℝ}
     (hdom : (Z, tau) ∈ lExpPosDom S D T x) :
     ContDiffAt ℝ ∞
@@ -150,7 +149,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
@@ -159,14 +157,14 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_joint_contMDiffAt_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {Z : E} {tau : ℝ} (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     ContMDiffAt (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun q : M × ℝ => lCost S T x q.1 q.2) (lExp S D T x Z tau, tau) := by
@@ -236,11 +234,11 @@ theorem lCost_joint_contMDiffAt_of_rm
   exact hAp.congr_of_eventuallyEq heq.symm
 
 theorem redLength_joint_contMDiffAt_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {Z : E} {tau : ℝ} (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     ContMDiffAt (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun q : M × ℝ => redLength S T x q.1 q.2) (lExp S D T x Z tau, tau) := by
@@ -253,11 +251,11 @@ theorem redLength_joint_contMDiffAt_of_rm
   exact hc.div₀ ((contMDiffAt_const (c := (2 : ℝ))).mul hsqrt) hden
 
 theorem isOpen_lInjDomain_spacetime_image_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K) :
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K) :
     IsOpen {q : M × ℝ | 0 < q.2 ∧
       ∃ Z ∈ lInjDomain S D T x q.2, lExp S D T x Z q.2 = q.1} := by
   rw [isOpen_iff_mem_nhds]
@@ -303,11 +301,11 @@ theorem isOpen_lInjDomain_spacetime_image_of_rm
     rwa [hp2] at hh
 
 theorem redLength_joint_contMDiffOn_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K) :
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K) :
     ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun q : M × ℝ => redLength S T x q.1 q.2)
       {q : M × ℝ | 0 < q.2 ∧
@@ -318,11 +316,11 @@ theorem redLength_joint_contMDiffOn_of_rm
   exact (redLength_joint_contMDiffAt_of_rm S hS T hg x hRm htau hZ).contMDiffWithinAt
 
 theorem exists_lInjDomain_spacetime_rectangle_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {Z : E} {tau : ℝ} (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     ∃ U : TopologicalSpace.Opens M, lExp S D T x Z tau ∈ U ∧
       ∃ a b : ℝ, 0 < a ∧ a < tau ∧ tau < b ∧
@@ -357,9 +355,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
@@ -368,10 +365,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lMinSlice_closed_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -436,9 +433,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
@@ -447,13 +443,13 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem lMinDomain_slice_eq_univ_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -484,7 +480,7 @@ theorem lMinDomain_slice_eq_univ_of_redVolume_eq_one
   exact (iff_of_true hmin (mem_univ Z))
 
 theorem lInjDomain_eq_univ_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -511,8 +507,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
@@ -521,10 +516,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lExp_inj_image_eq_univ_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -553,8 +548,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
@@ -563,10 +557,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redLength_joint_contMDiffOn_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,

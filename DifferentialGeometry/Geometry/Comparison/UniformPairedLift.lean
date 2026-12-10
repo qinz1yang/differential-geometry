@@ -21,11 +21,11 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 universe u v w
 
-theorem PairedAngleComparison.exists_uniform_metric_perturbation
+theorem exists_uniform_metric_perturbation
     {X : Type u} [MetricSpace X] {ι : Type w} {q : X} {a b : ι → X}
     {τ δ a₀ A rmax : ℝ} (hpacket : PairedAngleComparison τ {q} a b)
     (hquality : τ < δ) (ha₀ : 0 < a₀) (hrmax : 0 < rmax)
@@ -110,7 +110,7 @@ theorem PairedAngleComparison.exists_uniform_metric_perturbation
       simp only [Sum.elim_inr] at hh
       linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 end UniformPairedPerturbation
 
@@ -119,15 +119,15 @@ set_option autoImplicit false
 open Set Metric Filter Real
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 universe u v w
 
-theorem PairedAngleComparison.eventually_uniform_lift
+theorem eventually_uniform_lift
     {X : Type v} [MetricSpace X] {Z : ℕ → Type u}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
     {ι : Type w} [Finite ι] {p : ∀ n, Z n} {x q : X} {a b : ι → X}
-    (hconv : DifferentialGeometry.MetricGeometry.PointedGHConverges p x)
+    (hconv : DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges p x)
     (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R))
     {τ δ a₀ A : ℝ} (hpacket : PairedAngleComparison τ {q} a b)
     (hquality : τ < δ) (ha₀ : 0 < a₀)
@@ -187,4 +187,4 @@ theorem PairedAngleComparison.eventually_uniform_lift
     · exact hb w hw (Sum.inl i)
     · exact hb w hw (Sum.inr i)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison

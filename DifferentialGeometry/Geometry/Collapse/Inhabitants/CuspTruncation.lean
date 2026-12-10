@@ -121,7 +121,7 @@ noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -392,13 +392,13 @@ def standardCuspTruncation : CuspEmbedding annulusCircleCarrier.{u}
     intro k hk p hp
     have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
     subst k
-    change DifferentialGeometry.Tensor0SBundle.tensor0SFiberNorm standardHyperbolicCusp.metric p 2
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm standardHyperbolicCusp.metric p 2
       (cuspMetricError (W := annulusCircleCarrier.{u}) cuspTruncationMetric.{u}
         standardHyperbolicCusp cuspTruncationCollar.{u} p) ≤ 1
     rw [cuspTruncationMetricError_zero.{u} hp]
-    simp [DifferentialGeometry.Tensor0SBundle.tensor0SFiberNorm,
-      DifferentialGeometry.Tensor0SBundle.normSq0S, DifferentialGeometry.Tensor0SBundle.inner0S,
-      DifferentialGeometry.Tensor0SBundle.MetricFiberData.inner]
+    simp [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm,
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 theorem exists_standardCuspTruncation :
     ∃ g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model

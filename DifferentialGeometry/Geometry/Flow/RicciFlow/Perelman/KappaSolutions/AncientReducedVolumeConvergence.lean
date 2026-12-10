@@ -17,8 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -26,12 +25,12 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance AncientReducedDensityContinuity.terminalCostTopology : TopologicalSpace F.M := F.topology
-local instance AncientReducedDensityContinuity.terminalCostCharted : ChartedSpace H F.M := F.charted
-local instance AncientReducedDensityContinuity.terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
-local instance AncientReducedDensityContinuity.terminalCostC1 : IsManifold I 1 F.M :=
+local instance terminalCostTopology : TopologicalSpace F.M := F.topology
+local instance terminalCostCharted : ChartedSpace H F.M := F.charted
+local instance terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalCostC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance terminalCostT2 : T2Space F.M := F.t2
 private local instance terminalCostSigma : SigmaCompactSpace F.M := F.sigmaCompact
@@ -62,7 +61,7 @@ private theorem ancient_lCost_continuousWithinAt_terminal
   · exact ancient_lCost_lowerSemicontinuousWithinAt_terminal F hF htau p q
   · exact lCost_upperSemicontinuousWithinAt_of_scalar_nonneg F.S F.isSolution
       (fun {_ _} hb hab => hab.trans hb) (fun t ht x => (hB t ht x).1)
-      (T := 0) (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) htau p q
+      (T := 0) (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) htau p q
 
 private theorem ancient_redDensity_continuousWithinAt_terminal
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -88,9 +87,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 
 universe u uE uH
@@ -98,7 +96,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance terminalVolumeLimitTopology : TopologicalSpace F.M := F.topology
 local instance AncientReducedVolumeConvergence.terminalVolumeLimitCharted : ChartedSpace H F.M := F.charted
@@ -174,8 +172,8 @@ theorem ancient_reducedVolume_antitone
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
-      simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
-        DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg
+      simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg
           (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
     have hz : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=
       le_antisymm hb (Real.sqrt_nonneg _)

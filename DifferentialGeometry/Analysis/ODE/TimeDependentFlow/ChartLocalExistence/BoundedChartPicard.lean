@@ -7,9 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Metric

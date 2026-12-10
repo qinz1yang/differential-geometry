@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -27,8 +27,8 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
 variable {H : FiniteVolumeHyperbolicModel}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_cover_frame (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
     {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)

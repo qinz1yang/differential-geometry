@@ -13,11 +13,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,13 +27,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem endpoint_scalar_eq_limit {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem endpoint_scalar_eq_limit {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
+  RicciRestriction.metricScalarAt_restrictOpen _ _ _
 
-theorem endpoint_ball_subset_of_scaled_limit_ball {P : OrientedThreeStage.{u}}
+theorem endpoint_ball_subset_of_scaled_limit_ball {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
     {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
@@ -60,4 +60,4 @@ theorem endpoint_ball_subset_of_scaled_limit_ball {P : OrientedThreeStage.{u}}
     exact hw
   exact hsub hw'
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

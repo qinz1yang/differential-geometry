@@ -27,7 +27,7 @@ namespace DifferentialGeometry
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
 open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

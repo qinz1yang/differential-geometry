@@ -10,8 +10,8 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+
 
 noncomputable section
 
@@ -85,7 +85,7 @@ theorem metricInverseInBasis_identity_of_orthonormal
     (g : SmoothRiemannianMetric I M) (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
   classical
   intro i j
   constructor
@@ -107,14 +107,14 @@ theorem metricInverseInBasis_identity_of_orthonormal
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_diagonal_eq_sum
     (s : Nat) (μ : Idx -> Real)
-    (A : Tensor0SSpace s I x)
+    (A : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis =
+    FiberMetric.coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis =
       ∑ I0 : Fin s -> Idx,
         (∏ a : Fin s, μ (I0 a)) *
-          (tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2 := by
+          (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2 := by
   classical
-  unfold coordInner0S
+  unfold FiberMetric.coordInner0S
   apply Finset.sum_congr rfl
   intro I0 _
   rw [Finset.sum_eq_single I0]
@@ -131,29 +131,29 @@ theorem coordInner0S_diagonal_eq_sum
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_eq_sum_sq
-    (s : Nat) (A : Tensor0SSpace s I x)
+    (s : Nat) (A : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s identityInvMetric A A basis =
+    FiberMetric.coordInner0S (I := I) (x := x) s identityInvMetric A A basis =
       ∑ I0 : Fin s -> Idx,
-        (tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2 := by
+        (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2 := by
   classical
-  change coordInner0S (I := I) (x := x) s (diagonalInvMetric (fun _ : Idx => 1))
+  change FiberMetric.coordInner0S (I := I) (x := x) s (diagonalInvMetric (fun _ : Idx => 1))
       A A basis =
     ∑ I0 : Fin s -> Idx,
-      (tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2
+      (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0) ^ 2
   rw [coordInner0S_diagonal_eq_sum (I := I) (x := x) s (fun _ : Idx => 1) A basis]
   simp
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_eq_sum
-    (s : Nat) (A B : Tensor0SSpace s I x)
+    (s : Nat) (A B : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s identityInvMetric A B basis =
+    FiberMetric.coordInner0S (I := I) (x := x) s identityInvMetric A B basis =
       ∑ I0 : Fin s -> Idx,
-        tensor0SComponent (I := I) A (fun i => basis i) I0 *
-          tensor0SComponent (I := I) B (fun i => basis i) I0 := by
+        FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 *
+          FiberMetric.tensor0SComponent (I := I) B (fun i => basis i) I0 := by
   classical
-  unfold coordInner0S
+  unfold FiberMetric.coordInner0S
   apply Finset.sum_congr rfl
   intro I0 _
   rw [Finset.sum_eq_single I0]
@@ -172,28 +172,28 @@ theorem inner0S_basisTensor_left_identity
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (slots : Fin s -> Idx) (A : Tensor0SSpace s I x) :
-    inner0S (I := I) g x s (basisTensor0S (I := I) basis slots) A =
-      component0S (I := I) basis A slots := by
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (slots : Fin s -> Idx) (A : TensorField.Tensor0SSpace s I x) :
+    FiberMetric.inner0S (I := I) g x s (TensorField.Coordinates.basisTensor0S (I := I) basis slots) A =
+      TensorField.Coordinates.component0S (I := I) basis A slots := by
   classical
-  rw [inner0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hinv,
+  rw [FiberMetric.inner0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hinv,
     coordInner0S_identity_eq_sum (I := I) (x := x) s
-      (basisTensor0S (I := I) basis slots) A basis]
+      (TensorField.Coordinates.basisTensor0S (I := I) basis slots) A basis]
   rw [Finset.sum_eq_single slots]
   · change
-      component0S (I := I) basis (basisTensor0S (I := I) basis slots) slots *
-          component0S (I := I) basis A slots =
-        component0S (I := I) basis A slots
-    rw [basisTensor0S_component]
+      TensorField.Coordinates.component0S (I := I) basis (TensorField.Coordinates.basisTensor0S (I := I) basis slots) slots *
+          TensorField.Coordinates.component0S (I := I) basis A slots =
+        TensorField.Coordinates.component0S (I := I) basis A slots
+    rw [TensorField.Coordinates.basisTensor0S_component]
     simp
   · intro slots' _ hslots'
     have hcomp :
-        tensor0SComponent (I := I) (basisTensor0S (I := I) basis slots)
+        FiberMetric.tensor0SComponent (I := I) (TensorField.Coordinates.basisTensor0S (I := I) basis slots)
           (fun i => basis i) slots' = 0 := by
-      change component0S (I := I) basis
-        (basisTensor0S (I := I) basis slots) slots' = 0
-      rw [basisTensor0S_component]
+      change TensorField.Coordinates.component0S (I := I) basis
+        (TensorField.Coordinates.basisTensor0S (I := I) basis slots) slots' = 0
+      rw [TensorField.Coordinates.basisTensor0S_component]
       simp [Ne.symm hslots']
     rw [hcomp]
     ring
@@ -204,28 +204,28 @@ theorem inner0S_basisTensor_right_identity
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
-    inner0S (I := I) g x s A (basisTensor0S (I := I) basis slots) =
-      component0S (I := I) basis A slots := by
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace s I x) (slots : Fin s -> Idx) :
+    FiberMetric.inner0S (I := I) g x s A (TensorField.Coordinates.basisTensor0S (I := I) basis slots) =
+      TensorField.Coordinates.component0S (I := I) basis A slots := by
   classical
-  rw [inner0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hinv,
+  rw [FiberMetric.inner0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hinv,
     coordInner0S_identity_eq_sum (I := I) (x := x) s
-      A (basisTensor0S (I := I) basis slots) basis]
+      A (TensorField.Coordinates.basisTensor0S (I := I) basis slots) basis]
   rw [Finset.sum_eq_single slots]
   · change
-      component0S (I := I) basis A slots *
-          component0S (I := I) basis (basisTensor0S (I := I) basis slots) slots =
-        component0S (I := I) basis A slots
-    rw [basisTensor0S_component]
+      TensorField.Coordinates.component0S (I := I) basis A slots *
+          TensorField.Coordinates.component0S (I := I) basis (TensorField.Coordinates.basisTensor0S (I := I) basis slots) slots =
+        TensorField.Coordinates.component0S (I := I) basis A slots
+    rw [TensorField.Coordinates.basisTensor0S_component]
     simp
   · intro slots' _ hslots'
     have hcomp :
-        tensor0SComponent (I := I) (basisTensor0S (I := I) basis slots)
+        FiberMetric.tensor0SComponent (I := I) (TensorField.Coordinates.basisTensor0S (I := I) basis slots)
           (fun i => basis i) slots' = 0 := by
-      change component0S (I := I) basis
-        (basisTensor0S (I := I) basis slots) slots' = 0
-      rw [basisTensor0S_component]
+      change TensorField.Coordinates.component0S (I := I) basis
+        (TensorField.Coordinates.basisTensor0S (I := I) basis slots) slots' = 0
+      rw [TensorField.Coordinates.basisTensor0S_component]
       simp [Ne.symm hslots']
     rw [hcomp]
     ring
@@ -236,12 +236,12 @@ theorem normSq0S_identity_eq_sum_sq
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace s I x) :
-    normSq0S (I := I) g x s A =
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace s I x) :
+    FiberMetric.normSq0S (I := I) g x s A =
       ∑ slots : Fin s -> Idx,
-        (component0S (I := I) basis A slots) ^ 2 := by
-  rw [normSq0S_eq_coord (I := I) g x s basis
+        (TensorField.Coordinates.component0S (I := I) basis A slots) ^ 2 := by
+  rw [FiberMetric.normSq0S_eq_coord (I := I) g x s basis
     (identityInvMetric (Idx := Idx)) hinv,
     coordInner0S_identity_eq_sum_sq (I := I) (x := x) s A basis]
   apply Finset.sum_congr rfl
@@ -252,12 +252,12 @@ theorem normSq0S_curry_sum
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace (s + 1) I x) :
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace (s + 1) I x) :
     (∑ i : Idx,
-        normSq0S (I := I) g x s
-          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A (basis i))) =
-      normSq0S (I := I) g x (s + 1) A := by
+        FiberMetric.normSq0S (I := I) g x s
+          (TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A (basis i))) =
+      FiberMetric.normSq0S (I := I) g x (s + 1) A := by
   classical
   rw [normSq0S_identity_eq_sum_sq (I := I) g x (s + 1) basis hinv A]
   rw [sum_fin_succ_fun s]
@@ -267,7 +267,7 @@ theorem normSq0S_curry_sum
   apply Finset.sum_congr rfl
   intro tail _
   congr 1
-  rw [component0S_apply, component0S_apply,
+  rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply,
     tensor0S_curry_apply_cons (I := I)]
   congr 1
   funext a
@@ -277,21 +277,21 @@ theorem normSq0S_le_card_of_component_bound
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace s I x) (B : Real) (hBnn : 0 ≤ B)
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace s I x) (B : Real) (hBnn : 0 ≤ B)
     (hB : ∀ slots : Fin s -> Idx,
-      |component0S (I := I) basis A slots| ≤ B) :
-    normSq0S (I := I) g x s A ≤
+      |TensorField.Coordinates.component0S (I := I) basis A slots| ≤ B) :
+    FiberMetric.normSq0S (I := I) g x s A ≤
       (Fintype.card (Fin s -> Idx) : Real) * B ^ 2 := by
   rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv A]
   calc
     (∑ slots : Fin s -> Idx,
-        (component0S (I := I) basis A slots) ^ 2)
+        (TensorField.Coordinates.component0S (I := I) basis A slots) ^ 2)
         ≤ ∑ _slots : Fin s -> Idx, B ^ 2 := by
           apply Finset.sum_le_sum
           intro slots _
           have habs :
-              |component0S (I := I) basis A slots| ≤ |B| := by
+              |TensorField.Coordinates.component0S (I := I) basis A slots| ≤ |B| := by
             simpa [abs_of_nonneg hBnn] using hB slots
           have hsq := sq_le_sq.mpr habs
           simpa [sq_abs] using hsq
@@ -304,9 +304,9 @@ theorem normSq0S_le_card_of_orthonormal_component_bound
     (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (B : Real) (hB : ∀ m : Fin s → Idx, |A (fun p => basis (m p))| ≤ B) :
-    normSq0S (I := I) g x s A ≤ (Fintype.card (Fin s → Idx) : Real) * B ^ 2 := by
+    FiberMetric.normSq0S (I := I) g x s A ≤ (Fintype.card (Fin s → Idx) : Real) * B ^ 2 := by
   rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
     (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth) A]
   have hsq : ∀ m : Fin s → Idx,
@@ -316,9 +316,9 @@ theorem normSq0S_le_card_of_orthonormal_component_bound
     exact sq_le_sq' hl hr
   calc
     (∑ slots : Fin s → Idx,
-        (component0S (I := I) basis A slots) ^ 2)
+        (TensorField.Coordinates.component0S (I := I) basis A slots) ^ 2)
         = ∑ m : Fin s → Idx, (A (fun p => basis (m p))) ^ 2 := by
-          simp only [component0S_apply]
+          simp only [TensorField.Coordinates.component0S_apply]
     _ ≤ ∑ _m : Fin s → Idx, B ^ 2 := Finset.sum_le_sum fun m _ => hsq m
     _ = (Fintype.card (Fin s → Idx) : Real) * B ^ 2 := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
@@ -327,29 +327,29 @@ omit [Fintype Idx] [DecidableEq Idx] in
 theorem tensor0S_continuousWithinAt_of_components
     {n r : ℕ} {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    {A : Real → Tensor0SSpace r I x} {J : Set Real} {t : Real}
-    (hA : ∀ slots, ContinuousWithinAt (fun s => component0S (I := I) basis (A s) slots) J t) :
+    {A : Real → TensorField.Tensor0SSpace r I x} {J : Set Real} {t : Real}
+    (hA : ∀ slots, ContinuousWithinAt (fun s => TensorField.Coordinates.component0S (I := I) basis (A s) slots) J t) :
     ContinuousWithinAt A J t := by
   have hsum : ContinuousWithinAt
-      (fun s => ∑ slots, component0S (I := I) basis (A s) slots •
-        tensor0SBasis (I := I) basis r slots) J t :=
+      (fun s => ∑ slots, TensorField.Coordinates.component0S (I := I) basis (A s) slots •
+        TensorField.Coordinates.tensor0SBasis (I := I) basis r slots) J t :=
     tendsto_finsetSum Finset.univ fun slots _ => (hA slots).smul tendsto_const_nhds
-  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+  simpa only [← TensorField.Coordinates.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 theorem sqrt_normSq0S_le_card_of_component_bound
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace s I x) (B : Real) (hBnn : 0 ≤ B)
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace s I x) (B : Real) (hBnn : 0 ≤ B)
     (hB : ∀ slots : Fin s -> Idx,
-      |component0S (I := I) basis A slots| ≤ B) :
-    Real.sqrt (normSq0S (I := I) g x s A) ≤
+      |TensorField.Coordinates.component0S (I := I) basis A slots| ≤ B) :
+    Real.sqrt (FiberMetric.normSq0S (I := I) g x s A) ≤
       Real.sqrt (Fintype.card (Fin s -> Idx) : Real) * B := by
   have hnorm := normSq0S_le_card_of_component_bound
     (I := I) g x s basis hinv A B hBnn hB
   calc
-    Real.sqrt (normSq0S (I := I) g x s A) ≤
+    Real.sqrt (FiberMetric.normSq0S (I := I) g x s A) ≤
         Real.sqrt ((Fintype.card (Fin s -> Idx) : Real) * B ^ 2) :=
       Real.sqrt_le_sqrt hnorm
     _ = Real.sqrt (Fintype.card (Fin s -> Idx) : Real) *
@@ -361,11 +361,11 @@ theorem normSq0S_three_identity_eq_sum
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A : Tensor0SSpace 3 I x) :
-    normSq0S (I := I) g x 3 A =
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace 3 I x) :
+    FiberMetric.normSq0S (I := I) g x 3 A =
       ∑ d : Idx, ∑ a : Idx, ∑ b : Idx,
-        (component0S (I := I) basis A
+        (TensorField.Coordinates.component0S (I := I) basis A
           (Fin.cons d (fun q : Fin 2 => if q = 0 then a else b))) ^ 2 := by
   rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 basis hinv A]
   rw [sum_fin_succ_fun (s := 2)]
@@ -378,10 +378,10 @@ theorem coordInner0S_diagonal_le_pow_identity
     (s : Nat) (μ : Idx -> Real) (C : Real)
     (hμ_nonneg : forall i : Idx, 0 <= μ i)
     (hμ_le : forall i : Idx, μ i <= C)
-    (A : Tensor0SSpace s I x)
+    (A : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis <=
-      C ^ s * coordInner0S (I := I) (x := x) s identityInvMetric A A basis := by
+    FiberMetric.coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis <=
+      C ^ s * FiberMetric.coordInner0S (I := I) (x := x) s identityInvMetric A A basis := by
   classical
   rw [coordInner0S_diagonal_eq_sum (I := I) (x := x) s μ A basis,
     coordInner0S_identity_eq_sum_sq (I := I) (x := x) s A basis]
@@ -396,11 +396,11 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_le_pow_diagonal
     (s : Nat) (μ : Idx -> Real) (m : Real) (hm : 0 < m)
     (hμ_lb : forall i : Idx, m <= μ i)
-    (A : Tensor0SSpace s I x)
+    (A : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s identityInvMetric A A basis <=
+    FiberMetric.coordInner0S (I := I) (x := x) s identityInvMetric A A basis <=
       (1 / m) ^ s *
-        coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis := by
+        FiberMetric.coordInner0S (I := I) (x := x) s (diagonalInvMetric μ) A A basis := by
   classical
   rw [coordInner0S_diagonal_eq_sum (I := I) (x := x) s μ A basis,
     coordInner0S_identity_eq_sum_sq (I := I) (x := x) s A basis,
@@ -417,22 +417,22 @@ theorem coordInner0S_identity_le_pow_diagonal
     calc (1 : Real) = (1 / m) ^ s * m ^ s := hms.symm
       _ <= (1 / m) ^ s * ∏ a : Fin s, μ (I0 a) :=
           mul_le_mul_of_nonneg_left hprod (by positivity)
-  nlinarith [hge1, sq_nonneg (tensor0SComponent (I := I) A (fun i => basis i) I0)]
+  nlinarith [hge1, sq_nonneg (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0)]
 
 theorem normSq0S_diag_le
     (g h : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (μ : Idx -> Real) (C : Real)
     (hginv :
-      MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
     (hhinv :
-      MetricInverseInBasis (I := I) h x basis (diagonalInvMetric μ))
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) h x basis (diagonalInvMetric μ))
     (hμ_nonneg : forall i : Idx, 0 <= μ i)
     (hμ_le : forall i : Idx, μ i <= C)
-    (A : Tensor0SSpace s I x) :
-    normSq0S (I := I) h x s A <= C ^ s * normSq0S (I := I) g x s A := by
-  rw [normSq0S_eq_coord (I := I) h x s basis (diagonalInvMetric μ) hhinv A,
-    normSq0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hginv A]
+    (A : TensorField.Tensor0SSpace s I x) :
+    FiberMetric.normSq0S (I := I) h x s A <= C ^ s * FiberMetric.normSq0S (I := I) g x s A := by
+  rw [FiberMetric.normSq0S_eq_coord (I := I) h x s basis (diagonalInvMetric μ) hhinv A,
+    FiberMetric.normSq0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hginv A]
   exact coordInner0S_diagonal_le_pow_identity (I := I) (x := x) s μ C hμ_nonneg hμ_le A basis
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -441,48 +441,48 @@ theorem coordInner0S_identity_le_pow_quad
     (hQsymm : forall i j : Idx, Q i j = Q j i)
     (hQlb : forall w : Idx -> Real,
       (1 / C) * ∑ i : Idx, w i ^ 2 <= ∑ i : Idx, ∑ j : Idx, Q i j * (w i * w j))
-    (A : Tensor0SSpace s I x)
+    (A : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) s identityInvMetric A A basis <=
-      C ^ s * coordInner0S (I := I) (x := x) s Q A A basis := by
+    FiberMetric.coordInner0S (I := I) (x := x) s identityInvMetric A A basis <=
+      C ^ s * FiberMetric.coordInner0S (I := I) (x := x) s Q A A basis := by
   classical
   have hkey := Matrix.quadForm_id_le_pow Q C hC hQsymm hQlb s
-    (fun I0 => tensor0SComponent (I := I) A (fun i => basis i) I0)
-  have hQform : coordInner0S (I := I) (x := x) s Q A A basis
+    (fun I0 => FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0)
+  have hQform : FiberMetric.coordInner0S (I := I) (x := x) s Q A A basis
       = ∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
           (∏ a : Fin s, Q (I0 a) (J0 a)) *
-            (tensor0SComponent (I := I) A (fun i => basis i) I0 *
-              tensor0SComponent (I := I) A (fun i => basis i) J0) := by
-    unfold coordInner0S
+            (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 *
+              FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) J0) := by
+    unfold FiberMetric.coordInner0S
     exact Finset.sum_congr rfl fun I0 _ => Finset.sum_congr rfl fun J0 _ =>
       mul_assoc _ _ _
   rw [coordInner0S_identity_eq_sum_sq (I := I) (x := x) s A basis, hQform]
   have hmul : (C * (1 / C)) ^ s = 1 := by
     rw [mul_one_div, div_self hC.ne', one_pow]
   calc (∑ I0 : Fin s -> Idx,
-        tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2)
+        FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2)
       = C ^ s * ((1 / C) ^ s * ∑ I0 : Fin s -> Idx,
-          tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2) := by
+          FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2) := by
         rw [← mul_assoc, ← mul_pow, hmul, one_mul]
     _ <= C ^ s * (∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
           (∏ a : Fin s, Q (I0 a) (J0 a)) *
-            (tensor0SComponent (I := I) A (fun i => basis i) I0 *
-              tensor0SComponent (I := I) A (fun i => basis i) J0)) :=
+            (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 *
+              FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) J0)) :=
         mul_le_mul_of_nonneg_left hkey (le_of_lt (pow_pos hC s))
 
 theorem sum_comp_sq_le_pow_normSq0S
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Q : Idx -> Idx -> Real) (C : Real) (hC : 0 < C)
-    (hginv : MetricInverseInBasis (I := I) g x basis Q)
+    (hginv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis Q)
     (hQsymm : forall i j : Idx, Q i j = Q j i)
     (hQlb : forall w : Idx -> Real,
       (1 / C) * ∑ i : Idx, w i ^ 2 <= ∑ i : Idx, ∑ j : Idx, Q i j * (w i * w j))
-    (A : Tensor0SSpace s I x) :
+    (A : TensorField.Tensor0SSpace s I x) :
     (∑ I0 : Fin s -> Idx,
-        tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2) <=
-      C ^ s * normSq0S (I := I) g x s A := by
-  rw [normSq0S_eq_coord (I := I) g x s basis Q hginv A,
+        FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2) <=
+      C ^ s * FiberMetric.normSq0S (I := I) g x s A := by
+  rw [FiberMetric.normSq0S_eq_coord (I := I) g x s basis Q hginv A,
     ← coordInner0S_identity_eq_sum_sq (I := I) (x := x) s A basis]
   exact coordInner0S_identity_le_pow_quad (I := I) (x := x) s Q C hC hQsymm hQlb A basis
 
@@ -490,26 +490,26 @@ theorem normSq0S_le_pow_sum_comp_sq
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Q : Idx -> Idx -> Real) (ε : Real) (hε0 : 0 <= ε)
-    (hginv : MetricInverseInBasis (I := I) g x basis Q)
+    (hginv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis Q)
     (hnear : forall i j : Idx, |Q i j - (if i = j then (1 : Real) else 0)| <= ε)
-    (A : Tensor0SSpace s I x) :
-    normSq0S (I := I) g x s A <=
+    (A : TensorField.Tensor0SSpace s I x) :
+    FiberMetric.normSq0S (I := I) g x s A <=
       ((1 + ε) * (Fintype.card Idx : Real)) ^ s *
         ∑ I0 : Fin s -> Idx,
-          tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2 := by
+          FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 ^ 2 := by
   classical
-  rw [normSq0S_eq_coord (I := I) g x s basis Q hginv A]
-  have hQform : coordInner0S (I := I) (x := x) s Q A A basis
+  rw [FiberMetric.normSq0S_eq_coord (I := I) g x s basis Q hginv A]
+  have hQform : FiberMetric.coordInner0S (I := I) (x := x) s Q A A basis
       = ∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
           (∏ a : Fin s, Q (I0 a) (J0 a)) *
-            (tensor0SComponent (I := I) A (fun i => basis i) I0 *
-              tensor0SComponent (I := I) A (fun i => basis i) J0) := by
-    unfold coordInner0S
+            (FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0 *
+              FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) J0) := by
+    unfold FiberMetric.coordInner0S
     exact Finset.sum_congr rfl fun I0 _ => Finset.sum_congr rfl fun J0 _ =>
       mul_assoc _ _ _
   rw [hQform]
   exact Matrix.quad_ub_of_near_id Q ε hε0 hnear s
-    (fun I0 => tensor0SComponent (I := I) A (fun i => basis i) I0)
+    (fun I0 => FiberMetric.tensor0SComponent (I := I) A (fun i => basis i) I0)
 
 end DiagonalCoordinate
 
@@ -526,16 +526,16 @@ theorem exists_diagInv_of_equiv
     exists basis :
       Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
         (TangentSpace I x),
-      MetricInverseInBasis
+      TensorInner.Cotangent.MetricInverseInBasis
         (I := I) g x basis
         (identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x)))) /\
-      MetricInverseInBasis
+      TensorInner.Cotangent.MetricInverseInBasis
         (I := I) h x basis (diagonalInvMetric mu) /\
       (forall i : Fin (Module.finrank Real (TangentSpace I x)), 0 <= mu i) /\
       (forall i : Fin (Module.finrank Real (TangentSpace I x)), mu i <= C) := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -543,15 +543,15 @@ theorem exists_diagInv_of_equiv
   let : InnerProductSpace Real (TangentSpace I x) :=
     @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
   let T : TangentSpace I x →ₗ[Real] TangentSpace I x :=
-    ((tangentFlatEquiv (I := I) g x).symm.toLinearMap).comp
-      (tangentFlatEquiv (I := I) h x).toLinearMap
+    ((TensorInner.Fiber.tangentFlatEquiv (I := I) g x).symm.toLinearMap).comp
+      (TensorInner.Fiber.tangentFlatEquiv (I := I) h x).toLinearMap
   have hTg (X Y : TangentSpace I x) :
       g.inner x (T X) Y = h.inner x X Y := by
-    change (tangentFlatEquiv (I := I) g x
-        ((tangentFlatEquiv (I := I) g x).symm
-          ((tangentFlatEquiv (I := I) h x) X))) Y =
+    change (TensorInner.Fiber.tangentFlatEquiv (I := I) g x
+        ((TensorInner.Fiber.tangentFlatEquiv (I := I) g x).symm
+          ((TensorInner.Fiber.tangentFlatEquiv (I := I) h x) X))) Y =
       h.inner x X Y
-    rw [(tangentFlatEquiv (I := I) g x).apply_symm_apply]
+    rw [(TensorInner.Fiber.tangentFlatEquiv (I := I) g x).apply_symm_apply]
     rfl
   have hT : T.IsSymmetric := by
     intro X Y
@@ -577,7 +577,7 @@ theorem exists_diagInv_of_equiv
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (basis i) (basis j) = if i = j then 1 else 0
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
+    rw [← TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (TensorInner.Fiber.tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (ob i) (ob j) = if i = j then 1 else 0
     rw [← hinner]
@@ -598,7 +598,7 @@ theorem exists_diagInv_of_equiv
           · simp [hij, hg_orth]
           · simp [hij, hg_orth]
   have hginv :
-      MetricInverseInBasis
+      TensorInner.Cotangent.MetricInverseInBasis
         (I := I) g x basis (identityInvMetric (Idx := Fin n)) := by
     intro i j
     constructor
@@ -629,7 +629,7 @@ theorem exists_diagInv_of_equiv
         simpa [one_div] using hlam_lower i)
     simpa [mu, one_div] using h
   have hhinv :
-      MetricInverseInBasis
+      TensorInner.Cotangent.MetricInverseInBasis
         (I := I) h x basis (diagonalInvMetric mu) := by
     intro i j
     have hmulam (i : Fin n) : mu i * lam i = 1 := by
@@ -693,9 +693,9 @@ theorem normSq0S_upper_le_of_equiv
       forall v : TangentSpace I x,
         C⁻¹ * g.inner x v v <= h.inner x v v /\
           h.inner x v v <= C * g.inner x v v)
-    (T : Tensor0SSpace s I x) :
-    normSq0S (I := I) h x s T <=
-      C ^ s * normSq0S (I := I) g x s T := by
+    (T : TensorField.Tensor0SSpace s I x) :
+    FiberMetric.normSq0S (I := I) h x s T <=
+      C ^ s * FiberMetric.normSq0S (I := I) g x s T := by
   obtain ⟨mu, basis, hginv, hhinv, hmu_nonneg, hmu_le⟩ :=
     exists_diagInv_of_equiv (I := I) g h x hC hequiv
   exact normSq0S_diag_le
@@ -709,9 +709,9 @@ theorem normSq0S_lower_le_of_equiv
       forall v : TangentSpace I x,
         C⁻¹ * g.inner x v v <= h.inner x v v /\
           h.inner x v v <= C * g.inner x v v)
-    (T : Tensor0SSpace s I x) :
-    (C ^ s)⁻¹ * normSq0S (I := I) g x s T <=
-      normSq0S (I := I) h x s T := by
+    (T : TensorField.Tensor0SSpace s I x) :
+    (C ^ s)⁻¹ * FiberMetric.normSq0S (I := I) g x s T <=
+      FiberMetric.normSq0S (I := I) h x s T := by
   have hsymm := metric_equiv_symm (I := I) g h x hC hequiv
   have hupper :=
     normSq0S_upper_le_of_equiv
@@ -728,11 +728,11 @@ theorem normSq0S_le_of_metric_equiv
       forall v : TangentSpace I x,
         C⁻¹ * g.inner x v v <= h.inner x v v /\
           h.inner x v v <= C * g.inner x v v)
-    (T : Tensor0SSpace s I x) :
-    C ^ (-(s : Int)) * normSq0S (I := I) g x s T <=
-      normSq0S (I := I) h x s T /\
-    normSq0S (I := I) h x s T <=
-      C ^ (s : Int) * normSq0S (I := I) g x s T := by
+    (T : TensorField.Tensor0SSpace s I x) :
+    C ^ (-(s : Int)) * FiberMetric.normSq0S (I := I) g x s T <=
+      FiberMetric.normSq0S (I := I) h x s T /\
+    FiberMetric.normSq0S (I := I) h x s T <=
+      C ^ (s : Int) * FiberMetric.normSq0S (I := I) g x s T := by
   have hlower :=
     normSq0S_lower_le_of_equiv
       (I := I) g h x s hC hequiv T
@@ -750,14 +750,14 @@ theorem sqrt_normSq0S_le_of_metric_equiv
       forall v : TangentSpace I x,
         C⁻¹ * g.inner x v v <= h.inner x v v /\
           h.inner x v v <= C * g.inner x v v)
-    (T : Tensor0SSpace s I x) :
-    Real.sqrt (normSq0S (I := I) h x s T) <=
-      Real.sqrt (C ^ s) * Real.sqrt (normSq0S (I := I) g x s T) := by
+    (T : TensorField.Tensor0SSpace s I x) :
+    Real.sqrt (FiberMetric.normSq0S (I := I) h x s T) <=
+      Real.sqrt (C ^ s) * Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) := by
   have hub := normSq0S_upper_le_of_equiv (I := I) g h x s hC hequiv T
   have hCs_nonneg : (0 : Real) <= C ^ s := pow_nonneg (le_trans zero_le_one hC) s
-  calc Real.sqrt (normSq0S (I := I) h x s T)
-      <= Real.sqrt (C ^ s * normSq0S (I := I) g x s T) := Real.sqrt_le_sqrt hub
-    _ = Real.sqrt (C ^ s) * Real.sqrt (normSq0S (I := I) g x s T) :=
+  calc Real.sqrt (FiberMetric.normSq0S (I := I) h x s T)
+      <= Real.sqrt (C ^ s * FiberMetric.normSq0S (I := I) g x s T) := Real.sqrt_le_sqrt hub
+    _ = Real.sqrt (C ^ s) * Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) :=
         Real.sqrt_mul hCs_nonneg _
 
 end MetricEquiv
@@ -773,7 +773,7 @@ theorem exists_orthonormal_basis
         g.inner x (basis i) (basis j) =
           if i = j then (1 : Real) else 0 := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x)
@@ -789,8 +789,8 @@ theorem exists_orthonormal_basis
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) =
     if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.realizes_inner
-    (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
+  rw [← TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+    (TensorInner.Fiber.tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
   exact ob.inner_eq_ite i j
@@ -802,7 +802,7 @@ theorem metricInverseInBasis_of_orthonormal
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then 1 else 0) :
-    MetricInverseInBasis (I := I) g x basis
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) := by
   classical
   intro i j
@@ -814,8 +814,8 @@ theorem normSq0S_one_eq_sum_orthonormal
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace 1 I x) :
-    normSq0S (I := I) g x 1 A =
+    (A : TensorField.Tensor0SSpace 1 I x) :
+    FiberMetric.normSq0S (I := I) g x 1 A =
       ∑ a : Fin n, (A (fun _ : Fin 1 => basis a)) ^ 2 := by
   have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
   rw [normSq0S_identity_eq_sum_sq (I := I) g x 1 basis hinv A,
@@ -828,8 +828,8 @@ theorem normSq0S_two_eq_sum_orthonormal
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace 2 I x) :
-    normSq0S (I := I) g x 2 A =
+    (A : TensorField.Tensor0SSpace 2 I x) :
+    FiberMetric.normSq0S (I := I) g x 2 A =
       ∑ a : Fin n, ∑ b : Fin n,
         (A (vec2 (I := I) (basis a) (basis b))) ^ 2 := by
   have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
@@ -840,7 +840,7 @@ theorem normSq0S_two_eq_sum_orthonormal
   apply Finset.sum_congr rfl
   intro b _
   congr 1
-  rw [component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply]
   congr 1
   funext i
   fin_cases i <;> rfl
@@ -851,13 +851,13 @@ theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : forall i j : Idx,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (T : Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
+    (T : TensorField.Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
     |T v| <=
-      Real.sqrt (normSq0S (I := I) g x s T) *
+      Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) *
         ∏ a : Fin s, Real.sqrt (g.inner x (v a) (v a)) := by
   classical
   let := Fintype.ofFinite Idx
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
@@ -916,10 +916,10 @@ theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
       (fun j => basis.repr (v a) j * basis.repr (v a) i)]
     simp [sq]
   have hfac2 : (∑ I0 : Fin s -> Idx, T (fun a : Fin s => basis (I0 a)) ^ 2)
-      = normSq0S (I := I) g x s T := by
+      = FiberMetric.normSq0S (I := I) g x s T := by
     rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
     refine Finset.sum_congr rfl fun I0 _ => ?_
-    rw [component0S_apply]
+    rw [TensorField.Coordinates.component0S_apply]
   rw [hfac1, hfac2, mul_comm]
   refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (Real.sqrt_nonneg _)
   rw [Real.sqrt_prod Finset.univ (fun a _ =>
@@ -929,16 +929,16 @@ theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
 
 theorem abs_apply_le_of_tensor0SFiberNorm_lt (h : SmoothRiemannianMetric I M) (p : M)
     (A : TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) (δ : ℝ)
-    (hδ : tensor0SFiberNorm h p 2
+    (hδ : FiberMetric.tensor0SFiberNorm h p 2
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
         A).uncurryLeft < δ) (v w : TangentSpace I p) :
     |A v w| ≤ δ * Real.sqrt (h.inner p v v) * Real.sqrt (h.inner p w w) := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) h p
   have hb := abs_apply_le_sqrt_normSq0S (I := I) h p 2 basis hON
     (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
-      A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w)
+      A).uncurryLeft : TensorField.Tensor0SSpace 2 I p) (vec2 v w)
   have hev : (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
-      |>.comp A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w) = A v w := rfl
+      |>.comp A).uncurryLeft : TensorField.Tensor0SSpace 2 I p) (vec2 v w) = A v w := rfl
   erw [hev, Fin.prod_univ_two] at hb
   simp only [vec2, Fin.isValue, ↓reduceIte, one_ne_zero] at hb
   refine hb.trans ?_
@@ -948,9 +948,9 @@ theorem abs_apply_le_of_tensor0SFiberNorm_lt (h : SmoothRiemannianMetric I M) (p
 
 theorem abs_apply_le_sqrt_normSq_mul_prod
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (T : Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
+    (T : TensorField.Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
     |T v| <=
-      Real.sqrt (normSq0S (I := I) g x s T) *
+      Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) *
         ∏ a : Fin s, Real.sqrt (g.inner x (v a) (v a)) := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
@@ -960,5 +960,5 @@ end PointwiseCS
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates

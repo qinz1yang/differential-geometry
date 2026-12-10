@@ -24,14 +24,14 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -95,7 +95,7 @@ theorem exists_unitNormal_holonomy
     change (⟨(g.geodesicFlow p (t + ℓ)).proj, ν (t + ℓ)⟩ : TangentBundle I M) = _
     rw [hP t]
   have hcc : Continuous c := continuousOn_univ.mp
-    (DifferentialGeometry.Geometry.Collapse.continuousOn_finiteInner_of_bundle (g := g)
+    (DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuousOn_finiteInner_of_bundle (g := g)
       (b := fun t => (g.geodesicFlow p t).proj) hshift.continuousOn hν.continuousOn)
   have hconst : ∀ t, c t = c 0 := by
     intro t
@@ -181,7 +181,7 @@ theorem closedGeodesicTubeMap_smul
       ℓ * NormalCover.time σ z + ((Multiplicative.toAdd k : ℤ) : ℝ) * ℓ by ring,
     transverseShift_add_int_mul g hr hdom hper hσ, ← mul_assoc, holonomyPow_mul_self, one_mul]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 section
 
 set_option autoImplicit false
@@ -191,7 +191,7 @@ noncomputable section
 open Bundle Manifold Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -199,8 +199,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -310,7 +310,7 @@ theorem exists_unitNormal_closedGeodesic_dim_two
       (T := fun t => (g.geodesicFlow p t).snd) hT hξc hξunit hξorth (σ := σ) hσ'
   exact ⟨ν, hνc, hνu, hνo⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 

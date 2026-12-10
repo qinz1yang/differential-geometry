@@ -11,11 +11,8 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
-open Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -24,9 +21,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-theorem chartGramOp_smooth {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_smooth {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {K : Set E}
     (hK : K ⊆ interior (extChartAt I alpha).target) :
     ContDiffOn Real ∞ (chartGramOp (I := I) G alpha) (D.regular ×ˢ K) := by
@@ -34,14 +31,14 @@ theorem chartGramOp_smooth {D : RealTimeInterval}
   have hentry : ∀ i j : Fin (Module.finrank Real E),
       ContDiffOn Real ∞
         (fun p : Real × E =>
-          chartGramOnE (I := I) (G.metric p.1) alpha i j p.2)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric p.1) alpha i j p.2)
         (D.regular ×ˢ K) := by
     intro i j
     exact (hG.chartGramOnE_contDiffOn Subset.rfl alpha i j).mono
       (prod_mono_right hK)
   have hbilin : ContDiffOn Real ∞
       (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
+        DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
           ((extChartAt I alpha).symm p.2))
       (D.regular ×ˢ K) := by
     rw [contDiffOn_clm_apply]
@@ -51,16 +48,16 @@ theorem chartGramOp_smooth {D : RealTimeInterval}
     have hscalar : ContDiffOn Real ∞
         (fun p : Real × E =>
           ∑ j : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-            chartGramOnE (I := I) (G.metric p.1) alpha j k p.2 *
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun v j *
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun w k)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric p.1) alpha j k p.2 *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun v j *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun w k)
         (D.regular ×ˢ K) := by
       exact ContDiffOn.sum fun j _ => ContDiffOn.sum fun k _ =>
         ((hentry j k).mul contDiffOn_const).mul contDiffOn_const
-    simpa only [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_apply, chartGramOnE_def] using hscalar
+    simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def] using hscalar
   exact (IsCoercive.gramCLM (F := E)).contDiff.comp_contDiffOn hbilin
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 
@@ -71,41 +68,39 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private def gramBasisOp (i j : Fin (Module.finrank ℝ E)) : E →L[ℝ] E :=
-  IsCoercive.gramCLM ((DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i).smulRight (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j))
+  IsCoercive.gramCLM ((DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i).smulRight (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j))
 
 omit [I.Boundaryless] in
-private theorem chartGramOp_eq_sum_basis (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+private theorem chartGramOp_eq_sum_basis (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     (p : M) (z : ℝ × E) :
     chartGramOp G p z = ∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) (G.metric z.1) p i j z.2 • gramBasisOp (E := E) i j := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j z.2 • gramBasisOp (E := E) i j := by
   change IsCoercive.gramCLM (∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) (G.metric z.1) p i j z.2 •
-          (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i).smulRight (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j)) = _
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j z.2 •
+          (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i).smulRight (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j)) = _
   simp only [map_sum, map_smul, gramBasisOp]
 
 private theorem chartGramOp_spatial_hasFDerivAt
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
     (t : ℝ) {x : E} (hx : x ∈ (extChartAt I p).target) :
     HasFDerivAt (fun y : E => chartGramOp G p (t, y))
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (fderiv ℝ (chartGramOnE (I := I) (G.metric t) p i j) x).smulRight
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric t) p i j) x).smulRight
           (gramBasisOp (E := E) i j)) x := by
   have hd (i j : Fin (Module.finrank ℝ E)) :=
-    ((chartGramOnE_contDiffOn (I := I) (G.metric t) p i j).contDiffAt
+    ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (G.metric t) p i j).contDiffAt
       ((isOpen_extChartAt_target (I := I) p).mem_nhds hx)).differentiableAt (by simp)
   have h := HasFDerivAt.fun_sum (u := Finset.univ) fun i _ =>
     HasFDerivAt.fun_sum (u := Finset.univ) fun j _ =>
@@ -114,16 +109,16 @@ private theorem chartGramOp_spatial_hasFDerivAt
     chartGramOp_eq_sum_basis G p (t, y))
 
 theorem chartGramOp_spatial_fderiv_continuousOn
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
     {U : Set (ℝ × E)} (hU : ∀ z ∈ U, z.2 ∈ (extChartAt I p).target)
     (hentry : ∀ i j : Fin (Module.finrank ℝ E), ContinuousOn
       (fun z : ℝ × E => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (G.metric z.1) p i j) z.2) U) :
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j) z.2) U) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (fun y : E => chartGramOp G p (z.1, y)) z.2) U := by
   have hd (i j : Fin (Module.finrank ℝ E)) : ContinuousOn
       (fun z : ℝ × E => fderiv ℝ
-        (chartGramOnE (I := I) (G.metric z.1) p i j) z.2) U := by
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j) z.2) U := by
     rw [continuousOn_clm_apply]
     intro w
     have h := (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 1 => E) ℝ
@@ -133,7 +128,7 @@ theorem chartGramOp_spatial_fderiv_continuousOn
       exact (iteratedFDeriv_one_apply (fun _ : Fin 1 => w)).symm
   have hterm (i j : Fin (Module.finrank ℝ E)) : ContinuousOn
       (fun z : ℝ × E =>
-        (fderiv ℝ (chartGramOnE (I := I) (G.metric z.1) p i j) z.2).smulRight
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j) z.2).smulRight
           (gramBasisOp (E := E) i j)) U := by
     rw [continuousOn_clm_apply]
     intro w
@@ -145,8 +140,8 @@ theorem chartGramOp_spatial_fderiv_continuousOn
 
 omit [I.Boundaryless] in
 theorem chartGramOp_spatial_fderiv_eq
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {t : ℝ} {x : E} (ht : t ∈ D.regular)
     (hx : x ∈ interior (extChartAt I p).target) :
     fderiv ℝ (fun y : E => chartGramOp G p (t, y)) x =
@@ -160,6 +155,6 @@ theorem chartGramOp_spatial_fderiv_eq
     (hasFDerivAt_const (𝕜 := ℝ) (x := x) (c := t)).prodMk (hasFDerivAt_id x)
   exact (hd.hasFDerivAt.comp x hi).fderiv
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end

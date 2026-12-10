@@ -23,12 +23,12 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Groups
 
 def IndecomposableNoncyclic (H : Type*) [Group H] : Prop :=
-  DifferentialGeometry.GroupTheory.FreelyIndecomposable H ∧ ¬ IsCyclic H
+  DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable H ∧ ¬ IsCyclic H
 
 theorem IndecomposableNoncyclic.of_mulEquiv {G H : Type*} [Group G] [Group H]
     (h : IndecomposableNoncyclic G) (e : G ≃* H) : IndecomposableNoncyclic H :=
@@ -38,7 +38,7 @@ theorem indecomposableNoncyclic_torus (t : Torus) :
     IndecomposableNoncyclic (FundamentalGroup Torus t) := by
   let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
     torusFundamentalGroup
-  exact ⟨DifferentialGeometry.GroupTheory.commutative_freelyIndecomposable _
+  exact ⟨DifferentialGeometry.Topology.Algebra.Group.FreeProduct.commutative_freelyIndecomposable _
       (DifferentialGeometry.Topology.commute_torus t),
     fun hc => not_isCyclic_prod_of_infinite_nontrivial (Multiplicative ℤ) (Multiplicative ℤ)
       (e.isCyclic.mp hc)⟩
@@ -137,9 +137,9 @@ theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
     cases i
     · exact hUfi.preimage hUX _
     · exact hVfi.preimage hVX _
-  have hPI : DifferentialGeometry.GroupTheory.FreelyIndecomposable (fundamentalGroupAmalgamatedProduct
+  have hPI : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (fundamentalGroupAmalgamatedProduct
       (Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) (Subtype.val ⁻¹' V) x₀.1 x₀.2) :=
-    DifferentialGeometry.GroupTheory.freelyIndecomposable_pushout _ hφ (fun i => (hG i).1) (fun i => (hG i).2)
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.freelyIndecomposable_pushout _ hφ (fun i => (hG i).1) (fun i => (hG i).2)
   let e := fundamentalGroupEquivAmalgamatedProduct _ _ hU'o hV'o hcov x₀.1 x₀.2
   let u₀ : ↑(U ∩ V) := ⟨f t₀, hf t₀⟩
   have hX : IndecomposableNoncyclic (FundamentalGroup (U ∪ V : Set M) x₀.1) :=
@@ -220,7 +220,7 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
   let u₀ : ↑(A ∩ V) := ⟨f₀ t₀, hf₀ t₀⟩
   have hX : IndecomposableNoncyclic (FundamentalGroup (A ∪ V : Set M)
       ((subsetToAmbient _) (interToLeft _ _ K.base))) :=
-    ⟨(DifferentialGeometry.GroupTheory.freelyIndecomposable_hnnExtension K.edgePairing hG.1 hG.2).of_mulEquiv
+    ⟨(DifferentialGeometry.Topology.Algebra.Group.FreeProduct.freelyIndecomposable_hnnExtension K.edgePairing hG.1 hG.2).of_mulEquiv
       K.equivExtension.symm,
       DifferentialGeometry.Topology.Group.not_isCyclic_of_injective
         (FundamentalGroup.map (pi1InclusionMap hpi.1) (interToLeft A V u₀))
@@ -231,4 +231,4 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
 
 end Regions
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

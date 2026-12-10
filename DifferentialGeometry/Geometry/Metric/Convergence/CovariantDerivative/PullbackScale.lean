@@ -9,11 +9,11 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 universe uE uH u
 
@@ -26,19 +26,19 @@ theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M)
     (hc : 0 < c) (ψ : M ≃ₘ⟮I, I⟯ M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (q : ℕ) (x : M) :
-    tensor02CovDerivNormWith q (Metric.Convergence.pullbackTensor02FieldCross ψ A)
-        (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
-        (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) x =
+    Bounds.tensor02CovDerivNormWith q (Metric.Convergence.pullbackTensor02FieldCross ψ A)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) x =
       (Real.sqrt c)⁻¹ ^ (q + 2) *
-        Real.sqrt (normSq0S g (ψ x) (2 + q) (iterCov g 2 A q (ψ x))) := by
+        Real.sqrt (TensorInner.FiberMetric.normSq0S g (ψ x) (2 + q) (iterCov g 2 A q (ψ x))) := by
   classical
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross,
     tensor02CovDerivNormWith_scaleMetric g g c c hc hc A q (ψ x)]
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g (ψ x)
-  rw [tensor02CovDerivNormWith_eq_iterCov (I := I) A g q basis
-    (Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (ψ x)
+  rw [Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov (I := I) A g q basis
+    (TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

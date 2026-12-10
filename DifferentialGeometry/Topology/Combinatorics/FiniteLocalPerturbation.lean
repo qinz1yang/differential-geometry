@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.Combinatorics
 
 theorem exists_finite_local_perturbation
     {A ι : Type*} [Finite ι] (C : A → A → ℝ → Prop) (P : A → Prop) (T : ι → A → Prop)
@@ -47,4 +47,4 @@ theorem exists_finite_local_perturbation
     (min_le_right _ _)
   exact ⟨g, hg, hmono (min_le_left _ _) hgC, fun i => hgT i (Finset.mem_univ i)⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.Combinatorics

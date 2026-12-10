@@ -10,7 +10,7 @@ noncomputable section
 open CovariantDerivative
 open scoped Bundle Manifold ContDiff
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -42,7 +42,7 @@ theorem homBundleCovariantDerivativeGen_exteriorPower_map
     letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
     let D := (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k
-    homBundleCovariantDerivativeGen I M _ _ _ _ D (cov.exteriorPower k)
+    HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D (cov.exteriorPower k)
       (fun y => _root_.exteriorPower.mapContinuousLinearMap k (φ y).toContinuousLinearMap) = 0 := by
   let : ∀ z, FiniteDimensional ℝ (V₁ z) := fun z => VectorBundle.finiteDimensional ℝ F₁ V₁ z
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
@@ -67,7 +67,7 @@ theorem homBundleCovariantDerivativeGen_exteriorPower_map
   have hQ := Bundle.ExteriorPower.contMDiff_mapContinuousLinearMap k 1
     (fun y => (φ y).toContinuousLinearMap) hφ
   rw [← hY, ← hZ]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M _ _ _ _ _ _ _
+  rw [HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M _ _ _ _ _ _ _
     ((hQ x).mdifferentiableAt one_ne_zero) Z.mdifferentiableAt Y.mdifferentiableAt]
   change cov.exteriorPower k
       (fun y => _root_.exteriorPower.map k (φ y).toLinearEquiv.toLinearMap (Y y)) x (Z x) -
@@ -101,10 +101,10 @@ theorem map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
       let D := (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k
       let C := cov.exteriorPower k
       (Q x).toContinuousLinearMap.comp
-          (homBundleCovariantDerivativeGen I M _ _ _ _ D D
+          (HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D D
             (fun y => (Q y).symm.toContinuousLinearMap.comp
               ((A y).comp (Q y).toContinuousLinearMap)) x X) =
-        (homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
+        (HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
           (Q x).toContinuousLinearMap := by
   let : ∀ z, FiniteDimensional ℝ (V₁ z) := fun z => VectorBundle.finiteDimensional ℝ F₁ V₁ z
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
@@ -134,7 +134,7 @@ theorem map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
   have hQx := (hQ x).mdifferentiableAt one_ne_zero
   have hQinvx := (hQinv x).mdifferentiableAt one_ne_zero
   have hp := homBundleCovariantDerivativeGen_exteriorPower_map φ hφ cov k
-  exact map_homBundleCovariantDerivativeGen_conjugate_of_parallel D C Q A x
+  exact HomBundle.map_homBundleCovariantDerivativeGen_conjugate_of_parallel D C Q A x
     hQx hQinvx hA hp X
 
 theorem homBundleCovariantDerivativeGen_exteriorPower_conjugate
@@ -161,11 +161,11 @@ theorem homBundleCovariantDerivativeGen_exteriorPower_conjugate
       let Q := fun y => _root_.exteriorPower.mapContinuousLinearEquiv k (φ y)
       let D := (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k
       let C := cov.exteriorPower k
-      homBundleCovariantDerivativeGen I M _ _ _ _ D D
+      HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D D
           (fun y => (Q y).symm.toContinuousLinearMap.comp
             ((A y).comp (Q y).toContinuousLinearMap)) x X =
         (Q x).symm.toContinuousLinearMap.comp
-          ((homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
+          ((HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
             (Q x).toContinuousLinearMap) := by
   let : ∀ z, FiniteDimensional ℝ (V₁ z) := fun z => VectorBundle.finiteDimensional ℝ F₁ V₁ z
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
@@ -181,4 +181,4 @@ theorem homBundleCovariantDerivativeGen_exteriorPower_conjugate
   exact (ContinuousLinearEquiv.eq_toContinuousLinearMap_symm_comp _ _).mpr
     (map_homBundleCovariantDerivativeGen_exteriorPower_conjugate φ hφ cov k A x hA X)
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.TensorNabla

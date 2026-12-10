@@ -18,8 +18,8 @@ namespace Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -29,8 +29,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
@@ -88,7 +88,7 @@ theorem halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
     intro q hq
     have hdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist pt) q :=
       (hsmooth.contMDiffAt (hS.mem_nhds hq)).mdifferentiableAt (by simp)
-    exact grad_halfSqDist_min (I := I) g hEnorm q pt (V q) (hexp q hq) (hlen q hq) hdiff
+    exact HalfSquaredDistance.grad_halfSqDist_min (I := I) g hEnorm q pt (V q) (hexp q hq) (hlen q hq) hdiff
   refine ⟨hhalf, hgrad, ?_⟩
   intro q hq v w
   have hneg_at : MDifferentiableAt I I.tangent (T% (fun z : M => -V z)) q := by

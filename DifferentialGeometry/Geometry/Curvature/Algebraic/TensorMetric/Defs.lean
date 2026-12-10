@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
@@ -32,7 +32,7 @@ omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     Tensor04At (I := I) (M := M) x →ₗ[Real]
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
   MetricFiberData.submoduleProjection
-    (tensor0SMetricData (I := I) g x 4)
+    (TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 4)
     (algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
 
 omit [SigmaCompactSpace M] in

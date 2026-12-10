@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
@@ -23,15 +23,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem historyCanonicalSupply_mono_all {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_mono_all {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 C1' C2' : ℝ}
     (h : HistoryCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     HistoryCanonicalSupply F ρ ε' C1' C2' :=
   historyCanonicalSupply_mono
-    (fun n t x hx => ObservedHistory.exists_witness_monoEps hε hsmall (h n t x hx)) h1 h2
+    (fun n t x hx => EventData.ObservedHistory.exists_witness_monoEps hε hsmall (h n t x hx)) h1 h2
 
-theorem historyCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_monoEps {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 : ℝ}
     (h : HistoryCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11) :
     HistoryCanonicalSupply F ρ ε' C1 C2 :=
@@ -44,14 +44,14 @@ theorem p6FineEta_lt_eleventh (Γ : ClosedBirthConstants) :
   linarith
 
 def FineOf (Γf Γ : ClosedBirthConstants) : Prop :=
-  Γf.epsilon ≤ p6FineEta Γ.epsilon ∧ surgeryFirstCeiling.{u} Γf ≤ surgeryFirstCeiling.{u} Γ ∧
-    surgerySecondCeiling.{u} Γf ≤ surgerySecondCeiling.{u} Γ ∧ Γf.Ctime ≤ Γ.Ctime
+  Γf.epsilon ≤ p6FineEta Γ.epsilon ∧ DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ∧
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ∧ Γf.Ctime ≤ Γ.Ctime
 
 def coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc) (h1 : εc < 1 / 100)
     (hcone : εc ≤ coneAccuracy) : ClosedBirthConstants where
   epsilon := εc
-  C1 := surgeryFirstCeiling.{u} Γf
-  C2 := surgerySecondCeiling.{u} Γf
+  C1 := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf
+  C2 := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf
   C1s := Γf.C1s
   C2s := Γf.C2s
   Cs := Γf.Cs
@@ -61,8 +61,8 @@ def coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc) (h1 : εc 
   Cgrad := Γf.Cgrad
   epsilon_pos := h0
   epsilon_small := h1
-  C1_ge_one := one_le_first_ceiling.{u} Γf
-  C2_ge_one := one_le_second_ceiling.{u} Γf
+  C1_ge_one := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_first_ceiling.{u} Γf
+  C2_ge_one := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_second_ceiling.{u} Γf
   C1spatial_ge_one := Γf.C1spatial_ge_one
   C2spatial_ge_one := Γf.C2spatial_ge_one
   Cs_ge_one := Γf.Cs_ge_one
@@ -75,11 +75,11 @@ theorem fineOf_coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc)
     FineOf.{u} Γf (coarsenTo.{u} Γf εc h0 h1 hcone) := by
   refine ⟨hf, ?_, ?_, le_rfl⟩
   · exact (le_max_left _ _ :
-      surgeryFirstCeiling.{u} Γf ≤ strongC1.{u} εc (surgeryFirstCeiling.{u} Γf)).trans
-      (strongC1_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ strongC1.{u} εc (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf)).trans
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.strongC1_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
   · exact (le_max_left _ _ :
-      surgerySecondCeiling.{u} Γf ≤ strongC2.{u} εc (surgerySecondCeiling.{u} Γf) Γf.Cgrad).trans
-      (strongC2_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ strongC2.{u} εc (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf) Γf.Cgrad).trans
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.strongC2_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
 
 theorem FineOf.epsilon_le {Γf Γ : ClosedBirthConstants} (h : FineOf.{u} Γf Γ) :
     Γf.epsilon ≤ Γ.epsilon := by
@@ -94,11 +94,11 @@ theorem coarseFine_le_p6BadC (Γ : ClosedBirthConstants) :
     (le_max_left _ _ : p6FineC.{u} Γ.epsilon ≤ p6BadC.{u} Γ)
 
 theorem firstCeiling_le_badPointConstant (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
 theorem secondCeiling_le_badPointConstant (Γ : ClosedBirthConstants) :
-    surgerySecondCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
 def enlargedFirstClosedTermThreshold (Γ : ClosedBirthConstants) : ℝ :=
@@ -128,27 +128,27 @@ theorem badPointConstant_le_badPointCeilingC1 (Γ : ClosedBirthConstants) :
 theorem badPointConstant_le_badPointCeilingC2 (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} enlargedSecondClosedTermThreshold.{u} Γ := by
   have h := bad_le Γ
-  have h1 := (one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)
+  have h1 := (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)
   linarith
 
 theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γf P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus T) (hfine : FineOf.{u} Γf Γ)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t)
-    {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC1 : surgeryFirstCeiling.{u} Γ ≤ C1) (hC2 : surgerySecondCeiling.{u} Γ ≤ C2)
+    {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC1 : DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ C1) (hC2 : DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ C2)
     (hCt : Γ.Ctime ≤ Ctime) :
     AntitoneOn q.neckRadius (Ici 0) ∧
       HistoryCanonicalSupply F q.neckRadius Γ.epsilon C1 C2 ∧
       HistoryCanonicalSupply F q.neckRadius (p6FineEta Γ.epsilon)
         (p6BadC.{u} Γ) (p6BadC.{u} Γ) ∧
       TimeDerivativeSupply F q.neckRadius Ctime := by
-  have hf1 : max Γf.C1s Γf.Cbirth ≤ surgeryFirstCeiling.{u} Γ :=
-    (Surgery.oldC1_le.{u} Γf).trans hfine.2.1
-  have hf2 : max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ)) ≤ surgerySecondCeiling.{u} Γ :=
-    (Surgery.oldC2_le.{u} Γf).trans hfine.2.2.1
+  have hf1 : max Γf.C1s Γf.Cbirth ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ :=
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC1_le.{u} Γf).trans hfine.2.1
+  have hf2 : max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ)) ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ :=
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC2_le.{u} Γf).trans hfine.2.2.1
   obtain ⟨hanti, hcanf, hTD⟩ := outerSupply_of_scrsPlus hS F q hF hq (hf1.trans hC1)
     (hf2.trans hC2) (hfine.2.2.2.trans hCt)
   have hfineLt := p6FineEta_lt_eleventh Γ
@@ -161,7 +161,7 @@ theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConsta
   exact historyCanonicalSupply_monoEps hcan₁ hfine.1 hfineLt
 
 theorem hcan1_of_scrsPlus_fine {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γf P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus T) (hfine : FineOf.{u} Γf Γ)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
@@ -169,13 +169,13 @@ theorem hcan1_of_scrsPlus_fine {pB : CutoffParameters} {Γ Γf : ClosedBirthCons
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) :
     HistoryCanonicalSupply F q.neckRadius (p6FineEta Γ.epsilon)
       (p6BadC.{u} Γ) (p6BadC.{u} Γ) :=
-  (outerSupply_twoLevel hS hfine F q hF hq (le_refl (surgeryFirstCeiling.{u} Γ))
-    (le_refl (surgerySecondCeiling.{u} Γ)) (le_refl Γ.Ctime)).2.2.1
+  (outerSupply_twoLevel hS hfine F q hF hq (le_refl (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ))
+    (le_refl (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ)) (le_refl Γ.Ctime)).2.2.1
 
-def HSpineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def HSpineTwoLevel (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ, (∀ Γ Γf, 0 < εsp Γ Γf) ∧
     ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
-    ∀ (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    ∀ (S : History.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters),
     F.tower = S.tower →
     (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
@@ -187,7 +187,7 @@ def HSpineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         q.neckRadius t ≤ r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -200,12 +200,12 @@ def HSpineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
           (A * r),
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
-            ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
       LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
         (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
       LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A
 
-def hasTwoLevelCanonicalLateCore (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def hasTwoLevelCanonicalLateCore (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ, (∀ Γ Γf, 0 < εP6 Γ Γf) ∧
     ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
     Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →
@@ -222,15 +222,15 @@ def hasTwoLevelCanonicalLateCore (P : OrientedThreeStage.{u}) (g : P.Metric) : P
     CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
       (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
 
-def GapTop7Statement (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def GapTop7Statement (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   HSpineTwoLevel.{u} P g → hasTwoLevelCanonicalLateCore.{u} P g → enhancedSurgeryFullExistence P g
 
-def HpbaseTwoLevel (εW : ℝ) (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def HpbaseTwoLevel (εW : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
     Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ εW ∧
     Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ εW ∧
     ∀ εReserve : ℝ, 0 < εReserve →
-    ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
+    ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γf P g 1),
       prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
       collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
@@ -242,12 +242,12 @@ def epsCoarse (εW : ℝ) : ℝ :=
 theorem epsCoarse_pos {εW : ℝ} (hεW : 0 < εW) : 0 < epsCoarse.{u} εW :=
   lt_min (by norm_num) (lt_min coneAccuracy_pos (lt_min fullNeckAccuracy_pos hεW))
 
-theorem hpbaseTwoLevel_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hpbaseTwoLevel_of_accuracy (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hacc : ∀ εcap : ℝ, 0 < εcap →
       ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧
         Γ.epsilon ≤ εcap ∧
         ∀ εReserve : ℝ, 0 < εReserve →
-        ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+        ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
           prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
           prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
           collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
@@ -269,16 +269,16 @@ theorem hpbaseTwoLevel_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric)
     fineOf_coarsenTo Γf _ hc0 hc1 hccone (hfcap.trans (min_le_right _ _)), hcs, hcW, hfs,
     hfcap.trans (min_le_left _ _), hmake⟩
 
-theorem hpbaseTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hpbaseTwoLevel (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     HpbaseTwoLevel.{u} epsW.{u} P g :=
   hpbaseTwoLevel_of_accuracy P g (hpbase_accuracy P g) epsW.{u}
     epsW_pos.{u}
 
 theorem enhanced_surgery_full_existence_of_chain_and_cone {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε ≤ coneAccuracy ∧

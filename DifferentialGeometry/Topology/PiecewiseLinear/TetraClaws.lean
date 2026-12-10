@@ -17,7 +17,7 @@ universe u
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
-namespace SimplicialComplex
+namespace TetraClaws
 
 variable {K : Geometry.SimplicialComplex ℝ Ea}
 
@@ -161,7 +161,7 @@ theorem not_mem_claw_and_mem_claw {t : Finset Ea} (ht : t ∈ K.faces) {a b c d 
   · exact h₁d (hone hd hb ha hab.symm (hsymm h₁) h₂)
   · exact h₂b (hone hb hd hc hcd.symm h₁ (hsymm h₂))
 
-end SimplicialComplex
+end TetraClaws
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
@@ -185,7 +185,7 @@ theorem CutFrame.mem_segment_of_mem_segment_of_ne_of_incident
   have hface : ∀ {a b : Ea}, a ∈ t → b ∈ t → ({a, b} : Finset Ea) ∈ 𝒦.complex.faces := fun ha hb =>
     𝒦.complex.down_closed ht (Finset.insert_subset ha (Finset.singleton_subset_iff.mpr hb))
       (Finset.insert_nonempty _ _)
-  have hmeet := SimplicialComplex.segment_inter_segment_subset (hface hu hv) (hface hu' hv')
+  have hmeet := TetraClaws.segment_inter_segment_subset (hface hu hv) (hface hu' hv')
     ⟨hp, hpseg⟩
   have hin : ∀ {a b : Ea}, a ∉ ({u', v'} : Set Ea) →
       ({a, b} : Set Ea) ∩ {u', v'} ⊆ {b} := by

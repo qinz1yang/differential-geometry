@@ -8,10 +8,10 @@ noncomputable section
 open Set Filter
 open scoped ContDiff _root_.Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Local
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -29,7 +29,7 @@ theorem exists_curve_of_metricFamily_spray
   obtain ⟨U, _hU, hzU, Φ, hΦ0, _hΦsm, hΦd, _hΦmem⟩ := hlocal z₀ (mem_singleton z₀)
   exact ⟨ε, hε, fun t => Φ (z₀, t), hΦ0 z₀ hzU, fun t ht => hΦd z₀ hzU t ht⟩
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Local

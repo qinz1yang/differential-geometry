@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,7 +12,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -22,8 +22,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (hcs : c < s) (U : Set P.Carrier)
     (hgradient : ∀ x ∈ U, ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen)
     (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.metric t) x.val
@@ -50,8 +50,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs, hbase,
     L.eventually_riemannianEDistOf_lt x y hdist, hU] with t ht hct hb hd hUt
   have hgrad (w : P.Carrier) (hwU : w ∈ U) (hw : 2 * (2 * Q) ≤ G.flow.scalar t w)
-      (v : TangentSpace ThreeModel w) :
-      |scalarDifferential G.flow t w v| ≤
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w) :
+      |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t w v| ≤
         2 * C * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
           Real.sqrt ((G.flow.metric t).inner w v v) := by
     have hhigh : q < G.flow.scalar t w := by linarith
@@ -74,18 +74,18 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     nlinarith [DifferentialGeometry.Geometry.Metric.one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three,
       hCR]
   have hgrad' : ∀ w ∈ U, 2 * (2 * Q) ≤ G.flow.scalar t w →
-      ∀ v : TangentSpace ThreeModel w,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w,
         |(NormedSpace.fromTangentSpace (G.flow.scalar t w))
-          (mfderiv ThreeModel (modelWithCornersSelf ℝ ℝ) (G.flow.scalar t) w v)| ≤
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel (modelWithCornersSelf ℝ ℝ) (G.flow.scalar t) w v)| ≤
           2 * (C : ℝ) * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
             Real.sqrt ((G.flow.metric t).inner w v v) := by
     intro w hwU hw v
-    change |DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.scalarDifferential
+    change |DifferentialGeometry.RicciFlow.Evolution.Curvature.scalarDifferential
       G.flow t w v| ≤ _
     exact hgrad w hwU hw v
   have hh := DifferentialGeometry.Geometry.Metric.le_on_ball_of_gradient_bound_on_open
-    (I := ThreeModel) (M := P.Carrier) (g := G.flow.metric t) (f := G.flow.scalar t)
-    (scalarSmoothOfSolution G.flow t) C.coe_nonneg htwoQ hrad hsmall U hUt hgrad'
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) (g := G.flow.metric t) (f := G.flow.scalar t)
+    (RicciFlow.scalarSmoothOfSolution G.flow t) C.coe_nonneg htwoQ hrad hsmall U hUt hgrad'
     hb.le hd.le
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh
@@ -95,8 +95,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_local
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (U : Set P.Carrier)
     (hgradient : ∀ x ∈ U, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
           Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen)
     (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.metric t) x.val
@@ -109,4 +109,4 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_local
   L.scalar_le_on_small_ball_of_gradient_bound_on_time_window_local C hQ hqQ G.lt U
     (fun x hx t ht _ => hgradient x hx t ht) x hU hx y hy
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

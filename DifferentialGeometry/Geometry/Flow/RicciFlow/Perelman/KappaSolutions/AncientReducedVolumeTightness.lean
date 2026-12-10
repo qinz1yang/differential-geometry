@@ -12,11 +12,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped ContDiff ENNReal _root_.Topology
 
@@ -25,7 +24,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance AncientReducedVolumeTightness.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance AncientReducedVolumeTightness.instChartedSpaceM : ChartedSpace H F.M := F.charted
@@ -72,7 +71,7 @@ private theorem rescaled_ricci_nonnegative
   apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
     (F.S.metric (-tau)) x).mpr
   intro n c a b
-  simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
     hF.nonnegativeCurvatureOperator (-tau) (neg_nonpos.mpr htau.le) x n c a b
 
 theorem ancient_lintegral_exp_neg_redLength_tail_le
@@ -88,7 +87,7 @@ theorem ancient_lintegral_exp_neg_redLength_tail_le
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
   let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))

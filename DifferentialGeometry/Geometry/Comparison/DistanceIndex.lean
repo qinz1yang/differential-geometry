@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+
 public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -16,13 +18,13 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Exponential
-open Variation
-open CovariantDerivativeAlong
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -31,8 +33,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -40,7 +42,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) (L : Real)
     (hL : 0 < L)
     (hu : g.inner p u u = 1)
@@ -49,9 +51,9 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
       ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
       η 0 = p →
       η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g
+      Variation.Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
+        Variation.Curve.arcLength (I := I) g η 0 L)
     (F : Fin (Module.finrank Real E - 1) →
       ∀ t : Real, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p u t))
     (hFdiff : ∀ i, ∀ t ∈ Set.Icc (0 : Real) L,
@@ -71,53 +73,53 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-    let J := intrinsicJacobi (I := I) g hEnorm p u w
+    let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
     let c := perpCoeff (I := I) g F J L
     let V := fun s => perpFrameLift (I := I) F (fun q => φ q • c) s
     g.inner (γ L) (covDerivAlong (I := I) g γ J L) (J L) ≤
-      indexForm (I := I) g γ 0 L V V := by
+      Variation.SecondVariation.indexForm (I := I) g γ 0 L V V := by
   classical
   dsimp only
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ t, TangentSpace I (γ t) :=
-    intrinsicJacobi (I := I) g hEnorm p u w
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
   let DJ : ∀ t, TangentSpace I (γ t) :=
     fun t => covDerivAlong (I := I) g γ J t
   have hγ_smooth : ContMDiff 𝓘(Real, Real) I ∞ γ := by
     apply contMDiffOn_univ.mp
-    refine Geodesic.isGeodesicOn_contMDiffOn_infty
+    refine Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := I) g isOpen_univ ?_ ?_
     · exact
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u).isGeodesicOn
           Set.univ
     · exact
         (intrinsicGeodesic_continuous (I := I) g hEnorm p u).continuousOn
-  have hgeo : Geodesic.IsGeodesic (I := I) g γ := by
+  have hgeo : Geodesic.Equation.IsGeodesic (I := I) g γ := by
     simpa only [γ] using
       intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
   have hUnit : ∀ t ∈ Set.Icc (0 : Real) L,
       g.inner (γ t) (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t) = 1 := by
     intro t _
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t).trans hu
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t).trans hu
   have hJdiff : ∀ t, DifferentiableAt Real
       (chartRepAt (I := I) γ J t) t := by
     intro t
     simpa only [γ, J] using
-      (intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
+      (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
   have hDJdiff : ∀ t, DifferentiableAt Real
       (chartRepAt (I := I) γ DJ t) t := by
     intro t
     simpa only [γ, J, DJ] using
-      (intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
-  have hJac : IsJacobiAlong (I := I) g γ J := by
+      (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
+  have hJac : Variation.Jacobi.IsJacobiAlong (I := I) g γ J := by
     rw [show γ = fun t =>
       intrinsicGeodesic (I := I) g hEnorm p u t by rfl]
     with_unfolding_all exact
-      (intrinsic_jacobi (I := I) g hEnorm p (u : E) (w : E))
+      (Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (w : E))
   have hJ0 : J 0 = 0 := by
     simpa only [γ, J] using
-      intrinsicJacobi_zero (I := I) g hEnorm p u w
+      Exponential.Variation.intrinsicJacobi_zero (I := I) g hEnorm p u w
   have hJperp : ∀ t,
       g.inner (γ t) (J t) (curveVelocity (I := I) γ t) = 0 := by
     intro t
@@ -127,22 +129,22 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
       simp
     · rw [g.symm (γ t) (J t) (curveVelocity (I := I) γ t)]
       simpa only [γ, J] using
-        intrinsicJacobi_perp_ne (I := I) g hEnorm p u w ht huw
+        Exponential.Variation.intrinsicJacobi_perp_ne (I := I) g hEnorm p u w ht huw
   let f : Real → Real → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from (u : E) + s • (w : E)) t
-  have hf : IsSmoothVariation (I := I) f := by
+  have hf : Variation.Coordinates.IsSmoothVariation (I := I) f := by
     change ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : Nat)
       (fun q : Real × Real =>
         intrinsicGeodesic (I := I) g hEnorm p (u + q.1 • w) q.2)
     with_unfolding_all exact
-      ((intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E)).of_le
+      ((Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E)).of_le
         ENat.LEInfty.out)
   have hf_infty : ContMDiff
       (𝓘(Real, Real).prod 𝓘(Real, Real)) I ∞
       (fun q : Real × Real => f q.1 q.2) := by
     with_unfolding_all exact
-      (intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E))
+      (Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E))
   have hJ_bundle : ContMDiff 𝓘(Real, Real) I.tangent ∞
       (fun t => TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) (γ t) (J t)) := by
@@ -154,7 +156,7 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
           J := by
       funext t
       with_unfolding_all rfl
-    have hraw := varField_smooth (I := I) f hf_infty
+    have hraw := Variation.Field.varField_smooth (I := I) f hf_infty
     refine hraw.congr fun t => ?_
     refine TotalSpace.ext (congrFun hbase t).symm ?_
     exact heq_of_eq (congrFun hfield t).symm
@@ -248,8 +250,8 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
     perpLift_zero (I := I) e d 0 hd0
   have hDL : D L = 0 :=
     perpLift_zero (I := I) e d L hdL
-  have hD_nonneg : 0 ≤ indexForm (I := I) g γ 0 L D D :=
-    indexForm_nonneg_of_minimising_geodesic
+  have hD_nonneg : 0 ≤ Variation.SecondVariation.indexForm (I := I) g γ 0 L D D :=
+    Variation.SecondVariation.indexForm_nonneg_of_minimising_geodesic
       (I := I) g γ L D hL.le
       (hD_bundle.of_le
         (show (8 : ℕ∞ω) ≤ (∞ : ℕ∞ω) from ENat.LEInfty.out))
@@ -302,7 +304,7 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
       g.inner (γ L) (DJ L) (curveVelocity (I := I) γ L) = 0 := by
     rw [g.symm (γ L)]
     simpa only [γ, J, DJ] using
-      intrinsicJacobi_dperp (I := I) g hEnorm p u w hL.ne' huw
+      Exponential.Variation.intrinsicJacobi_dperp (I := I) g hEnorm p u w hL.ne' huw
   have hJ_expand : perpFrameLift (I := I) e y L = J L :=
     perpLift_coeff (I := I) g e J L (by simp)
       (hspeed L ⟨hL.le, le_rfl⟩)
@@ -327,7 +329,7 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
   have hdz : deriv z = dz := funext fun t => (hz_deriv t).deriv
   rw [hdz] at hindex_z
   change g.inner (γ L) (DJ L) (J L) ≤
-    indexForm (I := I) g γ 0 L
+    Variation.SecondVariation.indexForm (I := I) g γ 0 L
       (fun t => perpFrameLift (I := I) e z t)
       (fun t => perpFrameLift (I := I) e z t)
   rw [hinner_coeff, hindex_z, ← hindex_y]
@@ -335,7 +337,7 @@ theorem intrinsicJacobi_endpoint_indexForm_le_of_minimizing
 
 private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p)
     (w : Fin (Module.finrank Real E - 1) → TangentSpace I p) (L : Real)
     (hL : 0 < L)
@@ -345,9 +347,9 @@ private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
       ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
       η 0 = p →
       η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g
+      Variation.Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
+        Variation.Curve.arcLength (I := I) g η 0 L)
     (F : Fin (Module.finrank Real E - 1) →
       ∀ t : Real, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p u t))
     (hFdiff : ∀ i, ∀ t ∈ Set.Icc (0 : Real) L,
@@ -364,11 +366,11 @@ private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
     (hFbundle : ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
       (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (intrinsicGeodesic (I := I) g hEnorm p u t) (F i t)))
-    (hJ : ∀ i, intrinsicJacobi (I := I) g hEnorm p u (w i) L = F i L)
+    (hJ : ∀ i, Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (w i) L = F i L)
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-    let J := fun i => intrinsicJacobi (I := I) g hEnorm p u (w i)
+    let J := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (w i)
     (∑ i, g.inner (γ L) (covDerivAlong (I := I) g γ (J i) L) (J i L)) ≤
       ∫ t in (0 : Real)..L,
         ((Module.finrank Real E - 1 : Real) * deriv φ t ^ 2 -
@@ -377,7 +379,7 @@ private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
   classical
   dsimp only
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-  let J := fun i => intrinsicJacobi (I := I) g hEnorm p u (w i)
+  let J := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (w i)
   let y : Fin (Module.finrank Real E - 1) →
       Real → EuclideanSpace Real (Fin (Module.finrank Real E - 1)) :=
     fun i t => φ t • EuclideanSpace.single i (1 : Real)
@@ -404,7 +406,7 @@ private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
       F hFdiff hFpar hFON hFperp hFbundle φ hφ hφ0 hφL
     dsimp only at h
     change g.inner (γ L) (covDerivAlong (I := I) g γ (J i) L) (J i L) ≤
-      indexForm (I := I) g γ 0 L
+      Variation.SecondVariation.indexForm (I := I) g γ 0 L
         (fun t => perpFrameLift (I := I) F
           (fun q => φ q • perpCoeff (I := I) g F (J i) L) t)
         (fun t => perpFrameLift (I := I) F
@@ -439,29 +441,29 @@ private theorem sum_intrinsicJacobi_endpoint_deriv_le_weighted_ricci
   have ht' : t ∈ Icc (0 : Real) L := by simpa [uIcc_of_le hL.le] using ht
   have hunit : g.inner (γ t) (curveVelocity (I := I) γ t)
       (curveVelocity (I := I) γ t) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t).trans hu
   simpa only [y, dy, γ, curveVelocity, DifferentialGeometry.Analysis.ODE.indexIntegrand] using
-    sum_indexIntegrand_eq_weighted_ricci (I := I) g γ F t (φ t) (deriv φ t)
+    Variation.sum_indexIntegrand_eq_weighted_ricci (I := I) g γ F t (φ t) (deriv φ t)
       hunit (hFON t ht') (hFperp t ht')
 
 theorem branchHess_intrinsicJacobi_eq_endpoint
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) (L : Real)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hL : 0 < L) (hu : g.inner p u u = 1)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈ B.hom.source)
     (huw : g.inner p u w = 0) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
-    let J := intrinsicJacobi (I := I) g hEnorm p u w
-    hessFun (I := I) g (branchRadius (I := I) g B) (γ L) (J L) (J L) =
+    let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
+    hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) (γ L) (J L) (J L) =
       g.inner (γ L) (covDerivAlong (I := I) g γ J L) (J L) := by
   let uL : TangentSpace I p := L • u
   let W : TangentSpace I p := L • w
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let γL : Real → M := intrinsicGeodesic (I := I) g hEnorm p uL
-  let J : ∀ t, TangentSpace I (γ t) := intrinsicJacobi (I := I) g hEnorm p u w
-  let JL : ∀ t, TangentSpace I (γL t) := intrinsicJacobi (I := I) g hEnorm p uL W
+  let J : ∀ t, TangentSpace I (γ t) := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
+  let JL : ∀ t, TangentSpace I (γL t) := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p uL W
   have hsrc' : tangentSpaceModelContinuousLinearEquiv (I := I) p uL ∈ B.hom.source := hsrc
   have huLW : g.inner p uL W = 0 := by
     simp only [uL, W, map_smul, smul_apply, smul_eq_mul, huw, mul_zero]
@@ -472,13 +474,13 @@ theorem branchHess_intrinsicJacobi_eq_endpoint
     apply congrArg (fun v : TangentSpace I p => intrinsicGeodesic (I := I) g hEnorm p v 1)
     module
   have hJLscale (t : Real) : @Eq E (JL t : E) (J (L * t) : E) := by
-    with_unfolding_all exact intrinsicJacobi_smul (I := I) g hEnorm p u w L t
+    with_unfolding_all exact Comparison.Laplacian.intrinsicJacobi_smul (I := I) g hEnorm p u w L t
   have hDJscale : @Eq E (covDerivAlong (I := I) g γL JL 1 : E)
       (L • covDerivAlong (I := I) g γ J L : E) := by
-    have hcong := covDerivAlong_congr_curve (I := I) (t := (1 : Real)) g JL
+    have hcong := Derivative.covDerivAlong_congr_curve (I := I) (t := (1 : Real)) g JL
       (fun t => J (L * t))
       (Filter.Eventually.of_forall hγscale) (Filter.Eventually.of_forall hJLscale)
-    have hcomp := covDeriv_comp_mul (I := I) g γ J L 1
+    have hcomp := Derivative.covDeriv_comp_mul (I := I) g γ J L 1
     rw [mul_one] at hcomp
     exact hcong.trans hcomp
   have hJoneScale : @Eq E (JL 1 : E) (J L : E) := by
@@ -492,12 +494,12 @@ theorem branchHess_intrinsicJacobi_eq_endpoint
     positivity
   have hroot : Real.sqrt (g.inner p uL uL) = L := by
     dsimp only [uL]
-    rw [sqrt_gInner_smul_self (I := I) g p hL.le u, hu, Real.sqrt_one, mul_one]
-  have hshape := branchHess_shape (I := I) B hsrc' huL_pos
+    rw [Exponential.sqrt_gInner_smul_self (I := I) g p hL.le u, hu, Real.sqrt_one, mul_one]
+  have hshape := Exponential.Variation.branchHess_shape (I := I) B hsrc' huL_pos
     (w₁ := W) (w₂ := W) huLW huLW
   dsimp only at hshape
   rw [show intrinsicGeodesic (I := I) g hEnorm p uL = γL by rfl] at hshape
-  rw [show intrinsicJacobi (I := I) g hEnorm p uL W = JL by rfl] at hshape
+  rw [show Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p uL W = JL by rfl] at hshape
   rw [hroot, hq, hJoneScale, hDJscale] at hshape
   simpa only [map_smul, smul_apply, smul_eq_mul,
     mul_div_cancel_left₀ _ hL.ne'] using hshape
@@ -527,9 +529,9 @@ private theorem linIndep_ortho
 
 theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
     (hu : 0 < g.inner p u u)
     (F : Fin (Module.finrank Real E - 1) →
@@ -538,25 +540,25 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
       (F i) (F j) = if i = j then 1 else 0)
     (hFperp : ∀ i, g.inner (intrinsicGeodesic (I := I) g hEnorm p u 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p u) 1) (F i) = 0) :
-    laplacian (I := I) (leviCivitaConnection (I := I) g) g (branchRadius (I := I) g B)
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (Exponential.Inverse.branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p u 1) =
-      ∑ i, hessFun (I := I) g (branchRadius (I := I) g B)
+      ∑ i, hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p u 1) (F i) (F i) := by
   classical
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
   let q := γ 1
   let Z : TangentSpace I q := curveVelocity (I := I) γ 1
-  let Hess := hessTensorAt (I := I) g (branchRadius (I := I) g B) q
-  obtain ⟨U, hUopen, hqU, hrU⟩ := branchRadius_open (I := I) B hsrc hu
+  let Hess := hessTensorAt (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q
+  obtain ⟨U, hUopen, hqU, hrU⟩ := Exponential.Inverse.branchRadius_open (I := I) B hsrc hu
   have hqU' : q ∈ U := by convert hqU using 1; rfl
   have hZ : 0 < g.inner q Z Z := by
     change 0 < g.inner (γ 1) (curveVelocity (I := I) γ 1) (curveVelocity (I := I) γ 1)
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 1).symm ▸ hu
-  have hsplit := Tensor.RSTensor.trace_eq_line_add (I := I) g Z F Hess
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 1).symm ▸ hu
+  have hsplit := Connection.MetricTrace.trace_eq_line_add (I := I) g Z F Hess
     hZ hFperp (linIndep_ortho (I := I) g q F hFON) (Fintype.card_fin _)
   have hradial : Hess (vec2 (I := I) Z Z) = 0 := by
     rw [hessTensorAt_apply]
-    exact branchHess_radial (I := I) B hsrc hu
+    exact Comparison.Laplacian.branchHess_radial (I := I) B hsrc hu
   have hGram : (Matrix.of fun i j => g.inner q (F i) (F j)) =
       (1 : Matrix (Fin (Module.finrank Real E - 1)) (Fin (Module.finrank Real E - 1)) Real) := by
     ext i j
@@ -570,21 +572,21 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
 
 private theorem branchLap_le_weighted_ricci_of_minimizing
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p)
     (w : Fin (Module.finrank Real E - 1) → TangentSpace I p) (L : Real)
     (hL : 0 < L)
     (hu : g.inner p u u = 1)
     (huw : ∀ i, g.inner p u (w i) = 0)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈ B.hom.source)
     (hmin : ∀ η : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
       η 0 = p →
       η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g
+      Variation.Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
+        Variation.Curve.arcLength (I := I) g η 0 L)
     (F : Fin (Module.finrank Real E - 1) →
       ∀ t : Real, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p u t))
     (hFdiff : ∀ i, ∀ t ∈ Set.Icc (0 : Real) L,
@@ -601,12 +603,12 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     (hFbundle : ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
       (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (intrinsicGeodesic (I := I) g hEnorm p u t) (F i t)))
-    (hJ : ∀ i, intrinsicJacobi (I := I) g hEnorm p u (w i) L = F i L)
+    (hJ : ∀ i, Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (w i) L = F i L)
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (branchRadius (I := I) g B) (γ L) ≤
+        (Exponential.Inverse.branchRadius (I := I) g B) (γ L) ≤
       ∫ t in (0 : Real)..L,
         ((Module.finrank Real E - 1 : Real) * deriv φ t ^ 2 -
           φ t ^ 2 * ricciTensor (I := I) g (γ t)
@@ -619,9 +621,9 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     fun i => (F i L : E)
   have hq : γL 1 = γ L := intrinsicGeodesic_smul (I := I) g hEnorm p u L
   have hJL (i) : @Eq E
-      (intrinsicJacobi (I := I) g hEnorm p (L • u) (L • w i) 1 : E)
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p (L • u) (L • w i) 1 : E)
       (F i L : E) := by
-    have h := intrinsicJacobi_smul (I := I) g hEnorm p u (w i) L 1
+    have h := Comparison.Laplacian.intrinsicJacobi_smul (I := I) g hEnorm p u (w i) L 1
     rw [mul_one, hJ] at h
     exact h
   have hFON' : ∀ i j, g.inner (γL 1) (F' i) (F' j) =
@@ -634,9 +636,9 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     intro i
     change g.inner (γL 1) (curveVelocity (I := I) γL 1) (F i L : E) = 0
     rw [← hJL i]
-    have hgauss := intrinsicJacobi_perp (I := I) g hEnorm p (L • u) (L • w i)
+    have hgauss := Exponential.Variation.intrinsicJacobi_perp (I := I) g hEnorm p (L • u) (L • w i)
     change g.inner (γL 1) (curveVelocity (I := I) γL 1)
-      (intrinsicJacobi (I := I) g hEnorm p (L • u) (L • w i) 1) = _ at hgauss
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p (L • u) (L • w i) 1) = _ at hgauss
     rw [hgauss]
     simp only [map_smul, smul_apply, smul_eq_mul, huw, mul_zero]
   have huL : 0 < g.inner p (L • u) (L • u) := by
@@ -644,8 +646,8 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     positivity
   have htrace := branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (I := I) g hEnorm p (L • u) B hsrc huL F' hFON' hFperp'
-  change laplacian (I := I) (leviCivitaConnection (I := I) g) g (branchRadius (I := I) g B) (γL 1) =
-    ∑ i, hessFun (I := I) g (branchRadius (I := I) g B) (γL 1) (F' i) (F' i) at htrace
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g (Exponential.Inverse.branchRadius (I := I) g B) (γL 1) =
+    ∑ i, hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) (γL 1) (F' i) (F' i) at htrace
   dsimp only [F'] at htrace
   rw [hq] at htrace
   rw [htrace]
@@ -660,21 +662,21 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
 
 theorem branchLap_le_ricci_integral_of_minimizing
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (L : Real)
     (hL : 0 < L) (hu : g.inner p u u = 1)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈ B.hom.source)
     (hmin : ∀ η : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
       η 0 = p → η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
+      Variation.Curve.arcLength (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
+        Variation.Curve.arcLength (I := I) g η 0 L)
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (branchRadius (I := I) g B) (γ L) ≤
+        (Exponential.Inverse.branchRadius (I := I) g B) (γ L) ≤
       ∫ t in (0 : Real)..L,
         ((Module.finrank Real E - 1 : Real) * deriv φ t ^ 2 -
           φ t ^ 2 * ricciTensor (I := I) g (γ t)
@@ -683,9 +685,9 @@ theorem branchLap_le_ricci_integral_of_minimizing
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
   let γL := intrinsicGeodesic (I := I) g hEnorm p (L • u)
   have hγ : ContMDiff 𝓘(Real, Real) I ∞ γ := intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
-  have hgeo : Geodesic.IsGeodesic (I := I) g γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
+  have hgeo : Geodesic.Equation.IsGeodesic (I := I) g γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
   have hunit0 : g.inner (γ 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 0).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 0).trans hu
   obtain ⟨F, hFdiff, hFpar, hFON, hFperp, hFbundle⟩ :=
     exists_parallel_perp_frame (I := I) g γ hγ hL (hgeo.isGeodesicOn (Icc 0 L)) hunit0
   let e : Fin (Module.finrank Real E - 1) → ∀ t, TangentSpace I (γ t) := fun i => (F i).toFun
@@ -706,25 +708,25 @@ theorem branchLap_le_ricci_integral_of_minimizing
     exact h
   have hpre (i : Fin (Module.finrank Real E - 1)) :
       ∃ w : TangentSpace I p,
-        g.inner p u w = 0 ∧ intrinsicJacobi (I := I) g hEnorm p u w L = e i L := by
+        g.inner p u w = 0 ∧ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w L = e i L := by
     let Y : TangentSpace I (γL 1) := (e i L : E)
-    obtain ⟨W, hW⟩ := exists_intrinsicJacobi_one_eq (I := I) g hEnorm p B hsrc Y
+    obtain ⟨W, hW⟩ := Exponential.Variation.exists_intrinsicJacobi_one_eq (I := I) g hEnorm p B hsrc Y
     have hYperp : g.inner (γL 1) (curveVelocity (I := I) γL 1) Y = 0 := by
       dsimp only [Y]
       rw [hq, hvelscale, map_smul, smul_apply, smul_eq_mul, g.symm]
       have hperp : g.inner (γ L) (e i L) (curveVelocity (I := I) γ L) = 0 :=
         hFperp L ⟨hL.le, le_rfl⟩ i
       rw [hperp, mul_zero]
-    have hgauss := intrinsicJacobi_perp (I := I) g hEnorm p (L • u) W
+    have hgauss := Exponential.Variation.intrinsicJacobi_perp (I := I) g hEnorm p (L • u) W
     change g.inner (γL 1) (curveVelocity (I := I) γL 1)
-      (intrinsicJacobi (I := I) g hEnorm p (L • u) W 1) = g.inner p (L • u) W at hgauss
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p (L • u) W 1) = g.inner p (L • u) W at hgauss
     rw [hW, hYperp, map_smul, smul_apply, smul_eq_mul] at hgauss
     have huW : g.inner p u W = 0 := (mul_eq_zero.mp hgauss.symm).resolve_left hL.ne'
     let w : TangentSpace I p := L⁻¹ • W
     have hLw : L • w = W := by simp only [w, smul_smul, mul_inv_cancel₀ hL.ne', one_smul]
     refine ⟨w, ?_, ?_⟩
     · simp only [w, map_smul, smul_eq_mul, huW, mul_zero]
-    · have hscale := intrinsicJacobi_smul (I := I) g hEnorm p u w L 1
+    · have hscale := Comparison.Laplacian.intrinsicJacobi_smul (I := I) g hEnorm p u w L 1
       rw [← hLw] at hW
       rw [mul_one] at hscale
       exact hscale.symm.trans hW
@@ -732,6 +734,6 @@ theorem branchLap_le_ricci_integral_of_minimizing
   exact branchLap_le_weighted_ricci_of_minimizing (I := I) g hEnorm p u w L hL hu huw
     B hsrc hmin e hFdiff hFpar hFON hFperp hFbundle hw φ hφ hφ0 hφL
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison

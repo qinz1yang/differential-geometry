@@ -15,10 +15,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -67,7 +67,7 @@ theorem boundaryInterior_alive_prefix_minimum (g : SmoothRiemannianMetric I M) (
       ⟨lt_of_lt_of_le hs.1 hr.1.le, lt_of_lt_of_le hr.2 ht.2⟩)
       (hpair s hs t ht hst)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -78,7 +78,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Analysis.ODE
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -138,7 +138,7 @@ theorem boundaryFlowExitTime_pos (g : SmoothRiemannianMetric I N)
   exact ((ENNReal.ofReal_pos.mpr hhalf).trans
     ((boundaryFlowExitTime_mem_iff (g := g) (seed := seed) (a := a) hhalf).mp hmem))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -151,7 +151,7 @@ noncomputable section
 open Filter Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -204,7 +204,7 @@ theorem boundaryRayStopTime_not_alive
   have hlt := (boundaryRayDomain_mem_iff_stopTime_lt ht).1 hDomain
   exact (not_lt_of_ge hstop) hlt
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end

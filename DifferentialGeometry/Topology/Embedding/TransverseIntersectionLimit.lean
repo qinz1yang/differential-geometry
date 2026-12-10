@@ -15,7 +15,7 @@ noncomputable section
 open Filter Function Manifold Set Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.Embedding
 
 theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
     {E F M : Type*}
@@ -120,4 +120,4 @@ theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
   rw [hchain a haT, hchain b hbT, hCb, ← map_neg, ← map_add]
   exact (congrArg (C a) hv).trans hw
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.Embedding

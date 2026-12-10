@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -166,4 +166,4 @@ theorem surfaceCoframe_structure (hb : Differentiable ℝ b)
 
 end Structure
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

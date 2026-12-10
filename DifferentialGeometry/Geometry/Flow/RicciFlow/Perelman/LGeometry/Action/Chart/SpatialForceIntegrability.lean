@@ -36,11 +36,7 @@ open Filter MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.Coordinates (chartCoordCLM)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartCoordCLM)
 open DifferentialGeometry.Geometry.Operator
 
 universe u uE uH
@@ -51,19 +47,19 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem integrableOn_lChartForce_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     {J : Set Real}
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
+      (fun y : E => Family.Gram.chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -73,17 +69,17 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
     IntegrableOn (lChartForce (I := I) S D T a p u)
       (Icc (0 : Real) L) volume := by
   classical
-  let lGramDir : (S : SolutionFamily (I := I) (M := M)) → (p : M) →
+  let lGramDir : (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) → (p : M) →
       Fin (Module.finrank Real E) → Real × E → E →L[Real] E :=
     fun S p i q =>
       (1 / 2 : Real) •
-        (fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p (q.1, y)) q.2)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-  let lScalarDir : (S : SolutionFamily (I := I) (M := M)) → (p : M) →
+        (fderiv Real (fun y : E => Family.Gram.chartGramOp (I := I) (S.family D) p (q.1, y)) q.2)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+  let lScalarDir : (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) → (p : M) →
       Fin (Module.finrank Real E) → Real × E → Real :=
     fun S p i q =>
       fderiv Real (scalarOnE (I := I) p (S.scalar q.1)) q.2
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
   let U : Set (Real × E) := J ×ˢ interior (extChartAt I p).target
   have htau : ContinuousOn tau (Icc (0 : Real) L) :=
@@ -138,11 +134,11 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
     refine hcov.congr ?_
     filter_upwards [haeReg] with r hr
     have hx := hchart ⟨hr.1.le, hr.2.le⟩
-    have hG := chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p (hreg r hr) hx
+    have hG := Family.Gram.chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p (hreg r hr) hx
     have hscalar (i : Fin (Module.finrank Real E)) :
         lScalarDir S p i (tau r, u.toFun r) =
           mvfderiv (I := I) (S.scalar (tau r)) ((extChartAt I p).symm (u.toFun r))
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p i
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p i
               ((extChartAt I p).symm (u.toFun r))) := by
       dsimp only [lScalarDir]
       rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
@@ -153,7 +149,7 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
       rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
         (I := I) p (hf.mdifferentiableAt (by simp)) hsrc
           (by simpa only [hright] using hx) i]
-      simp only [DifferentialGeometry.Tensor.Coordinates.partialDeriv, hright]
+      simp only [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, hright]
       rfl
     unfold lChartPositionDerivative
     apply Finset.sum_congr rfl

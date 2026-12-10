@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def radialCutJunctions :=
   junctionsOfCutGeometry radialStage radialCut radialCutGeometry
@@ -30,7 +30,7 @@ theorem radialCutRows_exists :
 theorem radialCutRows_edgePiece :
     radialCutRows.edge.edgePiece = {p : carrier.Carrier | height p ≤ -(3 / 4 : ℝ)} := by
   rw [← radial_edge_height]
-  exact edgePiece_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  exact edgePiece_ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
@@ -42,4 +42,4 @@ theorem radialStage_hasCertificate : Nonempty (StrongCertificate carrier boundar
   obtain ⟨Rw, -⟩ := radialCutRows_exists
   exact exists_strongCertificate_of_rows Rw
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

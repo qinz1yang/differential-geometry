@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace Euclidean
+namespace Chart.ChartTransition.TransitionDiffeo
 
 structure SmoothDiffeoBoundedAtOrder
     (d : ℕ) (Ω Ω' : Set (EuclideanSpace ℝ (Fin d))) (kmax : ℕ) where
@@ -63,9 +63,9 @@ def weaken {kmax' : ℕ} (h : kmax' ≤ kmax) :
 
 end SmoothDiffeoBoundedAtOrder
 
-def SmoothDiffeoBounded.toAtOrder
+def _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBounded.toAtOrder
     {d kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (Φ : SmoothDiffeoBounded d Ω Ω') :
+    (Φ : Sobolev.Euclidean.SmoothDiffeoBounded d Ω Ω') :
     SmoothDiffeoBoundedAtOrder d Ω Ω' kmax where
   toFun := Φ.toFun
   invFun := Φ.invFun
@@ -128,7 +128,7 @@ def SmoothDiffeoBoundedAtOrder.mkFromConcrete
   jacobian_lower_bound_pos := jacobian_lower_bound_pos
   jacobian_lower := jacobian_lower
 
-end Euclidean
+end Chart.ChartTransition.TransitionDiffeo
 end Sobolev
 end Analysis
 end DifferentialGeometry

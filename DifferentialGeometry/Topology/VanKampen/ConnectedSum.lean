@@ -19,7 +19,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VanKampen
@@ -477,4 +477,4 @@ theorem connectedSumRightTransportedFactorHom_connector
   DifferentialGeometry.Topology.transportedFundamentalGroupHom_connector
     (connectedSumRightFactorHom BM BN glue b) β β'
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

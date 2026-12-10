@@ -11,10 +11,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -26,7 +26,7 @@ private theorem TerminalLimitMetric.closedSolution_riemannNorm
       (⟨x, mem_univ x⟩ : (⊤ : TopologicalSpace.Opens G.terminalRegularOpen)) 4
       ((L.closedSolution ⊤).rm04 t ⟨x, mem_univ x⟩)) =
       Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) := by
-  simp only [SolutionFamily.rm04, metricRm04_apply, L.closedSolution_metric]
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply, L.closedSolution_metric]
   rw [Geometry.Neck.rmNormSq_restrictOpen]
 
 private theorem TerminalLimitMetric.extendedMetric_riemannNorm_before
@@ -53,4 +53,4 @@ theorem TerminalLimitMetric.tendsto_riemannNorm
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact L.extendedMetric_riemannNorm_before ht x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentExhaust
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,7 +17,7 @@ open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem abs_one_le_sqrt_coordinateInner (p v : ModelCoordinates) :
     |v 1| ≤ Real.sqrt (coordinateInner .hyperbolicProduct p v v) := by
@@ -25,11 +27,11 @@ theorem abs_one_le_sqrt_coordinateInner (p v : ModelCoordinates) :
 
 theorem coordinateInner_fderiv_of_pullbackMetric_eq
     {γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hγ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+    (hγ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
       coordinateModelMetric .hyperbolicProduct) (p v : ModelCoordinates) :
     coordinateInner .hyperbolicProduct (γ p) (fderiv ℝ γ p v) (fderiv ℝ γ p v) =
       coordinateInner .hyperbolicProduct p v v := by
-  have h := Diffeomorph.pullbackMetric_inner (coordinateModelMetric .hyperbolicProduct) γ p v v
+  have h := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (coordinateModelMetric .hyperbolicProduct) γ p v v
   rw [hγ] at h
   have h2 := (coordinateModelMetric_inner .hyperbolicProduct p v v).symm.trans
     (h.trans (coordinateModelMetric_inner _ _ _ _))
@@ -81,9 +83,9 @@ theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   by_cases h : p 0 < 0
   · have hz : (logPoint (flipMap p) : ℂ) ∈ D.patches c hθ := by
       rw [coe_logPoint_flipMap]
-      exact D.refl_mem_patches_of_mem_descentBase c hθ hp' (by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact h.le)
+      exact D.refl_mem_patches_of_mem_descentBase c hθ hp' (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact h.le)
     have hre : 0 ≤ (logPoint (flipMap p) : ℂ).re := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, flipMap_zero]
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, flipMap_zero]
       linarith
     obtain ⟨hU, hf⟩ := D.conePoint_totalMap_eq_f c hθ hσ hz hre
     refine ⟨_, hU, ?_, ?_, ?_⟩
@@ -92,7 +94,7 @@ theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
       congr 1
       simp [ConeShape.refl, Complex.normSq_neg, Complex.normSq_conj]
     · rw [exhaustFn, D.mirrorMap_of_neg c h, conePoint_conjMap, hf, D.exhaust_conj]
-  · have hre : 0 ≤ (logPoint p : ℂ).re := by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact not_lt.1 h
+  · have hre : 0 ≤ (logPoint p : ℂ).re := by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact not_lt.1 h
     obtain ⟨hU, hf⟩ := D.conePoint_totalMap_eq_f c hθ hσ
       (D.mem_patches_of_mem_descentBase c hθ hp' hre) hre
     exact ⟨_, hU, him, rfl, by rw [exhaustFn, D.mirrorMap_of_nonneg c (not_lt.1 h), hf]⟩
@@ -229,4 +231,4 @@ theorem lowHeight_le (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.triangle)
 
 end ConeShape.FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

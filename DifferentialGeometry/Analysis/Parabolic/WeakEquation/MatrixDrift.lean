@@ -132,7 +132,7 @@ section RankOneDivergence
 
 open scoped BigOperators Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 theorem sum_fderiv_mul_eq_of_rank_one_coefficients
     {𝕜 E ι κ : Type*} [NontriviallyNormedField 𝕜]
@@ -187,7 +187,7 @@ theorem sum_fderiv_mul_eq_of_rank_one_coefficients
       intro k hk
       rw [hrepr, hrepr]
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 end RankOneDivergence
 
@@ -198,7 +198,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped BigOperators Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ν : Measure ℝ} {μ : Measure E}
@@ -289,7 +289,7 @@ theorem integral_add_sum_spatial_derivative_mul_nonneg_of_ae_approximate_upper_c
     intro k _
     exact ((hdint k).continuousOn_mul (hdacont k)
       (hS.prod hU).isLocallyClosed).integrableOn_compact_subset hKU hK
-  have hcmp := integral_sum_spatial_second_derivative_le_of_ae_approximate_upper_contacts
+  have hcmp := Analysis.Convex.integral_sum_spatial_second_derivative_le_of_ae_approximate_upper_contacts
     hlip.continuousOn hS hU A hf v a ha hanonneg (fun p => B p - drift p)
     (hB.sub hdrift) hcontact φ hφ hφc hφU hφnonneg
   let w : κ → ℝ × E → ℝ := fun k p => a k p * φ p
@@ -361,7 +361,7 @@ theorem integral_add_sum_spatial_derivative_mul_nonneg_of_ae_approximate_upper_c
   rw [integral_add hBint hfluxint]
   linarith
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 end
 
@@ -372,7 +372,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped BigOperators Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 theorem integral_add_matrix_spatial_derivative_mul_nonneg_of_ae_approximate_upper_contacts
     {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -455,4 +455,4 @@ theorem integral_add_matrix_spatial_derivative_mul_nonneg_of_ae_approximate_uppe
   · rw [fderiv_of_notMem_tsupport ℝ hp]
     simp only [zero_apply, mul_zero, Finset.sum_const_zero]
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem radial_contraction_of_chosen_metric_segments
     {X : Type*} [MetricSpace X] {o q : X} {R δ : ℝ}
@@ -102,4 +102,4 @@ theorem exists_radial_contraction_of_local_256_buffer
     (L := 256 * R) (by linarith)
     (fourPointComparison_two_ball_of_local_256_buffer hcurves o (by norm_num) hR hlocal) hq hδ
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

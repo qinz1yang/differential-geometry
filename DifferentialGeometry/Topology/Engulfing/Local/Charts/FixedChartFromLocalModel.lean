@@ -27,7 +27,7 @@ theorem fixed_affine_of_local_model
   intro s hs
   by_cases hmeet : ∃ x : K.space, x.val ∈ convexHull ℝ (s : Set E) ∧ f x ∈ b.core
   · obtain ⟨x, hxs, hxcore⟩ := hmeet
-    have hsD : s ∈ D.faces := face_mem_subcomplex_of_mem_interior K D hDK (hLK hs) hxs
+    have hsD : s ∈ D.faces := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.face_mem_subcomplex_of_mem_interior K D hDK (hLK hs) hxs
       (hcore x (L.convexHull_subset_space hs hxs) hxcore)
     obtain ⟨A, hA⟩ := ha s hsD
     refine ⟨A, fun y hy _ => ?_⟩

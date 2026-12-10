@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDer
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -13,13 +15,13 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -35,8 +37,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_spatial_weak_derivative_time_derivative_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -45,14 +47,14 @@ theorem exists_spatial_weak_derivative_time_derivative_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -82,7 +84,7 @@ theorem exists_spatial_weak_derivative_time_derivative_of_heat_timeH1
         MemLp (fun t => (iteratedWeakSobolevNorm 1 2 (fun x => R (t, x)) Ω₀).toReal) 2 μ := by
   intro F Df hDf μ ν U R hR
   classical
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -135,7 +137,7 @@ theorem exists_spatial_weak_derivative_time_derivative_of_heat_timeH1
     ∑ j, (ρ p)⁻¹ * fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1)
   have hρ : ContDiffOn ℝ ∞ (fun p => (ρ p)⁻¹) (D.regular ×ˢ W) :=
     ((densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))).inv
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))).inv
         (fun p hp => (densityOnEuclid_pos (g p.1) α ((image_mono interior_subset) hp.2)).ne')
   have hP (i j) : ContDiffOn ℝ ∞ (P i j) (D.regular ×ˢ W) :=
     hρ.mul (weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j)
@@ -211,8 +213,8 @@ theorem exists_spatial_weak_derivative_time_derivative_of_heat_timeH1
   exact ⟨DR, hDR, hW1, hnorm⟩
 
 theorem exists_lp_weak_time_deriv_and_spatial_weak_deriv_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -221,14 +223,14 @@ theorem exists_lp_weak_time_deriv_and_spatial_weak_deriv_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -265,8 +267,8 @@ theorem exists_lp_weak_time_deriv_and_spatial_weak_deriv_of_heat_timeH1
     hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv Df hDf R hR⟩
 
 theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -275,14 +277,14 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -304,7 +306,7 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
-    let c := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1
+    let c := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * Family.traceTimeDerivMetric (I := I_hs) g p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)))
     ∀ DDf : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       (∀ i j, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
@@ -333,7 +335,7 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
           (fun z => Q k (t, z)) Ω₀).toReal) 2 μ := by
   intro F Df hDf μ ν ρ A U V c DDf hDDf R hR H hH Q hQ
   classical
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -391,7 +393,7 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
   have hΩ₀W : closure Ω₀ ⊆ W := hΩ₀Ω.trans (subset_closure.trans hΩs)
   have hρ : ContDiffOn ℝ ∞ ρ (D.regular ×ˢ W) :=
     (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hA (i j) : ContDiffOn ℝ ∞ (A i j) (D.regular ×ˢ W) :=
     weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
   have hc : ContDiffOn ℝ ∞ c (D.regular ×ˢ W) :=
@@ -481,8 +483,8 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
   exact ⟨DQ, hDQ, hW1, hWnorm⟩
 
 theorem exists_lp_weak_gradient_equation_with_source_spatial_derivative_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -491,14 +493,14 @@ theorem exists_lp_weak_gradient_equation_with_source_spatial_derivative_of_heat_
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -520,7 +522,7 @@ theorem exists_lp_weak_gradient_equation_with_source_spatial_derivative_of_heat_
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
-    let c := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1
+    let c := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * Family.traceTimeDerivMetric (I := I_hs) g p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)))
     ∀ DDf : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       (∀ i j, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j

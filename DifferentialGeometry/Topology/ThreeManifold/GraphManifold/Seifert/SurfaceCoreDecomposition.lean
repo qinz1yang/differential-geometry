@@ -66,21 +66,21 @@ open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Reindex
 
-variable {S : CompactSurface.{u}} {PI : Type v} {CI : Type w} [Finite PI] [Finite CI]
+variable {S : Geometrization.GraphPresentation.CompactSurface.{u}} {PI : Type v} {CI : Type w} [Finite PI] [Finite CI]
 
 theorem exists_planarDecomposition_of_finite
-    (cut : CI → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model S.kind) (Circle × ℝ)
+    (cut : CI → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model S.kind) (Circle × ℝ)
       S.Carrier ∞)
     (cut_source : ∀ c, (cut c).source = {p | -1 < p.2 ∧ p.2 < 1})
-    (cut_interior : ∀ c, (cut c).target ⊆ (SurfaceModel.model S.kind).interior S.Carrier)
+    (cut_interior : ∀ c, (cut c).target ⊆ (Geometrization.GraphPresentation.SurfaceModel.model S.kind).interior S.Carrier)
     (cut_disjoint : Pairwise fun c d => Disjoint (cut c).target (cut d).target)
     (piece : PI → ElementaryBase.{u}) (inclusion : ∀ j, (piece j).surface.Carrier → S.Carrier)
     (isSmoothEmbedding : ∀ j, Manifold.IsSmoothEmbedding
-      (SurfaceModel.model (piece j).surface.kind) (SurfaceModel.model S.kind) ∞ (inclusion j))
+      (Geometrization.GraphPresentation.SurfaceModel.model (piece j).surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model S.kind) ∞ (inclusion j))
     (covers : ⋃ j, range (inclusion j) = univ)
     (cutSide : CI → Bool → Σ j, Fin (piece j).boundaryCount)
     (cutSide_injective : Function.Injective (Function.uncurry cutSide))
@@ -88,7 +88,7 @@ theorem exists_planarDecomposition_of_finite
       inclusion (cutSide c b).1 ((piece (cutSide c b).1).collar (cutSide c b).2
         (t, halfSpacePoint s hs)) = cut c (σ t, if b then s else -s))
     (boundary_side : ∀ j l, (∀ c b, cutSide c b ≠ ⟨j, l⟩) → ∀ t,
-      (SurfaceModel.model S.kind).IsBoundaryPoint (inclusion j ((piece j).collar l (t, halfZero))))
+      (Geometrization.GraphPresentation.SurfaceModel.model S.kind).IsBoundaryPoint (inclusion j ((piece j).collar l (t, halfZero))))
     (overlap : ∀ j j' x x', j ≠ j' → inclusion j x = inclusion j' x' →
       ∃ c t, inclusion j x = cut c (t, 0)) :
     ∃ P : PlanarDecomposition S, (∀ c, ∃ c', P.cut c = cut c') ∧
@@ -160,7 +160,7 @@ end Reindex
 
 section LAssembly
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B)
   (lcs : ∀ π : PIdx D, LevelCircles D π.1 (pRep D π).val)
 
 def qLvl (π : PIdx D) (l : Fin (lcs π).k) : Fin (D.m + 1) :=
@@ -323,15 +323,15 @@ end LAssembly
 
 section Pack
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B)
 
 structure CompPack (i : Fin D.m) (x₀ : Ambient B) (lc : LevelCircles D i x₀)
-    (U : Fin lc.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+    (U : Fin lc.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞) (lam' : Fin lc.k → ℝ) where
   np : ℕ
   pc : Fin np → Σ E : ElementaryBase.{u}, (E.surface.Carrier → D.core.Carrier)
-  emb : ∀ a, Manifold.IsSmoothEmbedding (SurfaceModel.model (pc a).1.surface.kind)
-    (SurfaceModel.model D.core.kind) ∞ (pc a).2
+  emb : ∀ a, Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (pc a).1.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ (pc a).2
   nic : ℕ
   cc : Fin nic → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ) D.core.Carrier ∞
   cc_source : ∀ c, (cc c).source = {p | -1 < p.2 ∧ p.2 < 1}
@@ -366,7 +366,7 @@ theorem nonempty_compPack_of_slab (i : Fin D.m) {x₀ : Ambient B}
     (hlamb : D.level 0 + D.κ < D.level 1 - D.κ * lam)
     (hlamg : ∀ i : Fin D.m, 2 * (D.κ * lam) < D.level i.succ - D.level i.castSucc)
     (U : Fin sp'.levelCircles.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
     (I : Fin sp'.levelCircles.k → Fin (D.m + 1)) (lam' : Fin sp'.levelCircles.k → ℝ)
     (hlam' : ∀ l, lam' l = if sp'.levelCircles.lev l = false ∧ i.val = 0 then 1 else lam)
     (hUs : ∀ l, (U l).source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -424,7 +424,7 @@ theorem nonempty_compPack_of_split (i : Fin D.m) {x₀ : Ambient B} (sd : SplitD
     (hlamb : D.level 0 + D.κ < D.level 1 - D.κ * lam)
     (hlamg : ∀ i : Fin D.m, 2 * (D.κ * lam) < D.level i.succ - D.level i.castSucc)
     (U : Fin sd.levelCircles.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
     (I : Fin sd.levelCircles.k → Fin (D.m + 1)) (lam' : Fin sd.levelCircles.k → ℝ)
     (hlam' : ∀ l, lam' l = if sd.levelCircles.lev l = false ∧ i.val = 0 then 1 else lam)
     (hUs : ∀ l, (U l).source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -450,7 +450,7 @@ theorem nonempty_compPack_of_split (i : Fin D.m) {x₀ : Ambient B} (sd : SplitD
       nlinarith [mul_pos hκ hlam0]
     · nlinarith [hlamg i]
   have hlev : ∀ l : Fin 2, sd.levelCircles.lev l = decide (l.val = 1) := fun l => rfl
-  let c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  let c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞ := fun l => shrinkBicollar (U l) (lam' l) (hUs l) (hl0 l) (hl1 l)
   have hcs : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1} := fun l => rfl
   have hcapp : ∀ l p, c l p = U l (p.1, lam' l * p.2) := fun l p => rfl
@@ -593,7 +593,7 @@ end Pack
 
 section Global
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B)
 
 theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0)
     (lcs : ∀ π : PIdx D, LevelCircles D π.1 (pRep D π).val)
@@ -601,7 +601,7 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
       D.level 0 + D.κ < D.level 1 - D.κ * lam →
       (∀ i : Fin D.m, 2 * (D.κ * lam) < D.level i.succ - D.level i.castSucc) →
       ∀ (U : Fin (lcs π).k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-        (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
+        (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
       (I : Fin (lcs π).k → Fin (D.m + 1)) (lam' : Fin (lcs π).k → ℝ),
       (∀ l, lam' l = if (lcs π).lev l = false ∧ π.1.val = 0 then 1 else lam) →
       (∀ l, (U l).source = {p | -1 < p.2 ∧ p.2 < 1}) →
@@ -613,7 +613,7 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
         if (lcs π).lev l then D.level π.1.succ else D.level π.1.castSucc) →
       Nonempty (CompPack D π.1 (pRep D π).val (lcs π) U lam')) :
     ∃ P : PlanarDecomposition D.core,
-      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
           (Circle × ℝ) B.Carrier ∞,
         cB.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
           ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s)) ∧
@@ -632,7 +632,7 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
   have hbl : ∀ (π : PIdx D) (l : Fin (lcs π).k), (lcs π).lev l = false ∧ π.1.val = 0 →
       D.f ((lcs π).gam l 1) = D.level 0 := fun π l h => qbottom_level D lcs h.1 h.2 1
   let U : (π : PIdx D) → (l : Fin (lcs π).k) → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun π l =>
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun π l =>
     if hl : (lcs π).lev l = true then bc (above π l hl).1.1 (above π l hl).1.2
     else if hb : (lcs π).lev l = false ∧ π.1.val = 0 then
       Classical.choose (D.exists_levelBicollar 0 (hbl π l hb))
@@ -791,10 +791,10 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
     rintro (q | c)
     · rfl
     · exact (pk c.1).cc_source c.2
-  have hint : ∀ c, (cut c).target ⊆ (SurfaceModel.model D.core.kind).interior D.core.Carrier := by
+  have hint : ∀ c, (cut c).target ⊆ (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).interior D.core.Carrier := by
     have key : ∀ y : D.core.Carrier, D.f y.val ≠ D.level 0 →
-        y ∈ (SurfaceModel.model D.core.kind).interior D.core.Carrier := fun y hne =>
-      ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
+        y ∈ (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).interior D.core.Carrier := fun y hne =>
+      ((Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
         fun hb => hne ((D.core_isBoundaryPoint_iff y).mp hb)
     have hk : D.κ * lam ≤ D.κ := mul_le_of_le_one_right hκ.le hlam1
     rintro (q | c) y hy
@@ -980,11 +980,11 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
       change (⟨⟨π, ((pk π).ics c b).1⟩, ((pk π).ics c b).2⟩ : ST) = _
       rw [hcb]
   have hbside : ∀ J l, (∀ c b, cutSide c b ≠ ⟨J, l⟩) → ∀ t,
-      (SurfaceModel.model D.core.kind).IsBoundaryPoint
+      (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).IsBoundaryPoint
         (incl J ((piece J).collar l (t, halfZero))) := by
     intro J l hns t
     obtain ⟨l', hps, hlev, h0⟩ := hunhit J l hns
-    have key : ∀ S : ST, S = portSide ⟨J.1, l'⟩ → (SurfaceModel.model D.core.kind).IsBoundaryPoint
+    have key : ∀ S : ST, S = portSide ⟨J.1, l'⟩ → (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).IsBoundaryPoint
         (incl S.1 ((piece S.1).collar S.2 (t, halfZero))) := by
       rintro S rfl
       refine (D.core_isBoundaryPoint_iff _).mpr ?_
@@ -1084,7 +1084,7 @@ end Global
 
 section Final
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B)
 
 theorem exists_split_margin (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i x₀) :
     ∃ η : ℝ, 0 < η ∧ ∀ y : compSet D i x₀, 1 / 4 ≤ mobiusHeight (sd.e y).val →
@@ -1093,7 +1093,7 @@ theorem exists_split_margin (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
           pieceFun D.f (slabOpens D i x₀) y.val ≤ D.level i.succ - η := by
   let := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
     x₀)).toChartedSpace
-  let := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
+  let := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.toChartedSpace
   have hab := level_castSucc_lt_succ D i
   have : CompactSpace (compSet D i x₀) :=
     compactSpace_pieceSlab D.smooth hab (slab_regular D i) (slab_interior D i) x₀
@@ -1134,7 +1134,7 @@ theorem exists_planarMobiusDecomposition_of_margin (hgap : D.κ < D.level 1 - D.
           D.level π.1.castSucc + D.κ < pieceFun D.f (slabOpens D π.1 (pRep D π).val) y.val ∧
             pieceFun D.f (slabOpens D π.1 (pRep D π).val) y.val < D.level π.1.succ - D.κ) :
     ∃ P : PlanarDecomposition D.core,
-      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
           (Circle × ℝ) B.Carrier ∞,
         cB.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
           ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s)) ∧
@@ -1146,7 +1146,7 @@ theorem exists_planarMobiusDecomposition_of_margin (hgap : D.κ < D.level 1 - D.
       lam ≤ 1 → D.level 0 + D.κ < D.level 1 - D.κ * lam →
       (∀ i : Fin D.m, 2 * (D.κ * lam) < D.level i.succ - D.level i.castSucc) →
       ∀ (U : Fin lc.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-        (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
+        (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞)
       (I : Fin lc.k → Fin (D.m + 1)) (lam' : Fin lc.k → ℝ),
       (∀ l, lam' l = if lc.lev l = false ∧ π.1.val = 0 then 1 else lam) →
       (∀ l, (U l).source = {p | -1 < p.2 ∧ p.2 < 1}) →
@@ -1172,7 +1172,7 @@ theorem exists_planarMobiusDecomposition_core_of_shrink (D : BaseMorseData B) :
     ∃ D' : BaseMorseData B, D'.f = D.f ∧ D'.crit = D.crit ∧ D'.m = D.m ∧ D'.κ ≤ D.κ ∧
       (∀ i : Fin (D'.m + 1), ∃ j : Fin (D.m + 1), D'.level i = D.level j) ∧
       ∃ P : PlanarDecomposition D'.core,
-      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+      (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
           (Circle × ℝ) B.Carrier ∞,
         cB.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
           ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s)) ∧
@@ -1235,4 +1235,4 @@ theorem exists_planarMobiusDecomposition_core_of_shrink (D : BaseMorseData B) :
 
 end Final
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

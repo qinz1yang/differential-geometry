@@ -28,21 +28,21 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {x : M}
 
 def simplexDerivativeEquiv (S : OrientedChartSimplex o x) :
-    TangentSpace ThreeModel x ≃L[ℝ] ThreeSpace := by
-  letI : T2Space (TangentSpace ThreeModel x) := inferInstanceAs (T2Space ThreeSpace)
-  letI : T2Space (TangentSpace ThreeModel (S.chart x)) :=
+    TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x ≃L[ℝ] ThreeSpace := by
+  letI : T2Space (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) := inferInstanceAs (T2Space ThreeSpace)
+  letI : T2Space (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S.chart x)) :=
     inferInstanceAs (T2Space ThreeSpace)
-  letI : FiniteDimensional ℝ (TangentSpace ThreeModel x) :=
+  letI : FiniteDimensional ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :=
     inferInstanceAs (FiniteDimensional ℝ ThreeSpace)
-  exact (LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel S.chart x).toLinearMap
+  exact (LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.chart x).toLinearMap
     S.derivative_bijective).toContinuousLinearEquiv |>.trans
-      (tangentSpaceModelContinuousLinearEquiv (I := ThreeModel) (S.chart x))
+      (tangentSpaceModelContinuousLinearEquiv (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.chart x))
 
 def simplexDerivativeTransition (S T : OrientedChartSimplex o x) :
     ThreeSpace ≃L[ℝ] ThreeSpace :=
@@ -63,14 +63,14 @@ theorem simplexDerivativeTransition_det_pos (S T : OrientedChartSimplex o x) :
   have hS : Orientation.map (Fin 3) (simplexDerivativeEquiv S).toLinearEquiv
       (o.orientation x) = standardThreeOrientation := by
     have h : (simplexDerivativeEquiv S).toLinearEquiv =
-        LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel S.chart x).toLinearMap
+        LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.chart x).toLinearMap
           S.derivative_bijective := rfl
     rw [h]
     exact S.positive
   have hT : Orientation.map (Fin 3) (simplexDerivativeEquiv T).toLinearEquiv
       (o.orientation x) = standardThreeOrientation := by
     have h : (simplexDerivativeEquiv T).toLinearEquiv =
-        LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel T.chart x).toLinearMap
+        LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T.chart x).toLinearMap
           T.derivative_bijective := rfl
     rw [h]
     exact T.positive
@@ -95,31 +95,31 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {x : M}
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem chartSimplex_hasFDerivAt_native (S : OrientedChartSimplex o x) :
     HasFDerivAt (S.chart ∘ (chartAt ThreeSpace x).symm)
       (simplexDerivativeEquiv S).toContinuousLinearMap (chartAt ThreeSpace x x) := by
-  have hmd : MDifferentiableAt ThreeModel ThreeModel (⇑S.chart : M → ThreeSpace) x :=
+  have hmd : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑S.chart : M → ThreeSpace) x :=
     S.differentiableAt
   have hβ := hmd.hasMFDerivAt.2
-  rw [ModelWithCorners.range_eq_univ ThreeModel, hasFDerivWithinAt_univ] at hβ
-  have hfun : writtenInExtChartAt ThreeModel ThreeModel x (⇑S.chart) =
+  rw [ModelWithCorners.range_eq_univ DifferentialGeometry.Topology.Manifold.Background.ThreeModel, hasFDerivWithinAt_univ] at hβ
+  have hfun : writtenInExtChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel x (⇑S.chart) =
       (S.chart ∘ (chartAt ThreeSpace x).symm) := by
     funext y
     simp only [writtenInExtChartAt, Function.comp_apply]
     rw [extChartAt_model_space_eq_id, PartialEquiv.refl_coe]
     rw [extChartAt_coe_symm]
     rfl
-  have hpt : extChartAt ThreeModel x x = chartAt ThreeSpace x x := by
+  have hpt : extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel x x = chartAt ThreeSpace x x := by
     rw [extChartAt_coe]
     rfl
   have hderiv : (simplexDerivativeEquiv S).toContinuousLinearMap =
-      mfderiv ThreeModel ThreeModel (⇑S.chart) x := by
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (⇑S.chart) x := by
     ext v
     simp only [simplexDerivativeEquiv]
     rfl
@@ -196,10 +196,10 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {x : M}
 
 theorem chartSimplex_exists_blend_radius (S T : OrientedChartSimplex o x) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ v ∈ Metric.ball (0 : ThreeSpace) ε,
@@ -254,10 +254,10 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {x : M}
 
 private def simplexContraction (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
     (q : Convexity.StdSimplex ℝ (Fin 4)) : Convexity.StdSimplex ℝ (Fin 4) :=
@@ -520,16 +520,16 @@ end PositiveLinear
 end DifferentialGeometry.Topology.ThreeManifold
 end
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 
 open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {x : M}
 
-theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
+theorem exists_positiveCharts_simplexFamily
     (S T : OrientedChartSimplex o x) :
     ∃ H : S.simplex.Homotopy T.simplex, ∀ (t : unitInterval) (q : Convexity.StdSimplex ℝ (Fin 4)),
       (∃ i : Fin 4, q.weights i = 0) → H (t, q) ≠ x := by
@@ -573,7 +573,7 @@ theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
         R * (max C 0 + 1) < 2 * (R + 1) * (max C 0 + 1)) hδ
     nlinarith [h2, h3]
   have hεball : ∀ q : Convexity.StdSimplex ℝ (Fin 4),
-      r • positiveTetrahedron q ∈ Metric.ball (0 : ThreeSpace) ε := by
+      r • positiveTetrahedron q ∈ Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ε := by
     intro q
     rw [Metric.mem_ball, dist_eq_norm, sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos hr0]
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (hR _ ⟨q, rfl⟩) hr0.le) hrε
@@ -672,4 +672,4 @@ theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
       · exact hne3 _ _ hq
       · exact hne4 _ _ hq
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex

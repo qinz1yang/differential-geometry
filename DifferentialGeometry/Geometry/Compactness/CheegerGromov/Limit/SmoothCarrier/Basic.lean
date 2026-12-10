@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
 
 theorem contDiffAt_symm_trans_of_mem {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] (e e' : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ e.source)
@@ -28,13 +28,13 @@ theorem contDiffAt_symm_trans_of_mem {E M : Type*} [NormedAddCommGroup E] [Norme
   exact h.contDiffAt ((e.symm.trans e').open_source.mem_nhds hmem)
 
 def SmoothCarrier {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
-    (_A : SmoothCompatibleAtlas E X ι) : Type _ :=
+    (_A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) : Type _ :=
   X
 
 section
 
 variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
-  (A : SmoothCompatibleAtlas E X ι)
+  (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
 
 instance : MetricSpace (SmoothCarrier A) :=
   inferInstanceAs (MetricSpace X)
@@ -43,10 +43,10 @@ def SmoothCarrier.chart (i : ι) : OpenPartialHomeomorph (SmoothCarrier A) E :=
   A.chart i
 
 instance : ChartedSpace E (SmoothCarrier A) :=
-  chartedSpaceOfOpenCover (SmoothCarrier.chart A) A.mem_source
+  DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (SmoothCarrier.chart A) A.mem_source
 
 instance : IsManifold 𝓘(ℝ, E) ∞ (SmoothCarrier A) :=
-  isManifold_chartedSpaceOfOpenCover (SmoothCarrier.chart A) A.mem_source
+  DifferentialGeometry.Topology.Manifold.isManifold_chartedSpaceOfOpenCover (SmoothCarrier.chart A) A.mem_source
     A.contDiffOn_transition
 
 instance [ProperSpace X] : ProperSpace (SmoothCarrier A) :=
@@ -194,25 +194,25 @@ theorem SmoothCarrier.contMDiff_ofBase_of_chartAt {ι' : Type*} [ChartedSpace E 
 
 theorem SmoothCarrier.contMDiff_toBase {ι' : Type*} (φ : ι' → OpenPartialHomeomorph X E)
     (hcover : ∀ x, ∃ i, x ∈ (φ i).source) {r : ℕ} (hA : A.IsCompatible φ r) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) r (SmoothCarrier.toBase A) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   exact SmoothCarrier.contMDiff_toBase_of_chartAt A φ (fun y => chart_mem_atlas E y) hA
 
 theorem SmoothCarrier.contMDiff_ofBase {ι' : Type*} (φ : ι' → OpenPartialHomeomorph X E)
     (hcover : ∀ x, ∃ i, x ∈ (φ i).source) {r : ℕ} (hA : A.IsCompatible φ r) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) r (SmoothCarrier.ofBase A) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   exact SmoothCarrier.contMDiff_ofBase_of_chartAt A φ (fun y => chart_mem_atlas E y) hA
 
 theorem SmoothCarrier.exists_diffeomorph_toBase {ι' : Type*}
     (φ : ι' → OpenPartialHomeomorph X E) (hcover : ∀ x, ∃ i, x ∈ (φ i).source) {r : ℕ}
     (hA : A.IsCompatible φ r) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     ∃ f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier A) X r,
       ⇑f = SmoothCarrier.toBase A ∧ ⇑f.symm = SmoothCarrier.ofBase A := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   have h1 : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) r ⇑(SmoothCarrier.equivBase A) := by
     rw [SmoothCarrier.coe_equivBase]
     exact SmoothCarrier.contMDiff_toBase A φ hcover hA
@@ -226,4 +226,4 @@ theorem SmoothCarrier.exists_diffeomorph_toBase {ι' : Type*}
 
 end
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

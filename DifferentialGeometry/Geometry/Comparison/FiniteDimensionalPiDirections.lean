@@ -10,9 +10,8 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.MetricGeometry
 
 theorem compact_pi_geodesic_directions_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -68,7 +67,7 @@ theorem compact_pi_geodesic_directions_of_intrinsic_eight_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -76,7 +75,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_antipodal_direction_segment_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -169,6 +168,6 @@ theorem exists_antipodal_direction_segment_of_intrinsic_eight_comparison_and_dim
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

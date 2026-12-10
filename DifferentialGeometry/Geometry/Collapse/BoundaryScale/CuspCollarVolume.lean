@@ -13,15 +13,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.ballVolume_le_of_volume_transfer {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : δ ≤ 1 / 100)
@@ -36,14 +36,14 @@ theorem CuspEmbedding.ballVolume_le_of_volume_transfer {W : CompactCarrier.{u}}
             (riemannianVolumeMeasure torusModel Topology.Torus e.cusp.torusMetric) volume).withDensity
               (fun q => ENNReal.ofReal (Real.exp (-q.2))) S)
     {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) {r : ℝ} (hr : r ≤ 1) :
-    ballVolume g (e.toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r) := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g (e.toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r) := by
   have hδ0 : 0 ≤ δ := e.delta_nonneg
   rcases le_or_gt r 0 with hr0 | hr0
   · have hempty : riemannianBallOf g (e.toFun p) r = ∅ := by
       ext y
       simp only [riemannianBallOf, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_lt,
         ENNReal.ofReal_of_nonpos hr0, zero_le]
-    rw [ballVolume, hempty, measure_empty]
+    rw [DifferentialGeometry.Geometry.Measure.ballVolume, hempty, measure_empty]
     exact zero_le
   set z : ℝ := p.2.val 0 with hz
   set c : ℝ := 101 / 100 * r with hc
@@ -97,7 +97,7 @@ theorem CuspEmbedding.ballVolume_le_of_volume_transfer {W : CompactCarrier.{u}}
       _ ≤ 1000 * δ ^ 2 * r := by
           have : 0 ≤ δ ^ 2 * r := mul_nonneg hδ2 hr0.le
           nlinarith
-  calc ballVolume g (e.toFun p) r
+  calc DifferentialGeometry.Geometry.Measure.ballVolume g (e.toFun p) r
       ≤ riemannianVolumeMeasure W.model W.Carrier g
           (e.toFun '' ((fun q : Topology.Torus × ℝ => (q.1, halfSpaceOneLift q.2)) '' S)) :=
         measure_mono hball
@@ -123,7 +123,7 @@ theorem NearlyCuspidalBoundary.ballVolume_le_of_volume_transfer {W : CompactCarr
             (riemannianVolumeMeasure torusModel Topology.Torus (B.collar i).cusp.torusMetric)
               volume).withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) S)
     {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) {r : ℝ} (hr : r ≤ 1) :
-    ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r) :=
+    DifferentialGeometry.Geometry.Measure.ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (1000 * δ ^ 2 * r) :=
   (B.collar i).ballVolume_le_of_volume_transfer hδ (B.torus_area_le_four_pi_mul_sq hδ i) hV hp hr
 
 end DifferentialGeometry.Geometry.Collapse

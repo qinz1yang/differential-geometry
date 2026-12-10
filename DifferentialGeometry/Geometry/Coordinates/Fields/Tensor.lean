@@ -10,11 +10,11 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldCompone
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Fields
 
 noncomputable section
 
-open Bundle Module
+open _root_.Bundle Module
 open scoped Manifold ContDiff
 
 variable
@@ -29,10 +29,10 @@ variable
   {u : Set M}
 
 abbrev FrameTensor0SField (s : Nat) :=
-  (x : M) -> Tensor0SBundle.Tensor0SSpace (𝕜 := 𝕜) s I x
+  (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) s I x
 
 abbrev FrameTensorRSField (r s : Nat) :=
-  (x : M) -> Tensor0SBundle.TensorRSSpace (𝕜 := 𝕜) r s I x
+  (x : M) -> TensorField.TensorRSSpace (𝕜 := 𝕜) r s I x
 
 def coframeInFrame
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -71,7 +71,7 @@ def tensor0SComponentInFrameAt {s : Nat}
     (hframe : IsLocalFrameOn I E n frame u)
     (x : M) (hx : x ∈ u)
     (slots : Fin s -> Idx) : 𝕜 :=
-  Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hx) (T x) slots
+  TensorField.Coordinates.component0S (I := I) (hframe.toBasisAt hx) (T x) slots
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 @[simp] theorem tensor0SComponentInFrameAt_eval {s : Nat}
@@ -86,7 +86,7 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 
 def tensorRSComponentFromCovariantInputInFrame {r s : Nat}
     (T : FrameTensorRSField (I := I) (M := M) r s)
-    (input : (x : M) -> Tensor0SBundle.Tensor0SSpace (𝕜 := 𝕜) r I x)
+    (input : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) r I x)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (x : M)
     (vectorSlots : Fin s -> Idx) : 𝕜 :=
@@ -95,7 +95,7 @@ def tensorRSComponentFromCovariantInputInFrame {r s : Nat}
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 @[simp] theorem tensorRSComponentFromCovariantInputInFrame_eval {r s : Nat}
     (T : FrameTensorRSField (I := I) (M := M) r s)
-    (input : (x : M) -> Tensor0SBundle.Tensor0SSpace (𝕜 := 𝕜) r I x)
+    (input : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) r I x)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (x : M)
     (vectorSlots : Fin s -> Idx) :
@@ -111,7 +111,7 @@ noncomputable def tensorRSComponentInFrame {r s : Nat} [Finite Idx]
     (upper : Fin r -> Idx) (lower : Fin s -> Idx) : 𝕜 := by
   letI := Fintype.ofFinite Idx
   classical
-  exact Tensor0SBundle.componentRSField (I := I) (hframe.toBasisAt hx) (T x) upper lower
+  exact TensorField.Coordinates.componentRSField (I := I) (hframe.toBasisAt hx) (T x) upper lower
 
 @[simp] theorem tensorRSComponentInFrame_eval {r s : Nat} [Fintype Idx]
     (T : FrameTensorRSField (I := I) (M := M) r s)
@@ -120,7 +120,7 @@ noncomputable def tensorRSComponentInFrame {r s : Nat} [Finite Idx]
     (x : M) (hx : x ∈ u)
     (upper : Fin r -> Idx) (lower : Fin s -> Idx) :
     tensorRSComponentInFrame T frame hframe x hx upper lower =
-      Tensor0SBundle.componentRSField (I := I) (hframe.toBasisAt hx) (T x) upper lower := by
+      TensorField.Coordinates.componentRSField (I := I) (hframe.toBasisAt hx) (T x) upper lower := by
   rfl
 
 theorem tensorRSComponentInFrame_apply {r s : Nat} [Fintype Idx]
@@ -131,7 +131,7 @@ theorem tensorRSComponentInFrame_apply {r s : Nat} [Fintype Idx]
     (upper : Fin r -> Idx) (lower : Fin s -> Idx) :
     tensorRSComponentInFrame T frame hframe x hx upper lower =
       (T x
-        (Tensor0SBundle.basisTensor0S (I := I) (hframe.toBasisAt hx) upper))
+        (TensorField.Coordinates.basisTensor0S (I := I) (hframe.toBasisAt hx) upper))
         (fun a => hframe.toBasisAt hx (lower a)) := by
   rfl
 
@@ -265,7 +265,7 @@ def tensor12CompInFrame [Fintype Idx] (T : FrameTensorRSField (I := I) (M := M) 
     (x : M) (hx : x ∈ u) (k i j : Idx) :
     tensor12CompInFrame T frame hframe x hx k i j =
       (T x
-        (Tensor0SBundle.basisTensor0S (I := I) (hframe.toBasisAt hx) (upperIdx1 k)))
+        (TensorField.Coordinates.basisTensor0S (I := I) (hframe.toBasisAt hx) (upperIdx1 k)))
         (fun a => hframe.toBasisAt hx (lowerIdx2 i j a)) := by
   rfl
 
@@ -282,10 +282,10 @@ def tensor13CompInFrame [Fintype Idx] (T : FrameTensorRSField (I := I) (M := M) 
     (x : M) (hx : x ∈ u) (a i j k : Idx) :
     tensor13CompInFrame T frame hframe x hx a i j k =
       (T x
-        (Tensor0SBundle.basisTensor0S (I := I) (hframe.toBasisAt hx) (upperIdx1 a)))
+        (TensorField.Coordinates.basisTensor0S (I := I) (hframe.toBasisAt hx) (upperIdx1 a)))
         (fun q => hframe.toBasisAt hx (slots3 i j k q)) := by
   rfl
 
 end
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Fields

@@ -7,7 +7,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -35,4 +35,4 @@ theorem subset_of_isCompact_of_frontier_subset_open_convex {D U : Set E}
   rw [interior_Iic] at hmax
   exact (lt_irrefl (f q)) hmax
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Convex

@@ -8,12 +8,13 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+
 public section
 
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -22,14 +23,13 @@ noncomputable section
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Cartan
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -46,8 +46,8 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
   [T2Space (TangentBundle I' M')]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -64,7 +64,7 @@ omit [T2Space (TangentBundle I M)]
     [T2Space (TangentBundle I' M')] [ConnectedSpace M] [ConnectedSpace M'] in
 theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (v : TangentSpace I' x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x v v)))
@@ -73,54 +73,54 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (κ : ℝ)
     (hR : ∀ t ∈ Icc (0 : ℝ) 1,
-      let x := intrinsicGeodesic (I := I) g hEnorm p
+      let x := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u) t
       ∀ (X Y Z : TangentSpace I x),
         Curvature.riemannOp (Connection.leviCivitaConnection g) x X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ t ∈ Icc (0 : ℝ) 1,
-      let x := intrinsicGeodesic (I := I') g' hEnorm' p'
+      let x := Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u) t
       ∀ (X Y Z : TangentSpace I' x),
         Curvature.riemannOp (Connection.leviCivitaConnection g') x X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
     g'.inner
-        (expMapIntrinsic (I := I') g' hEnorm' p'
+        (Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
           (show TangentSpace I' p' from i u))
         (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from v))
           (i u) (i w))
         (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from v))
           (i u) (i w))
       =
     g.inner
-        (expMapIntrinsic (I := I) g hEnorm p
+        (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from u))
         (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from v))
           u w)
         (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from v))
           u w) := by
   classical
   let _ : Nonempty (Fin (Module.finrank ℝ (TangentSpace I p))) :=
     ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
   let Fvar : ℝ → ℝ → M := fun s =>
-    intrinsicGeodesic (I := I) g hEnorm p
+    Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from u + s • w)
   let Fvar' : ℝ → ℝ → M' := fun s =>
-    intrinsicGeodesic (I := I') g' hEnorm' p'
+    Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
       (show TangentSpace I' p' from i u + s • i w)
   let γ : ℝ → M :=
-    intrinsicGeodesic (I := I) g hEnorm p
+    Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from u)
   let γ' : ℝ → M' :=
-    intrinsicGeodesic (I := I') g' hEnorm' p'
+    Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
       (show TangentSpace I' p' from i u)
   let Y : ∀ t : ℝ, TangentSpace I (γ t) := fun t =>
     mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => Fvar s t) 0 (1 : ℝ)
@@ -133,22 +133,22 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   suffices hnormY :
       g'.inner (γ' 1) (Y' 1) (Y' 1) =
         g.inner (γ 1) (Y 1) (Y 1) by
-    have hYone := intrinsic_jacobi_one (I := I) g hEnorm p u w
+    have hYone := Variation.intrinsic_jacobi_one (I := I) g hEnorm p u w
     have hYone' :=
-      intrinsic_jacobi_one (I := I') g' hEnorm' p' (i u) (i w)
+      Variation.intrinsic_jacobi_one (I := I') g' hEnorm' p' (i u) (i w)
     dsimp only [Y, Y', Fvar, Fvar'] at hnormY
     rw [hYone, hYone'] at hnormY
-    dsimp only [γ, γ', expMapIntrinsic] at hnormY
+    dsimp only [γ, γ', Intrinsic.Geodesic.expMapIntrinsic] at hnormY
     exact hnormY
-  have hFvar : IsSmoothVariation (I := I) Fvar := by
+  have hFvar : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) Fvar := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun q : ℝ × ℝ => Fvar q.1 q.2)
-    exact (intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
+    exact (Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
       ENat.LEInfty.out
-  have hFvar' : IsSmoothVariation (I := I') Fvar' := by
+  have hFvar' : Comparison.Variation.Coordinates.IsSmoothVariation (I := I') Fvar' := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I' (8 : ℕ)
       (fun q : ℝ × ℝ => Fvar' q.1 q.2)
-    exact (intrinsicVar_smooth (I := I') g' hEnorm' p' (i u) (i w)).of_le
+    exact (Intrinsic.intrinsicVar_smooth (I := I') g' hEnorm' p' (i u) (i w)).of_le
       ENat.LEInfty.out
   have hcentral : Fvar 0 = γ := by
     funext t
@@ -176,14 +176,14 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     exact hs
   have hγ0 : γ 0 = p := by
     simpa only [γ] using
-      intrinsicGeodesic_zero (I := I) g hEnorm p
+      Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p
         (show TangentSpace I p from u)
   have hγ0' : γ' 0 = p' := by
     simpa only [γ'] using
-      intrinsicGeodesic_zero (I := I') g' hEnorm' p'
+      Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u)
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g p
   have hseed : ∀ a b,
       g.inner (γ 0) (basis a) (basis b) =
@@ -225,34 +225,34 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hVpar : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I) g γ V t = 0 := by
     intro t _ht
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    apply Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t
       (hγ.contMDiffAt.of_le (by norm_num))
     simpa only [γ] using
-      intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
+      Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u) t
   have hVpar' : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I') g' γ' V' t = 0 := by
     intro t _ht
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    apply Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I') g' γ' t
       (hγ'.contMDiffAt.of_le (by norm_num))
     simpa only [γ'] using
-      intrinsicGeodesic_isGeodesic (I := I') g' hEnorm' p'
+      Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u) t
   have hV0 : (V 0 : E) = u := by
     simpa only [V, γ] using
-      intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p
+      Intrinsic.Geodesic.intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p
         (show TangentSpace I p from u)
   have hV0' : (V' 0 : E) = i u := by
     simpa only [V', γ'] using
-      intrinsicGeodesic_mfderiv_zero (I := I') g' hEnorm' p'
+      Intrinsic.Geodesic.intrinsicGeodesic_mfderiv_zero (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u)
   have hvelCoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
       g.inner (γ t) (frame a t) (V t) = g.inner p (basis a) u := by
     intro t ht a
     have hconst :=
-      parallel_transport_preserves_inner_product (I := I) g γ
+      Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I) g γ
         (N := 2) (by norm_num) hγ2
         (frame a) V (hframeDiff a) hVdiff (hframePar a) hVpar t ht
     rw [hframe0 a, hγ0] at hconst
@@ -262,7 +262,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
         g.inner p (basis a) u := by
     intro t ht a
     have hconst :=
-      parallel_transport_preserves_inner_product (I := I') g' γ'
+      Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I') g' γ'
         (N := 2) (by norm_num) hγ2'
         (frame' a) V' (hframeDiff' a) hVdiff' (hframePar' a) hVpar' t ht
     rw [hframe0' a, hγ0'] at hconst
@@ -272,13 +272,13 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
       g.inner (γ t) (V t) (V t) = g.inner p u u := by
     intro t
     change g.inner
-        (intrinsicGeodesic (I := I) g hEnorm p
+        (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u) t)
         (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
+          (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u)) t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
+          (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u)) t (1 : ℝ)) =
       g.inner p (show TangentSpace I p from u)
         (show TangentSpace I p from u)
@@ -291,13 +291,13 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
       intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u) t
     change g'.inner
-        (intrinsicGeodesic (I := I') g' hEnorm' p'
+        (Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
           (show TangentSpace I' p' from i u) t)
         (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
+          (Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from i u)) t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
+          (Intrinsic.Geodesic.intrinsicGeodesic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from i u)) t (1 : ℝ)) =
       g.inner p (show TangentSpace I p from u)
         (show TangentSpace I p from u)
@@ -389,18 +389,18 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     change DifferentiableAt ℝ (chartRepAt (I := I') γ'
       (fun s => covDerivAlong (I := I') g' γ' Y' s) t) t at h
     exact h
-  have hJ : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I) g γ Y t := by
+  have hJ : ∀ t ∈ Icc (0 : ℝ) 1, Comparison.Variation.Jacobi.IsJacobiAt (I := I) g γ Y t := by
     intro t _ht
     simpa only [γ, Y, Fvar, zero_smul, add_zero] using
-      intrinsic_jacobi (I := I) g hEnorm p u w t
-  have hJ' : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I') g' γ' Y' t := by
+      Variation.intrinsic_jacobi (I := I) g hEnorm p u w t
+  have hJ' : ∀ t ∈ Icc (0 : ℝ) 1, Comparison.Variation.Jacobi.IsJacobiAt (I := I') g' γ' Y' t := by
     intro t _ht
     simpa only [γ', Y', Fvar', zero_smul, add_zero] using
-      intrinsic_jacobi (I := I') g' hEnorm' p' (i u) (i w) t
+      Variation.intrinsic_jacobi (I := I') g' hEnorm' p' (i u) (i w) t
   have hY0 : Y 0 = 0 := by
     have hconst : (fun s : ℝ => Fvar s 0) = fun _ : ℝ => p := by
       funext s
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p
+      exact Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p
         (show TangentSpace I p from u + s • w)
     simp only [Y]
     rw [hconst, mfderiv_const]
@@ -408,21 +408,21 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hY0' : Y' 0 = 0 := by
     have hconst : (fun s : ℝ => Fvar' s 0) = fun _ : ℝ => p' := by
       funext s
-      exact intrinsicGeodesic_zero (I := I') g' hEnorm' p'
+      exact Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u + s • i w)
     simp only [Y']
     rw [hconst, mfderiv_const]
     rfl
   have hD0 : (covDerivAlong (I := I) g γ Y 0 : E) = w := by
     simpa only [γ, Y, Fvar, zero_smul, add_zero] using
-      intrinsic_jacobi_d0 (I := I) g hEnorm p u w
+      Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p u w
   have hD0' : (covDerivAlong (I := I') g' γ' Y' 0 : E) = i w := by
     simpa only [γ', Y', Fvar', zero_smul, add_zero] using
-      intrinsic_jacobi_d0 (I := I') g' hEnorm' p' (i u) (i w)
+      Variation.intrinsic_jacobi_d0 (I := I') g' hEnorm' p' (i u) (i w)
   have hcoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
       g.inner (γ t) (frame a t) (Y t) =
         g'.inner (γ' t) (frame' a t) (Y' t) := by
-    apply jacobi_coord_xfer (I := I) (I' := I') (n := (8 : ℕ))
+    apply Comparison.Variation.Jacobi.jacobi_coord_xfer (I := I) (I' := I') (n := (8 : ℕ))
       (by norm_num) g γ g' γ' frame frame' Y Y' hC
       (fun t _ => hγ.contMDiffAt) (fun t _ => hγ'.contMDiffAt)
       hframeDiff hframeDiff' hframePar hframePar' hframeON hframeON'
@@ -440,10 +440,10 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
         hframe0 a, hframe0' a, hγ0, hγ0']
       with_unfolding_all
         exact (hi (basis a) w).symm
-  rw [inner_self_eq_sum_sq (I := I') g' (γ' 1)
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq (I := I') g' (γ' 1)
       (by rw [Fintype.card_fin]; rfl)
       (fun a => frame' a 1) (hframeON' 1 (by norm_num)),
-    inner_self_eq_sum_sq (I := I) g (γ 1)
+    DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq (I := I) g (γ 1)
       (by rw [Fintype.card_fin]; rfl)
       (fun a => frame a 1) (hframeON 1 (by norm_num))]
   exact Finset.sum_congr rfl fun a _ => by
@@ -455,7 +455,7 @@ omit [T2Space (TangentBundle I M)]
     [T2Space (TangentBundle I' M')] [ConnectedSpace M] [ConnectedSpace M'] in
 theorem expMapIntrinsic_mfderiv_inner_self_eq_of_constant_curvature
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (g' : SmoothRiemannianMetric I' M')
     (hEnorm' : ∀ (x : M') (v : TangentSpace I' x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x v v)))
@@ -474,34 +474,34 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_constant_curvature
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
     g'.inner
-        (expMapIntrinsic (I := I') g' hEnorm' p'
+        (Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
           (show TangentSpace I' p' from i u))
         (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from v))
           (i u) (i w))
         (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I') g' hEnorm' p'
             (show TangentSpace I' p' from v))
           (i u) (i w))
       =
     g.inner
-        (expMapIntrinsic (I := I) g hEnorm p
+        (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from u))
         (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from v))
           u w)
         (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun v : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from v))
           u w) := by
   exact expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     g hEnorm g' hEnorm' p p' u w i hi κ
-    (fun t _ => hR (intrinsicGeodesic g hEnorm p u t))
-    (fun t _ => hR' (intrinsicGeodesic g' hEnorm' p' (i u) t))
+    (fun t _ => hR (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p u t))
+    (fun t _ => hR' (Intrinsic.Geodesic.intrinsicGeodesic g' hEnorm' p' (i u) t))
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Cartan

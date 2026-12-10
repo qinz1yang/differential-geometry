@@ -66,7 +66,7 @@ theorem exists_cylindrical_model_of_essential_disk_and_carrier
     {P : Set E} (hP : IsPLBall 2 P) (hdim : Module.finrank ℝ E = 2)
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S J : Set M}
-    (hS : IsTopologicalSolidTorus S) (hJ : CarriesFundamentalGroupOnto J S)
+    (hS : IsTopologicalSolidTorus S) (hJ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J S)
     (hne : J.Nonempty)
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]
     (hR : IsCombinatorialManifoldWithBoundary 3 R) (hT : IsPLTorus (frontier R.space))

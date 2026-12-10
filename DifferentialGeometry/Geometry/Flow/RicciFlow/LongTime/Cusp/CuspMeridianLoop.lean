@@ -6,12 +6,12 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -19,7 +19,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 namespace PrescribedCuspMeridianTop
@@ -80,7 +80,7 @@ theorem modelCurve_mfderiv_ne_zero (M : PrescribedCuspMeridianTop cores) (s : �
 
 theorem transported_isSmoothEmbeddedLoop (M : PrescribedCuspMeridianTop cores) (t : ℝ)
     (ht : M.exterior.start ≤ t) :
-    IsSmoothEmbeddedLoop (E := ThreeSpace) (M.transported t ht) := by
+    IsSmoothEmbeddedLoop (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (M.transported t ht) := by
   have hst := M.exterior.after_cores.trans ht
   let T := M.exterior.truncation M.model
   let ψ : cores.domain M.model t → (postStage F.observation t).Carrier :=

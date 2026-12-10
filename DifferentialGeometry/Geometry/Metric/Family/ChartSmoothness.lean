@@ -80,14 +80,14 @@ theorem contMDiffOn_chartGramMatrix_of_contMDiffOn_inner
       (V ×ˢ (univ : Set M)))
     (x : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (g p.1) x p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x p.2 i j)
       (V ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
-  let b := Tensor.Coordinates.chartModelBasis E
+  let b := Analysis.Multilinear.Coordinates.chartModelBasis E
   refine (contMDiffOn_inner_localFrame_of_contMDiffOn_inner (b := b) g h x i j).congr ?_
   intro p hp
-  rw [Tensor.Coordinates.chartGramMatrix_apply,
-    Tensor.Coordinates.localFrame_eq_chartBasisVec (I := I) x hp.2 i,
-    Tensor.Coordinates.localFrame_eq_chartBasisVec (I := I) x hp.2 j]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.localFrame_eq_chartBasisVec (I := I) x hp.2 i,
+    DifferentialGeometry.Geometry.Coordinates.Frame.localFrame_eq_chartBasisVec (I := I) x hp.2 j]
 
 theorem chartGramFamilySmoothWithinOn_of_contMDiffOn_inner
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
@@ -99,9 +99,9 @@ theorem chartGramFamilySmoothWithinOn_of_contMDiffOn_inner
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
               (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
         (V ×ˢ (univ : Set M))) :
-    ∀ x : M, Geometry.Curvature.chartGramFamilySmoothWithinOn g x J := by
+    ∀ x : M, DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn g x J := by
   intro x
-  apply Geometry.Curvature.chartGramFamilySmoothWithinOn_of_contMDiffOn (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn_of_contMDiffOn (I := I) g x
   intro i j
   apply contMDiffOn_of_locally_contMDiffOn
   intro q hq

@@ -14,7 +14,7 @@ noncomputable section
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -47,4 +47,4 @@ theorem isometricDeckAffineGroup_det_pos (o : ManifoldOrientation (𝓡 3) Y 3)
   rw [← hγ]
   exact coveringDeckGroup_map γ x
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

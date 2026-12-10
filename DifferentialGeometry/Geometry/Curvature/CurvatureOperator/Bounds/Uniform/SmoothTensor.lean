@@ -6,9 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Calculus.Manifold
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -16,14 +16,12 @@ noncomputable section
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -129,8 +127,8 @@ theorem exists_uniform_riemannianFiberNormSq_covGrad_riemannOp_bound
   exists_bound_riemannianFiberNormSq_smoothCcTensor g 0 (s + 1)
     (covGradCurvatureContraction (I := I) (M := M) g s Z hX hY)
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
 end

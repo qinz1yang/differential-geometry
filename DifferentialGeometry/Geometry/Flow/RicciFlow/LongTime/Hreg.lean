@@ -45,16 +45,16 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sectional_seed (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s η a : ℝ}
+theorem sectional_seed (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s η a : ℝ}
     (hs : 0 < s) (hη : η ≤ 1) (q : (K.stage j).Carrier)
-    (hdef : ∀ V : TangentSpace ThreeModel q, DefectAt K j q V η s) (ha : 0 < a)
+    (hdef : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q, DefectAt K j q V η s) (ha : 0 < a)
     (ha2 : 189 * a ^ 2 ≤ 1) :
     SectionalBoundedBelowAt (scaleMetric s⁻¹ (inv_pos.mpr hs) (K.stageMetric j s)) q
       (-(a ^ 2)⁻¹) := by
@@ -81,21 +81,20 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {R η t a₀ v T' : ℝ}
     (hR : 0 < R) (hη1 : η ≤ 1) (ht0 : 0 < t) (h2t : 2 * t ≤ K.horizon)
     (hj0 : actS K t = j0) (ha₀ : 0 < a₀) (ha₀R : a₀ ≤ R / 8) (ha₀1 : 189 * a₀ ^ 2 ≤ 1)
     (hv : ENNReal.ofReal (v * a₀ ^ 3) ≤
-      ENNReal.ofReal (1 / 8) * ballVolume H.metric H.basepoint (a₀ / 2))
-    (hJ : ContMDiffOn ThreeModel ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
+      ENNReal.ofReal (1 / 8) * DifferentialGeometry.Geometry.Measure.ballVolume H.metric H.basepoint (a₀ / 2))
+    (hJ : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hJinj : Set.InjOn J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2)
@@ -108,10 +107,10 @@ theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
             (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) q
             (-(a₀ ^ 2)⁻¹)) →
         ENNReal.ofReal (v * a₀ ^ 3) ≤
-          ballVolume (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' a₀ →
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' a₀ →
         ∀ q ∈ riemannianBallOf
             (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' (4 * R),
-          ∀ V : TangentSpace ThreeModel q,
+          ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
             |2 * s' * ricciTensor (K.stageMetric (actS K s') s') q V V +
                 (K.stageMetric (actS K s') s').inner q V V| ≤
               (η / 2) * (K.stageMetric (actS K s') s').inner q V V) :
@@ -152,7 +151,7 @@ theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
   have hgb : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), ∀ w : TangentSpace (𝓡 3) p,
       gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) =
         s⁻¹ * (K.stageMetric (actS K s) s).inner (φ p).val
-          (mfderiv ThreeModel ThreeModel φ p w) (mfderiv ThreeModel ThreeModel φ p w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) := by
     intro p hp w
     rw [hdf p hp w]
     exact scaleMetric_inner _ _ _ _ _ _

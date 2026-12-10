@@ -428,11 +428,11 @@ theorem partialDerivWithin_interiorHalfSpace_eq_partialDeriv
     {Ω : Set E} (hΩ : IsHalfSpaceRelOpen (d := d) Ω)
     (i : Fin (Module.finrank ℝ E)) (u : E → ℝ) {y : E}
     (hy : y ∈ interiorHalfSpace Ω) :
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.partialDerivWithin
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.partialDerivWithin
         (interiorHalfSpace Ω) i u y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
         i u y :=
-  Integral.DivergenceTheorem.WithBoundary.partialDerivWithin_eq_partialDeriv_of_isOpen
+  Integration.DivergenceTheorem.WithBoundary.Divergence.partialDerivWithin_eq_partialDeriv_of_isOpen
     (interiorHalfSpace_isOpen hΩ) hy
 
 section EuclideanHalfSpaceChartTargets

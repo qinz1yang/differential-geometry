@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Ehresmann
+   DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -109,7 +109,7 @@ theorem NearlyCuspidalBoundary.product_unit_or_separated_collars [ConnectedSpace
 
 end DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
@@ -120,7 +120,7 @@ theorem exists_boundary_graph_conclusion_of_product {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    ∃ G : RawGraphPresentation W,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       ∃ e : Fin B.count ≃ Fin G.externalCount,
         ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨G, -, -, -, he⟩ := exists_boundary_presentation_of_product B e

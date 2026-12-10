@@ -19,10 +19,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-def hasCoreCompatibleEventsOfHistory (H : ObservedHistory.{u}) : Prop :=
+def hasCoreCompatibleEventsOfHistory (H : EventData.ObservedHistory.{u}) : Prop :=
   ∀ i : Fin H.eventCount, (H.event i).coreCompatibility
 
-def hasCoreCompatibleEvents {P : OrientedThreeStage.{u}} {g : P.Metric}
+def hasCoreCompatibleEvents {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
   ∀ (b : ℝ) (hb : 0 ≤ b), hasCoreCompatibleEventsOfHistory (T.observe b hb)
 
@@ -30,15 +30,15 @@ def hasCoreCompatibleObservationTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) : Prop :=
   ∃ T : ObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g,
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g,
     (∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      Nonempty (SmoothCutCapCompletion ((T.observe b hb).event i).transition)) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)) ∧
     hasCoreCompatibleEvents T ∧
     (∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       ∀ q : ConnectedComponents ((T.observe b hb).event i).discarded.Carrier,
         DifferentialGeometry.Topology.isPoincareStandard
           (((T.observe b hb).event i).discarded.toClosedOrientedManifold.component q).Carrier) ∧
-    towerExtinct T
+    Extinction.Families.towerExtinct T
 
 theorem hasExtinctObservationTower_of_coreCompatible
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
@@ -57,8 +57,8 @@ theorem exists_poincare_controlled_extinction_of_coreCompatible
   exists_poincare_controlled_extinction_of_extinctObservationTower M g
     (hasExtinctObservationTower_of_coreCompatible M g h)
 
-theorem exists_isOpenCoreSubmanifold {P Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D N) :
+theorem exists_isOpenCoreSubmanifold {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) :
     ∃ (old : Type u) (oldTop : TopologicalSpace old)
       (oldCharts : ChartedSpace (EuclideanHalfSpace 3) old) (ι : old → X.trace.tubes.core),
       @IsOpenCoreSubmanifold P Q D N X old oldTop oldCharts ι :=

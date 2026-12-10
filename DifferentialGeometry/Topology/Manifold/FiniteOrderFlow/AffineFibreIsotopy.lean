@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -178,7 +177,7 @@ theorem exists_edgeInterp_fibre_isotopy {r : ℕ} (hr : 2 ≤ r) {u₀ w : M →
     exact edgeInterp_surjective_pair (hdu₀ x).hasMFDerivAt (hdw x).hasMFDerivAt ht X₁ X₂ h11 h12
       h21 h22 k11 k12 k21 k22
   obtain ⟨K, Φ, hK, -, hΦ, h0, hoff, -, -, h1, h1b⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_fibre hr hF hφ hβ hX hXb htrans
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_fibre hr hF hφ hβ hX hXb htrans
       htransb hQ (fun t ht x hx => hQw x (hwin t ht x hx).1 (hwin t ht x hx).2) isOpen_univ
       (fun _ _ _ _ => mem_univ _)
   have hS0 : {x | F (0, x) ∈ X} = {x | (u₀ x).1 = c ∧ (u₀ x).2 ≤ e} := by

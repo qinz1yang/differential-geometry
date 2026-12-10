@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 
 open DifferentialGeometry.Manifold.BoundaryCollar
-open DifferentialGeometry.Topology.Ehresmann.CircleFibre
+open DifferentialGeometry.Topology.Ehresmann
 
 section Angle
 

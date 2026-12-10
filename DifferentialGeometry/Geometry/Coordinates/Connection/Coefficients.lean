@@ -11,9 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv Filter
+open _root_.Bundle Set DifferentialGeometry.Geometry.Connection.TensorNabla Filter
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -87,4 +87,4 @@ theorem connCoeff_eq_christoffelAlong_coord
   rw [mfderiv_extChartAt_self]
   rfl
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

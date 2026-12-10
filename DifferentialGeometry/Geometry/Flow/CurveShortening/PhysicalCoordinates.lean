@@ -11,13 +11,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open MeasureTheory (volume ae_of_all)
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -58,7 +57,7 @@ theorem physical_chart_arclength_derivative (c : ProductCurve M)
   have hu : DifferentiableAt ℝ (fun y => extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ y)) x :=
     (contMDiffAt_iff_contDiffAt.mp ((contMDiffAt_extChartAt' hβ).comp x (hγ x))).differentiableAt
       (by simp)
-  have hvel := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv hγ β hβ
+  have hvel := Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv hγ β hβ
   have hT := c.physicalLift_unitTangent g lambda hlambda.ne' hc t ht x
   dsimp only at hT
   rw [c.physicalLift_speed g lambda hlambda.ne' hc x t ht] at hT
@@ -158,13 +157,13 @@ theorem norm_physical_chart_second_arclength_derivative_le (c : ProductCurve M)
   let D := covDerivAlong G γ V x
   have hv := c.speed_pos_of_immersedOn g lambda hlambda hi x t ht
   have hV := c.physical_unitTangent_contMDiff g lambda hlambda hc hi t ht
-  have hdiff := mdifferentiableAt_tangentField_iff.mp
+  have hdiff := Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp
     ((hV x).mdifferentiableAt (by simp))
-  have hrep := chartRep_base_diff γ V x β hdiff.1 hβ hdiff.2
+  have hrep := Connection.ParallelTransport.Derivative.chartRep_base_diff γ V x β hdiff.1 hβ hdiff.2
   have hcoord : L D = deriv (chartRepAtBase β γ V) x +
       chartChristoffelContraction G β (deriv u x) (chartRepAtBase β γ V x) (u x) := by
     rw [show L D = L (covDerivAlong G γ V x) from rfl,
-      ← covDeriv_chartAt G γ V x β hdiff.1 hβ hdiff.2]
+      ← Connection.ParallelTransport.Derivative.covDeriv_chartAt G γ V x β hdiff.1 hβ hdiff.2]
     have hmem : γ x ∈ (trivializationAt (E × ℝ) (TangentSpace (I.prod 𝓘(ℝ, ℝ))) β).baseSet := by
       rwa [TangentBundle.trivializationAt_baseSet]
     rw [(trivializationAt (E × ℝ) (TangentSpace (I.prod 𝓘(ℝ, ℝ))) β).continuousLinearMapAt_symmL
@@ -182,7 +181,7 @@ theorem norm_physical_chart_second_arclength_derivative_le (c : ProductCurve M)
     rw [hu, Real.sqrt_one, mul_one] at h
     exact h
   have hvel : ‖A (deriv u x)‖ ≤ C * c.speed g lambda x t := by
-    have he := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have he := Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       hdiff.1 β hβ
     calc
       ‖A (deriv u x)‖ = ‖A (L (mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) γ x 1))‖ :=
@@ -204,7 +203,7 @@ theorem norm_physical_chart_second_arclength_derivative_le (c : ProductCurve M)
     rw [hderiv]
     refine (norm_sub_le _ _).trans ((add_le_add hD hGbound).trans_eq ?_)
     ring
-  have hcont : ContinuousAt γ x := (contMDiffAt_tangentField_iff.mp (hV x)).1.continuousAt
+  have hcont : ContinuousAt γ x := (Connection.ParallelTransport.Derivative.contMDiffAt_tangentField_iff.mp (hV x)).1.continuousAt
   have heq : (fun y => (c.speed g lambda y t)⁻¹ •
       deriv (fun z => A (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ z))) y) =ᶠ[𝓝 x] w := by
     filter_upwards [hcont.preimage_mem_nhds ((chartAt (ModelProd H ℝ) β).open_source.mem_nhds hβ)] with y hy
@@ -240,7 +239,7 @@ theorem norm_physical_chart_time_derivative_le (c : ProductCurve M)
       (fun τ => extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ τ)) J t :=
     mdifferentiableWithinAt_iff_differentiableWithinAt.mp
       ((mdifferentiableAt_extChartAt (I := I.prod 𝓘(ℝ, ℝ)) (x := β) hβ).comp_mdifferentiableWithinAt t hγ)
-  have he := MFDerivAlongCurve.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
+  have he := Connection.ParallelTransport.Derivative.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
     hγ hγ.continuousWithinAt huniq.uniqueMDiffWithinAt hβ
   have htime : derivWithin (fun τ => A (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ τ))) J t =
       A (derivWithin (fun τ => extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ τ)) J t) :=
@@ -343,8 +342,8 @@ theorem physical_axial_cutoff_derivative_bound (c : ProductCurve M)
       ‖A (chartChristoffelContraction G β u v (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ x t)))‖ ≤
         B * ‖A u‖ * ‖A v‖) →
     ‖derivWithin (φ x) J t‖ + ‖c.ds g lambda (c.ds g lambda φ) x t‖ ≤
-      (8 * CutoffProfile.derivBound * C / d) * c.curvature g lambda x t +
-        (16 * CutoffProfile.derivBound / d ^ 2 + 4 * CutoffProfile.derivBound * B / d) * C ^ 2 := by
+      (8 * Calculus.Cutoff.Profile.derivBound * C / d) * c.curvature g lambda x t +
+        (16 * Calculus.Cutoff.Profile.derivBound / d ^ 2 + 4 * Calculus.Cutoff.Profile.derivBound * B / d) * C ^ 2 := by
   dsimp only
   intro hβ hupper hΓ
   have hprofile : ContDiff ℝ ∞ (fun w => ballCutoff center (d / 2) d (L w)) :=
@@ -378,8 +377,8 @@ theorem physical_axial_cutoff_derivative_bound_of_curvatureSq_le (c : ProductCur
       ‖A (chartChristoffelContraction G β u v (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ x t)))‖ ≤
         B * ‖A u‖ * ‖A v‖) →
     ‖derivWithin (φ x) J t‖ + ‖c.ds g lambda (c.ds g lambda φ) x t‖ ≤
-      (64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt τ +
-        (1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * B * C ^ 3) / r ^ 2 := by
+      (64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt τ +
+        (1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3) / r ^ 2 := by
   dsimp only
   intro hβ hupper hΓ
   have hd : 0 < r / (8 * C) := by positivity
@@ -388,32 +387,32 @@ theorem physical_axial_cutoff_derivative_bound_of_curvatureSq_le (c : ProductCur
   have hk : c.curvature g lambda x t ≤ Real.sqrt K / Real.sqrt τ := by
     rw [← Real.sqrt_div hK]
     exact Real.sqrt_le_sqrt hcurv
-  have hcoef : 0 ≤ 8 * CutoffProfile.derivBound * C / (r / (8 * C)) := by
-    exact div_nonneg (mul_nonneg (mul_nonneg (by norm_num) CutoffProfile.derivBound_nonneg) hC.le) hd.le
+  have hcoef : 0 ≤ 8 * Calculus.Cutoff.Profile.derivBound * C / (r / (8 * C)) := by
+    exact div_nonneg (mul_nonneg (mul_nonneg (by norm_num) Calculus.Cutoff.Profile.derivBound_nonneg) hC.le) hd.le
   have h1 := mul_le_mul_of_nonneg_left hk hcoef
-  have he₁ : (8 * CutoffProfile.derivBound * C / (r / (8 * C))) *
+  have he₁ : (8 * Calculus.Cutoff.Profile.derivBound * C / (r / (8 * C))) *
       (Real.sqrt K / Real.sqrt τ) =
-        (64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt τ := by
+        (64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt τ := by
     field_simp
     ring
-  have he₂ : (16 * CutoffProfile.derivBound / (r / (8 * C)) ^ 2 +
-      4 * CutoffProfile.derivBound * B / (r / (8 * C))) * C ^ 2 =
-        1024 * CutoffProfile.derivBound * C ^ 4 / r ^ 2 +
-          32 * CutoffProfile.derivBound * B * C ^ 3 / r := by
+  have he₂ : (16 * Calculus.Cutoff.Profile.derivBound / (r / (8 * C)) ^ 2 +
+      4 * Calculus.Cutoff.Profile.derivBound * B / (r / (8 * C))) * C ^ 2 =
+        1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 / r ^ 2 +
+          32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3 / r := by
     field_simp
     ring
-  have hsmall : 32 * CutoffProfile.derivBound * B * C ^ 3 / r ≤
-      32 * CutoffProfile.derivBound * B * C ^ 3 / r ^ 2 := by
-    have hJ := CutoffProfile.derivBound_nonneg
+  have hsmall : 32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3 / r ≤
+      32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3 / r ^ 2 := by
+    have hJ := Calculus.Cutoff.Profile.derivBound_nonneg
     apply div_le_div_of_nonneg_left (by positivity) (by positivity)
     nlinarith
   rw [he₁] at h1
   rw [he₂] at h
-  have h2 : 1024 * CutoffProfile.derivBound * C ^ 4 / r ^ 2 +
-      32 * CutoffProfile.derivBound * B * C ^ 3 / r ≤
-        (1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * B * C ^ 3) / r ^ 2 := by
+  have h2 : 1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 / r ^ 2 +
+      32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3 / r ≤
+        (1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * B * C ^ 3) / r ^ 2 := by
     rw [add_div]
     exact add_le_add le_rfl hsmall
   exact h.trans (add_le_add h1 h2)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

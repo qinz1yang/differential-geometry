@@ -41,7 +41,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
@@ -119,7 +119,7 @@ theorem collarPoint_portEquiv_symm (p : Torus × EuclideanHalfSpace 1)
   rw [← h]
   rfl
 
-def toCutSystem : EmbeddedCutSystem (NoCuts.carrier A) kind where
+def toCutSystem : EmbeddedCutSystem (Geometrization.carrier A) kind where
   count := Fintype.card P.Piece
   count_pos := Fintype.card_pos_iff.mpr P.nonempty
   Piece j := P.Part (P.pieceEquiv j)
@@ -341,14 +341,13 @@ end Component
 
 end MixedClosedSystem
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.PieceSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.MixedClosedSystem
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedClosedSystem
 
 variable {kind : CarrierModel}
 variable {N : ClosedOrientedManifold.{u} 3} (P : MixedClosedSystem.{u} N.Carrier kind)
@@ -376,4 +375,4 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
   rw [Fintype.card_congr e, Fintype.card_subtype_compl, Nat.add_sub_cancel' (by
     exact Fintype.card_subtype_le _)]
 
-end DifferentialGeometry.Topology.PieceSystem
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

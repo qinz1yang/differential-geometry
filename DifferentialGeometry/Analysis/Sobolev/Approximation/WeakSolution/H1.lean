@@ -9,7 +9,7 @@ public section
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.BoundedSmoothSolutionSequence

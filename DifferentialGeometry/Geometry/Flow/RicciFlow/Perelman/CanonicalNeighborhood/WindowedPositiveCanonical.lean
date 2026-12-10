@@ -20,9 +20,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -36,25 +36,25 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
     ∃ C : ℝ, 1 ≤ C ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ eps : ℝ, 0 < eps → eps < 1 →
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
           {delta kappa eta : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
           IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ K0 : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta C1 C2 W.model.basepoint 0,
+          ∀ K0 : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta C1 C2 W.model.basepoint 0,
           (∃ whole data sec, K0.alternative = CanonicalAlternative.positive whole data sec) →
           Nonempty (CanonicalWitness S D eps (2 * C1) C x t) := by
   let C := max (8 * C2) (max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2))))
+    (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2))))
   have hC8 : 8 * C2 ≤ C := le_max_left _ _
   have hC4 : 4 * C2 ≤ C :=
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
-  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith [Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant_pos (2 * C2)]
   have hC2pos : 0 < C2 := by linarith
   let c := C2⁻¹
   have hc : 0 < c := inv_pos.mpr hC2pos
@@ -67,7 +67,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
     (lt_min (inv_pos.mpr hE) (lt_min (sq_pos_of_pos (inv_pos.mpr (by positivity)))
       (div_pos hc (by positivity)))), ?_⟩
   intro eps heps heps1 M _ _ _ _ _ D S delta kappa eta x t W hdelta hS hregular K0 hpositive
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   obtain ⟨whole, data, sec, hpos⟩ := hpositive
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
@@ -88,7 +88,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
         rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
         ring
       _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
-  let K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta (2 * C1) C2 W.model.basepoint 0 :=
+  let K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta (2 * C1) C2 W.model.basepoint 0 :=
     K0.enlargeConstants (by linarith) le_rfl
   have hKuniv : K.domain.carrier = univ := hK0univ
   have hKouter : K.domain.carrier ⊆ riemannianBallOf (W.model.S.metric 0)

@@ -26,10 +26,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -105,5 +105,5 @@ theorem tensor0S_apply_eq_sum_toMatrix
 
 end Tensor0S
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

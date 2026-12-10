@@ -19,7 +19,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -29,11 +28,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last (m + 2)) = b)
     (p : Fin (m + 2) → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -48,10 +47,10 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hScalFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -107,7 +106,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
   let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hlocal1 : IsLocalMinOn
       (lChartAction S D T (t j.castSucc) (p j))
-      (sameTimeEnds (u j)) (u j) :=
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u j)) (u j) :=
     lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier (I := I) S hS.smoothMetric hSc T a b t htmono ht0 htlast
       p gamma hgamma u hsrc hrep (fun s hs => hU (htime s hs)) hmin j hpos1
   have htime1 : ∀ r, r ∈ Icc (0 : Real) (partitionIntervalLength t j) →
@@ -149,7 +148,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
   have hgammaMid : ContinuousOn gamma (Icc (t j.castSucc) d) :=
     hgamma1.continuousOn.mono (Icc_subset_Icc le_rfl hdj.le)
   obtain ⟨c, hc0, hcd, hsrcHead⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_initial_segment (H := H)
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_initial_segment (H := H)
       hjd hgammaMid hpNode
   have hc1 : c < t j.succ := hcd.trans_lt hdj
   let gammaHead : Real → M := fun r ↦ gamma (t j.castSucc + r)
@@ -394,11 +393,11 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     simpa only [i, j] using hcmp
   have hmom := lChartAction_momentum_eq_of_pair_minimality_of_spatial_derivatives (I := I) S hS T th (p i) uh hthpos hU hthtime hthreg (hGramFd i) (hScalFd i)
     huhchart huhnode huhcmp
-  have hmom' : chartGramOp (I := I) (S.family D) (p i)
+  have hmom' : Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, (u i).toFun (partitionIntervalLength t i))
         (derivWithin (u i).toFun
           (Icc (0 : Real) (partitionIntervalLength t i)) (partitionIntervalLength t i)) =
-      chartGramOp (I := I) (S.family D) (p i)
+      Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, uHead.toFun 0)
         (derivWithin uHead.toFun
           (Icc (0 : Real) (c - t j.castSucc)) 0) := by
@@ -456,15 +455,15 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
         tangentCoordChange_comp (I := I) (w := p j) (x := p i)
           (y := p j) (z := gamma (t j.castSucc)) ⟨⟨hqSource, hpSource⟩, hqSource⟩
       _ = y := tangentCoordChange_self (I := I) hqSource
-  have hmomCoord : chartGramOp (I := I) (S.family D) (p i)
+  have hmomCoord : Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc))) v₀ =
-      chartGramOp (I := I) (S.family D) (p i)
+      Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc))) vh := by
     simpa only [v₀, vh, hu0Node, huHead0] using hmom'
-  have hGram : chartGramOp (I := I) (S.family D) (p j)
+  have hGram : Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
         (J v₀) =
-      chartGramOp (I := I) (S.family D) (p j)
+      Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
         v₁ := by
     apply ext_inner_right Real
@@ -473,31 +472,31 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     have hzy : J z = y := hJrev y
     calc
       inner Real
-          (chartGramOp (I := I) (S.family D) (p j)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J v₀)) y =
         inner Real
-          (chartGramOp (I := I) (S.family D) (p j)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J v₀)) (J z) := by rw [hzy]
       _ = inner Real
-          (chartGramOp (I := I) (S.family D) (p i)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
             (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc)))
             v₀) z :=
-        (chartGramOp_change (I := I) (S.family D) hpSource hqSource
+        (Operator.Family.Gram.chartGramOp_change (I := I) (S.family D) hpSource hqSource
           (T - (t j.castSucc) ^ 2) v₀ z).symm
       _ = inner Real
-          (chartGramOp (I := I) (S.family D) (p i)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
             (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc)))
             vh) z := by rw [hmomCoord]
       _ = inner Real
-          (chartGramOp (I := I) (S.family D) (p j)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J vh)) (J z) :=
-        chartGramOp_change (I := I) (S.family D) hpSource hqSource
+        Operator.Family.Gram.chartGramOp_change (I := I) (S.family D) hpSource hqSource
           (T - (t j.castSucc) ^ 2) vh z
       _ = inner Real
-          (chartGramOp (I := I) (S.family D) (p j)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             v₁) y := by
         rw [← hzy, hheadDeriv']
@@ -512,15 +511,15 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     rw [(isOpen_extChartAt_target (I := I) (p j)).interior_eq]
     exact (extChartAt I (p j)).map_source hqSource
   have hunit : IsUnit
-      (chartGramOp (I := I) (S.family D) (p j)
+      (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))) :=
-    chartGramOp_unit (I := I) hS.smoothMetric
+    Operator.Family.Gram.chartGramOp_unit (I := I) hS.smoothMetric
       (J := {T - (t j.castSucc) ^ 2})
       (by simpa only [singleton_subset_iff] using htreg)
       (p j) (K := {extChartAt I (p j) (gamma (t j.castSucc))})
       (by simpa only [singleton_subset_iff] using htarget) _ (by simp)
   have hinj : Function.Injective
-      (chartGramOp (I := I) (S.family D) (p j)
+      (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))) :=
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
   simpa only [i, j, J, v₀, v₁] using hinj hGram

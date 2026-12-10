@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 
 @[expose] public section
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 variable {p : X} {q : Y} {R ε ρ : ℝ}
@@ -42,4 +42,4 @@ def perturb (f : PointedBallApprox p q R ε) (g : BallCarrier p R → Y)
     rw [dist_comm (f.toFun x) (g x)] at ht
     exact ⟨x, by linarith [hclose x]⟩
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

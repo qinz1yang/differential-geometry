@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.NearestPoint.ZeroSetNearestNormalGraphConverse
 universe u
 
 theorem exists_uniform_normal_graph_nearest_converse
@@ -31,11 +31,11 @@ theorem exists_uniform_normal_graph_nearest_converse
         let Ω : TopologicalSpace.Opens H := ⟨ball o R, isOpen_ball⟩
         ∀ (p : Ω → Z), (∀ z : Ω, IsMinOn (fun w => dist (z : H) w) Z (p z : H)) →
         ∀ (y : Z), (y : H) ∈ ball o (R / 4) →
-        ∀ (n : H), ‖n‖ ≤ R / 4 → n ∈ (actualZeroSetTangentSpace k Z y)ᗮ →
+        ∀ (n : H), ‖n‖ ≤ R / 4 → n ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z y)ᗮ →
         ∃ hz : (y : H) + n ∈ Ω, p ⟨(y : H) + n, hz⟩ = y := by
   obtain ⟨δ₀, hδ₀, h⟩ :=
     DifferentialGeometry.Geometry.Metric.NearestPoint.exists_uniform_normal_graph_nearest_converse
       F hF
   exact ⟨δ₀, hδ₀, h⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.NearestPoint.ZeroSetNearestNormalGraphConverse

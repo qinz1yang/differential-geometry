@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
@@ -81,15 +81,15 @@ theorem metricPullbackError_eq_rescaledMetricDerivNorm (g : ℝ → SmoothRieman
   unfold rescaledMetric
   rw [key (max s t)⁻¹ s⁻¹ _ (inv_pos.2 hs0) _ (by rw [max_eq_left hs])]
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
+open DifferentialGeometry.RicciFlow in
 theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
-    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
     {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t) (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
     (hmet : ∀ r ∈ Icc t u, S.metric r = pullbackRestrict H (g r) f U hF hinj)
@@ -112,15 +112,15 @@ theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     metricPullbackError_eq_rescaledMetricDerivNorm H g ht f U hF hinj le_rfl N' x]
   exact h1
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
+open DifferentialGeometry.RicciFlow in
 theorem ckErr_window_lt (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
-    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
     {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t) (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
     (hmet : ∀ r ∈ Icc t u, S.metric r = pullbackRestrict H (g r) f U hF hinj)

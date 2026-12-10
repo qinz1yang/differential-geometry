@@ -9,13 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -60,7 +59,7 @@ private theorem covD_congr
     intro Z
     have h1 := connectionDifference_koszul_deriv (I := I) g₁ g₂ W X Y Z x
     have h2 := connectionDifference_koszul_deriv (I := I) g₁ g₂ W' X' Y' Z x
-    simp only [← Tensor0SBundle.totalNabla0SFun_apply_section] at h1 h2
+    simp only [← TensorNabla.Iterated.totalNabla0SFun_apply_section] at h1 h2
     rw [hW, hX, hY] at h1
     have h3 := h1.trans h2.symm
     linarith [h3]
@@ -224,20 +223,20 @@ private lemma palatini_conn_tail
     rw [hL (u - v), hL u, hL v]
     have hneg : Real.sqrt (gBase.inner x (-v) (-v)) = Real.sqrt (gBase.inner x v v) := by
       simpa only [neg_one_smul, abs_neg, abs_one, one_mul] using
-        Geometry.Riemannian.sqrt_inner_smul (I := I) gBase x (-1 : ℝ) v
+        DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul (I := I) gBase x (-1 : ℝ) v
     calc
       Real.sqrt (gBase.inner x (u - v) (u - v))
           = Real.sqrt (gBase.inner x (u + -v) (u + -v)) := by rw [sub_eq_add_neg]
       _ ≤ Real.sqrt (gBase.inner x u u) + Real.sqrt (gBase.inner x (-v) (-v)) :=
-        Geometry.Riemannian.sqrt_inner_add_le (I := I) gBase x u (-v)
+        DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) gBase x u (-v)
       _ = Real.sqrt (gBase.inner x u u) + Real.sqrt (gBase.inner x v v) := by rw [hneg]
   have hleft : L (A - B) ≤ L A + L B := hsub A B
   have hpq : L (P + Q) ≤ L P + L Q := by
     rw [hL (P + Q), hL P, hL Q]
-    exact Geometry.Riemannian.sqrt_inner_add_le (I := I) gBase x P Q
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) gBase x P Q
   have hrs : L (R + S) ≤ L R + L S := by
     rw [hL (R + S), hL R, hL S]
-    exact Geometry.Riemannian.sqrt_inner_add_le (I := I) gBase x R S
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) gBase x R S
   have hright : L ((P + Q) - (R + S)) ≤ (L P + L Q) + (L R + L S) :=
     le_trans (hsub (P + Q) (R + S)) (add_le_add hpq hrs)
   calc
@@ -246,7 +245,7 @@ private lemma palatini_conn_tail
       rw [hL ((A - B) + ((P + Q) - (R + S)))]
     _ ≤ L (A - B) + L ((P + Q) - (R + S)) := by
       rw [hL ((A - B) + ((P + Q) - (R + S))), hL (A - B), hL ((P + Q) - (R + S))]
-      exact Geometry.Riemannian.sqrt_inner_add_le (I := I) gBase x (A - B) ((P + Q) - (R + S))
+      exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) gBase x (A - B) ((P + Q) - (R + S))
     _ ≤ (L A + L B) + ((L P + L Q) + (L R + L S)) := by
       exact add_le_add hleft hright
     _ ≤ (C₂ * prod + C₂ * prod) +
@@ -262,9 +261,9 @@ theorem uniformPalatini1_le
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∀ (x : M) (D X Y Z : TangentSpace I x),
       Real.sqrt (gBase.inner x
           (palatiniJet1At (I := I) gBase g₀ x D X Y Z)
@@ -274,7 +273,7 @@ theorem uniformPalatini1_le
           Real.sqrt (gBase.inner x Y Y) *
           Real.sqrt (gBase.inner x Z Z) := by
   classical
-  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
+  have hEq : Bounds.MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _hx v => hcomp x v⟩
   let C₀ : ℝ := 3 / 2 * Λ ^ 3 * Λ
   have hC₀0 : 0 ≤ C₀ := by
@@ -282,13 +281,13 @@ theorem uniformPalatini1_le
     positivity
   have hC₀ : ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)) ≤
         C₀ * Real.sqrt (gBase.inner x v v) *
           Real.sqrt (gBase.inner x w w) := by
     intro x v w
-    have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference]
+    have h := Convergence.connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
+    simp only [DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference]
     rw [mul_right_comm C₀ (Real.sqrt (gBase.inner x v v))
       (Real.sqrt (gBase.inner x w w))]
     simpa only [C₀, mul_assoc] using h
@@ -310,7 +309,7 @@ theorem uniformPalatini1_le
           Real.sqrt (gBase.inner x w w) *
           Real.sqrt (gBase.inner x u u) := by
     intro x v w u
-    exact covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
+    exact Convergence.covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
         (Set.mem_univ x) v w u
   let C₂ : ℝ :=
     3 / 2 * Λ ^ 5 * Λ + 9 / 2 * Λ ^ 6 * Λ * Λ + 3 * Λ ^ 7 * Λ ^ 3
@@ -389,13 +388,13 @@ theorem uniformPalatini1_le
   have hAYZ : L (AYZs x) ≤ C₀ * L Y * L Z := by
     have h := hC₀ x Z Y
     rw [mul_right_comm C₀ (L Y) (L Z)]
-    simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+    simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference,
       diffSec,
       ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hAXZ : L (AXZs x) ≤ C₀ * L X * L Z := by
     have h := hC₀ x Z X
     rw [mul_right_comm C₀ (L X) (L Z)]
-    simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+    simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference,
       diffSec,
       ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hCdyz : L (Cdyzs x) ≤ C₁ * L D * L Y * L Z := by
@@ -436,14 +435,14 @@ theorem uniformPalatini1_le
     have h := hC₀ x (Cdyzs x) (Xs x)
     exact palatini_aux_q C₀ C₁ (L Q) (L (Cdyzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+      (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference,
         diffSec, extSec_apply] using h)
       hCdyz
   have hS : L S ≤ C₀ * C₁ * prod4 := by
     have h := hC₀ x (Cdxzs x) (Ys x)
     exact palatini_aux_s C₀ C₁ (L S) (L (Cdxzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+      (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference,
         diffSec, extSec_apply] using h)
       hCdxz
   have hcore :
@@ -481,9 +480,9 @@ theorem uniformPalatini1
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (x : M) (D X Y Z : TangentSpace I x),
         Real.sqrt (gBase.inner x
@@ -499,4 +498,4 @@ theorem uniformPalatini1
   · exact uniformPalatini1_le (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2 hjet3
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

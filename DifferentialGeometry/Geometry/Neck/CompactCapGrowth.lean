@@ -17,23 +17,23 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_extension_of_spatial_neck_frontier
-    {W : Set M} (cap : CapCore W)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_extension_of_spatial_neck_frontier
+    {W : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore W)
     {x : M} (old : SpatialNeck g eps x) (a : ℝ) (ha : |a| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => old.map (q, a)))
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0}))
     (hneck : Nonempty (SpatialNeck g eps (old.map (old.center, a)))) :
     ∃ (V : Set M) (p : M) (nk : SpatialNeck g eps p)
-      (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
-      Nonempty (CapCore V) ∧ W ⊆ V ∧ closure (interior V) = V ∧
+      (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V) ∧ W ⊆ V ∧ closure (interior V) = V ∧
       frontier V = range (fun q : Sphere 2 => nk.map (q, 3)) ∧
       p ∈ frontier W ∧
       univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
@@ -100,7 +100,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_extensi
         (hA ⟨mem_univ _, by norm_num⟩) he)
     let V := W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)
     refine ⟨V, y, nk, A,
-      CapCore.nonempty_union_cylinder cap A hA hfrontA hside,
+      DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap A hA hfrontA hside,
       subset_union_left, hregular, ?_, hpfront, hA, rfl, hfrontA, hone,
       hinter.trans hactive', ?_, ?_⟩
     · simpa only [iUnion_of_empty, empty_union] using hfrontV
@@ -118,7 +118,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_extensi
 
 private structure _root_.DifferentialGeometry.Geometry.Neck.CapNeckRegion where
   region : Set M
-  cap : CapCore region
+  cap : DifferentialGeometry.Topology.ThreeManifold.CapCore region
   point : M
   neck : SpatialNeck g eps point
   level : ℝ
@@ -128,13 +128,13 @@ private structure _root_.DifferentialGeometry.Geometry.Neck.CapNeckRegion where
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_cap_frontier_non_neck_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
-        CapCore W →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
+        DifferentialGeometry.Topology.ThreeManifold.CapCore W →
         ∀ (x : M) (initial : SpatialNeck g eps x) (a : ℝ), |a| ≤ 4 →
           frontier W = range (fun q : Sphere 2 => initial.map (q, a)) →
           ∃ (K : Set M) (p : M) (neck : SpatialNeck g eps p) (level : ℝ),
-            Nonempty (CapCore K) ∧ W ⊆ K ∧ closure (interior K) = K ∧
+            Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ W ⊆ K ∧ closure (interior K) = K ∧
             |level| ≤ 4 ∧ frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             ¬ Nonempty (SpatialNeck g eps (neck.map (neck.center, level))) := by
   classical
@@ -163,7 +163,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_cap_fronti
         ∃ (p : M) (nk : SpatialNeck g eps p),
           nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆ U.val.region \ T.val.region := by
     obtain ⟨V, p, nk, A, hcap, hsub, hregular, hfrontier, _, _, _, _, _, _, hband, _⟩ :=
-      (DifferentialGeometry.Geometry.Neck.CapCore.exists_extension_of_spatial_neck_frontier T.val.cap) T.val.neck
+      (DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_extension_of_spatial_neck_frontier T.val.cap) T.val.neck
         T.val.level T.val.level_bound T.val.frontier_eq heps₁ heps₂ (hneck T.val T.property)
     let U : CapNeckRegion (g := g) (eps := eps) :=
       ⟨V, hcap.some, p, nk, 3, by norm_num, hfrontier⟩

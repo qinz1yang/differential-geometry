@@ -7,10 +7,10 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFam
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor.Coordinates
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,8 +37,8 @@ theorem hasDerivAt_integral_riemannianMeasureFamily_of_compact_support
       (∫ x, deriv (fun s => f s x) t +
         (1 / 2) * traceTimeDerivMetric (I := I) g t x * f t x
         ∂riemannianMeasureFamily g t) t := by
-  let : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (g t)
+  let : IsFiniteMeasureOnCompacts (Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
+    Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (g t)
   let F : ℝ → M → ℝ := fun s x => riemannianVolumeDensity (g t) (g s) x * f s x
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1
       (fun p : ℝ × M => F p.1 p.2) (J ×ˢ (univ : Set M)) :=
@@ -65,11 +65,11 @@ theorem hasDerivAt_integral_riemannianMeasureFamily_of_compact_support
       DifferentialGeometry.timeDeriv_smoothAt hat (by simp)
     exact hdAt.continuousAt.continuousWithinAt
   have hd := DifferentialGeometry.Analysis.hasDerivAt_integral_of_compact_support
-    (μ := riemannianVolumeMeasure (I := I) (M := M) (g t)) hJ hK
+    (μ := Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) hJ hK
     (fun s x hs hx => by simp only [F, hzero s hs x hx, mul_zero])
     hF.continuousOn hdF (hslice hF) ht
   have heq (s : ℝ) : (∫ x, f s x ∂riemannianMeasureFamily g s) =
-      ∫ x, F s x ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+      ∫ x, F s x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
     simpa only [riemannianMeasureFamily_def, smul_eq_mul, F] using
       integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (g t) (g s) (f s)
   have hder (x : M) : deriv (fun s => F s x) t =
@@ -81,4 +81,4 @@ theorem hasDerivAt_integral_riemannianMeasureFamily_of_compact_support
     ring
   simpa only [← heq, hder, riemannianMeasureFamily_def] using hd
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

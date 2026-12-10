@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
 
 section OpenTarget
 
@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def liftPartialDiffeomorphTarget {U : TopologicalSpace.Opens N} [Nonempty U]
     (Φ : PartialDiffeomorph I J M U (∞ : WithTop ℕ∞)) :
     PartialDiffeomorph I J M N (∞ : WithTop ℕ∞) := by
-  let inclusion := DifferentialGeometry.PartialDiffeomorph.liftTargetOpen
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := J) U) rfl
+  let inclusion := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := J) U) rfl
   let Ψ := Φ.trans inclusion
   have hs : Ψ.source = Φ.source := by
     change Φ.source ∩ Φ ⁻¹' Set.univ = Φ.source
@@ -55,7 +55,7 @@ local instance (i : ℕ) : ChartedSpace H (S.obj i).M := (S.obj i).charted
 variable (U : ∀ i, TopologicalSpace.Opens (S.obj i).M)
   (hp : ∀ i, (S.obj i).basepoint ∈ U i)
 
-def PointedRiemannianConvergenceMaps.liftTargetOpen
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps.liftTargetOpen
     (Φ : PointedRiemannianConvergenceMaps (S.restrictOpen U hp) L subseq) :
     PointedRiemannianConvergenceMaps S L subseq where
   partialDiffeomorph k := by
@@ -65,7 +65,7 @@ def PointedRiemannianConvergenceMaps.liftTargetOpen
   base_mem := Φ.base_mem
   basepoint_map k := congrArg Subtype.val (Φ.basepoint_map k)
 
-def MetricSourceData.liftTargetOpen
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceData.liftTargetOpen
     {Φ : PointedRiemannianConvergenceMaps (S.restrictOpen U hp) L subseq}
     {k : ℕ} (D : MetricSourceData Φ k) : MetricSourceData (Φ.liftTargetOpen U hp) k where
   topology := D.topology
@@ -97,18 +97,18 @@ def MetricSourceData.liftTargetOpen
       (S.obj (subseq k)).metric.inner (f x : (S.obj (subseq k)).M) a b)
       hv.symm hw.symm
 
-def MetricConvergenceData.liftTargetOpen
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData.liftTargetOpen
     {Φ : PointedRiemannianConvergenceMaps (S.restrictOpen U hp) L subseq}
     (C : MetricConvergenceData Φ) : MetricConvergenceData (Φ.liftTargetOpen U hp) where
   domain k := (C.domain k).liftTargetOpen U hp
   converges := C.converges
 
-def PointedRiemannianConverges.liftTargetOpen
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConverges.liftTargetOpen
     {Φ : PointedRiemannianConvergenceMaps (S.restrictOpen U hp) L subseq}
     (C : PointedRiemannianConverges (S.restrictOpen U hp) L subseq Φ) :
     PointedRiemannianConverges S L subseq (Φ.liftTargetOpen U hp) where
   metrics := C.metrics.liftTargetOpen U hp
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
 
 end

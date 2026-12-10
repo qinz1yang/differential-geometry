@@ -21,11 +21,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem mem_lRegularizedDomain_zero_of_nonempty
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z : TangentSpace I x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z : TangentSpace I x)
     (h : (lRegularizedDomain S D T x Z).Nonempty) :
     (0 : ℝ) ∈ lRegularizedDomain S D T x Z := by
   obtain ⟨s, alpha, J, hJ, hJc, h0J, hsJ, hcurve⟩ := h
@@ -33,7 +33,7 @@ theorem mem_lRegularizedDomain_zero_of_nonempty
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem mem_regular_of_nonempty_lRegularizedDomain
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z : TangentSpace I x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z : TangentSpace I x)
     (h : (lRegularizedDomain S D T x Z).Nonempty) :
     T ∈ D.regular := by
   have h0 := mem_lRegularizedDomain_zero_of_nonempty S T x Z h
@@ -41,7 +41,7 @@ theorem mem_regular_of_nonempty_lRegularizedDomain
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lExpPosDom_eq_empty_of_notMem_regular
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (hT : T ∉ D.regular) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (hT : T ∉ D.regular) :
     lExpPosDom S D T x = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   rintro ⟨Z, tau⟩ hp
@@ -51,7 +51,7 @@ theorem lExpPosDom_eq_empty_of_notMem_regular
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lMinDomain_eq_empty_of_notMem_regular
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (hT : T ∉ D.regular) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (hT : T ∉ D.regular) :
     lMinDomain S D T x = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   rintro ⟨Z, tau⟩ hp
@@ -60,7 +60,7 @@ theorem lMinDomain_eq_empty_of_notMem_regular
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lInjDomain_eq_empty_of_notMem_regular
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ)
     (hT : T ∉ D.regular) :
     lInjDomain S D T x tau = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
@@ -70,7 +70,7 @@ theorem lInjDomain_eq_empty_of_notMem_regular
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lExpPosDom_nonempty_iff_mem_regular
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) :
     (lExpPosDom S D T x).Nonempty ↔ T ∈ D.regular := by
   constructor

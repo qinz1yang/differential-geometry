@@ -13,21 +13,18 @@ import all Mathlib.Order.Notation
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -42,9 +39,9 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def finiteCoeffLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
-    TensorHs.finiteSupportSubmodule
+    SobolevScale.TensorHs.finiteSupportSubmodule
         (I := I) (M := M) (g := g) (r := r) (s := s) σ →ₗ[ℝ]
-      (TensorEigenIdx (I := I) (M := M) g r s →₀ ℝ) where
+      (ChartPartial.TensorEigenIdx (I := I) (M := M) g r s →₀ ℝ) where
   toFun v := Finsupp.ofSupportFinite v.1.coeff v.2
   map_add' v w := by
     ext i
@@ -55,17 +52,17 @@ noncomputable def finiteCoeffLin
 
 noncomputable def finiteReprLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
-    TensorHs.finiteSupportSubmodule
+    SobolevScale.TensorHs.finiteSupportSubmodule
         (I := I) (M := M) (g := g) (r := r) (s := s) σ →ₗ[ℝ]
       SmoothCcTensor g r s :=
   (Finsupp.linearCombination ℝ
-      (eigenvectorSmooth (I := I) (M := M) g r s)).comp
+      (SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) g r s)).comp
     (finiteCoeffLin (I := I) (M := M) g r s σ)
 
 omit [CompleteSpace E] in
 @[simp] theorem finiteReprLin_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)
-    (v : TensorHs.finiteSupportSubmodule
+    (v : SobolevScale.TensorHs.finiteSupportSubmodule
       (I := I) (M := M) (g := g) (r := r) (s := s) σ) :
     finiteReprLin (I := I) (M := M) g r s σ v =
       tensorHsSmoothRepr (I := I) (M := M) v.1 v.2 := by
@@ -73,7 +70,7 @@ omit [CompleteSpace E] in
   let hv : (Function.support v.1.coeff).Finite := v.2
   change
     Finsupp.linearCombination ℝ
-        (eigenvectorSmooth (I := I) (M := M) g r s)
+        (SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) g r s)
         (Finsupp.ofSupportFinite v.1.coeff hv) =
       tensorHsSmoothRepr (I := I) (M := M) v.1 hv
   have hsupp :
@@ -83,7 +80,7 @@ omit [CompleteSpace E] in
     hsupp, tensorHsSmoothRepr_eq]
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity

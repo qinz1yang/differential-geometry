@@ -9,7 +9,7 @@ open CategoryTheory CategoryTheory.Limits Set AlgebraicTopology
 open Convexity.StdSimplex (coordinateSet coordinateEquiv coordinateHomeomorph)
 open scoped Simplicial
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -97,4 +97,4 @@ theorem integralLocalHomologyOpenPartialHomeomorphIso_simplexLocalClass
   exact integralLocalHomologyNeighborhoodIso_simplexLocalClass e.target e.open_target (e p)
     (e.map_source hp) _ _
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

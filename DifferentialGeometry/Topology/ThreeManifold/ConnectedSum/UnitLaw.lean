@@ -20,7 +20,7 @@ abbrev csE3 : Type := EuclideanSpace ℝ (Fin 3)
 
 abbrev csS2 : Type := Metric.sphere (0 : csE3) 1
 
-namespace ConnectedSumUnit
+namespace ThreeManifold.ConnectedSum
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -183,6 +183,6 @@ def BallComplementOrientation (F : UnitFilling c d a) (h : BallComplementSmooth 
       (standardThreeSphereLift.{u}.orientation.orientation x.1) =
     M.orientation.orientation (F.fill (d.toBallChart.interiorToPunctured x))
 
-end ConnectedSumUnit
+end ThreeManifold.ConnectedSum
 
 end DifferentialGeometry.Topology

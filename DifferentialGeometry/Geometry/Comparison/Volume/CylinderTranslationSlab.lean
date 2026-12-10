@@ -21,8 +21,8 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 private theorem cylinderSlab_image_eq_range {X Y : Type*}
@@ -107,7 +107,7 @@ theorem cylinderDeck_translation_total_volume_le
   let q : SphereTwo × ℝ → M := fun p => UniversalCover.proj (Psi p)
   let U : Set (SphereTwo × ℝ) := univ ×ˢ Ioo (-|c|) |c|
   let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereTwo × ℝ) :=
-    Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
   have hqdeck : ∀ x s, q (A x, s + c) = q (x, s) := by
     intro x s
     change UniversalCover.proj (Psi (A x, s + c)) = UniversalCover.proj (Psi (x, s))
@@ -153,7 +153,7 @@ theorem cylinderDeck_translation_total_volume_le
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       gP.inner (x, s) (v, a) (w, b) = h.inner x v w + a * b := by
     intro x s v w a b
-    exact (Diffeomorph.pullbackMetricCross_inner
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) g) Psi (x, s) (v, a) (w, b)).trans
         (hproduct x s v w a b)
   calc

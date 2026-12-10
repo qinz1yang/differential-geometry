@@ -13,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 lemma exists_finset_sum_ι {ι : Type u} (Z : ι → ModuleCat.{u} ℤ)
     (x : (∐ Z : ModuleCat.{u} ℤ)) :
@@ -157,4 +157,4 @@ theorem isZero_relativeHomology_univ (k : ℕ) : IsZero (relativeHomology R X Se
   (HomologicalComplex.homologyFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ) k).map_isZero
     (SSetPair.isZero_chainComplex (pair X Set.univ) R)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

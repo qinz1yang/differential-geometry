@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V] {ι : Type*}
@@ -62,4 +62,4 @@ theorem exists_invariantLine_normalCyclic (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
   obtain ⟨v, hv, hL, hcov⟩ := exists_invariantLine_integerVector G b hb q hq hline
   exact exists_normalCyclic_translation G hfree v hv hL hcov
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
 
+open DifferentialGeometry.Analysis.Sobolev
+
 public section
 
 section
@@ -11,9 +13,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]

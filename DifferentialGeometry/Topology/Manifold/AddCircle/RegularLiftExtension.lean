@@ -47,7 +47,7 @@ theorem exists_diffeomorph_extension_of_regular_degree_one_lift
     (isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp_of_boundarylessManifold hA
       (by simp)
   obtain ⟨Φ, _, _, _, htrack, K, _, hK, hfix⟩ :=
-    PeriodicCurve.exists_compactly_supported_ambient_isotopy_of_increasing_lift
+    DifferentialGeometry.Topology.Embedding.exists_compactly_supported_ambient_isotopy_of_increasing_lift
       hf hψ hperiod hder isOpen_compl_singleton
       (show range f ⊆ ({0} : Set ℂ)ᶜ from by
         rintro _ ⟨θ, rfl⟩

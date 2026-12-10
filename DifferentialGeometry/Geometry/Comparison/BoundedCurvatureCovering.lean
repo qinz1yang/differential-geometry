@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem exists_closedBall_net_of_local_unit_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -105,12 +105,12 @@ theorem exists_closedBall_net_of_local_curvature_comparison_and_dimH
       obtain ⟨y, hy, hxy⟩ := hnet x hx'
       exact ⟨y, hy, (mul_lt_mul_iff_right₀ hc).mp hxy⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_closedBall_net_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -148,4 +148,4 @@ theorem exists_closedBall_net_of_intrinsic_local_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 256 * R) ⟨p, hp⟩).mp (hlocal ⟨p, hp⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

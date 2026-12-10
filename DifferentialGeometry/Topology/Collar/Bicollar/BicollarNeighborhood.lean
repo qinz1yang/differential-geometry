@@ -17,12 +17,12 @@ namespace DifferentialGeometry.Topology
 
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X] {e : S → X}
 
-theorem ThreeManifold.TwoSidedCollar.isEmbedding_e (c : ThreeManifold.TwoSidedCollar e) :
+theorem VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.isEmbedding_e (c : TwoSidedCollarSeparation.TwoSidedCollar e) :
     IsEmbedding e := by
   have h := c.isOpenEmbedding_toFun.isEmbedding.comp (isEmbedding_prodMkLeft (0 : ℝ))
   simpa only [Function.comp_def, c.zero_eq] using h
 
-theorem ThreeManifold.TwoSidedCollar.isBicollared_range (c : ThreeManifold.TwoSidedCollar e) :
+theorem VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.isBicollared_range (c : TwoSidedCollarSeparation.TwoSidedCollar e) :
     IsBicollared (Set.range e) := by
   let d := c.isEmbedding_e.toHomeomorph
   let p := d.symm.prodCongr (Homeomorph.refl ℝ)
@@ -36,7 +36,7 @@ theorem exists_twoSidedCollar_of_closedInterval [CompactSpace S]
     {a : ℝ} (ha : 0 < a) (ρ : S × Icc (-a) a → X) (hρ : IsEmbedding ρ)
     (hzero : ∀ s, ρ (s, ⟨0, by constructor <;> linarith⟩) = e s)
     (hneighborhood : Set.range ρ ∈ 𝓝ˢ (Set.range e)) :
-    ∃ c : ThreeManifold.TwoSidedCollar e, Set.range c.toFun ⊆ Set.range ρ := by
+    ∃ c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e, Set.range c.toFun ⊆ Set.range ρ := by
   let t₀ : Icc (-a) a := ⟨0, by constructor <;> linarith⟩
   let G := ρ ⁻¹' interior (Set.range ρ)
   have hG : G ∈ (𝓝ˢ (univ : Set S)) ×ˢ 𝓝 t₀ := by
@@ -82,15 +82,15 @@ theorem exists_twoSidedCollar_of_closedInterval [CompactSpace S]
         (inter_subset_inter_right _ interior_subset)
     rw [Set.range_comp, hOr, heq]
     exact hO.inter isOpen_interior
-  let c : ThreeManifold.TwoSidedCollar e :=
-    ThreeManifold.TwoSidedCollar.ofOpenInterval hε (ρ ∘ k)
+  let c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e :=
+    VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.ofOpenInterval hε (ρ ∘ k)
       ⟨hρ.comp hk.isEmbedding, hopen⟩ (fun s => hzero s)
   refine ⟨c, ?_⟩
   rintro _ ⟨p, rfl⟩
   exact ⟨_, rfl⟩
 
-theorem ThreeManifold.TwoSidedCollar.isBicollared_image
-    {Y : Type*} [TopologicalSpace Y] (c : ThreeManifold.TwoSidedCollar e)
+theorem VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.isBicollared_image
+    {Y : Type*} [TopologicalSpace Y] (c : TwoSidedCollarSeparation.TwoSidedCollar e)
     {U : Set X} (hU : Set.range c.toFun ⊆ U) {f : X → Y}
     (hf : IsOpenEmbedding (fun x : U => f x)) : IsBicollared (f '' Set.range e) := by
   let g : S × ℝ → U := fun p => ⟨c.toFun p, hU ⟨p, rfl⟩⟩
@@ -98,7 +98,7 @@ theorem ThreeManifold.TwoSidedCollar.isBicollared_image
     IsOpenEmbedding.of_isEmbedding_isOpenMap
       (c.isOpenEmbedding_toFun.isEmbedding.codRestrict U _)
       (c.isOpenEmbedding_toFun.isOpenMap.codRestrict _)
-  let d : ThreeManifold.TwoSidedCollar (f ∘ e) :=
+  let d : TwoSidedCollarSeparation.TwoSidedCollar (f ∘ e) :=
     ⟨(fun x : U => f x) ∘ g, hf.comp hg, fun s => congrArg f (c.zero_eq s)⟩
   have h := d.isBicollared_range
   rwa [Set.range_comp] at h

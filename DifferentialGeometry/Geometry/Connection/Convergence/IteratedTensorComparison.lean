@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 public section
 
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -12,8 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Estimates.IteratedCovariant
 open _root_.Bundle
 
 open scoped Manifold ContDiff BigOperators

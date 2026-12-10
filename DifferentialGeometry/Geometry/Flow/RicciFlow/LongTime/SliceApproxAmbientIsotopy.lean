@@ -12,13 +12,13 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public section
 section x_descaf_design_110_19
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
@@ -28,10 +28,10 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry
+  DifferentialGeometry.Geometry.Exponential
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem speed_reparam (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (E : ℝ × H.Carrier → H.Carrier) (ε : ℝ), 0 ≤ ε →
@@ -95,7 +95,7 @@ theorem speed_reparam (H : FiniteVolumeHyperbolicModel.{u}) :
 
 end CX3
 
-theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thickness_of_reparametrized_isotopy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW' :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
@@ -106,9 +106,9 @@ theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r) :
     ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ 0 < T₀ ∧
       ∀ (t t₂ : ℝ) (ht : 0 < t), T₀ ≤ t → ∀ (R' ε' : ℝ) (k' : ℕ), R₀ ≤ R' → ε' ≤ ε₀ → k₀ ≤ k' →
@@ -122,9 +122,9 @@ theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.
         (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
           riemannianEDistOf H.metric p (E (μ, p)) ≤ ENNReal.ofReal 1) →
         (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (Real.smoothTransition μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (Real.smoothTransition μ, y))) r) := by
   obtain ⟨ε₀, R₀, T₀, k₀, hε₀, hT₀, hth⟩ := hthickW'
@@ -149,7 +149,7 @@ theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.
   exact hth s (le_trans hTt hs.1) (f s hs) R' hR₀ hsm hinj
     (fun k'' hk'' p hp => lt_of_lt_of_le (herr k'' (le_trans hk'' hk') p hp) hε') _ hmem
 
-theorem thicknessWithInjectivity_of_thickness {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thicknessWithInjectivity_of_thickness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
@@ -159,9 +159,9 @@ theorem thicknessWithInjectivity_of_thickness {P : OrientedThreeStage.{u}} {g : 
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r) :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -171,9 +171,9 @@ theorem thicknessWithInjectivity_of_thickness {P : OrientedThreeStage.{u}} {g : 
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r := by
   obtain ⟨ε₀, R₀, T₀, k₀, hε₀, hT₀, hth⟩ := hthickW
   refine ⟨ε₀, max R₀ ((a + 1) / 4), T₀, k₀, hε₀, hT₀,
@@ -186,17 +186,15 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end x_descaf_design_110_19
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
@@ -205,12 +203,12 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry
+  DifferentialGeometry.Geometry.Exponential
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem step_property_of_bounded_window_thickness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -259,9 +257,9 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r)
     (hanchor :
   ∃ βw : ℝ → ℝ, (∀ t, 0 < βw t) ∧ Filter.Tendsto βw Filter.atTop (nhds 0) ∧
@@ -310,9 +308,9 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
             Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) := by
   obtain ⟨βw, hβw, hβw0, ε₁, R₁, k₁, hε₁, hR₁, T₁, hanc⟩ := hanchor
@@ -415,12 +413,12 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
       (fun μ hμ p => (hdisp μ hμ p).trans
         (ENNReal.ofReal_le_ofReal (hcm.trans (min_le_right _ _))))
 
-theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_sliceApprox_ambientIsotopy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
     (C : MetricConvergenceData Φ)
-    (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
+    (hcan : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -468,9 +466,9 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r)
     (hanchor :
   ∃ βw : ℝ → ℝ, (∀ t, 0 < βw t) ∧ Filter.Tendsto βw Filter.atTop (nhds 0) ∧
@@ -536,9 +534,9 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
             Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) :=
   hEnd_S_of_parts F H wstar a S Φ (hconvS F H S Φ C hcan)

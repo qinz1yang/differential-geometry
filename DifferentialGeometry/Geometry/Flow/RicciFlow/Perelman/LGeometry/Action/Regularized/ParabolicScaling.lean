@@ -9,17 +9,16 @@ public section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedLagrangian_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R T s : ℝ) (hR : 0 < R)
     (alpha : ℝ → M) :
     lRegularizedLagrangian (parabolicSolution S t0 R hR)
@@ -32,8 +31,8 @@ theorem lRegularizedLagrangian_parabolic
     unfold parabolicTime parabolicBackward
     field_simp [hR.ne', hsqrt]
     nlinarith
-  have hvelocity : lVelocity (I := I) (fun r => alpha ((Real.sqrt R)⁻¹ * r)) s =
-      (Real.sqrt R)⁻¹ • lVelocity (I := I) alpha ((Real.sqrt R)⁻¹ * s) := by
+  have hvelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => alpha ((Real.sqrt R)⁻¹ * r)) s =
+      (Real.sqrt R)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha ((Real.sqrt R)⁻¹ * s) := by
     exact DifferentialGeometry.Geometry.mfderiv_comp_mul_apply_one
       alpha (Real.sqrt R)⁻¹ (inv_ne_zero hsqrt) s
   unfold lRegularizedLagrangian
@@ -52,7 +51,7 @@ theorem lRegularizedLagrangian_parabolic
   ring
 
 theorem lRegularizedAction_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R T a b : ℝ) (hR : 0 < R)
     (alpha : ℝ → M) :
     lRegularizedAction (parabolicSolution S t0 R hR)

@@ -11,30 +11,25 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ}
   {U : TopologicalSpace.Opens M}
 
 def SpatialNeck.ofRestrictOpen {z : U} (nk : SpatialNeck (g.restrictOpen U) eps z) :
     SpatialNeck g eps z.val :=
-  nk.pushforward (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel U ⟨z⟩)
+  nk.pushforward (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel U ⟨z⟩)
     (fun y _ v w => by
-      change g.inner y.val (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → M) y v)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → M) y w) = g.inner y.val v w
+      change g.inner y.val (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (Subtype.val : U → M) y v)
+        (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (Subtype.val : U → M) y w) = g.inner y.val v w
       rw [DifferentialGeometry.mfderiv_subtype_val_apply,
         DifferentialGeometry.mfderiv_subtype_val_apply])
     (fun _ _ => mem_univ _)

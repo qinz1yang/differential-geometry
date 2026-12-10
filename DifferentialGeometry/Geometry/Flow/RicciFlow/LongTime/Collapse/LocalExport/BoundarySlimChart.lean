@@ -28,6 +28,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFi
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 section
 
@@ -37,16 +39,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -55,7 +57,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace SlimCentreOn
 
-theorem standard_level_embedding (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.SlimCentreOn.standard_level_embedding (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (oM : DifferentialGeometry.ManifoldOrientation (𝓡 3) X 3) :
     (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : ClosureSphere.{0} → X,
       IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ e ∧
@@ -97,7 +99,7 @@ theorem standard_level_embedding (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ �
 
 end SlimCentreOn
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 end
 end
@@ -110,20 +112,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -140,7 +141,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem slim_original_standard (hK : 5 ≤ K) (j : S.SlimIdx) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_original_standard (hK : 5 ≤ K) (j : S.SlimIdx) :
     (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ e₀ : ClosureSphere.{0} → W.pieceInterior ⊤,
       IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧
         range e₀ = {y | y ∈ S.slimY j ∧ S.slimEta j.1 y = a}) ∨
@@ -178,7 +179,7 @@ theorem slim_original_standard (hK : 5 ≤ K) (j : S.SlimIdx) :
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 end
 end
@@ -191,20 +192,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -220,7 +220,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem slim_level_standard (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_level_standard (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx) :
     (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ ψ : ClosureSphere.{0} → W.pieceInterior ⊤,
       IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ ψ ∧
         range ψ = {q | q ∈ S.slimY j ∧
@@ -282,7 +282,7 @@ theorem slim_level_standard (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 end
 end
@@ -295,22 +295,21 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -333,7 +332,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem slim_level_isPreconnected (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_level_isPreconnected (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
     {a : ℝ} (ha : |a| < 4 * (10 ^ 5 * Δ)) :
     IsPreconnected {q | q ∈ S.slimY j ∧
       S.slimKappa j (C.toChain.stageMap 2 q.val) = a} := by
@@ -345,7 +344,7 @@ theorem slim_level_isPreconnected (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.Sl
     rw [← hr]
     exact isPreconnected_range hψ.contMDiff.continuous
 
-theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2)
       ((actualSlots S).stageCloud 2) ((actualSlots S).stageCloudEnlarged 2)
       (DP.stageRadius 2 (Sg 2)) (DP.stagePlane 2))
@@ -373,7 +372,7 @@ theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     exact ⟨V, hV, hmem, fun w hw w' hw' heq =>
       (hl w hw).2.symm.trans ((congrArg ζ heq).trans (hl w' hw').2)⟩
 
-theorem slim_fibre_eq_level (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_fibre_eq_level (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 2)
     (hyj : y ∈ ratioPiece (S.slimKappa j) (S.slimMarker j) (S.rho j.1)
@@ -416,7 +415,7 @@ theorem slim_fibre_eq_level (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 end
 end
@@ -429,21 +428,20 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -459,7 +457,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     {EF HF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
     [TopologicalSpace HF] (IF : ModelWithCorners ℝ EF HF) [IF.Boundaryless]
     {P : Type} [TopologicalSpace P] [ChartedSpace HF P] [IsManifold IF ∞ P]
@@ -525,7 +523,7 @@ theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (fun x _ _ hxP => C.slim_submersion_interior j x hxP) hprop hy hyMk' hyj ψ hψ
     (hψr.trans hfib.symm)
 
-theorem slim_chart (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.slim_chart (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 2) :
     SmoothProductChartAt W.model (𝓡 2) (F := ClosureSphere.{0}) 1 (C.toChain.stageMap 2)
@@ -548,4 +546,4 @@ theorem slim_chart (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

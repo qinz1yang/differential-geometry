@@ -12,16 +12,15 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -79,4 +78,4 @@ def ModelDerivEqCoordDerivRSAt {r s : ℕ}
     modelDerivRSAt (I := I) X x₀ T upper lower =
       coordDerivRSAt (I := I) (fun x => X x) x₀ T upper lower
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS

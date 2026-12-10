@@ -129,10 +129,10 @@ theorem exists_minimizing_path_to_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u
   have hspeed : ∀ z v : ℂ, Real.sqrt (g.inner z v v) = ρt z * ‖v‖ :=
     sqrt_conformalEuclideanMetric_inner hρtpos hf
   have harcLen : ∀ (η : ℝ → ℂ) (a b : ℝ),
-      Riemannian.Variation.arcLength (I := 𝓘(ℝ, ℂ)) g η a b =
+      Comparison.Variation.Curve.arcLength (I := 𝓘(ℝ, ℂ)) g η a b =
         ∫ t in a..b, ρt (η t) * ‖deriv η t‖ := by
     intro η a b
-    unfold Riemannian.Variation.arcLength
+    unfold Comparison.Variation.Curve.arcLength
     refine intervalIntegral.integral_congr fun t _ => ?_
     change Real.sqrt (g.inner (η t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))) = ρt (η t) * ‖deriv η t‖

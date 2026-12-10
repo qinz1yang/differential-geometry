@@ -15,10 +15,8 @@ namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators _root_.Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]

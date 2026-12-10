@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 
@@ -40,4 +40,4 @@ theorem exists_tendsto_infDist_atTop_of_not_isCompact_closure {K U : Set X}
   have hcast : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
   exact (hN.trans_le hcast).le.trans (hdist n).le
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

@@ -31,28 +31,28 @@ theorem hyperbolicMetric_pullback (H : FiniteVolumeHyperbolicModel.{u})
     {M : Type v} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
     (D : Diffeomorph (𝓡 3) (𝓡 3) M H.Carrier ∞) :
-    let g := Diffeomorph.pullbackMetricCross H.metric D
+    let g := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H.metric D
     hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
       DifferentialGeometry.RiemannianMetricComplete g ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ =
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤ := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g univ =
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤ := by
   dsimp only
-  have hvol : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M
-      (Diffeomorph.pullbackMetricCross H.metric D) univ =
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ := by
+  have hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H.metric D) univ =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ := by
     let : MeasurableSpace M := borel M
     let : MeasurableSpace H.Carrier := borel H.Carrier
     let : BorelSpace M := ⟨rfl⟩
     let : BorelSpace H.Carrier := ⟨rfl⟩
-    rw [Integral.Measure.riemannianVolumeMeasure_pullback_cross,
+    rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross,
       MeasureTheory.Measure.map_apply D.symm.continuous.measurable MeasurableSet.univ]
     rfl
   refine ⟨?_, DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
     H.complete D, hvol, hvol.symm ▸ H.finite_volume⟩
   intro p v w hvw
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullback]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_pullback]
   apply H.curvature
   let A := D.mfderivToContinuousLinearEquiv (by decide) p
   have hm := hvw.map' A.toLinearMap (LinearMap.ker_eq_bot.mpr A.injective)

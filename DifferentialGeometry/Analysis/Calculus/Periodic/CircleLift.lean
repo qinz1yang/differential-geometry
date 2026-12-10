@@ -49,7 +49,7 @@ section
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Calculus.Periodic
 
 theorem deriv_eq_of_addCircle_coe_eventuallyEq {period : ℝ} {f g : ℝ → ℝ} {x : ℝ}
     (hf : ContinuousAt f x) (hg : ContinuousAt g x)
@@ -77,7 +77,7 @@ theorem deriv_eq_of_addCircle_coe_eventuallyEq {period : ℝ} {f g : ℝ → ℝ
   change deriv f x = deriv (fun y => g y + c) x at hderiv
   rwa [deriv_add_const] at hderiv
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Calculus.Periodic
 
 end
 

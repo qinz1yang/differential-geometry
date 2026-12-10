@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
@@ -22,20 +21,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston
 
 universe u
 
 theorem geometrizes_of_sphericalStructure (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .spherical) :
-    Geometrizes P :=
+    ThreeManifold.Geometrizes P :=
   geometrizes_of_isStandardFactor P (DifferentialGeometry.Geometry.isStandardFactor_of_sphericalStructure P g hg)
 
 theorem geometrizes_of_sphericalProductStructure
-    (hS : SphericalProductStandardConnectedSum.{u})
+    (hS : Thurston.SphericalProductStandardConnectedSum.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    Geometrizes P :=
+    ThreeManifold.Geometrizes P :=
   geometrizes_of_isPoincareStandard P (hS P g hg)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston

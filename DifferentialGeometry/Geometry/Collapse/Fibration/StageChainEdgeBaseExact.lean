@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -38,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace StageChainWithPlanes
 
 def edgeMarkedBase (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) :=
   {w | w ∈ Ĉ.toChain.finalBase 1 ∧
     ∃ k : L.edge.finite_centres.toFinset,
       9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
@@ -49,7 +47,7 @@ def edgeMarkedBase (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
           (.inr (.inr (.inl k))) w}
 
 theorem mem_edgeBase {Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw}
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)} :
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)} :
     w ∈ Ĉ.edgeMarkedBase ↔ w ∈ Ĉ.toChain.finalBase 1 ∧
       ∃ k : L.edge.finite_centres.toFinset,
         9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
@@ -68,7 +66,7 @@ def edgeTotal (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) : Set X :=
         (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ})
 
 theorem finalBase_preimage (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1) :
     ∃ (k : L.edge.finite_centres.toFinset) (p : X), p ∈ ball k.1 (100 * Δ * ρ k.1) ∧
       |L.edge.coord k.1 p| < 6 * Δ ∧ L.edge.smoothing p / ρ p < 6 * Δ ∧
@@ -81,7 +79,7 @@ theorem finalBase_preimage (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
 
 theorem edgeBase_marker_exact (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (i : L.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1)
     (hv : 9 / 10 * ρ i.1 ≤ blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl i))) w)
@@ -118,7 +116,7 @@ theorem edgeBase_ge_eq_base (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (h�
 
 theorem edgeBase_mem_patch (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (k : L.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1)
     (hv : 9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) w)
@@ -147,7 +145,7 @@ theorem edgeBase_mem_patch (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ
 
 theorem mem_edgeMarkedBase_of_mem_markedPatch (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
       (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
       (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ)
@@ -166,7 +164,7 @@ theorem mem_edgeMarkedBase_of_mem_markedPatch (Ĉ : StageChainWithPlanes L Kj Ξ
 
 theorem edgeBase_exact_row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     (∀ (i : L.edge.finite_centres.toFinset)
-      (w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)),
+      (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)),
       w ∈ Ĉ.toChain.finalBase 1 →
       9 / 10 * ρ i.1 ≤ blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) w →

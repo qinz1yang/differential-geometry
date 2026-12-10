@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 @[expose] def hessian (cov : CovariantDerivative I F V)
     (base : CovariantDerivative I E (TangentSpace I : M → Type _))
     (σ : ∀ x, V x) (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
-  DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+  DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
     I M E (TangentSpace I) F V base cov (cov σ) x
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
@@ -91,10 +91,6 @@ end CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

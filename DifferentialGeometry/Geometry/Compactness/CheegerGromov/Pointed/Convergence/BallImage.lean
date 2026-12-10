@@ -5,15 +5,13 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -31,7 +29,7 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 omit [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_of_isCompact_closedBall
+theorem eventually_edist_map_le_of_isCompact_closedBall
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -59,7 +57,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_of_isCompact_cl
     (by linarith : 0 < L) (hN i hi).1 hupper hx hy
 
 omit [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_of_isCompact_closedBall
+theorem eventually_ball_subset_image_of_isCompact_closedBall
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -79,7 +77,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_of_isCompa
   let _ : TopologicalSpace.MetrizableSpace (X.obj (phi i)).M :=
     _root_.Manifold.metrizableSpace I (X.obj (phi i)).M
   refine ⟨(hN i hi).1, ?_⟩
-  apply PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+  apply DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
     P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i)
     (r := (R - L * A) / 2) (C := L) (by linarith) hK (hN i hi).1
   · intro z hz v
@@ -97,7 +95,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_of_isCompa
     exact ENNReal.ofReal_pos.mpr (by linarith)
   · linarith
 
-theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_on_closed_ball
+theorem eventually_edist_map_le_on_closed_ball
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -116,7 +114,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_on_closed_ball
   exact ⟨(riemannianClosedBallOf_mono P.metric p (by linarith : A ≤ 3 * A + 1)).trans hi.1,
     hi.2⟩
 
-theorem PointedRiemannianConvergenceMaps.eventually_image_closed_ball_subset
+theorem eventually_image_closed_ball_subset
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -139,7 +137,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_image_closed_ball_subset
     _ = ENNReal.ofReal (L * A) := (ENNReal.ofReal_mul (by linarith : 0 ≤ L)).symm
 
 omit [CompleteSpace E] in
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_ball_of_metric_upper
+theorem exists_eventually_image_compact_subset_ball_of_metric_upper
     [PreconnectedSpace P.M]
     (F : PointedRiemannianConvergenceMaps X P phi)
     (hcomplete : MetricComplete P) {L : ℝ} (hL : 0 < L)
@@ -158,7 +156,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     intro x
     exact (ENNReal.continuousAt_toReal
       (riemannianEDistOf_ne_top P.metric P.basepoint x)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint).continuousAt
+      (Comparison.Distance.continuous_riemannianEDist P.metric P.basepoint).continuousAt
   obtain ⟨B, hB⟩ := hK.bddAbove_image hcont.continuousOn
   let R := max B 0 + 1
   have hR : 0 < R := by dsimp only [R]; linarith [le_max_right B 0]
@@ -190,7 +188,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   exact hdist.trans ((mul_le_mul' le_rfl (hKR hy)).trans_eq
     (ENNReal.ofReal_mul hL.le).symm)
 
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_ball
+theorem exists_eventually_image_compact_subset_ball
     [PreconnectedSpace P.M]
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
@@ -209,7 +207,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   have herr := (abs_le.mp ((hN i hi).2 z hz v)).2
   nlinarith
 
-theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_closed_ball
+theorem eventually_ball_subset_image_closed_ball
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -224,7 +222,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_closed_bal
     (hc.closedEBall_isCompact p R)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_inner_ball
+theorem exists_eventually_image_compact_subset_inner_ball
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {L : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L f) {rho : ℝ} (hrho : 0 < rho)
@@ -243,7 +241,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     apply continuous_iff_continuousAt.mpr
     intro x
     exact (ENNReal.continuousAt_toReal (hdistfinite x)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist L.metric L.basepoint).continuousAt
+      (Comparison.Distance.continuous_riemannianEDist L.metric L.basepoint).continuousAt
   have hnear : ∃ r : ℝ, 0 < r ∧ r < rho ∧ K ⊆ riemannianBallOf L.metric L.basepoint r := by
     rcases K.eq_empty_or_nonempty with rfl | hne
     · exact ⟨rho / 2, half_pos hrho, half_lt_self hrho, empty_subset _⟩
@@ -288,4 +286,4 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     _ = ENNReal.ofReal R := by rw [← ENNReal.ofReal_mul (zero_lt_one.trans hC).le]; congr 1; exact div_mul_cancel₀ R hr.ne'
 
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

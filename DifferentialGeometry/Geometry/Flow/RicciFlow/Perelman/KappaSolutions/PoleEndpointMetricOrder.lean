@@ -8,10 +8,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -21,17 +20,17 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
-  PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
+  Compactness.Foundations.PointedFlowData.t2 Compactness.Foundations.PointedFlowData.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -50,10 +49,10 @@ private theorem poleEndpointRescaledFlowSeq_inner_le_of_ancient
     (poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma i r)
   exact (hshift t).le.trans (hle.trans (hshift s).ge)
 
-theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRescaledFlowSeq
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRescaledFlowSeq
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (x : P.M) (v : TangentSpace I x) :
     AntitoneOn (fun s : ℝ => (co.gInf s).inner x v v) (Iic 0) := by
@@ -65,10 +64,10 @@ theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRes
     poleEndpointRescaledFlowSeq_inner_le_of_ancient F hcar hreg b hbmem tau q hsigma
       (phi (co.φ k)) (hancient (phi (co.φ k))) hs ht hst y w
 
-theorem HalfLineMetricConvergenceData.metric_inner_le_at_reflected_times
-    (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.metric_inner_le_at_reflected_times
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi}
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     {a s : ℝ} (ha : 1 ≤ a) (has : a ≤ s) (x : P.M) (v : TangentSpace I x) :
     (co.gInf (1 - a)).inner x v v ≤ (co.gInf (1 - s)).inner x v v := by
@@ -77,6 +76,6 @@ theorem HalfLineMetricConvergenceData.metric_inner_le_at_reflected_times
   exact hanti (by change 1 - s ≤ 0; linarith)
     (by change 1 - a ≤ 0; linarith) (sub_le_sub_left has 1)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end

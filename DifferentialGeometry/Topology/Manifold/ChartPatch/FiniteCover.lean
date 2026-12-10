@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.ChartPatch
 
 private theorem chart_map_coordinate_convergence
     {E X α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
@@ -26,14 +26,14 @@ private theorem chart_map_coordinate_convergence
     (hsource : ∀ i, (σ a₀).source ⊆ (d a₀ i).source)
     (htrans : ∀ a (L : Set E), IsCompact L →
       L ⊆ ((σ a₀).trans (σ a).symm).source →
-      MapCPConvergenceOn L p (fun i x => (d a i).symm (d a₀ i x))
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L p (fun i x => (d a i).symm (d a₀ i x))
         ((σ a₀).trans (σ a).symm) ∧
       ∀ᶠ i in atTop, L ⊆ ((d a₀ i).trans (d a i).symm).source) :
     (∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) p (d a₀ i ∘ (σ a₀).symm) V) ∧
       ∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' V →
         (∀ᶠ i in atTop,
           MapsTo (fun x => d a₀ i ((σ a₀).symm (σ a x))) L (d a i).target) ∧
-        MapCPConvergenceOn L p
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L p
           (fun i x => (d a i).symm (d a₀ i ((σ a₀).symm (σ a x)))) id := by
   have hFc : ∀ i,
       ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) p (d a₀ i ∘ (σ a₀).symm) V := by
@@ -53,7 +53,7 @@ private theorem chart_map_coordinate_convergence
     intro x hx
     exact (d a₀ i).toPartialEquiv.left_inv
       (hsource i ((σ a₀).toPartialEquiv.map_target hx.2.2))
-  apply mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions
+  apply Analysis.Calculus.MapConvergence.mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions
     (E := E) (X := X) (Y := Y) (p := p) (W := V) (K := L)
     hV hL (σ a) (σ a₀) hLU (d a₀) (d a)
     (fun i => d a₀ i ∘ (σ a₀).symm) hFc
@@ -63,18 +63,18 @@ private theorem chart_map_coordinate_convergence
     exact (d a₀ i).toPartialEquiv.map_source
       (hsource i ((σ a₀).toPartialEquiv.map_target (hSU hx).2.2))
   · intro S hS hSU
-    exact (mapCInfConvergence_const ((σ a).trans (σ a₀).symm) S hS hSU p).congr_eventually
+    exact (Analysis.Calculus.MapConvergence.mapCInfConvergence_const ((σ a).trans (σ a₀).symm) S hS hSU p).congr_eventually
       hU hSU (Eventually.of_forall hcoord) (Set.eqOn_refl _ _)
   · intro S hS hSU
     exact (htrans a S hS hSU).1
   · intro S hS hSU
     exact (htrans a S hS hSU).2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.ChartPatch
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 private theorem eventually_mapsTo_inverse_coordinates_of_compact_chart_convergence
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -134,7 +134,7 @@ theorem exists_contMDiffOn_with_chart_convergence_on_finite_union
       obtain ⟨W, hW, hxW, hWσ, hWc⟩ :=
         exists_open_between_and_isCompact_closure isCompact_singleton (σ a₀).open_target
           (singleton_subset_iff.mpr hx₀)
-      have hinit := chart_map_coordinate_convergence hW σ d a₀
+      have hinit := ChartPatch.chart_map_coordinate_convergence hW σ d a₀
         (subset_closure.trans hWσ) (fun i ↦ (hσD a₀).trans (hDd a₀ i))
         (htrans a₀)
       refine ⟨W, (fun i ↦ d a₀ i ∘ (σ a₀).symm), hW, hWc, ?_, ?_, hinit.1,

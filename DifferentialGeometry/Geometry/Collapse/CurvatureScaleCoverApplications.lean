@@ -33,20 +33,20 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Topology
 open Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) (P : Set M.Carrier) :
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) (P : Set M.Carrier) :
     ∃ J : Set M.Carrier, J ⊆ P ∧ J.Finite ∧
       J.PairwiseDisjoint (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100)) ∧
       ∀ p ∈ P, ∃ i ∈ J,
@@ -69,7 +69,7 @@ theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOriente
 
 theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) :
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) :
     ∃ J : Set M.Carrier, J.Finite ∧
       J.PairwiseDisjoint
         (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100 / 3)) ∧
@@ -97,7 +97,7 @@ theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedMan
 theorem exists_nat_curvatureScale_cover_multiplicity :
     ∃ N : ℕ, ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
       (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier),
-      ¬ SectionalBoundedBelow g 0 →
+      ¬ Comparison.SectionalBoundedBelow g 0 →
       ∃ J : Set M.Carrier, J.Finite ∧
         J.PairwiseDisjoint
           (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100 / 3)) ∧

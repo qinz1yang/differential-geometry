@@ -93,7 +93,7 @@ structure LocalOptimalModel (K : SimplicialComplex ℝ E)
     (A : Set E) (d : ℕ) where
   source : SimplicialComplex ℝ E
   source_finite : source.faces.Finite
-  source_refines : simplicialRefines source K
+  source_refines : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines source K
   source_dimension : ∀ s ∈ source.faces, s.card ≤ d + 1
   core_subset : A ⊆ source.space
   inclusion : C(source.space, K.space)
@@ -107,9 +107,9 @@ structure LocalOptimalModel (K : SimplicialComplex ℝ E)
     AffineIndependent ℝ (fun x : s => vertices x)
   image_in_chart : ∀ x, G (inclusion x) ∈ e.source
   eq_candidate : ∀ x, inclusion x ∈ neighborhood →
-    e (G (inclusion x)) = correctedInterpolant source source_finite vertices correction x
+    e (G (inclusion x)) = PiecewiseLinear.Approximation.correctedInterpolant source source_finite vertices correction x
   affine_refinement : ∃ Q : SimplicialComplex ℝ E, Q.faces.Finite ∧ Q.space = source.space ∧
-    simplicialRefines Q source ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines Q source ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
     ∀ s ∈ Q.faces,
       (∀ x : source.space, x.1 ∈ convexHull ℝ (s : Set E) → inclusion x ∈ neighborhood) →
       ∃ T : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),

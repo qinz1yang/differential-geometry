@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -23,7 +23,7 @@ def radialBoundaryTori {C : CompactCarrier.{u}}
     (Γ : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hs : Γ.source = halfCollarSource)
-    (hb : ∀ t, C.model.IsBoundaryPoint (Γ (t, halfZero))) : BoundaryTori C 1 where
+    (hb : ∀ t, C.model.IsBoundaryPoint (Γ (t, halfZero))) : Geometrization.GraphPresentation.BoundaryTori C 1 where
   collar := Fin.cases Γ (fun j => j.elim0)
   source_eq j := by cases Subsingleton.elim j (0 : Fin 1); exact hs
   boundary_zero j t := by cases Subsingleton.elim j (0 : Fin 1); exact hb t
@@ -36,7 +36,7 @@ theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
     (hb : ∀ t, C.model.IsBoundaryPoint (Γ (t, halfZero))) :
     (radialBoundaryTori Γ hs hb).image = range (fun t => Γ (t, halfZero)) := by
   ext x
-  simp only [BoundaryTori.image, mem_iUnion]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion]
   constructor
   · rintro ⟨j, t, ht⟩
     cases Subsingleton.elim j (0 : Fin 1)
@@ -47,7 +47,7 @@ theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
 namespace RawGraphPresentation
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
-variable (G : RawGraphPresentation (NoCuts.carrier M))
+variable (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M))
 variable (i : Fin G.components.count)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
   (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
@@ -75,7 +75,7 @@ variable (O : PartialDiffeomorph G.cutCarrier.model K.model
 variable (hOs : O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
 variable (hOt : O.target = ι ⁻¹' (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
 variable (hO : ∀ x, x ∈ O.source → ι (O x) = x)
-variable (D : K.Components) (H : ∀ j, CircleFibration K (D.piece j))
+variable (D : K.Components) (H : ∀ j, Geometrization.GraphPresentation.CircleFibration K (D.piece j))
 variable (hc : D.count = G.components.count)
 variable (hm : ∀ (j : Fin G.components.count) (x : K.Carrier),
   x ∈ D.piece (Fin.cast hc.symm j) ↔ ι x ∈ G.components.piece j)
@@ -87,10 +87,10 @@ variable (haL : ∀ j, (shrinkHalfCollar hδ (G.pairing.leftCollar j)).target �
 variable (haR : ∀ j, (shrinkHalfCollar hδ (G.pairing.rightCollar j)).target ⊆
   (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2})ᶜ)
 variable (L : CompactCarrier.{u}) (η : L.Carrier → M.Carrier)
-variable (hη : IsSmoothEmbedding L.model (NoCuts.carrier M).model ∞ η)
-variable (hηbij : ∀ x, Bijective (mfderiv L.model (NoCuts.carrier M).model η x))
+variable (hη : IsSmoothEmbedding L.model (Geometrization.carrier M).model ∞ η)
+variable (hηbij : ∀ x, Bijective (mfderiv L.model (Geometrization.carrier M).model η x))
 variable (hηo : ∀ x, Orientation.map (Fin 3)
-  (Manifold.differentialEquivOfBijective L.model (NoCuts.carrier M).model η hηbij x).toLinearEquiv
+  (Manifold.differentialEquivOfBijective L.model (Geometrization.carrier M).model η hηbij x).toLinearEquiv
   (L.orientation.orientation x) = M.orientation.orientation (η x))
 variable (ΓL : PartialDiffeomorph halfCollarModel L.model
   (Torus × EuclideanHalfSpace 1) L.Carrier ∞)
@@ -100,10 +100,10 @@ variable (hΓL : ∀ p, p ∈ halfCollarSource →
   η (ΓL p) = G.transportRegularFibreTube φ h3 hI
     (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
 variable (hbL : η '' L.model.boundary L.Carrier =
-  (NoCuts.carrier M).model.boundary M.Carrier ∪
+  (Geometrization.carrier M).model.boundary M.Carrier ∪
     range (fun t : Torus => G.transportRegularFibreTube φ h3 hI
       (ULift.up (t.1 : ℂ), t.2)))
-variable (O_L : PartialDiffeomorph (NoCuts.carrier M).model L.model
+variable (O_L : PartialDiffeomorph (Geometrization.carrier M).model L.model
   M.Carrier L.Carrier ∞)
 variable (hO_Ls : O_L.source = ((G.transportRegularFibreTube φ h3 hI) ''
   {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
@@ -113,7 +113,7 @@ variable (ρ : Quotient (G.fibreRetainedGluing φ h3 hI K ι hι.isEmbedding hra
 variable (hρ : ∀ x : K.Carrier,
   η (ρ (Quotient.mk'' x)) = G.reconstruction (G.pairing.quotientMap (ι x)))
 
-def fibreExcisionRawPresentation : RawGraphPresentation L := by
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.fibreExcisionRawPresentation : Geometrization.GraphPresentation.RawGraphPresentation L := by
   let P := G.fibreRetainedPairing φ h3 hI K ι hι.isEmbedding hrange hι.contMDiff hbij ho
     O hO hδ hδ1 hleft hright
   let V := G.fibreRetainedInteriorImage φ h3 hI K O L O_L

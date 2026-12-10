@@ -17,7 +17,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem DecompositionCertificate.exists_ballVertex_of_sphereInterval_side {W : CompactCarrier.{u}}
-    {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E) (c : Fin D.sphereSeamCount)
+    {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E) (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool) {P : PieceEmbedding W}
     {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece}
     (hv : D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :

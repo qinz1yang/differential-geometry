@@ -52,12 +52,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.Measure
 open scoped BigOperators ContDiff Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -68,14 +66,14 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_gram_continuous
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : {t : ℝ // t ∈ D.carrier} × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric q.1.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric q.1.1) x₀ q.2 i j)
         {q : {t : ℝ // t ∈ D.carrier} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} := by
   intro x₀ i j
@@ -84,9 +82,9 @@ private theorem initialControl_gram_continuous
       (fun p : {q : {t : ℝ // t ∈ D.carrier} × M //
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} ↦
         TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y) p.1.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (if k = 0 then i else j) p.1.2)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (if k = 0 then i else j) p.1.2)) := by
     intro k
-    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ (if k = 0 then i else j)).continuousOn.comp_continuous
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ (if k = 0 then i else j)).continuousOn.comp_continuous
       (continuous_snd.comp continuous_subtype_val) (fun p ↦ p.2)
   have hev := hS.smoothMetric.metricTensor_cont.eval_continuous
     (P := {q : {t : ℝ // t ∈ D.carrier} × M //
@@ -96,16 +94,16 @@ private theorem initialControl_gram_continuous
     (fun p ↦ p.1.1.2) (continuous_snd.comp continuous_subtype_val) hslot
   refine hev.congr ?_
   intro p
-  change metricTensorField (S.metric p.1.1.1) p.1.2
-    (fun k : Fin 2 ↦ DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
+  change DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (S.metric p.1.1.1) p.1.2
+    (fun k : Fin 2 ↦ DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀
       (if k = 0 then i else j) p.1.2) =
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1.1) x₀ p.1.2 i j
-  rw [metricTensorField_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1.1) x₀ p.1.2 i j
+  rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_rmNormSq_continuousOn_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     ContinuousOn (fun p : ℝ × M ↦
       normSq0S (I := I) (S.metric p.1) p.2 4 (S.rm04 p.1 p.2))
       (D.carrier ×ˢ (univ : Set M)) := by
@@ -123,7 +121,7 @@ private theorem initialControl_rmNormSq_continuousOn_carrier
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_rmNormSq_time_continuous
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hslab : Icc (0 : ℝ) T ⊆ D.carrier) (x : M) :
     ContinuousOn (fun r : ℝ ↦
       normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x)) (Icc (0 : ℝ) T) := by
@@ -133,7 +131,7 @@ private theorem initialControl_rmNormSq_time_continuous
     (fun r hr ↦ ⟨hslab hr, mem_univ x⟩)
 
 private theorem initialControl_regular_slab
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
@@ -149,9 +147,9 @@ private theorem initialControl_regular_slab
   let c := rmTowerCost (Module.finrank ℝ E) 0
   have hc : 0 ≤ c := rmTowerCost_nonneg _ _
   have hu : ContinuousOn (fun p : ℝ × M ↦ u p.1 p.2) (Icc (0 : ℝ) T ×ˢ univ) := by
-    simpa only [u, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using
+    simpa only [u, nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using
       (initialControl_rmNormSq_continuousOn_carrier S hS).mono
-        (prod_mono hslab subset_rfl)
+        (_root_.Set.prod_mono hslab subset_rfl)
   have hreg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) (hp : 0 < t) : t ∈ D.regular :=
     hregular ⟨hp, ht.2⟩
   have htime (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) (hp : 0 < t) (x : M) :
@@ -159,11 +157,11 @@ private theorem initialControl_regular_slab
     obtain ⟨d, hd, _⟩ := towerHeatBoundOn_of_solution S hS 0 ⟨t, hreg t ht hp⟩ x
     exact (hd.mono hslab).differentiableWithinAt
   have hheat (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) (hp : 0 < t) (x : M) :
-      parabolicOperatorWithDrift (flowG S) T (fun _ _ ↦ 0) u t x ≤
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ ↦ 0) u t x ≤
         -2 * nablaKRm04NormSqIntrinsic S 1 t x + c * (u t x + 1) ^ 2 := by
     obtain ⟨d, hd, hle⟩ := towerHeatBoundOn_of_solution S hS 0 ⟨t, hreg t ht hp⟩ x
     have hderiv := (hd.mono hslab).derivWithin ((uniqueDiffOn_Icc hT) t ht)
-    rw [parabolicOperatorWithDrift_eq, hderiv, heatOperatorWithDrift_zero_drift]
+    rw [parabolicOperatorWithDrift_eq, hderiv, Family.heatOperatorWithDrift_zero_drift]
     change d - nablaKNormLap S 0 t x ≤ _
     have hnonneg : 0 ≤ u t x := nablaKRm04NormSqIntrinsic_nonneg S 0 t x
     have hs := Real.sq_sqrt hnonneg
@@ -192,7 +190,7 @@ private theorem initialControl_regular_slab
   have hcut := nonempty_shi_barrier_cutoff_data_of_solution S hS hT hslab hregular
     hcomplete hB hbound
   have hb := DifferentialGeometry.Analysis.scalar_quadratic_reaction_bound_cutoffs
-    (flowG S) T hT u (nablaKRm04NormSqIntrinsic S 1) c (K ^ 2) B
+    (DifferentialGeometry.Geometry.Metric.Family.flowG S) T hT u (nablaKRm04NormSqIntrinsic S 1) c (K ^ 2) B
     hc (sq_nonneg K) hB
     (compactCurvatureControlTime_reaction_bound (Module.finrank ℝ E) K T hcontrol)
     hu htime (fun t _ _ ↦ nablaKNorm_smooth S t 0) hbound
@@ -201,7 +199,7 @@ private theorem initialControl_regular_slab
   exact hb
 
 theorem curvature_normSq_bound_from_initial_complete
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))

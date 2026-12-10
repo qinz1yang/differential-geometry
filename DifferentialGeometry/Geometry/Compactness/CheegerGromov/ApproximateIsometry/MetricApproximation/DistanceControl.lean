@@ -8,14 +8,14 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn
 
-open Bundle Manifold
+
+open _root_.Bundle Manifold
 open scoped Manifold ContDiff ENNReal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -30,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
 omit [SigmaCompactSpace M] in
-theorem MapMetricApproximationOn.image_eball_subset_closedEBall
+theorem image_eball_subset_closedEBall
     [PseudoEMetricSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
     [IsRiemannianManifold I M]
     [PseudoEMetricSpace N] [RiemannianBundle (fun y : N => TangentSpace I y)]
@@ -48,7 +48,7 @@ theorem MapMetricApproximationOn.image_eball_subset_closedEBall
     (Φ : M → N) '' Metric.eball O (ENNReal.ofReal r) ⊆
       Metric.closedEBall ((Φ : M → N) O)
         (ENNReal.ofReal (Real.sqrt (1 + ε) * r)) := by
-  apply DifferentialGeometry.PartialDiffeomorph.image_eball_subset_closedEBall_of_quad_le
+  apply DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_eball_subset_closedEBall_of_quad_le
     (C := 1 + ε) Φ (by exact_mod_cast le_top) hgnorm hhnorm hrr₂ (by linarith) hsub
   intro x hx v
   have hpull : h.inner ((Φ : M → N) x)
@@ -56,10 +56,10 @@ theorem MapMetricApproximationOn.image_eball_subset_closedEBall
       hdata.pullback x (fun _ => v) := by
     rw [hdata.pullback_apply x hx (fun _ => v)]
   rw [hpull]
-  exact (tensor_apply_bounds_of_metricTensorErrorNorm_le (I := I) hdata.pullback g
+  exact (DifferentialGeometry.Geometry.Metric.Convergence.tensor_apply_bounds_of_metricTensorErrorNorm_le (I := I) hdata.pullback g
     (hdata.c0_small x hx) v).2
 
 end BallImage
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn

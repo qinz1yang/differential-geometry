@@ -27,7 +27,7 @@ theorem exists_trade_index_one_step (I : ModelWithCorners ℝ (Fin n → ℝ) H)
       ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g p := by
   classical
   obtain ⟨f₁, hmod₁, hf₁, q, a', b', ha', hb', hreg', hpair, hcrit₁⟩ :=
-    IndexOnePartner.partner_target I h5 hf hsi hidx hW hV₀ hp
+    Morse.Handle.Partners.partner_target I h5 hf hsi hidx hW hV₀ hp
   obtain ⟨g₂, hmod₂', hmod₂, hg₂, hoff₂, hno₂⟩ :=
     exists_cancel_pair_strip_of_isCancellingPair I hf₁ ha'.le hb'.le hreg' hpair
   obtain ⟨g, hmod₃, hg, hsi', hcrit₃, hidx₃⟩ := exists_selfIndexing I hg₂

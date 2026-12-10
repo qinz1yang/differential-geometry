@@ -12,19 +12,18 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isLSegmentMinimizer_squareRootReparametrization_iff
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
@@ -68,7 +67,7 @@ open scoped _root_.Bundle in
 theorem exists_isLSegmentMinimizer_of_complete_bounded_curvature
     [NeZero (Module.finrank ℝ E)] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b : ℝ) (ha : 0 ≤ a) (hab : a < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)

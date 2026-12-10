@@ -51,7 +51,7 @@ theorem eventually_ball_subset_image_closedBall_of_tendsto_quadratic_form
   have hf' : IsLocalDiffeomorph I I ∞ f' :=
     DifferentialGeometry.isLocalDiffeomorph_comp hf
       (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := I) ⊤)
-  have hcap := ball_subset_image_of_metric_lower_on_opens
+  have hcap := Comparison.ball_subset_image_of_metric_lower_on_opens
     (g := g t) (h := L) (U := ⊤) (f := f') hf'
     (fun x y hxy => Subtype.ext (hinj hxy))
     ⟨p, trivial⟩ (R := R) (L := B) (hrho.trans hrhoR) hB0

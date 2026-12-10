@@ -16,7 +16,8 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -33,7 +34,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointw
     (hmin : ∀ s ∈ Icc l r, ∀ v ∈ Icc l r, riemannianEDistOf
       (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) (γ s) (γ v) =
         ENNReal.ofReal |s - v|)
-    (hWt : ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric b) eps C1 C2 (γ t).val,
+    (hWt : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (A.flow.metric b) eps C1 C2 (γ t).val,
       W.capTubeHasNeckChart eps)
     (hleft : C2 * A.flow.scalar b (γ l).val < A.flow.scalar b (γ t).val)
     (hright : C2 * A.flow.scalar b (γ t).val < A.flow.scalar b (γ r).val) :
@@ -73,7 +74,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointw
       rw [hU]
       trivial)).scaleMetric Q hQ⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 end
 end
 
@@ -82,11 +83,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -99,11 +100,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ) (U : ∀ i, Set (P i).Carrier)
     (hgradient : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -114,19 +115,19 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (s i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
             metric := scaleMetric ((A i).flow.scalar (s i) (x i).val)
               (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
@@ -135,13 +136,13 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
       (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
         (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric)
       (x (f n)) (r n) ⊆ F.target n)
-    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace ThreeModel y,
+    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (1 - ε) * Pl.metric.inner y v v ≤
         (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
           (zero_lt_one.trans_le (hQ (f n)))
           ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric).inner (F.map n y)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v))
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v))
     (z : ∀ n, ((A (f n)).restrictIncoming le_rfl (A (f n)).lt le_rfl).terminalRegularOpen)
     (hfinite : ∀ n, riemannianEDistOf
       (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
@@ -175,7 +176,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
   have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)
   have hLscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A i).flow.scalar (s i) y.val :=
-    metricScalarAt_restrictOpen _ _ _
+    RicciRestriction.metricScalarAt_restrictOpen _ _ _
   have hXscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (scaleMetric (Q i) (hQpos i) (L i).metric) y =
         metricScalarAt (L i).metric y / Q i := by
@@ -187,7 +188,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence F M hcanonical hR hRrho
+      Convergence.exists_eventually_scalar_bound_on_ball_of_pointed_convergence F M hcanonical hR hRrho
         hcompact
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
@@ -310,4 +311,4 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
       (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha, halpha1])) heps hτpos hn hmin'
       (hW _ _ hUmem hq) hleft hright
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

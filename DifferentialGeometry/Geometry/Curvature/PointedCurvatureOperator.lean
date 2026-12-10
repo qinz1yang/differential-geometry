@@ -13,8 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -24,7 +23,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitTopology
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitCharted
@@ -38,7 +37,7 @@ attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperat
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxSigma
 
 theorem curvatureOperator_nonnegative_of_canonical_metricCGConvergence
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hdomain : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hoperator : ∀ K : Set L.M, IsCompact K →
       ∀ᶠ k in atTop, ∀ y ∈ K, y ∈ Phi.source k →
@@ -49,7 +48,7 @@ theorem curvatureOperator_nonnegative_of_canonical_metricCGConvergence
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   have hD : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi := funext hdomain
   have hc : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Phi
+      Convergence.metricSourceConvergesOn (I := I) Phi
         (CanonicalMetricCompactness.canonicalSourceData Phi) K 2 := by
     intro K hK
     have ht := C.converges K hK 2

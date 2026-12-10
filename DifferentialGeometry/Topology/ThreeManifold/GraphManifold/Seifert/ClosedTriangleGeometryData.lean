@@ -39,9 +39,9 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
 
@@ -88,11 +88,11 @@ theorem closedConnectionModel_of_flat (h0 : d.orbChi = 0) :
     d.closedConnectionModel = if d.euler = 0 then .euclidean else .nil := by
   simp [closedConnectionModel, h0]
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 def closedHoleEquiv : Fin 3 ≃ Fin d.fillingCount :=
@@ -172,13 +172,13 @@ theorem two_le_holeOrder (j : Fin 3) : 2 ≤ C.holeOrder hc h3 j := by
 
 theorem orbChi_eq_holes :
     d.orbChi = ∑ j : Fin 3, 1 / (C.holeOrder hc h3 j : ℚ) - 1 := by
-  rw [SeifertData.orbChi, hc, C.sum_cones_eq_holes hc h3]
+  rw [Seifert.Data.SeifertData.orbChi, hc, C.sum_cones_eq_holes hc h3]
   simp only [C.cone_eq_hole hc h3, Fin.sum_univ_three, Nat.cast_zero, sub_zero]
   ring
 
 theorem euler_eq_holes :
     d.euler = -∑ j : Fin 3, (C.holeTwist hc h3 j : ℚ) / C.holeOrder hc h3 j := by
-  rw [SeifertData.euler, d.normals_eq_nil_of_closedTriangle hc h3, C.sum_cones_eq_holes hc h3]
+  rw [Seifert.Data.SeifertData.euler, d.normals_eq_nil_of_closedTriangle hc h3, C.sum_cones_eq_holes hc h3]
   simp only [C.cone_eq_hole hc h3, List.map_nil, List.sum_nil, add_zero]
 
 theorem sum_inv_holeOrder_of_flat (h0 : d.orbChi = 0) :
@@ -200,6 +200,6 @@ def closedEuclidShape (h0 : d.orbChi = 0) : Euclidean.EuclidShape where
   two_le_p₃ := C.two_le_holeOrder hc h3 0
   sum_inv := C.sum_inv_holeOrder_of_flat hc h3 h0
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

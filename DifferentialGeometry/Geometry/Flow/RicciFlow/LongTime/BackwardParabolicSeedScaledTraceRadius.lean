@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardPara
 
 public section
 
-open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 set_option autoImplicit false
 
@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -73,10 +72,10 @@ private theorem sigma_scale_estimates_O22 {σ κ κ₀ K m τ₂ : ℝ}
     linarith only [this]
   exact ⟨hσ2, hσ2m, hσsq, hσκ, hσκ1, hσκτ, h3σκK⟩
 
-theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_smallParabolicCurvature_ball_of_pinching {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
@@ -95,7 +94,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - 3 / 4 * τ * r0 ^ 2 ≤ v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -103,7 +102,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
               (r0 / 4),
             metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ K₀ * τ⁻¹ * (r0 ^ 2)⁻¹) ∧
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-          Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4))
     (hpinchS : ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop s →
@@ -127,7 +126,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -146,7 +145,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -157,7 +156,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
             (v.val = s.time → HEq yv y) ∧
             hasSmallParabolicCurvature s.history v yv (a * r) ∧
             ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
             ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                 (s.history.activeStage (sliceTop s))
                 (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
@@ -181,7 +180,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
   have hθ1 : θ ≤ 1 := min_le_right _ _
   obtain ⟨τ₀, K₀, hτ₀, _, _, hkl⟩ := hKL82 (ϖ / 2) (by positivity)
   obtain ⟨Phi, hPhi, hpin⟩ := hpinchS
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
+  obtain ⟨csd, hcsd, hsd⟩ := Volume.seed_scale_down.{u}
   set κ : ℝ := min κ₀ (min τ₂ (1 / (K + 1))) with hκdef
   have hκ : 0 < κ := lt_min hκ₀ (lt_min hτ₂ (by positivity))
   have hκκ₀ : κ ≤ κ₀ := min_le_left _ _
@@ -308,7 +307,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         change s.time - τ₂ * (θ * r) ^ 2 ≤ v
         linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hθr2.le]
       have hinputs := inputs_of_traced_family (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
-      have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ Geometry.Collapse.ballVolume
+      have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) y
           (κ * (θ * r)) := by
         refine (ENNReal.ofReal_le_ofReal ?_).trans
@@ -348,7 +347,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
-theorem exists_uniform_tracedRegion_seed_with_scaled_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniform_tracedRegion_seed_with_scaled_radius {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -366,7 +365,7 @@ theorem exists_uniform_tracedRegion_seed_with_scaled_radius {P : OrientedThreeSt
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -394,7 +393,7 @@ theorem exists_uniform_tracedRegion_seed_with_scaled_radius {P : OrientedThreeSt
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)

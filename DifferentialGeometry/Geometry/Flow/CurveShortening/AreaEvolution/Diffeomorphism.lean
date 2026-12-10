@@ -64,9 +64,8 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -76,21 +75,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [T2Space M] in
 theorem loopFamilyLeastArea_postcomposeDiffeomorph
     (g : ℝ → SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M) (t : ℝ) :
-    loopFamilyLeastArea (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm)
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop M) (t : ℝ) :
+    Basic.loopFamilyLeastArea (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm)
       (fun s => (⟨Φ, Φ.continuous⟩ : C(M, A)).comp (γ s)) t =
-      loopFamilyLeastArea g γ t := by
-  unfold loopFamilyLeastArea
-  rw [DifferentialGeometry.Geometry.Measure.Area.FreeLoop.competitorAreas_pullbackDiffeo]
+      Basic.loopFamilyLeastArea g γ t := by
+  unfold Basic.loopFamilyLeastArea
+  rw [DifferentialGeometry.Geometry.Measure.Area.competitorAreas_pullbackDiffeo]
   congr 2
   ext theta
   exact Φ.symm_apply_apply (γ t theta)
 
 theorem scalarMinimum_pullback [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (t : ℝ) :
-    scalarMinimum (S.pullback Φ.symm) t = scalarMinimum S t := by
-  unfold scalarMinimum
+    Basic.scalarMinimum (S.pullback Φ.symm) t = Basic.scalarMinimum S t := by
+  unfold Basic.scalarMinimum
   congr 1
   apply Set.Subset.antisymm
   · rintro _ ⟨x, rfl⟩
@@ -100,7 +99,7 @@ theorem scalarMinimum_pullback [I.Boundaryless]
     change (S.pullback Φ.symm).scalar t (Φ x) = S.scalar t x
     rw [S.pullback_scalar, Φ.symm_apply_apply]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution
 
 end
 

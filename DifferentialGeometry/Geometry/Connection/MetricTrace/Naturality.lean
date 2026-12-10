@@ -5,14 +5,14 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 
 public section
 
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
@@ -36,7 +36,7 @@ private theorem cometricDoubleTraceFib_eq_sum_curry_local (g₀ : SmoothRiemanni
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
               (cometricLmodel (I := I) g₀ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)))))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
             ((Module.finBasis ℝ E) k)) := by
@@ -46,7 +46,7 @@ private theorem cometricDoubleTraceFib_eq_sum_curry_local (g₀ : SmoothRiemanni
   beta_reduce
   nth_rewrite 2 [← Tensor0SSpace.toModelL_apply (s := b) (x := x)]
   rw [map_sum (Tensor0SSpace.toModelL b x)]
-  rw [cometricDoubleTraceFib_toModel, modelDoubleTrace_apply (E := E) b
+  rw [DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_toModel, DifferentialGeometry.Geometry.Metric.Contraction.modelDoubleTrace_apply (E := E) b
     (cometricLmodel (I := I) g₀ x)]
   simp only [sum_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -55,12 +55,12 @@ private theorem cometricDoubleTraceFib_eq_sum_curry_local (g₀ : SmoothRiemanni
     (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
         (cometricLmodel (I := I) g₀ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))))
     (v0 := ((Module.finBasis ℝ E) k)) (vs := m)]
   rw [tensor0S_curry_toModel_apply (I := I) (M := M) (T := D)
     (v0 := cometricLmodel (I := I) g₀ x
-      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
         ((Module.finBasis ℝ E).cDualBasis k)))
     (vs := Fin.cons ((Module.finBasis ℝ E) k) m)]
 
@@ -83,9 +83,9 @@ private theorem toModel_slotExtend_two_apply_local (g₀ : SmoothRiemannianMetri
         (slotExtend (I := I) (M := M) g₀ b s Φ)).toSection x) =
       slotExtendPointwise (I := I) (M := M) (b + 1) (s + 1) x
         (slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x)) from rfl]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) (b + 1) (s + 1) x
+  rw [OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) (b + 1) (s + 1) x
     (slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x)) D a (Fin.cons c m)]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) b s x (Φ.toSection x)
+  rw [OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) b s x (Φ.toSection x)
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)) c m]
 
@@ -108,13 +108,13 @@ theorem cometricDoubleTraceFib_comp_slotExtend_slotExtend
   rw [map_sum (Phi.toSection x)]
   nth_rewrite 2 [← Tensor0SSpace.toModelL_apply (s := s) (x := x)]
   rw [map_sum (Tensor0SSpace.toModelL s x)]
-  rw [cometricDoubleTraceFib_toModel, modelDoubleTrace_apply (E := E) s
+  rw [DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_toModel, DifferentialGeometry.Geometry.Metric.Contraction.modelDoubleTrace_apply (E := E) s
     (cometricLmodel (I := I) g x)]
   simp only [sum_apply, Tensor0SSpace.toModelL_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [toModel_slotExtend_two_apply_local (I := I) (M := M) g b s Phi x D
     (cometricLmodel (I := I) g x
-      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
         ((Module.finBasis ℝ E).cDualBasis k)))
     ((Module.finBasis ℝ E) k) m]
 

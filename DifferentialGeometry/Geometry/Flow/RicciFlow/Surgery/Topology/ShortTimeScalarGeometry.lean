@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -30,30 +30,30 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_uniform_short_time_curvature_bound
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ η K : ℝ, 0 < η ∧ 0 ≤ K ∧
       ∀ {finish : ℝ} (G : P.IncomingSlab 0 finish), G.flow.metric 0 = g →
         ∀ t ∈ Icc 0 η, t < finish → ∀ x : P.Carrier,
           Real.sqrt (normSq0S (G.flow.metric t) x 4
             (metricRm04 (G.flow.metric t) x)) ≤ K ∧
           metricScalarAt (G.flow.metric t) x ≤ K := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by omega⟩
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by omega⟩
   obtain ⟨K₂, _, hcurv₂⟩ := exists_normSq_metricRm04_bound g
   let K₀ := Real.sqrt K₂
   let B := Real.sqrt (2 * K₀ ^ 2 + 1)
   have hB : 0 ≤ B := Real.sqrt_nonneg _
-  let c : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2
+  let c : ℝ := (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2
   have hc : 0 ≤ c := sq_nonneg _
-  refine ⟨compactCurvatureControlTime (Module.finrank ℝ ThreeSpace) K₀, c * B + B,
+  refine ⟨compactCurvatureControlTime (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) K₀, c * B + B,
     compactCurvatureControlTime_pos _ _, by positivity, ?_⟩
   intro finish G hG t ht0 htfinish x
-  have hslab : Icc (0 : ℝ) t ⊆ (RealTimeInterval.closedOpen 0 finish G.lt).carrier :=
+  have hslab : Icc (0 : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 finish G.lt).carrier :=
     fun u hu => ⟨hu.1, hu.2.trans_lt htfinish⟩
-  have hreg : Ioo (0 : ℝ) t ⊆ (RealTimeInterval.closedOpen 0 finish G.lt).regular :=
+  have hreg : Ioo (0 : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 finish G.lt).regular :=
     fun u hu => ⟨hu.1, hu.2.trans htfinish⟩
   have hRm := curvature_bound_from_initial_compact t ht0.1 K₀ ht0.2 _ G.flow G.equation hslab hreg
-    (fun x₀ i j => (chartGramMatrix_joint_contMDiffOn G.flow.metric (Ico 0 finish)
+    (fun x₀ i j => (DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn G.flow.metric (Ico 0 finish)
       G.smoothUpTo.jointContMDiffOn x₀ i j).mono (prod_mono hslab subset_rfl))
     (fun y => by rw [hG]; exact Real.sqrt_le_sqrt (hcurv₂ y))
   have hN : Real.sqrt (normSq0S (G.flow.metric t) x 4
@@ -79,55 +79,56 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
 
 theorem scalar_evolution_rhs_continuousOn :
     ContinuousOn (fun p : ℝ × P.Carrier =>
-      laplacianAt (flowG G.flow) p.1 (G.flow.scalar p.1) p.2 +
+      Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) p.1 (G.flow.scalar p.1) p.2 +
         2 * normSq0S (G.flow.metric p.1) p.2 2 (G.flow.ricci p.1 p.2))
       (Icc a b ×ˢ univ) := by
-  have hlap := scalar_laplacian_continuousOn_of_joint_metric G.flow.metric
+  have hlap := DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.scalar_laplacian_continuousOn_of_joint_metric G.flow.metric
     G.smoothUpTo.jointContMDiffOn
   have hric := P.tensorFamily_normSq_continuousOn
     G.equation.smoothMetric.metricTensor_cont G.equation.ricciCont
   exact hlap.add (continuousOn_const.mul hric)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
 
 namespace DifferentialGeometry.RicciFlow
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 theorem scalar_hasDerivWithinAt_Ici
-    {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
     {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
     HasDerivWithinAt (fun r => G.flow.scalar r x)
-      (laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
+      (Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) t (G.flow.scalar t) x +
         2 * normSq0S (G.flow.metric t) x 2 (G.flow.ricci t x)) (Ici t) t := by
   have hf : ContinuousOn (fun r => G.flow.scalar r x) (Icc a b) := by
     have hc : ContinuousOn (fun p : ℝ × P.Carrier => G.flow.scalar p.1 p.2)
         (Icc a b ×ˢ (univ : Set P.Carrier)) := G.equation.scalarCont
     exact hc.comp (f := fun r : ℝ => (r,x))
       (continuousOn_id.prodMk continuousOn_const) (fun r hr => ⟨hr,mem_univ x⟩)
-  have hj : ContinuousOn (fun r => laplacianAt (flowG G.flow) r (G.flow.scalar r) x +
+  have hj : ContinuousOn (fun r => Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) r (G.flow.scalar r) x +
       2 * normSq0S (G.flow.metric r) x 2 (G.flow.ricci r x)) (Icc a b) :=
     G.scalar_evolution_rhs_continuousOn.comp (f := fun r : ℝ => (r,x))
       (continuousOn_id.prodMk continuousOn_const) (fun r hr => ⟨hr,mem_univ x⟩)
   have hd (r : ℝ) (hr : r ∈ Ioo a b) : HasDerivAt (fun v => G.flow.scalar v x)
-      (laplacianAt (flowG G.flow) r (G.flow.scalar r) x +
+      (Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) r (G.flow.scalar r) x +
         2 * normSq0S (G.flow.metric r) x 2 (G.flow.ricci r x)) r := by
-    exact (scalarEvolution_of_isSolution G.flow G.equation (flowG G.flow)
+    exact (scalarEvolution_of_isSolution G.flow G.equation (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow)
       (fun _ => rfl) (fun _ => rfl) ⟨r,hr⟩ x).hasDerivAt (Icc_mem_nhds hr.1 hr.2)
   exact (DifferentialGeometry.Analysis.Calculus.SmoothExtension.hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
     hf hj hd ⟨ht.1,ht.2.le⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem ht)
@@ -147,7 +148,8 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -197,15 +199,15 @@ theorem exists_uniform_initial_spatial_regularizedCost_minimum_lt_three_mul
     (E rTerm qDeriv a₀ ρ : ℝ) (Cderiv : ℝ≥0) (hE : 0 ≤ E) (hrTerm : 0 < rTerm)
     (hqDeriv : 0 < qDeriv) (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount,
         parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         ((records i).static b).hasCanonicalWindow) →
@@ -293,7 +295,7 @@ theorem exists_uniform_initial_spatial_regularizedCost_minimum_lt_three_mul
     hwpast first (Fin.zero_le _) hle ha haw hpast q₀ L₀ hseed hneg
   exact ⟨q, L, hmem, hcost, hmin, hlt⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 
 end InitialSpatialMinimumSource

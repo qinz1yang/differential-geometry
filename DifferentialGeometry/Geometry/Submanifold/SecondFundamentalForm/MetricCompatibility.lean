@@ -12,9 +12,7 @@ noncomputable section
 open Bundle Function Manifold Set Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry
 
@@ -57,14 +55,13 @@ theorem chartMetricBilin_trivToE (g : SmoothRiemannianMetric I M)
 
 variable [FiniteDimensional ℝ E]
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 private theorem chartMetricBilin_eq_sum (g : SmoothRiemannianMetric I M)
     (a : M) (z v w : E) :
     chartMetricBilin g a z v w =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g a i j z * chartCoord (E := E) i v *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g a i j z * chartCoord (E := E) i v *
           chartCoord (E := E) j w := by
   exact inner_eq_chartGramOnE_bilinear_on_baseSet g a v w
 
@@ -79,13 +76,13 @@ theorem chartMetricBilin_hasDerivAt [I.Boundaryless]
         chartMetricBilin g a (c t) (V t)
           (W' + chartChristoffelContraction (I := I) g a c' (W t) (c t))) t := by
   let gamma : ℝ → M := fun s => (extChartAt I a).symm (c s)
-  have heq : Filter.EventuallyEq (nhds t) (chartCurve (I := I) a gamma) c := by
+  have heq : Filter.EventuallyEq (nhds t) (AlongCurve.chartCurve (I := I) a gamma) c := by
     filter_upwards [hc.continuousAt.preimage_mem_nhds
       ((isOpen_extChartAt_target a).mem_nhds ht)] with s hs
     exact (extChartAt I a).right_inv hs
-  have hcChart : HasDerivAt (chartCurve (I := I) a gamma) c' t :=
+  have hcChart : HasDerivAt (AlongCurve.chartCurve (I := I) a gamma) c' t :=
     hc.congr_of_eventuallyEq heq
-  have htChart : chartCurve (I := I) a gamma t ∈ interior (extChartAt I a).target := by
+  have htChart : AlongCurve.chartCurve (I := I) a gamma t ∈ interior (extChartAt I a).target := by
     rw [heq.eq_of_nhds, (isOpen_extChartAt_target a).interior_eq]
     exact ht
   have hcompat := chartGramAlongCurve_hasDerivAt_covariant g a gamma V W

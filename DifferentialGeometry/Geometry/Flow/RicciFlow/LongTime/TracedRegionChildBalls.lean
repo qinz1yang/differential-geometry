@@ -11,8 +11,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem child_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem child_ball {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation)
     (u : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (x z : ((sliceTowerHistory s).stageAt u).Carrier) {r θ ε : ℝ}
     (hr : 0 < r) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
@@ -29,12 +29,12 @@ theorem child_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
       SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) q (-((r) ^ 2)⁻¹)))
     (hvol : (∀ w ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (r),
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
-        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ)) :
+        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ)) :
     (∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r),
       SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) q (-((θ * r) ^ 2)⁻¹)) ∧
     (∀ w ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r),
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ θ * r →
-        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ) := by
+        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ) := by
   have hin : ∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r), q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x r := by
     intro q hq
     have hz' : riemannianEDistOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x z < ENNReal.ofReal (r / 2) := hz
@@ -60,15 +60,15 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem center_rm_of_tracedRegion {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem center_rm_of_tracedRegion {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) :
     normSq0S (H.stageMetric (H.activeStage t) t) p 4
       (metricRm04At (H.stageMetric (H.activeStage t) t) p) ≤ K ^ 2 := by
@@ -84,7 +84,7 @@ theorem center_rm_of_tracedRegion {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H
   rw [he] at hb
   exact hb
 
-theorem children_at_parent_time {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem children_at_parent_time {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (u : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
     (x : ((sliceTowerHistory s).stageAt u).Carrier) {ε θ K τ₁ τ₂ κ Λ b r : ℝ}
@@ -101,7 +101,7 @@ theorem children_at_parent_time {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((sliceTowerHistory s).activeStage u) u) x r,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory s).stageMetric
+              DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage u) u) z ρ))
     (IH :
         (∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
@@ -116,7 +116,7 @@ theorem children_at_parent_time {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((sliceTowerHistory s).activeStage v) v) y r',
             ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
               ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-                ballVolume ((sliceTowerHistory s).stageMetric
+                DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage v) v) z ρ) →
           (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ v)
             (X : BackwardPointTrace (sliceTowerHistory s)

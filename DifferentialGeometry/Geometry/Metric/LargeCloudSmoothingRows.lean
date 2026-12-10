@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -168,4 +168,4 @@ theorem CloudManifold.structure_properties {H : Type*} [NormedAddCommGroup H]
     ⟨O.graph_smooth x, O.graph_mem x, fun _ ht _ hn => CloudManifold.graph_unique_iff ht hn,
       O.graph_eq x, fun j hj t ht => O.graph_jets x t ht j hj⟩⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

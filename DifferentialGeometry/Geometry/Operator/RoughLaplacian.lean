@@ -15,10 +15,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.TensorMetric (reLower reLowerPair)
-open DifferentialGeometry.Tensor.RSTensor
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower reLowerPair)
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
@@ -32,7 +32,7 @@ variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem roughLap0SField_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     roughLap0SField (I := I) g (T - U) =
       roughLap0SField (I := I) g T - roughLap0SField (I := I) g U := by
@@ -41,7 +41,7 @@ private theorem roughLap0SField_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem roughLap_reLower_sub_reLower_roughLap (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (k + 1)) :
     roughLap0SField (I := I) g₂ (reLower (I := I) g₁ g₂ T) -
         reLower (I := I) g₁ g₂ (roughLap0SField (I := I) g₂ T) =
@@ -55,7 +55,7 @@ theorem roughLap_reLower_sub_reLower_roughLap (g₁ g₂ : SmoothRiemannianMetri
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem roughLap_reLower_sub (g₁ g₂ : SmoothRiemannianMetric I M)
-    (P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (P : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
     roughLap0SField (I := I) g₁ (reLower (I := I) g₂ g₁ P - P) =
       (reLower (I := I) g₂ g₁ (roughLap0SField (I := I) g₁ P) -
@@ -84,7 +84,7 @@ variable {s : ℕ}
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem roughLap_sub (g : SmoothRiemannianMetric I M)
-    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
     roughLap0SField (I := I) g (T - U) x v =
       roughLap0SField (I := I) g T x v - roughLap0SField (I := I) g U x v := by
@@ -92,11 +92,11 @@ theorem roughLap_sub (g : SmoothRiemannianMetric I M)
       roughLap0SField (I := I) g T x - roughLap0SField (I := I) g U x := by
     rw [roughLap0SField_sub]; rfl
   rw [hfield]
-  exact Tensor0SSpace.sub_apply (I := I) s x _ _ v
+  exact TensorField.Tensor0SSpace.sub_apply (I := I) s x _ _ v
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem roughLap_sub_eq_covDiv_add_rem (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
     roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
@@ -115,7 +115,7 @@ theorem roughLap_sub_eq_covDiv_add_rem (g₁ g₂ : SmoothRiemannianMetric I M)
   have hl : (roughLap0SField (I := I) g₁ T x -
       roughLap0SField (I := I) g₂ T x) v =
       roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v :=
-    Tensor0SSpace.sub_apply (I := I) s x _ _ v
+    TensorField.Tensor0SSpace.sub_apply (I := I) s x _ _ v
   have hr : (covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
       Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x) v =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +

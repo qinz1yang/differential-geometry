@@ -6,15 +6,10 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnect
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set Metric Module VectorField
-open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry

@@ -10,11 +10,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
@@ -73,31 +73,31 @@ theorem interleavedJoinEquiv_values (N : ℕ) :
 
 private theorem exists_stage_identity_join
     (H : ObservedHistory.{u}) (j k : Fin (H.eventCount + 1)) (hjk : j = k)
-    (SJ : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier))
-    (SK : SolutionFamily (I := ThreeModel) (M := (H.stage k).Carrier))
+    (SJ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier))
+    (SK : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage k).Carrier))
     (hJ : ∀ t, SJ.metric t = H.stageMetric j t)
     (hK : ∀ t, SK.metric t = H.stageMetric k t)
     (alpha : ℝ → (H.stage j).Carrier) (beta : ℝ → (H.stage k).Carrier)
     (T r : ℝ) (hcurve : (hjk ▸ alpha) =ᶠ[𝓝 r] beta) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.stage j).Carrier (H.stage k).Carrier ∞,
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stage k).Carrier ∞,
       F.source = univ ∧ (∀ x, HEq (F x) x) ∧
       alpha r ∈ F.source ∧ F (alpha r) = beta r ∧ F ∘ alpha =ᶠ[𝓝 r] beta ∧
-      (∀ x ∈ F.source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ F.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         (SJ.metric (T - r ^ 2)).inner x V W =
           (SK.metric (T - r ^ 2)).inner (F x)
-            (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x V)
-            (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) (alpha r)
-        (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) = lVelocity (I := ThreeModel) beta r ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) (alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alpha r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r ∧
       SJ.scalar (T - r ^ 2) (alpha r) = SK.scalar (T - r ^ 2) (beta r) ∧
       lRegularizedLagrangian SJ T alpha r = lRegularizedLagrangian SK T beta r := by
   subst k
   change alpha =ᶠ[𝓝 r] beta at hcurve
-  let F := (Diffeomorph.refl ThreeModel (H.stage j).Carrier ∞).toPartialDiffeomorph
+  let F := (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier ∞).toPartialDiffeomorph
   have hcoe : (F : (H.stage j).Carrier → (H.stage j).Carrier) = id := rfl
   have hmetric (t : ℝ) : SJ.metric t = SK.metric t := (hJ t).trans (hK t).symm
-  have hvel : lVelocity (I := ThreeModel) alpha r = lVelocity (I := ThreeModel) beta r := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alpha r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hcurve.mfderiv_eq]
     rfl
   refine ⟨F, rfl, fun _ => HEq.rfl, mem_univ _, hcurve.self_of_nhds, ?_, ?_, ?_, ?_, ?_⟩
@@ -111,11 +111,11 @@ private theorem exists_stage_identity_join
   · change metricScalarAt (SJ.metric (T - r ^ 2)) (alpha r) =
       metricScalarAt (SK.metric (T - r ^ 2)) (beta r)
     rw [hmetric, hcurve.self_of_nhds]
-  · simp only [lRegularizedLagrangian, SolutionFamily.scalar,
+  · simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
       hmetric, hvel, hcurve.self_of_nhds]
     exact congrArg (fun x =>
       (1 / 2 : ℝ) * (SK.metric (T - r ^ 2)).inner x
-        (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) +
       2 * r ^ 2 * metricScalarAt (SK.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
 
 theorem exists_interleaved_joins
@@ -125,17 +125,17 @@ theorem exists_interleaved_joins
     (hfirst : (j (Fin.last N)).val = first)
     (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
     (SO : (k : Fin (N + 1)) →
-      SolutionFamily (I := ThreeModel) (M := (H.stage (j k).val).Carrier))
-    (SS : (k : Fin N) → SolutionFamily (I := ThreeModel) (M := W k))
-    (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k))
+    (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
     (hmetricO : ∀ t, (SO (Fin.last N)).metric t = H.stageMetric (j (Fin.last N)).val t)
     (hmetricT : ∀ t, ST.metric t = H.stageMetric first t)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ)
-    (Fn : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W k)
+    (Fn : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k)
       (H.stage (j k.castSucc).val).Carrier ∞)
-    (Fo : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W k)
+    (Fo : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k)
       (H.stage (j k.succ).val).Carrier ∞)
     (newProjection : (k : Fin N) → W k → (H.stage (j k.castSucc).val).Carrier)
     (oldProjection : (k : Fin N) → W k → (H.stage (j k.succ).val).Carrier)
@@ -146,62 +146,62 @@ theorem exists_interleaved_joins
       let c := s ⟨2 * k.val + 1, by omega⟩;
       (alphaO k.castSucc) c ∈ (Fn k).symm.source ∧
       ((Fn k).symm : _ → _) ∘ (alphaO k.castSucc) =ᶠ[𝓝 c] (alphaS k) ∧
-      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((SO k.castSucc).metric (T - c ^ 2)).inner x V W =
           ((SS k).metric (T - c ^ 2)).inner ((Fn k).symm x)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) ((alphaO k.castSucc) c)
-        (lVelocity (I := ThreeModel) (alphaO k.castSucc) c) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaS k) c ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) ((alphaO k.castSucc) c)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO k.castSucc) c) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS k) c ∧
       (SO k.castSucc).scalar (T - c ^ 2) ((alphaO k.castSucc) c) = (SS k).scalar (T - c ^ 2) ((alphaS k) c) ∧
       lRegularizedLagrangian (SO k.castSucc) T (alphaO k.castSucc) c = lRegularizedLagrangian (SS k) T (alphaS k) c)
     (hold : ∀ k : Fin N,
       let d := s ⟨2 * k.val + 2, by omega⟩;
       (alphaS k) d ∈ (Fo k).source ∧
       ((Fo k) : _ → _) ∘ (alphaS k) =ᶠ[𝓝 d] (alphaO k.succ) ∧
-      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((SS k).metric (T - d ^ 2)).inner x V W =
           ((SO k.succ).metric (T - d ^ 2)).inner ((Fo k) x)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) ((alphaS k) d)
-        (lVelocity (I := ThreeModel) (alphaS k) d) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaO k.succ) d ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) ((alphaS k) d)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS k) d) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO k.succ) d ∧
       (SS k).scalar (T - d ^ 2) ((alphaS k) d) = (SO k.succ).scalar (T - d ^ 2) ((alphaO k.succ) d) ∧
       lRegularizedLagrangian (SS k) T (alphaS k) d = lRegularizedLagrangian (SO k.succ) T (alphaO k.succ) d) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
     let M0 : K → Type u := PieceCarrier H first last j e W;
-    let S0 : (k : K) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
+    let S0 : (k : K) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let z := interleavedJoinEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
+    let S : (i : Fin (2 * N + 2)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
     ∃ F : (i : Fin (2 * N + 1)) →
-      PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞,
+      PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M i.castSucc) (M i.succ) ∞,
       (∀ i : Fin (2 * N + 1),
         let r := s i.castSucc.succ;
         (alpha i.castSucc) r ∈ (F i).source ∧
       (F i) ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       ((F i) : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
-      (∀ x ∈ (F i).source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ (F i).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
           ((S i.succ).metric (T - r ^ 2)).inner ((F i) x)
-            (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((F i) : _ → _) ((alpha i.castSucc) r)
-        (lVelocity (I := ThreeModel) (alpha i.castSucc) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha i.succ) r ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) ((alpha i.castSucc) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.castSucc) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.succ) r ∧
       (S i.castSucc).scalar (T - r ^ 2) ((alpha i.castSucc) r) = (S i.succ).scalar (T - r ^ 2) ((alpha i.succ) r) ∧
       lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) r = lRegularizedLagrangian (S i.succ) T (alpha i.succ) r) ∧
       (∀ k, HEq (F (z (.inl k))) (Fn k).symm) ∧
       (∀ k, HEq (F (z (.inr (.inl k)))) (Fo k)) ∧
-      (∃ FT : PartialDiffeomorph ThreeModel ThreeModel
+      (∃ FT : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.stage (j (Fin.last N)).val).Carrier (H.stage first).Carrier ∞,
         FT.source = univ ∧ (∀ x, HEq (FT x) x) ∧ HEq (F (Fin.last (2 * N))) FT) ∧
       (∀ f : (i : Fin (2 * N + 2)) → ℝ → ℝ → M i,
@@ -230,7 +230,7 @@ theorem exists_interleaved_joins
     (Sum.elim (fun k => .inr (.inl k)) (fun _ => .inl (Fin.last N)))
   let R : J → K := Sum.elim (fun k => .inr (.inl k))
     (Sum.elim (fun k => .inl k.succ) (fun k => .inr (.inr k)))
-  let F0 : (k : J) → PartialDiffeomorph ThreeModel ThreeModel (M0 (L k)) (M0 (R k)) ∞ :=
+  let F0 : (k : J) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 (L k)) (M0 (R k)) ∞ :=
     Sum.rec (fun k => (Fn k).symm) (Sum.rec (fun k => Fo k) (fun _ => FT))
   let rho (k : J) := s (z k).castSucc.succ
   have hL (k : J) : q (L k) = (z k).castSucc := (interleavedJoinEquiv_values N).2.2.2.1 k
@@ -244,14 +244,14 @@ theorem exists_interleaved_joins
   have h0 (k : J) :
       (alpha0 (L k)) (rho k) ∈ (F0 k).source ∧
       ((F0 k) : _ → _) ∘ (alpha0 (L k)) =ᶠ[𝓝 (rho k)] (alpha0 (R k)) ∧
-      (∀ x ∈ (F0 k).source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ (F0 k).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((S0 (L k)).metric (T - (rho k) ^ 2)).inner x V W =
           ((S0 (R k)).metric (T - (rho k) ^ 2)).inner ((F0 k) x)
-            (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) ((alpha0 (L k)) (rho k))
-        (lVelocity (I := ThreeModel) (alpha0 (L k)) (rho k)) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha0 (R k)) (rho k) ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) ((alpha0 (L k)) (rho k))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 (L k)) (rho k)) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 (R k)) (rho k) ∧
       (S0 (L k)).scalar (T - (rho k) ^ 2) ((alpha0 (L k)) (rho k)) = (S0 (R k)).scalar (T - (rho k) ^ 2) ((alpha0 (R k)) (rho k)) ∧
       lRegularizedLagrangian (S0 (L k)) T (alpha0 (L k)) (rho k) = lRegularizedLagrangian (S0 (R k)) T (alpha0 (R k)) (rho k) := by
     rcases k with k | (k | k)
@@ -260,37 +260,37 @@ theorem exists_interleaved_joins
     · fin_cases k
       exact ⟨hFTmem, hFTcenter, hFTmetric, hFTvelocity, hFTscalar, hFTlag⟩
   have hex (i : Fin (2 * N + 1)) :
-      ∃ Fi : PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞,
+      ∃ Fi : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M i.castSucc) (M i.succ) ∞,
         HEq Fi (F0 (z.symm i)) ∧
         (let r := s i.castSucc.succ;
           (alpha i.castSucc) r ∈ Fi.source ∧
       Fi ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       (Fi : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
-      (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ Fi.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
           ((S i.succ).metric (T - r ^ 2)).inner (Fi x)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha i.castSucc) r)
-        (lVelocity (I := ThreeModel) (alpha i.castSucc) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha i.succ) r ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) ((alpha i.castSucc) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.castSucc) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.succ) r ∧
       (S i.castSucc).scalar (T - r ^ 2) ((alpha i.castSucc) r) = (S i.succ).scalar (T - r ^ 2) ((alpha i.succ) r) ∧
       lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) r = lRegularizedLagrangian (S i.succ) T (alpha i.succ) r) := by
     have htransport (kl kr : K) (hl : kl = L (z.symm i)) (hr : kr = R (z.symm i)) :
-      ∃ Fi : PartialDiffeomorph ThreeModel ThreeModel (M0 kl) (M0 kr) ∞,
+      ∃ Fi : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 kl) (M0 kr) ∞,
         HEq Fi (F0 (z.symm i)) ∧
         (let r := s i.castSucc.succ;
           (alpha0 kl) r ∈ Fi.source ∧
       Fi ((alpha0 kl) r) = (alpha0 kr) r ∧
       (Fi : _ → _) ∘ (alpha0 kl) =ᶠ[𝓝 r] (alpha0 kr) ∧
-      (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
+      (∀ x ∈ Fi.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((S0 kl).metric (T - r ^ 2)).inner x V W =
           ((S0 kr).metric (T - r ^ 2)).inner (Fi x)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha0 kl) r)
-        (lVelocity (I := ThreeModel) (alpha0 kl) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha0 kr) r ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) ((alpha0 kl) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 kl) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 kr) r ∧
       (S0 kl).scalar (T - r ^ 2) ((alpha0 kl) r) = (S0 kr).scalar (T - r ^ 2) ((alpha0 kr) r) ∧
       lRegularizedLagrangian (S0 kl) T (alpha0 kl) r = lRegularizedLagrangian (S0 kr) T (alpha0 kr) r) := by
       subst kl
@@ -319,7 +319,7 @@ theorem exists_interleaved_joins
         g (L k) epsilon (rho k) ∈ (F0 k).source ∧
         F0 k (g (L k) epsilon (rho k)) = g (R k) epsilon (rho k) := by
       have htransport (kl kr : K) (hl : kl = L k) (hr : kr = R k)
-          (G : PartialDiffeomorph ThreeModel ThreeModel (M0 kl) (M0 kr) ∞)
+          (G : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 kl) (M0 kr) ∞)
           (hG : HEq G (F0 k))
           (hmem : g kl epsilon (rho k) ∈ G.source)
           (hpoint : G (g kl epsilon (rho k)) = g kr epsilon (rho k)) :
@@ -348,4 +348,4 @@ theorem exists_interleaved_joins
     · have hk := hcompat (.inr (.inr 0))
       exact (hFTid _).symm.trans (heq_of_eq hk.2)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

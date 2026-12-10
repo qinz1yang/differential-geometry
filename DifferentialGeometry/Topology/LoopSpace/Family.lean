@@ -18,7 +18,7 @@ abbrev familySphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev loopFamilyClass (Q : Type*) [TopologicalSpace Q] :=
   ZerothHomotopy C(familySphere, contractibleLoop Q)
 
-namespace LoopFamily
+namespace LoopSpace
 
 variable {P Q R K : Type*} [TopologicalSpace P] [TopologicalSpace Q]
   [TopologicalSpace R] [TopologicalSpace K]
@@ -70,6 +70,6 @@ theorem nullClass_eq [PathConnectedSpace Q] (q r : Q) : nullClass q = nullClass 
   apply (classOf_eq_iff _ _).mpr
   exact ⟨((PathConnectedSpace.somePath q r).map ContractibleLoop.constants.continuous).toHomotopyConst⟩
 
-end LoopFamily
+end LoopSpace
 
 end DifferentialGeometry.Topology

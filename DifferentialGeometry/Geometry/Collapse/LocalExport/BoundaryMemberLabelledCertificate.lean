@@ -15,20 +15,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ} {βd εN : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -37,10 +35,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ} {βd εN : ℝ}
 theorem labelledCertificate_of_cuspComponents
     (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
     (hcusp : P.cusp = B)
-    (h : ∃ Et : BoundaryTori W P.cusp.count,
+    (h : ∃ Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = P.cusp.component i) :
-    ∃ Et : BoundaryTori W B.count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W B.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = B.component i := by
   rw [← hcusp]

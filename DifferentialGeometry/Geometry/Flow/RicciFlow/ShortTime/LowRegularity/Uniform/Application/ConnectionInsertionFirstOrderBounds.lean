@@ -16,22 +16,19 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Application
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,13 +53,13 @@ theorem insert_h1_uniform
             g₁.inner y v w = g₀.inner y v w +
               ccTensorBilinSymm (I := I) g₀ P y v w) →
           ∀ {δ : ℝ}, δ ≤ δ₀ → 0 ≤ δ →
-          gFibreOpBound (I := I) (M := M) g₀
+          DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ P) δ →
           ∀ R : ℝ, 0 ≤ R →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ gBase -
                 lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
             (B R) ^ 2 := by
@@ -99,8 +96,8 @@ theorem insert_h1_uniform
   let Tr : SmoothCcTensor g₀ 3 1 :=
     reindexedPureTrace (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
   let Fix : SmoothCcTensor g₀ 0 3 :=
-    metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase -
-      metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₀
+    Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase -
+      Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₀
   let OD : SmoothCcTensor g₀ 0 1 :=
     deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀ -
       deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase
@@ -108,96 +105,96 @@ theorem insert_h1_uniform
     deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀ -
       deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gBase
   let SD : SmoothCcTensor g₀ 1 1 :=
-    slotInsertEndoCc (I := I) (M := M) g₀ 0
-      (endoDiffSection (I := I) (M := M) g₀ g₁ gBase)
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 0
+      (TensorHilbert.LieCorrection.ZeroOrder.Coefficient.endoDiffSection (I := I) (M := M) g₀ g₁ gBase)
   have hTr : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 1 i Tr‖ ^ 2) ≤ (Bt R) ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 3 1 i Tr‖ ^ 2) ≤ (Bt R) ^ 2 := by
     simpa only [Tr] using
       htr g₀ hEq hjet1 hjet2 g₁ P htie hδ_le hδ_nonneg hbound
         (Equiv.refl _) R hR hP
-  have hFixEq : Fix = metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
+  have hFixEq : Fix = Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
     dsimp only [Fix]
-    rw [metricLoweredConnectionDifferenceCoefficient_self_eq_zero (I := I) g₀, sub_zero]
+    rw [Analysis.Parabolic.DeTurckRicci.RHS.metricLoweredConnectionDifferenceCoefficient_self_eq_zero (I := I) g₀, sub_zero]
   have hFix : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ F ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ F ^ 2 := by
     rw [hFixEq]
     calc
       _ = ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 1 2 i
-            (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 i
+            (ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
+        rw [EndomorphismInsertion.norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
           (I := I) (M := M) g₀ gBase i]
       _ ≤ F ^ 2 := hfix g₀ hEq hjet1 hjet2 hjet3
   have hODform :
-      OD = ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 Tr Fix := by
+      OD = OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 Tr Fix := by
     simpa only [OD, Tr, Fix] using
-      deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g₀ g₁ g₀ gBase
+      TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g₀ g₁ g₀ gBase
   have hOD : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 1 i OD‖ ^ 2) ≤ (BO R) ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 1 i OD‖ ^ 2) ≤ (BO R) ^ 2 := by
     rw [hODform]
     simpa only [BO] using
       hoprod g₀ hEq hjet1 hjet2 Tr Fix (Bt R) F
         (hBt R hR) hF hTr hFix
   have hCAjet : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 1 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 i
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (BC R) ^ 2 := by
     calc
       _ = ∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 1 2 i
-            (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 i
+            (ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ i]
+        rw [EndomorphismInsertion.norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ i]
       _ ≤ (BC R) ^ 2 :=
         hc g₀ hEq hjet1 hjet2 g₁ P htie hδ_le hδ_nonneg hbound R hR hP
   have hADform :
-      AD = ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
+      AD = OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD := by
     dsimp only [AD, OD]
     unfold deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference
     calc
-      operatorFieldApply (I := I) (M := M) g₀ 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀) -
-          operatorFieldApply (I := I) (M := M) g₀ 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase) =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀) -
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase) := by
           exact congrArg₂ (fun X Y => X - Y)
-            (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2
+            (OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2
               (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
               (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀)).symm
-            (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2
+            (OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2
               (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
               (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase)).symm
-      _ = ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
+      _ = OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀ -
             deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase) :=
-        (ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 1 2
+        (OperatorField.ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase)).symm
   have hAD : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2) ≤ (BA R) ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2) ≤ (BA R) ^ 2 := by
     rw [hADform]
     have hnorm := haprod g₀ hEq hjet1 hjet2
       (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD
       (BC R) (BO R) (hBC R hR) (hBO R hR) hCAjet hOD
     have hsquare := pow_le_pow_left₀
       (norm_nonneg
-        (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
+        (⟨OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD⟩ :
-            SmoothCcTensorH1 g₀ 0 2))
+            Tensor.Variational.SmoothCcTensorH1 g₀ 0 2))
       hnorm 2
     rw [h1_norm_sq_jet (I := I) (M := M) g₀ 0 2
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD)] at hsquare
     simpa only [BA, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-      iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare
+      CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_succ, Nat.zero_add] using hsquare
   have hraise_sub :
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
           (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀ -
@@ -219,45 +216,45 @@ theorem insert_h1_uniform
     rfl
   have hSDform :
       SD = cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 AD := by
-    dsimp only [SD, AD, endoDiffSection]
-    rw [slotInsertEndoCc_sub, connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
-      connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise, ← hraise_sub]
+    dsimp only [SD, AD, TensorHilbert.LieCorrection.ZeroOrder.Coefficient.endoDiffSection]
+    rw [EndomorphismInsertion.slotInsertEndoCc_sub, EndomorphismInsertion.connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
+      EndomorphismInsertion.connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise, ← hraise_sub]
   have hSD : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) ≤ (BA R) ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) ≤ (BA R) ^ 2 := by
     rw [hSDform]
     calc
       _ = ∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2 := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
+        rw [EndomorphismInsertion.norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
           (I := I) (M := M) g₀ 0 AD i]
       _ ≤ (BA R) ^ 2 := hAD
   have hraw :
       (∑ i ∈ Finset.range 2,
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ gBase -
             lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
         4 * (Module.finrank ℝ E : ℝ) *
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := by
     calc
       _ ≤ ∑ i ∈ Finset.range 2,
           4 * (Module.finrank ℝ E : ℝ) *
-            ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2 := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2 := by
         apply Finset.sum_le_sum
         intro i _
         simpa only [SD] using
-          normSq_iteratedCovGrad_lieCorrectionZeroInsertionDiff_le
+          TensorHilbert.LieCorrection.ZeroOrder.Coefficient.normSq_iteratedCovGrad_lieCorrectionZeroInsertionDiff_le
             (I := I) (M := M) g₀ g₁ gBase i
       _ = 4 * (Module.finrank ℝ E : ℝ) *
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := by
         rw [Finset.mul_sum]
   calc
     _ ≤ 4 * (Module.finrank ℝ E : ℝ) *
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := hraw
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) := hraw
     _ ≤ 4 * (Module.finrank ℝ E : ℝ) * (BA R) ^ 2 :=
       mul_le_mul_of_nonneg_left hSD
         (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
@@ -265,6 +262,6 @@ theorem insert_h1_uniform
       symm
       simp only [B, Real.sq_sqrt (hQ R), Q]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Application
 
 end

@@ -40,7 +40,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 private def horosphericalCoordinateLinearEquiv :
     EuclideanSpace ℝ (Fin 3) ≃L[ℝ] Horizontal 2 × ℝ :=

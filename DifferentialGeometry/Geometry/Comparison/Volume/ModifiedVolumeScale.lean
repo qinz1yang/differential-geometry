@@ -14,10 +14,8 @@ noncomputable section
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Comparison.Volume
 
 universe u
 
@@ -31,7 +29,7 @@ theorem eventually_exists_lipschitz_modifiedScale (hdim : Module.finrank ℝ E =
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
     (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p)
+      Curvature.CurvatureRadius.curvatureRadius (g i) p)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, LipschitzWith (Real.toNNReal (Λ / 2)) ρ ∧
       ∀ p : X i, 0 < firstVolumeScale (g i) p w ∧ firstVolumeScale (g i) p w ≤ ρ p ∧
@@ -77,7 +75,7 @@ theorem eventually_exists_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
     (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p)
+      Curvature.CurvatureRadius.curvatureRadius (g i) p)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧
       LipschitzWith (Real.toNNReal Λ) ρ ∧ ∀ p : X i, 0 < ρ p ∧
@@ -115,7 +113,7 @@ theorem eventually_exists_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
 
 end Sequence
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section FirstScaleStrictAnti
 
@@ -127,17 +125,17 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 universe u
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem firstVolumeScale_strictAntiOn_everywhere (p : W.Carrier) :
-    StrictAntiOn (firstVolumeScale g p) (Ioo 0 (Riemannian.euclideanThreeUnitBallVolume / 4)) := by
+    StrictAntiOn (firstVolumeScale g p) (Ioo 0 (Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4)) := by
   intro w₁ hw₁ w₂ hw₂ hlt
-  obtain ⟨hr₁, he₁, -⟩ := firstVolumeScale_spec_everywhere W g p hw₁.1 hw₁.2
-  obtain ⟨-, he₂, hb₂⟩ := firstVolumeScale_spec_everywhere W g p hw₂.1 hw₂.2
+  obtain ⟨hr₁, he₁, -⟩ := Collapse.firstVolumeScale_spec_everywhere W g p hw₁.1 hw₁.2
+  obtain ⟨-, he₂, hb₂⟩ := Collapse.firstVolumeScale_spec_everywhere W g p hw₂.1 hw₂.2
   have hcube := mul_lt_mul_of_pos_right hlt (pow_pos hr₁ 3)
   rcases lt_or_ge (firstVolumeScale g p w₂) (firstVolumeScale g p w₁) with hgoal | hle
   · exact hgoal
@@ -149,18 +147,18 @@ theorem firstVolumeScale_strictAntiOn_everywhere (p : W.Carrier) :
       exact absurd hh (not_lt_of_ge hcube.le)
 
 theorem firstVolumeScale_ballVolume_eq_and_strictAntiOn (p : W.Carrier) :
-    (∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
+    (∀ w : ℝ, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
       0 < firstVolumeScale g p w ∧
-        (ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
-        ∀ r : ℝ, 0 < r → r < firstVolumeScale g p w → w * r ^ 3 < (ballVolume g p r).toReal) ∧
-      ∀ w₁ w₂ : ℝ, 0 < w₁ → w₁ < w₂ → w₂ < Riemannian.euclideanThreeUnitBallVolume / 4 →
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
+        ∀ r : ℝ, 0 < r → r < firstVolumeScale g p w → w * r ^ 3 < (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal) ∧
+      ∀ w₁ w₂ : ℝ, 0 < w₁ → w₁ < w₂ → w₂ < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4 →
         firstVolumeScale g p w₂ < firstVolumeScale g p w₁ := by
-  exact ⟨fun w hw hwc => firstVolumeScale_spec_everywhere W g p hw hwc,
+  exact ⟨fun w hw hwc => Collapse.firstVolumeScale_spec_everywhere W g p hw hwc,
     fun w₁ w₂ hw₁ h₁₂ hw₂ =>
       firstVolumeScale_strictAntiOn_everywhere W g p ⟨hw₁, h₁₂.trans hw₂⟩ ⟨hw₁.trans h₁₂, hw₂⟩ h₁₂⟩
 
 theorem firstVolumeScale_lt_modified_everywhere (p : W.Carrier) {Λ w : ℝ} (hΛ : 0 < Λ)
-    (hw : 0 < w) (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 4) :
+    (hw : 0 < w) (hwc : w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 4) :
     firstVolumeScale g p w < firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3)) := by
   have hS : 1 < 1 + 2 / Λ := lt_add_of_pos_right 1 (div_pos two_pos hΛ)
   have hden : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
@@ -171,7 +169,7 @@ theorem firstVolumeScale_lt_modified_everywhere (p : W.Carrier) {Λ w : ℝ} (h�
   have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hden
   exact (firstVolumeScale_ballVolume_eq_and_strictAntiOn W g p).2 _ _ hw' hlt hwc
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

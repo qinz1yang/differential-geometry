@@ -12,7 +12,6 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -23,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 theorem hasDerivAt_integral_diskMapAreaDensity_metric
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall 0 1 ⊆ s)
@@ -72,8 +71,8 @@ theorem hasDerivAt_integral_diskMapAreaDensity_metric
 
 theorem SmoothDiskExtension.hasDerivAt_area_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z) :
     IntegrableOn (diskMapMetricVariationDensity G t₀ U) (Metric.closedBall 0 1) ∧
       HasDerivAt (fun t => riemannianDiskArea (G t) u)
@@ -150,7 +149,7 @@ theorem hasDerivWithinAt_integral_diskMapAreaDensity_metric_on_Icc
       |bound z| * |t - u|
     rw [abs_of_nonneg hn]
     exact h
-  exact Analysis.Calculus.hasDerivWithinAt_integral_of_dominated_loc_of_lip
+  exact Analysis.Integration.Integral.hasDerivWithinAt_integral_of_dominated_loc_of_lip
     (μ := volume.restrict B) (F := fun t z => riemannianAreaDensity (G t) U z)
     (F' := diskMapMetricVariationWithinDensity G (Icc a b) t₀ U) (bound := bound)
     (uniqueDiffOn_Icc hab t₀ ht₀).accPt

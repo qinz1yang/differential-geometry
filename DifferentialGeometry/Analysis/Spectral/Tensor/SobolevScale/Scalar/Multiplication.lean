@@ -12,8 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 
 variable
@@ -34,9 +33,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable
@@ -49,8 +46,8 @@ variable
 
 def scalarCcMultiplication (g : SmoothRiemannianMetric I M) (n : ℕ) :
     SmoothCcTensor g 0 0 →ₗ[ℝ]
-      (TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
-        TensorHs (I := I) (M := M) g 0 0 (n : ℝ)) where
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ)) where
   toFun := appHs (I := I) (M := M) g 0 0 n
   map_add' S T := by
     apply ContinuousLinearMap.ext
@@ -74,18 +71,18 @@ private theorem scalarCcMultiplication_bound (g : SmoothRiemannianMetric I M) (n
     (isClosed_le (Continuous.norm (scalarCcMultiplication (I := I) (M := M) g n S).continuous)
       (continuous_const.mul continuous_norm)) ?_
   intro T
-  change ‖appHs (I := I) (M := M) g 0 0 n S (ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T)‖ ≤ _
+  change ‖appHs (I := I) (M := M) g 0 0 n S (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T)‖ ≤ _
   rw [appHs_apply_ccTensorToHs,
-    ← operatorFieldComposition_zero_eq_operatorFieldApply]
+    ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply]
   exact hprod S T
 
 theorem exists_scalarHsMul (g : SmoothRiemannianMetric I M) (n : ℕ)
     (hn : Module.finrank ℝ E / 2 + 1 ≤ n) :
-    ∃ m : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
-        TensorHs (I := I) (M := M) g 0 0 (n : ℝ),
+    ∃ m : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ),
       ∀ S : SmoothCcTensor g 0 0,
-        m (ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S) =
+        m (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S) =
           appHs (I := I) (M := M) g 0 0 n S := by
   refine ⟨(scalarCcMultiplication (I := I) (M := M) g n).extendOfNorm
     (ccToHsLin (I := I) (M := M) g 0 (n : ℝ)), fun S => ?_⟩
@@ -95,27 +92,27 @@ theorem exists_scalarHsMul (g : SmoothRiemannianMetric I M) (n : ℕ)
 
 def scalarHsMul (g : SmoothRiemannianMetric I M) (n : ℕ)
     (hn : Module.finrank ℝ E / 2 + 1 ≤ n) :
-    TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
-        TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
   (exists_scalarHsMul (I := I) (M := M) g n hn).choose
 
 theorem scalarHsMul_apply_ccTensorToHs_left (g : SmoothRiemannianMetric I M) (n : ℕ)
     (hn : Module.finrank ℝ E / 2 + 1 ≤ n) (S : SmoothCcTensor g 0 0) :
     scalarHsMul (I := I) (M := M) g n hn
-      (ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S) =
+      (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S) =
         appHs (I := I) (M := M) g 0 0 n S :=
   (exists_scalarHsMul (I := I) (M := M) g n hn).choose_spec S
 
 theorem scalarHsMul_apply_ccTensorToHs (g : SmoothRiemannianMetric I M) (n : ℕ)
     (hn : Module.finrank ℝ E / 2 + 1 ≤ n) (S T : SmoothCcTensor g 0 0) :
     scalarHsMul (I := I) (M := M) g n hn
-      (ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S)
-      (ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T) =
-        ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
-          (ccOperatorFieldComp (I := I) (M := M) g 0 0 0 S T) := by
+      (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S)
+      (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 0 0 S T) := by
   rw [scalarHsMul_apply_ccTensorToHs_left, appHs_apply_ccTensorToHs,
-    operatorFieldComposition_zero_eq_operatorFieldApply]
+    DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply]
 
 end DifferentialGeometry.Analysis.Spectral
 end

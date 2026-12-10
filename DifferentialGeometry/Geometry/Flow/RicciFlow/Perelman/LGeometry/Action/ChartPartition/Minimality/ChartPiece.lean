@@ -16,7 +16,6 @@ open _root_.Bundle Filter Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,10 +25,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lChartAction_isLocalMinOn_of_pair_minimality
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (t : Fin 3 → Real) (p : Fin 2 → M)
     (u : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))
     (hchart : ∀ i, MapsTo (u i).toFun
@@ -51,11 +50,11 @@ theorem lChartAction_isLocalMinOn_of_pair_minimality
         ∑ i : Fin 2, lChartAction S D T (t i.castSucc) (p i) (v i))
     (i : Fin 2) :
     IsLocalMinOn (lChartAction S D T (t i.castSucc) (p i))
-      (sameTimeEnds (u i)) (u i) := by
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u i)) (u i) := by
   classical
   fin_cases i
   · change IsLocalMinOn (lChartAction S D T (t 0) (p 0))
-      (sameTimeEnds (u 0)) (u 0)
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u 0)) (u 0)
     let K : Set E := (u 0).toFun '' Icc (0 : Real) (partitionIntervalLength t 0)
     have hKc : IsCompact K :=
       isCompact_Icc.image_of_continuousOn (u 0).continuousOn_toFun
@@ -138,7 +137,7 @@ theorem lChartAction_isLocalMinOn_of_pair_minimality
     rw [hw0eq, hw1eq] at hc'
     linarith
   · change IsLocalMinOn (lChartAction S D T (t 1) (p 1))
-      (sameTimeEnds (u 1)) (u 1)
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u 1)) (u 1)
     let K : Set E := (u 1).toFun '' Icc (0 : Real) (partitionIntervalLength t 1)
     have hKc : IsCompact K :=
       isCompact_Icc.image_of_continuousOn (u 1).continuousOn_toFun

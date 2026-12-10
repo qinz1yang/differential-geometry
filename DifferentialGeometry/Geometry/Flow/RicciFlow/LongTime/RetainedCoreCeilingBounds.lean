@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitne
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -62,7 +61,7 @@ theorem no_spatial_canonical_time_control_at_witness_ceiling {ε : ℝ} (hε : 0
         (hl : i.succ ≤ Fin.last (K n).eventCount)
         (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
@@ -121,7 +120,8 @@ theorem hnR_dominated_fine (Γ : ClosedBirthConstants) :
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -155,4 +155,4 @@ theorem ctSeq_le_fine_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.Close
   (DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformTimeBound_le_joint_bound.{u} _).trans
     (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated_fine.{u} Γ).2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

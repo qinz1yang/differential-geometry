@@ -16,7 +16,7 @@ universe u
 
 namespace BackwardPointTrace
 
-variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
 
 theorem point_unique (A B : BackwardPointTrace H first last hle endpoint) :
@@ -89,9 +89,9 @@ theorem rmNormSq_eq_of_stage_eq
     (A : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)}
     (hjk : j = k) (hf : first ≤ j) (hl : j ≤ last) (hf' : first ≤ k) (hl' : k ≤ last)
     (v : ℝ) :
-    Tensor0SBundle.normSq0S (H.stageMetric j v) (A.point j hf hl) 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (H.stageMetric j v) (A.point j hf hl) 4
       (Geometry.Curvature.metricRm04At (H.stageMetric j v) (A.point j hf hl)) =
-    Tensor0SBundle.normSq0S (H.stageMetric k v) (A.point k hf' hl') 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (H.stageMetric k v) (A.point k hf' hl') 4
       (Geometry.Curvature.metricRm04At (H.stageMetric k v) (A.point k hf' hl')) := by
   subst hjk
   rfl

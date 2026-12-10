@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_large_cloud_displacement_jets
@@ -917,7 +917,7 @@ theorem exists_uniform_large_cloud_buffered_graph_manifold_with_nearest_submersi
     ⟨⋃ x, (V x : Set H), isOpen_iUnion (fun x => (V x).isOpen)⟩
   choose p hp hnearest using hlocal
   obtain ⟨q, hq, hqnearest, hagree⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_smooth_unique_nearest_submersion_iUnion_of_local
+    DifferentialGeometry.Geometry.Metric.NearestPoint.exists_smooth_unique_nearest_submersion_iUnion_of_local
       V Z p hp (fun x z => ⟨(hnearest x z).1, (hnearest x z).2.1⟩)
   refine ⟨I, hI, hIS, hdisj, hcover, htube,
     ⟨hproper, cs, hcs, hemb, q, hq, hqnearest, ?_⟩, hproperCore, hprox, hcoverage, g, hg⟩
@@ -950,4 +950,4 @@ theorem exists_uniform_large_cloud_buffered_graph_manifold_with_nearest_submersi
     change ‖Dglobal - (P x).starProjection‖ ≤ ε
     exact hnorm ▸ hbound
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

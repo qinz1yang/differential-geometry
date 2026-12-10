@@ -35,16 +35,11 @@ open Set MeasureTheory Filter
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 theorem exists_scalarH1PiToContinuous_coe_sub_le {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (x y : ℝ),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (x y : ℝ),
       x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 →
       ‖scalarH1PiToContinuous g u (x : AddCircle (1 : ℝ)) -
         scalarH1PiToContinuous g u (y : AddCircle (1 : ℝ))‖ ≤

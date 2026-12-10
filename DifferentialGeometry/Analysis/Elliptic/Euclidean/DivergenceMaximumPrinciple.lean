@@ -16,7 +16,7 @@ open Set Filter
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -99,7 +99,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -115,7 +115,7 @@ theorem IsSolution.le_on_relatively_open_closedBall_of_le_frontier
     (hsub : ∀ x ∈ S, (x : V) ∈ Metric.ball (0 : V) R)
     {a : ℝ} (hbd : ∀ x ∈ frontier S, v x ≤ a) : ∀ x ∈ S, v x ≤ a := by
   let T : Set V := Subtype.val '' S
-  have hT : IsOpen T := isOpen_image_of_relatively_open_closedBall hS hsub
+  have hT : IsOpen T := DifferentialGeometry.Topology.MetricSpace.isOpen_image_of_relatively_open_closedBall hS hsub
   have hTR : T ⊆ Metric.ball (0 : V) R := by rintro x ⟨y, hy, rfl⟩; exact hsub y hy
   have hcl : closure T ⊆ Metric.closedBall (0 : V) R :=
     closure_minimal (hTR.trans Metric.ball_subset_closedBall) Metric.isClosed_closedBall
@@ -126,7 +126,7 @@ theorem IsSolution.le_on_relatively_open_closedBall_of_le_frontier
       (Metric.isOpen_ball.mem_nhds (hTR (interior_subset hx))))
     (fun x hx => le_of_eq (hdiv x (hTR (interior_subset hx))).symm)
     (fun x hx => by
-      obtain ⟨hxR, hxf⟩ := mem_frontier_relative_of_mem_frontier_image_closedBall hS hsub hx
+      obtain ⟨hxR, hxf⟩ := DifferentialGeometry.Topology.MetricSpace.mem_frontier_relative_of_mem_frontier_image_closedBall hS hsub hx
       exact hbd ⟨x, hxR⟩ hxf)
   intro x hx
   exact hmax x (subset_closure (mem_image_of_mem Subtype.val hx))
@@ -162,7 +162,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open DifferentialGeometry.Topology.PlanarJordan
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)

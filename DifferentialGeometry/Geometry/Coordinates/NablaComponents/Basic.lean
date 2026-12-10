@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -127,21 +127,21 @@ omit [CompleteSpace 𝕜] in
 theorem modelDeriv_eq_coordDeriv0SAt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x₀ : M)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => α x) := by
   classical
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H)
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) s
-  let := Tensor0SBundle.tensor0SBundleFiber (𝕜 := 𝕜) (E := E) (H := H)
+  let := TensorField.tensor0SBundleFiber (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) s
-  let := Tensor0SBundle.tensor0SBundle_vector (𝕜 := 𝕜) (E := E) (H := H)
+  let := TensorField.tensor0SBundle_vector (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) s
   let : NormedSpace 𝕜
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => E) 𝕜) :=
-    Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) s
+    TensorField.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) s
   let : NormedSpace 𝕜 (Tensor0SModel s 𝕜 E) :=
-    Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) s
+    TensorField.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) s
   intro slots
   let z₀ : E := extChartAt I x₀ x₀
   let S : Set E := ((extChartAt I x₀).symm ⁻¹' Set.univ) ∩ Set.range I
@@ -277,7 +277,7 @@ theorem modelDeriv_eq_coordDeriv0SAt {s : ℕ}
 theorem nabla0S_model_coordFrame_slots {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponent0SAt (I := I)
@@ -286,20 +286,20 @@ theorem nabla0S_model_coordFrame_slots {s : ℕ}
         slots =
       modelDeriv0SAt (I := I) X x₀ (fun x => α x) slots -
         ∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) (slots a) k *
             coordComponent0SAt (I := I) (α x₀) (Function.update slots a k) := by
   classical
-  simp only [nabla0SFun, TensorLieDeriv.mcovariantDerivTensor0SFromConnection,
-    TensorLieDeriv.mcovariantDerivTensor0SWithinFromConnection]
+  simp only [nabla0SFun, Connection.TensorNabla.mcovariantDerivTensor0SFromConnection,
+    Connection.TensorNabla.mcovariantDerivTensor0SWithinFromConnection]
   rw [← tensor0SModelAt_coordComponent0SAt (I := I) x₀
-    (TensorLieDeriv.mcovariantDerivTensor0SWithin
+    (Connection.TensorNabla.mcovariantDerivTensor0SWithin
       (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s X
       (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
       α Set.univ x₀) slots]
-  have hmodel := TensorLieDeriv.mcovariantDeriv_tensor0SWithin_apply_basis_slots
+  have hmodel := Connection.TensorNabla.mcovariantDeriv_tensor0SWithin_apply_basis_slots
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (Idx := CoordinateIdx (𝕜 := 𝕜) E)
     (basis := Module.finBasis 𝕜 E)
@@ -310,11 +310,11 @@ theorem nabla0S_model_coordFrame_slots {s : ℕ}
     (x₀ := x₀)
     (slots := slots)
   refine hmodel.trans ?_
-  simp_rw [connCoeff_eq_christoffelAlong_coord (I := I) cov (fun x => X x) x₀]
+  simp_rw [Connection.connCoeff_eq_christoffelAlong_coord (I := I) cov (fun x => X x) x₀]
   change
     modelDeriv0SAt (I := I) X x₀ (fun x => α x) slots -
         (∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) (slots a) k *
             (tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -323,7 +323,7 @@ theorem nabla0S_model_coordFrame_slots {s : ℕ}
                 a ((Module.finBasis 𝕜 E) k))) =
       modelDeriv0SAt (I := I) X x₀ (fun x => α x) slots -
         ∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) (slots a) k *
             coordComponent0SAt (I := I) (α x₀) (Function.update slots a k)
@@ -343,7 +343,7 @@ theorem nabla0S_model_coordFrame_slots {s : ℕ}
 theorem nabla0S_coordFrame_slots {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => α x))
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
@@ -353,7 +353,7 @@ theorem nabla0S_coordFrame_slots {s : ℕ}
         slots =
       coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => α x) slots -
         ∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) (slots a) k *
             coordComponent0SAt (I := I) (α x₀) (Function.update slots a k) := by
@@ -362,7 +362,7 @@ theorem nabla0S_coordFrame_slots {s : ℕ}
 theorem nabla0S_coordFrame_slots_of_smooth {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponent0SAt (I := I)
@@ -371,11 +371,11 @@ theorem nabla0S_coordFrame_slots_of_smooth {s : ℕ}
         slots =
       coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => α x) slots -
         ∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) (slots a) k *
             coordComponent0SAt (I := I) (α x₀) (Function.update slots a k) := by
   exact nabla0S_coordFrame_slots (I := I) cov X α x₀
     (modelDeriv_eq_coordDeriv0SAt (I := I) X x₀ α) slots
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents

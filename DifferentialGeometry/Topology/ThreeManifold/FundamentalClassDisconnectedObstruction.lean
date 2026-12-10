@@ -28,7 +28,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology
 
 theorem exists_ne_zero_integralSingularHomology_three_sphereThree :
     ∃ z : integralSingularHomology 3 SphereThree, z ≠ 0 := by

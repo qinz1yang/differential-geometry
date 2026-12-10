@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Curvature

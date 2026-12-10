@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem morreyAreaS_eq_area (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)

@@ -15,10 +15,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 section LocalRicci
 
@@ -42,7 +41,7 @@ theorem boundaryInterior_ricci_localPull (g : SmoothRiemannianMetric J Q) (f : P
   classical
   let sourceComplete : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let targetComplete : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (DifferentialGeometry.localPullMetric g f hf) x
   let df : TangentSpace I x ≃L[ℝ] TangentSpace J (f x) :=
     hf.mfderivToContinuousLinearEquiv (by simp) x
@@ -107,7 +106,7 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
   intro x v w
   have hRic := boundaryInterior_ricci_localPull (g.restrictOpen U) Φ.symm
     Φ.symm.isLocalDiffeomorph x v w
-  rw [← DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_localPullMetric] at hRic
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric] at hRic
   exact hRic
 
 theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
@@ -128,7 +127,7 @@ theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
   dsimp only
   intro κ hRic x v
   have hcurve := boundaryInteriorAtlas_ricci g x v v
-  have hinner := DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
+  have hinner := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     (g.restrictOpen U) Φ.symm x v v
   change (boundaryInteriorAtlasMetric g).inner x v v = _ at hinner
   rw [hcurve, hinner]
@@ -136,7 +135,7 @@ theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
 
 end OriginalInterior
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -150,7 +149,7 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -180,13 +179,13 @@ theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) 
   dsimp only
   intro κ L hRic x v hball
   have hcurve := boundaryInteriorAtlas_ricci g x v v
-  have hinner := DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
+  have hinner := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     (g.restrictOpen U) Φ.symm x v v
   change (boundaryInteriorAtlasMetric g).inner x v v = _ at hinner
   rw [hcurve, hinner]
   exact hRic (Φ.symm x) (mfderiv 𝓘(ℝ, E) I Φ.symm x v) hball
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -197,11 +196,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 theorem boundaryInterior_birth_ratio_antitone
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -234,20 +232,20 @@ theorem boundaryInterior_birth_ratio_antitone
         k.inner (γ t) (curveVelocity γ t) (curveVelocity γ t) = 1 ∧
         (∀ i, ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
           (fun s => (⟨γ s, V i s⟩ : TangentBundle (𝓘(ℝ, E)) U)) t) ∧
-        (∀ i, IsJacobiAt k γ (V i) t) ∧
+        (∀ i, Variation.Jacobi.IsJacobiAt k γ (V i) t) ∧
         (∀ i, k.inner (γ t) (curveVelocity γ t) (V i t) = 0) ∧
         (∀ i, k.inner (γ t) (covDerivAlong k γ (V i) t)
           (curveVelocity γ t) = 0) ∧
-        (∀ i j, jacobiWronskian k γ (V i) (V j) t = 0))
+        (∀ i j, Variation.Jacobi.jacobiWronskian k γ (V i) (V j) t = 0))
       (_hLI : ∀ t ∈ Ioo (0 : ℝ) η,
         LinearIndependent ℝ (fun i => V i t))
       (_hpole : Tendsto (fun t : ℝ => (γ t : M))
         (𝓝[>] (0 : ℝ)) (𝓝 p))
       (_hlim : Tendsto
-        (fun t => curveDensity k γ V t / modelRadius (-(κ ^ 2)) t ^ 2)
+        (fun t => Variation.Jacobi.Gram.curveDensity k γ V t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)
         (𝓝[>] (0 : ℝ)) (𝓝 1)),
       AntitoneOn
-        (fun t => curveDensity k γ V t / modelRadius (-(κ ^ 2)) t ^ 2)
+        (fun t => Variation.Jacobi.Gram.curveDensity k γ V t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)
         (Ioo (0 : ℝ) η) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
@@ -293,7 +291,7 @@ theorem boundaryInterior_birth_ratio_antitone
     rw [hcoeff]
     exact hRicK t ht
   have hadm : ∀ t ∈ Ioo (0 : ℝ) η,
-      modelRadiusAdmissible (-κ ^ 2) t := by
+      Volume.Model.modelRadiusAdmissible (-κ ^ 2) t := by
     intro t ht
     refine ⟨ht.1, ?_⟩
     intro hpositive
@@ -308,7 +306,7 @@ theorem boundaryInterior_birth_ratio_antitone
     intro t ht i
     rcases _hphysical t ⟨ht.1, ht.2.le⟩ with
       ⟨_, _, hV, _, _, _, _⟩
-    exact (mdifferentiableAt_tangentField_iff.mp
+    exact (Derivative.mdifferentiableAt_tangentField_iff.mp
       ((hV i).mdifferentiableAt (by simp))).2
   have hDVdiff : ∀ t ∈ Ioo (0 : ℝ) η, ∀ i,
       DifferentiableAt ℝ
@@ -317,9 +315,9 @@ theorem boundaryInterior_birth_ratio_antitone
     intro t ht i
     rcases _hphysical t ⟨ht.1, ht.2.le⟩ with
       ⟨_, _, hV, _, _, _, _⟩
-    have hDV := contMDiffAt_covDerivAlong (I := 𝓘(ℝ, E)) k
+    have hDV := Derivative.contMDiffAt_covDerivAlong (I := 𝓘(ℝ, E)) k
       (m := ⊤) (n := ⊤) (by simp) (hV i)
-    exact (mdifferentiableAt_tangentField_iff.mp
+    exact (Derivative.mdifferentiableAt_tangentField_iff.mp
       (hDV.mdifferentiableAt (by simp))).2
   have hVperp : ∀ t ∈ Ioo (0 : ℝ) η, ∀ i,
       k.inner (γ t) (curveVelocity γ t) (V i t) = 0 := by
@@ -336,38 +334,38 @@ theorem boundaryInterior_birth_ratio_antitone
     exact (k.symm (γ t) (curveVelocity γ t)
       (covDerivAlong k γ (V i) t)).trans (hperp i)
   have hJac : ∀ t ∈ Ioo (0 : ℝ) η, ∀ i,
-      IsJacobiAt k γ (V i) t := by
+      Variation.Jacobi.IsJacobiAt k γ (V i) t := by
     intro t ht i
     rcases _hphysical t ⟨ht.1, ht.2.le⟩ with
       ⟨_, _, _, hJac, _, _, _⟩
     exact hJac i
   have hW : ∀ t ∈ Ioo (0 : ℝ) η, ∀ i j,
-      jacobiWronskian k γ (V i) (V j) t = 0 := by
+      Variation.Jacobi.jacobiWronskian k γ (V i) (V j) t = 0 := by
     intro t ht i j
     rcases _hphysical t ⟨ht.1, ht.2.le⟩ with
       ⟨_, _, _, _, _, _, hW⟩
     exact hW i j
   have hratioLower : ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ), C ≤
-        curveDensity k γ V t / modelDensity (-κ ^ 2)
+        Variation.Jacobi.Gram.curveDensity k γ V t / Volume.Model.modelDensity (-κ ^ 2)
           (Module.finrank ℝ E - 1) t := by
     have hevent := Filter.Tendsto.eventually_const_lt
       (by norm_num : (1 / 2 : ℝ) < 1) _hlim
     refine ⟨1 / 2, by norm_num, ?_⟩
     filter_upwards [hevent] with t ht
-    simpa only [modelDensity, hdim, Nat.reduceSub] using ht.le
+    simpa only [Volume.Model.modelDensity, hdim, Nat.reduceSub] using ht.le
   have hmean : ∀ t ∈ Ioo (0 : ℝ) η,
-      curveMean k γ V t ≤ modelMeanCurv (-κ ^ 2)
+      Variation.Jacobi.curveMean k γ V t ≤ Volume.Model.modelMeanCurv (-κ ^ 2)
         (Module.finrank ℝ E - 1) t := by
     have hd : 0 < Module.finrank ℝ E - 1 := by omega
     have hadmScaled : ∀ t ∈ Ioo (0 : ℝ) η,
-        modelRadiusAdmissible (-κ ^ 2 * 1 ^ 2) t := by
+        Volume.Model.modelRadiusAdmissible (-κ ^ 2 * 1 ^ 2) t := by
       intro t ht
       simpa only [one_pow, mul_one] using hadm t ht
     have hratioLowerScaled : ∃ C : ℝ, 0 < C ∧
         ∀ᶠ t in 𝓝[>] (0 : ℝ), C ≤
-          curveDensity k γ V t /
-            modelDensity (-κ ^ 2 * 1 ^ 2) (Module.finrank ℝ E - 1) t := by
+          Variation.Jacobi.Gram.curveDensity k γ V t /
+            Volume.Model.modelDensity (-κ ^ 2 * 1 ^ 2) (Module.finrank ℝ E - 1) t := by
       simpa only [one_pow, mul_one] using hratioLower
     simpa only [one_pow, mul_one] using
       curveMean_le_model_on (I := 𝓘(ℝ, E)) (n := (2 : WithTop ℕ∞))
@@ -378,6 +376,6 @@ theorem boundaryInterior_birth_ratio_antitone
   have hanti := curveModelRatio_anti (I := 𝓘(ℝ, E))
     (n := (2 : WithTop ℕ∞)) (by norm_num) k γ V (-κ ^ 2) η
       (Module.finrank ℝ E - 1) hadm hgammaTwo hVdiff _hLI hW hmean
-  simpa only [modelDensity, hdim, Nat.reduceSub] using hanti
+  simpa only [Volume.Model.modelDensity, hdim, Nat.reduceSub] using hanti
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -20,7 +20,7 @@ universe u
 theorem innerJets_or_born_of_dichotomy (Rr Rwide θ K0 : ℝ) (hRr : 0 ≤ Rr)
     (hRR : Rr < Rwide) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ k, 1 ≤ J k) ∧
-      ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier)
         (Q : ℝ) (hQ : 0 < Q) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
         (a : ℝ) = (t : ℝ) - θ / Q →
       ∀ Born : (H.stageAt t).Carrier → Prop,

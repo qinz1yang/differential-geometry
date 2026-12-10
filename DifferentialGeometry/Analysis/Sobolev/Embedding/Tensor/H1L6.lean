@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
    riemannianFiberNormSq_eq_tensorInnerPointwise)
 
@@ -14,19 +14,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
+
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -62,7 +59,7 @@ private theorem lpNorm_vol_cross
     hf.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hμ : μg ≤ ENNReal.ofReal L • μB := by
     simpa only [μg, μB, L] using
-      (volumeMeasure_cross_le (I := I) (M := M) gBase g hEq).1
+      (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.volumeMeasure_cross_le (I := I) (M := M) gBase g hEq).1
   have he := eLpNorm_mono_measure (p := (6 : ENNReal)) f hμ
   rw [eLpNorm_smul_measure_of_ne_zero_of_ne_top (μ := μB) (p := (6 : ENNReal))
       (by norm_num) (by norm_num) (f := f) (ENNReal.ofReal L), smul_eq_mul] at he
@@ -100,14 +97,14 @@ theorem h1Lp6RS_uniform
       ∀ g : SmoothRiemannianMetric I M,
         MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
         MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
-        ∀ S : SmoothCcTensorH1 g r s,
+        ∀ S : Tensor.Variational.SmoothCcTensorH1 g r s,
           lpNorm (fun x => Real.sqrt
               (riemannianFiberNormSq (I := I) (M := M) g r s x
                 (S.toCcTensor.toSection x))) 6
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤ C * ‖S‖ := by
   classical
   obtain ⟨Cb, hCb, hbaseLp⟩ :=
-    h1_lp6_fiber_rs (I := I) (M := M) hDim gBase 0 (r + s)
+    Tensor.Estimates.Embedding.h1_lp6_fiber_rs (I := I) (M := M) hDim gBase 0 (r + s)
   let q : ℝ := Real.sqrt (Λ ^ (r + s))
   let V : ℝ := l6VolC Λ (Module.finrank ℝ E)
   let K : ℝ := kjetOneC (Module.finrank ℝ E) Λ Λ (r + s)
@@ -121,9 +118,9 @@ theorem h1Lp6RS_uniform
   let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   let L : SmoothCcTensor g 0 (r + s) :=
-    lowerCc (I := I) (M := M) g r s S.toCcTensor
+    Tensor.CovGrad.Metric.lowerCc (I := I) (M := M) g r s S.toCcTensor
   let LB : SmoothCcTensor gBase 0 (r + s) := L.recast (g' := gBase)
-  let SB : SmoothCcTensorH1 gBase 0 (r + s) := ⟨LB⟩
+  let SB : Tensor.Variational.SmoothCcTensorH1 gBase 0 (r + s) := ⟨LB⟩
   let J : ℝ := ∑ k ∈ Finset.range 2,
     ‖iteratedCovGrad (I := I) g 0 (r + s) k L‖
   have hJ : 0 ≤ J := Finset.sum_nonneg (fun k _ => norm_nonneg _)
@@ -154,8 +151,8 @@ theorem h1Lp6RS_uniform
           ‖covGrad (I := I) (M := M) gBase 0 (r + s) LB‖ := hSBsum
       _ ≤ K * J + K * J := add_le_add hb0 hb1
       _ = 2 * K * J := by ring
-  have hL0 := lowerCc_jet_norm (I := I) (M := M) g r s 0 S.toCcTensor (by norm_num)
-  have hL1 := lowerCc_jet_norm (I := I) (M := M) g r s 1 S.toCcTensor (by norm_num)
+  have hL0 := Tensor.CovGrad.Metric.lowerCc_jet_norm (I := I) (M := M) g r s 0 S.toCcTensor (by norm_num)
+  have hL1 := Tensor.CovGrad.Metric.lowerCc_jet_norm (I := I) (M := M) g r s 1 S.toCcTensor (by norm_num)
   have hL0' : ‖L‖ = ‖S.toCcTensor‖ := by
     simpa only [L, iteratedCovGrad_zero] using hL0
   have hL1' : ‖covGrad (I := I) (M := M) g 0 (r + s) L‖ =
@@ -168,7 +165,7 @@ theorem h1Lp6RS_uniform
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
     rw [hL0', hL1']
   have hS0 : ‖S.toCcTensor‖ ≤ ‖S‖ :=
-    SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
+    Tensor.Variational.SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
   have hSsq := h1_norm_sq_jet (I := I) (M := M) g r s S.toCcTensor
   have hS1 : ‖covGrad (I := I) (M := M) g r s S.toCcTensor‖ ≤ ‖S‖ := by
     have hsq : ‖covGrad (I := I) (M := M) g r s S.toCcTensor‖ ^ 2 ≤ ‖S‖ ^ 2 := by
@@ -197,7 +194,7 @@ theorem h1Lp6RS_uniform
       (fun y v => hEq.2 y (Set.mem_univ y) v) (r + s) x L
     have hsqrt := Real.sqrt_le_sqrt hsquare
     rw [Real.sqrt_mul (pow_nonneg hΛ0 _)] at hsqrt
-    rw [lowerCc_riemannianFiberNormSq (I := I) (M := M) g r s S.toCcTensor x] at hsqrt
+    rw [Tensor.CovGrad.Metric.lowerCc_riemannianFiberNormSq (I := I) (M := M) g r s S.toCcTensor x] at hsqrt
     simpa only [fg, fb, q, LB] using hsqrt
   have hupper : MemLp (fun x => q * fb x) 6
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -241,7 +238,7 @@ theorem h1Lp6RS_uniform
           (mul_le_mul_of_nonneg_left hSB hCb) hV) hq
     _ = C * ‖S‖ := by simp only [C]; ring
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor
 
 end

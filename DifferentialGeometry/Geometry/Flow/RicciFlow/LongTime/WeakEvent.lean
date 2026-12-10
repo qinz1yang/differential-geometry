@@ -12,15 +12,13 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem actS_time_stage (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) :
+theorem actS_time_stage (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) :
     actS K (K.time j) = j := by
   have h : clampT K (K.time j) = K.stageTime j :=
     Subtype.ext (clampT_val K ⟨K.time_nonneg j, K.time_le_horizon_at j⟩)
@@ -28,7 +26,7 @@ theorem actS_time_stage (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) :
   rw [h]
   exact K.activeStage_stageTime j
 
-theorem actS_eq_castSucc (K : ObservedHistory.{u}) (i : Fin K.eventCount) {r : ℝ}
+theorem actS_eq_castSucc (K : EventData.ObservedHistory.{u}) (i : Fin K.eventCount) {r : ℝ}
     (hr : r ∈ Ico (K.time i.castSucc) (K.time i.succ)) : actS K r = i.castSucc := by
   have hr0 : r ∈ Icc (0 : ℝ) K.horizon :=
     ⟨(K.time_nonneg _).trans hr.1, hr.2.le.trans (K.time_le_horizon_at _)⟩
@@ -38,7 +36,7 @@ theorem actS_eq_castSucc (K : ObservedHistory.{u}) (i : Fin K.eventCount) {r : �
   have h2 := (K.time_strictMono.monotone h1).trans (actS_time_le K hr0)
   exact absurd hr.2 (not_lt.mpr h2)
 
-theorem survAt_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem survAt_stage (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {r : ℝ} {j : Fin (K.eventCount + 1)}
     (hact : actS K r = j) (hj : j0 ≤ j) (h : SurvAt K j0 J B r) :
     ∀ x ∈ B, ∃ z : (K.stage j).Carrier, TrackedAt K hj J x z := by
@@ -46,7 +44,7 @@ theorem survAt_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X 
   subst hact
   exact h.2
 
-theorem survAt_of_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem survAt_of_stage (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {r : ℝ} {j : Fin (K.eventCount + 1)}
     (hact : actS K r = j) (hj : j0 ≤ j)
     (h : ∀ x ∈ B, ∃ z : (K.stage j).Carrier, TrackedAt K hj J x z) : SurvAt K j0 J B r := by
@@ -54,7 +52,7 @@ theorem survAt_of_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) 
   subst hact
   exact ⟨hj, h⟩
 
-theorem weak_surv_event (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr : CutoffParameters}
+theorem weak_surv_event (K : EventData.ObservedHistory.{u}) {i : Fin K.eventCount} {pr : CutoffParameters}
     (R : GeometricCutoffRecord K i pr) {Λ η t : ℝ} (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * 189) < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hη : η ≤ 1) (ht0 : 0 < t) (hts : t < K.time i.succ)
     (hnom : ∀ h, Λ * R.nominalRadius h ≤ Real.sqrt (max t (K.time i.castSucc)))
@@ -62,15 +60,15 @@ theorem weak_surv_event (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr : C
     (J : X → (K.stage j0).Carrier) (B : Set X) (hJo : IsOpen (J '' B))
     (hJp : IsPreconnected (J '' B)) (hBne : B.Nonempty)
     (hW : ∀ r ∈ Ico t (K.time i.succ), WeakAt K j0 J B η r) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hj0 J x z →
         ∃ h : z ∈ (K.event i).incoming.terminalRegularRegion,
           (⟨z, h⟩ : (K.event i).incoming.terminalRegularOpen) ∈ E.source ∧
           TrackedAt K (hj0.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
-      (∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      (∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (K.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (K.event i).terminal.metric.inner z v w) ∧
       SurvAt K j0 J B (K.time i.succ) := by
   set a' := max t (K.time i.castSucc) with ha'
@@ -87,14 +85,14 @@ theorem weak_surv_event (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr : C
   have hY := isPreconnected_tracked K hj0 J B hJp hsurv
   have hV := isOpen_tracked K hj0 J B hJo
   have hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt K hj0 J x z}, ∀ t' ∈ Ico a' (K.time i.succ),
-      ∀ V : TangentSpace ThreeModel z,
+      ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         |2 * t' * ricciTensor ((K.event i).incoming.flow.metric t') z V V +
             ((K.event i).incoming.flow.metric t').inner z V V| ≤
           η * ((K.event i).incoming.flow.metric t').inner z V V := by
     rintro z ⟨x, hx, hz⟩ t' ht' V
     have h := defectAllAt_transport K j0 J B (hact t' ht') (hW t' ⟨hta.trans ht'.1, ht'.2⟩).2
       hj0 x hx z hz V
-    simpa only [DefectAt, ObservedHistory.stageMetric_castSucc_apply] using h
+    simpa only [DefectAt, EventData.ObservedHistory.stageMetric_castSucc_apply] using h
   obtain ⟨E, hE, hiso⟩ := tracked_survives_event_of_defect K R hΛ ha'mem (ht0.trans_le hta)
     hKΛ hδ hnom hj0 J B hY hV hη hdef hx₀ hz₀
   refine ⟨E, hE, hiso, ?_⟩

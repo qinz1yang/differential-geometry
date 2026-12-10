@@ -130,7 +130,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure ElementaryPresentation (W : CompactCarrier.{u}) where
   toTorus : TorusPresentation.{u} W
@@ -142,7 +142,7 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-def toRaw (E : ElementaryPresentation W) : RawGraphPresentation W :=
+def toRaw (E : ElementaryPresentation W) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   E.toTorus.toRawOfProductPieces E.kind E.piece
 
 @[simp]
@@ -163,7 +163,7 @@ theorem toRaw_external (E : ElementaryPresentation W) : E.toRaw.external = E.toT
 end ElementaryPresentation
 
 def Elementarize : Prop :=
-  ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+  ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
     ∃ E : ElementaryPresentation W, ∃ h : E.toTorus.externalCount = G.externalCount,
       ∃ ψ : Fin G.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
         ∀ i p, p ∈ halfCollarSource →
@@ -171,7 +171,7 @@ def Elementarize : Prop :=
 
 def ElementarizePiece : Prop :=
   ∀ (W : CompactCarrier.{u}) (T : TorusPresentation.{u} W) (i : Fin T.components.count),
-    CircleFibration T.cutCarrier (T.components.piece i) →
+    Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i) →
       ∃ E : ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i),
         ∃ h : E.toTorus.externalCount = (T.ofPiece i).externalCount,
           ∃ ψ : Fin (T.ofPiece i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
@@ -182,14 +182,14 @@ theorem elementarizePiece_of_elementarize (h : Elementarize.{u}) : ElementarizeP
   fun _ T i F => h _ ((T.ofPiece i).withFibration fun _ => F.toComponent T.components i)
 
 structure MobiusBase where
-  surface : CompactSurface.{u}
-  collar : PartialDiffeomorph circleCollarModel (SurfaceModel.model surface.kind)
+  surface : Geometrization.GraphPresentation.CompactSurface.{u}
+  collar : PartialDiffeomorph circleCollarModel (Geometrization.GraphPresentation.SurfaceModel.model surface.kind)
     (Circle × EuclideanHalfSpace 1) surface.Carrier ∞
   source_eq : collar.source = circleCollarSource
-  boundary_exhausted : (SurfaceModel.model surface.kind).boundary surface.Carrier =
+  boundary_exhausted : (Geometrization.GraphPresentation.SurfaceModel.model surface.kind).boundary surface.Carrier =
     range fun t => collar (t, halfZero)
   embedding : surface.Carrier → EuclideanSpace ℝ (Fin 3)
-  isSmoothEmbedding : Manifold.IsSmoothEmbedding (SurfaceModel.model surface.kind)
+  isSmoothEmbedding : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model surface.kind)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ embedding
   range_embedding : range embedding = mobiusModel
   embedding_collar : ∀ t, embedding (collar (t, halfZero)) = mobiusPoint t 0
@@ -200,7 +200,7 @@ inductive ElementaryBase : Type (u + 1)
 
 namespace ElementaryBase
 
-def surface : ElementaryBase.{u} → CompactSurface.{u}
+def surface : ElementaryBase.{u} → Geometrization.GraphPresentation.CompactSurface.{u}
   | planar _ _ P => P.surface
   | mobius M => M.surface
 
@@ -209,25 +209,25 @@ def boundaryCount : ElementaryBase.{u} → ℕ
   | mobius _ => 1
 
 def collar : (P : ElementaryBase.{u}) → Fin P.boundaryCount →
-    PartialDiffeomorph circleCollarModel (SurfaceModel.model P.surface.kind)
+    PartialDiffeomorph circleCollarModel (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind)
       (Circle × EuclideanHalfSpace 1) P.surface.Carrier ∞
   | planar _ _ P, j => P.collar j
   | mobius M, _ => M.collar
 
 end ElementaryBase
 
-structure PlanarDecomposition (B : CompactSurface.{u}) where
+structure PlanarDecomposition (B : Geometrization.GraphPresentation.CompactSurface.{u}) where
   cutCount : ℕ
-  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞
   cut_source : ∀ c, (cut c).source = {p | -1 < p.2 ∧ p.2 < 1}
-  cut_interior : ∀ c, (cut c).target ⊆ (SurfaceModel.model B.kind).interior B.Carrier
+  cut_interior : ∀ c, (cut c).target ⊆ (Geometrization.GraphPresentation.SurfaceModel.model B.kind).interior B.Carrier
   cut_disjoint : Pairwise fun c d => Disjoint (cut c).target (cut d).target
   pieceCount : ℕ
   piece : Fin pieceCount → ElementaryBase.{u}
   inclusion : ∀ j, (piece j).surface.Carrier → B.Carrier
   isSmoothEmbedding : ∀ j, Manifold.IsSmoothEmbedding
-    (SurfaceModel.model (piece j).surface.kind) (SurfaceModel.model B.kind) ∞ (inclusion j)
+    (Geometrization.GraphPresentation.SurfaceModel.model (piece j).surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (inclusion j)
   covers : ⋃ j, range (inclusion j) = univ
   cutSide : Fin cutCount → Bool → Σ j, Fin (piece j).boundaryCount
   cutSide_injective : Function.Injective (Function.uncurry cutSide)
@@ -235,22 +235,22 @@ structure PlanarDecomposition (B : CompactSurface.{u}) where
     inclusion (cutSide c b).1 ((piece (cutSide c b).1).collar (cutSide c b).2
       (t, halfSpacePoint s hs)) = cut c (σ t, if b then s else -s)
   boundary_side : ∀ j l, (∀ c b, cutSide c b ≠ ⟨j, l⟩) → ∀ t,
-    (SurfaceModel.model B.kind).IsBoundaryPoint (inclusion j ((piece j).collar l (t, halfZero)))
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint (inclusion j ((piece j).collar l (t, halfZero)))
   overlap : ∀ j j' x x', j ≠ j' → inclusion j x = inclusion j' x' →
     ∃ c t, inclusion j x = cut c (t, 0)
 
 def CircleBundlesOverPlanarBasesStandard : Prop :=
-  ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier) (F : CircleFibration C U),
+  ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier) (F : Geometrization.GraphPresentation.CircleFibration C U),
     (∀ k, k ∈ ({1, 2, 3} : Finset ℕ) → ∀ (P : PlanarBase.{u} k)
-      (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-        SurfaceModel.model P.surface.kind⟯ P.surface.Carrier),
-      ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯
+      (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+        Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind⟯ P.surface.Carrier),
+      ∃ Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯
           P.surface.Carrier × Circle, ∀ x, (Φ x).1 = e (F.projection x)) ∧
-    ∀ (M : MobiusBase.{u}) (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-        SurfaceModel.model M.surface.kind⟯ M.surface.Carrier),
+    ∀ (M : MobiusBase.{u}) (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+        Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind⟯ M.surface.Carrier),
       ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F (M.embedding ∘ e) Ψ
 
 def PlanarSurfaceDecomposition : Prop :=
-  ∀ B : CompactSurface.{u}, Nonempty (PlanarDecomposition B)
+  ∀ B : Geometrization.GraphPresentation.CompactSurface.{u}, Nonempty (PlanarDecomposition B)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

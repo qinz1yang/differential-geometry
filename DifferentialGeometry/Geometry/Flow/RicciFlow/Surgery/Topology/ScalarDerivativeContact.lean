@@ -20,9 +20,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_pos_le_positive_stage_time_of_initialIdentification
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a : ℝ, 0 < a ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ last : Fin (H.eventCount + 1), last ≠ 0 → a ≤ H.time last := by
   obtain ⟨a, ha, htime⟩ := exists_pos_le_singular_incoming_time_of_initialIdentification P g
@@ -38,9 +38,9 @@ private theorem exists_pos_le_positive_stage_time_of_initialIdentification
       (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _)))
 
 theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a : ℝ, 0 < a ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (finish : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) finish),
@@ -54,7 +54,7 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
         a < t := by
   obtain ⟨aSing, haSing, hstage⟩ := exists_pos_le_positive_stage_time_of_initialIdentification P g
   obtain ⟨τ, hτ, hseed⟩ :=
-    OrientedThreeStage.exists_uniform_initial_scalar_derivative_bounds_of_isometry P g
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_uniform_initial_scalar_derivative_bounds_of_isometry P g
   refine ⟨min aSing τ, lt_min haSing hτ, ?_⟩
   intro C hC
   obtain ⟨q, hq, hbound⟩ := hseed C hC
@@ -69,9 +69,9 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
       funext r y
       change metricScalarAt (F.flow.metric r) y = metricScalarAt (G.flow.metric r) y
       rw [hFmetric]
-    have hmetric : ∀ y : P.Carrier, ∀ v w : TangentSpace ThreeModel y,
-        (F.flow.metric 0).inner (A.map y) (mfderiv ThreeModel ThreeModel A.map y v)
-          (mfderiv ThreeModel ThreeModel A.map y w) = g.inner y v w := by
+    have hmetric : ∀ y : P.Carrier, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        (F.flow.metric 0).inner (A.map y) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map y w) = g.inner y v w := by
       intro y v w
       rw [hFmetric, ← hz, hinit]
       exact A.metric_eq y v w
@@ -84,10 +84,10 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
   · exact (min_le_left aSing τ).trans_lt ((hstage H A hsing last hlast).trans_lt ht.1)
 
 private theorem gradient_norm_sq_ge_of_direction_eq
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (f : P.Carrier → ℝ) (x : P.Carrier)
-    {A : ℝ} (hA : 0 < A) (v : TangentSpace ThreeModel x) (hv : v ≠ 0)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (f : P.Carrier → ℝ) (x : P.Carrier)
+    {A : ℝ} (hA : 0 < A) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (hv : v ≠ 0)
     (heq : A * Real.sqrt (g.inner x v v) =
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) f x v)|) :
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) f x v)|) :
     A ^ 2 ≤ g.inner x (gradientFun g f x) (gradientFun g f x) := by
   by_contra h
   have hn := metric_inner_self_nonneg g x (gradientFun g f x)
@@ -100,19 +100,19 @@ private theorem gradient_norm_sq_ge_of_direction_eq
   exact (not_lt_of_ge (heq.trans_le hcs)) (mul_lt_mul_of_pos_right hs hvpos)
 
 theorem exists_pos_lt_scalar_derivative_contact_time_of_initialIdentification
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a : ℝ, 0 < a ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (finish : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) finish),
       G.flow.metric (H.time last) = H.initialMetric last →
       ∀ t ∈ Ioo (H.time last) finish, ∀ x : (H.stage last).Carrier,
         q ≤ G.flow.scalar t x →
-        ((∃ v : TangentSpace ThreeModel x, v ≠ 0 ∧
+        ((∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x, v ≠ 0 ∧
           C * G.flow.scalar t x * Real.sqrt (G.flow.scalar t x) *
             Real.sqrt ((G.flow.metric t).inner x v v) =
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (G.flow.scalar t) x v)|) ∨
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (G.flow.scalar t) x v)|) ∨
           |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| = C * G.flow.scalar t x ^ 2) →
         a < t := by
   obtain ⟨a, ha, hfloor⟩ := exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification P g
@@ -140,7 +140,8 @@ theorem exists_pos_lt_scalar_derivative_contact_time_of_initialIdentification
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
@@ -167,15 +168,15 @@ theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
     ∃ (τ : ℝ) (hτ : τ ∈ Ioc a b),
       let S := G.closedPrefix τ (hstart.trans hτ.1) (hτ.2.trans_lt hfinish);
       ∃ x : P.Carrier, Q < S.flow.scalar τ x ∧
-      ((∃ v : TangentSpace ThreeModel x, v ≠ 0 ∧
+      ((∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x, v ≠ 0 ∧
         C * S.flow.scalar τ x * Real.sqrt (S.flow.scalar τ x) *
             Real.sqrt ((S.flow.metric τ).inner x v v) =
-          |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar τ) x v)|) ∨
+          |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar τ) x v)|) ∨
         |derivWithin (fun t => S.flow.scalar t x) (Iic τ) τ| = C * S.flow.scalar τ x ^ 2) ∧
       (∀ t ∈ Ico a τ, ∀ y : P.Carrier, q ≤ S.flow.scalar t y →
         (S.flow.metric t).inner y (gradientFun (S.flow.metric t) (S.flow.scalar t) y)
           (gradientFun (S.flow.metric t) (S.flow.scalar t) y) < C ^ 2 * S.flow.scalar t y ^ 3 ∧
-        (∀ v : TangentSpace ThreeModel y, |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar t) y v)| ≤
+        (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y, |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar t) y v)| ≤
           C * S.flow.scalar t y * Real.sqrt (S.flow.scalar t y) *
             Real.sqrt ((S.flow.metric t).inner y v v)) ∧
         |derivWithin (fun v => S.flow.scalar v y) (Iic t) t| < C * S.flow.scalar t y ^ 2) ∧
@@ -184,7 +185,7 @@ theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
           (gradientFun (S.flow.metric t) (S.flow.scalar t) y) < C ^ 2 * S.flow.scalar t y ^ 3 ∧
         |derivWithin (fun v => S.flow.scalar v y) (Iic t) t| < C * S.flow.scalar t y ^ 2) ∧
       (∀ y : P.Carrier, q ≤ S.flow.scalar τ y →
-        (∀ v : TangentSpace ThreeModel y, |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar τ) y v)| ≤
+        (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y, |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (S.flow.scalar τ) y v)| ≤
           C * S.flow.scalar τ y * Real.sqrt (S.flow.scalar τ y) *
             Real.sqrt ((S.flow.metric τ).inner y v v)) ∧
         |derivWithin (fun v => S.flow.scalar v y) (Iic τ) τ| ≤ C * S.flow.scalar τ y ^ 2) := by
@@ -200,7 +201,7 @@ theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
   · have hb := hbefore t ⟨le_of_not_gt hta, ht.2⟩ y hy
     exact ⟨hb.1, hb.2.2⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -210,7 +211,7 @@ open scoped _root_.Topology
 universe v
 
 theorem exists_scalar_derivative_contact_sequence_of_failures
-    (P : OrientedThreeStage.{v}) (g : P.Metric) (Dbig : ℝ) (m : ℕ) {C q amin δ₀ : ℝ}
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}) (g : P.Metric) (Dbig : ℝ) (m : ℕ) {C q amin δ₀ : ℝ}
     (hC : 0 < C) (hq : 0 < q) (hamin : 0 < amin)
     (hcounter : ∀ Q : ℝ, q ≤ Q → ∀ ε : ℝ, 0 < ε →
       ∃ (H : RetainedCoreHistory.{v}) (_ : InitialIdentification P g H.toHistory)
@@ -272,10 +273,10 @@ theorem exists_scalar_derivative_contact_sequence_of_failures
         Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) ∧
         Tendsto (fun i => (A i).flow.scalar (τ i) (x i)) atTop atTop ∧
         (∀ i : ℕ, q + (i : ℝ) + 1 < (A i).flow.scalar (τ i) (x i) ∧
-          ((∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
+          ((∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i), v ≠ 0 ∧
             C * (A i).flow.scalar (τ i) (x i) * Real.sqrt ((A i).flow.scalar (τ i) (x i)) *
                 Real.sqrt (((A i).flow.metric (τ i)).inner (x i) v v) =
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) (x i) v)|) ∨
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) (x i) v)|) ∨
             |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (τ i)) (τ i)| =
               C * (A i).flow.scalar (τ i) (x i) ^ 2) ∧
           (∀ t ∈ Ico (a i) (τ i), ∀ y, q ≤ (A i).flow.scalar t y →
@@ -283,8 +284,8 @@ theorem exists_scalar_derivative_contact_sequence_of_failures
               (gradientFun ((A i).flow.metric t) ((A i).flow.scalar t) y)
               (gradientFun ((A i).flow.metric t) ((A i).flow.scalar t) y) <
                 C ^ 2 * (A i).flow.scalar t y ^ 3 ∧
-            (∀ v : TangentSpace ThreeModel y,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar t) y v)| ≤
+            (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar t) y v)| ≤
                 C * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
                   Real.sqrt (((A i).flow.metric t).inner y v v)) ∧
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| <
@@ -298,8 +299,8 @@ theorem exists_scalar_derivative_contact_sequence_of_failures
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| <
               C * (A i).flow.scalar t y ^ 2) ∧
           (∀ y, q ≤ (A i).flow.scalar (τ i) y →
-            (∀ v : TangentSpace ThreeModel y,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) y v)| ≤
+            (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) y v)| ≤
                 C * (A i).flow.scalar (τ i) y * Real.sqrt ((A i).flow.scalar (τ i) y) *
                   Real.sqrt (((A i).flow.metric (τ i)).inner y v v)) ∧
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic (τ i)) (τ i)| ≤
@@ -332,7 +333,7 @@ theorem exists_scalar_derivative_contact_sequence_of_failures
   · exact fun i => ⟨hhigh i, hcontact i, hbefore i, hpast i, hat i⟩
 
 theorem exists_scalar_derivative_contact_sequence_of_bounded_failures
-    (P : OrientedThreeStage.{v}) (g : P.Metric) (Dbig : ℝ) (m : ℕ) (B δ₀ : ℝ) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}) (g : P.Metric) (Dbig : ℝ) (m : ℕ) (B δ₀ : ℝ) :
     ∃ amin : ℝ, 0 < amin ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
     ((∀ Q : ℝ, q ≤ Q → ∀ ε : ℝ, 0 < ε →
       ∃ (H : RetainedCoreHistory.{v}) (_ : InitialIdentification P g H.toHistory)
@@ -397,10 +398,10 @@ theorem exists_scalar_derivative_contact_sequence_of_bounded_failures
         Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) ∧
         Tendsto (fun i => (A i).flow.scalar (τ i) (x i)) atTop atTop ∧
         (∀ i : ℕ, q + (i : ℝ) + 1 < (A i).flow.scalar (τ i) (x i) ∧
-          ((∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
+          ((∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i), v ≠ 0 ∧
             C * (A i).flow.scalar (τ i) (x i) * Real.sqrt ((A i).flow.scalar (τ i) (x i)) *
                 Real.sqrt (((A i).flow.metric (τ i)).inner (x i) v v) =
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) (x i) v)|) ∨
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) (x i) v)|) ∨
             |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (τ i)) (τ i)| =
               C * (A i).flow.scalar (τ i) (x i) ^ 2) ∧
           (∀ t ∈ Ico (a i) (τ i), ∀ y, q ≤ (A i).flow.scalar t y →
@@ -408,8 +409,8 @@ theorem exists_scalar_derivative_contact_sequence_of_bounded_failures
               (gradientFun ((A i).flow.metric t) ((A i).flow.scalar t) y)
               (gradientFun ((A i).flow.metric t) ((A i).flow.scalar t) y) <
                 C ^ 2 * (A i).flow.scalar t y ^ 3 ∧
-            (∀ v : TangentSpace ThreeModel y,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar t) y v)| ≤
+            (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar t) y v)| ≤
                 C * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
                   Real.sqrt (((A i).flow.metric t).inner y v v)) ∧
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| <
@@ -423,8 +424,8 @@ theorem exists_scalar_derivative_contact_sequence_of_bounded_failures
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| <
               C * (A i).flow.scalar t y ^ 2) ∧
           (∀ y, q ≤ (A i).flow.scalar (τ i) y →
-            (∀ v : TangentSpace ThreeModel y,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) y v)| ≤
+            (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (τ i)) y v)| ≤
                 C * (A i).flow.scalar (τ i) y * Real.sqrt ((A i).flow.scalar (τ i) y) *
                   Real.sqrt (((A i).flow.metric (τ i)).inner y v v)) ∧
             |derivWithin (fun v => (A i).flow.scalar v y) (Iic (τ i)) (τ i)| ≤

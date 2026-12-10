@@ -16,11 +16,12 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Pinching
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def StrongNecksOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def StrongNecksOfCutoffClass (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ ε₁ : ℝ, 0 < ε₁ → ε₁ < 1 / 11 →
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ ε₁ ∧
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε ≤ εbar →
@@ -29,10 +30,10 @@ def StrongNecksOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric
     DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ (C1h C2h qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
     1 ≤ C1h ∧ 1 ≤ C2h ∧ qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-  ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+  ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
     p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
     δbound ≤ δmax → ρbound ≤ ρmax →
-  ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
+  ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
     H.EventSlabsPinched phi →
     H.EventSlabsCanonical ε C1 C2 qcan τmin (Fin.last H.eventCount) →
     H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) →
@@ -50,8 +51,8 @@ def StrongNecksOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric
         H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀) →
       H.StronglyCanonicalBefore (Fin.last H.eventCount) G ε ε₁ C1h C2h qh s
 
-theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeStage.{u})
-    (g₀ : P₀.Metric) (hcross : StrongSpatialCrossingContinuation P₀ g₀) :
+theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+    (g₀ : P₀.Metric) (hcross : Surgery.Topology.StrongSpatialCrossingContinuation P₀ g₀) :
     StrongNecksOfCutoffClass P₀ g₀ := by
   intro ε₁ hε₁ hε₁'
   obtain ⟨εbar, hεbar, -, hεbar₁, hX⟩ := hcross ε₁ hε₁ hε₁'
@@ -63,7 +64,7 @@ theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeS
   obtain ⟨Dcap, θcap, q₀, mcap, hDcap, hθcap, -, hXq⟩ :=
     hXB B hB C1 C2 τmin Ctime Cgrad hC1 hC2 hτ C1s C2s 1 hC1s hC2s le_rfl κ phi τmin hκ hphi hτ
   obtain ⟨Cs, Rcap, mw, hCs, hRcap, hW⟩ :=
-    RetainedCoreHistory.exists_capWindow_stronglyCanonicalWhere P₀ g₀ hε hε' Ctime Cgrad Dcap θcap
+    Surgery.Topology.RetainedCoreHistory.exists_capWindow_stronglyCanonicalWhere P₀ g₀ hε hε' Ctime Cgrad Dcap θcap
       hDcap hθcap
   set qh := max qcan q₀ with hqhdef
   have hqh : qcan ≤ qh := le_max_left _ _
@@ -106,7 +107,7 @@ theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeS
           ¬ H.CapWindowPoint records k y t Dcap θcap) →
       H.StronglyCanonicalBefore k G ε ε₁ C1h C2h qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhere_of_canonicalBefore (H := H) k G hεε₁
+    have h₁ := (Surgery.Topology.RetainedCoreHistory.stronglyCanonicalWhere_of_canonicalBefore (H := H) k G hεε₁
       hε₁' hcanG).mono_constants
       (le_max_left C1 (max Cs Cx)) (le_max_left C2 (max (max Cs (Cgrad : ℝ)) Cx))
     have h₂ := (hWH k s G hinit (fun j _ => hderq j) hderG hgradG ε₁).mono_constants
@@ -114,7 +115,7 @@ theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeS
       ((le_max_left (max Cs (Cgrad : ℝ)) Cx).trans (le_max_right C2 _))
     have h₃ := hyoung.mono_constants ((le_max_right Cs Cx).trans (le_max_right C1 _))
       ((le_max_right (max Cs (Cgrad : ℝ)) Cx).trans (le_max_right C2 _))
-    refine RetainedCoreHistory.stronglyCanonicalBefore_of_where_cover h₁ h₂ h₃ fun y t => ?_
+    refine Surgery.Topology.RetainedCoreHistory.stronglyCanonicalBefore_of_where_cover h₁ h₂ h₃ fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold
     · by_cases hcw : H.CapWindowPoint records k y t Dcap θcap
@@ -158,7 +159,7 @@ theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeS
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Pinching
 
 end
 
@@ -168,14 +169,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Pinching
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem pinchingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    PinchingThroughSurgery P₀ g₀ := by
+theorem pinchingThroughSurgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    Surgery.Topology.PinchingThroughSurgery P₀ g₀ := by
   obtain ⟨phi, hphi, hslab⟩ :=
-    Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
+    Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
   intro B _
   refine ⟨phi, 1, 1, 1, hphi, one_pos, one_pos, one_pos, ?_⟩
   intro p₀ δbound ρbound _ _ _ H hH k s G hG
@@ -183,6 +185,6 @@ theorem pinchingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metr
   obtain ⟨p, -, -, -, -, -, records, -, -, -⟩ := hH.2.2.2.1
   exact hslab H.toHistory initial p records k s G hG.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Pinching
 
 end

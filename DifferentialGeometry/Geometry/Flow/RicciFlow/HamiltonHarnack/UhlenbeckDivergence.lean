@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -66,15 +66,15 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
     funext i
     fin_cases i <;> rfl
   dsimp only
-  simp_rw [multilinear_pullback_eq_totalNabla0SFun φ hφ]
+  simp_rw [TensorNabla.multilinear_pullback_eq_totalNabla0SFun φ hφ]
   simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply, he, hv]
   exact (hamiltonDivPAt_apply_eq_trace_hamiltonNablaP gTarget
     (basis.map (φ x).toLinearEquiv) gInv hinv' (φ x A) (φ x B)).symm
 
 theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)
     (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
@@ -107,7 +107,7 @@ theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
   rw [multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
     gSource (S.metric clock.time) φ hφ x hiso basis gInv hinv]
   rw [hamiltonMAt_eq_hamiltonDivPAt_add S hS clock ht]
-  simp only [map_add, map_smul, add_apply, Tensor0SSpace.smul_apply,
+  simp only [map_add, map_smul, add_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul]
 
 theorem hamiltonScalarHessianAt_eq_hessianSec
@@ -117,10 +117,10 @@ theorem hamiltonScalarHessianAt_eq_hessianSec
         (fun y => metricTracePair0SAt g (metricRicci g y))
         (trace02_smooth g (metricRicci g)) x := by
   classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv := basisInvMetric g x basis
+  let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv := InverseMetric.basisInvMetric g x basis
   have hinv := basisInvMetric_isInverse g x basis
-  apply ext0S_basis (I := I) basis
+  apply DifferentialGeometry.Geometry.TensorField.Coordinates.ext0S_basis (I := I) basis
   intro v
   have hv : (fun i => basis (v i)) = vec2 (basis (v 0)) (basis (v 1)) := by
     funext i
@@ -189,7 +189,7 @@ theorem hamiltonCurvatureRicciAt_tensor0SPullbackCLE_apply
   exact hamiltonCurvatureRicciAt_apply gTarget (basis.map e) gInv hinv' (e A) (e B)
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)
@@ -228,11 +228,11 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
     hamiltonDivPAt_eq_rough_laplacian S hS t x,
     hamiltonScalarHessianAt_eq_hessianSec]
   simp only [map_add, map_sub, map_smul, add_apply,
-    Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
   rfl
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)

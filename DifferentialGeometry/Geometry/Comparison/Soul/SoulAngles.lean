@@ -12,15 +12,15 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 private theorem two_hinge_inner_lt
     {a b d c z eta : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d)
@@ -53,8 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -87,13 +87,13 @@ private theorem directions_close_of_remote_hinge
     subst r
     exact (lt_irrefl _ hab)
   have hd : 0 < dist q r := dist_pos.mpr hqr
-  obtain ⟨w, hw, hwr⟩ := soul_unit_minimizing_initial (I := I) g hEnorm q r hd
+  obtain ⟨w, hw, hwr⟩ := Exponential.soul_unit_minimizing_initial (I := I) g hEnorm q r hd
   have hminU : (riemannianEDist I p
       (intrinsicGeodesic (I := I) g hEnorm p U (dist p q))).toReal = dist p q := by
-    rw [hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+    rw [hUq, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p U V
     (dist p q) (dist p r) ha hb hU hV hminU
-  rw [hUq, hVr, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
+  rw [hUq, hVr, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
   have htri : dist q r ≤ dist p q + dist p r := by
     simpa only [dist_comm q p] using dist_triangle q p r
   have hinner (z : TangentSpace I q) (hz : g.inner q z z = 1)
@@ -101,10 +101,10 @@ private theorem directions_close_of_remote_hinge
       g.inner q z w < -1 + 2 * eta := by
     have hminz : (riemannianEDist I q
         (intrinsicGeodesic (I := I) g hEnorm q z (dist p q))).toReal = dist p q := by
-      rw [hzp, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), dist_comm]
+      rw [hzp, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), dist_comm]
     have hsecond := complete_hinge_sq (I := I) g hEnorm hsec q z w
       (dist p q) (dist q r) ha hd hz hw hminz
-    rw [hzp, hwr, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
+    rw [hzp, hwr, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
     exact two_hinge_inner_lt ha hb hd heta heta1 hfar hclose htri hfirst hsecond
   have huw := hinner u hu hup
   have hvw := hinner v hv hvp
@@ -134,9 +134,9 @@ theorem minimizing_directions_close_at_infinity
   have hd (n : ℕ) : 0 < dist p (q n) := by
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith [hq n]
-  choose U hU hUq using fun n => soul_unit_minimizing_initial (I := I) g hEnorm p (q n) (hd n)
+  choose U hU hUq using fun n => Exponential.soul_unit_minimizing_initial (I := I) g hEnorm p (q n) (hd n)
   obtain ⟨U0, hU0, phi, hphi, hlim⟩ :=
-    (gUnitSphere_isCompact (I := I) g p).tendsto_subseq hU
+    (Exponential.gUnitSphere_isCompact (I := I) g p).tendsto_subseq hU
   change g.inner p U0 U0 = 1 at hU0
   let eta : ℝ := min (1 / 4) (eps / 32)
   have heta : 0 < eta := lt_min (by norm_num) (by positivity)
@@ -185,7 +185,7 @@ theorem exists_outward_direction_at_infinity
   refine ⟨R, hR, ?_⟩
   intro q hq
   have hdist : 0 < dist q p := by rw [dist_comm]; exact hR.trans hq
-  obtain ⟨u0, hu0, hu0p⟩ := soul_unit_minimizing_initial (I := I) g hEnorm q p hdist
+  obtain ⟨u0, hu0, hu0p⟩ := Exponential.soul_unit_minimizing_initial (I := I) g hEnorm q p hdist
   rw [dist_comm q p] at hu0p
   refine ⟨-u0, ?_, ?_⟩
   · simp only [map_neg, neg_apply, hu0, neg_neg]
@@ -252,7 +252,7 @@ theorem eventually_minimizing_inner_lt
   have hscale := continuous_soul_scaled_vector (I := I)
     (f := fun z => dist p (b z)) hv (continuous_const.dist hb)
   have hend : Continuous (fun z => expMapIntrinsic (I := I) g hEnorm (b z)
-      (dist p (b z) • v z)) := (intrinsicExp_smooth (I := I) g hEnorm).continuous.comp hscale
+      (dist p (b z) • v z)) := (Exponential.Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).continuous.comp hscale
   have hinner : Continuous (fun z => g.inner (b z) (W (b z)) (v z)) :=
     continuous_soul_inner (I := I) g (hW.comp hb) hv
   let bad : Set (MetricUnitTangent (I := I) g) :=
@@ -382,7 +382,7 @@ theorem exists_globalIntegralCurve_of_bounded
   have hW : ContMDiff I I.tangent ∞ (fun y => (⟨y, W y⟩ : TangentBundle I M)) :=
     hf.smul_section V.contMDiff
   have hsupp : IsCompact (tsupport W) := by
-    apply (soul_isCompact_closedBall (I := I) g hEnorm x (r + 1)).of_isClosed_subset isClosed_closure
+    apply (Exponential.soul_isCompact_closedBall (I := I) g hEnorm x (r + 1)).of_isClosed_subset isClosed_closure
     apply closure_minimal ?_ Metric.isClosed_closedBall
     intro y hy
     have hyf : f y ≠ 0 := by
@@ -448,10 +448,10 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   have hfin : riemannianEDist I p q ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p q hfin
   change intrinsicGeodesic (I := I) g hEnorm p v 1 = q at hv
   have hlen' : Real.sqrt (g.inner p v v) = dist p q := by
-    simpa only [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hlen
+    simpa only [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hlen
   have hvpos : 0 < g.inner p v v := Real.sqrt_pos.mp (hlen'.symm ▸ hpq)
   have hs := smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm p v hvpos
     (by rw [hv]; exact hlen)
@@ -459,7 +459,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   let w : TangentSpace I q := curveVelocity (I := I)
     (intrinsicGeodesic (I := I) g hEnorm p v) 1
   have hspeed : g.inner q w w = (dist p q) ^ 2 := by
-    have hh := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
+    have hh := Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
     rw [hv] at hh
     change g.inner q w w = _ at hh
     rw [hh, ← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v), hlen']
@@ -467,11 +467,11 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   obtain ⟨ρ, hρ, hval, hupper, hgrad⟩ := hs
   let u : TangentSpace I q := -(dist p q)⁻¹ • w
   refine ⟨ρ, u, hρ, hval, ?_, ?_, ?_, ?_⟩
-  · simpa only [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
+  · simpa only [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
   · dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hspeed, neg_sq, ← mul_pow,
       inv_mul_cancel₀ hpq.ne', one_pow]
-  · have hcont := congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm p v 1) (-1)
+  · have hcont := congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p v 1) (-1)
     rw [neg_add_cancel, intrinsicGeodesic_zero, hv] at hcont
     have hmul : -(dist p q)⁻¹ * dist p q = -1 := by rw [neg_mul, inv_mul_cancel₀ hpq.ne']
     have hsm := intrinsicGeo_smul_apply (I := I) g hEnorm q w (-(dist p q)⁻¹) (dist p q)
@@ -552,6 +552,6 @@ theorem exists_complete_escape_field
   rw [hγ0] at hh
   linarith
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

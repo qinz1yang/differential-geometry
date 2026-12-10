@@ -13,7 +13,7 @@ public section
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -143,4 +143,4 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
       ((eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl q)).symm.trans hqn)
     exact ⟨a, ha, Or.inr han⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

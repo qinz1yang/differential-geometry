@@ -21,24 +21,24 @@ universe u
 
 namespace ObservedHistory
 
-theorem mem_backwardSurvivorDomain_self (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.mem_backwardSurvivorDomain_self (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     (y : (H.stage k).Carrier) : y ∈ H.backwardSurvivorDomain k k le_rfl :=
   ⟨BackwardPointTrace.singleton H k y⟩
 
-theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeck_of_strongNeck (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ} {y : (H.stage k).Carrier}
-    {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps y t) : H.HistoryStrongNeck k G eps y t := by
+    {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps y t) : H.HistoryStrongNeck k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hR : 0 ≤ (G.flow.scalar t y)⁻¹ := inv_nonneg.mpr nk.Q_pos.le
   have hstart : H.time k ≤ t - (G.flow.scalar t y)⁻¹ :=
     (nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩).1
   have hend : t < s := (nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩).2
   have hreg : Ioo (t - (G.flow.scalar t y)⁻¹) t ⊆
-      (RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
     fun r hr => ⟨hstart.trans_lt hr.1, hr.2.trans hend⟩
-  let tk : TruncatedNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
+  let tk : TruncatedNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
     (by norm_num) fun b r hr z hz v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one G.equation (by norm_num) hreg b hr z hz v
   refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.metric τ).restrictOpen U,
@@ -47,7 +47,7 @@ theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.ev
   · intro j hf hl
     exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
   · exact fun _ _ => rfl
-  · exact DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen
+  · exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen
       G.flow G.equation U
   · refine ⟨⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl, ?_⟩
     exact ⟨tk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
@@ -88,7 +88,7 @@ theorem stronglyCanonicalWhere_of_canonicalBefore (k : Fin (H.eventCount + 1)) {
   intro y t ht hR hτ
   obtain ⟨W, hW⟩ := hG y t ht hR hτ
   refine ⟨W.toSpatial, W.capTubeHasNeckChart_toSpatial hW, fun ⟨n, hn⟩ => ?_⟩
-  change W.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn
+  change W.alternative.toSpatial = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn
   cases halt : W.alternative with
   | neck data =>
     exact H.toHistory.historyStrongNeck_of_strongNeck k G (data.strong.mono hε hε₁)
@@ -110,7 +110,7 @@ theorem StronglyCanonicalWhere.mono_constants {S : (H.stage k).Carrier → ℝ �
   obtain ⟨W, hW, hn⟩ := h y t ht hR hS
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>

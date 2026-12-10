@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open Set
 open scoped _root_.Manifold ContDiff
@@ -16,11 +16,11 @@ open scoped _root_.Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
 
-theorem FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_metricUniformEquivalentOn
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -32,14 +32,14 @@ theorem FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
     (hEqInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      ∀ t ∈ Icc a b, MetricUniformEquivalentOn (I := I) K R (co.gInf t) L) :
+      ∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K R (co.gInf t) L) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn (I := I) K R
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K R
         (gSeqExt Φ R bf hsrc (co.φ k) t) (2 * L) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -66,7 +66,7 @@ theorem FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
   have herror :
       |(gSeqExt Φ R bf hsrc (co.φ k) t).inner x v v -
         (co.gInf t).inner x v v| ≤ (2 * L)⁻¹ * R.inner x v v := by
-    have hbound := metricDifference_abs_le
+    have hbound := DifferentialGeometry.Geometry.Metric.Convergence.metricDifference_abs_le
       (gSeqExt Φ R bf hsrc (co.φ k) t) (co.gInf t) R x v v
     rw [mul_assoc, Real.mul_self_sqrt hR] at hbound
     exact hbound.trans
@@ -77,4 +77,4 @@ theorem FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
   rw [hinv] at hlower
   constructor <;> linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

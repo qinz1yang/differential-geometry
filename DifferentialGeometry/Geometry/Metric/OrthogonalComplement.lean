@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -47,4 +47,4 @@ theorem exists_perp_basis
   exact DifferentialGeometry.Analysis.InnerProductSpace.exists_perp_basis
     (E := TangentSpace I p) u v hu_ne hv hperp'
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Metric

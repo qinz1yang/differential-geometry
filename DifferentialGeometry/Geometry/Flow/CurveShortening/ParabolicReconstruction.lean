@@ -14,12 +14,10 @@ public section
 noncomputable section
 open Set Manifold Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -79,7 +77,7 @@ theorem velocity_eq_parametric_acceleration_of_chart_of_contMDiffAt
   have h := congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ (c.lift x t)) hvel
   simpa only [trivToE, (trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt hb] using h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -87,9 +85,8 @@ noncomputable section
 open Set Manifold Function
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H K M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -255,7 +252,7 @@ theorem velocity_eq_parametric_acceleration_of_comp_of_contMDiffAt [I.Boundaryle
     ← velocity_comp he htime hJ]
   exact heq
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -263,10 +260,9 @@ noncomputable section
 open Set Manifold Function
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -304,7 +300,7 @@ theorem exists_parabolic_curve_of_retractionMetric
     obtain ⟨p, hp⟩ := hrange z t ht
     exact ⟨p, Subtype.ext hp⟩
   obtain ⟨c, hc, hce, hp⟩ := exists_parabolic_curve_of_retraction hj hr' hleft hmetric
-    (fun t => hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEU hleft)
+    (fun t => Submanifold.SecondFundamentalForm.hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEU hleft)
     hd hJ hrange' hpde
   exact ⟨c, hc, fun z t ht => congrArg Subtype.val (hce z t ht), hp⟩
 
@@ -355,16 +351,16 @@ theorem exists_parabolic_curve_of_classical_retraction_equation
     hd hJ (fun z t ht => by rw [hdu _ _ ht]; exact hrange z t ht) hdeq
   exact ⟨c, hc, fun z t ht => (hce z t ht).trans (hdu z t ht), hcpde⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem curveShorteningParabolicGaugeLocalExistence_of_classical_retraction_equation
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
@@ -394,7 +390,7 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_classical_retraction_equa
   apply (show Function.LeftInverse r e from hleft).injective
   exact (hcu z t₀ ⟨le_rfl, by linarith⟩).trans (hinit z)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -403,11 +399,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis.Parabolic
 
 variable {E F H M : Type*}
@@ -417,8 +412,8 @@ variable {E F H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem periodic_mem_range_of_retraction_equation
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (hg : MetricFamilySmoothOn D g)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (hg : Family.MetricFamilySmoothOn D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {O : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r O)
@@ -446,10 +441,10 @@ private theorem periodic_mem_range_of_retraction_equation
   let j : M → O := fun p => ⟨e p, hEO (mem_range_self p)⟩
   let U := curveShorteningChartFirstJetDomain D G β
   let a := curveShorteningChartDiffusionCoefficient G β
-  have hG : MetricFamilySmoothOn D G := metricFamilySmoothOn_retractionMetric g hg he hr
+  have hG : Family.MetricFamilySmoothOn D G := Family.metricFamilySmoothOn_retractionMetric g hg he hr
   have hj : ContMDiff I 𝓘(ℝ, F) ∞ j := (ContMDiff.subtypeVal_comp_iff O j).mp he
   have hgeo : ∀ t ∈ D.regular, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) j :=
-    fun t _ => hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEO hleft
+    fun t _ => Submanifold.SecondFundamentalForm.hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEO hleft
   have hU : IsOpen U := isOpen_curveShorteningChartFirstJetDomain hG β
   have ha : ContDiffOn ℝ 1 a U :=
     (contDiffOn_curveShorteningChartDiffusionCoefficient hG β).of_le (by norm_num)
@@ -476,8 +471,8 @@ private theorem periodic_mem_range_of_retraction_equation
     abel
 
 private theorem exists_pos_periodic_mem_range_of_retraction_equation
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (hg : MetricFamilySmoothOn D g)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (hg : Family.MetricFamilySmoothOn D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {O : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r O)
@@ -499,7 +494,7 @@ private theorem exists_pos_periodic_mem_range_of_retraction_equation
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ T ∧ ∀ x t, t ∈ Icc 0 ε → u x t ∈ range e := by
   let G := fun t => retractionMetric (g t) he hr
   let U := curveShorteningChartFirstJetDomain D G β
-  have hG : MetricFamilySmoothOn D G := metricFamilySmoothOn_retractionMetric g hg he hr
+  have hG : Family.MetricFamilySmoothOn D G := Family.metricFamilySmoothOn_retractionMetric g hg he hr
   have hU : IsOpen U := isOpen_curveShorteningChartFirstJetDomain hG β
   have hP : ContDiffOn ℝ 1 (fun y => e (r y)) O :=
     (he.comp_contMDiffOn hr).contDiffOn.of_le (by norm_num)
@@ -529,8 +524,8 @@ private theorem exists_pos_periodic_mem_range_of_retraction_equation
     exact (hpde x t ⟨htT.1.le, htT.2.le⟩).hasDerivAt (Icc_mem_nhds htT.1 htT.2)
 
 theorem CurveMap.exists_parabolic_curve_on_short_interval_of_classical_retraction_equation
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (hg : MetricFamilySmoothOn D g)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (hg : Family.MetricFamilySmoothOn D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {O : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r O)
@@ -583,18 +578,17 @@ theorem CurveMap.exists_parabolic_curve_on_short_interval_of_classical_retractio
   · intro x t ht
     exact (hpde x t (hsub ht)).mono hsub
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis.Parabolic
 
 variable {E F H M : Type*}
@@ -604,11 +598,11 @@ variable {E F H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {O : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r O)
-    (hG : MetricFamilySmoothOn D (fun t => retractionMetric (g t) he hr))
+    (hG : Family.MetricFamilySmoothOn D (fun t => retractionMetric (g t) he hr))
     (hEO : range e ⊆ O) (hleft : ∀ p, r (e p) = p) (β : O)
     {u : ℝ → ℝ → F} {T : ℝ} (hT : 0 < T)
     (hper : ∀ x t, u (x + 1) t = u x t)
@@ -631,7 +625,7 @@ theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
   let a := curveShorteningChartDiffusionCoefficient G β
   have hj : ContMDiff I 𝓘(ℝ, F) ∞ j := (ContMDiff.subtypeVal_comp_iff O j).mp he
   have hgeo : ∀ t ∈ D.regular, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) j :=
-    fun t _ => hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEO hleft
+    fun t _ => Submanifold.SecondFundamentalForm.hasVanishingSecondFundamentalFormAlongCurves_retractionMetric (g t) he hr hEO hleft
   have ha : ContinuousOn a U := (contDiffOn_curveShorteningChartDiffusionCoefficient hG β).continuousOn
   let K := (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
     (univ ×ˢ Icc 0 T)
@@ -666,8 +660,8 @@ theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
     exact (smul_add _ _ _).symm
 
 theorem CurveMap.exists_parabolic_curve_of_classical_retraction_equation_of_firstJet_mem
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (hg : MetricFamilySmoothOn D g)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (hg : Family.MetricFamilySmoothOn D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {O : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r O)
@@ -705,7 +699,7 @@ theorem CurveMap.exists_parabolic_curve_of_classical_retraction_equation_of_firs
   have hper : ∀ x t, u.lift (x + 1) t = u.lift x t := by
     intro x t
     simp only [CurveMap.lift, AddCircle.coe_add_period]
-  have hG := metricFamilySmoothOn_retractionMetric g hg he hr
+  have hG := Family.metricFamilySmoothOn_retractionMetric g hg he hr
   have hrange := periodic_mem_range_of_retraction_equation_of_firstJet_mem
     g he hr hG hEO hleft β hT hper hcont (fun x => hinit (x : AddCircle (1 : ℝ)))
     hx hDu hjet (fun x t ht =>
@@ -717,7 +711,7 @@ theorem CurveMap.exists_parabolic_curve_of_classical_retraction_equation_of_firs
     | H x => exact hrange x t ht
   · exact hpde
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -727,9 +721,9 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -807,7 +801,7 @@ theorem iteratedDeriv_retraction_chartDiffusionCoefficient_timeShift_eq_speed_in
     (retraction_chartDiffusionCoefficient_timeShift_eq_speed_inv_sq
       g σ he hr hEU hleft β c d t hc hcd)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -815,9 +809,9 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -885,6 +879,6 @@ theorem continuousOn_mixed_gaugeCoefficient_of_retraction_chartDiffusionCoeffici
   have h := iteratedDerivWithin_congr (n := k) heq hq.2.1
   simpa only [iteratedDerivWithin_const_mul_field, Pi.mul_apply] using h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

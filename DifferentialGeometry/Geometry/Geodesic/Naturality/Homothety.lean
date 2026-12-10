@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,28 +33,28 @@ theorem isGeodesic_map_of_pullbackMetric_eq_const_mul
     (hmetric : ∀ (x : X) (v w : TangentSpace I x),
       g.inner (F x) (mfderiv I J F x v) (mfderiv I J F x w) =
         c * h.inner x v w)
-    {γ : ℝ → X} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic h γ) :
-    IsGeodesic g (fun t : ℝ => F (γ (t / Real.sqrt c))) := by
+    {γ : ℝ → X} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : Equation.IsGeodesic h γ) :
+    Equation.IsGeodesic g (fun t : ℝ => F (γ (t / Real.sqrt c))) := by
   let h' : SmoothRiemannianMetric I X := scaleMetric c hc h
   have hpres : ∀ (x : X) (v w : TangentSpace I x),
       h'.inner x v w =
         g.inner (F x) (mfderiv I J F x v) (mfderiv I J F x w) := by
     intro x v w
     rw [scaleMetric_inner, hmetric]
-  have hscale : IsGeodesic h' γ := by
+  have hscale : Equation.IsGeodesic h' γ := by
     intro t
     apply (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt h' γ t hγ).mp
     rw [covDerivAlong_scale]
     exact (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt h γ t hγ).mpr
       (hgeo t)
-  have hmap : IsGeodesic g (fun t : ℝ => F (γ t)) := by
+  have hmap : Equation.IsGeodesic g (fun t : ℝ => F (γ t)) := by
     intro t
-    exact geoEq_map_localIso h' g hF hpres γ t hγ.contMDiffAt (hscale t)
+    exact LocalIsometry.geoEq_map_localIso h' g hF hpres γ t hγ.contMDiffAt (hscale t)
   intro t
   have hline : ∀ s : ℝ, (Real.sqrt c)⁻¹ * s + 0 = s / Real.sqrt c := by
     intro s
     ring
-  have hstep := hasGeodesicEquationAt_comp_affine
+  have hstep := Equation.hasGeodesicEquationAt_comp_affine
     (g := g) (γ := fun s : ℝ => F (γ s))
     (c := (Real.sqrt c)⁻¹) (d := 0) (t := t)
     (by rw [hline t]; exact hmap (t / Real.sqrt c))
@@ -65,6 +65,6 @@ theorem isGeodesic_map_of_pullbackMetric_eq_const_mul
   rw [hfun] at hstep
   exact hstep
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Naturality
 
 end

@@ -46,10 +46,11 @@ noncomputable section
 
 open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -59,16 +60,16 @@ theorem TerminalLimitMetric.tendsto_curvDerivNormSq (L : G.TerminalLimitMetric) 
     (x : G.terminalRegularOpen) :
     Tendsto (fun t => curvDerivNormSq k (G.flow.metric t) x.val) (𝓝[<] s)
       (𝓝 (curvDerivNormSq k L.metric x)) := by
-  have hgram := chartGramMatrix_joint_contMDiffOn L.extendedMetric (Icc a s)
+  have hgram := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn L.extendedMetric (Icc a s)
     (L.extendedMetric_jointContMDiffOn le_rfl G.lt)
-  have h := Tensor0SBundle.normSq0S_jointContMDiffOn L.extendedMetric
-    (fun t z => nablaKRm04Field
-      (solutionOfMetric L.extendedMetric) t k z)
-    hgram (fun x₀ K _ ht => nablaKRmChartJoint L.extendedMetric x₀ (hgram x₀) k K ht)
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_jointContMDiffOn L.extendedMetric
+    (fun t z => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field
+      (RicciFlow.solutionOfMetric L.extendedMetric) t k z)
+    hgram (fun x₀ K _ ht => RicciFlow.nablaKRmChartJoint L.extendedMetric x₀ (hgram x₀) k K ht)
   have hc : ContinuousOn (fun z : ℝ × G.terminalRegularOpen =>
       curvDerivNormSq k (L.extendedMetric z.1) z.2) (Icc a s ×ˢ univ) :=
     h.continuousOn.congr fun z _ =>
-      curvNormSq_eq (solutionOfMetric L.extendedMetric) k z.1 z.2
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq (RicciFlow.solutionOfMetric L.extendedMetric) k z.1 z.2
   have hpath : ContinuousWithinAt (fun t : ℝ => (t, x)) (Icc a s) s :=
     (continuous_id.prodMk continuous_const).continuousWithinAt
   have hlim : Tendsto (fun t => curvDerivNormSq k (L.extendedMetric t) x) (𝓝[<] s)
@@ -101,13 +102,14 @@ theorem TerminalLimitMetric.curvDerivNormSq_le_of_eventually (L : G.TerminalLimi
   filter_upwards [hold, hR.eventually (lt_mem_nhds hx)] with t ht hq
   exact ht hq
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem RegularCrossing.curvDerivNormSq_eq
     {p : E.incoming.terminalRegularOpen} {q : Q.Carrier}
@@ -119,19 +121,19 @@ theorem RegularCrossing.curvDerivNormSq_eq
     ⟨(F : E.incoming.terminalRegularOpen → Q.Carrier) ''
       (U : Set E.incoming.terminalRegularOpen),
       DifferentialGeometry.image_opens_isOpen F Subset.rfl⟩
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
-  have hiso : ∀ (x : U) (v w : TangentSpace ThreeModel x),
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
+  have hiso : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (E.terminal.metric.restrictOpen U).inner x v w =
         1 * (E.outputMetric.restrictOpen V).inner (e x)
-          (mfderiv ThreeModel ThreeModel e x v) (mfderiv ThreeModel ThreeModel e x w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w) := by
     intro x v w
     rw [one_mul, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    have hd := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    have hd := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       F (show (U : Set E.incoming.terminalRegularOpen) ⊆ F.source from Subset.rfl) x
-    change _ = E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
-      (mfderiv ThreeModel ThreeModel e x w)
+    change _ = E.outputMetric.inner (F x.val) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w)
     rw [hd v, hd w]
     exact (hmetric x.val x.property v w).symm
   have hk := curvDerivNormSq_eq_of_scaled_local_isometry _ _ e e.isLocalDiffeomorph one_pos
@@ -163,7 +165,7 @@ theorem curvDerivNormSq_le_at_slab_start_of_regularCrossing {s' K q : ℝ} {k : 
   rw [hG] at hy ⊢
   exact E.curvDerivNormSq_output_le_of_regularCrossing h hy hold
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -177,22 +179,24 @@ open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace OrientedThreeStage.IncomingSlab
+namespace Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem hasDerivAt_scalar_scalarEvolutionRate {t : ℝ} (ht : t ∈ Ioo a s) (y : P.Carrier) :
     HasDerivAt (fun v => G.flow.scalar v y) (scalarEvolutionRate (G.flow.metric t) y) t := by
-  have h := scalar_curvature_evolution G.flow G.equation ⟨t, ht⟩ y
-  have hnhds : (RealTimeInterval.closedOpen a s G.lt).carrier ∈ 𝓝 t :=
+  have h := RicciFlow.scalar_curvature_evolution G.flow G.equation ⟨t, ht⟩ y
+  have hnhds : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier ∈ 𝓝 t :=
     mem_of_superset (Ioo_mem_nhds ht.1 ht.2) Ioo_subset_Ico_self
   refine (h.hasDerivAt hnhds).congr_deriv ?_
   rw [scalarEvolutionRate_def]
-  simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt
     ]
   rfl
 
@@ -222,9 +226,9 @@ theorem TerminalLimitMetric.abs_scalarEvolutionRate_le (L : G.TerminalLimitMetri
     {q : ℝ} (hder : G.DerivativeBoundBefore C q s) (x : G.terminalRegularOpen)
     (hx : q < metricScalarAt L.metric x) :
     |scalarEvolutionRate L.metric x| ≤ C * metricScalarAt L.metric x ^ 2 := by
-  have hG : chartGramFamilySmoothWithinOn (I := ThreeModel) L.extendedMetric x (Icc a s) :=
-    chartGramFamilySmoothWithinOn_of_contMDiffOn L.extendedMetric x fun i j =>
-      chartGramMatrix_joint_contMDiffOn L.extendedMetric (Icc a s)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) L.extendedMetric x (Icc a s) :=
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn_of_contMDiffOn L.extendedMetric x fun i j =>
+      DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn L.extendedMetric (Icc a s)
         (L.extendedMetric_jointContMDiffOn le_rfl G.lt) x i j
   have hlim : Tendsto (fun t => scalarEvolutionRate (L.extendedMetric t) x) (𝓝[<] s)
       (𝓝 (scalarEvolutionRate L.metric x)) := by
@@ -242,11 +246,12 @@ theorem TerminalLimitMetric.abs_scalarEvolutionRate_le (L : G.TerminalLimitMetri
       (uniqueDiffWithinAt_Iic t))]
   exact hder x.val t ht hq
 
-end OrientedThreeStage.IncomingSlab
+end Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace MetricCutCapEvent
+namespace RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem RegularCrossing.scalarEvolutionRate_eq {p : E.incoming.terminalRegularOpen}
     {y : Q.Carrier} (h : E.RegularCrossing p.val y) :
@@ -257,17 +262,17 @@ theorem RegularCrossing.scalarEvolutionRate_eq {p : E.incoming.terminalRegularOp
     ⟨(F : E.incoming.terminalRegularOpen → Q.Carrier) ''
       (U : Set E.incoming.terminalRegularOpen),
       DifferentialGeometry.image_opens_isOpen F Subset.rfl⟩
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
-  have hiso : ∀ (x : U) (v w : TangentSpace ThreeModel x),
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
+  have hiso : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (E.terminal.metric.restrictOpen U).inner x v w =
         (E.outputMetric.restrictOpen V).inner (e x)
-          (mfderiv ThreeModel ThreeModel e x v) (mfderiv ThreeModel ThreeModel e x w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w) := by
     intro x v w
     change E.terminal.metric.inner x.val v w =
-      E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
-        (mfderiv ThreeModel ThreeModel e x w)
-    have hd := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+      E.outputMetric.inner (F x.val) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w)
+    have hd := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       F (show (U : Set E.incoming.terminalRegularOpen) ⊆ F.source from Subset.rfl) x
     rw [hd v, hd w]
     exact (hmetric x.val x.property v w).symm
@@ -286,9 +291,9 @@ theorem abs_derivWithin_Ici_scalar_le_at_slab_start_of_regularCrossing {s' : ℝ
     rw [hG, h.scalar_eq E]
   rw [G.derivWithin_Ici_scalar_at_start_eq_scalarEvolutionRate y, hG,
     ← h.scalarEvolutionRate_eq E, hR]
-  exact OrientedThreeStage.IncomingSlab.TerminalLimitMetric.abs_scalarEvolutionRate_le
+  exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.abs_scalarEvolutionRate_le
     E.incoming E.terminal hder p (hR ▸ hy)
 
-end MetricCutCapEvent
+end RicciFlow.EventData.MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry

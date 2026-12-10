@@ -11,12 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -78,7 +78,7 @@ theorem exists_fibreSeparatedWidth :
       change ‖p.1.down‖ ≤ 2 at hp
       change ‖p.1.down‖ ≤ 3
       linarith)))
-  obtain ⟨δ, hδ, hδ1, ha⟩ := exists_shrinkHalfCollars_avoiding_compact c hc hb
+  obtain ⟨δ, hδ, hδ1, ha⟩ := GraphManifold.exists_shrinkHalfCollars_avoiding_compact c hc hb
     (G.fibreSeparatedTube_compact φ h3) hKI
   have htarget (a : Fin G.pairing.count × Bool) :
       (shrinkHalfCollar hδ (c a)).target ⊆
@@ -94,17 +94,17 @@ theorem exists_fibreSeparatedWidth :
     exact hn
   exact ⟨δ, hδ, hδ1, fun j => htarget (j, true), fun j => htarget (j, false)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 theorem exists_rawFibreExcision
     {M : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (i : Fin G.components.count) :
+    (G : RawGraphPresentation (Geometrization.carrier M)) (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
         (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
       (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -112,13 +112,13 @@ theorem exists_rawFibreExcision
       (L : CompactCarrier.{u}) (η : L.Carrier → M.Carrier) (R : RawGraphPresentation L),
       φ.target ⊆ G.components.piece i ∧
       L.kind = .withBoundary ∧
-      IsSmoothEmbedding L.model (NoCuts.carrier M).model ∞ η ∧
+      IsSmoothEmbedding L.model (Geometrization.carrier M).model ∞ η ∧
       range η = ((G.transportRegularFibreTube φ h3 hI) ''
         {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
-      (∀ x, Bijective (mfderiv L.model (NoCuts.carrier M).model η x)) ∧
+      (∀ x, Bijective (mfderiv L.model (Geometrization.carrier M).model η x)) ∧
       (∀ x, ∃ D : TangentSpace L.model x ≃L[ℝ]
-          TangentSpace (NoCuts.carrier M).model (η x),
-        D.toContinuousLinearMap = mfderiv L.model (NoCuts.carrier M).model η x ∧
+          TangentSpace (Geometrization.carrier M).model (η x),
+        D.toContinuousLinearMap = mfderiv L.model (Geometrization.carrier M).model η x ∧
         Orientation.map (Fin 3) D.toLinearEquiv (L.orientation.orientation x) =
           M.orientation.orientation (η x)) ∧
       ∃ (hc : R.components.count = G.components.count)
@@ -146,7 +146,7 @@ theorem exists_rawFibreExcision
     DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary G.cutCarrier φ h3
   obtain ⟨hι, hrange, hbij, hpositive, hΓKs, hΓKb, hΓK, hbK, hKrest⟩ := hK.2
   obtain ⟨_, hOs, hO, hOt⟩ := hKrest
-  have ho := orientation_map_differentialEquivOfBijective_eq ι hbij hpositive
+  have ho := GraphManifold.orientation_map_differentialEquivOfBijective_eq ι hbij hpositive
   obtain ⟨D, ⟨H⟩, hc, hm⟩ := G.exists_rawFibreComponents i β hβ φ hsource htarget
     htube.2.2.2.2 K ι hι hrange O hOs hO
   obtain ⟨δ, hδ, hδ1, haL, haR⟩ := G.exists_fibreSeparatedWidth φ h3 hI
@@ -171,7 +171,7 @@ theorem exists_rawFibreExcision
     hbL, hLrest⟩ := G.exists_rawFibreAmbient φ h3 hI
   obtain ⟨_, hO_Ls, hO_L, _, hcomparison⟩ := hLrest
   obtain ⟨ρ, hρ⟩ := hcomparison K ι hι.isEmbedding hrange
-  have hηo := orientation_map_differentialEquivOfBijective_eq η hηbij hηpositive
+  have hηo := GraphManifold.orientation_map_differentialEquivOfBijective_eq η hηbij hηpositive
   let R : RawGraphPresentation L := G.fibreExcisionRawPresentation i φ h3 hI hUi K ι hι hrange hbij ho
     ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR
     L η hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L ρ hρ
@@ -198,4 +198,4 @@ theorem exists_rawFibreExcision
   exact ⟨φ, h3, hI, L, η, R, hUi, hLkind, hη, hLrange, hηbij, hηpositive,
     hcR, hpR, heR, δ, hδ, hδ1, hmatching, hleftPiece, hrightPiece, hseam, hexternal⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

@@ -14,10 +14,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,9 +25,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -42,7 +41,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma one_le_one_add_lambda {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (1 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-  have h := tensor_lambda_nonneg (I := I) (M := M) i
+  have h := Parabolic.TensorHeatEquation.tensor_lambda_nonneg (I := I) (M := M) i
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -82,21 +81,21 @@ lemma sq_sqrt_tensorSobolevWeight {g : SmoothRiemannianMetric I M}
   Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
 
 def tensorL2Coeff {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorL2 r s g) (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ℝ :=
-  (tensorResolventHilbertEigenbasisSigma
+  (Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact).repr T i
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorL2Coeff_eq_inner {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorL2 r s g) (i : TensorEigenIdx (I := I) (M := M) g r s) :
     tensorL2Coeff (I := I) (M := M) h_compact T i =
-      ⟪tensorResolventHilbertEigenbasisSigma
+      ⟪Spectrum.tensorResolventHilbertEigenbasisSigma
         (I := I) (M := M) h_compact i, T⟫_ℝ := by
   unfold tensorL2Coeff
   exact HilbertBasis.repr_apply_apply _ T i
@@ -104,15 +103,15 @@ lemma tensorL2Coeff_eq_inner {g : SmoothRiemannianMetric I M}
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorL2Coeff_summable_sq {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorL2 r s g) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       (tensorL2Coeff (I := I) (M := M) h_compact T i) ^ 2) := by
-  have h := tensorSummable_basis_coeff_sq
+  have h := Parabolic.TensorHeatEquation.tensorSummable_basis_coeff_sq
     (I := I) (M := M) h_compact T
   have h_eq : (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-        ‖⟪tensorResolventHilbertEigenbasisSigma
+        ‖⟪Spectrum.tensorResolventHilbertEigenbasisSigma
             (I := I) (M := M) h_compact i, T⟫_ℝ‖ ^ 2) =
       (fun i => (tensorL2Coeff (I := I) (M := M) h_compact T i) ^ 2)
       := by
@@ -122,7 +121,7 @@ lemma tensorL2Coeff_summable_sq {g : SmoothRiemannianMetric I M}
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorL2Coeff_add {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (S T : TensorL2 r s g) (i : TensorEigenIdx (I := I) (M := M) g r s) :
     tensorL2Coeff (I := I) (M := M) h_compact (S + T) i =
@@ -134,7 +133,7 @@ lemma tensorL2Coeff_add {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorL2Coeff_smul {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (c : ℝ) (T : TensorL2 r s g)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -760,18 +759,18 @@ lemma toL2Seq_smul (hσ : 0 ≤ σ) (c : ℝ)
     smul_eq_mul]
 
 def toL2FunOfCompact
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hσ : 0 ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorL2 r s g :=
-  (tensorResolventHilbertEigenbasisSigma
+  (Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact).repr.symm
     (toL2Seq (I := I) (M := M) hσ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorL2Coeff_ofCompact_toL2Fun_ofCompact
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hσ : 0 ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ)
@@ -784,7 +783,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma toL2Fun_ofCompact_add
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hσ : 0 ≤ σ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
@@ -796,7 +795,7 @@ lemma toL2Fun_ofCompact_add
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma toL2Fun_ofCompact_smul
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hσ : 0 ≤ σ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
@@ -807,18 +806,18 @@ lemma toL2Fun_ofCompact_smul
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_toL2Fun_ofCompact_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hσ : 0 ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     ‖toL2FunOfCompact (I := I) (M := M) h_compact hσ T‖ ≤ ‖T‖ := by
   have h_l2_sq : ‖toL2FunOfCompact (I := I) (M := M) h_compact hσ T‖ ^ 2 =
       ∑' i, (T.coeff i) ^ 2 := by
-    have h_par := tensorParseval_norm_sq (I := I) (M := M) h_compact
+    have h_par := Parabolic.TensorHeatEquation.tensorParseval_norm_sq (I := I) (M := M) h_compact
       (toL2FunOfCompact (I := I) (M := M) h_compact hσ T)
     have h_eq :
         (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-          ‖⟪tensorResolventHilbertEigenbasisSigma
+          ‖⟪Spectrum.tensorResolventHilbertEigenbasisSigma
               (I := I) (M := M) h_compact i,
             toL2FunOfCompact (I := I) (M := M) h_compact hσ T⟫_ℝ‖ ^ 2) =
         (fun i => (T.coeff i) ^ 2) := by
@@ -858,7 +857,7 @@ lemma norm_toL2Fun_ofCompact_le
 end TensorHs
 
 def tensorHsToL2 {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)) {σ : ℝ}
     (hσ : 0 ≤ σ) :
     TensorHs (I := I) (M := M) g r s σ →L[ℝ]
@@ -878,7 +877,7 @@ def tensorHsToL2 {g : SmoothRiemannianMetric I M} {r s : ℕ}
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorHsToL2_apply {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
-    {h_compact : IsCompactOperator (tensorResolventL2
+    {h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)} {σ : ℝ}
     (hσ : 0 ≤ σ) (T : TensorHs (I := I) (M := M) g r s σ) :
     tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
@@ -888,7 +887,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsToL2_tensorL2Coeff
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    {h_compact : IsCompactOperator (tensorResolventL2
+    {h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)} {σ : ℝ}
     (hσ : 0 ≤ σ) (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -902,7 +901,7 @@ theorem tensorHsToL2_tensorL2Coeff
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsToL2_injective {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
-    {h_compact : IsCompactOperator (tensorResolventL2
+    {h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)} {σ : ℝ}
     (hσ : 0 ≤ σ) :
     Function.Injective
@@ -917,19 +916,19 @@ theorem tensorHsToL2_injective {g : SmoothRiemannianMetric I M}
   rw [← hS, ← hT, hST]
 
 def tensorHsZeroEquivL2 {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)) :
     TensorHs (I := I) (M := M) g r s 0 ≃ₗᵢ[ℝ]
       TensorL2 r s g :=
   (TensorHs.rescaleEquivL2 (I := I) (M := M)
     (g := g) (r := r) (s := s) (σ := 0)).trans
-    (tensorResolventHilbertEigenbasisSigma
+    (Spectrum.tensorResolventHilbertEigenbasisSigma
       (I := I) (M := M) h_compact).repr.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsZeroEquivL2_tensorL2Coeff
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorHs (I := I) (M := M) g r s 0)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -946,7 +945,7 @@ theorem tensorHsZeroEquivL2_tensorL2Coeff
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsZeroEquivL2_symm_coeff
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (U : TensorL2 r s g)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -1005,16 +1004,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsToL2_tensorHsBasisVec {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
-    {h_compact : IsCompactOperator (tensorResolventL2
+    {h_compact : IsCompactOperator (Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)} {σ : ℝ}
     (hσ : 0 ≤ σ) (j : TensorEigenIdx (I := I) (M := M) g r s) :
     tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
         h_compact hσ
         (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ j) =
-      tensorResolventHilbertEigenbasisSigma
+      Spectrum.tensorResolventHilbertEigenbasisSigma
         (I := I) (M := M) h_compact j := by
   classical
-  set b := tensorResolventHilbertEigenbasisSigma
+  set b := Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact with hb
   apply b.repr.injective
   ext i
@@ -1037,9 +1036,9 @@ theorem tensorHsToL2_tensorHsBasisVec {g : SmoothRiemannianMetric I M}
     · simp [h]
   rw [h_lhs, h_rhs]
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
 
 end

@@ -12,7 +12,7 @@ noncomputable section
 open scoped _root_.Manifold ContDiff
 
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
@@ -40,7 +40,7 @@ theorem metricScalarAt_conformalMetric
   rw [metricScalar_eq_scal (I := I) (M := M) (conformalMetricOfContDiff g F hF) x,
     metricScalar_eq_scal (I := I) (M := M) g x, hconf]
   simpa [normGradSqFun_def] using
-    scalarCurv_conformalMetric (I := I) (M := M) g ⟨F, hF⟩ x
+    DifferentialGeometry.Geometry.Metric.Conformal.scalarCurv_conformalMetric (I := I) (M := M) g ⟨F, hF⟩ x
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricScalarAt_conformalMetric_three

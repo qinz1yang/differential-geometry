@@ -18,7 +18,7 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem tangentOrientationCover_two_components_diffeomorph
     (hdim : Module.finrank ℝ E = n)
     (o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     ∃ U V : TopologicalSpace.Opens (tangentOrientationCover (M := M) hdim),
       (U : Set (tangentOrientationCover (M := M) hdim)).Nonempty ∧ (V : Set (tangentOrientationCover (M := M) hdim)).Nonempty ∧
@@ -66,7 +66,7 @@ theorem compatibleOrientation_of_component_diffeomorph
       (e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U M ∞),
       (∀ x : U, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) →
       ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n),
-        DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
+        DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
   let := tangentOrientationChartedSpace (M := M) hdim
   intro U e he
   let s : C(M, tangentOrientationCover (M := M) hdim) :=
@@ -74,7 +74,7 @@ theorem compatibleOrientation_of_component_diffeomorph
   have hs : Function.RightInverse s ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) := fun x =>
     (he (e.symm x)).symm.trans (e.apply_symm_apply x)
   exact ⟨fun x => (s x).snd,
-    DifferentialGeometry.VectorBundle.compatibleOrientation_of_section
+    DifferentialGeometry.Topology.Orientation.VectorBundle.compatibleOrientation_of_section
       (tangentBundleCore 𝓘(ℝ, E) M) hdim s hs⟩
 
 end DifferentialGeometry.Topology.Manifold

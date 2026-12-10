@@ -12,11 +12,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 universe u v
 
-theorem isPrime_standardThreeSphereLift : IsPrime standardThreeSphereLift.{u} := by
+theorem isPrime_standardThreeSphereLift : ThreeManifold.IsPrime standardThreeSphereLift.{u} := by
   have : SimplyConnectedSpace standardThreeSphere.Carrier :=
     inferInstanceAs (SimplyConnectedSpace SphereThree)
   have : SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier :=
@@ -24,11 +24,11 @@ theorem isPrime_standardThreeSphereLift : IsPrime standardThreeSphereLift.{u} :=
   exact isPrime_of_simplyConnected _
 
 def standardThreeSphereLiftPrimeDecomposition :
-    PrimeDecomposition standardThreeSphereLift.{u} :=
-  PrimeDecomposition.ofIsPrime _ isPrime_standardThreeSphereLift
+    ThreeManifold.PrimeDecomposition standardThreeSphereLift.{u} :=
+  ThreeManifold.PrimeDecomposition.ofIsPrime _ isPrime_standardThreeSphereLift
 
 theorem standardThreeSphereLiftPrimeDecomposition_factors :
     standardThreeSphereLiftPrimeDecomposition.{u}.factors = [standardThreeSphereLift.{u}] :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

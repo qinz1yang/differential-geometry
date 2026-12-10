@@ -22,7 +22,7 @@ open Complex Filter Set
 open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem sphCanonF_lt_sphInj {τ x y : ℝ} (hτ : 0 ≤ τ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x < y) :
     sphCanonF τ x < sphCanonF τ y := by
@@ -308,7 +308,7 @@ theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 < ‖z‖ + z.re ∧ 0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ := by
   have hψ := Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)
   obtain ⟨a, b, -⟩ := (mem_triangle_iff_sph hs).1 hz
-  rw [HypFold.wallSide_one_eq_neg_im] at b
+  rw [CompactFoldHypShape.wallSide_one_eq_neg_im] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₃_pos σ.θ₃_le hψ a b
   exact ⟨hψ, c, d⟩
 
@@ -1160,7 +1160,7 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
   have hY : 0 < z.im := hw0
   have hX : 0 ≤ z.re := Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 hY.le hw1.le
   have hY1 : (exp (-((σ.θ₃ : ℂ) * I)) * z).im < 0 := by
-    have := HypFold.wallSide_one_eq_neg_im (σ := σ) z
+    have := CompactFoldHypShape.wallSide_one_eq_neg_im (σ := σ) z
     linarith
   have hX1 : 0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
     have := Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 (w := conj (exp (-((σ.θ₃ : ℂ) * I)) * z))
@@ -1371,4 +1371,4 @@ theorem injOn_sphPreFold : InjOn σ.sphPreFold (σ.triangle \ {0}) := by
 end Spherical
 
 end CompactShape
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

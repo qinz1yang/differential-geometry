@@ -13,7 +13,7 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -26,20 +26,20 @@ theorem classical_plateau_morrey_of_finite_lipschitz
     (htop : d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace Q))
     (hdist : ∀ p q : Q, @edist Q d.toEDist p q = riemannianEDistOf g p q)
     (hcomplete : @CompleteSpace Q d.toUniformSpace)
-    (hcoords : HomogeneousCoordinates g 3)
-    (gamma : Width.RegularLoop I Q)
-    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q))
-    (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
+    (hcoords : PlateauClassical.HomogeneousCoordinates g 3)
+    (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift gamma.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (gamma : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
     (v : DifferentialGeometry.Geometry.Measure.LipschitzDisk g) (htracev : ∀ theta, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) :
-    ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    ∃ u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
-      Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
+      Plateau.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
       IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
       (∀ w : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
         (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
         DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map) ∧
-      ∀ w : Width.SmoothDisk (I := I) (Q := Q),
+      ∀ w : Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
         DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map := by
   have hT3 : @T3Space Q d.toUniformSpace.toTopologicalSpace := by
@@ -47,19 +47,19 @@ theorem classical_plateau_morrey_of_finite_lipschitz
     infer_instance
   rw [htop] at hT3
   let _ : T3Space Q := hT3
-  obtain ⟨c, hc, ⟨Φ⟩⟩ := Geometry.Topology.exists_standard_chartedSpace (I := I) (Q := Q)
+  obtain ⟨c, hc, ⟨Φ⟩⟩ := DifferentialGeometry.Topology.Manifold.ModelChange.exists_standard_chartedSpace (I := I) (Q := Q)
   let _ : ChartedSpace E Q := c
   let _ : IsManifold 𝓘(ℝ, E) ∞ Q := hc
-  let g' := Diffeomorph.pullbackMetricCross g Φ.symm
+  let g' := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm
   let gamma' := gamma.postcomposeDiffeomorph Φ
   have hcomplete' : Geometry.RiemannianMetricComplete g' :=
     Geometry.riemannianMetricComplete_pullback_of_emetricSpace g Φ d hdist hcomplete
   let hcoords' := hcoords.postcomposeDiffeomorph g Φ
-  have hγ' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift gamma'.toContinuousLoop) :=
+  have hγ' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift gamma'.toContinuousLoop) :=
     Φ.contMDiff.comp hsmooth
-  have hemb' : Topology.IsEmbedding (gamma' : Surgery.Topology.Circle → Q) :=
+  have hemb' : Topology.IsEmbedding (gamma' : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) :=
     Φ.toHomeomorph.isEmbedding.comp hemb
-  have himm' (t : ℝ) : loopVelocity (I := 𝓘(ℝ, E)) gamma'.toContinuousLoop t ≠ 0 := by
+  have himm' (t : ℝ) : DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := 𝓘(ℝ, E)) gamma'.toContinuousLoop t ≠ 0 := by
     rw [loopVelocity_postcomposeDiffeomorph Φ gamma hsmooth]
     exact fun h => himm t ((DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
       Φ _).mp h)
@@ -80,24 +80,24 @@ theorem classical_plateau_morrey
     (htop : d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace Q))
     (hdist : ∀ p q : Q, @edist Q d.toEDist p q = riemannianEDistOf g p q)
     (hcomplete : @CompleteSpace Q d.toUniformSpace)
-    (hcoords : HomogeneousCoordinates g 3)
-    (gamma : Width.RegularLoop I Q)
-    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q))
-    (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
-    (hctr : Surgery.Topology.IsContractibleLoop gamma.toContinuousLoop) :
-    ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    (hcoords : PlateauClassical.HomogeneousCoordinates g 3)
+    (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift gamma.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (gamma : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop gamma.toContinuousLoop) :
+    ∃ u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
-      Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
+      Plateau.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
       IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
       (∀ w : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
         (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
         DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map) ∧
-      ∀ w : Width.SmoothDisk (I := I) (Q := Q),
+      ∀ w : Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
         DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map := by
   obtain ⟨v, hvtrace, _⟩ := finite_lipschitz_spanning_disk g gamma hctr
   exact classical_plateau_morrey_of_finite_lipschitz g d htop hdist hcomplete
     hcoords gamma hsmooth hemb himm v hvtrace
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

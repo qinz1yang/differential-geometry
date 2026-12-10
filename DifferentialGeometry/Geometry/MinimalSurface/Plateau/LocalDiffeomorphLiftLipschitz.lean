@@ -46,8 +46,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_lipschitz_disk_lift_of_localDiffeomorph
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

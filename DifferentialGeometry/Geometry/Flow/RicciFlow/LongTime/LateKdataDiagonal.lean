@@ -9,23 +9,23 @@ set_option autoImplicit false
 
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
-    {q : CutoffParameters}
-    (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
+theorem exists_lateKdata_nominal_diag {H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {q : Surgery.Topology.CutoffParameters}
+    (recs : ∀ k (i : Fin (H k).eventCount), Surgery.Topology.GeometricCutoffRecord (H k).toHistory i q)
     (S Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hS1 : ∀ n, 1 ≤ S n) (hζ : ∀ n, 0 < ζ n)
     (hδ₀ : ∀ n, 0 < δ₀ n)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
-        GeometricCutoffRecord (H k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (H k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
@@ -37,9 +37,9 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (H (ind n)).eventCount), T₀ n ≤ (H (ind n)).time i.succ →
-          GeometricCutoffRecord (H (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (H (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n, (p n).modelAccuracy ≤ ζ n) ∧ (∀ n, Rn n ≤ (p n).modelRadius) ∧
         (∀ n, m₀ n ≤ (p n).modelOrder) ∧
@@ -114,7 +114,7 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
         hδs.trans (min_le_right _ _)
       rw [le_div_iff₀ (by positivity)] at h1
       nlinarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
+    have hlt := Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records n i (hle1 n _ hi))
       (δ₀ := q.delta ((H (ind n)).time i.succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * S n)) hΛδ' (by rw [hpδ n]) (by rw [hpρ n]; exact hρle) hδρ b
@@ -127,15 +127,15 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
-    (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
+theorem diagonalPack_nom {H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {q : Surgery.Topology.CutoffParameters}
+    (recs : ∀ k (i : Fin (H k).eventCount), Surgery.Topology.GeometricCutoffRecord (H k).toHistory i q)
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hCb : ∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ n, 0 < ζ n) (hδ₀ : ∀ n, 0 < δ₀ n) {a₀ : ℝ} (ha₀ : 0 < a₀) (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
-        GeometricCutoffRecord (H k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (H k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
@@ -147,9 +147,9 @@ theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParame
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (H (ind n)).eventCount), T₀ n ≤ (H (ind n)).time i.succ →
-          GeometricCutoffRecord (H (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (H (ind n)).toHistory i (p n)),
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
         (∀ n (i : Fin (H (ind n)).eventCount), T₀ n ≤ (H (ind n)).time i.succ →
           q.delta ((H (ind n)).time i.succ) ≤ δ₀ n) ∧
@@ -194,17 +194,17 @@ theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParame
       _ ≤ a₀ * ((recordsK n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left h2 ha₀.le
 
 theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
-    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
+    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       Tendsto q.delta atTop (𝓝 0) →
       ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
-      (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+      (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
         p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
         m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
           T ≤ (F.tower.history k).time i.succ →
-          GeometricCutoffRecord (F.tower.history k).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
         (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
         ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
           (rs i hi).delta = (records k i).delta ∧
@@ -218,10 +218,10 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
       (∀ n, (F.tower.history (ind n)).EventSlabsDerivative C (Q n)
         (Fin.last (F.tower.history (ind n)).eventCount)) →
       ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
       ((∀ n, (p n).delta = q.delta) ∧ (∀ n, (p n).recenterConstant = q.recenterConstant) ∧
         ∀ n (i : Fin (F.tower.history (ind n)).eventCount)
           (hi : T₀ n ≤ (F.tower.history (ind n)).time i.succ),
@@ -252,10 +252,10 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
       ∀ n, ¬ ∃ (i : Fin (F.tower.history (ind n)).eventCount)
           (hi : T₀ n ≤ (F.tower.history (ind n)).time i.succ)
           (hl : i.succ ≤ (j n).castSucc)
-          (A : BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
+          (A : Surgery.Topology.BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
             (yG n))
           (b : ((F.tower.history (ind n)).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (p n).modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
           A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
@@ -274,4 +274,4 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
     (fun n i => records (ind n) i) (a₀ := a₀) (fun n x => hHI (ind n) x) hcan hδF hacc hrad hord
     hslab hbirth hbirthA hRn' hsep
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -204,8 +204,8 @@ theorem faces_torusFaced {W : CompactCarrier.{u}} (v : Vertex W)
   · rintro _ ⟨t, rfl⟩ ⟨s, hs⟩
     have h := ψ.injective hs
     exact Set.disjoint_left.mp (R.external.disjoint hij.symm)
-      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.torusMap_mem_collar_target R.external j s)
-      (h ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.torusMap_mem_collar_target R.external i t)
+      (DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target R.external j s)
+      (h ▸ DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target R.external i t)
   · ext q
     simp only [mem_iUnion, mem_range]
     constructor

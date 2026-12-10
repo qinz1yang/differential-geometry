@@ -6,18 +6,17 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evalu
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
-    riemannianFiberNormSq)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -295,7 +294,7 @@ theorem riemannianFiberNormSq_slotInsertBilinear_eq
       (n : ℝ) ^ s * ∑ p : Fin n × Fin n,
         g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2)) := by
   classical
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
     (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
       TensorRSSpace.ofCLM (slotInsertBilinearCLM (I := I) (M := M) s x Term)) e bse hn hbse horth]
   rw [Finset.sum_comm]
@@ -339,7 +338,7 @@ theorem riemannianFiberNormSq_slotInsertBilinear_eq
   congr 1
   rw [Fintype.sum_prod_type]
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 end

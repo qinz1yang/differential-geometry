@@ -74,8 +74,8 @@ private theorem halfPoint_max_eq (q : EuclideanHalfSpace 1) {c : ℝ} (hc : c = 
   have hmax : max c 0 = q.val 0 := by rw [hc]; exact max_eq_left q.property
   simp only [halfSpacePoint, hmax]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} {z₀ a : ℝ} (hlow : a < z₀)
@@ -207,7 +207,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
         rw [hm]
         field_simp
 
-theorem HyperbolicCusp.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.Torus) :
+theorem BoundaryScale.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.Torus) :
     ∃ (γ : ℝ → Topology.Torus) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ ∧
       γ 0 = t ∧ γ L = t' ∧
       (∀ r ∈ Ioo 0 L, Hc.torusMetric.inner (γ r) (mfderiv 𝓘(ℝ, ℝ) torusModel γ r 1)
@@ -215,7 +215,7 @@ theorem HyperbolicCusp.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.
       s * L = (riemannianEDistOf Hc.torusMetric t t').toReal := by
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
     ⟨by simp [Module.finrank_prod]⟩
-  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_constant_speed_path_of_compact Hc.torusMetric t t'
+  exact DifferentialGeometry.Geometry.Exponential.exists_constant_speed_path_of_compact Hc.torusMetric t t'
 
 theorem CuspEmbedding.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
@@ -225,7 +225,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u
       ((1 + δ) * Real.exp a * ((p'.2.val 0 - p.2.val 0) ^ 2 +
         Real.exp (-z₀) * (riemannianEDistOf e.cusp.torusMetric p.1 p'.1).toReal ^ 2))) := by
   obtain ⟨γ, L, s, hL, -, hγ, hγ0, hγL, hspeed, hsL⟩ :=
-    HyperbolicCusp.exists_torus_path e.cusp p.1 p'.1
+    BoundaryScale.exists_torus_path e.cusp p.1 p'.1
   have h := e.riemannianEDistOf_le_of_torus_path hlow hup hp hp' hL hγ hγ0 hγL hspeed
   rwa [hsL] at h
 
@@ -236,7 +236,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

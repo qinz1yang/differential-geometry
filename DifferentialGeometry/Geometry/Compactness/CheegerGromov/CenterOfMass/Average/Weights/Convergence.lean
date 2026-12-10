@@ -13,8 +13,8 @@ noncomputable section
 open Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights
+
 
 universe uX
 
@@ -33,16 +33,16 @@ omit [DecidableEq ι] in
 theorem normWeightsConvergence {U : Set E'} (hU : IsOpen U)
     {num : Nat → ι → E' → Real} {numinf : ι → E' → Real}
     {δ : Real} (hδ : 0 < δ)
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts U (fun k => num k i) (numinf i))
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => num k i) (numinf i))
     (hc : ∀ k i, ContDiffOn Real (∞ : WithTop ℕ∞) (num k i) U)
     (hcinf : ∀ i, ContDiffOn Real (∞ : WithTop ℕ∞) (numinf i) U)
     (hlow : ∀ k, ∀ z ∈ U, δ < ∑ j, num k j z)
     (hlowinf : ∀ z ∈ U, δ < ∑ j, numinf j z) (i : ι) :
-    MapCInfConvergenceOnCompacts U (fun k => normWeights (num k) i) (normWeights numinf i) := by
-  change MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => normWeights (num k) i) (normWeights numinf i) := by
+  change Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
     (fun k z => num k i z / ∑ j, num k j z)
     (fun z => numinf i z / ∑ j, numinf j z)
-  exact mapCInfConvergenceOnCompacts_div_sum hU hδ hconv hc hcinf hlow hlowinf i
+  exact Analysis.Calculus.MapConvergence.mapCInfConvergenceOnCompacts_div_sum hU hδ hconv hc hcinf hlow hlowinf i
 
 variable {X : Type uX} [NormedAddCommGroup X] [NormedSpace Real X]
 
@@ -68,11 +68,11 @@ theorem cutRaw_contDiffOn {U : Set X} {a : ι -> X -> Real}
 omit [Fintype ι] in
 theorem cutRaw_convergence {U : Set X} (hU : IsOpen U)
     {a : Nat -> ι -> X -> Real} {ainf : ι -> X -> Real}
-    (hconv : forall i, MapCInfConvergenceOnCompacts U (fun k => a k i) (ainf i))
+    (hconv : forall i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => a k i) (ainf i))
     (hc : forall k i, ContDiffOn Real (∞ : WithTop ℕ∞) (a k i) U)
     (hcinf : forall i, ContDiffOn Real (∞ : WithTop ℕ∞) (ainf i) U)
     (i0 i : ι) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => cutRaw (a k i0) (a k) i0 i)
       (cutRaw (ainf i0) ainf i0 i) := by
   by_cases hi : i = i0
@@ -89,12 +89,12 @@ theorem cutRaw_convergence {U : Set X} (hU : IsOpen U)
   · let oneSub : Real -> Real := fun t => 1 - t
     have hone : ContDiff Real (∞ : WithTop ℕ∞) oneSub :=
       contDiff_const.sub contDiff_id
-    have hkill := MapCInfConvergenceOnCompacts.comp_of_finiteDimensional
+    have hkill := Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.comp_of_finiteDimensional
       hU isOpen_univ (hconv i0)
-      (mapCInfConvergence_const (U := (Set.univ : Set Real)) oneSub)
+      (Analysis.Calculus.MapConvergence.mapCInfConvergence_const (U := (Set.univ : Set Real)) oneSub)
       (fun k => hc k i0) (hcinf i0) (fun _ => hone.contDiffOn) hone.contDiffOn
       (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
-    have hmul := mapCInfConvergence_mul hU hkill (hconv i)
+    have hmul := Analysis.Calculus.MapConvergence.mapCInfConvergence_mul hU hkill (hconv i)
       (fun k => contDiffOn_const.sub (hc k i0)) (contDiffOn_const.sub (hcinf i0))
       (fun k => hc k i) (hcinf i)
     refine hmul.congr hU (fun k x _ => ?_) (fun x _ => ?_)
@@ -107,14 +107,14 @@ omit [DecidableEq ι] in
 theorem rawWeights_convergence {U : Set X} (hU : IsOpen U)
     {num : Nat -> ι -> X -> Real} {numinf : ι -> X -> Real}
     {delta : Real} (hdelta : 0 < delta)
-    (hconv : forall i, MapCInfConvergenceOnCompacts U (fun k => num k i) (numinf i))
+    (hconv : forall i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => num k i) (numinf i))
     (hc : forall k i, ContDiffOn Real (∞ : WithTop ℕ∞) (num k i) U)
     (hcinf : forall i, ContDiffOn Real (∞ : WithTop ℕ∞) (numinf i) U)
     (hlow : forall k, forall z, z ∈ U -> delta < ∑ j, num k j z)
     (hlowinf : forall z, z ∈ U -> delta < ∑ j, numinf j z) (i : ι) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => rawWeights (num k) z i) (fun z => rawWeights numinf z i) := by
-  change MapCInfConvergenceOnCompacts U
+  change Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
     (fun k => normWeights (num k) i) (normWeights numinf i)
   exact normWeightsConvergence hU hdelta hconv hc hcinf hlow hlowinf i
 
@@ -128,7 +128,7 @@ theorem cutRaw_sum_half {a : ι -> X -> Real} {i0 : ι} {x : X}
 
 theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
     {a : Nat -> ι -> X -> Real} {ainf : ι -> X -> Real}
-    (hconv : forall i, MapCInfConvergenceOnCompacts U (fun k => a k i) (ainf i))
+    (hconv : forall i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => a k i) (ainf i))
     (hc : forall k i, ContDiffOn Real (∞ : WithTop ℕ∞) (a k i) U)
     (hcinf : forall i, ContDiffOn Real (∞ : WithTop ℕ∞) (ainf i) U)
     (i0 : ι)
@@ -136,10 +136,10 @@ theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
     (hnn : forall k z, z ∈ U -> forall i, 0 <= a k i z)
     (hcover : forall k z, z ∈ U -> exists i, a k i z = 1)
     (i : ι) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => rawWeights (cutRaw (a k i0) (a k) i0) z i)
       (fun z => rawWeights (cutRaw (ainf i0) ainf i0) z i) := by
-  have hraw : forall j, MapCInfConvergenceOnCompacts U
+  have hraw : forall j, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => cutRaw (a k i0) (a k) i0 j)
       (cutRaw (ainf i0) ainf i0 j) :=
     fun j => cutRaw_convergence hU hconv hc hcinf i0 j
@@ -160,7 +160,7 @@ theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
     have hsum : Filter.Tendsto
         (fun k => ∑ j, cutRaw (a k i0) (a k) i0 j z) Filter.atTop
         (nhds (∑ j, cutRaw (ainf i0) ainf i0 j z)) :=
-      tendsto_finsetSum Finset.univ fun j _ => tendsto_of_cInf (hraw j) hz
+      tendsto_finsetSum Finset.univ fun j _ => Analysis.Calculus.MapConvergence.tendsto_of_cInf (hraw j) hz
     have hhalf : (1 / 2 : Real) <= ∑ j, cutRaw (ainf i0) ainf i0 j z :=
       ge_of_tendsto hsum (Filter.Eventually.of_forall fun k =>
         cutRaw_sum_half (hbase k z hz) (hnn k z hz) (hcover k z hz))
@@ -168,5 +168,5 @@ theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
   exact rawWeights_convergence hU (by norm_num : (0 : Real) < 1 / 4)
     hraw hrawc hrawcinf hlow hlowinf i
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights

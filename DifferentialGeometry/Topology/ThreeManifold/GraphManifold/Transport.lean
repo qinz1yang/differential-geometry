@@ -27,8 +27,8 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
-def BoundaryTori.transport {W W' : CompactCarrier.{u}} {n : ℕ}
-    (T : BoundaryTori W n) (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) : BoundaryTori W' n where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.transport {W W' : CompactCarrier.{u}} {n : ℕ}
+    (T : Geometrization.GraphPresentation.BoundaryTori W n) (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) : Geometrization.GraphPresentation.BoundaryTori W' n where
   collar i := (T.collar i).trans e.toPartialDiffeomorph
   source_eq i := by
     change (T.collar i).source ∩ (T.collar i) ⁻¹' univ = halfCollarSource
@@ -55,9 +55,9 @@ def openImageDiffeomorph {W W' : CompactCarrier.{u}}
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp (e.contMDiff.comp contMDiff_subtype_val)
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp (e.symm.contMDiff.comp contMDiff_subtype_val)
 
-def RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
-    (G : RawGraphPresentation W) (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier)
-    (he : e.preservesOrientation W.orientation W'.orientation) : RawGraphPresentation W' where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
+    (G : Geometrization.GraphPresentation.RawGraphPresentation W) (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier)
+    (he : e.preservesOrientation W.orientation W'.orientation) : Geometrization.GraphPresentation.RawGraphPresentation W' where
   cutCarrier := G.cutCarrier
   components := G.components
   fibration := G.fibration
@@ -68,7 +68,7 @@ def RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
   external_exhausted := by
     rw [← e.image_boundary (by simp), G.external_exhausted]
     ext x
-    simp only [BoundaryTori.image, mem_image, mem_iUnion, mem_range]
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_image, mem_iUnion, mem_range]
     constructor
     · rintro ⟨_, ⟨i, y, rfl⟩, rfl⟩
       exact ⟨i, y, rfl⟩

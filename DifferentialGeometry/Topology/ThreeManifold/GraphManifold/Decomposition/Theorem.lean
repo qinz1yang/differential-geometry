@@ -13,9 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -24,12 +23,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem exists_sphereStep [ConnectedSpace W.Carrier] (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hμ : 0 < D.sphereMeasure) :
     ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-      Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
       Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
         (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
       ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -43,11 +42,11 @@ theorem exists_sphereStep [ConnectedSpace W.Carrier] (hnz : ∀ k C, D.vertex k 
 end DecompositionCertificate
 
 theorem exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
-    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : BoundaryTori W n}
+    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) (hprod : D.RimProduct) :
-    Nonempty (RawGraphPresentation W) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-        DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) :=
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0) :=
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_of_steps
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
     DecompositionCertificate.exists_sphereRecursionStep

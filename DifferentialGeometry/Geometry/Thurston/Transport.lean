@@ -25,20 +25,20 @@ variable {E F H K M N : Type*}
 omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem CoordinateModelAtlas.pullback {g : SmoothRiemannianMetric J N}
     {k : CoordinateModel} (hg : CoordinateModelAtlas g k) (f : M ≃ₘ⟮I, J⟯ N) :
-    CoordinateModelAtlas (Diffeomorph.pullbackMetricCross g f) k := by
-  have hmodel : ModelAtlas (Diffeomorph.pullbackMetricCross g f) (coordinateModelMetric k) := by
+    CoordinateModelAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) k := by
+  have hmodel : ModelAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) (coordinateModelMetric k) := by
     refine ModelAtlas.pullback_of_localDiffeomorph
       ((coordinateModelAtlas_iff_modelAtlas g k (coordinateModelMetric k)
         (coordinateModelMetric_inner k)).mp hg) f.isLocalDiffeomorph ?_
     intro x v w
-    exact (Diffeomorph.pullbackMetricCross_inner g f x v w).symm
-  exact (coordinateModelAtlas_iff_modelAtlas (Diffeomorph.pullbackMetricCross g f) k
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g f x v w).symm
+  exact (coordinateModelAtlas_iff_modelAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) k
     (coordinateModelMetric k) (coordinateModelMetric_inner k)).mpr hmodel
 
 omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem HasThurstonAtlas.pullback {g : SmoothRiemannianMetric J N}
     {k : ThurstonModel} (hg : HasThurstonAtlas g k) (f : M ≃ₘ⟮I, J⟯ N) :
-    HasThurstonAtlas (Diffeomorph.pullbackMetricCross g f) k := by
+    HasThurstonAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f) k := by
   cases k <;> first | exact ModelAtlas.pullback hg f | exact CoordinateModelAtlas.pullback hg f
 
 variable [SigmaCompactSpace M] [SigmaCompactSpace N]
@@ -46,13 +46,13 @@ variable [SigmaCompactSpace M] [SigmaCompactSpace N]
 def GeometricStructure.pullback [I.Boundaryless] (G : GeometricStructure J N)
     (f : M ≃ₘ⟮I, J⟯ N) : GeometricStructure I M where
   model := G.model
-  metric := Diffeomorph.pullbackMetricCross G.metric f
+  metric := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G.metric f
   complete := DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
     G.complete f
   atlas := G.atlas.pullback f
   hyperbolic_finite_volume := by
     intro hk
-    rw [Integral.Measure.riemannianVolumeMeasure_pullback_cross]
+    rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross]
     let : MeasurableSpace M := borel M
     let : MeasurableSpace N := borel N
     let : BorelSpace M := ⟨rfl⟩
@@ -63,10 +63,10 @@ def GeometricStructure.pullback [I.Boundaryless] (G : GeometricStructure J N)
 theorem GeometricStructure.pullback_spec [I.Boundaryless] (G : GeometricStructure J N)
     (f : M ≃ₘ⟮I, J⟯ N) :
     (G.pullback f).model = G.model ∧
-      (G.pullback f).metric = Diffeomorph.pullbackMetricCross G.metric f ∧
+      (G.pullback f).metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G.metric f ∧
       RiemannianMetricComplete (G.pullback f).metric ∧
       ((G.pullback f).model = .hyperbolic →
-        Integral.Measure.riemannianVolumeMeasure I M (G.pullback f).metric Set.univ < ⊤) :=
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (G.pullback f).metric Set.univ < ⊤) :=
   ⟨rfl, rfl, (G.pullback f).complete, (G.pullback f).hyperbolic_finite_volume⟩
 
 end DifferentialGeometry.Geometry

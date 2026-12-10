@@ -108,7 +108,7 @@ theorem ContDiffOn.addHaar_image_eq_zero_of_finrank_lt [SecondCountableTopology 
       _ ≤ (Module.finrank ℝ E : ℝ≥0∞) :=
         (dimH_mono (subset_univ s)).trans_eq (Real.dimH_univ_eq_finrank E)
       _ < (Module.finrank ℝ F : ℝ≥0∞) := by exact_mod_cast hdim
-  exact DifferentialGeometry.MeasureTheory.addHaar_eq_zero_of_dimH_lt μ hlt
+  exact DifferentialGeometry.Analysis.Integration.Measure.addHaar_eq_zero_of_dimH_lt μ hlt
 
 theorem volume_le_of_subset_slab {n : ℕ}
     (V : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (hV : V ≠ ⊤)
@@ -274,7 +274,7 @@ private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 
     {f : E → EuclideanSpace ℝ (Fin n)}
     {s : Set E} {C : ℝ≥0}
     (hf : HolderOnWith C (m + 1) f s) : volume (f '' s) = 0 := by
-  apply DifferentialGeometry.MeasureTheory.addHaar_eq_zero_of_dimH_lt volume
+  apply DifferentialGeometry.Analysis.Integration.Measure.addHaar_eq_zero_of_dimH_lt volume
   rw [finrank_euclideanSpace_fin]
   have hdim : dimH s ≤ (m : ℝ≥0∞) := by
     exact (dimH_mono (subset_univ s)).trans_eq

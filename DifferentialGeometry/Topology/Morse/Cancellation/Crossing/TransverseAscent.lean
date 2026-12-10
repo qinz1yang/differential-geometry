@@ -11,13 +11,13 @@ set_option autoImplicit false
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Crossing
 
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 noncomputable section
 
-namespace CrossField
+
 
 section BandAnalysis
 
@@ -871,8 +871,8 @@ theorem exists_reflection_ascent {N : E → ℝ} {a : E → Ea} {b : E → Eb} {
 
 end BandAnalysis
 
-end CrossField
+
 
 end
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.Morse.Cancellation.Crossing

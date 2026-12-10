@@ -102,12 +102,10 @@ end DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Set Filter _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped _root_.Topology Manifold ContDiff BigOperators
 
 section ChartRiemann
@@ -129,7 +127,7 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
         chartInvGramMatrix (I := I) g α x m d *
           metricRm04At (I := I) g x
             (fun k : Fin 4 =>
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                 (![a, b, c, d] k) x) := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -137,11 +135,11 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
   have hterm : ∀ d : Fin (Module.finrank Real E),
       metricRm04At (I := I) g x
           (fun k : Fin 4 =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
               (![a, b, c, d] k) x) =
         ∑ l : Fin (Module.finrank Real E),
           chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l := by
     intro d
     have h := coord_eq (I := I) g α ![a, b, c, d] hx
     simpa only [Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -149,7 +147,7 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
   have hGram : ∀ l : Fin (Module.finrank Real E),
       (∑ d : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g α x m d *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l) =
         if l = m then 1 else 0 := by
     intro l
     have hmul := congrFun (congrFun
@@ -170,27 +168,27 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
           chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
             (∑ d : Fin (Module.finrank Real E),
               chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l) := by
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [hGram l]
     _ = ∑ l : Fin (Module.finrank Real E),
           ∑ d : Fin (Module.finrank Real E),
             chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
               (chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l) := by
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [Finset.mul_sum]
     _ = ∑ d : Fin (Module.finrank Real E),
           ∑ l : Fin (Module.finrank Real E),
             chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
               (chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) :=
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l) :=
         Finset.sum_comm
     _ = ∑ d : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g α x m d *
             (∑ l : Fin (Module.finrank Real E),
               chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x d l) := by
         refine Finset.sum_congr rfl fun d _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun l _ => by ring
@@ -198,7 +196,7 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
           chartInvGramMatrix (I := I) g α x m d *
             metricRm04At (I := I) g x
               (fun k : Fin 4 =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                   (![a, b, c, d] k) x) := by
         refine Finset.sum_congr rfl fun d _ => ?_
         rw [hterm d]
@@ -218,7 +216,7 @@ theorem chartGramOnE_sum_eq_inner
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {t : ℝ}
     (hγ : γ t ∈ (trivializationAt E (TangentSpace I) α).baseSet) (A B : E) :
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
           chartCoord (E := E) i A * chartCoord (E := E) j B) =
       g.inner (γ t)
         ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ t) A)
@@ -227,9 +225,9 @@ theorem chartGramOnE_sum_eq_inner
   rw [inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α A B]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   have hsrc : γ t ∈ (extChartAt I α).source := by
-    rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     rwa [TangentBundle.trivializationAt_baseSet] at hγ
-  rw [chartGramOnE_def, chartCurve_def, (extChartAt I α).left_inv hsrc]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, chartCurve_def, (extChartAt I α).left_inv hsrc]
 
 end ChartGram
 

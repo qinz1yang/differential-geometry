@@ -13,10 +13,10 @@ noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 universe u
 
@@ -82,13 +82,13 @@ theorem extendedCuspMap_local :
   · have hp : p.val ∈ d.toPartialDiffeomorph.source := by
       rw [d.toPartialDiffeomorph_source]
       exact ⟨trivial, p.property.2, h.trans (half_lt_self d.radius_pos)⟩
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _
       (d.toPartialDiffeomorph.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞ hp)
     filter_upwards [d.toPartialDiffeomorph.open_source.mem_nhds hp] with q hq
     rw [d.toPartialDiffeomorph_source] at hq
     exact extendedCuspMap_eq_collar T i d hd hq.2
   · have hp : 0 < p.val.2 := by linarith [d.radius_pos, not_lt.mp h]
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _
       ((realCuspChart T i).isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
         (realCuspChart_mem_source T i hp))
     filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hp] with q hq
@@ -233,4 +233,4 @@ theorem exists_cuspEndChart : Nonempty (CuspEndChart T i) := by
 def cuspEndChart : CuspEndChart T i :=
   Classical.choice (exists_cuspEndChart T i)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

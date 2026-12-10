@@ -28,7 +28,7 @@ theorem quasiIso_smallChainMap_of_interior_cover
     (hU : ∀ x : X, ∃ i, x ∈ interior (U i)) :
     QuasiIso (smallChainMap X U R) := by
   let := mono_smallChainMap X U R
-  apply DifferentialGeometry.HomologicalComplex.quasiIso_of_eventually_in_image
+  apply DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_of_eventually_in_image
     (smallChainMap X U R) (smallSingularSubdivision X U R)
     (End.of (singularSubdivision R X))
     (smallSingularSubdivision_inclusion X U R).symm
@@ -126,7 +126,7 @@ theorem quasiIso_relativeChainMap_of_interior_cover {s t : Set X}
     quasiIso_smallChainMap_of_interior_cover X (twoSetFamily X s t) R hcov
   have hab : j ≫ I = 𝟙 _ ≫ relativeInclusion X t R := by simpa using hjI
   let q' := cokernel.map j (relativeInclusion X t R) (𝟙 _) I hab
-  have : QuasiIso q' := DifferentialGeometry.HomologicalComplex.quasiIso_cokernel_map
+  have : QuasiIso q' := DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_cokernel_map
     j (relativeInclusion X t R) (𝟙 _) I hab (quasiIso_of_isIso (𝟙 _)) hI
   have heq : relativeChainMap R
       (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X)))

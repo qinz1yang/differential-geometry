@@ -9,19 +9,18 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
+
+
 
 open _root_.Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Operator
 
 universe u uE uH
@@ -33,7 +32,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 variable {g : Real → SmoothRiemannianMetric I M}
 variable {tau0 : Real}
 
@@ -83,7 +82,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
     (V W : ∀ tau, TangentSpace I (gamma tau))
     (hgamma_cont : ContinuousAt gamma tau0)
     (hgamma_chart :
-      DifferentiableAt Real (chartCurve (I := I) (gamma tau0) gamma) tau0)
+      DifferentiableAt Real (AlongCurve.chartCurve (I := I) (gamma tau0) gamma) tau0)
     (hV : DifferentiableAt Real (chartRepAt (I := I) gamma V tau0) tau0)
     (hW : DifferentiableAt Real (chartRepAt (I := I) gamma W tau0) tau0)
     (hmetric : DifferentiableAt Real
@@ -102,13 +101,13 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
   classical
   set alpha : M := gamma tau0 with halpha
   set e := trivializationAt E (TangentSpace I : M → Type _) alpha with he
-  set b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E with hb
-  set u : Real → E := chartCurve (I := I) alpha gamma with hu
+  set b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E with hb
+  set u : Real → E := AlongCurve.chartCurve (I := I) alpha gamma with hu
   set Vrep : Real → E := chartRepAt (I := I) gamma V tau0 with hVrep
   set Wrep : Real → E := chartRepAt (I := I) gamma W tau0 with hWrep
   set Q : Real × Real → Real := fun p =>
     ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-      chartGramOnE (I := I) (g (φ p.1)) alpha i j (u p.2) *
+      Coordinates.chartGramOnE (I := I) (g (φ p.1)) alpha i j (u p.2) *
         chartCoord (E := E) i (Vrep p.2) * chartCoord (E := E) j (Wrep p.2)
     with hQ
   have hu0 : u tau0 ∈ (extChartAt I alpha).target := by
@@ -129,7 +128,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
   have hentry : ∀ i j : Fin (Module.finrank Real E),
       DifferentiableAt Real
         (fun q : Real × E =>
-          chartGramOnE (I := I) (g q.1) alpha i j q.2)
+          Coordinates.chartGramOnE (I := I) (g q.1) alpha i j q.2)
         (φ tau0, u tau0) := by
     intro i j
     have hcompOn := hg.frameCompSmooth (e.localFrame b) hframe i j
@@ -191,7 +190,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
             (e.localFrame b i ((extChartAt I alpha).symm q.2))
             (e.localFrame b j ((extChartAt I alpha).symm q.2))) =ᶠ[nhds (φ tau0, u tau0)]
         (fun q : Real × E =>
-          chartGramOnE (I := I) (g q.1) alpha i j q.2) := by
+          Coordinates.chartGramOnE (I := I) (g q.1) alpha i j q.2) := by
       filter_upwards [htarget] with q hq
       have hxsrc : (extChartAt I alpha).symm q.2 ∈ (extChartAt I alpha).source :=
         (extChartAt I alpha).map_target hq
@@ -199,11 +198,11 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
         rw [he, TangentBundle.trivializationAt_baseSet]
         rw [← extChartAt_source_eq_chartAt_source (I := I)]
         exact hxsrc
-      rw [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      rw [Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
         e.localFrame_apply_of_mem_baseSet b hxbase,
         e.localFrame_apply_of_mem_baseSet b hxbase]
       simp only [e, b, Bundle.Trivialization.basisAt, Module.Basis.map_apply,
-        Trivialization.linearEquivAt_symm_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber,
+        Trivialization.linearEquivAt_symm_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber,
         Trivialization.symmL_apply _ hxbase]
     rw [← mdifferentiableAt_iff_differentiableAt, modelWithCornersSelf_prod,
       ← chartedSpaceSelf_prod]
@@ -242,7 +241,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
       (tau0, tau0) hWpair
     change DifferentiableAt Real
       ((((fun q : Real × E =>
-        chartGramOnE (I := I) (g q.1) alpha i j q.2) ∘
+        Coordinates.chartGramOnE (I := I) (g q.1) alpha i j q.2) ∘
           fun p : Real × Real => (φ p.1, u p.2)) *
         ((chartCoordCLM (E := E) i) ∘ fun p : Real × Real => Vrep p.2)) *
         ((chartCoordCLM (E := E) j) ∘ fun p : Real × Real => Wrep p.2))
@@ -272,9 +271,9 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
       inner_eq_chartGramOnE_bilinear_on_baseSet (I := I)
         (g (φ s)) alpha (Vrep s) (Wrep s)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [chartGramOnE_def, hinv]
+    rw [Coordinates.chartGramOnE_def, hinv]
   have hspace :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.metric_compat_hasDerivAt_inner_of_chartCurveDeriv
+    DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.metric_compat_hasDerivAt_inner_of_chartCurveDeriv
       (I := I) (g (φ tau0)) gamma V W tau0
       hgamma_cont hgamma_chart hV hW
   have hspaceQ : HasDerivAt (fun s : Real => Q (tau0, s))
@@ -301,7 +300,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
       inner_eq_chartGramOnE_bilinear_on_baseSet (I := I)
         (g (φ tau0)) alpha (Vrep s) (Wrep s)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [chartGramOnE_def, hinv]
+    rw [Coordinates.chartGramOnE_def, hinv]
   have hmetricDeriv : HasDerivAt
       (fun u : Real => (g u).inner (gamma tau0) (V tau0) (W tau0))
       (deriv (fun u : Real => (g u).inner (gamma tau0) (V tau0) (W tau0))
@@ -327,14 +326,14 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
         rw [extChartAt_source_eq_chartAt_source (I := I)]
         exact mem_chart_source H (gamma tau0))
     change (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-      chartGramOnE (I := I) (g (φ s)) alpha i j (u tau0) *
+      Coordinates.chartGramOnE (I := I) (g (φ s)) alpha i j (u tau0) *
         chartCoord (E := E) i (Vrep tau0) * chartCoord (E := E) j (Wrep tau0)) =
       (g (φ s)).inner (gamma tau0) (V tau0) (W tau0)
     rw [← hVr, ← hWr,
       inner_eq_chartGramOnE_bilinear_on_baseSet (I := I)
         (g (φ s)) alpha (Vrep tau0) (Wrep tau0)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [chartGramOnE_def, hinv]
+    rw [Coordinates.chartGramOnE_def, hinv]
   have hQdiag := hasDerivAt_diag Q tau0 hQdiff htimeQ hspaceQ
   exact (hQdiag.congr_of_eventuallyEq hdiagEq).congr_deriv (by ring)
 
@@ -342,7 +341,7 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [T2Space M] [SigmaCompactSpace M] in
 theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve
-    {D : RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g)
     {φ : Real → Real} {c : Real} (hφ : HasDerivAt φ c tau0)
     (ht : φ tau0 ∈ D.regular)
@@ -366,15 +365,15 @@ theorem MetricFamilySmoothOn.hasDerivAt_inner_along_curve
       tau0 := by
   have hgamma_cont : ContinuousAt gamma tau0 := hgamma.continuousAt
   have hgamma_chart : DifferentiableAt Real
-      (chartCurve (I := I) (gamma tau0) gamma) tau0 := by
+      (AlongCurve.chartCurve (I := I) (gamma tau0) gamma) tau0 := by
     exact ((mdifferentiableAt_extChartAt
       (I := I) (x := gamma tau0) (mem_chart_source H (gamma tau0))).comp
         tau0 hgamma).differentiableAt
   exact MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart hg hφ ht gamma V W
     hgamma_cont hgamma_chart hV hW hmetric
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

@@ -15,9 +15,9 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -383,7 +383,7 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
     have he := σ.etaOne_of_wallOne hx hy
     refine Or.inr ⟨hd, ?_, ?_, ?_⟩
     · rw [σ.discOne_of_wallOne hx hz.1]
-      simp only [discAngle, ofReal_im, halfArg_zero, abs_zero]
+      simp only [discAngle, ofReal_im, Analysis.Complex.halfArg_zero, abs_zero]
       exact σ.foldPhiA_pos h₁ h₂
     · linarith [σ.two_width_le_cuspZeroHeight_of_wallOne hx hz.1, σ.two_width_gt_foldH hθ]
     · by_cases h1 : σ.etaOne z < σ.foldH
@@ -505,7 +505,7 @@ theorem foldE_wall_zero_re {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.
   rcases lt_or_ge (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h | h
   · rw [σ.foldE_of_zero h, cornerZero, angleHole,
       timeCutoff_eq_one_of_le σ.foldA₀_lt_foldB₀ (by rw [horoX_eq, hx]; simp; linarith [σ.foldB₀_neg]),
-      angleZeroHole, hbz, halfArg_zero]
+      angleZeroHole, hbz, Analysis.Complex.halfArg_zero]
     simp only [one_mul, sub_self, zero_mul, add_zero, ofReal_zero, Complex.exp_zero, mul_one]
     rw [add_re, ofReal_re]
     norm_num
@@ -519,7 +519,7 @@ theorem foldE_wall_zero_re {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.
       have := σ.blendFn_le_of_wallZero hz.1 hx.le (by rw [σ.etaTwo_eq_of_cusp hθ, h0]; exact hle)
       linarith
     rw [σ.foldE_of_inf hθ h₁ h h1 hL, cornerInfW, angleInfW, σ.blendWeight_eq_zero hb,
-      angleZeroInf, hbz, halfArg_zero]
+      angleZeroInf, hbz, Analysis.Complex.halfArg_zero]
     simp only [sub_zero, one_mul, zero_mul, add_zero, ofReal_zero, Complex.exp_zero, mul_one,
       ofReal_re]
     linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -544,7 +544,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
   have hr0 : 0 ≤ r := div_nonneg (by linarith) (by linarith)
   have hwall : σ.wallOne z = 0 := by rw [wallOne, hdisc, ofReal_im]
   have hangle : discAngle (σ.discOne z) = 0 := by
-    rw [hdisc]; simp [discAngle, halfArg_zero]
+    rw [hdisc]; simp [discAngle, Analysis.Complex.halfArg_zero]
   by_cases ha : σ.etaOne z < σ.foldA₁
   · simp only [foldE, not_lt.2 h0.le, ha, ↓reduceIte]
     rw [apexBefore, hdisc, conj_ofReal]
@@ -560,7 +560,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
     have hΘ : σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleCone, angleConeBlend, coneLambda, hangle,
         timeCutoff_eq_zero_of_le hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
-        σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
+        σ.bridgeOne_im_of_wallOne hwall, Analysis.Complex.negHalfArg_zero]
       ring
     rw [cornerCone, hΘ, Complex.exp_pi_mul_I]
     simp only [mul_neg, mul_one, add_re, neg_re, ofReal_re]
@@ -577,7 +577,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
         rw [he]; exact Geometry.Hyperbolic.im_le_cuspZeroHeight hz.1)
       linarith
     rw [σ.foldE_of_inf hθ h₁ h0.le h1 hL, cornerInfW, angleInfW, σ.blendWeight_eq_one hb,
-      angleOneInf, σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
+      angleOneInf, σ.bridgeOne_im_of_wallOne hwall, Analysis.Complex.negHalfArg_zero]
     simp only [sub_self, zero_mul, one_mul, zero_add, Complex.exp_pi_mul_I, mul_neg, mul_one,
       neg_re, ofReal_re]
     linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -650,7 +650,7 @@ theorem foldE_wall_two_re {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.p
       coneProfile σ.constK σ.foldH := hS.2
     have hΘ : σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = 0 := by
       rw [angleCone, angleConeBlend, coneLambda, hφθ,
-        timeCutoff_eq_one_of_le hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoCone, hbt, halfArg_zero]
+        timeCutoff_eq_one_of_le hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoCone, hbt, Analysis.Complex.halfArg_zero]
       have : Real.pi - (p : ℝ) * σ.θ₁ = 0 := by rw [mul_comm, hpθ]; ring
       rw [this]
       ring
@@ -665,6 +665,6 @@ theorem foldE_wall_two_re {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.p
 
 end Values
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

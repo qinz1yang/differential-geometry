@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 namespace DifferentialGeometry.Geometry
 
@@ -31,8 +31,8 @@ def isTotallyConvex (g : SmoothRiemannianMetric I M) (A : Set M) : Prop :=
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem IsTotallyConvex.isPreconnected
     {g : SmoothRiemannianMetric I M} (hcomplete : RiemannianMetricComplete (I := I) g)
     {A : Set M} (hA : isTotallyConvex g A) : IsPreconnected A := by
@@ -76,8 +76,8 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.IsTotallyConvex
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

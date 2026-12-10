@@ -6,7 +6,6 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,8 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -38,10 +37,10 @@ def ricciVariationFromConnectionRHSInFrame
     (∑ k : Idx, nablaGammaDt t x i k k j)
 
 def RicciVariationFormulaInFrameOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     HasDerivWithinAt
       (fun s : Real => ricciCompInFrame (I := I) S frame s x i j)
@@ -51,11 +50,11 @@ def RicciVariationFormulaInFrameOn
       (t : Real)
 
 def RicciVariationFormulaInFrameOnLocal
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall i j : Idx,
       HasDerivWithinAt
@@ -66,13 +65,13 @@ def RicciVariationFormulaInFrameOnLocal
         (t : Real)
 
 def RicciEvolutionEquationInFrameOnLocal
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall i j : Idx,
       HasDerivWithinAt
@@ -85,9 +84,9 @@ def RicciEvolutionEquationInFrameOnLocal
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciVariationFormulaInFrameOn_of_local_cover
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hcover : forall x : M, x ∈ u)
@@ -499,7 +498,7 @@ private theorem metricTrace_deriv_eq_sum
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -517,7 +516,7 @@ theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
           gInv t y k l * nablaRic t y k j l)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x k a l)) =
       ∑ k : Idx, ∑ l : Idx,
@@ -526,7 +525,7 @@ theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
             (I := I) S frame hframe nablaRic t x d k j l := by
   classical
   let Γ : Idx → Idx → Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
       (S.connection t) frame hframe x d low up
   let G : Idx → Idx → Real := fun k l => gInv t x k l
   let dG : Idx → Idx → Real := fun k l =>
@@ -559,7 +558,7 @@ theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -577,7 +576,7 @@ theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
           gInv t y k l * nablaRic t y j k l)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x a k l)) =
       ∑ k : Idx, ∑ l : Idx,
@@ -586,7 +585,7 @@ theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
             (I := I) S frame hframe nablaRic t x d j k l := by
   classical
   let Γ : Idx → Idx → Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
       (S.connection t) frame hframe x d low up
   let G : Idx → Idx → Real := fun k l => gInv t x k l
   let dG : Idx → Idx → Real := fun k l =>
@@ -619,7 +618,7 @@ theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -637,7 +636,7 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
           gInv t y k l * nablaRic t y l k j)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x l k a)) =
       ∑ k : Idx, ∑ l : Idx,
@@ -646,7 +645,7 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
             (I := I) S frame hframe nablaRic t x d l k j := by
   classical
   let Γ : Idx → Idx → Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
       (S.connection t) frame hframe x d low up
   let G : Idx → Idx → Real := fun k l => gInv t x k l
   let dG : Idx → Idx → Real := fun k l =>

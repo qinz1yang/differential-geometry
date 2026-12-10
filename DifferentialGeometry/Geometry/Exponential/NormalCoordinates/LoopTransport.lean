@@ -14,12 +14,11 @@ noncomputable section
 open Bundle Function Manifold Set TopologicalSpace
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -47,7 +46,7 @@ theorem exists_loopRadialPath_lift
     ∃ η : ℝ → E, isLiftOn (framedExpMap g p)
       (loopRadialPath g p hdom c z).extend (Metric.ball (0 : E) R) 0 0 1 η := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g := by
     intro x v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
@@ -259,7 +258,7 @@ theorem pathELength_loopTransport_comp
   let gPull := localPullMetric g f hf
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : U → Type _) := ⟨gPull.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g := by
     intro x v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
@@ -386,4 +385,4 @@ theorem loopTransport_ne_of_lift_end_ne
     (DifferentialGeometry.Geometry.Metric.lift_end_eq_zero_of_fixed
       (F := F) (U := Metric.ball (0 : E) R) Metric.isOpen_ball hloc hA hB hP hQ hp hQ1)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

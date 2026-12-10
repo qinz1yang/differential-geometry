@@ -12,14 +12,14 @@ open scoped Topology Manifold ContDiff
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,8 +30,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem not_conj_of_min_len
     [PseudoEMetricSpace M]
@@ -39,7 +39,7 @@ theorem not_conj_of_min_len
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : E)
     (hunit :
       g.inner p
@@ -51,12 +51,12 @@ theorem not_conj_of_min_len
       η 0 = p →
       η L = intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u) L →
-      arcLength (I := I) g
+      Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u)) 0 L ≤
-        arcLength (I := I) g η 0 L)
+        Curve.arcLength (I := I) g η 0 L)
     {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) L) :
-    ¬ IsConjVec (I := I) g hEnorm p (c • u) := by
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p (c • u) := by
   classical
   let eP : TangentSpace I p ≃L[ℝ] E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) p
@@ -71,7 +71,7 @@ theorem not_conj_of_min_len
     exact hunit
   intro hconj
   obtain ⟨z, hz, hJc_raw⟩ :=
-    conjVec_jacobi_at (I := I) g hEnorm p u hc.1.ne' hconj
+    ConjugatePoint.conjVec_jacobi_at (I := I) g hEnorm p u hc.1.ne' hconj
   let f : ℝ → ℝ → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from u + s • z) t
@@ -86,7 +86,7 @@ theorem not_conj_of_min_len
   let DJ : ∀ t : ℝ, TangentSpace I (γ t) :=
     fun t => covDerivAlong (I := I) g γ J t
   have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := by
-    have hvar := intrinsicVar_smooth (I := I) g hEnorm p u 0
+    have hvar := Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p u 0
     have hincl : ContMDiff 𝓘(ℝ, ℝ)
         (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ (fun t : ℝ => ((0 : ℝ), t)) :=
       contMDiff_const.prodMk contMDiff_id
@@ -108,19 +108,19 @@ theorem not_conj_of_min_len
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
         (fun q : ℝ × ℝ => f q.1 q.2) := by
     simpa only [f] using
-      intrinsicVar_smooth (I := I) g hEnorm p u z
+      Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p u z
   have hJ_bundle : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t => TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) (γ t) (J t)) := by
     simpa only [γ, J] using
-      varField_smooth (I := I) f hf_infty
-  have hJacobian : IsJacobiAlong (I := I) g γ J := by
+      Variation.Field.varField_smooth (I := I) f hf_infty
+  have hJacobian : Variation.Jacobi.IsJacobiAlong (I := I) g γ J := by
     rw [hγ]
     simpa only [J, f] using
-      intrinsic_jacobi (I := I) g hEnorm p u z
+      Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p u z
   have hJ0 : J 0 = 0 := by
     simpa only [γ, f, J, zero_smul, add_zero] using
-      jacobiVar_zero (I := I) g hEnorm p u z
+      ConjugatePoint.jacobiVar_zero (I := I) g hEnorm p u z
   have hJc : J c = 0 := by
     simpa only [γ, f, J] using hJc_raw
   have hunit0 :
@@ -162,7 +162,7 @@ theorem not_conj_of_min_len
       filter_upwards with t
       rfl
     have htransport :=
-      covDerivAlong_congr_curve (I := I) g J
+      Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g J
         (fun t : ℝ =>
           show TangentSpace I
               (intrinsicGeodesic (I := I) g hEnorm p
@@ -174,7 +174,7 @@ theorem not_conj_of_min_len
               0 (1 : ℝ))
         hcurve_ev hfield_ev
     exact htransport.trans
-      (intrinsic_jacobi_d0 (I := I) g hEnorm p u z)
+      (Exponential.Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p u z)
   have hDJ0_ne : DJ 0 ≠ 0 := by
     intro hzero
     apply hz
@@ -184,8 +184,8 @@ theorem not_conj_of_min_len
       ∀ η : ℝ → M,
         ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc 0 L) →
         η 0 = γ 0 → η L = γ L →
-        arcLength (I := I) g γ 0 L ≤
-          arcLength (I := I) g η 0 L := by
+        Curve.arcLength (I := I) g γ 0 L ≤
+          Curve.arcLength (I := I) g η 0 L := by
     intro η hη hη0 hηL
     have hη0' : η 0 = p := hη0.trans (by
       rw [hγ]
@@ -195,13 +195,13 @@ theorem not_conj_of_min_len
         η L = intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u) L := hηL.trans (by rw [hγ])
     simpa only [hγ] using hmin η hη hη0' hηL'
-  exact jacobi_field_ne_zero_of_minimising_geodesic (I := I) g γ J
+  exact SecondVariation.jacobi_field_ne_zero_of_minimising_geodesic (I := I) g γ J
     hγ_smooth hJ_bundle.contMDiffOn isOpen_univ (subset_univ _)
     (hgeo.isGeodesicOn (Icc 0 L)) (fun t _ => hJacobian t)
     hunit0 hminγ hc hJ0 hDJ0_ne hJc
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem not_conj_of_min
     [PseudoEMetricSpace M]
@@ -209,7 +209,7 @@ theorem not_conj_of_min
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : E)
     (hunit :
       g.inner p
@@ -220,16 +220,16 @@ theorem not_conj_of_min
       η 0 = p →
       η 1 = intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u) 1 →
-      arcLength (I := I) g
+      Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u)) 0 1 ≤
-        arcLength (I := I) g η 0 1)
+        Curve.arcLength (I := I) g η 0 1)
     {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
-    ¬ IsConjVec (I := I) g hEnorm p (c • u) :=
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p (c • u) :=
   not_conj_of_min_len (I := I) g hEnorm p u hunit 1
     hmin hc
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints

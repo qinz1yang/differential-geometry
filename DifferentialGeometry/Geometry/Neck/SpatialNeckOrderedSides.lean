@@ -14,9 +14,9 @@ open Manifold Set Topology
 open scoped Manifold ContDiff _root_.Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-private local instance orderedSidesSphereConnected : ConnectedSpace SpatialNeckSphere := by
+private local instance orderedSidesSphereConnected : ConnectedSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere := by
   apply Subtype.connectedSpace
   apply isConnected_sphere
   · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
@@ -31,39 +31,39 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance orderedSidesC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-structure SpatialNeckSideData {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-    {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon) where
+structure SpatialNeckSideData {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+    {p : N} {epsilon : ℝ} (W : SpatialNeck.SpatialNeckWitness h yStar p epsilon) where
   lower : ℝ → Set N
   upper : ℝ → Set N
   slice_spec : ∀ s : ℝ, |s| < epsilon⁻¹ + 1 →
     IsConnected (lower s) ∧ IsConnected (upper s) ∧
       IsOpen (lower s) ∧ IsOpen (upper s) ∧ Disjoint (lower s) (upper s) ∧
-      lower s ∪ upper s = (W.embedding '' {x : spatialNeckBuffer epsilon | x.val.2 = s})ᶜ ∧
+      lower s ∪ upper s = (W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | x.val.2 = s})ᶜ ∧
       IsCompact (closure (lower s)) ∧ ¬ IsCompact (closure (upper s)) ∧
-      closure (lower s) = lower s ∪ W.embedding '' {x : spatialNeckBuffer epsilon | x.val.2 = s} ∧
+      closure (lower s) = lower s ∪ W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | x.val.2 = s} ∧
       interior (closure (lower s)) = lower s ∧
-      frontier (lower s) = W.embedding '' {x : spatialNeckBuffer epsilon | x.val.2 = s} ∧
-      frontier (upper s) = W.embedding '' {x : spatialNeckBuffer epsilon | x.val.2 = s}
+      frontier (lower s) = W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | x.val.2 = s} ∧
+      frontier (upper s) = W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | x.val.2 = s}
   negative : ∀ s : ℝ, |s| < epsilon⁻¹ + 1 →
-    ∀ x : spatialNeckBuffer epsilon, x.val.2 < s → W.embedding x ∈ lower s
+    ∀ x : SpatialNeck.spatialNeckBuffer epsilon, x.val.2 < s → W.embedding x ∈ lower s
   positive : ∀ s : ℝ, |s| < epsilon⁻¹ + 1 →
-    ∀ x : spatialNeckBuffer epsilon, s < x.val.2 → W.embedding x ∈ upper s
+    ∀ x : SpatialNeck.spatialNeckBuffer epsilon, s < x.val.2 → W.embedding x ∈ upper s
   ordered_band : ∀ s t : ℝ, |s| < epsilon⁻¹ + 1 → |t| < epsilon⁻¹ + 1 → s < t →
     closure (lower s) ⊆ lower t ∧
       closure (lower t) = closure (lower s) ∪
-        W.embedding '' {x : spatialNeckBuffer epsilon | s ≤ x.val.2 ∧ x.val.2 ≤ t} ∧
-      (W.embedding '' {x : spatialNeckBuffer epsilon | s ≤ x.val.2 ∧ x.val.2 ≤ t})ᶜ =
+        W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | s ≤ x.val.2 ∧ x.val.2 ≤ t} ∧
+      (W.embedding '' {x : SpatialNeck.spatialNeckBuffer epsilon | s ≤ x.val.2 ∧ x.val.2 ≤ t})ᶜ =
         lower s ∪ upper t
 
 namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 theorem path_crosses_slice (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
     {x y : N} (hx : x ∈ D.lower s) (hy : y ∈ D.upper s) (γ : Path x y) :
-    ∃ u, γ u ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
+    ∃ u, γ u ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} := by
   by_contra! havoid
   obtain ⟨_hB, _hU, hBop, hUop, hBU, hcover, _hc, _hnc, _hcl, _hint, _hBfr, _hUfr⟩ :=
     D.slice_spec s hs
@@ -79,7 +79,7 @@ theorem path_crosses_slice (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
 theorem continuous_curve_crosses_slice (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
     {a b : ℝ} (hab : a ≤ b) {γ : ℝ → N} (hγ : ContinuousOn γ (Icc a b))
     (ha : γ a ∈ D.lower s) (hb : γ b ∈ D.upper s) :
-    ∃ u ∈ Icc a b, γ u ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
+    ∃ u ∈ Icc a b, γ u ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} := by
   by_contra! havoid
   obtain ⟨_hB, _hU, hBop, hUop, hBU, hcover, _hc, _hnc, _hcl, _hint, _hBfr, _hUfr⟩ :=
     D.slice_spec s hs
@@ -100,31 +100,31 @@ theorem closure_lower_eq_compl_upper (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) :
   rw [hcl]
   ext x
   have hu : (x ∈ D.lower s ∨ x ∈ D.upper s) ↔
-      x ∉ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} :=
+      x ∉ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} :=
     Iff.of_eq (congrArg (fun U : Set N => x ∈ U) hcover)
   have hd : ¬ (x ∈ D.lower s ∧ x ∈ D.upper s) :=
     fun hx => Set.disjoint_left.mp hBU hx.1 hx.2
-  change (x ∈ D.lower s ∨ x ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s}) ↔
+  change (x ∈ D.lower s ∨ x ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s}) ↔
     x ∉ D.upper s
   tauto
 
 theorem marked_mem_lower (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) (hspos : 0 < s) :
     p ∈ D.lower s := by
-  have hmem := D.negative s hs (spatialNeckCentralPoint epsilon W.epsilon_pos yStar) hspos
+  have hmem := D.negative s hs (SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar) hspos
   rwa [W.marked] at hmem
 
 theorem marked_mem_upper (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) (hsneg : s < 0) :
     p ∈ D.upper s := by
-  have hmem := D.positive s hs (spatialNeckCentralPoint epsilon W.epsilon_pos yStar) hsneg
+  have hmem := D.positive s hs (SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar) hsneg
   rwa [W.marked] at hmem
 
 end SpatialNeckSideData
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
 private theorem side_data_of_oriented [I.Boundaryless]
     [ConnectedSpace N] [LocallyConnectedSpace N] [NoncompactSpace N]
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (ρ : C(N, N)) (hρ : ContinuousMap.Homotopic ρ (ContinuousMap.id N))
     (hdisjoint : Disjoint (range ρ) W.centralSphere)
@@ -135,17 +135,17 @@ private theorem side_data_of_oriented [I.Boundaryless]
   let r := epsilon⁻¹ + 1
   have hepsilon : 0 < epsilon := W.epsilon_pos
   have hr : 0 < r := by dsimp only [r]; positivity
-  let ξ : {q : SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} ≃ₜ spatialNeckBuffer epsilon :=
-    Homeomorph.setCongr (s := {q : SpatialNeckCylinder | -r < q.2 ∧ q.2 < r})
-      (t := (spatialNeckBuffer epsilon : Set SpatialNeckCylinder)) (by
+  let ξ : {q : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} ≃ₜ spatialNeckBuffer epsilon :=
+    Homeomorph.setCongr (s := {q : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder | -r < q.2 ∧ q.2 < r})
+      (t := (spatialNeckBuffer epsilon : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)) (by
       ext q
       change (-(epsilon⁻¹ + 1) < q.2 ∧ q.2 < epsilon⁻¹ + 1) ↔
         (-epsilon⁻¹ - 1 < q.2 ∧ q.2 < epsilon⁻¹ + 1)
       simp only [neg_add, sub_eq_add_neg])
-  let η0 := Topology.SphereSeparation.bicollarLineHomeomorph (A := SpatialNeckSphere) r hr
-  let η : SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon := η0.trans ξ
-  let φ0 : {q : SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} → N := W.embedding ∘ ξ
-  let φ : SpatialNeckCylinder → N := W.embedding ∘ η
+  let η0 := Topology.SphereSeparation.bicollarLineHomeomorph (A := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) r hr
+  let η : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon := η0.trans ξ
+  let φ0 : {q : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} → N := W.embedding ∘ ξ
+  let φ : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → N := W.embedding ∘ η
   have hφ0 : IsOpenEmbedding φ0 := W.embedding_isOpenEmbedding.comp ξ.isOpenEmbedding
   have hφ : IsOpenEmbedding φ := W.embedding_isOpenEmbedding.comp η.isOpenEmbedding
   let f := OpenPartialHomeomorph.univBall (0 : ℝ) r
@@ -187,7 +187,7 @@ private theorem side_data_of_oriented [I.Boundaryless]
       refine ⟨x.val.1, congrArg W.embedding ?_⟩
       exact Subtype.ext (Prod.ext rfl (hfs.trans hx.symm))
   have hξimage (P : ℝ → Prop) :
-      ξ '' {q : {q : SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} | P q.val.2} =
+      ξ '' {q : {q : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} | P q.val.2} =
         {q : spatialNeckBuffer epsilon | P q.val.2} := by
     ext x
     constructor
@@ -250,7 +250,7 @@ private theorem side_data_of_oriented [I.Boundaryless]
     exact ⟨hnest, hcl, hcompl⟩
 
 theorem exists_ordered_compact_end_sides [I.Boundaryless] [ConnectedSpace N] [NoncompactSpace N]
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     ∃ W' : SpatialNeckWitness h yStar p epsilon,
@@ -259,7 +259,7 @@ theorem exists_ordered_compact_end_sides [I.Boundaryless] [ConnectedSpace N] [No
   obtain ⟨W', hchoice, hsphere, hcore, himage, B, U, hB, hU, hBop, _hUop, _hBU,
     hcover, hBc, _hUnc, _hcl, hint, hfr, _hUfr, hn, _hp⟩ :=
       W.exists_oriented_compact_end_sides hsec
-  obtain ⟨e⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeckWitness.nonempty_ambient_homeomorph W' hsec
+  obtain ⟨e⟩ := DifferentialGeometry.Geometry.Comparison.Soul.nonempty_ambient_homeomorph W' hsec
   let _ : LocallyPathConnectedSpace N := e.isOpenEmbedding.locallyPathConnectedSpace
   obtain ⟨q, hqU⟩ := hU.nonempty
   let ρ : C(N, N) := ContinuousMap.const N q
@@ -292,11 +292,11 @@ theorem exists_ordered_compact_end_sides [I.Boundaryless] [ConnectedSpace N] [No
 
 theorem exists_ordered_compact_end_sides_of_homotopic_disjoint [I.Boundaryless]
     [ConnectedSpace N] [LocallyConnectedSpace N] [NoncompactSpace N]
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (ρ : C(N, N)) (hρ : ContinuousMap.Homotopic ρ (ContinuousMap.id N))
     (hdisjoint : Disjoint (range ρ) W.centralSphere)
-    (hends : ¬ DifferentialGeometry.Geometry.Topology.HasAtLeastEnds N 2) :
+    (hends : ¬ DifferentialGeometry.Topology.Ends.HasAtLeastEnds N 2) :
     ∃ W' : SpatialNeckWitness h yStar p epsilon,
       (W' = W ∨ W' = W.reflect) ∧ W'.centralSphere = W.centralSphere ∧
       W'.core = W.core ∧ W'.image = W.image ∧ Nonempty (SpatialNeckSideData W') := by
@@ -311,6 +311,6 @@ theorem exists_ordered_compact_end_sides_of_homotopic_disjoint [I.Boundaryless]
   exact ⟨W', hchoice, hsphere, hcore, himage,
     side_data_of_oriented W' ρ hρ hdisjoint' B hB hBop hBc hfront hn⟩
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

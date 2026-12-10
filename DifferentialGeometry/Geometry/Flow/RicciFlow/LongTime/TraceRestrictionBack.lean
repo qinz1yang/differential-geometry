@@ -12,9 +12,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
   (metricBall_heq ballVolume_heq)
 open scoped Manifold ContDiff
 
@@ -22,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
+variable (H : EventData.ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
 theorem traceAtOfRestriction_bounded_iff
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
@@ -89,7 +87,7 @@ theorem traceAtToRestriction_bounded
 theorem restrictPoint_surjective (t : Icc (0 : ℝ) (H.restrict cut).horizon) :
     Function.Surjective (restrictPoint H cut t) := by
   intro x
-  refine ⟨cast (congrArg OrientedThreeStage.Carrier (H.restrict_stageAt cut t)).symm x, ?_⟩
+  refine ⟨cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier (H.restrict_stageAt cut t)).symm x, ?_⟩
   exact eq_of_heq ((restrictPoint_heq H cut t _).trans (cast_heq _ _))
 
 theorem isTracedRegion_restrict_iff_of_observedHistory

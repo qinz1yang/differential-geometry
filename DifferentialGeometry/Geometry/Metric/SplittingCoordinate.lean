@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open WithLp
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {N F Y : Type*} [MetricSpace N] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [MetricSpace Y]
@@ -47,4 +47,4 @@ theorem slice_mem_of_dist_add_eq {E : Type*} [MetricSpace E] (I : N ≃ᵢ WithL
       _ = dist (I x).snd (I y).snd := (WithLp.isometry_prodMk_left (Y := Y) u).dist_eq (I x).snd (I y).snd
   rw [← hxe, ← hye, I.dist_eq, I.dist_eq, ← hxy, hz]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

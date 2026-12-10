@@ -13,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.VectorField
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,8 +40,8 @@ lemma chartConstVec_contMDiffOn (x₀ : M) (c : E) :
   have h := (trivializationAt E (TangentSpace I) x₀).apply_mk_symm hx c
   simpa [chartConstVecFiber] using congrArg Prod.snd h
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.VectorField
 
 end

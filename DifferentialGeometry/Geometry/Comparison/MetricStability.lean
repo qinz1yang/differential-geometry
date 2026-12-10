@@ -21,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -81,22 +81,22 @@ private theorem rmNormSq_le_of_riemannOp_norm_le
     normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
       (Module.finrank ℝ E : ℝ) ^ 4 * C ^ 2 := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g z
-  have hinv : MetricInverseInBasis (I := I) g z basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g z
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g z basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomp : ∀ slots : Fin 4 → Fin (Module.finrank ℝ (TangentSpace I z)),
-      |component0S (I := I) basis (metricRm04At (I := I) g z) slots| ≤ C := by
+      |TensorField.Coordinates.component0S (I := I) basis (metricRm04At (I := I) g z) slots| ≤ C := by
     intro slots
     have hunit : ∀ i, Real.sqrt (g.inner z (basis i) (basis i)) = 1 := by
       intro i
       rw [hON i i]
       simp
-    have heq : component0S (I := I) basis (metricRm04At (I := I) g z) slots =
+    have heq : TensorField.Coordinates.component0S (I := I) basis (metricRm04At (I := I) g z) slots =
         g.inner z (basis (slots 3))
           (riemannOp (cov := leviCivitaConnection (I := I) g) z (basis (slots 0)) (basis (slots 1))
             (basis (slots 2))) := by
-      have hriem := metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+      have hriem := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
         (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3))
       rw [← hriem]
       change metricRm04At (I := I) g z (fun a => basis (slots a)) = _
@@ -104,12 +104,12 @@ private theorem rmNormSq_le_of_riemannOp_norm_le
       funext a
       fin_cases a <;> rfl
     rw [heq]
-    refine le_trans (DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _) ?_
+    refine le_trans (DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _) ?_
     rw [hunit, one_mul]
     have hb := h (basis (slots 0)) (basis (slots 1)) (basis (slots 2))
     rw [hunit, hunit, hunit] at hb
     simpa using hb
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g z 4 basis hinv
+  have hcard := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g z 4 basis hinv
     (metricRm04At (I := I) g z) C hC hcomp
   refine le_trans hcard (le_of_eq ?_)
   have hfr : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl
@@ -128,25 +128,25 @@ private theorem pullback_riemannOp_norm_le
     [T2Space U] [IsManifold I 1 U] [BoundarylessManifold I N]
     (hEq : MetricUniformEquivalentOn (I := I) (M := U) ({y} : Set U)
       (h.restrictOpen (I := I) U)
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
     (hJ1 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 1
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
     (hJ2 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 2
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
     (hmodel : normSq0S (I := I) (h.restrictOpen (I := I) U) y 4
         (metricRm04At (I := I) (h.restrictOpen (I := I) U) y) ≤ K ^ 2)
     (v w u : TangentSpace I y) :
-    Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y
+    Real.sqrt ((DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g).inner y
         (riemannOp (cov := leviCivitaConnection (I := I)
-          (PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)
+          (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)
         (riemannOp (cov := leviCivitaConnection (I := I)
-          (PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)) ≤
-      Λ ^ 2 * (DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2)) *
-        Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y v v) *
-        Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y w w) *
-        Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y u u) := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)) ≤
+      Λ ^ 2 * (DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2)) *
+        Real.sqrt ((DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g).inner y v v) *
+        Real.sqrt ((DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g).inner y w w) *
+        Real.sqrt ((DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g).inner y u u) := by
   set hM := h.restrictOpen (I := I) U with hMdef
-  set pb := PartialDiffeomorph.pullbackMetricOn F U hU g with hpbdef
+  set pb := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g with hpbdef
   have hΛ'0 : 0 ≤ Λ' := le_trans (Real.sqrt_nonneg _) (hJ1 y (by simp))
   have hΛ''0 : 0 ≤ Λ'' := le_trans (Real.sqrt_nonneg _) (hJ2 y (by simp))
   have hL1 : (1 : ℝ) ≤ Λ := hEq.1
@@ -172,18 +172,18 @@ private theorem pullback_riemannOp_norm_le
   set Rh := riemannOp (cov := leviCivitaConnection (I := I) hM) y v w u with hRhdef
   have htri : Real.sqrt (hM.inner y R R) ≤
       Real.sqrt (hM.inner y (R - Rh) (R - Rh)) + Real.sqrt (hM.inner y Rh Rh) := by
-    have hs := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le (I := I) hM y (R - Rh) Rh
+    have hs := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) hM y (R - Rh) Rh
     rwa [sub_add_cancel] at hs
-  have hDb := DifferentialGeometry.RicciFlow.riemannDiff_gJet_le (I := I) (M := U)
+  have hDb := DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiff_gJet_le (I := I) (M := U)
     (g₂ := hM) (g₁ := pb) hEq hJ1 hJ2 (by simp) v w u
   have hDb' : Real.sqrt (hM.inner y (R - Rh) (R - Rh)) ≤
-      DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' * Real.sqrt (hM.inner y v v) *
+      DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' * Real.sqrt (hM.inner y v v) *
         Real.sqrt (hM.inner y w w) * Real.sqrt (hM.inner y u u) := by
     refine sqrt_le_mul_sqrt_of_le_sq_mul ?_
       (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _)
       (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _)
       (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _) hDb
-    unfold DifferentialGeometry.RicciFlow.riemannDiffC
+    unfold DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC
     positivity
   have hRhb : Real.sqrt (hM.inner y Rh Rh) ≤
       Real.sqrt (K ^ 2) * Real.sqrt (hM.inner y v v) * Real.sqrt (hM.inner y w w) *
@@ -196,9 +196,9 @@ private theorem pullback_riemannOp_norm_le
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hroot (Real.sqrt_nonneg _))
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
-  have hCsum0 : 0 ≤ DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2) := by
-    have hC0 : 0 ≤ DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' := by
-      unfold DifferentialGeometry.RicciFlow.riemannDiffC
+  have hCsum0 : 0 ≤ DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2) := by
+    have hC0 : 0 ≤ DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' := by
+      unfold DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC
       positivity
     exact add_nonneg hC0 (Real.sqrt_nonneg _)
   exact (hA R).trans (sqrt_scale_triple_le hL0 hCsum0 htri hDb' hRhb
@@ -216,29 +216,29 @@ theorem rmNormSq_le_of_metricComparison
     [T2Space U] [IsManifold I 1 U] [BoundarylessManifold I N]
     (hEq : MetricUniformEquivalentOn (I := I) (M := U) ({y} : Set U)
       (h.restrictOpen (I := I) U)
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
     (hJ1 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 1
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
     (hJ2 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 2
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
     (hmodel : normSq0S (I := I) (h.restrictOpen (I := I) U) y 4
         (metricRm04At (I := I) (h.restrictOpen (I := I) U) y) ≤ K ^ 2)
-    (hscale : Λ ^ 2 * (DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2)) ≤ 10 + 2 * K) :
-    normSq0S (I := I) (PartialDiffeomorph.pullbackMetricOn F U hU g) y 4
-        (metricRm04At (I := I) (PartialDiffeomorph.pullbackMetricOn F U hU g) y) ≤
+    (hscale : Λ ^ 2 * (DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2)) ≤ 10 + 2 * K) :
+    normSq0S (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) y 4
+        (metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) y) ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 * (10 + 2 * K) + 1) ^ 2 := by
-  let C := Λ ^ 2 * (DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2))
+  let C := Λ ^ 2 * (DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2))
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hEq.1
   have hΛ'0 : 0 ≤ Λ' := le_trans (Real.sqrt_nonneg _) (hJ1 y (by simp))
   have hΛ''0 : 0 ≤ Λ'' := le_trans (Real.sqrt_nonneg _) (hJ2 y (by simp))
   have hC0 : 0 ≤ C := by
     refine mul_nonneg (sq_nonneg _) ?_
-    have hC : 0 ≤ DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' := by
-      unfold DifferentialGeometry.RicciFlow.riemannDiffC
+    have hC : 0 ≤ DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' := by
+      unfold DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC
       positivity
     exact add_nonneg hC (Real.sqrt_nonneg _)
   have hbound := rmNormSq_le_of_riemannOp_norm_le (I := I) (M := U)
-    (PartialDiffeomorph.pullbackMetricOn F U hU g) y hC0
+    (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) y hC0
     (pullback_riemannOp_norm_le (I := I) (M := M) (N := N) g h F U hU y
       hEq hJ1 hJ2 hmodel)
   refine hbound.trans ?_
@@ -262,16 +262,16 @@ theorem rmNormSq_le_of_metricComparison_of_quarter_bounds
     [T2Space U] [IsManifold I 1 U] [BoundarylessManifold I N]
     (hEq : MetricUniformEquivalentOn (I := I) (M := U) ({y} : Set U)
       (h.restrictOpen (I := I) U)
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) Λ)
     (hJ1 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 1
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ')
     (hJ2 : MetricCovDerivOrderBoundOn (I := I) (M := U) ({y} : Set U) 2
-      (PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) (h.restrictOpen (I := I) U) Λ'')
     (hmodel : normSq0S (I := I) (h.restrictOpen (I := I) U) y 4
         (metricRm04At (I := I) (h.restrictOpen (I := I) U) y) ≤ K ^ 2)
     (hΛ : Λ ≤ 4 / 3) (hΛ' : Λ' ≤ 1 / 4) (hΛ'' : Λ'' ≤ 1 / 4) :
-    normSq0S (I := I) (PartialDiffeomorph.pullbackMetricOn F U hU g) y 4
-        (metricRm04At (I := I) (PartialDiffeomorph.pullbackMetricOn F U hU g) y) ≤
+    normSq0S (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) y 4
+        (metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g) y) ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 * (10 + 2 * K) + 1) ^ 2 := by
   have hΛ1 : 1 ≤ Λ := hEq.1
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ1
@@ -287,25 +287,25 @@ theorem rmNormSq_le_of_metricComparison_of_quarter_bounds
     mul_le_mul h5 h'2 (sq_nonneg _) (by positivity)
   have h3 : Λ ^ 6 * Λ' ^ 2 ≤ (4 / 3 : ℝ) ^ 6 * (1 / 4) ^ 2 :=
     mul_le_mul h6 h'2 (sq_nonneg _) (by positivity)
-  have hC : DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' ≤ 128 / 27 := by
-    have hEqC : DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' =
+  have hC : DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' ≤ 128 / 27 := by
+    have hEqC : DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' =
         3 * (Λ ^ 4 * Λ'') + 3 * (Λ ^ 5 * Λ' ^ 2) +
           (9 / 2) * (Λ ^ 6 * Λ' ^ 2) := by
-      unfold DifferentialGeometry.RicciFlow.riemannDiffC
+      unfold DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC
       ring
     rw [hEqC]
     nlinarith [h1, h2, h3]
   have hsqK : Real.sqrt (K ^ 2) = K := Real.sqrt_sq hK
   have hΛ2 : Λ ^ 2 ≤ (4 / 3 : ℝ) ^ 2 := pow_le_pow_left₀ hΛ0 hΛ 2
-  have hscale : Λ ^ 2 * (DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' +
+  have hscale : Λ ^ 2 * (DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' +
       Real.sqrt (K ^ 2)) ≤ 10 + 2 * K := by
     rw [hsqK]
-    have hsum : DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + K ≤
+    have hsum : DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + K ≤
         128 / 27 + K := by linarith
-    have hC0 : 0 ≤ DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' := by
-      unfold DifferentialGeometry.RicciFlow.riemannDiffC
+    have hC0 : 0 ≤ DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' := by
+      unfold DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC
       positivity
-    have hsum0 : 0 ≤ DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + K := by
+    have hsum0 : 0 ≤ DifferentialGeometry.Geometry.Curvature.Bounds.riemannDiffC Λ Λ' Λ'' + K := by
       linarith [hC0, hK]
     have hmul := mul_le_mul hΛ2 hsum hsum0 (by positivity)
     nlinarith

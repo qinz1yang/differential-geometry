@@ -205,7 +205,7 @@ end MeasureTheory
 open MeasureTheory Set
 open scoped CompactlySupported
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Radon
 
 theorem riesz_representation_vector
     {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
@@ -222,4 +222,4 @@ theorem riesz_representation_vector
   rw [ae_iff] at hunit ⊢
   rwa [hμ.toCaratheodoryMeasure_apply_all] at hunit
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Radon

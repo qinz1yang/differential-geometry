@@ -9,7 +9,7 @@ public section
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Metric
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry

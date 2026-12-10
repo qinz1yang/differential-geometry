@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Topology
+open Set
 open scoped Manifold
 namespace DifferentialGeometry.Topology
 universe u v

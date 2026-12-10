@@ -8,7 +8,7 @@ public section
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Gradient
+namespace DifferentialGeometry.Geometry.Operator.Gradient
 
 theorem mvfderiv_signed_affine_coordinate
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,4 +25,4 @@ theorem mvfderiv_signed_affine_coordinate
   have hs : σ * σ = 1 := by rcases hσ with rfl | rfl <;> norm_num
   rw [← mul_assoc, hs, one_mul]
 
-end DifferentialGeometry.Geometry.Gradient
+end DifferentialGeometry.Geometry.Operator.Gradient

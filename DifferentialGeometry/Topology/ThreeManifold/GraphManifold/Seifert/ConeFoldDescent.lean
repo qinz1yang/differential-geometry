@@ -17,7 +17,7 @@ open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ConeShape.FoldData
 
@@ -99,4 +99,4 @@ theorem oneConeBlock_interiorGeometry_of_foldData {p : ℕ} {q : ℤ} (hp : 2 �
   ⟨hF.descentGeometry (coneFillingOf p q hp hpq) hθ₁ hθ₂,
     hF.descentGeometry_model (coneFillingOf p q hp hpq) hθ₁ hθ₂⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

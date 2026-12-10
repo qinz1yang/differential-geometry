@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -14,7 +14,7 @@ section Relax
 
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] {p : X} {q : Y} {δ β : ℝ}
 
-def KleinerLottApprox.relax (f : KleinerLottApprox p q δ) (hβ : 2 * δ ≤ β)
+def KleinerLottApproximation.KleinerLottApprox.relax (f : KleinerLottApprox p q δ) (hβ : 2 * δ ≤ β)
     (hβ1 : β < 1) : KleinerLottApprox p q β where
   error_pos := by linarith [f.error_pos]
   error_lt_one := hβ1
@@ -48,7 +48,7 @@ def KleinerLottApprox.relax (f : KleinerLottApprox p q δ) (hβ : 2 * δ ≤ β)
     have hmem : f.toFun x ∈ f.toFun '' Metric.ball p β⁻¹ := ⟨x, hxball, rfl⟩
     exact (Metric.infDist_le_dist_of_mem hmem).trans (by linarith)
 
-def KleinerLottApprox.relaxOfThreeMulLe (f : KleinerLottApprox p q δ) (hβ : 3 * δ ≤ β)
+def KleinerLottApproximation.KleinerLottApprox.relaxOfThreeMulLe (f : KleinerLottApprox p q δ) (hβ : 3 * δ ≤ β)
     (hβ1 : β < 1) : KleinerLottApprox p q β :=
   f.relax (by linarith [f.error_pos]) hβ1
 
@@ -58,16 +58,16 @@ section Splitting
 
 variable {X : Type u} [MetricSpace X] {p : X} {k : ℕ} {δ β : ℝ}
 
-theorem HasEuclideanSplitting.relax (h : HasEuclideanSplitting.{u, v} p k δ)
+theorem SplittingRank.HasEuclideanSplitting.relax (h : HasEuclideanSplitting.{u, v} p k δ)
     (hβ : 2 * δ ≤ β) (hβ1 : β < 1) : HasEuclideanSplitting.{u, v} p k β := by
   obtain ⟨Y, mY, q, ⟨f⟩⟩ := h
   exact ⟨Y, mY, q, ⟨f.relax hβ hβ1⟩⟩
 
-theorem HasEuclideanSplitting.relax_three (h : HasEuclideanSplitting.{u, v} p k δ)
+theorem SplittingRank.HasEuclideanSplitting.relax_three (h : HasEuclideanSplitting.{u, v} p k δ)
     (hβ : 3 * δ ≤ β) (hβ1 : β < 1) : HasEuclideanSplitting.{u, v} p k β := by
   obtain ⟨Y, mY, q, ⟨f⟩⟩ := h
   exact ⟨Y, mY, q, ⟨f.relaxOfThreeMulLe hβ hβ1⟩⟩
 
 end Splitting
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

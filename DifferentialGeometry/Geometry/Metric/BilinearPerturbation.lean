@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 

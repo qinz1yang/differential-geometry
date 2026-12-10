@@ -20,7 +20,7 @@ section
 open Filter Set TopologicalSpace
 open scoped Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Integration.Measure.Radon
 
 universe u
 
@@ -79,7 +79,7 @@ theorem exists_continuous_partitionOfUnity {n : ℕ} {K : Set X} {U : Fin n → 
   exact ⟨W, φ, hW, hKW, hφsum.mono subset_closure,
     fun i => ⟨hφc i, hφU i⟩, hφI⟩
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Integration.Measure.Radon
 end
 
 section

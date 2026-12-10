@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem slice_seed_tracedRegion_window
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)
@@ -49,7 +49,7 @@ theorem slice_seed_tracedRegion_window
   let t' := restrictTime H cut (sliceTop s)
   let Y' := traceAtOfRestriction H cut (hat := hat) Y
   have hbound' := seed_trace_ball_bound_of_restriction H cut (hat := hat) Y hbound
-  have hy' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut (sliceTop s))
+  have hy' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut (sliceTop s))
     (H.restrict_sliceMetric cut (sliceTop s))
     (restrictPoint_heq H cut (sliceTop s) p).symm
     (restrictPoint_heq H cut (sliceTop s) y).symm r).mp hy
@@ -81,15 +81,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem traced_of_seeds {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem traced_of_seeds {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -103,7 +102,7 @@ theorem traced_of_seeds {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ yv : (s.history.stageAt v).Carrier,
           hasSmallParabolicCurvature s.history v yv (a * r) ∧
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
               (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
                 (show v ≤ sliceTop s from v.property.2)) y,

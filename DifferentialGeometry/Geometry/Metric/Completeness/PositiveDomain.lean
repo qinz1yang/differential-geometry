@@ -43,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M] [SecondCountableTopology M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_positive_domain
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)

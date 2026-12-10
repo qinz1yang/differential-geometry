@@ -13,14 +13,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Dis
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.StratumDeformation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity AsymptoticRays BusemannCocycle
-open OrbifoldStrata FixedLocusGeometry LorentzExtremal
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
 
 variable {n : ℕ}
 
@@ -33,7 +32,7 @@ theorem continuous_of_val {X : Type*} [TopologicalSpace X]
   have hd : Continuous (fun y => dist (f y) (f x)) := by
     change Continuous (fun y => Real.arcosh (-lorB (f y).val (f x).val))
     exact Real.continuousOn_arcosh.comp_continuous
-      ((HyperbolicGeometry.continuous_neg_lorB_right (f x).val).comp hf)
+      ((LorentzModel.continuous_neg_lorB_right (f x).val).comp hf)
       (fun y => HUpper.one_le_neg_lorB (f y) (f x))
   simpa only [dist_self] using hd.tendsto x
 
@@ -41,7 +40,7 @@ theorem continuous_rayTo_neg_start (ξ : BoundaryH n) (s : ℝ) :
     Continuous (fun x : HUpper n => rayTo x ξ (-s)) := by
   apply continuous_of_val
   have hc : Continuous (fun x : HUpper n => -lorB x.val ξ.val) :=
-    (HyperbolicGeometry.continuous_neg_lorB_right ξ.val).comp continuous_val
+    (LorentzModel.continuous_neg_lorB_right ξ.val).comp continuous_val
   have hne (x : HUpper n) : -lorB x.val ξ.val ≠ 0 :=
     (Busemann.neg_lorB_upper_boundary_pos x ξ).ne'
   have he : Continuous (fun x : HUpper n =>
@@ -65,7 +64,7 @@ theorem boundary_val_mem_locusSpan_of_fixed (hn : 1 ≤ n) (D : Subgroup (PO n 1
   obtain ⟨p, hp⟩ := hD
   have hq : rayTo p ξ 1 ∈ fixedLocus hn D := by
     intro γ
-    have he := BoundaryExtension.po_smul_rayTo hn (γ : PO n 1) p ξ 1
+    have he := LorentzModel.Boundary.po_smul_rayTo hn (γ : PO n 1) p ξ 1
     change (poMulAction hn).smul (γ : PO n 1) (rayTo p ξ 1) =
       rayTo ((poMulAction hn).smul (γ : PO n 1) p)
         ((poBoundaryMulAction hn).smul (γ : PO n 1) ξ) 1 at he
@@ -338,7 +337,7 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     {ε : ℝ} (hε : 0 ≤ ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
+      LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
     {σ : Set (HUpper n)} (hσ : σ.Nonempty)
     (hF : (fixedStratum hn Γ ε σ).Nonempty) (hproper : σ ≠ univ)
     (hopen : IsOpen (fixedStratum hn Γ ε σ)) :
@@ -350,7 +349,7 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
         (poBoundaryMulAction hn).smul (γ : PO n 1) ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
         (poBoundaryMulAction hn).smul (γ : PO n 1) η ∈ ({ξ, η} : Set (BoundaryH n)) := by
   have hnotSub : ¬fixedStratum hn Γ ε σ ⊆ σ :=
-    fun hsub => StratumIncidence.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
+    fun hsub => Orbifolds.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
   obtain ⟨z, hz, hzσ⟩ := Set.not_subset.mp hnotSub
   obtain ⟨x, hx, hxσ, hext⟩ :=
     exists_extremal_closure_fixedStratum hn Γ hΓ hε hσ hz hzσ
@@ -364,4 +363,4 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
   · exact ⟨x, hx, hxσ, hext, hInf, hpair⟩
   · exact (not_isOpen_of_horospherical_extremal hn Γ hΓ ε hσ hx hext ξ hhor hopen).elim
 
-end DifferentialGeometry.StratumDeformation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

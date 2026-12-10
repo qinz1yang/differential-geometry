@@ -14,11 +14,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Curvature
 
-open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Geometry.TensorField.Coordinates
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -31,7 +30,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 end Helper
 section NablaDerivative
@@ -42,14 +41,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem curvatureJetTimeDerivativePoly_hasDerivWithinAt (S : SolutionFamily (I := I) (M := M))
+theorem curvatureJetTimeDerivativePoly_hasDerivWithinAt (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {n k : ℕ} (t : ℝ) (ht : t ∈ D.regular) (x : M)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin (4 + k) → Fin n) :
     HasDerivWithinAt
-      (fun s => component0S (I := I) basis (nablaKRm04Field S s k x) slots)
+      (fun s => component0S (I := I) basis (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s k x) slots)
       (MvPolynomial.eval (curvatureJetPolynomialValues S (k + 2) t basis)
         (curvatureJetTimeDerivativePoly (n := n) k slots)) D.carrier t := by
   have hmain := hasDerivWithinAt_curvature_canonical_residual (I := I) (M := M) S hS k
@@ -57,17 +56,17 @@ theorem curvatureJetTimeDerivativePoly_hasDerivWithinAt (S : SolutionFamily (I :
   have hcomp := (tensor0SEvalCLM (I := I) (M := M)
       (fun a : Fin (4 + k) => basis (slots a))).hasFDerivAt.comp_hasDerivWithinAt t hmain
   have hev : (⇑(tensor0SEvalCLM (I := I) (M := M) (fun a : Fin (4 + k) => basis (slots a))) ∘
-        fun r : ℝ => nablaKRm04Field S r k x) =
-      fun s : ℝ => component0S (I := I) basis (nablaKRm04Field S s k x) slots := by
+        fun r : ℝ => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S r k x) =
+      fun s : ℝ => component0S (I := I) basis (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s k x) slots := by
     funext s
     simp only [Function.comp_apply, tensor0SEvalCLM_apply, component0S_apply]
   rw [hev] at hcomp
   have hsplit : (tensor0SEvalCLM (I := I) (M := M) (fun a : Fin (4 + k) => basis (slots a)))
         (metricTraceFirstTwo0STensor (I := I) (S.metric t)
-            (nablaKRm04Field S t (k + 2) x) + rmResidualField S ⟨t, ht⟩ k x) =
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t (k + 2) x) + rmResidualField S ⟨t, ht⟩ k x) =
       component0S (I := I) basis
           (metricTraceFirstTwo0STensor (I := I) (S.metric t)
-            (nablaKRm04Field S t (k + 2) x)) slots +
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t (k + 2) x)) slots +
         component0S (I := I) basis (rmResidualField S ⟨t, ht⟩ k x) slots := by
     rw [ContinuousLinearMap.map_add, tensor0SEvalCLM_apply, tensor0SEvalCLM_apply]
     rfl
@@ -86,11 +85,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_curvatureJetPolynomialValues_variableDerivative
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (t : D.RegularTime) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (t : D.RegularTime) {x : M}
     {n N : ℕ} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) :
     ∀ i : CurvatureJetPolynomialVariable n N,
       HasDerivWithinAt
@@ -101,7 +100,7 @@ theorem hasDerivWithinAt_curvatureJetPolynomialValues_variableDerivative
   intro i
   cases i with
   | inl ij =>
-    have hd := basisInvMetric_hasDerivWithinAt_of_pairings (I := I) (S.metric) basis
+    have hd := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_hasDerivWithinAt_of_pairings (I := I) (S.metric) basis
       (fun a c => metricRicciAt (S.metric (t : ℝ)) x (vec2 (basis a) (basis c)))
       (fun a c => (metricDerivAt S hS t x (basis a) (basis c)).hasDerivWithinAt) (J := D.carrier)
       ij.1 ij.2
@@ -128,7 +127,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 end Sharp
 
@@ -140,22 +139,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem mixedJetPolynomial_hasDerivWithinAt (n p : ℕ) (S : SolutionFamily (I := I) (M := M))
+theorem mixedJetPolynomial_hasDerivWithinAt (n p : ℕ) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) :
     ∀ q : ℕ, ∀ t ∈ D.regular, ∀ x : M,
       ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
       HasDerivWithinAt
-        (fun s => iteratedMetricTimeDerivWithin S.metric D.carrier
-          (fun s => nablaKRm04Field S s p x) q s)
+        (fun s => DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+          (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q s)
         (tensorOfPolynomialComponents (I := I) basis (mixedJetDerivativePolynomial n p q)
           (curvatureJetPolynomialValues S (p + 2 * q + 2) t basis)) D.carrier t ∧
       ∀ slots : Fin (4 + p) → Fin n,
         component0S (I := I) basis
-          (iteratedMetricTimeDerivWithin S.metric D.carrier
-            (fun s => nablaKRm04Field S s p x) q t) slots =
+          (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+            (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q t) slots =
           MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis)
             (mixedJetPolynomial n p q slots) := by
   intro q
@@ -166,40 +165,40 @@ theorem mixedJetPolynomial_hasDerivWithinAt (n p : ℕ) (S : SolutionFamily (I :
     · refine tensor0S_hasDerivWithinAt_of_components (I := I) basis ?_
       intro slots
       have hd := curvatureJetTimeDerivativePoly_hasDerivWithinAt S hS t ht x basis slots
-      simpa only [iteratedMetricTimeDerivWithin_zero, component0S_tensorOfPolynomialComponents,
+      simpa only [DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin_zero, component0S_tensorOfPolynomialComponents,
         mixedJetDerivativePolynomial, mixedJetDerivativePolynomialAux] using hd
     · intro slots
-      simp only [iteratedMetricTimeDerivWithin_zero, mixedJetPolynomial,
+      simp only [DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin_zero, mixedJetPolynomial,
         curvatureJetPolynomialValues, MvPolynomial.eval_X]
   | succ q ih =>
     intro t ht x basis
     have hnext : ∀ s ∈ D.regular, ∀ slots : Fin (4 + p) → Fin n,
         component0S (I := I) basis
-          (iteratedMetricTimeDerivWithin S.metric D.carrier
-            (fun s => nablaKRm04Field S s p x) (q + 1) s) slots =
+          (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+            (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) (q + 1) s) slots =
           MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * (q + 1)) s basis)
             (mixedJetPolynomial n p (q + 1) slots) := by
       intro s hs slots
       have huniqS : UniqueDiffWithinAt ℝ D.carrier s :=
         uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds hs)
-      have hval : iteratedMetricTimeDerivWithin S.metric D.carrier
-          (fun s => nablaKRm04Field S s p x) (q + 1) s =
+      have hval : DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+          (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) (q + 1) s =
           tensorOfPolynomialComponents (I := I) basis (mixedJetDerivativePolynomial n p q)
               (curvatureJetPolynomialValues S (p + 2 * q + 2) s basis) +
-            covariantEndomorphismAction0S (I := I)
-              (iteratedMetricTimeDerivWithin S.metric D.carrier
-                (fun s => nablaKRm04Field S s p x) q s)
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I)
+              (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+                (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q s)
               (ricciSharp (I := I) (S.metric s) x) := by
         have hder := (ih s hs x basis).1.derivWithin huniqS
-        have hder' : derivWithin (iteratedMetricTimeDerivWithin S.metric D.carrier
-            (fun s => nablaKRm04Field S s p x) q) D.carrier s =
+        have hder' : derivWithin (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+            (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q) D.carrier s =
             tensorOfPolynomialComponents (I := I) basis (mixedJetDerivativePolynomial n p q)
               (curvatureJetPolynomialValues S (p + 2 * q + 2) s basis) := hder
-        rw [iteratedMetricTimeDerivWithin_succ, metricTimeDerivWithin, hder']
+        rw [DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin_succ, DifferentialGeometry.Geometry.Metric.Variation.metricTimeDerivWithin, hder']
       rw [hval, component0S_add_field (I := I), component0S_tensorOfPolynomialComponents,
         component0S_covariantEndomorphismAction0S_correction (p := p) (N := p + 2 * q)
-          (A := iteratedMetricTimeDerivWithin S.metric D.carrier
-            (fun s => nablaKRm04Field S s p x) q s)
+          (A := DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+            (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q s)
           (P := mixedJetPolynomial n p q) S s basis
           (fun slots' => (ih s hs x basis).2 slots') slots,
         mixedJetPolynomial_succ, map_add]
@@ -237,8 +236,8 @@ theorem mixedJetPolynomial_hasDerivWithinAt (n p : ℕ) (S : SolutionFamily (I :
           (hpt t)).mpr hd).congr_deriv ?_
         simp only [mixedJetDerivativePolynomial, mixedJetDerivativePolynomialAux]
       have hev : (fun s => component0S (I := I) basis
-            (iteratedMetricTimeDerivWithin S.metric D.carrier
-              (fun s => nablaKRm04Field S s p x) (q + 1) s) slots) =ᶠ[𝓝[D.carrier] t]
+            (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+              (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) (q + 1) s) slots) =ᶠ[𝓝[D.carrier] t]
           (fun s => MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * (q + 1)) s basis)
             (mixedJetPolynomial n p (q + 1) slots)) := by
         filter_upwards [mem_nhdsWithin_of_mem_nhds (D.regular_isOpen.mem_nhds ht)] with s hs
@@ -258,16 +257,16 @@ theorem exists_mixed_curvature_jet_polynomials (n p q : ℕ) :
         {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
         [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
         IsSolutionOn S D → ∀ t ∈ D.regular, ∀ x : M,
         ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
           DifferentiableAt ℝ
-            (iteratedMetricTimeDerivWithin S.metric D.carrier
-              (fun s => nablaKRm04Field S s p x) q) t ∧
+            (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+              (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q) t ∧
           ∀ slots : Fin (4 + p) → Fin n,
             component0S (I := I) basis
-              (iteratedMetricTimeDerivWithin S.metric D.carrier
-                (fun s => nablaKRm04Field S s p x) q t) slots =
+              (DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+                (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q t) slots =
               MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis)
                 (P slots) := by
   classical
@@ -280,12 +279,12 @@ theorem exists_mixed_curvature_jet_polynomials (n p q : ℕ) :
       simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis basis
     refine ⟨?_, ?_⟩
     · refine (Filter.EventuallyEq.differentiableAt_iff
-        (f₀ := iteratedMetricTimeDerivWithin S.metric D.carrier
-          (fun s => nablaKRm04Field S s p x) q)
-        (f₁ := fun _ : ℝ => (0 : Tensor0SSpace (4 + p) I x))
+        (f₀ := DifferentialGeometry.Geometry.Metric.Variation.iteratedMetricTimeDerivWithin S.metric D.carrier
+          (fun s => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S s p x) q)
+        (f₁ := fun _ : ℝ => (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (4 + p) I x))
         (Filter.Eventually.of_forall fun s =>
-          tensor0SSpace_eq_zero_of_finrank_zero (by omega) h0 _)).mpr
-        (differentiableAt_const (0 : Tensor0SSpace (4 + p) I x))
+          DifferentialGeometry.Geometry.TensorField.tensor0SSpace_eq_zero_of_finrank_zero (by omega) h0 _)).mpr
+        (differentiableAt_const (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (4 + p) I x))
     · intro slots
       exact Fin.elim0 (slots ⟨0, by omega⟩)
   · let : NeZero (Module.finrank ℝ E) := ⟨fun hzero => hn (by
@@ -296,6 +295,6 @@ theorem exists_mixed_curvature_jet_polynomials (n p q : ℕ) :
     obtain ⟨hd, hcomp⟩ := mixedJetPolynomial_hasDerivWithinAt n p S hS q t ht x basis
     exact ⟨(hd.hasDerivAt (D.regular_mem_nhds ht)).differentiableAt, hcomp⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Curvature
 
 end

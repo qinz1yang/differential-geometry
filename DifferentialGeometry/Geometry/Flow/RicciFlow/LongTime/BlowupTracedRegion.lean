@@ -19,8 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
   (metricRicciAt_le_of_sectionalBoundedBelowAt)
@@ -31,7 +30,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem trace_buffer
-    (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    (hboot : ∀ (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
       (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -52,14 +51,14 @@ theorem trace_buffer
           riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
             ENNReal.ofReal R0 →
-          ∀ w : TangentSpace ThreeModel z,
+          ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
         traceEDist H (hat := hat) X A v hav hvt ≤
           ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
-    (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p x q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -117,7 +116,7 @@ theorem trace_buffer
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal R0 →
-        ∀ w : TangentSpace ThreeModel z,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
             C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
     intro v hav hvt hav' z hz w
@@ -161,8 +160,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -180,7 +178,7 @@ theorem boot_error {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
       (16 * (Real.sqrt T * Real.sqrt T) + 1) / Real.sqrt Q := by ring
   rw [h, hT']
 
-theorem blowup_traced (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
+theorem blowup_traced (H : EventData.ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 K : ℝ} (hr0 : 0 < r0)

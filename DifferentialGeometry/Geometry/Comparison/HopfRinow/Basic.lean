@@ -21,7 +21,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -30,7 +29,6 @@ open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
 section
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -38,17 +36,15 @@ open DifferentialGeometry.Geometry.Operator
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -146,20 +142,20 @@ theorem chartChristoffelContraction_continuousOn_prod
   refine ContinuousOn.smul ?_ continuousOn_const
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
-  have hΓ : ContinuousOn (fun y : E => chartChristoffel (I := I) g α i j k y)
+  have hΓ : ContinuousOn (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y)
       (interior (extChartAt I α).target) :=
     (chartChristoffel_contDiffOn_interior (I := I) g α i j k).continuousOn
   have hΓp : ContinuousOn
-      (fun p : E × E => chartChristoffel (I := I) g α i j k p.2)
+      (fun p : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k p.2)
       (Set.univ ×ˢ interior (extChartAt I α).target) :=
     hΓ.comp continuousOn_snd (fun p hp => hp.2)
   have hci : Continuous (fun p : E × E => chartCoord (E := E) i p.1) := by
     have : Continuous (fun v : E => chartCoord (E := E) i v) :=
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).continuous
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).continuous
     exact this.comp continuous_fst
   have hcj : Continuous (fun p : E × E => chartCoord (E := E) j p.1) := by
     have : Continuous (fun v : E => chartCoord (E := E) j v) :=
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).continuous
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).continuous
     exact this.comp continuous_fst
   exact (hΓp.mul hci.continuousOn).mul hcj.continuousOn
 
@@ -253,7 +249,7 @@ theorem chartVelocity_converges_at_finite_endpoint_Ioo
 private def chartGramQuad (g : SmoothRiemannianMetric I M) (y : M)
     (z : E) (V : E) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    chartGramOnE (I := I) g y i j z *
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g y i j z *
       chartCoord (E := E) i V * chartCoord (E := E) j V
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -269,9 +265,9 @@ private lemma chartGramQuad_eq_inner
   classical
   set x : M := (extChartAt I y).symm z with hx_def
   rw [chartGramQuad,
-    inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g y (x := x) V V]
+    ParallelTransport.inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g y (x := x) V V]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-  rw [chartGramOnE_def, hx_def]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hx_def]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
@@ -328,14 +324,14 @@ private lemma chartGramQuad_continuousOn
   classical
   unfold chartGramQuad
   refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
-  have hG : ContinuousOn (fun p : E × E => chartGramOnE (I := I) g y i j p.1)
+  have hG : ContinuousOn (fun p : E × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g y i j p.1)
       ((extChartAt I y).target ×ˢ (Set.univ : Set E)) :=
-    ((chartGramOnE_contDiffOn (I := I) g y i j).continuousOn).comp continuousOn_fst
+    ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g y i j).continuousOn).comp continuousOn_fst
       (fun p hp => hp.1)
   have hci : Continuous (fun p : E × E => chartCoord (E := E) i p.2) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).continuous.comp continuous_snd
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).continuous.comp continuous_snd
   have hcj : Continuous (fun p : E × E => chartCoord (E := E) j p.2) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).continuous.comp continuous_snd
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).continuous.comp continuous_snd
   exact (hG.mul hci.continuousOn).mul hcj.continuousOn
 
 omit [I.Boundaryless]
@@ -350,9 +346,9 @@ private lemma exists_chartGramQuad_lower_bound
   have _ : 0 < Module.finrank ℝ E := NeZero.pos _
   let A : E → E →L[ℝ] E →L[ℝ] ℝ := fun z =>
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g y i j z •
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g y i j z •
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)
   have hAeval : ∀ z : E, ∀ V : E,
       A z V V = chartGramQuad (I := I) g y z V := by
     intro z V
@@ -360,7 +356,7 @@ private lemma exists_chartGramQuad_lower_bound
   have hAcont : ContinuousOn A S := by
     dsimp [A]
     refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
-    exact ((chartGramOnE_contDiffOn (I := I) g y i j).continuousOn.mono hS_sub).smul
+    exact ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g y i j).continuousOn.mono hS_sub).smul
       continuousOn_const
   have hApos : ∀ z ∈ S, ∀ V : E, V ≠ 0 → 0 < A z V V := by
     intro z hz V hV
@@ -456,7 +452,7 @@ theorem chartVelocity_bound_near_limit
     (s := s) hγ_s hγ_source
   rw [hVeq] at hraw
   have hinv : (extChartAt I y).symm (chartCurve (I := I) y γ s) = γ s := by
-    rw [chartCurve_def]
+    rw [ParallelTransport.chartCurve_def]
     exact (extChartAt I y).left_inv (by
       rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hγ_source)
   have hspeed_eq :
@@ -483,10 +479,10 @@ theorem chartVelocity_bound_near_limit
   have := Real.sqrt_le_sqrt hsq
   rwa [Real.sqrt_sq hlhs_nn, Real.sqrt_sq hc_nonneg] at this
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 end
 
 
@@ -497,17 +493,15 @@ open DifferentialGeometry.Geometry.Connection
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -527,12 +521,12 @@ theorem exists_isGeodesicOn_Ioo_at
     ∃ (η : ℝ → M) (δ : ℝ), 0 < δ ∧ η 0 = y ∧
       IsGeodesicOn (I := I) g η (Set.Ioo (-δ) δ) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := exists_geodesic_with_initial_velocity_at
+  obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := Geodesic.Local.exists_geodesic_with_initial_velocity_at
     (I := I) g y w
   subst hηproj
-  have hηt : ∀ t, projectCurve (I := I) f t = (f t).proj := fun _ => rfl
+  have hηt : ∀ t, Geodesic.Local.projectCurve (I := I) f t = (f t).proj := fun _ => rfl
   have hf0proj : (f 0).proj = y := by rw [hf0]
-  have hηcont : ContinuousAt (projectCurve (I := I) f) 0 := by
+  have hηcont : ContinuousAt (Geodesic.Local.projectCurve (I := I) f) 0 := by
     have hc : Continuous (fun p : TangentBundle I M => p.proj) :=
       FiberBundle.continuous_proj E (TangentSpace I)
     exact hc.continuousAt.comp hf_int.continuousAt
@@ -545,7 +539,7 @@ theorem exists_isGeodesicOn_Ioo_at
   have hball_nhds : Metric.ball (0 : ℝ) ε ∈ 𝓝 (0 : ℝ) := Metric.ball_mem_nhds _ hε
   obtain ⟨δ, hδ, hδ_sub⟩ :=
     Metric.mem_nhds_iff.mp (Filter.inter_mem hball_nhds hsrc_nhds)
-  refine ⟨projectCurve (I := I) f, δ, hδ, hη0, ?_⟩
+  refine ⟨Geodesic.Local.projectCurve (I := I) f, δ, hδ, hη0, ?_⟩
   intro t ht
   have htball : t ∈ Metric.ball (0 : ℝ) δ := by
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]; exact ⟨ht.1, ht.2⟩
@@ -554,7 +548,7 @@ theorem exists_isGeodesicOn_Ioo_at
   have ht_source : (f t).proj ∈ (chartAt H y).source := ht_both.2
   have hf_at_t : IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g y) t :=
     hf_on.isMIntegralCurveAt (Metric.isOpen_ball.mem_nhds ht_ballε)
-  have hgeo_at : IsGeodesicAt (I := I) g (projectCurve (I := I) f) t :=
+  have hgeo_at : IsGeodesicAt (I := I) g (Geodesic.Local.projectCurve (I := I) f) t :=
     ⟨y, f, hηt, ht_source, hf_at_t⟩
   exact hgeo_at.hasGeodesicEquationAt g
 
@@ -569,12 +563,12 @@ theorem exists_isGeodesicOn_Ioo_at_velocity
       (∀ t ∈ Set.Ioo (-δ) δ, η t ∈ (chartAt H y).source) ∧
       IsGeodesicOn (I := I) g η (Set.Ioo (-δ) δ) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := exists_geodesic_with_initial_velocity_at
+  obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := Geodesic.Local.exists_geodesic_with_initial_velocity_at
     (I := I) g y w
   subst hηproj
-  have hηt : ∀ t, projectCurve (I := I) f t = (f t).proj := fun _ => rfl
+  have hηt : ∀ t, Geodesic.Local.projectCurve (I := I) f t = (f t).proj := fun _ => rfl
   have hf0proj : (f 0).proj = y := by rw [hf0]
-  have hηcont : ContinuousAt (projectCurve (I := I) f) 0 := by
+  have hηcont : ContinuousAt (Geodesic.Local.projectCurve (I := I) f) 0 := by
     have hc : Continuous (fun p : TangentBundle I M => p.proj) :=
       FiberBundle.continuous_proj E (TangentSpace I)
     exact hc.continuousAt.comp hf_int.continuousAt
@@ -601,8 +595,8 @@ theorem exists_isGeodesicOn_Ioo_at_velocity
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]; exact ⟨ht.1, ht.2⟩
     have ht_both := hδ_sub htball
     exact ⟨hf_on.isMIntegralCurveAt (Metric.isOpen_ball.mem_nhds ht_both.1), ht_both.2⟩
-  refine ⟨projectCurve (I := I) f, δ, hδ, hη0, hηcont, ?_, ?_, ?_, ?_⟩
-  · rw [show (projectCurve (I := I) f) = (fun t => (f t).proj) from rfl, hmf, hf0snd]
+  refine ⟨Geodesic.Local.projectCurve (I := I) f, δ, hδ, hη0, hηcont, ?_, ?_, ?_, ?_⟩
+  · rw [show (Geodesic.Local.projectCurve (I := I) f) = (fun t => (f t).proj) from rfl, hmf, hf0snd]
   · intro t ht
     have hfd : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent f t :=
       (hf_at_t t ht).1.hasMFDerivAt.mdifferentiableAt
@@ -614,35 +608,32 @@ theorem exists_isGeodesicOn_Ioo_at_velocity
   · intro t ht
     exact (hf_at_t t ht).2
   · intro t ht
-    have hgeo_at : IsGeodesicAt (I := I) g (projectCurve (I := I) f) t :=
+    have hgeo_at : IsGeodesicAt (I := I) g (Geodesic.Local.projectCurve (I := I) f) t :=
       ⟨y, f, hηt, (hf_at_t t ht).2, (hf_at_t t ht).1⟩
     exact hgeo_at.hasGeodesicEquationAt g
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 end
 
 
 section
-open DifferentialGeometry.Geometry.Curvature
 
 
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -667,7 +658,7 @@ theorem isGeodesicOn_extends_past_finite_endpoint
       IsGeodesicOn (I := I) g γ' (Set.Iio (T + δ)) ∧
       (∀ t < T, γ' t = γ t) := by
   refine ⟨fun t => if t < T then γ t else η (t - T),
-    Geodesic.isGeodesicOn_glue_at_limit (I := I) g hδ hγ hη hmatch, ?_⟩
+    Geodesic.Flow.isGeodesicOn_glue_at_limit (I := I) g hδ hγ hη hmatch, ?_⟩
   intro t ht
   simp only [ite_eq_left ht]
 
@@ -692,9 +683,9 @@ theorem chartPhaseVF_orbit_uniqueness_Icc_left
     (hc₁_cont : ContinuousOn c₁ (Set.Icc a b))
     (hc₂_cont : ContinuousOn c₂ (Set.Icc a b))
     (hc₁_deriv : ∀ s ∈ Set.Ioc a b,
-      HasDerivWithinAt c₁ (chartPhaseVF (I := I) g α (c₁ s)) (Set.Iic s) s)
+      HasDerivWithinAt c₁ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₁ s)) (Set.Iic s) s)
     (hc₂_deriv : ∀ s ∈ Set.Ioc a b,
-      HasDerivWithinAt c₂ (chartPhaseVF (I := I) g α (c₂ s)) (Set.Iic s) s)
+      HasDerivWithinAt c₂ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₂ s)) (Set.Iic s) s)
     (hc₁_in_K : ∀ s ∈ Set.Ioc a b, c₁ s ∈ K)
     (hc₂_in_K : ∀ s ∈ Set.Ioc a b, c₂ s ∈ K)
     (h_eq_at_b : c₁ b = c₂ b) :
@@ -702,11 +693,11 @@ theorem chartPhaseVF_orbit_uniqueness_Icc_left
   obtain ⟨L, hLip⟩ :=
     chartPhaseVF_lipschitzOnWith_of_compact (I := I) g α hK_compact hK_subset
   exact ODE_solution_unique_of_mem_Icc_left
-    (v := fun _ z => chartPhaseVF (I := I) g α z) (s := fun _ => K) (K := L)
+    (v := fun _ z => Geodesic.Flow.chartPhaseVF (I := I) g α z) (s := fun _ => K) (K := L)
     (fun t _ => hLip) hc₁_cont hc₁_deriv hc₁_in_K hc₂_cont hc₂_deriv hc₂_in_K h_eq_at_b
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace M] in
 theorem endpointCont_of_lim
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -788,7 +779,7 @@ theorem endpointCont_of_lim
     intro s hs
     have hgeq : HasGeodesicEquationAt (I := I) g γ s := _hγ s (hsub_aL hs)
     simpa [hu_def] using
-      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
+      Geodesic.Local.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
         (γ := γ) (t := s) (hγ_contAt s hs) (hsrc_on s hs) hgeq
   have hDeriv_γ : ∀ s ∈ Set.Ioo a b, HasDerivAt u (deriv u s) s := by
     intro s hs
@@ -854,9 +845,9 @@ theorem endpointCont_of_lim
         (- chartChristoffelContraction (I := I) g y (deriv uη t) (deriv uη t) (uη t)) t := by
     intro t ht
     simpa [huη_def] using
-      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
+      Geodesic.Local.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
         (γ := η) (t := t) (hη_contOn t ht) (hη_sourceOn t ht) (hη_geo t ht)
-  have huη0 : uη 0 = extChartAt I y y := by rw [huη_def, chartCurve_def, hη0]
+  have huη0 : uη 0 = extChartAt I y y := by rw [huη_def, ParallelTransport.chartCurve_def, hη0]
   have hS_closed : IsClosed S := hS_compact.isClosed
   have hφy_in_S : extChartAt I y y ∈ S := by
     refine hS_closed.mem_of_tendsto hu_lim ?_
@@ -872,7 +863,7 @@ theorem endpointCont_of_lim
   have hcγ_b : cγ b = (extChartAt I y y, wγ) := by
     simp only [hcγ_def, ite_eq_right (lt_irrefl b)]
   have hcγ_deriv_open : ∀ s ∈ Set.Ioo a b,
-      HasDerivAt cγ (chartPhaseVF (I := I) g y (cγ s)) s := by
+      HasDerivAt cγ (Geodesic.Flow.chartPhaseVF (I := I) g y (cγ s)) s := by
     intro s hs
     have heq : cγ =ᶠ[𝓝 s] (fun r => (u r, deriv u r)) := by
       filter_upwards [isOpen_Iio.mem_nhds hs.2] with r hr using hcγ_lt r hr
@@ -880,7 +871,7 @@ theorem endpointCont_of_lim
         (deriv u s,
           - chartChristoffelContraction (I := I) g y (deriv u s) (deriv u s) (u s)) s :=
       (hDeriv_γ s hs).prodMk (hODE_γ s hs)
-    rw [hcγ_lt s hs.2, chartPhaseVF_mk]
+    rw [hcγ_lt s hs.2, Geodesic.Flow.chartPhaseVF_mk]
     exact hpair.congr_of_eventuallyEq heq
   set Uγ : ℝ → E := fun s => (cγ s).1 with hUγ_def
   set Vγ : ℝ → E := fun s => (cγ s).2 with hVγ_def
@@ -943,12 +934,12 @@ theorem endpointCont_of_lim
       (- chartChristoffelContraction (I := I) g y wγ wγ (extChartAt I y y))
       (Set.Iic b) b :=
     hasDerivWithinAt_Iic_of_tendsto_deriv hVγ_diffOn hVγ_contAt hIoo_nhdsLT hderiv_Vγ_lim
-  have hcγ_bderiv : HasDerivWithinAt cγ (chartPhaseVF (I := I) g y (cγ b))
+  have hcγ_bderiv : HasDerivWithinAt cγ (Geodesic.Flow.chartPhaseVF (I := I) g y (cγ b))
       (Set.Iic b) b := by
     have hprod : HasDerivWithinAt cγ
         (wγ, - chartChristoffelContraction (I := I) g y wγ wγ (extChartAt I y y))
         (Set.Iic b) b := hUγ_bderiv.prodMk hVγ_bderiv
-    rw [hcγ_b, chartPhaseVF_mk]
+    rw [hcγ_b, Geodesic.Flow.chartPhaseVF_mk]
     exact hprod
   obtain ⟨R, hR_pos, hR_sub⟩ :=
     Metric.isOpen_iff.mp isOpen_interior _ hy_interior
@@ -1024,7 +1015,7 @@ theorem endpointCont_of_lim
   have hIcc_lt_sub' : ∀ s ∈ Set.Icc a'' b, s < b → s ∈ Set.Ioo a' b :=
     fun s hs hlt => ⟨lt_of_lt_of_le ha''_gt_a' hs.1, hlt⟩
   have hcη_deriv_at : ∀ s : ℝ, (s - b) ∈ Set.Ioo (-δ) δ →
-      HasDerivAt cη (chartPhaseVF (I := I) g y (cη s)) s := by
+      HasDerivAt cη (Geodesic.Flow.chartPhaseVF (I := I) g y (cη s)) s := by
     intro s hsh
     have h1 : HasDerivAt (fun r => uη (r - b)) (deriv uη (s - b)) s :=
       (hDeriv_η (s - b) hsh).comp_sub_const s b
@@ -1033,22 +1024,22 @@ theorem endpointCont_of_lim
           (uη (s - b))) s :=
       (hODE_η (s - b) hsh).comp_sub_const s b
     have := h1.prodMk h2
-    rw [hcη_def, chartPhaseVF_mk]
+    rw [hcη_def, Geodesic.Flow.chartPhaseVF_mk]
     exact this
   have hcη_deriv_open : ∀ s ∈ Set.Ioo a'' b,
-      HasDerivAt cη (chartPhaseVF (I := I) g y (cη s)) s :=
+      HasDerivAt cη (Geodesic.Flow.chartPhaseVF (I := I) g y (cη s)) s :=
     fun s hs => hcη_deriv_at s (ha'_all s (hsub_a''' hs)).2.2
   have hcη_b : cη b = (extChartAt I y y, wγ) := by
     simp only [hcη_def, sub_self, huη0, hη_chartVelocity0]
   have h_eq_at_b : cγ b = cη b := by rw [hcγ_b, hcη_b]
   have hcγ_deriv_Ioc : ∀ s ∈ Set.Ioc a'' b,
-      HasDerivWithinAt cγ (chartPhaseVF (I := I) g y (cγ s)) (Set.Iic s) s := by
+      HasDerivWithinAt cγ (Geodesic.Flow.chartPhaseVF (I := I) g y (cγ s)) (Set.Iic s) s := by
     intro s hs
     rcases lt_or_eq_of_le hs.2 with hlt | heq
     · exact (hcγ_deriv_open s (hsub_a'' ⟨hs.1, hlt⟩)).hasDerivWithinAt
     · rw [heq]; exact hcγ_bderiv
   have hcη_deriv_Ioc : ∀ s ∈ Set.Ioc a'' b,
-      HasDerivWithinAt cη (chartPhaseVF (I := I) g y (cη s)) (Set.Iic s) s := by
+      HasDerivWithinAt cη (Geodesic.Flow.chartPhaseVF (I := I) g y (cη s)) (Set.Iic s) s := by
     intro s hs
     rcases lt_or_eq_of_le hs.2 with hlt | heq
     · exact (hcη_deriv_open s ⟨hs.1, hlt⟩).hasDerivWithinAt
@@ -1111,16 +1102,16 @@ theorem endpointCont_of_lim
     (extChartAt I y).left_inv hγ_ext_source
   have hround_η : (extChartAt I y).symm (extChartAt I y (η (s - b))) = η (s - b) :=
     (extChartAt I y).left_inv hη_ext_source
-  have hu_s : u s = extChartAt I y (γ s) := by rw [hu_def, chartCurve_def]
-  have huη_s : uη (s - b) = extChartAt I y (η (s - b)) := by rw [huη_def, chartCurve_def]
+  have hu_s : u s = extChartAt I y (γ s) := by rw [hu_def, ParallelTransport.chartCurve_def]
+  have huη_s : uη (s - b) = extChartAt I y (η (s - b)) := by rw [huη_def, ParallelTransport.chartCurve_def]
   calc γ s = (extChartAt I y).symm (extChartAt I y (γ s)) := hround_γ.symm
     _ = (extChartAt I y).symm (u s) := by rw [hu_s]
     _ = (extChartAt I y).symm (uη (s - b)) := by rw [hfst]
     _ = (extChartAt I y).symm (extChartAt I y (η (s - b))) := by rw [huη_s]
     _ = η (s - b) := hround_η
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hasEndpointContinuation_of_complete
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {aL b c : ℝ}
@@ -1139,8 +1130,8 @@ theorem hasEndpointContinuation_of_complete
   exact endpointCont_of_lim (I := I) g y haLb hc_nonneg hγ_smooth hSpeedBound
     hSpeedSq hγ hy_metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace M] in
 theorem endpointCont_compact
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -1162,21 +1153,20 @@ theorem endpointCont_compact
   exact endpointCont_of_lim (I := I) g y haLb hc_nonneg hγ_smooth hSpeedBound
     hSpeedSq hγ hy_metric
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 end
 
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -1189,9 +1179,8 @@ variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 section GeodesicCompleteness
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Operator
 
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
@@ -1333,8 +1322,8 @@ theorem isGeodesicOn_Ici_of_endpointContinuation
     obtain ⟨a, ha, hab⟩ := hbS
     exact hΓ_geo_at a ha t (lt_of_lt_of_eq htb hab.symm)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
@@ -1343,11 +1332,11 @@ theorem isGeodesicOn_contMDiffOn_one
     (hs : IsOpen s)
     (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
     ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s :=
-  (isGeodesicOn_contMDiffOn_infty (I := I) g hs hγ hcont).of_le
+  (Geodesic.Chart.isGeodesicOn_contMDiffOn_infty (I := I) g hs hγ hcont).of_le
     (by exact WithTop.coe_le_coe.mpr le_top)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
@@ -1376,8 +1365,8 @@ theorem chartCurve_contDiffAt_one_of_isGeodesicOn
   rw [hfun]
   exact contMDiffAt_iff_contDiffAt.mp hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isGeodesicOn_Ici_of_complete
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) {γ₀ : ℝ → M} {b₀ : ℝ} (hb₀ : 0 < b₀)
@@ -1472,13 +1461,13 @@ theorem isGeodesicOn_Ioo_extend
         exact mem_nhdsWithin_of_mem_nhds (isOpen_Ioo.mem_nhds htηb)
       · simp only [hG_def, ite_eq_right (not_lt.mpr (le_of_lt hgt))]
   refine ⟨G, b + δ, by linarith,
-    Geodesic.isGeodesicOn_glue_at_limit_Ioo (I := I) g hδ ha₀b hγ hη hmatch,
+    Geodesic.Flow.isGeodesicOn_glue_at_limit_Ioo (I := I) g hδ ha₀b hγ hη hmatch,
     hG_cont, ?_⟩
   intro t ht
   simp only [hG_def, ite_eq_left ht]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace M] in
 theorem geo_Ioo_extend_compact
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -1677,8 +1666,8 @@ theorem isGeodesicOn_Ioo_of_endpointContinuation
   exact htarget ⟨γ, hγ.mono (fun _ ht => ht.1), hγ_cont.mono (fun _ ht => ht.1),
     fun t htb₀ _ => hagree t htb₀⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isGeodesicOn_Ici_of_complete_Ioo
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) {γ₀ : ℝ → M} {a₀ b₀ : ℝ}
@@ -1710,7 +1699,7 @@ theorem isGeodesicOn_Ici_of_complete_Ioo
 
 end GeodesicCompleteness
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow

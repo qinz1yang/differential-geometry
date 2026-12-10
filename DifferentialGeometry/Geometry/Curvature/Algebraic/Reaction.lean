@@ -357,8 +357,8 @@ private theorem triangular_curvature_contraction
     R a b d c * S e b * W a * S e d * W c
   have hT1 : T1 = T := by
     unfold T1 T
-    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34, sum_five_swap_second_third,
-      sumFive_swap34, Tensor0SBundle.sum5_swap_fourth_last, sum_five_swap_first_two, sum_five_swap_second_third]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_fourth_last, sumFive_swap34, sum_five_swap_second_third,
+      sumFive_swap34, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_fourth_last, sum_five_swap_first_two, sum_five_swap_second_third]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
@@ -380,7 +380,7 @@ private theorem triangular_curvature_contraction
     ring
   have hT3 : T3 = -T := by
     unfold T3 T
-    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34, sum_five_swap_first_two, sum_five_swap_second_third]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_fourth_last, sumFive_swap34, sum_five_swap_first_two, sum_five_swap_second_third]
     rw [← sum_five_neg (fun a b c d e =>
       R a d e b * S c d * S c e * W a * W b)]
     refine Finset.sum_congr rfl fun a _ => ?_

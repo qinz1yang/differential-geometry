@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 theorem spherical_triple_dvd_two {b c : ℤ} (hb : 2 ≤ b) (hc : 2 ≤ c)
     (h : b * c < 2 * b + 2 * c) :
@@ -76,4 +76,4 @@ theorem cos_add_lt_neg_cos_of_pi_lt_sum {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ 
   rw [Real.cos_pi_sub] at h
   linarith
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Algebra.Group

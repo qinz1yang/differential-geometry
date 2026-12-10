@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.B
 
 noncomputable section
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -24,8 +24,8 @@ def metricCkErrorOn (Φ : PartialDiffeomorph I I M N ∞)
     (K : Set M) (p : ℕ) (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric I N) : ℝ≥0∞ :=
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
-  CheegerGromovCompactness.metricCkENormOn (Subtype.val ⁻¹' K) p
-    (pullbackMetricOn Φ U Set.Subset.rfl h)
+  Convergence.metricCkENormOn (Subtype.val ⁻¹' K) p
+    (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U Set.Subset.rfl h)
     (g.restrictOpen U) (g.restrictOpen U)
 
 def isMetricApproximationOn (Φ : PartialDiffeomorph I I M N ∞)
@@ -38,8 +38,8 @@ def metricDerivErrorOn (Φ : PartialDiffeomorph I I M N ∞)
     (h : SmoothRiemannianMetric I N) : ℝ≥0∞ :=
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   ⨆ x ∈ Subtype.val ⁻¹' K,
-    ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) p
-      (pullbackMetricOn Φ U Set.Subset.rfl h)
+    ENNReal.ofReal (Convergence.metricDerivNorm (I := I) p
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U Set.Subset.rfl h)
       (g.restrictOpen U) (g.restrictOpen U) x)
 
 theorem metricCkErrorOn_le_sum_of_metricDerivErrorOn_le
@@ -48,7 +48,7 @@ theorem metricCkErrorOn_le_sum_of_metricDerivErrorOn_le
     (herr : ∀ a ≤ k, metricDerivErrorOn Φ K a g h ≤ ENNReal.ofReal (ε a)) :
     metricCkErrorOn Φ K k g h ≤
       ∑ a ∈ Finset.range (k + 1), ENNReal.ofReal (((a.factorial : ℝ))⁻¹ * ε a) := by
-  dsimp only [metricCkErrorOn, CheegerGromovCompactness.metricCkENormOn, metricDerivErrorOn]
+  dsimp only [metricCkErrorOn, Convergence.metricCkENormOn, metricDerivErrorOn]
   apply Finset.sum_le_sum
   intro a ha
   have h1 : ((a.factorial : ℝ≥0∞))⁻¹ * ENNReal.ofReal (ε a) =
@@ -80,24 +80,24 @@ theorem metricDerivNorm_le_factorial_mul_of_isMetricApproximationOn
     (hΦ : isMetricApproximationOn Φ K k ξ g h)
     (a : ℕ) (ha : a ≤ k) {x : M} (hx : x ∈ K) :
     let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
-    CheegerGromovCompactness.metricDerivNorm (I := I) a
-      (pullbackMetricOn Φ U Set.Subset.rfl h)
+    Convergence.metricDerivNorm (I := I) a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U Set.Subset.rfl h)
       (g.restrictOpen U) (g.restrictOpen U) ⟨x, hΦ.1 hx⟩ ≤
       (a.factorial : ℝ) * ξ := by
   have hξ : 0 < ξ := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hΦ.2)
   have hterm : ((a.factorial : ℝ≥0∞))⁻¹ *
-      ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) a
-        (pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
+      ENNReal.ofReal (Convergence.metricDerivNorm (I := I) a
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
         (g.restrictOpen ⟨Φ.source, Φ.open_source⟩)
         (g.restrictOpen ⟨Φ.source, Φ.open_source⟩) ⟨x, hΦ.1 hx⟩) <
       ENNReal.ofReal ξ := by
     refine lt_of_le_of_lt ?_ hΦ.2
-    unfold metricCkErrorOn CheegerGromovCompactness.metricCkENormOn
+    unfold metricCkErrorOn Convergence.metricCkENormOn
     refine le_trans ?_ (Finset.single_le_sum (f := fun b : ℕ =>
       ((b.factorial : ℝ≥0∞))⁻¹ *
         ⨆ y ∈ Subtype.val ⁻¹' K,
-          ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) b
-            (pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
+          ENNReal.ofReal (Convergence.metricDerivNorm (I := I) b
+            (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
             (g.restrictOpen ⟨Φ.source, Φ.open_source⟩)
             (g.restrictOpen ⟨Φ.source, Φ.open_source⟩) y))
       (fun _ _ => zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le ha)))
@@ -105,18 +105,18 @@ theorem metricDerivNorm_le_factorial_mul_of_isMetricApproximationOn
     exact le_iSup₂_of_le ⟨x, hΦ.1 hx⟩ hx le_rfl
   have hfac0 : (a.factorial : ℝ≥0∞) ≠ 0 := by exact_mod_cast (Nat.factorial_pos a).ne'
   have hfacT : (a.factorial : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
-  have h2 : ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) a
-      (pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
+  have h2 : ENNReal.ofReal (Convergence.metricDerivNorm (I := I) a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
       (g.restrictOpen ⟨Φ.source, Φ.open_source⟩)
       (g.restrictOpen ⟨Φ.source, Φ.open_source⟩) ⟨x, hΦ.1 hx⟩) ≤
       (a.factorial : ℝ≥0∞) * ENNReal.ofReal ξ := by
-    calc ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) a
-        (pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
+    calc ENNReal.ofReal (Convergence.metricDerivNorm (I := I) a
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
         (g.restrictOpen ⟨Φ.source, Φ.open_source⟩)
         (g.restrictOpen ⟨Φ.source, Φ.open_source⟩) ⟨x, hΦ.1 hx⟩)
         = (a.factorial : ℝ≥0∞) * (((a.factorial : ℝ≥0∞))⁻¹ *
-            ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm (I := I) a
-              (pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
+            ENNReal.ofReal (Convergence.metricDerivNorm (I := I) a
+              (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl h)
               (g.restrictOpen ⟨Φ.source, Φ.open_source⟩)
               (g.restrictOpen ⟨Φ.source, Φ.open_source⟩) ⟨x, hΦ.1 hx⟩)) := by
           rw [← mul_assoc, ENNReal.mul_inv_cancel hfac0 hfacT, one_mul]
@@ -132,7 +132,7 @@ theorem metricCkErrorOn_mono_set (Φ : PartialDiffeomorph I I M N ∞)
     {K L : Set M} (hKL : K ⊆ L) (p : ℕ)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N) :
     metricCkErrorOn Φ K p g h ≤ metricCkErrorOn Φ L p g h :=
-  CheegerGromovCompactness.metricCkENormOn_mono_set
+  Convergence.metricCkENormOn_mono_set
     (Set.preimage_mono hKL) p _ _ _
 
 theorem metricCkErrorOn_mono_order (Φ : PartialDiffeomorph I I M N ∞)
@@ -163,10 +163,10 @@ theorem isMetricApproximationOn.metricDerivNorm_zero_lt
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
     (hΦ : isMetricApproximationOn Φ K p ε g h) {x : M} (hx : x ∈ K) :
     let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
-    CheegerGromovCompactness.metricDerivNorm (I := I) 0
-      (pullbackMetricOn Φ U Set.Subset.rfl h)
+    Convergence.metricDerivNorm (I := I) 0
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U Set.Subset.rfl h)
       (g.restrictOpen U) (g.restrictOpen U) ⟨x, hΦ.1 hx⟩ < ε := by
-  exact CheegerGromovCompactness.metricDerivNorm_zero_lt_of_metricCkENormOn_lt
+  exact Convergence.metricDerivNorm_zero_lt_of_metricCkENormOn_lt
     _ p _ _ _ hΦ.2 hx
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph

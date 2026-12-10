@@ -86,7 +86,7 @@ theorem exists_finiteInteriorPatch {n : ℕ} (hn : 1 ≤ n)
       (extChartAt 𝓘(ℝ, E) (c x) (c x))).IsInvertible :=
     (hga.mdifferentiableAt hn0).isInvertible_mfderiv_iff.mp hinv
   obtain ⟨ψ, hcxψ, hψV, hψg⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       hnorder hnfinite hVo hcxV hg hcoord
   let Φ := (c.trans ψ).trans d.symm
   have hEq : EqOn f Φ Φ.source := by

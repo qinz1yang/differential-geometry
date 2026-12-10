@@ -7,7 +7,7 @@ public section
 
 open Filter Set
 
-namespace DifferentialGeometry.Analysis.HamiltonJacobi
+namespace DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi
 
 variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype κ]
   {l : Filter ι} {U : Set (ℝ × E)}
@@ -74,4 +74,4 @@ theorem tendstoLocallyUniformlyOn_quadratic_hamiltonian (hU : ∀ z ∈ U, z.1 �
     fun_prop (disch := exact ht)
   exact ((hAZ.prodMk hRZ).prodMk hId).comp_of_continuousAt hcoeff hH
 
-end DifferentialGeometry.Analysis.HamiltonJacobi
+end DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi

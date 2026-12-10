@@ -11,8 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_seedWindow_center {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -28,7 +27,7 @@ theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.M
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         (∀ w : ℝ, (t : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (t : ℝ) → nr w ≤ r) →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -40,7 +39,7 @@ theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.M
           (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
           (A * r),
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -49,7 +48,7 @@ theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.M
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -110,7 +109,7 @@ theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.M
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ → ℝ} {A κ : ℝ}
+theorem hκRF_of_seedWindow_center (Kh : ℕ → EventData.ObservedHistory.{u}) {nr : ℝ → ℝ} {A κ : ℝ}
     (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, ∀ (t : Icc (0 : ℝ) (Kh n).horizon) (p : ((Kh n).stageAt t).Carrier) (r : ℝ),
@@ -118,7 +117,7 @@ theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ 
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature (Kh n) t p r →
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-          ballVolume ((Kh n).stageMetric ((Kh n).activeStage t) t) p r →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage t) t) p r →
         (∀ w : ℝ, (t : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (t : ℝ) → nr w ≤ r) →
         ∀ (aSeed : Icc (0 : ℝ) (Kh n).horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -131,7 +130,7 @@ theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ 
             ((Kh n).activeStage_mono hvt)) (A * r),
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → (Kh n).isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ * ρ' ^ 3) ≤
-            ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v) x ρ')
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v) x ρ')
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -141,7 +140,7 @@ theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ 
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmall : ∀ n, hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
+      DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hρV : ∀ n, ρV n ≤ r n / 200)
     (hanti : AntitoneOn nr (Ici 0))
@@ -166,7 +165,7 @@ theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ 
         ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b) := by
   obtain ⟨T, -, hK⟩ := hW
@@ -192,7 +191,7 @@ theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hκRF_of_tower_seedWindow {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -200,7 +199,7 @@ theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         (∀ w : ℝ, (t : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (t : ℝ) → nr w ≤ r) →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -212,7 +211,7 @@ theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
           (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
           (A * r),
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ Tn n)
@@ -227,7 +226,7 @@ theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (Tn n) (pT n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hρV : ∀ n, ρV n ≤ r n / 200)
@@ -271,7 +270,7 @@ theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ b : ℝ, 0 < b → b ≤ ρV n →
           (F.tower.history (ind n)).toHistory.isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
               ((F.tower.history (ind n)).toHistory.stageAt τ).Carrier
               ((F.tower.history (ind n)).toHistory.stageMetric
                 ((F.tower.history (ind n)).toHistory.activeStage τ) τ)

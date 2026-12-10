@@ -14,7 +14,7 @@ open scoped ContDiff Manifold
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -34,7 +34,7 @@ private theorem joinedIn_of_lipschitz_two (g : SmoothRiemannianMetric I M) (hEno
     {p : M} {η : M → ℝ²} (hlip : LipschitzOnWith 2 η (ball p 200)) (hp : η p = 0)
     {x : M} (hx : x ∈ ball p 2) :
     JoinedIn {y | y ∈ ball p 200 ∧ ‖η y‖ < 4} x p := by
-  obtain ⟨c, hc, hc0, hc1, hcd⟩ := Collapse.exists_riemannian_segment g hEnorm x p
+  obtain ⟨c, hc, hc0, hc1, hcd⟩ := Comparison.DistanceSmoothing.exists_riemannian_segment g hEnorm x p
   have hxp : dist x p < 2 := hx
   let γ : Path x p :=
     { toFun := fun t => c t
@@ -69,16 +69,16 @@ theorem diskPreimageMap_local_model (g : SmoothRiemannianMetric I M) (hEnorm : I
     ContMDiff I 𝓘(ℝ, ℝ²) ∞ f ∧ (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧
       Surjective f ∧ (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
       ∀ R (hR : 0 < R) (hRr : R < 100),
-        let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+        let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
         let _ := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
           (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
         let U : TopologicalSpace.Opens
             (diskPreimageOpens (ball p 200) isOpen_ball η hη.continuousOn 100) :=
-          ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-            (normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
-        ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+          ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+            (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
+        ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-            ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+            ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
   exact exists_trivialization_of_proper_submersion (r := 100) isOpen_ball hη hrank
     (soul_isCompact_closedBall g hEnorm p 102) (closedBall_subset_ball (by norm_num))

@@ -12,7 +12,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -39,12 +38,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [CompactSpace M] [I.Boundaryless] in
-theorem CurveMap.riemannianAreaDensity_sweptAnnulus_metric_le
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.riemannianAreaDensity_sweptAnnulus_metric_le
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) (hst : s < t)
     (z : ℂ) (hz : z.re ∈ Ioo (0 : ℝ) 1) :
     Geometry.riemannianAreaDensity (B.family.metric t)
@@ -72,11 +71,11 @@ theorem CurveMap.riemannianAreaDensity_sweptAnnulus_metric_le
     hmetric (fun w : ℂ => c.lift w.im (s + (t - s) * w.re)) z
   have hpoint := c.riemannianAreaDensity_sweptAnnulus_le (B.family.metric tau) hc hs ht hst z hz
   have hle := hmetricArea.trans (mul_le_mul_of_nonneg_left hpoint (Real.exp_pos _).le)
-  simpa only [CurveMap.normSq, CurveMap.speed, tau, mul_assoc] using hle
+  simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.normSq, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speed, tau, mul_assoc] using hle
 
-private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
+private theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.annulusArea_sweptAnnulus_le_of_lt
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) (hst : s < t) :
     DifferentialGeometry.Geometry.Measure.annulusArea (B.family.metric t) (c.sweptAnnulus (B.family.metric t) hc hs ht).map ≤
       Real.exp (2 * B.B₀ * (t - s)) *
@@ -119,7 +118,7 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
     rw [Measure.prod_restrict]
     exact Analysis.integrable_unitSquare_coordinates hf
   have hS : ContinuousOn (fun v => c.sweptDensity B.family.metric (Icc a b) v) (Icc a b) := by
-    refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+    refine (DifferentialGeometry.Analysis.Integration.Measure.Parametric.continuousOn_intervalIntegral_of_continuousOn_compact
       (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
       (f := fun t x => q (x, t)) isCompact_Icc (by norm_num : (0 : ℝ) ≤ 1)
       (ContinuousOn.comp (g := q) (t := univ ×ˢ Icc a b)
@@ -127,7 +126,7 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
         hq (continuous_swap.continuousOn.mono (subset_univ _))
         (fun p hp => ⟨mem_univ _, hp.1⟩))).congr ?_
     intro t ht
-    simp only [CurveMap.sweptDensity]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.sweptDensity]
     dsimp only [q]
   have hR : ContinuousOn (fun v => (C * (t - s)) *
       c.sweptDensity B.family.metric (Icc a b) (tau v)) (Icc (0 : ℝ) 1) :=
@@ -152,7 +151,7 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
       _ = (C * (t - s)) * c.sweptDensity B.family.metric (Icc a b) (tau v) := by
         rw [integral_const_mul]
         congr 1
-        rw [CurveMap.sweptDensity, intervalIntegral.integral_of_le zero_le_one,
+        rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.sweptDensity, intervalIntegral.integral_of_le zero_le_one,
           integral_Icc_eq_integral_Ioc]
   rw [harea, Analysis.integral_unitSquare_eq_iterated hf]
   calc
@@ -169,9 +168,9 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
       rw [show s + (t - s) = t by ring] at h
       exact h
 
-theorem CurveMap.annulusArea_sweptAnnulus_le
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.annulusArea_sweptAnnulus_le
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) {s t : ℝ} (hc : c.SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
     DifferentialGeometry.Geometry.Measure.annulusArea (B.family.metric t) (c.sweptAnnulus (B.family.metric t) hc hs ht).map ≤
       Real.exp (2 * B.B₀ * (t - s)) *
@@ -191,7 +190,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
-    [I.Boundaryless] {D : RealTimeInterval} {a b : ℝ}
+    [I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end
 
@@ -202,36 +201,36 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem loopFamilyLeastArea_le_exp_mul_add_integral_sweptDensity
     (B : RicciBackground (I := I) (M := M) D a b)
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M) {s t : ℝ}
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop M) {s t : ℝ}
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
-    loopFamilyLeastArea B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
-      (loopFamilyLeastArea B.family.metric γ s +
-        ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
+    DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
+        ∫ v in s..t, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have htt : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
-  have hmetric : loopFamilyLeastArea (fun _ => B.family.metric t) γ s ≤
-      Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s := by
-    by_cases hctr : Surgery.Topology.IsContractibleLoop (γ s)
+  have hmetric : DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea (fun _ => B.family.metric t) γ s ≤
+      Real.exp (2 * B.B₀ * (t - s)) * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s := by
+    by_cases hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (γ s)
     · exact B.leastArea_le_exp_mul_leastArea_of_le hs htt ht.1 (γ s) hctr
-        ((regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric s))
-        ((regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric t))
-    · rw [loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr,
-        loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr, mul_zero]
-  have hattach := loopFamilyLeastArea_le_add_annulusArea (B.family.metric t) γ hγ hs ht
-  have harea := (curveOfLoopFamily γ).annulusArea_sweptAnnulus_le B hγ hs ht
+        ((DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric s))
+        ((DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric t))
+    · rw [DifferentialGeometry.Geometry.Flow.CurveShortening.loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr,
+        DifferentialGeometry.Geometry.Flow.CurveShortening.loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr, mul_zero]
+  have hattach := DifferentialGeometry.Geometry.Flow.CurveShortening.loopFamilyLeastArea_le_add_annulusArea (B.family.metric t) γ hγ hs ht
+  have harea := (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).annulusArea_sweptAnnulus_le B hγ hs ht
   calc
-    loopFamilyLeastArea B.family.metric γ t ≤
-        loopFamilyLeastArea (fun _ => B.family.metric t) γ s +
+    DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea (fun _ => B.family.metric t) γ s +
           DifferentialGeometry.Geometry.Measure.annulusArea (B.family.metric t)
-            ((curveOfLoopFamily γ).sweptAnnulus (B.family.metric t) hγ hs ht).map := hattach
-    _ ≤ Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s +
+            ((DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptAnnulus (B.family.metric t) hγ hs ht).map := hattach
+    _ ≤ Real.exp (2 * B.B₀ * (t - s)) * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
         Real.exp (2 * B.B₀ * (t - s)) *
-          ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
+          ∫ v in s..t, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
       add_le_add hmetric harea
     _ = _ := (mul_add _ _ _).symm
 

@@ -11,15 +11,14 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def discInv (a w : ℂ) : ℂ := (a - conj a * w) / (1 - w)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem cayleyTransform_circleMap {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) :
     coneDisc a (discInv a w) = w := by

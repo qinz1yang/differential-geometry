@@ -1005,11 +1005,11 @@ theorem exists_axis_germ {Γ : ℝ → Plane} (hΓ : ContDiff ℝ ∞ Γ) (hinj 
     rcases hx with hx | hx
     · have hev : f =ᶠ[𝓝 x] T := by
         filter_upwards [hN₀o.mem_nhds hx] with y hy using hfN₀ y hy
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
         (isLocalDiffeomorphAt_of_det_ne_zero hT hx.1.2)
     · have hev : f =ᶠ[𝓝 x] id := by
         filter_upwards [hΩo.mem_nhds hx] with y hy using hfΩ y hy
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
         (isLocalDiffeomorphAt_id_plane x)
   have hmixed : ∀ x ∈ N₀, ∀ y ∈ Ω, f x = f y → x = y := by
     intro x hx y hy hxy

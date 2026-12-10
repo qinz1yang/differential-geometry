@@ -53,13 +53,13 @@ theorem chain_compat (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
     (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ E m) :
     (L n).delta t = (L m).delta t ∧ (L n).neckRadius t = (L m).neckRadius t ∧
       (L n).protectedRadius t = (L m).protectedRadius t :=
-  ⟨DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+  ⟨DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := E) (L := fun k => (L k).delta) hElt
       (fun k u hu => (hpast k u hu).1) hmn ht,
-    DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+    DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := E) (L := fun k => (L k).neckRadius) hElt
       (fun k u hu => (hpast k u hu).2.1) hmn ht,
-    DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+    DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := E) (L := fun k => (L k).protectedRadius) hElt
       (fun k u hu => (hpast k u hu).2.2) hmn ht⟩
 

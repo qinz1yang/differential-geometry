@@ -10,8 +10,7 @@ public section
 
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Topology Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Geometry

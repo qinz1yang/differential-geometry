@@ -15,7 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,12 +24,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_join
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (a c b : Real) (hac : a < c) (hcb : c < b)
     (alpha beta : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha
@@ -50,7 +49,7 @@ theorem exists_lC1_join
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_move
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (x : M) (b : Real) (hb : 0 < b)
     (p : M) {K : Set E} (hK : Convex Real K)
     (hKtar : K ⊆ (extChartAt I p).target) {q q0 : E}
@@ -100,7 +99,7 @@ theorem exists_lC1_move
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem lCost_zero_no_curve
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (b : Real) (hb : 0 < b)
     (hno : ¬ ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -121,7 +120,7 @@ theorem lCost_zero_no_curve
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lNoCurve_nhds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (x : M) (b : Real) (hb : 0 < b)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,
@@ -171,7 +170,7 @@ theorem lNoCurve_nhds
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lCost_zero_lip
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (b : Real) (hb : 0 < b)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,

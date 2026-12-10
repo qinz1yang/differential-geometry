@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open Set _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 
@@ -75,6 +75,6 @@ theorem pointedMaps_eventually_compactSmoothEmbedding
   exact ⟨f, hs, hs.isEmbedding.continuous.isClosedEmbedding hs.isEmbedding.injective,
     fun _ => rfl⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

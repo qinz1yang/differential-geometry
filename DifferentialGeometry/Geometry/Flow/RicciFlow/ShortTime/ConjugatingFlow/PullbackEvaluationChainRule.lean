@@ -14,14 +14,14 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace Pullback
+namespace DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow
+
+
 
 open Bundle Set
 open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,7 +36,7 @@ theorem deTurck_pullback_h_total_eval
     (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
     (hDT_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ y : M, ∀ a b : TangentSpace I y,
       HasDerivWithinAt (fun u : ℝ => (g_DT u).inner y a b)
-        (deTurckRicciRHS (I := I) g_bg (g_DT s) y a b) (Set.Ici 0) s)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g_DT s) y a b) (Set.Ici 0) s)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
     (t : ℝ) (ht : t ∈ Set.Ico (0 : ℝ) T) (x : M) (v w : TangentSpace I x)
     (h_push_moving : HasDerivWithinAt
@@ -44,11 +44,11 @@ theorem deTurck_pullback_h_total_eval
         (mfderiv I I (Φ_fam s : M → M) x v)
         (mfderiv I I (Φ_fam s : M → M) x w))
       (- lieDerivMetric (I := I) (g_DT t)
-          (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+          (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t)
     {Q' : (ℝ × ℝ) →L[ℝ] ℝ}
-    (h_joint : HasFDerivWithinAt (evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
+    (h_joint : HasFDerivWithinAt (DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
       ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t)) :
     HasDerivWithinAt
       (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
@@ -58,18 +58,18 @@ theorem deTurck_pullback_h_total_eval
             (mfderiv I I (Φ_fam t : M → M) x v)
             (mfderiv I I (Φ_fam t : M → M) x w)
           + lieDerivMetric (I := I) (g_DT t)
-              (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+              (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
               (mfderiv I I (Φ_fam t : M → M) x v)
               (mfderiv I I (Φ_fam t : M → M) x w))
         + (- lieDerivMetric (I := I) (g_DT t)
-              (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+              (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
               (mfderiv I I (Φ_fam t : M → M) x v)
               (mfderiv I I (Φ_fam t : M → M) x w))) (Set.Ici 0) t := by
   have h_metric := DifferentialGeometry.RicciFlow.deTurck_metric_slot_hasDerivWithinAt
     (I := I) g_bg g_DT T hDT_deriv Φ_fam t ht x v w
-  exact deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_DT Φ_fam t ht.1 x v w _ _
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_DT Φ_fam t ht.1 x v w _ _
     h_metric h_push_moving h_joint
 
-end Pullback
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow

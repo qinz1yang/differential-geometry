@@ -39,7 +39,7 @@ theorem exists_isotopy_extension_of_isCompact
       IsCompact (c.symm '' K) ∧ c.symm '' K ⊆ c.source ∧
       ∀ p x, x ∉ c.symm '' K → Φ p x = x ∧ (Φ p).symm x = x := by
   let U : TopologicalSpace.Opens M := ⟨c.source, c.open_source⟩
-  let d := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo c
+  let d := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c
     (U := U) (Subset.refl c.source)
   let V : TopologicalSpace.Opens N :=
     ⟨c '' (U : Set M), DifferentialGeometry.image_opens_isOpen c (Subset.refl c.source)⟩

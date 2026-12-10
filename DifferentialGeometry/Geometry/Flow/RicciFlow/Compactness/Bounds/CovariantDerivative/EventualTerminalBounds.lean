@@ -26,7 +26,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,16 +37,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
     (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    (D : RealTimeInterval) {a b : ℝ} (hab : a < b)
+    (D : Analysis.TimeInterval.RealTimeInterval) {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
-    (hsol : ∀ᶠ i in atTop, ∃ S : SolutionFamily (I := I) (M := U),
+    (hsol : ∀ᶠ i in atTop, ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U),
       IsSolutionOn S D ∧ ∀ t, S.metric t = (gSeq i t).restrictOpen U)
     {B : ℝ} (hB : 1 ≤ B)
     (hequiv : ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
       MetricUniformEquivalentOn U R (gSeq i t) B)
     (N : ℕ)
     (hcurv : ∀ q : ℕ, q ≤ N → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-      ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNorm q (gSeq i t) x ≤ C)
+      ∀ t ∈ Icc a b, ∀ x ∈ U, CurvatureOperator.Derivatives.curvDerivNorm q (gSeq i t) x ≤ C)
     (A : ℕ → ℝ) (hA : ∀ q, 0 ≤ A q)
     (hinit : ∀ᶠ i in atTop, ∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
       metricCovDerivNorm q (gSeq i b) R x ≤ A q) :
@@ -54,11 +54,11 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
       (∀ q ≤ N, ∀ t ∈ Icc a b, ∀ x ∈ U,
         metricCovDerivNorm q (gSeq i t) R x ≤ C) ∧
       (∀ q ≤ N, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ U,
-        metricDerivNorm q (gSeq i s) (gSeq i t) R x ≤ L * |s - t|) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q (gSeq i s) (gSeq i t) R x ≤ L * |s - t|) := by
   classical
   have hcurvAll : ∀ q : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       (q ≤ N → ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ U,
-        curvDerivNorm q (gSeq i t) x ≤ C) := by
+        CurvatureOperator.Derivatives.curvDerivNorm q (gSeq i t) x ≤ C) := by
     intro q
     by_cases hq : q ≤ N
     · obtain ⟨C, hC, hb⟩ := hcurv q hq
@@ -70,16 +70,16 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
   have hK : 0 ≤ K := Finset.sum_nonneg fun q _ =>
     mul_nonneg (Real.sqrt_nonneg _) (hCcurv0 q)
   have hcurvTail : ∀ᶠ i in atTop, ∀ q ∈ Finset.range (N + 1),
-      ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNorm q (gSeq i t) x ≤ Ccurv q := by
+      ∀ t ∈ Icc a b, ∀ x ∈ U, CurvatureOperator.Derivatives.curvDerivNorm q (gSeq i t) x ≤ Ccurv q := by
     rw [eventually_all_finset]
     exact fun q hq => hCcurv q (Nat.lt_succ_iff.mp (Finset.mem_range.mp hq))
-  have hshi : ∀ᶠ i in atTop, MovingShiBoundOn U a b (fun _ t => gSeq i t) N K := by
+  have hshi : ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U a b (fun _ t => gSeq i t) N K := by
     filter_upwards [hcurvTail] with i hi
     intro q hq _ t ht x hx
     calc
       _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) *
-          curvDerivNorm q (gSeq i t) x :=
-        sqrt_normSq0S_ricCovTower_le_curvDerivNorm (gSeq i t) q x
+          CurvatureOperator.Derivatives.curvDerivNorm q (gSeq i t) x :=
+        Bounds.sqrt_normSq0S_ricCovTower_le_curvDerivNorm (gSeq i t) q x
       _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) * Ccurv q :=
         mul_le_mul_of_nonneg_left (hi q (Finset.mem_range.mpr (by omega)) t ht x hx)
           (Real.sqrt_nonneg _)
@@ -94,14 +94,14 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
       hab R U N B hB K hK A hA
   have hlip : ∀ q : Fin (N + 1), ∃ L : ℝ, 0 ≤ L ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M)
-        (S : SolutionFamily (I := I) (M := U)),
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U)),
       IsSolutionOn S D → (∀ t, S.metric t = (g t).restrictOpen U) →
       (∀ t ∈ Ico a b, MetricUniformEquivalentOn U R (g t) B) →
       (∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico a b, ∀ x ∈ U,
         metricCovDerivNorm r (g t) R x ≤ Ccov r) →
-      (∀ ψ ∈ Ico a b, MovingShiBoundOn U a ψ (fun _ t => g t) N K) →
+      (∀ ψ ∈ Ico a b, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U a ψ (fun _ t => g t) N K) →
       ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ U,
-        metricDerivNorm q.val (g s) (g t) R x ≤ L * |s - t| := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q.val (g s) (g t) R x ≤ L * |s - t| := by
     intro q
     obtain ⟨L, hL, hb⟩ := exists_metric_time_lipschitz_constant_of_local_solution
       U R hB N Ccov hK q.val (by omega)
@@ -124,7 +124,7 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
   · intro q hq t ht x hx
     by_cases hzero : q = 0
     · subst q
-      exact (covOrder_zero_le (gSeq i t) R (he t ht) x hx).trans
+      exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (gSeq i t) R (he t ht) x hx).trans
         (le_add_of_nonneg_right (Finset.sum_nonneg fun r _ => hCcov0 r))
     · exact (hcovBound q (by omega) hq 0 t ht x hx).trans
         ((Finset.single_le_sum (fun r _ => hCcov0 r)

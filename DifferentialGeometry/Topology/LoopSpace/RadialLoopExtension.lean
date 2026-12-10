@@ -9,7 +9,6 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 noncomputable section
 
 open Set Function Manifold ContinuousMap
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Topology

@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -25,25 +25,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-  {o : TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+  {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem BlowupLimit.eventually_deep_image
     (L : BlowupLimit S D o kappa x t)
     {K : Set L.model.M} (hK : IsCompact K) {H : ℝ}
     (hdeep : ∀ y ∈ K,
-      2 * H ≤ Geometry.Metric.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
+      2 * H ≤ DifferentialGeometry.Geometry.Neck.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop, ∀ y ∈ (L.map i) '' K,
       H / Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) ≤
-        Geometry.Metric.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) y := by
+        DifferentialGeometry.Geometry.Neck.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) y := by
   let g := L.model.S.metric 0
   let p := L.model.basepoint
   let _ : ConnectedSpace L.model.M := L.ancient.connected
   have hfinite (y : L.model.M) : riemannianEDistOf g p y ≠ ⊤ :=
     riemannianEDistOf_ne_top g p y
-  have hcont : Continuous (fun y : L.model.M => Geometry.Metric.metricDistance g p y) := by
+  have hcont : Continuous (fun y : L.model.M => DifferentialGeometry.Geometry.Neck.metricDistance g p y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (hfinite y)).comp
@@ -53,8 +53,8 @@ theorem BlowupLimit.eventually_deep_image
   have hrho : 0 < rho := by dsimp [rho]; linarith only [le_max_right B 0]
   have hKrho : K ⊆ riemannianClosedBallOf g p rho := by
     intro y hy
-    have hyB : Geometry.Metric.metricDistance g p y ≤ B := hB ⟨y, hy, rfl⟩
-    have hyrho : Geometry.Metric.metricDistance g p y ≤ rho := by
+    have hyB : DifferentialGeometry.Geometry.Neck.metricDistance g p y ≤ B := hB ⟨y, hy, rfl⟩
+    have hyrho : DifferentialGeometry.Geometry.Neck.metricDistance g p y ≤ rho := by
       dsimp [rho]
       linarith only [hyB, le_max_left B 0]
     change riemannianEDistOf g p y ≤ ENNReal.ofReal rho
@@ -63,7 +63,7 @@ theorem BlowupLimit.eventually_deep_image
   let R := 8 * rho
   have hR : 0 < R := by dsimp [R]; positivity
   have hcomplete : RiemannianMetricComplete g :=
-    ⟨MetricComplete.complete (L.model.atTime 0) (L.ancient.complete 0 (by simp))⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (L.model.atTime 0) (L.ancient.complete 0 (by simp))⟩
   have hc : IsCompact (riemannianClosedBallOf g p R) :=
     RiemannianMetricComplete.closedEBall_isCompact hcomplete p R
   have hsqrt : 1 / 2 ≤ Real.sqrt (1 - (1 / 4 : ℝ)) := by
@@ -88,10 +88,10 @@ theorem BlowupLimit.eventually_deep_image
   obtain ⟨_, hsource, ⟨cmp⟩⟩ := hi
   let gi := rescaledMetric S (t (L.subseq i))
     (S.scalar (t (L.subseq i)) (x (L.subseq i))) (L.scale_pos i) 0
-  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       (1 - (1 / 4 : ℝ)) * g.inner y v v ≤
-        gi.inner (L.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) ∧
-      gi.inner (L.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) ≤
+        gi.inner (L.map i y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.map i) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.map i) y v) ∧
+      gi.inner (L.map i y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.map i) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.map i) y v) ≤
         (1 + (1 / 4 : ℝ)) * g.inner y v v := by
     intro y hy v
     have hh := cmp.equivalence 0 (by norm_num) y hy v
@@ -99,17 +99,17 @@ theorem BlowupLimit.eventually_deep_image
     exact hh
   intro y hy
   obtain ⟨z, hz, rfl⟩ := hy
-  have hd := (Geometry.Metric.Comparison.crossModel_metricDistance_transfer g gi (L.map i) p hR
+  have hd := (DifferentialGeometry.Geometry.Metric.Convergence.crossModel_metricDistance_transfer g gi (L.map i) p hR
     (by norm_num) (by norm_num) hrho.le hc hsource hequiv hroom p hp z (hKrho hz)).1
-  have hdpos : 0 ≤ Geometry.Metric.metricDistance g p z := ENNReal.toReal_nonneg
-  have htwo : 2 * H ≤ Geometry.Metric.metricDistance g p z := hdeep z hz
-  have hnormalized : H ≤ Geometry.Metric.metricDistance gi (L.map i p) (L.map i z) := by
+  have hdpos : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance g p z := ENNReal.toReal_nonneg
+  have htwo : 2 * H ≤ DifferentialGeometry.Geometry.Neck.metricDistance g p z := hdeep z hz
+  have hnormalized : H ≤ DifferentialGeometry.Geometry.Neck.metricDistance gi (L.map i p) (L.map i z) := by
     nlinarith only [hd, hdpos, htwo, hsqrt]
-  have hscale : Geometry.Metric.metricDistance gi (L.map i p) (L.map i z) =
+  have hscale : DifferentialGeometry.Geometry.Neck.metricDistance gi (L.map i p) (L.map i z) =
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
-        Geometry.Metric.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
+        DifferentialGeometry.Geometry.Neck.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
     dsimp [gi]
-    simp only [rescaledMetric, parabolicTime_zero, Geometry.Metric.metricDistance,
+    simp only [rescaledMetric, parabolicTime_zero, DifferentialGeometry.Geometry.Neck.metricDistance,
       Geometry.riemannianEDistOf_toReal_scaleMetric, p, L.base_eq]
   rw [hscale] at hnormalized
   exact (div_le_iff₀ (Real.sqrt_pos.mpr (L.scale_pos i))).2 (by
@@ -119,9 +119,9 @@ omit [SigmaCompactSpace M] in
 theorem BlowupLimit.eventually_canonicalAlternative_cap
     (L : BlowupLimit S D o kappa x t)
     {eps C : ℝ} {U : Set L.model.M}
-    (cap : LocalCap L.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps L.model.basepoint 0 U)
+    (cap : LocalCap L.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps L.model.basepoint 0 U)
     (hdeep : ∀ y ∈ cap.tube,
-      20000 ≤ Geometry.Metric.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
+      20000 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop,
       OrderedNeckChain S D eps (t (L.subseq i)) ((L.map i) '' cap.tube) →
         Nonempty (CanonicalAlternative S D eps C (x (L.subseq i)) (t (L.subseq i))

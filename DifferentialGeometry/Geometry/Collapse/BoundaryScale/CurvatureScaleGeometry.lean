@@ -42,7 +42,7 @@ noncomputable section
 
 section CurvatureBuffers
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
@@ -114,7 +114,7 @@ end CurvatureBuffers
 
 section NormalizedCenterData
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open DifferentialGeometry.Geometry.Curvature
 open Set
 open scoped Manifold ContDiff ENNReal
@@ -150,7 +150,7 @@ theorem normalizedCenterMetric_sectional_buffer (g : SmoothRiemannianMetric I M)
     (p : M) {α u ρ : ℝ} (hα : 0 < α) (hu : 0 < u) (hρ : 0 < ρ)
     (hρu : ρ ≤ 2 * u) (hscale : ENNReal.ofReal (α * u) ≤ curvatureRadius g p) :
     ∀ y ∈ riemannianBallOf (normalizedCenterMetric g ρ hρ) p (α / 4),
-      SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((α / 4) ^ 2)⁻¹) := by
+      Comparison.SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((α / 4) ^ 2)⁻¹) := by
   intro y hy
   rw [normalizedCenterMetric_ball] at hy
   have hstrict : α / 4 * ρ < α * u := by nlinarith
@@ -158,7 +158,7 @@ theorem normalizedCenterMetric_sectional_buffer (g : SmoothRiemannianMetric I M)
     ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hα hu)).mpr hstrict).trans_le hscale
   have hsec := sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hy
   unfold normalizedCenterMetric
-  apply (SectionalBoundedBelowAt.scaleMetric_iff _).mpr
+  apply (Comparison.SectionalBoundedBelowAt.scaleMetric_iff _).mpr
   have he : -((α / 4) ^ 2)⁻¹ * (ρ ^ 2)⁻¹ = -((α / 4 * ρ) ^ 2)⁻¹ := by
     rw [mul_pow, mul_inv]
     ring

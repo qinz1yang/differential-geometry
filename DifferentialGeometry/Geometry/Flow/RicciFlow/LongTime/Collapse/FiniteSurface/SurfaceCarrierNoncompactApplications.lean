@@ -13,12 +13,12 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -56,10 +56,10 @@ theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u}
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   have hK4 : 4 ≤ K := by omega
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
-      0 ≤ (finiteMetricReindex K hK4 G).sectionalCurvature x v w := fun x v w => hsec x v w
+      0 ≤ (Collapse.finiteMetricReindex K hK4 G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, ⟨o⟩, φ, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, _hR, hnormS⟩ :=
-    surfaceFactor_smoothCarrier_oriented_noncompact (finiteMetricReindex K hK4 G)
-      (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4) (finiteMetricReindex_enorm K hK4 G) hsec' oN e
+    Collapse.surfaceFactor_smoothCarrier_oriented_noncompact (Collapse.finiteMetricReindex K hK4 G)
+      (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4) (Collapse.finiteMetricReindex_enorm K hK4 G) hsec' oN e
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ.toRiemannianMetric⟩
   let κ' : ContMDiffRiemannianMetric (𝓡 2) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E2
       (TangentSpace (𝓡 2) : S → Type _) :=
@@ -72,4 +72,4 @@ theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u}
   obtain ⟨h, -, -, -, -, hdisk, -⟩ := hcore z₀ q δ hδ hδδ hq0 hqnn hdist hdense μ hμ hμ1
   exact ⟨h, hdisk⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

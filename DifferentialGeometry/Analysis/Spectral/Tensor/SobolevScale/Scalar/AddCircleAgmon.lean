@@ -69,11 +69,10 @@ open Set MeasureTheory Filter
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private theorem norm_sq_eq_integral_scalar0_sq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -88,7 +87,7 @@ private theorem exists_agmon_ccTensor
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (z : AddCircle (1 : ℝ)),
       |TensorRSField.scalar0 S.toSection z| ^ 2 ≤
         C * ‖S‖ * (‖S‖ + ‖parameterDerivativeCcTensor g S‖) := by
-  obtain ⟨K, hK, hbound⟩ := exists_integral_comp_coe_le_mul_riemannianVolumeMeasure g
+  obtain ⟨K, hK, hbound⟩ := Analysis.Integration.Measure.exists_integral_comp_coe_le_mul_riemannianVolumeMeasure g
   have hint (S : SmoothCcTensor g 0 0) :
       (∫ x in Icc (0 : ℝ) 1, |TensorRSField.scalar0 S.toSection (x : AddCircle (1 : ℝ))| ^ 2)
         ≤ K * ‖S‖ ^ 2 := by
@@ -136,24 +135,24 @@ private theorem exists_agmon_ccTensor_spectral
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (z : AddCircle (1 : ℝ)),
       |TensorRSField.scalar0 S.toSection z| ^ 2 ≤
-        C * ‖ccTensorToHs g 0 0 S‖ * ‖ccTensorToHs g 0 1 S‖ := by
+        C * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S‖ * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ := by
   obtain ⟨K, hK, hbound⟩ := exists_agmon_ccTensor g
-  obtain ⟨A, hA, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm g 0 0
+  obtain ⟨A, hA, hjet⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm g 0 0
   have hnormeq {a b : ℝ} (h : a = b) (S : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 a S‖ = ‖ccTensorToHs g 0 b S‖ := by
+      ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 a S‖ = ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 b S‖ := by
     subst b
     rfl
-  have hl2 (S : SmoothCcTensor g 0 0) : ‖S‖ ≤ A * ‖ccTensorToHs g 0 0 S‖ := by
+  have hl2 (S : SmoothCcTensor g 0 0) : ‖S‖ ≤ A * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S‖ := by
     have h := hjet S
     norm_num only [Nat.zero_add, Finset.sum_range_one,
-      DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_zero] at h
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] at h
     rw [hnormeq (by norm_num : ((0 : ℕ) : ℝ) = 0)] at h
     exact h
   let D := ‖parameterDerivativeHs g 0‖
   have hD : 0 ≤ D := norm_nonneg _
   have hderiv (S : SmoothCcTensor g 0 0) :
-      ‖parameterDerivativeCcTensor g S‖ ≤ A * D * ‖ccTensorToHs g 0 1 S‖ := by
-    have hd := (parameterDerivativeHs g 0).le_opNorm (ccTensorToHs g 0 ((0 : ℕ) + 1) S)
+      ‖parameterDerivativeCcTensor g S‖ ≤ A * D * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ := by
+    have hd := (parameterDerivativeHs g 0).le_opNorm (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((0 : ℕ) + 1) S)
     rw [parameterDerivativeHs_apply_ccTensorToHs] at hd
     rw [hnormeq (by norm_num : ((0 : ℕ) : ℝ) = 0),
       hnormeq (by norm_num : ((0 : ℕ) : ℝ) + 1 = 1)] at hd
@@ -161,15 +160,15 @@ private theorem exists_agmon_ccTensor_spectral
       ((mul_le_mul_of_nonneg_left hd hA).trans_eq (by dsimp only [D]; ring))
   refine ⟨K * A * (A * (1 + D)), by positivity, ?_⟩
   intro S z
-  have hlo := ccToHs_norm_mono g 0 (by norm_num : (0 : ℝ) ≤ 1) S
+  have hlo := Analysis.Sobolev.TensorHilbert.CovariantJet.ccToHs_norm_mono g 0 (by norm_num : (0 : ℝ) ≤ 1) S
   have hsum : ‖S‖ + ‖parameterDerivativeCcTensor g S‖ ≤
-      (A * (1 + D)) * ‖ccTensorToHs g 0 1 S‖ := by
+      (A * (1 + D)) * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ := by
     have hval := (hl2 S).trans (mul_le_mul_of_nonneg_left hlo hA)
     nlinarith [hderiv S]
   calc
     _ ≤ K * ‖S‖ * (‖S‖ + ‖parameterDerivativeCcTensor g S‖) := hbound S z
-    _ ≤ K * (A * ‖ccTensorToHs g 0 0 S‖) *
-        ((A * (1 + D)) * ‖ccTensorToHs g 0 1 S‖) := by
+    _ ≤ K * (A * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 S‖) *
+        ((A * (1 + D)) * ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖) := by
       apply mul_le_mul
       · exact mul_le_mul_of_nonneg_left (hl2 S) hK
       · exact hsum
@@ -179,21 +178,21 @@ private theorem exists_agmon_ccTensor_spectral
 
 theorem exists_norm_scalarH1ToContinuous_sq_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : TensorHs g 0 0 1,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : Tensor.SobolevScale.TensorHs g 0 0 1,
       ‖scalarH1ToContinuous g u‖ ^ 2 ≤
-        C * ‖tensorHsInclusion (g := g) (r := 0) (s := 0)
+        C * ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : (0 : ℝ) ≤ 1) u‖ * ‖u‖ := by
   obtain ⟨C, hC, hbound⟩ := exists_agmon_ccTensor_spectral g
   refine ⟨C, hC, ?_⟩
   intro u
-  let L := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let L := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : (0 : ℝ) ≤ 1)
   have hpoint (z : AddCircle (1 : ℝ)) :
       |scalarH1ToContinuous g u z| ^ 2 ≤ C * ‖L u‖ * ‖u‖ := by
     obtain ⟨v, hv, hvlim⟩ := mem_closure_iff_seq_limit.mp
       (ccToHsLin_dense g 0 (by norm_num : (0 : ℝ) ≤ 1) u)
     choose S hS using hv
-    have hcore (i : ℕ) : v i = ccTensorToHs g 0 1 (S i) := (hS i).symm
+    have hcore (i : ℕ) : v i = Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (S i) := (hS i).symm
     have hleft : Tendsto (fun i => |scalarH1ToContinuous g (v i) z| ^ 2)
         atTop (𝓝 (|scalarH1ToContinuous g u z| ^ 2)) := by
       exact (((ContinuousMap.evalCLM ℝ z).continuous.tendsto
@@ -218,15 +217,15 @@ theorem exists_norm_scalarH1ToContinuous_sq_le
 
 theorem exists_norm_scalarH1PiToContinuous_sq_le {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : PiLp 2 (fun _ : ι => TensorHs g 0 0 1),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1),
       ‖scalarH1PiToContinuous g u‖ ^ 2 ≤ C *
         ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0) (by norm_num : (0 : ℝ) ≤ 1)) u‖ * ‖u‖ := by
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) (by norm_num : (0 : ℝ) ≤ 1)) u‖ * ‖u‖ := by
   obtain ⟨C, hC, hscalar⟩ := exists_norm_scalarH1ToContinuous_sq_le g
   refine ⟨C, hC, ?_⟩
   intro u
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0) (by norm_num : (0 : ℝ) ≤ 1))
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) (by norm_num : (0 : ℝ) ≤ 1))
   have hpos : 0 ≤ C * ‖L u‖ * ‖u‖ := by positivity
   have hb : ‖scalarH1PiToContinuous g u‖ ≤ Real.sqrt (C * ‖L u‖ * ‖u‖) := by
     apply (ContinuousMap.norm_le _ (Real.sqrt_nonneg _)).mpr

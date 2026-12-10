@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commu
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
   (tensor0S_uncurry_cons_eval_orthonormal)
 open DifferentialGeometry.Geometry.Curvature
 
@@ -13,16 +13,14 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -209,7 +207,7 @@ noncomputable def genuineThirdCurvFieldFibPureR
         genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s
           (smoothExtensionTangent (I := I) x (e a))
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x)) m
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m
 
 noncomputable def genuineThirdCurvFieldFibCovDeriv
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
@@ -220,7 +218,7 @@ noncomputable def genuineThirdCurvFieldFibCovDeriv
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         genuineCurvTraceFixedFrameCovDeriv (I := I) g s (smoothExtensionTangent (I := I) x (e a))
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x)) m
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -240,16 +238,16 @@ theorem genuineThirdCurvFieldFib_eq_pureR_add_covDeriv
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensor3rdCurvGenuine (I := I) g 0 s (smoothExtensionTangent (I := I) x (e a))
           (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s
           (smoothExtensionTangent (I := I) x (e a))
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) +
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         genuineCurvTraceFixedFrameCovDeriv (I := I) g s (smoothExtensionTangent (I := I) x (e a))
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
     have hclm :
         (tensor3rdCurvGenuine (I := I) g 0 s (smoothExtensionTangent (I := I) x (e a))
           (fun y : M => S.toSection y) x : TensorRSSpace 0 s I x) =
@@ -334,7 +332,7 @@ private lemma genuinePureRDirCLM_apply_extend
 noncomputable def genuineCurvPureRFib
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     TensorRSSpace 0 (s + 1) I x :=
-  covGradBundleEquiv (I := I) (M := M) 0 s x
+  Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
     (genuineCurvatureOnlyDirectionalCLM (I := I) (M := M) g s S x)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -344,11 +342,11 @@ private lemma tensor0S_curry_genuineCurvPureRFib_unit
     tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           genuineCurvPureRFib (I := I) (M := M) g s S x)
-          (unitZeroSec (I := I) (M := M) x)) v =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s (smoothExtensionTangent (I := I) x v)
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   rw [genuineCurvPureRFib]
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) s x
     (genuineCurvatureOnlyDirectionalCLM (I := I) (M := M) g s S x) v]
@@ -448,7 +446,7 @@ noncomputable def genuineCurvPureRFibFixedFrame
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M) :
     TensorRSSpace 0 (s + 1) I x :=
-  covGradBundleEquiv (I := I) (M := M) 0 s x (pureRDirCLMFixedFrame (I := I) (M := M) g s S B x)
+  Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x (pureRDirCLMFixedFrame (I := I) (M := M) g s S B x)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -470,16 +468,16 @@ theorem genuineCurvPureRFibFixedFrame_contMDiff
   classical
   have hcomp :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 (s + 1) ℝ E)) ∞
-        ((covGradBundleSmoothEquiv (I := I) (M := M) 0 s).toDiffeomorph ∘
+        ((Reindexing.covGradBundleSmoothEquiv (I := I) (M := M) 0 s).toDiffeomorph ∘
           (fun x : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel 0 s ℝ E)
             (E := fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace 0 s I y) x
             (pureRDirCLMFixedFrame (I := I) (M := M) g s S B x))) :=
-    (covGradBundleSmoothEquiv (I := I) (M := M) 0 s).toDiffeomorph.contMDiff.comp
+    (Reindexing.covGradBundleSmoothEquiv (I := I) (M := M) 0 s).toDiffeomorph.contMDiff.comp
       (pureRDirCLMFixedFrame_homSection_contMDiff (I := I) (M := M) g s S hB)
   refine hcomp.congr ?_
   intro x
   rw [Function.comp_apply]
-  exact covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) 0 s x
+  exact Reindexing.covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) 0 s x
     (pureRDirCLMFixedFrame (I := I) (M := M) g s S B x)
 
 private noncomputable def pureRValuedBilinAt
@@ -739,7 +737,7 @@ theorem GcurvSection_toSection_eq_genuineThirdCurvFieldFibPureR
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
               (genuineCurvatureOnlySection (I := I) (M := M) g s S).toSection x)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
           genuineThirdCurvFieldFibPureR (I := I) (M := M) g s S x e w m := by
   classical
@@ -753,14 +751,14 @@ theorem GcurvSection_toSection_eq_genuineThirdCurvFieldFibPureR
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (genuineCurvPureRSection (I := I) (M := M) g s S).toSection x)
-        (unitZeroSec (I := I) (M := M) x))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
     genuineThirdCurvFieldFibPureR (I := I) (M := M) g s S x e w m
   rw [genuineCurvPureRSection_toSection]
   rw [tensor0S_uncurry_cons_eval_orthonormal (I := I) (M := M) g
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       genuineCurvPureRFib (I := I) (M := M) g s S x)
-      (unitZeroSec (I := I) (M := M) x)) e hexp w m]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) e hexp w m]
   rw [genuineThirdCurvFieldFibPureR]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [tensor0S_curry_genuineCurvPureRFib_unit (I := I) (M := M) g s S x (e a)]

@@ -21,17 +21,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem eq_of_chartGramMatrix_eq
     (g h : SmoothRiemannianMetric I M)
     (hgram : ∀ (x : M) (i j : Fin (Module.finrank Real E)),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h x x i j) :
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i j =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) h x x i j) :
     g = h := by
   have hinner : g.inner = h.inner := by
     funext x
     have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
       FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
-    let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hx
+    let basis := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) x hx
     have hb (i j : Fin (Module.finrank Real E)) :
         g.inner x (basis i) (basis j) = h.inner x (basis i) (basis j) := by
-      simpa only [basis, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply] using
+      simpa only [basis, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply] using
         hgram x i j
     have hcoe : (g.inner x).toLinearMap = (h.inner x).toLinearMap := by
       apply Module.Basis.ext basis

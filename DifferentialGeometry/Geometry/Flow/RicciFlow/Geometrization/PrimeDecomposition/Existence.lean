@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 universe u
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 private def primeDecompositionSingleton (M : ConnectedClosedOrientedManifold.{u} 3)
     (hM : DifferentialGeometry.Topology.ThreeManifold.IsPrime M) : DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition M where
@@ -55,4 +55,4 @@ theorem exists_primeDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) :
       obtain ⟨DB⟩ := ih _ hlB B rfl
       exact nonempty_primeDecomposition_of_connectedSum e DA DB
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

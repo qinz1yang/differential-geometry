@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,18 +24,18 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-namespace DiagonalInverseBranch
+
 
 theorem inv_is_min_of_fiber_ball_subset
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p y pt : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {r : ℝ} (hd : riemannianEDist I y pt < ENNReal.ofReal r)
     (hsource : ∀ v : TangentSpace I y, Real.sqrt (g.inner y v v) < r →
@@ -43,7 +43,7 @@ theorem inv_is_min_of_fiber_ball_subset
     ∃ v : TangentSpace I y,
       (y, pt) ∈ B.dom ∧
       B.inv (y, pt) = (⟨y, v⟩ : TangentBundle I M) ∧
-      expMapIntrinsic (I := I) g hEnorm y v = pt ∧
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y v = pt ∧
       Real.sqrt (g.inner y v v) = (riemannianEDist I y pt).toReal := by
   have hfin := ne_of_lt (hd.trans ENNReal.ofReal_lt_top)
   obtain ⟨v, hexp, hlen⟩ :=
@@ -53,12 +53,12 @@ theorem inv_is_min_of_fiber_ball_subset
     exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hd
   have hvsrc := hsource v hv
   have hmap : B.hom (⟨y, v⟩ : TangentBundle I M) = (y, pt) := by
-    exact (B.hom_eq hvsrc).trans (by simp only [diagExp_apply, hexp])
+    exact (B.hom_eq hvsrc).trans (by simp only [Variation.diagExp_apply, hexp])
   exact ⟨v, hmap ▸ B.hom.map_source hvsrc, B.inv_eq_of_exp hvsrc hexp, hexp, hlen⟩
 
 theorem inv_eq_of_fiber_ball_subset
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p₁ p₂ y pt : M}
     (B₁ : DiagonalInverseBranch (I := I) g hEnorm p₁)
     (B₂ : DiagonalInverseBranch (I := I) g hEnorm p₂)
@@ -75,9 +75,9 @@ theorem inv_eq_of_fiber_ball_subset
     exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hd)) hexp
   exact hv₁.trans hv₂.symm
 
-end DiagonalInverseBranch
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 end

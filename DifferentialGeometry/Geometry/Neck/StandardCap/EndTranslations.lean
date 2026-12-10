@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 def endTranslationDomain (s : ℝ) : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨{x | transitionEnd < ‖x‖ ∧ transitionEnd < ‖x‖ + s},
@@ -68,7 +67,7 @@ def endTranslationImage (s : ℝ) : Opens (EuclideanSpace ℝ (Fin 3)) :=
 
 def endTranslation (s : ℝ) :
     endTranslationDomain s ≃ₘ⟮𝓡 3, 𝓡 3⟯ endTranslationImage s :=
-  PartialDiffeomorph.toOpensDiffeo (radialTranslationDiffeomorph s)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo (radialTranslationDiffeomorph s)
     (endTranslationDomain_subset_source s)
 
 @[simp] theorem endTranslation_apply (s : ℝ) (x : endTranslationDomain s) :
@@ -78,7 +77,7 @@ theorem endTranslation_mfderiv (s : ℝ) (x : endTranslationDomain s)
     (v : TangentSpace (𝓡 3) x) :
     mfderiv (𝓡 3) (𝓡 3) (endTranslation s) x v =
       mfderiv (𝓡 3) (𝓡 3) (radialTranslationDiffeomorph s) (x : (EuclideanSpace ℝ (Fin 3))) v :=
-  PartialDiffeomorph.mfderiv_toOpensDiffeo _
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo _
     (endTranslationDomain_subset_source s) x v
 
 theorem endTranslation_metric_inner (s : ℝ) (x : endTranslationDomain s)

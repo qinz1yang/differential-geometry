@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.TransferField
 public section
 
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 
@@ -13,13 +13,13 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -100,7 +100,7 @@ theorem transfer_isotopy_of_Ck_close (A : CkAtlas I M)
   obtain ⟨v, _, _, hXs, hXΦ, hX0, hsmall⟩ := hfield Φ hΦ hdist hclose
   let X : ∀ p : M, TangentSpace I p := fun p => χ p • secOf v p
   obtain ⟨Ψ, C, hC, hΨ, hself, hcoc, hsupp, heq, _, _⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_ambientIsotopy_of_smallDisplacement
+    DifferentialGeometry.Geometry.Exponential.exists_ambientIsotopy_of_smallDisplacement
       g hEnorm hXs hD (isOpen_iUnion fun i => A.isOpen_U i)
       (hDD1.trans ((hD12.trans interior_subset).trans hD2A))
       (fun t ht => hgood X hXs (CkSmall_mono g hsmall hk hση) t ht)
@@ -116,4 +116,4 @@ theorem transfer_isotopy_of_Ck_close (A : CkAtlas I M)
     nlinarith
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

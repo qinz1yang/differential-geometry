@@ -26,7 +26,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -42,21 +42,21 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem goodPointBoundsOn_of_goodPointDerivativeBounds
     {kappa epsStar CStar : Real}
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (x : M) (t eps : Real),
+      {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x : M) (t eps : Real),
       0 < eps → eps ≤ epsStar →
       IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t →
         (∀ v : TangentSpace I x,
-            |scalarDifferential (I := I) S t x v| ≤
+            |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
               2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
                 Real.sqrt ((S.metric t).inner x v v)) ∧
           |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2)
-    (S : SolutionFamily (I := I) (M := M)) {eps : Real} (heps : 0 < eps)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {eps : Real} (heps : 0 < eps)
     (hle : eps ≤ epsStar) :
     GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar :=
   fun x t hgood => h M S x t eps heps hle hgood
@@ -96,20 +96,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem hasDerivAt_scalar_comp (S : SolutionFamily (I := I) (M := M)) (t : Real)
+theorem hasDerivAt_scalar_comp (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     {gamma : Real → M} (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma) (tau : Real) :
     HasDerivAt (fun sigma : Real => S.scalar t (gamma sigma))
-      (scalarDifferential (I := I) S t (gamma tau)
+      (Evolution.Curvature.scalarDifferential (I := I) S t (gamma tau)
         (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))) tau := by
   exact hasDerivAt_comp_mfderiv_along I (S.scalar t) gamma tau
     ((scalarSmoothOfSolution (I := I) S t).mdifferentiableAt (by simp))
     (hgamma.mdifferentiableAt (by simp))
 
 omit [SigmaCompactSpace M] in
-theorem differentiableAt_scalar_time {S : SolutionFamily (I := I) (M := M)}
+theorem differentiableAt_scalar_time {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) {t : Real} (ht : t ∈ D.regular) (x : M) :
     DifferentiableAt Real (fun sigma : Real => S.scalar sigma x) t :=
   (hS.scalarTime ht D.regular_subset x).differentiableAt (D.regular_isOpen.mem_nhds ht)
@@ -124,14 +124,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_on_ball_of_gradient_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q)
     (hgrad : ∀ w, 2 * Q ≤ S.scalar s w → ∀ v : TangentSpace I w,
-      |scalarDifferential (I := I) S s w v| ≤
+      |Evolution.Curvature.scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
           Real.sqrt ((S.metric s).inner w v v))
     (hz : S.scalar s z ≤ Q)
@@ -143,13 +143,13 @@ theorem scalar_le_on_ball_of_gradient_bound
     (hf := (scalarSmoothOfSolution (I := I) S s).of_le (by norm_num)) hCStar hQ
     Set.univ (by simp) ?_ hz ?_
   · intro w _ hw v
-    simpa only [scalarDifferential] using hgrad w hw v
+    simpa only [Evolution.Curvature.scalarDifferential] using hgrad w hw v
   · simpa only [localPropagationRadius,
       DifferentialGeometry.Geometry.Comparison.localPropagationRadius] using hy
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_good_locus
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {eps kappa CStar Q Hd L t0 s v : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (hL1 : 1 ≤ L)
     (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar)
@@ -199,7 +199,7 @@ theorem scalar_le_of_good_locus
       (by
         intro w hw v
         simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
-          scalarDifferential] using
+          Evolution.Curvature.scalarDifferential] using
           (hbnd w s (hgood w s hsJ (by linarith only [hw, hQL]))).1 v)
       (by nlinarith only [hz, hQ])
       y (by simpa only [localPropagationRadius] using hy)
@@ -310,10 +310,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem scalar_bounds_on_ball_of_threshold_gradient_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {C Q q s : ℝ} {x y : M} (hC : 0 ≤ C) (hQ : 0 < Q) (hq : q < Q / 2)
     (hgrad : ∀ z, q < S.scalar s z → ∀ v : TangentSpace I z,
-      |scalarDifferential (I := I) S s z v| ≤
+      |Evolution.Curvature.scalarDifferential (I := I) S s z v| ≤
         C * S.scalar s z * Real.sqrt (S.scalar s z) *
           Real.sqrt ((S.metric s).inner z v v))
     (hx : S.scalar s x = Q)
@@ -326,7 +326,7 @@ theorem scalar_bounds_on_ball_of_threshold_gradient_bound
     (by
       intro z hz v
       simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
-        scalarDifferential] using hgrad z hz v)
+        Evolution.Curvature.scalarDifferential] using hgrad z hz v)
     hx y (by simpa only [localPropagationRadius] using hy)
 
 end ThresholdGradient
@@ -339,11 +339,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem neg_six_mul_phi_zero_le_scalar
-    {S : SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank Real E = 3)
@@ -353,7 +353,7 @@ theorem neg_six_mul_phi_zero_le_scalar
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x hdimT
-  have hscal := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
+  have hscal := DifferentialGeometry.Geometry.Metric.Family.scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
   rw [Fin.sum_univ_three] at hscal
   have h0 := neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
     (I := I) hanc ht basis horth 0
@@ -369,19 +369,19 @@ theorem neg_six_mul_phi_zero_le_scalar
 
 omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_of_scalar_le
-    {S : SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real} {C3 : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real} {C3 : Real}
     (hC3 : 0 ≤ C3) (hbridge : RmNormBoundOn (I := I) S C3)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank Real E = 3)
     {t : Real} (ht : t ∈ W) (x : M) {P : Real} (hP : 0 < P)
     (hub : S.scalar t x ≤ 4 * P) :
-    Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ 2 * C3 * (P + Phi (4 * P) + Phi 0) := by
+    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ 2 * C3 * (P + Phi (4 * P) + Phi 0) := by
   have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x hdimT
-  have hscal := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
+  have hscal := DifferentialGeometry.Geometry.Metric.Family.scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
   rw [Fin.sum_univ_three] at hscal
   have h1 := neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
     (I := I) hanc ht basis horth 1
@@ -416,7 +416,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem parabolicTime_mem_window {t0 Q Hd L c sbar r : Real} (hQ : 0 < Q) (hc : 0 < c)
     (hL1 : 1 ≤ L) (hHd : 2 * c ≤ Hd) (hsbar : sbar ∈ Set.Icc (-(Hd / 2)) 0)
@@ -452,15 +452,15 @@ theorem parabolicTime_mem_half_window {t0 Q Hd sbar : Real} (hQ : 0 < Q)
   constructor <;> nlinarith [hlow, hhigh]
 
 omit [SigmaCompactSpace M] in
-theorem rmNormSq_paraSolution (S : SolutionFamily (I := I) (M := M))
+theorem rmNormSq_paraSolution (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 Q : Real) (hQ : 0 < Q) (sbar : Real) (x : M) :
-    FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) sbar x =
-      Q⁻¹ ^ 2 * FlowMetricBall.rmNormSq (I := I) S (parabolicTime t0 Q sbar) x :=
+    Noncollapsing.FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) sbar x =
+      Q⁻¹ ^ 2 * Noncollapsing.FlowMetricBall.rmNormSq (I := I) S (parabolicTime t0 Q sbar) x :=
   parabolicRmNormSq (I := I) S t0 Q hQ sbar x
 
 omit [SigmaCompactSpace M] in
 theorem local_propagation_paraSolution
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {Phi : Real → Real} {eps kappa CStar C3 Q Hd L t0 sbar vbar : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hC3 : 0 ≤ C3) (hQ : 0 < Q)
     (hdim : Module.finrank Real E = 3)
@@ -479,7 +479,7 @@ theorem local_propagation_paraSolution
       (localPropagationRadius CStar) (localPropagationRadius CStar) L) :
     -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ∧
       (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ≤ 4 * L ∧
-      Real.sqrt (FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) vbar y) ≤
+      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) vbar y) ≤
         2 * C3 * (L + (Phi (4 * Q * L) + Phi 0) / Q) := by
   have hcpos : 0 < localPropagationRadius CStar := localPropagationRadius_pos hCStar
   have hscalpara := parabolicSolution_scalar (I := I) S t0 Q hQ
@@ -562,7 +562,7 @@ theorem local_propagation_paraSolution
         2 * C3 * (L + (Phi (4 * Q * L) + Phi 0) / Q) := by
       field_simp
       ring
-    calc Q⁻¹ * Real.sqrt (FlowMetricBall.rmNormSq (I := I) S (parabolicTime t0 Q vbar) y)
+    calc Q⁻¹ * Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S (parabolicTime t0 Q vbar) y)
         ≤ Q⁻¹ * (2 * C3 * (Q * L + Phi (4 * Q * L) + Phi 0)) :=
           mul_le_mul_of_nonneg_left hrm hQinvpos.le
       _ = 2 * C3 * (L + (Phi (4 * Q * L) + Phi 0) / Q) := hgoal
@@ -581,8 +581,8 @@ theorem exists_local_propagation_constants {kappa : Real}
     (hRm : RmNormLeOfCurvatureOperatorBounds.{u} I) :
     ∃ epsStar c C : Real, 0 < epsStar ∧ 0 < c ∧ 0 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-        [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-        (S : SolutionFamily (I := I) (M := M)), IsSolutionOn (I := I) S D →
+        [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn (I := I) S D →
         Module.finrank Real E = 3 →
         ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ eps : Real, 0 < eps → eps ≤ epsStar →
@@ -600,7 +600,7 @@ theorem exists_local_propagation_constants {kappa : Real}
                 (parabolicSolution (I := I) S t0 Q hQ) z sbar c c L →
                 -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ∧
                   (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ≤ 4 * L ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq (I := I)
+                  Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I)
                       (parabolicSolution (I := I) S t0 Q hQ) vbar y) ≤
                     C * (L + (Phi (4 * Q * L) + Phi 0) / Q) := by
   obtain ⟨epsStar, CStar, hepsStar, hCStar, hGP'⟩ := hGP

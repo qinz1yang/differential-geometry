@@ -14,15 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -80,7 +79,7 @@ theorem EdgeFamily.collar_plane
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
 theorem EdgeFamily.collar_two_stratum
@@ -98,16 +97,16 @@ theorem EdgeFamily.collar_two_stratum
         (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
       |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ Fe.smoothing x / ρ x) (hF2 : Fe.smoothing x / ρ x ≤ 10 * Δ)
-    (h3 : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
-    x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
-  mem_scaledSplittingStratum_two_of_plane_approx hρ
+    (h3 : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
+    x ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
+  DifferentialGeometry.Geometry.Metric.Approximation.mem_scaledSplittingStratum_two_of_plane_approx hρ
     (Fe.collar_plane h3βc hβ2 hj hx hη hF1 hF2) h3
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
 theorem LocalChartAtlas.circle_chart_of_two
     (L : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (hγ : 0 ≤ γ) {x : X} (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2) :
+    (hγ : 0 ≤ γ) {x : X} (hx : x ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 2) :
     ∃ a, ∃ ha : a ∈ L.circle.centres, dist x a < 2 * ρ a ∧
       (let c := L.circle.chart a ha
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))

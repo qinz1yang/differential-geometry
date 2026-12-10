@@ -85,7 +85,7 @@ theorem riemannianEDistOf_comp_le_of_local_riemannianCurveVariation [RegularSpac
   let : PseudoEMetricSpace M := .ofRiemannianMetric I M
   intro x y
   exact riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_top g h f L hloc
-    (DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
 
 theorem riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_zero [RegularSpace M] [RegularSpace N]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

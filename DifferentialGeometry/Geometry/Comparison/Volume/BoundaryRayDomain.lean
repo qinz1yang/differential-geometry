@@ -12,7 +12,7 @@ noncomputable section
 open Manifold Set
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E]
@@ -71,4 +71,4 @@ theorem boundaryRayDomain_dist_lt (g : SmoothRiemannianMetric I M) (p : M)
   rw [(boundaryRayDomain_alive g p γ ht).2]
   exact (ENNReal.ofReal_lt_ofReal_iff (ht.1.trans htL)).2 htL
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

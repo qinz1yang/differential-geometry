@@ -24,9 +24,9 @@ open Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem LinearIsometryEquiv.pullbackMetric_euclidean (e : E ≃ₗᵢ[Real] E) :
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem Geometry.Metric.Pullback.pullbackMetric_euclidean (e : E ≃ₗᵢ[Real] E) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E))
         e.toContinuousLinearEquiv.toDiffeomorph =
       euclideanMetric := by
@@ -53,7 +53,7 @@ private theorem real_affine_of_deriv_sq_eq_one
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ r, ψ r = ε * r + ψ 0 :=
   DifferentialGeometry.Analysis.exists_affine_of_deriv_sq_eq_one hψ hsq
 
-theorem Diffeomorph.real_affine_of_pullbackMetric_eq_euclidean
+theorem Geometry.Metric.Pullback.Diffeomorph.real_affine_of_pullbackMetric_eq_euclidean
     (ψ : ℝ ≃ₘ[ℝ] ℝ)
     (hmetric : Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ = euclideanMetric) :
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ r, ψ r = ε * r + ψ 0 := by
@@ -65,10 +65,10 @@ theorem Diffeomorph.real_affine_of_pullbackMetric_eq_euclidean
   change (fderiv ℝ ψ r 1) * (fderiv ℝ ψ r 1) = 1 * 1 at h
   simpa only [fderiv_apply_one_eq_deriv, one_mul, pow_two] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
-theorem Diffeomorph.pullbackMetric_euclidean_smul (c : ℝ) (hc : c ≠ 0) :
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_euclidean_smul (c : ℝ) (hc : c ≠ 0) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E))
       (LinearEquiv.smulOfNeZero ℝ E c hc).toContinuousLinearEquiv.toDiffeomorph =
         scaleMetric (c ^ 2) (sq_pos_of_ne_zero hc) (euclideanMetric (E := E)) := by
@@ -90,7 +90,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem Diffeomorph.pullbackMetric_prod_euclidean_smul (g : SmoothRiemannianMetric I M)
+theorem Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prod_euclidean_smul (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : c ≠ 0) :
     Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := E)))
       ((Diffeomorph.refl I M ∞).prodCongr

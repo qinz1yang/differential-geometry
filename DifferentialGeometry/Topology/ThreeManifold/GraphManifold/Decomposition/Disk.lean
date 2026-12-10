@@ -22,7 +22,7 @@ local instance diskFaceCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 
 
 local instance diskFaceSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) := Handle.closedCellIsManifold 1
 
-namespace CyclicDisk
+namespace Decomposition.Disk
 
 variable {W : CompactCarrier.{u}}
 
@@ -50,11 +50,11 @@ theorem fold_face {count : ℕ} {ball : Fin count → CompactCarrier.{u}}
       fold map ⟨next i, face (next i) false (matching i z)⟩ :=
   face_eq i z
 
-def boundaryCertificate (external : BoundaryTori W 1)
+def boundaryCertificate (external : Geometrization.GraphPresentation.BoundaryTori W 1)
     (boundary_exhausted : W.model.boundary W.Carrier = external.image) :
     MixedBoundaryCertificate W :=
   MixedBoundaryCertificate.ofTori external boundary_exhausted
 
-end CyclicDisk
+end Decomposition.Disk
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

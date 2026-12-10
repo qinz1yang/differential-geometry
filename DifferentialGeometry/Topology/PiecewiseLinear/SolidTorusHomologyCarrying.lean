@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_isTopologicalSolidTorus
     {G S : Set E3} (hH : CarriesFirstHomologyOnto G S)
     (hS : IsTopologicalSolidTorus S) (hG : IsPathConnected G) :
-    CarriesFundamentalGroupOnto G S := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S := by
   refine ⟨hH.1, fun hGS x γ => ?_⟩
   let i : C(G, S) := ⟨inclusion hGS, continuous_inclusion hGS⟩
   let _ : PathConnectedSpace G := isPathConnected_iff_pathConnectedSpace.mp hG

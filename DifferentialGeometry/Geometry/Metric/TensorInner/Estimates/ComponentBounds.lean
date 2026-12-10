@@ -14,8 +14,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Estimates
+
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -35,7 +35,7 @@ theorem exists_orthonormal_basis_norm_le_of_coercive
         (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x),
       (∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0) ∧
         ∀ i, ‖(basis i : TangentSpace I x)‖ ≤ (Real.sqrt c)⁻¹ := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   refine ⟨basis, hON, fun i => ?_⟩
   have h1 : c * ‖(basis i : TangentSpace I x)‖ ^ 2 ≤ 1 := by
     have h := hlow (basis i)
@@ -52,24 +52,24 @@ theorem sqrt_normSq0S_le_of_metric_equiv_of_component_bound
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g₀ g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     (basis : Module.Basis Idx ℝ (TangentSpace I x))
-    (hinv₀ : MetricInverseInBasis (I := I) g₀ x basis
-      (identityInvMetric (Idx := Idx)))
+    (hinv₀ : TensorInner.Cotangent.MetricInverseInBasis (I := I) g₀ x basis
+      (Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     {C B : ℝ} (hC : 1 ≤ C)
     (hequiv : ∀ v : TangentSpace I x,
       C⁻¹ * g₀.inner x v v ≤ g.inner x v v ∧
         g.inner x v v ≤ C * g₀.inner x v v)
-    (T : Tensor0SSpace s I x) (hBnn : 0 ≤ B)
+    (T : TensorField.Tensor0SSpace s I x) (hBnn : 0 ≤ B)
     (hB : ∀ slots : Fin s → Idx,
-      |component0S (I := I) basis T slots| ≤ B) :
-    Real.sqrt (normSq0S (I := I) g x s T) ≤
+      |TensorField.Coordinates.component0S (I := I) basis T slots| ≤ B) :
+    Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) ≤
       Real.sqrt (C ^ s) *
         (Real.sqrt (Fintype.card (Fin s → Idx) : ℝ) * B) := by
-  have hflat := normSq0S_le_card_of_component_bound
+  have hflat := Tensor0S.Coordinates.normSq0S_le_card_of_component_bound
     (I := I) g₀ x s basis hinv₀ T B hBnn hB
-  have hroot : Real.sqrt (normSq0S (I := I) g₀ x s T) ≤
+  have hroot : Real.sqrt (FiberMetric.normSq0S (I := I) g₀ x s T) ≤
       Real.sqrt (Fintype.card (Fin s → Idx) : ℝ) * B := by
     calc
-      Real.sqrt (normSq0S (I := I) g₀ x s T) ≤
+      Real.sqrt (FiberMetric.normSq0S (I := I) g₀ x s T) ≤
           Real.sqrt ((Fintype.card (Fin s → Idx) : ℝ) * B ^ 2) :=
         Real.sqrt_le_sqrt hflat
       _ = Real.sqrt (Fintype.card (Fin s → Idx) : ℝ) *
@@ -77,7 +77,7 @@ theorem sqrt_normSq0S_le_of_metric_equiv_of_component_bound
         Real.sqrt_mul (by positivity) _
       _ = Real.sqrt (Fintype.card (Fin s → Idx) : ℝ) * B := by
         rw [Real.sqrt_sq_eq_abs, abs_of_nonneg hBnn]
-  exact (sqrt_normSq0S_le_of_metric_equiv (I := I)
+  exact (Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv (I := I)
     g₀ g x s hC hequiv T).trans
       (mul_le_mul_of_nonneg_left hroot (Real.sqrt_nonneg _))
 
@@ -88,13 +88,13 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
     {c B : ℝ} (hc : 0 < c)
     (hlow : ∀ v : TangentSpace I x,
       c * ‖v‖ * ‖v‖ ≤ g.inner x v v)
-    (T : Tensor0SSpace s I x) (hBnn : 0 ≤ B)
+    (T : TensorField.Tensor0SSpace s I x) (hBnn : 0 ≤ B)
     (hB : ∀ slots : Fin s → Idx,
-      |component0S (I := I) basis T slots| ≤ B) :
+      |TensorField.Coordinates.component0S (I := I) basis T slots| ≤ B) :
     let coordSum :=
       ∑ i : Idx, ‖(basis.coord i).toContinuousLinearMap‖
     let epsBasis := c⁻¹ * coordSum ^ 2 + 1
-    Real.sqrt (normSq0S (I := I) g x s T) ≤
+    Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) ≤
       Real.sqrt
           (((1 + epsBasis) * (Fintype.card Idx : ℝ)) ^ s) *
         (Real.sqrt (Fintype.card (Fin s → Idx) : ℝ) * B) := by
@@ -103,7 +103,7 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
   let coordSum : ℝ :=
     ∑ i : Idx, ‖(basis.coord i).toContinuousLinearMap‖
   let epsBasis : ℝ := c⁻¹ * coordSum ^ 2 + 1
-  let gInv := basisInvMetric (I := I) g x basis
+  let gInv := TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis
   have hcoordSum_nonneg : 0 ≤ coordSum :=
     Finset.sum_nonneg fun i _ => norm_nonneg
       (basis.coord i).toContinuousLinearMap
@@ -114,10 +114,10 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
       (Finset.mem_univ i)
   have hco : IsCoercive (g.inner x) := ⟨c, hc, hlow⟩
   have hsharp_eq (i : Idx) :
-      (tangentFlatEquiv (I := I) g x).symm (basis.coord i) =
+      (TensorInner.Fiber.tangentFlatEquiv (I := I) g x).symm (basis.coord i) =
         IsCoercive.sharp hco (basis.coord i).toContinuousLinearMap := by
-    apply (tangentFlatEquiv (I := I) g x).injective
-    rw [(tangentFlatEquiv (I := I) g x).apply_symm_apply]
+    apply (TensorInner.Fiber.tangentFlatEquiv (I := I) g x).injective
+    rw [(TensorInner.Fiber.tangentFlatEquiv (I := I) g x).apply_symm_apply]
     ext v
     change basis.coord i v =
       g.inner x
@@ -137,7 +137,7 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
             (IsCoercive.sharp hco
               (basis.coord i).toContinuousLinearMap)‖ := by
         rw [Real.norm_eq_abs]
-        simp only [gInv, basisInvMetric, hsharp_eq i]
+        simp only [gInv, TensorInner.Cotangent.InverseMetric.basisInvMetric, hsharp_eq i]
         rfl
       _ ≤ ‖(basis.coord j).toContinuousLinearMap‖ *
           ‖hco.sharp (basis.coord i).toContinuousLinearMap‖ := heval
@@ -166,24 +166,24 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
         apply add_le_add (hgInv_bound i j)
         split_ifs <;> simp
       _ = epsBasis := rfl
-  have hginv : MetricInverseInBasis (I := I) g x basis gInv :=
-    basisInvMetric_isInverse (I := I) g x basis
-  have hnorm := normSq0S_le_pow_sum_comp_sq
+  have hginv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis
+  have hnorm := Tensor0S.Coordinates.normSq0S_le_pow_sum_comp_sq
     (I := I) g x s basis gInv epsBasis heps_nonneg hginv hnear T
   have hsum :
       (∑ slots : Fin s → Idx,
-          tensor0SComponent (I := I) T (fun i => basis i) slots ^ 2) ≤
+          FiberMetric.tensor0SComponent (I := I) T (fun i => basis i) slots ^ 2) ≤
         (Fintype.card (Fin s → Idx) : ℝ) * B ^ 2 := by
     calc
       (∑ slots : Fin s → Idx,
-          tensor0SComponent (I := I) T (fun i => basis i) slots ^ 2) ≤
+          FiberMetric.tensor0SComponent (I := I) T (fun i => basis i) slots ^ 2) ≤
           ∑ _slots : Fin s → Idx, B ^ 2 := by
         apply Finset.sum_le_sum
         intro slots _
         have habs :
-            |tensor0SComponent (I := I) T (fun i => basis i) slots| ≤
+            |FiberMetric.tensor0SComponent (I := I) T (fun i => basis i) slots| ≤
               |B| := by
-          simpa only [tensor0SComponent_apply, component0S_apply,
+          simpa only [FiberMetric.tensor0SComponent_apply, TensorField.Coordinates.component0S_apply,
             abs_of_nonneg hBnn] using hB slots
         simpa only [sq_abs] using sq_le_sq.mpr habs
       _ = (Fintype.card (Fin s → Idx) : ℝ) * B ^ 2 := by
@@ -192,12 +192,12 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
       0 ≤ ((1 + epsBasis) * (Fintype.card Idx : ℝ)) ^ s := by
     positivity
   have hnorm' :
-      normSq0S (I := I) g x s T ≤
+      FiberMetric.normSq0S (I := I) g x s T ≤
         ((1 + epsBasis) * (Fintype.card Idx : ℝ)) ^ s *
           ((Fintype.card (Fin s → Idx) : ℝ) * B ^ 2) :=
     hnorm.trans (mul_le_mul_of_nonneg_left hsum hfactor_nonneg)
   calc
-    Real.sqrt (normSq0S (I := I) g x s T) ≤
+    Real.sqrt (FiberMetric.normSq0S (I := I) g x s T) ≤
         Real.sqrt
           (((1 + epsBasis) * (Fintype.card Idx : ℝ)) ^ s *
             ((Fintype.card (Fin s → Idx) : ℝ) * B ^ 2)) :=
@@ -217,15 +217,15 @@ theorem cotangentSharp_eq_sum_orthonormal_basis
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (horth : ∀ i j : Fin n,
       g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0)
-    (β : Tensor0SSpace 1 I x) :
-    cotangentSharp (I := I) g x β =
+    (β : TensorField.Tensor0SSpace 1 I x) :
+    TensorInner.Cotangent.cotangentSharp (I := I) g x β =
       ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) • basis e := by
   classical
   let gInv : Fin n → Fin n → ℝ := fun i j => if i = j then 1 else 0
   have hdiag : ∀ i : Fin n, gInv i i = 1 := by intro i; simp [gInv]
   have hoff : ∀ i k : Fin n, i ≠ k → gInv i k = 0 := by
     intro i k hk; simp [gInv, hk]
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
     intro i j
     refine ⟨?_, ?_⟩
     · rw [Finset.sum_eq_single i]
@@ -236,18 +236,18 @@ theorem cotangentSharp_eq_sum_orthonormal_basis
       · rw [hdiag j, mul_one]; exact horth i j
       · intro k _ hk; rw [hoff k j hk, mul_zero]
       · intro h; exact absurd (Finset.mem_univ j) h
-  rw [cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β]
+  rw [TensorInner.Cotangent.cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
   rw [Finset.sum_eq_single i]
-  · rw [hdiag i, one_mul, cotangentToDual_apply]
+  · rw [hdiag i, one_mul, TensorInner.Cotangent.cotangentToDual_apply]
   · intro j _ hj; rw [hoff i j (fun h => hj h.symm), zero_mul]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem tensor0S_snoc_sum_last
     {n r : ℕ} {x : M}
-    (T : Tensor0SSpace (r + 1) I x)
+    (T : TensorField.Tensor0SSpace (r + 1) I x)
     (A : Fin r → TangentSpace I x)
     (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
     T (Fin.snoc A (∑ e : Fin n, coef e • vecs e)) =
@@ -282,7 +282,7 @@ variable [IsManifold I 1 M]
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor0S_vec5_sum_last
     {n : ℕ} {x : M}
-    (T : Tensor0SSpace 5 I x)
+    (T : TensorField.Tensor0SSpace 5 I x)
     (A B C D : TangentSpace I x)
     (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
     T (vec5 (I := I) A B C D (∑ e : Fin n, coef e • vecs e)) =
@@ -310,7 +310,7 @@ theorem tensor0S_vec5_sum_last
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor0S_vec4_sum_last
     {n : ℕ} {x : M}
-    (T : Tensor0SSpace 4 I x)
+    (T : TensorField.Tensor0SSpace 4 I x)
     (A B C : TangentSpace I x)
     (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
     T (vec4 (I := I) A B C (∑ e : Fin n, coef e • vecs e)) =
@@ -342,9 +342,9 @@ theorem abs_tensor_sharp_last_le
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (horth : ∀ i j : Fin n,
       g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0)
-    (T : Tensor0SSpace (r + 1) I x) (A : Fin r → TangentSpace I x)
-    (β : Tensor0SSpace 1 I x) :
-    |T (Fin.snoc A (cotangentSharp (I := I) g x β))| ≤
+    (T : TensorField.Tensor0SSpace (r + 1) I x) (A : Fin r → TangentSpace I x)
+    (β : TensorField.Tensor0SSpace 1 I x) :
+    |T (Fin.snoc A (TensorInner.Cotangent.cotangentSharp (I := I) g x β))| ≤
       (n : ℝ) * (Real.sqrt (∑ e : Fin n, (T (Fin.snoc A (basis e))) ^ 2) *
         Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
   classical
@@ -354,7 +354,7 @@ theorem abs_tensor_sharp_last_le
     Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2) with hNβ
   have hNTnn : 0 ≤ NT := Real.sqrt_nonneg _
   have hNβnn : 0 ≤ Nβ := Real.sqrt_nonneg _
-  have hexp : T (Fin.snoc A (cotangentSharp (I := I) g x β)) =
+  have hexp : T (Fin.snoc A (TensorInner.Cotangent.cotangentSharp (I := I) g x β)) =
       ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) *
         T (Fin.snoc A (basis e)) := by
     rw [cotangentSharp_eq_sum_orthonormal_basis (I := I) g basis horth β]
@@ -386,12 +386,12 @@ variable [IsManifold I 1 M]
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem sum_sq_update_le_compNormSqMulti {n r : ℕ}
     {x : M}
-    (T : Tensor0SSpace r I x)
+    (T : TensorField.Tensor0SSpace r I x)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (idx : Fin r → Fin n) (q : Fin r) :
     (∑ e : Fin n,
         (T (fun p : Fin r => basis (Function.update idx q e p))) ^ 2) ≤
-      compNormSqMulti (fun jdx : Fin r → Fin n => T (fun p => basis (jdx p))) := by
+      TensorField.Coordinates.compNormSqMulti (fun jdx : Fin r → Fin n => T (fun p => basis (jdx p))) := by
   classical
   set F : Fin n → (Fin r → Fin n) := fun e => Function.update idx q e with hF
   set P : (Fin r → Fin n) → ℝ :=
@@ -411,5 +411,5 @@ theorem sum_sq_update_le_compNormSqMulti {n r : ℕ}
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Estimates

@@ -13,11 +13,11 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 theorem psiS_ofReal (a : ℝ) (z : ℂ) : psiS a z = -arg (1 + a * z) := by
   rw [psiS, conj_ofReal]
@@ -149,14 +149,14 @@ theorem psiS_sub_psiS_of_wall {a : ℝ} {b z : ℂ} (hz : 0 < (1 + a * z).re)
     rw [psiS, psiS, conj_ofReal]
     linarith
 
-end Sph
 
-end ClosedTriangle
 
-end Seifert
 
-end ThreeManifold
 
-end Topology
 
-end DifferentialGeometry
+
+
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -11,7 +11,7 @@ public section
 
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -21,8 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -44,7 +43,7 @@ variable {n : ℕ}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T2_orthoBasis_le
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (hframe : ∀ i : Fin n, frame i x₀ = basis i)
@@ -73,7 +72,7 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
   have hmain :=
     abs_curvatureAction0SAt_le (I := I) (S.metric t)
       (S.rm13 t) (S.rm04 t x₀)
-      (SolutionFamily.rm04LowersRm13At (I := I) S t x₀)
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04LowersRm13At (I := I) S t x₀)
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
   simpa [Geometry.Curvature.compNormSq4,
     DifferentialGeometry.Geometry.Curvature.compNormSq4] using hmain
@@ -108,7 +107,7 @@ theorem compNormSqMulti_eq_compNormSq5
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T2_orthoFrame_le
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,
         (S.metric t).inner x₀ (frame i x₀) (frame j x₀) =
@@ -125,7 +124,7 @@ theorem abs_nablaLapComm_T2_orthoFrame_le
               Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
                 nablaRm04Field (I := I) S t x₀ (fun p => frame (idx p) x₀)))) := by
   classical
-  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionFamily.exists_orthonormal_basis_at (I := I) S t x₀
+  obtain ⟨n, frame, basis, hframe, horth⟩ := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.exists_orthonormal_basis_at (I := I) S t x₀
   refine ⟨n, frame, ?_, deltaInvMetric_orthonormal (M := M) t x₀, ?_⟩
   · intro i j; rw [hframe i, hframe j]; exact horth i j
   · intro a b c m

@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Topology Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 

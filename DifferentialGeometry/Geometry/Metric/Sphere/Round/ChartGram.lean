@@ -28,8 +28,6 @@ noncomputable section
 
 open Manifold Metric Module Set
 open scoped Manifold RealInnerProductSpace
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -55,12 +53,12 @@ theorem extChartAt_symm_zero_sphere (x₀ : sphere (0 : E) 1) :
 omit [NeZero n] in
 theorem chartGramOnE_roundMetric (x₀ : sphere (0 : E) 1)
     (i j : Fin (finrank ℝ (EuclideanSpace ℝ (Fin n)))) (y : EuclideanSpace ℝ (Fin n)) :
-    chartGramOnE (roundMetric (E := E) (n := n)) x₀ i j y =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (roundMetric (E := E) (n := n)) x₀ i j y =
       ⟪dIncl ((extChartAt (𝓡 n) x₀).symm y)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber x₀ i ((extChartAt (𝓡 n) x₀).symm y)),
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber x₀ i ((extChartAt (𝓡 n) x₀).symm y)),
         dIncl ((extChartAt (𝓡 n) x₀).symm y)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber x₀ j ((extChartAt (𝓡 n) x₀).symm y))⟫ := by
-  rw [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, roundMetric_inner]
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber x₀ j ((extChartAt (𝓡 n) x₀).symm y))⟫ := by
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, roundMetric_inner]
 
 end Geometry
 end DifferentialGeometry

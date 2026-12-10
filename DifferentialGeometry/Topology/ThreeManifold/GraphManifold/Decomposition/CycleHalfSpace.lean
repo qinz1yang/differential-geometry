@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology NNReal
 
 universe u
@@ -64,10 +64,10 @@ end Manifold
 
 section Pieces
 
-local instance CycleHalfSpace.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance Decomposition.CycleHalfSpace.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance CycleHalfSpace.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance Decomposition.CycleHalfSpace.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}}

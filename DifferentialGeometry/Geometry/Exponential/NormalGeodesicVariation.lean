@@ -15,7 +15,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -74,12 +74,12 @@ theorem exists_normalGeodesicFamily_of_contMDiff
   have hV : IsOpen V :=
     hΨ.continuous.isOpen_preimage _ (g.isOpen_expDomain (r := ⊤) le_top)
   have hFV (p : ℝ × N) (hp : p ∈ V) :
-      Riemannian.Exponential.expMap g (U p.2) (p.1 • w p.2) =
+      DifferentialGeometry.Geometry.Exponential.expMap g (U p.2) (p.1 • w p.2) =
         g.expMap (Ψ p) :=
     (Bundle.ContMDiffRiemannianMetric.expMap_eq_smooth_expMap g (U p.2)
       (p.1 • w p.2) hp).symm
   let F : ℝ × N → M := fun p =>
-    Riemannian.Exponential.expMap g (U p.2) (p.1 • w p.2)
+    DifferentialGeometry.Geometry.Exponential.expMap g (U p.2) (p.1 • w p.2)
   have hexp : ContMDiffOn I.tangent I ∞ g.expMap g.expDomain :=
     g.contMDiffOn_expMap (r := ⊤) le_top
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod J) I ∞ F V := by
@@ -91,26 +91,26 @@ theorem exists_normalGeodesicFamily_of_contMDiff
     rw [zero_smul]
     exact g.zero_mem_expDomain (U q)
   have hF0 (q : N) : F (0, q) = U q := by
-    change Riemannian.Exponential.expMap g (U q) ((0 : ℝ) • w q) = U q
+    change DifferentialGeometry.Geometry.Exponential.expMap g (U q) ((0 : ℝ) • w q) = U q
     rw [zero_smul]
-    exact Riemannian.Exponential.expMap_zero g (U q)
+    exact DifferentialGeometry.Geometry.Exponential.expMap_zero g (U q)
   have hvel (q : N) :
       (mfderiv (𝓘(ℝ, ℝ).prod J) I F (0, q) (1, 0) : E) = φ q • (ν q : E) := by
     have hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) I F (0, q) :=
       ((hF (0, q) (h0V q)).contMDiffAt (hV.mem_nhds (h0V q))).mdifferentiableAt (by simp)
     rw [← mfderiv_parameter_time_general (A := F) (x := q) hFd 1]
     change (mfderiv 𝓘(ℝ, ℝ) I
-      (fun r : ℝ => Riemannian.Exponential.expMap g (U q) (r • w q)) 0 (1 : ℝ) : E) =
+      (fun r : ℝ => DifferentialGeometry.Geometry.Exponential.expMap g (U q) (r • w q)) 0 (1 : ℝ) : E) =
         φ q • (ν q : E)
     have hzero : (show TangentSpace I (U q) from (0 : ℝ) • (w q : E)) ∈
-        Riemannian.Exponential.expDomain g (U q) := by
+        DifferentialGeometry.Geometry.Exponential.expDomain g (U q) := by
       rw [zero_smul]
-      exact Riemannian.Exponential.zero_mem_expDomain g (U q)
-    have h1 := Riemannian.Exponential.mfderiv_expMap_smul g (U q) (w q : E) 0 hzero
-    have h2 := Riemannian.Exponential.mfderiv_expMap_at_zero g (U q)
+      exact DifferentialGeometry.Geometry.Exponential.zero_mem_expDomain g (U q)
+    have h1 := Exponential.Smoothness.mfderiv_expMap_smul g (U q) (w q : E) 0 hzero
+    have h2 := Exponential.Smoothness.AtZero.mfderiv_expMap_at_zero g (U q)
     have key : ∀ x : E, x = 0 →
         (mfderiv 𝓘(ℝ, E) I (fun b : E =>
-          (Riemannian.Exponential.expMap g (U q) (show TangentSpace I (U q) from b) : M))
+          (DifferentialGeometry.Geometry.Exponential.expMap g (U q) (show TangentSpace I (U q) from b) : M))
             x) (w q : E) = (w q : E) := by
       intro x hx
       subst hx
@@ -120,10 +120,10 @@ theorem exists_normalGeodesicFamily_of_contMDiff
   have hacc (q : N) : covDerivAlong g (fun s : ℝ => F (s, q))
       (fun s => mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => F (r, q)) s (1 : ℝ)) 0 = 0 := by
     change covDerivAlong g
-      (fun s : ℝ => Riemannian.Exponential.expMap g (U q) (s • w q))
+      (fun s : ℝ => DifferentialGeometry.Geometry.Exponential.expMap g (U q) (s • w q))
       (fun s => mfderiv 𝓘(ℝ, ℝ) I
-        (fun r : ℝ => Riemannian.Exponential.expMap g (U q) (r • w q)) s (1 : ℝ)) 0 = 0
-    exact Riemannian.Exponential.exp_radial_d2_zero g (U q) (w q)
+        (fun r : ℝ => DifferentialGeometry.Geometry.Exponential.expMap g (U q) (r • w q)) s (1 : ℝ)) 0 = 0
+    exact DifferentialGeometry.Geometry.Exponential.exp_radial_d2_zero g (U q) (w q)
   have htriv (q : N) (hq : φ q = 0) : ∀ t : ℝ, (t, q) ∈ V ∧ F (t, q) = U q := by
     have hw0 : w q = 0 := by simp only [w, hq, zero_smul]
     intro t
@@ -131,9 +131,9 @@ theorem exists_normalGeodesicFamily_of_contMDiff
     · change (⟨U q, t • w q⟩ : TangentBundle I M) ∈ g.expDomain
       rw [hw0, smul_zero]
       exact g.zero_mem_expDomain (U q)
-    · change Riemannian.Exponential.expMap g (U q) (t • w q) = U q
+    · change DifferentialGeometry.Geometry.Exponential.expMap g (U q) (t • w q) = U q
       rw [hw0, smul_zero]
-      exact Riemannian.Exponential.expMap_zero g (U q)
+      exact DifferentialGeometry.Geometry.Exponential.expMap_zero g (U q)
   exact ⟨F, V, hV, h0V, hF, hF0, hvel, hacc, htriv⟩
 
 
@@ -181,7 +181,7 @@ theorem exists_normalGeodesicFamily_of_contMDiff_opens
   have : CompleteSpace E₂ := FiniteDimensional.completeSpace ℝ E₂
   let w : ∀ z : ℂ, TangentSpace 𝓘(ℝ, E₂) (U z) := fun z =>
     if h : z ∈ N then (φ ⟨z, h⟩ • ν ⟨z, h⟩ : TangentSpace 𝓘(ℝ, E₂) (U z)) else 0
-  let F : ℝ × ℂ → M₂ := fun p => Riemannian.Exponential.expMap g (U p.2) (p.1 • w p.2)
+  let F : ℝ × ℂ → M₂ := fun p => DifferentialGeometry.Geometry.Exponential.expMap g (U p.2) (p.1 • w p.2)
   let Ψ : ℝ × ℂ → TangentBundle 𝓘(ℝ, E₂) M₂ := fun p => ⟨U p.2, p.1 • w p.2⟩
   let S : Set (ℝ × ℂ) := univ ×ˢ (N : Set ℂ)
   let V : Set (ℝ × ℂ) := S ∩ Ψ ⁻¹' g.expDomain
@@ -227,14 +227,14 @@ theorem exists_normalGeodesicFamily_of_contMDiff_opens
     have h := mfderiv_parameter_time (hFd z hz) 1
     rw [← h]
     have hzero : (show TangentSpace 𝓘(ℝ, E₂) (U z) from (0 : ℝ) • (w z : E₂)) ∈
-        Riemannian.Exponential.expDomain g (U z) := by
+        DifferentialGeometry.Geometry.Exponential.expDomain g (U z) := by
       rw [zero_smul]
-      exact Riemannian.Exponential.zero_mem_expDomain g (U z)
-    have h1 := Riemannian.Exponential.mfderiv_expMap_smul g (U z) (w z : E₂) 0 hzero
-    have h2 := Riemannian.Exponential.mfderiv_expMap_at_zero g (U z)
+      exact DifferentialGeometry.Geometry.Exponential.zero_mem_expDomain g (U z)
+    have h1 := Exponential.Smoothness.mfderiv_expMap_smul g (U z) (w z : E₂) 0 hzero
+    have h2 := Exponential.Smoothness.AtZero.mfderiv_expMap_at_zero g (U z)
     have key : ∀ x : E₂, x = 0 →
         (mfderiv 𝓘(ℝ, E₂) 𝓘(ℝ, E₂) (fun b : E₂ =>
-          (Riemannian.Exponential.expMap g (U z) (show TangentSpace 𝓘(ℝ, E₂) (U z) from b) : M₂))
+          (DifferentialGeometry.Geometry.Exponential.expMap g (U z) (show TangentSpace 𝓘(ℝ, E₂) (U z) from b) : M₂))
             x) (w z : E₂) = (w z : E₂) := by
       intro x hx
       subst hx
@@ -244,24 +244,24 @@ theorem exists_normalGeodesicFamily_of_contMDiff_opens
   refine ⟨F, V, hV, hVN, h0V, ?_, ?_, ?_, ?_, ?_⟩
   · rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hFsm
   · intro z _
-    change Riemannian.Exponential.expMap g (U z) ((0 : ℝ) • w z) = U z
+    change DifferentialGeometry.Geometry.Exponential.expMap g (U z) ((0 : ℝ) • w z) = U z
     rw [zero_smul]
-    exact Riemannian.Exponential.expMap_zero g (U z)
+    exact DifferentialGeometry.Geometry.Exponential.expMap_zero g (U z)
   · intro z hz
     have h := hvel z hz
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
     rw [h, hwN z hz]
   · intro z _
-    exact Riemannian.Exponential.exp_radial_d2_zero g (U z) (w z)
+    exact DifferentialGeometry.Geometry.Exponential.exp_radial_d2_zero g (U z) (w z)
   · intro z hz h0 t
     have hw0 : w z = 0 := by rw [hwN z hz, h0, zero_smul]
     refine ⟨⟨⟨mem_univ _, hz⟩, ?_⟩, ?_⟩
     · change (⟨U z, t • w z⟩ : TangentBundle 𝓘(ℝ, E₂) M₂) ∈ g.expDomain
       rw [hw0, smul_zero]
       exact g.zero_mem_expDomain (U z)
-    · change Riemannian.Exponential.expMap g (U z) (t • w z) = U z
+    · change DifferentialGeometry.Geometry.Exponential.expMap g (U z) (t • w z) = U z
       rw [hw0, smul_zero]
-      exact Riemannian.Exponential.expMap_zero g (U z)
+      exact DifferentialGeometry.Geometry.Exponential.expMap_zero g (U z)
 
 
 end OpensComplex

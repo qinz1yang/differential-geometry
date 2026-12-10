@@ -12,7 +12,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.ODE
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
@@ -63,54 +62,54 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hNonempty : Nonempty Q] [hBoundary : I.Boundaryless]
 
-def halfScalarMinimum (G : SolutionFamily (I := I) (M := Q)) (t : ℝ) : ℝ :=
-  scalarMinimum G t / 2
+def halfScalarMinimum (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (t : ℝ) : ℝ :=
+  DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum G t / 2
 
-def scalarComparisonBound (G : SolutionFamily (I := I) (M := Q)) (a b : ℝ) : ℝ :=
+def scalarComparisonBound (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (a b : ℝ) : ℝ :=
   sSup ((fun t => |halfScalarMinimum G t|) '' Icc a b)
 
-def affineComparison (G : SolutionFamily (I := I) (M := Q)) (s t z : ℝ) : ℝ :=
-  (areaIntegratingFactor G s t)⁻¹ *
-    (z - 2 * Real.pi * ∫ v in s..t, areaIntegratingFactor G s v)
+def affineComparison (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s t z : ℝ) : ℝ :=
+  (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor G s t)⁻¹ *
+    (z - 2 * Real.pi * ∫ v in s..t, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor G s v)
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-private theorem areaIntegratingFactor_eq_factor (G : SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
-    areaIntegratingFactor G s t = affineComparisonFactor (halfScalarMinimum G) s t := by
-  unfold areaIntegratingFactor affineComparisonFactor halfScalarMinimum
+private theorem areaIntegratingFactor_eq_factor (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
+    DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor G s t = affineComparisonFactor (halfScalarMinimum G) s t := by
+  unfold DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor affineComparisonFactor halfScalarMinimum
   rw [intervalIntegral.integral_div]
   congr 1
   ring
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-private theorem affineComparison_eq_affine (G : SolutionFamily (I := I) (M := Q)) (s t z : ℝ) :
+private theorem affineComparison_eq_affine (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s t z : ℝ) :
     affineComparison G s t z = affine (halfScalarMinimum G) s t z := by
   unfold affineComparison affine affineComparisonMap
   simp only [← areaIntegratingFactor_eq_factor]
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-@[simp] theorem affineComparison_self (G : SolutionFamily (I := I) (M := Q)) (s z : ℝ) :
+@[simp] theorem affineComparison_self (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s z : ℝ) :
     affineComparison G s s z = z := by
   rw [affineComparison_eq_affine]
   simpa only [affine] using affineComparisonMap_self (halfScalarMinimum G) s z
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-theorem affineComparison_sub (G : SolutionFamily (I := I) (M := Q)) (s t z z' : ℝ) :
+theorem affineComparison_sub (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s t z z' : ℝ) :
     affineComparison G s t z' - affineComparison G s t z =
-      (areaIntegratingFactor G s t)⁻¹ * (z' - z) := by
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor G s t)⁻¹ * (z' - z) := by
   simp only [affineComparison_eq_affine]
   simp only [affine]
   rw [affineComparisonMap_sub, areaIntegratingFactor_eq_factor]
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-theorem affineComparison_strictMono (G : SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
+theorem affineComparison_strictMono (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
     StrictMono (affineComparison G s t) := by
   intro z z' h
-  have hpos : 0 < areaIntegratingFactor G s t := by
-    simpa only [areaIntegratingFactor] using Real.exp_pos _
+  have hpos : 0 < DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor G s t := by
+    simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor] using Real.exp_pos _
   unfold affineComparison
   exact mul_lt_mul_of_pos_left (sub_lt_sub_right h _) (inv_pos.mpr hpos)
 
-variable [hConnected : ConnectedSpace Q] {D : RealTimeInterval} {a b : ℝ}
+variable [hConnected : ConnectedSpace Q] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 include hT2 hCompact hNonempty hBoundary hConnected
 
 omit [SigmaCompactSpace Q] hCompact hNonempty hBoundary hConnected in
@@ -138,7 +137,7 @@ theorem rfs_width_flow_background
         |halfScalarMinimum B.family t| = scalarComparisonBound B.family a b := by
   have hscalar := scalar_window_cont B
   have hcontinuous : ContinuousOn (halfScalarMinimum B.family) (Icc a b) := by
-    change ContinuousOn (fun t => scalarMinimum B.family t / 2) (Icc a b)
+    change ContinuousOn (fun t => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t / 2) (Icc a b)
     exact (RicciBackground.continuousOn_scalarMinimum B).div_const (2 : ℝ)
   have hattain : ∀ t ∈ Icc a b, ∃ q : Q, B.family.scalar t q / 2 = halfScalarMinimum B.family t := by
     intro t ht
@@ -150,7 +149,7 @@ theorem rfs_width_flow_background
     obtain ⟨q, _, hq⟩ := (isCompact_univ : IsCompact (univ : Set Q)).exists_sInf_image_eq
       Set.univ_nonempty htcont.continuousOn
     refine ⟨q, ?_⟩
-    simpa only [image_univ, halfScalarMinimum, scalarMinimum] using congrArg (fun x : ℝ => x / 2) hq.symm
+    simpa only [image_univ, halfScalarMinimum, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum] using congrArg (fun x : ℝ => x / 2) hq.symm
   obtain ⟨t, ht, hM, hmax⟩ := isCompact_Icc.exists_sSup_image_eq_and_ge
     (nonempty_Icc.mpr B.lt.le) hcontinuous.abs
   have hbound : ∀ v ∈ Icc a b, |halfScalarMinimum B.family v| ≤ scalarComparisonBound B.family a b := by
@@ -161,8 +160,8 @@ theorem rfs_width_flow_background
 omit [SigmaCompactSpace Q] hBoundary hConnected in
 theorem areaIntegratingFactor_continuousOn
     (B : RicciBackground (I := I) (M := Q) D a b) {s : ℝ} (hs : s ∈ Icc a b) :
-    ContinuousOn (areaIntegratingFactor B.family s) (Icc a b) := by
-  have hfun : areaIntegratingFactor B.family s =
+    ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s) (Icc a b) := by
+  have hfun : DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s =
       affineComparisonFactor (halfScalarMinimum B.family) s :=
     funext (areaIntegratingFactor_eq_factor B.family s)
   rw [hfun]
@@ -180,8 +179,8 @@ theorem rfs_width_affine_comparison
         affineComparison B.family s t z) ∧
     (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
       Real.exp (-scalarComparisonBound B.family a b * (t - s)) ≤
-          areaIntegratingFactor B.family s t ∧
-        areaIntegratingFactor B.family s t ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s t ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s t ≤
           Real.exp (scalarComparisonBound B.family a b * (t - s))) ∧
     (∀ s ∈ Icc a b, ∀ t ∈ Icc s b, ∀ z z' : ℝ,
       |affineComparison B.family s t z' - affineComparison B.family s t z| ≤

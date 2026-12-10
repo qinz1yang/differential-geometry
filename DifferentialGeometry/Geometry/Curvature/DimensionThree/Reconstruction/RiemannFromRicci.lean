@@ -21,7 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -70,7 +70,7 @@ theorem inner_eq_sum_repr3
       ∑ i : Fin 3, basis.repr X i * basis.repr Y i := by
   calc
     g.inner x X Y =
-        tangentFlatLinear (I := I) g x
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x
           (∑ i : Fin 3, basis.repr X i • basis i) Y := by
           rw [basis.sum_repr X]
           rfl
@@ -207,7 +207,7 @@ theorem ricciSym_of_basis
     rw [← hfun]
     exact hsum
   rw [hXY, hYX]
-  rw [sum_fin_two_fun, sum_fin_two_fun]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -284,7 +284,7 @@ theorem ricciEnd_inner
     (Ric : Tensor02At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     g.inner x (ricciEndAt (I := I) g Ric X) Y = Ric (vec2 X Y) := by
-  simp [ricciEndAt, ricciCovAt, cotangentSharp_inner]
+  simp [ricciEndAt, ricciCovAt, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
@@ -550,7 +550,7 @@ theorem riemannTensor_apply_eq_neg_scalar_div_six_of_einstein
     intro a b c d
     simpa [mul_comm, mul_left_comm, mul_assoc] using hcomp a b d c
   have hcompSlots : ∀ a b c d : Fin 3,
-      component0S (I := I) basis Rm04 (slots4 a b c d) =
+      Coordinates.component0S (I := I) basis Rm04 (slots4 a b c d) =
         (scalar / 6) *
           (delta3 a c * delta3 b d - delta3 b c * delta3 a d) := by
     intro a b c d
@@ -561,7 +561,7 @@ theorem riemannTensor_apply_eq_neg_scalar_div_six_of_einstein
   have hXX := inner_eq_sum_repr3 (I := I) h.orthonormal X X
   have hYY := inner_eq_sum_repr3 (I := I) h.orthonormal Y Y
   have hXY := inner_eq_sum_repr3 (I := I) h.orthonormal X Y
-  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Y X)]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Y X)]
   rw [sum_fin_four_fun]
   rw [hXX, hYY, hXY]
   simp_rw [hcompSlots]
@@ -665,7 +665,7 @@ theorem kn_gform
   classical
   have horth := h.orthonormal
   have hcomp : ∀ a b c d : Fin 3,
-      component0S (I := I) basis Rm04 (slots4 a b c d) =
+      Coordinates.component0S (I := I) basis Rm04 (slots4 a b c d) =
         ricciCompAt (I := I) basis Ric a c * delta3 b d
           - ricciCompAt (I := I) basis Ric b c * delta3 a d
           - ricciCompAt (I := I) basis Ric a d * delta3 b c
@@ -683,30 +683,30 @@ theorem kn_gform
         ∑ a : Fin 3, ∑ c : Fin 3,
           ricciCompAt (I := I) basis Ric a c * (basis.repr P a * basis.repr Q c) := by
     intro P Q
-    rw [tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) P Q), sum_fin_two_fun]
+    rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) P Q), DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun c _ => ?_
     simp [ricciCompAt, slots2, DifferentialGeometry.Geometry.Curvature.vec2,
       Fin.prod_univ_two, Module.Basis.coord_apply, mul_comm, mul_assoc]
-  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_fin_four_fun]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_fin_four_fun]
   simp_rw [hcomp, hg, hric]
   simp [DifferentialGeometry.Geometry.Curvature.vec4, slots4, Fin.prod_univ_four,
     Module.Basis.coord_apply, delta3, Fin.sum_univ_three]
   ring
 
 theorem ric_trace (R : Fin 3 → Fin 3 → ℝ) (a c : Fin 3) :
-    ∑ b : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a b c b = - R a c := by
+    ∑ b : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a b c b = - R a c := by
   fin_cases a <;> fin_cases c <;>
-    simp only [Fin.sum_univ_three, DifferentialGeometry.Dim3Reaction.rm,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd,
+    simp only [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd,
       Fin.isValue, Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
     ring
 
 theorem drift_piece (R : Fin 3 → Fin 3 → ℝ) (a : Fin 3) (g : Fin 3 → ℝ) :
-    (∑ e : Fin 3, ∑ f : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a e f e * g f) =
+    (∑ e : Fin 3, ∑ f : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a e f e * g f) =
       - ∑ p : Fin 3, R a p * g p := by
   rw [Finset.sum_comm]
   have h : ∀ f : Fin 3,
-      (∑ e : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a e f e * g f) = -(R a f * g f) := by
+      (∑ e : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a e f e * g f) = -(R a f * g f) := by
     intro f
     rw [← Finset.sum_mul, ric_trace, neg_mul]
   simp only [h, Finset.sum_neg_distrib]
@@ -717,7 +717,7 @@ theorem orthonormal_invBasis3
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) g x basis) :
-    MetricInverseInBasis (I := I) g x basis delta3 := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 := by
   have h00 : g.inner x (basis 0) (basis 0) = 1 := by
     simpa [delta3] using horth 0 0
   have h01 : g.inner x (basis 0) (basis 1) = 0 := by
@@ -745,7 +745,7 @@ theorem ricciEndAt_metricRicciAt_eq_ricciSharp
     [T2Space M] [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
     ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
-  refine DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun z => ?_)
+  refine DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g (fun z => ?_)
   rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
     metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
     inner_ricciSharp (I := I) g x w z]
@@ -763,7 +763,7 @@ theorem ricciRealizesRm04FirstTraceAt_delta3
       DifferentialGeometry.Geometry.Curvature.delta3 basis := by
   classical
   have hinv :
-      Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   exact DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13 (I := I) g basis

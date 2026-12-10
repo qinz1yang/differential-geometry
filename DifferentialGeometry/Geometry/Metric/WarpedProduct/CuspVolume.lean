@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Module
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Cusp
+namespace DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -31,7 +31,7 @@ private theorem lintegral_exp_neg_mul_halfLine_tail {c : ℝ} (hc : 0 < c) {a : 
       ENNReal.ofReal (Real.exp (-c * a) / c) := by
   rw [Measure.restrict_restrict_of_subset
     (show Ioi a ⊆ Ici (0 : ℝ) from fun _ hr => ha.trans hr.le)]
-  exact lintegral_exp_neg_mul_Ioi hc a
+  exact Analysis.Integration.Measure.lintegral_exp_neg_mul_Ioi hc a
 
 theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
     (hκ : 0 < κ) (hn : 0 < (Module.finrank ℝ E : ℝ)) {a : ℝ} (ha : 0 ≤ a) :
@@ -62,8 +62,8 @@ theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
         @Measure (M × EuclideanHalfSpace 1) m) hm)
         (μ.prod ν) := by
     rw [SmoothRiemannianMetric.exponentialWarpedEnd_zero_eq_prod]
-    exact riemannianVolumeMeasure_prod g (euclideanHalfSpaceMetric 1)
-  have hv := riemannianVolumeMeasure_exponentialWarpedEnd g κ
+    exact DifferentialGeometry.Geometry.Measure.ProductMetric.riemannianVolumeMeasure_prod g (euclideanHalfSpaceMetric 1)
+  have hv := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_exponentialWarpedEnd g κ
   have hmetric : riemannianVolumeMeasure (I := I.prod (𝓡∂ 1))
       (M := M × EuclideanHalfSpace 1) (g.exponentialWarpedEnd κ) =
       (riemannianVolumeMeasure (I := I.prod (𝓡∂ 1))
@@ -89,7 +89,7 @@ theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
     cases hm
     rfl
   rw [hmetric, hp, hcast (μ := μ.prod ν) (f := fun p => f p.2) hm, htail,
-    withDensity_prod_snd_apply_prod μ ν f hf Set.univ
+    DifferentialGeometry.Geometry.Measure.withDensity_prod_snd_apply_prod μ ν f hf Set.univ
       {r : EuclideanHalfSpace 1 | a < r.val 0} (hd measurableSet_Ioi)]
   have hInt : (∫⁻ r : EuclideanHalfSpace 1 in {r | a < r.val 0}, f r ∂ν) =
       ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ) * κ) * a) /
@@ -163,4 +163,4 @@ theorem volume_ball_le [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : �
     _ ≤ ENNReal.ofReal (Real.exp (r - a.val 0)) * A := mul_le_mul_left hmain A
     _ = A * ENNReal.ofReal (Real.exp (r - a.val 0)) := mul_comm _ _
 
-end DifferentialGeometry.Geometry.Metric.Cusp
+end DifferentialGeometry.Geometry.Metric.WarpedProduct

@@ -24,10 +24,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
 omit [I.Boundaryless] [J.Boundaryless] [T2Space M] [T2Space N] in
-def SolutionFamily.prod
-    (S : SolutionFamily (I := I) (M := M))
-    (T : SolutionFamily (I := J) (M := N)) :
-    SolutionFamily (I := I.prod J) (M := M × N) where
+def _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.prod
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod J) (M := M × N) where
   metric := fun t => (S.metric t).prod (T.metric t)
 
 theorem hasDerivWithinAt_ricciFlow_prod
@@ -49,8 +49,8 @@ theorem hasDerivWithinAt_ricciFlow_prod
   exact h₁.add h₂
 
 theorem metric_hasDerivWithinAt_prod_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
     {t : ℝ} (ht : t ∈ D.regular) (x : M × N)
     (u v : TangentSpace (I.prod J) x) :
     HasDerivWithinAt
@@ -59,17 +59,17 @@ theorem metric_hasDerivWithinAt_prod_of_isSolutionOn
       D.carrier t := by
   apply hasDerivWithinAt_ricciFlow_prod S.metric T.metric
   · intro y a b
-    simpa only [SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       metric_derivWithin_eq_neg_two_ricci S hS ⟨t, ht⟩ y a b
   · intro y a b
-    simpa only [SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       metric_derivWithin_eq_neg_two_ricci T hT ⟨t, ht⟩ y a b
 
 private theorem scalar_continuousOn_prod_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
     ContinuousOn
       (fun p : ℝ × (M × N) => metricScalarAt
         ((S.metric p.1).prod (T.metric p.1)) p.2)
@@ -91,8 +91,8 @@ private theorem scalar_continuousOn_prod_of_isSolutionOn
   exact metricScalarAt_productMetric (S.metric p.1) (T.metric p.1) p.2
 
 private theorem scalar_differentiableWithinAt_prod_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
     {t : ℝ} (ht : t ∈ D.carrier) (x : M × N) :
     DifferentiableWithinAt ℝ
       (fun s => metricScalarAt ((S.metric s).prod (T.metric s)) x)
@@ -106,20 +106,20 @@ private theorem scalar_differentiableWithinAt_prod_of_isSolutionOn
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem ricci_continuousOn_prod_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
-    tensor0SFamilyContinuousOnSet 2 D.carrier
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 D.carrier
       (fun t x => metricRicciAt ((S.metric t).prod (T.metric t)) x) := by
-  have h₁ := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := I)
+  have h₁ := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := I)
     (fun t x => S.ricci t x) hS.ricciCont (Prod.fst : M × N → M) contMDiff_fst
-  have h₂ := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := J)
+  have h₂ := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := J)
     (fun t x => T.ricci t x) hT.ricciCont (Prod.snd : M × N → N) contMDiff_snd
   apply (h₁.add h₂).congr
   intro t ht x
   apply ContinuousMultilinearMap.ext
   intro v
   simp only [mfderiv_fst, mfderiv_snd,
-    SolutionFamily.ricci]
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci]
   change metricRicciAt (S.metric t) x.1 (fun k => (v k).1) +
       metricRicciAt (T.metric t) x.2 (fun k => (v k).2) =
     metricRicciAt ((S.metric t).prod (T.metric t)) x v
@@ -137,13 +137,13 @@ private theorem ricci_continuousOn_prod_of_isSolutionOn
   rfl
 
 private theorem rm04_continuousOn_prod_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
-    tensor0SFamilyContinuousOnSet 4 D.carrier
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 D.carrier
       (fun t x => metricRm04At ((S.metric t).prod (T.metric t)) x) := by
-  have h₁ := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := I)
+  have h₁ := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := I)
     (fun t x => S.rm04 t x) hS.rm04Cont (Prod.fst : M × N → M) contMDiff_fst
-  have h₂ := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := J)
+  have h₂ := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.pullback_of_contMDiff (I := I.prod J) (J := J)
     (fun t x => T.rm04 t x) hT.rm04Cont (Prod.snd : M × N → N) contMDiff_snd
   apply (h₁.add h₂).congr
   intro t ht x
@@ -153,8 +153,8 @@ private theorem rm04_continuousOn_prod_of_isSolutionOn
   exact (metricRm04At_productMetric_apply (S.metric t) (T.metric t) x v).symm
 
 theorem isSolutionOn_prod
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D) :
     IsSolutionOn (S.prod T) D := by
   let _ : CompleteSpace (E × F) := FiniteDimensional.completeSpace ℝ (E × F)
   apply isSolutionOn_of_reg

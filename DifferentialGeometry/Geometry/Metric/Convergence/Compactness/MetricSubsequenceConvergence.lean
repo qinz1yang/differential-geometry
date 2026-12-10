@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diago
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
+open DifferentialGeometry.Geometry.Metric.Convergence.Time
+
 public section
 
 noncomputable section
@@ -12,11 +14,11 @@ open DifferentialGeometry.RicciFlow
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Compactness
+
 
 open scoped Manifold ContDiff _root_.Topology
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle
 
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -113,5 +115,5 @@ theorem windowPreconv_of_perTime
   · rintro τ ⟨n, rfl⟩ _ ε hε
     exact hconv n ε hε
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Compactness

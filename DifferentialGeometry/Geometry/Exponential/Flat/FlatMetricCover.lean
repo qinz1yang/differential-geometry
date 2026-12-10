@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
   [instFD : FiniteDimensional ℝ E] [instDim : NeZero (Module.finrank ℝ E)]
@@ -24,8 +24,8 @@ variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
   [instCM : ChartedSpace H M] [instMF : IsManifold I ∞ M]
   [instSigma : SigmaCompactSpace M] [instT2 : T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
   [instEM : PseudoEMetricSpace M] [instRM : IsRiemannianManifold I M]
@@ -67,4 +67,4 @@ theorem exists_isometric_flat_cover (g : SmoothRiemannianMetric I M)
   exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
     hsurjF.comp e.symm.surjective, deck_isometry_of_metric_derivative g p hl hmetric⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

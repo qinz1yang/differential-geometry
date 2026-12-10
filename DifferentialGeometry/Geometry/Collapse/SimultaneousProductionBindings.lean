@@ -12,13 +12,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Real Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -41,8 +36,8 @@ end Annular
 
 section Sequence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -55,25 +50,25 @@ theorem eventually_simultaneous_analytic_data (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     let v := w / (2 * (1 + 2 * Λ⁻¹) ^ 3)
     ∀ᶠ i in atTop, 4 < α i ∧ (α i)⁻¹ ≤ v ∧
       (∃ ρ : X i → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧
         LipschitzWith (Real.toNNReal Λ) ρ ∧ ∀ p, 0 < ρ p ∧
-          firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p v) ∧
-      ∀ (p : X i) (r : ℝ) (hr : 0 < r), r ≤ 2 * firstVolumeScale (g i) p v →
+          Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Volume.firstVolumeScale (g i) p v) ∧
+      ∀ (p : X i) (r : ℝ) (hr : 0 < r), r ≤ 2 * Volume.firstVolumeScale (g i) p v →
         0 < v / (24 * ∫ t in (0 : ℝ)..1, sinh t ^ 2) ∧
         v / (24 * ∫ t in (0 : ℝ)..1, sinh t ^ 2) ≤
-          (ballVolume (normalizedCenterMetric (g i) r hr) p 1).toReal ∧
+          (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (g i) r hr) p 1).toReal ∧
         (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) r hr) p (α i / 4),
           SectionalBoundedBelowAt (normalizedCenterMetric (g i) r hr) y
             (-((α i / 4) ^ 2)⁻¹)) ∧
@@ -88,7 +83,7 @@ theorem eventually_simultaneous_analytic_data (hdim : Module.finrank ℝ E = 3)
     linarith
   have hv : 0 < v := div_pos hw (by linarith)
   have hvc : v < 4 * Real.pi / 3 := (div_lt_self hw hden).trans hwc
-  filter_upwards [VolumeComparison.eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
+  filter_upwards [Volume.eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
     hα.eventually (eventually_gt_atTop 4),
     hα.eventually (eventually_ge_atTop v⁻¹)] with i hscale hi4 hiv
   have hαpos : 0 < α i := by linarith
@@ -97,14 +92,14 @@ theorem eventually_simultaneous_analytic_data (hdim : Module.finrank ℝ E = 3)
     exact hiv
   refine ⟨hi4, hinv, hscale, ?_⟩
   intro p r hr hup
-  have hu := (firstVolumeScale_spec (g i) hdim p hv hvc).1
-  have hanti := firstVolumeScale_strictAntiOn (g i) hdim p
-  have hule : firstVolumeScale (g i) p v ≤ firstVolumeScale (g i) p (α i)⁻¹ :=
+  have hu := (Volume.firstVolumeScale_spec (g i) hdim p hv hvc).1
+  have hanti := Volume.firstVolumeScale_strictAntiOn (g i) hdim p
+  have hule : Volume.firstVolumeScale (g i) p v ≤ Volume.firstVolumeScale (g i) p (α i)⁻¹ :=
     hanti.antitoneOn ⟨inv_pos.mpr hαpos, hinv.trans_lt hvc⟩ ⟨hv, hvc⟩ hinv
-  have hscale' : ENNReal.ofReal (α i * firstVolumeScale (g i) p v) ≤
-      curvatureRadius (g i) p :=
+  have hscale' : ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p v) ≤
+      CurvatureRadius.curvatureRadius (g i) p :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hule hαpos.le)).trans (hstand i p)
-  have hvol := ballVolume_firstVolumeScale (g i) hdim p hv hvc
+  have hvol := Volume.ballVolume_firstVolumeScale (g i) hdim p hv hvc
   have : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) p
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   let : MetricSpace (X i) := inducedMetricSpace (g i)
@@ -122,23 +117,23 @@ theorem eventually_exists_simultaneous_analytic_scale (hdim : Module.finrank ℝ
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     let v := w / (2 * (1 + 2 * Λ⁻¹) ^ 3)
     ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρ : ∀ p, 0 < ρ p,
       ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-      ∀ p : X i, firstVolumeScale (g i) p w / 2 < ρ p ∧
-        ρ p < 2 * firstVolumeScale (g i) p v ∧
+      ∀ p : X i, Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+        ρ p < 2 * Volume.firstVolumeScale (g i) p v ∧
         0 < v / (24 * ∫ t in (0 : ℝ)..1, sinh t ^ 2) ∧
         v / (24 * ∫ t in (0 : ℝ)..1, sinh t ^ 2) ≤
-          (ballVolume (normalizedCenterMetric (g i) (ρ p) (hρ p)) p 1).toReal ∧
+          (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (g i) (ρ p) (hρ p)) p 1).toReal ∧
         (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ p) (hρ p)) p (α i / 4),
           SectionalBoundedBelowAt (normalizedCenterMetric (g i) (ρ p) (hρ p)) y
             (-((α i / 4) ^ 2)⁻¹)) ∧
@@ -157,18 +152,18 @@ theorem eventually_simultaneous_common_test_range (hdim : Module.finrank ℝ E =
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     let v := w / (2 * (1 + 2 * Λ⁻¹) ^ 3)
     ∀ B : ℝ, ∀ᶠ i in atTop, 2 * B + 2 < α i ∧
-      ∀ (p : X i) (r : ℝ) (hr : 0 < r), r ≤ 2 * firstVolumeScale (g i) p v →
+      ∀ (p : X i) (r : ℝ) (hr : 0 < r), r ≤ 2 * Volume.firstVolumeScale (g i) p v →
         ∀ R, 0 < R → R < B → ∀ k ≤ K,
           ∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) r hr) p R,
             curvatureDerivativeNorm (normalizedCenterMetric (g i) r hr) k y ≤

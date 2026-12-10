@@ -11,10 +11,10 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 namespace ProductCurve
 
@@ -127,10 +127,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem coverProductMetric_eq_pullback_dilation (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) :
     coverProductMetric g lambda hlambda =
-      Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ)))
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ)))
         ((Diffeomorph.refl I M ∞).prodCongr
           (LinearEquiv.smulOfNeZero ℝ ℝ lambda hlambda.ne').toContinuousLinearEquiv.toDiffeomorph) :=
-  (Diffeomorph.pullbackMetric_prod_euclidean_smul g lambda hlambda.ne').symm
+  (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prod_euclidean_smul g lambda hlambda.ne').symm
 
 namespace ProductCurve
 
@@ -146,7 +146,7 @@ theorem physicalLift_covariantDerivative [I.Boundaryless] (c : ProductCurve M)
         c.physicalField lambda (c.Dx g V) x t := by
   let Φ := (Diffeomorph.refl I M ∞).prodCongr
     (LinearEquiv.smulOfNeZero ℝ ℝ lambda hlambda.ne').toContinuousLinearEquiv.toDiffeomorph
-  have hmetric : Diffeomorph.pullbackMetric (coverProductMetric (g t) 1 zero_lt_one) Φ =
+  have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coverProductMetric (g t) 1 zero_lt_one) Φ =
       coverProductMetric (g t) lambda hlambda := by
     have hunit : coverProductMetric (g t) 1 zero_lt_one =
         (g t).prod (euclideanMetric (E := ℝ)) := by
@@ -157,9 +157,9 @@ theorem physicalLift_covariantDerivative [I.Boundaryless] (c : ProductCurve M)
       ring
     rw [hunit]
     exact (coverProductMetric_eq_pullback_dilation (g t) lambda hlambda).symm
-  have hfield := mdifferentiableAt_tangentField_iff.mp
+  have hfield := Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp
     (hV.contMDiffAt.mdifferentiableAt (by simp) (x := x))
-  have hnat := covAlong_natMDiff (coverProductMetric (g t) 1 zero_lt_one) Φ
+  have hnat := Connection.ParallelTransport.Naturality.covAlong_natMDiff (coverProductMetric (g t) 1 zero_lt_one) Φ
     (fun z => c.coverLift z t) (fun z => V z t) x hfield.1 hfield.2
   rw [hmetric, c.cover_covariantDerivative_of_boundaryless g lambda hlambda t V hV x] at hnat
   simp only [Φ, mfderiv_dilation] at hnat
@@ -290,4 +290,4 @@ theorem physicalLift_iteratedDs_curvature_normSq (c : ProductCurve M)
 
 end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -443,7 +443,7 @@ private theorem fold_meanTrace_of_harmonic_conformal
     (hconf : ∀ z ∈ (N : Set ℂ), DiskMapConformalAt g F z)
     (htension : ∀ z ∈ (N : Set ℂ), diskMapTension g F z = 0)
     (z : N) :
-    ImmersedDiskDivergence.inducedMeanTrace N g F hFinterior hiFinterior z = 0 := by
+    MinimalSurface.Variation.inducedMeanTrace N g F hFinterior hiFinterior z = 0 := by
   let gN := g.pullback (fun q : N => F q) hFinterior hiFinterior
   have hmetric : ∀ (q : N) (v w : ℂ),
       g.inner (F q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F q v)
@@ -457,10 +457,10 @@ private theorem fold_meanTrace_of_harmonic_conformal
   have htrace := secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
     (N) gN g F hFinterior hmetric z (htension z z.property)
   dsimp only [gN] at htrace
-  have hb : ImmersedDiskDivergence.gramB g F z = 0 := (hconf z z.property).1
+  have hb : MinimalSurface.Variation.gramB g F z = 0 := (hconf z z.property).1
   have hac : Geometry.diskMapConformalCoefficient g F z =
-      ImmersedDiskDivergence.gramC g F z := (hconf z z.property).2
-  unfold ImmersedDiskDivergence.inducedMeanTrace
+      MinimalSurface.Variation.gramC g F z := (hconf z z.property).2
+  unfold MinimalSurface.Variation.inducedMeanTrace
   simp only [hb, ← hac, mul_zero, zero_smul, sub_zero, ← smul_add, htrace, smul_zero]
 
 private theorem fold_sheet_flux_of_mean_zero
@@ -474,7 +474,7 @@ private theorem fold_sheet_flux_of_mean_zero
       (hFinterior : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => F q))
       (hiFinterior : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => F q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g F hFinterior hiFinterior z = 0)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
@@ -557,13 +557,13 @@ private theorem exists_supported_flow_of_fold_mean_zero
       (hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => (diskExtension u) q))
       (hiF : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => (diskExtension u) q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g (diskExtension u) hF hiF z = 0)
     (hminimalr : ∀ r : ℝ, 0 < r → r ≤ R → ∀
       (hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => (diskExtension u ∘ conj) q))
       (hiF : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => (diskExtension u ∘ conj) q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g (diskExtension u ∘ conj) hF hiF z = 0)
     (hpW : diskExtension u (p : ℂ) ∈ interior W)
     (hfold : inwardConormalWithin g (diskExtension u) (closedHalfDisk p R) (p : ℂ) +

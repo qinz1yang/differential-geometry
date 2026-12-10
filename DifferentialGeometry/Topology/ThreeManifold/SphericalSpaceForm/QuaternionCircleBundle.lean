@@ -44,20 +44,18 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionPrism
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
-open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
-open DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
-open DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
-open DifferentialGeometry.Geometry.QuaternionProjective
-open DifferentialGeometry.Geometry.QuaternionAmbientHopf
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
-namespace DifferentialGeometry.Topology.ThreeManifold.QuaternionSpaceForm
+namespace DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -74,7 +72,7 @@ local instance projectivePlaneSecondCountable :
   Topology.IsOpenQuotientMap.secondCountableTopology
     realProjectivePlaneQuotientMap_isOpenQuotientMap
 
-noncomputable abbrev realProjectivePlaneSurface : CompactSurface.{0} where
+noncomputable abbrev realProjectivePlaneSurface : Geometrization.GraphPresentation.CompactSurface.{0} where
   kind := .closed
   Carrier := RealProjectivePlane
   topology := inferInstance
@@ -86,22 +84,22 @@ noncomputable abbrev realProjectivePlaneSurface : CompactSurface.{0} where
   connected := inferInstance
 
 local instance projectivePlaneSurfaceChartedSpace :
-    ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface.kind)
+    ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space realProjectivePlaneSurface.kind)
       RealProjectivePlane := realProjectivePlaneSurface.charts
 
 local instance projectivePlaneSurfaceManifold :
-    IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
+    IsManifold (Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := realProjectivePlaneSurface.smooth
 
 local instance projectivePlaneSurfaceBoundaryless :
-    (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless := by
+    (Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless := by
   change (𝓡 2).Boundaryless
   infer_instance
 
 local instance projectivePlaneProductChartedSpace
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     ChartedSpace
-      (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
+      (ModelProd (Geometrization.GraphPresentation.SurfaceModel.Space realProjectivePlaneSurface.kind)
         (EuclideanSpace ℝ (Fin 1))) (Q × Circle) := by
   change ChartedSpace
     (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1)))
@@ -210,7 +208,7 @@ private theorem mfderiv_comp_surjective
 
 private def hopfSourceDiffeomorph :
     Metric.sphere (0 : E4) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{0} :=
-  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
+  (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
 
 private def hopfLiftDownDiffeomorph :
@@ -258,8 +256,8 @@ theorem projectedHopf_mfderiv_surjective
 
 noncomputable def prismHopfSourceDiffeomorph :
     Metric.sphere (0 : E4) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{0} :=
-  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient).trans
-    ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
+  (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient).trans
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient).trans
       standardThreeSphereLiftDiffeomorph.{0})
 
 def prismProjectedHopf (n : ℕ) [NeZero n] :
@@ -290,15 +288,15 @@ theorem prismProjectedHopf_smooth (n : ℕ) [NeZero n] :
   rw [hfactor]
   change ContMDiff (𝓡 3) (𝓡 2) ∞
     (projectedHopf ∘
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient))
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient))
   exact projectedHopf_smooth.comp
-    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
       rotateAmbient).contMDiff
 
 theorem prismProjectedHopf_surjective (n : ℕ) [NeZero n] :
     Function.Surjective (prismProjectedHopf n) := by
   intro b
-  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
+  let d := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
   obtain ⟨x, hx⟩ := projectedHopf_surjective b
   refine ⟨(spaceForm n).projection (d.symm x), ?_⟩
   rw [prismProjectedHopf_projection]
@@ -310,7 +308,7 @@ theorem prismProjectedHopfCover_mfderiv_surjective
     (x : Metric.sphere (0 : E4) 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
       prismProjectedHopfCover x) := by
-  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
+  let d := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
   have h := mfderiv_comp_surjective (f := d)
     (g := projectedHopf) x
     (projectedHopf_smooth.mdifferentiableAt (by simp))
@@ -319,7 +317,7 @@ theorem prismProjectedHopfCover_mfderiv_surjective
     (projectedHopf_mfderiv_surjective (d x))
   change Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
     (projectedHopf ∘
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient)) x)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient)) x)
   exact h
 
 theorem prismProjectedHopf_mfderiv_surjective (n : ℕ) [NeZero n]
@@ -355,7 +353,7 @@ theorem prismProjectedHopf_isProper (n : ℕ) [NeZero n] :
 theorem prismHopfMap_flip (n : ℕ) [NeZero n]
     (x : Metric.sphere (0 : E4) 1) :
     ((hopfMap (prismHopfSourceDiffeomorph
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (prismQuotientGroupMap n (.xa 0)).val x))).down : E3) =
       -((hopfMap (prismHopfSourceDiffeomorph x)).down : E3) := by
   let qflip : QuaternionGroup n := .xa 0
@@ -364,7 +362,7 @@ theorem prismHopfMap_flip (n : ℕ) [NeZero n]
       (value n qflip : Quaternion ℝ) = -axisI := by
     simpa [qflip, value, characterQ_zero] using j_flips_axisI
   have hact : s3Quat
-      ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x :
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x :
         Metric.sphere (0 : E4) 1)) =
       (value n qflip : Quaternion ℝ) * s3Quat x := by
     change s3Quat (γ.val (x : E4)) = _
@@ -396,20 +394,20 @@ theorem prismHopfMap_flip (n : ℕ) [NeZero n]
       _ = -axisBase (s3Quat x) := imaginaryVector_neg _
   calc
     ((hopfMap (prismHopfSourceDiffeomorph
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x))).down : E3) =
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x))).down : E3) =
         axisBase (s3Quat
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x)) := by
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x)) := by
       change ((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
-            (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x))))).down : E3) = _
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+            (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x))))).down : E3) = _
       exact rotatedHopfVector _
     _ = -axisBase (s3Quat x) := by rw [hact]; exact hbase
     _ = -((hopfMap (prismHopfSourceDiffeomorph x)).down : E3) := by
       change -axisBase (s3Quat x) =
         -((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-            (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down : E3)
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+            (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x)))).down : E3)
       rw [rotatedHopfVector x]
 
 theorem prismProjectedHopf_fiber_connected (n : ℕ) [NeZero n]
@@ -500,7 +498,7 @@ theorem prismProjectedHopf_fiber_connected (n : ℕ) [NeZero n]
             _ = z := hx
         · let q₁ : QuaternionGroup n := .xa 0
           let γ := prismQuotientGroupMap n q₁
-          let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
+          let x₁ := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo
             (n := 3) γ.val x
           have hπ : (spaceForm n).projection x₁ = z := by
             calc
@@ -611,7 +609,7 @@ theorem prismProjectedHopf_fiber_connected (n : ℕ) [NeZero n]
             _ = z := hx
         · let q₁ : QuaternionGroup n := .xa 0
           let γ := prismQuotientGroupMap n q₁
-          let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
+          let x₁ := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo
             (n := 3) γ.val x
           have hπ : (spaceForm n).projection x₁ = z := by
             calc
@@ -692,20 +690,20 @@ def prismProjectedHopfOpenTransport (n : ℕ) [NeZero n]
     exact contMDiff_subtype_val
 
 noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
-    CircleFibration (NoCuts.carrier (spaceForm n).manifold) ⊤ := by
+    Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier (spaceForm n).manifold) ⊤ := by
   let f := prismProjectedHopf n
-  letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface.kind)
+  letI : ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space realProjectivePlaneSurface.kind)
       RealProjectivePlane := realProjectivePlaneSurface.charts
-  letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
+  letI : IsManifold (Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := by
     change IsManifold (𝓡 2) ∞ RealProjectivePlane
     exact inferInstance
-  letI : (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
+  letI : (Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
     projectivePlaneSurfaceBoundaryless
   have hlocal : ∀ y : RealProjectivePlane,
       ∃ Q : TopologicalSpace.Opens RealProjectivePlane, y ∈ Q ∧
         ∃ Ψ : Diffeomorph (𝓡 3)
-          ((SurfaceModel.model realProjectivePlaneSurface.kind).prod (𝓡 1))
+          ((Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind).prod (𝓡 1))
           (⟨f ⁻¹' Q, Q.isOpen.preimage
             (prismProjectedHopf_smooth n).continuous⟩ :
               TopologicalSpace.Opens (spaceForm n).Orbit)
@@ -713,7 +711,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
           ∀ x, (Ψ x).1.1 = f x := by
     intro y
     exact Ehresmann.exists_circle_trivialization_of_proper_submersion
-      (J := SurfaceModel.model realProjectivePlaneSurface.kind)
+      (J := Geometrization.GraphPresentation.SurfaceModel.model realProjectivePlaneSurface.kind)
       f (prismProjectedHopf_smooth n)
       (prismProjectedHopf_isProper n)
       (prismProjectedHopf_mfderiv_surjective n)
@@ -736,7 +734,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
       mem_neighborhood := hQ
       trivialization := fun y => by
         letI : ChartedSpace
-            (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
+            (ModelProd (Geometrization.GraphPresentation.SurfaceModel.Space realProjectivePlaneSurface.kind)
               (EuclideanSpace ℝ (Fin 1))) (Q y × Circle) :=
           projectivePlaneProductChartedSpace (Q y)
         exact (prismProjectedHopfOpenTransport n (Q y)).trans (Ψ y)
@@ -748,8 +746,8 @@ theorem dicyclicHopfCircleFibration (n : ℕ) [NeZero n] :
     IsProperMap (prismProjectedHopf n) ∧
       (∀ x, Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf n) x)) ∧
       (∀ y, IsConnected {z | prismProjectedHopf n z = prismProjectedHopf n y}) ∧
-      Nonempty (CircleFibration (NoCuts.carrier (spaceForm n).manifold) ⊤) :=
+      Nonempty (Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier (spaceForm n).manifold) ⊤) :=
   ⟨prismProjectedHopf_isProper n, prismProjectedHopf_mfderiv_surjective n,
     prismProjectedHopf_fiber_connected n, ⟨prismHopfCircleFibration n⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.QuaternionSpaceForm
+end DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm

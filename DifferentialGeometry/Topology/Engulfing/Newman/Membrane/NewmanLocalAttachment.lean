@@ -20,8 +20,8 @@ def localSkeletalAttachmentAt : Prop :=
       p + 3 ≤ n → NewmanConnectivity M U p →
       InjOn g (Subtype.val ⁻¹' L.space) → hasAdaptedPiecewiseLinearCharts K L g X n p →
     ∀ (b : AdaptedPiecewiseLinearChart K L g X n p) (C : Set E) (V B : Finset E),
-      IsCompact C → isSubcomplexSpace K C → C ⊆ (skeleton K p).space →
-      V ∈ K.faces → V.card ≤ q + 2 → SimplexAttachment C V B →
+      IsCompact C → DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K C → C ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space →
+      V ∈ K.faces → V.card ≤ q + 2 → DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment C V B →
       (∀ x : K.space, x.val ∈ convexHull ℝ (V : Set E) → g x ∈ b.toBufferedChart.core) →
       (∀ x : K.space, x.val ∈ convexHull ℝ (V : Set E) → x.val ∈ L.space → g x ∉ X) →
       X ∪ g '' (Subtype.val ⁻¹' C) ⊆ U →
@@ -29,7 +29,7 @@ def localSkeletalAttachmentAt : Prop :=
       (∀ x : K.space, x.val ∈ L.space → g' x = g x) ∧
       (∀ x, dist (g' x) (g x) < ε) ∧
       X ∪ g' '' (Subtype.val ⁻¹' (C ∪
-        (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) ⊆ G '' U ∧
+        (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' U ∧
       IsCompact (closure {x | G x ≠ x})
 
 variable {M n p q}

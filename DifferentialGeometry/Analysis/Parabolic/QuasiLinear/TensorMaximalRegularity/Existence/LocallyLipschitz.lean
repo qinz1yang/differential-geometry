@@ -4,6 +4,9 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScalePara
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -25,9 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -58,7 +59,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem recentredCarrier_toFun_coeff (hT : 0 < T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
+    (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     ((recentredCarrier (I := I) (M := M) hT u₀ gforce).toFun t).coeff i =
       ∫ s in (0 : ℝ)..t,
         ((maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce).deriv s).coeff i := by
@@ -91,10 +92,10 @@ theorem recentred_link (hT : 0 < T)
           (show a ≤ a + 2 by linarith)
           (recentredHiL2 (I := I) (M := M) hT u₀ gforce t) =
         (recentredCarrier (I := I) (M := M) hT u₀ gforce).toFun t := by
-  have : Countable (TensorEigenIdx (I := I) (M := M) g r s) :=
+  have : Countable (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :=
     MaximalRegularity.countable_tensorEigenIdx (I := I) (M := M)
       (g := g) (r := r) (s := s) h_compact
-  have hper : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  have hper : ∀ i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       ∀ᵐ t ∂(timeMeasure T),
         (recentredHiL2 (I := I) (M := M) hT u₀ gforce t).coeff i =
           ((recentredCarrier (I := I) (M := M) hT u₀ gforce).toFun t).coeff i := by
@@ -120,7 +121,7 @@ theorem recentred_link (hT : 0 < T)
   filter_upwards [hper] with t ht
   refine TensorHs.ext ?_
   funext i
-  rw [tensorHsInclusion_coeff_apply]
+  rw [Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   exact ht i
 
 def maximalRegularityRecentredCrossScaleField (hT : 0 < T)
@@ -161,12 +162,12 @@ theorem recentred_repr_eq_field_sub (hT : 0 < T) (hT1 : T ≤ 1)
         maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce t -
           tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀ := by
-  have : Countable (TensorEigenIdx (I := I) (M := M) g r s) :=
+  have : Countable (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :=
     MaximalRegularity.countable_tensorEigenIdx (I := I) (M := M)
       (g := g) (r := r) (s := s) h_compact
   set u := maximalRegularityRecentredCrossScaleField (I := I) (M := M)
     (h_compact := h_compact) hT u₀ gforce with hu_def
-  have hper : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  have hper : ∀ i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       ∀ᵐ t ∂(timeMeasure T),
         (u.repr t).coeff i =
           (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce t).coeff i -
@@ -232,14 +233,14 @@ theorem recentred_repr_eq_field_sub (hT : 0 < T) (hT1 : T ≤ 1)
   funext i
   have hti := ht i
   simp only [sub_eq_add_neg, TensorHs.add_coeff, TensorHs.neg_coeff,
-    tensorHsInclusion_coeff_apply]
+    Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   rw [← sub_eq_add_neg]
   exact hti
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeModeCoeff_const_top
     (c : TensorHs (I := I) (M := M) g r s (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M) (TimeSobolev.const T c) i =
       TimeSobolev.const T (c.coeff i) := by
   refine Lp.ext ?_
@@ -253,7 +254,7 @@ theorem timeModeCoeff_const_top
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_timeModeCoeff_const_top_sq
     (c : TensorHs (I := I) (M := M) g r s (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (hT : 0 ≤ T) :
+    (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) (hT : 0 ≤ T) :
     ‖timeModeCoeff (I := I) (M := M) (TimeSobolev.const T c) i‖ ^ 2 =
       T * (c.coeff i) ^ 2 := by
   rw [timeModeCoeff_const_top, TimeSobolev.norm_const, mul_pow, Real.sq_sqrt hT,

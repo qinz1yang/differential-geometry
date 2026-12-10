@@ -12,13 +12,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology NNReal ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -48,7 +46,7 @@ theorem lipschitzWith_one_intrinsicGeodesic
   have hbound (s t : ℝ) (hst : s ≤ t) :
       dist (intrinsicGeodesic (I := I) g hEnorm p u s)
         (intrinsicGeodesic (I := I) g hEnorm p u t) ≤ t - s := by
-    have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u hst
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u hst
     rw [hu, Real.sqrt_one, one_mul] at h
     have hr := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
     rwa [ENNReal.toReal_ofReal (sub_nonneg.mpr hst),
@@ -69,7 +67,7 @@ private theorem unit_minimizing_initial
   have hfin : riemannianEDist I p q ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p q hfin
   rw [riemannian_toReal_eq_dist (I := I)] at hlen
   let d : ℝ := dist p q
   let u : TangentSpace I p := d⁻¹ • v
@@ -142,7 +140,7 @@ theorem exists_calibrated_intrinsic_ray
     intro s r
     have hordered (a b : ℝ≥0) (hab : a ≤ b) :
         dist (gamma (a : ℝ)) (gamma (b : ℝ)) = (b : ℝ) - a :=
-      dist_eq_sub_of_lipschitzWith_one_of_endpoints hgammaLip
+      Comparison.Splitting.dist_eq_sub_of_lipschitzWith_one_of_endpoints hgammaLip
         (a := 0) a.coe_nonneg hab le_rfl (by simpa only [sub_zero] using hradial b b.coe_nonneg)
     rcases le_total s r with hsr | hrs
     · have hsr' : (s : ℝ) ≤ r := hsr
@@ -171,7 +169,7 @@ theorem exists_calibrated_intrinsic_ray
       lipschitzWith_one_intrinsicGeodesic (I := I) g hEnorm p (v (phi n)) (hunit (phi n))
     have hlength : dist (f 0) (f (d (phi n))) = d (phi n) - 0 := by
       rw [hf0, hfend, sub_zero]
-    have htail := dist_eq_sub_of_lipschitzWith_one_of_endpoints hfLip
+    have htail := Comparison.Splitting.dist_eq_sub_of_lipschitzWith_one_of_endpoints hfLip
       hs hn le_rfl hlength
     rw [hfend] at htail
     change dist (f s) (c (t (phi n))) = d (phi n) - s at htail
@@ -207,6 +205,6 @@ theorem exists_intrinsic_coray_distance_support
     rw [h]
     ring
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 
 end

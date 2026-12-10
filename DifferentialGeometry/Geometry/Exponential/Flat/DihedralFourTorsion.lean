@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -177,4 +177,4 @@ theorem affineFree_dihedralFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
   · exact affineFree_halfTurn_norm_obstruction G hfree a hanL z w x
       (by rw [hwpow]; rfl) hx he
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

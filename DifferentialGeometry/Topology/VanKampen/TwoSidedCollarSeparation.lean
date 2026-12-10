@@ -22,12 +22,12 @@ open Filter Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open Set
 open DifferentialGeometry.Topology.VanKampen
 
-namespace TwoSidedCollar
+
 
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {e : S → X} (h : TwoSidedCollar e)
@@ -509,6 +509,6 @@ theorem frontier_positiveSide
     exact ⟨Or.inr hxz, fun hxp =>
       Set.disjoint_left.mp h.zeroSlice_disjoint_positiveSide hxz hxp⟩
 
-end TwoSidedCollar
 
-end DifferentialGeometry.Topology.ThreeManifold
+
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

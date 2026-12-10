@@ -32,9 +32,9 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
+
+
 
 variable {X V : Type*}
   [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -94,9 +94,9 @@ theorem continuous_quadratic_form_of_coefficients
     (fun i j => (h i j).continuousOn)
   simpa using h'
 
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 end
 
@@ -105,14 +105,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -129,7 +128,7 @@ theorem chartTensorInnerPointwise_rs_model_quadratic_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ContinuousOn
       (fun bT : M × TensorRSModel r s ℝ E =>
-          chartTensorInnerPointwiseRsModel (I := I) (M := M)
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M)
             g r s α bT.1 bT.2 bT.2)
       ((trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ) := by
   classical
@@ -142,59 +141,56 @@ theorem chartTensorInnerPointwise_rs_model_quadratic_continuousOn
       { toFun := fun T₀ =>
           LinearMap.toContinuousLinearMap
             { toFun := fun T₁ =>
-                chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁
+                ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁
               map_add' := fun T₁ T₁' =>
-                chartTensorInnerPointwise_rs_model_add_right
+                ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_right
                   (I := I) (M := M) g r s α b T₀ T₁ T₁'
               map_smul' := fun c T₁ =>
-                chartTensorInnerPointwise_rs_model_smul_right
+                ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_right
                   (I := I) (M := M) g r s α b c T₀ T₁ }
         map_add' := fun T₀ T₀' => by
           ext T₁
-          exact chartTensorInnerPointwise_rs_model_add_left
+          exact ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_left
             (I := I) (M := M) g r s α b T₀ T₀' T₁
         map_smul' := fun c T₀ => by
           ext T₁
-          exact chartTensorInnerPointwise_rs_model_smul_left
+          exact ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_left
             (I := I) (M := M) g r s α b c T₀ T₁ }
   have hB : ∀ i j : ι, ContinuousOn (fun x : M => B x (basis i) (basis j)) baseSet := by
     intro i j
-    exact (chartTensorInnerPointwise_rs_model_contMDiffOn
+    exact (ChartTensor.Inner.chartTensorInnerPointwise_rs_model_contMDiffOn
       (I := I) (M := M) g r s α (basis i) (basis j)).continuousOn
-  have h := DifferentialGeometry.Analysis.Calculus.continuousOn_quadratic_form_of_coefficients
+  have h := DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.continuousOn_quadratic_form_of_coefficients
     basis B (S := baseSet) hB
   simpa [B, baseSet] using h
 
 end JointCont
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 end
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise
     tensorInnerPointwise_eq_zero_iff
     tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Metric
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -228,15 +224,15 @@ lemma chartRSTwistInv_eq_congrLinearEquiv_symm
     (r s : ℕ) (T : TensorRSModel r s ℝ E) :
     chartRSTwistInv (I := I) (M := M) α b r s T =
       (TensorRSModel.congrLinearEquiv
-        (chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).symm T := by
+        (ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).symm T := by
   refine ContinuousLinearMap.ext ?_
   intro α'
   rw [chartRSTwistInv_apply]
-  have hL : ((chartTransitionLinearEquiv (I := I) (M := M) α hb : E ≃L[ℝ] E) :
+  have hL : ((ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb : E ≃L[ℝ] E) :
       E →L[ℝ] E) = chartTrivializationLinearMap (I := I) (M := M) α b := by
     ext v
     rfl
-  have hL' : (((chartTransitionLinearEquiv (I := I) (M := M) α hb).symm : E ≃L[ℝ] E) :
+  have hL' : (((ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb).symm : E ≃L[ℝ] E) :
       E →L[ℝ] E) = chartTrivializationLinearMapSymm (I := I) (M := M) α b := by
     ext v
     rfl
@@ -252,18 +248,18 @@ lemma chartRSTwistInv_chartRSTwist
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (r s : ℕ) (T : TensorRSModel r s ℝ E) :
     chartRSTwistInv (I := I) (M := M) α b r s
-        (chartRSTwist (I := I) (M := M) α b r s T) = T := by
+        (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T) = T := by
   rw [chartRSTwistInv_eq_congrLinearEquiv_symm (I := I) (M := M) α b hb r s,
-    chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s]
+    ChartTensor.Inner.chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s]
   exact ContinuousLinearEquiv.symm_apply_apply _ _
 
 lemma chartRSTwist_chartRSTwistInv
     (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (r s : ℕ) (T : TensorRSModel r s ℝ E) :
-    chartRSTwist (I := I) (M := M) α b r s
+    ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s
         (chartRSTwistInv (I := I) (M := M) α b r s T) = T := by
-  rw [chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s,
+  rw [ChartTensor.Inner.chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s,
     chartRSTwistInv_eq_congrLinearEquiv_symm (I := I) (M := M) α b hb r s]
   exact ContinuousLinearEquiv.apply_symm_apply _ _
 
@@ -272,24 +268,24 @@ lemma chartRSTwist_injective
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (r s : ℕ) :
     Function.Injective
-      (chartRSTwist (I := I) (M := M) α b r s) := by
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s) := by
   intro T₀ T₁ h
-  rw [chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s] at h
+  rw [ChartTensor.Inner.chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s] at h
   exact (TensorRSModel.congrLinearEquiv
-    (chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).injective h
+    (ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).injective h
 
 lemma chartRSTwist_ne_zero
     (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (r s : ℕ) {T : TensorRSModel r s ℝ E} (hT : T ≠ 0) :
-    chartRSTwist (I := I) (M := M) α b r s T ≠ 0 := by
+    ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T ≠ 0 := by
   intro hzero
   have hzero' : TensorRSModel.congrLinearEquiv
-      (chartTransitionLinearEquiv (I := I) (M := M) α hb) r s T = 0 := by
-    rw [← chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s]
+      (ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb) r s T = 0 := by
+    rw [← ChartTensor.Inner.chartRSTwist_eq_congrLinearEquiv (I := I) (M := M) α b hb r s]
     exact hzero
   exact hT ((TensorRSModel.congrLinearEquiv
-    (chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).injective (by
+    (ChartTensor.Inner.chartTransitionLinearEquiv (I := I) (M := M) α hb) r s).injective (by
       simpa using hzero'))
 
 end TwistInvertible
@@ -300,22 +296,22 @@ lemma chartTensorInnerPointwise_rs_model_pos_of_ne_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     {T : TensorRSModel r s ℝ E} (hT : T ≠ 0) :
-    0 < chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T := by
+    0 < ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T := by
   classical
-  rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+  rw [ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
       (I := I) (M := M) g r s α hb T T]
-  have hTwist_ne : chartRSTwist (I := I) (M := M) α b r s T ≠ 0 :=
+  have hTwist_ne : ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T ≠ 0 :=
     chartRSTwist_ne_zero (I := I) (M := M) α hb r s hT
   set Q : ℝ :=
     tensorInnerPointwise (I := I) (M := M) g r s b
-      (chartRSTwist (I := I) (M := M) α b r s T)
-      (chartRSTwist (I := I) (M := M) α b r s T)
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
   have hQ_nn : 0 ≤ Q :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
   have hQ_ne : Q ≠ 0 := by
     intro hQ0
     have := (tensorInnerPointwise_eq_zero_iff (I := I) (M := M) g r s b
-      (chartRSTwist (I := I) (M := M) α b r s T)).mp hQ0
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)).mp hQ0
     exact hTwist_ne this
   exact lt_of_le_of_ne hQ_nn (Ne.symm hQ_ne)
 
@@ -338,8 +334,8 @@ lemma pouTsupport_subset_baseSet
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (trivializationAt E (TangentSpace I) α).baseSet := by
   intro x hx
-  rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
-  exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α hx
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
+  exact (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α hx
 
 end Compactness
 
@@ -347,14 +343,14 @@ noncomputable def chartTensorInnerPointwiseRsModelForm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
-    (fun T U => chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T U)
-    (fun T T' U => chartTensorInnerPointwise_rs_model_add_left
+    (fun T U => ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T U)
+    (fun T T' U => ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_left
       (I := I) (M := M) g r s α b T T' U)
-    (fun c T U => chartTensorInnerPointwise_rs_model_smul_left
+    (fun c T U => ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_left
       (I := I) (M := M) g r s α b c T U)
-    (fun T U U' => chartTensorInnerPointwise_rs_model_add_right
+    (fun T U U' => ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_right
       (I := I) (M := M) g r s α b T U U')
-    (fun c T U => chartTensorInnerPointwise_rs_model_smul_right
+    (fun c T U => ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_right
       (I := I) (M := M) g r s α b c T U)
 
 @[simp]
@@ -362,7 +358,7 @@ lemma chartTensorInnerPointwiseRsModelForm_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T U : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwiseRsModelForm (I := I) (M := M) g r s α b T U =
-      chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T U := rfl
+      ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T U := rfl
 
 section LowerBound
 
@@ -379,7 +375,7 @@ theorem exists_chartTensorInnerPointwise_rs_model_lower_bound_on_compact
     ∃ ε : ℝ, 0 < ε ∧
       ∀ b : M, b ∈ K_M →
         ∀ T : TensorRSModel r s ℝ E, ‖T‖ = 1 →
-          ε ≤ chartTensorInnerPointwiseRsModel (I := I) (M := M)
+          ε ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M)
             g r s α b T T := by
   classical
   let Q : M → TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
@@ -406,10 +402,10 @@ theorem exists_chartTensorInnerPointwise_rs_model_lower_bound_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ ε : ℝ, 0 < ε ∧
       ∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r s ℝ E, ‖T‖ = 1 →
-          ε ≤ chartTensorInnerPointwiseRsModel (I := I) (M := M)
+          ε ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M)
             g r s α b T T :=
   exists_chartTensorInnerPointwise_rs_model_lower_bound_on_compact
     (I := I) (M := M) g r s α
@@ -418,9 +414,9 @@ theorem exists_chartTensorInnerPointwise_rs_model_lower_bound_on_pouTsupport
 
 end LowerBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 end

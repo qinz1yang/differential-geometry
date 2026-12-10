@@ -11,7 +11,7 @@ open Manifold Set Filter
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -56,7 +56,7 @@ theorem exists_smoothDisk_and_circleMap_of_smooth_extension_and_lift
   have h := congrArg (fun v : freeLoop M => v θ) htrace
   exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 end
 
@@ -66,7 +66,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ}
@@ -110,7 +110,7 @@ theorem exists_smooth_disk_with_normalized_trace_of_minimizing_sequence
     (q : C(closedDisk, M))
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       Geometry.diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)
@@ -146,6 +146,6 @@ theorem exists_smooth_disk_with_normalized_trace_of_minimizing_sequence
       g q Q hQ γ τ ψ hψ hmono hinc (fun t => (hlift t).symm) htrace hconf hharm
   exact ⟨d, σ, hd, hσ, htr, hc, hh, hσψ ▸ h0, hσψ ▸ h1, hσψ ▸ h2⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 end

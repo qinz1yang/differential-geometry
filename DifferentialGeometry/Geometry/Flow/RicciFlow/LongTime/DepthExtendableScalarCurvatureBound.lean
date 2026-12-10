@@ -13,16 +13,18 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem j14_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {haT : ∀ n, aSeed n ≤ Tn n}
     {pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier}
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n) (L : ℕ → ℝ)
@@ -79,6 +81,6 @@ theorem j14_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
   have : 9 * K * R (φ (ψ i)) ≤ C * R (φ (ψ i)) := mul_le_mul_of_nonneg_right hC9 hR.le
   exact hsc.trans this
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

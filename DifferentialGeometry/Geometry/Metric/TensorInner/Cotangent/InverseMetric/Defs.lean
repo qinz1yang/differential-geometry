@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemann
 set_option autoImplicit false
 
 namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 noncomputable section
 
@@ -25,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def dualToCotangentLinear {x : M} :
-    Module.Dual Real (TangentSpace I x) →ₗ[Real] Tensor0SSpace 1 I x where
+    Module.Dual Real (TangentSpace I x) →ₗ[Real] TensorField.Tensor0SSpace 1 I x where
   toFun := dualToCotangent (I := I)
   map_add' α β := by
     apply cotangentToDualLinear_injective (I := I) (x := x)
@@ -42,20 +42,20 @@ noncomputable def basisInvMetric {Idx : Type*}
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (i j : Idx) : Real :=
-  basis.coord j ((tangentFlatEquiv (I := I) g x).symm (basis.coord i))
+  basis.coord j ((TensorInner.Fiber.tangentFlatEquiv (I := I) g x).symm (basis.coord i))
 
 
 end
 
-end Tensor0SBundle
+end Geometry.Metric.TensorInner.Cotangent.InverseMetric
 end DifferentialGeometry
 
 namespace DifferentialGeometry
 
 noncomputable section
 
-open Tensor0SBundle
-open Geometry.Operator (metricSharp metricSharp_def inner_metricSharp)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Metric (metricSharp metricSharp_def inner_metricSharp)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -63,7 +63,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def inverseMetricSharpFib (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SSpace 1 I x →L[ℝ] TangentSpace I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ] TangentSpace I x :=
   LinearMap.toContinuousLinearMap
     { toFun := fun α => metricSharp (I := I) g x (cotangentToDualLinear (I := I) (x := x) α)
       map_add' := fun α β => by
@@ -75,7 +75,7 @@ def inverseMetricSharpFib (g : SmoothRiemannianMetric I M) (x : M) :
 
 
 def cometricBilin (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) : ℝ :=
+    (α β : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x) : ℝ :=
   g.inner x (inverseMetricSharpFib (I := I) g x α) (inverseMetricSharpFib (I := I) g x β)
 
 

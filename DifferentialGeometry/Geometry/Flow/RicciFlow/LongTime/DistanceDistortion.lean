@@ -9,39 +9,39 @@ set_option autoImplicit false
 
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 section Spread
 
 open scoped _root_.Bundle
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
+theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
     (hNM : N ≤ Mb) (x : M) (hx : metricScalarAt g x ≤ Mb) (hρ : 0 < ρ)
     (hρM : ρ ^ 2 * (2 * C2 * Mb) ≤ 1)
     (hcn : ∀ y ∈ riemannianBallOf g x ρ, N < metricScalarAt g y →
       Nonempty (SpatialCanonicalWitness g ε C1 C2 y)) :
     ∀ y ∈ riemannianBallOf g x ρ, metricScalarAt g y < 2 * C2 * Mb := by
-  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) :=
+  let : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
+  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M
   have : WeaklyLocallyCompactSpace M := inferInstance
   have : R1Space M := inferInstance
   have : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := .ofRiemannianMetric Topology.Manifold.ThreeSpaceModel M
+  let : PseudoEMetricSpace M := .ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   have hballEq : Metric.eball x (ENNReal.ofReal ρ) = riemannianBallOf g x ρ := by
     ext y
     simp only [Metric.mem_eball, riemannianBallOf, Set.mem_ofPred_eq, edist_comm]
@@ -92,7 +92,7 @@ end Spread
 section PickedTop
 
 theorem pickedBallTop_of_witness_spread {Rad qthr ε C1 C2 Λ₀ : ℝ}
-    (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
+    (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier)
     (hW : PickedBallWitness Rad qthr ε C1 C2 K j v w)
     (hq : 0 < (K.toHistory.event j).incoming.flow.scalar v w)
@@ -135,15 +135,15 @@ theorem pickedBallTop_of_witness_spread {Rad qthr ε C1 C2 Λ₀ : ℝ}
     rw [ENNReal.ofReal_of_nonpos hle] at hx'
     exact (ENNReal.not_lt_zero hx')
 
-theorem pickedBallTop_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
+theorem pickedBallTop_of_hgood {Cg : ℝ} (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 Λ₀ : ℝ}
     {Ctime : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j : Fin (K n).eventCount) (v : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hv1 : (K n).time j.castSucc < v) (hv2 : (v : ℝ) < (K n).time j.succ)
@@ -173,10 +173,10 @@ end PickedTop
 
 section Single
 
-theorem ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) {R L : ℝ}
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -227,16 +227,16 @@ theorem ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ�
   exact (scalar_spread_local ((H.event j).incoming.flow.metric s) hC2 hMb hCgM x hxs
     hℓ hℓM hcn z hz).le
 
-theorem ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (y : (H.stageAt σ).Carrier) {R L : ℝ}
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -265,7 +265,7 @@ theorem ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : �
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R)) :
-    ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf ((H.event j).incoming.flow.metric s)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ) →
@@ -282,16 +282,16 @@ end Single
 
 section Window
 
-theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (y : (H.stageAt σ).Carrier) {R L Lc : ℝ} (hR : 0 < R)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -387,16 +387,16 @@ theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
     hs1 hs2 haS hsσ hLs h1 h2 x h2M hCg2M hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs hGx
 
-theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (y : (H.stageAt σ).Carrier) {R L Lc : ℝ} (hR : 0 < R)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -469,4 +469,4 @@ theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ�
 
 end Window
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

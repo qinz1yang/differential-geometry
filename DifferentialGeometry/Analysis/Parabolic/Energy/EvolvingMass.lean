@@ -14,7 +14,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Energy
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -116,32 +116,32 @@ theorem measurable_evolvingLocalizedSuperlevelIntegral
     Measurable (fun t => ∫ x in {x : M | level t < u t x}, cutoff x ^ 2
       ∂(riemannianMeasureFamily (I := I) (M := M) g t)) := by
   let q : SmoothRiemannianMetric I M := g 0
-  let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
+  let : IsFiniteMeasure (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q) :=
+    Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
   have hgram : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
     intro α i j
     exact hg.continuousOn_chartGramMatrix α i j
   have hrho : Continuous (fun p : ℝ × M =>
-      riemannianVolumeDensity q (g p.1) p.2) :=
+      Integration.Measure.riemannianVolumeDensity q (g p.1) p.2) :=
     continuousOn_univ.mp (by
       simpa only [Set.univ_prod_univ] using
-        riemannianVolumeDensity_family_continuousOn q g hgram)
+        Integration.Measure.riemannianVolumeDensity_family_continuousOn q g hgram)
   have hmain := DifferentialGeometry.Analysis.measurable_integral_superlevel
-    (X := M) (nu := riemannianVolumeMeasure (I := I) (M := M) q)
-    (rho := fun t x => riemannianVolumeDensity q (g t) x)
-    hrho (fun t x => (riemannianVolumeDensity_pos q (g t) x).le)
+    (X := M) (nu := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
+    (rho := fun t x => Integration.Measure.riemannianVolumeDensity q (g t) x)
+    hrho (fun t x => (Integration.Measure.riemannianVolumeDensity_pos q (g t) x).le)
     (w := fun x => cutoff x ^ 2) (by
       show Continuous (fun x => cutoff x ^ 2)
       exact hcutoff.pow 2)
     (u := u) hu hlevel
   have hmeasure (t : ℝ) :
       riemannianMeasureFamily (I := I) (M := M) g t =
-        (riemannianVolumeMeasure (I := I) (M := M) q).withDensity
-          (fun x => ENNReal.ofReal (riemannianVolumeDensity q (g t) x)) := by
-    rw [riemannianMeasureFamily_def, riemannianVolumeMeasure_eq_withDensity]
+        (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q).withDensity
+          (fun x => ENNReal.ofReal (Integration.Measure.riemannianVolumeDensity q (g t) x)) := by
+    rw [riemannianMeasureFamily_def, Integration.Measure.riemannianVolumeMeasure_eq_withDensity]
   convert hmain using 1
   ext t
   rw [hmeasure t]
@@ -190,7 +190,7 @@ theorem intervalIntegrable_evolvingLocalizedSuperlevelIntegral
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hweight_int : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.pow 2).integrable_of_hasCompactSupport
@@ -383,7 +383,7 @@ theorem evolvingLocalizedVolumeDistortion_le
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have htrace_cont : Continuous
       (fun x : M => traceTimeDerivMetric (I := I) g t x) :=
@@ -421,7 +421,7 @@ theorem neg_evolvingLocalizedVolumeDistortion_le
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have htrace_cont : Continuous
       (fun x : M => traceTimeDerivMetric (I := I) g t x) :=
@@ -466,7 +466,7 @@ theorem deriv_evolvingLocalizedL2Mass_le_of_trace_le
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hu_t : Continuous (u t) :=
     (hu.comp (contMDiff_const.prodMk contMDiff_id)).continuous

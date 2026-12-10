@@ -18,12 +18,9 @@ noncomputable section
 
 open _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -55,10 +52,10 @@ theorem surfaceEntropy_traceFree_hessian_norm
   have hpair : inner0S (I := I) g x 2
       (hessTensorAt (I := I) g f x) (metricTensor0S (I := I) g x) =
       ΔG (I := I) g f x := by
-    rw [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_comm]
+    rw [_root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_comm]
     exact htrace
-  rw [_root_.DifferentialGeometry.Tensor0SBundle.normSq0S_sub,
-    _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_right, normSq0S_smul, hpair, hmetric]
+  rw [_root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub,
+    _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_right, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, hpair, hmetric]
   ring
 
 omit [CompleteSpace E] in
@@ -68,7 +65,7 @@ private theorem surfaceSquares_hessian_norm_continuous
     Continuous (fun x : M => normSq0S (I := I) g x 2
       (hessTensorAt (I := I) g f x)) := by
   let dimensionPositive : NeZero (Module.finrank Real E) := ⟨by rw [hdim]; decide⟩
-  exact (DifferentialGeometry.Analysis.Laplacian.continuous_chartHessFrobeniusSq
+  exact (DifferentialGeometry.Geometry.Curvature.Bochner.continuous_chartHessFrobeniusSq
     (I := I) g f.contMDiff).congr
       (fun x => (surfaceEntropy_hessian_norm_eq_chart (I := I) g f x).symm)
 

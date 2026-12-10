@@ -22,7 +22,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -232,19 +232,19 @@ theorem exists_smooth_carrierFlow {r : ℕ∞}
       intro x
       have h := hgen 0 x
       rwa [Flow.map_zero_apply] at h
-    exact DifferentialGeometry.Geometry.Topology.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
+    exact DifferentialGeometry.Geometry.Comparison.Soul.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
       W hW0 hy
 
 end Carrier
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section CarrierFlowApplications
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -282,12 +282,12 @@ theorem exists_smooth_carrierFlow_inner_le {r : ℕ∞}
         (fun q : ℝ × TransportedCarrier e.toHomeomorph => ϕ q.1 q.2) ∧
       (∀ t y, HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (fun s => ϕ s y) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (W (ϕ t y)))) ∧
-      ∀ y, (TransportedCarrier.metric e g hmn hmr).inner y (W y) (W y) ≤ A := by
+      ∀ y, (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).inner y (W y) (W y) ≤ A := by
   obtain ⟨ϕ, W, hpt, hsm, -, hWX, hgen, -, -⟩ :=
     exists_smooth_carrierFlow hr e X hδ prof hprof hprof0 hXS hXray φ hφ0 hφadd hφX hℓ hray
   refine ⟨ϕ, W, hpt, hsm, hgen, fun y => ?_⟩
-  rw [TransportedCarrier.metric_inner, hWX y]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.metric_inner, hWX y]
   exact hXb y.point
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end CarrierFlowApplications

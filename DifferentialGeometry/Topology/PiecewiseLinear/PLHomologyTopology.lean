@@ -109,8 +109,8 @@ section Carrying
 
 variable {Y : Type u} [TopologicalSpace Y]
 
-theorem CarriesFundamentalGroupOnto.carriesFirstHomologyOnto {J T : Set Y}
-    (h : CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty) (hT : IsPathConnected T) :
+theorem _root_.DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto.carriesFirstHomologyOnto {J T : Set Y}
+    (h : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty) (hT : IsPathConnected T) :
     CarriesFirstHomologyOnto J T := by
   refine ⟨h.1, fun hJT a => ?_⟩
   obtain ⟨j, hj⟩ := hJ

@@ -13,26 +13,21 @@ public import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.ODE
 
 theorem exists_ballRetraction_lipschitz_continuous_affine_bound
@@ -197,7 +192,7 @@ theorem harmonicMapFlowFiniteDimensionalMass_continuousOn
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (J : V →ₗ[ℝ] SmoothCcTensor q 0 1) :
     ContinuousOn (fun t => harmonicMapFlowFiniteDimensionalMass (I := I) (M := M) q (g t) J) K := by
@@ -261,7 +256,7 @@ theorem harmonicMapFlowFiniteDimensionalSharp_continuousOn
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ K, riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -285,7 +280,7 @@ theorem exists_harmonic_map_flow_finite_dimensional_solution
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -331,31 +326,31 @@ omit [BoundarylessManifold I M] in
 theorem harmonic_map_flow_spectral_eigenvectors_orthonormal
     (q : SmoothRiemannianMetric I M) :
     Orthonormal ℝ
-      (fun i : TensorEigenIdx (I := I) (M := M) q 0 1 =>
+      (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1 =>
         eigenvectorSmooth (I := I) (M := M) q 0 1 i) := by
   classical
   rw [orthonormal_iff_ite]
   intro i j
-  rw [← DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_toL2,
+  rw [← DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.inner_toL2,
     show SmoothCcTensor.toL2
         (eigenvectorSmooth (I := I) (M := M) q 0 1 i) =
           (eigenvectorSmooth (I := I) (M := M) q 0 1 i :
-            TensorL2 0 1 q) from rfl,
+            Integration.L2.Hilbert.TensorL2 0 1 q) from rfl,
     show SmoothCcTensor.toL2
         (eigenvectorSmooth (I := I) (M := M) q 0 1 j) =
           (eigenvectorSmooth (I := I) (M := M) q 0 1 j :
-            TensorL2 0 1 q) from rfl,
+            Integration.L2.Hilbert.TensorL2 0 1 q) from rfl,
     eigenvectorSmooth_toL2 (I := I) (M := M) q 0 1 i,
     eigenvectorSmooth_toL2 (I := I) (M := M) q 0 1 j]
   have horth :=
-    (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+    (Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 1)).orthonormal
   rw [orthonormal_iff_ite] at horth
-  simpa only [tensorResolventHilbertEigenbasisSigma_apply] using horth i j
+  simpa only [Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma_apply] using horth i j
 
 noncomputable def harmonicMapFlowSpectralInclusion
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1)) :
     EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] SmoothCcTensor q 0 1 where
   toFun u := ∑ j : {i // i ∈ S},
     u j • eigenvectorSmooth (I := I) (M := M) q 0 1 j.1
@@ -369,7 +364,7 @@ noncomputable def harmonicMapFlowSpectralInclusion
 omit [BoundarylessManifold I M] in
 @[simp] theorem harmonicMapFlowSpectralInclusion_apply
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (u : EuclideanSpace ℝ {i // i ∈ S}) :
     harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u =
       ∑ j : {i // i ∈ S},
@@ -378,7 +373,7 @@ omit [BoundarylessManifold I M] in
 omit [BoundarylessManifold I M] in
 theorem harmonicMapFlowSpectralInclusion_mass_self_eq_norm_sq
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (u : EuclideanSpace ℝ {i // i ∈ S}) :
     harmonicMapFlowMass (I := I) (M := M) q q
         (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u)
@@ -405,14 +400,14 @@ theorem exists_harmonic_map_flow_spectral_solution
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
         C • riemannianVolumeMeasure (I := I) (M := M) (g t))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (resid : ℝ → EuclideanSpace ℝ {i // i ∈ S} →
       (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ))
     {A : ℝ} {L : ℝ≥0} (hA : 0 ≤ A)

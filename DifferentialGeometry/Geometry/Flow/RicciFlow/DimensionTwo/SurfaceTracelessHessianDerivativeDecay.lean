@@ -56,15 +56,18 @@ import all Mathlib.Topology.Algebra.Module.PerfectSpace
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
+open DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.Operator.Family
+
 @[expose] public section
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open Bundle Set Filter Topology
 open scoped Manifold ContDiff
 
@@ -77,37 +80,37 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {T : ℝ} {hT : 0 < T}
 
-local notation "TF " k => Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+local notation "TF " k => TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
   (n := (∞ : WithTop ℕ∞)) k
 
 theorem surfaceFlow_normSq0S_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {k : ℕ} (B : ℝ → TF k) {t : ℝ} (ht : t ∈ Ioo 0 T) (x : M)
-    (Bd : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) k x)
+    (Bd : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) k x)
     (hB : ∀ v : Fin k → TangentSpace I x, HasDerivAt (fun s => B s x v) (Bd v) t) :
     HasDerivAt (fun s => normSq0S (S.metric s) x k (B s x))
       (2 * inner0S (S.metric t) x k Bd (B t x) +
         k * S.scalar t x * normSq0S (S.metric t) x k (B t x)) t := by
-  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
   have hflow : ∀ v w : TangentSpace I x, HasDerivWithinAt
       (fun r => (S.metric r).inner x v w)
       (-2 * ricciTensor (S.metric t) x v w) univ t := by
     intro v w
     have h := metricDerivAt S hS ⟨t, hreg⟩ x v w
-    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
       ] at h
     exact h.hasDerivWithinAt
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis (S.metric t) x
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (S.metric t) x
   have hB' : ∀ v : Fin k → TangentSpace I x,
       HasDerivWithinAt (fun r => B r x v) (Bd v) univ t := fun v => (hB v).hasDerivWithinAt
-  have hd := hasDerivWithinAt_normSq0S_covariantTime S.metric (fun r => B r x) Bd univ
+  have hd := DifferentialGeometry.Geometry.Metric.hasDerivWithinAt_normSq0S_covariantTime S.metric (fun r => B r x) Bd univ
     t uniqueDiffWithinAt_univ b hb hflow hB'
-  have he : covariantTimeDerivWithin S.metric (fun r => B r x) univ t =
+  have he : DifferentialGeometry.Geometry.Metric.covariantTimeDerivWithin S.metric (fun r => B r x) univ t =
       Bd + ((k : ℝ) * (S.scalar t x / 2)) • B t x := by
     have hh : derivWithin (fun r => B r x) univ t = Bd :=
-      (hasDerivWithinAt_tensor0S_of_eval (fun r => B r x) Bd univ t hB').derivWithin
+      (DifferentialGeometry.Geometry.Metric.hasDerivWithinAt_tensor0S_of_eval (fun r => B r x) Bd univ t hB').derivWithin
         uniqueDiffWithinAt_univ
-    rw [covariantTimeDerivWithin, hh, ricciTimeCorrection_eq_smul_of_finrank_two hdim]
+    rw [DifferentialGeometry.Geometry.Metric.covariantTimeDerivWithin, hh, ricciTimeCorrection_eq_smul_of_finrank_two hdim]
     rfl
   rw [he, hasDerivWithinAt_univ] at hd
   refine hd.congr_deriv ?_
@@ -115,22 +118,22 @@ theorem surfaceFlow_normSq0S_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   unfold normSq0S
   ring
 
-def towerU (S : SolutionFamily (I := I) (M := M)) (Tst : ℝ)
+def towerU (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Tst : ℝ)
     (Mf : ℝ → TF 2) (q : ℕ) (t : ℝ) (x : M) : ℝ :=
   (2 * (Tst - t)) ^ (2 + q) *
     normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x)
 
-def towerCtl (S : SolutionFamily (I := I) (M := M)) (Tst : ℝ)
+def towerCtl (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Tst : ℝ)
     (Mf : ℝ → TF 2) (n : ℕ) (t : ℝ) (x : M) : ℝ :=
   ∑ b ∈ Finset.range (n + 1), max (towerU S Tst Mf b t x) 0
 
 omit [I.Boundaryless] in
-theorem towerCtl_nonneg (S : SolutionFamily (I := I) (M := M))
+theorem towerCtl_nonneg (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Tst : ℝ) (Mf : ℝ → TF 2) (n : ℕ) (t : ℝ) (x : M) : 0 ≤ towerCtl S Tst Mf n t x :=
   Finset.sum_nonneg fun _ _ => le_max_right _ _
 
 omit [I.Boundaryless] in
-theorem towerCtl_mono (S : SolutionFamily (I := I) (M := M))
+theorem towerCtl_mono (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Tst : ℝ) (Mf : ℝ → TF 2) (n : ℕ) (t : ℝ) (x : M) :
     towerCtl S Tst Mf n t x ≤ towerCtl S Tst Mf (n + 1) t x := by
   unfold towerCtl
@@ -138,7 +141,7 @@ theorem towerCtl_mono (S : SolutionFamily (I := I) (M := M))
   exact le_add_of_nonneg_right (le_max_right _ _)
 
 omit [I.Boundaryless] in
-theorem towerCtl_eq_sum (S : SolutionFamily (I := I) (M := M))
+theorem towerCtl_eq_sum (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Tst : ℝ} (Mf : ℝ → TF 2) (n : ℕ) {t : ℝ} (ht : t < Tst) (x : M) :
     towerCtl S Tst Mf n t x = ∑ j ∈ Finset.range (n + 1), towerU S Tst Mf j t x :=
   Finset.sum_congr rfl fun j _ => max_eq_left (by
@@ -146,7 +149,7 @@ theorem towerCtl_eq_sum (S : SolutionFamily (I := I) (M := M))
       mul_nonneg (pow_nonneg (by linarith) _) (normSq0S_nonneg _ _ _ _))
 
 omit [I.Boundaryless] in
-theorem towerU_le_towerCtl (S : SolutionFamily (I := I) (M := M))
+theorem towerU_le_towerCtl (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Tst : ℝ} (Mf : ℝ → TF 2) (q : ℕ) {t : ℝ} (ht : t < Tst) (x : M) :
     towerU S Tst Mf q t x ≤ towerCtl S Tst Mf q t x := by
   rw [towerCtl_eq_sum S Mf q ht x, Finset.sum_range_succ]
@@ -219,7 +222,7 @@ private theorem surfaceFlow_towerU_step_estimate
   linarith only [this]
 
 theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {Tst : ℝ} (hTT : T ≤ Tst) (Mf : ℝ → TF 2) (Err : (q : ℕ) → ℝ → TF (2 + q)) {t₀ : ℝ}
     (hD : ∀ q : ℕ, ∀ t ∈ Ioo 0 T, ∀ x (v : Fin (2 + q) → TangentSpace I x),
       HasDerivAt (fun s => iterCov (S.metric s) 2 (Mf s) q x v)
@@ -295,7 +298,7 @@ theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
   have hU0 : 0 ≤ U := towerCtl_nonneg S Tst Mf q t x
   have hCS : 2 * ρ * iE ≤ ρ ^ 2 * NE + N := by
     have h := two_inner0S_le g x (2 + q) (ρ • Err q t x) (Aq x)
-    rw [inner0S_smul_left, normSq0S_smul] at h
+    rw [inner0S_smul_left, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul] at h
     simpa only [mul_assoc] using h
   exact surfaceFlow_towerU_step_estimate q ρ N N1 iE iL NE R U KE KR hρ hNn hUq hU0 hCS
     (hKE t htJ x) (hKR t htJ x)
@@ -313,14 +316,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
       ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
       (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
-    (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Mf : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ C₀ c : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (hc : 0 < c)
@@ -351,9 +354,9 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
     refine ⟨1, fun t ht x => ?_⟩
     rw [one_mul, Nat.zero_add]
     exact towerU_le_towerCtl S Mf p (by linarith [hJ t ht]) x
-  set e₀ : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  set e₀ : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := fun t => (1 / (Tst - t)) • Mf t -
-    (2 : ℝ) • tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (S.scalar t) (scalarSmoothOfSolution S t)
+    (2 : ℝ) • TensorField.Coordinates.tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (S.scalar t) (scalarSmoothOfSolution S t)
       (Mf t) with he₀
   have hR := IterCovCtl.scalarField_ctl hdim S hJ hshi
   have he0 : IterCovCtl (fun t => S.metric t) (fun t => 2 * (Tst - t)) (Ico t₀ T)
@@ -376,7 +379,7 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
       rw [lapField, metricTraceFirstTwoField_apply]; rfl
     rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply, hl, he₀]
     simp only [ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply, Pi.smul_apply,
-      Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, tensor0SField_smulByFun_apply,
+      TensorField.Tensor0SSpace.sub_apply, TensorField.Tensor0SSpace.smul_apply, TensorField.Coordinates.tensor0SField_smulByFun_apply,
       smul_eq_mul]
     ring
   have hreg := tracelessHess_iterCov_apply_contMDiffOn S hS f hf Mf hM
@@ -388,7 +391,7 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
     intro t ht x
     have h := hKR t ht x
     change (2 * (Tst - t)) ^ (2 + 0) * normSq0S (S.metric t) x 0
-      (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) (S.scalar t) (scalarSmoothOfSolution S t)
+      (TensorField.Coordinates.Field.Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) (S.scalar t) (scalarSmoothOfSolution S t)
         x) ≤ KR * 1 at h
     rw [normSq0S_fromScalarField, mul_one] at h
     exact h

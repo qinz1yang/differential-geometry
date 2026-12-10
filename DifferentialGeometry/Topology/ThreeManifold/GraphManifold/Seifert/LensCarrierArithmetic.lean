@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+
 @[expose] public section
 
 section
@@ -15,13 +17,11 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 def fillingLinearPlane (A : GL (Fin 2) ℤ) : (ℝ × ℝ) →L[ℝ] ℝ × ℝ :=
   ((A.val 0 0 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ +
@@ -194,7 +194,7 @@ theorem fillingLinearSolid_derivative_det (A : GL (Fin 2) ℤ)
   let J := (linearTorusDiffeomorph A).prodCongr
     (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
   have hp : p₀ ∈ c.source := zero_mem_halfCollarSource torusBase
-  have hJ : J p₀ = p₀ := Prod.ext (DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph_torusBase A) rfl
+  have hJ : J p₀ = p₀ := Prod.ext (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph_torusBase A) rfl
   have hcoord : Continuous fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0 :=
     ((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp continuous_snd
   have hEq : (F ∘ c) =ᶠ[𝓝 p₀] (c ∘ J) := by
@@ -217,7 +217,7 @@ theorem fillingLinearSolid_orientationSign (A : GL (Fin 2) ℤ)
   let x := solidTorusCollar.{u} (torusBase, halfZero)
   have hfix : F x = x := by
     have hh := hF (torusBase, halfZero) (zero_mem_halfCollarSource torusBase) hδ
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph_torusBase] at hh
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph_torusBase] at hh
     exact hh
   let L := (F.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
   have hdet : LinearMap.det L.toLinearMap = ((Matrix.det A.val : ℤ) : ℝ) :=
@@ -256,7 +256,7 @@ theorem exists_linear_meridianPreserving_solidTorusDiffeomorph_with_orientationS
   obtain ⟨F, δ, hδ, hδ1, hF⟩ := exists_linear_meridianPreserving_solidTorusDiffeomorph A hA
   exact ⟨F, δ, hδ, hδ1, hF, fillingLinearSolid_orientationSign A F δ hδ hF⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end
 end
 
@@ -265,10 +265,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem exists_meridianPreserving_lens_normalForm (A : GL (Fin 2) ℤ)
     (hc : A.val 1 0 ≠ 0) :
@@ -349,4 +349,4 @@ theorem exists_meridianPreserving_product_normalForm (A : GL (Fin 2) ℤ)
   obtain ⟨h10, h00, h11⟩ := meridianStabilizer_entries U hU
   exact ⟨U, hU, mul_inv_cancel_left A _, h10, h00, h11⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

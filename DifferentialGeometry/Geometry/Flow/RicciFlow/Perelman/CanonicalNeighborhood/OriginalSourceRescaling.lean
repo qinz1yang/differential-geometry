@@ -15,8 +15,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -26,17 +26,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
-    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    {X : Compactness.Foundations.FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles H.horn)
     (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
-    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) :
+    (C : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.AnnularConvergence H.horn angles ray d) :
     ∃ R : ℝ, 0 < R ∧ ∀ᶠ i in atTop,
       ∃ hQ : 0 < metricScalarAt H.metric (ray.point (d i)),
         let g := scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ H.metric
         let K := riemannianClosedBallOf g (ray.point (d i)) R
         IsCompact K ∧ ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
           ∀ᶠ j in atTop, K ⊆ (H.maps j).source ∧
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g)
+            Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g)
               (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
                 ((X.term (H.subseq j)).S.metric 0)) (H.maps j) K {0} order eps) ∧
             riemannianClosedBallOf
@@ -48,7 +48,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
                 (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
                   ((X.term (H.subseq j)).S.metric 0))
                 (H.maps j (ray.point (d i))) (R / 4)) := by
-  obtain ⟨c, hc, hlower⟩ := Geometry.Neck.FiniteHorn.twoScale_lower_bound H.horn ray d hd hzero
+  obtain ⟨c, hc, hlower⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.twoScale_lower_bound H.horn ray d hd hzero
   let R := Real.sqrt c / 4
   have hR : 0 < R := div_pos (Real.sqrt_pos.mpr hc) (by norm_num)
   have hscalar := ray.metricScalarAt_tendsto_atTop H.horn (Eventually.of_forall hd) hzero
@@ -74,14 +74,14 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     · rw [hKmetric]
       exact Metric.isClosed_closedBall
     · intro w hw
-      have hdist : Geometry.Metric.metricDistance g (ray.point (d i)) w ≤ R := by
+      have hdist : DifferentialGeometry.Geometry.Neck.metricDistance g (ray.point (d i)) w ≤ R := by
         exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hw).trans_eq
           (ENNReal.toReal_ofReal hR.le)
-      have hhalf : Geometry.Metric.metricDistance g (ray.point (d i)) w < (1 / 2) * Real.sqrt c := by
+      have hhalf : DifferentialGeometry.Geometry.Neck.metricDistance g (ray.point (d i)) w < (1 / 2) * Real.sqrt c := by
         have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
         dsimp only [R] at hdist
         linarith only [hdist, hs]
-      have hrad := Geometry.Neck.FiniteHorn.radial_ratio_mem_Ioo_of_rescaled_distance_lt H.horn ray hQ
+      have hrad := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.radial_ratio_mem_Ioo_of_rescaled_distance_lt H.horn ray hQ
         (hd i) (by norm_num : (0 : ℝ) < 1 / 2) hci w hhalf
       exact ⟨by linarith only [hrad.1], by linarith only [hrad.2]⟩
   refine ⟨hQ, hK, ?_⟩
@@ -93,7 +93,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     (metricScalarAt H.metric (ray.point (d i))) hQi hQ heps.le
     (eta := 0) (delta := eps) (by rw [div_self hQ.ne']; simp) (by simp)
   refine ⟨hj.1, ⟨scaled⟩, ?_, ?_⟩
-  · apply PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g
+  · apply DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
         ((X.term (H.subseq j)).S.metric 0))
       (H.maps j) (ray.point (d i)) (L := 2) hR (by norm_num) (by linarith) hK hj.1
@@ -107,10 +107,10 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     norm_num at hbound ⊢
     linarith only [hbound]
   · intro w hw
-    have hup : ∀ y ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    have hup : ∀ y ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
           ((X.term (H.subseq j)).S.metric 0)).inner (H.maps j y)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) ≤
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps j) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps j) y v) ≤
           (2 : ℝ) ^ 2 * g.inner y v v := by
       intro y hy v
       have h := (scaled.equivalence 0 (by simp) y hy v).2
@@ -147,8 +147,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -157,10 +157,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
-    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    {X : Compactness.Foundations.FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles H.horn)
     (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
-    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) (lowerIndex : ℕ → ℕ) :
+    (C : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.AnnularConvergence H.horn angles ray d) (lowerIndex : ℕ → ℕ) :
     ∃ N : ℕ, ∃ R : ℝ, ∃ j : ℕ → ℕ, 0 < R ∧ StrictMono j ∧
       StrictMono (H.subseq ∘ j) ∧ (∀ i, lowerIndex i ≤ j i) ∧
       ∃ hQ : ∀ n, 0 < metricScalarAt H.metric (ray.point (d (N + n))),
@@ -169,7 +169,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
         let K := fun n => riemannianClosedBallOf (g n) (ray.point (d (N + n))) R
         (∀ n, IsCompact (K n)) ∧ ∀ i n : ℕ, n ≤ i →
           K n ⊆ (H.maps (j i)).source ∧
-          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
+          Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g n)
             (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
               ((X.term (H.subseq (j i))).S.metric 0)) (H.maps (j i)) (K n) {0} i
                 (1 / ((i : ℝ) + 2))) ∧
@@ -194,7 +194,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
   let K := fun n => riemannianClosedBallOf (g n) (ray.point (d (N + n))) R
   let P (i j : ℕ) : Prop := lowerIndex i ≤ j ∧ ∀ n ≤ i,
     K n ⊆ (H.maps j).source ∧
-    Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
+    Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g n)
       (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
         ((X.term (H.subseq j)).S.metric 0)) (H.maps j) (K n) {0} i
           (1 / ((i : ℝ) + 2))) ∧
@@ -216,7 +216,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
       linarith [Nat.cast_nonneg (α := ℝ) i]
     have hfinite : ∀ᶠ j in atTop, ∀ n ∈ Finset.range (i + 1),
         K n ⊆ (H.maps j).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g n)
           (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
             ((X.term (H.subseq j)).S.metric 0)) (H.maps j) (K n) {0} i
               (1 / ((i : ℝ) + 2))) ∧
@@ -249,23 +249,23 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact RealizedFiniteHorn.metricSpace
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact RealizedFiniteHorn.metricSpace
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
-variable {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
+variable {X : Compactness.Foundations.FlowSequence.{u}} (H : RealizedFiniteHorn X)
   (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
   (hQ : ∀ i, 0 < metricScalarAt H.metric (ray.point (d (N + i))))
 
-def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel where
+def RealizedFiniteHorn.rescaledSourceSeq : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel where
   obj i := { (X.term (H.subseq (j i))).atTime 0 with
     basepoint := H.maps (j i) (ray.point (d (N + i)))
     metric := scaleMetric (metricScalarAt H.metric (ray.point (d (N + i)))) (hQ i)
@@ -276,13 +276,13 @@ theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     (hcompare : ∀ i,
       let g := scaleMetric (metricScalarAt H.metric (ray.point (d (N + i)))) (hQ i) H.metric
       let K := riemannianClosedBallOf g (ray.point (d (N + i))) R
-      K ⊆ (H.maps (j i)).source ∧ Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g)
+      K ⊆ (H.maps (j i)).source ∧ Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g)
         (fun _ => (H.rescaledSourceSeq ray d N j hQ).obj i |>.metric)
         (H.maps (j i)) K {0} 0 (1 / ((i : ℝ) + 2))))
-    {Q : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
-    (G : PointedRiemannianConvergenceMaps (H.rescaledSourceSeq ray d N j hQ) Q rho)
-    (D : MetricConvergenceData G)
-    (hD : ∀ i, D.domain i = CanonicalMetricCompactness.canonicalSourceData G i) :
+    {Q : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {rho : ℕ → ℕ}
+    (G : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (H.rescaledSourceSeq ray d N j hQ) Q rho)
+    (D : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData G)
+    (hD : ∀ i, D.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData G i) :
     ∃ r : ℝ, 0 < r ∧ ∃ K : Set Q.M, IsCompact K ∧ ∀ᶠ k in atTop,
       K ⊆ G.source k ∧ ∀ w ∈ riemannianClosedBallOf
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + rho k))))
@@ -314,15 +314,15 @@ theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
     linarith [Nat.cast_nonneg (α := ℝ) i]
   have hup : ∀ y ∈ riemannianClosedBallOf g (ray.point (d (N + i))) R,
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, target.inner (H.maps (j i) y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y, target.inner (H.maps (j i) y)
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps (j i)) y v) ≤
           (2 : ℝ) ^ 2 * g.inner y v v := by
     intro y hy v
     have h := (cmp.equivalence 0 (by simp) y hy v).2
     rw [cmp.pullback_eq 0 y hy (fun _ => v)] at h
     have hpos := metric_inner_self_nonneg g y v
     change target.inner (H.maps (j i) y)
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) ≤
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (H.maps (j i)) y v) ≤
         (1 + 1 / ((i : ℝ) + 2)) * g.inner y v v at h
     nlinarith
   have hp : ray.point (d (N + i)) ∈ riemannianClosedBallOf g

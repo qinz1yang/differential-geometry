@@ -24,10 +24,8 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 open DifferentialGeometry.Geometry (chartMetricBilin_eq_sum)
 
@@ -42,12 +40,12 @@ private theorem chartConnectionBilin_differentiableAt
   unfold chartConnectionBilin
   refine DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ => ?_
   have hsum : DifferentiableAt ℝ (fun y => ∑ k : Fin (Module.finrank ℝ E),
-      chartChristoffel g a i j k y • chartModelBasis E k) z := by
+      ChartBridge.Christoffel.chartChristoffel g a i j k y • Analysis.Multilinear.Coordinates.chartModelBasis E k) z := by
     refine DifferentiableAt.fun_sum fun k _ => ?_
     exact (((chartChristoffel_contDiffOn_interior g a i j k).contDiffAt
       (isOpen_interior.mem_nhds hz)).differentiableAt (by simp)).smul_const _
-  exact (ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] E) (chartCoordCLM E i)).differentiableAt.comp z
-    ((ContinuousLinearMap.smulRightL ℝ E E (chartCoordCLM E j)).differentiableAt.comp z hsum)
+  exact (ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] E) (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i)).differentiableAt.comp z
+    ((ContinuousLinearMap.smulRightL ℝ E E (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j)).differentiableAt.comp z hsum)
 
 private theorem chartMetricBilin_differentiableAt
     (g : SmoothRiemannianMetric I M) (a : M) {z : E}
@@ -55,11 +53,11 @@ private theorem chartMetricBilin_differentiableAt
     DifferentiableAt ℝ (chartMetricBilin g a) z := by
   have he : chartMetricBilin g a = fun y =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE g a i j y • (chartCoordCLM E i).smulRight (chartCoordCLM E j) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j y • (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i).smulRight (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j) := by
     funext y
     ext u v
     simp only [chartMetricBilin_eq_sum, sum_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply, smul_eq_mul, chartCoordCLM_apply]
+      ContinuousLinearMap.smulRight_apply, smul_eq_mul, DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl
@@ -185,8 +183,8 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
 

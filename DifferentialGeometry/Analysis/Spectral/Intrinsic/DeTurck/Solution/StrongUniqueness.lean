@@ -14,12 +14,8 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,31 +32,31 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [BoundarylessManifold I M] in
 theorem mixForce_unique
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {C₁ C₂ : ℝ≥0}
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hsingle : ∀ (u u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hsmall :
       (C₁ : ℝ) * Real.sqrt (1 + T) * ρ * (1 + T) +
           (C₂ : ℝ) * (2 * Real.sqrt T) < 1)
-    {force₁ force₂ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T}
+    {force₁ force₂ : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T}
     (hball₁ : ‖force₁‖ ≤ ρ) (hball₂ : ‖force₂‖ ≤ ρ)
     (hfix₁ : force₁ = nemytskii (I := I) (M := M) hLip
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) force₁))
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) force₁))
     (hfix₂ : force₂ = nemytskii (I := I) (M := M) hLip
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) force₂)) :
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) force₂)) :
     force₁ = force₂ := by
   classical
   set c : ℝ := (C₁ : ℝ) * Real.sqrt (1 + T) * ρ * (1 + T) +
@@ -68,18 +64,18 @@ theorem mixForce_unique
   have hc0 : 0 ≤ c := by
     rw [hc]
     positivity
-  let ρt : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let ρt : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     recenteredBallRetraction 0 ρ
-  let Ψ' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let Ψ' : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     fun F => nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT (ρt F)
-  have hρt_norm : ∀ F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
+  have hρt_norm : ∀ F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
       ‖ρt F‖ ≤ ρ := by
     intro F
     have := recenteredBallRetraction_mapsTo (X := timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) hρ (0 : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) (Set.mem_univ F)
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) hρ (0 : timeL2
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) (Set.mem_univ F)
     rw [Metric.mem_closedBall, dist_zero_right] at this
     exact this
   have hρt_lip : LipschitzWith 1 ρt :=
@@ -98,7 +94,7 @@ theorem mixForce_unique
       exact hbase.trans (mul_le_mul_of_nonneg_left hretr hc0)
   have hfix₁' : Ψ' force₁ = force₁ := by
     have hmem : force₁ ∈ Metric.closedBall (0 : timeL2
-        (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
+        (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
       rw [Metric.mem_closedBall, dist_zero_right]
       exact hball₁
     have hρt : ρt force₁ = force₁ := recenteredBallRetraction_eq_self_of_mem hmem
@@ -107,7 +103,7 @@ theorem mixForce_unique
     exact hfix₁.symm
   have hfix₂' : Ψ' force₂ = force₂ := by
     have hmem : force₂ ∈ Metric.closedBall (0 : timeL2
-        (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
+        (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
       rw [Metric.mem_closedBall, dist_zero_right]
       exact hball₂
     have hρt : ρt force₂ = force₂ := recenteredBallRetraction_eq_self_of_mem hmem
@@ -119,37 +115,37 @@ theorem mixForce_unique
 omit [BoundarylessManifold I M] in
 theorem deTurckStrong_unique
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {C₁ C₂ : ℝ≥0}
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hsingle : ∀ (u u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
         (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hsmall :
       (C₁ : ℝ) * Real.sqrt (1 + T) * ρ * (1 + T) +
           (C₂ : ℝ) * (2 * Real.sqrt T) < 1)
-    (force₁ force₂ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (u₁ u₂ : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (force₁ force₂ : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (u₁ u₂ : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (field₁ field₂ :
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
     (htrace₁ : timeH1.trace0 _ T u₁ = 0)
     (htrace₂ : timeH1.trace0 _ T u₂ = 0)
     (hlink₁ :
       timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) field₁ =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u₁)
+        timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u₁)
     (hlink₂ :
       timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) field₂ =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u₂)
+        timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u₂)
     (heq₁ : timeH1.timeDeriv _ T u₁ =
       timeScaleLaplacian (I := I) (M := M) (a : ℝ) field₁ + force₁)
     (heq₂ : timeH1.timeDeriv _ T u₂ =
@@ -158,14 +154,14 @@ theorem deTurckStrong_unique
     (hforce₂ : force₂ = nemytskii (I := I) (M := M) hLip field₂)
     (hball₁ : ‖force₁‖ ≤ ρ) (hball₂ : ‖force₂‖ ≤ ρ) :
     force₁ = force₂ ∧ field₁ = field₂ ∧ u₁ = u₂ := by
-  let u₀ : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := 0
+  let u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := 0
   have hcompact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   have htrace₁' : timeH1.trace0 _ T u₁ =
-      tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) u₀ := by
     simpa only [u₀, map_zero] using htrace₁
   have htrace₂' : timeH1.trace0 _ T u₂ =
-      tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) u₀ := by
     simpa only [u₀, map_zero] using htrace₂
   have hfix₁ := strongNemy_fixed (I := I) (M := M) hT hcompact

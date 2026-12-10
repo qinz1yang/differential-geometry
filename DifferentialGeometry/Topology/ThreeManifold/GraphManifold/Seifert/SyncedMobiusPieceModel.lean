@@ -71,14 +71,14 @@ set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology ComplexConjugate EuclideanSpace
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace MobiusModelChart
+
 
 private def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
 
@@ -677,12 +677,12 @@ private theorem contDiffAt_branchPoint (z₀ : ℂ) {q : ℂ × ℂ} (hab : q.1 
       obtain ⟨h1, h2⟩ := sub_ne_zero_of_sq_sub_sq_ne_zero hab
       exact div_ne_zero (neg_ne_zero.mpr h2) h1
     have hd : ContDiffAt ℝ ∞ (modelDeck ∘ modelPoint) q :=
-      (contDiffAt_modelDeck hu).comp q (Geometry.Collapse.ZeroModel.Klein.contDiffAt_modelPoint hab)
+      (contDiffAt_modelDeck hu).comp q (DifferentialGeometry.Geometry.Collapse.ZeroModel.contDiffAt_modelPoint hab)
     apply hd.congr_of_eventuallyEq
     filter_upwards [hc.eventually_lt continuousAt_const hr] with q' hq'
     rw [branchPoint, ite_eq_right (not_lt.mpr hq'.le), ite_eq_left hq']
     rfl
-  · apply (Geometry.Collapse.ZeroModel.Klein.contDiffAt_modelPoint hab).congr_of_eventuallyEq
+  · apply (DifferentialGeometry.Geometry.Collapse.ZeroModel.contDiffAt_modelPoint hab).congr_of_eventuallyEq
     filter_upwards [continuousAt_const.eventually_lt hc hr] with q' hq'
     rw [branchPoint, ite_eq_left hq']
 
@@ -807,6 +807,6 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     rw [← hw]
     rfl
 
-end MobiusModelChart
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

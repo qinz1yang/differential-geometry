@@ -12,9 +12,9 @@ noncomputable section
 open Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -29,9 +29,8 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [T2Space M] [CompactSpace M] in
 private theorem fderiv_chartInverse_eq_inner_grad
@@ -55,7 +54,7 @@ private theorem fderiv_chartInverse_eq_inner_grad
     rw [(toEuclidean (E := EuN)).symm.comp_right_fderiv,
       ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.symm_apply_apply,
       (extChartAt I_hs α).right_inv hyt]
-    exact congrArg _ (chartModelBasis_apply i).symm
+    exact congrArg _ (Multilinear.Coordinates.chartModelBasis_apply i).symm
   · simpa only [ContinuousLinearEquiv.symm_apply_apply,
       extChartAt_source_eq_chartAt_source] using hxs
   · simpa only [ContinuousLinearEquiv.symm_apply_apply,
@@ -100,9 +99,9 @@ private theorem exists_chartBasis_norm_bound
     have h := (extChartAt I_hs α).map_target hy
     rwa [extChartAt_source] at h
   have hc : ContinuousOn (fun y => Real.sqrt
-      (chartGramMatrix g α ((extChartAt I_hs α).symm y) i i)) D :=
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α ((extChartAt I_hs α).symm y) i i)) D :=
     Real.continuous_sqrt.comp_continuousOn
-      ((chartGramMatrix_entry_contMDiffOn g α i i).continuousOn.comp
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn g α i i).continuousOn.comp
         ((continuousOn_extChartAt_symm (I := I_hs) α).mono hDs)
         (fun y hy => hsrc (hDs hy)))
   obtain ⟨B, hB⟩ := hD.bddAbove_image hc
@@ -131,7 +130,7 @@ theorem exists_smoothLocalPartial_memLp_bound
   refine ⟨C * ‖R‖, mul_nonneg hC (norm_nonneg R), ?_⟩
   intro s
   let F : M → ℝ := fun x => Real.sqrt (g.inner x (gradFun g s.toFun x) (gradFun g s.toFun x))
-  have hF : MemLp F 2 (riemannianVolumeMeasure I_hs M g) :=
+  have hF : MemLp F 2 (Riemannian.riemannianVolumeMeasure I_hs M g) :=
     sqrt_g_inner_grad_smoothScalarDirichlet_memLp_two s
   let U := R (hF.toLp F)
   have hU : (U : EuStd → ℝ) =ᵐ[volume.restrict Ω]
@@ -354,4 +353,4 @@ theorem memWkp_chartInverse
     exact ⟨dirichletLocalWeakPartialLp g α hΩ hΩc hΩs i u, Lp.memLp _,
       hasWeakPartialDeriv_dirichletLocalWeakPartialLp g α hΩ hΩc hΩs i u⟩
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

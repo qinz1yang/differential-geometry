@@ -22,13 +22,13 @@ universe u
 
 namespace ObservedHistory
 
-private def strongNeckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
+private def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.strongNeckBody (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ)
     (first : Fin (K.eventCount + 1)) (O : Opens (K.stage k).Carrier)
     (f : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O → (K.event j).incoming.terminalRegularOpen)
-    (hf : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j hj hl)) : Prop :=
-  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric ThreeModel O),
+    (hf : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j hj hl)) : Prop :=
+  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O),
     K.time first ≤ t - 1 / 5 * (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin K.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
@@ -36,12 +36,12 @@ private def strongNeckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)
           (hf j hj hl)) ∧
     (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
       Nonempty (TruncatedNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
 
-private theorem historyStrongNeck_iff_exists_strongNeckBody (K : ObservedHistory.{u})
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody (K : EventData.ObservedHistory.{u})
     (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s)
     (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ) :
     K.HistoryStrongNeck k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1)) (hle : first ≤ k),
@@ -50,15 +50,15 @@ private theorem historyStrongNeck_iff_exists_strongNeckBody (K : ObservedHistory
         (K.backwardSurvivorTerminalMap_isLocalDiffeomorph first k hle) := by
   rfl
 
-private theorem strongNeckBody_congr (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.strongNeckBody_congr (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
     {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier)
     (t : ℝ) (first : Fin (K.eventCount + 1)) {O₁ O₂ : Opens (K.stage k).Carrier}
     (f₁ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₁ → (K.event j).incoming.terminalRegularOpen)
     (f₂ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (K.event j).incoming.terminalRegularOpen)
-    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl))
-    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl))
+    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl))
+    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl))
     (hO : O₁ = O₂)
     (hf : ∀ j hj hl (x : O₁), f₁ j hj hl x = f₂ j hj hl ⟨x.val, hO ▸ x.property⟩) :
     K.strongNeckBody k G eps y t first O₁ f₁ hf₁ ↔
@@ -89,11 +89,11 @@ theorem historyStrongNeck_extendHorizon_iff (k : Fin (H.eventCount + 1)) {s : �
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeck k G eps y t ↔
       H.toHistory.HistoryStrongNeck k G eps y t := by
-  refine (ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody
+  refine (EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody
     (H.extendHorizon T hT S hS).toHistory k G eps y t).trans (Iff.trans ?_
-      (ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody H.toHistory k G eps y t).symm)
+      (EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody H.toHistory k G eps y t).symm)
   refine exists_congr fun first => exists_congr fun hle => ?_
-  exact ObservedHistory.strongNeckBody_congr H.toHistory k G eps y t first _ _ _ _
+  exact EventData.ObservedHistory.strongNeckBody_congr H.toHistory k G eps y t first _ _ _ _
     (H.backwardSurvivorDomain_extendHorizon T hT S hS first k hle) fun j hj hl x => by
       apply Subtype.ext
       let A := Classical.choice x.property

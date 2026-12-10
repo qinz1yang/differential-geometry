@@ -11,18 +11,18 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Normal
 namespace DifferentialGeometry.Geometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
 
 def normalDiscProjection (k : ℕ) (Z : Set H) [ChartedSpace (Fin k → ℝ) Z]
-    (V : Set Z) (ρ : ℝ) : actualNormalDisc k Z V ρ → V :=
+    (V : Set Z) (ρ : ℝ) : DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ → V :=
   fun yn => ⟨yn.val.1, yn.property.1⟩
 
 def normalDiscCompactCoordinates (V : Set Z) (ρ : ℝ) :
-    actualNormalDisc k Z V ρ ≃ₜ
+    DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ ≃ₜ
       {yn : V × closedBall (0 : H) ρ |
         (yn.2 : H) ∈ (actualZeroSetTangentSpace k Z (yn.1 : Z))ᗮ} where
   toFun yn := ⟨(⟨yn.val.1, yn.property.1⟩,

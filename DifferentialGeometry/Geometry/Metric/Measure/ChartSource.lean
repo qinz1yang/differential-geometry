@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Manifold Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +37,7 @@ private theorem openRestrictionVolume_lintegral_eq_chart
     {F : M → ℝ≥0∞} (hF : Measurable F)
     (hvanish : ∀ x, x ∉ (chartAt H a).source → F x = 0) :
     ∫⁻ x, F x ∂riemannianVolumeMeasure (I := I) (M := M) g =
-      ∫⁻ x, F x ∂chartLocalMeasure (I := I) g a := by
+      ∫⁻ x, F x ∂Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g a := by
   classical
   let rho := chartAtlasPOU I M
   let S : Set M := {b | (Function.support (rho b)).Nonempty}
@@ -46,7 +46,7 @@ private theorem openRestrictionVolume_lintegral_eq_chart
     have hsub :
         ∑' b : M, ENNReal.ofReal (rho b x) =
           ∑' b : S, ENNReal.ofReal (rho b.val x) := by
-      apply DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset
+      apply DifferentialGeometry.Analysis.Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset
       intro b hb
       refine ⟨x, ?_⟩
       intro hzero
@@ -56,12 +56,12 @@ private theorem openRestrictionVolume_lintegral_eq_chart
     rw [← hsub, tsum_ofReal_pou_eq_one]
   change (∫⁻ x, F x ∂riemannianMeasure (I := I) g rho) = _
   rw [riemannianMeasure_lintegral_eq g rho hF,
-    tsum_integral_pou_eq_subtype rho (chartLocalMeasure (I := I) g) F]
+    tsum_integral_pou_eq_subtype rho (Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g) F]
   calc
     (∑' b : S, ∫⁻ x, ENNReal.ofReal (rho b.val x) * F x
-        ∂chartLocalMeasure (I := I) g b.val) =
+        ∂Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g b.val) =
         ∑' b : S, ∫⁻ x, ENNReal.ofReal (rho b.val x) * F x
-          ∂chartLocalMeasure (I := I) g a := by
+          ∂Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g a := by
       refine tsum_congr fun b => ?_
       apply chartLocalMeasure_lintegral_eq_of_support_in_overlap g b.val a
       · exact (measurable_ofReal_pou_weight rho b.val).mul hF
@@ -74,11 +74,11 @@ private theorem openRestrictionVolume_lintegral_eq_chart
               (fun hs => hb ((chartAtlasPOU_isSubordinate I M) b.val hs))
           rw [hzero, ENNReal.ofReal_zero, zero_mul]
     _ = ∫⁻ x, ∑' b : S, ENNReal.ofReal (rho b.val x) * F x
-        ∂chartLocalMeasure (I := I) g a := by
+        ∂Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g a := by
       symm
       exact lintegral_tsum fun b =>
         ((measurable_ofReal_pou_weight rho b.val).mul hF).aemeasurable
-    _ = ∫⁻ x, F x ∂chartLocalMeasure (I := I) g a := by
+    _ = ∫⁻ x, F x ∂Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g a := by
       apply lintegral_congr
       intro x
       rw [ENNReal.tsum_mul_right, hsum x, one_mul]
@@ -86,7 +86,7 @@ private theorem openRestrictionVolume_lintegral_eq_chart
 theorem riemannianVolumeMeasure_restrict_chartSource
     (g : SmoothRiemannianMetric I M) (a : M) :
     (riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H a).source =
-      (chartLocalMeasure (I := I) g a).restrict (chartAt H a).source := by
+      (Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g a).restrict (chartAt H a).source := by
   apply Measure.ext_of_lintegral
   intro F hF
   have hs : MeasurableSet (chartAt H a).source := (chartAt H a).open_source.measurableSet

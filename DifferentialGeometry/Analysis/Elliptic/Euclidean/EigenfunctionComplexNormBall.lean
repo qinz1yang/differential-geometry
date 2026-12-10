@@ -10,7 +10,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 local notation "D" => Metric.ball (0 : ℂ) 1
 
@@ -30,4 +30,4 @@ theorem exists_positive_dirichlet_eigenfunction_norm_ball :
   simp only [zero_mul, add_zero] at this
   linarith
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

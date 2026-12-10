@@ -17,7 +17,6 @@ open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
-open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u uB uF uV uN uS
 
@@ -53,7 +52,7 @@ theorem exists_puncturedRP3_embedding_sphere_of_antipodal_unit_map
         ∀ x, (j x).val = f ⟨ν x, (hνS x).le⟩ := by
   let csNorm_LFR54ROW := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨c, f, hf, hrange, hbd⟩ :=
-    exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map.{u} hd ν hν hνS hνinj hνsurj
+    ZeroModel.VectorBundle.exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map.{u} hd ν hν hνS hνinj hνsurj
       hνneg hνloc
   refine ⟨c, f, hf, hrange, hbd, ?_⟩
   let g : S2 → (c.chart '' Metric.sphere (0 : E3) 1 : Set projectiveThreeSpaceLift.{u}.Carrier) :=
@@ -100,18 +99,18 @@ theorem exists_mobiusBundleSet_diffeomorph_torus_of_klein_unit_map
       ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) :
     letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-    Nonempty (ManifoldOrientation (𝓡∂ 3) DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} 3) ∧
+    Nonempty (ManifoldOrientation (𝓡∂ 3) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} 3) ∧
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-      (∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ z).val = 0) ∧
-      ∃ j : T2 ≃ₜ {y : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction y.val = 0},
+        {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+      (∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ z).val = 0) ∧
+      ∃ j : T2 ≃ₜ {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction y.val = 0},
         ∀ p, (j p).val = Φ ⟨ν p, (hνS p).le⟩ := by
   let csNorm_LFR54ROW := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨Φ, hΦ⟩ :=
-    exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map.{u} hd ν hν hνS hνinj hνsurj
+    ZeroModel.VectorBundle.exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map.{u} hd ν hν hνS hνinj hνsurj
       hνneg hνloc
-  refine ⟨⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.orientation⟩, Φ, hΦ, ?_⟩
-  let g : T2 → {y : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction y.val = 0} :=
+  refine ⟨⟨DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleCarrier.{u}.orientation⟩, Φ, hΦ, ?_⟩
+  let g : T2 → {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction y.val = 0} :=
     fun p => ⟨Φ ⟨ν p, (hνS p).le⟩, (hΦ ⟨ν p, (hνS p).le⟩).mp (hνS p)⟩
   have hg : Continuous g :=
     (Φ.continuous.comp (hν.continuous.subtype_mk _)).subtype_mk _
@@ -168,11 +167,11 @@ theorem twisted_core_identifications_and_ends :
         ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩) →
       IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj) →
       letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-      Nonempty (ManifoldOrientation (𝓡∂ 3) DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} 3) ∧
+      Nonempty (ManifoldOrientation (𝓡∂ 3) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} 3) ∧
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-        (∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ z).val = 0) ∧
-        ∃ j : T2 ≃ₜ {y : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction y.val = 0},
+          {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+        (∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ z).val = 0) ∧
+        ∃ j : T2 ≃ₜ {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} // DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction y.val = 0},
           ∀ p, (j p).val = Φ ⟨ν p, (hνS p).le⟩) ∧
     (∀ {B : Type uB} [TopologicalSpace B] [CompactSpace B] [ConnectedSpace B]
       {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

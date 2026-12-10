@@ -155,7 +155,7 @@ private theorem nonempty_inter_ball_complements_of_antipodal_presentation
     rcases hx with ⟨y, hy, he⟩ | ⟨y, hy, he⟩
     · exact Or.inl ⟨y, hy, (congrArg e₀.symm he).trans (e₀.symm_apply_apply x)⟩
     · exact Or.inr ⟨y, hy, (congrArg e₀.symm he).trans (e₀.symm_apply_apply x)⟩
-  obtain ⟨e, _⟩ := Manifold.exists_sphere_diffeomorph_of_ball_chart_cover
+  obtain ⟨e, _⟩ := ThreeManifold.exists_sphere_diffeomorph_of_ball_chart_cover
     A₁ A₀ hA₁ hA₀ hAc
   let _ : SimplyConnectedSpace SphericalSpaceFormGroup.antipodal.manifold.Carrier :=
     e.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance

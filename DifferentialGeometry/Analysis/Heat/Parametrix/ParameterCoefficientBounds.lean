@@ -15,10 +15,10 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 
@@ -28,37 +28,37 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 def heatParametrixCoefficientInTrivialization
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (k : ℕ) (p q : M) : ℝ :=
   heatParametrixCoefficientInCoordinates g
-    (fun v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v))
+    (fun v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v))
     (fun y => (e (B.inv (p, y))).2)
-    (fun v => paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
-      paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0) k q
+    (fun v => paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
+      paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0) k q
 
 theorem exists_contMDiffOn_heatParametrixCoefficientInTrivialization_prod
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (hc : c ∈ e.baseSet) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ k : ℕ, ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
         (fun z : M × M => B.heatParametrixCoefficientInTrivialization e k z.1 z.2) V := by
-  let Φ : M → E → M := fun p v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
+  let Φ : M → E → M := fun p v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
   let Ψ : M → M → E := fun p q => (e (B.inv (p, q))).2
   let J : M → E → ℝ := fun p v => paramDensity g (Φ p) v / paramDensity g (Φ p) 0
   obtain ⟨W, hW, _, hWzero, hJpos, hJ⟩ :=
-    exists_contMDiffOn_paramDensity_ratio_expMapIntrinsic_trivialization g hEnorm e
+    Comparison.Volume.exists_contMDiffOn_paramDensity_ratio_expMapIntrinsic_trivialization g hEnorm e
   obtain ⟨S, hS, hcS, r, hr, V, hV, hcV, hVB, hT, hTB, hRe,
       hF, hR, hFV, hRT, hleft, hright⟩ :=
     B.exists_ball_trivialization_domain e hc hW (hWzero c hc)
@@ -76,7 +76,7 @@ theorem exists_contMDiffOn_heatParametrixCoefficientInTrivialization_prod
     hΦ hΨ hJW (fun z hz => hJpos z (hT hz).1) hFV hRT k
 
 theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInTrivialization_prod
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (hc : c ∈ e.baseSet) :
@@ -91,7 +91,7 @@ theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInTrivialization_p
   exact contMDiffOn_laplacian_leviCivita_prod_of_isOpen (IP := I) g hV (ha k)
 
 theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (hc : c ∈ e.baseSet) :
@@ -120,7 +120,7 @@ theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
       simpa only [Real.norm_eq_abs] using hC₁ z hz).trans
         ((le_max_right C₀ C₁).trans (le_max_right 0 (max C₀ C₁)))
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 end
 end
 
@@ -131,14 +131,14 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Integration
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -146,8 +146,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -166,15 +166,15 @@ private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_e
   let a : ℕ → M → ℝ := heatParametrixCoefficientInCoordinates g Φ ψ J
   let b : ℕ → M → ℝ := heatParametrixCoefficientInCoordinates g Φ Ψ J
   let V : Set M := (normalChartAt g p).source ∩
-    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
+    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (GaussLemma.expMapC2Radius g p)
   have hV : IsOpen V :=
     ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hpV : p ∈ V := by
     refine ⟨normalChartAt_source g p, ?_⟩
-    change normalChartAt g p p ∈ Metric.ball (0 : E) (expMapC2Radius g p)
+    change normalChartAt g p p ∈ Metric.ball (0 : E) (GaussLemma.expMapC2Radius g p)
     rw [normalChartAt_centre]
-    exact Metric.mem_ball_self (expMapC2Radius_pos g p)
+    exact Metric.mem_ball_self (GaussLemma.expMapC2Radius_pos g p)
   have hab : ∀ j : ℕ, a j =ᶠ[𝓝 p] b j := by
     intro j
     induction j with
@@ -210,7 +210,7 @@ private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_e
   exact hab k
 
 theorem heatParametrixCoefficientInTrivialization_eventuallyEq
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
@@ -226,15 +226,15 @@ theorem heatParametrixCoefficientInTrivialization_eventuallyEq
     heatParametrixCoefficientInCoordinates g (Φ ∘ L) ψ (J ∘ L) j
   let b : ℕ → M → ℝ := fun j =>
     heatParametrixCoefficientInCoordinates g (Φ ∘ L) (L.symm ∘ Ψ) (J ∘ L) j
-  have hΦ : (fun v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) = Φ ∘ L := by
+  have hΦ : (fun v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) = Φ ∘ L := by
     funext v
-    exact congrArg (expMapIntrinsic g hEnorm p)
+    exact congrArg (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p)
       ((congrFun (e.symm_continuousLinearEquivAt_eq (R := ℝ) hp) v).symm)
   have hΦdiff (v : E) : MDifferentiableAt 𝓘(ℝ, E) I Φ v :=
-    (intrinsicFiber_smooth g hEnorm p).contMDiffAt.mdifferentiableAt (by simp)
+    (Intrinsic.intrinsicFiber_smooth g hEnorm p).contMDiffAt.mdifferentiableAt (by simp)
   have hJ : (fun v => paramDensity g (Φ ∘ L) v / paramDensity g (Φ ∘ L) 0) = J ∘ L := by
     funext v
-    exact paramDensity_ratio_comp_continuousLinearEquiv g L (hΦdiff _) (hΦdiff 0)
+    exact Analysis.Integration.Measure.paramDensity_ratio_comp_continuousLinearEquiv g L (hΦdiff _) (hΦdiff 0)
   have ha (j : ℕ) : B.heatParametrixCoefficientInTrivialization e j p = a j := by
     unfold heatParametrixCoefficientInTrivialization
     rw [hΦ, hJ]
@@ -268,7 +268,7 @@ theorem heatParametrixCoefficientInTrivialization_eventuallyEq
     have h := L.symm.continuous.continuousAt.tendsto.comp hΨ
     simpa only [map_zero] using h.congr' hψ.symm
   have hforw : Tendsto (Φ ∘ L) (𝓝 (0 : E)) (𝓝 p) := by
-    have hcont : Continuous Φ := (intrinsicFiber_smooth g hEnorm p).continuous
+    have hcont : Continuous Φ := (Intrinsic.intrinsicFiber_smooth g hEnorm p).continuous
     have h : Tendsto (Φ ∘ L) (𝓝 (0 : E)) (𝓝 (Φ (L 0))) :=
       (hcont.comp L.continuous).continuousAt
     simpa only [map_zero, hΦzero] using h
@@ -279,7 +279,7 @@ theorem heatParametrixCoefficientInTrivialization_eventuallyEq
   exact (hab k).trans (hraw k)
 
 theorem gradientFun_heatParametrixCoefficientInTrivialization_eventuallyEq
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
@@ -289,12 +289,12 @@ theorem gradientFun_heatParametrixCoefficientInTrivialization_eventuallyEq
   have h := B.heatParametrixCoefficientInTrivialization_eventuallyEq e hp h0 k
   filter_upwards [h.eventuallyEq_nhds] with q hq
   have hD := hq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ))
-  unfold gradientFun metricSharp mvfderiv
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp mvfderiv
   rw [hD, hq.eq_of_nhds]
   rfl
 
 theorem laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
@@ -302,22 +302,22 @@ theorem laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq
     laplacian (leviCivitaConnection g) g (B.heatParametrixCoefficientInTrivialization e k p) =ᶠ[𝓝 p]
       laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) := by
   let V : Set M := (normalChartAt g p).source ∩
-    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
+    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (GaussLemma.expMapC2Radius g p)
   have hV : IsOpen V :=
     ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hpV : p ∈ V := by
     refine ⟨normalChartAt_source g p, ?_⟩
-    change normalChartAt g p p ∈ Metric.ball (0 : E) (expMapC2Radius g p)
+    change normalChartAt g p p ∈ Metric.ball (0 : E) (GaussLemma.expMapC2Radius g p)
     rw [normalChartAt_centre]
-    exact Metric.mem_ball_self (expMapC2Radius_pos g p)
+    exact Metric.mem_ball_self (GaussLemma.expMapC2Radius_pos g p)
   have h := B.heatParametrixCoefficientInTrivialization_eventuallyEq e hp h0 k
   filter_upwards [h.eventuallyEq_nhds, hV.mem_nhds hpV] with q hq hqV
   have hs := (contMDiffOn_heatParametrixCoefficient g p k q hqV).contMDiffAt (hV.mem_nhds hqV)
   exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g (hs.congr_of_eventuallyEq hq) hs hq
 
 theorem heatParametrixCoefficientInTrivialization_succ_centre
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
@@ -331,28 +331,28 @@ theorem heatParametrixCoefficientInTrivialization_succ_centre
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 private theorem heatParametrixCoefficientInTrivialization_eqOn_fixed_of_domain
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
     {U : Set E} {Q : Set M} (hU : IsOpen U) (hstar : StarConvex ℝ 0 U)
     (hQ : IsOpen Q) (hQB : ∀ q ∈ Q, (p, q) ∈ B.dom)
     (hΦ : ContMDiffOn 𝓘(ℝ, E) I ∞
-      (fun v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) U)
+      (fun v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) U)
     (hΨ : ContMDiffOn I 𝓘(ℝ, E) ∞ (fun q => (e (B.inv (p, q))).2) Q)
     (hJ : ContDiffOn ℝ ∞ (fun v =>
-      paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
-        paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0) U)
+      paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
+        paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0) U)
     (hJpos : ∀ v ∈ U, 0 <
-      paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
-        paramDensity g (fun w => expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0)
-    (hΦQ : MapsTo (fun v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) U Q)
+      paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) v /
+        paramDensity g (fun w => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p w)) 0)
+    (hΦQ : MapsTo (fun v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)) U Q)
     (hΨU : MapsTo (fun q => (e (B.inv (p, q))).2) Q U) (k : ℕ) :
     EqOn (B.heatParametrixCoefficientInTrivialization e k p)
       (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
         (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) Q := by
   let L : E ≃L[ℝ] E := (e.continuousLinearEquivAt ℝ p hp).symm
-  let Φ : E → M := fun v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
+  let Φ : E → M := fun v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
   let Ψ : M → E := fun q => (e (B.inv (p, q))).2
   let J : E → ℝ := fun v => paramDensity g Φ v / paramDensity g Φ 0
   let Φ₀ : E → M := (B.fixed p).hom
@@ -360,15 +360,15 @@ private theorem heatParametrixCoefficientInTrivialization_eqOn_fixed_of_domain
   let J₀ : E → ℝ := fun v => paramDensity g Φ₀ v / paramDensity g Φ₀ 0
   have hΦeq : Φ = Φ₀ ∘ L := by
     funext v
-    exact congrArg (expMapIntrinsic g hEnorm p)
+    exact congrArg (Intrinsic.Geodesic.expMapIntrinsic g hEnorm p)
       ((congrFun (e.symm_continuousLinearEquivAt_eq (R := ℝ) hp) v).symm)
   have hΦ₀diff (v : E) : MDifferentiableAt 𝓘(ℝ, E) I Φ₀ v :=
-    (intrinsicFiber_smooth g hEnorm p).contMDiffAt.mdifferentiableAt (by simp)
+    (Intrinsic.intrinsicFiber_smooth g hEnorm p).contMDiffAt.mdifferentiableAt (by simp)
   have hJeq : J = J₀ ∘ L := by
     funext v
     change paramDensity g Φ v / paramDensity g Φ 0 = _
     rw [hΦeq]
-    exact paramDensity_ratio_comp_continuousLinearEquiv g L (hΦ₀diff _) (hΦ₀diff 0)
+    exact Analysis.Integration.Measure.paramDensity_ratio_comp_continuousLinearEquiv g L (hΦ₀diff _) (hΦ₀diff 0)
   have hΨeq : EqOn Ψ (L.symm ∘ Ψ₀) Q := by
     intro q hq
     have htotal : B.inv (p, q) =
@@ -390,7 +390,7 @@ private theorem heatParametrixCoefficientInTrivialization_eqOn_fixed_of_domain
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem exists_heatParametrixCoefficientInTrivialization_eqOn_fixed
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hc : c ∈ e.baseSet) :
@@ -400,11 +400,11 @@ theorem exists_heatParametrixCoefficientInTrivialization_eqOn_fixed
           (B.fixed z.1).hom (B.fixed z.1).inv
           (fun v => paramDensity g (B.fixed z.1).hom v /
             paramDensity g (B.fixed z.1).hom 0) k z.2) V := by
-  let Φ : M → E → M := fun p v => expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
+  let Φ : M → E → M := fun p v => Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (e.symmL ℝ p v)
   let Ψ : M → M → E := fun p q => (e (B.inv (p, q))).2
   let J : M → E → ℝ := fun p v => paramDensity g (Φ p) v / paramDensity g (Φ p) 0
   obtain ⟨W, hW, _, hWzero, hJpos, hJ⟩ :=
-    exists_contMDiffOn_paramDensity_ratio_expMapIntrinsic_trivialization g hEnorm e
+    Comparison.Volume.exists_contMDiffOn_paramDensity_ratio_expMapIntrinsic_trivialization g hEnorm e
   change ContMDiffOn (I.prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞ (Function.uncurry J) W at hJ
   obtain ⟨S, hS, hcS, r, hr, V, hV, hcV, hVB, hT, hTB, hRe,
       hF, hR, hFV, hRT, hleft, hright⟩ :=
@@ -444,7 +444,7 @@ theorem exists_heatParametrixCoefficientInTrivialization_eqOn_fixed
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem exists_contMDiffOn_heatParametrixCoefficientInCoordinates_fixed_prod
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ k : ℕ, ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
@@ -464,7 +464,7 @@ theorem exists_contMDiffOn_heatParametrixCoefficientInCoordinates_fixed_prod
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInCoordinates_fixed_prod
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ k : ℕ, ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
@@ -482,7 +482,7 @@ theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInCoordinates_fixe
   have ha : ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry a) V := hs k
   exact contMDiffOn_laplacian_leviCivita_prod_of_isOpen (IP := I) (f := a) g hV ha
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 end
 end
 
@@ -491,10 +491,10 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Heat.Parametrix
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 
@@ -504,15 +504,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ (χ : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ χ →
@@ -531,7 +531,7 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
               (fun v => paramDensity g (B.fixed z.1).hom v /
                 paramDensity g (B.fixed z.1).hom 0) k) z.2)| ≤ C ∧
           |g.inner z.2 (gradientFun g χ z.2)
-            (gradientFun g (branchEnergy g (B.fixed z.1)) z.2)| ≤ C := by
+            (gradientFun g (Inverse.branchEnergy g (B.fixed z.1)) z.2)| ≤ C := by
   obtain ⟨V, hV, hcV, hVB, ha⟩ :=
     B.exists_contMDiffOn_heatParametrixCoefficientInCoordinates_fixed_prod
   refine ⟨V, hV, hcV, hVB, ?_⟩
@@ -543,7 +543,7 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
   let b : M × M → ℝ := fun z =>
     g.inner z.2 (gradientFun g χ z.2) (gradientFun g (a z.1) z.2)
   let d : M × M → ℝ := fun z =>
-    g.inner z.2 (gradientFun g χ z.2) (gradientFun g (branchEnergy g (B.fixed z.1)) z.2)
+    g.inner z.2 (gradientFun g χ z.2) (gradientFun g (Inverse.branchEnergy g (B.fixed z.1)) z.2)
   have has : ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry a) V := ha k
   have hls : ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞ l V :=
     contMDiffOn_laplacian_leviCivita_prod_of_isOpen (IP := I) (f := a) g hV has
@@ -554,7 +554,7 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
       g hV hχs has
   have hds : ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞ d V :=
     contMDiffOn_inner_gradient_prod_of_isOpen (IP := I) (f := fun _ => χ)
-      (h := fun p => branchEnergy g (B.fixed p)) g hV hχs
+      (h := fun p => Inverse.branchEnergy g (B.fixed p)) g hV hχs
       (B.contMDiffOn_branchEnergy_fixed.mono hVB)
   let F : M × M → ℝ := fun z => |a z.1 z.2| + |l z| + |b z| + |d z|
   have hF : ContinuousOn F K :=
@@ -574,4 +574,4 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
   have h3 := abs_nonneg (d z)
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch

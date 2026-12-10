@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open _root_.Bundle _root_.DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open Filter Set
 open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -63,7 +63,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 namespace Perelman
 
-def PhiAlmostNonnegative (S : SolutionFamily (I := I) (M := M))
+def PhiAlmostNonnegative (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (W : Set Real) (Phi : Real → Real) : Prop :=
   ∀ t ∈ W, ∀ x : M,
     curvatureOperatorLowerBoundAt (I := I) (S.metric t) x
@@ -72,7 +72,7 @@ def PhiAlmostNonnegative (S : SolutionFamily (I := I) (M := M))
 
 omit [SigmaCompactSpace M] in
 theorem phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    (S : SolutionFamily (I := I) (M := M)) (W : Set Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (W : Set Real)
     (Phi : Real → Real) (hdim : Module.finrank Real E = 3) :
     PhiAlmostNonnegative (I := I) (M := M) S W Phi ↔
       ∀ t ∈ W, ∀ x : M,
@@ -107,7 +107,7 @@ theorem phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
 
 omit [SigmaCompactSpace M] in
 theorem neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
-    {S : SolutionFamily (I := I) (M := M)} {W : Set Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {W : Set Real}
     {Phi : Real → Real} (h : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     {t : Real} (ht : t ∈ W) {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) (i : Fin 3) :
@@ -142,7 +142,7 @@ private theorem nonempty_hamiltonIveyPinchingSet (K s : Real) :
 
 omit [SigmaCompactSpace M] in
 private theorem neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T K : Real} (hK : 0 < K)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T)
     {t : Real} (ht : t ∈ Set.Icc t0 (t0 + T)) (x : M) :
@@ -173,7 +173,7 @@ private theorem neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBo
 
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorRegionPropagationOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T K : Real} (hK : 0 < K)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     ∃ Phi : Real → Real, AdmissiblePinchingFunction Phi ∧
@@ -214,7 +214,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOpera
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorLowerBoundAt
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 ≤ T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
@@ -236,8 +236,8 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
     {a b : ℝ} (hab : a < b)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a b hab)) (hdim : Module.finrank ℝ E = 3) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen a b hab)) (hdim : Module.finrank ℝ E = 3) :
     ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
       PhiAlmostNonnegative S (Ico a b) Phi := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -246,7 +246,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
   have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (S.metric a) x
       ⟨S.rm04 a x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
         (S.metric a) x⟩ K := by
-    simpa only [SolutionFamily.rm04, metricRm04_apply] using hKbound
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hKbound
   obtain ⟨Phi0, hPhi0, hge⟩ := DifferentialGeometry.Analysis.exists_admissiblePinchingFunction_ge
     (psi := hamiltonIveyPinchingBound K)
     (MonotoneOn.mono (Monotone.monotoneOn (hamiltonIveyPinchingBound_monotone hK.le)
@@ -259,11 +259,11 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     S (Ico a b) (fun s => Phi0 s + K * Real.exp 3) hdim).mpr
   intro t ht x
   have hslab : Icc a (a + (t - a)) ⊆
-      (RealTimeInterval.closedOpen a b hab).carrier := by
+      (TimeInterval.RealTimeInterval.closedOpen a b hab).carrier := by
     intro s hs
     exact ⟨hs.1, by linarith [hs.2, ht.2]⟩
   have hreg : Ioo a (a + (t - a)) ⊆
-      (RealTimeInterval.closedOpen a b hab).regular := by
+      (TimeInterval.RealTimeInterval.closedOpen a b hab).regular := by
     intro s hs
     exact ⟨hs.1, by linarith [hs.2, ht.2]⟩
   have htt : t ∈ Icc a (a + (t - a)) := ⟨ht.1, by ring_nf; exact le_rfl⟩
@@ -284,7 +284,7 @@ variable [IsManifold I 1 M]
 
 omit [SigmaCompactSpace M] in
 theorem phiAlmostNonnegative_paraSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {tau Q : Real} (hQ : 0 < Q) {W : Set Real} {Phi : Real → Real}
     (h : PhiAlmostNonnegative (I := I) (M := M) S W Phi) :
     PhiAlmostNonnegative (I := I) (M := M) (parabolicSolution (I := I) S tau Q hQ)
@@ -311,7 +311,7 @@ theorem phiAlmostNonnegative_paraSolution
 
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_paraSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T K Q : Real} (hK : 0 < K) (hQ : 0 < Q)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     ∃ Phi : Real → Real, AdmissiblePinchingFunction (rescalePinchingFunction Q Phi) ∧

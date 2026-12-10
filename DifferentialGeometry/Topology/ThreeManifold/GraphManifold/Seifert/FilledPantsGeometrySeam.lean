@@ -50,10 +50,10 @@ set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Seam
 
@@ -315,4 +315,4 @@ theorem seamFwd_apex (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
 
 end Seam
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

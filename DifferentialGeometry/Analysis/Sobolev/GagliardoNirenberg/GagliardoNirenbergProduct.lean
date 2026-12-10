@@ -13,7 +13,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Integration
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg
 
 theorem integral_prod_le_of_gagliardo_nirenberg
     {X : Type*} [MeasurableSpace X] (μ : Measure X)
@@ -308,6 +308,6 @@ theorem integral_prod_le_of_gagliardo_nirenberg
             _ = Mbar ^ (7 * i) := e3
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) := e5
 
-end DifferentialGeometry.Analysis.Integration
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg
 
 end

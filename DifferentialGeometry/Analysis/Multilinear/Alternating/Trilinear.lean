@@ -9,9 +9,9 @@ public section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Alternating
+namespace DifferentialGeometry.Analysis.Multilinear.Alternating
+
+
 
 theorem trilinear_antisymm_of_coeff_antisymm
     {ι V : Type*} [Fintype ι] [AddCommGroup V] [Module ℝ V]
@@ -40,6 +40,6 @@ theorem trilinear_antisymm_of_coeff_antisymm
     _ = ∑ j, ∑ k, ∑ l,
             -((e.repr u i * e.repr w j * e.repr v k * R i j k l) • e l) := rfl
 
-end Alternating
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Multilinear.Alternating

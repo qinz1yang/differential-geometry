@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -19,9 +19,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_cutSpherePlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components)
-    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :

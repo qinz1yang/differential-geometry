@@ -10,16 +10,16 @@ noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
   {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
+  {neck : Neck.StaticCap.NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
 theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
@@ -28,7 +28,7 @@ theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
       ∀ a b w : ℝ, a * a = 1 → |b| + w ≤ δ⁻¹ →
-        ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞
+        ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞
           (fun p => a * postSliceHeight F n B h0 h1 p - b)
           (Set.range (postSliceChart F n B h0 h1)) ∧
         closure {p : (postStage F.observation s).Carrier |
@@ -39,8 +39,8 @@ theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
           |a * postSliceHeight F n B h0 h1 p - b| < w →
           3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
         (∀ p ∈ Set.range (postSliceChart F n B h0 h1),
-          |a * postSliceHeight F n B h0 h1 p - b| < w → ∀ v : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+          |a * postSliceHeight F n B h0 h1 p - b| < w → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
               (fun y => a * postSliceHeight F n B h0 h1 y - b) p v) ^ 2 ≤
             2 * (postSliceMetric F n B s).inner p v v) := by
   obtain ⟨d, hd, h⟩ := slice_band_estimates_center_post F n B hk hδ
@@ -60,7 +60,7 @@ theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
     rw [abs_mul, ha1, one_mul]
   obtain ⟨hC1, hC2, hC3⟩ := hC (a * b) w (by rw [hb]; exact hbw)
   have hm : ∀ p ∈ Set.range (postSliceChart F n B h0 h1),
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p := fun p hp =>
+      MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p := fun p hp =>
     ((hB p hp).contMDiffAt (hA.mem_nhds hp)).mdifferentiableAt (by simp)
   refine ⟨contMDiffOn_affine_height hB a b, ?_, ?_, ?_⟩
   · simpa only [hab] using hC1
@@ -69,7 +69,7 @@ theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
   · intro p hp hz v
     have := hC3 p hp (by rwa [hab] at hz) v
     rw [mfderiv_affine_height _ a b (hm p hp), mul_pow]
-    nlinarith [sq_nonneg ((show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+    nlinarith [sq_nonneg ((show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
       (postSliceHeight F n B h0 h1) p v))]
 
 theorem not_mem_level_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
@@ -78,7 +78,7 @@ theorem not_mem_level_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 4000
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       ∀ a b : ℝ, a * a = 1 → |b| + 20 ≤ δ⁻¹ →
       ∀ q : C(closedDisk, (postStage F.observation s).Carrier),
-        DiskSmoothInterior (E := ThreeSpace) q →
+        DiskSmoothInterior (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) q →
         (∀ θ : loopCircle, diskTrace q θ ∉
           closure {p : (postStage F.observation s).Carrier |
             p ∈ Set.range (postSliceChart F n B h0 h1) ∧
@@ -111,7 +111,7 @@ end Post
 
 section Level
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem neckSlab_fifty_eq_level (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :

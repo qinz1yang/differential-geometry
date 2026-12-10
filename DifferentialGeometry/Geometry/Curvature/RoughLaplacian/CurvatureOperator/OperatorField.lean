@@ -11,28 +11,22 @@ import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOpera
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -58,7 +52,7 @@ private noncomputable def pureRDirCLMTensor
      haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
      LinearMap.toContinuousLinearMap
       { toFun := fun v => riemannOp (tensorCov (I := I) g 0 m) x (B i x) v
-          ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x))
+          ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x))
         map_add' := fun v v' => by
           rw [map_add (riemannOp (tensorCov (I := I) g 0 m) x (B i x)) v v']; rfl
         map_smul' := fun c v => by
@@ -73,7 +67,7 @@ private lemma pureRDirCLMTensor_apply
     pureRDirCLMTensor (I := I) (M := M) g m B x τ v =
       ∑ i : Fin (Module.finrank ℝ E),
         riemannOp (tensorCov (I := I) g 0 m) x (B i x) v
-          ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x)) := by
+          ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x)) := by
   classical
   rw [pureRDirCLMTensor, sum_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -97,7 +91,7 @@ private theorem riemannOp_tensorCov_homNatural
     (Ξ : TensorRSSpace 0 m I x) (d : Tensor0SSpace 0 I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
         riemannOp (tensorCov (I := I) g 0 m) x v w Ξ) d =
-      riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x v w
+      riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x v w
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from Ξ) d) := by
   classical
   set X : Π y : M, TangentSpace I y := smoothExtensionTangent (I := I) x v with hX_def
@@ -117,11 +111,11 @@ private theorem riemannOp_tensorCov_homNatural
         (E := fun z : M => Tensor0SSpace m I z) y
         ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from Ξsec y) (dSec y))) :=
     ContMDiff.clm_bundle_apply (b := id) Ξsec.contMDiff dSec.contMDiff
-  have hhom := HomConnection.riemannSec_homBundle_apply_eq I M
+  have hhom := CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M
     (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z)
     (Tensor0SModel m ℝ E) (fun z : M => Tensor0SSpace m I z)
-    (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
-    (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ Ξsec dSec x
   have hzero := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ (fun b => dSec b) dSec.contMDiff x
@@ -129,7 +123,7 @@ private theorem riemannOp_tensorCov_homNatural
   have hOp := riemannOp_apply_smooth (cov := tensorCov (I := I) g 0 m)
     (X := X) (Y := Wfield) (Z := fun b => Ξsec b) (x := x) hX hW Ξsec.contMDiff
   have hEvalOp := riemannOp_apply_smooth
-    (cov := Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
+    (cov := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
     (X := X) (Y := Wfield)
     (Z := fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from Ξsec y)
       (dSec y)) (x := x) hX hW hΞd_smooth
@@ -144,19 +138,19 @@ private lemma covGradBundleEquiv_symm_apply_eq_curry
     (m : ℕ) (x : M)
     (τ : TensorRSSpace 0 (m + 1) I x) (w : TangentSpace I x) (d : Tensor0SSpace 0 I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-      ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ) w) d =
+      ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ) w) d =
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from τ) d) w := by
   apply tensor0SSpace_ext (𝕜 := ℝ) m x
   intro v'
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-        ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ) w) d) v' = _
-  rw [covGradBundleEquiv_symm_apply_eval (I := I) (M := M) 0 m x τ w d v']
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ) w) d) v' = _
+  rw [Reindexing.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) 0 m x τ w d v']
   change _ = Tensor0SSpace.eval
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from τ) d) w) v'
-  rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from τ) d) w v']
 
 omit [CompactSpace M] in
@@ -168,28 +162,28 @@ private lemma pureRDirCLMTensor_covGradEquiv_eval
     (v : Fin (m + 1) → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 m x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
             (pureRDirCLMTensor (I := I) (M := M) g m B x τ)) d) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
+          (riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (B i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from τ) d) (B i x)))
           (Matrix.vecTail v) := by
   classical
-  rw [covGradBundleEquiv_apply_eval (I := I) (M := M) 0 m x
+  rw [Reindexing.covGradBundleEquiv_apply_eval (I := I) (M := M) 0 m x
     (pureRDirCLMTensor (I := I) (M := M) g m B x τ) d v]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
         pureRDirCLMTensor (I := I) (M := M) g m B x τ (v 0)) d =
       (∑ i : Fin (Module.finrank ℝ E),
         riemannOp (tensorCov (I := I) g 0 m) x (B i x) (v 0)
-          ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x))) d from by
+          ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x))) d from by
     rw [pureRDirCLMTensor_apply (I := I) (M := M) g m B x τ (v 0)]]
   rw [sum_apply, Tensor0SSpace.eval_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [riemannOp_tensorCov_homNatural (I := I) (M := M) g m x (B i x) (v 0)
-    ((covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x)) d]
+    ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x).symm τ (B i x)) d]
   rw [covGradBundleEquiv_symm_apply_eq_curry (I := I) (M := M) m x τ (B i x) d]
 
 omit [CompactSpace M] in
@@ -200,18 +194,18 @@ private lemma pureREndoOpFibVal_eval
     (x : M) (S : Tensor0SSpace (m + 1) I x) (v : Fin (m + 1) → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 m x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
             (pureRDirCLMTensor (I := I) (M := M) g m B x
               (unitScalarRSLift (I := I) (M := M) x S)))
-          (unitZeroSec (I := I) (M := M) x)) v =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
+          (riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (B i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x S (B i x)))
           (Matrix.vecTail v) := by
   rw [pureRDirCLMTensor_covGradEquiv_eval (I := I) (M := M) g m B x
-    (unitScalarRSLift (I := I) (M := M) x S) (unitZeroSec (I := I) (M := M) x) v]
+    (unitScalarRSLift (I := I) (M := M) x S) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) v]
   rw [unitScalarRSLift_apply_unit (I := I) (M := M) x S]
 
 omit [CompactSpace M] in
@@ -220,10 +214,10 @@ private noncomputable def pureREndoOpFibFun
     (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M)
     (S : Tensor0SSpace (m + 1) I x) : Tensor0SSpace (m + 1) I x :=
   (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-    covGradBundleEquiv (I := I) (M := M) 0 m x
+    Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
       (pureRDirCLMTensor (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
         (unitScalarRSLift (I := I) (M := M) x S)))
-    (unitZeroSec (I := I) (M := M) x)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -254,7 +248,7 @@ private theorem pureREndoOpFibFun_add
             (smoothOrthoFrame (I := I) g x i x) from by
     rw [map_add (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x),
       add_apply]]
-  rw [map_add (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m
+  rw [map_add (riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m
     (leviCivitaConnection (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
     Tensor0SSpace.eval_add]
 
@@ -281,7 +275,7 @@ private theorem pureREndoOpFibFun_smul
           (smoothOrthoFrame (I := I) g x i x) from by
     rw [map_smul (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x),
       smul_apply]]
-  rw [map_smul (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m
+  rw [map_smul (riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m
     (leviCivitaConnection (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
     Tensor0SSpace.eval_smul, smul_eq_mul]
 
@@ -302,10 +296,10 @@ private lemma pureREndoOpFib_apply
     (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M) (S : Tensor0SSpace (m + 1) I x) :
     pureREndoOpFib (I := I) (M := M) g m x S =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) 0 m x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
           (pureRDirCLMTensor (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
             (unitScalarRSLift (I := I) (M := M) x S)))
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   rw [pureREndoOpFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     pureREndoOpFibFun]
 
@@ -332,7 +326,7 @@ private lemma pureRGenuineEndoFib_eq_comp
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
         pureRGenuineEndoFib (I := I) (M := M) g m W x) d =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) 0 m x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
           (pureRDirCLMTensor (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
             (W.toSection x))) d from by
     rw [pureRGenuineEndoFib, pureRFrozenEndoFib,
@@ -351,7 +345,7 @@ private lemma pureRGenuineEndoFib_eq_comp
   rw [pureRDirCLMTensor_covGradEquiv_eval (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
     (unitScalarRSLift (I := I) (M := M) x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from W.toSection x) d))
-    (unitZeroSec (I := I) (M := M) x) v]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) v]
   rw [unitScalarRSLift_apply_unit (I := I) (M := M) x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from W.toSection x) d)]
 
@@ -361,20 +355,20 @@ theorem pureRGenuineDiffOp_zero_succ_toSection_unit_eval
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
           (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) v =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
+          (riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (smoothOrthoFrame (I := I) g x i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from W.toSection x)
-                (unitZeroSec (I := I) (M := M) x))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (smoothOrthoFrame (I := I) g x i x)))
           (Matrix.vecTail v) := by
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
         (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W).toSection x) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) 0 m x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x
           (pureRDirCLMTensor (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
             (W.toSection x))) from by
     change (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
@@ -383,7 +377,7 @@ theorem pureRGenuineDiffOp_zero_succ_toSection_unit_eval
       pureRFrozenDirCLM_eq_pureRDirCLMTensor (I := I) (M := M) g m
         (smoothOrthoFrame (I := I) g x) W x]]
   rw [pureRDirCLMTensor_covGradEquiv_eval (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x) x
-    (W.toSection x) (unitZeroSec (I := I) (M := M) x) v]
+    (W.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) v]
 
 private theorem pureREndoOp_contMDiff (g : SmoothRiemannianMetric I M) (m : ℕ) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel (m + 1) (m + 1) ℝ E)) ∞
@@ -400,7 +394,7 @@ private theorem pureREndoOp_contMDiff (g : SmoothRiemannianMetric I M) (m : ℕ)
     ⟨unitScalarRSLiftCₛ (I := I) (M := M) Z, HasCompactSupport.of_compactSpace _⟩ with hWσ_def
   have hpt : ∀ x : M, pureREndoOpFib (I := I) (M := M) g m x (Z x) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
-        pureRGenuineEndoFib (I := I) (M := M) g m Wσ x) (unitZeroSec (I := I) (M := M) x) := by
+        pureRGenuineEndoFib (I := I) (M := M) g m Wσ x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
     intro x
     rw [pureREndoOpFib_apply (I := I) (M := M) g m x (Z x)]
     rw [pureRGenuineEndoFib, pureRFrozenEndoFib,
@@ -417,8 +411,8 @@ private theorem pureREndoOp_contMDiff (g : SmoothRiemannianMetric I M) (m : ℕ)
         (E := fun z : M => Tensor0SSpace (m + 1) I z) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from
           pureRGenuineEndoFib (I := I) (M := M) g m Wσ x)
-          (unitZeroSec (I := I) (M := M) x))) :=
-    ContMDiff.clm_bundle_apply (b := id) hWσ (unitZeroSec (I := I) (M := M)).contMDiff
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))) :=
+    ContMDiff.clm_bundle_apply (b := id) hWσ (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)).contMDiff
   refine heval.congr ?_
   intro x
   exact (congrArg (TotalSpace.mk' (Tensor0SModel (m + 1) ℝ E)
@@ -435,10 +429,10 @@ private lemma pureRGenuineEndoFib_linear_of_perturbation
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRGenuineEndoFib]
   rw [pureRFrozenEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  rw [← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
-    ← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
-    ← map_add (covGradBundleEquiv (I := I) (M := M) 0 m x)]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  rw [← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
+    ← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
+    ← map_add (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x)]
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [add_apply, smul_apply, smul_apply,
     pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply,
@@ -462,7 +456,7 @@ private lemma pureRGenuineEndoFib_local_of_perturbation
       pureRGenuineEndoFib (I := I) (M := M) g m W₂ x := by
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -527,9 +521,9 @@ theorem exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (g : SmoothRiemanni
     ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),
       ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),
         pureRGenuineDiffOp (I := I) (M := M) g 0 r W =
-          operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W := by
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W := by
   obtain ⟨hlinear, hlocal⟩ := pureRGenuineDiffOp_pointwise_linear_local (I := I) (M := M) g
-  obtain ⟨Φ, hΦ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorField_apply_eq_of_pointwise_linear_local
+  obtain ⟨Φ, hΦ⟩ := DifferentialGeometry.Geometry.Connection.OperatorField.exists_operatorField_apply_eq_of_pointwise_linear_local
     (I := I) (M := M) g (fun r W => pureRGenuineDiffOp (I := I) (M := M) g 0 r W)
     hlinear hlocal
   refine ⟨fun r => ?_, ?_⟩
@@ -538,7 +532,7 @@ theorem exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (g : SmoothRiemanni
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
-    rw [operatorFieldApplication_toSection]
+    rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
     exact hΦ r W x
 
 omit [I.Boundaryless] in
@@ -549,17 +543,17 @@ theorem exists_proportional_pureRGenuineDiffOp_highOrder (g : SmoothRiemannianMe
             ((pureRGenuineDiffOp (I := I) (M := M) g (p + 1) r W).toSection x) ≤
           kappaHigh p r * ∑ q ∈ Finset.range (p + 2),
             riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-              ((iteratedCovGrad g 0 r q W).toSection x) := by
+              ((CovariantGradient.iteratedCovGrad g 0 r q W).toSection x) := by
   classical
   obtain ⟨Φ₀, hΦ₀⟩ := exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g
   have hNF : ∀ (p r : ℕ),
-      IsIteratedCovGradNormalForm (I := I) (M := M) g (pureRGenuineDiffOp (I := I) (M := M) g) p
+      OperatorField.IsIteratedCovGradNormalForm (I := I) (M := M) g (pureRGenuineDiffOp (I := I) (M := M) g) p
         r :=
-    fun p => normalForm_of_base (I := I) (M := M) g
+    fun p => OperatorField.normalForm_of_base (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g)
       (covGrad_pureRGenuineDiffOp_eq (I := I) (M := M) g) Φ₀ hΦ₀ p
   choose kap hkap_nn hkap using fun p r =>
-    exists_jet_bound_of_normalForm (I := I) (M := M) g
+    OperatorField.exists_jet_bound_of_normalForm (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g) p r (hNF p r)
   refine ⟨fun p r => kap (p + 1) r, fun p r => hkap_nn (p + 1) r, fun p r W x => ?_⟩
   have h := hkap (p + 1) r W x
@@ -573,7 +567,7 @@ theorem exists_proportional_pureRGenuineDiffOp (g : SmoothRiemannianMetric I M) 
             ((pureRGenuineDiffOp (I := I) (M := M) g p r W).toSection x) ≤
           kappa p r * ∑ q ∈ Finset.range (p + 1),
             riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-              ((iteratedCovGrad g 0 r q W).toSection x) := by
+              ((CovariantGradient.iteratedCovGrad g 0 r q W).toSection x) := by
   classical
   obtain ⟨kappa0, hkappa0_nn, hkappa0⟩ :=
     exists_proportional_pureRFrozenFrameDiffOp_orderZero (I := I) (M := M) g

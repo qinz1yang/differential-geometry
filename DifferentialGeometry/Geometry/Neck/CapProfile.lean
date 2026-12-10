@@ -17,10 +17,10 @@ public import DifferentialGeometry.Analysis.Matrix.Continuity
 @[expose] public section
 
 open Set
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 noncomputable def transitionEnd : ℝ := standardCapShift + 1
 
@@ -251,4 +251,4 @@ theorem deriv_deriv_warpingFunction_nonpos {r : ℝ} (hr : 0 ≤ r) :
       (Real.sin_nonneg_of_mem_Icc ⟨angle_nonneg hr,
         (angle_le_pi_div_two r).trans (half_le_self Real.pi_pos.le)⟩) (sq_nonneg _)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

@@ -5,8 +5,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterizati
 public section
 
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul
+
 
 noncomputable section
 
@@ -41,21 +41,21 @@ theorem nabla_metric_two_term
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
-    nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' X
-        (metricTensorField (I := I) g) x
+    TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' X
+        (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
         (fun q : Fin 2 => if q = 0 then Y x else Z x) =
       g.inner x (((CovariantDerivative.difference cov cov' x) (Y x)) (X x)) (Z x) +
       g.inner x (Y x) (((CovariantDerivative.difference cov cov' x) (Z x)) (X x)) := by
-  have hsub := nabla0SFun_sub_cov_two (I := I) cov cov' X Y Z
-    (metricTensorField (I := I) g) x
-  have hzero := nabla_metric_zero (I := I) cov g hmc X x
+  have hsub := TensorNabla.Iterated.nabla0SFun_sub_cov_two (I := I) cov cov' X Y Z
+    (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
+  have hzero := MetricCompatibility.Tensor.nabla_metric_zero (I := I) cov g hmc X x
   rw [hzero] at hsub
-  let N := nabla0SFun 2 cov' X (metricTensorField (I := I) g) x
+  let N := TensorNabla.nabla0SFun 2 cov' X (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
   rw [show (0 - N) = 0 + -N by rw [sub_eq_add_neg], add_apply,
-    Tensor0SSpace.zero_apply, zero_add,
-    show -N = (-1 : ℝ) • N by rw [neg_one_smul], Tensor0SSpace.smul_apply,
+    TensorField.Tensor0SSpace.zero_apply, zero_add,
+    show -N = (-1 : ℝ) • N by rw [neg_one_smul], TensorField.Tensor0SSpace.smul_apply,
     neg_one_smul] at hsub
-  simp only [metricTensorField_apply, ite_true,
+  simp only [MetricCompatibility.Tensor.metricTensorField_apply, ite_true,
     show ((1 : Fin 2) = 0) = False from by simp, ite_false] at hsub
   exact neg_injective hsub
 
@@ -69,14 +69,14 @@ theorem koszul_difference
     (htf' : DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt (I := I) cov' x)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)) :
     g.inner x (((CovariantDerivative.difference cov cov' x) (Y x)) (X x)) (Z x) =
-      (1 / 2) * nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' X
-          (metricTensorField (I := I) g) x
+      (1 / 2) * TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' X
+          (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
           (fun q : Fin 2 => if q = 0 then Y x else Z x) +
-      (1 / 2) * nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' Y
-          (metricTensorField (I := I) g) x
+      (1 / 2) * TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' Y
+          (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
           (fun q : Fin 2 => if q = 0 then X x else Z x) -
-      (1 / 2) * nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' Z
-          (metricTensorField (I := I) g) x
+      (1 / 2) * TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov' Z
+          (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
           (fun q : Fin 2 => if q = 0 then X x else Y x) := by
   have h1 := nabla_metric_two_term (I := I) cov cov' g hmc X Y Z x
   have h2 := nabla_metric_two_term (I := I) cov cov' g hmc Y X Z x
@@ -92,5 +92,5 @@ theorem koszul_difference
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul

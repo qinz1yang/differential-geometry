@@ -12,11 +12,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,14 +23,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty
   [SigmaCompactSpace M] in
 def CurveShorteningLeastAreaAttainment (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M) : Prop :=
   ∀ t ∈ Ico a b, ∃ u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t),
-    DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t
+    DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty
   [SigmaCompactSpace M] in
@@ -41,7 +40,7 @@ def CurveShorteningLipschitzBoundaryIsotopy (B : RicciBackground (I := I) (M := 
     (∀ x : M, φ 0 x = x) ∧
     (∀ h : ℝ, Continuous (φ h)) ∧
     (∀ h : ℝ, 0 < h → t + h ≤ b →
-      ∀ θ : Surgery.Topology.Circle, φ h (γ t θ) = γ (t + h) θ) ∧
+      ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, φ h (γ t θ) = γ (t + h) θ) ∧
     ∀ h : ℝ, 0 < h → t + h ≤ b → ∃ L : ℝ≥0,
       ∀ x y : M, riemannianEDistOf (B.family.metric (t + h)) (φ h x) (φ h y) ≤
         (L : ℝ≥0∞) * riemannianEDistOf (B.family.metric t) x y
@@ -51,18 +50,18 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempt
 def CurveShorteningTransportedAreaVariation (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M) : Prop :=
   ∀ t ∈ Ico a b, ∀ u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t),
-    DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t →
+    DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t →
     ∀ φ : ℝ → M → M,
       (∀ x : M, φ 0 x = x) →
       (∀ h : ℝ, Continuous (φ h)) →
       (∀ h : ℝ, 0 < h → t + h ≤ b →
-        ∀ θ : Surgery.Topology.Circle, φ h (γ t θ) = γ (t + h) θ) →
+        ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, φ h (γ t θ) = γ (t + h) θ) →
       (∀ h : ℝ, 0 < h → t + h ≤ b → ∃ L : ℝ≥0,
         ∀ x y : M, riemannianEDistOf (B.family.metric (t + h)) (φ h x) (φ h y) ≤
           (L : ℝ≥0∞) * riemannianEDistOf (B.family.metric t) x y) →
-      ∃ c : ℝ, c ≤ -2 * Real.pi - scalarMinimum B.family t *
-            loopFamilyLeastArea B.family.metric γ t / 2 +
-            (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t ∧
+      ∃ c : ℝ, c ≤ -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t *
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t / 2 +
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t ∧
         Tendsto (fun h : ℝ =>
           (DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -
             DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map) / h)
@@ -102,17 +101,17 @@ theorem minimalDiskAreaVariation_of_attainment_and_areaVariation
 omit hNonempty [SigmaCompactSpace M] in
 theorem curveShorteningLeastAreaAttainment_of_plateauDiskDensity
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, IsContractibleLoop (γ t))
-    (hslice : ∀ t ∈ Ico a b, ∃ (u : Width.SmoothDisk (I := I) (Q := M))
-        (σ : Width.SmoothWeaklyMonotoneCircleMap),
-      (∀ θ : Surgery.Topology.Circle, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ t (σ.map θ)) ∧
-      ∀ v : Width.SmoothDisk (I := I) (Q := M),
-        (∀ θ : Surgery.Topology.Circle, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ t θ) →
+    (hslice : ∀ t ∈ Ico a b, ∃ (u : DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk (I := I) (Q := M))
+        (σ : DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap),
+      (∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ t (σ.map θ)) ∧
+      ∀ v : DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk (I := I) (Q := M),
+        (∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ t θ) →
           DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.map ≤
             DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) v.map)
     (hdensity : ∀ t ∈ Ico a b,
-      Width.PlateauDiskDensity (I := I) (Q := M) (B.family.metric t) (γ t)) :
+      DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDiskDensity (I := I) (Q := M) (B.family.metric t) (γ t)) :
     CurveShorteningLeastAreaAttainment (I := I) (M := M) B γ :=
   exists_diskCompetitor_diskArea_eq_loopFamilyLeastArea B γ hγ hctr hslice hdensity
 
@@ -125,9 +124,9 @@ theorem curveShorteningLeastAreaAttainment_constLoops
   have hD : DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t)
       (DifferentialGeometry.Geometry.Measure.constantDiskCompetitor (B.family.metric t) q).1.map = 0 :=
     DifferentialGeometry.Geometry.Measure.diskArea_const (B.family.metric t) q
-  have hA : loopFamilyLeastArea B.family.metric (fun _ => constantLoops q) t = 0 := by
-    change sInf (Geometry.Measure.Area.FreeLoop.competitorAreas (B.family.metric t) (constantLoops q)) = 0
-    exact Geometry.Measure.Area.FreeLoop.leastArea_const (B.family.metric t) q
+  have hA : DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (fun _ => constantLoops q) t = 0 := by
+    change sInf (DifferentialGeometry.Geometry.Measure.Area.competitorAreas (B.family.metric t) (constantLoops q)) = 0
+    exact DifferentialGeometry.Geometry.Measure.Area.leastArea_const (B.family.metric t) q
   rw [hD, hA]
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
@@ -149,18 +148,18 @@ theorem not_curveShorteningTransportedAreaVariation_of_eventually_eq
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
     {t : ℝ} (ht : t ∈ Ico a b)
     (hmin : ∃ u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t),
-      DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t)
+      DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t)
     (hiso : ∃ φ : ℝ → M → M,
       (∀ x : M, φ 0 x = x) ∧
       (∀ h : ℝ, Continuous (φ h)) ∧
       (∀ h : ℝ, 0 < h → t + h ≤ b →
-        ∀ θ : Surgery.Topology.Circle, φ h (γ t θ) = γ (t + h) θ) ∧
+        ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, φ h (γ t θ) = γ (t + h) θ) ∧
       ∀ h : ℝ, 0 < h → t + h ≤ b → ∃ L : ℝ≥0,
         ∀ x y : M, riemannianEDistOf (B.family.metric (t + h)) (φ h x) (φ h y) ≤
           (L : ℝ≥0∞) * riemannianEDistOf (B.family.metric t) x y)
-    (hth : -2 * Real.pi - scalarMinimum B.family t *
-        loopFamilyLeastArea B.family.metric γ t / 2 +
-        (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t < 0)
+    (hth : -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t *
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t / 2 +
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t < 0)
     (hz : ∀ (u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t)) (φ : ℝ → M → M),
       ∀ᶠ h in 𝓝[>] (0 : ℝ),
         DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -
@@ -176,9 +175,9 @@ theorem not_curveShorteningTransportedAreaVariation_of_eventually_eq
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem curveShorteningTransportedAreaVariation_of_eventually_eq_of_nonneg
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
-    (hRHS : ∀ t ∈ Ico a b, 0 ≤ -2 * Real.pi - scalarMinimum B.family t *
-        loopFamilyLeastArea B.family.metric γ t / 2 +
-        (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t)
+    (hRHS : ∀ t ∈ Ico a b, 0 ≤ -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t *
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t / 2 +
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t)
     (hz : ∀ t ∈ Ico a b, ∀ (u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t))
       (φ : ℝ → M → M),
       ∀ᶠ h in 𝓝[>] (0 : ℝ),

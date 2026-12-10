@@ -45,9 +45,8 @@ section
 
 noncomputable section
 
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 theorem isWeaklyMonotoneOnce_homeomorph (e : loopCircle ≃ₜ loopCircle) :
     IsWeaklyMonotoneOnce (⟨e, e.continuous⟩ : C(loopCircle, loopCircle)) := by
@@ -64,7 +63,7 @@ theorem isWeaklyMonotoneOnce_homeomorph (e : loopCircle ≃ₜ loopCircle) :
       rw [hp]
       ring
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 end
 

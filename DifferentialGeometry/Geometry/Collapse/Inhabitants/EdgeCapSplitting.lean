@@ -8,20 +8,17 @@ import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 set_option autoImplicit false
 noncomputable section
 open Bundle
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 open scoped Manifold ContDiff Topology
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def physicalLine (y : E2) (t : ℝ) : E3 := capProductCoordinates (t, y)
 theorem physicalLine_isometry (y : E2) : Isometry (physicalLine y) := by
@@ -34,15 +31,15 @@ theorem physicalLine_isometry (y : E2) : Isometry (physicalLine y) := by
     riemannianEDistOf_standardEuclideanMetric]
 
 theorem physicalLine_calibrated (y : E2) (t : ℝ) :
-    Comparison.Toponogov.lineCoordinate capExampleAxis (physicalLine y t) =
-      Comparison.Toponogov.lineCoordinate capExampleAxis (physicalLine y 0) + t := by
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis (physicalLine y t) =
+      DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis (physicalLine y 0) + t := by
   rw [← capExample_canonical_coord, ← capExample_canonical_coord]
   simp [physicalLine, capThreeCoord]
 
 theorem physical_squared_distance (y z : E2) (s t : ℝ) :
     dist (physicalLine y s) (physicalLine z t) ^ 2 = (s - t) ^ 2 +
       dist (physicalLine y 0) (physicalLine z 0) ^ 2 := by
-  have h := Comparison.Toponogov.sq_dist_calibrated_lines capExample_fourPoint
+  have h := DifferentialGeometry.Geometry.Comparison.sq_dist_calibrated_lines capExample_fourPoint
     capExample_axis_isometry (physicalLine_isometry y) (physicalLine_isometry z)
     (physicalLine_calibrated y) (physicalLine_calibrated z) s t
   simpa [← capExample_canonical_coord, physicalLine, capThreeCoord] using h
@@ -103,4 +100,4 @@ theorem capSurfaceMetricNorm : IsMetricNorm
     (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) :=
   isMetricNorm_of_smoothRiemannianMetric _
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

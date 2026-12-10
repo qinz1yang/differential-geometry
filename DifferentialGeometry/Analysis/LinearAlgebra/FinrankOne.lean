@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.LinearMap
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 theorem bijective_of_ne_zero_of_finrank_eq_one {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] (h : Module.finrank ℝ V = 1) {L : V →ₗ[ℝ] V} (hL : L ≠ 0) :
@@ -41,4 +41,4 @@ theorem finrank_range_eq_one_of_norm_ge {H : Type*} [NormedAddCommGroup H]
     exact sub_eq_zero.mp (abs_nonpos_iff.mp this)
   rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_self]
 
-end DifferentialGeometry.Analysis.LinearMap
+end DifferentialGeometry.Analysis.LinearAlgebra

@@ -13,7 +13,7 @@ public section
 open Set Filter Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 namespace DifferentialGeometry.Morse
 

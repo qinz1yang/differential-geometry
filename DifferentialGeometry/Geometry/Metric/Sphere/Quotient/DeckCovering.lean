@@ -20,24 +20,24 @@ variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
 
 noncomputable instance instMulActionDeckGroup (D : RoundSphereQuotient E n) :
     MulAction D.Γ (sphere (0 : E) 1) where
-  smul γ q := sphereDiffeo (n := n) (D.ρ γ) q
+  smul γ q := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) q
   one_smul q := by
     apply Subtype.ext
-    change (sphereDiffeo (n := n) (D.ρ 1)) q = (q : E)
-    simp only [sphereDiffeo_coe]
+    change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ 1)) q = (q : E)
+    simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
     rw [map_one]
     rfl
   mul_smul γ δ q := by
     apply Subtype.ext
-    change ((sphereDiffeo (n := n) (D.ρ (γ * δ))) q : E)
-      = ((sphereDiffeo (n := n) (D.ρ γ)) ((sphereDiffeo (n := n) (D.ρ δ)) q) : E)
-    simp only [sphereDiffeo_coe]
+    change ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ (γ * δ))) q : E)
+      = ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ δ)) q) : E)
+    simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
     rw [map_mul, LinearIsometryEquiv.coe_mul]
     rfl
 
 noncomputable instance instContinuousConstSMulDeckGroup (D : RoundSphereQuotient E n) :
     ContinuousConstSMul D.Γ (sphere (0 : E) 1) where
-  continuous_const_smul γ := (sphereDiffeo (n := n) (D.ρ γ)).contMDiff.continuous
+  continuous_const_smul γ := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)).contMDiff.continuous
 
 omit [NeZero n] in
 theorem proj_eq_iff_mem_orbit (D : RoundSphereQuotient E n)
@@ -171,7 +171,7 @@ theorem subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Metric.Sphere.Quotient
 
 theorem subsingleton_fundamentalGroup_sphereThree
     (x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
@@ -182,4 +182,4 @@ theorem subsingleton_fundamentalGroup_sphereThree
       (E := EuclideanSpace ℝ (Fin 4)) (n := 3) (by norm_num)
   exact inferInstance
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Metric.Sphere.Quotient

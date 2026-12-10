@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
@@ -19,9 +19,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_linked_records_of_prepared_chain
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t) :

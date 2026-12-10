@@ -15,11 +15,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 universe u uE uH
 
@@ -35,7 +35,7 @@ theorem exists_smooth_sectional_nonneg_of_finite_metric [ConnectedSpace M]
     (hsec : ∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 := by
   obtain ⟨gSeq, B, ε, gRef, Λ, hRm, hε, hεlim, hsecε, hΛ, hbil, -⟩ :=
-    exists_smooth_approximants_of_sectional_nonneg g hn hsec
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_of_sectional_nonneg g hn hsec
   obtain ⟨d₀, v₀, hv₀, huni⟩ := exists_uniform_diam_volume_of_bilipschitz (I := I) gRef hΛ
   have hdiam : ∀ k (x y : M), riemannianEDistOf (gSeq k) x y ≤ ENNReal.ofReal d₀ :=
     fun k => (huni (gSeq k) (hbil k)).1
@@ -46,7 +46,7 @@ theorem exists_smooth_sectional_nonneg_of_finite_metric [ConnectedSpace M]
   set Bs : ℝ := Real.sqrt (2 * B ^ 2 + 1) with hBs
   have hBpos : 0 < Bs := Real.sqrt_pos.mpr (by positivity)
   have hcurv : ∀ k t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S ((F k).S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S ((F k).S.metric t) x 4
         (metricRm04 ((F k).S.metric t) x)) ≤ Bs := fun k t ht => (hF k t ht).1
   have hhalf : T / 2 ∈ Icc 0 T := ⟨by linarith, by linarith⟩
   obtain ⟨hcomplete, -, ⟨hgeom⟩, ⟨hinj⟩⟩ :=
@@ -72,24 +72,23 @@ theorem exists_smooth_sectional_nonneg_of_chart_numerator_nonneg [ConnectedSpace
     (hdim : Module.finrank ℝ E = 3) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnum : ∀ q x : M, x ∈ (extChartAt I q).source → ∀ V W : E,
-      0 ≤ DifferentialGeometry.Analysis.coefficientRm04 (chartCoeff g q) (extChartAt I q x)
+      0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q x)
         V W W V) :
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
   exists_smooth_sectional_nonneg_of_finite_metric hdim hn g
-    ((sectionalCurvature_nonneg_iff_chart_numerator_nonneg (g := g) hn).2 hnum)
+    ((DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.sectionalCurvature_nonneg_iff_chart_numerator_nonneg (g := g) hn).2 hnum)
 
 theorem exists_smooth_sectional_nonneg_of_smooth [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
   exists_smooth_sectional_nonneg_of_finite_metric hdim (by simp) g
-    (sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
+    (DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.MetricSmoothing
 
 universe v
 
@@ -99,7 +98,7 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2 (W : CompactCar
       (TangentSpace W.model : W.Carrier → Type _))
     (hsec : ∀ x (v w : TangentSpace W.model x), 0 ≤ g.sectionalCurvature x v w) :
     ∃ h : SmoothRiemannianMetric W.model W.Carrier, SectionalBoundedBelow h 0 :=
-  DifferentialGeometry.Geometry.MetricSmoothing.exists_smooth_sectional_nonneg_of_metric2
+  DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.exists_smooth_sectional_nonneg_of_metric2
     finrank_euclideanSpace_fin g hsec
 
 theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_kind_closed

@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private theorem doublePort_relation {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
     [Nonempty C.Carrier] [Nonempty D.Carrier] {n : ℕ}
-    {E : BoundaryTori C 1} {F : BoundaryTori D (n + 1)}
+    {E : Geometrization.GraphPresentation.BoundaryTori C 1} {F : Geometrization.GraphPresentation.BoundaryTori D (n + 1)}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     {hf : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -45,7 +45,7 @@ private theorem doublePort_relation {C D : CompactCarrier.{u}}
     x' = y' ∨ ∃ t : Torus,
       (x' = Sum.inl (E.torusMap 0 t) ∧ y' = Sum.inr (F.torusMap 0 (f t))) ∨
       (y' = Sum.inl (E.torusMap 0 t) ∧ x' = Sum.inr (F.torusMap 0 (f t)))
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -57,7 +57,7 @@ private theorem doublePort_relation {C D : CompactCarrier.{u}}
 private theorem doublePort_left {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
     [Nonempty C.Carrier] [Nonempty D.Carrier] {n : ℕ}
-    {E : BoundaryTori C 1} {F : BoundaryTori D (n + 1)}
+    {E : Geometrization.GraphPresentation.BoundaryTori C 1} {F : Geometrization.GraphPresentation.BoundaryTori D (n + 1)}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     {hf : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -71,7 +71,7 @@ private theorem doublePort_left {C D : CompactCarrier.{u}}
 private theorem doublePort_right {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
     [Nonempty C.Carrier] [Nonempty D.Carrier] {n : ℕ}
-    {E : BoundaryTori C 1} {F : BoundaryTori D (n + 1)}
+    {E : Geometrization.GraphPresentation.BoundaryTori C 1} {F : Geometrization.GraphPresentation.BoundaryTori D (n + 1)}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     {hf : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -85,7 +85,7 @@ private theorem doublePort_right {C D : CompactCarrier.{u}}
 private theorem doublePort_cross {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
     [Nonempty C.Carrier] [Nonempty D.Carrier] {n : ℕ}
-    {E : BoundaryTori C 1} {F : BoundaryTori D (n + 1)}
+    {E : Geometrization.GraphPresentation.BoundaryTori C 1} {F : Geometrization.GraphPresentation.BoundaryTori D (n + 1)}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     {hf : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -103,16 +103,16 @@ variable (C0 C1 W X0 X1 N : CompactCarrier.{u})
   (hX1 : X1.kind = .withBoundary) (hN : N.kind = .withBoundary)
   [Nonempty C0.Carrier] [Nonempty C1.Carrier] [Nonempty W.Carrier]
   [Nonempty X0.Carrier] [Nonempty X1.Carrier] [Nonempty N.Carrier]
-  (Γ0 : BoundaryTori C0 1) (Γ1 : BoundaryTori C1 1) (ΓR : BoundaryTori C1 1)
-  (hΓ1 : ∀ t, Γ1.torusMap 0 t = ΓR.torusMap 0 t) (EW : BoundaryTori W 2)
-  (F0 : BoundaryTori X0 1) (F1 : BoundaryTori X1 1)
+  (Γ0 : Geometrization.GraphPresentation.BoundaryTori C0 1) (Γ1 : Geometrization.GraphPresentation.BoundaryTori C1 1) (ΓR : Geometrization.GraphPresentation.BoundaryTori C1 1)
+  (hΓ1 : ∀ t, Γ1.torusMap 0 t = ΓR.torusMap 0 t) (EW : Geometrization.GraphPresentation.BoundaryTori W 2)
+  (F0 : Geometrization.GraphPresentation.BoundaryTori X0 1) (F1 : Geometrization.GraphPresentation.BoundaryTori X1 1)
   (u0 : C(X0.Carrier, W.Carrier)) (u1 : C(X1.Carrier, W.Carrier))
   (f0 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hrFirst : ReversesBoundaryOrientation (withBoundarySum C0 W hC0 hW)
     (boundaryPortLeftCollar C0 W hC0 hW Γ0)
     (fun p => boundaryPortRightCollar C0 W hC0 hW EW 0 (f0 p.1, p.2)))
 variable (eFirst : Quotient (boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).gluing.setoid ≃ₜ
-  N.Carrier) (EN : BoundaryTori N 1)
+  N.Carrier) (EN : Geometrization.GraphPresentation.BoundaryTori N 1)
   (hENzero : ∀ t, EN.torusMap 0 t = eFirst ((boundaryPortPairing C0 W hC0 hW Γ0 EW f0
     hrFirst).quotientMap (Sum.inr (EW.torusMap 1 t))))
   (g : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)

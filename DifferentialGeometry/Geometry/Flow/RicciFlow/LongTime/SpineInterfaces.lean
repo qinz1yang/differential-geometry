@@ -5,13 +5,12 @@ public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology Manifold ContDiff
 
@@ -22,10 +21,10 @@ universe u
 section Antitone
 
 variable {pBase : CutoffParameters} {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exists_antitone_eq_chainDiagonal_neckRadius
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) :
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) :
     ∃ q₀ : CutoffParameters, AntitoneOn q₀.neckRadius (Ici 0) ∧
       ∀ t : ℝ, 0 ≤ t → (chainDiagonal S).neckRadius t = q₀.neckRadius t := by
   have hctl := S.exists_surgery_with_spatial_control
@@ -35,7 +34,7 @@ theorem exists_antitone_eq_chainDiagonal_neckRadius
   exact h.symm
 
 theorem chainDiagonal_neckRadius_antitone
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) :
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) :
     AntitoneOn (chainDiagonal S).neckRadius (Ici 0) := by
   obtain ⟨q₀, hanti, heq⟩ := exists_antitone_eq_chainDiagonal_neckRadius S
   intro s hs t ht hst
@@ -43,7 +42,7 @@ theorem chainDiagonal_neckRadius_antitone
   exact hanti hs ht hst
 
 theorem neckRadius_antitone_of_chainDiagonal
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t) :
     AntitoneOn q.neckRadius (Ici 0) := by
@@ -52,7 +51,7 @@ theorem neckRadius_antitone_of_chainDiagonal
   exact chainDiagonal_neckRadius_antitone S hs ht hst
 
 theorem seed_guard_late_or_native_of_chainDiagonal
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
     {t r : ℕ → ℝ} (ht : ∀ n, 0 ≤ t n)

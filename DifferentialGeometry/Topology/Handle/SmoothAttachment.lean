@@ -10,27 +10,27 @@ public section
 open Set Topology Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Handle
 
 open DifferentialGeometry.Topology.Manifold.Attachment (adjunctionLower_injective
   adjunctionCell_eq_lower_iff adjunction_inclusions_cover adjunction_t2Space
   isClosedEmbedding_adjunctionLower isClosedEmbedding_adjunctionCell)
 
 theorem continuousOn_toHalfSpace :
-    ContinuousOn toHalfSpace {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
+    ContinuousOn PiecewiseLinear.toHalfSpace {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
   refine (Topology.IsEmbedding.subtypeVal
     (p := fun x : EuclideanSpace ℝ (Fin 3) => 0 ≤ x 0)).isInducing.continuousOn_iff.mpr ?_
-  exact continuousOn_id.congr fun v hv => toHalfSpace_val hv
+  exact continuousOn_id.congr fun v hv => PiecewiseLinear.toHalfSpace_val hv
 
 theorem contMDiffAt_toHalfSpace_comp {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {I : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {g : N → EuclideanSpace ℝ (Fin 3)} {x : N}
     (hg : ContMDiffAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ g x)
     (hpos : ∀ᶠ x' in 𝓝 x, 0 ≤ g x' 0) :
-    ContMDiffAt I (𝓡∂ 3) ∞ (fun x' => toHalfSpace (g x')) x := by
-  have heq : (fun x' => (toHalfSpace (g x')).val) =ᶠ[𝓝 x] g := by
+    ContMDiffAt I (𝓡∂ 3) ∞ (fun x' => PiecewiseLinear.toHalfSpace (g x')) x := by
+  have heq : (fun x' => (PiecewiseLinear.toHalfSpace (g x')).val) =ᶠ[𝓝 x] g := by
     filter_upwards [hpos] with x' hx'
-    exact toHalfSpace_val hx'
+    exact PiecewiseLinear.toHalfSpace_val hx'
   rw [contMDiffAt_iff_target]
   refine ⟨?_, ?_⟩
   · refine (Topology.IsEmbedding.subtypeVal
@@ -45,20 +45,20 @@ theorem exists_openPartialHomeomorph_of_modelChart {X Z : Type*} [TopologicalSpa
     (hΓγ : ∀ x ∈ C, Γ (γ x) = x) (hγΓ : ∀ p ∈ W, γ (Γ p) = p) {D : Set Z} (hD : IsOpen D)
     {Tg : Set (EuclideanHalfSpace 3)} (hTg : IsOpen Tg) {ζ : Z → EuclideanSpace ℝ (Fin 3)}
     {ζinv : EuclideanSpace ℝ (Fin 3) → Z}
-    (hζ : ∀ p ∈ D, p ∈ W → 0 ≤ ζ p 0 ∧ toHalfSpace (ζ p) ∈ Tg)
+    (hζ : ∀ p ∈ D, p ∈ W → 0 ≤ ζ p 0 ∧ PiecewiseLinear.toHalfSpace (ζ p) ∈ Tg)
     (hζinv : ∀ y ∈ Tg, ζinv y.val ∈ D ∧ ζinv y.val ∈ W)
     (hleft : ∀ p ∈ D, p ∈ W → ζinv (ζ p) = p) (hright : ∀ y ∈ Tg, ζ (ζinv y.val) = y.val)
     (hζc : ContinuousOn ζ (D ∩ W))
     (hζinvc : ContinuousOn (fun y : EuclideanHalfSpace 3 => ζinv y.val) Tg) :
     ∃ κ : OpenPartialHomeomorph X (EuclideanHalfSpace 3), κ.source = C ∩ γ ⁻¹' D ∧
-      κ.target = Tg ∧ (∀ x, κ x = toHalfSpace (ζ (γ x))) ∧ ∀ y, κ.symm y = Γ (ζinv y.val) := by
-  have hto : ContinuousOn (fun x => toHalfSpace (ζ (γ x))) (C ∩ γ ⁻¹' D) := by
+      κ.target = Tg ∧ (∀ x, κ x = PiecewiseLinear.toHalfSpace (ζ (γ x))) ∧ ∀ y, κ.symm y = Γ (ζinv y.val) := by
+  have hto : ContinuousOn (fun x => PiecewiseLinear.toHalfSpace (ζ (γ x))) (C ∩ γ ⁻¹' D) := by
     have h1 : ContinuousOn (fun x => ζ (γ x)) (C ∩ γ ⁻¹' D) :=
       hζc.comp (hγc.mono inter_subset_left) fun x hx => ⟨hx.2, hγW hx.1⟩
     exact continuousOn_toHalfSpace.comp h1 fun x hx => (hζ _ hx.2 (hγW hx.1)).1
   have hinv : ContinuousOn (fun y : EuclideanHalfSpace 3 => Γ (ζinv y.val)) Tg :=
     hΓc.comp hζinvc fun y hy => (hζinv y hy).2
-  refine ⟨{ toFun := fun x => toHalfSpace (ζ (γ x))
+  refine ⟨{ toFun := fun x => PiecewiseLinear.toHalfSpace (ζ (γ x))
             invFun := fun y => Γ (ζinv y.val)
             source := C ∩ γ ⁻¹' D
             target := Tg
@@ -71,11 +71,11 @@ theorem exists_openPartialHomeomorph_of_modelChart {X Z : Type*} [TopologicalSpa
               exact h1
             left_inv' := fun x hx => by
               obtain ⟨h0, -⟩ := hζ _ hx.2 (hγW hx.1)
-              rw [toHalfSpace_val h0, hleft _ hx.2 (hγW hx.1), hΓγ x hx.1]
+              rw [PiecewiseLinear.toHalfSpace_val h0, hleft _ hx.2 (hγW hx.1), hΓγ x hx.1]
             right_inv' := fun y hy => by
               obtain ⟨-, h2⟩ := hζinv y hy
               rw [hγΓ _ h2, hright y hy]
-              exact Subtype.ext (toHalfSpace_val y.2)
+              exact Subtype.ext (PiecewiseLinear.toHalfSpace_val y.2)
             open_source := hγc.isOpen_inter_preimage hC hD
             open_target := hTg
             continuousOn_toFun := hto
@@ -271,7 +271,7 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
     {J : Type} (D : J → Set Z) (hD : ∀ j, IsOpen (D j))
     (Tg : J → Set (EuclideanHalfSpace 3)) (hTg : ∀ j, IsOpen (Tg j))
     (ζ : J → Z → EuclideanSpace ℝ (Fin 3)) (ζinv : J → EuclideanSpace ℝ (Fin 3) → Z)
-    (hζ : ∀ j, ∀ p ∈ D j, p ∈ range Ext ∪ O → 0 ≤ ζ j p 0 ∧ toHalfSpace (ζ j p) ∈ Tg j)
+    (hζ : ∀ j, ∀ p ∈ D j, p ∈ range Ext ∪ O → 0 ≤ ζ j p 0 ∧ PiecewiseLinear.toHalfSpace (ζ j p) ∈ Tg j)
     (hζinv : ∀ j, ∀ y ∈ Tg j, ζinv j y.val ∈ D j ∧ ζinv j y.val ∈ range Ext ∪ O)
     (hleft : ∀ j, ∀ p ∈ D j, p ∈ range Ext ∪ O → ζinv j (ζ j p) = p)
     (hright : ∀ j, ∀ y ∈ Tg j, ζ j (ζinv j y.val) = y.val)
@@ -291,7 +291,7 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
       hθs.continuousOn hΘs.continuousOn
   have hchart : ∀ j, ∃ κ : OpenPartialHomeomorph (AdjunctionSpace i ψ) (EuclideanHalfSpace 3),
       κ.source = (range (adjunctionCell i ψ) ∪ adjunctionLower ψ '' V) ∩ γ ⁻¹' D j ∧
-      κ.target = Tg j ∧ (∀ x, κ x = toHalfSpace (ζ j (γ x))) ∧
+      κ.target = Tg j ∧ (∀ x, κ x = PiecewiseLinear.toHalfSpace (ζ j (γ x))) ∧
       ∀ y, κ.symm y = Γ (ζinv j y.val) := fun j =>
     exists_openPartialHomeomorph_of_modelChart hCopen hγcont hΓcont hγW hΓC hΓγ hγΓ (hD j)
       (hTg j) (hζ j) (hζinv j) (hleft j) (hright j) (hζc j) (hζinvc j)
@@ -395,7 +395,7 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
         rw [hκs, hκi, mem_inter_iff, mem_preimage, hγΓ _ h3] at h4
         exact ⟨h1, h2, h4.2, h3⟩
       have hval : ∀ y' ∈ ((κ j).symm.trans (κ k)).source,
-          ((κ j).symm.trans (κ k)) y' = toHalfSpace (ζ k (ζinv j y'.val)) := by
+          ((κ j).symm.trans (κ k)) y' = PiecewiseLinear.toHalfSpace (ζ k (ζinv j y'.val)) := by
         intro y' hy'
         obtain ⟨-, -, -, h3⟩ := hsrc y' hy'
         rw [OpenPartialHomeomorph.coe_trans, Function.comp_apply, hκf, hκi, hγΓ _ h3]
@@ -425,7 +425,7 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
     have hmD' : θ m ∈ D j := by
       rw [mem_preimage, hγl] at hmD
       exact hmD
-    have hfun : (fun m => κ j (adjunctionLower ψ m)) = fun m => toHalfSpace (ζ j (θ m)) := by
+    have hfun : (fun m => κ j (adjunctionLower ψ m)) = fun m => PiecewiseLinear.toHalfSpace (ζ j (θ m)) := by
       funext m'
       rw [hκf, hγl]
     rw [hfun]
@@ -486,7 +486,7 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
     rw [frontier_range_modelWithCornersEuclideanHalfSpace] at h1
     have hval : (𝓡∂ 3) (κ j (adjunctionCell i ψ b)) = ζ j (Ext b) := by
       rw [hκf, hγc]
-      exact toHalfSpace_val (hζ j _ hj (Or.inl ⟨b, rfl⟩)).1
+      exact PiecewiseLinear.toHalfSpace_val (hζ j _ hj (Or.inl ⟨b, rfl⟩)).1
     rw [hval] at h1
     rw [h1, ← hFr j b hj]
     exact ⟨fun h => h.symm, fun h => h.symm⟩
@@ -521,4 +521,4 @@ theorem isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding
       · intro hb
         exact Or.inl ⟨m, ⟨hb, hm⟩, rfl⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Handle

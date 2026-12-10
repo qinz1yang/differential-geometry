@@ -16,16 +16,18 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase
-  ancientTimeInterval)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase)
+open DifferentialGeometry.Geometry.Neck (ancientTimeInterval)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,14 +43,14 @@ theorem exists_slow_level
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
             (ϱ / Real.sqrt (R n)) →
           ENNReal.ofReal (κ * ϱ ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ)
     (M : ℕ → ℝ) (hM : Tendsto M atTop atTop) :
@@ -56,14 +58,14 @@ theorem exists_slow_level
     ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
         (m n / Real.sqrt (R n)),
     ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - m n / R n ≤ v →
-    ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+    ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
       ((H n).activeStage_mono hvt) x,
     ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ m n →
       (H n).isParabolicallyRmControlledBall v
         (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
         (ϱ / Real.sqrt (R n)) →
       ENNReal.ofReal (κ * ϱ ^ 3) ≤
-        Geometry.Collapse.ballVolume
+        DifferentialGeometry.Geometry.Measure.ballVolume
           (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ := by
   have hk1 : ∀ k : ℕ, (0 : ℝ) < (k : ℝ) + 1 := fun k => by positivity
@@ -71,14 +73,14 @@ theorem exists_slow_level
     ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
         (a / Real.sqrt (R n)),
     ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - a / R n ≤ v →
-    ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+    ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
       ((H n).activeStage_mono hvt) x,
     ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ a →
       (H n).isParabolicallyRmControlledBall v
         (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
         (ϱ / Real.sqrt (R n)) →
       ENNReal.ofReal (κ * ϱ ^ 3) ≤
-        Geometry.Collapse.ballVolume
+        DifferentialGeometry.Geometry.Measure.ballVolume
           (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ
   have hP : ∀ k : ℕ, ∀ᶠ n in atTop, P ((k : ℝ) + 1) n :=
@@ -107,14 +109,14 @@ theorem exists_tracedKappa_le
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
             (ϱ / Real.sqrt (R n)) →
           ENNReal.ofReal (κ * ϱ ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ)
     (σ : ℕ → ℝ) (hσ : Tendsto (fun n => σ n * Real.sqrt (R n)) atTop atTop) :
@@ -124,13 +126,13 @@ theorem exists_tracedKappa_le
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
   obtain ⟨m, hm, hmM, hev⟩ := exists_slow_level hK _ hσ
   have hsR : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
@@ -158,22 +160,22 @@ theorem exists_tracedKappa_le
       rw [mul_div_cancel_left₀ _ (hsR n).ne']
       exact hball
     have h := hn x hx' v hvt hv' tr (Real.sqrt (R n) * r'') (mul_pos (hsR n) hr0) hϱ hball'
-    have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    exact (Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+    have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+    exact (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem exists_tracedKappa_of_kseq
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
             (ϱ / Real.sqrt (R n)) →
           ENNReal.ofReal (κ * ϱ ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ) :
     ∃ ρnc : ℕ → ℝ, Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧
@@ -181,13 +183,13 @@ theorem exists_tracedKappa_of_kseq
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
   have hsR : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
   have hσ : Tendsto (fun n : ℕ => ((n : ℝ) + 1) / Real.sqrt (R n) * Real.sqrt (R n))
@@ -211,7 +213,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
       ∀ {r₀ w : ℝ}, 0 < r₀ → 0 < w →
       (∀ᶠ n in atTop,
         ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
             ((H n).stageMetric ((H n).activeStage (t n)) (t n))
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
               (r₀ / Real.sqrt (R n)))) →
@@ -220,14 +222,14 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
           ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
               (D / Real.sqrt (R n)),
           ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - B / R n ≤ v →
-          ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+          ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
             ((H n).activeStage_mono hvt) x,
           ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
             (H n).isParabolicallyRmControlledBall v
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
               (ϱ / Real.sqrt (R n)) →
             ENNReal.ofReal (κ * ϱ ^ 3) ≤
-              Geometry.Collapse.ballVolume
+              DifferentialGeometry.Geometry.Measure.ballVolume
                 (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
                 (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -235,7 +237,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
@@ -250,7 +252,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
         (v : ℝ) < t n → (H n).time ((H n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) →
@@ -262,7 +264,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
         (v : ℝ) < t n → (H n).time ((H n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           qcan n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) →
@@ -271,19 +273,19 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
             (Iic (v : ℝ)) v| ≤
             Ctime * metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ^ 2) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     (∃ (f : ℕ → ℕ), StrictMono f ∧
-      ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (_ : PointedRiemannianConvergenceMaps X P f)
-        (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
-        IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
-        PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
+      ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (_ : Convergence.PointedRiemannianConvergenceMaps X P f)
+        (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.M)
+        (hG : IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) ancientTimeInterval),
+        IsAncientKappaSolution (κ / 250 / 30 ^ 3) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) ∧
+        PointedFlowScalarAtBase (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i)) := by
   obtain ⟨epsW, hepsW, hB⟩ :=
@@ -297,6 +299,6 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
   exact hB' H t y R hR hscal hRlim htraced hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch
     hqs hqcan hwit hderiv
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

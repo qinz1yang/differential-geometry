@@ -15,7 +15,7 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
 private theorem contDiff_multilinearMap_eval
@@ -146,8 +146,8 @@ theorem ContMDiff.multilinearSection_apply
     (T := fun x => T x) (hT := T.contMDiff x0)
     (v := fun i x => v i x) (hv := fun i => (v i).contMDiff x0)
 
-namespace DifferentialGeometry
-namespace TensorMultilinear
+namespace DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -1275,7 +1275,7 @@ theorem contMDiff_section_apply_prod {n : ℕ}
   intro p₀
   exact contMDiffAt_section_apply_prod T (hT p₀) v (fun i => hv i p₀)
 
-end TensorMultilinear
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 end

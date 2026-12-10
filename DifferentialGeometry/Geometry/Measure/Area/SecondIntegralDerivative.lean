@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -124,8 +124,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem hasDerivAt_deriv_diskArea_metric_integral
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     (hi : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
     {t₀ : ℝ} (ht₀ : t₀ ∈ D.regular) :
@@ -184,27 +184,27 @@ theorem hasDerivAt_deriv_diskArea_compactSupportFlow_integral [T2Space M]
           deriv (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z)) t₀) t₀ := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
-  let D := RealTimeInterval.univ 0
-  have hg : MetricFamilySmoothOn D (fun _ : ℝ => g) :=
-    metricFamilySmoothOn_stationary g D
-  have hG : MetricFamilySmoothOn D (fun t => Diffeomorph.pullbackMetric g (Φ t)) :=
+  let D := Analysis.TimeInterval.RealTimeInterval.univ 0
+  have hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun _ : ℝ => g) :=
+    DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g D
+  have hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) :=
     metricFamilySmoothOn_parameterPullback hg isOpen_univ
       (Diffeomorph.contMDiff_compactSupportFlow X hX hXc).contMDiffOn
       D rfl (fun _ _ => ⟨mem_univ _, mem_univ _⟩)
   have hh := hasDerivAt_deriv_diskArea_metric_integral hu hG hi (t₀ := t₀) (mem_univ t₀)
-  have harea : (fun t => riemannianDiskArea (Diffeomorph.pullbackMetric g (Φ t)) u) =
+  have harea : (fun t => riemannianDiskArea (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) u) =
       (fun t => riemannianDiskArea g
         ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u)) :=
     funext (fun t => hu.area_pullback g (Φ t))
   have hden (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) 1) :
-      (fun t => riemannianAreaDensity (Diffeomorph.pullbackMetric g (Φ t)) U z) =
+      (fun t => riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U z) =
         (fun t => riemannianAreaDensity g (Φ t ∘ U) z) := by
     obtain ⟨_, s, hs, hDs, hU⟩ := hu
     exact funext (fun t => riemannianAreaDensity_pullback g (Φ t)
       (((hU z (hDs hz)).contMDiffAt (hs.mem_nhds (hDs hz))).mdifferentiableAt (by simp)))
   have hcoeff :
       (∫ z in Metric.closedBall (0 : ℂ) 1,
-        deriv (deriv (fun t => riemannianAreaDensity (Diffeomorph.pullbackMetric g (Φ t)) U z)) t₀) =
+        deriv (deriv (fun t => riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U z)) t₀) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
         deriv (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z)) t₀ := by
     apply setIntegral_congr_fun measurableSet_closedBall

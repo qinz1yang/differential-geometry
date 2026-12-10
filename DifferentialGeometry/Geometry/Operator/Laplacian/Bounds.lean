@@ -16,15 +16,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.TensorMetric (metricDiffAt metricDiffAt_apply metricDiffSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (metricDiffAt metricDiffAt_apply metricDiffSq
   metricDiffSq_def traceNormSq_le)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Operator
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -46,9 +41,9 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
   intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem onFrame_coord {Idx : Type*} [DecidableEq Idx]
@@ -73,11 +68,11 @@ private theorem absBasis_le {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M} {k : ℕ}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) k x)
+    (T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) k x)
     (u : Fin k -> TangentSpace I x) (hu : ∀ b, ∃ i, u b = basis i) :
-    |T u| ≤ Real.sqrt (normSq0S (I := I) g x k T) := by
+    |T u| ≤ Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x k T) := by
   have _ : Fintype Idx := Fintype.ofFinite Idx
-  have h := abs_apply_le_sqrt_normSq0S (I := I) g x k basis hON T u
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g x k basis hON T u
   have hprod : (∏ a : Fin k, Real.sqrt (g.inner x (u a) (u a))) = 1 := by
     refine Finset.prod_eq_one fun a _ => ?_
     obtain ⟨i, hi⟩ := hu a
@@ -89,22 +84,22 @@ omit [SigmaCompactSpace M] [T2Space M] in
 private theorem normSqAdd_le {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M} {k : ℕ}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
-    (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) k x) :
-    normSq0S (I := I) g x k (A + B) ≤
-      2 * normSq0S (I := I) g x k A + 2 * normSq0S (I := I) g x k B := by
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
+    (A B : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) k x) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x k (A + B) ≤
+      2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x k A + 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x k B := by
   classical
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv,
-    normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv A,
-    normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv B,
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv A,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x k basis hinv B,
     Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun φ _ => ?_
-  have hsplit : component0S (I := I) basis (A + B) φ =
-      component0S (I := I) basis A φ + component0S (I := I) basis B φ := by
-    rw [component0S_apply, component0S_apply, component0S_apply]
+  have hsplit : TensorField.Coordinates.component0S (I := I) basis (A + B) φ =
+      TensorField.Coordinates.component0S (I := I) basis A φ + TensorField.Coordinates.component0S (I := I) basis B φ := by
+    rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply]
     exact add_apply A B _
   rw [hsplit]
-  nlinarith [sq_nonneg (component0S (I := I) basis A φ - component0S (I := I) basis B φ)]
+  nlinarith [sq_nonneg (TensorField.Coordinates.component0S (I := I) basis A φ - TensorField.Coordinates.component0S (I := I) basis B φ)]
 
 end Frame
 
@@ -121,11 +116,11 @@ private theorem invDiag_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ 
       basisInvMetric (I := I) g₂ x basis k k ≤ Λ := by
   classical
   set u : TangentSpace I x :=
-    (tangentFlatEquiv (I := I) g₂ x).symm (basis.coord k) with hu
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm (basis.coord k) with hu
   have hflat : ∀ w : TangentSpace I x, g₂.inner x u w = basis.coord k w := by
     intro w
-    change (tangentFlatEquiv (I := I) g₂ x u) w = basis.coord k w
-    rw [hu, (tangentFlatEquiv (I := I) g₂ x).apply_symm_apply]
+    change (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x u) w = basis.coord k w
+    rw [hu, (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).apply_symm_apply]
   have hQ : basisInvMetric (I := I) g₂ x basis k k = g₂.inner x u u := by
     simp only [basisInvMetric]
     rw [← hu]
@@ -137,7 +132,7 @@ private theorem invDiag_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ 
   have hnn : 0 ≤ g₂.inner x u u := metric_inner_self_nonneg (I := I) g₂ x u
   refine ⟨by rw [hQ]; exact hnn, ?_⟩
   have hcs : g₁.inner x (basis k) u ≤ Real.sqrt (g₁.inner x u u) := by
-    have h := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g₁ x (basis k) u
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g₁ x (basis k) u
     rw [hON k k] at h
     simpa using le_trans (le_abs_self _) h
   have hle : Real.sqrt (g₁.inner x u u) ≤ Real.sqrt (Λ * g₂.inner x u u) :=
@@ -164,16 +159,16 @@ private theorem invEntry_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ
     |basisInvMetric (I := I) g₂ x basis i j| ≤ Λ := by
   classical
   set ui : TangentSpace I x :=
-    (tangentFlatEquiv (I := I) g₂ x).symm (basis.coord i) with hui
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm (basis.coord i) with hui
   set uj : TangentSpace I x :=
-    (tangentFlatEquiv (I := I) g₂ x).symm (basis.coord j) with huj
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm (basis.coord j) with huj
   have hflat : ∀ (m : Idx) (w : TangentSpace I x),
-      g₂.inner x ((tangentFlatEquiv (I := I) g₂ x).symm (basis.coord m)) w
+      g₂.inner x ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm (basis.coord m)) w
         = basis.coord m w := by
     intro m w
-    change (tangentFlatEquiv (I := I) g₂ x
-      ((tangentFlatEquiv (I := I) g₂ x).symm (basis.coord m))) w = basis.coord m w
-    rw [(tangentFlatEquiv (I := I) g₂ x).apply_symm_apply]
+    change (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x
+      ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).symm (basis.coord m))) w = basis.coord m w
+    rw [(DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatEquiv (I := I) g₂ x).apply_symm_apply]
   have hval : basisInvMetric (I := I) g₂ x basis i j = g₂.inner x uj ui := by
     simp only [basisInvMetric]
     rw [← hui, huj]
@@ -189,7 +184,7 @@ private theorem invEntry_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ
   rw [hval]
   calc |g₂.inner x uj ui|
       ≤ Real.sqrt (g₂.inner x uj uj) * Real.sqrt (g₂.inner x ui ui) :=
-        Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g₂ x uj ui
+        DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g₂ x uj ui
     _ ≤ Real.sqrt Λ * Real.sqrt Λ :=
         mul_le_mul (Real.sqrt_le_sqrt hdj.2) (Real.sqrt_le_sqrt hdi.2)
           (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
@@ -205,7 +200,7 @@ private theorem invDiff_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ 
     |(if i = j then (1 : Real) else 0) - basisInvMetric (I := I) g₂ x basis i j| ≤
       (Fintype.card Idx : Real) * Λ * Real.sqrt (metricDiffSq (I := I) g₁ g₂ x) := by
   classical
-  have hrow := (basisInvMetric_isInverse (I := I) g₂ x basis i j).1
+  have hrow := (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g₂ x basis i j).1
   have hH : ∀ k : Idx, g₂.inner x (basis k) (basis j)
       = (if k = j then (1 : Real) else 0) -
         metricDiffAt (I := I) g₁ g₂ x ![basis k, basis j] := by
@@ -264,19 +259,19 @@ private theorem invDiff_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem traceDiffNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) {s : ℕ} {Λ : Real}
     (hΛ0 : 0 ≤ Λ) (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
-    (W : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x) :
-    normSq0S (I := I) g₁ x s
+    (W : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s
         (metricTraceFirstTwo0STensor (I := I) g₁ W -
           metricTraceFirstTwo0STensor (I := I) g₂ W) ≤
       (Module.finrank Real E : Real) ^ (s + 6) * Λ ^ 2 *
-        metricDiffSq (I := I) g₁ g₂ x * normSq0S (I := I) g₁ x (s + 2) W := by
+        metricDiffSq (I := I) g₁ g₂ x * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 2) W := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
   have hinv1 := onFrame_inv (I := I) g₁ basis hON
-  have hinv2 := basisInvMetric_isInverse (I := I) g₂ x basis
+  have hinv2 := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g₂ x basis
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnRnn : 0 ≤ nR := by rw [hnR]; positivity
-  set NW := Real.sqrt (normSq0S (I := I) g₁ x (s + 2) W) with hNW
+  set NW := Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 2) W) with hNW
   have hNWnn : 0 ≤ NW := Real.sqrt_nonneg _
   set NH := Real.sqrt (metricDiffSq (I := I) g₁ g₂ x) with hNH
   have hNHnn : 0 ≤ NH := Real.sqrt_nonneg _
@@ -286,31 +281,31 @@ theorem traceDiffNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) {s :
     rw [Fintype.card_fin, hnR]
     exact frankEq (I := I) x
   have hcomp : ∀ φ : Fin s -> Fin (Module.finrank Real (TangentSpace I x)),
-      |component0S (I := I) basis
+      |TensorField.Coordinates.component0S (I := I) basis
         (metricTraceFirstTwo0STensor (I := I) g₁ W -
           metricTraceFirstTwo0STensor (I := I) g₂ W) φ| ≤ B := by
     intro φ
-    rw [component0S_apply]
+    rw [TensorField.Coordinates.component0S_apply]
     have hval : (metricTraceFirstTwo0STensor (I := I) g₁ W -
           metricTraceFirstTwo0STensor (I := I) g₂ W) (fun a : Fin s => basis (φ a)) =
         ∑ i, ∑ j, ((if i = j then (1 : Real) else 0) -
             basisInvMetric (I := I) g₂ x basis i j) *
           W (metricTraceInput (I := I) (basis i) (basis j)
             (fun a : Fin s => basis (φ a))) := by
-      rw [Tensor0SSpace.sub_apply (I := I) s x _ _ _,
+      rw [TensorField.Tensor0SSpace.sub_apply (I := I) s x _ _ _,
         metricTraceFirstTwo0STensor_apply, metricTraceFirstTwo0STensor_apply,
         metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g₁ basis
-          (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv1,
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv1,
         metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g₂ basis _ hinv2]
       unfold metricTrace0S2InBasis
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun j _ => ?_
-      have hid : identityInvMetric
+      have hid : DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x))) i j
           = if i = j then (1 : Real) else 0 := by
-        simp [identityInvMetric, diagonalInvMetric]
+        simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
       rw [hid]; ring
     rw [hval]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
@@ -361,7 +356,7 @@ theorem traceDiffNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) {s :
           simp only [nsmul_eq_mul]
           rw [frankEq (I := I) x, ← hnR]
           ring
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g₁ x s basis hinv1
+  have hcard := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g₁ x s basis hinv1
     (metricTraceFirstTwo0STensor (I := I) g₁ W -
       metricTraceFirstTwo0STensor (I := I) g₂ W) B hBnn hcomp
   have hcard_eq :
@@ -374,9 +369,9 @@ theorem traceDiffNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) {s :
   refine hcard.trans (le_of_eq ?_)
   have hH2 : NH ^ 2 = metricDiffSq (I := I) g₁ g₂ x := by
     rw [hNH, metricDiffSq_def]
-    exact Real.sq_sqrt (normSq0S_nonneg (I := I) g₁ x 2 _)
-  have hW2 : NW ^ 2 = normSq0S (I := I) g₁ x (s + 2) W :=
-    Real.sq_sqrt (normSq0S_nonneg (I := I) g₁ x (s + 2) _)
+    exact Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 2 _)
+  have hW2 : NW ^ 2 = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 2) W :=
+    Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x (s + 2) _)
   rw [hB, show (nR ^ 3 * Λ * NH * NW) ^ 2 = nR ^ 6 * Λ ^ 2 * NH ^ 2 * NW ^ 2 by ring,
     hH2, hW2, pow_add]
   ring
@@ -387,25 +382,25 @@ section Remainder
 
 omit [SigmaCompactSpace M] in
 theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) {Λ B₁ B₂ : Real}
     (hΛ0 : 0 ≤ Λ) (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
-    (hB₁ : normSq0S (I := I) g₁ x (s + 1) (metricNabla0S (I := I) g₂ T x) ≤ B₁)
-    (hB₂ : normSq0S (I := I) g₁ x (s + 2)
+    (hB₁ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 1) (metricNabla0S (I := I) g₂ T x) ≤ B₁)
+    (hB₂ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 2)
       (metricNabla0S (I := I) g₂ (metricNabla0S (I := I) g₂ T) x) ≤ B₂) :
-    normSq0S (I := I) g₁ x s (lapDiffRem (I := I) g₁ g₂ T x) ≤
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s (lapDiffRem (I := I) g₁ g₂ T x) ≤
       2 * ((s : Real) + 1) ^ 2 * (Module.finrank Real E : Real) ^ (2 * s + 4) *
           connectionDifferenceSq (I := I) g₁ g₂ x * B₁ +
         2 * (Module.finrank Real E : Real) ^ (s + 6) * Λ ^ 2 *
           metricDiffSq (I := I) g₁ g₂ x * B₂ := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
   have hinv := onFrame_inv (I := I) g₁ basis hON
-  set W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  set W : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
     metricNabla0S (I := I) g₂ (metricNabla0S (I := I) g₂ T) with hW
-  set U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  set U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
     lapDiffFlux (I := I) g₁ g₂ (metricNabla0S (I := I) g₂ T) with hU
   have hsplit : lapDiffRem (I := I) g₁ g₂ T x =
@@ -415,7 +410,7 @@ theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   rw [hsplit]
   refine le_trans (normSqAdd_le (I := I) g₁ basis hinv _ _) ?_
   have hnn : (0 : Real) ≤ (Module.finrank Real E : Real) := by positivity
-  have hfirst : normSq0S (I := I) g₁ x s
+  have hfirst : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s
       (metricTraceFirstTwo0STensor (I := I) g₁ (U x)) ≤
         ((s : Real) + 1) ^ 2 * (Module.finrank Real E : Real) ^ (2 * s + 4) *
           connectionDifferenceSq (I := I) g₁ g₂ x * B₁ := by
@@ -423,8 +418,8 @@ theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     have hflux := fluxNormSq_le (I := I) g₁ g₂ (metricNabla0S (I := I) g₂ T) x
     rw [← hU] at hflux
     have hcd : 0 ≤ connectionDifferenceSq (I := I) g₁ g₂ x := by
-      rw [connectionDifferenceSq_def]; exact normSq0S_nonneg (I := I) g₁ x 3 _
-    have hchain : normSq0S (I := I) g₁ x (s + 2) (U x) ≤
+      rw [connectionDifferenceSq_def]; exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 3 _
+    have hchain : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (s + 2) (U x) ≤
         ((s : Real) + 1) ^ 2 * (Module.finrank Real E : Real) ^ (s + 2) *
           connectionDifferenceSq (I := I) g₁ g₂ x * B₁ := by
       refine le_trans hflux ?_
@@ -437,7 +432,7 @@ theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     refine le_trans (mul_le_mul_of_nonneg_left hchain (by positivity)) (le_of_eq ?_)
     rw [show 2 * s + 4 = (s + 2) + (s + 2) by ring, pow_add]
     ring
-  have hsecond : normSq0S (I := I) g₁ x s
+  have hsecond : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s
       (metricTraceFirstTwo0STensor (I := I) g₁ (W x) -
         metricTraceFirstTwo0STensor (I := I) g₂ (W x)) ≤
         (Module.finrank Real E : Real) ^ (s + 6) * Λ ^ 2 *
@@ -446,11 +441,11 @@ theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     have hfac : (0 : Real) ≤ (Module.finrank Real E : Real) ^ (s + 6) * Λ ^ 2 *
         metricDiffSq (I := I) g₁ g₂ x := by
       have : 0 ≤ metricDiffSq (I := I) g₁ g₂ x := by
-        rw [metricDiffSq_def]; exact normSq0S_nonneg (I := I) g₁ x 2 _
+        rw [metricDiffSq_def]; exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 2 _
       positivity
     exact mul_le_mul_of_nonneg_left hB₂ hfac
-  calc 2 * normSq0S (I := I) g₁ x s (metricTraceFirstTwo0STensor (I := I) g₁ (U x)) +
-        2 * normSq0S (I := I) g₁ x s
+  calc 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s (metricTraceFirstTwo0STensor (I := I) g₁ (U x)) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x s
           (metricTraceFirstTwo0STensor (I := I) g₁ (W x) -
             metricTraceFirstTwo0STensor (I := I) g₂ (W x))
       ≤ 2 * (((s : Real) + 1) ^ 2 * (Module.finrank Real E : Real) ^ (2 * s + 4) *
@@ -466,15 +461,15 @@ section Curvature
 
 omit [SigmaCompactSpace M] in
 theorem rmFluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    (Rm2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Rm2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (x : M) {B : Real} (hB : normSq0S (I := I) g₁ x 4 (Rm2 x) ≤ B) :
-    normSq0S (I := I) g₁ x 5 (rmDiffFlux (I := I) g₁ g₂ Rm2 x) ≤
+    (x : M) {B : Real} (hB : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (Rm2 x) ≤ B) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 5 (rmDiffFlux (I := I) g₁ g₂ Rm2 x) ≤
       16 * (Module.finrank Real E : Real) ^ 5 * connectionDifferenceSq (I := I) g₁ g₂ x * B := by
   have hmain := fluxNormSq_le (I := I) g₁ g₂ (s := 4) Rm2 x
   have hfac : (0 : Real) ≤ (4 : Real) ^ 2 * (Module.finrank Real E : Real) ^ 5 *
       connectionDifferenceSq (I := I) g₁ g₂ x := by
-    have := normSq0S_nonneg (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x)
+    have := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x)
     rw [connectionDifferenceSq_def]
     positivity
   refine hmain.trans ?_
@@ -484,14 +479,14 @@ theorem rmFluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 theorem rmRemNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    (Rm2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Rm2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) {Λ B₁ B₂ : Real}
     (hΛ0 : 0 ≤ Λ) (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
-    (hB₁ : normSq0S (I := I) g₁ x 5 (metricNabla0S (I := I) g₂ Rm2 x) ≤ B₁)
-    (hB₂ : normSq0S (I := I) g₁ x 6
+    (hB₁ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 5 (metricNabla0S (I := I) g₂ Rm2 x) ≤ B₁)
+    (hB₂ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 6
       (metricNabla0S (I := I) g₂ (metricNabla0S (I := I) g₂ Rm2) x) ≤ B₂) :
-    normSq0S (I := I) g₁ x 4 (lapDiffRem (I := I) g₁ g₂ Rm2 x) ≤
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (lapDiffRem (I := I) g₁ g₂ Rm2 x) ≤
       50 * (Module.finrank Real E : Real) ^ 12 * connectionDifferenceSq (I := I) g₁ g₂ x * B₁ +
         2 * (Module.finrank Real E : Real) ^ 10 * Λ ^ 2 *
           metricDiffSq (I := I) g₁ g₂ x * B₂ := by

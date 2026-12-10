@@ -14,9 +14,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -28,12 +28,12 @@ theorem injective_fderiv_chartGraph
     {γ : ℝ → ContinuousFreeLoop M} {a b t₀ x₀ : ℝ} {α : M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (ht₀ : t₀ ∈ Icc a b) (hα : α = γ t₀ (x₀ : Surgery.Topology.Circle))
+    (ht₀ : t₀ ∈ Icc a b) (hα : α = γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     {gE : ℝ → ℝ → E} {W : Set (ℝ × ℝ)} (hWo : IsOpen W) (hW : (t₀, x₀) ∈ W)
     (hsm : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => gE p.1 p.2) W)
     (hag : ∀ p ∈ W, p.1 ∈ Icc a b →
-      γ p.1 (p.2 : Surgery.Topology.Circle) ∈ (chartAt H α).source ∧
-      gE p.1 p.2 = extChartAt I α (γ p.1 (p.2 : Surgery.Topology.Circle))) :
+      γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ (chartAt H α).source ∧
+      gE p.1 p.2 = extChartAt I α (γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :
     Injective (fderiv ℝ (fun p : ℝ × ℝ => (p.1, gE p.1 p.2)) (t₀, x₀)) := by
   subst hα
   have hsm_at : ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) :=
@@ -58,34 +58,34 @@ theorem injective_fderiv_chartGraph
     rw [hslice]
     simp [ContinuousLinearMap.prod_apply]
   have heq : (fun y : ℝ => gE t₀ y) =ᶠ[𝓝 x₀]
-      (fun y : ℝ => extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle))
-        (γ t₀ (y : Surgery.Topology.Circle))) := by
+      (fun y : ℝ => extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+        (γ t₀ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
     filter_upwards [hWn] with y hy
     exact (hag (t₀, y) hy ht₀).2
   have hsrc : ∀ᶠ r : ℝ in 𝓝 x₀,
-      γ t₀ (r : Surgery.Topology.Circle)
-        ∈ (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source := by
+      γ t₀ (r : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+        ∈ (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source := by
     filter_upwards [hWn] with y hy
     exact (hag (t₀, y) hy ht₀).1
   have hd : MDifferentiableAt 𝓘(ℝ, ℝ) I
-      (fun y : ℝ => γ t₀ (y : Surgery.Topology.Circle)) x₀ :=
+      (fun y : ℝ => γ t₀ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x₀ :=
     ((curveOfLoopFamily γ).smooth_slice hγ ht₀).mdifferentiableAt (by simp)
   have hval : fderiv ℝ (fun y : ℝ => gE t₀ y) x₀ 1 =
-      trivToE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle))
-        (γ t₀ (x₀ : Surgery.Topology.Circle)) ((curveOfLoopFamily γ).X x₀ t₀) := by
+      trivToE (I := I) (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+        (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ((curveOfLoopFamily γ).X x₀ t₀) := by
     rw [heq.fderiv_eq]
     exact DifferentialGeometry.Geometry.fderiv_chartReading_eq (I := I)
-      (c := fun y : ℝ => γ t₀ (y : Surgery.Topology.Circle))
-      (γ t₀ (x₀ : Surgery.Topology.Circle)) x₀ (mem_chart_source H _) hsrc hd
-  have hbase : γ t₀ (x₀ : Surgery.Topology.Circle) ∈
-      (trivializationAt E (TangentSpace I) (γ t₀ (x₀ : Surgery.Topology.Circle))).baseSet :=
+      (c := fun y : ℝ => γ t₀ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+      (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x₀ (mem_chart_source H _) hsrc hd
+  have hbase : γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈
+      (trivializationAt E (TangentSpace I) (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).baseSet :=
     by
     rw [TangentBundle.trivializationAt_baseSet]
     exact mem_chart_source H _
   have hne : fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) (0, 1) ≠ 0 := by
     rw [← hslice_one, hval]
     intro h0
-    have h1 := (trivializationAt E (TangentSpace (I)) ((γ t₀ (x₀ : Surgery.Topology.Circle)))).symmL_continuousLinearMapAt (R := ℝ) hbase
+    have h1 := (trivializationAt E (TangentSpace (I)) ((γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))).symmL_continuousLinearMapAt (R := ℝ) hbase
       ((curveOfLoopFamily γ).X x₀ t₀)
     rw [h0, map_zero] at h1
     exact hi x₀ t₀ ht₀ h1.symm
@@ -93,4 +93,4 @@ theorem injective_fderiv_chartGraph
     fun p : ℝ × ℝ => gE p.1 p.2)
     (hsm_at.differentiableAt (by simp))).mpr hne
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

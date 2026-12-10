@@ -57,7 +57,7 @@ theorem exists_nonvanishing_collar_restriction
     exact contMDiffAt_mpullback_partialDiffeomorph e.toPartialDiffeomorph (by simp)
       (by trivial) (hVr (e q))
   have hopen : IsOpen {q : S | W0 q ≠ 0} :=
-    (DifferentialGeometry.VectorBundle.isClosed_zeroSet ℝ hW0.continuous).isOpen_compl
+    (DifferentialGeometry.Topology.VectorField.VectorBundle.isClosed_zeroSet ℝ hW0.continuous).isOpen_compl
   obtain ⟨δ, hδ, hδε, hstrip⟩ := DifferentialGeometry.Topology.exists_shorter_strip_image_subset
     (Fact.out : (0 : ℝ) < ε) continuous_id (S.isOpen.isOpenMap_subtype_val _ hopen)
     (fun p => ⟨⟨_, hS p⟩, fun h => hn ⟨_, hS p⟩ rfl

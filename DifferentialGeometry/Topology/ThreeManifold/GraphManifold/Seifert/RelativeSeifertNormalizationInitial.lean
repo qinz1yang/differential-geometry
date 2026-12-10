@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def recastDiffeomorph (D : CompactCarrier.{u}) (k : CarrierModel) (h : D.kind = k) :
     (recastCarrier D k h).Carrier ≃ₘ⟮(recastCarrier D k h).model, D.model⟯ D.Carrier := by
@@ -33,8 +33,8 @@ def ofPieceDiffeomorph {W : CompactCarrier.{u}} (T : TorusPresentation W) {k : C
     (recastDiffeomorph ((T.ofPiece i).Component j) k hk).symm
 
 theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation.{u} (NoCuts.carrier Q)) (raw : Finset (Fin T.components.count))
-    (hraw : ∀ i ∈ raw, Nonempty (RawGraphPresentation (T.Component i)))
+    (T : TorusPresentation.{u} (Geometrization.carrier Q)) (raw : Finset (Fin T.components.count))
+    (hraw : ∀ i ∈ raw, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)))
     (hhyp : ∀ i, i ∉ raw → ∃ g : (T.Component i).InteriorGeometry ⊤,
       letI := Manifold.interiorChartedSpace (T.Component i).model ∞
         (M := (T.Component i).pieceInterior ⊤)
@@ -52,7 +52,7 @@ theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u
         E.toTorus.external.collar l p = (T.pieceBoundaryTori i).collar (σ l) (ψ l p.1, p.2) := by
     intro i hi
     obtain ⟨G⟩ := hraw i hi
-    obtain ⟨E₀, -⟩ := Wiring.elementarizeOnSubCollar _ G
+    obtain ⟨E₀, -⟩ := Seifert.elementarizeOnSubCollar _ G
     exact exists_elementary_subCollar_of_boundaryTori (T.pieceBoundaryTori i)
       (T.pieceBoundaryTori_image i) E₀
   choose E σ ψ δi hδi hagree using hdata
@@ -75,7 +75,7 @@ theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u
     if hi : T.sidePiece s ∈ raw then
       ψ _ hi ((σ _ hi).symm (Fintype.equivFin (T.OwnedSide (T.sidePiece s)) ⟨s, rfl⟩))
     else Diffeomorph.refl _ _ _
-  let T₁ : TorusPresentation (NoCuts.carrier Q) := (T.reparam α).shrink hδ hδ1
+  let T₁ : TorusPresentation (Geometrization.carrier Q) := (T.reparam α).shrink hδ hδ1
   have hside : ∀ i (hi : i ∈ raw) (o : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1),
       T₁.sideCollar o.val p = T.sideCollar o.val
         (ψ i hi ((σ i hi).symm (Fintype.equivFin _ o)) p.1, halfSpaceScale hδ p.2) := by
@@ -154,7 +154,7 @@ theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u
   exact (h3.trans h2).symm
 
 theorem eq_of_pairing_count_eq_zero {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation.{u} (NoCuts.carrier Q)) (h : T.pairing.count = 0)
+    (T : TorusPresentation.{u} (Geometrization.carrier Q)) (h : T.pairing.count = 0)
     (i i' : Fin T.components.count) : i = i' := by
   have hinj : Injective T.cutMap := by
     intro x y hxy
@@ -191,7 +191,7 @@ theorem eq_of_pairing_count_eq_zero {Q : ConnectedClosedOrientedManifold.{u} 3}
   exact (T.components.disjoint hne).le_bot ⟨hzy' ▸ hz, y.property⟩
 
 def singleFrozenStage {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation.{u} (NoCuts.carrier Q)) (h : T.pairing.count = 0)
+    (T : TorusPresentation.{u} (Geometrization.carrier Q)) (h : T.pairing.count = 0)
     (hhyp : ∀ i, ∃ g : (T.Component i).InteriorGeometry ⊤,
       letI := Manifold.interiorChartedSpace (T.Component i).model ∞
         (M := (T.Component i).pieceInterior ⊤)
@@ -212,7 +212,7 @@ def singleFrozenStage {Q : ConnectedClosedOrientedManifold.{u} 3}
   right_prot j _ := (Fin.cast h j).elim0
 
 theorem initialMixedStage : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (T₀ : TorusPresentation.{u} (NoCuts.carrier Q)),
+      (T₀ : TorusPresentation.{u} (Geometrization.carrier Q)),
       (∀ i, (∃ g : (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).InteriorGeometry ⊤,
           letI := Manifold.interiorChartedSpace
             (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
@@ -221,15 +221,15 @@ theorem initialMixedStage : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
             (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
             (M := (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).pieceInterior ⊤)
           g.model = .hyperbolic) ∨
-        Nonempty (RawGraphPresentation
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation
           (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i))) →
       ∃ (σ : MixedStage Q) (e : Fin T₀.pairing.count ≃ σ.ProtSeam),
         ∀ j, Nonempty (CollarLedger Eq (T₀.seam j) (σ.toTorus.seam (e j).1)) := by
   intro Q T hprof
   classical
   let raw : Finset (Fin T.components.count) :=
-    Finset.univ.filter fun i => Nonempty (RawGraphPresentation (T.Component i))
-  have hraw : ∀ i ∈ raw, Nonempty (RawGraphPresentation (T.Component i)) := fun i hi =>
+    Finset.univ.filter fun i => Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (T.Component i))
+  have hraw : ∀ i ∈ raw, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) := fun i hi =>
     (Finset.mem_filter.mp hi).2
   have hhyp : ∀ i, i ∉ raw → _ := fun i hi =>
     (hprof i).resolve_right fun h => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
@@ -245,4 +245,4 @@ theorem initialMixedStage : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       fun j => (Fin.cast h0 j).elim0, fun c => absurd c.2 (Finset.notMem_empty _)⟩,
     fun j => (Fin.cast h0 j).elim0⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

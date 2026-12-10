@@ -70,7 +70,7 @@ noncomputable section
 open Bundle Set Filter TopologicalSpace Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
@@ -259,7 +259,7 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le_of_height_pos
     ext m
     rw [finiteMetricDifference_apply, localPullMetric_inner, mfderiv_restrict_open]
     rfl
-  have hsmall : ∀ k : ℕ, k ≤ 2 → tensor0SFiberNorm e.cusp.metric (x : CuspHalfSpace) (2 + k)
+  have hsmall : ∀ k : ℕ, k ≤ 2 → DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm e.cusp.metric (x : CuspHalfSpace) (2 + k)
       (iteratedMetricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) k
         (x : CuspHalfSpace)) ≤ δ :=
     fun k hk => e.metric_error k (hk.trans hK) p hp

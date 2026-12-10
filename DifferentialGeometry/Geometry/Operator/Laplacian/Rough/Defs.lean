@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -38,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
     {x : M}
     (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     Real :=
-  inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) B
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) B
 
 omit [FiniteDimensional ℝ E] in
 private theorem tensor0S_curry_apply_cons_local
@@ -282,9 +282,9 @@ theorem freezeLastTwo0S3_apply {x : M}
       (s + 2) x) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x :=
   metricTrace0S2TensorInBasis (I := I)
-    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-    (fun k l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun k l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x k
         l
         (extChartAt I x x))
     T

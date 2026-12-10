@@ -13,7 +13,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -21,7 +21,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def rawFacesReindex {C : CompactCarrier.{u}} {n m : ℕ}
-    (B : BoundaryTori C m) (e : Fin n ≃ Fin m) : BoundaryTori C n where
+    (B : Geometrization.GraphPresentation.BoundaryTori C m) (e : Fin n ≃ Fin m) : Geometrization.GraphPresentation.BoundaryTori C n where
   collar j := B.collar (e j)
   source_eq j := B.source_eq (e j)
   boundary_zero j := B.boundary_zero (e j)
@@ -29,23 +29,23 @@ private def rawFacesReindex {C : CompactCarrier.{u}} {n m : ℕ}
     intro j k hjk
     exact B.disjoint (e.injective.ne hjk)
 
-def rawFacesExternalReparam {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
+def rawFacesExternalReparam {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) :
-    RawGraphPresentation C :=
+    Geometrization.GraphPresentation.RawGraphPresentation C :=
   (R.toTorusPresentation.reparam (fun s => match s with
     | .inl _j => Diffeomorph.refl _ _ _
     | .inr (.inl _j) => Diffeomorph.refl _ _ _
     | .inr (.inr j) => (ψ j).symm)).withFibration R.fibration
 
-def rawFacesShrink {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
-    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : RawGraphPresentation C :=
+def rawFacesShrink {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
+    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : Geometrization.GraphPresentation.RawGraphPresentation C :=
   (R.toTorusPresentation.shrink hδ hδ1).withFibration R.fibration
 
-def rawFacesLocal {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
+def rawFacesLocal {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (Φ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier)
     (hΦ : Φ.preservesOrientation C.orientation C.orientation)
-    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : RawGraphPresentation C :=
+    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : Geometrization.GraphPresentation.RawGraphPresentation C :=
   rawFacesShrink ((rawFacesExternalReparam R ψ).transport Φ hΦ) hδ hδ1
 
 def rawFacesShrinkOwnedSide {W : CompactCarrier.{u}} (T : TorusPresentation W)
@@ -54,7 +54,7 @@ def rawFacesShrinkOwnedSide {W : CompactCarrier.{u}} (T : TorusPresentation W)
   Equiv.subtypeEquivRight fun s => by
     rw [T.shrink_sidePiece hδ hδ1]
 
-private theorem rawFacesLocal_collar {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
+private theorem rawFacesLocal_collar {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (Φ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier)
     (hΦ : Φ.preservesOrientation C.orientation C.orientation)
@@ -63,7 +63,7 @@ private theorem rawFacesLocal_collar {C : CompactCarrier.{u}} (R : RawGraphPrese
     (rawFacesLocal R ψ Φ hΦ hδ hδ1).external.collar j p =
       Φ (R.external.collar j ((ψ j).symm p.1, halfSpaceScale hδ p.2)) := rfl
 
-private theorem rawFacesLocal_seam {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
+private theorem rawFacesLocal_seam {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (Φ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier)
     (hΦ : Φ.preservesOrientation C.orientation C.orientation)
@@ -71,7 +71,7 @@ private theorem rawFacesLocal_seam {C : CompactCarrier.{u}} (R : RawGraphPresent
     (j : Fin R.pairing.count) (p : Torus × ℝ) :
     (rawFacesLocal R ψ Φ hΦ hδ hδ1).seam j p = Φ (R.seam j (p.1, δ * p.2)) := rfl
 
-private theorem rawFacesLocal_matching {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
+private theorem rawFacesLocal_matching {C : CompactCarrier.{u}} (R : Geometrization.GraphPresentation.RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (Φ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier)
     (hΦ : Φ.preservesOrientation C.orientation C.orientation)
@@ -83,7 +83,7 @@ private theorem rawFacesLocal_matching {C : CompactCarrier.{u}} (R : RawGraphPre
 
 private theorem exists_rawFacesLocalData {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (i : Fin T.components.count)
-    (R : RawGraphPresentation (T.Component i)) :
+    (R : Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) :
     ∃ port : Fin R.externalCount ≃ T.OwnedSide i,
       ∃ ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
         ∃ ε > (0 : ℝ), ∃ Φ : (T.Component i).Carrier
@@ -96,13 +96,13 @@ private theorem exists_rawFacesLocalData {W : CompactCarrier.{u}}
   let B := T.pieceBoundaryTori i
   have hB : (T.Component i).model.boundary (T.Component i).Carrier = B.image :=
     T.pieceBoundaryTori_image i
-  obtain ⟨e, ψ, hmatch⟩ := BoundaryTori.exists_equiv_torusMap_eq_comp_of_boundary_eq_image
+  obtain ⟨e, ψ, hmatch⟩ := Geometrization.GraphPresentation.BoundaryTori.exists_equiv_torusMap_eq_comp_of_boundary_eq_image
     R.external B R.external_exhausted hB
   let port := e.trans (Fintype.equivFin (T.OwnedSide i)).symm
   have hcollar (j : Fin R.externalCount) (p : Torus × EuclideanHalfSpace 1) :
       B.collar (e j) p = T.pieceCollar i (port j) p := by
     rfl
-  obtain ⟨ε, hε, Φ, hΦ, hagree, hfix⟩ := BoundaryTori.exists_diffeomorph_straightening_collars
+  obtain ⟨ε, hε, Φ, hΦ, hagree, hfix⟩ := Geometrization.GraphPresentation.BoundaryTori.exists_diffeomorph_straightening_collars
     R.external (rawFacesReindex B e) ψ hmatch
   refine ⟨port, ψ, ε, hε, Φ, hΦ, ?_, ?_⟩
   · intro j t
@@ -127,7 +127,7 @@ private theorem rawFacesShrink_pieceCollar {W : CompactCarrier.{u}} (T : TorusPr
   exact h1.trans (h3.trans h2.symm)
 
 private theorem rawFaces_ledger {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (R : ∀ i, RawGraphPresentation (T.Component i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i))
     (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
     (ψ : ∀ i, Fin (R i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (Φ : ∀ i, (T.Component i).Carrier
@@ -138,7 +138,7 @@ private theorem rawFaces_ledger {W : CompactCarrier.{u}} (T : TorusPresentation 
       (rawFacesLocal (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1).external.collar j p =
         (T.shrink hδ hδ1).pieceCollar i
           (rawFacesShrinkOwnedSide T hδ hδ1 i (port i j)) p) :
-    ∃ G : RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
       ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin G.pairing.count,
         (∀ j p, p ∈ halfCollarSource →
           G.external.collar (Fin.cast hc.symm j) p =
@@ -150,7 +150,7 @@ private theorem rawFaces_ledger {W : CompactCarrier.{u}} (T : TorusPresentation 
         (∀ j, G.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
         (∀ i j, G.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
   let T₁ := T.shrink hδ hδ1
-  let R₁ : ∀ i, RawGraphPresentation (T₁.Component i) :=
+  let R₁ : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T₁.Component i) :=
     fun i => rawFacesLocal (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1
   let port₁ : ∀ i, Fin (R₁ i).externalCount ≃ T₁.OwnedSide i :=
     fun i => (port i).trans (rawFacesShrinkOwnedSide T hδ hδ1 i)
@@ -168,7 +168,7 @@ private theorem rawFaces_ledger {W : CompactCarrier.{u}} (T : TorusPresentation 
     exact (hmatchnew i j).trans (rawFacesLocal_matching (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1 j)
 
 theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (R : ∀ i, RawGraphPresentation (T.Component i)) :
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) :
     ∃ port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i,
       ∃ ψ : ∀ i, Fin (R i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
         ∃ Φ : ∀ i, (T.Component i).Carrier
@@ -185,7 +185,7 @@ theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
                 (rawFacesLocal (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1).external.collar j p =
                   (T.shrink hδ hδ1).pieceCollar i
                     (rawFacesShrinkOwnedSide T hδ hδ1 i (port i j)) p) ∧
-              ∃ G : RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
+              ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
                 ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin G.pairing.count,
                   (∀ j p, p ∈ halfCollarSource →
                     G.external.collar (Fin.cast hc.symm j) p =
@@ -224,8 +224,8 @@ theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
   exact hagree i j p hp (hlt.trans_le (hδle i))
 
 theorem exists_rawGraphPresentation_of_rawPieces {W : CompactCarrier.{u}}
-    (T : TorusPresentation W) (R : ∀ i, RawGraphPresentation (T.Component i)) :
-    Nonempty (RawGraphPresentation W) := by
+    (T : TorusPresentation W) (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   rcases exists_rawFaces T R with ⟨_, _, _, _, _, _, _, _, _, _, G, _⟩
   exact ⟨G⟩
 

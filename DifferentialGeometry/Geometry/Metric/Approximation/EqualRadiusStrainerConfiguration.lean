@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem norm_different_signed_axes {k : ℕ} {j l : Fin k} (hjl : j ≠ l) (b c : Bool) :
     ‖(PiLp.single 2 j (if b then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin k)) -
@@ -23,7 +23,7 @@ theorem equal_radius_strainer_angles_of_chord_errors
     {X : Type*} [MetricSpace X] {k : ℕ} {p : X} {r α D : ℝ}
     (hr : 0 < r) (hα : 0 < α) (hαone : α ≤ 1)
     (a : Fin k × Bool → X) (hrad : ∀ v, dist p (a v) = r)
-    (hD : D < equalRadiusStrainerMargin r α)
+    (hD : D < Comparison.equalRadiusStrainerMargin r α)
     (herror : ∀ v w, |dist (a v) (a w) - r *
       ‖(PiLp.single 2 v.1 (if v.2 then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin k)) -
         PiLp.single 2 w.1 (if w.2 then (1 : ℝ) else -1)‖| ≤ D) :
@@ -41,7 +41,7 @@ theorem equal_radius_strainer_angles_of_chord_errors
         PiLp.single 2 j (-1)‖ = 2 := by
       rw [← PiLp.single_sub, PiLp.norm_single]
       norm_num
-    have hh := opposite_angle_of_equal_radius_chord_error hr hα hαone dist_nonneg
+    have hh := Comparison.opposite_angle_of_equal_radius_chord_error hr hα hαone dist_nonneg
       (hupper (j, true) (j, false)) hD
       (by simpa only [Bool.false_eq_true, ↓reduceIte, hnorm, mul_comm r 2] using
         herror (j, true) (j, false))
@@ -49,7 +49,7 @@ theorem equal_radius_strainer_angles_of_chord_errors
   have hcross (j l : Fin k) (hjl : j ≠ l) (b c : Bool) :
       0 < dist (a (j, b)) (a (l, c)) ∧
       Real.pi / 2 - α < metricComparisonAngle (a (j, b)) p (a (l, c)) := by
-    have hh := cross_angle_of_equal_radius_chord_error hr hα hαone dist_nonneg
+    have hh := Comparison.cross_angle_of_equal_radius_chord_error hr hα hαone dist_nonneg
       (hupper (j, b) (l, c)) hD
       (by simpa only [norm_different_signed_axes hjl b c, mul_comm r (Real.sqrt 2)] using
         herror (j, b) (l, c))
@@ -72,4 +72,4 @@ theorem equal_radius_strainer_angles_of_chord_errors
     rw [hav, dist_self] at hh
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

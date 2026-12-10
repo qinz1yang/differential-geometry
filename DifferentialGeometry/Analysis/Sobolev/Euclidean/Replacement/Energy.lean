@@ -186,7 +186,7 @@ theorem tendsto_original_metric_energy_on_subset_of_strong_approximation
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (hder j)
       (fun n => zero_le) (fun n => ?_)
     exact eLpNorm_mono_measure _ (Measure.restrict_mono_set volume hSa)
-  exact tendsto_integral_target_metric_energy_of_strong_approximation hS hSclosed hK A hA f u
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation hS hSclosed hK A hA f u
     hu huK (ae_restrict_of_ae_restrict_of_subset hSΩ hfK)
     (ae_restrict_of_ae_restrict_of_subset hSa hae)
     (fun j x => WithLp.toLp 2 (fun i => (hf i).weakGrad x j)) hG huD hderS
@@ -434,9 +434,9 @@ theorem exists_original_weak_replacement_energy_le
       (Measure.restrict_mono_set volume (Metric.ball_subset_closedBall.trans hball))
   have hG (j : Fin 2) : MemLp (G j) 2 (volume.restrict Bcomplex) :=
     (hBG j).comp_measurePreserving
-      (Sobolev.Euclidean.measurePreserving_complex_plane_repr_ball 1)
+      (Integration.Measure.measurePreserving_complex_plane_repr_ball 1)
   have hwKc : ∀ᵐ z ∂volume.restrict Bcomplex, w (e z) ∈ K :=
-    (Sobolev.Euclidean.measurePreserving_complex_plane_repr_ball 1).quasiMeasurePreserving.ae
+    (Integration.Measure.measurePreserving_complex_plane_repr_ball 1).quasiMeasurePreserving.ae
       (ae_restrict_of_ae_restrict_of_subset
         (Metric.ball_subset_closedBall.trans hball) hwK)
   obtain ⟨u, Cu, B, hB, hu, hus, huK, hval, hder, hae, hbound, _⟩ :=

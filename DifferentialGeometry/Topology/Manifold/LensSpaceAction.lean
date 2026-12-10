@@ -161,11 +161,11 @@ theorem lensSpaceAction_injective_apply (N : ℕ) [NeZero N] :
 
 theorem lensSpaceAction_range_free (N : ℕ) [NeZero N]
     (γ : (lensSpaceAction N).range) (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
-    (hx : Geometry.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
+    (hx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
   obtain ⟨w, hw⟩ := MonoidHom.mem_range.mp γ.2
   have hxval : γ.val (x : EuclideanSpace ℝ (Fin 4)) = (x : EuclideanSpace ℝ (Fin 4)) := by
     have h := congrArg Subtype.val hx
-    simpa only [Geometry.sphereDiffeo_coe] using h
+    simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using h
   have hself : lensScalarAction (ZMod.toCircle (Multiplicative.toAdd w))
       (x : EuclideanSpace ℝ (Fin 4)) = (x : EuclideanSpace ℝ (Fin 4)) := by
     rw [← hw, lensSpaceAction_apply] at hxval
@@ -194,7 +194,7 @@ noncomputable def lensSpaceGroup (N : ℕ) [NeZero N] : SphericalSpaceFormGroup 
     by_cases h : γ = 1
     · have hv : γ.val = 1 := congrArg Subtype.val h
       rw [hv]
-      exact Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
         change LinearMap.det (1 : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ]
           EuclideanSpace ℝ (Fin 4)) = 1
         exact LinearMap.det_id)

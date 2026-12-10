@@ -14,11 +14,11 @@ noncomputable section
 open Set Function Bundle Manifold IsManifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 abbrev StaticWitness.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StaticWitness.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev StaticWitness.S2 := Metric.sphere (0 : StaticWitness.E3) 1
@@ -237,4 +237,4 @@ def canonicalStaticInsertionWitness (d : normalizedDatum g x₀ δ k)
       collapse_length := ?_ }
   intro γ a b hγ
   exact d.oriented.positiveSideQuotientCollapseMap_eVariationOn_le hA hAB γ a b hγ
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

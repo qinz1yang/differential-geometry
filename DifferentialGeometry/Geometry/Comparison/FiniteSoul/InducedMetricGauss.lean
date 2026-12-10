@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -80,8 +80,8 @@ theorem fderiv_affineSliceCoeff_apply {c : V → V →L[ℝ] V →L[ℝ] ℝ} {a
 theorem raisedKoszulOp_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} {a₀ : V} {J : P →L[ℝ] V}
     (hJ : Function.Injective J) {z : P} (hc : DifferentiableAt ℝ c (a₀ + J z))
     (hcco : IsCoercive (c (a₀ + J z))) (X u : P) {Z : P}
-    (hZ : MetricKoszul.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z) :
-    MetricKoszul.raisedKoszulOp (affineSliceCoeff c a₀ J z)
+    (hZ : Geodesic.Equation.MetricSpray.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z) :
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (affineSliceCoeff c a₀ J z)
       (fderiv ℝ (affineSliceCoeff c a₀ J) z) X u = Z := by
   have hco : IsCoercive (affineSliceCoeff c a₀ J z) := by
     apply ContinuousLinearMap.isCoercive_of_posDef
@@ -92,14 +92,14 @@ theorem raisedKoszulOp_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} 
     exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJv)) (norm_pos_iff.mpr hJv))
       (hκu _)
   apply hco.bilin_injective
-  rw [apply_raisedKoszulOp hco]
+  rw [Curvature.Coordinates.MetricJet.apply_raisedKoszulOp hco]
   refine ContinuousLinearMap.ext fun t => ?_
-  rw [MetricKoszul.koszul_cov_apply, fderiv_affineSliceCoeff_apply hc,
+  rw [Geodesic.Equation.koszul_cov_apply, fderiv_affineSliceCoeff_apply hc,
     fderiv_affineSliceCoeff_apply hc, fderiv_affineSliceCoeff_apply hc, affineSliceCoeff_apply,
     ← hZ]
   have hcy := congrArg (fun L : V →L[ℝ] ℝ => L (J t))
-    (apply_raisedKoszulOp hcco (fderiv ℝ c (a₀ + J z)) (J X) (J u))
-  simp only [MetricKoszul.koszul_cov_apply] at hcy
+    (Curvature.Coordinates.MetricJet.apply_raisedKoszulOp hcco (fderiv ℝ c (a₀ + J z)) (J X) (J u))
+  simp only [Geodesic.Equation.koszul_cov_apply] at hcy
   exact hcy.symm
 
 theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
@@ -108,10 +108,10 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     (a₀ : V) {J : P →L[ℝ] V} (hJ : Function.Injective J) {W : Set P} (hW : IsOpen W)
     (hWU : MapsTo (fun z => a₀ + J z) W U)
     (htg : ∀ z ∈ W, ∀ X u : P, ∃ Z : P,
-      MetricKoszul.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z)
+      Geodesic.Equation.MetricSpray.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z)
     {z₀ : P} (hz₀ : z₀ ∈ W) (X Y Z T : P) :
-    coefficientRm04 (affineSliceCoeff c a₀ J) z₀ X Y Z T =
-      coefficientRm04 c (a₀ + J z₀) (J X) (J Y) (J Z) (J T) := by
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (affineSliceCoeff c a₀ J) z₀ X Y Z T =
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c (a₀ + J z₀) (J X) (J Y) (J Z) (J T) := by
   set cA := affineSliceCoeff c a₀ J with hcA
   have hcA2 : ContDiffOn ℝ 2 cA W := contDiffOn_affineSliceCoeff hc a₀ J hWU
   have hcAsymm : ∀ z ∈ W, ∀ u v : P, cA z u v = cA z v u := fun z hz u v => by
@@ -130,12 +130,12 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
   have hιd : ∀ z, HasFDerivAt ι J z := fun z => (J.hasFDerivAt).const_add a₀
   have hfι : fderiv ℝ ι = fun _ => J := funext fun z => (hιd z).fderiv
   have hι2 : ContDiffAt ℝ 2 ι z₀ := (contDiff_const.add J.contDiff).contDiffAt
-  let A : P → P →L[ℝ] P →L[ℝ] P := fun z => MetricKoszul.raisedKoszulOp (cA z) (fderiv ℝ cA z)
-  let Γ : V → V →L[ℝ] V →L[ℝ] V := fun y => MetricKoszul.raisedKoszulOp (c y) (fderiv ℝ c y)
+  let A : P → P →L[ℝ] P →L[ℝ] P := fun z => Geodesic.Equation.MetricSpray.raisedKoszulOp (cA z) (fderiv ℝ cA z)
+  let Γ : V → V →L[ℝ] V →L[ℝ] V := fun y => Geodesic.Equation.MetricSpray.raisedKoszulOp (c y) (fderiv ℝ c y)
   have hA : DifferentiableAt ℝ A z₀ :=
-    differentiableAt_raisedKoszulOp (hcA2.contDiffAt (hW.mem_nhds hz₀)) (hcAco z₀ hz₀)
+    Curvature.Coordinates.MetricJet.differentiableAt_raisedKoszulOp (hcA2.contDiffAt (hW.mem_nhds hz₀)) (hcAco z₀ hz₀)
   have hΓ1 : ContDiffAt ℝ 1 Γ (ι z₀) :=
-    (MetricKoszul.raisedKoszulOp_contDiffOn (n := 1) (hc.of_le (by norm_num))
+    (Geodesic.Equation.raisedKoszulOp_contDiffOn (n := 1) (hc.of_le (by norm_num))
       (hc.fderiv_of_isOpen hU (by norm_num)) hcco).contDiffAt (hU.mem_nhds hy₀)
   have hC : DifferentiableAt ℝ (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ :=
     (Geometry.Connection.pullbackConnectionForm_contDiffAt (n := 1) hΓ1 hι2).differentiableAt
@@ -153,7 +153,7 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     simp only [Geometry.Connection.bundleMapCovDeriv, Geometry.Connection.pullbackConnectionForm,
       hfι, ContinuousLinearMap.comp_apply, h0, zero_apply, zero_add]
     change Γ (ι z) (J X') (J u) - J (A z X' u) = 0
-    change Γ (a₀ + J z) (J X') (J u) - J (MetricKoszul.raisedKoszulOp (cA z) (fderiv ℝ cA z) X' u)
+    change Γ (a₀ + J z) (J X') (J u) - J (Geodesic.Equation.MetricSpray.raisedKoszulOp (cA z) (fderiv ℝ cA z) X' u)
       = 0
     rw [hAz, hZ', sub_self]
   have hZ : Geometry.Connection.connectionFormCurvature
@@ -169,9 +169,9 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     simpa only [hfι] using
       Geometry.Connection.connectionFormCurvature_pullback (C := Γ) (F := ι)
         (hΓ1.differentiableAt (by norm_num)) hι2 X Y (J Z)
-  have h1 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hW hcA2 hcAsymm hcAco hz₀
+  have h1 := Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature_of_isOpen hW hcA2 hcAsymm hcAco hz₀
     X Y Z T
-  have h2 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hc hcsymm hcco hy₀
+  have h2 := Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hc hcsymm hcco hy₀
     (J X) (J Y) (J Z) (J T)
   rw [h1, h2, affineSliceCoeff_apply]
   change c (ι z₀) (J (Geometry.Connection.connectionFormCurvature A z₀ X Y Z)) (J T) =
@@ -184,12 +184,12 @@ theorem coefficientSectional_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     (a₀ : V) {J : P →L[ℝ] V} (hJ : Function.Injective J) {W : Set P} (hW : IsOpen W)
     (hWU : MapsTo (fun z => a₀ + J z) W U)
     (htg : ∀ z ∈ W, ∀ X u : P, ∃ Z : P,
-      MetricKoszul.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z)
+      Geodesic.Equation.MetricSpray.raisedKoszulOp (c (a₀ + J z)) (fderiv ℝ c (a₀ + J z)) (J X) (J u) = J Z)
     {z₀ : P} (hz₀ : z₀ ∈ W) (X Y : P) :
-    coefficientSectional (affineSliceCoeff c a₀ J) z₀ X Y =
-      coefficientSectional c (a₀ + J z₀) (J X) (J Y) := by
-  rw [coefficientSectional_def, coefficientSectional_def,
+    Curvature.Coordinates.MetricJet.coefficientSectional (affineSliceCoeff c a₀ J) z₀ X Y =
+      Curvature.Coordinates.MetricJet.coefficientSectional c (a₀ + J z₀) (J X) (J Y) := by
+  rw [Curvature.Coordinates.MetricJet.coefficientSectional_def, Curvature.Coordinates.MetricJet.coefficientSectional_def,
     coefficientRm04_affineSliceCoeff hU hc hcsymm hcco a₀ hJ hW hWU htg hz₀,
     affineSliceCoeff_apply, affineSliceCoeff_apply, affineSliceCoeff_apply]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

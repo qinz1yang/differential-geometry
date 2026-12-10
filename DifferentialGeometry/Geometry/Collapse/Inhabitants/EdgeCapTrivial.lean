@@ -17,14 +17,10 @@ noncomputable section
 open Bundle Set Function Manifold Metric
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
 open scoped Manifold ContDiff Topology
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapFlow
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capFlowCutoff (Δ x : ℝ) : ℝ := edgeCoordinateProfile (x / (Δ / 2))
 theorem capFlowCutoff_smooth (Δ : ℝ) : ContDiff ℝ ∞ (capFlowCutoff Δ) :=
@@ -154,9 +150,6 @@ theorem capIntervalFlow_add (Δ : ℝ) (hΔ : 0 < Δ) (s t : ℝ) :
     (capScalarFlow_add Δ hΔ s t)
   exact h
 
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
 
 def capRadialProductFlow (Δ : ℝ) (hΔ : 0 < Δ) (t : ℝ) :
     (capFlowInterval Δ × E2) ≃ₘ⟮𝓘(ℝ, ℝ).prod (𝓡 2), 𝓘(ℝ, ℝ).prod (𝓡 2)⟯
@@ -200,13 +193,11 @@ theorem capRadialProductFlow_add (Δ : ℝ) (hΔ : 0 < Δ) (s t : ℝ) :
     exact congrArg (fun D => (D p.1 : ℝ)) (capIntervalFlow_add Δ hΔ s t)
   · rfl
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapFlow
+end DifferentialGeometry.Geometry.Collapse.Inhabitants
 
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapFlow
 open DifferentialGeometry.Analysis
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSlab
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 theorem delta_pos : 0 < capExampleDelta :=
   lt_of_lt_of_le (by norm_num : (0 : ℝ) < 100000000) capExampleDelta_large
@@ -684,12 +675,12 @@ theorem sourceFibre_boundary :
 end NativeSource
 
 section ActualDistance
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 theorem sourceSlab_subset_ball :
     (sourceSlab : Set E3) ⊆ ball (capExampleAxis 0) (20 * capExampleDelta) := by
@@ -708,12 +699,12 @@ theorem whole_closed_slab_subset {x : E3}
   constructor <;> linarith [delta_pos]
 end ActualDistance
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapSlab
+end DifferentialGeometry.Geometry.Collapse.Inhabitants
 
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSlab
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
   sourceNativeChart sourceNativeManifold
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def sourceFlow (t : ℝ) :
     sourceSlab ≃ₘ⟮𝓘(ℝ, ℝ).prod (𝓡 2), 𝓘(ℝ, ℝ).prod (𝓡 2)⟯ sourceSlab :=
@@ -801,7 +792,7 @@ theorem productRetraction_recovery (p : productSlab) (hp : |slabCoord p| < 4 * c
     slabFlow (slabCoord p) (productRetraction p) = p := by
   apply Subtype.ext
   apply Prod.ext
-  · exact DifferentialGeometry.Geometry.Collapse.EdgeCapFlow.capScalarFlow_translation _ _ _ hp
+  · exact DifferentialGeometry.Geometry.Collapse.Inhabitants.capScalarFlow_translation _ _ _ hp
   · rfl
 
 def sourceRetraction (x : sourceSlab) : sourceSlab :=
@@ -1033,4 +1024,4 @@ theorem exists_flow_trivialization (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
     intro y hy hB
     exact trivialization_recovery a b ha hb y hy hB
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

@@ -36,7 +36,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology.Manifold (standardHemisphereChart oppositeHemisphereChart standardHemisphereChart_source oppositeHemisphereChart_source hemisphere_complement)
+open DifferentialGeometry.Topology.ThreeManifold (standardHemisphereChart oppositeHemisphereChart standardHemisphereChart_source oppositeHemisphereChart_source hemisphere_complement)
 
 
 private def stereographicPartial (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ where
@@ -125,7 +125,7 @@ private theorem exists_ball_chart_of_recapped_sphere_ball_complement
     rw [interior_compl, DifferentialGeometry.Topology.Manifold.closure_image_ball_of_partialDiffeomorph C hC]
     exact disjoint_left.mp hdis.symm
   obtain ⟨J, D, hJ, hJimage, _, _, O, hO, hKO, hOP, hJP⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_ball_replacement_eqOn_complement
+    DifferentialGeometry.Topology.ThreeManifold.exists_partialDiffeomorph_ball_replacement_eqOn_complement
       b P G hb hG hΩ hbΩ hP hboundary hinter
   obtain ⟨B, hB, _, hBc, hBs⟩ := exists_ball_chart_complement_of_sphere_ball_chart C hC
   let A := B.trans J
@@ -523,7 +523,7 @@ theorem exists_ball_chart_of_finitely_recapped_nested_ball_complements
     simp only [mem_sdiff,mem_union,not_or]
     tauto
   obtain ⟨Q,hQ,hQi,hQballs,O,hO,hWO,hOP,hQP⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_finite_ball_replacement_eqOn_complement
+    DifferentialGeometry.Topology.ThreeManifold.exists_partialDiffeomorph_finite_ball_replacement_eqOn_complement
       s b g hb hg hS hbS hdisb hdisg P (hres.symm ▸ hP) hboundary
       (fun i hi => hres.symm ▸ hinter i hi)
   rw [hres] at hQi hWO

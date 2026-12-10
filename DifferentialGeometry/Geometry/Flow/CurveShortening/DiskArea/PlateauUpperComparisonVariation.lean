@@ -15,11 +15,10 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,15 +26,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [hT2 : T2Space Q] [hCompact : CompactSpace Q] [hSigma : SigmaCompactSpace Q]
   [hBoundary : I.Boundaryless]
 
-variable {g : ℝ → SmoothRiemannianMetric I Q} {D : RealTimeInterval}
-  {hG : MetricFamilySmoothOn D g} {t₀ : ℝ}
+variable {g : ℝ → SmoothRiemannianMetric I Q} {D : Analysis.TimeInterval.RealTimeInterval}
+  {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g} {t₀ : ℝ}
 
 omit hSigma in
-theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
-    (hG : MetricFamilySmoothOn D g)
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (ht₀ : D.regular ∈ 𝓝 t₀)
-    (u : SmoothDisk (I := I) (Q := Q))
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (hconf : u.IsConformal (g t₀)) (hharm : u.IsHarmonic (g t₀))
     {T : Set ℝ} (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -52,43 +51,43 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
             DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g T t₀) z) -
           u.boundaryFlux (g t₀) (u.isotopyVelocity Phi T t₀ hid)) t₀ := by
   obtain ⟨hintDensity, hderivMetric⟩ :=
-    SmoothDisk.hasDerivAt_diskArea_metricFamily (I := I) (Q := Q) (hG := hG) c u g T ht₀
+    MinimalSurface.Plateau.SmoothDisk.hasDerivAt_diskArea_metricFamily (I := I) (Q := Q) (hG := hG) c u g T ht₀
       (hT.mem_nhds hT₀) hconf
   obtain ⟨U, hUeq, N, hN, hDN, hUN⟩ :=
-    SmoothDisk.exists_smoothExtension (I := I) (Q := Q) (hne := ⟨u.map diskCenter⟩) u
+    MinimalSurface.Plateau.SmoothDisk.exists_smoothExtension (I := I) (Q := Q) (hne := ⟨u.map diskCenter⟩) u
   let φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let g' : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    fun t => DifferentialGeometry.Diffeomorph.pullbackMetricCross (g t) φ.symm
-  have hg' : MetricFamilySmoothOn D g' :=
-    MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
-      (fun t x v w => DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) φ.symm
+  have hg' : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g' :=
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
+      (fun t x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
   let U' : ℂ → c.Q := fun z => φ (U z)
   have hU'sm : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U' N := φ.contMDiff.comp_contMDiffOn hUN
   let u' : C(Metric.closedBall (0 : ℂ) 1, c.Q) :=
     ⟨fun z => U' (z : ℂ), (hU'sm.mono hDN).continuousOn.domRestrict⟩
   have hExt' : Geometry.SmoothDiskExtension (E := E) u' U' := ⟨fun _ => rfl, N, hN, hDN, hU'sm⟩
-  have hu'eq : ∀ z : Disk, U' (z : ℂ) = (SmoothDisk.compDiffeomorph φ u).map z := by
+  have hu'eq : ∀ z : Disk, U' (z : ℂ) = (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map z := by
     intro z
-    simp only [U', SmoothDisk.comp_diffeomorph_map]
+    simp only [U', MinimalSurface.Plateau.SmoothDisk.comp_diffeomorph_map]
     rw [hUeq z]
-  have hw : Geometry.SmoothDiskExtension (E := E) (SmoothDisk.compDiffeomorph φ u).map U' :=
+  have hw : Geometry.SmoothDiskExtension (E := E) (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map U' :=
     ⟨fun z => (hu'eq z).symm ▸ rfl, N, hN, hDN, hU'sm⟩
-  have hwconf : (SmoothDisk.compDiffeomorph φ u).IsConformal (g' t₀) :=
-    SmoothDisk.isConformal_comp_diffeomorph φ (g t₀) u hconf
+  have hwconf : (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).IsConformal (g' t₀) :=
+    MinimalSurface.Plateau.SmoothDisk.isConformal_comp_diffeomorph φ (g t₀) u hconf
   have hconf' : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt (g' t₀) U' z :=
-    (SmoothDisk.isConformal_iff_diskMapConformalAt (SmoothDisk.compDiffeomorph φ u)
+    (MinimalSurface.Plateau.SmoothDisk.isConformal_iff_diskMapConformalAt (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u)
       (g' t₀) hw).mp hwconf
-  have hwharm : (SmoothDisk.compDiffeomorph φ u).IsHarmonic (g' t₀) :=
-    SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
+  have hwharm : (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).IsHarmonic (g' t₀) :=
+    MinimalSurface.Plateau.SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
   have hharm' : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension (g' t₀) U' z = 0 := by
     intro z hz
-    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
+    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map) z : E)
         = 0 :=
-      SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
-        (SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
+      MinimalSurface.Plateau.SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
+        (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
     have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
       Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
+    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
       filter_upwards [hmem] with w hw'
       rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe _ ⟨w, hw'⟩]
       exact (hu'eq ⟨w, hw'⟩).symm
@@ -130,7 +129,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
         ((⟨Φ' t, (Φ' t).contMDiff.continuous⟩ : C(c.Q, c.Q)).comp u')) =
       u.transportedArea g Phi := by
     funext t
-    rw [SmoothDisk.transportedArea]
+    rw [MinimalSurface.Plateau.SmoothDisk.transportedArea]
     have h1 : (⇑((⟨Φ' t, (Φ' t).contMDiff.continuous⟩ : C(c.Q, c.Q)).comp u') : Disk → c.Q) =
         fun z : Disk => Φ' t (U' z) := by
       funext z
@@ -173,7 +172,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
   have hfluxPt : ∀ x : ℝ, b' (2 * Real.pi * x) * (2 * Real.pi) =
       u.boundaryFluxDensity (g t₀) (u.isotopyVelocity Phi T t₀ hid) x := by
     intro x
-    set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+    set z : Disk := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hzdef
     set ζ : ℂ := circleMap 0 1 (2 * Real.pi * x) with hζdef
     have hmem : ζ ∈ Metric.closedBall (0 : ℂ) 1 := by
       rw [hζdef]
@@ -190,15 +189,15 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
     have hinward : diskMapInwardConormal (g' t₀) U' ζ =
         (mfderiv I 𝓘(ℝ, E) (⇑φ) (u.map z)) (u.inwardConormal (g t₀) z) := by
       rw [← hz]
-      exact (SmoothDisk.inwardConormal_eq_diskMapInwardConormal (E := E) (Q := c.Q)
-          (SmoothDisk.compDiffeomorph φ u) (g' t₀) hw z).symm.trans
-        (SmoothDisk.inwardConormal_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u z)
+      exact (MinimalSurface.Plateau.SmoothDisk.inwardConormal_eq_diskMapInwardConormal (E := E) (Q := c.Q)
+          (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hw z).symm.trans
+        (MinimalSurface.Plateau.SmoothDisk.inwardConormal_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u z)
     have hspeed : u.boundarySpeed (g t₀) x =
         Real.sqrt (diskMapConformalCoefficient (g' t₀) U' ζ) * (2 * Real.pi) := by
-      rw [← SmoothDisk.boundarySpeed_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u x]
+      rw [← MinimalSurface.Plateau.SmoothDisk.boundarySpeed_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u x]
       rw [mul_comm]
-      exact SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient (E := E) (Q := c.Q)
-        (SmoothDisk.compDiffeomorph φ u) (g' t₀) hw x hconfz
+      exact MinimalSurface.Plateau.SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient (E := E) (Q := c.Q)
+        (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hw x hconfz
     have hV : (u.isotopyVelocity Phi T t₀ hid) z =
         mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) t₀ 1 := by
       change mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) T t₀ 1 = _
@@ -209,7 +208,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
           (diskMapInwardConormal (g' t₀) U' ζ) =
         (g t₀).inner (u.map z) ((u.isotopyVelocity Phi T t₀ hid) z)
           (u.inwardConormal (g t₀) z) := by
-      change (DifferentialGeometry.Diffeomorph.pullbackMetricCross (g t₀) φ.symm).inner (U' ζ)
+      change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t₀) φ.symm).inner (U' ζ)
           (show TangentSpace 𝓘(ℝ, E) (U' ζ) from
             mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r : ℝ => Φ' r (U' ζ)) t₀ 1)
           (diskMapInwardConormal (g' t₀) U' ζ) = _
@@ -239,12 +238,12 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
             (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) t₀ 1) := by
         rw [hfun]
         exact hchain
-      rw [hvel, DifferentialGeometry.Diffeomorph.inner_pullbackMetricCross_comp (g t₀) φ
+      rw [hvel, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp (g t₀) φ
         (u.map z) (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) t₀ 1)
         (u.inwardConormal (g t₀) z)]
       rw [hV]
     dsimp only [b']
-    rw [hpair, SmoothDisk.boundaryFluxDensity, hspeed]
+    rw [hpair, MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity, hspeed]
     ring
   have hper : Function.Periodic b' (2 * Real.pi) := by
     intro θ
@@ -252,7 +251,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
     rw [periodic_circleMap 0 1 θ]
   have hFluxInt : (∫ θ in -Real.pi..Real.pi, b' θ) =
       u.boundaryFlux (g t₀) (u.isotopyVelocity Phi T t₀ hid) := by
-    rw [SmoothDisk.boundaryFlux]
+    rw [MinimalSurface.Plateau.SmoothDisk.boundaryFlux]
     have hshift : (∫ θ in -Real.pi..Real.pi, b' θ) = ∫ θ in (0 : ℝ)..2 * Real.pi, b' θ := by
       have h := hper.intervalIntegral_add_eq (-Real.pi) 0
       have h1 : -Real.pi + 2 * Real.pi = Real.pi := by ring
@@ -303,14 +302,14 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
-    (gamma : ℝ → RegularLoop I Q)
+    (gamma : ℝ → DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
-    (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (gamma t₀).toContinuousLoop)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
@@ -345,7 +344,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
       (univ ×ˢ Ioo a b) :=
     hPhi.mono (Set.prod_mono Subset.rfl Ioo_subset_Icc_self)
   obtain ⟨hIntIoo, hFluxIoo, hDerivIoo⟩ :=
-    SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
+    MinimalSurface.Plateau.SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
       isOpen_Ioo ht₀ Phi hφIoo hid
   have hvel : u.isotopyVelocity Phi (Icc a b) t₀ hid =
       u.isotopyVelocity Phi (Ioo a b) t₀ hid := by
@@ -373,7 +372,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
         u.metricVariationDensity W.family.metric (Ioo a b) t₀ ⟨z, hz⟩ from dite_eq_left hz,
       show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
-    simp only [SmoothDisk.metricVariationDensity]
+    simp only [MinimalSurface.Plateau.SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (Ioo_mem_nhds ht₀.1 ht₀.2),
         derivWithin_of_mem_nhds (Ioo_mem_nhds ht₀.1 ht₀.2),
@@ -382,7 +381,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     · rfl
   refine rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
     W t₀ ht₀Ico gamma hgamma hctr u sigma htrace hmin Phi hid
-    hboundary (SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀Ico u hconformal)
+    hboundary (MinimalSurface.Plateau.SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀Ico u hconformal)
     ?_ ?_
   · rw [hvel]
     exact hFluxIoo
@@ -394,7 +393,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     convert hb using 1
     rw [hdensInt, hvel]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 end
 
@@ -405,12 +404,11 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 open DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -418,14 +416,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [hT2 : T2Space Q] [hCompact : CompactSpace Q] [hSigma : SigmaCompactSpace Q]
   [hBoundary : I.Boundaryless]
 
-variable {g : ℝ → SmoothRiemannianMetric I Q} {D : RealTimeInterval}
-  {hG : MetricFamilySmoothOn D g} {t₀ : ℝ}
+variable {g : ℝ → SmoothRiemannianMetric I Q} {D : Analysis.TimeInterval.RealTimeInterval}
+  {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g} {t₀ : ℝ}
 
 omit hSigma in
-theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
-    (hG : MetricFamilySmoothOn D g)
-    (u : SmoothDisk (I := I) (Q := Q))
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (hconf : u.IsConformal (g t₀)) (hharm : u.IsHarmonic (g t₀))
     {a b : ℝ} (hT₀ : t₀ ∈ Ico a b) (hreg : Icc a b ⊆ D.regular)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -444,43 +442,43 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
   have hab : a < b := lt_of_le_of_lt hT₀.1 hT₀.2
   have ht₀ : D.regular ∈ 𝓝 t₀ := D.regular_isOpen.mem_nhds (hreg ⟨hT₀.1, hT₀.2.le⟩)
   obtain ⟨hintDensity, hderivMetric⟩ :=
-    SmoothDisk.hasDerivAt_diskArea_metricFamily_of_uniqueDiffWithinAt (I := I) (Q := Q) (hG := hG) c u g (Icc a b) ht₀
+    MinimalSurface.Plateau.SmoothDisk.hasDerivAt_diskArea_metricFamily_of_uniqueDiffWithinAt (I := I) (Q := Q) (hG := hG) c u g (Icc a b) ht₀
       (uniqueDiffOn_Icc hab t₀ ⟨hT₀.1, hT₀.2.le⟩) hconf
   obtain ⟨U, hUeq, N, hN, hDN, hUN⟩ :=
-    SmoothDisk.exists_smoothExtension (I := I) (Q := Q) (hne := ⟨u.map diskCenter⟩) u
+    MinimalSurface.Plateau.SmoothDisk.exists_smoothExtension (I := I) (Q := Q) (hne := ⟨u.map diskCenter⟩) u
   let φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let g' : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    fun t => DifferentialGeometry.Diffeomorph.pullbackMetricCross (g t) φ.symm
-  have hg' : MetricFamilySmoothOn D g' :=
-    MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
-      (fun t x v w => DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) φ.symm
+  have hg' : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g' :=
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
+      (fun t x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
   let U' : ℂ → c.Q := fun z => φ (U z)
   have hU'sm : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U' N := φ.contMDiff.comp_contMDiffOn hUN
   let u' : C(Metric.closedBall (0 : ℂ) 1, c.Q) :=
     ⟨fun z => U' (z : ℂ), (hU'sm.mono hDN).continuousOn.domRestrict⟩
   have hExt' : Geometry.SmoothDiskExtension (E := E) u' U' := ⟨fun _ => rfl, N, hN, hDN, hU'sm⟩
-  have hu'eq : ∀ z : Disk, U' (z : ℂ) = (SmoothDisk.compDiffeomorph φ u).map z := by
+  have hu'eq : ∀ z : Disk, U' (z : ℂ) = (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map z := by
     intro z
-    simp only [U', SmoothDisk.comp_diffeomorph_map]
+    simp only [U', MinimalSurface.Plateau.SmoothDisk.comp_diffeomorph_map]
     rw [hUeq z]
-  have hw : Geometry.SmoothDiskExtension (E := E) (SmoothDisk.compDiffeomorph φ u).map U' :=
+  have hw : Geometry.SmoothDiskExtension (E := E) (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map U' :=
     ⟨fun z => (hu'eq z).symm ▸ rfl, N, hN, hDN, hU'sm⟩
-  have hwconf : (SmoothDisk.compDiffeomorph φ u).IsConformal (g' t₀) :=
-    SmoothDisk.isConformal_comp_diffeomorph φ (g t₀) u hconf
+  have hwconf : (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).IsConformal (g' t₀) :=
+    MinimalSurface.Plateau.SmoothDisk.isConformal_comp_diffeomorph φ (g t₀) u hconf
   have hconf' : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt (g' t₀) U' z :=
-    (SmoothDisk.isConformal_iff_diskMapConformalAt (SmoothDisk.compDiffeomorph φ u)
+    (MinimalSurface.Plateau.SmoothDisk.isConformal_iff_diskMapConformalAt (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u)
       (g' t₀) hw).mp hwconf
-  have hwharm : (SmoothDisk.compDiffeomorph φ u).IsHarmonic (g' t₀) :=
-    SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
+  have hwharm : (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).IsHarmonic (g' t₀) :=
+    MinimalSurface.Plateau.SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
   have hharm' : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension (g' t₀) U' z = 0 := by
     intro z hz
-    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
+    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map) z : E)
         = 0 :=
-      SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
-        (SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
+      MinimalSurface.Plateau.SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
+        (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
     have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
       Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
+    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
       filter_upwards [hmem] with w hw'
       rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe _ ⟨w, hw'⟩]
       exact (hu'eq ⟨w, hw'⟩).symm
@@ -522,7 +520,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
         ((⟨Φ' t, (Φ' t).contMDiff.continuous⟩ : C(c.Q, c.Q)).comp u')) =
       u.transportedArea g Phi := by
     funext t
-    rw [SmoothDisk.transportedArea]
+    rw [MinimalSurface.Plateau.SmoothDisk.transportedArea]
     have h1 : (⇑((⟨Φ' t, (Φ' t).contMDiff.continuous⟩ : C(c.Q, c.Q)).comp u') : Disk → c.Q) =
         fun z : Disk => Φ' t (U' z) := by
       funext z
@@ -565,7 +563,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
   have hfluxPt : ∀ x : ℝ, b' (2 * Real.pi * x) * (2 * Real.pi) =
       u.boundaryFluxDensity (g t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid) x := by
     intro x
-    set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+    set z : Disk := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hzdef
     set ζ : ℂ := circleMap 0 1 (2 * Real.pi * x) with hζdef
     have hmem : ζ ∈ Metric.closedBall (0 : ℂ) 1 := by
       rw [hζdef]
@@ -582,15 +580,15 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
     have hinward : diskMapInwardConormal (g' t₀) U' ζ =
         (mfderiv I 𝓘(ℝ, E) (⇑φ) (u.map z)) (u.inwardConormal (g t₀) z) := by
       rw [← hz]
-      exact (SmoothDisk.inwardConormal_eq_diskMapInwardConormal (E := E) (Q := c.Q)
-          (SmoothDisk.compDiffeomorph φ u) (g' t₀) hw z).symm.trans
-        (SmoothDisk.inwardConormal_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u z)
+      exact (MinimalSurface.Plateau.SmoothDisk.inwardConormal_eq_diskMapInwardConormal (E := E) (Q := c.Q)
+          (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hw z).symm.trans
+        (MinimalSurface.Plateau.SmoothDisk.inwardConormal_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u z)
     have hspeed : u.boundarySpeed (g t₀) x =
         Real.sqrt (diskMapConformalCoefficient (g' t₀) U' ζ) * (2 * Real.pi) := by
-      rw [← SmoothDisk.boundarySpeed_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u x]
+      rw [← MinimalSurface.Plateau.SmoothDisk.boundarySpeed_comp_diffeomorph (E := E) (A := c.Q) φ (g t₀) u x]
       rw [mul_comm]
-      exact SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient (E := E) (Q := c.Q)
-        (SmoothDisk.compDiffeomorph φ u) (g' t₀) hw x hconfz
+      exact MinimalSurface.Plateau.SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient (E := E) (Q := c.Q)
+        (MinimalSurface.Plateau.SmoothDisk.compDiffeomorph φ u) (g' t₀) hw x hconfz
     have hV : (u.isotopyVelocity Phi (Icc a b) t₀ hid) z =
         mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) (Icc a b) t₀ 1 := rfl
     have hpair : (g' t₀).inner (U' ζ)
@@ -599,7 +597,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
           (diskMapInwardConormal (g' t₀) U' ζ) =
         (g t₀).inner (u.map z) ((u.isotopyVelocity Phi (Icc a b) t₀ hid) z)
           (u.inwardConormal (g t₀) z) := by
-      change (DifferentialGeometry.Diffeomorph.pullbackMetricCross (g t₀) φ.symm).inner (U' ζ)
+      change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t₀) φ.symm).inner (U' ζ)
           (show TangentSpace 𝓘(ℝ, E) (U' ζ) from
             mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r : ℝ => Φ' r (U' ζ)) (Icc a b) t₀ 1)
           (diskMapInwardConormal (g' t₀) U' ζ) = _
@@ -631,12 +629,12 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
             (mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) (Icc a b) t₀ 1) := by
         rw [hfun]
         exact hchain
-      rw [hvel, DifferentialGeometry.Diffeomorph.inner_pullbackMetricCross_comp (g t₀) φ
+      rw [hvel, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp (g t₀) φ
         (u.map z) (mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) (Icc a b) t₀ 1)
         (u.inwardConormal (g t₀) z)]
       rw [hV]
     dsimp only [b']
-    rw [hpair, SmoothDisk.boundaryFluxDensity, hspeed]
+    rw [hpair, MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity, hspeed]
     ring
   have hper : Function.Periodic b' (2 * Real.pi) := by
     intro θ
@@ -644,7 +642,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
     rw [periodic_circleMap 0 1 θ]
   have hFluxInt : (∫ θ in -Real.pi..Real.pi, b' θ) =
       u.boundaryFlux (g t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid) := by
-    rw [SmoothDisk.boundaryFlux]
+    rw [MinimalSurface.Plateau.SmoothDisk.boundaryFlux]
     have hshift : (∫ θ in -Real.pi..Real.pi, b' θ) = ∫ θ in (0 : ℝ)..2 * Real.pi, b' θ := by
       have h := hper.intervalIntegral_add_eq (-Real.pi) 0
       have h1 : -Real.pi + 2 * Real.pi = Real.pi := by ring
@@ -693,7 +691,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
   rw [hDensInt, hFluxInt] at hderiv'
   exact ⟨hintDensity, hFluxHint, hderiv'⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 end
 

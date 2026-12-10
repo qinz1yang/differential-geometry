@@ -45,23 +45,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
-theorem exists_isotopic_height_one_of_forall_ne (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_height_one_of_forall_ne (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {s : Circle} (hs : ∀ z, heightOnCircle φ z ≠ s) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 :=
   exists_isotopic_height_one_of_forall_ne_of_push exists_isotopic_annulus_push φ h hs
 
-theorem exists_isotopic_height_one (φ : TDiff) (h : torusMatrix φ = 1) :
+theorem exists_isotopic_height_one (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 :=
   exists_isotopic_height_one_of_push exists_isotopic_annulus_push φ h
 
-theorem isotopic_refl_of_torusMatrix_eq_one (φ : TDiff) (h : torusMatrix φ = 1) :
+theorem isotopic_refl_of_torusMatrix_eq_one (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     IsotopicDiffeomorph φ torusRefl :=
   isotopic_refl_of_torusMatrix_eq_one_of_push exists_isotopic_annulus_push
     exists_isotopic_beta_push φ h
@@ -177,7 +176,7 @@ theorem contMDiff_extMap {G : ℝ → TDiff}
       (contDiff_mul (𝕜 := ℝ) (𝔸 := ℂ)).contMDiff.contMDiffAt.comp x (hofn.prodMk_space hpc)
     exact hmul.prodMk (contMDiff_snd.contMDiffAt.comp x hp)
 
-theorem exists_solidTorus_extension (ψ : TDiff) (h : torusMatrix ψ = 1) :
+theorem exists_solidTorus_extension (ψ : TDiff) (h : DehnFilling.torusMatrix ψ = 1) :
     ∃ Θ : (ℂ × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ (ℂ × Circle),
       ∀ (r : ℝ) (u w : Circle), 1 ≤ r →
         Θ ((r : ℂ) * (u : ℂ), w) = ((r : ℂ) * ((ψ (u, w)).1 : ℂ), (ψ (u, w)).2) := by
@@ -194,4 +193,4 @@ theorem exists_solidTorus_extension (ψ : TDiff) (h : torusMatrix ψ = 1) :
   change extMap F _ = _
   rw [extMap_real_mul F hr, h0]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

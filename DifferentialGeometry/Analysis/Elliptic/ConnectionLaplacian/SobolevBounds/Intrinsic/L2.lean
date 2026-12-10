@@ -7,9 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.Weig
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -22,14 +20,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,7 +49,7 @@ private noncomputable def tensorPouSobolevNormSqSum_one
     ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range 3,
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+        ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
           ENNReal.ofReal
             (((chartAtlasPOU I M α : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
@@ -78,7 +73,7 @@ private lemma tensorPouSobolevNorm_one_sq_eq
       ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E)),
         ∑ j ∈ Finset.range (2 * 1 + 1),
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
             ENNReal.ofReal
               (((chartAtlasPOU I M α : M → ℝ)
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
@@ -102,11 +97,11 @@ private lemma tensorPouSobolevNormSqSum_one_eq_finsetSum
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : SmoothCcTensor g r s) :
     tensorPouSobolevNormSqSum_one (I := I) (M := M) g T =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           ∑ j ∈ Finset.range 3,
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
               ENNReal.ofReal
                 (((chartAtlasPOU I M α : M → ℝ)
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
@@ -117,11 +112,11 @@ private lemma tensorPouSobolevNormSqSum_one_eq_finsetSum
               ∂(volume : Measure EuclN) := by
   classical
   unfold tensorPouSobolevNormSqSum_one
-  rw [tsum_eq_sum (s := chartAtlasPOUFinset (I := I) (M := M))]
+  rw [tsum_eq_sum (s := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))]
   intro α hα
   have hρ_zero : ∀ x : M,
       (chartAtlasPOU I M α : M → ℝ) x = 0 := fun x =>
-    chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
+    Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
   refine Finset.sum_eq_zero (fun IJ _ => ?_)
   refine Finset.sum_eq_zero (fun j _ => ?_)
   have h_integrand_zero : ∀ y : EuclN,
@@ -179,7 +174,7 @@ private lemma perChartDensityCeil_bound
     (hy_image :
       y ∈ (extChartAt I α) '' (tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))) :
-    chartDensity g α ((extChartAt I α).symm y) ≤
+    Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm y) ≤
       perChartDensityCeil (I := I) (M := M) g α := by
   classical
   unfold perChartDensityCeil
@@ -242,12 +237,12 @@ private lemma per_alpha_measurable_lintegral_le
               ∑ j ∈ Finset.range 3,
                 compNormSqOnM (I := I) (M := M) g r s T₀ α Idx Jdx j b)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      ENNReal.ofReal (CB * (euclideanHaarFactor E : ℝ) *
+      ENNReal.ofReal (CB * (Integration.Measure.Chart.euclideanHaarFactor E : ℝ) *
         (perChartDensityCeil (I := I) (M := M) g α + 1)) *
         ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           ∑ j ∈ Finset.range 3,
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
               ENNReal.ofReal
                 (((chartAtlasPOU I M α : M → ℝ)
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
@@ -260,10 +255,10 @@ private lemma per_alpha_measurable_lintegral_le
   classical
   let n := Module.finrank ℝ E
   let Msup : ℝ := perChartDensityCeil (I := I) (M := M) g α + 1
-  let c : ℝ≥0∞ := (euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal Msup
+  let c : ℝ≥0∞ := (Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal Msup
   let rho : M → ℝ := fun b => (chartAtlasPOU I M α : M → ℝ) b
   let x : EuclN → M := fun y => (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
-  let S : Set EuclN := chartTargetEuclid (I := I) (M := M) α
+  let S : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
   let q : (Fin r → Fin n) → (Fin s → Fin n) → ℕ → M → ℝ :=
     fun Idx Jdx j =>
     compNormSqOnM (I := I) (M := M) g r s T₀ α Idx Jdx j
@@ -302,13 +297,13 @@ private lemma per_alpha_measurable_lintegral_le
       have hz : rho b = 0 := image_eq_zero_of_notMem_tsupport (fun h => hb (hsub h))
       change ENNReal.ofReal (rho b * CB * _) = 0
       rw [hz, zero_mul, zero_mul, ENNReal.ofReal_zero]
-    have hpush : (∫⁻ b, G b ∂μ) = ∫⁻ b, G b ∂(chartLocalMeasure (I := I) g α) := by
+    have hpush : (∫⁻ b, G b ∂μ) = ∫⁻ b, G b ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
       change (∫⁻ b, G b ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = _
       rw [riemannianVolumeMeasure_def]
-      exact riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
+      exact Integration.Measure.Chart.riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
         (I := I) (M := M) g α hG_meas hzero_off
-    have hbound : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-        ENNReal.ofReal (chartDensity g α (x y)) * G (x y) ≤
+    have hbound : ∀ y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
+        ENNReal.ofReal (Integration.Measure.Chart.chartDensity g α (x y)) * G (x y) ≤
           ENNReal.ofReal Msup * G (x y) := by
       intro y hy
       by_cases hzero : rho (x y) = 0
@@ -318,28 +313,28 @@ private lemma per_alpha_measurable_lintegral_le
         rw [hz, mul_zero, mul_zero]
       · have hmem : x y ∈ tsupport rho := subset_tsupport rho hzero
         have htarget : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-          rw [chartTargetEuclid_eq_preimage_symm] at hy
+          rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm] at hy
           exact hy
         have hx : (extChartAt I α) (x y) = (toEuclidean (E := E)).symm y :=
           (extChartAt I α).right_inv htarget
-        have hd : chartDensity g α (x y) ≤ perChartDensityCeil (I := I) (M := M) g α :=
+        have hd : Integration.Measure.Chart.chartDensity g α (x y) ≤ perChartDensityCeil (I := I) (M := M) g α :=
           perChartDensityCeil_bound (I := I) (M := M) g α ⟨x y, hmem⟩ ⟨x y, hmem, hx⟩
-        have hd' : chartDensity g α (x y) ≤ Msup :=
+        have hd' : Integration.Measure.Chart.chartDensity g α (x y) ≤ Msup :=
           le_trans hd (le_add_of_nonneg_right zero_le_one)
         exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hd') zero_le
     calc
-      (∫⁻ b, G b ∂μ) = (euclideanHaarFactor E : ℝ≥0∞) *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal (chartDensity g α (x y)) * G (x y) :=
-        hpush.trans (chartLocalMeasure_lintegral_eq_chartTargetEuclid
+      (∫⁻ b, G b ∂μ) = (Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) *
+          ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal (Integration.Measure.Chart.chartDensity g α (x y)) * G (x y) :=
+        hpush.trans (Integration.Measure.Chart.chartLocalMeasure_lintegral_eq_chartTargetEuclid
           (I := I) (M := M) g α (F := G) hG_meas)
-      _ ≤ (euclideanHaarFactor E : ℝ≥0∞) *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+      _ ≤ (Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) *
+          ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
             ENNReal.ofReal Msup * G (x y) :=
         mul_le_mul_right (setLIntegral_mono_ae'
-          (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+          (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
           (Filter.Eventually.of_forall hbound)) _
-      _ = c * ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, G (x y) := by
+      _ = c * ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α, G (x y) := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← mul_assoc]
   have h_distrib : ∀ b : M,
       G b = ENNReal.ofReal CB * ∑ Idx, ∑ Jdx, ∑ j ∈ Finset.range 3, f Idx Jdx j b := by
@@ -360,11 +355,11 @@ private lemma per_alpha_measurable_lintegral_le
     · intro Idx _
       exact Finset.sum_nonneg (fun Jdx _ =>
         Finset.sum_nonneg (fun j _ => mul_nonneg (hrho_nn b) (hq_nn Idx Jdx j b)))
-  have hS : MeasurableSet S := chartTargetEuclid_measurableSet (I := I) (M := M) α
+  have hS : MeasurableSet S := Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   have hmaps : MapsTo (toEuclidean (E := E)).symm S (extChartAt I α).target := by
     intro y hy
-    change y ∈ chartTargetEuclid (I := I) (M := M) α at hy
-    rw [chartTargetEuclid_eq_preimage_symm] at hy
+    change y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm] at hy
     exact hy
   have hx_cont : ContinuousOn x S :=
     (continuousOn_extChartAt_symm (I := I) α).comp
@@ -391,7 +386,7 @@ private lemma per_alpha_measurable_lintegral_le
   have hon : ∀ Idx Jdx j y, y ∈ S → f Idx Jdx j (x y) = F Idx Jdx j y := by
     intro Idx Jdx j y hy
     have hb : x y ∈ (chartAt H α).source :=
-      symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+      Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
     have hx : (extChartAt I α) (x y) = (toEuclidean (E := E)).symm y :=
       (extChartAt I α).right_inv (hmaps hy)
     change ENNReal.ofReal (rho (x y) * compNormSqOnM g r s T₀ α Idx Jdx j (x y)) = _
@@ -412,14 +407,14 @@ private lemma per_alpha_measurable_lintegral_le
   refine le_trans htotal ?_
   rw [h_chart_rw, ← mul_assoc]
   have hconst : c * ENNReal.ofReal CB =
-      ENNReal.ofReal (CB * (euclideanHaarFactor E : ℝ) * Msup) := by
+      ENNReal.ofReal (CB * (Integration.Measure.Chart.euclideanHaarFactor E : ℝ) * Msup) := by
     rw [mul_comm c]
     dsimp only [c]
     rw [← mul_assoc, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul hCB_nn,
       ← ENNReal.ofReal_mul (mul_nonneg hCB_nn (NNReal.coe_nonneg _))]
   rw [hconst]
   exact le_of_eq (congrArg (fun z : ℝ≥0∞ =>
-    ENNReal.ofReal (CB * (euclideanHaarFactor E : ℝ) * Msup) * z)
+    ENNReal.ofReal (CB * (Integration.Measure.Chart.euclideanHaarFactor E : ℝ) * Msup) * z)
     (Fintype.sum_prod_type (fun IJ => ∑ j ∈ Finset.range 3, J IJ.1 IJ.2 j)).symm)
 
 theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
@@ -435,7 +430,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
         C * (tensorPouSobolevNorm (I := I) (M := M) g 1 T₀) ^ 2 := by
   classical
   set n := Module.finrank ℝ E with hn_def
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   have h_bridge_choose := fun α : M =>
     rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_uniform
       (I := I) (M := M) g r s α
@@ -455,7 +450,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
     rw [dite_eq_left hSne]
     exact Finset.le_sup' CB hα
   set D_per_alpha : M → ℝ := fun α =>
-    CB_max * (euclideanHaarFactor E : ℝ) *
+    CB_max * (Integration.Measure.Chart.euclideanHaarFactor E : ℝ) *
       (perChartDensityCeil (I := I) (M := M) g α + 1) with hD_per_alpha_def
   have hD_nn : ∀ α, 0 ≤ D_per_alpha α := by
     intro α
@@ -474,7 +469,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
   let chartSum : M → ℝ≥0∞ := fun α =>
           ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
             ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ∫⁻ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
                 ENNReal.ofReal
                   (((chartAtlasPOU I M α : M → ℝ)
                       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
@@ -490,7 +485,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
       ∑ α ∈ S, (chartAtlasPOU I M α : M → ℝ) b = 1 := by
     intro b
     rw [hS_def]
-    exact chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b
+    exact Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b
   have hpou_nn : ∀ α b, 0 ≤ (chartAtlasPOU I M α : M → ℝ) b := fun α b =>
     (chartAtlasPOU I M).nonneg α b
   set H_alpha : M → M → ℝ≥0∞ := fun α b =>

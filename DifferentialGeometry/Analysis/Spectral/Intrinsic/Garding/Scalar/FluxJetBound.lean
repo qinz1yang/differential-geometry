@@ -11,28 +11,22 @@ import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,20 +39,20 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 local instance scalarFluxTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
 local instance scalarFluxTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 local instance scalarFluxTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 
 local instance scalarFluxTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 lemma antidiagonalTupleGrid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
@@ -73,13 +67,13 @@ lemma antidiagonalTupleGrid_mono {a b : ℕ → ℝ}
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem metricDifference_small
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 (T : ℝ), ∀ i : ℕ, i ≤ p → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) (g_fam (T : ℝ)) 0 (2 + i) x
-        ((iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 2 i
+        ((CovariantGradient.iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 2 i
           (metricDifferenceCcTensor (I := I) (M := M)
             (g_fam (T : ℝ)) (g_fam t))).toSection x) < ε := by
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
@@ -95,15 +89,15 @@ theorem metricDifference_small
       ((Set.univ : Set M) ×ˢ D.regular) := by
     simpa only [P, q] using metricDifference_joint (I := I) (M := M) g_fam hG q
   simpa only [P, q] using
-    joint_jet_small (I := I) (M := M) q 0 2 p P
+    Tensor.CovGrad.Parametric.joint_jet_small (I := I) (M := M) q 0 2 p P
       (D.regular_isOpen.mem_nhds T.2) hPzero hPjoint hε
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem scalarTrace_joint
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 2 0 ℝ E)) ∞
@@ -125,7 +119,7 @@ theorem scalarTrace_joint
         (E := fun x : M => Tensor0SSpace 2 I x) p.1 (W p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
     exact W.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hmove := Geometry.MetricFamilySmoothOn.cometricDoubleTrace_jointContMDiffOn
+  have hmove := DifferentialGeometry.Geometry.Metric.Family.cometricDoubleTrace_jointContMDiffOn
     (I := I) 0 g_fam hG
     (fun p : M × ℝ => W p.1) hW
   have hfixedOp : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -134,7 +128,7 @@ theorem scalarTrace_joint
         (E := fun x : M => TensorRSSpace 2 0 I x) p.1
         (cometricDoubleTraceFib (I := I) q 0 p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
-    exact (cometricDoubleTraceFib_contMDiff (I := I) q 0).comp_contMDiffOn
+    exact (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_contMDiff (I := I) q 0).comp_contMDiffOn
       contMDiffOn_fst
   have hfixed := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hfixedOp hW
   have hsub := jointTotalSpace_sub (I := I) (M := M) (d := 0)
@@ -148,9 +142,9 @@ theorem scalarTrace_joint
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem connTrace_joint
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 1 0 ℝ E)) ∞
@@ -173,21 +167,21 @@ theorem connTrace_joint
       ((Set.univ : Set M) ×ˢ D.regular) := by
     exact W.contMDiff.comp_contMDiffOn contMDiffOn_fst
   have hconn := ContMDiffOn.clm_bundle_apply (b := Prod.fst)
-    (connectionDifference_joint (I := I) g_fam hG q) hW
-  have htrace := Geometry.MetricFamilySmoothOn.cometricDoubleTrace_jointContMDiffOn
+    (Parabolic.RicciLinearization.Variation.connectionDifference_joint (I := I) g_fam hG q) hW
+  have htrace := DifferentialGeometry.Geometry.Metric.Family.cometricDoubleTrace_jointContMDiffOn
     (I := I) 0 g_fam hG
     (fun p : M × ℝ =>
       (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-        connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (W p.1)) hconn
+        ConnectionDifference.connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (W p.1)) hconn
   refine htrace.congr (fun p _ => ?_)
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem scalarTrace_rev
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) (T : ℝ) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 2 0 ℝ E)) ∞
@@ -208,9 +202,9 @@ theorem scalarTrace_rev
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem connTrace_rev
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) (T : ℝ) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 1 0 ℝ E)) ∞
@@ -231,9 +225,9 @@ theorem connTrace_rev
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem scalarTrace_rev_on
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) (T : ℝ) {S : Set ℝ}
     (hS : S ⊆ {s : ℝ | T - s ∈ D.regular}) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -249,9 +243,9 @@ theorem scalarTrace_rev_on
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem connTrace_rev_on
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) (T : ℝ) {S : Set ℝ}
     (hS : S ⊆ {s : ℝ | T - s ∈ D.regular}) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -267,13 +261,13 @@ theorem connTrace_rev_on
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem scalarTrace_small
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 (T : ℝ), ∀ i : ℕ, i ≤ p → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) (g_fam (T : ℝ)) 2 (0 + i) x
-        ((iteratedCovGrad (I := I) (g_fam (T : ℝ)) 2 0 i
+        ((CovariantGradient.iteratedCovGrad (I := I) (g_fam (T : ℝ)) 2 0 i
           (scalarTraceCoeff (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam t))).toSection x) < ε := by
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
@@ -289,34 +283,34 @@ theorem scalarTrace_small
       ((Set.univ : Set M) ×ˢ D.regular) := by
     simpa only [P, q] using scalarTrace_joint (I := I) (M := M) g_fam hG q
   simpa only [P, q, Nat.zero_add] using
-    joint_jet_small (I := I) (M := M) q 2 0 p P
+    Tensor.CovGrad.Parametric.joint_jet_small (I := I) (M := M) q 2 0 p P
       (D.regular_isOpen.mem_nhds T.2) hPzero hPjoint hε
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem connFib_self (q : SmoothRiemannianMetric I M) (x : M) :
-    connectionDifferenceFib (I := I) q q x = 0 := by
+    ConnectionDifference.connectionDifferenceFib (I := I) q q x = 0 := by
   apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ
   with_unfolding_all
     change ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-      connectionDifferenceFib (I := I) q q x) om) YZ = 0
-  rw [connectionDifferenceFib_apply_eval, RicciFlow.DeTurck.connectionDifference_self]
+      ConnectionDifference.connectionDifferenceFib (I := I) q q x) om) YZ = 0
+  rw [ConnectionDifference.connectionDifferenceFib_apply_eval, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_self]
   change om (0 : Fin 1 → TangentSpace I x) = 0
   exact ContinuousMultilinearMap.map_zero om
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem connTrace_small
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 (T : ℝ), ∀ i : ℕ, i ≤ p → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) (g_fam (T : ℝ)) 1 (0 + i) x
-        ((iteratedCovGrad (I := I) (g_fam (T : ℝ)) 1 0 i
+        ((CovariantGradient.iteratedCovGrad (I := I) (g_fam (T : ℝ)) 1 0 i
           (connTraceCoeff (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam t))).toSection x) < ε := by
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
@@ -327,9 +321,9 @@ theorem connTrace_small
     apply ContMDiffSection.ext
     intro x
     dsimp only [P, q]
-    rw [connTraceCoeff, operatorFieldComposition_toSection, traceCast,
-      SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection,
-      connectionDifferenceSection_toSection, connFib_self (I := I) (M := M),
+    rw [connTraceCoeff, OperatorField.operatorFieldComposition_toSection, traceCast,
+      SmoothCcTensor.retag_toSection, DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField_toSection,
+      ConnectionDifference.connectionDifferenceSection_toSection, connFib_self (I := I) (M := M),
       ContinuousLinearMap.comp_zero, SmoothCcTensor.toSection_zero]
     rfl
   have hPjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -340,33 +334,33 @@ theorem connTrace_small
       ((Set.univ : Set M) ×ˢ D.regular) := by
     simpa only [P, q] using connTrace_joint (I := I) (M := M) g_fam hG q
   simpa only [P, q, Nat.zero_add] using
-    joint_jet_small (I := I) (M := M) q 1 0 p P
+    Tensor.CovGrad.Parametric.joint_jet_small (I := I) (M := M) q 1 0 p P
       (D.regular_isOpen.mem_nhds T.2) hPzero hPjoint hε
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem scalarFlux_eq_slot (q h : SmoothRiemannianMetric I M) :
     scalarFluxCoeff (I := I) (M := M) q h =
-      endoSlotZeroCcTensor (I := I) (M := M) q 0
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
       (metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
   intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
   rw [scalarFlux_eval (I := I) (M := M)]
-  have hL : ((endoSlotZeroCcTensor (I := I) (M := M) q 0
+  have hL : ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
         (metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h)).toSection x) om =
-      slotInsertEndoFib (I := I) (M := M) (0 + 1) 0 x
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (0 + 1) 0 x
         ((metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h) x) om :=
     congrArg (fun L : Tensor0SSpace (0 + 1) I x →L[ℝ] Tensor0SSpace (0 + 1) I x => L om)
-      (slotInsertEndoCc_toSection (I := I) (M := M) q 0
+      (Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection (I := I) (M := M) q 0
         (metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h) x)
-  rw [hL, DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M)]
+  rw [hL, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.cotangent_slot_apply (I := I) (M := M)]
   rfl
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
@@ -377,15 +371,15 @@ theorem scalarFlux_jet_grid
         (_htie : ∀ y v w, h.inner y v w =
           q.inner y v w + ccTensorBilinSymm (I := I) q T y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) q
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q
           (ccTensorBilinSymm (I := I) q T) δ)
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) q 1 (1 + i) x
-            ((iteratedCovGrad (I := I) q 1 1 i
+            ((CovariantGradient.iteratedCovGrad (I := I) q 1 1 i
               (scalarFluxCoeff (I := I) (M := M) q h)).toSection x) ≤
           C i * Combinatorics.compositionGrid
             (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
-              ((iteratedCovGrad (I := I) q 0 2 j T).toSection x)) i := by
+              ((CovariantGradient.iteratedCovGrad (I := I) q 0 2 j T).toSection x)) i := by
   obtain ⟨C, hC, hjet⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) q hδ₀
@@ -398,21 +392,21 @@ theorem scalarFlux_jet_grid
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem metricDifference_slab
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
           ((T : ℝ) - s ∈ D.regular) ∧
-          metricCauchySchwarzBound (I := I) (g_fam (T : ℝ))
+          DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (g_fam (T : ℝ))
             (ccTensorBilinSymm (I := I) (g_fam (T : ℝ))
               (metricDifferenceCcTensor (I := I) (M := M)
                 (g_fam (T : ℝ)) (g_fam ((T : ℝ) - s)))) (1 / 4 : ℝ) ∧
           ∀ i x,
             riemannianFiberNormSq (I := I) (M := M) (g_fam (T : ℝ)) 0 (2 + i) x
-              ((iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 2 i
+              ((CovariantGradient.iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 2 i
                 (metricDifferenceCcTensor (I := I) (M := M)
                   (g_fam (T : ℝ)) (g_fam ((T : ℝ) - s)))).toSection x) ≤ B i := by
   classical
@@ -437,17 +431,17 @@ theorem metricDifference_slab
         ((P p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
     exact metricDifference_joint (I := I) (M := M) g_fam hG q
-  obtain ⟨B, hB, hjet⟩ := joint_jet_bdd (I := I) (M := M) q 0 2 P
+  obtain ⟨B, hB, hjet⟩ := Tensor.CovGrad.Parametric.joint_jet_bdd (I := I) (M := M) q 0 2 P
     hK hKreg hPjoint
   refine ⟨tau, htau, htau_one, B, hB, ?_⟩
   intro s hs
   have htK : (T : ℝ) - s ∈ K := by
     change (T : ℝ) - tau ≤ (T : ℝ) - s ∧ (T : ℝ) - s ≤ T
     constructor <;> linarith only [hs.1, hs.2]
-  have hbound : metricCauchySchwarzBound (I := I) q
+  have hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)]
     exact (hshort s hs).2 y v w
   refine ⟨(hshort s hs).1, hbound, ?_⟩
   intro i x
@@ -455,16 +449,16 @@ theorem metricDifference_slab
 
 omit [SigmaCompactSpace M] in
 theorem scalarFlux_slab
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ i x,
           riemannianFiberNormSq (I := I) (M := M) (g_fam (T : ℝ))
               1 (1 + i) x
-              ((iteratedCovGrad (I := I) (g_fam (T : ℝ)) 1 1 i
+              ((CovariantGradient.iteratedCovGrad (I := I) (g_fam (T : ℝ)) 1 1 i
                 (scalarFluxCoeff (I := I) (M := M) (g_fam (T : ℝ))
                   (g_fam ((T : ℝ) - s)))).toSection x) ≤
             B i := by
@@ -486,8 +480,8 @@ theorem scalarFlux_slab
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M), add_comm, sub_add_cancel]
-  have hbound : metricCauchySchwarzBound (I := I) q
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M), add_comm, sub_add_cancel]
+  have hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     exact hsdata.2.1
   have hlocal := hflux (g_fam ((T : ℝ) - s)) (P ((T : ℝ) - s)) htie
@@ -496,7 +490,7 @@ theorem scalarFlux_slab
   have hgrid :
       Combinatorics.compositionGrid
           (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
-            ((iteratedCovGrad (I := I) q 0 2 j (P ((T : ℝ) - s))).toSection x)) i ≤
+            ((CovariantGradient.iteratedCovGrad (I := I) q 0 2 j (P ((T : ℝ) - s))).toSection x)) i ≤
         Combinatorics.compositionGrid J i := by
     apply antidiagonalTupleGrid_mono
     · intro j

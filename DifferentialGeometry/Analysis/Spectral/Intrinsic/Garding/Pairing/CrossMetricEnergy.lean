@@ -52,19 +52,17 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient
+open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -82,18 +80,18 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem normSqRS_nonneg
     (g : SmoothRiemannianMetric I M) (x : M) (r s : Nat)
-    (A : TensorRSSpace r s I x) :
+    (A : DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I x) :
     0 <= normSqRS (I := I) (g := g) (x := x) r s A := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSqRS_identity_eq_componentL2SqRS
+    constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.normSqRS_identity_eq_componentL2SqRS
     (I := I) g x r s basis hinv A]
-  unfold componentL2SqRS
+  unfold DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.componentL2SqRS
   exact Finset.sum_nonneg fun _ _ =>
     Finset.sum_nonneg fun _ _ => sq_nonneg _
 
@@ -102,11 +100,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem cross_point_le
     (q k : SmoothRiemannianMetric I M) (Ce R : Real)
-    (hEq : DifferentialGeometry.CheegerGromovCompactness.MetricUniformEquivalentOn
+    (hEq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn
       (I := I) Set.univ q k Ce)
     (hR0 : 0 <= R) {f : M -> Real}
     (hf : ContMDiff I 𝓘(Real, Real) ∞ f) (x : M)
-    (hderiv : DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm
+    (hderiv : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm
       (I := I) 1 q k k x <= R) :
     normSq0S (I := I) k x 2 (leviHessSec (I := I) k f hf x) +
         normSq0S (I := I) k x 1 (duSec (I := I) f hf x) <=
@@ -123,11 +121,11 @@ private theorem cross_point_le
   let HessQ := leviHessSec (I := I) q f hf x
   let HessK := leviHessSec (I := I) k f hf x
   let du := duSec (I := I) f hf x
-  let Dt := connectionDifferenceTensorAt (I := I) covQ covK x
-  let B := bilinearCovectorComp (I := I)
+  let Dt := TensorNabla.Tensor0S.connectionDifferenceTensorAt (I := I) covQ covK x
+  let B := DifferentialGeometry.Geometry.TensorField.bilinearCovectorComp (I := I)
     (CovariantDerivative.difference covQ covK x) du
   have hEq' :=
-    DifferentialGeometry.CheegerGromovCompactness.metricUniformEquivalentOn_symm
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm
       (I := I) hEq
   have hCe0 : 0 <= Ce := le_trans zero_le_one hEq.1
   have hA0 : 0 <= A := by
@@ -137,12 +135,12 @@ private theorem cross_point_le
   have hDx :
       Real.sqrt (normSqRS (I := I) (g := q) (x := x) 1 2 Dt) <= A := by
     have hbase :=
-      DifferentialGeometry.CheegerGromovCompactness.lcDiff_norm_le
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.lcDiff_norm_le
         (I := I) (K := Set.univ) k q hEq'
         (x := x) (Set.mem_univ x)
     have hinner :
         Real.sqrt (Ce ^ 3) *
-            DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm
               (I := I) 1 q k k x <=
           Real.sqrt (Ce ^ 3) * R :=
       mul_le_mul_of_nonneg_left hderiv (Real.sqrt_nonneg _)
@@ -211,7 +209,7 @@ private theorem cross_point_le
         Real.sqrt (normSq0S (I := I) q x 2 HessQ) +
           Real.sqrt (normSq0S (I := I) q x 2 B) := by
     rw [hHess]
-    exact DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.sqrt_normSq0S_add_le
       (I := I) q x 2 HessQ B
   have htriSq : normSq0S (I := I) q x 2 HessK <=
       2 * normSq0S (I := I) q x 2 HessQ +
@@ -234,7 +232,7 @@ private theorem cross_point_le
               2 * (Real.sqrt (normSq0S (I := I) q x 2 B)) ^ 2 :=
             sq_add_le_two_mul_sq_add_sq _ _
           _ = _ := by rw [Real.sq_sqrt hHq0, Real.sq_sqrt hB0]
-  have hcompH := normSq0S_upper_le_of_equiv
+  have hcompH := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv
     (I := I) q k x 2 hEq.1 (hEq.2 x (Set.mem_univ x)) HessK
   have hHbound : normSq0S (I := I) k x 2 HessK <=
       (2 * Ce ^ 2) * normSq0S (I := I) q x 2 HessQ +
@@ -254,7 +252,7 @@ private theorem cross_point_le
           (2 * Ce ^ 2 * Kc) * normSq0S (I := I) q x 1 du := by ring
   have hDbound : normSq0S (I := I) k x 1 du <=
       Ce * normSq0S (I := I) q x 1 du := by
-    simpa using normSq0S_upper_le_of_equiv
+    simpa using DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv
       (I := I) q k x 1 hEq.1 (hEq.2 x (Set.mem_univ x)) du
   have hsum := add_le_add hHbound hDbound
   calc
@@ -276,7 +274,7 @@ private theorem cross_point_le
 theorem cross_energy_le
     (q k : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 <= C ∧
-      ∀ (v : TensorHs (I := I) (M := M) q 0 0 2)
+      ∀ (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 2)
         (hv : (Function.support v.coeff).Finite),
         ∫ x, (normSq0S (I := I) k x 2
               (leviHessSec (I := I) k
@@ -289,13 +287,13 @@ theorem cross_energy_le
             ∂(riemannianVolumeMeasure (I := I) (M := M) q) <=
           C * ‖v‖ ^ 2 := by
   obtain ⟨Ce, hEq⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.metricUniformEquivalentOn_of_compact
+    DifferentialGeometry.Geometry.Metric.Convergence.metricUniformEquivalentOn_of_compact
       (I := I) q k
   obtain ⟨R, hR0, hR⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_bddOn
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_bddOn
       (I := I) isCompact_univ 1 q k k
   obtain ⟨Ceq, hCeq, hgen⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_hessianEnergy_le_of_metricUniformlyEquivalent
+    DifferentialGeometry.Geometry.Operator.Hessian.exists_hessianEnergy_le_of_metricUniformlyEquivalent
       (I := I) (M := M) Ce R hEq.1 hR0
   obtain ⟨CH, hCH, hHess⟩ := hessSec_energy_le (I := I) (M := M) q
   let C : Real := Ceq * (CH + 1)

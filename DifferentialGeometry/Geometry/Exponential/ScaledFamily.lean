@@ -10,13 +10,13 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter
 noncomputable section
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -32,7 +32,7 @@ theorem contMDiffAt_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ) {
       (fun p : N => (⟨(V p).proj, a p • (V p).snd⟩ : TangentBundle I M)) p₀ := by
   have hpair : ContMDiffAt J (𝓘(ℝ, ℝ).prod I.tangent) ∞ (fun p : N => (a p, V p)) p₀ :=
     ha.prodMk hV
-  exact (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
+  exact (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul
     (IB := I) (F := E) (V := TangentSpace I) (a p₀, V p₀)).comp p₀ hpair
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
@@ -52,7 +52,7 @@ theorem contMDiff_scaledExp (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricN
     (hV : ContMDiff J I.tangent ∞ V) (ha : ContMDiff J 𝓘(ℝ, ℝ) ∞ a) :
     ContMDiff J I ∞ (fun p : N =>
       expMapIntrinsic g hEnorm (V p).proj (a p • (V p).snd)) :=
-  (intrinsicExp_smooth (I := I) g hEnorm).comp (contMDiff_smul_tangent V a hV ha)
+  (Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).comp (contMDiff_smul_tangent V a hV ha)
 
 def transferIsotopy (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (v : M → TangentBundle I M) (χ : M → ℝ) : ℝ × M → M := fun q : ℝ × M =>
@@ -75,4 +75,4 @@ theorem transferIsotopy_zero (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
   exact this
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

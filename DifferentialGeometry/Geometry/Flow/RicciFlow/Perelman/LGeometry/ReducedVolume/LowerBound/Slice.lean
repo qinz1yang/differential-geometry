@@ -14,8 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -25,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redVolume_slice_low
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a₀ a₁ a omega l₀ : Real} (ha₀a₁ : a₀ < a₁) (ha₁a : a₁ < a)
     (haomega : a < omega) (hregFwd : Icc a₀ a₁ ⊆ D.regular)
     (x₀ : M) :

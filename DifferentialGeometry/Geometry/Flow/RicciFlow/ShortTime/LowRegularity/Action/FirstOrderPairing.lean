@@ -7,22 +7,15 @@ public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq)
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral (ccTensorToHs)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 private theorem firstOrderPairing_arithmetic_bound
     (c0 c1 e0 e1 a a4 d2 d3 d4 n nrm : ℝ)
@@ -96,11 +89,11 @@ theorem lowOrderCoefficient_pairing_lipschitz_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -117,17 +110,17 @@ theorem lowOrderCoefficient_pairing_lipschitz_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
-      let AT := lowerScaleActionCoefficients (I := I) (M := M) g g T
+      let AT := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδZ
-      let AU := lowerScaleActionCoefficients (I := I) (M := M) g g U
+      let AU := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδU hδZ
       covariantJetNormSq (I := I) (M := M) g 2 (AT.zeroOrderCoefficient - AU.zeroOrderCoefficient) +
           covariantJetNormSq (I := I) (M := M) g 2 (AT.firstOrderCoefficient - AU.firstOrderCoefficient) ≤
         (K R * (1 + A + A4) * (D4 + D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρ0, C0f, C1f, hρ0, hC0f, hC1f, hc0⟩ :=
-    exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound (I := I) (M := M) hDim g
   obtain ⟨ρ1, E0, E1, hρ1, hE0, hE1, hc1⟩ :=
-    firstOrderCoefficientDifference_tame (I := I) (M := M) hDim g
+    LowRegularity.Solution.firstOrderCoefficientDifference_tame (I := I) (M := M) hDim g
   refine ⟨min ρ0 ρ1, fun R => C0f R + C1f R + E0 + 2 * E1,
     lt_min hρ0 hρ1, ?_, ?_⟩
   · intro R hR
@@ -145,9 +138,9 @@ theorem lowOrderCoefficient_pairing_lipschitz_bound
   have hM1 := hc1 T U hT hU hδ_le hδ0 hδT hδU hδZ
     (hTn.trans (min_le_right _ _)) (hUn.trans (min_le_right _ _))
     A D3 hA hD3 hT3 hTU3
-  have hC0eq := lowerScaleActionCoefficients_zeroOrderCoefficient_sub (I := I) (M := M) g T U
+  have hC0eq := LowRegularity.Solution.lowerScaleActionCoefficients_zeroOrderCoefficient_sub (I := I) (M := M) g T U
     (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδU hδZ
-  have hC1eq := lowerScaleActionCoefficients_firstOrderCoefficient_sub (I := I) (M := M) g T U
+  have hC1eq := LowRegularity.Solution.lowerScaleActionCoefficients_firstOrderCoefficient_sub (I := I) (M := M) g T U
     (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδU hδZ
   have hNrm : (0 : ℝ) ≤
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ :=
@@ -175,7 +168,7 @@ theorem lowOrderCoefficient_pairing_lipschitz_bound
     have h2 := mul_le_mul_of_nonneg_left hTUn (mul_nonneg hE1 hA)
     linarith
   have hM1' : covariantJetNormSq (I := I) (M := M) g 2
-      (firstOrderCoefficientDifference (I := I) (M := M) g T U
+      (LowRegularity.Solution.firstOrderCoefficientDifference (I := I) (M := M) g T U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
         hδT hδU hδZ) ≤ (E0 * D3 + E1 * N + E1 * A * N) ^ 2 :=
     hM1.trans (pow_le_pow_left₀ hYraw hYle 2)
@@ -209,11 +202,11 @@ theorem firstOrderAction_pairing_lipschitz_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -230,9 +223,9 @@ theorem firstOrderAction_pairing_lipschitz_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
-      let AT := lowerScaleActionCoefficients (I := I) (M := M) g g T
+      let AT := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδZ
-      let AU := lowerScaleActionCoefficients (I := I) (M := M) g g U
+      let AU := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδU hδZ
       ‖AT.firstOrderActionThirdToSecondOrder (I := I) (M := M) - AU.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤
           K R * (1 + A + A4) * (D4 + D3 + D2 + N) ∧
@@ -252,9 +245,9 @@ theorem firstOrderAction_pairing_lipschitz_bound
     hT2 hU2 hT3 hU3 hT4 hU4 hTU2 hTU3 hTU4 hTn hUn hTUn
   obtain ⟨hHi, hLo⟩ :=
     hdiff
-      (lowerScaleActionCoefficients (I := I) (M := M) g g T
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδZ)
-      (lowerScaleActionCoefficients (I := I) (M := M) g g U
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδU hδZ)
       (K1 R * (1 + A + A4) * (D4 + D3 + D2 + N)) hK hin
   exact ⟨hHi.trans_eq (by ring), hLo.trans_eq (by ring)⟩
@@ -364,11 +357,11 @@ theorem firstOrderActionSecondToFirstOrder_pairing_lipschitz_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 N : ℝ),
@@ -382,16 +375,16 @@ theorem firstOrderActionSecondToFirstOrder_pairing_lipschitz_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
-      let AT := lowerScaleActionCoefficients (I := I) (M := M) g g T
+      let AT := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδZ
-      let AU := lowerScaleActionCoefficients (I := I) (M := M) g g U
+      let AU := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδU hδZ
       ‖AT.firstOrderActionSecondToFirstOrder (I := I) (M := M) - AU.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤
         K R * (1 + A + A ^ 2) ^ 2 * (D3 + D2 + N) := by
   obtain ⟨ρ0, Bq, hρ0, hBq, hc0⟩ :=
-    zeroOrderCoefficientDifference_tame (I := I) (M := M) hDim g
+    LowRegularity.Solution.zeroOrderCoefficientDifference_tame (I := I) (M := M) hDim g
   obtain ⟨ρ1, B0, B1, hρ1, hB0, hB1, hc1⟩ :=
-    firstOrderCoefficientDifference_tame (I := I) (M := M) hDim g
+    LowRegularity.Solution.firstOrderCoefficientDifference_tame (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, hop⟩ := exists_firstOrderActionSecondToFirstOrder_difference_bound (I := I) (M := M) hDim g
   let K : ℝ → ℝ := fun R =>
     Ca * (Real.sqrt (Bq R) + B0 + 2 * B1)
@@ -405,9 +398,9 @@ theorem firstOrderActionSecondToFirstOrder_pairing_lipschitz_bound
     R A D2 D3 N hR hA hD2 hD3 hN hT2 hU2 hT3 hU3
     hTU2 hTU3 hTn hUn hTUn
   dsimp only
-  let AT := lowerScaleActionCoefficients (I := I) (M := M) g g T
+  let AT := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
     (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδT hδZ
-  let AU := lowerScaleActionCoefficients (I := I) (M := M) g g U
+  let AU := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g U
     (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hδU hδZ
   let P : ℝ := 1 + A + A ^ 2
   let R0 : ℝ := Real.sqrt (Bq R) * P ^ 2 * (D2 + N)
@@ -419,17 +412,17 @@ theorem firstOrderActionSecondToFirstOrder_pairing_lipschitz_bound
     (hTn.trans (min_le_right _ _)) (hUn.trans (min_le_right _ _))
     A D3 hA hD3 hT3 hTU3
   have hC0eq : AT.zeroOrderCoefficient - AU.zeroOrderCoefficient =
-      ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
+      LowRegularity.Solution.ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
         hδT hδU hδZ := by
     simp only [AT, AU]
-    exact lowerScaleActionCoefficients_zeroOrderCoefficient_sub (I := I) (M := M) g T U _ hδT hδU hδZ
+    exact LowRegularity.Solution.lowerScaleActionCoefficients_zeroOrderCoefficient_sub (I := I) (M := M) g T U _ hδT hδU hδZ
   have hC1eq : AT.firstOrderCoefficient - AU.firstOrderCoefficient =
-      firstOrderCoefficientDifference (I := I) (M := M) g T U
+      LowRegularity.Solution.firstOrderCoefficientDifference (I := I) (M := M) g T U
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
         hδT hδU hδZ := by
     simp only [AT, AU]
-    exact lowerScaleActionCoefficients_firstOrderCoefficient_sub (I := I) (M := M) g T U _ hδT hδU hδZ
+    exact LowRegularity.Solution.lowerScaleActionCoefficients_firstOrderCoefficient_sub (I := I) (M := M) g T U _ hδT hδU hδZ
   have hR0 : 0 ≤ R0 := by
     exact mul_nonneg
       (mul_nonneg (Real.sqrt_nonneg _) (sq_nonneg P))
@@ -485,6 +478,6 @@ theorem firstOrderActionSecondToFirstOrder_pairing_lipschitz_bound
       simp only [K, P]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
 end

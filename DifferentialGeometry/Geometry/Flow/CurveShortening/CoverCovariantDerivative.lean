@@ -7,14 +7,14 @@ public section
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong (covDerivAlong)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong (covDerivAlong)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
-theorem ProductCurve.cover_covariantDerivative_of_boundaryless {E : Type*}
+theorem cover_covariantDerivative_of_boundaryless {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -50,7 +50,7 @@ theorem ProductCurve.cover_covariantDerivative_of_boundaryless {E : Type*}
   have hflat := covDerivAlong_scaleEuclideanLine_eq_deriv (lambda ^ 2) (pow_pos hlambda 2)
     (fun z => c.y z t) (fun z => (V z t).2) x
   have hcongr :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.covDerivAlong_congr_of_eventuallyEq
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
       (g := coverProductMetric (g t) lambda hlambda) (γ := fun z => c.coverLift z t)
     (V := fun z => V z t)
     (W := fun u => ((fun z => (V z t).1) u, (fun z => (V z t).2) u)) (t := x)
@@ -61,4 +61,4 @@ theorem ProductCurve.cover_covariantDerivative_of_boundaryless {E : Type*}
   rw [hcur, ProductCurve.Dx]
   exact hsplit.trans (by rw [hflat]; rfl)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

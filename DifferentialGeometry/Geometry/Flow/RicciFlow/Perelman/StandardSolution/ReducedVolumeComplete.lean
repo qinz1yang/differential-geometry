@@ -13,9 +13,8 @@ noncomputable section
 
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
@@ -29,7 +28,7 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H}
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -41,7 +40,7 @@ section VolumeDefinition
 variable [T2Space M] [SigmaCompactSpace M]
 
 theorem redVolume_eq_upstream
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) :
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
       DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau := by
@@ -50,7 +49,7 @@ theorem redVolume_eq_upstream
 end VolumeDefinition
 
 theorem paramDensity_eq_lExpDensity_of_eqOn [I.Boundaryless] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     (hEq : Set.EqOn Ψ (fun W : E ↦ lExp S D T x W tau) Ψ.source)
@@ -73,7 +72,7 @@ section NonconjugateNormalization
 variable [I.Boundaryless] [T2Space M]
 
 theorem lRedJac_mul_src_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau) :
@@ -104,7 +103,7 @@ theorem lRedJac_mul_src_of_nonconj
   field_simp [ne_of_gt (lSourceDensity_pos S T x)]
 
 private theorem original_inj_domain_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -139,7 +138,7 @@ section ChangeOfVariables
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 theorem redVolume_lint_of_param
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -150,12 +149,12 @@ theorem redVolume_lint_of_param
     (hsource : Φ.source = lInjDomain S D T x tau)
     (hmap : Set.EqOn Φ (fun Z : E ↦ lExp S D T x Z tau)
       (lInjDomain S D T x tau))
-    (hnull : riemannianVolumeMeasure (I := I) (M := M)
+    (hnull : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
       (S.metric (T - tau)) Φ.targetᶜ = 0) :
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
       ∫⁻ Z in lInjDomain S D T x tau,
         ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
-        ∂modelHaar (E := E) := by
+        ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) := by
   let U : Set E := lInjDomain S D T x tau
   let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     { toPartialEquiv := Φ.toPartialEquiv
@@ -179,14 +178,14 @@ theorem redVolume_lint_of_param
     rw [hUeq]
     exact Ψ.toPartialEquiv.image_source_eq_target
   have htarget : Φ.target ∈ ae
-      (riemannianVolumeMeasure (I := I) (M := M)
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric (T - tau))) :=
     mem_ae_iff.mpr hnull
   calc
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
         ∫⁻ y in Ψ '' U, ENNReal.ofReal
           (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
-          ∂riemannianVolumeMeasure (I := I) (M := M)
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
             (S.metric (T - tau)) := by
       unfold DifferentialGeometry.RicciFlow.redVolume
       rw [himage]
@@ -199,14 +198,14 @@ theorem redVolume_lint_of_param
           ENNReal.ofReal
             (DifferentialGeometry.RicciFlow.Perelman.redDensity
               S T x (Ψ Z) tau)
-        ∂modelHaar (E := E) :=
+        ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) :=
       riemVol_param_lint (I := I) (S.metric (T - tau)) Ψ
         (fun y ↦ ENNReal.ofReal
           (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau))
         hUmeas hUsource
     _ = ∫⁻ Z in U,
         ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
-        ∂modelHaar (E := E) := by
+        ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) := by
       refine MeasureTheory.setLIntegral_congr_fun hUmeas ?_
       intro Z hZ
       dsimp only
@@ -222,7 +221,7 @@ theorem redVolume_lint_of_param
         (lRedJac_mul_src_of_nonconj S T x Z tau hdom hnconj).symm
     _ = ∫⁻ Z in lInjDomain S D T x tau,
         ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
-        ∂modelHaar (E := E) := rfl
+        ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) := rfl
 
 end ChangeOfVariables
 

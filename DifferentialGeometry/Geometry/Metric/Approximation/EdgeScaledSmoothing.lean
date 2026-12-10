@@ -25,23 +25,21 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -198,9 +196,9 @@ theorem exists_edge_profile_smoothing_of_directions (g : SmoothRiemannianMetric 
       (hFO.contMDiffAt (hO.mem_nhds (hCO hx))).mdifferentiableAt (by simp)
     have hρx : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x :=
       (hρs.contMDiffAt (isOpen_ball.mem_nhds hx100)).mdifferentiableAt (by simp)
-    have hFgrad := sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hlip hFx
+    have hFgrad := Comparison.sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hlip hFx
     rw [Real.coe_toNNReal _ (by linarith)] at hFgrad
-    have hρgrad := sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hρ hρx
+    have hρgrad := Comparison.sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hρ hρx
     have hΛ0 := Λ.coe_nonneg
     have hr : |ρ x - 1| ≤ 20 * Δ * Λ := by
       have h := hρ.dist_le_mul x p
@@ -230,7 +228,7 @@ theorem exists_edge_scaled_smoothing (g : SmoothRiemannianMetric I M)
     (hbordercover : ∀ t : ℝ, |t| ≤ 100 * Δ →
       ∃ a ∈ A ∩ ball p (190 * Δ), dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
-    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ z ∈ ball p (1000 * Δ), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ < 1 / 100)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20)
     (hρ : LipschitzWith Λ ρ) (hρp : ρ p = 1)
@@ -268,7 +266,7 @@ theorem exists_edge_scaled_smoothing (g : SmoothRiemannianMetric I M)
         Real.sqrt (g.inner q (v - v') (v - v')) ≤ 2 * Real.sqrt (200 * τ) := fun q hq =>
     (coarseBorder_nearest_directions g hEnorm hΔ hτ hτsmall hQp hdist hheight hcover hpA hborder
       hbordercover hκ hκΔ hsec hq.1 hq.2.1.le hq.2.2.le).2.1
-  have hC : IsCompact C := (soul_isCompact_closedBall (I := I) g hEnorm p (20 * Δ)).inter_right
+  have hC : IsCompact C := (Exponential.soul_isCompact_closedBall (I := I) g hEnorm p (20 * Δ)).inter_right
     ((isClosed_le continuous_const (continuous_infDist_pt A)).inter
       (isClosed_le (continuous_infDist_pt A) continuous_const))
   have hCU : C ⊆ U := fun x hx => ⟨(show dist x p < 30 * Δ by
@@ -296,7 +294,7 @@ theorem exists_edge_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     (hbordercover : ∀ t : ℝ, |t| ≤ 100 * Δ →
       ∃ a ∈ A ∩ ball p (190 * Δ), dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
-    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ z ∈ ball p (1000 * Δ), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ < 1 / 1000)
     (hθ : 140 * Real.sqrt τ < ε ^ 2 / 20)
     (hρ : LipschitzWith Λ ρ) (hρp : ρ p = 1)
@@ -327,7 +325,7 @@ theorem exists_edge_low_collar_smoothing (g : SmoothRiemannianMetric I M)
   have hU' : IsOpen U' := isOpen_ball.inter
     ((isOpen_lt continuous_const (continuous_infDist_pt A)).inter
       (isOpen_lt (continuous_infDist_pt A) continuous_const))
-  have hK : IsCompact K := (soul_isCompact_closedBall (I := I) g hEnorm p (25 * Δ)).inter_right
+  have hK : IsCompact K := (Exponential.soul_isCompact_closedBall (I := I) g hEnorm p (25 * Δ)).inter_right
     ((isClosed_le continuous_const (continuous_infDist_pt A)).inter
       (isClosed_le (continuous_infDist_pt A) continuous_const))
   have hU'K : U' ⊆ K := fun x hx => ⟨ball_subset_closedBall hx.1, hx.2.1.le, hx.2.2.le⟩
@@ -347,7 +345,7 @@ theorem exists_edge_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     (coarseBorder_nearest_directions_low g hEnorm hΔ hτ hτsmall hQp hdist hheight hcover hpA
       hborder hbordercover hκ hκΔ hsec (hKU (hU'K hq)).1 (by linarith [hq.2.1]) (hq.2.2.le.trans
         (by linarith))).2.1
-  have hC : IsCompact C := (soul_isCompact_closedBall (I := I) g hEnorm p (20 * Δ)).inter_right
+  have hC : IsCompact C := (Exponential.soul_isCompact_closedBall (I := I) g hEnorm p (20 * Δ)).inter_right
     ((isClosed_le continuous_const (continuous_infDist_pt A)).inter
       (isClosed_le (continuous_infDist_pt A) continuous_const))
   have hCU : C ⊆ U' := fun x hx => ⟨(show dist x p < 25 * Δ by
@@ -362,4 +360,4 @@ theorem exists_edge_low_collar_smoothing (g : SmoothRiemannianMetric I M)
   exact ⟨F, O, hO, hCO, hFO, hnn, hlip, hclose,
     ⟨K, hK, hKU, fun x hx => hout x (fun h => hx (hU'K h))⟩, hdiff, hgrad, hquot, hprof⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

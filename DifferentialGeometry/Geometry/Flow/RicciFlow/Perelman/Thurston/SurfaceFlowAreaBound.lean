@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.DimensionTwo
 open Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -31,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_scalar_pos
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) (x : M) : 0 < S.scalar t x := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases ht.1.eq_or_lt with h0 | hpos
@@ -44,17 +44,17 @@ theorem surfaceFlow_scalar_pos
     (fun y => (hscal y).le) (hscal x₀) x
 
 theorem surfaceFlow_entropy_le_initial (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
     surfaceEntropy (S.metric t) ≤ surfaceEntropy (S.metric 0) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
-  have hpositive : ∀ s ∈ (RealTimeInterval.closedOpen 0 T hT).regular, ∀ x, 0 < S.scalar s x :=
+  have hpositive : ∀ s ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular, ∀ x, 0 < S.scalar s x :=
     fun s hs x => surfaceFlow_scalar_pos S hS hscal ⟨hs.1.le, hs.2⟩ x
   have hcont : ContinuousOn (fun s => surfaceEntropy (S.metric s)) (Icc 0 t) :=
     (surfaceFlow_integrals_continuousOn_compact S hS isCompact_Icc
       (fun s hs => (⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩ : s ∈ Ico 0 T))).2.2
-  have hreg : ∀ s ∈ interior (Icc 0 t), s ∈ (RealTimeInterval.closedOpen 0 T hT).regular := by
+  have hreg : ∀ s ∈ interior (Icc 0 t), s ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := by
     intro s hs
     rw [interior_Icc] at hs
     exact (⟨hs.1, hs.2.trans ht.2⟩ : s ∈ Ioo 0 T)
@@ -66,7 +66,7 @@ theorem surfaceFlow_entropy_le_initial (hdim : Module.finrank ℝ E = 2)
 
 omit [CompactSpace M] [ConnectedSpace M] in
 theorem surfaceFlow_edist_le (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {a t K : ℝ} (ha : 0 < a) (hat : a ≤ t) (htT : t < T)
     (hK : ∀ u ∈ Icc a t, ∀ x, 0 ≤ S.scalar u x ∧ S.scalar u x ≤ K) (x y : M) :
     riemannianEDistOf (S.metric a) x y ≤
@@ -74,11 +74,11 @@ theorem surfaceFlow_edist_le (hdim : Module.finrank ℝ E = 2)
   have h := riemannianEDistOf_le_exp_mul_of_abs_deriv_le S.metric (a := a) (b := t) (K := K)
     (fun r hr z v => ?_) ⟨le_rfl, hat⟩ ⟨hat, le_rfl⟩ x y
   · rwa [abs_of_nonpos (sub_nonpos.mpr hat), neg_sub] at h
-  have hr' : r ∈ (RealTimeInterval.closedOpen 0 T hT).regular :=
+  have hr' : r ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular :=
     (⟨ha.trans_le hr.1, hr.2.trans_lt htT⟩ : r ∈ Ioo 0 T)
   have hd := metricDerivAt S hS ⟨r, hr'⟩ z v v
   have hric : S.ricciAt r z (vec2 v v) = S.scalar r z / 2 * (S.metric r).inner z v v := by
-    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
       ]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim z v v
   refine ⟨_, hd.hasDerivWithinAt, ?_⟩
@@ -95,7 +95,7 @@ theorem surfaceFlow_edist_le (hdim : Module.finrank ℝ E = 2)
   exact mul_le_mul_of_nonneg_right hK' hnn
 
 theorem surfaceFlow_harnack (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {o t₁ t₂ : ℝ} (ho : 0 < o) (h1 : o < t₁) (h2 : t₁ < t₂)
     (h2T : t₂ < T) (x y : M) :
     (t₁ - o) / (t₂ - o) *
@@ -103,7 +103,7 @@ theorem surfaceFlow_harnack (hdim : Module.finrank ℝ E = 2)
       S.scalar t₁ x ≤ S.scalar t₂ y := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
-  have hreg : Icc o t₂ ⊆ (RealTimeInterval.closedOpen 0 T hT).regular :=
+  have hreg : Icc o t₂ ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular :=
     fun s hs => (⟨ho.trans_le hs.1, hs.2.trans_lt h2T⟩ : s ∈ Ioo 0 T)
   exact hamilton_trace_harnack_distance S hS
     (fun t _ => DifferentialGeometry.RiemannianMetricComplete.of_compact _)
@@ -119,7 +119,7 @@ end DifferentialGeometry.Geometry
 end
 end
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.DimensionTwo
 
 set_option autoImplicit false
 
@@ -127,7 +127,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
@@ -149,7 +149,7 @@ theorem harnackBallConstant_pos : 0 < harnackBallConstant := by
   positivity
 
 theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {κ : ℝ} (hκ : 0 < κ)
     (hvol : ∀ t ∈ Ioo 0 T, ∀ (x : M) (r : ℝ), 0 < r → r ≤ 1 → r ^ 2 ≤ t →
       (∀ u ∈ Icc (t - r ^ 2) t, ∀ y,

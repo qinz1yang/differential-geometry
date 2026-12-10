@@ -26,15 +26,15 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Geodesic.Convergence
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -56,7 +56,7 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ (extChartAt I x).symm))
-        (chartCoeff G x))
+        (Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -78,7 +78,7 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hsec : ∀ i, letI : RiemannianBundle (fun x : M i => TangentSpace I x) :=
         ⟨(g i).toRiemannianMetric⟩
-      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
         (g i) z (-k ^ 2))
     (hhgt : ∀ h' : ℝ, h < h' → ∀ᶠ i in atTop, ∀ x ∈ ball q (100 * Δ),
       |(Q i (j i x)).snd - dist (Φ x).snd z₀| ≤ h' * Δ)
@@ -123,4 +123,4 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i
       (by norm_num)
   exact mul_le_mul_of_nonneg_right hc hs
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -14,8 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
@@ -25,80 +24,80 @@ universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-def CanonicalBefore (ε C1 C2 qcan τmin t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.CanonicalBefore (ε C1 C2 qcan τmin t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
     τmin ≤ G.flow.scalar t y * (t - a) →
-    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
+    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
 
-def DerivativeBoundBefore (Ctime : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore (Ctime : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
     |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2
 
-def GradientBoundBefore (Cgrad : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.GradientBoundBefore (Cgrad : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
-    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y, |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
         Real.sqrt ((G.flow.metric t).inner y v v)
 
-def SpatiallyCanonicalBefore (ε C1 C2 qcan t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.SpatiallyCanonicalBefore (ε C1 C2 qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
 
-def CanonicalOn (ε C1 C2 qcan τmin t₀ η : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.CanonicalOn (ε C1 C2 qcan τmin t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     τmin ≤ G.flow.scalar t y * (t - a) →
-    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
+    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
 
-def DerivativeBoundOn (Ctime : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundOn (Ctime : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2
 
-def GradientBoundOn (Cgrad : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.GradientBoundOn (Cgrad : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
-    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y, |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
         Real.sqrt ((G.flow.metric t).inner y v v)
 
-def SpatiallyCanonicalOn (ε C1 C2 qcan t₀ η : ℝ) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.SpatiallyCanonicalOn (ε C1 C2 qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
 
-theorem canonicalBefore_mono {ε C1 C2 qcan τmin t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBefore_mono {ε C1 C2 qcan τmin t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
     (hG : G.CanonicalBefore ε C1 C2 qcan τmin t₁) : G.CanonicalBefore ε C1 C2 qcan τmin t₀ :=
   fun y t ht hR hτ => hG y t ⟨ht.1, ht.2.trans_le h⟩ hR hτ
 
-theorem derivativeBoundBefore_mono {Ctime : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_mono {Ctime : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
     (hG : G.DerivativeBoundBefore Ctime qcan t₁) : G.DerivativeBoundBefore Ctime qcan t₀ :=
   fun y t ht hR => hG y t ⟨ht.1, ht.2.trans_le h⟩ hR
 
-theorem gradientBoundBefore_mono {Cgrad : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.gradientBoundBefore_mono {Cgrad : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
     (hG : G.GradientBoundBefore Cgrad qcan t₁) : G.GradientBoundBefore Cgrad qcan t₀ :=
   fun y t ht hR => hG y t ⟨ht.1, ht.2.trans_le h⟩ hR
 
-theorem spatiallyCanonicalBefore_mono {ε C1 C2 qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.spatiallyCanonicalBefore_mono {ε C1 C2 qcan t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
     (hG : G.SpatiallyCanonicalBefore ε C1 C2 qcan t₁) :
     G.SpatiallyCanonicalBefore ε C1 C2 qcan t₀ :=
   fun y t ht hR => hG y t ⟨ht.1, ht.2.trans_le h⟩ hR
 
-theorem canonicalBefore_start (ε C1 C2 qcan τmin : ℝ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBefore_start (ε C1 C2 qcan τmin : ℝ) :
     G.CanonicalBefore ε C1 C2 qcan τmin a :=
   fun _ _ ht _ _ => absurd ht.1 (not_lt.mpr ht.2.le)
 
-theorem derivativeBoundBefore_start (Ctime : ℝ≥0) (qcan : ℝ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_start (Ctime : ℝ≥0) (qcan : ℝ) :
     G.DerivativeBoundBefore Ctime qcan a :=
   fun _ _ ht _ => absurd ht.1 (not_lt.mpr ht.2.le)
 
-theorem gradientBoundBefore_start (Cgrad : ℝ≥0) (qcan : ℝ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.gradientBoundBefore_start (Cgrad : ℝ≥0) (qcan : ℝ) :
     G.GradientBoundBefore Cgrad qcan a :=
   fun _ _ ht _ => absurd ht.1 (not_lt.mpr ht.2.le)
 
-theorem spatiallyCanonicalBefore_start (ε C1 C2 qcan : ℝ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.spatiallyCanonicalBefore_start (ε C1 C2 qcan : ℝ) :
     G.SpatiallyCanonicalBefore ε C1 C2 qcan a :=
   fun _ _ ht _ => absurd ht.1 (not_lt.mpr ht.2.le)
 
-theorem canonicalBefore_end_of_continuation {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : ℝ≥0}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBefore_end_of_continuation {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : ℝ≥0}
     (N : ℝ → Prop)
     (hN : ∀ t₀ ∈ Ioo a s, G.CanonicalBefore ε C1 C2 qcan τmin t₀ →
       G.DerivativeBoundBefore Ctime qcan t₀ → G.GradientBoundBefore Cgrad qcan t₀ → N t₀)
@@ -180,7 +179,7 @@ end OrientedThreeStage.IncomingSlab
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
 
 def InCutoffClass (g₀ : P₀.Metric) (B : ℝ) (p₀ : CutoffParameters) (δbound ρbound : ℝ) : Prop :=
   Nonempty (InitialIdentification P₀ g₀ H.toHistory) ∧
@@ -195,7 +194,7 @@ def NoncollapsedBefore (κ ρ t₀ : ℝ) : Prop :=
   ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
     (t : ℝ) ≤ t₀ → r ≤ ρ → H.toHistory.isParabolicallyRmControlledBall t p r →
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
         (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)
 
@@ -258,7 +257,7 @@ theorem isContinuationSlab_event {B : ℝ} (hB : H.horizon < B) (j : Fin H.event
 
 end RetainedCoreHistory
 
-def PinchingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def PinchingThroughSurgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ B : ℝ, 0 < B →
   ∃ (phi : ℝ → ℝ) (δmax ρmax εcap : ℝ),
     DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
@@ -269,7 +268,7 @@ def PinchingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) 
       H.IsContinuationSlab B k G →
       Perelman.PhiAlmostNonnegative G.flow (Ico (H.time k) s) phi
 
-def NoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def NoncollapsingThroughSurgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B ε C1 C2 C1s C2s τmin : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ),
     0 < B → 0 < ε → ε < 1 / 11 → 1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < τmin →
     DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
@@ -305,7 +304,7 @@ def NoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
           G.GradientBoundBefore Cgrad qcan t₀ → G.SpatiallyCanonicalBefore ε C1s C2s qs t₀ →
           H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀
 
-def CanonicalNeighborhoodContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def CanonicalNeighborhoodContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∃ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < τmin ∧
@@ -359,10 +358,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -437,34 +436,34 @@ theorem exists_bad_point_scaled_elapsed_lt_with_good_above_double
 theorem exists_noncanonical_point_scaled_elapsed_lt {ε C1 C2 q T β η : ℝ} (hq : 0 ≤ q)
     (hT : a ≤ T) (hTs : T < s) (hβ : 0 < β) (hη : 0 < η)
     (hbad : ∀ η' : ℝ, 0 < η' → ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t < T + η' ∧ t < s ∧
-      q < G.flow.scalar t x ∧ ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t,
+      q < G.flow.scalar t x ∧ ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t,
         W.capTubeHasNeckChart ε) :
     ∃ (x' : P.Carrier) (t' : ℝ), T ≤ t' ∧ t' < T + η ∧ t' < s ∧ q < G.flow.scalar t' x' ∧
-      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
+      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
       G.flow.scalar t' x' * (t' - T) < β ∧
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε :=
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε :=
   G.exists_bad_point_scaled_elapsed_lt_with_good_above_double
-    (Good := fun x t => ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
+    (Good := fun x t => ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
     hq hT hTs hβ hη hbad
 
 theorem exists_aged_noncanonical_point_scaled_elapsed_lt {ε C1 C2 q τmin T β η : ℝ}
     (hq : 0 ≤ q) (hT : a ≤ T) (hTs : T < s) (hβ : 0 < β) (hη : 0 < η)
     (hbad : ∀ η' : ℝ, 0 < η' → ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t < T + η' ∧ t < s ∧
       q < G.flow.scalar t x ∧ τmin ≤ G.flow.scalar t x * (t - a) ∧
-      ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) :
+      ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) :
     ∃ (x' : P.Carrier) (t' : ℝ), T ≤ t' ∧ t' < T + η ∧ t' < s ∧ q < G.flow.scalar t' x' ∧
       τmin ≤ G.flow.scalar t' x' * (t' - a) ∧
-      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
+      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
       G.flow.scalar t' x' * (t' - T) < β ∧
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y → τmin ≤ G.flow.scalar t y * (t - a) →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
   obtain ⟨x', t', hTt', ht', hs', hq', hbad', hβ', habove⟩ :=
     G.exists_bad_point_scaled_elapsed_lt_with_good_above_double
       (Good := fun x t => τmin ≤ G.flow.scalar t x * (t - a) →
-        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
       hq hT hTs hβ hη (fun η' hη' => by
         obtain ⟨x, t, h1, h2, h3, h4, h5, h6⟩ := hbad η' hη'
         exact ⟨x, t, h1, h2, h3, h4, fun h => h6 (h h5)⟩)
@@ -481,9 +480,9 @@ theorem exists_uniform_canonicalOn_of_parabolically_noncollapsed {eps : ℝ} (he
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (qcan τmin t₀ η : ℝ), Q₀ ≤ qcan →
-            Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
-            (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-              (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ rho →
+            RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
+            (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+              (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ rho →
                 B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
             (∀ (x : P.Carrier) (t : ℝ), t₀ ≤ t → t < t₀ + η → t < s →
               qcan < G.flow.scalar t x → τmin ≤ G.flow.scalar t x * (t - a) →
@@ -508,9 +507,9 @@ theorem exists_uniform_canonicalOn_of_parabolically_noncollapsed_of_le_age {eps 
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (qcan τmin t₀ η : ℝ), Q₀ ≤ qcan → theta ≤ τmin →
-            Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
-            (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-              (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ rho →
+            RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
+            (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+              (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ rho →
                 B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
             G.CanonicalOn eps C C qcan τmin t₀ η := by
   obtain ⟨C, hC, hmain⟩ := exists_uniform_canonicalOn_of_parabolically_noncollapsed.{u} heps hsmall
@@ -526,5 +525,5 @@ theorem exists_uniform_canonicalOn_of_parabolically_noncollapsed_of_le_age {eps 
     linarith
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end

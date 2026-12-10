@@ -11,11 +11,11 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 abbrev EuclideanSpaceULift (n : ℕ) : Type u := ULift.{u} (EuclideanSpace ℝ (Fin n))
 
-namespace Radial
+section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -165,9 +165,8 @@ def homotopyEquivComplOfSubsetClosedBall (hC : Convex ℝ C) (hx : x ∈ C) {R :
 
 end Convex
 
-end Radial
+end
 
-open Radial
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -185,7 +184,7 @@ theorem exists_homotopyEquiv_compl_convex_singleton {C : Set E} (hC : Convex ℝ
     ∃ e : (Cᶜ : Set E) ≃ₕ ({x}ᶜ : Set E), ∀ y, (e.toFun y : E) = y :=
   ⟨homotopyEquivComplConvexSingleton hC hCb hx, fun _ => rfl⟩
 
-namespace Radial
+section
 
 variable (x : E)
 
@@ -201,7 +200,7 @@ def ofSphere : C(sphere (0 : E) 1, ({x}ᶜ : Set E)) :=
     simp [this] at hu⟩,
     (continuous_const.add continuous_subtype_val).subtype_mk _⟩
 
-end Radial
+end
 
 def homotopyEquivComplSingletonSphere (x : E) : ({x}ᶜ : Set E) ≃ₕ sphere (0 : E) 1 where
   toFun := toSphere x
@@ -229,9 +228,9 @@ lemma image_ulift_compl_singleton {n : ℕ} (x : EuclideanSpaceULift.{u} n) :
     exact ⟨⟨y⟩, fun h' => h (congrArg ULift.down h'), rfl⟩
 
 def puncturedEuclideanSpaceHomotopyEquivUnitSphere (n : ℕ) (x : EuclideanSpaceULift.{u} (n + 1)) :
-    ({x}ᶜ : Set (EuclideanSpaceULift (n + 1))) ≃ₕ unitSphere n :=
+    ({x}ᶜ : Set (EuclideanSpaceULift (n + 1))) ≃ₕ Spheres.unitSphere n :=
   ((Homeomorph.ulift.{u}.image ({x}ᶜ : Set (EuclideanSpaceULift (n + 1)))).trans
     (Homeomorph.setCongr (image_ulift_compl_singleton x))).toHomotopyEquiv.trans
     (homotopyEquivComplSingletonSphere x.down)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local

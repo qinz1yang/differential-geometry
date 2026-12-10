@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 open DifferentialGeometry.Geometry.Curvature
 
@@ -21,12 +21,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem metric_eq_initial_of_ricci_flat_of_complete_forward_uniqueness
     {a b : ℝ} (hab : a < b)
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-      (D := RealTimeInterval.closedOpen a b hab))
+      (D := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab))
     (hbound : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
       normSq0S (I := I) (S.solution.metric t) x 4
         (metricRm04At (I := I) (S.solution.metric t) x) ≤ C)
     (hunique : ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen a b hab),
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
         normSq0S (I := I) (S₁.solution.metric t) x 4
           (metricRm04At (I := I) (S₁.solution.metric t) x) ≤ C) →
@@ -42,10 +42,10 @@ theorem metric_eq_initial_of_ricci_flat_of_complete_forward_uniqueness
   let g : ℝ → SmoothRiemannianMetric I M := fun _ => g₀
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    exact (Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
       (I := I) g₀ x₀ i j).comp contMDiffOn_snd (fun p hp => hp.2)
   have hpde : ∀ t ∈ Ico a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : ℝ => (g s).inner x v w)

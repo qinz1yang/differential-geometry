@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 set_option autoImplicit false
@@ -15,21 +17,18 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -51,7 +50,7 @@ theorem exists_edgeDiskCollar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (h
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p b⁻¹, SectionalBoundedBelowAt g y (-b ^ 2)) →
+        (∀ y ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g y (-b ^ 2)) →
         ∀ (γ β : ℝ) (E : Set M) (ρ F : M → ℝ) (c : EdgeChart g hEnorm Δ σ μ b γ β E ρ F)
           (OF : Set M), c.center = p → c.Qn p = 0 →
         (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -157,4 +156,4 @@ theorem exists_edgeDiskCollar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (h
       exact htriv
     tsupport_cutoff_subset := (closure_mono hsupp).trans closure_ball_subset_closedBall }, rfl⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

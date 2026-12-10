@@ -18,9 +18,9 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Quadratic
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleQuadratic
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
-open DifferentialGeometry.LiouvilleRigidity DifferentialGeometry.LiouvilleIntegration
+open DifferentialGeometry.Analysis.Calculus.PartialDerivative
 
 noncomputable section
 
@@ -643,4 +643,4 @@ theorem isSimilarity_on_ball_of_quadratic_A_eq_zero {c : EuclideanModelSpace m} 
 
 end
 
-end DifferentialGeometry.LiouvilleQuadratic
+end DifferentialGeometry.Geometry.Conformal.Euclidean

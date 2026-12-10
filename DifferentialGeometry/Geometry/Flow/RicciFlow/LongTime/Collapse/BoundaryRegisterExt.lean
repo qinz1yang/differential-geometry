@@ -12,44 +12,44 @@ noncomputable section
 
 open Set Function Filter
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [local instance] BoundaryStandingSequence.conn
+attribute [local instance] Collapse.BoundaryStandingSequence.conn
 
 abbrev BoundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w)
-    (χ : BoundaryChainThresholds) : Type :=
-  BoundaryEarlyOverX (bdryThresholds K hK A hA) χ
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w)
+    (χ : Collapse.BoundaryChainThresholds) : Type :=
+  Collapse.BoundaryEarlyOverX (bdryThresholds K hK A hA) χ
 
 namespace BoundaryEarlyOverX
 
-variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
-  (E : BoundaryEarlyOverX Θ χ)
+variable {Θ : Collapse.BoundaryParameterThresholds} {χ : Collapse.BoundaryChainThresholds}
+  (E : Collapse.BoundaryEarlyOverX Θ χ)
 
 end BoundaryEarlyOverX
 
 section Values
 
-variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
-  (E : BoundaryEarlyOverX Θ χ)
+variable {Θ : Collapse.BoundaryParameterThresholds} {χ : Collapse.BoundaryChainThresholds}
+  (E : Collapse.BoundaryEarlyOverX Θ χ)
 
 end Values
 
 theorem exists_boundarySequenceAssignmentX_req {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
-    {χ : BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
-    (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar)
-    (Rq : BoundaryLateRequests) :
-    ∃ V : ℝ, E.T ≤ V ∧ ∃ R : BoundaryRegisterOverX E V,
+    {hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w}
+    {χ : Collapse.BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
+    (S : Collapse.BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar)
+    (Rq : Collapse.BoundaryLateRequests) :
+    ∃ V : ℝ, E.T ≤ V ∧ ∃ R : Collapse.BoundaryRegisterOverX E V,
       Rq.Lmax V R.δlocal ≤ R.Lmax ∧ R.βd ≤ Rq.βd V R.δlocal R.Lmax ∧
       R.εN = Rq.εN V R.δlocal R.Lmax ∧ Rq.H V R.δlocal R.Lmax R.βd R.εN ≤ R.Hd ∧
       R.rd ≤ Rq.rd V R.δlocal R.Lmax R.βd R.εN R.Hd ∧
-      ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → Nonempty (BoundaryMemberOutputX S n R) := by
+      ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → Nonempty (Collapse.BoundaryMemberOutputX S n R) := by
   obtain ⟨V, hTV, R, h1, h2, h3, h4, h5, n₀, hR⟩ :=
     exists_boundarySequenceAssignment_req E.toBoundaryEarlyOver S
-      (BoundaryLateRequests.withX E Rq)
-  have hL : bdryLmaxX E ≤ R.Lmax := (le_max_right _ _).trans h1
-  refine ⟨V, hTV, BoundaryRegisterOverX.ofRegister E R hTV hL,
+      (Collapse.BoundaryLateRequests.withX E Rq)
+  have hL : Collapse.bdryLmaxX E ≤ R.Lmax := (le_max_right _ _).trans h1
+  refine ⟨V, hTV, Collapse.BoundaryRegisterOverX.ofRegister E R hTV hL,
     (le_max_left _ _).trans h1, h2, h3, h4, h5, max n₀ ⌈1140 * E.Δ / 35⌉₊, fun n hn => ?_⟩
   obtain ⟨hR'⟩ := hR n ((le_max_left _ _).trans hn)
   refine ⟨hR', ?_⟩
@@ -61,27 +61,27 @@ theorem exists_boundarySequenceAssignmentX_req {K : ℕ} {hK : 10 ≤ K} {A : �
   linarith
 
 theorem exists_boundarySequenceAssignmentX {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
-    {χ : BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
-    (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
-    ∃ V : ℝ, ∃ R : BoundaryRegisterOverX E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
-      Nonempty (BoundaryMemberOutputX S n R) := by
+    {hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w}
+    {χ : Collapse.BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
+    (S : Collapse.BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
+    ∃ V : ℝ, ∃ R : Collapse.BoundaryRegisterOverX E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
+      Nonempty (Collapse.BoundaryMemberOutputX S n R) := by
   obtain ⟨V, -, R, -, -, -, -, -, hR⟩ :=
-    exists_boundarySequenceAssignmentX_req E S BoundaryLateRequests.trivial
+    exists_boundarySequenceAssignmentX_req E S Collapse.BoundaryLateRequests.trivial
   exact ⟨V, R, hR⟩
 
 namespace BoundaryRegisterOverX
 
-variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
-  {E : BoundaryEarlyOverX Θ χ} {V : ℝ} (R : BoundaryRegisterOverX E V)
+variable {Θ : Collapse.BoundaryParameterThresholds} {χ : Collapse.BoundaryChainThresholds}
+  {E : Collapse.BoundaryEarlyOverX Θ χ} {V : ℝ} (R : Collapse.BoundaryRegisterOverX E V)
 
 end BoundaryRegisterOverX
 
 theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w)
-    (χ : BoundaryChainThresholds) :
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w)
+    (χ : Collapse.BoundaryChainThresholds) :
     Nonempty (BoundaryEarlyChoicesX K hK A hA χ) := by
-  let t : LocalChartFamilyTolerances :=
+  let t : Collapse.LocalChartFamilyTolerances :=
     { γT := 1
       θs := 1 / 2
       θe := 1 / 2
@@ -103,27 +103,27 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hϑ : 0 < min (1 / 200 : ℝ) χ.ϑ₀ := lt_min (by norm_num) χ.ϑ₀_pos
   obtain ⟨E, hEϑ, -, -, -, P, -, hM, -, hEP⟩ :=
     exists_boundaryEarlyChoices_staged K hK A hA t (fun _ => min (1 / 200 : ℝ) χ.ϑ₀)
-      (fun _ => hϑ) 0 le_rfl 1 le_rfl (supportCountBound + 1) le_rfl (chiRequests χ)
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
-  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams => q.βc) hEP
-  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams => q.γc) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams => q.μ) hEP
-  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams => q.Λ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
-  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams => q.ζ) hEP
-  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams => q.cap) hEP
-  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams => q.T) hEP
+      (fun _ => hϑ) 0 le_rfl 1 le_rfl (Collapse.supportCountBound + 1) le_rfl (Collapse.chiRequests χ)
+  have eγ : E.γ = P.γ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.γ) hEP
+  have eβc : E.βc = P.βc := congrArg (fun q : Collapse.BoundaryEarlyParams => q.βc) hEP
+  have eγc : E.γc = P.γc := congrArg (fun q : Collapse.BoundaryEarlyParams => q.γc) hEP
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.β₂) hEP
+  have eΔ : E.Δ = P.Δ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.Δ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : Collapse.BoundaryEarlyParams => q.σc) hEP
+  have eμ : E.μ = P.μ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.μ) hEP
+  have eΛ : E.Λ = P.Λ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.Λ) hEP
+  have eb : E.b = P.b := congrArg (fun q : Collapse.BoundaryEarlyParams => q.b) hEP
+  have eσs : E.σs = P.σs := congrArg (fun q : Collapse.BoundaryEarlyParams => q.σs) hEP
+  have evs : E.vs = P.vs := congrArg (fun q : Collapse.BoundaryEarlyParams => q.vs) hEP
+  have eβ : E.β = P.β := congrArg (fun q : Collapse.BoundaryEarlyParams => q.β) hEP
+  have eζ : E.ζ = P.ζ := congrArg (fun q : Collapse.BoundaryEarlyParams => q.ζ) hEP
+  have ecap : E.cap = P.cap := congrArg (fun q : Collapse.BoundaryEarlyParams => q.cap) hEP
+  have eT : E.T = P.T := congrArg (fun q : Collapse.BoundaryEarlyParams => q.T) hEP
   have hΔ := P.Δ_gt6
   have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
-  have hC1 := edgeGraphBound_pos
-  have hC2 := sgpGraphBound_pos
-  have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
+  have hC1 := Collapse.edgeGraphBound_pos
+  have hC2 := Collapse.sgpGraphBound_pos
+  have hC0 : 0 < Collapse.tcpGraphConst := lt_of_lt_of_le one_pos Collapse.one_le_tcpGraphConst
   have he0 := χ.eg_pos 0
   have he1 := χ.eg_pos 1
   have he2 := χ.eg_pos 2
@@ -134,23 +134,23 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hβc : P.βc ≤ χ.ηc := hM.βc_le
   have hβ₂ : P.β₂ ≤ min (χ.σ / 3) χ.η₂ := hM.β₂_le
   have hσc : P.σc ≤ min (1 / 1000) (min (χ.θt ^ 2 / 1000)
-      ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8)) := hM.σc_le
+      ((χ.eg 1 / (20 * Collapse.egpGraphConst)) ^ 2 / 10 ^ 8)) := hM.σc_le
   have hμ : P.μ ≤ min (1 / (100000 * P.Δ))
-      (min (χ.θt / (100 * P.Δ)) (χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ))) := hM.μ_le
-  have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
-      (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
+      (min (χ.θt / (100 * P.Δ)) (χ.eg 1 / (20 * Collapse.egpGraphConst) / (200 * P.Δ))) := hM.μ_le
+  have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * Collapse.tcpGraphConst * P.Δ))
+      (min (χ.eg 1 / (2000 * Collapse.egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * Collapse.sgpGraphBound * P.Δ))) :=
     hM.Λ_le
-  have hb : P.b ≤ min (edgeReplacementCutoff P.Δ)
-      (min (edgeReplacementScale P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
+  have hb : P.b ≤ min (Collapse.edgeReplacementCutoff P.Δ)
+      (min (Collapse.edgeReplacementScale P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
   have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
-      (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
+      (min ((χ.eg 1 / (20 * Collapse.egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
     hM.σs_le
   have hvs : P.vs ≤ min (χ.θt / 100)
-      (min (χ.eg 1 / (20 * egpGraphConst) / 200) (χ.θs P.β₂ P.Δ / 200)) := hM.vs_le
-  have hζ : P.ζ ≤ min (χ.θt ^ 2 / 1000) (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8)
+      (min (χ.eg 1 / (20 * Collapse.egpGraphConst) / 200) (χ.θs P.β₂ P.Δ / 200)) := hM.vs_le
+  have hζ : P.ζ ≤ min (χ.θt ^ 2 / 1000) (min ((χ.eg 1 / (20 * Collapse.egpGraphConst)) ^ 2 / 10 ^ 8)
       (min (1 / (1000 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6)))) := hM.ζ_le
   have hβ₁ : P.β 1 ≤ min (χ.η₁ P.β₂ P.Δ) (min (χ.η₀₁ P.β₂ P.Δ) (χ.η₀₂ P.β₂ P.Δ)) := hM.β₁_le
-  have hcap : P.cap ≤ min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) /
+  have hcap : P.cap ≤ min (χ.θt / 100) (min (χ.eg 1 / (20 * Collapse.egpGraphConst) /
       (100 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ / (100 * (1000000 * P.Δ)))) := hM.cap_le
   have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
     have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
@@ -161,11 +161,11 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       (hμ.trans ((min_le_right _ _).trans (min_le_left _ _))) hΔ0.le
     have e : χ.θt / (100 * P.Δ) * P.Δ = χ.θt / 100 := by field_simp
     simpa only [e] using h
-  have hμΔ3 : P.μ * P.Δ ≤ χ.eg 1 / (20 * egpGraphConst) / 200 := by
+  have hμΔ3 : P.μ * P.Δ ≤ χ.eg 1 / (20 * Collapse.egpGraphConst) / 200 := by
     have h := mul_le_mul_of_nonneg_right
       (hμ.trans ((min_le_right _ _).trans (min_le_right _ _))) hΔ0.le
-    have e : χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ) * P.Δ =
-        χ.eg 1 / (20 * egpGraphConst) / 200 := by field_simp
+    have e : χ.eg 1 / (20 * Collapse.egpGraphConst) / (200 * P.Δ) * P.Δ =
+        χ.eg 1 / (20 * Collapse.egpGraphConst) / 200 := by field_simp
     simpa only [e] using h
   have hgraph : ∀ (C e x : ℝ), 0 < C → 0 < e → x ≤ e / (2000 * C * P.Δ) →
       1000 * C * P.Δ * x < e := by
@@ -195,7 +195,7 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
             μΔ_le_θt := by rw [eμ, eΔ]; exact hμΔ2
             μΔ_lt_eg := by
               rw [eμ, eΔ]
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
+              have : 0 < χ.eg 1 / (20 * Collapse.egpGraphConst) := by positivity
               linarith only [hμΔ3, this]
             Λ_lt_eg₀ := by
               rw [eΔ, eΛ]; exact hgraph _ _ _ hC0 he0 (hΛ.trans (min_le_left _ _))
@@ -228,7 +228,7 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
             vs_lt_eg := by
               rw [evs]
               have h := hvs.trans ((min_le_right _ _).trans (min_le_left _ _))
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
+              have : 0 < χ.eg 1 / (20 * Collapse.egpGraphConst) := by positivity
               linarith only [h, this]
             vs_lt_θs := by
               rw [evs, eβ₂, eΔ]
@@ -263,4 +263,4 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact min_le_right _ _ }⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

@@ -38,23 +38,24 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {eps Lambda : ℝ}
 
 private def axialScaling (lambda : ℝ) (h : 0 < lambda) :
-    NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder :=
+    DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
   Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => lambda⁻¹)
     contMDiff_const contMDiff_const (fun _ => inv_ne_zero h.ne')
 
-private theorem axialScaling_apply (lambda : ℝ) (h : 0 < lambda) (q : NeckCylinder) :
+private theorem axialScaling_apply (lambda : ℝ) (h : 0 < lambda) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) :
     axialScaling lambda h q = (q.1, q.2 / lambda) := by
   change (q.1, 0 + lambda⁻¹ * q.2) = _
   rw [zero_add, div_eq_inv_mul]
 
 private def positiveAxialScaling (lambda : ℝ) (h : 0 < lambda) :
-    positiveHornDomain ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ positiveHornDomain where
+    positiveHornDomain ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ positiveHornDomain where
   toEquiv := ((axialScaling lambda h).toHomeomorph.subtype (fun q => by
     change (True ∧ 0 < q.2) ↔ (True ∧ 0 < (axialScaling lambda h q).2)
     rw [axialScaling_apply]
@@ -128,7 +129,7 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
       funext q
       change P.horn c e (q.val.1, q.val.2 / lambda) = P.horn c e (axialScaling lambda hlambda q.val)
       rw [axialScaling_apply]
-    change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
+    change IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun q : positiveHornDomain => P.horn c e (q.val.1, q.val.2 / lambda))
     rw [hfun]
     exact he
@@ -218,4 +219,4 @@ def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
       intro c e q hq
       exact P.horn_collar_eq c e _ hq }
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

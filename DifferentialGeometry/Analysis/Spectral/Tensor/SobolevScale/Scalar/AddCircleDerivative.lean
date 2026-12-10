@@ -45,6 +45,8 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 section
@@ -55,8 +57,8 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
 
 theorem parameterTangentSection_apply (z : AddCircle (1 : ℝ)) :
@@ -64,11 +66,11 @@ theorem parameterTangentSection_apply (z : AddCircle (1 : ℝ)) :
 
 theorem parameterTangentCcTensor_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (z : AddCircle (1 : ℝ)) (α : Tensor0SSpace 1 𝓘(ℝ, ℝ) z)
+    (z : AddCircle (1 : ℝ)) (α : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 𝓘(ℝ, ℝ) z)
     (w : Fin 0 → TangentSpace 𝓘(ℝ, ℝ) z) :
     (parameterTangentCcTensor g).toSection z α w = α (fun _ => parameterTangent z) := by
-  change interiorProduct 0 z (parameterTangent z) α w = _
-  rw [interior_product_apply]
+  change DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct 0 z (parameterTangent z) α w = _
+  rw [DifferentialGeometry.Geometry.TensorField.Algebra.interior_product_apply]
   congr 1
   funext i
   fin_cases i
@@ -88,10 +90,9 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 theorem scalar0_parameterDerivativeCcTensor
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -122,8 +123,8 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 theorem scalar0_parameterDerivativeCcTensor_twice_coe
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -151,29 +152,29 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation (TensorHs)
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale (TensorHs)
 
 theorem parameterDerivativeHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (W : SmoothCcTensor g 0 0) :
-    parameterDerivativeHs g n (ccTensorToHs g 0 ((n : ℝ) + 1) W) =
-      ccTensorToHs g 0 (n : ℝ)
+    parameterDerivativeHs g n (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) W) =
+      Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         (parameterDerivativeCcTensor g W) := by
   have hcast :
       (TensorHs.castEquiv (g := g) (r := 0) (s := 0)
         (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ)))
-        (ccTensorToHs g 0 ((n : ℝ) + 1) W) =
-      ccTensorToHs g 0 ((n : ℝ) + ((1 : ℕ) : ℝ)) W := by
+        (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) W) =
+      Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + ((1 : ℕ) : ℝ)) W := by
     apply TensorHs.ext
     funext i
-    simp only [TensorHs.castEquiv_coeff, ccTensorToHs_coeff]
+    simp only [TensorHs.castEquiv_coeff, Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   change (appHs g 1 0 n (parameterTangentCcTensor g))
     ((iterCovGradHs g 0 1 n)
       ((TensorHs.castEquiv (g := g) (r := 0) (s := 0)
         (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ)))
-        (ccTensorToHs g 0 ((n : ℝ) + 1) W))) = _
+        (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) W))) = _
   rw [hcast, iterCovGradHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs]
   rfl
 
@@ -191,7 +192,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 theorem parameterDerivativeHs_comp_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -213,7 +213,7 @@ theorem parameterDerivativeHs_comp_tensorHsInclusion
 
 theorem parameterDerivativeHs_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {n m : ℕ} (h : n ≤ m) (u : TensorHs g 0 0 ((m : ℝ) + 1)) :
+    {n m : ℕ} (h : n ≤ m) (u : Tensor.SobolevScale.TensorHs g 0 0 ((m : ℝ) + 1)) :
     parameterDerivativeHs g n
         (tensorHsInclusion (show (n : ℝ) + 1 ≤ (m : ℝ) + 1 by
           exact_mod_cast Nat.add_le_add_right h 1) u) =
@@ -234,23 +234,22 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*}
 
 @[simp] theorem parameterDerivativeHsPi_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) (i : ι) :
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) (i : ι) :
     parameterDerivativeHsPi g n u i = parameterDerivativeHs g n (u i) := rfl
 
 theorem parameterDerivativeHsPi_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (W : ι → SmoothCcTensor g 0 0) :
     parameterDerivativeHsPi g n
-        (WithLp.toLp 2 (fun i => ccTensorToHs g 0 ((n : ℝ) + 1) (W i))) =
-      WithLp.toLp 2 (fun i => ccTensorToHs g 0 (n : ℝ)
+        (WithLp.toLp 2 (fun i => Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (W i))) =
+      WithLp.toLp 2 (fun i => Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         (parameterDerivativeCcTensor g (W i))) := by
   apply PiLp.ext
   intro i
@@ -266,8 +265,8 @@ theorem parameterSecondDerivativeHsPi_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (W : ι → SmoothCcTensor g 0 0) :
     parameterSecondDerivativeHsPi g n
-        (WithLp.toLp 2 (fun i => ccTensorToHs g 0 ((n : ℝ) + 2) (W i))) =
-      WithLp.toLp 2 (fun i => ccTensorToHs g 0 (n : ℝ)
+        (WithLp.toLp 2 (fun i => Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (W i))) =
+      WithLp.toLp 2 (fun i => Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g (W i)))) := by
   apply PiLp.ext
   intro i
@@ -306,15 +305,14 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 theorem parameterSecondDerivativeHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (W : SmoothCcTensor g 0 0) :
-    parameterSecondDerivativeHs g n (ccTensorToHs g 0 ((n : ℝ) + 2) W) =
-      ccTensorToHs g 0 (n : ℝ)
+    parameterSecondDerivativeHs g n (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) W) =
+      Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g W)) := by
   simp only [parameterSecondDerivativeHs, ContinuousLinearMap.comp_apply]
   rw [tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
@@ -322,7 +320,7 @@ theorem parameterSecondDerivativeHs_apply_ccTensorToHs
 
 @[simp] theorem parameterSecondDerivativeHsPi_apply {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) (i : ι) :
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 2))) (i : ι) :
     parameterSecondDerivativeHsPi g n u i = parameterSecondDerivativeHs g n (u i) := rfl
 
 theorem parameterSecondDerivativeHs_comp_tensorHsInclusion
@@ -345,7 +343,7 @@ theorem parameterSecondDerivativeHs_comp_tensorHsInclusion
 
 theorem parameterSecondDerivativeHs_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {n m : ℕ} (h : n ≤ m) (u : TensorHs g 0 0 ((m : ℝ) + 2)) :
+    {n m : ℕ} (h : n ≤ m) (u : Tensor.SobolevScale.TensorHs g 0 0 ((m : ℝ) + 2)) :
     parameterSecondDerivativeHs g n
         (tensorHsInclusion (show (n : ℝ) + 2 ≤ (m : ℝ) + 2 by
           exact_mod_cast Nat.add_le_add_right h 2) u) =

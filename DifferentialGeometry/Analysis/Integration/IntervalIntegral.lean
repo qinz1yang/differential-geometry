@@ -12,7 +12,7 @@ section
 open MeasureTheory Real Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration
 
 theorem integral_interval_comp_sub_left_rpow {a t : ℝ} (ha : -1 < a) :
     ∫ s : ℝ in t / 2..t, (t - s) ^ a = (t / 2) ^ (a + 1) / (a + 1) := by
@@ -63,4 +63,4 @@ theorem hasDerivAt_le_of_eventually_le_add_intervalIntegral
     · exact sub_nonpos.mpr hab.le
   linarith
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration

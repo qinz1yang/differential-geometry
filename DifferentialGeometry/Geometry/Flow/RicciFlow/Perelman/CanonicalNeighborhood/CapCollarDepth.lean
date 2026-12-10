@@ -12,13 +12,13 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.tube_map_mem_core_iff
     (cap : LocalCap S D eps x t U) {z : Sphere 2} {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) :
@@ -52,10 +52,10 @@ theorem LocalCap.tube_map_mem_core_iff
 variable [T2Space M] [PreconnectedSpace M]
 
 theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
-    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
-    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y)
+    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {r : ℝ}
+    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y)
     {z : Sphere 2} {a : ℝ} (ha : a ∈ Ioc (0 : ℝ) 1) :
-    r < Geometry.Metric.metricDistance g x (cap.tubeMap (z, a)) := by
+    r < DifferentialGeometry.Geometry.Neck.metricDistance g x (cap.tubeMap (z, a)) := by
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   let _ : RegularSpace M := inferInstance
   have hball : riemannianClosedBallOf g x r ⊆ cap.core.carrier :=
@@ -74,11 +74,11 @@ theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
     (riemannianEDistOf_ne_top g x (cap.tubeMap (z, a))) hr).mpr hle))
 
 theorem LocalCap.exists_uniform_depth_on_tube_strip
-    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
-    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y)
+    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {r : ℝ}
+    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y)
     {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) :
     ∃ r' : ℝ, r < r' ∧ ∀ y ∈ cap.tubeMap '' (univ ×ˢ Icc a 1),
-      r' ≤ Geometry.Metric.metricDistance g x y := by
+      r' ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y := by
   have hsource : univ ×ˢ Icc a 1 ⊆ cap.tubeMap.source := by
     intro z hz
     exact cap.tube_domain ⟨hz.1, ha.le.trans hz.2.1, hz.2.2⟩
@@ -88,13 +88,13 @@ theorem LocalCap.exists_uniform_depth_on_tube_strip
   let z : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hnonempty : (cap.tubeMap '' (univ ×ˢ Icc a 1)).Nonempty :=
     ⟨cap.tubeMap (z, a), (z, a), ⟨mem_univ z, le_rfl, ha1⟩, rfl⟩
-  have hcontinuous : Continuous (fun y => Geometry.Metric.metricDistance g x y) := by
+  have hcontinuous : Continuous (fun y => DifferentialGeometry.Geometry.Neck.metricDistance g x y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (riemannianEDistOf_ne_top g x y)).comp
       (continuous_riemannianEDist g x).continuousAt
   obtain ⟨y, hy, hmin⟩ := hcompact.exists_isMinOn hnonempty hcontinuous.continuousOn
-  refine ⟨Geometry.Metric.metricDistance g x y, ?_, hmin⟩
+  refine ⟨DifferentialGeometry.Geometry.Neck.metricDistance g x y, ?_, hmin⟩
   obtain ⟨⟨w, b⟩, hb, rfl⟩ := hy
   exact cap.lt_metricDistance_of_pos_tube_coordinate g hdepth ⟨ha.trans_le hb.2.1, hb.2.2⟩
 

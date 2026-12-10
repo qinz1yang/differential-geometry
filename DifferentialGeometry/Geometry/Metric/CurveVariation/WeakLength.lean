@@ -60,8 +60,8 @@ theorem riemannianEDistOf_le_riemannianCurveLength
     riemannianEDistOf g (γ a) (γ b) ≤ riemannianCurveLength g γ a b := by
   exact Geometry.riemannianEDistOf_le_riemannianCurveVariation g γ hab
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianCurveLength_le_pathELength
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
@@ -79,7 +79,7 @@ theorem rfs_weak_length [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (hloc : ∀ x : M, ∃ U ∈ 𝓝 x, ∃ L : ℝ≥0, ∀ y ∈ U, ∀ z ∈ U,
       riemannianEDistOf h (f y) (f z) ≤ L * riemannianEDistOf g y z)
     (hdf : letI : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
-      ∀ᵐ x ∂(Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g),
+      ∀ᵐ x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g),
       MDifferentiableAt I J f x → ∀ v : TangentSpace I x,
         h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤ g.inner x v v)
     (γ : ℝ → M) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
@@ -94,8 +94,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
     [RegularSpace M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianCurveLength_eq_eVariationOn
     (g : SmoothRiemannianMetric I' M') (γ : ℝ → M') (a b : ℝ) :
     riemannianCurveLength g γ a b =

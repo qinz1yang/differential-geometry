@@ -8,19 +8,21 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horosp
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
 
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
 @[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.CuspCrossSections
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open AsymptoticRays Busemann BusemannCocycle BoundaryStabilizer
-open OrbifoldStrata ElementaryEnds OrbifoldThinRegions HorosphereProjection
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open AsymptoticRays DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds ElementaryEnds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {n : ℕ}
 
@@ -104,7 +106,7 @@ theorem eventually_rayTo_neg_notMem_thinRegion (hn : 1 ≤ n)
     {ξ : BoundaryH n} (hξ : (thinRegion hn Γ r {ξ}).Nonempty) (p : HUpper n) :
     ∀ᶠ t : ℝ in atTop, rayTo p ξ (-t) ∉ thinRegion hn Γ r {ξ} := by
   have he := thinRegion_eq_stabilizer_infiniteLocus hn Γ hΓ r hgeom hξ
-  have hfinite := ElementaryThickPoint.eventually_finite_horospherical hn
+  have hfinite := Lattices.eventually_finite_horospherical hn
     (endStabilizer hn Γ {ξ}) (hΓ.mono inf_le_left) hr ξ
       (horospherical_endStabilizer hn Γ hΓ hξ) p
   filter_upwards [hfinite] with t ht
@@ -234,11 +236,11 @@ theorem isCompact_quotient_horosphere (hn : 1 ≤ n) (hdim : 2 ≤ n)
     {r ε : ℝ} (hr : 0 < r) (hre : r < ε)
     (hgeom : ∀ x : HUpper n, ElementaryGeometry hn (Margulis.smallSubgroup hn Γ ε x))
     {ξ : BoundaryH n} (hξ : (thinRegion hn Γ r {ξ}).Nonempty) (c : ℝ) :
-    letI := EquivariantMap.subAction hn (endStabilizer hn Γ {ξ})
+    letI := EquivariantMaps.subAction hn (endStabilizer hn Γ {ξ})
     IsCompact ((Quotient.mk (MulAction.orbitRel (endStabilizer hn Γ {ξ}) (HUpper n))) ''
       horosphere ξ c) := by
   let P := endStabilizer hn Γ {ξ}
-  let := EquivariantMap.subAction hn P
+  let := EquivariantMaps.subAction hn P
   obtain ⟨K, hK, hKsub, hcover⟩ := exists_compact_horosphere_core hn hdim Γ hΓ hcov hr hre hgeom hξ c
   let q := Quotient.mk (MulAction.orbitRel P (HUpper n))
   have he : q '' K = q '' horosphere ξ c := by
@@ -252,39 +254,39 @@ theorem isCompact_quotient_horosphere (hn : 1 ≤ n) (hdim : 2 ≤ n)
 
 theorem cobounded_of_compact_horosphere_core {m : ℕ} (P : Subgroup (PO (m + 1) 1))
     (hfix : ∀ g : P,
-      (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1) MobiusBoundary.ptInfty =
-        MobiusBoundary.ptInfty ∧
-      poConfFactor (by omega : 1 ≤ m + 1) (g : PO (m + 1) 1) MobiusBoundary.ptInfty = 1)
+      (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1) MobiusTransformations.ptInfty =
+        MobiusTransformations.ptInfty ∧
+      poConfFactor (by omega : 1 ≤ m + 1) (g : PO (m + 1) 1) MobiusTransformations.ptInfty = 1)
     (hcore : ∃ K : Set (HUpper (m + 1)), IsCompact K ∧
-      ∀ p ∈ horosphere (MobiusBoundary.ptInfty : BoundaryH (m + 1)) 0, ∃ g : P,
+      ∀ p ∈ horosphere (MobiusTransformations.ptInfty : BoundaryH (m + 1)) 0, ∃ g : P,
         (poMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1) p ∈ K) :
-    DifferentialGeometry.CrystallographicActions.CoboundedOrbit (HorosphereGroups.affineAction P hfix) := by
+    DifferentialGeometry.Geometry.Affine.Crystallographic.CoboundedOrbit (HorosphericalGroups.affineAction P hfix) := by
   let := poMulAction (by omega : 1 ≤ m + 1)
-  let ρ := HorosphereGroups.affineAction P hfix
+  let ρ := HorosphericalGroups.affineAction P hfix
   obtain ⟨K, hK, hcover⟩ := hcore
   obtain ⟨R, hR⟩ := (hK.image continuous_horizontal).isBounded.subset_closedBall
-    (0 : Horospherical.Horizontal m)
+    (0 : Horosphere.Horizontal m)
   refine ⟨max 0 R, le_max_left _ _, ?_⟩
   intro x
-  have hp : Horospherical.ofCoords x 1 zero_lt_one ∈
-      horosphere (MobiusBoundary.ptInfty : BoundaryH (m + 1)) 0 := by
+  have hp : Horosphere.ofCoords x 1 zero_lt_one ∈
+      horosphere (MobiusTransformations.ptInfty : BoundaryH (m + 1)) 0 := by
     change busemann _ _ = 0
-    rw [Horospherical.busemann_ofCoords, Real.log_one, neg_zero]
+    rw [Horosphere.busemann_ofCoords, Real.log_one, neg_zero]
   obtain ⟨g, hg⟩ := hcover _ hp
-  have hflat : Horospherical.horizontal
+  have hflat : Horosphere.horizontal
       ((poMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1)
-        (Horospherical.ofCoords x 1 zero_lt_one)) = ρ g x := by
-    change Horospherical.horizontal ((g : PO (m + 1) 1) •
-      Horospherical.ofCoords x 1 zero_lt_one) = ρ g x
-    have h := congrArg Horospherical.horizontal
-      (HorosphereGroups.affineAction_spec P hfix g x 1 zero_lt_one)
-    simpa only [Horospherical.horizontal_ofCoords] using h
+        (Horosphere.ofCoords x 1 zero_lt_one)) = ρ g x := by
+    change Horosphere.horizontal ((g : PO (m + 1) 1) •
+      Horosphere.ofCoords x 1 zero_lt_one) = ρ g x
+    have h := congrArg Horosphere.horizontal
+      (HorosphericalGroups.affineAction_spec P hfix g x 1 zero_lt_one)
+    simpa only [Horosphere.horizontal_ofCoords] using h
   have hbound : dist (ρ g x) 0 ≤ R := by
-    have h := hR (mem_image_of_mem Horospherical.horizontal hg)
+    have h := hR (mem_image_of_mem Horosphere.horizontal hg)
     rwa [Metric.mem_closedBall, hflat] at h
   refine ⟨g⁻¹, ?_⟩
   have hinv : ρ g (ρ g⁻¹ 0) = 0 := by
-    have h := congrArg (fun a : Horospherical.Horizontal m ≃ᵃⁱ[ℝ] Horospherical.Horizontal m => a 0)
+    have h := congrArg (fun a : Horosphere.Horizontal m ≃ᵃⁱ[ℝ] Horosphere.Horizontal m => a 0)
       (map_mul ρ g g⁻¹)
     simpa only [mul_inv_cancel, map_one, AffineIsometryEquiv.coe_one, id_eq,
       AffineIsometryEquiv.coe_mul, Function.comp_apply] using h.symm
@@ -303,15 +305,15 @@ theorem exists_cobounded_endStabilizer_action {m : ℕ} (hm : 1 ≤ m)
     {r ε : ℝ} (hr : 0 < r) (hre : r < ε)
     (hgeom : ∀ x : HUpper (m + 1), ElementaryGeometry (by omega)
       (Margulis.smallSubgroup (by omega) Γ ε x))
-    (hξ : (thinRegion (by omega : 1 ≤ m + 1) Γ r {MobiusBoundary.ptInfty}).Nonempty) :
-    let P := endStabilizer (by omega : 1 ≤ m + 1) Γ {MobiusBoundary.ptInfty}
+    (hξ : (thinRegion (by omega : 1 ≤ m + 1) Γ r {MobiusTransformations.ptInfty}).Nonempty) :
+    let P := endStabilizer (by omega : 1 ≤ m + 1) Γ {MobiusTransformations.ptInfty}
     ∃ hfix : ∀ g : P,
-      (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1) MobiusBoundary.ptInfty =
-        MobiusBoundary.ptInfty ∧
-      poConfFactor (by omega : 1 ≤ m + 1) (g : PO (m + 1) 1) MobiusBoundary.ptInfty = 1,
-      DifferentialGeometry.CrystallographicActions.CoboundedOrbit (HorosphereGroups.affineAction P hfix) := by
+      (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (g : PO (m + 1) 1) MobiusTransformations.ptInfty =
+        MobiusTransformations.ptInfty ∧
+      poConfFactor (by omega : 1 ≤ m + 1) (g : PO (m + 1) 1) MobiusTransformations.ptInfty = 1,
+      DifferentialGeometry.Geometry.Affine.Crystallographic.CoboundedOrbit (HorosphericalGroups.affineAction P hfix) := by
   have hn : 1 ≤ m + 1 := by omega
-  let P := endStabilizer hn Γ {MobiusBoundary.ptInfty}
+  let P := endStabilizer hn Γ {MobiusTransformations.ptInfty}
   let hfix := horospherical_endStabilizer hn Γ hΓ hξ
   refine ⟨hfix, cobounded_of_compact_horosphere_core P hfix ?_⟩
   obtain ⟨K, hK, _, hcover⟩ := @exists_compact_horosphere_core (m + 1) hn (by omega) Γ hΓ hfd hcov r ε hr hre hgeom _ hξ 0
@@ -328,14 +330,14 @@ theorem exists_full_translation_lattice {m : ℕ} (hm : 1 ≤ m)
     {r ε : ℝ} (hr : 0 < r) (hre : r < ε)
     (hgeom : ∀ x : HUpper (m + 1), ElementaryGeometry (by omega)
       (Margulis.smallSubgroup (by omega) Γ ε x))
-    (hξ : (thinRegion (by omega : 1 ≤ m + 1) Γ r {MobiusBoundary.ptInfty}).Nonempty) :
-    let P := endStabilizer (by omega : 1 ≤ m + 1) Γ {MobiusBoundary.ptInfty}
-    ∃ (D : Submodule ℤ (Horospherical.Horizontal m)) (hD : DiscreteTopology D),
+    (hξ : (thinRegion (by omega : 1 ≤ m + 1) Γ r {MobiusTransformations.ptInfty}).Nonempty) :
+    let P := endStabilizer (by omega : 1 ≤ m + 1) Γ {MobiusTransformations.ptInfty}
+    ∃ (D : Submodule ℤ (Horosphere.Horizontal m)) (hD : DiscreteTopology D),
       letI := hD
       IsZLattice ℝ D ∧ TranslationLattices.latticeGroup D ≤ P ∧
         ((TranslationLattices.latticeGroup D).subgroupOf P).FiniteIndex := by
   obtain ⟨hfix, hco⟩ := @exists_cobounded_endStabilizer_action m hm Γ hΓ hfd hcov r ε hr hre hgeom hξ
-  exact HorosphereGroups.exists_full_translation_lattice_of_cobounded _ hfix
+  exact HorosphericalGroups.exists_full_translation_lattice_of_cobounded _ hfix
     (hΓ.mono inf_le_left) hco
 
-end DifferentialGeometry.CuspCrossSections
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections

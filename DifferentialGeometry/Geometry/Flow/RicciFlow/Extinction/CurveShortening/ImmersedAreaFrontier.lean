@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -19,60 +19,60 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
   [hNonempty : Nonempty M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     (B : RicciBackground (I := I) (M := M) D a b)
     (hdim : Module.finrank ℝ E = 3) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (hi : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, IsContractibleLoop (γ t))
     (hEmbedded : ∀ {a b : ℝ} (B' : RicciBackground (I := I) (M := M) D a b)
         (_ : Module.finrank ℝ E = 3) (γ' : ℝ → ContinuousFreeLoop M),
-      (curveOfLoopFamily γ').SmoothOn (I := I) (Icc a b) →
-      (curveOfLoopFamily γ').ImmersedOn (I := I) (Icc a b) →
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ').SmoothOn (I := I) (Icc a b) →
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ').ImmersedOn (I := I) (Icc a b) →
       (∀ t ∈ Icc a b, IsContractibleLoop (γ' t)) →
       (∀ t ∈ Icc a b, Topology.IsEmbedding (γ' t)) →
       ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B'.family.metric γ' (t + h) -
-            loopFamilyLeastArea B'.family.metric γ' t) / h ≤
-          -2 * Real.pi - scalarMinimum B'.family t *
-              loopFamilyLeastArea B'.family.metric γ' t / 2 +
-            (curveOfLoopFamily γ').areaError B'.family.metric (Icc a b) t + ε)
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B'.family.metric γ' (t + h) -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B'.family.metric γ' t) / h ≤
+          -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B'.family t *
+              DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B'.family.metric γ' t / 2 +
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ').areaError B'.family.metric (Icc a b) t + ε)
     (hGeneric : ∃ approximants : ℕ → ℝ → ContinuousFreeLoop M,
-      (∀ j, (curveOfLoopFamily (approximants j)).SmoothOn (I := I) (Icc a b) ∧
-        (curveOfLoopFamily (approximants j)).ImmersedOn (I := I) (Icc a b) ∧
+      (∀ j, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).SmoothOn (I := I) (Icc a b) ∧
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).ImmersedOn (I := I) (Icc a b) ∧
         ∃ exceptional : Finset ℝ, ∀ t ∈ Icc a b,
           t ∉ exceptional → Topology.IsEmbedding (approximants j t)) ∧
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ m : ℕ, m ≤ 2 →
         ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
           ‖iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p -
             iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p‖ < ε) ∧
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-        |(curveOfLoopFamily (approximants j)).areaError B.family.metric (Icc a b) t -
-          (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t| < ε) ∧
+        |(DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).areaError B.family.metric (Icc a b) t -
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t| < ε) ∧
       ((∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         (∀ j t, t ∈ Icc a b → IsContractibleLoop (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea B.family.metric (approximants j) t -
-            loopFamilyLeastArea B.family.metric γ t| < ε)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+          |DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (approximants j) t -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t| < ε)) :
+    ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
-            ∫ v in s..t, areaIntegratingFactor B.family s v *
-              (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s t * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
+            ∫ v in s..t, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s v *
+              (-2 * Real.pi + (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
-            (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ (t + h) -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t) / h ≤
+          -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t / 2 +
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   let restrict : ∀ {a' b' : ℝ}, a ≤ a' → a' < b' → b' ≤ b →
       RicciBackground (I := I) (M := M) D a' b' := fun {a' b'} ha' hlt hb' =>
     { family := B.family, smooth := B.smooth, lt := hlt,
@@ -89,16 +89,16 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
   obtain ⟨hctrApp, hAconv⟩ := hcl hctr
   choose exc hexc using fun j => (happ j).2.2
   have hAj : ∀ j : ℕ,
-      ContinuousOn (loopFamilyLeastArea B.family.metric (app j)) (Icc a b) := fun j =>
+      ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j)) (Icc a b) := fun j =>
     continuousOn_loopFamilyLeastArea_of_smoothOn (I := I) (M := M) B (app j) (happ j).1
       (fun t ht => hctrApp j t ht)
   have hdini : ∀ j : ℕ, ∀ v ∈ Ioo a b, v ∉ exc j → ∀ ε > 0, ∃ δ > 0,
       ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ b →
-      (loopFamilyLeastArea B.family.metric (app j) (v + h) -
-          loopFamilyLeastArea B.family.metric (app j) v) / h ≤
-        -2 * Real.pi - scalarMinimum B.family v *
-            loopFamilyLeastArea B.family.metric (app j) v / 2 +
-          (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v + ε := by
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j) (v + h) -
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j) v) / h ≤
+        -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family v *
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j) v / 2 +
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v + ε := by
     intro j v hv hvexc ε hε
     have hclosed : IsClosed ((exc j : Set ℝ)) := (exc j).finite_toSet.isClosed
     obtain ⟨δ₀, hδ₀pos, hδ₀⟩ :=
@@ -135,27 +135,27 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     let hB' : RicciBackground (I := I) (M := M) D a' b' := restrict ha_le ha'b' hb'_le
     have hfam : hB'.family = B.family := rfl
     have hsub : Icc a' b' ⊆ Icc a b := Icc_subset_Icc ha_le hb'_le
-    have hγ' : (curveOfLoopFamily (app j)).SmoothOn (I := I) (Icc a' b') :=
+    have hγ' : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).SmoothOn (I := I) (Icc a' b') :=
       (happ j).1.mono (Set.prod_mono (subset_univ _) hsub)
-    have hi' : (curveOfLoopFamily (app j)).ImmersedOn (I := I) (Icc a' b') :=
+    have hi' : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).ImmersedOn (I := I) (Icc a' b') :=
       fun x t ht => (happ j).2.1 x t (hsub ht)
     have hctr' : ∀ t ∈ Icc a' b', IsContractibleLoop (app j t) :=
       fun t ht => hctrApp j t (hsub ht)
-    have hvel : ∀ x : ℝ, (curveOfLoopFamily (app j)).velocity (I := I) (Icc a' b') x v =
-        (curveOfLoopFamily (app j)).velocity (I := I) (Icc a b) x v := by
+    have hvel : ∀ x : ℝ, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).velocity (I := I) (Icc a' b') x v =
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).velocity (I := I) (Icc a b) x v := by
       intro x
-      simp only [CurveMap.velocity]
+      simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.velocity]
       rw [mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) hnhd',
         mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) hnhd]
-    have hErr : (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a' b') v =
-        (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v := by
-      simp only [CurveMap.areaError, CurveMap.integral]
+    have hErr : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a' b') v =
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v := by
+      simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.areaError, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
       refine intervalIntegral.integral_congr fun x _ => ?_
-      have hnv : (curveOfLoopFamily (app j)).normalVelocityError B.family.metric
+      have hnv : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).normalVelocityError B.family.metric
             (Icc a' b') x v =
-          (curveOfLoopFamily (app j)).normalVelocityError B.family.metric (Icc a b) x v := by
-        simp only [CurveMap.normalVelocityError, hvel x]
-      simp only [CurveMap.normSq, hnv]
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).normalVelocityError B.family.metric (Icc a b) x v := by
+        simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.normalVelocityError, hvel x]
+      simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.normSq, hnv]
     have hres := hEmbedded hB' hdim (app j) hγ' hi' hctr' hemb'
     have hv' : v ∈ Ico a' b' := ⟨hva'.le, hvb'⟩
     obtain ⟨δ, hδpos, hδ⟩ := hres v hv' ε hε
@@ -167,8 +167,8 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     rw [hfam, hErr] at h1
     exact h1
   have hconvA : TendstoUniformlyOn
-      (fun j => loopFamilyLeastArea B.family.metric (app j))
-      (loopFamilyLeastArea B.family.metric γ) atTop (Icc a b) := by
+      (fun j => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j))
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) atTop (Icc a b) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
     obtain ⟨j₀, hj₀⟩ := hAconv ε hε
@@ -177,9 +177,9 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     exact hj₀ j hj t ht
   have hconvF : TendstoUniformlyOn
       (fun j v => -2 * Real.pi +
-        (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)
       (fun v => -2 * Real.pi +
-        (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) atTop (Icc a b) := by
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) atTop (Icc a b) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
     obtain ⟨j₀, hj₀⟩ := herr ε hε
@@ -187,52 +187,52 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     rw [Real.dist_eq]
     have h := hj₀ j hj v hv
     have heq : (-2 * Real.pi +
-          (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) -
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) -
         (-2 * Real.pi +
-          (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v) =
-        (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v -
-          (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v := by ring
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v) =
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v -
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v := by ring
     rw [heq, abs_sub_comm]
     exact h
   have hdini' : ∀ n : ℕ, ∃ E : Finset ℝ, ∀ v ∈ Ioo a b, v ∉ E → ∀ ε > 0,
       ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ b →
-        (loopFamilyLeastArea B.family.metric (app n) (v + h) -
-            loopFamilyLeastArea B.family.metric (app n) v) / h ≤
-          -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric (app n) v +
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app n) (v + h) -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app n) v) / h ≤
+          -(DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family v / 2) * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app n) v +
             (-2 * Real.pi +
-              (curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v) + ε := by
+              (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v) + ε := by
     intro n
     refine ⟨exc n, fun v hv hvexc ε hε => ?_⟩
     obtain ⟨δ, hδpos, hδ⟩ := hdini n v hv hvexc ε hε
     refine ⟨δ, hδpos, fun h hh hb => ?_⟩
-    have h2 : -2 * Real.pi - scalarMinimum B.family v *
-          loopFamilyLeastArea B.family.metric (app n) v / 2 +
-          (curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v + ε =
-        -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric (app n) v +
+    have h2 : -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family v *
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app n) v / 2 +
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v + ε =
+        -(DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family v / 2) * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app n) v +
           (-2 * Real.pi +
-            (curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v) + ε := by
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app n)).areaError B.family.metric (Icc a b) v) + ε := by
       ring
     exact (hδ h hh hb).trans_eq h2
   have hwindow := DifferentialGeometry.Analysis.ODE.integral_comparison_of_uniform_limit
-    (A := fun j => loopFamilyLeastArea B.family.metric (app j))
+    (A := fun j => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j))
     (F := fun j v => -2 * Real.pi +
-      (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)
-    (Ainf := loopFamilyLeastArea B.family.metric γ)
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)
+    (Ainf := DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ)
     (Finf := fun v => -2 * Real.pi +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
-    (rho := fun v => scalarMinimum B.family v / 2)
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
+    (rho := fun v => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family v / 2)
     hconvA hconvF hAj
     (fun j => continuousOn_const.add
       (continuousOn_loopFamily_areaError B (app j) (happ j).1 (happ j).2.1))
     ((RicciBackground.continuousOn_scalarMinimum B).div_const 2) hdini'
-  have hA : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
+  have hA : ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
     rw [continuousOn_iff_continuous_domRestrict, continuous_iff_continuousAt]
     intro τ
     rw [Metric.continuousAt_iff]
     intro ε hε
     obtain ⟨j₀, hj₀⟩ := hAconv (ε / 3) (by linarith only [hε])
     have hcontj : ContinuousAt
-        (fun t : Icc a b => loopFamilyLeastArea B.family.metric (app j₀) t) τ :=
+        (fun t : Icc a b => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (app j₀) t) τ :=
       (continuousOn_iff_continuous_domRestrict.mp (hAj j₀)).continuousAt
     obtain ⟨δ, hδpos, hδ⟩ := Metric.continuousAt_iff.mp hcontj (ε / 3) (by linarith only [hε])
     refine ⟨δ, hδpos, fun t ht => ?_⟩

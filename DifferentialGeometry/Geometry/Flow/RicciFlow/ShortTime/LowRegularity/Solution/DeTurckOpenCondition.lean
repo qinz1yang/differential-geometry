@@ -10,17 +10,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Analysis.Spectral (tensorResolventL2_isCompactOperator)
 
 variable
@@ -38,30 +33,30 @@ theorem exists_jointly_smooth_ricci_deTurck_solution_for_short_time (hDim : Modu
         ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M)
             (g := g) (r := 0) (s := 2) (2 : ℝ) T)
             (F : ℝ → SmoothCcTensor g 0 2) (δ' : ℝ) (hδ_lt : δ' < 1)
-            (hδ' : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
+            (hδ' : ∀ t : ℝ, DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g (F t)) δ'),
           F 0 = 0 ∧
           (∀ t ∈ Set.Icc (0 : ℝ) T,
             SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (F t) =
-              tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+              Analysis.Spectral.Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
                 (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun u t)) ∧
           (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
             HasDerivWithinAt
               (fun s : ℝ => ccTensorBilinSymm (I := I) g (F s) x v w)
-              (deTurckRicciRHS (I := I) g
+              (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g
                 (tensorSectionRealizeMetric (I := I) g (F t) hδ_lt (hδ' t))
                   x v w)
               (Set.Ici 0) t) ∧
-          JointChartGramSmooth (I := I) T
+          Analysis.Parabolic.DeTurckRicci.Regularity.JointChartGramSmooth (I := I) T
             (fun t : ℝ =>
               tensorSectionRealizeMetric (I := I) g (F t) hδ_lt (hδ' t)) := by
-  refine exists_jointly_smooth_metric_solution_for_short_time (I := I) (M := M) hDim g
-    (deTurckRicciRHS (I := I) g) ?_
+  refine Regularity.exists_jointly_smooth_metric_solution_for_short_time (I := I) (M := M) hDim g
+    (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g) ?_
   intro S δ hδ_lt hδ x v w
-  simpa only [deTurckRemainderSection] using
-    deTurck_rem_repr (I := I) (M := M) g g S hδ_lt hδ x v w
+  simpa only [Regularity.deTurckRemainderSection] using
+    Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.deTurck_rem_repr (I := I) (M := M) g g S hδ_lt hδ x v w
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
 end

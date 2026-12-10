@@ -7,8 +7,8 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Filter _root_.Topology
 open scoped ContDiff
@@ -365,5 +365,5 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually
   rw [hval]
   exact hk0 k hk0k r hr x hx
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

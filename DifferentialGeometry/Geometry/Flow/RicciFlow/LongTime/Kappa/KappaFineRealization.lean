@@ -21,14 +21,14 @@ universe u
 
 section Mono
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
 theorem FineCapRealization.mono {S : E.PresentedStaticCap fixed D m ε b}
     {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization S D' m' ε')
-    (hD'' : 0 < D'') (hDD : D'' ≤ D') (hcap : StandardCap.transitionEnd < D'' + 1)
+    (hD'' : 0 < D'') (hDD : D'' ≤ D') (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D'' + 1)
     (hm : m'' ≤ m') (hε : ε' ≤ ε'') : FineCapRealization S D'' m'' ε'' := by
-  exact DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono
+  exact DifferentialGeometry.RicciFlow.Surgery.StandardCap.FineCapRealization.mono
     h hD'' hDD hcap hm hε
 
 theorem fineCapRealization_of_sameCap (S : E.PresentedStaticCap fixed D m ε b)
@@ -36,12 +36,12 @@ theorem fineCapRealization_of_sameCap (S : E.PresentedStaticCap fixed D m ε b)
     (hS' : S'.hasCanonicalWindow) (hscale : S'.neck.scale = S.neck.scale)
     (hcap : ∀ z, S'.inclusion (S'.witness.cap z) = S.inclusion (S.witness.cap z)) :
     FineCapRealization S D' m' ε' := by
-  exact DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  exact DifferentialGeometry.RicciFlow.Surgery.StandardCap.fineCapRealization_of_sameCap
     S S' hS' hscale hcap
 
 end Mono
 
-theorem surgeryActionBarrier_of_fineReal {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_fineReal {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -92,7 +92,7 @@ theorem surgeryActionBarrier_of_fineReal {P : OrientedThreeStage.{u}} {g : P.Met
     rw [Real.sq_sqrt (by positivity)]
     ring
   have hball' : H.isParabolicallyRmControlledBall t x (r₀ t) :=
-    ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀t (hr₀nr.trans hϱ₀)
+    EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀t (hr₀nr.trans hϱ₀)
   have hspec := fineBarrierConsts_spec P g (A := Λ A * Eb t) Ctime hE0 hr₀t (hqcan t ht0)
     hΛrec (hρbar t ht0)
   have hα := hfineδ A hA t ht0
@@ -113,8 +113,8 @@ theorem surgeryActionBarrier_of_fineReal {P : OrientedThreeStage.{u}} {g : P.Met
     rw [hE2] at hi1
     obtain ⟨D', ε', m', hD', hm', hε', hfine⟩ := hreal A hA n t ht0 i b hi1 hi2
     have hR := hspec.2.2.1
-    exact DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono hfine
-      (StandardCap.transitionEnd_pos.trans hR) hD' (by linarith) hm' hε'
+    exact DifferentialGeometry.RicciFlow.Surgery.StandardCap.FineCapRealization.mono hfine
+      (DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hR) hD' (by linarith) hm' hε'
   · rw [hsq]
     exact hvE
   · refine lt_of_le_of_lt hq (WithTop.coe_lt_coe.mpr ?_)

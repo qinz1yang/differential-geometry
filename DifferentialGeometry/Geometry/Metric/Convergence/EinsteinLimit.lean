@@ -12,15 +12,15 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 universe u uE uH
 
@@ -145,11 +145,11 @@ end Static
 
 theorem ricci_eq_of_ricciDefect_tendsto_zero
     {c : ℝ} (hc : 0 < c)
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (σ : ℕ → ℕ) (Φ : PointedRiemannianConvergenceMaps X L σ)
-    (C : MetricConvergenceData Φ)
-    (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
+    (X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (σ : ℕ → ℕ) (Φ : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X L σ)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Φ)
+    (hcan : ∀ n, C.domain n = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ n)
     (x : L.M)
     (hdef : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       sSup (ricciDefectSet (scaleMetric c⁻¹ (inv_pos.mpr hc)
@@ -171,9 +171,9 @@ theorem ricci_eq_of_ricciDefect_tendsto_zero
       Geometry.Curvature.pointedRicci_tendsto_of_metricCG_canonical_domains
         C hcan x y
     have hb : Tendsto b atTop (𝓝 B) := by
-      apply pointed_metric_inner_tendsto (Phi := Φ) _ x y y
+      apply Compactness.CheegerGromov.Pointed.Convergence.pointed_metric_inner_tendsto (Phi := Φ) _ x y y
       intro K hK
-      simpa only [show C.domain = CanonicalMetricCompactness.canonicalSourceData Φ from
+      simpa only [show C.domain = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ from
         funext hcan] using C.converges K hK 0
     have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
         |2 * a n + c⁻¹ * b n| ≤ ε * (c⁻¹ * b n) := by
@@ -220,4 +220,4 @@ theorem ricci_eq_of_ricciDefect_tendsto_zero
     (-(1 / (2 * c))) * (((L.metric.inner x).toBilinForm) v w)
   exact hpoint
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

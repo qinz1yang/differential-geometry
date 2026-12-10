@@ -14,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -38,7 +38,7 @@ variable (g : SmoothRiemannianMetric I M)
       ∀ y : M,
         riemannianEDistOf (I := I) (scaleMetric (metricScalarAt (I := I) g q) hQ g)
           q y ≤ ENNReal.ofReal A →
-        curvDerivNorm (I := I) m (scaleMetric (metricScalarAt (I := I) g q) hQ g) y ≤ C)
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (scaleMetric (metricScalarAt (I := I) g q) hQ g) y ≤ C)
 
 include hjets
 
@@ -53,11 +53,11 @@ theorem exists_staticScalarNormalized_metric_compactness_of_seedFrontier
       metricScalarAt (I := I) g z ≤ 4 * metricScalarAt (I := I) g (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop)
-    (hinj : BaseInjBound (I := I)
+    (hinj : Bounds.BaseInjBound (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i)))) :
-    ∃ P : MetricCompactLimit (I := I)
+    ∃ P : Convergence.MetricCompactLimit (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))),
@@ -103,7 +103,7 @@ theorem static_surface_scalar_bddAbove_of_local_normalized_jets_and_seedFrontier
     (kappa : ℝ) (hkappa : 0 < kappa)
     (hnc : ∀ (p : M) (rho : ℝ), 0 < rho →
       (∀ z ∈ riemannianBallOf (I := I) g p rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) g z) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf (I := I) g p rho)) :

@@ -11,26 +11,24 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 section
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def CurveMap.sweptDensity (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+def sweptDensity (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (t : ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..1,
     Real.sqrt (c.normSq g (c.velocity (I := I) J) x t) * c.speed g x t
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem CurveMap.sweptDensity_nonneg (c : CurveMap M)
+theorem sweptDensity_nonneg (c : CurveMap M)
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (t : ℝ) :
     0 ≤ c.sweptDensity g J t := by
   apply intervalIntegral.integral_nonneg_of_forall (by norm_num : (0 : ℝ) ≤ 1)
@@ -38,7 +36,7 @@ theorem CurveMap.sweptDensity_nonneg (c : CurveMap M)
   exact mul_nonneg (Real.sqrt_nonneg _) (c.speed_nonneg g x t)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem CurveMap.sweptDensity_congr {c d : CurveMap M}
+theorem sweptDensity_congr {c d : CurveMap M}
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
     (h : ∀ z t, t ∈ J → c z t = d z t) (t : ℝ) (ht : t ∈ J) :
     c.sweptDensity g J t = d.sweptDensity g J t := by
@@ -76,8 +74,8 @@ theorem CurveMap.sweptDensity_congr {c d : CurveMap M}
   rw [hnorm, hsp]
 
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

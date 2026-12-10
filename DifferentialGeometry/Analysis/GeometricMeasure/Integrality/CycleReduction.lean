@@ -102,7 +102,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Integrality
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 theorem abs_covector_apply_le : ∀ (P n : ℕ) (α : Covector (Eucl P) n) (τ : Fin n → Eucl P), (∀ j, ‖τ j‖ ≤ 1) → |α τ| ≤ (P : ℝ) ^ n * euclideanCovectorNorm α := by
   intro P n α τ hτ

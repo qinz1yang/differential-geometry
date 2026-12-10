@@ -13,7 +13,7 @@ public section
 open Set Filter Asymptotics
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Convex
 
 private theorem norm_sub_le_of_norm_deriv_right_le_uIcc
     {f g : ℝ → ℝ} {x y C : ℝ}
@@ -119,7 +119,7 @@ theorem tendsto_second_central_difference_of_hasDeriv_right
   field_simp
   ring
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Convex
 
 namespace ConvexOn
 
@@ -133,7 +133,7 @@ theorem ae_tendsto_second_central_difference (hf : ConvexOn ℝ U f) (hU : IsOpe
     simpa only [hU.interior_eq] using hf.monotoneOn_rightDeriv
   filter_upwards [hmono.ae_differentiableWithinAt_of_mem] with x hdx
   intro hx
-  apply DifferentialGeometry.Analysis.Calculus.tendsto_second_central_difference_of_hasDeriv_right
+  apply DifferentialGeometry.Analysis.Convex.tendsto_second_central_difference_of_hasDeriv_right
     hU (hf.continuousOn hU) (fun y hy =>
       (hf.hasDerivWithinAt_rightDeriv_of_mem_interior (by rwa [hU.interior_eq])).Ici_of_Ioi)
     hx
@@ -187,7 +187,7 @@ theorem ConcaveOn.locallyIntegrableOn_deriv_rightDeriv {f : ℝ → ℝ} {U : Se
     (fun x => -deriv (fun y => derivWithin (-f) (Ioi y) y) x) U at h
   simpa only [derivWithin.neg, deriv.fun_neg, neg_neg] using h
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Convex
 
 theorem ae_tendsto_second_central_difference_of_concave_sub_quadratic
     {U : Set ℝ} (hU : IsOpen U) {f : ℝ → ℝ} {C : ℝ}
@@ -204,4 +204,4 @@ theorem ae_tendsto_second_central_difference_of_concave_sub_quadratic
   field_simp
   ring
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Convex

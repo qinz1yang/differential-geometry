@@ -85,8 +85,8 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff ENNReal
 
@@ -94,7 +94,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_backwardPointTrace_isTracedRegion_of_lower_sectional_bound_and_noncollapsed_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardPointTrace_isTracedRegion_of_lower_sectional_bound_and_noncollapsed_ball {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
@@ -121,7 +121,7 @@ theorem exists_backwardPointTrace_isTracedRegion_of_lower_sectional_bound_and_no
           ((sliceTowerHistory s).activeStage u) u) x0 (r0 / 2),
         ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 / 2 →
           ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-            ballVolume ((sliceTowerHistory s).stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
               ((sliceTowerHistory s).activeStage u) u) z ρ) →
       ∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hat : a ≤ u)
         (X : BackwardPointTrace (sliceTowerHistory s)

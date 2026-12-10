@@ -14,7 +14,6 @@ open _root_.Bundle Filter Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -24,12 +23,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem exists_contMDiff_one_lRegularizedAction_approximation_of_compatible_chartH1_pair_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T : Real) (t : Fin 3 → Real) (htmono : Monotone t)
     (p : Fin 2 → M)

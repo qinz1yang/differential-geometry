@@ -11,9 +11,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {a b : ℝ}
@@ -113,13 +113,13 @@ theorem loopTimeFold_mem_Icc {a b α β t : ℝ} (hα : α < a) (hab : a ≤ b) 
 omit [FiniteDimensional ℝ E] in
 theorem loopFamilyGlobalSmoothExtension_of_smoothOn_superwindow {α β : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle))
+    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (Icc α β ×ˢ univ))
-    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
+    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) (Icc α β)) :
     LoopFamilyGlobalSmoothExtension a b γ := by
   have hi' : ∀ (x t : ℝ), t ∈ Icc α β →
-      deriv (fun y : ℝ => γ t (y : Surgery.Topology.Circle)) x ≠ 0 := by
+      deriv (fun y : ℝ => γ t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x ≠ 0 := by
     intro x t ht hzero
     refine hi x t ht ?_
     simp only [CurveMap.X, CurveMap.lift, curveOfLoopFamily, mfderiv_eq_fderiv]
@@ -133,9 +133,9 @@ theorem loopFamilyGlobalSmoothExtension_of_smoothOn_superwindow {α β : ℝ}
 
 theorem loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow {α β : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle))
+    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (Icc α β ×ˢ univ))
-    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
+    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) (Icc α β)) :
     LoopFamilyVelocityExtension (I := 𝓘(ℝ, E)) a b γ :=
   loopFamilyVelocityExtension_modelSpace_of_globalSmoothExtension
@@ -144,9 +144,9 @@ theorem loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow {α β : 
 omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_loopFamily_swap {γ : ℝ → ContinuousFreeLoop E} {J : Set ℝ}
     (h : (curveOfLoopFamily γ).SmoothOn (I := 𝓘(ℝ, E)) J) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle))
+    ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (J ×ˢ univ) := by
-  have hbase : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle))
+  have hbase : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => γ p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (univ ×ˢ J) := by
     simpa only [CurveMap.SmoothOn, CurveMap.lift, curveOfLoopFamily] using h.contDiffOn
   have hswap : ContDiff ℝ ∞ (fun q : ℝ × ℝ => (q.2, q.1)) := by fun_prop
@@ -162,9 +162,9 @@ variable [CompactSpace E] [Nonempty E] [SigmaCompactSpace E]
 omit [Nonempty E] in
 theorem rfs_csf_boundary_isotopy_modelSpace_of_smoothOn_superwindow {α β : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle))
+    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (Icc α β ×ˢ univ))
-    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
+    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) (Icc α β))
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) :
     ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞,
@@ -212,4 +212,4 @@ theorem boundary_isotopy_of_velocityExtension_on_superwindow {α β : ℝ}
 
 end Manifold
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

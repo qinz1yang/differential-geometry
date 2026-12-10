@@ -14,7 +14,8 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -49,7 +50,7 @@ theorem isClosed_regularizedCost_sublevel
     IsClosed {q : (H.stage first).Carrier | H.regularizedCost first last hle T B u v p q ≤ (A : WithTop ℝ)} := by
   classical
   let : TopologicalSpace.MetrizableSpace (H.stage first).Carrier :=
-    Manifold.metrizableSpace ThreeModel (H.stage first).Carrier
+    Manifold.metrizableSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
   apply IsSeqClosed.isClosed
   intro q qlim hq hlim
   have happrox (n : ℕ) := exists_regularizedC1Action_lt_of_regularizedCost_le H first last hle
@@ -117,7 +118,7 @@ theorem lowerSemicontinuous_regularizedCost
   | top => simpa only [preimage_univ, Iic_top] using isClosed_univ
   | coe A => exact H.isClosed_regularizedCost_sublevel first last hle T B u v hupper hscalar p A
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -133,7 +134,8 @@ open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryCostLsc
 
@@ -150,7 +152,7 @@ theorem lowerSemicontinuous_regularizedC1Cost_past_endpoint
     LowerSemicontinuous (fun q => H.regularizedC1Cost first last hle T u v p q) := by
   classical
   let : TopologicalSpace.MetrizableSpace (H.stage first).Carrier :=
-    Manifold.metrizableSpace ThreeModel (H.stage first).Carrier
+    Manifold.metrizableSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
   have hupperIcc : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) :=
     ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
   apply lowerSemicontinuous_iff_isClosed_preimage.mpr
@@ -197,7 +199,7 @@ theorem lowerSemicontinuous_regularizedC1Cost_past_endpoint
     rw [hext]
     exact WithTop.coe_le_coe.mpr (hgammaAction.trans hell.2)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 

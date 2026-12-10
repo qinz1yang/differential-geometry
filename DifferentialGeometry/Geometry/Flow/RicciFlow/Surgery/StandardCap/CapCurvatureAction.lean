@@ -9,27 +9,26 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 section FirstExitMoved
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FirstExit.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
-abbrev FirstExit.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FirstExit.EuclideanAmbientSpace (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private theorem first_exit_distance_lower
-    {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
     [IsManifold ThreeModel ∞ X]
     (gX : SmoothRiemannianMetric ThreeModel X) {K : Set X} (hK : IsClosed K)
     (pole : X) {R T : ℝ} (hR : 0 < R) (hT : 0 < T)
@@ -60,7 +59,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FirstExit.CylinderModel I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.CylinderModel I ∞ (f i))
 local notation "ModelGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -84,7 +83,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_exists_window_first_exit_distance
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FirstExit.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -92,16 +91,16 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
     ∀ (γ : ℝ → ModelGRet) {T : ℝ}, 0 < T →
       ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Icc 0 T) →
-      γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} → γ T ∉ K →
+      γ 0 ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} → γ T ∉ K →
       ∃ τ : ℝ, τ ∈ Ioc 0 T ∧ (∀ t ∈ Icc 0 τ, γ t ∈ K) ∧ γ τ ∈ frontier K ∧
         ENNReal.ofReal (ρ / 4) ≤ riemannianEDistOf gQ (γ 0) (γ τ) ∧
         riemannianEDistOf gQ (γ 0) (γ τ) ≠ ⊤ ∧
         ρ / 4 ≤ (riemannianEDistOf gQ (γ 0) (γ τ)).toReal := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FirstExit.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.FirstExit.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -109,16 +108,16 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
   let Φ := F ∘ (w b).window
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
-  let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
+  let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
   dsimp only
   intro γ T hT hγ hstart hexit
   have hΦ : Continuous Φ :=
     (contMDiff_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b).continuous.comp
       (w b).window.continuous
-  have hsource : IsCompact {x : standardCapWindow D | ‖x.val‖ ≤ ρ} := by
+  have hsource : IsCompact {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ} := by
     apply _root_.Topology.IsInducing.subtypeVal.isCompact_preimage'
-      (show IsCompact {x : ThreeSpace | ‖x‖ ≤ ρ} from by
-        simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : ThreeSpace) ρ)
+      (show IsCompact {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace | ‖x‖ ≤ ρ} from by
+        simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ)
     intro x hx
     refine ⟨⟨x, ?_⟩, rfl⟩
     change ‖x‖ < D + 1
@@ -147,29 +146,28 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
   rw [hr4] at hdist hdistENN
   exact ⟨τ, hτ, hstay, hfront, hdistENN, hfinite, hdist⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 end FirstExitMoved
 
 section CapActionMoved
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev CapAction.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
-abbrev CapAction.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CapAction.EuclideanAmbientSpace (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -180,7 +178,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CapAction.CylinderModel I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.CylinderModel I ∞ (f i))
 local notation "ModelGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -204,7 +202,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_action_ge_of_leaves_window
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -212,20 +210,20 @@ theorem finiteFullPreparedMetric_action_ge_of_leaves_window
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := ModelGRet)),
       IsSolutionOn S Δ → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
       0 ≤ μ → 0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Δ.carrier) →
       (∀ u ∈ Icc 0 v, γ u ∈ K →
-        μ * gQ.inner (γ u) (lVelocity γ u) (lVelocity γ u) ≤
-          (S.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
+        μ * gQ.inner (γ u) (Defs.lVelocity γ u) (Defs.lVelocity γ u) ≤
+          (S.metric (poleClock - u ^ 2)).inner (γ u) (Defs.lVelocity γ u) (Defs.lVelocity γ u)) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
-      γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
+      γ 0 ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       (∃ u ∈ Ioc 0 v, γ u ∉ K) →
       μ * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 ≤ lRegularizedAction S poleClock γ 0 v := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -233,7 +231,7 @@ theorem finiteFullPreparedMetric_action_ge_of_leaves_window
   let Φ := F ∘ (w b).window
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
-  let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
+  let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
   dsimp only
   intro Δ S hS poleClock γ v μ B hμ hB hγ htime hmetric hscalar hstart hexit
   obtain ⟨u, hu, hexit⟩ := hexit
@@ -250,7 +248,7 @@ theorem finiteFullPreparedMetric_action_ge_of_leaves_window
 theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CapAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -258,16 +256,16 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := ModelGRet)),
       IsSolutionOn S Δ → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
       0 ≤ μ → 0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Δ.carrier) →
       (∀ u ∈ Icc 0 v, γ u ∈ K →
-        μ * gQ.inner (γ u) (lVelocity γ u) (lVelocity γ u) ≤
-          (S.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
+        μ * gQ.inner (γ u) (Defs.lVelocity γ u) (Defs.lVelocity γ u) ≤
+          (S.metric (poleClock - u ^ 2)).inner (γ u) (Defs.lVelocity γ u) (Defs.lVelocity γ u)) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
-      γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
+      γ 0 ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       lRegularizedAction S poleClock γ 0 v < μ * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 →
       ∀ u ∈ Icc 0 v, γ u ∈ K := by
   intro instLPC instCS instM instT2
@@ -291,34 +289,33 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
       Δ S hS poleClock γ hμ hB hγ htime hmetric hscalar hstart ⟨u, ⟨hu0, hu.2⟩, hnot⟩
   exact (not_lt_of_ge hge) hact
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 end CapActionMoved
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev CapCurvatureAction.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
-abbrev CapCurvatureAction.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private theorem metric_inner_ge_initial_of_curvature_bound
-    {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X] {Δ : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S Δ)
+    {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold ThreeModel ∞ X] [T2Space X] {Δ : Analysis.TimeInterval.RealTimeInterval}
+    (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S Δ)
     {σ C t : ℝ} (hC : 0 ≤ C) (hcarrier : Icc 0 σ ⊆ Δ.carrier)
     (hregular : Ioo 0 σ ⊆ Δ.regular) (x : X)
     (hRm : ∀ r ∈ Icc 0 σ,
@@ -335,10 +332,10 @@ private theorem metric_inner_ge_initial_of_curvature_bound
     nlinarith [Real.sqrt_nonneg (normSq0S (S.metric r) x 4 (S.rm04 r x))]
   have hcmp := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular x hsq
     ht ⟨le_rfl, ht.1.trans ht.2⟩ v).1
-  have heq : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (C ^ 2) * |t - 0| =
+  have heq : 2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (C ^ 2) * |t - 0| =
       18 * C * t := by
     rw [Real.sqrt_sq hC, sub_zero, abs_of_nonneg ht.1]
-    norm_num [ThreeSpace]
+    norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [heq] at hcmp
   have htime : 18 * C * t ≤ 18 * C * σ :=
     mul_le_mul_of_nonneg_left ht.2 (by positivity)
@@ -352,7 +349,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CapCurvatureAction.CylinderModel I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.CylinderModel I ∞ (f i))
 local notation "ModelGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -376,7 +373,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -384,8 +381,8 @@ theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := ModelGRet)),
       IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
@@ -394,11 +391,11 @@ theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
       0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
-      γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
+      γ 0 ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       (∃ u ∈ Ioc 0 v, γ u ∉ K) →
       Real.exp (-(18 * C * σ)) * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 ≤ lRegularizedAction S poleClock γ 0 v := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -406,7 +403,7 @@ theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
   let Φ := F ∘ (w b).window
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
-  let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
+  let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
   dsimp only
   intro Δ S hS hzero σ C hC hcarrier hregular hRm poleClock γ v B hB hγ htime hscalar hstart hexit
   apply finiteFullPreparedMetric_action_ge_of_leaves_window
@@ -415,14 +412,14 @@ theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
     ?_ hscalar hstart hexit
   intro u hu hx
   have hcmp := metric_inner_ge_initial_of_curvature_bound S hS hC hcarrier hregular (γ u)
-    (hRm (γ u) hx) (htime u hu) (lVelocity γ u)
+    (hRm (γ u) hx) (htime u hu) (Defs.lVelocity γ u)
   rw [hzero] at hcmp
   exact hcmp
 
 theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -430,8 +427,8 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := ModelGRet)),
       IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
@@ -440,12 +437,12 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
       0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
-      γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
+      γ 0 ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       lRegularizedAction S poleClock γ 0 v <
         Real.exp (-(18 * C * σ)) * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 →
       ∀ u ∈ Icc 0 v, γ u ∈ K := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -453,7 +450,7 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
   let Φ := F ∘ (w b).window
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
-  let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
+  let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
   dsimp only
   intro Δ S hS hzero σ C hC hcarrier hregular hRm poleClock γ v B hB hγ htime hscalar hstart hact
   apply finiteFullPreparedMetric_curve_mem_window_of_action_lt
@@ -462,16 +459,16 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
     ?_ hscalar hstart hact
   intro u hu hx
   have hcmp := metric_inner_ge_initial_of_curvature_bound S hS hC hcarrier hregular (γ u)
-    (hRm (γ u) hx) (htime u hu) (lVelocity γ u)
+    (hRm (γ u) hx) (htime u hu) (Defs.lVelocity γ u)
   rw [hzero] at hcmp
   exact hcmp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -479,8 +476,8 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
-    let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+    let K := Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ}
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := ModelGRet)),
       IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
@@ -490,12 +487,12 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
       let γ := lRegularizedCurve S Δ poleClock x Z
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
-      x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
+      x ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       lRegularizedAction S poleClock γ 0 v <
         Real.exp (-(18 * C * σ)) * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 →
       ∀ u ∈ Icc 0 v, γ u ∈ K := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction.EuclideanAmbientSpace ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -504,8 +501,8 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
   let γ := lRegularizedCurve S Δ poleClock x Z
   let β : ℝ → ModelGRet := fun u => γ (η u)
   have hβinf : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β := by
-    have hpair : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
-        (fun u : ℝ => (show ThreeSpace from Z, η u)) := contMDiff_const.prodMk (contMDiff_iff_contDiff.mpr hη)
+    have hpair : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
+        (fun u : ℝ => (show DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace from Z, η u)) := contMDiff_const.prodMk (contMDiff_iff_contDiff.mpr hη)
     rw [← contMDiffOn_univ]
     exact (lRegularizedCurve_smoothOn S hS poleClock x).comp hpair.contMDiffOn
       (fun u _ => by change η u ∈ lRegularizedDomain S Δ poleClock x Z; exact hηrange u)
@@ -523,4 +520,4 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
   intro u hu
   simpa only [heq hu] using hstay u hu
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

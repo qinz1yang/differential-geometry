@@ -18,7 +18,7 @@ section MoveBoundaryAugmentedCloudKernel
 open Set Function Metric Filter
 open scoped ContDiff Topology
 
-open DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,7 +44,7 @@ theorem cloud_test_of_graph_coverage (F : M → H) (η : M → E) (D : Set M) (�
       ((AffineSubspace.mk' x (fderiv ℝ Φ (P (c⁻¹ • x))).range : Set H) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   obtain ⟨hRh0, -, ht0, ht1, htR0, -, hbud, hbudt, hslack⟩ :=
-    scaled_parameter_bounds hΓ hΓ1 hsg hsgΓ hC hsgC heΓ hrlo hrhi
+    Calculus.scaled_parameter_bounds hΓ hΓ1 hsg hsgΓ hC hsgC heΓ hrlo hrhi
   have hxh : c⁻¹ • x ∈ (fun z => c⁻¹ • z) '' T := ⟨x, hx, rfl⟩
   have hsub : (1 - Γ ^ 2 / 2) * (r / c / Γ) ≤ r / c / Γ := by
     exact mul_le_of_le_one_left hRh0.le
@@ -74,20 +74,20 @@ end Kernel
 section Augmented
 
 theorem norm_comp_augIntProj_le {ι κ E : Type*} [Fintype ι] [Fintype κ]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
-    (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖) (z : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
+    (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     ‖Pc.comp augIntProjCLM z‖ ≤ ‖z‖ :=
   (hPc _).trans (norm_augIntProj_le z)
 
 theorem comp_augIntProj_augmentedModel {ι κ E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
-    {Ψ : E → BlockSpace (fun _ : ι => ℝ²)} (hgraph : ∀ u, Pc (Ψ u) = u) (J : Set κ)
+    [NormedSpace ℝ E] (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
+    {Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} (hgraph : ∀ u, Pc (Ψ u) = u) (J : Set κ)
     (Φb : κ → E → ℝ × ℝ) (u : E) :
     (Pc.comp augIntProjCLM) (augmentedModel Ψ J Φb u) = u :=
   hgraph u
 
 theorem augmentedModel_eq_two {ι κ E : Type*} [Finite κ] [DecidableEq κ]
-    (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
+    (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
     (hJ : J ⊆ {b₀}) :
     augmentedModel Ψ J Φb = (fun u => augIntInclCLM (κ := κ) (Ψ u)) +
       fun u => augSlotCLM (ι := ι) b₀ (augmentedBlocks J Φb b₀ u) := by
@@ -107,7 +107,7 @@ theorem norm_augIntInclCLM_le {ι κ : Type*} [Fintype ι] [Fintype κ] :
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by rw [norm_augIntIncl, one_mul]
 
 theorem norm_iteratedFDeriv_two_augmentedModel_le {ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {Ψ : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {b₀ : κ}
+    {Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {b₀ : κ}
     (hJ : J ⊆ {b₀}) {u : E} (hΨ : ContDiffAt ℝ 2 Ψ u)
     (hb : ContDiffAt ℝ 2 (augmentedBlocks J Φb b₀) u) :
     ‖iteratedFDeriv ℝ 2 (augmentedModel Ψ J Φb) u‖ ≤
@@ -130,8 +130,8 @@ theorem norm_iteratedFDeriv_two_augmentedModel_le {ι κ E : Type*} [Fintype ι]
       (mul_le_mul_of_nonneg_right (norm_augSlotCLM_le b₀) (norm_nonneg _))
 
 theorem norm_sub_augmentedModel_le {ι κ E : Type*} [Fintype ι] [Fintype κ]
-    (y : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
     (hJ : J ⊆ {b₀}) (u : E) (hzero : ∀ b, b ≠ b₀ → y (Sum.inr b) = 0) {e₁ e₂ : ℝ}
     (hint : ‖augIntProjCLM y - Ψ u‖ ≤ e₁)
     (hslot : ‖y (Sum.inr b₀) - planeBlockEmbed (augmentedBlocks J Φb b₀ u)‖ ≤ e₂) :
@@ -145,11 +145,11 @@ theorem norm_sub_augmentedModel_le {ι κ E : Type*} [Fintype ι] [Fintype κ]
   · rw [PiLp.sub_apply, augmentedModel_apply_inr]
     exact hslot
 
-theorem augmented_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ}
-    (Φb : κ → E → ℝ × ℝ) {b₀ : κ} (hJ : J ⊆ {b₀}) (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
+theorem augmented_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] (F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (η : M → E) (D : Set M) (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) {J : Set κ}
+    (Φb : κ → E → ℝ × ℝ) {b₀ : κ} (hJ : J ⊆ {b₀}) (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
     (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖) (hgraph : ∀ u, Pc (Ψ u) = u)
-    (T : Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) {x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
+    (T : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
     (hx : x ∈ T) {c r Γ sg Cint Cb eint eb : ℝ} (hc : 0 < c) (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hCint : 0 < Cint) (hCb : 0 ≤ Cb)
     (hsgC : sg < Γ ^ 3 / (100 * (Cint + 2 * Cb))) (he0 : 0 ≤ eint + eb)
@@ -173,7 +173,7 @@ theorem augmented_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [Norm
     hausdorffEDist (T ∩ ball x (r / Γ))
       ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel Ψ J Φb)
           (Pc (augIntProjCLM (c⁻¹ • x)))).range :
-          Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   classical
   have hC : 0 < Cint + 2 * Cb :=
@@ -181,7 +181,7 @@ theorem augmented_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [Norm
   have hreg : ∀ u ∈ closedBall (Pc (augIntProjCLM (c⁻¹ • x))) (r / c / Γ),
       ContDiffAt ℝ 2 (augmentedModel Ψ J Φb) u := by
     intro u hu
-    exact Eq.mpr (congrArg (fun Φ : E → BlockSpace (fun _ : ι ⊕ κ => ℝ²) =>
+    exact Eq.mpr (congrArg (fun Φ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) =>
       ContDiffAt ℝ 2 Φ u) (augmentedModel_eq_two Ψ Φb hJ))
       (((augIntInclCLM (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)).add
         ((augSlotCLM (ι := ι) b₀).contDiff.contDiffAt.comp u (hbreg u hu)))
@@ -200,7 +200,7 @@ theorem augmented_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [Norm
     exact (dist_eq_norm _ _).trans_le
       (norm_sub_augmentedModel_le (c⁻¹ • F q) Ψ Φb hJ (η q) hz (hint q hq) (hslot q hq))
   exact cloud_test_of_graph_coverage (M := M) (E := E)
-    (H := BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F η D (augmentedModel Ψ J Φb)
+    (H := DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F η D (augmentedModel Ψ J Φb)
     (Pc.comp augIntProjCLM) (norm_comp_augIntProj_le Pc hPc)
     (comp_augIntProj_augmentedModel Pc hgraph J Φb) T hx
     (c := c) (r := r) (Γ := Γ) (sg := sg) (C := Cint + 2 * Cb) (e := eint + eb)
@@ -228,11 +228,11 @@ theorem bm_iteratedFDeriv_two_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
 
 theorem augmented_bm_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P)
-    (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (η : M → E) (D : Set M)
-    (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) (cb : κ → ℝ) {R : ℝ} (hR : 0 < R) (Ar : κ → E →L[ℝ] ℝ)
-    (z₀ : E) {b₀ : κ} (hA : ‖Ar b₀‖ ≤ 1) (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
+    (F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (η : M → E) (D : Set M)
+    (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (cb : κ → ℝ) {R : ℝ} (hR : 0 < R) (Ar : κ → E →L[ℝ] ℝ)
+    (z₀ : E) {b₀ : κ} (hA : ‖Ar b₀‖ ≤ 1) (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
     (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖) (hgraph : ∀ u, Pc (Ψ u) = u)
-    (T : Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) {x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
+    (T : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
     (hx : x ∈ T) {r Γ sg Cint eint ϑ : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hCint : 0 < Cint) (hsgC : sg < Γ ^ 3 / (100 * (Cint + 2 * (R * P))))
     (heint : 0 ≤ eint) (hϑ : 0 ≤ ϑ) (heΓ : eint + 2 * (P * ϑ) < Γ * sg / 100)
@@ -252,7 +252,7 @@ theorem augmented_bm_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [N
     hausdorffEDist (T ∩ ball x (r / Γ))
       ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel Ψ {b₀} (bmBlocks cb R Ar z₀))
           (Pc (augIntProjCLM (R⁻¹ • x)))).range :
-          Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   classical
   have hmem : b₀ ∈ ({b₀} : Set κ) := rfl
@@ -282,15 +282,15 @@ section MoveBoundaryPortStageTargets
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -315,28 +315,28 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 open Classical in
-def stageTarget (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
-  (blockRestrict (stageTags L Z st)).range
+def stageTarget (st : Fin 3) : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
+  (DifferentialGeometry.Geometry.Metric.blockRestrict (stageTags L Z st)).range
 
 open Classical in
 theorem stage_target_star_projection (st : Fin 3) :
-    (stageTarget L Z st).starProjection = blockRestrict (stageTags L Z st) :=
-  blockRestrict_eq_starProjection _
+    (stageTarget L Z st).starProjection = DifferentialGeometry.Geometry.Metric.blockRestrict (stageTags L Z st) :=
+  DifferentialGeometry.Geometry.Metric.blockRestrict_eq_starProjection _
 
 open Classical in
 theorem stage_target_star_projection_global_map (st : Fin 3) (p : X) :
     (stageTarget L Z st).starProjection (globalBlockMap L Z p) =
       projectedGlobalMap L Z (stageTags L Z st) p := by
   exact congrArg
-    (fun f : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
-        BlockSpace (fun _ : BlockTag L Z => ℝ²) => f (globalBlockMap L Z p))
+    (fun f : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) => f (globalBlockMap L Z p))
     (stage_target_star_projection L Z st)
 
 variable {L Z} in
 open Classical in
-theorem mem_global_stage_target_iff {st : Fin 3} {v : BlockSpace (fun _ : BlockTag L Z => ℝ²)} :
-    v ∈ stageTarget L Z st ↔ blockRestrict (stageTags L Z st) v = v :=
-  mem_range_blockRestrict_iff
+theorem mem_global_stage_target_iff {st : Fin 3} {v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)} :
+    v ∈ stageTarget L Z st ↔ DifferentialGeometry.Geometry.Metric.blockRestrict (stageTags L Z st) v = v :=
+  DifferentialGeometry.Geometry.Metric.mem_range_blockRestrict_iff
 
 end DifferentialGeometry.Geometry.Collapse
 

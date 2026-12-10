@@ -10,7 +10,7 @@ public section
 open Filter Set
 open scoped Topology Interval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Analysis.TimeInterval
 
 inductive TimeEndpoint where
   | negInf
@@ -522,4 +522,4 @@ theorem timeShift_closedOpen_regular
 
 end RealTimeInterval
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Analysis.TimeInterval

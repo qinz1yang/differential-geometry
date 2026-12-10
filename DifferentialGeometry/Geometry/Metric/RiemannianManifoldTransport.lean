@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.ExactSplitting
+open DifferentialGeometry.Geometry.Metric.Splitting
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -24,8 +24,8 @@ variable {V E H H' M N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [RiemannianBundle (fun y : N => TangentSpace J y)]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem enorm_mfderiv_inverse_eq_cross (f : M → N) (g : N → M)
     (hf : ∀ x, MDifferentiableAt I J f x) (hg : ∀ y, MDifferentiableAt J I g y)
     (hfg : ∀ y, f (g y) = y)
@@ -40,8 +40,8 @@ theorem enorm_mfderiv_inverse_eq_cross (f : M → N) (g : N → M)
         (hiso (g y) _).symm
     _ = ‖w‖ₑ := by rw [hw, hfg y]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isRiemannianManifold_of_enorm_mfderiv_eq_cross [IsRiemannianManifold J N]
     (f : M → N) (g : N → M) (hf : ContMDiff I J 1 f) (hg : ContMDiff J I 1 g)
     (hfg : ∀ y, f (g y) = y) (hgf : ∀ x, g (f x) = x)

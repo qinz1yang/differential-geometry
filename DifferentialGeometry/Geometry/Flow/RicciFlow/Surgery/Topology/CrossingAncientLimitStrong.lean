@@ -18,28 +18,31 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 
 
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Background.ThreeModel U.isOpen)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -61,7 +64,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel ((H n).stageAt v).Carrier
             ((H n).stageMetric ((H n).activeStage v) v)
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -93,7 +96,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
         ∃ Wt : SpatialCanonicalWitness
             ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε C C (y (ψ i)),
           Wt.capTubeHasNeckChart ε ∧
-          ((∃ n, Wt.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+          ((∃ n, Wt.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
             (H (ψ i)).HistoryStrongNeck ((H (ψ i)).activeStage (t (ψ i))) (Gs (ψ i)) ε₁ (y (ψ i))
               (t (ψ i))) := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
@@ -153,13 +156,13 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi hpinchW
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
-    refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
+    refine DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
     · intro k
       filter_upwards [hblock k] with n hn z
       have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
         simpa using (H n).activeStage_mem (t n)
       rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
-        metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
+        metricScalarAt_scaleMetric, RicciRestriction.metricScalarAt_restrictOpen]
       exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
     · intro n
       change metricScalarAt (scaleMetric (R n) (hR n)
@@ -170,14 +173,14 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
   obtain ⟨hanc, hbase⟩ := isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     P hG hG0 hconn hcomplete hcone hCB (div_pos hκ (by norm_num)) hκG hbaseP
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+  let X : PointedRiemannianSeq.{u, 0, 0} Background.ThreeModel :=
     { obj := fun n =>
         { M := ((H n).stageAt (t n)).Carrier
           basepoint := y n
           metric := scaleMetric (R n) (hR n)
             ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
-  let D : ℕ → RealTimeInterval := fun n =>
-    RealTimeInterval.closed _ _ ((H n).closedPrefixAt (t n) (hlt n)).lt.le
+  let D : ℕ → Analysis.TimeInterval.RealTimeInterval := fun n =>
+    Analysis.TimeInterval.RealTimeInterval.closed _ _ ((H n).closedPrefixAt (t n) (hlt n)).lt.le
   have hleft : ∀ n, ∃ η : ℝ, 0 < η ∧ Icc ((t n : ℝ) - η) (t n) ⊆ (D n).carrier := fun n =>
     ⟨(t n : ℝ) - (H n).time ((H n).activeStage (t n)), sub_pos.mpr (hlt n),
       fun τ hτ => ⟨by linarith [hτ.1], hτ.2⟩⟩
@@ -185,9 +188,9 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
   have hsf : ∀ k n, Nb k ≤ n → ∃ (first : Fin ((H n).eventCount + 1))
       (hle : first ≤ (H n).activeStage (t n))
       (hWU : ∀ x : W k n, x.val ∈ (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)
-      (hι : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun x : W k n =>
+      (hι : IsLocalDiffeomorph Background.ThreeModel Background.ThreeModel ∞ (fun x : W k n =>
         (⟨x.val, hWU x⟩ : (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)))
-      (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      (gflow : ℝ → SmoothRiemannianMetric Background.ThreeModel
         ((H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)),
       (H n).time first ≤ (t n : ℝ) - 2 * ((k + 2 : ℕ) : ℝ) / R n ∧
       (∀ (j : Fin (H n).eventCount) (hf : first ≤ j.castSucc)
@@ -198,8 +201,8 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       (∀ τ ∈ Ico ((H n).time ((H n).activeStage (t n))) (s n),
         gflow τ = ((Gs n).flow.metric τ).restrictOpen
           ((H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) ∧
-      IsSolutionOn ({ metric := gflow } : SolutionFamily (I := ThreeModel)
-        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) (RealTimeInterval.closedOpen ((H n).time first) (s n)
+      IsSolutionOn ({ metric := gflow } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := Background.ThreeModel)
+        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen ((H n).time first) (s n)
           (((H n).time_strictMono.monotone hle).trans_lt
             (((H n).activeStage_time_le (t n)).trans_lt (hts n)))) ∧
       ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
@@ -212,7 +215,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
     exact (H n).exists_survivor_flow_of_block (t n) (hR n) (Gs n) (hts n) (hGs n) k (W k n) (h k n)
       a hat ha fs hfs hcross htop hpull
   choose first hle hWU hι gflow hwin hslabs hcur hsol hid' using hsf
-  let h' : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n) := fun k n =>
+  let h' : ∀ k n, ℝ → SmoothRiemannianMetric Background.ThreeModel (W k n) := fun k n =>
     if hn : Nb k ≤ n then
       fun σ => scaleMetric (R n) (hR n) (localPullMetric (gflow k n hn ((t n : ℝ) + σ / R n))
         (fun x : W k n => (⟨x.val, hWU k n hn x⟩ :
@@ -228,7 +231,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
     intro k n hn σ hσ
     rw [hh' k n hn, hid' k n hn σ hσ]
   have hsolh' : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h' k n } :
-      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hblock k, eventually_ge_atTop (Nb k)] with n hn hNn
     exact hn.2.1.congr_metric fun σ hσ => (hh'eq k n hNn σ hσ).symm
@@ -248,7 +251,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
     exact hn.2.2.1 σ hσ (hdom n _ hsD)
   have hconv' : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
           (localPullMetric (h' k (f (ψ i)) σ) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G σ).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η := by
     intro k K hK p η hη
@@ -302,8 +305,8 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
     (hwin k _ hNi) (hslabs k _ hNi) (hcur k _ hNi) (hsol k _ hNi) hεε₁ hε₁ (h' k (f (ψ i)))
     (fun σ => congrFun (hh' k _ hNi) σ) data.strong
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

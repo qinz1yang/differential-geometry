@@ -5,22 +5,18 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -50,12 +46,12 @@ omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem unitScalarRSLift_apply_unit {s : ℕ} (x : M) (T : Tensor0SSpace s I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         unitScalarRSLift (I := I) (M := M) x T)
-        (unitZeroSec (I := I) (M := M) x) = T := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) = T := by
   rw [unitScalarRSLift_apply]
-  have hscalar : tensor0Iso (I := I) M x (unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
-    have h := scalarFn_unitZero (I := I) (M := M)
+  have hscalar : tensor0Iso (I := I) M x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
+    have h := TensorNabla.Tensor0S.scalarFn_unitZero (I := I) (M := M)
     have := congrFun h x
-    simpa [scalarFn_apply, unitZeroSec_apply] using this
+    simpa [scalarFn_apply, DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply] using this
   rw [hscalar, one_smul]
 
 noncomputable def unitScalarRSLiftSection {s : ℕ} (S : Π y : M, Tensor0SSpace s I y) :
@@ -75,7 +71,7 @@ theorem unitScalarRSLiftSection_apply_unit {s : ℕ}
     (S : Π y : M, Tensor0SSpace s I y) (y : M) :
     (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
         unitScalarRSLiftSection (I := I) (M := M) S y)
-        (unitZeroSec (I := I) (M := M) y) = S y := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y) = S y := by
   rw [unitScalarRSLiftSection_apply, unitScalarRSLift_apply_unit]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -145,12 +141,12 @@ theorem tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun y : M => Tensor0SSpace s I y)⟯)
     (x : M) (v : TangentSpace I x) :
-    Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+    TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (fun y : M => S y) x v =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
           (fun y : M => unitScalarRSLiftCₛ (I := I) (M := M) S y) x v)
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   classical
   have hunit := DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq
     (I := I) (M := M) g s (unitScalarRSLiftCₛ (I := I) (M := M) S) x v
@@ -158,7 +154,7 @@ theorem tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative
   have hsec : (fun y : M =>
         (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
           unitScalarRSLiftCₛ (I := I) (M := M) S y)
-          (unitZeroSec (I := I) (M := M) y)) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)) =
       (fun y : M => S y) := by
     funext y
     rw [unitScalarRSLiftCₛ_apply]

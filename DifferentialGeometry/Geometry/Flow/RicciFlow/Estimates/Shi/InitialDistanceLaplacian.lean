@@ -18,8 +18,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M] [T2Space M]
 
 def InitialConnectionDifferenceBound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (B : Set M) (Cconn : Real) (Theta : Real → M → Real) : Prop :=
   ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x ∈ B, ∀ u w : TangentSpace I x,
     Real.sqrt ((S.metric 0).inner x
@@ -46,13 +45,13 @@ def InitialConnectionDifferenceBound
         Real.sqrt ((S.metric 0).inner x w w)
 
 def nablaRmTimeIntegral
-    (S : SolutionFamily (I := I) (M := M)) : Real → M → Real :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : Real → M → Real :=
   fun t x => ∫ s in (0 : Real)..t,
     Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s x)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmTimeIntegral_nonneg
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} (ht : 0 ≤ t) (x : M) :
     0 ≤ nablaRmTimeIntegral (I := I) S t x :=
   intervalIntegral.integral_nonneg_of_forall ht
@@ -60,8 +59,8 @@ theorem nablaRmTimeIntegral_nonneg
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBoundOn_of_solution
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
@@ -90,14 +89,14 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
   have hcurv0 : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
       normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K := by
     intro s hs y hy
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero,
       Nat.add_zero] using hcurv s hs y hy
   have hricQuad : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B, ∀ v : TangentSpace I y,
       |ricciTensor (I := I) (S.metric s) y v v| ≤
         Lam * (S.metric s).inner y v v := by
     intro s hs y hy v
     rw [hLam, hdR]
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S y v (hcurv0 s hs y hy)
   have hpde := metricPDE_Icc (I := I) S hS hslab
     (fun _ h => hreg ⟨h.1, h.2.le⟩)
@@ -158,7 +157,7 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
     (I := I) (S.metric 0) (S.metric t) hU hxU hrhoOn
     (by positivity) hCd hcomp hgradle hhess' hconn
   have hlapeq :
-      laplacianAt (I := I) (flowG (I := I) S) t rho x =
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t rho x =
         laplacian (I := I) (leviCivitaConnection (I := I) (S.metric t))
           (S.metric t) rho x := rfl
   rw [hlapeq]
@@ -168,8 +167,8 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRm
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
@@ -194,8 +193,8 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRm
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBoundOn_of_solution_of_sectional_nonneg
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T K r₁ Cconn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)

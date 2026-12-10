@@ -20,7 +20,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 def intImg {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) : Set H.Carrier :=
@@ -90,13 +90,13 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem intImg_deepen {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {b : ℝ} (hb : 2 ≤ b) :
     intImg (deepenTruncationOf T hb) = {p | deepHeight T b p < 0} :=
-  HyperbolicTruncation.deepCarrier_interior_image T (isClosed_range_cuspMap T) hb
+  HyperbolicTruncation.deepCarrier_interior_image T (Truncation.isClosed_range_cuspMap T) hb
 
 theorem deepSet_subset_domain (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count) :
@@ -105,7 +105,7 @@ theorem deepSet_subset_domain (E : PersistentCuspExterior cores) {b : ℝ} (hb :
 
 theorem start_le_of_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) : E.start ≤ t :=
-  (deepExterior_start E (fun i q => isClosed_range_cuspMap (E.truncation i) q) hb).trans ht
+  (deepExterior_start E (fun i q => Truncation.isClosed_range_cuspMap (E.truncation i) q) hb).trans ht
 
 theorem hc_of_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) : cores.start ≤ t :=
@@ -132,14 +132,14 @@ def retr (E : PersistentCuspExterior cores) (b : ℝ) (t : ℝ) (hc : cores.star
   open Classical in
   if h : ∃ (i : Fin cores.count) (x : (cores.model i).Carrier),
       x ∈ (cores.domain i t : Set (cores.model i).Carrier) ∧ cores.map i t hc x = p then
-    cores.map h.choose t hc (rho (E.truncation h.choose) b h.choose_spec.choose)
+    cores.map h.choose t hc (Truncation.rho (E.truncation h.choose) b h.choose_spec.choose)
   else p
 
 theorem retr_apply (E : PersistentCuspExterior cores) (b : ℝ) {t : ℝ}
     (hc : cores.start ≤ t) (i : Fin cores.count) {x : (cores.model i).Carrier}
     (hx : x ∈ (cores.domain i t : Set (cores.model i).Carrier)) :
     retr E b t hc (cores.map i t hc x) =
-      cores.map i t hc (rho (E.truncation i) b x) := by
+      cores.map i t hc (Truncation.rho (E.truncation i) b x) := by
   classical
   have h : ∃ (i' : Fin cores.count) (x' : (cores.model i').Carrier),
       x' ∈ (cores.domain i' t : Set (cores.model i').Carrier) ∧
@@ -148,8 +148,8 @@ theorem retr_apply (E : PersistentCuspExterior cores) (b : ℝ) {t : ℝ}
   have key : ∀ (j : Fin cores.count) (y : (cores.model j).Carrier),
       y ∈ (cores.domain j t : Set (cores.model j).Carrier) →
       cores.map j t hc y = cores.map i t hc x →
-      cores.map j t hc (rho (E.truncation j) b y) =
-        cores.map i t hc (rho (E.truncation i) b x) := by
+      cores.map j t hc (Truncation.rho (E.truncation j) b y) =
+        cores.map i t hc (Truncation.rho (E.truncation i) b x) := by
     intro j y hy hyx
     by_cases hji : j = i
     · subst hji
@@ -174,10 +174,10 @@ theorem retr_apply_out (E : PersistentCuspExterior cores) (b : ℝ) {t : ℝ}
 theorem rho_mem_domain (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count)
     {x : (cores.model i).Carrier} (hx : x ∈ (cores.domain i t : Set (cores.model i).Carrier))
-    (hxe : x ∈ extSet (E.truncation i)) :
-    rho (E.truncation i) b x ∈ (cores.domain i t : Set (cores.model i).Carrier) := by
+    (hxe : x ∈ Truncation.extSet (E.truncation i)) :
+    Truncation.rho (E.truncation i) b x ∈ (cores.domain i t : Set (cores.model i).Carrier) := by
   obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxe
-  rcases rho_eq_or_mem_deepSet (E.truncation i) hb q c with h | h
+  rcases Truncation.rho_eq_or_mem_deepSet (E.truncation i) hb q c with h | h
   · rw [h]; exact hx
   · exact deepSet_subset_domain E hb ht i h
 
@@ -214,10 +214,10 @@ theorem retr_ne_mem_collarSet (E : PersistentCuspExterior cores) {b : ℝ} (hb :
   · push Not at hout
     obtain ⟨i, x, hx, rfl⟩ := hout
     rw [retr_apply E b _ i hx] at hne
-    have hρ : rho (E.truncation i) b x ≠ x := fun h => hne (by rw [h])
-    by_cases hxe : x ∈ extSet (E.truncation i)
+    have hρ : Truncation.rho (E.truncation i) b x ≠ x := fun h => hne (by rw [h])
+    by_cases hxe : x ∈ Truncation.extSet (E.truncation i)
     · obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxe
-      have hc := exists_collar_of_rho_ne (E.truncation i) q c hρ
+      have hc := Truncation.exists_collar_of_rho_ne (E.truncation i) q c hρ
       exact hp (mem_iUnion.mpr ⟨i, _, mem_iUnion.mpr ⟨q, c, ⟨trivial, hc.le⟩, rfl⟩, rfl⟩)
     · exact hρ (rho_of_not_mem_ext _ b hxe)
 
@@ -225,18 +225,18 @@ theorem region_inter_image (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 
     (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count) :
     E.region t ∩ cores.map i t (hc_of_deep E hb ht) '' (cores.domain i t : Set (cores.model i).Carrier) =
       (fun y : ↥(cores.domain i t) => cores.map i t (hc_of_deep E hb ht) y.1) ''
-        {y | y.1 ∈ extSet (E.truncation i)} := by
+        {y | y.1 ∈ Truncation.extSet (E.truncation i)} := by
   have hEt := start_le_of_deep E hb ht
   ext p
   constructor
   · rintro ⟨hp, y, hy, rfl⟩
     refine ⟨⟨y, hy⟩, ?_, rfl⟩
     have := (mem_region_image_iff E hEt i hy).mp hp
-    exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y).mp this
+    exact (Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y).mp this
   · rintro ⟨y, hy, rfl⟩
     refine ⟨?_, y.1, y.2, rfl⟩
     exact (mem_region_image_iff E hEt i y.2).mpr
-      ((not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y.1).mpr hy)
+      ((Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y.1).mpr hy)
 
 theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) :
@@ -256,21 +256,21 @@ theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 �
       (cores.isOpenEmbedding_domainMap i t hc).isEmbedding.isInducing
     have hco : ContinuousOn (retr E b t hc)
         ((fun y : ↥(cores.domain i t) => cores.map i t hc y.1) ''
-          {y | y.1 ∈ extSet (E.truncation i)}) := by
+          {y | y.1 ∈ Truncation.extSet (E.truncation i)}) := by
       rw [hind.continuousOn_image_iff]
       have hfun : (retr E b t hc ∘ fun y : ↥(cores.domain i t) => cores.map i t hc y.1) =
           fun y : ↥(cores.domain i t) =>
-            cores.map i t hc (rho (E.truncation i) b y.1) :=
+            cores.map i t hc (Truncation.rho (E.truncation i) b y.1) :=
         funext fun y => retr_apply E b hc i y.2
       rw [hfun]
       refine (continuousOn_map (cores := cores) i t hc).comp
-        ((continuousOn_rho_ext (E.truncation i) b).comp continuous_subtype_val.continuousOn
+        ((Truncation.continuousOn_rho_ext (E.truncation i) b).comp continuous_subtype_val.continuousOn
           (fun y hy => hy)) ?_
       intro y hy
       exact rho_mem_domain E hb ht i y.2 hy
-    have hxe : x ∈ extSet (E.truncation i) := by
+    have hxe : x ∈ Truncation.extSet (E.truncation i) := by
       have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hxD).mp hp
-      exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
+      exact (Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
     exact hco _ ⟨⟨x, hxD⟩, hxe, rfl⟩
   · have hopen : IsOpen (collarSet E b t hc)ᶜ :=
       (isCompact_collarSet E hb ht).isClosed.isOpen_compl
@@ -307,14 +307,14 @@ theorem retr_mem_region_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 
   · push Not at hout
     obtain ⟨i, x, hx, rfl⟩ := hout
     rw [retr_apply E b hc i hx]
-    have hxe : x ∈ extSet (E.truncation i) := by
+    have hxe : x ∈ Truncation.extSet (E.truncation i) := by
       have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hx).mp hp
-      exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
+      exact (Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
     have hρD := rho_mem_domain E hb ht i hx hxe
     refine (mem_region_image_iff (deepExteriorOf E hb) ht i hρD).mpr ?_
     rw [not_mem_intImg_deep_iff]
     obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxe
-    exact deepHeight_rho_nonneg (E.truncation i) hb q c
+    exact Truncation.deepHeight_rho_nonneg (E.truncation i) hb q c
 
 theorem retr_eq_of_mem_region_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)
     {t : ℝ} (ht : (deepExteriorOf E hb).start ≤ t) {p : (postStage F.observation t).Carrier}
@@ -328,14 +328,14 @@ theorem retr_eq_of_mem_region_deep (E : PersistentCuspExterior cores) {b : ℝ} 
   · push Not at hout
     obtain ⟨i, x, hx, rfl⟩ := hout
     rw [retr_apply E b hc i hx]
-    have hxE : x ∈ extSet (E.truncation i) := by
+    have hxE : x ∈ Truncation.extSet (E.truncation i) := by
       have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hx).mp
         (region_deep_subset E hb ht hp)
-      exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
+      exact (Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
     have h0 := (not_mem_intImg_deep_iff E hb i x).mp
       ((mem_region_image_iff (deepExteriorOf E hb) ht i hx).mp hp)
     obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxE
-    rw [rho_eq_self_of_deepHeight_nonneg (E.truncation i) hb q c h0]
+    rw [Truncation.rho_eq_self_of_deepHeight_nonneg (E.truncation i) hb q c h0]
 
 def retrMap (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) :

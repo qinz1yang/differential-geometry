@@ -14,24 +14,21 @@ import all Mathlib.Order.Notation
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 section LocalDiffeomorph
 
@@ -45,13 +42,13 @@ theorem expMap_isLocalDiffeomorphAt_zero
   let f : E → M :=
     fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)
   have hf : ContMDiffAt 𝓘(ℝ, E) I 1 f (0 : E) :=
-    expMap_contMDiffAt_zero (I := I) g p
+    Smoothness.AtZero.expMap_contMDiffAt_zero (I := I) g p
   have hinv : (mfderiv 𝓘(ℝ, E) I f (0 : E)).IsInvertible := by
     dsimp only [f]
-    rw [mfderiv_expMap_at_zero (I := I) g p]
+    rw [Smoothness.AtZero.mfderiv_expMap_at_zero (I := I) g p]
     exact ContinuousLinearMap.isInvertible_equiv
       (f := ContinuousLinearEquiv.refl ℝ E)
-  exact DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
+  exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
     (I := 𝓘(ℝ, E)) (J := I) (n := 1) (f := f) (x := 0)
     le_rfl (by decide) hf hinv
 
@@ -122,7 +119,7 @@ theorem exists_exp_pd_chart
 
 end LocalDiffeomorph
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential

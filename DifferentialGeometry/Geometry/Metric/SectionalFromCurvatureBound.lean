@@ -9,16 +9,15 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalizatio
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric
 
-open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -37,7 +36,7 @@ theorem metricRm04StandardAt_sub_smul_self
     metricRm04StandardAt (I := I) (M := M) g x v (w - c • v) (w - c • v) v =
       metricRm04StandardAt (I := I) (M := M) g x v w w v := by
   simpa using
-    (DifferentialGeometry.Geometry.IsAlgCurvForm.pair_shear
+    (DifferentialGeometry.Geometry.Curvature.pair_shear
       (mem_algebraicCurvatureTensorSubmodule.mp
         (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x))
       v w 1 c)
@@ -51,7 +50,7 @@ theorem abs_metricRm04StandardAt_le
           (metricRm04At (I := I) (M := M) g x)) *
         (g.inner x v v * g.inner x w w) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have hvv : 0 ≤ g.inner x v v :=
     DifferentialGeometry.metric_inner_self_nonneg
       (I := I) (M := M) g x v
@@ -71,7 +70,7 @@ theorem abs_metricRm04StandardAt_le
         = Real.sqrt (g.inner x v v) ^ 2 * Real.sqrt (g.inner x w w) ^ 2 := by ring
       _ = g.inner x v v * g.inner x w w := by
           rw [Real.sq_sqrt hvv, Real.sq_sqrt hww]
-  have hCS := abs_apply_le_sqrt_normSq0S (I := I) g x 4 basis hON
+  have hCS := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g x 4 basis hON
     (metricRm04At (I := I) (M := M) g x) (vec4 (I := I) v w w v)
   rw [hprod] at hCS
   exact hCS
@@ -90,12 +89,12 @@ theorem sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
   have hN : SectionalBoundedBelowAt (I := I) g y (-N) :=
     DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
       (I := I) (M := M) g y (C := N) le_rfl
-  refine DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt.mono hN ?_
+  refine DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt.mono hN ?_
   dsimp only [N]
   linarith [Real.sqrt_le_sqrt hC]
 
 end Sectional
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric
 
 end

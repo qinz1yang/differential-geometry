@@ -23,7 +23,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private abbrev Amb (n ℓ : ℕ) := EuclideanSpace ℝ (Fin (n + ℓ))
 
@@ -406,7 +406,7 @@ private theorem tiltReal_le_of_subset_scale {n : ℕ} {E : Type*} [NormedAddComm
         rw [div_pow]
         field_simp
 
-private noncomputable def regularityCL₁ : ℝ := 16 * (Analysis.CutoffProfile.derivBound * (8 / 3)) ^ 2
+private noncomputable def regularityCL₁ : ℝ := 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2
 private noncomputable def regularityCL₂ : ℝ := 4
 
 private theorem regularityCL₁_nonneg : 0 ≤ regularityCL₁ := by

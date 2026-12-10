@@ -138,7 +138,7 @@ theorem carrierRechartExample_isRiemannianManifold :
   ⟨inferInstance, inferInstance, inferInstance,
     CarrierRechart.isRiemannianManifold (productModelEquiv 2) carrierRechartExampleDiffeomorph
       (riemannianMetricVectorSpace E3) _ _
-      (fun x w => DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
+      (fun x w => DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner
         (riemannianMetricVectorSpace E3) x w), rfl⟩
 
 end Example

@@ -25,9 +25,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -41,22 +41,22 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
       ∃ eta : ℝ, 0 < eta ∧ eta < 1 ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
           {delta kappa : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
           IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ K0 : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta C1 C2 W.model.basepoint 0,
+          ∀ K0 : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta C1 C2 W.model.basepoint 0,
           (∃ whole R, K0.alternative = CanonicalAlternative.round whole R) →
           Nonempty (CanonicalWitness S D eps (2 * C1) C x t) := by
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2)))
+    (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith only [hCgrad, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant_pos (2 * C2)]
   have hC2pos : 0 < C2 := lt_of_lt_of_le zero_lt_one hC2
   refine ⟨C, (by linarith only [hC4, hC2]), ?_⟩
   intro eps heps hepshalf
@@ -68,7 +68,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   refine ⟨eta, heta, heta1, delta0, lt_min hd (lt_min (by norm_num)
     (lt_min (inv_pos.mpr hE) (sq_pos_of_pos (inv_pos.mpr (by positivity))))), ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hdelta hS hregular K0 hround
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   obtain ⟨whole, R, _⟩ := hround
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
@@ -89,7 +89,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
         rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
         ring
       _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
-  let K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta (2 * C1) C2 W.model.basepoint 0 :=
+  let K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta (2 * C1) C2 W.model.basepoint 0 :=
     K0.enlargeConstants (by linarith only [hC1]) le_rfl
   have hKuniv : K.domain.carrier = univ := hK0univ
   have hKouter : K.domain.carrier ⊆ riemannianBallOf (W.model.S.metric 0)
@@ -156,12 +156,12 @@ theorem exists_windowedModelWitness_canonicalWitness_of_round_model :
       ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
         ∃ delta0 : ℝ, 0 < delta0 ∧
           ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+            [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
             {delta kappa : ℝ} {x : M} {t : ℝ}
             (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
             IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) W.model →
+            IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) W.model →
             Nonempty (CanonicalWitness S D eps C1 C2 x t) := by
   let A := 2 * (Real.pi / Real.sqrt (1 / 6)) + 1
   have hA : 1 ≤ A := by
@@ -182,7 +182,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_round_model :
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   have hwhole : K0.domain.carrier = connectedComponent W.model.basepoint := by
     rw [hK0univ, PreconnectedSpace.connectedComponent_eq_univ]
-  let K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta A 2 W.model.basepoint 0 := {
+  let K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta A 2 W.model.basepoint 0 := {
     K0 with
     alternative := CanonicalAlternative.round hwhole (hK0univ.symm ▸ R)
     volume := by intro hv; cases hv }
@@ -197,8 +197,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -208,8 +208,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem capTubeHasNeckChart_of_heq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps eps' C1 C2 alpha : ℝ} {x : M} {t : ℝ}
     {K : CanonicalWitness S D eps C1 C2 x t} {K' : CanonicalWitness S D eps' C1 C2 x t}
     (heps : eps = eps') (hK : HEq K K') (h : K'.capTubeHasNeckChart alpha) :
@@ -222,8 +222,8 @@ theorem exists_windowed_bufferedCanonical_with_cap_neck_charts_of_round_model
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta0 → IsSolutionOn S D →
         Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -247,13 +247,13 @@ theorem exists_windowed_bufferedCanonical_with_cap_neck_charts_of_round_model
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   have hwhole : K0.domain.carrier = connectedComponent W.model.basepoint := by
     rw [hK0univ, PreconnectedSpace.connectedComponent_eq_univ]
-  let K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta A 2 W.model.basepoint 0 := {
+  let K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eta A 2 W.model.basepoint 0 := {
     K0 with alternative := CanonicalAlternative.round hwhole (hK0univ.symm ▸ R)
             volume := by intro hv; cases hv }
   obtain ⟨K'⟩ := hdelta W hd hS hregular K ⟨hwhole, hK0univ.symm ▸ R, rfl⟩
   have hfalse (cap : LocalCap S D (alpha / 2) x t K'.domain.carrier)
       (hdepth : ∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) : False := by
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y) : False := by
     let j : Fin cap.chain.count := ⟨0, cap.chain.count_pos⟩
     let p := (cap.chain.necks j).center
     have hv : cap.tubeMap (p, 0) ∈ cap.tube := by
@@ -282,8 +282,8 @@ theorem exists_windowed_bufferedCanonical_of_round_model
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta0 → IsSolutionOn S D →
         Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →

@@ -15,7 +15,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -64,7 +64,7 @@ theorem exists_flowStrip (X : LevelField I f) {γ : ℝ → M} (hγ : ContMDiff 
       (DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_compactSupport
         X.Y X.smooth X.compact) x t
   simpa only [Φ] using
-    exists_isInjImmersionOn_flow_of_transverse Φ hΦ hder hγ ht hinj hind
+    Analysis.ODE.Flow.exists_isInjImmersionOn_flow_of_transverse Φ hΦ hder hγ ht hinj hind
 
 theorem exists_flowStrip_zero_iff (X : LevelField I f) {γ : ℝ → M} (hγ : Continuous γ)
     {t₀ t₁ : ℝ} {s : ℕ} {G : M → EuclideanSpace ℝ (Fin s)} {O : Set M} (hO : IsOpen O)
@@ -102,7 +102,7 @@ theorem exists_flowStrip_zero_iff (X : LevelField I f) {γ : ℝ → M} (hγ : C
       (DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_compactSupport
         X.Y X.smooth X.compact) x t
   obtain ⟨η, hη, h⟩ :=
-    exists_forall_flow_eq_zero_iff Φ hΦ X.smooth hder hO hγ hγO hG hG0 htr
+    Analysis.ODE.Flow.exists_forall_flow_eq_zero_iff Φ hΦ X.smooth hder hO hγ hγO hG hG0 htr
   exact ⟨η, hη, fun t ht r hr => h t ht r (abs_lt.mpr hr)⟩
 
 theorem exists_reparamFlowStrip (X : LevelField I f) {γ : ℝ → M}

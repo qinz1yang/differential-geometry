@@ -27,10 +27,10 @@ private theorem incident_iff_mem_of_segment {e s : Finset Ea} (hs : s ∈ 𝒦.c
     {u v : Ea} (huv : ({u, v} : Finset Ea) ∈ 𝒦.complex.faces) (he2 : 1 < e.card)
     (he : convexHull ℝ (e : Set Ea) ⊆ segment ℝ u v) (hus : u ∈ s) :
     Incident e s ↔ v ∈ s := by
-  refine ⟨fun h => ?_, fun hvs => SimplicialComplex.incident_of_subset_segment he hus hvs⟩
+  refine ⟨fun h => ?_, fun hvs => TetraFaces.incident_of_subset_segment he hus hvs⟩
   by_contra hvs
   obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_ne he2 u
-  exact SimplicialComplex.not_incident_of_notMem_right
+  exact TetraFaces.not_incident_of_notMem_right
       hs huv hx (he (subset_convexHull ℝ _ hx)) hxu hvs h
 
 open Classical in
@@ -91,7 +91,7 @@ theorem CutFrame.exists_patchEnum_of_vertex
     obtain ⟨z, hz, hza⟩ := Finset.exists_mem_ne (hcard2 e) a
     have hz1 := he (subset_convexHull ℝ _ hz)
     have hz2 : z ∈ segment ℝ a y := he' (by rw [← hee]; exact subset_convexHull ℝ _ hz)
-    exact hza (SimplicialComplex.segment_inter_segment_subset_singleton ht ha hx hy hxy ⟨hz1, hz2⟩)
+    exact hza (TetraClaws.segment_inter_segment_subset_singleton ht ha hx hy hxy ⟨hz1, hz2⟩)
   let sabd : SimplexIndex 𝒦 3 := ⟨{a, b, d}, hface ha hb hd hab had hbd⟩
   let sabc : SimplexIndex 𝒦 3 := ⟨{a, b, c}, hface ha hb hc hab hac hbc⟩
   let sacd : SimplexIndex 𝒦 3 := ⟨{a, c, d}, hface ha hc hd hac had hcd⟩
@@ -193,7 +193,7 @@ theorem CutFrame.exists_patchEnum_of_vertex
       h | h | h | h
     · exact ⟨2, Subtype.ext h⟩
     · exact ⟨1, Subtype.ext h⟩
-    · refine absurd hws (SimplicialComplex.not_incident_of_notMem_left s.2.1 hvert
+    · refine absurd hws (TetraFaces.not_incident_of_notMem_left s.2.1 hvert
         (by rw [hwa]; exact Finset.mem_singleton_self a) ?_)
       rw [h]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
@@ -203,7 +203,7 @@ theorem CutFrame.exists_patchEnum_of_vertex
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
       exists_segment_of_incident_edgeIndex hsub hmap ht e he
     have hax : a ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hae)
-    have ha' := SimplicialComplex.mem_convexHull_inter_of_mem_segment hvert (hpair hx hy) hax
+    have ha' := TetraFaces.mem_convexHull_inter_of_mem_segment hvert (hpair hx hy) hax
       (by rw [Finset.coe_singleton, convexHull_singleton]; exact mem_singleton a)
     have hay : a = x ∨ a = y := by
       by_contra hne
@@ -357,7 +357,7 @@ theorem CutFrame.exists_patchEnum_of_edge
     · exact hcd h'
   have hinc_all : ∀ i < n, ∀ s : Finset Ea, a ∈ s → b ∈ s → Incident (ev i).1 s :=
     fun i hi s has hbs =>
-      SimplicialComplex.incident_of_subset_segment (hevseg i hi) has hbs
+      TetraFaces.incident_of_subset_segment (hevseg i hi) has hbs
   refine ⟨![sabc, sabd], ![ev j, ev (j + 1)], fun k => ?_, fun k => ?_, fun k => ?_,
     fun i' j' hij => ?_, fun i' j' hij => ?_, fun k l => ?_, fun s hs hws => ?_,
     fun e he hwe => ?_⟩
@@ -389,13 +389,13 @@ theorem CutFrame.exists_patchEnum_of_edge
         (by decide)
   · rcases simplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
-    · refine absurd hws (SimplicialComplex.not_incident_of_notMem_right
+    · refine absurd hws (TetraFaces.not_incident_of_notMem_right
       s.2.1 (hpair ha hb) hpw hp hpa ?_)
       rw [h]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
       exact ⟨hab.symm, hbc, hbd⟩
     · exact ⟨0, Subtype.ext h⟩
-    · refine absurd hws (SimplicialComplex.not_incident_of_notMem_right
+    · refine absurd hws (TetraFaces.not_incident_of_notMem_right
       s.2.1 (hpair hb ha) hpw
         (by rw [segment_symm]; exact hp) hpb ?_)
       rw [h]
@@ -407,7 +407,7 @@ theorem CutFrame.exists_patchEnum_of_edge
       exists_segment_of_incident_edgeIndex hsub hmap ht e he
     have hpxy : p ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hpe)
     have hpc :=
-      SimplicialComplex.segment_inter_segment_subset (hpair hx hy) (hpair ha hb) ⟨hpxy, hp⟩
+      TetraClaws.segment_inter_segment_subset (hpair hx hy) (hpair ha hb) ⟨hpxy, hp⟩
     have hax := eq_or_eq_of_mem_pair_inter_convexHull hpc hpb
     rw [Set.pair_comm a b] at hpc
     have hbx := eq_or_eq_of_mem_pair_inter_convexHull hpc hpa

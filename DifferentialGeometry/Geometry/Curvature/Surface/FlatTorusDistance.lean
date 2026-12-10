@@ -53,8 +53,8 @@ section Paths
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
@@ -143,8 +143,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
@@ -220,12 +220,12 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     change Gf (cov (y + w)) (mfderiv 𝓘(ℝ, E) I cov (y + w)) =
       Gf (cov y) (mfderiv 𝓘(ℝ, E) I cov y)
     exact congrArg₂ Gf (hw y) h2
-  have hflatB : ∀ y, DifferentialGeometry.Analysis.coefficientSectional B y v₁ v₂ = 0 := by
+  have hflatB : ∀ y, DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional B y v₁ v₂ = 0 := by
     intro y
     exact (sectionalCurvature_comp_eq_coefficientSectional k hn (by decide) (hcov y)
       v₁ v₂).symm.trans (hflat _ _ _)
   obtain ⟨φ, φ', l₁, l₂, K, hφ, hφc, hin, hK, h₁, h₂⟩ :=
-    DifferentialGeometry.Analysis.exists_developing_of_periodic_flat' hE hB hsymm hpos hli
+    DifferentialGeometry.Geometry.Curvature.Surface.exists_developing_of_periodic_flat' hE hB hsymm hpos hli
       (hperB hper₁) (hperB hper₂) hflatB
   have hφC1 : ContDiff ℝ 1 φ := by
     refine contDiff_one_iff_fderiv.mpr ⟨fun y => (hφ y).differentiableAt, ?_⟩
@@ -244,7 +244,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
   have hsymmlat : ∀ (n₁ n₂ : ℤ) w,
       φ.symm (w + (n₁ • l₁ + n₂ • l₂)) = φ.symm w + (n₁ • v₁ + n₂ • v₂) := by
     intro n₁ n₂ w
-    rw [φ.symm_apply_eq, DifferentialGeometry.Analysis.apply_add_lattice h₁ h₂,
+    rw [φ.symm_apply_eq, DifferentialGeometry.Geometry.Curvature.Surface.apply_add_lattice h₁ h₂,
       φ.apply_symm_apply]
   have hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w := by
     intro w l hl
@@ -255,7 +255,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     obtain ⟨n₁, n₂, hn⟩ := hfib _ _ h
     refine mem_sup_zmultiples_iff.mpr ⟨n₁, n₂, ?_⟩
     have := congrArg φ hn
-    rw [φ.apply_symm_apply, DifferentialGeometry.Analysis.apply_add_lattice h₁ h₂,
+    rw [φ.apply_symm_apply, DifferentialGeometry.Geometry.Curvature.Surface.apply_add_lattice h₁ h₂,
       φ.apply_symm_apply] at this
     exact sub_eq_iff_eq_add.mpr (this.trans (add_comm _ _))
   have hsurjΨ : Surjective Ψ := by
@@ -269,7 +269,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
   have hcov1 : ∀ y, IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 cov y := by
     intro y
     obtain ⟨Φ, hx, heq⟩ := hcov y
-    exact ⟨DifferentialGeometry.PartialDiffeomorph.ofLE Φ (by decide), hx, heq⟩
+    exact ⟨DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ (by decide), hx, heq⟩
   have hloc : IsLocalDiffeomorph 𝓘(ℝ, ℂ) I 1 Ψ := fun w =>
     (Dφ.isLocalDiffeomorph w).comp (hg := hcov1 _)
   have hiso : ∀ (w : ℂ) (h : TangentSpace 𝓘(ℝ, ℂ) w),
@@ -306,13 +306,13 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       _ = ‖h‖ₑ := by rw [ofReal_norm, eNorm_tangentSpace_vectorSpace]; rfl
   have hcont : Continuous Ψ := hloc.contMDiff.continuous
   have hopen : IsOpenMap Ψ := hloc.isLocalHomeomorph.isOpenMap
-  obtain ⟨μ, hμ, hgap⟩ := DifferentialGeometry.Analysis.exists_lattice_gap hE hli hφ hK h₁ h₂
+  obtain ⟨μ, hμ, hgap⟩ := DifferentialGeometry.Geometry.Curvature.Surface.exists_lattice_gap hE hli hφ hK h₁ h₂
   have hgapΛ : ∀ l ∈ Λ, l ≠ 0 → μ ≤ ‖l‖ := by
     intro l hl hne
     obtain ⟨n₁, n₂, rfl⟩ := mem_sup_zmultiples_iff.mp hl
     exact hgap n₁ n₂ hne
   have hcovering : IsCoveringMap Ψ :=
-    DifferentialGeometry.Analysis.isCoveringMap_of_lattice_quotient hcont hopen hsurjΨ hinv
+    DifferentialGeometry.Geometry.Curvature.Surface.isCoveringMap_of_lattice_quotient hcont hopen hsurjΨ hinv
       hfibΨ hμ hgapΛ
   have hleE : ∀ w w', edist (Ψ w) (Ψ w') ≤ edist w w' := fun w w' => by
     exact (IsRiemannianManifold.out (I := I) (Ψ w) (Ψ w')).le.trans
@@ -322,7 +322,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     have := hleE w w'
     rwa [edist_dist, edist_dist, ENNReal.ofReal_le_ofReal_iff dist_nonneg] at this
   refine ⟨Ψ, Λ, hsurjΨ, hinv, hfibΨ, hle, fun w w' => ?_⟩
-  obtain ⟨m, hm⟩ := DifferentialGeometry.Analysis.exists_lattice_min hE hli hφ hK h₁ h₂ (w - w')
+  obtain ⟨m, hm⟩ := DifferentialGeometry.Geometry.Curvature.Surface.exists_lattice_min hE hli hφ hK h₁ h₂ (w - w')
   have hw''Λ : m.1 • l₁ + m.2 • l₂ ∈ Λ := mem_sup_zmultiples_iff.mpr ⟨m.1, m.2, rfl⟩
   refine ⟨w' + (m.1 • l₁ + m.2 • l₂), hinv w' _ hw''Λ, le_antisymm ?_ ?_⟩
   · exact (hinv w' _ hw''Λ) ▸ hle w (w' + (m.1 • l₁ + m.2 • l₂))

@@ -17,7 +17,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -33,26 +32,26 @@ end ProductCurve
 private theorem ramp_angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
     c.angle g lambda x t ^ 2 ≤ 1 := by
   rcases eq_or_ne (c.speed g lambda x t) 0 with h0 | h0
   · have hang : c.angle g lambda x t = 0 := by
-      rw [ProductCurve.angle_eq c g lambda x t, h0]
+      rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle_eq c g lambda x t, h0]
       simp
     rw [hang]
     norm_num
   · have hang : c.angle g lambda x t * c.speed g lambda x t =
         lambda * deriv (fun z => c.y z t) x := by
-      rw [ProductCurve.angle_eq c g lambda x t]
+      rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle_eq c g lambda x t]
       field_simp
     have hsp2 : c.speed g lambda x t ^ 2 =
         c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
-      Real.sq_sqrt (ProductCurve.inner_X_self_nonneg c g lambda x t)
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner_X_self_nonneg c g lambda x t)
     have hinner : c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
         (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
             (c.projection.X (I := I) x t) +
           lambda ^ 2 * deriv (fun z => c.y z t) x ^ 2 :=
-      ProductCurve.inner_X_self c g lambda x t
+      DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner_X_self c g lambda x t
     have hsq : (c.angle g lambda x t * c.speed g lambda x t) ^ 2 ≤
         c.speed g lambda x t ^ 2 := by
       rw [hang, mul_pow, hsp2, hinner]
@@ -68,15 +67,15 @@ private theorem ramp_angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedS
 private theorem ramp_speed_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.ImmersedOn (I := I) J)
     {x t : ℝ} (ht : t ∈ J) : 0 < c.speed g lambda x t := by
   have hX : c.X (I := I) x t ≠ 0 := hc x t ht
-  rw [ProductCurve.speed, Real.sqrt_pos, ProductCurve.inner_X_self]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, Real.sqrt_pos, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner_X_self]
   rcases eq_or_ne (c.projection.X (I := I) x t) 0 with h | h
   · have hdy : deriv (fun z => c.y z t) x ≠ 0 := by
       intro hd
-      exact hX (by simp [ProductCurve.X, h, hd])
+      exact hX (by simp [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.X, h, hd])
     have hprod : 0 < lambda ^ 2 * deriv (fun z => c.y z t) x ^ 2 :=
       mul_pos (pow_pos hlambda 2) (sq_pos_of_ne_zero hdy)
     have hzero : (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
@@ -90,7 +89,7 @@ private theorem ramp_speed_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 private theorem ramp_deriv_y_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.IsSolutionOn g lambda J)
     {x t : ℝ} (ht : t ∈ J) (hangle : 0 < c.angle g lambda x t) :
     0 < deriv (fun z => c.y z t) x := by
@@ -98,7 +97,7 @@ private theorem ramp_deriv_y_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
     ramp_speed_pos c g lambda hlambda hc.immersed ht
   have key : deriv (fun z => c.y z t) x =
       c.angle g lambda x t * c.speed g lambda x t / lambda := by
-    rw [ProductCurve.angle_eq c g lambda x t]
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle_eq c g lambda x t]
     field_simp
   rw [key]
   exact div_pos (mul_pos hangle hsp) hlambda
@@ -106,7 +105,7 @@ private theorem ramp_deriv_y_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
 private theorem ramp_degree_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {s v t : ℝ} (ht : t ∈ Icc s v)
     (hc : c.IsSolutionOn g lambda (Icc s v))
     (hangle : ∀ x t, t ∈ Icc s v → 0 < c.angle g lambda x t) :
@@ -123,19 +122,19 @@ private theorem ramp_slice_continuous {E : Type*} [NormedAddCommGroup E] [Normed
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) {J : Set ℝ} (hc : c.IsSolutionOn g lambda J) {t : ℝ} (ht : t ∈ J) :
-    Continuous (fun z : Surgery.Topology.Circle => c.map z t) := by
-  let f : ℝ → M × Surgery.Topology.Circle := fun x => c.map (x : Surgery.Topology.Circle) t
+    Continuous (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => c.map z t) := by
+  let f : ℝ → M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle := fun x => c.map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t
   have hfperiod : f 0 = f (0 + 1) := by
     simp only [f, zero_add, AddCircle.coe_zero, AddCircle.coe_period]
   have hproj : ContinuousOn (fun x : ℝ => c.projection.lift x t) (Icc (0:ℝ) (0 + 1)) :=
-    (CurveMap.space_slice_contMDiffOn (I := I) c.projection J hc.smooth.1 t ht).continuousOn.mono
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.space_slice_contMDiffOn (I := I) c.projection J hc.smooth.1 t ht).continuousOn.mono
       (fun x _ => mem_univ x)
   have hy : ContinuousOn (fun x : ℝ => c.y x t) (Icc (0:ℝ) (0 + 1)) := by
-    have h := (slice_slice_contDiffOn c ht hc.smooth.2).continuousOn
+    have h := (DifferentialGeometry.Geometry.Flow.CurveShortening.slice_slice_contDiffOn c ht hc.smooth.2).continuousOn
     exact h.mono (fun x _ => mem_univ x)
-  have hyc : ContinuousOn (fun x : ℝ => (c.y x t : Surgery.Topology.Circle))
+  have hyc : ContinuousOn (fun x : ℝ => (c.y x t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (Icc (0:ℝ) (0 + 1)) :=
     (AddCircle.continuous_mk' (1:ℝ)).comp_continuousOn hy
   have hf : ContinuousOn f (Icc (0:ℝ) (0 + 1)) := by
@@ -146,27 +145,27 @@ private theorem ramp_slice_continuous {E : Type*} [NormedAddCommGroup E] [Normed
   have hlift := AddCircle.liftIco_continuous (p := (1:ℝ)) (a := (0:ℝ)) hfperiod hf
   refine hlift.congr ?_
   intro z
-  have hz : z = ((AddCircle.equivIco (1:ℝ) 0 z).val : Surgery.Topology.Circle) :=
+  have hz : z = ((AddCircle.equivIco (1:ℝ) 0 z).val : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
     (AddCircle.coe_equivIco (p := (1:ℝ)) (a := (0:ℝ)) (y := z)).symm
   rw [hz, AddCircle.liftIco_coe_apply (AddCircle.equivIco (1:ℝ) 0 z).coe_prop]
 
 private theorem ramp_slice_injective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.IsSolutionOn g lambda J)
     (hangle : ∀ x t, t ∈ J → 0 < c.angle g lambda x t) (hdegree : c.degree = 1)
     {t : ℝ} (ht : t ∈ J) :
-    Function.Injective (fun z : Surgery.Topology.Circle => c.map z t) := by
+    Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => c.map z t) := by
   have hmono : StrictMono (fun x : ℝ => c.y x t) :=
     strictMono_of_deriv_pos (fun x => ramp_deriv_y_pos c g lambda hlambda hc ht (hangle x t ht))
   intro z₁ z₂ hz
   obtain ⟨x₁, hx₁I, hx₁⟩ := AddCircle.eq_coe_Ico (p := (1 : ℝ)) z₁
   obtain ⟨x₂, hx₂I, hx₂⟩ := AddCircle.eq_coe_Ico (p := (1 : ℝ)) z₂
-  have hsecond : (c.y x₁ t : Surgery.Topology.Circle) = (c.y x₂ t : Surgery.Topology.Circle) := by
+  have hsecond : (c.y x₁ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (c.y x₂ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
     rw [c.lift_eq x₁ t, c.lift_eq x₂ t, hx₁, hx₂]
     exact congrArg Prod.snd hz
-  have hsub : ((c.y x₁ t - c.y x₂ t : ℝ) : Surgery.Topology.Circle) = 0 := by
+  have hsub : ((c.y x₁ t - c.y x₂ t : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := by
     rw [AddCircle.coe_sub, hsecond, sub_self]
   rw [AddCircle.coe_eq_zero_iff] at hsub
   obtain ⟨n, hn⟩ := hsub
@@ -203,43 +202,43 @@ private theorem ramp_slice_injective {E : Type*} [NormedAddCommGroup E] [NormedS
 private theorem ramp_slice_isEmbedding {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.IsSolutionOn g lambda J)
     (hangle : ∀ x t, t ∈ J → 0 < c.angle g lambda x t) (hdegree : c.degree = 1)
     {t : ℝ} (ht : t ∈ J) :
-    Topology.IsEmbedding (fun z : Surgery.Topology.Circle => c.map z t) :=
+    Topology.IsEmbedding (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => c.map z t) :=
   (Continuous.isClosedEmbedding (ramp_slice_continuous c g lambda hc ht)
     (ramp_slice_injective c g lambda hlambda hc hangle hdegree ht)).isEmbedding
 
 private theorem productEmbeddedCoordinates_congr {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
-    {d d' : ProductCurve M} (h : ∀ z t, t ∈ J → d.map z t = d'.map z t) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
+    {d d' : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M} (h : ∀ z t, t ∈ J → d.map z t = d'.map z t) :
     ∀ x t, t ∈ J →
-      productEmbeddedCoordinates e d x t = productEmbeddedCoordinates e d' x t := by
+      DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d x t = DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d' x t := by
   intro x t ht
-  have hm := h (x : Surgery.Topology.Circle) t ht
-  simp only [productEmbeddedCoordinates, ProductCurve.projection, CurveMap.lift]
+  have hm := h (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.projection, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.lift]
   rw [hm]
 
 private theorem productCylinder_generateFrom_congr {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
-    {d d' : ProductCurve M} (h : ∀ z t, t ∈ J → d.map z t = d'.map z t) :
-    ∀ s ∈ {U | ∃ c : ProductCurve M, ∃ m : ℕ, ∃ ε : ℝ,
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
+    {d d' : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M} (h : ∀ z t, t ∈ J → d.map z t = d'.map z t) :
+    ∀ s ∈ {U | ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, ∃ m : ℕ, ∃ ε : ℝ,
       0 < ε ∧ U = {d | ∃ ρ : ℝ, ρ < ε ∧ ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
-        ‖iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e d q.1 q.2)
+        ‖iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d q.1 q.2)
             (univ ×ˢ J) p -
-          iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e c q.1 q.2)
+          iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e c q.1 q.2)
             (univ ×ˢ J) p‖ ≤ ρ}},
     d ∈ s ↔ d' ∈ s := by
   rintro s ⟨c, m, ε, hε, rfl⟩
   have hjet : ∀ p ∈ (Icc (0 : ℝ) 1 ×ˢ J),
-      iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e d q.1 q.2)
+      iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d q.1 q.2)
           (univ ×ˢ J) p =
-        iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e d' q.1 q.2)
+        iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d' q.1 q.2)
           (univ ×ˢ J) p := fun p hp =>
     iteratedFDerivWithin_congr
       (s := (univ : Set ℝ) ×ˢ J)
@@ -252,21 +251,21 @@ private theorem productCylinder_generateFrom_congr {E : Type*} [NormedAddCommGro
 private theorem productCylinder_continuousAt_congr {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
-    {P : Type*} [TopologicalSpace P] {f g : P → ProductCurve M} {p : P}
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) {J : Set ℝ}
+    {P : Type*} [TopologicalSpace P] {f g : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M} {p : P}
     (h : ∀ᶠ q in 𝓝 p, ∀ z t, t ∈ J → (f q).map z t = (g q).map z t)
-    (hg : @ContinuousAt P (ProductCurve M) inferInstance
-      (smoothProductCylinderTopology e J) g p) :
-    @ContinuousAt P (ProductCurve M) inferInstance
-      (smoothProductCylinderTopology e J) f p := by
+    (hg : @ContinuousAt P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e J) g p) :
+    @ContinuousAt P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e J) f p := by
   simp only [ContinuousAt, TopologicalSpace.tendsto_nhds_generateFrom_iff] at hg ⊢
   rintro s ⟨c, m, ε, hε, rfl⟩ hfs
   have hp_eq : ∀ z t, t ∈ J → (f p).map z t = (g p).map z t :=
     fun z t ht => h.self_of_nhds z t ht
   have hgs : g p ∈ {d | ∃ ρ : ℝ, ρ < ε ∧ ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
-      ‖iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e d q.1 q.2)
+      ‖iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e d q.1 q.2)
           (univ ×ˢ J) p -
-        iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => productEmbeddedCoordinates e c q.1 q.2)
+        iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.CurveShortening.productEmbeddedCoordinates e c q.1 q.2)
           (univ ×ˢ J) p‖ ≤ ρ} :=
     ((productCylinder_generateFrom_congr e hp_eq) _ ⟨c, m, ε, hε, rfl⟩).mp hfs
   filter_upwards [hg _ ⟨c, m, ε, hε, rfl⟩ hgs, h] with q hq hqeq
@@ -290,16 +289,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hNonempty : Nonempty M] [hBoundary : I.Boundaryless]
 
-variable {D : RealTimeInterval} {a b s v : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
 structure RampAngleInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda s v : ℝ) where
-  pde : ∀ (c : ProductCurve M) (u₀ : ℝ), 0 < u₀ →
+  pde : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (u₀ : ℝ), 0 < u₀ →
     c.IsSolutionOn B.family.metric lambda (Icc s v) →
     (∀ x, u₀ ≤ c.angle B.family.metric lambda x s) →
     ∀ x t, t ∈ Icc s v →
@@ -308,7 +307,7 @@ structure RampAngleInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
           (c.angle B.family.metric lambda)) x t +
           (c.curvatureSq B.family.metric lambda x t + c.ricciTangent B.family lambda x t) *
             c.angle B.family.metric lambda x t
-  comparison : ∀ (c : ProductCurve M) (u₀ : ℝ), 0 < u₀ →
+  comparison : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (u₀ : ℝ), 0 < u₀ →
     c.IsSolutionOn B.family.metric lambda (Icc s v) →
     (∀ x, u₀ ≤ c.angle B.family.metric lambda x s) →
     ∀ x t, t ∈ Icc s v →
@@ -319,12 +318,12 @@ structure RampCurvatureInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (J : Set ℝ) where
-  slice_continuous_at_start : ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+  slice_continuous_at_start : ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
     c.IsRampOn B.family.metric lambda {a} →
       Continuous (fun x : ℝ => c.angle B.family.metric lambda x a)
-  curvature_envelope : ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+  curvature_envelope : ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
     c.IsRampOn B.family.metric lambda {a} →
       ∀ x t, t ∈ J → c.curvature B.family.metric lambda x t ≤
         c.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t
@@ -334,17 +333,17 @@ structure RampExistenceInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) where
-  exists_solution : ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
+  exists_solution : ∀ c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
-    ∃ c : ProductCurve M,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c.IsSolutionOn B.family.metric lambda (Icc a b) ∧
       c.IsRampOn B.family.metric lambda (Icc a b) ∧
       (∀ z, c.map z a = c₀.map z a) ∧
       (∀ x t, t ∈ Icc a b → c.curvature B.family.metric lambda x t ≤
         c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t)
-  unique : ∀ (c₀ c d : ProductCurve M),
+  unique : ∀ (c₀ c d : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     c.IsSolutionOn B.family.metric lambda (Icc a b) →
     d.IsSolutionOn B.family.metric lambda (Icc a b) →
     (∀ z, c.map z a = c₀.map z a) → (∀ z, d.map z a = c₀.map z a) →
@@ -355,21 +354,21 @@ structure RampFamilyInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ} {N : ℕ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} {N : ℕ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) where
-  local_dependence : ∀ (c₀ : ProductCurve M) (hs₀ : c₀.SmoothOn (I := I) {a})
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) where
+  local_dependence : ∀ (c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hs₀ : c₀.SmoothOn (I := I) {a})
       (hr₀ : c₀.IsRampOn B.family.metric lambda {a}),
-    letI := smoothProductInitialTopology e a
-    ∃ sol : (c : ProductCurve M) → c.SmoothOn (I := I) {a} →
-        c.IsRampOn B.family.metric lambda {a} → ProductCurve M,
+    letI := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
+    ∃ sol : (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) → c.SmoothOn (I := I) {a} →
+        c.IsRampOn B.family.metric lambda {a} → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       @ContinuousAt
-        {c : ProductCurve M // c.SmoothOn (I := I) {a} ∧
+        {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M // c.SmoothOn (I := I) {a} ∧
           c.IsRampOn B.family.metric lambda {a}}
-        (ProductCurve M) inferInstance
-        (smoothProductCylinderTopology e (Icc a b))
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b))
         (fun d => sol d.1 d.2.1 d.2.2) ⟨c₀, hs₀, hr₀⟩ ∧
-      ∀ (c : ProductCurve M) (hs : c.SmoothOn (I := I) {a})
+      ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hs : c.SmoothOn (I := I) {a})
         (hr : c.IsRampOn B.family.metric lambda {a}),
         (sol c hs hr).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (sol c hs hr).IsRampOn B.family.metric lambda (Icc a b) ∧
@@ -380,7 +379,7 @@ include hT2 hCompact hNonempty hBoundary
 omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v)
-    (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (u₀ : ℝ) (hu₀ : 0 < u₀) (hinit : ∀ x, u₀ ≤ c.angle B.family.metric lambda x s)
     (K : RampAngleInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda s v) :
     (∀ x t, t ∈ Icc s v →
@@ -404,7 +403,7 @@ theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
       (abs_le.mp ((sq_le_one_iff_abs_le_one _).mp
         (ramp_angle_sq_le_one c B.family.metric lambda x t))).2⟩
   · intro t ht
-    exact productCurve_integral_angle c B.family.metric lambda hlambda hc ht
+    exact DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_integral_angle c B.family.metric lambda hlambda hc ht
   · exact ramp_degree_pos c B.family.metric lambda hlambda ⟨le_rfl, hsv.le⟩ hc hpos
   · intro hdeg t ht
     exact ramp_slice_isEmbedding c B.family.metric lambda hlambda hc hpos hdeg ht
@@ -413,30 +412,30 @@ omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] 
 theorem ramp_curvature_bound (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
     (J : Set ℝ)
-    (c : ProductCurve M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
     (hc : c.IsSolutionOn B.family.metric lambda J)
     (hramp : c.IsRampOn B.family.metric lambda {a})
     (K : RampCurvatureInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda J) :
     0 < c.initialMinAngle B.family.metric lambda a ∧
       ∀ x t, t ∈ J → c.curvature B.family.metric lambda x t ≤
         c.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t := by
-  exact ⟨ramp_initialMinAngle_pos c B.family.metric lambda a
+  exact ⟨DifferentialGeometry.Geometry.Flow.CurveShortening.ramp_initialMinAngle_pos c B.family.metric lambda a
       (K.slice_continuous_at_start c hc hramp) hramp,
     K.curvature_envelope c hc hramp⟩
 
 omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
-    (c₀ : ProductCurve M) (hsmooth : c₀.SmoothOn (I := I) {a})
+    (c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hsmooth : c₀.SmoothOn (I := I) {a})
     (hramp : c₀.IsRampOn B.family.metric lambda {a})
     (K : RampExistenceInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda) :
-    ∃ c : ProductCurve M,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c.IsSolutionOn B.family.metric lambda (Icc a b) ∧
       c.IsRampOn B.family.metric lambda (Icc a b) ∧
       (∀ z, c.map z a = c₀.map z a) ∧
       (∀ x t, t ∈ Icc a b → c.curvature B.family.metric lambda x t ≤
         c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t) ∧
-      (∀ d : ProductCurve M, d.IsSolutionOn B.family.metric lambda (Icc a b) →
+      (∀ d : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, d.IsSolutionOn B.family.metric lambda (Icc a b) →
         (∀ z, d.map z a = c₀.map z a) →
         ∀ z t, t ∈ Icc a b → d.map z t = c.map z t) := by
   obtain ⟨c, hsol, hramp', hinit, hcurv⟩ := K.exists_solution c₀ hsmooth hramp
@@ -446,68 +445,68 @@ theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
 omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_family (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    {P : Type*} [TopologicalSpace P] (initial : P → ProductCurve M)
-    (hcontinuous : @Continuous P (ProductCurve M) inferInstance
-      (smoothProductInitialTopology e a) initial)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {P : Type*} [TopologicalSpace P] (initial : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
+    (hcontinuous : @Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) initial)
     (hsmooth : ∀ p, (initial p).SmoothOn (I := I) {a})
     (hramp : ∀ p, (initial p).IsRampOn B.family.metric lambda {a})
     (K : RampExistenceInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda)
     (L : RampFamilyInput (I := I) (M := M) (D := D) (a := a) (b := b) (N := N) B lambda e) :
-    ∃ solutions : P → ProductCurve M,
-      (@Continuous P (ProductCurve M) inferInstance
-        (smoothProductCylinderTopology e (Icc a b)) solutions) ∧
+    ∃ solutions : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
+      (@Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions) ∧
       ∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
         (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
         ∀ z, (solutions p).map z a = (initial p).map z a :=
-  letI instInit : TopologicalSpace (ProductCurve M) := smoothProductInitialTopology e a
+  letI instInit : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
   by
   classical
-  have hdata : ∀ p : P, ∃ sol : (c : ProductCurve M) → c.SmoothOn (I := I) {a} →
-        c.IsRampOn B.family.metric lambda {a} → ProductCurve M,
+  have hdata : ∀ p : P, ∃ sol : (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) → c.SmoothOn (I := I) {a} →
+        c.IsRampOn B.family.metric lambda {a} → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       @ContinuousAt
-        {c : ProductCurve M // c.SmoothOn (I := I) {a} ∧
+        {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M // c.SmoothOn (I := I) {a} ∧
           c.IsRampOn B.family.metric lambda {a}}
-        (ProductCurve M) inferInstance
-        (smoothProductCylinderTopology e (Icc a b))
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b))
         (fun d => sol d.1 d.2.1 d.2.2) ⟨initial p, hsmooth p, hramp p⟩ ∧
-      ∀ (c : ProductCurve M) (hs : c.SmoothOn (I := I) {a})
+      ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hs : c.SmoothOn (I := I) {a})
         (hr : c.IsRampOn B.family.metric lambda {a}),
         (sol c hs hr).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (sol c hs hr).IsRampOn B.family.metric lambda (Icc a b) ∧
           ∀ z, (sol c hs hr).map z a = c.map z a :=
     fun p => L.local_dependence (initial p) (hsmooth p) (hramp p)
-  let S : P → (c : ProductCurve M) → c.SmoothOn (I := I) {a} →
-      c.IsRampOn B.family.metric lambda {a} → ProductCurve M := fun p => Classical.choose (hdata p)
+  let S : P → (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) → c.SmoothOn (I := I) {a} →
+      c.IsRampOn B.family.metric lambda {a} → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M := fun p => Classical.choose (hdata p)
   have hS : ∀ p : P, @ContinuousAt
-        {c : ProductCurve M // c.SmoothOn (I := I) {a} ∧
+        {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M // c.SmoothOn (I := I) {a} ∧
           c.IsRampOn B.family.metric lambda {a}}
-        (ProductCurve M) inferInstance
-        (smoothProductCylinderTopology e (Icc a b))
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b))
         (fun d => S p d.1 d.2.1 d.2.2) ⟨initial p, hsmooth p, hramp p⟩ ∧
-      ∀ (c : ProductCurve M) (hs : c.SmoothOn (I := I) {a})
+      ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hs : c.SmoothOn (I := I) {a})
         (hr : c.IsRampOn B.family.metric lambda {a}),
         (S p c hs hr).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (S p c hs hr).IsRampOn B.family.metric lambda (Icc a b) ∧
           ∀ z, (S p c hs hr).map z a = c.map z a :=
     fun p => Classical.choose_spec (hdata p)
-  let solutions : P → ProductCurve M := fun p => S p (initial p) (hsmooth p) (hramp p)
+  let solutions : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M := fun p => S p (initial p) (hsmooth p) (hramp p)
   refine ⟨solutions, ?_, ?_⟩
-  · refine (@continuous_iff_continuousAt P (ProductCurve M) inferInstance
-      (smoothProductCylinderTopology e (Icc a b)) (f := solutions)).mpr ?_
+  · refine (@continuous_iff_continuousAt P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) (f := solutions)).mpr ?_
     intro p₀
     have hψ : @ContinuousAt P
-        {c : ProductCurve M // c.SmoothOn (I := I) {a} ∧
+        {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M // c.SmoothOn (I := I) {a} ∧
           c.IsRampOn B.family.metric lambda {a}} inferInstance inferInstance
         (fun p => (⟨initial p, hsmooth p, hramp p⟩ :
-          {c : ProductCurve M // c.SmoothOn (I := I) {a} ∧
+          {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M // c.SmoothOn (I := I) {a} ∧
             c.IsRampOn B.family.metric lambda {a}})) p₀ :=
       (hcontinuous.subtype_mk (fun p => ⟨hsmooth p, hramp p⟩)).continuousAt
-    have hcand : @ContinuousAt P (ProductCurve M) inferInstance
-        (smoothProductCylinderTopology e (Icc a b))
+    have hcand : @ContinuousAt P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b))
         (fun p => S p₀ (initial p) (hsmooth p) (hramp p)) p₀ :=
       continuousAt_comp (inferInstance : TopologicalSpace P) inferInstance
-        (smoothProductCylinderTopology e (Icc a b)) (hS p₀).1 hψ
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) (hS p₀).1 hψ
     refine productCylinder_continuousAt_congr e ?_ hcand
     filter_upwards with p
     intro z t ht

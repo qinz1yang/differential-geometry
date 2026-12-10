@@ -19,10 +19,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -35,15 +35,15 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientBundle : RiemannianBundle (fun x : N => TangentSpace J x)]
   [ambientDistance : PseudoEMetricSpace N] [ambientComplete : CompleteSpace N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_boundary_ambient_alive_radius [ambientRiemannian : IsRiemannianManifold J N]
     [ambientMetricContinuous : IsContinuousRiemannianBundle E (fun x : N => TangentSpace J x)]
     (g : SmoothRiemannianMetric J N) (hEnorm : IsMetricNorm g) (p : N) :
     ∃ r : ℝ, 0 < r ∧ ∀ u : TangentSpace J p, g.inner p u u = 1 →
       ∀ t ∈ Ioo (0 : ℝ) r,
         t ∈ boundaryRayDomain g p (intrinsicGeodesic g hEnorm p u) := by
-  obtain ⟨r, hr, hdist⟩ := radial_riemannianEDist_eq_of_small g hEnorm p
+  obtain ⟨r, hr, hdist⟩ := Exponential.radial_riemannianEDist_eq_of_small g hEnorm p
   refine ⟨r, hr, ?_⟩
   intro u hu t ht
   let T : ℝ := (t + r) / 2
@@ -58,22 +58,22 @@ theorem exists_boundary_ambient_alive_radius [ambientRiemannian : IsRiemannianMa
   exact hh
 
 omit ambientTangentT2 in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundary_ambient_ray_no_conjugate [ambientRiemannian : IsRiemannianManifold J N]
     [ambientMetricContinuous : IsContinuousRiemannianBundle E (fun x : N => TangentSpace J x)]
     (g : SmoothRiemannianMetric J N) (hEnorm : IsMetricNorm g) (p : N)
     (u : TangentSpace J p) (hunit : g.inner p u u = 1) (t : ℝ)
     (ht : t ∈ boundaryRayDomain g p (intrinsicGeodesic g hEnorm p u)) :
-    ¬ IsConjVec g hEnorm p ((t • u : TangentSpace J p) : E) := by
+    ¬ ConjugatePoint.IsConjVec g hEnorm p ((t • u : TangentSpace J p) : E) := by
   obtain ⟨htpos, T, htT, hprefix⟩ := ht
   have hT : 0 < T := htpos.trans htT
   have hlength : riemannianEDist J p (intrinsicGeodesic g hEnorm p u T) =
       ENNReal.ofReal T := by
     rw [← riemannianEDistOf_eq_riemannianEDist g hEnorm]
     exact (hprefix T ⟨hT, le_rfl⟩).2
-  have hsegment : (T • u : TangentSpace J p) ∈ SegmentDom g hEnorm p := by
-    rw [mem_segmentDom, expMapIntrinsic_def, intrinsicGeodesic_smul, hlength,
+  have hsegment : (T • u : TangentSpace J p) ∈ Segment.Domain.SegmentDom g hEnorm p := by
+    rw [Segment.Domain.mem_segmentDom, expMapIntrinsic_def, intrinsicGeodesic_smul, hlength,
       ENNReal.toReal_ofReal hT.le, SmoothRiemannianMetric.metric_inner_smul_self, hunit, mul_one, Real.sqrt_sq_eq_abs,
       abs_of_pos hT]
   have hu : u ≠ 0 := by
@@ -83,11 +83,11 @@ theorem boundary_ambient_ray_no_conjugate [ambientRiemannian : IsRiemannianManif
     rw [hz] at hunit
     exact zero_ne_one (hzero.symm.trans hunit)
   have hTu : (T • u : TangentSpace J p) ≠ 0 := smul_ne_zero hT.ne' hu
-  have hno := segmentDom_no_conj g hEnorm hsegment hTu (t / T)
+  have hno := Segment.Domain.segmentDom_no_conj g hEnorm hsegment hTu (t / T)
     ⟨div_pos htpos hT, (div_lt_one hT).mpr htT⟩
   simpa only [smul_smul, div_mul_cancel₀ t hT.ne'] using hno
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -99,12 +99,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -117,8 +116,8 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientBundle : RiemannianBundle (fun x : N => TangentSpace J x)]
   [ambientDistance : PseudoEMetricSpace N] [ambientComplete : CompleteSpace N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundary_ambient_jacobi_ratio [ambientRiemannian : IsRiemannianManifold J N]
     [ambientMetricContinuous : IsContinuousRiemannianBundle E (fun x : N => TangentSpace J x)]
     (g : SmoothRiemannianMetric J N) (hEnorm : IsMetricNorm g) (p : N)
@@ -132,12 +131,12 @@ theorem boundary_ambient_jacobi_ratio [ambientRiemannian : IsRiemannianManifold 
         -2 * κ ^ 2 * g.inner (γ t) (curveVelocity γ t) (curveVelocity γ t) ≤
           ricciTensor g (γ t) (curveVelocity γ t) (curveVelocity γ t)) :
     let γ := intrinsicGeodesic g hEnorm p u
-    let V := fun i => intrinsicJacobi g hEnorm p u (v i)
-    AntitoneOn (fun t => curveDensity g γ V t / modelRadius (-κ ^ 2) t ^ 2)
+    let V := fun i => Exponential.Variation.intrinsicJacobi g hEnorm p u (v i)
+    AntitoneOn (fun t => Variation.Jacobi.Gram.curveDensity g γ V t / Volume.Model.modelRadius (-κ ^ 2) t ^ 2)
       (boundaryRayDomain g p γ ∩ Ioo (0 : ℝ) L) := by
   let γ := intrinsicGeodesic g hEnorm p u
-  let V := fun i => intrinsicJacobi g hEnorm p u (v i)
-  change AntitoneOn (fun t => curveDensity g γ V t / modelRadius (-κ ^ 2) t ^ 2)
+  let V := fun i => Exponential.Variation.intrinsicJacobi g hEnorm p u (v i)
+  change AntitoneOn (fun t => Variation.Jacobi.Gram.curveDensity g γ V t / Volume.Model.modelRadius (-κ ^ 2) t ^ 2)
     (boundaryRayDomain g p γ ∩ Ioo (0 : ℝ) L)
   intro a ha b hb hab
   obtain ⟨hbpos, T, hbT, hprefix⟩ := hb.1
@@ -148,10 +147,10 @@ theorem boundary_ambient_jacobi_ratio [ambientRiemannian : IsRiemannianManifold 
     intro s hs
     exact ⟨hs.1, T, hs.2.trans_le (min_le_left _ _), hprefix⟩
   have hno : ∀ s ∈ Ioo (0 : ℝ) Q,
-      ¬ IsConjVec g hEnorm p ((s • u : TangentSpace J p) : E) := by
+      ¬ ConjugatePoint.IsConjVec g hEnorm p ((s • u : TangentSpace J p) : E) := by
     intro s hs
     exact boundary_ambient_ray_no_conjugate g hEnorm p u hunit s (halive s hs)
-  have hadm : ∀ s ∈ Ioo (0 : ℝ) Q, modelRadiusAdmissible (-κ ^ 2) s := by
+  have hadm : ∀ s ∈ Ioo (0 : ℝ) Q, Volume.Model.modelRadiusAdmissible (-κ ^ 2) s := by
     intro s hs
     refine ⟨hs.1, ?_⟩
     intro hbad
@@ -169,6 +168,6 @@ theorem boundary_ambient_jacobi_ratio [ambientRiemannian : IsRiemannianManifold 
   have hratio := intrModelRatioOfFrame_on g hEnorm p u (-κ ^ 2) Q hunit
     (by rw [hdim]; norm_num) hadm v hON hperp hno hRicQ
   have hle := hratio ⟨ha.2.1, haQ⟩ ⟨hb.2.1, hbQ⟩ hab
-  simpa only [modelDensity, hdim, Nat.reduceSub, γ, V] using hle
+  simpa only [Volume.Model.modelDensity, hdim, Nat.reduceSub, γ, V] using hle
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

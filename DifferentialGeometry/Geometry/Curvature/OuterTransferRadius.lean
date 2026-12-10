@@ -6,8 +6,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Curvature

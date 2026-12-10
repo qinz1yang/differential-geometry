@@ -10,7 +10,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Set CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 section
 

@@ -169,7 +169,7 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 open MeasureTheory
 open scoped Manifold ContDiff
@@ -183,11 +183,11 @@ private theorem parabolic_test_residual_eq_covector
     (g : SmoothRiemannianMetric I M) (t : ℝ) (x : M)
     (w : ℝ) (X : TangentSpace I x) (ψ : ℝ × M → ℝ) :
     w * (deriv (fun s => ψ (s, x)) t +
-      g.inner x X (gradientFun g (fun y => ψ (t, y)) x)) =
+      g.inner x X (DifferentialGeometry.Geometry.Operator.gradientFun g (fun y => ψ (t, y)) x)) =
       w * deriv (fun s => ψ (s, x)) t +
         (w • ContinuousLinearMap.apply ℝ ℝ X).toLinearMap
           (mvfderiv I (fun y => ψ (t, y)) x) := by
-  rw [g.symm x X (gradientFun g (fun y => ψ (t, y)) x), inner_gradientFun]
+  rw [g.symm x X (DifferentialGeometry.Geometry.Operator.gradientFun g (fun y => ψ (t, y)) x), DifferentialGeometry.Geometry.Operator.inner_gradientFun]
   simp only [ContinuousLinearMap.coe_coe, smul_apply,
     ContinuousLinearMap.apply_apply, smul_eq_mul]
   ring
@@ -225,19 +225,19 @@ theorem integrable_and_integral_integral_parabolic_test_residual_add
       MDifferentiableAt I 𝓘(ℝ) (fun y => χ (t, y)) x)
     (hψint : ∀ᵐ t ∂μ, Integrable (fun x => w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
     (hχint : ∀ᵐ t ∂μ, Integrable (fun x => w (t, x) *
       (deriv (fun s => χ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => χ (t, y)) x))) (ν t))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => χ (t, y)) x))) (ν t))
     (hψtime : Integrable (fun t => ∫ x, w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ)
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ)
     (hχtime : Integrable (fun t => ∫ x, w (t, x) *
       (deriv (fun s => χ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => χ (t, y)) x)) ∂ν t) μ) :
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => χ (t, y)) x)) ∂ν t) μ) :
     let R := fun (u : ℝ × M → ℝ) (t : ℝ) (x : M) => w (t, x) *
       (deriv (fun s => u (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => u (t, y)) x))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => u (t, y)) x))
     (∀ᵐ t ∂μ, Integrable (R (ψ + χ) t) (ν t)) ∧
       Integrable (fun t => ∫ x, R (ψ + χ) t x ∂ν t) μ ∧
       (∫ t, ∫ x, R (ψ + χ) t x ∂ν t ∂μ) =
@@ -246,7 +246,7 @@ theorem integrable_and_integral_integral_parabolic_test_residual_add
     (w z • ContinuousLinearMap.apply ℝ ℝ (X z.1 z.2)).toLinearMap
   have hR (u : ℝ × M → ℝ) (t : ℝ) (x : M) :
       w (t, x) * (deriv (fun s => u (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => u (t, y)) x)) =
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => u (t, y)) x)) =
       w (t, x) * deriv (fun s => u (s, x)) t +
         A (t, x) (mvfderiv I (fun y => u (t, y)) x) :=
     parabolic_test_residual_eq_covector (g t) t x (w (t, x)) (X t x) u
@@ -267,19 +267,19 @@ theorem integrable_and_integral_integral_parabolic_test_residual_add_of_contMDif
     (hχ : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, ℝ) 1 χ)
     (hψint : ∀ᵐ t ∂μ, Integrable (fun x => w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
     (hχint : ∀ᵐ t ∂μ, Integrable (fun x => w (t, x) *
       (deriv (fun s => χ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => χ (t, y)) x))) (ν t))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => χ (t, y)) x))) (ν t))
     (hψtime : Integrable (fun t => ∫ x, w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ)
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ)
     (hχtime : Integrable (fun t => ∫ x, w (t, x) *
       (deriv (fun s => χ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => χ (t, y)) x)) ∂ν t) μ) :
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => χ (t, y)) x)) ∂ν t) μ) :
     let R := fun (u : ℝ × M → ℝ) (t : ℝ) (x : M) => w (t, x) *
       (deriv (fun s => u (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => u (t, y)) x))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => u (t, y)) x))
     (∀ᵐ t ∂μ, Integrable (R (ψ + χ) t) (ν t)) ∧
       Integrable (fun t => ∫ x, R (ψ + χ) t x ∂ν t) μ ∧
       (∫ t, ∫ x, R (ψ + χ) t x ∂ν t ∂μ) =
@@ -302,13 +302,13 @@ theorem integrable_and_integral_integral_parabolic_test_residual_const_mul
     (c : ℝ) {ψ : ℝ × M → ℝ}
     (hψint : ∀ᵐ t ∂μ, Integrable (fun x => w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x))) (ν t))
     (hψtime : Integrable (fun t => ∫ x, w (t, x) *
       (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ) :
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => ψ (t, y)) x)) ∂ν t) μ) :
     let R := fun (u : ℝ × M → ℝ) (t : ℝ) (x : M) => w (t, x) *
       (deriv (fun s => u (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => u (t, y)) x))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => u (t, y)) x))
     (∀ᵐ t ∂μ, Integrable (R (c • ψ) t) (ν t)) ∧
       Integrable (fun t => ∫ x, R (c • ψ) t x ∂ν t) μ ∧
       (∫ t, ∫ x, R (c • ψ) t x ∂ν t ∂μ) =
@@ -317,7 +317,7 @@ theorem integrable_and_integral_integral_parabolic_test_residual_const_mul
     (w z • ContinuousLinearMap.apply ℝ ℝ (X z.1 z.2)).toLinearMap
   have hR (u : ℝ × M → ℝ) (t : ℝ) (x : M) :
       w (t, x) * (deriv (fun s => u (s, x)) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => u (t, y)) x)) =
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => u (t, y)) x)) =
       w (t, x) * deriv (fun s => u (s, x)) t +
         A (t, x) (mvfderiv I (fun y => u (t, y)) x) :=
     parabolic_test_residual_eq_covector (g t) t x (w (t, x)) (X t x) u
@@ -327,4 +327,4 @@ theorem integrable_and_integral_integral_parabolic_test_residual_const_mul
     (by simpa only [← hR] using hψtime)
   simpa only [← hR] using h
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation

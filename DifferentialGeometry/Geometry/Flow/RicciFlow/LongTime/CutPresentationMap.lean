@@ -11,7 +11,6 @@ open DifferentialGeometry.Analysis.Calculus
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -172,7 +171,7 @@ theorem isOpen_collarImage (i : Fin F.count) {a b : ℝ} (ha : -1 ≤ a) (hb : b
   refine (F.collar i).toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod isOpen_Ioo) ?_
   change _ ⊆ (F.collar i).source
-  rw [F.source_eq]; exact Seifert.TorusPresentation.prod_univ_Ioo_subset_signedCollarSource ha hb
+  rw [F.source_eq]; exact GraphManifold.Seifert.TorusPresentation.prod_univ_Ioo_subset_signedCollarSource ha hb
 
 variable (F)
 

@@ -10,10 +10,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem relativeCapHyperbolicProfile {C D : CompactCarrier.{u}}
     {U : TopologicalSpace.Opens C.Carrier} {V : TopologicalSpace.Opens D.Carrier}
@@ -28,4 +28,4 @@ theorem relativeCapHyperbolicProfile {C D : CompactCarrier.{u}}
       h.model = .hyperbolic :=
   ⟨transportInteriorGeometry e g, (relativeCapTransportInteriorGeometry_model e g).trans hg⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

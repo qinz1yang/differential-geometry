@@ -17,7 +17,7 @@ variable {X Y : TopCat.{u}} {s : Set X} {t : Set Y}
 
 def augmentedRelativeChainMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     augmentedRelativeChainComplex X s R ⟶ augmentedRelativeChainComplex Y t R :=
-  DifferentialGeometry.ChainComplex.augmentMap (by simp) (by simp) (relativeChainMap R f hf)
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap (by simp) (by simp) (relativeChainMap R f hf)
     (0 : (0 : ModuleCat.{u} k) ⟶ 0) (by simp)
 
 def augmentedRelativeShortComplexMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
@@ -44,7 +44,7 @@ theorem augmentedRelativeHomologySuccIso_naturality (f : X ⟶ Y) (hf : Set.Maps
     _root_.HomologicalComplex.homologyMap (augmentedRelativeChainMap R f hf) (n + 2) ≫
       (augmentedRelativeHomologySuccIso Y t R n).hom =
     (augmentedRelativeHomologySuccIso X s R n).hom ≫ relativeHomologyMap R f hf (n + 1) :=
-  DifferentialGeometry.ChainComplex.augmentHomologySuccIso_naturality (by simp) (by simp)
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentHomologySuccIso_naturality (by simp) (by simp)
     (relativeChainMap R f hf) (0 : (0 : ModuleCat.{u} k) ⟶ 0) (by simp) n
 
 @[reassoc]

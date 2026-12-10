@@ -81,13 +81,13 @@ theorem boundary_dyadic_decay (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : 
     rw [hζ, rotation_apply]
     change (-c) * (-1) = c
     ring
-  set v := rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) with hv
+  set v := MinimalSurface.Plateau.Energy.rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) with hv
   set Ψ : CircleDeg1Lift := ψ * (CircleDeg1Lift.translate (Multiplicative.ofAdd d) : CircleDeg1Lift)
     with hΨ
   have hΨc : Continuous Ψ := ψ.continuous_mul_translate hψ d
   have hvL := riemannian_lipschitz_rotatedDiskMap g hu (Circle.exp (2 * Real.pi * d))
   have hvtr : ∀ t : ℝ, v (diskBoundary (t : loopCircle)) = γ ((Ψ t : ℝ) : loopCircle) :=
-    rotatedDiskMap_trace_lift u γ ψ htrace d
+    MinimalSurface.Plateau.Energy.rotatedDiskMap_trace_lift u γ ψ htrace d
   have hvqm := rotated_local_quasi_min g γ u hqm d
   have hlens : ∀ r : ℝ, (∫ z in boundaryLens r, diskMapEnergyDensity g (diskExtension v) z) =
       ∫ z in closedBall c r ∩ closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z := by

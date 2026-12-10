@@ -29,7 +29,7 @@ theorem mem_sphere_three_iff {v : E3} :
 
 theorem mem_sphere_two_iff {v : E2} :
     v ∈ sphere (0 : E2) 1 ↔ v 0 ^ 2 + v 1 ^ 2 = 1 := by
-  rw [mem_sphere_zero_iff_norm, ← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+  rw [mem_sphere_zero_iff_norm, ← DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg v) two_ne_zero).symm
 
 theorem ext_three {v w : E3} (h0 : v 0 = w 0) (h1 : v 1 = w 1) (h2 : v 2 = w 2) : v = w := by
@@ -78,7 +78,7 @@ theorem capVec_apply (i : Fin 2) (v : E2) :
 theorem capVec_mem (i : Fin 2) (v : Disk 2) :
     capVec i (v : E2) ∈ sphere (0 : E3) 1 := by
   have hv : (v : E2) 0 ^ 2 + (v : E2) 1 ^ 2 ≤ 1 := by
-    rw [← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+    rw [← DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
     have := mem_closedBall_zero_iff.mp v.2
     nlinarith [norm_nonneg (v : E2)]
   rw [mem_sphere_three_iff]
@@ -132,7 +132,7 @@ theorem sphere_coords (p : SphereTwo) :
   mem_sphere_three_iff.mp p.2
 
 theorem disk_sq_le (v : Disk 2) : (v : E2) 0 ^ 2 + (v : E2) 1 ^ 2 ≤ 1 := by
-  rw [← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+  rw [← DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
   have := mem_closedBall_zero_iff.mp v.2
   nlinarith [norm_nonneg (v : E2)]
 
@@ -158,7 +158,7 @@ theorem capPre_mem (p : SphereTwo) (hz : 1 / 4 ≤ sphereHeight p ^ 2) :
     capPre p ∈ closedBall (0 : E2) 1 := by
   rw [mem_closedBall_zero_iff]
   have h2 : ‖capPre p‖ ^ 2 ≤ 1 := by
-    rw [DifferentialGeometry.MetricGeometry.norm_sq_fin_two, capPre_sq]
+    rw [DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two, capPre_sq]
     linarith
   nlinarith [norm_nonneg (capPre p)]
 
@@ -210,7 +210,7 @@ theorem capParam_diskSphere (i : Fin 2) :
   constructor
   · rintro ⟨v, hv, rfl⟩
     have hq : (v : E2) 0 ^ 2 + (v : E2) 1 ^ 2 = 1 := by
-      rw [← DifferentialGeometry.MetricGeometry.norm_sq_fin_two, mem_diskSphere.mp hv]
+      rw [← DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two, mem_diskSphere.mp hv]
       norm_num
     have hsz : capSign i * sphereHeight (capParam i v) = 1 / 2 := by
       rw [capSign_mul_height_capParam, hq, half_eq_sqrt_quarter]
@@ -240,7 +240,7 @@ theorem capParam_diskSphere (i : Fin 2) :
       rw [mul_pow, this, one_mul] at h2
       exact h2
     have h2 : ‖capPre p‖ ^ 2 = 1 := by
-      rw [DifferentialGeometry.MetricGeometry.norm_sq_fin_two, capPre_sq, hz2]
+      rw [DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two, capPre_sq, hz2]
       norm_num
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h2
 

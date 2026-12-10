@@ -14,9 +14,9 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.Order.IsCompact
 
-theorem IsCompact.tendsto_of_unique_isMinOn
+theorem tendsto_of_unique_isMinOn
     {P X : Type*} [TopologicalSpace P] [TopologicalSpace X]
     {K : Set X} (hK : IsCompact K) {F : P → X → ℝ}
     (hF : Continuous (Function.uncurry F)) {c : P → X} {p0 : P}
@@ -51,4 +51,4 @@ theorem IsCompact.tendsto_of_unique_isMinOn
   have hge : F p0 (c p0) ≤ F p0 y := isMinOn_iff.mp hmin0 y hyK
   exact huniq y hyK (le_antisymm hle hge)
 
-end DifferentialGeometry
+end DifferentialGeometry.Topology.Order.IsCompact

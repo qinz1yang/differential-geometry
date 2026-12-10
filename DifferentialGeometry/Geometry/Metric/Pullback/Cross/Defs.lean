@@ -23,7 +23,7 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-@[expose] noncomputable def Diffeomorph.pullbackInnerCross
+@[expose] noncomputable def Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   let step1 : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) →L[ℝ] ℝ :=
@@ -33,7 +33,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N
   precompOp.comp step1
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInnerCross_symm
+theorem Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross_symm
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v w : TangentSpace I x) :
     Diffeomorph.pullbackInnerCross g Φ x v w
@@ -43,7 +43,7 @@ theorem Diffeomorph.pullbackInnerCross_symm
   exact g.symm (Φ x) _ _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInnerCross_pos
+theorem Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross_pos
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
     0 < Diffeomorph.pullbackInnerCross g Φ x v v := by
@@ -67,9 +67,9 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
 private theorem pullbackInnerCross_eval
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v w : TangentSpace I x) :
-    Diffeomorph.pullbackInnerCross g Φ x v w
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross g Φ x v w
       = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w) := by
-  unfold Diffeomorph.pullbackInnerCross
+  unfold DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
@@ -81,7 +81,7 @@ private theorem mfderiv_eq_mfderivCLE_applyCross
   exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => f v) h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-theorem Diffeomorph.pullbackInnerCross_isVonNBounded
+theorem Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross_isVonNBounded
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
     ∀ x : M, Bornology.IsVonNBounded ℝ
       {v : TangentSpace I x | Diffeomorph.pullbackInnerCross g Φ x v v < 1} := by
@@ -130,7 +130,7 @@ private theorem mfderiv_apply_section_smooth_along_diffeoCross
   have h := h_tangentMap.comp hY
   exact h
 
-@[expose] noncomputable def Diffeomorph.pullbackMetricCross
+@[expose] noncomputable def Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
     SmoothRiemannianMetric I M where
@@ -195,14 +195,14 @@ private theorem mfderiv_apply_section_smooth_along_diffeoCross
     rfl
 
 omit [FiniteDimensional ℝ F] in
-theorem Diffeomorph.pullbackMetricCross_inner
+theorem Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) (v w : TangentSpace I x) :
     (Diffeomorph.pullbackMetricCross g Φ).inner x v w
       = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w) :=
   pullbackInnerCross_eval g Φ x v w
 
-theorem Diffeomorph.pullbackMetricCross_refl
+theorem Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Diffeomorph.pullbackMetricCross g (_root_.Diffeomorph.refl I M ∞) = g := by

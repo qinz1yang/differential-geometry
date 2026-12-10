@@ -12,10 +12,9 @@ noncomputable section
 
 open Set Metric Filter Bundle Manifold
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -27,8 +26,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, T2Space (TangentBundle I (Z n))] [∀ n, SigmaCompactSpace (Z n)]
   {X : Type v} [MetricSpace X] {p : ∀ n, Z n} {x : X}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
@@ -36,21 +35,21 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
     (hdim : Module.finrank ℝ E = 3) {κ ρ : ℕ → ℝ}
     (hκ : ∀ n, 0 ≤ κ n) (hκzero : Tendsto κ atTop (𝓝 0))
     (hρ : Tendsto ρ atTop atTop)
-    (hsec : ∀ n, ∀ y ∈ ball (p n) (ρ n), SectionalBoundedBelowAt (g n) y (-κ n))
+    (hsec : ∀ n, ∀ y ∈ ball (p n) (ρ n), Comparison.SectionalBoundedBelowAt (g n) y (-κ n))
     (hconv : PointedGHConverges p x) (hdimlo : 2 < dimH (univ : Set X)) :
-    ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Collapse.ballVolume (g n) (p n) 2 := by
+    ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g n) (p n) 2 := by
   have hcompκ : ∀ R : ℝ, 0 < R →
-      ∀ᶠ n in atTop, fourPointComparison (κ n) (ball (p n) R) := by
+      ∀ᶠ n in atTop, Comparison.fourPointComparison (κ n) (ball (p n) R) := by
     intro R _
     filter_upwards [hρ.eventually (eventually_gt_atTop (8 * R))] with n hn
-    exact fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
+    exact Comparison.fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
       (p n) (hκ n) (fun y hy => hsec n y (_root_.Metric.ball_subset_ball hn.le hy))
   have hcomp : ∀ R : ℝ, 0 < R →
-      ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R) := by
+      ∀ᶠ n in atTop, Comparison.fourPointComparison 1 (ball (p n) R) := by
     intro R _
     filter_upwards [hρ.eventually (eventually_gt_atTop (8 * R)),
       hκzero.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1))] with n hn hkn
-    exact fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
+    exact Comparison.fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
       (p n) (by norm_num) (fun y hy =>
         (hsec n y (_root_.Metric.ball_subset_ball hn.le hy)).mono (by linarith))
   have hcompX := hconv.fourPointComparison_zero_of_eventual_comparison hκ hκzero hcompκ
@@ -90,7 +89,7 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
   have hEnorm : IsMetricNorm (I := I) (g n) := isMetricNorm_of_riemannianBundle (g n)
   rw [normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
     (g n) hEnorm hdim (ball (p n) 2)] at hn
-  simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume, riemannianBallOf_eq_ball_of_isMetricNorm
+  simpa only [DifferentialGeometry.Geometry.Measure.ballVolume, riemannianBallOf_eq_ball_of_isMetricNorm
     (g n) hEnorm (p n) 2] using hn
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

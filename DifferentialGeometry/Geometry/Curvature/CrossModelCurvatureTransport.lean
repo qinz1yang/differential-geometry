@@ -9,8 +9,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,7 +30,7 @@ private local instance crossModelCurvatureSourceC1 : IsManifold I 1 M :=
 private theorem metricRm04_pullbackCross_apply_slots
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v : Fin 4 → TangentSpace I x) :
-    metricRm04At (I := I) (Diffeomorph.pullbackMetricCross g Phi) x v =
+    metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x v =
       metricRm04At (I := J) g (Phi x)
         (fun i => mfderiv I J (Phi : M → N) x (v i)) := by
   have hsrc : vec4 (v 0) (v 1) (v 2) (v 3) = v := by
@@ -50,15 +50,15 @@ private theorem metricRm04_pullbackCross_apply_slots
 
 theorem metricRmNormSq_pullbackCross [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    normSq0S (I := I) (Diffeomorph.pullbackMetricCross g Phi) x 4
-        (metricRm04At (I := I) (Diffeomorph.pullbackMetricCross g Phi) x) =
+    normSq0S (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x 4
+        (metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x) =
       normSq0S (I := J) g (Phi x) 4 (metricRm04At (I := J) g (Phi x)) := by
   classical
   obtain ⟨basis, hON⟩ :=
-    exists_orthonormal_basis (I := I) (Diffeomorph.pullbackMetricCross g Phi) x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x
   exact normSq0S_pullbackCross_eval_of_orthonormal (I := I) (J := J)
     g Phi x 4 basis hON
-    (metricRm04At (I := I) (Diffeomorph.pullbackMetricCross g Phi) x)
+    (metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x)
     (metricRm04At (I := J) g (Phi x))
     (metricRm04_pullbackCross_apply_slots g Phi x)
 
@@ -66,9 +66,8 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -107,7 +106,7 @@ theorem metricCurvatureOperatorNonnegative_pullbackCross
     (hR : metricAlgebraicCurvatureTensorAt (I := J) g (Phi x) ∈
       algebraicCurvatureOperatorNonnegativeCone (I := J)) :
     metricAlgebraicCurvatureTensorAt (I := I)
-        (Diffeomorph.pullbackMetricCross g Phi) x ∈
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   exact (metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff
     (I := I) (J := J) g Phi x).mpr hR

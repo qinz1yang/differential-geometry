@@ -11,13 +11,13 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Bundle Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -51,15 +51,15 @@ theorem intrinsicGeodesic_map_of_isometry
     (g' : SmoothRiemannianMetric I M)
     (hS : ∀ (x : M) (v w : TangentSpace I x),
       g'.inner x v w = g.inner (S x) (mfderiv I J S x v) (mfderiv I J S x w))
-    (hg' : IsMetricNorm (I := I) g') (hg : IsMetricNorm (I := J) g)
+    (hg' : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g') (hg : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) g)
     (p : M) (v : TangentSpace I p) (t : ℝ) :
     S (intrinsicGeodesic (I := I) g' hg' p v t) =
       intrinsicGeodesic (I := J) g hg (S p) (mfderiv I J S p v) t := by
-  let gS : SmoothRiemannianMetric I M := Diffeomorph.pullbackMetricCross g S
+  let gS : SmoothRiemannianMetric I M := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g S
   have hmetric : gS = g' := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact (hS x v w).symm
   let Γ : ℝ → M := intrinsicGeodesic (I := I) g' hg' p v
   have hΓ : ContMDiff 𝓘(ℝ, ℝ) I ∞ Γ :=
@@ -94,4 +94,4 @@ theorem intrinsicGeodesic_map_of_isometry
       exact hcfinal.trans (congrFun hbase v)
   exact congrFun heq t
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Naturality

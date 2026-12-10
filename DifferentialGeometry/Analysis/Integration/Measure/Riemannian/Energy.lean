@@ -16,11 +16,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2 DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.PointwiseInner
 open Bundle MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
@@ -38,7 +37,7 @@ private local instance energyBorel : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem tensorL2Inner_eq_integral (g : SmoothRiemannianMetric I M)
-    (T T' : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T T' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     tensorL2Inner (I := I) (M := M) g 0 s
         (ccLift0S (I := I) g T).toFun (ccLift0S (I := I) g T').toFun =
@@ -50,15 +49,15 @@ theorem tensorL2Inner_eq_integral (g : SmoothRiemannianMetric I M)
       ((ccLift0S (I := I) g T).toFun x) ((ccLift0S (I := I) g T').toFun x) =
     inner0S (I := I) g x s (T x) (T' x)
   rw [show (ccLift0S (I := I) g T).toFun x =
-      TensorRSSpace.toModel ((ccLift0S (I := I) g T).toSection x) from rfl,
+      TensorField.TensorRSSpace.toModel ((ccLift0S (I := I) g T).toSection x) from rfl,
     show (ccLift0S (I := I) g T').toFun x =
-      TensorRSSpace.toModel ((ccLift0S (I := I) g T').toSection x) from rfl,
-    tensorInnerPointwise_eq_inner0S (I := I) g s x, ccLift0S_unit, ccLift0S_unit]
+      TensorField.TensorRSSpace.toModel ((ccLift0S (I := I) g T').toSection x) from rfl,
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorInnerPointwise_eq_inner0S (I := I) g s x, ccLift0S_unit, ccLift0S_unit]
 
 
 omit [ConnectedSpace M] in
 theorem integral_inner_roughLap_eq_neg (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     (∫ x, inner0S (I := I) g x s (roughLap0SField (I := I) g T x) (T x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
@@ -84,9 +83,9 @@ theorem integral_inner_roughLap_eq_neg (g : SmoothRiemannianMetric I M)
 
 omit [ConnectedSpace M] in
 theorem integral_inner_covDiv_eq_neg (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (V : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (V : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) :
     (∫ x, inner0S (I := I) g x s (covDiv0SField (I := I) g V x) (T x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =

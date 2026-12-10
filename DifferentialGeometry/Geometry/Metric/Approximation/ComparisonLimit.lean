@@ -10,9 +10,8 @@ public section
 
 open Filter Set
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -23,8 +22,8 @@ theorem PointedGHConverges.fourPointComparison_zero_of_eventual_comparison
     (h : PointedGHConverges p q) (hκ : ∀ i, 0 ≤ κ i)
     (hκzero : Tendsto κ atTop (𝓝 0))
     (hcompare : ∀ R : ℝ, 0 < R →
-      ∀ᶠ i in atTop, fourPointComparison (κ i) (Metric.ball (p i) R)) :
-    fourPointComparison 0 (univ : Set Y) := by
+      ∀ᶠ i in atTop, Comparison.fourPointComparison (κ i) (Metric.ball (p i) R)) :
+    Comparison.fourPointComparison 0 (univ : Set Y) := by
   intro x hx a ha b hb c hc hax hbx hcx
   let y : Fin 4 → Y := ![x, a, b, c]
   let M := 1 + dist x q + dist a q + dist b q + dist c q
@@ -52,7 +51,7 @@ theorem PointedGHConverges.fourPointComparison_zero_of_eventual_comparison
         Tendsto (fun j : ℕ => 1 / ((j : ℝ) + 1)) atTop (𝓝 0))
   obtain ⟨φ, hφ, hP, z, hrad, hinside, herror, hdist⟩ :=
     h.exists_subsequence_lift_configuration hM y hy ε hεpos hεsmall hεzero
-      (fun _ i => fourPointComparison (κ i) (Metric.ball (p i) (M + 3)))
+      (fun _ i => Comparison.fourPointComparison (κ i) (Metric.ball (p i) (M + 3)))
       (fun _ => hcompare (M + 3) (by linarith))
   have hzmem (j : ℕ) (i : Fin 4) :
       (z j i).val ∈ Metric.ball (p (φ j)) (M + 3) := by
@@ -65,13 +64,13 @@ theorem PointedGHConverges.fourPointComparison_zero_of_eventual_comparison
   have hpos2 := (hdist 0 2).eventually (Ioi_mem_nhds hxb)
   have hpos3 := (hdist 0 3).eventually (Ioi_mem_nhds hxc)
   have hsource : ∀ᶠ j in atTop,
-      comparisonAngleNegCurvature (κ (φ j))
+      Comparison.comparisonAngleNegCurvature (κ (φ j))
           (dist (z j 0).val (z j 1).val) (dist (z j 0).val (z j 2).val)
           (dist (z j 1).val (z j 2).val) +
-        comparisonAngleNegCurvature (κ (φ j))
+        Comparison.comparisonAngleNegCurvature (κ (φ j))
           (dist (z j 0).val (z j 2).val) (dist (z j 0).val (z j 3).val)
           (dist (z j 2).val (z j 3).val) +
-        comparisonAngleNegCurvature (κ (φ j))
+        Comparison.comparisonAngleNegCurvature (κ (φ j))
           (dist (z j 0).val (z j 3).val) (dist (z j 0).val (z j 1).val)
           (dist (z j 3).val (z j 1).val) ≤ 2 * Real.pi := by
     filter_upwards [hpos1, hpos2, hpos3] with j hj1 hj2 hj3
@@ -79,21 +78,21 @@ theorem PointedGHConverges.fourPointComparison_zero_of_eventual_comparison
       (z j 2).val (hzmem j 2) (z j 3).val (hzmem j 3)
       (dist_pos.mp hj1).symm (dist_pos.mp hj2).symm (dist_pos.mp hj3).symm
   have hk := hκzero.comp hφ.tendsto_atTop
-  have hang12 := tendsto_comparisonAngleNegCurvature_zero
+  have hang12 := Comparison.tendsto_comparisonAngleNegCurvature_zero
     hk (hdist 0 1) (hdist 0 2) (hdist 1 2) (Eventually.of_forall (fun j => hκ (φ j))) hxa hxb
-  have hang23 := tendsto_comparisonAngleNegCurvature_zero
+  have hang23 := Comparison.tendsto_comparisonAngleNegCurvature_zero
     hk (hdist 0 2) (hdist 0 3) (hdist 2 3) (Eventually.of_forall (fun j => hκ (φ j))) hxb hxc
-  have hang31 := tendsto_comparisonAngleNegCurvature_zero
+  have hang31 := Comparison.tendsto_comparisonAngleNegCurvature_zero
     hk (hdist 0 3) (hdist 0 1) (hdist 3 1) (Eventually.of_forall (fun j => hκ (φ j))) hxc hxa
   have hsum := le_of_tendsto ((hang12.add hang23).add hang31) hsource
-  simpa [y, comparisonAngleNegCurvature] using hsum
+  simpa [y, Comparison.comparisonAngleNegCurvature] using hsum
 
 theorem PointedGHConverges.fourPointComparison_zero_of_growing_balls
     (h : PointedGHConverges p q) (hκ : ∀ i, 0 ≤ κ i)
     (hκzero : Tendsto κ atTop (𝓝 0)) {ρ : ℕ → ℝ}
     (hρ : Tendsto ρ atTop atTop)
-    (hcompare : ∀ᶠ i in atTop, fourPointComparison (κ i) (Metric.ball (p i) (ρ i))) :
-    fourPointComparison 0 (univ : Set Y) := by
+    (hcompare : ∀ᶠ i in atTop, Comparison.fourPointComparison (κ i) (Metric.ball (p i) (ρ i))) :
+    Comparison.fourPointComparison 0 (univ : Set Y) := by
   apply h.fourPointComparison_zero_of_eventual_comparison hκ hκzero
   intro R _
   filter_upwards [hcompare, hρ.eventually (eventually_ge_atTop R)] with i hi hRi
@@ -103,12 +102,12 @@ theorem PointedGHConverges.quadratic_side_comparison_of_eventual_comparison
     (h : PointedGHConverges p q) (hκ : ∀ i, 0 ≤ κ i)
     (hκzero : Tendsto κ atTop (𝓝 0))
     (hcompare : ∀ R : ℝ, 0 < R →
-      ∀ᶠ i in atTop, fourPointComparison (κ i) (Metric.ball (p i) R))
+      ∀ᶠ i in atTop, Comparison.fourPointComparison (κ i) (Metric.ball (p i) R))
     {a b z v : Y} {t : ℝ} (ht : t ∈ Icc 0 1)
     (haz : dist a z = t * dist a b) (hzb : dist z b = (1 - t) * dist a b) :
     (1 - t) * dist v a ^ 2 + t * dist v b ^ 2 -
       t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2 :=
-  quadratic_side_comparison_of_fourPointComparison
+  Comparison.quadratic_side_comparison_of_fourPointComparison
     (h.fourPointComparison_zero_of_eventual_comparison hκ hκzero hcompare)
     (mem_univ a) (mem_univ b) (mem_univ z) (mem_univ v) ht haz hzb
 
@@ -124,13 +123,13 @@ theorem exists_geodesic_pointedGHConverges_of_covering_and_comparison
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
     (hκ : ∀ i, 0 ≤ κ i) (hκzero : Tendsto κ atTop (𝓝 0))
     (hcompare : ∀ R : ℝ, 0 < R →
-      ∀ᶠ i in atTop, fourPointComparison (κ i) (Metric.ball (p i) R)) :
+      ∀ᶠ i in atTop, Comparison.fourPointComparison (κ i) (Metric.ball (p i) R)) :
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace Y ∧
         PointedGHConverges (fun i => p (φ i)) q ∧
         dimH (univ : Set Y) ≤ ENNReal.ofReal d ∧
-        fourPointComparison 0 (univ : Set Y) ∧
+        Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -141,13 +140,13 @@ theorem exists_geodesic_pointedGHConverges_of_covering_and_comparison
   obtain ⟨Y, m, q, φ, hφ, hproper, hconv, hdim, hsegments⟩ :=
     exists_geodesic_pointedGHConverges_dimH_le_of_eventual_polynomial_nets p hd hcover hcurves
   let := m
-  have hcomp : fourPointComparison 0 (univ : Set Y) :=
+  have hcomp : Comparison.fourPointComparison 0 (univ : Set Y) :=
     hconv.fourPointComparison_zero_of_eventual_comparison (fun i => hκ (φ i))
       (hκzero.comp hφ.tendsto_atTop)
       (fun R hR => hφ.tendsto_atTop.eventually (hcompare R hR))
   refine ⟨Y, m, q, φ, hφ, hproper, hconv, hdim, hcomp, hsegments, ?_⟩
   intro a b z v t ht haz hzb
-  exact quadratic_side_comparison_of_fourPointComparison hcomp
+  exact Comparison.quadratic_side_comparison_of_fourPointComparison hcomp
     (mem_univ a) (mem_univ b) (mem_univ z) (mem_univ v) ht haz hzb
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

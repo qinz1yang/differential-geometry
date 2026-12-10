@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
 universe u
 
@@ -50,4 +50,4 @@ theorem eventually_nonempty_diffeomorph_of_compactSpace
   exact ⟨Topology.Manifold.globalDiffeomorphOfUniv
     (j i) hi.1 hi.2, rfl⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

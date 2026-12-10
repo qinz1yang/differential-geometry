@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.DimensionTwo
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem surfaceMetric_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ D.regular)
     (x : M) (v w : TangentSpace I x) :
     HasDerivAt (fun s : ℝ => (S.metric s).inner x v w)
@@ -43,7 +43,7 @@ theorem surfaceMetric_hasDerivAt
   exact h
 
 theorem surfaceMetric_eq_scale_of_scalar_profile
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2)
     (hcarrier : D.carrier = Iic (0 : ℝ)) (hregular : D.regular = Iio (0 : ℝ))
     {T : ℝ} (hT : 0 < T)
@@ -66,6 +66,6 @@ theorem surfaceMetric_eq_scale_of_scalar_profile
     rw [hcoeff] at hd
     exact hd
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.DimensionTwo
 
 end

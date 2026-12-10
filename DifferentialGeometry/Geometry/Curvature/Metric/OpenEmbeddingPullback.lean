@@ -10,17 +10,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 theorem scalar_eq_of_scaled_inner_local {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
     (gW : SmoothRiemannianMetric ThreeModel M) (h : SmoothRiemannianMetric ThreeModel N)
     (J : M → N) (hJ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ J)
     (hinj : Function.Injective J) {q : ℝ} (hq : 0 < q)

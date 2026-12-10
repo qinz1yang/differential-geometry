@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -20,8 +19,8 @@ universe u
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 abbrev ClosedStageBases {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -59,7 +58,7 @@ theorem mapsTo (B : ClosedStageBases S) (j : Fin 3) :
   B.later.mapsTo_base j
 
 theorem fibre_eq (B : ClosedStageBases S) {j : Fin 3}
-    {w₀ : BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+    {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)}
     (hw₀ : w₀ ∈ S.chain.toChain.markedBase j) {p : M.X}
     (hp : p ∈ S.chain.toChain.carrier j) :

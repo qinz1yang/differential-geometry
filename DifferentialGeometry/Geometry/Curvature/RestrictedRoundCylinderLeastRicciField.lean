@@ -9,8 +9,7 @@ public section
 noncomputable section
 open Set Bundle Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -144,7 +143,7 @@ theorem exists_smooth_least_ricci_field_close_to_gradient_on_restricted_roundCyl
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   have hsmall₀ := hsmall x hx 0 (by decide)
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans hsmall₀
-  have hb := DifferentialGeometry.Geometry.Gradient.sqrt_inner_sub_gradFun_restricted_height_le
+  have hb := DifferentialGeometry.Geometry.Operator.Gradient.sqrt_inner_sub_gradFun_restricted_height_le
     gS O g x ε (by linarith) hsmall₀ (w x) (92354 * ε) hwd
   have hsqrt : Real.sqrt (1 + ε) ≤ 2 :=
     Real.sqrt_le_iff.mpr ⟨by norm_num, by linarith⟩

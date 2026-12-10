@@ -18,11 +18,11 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 def hypArea (σ : CompactShape) : ℝ := 2 * (Real.pi - σ.θ₁ - σ.θ₂ - σ.θ₃)
 
@@ -37,10 +37,10 @@ theorem hypArea_pos : 0 < hypArea σ := by
   linarith
 
 theorem re_vertexTwo_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (1 - conj σ.vertexTwo * w).re :=
-  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (HypFold.norm_vertexTwo_lt_one h) hw
+  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (CompactFoldHypShape.norm_vertexTwo_lt_one h) hw
 
 theorem re_vertexOne_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (1 - conj σ.vertexOne * w).re :=
-  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (HypFold.norm_vertexOne_lt_one h) hw
+  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (CompactFoldHypShape.norm_vertexOne_lt_one h) hw
 
 theorem hypGauge_vertexTwo_conj {w : ℂ} (hw : ‖w‖ < 1) :
     hypGauge σ.vertexTwo (conj w) = -hypGauge σ.vertexTwo w := by
@@ -50,7 +50,7 @@ theorem hypGauge_vertexTwo_conj {w : ℂ} (hw : ‖w‖ < 1) :
 omit h in
 theorem conj_vertexOne_mul_exp :
     conj σ.vertexOne * exp (2 * (σ.θ₃ : ℂ) * I) = σ.vertexOne := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.vertexOne_eq_ray, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, mul_assoc,
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.vertexOne_eq_ray, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, mul_assoc,
     ← Complex.exp_add]
   congr 2
   simp only [map_mul, Complex.conj_ofReal, conj_I]
@@ -64,13 +64,13 @@ theorem hypGauge_vertexOne_refl_one {w : ℂ} (hw : ‖w‖ < 1) :
 
 omit h in
 theorem vertexTwo_real : ((σ.vertexTwo.re : ℝ) : ℂ) = σ.vertexTwo := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.vertexTwo_eq_real, ofReal_re]
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.vertexTwo_eq_real, ofReal_re]
 
 theorem one_sub_mul_eq_mob {z : ℂ} (hz : ‖z‖ < 1) :
     (1 - conj σ.vertexOne * z) * (1 - σ.vertexTwo ^ 2) =
       (1 - σ.vertexTwo * z) * ((1 - conj σ.vertexOne * σ.vertexTwo) -
         (conj σ.vertexOne - σ.vertexTwo) * Complex.diskMoebius σ.vertexTwo z) := by
-  have hY := HypFold.one_sub_vertexTwo_mul_ne_zero h hz
+  have hY := CompactFoldHypShape.one_sub_vertexTwo_mul_ne_zero h hz
   rw [Complex.diskMoebius, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have e : (1 - σ.vertexTwo * z) * ((z - σ.vertexTwo) / (1 - σ.vertexTwo * z)) =
       z - σ.vertexTwo := by
@@ -80,7 +80,7 @@ theorem one_sub_mul_eq_mob {z : ℂ} (hz : ‖z‖ < 1) :
 theorem fixed_vertexOne :
     exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo σ.vertexOne) =
       Complex.diskMoebius σ.vertexTwo σ.vertexOne := by
-  have hd := HypFold.disc_vertexTwo_vertexOne h
+  have hd := CompactFoldHypShape.disc_vertexTwo_vertexOne h
   rw [CompactShape.disc_eq_mob h] at hd
   rw [hd, map_neg, map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
   have e : exp (-(2 * (σ.θ₂ : ℂ) * I)) * exp (conj (-((σ.θ₂ : ℂ) * I))) =
@@ -100,7 +100,7 @@ theorem wallTwo_K (w : ℂ) :
   set m := Complex.diskMoebius σ.vertexTwo σ.vertexOne with hm
   set E := exp (-(2 * (σ.θ₂ : ℂ) * I)) with hE
   have hfix : E * conj m = m := fixed_vertexOne h
-  have hne := HypFold.one_sub_vertexTwo_mul_ne_zero h (HypFold.norm_vertexOne_lt_one h)
+  have hne := CompactFoldHypShape.one_sub_vertexTwo_mul_ne_zero h (CompactFoldHypShape.norm_vertexOne_lt_one h)
   have hmdef : m * (1 - σ.vertexTwo * σ.vertexOne) = σ.vertexOne - σ.vertexTwo := by
     rw [hm, Complex.diskMoebius, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), div_mul_cancel₀ _ hne]
   have hmc : conj m * (1 - σ.vertexTwo * conj σ.vertexOne) = conj σ.vertexOne - σ.vertexTwo := by
@@ -114,7 +114,7 @@ theorem wallTwo_K (w : ℂ) :
 
 theorem one_sub_sq_vertexTwo_ne_zero : (1 : ℂ) - σ.vertexTwo ^ 2 ≠ 0 := by
   intro h0
-  have hn := HypFold.norm_vertexTwo_lt_one h
+  have hn := CompactFoldHypShape.norm_vertexTwo_lt_one h
   have h1 : σ.vertexTwo ^ 2 = 1 := (sub_eq_zero.mp h0).symm
   have : ‖σ.vertexTwo‖ ^ 2 = 1 := by rw [← norm_pow, h1, norm_one]
   nlinarith [norm_nonneg σ.vertexTwo]
@@ -124,10 +124,10 @@ theorem wallTwo_product {z : ℂ} (hz : ‖z‖ < 1) :
         conj (1 - conj σ.vertexOne * σ.vertexTwo) =
       (1 - conj σ.vertexOne * σ.vertexTwo) * conj (1 - conj σ.vertexOne * z) *
         (1 - σ.vertexTwo * σ.refl 2 z) := by
-  have hR := HypFold.norm_refl_lt_one h 2 hz
+  have hR := CompactFoldHypTriangle.norm_refl_lt_one h 2 hz
   have QWz := one_sub_mul_eq_mob h hz
   have QWR := one_sub_mul_eq_mob h hR
-  rw [HypFold.mob_vertexTwo_refl_two h hz] at QWR
+  rw [CompactFoldHypTriangle.mob_vertexTwo_refl_two h hz] at QWR
   have K := wallTwo_K h (Complex.diskMoebius σ.vertexTwo z)
   have hc2 := (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)
   have cQW : conj (1 - conj σ.vertexOne * z) * (1 - σ.vertexTwo ^ 2) =
@@ -151,13 +151,13 @@ theorem re_vertexTwo_pos' {w : ℂ} (hw : ‖w‖ < 1) : 0 < (1 - σ.vertexTwo *
   rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at this
 
 theorem re_a_pos : 0 < (1 - conj σ.vertexOne * σ.vertexTwo).re :=
-  re_vertexOne_pos h (HypFold.norm_vertexTwo_lt_one h)
+  re_vertexOne_pos h (CompactFoldHypShape.norm_vertexTwo_lt_one h)
 
 theorem wallTwo_angle {z : ℂ} (hz : ‖z‖ < 1) :
     ((arg (1 - conj σ.vertexOne * z) - arg (1 - σ.vertexTwo * z) +
       arg (1 - conj σ.vertexOne * σ.refl 2 z) - arg (1 - σ.vertexTwo * σ.refl 2 z) : ℝ) :
         Real.Angle) = ((2 * arg (1 - conj σ.vertexOne * σ.vertexTwo) : ℝ) : Real.Angle) := by
-  have hR := HypFold.norm_refl_lt_one h 2 hz
+  have hR := CompactFoldHypTriangle.norm_refl_lt_one h 2 hz
   have hX := Complex.ne_zero_of_re_pos (re_vertexOne_pos h hz)
   have hY := Complex.ne_zero_of_re_pos (re_vertexTwo_pos' h hz)
   have hX' := Complex.ne_zero_of_re_pos (re_vertexOne_pos h hR)
@@ -178,14 +178,14 @@ theorem wallTwo_angle {z : ℂ} (hz : ‖z‖ < 1) :
   abel
 
 theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.refl 2) z := by
-  have hξ := HypFold.norm_vertexTwo_lt_one h
+  have hξ := CompactFoldHypShape.norm_vertexTwo_lt_one h
   have e : σ.refl 2 = fun w => Complex.diskMoebius (-σ.vertexTwo)
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo w)) := by
     funext w
-    rw [HypFold.refl_two_eq h, HypFold.mobInv_eq_mob_neg]
+    rw [CompactFoldHypTriangle.refl_two_eq h, CompactFoldHypTriangle.mobInv_eq_mob_neg]
   rw [e]
   have h1 : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
-    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_mul_ne_zero hξ hz)).continuousAt
+    (Complex.contDiffAt_diskMoebius (Complex.one_sub_conj_mul_ne_zero hξ hz)).continuousAt
   have h2 : ContinuousAt (fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo w))
       z := continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp h1)
   have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
@@ -194,7 +194,7 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
     exact Complex.norm_diskMoebius_lt_one hξ hz
   have h3 : ContinuousAt (Complex.diskMoebius (-σ.vertexTwo))
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
-    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
+    (Complex.contDiffAt_diskMoebius (Complex.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
   exact ContinuousAt.comp (f := fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
     conj (Complex.diskMoebius σ.vertexTwo w)) h3 h2
 
@@ -203,11 +203,11 @@ def wallSum (σ : CompactShape) (z : ℂ) : ℝ :=
     arg (1 - conj σ.vertexOne * σ.refl 2 z) - arg (1 - σ.vertexTwo * σ.refl 2 z)
 
 theorem refl_two_vertexTwo : σ.refl 2 σ.vertexTwo = σ.vertexTwo := by
-  have hξ := HypFold.norm_vertexTwo_lt_one h
-  have hm := HypFold.mob_vertexTwo_refl_two h hξ
+  have hξ := CompactFoldHypShape.norm_vertexTwo_lt_one h
+  have hm := CompactFoldHypTriangle.mob_vertexTwo_refl_two h hξ
   rw [Complex.diskMoebius_self, map_zero, mul_zero] at hm
-  have hR := HypFold.norm_refl_lt_one h 2 hξ
-  have hne := HypFold.one_sub_conj_mul_ne_zero hξ hR
+  have hR := CompactFoldHypTriangle.norm_refl_lt_one h 2 hξ
+  have hne := Complex.one_sub_conj_mul_ne_zero hξ hR
   rw [Complex.diskMoebius, div_eq_zero_iff] at hm
   rcases hm with hm | hm
   · exact sub_eq_zero.mp hm
@@ -215,7 +215,7 @@ theorem refl_two_vertexTwo : σ.refl 2 σ.vertexTwo = σ.vertexTwo := by
 
 theorem wallSum_vertexTwo :
     wallSum σ σ.vertexTwo = 2 * arg (1 - conj σ.vertexOne * σ.vertexTwo) := by
-  have hξ := HypFold.norm_vertexTwo_lt_one h
+  have hξ := CompactFoldHypShape.norm_vertexTwo_lt_one h
   have hreal : (1 : ℂ) - σ.vertexTwo * σ.vertexTwo = ((1 - σ.vertexTwo.re ^ 2 : ℝ) : ℂ) := by
     conv_lhs => rw [← vertexTwo_real (σ := σ)]
     push_cast
@@ -228,12 +228,12 @@ theorem wallSum_vertexTwo :
 
 theorem wallSum_const {z : ℂ} (hz : ‖z‖ < 1) :
     wallSum σ z = 2 * arg (1 - conj σ.vertexOne * σ.vertexTwo) := by
-  have hξ := HypFold.norm_vertexTwo_lt_one h
+  have hξ := CompactFoldHypShape.norm_vertexTwo_lt_one h
   have hS : IsPreconnected (Metric.ball (0 : ℂ) 1) := (convex_ball 0 1).isPreconnected
   have hT : ContinuousOn (wallSum σ) (Metric.ball (0 : ℂ) 1) := by
     intro w hw
     rw [mem_ball_zero_iff] at hw
-    have hR := HypFold.norm_refl_lt_one h 2 hw
+    have hR := CompactFoldHypTriangle.norm_refl_lt_one h 2 hw
     have c1 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg (conj σ.vertexOne) continuousAt_id
       (re_vertexOne_pos h hw)
     have c2 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg σ.vertexTwo continuousAt_id (re_vertexTwo_pos' h hw)
@@ -259,7 +259,7 @@ theorem two_arg_vertex :
   have ha0 := Complex.ne_zero_of_re_pos hre
   have hca : conj a = -exp ((S : ℂ) * I) * a := by
     rw [ha, map_sub, map_one, map_mul, Complex.conj_conj, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), mul_comm,
-      HypFold.one_sub_mul_vertex_eq h, hS]
+      CompactFoldHypShape.one_sub_mul_vertex_eq h, hS]
   have hexp : arg (exp ((S : ℂ) * I)) = S := by
     rw [exp_mul_I, arg_cos_add_sin_mul_I ⟨by linarith [Real.pi_pos], by linarith⟩]
   have e : ((-arg a : ℝ) : Real.Angle) =
@@ -295,8 +295,8 @@ theorem hypGauge_wallTwo {w : ℂ} (hw : ‖w‖ < 1) :
 
 end Shape
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall

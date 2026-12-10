@@ -9,13 +9,13 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open Bundle Manifold MeasureTheory Set
-open scoped Manifold ContDiff ENNReal BigOperators
+open Bundle _root_.Manifold MeasureTheory Set
+open scoped _root_.Manifold ContDiff ENNReal BigOperators
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

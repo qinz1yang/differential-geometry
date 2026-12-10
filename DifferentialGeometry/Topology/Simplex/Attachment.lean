@@ -39,7 +39,7 @@ theorem inl_eq_barycenter_iff (d : coordinateSet ℝ I) :
     r d = r coordinateBarycenter ↔ d = coordinateBarycenter := by
   constructor
   · intro hd
-    rcases (DifferentialGeometry.TopCat.Pushout.inl_eq_inl_iff h Subtype.val_injective
+    rcases (DifferentialGeometry.TopCat.inl_eq_inl_iff h Subtype.val_injective
       d coordinateBarycenter).mp hd with hd | ⟨_, a, _, _, ha⟩
     · exact hd
     · exact (boundary_ne_barycenter a.property ha.symm).elim
@@ -62,7 +62,7 @@ theorem preimage_inr_puncturedNeighborhood :
   Set.eq_univ_of_forall (inr_ne_barycenter h)
 
 theorem isOpen_puncturedNeighborhood : IsOpen (puncturedNeighborhood (r := r)) := by
-  rw [DifferentialGeometry.TopCat.Pushout.isOpen_iff_preimages h,
+  rw [DifferentialGeometry.TopCat.isOpen_iff_preimages h,
     preimage_inl_puncturedNeighborhood h, preimage_inr_puncturedNeighborhood h]
   exact ⟨isOpen_punctured, isOpen_univ⟩
 
@@ -74,7 +74,7 @@ def oldToNeighborhood : C(X, puncturedNeighborhood (r := r)) :=
   ⟨fun x ↦ ⟨b x, inr_ne_barycenter h x⟩, b.hom.continuous.subtype_mk _⟩
 
 theorem isClosedEmbedding_oldToNeighborhood : IsClosedEmbedding (oldToNeighborhood h) := by
-  have hb := DifferentialGeometry.TopCat.Pushout.isClosedEmbedding_inr h isClosedEmbedding_boundaryι
+  have hb := DifferentialGeometry.TopCat.isClosedEmbedding_inr h isClosedEmbedding_boundaryι
   exact IsClosedEmbedding.of_continuous_injective_isClosedMap (oldToNeighborhood h).continuous
     (fun x y hxy ↦ hb.injective (congrArg Subtype.val hxy))
     (hb.isClosedMap.subtype_mk (inr_ne_barycenter h))
@@ -107,7 +107,7 @@ theorem isQuotientMap_neighborhoodQuotient : IsQuotientMap (neighborhoodQuotient
     · intro hs
       have hparts := isOpen_sum_iff.mp hs
       apply (isOpen_puncturedNeighborhood h).isOpenEmbedding_subtypeVal.isOpen_iff_image_isOpen.mpr
-      apply (DifferentialGeometry.TopCat.Pushout.isOpen_iff_preimages h _).mpr
+      apply (DifferentialGeometry.TopCat.isOpen_iff_preimages h _).mpr
       constructor
       · have heq : r ⁻¹' (Subtype.val '' s) =
             Subtype.val '' ((cellToNeighborhood h) ⁻¹' s) := by
@@ -158,7 +158,7 @@ private theorem retractionOnSum_fiber (z z' : punctured I ⊕ X)
     retractionOnSum (g := g) z = retractionOnSum (g := g) z' := by
   have he := congrArg Subtype.val hz
   rcases z with d | x <;> rcases z' with e | y
-  · rcases (DifferentialGeometry.TopCat.Pushout.inl_eq_inl_iff h Subtype.val_injective d.val e.val).mp he
+  · rcases (DifferentialGeometry.TopCat.inl_eq_inl_iff h Subtype.val_injective d.val e.val).mp he
       with hde | ⟨a, a', haa', ha, ha'⟩
     · exact congrArg (fun d ↦ retractionOnSum (g := g) (Sum.inl d)) (Subtype.ext hde)
     · have hd : d = boundaryInclusion a := Subtype.ext ha
@@ -175,7 +175,7 @@ private theorem retractionOnSum_fiber (z z' : punctured I ⊕ X)
     have he : e = boundaryInclusion a := Subtype.ext ha.symm
     rw [he, retractionOnSum_boundary]
     exact hax.symm
-  · exact DifferentialGeometry.TopCat.Pushout.injective_inr h Subtype.val_injective he
+  · exact DifferentialGeometry.TopCat.injective_inr h Subtype.val_injective he
 
 def neighborhoodRetractionPoint (p : puncturedNeighborhood (r := r)) : X :=
   retractionOnSum (g := g)
@@ -228,7 +228,7 @@ private theorem deformationOnSum_fiber (t : unitInterval) (z z' : punctured I �
     deformationOnSum h (t, z) = deformationOnSum h (t, z') := by
   have he := congrArg Subtype.val hz
   rcases z with d | x <;> rcases z' with e | y
-  · rcases (DifferentialGeometry.TopCat.Pushout.inl_eq_inl_iff h Subtype.val_injective d.val e.val).mp he
+  · rcases (DifferentialGeometry.TopCat.inl_eq_inl_iff h Subtype.val_injective d.val e.val).mp he
       with hde | ⟨a, a', haa', ha, ha'⟩
     · exact congrArg (fun d ↦ deformationOnSum h (t, Sum.inl d)) (Subtype.ext hde)
     · have hd : d = boundaryInclusion a := Subtype.ext ha

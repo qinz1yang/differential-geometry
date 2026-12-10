@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -19,18 +18,16 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -44,22 +41,22 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
       (g : ∀ i, SmoothRiemannianMetric I3 (X i))
       (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
       (α : ℕ → ℝ), Tendsto α atTop atTop →
-      (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-        curvatureRadius (g i) p) →
+      (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+        CurvatureRadius.curvatureRadius (g i) p) →
     ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ → ℝ),
       (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
       (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
         ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+        ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
           curvatureDerivativeNorm (g i) k y ≤
-            A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+            A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p ≤ 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (mN : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
         (_ : ∀ b, IsManifold I3 ∞ (N b)) (mC : ∀ b, MetricSpace (C b)) (o : ∀ b, C b),
-        (∀ b, ProperSpace (N b) ∧ ProperSpace (C b) ∧ Nonempty (RadialConeData (o b)) ∧
+        (∀ b, ProperSpace (N b) ∧ ProperSpace (C b) ∧ Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData (o b)) ∧
           (∃ n : N b, ∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R → ∀ hR : 0 < R,
             Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR))
               (mC b) n (o b) δ₁)) ∧
@@ -80,9 +77,9 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
             SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * ((Z.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, (Z.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (Z.zero c hc).radius →
-            @HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1
               (β 1) ∧
-            @splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, (Z.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (Z.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -103,7 +100,7 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
             let η := (Z.zero c hc).radial
             let mr := (mX i).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
               (hmetric i) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
@@ -114,7 +111,7 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -201,8 +198,8 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
       rfl
     rw [heq]
     exact h
-  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
-  have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
+  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
+  have hmod := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
   have hSelectionData := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)

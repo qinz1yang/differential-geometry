@@ -17,7 +17,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
@@ -48,8 +48,8 @@ theorem doubleSphereCylinderMetric_eq_roundCylinderMetric :
     roundMetric_inner]
 
 private theorem roundThreeCylinderShrinkerMetric_inner_evolution
-    {t : ℝ} (ht : t < 1) (x : SpatialNeckCylinder)
-    (v w : TangentSpace SpatialNeckCylinderModel x) :
+    {t : ℝ} (ht : t < 1) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     roundThreeCylinderShrinkerMetric.inner x v w -
         2 * t * ricciTensor roundThreeCylinderShrinkerMetric x v w =
       (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).inner x v w := by
@@ -78,7 +78,7 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     (g g₀ : SmoothRiemannianMetric J M) {t : ℝ}
     (hflow : ∀ x : M, ∀ v w : TangentSpace J x,
       g.inner x v w = g₀.inner x v w - 2 * t * ricciTensor g₀ x v w)
-    (j : SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph SpatialNeckCylinderModel J ∞ j)
+    (j : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel J ∞ j)
     (hzero : localPullMetric g₀ j hj = roundThreeCylinderShrinkerMetric)
     (ht : t < 1) :
     localPullMetric g j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
@@ -93,7 +93,7 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (g : ℝ → SmoothRiemannianMetric J M)
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : M, ∀ v w : TangentSpace J x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w)
-    (j : SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph SpatialNeckCylinderModel J ∞ j)
+    (j : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel J ∞ j)
     (hzero : localPullMetric (g 0) j hj = roundThreeCylinderShrinkerMetric)
     (t : ℝ) (ht : t ≤ 0) :
     localPullMetric (g t) j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
@@ -101,25 +101,25 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (g t) (g 0) (hflow t ht) j hj hzero (ht.trans_lt (by norm_num))
 
 theorem eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
-    (g g₀ : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder) {t : ℝ}
-    (hflow : ∀ x : SpatialNeckCylinder, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
+    (g g₀ : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) {t : ℝ}
+    (hflow : ∀ x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder, ∀ v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x,
       g.inner x v w = g₀.inner x v w - 2 * t * ricciTensor g₀ x v w)
     (hzero : g₀ = Metric.Cylinder.doubleSphereCylinderMetric) (ht : t < 1) :
     g = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   have hs := localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
-    g g₀ hflow (Diffeomorph.refl SpatialNeckCylinderModel SpatialNeckCylinder ∞)
-    (Diffeomorph.refl SpatialNeckCylinderModel SpatialNeckCylinder ∞).isLocalDiffeomorph
+    g g₀ hflow (Diffeomorph.refl DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ∞)
+    (Diffeomorph.refl DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ∞).isLocalDiffeomorph
     (by
-      rw [← Diffeomorph.pullbackMetricCross_eq_localPullMetric,
-        Diffeomorph.pullbackMetricCross_refl, hzero,
+      rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl, hzero,
         doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric]) ht
-  rw [← Diffeomorph.pullbackMetricCross_eq_localPullMetric,
-    Diffeomorph.pullbackMetricCross_refl] at hs
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl] at hs
   exact hs
 
 theorem eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci_of_roundCylinderMetric
-    (g : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder) {t : ℝ}
-    (hflow : ∀ x : SpatialNeckCylinder, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) {t : ℝ}
+    (hflow : ∀ x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder, ∀ v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x,
       g.inner x v w =
         (Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x v w -
           2 * t * ricciTensor
@@ -133,12 +133,12 @@ theorem pullbackMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (g : ℝ → SmoothRiemannianMetric J M)
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : M, ∀ v w : TangentSpace J x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w)
-    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, J⟯ M)
-    (hzero : Diffeomorph.pullbackMetricCross (g 0) d = roundThreeCylinderShrinkerMetric)
+    (d : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, J⟯ M)
+    (hzero : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d = roundThreeCylinderShrinkerMetric)
     (t : ℝ) (ht : t ≤ 0) :
-    Diffeomorph.pullbackMetricCross (g t) d =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d =
       Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric] at hzero ⊢
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric] at hzero ⊢
   exact localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d
     d.isLocalDiffeomorph hzero t ht
 
@@ -146,47 +146,47 @@ theorem pullback_diagonalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ri
     (g : ℝ → SmoothRiemannianMetric J M)
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : M, ∀ v w : TangentSpace J x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w)
-    (d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, J⟯ M)
-    (hzero : Diffeomorph.pullbackMetricCross (g 0) d = cylinderDiagonalQuotientMetric)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, J⟯ M)
+    (hzero : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d = cylinderDiagonalQuotientMetric)
     (t : ℝ) (ht : t ≤ 0) :
-    localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+    localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
         Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
-  let h := fun s => Diffeomorph.pullbackMetricCross (g s) d
-  have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
+  let h := fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) d
+  have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x,
       (h s).inner x v w = (h 0).inner x v w - 2 * s * ricciTensor (h 0) x v w := by
     intro s hs x v w
     exact pullback_metric_inner_eq_sub_two_mul_ricci g hflow d (h 0) rfl s hs x v w
-  have hzero' : localPullMetric (h 0) cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph = roundThreeCylinderShrinkerMetric := by
-    change localPullMetric (Diffeomorph.pullbackMetricCross (g 0) d) _ _ = _
+  have hzero' : localPullMetric (h 0) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph = roundThreeCylinderShrinkerMetric := by
+    change localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d) _ _ = _
     rw [hzero, localPullMetric_cylinderDiagonalQuotientMetric]
   exact localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci h hflow'
-    cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph hzero' t ht
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph hzero' t ht
 
 theorem pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci
     (g : ℝ → SmoothRiemannianMetric J M)
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : M, ∀ v w : TangentSpace J x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w)
-    (d : CylinderAntipodalQuotient ≃ₘ⟮SpatialNeckCylinderModel, J⟯ M)
-    (hzero : Diffeomorph.pullbackMetricCross (g 0) d = cylinderAntipodalQuotientMetric)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, J⟯ M)
+    (hzero : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d = cylinderAntipodalQuotientMetric)
     (t : ℝ) (ht : t ≤ 0) :
-    localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderAntipodalQuotientMap
-      cylinderAntipodalQuotientMap_isLocalDiffeomorph =
+    localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph =
         Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
-  let h := fun s => Diffeomorph.pullbackMetricCross (g s) d
-  have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
+  let h := fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) d
+  have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x,
       (h s).inner x v w = (h 0).inner x v w - 2 * s * ricciTensor (h 0) x v w := by
     intro s hs x v w
     exact pullback_metric_inner_eq_sub_two_mul_ricci g hflow d (h 0) rfl s hs x v w
-  have hzero' : localPullMetric (h 0) cylinderAntipodalQuotientMap
-      cylinderAntipodalQuotientMap_isLocalDiffeomorph = roundThreeCylinderShrinkerMetric := by
-    change localPullMetric (Diffeomorph.pullbackMetricCross (g 0) d) _ _ = _
+  have hzero' : localPullMetric (h 0) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph = roundThreeCylinderShrinkerMetric := by
+    change localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0) d) _ _ = _
     rw [hzero, localPullMetric_cylinderAntipodalQuotientMetric]
   exact localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci h hflow'
-    cylinderAntipodalQuotientMap cylinderAntipodalQuotientMap_isLocalDiffeomorph hzero' t ht
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph hzero' t ht
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end
 

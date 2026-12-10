@@ -14,9 +14,9 @@ open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBase
 
-namespace PlanarBase
+
 
 def closedPantsHomeomorph (P : PlanarBase.{u} 3) : P.surface.Carrier ≃ₜ ClosedPants :=
   P.isSmoothEmbedding.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr P.range_embedding)
@@ -85,5 +85,5 @@ theorem exists_closedTriangleBoundaryGeneratorsOfKind {k : ℕ} (P : PlanarBase.
   subst k
   exact P.exists_closedTriangleBoundaryGenerators
 
-end PlanarBase
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBase

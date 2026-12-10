@@ -15,13 +15,13 @@ public import DifferentialGeometry.Topology.Algebra.Group.NilpotentCenter
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.ElementaryGroups
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology BoundaryAccumulation
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 
@@ -119,12 +119,12 @@ theorem exists_finite_boundaryOrbit_of_virtuallyNilpotent (hn : 1 ≤ n)
 
 theorem lorB_boundary_neg_of_ne {ξ η : BoundaryH n} (hne : ξ ≠ η) :
     lorB ξ.val η.val < 0 := by
-  have h := BoundaryHomeomorph.bratioB_nonneg ξ η
+  have h := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.bratioB_nonneg ξ η
   change 0 ≤ -lorB ξ.val η.val at h
   have hzero : lorB ξ.val η.val ≠ 0 := by
     intro he
     apply hne
-    apply BoundaryHomeomorph.boundary_eq_of_bratioB_eq_zero
+    apply DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.boundary_eq_of_bratioB_eq_zero
     change -lorB ξ.val η.val = 0
     rw [he, neg_zero]
   exact lt_of_le_of_ne (by linarith) hzero
@@ -214,9 +214,9 @@ theorem finite_of_three_boundary_fixed (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
       (poBoundaryMulAction hn).smul (γ : PO n 1) η = η ∧
       (poBoundaryMulAction hn).smul (γ : PO n 1) ζ = ζ) : Finite Γ := by
   let p := boundaryPairPoint ξ η hξη
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let : Finite (MulAction.stabilizer Γ p) :=
-    EquivariantMap.finite_stabilizer hn Γ hΓ p
+    EquivariantMaps.finite_stabilizer hn Γ hΓ p
   let j : Γ → MulAction.stabilizer Γ p := fun γ =>
     ⟨γ, smul_boundaryPairPoint_of_three_fixed hn γ hξη hξζ hηζ
       (hfix γ).1 (hfix γ).2.1 (hfix γ).2.2⟩
@@ -277,7 +277,7 @@ theorem isElementary_of_fg_virtuallyNilpotent (hn : 1 ≤ n)
   rcases finite_or_infinite Γ with hfinite | hinfinite
   · let := hfinite
     let := Fintype.ofFinite Γ
-    obtain ⟨p, hp, _⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn Γ
+    obtain ⟨p, hp, _⟩ := EquivariantMaps.exists_fixed_point_of_finite_subgroup hn Γ
     exact Or.inl ⟨hfinite, p, fun γ => hp γ γ.property⟩
   · let := hinfinite
     obtain ⟨ξ, hξ⟩ := exists_finite_boundaryOrbit_of_virtuallyNilpotent hn Γ hΓ hvirt

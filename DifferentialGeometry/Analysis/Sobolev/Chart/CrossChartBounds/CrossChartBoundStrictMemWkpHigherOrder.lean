@@ -44,13 +44,13 @@ theorem crossChartJointK
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
               (chartPullback I α v))
             (chartTargetEuclid (I := I) (M := M) γ) ∧
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
               (chartPullback I α v))
             (chartTargetEuclid (I := I) (M := M) γ) ≤
           ENNReal.ofReal K *
@@ -59,13 +59,13 @@ theorem crossChartJointK
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set K_M : Set M := K_α ∩ tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hKM_def
   have hKM_compact : IsCompact K_M :=
     hK_compact.inter_right (isClosed_tsupport _)
   have hKM_in_α : K_M ⊆ (chartAt H α).source := fun x hx => hK_α_in_α hx.1
   have hKM_in_γ : K_M ⊆ (chartAt H γ).source := fun x hx =>
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ hx.2
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M γ hx.2
   by_cases hKM_empty : K_M = ∅
   · refine ⟨1, one_pos, ?_⟩
     intro v _hv_mem hv_support
@@ -91,9 +91,9 @@ theorem crossChartJointK
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_M
     with hKEα_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
   have hKEα_compact : IsCompact K_E_α :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
   have hKEγ_subset_target : K_E_γ ⊆ chartTargetEuclid (I := I) (M := M) γ := by
     intro y hy
     rcases hy with ⟨x, hxK, hxy⟩
@@ -168,25 +168,25 @@ theorem crossChartJointK
   have hη_α_local_support_target : tsupport η_α_local ⊆ chartTargetEuclid (I := I) (M := M) α :=
     fun y hy => (hη_α_local_support hy).2
   set ρ_γ_M : M → ℝ :=
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_γ_M_def
   have hρ_γ_M_smooth : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ ρ_γ_M :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M γ
       : C^∞⟮I, M; ℝ⟯).contMDiff
   have hρ_γ_M_support_in_chart : tsupport ρ_γ_M ⊆ (chartAt H γ).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M γ
   have hρ_γ_M_compact : HasCompactSupport ρ_γ_M :=
     (isClosed_tsupport _).isCompact
   have hρ_γ_M_range : Set.range ρ_γ_M ⊆ Set.Icc (0 : ℝ) 1 := by
     rintro _ ⟨x, rfl⟩
-    refine ⟨(DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg γ x,
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one γ x⟩
-  set ργE : EuclN → ℝ := chartCutoffEuclidean (I := I) (M := M) γ ρ_γ_M with hργE_def
+    refine ⟨(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg γ x,
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one γ x⟩
+  set ργE : EuclN → ℝ := Tools.chartCutoffEuclidean (I := I) (M := M) γ ρ_γ_M with hργE_def
   have hργE_smooth : ContDiff ℝ (⊤ : ℕ∞) ργE :=
-    contDiff_etaEuclid (I := I) (M := M) γ ρ_γ_M hρ_γ_M_smooth hρ_γ_M_compact
+    Tools.contDiff_etaEuclid (I := I) (M := M) γ ρ_γ_M hρ_γ_M_smooth hρ_γ_M_compact
       hρ_γ_M_support_in_chart
   have hργE_compact : HasCompactSupport ργE :=
-    hasCompactSupport_etaEuclid (I := I) (M := M) γ ρ_γ_M hρ_γ_M_compact
+    Tools.hasCompactSupport_etaEuclid (I := I) (M := M) γ ρ_γ_M hρ_γ_M_compact
       hρ_γ_M_support_in_chart
   set η_combined : EuclN → ℝ := fun y => η_γ_local y * ργE y with hη_combined_def
   have hη_combined_smooth : ContDiff ℝ (⊤ : ℕ∞) η_combined :=
@@ -239,7 +239,7 @@ theorem crossChartJointK
     have hKchg_pos : 0 < (1 / Φ.jacobianLowerBound) ^ (1 / p.toReal) :=
       Real.rpow_pos_of_pos hjLB_inv_pos _
     rw [hK_chain_def]
-    unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder.wkpCompositionConstant
+    unfold DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder.wkpCompositionConstant
     have h_zero_in : (0 : ℕ) ∈ Finset.range (k + 1) :=
       Finset.mem_range.mpr (Nat.zero_lt_succ _)
     have h_at_zero : (Fintype.card (Fin 0 → Fin (Module.finrank ℝ E)) : ℝ) = 1 := by
@@ -309,22 +309,22 @@ theorem crossChartJointK
       hψ_total_support_in_η_combined
   have h_pointwise_eq : ∀ y ∈ Ωγ_target,
       chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
           (chartPullback I α v) y = ψ_total y := by
     intro y hy_target
     set z : M := (extChartAt I γ).symm ((toEuclidean (E := E)).symm y) with hz_def
     have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I γ).target := by
       have := hy_target
-      rw [hΩγ_target_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
+      rw [hΩγ_target_def, Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
       exact this
     have hz_source : z ∈ (extChartAt I γ).source :=
       (extChartAt I γ).map_target hsymm_target
     have hz_chartγ : z ∈ (chartAt H γ).source := by
-      rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)] at hz_source
       exact hz_source
     have h_pushed_eq : chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
         (chartPullback I α v) y =
         ρ_γ_M z * chartPullback I α v z := by
       unfold chartPushed
@@ -332,7 +332,7 @@ theorem crossChartJointK
     rw [h_pushed_eq]
     have hργE_y : ργE y = ρ_γ_M z := by
       rw [hργE_def]
-      exact etaEuclid_apply_of_mem (I := I) (M := M) γ ρ_γ_M hy_target
+      exact Tools.etaEuclid_apply_of_mem (I := I) (M := M) γ ρ_γ_M hy_target
     have hψ_total_y : ψ_total y = η_γ_local y * ργE y * χ_local (Φ.toFun y) := rfl
     rw [hψ_total_y]
     by_cases h_y_in_support_η_γ : y ∈ tsupport η_γ_local
@@ -388,11 +388,11 @@ theorem crossChartJointK
                     (toEuclidean (E := E)) (extChartAt I α z) := hx'_eq
                 exact (toEuclidean (E := E)).injective h_eu
               have hz_in_α_ext : z ∈ (extChartAt I α).source := by
-                rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+                rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
                   (I := I) (M := M)]
                 exact hz_in_α
               have hx'_α_ext : x' ∈ (extChartAt I α).source := by
-                rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+                rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
                   (I := I) (M := M)]
                 exact hx'_chart
               have h_inj := (extChartAt I α).injOn hx'_α_ext hz_in_α_ext h_eq_chart_α
@@ -461,10 +461,10 @@ theorem crossChartJointK
                 (toEuclidean (E := E)) (extChartAt I α z) := hx'_eq
             exact (toEuclidean (E := E)).injective h_eu
           have hx'_α_ext : x' ∈ (extChartAt I α).source := by
-            rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+            rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
               (I := I) (M := M)]; exact hx'_chart
           have hz_α_ext : z ∈ (extChartAt I α).source := by
-            rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+            rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
               (I := I) (M := M)]; exact hz_chartα
           have h_inj := (extChartAt I α).injOn hx'_α_ext hz_α_ext h_eq_chart
           have hz_in_K_α : z ∈ K_α := by rw [← h_inj]; exact hx'_K_α
@@ -484,7 +484,7 @@ theorem crossChartJointK
             simp only [Function.mem_support, ne_eq, h_ne_zero, not_false_eq_true]
           exact h_y_in_support_η_γ (subset_tsupport _ hy_in_support)
   have h_ae_eq : (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
         (chartPullback I α v)) =ᵐ[volume.restrict Ωγ_target] ψ_total := by
     refine (ae_restrict_iff' hΩγ_target_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
@@ -513,7 +513,7 @@ theorem crossChartJointK
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
           (chartPullback I α v)) Ωγ_target :=
     (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
       (d := Module.finrank ℝ E) hp_one hΩγ_target_open h_ae_eq).mpr
@@ -543,7 +543,7 @@ theorem crossChartJointK
       ENNReal.ofReal K_chain *
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p χ_local Ω_αγ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
+    DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
       hp_one hp_top hΩγα_open hΩαγ_open Φ k (le_refl k)
       hχ_local_mem_Ωαγ hχ_local_compact hχ_local_support_in_Ωαγ
   have h_chain_step_target :
@@ -600,7 +600,7 @@ theorem cross_chart_bound_strict_strong_memWkp_k
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p
           (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
             (chartPullback I α v))
           (chartTargetEuclid (I := I) (M := M) γ) ≤
         ENNReal.ofReal K *

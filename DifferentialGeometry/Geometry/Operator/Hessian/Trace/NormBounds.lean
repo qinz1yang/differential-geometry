@@ -13,10 +13,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     normSq0S g x 2
       (hessianSec (I := I) (leviCivitaConnection g)
         (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)
@@ -49,7 +49,7 @@ theorem normSq_hessian_metricTrace_le
 
 theorem sqrt_normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     Real.sqrt (normSq0S g x 2
       (hessianSec (I := I) (leviCivitaConnection g)
         (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)

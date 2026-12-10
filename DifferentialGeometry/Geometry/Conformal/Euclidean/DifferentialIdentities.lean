@@ -19,7 +19,7 @@ public import Mathlib.Order.CompletePartialOrder
 open RealInnerProductSpace InnerProductSpace Filter
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleRigidity
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
 variable {m : ℕ} (hm : 3 ≤ m)
 
@@ -790,4 +790,4 @@ theorem recipConfFactor_diag (hF : ContDiff ℝ 3 F)
   have hd := diag_liouville hm F hF hconf hU hx (j := a) (k := b)
   linear_combination (-((confFactorSq hm F x) ^ (-(5/2 : ℝ))) / 4) * hd
 
-end DifferentialGeometry.LiouvilleRigidity
+end DifferentialGeometry.Geometry.Conformal.Euclidean

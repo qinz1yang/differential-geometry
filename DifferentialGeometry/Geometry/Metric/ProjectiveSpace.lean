@@ -20,7 +20,7 @@ variable {n : Nat} [Fact (Module.finrank Real E = n + 1)]
 
 theorem realProjectiveSpaceAntipodalGroup_pullbackMetric_roundMetric
     (gamma : realProjectiveSpaceAntipodalGroup E) :
-    Diffeomorph.pullbackMetric (roundMetric (E := E) (n := n))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (roundMetric (E := E) (n := n))
       (MulAction.smulDiffeomorph (n := ∞) (𝓡 n) gamma) = roundMetric := by
   rcases realProjectiveSpaceAntipodalGroup_eq_one_or_generator gamma with h | h
   · have heq : MulAction.smulDiffeomorph (n := ∞) (𝓡 n) gamma =
@@ -30,9 +30,9 @@ theorem realProjectiveSpaceAntipodalGroup_pullbackMetric_roundMetric
       change gamma.1 x = x
       rw [h]
       rfl
-    rw [heq, Diffeomorph.pullbackMetric_refl]
+    rw [heq, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   · have heq : MulAction.smulDiffeomorph (n := ∞) (𝓡 n) gamma =
-        sphereDiffeo (E := E) (n := n) (LinearIsometryEquiv.neg Real) := by
+        DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (E := E) (n := n) (LinearIsometryEquiv.neg Real) := by
       apply _root_.Diffeomorph.ext
       intro x
       apply Subtype.ext
@@ -61,7 +61,7 @@ theorem localPullMetric_roundProjectiveMetric :
 
 theorem not_exists_diffeomorph_pullbackMetric_roundProjectiveMetric (hn : 0 < n) :
     ¬ ∃ Phi : RealProjectiveSpace E ≃ₘ⟮𝓡 n, 𝓡 n⟯ Metric.sphere (0 : E) 1,
-      Diffeomorph.pullbackMetricCross (roundMetric (E := E) (n := n)) Phi =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (roundMetric (E := E) (n := n)) Phi =
         roundProjectiveMetric := by
   rintro ⟨Phi, hmetric⟩
   let q := realProjectiveSpaceQuotientMap (E := E)
@@ -88,7 +88,7 @@ theorem not_exists_diffeomorph_pullbackMetric_roundProjectiveMetric (hn : 0 < n)
     have hPhi := congrArg
       (fun k : SmoothRiemannianMetric (𝓡 n) (RealProjectiveSpace E) =>
         k.inner (q x) (mfderiv (𝓡 n) (𝓡 n) q x v) (mfderiv (𝓡 n) (𝓡 n) q x w)) hmetric
-    rw [Diffeomorph.pullbackMetricCross_inner] at hPhi
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at hPhi
     have hround := congrArg
       (fun k : SmoothRiemannianMetric (𝓡 n) (Metric.sphere (0 : E) 1) => k.inner x v w)
       (localPullMetric_roundProjectiveMetric (E := E) (n := n))
@@ -98,7 +98,7 @@ theorem not_exists_diffeomorph_pullbackMetric_roundProjectiveMetric (hn : 0 < n)
   have hinj : Function.Injective
       ((Phi : RealProjectiveSpace E → Metric.sphere (0 : E) 1) ∘ q) := by
     rw [← hA]
-    exact (sphereDiffeo (E := E) (n := n) A).injective
+    exact (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (E := E) (n := n) A).injective
   have hdim : 0 < Module.finrank Real E := by
     rw [show Module.finrank Real E = n + 1 from Fact.out]
     exact Nat.succ_pos n

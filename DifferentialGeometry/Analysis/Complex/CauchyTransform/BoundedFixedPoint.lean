@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Metric MeasureTheory
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Analysis.CauchyTransform
+namespace DifferentialGeometry.Analysis.Complex.CauchyTransform
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
@@ -150,7 +150,7 @@ theorem exists_unit_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     exact ((P - 1).norm_coe_le_norm z).trans_lt (hn.trans_lt hb)
   simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one hz
 
-end DifferentialGeometry.Analysis.CauchyTransform
+end DifferentialGeometry.Analysis.Complex.CauchyTransform
 
 section
 
@@ -160,7 +160,7 @@ noncomputable section
 open Set Filter Metric MeasureTheory
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Analysis.CauchyTransform
+namespace DifferentialGeometry.Analysis.Complex.CauchyTransform
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
@@ -213,6 +213,6 @@ theorem exists_unit_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
   · simpa only [hcoef P] using hP
   · exact hi
 
-end DifferentialGeometry.Analysis.CauchyTransform
+end DifferentialGeometry.Analysis.Complex.CauchyTransform
 end
 end

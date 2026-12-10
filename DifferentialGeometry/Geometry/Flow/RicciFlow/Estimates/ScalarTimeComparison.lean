@@ -10,14 +10,14 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Geometry.Curvature
+open Set
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionFamily (I := I) (M := M)}
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
 
 theorem IsSolutionOn.lipschitzOnWith_inv_max_scalar_Icc
     (hS : IsSolutionOn S D) {a b q : ℝ} {C : ℝ≥0} (hq : 0 < q)

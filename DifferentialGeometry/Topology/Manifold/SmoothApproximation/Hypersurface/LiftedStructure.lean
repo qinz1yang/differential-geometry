@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Function Manifold TopologicalSpace
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -283,4 +283,4 @@ theorem contMDiff_lifted_deck (hF : IsLocalDiffeomorphOn J I n F W) {τ : W → 
   have h := contMDiff_lifted_proj hF w
   refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun v => hFτ v)
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

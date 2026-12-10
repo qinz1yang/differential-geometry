@@ -48,6 +48,8 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMoves
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -59,11 +61,11 @@ open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
 
-namespace Fold
+
+
 
 open ConeShape
 
@@ -141,25 +143,25 @@ end Closed
 
 section Bound
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
   (m₁ m₂ : Fin d.fillingCount) (hk : d.k = 3)
   (hj : ∀ m : Fin d.fillingCount, (C.port (.inr m)).val ≠ 0)
   (hp : ∀ m : Fin d.fillingCount, 0 < (d.fillingSlope m).1)
   {σ : ConeShape} (D : σ.FoldData)
-  (hθ₁ : σ.θ₁ * (chartNumbers C m₁ m₂).p₁ = Real.pi)
-  (hθ₂ : σ.θ₂ * (chartNumbers C m₁ m₂).p₂ = Real.pi)
+  (hθ₁ : σ.θ₁ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₁ = Real.pi)
+  (hθ₂ : σ.θ₂ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₂ = Real.pi)
   (hc₁ : C.tubeCentre m₁ = ((3 / 2 : ℝ) : ℂ)) (hc₂ : C.tubeCentre m₂ = ((-(3 / 2) : ℝ) : ℂ))
 
-theorem midSet_subset_foldDomain (Y : ℝ) : midSet σ Y ⊆ foldDomain C m₁ m₂ D hθ₁ hθ₂ :=
+theorem midSet_subset_foldDomain (Y : ℝ) : midSet σ Y ⊆ FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂ :=
   fun _ hq => domain_subset_baseDomain C m₁ m₂ D hθ₁ hθ₂ hq.1.1.1
 
 include hj hp hc₁ hc₂ in
-theorem exists_foldRel_unit {y : ModelCoordinates} (hy : y ∈ foldDomain C m₁ m₂ D hθ₁ hθ₂) :
+theorem exists_foldRel_unit {y : ModelCoordinates} (hy : y ∈ FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂) :
     ∃ y₀, zOf y₀ ∈ σ.domain ∧ 0 ≤ y₀ 2 ∧ y₀ 2 < 1 ∧
-      FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-        (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
+      FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+        (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   obtain ⟨y₁, hy₁, hrel⟩ := exists_foldRel_domain C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hy
-  have hrel' := foldRel_moveTrans C m₁ m₂ hk D hθ₁ hθ₂ hrel.mem (-⌊y₁ 2⌋)
+  have hrel' := FilledPantsGeometryGenerators.foldRel_moveTrans C m₁ m₂ hk D hθ₁ hθ₂ hrel.mem (-⌊y₁ 2⌋)
   refine ⟨moveTrans ((-⌊y₁ 2⌋ : ℤ) : ℝ) y₁, by rw [zOf_moveTrans]; exact hy₁, ?_, ?_,
     hrel.trans hrel'⟩
   · rw [moveTrans_two]
@@ -170,10 +172,10 @@ theorem exists_foldRel_unit {y : ModelCoordinates} (hy : y ∈ foldDomain C m₁
     linarith [Int.lt_floor_add_one (y₁ 2)]
 
 theorem exhaustFn_comp_eventuallyEq {y y' : ModelCoordinates}
-    (h : FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
-      (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y') :
+    (h : FoldRel (coordinateModelMetric .hyperbolicProduct) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂)
+      (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y') :
     ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-      Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
         coordinateModelMetric .hyperbolicProduct ∧ γ y = y' ∧
       (exhaustFn C m₁ m₂ hk D hθ₁ hθ₂ ∘ γ) =ᶠ[𝓝 y] exhaustFn C m₁ m₂ hk D hθ₁ hθ₂ := by
   obtain ⟨γ, hγ, hy, U, hyU, -, -, hid⟩ := h
@@ -183,10 +185,10 @@ theorem exhaustFn_comp_eventuallyEq {y y' : ModelCoordinates}
 
 include hj hp hc₁ hc₂ in
 theorem exists_bound_fderiv_exhaustFn :
-    ∃ K : ℝ, 1 ≤ K ∧ ∀ p ∈ foldDomain C m₁ m₂ D hθ₁ hθ₂, ∀ v : ModelCoordinates,
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ p ∈ FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂, ∀ v : ModelCoordinates,
       |fderiv ℝ (exhaustFn C m₁ m₂ hk D hθ₁ hθ₂) p v| ≤
         K * Real.sqrt (coordinateInner .hyperbolicProduct p v v) := by
-  set N := foldDomain C m₁ m₂ D hθ₁ hθ₂
+  set N := FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂
   set Yt := D.topHeight
   have hYt : 0 < Yt := lt_trans one_pos (one_lt_topHeight D)
   have hθ : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
@@ -249,13 +251,13 @@ end Bound
 
 section Interior
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
   (m₁ m₂ : Fin d.fillingCount) (hk : d.k = 3)
   (hj : ∀ m : Fin d.fillingCount, (C.port (.inr m)).val ≠ 0)
   (hp : ∀ m : Fin d.fillingCount, 0 < (d.fillingSlope m).1)
   {σ : ConeShape} (D : σ.FoldData)
-  (hθ₁ : σ.θ₁ * (chartNumbers C m₁ m₂).p₁ = Real.pi)
-  (hθ₂ : σ.θ₂ * (chartNumbers C m₁ m₂).p₂ = Real.pi)
+  (hθ₁ : σ.θ₁ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₁ = Real.pi)
+  (hθ₂ : σ.θ₂ * (FilledPantsGeometryFold.chartNumbers C m₁ m₂).p₂ = Real.pi)
   (hc₁ : C.tubeCentre m₁ = ((3 / 2 : ℝ) : ℂ)) (hc₂ : C.tubeCentre m₂ = ((-(3 / 2) : ℝ) : ℂ))
   (hall : ∀ m, m = m₁ ∨ m = m₂)
 
@@ -265,10 +267,10 @@ theorem contMDiff_twoConeExhaust :
     ContMDiff (𝓡 3) 𝓘(ℝ) ∞ (twoConeExhaust C hk D) := by
   let _ := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   intro x
-  obtain ⟨y, hy, rfl⟩ := surjective_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hall x
-  apply (isLocalDiffeomorphAt_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hy).contMDiffAt_of_comp
+  obtain ⟨y, hy, rfl⟩ := FilledPantsGeometryFold.surjective_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hall x
+  apply (FilledPantsGeometryFold.isLocalDiffeomorphAt_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hy).contMDiffAt_of_comp
   exact ((contDiffOn_exhaustFn C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂).contDiffAt
-    ((foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen.mem_nhds hy)).contMDiffAt
+    ((FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂).isOpen.mem_nhds hy)).contMDiffAt
 
 include hj hp hθ₁ hθ₂ hc₁ hc₂ hall in
 theorem continuous_twoConeExhaust : Continuous (twoConeExhaust C hk D) := by
@@ -277,10 +279,10 @@ theorem continuous_twoConeExhaust : Continuous (twoConeExhaust C hk D) := by
 
 include hj hp hc₁ hc₂ in
 theorem continuousOn_foldMap :
-    ContinuousOn (foldMap C m₁ m₂ hk D hθ₁ hθ₂) (foldDomain C m₁ m₂ D hθ₁ hθ₂) := by
+    ContinuousOn (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂) (FilledPantsGeometryFold.foldDomain C m₁ m₂ D hθ₁ hθ₂) := by
   let _ := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   intro y hy
-  exact (isLocalDiffeomorphAt_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂
+  exact (FilledPantsGeometryFold.isLocalDiffeomorphAt_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂
     hy).contMDiffAt.continuousAt.continuousWithinAt
 
 include hj hp hθ₁ hθ₂ hc₁ hc₂ hall in
@@ -291,13 +293,13 @@ theorem isProperMap_twoConeExhaust : IsProperMap (twoConeExhaust C hk D) := by
   obtain ⟨R, hR⟩ := hK.bddAbove
   set Y := max R (Real.log D.topHeight)
   have hθ : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
-  have himg : IsCompact (foldMap C m₁ m₂ hk D hθ₁ hθ₂ '' midSet σ Y) :=
+  have himg : IsCompact (FilledPantsGeometryFold.foldMap C m₁ m₂ hk D hθ₁ hθ₂ '' midSet σ Y) :=
     (isCompact_midSet hθ Y).image_of_continuousOn
       ((continuousOn_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂).mono
         (midSet_subset_foldDomain C m₁ m₂ D hθ₁ hθ₂ Y))
   refine himg.of_isClosed_subset (hK.isClosed.preimage hcont) fun x hx => ?_
   have hxR : twoConeExhaust C hk D x ≤ R := hR hx
-  obtain ⟨y, hy, rfl⟩ := surjective_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hall x
+  obtain ⟨y, hy, rfl⟩ := FilledPantsGeometryFold.surjective_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hall x
   obtain ⟨y₀, hD, h0, h1, hrel⟩ := exists_foldRel_unit C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hy
   refine ⟨y₀, ⟨⟨⟨hD, ?_⟩, h0⟩, h1.le⟩, hrel.map_eq⟩
   change y₀ 1 ≤ Y
@@ -316,8 +318,8 @@ theorem isProperMap_twoConeExhaust : IsProperMap (twoConeExhaust C hk D) := by
 
 end Interior
 
-end Fold
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

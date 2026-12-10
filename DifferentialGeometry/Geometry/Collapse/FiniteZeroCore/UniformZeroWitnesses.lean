@@ -12,7 +12,6 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScalin
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -23,16 +22,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -43,19 +40,19 @@ theorem uniform_joint_zero_witnesses
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     {ε δ' e T : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ' : 0 < δ') (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop, ∀ (p : X i) (r : ℝ) (hr : 0 < r),
-      r ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+      r ≤ 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
       ∃ s ∈ Icc T V, ∃ hs : 0 < s,
       ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
         letI := mN
@@ -70,7 +67,7 @@ theorem uniform_joint_zero_witnesses
           fourPointComparison 0 (univ : Set N) ∧
           (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
             f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
             ProperSpace C ∧
             (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
               Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
@@ -120,7 +117,7 @@ theorem uniform_joint_zero_witnesses
     linarith
   obtain ⟨V, hTV, α₀, hGC⟩ := Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun i => {pr : X i × ℝ //
-      0 < pr.2 ∧ pr.2 ≤ 2 * firstVolumeScale (g i) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
+      0 < pr.2 ∧ pr.2 ≤ 2 * Volume.firstVolumeScale (g i) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
     (fun i y s => ∃ hs : 0 < s,
       ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
         letI := mN
@@ -135,7 +132,7 @@ theorem uniform_joint_zero_witnesses
           fourPointComparison 0 (univ : Set N) ∧
           (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
             f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
             ProperSpace C ∧
             (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
               Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
@@ -165,7 +162,7 @@ theorem uniform_joint_zero_witnesses
           (fun j => normalizedCenterMetric (g (a j)) ((z j).1.2) (z j).2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
-        exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
+        DifferentialGeometry.Geometry.Metric.Approximation.exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
       let instRB_LPA02 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_LPA02 : IsRiemannianManifold I3 N := hRiem
@@ -176,14 +173,14 @@ theorem uniform_joint_zero_witnesses
         rfl
       have hn : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ K - 1 by omega)
       have hfour : fourPointComparison 0 (univ : Set N) :=
-        DifferentialGeometry.Geometry.FiniteComparison.fourPointComparison_zero_univ_finite G hn
+        DifferentialGeometry.Geometry.Comparison.FiniteMetric.fourPointComparison_zero_univ_finite G hn
           hGnorm hsecG
       have hseg : ∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
           f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂ :=
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
-          (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn hGnorm)
+          (DifferentialGeometry.Geometry.Comparison.FiniteMetric.approximate_midpoints_finite G hn hGnorm)
           x y
-      obtain ⟨Hb, hHb, hsecM⟩ := @DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual (fun j => X (a j))
+      obtain ⟨Hb, hHb, hsecM⟩ := @DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual (fun j => X (a j))
         (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))
         (fun j => (inferInstance : ChartedSpace E3 (X (a j))))
         (fun j => (inferInstance : IsManifold I3 ∞ (X (a j))))

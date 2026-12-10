@@ -30,7 +30,7 @@ end FiniteCutCapTrace
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Geometrization
 
 universe u
 
@@ -38,7 +38,7 @@ open DifferentialGeometry.Topology (SphericalCutCapTransition)
 
 theorem metricCutCapEvent_hsum_of_cutComponentGluing_of_cutCapSummandCountDetermined
     {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3} {a s : ℝ}
-    (E : MetricCutCapEvent M Q a s)
+    (E : Surgery.MetricCutCapEvent M Q a s)
     (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
     (hglue : E.transition.cutComponentGluing)
@@ -48,7 +48,7 @@ theorem metricCutCapEvent_hsum_of_cutComponentGluing_of_cutCapSummandCountDeterm
     E.transition S hS hglue hcount
 
 theorem finiteSurgeryHistory_event_hsum_of_cutComponentGluing_of_cutCapSummandCountDetermined
-    (H : FiniteSurgeryHistory.{u})
+    (H : Surgery.FiniteSurgeryHistory.{u})
     (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
     (hglue : ∀ i : Fin H.eventCount, (H.event i).transition.cutComponentGluing)
@@ -57,4 +57,4 @@ theorem finiteSurgeryHistory_event_hsum_of_cutComponentGluing_of_cutCapSummandCo
   fun i => metricCutCapEvent_hsum_of_cutComponentGluing_of_cutCapSummandCountDetermined
     (H.event i) S hS (hglue i) (hcount i)
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Geometrization

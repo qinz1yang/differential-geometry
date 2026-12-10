@@ -301,7 +301,7 @@ theorem exists_core_neighborhood_partialDiffeomorph
   let hU : Nonempty C.uncappingInterior :=
     ⟨⟨C.coreInclusion x₀,C.coreInclusion_mem_uncappingInterior x₀⟩⟩
   obtain ⟨A,hAs,hAt,hAf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hlocal.isLocalDiffeomorphOn univ) isOpen_univ
       ⟨Classical.choice hU,mem_univ _⟩ hf.injOn
   let B := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3)

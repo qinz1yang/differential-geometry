@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -18,8 +18,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -208,7 +208,7 @@ theorem markerLocalitySourceCutoff_maps_near_circleCore (C : StageChain P Kj Ξ 
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 0 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ κ * ρ p) →
-      ∀ p, f p ∈ tsupport (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      ∀ p, f p ∈ tsupport (Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
           (gafCircleVector P) (gafCircleMarker P)) →
         p ∈ circleCore P.toLocalChartFamily P.zero ∧
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (f p) ∈
@@ -236,7 +236,7 @@ theorem markerLocalitySourceCutoff_maps_near_circleCore (C : StageChain P Kj Ξ 
       exact ⟨j, hj, by linarith⟩)
   refine ⟨κ, hκ, hκS, fun f hf p hp => ?_⟩
   obtain ⟨-, hloc, -, -⟩ := hrow f hf
-  have hp' : f p ∈ closure (_root_.Function.support (markerLocalitySourceCutoff edgeTransition
+  have hp' : f p ∈ closure (_root_.Function.support (Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition
       (fun j => ρ j.1) (gafCircleVector P) (gafCircleMarker P)) ∩ univ) := by
     rw [inter_univ]
     exact hp

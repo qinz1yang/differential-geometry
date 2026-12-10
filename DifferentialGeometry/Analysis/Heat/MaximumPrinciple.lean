@@ -23,17 +23,15 @@ open Bundle Manifold MeasureTheory Set Filter SignType
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma sndFDeriv_apply_self_nonpos_of_isLocalMax
@@ -77,7 +75,7 @@ theorem weak_maximum_principle_of_closed
     (h_initial : ∀ x : M, u 0 x ≤ 0) :
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x : M, u t x ≤ 0 := by
   classical
-  let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
       connection := fun _ => DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
@@ -112,8 +110,8 @@ theorem weak_maximum_principle_of_closed
           (I := I) G T (fun _ _ => 0) u t x =
           Du t x - ΔG (I := I) g ⟨u t, hu_smooth t⟩ x := by
         unfold DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift
-        rw [DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift_zero_drift]
-        rw [DifferentialGeometry.Geometry.Curvature.heatOperator_eq_laplacianAt]
+        rw [DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift_zero_drift]
+        rw [DifferentialGeometry.Geometry.Operator.Family.heatOperator_eq_laplacianAt]
         rw [DifferentialGeometry.Geometry.Operator.laplacianAt_eq_delta
           (I := I) G t (hu_smooth t) rfl x]
         rw [(h_t_diff t ht x).hasDerivWithinAt.derivWithin huniq]
@@ -135,6 +133,6 @@ theorem weak_maximum_principle_of_closed
 
 end MaxPrinciple
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat

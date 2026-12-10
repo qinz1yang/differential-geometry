@@ -46,13 +46,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace ElementaryPresentation
 
-open SplitTube
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 theorem solidPt_inj {z z' : ℂ} {w w' : Circle} (hz : ‖z‖ ≤ 3) (hz' : ‖z'‖ ≤ 3)
@@ -160,6 +159,6 @@ theorem liftMap_injOn (t : Bool) :
 
 end Lift
 
-end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

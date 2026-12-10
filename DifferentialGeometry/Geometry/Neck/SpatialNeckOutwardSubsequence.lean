@@ -11,16 +11,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -34,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_outward_spatialNeck_subsequence
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (D : ∀ i : ℕ, SpatialNeckSideData (W i))
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -102,7 +102,7 @@ theorem exists_outward_spatialNeck_subsequence
 theorem eventually_mem_spatialNeck_lower
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (D : ∀ i : ℕ, SpatialNeckSideData (W i))
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -120,7 +120,7 @@ theorem eventually_mem_spatialNeck_lower
 theorem eventually_mem_spatialNeck_lower_of_pairwise_disjoint
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (D : ∀ i : ℕ, SpatialNeckSideData (W i))
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -139,7 +139,7 @@ theorem eventually_mem_spatialNeck_lower_of_pairwise_disjoint
 theorem exists_outward_spatialNeck_exhaustion
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (D : ∀ i : ℕ, SpatialNeckSideData (W i))
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)

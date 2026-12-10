@@ -28,7 +28,7 @@ open Set Filter Metric
 open DifferentialGeometry.Topology.Planar
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def bigonInside (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : Set (ℝ × ℝ) :=
   bigonPlaneEquiv ⁻¹' Schoenflies.inside (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂)
@@ -297,7 +297,7 @@ theorem upper_halfBall (h : IsUpperBigon γ c t₁ t₂) {x : ℝ}
 
 end IsUpperBigon
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end
 
 section
@@ -305,11 +305,10 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
-theorem exists_lift_of_torusMatrix_eq_one (φ : TDiff) (h : torusMatrix φ = 1) :
+theorem exists_lift_of_torusMatrix_eq_one (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     ∃ Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ), (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
       ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n) := by
   obtain ⟨Φ, -, hlift, -, hdeck⟩ := exists_torusLiftDiffeomorph φ
@@ -358,7 +357,7 @@ theorem deriv_lift_ne_zero {f : Circle → Circle} (hf : ContMDiff (𝓡 1) (�
   rw [← he, hev] at hv
   exact hv
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end
 
 section
@@ -366,7 +365,7 @@ open Set Filter Metric
 open DifferentialGeometry.Topology.Planar
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
     bigonRegion γ t₁ t₂ = closure (bigonInside γ t₁ t₂) :=
@@ -530,7 +529,7 @@ theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : 
           ring
         · rw [max_eq_left hle', min_eq_right hle', abs_of_nonpos (sub_nonpos.mpr hle'), neg_sub]
           ring
-      have h := DifferentialGeometry.CheegerGromovCompactness.abs_sub_lt_of_mem_Ioo
+      have h := DifferentialGeometry.Geometry.Metric.Convergence.abs_sub_lt_of_mem_Ioo
         (t := (Γ i tq).1) (u := (Γ i tp).1)
         (s := max (γ t₁).1 (γ t₂).1) (δ := |(γ t₂).1 - (γ t₁).1|)
         (by rw [hmin]; exact hq1.1) hq1.2
@@ -637,7 +636,7 @@ theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUp
 
 end IsUpperBigon
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end
 
 section
@@ -645,9 +644,8 @@ open Set Filter Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Planar DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 private def intVec (k : ℤ × ℤ) : ℝ × ℝ := ((k.1 : ℝ), (k.2 : ℝ))
 
@@ -1402,7 +1400,7 @@ private theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       constructor <;> linarith [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩
 
-private theorem exists_isotopic_height_push (φ : TDiff) (h : torusMatrix φ = 1) {s : Circle}
+private theorem exists_isotopic_height_push (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) {s : Circle}
     (hs : IsRegularHeight φ s) (hne : ∃ z, heightOnCircle φ z = s) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ IsRegularHeight ψ s ∧
       {z | heightOnCircle ψ z = s}.ncard + 2 = {z | heightOnCircle φ z = s}.ncard := by
@@ -1483,7 +1481,7 @@ private theorem exists_isotopic_height_push (φ : TDiff) (h : torusMatrix φ = 1
   rw [hev.mfderiv_eq]
   exact hs z ((hiff z).mp hz).1
 
-theorem exists_isotopic_ncard_lt (φ : TDiff) (h : torusMatrix φ = 1) {s : Circle}
+theorem exists_isotopic_ncard_lt (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) {s : Circle}
     (hs : IsRegularHeight φ s) (hne : ∃ z, heightOnCircle φ z = s) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ IsRegularHeight ψ s ∧
       {z | heightOnCircle ψ z = s}.ncard < {z | heightOnCircle φ z = s}.ncard := by
@@ -2083,7 +2081,7 @@ private theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ)
       constructor <;> linarith [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩
 
-private theorem exists_isotopic_annulus_push_add_two (φ : TDiff) (h : torusMatrix φ = 1)
+private theorem exists_isotopic_annulus_push_add_two (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (s : Circle) (hs : ∀ z, heightOnCircle φ z ≠ s) (θ : Circle)
     (hθ : ∀ z, (φ (alphaCircle z)).1 = θ →
       mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0)
@@ -2213,7 +2211,7 @@ private theorem exists_isotopic_annulus_push_add_two (φ : TDiff) (h : torusMatr
     rw [hev.mfderiv_eq]
     exact hθ z ((hiff z).mp hz).1
 
-theorem exists_isotopic_annulus_push (φ : TDiff) (h : torusMatrix φ = 1) (s : Circle)
+theorem exists_isotopic_annulus_push (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) (s : Circle)
     (hs : ∀ z, heightOnCircle φ z ≠ s) (θ : Circle)
     (hθ : ∀ z, (φ (alphaCircle z)).1 = θ →
       mfderiv (𝓡 1) (𝓡 1) (fun z => (φ (alphaCircle z)).1) z ≠ 0)
@@ -2225,5 +2223,5 @@ theorem exists_isotopic_annulus_push (φ : TDiff) (h : torusMatrix φ = 1) (s : 
   obtain ⟨ψ, h1, h2, h3, h4, -⟩ := exists_isotopic_annulus_push_add_two φ h s hs θ hθ harc
   exact ⟨ψ, h1, h2, h3, by omega⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end

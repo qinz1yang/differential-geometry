@@ -6,15 +6,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitIn
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace Filter
@@ -27,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 section HEvt
 
 theorem isSmoothEmbedding_heq {H₁ : FiniteVolumeHyperbolicModel.{u}}
-    {A B : OrientedThreeStage.{u}} (h : A = B) {qA : H₁.Carrier → A.Carrier}
+    {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) {qA : H₁.Carrier → A.Carrier}
     {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB) (U : TopologicalSpace.Opens H₁.Carrier) :
     IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => qA x) →
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => qB x) := by
@@ -35,7 +32,7 @@ theorem isSmoothEmbedding_heq {H₁ : FiniteVolumeHyperbolicModel.{u}}
 
 end HEvt
 
-theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hEvtLate {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -184,7 +181,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose sl hsl1 hsl2 hsl3 using fun m => hRegRight F.observation (u m) (hu m) (δm m) (hδm0 m)
   set t' : ℕ → ℝ := fun m => (sl m).time with ht'def
   let q' : (m : ℕ) → H.Carrier → (postStage F.observation (t' m)).Carrier := fun m x =>
-    cast (congrArg OrientedThreeStage.Carrier (hsl3 m)) (q (m + M₀) x)
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (hsl3 m)) (q (m + M₀) x)
   have hqq' : ∀ m, HEq (q (m + M₀)) (q' m) := fun m => heq_cast_comp (hsl3 m) (q (m + M₀))
   have ht'tend : Tendsto t' atTop atTop := tendsto_atTop_mono (fun m => hsl1 m) hutend
   have hadm' : ∀ m, ∃ R'' : ℝ, R ≤ R'' ∧
@@ -225,7 +222,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨σ', hσ', H', S', hW', hconv', hESC', ψ', hψbp, hψconv, hfpart⟩ :=
     hT t' ht'tend (fun m => ⟨sl m, rfl⟩) q' hadm' hesc'
   refine ⟨fun m => σ' m + M₀, fun a b hab => Nat.add_lt_add_right (hσ' hab) _, H', S', hW', hconv',
-    hESC', fun m x => cast (congrArg OrientedThreeStage.Carrier (hsl3 (σ' m)).symm) (ψ' m x),
+    hESC', fun m x => cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (hsl3 (σ' m)).symm) (ψ' m x),
     fun m => ?_, ?_, hfpart⟩
   · change cast _ (ψ' m H'.basepoint) = q (σ' m + M₀) H.basepoint
     rw [hψbp m]
@@ -236,7 +233,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine ⟨max I' (max m' N), fun m hm => ?_⟩
     obtain ⟨U, hU, hsm, hemb, hck⟩ := hI' m ((le_max_left _ _).trans hm)
     have hσm : max m' N ≤ σ' m := ((le_max_right _ _).trans hm).trans (hσ'.id_le m)
-    have hψψ : HEq (fun x => cast (congrArg OrientedThreeStage.Carrier (hsl3 (σ' m)).symm)
+    have hψψ : HEq (fun x => cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (hsl3 (σ' m)).symm)
         (ψ' m x)) (ψ' m) := (heq_cast_comp (hsl3 (σ' m)).symm (ψ' m)).symm
     let UB : TopologicalSpace.Opens H'.Carrier :=
       ⟨riemannianBallOf H'.metric H'.basepoint r, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩

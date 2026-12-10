@@ -11,7 +11,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensi
 @[expose] public section
 
 open Set Topology
-open DifferentialGeometry.Topology.Collar
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
@@ -92,7 +91,7 @@ theorem exists_disjoint_shrunk_halfCollars
     intro i j hij
     rw [hrange i, hrange j]
     exact hd hij
-  obtain ⟨a, ha, hpair⟩ := Collar.disjointHalfCollarFamily hf hzero hd'
+  obtain ⟨a, ha, hpair⟩ := CollarFamily.disjointHalfCollarFamily hf hzero hd'
   let δ : ℝ := min a (1 / 2)
   have hδ : 0 < δ := lt_min ha (by norm_num)
   have hδ1 : δ ≤ 1 := (min_le_right a (1 / 2)).trans (by norm_num)

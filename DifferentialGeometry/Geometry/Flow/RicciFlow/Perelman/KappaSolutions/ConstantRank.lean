@@ -28,9 +28,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe uH
@@ -38,7 +37,7 @@ universe uH
 variable {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ
     (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
 local instance terminalDichotomyTopology : TopologicalSpace F.M := F.topology
 local instance terminalDichotomyCharted : ChartedSpace H F.M := F.charted
@@ -57,7 +56,7 @@ local instance terminalDichotomySemilocallySimplyConnected :
 
 def TerminalConstantRankDichotomyFrontier
     (F : PointedFlowData.{0, 0, uH} (I := I) D) : Prop :=
-  TerminalConstantRankParallelKernel (I := I) F →
+  Compactness.TerminalConstantRankParallelKernel (I := I) F →
     (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
       Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
@@ -72,7 +71,7 @@ theorem terminalConstantRankDichotomyFrontier_of_terminal_product
   fun _ => Or.inr hprod
 
 theorem terminalConstantRankParallelKernel_branch
-    (h : TerminalConstantRankParallelKernel (I := I) F) :
+    (h : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
       (∀ x : F.M, Module.finrank ℝ
         (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
@@ -87,7 +86,7 @@ theorem terminalConstantRankParallelKernel_branch
 
 theorem terminalNullPlaneSplitting_of_constantRankDichotomyFrontier
     (hfrontier : TerminalConstantRankDichotomyFrontier (I := I) F)
-    (h : TerminalConstantRankParallelKernel (I := I) F) :
+    (h : Compactness.TerminalConstantRankParallelKernel (I := I) F) :
     TerminalNullPlaneSplitting (I := I) F :=
   fun _ _ _ _ _ => hfrontier h
 

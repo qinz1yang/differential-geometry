@@ -60,7 +60,7 @@ theorem contractibleSpace_puncturedHalfSpace (hp : p.val 0 = 0) :
 variable (k : Type) [Field k]
 
 theorem finiteHomologyType_localHalfSpace (hp : p.val 0 = 0) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of (EuclideanHalfSpace n))
         ({p}ᶜ : Set (EuclideanHalfSpace n)) (ModuleCat.of k k)) := by
   let := contractibleSpace_euclideanHalfSpace (n := n)

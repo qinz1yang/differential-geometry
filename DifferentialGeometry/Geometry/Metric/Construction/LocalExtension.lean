@@ -11,7 +11,7 @@ noncomputable section
 open TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,7 +21,7 @@ private theorem model_metric_nonempty :
   let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
   obtain ⟨g⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact
     (I := 𝓘(ℝ, F)) (M := F)
-  exact ⟨Diffeomorph.pullbackMetricCross g (toEuclidean (E := E)).toDiffeomorph⟩
+  exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (toEuclidean (E := E)).toDiffeomorph⟩
 
 theorem exists_model_metric_extension (U : Opens E)
     (gU : SmoothRiemannianMetric 𝓘(ℝ, E) U) (x : U) :
@@ -38,4 +38,4 @@ theorem exists_model_metric_extension (U : Opens E)
   intro y v w
   exact heq y y.2 v w
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Construction

@@ -281,21 +281,21 @@ theorem Operator.laplacian_prod
 section EuclideanProductCoordinate
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 private theorem euclidean_coordinate_hessian
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [FiniteDimensional Real E]
     (ℓ : E →L[Real] Real) (x : E) :
     Operator.hessFun (I := 𝓘(Real, E)) (euclideanMetric (E := E)) ℓ x = 0 := by
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro i
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro j
   rw [Operator.hessFun_basis_apply, Operator.chartHessianTensor_def,
     Operator.chartIteratedPartialDeriv_def]
-  have heq : scalarOnE (I := 𝓘(Real, E)) x ℓ = ℓ := by
+  have heq : Coordinates.Fields.scalarOnE (I := 𝓘(Real, E)) x ℓ = ℓ := by
     funext y
-    rw [scalarOnE_def, extChartAt_model_space_eq_id]
+    rw [Coordinates.Fields.scalarOnE_def, extChartAt_model_space_eq_id]
     rfl
   rw [heq]
   simp_rw [chartChristoffel_euclideanMetric]

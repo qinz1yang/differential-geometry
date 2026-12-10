@@ -20,12 +20,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -35,11 +33,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem endpoint_mfderiv_injective_of_minimizing
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     {gamma : Real → M} {x : M} {Z : TangentSpace I x}
     {s0 b : Real} (hs00 : 0 < s0) (hs0b : s0 < b)
@@ -56,7 +54,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hcurves : ∀ A ∈ V,
       alpha (A, s0) = gamma s0 ∧
-        lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
         IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K)
     (hcenter : ∀ s ∈ Icc (0 : Real) b,
       (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] gamma) :
@@ -68,14 +66,14 @@ private theorem endpoint_mfderiv_injective_of_minimizing
   by_contra hBne
   let beta : Real → M := fun s ↦ alpha (A0, s)
   let Y : (s : Real) → TangentSpace I (beta s) := fun s ↦
-    lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
   have hsegK : Icc (0 : Real) b ⊆ K :=
     hKconn.ordConnected.out h0K hbK
   have hlineSmooth : ContMDiffOn 𝓘(Real, Real) I.tangent ∞
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (beta s) (Y s) : TangentBundle I M)) K := by
-    simpa only [beta, Y, lVelocity] using
+    simpa only [beta, Y, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
       contMDiffOn_affine_variationField (I := I) hVopen hA0V hKopen halpha
   have hlineJacobian := isLRegularizedJacobi_affine_parameter (I := I) (B := B) S T (gamma s0)
     hVopen hA0V hKopen halpha
@@ -86,7 +84,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
   have hYs0 : Y s0 = 0 := by
     have h := congrArg
       (fun v : TangentSpace I (alpha (A0 + 0 • B, s0)) ↦ (v : E)) hlineJacobian.2
-    change (lVelocity (I := I) (fun u : Real ↦
+    change (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦
       alpha (A0 + u • B, s0)) 0 : E) = 0 at h
     exact h
   have halphaB : ContMDiffAt
@@ -95,14 +93,14 @@ private theorem endpoint_mfderiv_injective_of_minimizing
       ((hVopen.prod hKopen).mem_nhds ⟨hA0V, hbK⟩)
   have hYb : Y b = 0 := by
     have hline := mfderiv_affine_parameter (I := I) A0 B b halphaB
-    simpa only [Y, lVelocity, hline] using hB
+    simpa only [Y, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, hline] using hB
   have halphaS0 : ContMDiffAt
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (A0, s0) :=
     (halpha (A0, s0) ⟨hA0V, hs0K⟩).contMDiffAt
       ((hVopen.prod hKopen).mem_nhds ⟨hA0V, hs0K⟩)
   have hDY : covDerivAlong (I := I) (S.metric (T - s0 ^ 2))
       beta Y s0 = B := by
-    simpa only [beta, Y, lVelocity] using
+    simpa only [beta, Y, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
       covDerivAlong_affine_variationField_at_fixed_start (I := I)
       (S.metric (T - s0 ^ 2)) (gamma s0)
       hVopen hA0V halphaS0
@@ -156,9 +154,9 @@ private theorem endpoint_mfderiv_injective_of_minimizing
     have h0Icc : (0 : Real) ∈ Icc (0 : Real) b := ⟨le_rfl, hb0.le⟩
     have h0germ := hGGerm 0 h0Icc
     refine ⟨(h0germ.self_of_nhds).trans hgeo.1, ?_, ?_⟩
-    · have hvel0 : lVelocity (I := I) gammaG 0 =
-          lVelocity (I := I) gamma 0 := by
-        unfold lVelocity
+    · have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaG 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [h0germ.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
         rfl
       exact hvel0.trans hgeo.2.1
@@ -186,7 +184,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
   let P : TangentSpace I (beta s0) :=
     covDerivAlong (I := I) (S.metric (T - s0 ^ 2)) beta Y s0
   obtain ⟨W, hWsmooth, hW0, hWb, hWc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
+    DifferentialGeometry.Geometry.Metric.VectorField.exists_contMDiff_vectorFieldAlong_zero_endpoints
       (I := I) gammaG hGSmooth 0 s0 b P
   have hreg0s : ∀ s ∈ uIcc (0 : Real) s0,
       T - s ^ 2 ∈ D.regular := by
@@ -248,7 +246,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
     exact (hcurves A0 hA0V).2.2 r hr |>.2.1
   have hA : ∀ s ∈ uIcc s0 b, DifferentiableAt Real
       (chartRepAt (I := I) beta
-        (fun r ↦ lVelocity (I := I) beta r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta r) s) s := by
     intro s hs
     have hs' : s ∈ Icc s0 b := by
       simpa only [uIcc_of_le hs0b.le] using hs
@@ -269,12 +267,12 @@ private theorem endpoint_mfderiv_injective_of_minimizing
     have hs' : s ∈ Icc s0 b := by
       simpa only [uIcc_of_le hs0b.le] using hs
     have hrep :=
-      DifferentialGeometry.Geometry.Riemannian.chartRep_congr_curve
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_congr_curve
         (I := I) W W (hGBGerm s
           ⟨hs00.le.trans hs'.1, hs'.2⟩).symm
           (Eventually.of_forall fun _ ↦ rfl)
     exact hrep.differentiableAt_iff.mpr
-      (chartRep_diff (I := I) gammaG W hWsmooth s)
+      (ParallelTransport.Derivative.chartRep_diff (I := I) gammaG W hWsmooth s)
   have hYY : lRegularizedIndex S T beta Y Y s0 b = 0 := by
     have hgreen := lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi (I := I) S hS T beta Y Y s0 b
       hregs0b hbetaMdiff hA hJacobianTail hYdiff hYYInt
@@ -314,10 +312,10 @@ private theorem endpoint_mfderiv_injective_of_minimizing
     · exact hWUGerm
   have hYgdiff : ∀ s ∈ uIcc s0 b,
       DifferentiableAt Real (chartRepAt (I := I) gammaG Yg s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gammaG Yg hGYSmooth s
+    fun s _ ↦ ParallelTransport.Derivative.chartRep_diff (I := I) gammaG Yg hGYSmooth s
   have hWgdiff : ∀ s ∈ uIcc s0 b,
       DifferentiableAt Real (chartRepAt (I := I) gammaG W s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gammaG W hWsmooth s
+    fun s _ ↦ ParallelTransport.Derivative.chartRep_diff (I := I) gammaG W hWsmooth s
   obtain ⟨k, hk⟩ := exists_lRegularizedIndex_split_lt_zero_of_cross_neg
     (I := I) S T gammaG Yg W
     0 s0 b hYgdiff hWgdiff hYYgInt hYWgInt hWW0s hWWs0b
@@ -379,7 +377,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_minimal
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {b s0 : Real} (hb : 0 < b)
     (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -391,7 +389,7 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_min
     (hs00 : 0 < s0) (hs0b : s0 < b) :
     let gamma : Real → M := lRegularizedCurve S D T x Z
     let x0 : M := gamma s0
-    let A0 : TangentSpace I x0 := lVelocity (I := I) gamma s0
+    let A0 : TangentSpace I x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0
     ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
         0 ∈ K ∧ s0 ∈ K ∧ b ∈ K ∧
@@ -400,14 +398,14 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_min
               (V ×ˢ K) ∧
             (∀ A ∈ V,
               alpha (A, s0) = x0 ∧
-                lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
                 IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K) ∧
             Function.Injective
               (mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0) := by
   dsimp only
   let gamma : Real → M := lRegularizedCurve S D T x Z
   let x0 : M := gamma s0
-  let A0 : TangentSpace I x0 := lVelocity (I := I) gamma s0
+  let A0 : TangentSpace I x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0
   let J : Set Real := lRegularizedDomain S D T x Z
   have hJopen : IsOpen J := by
     simpa only [J] using lRegularizedDomain_isOpen S T x Z
@@ -458,7 +456,7 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_min
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : Real) (x : M)
     {Z : TangentSpace I x} {tau s0 : Real}
     (hmin : (Z, tau) ∈ lMinDomain (E := E) (I := I) S D T x)
@@ -469,7 +467,7 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
     let gamma : Real → M := lRegularizedCurve S D T x Z
     let b : Real := Real.sqrt tau
     let x0 : M := gamma s0
-    let A0 : TangentSpace I x0 := lVelocity (I := I) gamma s0
+    let A0 : TangentSpace I x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0
     ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
         0 ∈ K ∧ s0 ∈ K ∧ b ∈ K ∧
@@ -478,7 +476,7 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
               (V ×ˢ K) ∧
             (∀ A ∈ V,
               alpha (A, s0) = x0 ∧
-                lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
                 IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K) ∧
             Function.Injective
               (mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0) := by

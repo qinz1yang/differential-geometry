@@ -43,7 +43,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -55,8 +55,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem riemannianBallOf_volume_continuity_data
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (p : M) {R : ℝ} (hR : 0 < R) :
@@ -93,10 +93,10 @@ private theorem riemannianBallOf_volume_continuity_data
       ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
     let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
     let _ : CompleteSpace M := hcomplete.complete
-    have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) g := fun x v =>
-      Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-    exact ⟨Geometry.Riemannian.VolumeComparison.continuousAt_volume_segmentBall g hEnorm p hR,
-      (Geometry.Riemannian.VolumeComparison.segmentBall_vol_fin g hEnorm p (R := R)).ne⟩
+    have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g := fun x v =>
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact ⟨DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.continuousAt_volume_segmentBall g hEnorm p hR,
+      (DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.segmentBall_vol_fin g hEnorm p (R := R)).ne⟩
 
 theorem continuousAt_riemannianBallOf_volume
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -130,4 +130,4 @@ theorem continuousAt_riemannianBallOf_realVolume
     (riemannianBallOf_volume_continuity_data g hcomplete p hR).2
   exact (ENNReal.tendsto_toReal hfinite).comp hf
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

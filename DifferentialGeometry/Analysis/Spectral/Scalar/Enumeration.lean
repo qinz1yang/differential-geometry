@@ -191,7 +191,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Laplacian
+namespace Spectral.Scalar
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -199,8 +199,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -211,7 +209,7 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 def nonzeroLaplacianEigenvalueSet (g : SmoothRiemannianMetric I M) : Set ℝ :=
   { lam : ℝ | ∃ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      μ.val < 1 ∧ laplacianEigenvalueOf μ.val = lam }
+      μ.val < 1 ∧ Spectrum.laplacianEigenvalueOf μ.val = lam }
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nonzeroLaplacianEigenvalueSet_pos
@@ -220,7 +218,7 @@ theorem nonzeroLaplacianEigenvalueSet_pos
     0 < lam := by
   rcases h with ⟨μ, hμ_lt, hlam⟩
   rw [← hlam]
-  unfold laplacianEigenvalueOf
+  unfold Spectrum.laplacianEigenvalueOf
   have h_pos : 0 < μ.val := nonzeroResolventEigenvalue_pos μ
   have h_num_pos : 0 < 1 - μ.val := by linarith
   exact div_pos h_num_pos h_pos
@@ -271,16 +269,16 @@ theorem nonzeroLaplacianEigenvalueSet_finite_below
       have hμ_le_one : μ.val ≤ 1 := nonzeroResolventEigenvalue_le_one μ
       have ellipticity_pos : 0 < lam := by
         rw [← hlam_eq]
-        unfold laplacianEigenvalueOf
+        unfold Spectrum.laplacianEigenvalueOf
         have h_num_pos : 0 < 1 - μ.val := by linarith
         exact div_pos h_num_pos hμ_pos
       have h_mu_eq : μ.val = 1 / (lam + 1) := by
-        unfold laplacianEigenvalueOf at hlam_eq
+        unfold Spectrum.laplacianEigenvalueOf at hlam_eq
         exact resolvent_val_eq_of_laplacianEigenvalueOf hμ_pos hμ_lt lam hlam_eq
       have h_y_eq : y = μ.val := by
         rw [← hflam, hfmap_def, h_mu_eq]
       have hlam_eq_unfold : (1 - μ.val) / μ.val = lam := by
-        unfold laplacianEigenvalueOf at hlam_eq; exact hlam_eq
+        unfold Spectrum.laplacianEigenvalueOf at hlam_eq; exact hlam_eq
       refine ⟨?_, ?_⟩
       · rw [h_y_eq]; exact μ.hasEigenvalue
       · rw [h_y_eq, abs_of_pos hμ_pos]
@@ -401,7 +399,7 @@ theorem exists_pos_le_nonzeroLaplacianEigenvalueSet
         exact Finset.min'_le _ _ (by rwa [Set.Finite.mem_toFinset])
   · exact ⟨1, one_pos, fun lam hlam => absurd ⟨lam, hlam⟩ hne⟩
 
-end Laplacian
+end Spectral.Scalar
 end Analysis
 end DifferentialGeometry
 

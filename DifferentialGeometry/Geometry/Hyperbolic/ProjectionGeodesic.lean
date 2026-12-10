@@ -14,15 +14,15 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Geodesic (IsGeodesic HasGeodesicEquationAt)
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Geometry.Geodesic.Equation (IsGeodesic HasGeodesicEquationAt)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 open AsymptoticRays (rayTo)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 private theorem mfderiv_comp_affine
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -55,10 +55,10 @@ private theorem isGeodesic_scale
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic g γ) :
     IsGeodesic (scaleMetric c hc g) γ := by
   intro t
-  apply (Riemannian.CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+  apply (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
     (scaleMetric c hc g) γ t hγ).mp
-  rw [Riemannian.CovariantDerivativeAlong.covDerivAlong_scale]
-  exact (Riemannian.CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+  rw [Connection.ParallelTransport.Derivative.covDerivAlong_scale]
+  exact (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
     g γ t hγ).mpr (hgeo t)
 
 private theorem projected_affine_geodesic_properties
@@ -87,22 +87,22 @@ private theorem projected_affine_geodesic_properties
   let J := Hyperboloid.hUpperDiffeomorph 3
   let d : ℝ → H₃ := fun t => c (a * t + b)
   let Hmetric : SmoothRiemannianMetric I₃ H₃ :=
-    Diffeomorph.pullbackMetricCross Hyperboloid.riemannianMetric J
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Hyperboloid.riemannianMetric J
   have hd : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ d :=
     hc.comp ((contDiff_const.mul contDiff_id).add contDiff_const).contMDiff
   have hcgeoH : IsGeodesic Hmetric c := fun t =>
-    Riemannian.Geodesic.geoEq_of_map_localIso Hmetric Hyperboloid.riemannianMetric
+    Geodesic.Naturality.LocalIsometry.geoEq_of_map_localIso Hmetric Hyperboloid.riemannianMetric
       J.isLocalDiffeomorph
       (fun p v w =>
-        Diffeomorph.pullbackMetricCross_inner Hyperboloid.riemannianMetric J p v w)
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner Hyperboloid.riemannianMetric J p v w)
       c t hc.contMDiffAt (hcgeo t)
   have hdgeo : IsGeodesic Hmetric d := fun t =>
-    Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+    Geodesic.Equation.hasGeodesicEquationAt_comp_affine
       (c := a) (d := b) (t := t) (hcgeoH (a * t + b))
   have hmetric (p : H₃) (v w : TangentSpace I₃ p) :
       (scaleMetric 4 (by norm_num) Hmetric).inner p v w =
         g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) := by
-    rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+    rw [scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact (hpres p v w).symm
   have hmetric' (p : H₃) (v w : TangentSpace I₃ p) :
       g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) =
@@ -115,10 +115,10 @@ private theorem projected_affine_geodesic_properties
     change IsGeodesic Hmetric (fun t : ℝ => d (2 * t))
     intro t
     simpa only [add_zero] using
-      (Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+      (Geodesic.Equation.hasGeodesicEquationAt_comp_affine
         (c := 2) (d := 0) (t := t) (by simpa only [mul_zero, add_zero] using hdgeo (2 * t)))
   have hgeo₂ : IsGeodesic g (fun t : ℝ => F (d₂ (t / Real.sqrt 4))) :=
-    Riemannian.Geodesic.isGeodesic_map_of_pullbackMetric_eq_const_mul
+    Geodesic.Naturality.isGeodesic_map_of_pullbackMetric_eq_const_mul
       (F := (F : H₃ → M)) hF Hmetric g (c := 4) (by norm_num) hmetric' hd₂ hd₂geo
   have hd₂_eq : (fun t : ℝ => d₂ (t / Real.sqrt 4)) = d := by
     funext t
@@ -167,9 +167,9 @@ private theorem projected_affine_geodesic_properties
 theorem neg_one_div_four_lt_zero : (-1 / 4 : ℝ) < 0 := by norm_num
 
 private theorem contMDiff_geodFromTo (x y : H₃) (hxy : x ≠ y) :
-    ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by
+    ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (LorentzModel.Geodesic.geodFromTo x y hxy) := by
   have hcJ : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞
-      (fun t => Hyperboloid.hUpperIsometryEquiv 3 (HyperbolicConvexity.geodFromTo x y hxy t)) := by
+      (fun t => Hyperboloid.hUpperIsometryEquiv 3 (LorentzModel.Geodesic.geodFromTo x y hxy t)) := by
     simp_rw [Hyperboloid.hUpperIsometryEquiv_geodFromTo]
     exact Hyperboloid.contMDiff_geodesicLine _ _ _ _
   have h := (Hyperboloid.hUpperDiffeomorph 3).symm.contMDiff.comp hcJ
@@ -180,8 +180,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverProjection_rayTo_half_unit_geodesic
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -232,14 +232,14 @@ theorem normalizedUniversalCoverProjection_rayTo_half_unit_geodesic
         (fun t : ℝ => (y, t)) :=
       contMDiff_const.prodMk contMDiff_id
     simpa only [Function.comp_def] using
-      (HorosphereProjection.contMDiff_rayTo ξ ∞).comp hcomp
+      (LorentzModel.Horosphere.contMDiff_rayTo ξ ∞).comp hcomp
   exact projected_affine_geodesic_properties g F hF hpres (rayTo y ξ) hc
     (Hyperboloid.isGeodesic_hUpperIsometryEquiv_rayTo y ξ)
     (Hyperboloid.hUpperIsometryEquiv_rayTo_unit_speed y ξ) (1 / 2) 0 (by norm_num)
     (fun t => t / 2) (by funext t; ring)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -306,7 +306,7 @@ theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
       (mfderiv 𝓘(ℝ, ℝ) I γn t (1 : ℝ)) = 1
   refine ⟨?_, ?_, ?_⟩
   · simpa only [γn, Function.comp_def] using hh.1.comp (contDiff_neg.contMDiff)
-  · simpa only [γn] using Riemannian.Geodesic.isGeodesic_comp_neg hh.2.1
+  · simpa only [γn] using Geodesic.Equation.isGeodesic_comp_neg hh.2.1
   · intro t
     change g.inner (γh (-t))
         (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γh (-s)) t (1 : ℝ))
@@ -314,8 +314,8 @@ theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
     rw [hmfneg t]
     simpa only [map_neg, neg_apply, neg_neg] using hh.2.2 (-t)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -343,7 +343,7 @@ theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))) (x y : H₃) (hxy : x ≠ y) (a : ℝ),
       let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
-        x₀ hsec i (HyperbolicConvexity.geodFromTo x y hxy (a + t / 2))
+        x₀ hsec i (LorentzModel.Geodesic.geodFromTo x y hxy (a + t / 2))
       ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
         ∀ t : ℝ, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1 := by
@@ -361,10 +361,10 @@ theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
     have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
     rw [hfactor] at h
     exact h
-  have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by
+  have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (LorentzModel.Geodesic.geodFromTo x y hxy) := by
     exact contMDiff_geodFromTo x y hxy
   exact projected_affine_geodesic_properties g F hF hpres
-    (HyperbolicConvexity.geodFromTo x y hxy) hc
+    (LorentzModel.Geodesic.geodFromTo x y hxy) hc
     (Hyperboloid.isGeodesic_hUpperIsometryEquiv_geodFromTo x y hxy)
     (Hyperboloid.hUpperIsometryEquiv_geodFromTo_unit_speed x y hxy) (1 / 2) a (by norm_num)
     (fun t => a + t / 2) (by funext t; ring)

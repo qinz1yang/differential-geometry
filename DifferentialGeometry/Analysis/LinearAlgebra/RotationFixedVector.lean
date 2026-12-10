@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -59,4 +59,4 @@ section Classification
 
 end Classification
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Analysis.LinearAlgebra

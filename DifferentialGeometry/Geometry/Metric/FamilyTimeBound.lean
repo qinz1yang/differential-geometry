@@ -8,7 +8,6 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -18,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 theorem exists_metricFamily_quadratic_deriv_bound
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀) :
     ∃ r K : ℝ, 0 < r ∧ 0 ≤ K ∧ Metric.ball t₀ r ⊆ D.regular ∧
       ∀ t ∈ Metric.ball t₀ r, ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x),
         ‖deriv (fun s => (G s).inner x v v) t‖ ≤ K * (G t₀).inner x v v := by
@@ -29,8 +28,8 @@ theorem exists_metricFamily_quadratic_deriv_bound
   exact ⟨r, C, hr, hC, hD, fun t ht x v => hbound t ht x (mem_univ x) v⟩
 
 theorem exists_metricFamily_quadratic_time_bounds
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀) :
     ∃ r K : ℝ, 0 < r ∧ 0 ≤ K ∧ Metric.ball t₀ r ⊆ D.regular ∧
       (∀ t ∈ Metric.ball t₀ r, ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x),
         (1 / 2 : ℝ) * (G t₀).inner x v v ≤ (G t).inner x v v ∧
@@ -52,7 +51,6 @@ section
 
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

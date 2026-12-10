@@ -12,10 +12,8 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace To
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -33,7 +31,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem abs_dirichletMassVariation_le_norm
     (g : ℝ → SmoothRiemannianMetric (FormBounds.halfSpaceModel n) M) (t B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x| ≤ B)
     (u v : SmoothScalarDirichlet (g t)) :
     |dirichletMassVariation g t u v| ≤
       (1 / 2) * max B 0 * ‖u‖ * ‖v‖ := by
@@ -60,7 +58,7 @@ theorem abs_dirichletMassVariation_le_norm
         (riemannianVolumeMeasure (I := FormBounds.halfSpaceModel n) (M := M) (g t))).toReal *
       (eLpNorm fv 2
         (riemannianVolumeMeasure (I := FormBounds.halfSpaceModel n) (M := M) (g t))).toReal := by
-    have h := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
+    have h := DifferentialGeometry.Analysis.Integration.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
     rw [abs_of_nonneg (integral_nonneg fun x =>
       mul_nonneg (abs_nonneg _) (abs_nonneg _))] at h
     exact h
@@ -92,10 +90,10 @@ theorem abs_dirichletMassVariation_le_norm
     rwa [Lp.norm_toLp] at hnorm
   unfold dirichletMassVariation
   calc
-    |∫ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
+    |∫ x, (1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
         (u.toFun x * v.toFun x)
         ∂(riemannianVolumeMeasure (I := FormBounds.halfSpaceModel n) (M := M) (g t))| ≤
-      ∫ x, |(1 / 2 : ℝ) * traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
+      ∫ x, |(1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
         (u.toFun x * v.toFun x)|
         ∂(riemannianVolumeMeasure (I := FormBounds.halfSpaceModel n) (M := M) (g t)) :=
       abs_integral_le_integral_abs
@@ -104,7 +102,7 @@ theorem abs_dirichletMassVariation_le_norm
       exact integral_mono_of_nonneg
         (Filter.Eventually.of_forall fun _ => abs_nonneg _) hprod
         (Filter.Eventually.of_forall fun x => by
-          change |(1 / 2 : ℝ) * traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
+          change |(1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x *
               (u.toFun x * v.toFun x)| ≤
             (1 / 2) * max B 0 * (fu x * fv x)
           rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
@@ -132,7 +130,7 @@ theorem abs_dirichletMassVariation_le_of_metric_and_volume
     {q : SmoothRiemannianMetric (FormBounds.halfSpaceModel n) M}
     (g : ℝ → SmoothRiemannianMetric (FormBounds.halfSpaceModel n) M) (t B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x| ≤ B)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := FormBounds.halfSpaceModel n) g t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ x : M, ∀ v : TangentSpace (FormBounds.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ (g t).inner x v v ∧

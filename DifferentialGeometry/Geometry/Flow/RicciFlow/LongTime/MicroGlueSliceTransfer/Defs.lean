@@ -16,7 +16,7 @@ universe u
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
 
 def sliceIndex (s : RegularSlice F.observation) : ℕ := Nat.ceil s.time
 

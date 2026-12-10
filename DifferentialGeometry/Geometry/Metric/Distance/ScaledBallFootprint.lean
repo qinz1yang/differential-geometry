@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric

@@ -14,9 +14,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section Metric
@@ -36,8 +35,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.eventually_recentered_model
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t) :
@@ -46,12 +45,12 @@ theorem WindowedModelWitness.eventually_recentered_model
         W.model_ancient.regular_eq 0 (W.model.S.scalar 0 z) hQ
         (by change (0 : ℝ) ≤ 0; exact le_rfl) z
       IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.metric 0)
+        riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (A.S.metric 0)
           A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (W.model.atTime 0)
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hscalar : ContinuousAt (fun z => W.model.S.scalar 0 z) W.model.basepoint := by
     exact (metricScalar_smooth (W.model.S.metric 0)).continuous.continuousAt
@@ -67,7 +66,7 @@ theorem WindowedModelWitness.eventually_recentered_model
     curvatureNormalizedFlow_scalar_base W.model W.model_ancient.carrier_eq
       W.model_ancient.regular_eq 0 _ hQ
       (by change (0 : ℝ) ≤ 0; exact le_rfl) z rfl, ?_⟩
-  change riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
+  change riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hQ 0) z
     (modelRadius eps + 1) ⊆ W.embedding.source
   simpa only [rescaledMetric, parabolicTime_zero] using hball
@@ -81,7 +80,7 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
           (by change (0 : ℝ) ≤ 0; exact le_rfl) (W.embedding.symm y)
         IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
           W.embedding A.basepoint = y ∧
-          riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.metric 0)
+          riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (A.S.metric 0)
             A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball

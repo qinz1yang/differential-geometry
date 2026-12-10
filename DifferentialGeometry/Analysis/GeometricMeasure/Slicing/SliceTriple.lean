@@ -22,7 +22,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Slicing
 
 open Currents
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 private theorem hasDerivAt_line_of_comp : ∀ (n P Q : ℕ) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin P)) (w : EuclideanSpace ℝ (Fin n)), (∃ K : ℝ≥0, ∃ V ∈ 𝓝 (Φ w), LipschitzOnWith K f V) → DifferentiableAt ℝ Φ w → DifferentiableAt ℝ (f ∘ Φ) w → ∀ s : EuclideanSpace ℝ (Fin n), HasDerivAt (fun t : ℝ => f (Φ w + t • fderiv ℝ Φ w s)) (fderiv ℝ (f ∘ Φ) w s) 0 := by
   rintro n P Q f Φ w ⟨K, V, hV, hfV⟩ hΦ hfΦ s

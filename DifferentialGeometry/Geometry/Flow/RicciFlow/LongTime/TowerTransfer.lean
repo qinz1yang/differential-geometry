@@ -15,12 +15,12 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem contMDiff_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B) :
+theorem contMDiff_carrierHomeo {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (carrierHomeo h) := by
   subst h
   exact contMDiff_id
 
-theorem embed_lift_heq {H K : ObservedHistory.{u}} (E : HistEmb H K)
+theorem embed_lift_heq {H K : EventData.ObservedHistory.{u}} (E : HistEmb H K)
     {first last : Fin (H.eventCount + 1)} (ordered : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj1 : first ≤ j) (hj2 : j ≤ last)
     (j' : Fin (K.eventCount + 1)) (hj' : j' = embIdx E.le j)
@@ -34,7 +34,7 @@ theorem embed_lift_heq {H K : ObservedHistory.{u}} (E : HistEmb H K)
   exact ((E.survivorMap_domMap first last ordered j hj1 hj2 z).symm ▸
     (carrierHomeo_heq (E.stage_eq j) _))
 
-theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tower_lift_transfer {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {n N : ℕ} (hnN : n ≤ N)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {S : Set X}
     {first last : Fin ((T.history n).eventCount + 1)} (ordered : first ≤ last)
@@ -70,7 +70,7 @@ theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨⟨h1, h2⟩, fun p =>
       embed_lift_heq E ordered _ hr.1 hr.2 _ hact h1 h2 (φ p)⟩
 
-theorem lift_uniform {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem lift_uniform {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     (W : Set ℝ) (B : ℝ → Type u) (w : ∀ r : ℝ, r ∈ W → X → B r) (s : ℝ)
     (h0 : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))

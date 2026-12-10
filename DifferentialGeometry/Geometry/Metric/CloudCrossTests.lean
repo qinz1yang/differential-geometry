@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem dist_realPart (z : ℂ) : dist z (z.re : ℂ) = |z.im| := by
   have heq : z - (z.re : ℂ) = (z.im : ℂ) * Complex.I := by
@@ -146,4 +146,4 @@ theorem cross_cloud_tests {δ : ℝ} (hδ : 0 < δ) :
     rw [cross_vertical_test hδ, hausdorffEDist_self]
     exact bot_le
 
-end DifferentialGeometry.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.Geometry.Metric

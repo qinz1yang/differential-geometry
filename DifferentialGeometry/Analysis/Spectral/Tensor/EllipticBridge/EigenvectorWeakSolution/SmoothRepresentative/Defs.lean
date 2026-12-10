@@ -26,20 +26,19 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -78,16 +77,16 @@ lemma symm_toEuclidean_symm_toEuclidean_extChartAt
 section MainResults
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-  (i : TensorEigenIdx (I := I) (M := M) g r s)
+  (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
 
-def chosenComp (α : M) (P : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
+def chosenComp (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   Classical.choose
     (exists_smooth_eigenvectorChartComponent_representative
       (I := I) (M := M) g r s i α P)
 
 omit [CompleteSpace E] in
 lemma chosenComp_hsupp (α : M) :
-    ∀ P : TensorCompIdx (E := E) r s,
+    ∀ P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       HasCompactSupport (chosenComp (I := I) (M := M) g r s i α P) ∧
         tsupport (chosenComp (I := I) (M := M) g r s i α P) ⊆
           chartTargetEuclid (I := I) (M := M) α :=
@@ -99,7 +98,7 @@ lemma chosenComp_hsupp (α : M) :
         (I := I) (M := M) g r s i α P)).2.2.1⟩
 
 def eigenvectorSmoothChart (α : M) : SmoothCcTensor g r s :=
-  tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
+  EllipticBridge.Representation.tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
     ((fun P => (Classical.choose_spec
       (exists_smooth_eigenvectorChartComponent_representative
@@ -108,13 +107,13 @@ def eigenvectorSmoothChart (α : M) : SmoothCcTensor g r s :=
 
 omit [CompleteSpace E] in
 lemma tensorChartComponentRaw_eigenvectorSmoothChart_self
-    (α : M) (P : TensorCompIdx (E := E) r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
         α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
       chosenComp (I := I) (M := M) g r s i α P y :=
-  tensorChartComponentRaw_tensorBundleSectionOfChartComponents
+  EllipticBridge.Representation.tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
     ((fun P => (Classical.choose_spec
@@ -137,7 +136,7 @@ private lemma eigenvectorSmoothChart_toSection_eq_zero_off_source
     (α : M) {x : M} (hx : x ∉ (chartAt H α).source) :
     (eigenvectorSmoothChart (I := I) (M := M) g r s i α).toSection x =
       0 :=
-  tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
+  EllipticBridge.Representation.tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
     ((fun P => (Classical.choose_spec
@@ -147,17 +146,17 @@ private lemma eigenvectorSmoothChart_toSection_eq_zero_off_source
 
 omit [CompleteSpace E] in
 lemma tensorChartComponentRaw_eigenvectorSmoothChart_eq_zero_off_source
-    (α β : M) (P : TensorCompIdx (E := E) r s) {x : M}
+    (α β : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∉ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
         β P.1 P.2 x = 0 := by
-  rw [tensorChartComponentRaw_def]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
   have hsec :
       (eigenvectorSmoothChart (I := I) (M := M) g r s i α).toSection x = 0 :=
     eigenvectorSmoothChart_toSection_eq_zero_off_source
       (I := I) (M := M) g r s i α hx
-  rw [show tensorTrivProj (I := I) (M := M) g r s
+  rw [show DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α) β x =
       (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) β).continuousLinearMapAt ℝ x
@@ -166,9 +165,9 @@ lemma tensorChartComponentRaw_eigenvectorSmoothChart_eq_zero_off_source
 
 end MainResults
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
 end

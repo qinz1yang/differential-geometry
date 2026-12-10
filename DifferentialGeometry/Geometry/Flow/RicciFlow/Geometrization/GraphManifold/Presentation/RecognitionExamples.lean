@@ -11,16 +11,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation
 
-open Decomposition Decomposition.Configuration Decomposition.LoopCycle
+open GraphManifold.Decomposition
 
 theorem row_configuration_closedGeometric (b : Bool) :
-    Nonempty (RawGraphPresentation (configurationW b)) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (configurationW b)) ∨
       ((configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure (configurationW b).model
             (configurationW b).Carrier,
@@ -29,11 +29,11 @@ theorem row_configuration_closedGeometric (b : Bool) :
     (configurationStrong b).1 (configurationStrong b).2
 
 theorem row_zero_closedGeometric :
-    Nonempty (RawGraphPresentation zeroW) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation zeroW) ∨
       (zeroW.model.boundary zeroW.Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure zeroW.model zeroW.Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   exists_rawGraphPresentation_or_closedGeometric_of_rimProduct.{0} zeroW zeroStrong.1
     zeroStrong.2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation

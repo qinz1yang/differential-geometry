@@ -8,9 +8,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -20,8 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
   [RiemannianBundle (fun x : Q => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem shortSegment_exp_of_isShortSegment
     [PseudoEMetricSpace Q] [IsRiemannianManifold I Q] [CompleteSpace Q]
     [IsContinuousRiemannianBundle E (fun x : Q => TangentSpace I x)]

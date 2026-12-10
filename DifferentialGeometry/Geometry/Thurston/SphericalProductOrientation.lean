@@ -70,52 +70,52 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
 local notation "U3" => puncturedSpace (EuclideanSpace ℝ (Fin 3))
 
-def lineDiffeo (b : LineIsometry) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
+def lineDiffeo (b : SphereLine.LineIsometry) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toEquiv := b.toHomeomorph.toEquiv
   contMDiff_toFun := by
-    have h : (b : ℝ → ℝ) = fun s => lineSign b * s + b 0 := funext (line_apply b)
+    have h : (b : ℝ → ℝ) = fun s => SphereLine.lineSign b * s + b 0 := funext (SphereLine.line_apply b)
     change ContMDiff _ _ _ (b : ℝ → ℝ)
     rw [h]
     exact ((contDiff_const.mul contDiff_id).add contDiff_const).contMDiff
   contMDiff_invFun := by
-    have h : (b.symm : ℝ → ℝ) = fun s => lineSign b.symm * s + b.symm 0 :=
-      funext (line_apply b.symm)
+    have h : (b.symm : ℝ → ℝ) = fun s => SphereLine.lineSign b.symm * s + b.symm 0 :=
+      funext (SphereLine.line_apply b.symm)
     change ContMDiff _ _ _ (b.symm : ℝ → ℝ)
     rw [h]
     exact ((contDiff_const.mul contDiff_id).add contDiff_const).contMDiff
 
-def cylinderActDiffeo (γ : CylinderIsometry) :
+def cylinderActDiffeo (γ : SphereLine.CylinderIsometry) :
     SpatialNeckCylinder ≃ₘ⟮CI, CI⟯ SpatialNeckCylinder :=
-  (sphereDiffeo (n := 2) γ.1).prodCongr (lineDiffeo γ.2)
+  (SphereOrthogonalAction.sphereDiffeo (n := 2) γ.1).prodCongr (lineDiffeo γ.2)
 
-theorem cylinderActDiffeo_apply (γ : CylinderIsometry) (p : SpatialNeckCylinder) :
+theorem cylinderActDiffeo_apply (γ : SphereLine.CylinderIsometry) (p : SpatialNeckCylinder) :
     cylinderActDiffeo γ p = cylinderAct γ p := rfl
 
 def cylinderBasePoint : SpatialNeckSphere :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by
     simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩
 
-def puncturedCylinderAct (γ : CylinderIsometry) : U3 ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ U3 :=
+def puncturedCylinderAct (γ : SphereLine.CylinderIsometry) : U3 ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ U3 :=
   ((sphereProdRealDiffeomorphPunctured (n := 2) cylinderBasePoint).symm.trans
     (cylinderActDiffeo γ)).trans (sphereProdRealDiffeomorphPunctured (n := 2) cylinderBasePoint)
 
-def puncturedCylinderMap (γ : CylinderIsometry) (x : E3) : E3 :=
+def puncturedCylinderMap (γ : SphereLine.CylinderIsometry) (x : E3) : E3 :=
   Real.exp (γ.2 (Real.log ‖x‖)) • γ.1 (sphereDirection cylinderBasePoint x : E3)
 
-theorem puncturedCylinderAct_coe (γ : CylinderIsometry) (u : U3) :
+theorem puncturedCylinderAct_coe (γ : SphereLine.CylinderIsometry) (u : U3) :
     (puncturedCylinderAct γ u : E3) = puncturedCylinderMap γ u := rfl
 
-def puncturedCylinderDeriv (γ : CylinderIsometry) (u : U3) : E3 →L[ℝ] E3 :=
+def puncturedCylinderDeriv (γ : SphereLine.CylinderIsometry) (u : U3) : E3 →L[ℝ] E3 :=
   mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (puncturedCylinderAct γ) u
 
 def standardOrientation : Orientation ℝ E3 (Fin 3) :=
@@ -164,7 +164,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 
 
 include hf in
 theorem det_mfderiv_puncturedCylinderAct_pos (o : ManifoldOrientation (𝓡 3) M 3)
-    (γ : CylinderIsometry) (hγ : ∀ p, f (cylinderAct γ p) = f p) (u : U3) :
+    (γ : SphereLine.CylinderIsometry) (hγ : ∀ p, f (cylinderAct γ p) = f p) (u : U3) :
     0 < LinearMap.det (puncturedCylinderDeriv γ u : E3 →ₗ[ℝ] E3) := by
   let Θ := sphereProdRealDiffeomorphPunctured (n := 2) cylinderBasePoint
   let F : U3 → M := f ∘ Θ.symm
@@ -224,7 +224,7 @@ private theorem unitPoint_norm : ‖(unitPoint : E3)‖ = 1 := by
 
 private theorem unitPoint_ne_zero : (unitPoint : E3) ≠ 0 := unitPoint.2
 
-private theorem mfderiv_puncturedCylinderAct_eq (γ : CylinderIsometry) (u : U3)
+private theorem mfderiv_puncturedCylinderAct_eq (γ : SphereLine.CylinderIsometry) (u : U3)
     {L : E3 →L[ℝ] E3} (hL : HasFDerivAt (puncturedCylinderMap γ) L (u : E3)) :
     puncturedCylinderDeriv γ u = L := by
   unfold puncturedCylinderDeriv
@@ -237,21 +237,21 @@ private theorem mfderiv_puncturedCylinderAct_eq (γ : CylinderIsometry) (u : U3)
     hL.fderiv]
   rfl
 
-private theorem puncturedCylinderMap_of_lineSign_one (γ : CylinderIsometry)
-    (hγ : lineSign γ.2 = 1) {x : E3} (hx : x ≠ 0) :
+private theorem puncturedCylinderMap_of_lineSign_one (γ : SphereLine.CylinderIsometry)
+    (hγ : SphereLine.lineSign γ.2 = 1) {x : E3} (hx : x ≠ 0) :
     puncturedCylinderMap γ x = Real.exp (γ.2 0) • γ.1 x := by
   have hn : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  rw [puncturedCylinderMap, coe_sphereDirection _ hx, line_apply_of_lineSign_one hγ,
+  rw [puncturedCylinderMap, coe_sphereDirection _ hx, SphereLine.line_apply_of_lineSign_one hγ,
     Real.exp_add, Real.exp_log hn, map_smul, smul_smul]
   congr 1
   field_simp
 
-private theorem puncturedCylinderMap_of_lineSign_neg (γ : CylinderIsometry)
-    (hγ : lineSign γ.2 = -1) {x : E3} (hx : x ≠ 0) :
+private theorem puncturedCylinderMap_of_lineSign_neg (γ : SphereLine.CylinderIsometry)
+    (hγ : SphereLine.lineSign γ.2 = -1) {x : E3} (hx : x ≠ 0) :
     puncturedCylinderMap γ x =
       Real.exp (γ.2 0) • γ.1 (EuclideanGeometry.inversion (0 : E3) 1 x) := by
   have hn : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  rw [puncturedCylinderMap, coe_sphereDirection _ hx, line_apply_of_lineSign_neg hγ,
+  rw [puncturedCylinderMap, coe_sphereDirection _ hx, SphereLine.line_apply_of_lineSign_neg hγ,
     Real.exp_sub, Real.exp_log hn, EuclideanGeometry.inversion, dist_zero_right, vsub_eq_sub,
     sub_zero, vadd_eq_add, add_zero, map_smul, map_smul, smul_smul, smul_smul]
   congr 1
@@ -279,9 +279,9 @@ private theorem det_sq_eq_one (A : E3 ≃ₗᵢ[ℝ] E3) :
     _ = 1 := by rw [hsymm, ← LinearMap.det_comp, hcomp, LinearMap.det_id]
 
 include hf in
-theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : CylinderIsometry)
+theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : SphereLine.CylinderIsometry)
     (hγ : ∀ p, f (cylinderAct γ p) = f p) :
-    LinearMap.det (γ.1.toLinearEquiv : E3 →ₗ[ℝ] E3) = lineSign γ.2 := by
+    LinearMap.det (γ.1.toLinearEquiv : E3 →ₗ[ℝ] E3) = SphereLine.lineSign γ.2 := by
   have hmap := det_mfderiv_puncturedCylinderAct_pos hf o γ hγ unitPoint
   have hsq := det_sq_eq_one γ.1
   set d := LinearMap.det (γ.1.toLinearEquiv : E3 →ₗ[ℝ] E3) with hd
@@ -290,7 +290,7 @@ theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : 
   let A : E3 →L[ℝ] E3 := γ.1.toContinuousLinearEquiv.toContinuousLinearMap
   have hA : LinearMap.det (A : E3 →ₗ[ℝ] E3) = d := rfl
   have hexp : 0 < Real.exp (γ.2 0) := Real.exp_pos _
-  rcases lineSign_eq_one_or_neg_one γ.2 with hs | hs
+  rcases SphereLine.lineSign_eq_one_or_neg_one γ.2 with hs | hs
   · have hL : HasFDerivAt (puncturedCylinderMap γ) (Real.exp (γ.2 0) • A) (unitPoint : E3) := by
       refine (A.hasFDerivAt.const_smul (Real.exp (γ.2 0))).congr_of_eventuallyEq ?_
       filter_upwards [hne] with x hx
@@ -342,4 +342,4 @@ theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : 
 
 end Orientation
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

@@ -34,13 +34,12 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -65,15 +64,15 @@ theorem sqrt_inner_metricComparisonDifferenceEndomorphism_sub_le
     (hδab : metricCauchySchwarzBound (I := I) g₀ (fun y => ha y - hb y) δab)
     (x : M) (v : TangentSpace I x) :
     Real.sqrt (g₀.inner x
-        (metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v - metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v)
-        (metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v - metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v))
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v - DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v)
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v - DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v))
           ≤
       (δab / ((1 - δa) * (1 - δb))) * Real.sqrt (g₀.inner x v v) := by
   classical
   have hcoeff_a : 0 < 1 - δa := by linarith
   have hcoeff_b : 0 < 1 - δb := by linarith
-  set Da : TangentSpace I x := metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v with hDa
-  set Db : TangentSpace I x := metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v with hDb
+  set Da : TangentSpace I x := DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v with hDa
+  set Db : TangentSpace I x := DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v with hDb
   set z : TangentSpace I x := Da - Db with hz
   set N : ℝ := Real.sqrt (g₀.inner x z z) with hN
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv
@@ -85,11 +84,11 @@ theorem sqrt_inner_metricComparisonDifferenceEndomorphism_sub_le
     rw [hN, ← Real.sqrt_mul hg0z_nn, Real.sqrt_mul_self hg0z_nn]
   have h_ga_Da : ∀ w : TangentSpace I x, ga.inner x Da w = -(ha x v w) := by
     intro w
-    rw [hDa, inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v w, htie_a x v w]
+    rw [hDa, DifferentialGeometry.Geometry.Metric.inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₀ ga x v w, htie_a x v w]
     ring
   have h_gb_Db : ∀ w : TangentSpace I x, gb.inner x Db w = -(hb x v w) := by
     intro w
-    rw [hDb, inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v w, htie_b x v w]
+    rw [hDb, DifferentialGeometry.Geometry.Metric.inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₀ gb x v w, htie_b x v w]
     ring
   have h_g0_Db : ∀ w : TangentSpace I x,
       g₀.inner x Db w = -(hb x v w) - hb x Db w := by
@@ -167,16 +166,13 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric
 
 theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -201,9 +197,9 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
       (Module.finrank ℝ E : ℝ) ^ 3 * (δab / ((1 - δa) * (1 - δb))) ^ 2 := by
   classical
   set Λ : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    metricComparisonDifferenceEndomorphism (I := I) g₀ ga x - metricComparisonDifferenceEndomorphism (I := I) g₀ gb x with hΛ
+    DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ ga x - DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ gb x with hΛ
   obtain ⟨n, e, hn, horth, hpar, hrepr⟩ :=
-    exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
+    DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
   have hnE : (n : ℝ) = (Module.finrank ℝ E : ℝ) := by rw [hn]; rfl
   have hsec : (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ ga
         - deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ gb).toSection x =
@@ -211,7 +207,7 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
         - (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ gb).toSection x := by
     rw [SmoothCcTensor.toSection_sub]; rfl
   rw [hsec]
-  rw [riemannianFiberNormSq_eq_sum_componentRS_sq (I := I) (M := M) g₀ x 4 2 e hrepr
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentRS_sq (I := I) (M := M) g₀ x 4 2 e hrepr
     (show TensorRSSpace 4 2 I x from
       (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ ga).toSection x
         - (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ gb).toSection x)]
@@ -261,8 +257,8 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
       DifferentialGeometry.Analysis.Sobolev.TensorHilbert.sqrt_inner_metricComparisonDifferenceEndomorphism_sub_le
       (I := I) (M := M) g₀ ga gb ha hb htie_a htie_b hδa_lt hδa hδb_lt hδb_nn hδb
       hδab_nn hδab x (e b)
-    have hΛb : Λ (e b) = metricComparisonDifferenceEndomorphism (I := I) g₀ ga x (e b)
-        - metricComparisonDifferenceEndomorphism (I := I) g₀ gb x (e b) := by
+    have hΛb : Λ (e b) = DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ ga x (e b)
+        - DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ gb x (e b) := by
       rw [hΛ, sub_apply]
     rw [← hΛb, ← hr] at hsqrt
     have he1 : g₀.inner x (e b) (e b) = 1 := by rw [horth b b]; simp
@@ -293,4 +289,4 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
       ≤ (n : ℝ) ^ 2 * ((n : ℝ) * r ^ 2) := mul_le_mul_of_nonneg_left hAB hn_nn
     _ = (Module.finrank ℝ E : ℝ) ^ 3 * r ^ 2 := by rw [← hnE]; ring
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation

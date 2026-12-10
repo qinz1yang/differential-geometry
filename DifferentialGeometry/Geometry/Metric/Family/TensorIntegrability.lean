@@ -12,10 +12,9 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Metric.Family
 
@@ -29,12 +28,12 @@ variable [T2Space M] [CompactSpace M]
 theorem normSq_metricNabla0S_integrable (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
     (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Integrable (fun x : M => normSq0S (I := I) (g t) x 5
+    Integrable (fun x : M => TensorInner.FiberMetric.normSq0S (I := I) (g t) x 5
         (metricNabla0S (I := I) (g t) Sfield x))
       (riemannianMeasureFamily (I := I) (M := M) g t) := by
   rw [riemannianMeasureFamily_def]
-  exact integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
-    (DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g t)
+  exact Analysis.Integration.Measure.Riemannian.integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) (M := M) (g t)
       (metricNabla0S (I := I) (g t) Sfield))
 
 theorem inner_covDiv0SField_integrable (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
@@ -42,23 +41,23 @@ theorem inner_covDiv0SField_integrable (g : ℝ → SmoothRiemannianMetric I M) 
       (n := (∞ : WithTop ℕ∞)) 4)
     (Uflux : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5) :
-    Integrable (fun x : M => inner0S (I := I) (g t) x 4
+    Integrable (fun x : M => TensorInner.FiberMetric.inner0S (I := I) (g t) x 4
         (covDiv0SField (I := I) (g t) Uflux x) (Sfield x))
       (riemannianMeasureFamily (I := I) (M := M) g t) := by
   rw [riemannianMeasureFamily_def]
-  exact integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
-    (DifferentialGeometry.Tensor0SBundle.inner0S_continuous (I := I) (g t)
+  exact Analysis.Integration.Measure.Riemannian.integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_continuous (I := I) (g t)
       (covDiv0SField (I := I) (g t) Uflux) Sfield)
 
 theorem inner_roughLap0SField_integrable (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
     (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Integrable (fun x : M => inner0S (I := I) (g t) x 4
+    Integrable (fun x : M => TensorInner.FiberMetric.inner0S (I := I) (g t) x 4
         (roughLap0SField (I := I) (g t) Sfield x) (Sfield x))
       (riemannianMeasureFamily (I := I) (M := M) g t) := by
   rw [riemannianMeasureFamily_def]
-  exact integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
-    (DifferentialGeometry.Tensor0SBundle.inner0S_continuous (I := I) (g t)
+  exact Analysis.Integration.Measure.Riemannian.integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_continuous (I := I) (g t)
       (roughLap0SField (I := I) (g t) Sfield) Sfield)
 
 theorem inner_metricNabla0S_integrable (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
@@ -66,12 +65,12 @@ theorem inner_metricNabla0S_integrable (g : ℝ → SmoothRiemannianMetric I M) 
       (n := (∞ : WithTop ℕ∞)) 4)
     (Uflux : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5) :
-    Integrable (fun x : M => inner0S (I := I) (g t) x 5
+    Integrable (fun x : M => TensorInner.FiberMetric.inner0S (I := I) (g t) x 5
         (metricNabla0S (I := I) (g t) Sfield x) (Uflux x))
       (riemannianMeasureFamily (I := I) (M := M) g t) := by
   rw [riemannianMeasureFamily_def]
-  exact integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
-    (DifferentialGeometry.Tensor0SBundle.inner0S_continuous (I := I) (g t)
+  exact Analysis.Integration.Measure.Riemannian.integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g t)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_continuous (I := I) (g t)
       (metricNabla0S (I := I) (g t) Sfield) Uflux)
 
 end DifferentialGeometry.Geometry.Metric.Family

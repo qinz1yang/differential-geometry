@@ -13,7 +13,7 @@ noncomputable section
 
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -22,14 +22,11 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,12 +53,12 @@ structure HasUniformMetricPerturbationRealization
     ∀ T : SmoothCcTensor g 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤ R.radius →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) R.threshold
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) R.threshold
 
 noncomputable def metricPerturbationRealizationParameters
     (gBase : SmoothRiemannianMetric I M) (Λ Kb₀ Kb₁ : ℝ) : MetricPerturbationRealizationParameters where
   threshold := deTurckRemainderContractionThreshold (Module.finrank ℝ E)
-  radius := actionRealizationRadius (DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ)
+  radius := actionRealizationRadius (DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ)
     (curvatureActionRankTwoConstant (Module.finrank ℝ E) Λ Kb₀ Kb₁)
     (Module.finrank ℝ E)
 
@@ -77,14 +74,14 @@ theorem has_uniform_metric_perturbation_realization
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁) :
     HasUniformMetricPerturbationRealization (I := I) (M := M) gBase Λ
       (metricPerturbationRealizationParameters (I := I) (M := M) gBase Λ Kb₀ Kb₁) := by
   have hMorreyDim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
   obtain ⟨hCpt, hmorrey⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase (le_trans zero_le_one hΛ) hMorreyDim
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC_spec (I := I) (M := M) gBase (le_trans zero_le_one hΛ) hMorreyDim
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · exact (de_turck_remainder_contraction_threshold_pos (Module.finrank ℝ E)).le
   · exact de_turck_remainder_contraction_threshold_le_third_of_ne_zero (Module.finrank ℝ E)
@@ -112,12 +109,12 @@ theorem exists_uniform_metric_perturbation_realization_parameters
     ∃ R : MetricPerturbationRealizationParameters,
       HasUniformMetricPerturbationRealization (I := I) (M := M) gBase Λ R := by
   obtain ⟨Kb₀, hKb₀_nonneg, hKb₀⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   obtain ⟨Kb₁, hKb₁_nonneg, hKb₁⟩ :=
-    exists_curvJet_sup (I := I) (M := M) gBase 1
+    Bounds.exists_curvJet_sup (I := I) (M := M) gBase 1
   have hKb₁' : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁ := by
     intro x
     simpa using hKb₁ x
@@ -137,9 +134,9 @@ theorem lowRegularityTimeHorizon_uniform_pos {Ctop B0 B1 D ρ Cpt : ℝ} {Fc : �
     0 < lowRegularityTimeHorizon Ctop B0 B1 D ρ (uniformRealizationRadius Cpt Fc d) :=
   lowRegularityTimeHorizon_pos hCtop hB0 hB1 hD hρ (uniformRealizationRadius_pos hCpt hFc d)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -148,16 +145,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance MetricPerturbationRadius.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+local instance instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 open Set _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 
 theorem exists_uniform_metricPerturbationRadius
@@ -170,19 +167,19 @@ theorem exists_uniform_metricPerturbationRadius
         K0 * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hRm1 : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ K1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ g : SmoothRiemannianMetric I M,
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       (∀ a ≤ 3, MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
       ∀ T : SmoothCcTensor g 0 2,
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-          gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) (1 / 3) := by
-  let R := DifferentialGeometry.RicciFlow.IntrinsicSpectral.metricPerturbationRealizationParameters
+        ‖Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+          gFibreOpBound (I := I) (M := M) g (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) (1 / 3) := by
+  let R := DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.metricPerturbationRealizationParameters
     (I := I) (M := M) gBase Λ K0 K1
-  have hR : DifferentialGeometry.RicciFlow.IntrinsicSpectral.HasUniformMetricPerturbationRealization
+  have hR : DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.HasUniformMetricPerturbationRealization
       (I := I) (M := M) gBase Λ R :=
-    DifferentialGeometry.RicciFlow.IntrinsicSpectral.has_uniform_metric_perturbation_realization
+    DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.has_uniform_metric_perturbation_realization
       (I := I) (M := M) hDim gBase hΛ hK0 hRm hK1 hRm1
   refine ⟨R.radius, hR.radius_pos, ?_⟩
   intro g hEq hjet T hT
@@ -194,8 +191,8 @@ theorem exists_uniform_metricPerturbationRadius
     exact hT
   have h := hR.realize g hEq hjet T hT'
   exact metricCauchySchwarzBound_mono (I := I) (M := M) g
-    (ccTensorBilinSymm (I := I) g T) hR.threshold_le_third h
+    (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) hR.threshold_le_third h
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 end

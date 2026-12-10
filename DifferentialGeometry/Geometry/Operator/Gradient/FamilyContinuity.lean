@@ -10,8 +10,6 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -24,9 +22,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem chartInvGramMatrix_family_continuousOn
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {K : Set Real} (hK : K ⊆ D.regular) (alpha : M)
     (i j : Fin (Module.finrank Real E)) :
     ContinuousOn
@@ -43,7 +41,7 @@ theorem chartInvGramMatrix_family_continuousOn
       ((continuousOn_extChartAt (I := I) alpha).comp
         continuous_snd.continuousOn (fun q hq =>
           chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hq))
-  have hraw := MetricFamilySmoothOn.chartInvGramOnE_continuousOn
+  have hraw := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_continuousOn
     (I := I) hG hK alpha i j
   refine (hraw.comp hincl (fun q hq =>
     ⟨q.1.2, chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hq⟩)).congr ?_

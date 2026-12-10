@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
@@ -66,7 +66,7 @@ theorem sphereVertexLayer_piece_two :
     (sphereVertexLayer.vertex (2 : Fin 3)).piece = cycleBallPiece true :=
   rfl
 
-def spherePortLayer : PortLayer sphereW (BoundaryTori.empty sphereW) sphereVertexLayer where
+def spherePortLayer : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereVertexLayer where
   external_exhausted := sphereCuspCores.ports
   externalOwner i := i.elim0
   external_owned i := i.elim0
@@ -219,7 +219,7 @@ theorem disjoint_sphereFaceSet {f f' : Fin 4} (h : sphereFaceHeight f ≠ sphere
   exact h ((show sphereHeight x = sphereFaceHeight f from hx).symm.trans hx')
 
 def sphereFaceLayer :
-    FaceLayer sphereW (BoundaryTori.empty sphereW) sphereVertexLayer sphereSeamLayer
+    FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereVertexLayer sphereSeamLayer
       spherePortLayer where
   faceCount := 4
   face := sphereFaceSet

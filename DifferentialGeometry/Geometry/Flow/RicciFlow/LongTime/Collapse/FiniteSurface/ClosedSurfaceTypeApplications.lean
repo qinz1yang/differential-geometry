@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
+
 public section
 
 open DifferentialGeometry.RicciFlow
@@ -17,10 +19,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
 universe u
 
@@ -59,7 +61,7 @@ theorem smoothSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
       (Nonempty (Z ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ T2) ∧
         ∀ x (v w : TangentSpace (𝓡 2) x), g.sectionalCurvature x v w = 0) :=
   finiteSurface_sphere_or_flat_torus o (by simp) g
-    (MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
+    (DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
 private theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
   have :=
@@ -69,12 +71,12 @@ private theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡
   have : Nonempty S2 := ConnectedSpace.toNonempty
   let x : S2 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=
-    exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
+    DimensionTwo.exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
   exact finiteSurface_sphere_of_sectionalCurvature_pos (sphereOrientation 2 (by norm_num))
-    le_rfl (MetricSmoothing.SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric)
-    (fun y a b => (MetricSmoothing.sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric y a b).symm ▸
-      MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
+    le_rfl (DifferentialGeometry.Geometry.Metric.Approximation.toMetric2 roundTwoSphereShrinkerMetric)
+    (fun y a b => (DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric y a b).symm ▸
+      DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
         roundTwoSphereShrinkerMetric roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero y a b)
     (DifferentialGeometry.Geometry.roundTwoSphereShrinkerMetric_sectionalCurvature_pos x hvw)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

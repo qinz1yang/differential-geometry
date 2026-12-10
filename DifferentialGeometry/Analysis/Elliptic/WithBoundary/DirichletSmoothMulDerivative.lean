@@ -11,13 +11,10 @@ noncomputable section
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
@@ -96,7 +93,7 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
       fun z => ψ z * U z := by
     rw [H1ComplDirichletToLp_smoothMulH1ComplDirichlet]
     filter_upwards [ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) (smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q u)),
+      (hΩs.trans (image_mono interior_subset)) (Regularity.SmoothScalar.smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q u)),
       ae_restrict_mem hΩ.measurableSet] with z hz hzΩ
     rw [hz, heq hzΩ]
   have hweak := hasWeakPartialDeriv_congr_left hp hval
@@ -109,4 +106,4 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
   have hd : fderiv ℝ ψ z = fderiv ℝ P z := (heq.eventuallyEq_of_mem (hΩ.mem_nhds hz)).fderiv_eq
   rw [heq hz, hd]
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

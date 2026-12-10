@@ -19,7 +19,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff
 
 section Ramp
 
@@ -592,4 +592,4 @@ theorem norm_fderiv_uniformAxisCutoff_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ 
 
 end Profile
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus.Cutoff

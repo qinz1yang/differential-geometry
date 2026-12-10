@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter MeasureTheory Bundle DifferentialGeometry.Tensor0SBundle
+open Set Filter MeasureTheory Bundle
 open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff Topology ENNReal NNReal Bundle
 
@@ -38,8 +38,8 @@ theorem mul_propagationRadius_lt {C : ℝ} (hC : 0 ≤ C) :
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : ℝ}
     (hr : 0 ≤ r) (heta : 0 < eta)

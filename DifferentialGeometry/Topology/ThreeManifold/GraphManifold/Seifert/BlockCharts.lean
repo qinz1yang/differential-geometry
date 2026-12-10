@@ -79,6 +79,8 @@ import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -89,7 +91,7 @@ open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
 def chartSign (s : Bool) : ℤ := if s then -1 else 1
 
@@ -165,21 +167,21 @@ theorem solidBasisExtension_boundary (s t : Bool) (n : ℤ) (x : Torus) :
   · cases t <;> simp [chartPlaneFlip, chartCircleFlip, chartSign, linearTorusMap]
   · cases t <;> simp [chartPlaneFlip, chartCircleFlip, chartSign, linearTorusMap, hc]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
 def planarOpen (k : ℕ) : TopologicalSpace.Opens ℂ :=
   ⟨interior (planarModel k), isOpen_interior⟩
 
-def seamModel (d : SeifertData) (m : Fin d.fillingCount) (j : Fin d.k)
+def seamModel (d : Seifert.Data.SeifertData) (m : Fin d.fillingCount) (j : Fin d.k)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) : ℂ × Circle :=
   let t := linearTorusMap A (unitOf y.1, y.2)
   let r := planarRadius j + (if j.val = 0 then -1 else 1) *
     (‖y.1‖ ^ (d.fillingSlope m).1.natAbs - 1) / 2
   (planarCenter d.k j + r * (if j.val = 0 then (t.1 : ℂ) else conj (t.1 : ℂ)), t.2)
 
-structure SeifertBlockCharts (W : CompactCarrier.{u}) (d : SeifertData) where
+structure SeifertBlockCharts (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) where
   port : Fin d.ports ⊕ Fin d.fillingCount ≃ Fin d.k
   matrix : Fin d.fillingCount → GL (Fin 2) ℤ
   a : Fin d.fillingCount → ℤ
@@ -212,7 +214,7 @@ def chartConventionMatrix (p q a b : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-p, a; -q, b]
 
 def chartConventionUnit (p q a b : ℤ) (h : p * b - a * q = 1) : GL (Fin 2) ℤ :=
-  PrimitiveSlope.unitOfDet (chartConventionMatrix p q a b) (Or.inr (by
+  DehnFilling.PrimitiveSlope.unitOfDet (chartConventionMatrix p q a b) (Or.inr (by
     simp only [chartConventionMatrix, Matrix.det_fin_two_of]
     linarith))
 
@@ -223,7 +225,7 @@ theorem normalizingBasis_matrix (A : GL (Fin 2) ℤ) (p q a b : ℤ)
     (h : p * b - a * q = 1) :
     ((A * normalizingBasis A p q a b h : GL (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) =
       chartConventionMatrix p q a b := by
-  simp [normalizingBasis, chartConventionUnit, PrimitiveSlope.val_unitOfDet]
+  simp [normalizingBasis, chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet]
 
 theorem normalizingBasis_firstColumn (A : GL (Fin 2) ℤ) (p q a b : ℤ)
     (h : p * b - a * q = 1)
@@ -242,7 +244,7 @@ theorem normalizingBasis_firstColumn (A : GL (Fin 2) ℤ) (p q a b : ℤ)
     dsimp only at hc0 hc1
     rw [hc0, hc1] at h0 h1
     refine ⟨Or.inr ?_, ?_⟩ <;>
-      simp only [normalizingBasis, Units.val_mul, chartConventionUnit, PrimitiveSlope.val_unitOfDet,
+      simp only [normalizingBasis, Units.val_mul, chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet,
         chartConventionMatrix, Matrix.mul_apply, Fin.sum_univ_two,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.of_apply,
         Matrix.empty_val', Matrix.cons_val']
@@ -253,14 +255,14 @@ theorem normalizingBasis_firstColumn (A : GL (Fin 2) ℤ) (p q a b : ℤ)
     dsimp only [Prod.fst_neg, Prod.snd_neg] at hc0 hc1
     rw [hc0, hc1] at h0 h1
     refine ⟨Or.inl ?_, ?_⟩ <;>
-      simp only [normalizingBasis, Units.val_mul, chartConventionUnit, PrimitiveSlope.val_unitOfDet,
+      simp only [normalizingBasis, Units.val_mul, chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet,
         chartConventionMatrix, Matrix.mul_apply, Fin.sum_univ_two,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.of_apply,
         Matrix.empty_val', Matrix.cons_val']
     · exact h0
     · exact h1
 
-def SeifertBlock.chartsUnfilledInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertData}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartsUnfilledInteriorDiffeomorph {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (h : d.fillingCount = 0) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, B.presentation.cutCarrier.model⟯
       B.presentation.cutCarrier.pieceInterior (B.presentation.components.piece (B.piece none)) :=
@@ -366,15 +368,15 @@ theorem exists_solidBasis_normalization (A : GL (Fin 2) ℤ) (p q a b : ℤ)
   rw [hC]
   exact solidBasisExtensionClosed_boundary s t (C 0 1) x
 
-theorem SeifertData.exists_chartBezout (d : SeifertData) (m : Fin d.fillingCount) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData.exists_chartBezout (d : Seifert.Data.SeifertData) (m : Fin d.fillingCount) :
     ∃ a b : ℤ, (d.fillingSlope m).1 * b - a * (d.fillingSlope m).2 = 1 := by
   have h := d.isPrimitive_fillingSlope m
-  rw [IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at h
+  rw [DehnFilling.IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at h
   obtain ⟨b, v, hv⟩ := h
   exact ⟨-v, b, by linear_combination hv⟩
 
-theorem SeifertBlock.exists_normalized_fillingMatrix {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_normalized_fillingMatrix {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     ∃ (a b : ℤ) (C : GL (Fin 2) ℤ)
       (Φ : solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u}),
       (d.fillingSlope m).1 * b - a * (d.fillingSlope m).2 = 1 ∧
@@ -390,11 +392,11 @@ theorem SeifertBlock.exists_normalized_fillingMatrix {W : CompactCarrier.{u}}
 
 def chartBaseInterior {k : ℕ} (P : PlanarBase.{u} k) :
     TopologicalSpace.Opens P.surface.Carrier :=
-  ⟨(SurfaceModel.model P.surface.kind).interior P.surface.Carrier,
-    (SurfaceModel.model P.surface.kind).isOpen_interior (n := ∞) (by simp)⟩
+  ⟨(Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).interior P.surface.Carrier,
+    (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).isOpen_interior (n := ∞) (by simp)⟩
 
 theorem chartBaseInterior_local {k : ℕ} (P : PlanarBase.{u} k) :
-    IsLocalDiffeomorph (SurfaceModel.model P.surface.kind) 𝓘(ℝ, ℂ) ∞
+    IsLocalDiffeomorph (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind) 𝓘(ℝ, ℂ) ∞
       (fun x : chartBaseInterior P => P.embedding x.val) := by
   apply isLocalDiffeomorph_restrict_open
   intro x
@@ -452,10 +454,10 @@ theorem chartBaseInterior_range {k : ℕ} (P : PlanarBase.{u} k) :
     have hz' := interior_subset hz
     rw [← P.range_embedding] at hz'
     obtain ⟨x, rfl⟩ := hz'
-    have hx : (SurfaceModel.model P.surface.kind).IsInteriorPoint x := by
-      rcases (SurfaceModel.model P.surface.kind).isInteriorPoint_or_isBoundaryPoint x with hx | hx
+    have hx : (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).IsInteriorPoint x := by
+      rcases (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).isInteriorPoint_or_isBoundaryPoint x with hx | hx
       · exact hx
-      · change x ∈ (SurfaceModel.model P.surface.kind).boundary P.surface.Carrier at hx
+      · change x ∈ (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).boundary P.surface.Carrier at hx
         rw [P.boundary_exhausted] at hx
         obtain ⟨j, hj⟩ := mem_iUnion.mp hx
         obtain ⟨t, rfl⟩ := hj
@@ -463,8 +465,8 @@ theorem chartBaseInterior_range {k : ℕ} (P : PlanarBase.{u} k) :
         exact False.elim (chartPlanarCircle_not_mem_interior j t hz)
     exact ⟨⟨x, hx⟩, rfl⟩
 
-def PlanarBase.chartInteriorDiffeomorph {k : ℕ} (P : PlanarBase.{u} k) :
-    chartBaseInterior P ≃ₘ⟮SurfaceModel.model P.surface.kind, 𝓘(ℝ, ℂ)⟯ planarOpen k := by
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBase.chartInteriorDiffeomorph {k : ℕ} (P : PlanarBase.{u} k) :
+    chartBaseInterior P ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind, 𝓘(ℝ, ℂ)⟯ planarOpen k := by
   let U := (chartBaseInterior_local P).image
   let e := diffeomorphOntoImage (fun x : chartBaseInterior P => P.embedding x.val)
     (chartBaseInterior_local P)
@@ -492,7 +494,7 @@ def PlanarBase.chartInteriorDiffeomorph {k : ℕ} (P : PlanarBase.{u} k) :
     change (e (e.symm (g y))).val = y.val
     exact congrArg Subtype.val (e.apply_symm_apply (g y))
   · apply (ContMDiff.subtypeVal_comp_iff (planarOpen k) _).mp
-    change ContMDiff (SurfaceModel.model P.surface.kind) 𝓘(ℝ, ℂ) ∞
+    change ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind) 𝓘(ℝ, ℂ) ∞
       (fun x : chartBaseInterior P => (e x).val)
     exact contMDiff_subtype_val.comp e.contMDiff
   · apply e.symm.contMDiff.comp
@@ -501,7 +503,7 @@ def PlanarBase.chartInteriorDiffeomorph {k : ℕ} (P : PlanarBase.{u} k) :
 
 theorem chartBaseProduct_interior {k : ℕ} (P : PlanarBase.{u} k)
     (x : chartBaseInterior P × Circle) :
-    ((SurfaceModel.model P.surface.kind).prod (𝓡 1)).IsInteriorPoint (x.1.val, x.2) := by
+    ((Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).prod (𝓡 1)).IsInteriorPoint (x.1.val, x.2) := by
   have h0 := isLocalDiffeomorphAt_of_isInteriorPoint_of_isImmersion
     P.isSmoothEmbedding.isImmersion x.1.property
     (by rw [finrank_euclideanSpace_fin, Complex.finrank_real_complex])
@@ -511,16 +513,16 @@ theorem chartBaseProduct_interior {k : ℕ} (P : PlanarBase.{u} k)
 
 theorem chartBaseProduct_fst_interior {k : ℕ} (P : PlanarBase.{u} k)
     (x : P.surface.Carrier × Circle)
-    (hx : ((SurfaceModel.model P.surface.kind).prod (𝓡 1)).IsInteriorPoint x) :
-    (SurfaceModel.model P.surface.kind).IsInteriorPoint x.1 := by
-  have hd : MDifferentiableAt ((SurfaceModel.model P.surface.kind).prod (𝓡 1))
-      (SurfaceModel.model P.surface.kind) Prod.fst x := mdifferentiableAt_fst
+    (hx : ((Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).prod (𝓡 1)).IsInteriorPoint x) :
+    (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).IsInteriorPoint x.1 := by
+  have hd : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).prod (𝓡 1))
+      (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind) Prod.fst x := mdifferentiableAt_fst
   apply hd.isInteriorPoint_of_surjective_mfderiv ?_ hx
   rw [mfderiv_fst]
   intro v
   exact ⟨(v, 0), rfl⟩
 
-def ProductFibredPiece.chartPieceInteriorDiffeomorph {W : CompactCarrier.{u}}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartPieceInteriorDiffeomorph {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) :
     (planarOpen k × Circle) ≃ₘ⟮PlaneCircleModel, T.cutCarrier.model⟯
@@ -535,7 +537,7 @@ def ProductFibredPiece.chartPieceInteriorDiffeomorph {W : CompactCarrier.{u}}
     exact ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mp
       (hi.mp (chartBaseProduct_interior P.base x))
   let e : (chartBaseInterior P.base × Circle) ≃ₘ⟮
-      (SurfaceModel.model P.base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model P.base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
       T.cutCarrier.pieceInterior (T.components.piece i) :=
     { toFun := fun x => ⟨(f x).val, (f x).property, hf x⟩
       invFun := fun y =>
@@ -560,7 +562,7 @@ def ProductFibredPiece.chartPieceInteriorDiffeomorph {W : CompactCarrier.{u}}
       contMDiff_toFun := by
         apply (ContMDiff.subtypeVal_comp_iff
           (T.cutCarrier.pieceInterior (T.components.piece i)) _).mp
-        change ContMDiff ((SurfaceModel.model P.base.surface.kind).prod (𝓡 1))
+        change ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model P.base.surface.kind).prod (𝓡 1))
           T.cutCarrier.model ∞ (fun x : chartBaseInterior P.base × Circle => (f x).val)
         exact contMDiff_subtype_val.comp (P.trivialization.contMDiff.comp
           ((contMDiff_subtype_val.comp contMDiff_fst).prodMk contMDiff_snd))
@@ -581,20 +583,20 @@ theorem chartConventionMatrix_det (p q a b : ℤ) (h : p * b - a * q = 1) :
   simp only [chartConventionMatrix, Matrix.det_fin_two_of]
   linear_combination -h
 
-theorem SeifertBlockCharts.matrix_firstColumn {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlockCharts.matrix_firstColumn {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) :
     ((C.matrix m) 0 0, (C.matrix m) 1 0) = -d.fillingSlope m := by
   rw [C.matrix_eq]
   rfl
 
-theorem SeifertBlockCharts.matrix_det {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlockCharts.matrix_det {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) :
     (C.matrix m : Matrix (Fin 2) (Fin 2) ℤ).det = -1 := by
   rw [C.matrix_eq]
   exact chartConventionMatrix_det (d.fillingSlope m).1 (d.fillingSlope m).2
     (C.a m) (C.b m) (C.bezout m)
 
-theorem SeifertBlockCharts.longitude_core {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlockCharts.longitude_core {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) :
     C.a m * (-(d.fillingSlope m).2) + C.b m * (d.fillingSlope m).1 = 1 := by
   linear_combination C.bezout m
@@ -613,7 +615,7 @@ theorem chartBezout_identity_and_congruence_three_one :
 theorem chartBezout_identity_and_congruence_three_two :
     (3 : ℤ) * 1 - 1 * 2 = 1 ∧ Int.ModEq 3 ((-1) * 2) 1 := by decide
 
-def SeifertBlock.unfilledCharts {W : CompactCarrier.{u}} {d : SeifertData}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.unfilledCharts {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (h : d.fillingCount = 0) : SeifertBlockCharts W d where
   port := B.port
   matrix m := Fin.elim0 (h ▸ m)
@@ -646,22 +648,22 @@ def SeifertBlock.unfilledCharts {W : CompactCarrier.{u}} {d : SeifertData}
     exact Fin.elim0 (h ▸ m)
   covers x hx := Or.inl hx
 
-theorem SeifertBlock.exists_unfilled_charts {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_unfilled_charts {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (h : d.fillingCount = 0) :
     Nonempty (SeifertBlockCharts W d) :=
   ⟨B.unfilledCharts h⟩
 
-def chartStandardBase (d : SeifertData) : PlanarBase.{u} d.k := by
+def chartStandardBase (d : Seifert.Data.SeifertData) : PlanarBase.{u} d.k := by
   by_cases hk : d.k = 1
   · rw [hk]
     exact discPlanarBase 1
   · exact planarBase d.k (by have h1 := d.one_le_k; have h3 := d.k_le_three; omega)
 
-theorem ProductFibredPiece.exists_standard_germ {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.exists_standard_germ {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (Q : PlanarBase.{u} k) :
     ∃ δ > (0 : ℝ), ∃ Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮
-      (SurfaceModel.model Q.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i,
+      (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i,
       ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
         T.pieceCollar i (P.port j) p = Θ (Q.collar j (p.1.1, p.2), p.1.2) := by
   let Θ := ((Q.diffeomorph P.base).prodCongr
@@ -680,8 +682,8 @@ theorem ProductFibredPiece.exists_standard_germ {W : CompactCarrier.{u}}
   exact T.exists_germ_trivialization i Q P.port
     (Function.const (Fin k) (Diffeomorph.refl torusModel Torus ∞)) Θ h0
 
-theorem SeifertBlock.interior_eq_univ_of_ports_zero {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (h : d.ports = 0) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.interior_eq_univ_of_ports_zero {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (h : d.ports = 0) :
     (W.interior : Set W.Carrier) = univ := by
   apply eq_univ_of_forall
   intro x
@@ -693,7 +695,7 @@ theorem SeifertBlock.interior_eq_univ_of_ports_zero {W : CompactCarrier.{u}}
   have hn := (B.free.symm j).isLt
   omega
 
-theorem SeifertBlockCharts.closed_cover {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlockCharts.closed_cover {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (B : SeifertBlock W d) (h : d.ports = 0) (x : W.Carrier) :
     x ∈ C.productRegion ∨ ∃ m, x ∈ (C.tube m).target := by
   apply C.covers x
@@ -704,13 +706,13 @@ theorem SeifertBlockCharts.closed_cover {W : CompactCarrier.{u}} {d : SeifertDat
 namespace ConeFilling
 variable (c : ConeFilling)
 
-def chartTubeRadius : ℝ := seamRadius c.p 1 / 3
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTubeRadius : ℝ := seamRadius c.p 1 / 3
 
-theorem chartTubeRadius_pow : c.chartTubeRadius ^ c.p = 3 / 2 := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTubeRadius_pow : c.chartTubeRadius ^ c.p = 3 / 2 := by
   have h := div_three_pow_seamRadius c.p (s := 1) (by norm_num)
-  convert h using 1 <;> norm_num [chartTubeRadius]
+  convert h using 1 <;> norm_num [ConeFilling.chartTubeRadius]
 
-theorem chartTubeRadius_gt_one : 1 < c.chartTubeRadius := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTubeRadius_gt_one : 1 < c.chartTubeRadius := by
   have hp := c.chartTubeRadius_pow
   have h0 : 0 ≤ c.chartTubeRadius := by
     exact div_nonneg (seamRadius_pos c.p (by norm_num)).le (by norm_num)
@@ -719,7 +721,7 @@ theorem chartTubeRadius_gt_one : 1 < c.chartTubeRadius := by
   rw [hp] at hle
   norm_num at hle
 
-def chartTubeScale :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTubeScale :
     (ℂ × Circle) ≃ₘ⟮(𝓘(ℝ, ℂ).prod (𝓡 1)), PlaneCircleModel⟯
       (PlaneLift.{u} × Circle) where
   toFun y := (ULift.up (3 * y.1), y.2)
@@ -741,48 +743,48 @@ def chartTubeScale :
     (((contDiff_id.div_const 3).contMDiff).comp
       (contMDiff_planeLift_down.comp contMDiff_fst)).prodMk contMDiff_snd
 
-theorem chartTubeScale_mem_interior (y : ℂ × Circle) (hy : ‖y.1‖ < c.chartTubeRadius) :
-    chartTubeScale.{u} y ∈ interior c.filledSet := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTubeScale_mem_interior (y : ℂ × Circle) (hy : ‖y.1‖ < c.chartTubeRadius) :
+    ConeFilling.chartTubeScale.{u} y ∈ interior c.filledSet := by
   have hp : ‖y.1‖ ^ c.p < 3 / 2 := by
     rw [← c.chartTubeRadius_pow]
     exact pow_lt_pow_left₀ hy (norm_nonneg _) (NeZero.ne c.p)
-  have hz : ‖c.conePoint (chartTubeScale.{u} y) - ((3 / 2 : ℝ) : ℂ)‖ < 1 := by
+  have hz : ‖c.conePoint (ConeFilling.chartTubeScale.{u} y) - ((3 / 2 : ℝ) : ℂ)‖ < 1 := by
     rw [c.norm_conePoint_sub]
     change (‖3 * y.1‖ / 3) ^ c.p / 2 < 1
     have he : ‖3 * y.1‖ / 3 = ‖y.1‖ := by simp
     rw [he]
     linarith
-  have hn := filledFunction_neg_of_near hz
-  have ho : IsOpen {x : PlaneLift.{u} × Circle | filledFunction (c.conePoint x) < 0} :=
+  have hn := ConeFilling.filledFunction_neg_of_near hz
+  have ho : IsOpen {x : PlaneLift.{u} × Circle | ConeFilling.filledFunction (c.conePoint x) < 0} :=
     isOpen_lt c.contMDiff_filledFunction_conePoint.continuous continuous_const
   apply mem_interior_iff_mem_nhds.mpr
   apply Filter.mem_of_superset (ho.mem_nhds hn)
   intro x hx
-  exact (show filledFunction (c.conePoint x) < 0 from hx).le
+  exact (show ConeFilling.filledFunction (c.conePoint x) < 0 from hx).le
 
-def chartTube : PartialDiffeomorph PlaneCircleModel (𝓡∂ 3)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube : PartialDiffeomorph PlaneCircleModel (𝓡∂ 3)
     (ℂ × Circle) c.filledSet.{u} ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    (chartTubeScale.toPartialDiffeomorph.trans
+    (ConeFilling.chartTubeScale.toPartialDiffeomorph.trans
       (c.filledAtlas.interiorPartialDiffeomorph
         (c.solidFold (⟨(ULift.up 0, 1), by rw [mem_solidSet_iff]; simp⟩))).symm)
     {y : ℂ × Circle | ‖y.1‖ < c.chartTubeRadius}
     (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const)
 
-theorem chartTube_source : c.chartTube.{u}.source =
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_source : c.chartTube.{u}.source =
     {y : ℂ × Circle | ‖y.1‖ < c.chartTubeRadius} := by
   ext y
-  change (y ∈ univ ∧ chartTubeScale.{u} y ∈ interior c.filledSet) ∧
+  change (y ∈ univ ∧ ConeFilling.chartTubeScale.{u} y ∈ interior c.filledSet) ∧
     ‖y.1‖ < c.chartTubeRadius ↔ ‖y.1‖ < c.chartTubeRadius
   exact ⟨fun h => h.2, fun h => ⟨⟨mem_univ y, c.chartTubeScale_mem_interior y h⟩, h⟩⟩
 
-theorem chartTube_apply_val (y : ℂ × Circle) (hy : ‖y.1‖ < c.chartTubeRadius) :
-    (c.chartTube.{u} y).val = chartTubeScale.{u} y := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_apply_val (y : ℂ × Circle) (hy : ‖y.1‖ < c.chartTubeRadius) :
+    (c.chartTube.{u} y).val = ConeFilling.chartTubeScale.{u} y := by
   exact (c.filledAtlas.interiorPartialDiffeomorph
     (c.solidFold (⟨(ULift.up 0, 1), by rw [mem_solidSet_iff]; simp⟩))).right_inv
       (c.chartTubeScale_mem_interior y hy)
 
-theorem chartTube_target (y : c.filledSet.{u}) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_target (y : c.filledSet.{u}) :
     y ∈ c.chartTube.target ↔ ‖y.val.1.down / 3‖ < c.chartTubeRadius := by
   constructor
   · intro hy
@@ -792,7 +794,7 @@ theorem chartTube_target (y : c.filledSet.{u}) :
   · intro hy
     let z : ℂ × Circle := (y.val.1.down / 3, y.val.2)
     have hz : ‖z.1‖ < c.chartTubeRadius := hy
-    have he : chartTubeScale.{u} z = y.val := by
+    have he : ConeFilling.chartTubeScale.{u} z = y.val := by
       apply Prod.ext
       · apply ULift.ext
         change 3 * (y.val.1.down / 3) = y.val.1.down
@@ -802,7 +804,7 @@ theorem chartTube_target (y : c.filledSet.{u}) :
     rw [← he']
     exact c.chartTube.map_source ((c.chartTube_source).symm ▸ hz)
 
-theorem chartTube_interior :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_interior :
     c.chartTube.{u}.target ⊆ (𝓡∂ 3).interior c.filledSet.{u} := by
   intro y hy
   have hi := ((c.chartTube.isLocalDiffeomorphAt PlaneCircleModel (𝓡∂ 3) ∞
@@ -811,11 +813,11 @@ theorem chartTube_interior :
   rw [c.chartTube.right_inv hy] at hi
   exact hi
 
-theorem chartPlanarOpen_three_iff (z : ℂ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff (z : ℂ) :
     z ∈ planarOpen 3 ↔ planarFunction 3 z < 0 := by
   constructor
   · intro hz
-    apply (planarFunction_three_neg_iff z).mpr
+    apply (ConeFilling.planarFunction_three_neg_iff z).mpr
     refine ⟨chartPlanarInterior_lt hz, ?_, ?_⟩
     · simpa [planarCenter] using chartPlanarInterior_hole_lt hz (1 : Fin 3) (by decide)
     · simpa [planarCenter] using chartPlanarInterior_hole_lt hz (2 : Fin 3) (by decide)
@@ -826,37 +828,37 @@ theorem chartPlanarOpen_three_iff (z : ℂ) :
     intro y hy
     exact (planarFunction_nonpos_iff (Or.inr rfl) y).mp hy.le
 
-def chartProductInput (x : planarOpen 3 × Circle) : productSet.{u} 3 :=
-  ⟨(ULift.up x.1.val, x.2), (mem_productSet_iff _).mpr (interior_subset x.1.property)⟩
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductInput (x : planarOpen 3 × Circle) : productSet.{u} 3 :=
+  ⟨(ULift.up x.1.val, x.2), (ConeFilling.mem_productSet_iff _).mpr (interior_subset x.1.property)⟩
 
-def chartProductMap (x : planarOpen 3 × Circle) : c.filledSet.{u} :=
-  c.productFold (chartProductInput x)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap (x : planarOpen 3 × Circle) : c.filledSet.{u} :=
+  c.productFold (ConeFilling.chartProductInput x)
 
-theorem chartProductMap_val (x : planarOpen 3 × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_val (x : planarOpen 3 × Circle) :
     (c.chartProductMap x).val = c.coneLift (ULift.up x.1.val, x.2) := rfl
 
-theorem chartProductMap_ne (x : planarOpen 3 × Circle) : x.1.val ≠ ((3 / 2 : ℝ) : ℂ) := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_ne (x : planarOpen 3 × Circle) : x.1.val ≠ ((3 / 2 : ℝ) : ℂ) := by
   have hh := chartPlanarInterior_hole_lt x.1.property (1 : Fin 3) (by decide)
   change 1 / 2 < ‖x.1.val - ((3 / 2 : ℝ) : ℂ)‖ at hh
   intro he
   rw [he, sub_self, norm_zero] at hh
   linarith
 
-theorem chartProductMap_rawInterior (x : planarOpen 3 × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_rawInterior (x : planarOpen 3 × Circle) :
     (c.chartProductMap x).val ∈ interior c.filledSet := by
-  have hn := (planarFunction_three_neg_iff x.1.val).mp
-    ((_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff x.1.val).mp x.1.property)
-  have hneg : filledFunction (c.conePoint (c.chartProductMap x).val) < 0 := by
-    rw [c.chartProductMap_val, c.conePoint_coneLift _ (chartProductMap_ne x)]
-    exact (filledFunction_neg_iff ((filledFunction_nonpos_iff _).mpr
+  have hn := (ConeFilling.planarFunction_three_neg_iff x.1.val).mp
+    ((_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff x.1.val).mp x.1.property)
+  have hneg : ConeFilling.filledFunction (c.conePoint (c.chartProductMap x).val) < 0 := by
+    rw [c.chartProductMap_val, c.conePoint_coneLift _ (ConeFilling.chartProductMap_ne x)]
+    exact (ConeFilling.filledFunction_neg_iff ((ConeFilling.filledFunction_nonpos_iff _).mpr
       ⟨hn.1.le, hn.2.2.le⟩)).mpr ⟨hn.1, hn.2.2⟩
   apply mem_interior_iff_mem_nhds.mpr
   apply Filter.mem_of_superset
     ((isOpen_lt c.contMDiff_filledFunction_conePoint.continuous continuous_const).mem_nhds hneg)
   intro y hy
-  exact (show filledFunction (c.conePoint y) < 0 from hy).le
+  exact (show ConeFilling.filledFunction (c.conePoint y) < 0 from hy).le
 
-theorem chartProductMap_local :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_local :
     IsLocalDiffeomorph PlaneCircleModel (𝓡∂ 3) ∞ c.chartProductMap.{u} := by
   intro x
   apply c.filledAtlas.isLocalDiffeomorphAt_of_subtype_val (c.chartProductMap_rawInterior x)
@@ -866,31 +868,31 @@ theorem chartProductMap_local :
   have hlift := chartPlaneCircleLift.symm.isLocalDiffeomorph (x.1.val, x.2)
   have hcone := c.coneLiftPartialDiffeomorph.isLocalDiffeomorphAt
     PlaneCircleModel PlaneCircleModel ∞ (x := (ULift.up x.1.val, x.2))
-      (chartProductMap_ne x)
+      (ConeFilling.chartProductMap_ne x)
   exact (hprod.comp (K := PlaneCircleModel) (P := PlaneLift.{u} × Circle) hlift).comp
     (K := PlaneCircleModel) (P := PlaneLift.{u} × Circle) hcone
 
-theorem chartProductMap_injective : Function.Injective c.chartProductMap.{u} := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_injective : Function.Injective c.chartProductMap.{u} := by
   intro x y h
   have hr := congrArg (fun z : c.filledSet.{u} => c.coneChart z.val) h
   rw [c.chartProductMap_val, c.chartProductMap_val,
-    c.coneChart_coneLift _ (chartProductMap_ne x),
-    c.coneChart_coneLift _ (chartProductMap_ne y)] at hr
+    c.coneChart_coneLift _ (ConeFilling.chartProductMap_ne x),
+    c.coneChart_coneLift _ (ConeFilling.chartProductMap_ne y)] at hr
   exact Prod.ext (Subtype.ext (congrArg (fun z : PlaneLift.{u} × Circle => z.1.down) hr))
     (congrArg (fun z : PlaneLift.{u} × Circle => z.2) hr)
 
-def chartProductRegion : TopologicalSpace.Opens c.filledSet.{u} := c.chartProductMap_local.image
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductRegion : TopologicalSpace.Opens c.filledSet.{u} := c.chartProductMap_local.image
 
-def chartProduct : (planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, 𝓡∂ 3⟯
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProduct : (planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, 𝓡∂ 3⟯
     c.chartProductRegion.{u} :=
   diffeomorphOntoImage c.chartProductMap c.chartProductMap_local c.chartProductMap_injective
 
-theorem chartProductMap_norm_gt (x : planarOpen 3 × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductMap_norm_gt (x : planarOpen 3 × Circle) :
     3 < ‖(c.chartProductMap.{u} x).val.1.down‖ := by
   have hh := chartPlanarInterior_hole_lt x.1.property (1 : Fin 3) (by decide)
   change 1 / 2 < ‖x.1.val - ((3 / 2 : ℝ) : ℂ)‖ at hh
   have he := c.norm_conePoint_sub (c.chartProductMap.{u} x).val
-  rw [c.chartProductMap_val, c.conePoint_coneLift _ (chartProductMap_ne x)] at he
+  rw [c.chartProductMap_val, c.conePoint_coneLift _ (ConeFilling.chartProductMap_ne x)] at he
   by_contra h
   have hp : (‖(c.chartProductMap.{u} x).val.1.down‖ / 3) ^ c.p ≤ 1 :=
     pow_le_one₀ (div_nonneg (norm_nonneg _) (by norm_num))
@@ -898,13 +900,13 @@ theorem chartProductMap_norm_gt (x : planarOpen 3 × Circle) :
   change (‖(c.coneLift (ULift.up x.1.val, x.2)).1.down‖ / 3) ^ c.p ≤ 1 at hp
   linarith
 
-theorem chartProductRegion_interior :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductRegion_interior :
     (c.chartProductRegion.{u} : Set c.filledSet.{u}) ⊆ c.filledCarrier.interior := by
   rintro y ⟨x, rfl⟩
   exact ((c.chartProductMap_local x).isInteriorPoint_iff (by simp)).mp
     BoundarylessManifold.isInteriorPoint
 
-theorem chartProductRegion_mem (y : c.filledSet.{u}) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartProductRegion_mem (y : c.filledSet.{u}) :
     y ∈ c.chartProductRegion ↔ (𝓡∂ 3).IsInteriorPoint y ∧ 3 < ‖y.val.1.down‖ := by
   constructor
   · rintro ⟨x, rfl⟩
@@ -912,19 +914,19 @@ theorem chartProductRegion_mem (y : c.filledSet.{u}) :
       BoundarylessManifold.isInteriorPoint, c.chartProductMap_norm_gt x⟩
   · rintro ⟨hi, hn⟩
     have hneg := (c.filledSet_isInteriorPoint_iff y).mp hi
-    obtain ⟨h1, h3⟩ := (filledFunction_neg_iff y.property).mp hneg
+    obtain ⟨h1, h3⟩ := (ConeFilling.filledFunction_neg_iff y.property).mp hneg
     have h2 : 1 / 2 < ‖c.conePoint y.val - ((3 / 2 : ℝ) : ℂ)‖ := by
       rw [c.norm_conePoint_sub]
       have hp : 1 < (‖y.val.1.down‖ / 3) ^ c.p :=
         one_lt_pow₀ ((one_lt_div₀ (by norm_num)).mpr hn) (NeZero.ne c.p)
       linarith
     have hp : c.conePoint y.val ∈ planarOpen 3 :=
-      (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff _).mpr ((planarFunction_three_neg_iff _).mpr ⟨h1, h2, h3⟩)
+      (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff _).mpr ((ConeFilling.planarFunction_three_neg_iff _).mpr ⟨h1, h2, h3⟩)
     let x : planarOpen 3 × Circle := (⟨c.conePoint y.val, hp⟩, (c.coneChart y.val).2)
     refine ⟨x, Subtype.ext ?_⟩
-    exact c.coneLift_coneChart y.val (ne_zero_of_three_lt hn)
+    exact c.coneLift_coneChart y.val (ConeFilling.ne_zero_of_three_lt hn)
 
-theorem chartTube_product_overlap :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_product_overlap :
     c.chartTube.{u}.target ∩ (c.chartProductRegion : Set c.filledSet) =
       c.chartTube '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < c.chartTubeRadius} := by
   ext y
@@ -947,7 +949,7 @@ theorem chartTube_product_overlap :
       simp only [norm_mul, Complex.norm_ofNat]
       linarith
 
-theorem chartTube_product_cover (y : c.filledSet.{u}) (hy : y ∈ c.filledCarrier.interior) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartTube_product_cover (y : c.filledSet.{u}) (hy : y ∈ c.filledCarrier.interior) :
     y ∈ c.chartProductRegion ∨ y ∈ c.chartTube.target := by
   by_cases hn : 3 < ‖y.val.1.down‖
   · exact Or.inl ((c.chartProductRegion_mem y).mpr ⟨hy, hn⟩)
@@ -958,10 +960,10 @@ theorem chartTube_product_cover (y : c.filledSet.{u}) (hy : y ∈ c.filledCarrie
       exact (div_le_one₀ (by norm_num)).mpr (not_lt.mp hn)
     exact lt_of_le_of_lt hle c.chartTubeRadius_gt_one
 
-theorem chartSeam_eq (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartSeam_eq (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle) :
     seamModel (oneConeData c.p c.q hp c.gcd_eq_one) m 1 c.matchingUnit y =
-      ((c.coneChart (chartTubeScale.{u} y)).1.down,
-        (c.coneChart (chartTubeScale.{u} y)).2) := by
+      ((c.coneChart (ConeFilling.chartTubeScale.{u} y)).1.down,
+        (c.coneChart (ConeFilling.chartTubeScale.{u} y)).2) := by
   have hu : unitOf (3 * y.1) = unitOf y.1 := by
     by_cases hz : y.1 = 0
     · rw [hz, mul_zero]
@@ -972,16 +974,16 @@ theorem chartSeam_eq (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle) :
       exact unitOf_smul (by positivity) _
   have hr : ‖3 * y.1‖ / 3 = ‖y.1‖ := by simp
   have hm : (c.matchingUnit : Matrix (Fin 2) (Fin 2) ℤ) = c.matchingMatrix := rfl
-  simp only [seamModel, fillingSlope_oneConeData, Int.natAbs_natCast, hm,
-    matchingMatrix, linearTorusMap_mul, linearTorusMap_reflect, Fin.val_one,
+  simp only [seamModel, ConeFilling.fillingSlope_oneConeData, Int.natAbs_natCast, hm,
+    ConeFilling.matchingMatrix, linearTorusMap_mul, ConeFilling.linearTorusMap_reflect, Fin.val_one,
     one_ne_zero, ite_false]
   apply Prod.ext
   · change planarCenter 3 (1 : Fin 3) +
       ((planarRadius (1 : Fin 3) + 1 * (‖y.1‖ ^ c.p - 1) / 2 : ℝ) : ℂ) *
         conj (((linearTorusMap c.chartMatrix (unitOf y.1, y.2)).1⁻¹ : Circle) : ℂ) =
-      c.conePoint (chartTubeScale.{u} y)
-    have he := c.conePoint_sub (chartTubeScale.{u} y)
-    change c.conePoint (chartTubeScale.{u} y) - ((3 / 2 : ℝ) : ℂ) =
+      c.conePoint (ConeFilling.chartTubeScale.{u} y)
+    have he := c.conePoint_sub (ConeFilling.chartTubeScale.{u} y)
+    change c.conePoint (ConeFilling.chartTubeScale.{u} y) - ((3 / 2 : ℝ) : ℂ) =
       ((‖3 * y.1‖ / 3) ^ c.p / 2 : ℝ) •
         ((linearTorusMap c.chartMatrix (unitOf (3 * y.1), y.2)).1 : ℂ) at he
     rw [hu, hr] at he
@@ -994,7 +996,7 @@ theorem chartSeam_eq (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle) :
       (linearTorusMap c.chartMatrix (unitOf (3 * y.1), y.2)).2
     rw [hu]
 
-theorem chartSeam_domain (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartSeam_domain (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
     (hy : 1 < ‖y.1‖ ∧ ‖y.1‖ < c.chartTubeRadius) :
     (seamModel (oneConeData c.p c.q hp c.gcd_eq_one) m 1 c.matchingUnit y).1 ∈
       planarOpen 3 := by
@@ -1009,12 +1011,12 @@ theorem chartSeam_domain (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
     linarith [hy.1]
   obtain ⟨x, hx⟩ := hp'
   rw [c.chartSeam_eq.{0} hp m y]
-  change c.conePoint (chartTubeScale.{0} y) ∈ planarOpen 3
+  change c.conePoint (ConeFilling.chartTubeScale.{0} y) ∈ planarOpen 3
   rw [← c.chartTube_apply_val y hy.2, ← hx, c.chartProductMap_val,
-    c.conePoint_coneLift _ (chartProductMap_ne x)]
+    c.conePoint_coneLift _ (ConeFilling.chartProductMap_ne x)]
   exact x.1.property
 
-theorem chartSeam_transition (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.chartSeam_transition (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
     (hy : 1 < ‖y.1‖ ∧ ‖y.1‖ < c.chartTubeRadius) :
     c.chartTube.{u} y =
       (c.chartProduct (⟨(seamModel (oneConeData c.p c.q hp c.gcd_eq_one) m 1
@@ -1023,15 +1025,15 @@ theorem chartSeam_transition (hp : 2 ≤ c.p) (m : Fin 1) (y : ℂ × Circle)
         c.filledSet.{u}) := by
   apply Subtype.ext
   rw [c.chartTube_apply_val y hy.2]
-  change chartTubeScale.{u} y = c.coneLift
+  change ConeFilling.chartTubeScale.{u} y = c.coneLift
     (ULift.up (seamModel (oneConeData c.p c.q hp c.gcd_eq_one) m 1 c.matchingUnit y).1,
       (seamModel (oneConeData c.p c.q hp c.gcd_eq_one) m 1 c.matchingUnit y).2)
   rw [c.chartSeam_eq.{u} hp m y]
-  exact (c.coneLift_coneChart (chartTubeScale.{u} y) (by
+  exact (c.coneLift_coneChart (ConeFilling.chartTubeScale.{u} y) (by
     change 3 * y.1 ≠ 0
     exact mul_ne_zero (by norm_num) (norm_pos_iff.mp (by linarith [hy.1])))).symm
 
-def filledCharts (hp : 2 ≤ c.p) :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.filledCharts (hp : 2 ≤ c.p) :
     SeifertBlockCharts c.filledCarrier.{u} (oneConeData c.p c.q hp c.gcd_eq_one) where
   port := c.portEquiv hp
   matrix := fun m => c.matchingUnit
@@ -1042,7 +1044,7 @@ def filledCharts (hp : 2 ≤ c.p) :
     change c.matchingMatrix = !![-(c.p : ℤ), c.a; -c.q, c.b]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [matchingMatrix, reflectMatrix, chartMatrix, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [ConeFilling.matchingMatrix, ConeFilling.reflectMatrix, ConeFilling.chartMatrix, Matrix.mul_apply, Fin.sum_univ_two]
   bezout m := by
     rw [c.fillingSlope_oneConeData hp m]
     exact c.det_eq
@@ -1078,10 +1080,10 @@ namespace ProductFibredPiece
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W}
   {i : Fin T.components.count} {k : ℕ} (P : ProductFibredPiece T i k)
 
-def chartProductForward (x : planarOpen k × Circle) : W.Carrier :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductForward (x : planarOpen k × Circle) : W.Carrier :=
   T.cutMap (P.chartPieceInteriorDiffeomorph x).val
 
-theorem chartProductForward_local :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductForward_local :
     IsLocalDiffeomorph PlaneCircleModel W.model ∞ P.chartProductForward := by
   intro x
   let e := P.chartPieceInteriorDiffeomorph
@@ -1091,7 +1093,7 @@ theorem chartProductForward_local :
   exact (e.isLocalDiffeomorph x).comp W.model W.Carrier
     (hval.comp W.model W.Carrier hcut)
 
-theorem chartProductForward_injective : Function.Injective P.chartProductForward := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductForward_injective : Function.Injective P.chartProductForward := by
   intro x y h
   let e := P.chartPieceInteriorDiffeomorph
   let a : T.cutCarrier.interior := ⟨(e x).val, (e x).property.2⟩
@@ -1104,25 +1106,25 @@ theorem chartProductForward_injective : Function.Injective P.chartProductForward
   apply Subtype.ext
   exact congrArg (fun z : T.cutCarrier.interior => z.val) (T.interiorDiffeomorph.injective he)
 
-def chartProductRegion : TopologicalSpace.Opens W.Carrier :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductRegion : TopologicalSpace.Opens W.Carrier :=
   P.chartProductForward_local.image
 
-def chartProductDiffeomorph :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductDiffeomorph :
     (planarOpen k × Circle) ≃ₘ⟮PlaneCircleModel, W.model⟯ P.chartProductRegion :=
   diffeomorphOntoImage P.chartProductForward P.chartProductForward_local
     P.chartProductForward_injective
 
-theorem chartProductDiffeomorph_apply (x : planarOpen k × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductDiffeomorph_apply (x : planarOpen k × Circle) :
     (P.chartProductDiffeomorph x : W.Carrier) =
       T.cutMap (P.chartPieceInteriorDiffeomorph x).val := rfl
 
-theorem chartProductRegion_interior :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductRegion_interior :
     (P.chartProductRegion : Set W.Carrier) ⊆ W.interior := by
   rintro y ⟨x, rfl⟩
   exact ((P.chartProductForward_local x).isInteriorPoint_iff (by simp)).mp
     BoundarylessManifold.isInteriorPoint
 
-theorem chartProductRegion_mem_iff (y : W.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductRegion_mem_iff (y : W.Carrier) :
     y ∈ P.chartProductRegion ↔
       ∃ x : T.cutCarrier.pieceInterior (T.components.piece i), T.cutMap x.val = y := by
   constructor
@@ -1157,7 +1159,7 @@ theorem mobiusChartProductRegion_iff (y : mobiusBundleCarrier.{u}.Carrier) :
     obtain ⟨a, rfl⟩ := hx
     change mobiusPantsFold a = y at he
     rw [← he, mobiusBundleBase_mobiusPantsFold]
-    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp
+    exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.planarFunction_three_neg_iff _).mp
       ((ConeFilling.productSet_isInteriorPoint_iff a).mp
         ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hi))
   · rintro ⟨h0, h1, h2⟩
@@ -1193,7 +1195,7 @@ theorem solidDiffeomorph_discBoundary (p : ℕ) [NeZero p] (t : Torus) :
     exact discCollar_zero_val.{u} p t.1
   · rfl
 
-theorem SolidTorusPiece.exists_basis_germ {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SolidTorusPiece.exists_basis_germ {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} (P : SolidTorusPiece T i)
     (p : ℕ) [NeZero p] (C : GL (Fin 2) ℤ)
     (Φ : solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u})
@@ -1237,7 +1239,7 @@ theorem SolidTorusPiece.exists_basis_germ {W : CompactCarrier.{u}}
     (Function.const (Fin 1) (linearTorusDiffeomorph C)) Θ h0
   exact ⟨δ, hδ, Θ', fun j t s hs hlt => hΘ' j (t, s) hs hlt⟩
 
-def SeifertBlock.linearized {W : CompactCarrier.{u}} {d : SeifertData}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.linearized {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) : SeifertBlock W d where
   presentation := linearPresentation hT B.presentation
   piece := B.piece
@@ -1255,7 +1257,7 @@ def SeifertBlock.linearized {W : CompactCarrier.{u}} {d : SeifertData}
     rw [torusUnit_linearTorusDiffeomorph]
     exact B.slope m
 
-theorem SeifertBlock.linearized_matching {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.linearized_matching {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     (B.linearized hT).presentation.pairing.matching ((B.linearized hT).seam m) =
       linearTorusDiffeomorph (torusUnit ((B.linearized hT).presentation.pairing.matching
@@ -1318,15 +1320,15 @@ def chartPolar (p : ℕ) [NeZero p] :
     exact ((hm.contMDiffAt.comp x (hr.prodMk_space hc)).prodMk
       (contMDiffAt_snd.comp x contMDiffAt_fst)).contMDiffWithinAt
 
-instance SeifertData.chartSlopeNeZero (d : SeifertData) (m : Fin d.fillingCount) :
+instance _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData.chartSlopeNeZero (d : Seifert.Data.SeifertData) (m : Fin d.fillingCount) :
     NeZero (d.fillingSlope m).1.natAbs := ⟨by
   intro h
   have hs := d.fillingSlope_fst_pos m
   have hz := Int.natAbs_eq_zero.mp h
   omega⟩
 
-theorem SeifertBlock.exists_normalized_solid_germ {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_normalized_solid_germ {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     ∃ (a b : ℤ) (C : GL (Fin 2) ℤ) (δ : ℝ), 0 < δ ∧
       (d.fillingSlope m).1 * b - a * (d.fillingSlope m).2 = 1 ∧
       ((torusUnit (B.presentation.pairing.matching (B.seam m)) * C : GL (Fin 2) ℤ) :
@@ -1406,7 +1408,7 @@ theorem chartCoreMap_local {W : CompactCarrier.{u}} (T : TorusPresentation W)
   have hi := (hc.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
   exact hc.comp (K := W.model) (P := W.Carrier) (T.isLocalDiffeomorphAt_cutMap hi)
 
-theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : SeifertData}
+theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
     (δ : ℝ) (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -1458,13 +1460,13 @@ theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : SeifertData}
   rw [neg_neg]
 
 namespace SeifertBlock
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 variable (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
 variable (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
   B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
 
 open Classical in
-def chartTubeMap (y : ℂ × Circle) : W.Carrier :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap (y : ℂ × Circle) : W.Carrier :=
   if ‖y.1‖ ≤ 1 then chartCoreMap B.presentation (B.piece (some m)) Θ y else
     B.presentation.seam (B.seam m) (linearTorusMap C (unitOf y.1, y.2),
       seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖)
@@ -1476,17 +1478,17 @@ variable (hg : ∀ j t s, (t, s) ∈ halfCollarSource → s.val 0 < δ →
     Θ ((discPlanarBase (d.fillingSlope m).1.natAbs).collar j (t.1, s), t.2))
 
 include hg in
-theorem chartTubeMap_eq_seam (y : ℂ × Circle)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_eq_seam (y : ℂ × Circle)
     (hδ : -seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < δ)
     (h1 : -seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
     B.chartTubeMap m C Θ y = B.presentation.seam (B.seam m)
       (linearTorusMap C (unitOf y.1, y.2), seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖) := by
   by_cases hy : ‖y.1‖ ≤ 1
-  · rw [chartTubeMap, ite_eq_left hy]
+  · rw [SeifertBlock.chartTubeMap, ite_eq_left hy]
     exact chartCoreMap_eq_seam B m C δ Θ hg y hy hδ h1
-  · rw [chartTubeMap, ite_eq_right hy]
+  · rw [SeifertBlock.chartTubeMap, ite_eq_right hy]
 
-theorem chartTubeMap_coreLocal {y : ℂ × Circle} (hy : ‖y.1‖ < 1) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_coreLocal {y : ℂ × Circle} (hy : ‖y.1‖ < 1) :
     IsLocalDiffeomorphAt PlaneCircleModel W.model ∞ (B.chartTubeMap m C Θ) y := by
   apply IsLocalDiffeomorphAt.of_eventuallyEq ?_ (chartCoreMap_local B.presentation
     (B.piece (some m)) Θ hy)
@@ -1495,7 +1497,7 @@ theorem chartTubeMap_coreLocal {y : ℂ × Circle} (hy : ‖y.1‖ < 1) :
   exact ite_eq_left hz.le
 
 include hg in
-theorem chartTubeMap_seamLocal {y : ℂ × Circle}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_seamLocal {y : ℂ × Circle}
     (hδ : -seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < δ)
     (h1 : -seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1)
     (hu : seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
@@ -1523,7 +1525,7 @@ theorem chartTubeMap_seamLocal {y : ℂ × Circle}
   exact B.chartTubeMap_eq_seam m C Θ δ hg z hz.1 hz.2
 
 include hg in
-theorem chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
     (hy : seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
     IsLocalDiffeomorphAt PlaneCircleModel W.model ∞ (B.chartTubeMap m C Θ) y := by
   by_cases hc : ‖y.1‖ < 1
@@ -1536,7 +1538,7 @@ theorem chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
       linarith
     exact B.chartTubeMap_seamLocal m C Θ δ hg (by linarith) (by linarith) hy
 
-theorem cutMap_injective_solid :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.cutMap_injective_solid :
     Function.Injective (fun x : B.presentation.components.piece (B.piece (some m)) =>
       B.presentation.cutMap x.val) := by
   intro x y h
@@ -1558,7 +1560,7 @@ theorem cutMap_injective_solid :
       have hn := B.piece.injective he
       exact False.elim (Option.some_ne_none m hn)
 
-theorem chartCoreMap_injective {x y : ℂ × Circle}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartCoreMap_injective {x y : ℂ × Circle}
     (hx : ‖x.1‖ ≤ 1) (hy : ‖y.1‖ ≤ 1)
     (h : chartCoreMap B.presentation (B.piece (some m)) Θ x =
       chartCoreMap B.presentation (B.piece (some m)) Θ y) : x = y := by
@@ -1570,7 +1572,7 @@ theorem chartCoreMap_injective {x y : ℂ × Circle}
     exact mul_left_cancel₀ (by norm_num : (3 : ℂ) ≠ 0) hz
   · exact congrArg (fun q : discSet.{u} × Circle => q.2) hΘ
 
-theorem chartCoreMap_not_mem_productRegion (y : ℂ × Circle) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartCoreMap_not_mem_productRegion (y : ℂ × Circle) :
     chartCoreMap B.presentation (B.piece (some m)) Θ y ∉ B.product.chartProductRegion := by
   intro hp
   obtain ⟨x, hx⟩ := (B.product.chartProductRegion_mem_iff _).mp hp
@@ -1580,7 +1582,7 @@ theorem chartCoreMap_not_mem_productRegion (y : ℂ × Circle) :
   have hn := B.piece.injective hi
   exact Option.some_ne_none m hn.symm
 
-theorem chartTubeMap_positive_region (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_positive_region (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hu : seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
     B.chartTubeMap m C Θ y ∈ B.product.chartProductRegion := by
   let p := (d.fillingSlope m).1.natAbs
@@ -1613,9 +1615,9 @@ theorem chartTubeMap_positive_region (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
   change B.presentation.seam (B.seam m)
     ((B.presentation.pairing.matching (B.seam m)).symm
       (B.presentation.pairing.matching (B.seam m) t), σ) = _
-  rw [Diffeomorph.symm_apply_apply, chartTubeMap, ite_eq_right (not_le.mpr hy)]
+  rw [Diffeomorph.symm_apply_apply, SeifertBlock.chartTubeMap, ite_eq_right (not_le.mpr hy)]
 
-theorem chartTubeMap_outer_injective {x y : ℂ × Circle}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_outer_injective {x y : ℂ × Circle}
     (hx : 1 < ‖x.1‖) (hy : 1 < ‖y.1‖)
     (hxu : seamDepth (d.fillingSlope m).1.natAbs ‖3 * x.1‖ < 1)
     (hyu : seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1)
@@ -1634,31 +1636,31 @@ theorem chartTubeMap_outer_injective {x y : ℂ × Circle}
   have hsy : e (chartPolar p y) ∈ (B.presentation.seam (B.seam m)).source := by
     rw [B.presentation.seam_source]
     exact ⟨by change -1 < seamDepth p ‖3 * y.1‖; linarith [hn y hy], hyu⟩
-  rw [chartTubeMap, ite_eq_right (not_le.mpr hx),
-    chartTubeMap, ite_eq_right (not_le.mpr hy)] at h
+  rw [SeifertBlock.chartTubeMap, ite_eq_right (not_le.mpr hx),
+    SeifertBlock.chartTubeMap, ite_eq_right (not_le.mpr hy)] at h
   have hp := e.injective ((B.presentation.seam (B.seam m)).injOn hsx hsy h)
   exact (chartPolar p).injOn (norm_pos_iff.mp (by linarith))
     (norm_pos_iff.mp (by linarith)) hp
 
-theorem chartTubeMap_injOn :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_injOn :
     InjOn (B.chartTubeMap m C Θ)
       {y : ℂ × Circle | seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1} := by
   intro x hx y hy h
   by_cases hxc : ‖x.1‖ ≤ 1
   · by_cases hyc : ‖y.1‖ ≤ 1
-    · rw [chartTubeMap, ite_eq_left hxc, chartTubeMap, ite_eq_left hyc] at h
+    · rw [SeifertBlock.chartTubeMap, ite_eq_left hxc, SeifertBlock.chartTubeMap, ite_eq_left hyc] at h
       exact B.chartCoreMap_injective m Θ hxc hyc h
     · have hp := B.chartTubeMap_positive_region m C Θ y (not_le.mp hyc) hy
-      rw [← h, chartTubeMap, ite_eq_left hxc] at hp
+      rw [← h, SeifertBlock.chartTubeMap, ite_eq_left hxc] at hp
       exact False.elim (B.chartCoreMap_not_mem_productRegion m Θ x hp)
   · by_cases hyc : ‖y.1‖ ≤ 1
     · have hp := B.chartTubeMap_positive_region m C Θ x (not_le.mp hxc) hx
-      rw [h, chartTubeMap, ite_eq_left hyc] at hp
+      rw [h, SeifertBlock.chartTubeMap, ite_eq_left hyc] at hp
       exact False.elim (B.chartCoreMap_not_mem_productRegion m Θ y hp)
     · exact B.chartTubeMap_outer_injective m C Θ (not_le.mp hxc) (not_le.mp hyc) hx hy h
 
 include hg in
-theorem exists_chartTube (hδ : 0 < δ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_chartTube (hδ : 0 < δ) :
     ∃ Γ : PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞,
       Γ.source = {y : ℂ × Circle | seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1} ∧
       Γ.target = B.chartTubeMap m C Θ '' Γ.source ∧ (Γ : ℂ × Circle → W.Carrier) =
@@ -1709,11 +1711,11 @@ theorem chartRadialPlanarBase_formula (k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3)
   · subst k
     exact planarCollarMap_val.{u} (Or.inr rfl) j hs
 
-theorem PlanarBase.chartInteriorDiffeomorph_apply {k : ℕ} (P : PlanarBase.{u} k)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBase.chartInteriorDiffeomorph_apply {k : ℕ} (P : PlanarBase.{u} k)
     (x : chartBaseInterior P) : (P.chartInteriorDiffeomorph x).val = P.embedding x.val := by
   rfl
 
-theorem ProductFibredPiece.chartPieceInteriorDiffeomorph_apply {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartPieceInteriorDiffeomorph_apply {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (x : chartBaseInterior P.base × Circle) :
     (P.chartPieceInteriorDiffeomorph (P.base.chartInteriorDiffeomorph x.1, x.2)).val =
@@ -1723,16 +1725,16 @@ theorem ProductFibredPiece.chartPieceInteriorDiffeomorph_apply {W : CompactCarri
       x.2)).val = _
   rw [Diffeomorph.symm_apply_apply]
 
-theorem ProductFibredPiece.chartProductDiffeomorph_applyInterior {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartProductDiffeomorph_applyInterior {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (x : chartBaseInterior P.base × Circle) :
     (P.chartProductDiffeomorph (P.base.chartInteriorDiffeomorph x.1, x.2) : W.Carrier) =
       T.cutMap (P.trivialization (x.1.val, x.2)).val := by
   rw [P.chartProductDiffeomorph_apply, P.chartPieceInteriorDiffeomorph_apply]
 
-theorem PlanarBase.collar_isInteriorPoint {k : ℕ} (P : PlanarBase.{u} k)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBase.collar_isInteriorPoint {k : ℕ} (P : PlanarBase.{u} k)
     (j : Fin k) (t : Circle) (s : EuclideanHalfSpace 1) (hs0 : 0 < s.val 0) (hs1 : s.val 0 < 1) :
-    (SurfaceModel.model P.surface.kind).IsInteriorPoint (P.collar j (t, s)) := by
+    (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).IsInteriorPoint (P.collar j (t, s)) := by
   have h1 : (𝓡∂ 1).IsInteriorPoint s := by
     rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
     exact hs0
@@ -1743,9 +1745,9 @@ theorem PlanarBase.collar_isInteriorPoint {k : ℕ} (P : PlanarBase.{u} k)
     exact ⟨h2, h1⟩
   have hs : (t, s) ∈ (P.collar j).source := P.source_eq j ▸ hs1
   exact (((P.collar j).isLocalDiffeomorphAt circleCollarModel
-    (SurfaceModel.model P.surface.kind) ∞ hs).isInteriorPoint_iff (by simp)).mp hi
+    (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind) ∞ hs).isInteriorPoint_iff (by simp)).mp hi
 
-theorem seamModel_eq_planarCollarFormula (d : SeifertData) (m : Fin d.fillingCount)
+theorem seamModel_eq_planarCollarFormula (d : Seifert.Data.SeifertData) (m : Fin d.fillingCount)
     (j : Fin d.k) (A : GL (Fin 2) ℤ) (y : ℂ × Circle) :
     seamModel d m j A y =
       (planarCollarFormula d.k j
@@ -1760,10 +1762,10 @@ theorem seamModel_eq_planarCollarFormula (d : SeifertData) (m : Fin d.fillingCou
     ring
   · rfl
 
-def ProductFibredPiece.chartGermProductPiece {W : CompactCarrier.{u}}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartGermProductPiece {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (Q : PlanarBase.{u} k) (δ : ℝ)
-    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hg : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -1771,10 +1773,10 @@ def ProductFibredPiece.chartGermProductPiece {W : CompactCarrier.{u}}
     ProductFibredPiece (T.shrink hδ hδ1) i k :=
   T.shrinkPiece i Q P.port Θ hδ hδ1 hg
 
-theorem ProductFibredPiece.chartGermProductRegion_eq {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartGermProductRegion_eq {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (Q : PlanarBase.{u} k) (δ : ℝ)
-    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hg : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -1785,10 +1787,10 @@ theorem ProductFibredPiece.chartGermProductRegion_eq {W : CompactCarrier.{u}}
   exact ((P.chartGermProductPiece Q δ Θ hδ hδ1 hg).chartProductRegion_mem_iff y).trans
     (P.chartProductRegion_mem_iff y).symm
 
-theorem ProductFibredPiece.chartGermProduct_apply {W : CompactCarrier.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductFibredPiece.chartGermProduct_apply {W : CompactCarrier.{u}}
     {T : TorusPresentation W} {i : Fin T.components.count} {k : ℕ}
     (P : ProductFibredPiece T i k) (Q : PlanarBase.{u} k) (δ : ℝ)
-    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+    (Θ : (Q.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hg : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -1806,7 +1808,7 @@ theorem ProductFibredPiece.chartGermProduct_apply {W : CompactCarrier.{u}}
   exact ha.trans (congrArg (fun x : T.components.piece i => T.cutMap x.val)
     (hg j (t, s) hs1 hsδ).symm)
 
-theorem chartLinearMatching_mul {W : CompactCarrier.{u}} {d : SeifertData}
+theorem chartLinearMatching_mul {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
     (h : B.presentation.pairing.matching (B.seam m) =
       linearTorusDiffeomorph (torusUnit (B.presentation.pairing.matching (B.seam m))))
@@ -1816,7 +1818,7 @@ theorem chartLinearMatching_mul {W : CompactCarrier.{u}} {d : SeifertData}
   conv_lhs => rw [h]
   exact (linearTorusMap_mul _ _ t).symm
 
-theorem SeifertBlock.chartGermProduct_transition {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartGermProduct_transition {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
     (Θs : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -1824,7 +1826,7 @@ theorem SeifertBlock.chartGermProduct_transition {W : CompactCarrier.{u}} {d : S
       linearTorusDiffeomorph (torusUnit (B.presentation.pairing.matching (B.seam m))))
     (hk : d.k = 1 ∨ d.k = 2 ∨ d.k = 3) (δ : ℝ)
     (Θ : ((chartRadialPlanarBase.{u} d.k hk).surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model (chartRadialPlanarBase d.k hk).surface.kind).prod (𝓡 1),
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model (chartRadialPlanarBase d.k hk).surface.kind).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece none))
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hg : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -1895,7 +1897,7 @@ theorem SeifertBlock.chartGermProduct_transition {W : CompactCarrier.{u}} {d : S
     B.presentation.seam (B.seam m) (linearTorusMap C (unitOf y.1, y.2), σ) from
       ite_eq_right (not_le.mpr hy)).trans ha.symm
 
-theorem SeifertData.exists_uniform_chartRadius (d : SeifertData) (ρ : ℝ) (hρ : 0 < ρ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData.exists_uniform_chartRadius (d : Seifert.Data.SeifertData) (ρ : ℝ) (hρ : 0 < ρ) :
     ∃ ε > (0 : ℝ), ∀ m : Fin d.fillingCount, ∀ y : ℂ × Circle,
       ‖y.1‖ < 1 + ε → seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < ρ := by
   let U : Set ℝ := ⋂ m : Fin d.fillingCount,
@@ -1918,7 +1920,7 @@ theorem SeifertData.exists_uniform_chartRadius (d : SeifertData) (ρ : ℝ) (hρ
     have hr := mem_iInter.mp (he hb) m
     simpa using hr
 
-theorem SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m n : Fin d.fillingCount) (hmn : m ≠ n)
     (Θm : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -1945,7 +1947,7 @@ theorem SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
       have hi := B.presentation.eq_of_mem_piece (Θm (chartDiscClip x.1, x.2)).property hp
       exact Option.some_ne_none m (B.piece.injective hi)
 
-theorem SeifertBlock.chartCoreMap_surjective {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartCoreMap_surjective {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount)
     (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -1972,7 +1974,7 @@ theorem SeifertBlock.chartCoreMap_surjective {W : CompactCarrier.{u}} {d : Seife
   exact congrArg (fun v : B.presentation.components.piece (B.piece (some m)) =>
     B.presentation.cutMap v.val) (Θ.apply_symm_apply x)
 
-theorem chartDepth_pos (d : SeifertData) (m : Fin d.fillingCount)
+theorem chartDepth_pos (d : Seifert.Data.SeifertData) (m : Fin d.fillingCount)
     (y : ℂ × Circle) (hy : 1 < ‖y.1‖) :
     0 < seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ := by
   change 0 < 2 * ((‖3 * y.1‖ / 3) ^ (d.fillingSlope m).1.natAbs - 1)
@@ -1981,7 +1983,7 @@ theorem chartDepth_pos (d : SeifertData) (m : Fin d.fillingCount)
   have hp := one_lt_pow₀ hy (NeZero.ne (d.fillingSlope m).1.natAbs)
   linarith
 
-theorem SeifertBlock.chartTubeMap_cross {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_cross {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m n : Fin d.fillingCount) (hmn : m ≠ n)
     (Cm Cn : GL (Fin 2) ℤ)
     (Θm : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
@@ -1995,16 +1997,16 @@ theorem SeifertBlock.chartTubeMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
   intro h
   by_cases hxc : ‖x.1‖ ≤ 1
   · by_cases hyc : ‖y.1‖ ≤ 1
-    · rw [chartTubeMap, ite_eq_left hxc, chartTubeMap, ite_eq_left hyc] at h
+    · rw [Seifert.SeifertBlock.chartTubeMap, ite_eq_left hxc, Seifert.SeifertBlock.chartTubeMap, ite_eq_left hyc] at h
       exact B.chartCoreMap_cross m n hmn Θm Θn x y h
     · have hp := B.chartTubeMap_positive_region n Cn Θn y (not_le.mp hyc) hy
-      rw [← h, chartTubeMap, ite_eq_left hxc] at hp
+      rw [← h, Seifert.SeifertBlock.chartTubeMap, ite_eq_left hxc] at hp
       exact B.chartCoreMap_not_mem_productRegion m Θm x hp
   · by_cases hyc : ‖y.1‖ ≤ 1
     · have hp := B.chartTubeMap_positive_region m Cm Θm x (not_le.mp hxc) hx
-      rw [h, chartTubeMap, ite_eq_left hyc] at hp
+      rw [h, Seifert.SeifertBlock.chartTubeMap, ite_eq_left hyc] at hp
       exact B.chartCoreMap_not_mem_productRegion n Θn y hp
-    · rw [chartTubeMap, ite_eq_right hxc, chartTubeMap, ite_eq_right hyc] at h
+    · rw [Seifert.SeifertBlock.chartTubeMap, ite_eq_right hxc, Seifert.SeifertBlock.chartTubeMap, ite_eq_right hyc] at h
       have hsm : (linearTorusMap Cm (unitOf x.1, x.2),
           seamDepth (d.fillingSlope m).1.natAbs ‖3 * x.1‖) ∈
           (B.presentation.seam (B.seam m)).source := by
@@ -2019,7 +2021,7 @@ theorem SeifertBlock.chartTubeMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
         ⟨(B.presentation.seam (B.seam m)).map_source hsm,
           h.symm ▸ (B.presentation.seam (B.seam n)).map_source hsn⟩
 
-theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d)
     (Θ : ∀ m : Fin d.fillingCount, (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -2079,7 +2081,7 @@ theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
         rw [← he] at hb
         exact False.elim ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hw hb)
 
-theorem SeifertBlock.exists_chartTube_radius {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_chartTube_radius {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
     (δ : ℝ) (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -2109,8 +2111,8 @@ theorem SeifertBlock.exists_chartTube_radius {W : CompactCarrier.{u}} {d : Seife
   exact ((hl ⟨y, hy⟩).isInteriorPoint_iff (by simp)).mp
     BoundarylessManifold.isInteriorPoint
 
-private theorem SeifertBlock.chartTubeMap_target_overlap {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_target_overlap {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount)
     (C : GL (Fin 2) ℤ)
     (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
@@ -2134,7 +2136,7 @@ private theorem SeifertBlock.chartTubeMap_target_overlap {W : CompactCarrier.{u}
     have hy1 : 1 < ‖y.1‖ := by
       by_contra hn
       have hc : ‖y.1‖ ≤ 1 := le_of_not_gt hn
-      rw [← he, chartTubeMap, ite_eq_left hc] at hp
+      rw [← he, Seifert.SeifertBlock.chartTubeMap, ite_eq_left hc] at hp
       exact B.chartCoreMap_not_mem_productRegion m Θ y hp
     exact ⟨y, ⟨hy1, hyε⟩, (congrFun hmap y).trans he⟩
   · rintro ⟨y, hy, rfl⟩
@@ -2142,8 +2144,8 @@ private theorem SeifertBlock.chartTubeMap_target_overlap {W : CompactCarrier.{u}
     have hp := B.chartTubeMap_positive_region m C Θ y hy.1 (hdepth y hy.2)
     exact (congrFun hmap y).symm ▸ hp
 
-private theorem SeifertBlock.chartTubeMap_targets_disjoint {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_targets_disjoint {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
     (Θ : ∀ m : Fin d.fillingCount, (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
     (ε : ℝ)
@@ -2166,8 +2168,8 @@ private theorem SeifertBlock.chartTubeMap_targets_disjoint {W : CompactCarrier.{
     (hdepth n y (by rw [hsource n] at hy; exact hy))
     (hex.trans hey.symm)
 
-private theorem SeifertBlock.chartTubeMap_target_cover {W : CompactCarrier.{u}}
-    {d : SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.chartTubeMap_target_cover {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
     (Θ : ∀ m : Fin d.fillingCount, (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
     (ε : ℝ) (hε : 0 < ε)
@@ -2182,11 +2184,11 @@ private theorem SeifertBlock.chartTubeMap_target_cover {W : CompactCarrier.{u}}
   · have hs : y ∈ (Γ m).source :=
       (hsource m).symm ▸ (show ‖y.1‖ < 1 + ε from lt_of_le_of_lt hy (lt_add_of_pos_right 1 hε))
     have heΓ : Γ m y = w := by
-      rw [congrFun (hmap m) y, chartTubeMap, ite_eq_left hy]
+      rw [congrFun (hmap m) y, Seifert.SeifertBlock.chartTubeMap, ite_eq_left hy]
       exact he
     exact Or.inr ⟨m, heΓ ▸ (Γ m).map_source hs⟩
 
-theorem SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (h : ∀ m, B.presentation.pairing.matching (B.seam m) =
       linearTorusDiffeomorph (torusUnit (B.presentation.pairing.matching (B.seam m)))) :
     Nonempty (SeifertBlockCharts W d) := by
@@ -2260,12 +2262,12 @@ theorem SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : Seife
     · exact Or.inl (hR.symm ▸ hp)
     · exact Or.inr htube
 
-theorem SeifertBlock.exists_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) :
     Nonempty (SeifertBlockCharts W d) :=
   (B.linearized hT).exists_charts_of_linear (B.linearized_matching hT)
 
-theorem SeifertBlock.exists_closed_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock.exists_closed_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) (h : d.ports = 0) :
     Nonempty (SeifertBlockCharts W d) := by
   exact (And.intro (B.exists_charts_of_torusMappingClassLinear hT) h).1
@@ -2275,4 +2277,4 @@ def mobiusCharts : SeifertBlockCharts mobiusBundleCarrier.{u} mobiusData :=
     change seamMatching = linearTorusDiffeomorph (torusUnit seamMatching)
     rw [seamMatching, torusUnit_linearTorusDiffeomorph]))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts

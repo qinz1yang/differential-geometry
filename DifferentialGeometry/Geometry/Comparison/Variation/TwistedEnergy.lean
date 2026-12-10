@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 def IsTwistedPath {M : Type*} (F : M → M) (L : ℝ) (c : ℝ → M) : Prop :=
   c L = F (c 0)
@@ -85,7 +85,7 @@ theorem exists_minimal_twisted_geodesic (g : SmoothRiemannianMetric I M) (F : M 
       (∀ c : ℝ → M, SmoothNearInterval (I := I) c L → IsTwistedPath F L c →
         L ≤ curveEnergy (I := I) g c 0 L) := by
   obtain ⟨p, L, γ, hL, hd, hm, h0, h1, hs, hg, hv, hE, hmin⟩ :=
-    exists_minimal_displacement_geodesic g F hF hfree
+    Geodesic.exists_minimal_displacement_geodesic g F hF hfree
   refine ⟨p, L, γ, hL, hd, hm, h0, h1, hs, hg, hv, hE, ?_⟩
   intro c hc htw
   exact hmin c hc.contMDiffOn (hc.energy_integrable hL.le g) htw
@@ -121,19 +121,19 @@ theorem exists_minimal_twisted_geodesic_with_derivative_test
   exact ⟨hlocal.deriv_eq_zero, DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin
     hlocal (hsmooth.contDiffAt hnb).continuousAt⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open Bundle Manifold Set
+open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -174,6 +174,6 @@ theorem exists_minimizer_excluding_positive_parallel_twisted_variations
     (secondVariation_curveEnergy_neg_of_parallel_geodesicEndpoints g (fun s t => f (s, t)) L
       hs hL hc h0 h1 hpar hpos)
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end

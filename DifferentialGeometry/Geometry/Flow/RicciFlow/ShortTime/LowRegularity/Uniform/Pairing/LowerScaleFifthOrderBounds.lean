@@ -10,23 +10,19 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle intervalIntegral
+open Bundle Manifold MeasureTheory Set Filter intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs ccTensorToHs_smul ccToHs_norm_mono
-    deTurckMetricPrincipalDefectTotal oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_smul ccToHs_norm_mono)
+open DifferentialGeometry.Analysis.Spectral (deTurckMetricPrincipalDefectTotal oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -55,19 +51,19 @@ theorem exists_uniform_lower_scale_h5_pairing_bound_with_caps
                 ccTensorBilin (I := I) g T x u v =
                   ccTensorBilin (I := I) g T x v u)
               (hdelta_lt : delta < 1)
-              (hdelta : gFibreOpBound (I := I) (M := M) g
+              (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) delta)
-              (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+              (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g
                   (0 : SmoothCcTensor g 0 2)) delta)
               {R : ℝ}, 0 ≤ R → R ≤ R0 →
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-              let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+              let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
                 hdelta_lt hdelta hdeltaZ
               let V := oneMinusConnLapSmooth (I := I) g 0 2
                 (oneMinusConnLapSmooth (I := I) g 0 2
                   (oneMinusConnLapSmooth (I := I) g 0 2 T))
-              2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+              2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
                     (oneMinusConnLapSmooth (I := I) g 0 2
                       (A.secondOrderAction (I := I) (M := M) T +
                         A.firstOrderAction (I := I) (M := M) T)).toFun| ≤
@@ -86,7 +82,7 @@ theorem exists_uniform_lower_scale_h5_pairing_bound_with_caps
   intro delta hdelta hdelta_le
   have hdeltathird : delta ≤ 1 / 3 := hdelta_le.trans hdelta0third
   obtain ⟨Gl, hGl, hlow⟩ :=
-    low1_pair_h5_uniform (I := I) (M := M) hDim gBase hΛ
+    LowRegularity.Uniform.Path.low1_pair_h5_uniform (I := I) (M := M) hDim gBase hΛ
       hdelta.le hdeltathird he
   obtain ⟨Rt0, Ct, hRt0, hCt, htop⟩ :=
     top_pair_h5_uniform (I := I) (M := M) hDim gBase hΛ
@@ -109,7 +105,7 @@ theorem exists_uniform_lower_scale_h5_pairing_bound_with_caps
   have hG : 0 ≤ G := by dsimp only [G]; positivity
   refine ⟨G, hG, ?_⟩
   intro T hTsymm hdelta_lt hdeltaT hdeltaZ R hR hRR0 hT2
-  let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+  let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
     hdelta_lt hdeltaT hdeltaZ
   let P0 := ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g gBase T 0
     hdelta_lt hdeltaT hdelta_lt hdeltaZ
@@ -162,7 +158,7 @@ theorem exists_uniform_lower_scale_h5_pairing_bound_with_caps
     exact hR
   have htop0 := htop g hEq hjet T (0 : SmoothCcTensor g 0 2)
     hdelta_lt hdeltaT hdelta_lt hdeltaZ hR hRRt0 hT2 hzero T
-  have hnf := oneMinusConnectionLaplacian_lowerScaleActionCoefficients_eq_path_terms (I := I) (M := M) g gBase T hTsymm
+  have hnf := LowRegularity.Action.oneMinusConnectionLaplacian_lowerScaleActionCoefficients_eq_path_terms (I := I) (M := M) g gBase T hTsymm
     hdeltathird hdelta.le hdeltaT hdeltaZ
   have hdecomp :
       oneMinusConnLapSmooth (I := I) g 0 2
@@ -206,7 +202,7 @@ theorem exists_uniform_lower_scale_h5_pairing_bound_with_caps
   have hlowShape : y ^ 2 + y ^ 2 * q ^ 2 + y ^ 4 ≤ P := by
     dsimp only [P]
     linarith
-  change 2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+  change 2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
       (oneMinusConnLapSmooth (I := I) g 0 2
         (A.secondOrderAction (I := I) (M := M) T + A.firstOrderAction (I := I) (M := M) T)).toFun| ≤
     eta * z ^ 2 + G * P
@@ -253,19 +249,19 @@ theorem exists_uniform_lower_scale_h5_pairing_bound
                 ccTensorBilin (I := I) g T x u v =
                   ccTensorBilin (I := I) g T x v u)
               (hdelta_lt : delta < 1)
-              (hdelta : gFibreOpBound (I := I) (M := M) g
+              (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) delta)
-              (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+              (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g
                   (0 : SmoothCcTensor g 0 2)) delta)
               {R : ℝ}, 0 ≤ R → R ≤ R0 →
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-              let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+              let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
                 hdelta_lt hdelta hdeltaZ
               let V := oneMinusConnLapSmooth (I := I) g 0 2
                 (oneMinusConnLapSmooth (I := I) g 0 2
                   (oneMinusConnLapSmooth (I := I) g 0 2 T))
-              2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+              2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
                     (oneMinusConnLapSmooth (I := I) g 0 2
                       (A.secondOrderAction (I := I) (M := M) T +
                         A.firstOrderAction (I := I) (M := M) T)).toFun| ≤
@@ -281,6 +277,6 @@ theorem exists_uniform_lower_scale_h5_pairing_bound
   obtain ⟨R0, hR0, hR0one, hpair0⟩ := hpair hdelta le_rfl
   exact ⟨delta, R0, hdelta, hdeltathird, hR0, hR0one, hpair0⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Filter Set DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Matrix BigOperators _root_.Topology
 
 def roundTracePinchingCone (c : ℝ) : Set (Matrix (Fin 3) (Fin 3) ℝ) :=

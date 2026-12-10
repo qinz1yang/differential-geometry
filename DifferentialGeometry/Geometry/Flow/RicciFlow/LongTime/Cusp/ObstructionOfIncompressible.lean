@@ -23,7 +23,6 @@ set_option autoImplicit false
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ContDiff Manifold
 open DifferentialGeometry.Topology.ThreeManifold
@@ -33,7 +32,7 @@ open DifferentialGeometry.Topology
 universe u
 
 theorem exists_essential_embedded_null_of_not_injective
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (i : Fin cores.count)
     (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t)
@@ -51,7 +50,7 @@ theorem exists_essential_embedded_null_of_not_injective
     ⟨i, q⟩ φ (fun z => by rw [hφ, hzero]) y hn
 
 theorem hloop
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) :
     ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior L j hj →
@@ -76,15 +75,15 @@ section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_primitive_meridian_top
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -114,7 +113,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_injective
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
     (hinj : ∀ i : Fin D.boundary.count, ∀ x : DifferentialGeometry.Topology.Torus,
       Function.Injective
@@ -123,7 +122,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_injective
   fun i x hn => absurd (hinj i x) hn
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (hmorrey : ∀ (s : Fin (L.decomposition j C).boundary.count) (x : DifferentialGeometry.Topology.Torus),
@@ -139,7 +138,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain
     fun s x => injective_of_morrey_obstruction _ x (hmorrey s x)
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -154,7 +153,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
     exact hmorrey M₀
 
 theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

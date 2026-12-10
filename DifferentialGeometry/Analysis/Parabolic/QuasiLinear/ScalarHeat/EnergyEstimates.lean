@@ -102,8 +102,6 @@ end
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -114,11 +112,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace QuasiLinear
-namespace EnergyEstimates
+namespace ScalarHeat
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.Hs
-open DifferentialGeometry.Analysis.Laplacian.Spectral
 open DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -188,7 +184,7 @@ theorem scalar_quasilinear_local_existence_with_norm_bound_Hk
   scalar_quasilinear_local_existence_with_norm_bound (I := I) (M := M) g
     (k : ℝ) u₀ hN
 
-end EnergyEstimates
+end ScalarHeat
 end QuasiLinear
 end Parabolic
 end Analysis

@@ -4,28 +4,26 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hclosC_of_cover
+theorem hclosC_of_cover
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -36,7 +34,7 @@ theorem ObservedHistory.hclosC_of_cover
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -63,7 +61,7 @@ theorem ObservedHistory.hclosC_of_cover
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
         riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -139,8 +137,8 @@ theorem ObservedHistory.hclosC_of_cover
   have htrρ : (Kh n).isTracedRegion (σ n) (y n) (ρb / Real.sqrt (R n)) (θb / R n) (Kb * R n) :=
     htrn.mono_radius (div_pos hρb hsR)
       (div_le_div_of_nonneg_right (by linarith) hsR.le)
-  exact seed_trace_edist_le_of_traced_ball_survival (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) htrρ
+  exact LongTime.Local.seed_trace_edist_le_of_traced_ball_survival (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) htrρ
     (mul_nonneg hKb hRn.le) hℓ hrad hdn x₁ hx₁ j' hjσ tr v hvθ hvσ hv1.le hv2 x hzx τ hτθ
     (hτv.trans hvσ) hτ1 (lt_of_le_of_lt hτv hv2) (hwn.trans hτθ) h1 h2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

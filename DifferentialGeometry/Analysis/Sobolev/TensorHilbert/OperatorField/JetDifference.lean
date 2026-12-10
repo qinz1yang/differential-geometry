@@ -13,8 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,14 +28,14 @@ omit [SigmaCompactSpace M] in
 theorem operatorFieldComposition_sub
     (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ₁ Φ₂ : SmoothCcTensor g b c) (W₁ W₂ : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c Φ₁ W₁ -
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ W₂ =
-      ccOperatorFieldComp (I := I) (M := M) g a b c (Φ₁ - Φ₂) W₁ +
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ (W₁ - W₂) := by
-  exact DifferentialGeometry.Analysis.Calculus.NormedAlgebra.map_sub_map_sub_eq_add
-    (fun Φ W => ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
-    (fun Φ₁ Φ₂ W => operatorFieldComposition_sub_left (I := I) (M := M) g a b c Φ₁ Φ₂ W)
-    (fun Φ W₁ W₂ => ccOperatorFieldComp_sub_right (I := I) (M := M) g a b c Φ W₁ W₂)
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ₁ W₁ -
+        DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ W₂ =
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c (Φ₁ - Φ₂) W₁ +
+        DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ (W₁ - W₂) := by
+  exact DifferentialGeometry.Analysis.Normed.NormedAlgebra.map_sub_map_sub_eq_add
+    (fun Φ W => DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
+    (fun Φ₁ Φ₂ W => DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_sub_left (I := I) (M := M) g a b c Φ₁ Φ₂ W)
+    (fun Φ W₁ W₂ => DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right (I := I) (M := M) g a b c Φ W₁ W₂)
     Φ₁ Φ₂ W₁ W₂
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
@@ -46,7 +45,7 @@ theorem covariantJetNormSq_operatorFieldComposition_sub_le
     (ΦT ΦU : SmoothCcTensor g b c) (WT WU : SmoothCcTensor g a b)
     (happ : ∀ (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b),
       covariantJetNormSq (I := I) (M := M) g m
-          (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) ≤
         C * covariantJetNormSq (I := I) (M := M) g m Φ *
           covariantJetNormSq (I := I) (M := M) g m W)
     (hΦd : covariantJetNormSq (I := I) (M := M) g m (ΦT - ΦU) ≤ Xd)
@@ -54,11 +53,11 @@ theorem covariantJetNormSq_operatorFieldComposition_sub_le
     (hΦU : covariantJetNormSq (I := I) (M := M) g m ΦU ≤ XU)
     (hWd : covariantJetNormSq (I := I) (M := M) g m (WT - WU) ≤ Yd) :
     covariantJetNormSq (I := I) (M := M) g m
-        (ccOperatorFieldComp (I := I) (M := M) g a b c ΦT WT -
-          ccOperatorFieldComp (I := I) (M := M) g a b c ΦU WU) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c ΦT WT -
+          DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c ΦU WU) ≤
       2 * (C * Xd * YT + C * XU * Yd) := by
-  exact DifferentialGeometry.Analysis.Calculus.NormedAlgebra.seminorm_bilinear_sub_le_two
-    (B := fun Φ W => ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
+  exact DifferentialGeometry.Analysis.Normed.NormedAlgebra.seminorm_bilinear_sub_le_two
+    (B := fun Φ W => DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
     (PX := fun Φ => covariantJetNormSq (I := I) (M := M) g m Φ)
     (PY := fun W => covariantJetNormSq (I := I) (M := M) g m W)
     (PZ := fun S => covariantJetNormSq (I := I) (M := M) g m S)

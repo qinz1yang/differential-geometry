@@ -24,8 +24,8 @@ instance instSigmaCompactSpaceComplex (U : Opens ℂ) : SigmaCompactSpace U := b
 
 end TopologicalSpace.Opens
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Compactness
+
 
 theorem isSigmaCompact_of_isOpen
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,8 +39,8 @@ theorem isSigmaCompact_of_isOpen
   have : LocallyCompactSpace U := hU.locallyCompactSpace
   exact isSigmaCompact_iff_sigmaCompactSpace.mpr inferInstance
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Compactness
 
 namespace TopologicalSpace.Opens
 
@@ -48,7 +48,7 @@ scoped instance instSigmaCompactSpaceOpensChartedSpaceThreeSpace
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace Real (Fin 3)) M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
       (modelWithCornersSelf Real (EuclideanSpace Real (Fin 3))) U.isOpen)
 
 end TopologicalSpace.Opens

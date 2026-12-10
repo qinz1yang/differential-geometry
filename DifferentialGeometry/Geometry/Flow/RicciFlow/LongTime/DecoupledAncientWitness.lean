@@ -19,32 +19,35 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase
-  ancientTimeInterval)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase)
+open DifferentialGeometry.Geometry.Neck (ancientTimeInterval)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 
 
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq)
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (scalar_derivative_bounds_of_local_canonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (scalar_derivative_bounds_of_local_canonicalWitness)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Background.ThreeModel U.isOpen)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -62,7 +65,7 @@ theorem ancientWitness_decoupled :
       ∀ {r₀ w : ℝ}, 0 < r₀ → 0 < w →
       (∀ᶠ n in atTop,
         ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel ((H n).stageAt (t n)).Carrier
             ((H n).stageMetric ((H n).activeStage (t n)) (t n))
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
               (r₀ / Real.sqrt (R n)))) →
@@ -72,20 +75,20 @@ theorem ancientWitness_decoupled :
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
@@ -100,7 +103,7 @@ theorem ancientWitness_decoupled :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
         (v : ℝ) < t n → (H n).time ((H n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) →
@@ -112,7 +115,7 @@ theorem ancientWitness_decoupled :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
         (v : ℝ) < t n → (H n).time ((H n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
           ((H n).activeStage_mono hvt) x,
           qcan n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) →
@@ -121,19 +124,19 @@ theorem ancientWitness_decoupled :
             (Iic (v : ℝ)) v| ≤
             Ctime * metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ^ 2) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     (∃ (f : ℕ → ℕ), StrictMono f ∧
-      ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (_ : PointedRiemannianConvergenceMaps X P f)
-        (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
-        IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
-        PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
+      ∃ (P : PointedRiemannianManifold.{u, 0, 0} Background.ThreeModel)
+        (_ : Convergence.PointedRiemannianConvergenceMaps X P f)
+        (G : ℝ → SmoothRiemannianMetric Background.ThreeModel P.M)
+        (hG : IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := Background.ThreeModel) (M := P.M)) ancientTimeInterval),
+        IsAncientKappaSolution (κ / 250 / 30 ^ 3) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) ∧
+        PointedFlowScalarAtBase (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ηout C C C.toNNReal (t (ψ i)) (y (ψ i)) := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
@@ -185,7 +188,7 @@ theorem ancientWitness_decoupled :
       let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
         ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
       have hq' := hp q hqθ j ((H n).activeStage_mem v)
-      let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
+      let tr0 : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
           ((H n).activeStage_mono hat) x.val :=
         { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
           endpoint_eq := hls x
@@ -210,11 +213,11 @@ theorem ancientWitness_decoupled :
       unfold DifferentialGeometry.Analysis.rescalePinchingFunction
       simp only [mul_inv_cancel_left₀ (hR n).ne']
       exact hpull)
-  have hbaseP := metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv
+  have hbaseP := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv
     (by
       intro k
       filter_upwards [hend k] with n hn z
-      rw [hn.2, metricScalarAt_restrictOpen]) hbaseX
+      rw [hn.2, RicciRestriction.metricScalarAt_restrictOpen]) hbaseX
   obtain ⟨o⟩ := haveI := hconn
     nonempty_tangentOrientationSection_of_pointedConvergence F
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
@@ -268,17 +271,17 @@ theorem ancientWitness_decoupled :
     rw [congrFun hfun (t m)]
     exact hscal m
   have hid : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, (t m : ℝ) + s / R m ∈
-      (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier →
+      (Analysis.TimeInterval.RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier →
       h k m s = scaleMetric (R m) (hR m)
         ((S.metric ((t m : ℝ) + s / R m)).restrictOpen (W k m)) := by
     intro s hs hsD
     rw [(H m).closedPrefixAt_metric]
     exact hn.2.2.1 s hs (hdom _ hsD)
   have hηs : Icc ((t m : ℝ) - ((t m : ℝ) - (H m).time ((H m).activeStage (t m)))) (t m) ⊆
-      (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier :=
+      (Analysis.TimeInterval.RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier :=
     fun τ hτ => ⟨by linarith only [hτ.1], hτ.2⟩
   have key :=
-    (Perelman.CanonicalNeighborhood.scalar_derivative_bounds_of_local_canonicalWitness S
+    (Surgery.Topology.scalar_derivative_bounds_of_local_canonicalWitness S
     ((H m).closedPrefixAt (t m) hlt).equation (hR m) (sub_pos.mpr hlt)
     (by positivity : (0 : ℝ) < ((k + 2 : ℕ) : ℝ)) hSR hηs (W k m) hy (h k m) hid
     (neg_nonpos.mpr (Nat.cast_nonneg _)) K).1
@@ -286,6 +289,6 @@ theorem ancientWitness_decoupled :
   rw [Real.coe_toNNReal C (zero_le_one.trans hC), hscal]
   exact key
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

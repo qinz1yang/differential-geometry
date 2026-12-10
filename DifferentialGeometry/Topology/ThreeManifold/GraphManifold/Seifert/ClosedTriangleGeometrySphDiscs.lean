@@ -48,13 +48,13 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace Lay
+
+
+
 
 section Constants
 
@@ -466,10 +466,10 @@ theorem triangle_sector_three : ∀ z ∈ K.σ.triangle, z ∈ discThreeR (radTh
 
 end Sectors
 
-end Lay
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs

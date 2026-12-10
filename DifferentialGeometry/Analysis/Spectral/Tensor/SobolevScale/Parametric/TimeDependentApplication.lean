@@ -59,28 +59,22 @@ import all Mathlib.Topology.Sequences
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -102,20 +96,20 @@ private theorem operatorFieldApplication_time_deriv
     (W : SmoothCcTensor g 0 b) {t : ℝ} (ht : t ∈ S)
     (x : M) (slots : Fin c → E) :
     HasDerivAt
-      (fun τ => unitModel (I := I) (M := M) g c
-        (operatorFieldApply (I := I) (M := M) g b c (Φ τ) W) x slots)
-      (unitModel (I := I) (M := M) g c
-        (operatorFieldApply (I := I) (M := M) g b c (dΦ t) W) x slots) t := by
+      (fun τ => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g c
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ τ) W) x slots)
+      (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g c
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (dΦ t) W) x slots) t := by
   let A : Tensor0SSpace b I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace b I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x)
+      (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)
   have key (Ψ : SmoothCcTensor g b c) :
-      unitModel (I := I) (M := M) g c
-          (operatorFieldApply (I := I) (M := M) g b c Ψ W) x slots =
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g c
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Ψ W) x slots =
         Tensor0SSpace.toModel ((Ψ.toSection x) A) slots := by
-    simp only [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply, A]
-  rw [show (fun τ => unitModel (I := I) (M := M) g c
-      (operatorFieldApply (I := I) (M := M) g b c (Φ τ) W) x slots) =
+    simp only [Tensor.CovGrad.UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply, A]
+  rw [show (fun τ => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g c
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ τ) W) x slots) =
       (fun τ => Tensor0SSpace.toModel (((Φ τ).toSection x) A) slots) by
         funext τ
         exact key (Φ τ),
@@ -439,7 +433,7 @@ private theorem coeffRem_jet
     ∀ᶠ h in 𝓝 (0 : ℝ),
       ∀ hseg : Set.uIcc a (a + h) ⊆ S, ∀ i, i ≤ n → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-          ((iteratedCovGrad (I := I) g b c i
+          ((CovariantGradient.iteratedCovGrad (I := I) g b c i
             (coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint a h hseg)).toSection x) ≤ η := by
   classical
   let Ξ : ℝ → SmoothCcTensor g b c := fun t => dΦ t - dΦ a
@@ -469,29 +463,29 @@ private theorem coeffRem_jet
     g b c i Ψ (affineSet S a h) hΨjoint
   have hcont : ContinuousOn
       (fun θ => TensorRSSpace.toModel
-        ((iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x))
+        ((CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x))
       (Set.Icc (0 : ℝ) 1) :=
     (jointContMDiff_toModel_continuous_slice (I := I)
-      g b (c + i) (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
+      g b (c + i) (fun θ => CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ))
       (affineSet S a h) hji x).mono (fun θ hθ =>
         affine_uIcc hseg (by
           simpa only [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using hθ))
   have hsup : ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
         g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x)) ≤
+        ((CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x)) ≤
         Real.sqrt η := by
     intro θ hθ
     apply Real.sqrt_le_sqrt
     have hlt : riemannianFiberNormSq (I := I) (M := M)
         g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x) < η := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x) < η := by
       simpa only [Ψ, Ξ] using (hh θ hθ i hi x)
     exact hlt.le
   have hpath :=
     riemannianFiberNormSq_pathIntegralCoeffField_le_sq
       (I := I) (M := M) g b (c + i)
-      (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
+      (fun θ => CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ))
       (affineSet S a h) (affineSet_open hS a h) (affine_uIcc hseg)
       hji x (Real.sqrt η) hcont hsup
   have hcomm := iteratedCovGrad_path_comm (I := I) (M := M)
@@ -503,11 +497,11 @@ private theorem coeffRem_jet
           (affineSet S a h) (affineSet_open hS a h) (affine_uIcc hseg) hΨjoint := rfl
   have hcomm_eval :
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-          ((iteratedCovGrad (I := I) g b c i
+          ((CovariantGradient.iteratedCovGrad (I := I) g b c i
             (coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint a h hseg)).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
           ((pathIntegralCoeffField (I := I) (M := M) g b (c + i)
-            (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
+            (fun θ => CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ))
             (affineSet S a h) (affineSet_open hS a h) (affine_uIcc hseg) hji).toSection x) := by
     rw [hcoeff]
     exact congrArg
@@ -516,11 +510,11 @@ private theorem coeffRem_jet
       hcomm
   calc
     riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i
+        ((CovariantGradient.iteratedCovGrad (I := I) g b c i
           (coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint a h hseg)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
         ((pathIntegralCoeffField (I := I) (M := M) g b (c + i)
-          (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
+          (fun θ => CovariantGradient.iteratedCovGrad (I := I) g b c i (Ψ θ))
           (affineSet S a h) (affineSet_open hS a h) (affine_uIcc hseg) hji).toSection x) :=
         hcomm_eval
     _ ≤ (Real.sqrt η) ^ 2 := hpath
@@ -575,12 +569,12 @@ private theorem coeffRem0_apply
         ((dΦ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
     {a : ℝ} (ha : a ∈ S)
-    (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     Tendsto
       (fun h => appHs g b c n
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint a h) U)
       (𝓝 (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   rw [Metric.tendsto_nhds]
   intro ε hε
@@ -618,13 +612,13 @@ private theorem coeffRem0_move
         ((dΦ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
     {a : ℝ} (ha : a ∈ S)
-    (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
+    (U : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContinuousAt U a) :
     Tendsto
       (fun h => appHs g b c n
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint a h) (U (a + h)))
       (𝓝 (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   rw [Metric.tendsto_nhds]
   intro ε hε
@@ -686,8 +680,8 @@ theorem exists_appHsDyn
           ((dΦ p.2).toSection p.1))
         ((Set.univ : Set M) ×ˢ S) ∧
       ∀ n : ℕ, ∀ t ∈ S,
-        ∀ (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
-          (U' : TensorHs (I := I) (M := M) g 0 b (n : ℝ)),
+        ∀ (U : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))
+          (U' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)),
           HasDerivAt U U' t →
           HasDerivAt
             (fun τ => appHs g b c n (Φ τ) (U τ))
@@ -722,7 +716,7 @@ theorem exists_appHsDyn
       (fun h : ℝ => appHs g b c n
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) (U (t + h)))
       (𝓝[≠] (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
     hrem.mono_left inf_le_left
   have htarget : Tendsto
       (fun h : ℝ =>
@@ -841,7 +835,7 @@ theorem exists_appHsDeriv
           ((dΦ p.2).toSection p.1))
         ((Set.univ : Set M) ×ˢ S) ∧
       ∀ n : ℕ, ∀ t ∈ S,
-        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
+        ∀ U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ),
         HasDerivAt
           (fun τ => appHs g b c n (Φ τ) U)
           (appHs g b c n (dΦ t) U) t := by
@@ -875,7 +869,7 @@ theorem exists_timeDerivative_appHs
             (fun τ => Tensor0SSpace.toModel (((Φ τ).toSection x) A) slots)
             (Tensor0SSpace.toModel (((dΦ t).toSection x) A) slots) t) ∧
       ∀ n : ℕ, ∀ t ∈ S,
-        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
+        ∀ U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ),
         HasDerivAt
           (fun τ => appHs g b c n (Φ τ) U)
           (appHs g b c n (dΦ t) U) t := by
@@ -891,7 +885,7 @@ theorem exists_timeDerivative_appHs
       (fun h => appHs g b c n
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
       (𝓝[≠] (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
     hrem.mono_left inf_le_left
   have htarget : Tendsto
       (fun h => appHs g b c n (dΦ t) U +
@@ -956,7 +950,7 @@ theorem appHs_dyn_cont
         (E := fun x : M => TensorRSSpace b c I x) p.1
         ((Φ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
-    (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
+    (U : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContinuousOn U S) :
     ContinuousOn (fun t => appHs g b c n (Φ t) (U t)) S := by
   classical
@@ -972,13 +966,13 @@ theorem appHs_dyn_cont
   have hUt : Tendsto (fun h : ℝ => U (t + h)) (𝓝 0) (𝓝 (U t)) :=
     hUAt.tendsto.comp harg
   have hdiffU : Tendsto (fun h : ℝ => U (t + h) - U t)
-      (𝓝 0) (𝓝 (0 : TensorHs (I := I) (M := M) g 0 b (n : ℝ))) := by
+      (𝓝 0) (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))) := by
     simpa only [sub_self] using hUt.sub
       (tendsto_const_nhds : Tendsto (fun _ : ℝ => U t) (𝓝 0) (𝓝 (U t)))
   have hfixed : Tendsto
       (fun h : ℝ => appHs g b c n (Φ t) (U (t + h) - U t))
       (𝓝 0)
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
     by
       have h := ((appHs g b c n (Φ t)).continuous.tendsto 0).comp hdiffU
       have hfun : (↑(appHs g b c n (Φ t)) ∘
@@ -994,7 +988,7 @@ theorem appHs_dyn_cont
   have hdsmall : Tendsto
       (fun h : ℝ => h • appHs g b c n (dΦ t) (U (t + h)))
       (𝓝 0)
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
     have h := tendsto_id.smul hdapp
     have hfun : (fun x : ℝ => id x • appHs g b c n (dΦ t) (U (t + x))) =
         fun h : ℝ => h • appHs g b c n (dΦ t) (U (t + h)) := by
@@ -1008,7 +1002,7 @@ theorem appHs_dyn_cont
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h)
         (U (t + h)))
       (𝓝 0)
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
     have h := tendsto_id.smul hrem
     have hfun : (fun x : ℝ => id x • appHs g b c n
         (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t x) (U (t + x))) =
@@ -1025,7 +1019,7 @@ theorem appHs_dyn_cont
           h • appHs g b c n (dΦ t) (U (t + h)) +
           appHs g b c n (Φ t) (U (t + h) - U t))
       (𝓝 0)
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) := by
     simpa only [zero_add] using (hrsmall.add hdsmall).add hfixed
   have hseg : ∀ᶠ h in 𝓝 (0 : ℝ), Set.uIcc t (t + h) ⊆ S :=
     segment_eventually (hS.mem_nhds ht)
@@ -1087,7 +1081,7 @@ theorem appHs_dyn_cont
         appHs g b c n (Φ (t + h)) (U (t + h)) -
           appHs g b c n (Φ t) (U t))
       (𝓝 0)
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
+      (𝓝 (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
     htarget.congr' (hdelta.mono fun _ hh => hh.symm)
   have hshift : Tendsto
       (fun h : ℝ => appHs g b c n (Φ (t + h)) (U (t + h)))
@@ -1125,7 +1119,7 @@ theorem appHs_dyn_fin
         (E := fun x : M => TensorRSSpace b c I x) p.1
         ((Φ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
-    (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
+    (U : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContDiffOn ℝ k U S) :
     ContDiffOn ℝ k (fun t => appHs g b c n (Φ t) (U t)) S := by
   revert Φ U
@@ -1174,7 +1168,7 @@ theorem appHs_dyn_cd
         (E := fun x : M => TensorRSSpace b c I x) p.1
         ((Φ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
-    (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
+    (U : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContDiffOn ℝ ∞ U S) :
     ContDiffOn ℝ ∞ (fun t => appHs g b c n (Φ t) (U t)) S := by
   rw [contDiffOn_infty] at hU ⊢
@@ -1190,7 +1184,7 @@ theorem appHs_path_cd
         (E := fun x : M => TensorRSSpace b c I x) p.1
         ((Φ p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
-    (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     ContDiffOn ℝ ∞ (fun t => appHs g b c n (Φ t) U) S := by
   exact appHs_dyn_cd (I := I) (M := M) g b c n Φ hS hjoint
     (fun _ => U) contDiffOn_const

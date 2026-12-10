@@ -16,10 +16,8 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
 
 noncomputable def connectedSumNeckBoundaryBasepoint : CellBoundary 3 :=
   cellBoundaryThreeHomeomorphSphereTwo.symm DifferentialGeometry.Topology.sphereTwoNorth
@@ -968,4 +966,4 @@ theorem pathConnectedSpace_connectedSumNeckRight
       |>.trans (connectedSumNeckRightToSwappedLeftHomeomorph
         leftBoundary rightBoundary glue).symm.toHomotopyEquiv)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

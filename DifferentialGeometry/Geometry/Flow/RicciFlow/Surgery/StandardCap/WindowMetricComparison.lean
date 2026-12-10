@@ -7,12 +7,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧
@@ -23,16 +23,16 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
         {m : ℕ} {ζ : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ζ),
-      ζ ≤ 1/2 → ∀ (J : RealTimeInterval) (θ : ℝ), θ ≤ τ →
+      ζ ≤ 1/2 → ∀ (J : Analysis.TimeInterval.RealTimeInterval) (θ : ℝ), θ ≤ τ →
       Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-      ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+      ∀ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := standardCapWindow D),
         IsSolutionOn S J → S.metric 0 = w.windowMetric →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < D →
         nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < D →
-      ∀ v : TangentSpace ThreeModel x,
-        (1/4:ℝ)*StandardCap.metric.inner x.val v v ≤ (S.metric t).inner x v v ∧
-        (S.metric t).inner x v v ≤ 4*StandardCap.metric.inner x.val v v := by
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        (1/4:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ (S.metric t).inner x v v ∧
+        (S.metric t).inner x v v ≤ 4*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
   let τ := Real.log 2/(18*Real.sqrt K+1)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hden : 0 < 18*Real.sqrt K+1 := by positivity
@@ -51,37 +51,37 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
     S hS hzero hcurv t ht x hx v
   have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ K := by
     intro r hr
-    simpa only [nablaKRm04NormSqIntrinsic,nablaKRm04Field_zero,Nat.add_zero] using hcurv r hr x hx
+    simpa only [nablaKRm04NormSqIntrinsic,DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero,Nat.add_zero] using hcurv r hr x hx
   have hb := metric_inner_exp_bounds_of_curvature_bound S hS hcar hreg x hsq ht
     ⟨le_rfl,ht.1.trans ht.2⟩ v
   rw [hzero,sub_zero,abs_of_nonneg ht.1] at hb
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ)=3 := by simp [ThreeSpace]
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ)=3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim] at hb
   have heq : 2*(3:ℝ)^2=18 := by norm_num
   simp only [heq] at hb
   have hinit := w.window_inner_bounds hζ hx v
   rw [standardCapMetric_eq_metric] at hinit
-  change (1/2:ℝ)*StandardCap.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
-    w.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v at hinit
+  change (1/2:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
+    w.windowMetric.inner x v v ≤ (3/2:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v at hinit
   have htarg : 18*Real.sqrt K*t ≤ 18*Real.sqrt K*τ :=
     mul_le_mul_of_nonneg_left (ht.2.trans hθτ) (by positivity)
   have hplus : Real.exp (18*Real.sqrt K*t) ≤ 2 := (Real.exp_le_exp.mpr htarg).trans hexp
   have hminus : (1/2:ℝ) ≤ Real.exp (-(18*Real.sqrt K*t)) := by
     rw [Real.exp_neg]
     simpa only [one_div] using inv_anti₀ (Real.exp_pos _) hplus
-  have hn := metric_inner_self_nonneg StandardCap.metric x.val v
+  have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
   constructor
-  · have hmul := mul_le_mul hminus hinit.1 (by positivity : 0 ≤ (1/2:ℝ)*StandardCap.metric.inner x.val v v)
+  · have hmul := mul_le_mul hminus hinit.1 (by positivity : 0 ≤ (1/2:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v)
       (Real.exp_nonneg _)
     calc
-      (1/4:ℝ)*StandardCap.metric.inner x.val v v =
-          (1/2:ℝ)*((1/2:ℝ)*StandardCap.metric.inner x.val v v) := by ring
+      (1/4:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v =
+          (1/2:ℝ)*((1/2:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v) := by ring
       _ ≤ (S.metric t).inner x v v := hmul.trans hb.1
   · have hmul := mul_le_mul hplus hinit.2 (metric_inner_self_nonneg w.windowMetric x v) (by norm_num)
     calc
-      (S.metric t).inner x v v ≤ 2*((3/2:ℝ)*StandardCap.metric.inner x.val v v) := hb.2.trans hmul
-      _ = (3:ℝ)*StandardCap.metric.inner x.val v v := by ring
-      _ ≤ 4*StandardCap.metric.inner x.val v v :=
+      (S.metric t).inner x v v ≤ 2*((3/2:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v) := hb.2.trans hmul
+      _ = (3:ℝ)*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by ring
+      _ ≤ 4*DifferentialGeometry.Geometry.Neck.metric.inner x.val v v :=
         mul_le_mul_of_nonneg_right (by norm_num : (3:ℝ) ≤ 4) hn
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

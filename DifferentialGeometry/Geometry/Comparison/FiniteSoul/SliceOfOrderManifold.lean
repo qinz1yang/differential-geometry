@@ -12,7 +12,7 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -30,7 +30,7 @@ variable (isImage : chart.toPartialEquiv.IsImage S (plane : Set E))
 
 include p chart plane mem_source finrank_direction isImage
 
-namespace SliceChartConstruction
+
 
 omit p chart mem_source finrank_direction isImage in
 def proj : E →L[ℝ] plane.direction := by
@@ -167,20 +167,20 @@ def toChart : OpenPartialHomeomorph S (Fin d → ℝ) where
       (fun z hz => subtypeInverse_val (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) z hz)
 
 theorem inverse_eqOn :
-    EqOn (fun z => ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1)
+    EqOn (fun z => ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1)
       (inverse (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction))
-      (SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target :=
+      (FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target :=
   fun z hz => subtypeInverse_val (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) z hz
 
 theorem inverse_val_contMDiffOn :
     ContMDiffOn 𝓘(ℝ, Fin d → ℝ) I k
-      (fun z => ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1)
-      (SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target :=
+      (fun z => ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1)
+      (FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target :=
   (inverse_contMDiffOn (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).congr
     (inverse_eqOn (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage))
 
 theorem mem_toChart_source :
-    p ∈ (SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).source := mem_source
+    p ∈ (FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).source := mem_source
 
 theorem toChart_transition_contDiffOn {q : S}
     (chart' : PartialDiffeomorph I 𝓘(ℝ, E) M E k)
@@ -189,21 +189,21 @@ theorem toChart_transition_contDiffOn {q : S}
     (finrank_direction' : Module.finrank ℝ plane'.direction = d)
     (isImage' : chart'.toPartialEquiv.IsImage S (plane' : Set E)) :
     ContDiffOn ℝ k
-      ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm ≫ₕ
-        SliceChartConstruction.toChart (p := q) (chart := chart') (plane := plane') (mem_source := mem_source') (finrank_direction := finrank_direction') (isImage := isImage'))
-      ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm ≫ₕ
-        SliceChartConstruction.toChart (p := q) (chart := chart') (plane := plane') (mem_source := mem_source') (finrank_direction := finrank_direction') (isImage := isImage')).source := by
+      ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm ≫ₕ
+        FiniteSoul.toChart (p := q) (chart := chart') (plane := plane') (mem_source := mem_source') (finrank_direction := finrank_direction') (isImage := isImage'))
+      ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm ≫ₕ
+        FiniteSoul.toChart (p := q) (chart := chart') (plane := plane') (mem_source := mem_source') (finrank_direction := finrank_direction') (isImage := isImage')).source := by
   intro z hz
-  have hzt : z ∈ (SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target := hz.1
-  have hxs : ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1 ∈
+  have hzt : z ∈ (FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).target := hz.1
+  have hxs : ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).symm z).1 ∈
       chart'.source := hz.2
-  have hi := (SliceChartConstruction.inverse_val_contMDiffOn (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).contMDiffAt
-    ((SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).open_target.mem_nhds hzt)
+  have hi := (FiniteSoul.inverse_val_contMDiffOn (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).contMDiffAt
+    ((FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage)).open_target.mem_nhds hzt)
   have hf := (forward_contMDiffOn (p := q) (chart := chart') (plane := plane') (finrank_direction := finrank_direction')).contMDiffAt
     (chart'.open_source.mem_nhds hxs)
   exact (contMDiffAt_iff_contDiffAt.mp (hf.comp z hi)).contDiffWithinAt
 
-end SliceChartConstruction
+
 
 end SliceChartConstruction
 
@@ -214,7 +214,7 @@ noncomputable def embeddedSliceChartOfOrder (hS : IsEmbeddedSliceOfOrder I k d S
   let hchart := Classical.choose_spec h
   let plane := Classical.choose hchart
   let hplane := Classical.choose_spec hchart
-  SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane)
+  FiniteSoul.toChart (p := p) (chart := chart) (plane := plane)
     (mem_source := hplane.2.1) (finrank_direction := hplane.2.2.1) (isImage := hplane.2.2.2)
 
 private theorem embeddedSliceChartOfOrder_data (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
@@ -223,7 +223,7 @@ private theorem embeddedSliceChartOfOrder_data (hS : IsEmbeddedSliceOfOrder I k 
       (finrank_direction : Module.finrank ℝ plane.direction = d)
       (isImage : chart.toPartialEquiv.IsImage S (plane : Set E)),
       embeddedSliceChartOfOrder hS p =
-        SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) := by
+        FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) := by
   unfold embeddedSliceChartOfOrder
   dsimp only
   exact ⟨_, _, _, _, _, rfl⟩
@@ -233,7 +233,7 @@ theorem mem_embeddedSliceChartOfOrder_source (hS : IsEmbeddedSliceOfOrder I k d 
   obtain ⟨chart, plane, mem_source, finrank_direction, isImage, hEq⟩ :=
     embeddedSliceChartOfOrder_data hS p
   rw [hEq]
-  exact SliceChartConstruction.mem_toChart_source (p := p) (chart := chart)
+  exact FiniteSoul.mem_toChart_source (p := p) (chart := chart)
     (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction)
     (isImage := isImage)
 
@@ -246,7 +246,7 @@ theorem embeddedSliceChartOfOrder_transition_contDiffOn (hS : IsEmbeddedSliceOfO
   obtain ⟨chart', plane', mem_source', finrank_direction', isImage', hEq'⟩ :=
     embeddedSliceChartOfOrder_data hS q
   rw [hEq, hEq']
-  exact SliceChartConstruction.toChart_transition_contDiffOn
+  exact FiniteSoul.toChart_transition_contDiffOn
     (p := p) (chart := chart) (plane := plane) (mem_source := mem_source)
     (finrank_direction := finrank_direction) (isImage := isImage)
     (q := q) (chart' := chart') (plane' := plane') (mem_source' := mem_source')
@@ -292,14 +292,14 @@ theorem contMDiff_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S) :
     embeddedSliceChartOfOrder_data hS p
   have hp : p ∈ (embeddedSliceChartOfOrder hS p).source := by
     rw [hEq]
-    exact SliceChartConstruction.mem_toChart_source (p := p) (chart := chart)
+    exact FiniteSoul.mem_toChart_source (p := p) (chart := chart)
       (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction)
       (isImage := isImage)
   have hi : ContMDiffOn 𝓘(ℝ, Fin d → ℝ) I k
       (fun z => ((embeddedSliceChartOfOrder hS p).symm z).1)
       (embeddedSliceChartOfOrder hS p).target := by
     rw [hEq]
-    exact SliceChartConstruction.inverse_val_contMDiffOn (p := p) (chart := chart)
+    exact FiniteSoul.inverse_val_contMDiffOn (p := p) (chart := chart)
       (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction)
       (isImage := isImage)
   have hi' := hi.contMDiffAt
@@ -320,8 +320,8 @@ theorem contMDiffAt_of_contMDiffAt_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k 
   obtain ⟨chart, plane, mem_source, finrank_direction, isImage, hEq⟩ :=
     embeddedSliceChartOfOrder_data hS (f x)
   have hsm : ContMDiffAt I 𝓘(ℝ, Fin d → ℝ) m
-      (SliceChartConstruction.forward (p := f x) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)) (f x).1 :=
-    (SliceChartConstruction.forward_contMDiffOn (p := f x) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).contMDiffAt
+      (FiniteSoul.forward (p := f x) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)) (f x).1 :=
+    (FiniteSoul.forward_contMDiffOn (p := f x) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).contMDiffAt
       (chart.open_source.mem_nhds mem_source) |>.of_le hm
   rw [contMDiffAt_iff_target]
   refine ⟨_root_.Topology.IsInducing.subtypeVal.continuousAt_iff.2 hf.continuousAt, ?_⟩
@@ -349,11 +349,11 @@ theorem range_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I 
   obtain ⟨chart, plane, mem_source, finrank_direction, isImage, hEq⟩ :=
     embeddedSliceChartOfOrder_data hS p
   let D := embeddedSliceChartOfOrder hS p
-  have hD : D = SliceChartConstruction.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) :=
+  have hD : D = FiniteSoul.toChart (p := p) (chart := chart) (plane := plane) (mem_source := mem_source) (finrank_direction := finrank_direction) (isImage := isImage) :=
     hEq
-  let linEquiv := SliceChartConstruction.equiv (plane := plane) (finrank_direction := finrank_direction)
-  let Fwd := SliceChartConstruction.forward (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)
-  let Lift := SliceChartConstruction.lift (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)
+  let linEquiv := FiniteSoul.equiv (plane := plane) (finrank_direction := finrank_direction)
+  let Fwd := FiniteSoul.forward (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)
+  let Lift := FiniteSoul.lift (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)
   let L : (Fin d → ℝ) →L[ℝ] E :=
     plane.direction.subtypeL.comp linEquiv.symm.toContinuousLinearMap
   let Dc := mfderiv I 𝓘(ℝ, E) chart p.1
@@ -363,7 +363,7 @@ theorem range_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I 
   have hc : MDifferentiableAt I 𝓘(ℝ, E) chart p.1 :=
     chart.mdifferentiableAt hk mem_source
   have hf : MDifferentiableAt I 𝓘(ℝ, Fin d → ℝ) Fwd p.1 :=
-    ((SliceChartConstruction.forward_contMDiffOn (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).contMDiffAt
+    ((FiniteSoul.forward_contMDiffOn (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).contMDiffAt
       (chart.open_source.mem_nhds mem_source)).mdifferentiableAt hk
   have hα : mfderiv 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, Fin d → ℝ)
       (fun q : S => Fwd q.1) p = ContinuousLinearMap.id ℝ (Fin d → ℝ) := by
@@ -389,7 +389,7 @@ theorem range_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I 
       rw [hD] at hq
       change q.1 ∈ chart.source at hq
       exact hq
-    exact (SliceChartConstruction.lift_forward
+    exact (FiniteSoul.lift_forward
       (p := p) (chart := chart) (plane := plane) (mem_source := mem_source)
       (finrank_direction := finrank_direction) (isImage := isImage) q hq').symm
   have hprod : Dc.comp Di = L := by
@@ -401,7 +401,7 @@ theorem range_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I 
           (mfderiv 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, Fin d → ℝ)
             (fun q : S => Fwd q.1) p) :=
       mfderiv_comp p
-        ((SliceChartConstruction.lift_contMDiff (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).mdifferentiable hk _)
+        ((FiniteSoul.lift_contMDiff (p := p) (chart := chart) (plane := plane) (finrank_direction := finrank_direction)).mdifferentiable hk _)
         (hf.comp p hi)
     have hderiv : mfderiv 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, E)
         (fun q : S => chart q.1) p =
@@ -473,4 +473,4 @@ theorem finrank_sliceTangent_singleton [I.Boundaryless] [IsManifold I ∞ M] (x 
 
 end SliceOfOrderManifoldWrapper
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

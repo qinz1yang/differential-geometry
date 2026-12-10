@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
@@ -202,4 +202,4 @@ theorem real_constant_chart_trajectories_converge {a b : ℝ} (hab : a ≤ b) :
     exact Eventually.of_forall (fun _i _x _hx => by simpa using hepsilon)
   · exact tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

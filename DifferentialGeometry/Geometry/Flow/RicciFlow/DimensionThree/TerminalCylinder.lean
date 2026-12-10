@@ -45,14 +45,14 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetric
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
     (hS : IsSolutionOn S D) {a : ℝ} (ha : a < 0)
     (hcar : Icc a 0 ⊆ D.carrier) (hreg : Ioo a 0 ⊆ D.regular)
     (hR : ∀ t ∈ Icc a 0, ∀ x,
@@ -67,14 +67,14 @@ theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetr
   let _ : SimplyConnectedSpace SpatialNeckCylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
   have hcomplete : RiemannianMetricComplete (S.metric 0) := by
-    rw [hzero, ← doubleSphereCylinderMetric_eq_roundCylinderMetric,
-      doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric]
+    rw [hzero, ← DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_eq_roundCylinderMetric,
+      DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric]
     exact roundThreeCylinderShrinkerMetric_complete
   let x₀ : SpatialNeckCylinder := Classical.choice inferInstance
   have hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.metric 0) x₀
       (metricAlgebraicCurvatureTensorAt (S.metric 0) x₀)) = 1 := by
     rw [hzero]
-    exact DimensionThree.curvatureOperatorImageAt_finrank_roundCylinder x₀
+    exact Curvature.curvatureOperatorImageAt_finrank_roundCylinder x₀
   have hscalar (x : SpatialNeckCylinder) : S.scalar 0 x = 1 := by
     change metricScalarAt (S.metric 0) x = 1
     rw [hzero, metricScalarAt_roundCylinder]
@@ -83,7 +83,7 @@ theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetr
     S hS (by simp [Module.finrank_prod]) ha hcar hreg hR
     hcomplete hbound x₀ hrank hscalar
   intro t ht
-  apply eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci_of_roundCylinderMetric
+  apply DifferentialGeometry.Geometry.Metric.Cylinder.eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci_of_roundCylinderMetric
   intro x v w
   have hh := haffine t ht x v w
   rw [hzero] at hh
@@ -91,8 +91,8 @@ theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetr
   ring
 
 theorem metric_eq_shrinkingCylinderMetric_of_terminal_roundCylinderMetric
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
     (hS : IsSolutionOn S D) {a : ℝ} (ha : a < 0)
     (hcar : Icc a 0 ⊆ D.carrier) (hreg : Ioo a 0 ⊆ D.regular)
     (hR : ∀ t ∈ Icc a 0, ∀ x,

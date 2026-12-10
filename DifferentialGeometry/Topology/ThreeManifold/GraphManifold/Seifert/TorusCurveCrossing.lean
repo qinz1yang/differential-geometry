@@ -12,12 +12,11 @@ set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 theorem torusCover_mem_of_band {U : Set Torus} (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) :
     ∃ ε > 0, ∀ p : ℝ × ℝ, |p.2| < ε → torusCover p ∈ U := by
@@ -38,7 +37,7 @@ theorem torusCover_mem_of_band {U : Set Torus} (hU : IsOpen U) (hαU : range alp
 
 theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : IsOpen U)
     (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
-    ∃ n : ℤ, torusMatrix φ = !![1, n; 0, 1] := by
+    ∃ n : ℤ, DehnFilling.torusMatrix φ = !![1, n; 0, 1] := by
   obtain ⟨ε, hε, hεU⟩ := torusCover_mem_of_band hU hαU
   have h₀ : φ (torusCover 0) = torusCover 0 := hφU _ (hεU 0 (by simpa using hε))
   obtain ⟨Φ, hΦ0, hlift, hlift', hdeck⟩ := exists_torusLiftDiffeomorph φ h₀
@@ -49,7 +48,7 @@ theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : I
     have h := lift_eq_self_of_convex Φ.continuous hlift hC
       (fun q hq => hφU _ (hεU q ((hmem q).mp hq))) ((hmem 0).mpr (by simpa using hε)) hΦ0
     exact fun p hp => h p ((hmem p).mpr hp)
-  set A := torusMatrix φ with hA
+  set A := DehnFilling.torusMatrix φ with hA
   have h10 := hdeck 0 1 0
   have h01 := hdeck 0 0 1
   simp only [Prod.fst_zero, Prod.snd_zero, zero_add, hΦ0, Int.cast_one, Int.cast_zero,
@@ -67,7 +66,7 @@ theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : I
   have hlineinv : ∀ (x : ℝ) (k : ℤ), ∃ j : ℤ, (Φ.symm (x, k)).2 = j := by
     intro x k
     have hd : (Φ.symm (x, (0 : ℝ) + k)).2 = (Φ.symm (x, 0)).2 +
-        ((torusMatrix φ.symm 1 0 * 0 + torusMatrix φ.symm 1 1 * k : ℤ) : ℝ) := by
+        ((DehnFilling.torusMatrix φ.symm 1 0 * 0 + DehnFilling.torusMatrix φ.symm 1 1 * k : ℤ) : ℝ) := by
       have hsymm : Continuous Φ.symm := Φ.symm.continuous
       have := (torusLift_add_int hsymm hlift' (x, 0) 0 k).2
       simpa using this
@@ -77,7 +76,7 @@ theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : I
       exact Φ.symm_apply_apply _
     rw [zero_add] at hd
     rw [hd, hx0]
-    exact ⟨torusMatrix φ.symm 1 0 * 0 + torusMatrix φ.symm 1 1 * k, by simp⟩
+    exact ⟨DehnFilling.torusMatrix φ.symm 1 0 * 0 + DehnFilling.torusMatrix φ.symm 1 1 * k, by simp⟩
   have hnotint : ∀ y ∈ Ioo (0 : ℝ) 1, ∀ k : ℤ, (Φ (0, y)).2 ≠ k := by
     intro y hy k hk
     obtain ⟨j, hj⟩ := hlineinv (Φ (0, y)).1 k
@@ -216,4 +215,4 @@ theorem heightOnCircle_cexp {φ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ}
     exact Prod.ext rfl cexp_zero.symm
   rw [heightOnCircle, hα, hlift, torusCover_eq]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

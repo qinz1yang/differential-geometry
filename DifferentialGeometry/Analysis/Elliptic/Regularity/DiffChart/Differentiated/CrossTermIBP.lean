@@ -13,28 +13,21 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace DifferentiatedCrossTermIBP
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -49,51 +42,51 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Sp
     [SigmaCompactSpace M] in
 lemma exists_smooth_global_extension
     {φ : EuclN → ℝ} (α : M)
-    (hφ_chart : ContDiffOn ℝ (⊤ : ℕ∞) φ (chartTargetEuclid (I := I) (M := M) α))
+    (hφ_chart : ContDiffOn ℝ (⊤ : ℕ∞) φ (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ (δ : ℝ) (φExt : EuclN → ℝ),
       0 < δ ∧
-      Metric.cthickening δ K ⊆ chartTargetEuclid (I := I) (M := M) α ∧
+      Metric.cthickening δ K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∧
       ContDiff ℝ (⊤ : ℕ∞) φExt ∧
       (∀ y ∈ Metric.cthickening δ K, φExt y = φ y) := by
   obtain ⟨δ, hδ, φExt, hφExt, hsub, heq⟩ :=
     DifferentialGeometry.Analysis.exists_contDiff_eqOn_cthickening
-      (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_compact hK_in hφ_chart
+      (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) hK_compact hK_in hφ_chart
   exact ⟨δ, φExt, hδ, hsub, hφExt, fun y hy => heq hy⟩
 
 
 private lemma cross_derivative_term_ibp_single
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (direction : Fin (Module.finrank ℝ E))
     (i j : Fin (Module.finrank ℝ E))
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       weightedInvGramDerivOnEuclid (I := I) g α i j direction y *
         (((chartPushedWeakPartialLp (I := I) (M := M) g α i
           (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
          ) : EuclN → ℝ)) y *
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
       ∂(volume : Measure EuclN))
-    = -((∫ y in chartTargetEuclid (I := I) (M := M) α,
+    = -((∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
           (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j direction) y)
             (EuclideanSpace.single j 1) *
           (((chartPushedWeakPartialLp (I := I) (M := M) g α i
             (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
            ) : EuclN → ℝ)) y * ψ y
           ∂(volume : Measure EuclN))
-      + (∫ y in chartTargetEuclid (I := I) (M := M) α,
+      + (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
           weightedInvGramDerivOnEuclid (I := I) g α i j direction y *
             chosenSecondPartialChartPushedU
               (I := I) (M := M) g α u_h i j y * ψ y
           ∂(volume : Measure EuclN))) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   set φ : EuclN → ℝ := weightedInvGramDerivOnEuclid (I := I) g α i j direction
     with hφ_def
   have hφ_chart : ContDiffOn ℝ (⊤ : ℕ∞) φ Ω :=
@@ -204,12 +197,12 @@ private lemma cross_derivative_term_ibp_single
 theorem cross_derivative_term_ibp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (l : Fin (Module.finrank ℝ E))
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramDerivOnEuclid (I := I) g α i j l y *
@@ -218,7 +211,7 @@ theorem cross_derivative_term_ibp
              ) : EuclN → ℝ)) y *
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN))
-    = -((∫ y in chartTargetEuclid (I := I) (M := M) α,
+    = -((∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
@@ -227,7 +220,7 @@ theorem cross_derivative_term_ibp
                 (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
                ) : EuclN → ℝ)) y * ψ y)
           ∂(volume : Measure EuclN))
-      + (∫ y in chartTargetEuclid (I := I) (M := M) α,
+      + (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramDerivOnEuclid (I := I) g α i j l y *
@@ -235,8 +228,8 @@ theorem cross_derivative_term_ibp
                 (I := I) (M := M) g α u_h i j y * ψ y)
           ∂(volume : Measure EuclN))) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   set v : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i =>
     (((chartPushedWeakPartialLp (I := I) (M := M) g α i
@@ -607,9 +600,9 @@ theorem cross_derivative_term_ibp
   rw [hLHS_neg]
   exact h_distribute
 
-end DifferentiatedCrossTermIBP
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 
 end

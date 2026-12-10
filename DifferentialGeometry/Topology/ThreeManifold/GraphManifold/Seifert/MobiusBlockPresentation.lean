@@ -101,7 +101,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
@@ -357,7 +357,7 @@ theorem holeChartPoint_solidSectionLift {y : PlaneLift.{u} × Circle} (hy : cone
       (y.1.down, ((coneSecondScaleP (conePair y) ^ 4 / ‖coneSumP (conePair y)‖ : ℝ) : ℂ) *
         (y.2 : ℂ)) := by
   rw [lensPair_solidSectionLift]
-  exact holeChartPoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
+  exact holeChartPoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _)
 
 theorem solidChart_solidSection {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     solidChart (lensUp (solidSection y)) = y := by
@@ -375,7 +375,7 @@ theorem holeChartPoint_solidNegSectionLift {y : PlaneLift.{u} × Circle} (hy : c
         ((circleI ^ 2 * y.2 : Circle) : ℂ)) := by
   rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk]
   have h := holeChartPoint_solidPair hy (circleI ^ 2 * y.2)
-    (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
+    (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
     (conePairNeg_snd y) (solidNegRootTarget_root y)
   rw [inv_inv] at h
   exact h
@@ -472,7 +472,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
   have hPS : holeSum (lensPair (sphereDownPoint (solidSectionLift (solidChart y)) :
       EuclideanSpace ℝ (Fin 4))) = holeSum (lensPair x) := by
     rw [lensPair_solidSectionLift, holeSum_solidPair hg (solidChart y).2
-      (Circle.circleRootOf 4 (solidRootTarget (solidChart y))) rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _), hq]
+      (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidRootTarget (solidChart y))) rfl (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _), hq]
   refine exists_lensUnit_of_holeChartPoint (norm_sq_lensPair_sphere _) (norm_sq_lensPair_sphere x)
     hP2 h2 (hPS ▸ hS) hPS ?_ ?_
   · rw [hP, hY]
@@ -530,7 +530,7 @@ theorem solidNegSection_solidNegChart {y : mobiusLens.{u}.Carrier}
   have hPS : holeSum (lensPair (sphereDownPoint (solidNegSectionLift (solidNegChart y)) :
       EuclideanSpace ℝ (Fin 4))).swap = holeSum (lensPair x).swap := by
     have h := holeSum_solidPair hg (circleI ^ 2 * (solidNegChart y).2)
-      (Circle.circleRootOf 4 (solidNegRootTarget (solidNegChart y)))⁻¹ (conePairNeg_snd _)
+      (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget (solidNegChart y)))⁻¹ (conePairNeg_snd _)
       (solidNegRootTarget_root _)
     rw [inv_inv] at h
     rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk, h, hq]
@@ -696,8 +696,8 @@ theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneG
       (Circle.coe_ne_zero _)
   have hS : holeSum (lensPair (sphereDownPoint (solidSectionLift y) :
       EuclideanSpace ℝ (Fin 4))) ≠ 0 := by
-    rw [lensPair_solidSectionLift, holeSum_solidPair hy y.2 (Circle.circleRootOf 4 (solidRootTarget y))
-      rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)]
+    rw [lensPair_solidSectionLift, holeSum_solidPair hy y.2 (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidRootTarget y))
+      rfl (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _)]
     exact hy
   have hg : MDifferentiableAt (𝓡 3) PlaneCircleModel solidChart.{u} (lensUp (solidSection y)) :=
     (contMDiffAt_solidChart (x := sphereDownPoint (solidSectionLift y)) rfl h2
@@ -720,7 +720,7 @@ theorem mfderiv_solidNegSection_bijective {y : PlaneLift.{u} × Circle} (hy : co
       (Circle.coe_ne_zero _)
   have hS : holeSum (lensPair (sphereDownPoint (solidNegSectionLift y) :
       EuclideanSpace ℝ (Fin 4))).swap ≠ 0 := by
-    have h := holeSum_solidPair hy (circleI ^ 2 * y.2) (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
+    have h := holeSum_solidPair hy (circleI ^ 2 * y.2) (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
       (conePairNeg_snd y) (solidNegRootTarget_root y)
     rw [inv_inv] at h
     rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk, h]
@@ -1067,7 +1067,7 @@ theorem planarCenter_holeOf (i : Fin 2) :
     (planarCenter 3 (holeOf i) : ℂ) = ![3 / 2, -(3 / 2)] i := by
   fin_cases i
   · change ((planarCenter 3 1 : ℝ) : ℂ) = 3 / 2
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   · change ((planarCenter 3 2 : ℝ) : ℂ) = -(3 / 2)
@@ -1377,7 +1377,7 @@ theorem isBoundaryPoint_solidInto_iff (i : Fin 2) (b : solidSet.{u}) :
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
     ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, isInteriorPoint_solidInto_iff]
 
-def mobiusCutExternal : BoundaryTori mobiusCutCarrier.{u} 1 where
+def mobiusCutExternal : Geometrization.GraphPresentation.BoundaryTori mobiusCutCarrier.{u} 1 where
   collar _ := (productCollar 3 (Or.inr rfl) 0).trans partialDiffeomorphSumInl
   source_eq _ := by
     change (productCollar.{u} 3 (Or.inr rfl) 0).source ∩ _ ⁻¹' univ = _
@@ -1401,7 +1401,7 @@ theorem mem_mobiusCutBoundary_iff (x : MobiusCut.{u}) :
     x ∈ (⋃ i, mobiusGluing.{u}.block i) ∪ mobiusCutExternal.image ↔
       (∃ i t, mobiusLeftTorus i t = x) ∨ (∃ i t, mobiusRightTorus i t = x) ∨
         ∃ t, Sum.inl (productCollar 3 (Or.inr rfl) 0 (t, halfZero)) = x := by
-  simp only [mem_union, mem_iUnion, BoundaryTori.image, mem_range, mobiusCutExternal_torusMap]
+  simp only [mem_union, mem_iUnion, Geometrization.GraphPresentation.BoundaryTori.image, mem_range, mobiusCutExternal_torusMap]
   constructor
   · rintro (⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩ | ⟨-, t, ht⟩)
     · exact Or.inl ⟨i, t, ht⟩
@@ -1456,7 +1456,7 @@ theorem mobiusCut_external_disjoint :
     Disjoint (⋃ i, mobiusGluing.{u}.block i) mobiusCutExternal.image := by
   rw [Set.disjoint_left]
   intro x hx hy
-  simp only [BoundaryTori.image, mem_iUnion, mem_range, mobiusCutExternal_torusMap] at hy
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range, mobiusCutExternal_torusMap] at hy
   obtain ⟨-, s, rfl⟩ := hy
   obtain ⟨i, hi⟩ := mem_iUnion.mp hx
   rcases hi with ⟨t, ht⟩ | ⟨t, ht⟩
@@ -1784,7 +1784,7 @@ theorem mobiusExternalCollar_source : mobiusExternalCollar.{u}.source = halfColl
 theorem mobiusExternalCollar_apply (p : Torus × EuclideanHalfSpace 1) :
     mobiusExternalCollar.{u} p = mobiusPantsFold (productCollar 3 (Or.inr rfl) 0 p) := rfl
 
-def mobiusExternal : BoundaryTori mobiusBundleCarrier.{u} 1 where
+def mobiusExternal : Geometrization.GraphPresentation.BoundaryTori mobiusBundleCarrier.{u} 1 where
   collar _ := mobiusExternalCollar
   source_eq _ := mobiusExternalCollar_source
   boundary_zero _ t := by
@@ -1902,7 +1902,7 @@ theorem mobiusFold_mem_interiorImage (x : mobiusCutCarrier.{u}.interior) :
   rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
   · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp
       ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hx)
-    obtain ⟨h1, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
+    obtain ⟨h1, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.planarFunction_three_neg_iff _).mp ha
     change mobiusPantsFold a ∈ mobiusInteriorImage.{u}
     refine ⟨?_, ?_, ?_⟩ <;> rw [mobiusBundleBase_mobiusPantsFold]
     · exact h1
@@ -1951,7 +1951,7 @@ theorem pantsOf_interior {y : mobiusBundleSet.{u}} (h0 : ‖mobiusBundleBase y�
     (h1 : 1 / 2 < ‖mobiusBundleBase y - 3 / 2‖) (h2 : 1 / 2 < ‖mobiusBundleBase y + 3 / 2‖) :
     (𝓡∂ 3).IsInteriorPoint (pantsOf y) := by
   rw [ConeFilling.productSet_isInteriorPoint_iff, pantsOf_val (mem_planarModel_of_far h1 h2)]
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mpr ⟨h0, h1, h2⟩
+  exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.planarFunction_three_neg_iff _).mpr ⟨h0, h1, h2⟩
 
 theorem far_of_interiorImage (y : mobiusInteriorImage.{u})
     (h1 : ¬ ‖mobiusBundleBase y.val - 3 / 2‖ < 1 / 2)
@@ -2037,7 +2037,7 @@ def mobiusInteriorDiffeomorph :
     rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
     · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp
         ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hx')
-      obtain ⟨-, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
+      obtain ⟨-, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.planarFunction_three_neg_iff _).mp ha
       have e : mobiusBundleBase (mobiusFold (Sum.inl a : MobiusCut.{u})) = a.val.1.down :=
         mobiusBundleBase_mobiusPantsFold a
       have n1 : ¬ ‖mobiusBundleBase (mobiusFold (Sum.inl a : MobiusCut.{u})) - 3 / 2‖ < 1 / 2 := by
@@ -2281,7 +2281,7 @@ theorem mobiusReversing (i : Fin 2) :
     o).symm.trans (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (mobiusRightCollarMatched i q0)).symm R.symm o)))
 
-abbrev mobiusPairing : TorusPairing mobiusCutCarrier.{u} where
+abbrev mobiusPairing : Geometrization.GraphPresentation.TorusPairing mobiusCutCarrier.{u} where
   count := 2
   gluing := mobiusGluing
   leftParam i := mobiusLeftParam i
@@ -2330,7 +2330,7 @@ abbrev mobiusPresentation : TorusPresentation mobiusBundleCarrier.{u} where
   cutExternal := mobiusCutExternal
   external_exhausted := by
     ext y
-    rw [BoundaryTori.image, mem_iUnion]
+    rw [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion]
     obtain ⟨z, rfl⟩ : ∃ z : mobiusBundleSet.{u}, z = y := ⟨y, rfl⟩
     change (𝓡∂ 3).IsBoundaryPoint z ↔ ∃ i, ∃ t, mobiusExternalCollar.{u} (t, halfZero) = z
     rw [isBoundaryPoint_iff_external]
@@ -2406,12 +2406,12 @@ abbrev mobiusPresentation : TorusPresentation mobiusBundleCarrier.{u} where
     rintro _ ⟨t, rfl⟩
     exact ⟨_, rfl⟩
 
-abbrev mobiusData : SeifertData :=
+abbrev mobiusData : Seifert.Data.SeifertData :=
   ⟨3, 1, [(2, -1), (2, -1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
 
-theorem mobiusData_eq_retwist : mobiusData = SeifertData.retwist
+theorem mobiusData_eq_retwist : mobiusData = Seifert.Data.SeifertData.retwist
     ⟨3, 1, [(2, 1), (2, 1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩ ![1, 1] := by
-  simp [mobiusData, SeifertData.retwist, List.ofFn_succ]
+  simp [mobiusData, Seifert.Data.SeifertData.retwist, List.ofFn_succ]
 
 def mobiusProductPortFun (j : Fin 3) : mobiusPresentation.{u}.OwnedSide 0 :=
   Fin.cases ⟨.inr (.inr 0), rfl⟩ (fun m => ⟨.inr (.inl m), rfl⟩) j
@@ -2500,8 +2500,8 @@ def mobiusBlock : SeifertBlock mobiusBundleCarrier.{u} mobiusData where
   filled_port _ := rfl
   solid_port _ := rfl
   slope m := by
-    have h : PrimitiveSlope.mk (mobiusData.fillingSlope m) (mobiusData.isPrimitive_fillingSlope m) =
-        PrimitiveSlope.mk (2, -1) (by decide) := by
+    have h : DehnFilling.PrimitiveSlope.mk (mobiusData.fillingSlope m) (mobiusData.isPrimitive_fillingSlope m) =
+        DehnFilling.PrimitiveSlope.mk (2, -1) (by decide) := by
       congr 1
       exact fillingSlope_mobiusData m
     rw [h]
@@ -2599,7 +2599,7 @@ theorem holeShear_collar_one (t : Circle) {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1
     holeShear (planarCollarFormula 3 1 ((t : ℂ), m)) = t⁻¹ := by
   have e : planarCollarFormula 3 1 ((t : ℂ), m) - 3 / 2 =
       ((1 / 2 + m / 4 : ℝ) : ℂ) * ((t⁻¹ : Circle) : ℂ) := by
-    rw [planarCollarFormula_hole 1 (by decide), DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
+    rw [planarCollarFormula_hole 1 (by decide), DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   have hpos : (0 : ℝ) < 1 / 2 + m / 4 := by linarith
@@ -2684,7 +2684,7 @@ def twistedMatrix : Matrix (Fin 2) (Fin 2) ℤ := !![-2, 1; -1, 1]
 theorem det_twistedMatrix : twistedMatrix.det = -1 := by
   simp [twistedMatrix, Matrix.det_fin_two]
 
-def twistedUnit : GL (Fin 2) ℤ := PrimitiveSlope.unitOfDet twistedMatrix (Or.inr det_twistedMatrix)
+def twistedUnit : GL (Fin 2) ℤ := DehnFilling.PrimitiveSlope.unitOfDet twistedMatrix (Or.inr det_twistedMatrix)
 
 def twistedMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus := linearTorusDiffeomorph twistedUnit
 
@@ -2693,16 +2693,16 @@ theorem twistedMatching_apply (t : Torus) :
   change linearTorusMap twistedMatrix t = _
   simp [linearTorusMap, twistedMatrix]
 
-theorem torusMatrix_twistedMatching : torusMatrix twistedMatching = twistedMatrix :=
+theorem torusMatrix_twistedMatching : DehnFilling.torusMatrix twistedMatching = twistedMatrix :=
   torusMatrix_linearTorusDiffeomorph twistedUnit
 
 theorem twistedMatching_meridian :
-    torusUnit twistedMatching • meridianSlope = PrimitiveSlope.mk (2, 1) (by decide) := by
-  rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
+    torusUnit twistedMatching • meridianSlope = DehnFilling.PrimitiveSlope.mk (2, 1) (by decide) := by
+  rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   right
-  change ((2 : ℤ), (1 : ℤ)) = -smulVec (torusMatrix twistedMatching) (1, 0)
+  change ((2 : ℤ), (1 : ℤ)) = -DehnFilling.smulVec (DehnFilling.torusMatrix twistedMatching) (1, 0)
   rw [torusMatrix_twistedMatching]
-  simp [smulVec, twistedMatrix]
+  simp [DehnFilling.smulVec, twistedMatrix]
 
 def holeMatching (i : Fin 2) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   Fin.cases twistedMatching (fun _ => seamMatching) i
@@ -2740,7 +2740,7 @@ theorem twistRightCollar_source (i : Fin 2) :
 def twistRightParam (i : Fin 2) : Torus ≃ₜ range (mobiusRightTorus.{u} i) :=
   (holeTwist i).trans (mobiusRightParam i)
 
-abbrev twistPairing : TorusPairing mobiusCutCarrier.{u} where
+abbrev twistPairing : Geometrization.GraphPresentation.TorusPairing mobiusCutCarrier.{u} where
   count := 2
   gluing := mobiusGluing
   leftParam i := mobiusLeftParam i
@@ -2764,7 +2764,7 @@ abbrev twistPairing : TorusPairing mobiusCutCarrier.{u} where
         mobiusRightCollar i (seamMatching p.1, p.2)
       rw [twistRightCollar_apply, holeTwist_holeMatching])).mpr (mobiusReversing i)
 
-def twistCutExternal : BoundaryTori mobiusCutCarrier.{u} 1 where
+def twistCutExternal : Geometrization.GraphPresentation.BoundaryTori mobiusCutCarrier.{u} 1 where
   collar _ := (productCollar 3 (Or.inr rfl) 0).trans
     (pantsShear.toPartialDiffeomorph.trans partialDiffeomorphSumInl)
   source_eq _ := by
@@ -2791,7 +2791,7 @@ theorem pantsShear_outer (τ : Torus) :
 theorem twistCutExternal_image :
     twistCutExternal.{u}.image = mobiusCutExternal.{u}.image := by
   ext x
-  simp only [BoundaryTori.image, mem_iUnion, mem_range]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range]
   constructor
   · rintro ⟨k, t, rfl⟩
     refine ⟨k, (t.1, t.2 * outerShearAt t.1), ?_⟩
@@ -2830,7 +2830,7 @@ theorem twistExternalCollar_apply (p : Torus × EuclideanHalfSpace 1) :
     _ = mobiusOuterLift (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := by rw [h1]
     _ = mobiusPantsFold (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := h2
 
-def twistExternal : BoundaryTori mobiusBundleCarrier.{u} 1 where
+def twistExternal : Geometrization.GraphPresentation.BoundaryTori mobiusBundleCarrier.{u} 1 where
   collar _ := twistExternalCollar
   source_eq _ := twistExternalCollar_source
   boundary_zero _ t := by
@@ -2861,7 +2861,7 @@ abbrev twistPresentation : TorusPresentation mobiusBundleCarrier.{u} where
   cutExternal := twistCutExternal
   external_exhausted := by
     ext y
-    rw [BoundaryTori.image, mem_iUnion]
+    rw [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion]
     obtain ⟨z, rfl⟩ : ∃ z : mobiusBundleSet.{u}, z = y := ⟨y, rfl⟩
     change (𝓡∂ 3).IsBoundaryPoint z ↔ ∃ i, ∃ t, twistExternalCollar.{u} (t, halfZero) = z
     rw [isBoundaryPoint_iff_twistExternal]
@@ -2911,7 +2911,7 @@ abbrev twistPresentation : TorusPresentation mobiusBundleCarrier.{u} where
     rintro _ ⟨t, rfl⟩
     exact ⟨_, rfl⟩
 
-abbrev twistData : SeifertData :=
+abbrev twistData : Seifert.Data.SeifertData :=
   ⟨3, 1, [(2, 1), (2, -1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
 
 theorem twistData_eq : twistData = twistedIBundleData := rfl
@@ -3006,4 +3006,4 @@ def twistBlock : SeifertBlock mobiusBundleCarrier.{u} twistData where
 
 def mobiusTwistedIBundle : TwistedIBundle mobiusBundleCarrier.{u} := twistBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

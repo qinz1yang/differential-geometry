@@ -11,7 +11,6 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology DifferentialGeometry.Topology
 namespace DifferentialGeometry.Topology
 
 theorem circleFG_conj_eq {a b : FundamentalGroup Circle (1 : Circle)}
@@ -25,8 +24,8 @@ theorem circleFG_conj_eq {a b : FundamentalGroup Circle (1 : Circle)}
 theorem mk_changeBasepoint_loopDegreeClass {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] (u : freeLoop X) (x : X) (β : Path x (u 0)) :
     ConjClasses.mk (fundamentalGroupChangeBasepoint β (loopDegreeClass u 1)) =
-      FreeLoop.conjugacyClass u x := by
-  have h := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong β (⟨u, rfl⟩ : basedCircleLoop (u 0))
+      DifferentialGeometry.Topology.LoopSpace.conjugacyClass u x := by
+  have h := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong β (⟨u, rfl⟩ : basedCircleLoop (u 0))
   rw [h]
   congr 1
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass loopDegreeClass
@@ -75,18 +74,18 @@ theorem circleClass_of_lift (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (hF : 
     change _ = φ.symm (u t)
     rw [hlift t, ← coe_mk_eq_exp]
     exact (φ.symm_apply_apply _).symm
-  have hconj := FreeLoop.conjugacyClass_comp_of_lift_intShift
+  have hconj := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_of_lift_intShift
     (φ : C(loopCircle, Circle)) ρ F hF p hρlift (fun t => by rw [hshift]) (1 : Circle)
   rw [← huρ] at hconj
   have h1 : ConjClasses.mk (fundamentalGroupChangeBasepoint β (loopDegreeClass u 1)) =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 ^ p) := by
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 ^ p) := by
     rw [mk_changeBasepoint_loopDegreeClass, hconj]
   have h2 := circleFG_conj_eq h1
-  have hg : FreeLoop.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 =
+  have hg : DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 =
       basedCircleFundamentalGroupClass
         (⟨(φ : C(loopCircle, Circle)), homeomorphCircle_zero⟩ : basedCircleLoop (1 : Circle)) := by
     apply circleFG_conj_eq
-    have := FreeLoop.conjugacyClass_eq_mk_circleToPath (φ : C(loopCircle, Circle)) (1 : Circle)
+    have := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_circleToPath (φ : C(loopCircle, Circle)) (1 : Circle)
       (⟨(φ : C(loopCircle, Circle)), homeomorphCircle_zero⟩ : basedCircleLoop (1 : Circle))
       (ContinuousMap.Homotopic.refl _)
     exact this

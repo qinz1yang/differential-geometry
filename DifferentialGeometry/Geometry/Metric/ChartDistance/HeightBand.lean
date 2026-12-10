@@ -8,18 +8,18 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set MeasureTheory Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem mem_range_of_riemannianEDistOf_lt_of_height_bound
-    {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M X : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M)
     {Z : M → ℝ} {c : X → M}

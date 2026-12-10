@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 open Set Filter Real Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem cradle_step_bounds_three_fifths {ℓ a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hlower : 3 * ℓ / 5 ≤ a + b) (hupper : a + b < ℓ) :
@@ -71,7 +71,7 @@ theorem tendsto_comparisonAngleNegCurvature_pi_of_cradle_recurrence_three_fifths
     rw [harec, hbrec, min_add_max]
     ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 public section
@@ -80,7 +80,7 @@ set_option autoImplicit false
 
 open Set Filter Real Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem tendsto_modelSideNegCurvature_deficit_of_cradle_recurrence_three_fifths
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ) {a b c α : ℕ → ℝ}
@@ -126,7 +126,7 @@ theorem le_modelSideNegCurvature_of_cradle_recurrence_three_fifths
     linarith [hmono hn, hD n]
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 public section
@@ -135,7 +135,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem le_modelSideNegCurvature_of_cradle_steps_three_fifths
     {Q : Type*} {κ ℓ D : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ) (a b α : Q → ℝ)
@@ -184,7 +184,7 @@ theorem le_modelSideNegCurvature_of_cradle_steps_three_fifths
     (fun n => hα (u n).val) (fun n => hangle (u n)) hmono (fun n => hD (u n).val)
   exact (not_lt_of_ge (hbound 0)) hbad
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 public section
@@ -195,17 +195,16 @@ open Set
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
 theorem exists_cradle_successor_of_modelSide_lt_three_fifths (H : MinimizingHinge p q)
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ)
-    (hsmall : endpointHingeComparison κ p (3 * ℓ / 5))
+    (hsmall : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ p (3 * ℓ / 5))
     (hjoins : ∀ z : X, dist z p + dist z q < ℓ →
       ∃ J : MinimizingHinge p q, J.center = z)
     (hlocal : ∀ z : X, dist z p + dist z q < ℓ →
-      ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+      ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     (hsorted : dist H.center p ≤ dist H.center q)
     (hsum : dist H.center p + dist H.center q < ℓ)
     (hbad : H.modelSide κ < dist p q) :
@@ -216,7 +215,7 @@ theorem exists_cradle_successor_of_modelSide_lt_three_fifths (H : MinimizingHing
       dist K.center q = dist H.center q - h ∧
       dist K.center p + dist K.center q < ℓ ∧
       K.modelSide κ ≤ H.modelSide κ ∧
-      comparisonAngleNegCurvature κ (dist H.center p) h (dist K.center p) ≤ H.germAngle κ := by
+      DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (dist H.center p) h (dist K.center p) ≤ H.germAngle κ := by
   dsimp only
   let h := (3 * ℓ / 5 - dist H.center p) / 3
   have ha : 0 < dist H.center p := by
@@ -248,7 +247,7 @@ theorem exists_cradle_successor_of_modelSide_lt_three_fifths (H : MinimizingHing
       rw [hzp] at hx hq
       linarith
     exact (not_le_of_gt hbad)
-      (dist_le_modelSideNegCurvature_of_between hκ (H.germAngle_mem_Icc κ) hbetween)
+      (DifferentialGeometry.Geometry.Comparison.dist_le_modelSideNegCurvature_of_between hκ (H.germAngle_mem_Icc κ) hbetween)
   have hnewjoin : ∃ τ : Icc (0 : ℝ) (dist z p) → X,
       Isometry τ ∧ τ ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = z ∧
         τ ⟨dist z p, ⟨dist_nonneg, le_rfl⟩⟩ = p := by
@@ -293,7 +292,6 @@ open Set Metric
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X]
 
@@ -305,7 +303,7 @@ theorem exists_hinge_of_germs {κ R S : ℝ} (hR : 0 < R) (hS : 0 < S)
       dist (γ s) (γ t) = |s - t|)
     (hβmin : ∀ s ∈ Ioc (0 : ℝ) S, ∀ t ∈ Ioc (0 : ℝ) S,
       dist (β s) (β t) = |s - t|) :
-    ∃ H : MinimizingHinge p q, H.center = x ∧ H.germAngle κ = germComparisonAngle κ γ β := by
+    ∃ H : MinimizingHinge p q, H.center = x ∧ H.germAngle κ = DifferentialGeometry.Geometry.Comparison.germComparisonAngle κ γ β := by
   have ha : dist x p = R := by simpa only [hγend] using hγrad R ⟨hR, le_rfl⟩
   have hb : dist x q = S := by simpa only [hβend] using hβrad S ⟨hS, le_rfl⟩
   subst R
@@ -318,7 +316,7 @@ theorem exists_hinge_of_germs {κ R S : ℝ} (hR : 0 < R) (hS : 0 < S)
     (hσeq (dist x q) ⟨hS, le_rfl⟩).trans hβend
   let H : MinimizingHinge p q := ⟨x, η, σ, hη, hσ, hη0, hσ0, hηp, hσq⟩
   refine ⟨H, rfl, ?_⟩
-  apply germComparisonAngle_congr_on hR hS
+  apply DifferentialGeometry.Geometry.Comparison.germComparisonAngle_congr_on hR hS
   · intro s hs
     rw [IccExtend_of_mem _ η ⟨hs.1.le, hs.2⟩]
     exact hηeq s hs
@@ -337,26 +335,25 @@ open Set
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
 theorem modelSide_ge_dist_of_small_hinges_three_fifths (H : MinimizingHinge p q)
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ)
-    (hp : endpointHingeComparison κ p (3 * ℓ / 5))
-    (hq : endpointHingeComparison κ q (3 * ℓ / 5))
+    (hp : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ p (3 * ℓ / 5))
+    (hq : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ q (3 * ℓ / 5))
     (hjoins : ∀ z : X, dist z p + dist z q < ℓ →
       ∃ J : MinimizingHinge p q, J.center = z)
     (hlocal : ∀ z : X, dist z p + dist z q < ℓ →
-      ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+      ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     (hsum : dist H.center p + dist H.center q < ℓ) : dist p q ≤ H.modelSide κ := by
   let T := {J : MinimizingHinge p q // dist J.center p + dist J.center q < ℓ}
   let a : T → ℝ := fun z => min (dist z.val.center p) (dist z.val.center q)
   let b : T → ℝ := fun z => max (dist z.val.center p) (dist z.val.center q)
   let α : T → ℝ := fun z => z.val.germAngle κ
-  have heq (z : T) : modelSideNegCurvature κ (a z) (b z) (α z) = z.val.modelSide κ :=
+  have heq (z : T) : DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (a z) (b z) (α z) = z.val.modelSide κ :=
     z.val.modelSide_sorted κ
-  have hwindow (z : T) (hbad : modelSideNegCurvature κ (a z) (b z) (α z) < dist p q) :
+  have hwindow (z : T) (hbad : DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (a z) (b z) (α z) < dist p q) :
       0 ≤ a z ∧ a z ≤ b z ∧ 3 * ℓ / 5 ≤ a z + b z ∧ a z + b z < ℓ := by
     rw [heq] at hbad
     have hlo : 3 * ℓ / 5 ≤ dist z.val.center p + dist z.val.center q := by
@@ -370,13 +367,13 @@ theorem modelSide_ge_dist_of_small_hinges_three_fifths (H : MinimizingHinge p q)
     have ht := dist_triangle p z.val.center q
     rw [dist_comm p z.val.center] at ht
     simpa only [a, b, min_add_max] using ht
-  have hstep (z : T) (hbad : modelSideNegCurvature κ (a z) (b z) (α z) < dist p q) :
+  have hstep (z : T) (hbad : DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (a z) (b z) (α z) < dist p q) :
       ∃ z' : T, ∃ c, 0 ≤ c ∧ c ≤ a z + (3 * ℓ / 5 - a z) / 3 ∧
         a z' = min c (b z - (3 * ℓ / 5 - a z) / 3) ∧
         b z' = max c (b z - (3 * ℓ / 5 - a z) / 3) ∧
-        modelSideNegCurvature κ (a z') (b z') (α z') ≤
-          modelSideNegCurvature κ (a z) (b z) (α z) ∧
-        comparisonAngleNegCurvature κ (a z) ((3 * ℓ / 5 - a z) / 3) c ≤ α z := by
+        DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (a z') (b z') (α z') ≤
+          DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (a z) (b z) (α z) ∧
+        DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (a z) ((3 * ℓ / 5 - a z) / 3) c ≤ α z := by
     rw [heq] at hbad
     by_cases hsort : dist z.val.center p ≤ dist z.val.center q
     · obtain ⟨K, hrange, hmove, hbound, hremain, hsumK, hside, hangle⟩ :=
@@ -399,7 +396,7 @@ theorem modelSide_ge_dist_of_small_hinges_three_fifths (H : MinimizingHinge p q)
         obtain ⟨J, hJ⟩ := hjoins y (by linarith)
         exact ⟨J.reverse, hJ⟩
       have hlocal' : ∀ y : X, dist y q + dist y p < ℓ →
-          ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ y ∈ Ω := by
+          ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ y ∈ Ω := by
         intro y hy
         exact hlocal y (by linarith)
       have hsum' : dist z.val.reverse.center q + dist z.val.reverse.center p < ℓ := by
@@ -424,11 +421,11 @@ theorem modelSide_ge_dist_of_small_hinges_three_fifths (H : MinimizingHinge p q)
         simp only [a, b, min_eq_right hsort', max_eq_left hsort', reverse]
       · rw [heq, heq, K.modelSide_reverse, ← z.val.modelSide_reverse κ]
         exact hside
-      · change comparisonAngleNegCurvature κ (a z) ((3 * ℓ / 5 - a z) / 3)
+      · change DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (a z) ((3 * ℓ / 5 - a z) / 3)
           (dist K.center q) ≤ z.val.germAngle κ
         rw [← z.val.germAngle_reverse κ]
         simpa only [a, min_eq_right hsort', reverse] using hangle
-  have hbound := le_modelSideNegCurvature_of_cradle_steps_three_fifths hκ hℓ a b α hwindow
+  have hbound := DifferentialGeometry.Geometry.Comparison.le_modelSideNegCurvature_of_cradle_steps_three_fifths hκ hℓ a b α hwindow
     (fun z => z.val.germAngle_mem_Icc κ) htriangle hstep
   have hfinal := hbound ⟨H, hsum⟩
   rwa [heq] at hfinal
@@ -437,30 +434,29 @@ end Metric.MinimizingHinge
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
 theorem comparisonAngle_le_of_small_hinges_three_fifths (H : MinimizingHinge p q)
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ)
-    (hp : endpointHingeComparison κ p (3 * ℓ / 5))
-    (hq : endpointHingeComparison κ q (3 * ℓ / 5))
+    (hp : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ p (3 * ℓ / 5))
+    (hq : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ q (3 * ℓ / 5))
     (hjoins : ∀ z : X, dist z p + dist z q < ℓ →
       ∃ J : MinimizingHinge p q, J.center = z)
     (hlocal : ∀ z : X, dist z p + dist z q < ℓ →
-      ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+      ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     (ha : 0 < dist H.center p) (hb : 0 < dist H.center q)
     (hsum : dist H.center p + dist H.center q < ℓ) :
-    comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤
+    DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤
       H.germAngle κ :=
   (H.comparisonAngle_le_iff_dist_le_modelSide hκ ha hb).mpr
     (H.modelSide_ge_dist_of_small_hinges_three_fifths hκ hℓ hp hq hjoins hlocal hsum)
 
 end Metric.MinimizingHinge
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Set Metric
+open Set _root_.Metric
 
 theorem endpointHingeComparison_enlarge_three_fifths
     {X : Type*} [MetricSpace X] {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ) {p : X}
@@ -502,4 +498,4 @@ theorem endpointHingeComparison_enlarge
     (hp.mono (by linarith))
     (fun q hqball => (hq q hqball).mono (by linarith)) hjoins hlocal
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

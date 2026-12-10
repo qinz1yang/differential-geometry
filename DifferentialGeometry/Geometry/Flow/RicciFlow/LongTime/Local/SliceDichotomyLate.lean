@@ -10,16 +10,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.capWindow_branch_late (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -45,19 +44,19 @@ theorem RetainedCoreHistory.capWindow_branch_late (C : ℝ≥0) :
     ∀ w : (K.stage e.castSucc).Carrier,
       (∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ e.castSucc)
         (B : BackwardPointTrace K.toHistory i.succ e.castSucc hl w)
-        (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dw + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
-    ∃ (Ξ : standardCapWindow D₂ → (K.stage e.castSucc).Carrier)
-      (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+    ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → (K.stage e.castSucc).Carrier)
+      (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
       Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dw + 1 ∧
       ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
         τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-        ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+        ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
           metricDerivNorm m (localPullMetric (scaleMetric lam hlam
               (K.toHistory.stageMetric e.castSucc v)) Ξ hΞ)
-            ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η := by
+            ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     Topology.RetainedCoreHistory.exists_capWindow_embedding_standard_close_late.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩
@@ -68,7 +67,7 @@ theorem RetainedCoreHistory.capWindow_branch_late (C : ℝ≥0) :
   have h := hP' K records hcan hR hm hζ recordsF δb hdelta hδ qcan a₀ hq hHI hlow hbirth e.castSucc
     (K.time e.succ) (K.toHistory.event e).incoming (K.event_initial e) hslab v hv1 hv2 hder w hcw
   obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, i, hi, b, Q, τw, hτw, hcl⟩ := h
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
 theorem RetainedCoreHistory.slice_dichotomy_late
@@ -118,8 +117,8 @@ theorem RetainedCoreHistory.slice_dichotomy_late
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
           4 * Rn < (K.toHistory.event j).incoming.flow.scalar v' x →
-          ∀ ξ : TangentSpace ThreeModel x,
-            |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
+          ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+            |Evolution.Curvature.scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
                 Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
                 Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) ∧
@@ -131,7 +130,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late
           ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
                 (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
                 (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))) →
     ∃ CWP : (K.toHistory.stage k).Carrier → Prop,
@@ -147,23 +146,23 @@ theorem RetainedCoreHistory.slice_dichotomy_late
       (∀ w, riemannianEDistOf (K.toHistory.stageMetric k v)
           z w <
           ENNReal.ofReal (Dd / Real.sqrt Rn) → CWP w →
-        ∃ (Ξ : standardCapWindow D₂ → (K.toHistory.stage k).Carrier)
-          (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+        ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → (K.toHistory.stage k).Carrier)
+          (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
           Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
           ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
             τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-            ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+            ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
-                ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃) := by
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain⟩ :=
     Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint hεle κ C1 C2 hκ Ctime Cgrad
       hphi (2 * Dd * Real.sqrt A + 1) hAB 4
-  have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
+  have hDpos : 0 < Dcap := DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by
     have : 0 ≤ 2 * Dd * Lc * Real.sqrt (2 * A) := by positivity
     linarith
@@ -179,11 +178,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late
   have hv0 : 0 ≤ v := (K.toHistory.time_nonneg _).trans hv1.le
   refine ⟨fun w => ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ j.castSucc)
       (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl w)
-      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
   · intro w hzw hncw hRw x hx
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
     have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sk w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
       (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)

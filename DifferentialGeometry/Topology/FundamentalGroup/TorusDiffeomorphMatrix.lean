@@ -14,42 +14,41 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.FundamentalGroup
 
-theorem torusMapMatrix_mulVec (f : C(Torus, Torus)) (g : FundamentalGroup Torus torusBase) :
-    (torusMapMatrix f).mulVec (Multiplicative.toAdd (torusCoordinates g)) =
-      Multiplicative.toAdd (torusCoordinates (torusAut f g)) := by
-  rw [torusMapMatrix, LinearMap.toMatrix'_mulVec]
-  simp [coordinateLinear]
+theorem torusMapMatrix_mulVec (f : C(Torus, Torus)) (g : FundamentalGroup Torus ThreeManifold.GraphManifold.Seifert.DehnFilling.torusBase) :
+    (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMapMatrix f).mulVec (Multiplicative.toAdd (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusCoordinates g)) =
+      Multiplicative.toAdd (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusCoordinates (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusAut f g)) := by
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMapMatrix, LinearMap.toMatrix'_mulVec]
+  simp [ThreeManifold.GraphManifold.Seifert.DehnFilling.coordinateLinear]
 
 theorem torusMatrix_well_defined (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus)
-    (γ : Path torusBase (φ torusBase)) :
-    torusMatrix φ = LinearMap.toMatrix'
-      (coordinateLinear (DifferentialGeometry.Topology.markedMap ⟨φ, φ.continuous⟩ torusBase γ)) := by
-  rw [torusMatrix, torusMapMatrix, torusAut_eq _ γ]
+    (γ : Path ThreeManifold.GraphManifold.Seifert.DehnFilling.torusBase (φ ThreeManifold.GraphManifold.Seifert.DehnFilling.torusBase)) :
+    ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMatrix φ = LinearMap.toMatrix'
+      (ThreeManifold.GraphManifold.Seifert.DehnFilling.coordinateLinear (DifferentialGeometry.Topology.markedMap ⟨φ, φ.continuous⟩ ThreeManifold.GraphManifold.Seifert.DehnFilling.torusBase γ)) := by
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMatrix, ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMapMatrix, ThreeManifold.GraphManifold.Seifert.DehnFilling.torusAut_eq _ γ]
 
 theorem torusMatrix_det (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
-    (torusMatrix φ).det = 1 ∨ (torusMatrix φ).det = -1 :=
-  Int.isUnit_iff.mp (Matrix.isUnits_det_units (torusUnit φ))
+    (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMatrix φ).det = 1 ∨ (ThreeManifold.GraphManifold.Seifert.DehnFilling.torusMatrix φ).det = -1 :=
+  Int.isUnit_iff.mp (Matrix.isUnits_det_units (ThreeManifold.GraphManifold.Seifert.torusUnit φ))
 
 @[expose] def slopeDet (v w : ℤ × ℤ) : ℤ := v.1 * w.2 - v.2 * w.1
 
 theorem smulVec_eq_mulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v : ℤ × ℤ) :
-    smulVec A v = LinearEquiv.finTwoArrow ℤ ℤ (A.mulVec ![v.1, v.2]) := by
-  simp [smulVec]
+    ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec A v = LinearEquiv.finTwoArrow ℤ ℤ (A.mulVec ![v.1, v.2]) := by
+  simp [ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec]
 
 private theorem slopeDet_smulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : ℤ × ℤ) :
-    slopeDet (smulVec A v) (smulVec A w) = A.det * slopeDet v w := by
+    slopeDet (ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec A v) (ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec A w) = A.det * slopeDet v w := by
   rw [Matrix.det_fin_two]
-  simp only [slopeDet, smulVec]
+  simp only [slopeDet, ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec]
   ring
 
-private theorem eq_or_eq_neg_of_slopeDet_eq_zero {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w)
+private theorem eq_or_eq_neg_of_slopeDet_eq_zero {v w : ℤ × ℤ} (hv : ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive v) (hw : ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive w)
     (h : slopeDet v w = 0) : w = v ∨ w = -v := by
-  rw [IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at hv hw
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at hv hw
   obtain ⟨u, u', hu⟩ := hv
   obtain ⟨x, x', hx⟩ := hw
   simp only [slopeDet] at h
@@ -65,70 +64,70 @@ private theorem eq_or_eq_neg_of_slopeDet_eq_zero {v w : ℤ × ℤ} (hv : IsPrim
 
 namespace PrimitiveSlope
 
-private theorem slopeDet_neg_left (v w : ℤ × ℤ) : slopeDet (-v) w = -slopeDet v w := by
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.slopeDet_neg_left (v w : ℤ × ℤ) : slopeDet (-v) w = -slopeDet v w := by
   simp only [slopeDet, Prod.fst_neg, Prod.snd_neg]; ring
 
-private theorem slopeDet_neg_right (v w : ℤ × ℤ) : slopeDet v (-w) = -slopeDet v w := by
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.slopeDet_neg_right (v w : ℤ × ℤ) : slopeDet v (-w) = -slopeDet v w := by
   simp only [slopeDet, Prod.fst_neg, Prod.snd_neg]; ring
 
-@[expose] def delta (a b : PrimitiveSlope) : ℕ :=
-  Quotient.lift₂ (s₁ := slopeSetoid) (s₂ := slopeSetoid)
+@[expose] def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta (a b : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope) : ℕ :=
+  Quotient.lift₂ (s₁ := ThreeManifold.GraphManifold.Seifert.DehnFilling.slopeSetoid) (s₂ := ThreeManifold.GraphManifold.Seifert.DehnFilling.slopeSetoid)
     (fun v w => (slopeDet v.1 w.1).natAbs) (by
       rintro v w v' w' (h | h) (h' | h') <;>
-        simp only [h, h', slopeDet_neg_left, slopeDet_neg_right, Int.natAbs_neg]) a b
+        simp only [h, h', ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.slopeDet_neg_left, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.slopeDet_neg_right, Int.natAbs_neg]) a b
 
-theorem delta_mk {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w) :
-    delta (mk v hv) (mk w hw) = (slopeDet v w).natAbs :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk {v w : ℤ × ℤ} (hv : ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive v) (hw : ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive w) :
+    ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta (ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.mk v hv) (ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.mk w hw) = (slopeDet v w).natAbs :=
   rfl
 
-theorem delta_comm (a b : PrimitiveSlope) : delta a b = delta b a := by
-  induction a using ind with | h v hv => ?_
-  induction b using ind with | h w hw => ?_
-  rw [delta_mk, delta_mk, ← Int.natAbs_neg]
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_comm (a b : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope) : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta a b = ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta b a := by
+  induction a using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h v hv => ?_
+  induction b using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h w hw => ?_
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk, ← Int.natAbs_neg]
   exact congrArg _ (by simp only [slopeDet]; ring)
 
-theorem delta_eq_zero_iff (a b : PrimitiveSlope) : delta a b = 0 ↔ a = b := by
-  induction a using ind with | h v hv => ?_
-  induction b using ind with | h w hw => ?_
-  rw [delta_mk, Int.natAbs_eq_zero, mk_eq_mk_iff]
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_eq_zero_iff (a b : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope) : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta a b = 0 ↔ a = b := by
+  induction a using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h v hv => ?_
+  induction b using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h w hw => ?_
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk, Int.natAbs_eq_zero, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   refine ⟨eq_or_eq_neg_of_slopeDet_eq_zero hv hw, ?_⟩
   rintro (rfl | rfl) <;> simp only [slopeDet, Prod.fst_neg, Prod.snd_neg] <;> ring
 
-theorem delta_self (a : PrimitiveSlope) : delta a a = 0 :=
-  (delta_eq_zero_iff a a).2 rfl
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_self (a : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope) : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta a a = 0 :=
+  (ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_eq_zero_iff a a).2 rfl
 
-theorem smul_mk (A : GL (Fin 2) ℤ) {v : ℤ × ℤ} (hv : IsPrimitive v) :
-    A • mk v hv = mk (smulVec A v) (isPrimitive_smulVec (Matrix.isUnits_det_units A) hv) :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.smul_mk (A : GL (Fin 2) ℤ) {v : ℤ × ℤ} (hv : ThreeManifold.GraphManifold.Seifert.DehnFilling.IsPrimitive v) :
+    A • ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.mk v hv = ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.mk (ThreeManifold.GraphManifold.Seifert.DehnFilling.smulVec A v) (ThreeManifold.GraphManifold.Seifert.isPrimitive_smulVec (Matrix.isUnits_det_units A) hv) :=
   rfl
 
-theorem delta_smul (A : GL (Fin 2) ℤ) (a b : PrimitiveSlope) :
-    delta (A • a) (A • b) = delta a b := by
-  induction a using ind with | h v hv => ?_
-  induction b using ind with | h w hw => ?_
-  rw [smul_mk, smul_mk, delta_mk, delta_mk, slopeDet_smulVec, Int.natAbs_mul,
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_smul (A : GL (Fin 2) ℤ) (a b : ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope) :
+    ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta (A • a) (A • b) = ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta a b := by
+  induction a using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h v hv => ?_
+  induction b using ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.ind with | h w hw => ?_
+  rw [ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.smul_mk, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.smul_mk, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk, ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.delta_mk, slopeDet_smulVec, Int.natAbs_mul,
     Int.isUnit_iff_natAbs_eq.mp (Matrix.isUnits_det_units A), one_mul]
 
-@[expose] def unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) : GL (Fin 2) ℤ :=
+@[expose] def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) : GL (Fin 2) ℤ :=
   Matrix.nonsingInvUnit A (Int.isUnit_iff.mpr hA)
 
-theorem val_unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) :
-    (unitOfDet A hA : Matrix (Fin 2) (Fin 2) ℤ) = A :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.val_unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) :
+    (ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.unitOfDet A hA : Matrix (Fin 2) (Fin 2) ℤ) = A :=
   rfl
 
 end PrimitiveSlope
 
 theorem primitiveFillingCorrection_square
     (φ φ' ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) (t : Torus) :
-    φ' (primitiveFillingCorrection φ φ' ψ t) = ψ (φ t) :=
+    φ' (ThreeManifold.GraphManifold.Seifert.DehnFilling.primitiveFillingCorrection φ φ' ψ t) = ψ (φ t) :=
   φ'.apply_symm_apply (ψ (φ t))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.FundamentalGroup
 
 
 namespace DifferentialGeometry.Topology
 
 open CategoryTheory
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 
 private theorem fundamentalGroup_map_mulEquivOfPath {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (f : C(X, Y)) {x y : X} (γ : Path x y)
@@ -176,7 +175,7 @@ private theorem injective_fundamentalGroup_map_iff {X Y : Type*} [TopologicalSpa
 theorem torusAut_eq_of_torusMapMatrix_eq {f g : C(Torus, Torus)}
     (h : torusMapMatrix f = torusMapMatrix g) : torusAut f = torusAut g := by
   refine MonoidHom.ext fun a => torusCoordinates.injective (Multiplicative.toAdd.injective ?_)
-  rw [← torusMapMatrix_mulVec, ← torusMapMatrix_mulVec, h]
+  rw [← DifferentialGeometry.Topology.FundamentalGroup.torusMapMatrix_mulVec, ← DifferentialGeometry.Topology.FundamentalGroup.torusMapMatrix_mulVec, h]
 
 private theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
     (h : (torusMapMatrix f).det ≠ 0) : Function.Injective (torusAut f) := by
@@ -203,8 +202,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.FundamentalGroup
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 open Multiplicative
 
 theorem toAdd_torusCoordinates (g : FundamentalGroup Torus torusBase) :
@@ -300,10 +298,10 @@ private theorem torusAut_mul_apply (F G : C(Torus, Torus))
     torusAut (F * G) a = torusAut F a * torusAut G a := by
   let β := PathConnectedSpace.somePath torusBase ((F * G) torusBase)
   have hF : torusAut F = torusAut ((mulRightMapAux (G torusBase)).comp F) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy_aux (mulRightHomotopyAux _), torusAut_id,
+    rw [ThreeManifold.GraphManifold.Seifert.torusAut_comp, torusAut_eq_of_homotopy_aux (mulRightHomotopyAux _), ThreeManifold.GraphManifold.Seifert.torusAut_id,
       MonoidHom.id_comp]
   have hG : torusAut G = torusAut ((mulLeftMapAux (F torusBase)).comp G) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy_aux (mulLeftHomotopyAux _), torusAut_id,
+    rw [ThreeManifold.GraphManifold.Seifert.torusAut_comp, torusAut_eq_of_homotopy_aux (mulLeftHomotopyAux _), ThreeManifold.GraphManifold.Seifert.torusAut_id,
       MonoidHom.id_comp]
   rw [hF, hG, torusAut_eq (F * G) β, torusAut_eq ((mulRightMapAux _).comp F) β,
     torusAut_eq ((mulLeftMapAux _).comp G) β]

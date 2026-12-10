@@ -13,12 +13,12 @@ open Set Metric Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.CloudManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-namespace CloudManifold
+
 
 variable {k Kj : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
@@ -43,6 +43,6 @@ theorem kernel (O : CloudManifold k Kj ε cw S T r P) (Q : Submodule ℝ H)
   rw [adjustmentMap_apply, map_add, map_smul, map_sub, hP _ hz, hJQ z hJz, hJz]
   simp
 
-end CloudManifold
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.CloudManifold

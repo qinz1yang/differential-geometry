@@ -16,10 +16,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,10 +27,10 @@ namespace BoundaryStage
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -50,7 +49,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace CornerCusp
+
 
 theorem surjective_cuspFn_height_at_corner
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -85,10 +84,10 @@ theorem surjective_cuspFn_height_at_corner
         40 * chainBoundaryV C.toChain.E i q) p v,
         mvfderiv W.model C.toChain.heightRatio p v) := by
   have hspec := C.coreSpec_on_chain hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm hrd hrd4 hrdc hprem hθ
-  have hdisk := CornerZero.edgeDisk_subset_edgeFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er
+  have hdisk := BoundaryCircle.edgeDisk_subset_edgeFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er
     (ℓ := Sum.inr (Sum.inl i)) hpX hpM hpi
-  obtain ⟨P, hP, hfP, hGP⟩ := CornerDiskPlane.exists_edgeDiskPlane (C := C) WF hpX
-  obtain ⟨hus, hvs⟩ := BoundaryStageChainWithBounds.contMDiff_chainBoundaryU_chainBoundaryV C hmap hcore htr hztm i
+  obtain ⟨P, hP, hfP, hGP⟩ := BoundaryCircle.exists_edgeDiskPlane (C := C) WF hpX
+  obtain ⟨hus, hvs⟩ := FacesLabelsLayer.BoundaryStageChainWithBounds.contMDiff_chainBoundaryU_chainBoundaryV C hmap hcore htr hztm i
   have hGs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun q => chainBoundaryU C.toChain.E i q -
       40 * chainBoundaryV C.toChain.E i q) := hus.sub (contMDiff_const.mul hvs)
   have hzero : ∀ q ∈ C.toChain.cuspFront i, chainBoundaryU C.toChain.E i q -
@@ -104,7 +103,7 @@ theorem surjective_cuspFn_height_at_corner
     apply hspec.defining_differential_ne_zero i p hpi
     ext v
     exact congrArg (fun L => L v) h
-  exact CornerIndependence.surjective_faceFun_height_of_plane (C := C) (Bs.source_one_subset_edgeParent hpX) hT _ hFn
+  exact BoundaryCircle.surjective_faceFun_height_of_plane (C := C) (Bs.source_one_subset_edgeParent hpX) hT _ hFn
     P hP hFP hfP
 
 
@@ -161,7 +160,7 @@ theorem cuspCorner_localData
     intro f hf
     rw [mem_circleLabelsAt] at hf
     rcases f with ℓ | u
-    · exact Or.inl (congrArg Sum.inl (CornerLabels.horizontalLabel_unique_of_mem_image C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc
+    · exact Or.inl (congrArg Sum.inl (BoundaryStage.horizontalLabel_unique_of_mem_image C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc
         hprem hθ Kc hrem hsat hy (ℓ₁ := ℓ) (ℓ₂ := Sum.inr (Sum.inl i)) hf hi))
     · exact Or.inr rfl
   have hiL : (Sum.inl (Sum.inr (Sum.inl i)) : CircleFaceLabel Kc) ∈ circleLabelsAt Kc y :=
@@ -199,7 +198,7 @@ theorem cuspCorner_localData
       ⋂ j : {j : Fin P.cusp.count // j ≠ i}, (C.toChain.cuspCore j.1)ᶜ := by
     intro x hx
     refine ⟨mem_iInter.mpr fun k hxk => ?_, mem_iInter.mpr fun j hxj => ?_⟩
-    · exact Set.disjoint_left.mp (BoundaryStageChainWithBounds.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm hrd hrd4 hrdc hprem hθ
+    · exact Set.disjoint_left.mp (BoundaryStage.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm hrd hrd4 hrdc hprem hθ
         i k) (hfC hx) hxk
     · exact Set.disjoint_left.mp (hspec.pairwise_disjoint i j.1 (Ne.symm j.2)) (hfC hx) hxj
   have hSc : IsClosed Kc.piece := by
@@ -215,12 +214,12 @@ theorem cuspCorner_localData
   have hfU₄ : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.edgeParent := fun q hq =>
     Bs.source_one_subset_edgeParent (hV hq).1.2
   have hFT : ∀ q ∈ Bs.fibre 0 y, C.toChain.heightRatio q = 4 * Δ := fun q hq => (hV hq).2
-  have hcomp' : ∀ z, cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z) =
+  have hcomp' : ∀ z, BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z) =
       40 * chainBoundaryV C.toChain.E i z - chainBoundaryU C.toChain.E i z :=
-    CuspLocalModel.cuspRatio_comp (C := C) h0 i
-  have hcompT : ∀ z, 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z) =
-      4 * Δ - C.toChain.heightRatio z := fun z => by rw [VerticalLocalModel.circleHeight_comp (C := C) h0]
-  obtain ⟨hus, hvs⟩ := BoundaryStageChainWithBounds.contMDiff_chainBoundaryU_chainBoundaryV C hmap hcore htr hztm i
+    BoundaryCircle.cuspRatio_comp (C := C) h0 i
+  have hcompT : ∀ z, 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z) =
+      4 * Δ - C.toChain.heightRatio z := fun z => by rw [BoundaryCircle.circleHeight_comp (C := C) h0]
+  obtain ⟨hus, hvs⟩ := FacesLabelsLayer.BoundaryStageChainWithBounds.contMDiff_chainBoundaryU_chainBoundaryV C hmap hcore htr hztm i
   set g : W.Carrier → ℝ := fun q => chainBoundaryU C.toChain.E i q -
     40 * chainBoundaryV C.toChain.E i q with hgdef
   have hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g := hus.sub (contMDiff_const.mul hvs)
@@ -235,7 +234,7 @@ theorem cuspCorner_localData
     interior_subset (s := {x | chainBoundaryV C.toChain.E i x = 1}) hx.1.1.1.2
   have hUM' : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 40 * chainBoundaryV C.toChain.E i p ≤
       chainBoundaryU C.toChain.E i p} ∩ U := by
-    refine BoundaryStageChainWithBounds.M₁_inter_open_cusp C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm hrd hrd4 hrdc hprem hθ i hUo ?_ ?_ ?_ hv1
+    refine BoundaryStage.M₁_inter_open_cusp C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm hrd hrd4 hrdc hprem hθ i hUo ?_ ?_ ?_ hv1
     · intro k
       exact Set.disjoint_left.mpr fun x hx => mem_iInter.mp hx.1.1.2.1 k
     · intro j hji
@@ -261,44 +260,44 @@ theorem cuspCorner_localData
       hT
   have hdesc : ∀ q ∈ Bs.source 0, q ∈ U →
       (q ∈ Kc.remainder ↔ 0 ≤ g q ∧ 4 * Δ ≤ C.toChain.heightRatio q) :=
-    fun q hqX hqU => remainder_inter_eq_corner_gen WF Kc hgs hUo (fun x hx => hx.2)
+    fun q hqX hqU => BoundaryCircle.remainder_inter_eq_corner_gen WF Kc hgs hUo (fun x hx => hx.2)
       (Set.disjoint_left.mpr fun x hx => hx.1.2) hUM hcorner hqX hqU
   let φ : CircleFaceLabel Kc → BoundaryAmbient BI (Fin P.cusp.count) → ℝ :=
-    fun f => Sum.elim (fun _ x => cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i x) (fun _ x => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) x) f
+    fun f => Sum.elim (fun _ x => BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i x) (fun _ x => 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) x) f
   refine ⟨U, {x | scaleMarker M Bscale F P x ≠ 0}, φ, hUo,
     fun q hq => ⟨⟨⟨⟨hfU₁ (hi hq), hfU₂ (hi hq)⟩, hfU₃ (hi hq)⟩, hfS q hq⟩, hfU₄ q hq⟩,
     isOpen_ne_fun (scaleMarker M Bscale F P).continuous continuous_const, ?_, ?_, ?_, ?_, ?_⟩
   · change scaleMarker M Bscale F P y ≠ 0
     rw [← hp₀y, Chain.stageMap_zero_eq_E C.toChain h0]
-    exact (BoundaryStageChainWithBounds.scale_pos C hmap hcore h1 h2 p₀).2.2.ne'
+    exact (CuspZeroLayer.BoundaryStageChainWithBounds.scale_pos C hmap hcore h1 h2 p₀).2.2.ne'
   · intro f hf
     rcases hL f hf with rfl | rfl
     · refine ⟨(contDiff_cuspRatio i).contDiffOn, ?_⟩
-      change cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i y = 0
+      change BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i y = 0
       rw [← hp₀y, hcomp']
       have h := (hi hp₀).2
       change chainBoundaryU C.toChain.E i p₀ = 40 * chainBoundaryV C.toChain.E i p₀
         at h
       linarith
     · refine ⟨contDiffOn_const.sub contDiffOn_circleHeight, ?_⟩
-      change 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) y = 0
+      change 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) y = 0
       rw [← hp₀y, hcompT, hFT p₀ hp₀, sub_self]
   · rintro q ⟨hqX, hqU⟩
     rw [hdesc q hqX hqU]
     constructor
     · rintro ⟨h0, hT⟩ f hf
       rcases hL f hf with rfl | rfl
-      · change cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) ≤ 0
+      · change BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) ≤ 0
         rw [hcomp']
         have : 0 ≤ g q := h0
         simp only [hgdef] at this
         linarith
-      · change 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0
+      · change 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0
         rw [hcompT]
         linarith
     · intro h
-      have h1 : cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) ≤ 0 := h _ hiL
-      have h2 : 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
+      have h1 : BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) ≤ 0 := h _ hiL
+      have h2 : 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
       rw [hcomp'] at h1
       rw [hcompT] at h2
       refine ⟨?_, by linarith⟩
@@ -309,14 +308,14 @@ theorem cuspCorner_localData
     · have hv := hv1 q hqU
       change (9 / 10 ≤ chainBoundaryV C.toChain.E i q ∧
           chainBoundaryU C.toChain.E i q = 40 * chainBoundaryV C.toChain.E i q) ↔
-        cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) = 0
+        BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 q) = 0
       rw [hcomp', hv]
       constructor
       · rintro ⟨-, h⟩
         linarith
       · intro h
         exact ⟨by norm_num, by linarith⟩
-    · change q ∈ Kc.verticalFace ↔ 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) = 0
+    · change q ∈ Kc.verticalFace ↔ 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) = 0
       rw [hcompT, sub_eq_zero]
       constructor
       · intro hqV
@@ -331,10 +330,10 @@ theorem cuspCorner_localData
       hqX₂ (hfibM hq) (hi hq) (hFT q hq)
     have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio q :=
       (C.heightRatio_contMDiff hmap hcore h1 h2 htr hztm q).mdifferentiableAt (by simp)
-    have hd1 : ∀ v, mvfderiv W.model (fun z => cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) q v =
+    have hd1 : ∀ v, mvfderiv W.model (fun z => BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) q v =
         -mvfderiv W.model g q v := by
       intro v
-      rw [show (fun z => cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) = -g from by
+      rw [show (fun z => BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) = -g from by
         funext z
         rw [hcomp']
         simp only [hgdef, Pi.neg_apply]
@@ -343,10 +342,10 @@ theorem cuspCorner_localData
       rw [mfderiv_neg]
       rfl
     have hd2 : ∀ v, mvfderiv W.model
-        (fun z => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) q v =
+        (fun z => 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) q v =
         -mvfderiv W.model C.toChain.heightRatio q v := by
       intro v
-      rw [show (fun z => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) =
+      rw [show (fun z => 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) =
           (fun _ => 4 * Δ) - C.toChain.heightRatio from funext hcompT,
         mvfderiv_sub mdifferentiableAt_const hTd, mvfderiv_const, zero_sub]
       rfl
@@ -357,14 +356,14 @@ theorem cuspCorner_localData
     refine ⟨v, funext fun f => ?_⟩
     obtain ⟨f, hf⟩ := f
     rcases hL f hf with rfl | rfl
-    · change mvfderiv W.model (fun z => cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) q v = _
+    · change mvfderiv W.model (fun z => BoundaryCircle.cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i (C.toChain.stageMap 0 z)) q v = _
       rw [hd1, hv1', neg_neg]
     · change mvfderiv W.model
-        (fun z => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) q v = _
+        (fun z => 4 * Δ - BoundaryCircle.circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) q v = _
       rw [hd2, hv2', neg_neg]
 
 
-end CornerCusp
+
 
 end BoundaryStage
 

@@ -13,7 +13,8 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -23,7 +24,7 @@ open scoped _root_.Manifold ContDiff NNReal
 universe u
 
 theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (x : ∀ n, (G n).terminalRegularOpen)
@@ -31,8 +32,8 @@ theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
     (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
     (U : ∀ n, Set (P n).Carrier)
     (hgradient : ∀ n, ∀ y ∈ U n, ∀ t ∈ Ioo (a n) (s n),
-      q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
+      q n < (G n).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
           Real.sqrt ((G n).flow.scalar t y) *
             Real.sqrt (((G n).flow.metric t).inner y v v))
     (hU : ∀ n, ∀ᶠ t in 𝓝[<] s n, riemannianBallOf ((G n).flow.metric t) (x n).val
@@ -94,7 +95,7 @@ theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
   apply ((L n).isCompact_scalar_sublevel (A * Q n)).of_isClosed_subset
   · exact isClosed_le (by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist _ (x n))
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ (x n))
       continuous_const
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
@@ -102,7 +103,7 @@ theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_terminal_scalar_level_minimizers
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (p z : ∀ n, (G n).terminalRegularOpen)
@@ -120,7 +121,7 @@ private theorem exists_terminal_scalar_level_minimizers
       ∀ n,
         let ell := (riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (p n) (y n)).toReal
         gamma n 0 = p n ∧ gamma n ell = y n ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (gamma n) (Icc 0 ell) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (gamma n) (Icc 0 ell) ∧
         (∀ t ∈ Ico 0 ell, metricScalarAt (L n).metric (gamma n t) / Q n < A n) ∧
         (∀ t ∈ Icc 0 ell, metricScalarAt (L n).metric (gamma n t) / Q n ≤ A n) ∧
         ∀ t ∈ Icc 0 ell, ∀ u ∈ Icc 0 ell,
@@ -153,7 +154,7 @@ private theorem exists_terminal_scalar_level_minimizers
     fun n => ⟨hzero n, hend n, hsmooth n, hbelow n, hbound n, hdist n⟩⟩
 
 theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_limit
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (p z : ∀ n, (G n).terminalRegularOpen)
@@ -180,7 +181,7 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_
         (∀ n, ENNReal.ofReal (ell n) ≤ riemannianEDistOf
           (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) (z (ind n))) ∧
         (∀ n, gamma n 0 = p (ind n) ∧ gamma n (ell n) = y n) ∧
-        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (gamma n) (Icc 0 (ell n))) ∧
+        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (gamma n) (Icc 0 (ell n))) ∧
         (∀ n, ∀ t ∈ Ico 0 (ell n),
           metricScalarAt (L (ind n)).metric (gamma n t) / Q (ind n) < A n) ∧
         (∀ n, ∀ t ∈ Icc 0 (ell n),
@@ -258,4 +259,4 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_
   · exact fun n => (hsegments n).2.2.2.2.1
   · exact fun n => (hsegments n).2.2.2.2.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

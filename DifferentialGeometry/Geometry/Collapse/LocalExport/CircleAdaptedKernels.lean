@@ -30,6 +30,8 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualP
 public import DifferentialGeometry.Geometry.Metric.Scaling.Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -40,9 +42,9 @@ open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +53,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Transport
 
@@ -156,7 +158,7 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
   have htests' := rescaled_rankTwo_tests_original (I := I) g hEnorm
     (c := (201 : ℝ)) (A := 200) (by norm_num) (by norm_num) F ηc
     (ε := ε) (R := R) htests
-  exact rescaled_rankTwo_tests_at_scale (I := I) (c := (201 : ℝ)) (A := 200)
+  exact DifferentialGeometry.Geometry.Metric.Scaling.rescaled_rankTwo_tests_at_scale (I := I) (c := (201 : ℝ)) (A := 200)
     g hEnorm F ηc (ε := ε) (R := R) htests' hder
 end Transport
 
@@ -174,7 +176,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
         (Y : Type w) [MetricSpace Y] (q : M) (a : Y),
       ∀ {β : ℝ}, β ≤ β₀ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200) ∧ η q = 0 ∧
         (∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x)) ∧
         LipschitzOnWith (Real.toNNReal (1 + γ)) η (ball q 200) ∧
@@ -222,11 +224,11 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let original := F.toFun
   let Fc := F.recenterRescale q (by norm_num : (0 : ℝ) < (201 : ℝ)⁻¹)
     hbudget hνone hdomain
-  let e := rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
+  let e := DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
   have hbase : e (F.toFun q) = WithLp.toLp 2 ((0 : ℝ²), a) := by
     rw [F.basepoint]
     dsimp only [e]
-    rw [rescaleProdIsometryEquiv_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
     simp
   let F' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ² × Y))
     (WithLp 2 (ℝ² × Y)) (m.rescale (201 : ℝ)⁻¹ (by norm_num))
@@ -249,9 +251,9 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   have hF' (x : M) : F'.toFun x =
       WithLp.toLp 2 ((201 : ℝ)⁻¹ • (original x).fst, (original x).snd) := by
     simp only [F', KleinerLottApprox.mapTargetIsometryAt_apply, e,
-      rescaleProdIsometryEquiv_apply]
+      DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
     rfl
-  have hscaled : ∀ y ∈ ball q ν⁻¹, SectionalBoundedBelowAt gc y (-ν ^ 2) := by
+  have hscaled : ∀ y ∈ ball q ν⁻¹, Comparison.SectionalBoundedBelowAt gc y (-ν ^ 2) := by
     intro y hy
     have hball : y ∈ @ball M m.toPseudoMetricSpace q β⁻¹ := by
       change (201 : ℝ)⁻¹ * @dist M m.toDist y q < ν⁻¹ at hy
@@ -259,8 +261,8 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       rw [he] at hy
       change @dist M m.toDist y q < β⁻¹
       linarith [inv_pos.mpr hβp]
-    apply (SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
-    apply SectionalBoundedBelowAt.mono (hsec y hball)
+    apply (Comparison.SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
+    apply Comparison.SectionalBoundedBelowAt.mono (hsec y hball)
     dsimp [ν]
     nlinarith [sq_nonneg β]
   obtain ⟨ηc, hc, hzero, hrank, hlip, hclose, himage, hcover, htests⟩ :=
@@ -357,10 +359,10 @@ theorem exists_circleChart_with_tests :
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
           eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ → KleinerLottApprox q c σ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ ch : CircleChart I M, ch.center = q ∧ (∀ x ∈ ball q 2, ‖ch.coord x‖ ≤ 8) ∧
         LipschitzOnWith (Real.toNNReal (1 + γ)) ch.coord (ball q 200) ∧
         (∀ x ∈ ball q 200, ‖ch.coord x - (F.toFun x).fst‖ < γ) ∧

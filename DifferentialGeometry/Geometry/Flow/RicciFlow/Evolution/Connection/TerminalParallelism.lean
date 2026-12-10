@@ -10,9 +10,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem leviCivitaConnection_eq_zero_right_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B KShi : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -29,7 +29,7 @@ theorem leviCivitaConnection_eq_zero_right_endpoint
     {U : Set E} (hU : IsOpen U) (hUchart : U ⊆ interior (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
     (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi)
+    (hShi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi)
     {x : M} (hx : x ∈ K) (hxU : extChartAt I α x ∈ U)
     {X : ∀ y : M, TangentSpace I y} (hX : MDiffAt (T% X) x)
     (hparallel : ∀ᶠ t in 𝓝[Ioo a b] b,
@@ -39,7 +39,7 @@ theorem leviCivitaConnection_eq_zero_right_endpoint
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source, extChartAt_source]
     exact hchart hx
-  apply leviCivitaConnection_eq_zero_of_tendsto_chartChristoffel
+  apply DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.leviCivitaConnection_eq_zero_of_tendsto_chartChristoffel
     (fun t => S.metric t) (S.metric b) α hxgood hX _ hparallel v
   intro i j k
   exact (tendstoUniformlyOn_chartChristoffel_right_endpoint S hS R α hab hcarrier

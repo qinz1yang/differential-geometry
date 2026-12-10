@@ -122,7 +122,7 @@ theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective_mfderiv
       𝓝 (c z) :=
     inter_mem hevent (hV.mem_nhds hczV)
   obtain ⟨W, hWsub, hW, hczW⟩ := mem_nhds_iff.mp hgood
-  refine DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates c d hW hzc hczW
+  refine DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_coordinates c d hW hzc hczW
     (fun w hw => (hWsub hw).2.2.2) ?_ ?_
   · exact hK.mono (fun _ hw => (hWsub hw).2)
   · intro w hw
@@ -173,7 +173,7 @@ theorem isLocalDiffeomorphAt_uncutCoreInclusion (C : ConnectedComponents M.Carri
       ((uncutCoreInclusion E C hC z : E.tubes.core) : M.Carrier)) =ᶠ[𝓝 y]
       (uncutCoreInclusion E C hC) :=
     hcont.eventually hg.localInverse_eventuallyEq_left
-  exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm hpre
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm hpre
 
 theorem isLocalDiffeomorphAt_coreInclusion (C : ConnectedComponents M.Carrier)
     (hC : E.cutIndices C = ∅) (y : (M.component C).Carrier) :

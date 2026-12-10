@@ -12,11 +12,13 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hscal_sameSlab_of_isTracedRegion {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier} {R : ℕ → ℝ}
@@ -59,7 +61,7 @@ theorem exists_hscal_of_isTracedRegion_of_crossEvent {Hs : ℕ → ObservedHisto
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -82,7 +84,7 @@ theorem exists_hscal_of_isTracedRegion_of_crossEvent {Hs : ℕ → ObservedHisto
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -101,6 +103,6 @@ theorem exists_hscal_of_isTracedRegion_of_crossEvent {Hs : ℕ → ObservedHisto
   · exact mul_le_mul_of_nonneg_right (le_max_left _ _) hRn.le
   · exact mul_le_mul_of_nonneg_right (le_max_right _ _) hRn.le
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

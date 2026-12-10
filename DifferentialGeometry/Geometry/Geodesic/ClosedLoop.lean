@@ -7,22 +7,24 @@ public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 public import Mathlib.Analysis.Calculus.MeanValue
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Bundle Set
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem inner_velocity_const_of_isGeodesic (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic (I := I) g γ) (s : ℝ) :
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : Equation.IsGeodesic (I := I) g γ) (s : ℝ) :
     g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) =
       g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) := by
   have hd : ∀ x, HasDerivAt (fun y => g.inner (γ y) (mfderiv 𝓘(ℝ, ℝ) I γ y 1)
@@ -72,7 +74,7 @@ protected theorem isLocallyConstant_of_mfderiv_eq_zero [IsManifold I 1 M] {f : �
   exact e.injOn hr.1 hxU hr.2
 
 theorem loop_velocity_ne_zero_of_isEmbedding (g : SmoothRiemannianMetric I M) (loop : freeLoop M)
-    (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift loop)) (hgeo : IsGeodesic (I := I) g (loopLift loop))
+    (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift loop)) (hgeo : Equation.IsGeodesic (I := I) g (loopLift loop))
     (hemb : Topology.IsEmbedding loop) (s : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) s 1 ≠ 0 := by
   intro h0
@@ -88,7 +90,7 @@ theorem loop_velocity_ne_zero_of_isEmbedding (g : SmoothRiemannianMetric I M) (l
     exact (g.pos _ _ hne).ne' (hq0 x)
   have hzero : ∀ x, mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) x = 0 := fun x =>
     ContinuousLinearMap.ext_ring (hvel x)
-  have hloc := DifferentialGeometry.Geometry.Riemannian.Geodesic.isLocallyConstant_of_mfderiv_eq_zero
+  have hloc := DifferentialGeometry.Geometry.Geodesic.isLocallyConstant_of_mfderiv_eq_zero
     (fun x => (hs x).mdifferentiableAt (by simp)) hzero
   have heq : loopLift loop 0 = loopLift loop (1 / 2) := hloc.apply_eq_of_isPreconnected
     isPreconnected_univ (mem_univ _) (mem_univ _)
@@ -102,4 +104,4 @@ theorem loop_velocity_ne_zero_of_isEmbedding (g : SmoothRiemannianMetric I M) (l
   · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hn0
     linarith
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

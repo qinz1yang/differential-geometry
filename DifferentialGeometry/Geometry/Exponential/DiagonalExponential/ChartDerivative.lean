@@ -10,14 +10,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section FrameLaunch
 
@@ -64,15 +63,15 @@ omit [T2Space (TangentBundle I M)] in
 theorem tangentChartExp_apply (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (p : M) (z : E × E) :
     tangentChartExp (I := I) g hEnorm p z =
-      extChartAt I p (expMapIntrinsic (I := I) g hEnorm
+      extChartAt I p (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm
         ((extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm z).proj
         ((extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm z).snd) := by
   have hzero : diagExp (I := I) g hEnorm
       (⟨p, (0 : E)⟩ : TangentBundle I M) = (p, p) := by
-    rw [diagExp_apply]
+    rw [Variation.diagExp_apply]
     exact Prod.ext rfl (expMapIntrinsic_zero (I := I) g hEnorm p)
   simp only [tangentChartExp, writtenInExtChartAt, Function.comp_apply,
-    hzero, extChartAt_prod, PartialEquiv.prod_coe, diagExp_apply]
+    hzero, extChartAt_prod, PartialEquiv.prod_coe, Variation.diagExp_apply]
 
 theorem tangentChartExp_hasFDerivAt_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (p : M) :
@@ -119,6 +118,6 @@ theorem tangentChartExp_frameLaunch_hasFDerivAt_zero
   intro z
   rfl
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
 end

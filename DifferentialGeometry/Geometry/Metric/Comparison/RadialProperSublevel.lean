@@ -50,7 +50,7 @@ end Kernel
 
 section Binding
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -58,8 +58,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem mfderiv_ne_zero_of_gradientFun (g : SmoothRiemannianMetric I M) {η : M → ℝ}
@@ -112,7 +112,7 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
               (modelWithCornersEuclideanHalfSpace (m + 1)).IsBoundaryPoint x ↔
                 f x.1 = t) := by
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ)
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
@@ -154,7 +154,7 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
   have hsetlt : {x | f x < t} = {x | η x < t} := Set.ext hlt
   have hint : interior {x | η x ≤ t} = {x | η x < t} := by
     rw [← hsetle, ← hsetlt]
-    exact DifferentialGeometry.Topology.Morse.interior_sublevel_eq_lt_sublevel f t hf hreg
+    exact DifferentialGeometry.Topology.Manifold.interior_sublevel_eq_lt_sublevel f t hf hreg
   have hclosed : IsClosed {x | η x ≤ t} := isClosed_le hη continuous_const
   have hAt : {x | η x ≤ t} = η ⁻¹' Icc (-e) t := by
     ext x
@@ -163,7 +163,7 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
     simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
     exact ⟨fun hx => ⟨by linarith, hx⟩, fun hx => hx.2⟩
   refine ⟨hAt ▸ isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc, hint, ?_, f, hf, hsetle,
-    ⟨O, hOo, hlevelK.trans hKO, hEq⟩, hreg, DifferentialGeometry.Topology.Morse.exists_isManifold_sublevel f t hf hreg⟩
+    ⟨O, hOo, hlevelK.trans hKO, hEq⟩, hreg, DifferentialGeometry.Topology.Manifold.exists_isManifold_sublevel f t hf hreg⟩
   rw [frontier, hclosed.closure_eq, hint]
   ext x
   simp only [Set.mem_sdiff, mem_ofPred_eq, not_lt]

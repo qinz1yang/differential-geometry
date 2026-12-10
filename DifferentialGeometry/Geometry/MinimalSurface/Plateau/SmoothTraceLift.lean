@@ -66,7 +66,7 @@ omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem SmoothDiskExtension.deriv_ne_zero_of_boundary_rank {γ : freeLoop M}
     {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace u = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))

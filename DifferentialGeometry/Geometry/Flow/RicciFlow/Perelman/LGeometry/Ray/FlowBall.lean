@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,15 +24,15 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_lRegularizedSpeedSq_le :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
           IsSolutionOn (I := I) S D →
-          ∀ {time : RealTimeInterval.FlowTime D}
-            (B : FlowMetricBall S time),
+          ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+            (B : Noncollapsing.FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc
@@ -55,7 +54,7 @@ theorem exists_pos_lRegularizedSpeedSq_le :
                       (lRegularizedSpeedSq S (time : Real)
                         (lRegularizedCurve S D (time : Real) B.center Z) 0 + 1) := by
   obtain ⟨theta, A, htheta, hthetaOne, hA, hgrad⟩ :=
-    FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
+    Noncollapsing.FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
   refine ⟨theta, htheta, hthetaOne, ?_⟩
   intro rho hrho
   let n : Real := Module.finrank Real E
@@ -156,7 +155,7 @@ theorem exists_pos_lRegularizedSpeedSq_le :
         hgrad hS B hB hreg hcomplete ((time : Real) - q ^ 2)
           (htimeGrad q hqI)
           (lRegularizedCurve S D (time : Real) B.center Z q)
-          (lVelocity (I := I) (lRegularizedCurve S D (time : Real) B.center Z) q)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D (time : Real) B.center Z) q)
           (hpoint q hqS))
     (fun q hq ↦ by
       have hqI := hsub hq
@@ -325,10 +324,10 @@ private theorem reach_small {t eps r : Real} (ht : 0 < t) (heps : 0 < eps)
   nlinarith only [htSq, hscalePos]
 
 private theorem edist_move_lt
-    [NeZero (Module.finrank Real E)] {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    [NeZero (Module.finrank Real E)] {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     (hreg : Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular)
     (hcompleteT :
       RiemannianMetricComplete (I := I) (S.metric (time : Real)))
@@ -414,7 +413,7 @@ private theorem edist_move_lt
         rw [ENNReal.ofReal_mul hPpos.le]
       _ < ENNReal.ofReal B.radius :=
         (ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 hPr
-  have hdist := FlowMetricBall.riemannianEDistOf_le_exp_mul (I := I)
+  have hdist := Noncollapsing.FlowMetricBall.riemannianEDistOf_le_exp_mul (I := I)
     (s := (time : Real) - q ^ 2) (t := (time : Real)) hS B hB
     (sub_le_self _ (sq_nonneg q)) (fun t ht => hregSmall ⟨ht.1, ht.2.le⟩) hstB hcompleteT
     (x := x) (by simpa only [P, n] using hxP)
@@ -432,15 +431,15 @@ private theorem edist_move_lt
       (ENNReal.ofReal_lt_ofReal_iff (by
         nlinarith only [B.radius_pos])).2 hPr16
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_lRegularizedCurve_mem_ball :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
           IsSolutionOn (I := I) S D →
-          ∀ {time : RealTimeInterval.FlowTime D}
-            (B : FlowMetricBall S time),
+          ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+            (B : Noncollapsing.FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc
@@ -491,7 +490,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
       exact Subsingleton.elim _ _
     have hspeed (s : ℝ) : lRegularizedSpeedSq S (time : ℝ) alpha s = 0 := by
       unfold lRegularizedSpeedSq
-      rw [hv (alpha s) (lVelocity (I := I) alpha s)]
+      rw [hv (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)]
       exact @InnerProductSpace.Core.inner_zero_left Real (TangentSpace I (alpha s))
         _ _ _ (@instCoreOfCore Real (TangentSpace I (alpha s)) _ _ _
           ((S.metric ((time : ℝ) - s ^ 2)).toRiemannianMetric.toCore
@@ -520,7 +519,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
   obtain ⟨theta, htheta, hthetaOne, hspeed⟩ :=
     exists_pos_lRegularizedSpeedSq_le (E := E) (I := I) (M := M)
   obtain ⟨epsM, hepsM, hmetric⟩ :=
-    FlowMetricBall.exists_pos_inner_exp_bounds_on_terminal_ball (E := E) (I := I) (M := M)
+    Noncollapsing.FlowMetricBall.exists_pos_inner_exp_bounds_on_terminal_ball (E := E) (I := I) (M := M)
   refine ⟨theta, htheta, hthetaOne, ?_⟩
   intro rho hrho
   obtain ⟨epsS, hepsS, hspeed'⟩ := hspeed rho hrho
@@ -706,15 +705,15 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
   have hsdom := lRegularizedDomain_segment S (time : Real) B.center Z hbdom hs.1 hs.2
   exact ⟨hsdom, hrange s hs, hKmove s hs (hrange s hs).le⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_lExp_mem_ball :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
           IsSolutionOn (I := I) S D →
-          ∀ {time : RealTimeInterval.FlowTime D}
-            (B : FlowMetricBall S time),
+          ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+            (B : Noncollapsing.FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc

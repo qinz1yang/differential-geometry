@@ -17,8 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,13 +31,13 @@ def rawTensorConnLap
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     TensorRSSpace r s I x :=
   ∑ i : Fin (Module.finrank ℝ E),
-    ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+    ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) T) x
         (smoothOrthoFrame (I := I) g x i x) -
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
         T x
         ((leviCivitaConnection (I := I) g).toFun
@@ -52,13 +51,13 @@ omit [BoundarylessManifold I M] in
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     rawTensorConnLap (I := I) g r s T x =
       ∑ i : Fin (Module.finrank ℝ E),
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i) T) x
             (smoothOrthoFrame (I := I) g x i x) -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
             T x
             ((leviCivitaConnection (I := I) g).toFun
@@ -73,7 +72,7 @@ theorem rawTensorConnLap_zero
     rawTensorConnLap (I := I) g r s
         (fun _ : M => (0 : TensorRSSpace r s I _)) x = 0 := by
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change rawBundleConnLap (I := I) g cov (0 : (x : M) → TensorRSSpace r s I x) x = 0
   exact rawBundleConnLap_zero (I := I) g cov x
 
@@ -93,14 +92,14 @@ theorem rawTensorConnLap_add
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T y)) x)
     (hcovT' : ∀ (x : M) (i : Fin (Module.finrank ℝ E)),
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T' y)) x)
     (x : M) :
@@ -108,7 +107,7 @@ theorem rawTensorConnLap_add
       rawTensorConnLap (I := I) g r s T x +
         rawTensorConnLap (I := I) g r s T' x := by
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change rawBundleConnLap (I := I) g cov (T + T') x =
     rawBundleConnLap (I := I) g cov T x + rawBundleConnLap (I := I) g cov T' x
   exact rawBundleConnLap_add (I := I) g cov hT hT' hcovT hcovT' x
@@ -126,14 +125,14 @@ theorem rawTensorConnLap_smul
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T y)) x)
     (x : M) :
     rawTensorConnLap (I := I) g r s (fun y => c • T y) x =
       c • rawTensorConnLap (I := I) g r s T x := by
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change rawBundleConnLap (I := I) g cov (fun y => c • T y) x =
     c • rawBundleConnLap (I := I) g cov T x
   exact rawBundleConnLap_smul (I := I) g cov c hT hcovT x
@@ -186,11 +185,11 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun w : M => TensorRSSpace r s I w) z
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T z)) x) :
     rawTensorConnLap (I := I) g r s T x = 0 := by
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change rawBundleConnLap (I := I) g cov T x = 0
   exact rawBundleConnLap_eq_zero_of_eventually_zero_of_mdifferentiableAt
     (I := I) g cov hU_open hxU hT_zero hT_diff_x hcovT_diff_x
@@ -208,7 +207,7 @@ theorem rawTensorConnLap_neg
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T y)) x)
     (x : M) :
@@ -249,11 +248,11 @@ private lemma rawTensorConnLap_covApply_mdiff_at
     MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g))
           B (fun y : M => T y) y)) x := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g) with hcov_def
   have hT_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -287,7 +286,7 @@ theorem rawTensorConnLap_congr_of_eventuallyEq
     rawTensorConnLap (I := I) g r s T x =
       rawTensorConnLap (I := I) g r s T' x := by
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   have hcov : ∀ᶠ y in 𝓝 x, cov.toFun T y = cov.toFun T' y := by
     filter_upwards [h.eventually_nhds] with y hy
     exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
@@ -354,7 +353,7 @@ theorem rawTensorConnLap_support_subset_tsupport
       tsupport (fun b : M => TensorRSSpace.toModel (T b)) := by
   let _ : NeZero (Module.finrank ℝ E) := inferInstance
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change Function.support
     (fun b : M => TensorRSSpace.toModel
       (rawBundleConnLap (I := I) g cov (fun y : M => T y) b)) ⊆
@@ -377,7 +376,7 @@ theorem rawTensorConnLap_hasCompactSupport
         (rawTensorConnLap (I := I) g r s (fun y : M => T y) b)) := by
   let _ : NeZero (Module.finrank ℝ E) := inferInstance
   classical
-  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  let cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   change HasCompactSupport (fun b : M =>
     TensorRSSpace.toModel (rawBundleConnLap (I := I) g cov (fun y : M => T y) b))
   exact rawBundleConnLap_hasCompactSupport (I := I) g cov T
@@ -391,7 +390,7 @@ end CompactSupport
 
 section BundledOperator
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable [CompleteSpace E]
 
@@ -558,12 +557,12 @@ noncomputable def rawTensorConnLapFixedFrame
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     TensorRSSpace r s I x :=
   ∑ i : Fin (Module.finrank ℝ E),
-    ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+    ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g))
           (B i) T) x (B i x) -
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
         T x
         ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x)))
@@ -577,12 +576,12 @@ omit [BoundarylessManifold I M] in
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     rawTensorConnLapFixedFrame (I := I) g r s B T x =
       ∑ i : Fin (Module.finrank ℝ E),
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
               (B i) T) x (B i x) -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
             T x
             ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x))) := rfl
@@ -613,7 +612,7 @@ private lemma rawTensorConnLap_fixedFrame_covApply_T_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) (B i) T y)) := by
   classical
   have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
@@ -626,10 +625,10 @@ private lemma rawTensorConnLap_fixedFrame_covApply_T_contMDiff
       ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) (B i) T y)) Set.univ :=
     covApply_contMDiffOn
-      (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)) (hB i) hT_plus
   intro b
   exact hOn.contMDiffAt (Filter.univ_mem)
@@ -650,12 +649,12 @@ private lemma rawTensorConnLap_fixedFrame_firstSummand_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) (B i) T) y (B i y))) := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g) with hcov_def
   have h1 : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -726,11 +725,11 @@ private lemma rawTensorConnLap_fixedFrame_secondSummand_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun T y
           ((leviCivitaConnection (I := I) g).toFun (B i) y (B i y)))) := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g) with hcov_def
   set W : Π b : M, TangentSpace I b :=
     fun y => (leviCivitaConnection (I := I) g).toFun (B i) y (B i y) with hW_def
@@ -778,11 +777,11 @@ theorem rawTensorConnLap_fixedFrame_contMDiff
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) (B i) T) y (B i y) -
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun T y
               ((leviCivitaConnection (I := I) g).toFun (B i) y (B i y)))) := by
     intro i
@@ -795,11 +794,11 @@ theorem rawTensorConnLap_fixedFrame_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (∑ i : Fin (Module.finrank ℝ E),
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) (B i) T) y (B i y) -
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun T y
               ((leviCivitaConnection (I := I) g).toFun (B i) y (B i y))))) := by
     refine ContMDiff.sum_section (s := Finset.univ) (fun i _ => ?_)
@@ -826,7 +825,7 @@ private lemma covRS_T_mdiff_at
       (fun b : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel r s ℝ E)
         (E := fun x : M => TangentSpace I x →L[ℝ]
           TensorRSSpace r s I x) b
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun T b)) y := by
   classical
   have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
@@ -838,12 +837,12 @@ private lemma covRS_T_mdiff_at
   have hcov_sec :
       ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
         (fun b : M => (⟨b,
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun T b⟩ :
           TotalSpace (E →L[ℝ] TensorRSModel r s ℝ E)
             (fun b : M => TangentSpace I b →L[ℝ] TensorRSSpace r s I b)))
         Set.univ :=
-    (TensorRSNabla.tensorRSCovariantDerivative_contMDiff
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative_contMDiff
       (I := I) (M := M) r s (leviCivitaConnection (I := I) g)).contMDiff.contMDiff
       (σ := T) hT_plus.contMDiffOn
   exact ((hcov_sec.contMDiffAt (Filter.univ_mem)).mdifferentiableAt (by simp))
@@ -863,7 +862,7 @@ private lemma covApply_covRS_X_T_mdiff_at
     MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) X T z)) y := by
   classical
   have hHom := covRS_T_mdiff_at (I := I) g r s hT_total y
@@ -883,18 +882,18 @@ theorem rawTensorConnLap_psi_tensorialAt_left
     {Y : Π b : M, TangentSpace I b} :
     TensorialAt I E
       (fun (X : Π b : M, TangentSpace I b) =>
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) X T) y (Y y) -
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun T y
           ((leviCivitaConnection (I := I) g).toFun X y (Y y)))
       y := by
   classical
   let cov_RS : CovariantDerivative I (TensorRSModel r s ℝ E)
       (fun b : M => TensorRSSpace r s I b) :=
-    TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+    TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   let cov_TM : CovariantDerivative I E (TangentSpace I : M → Type _) :=
     leviCivitaConnection (I := I) g
   have hApp : ∀ (X : Π b : M, TangentSpace I b),
@@ -940,18 +939,18 @@ theorem rawTensorConnLap_psi_tensorialAt_right
     {X : Π b : M, TangentSpace I b} :
     TensorialAt I E
       (fun (Y : Π b : M, TangentSpace I b) =>
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) X T) y (Y y) -
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)).toFun T y
           ((leviCivitaConnection (I := I) g).toFun X y (Y y)))
       y where
   smul := by
     intro f Y _hf _hY
     classical
-    set cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
+    set cov_RS := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
       (leviCivitaConnection (I := I) g) with hcovRS_def
     set cov_TM := leviCivitaConnection (I := I) g with hcovTM_def
     have h_smul_at : (f • Y : Π b : M, TangentSpace I b) y = f y • Y y := rfl
@@ -964,7 +963,7 @@ theorem rawTensorConnLap_psi_tensorialAt_right
   add := by
     intro Y Y' _hY _hY'
     classical
-    set cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
+    set cov_RS := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
       (leviCivitaConnection (I := I) g) with hcovRS_def
     set cov_TM := leviCivitaConnection (I := I) g with hcovTM_def
     have h_add_at : (Y + Y' : Π b : M, TangentSpace I b) y = Y y + Y' y := rfl
@@ -992,11 +991,11 @@ noncomputable def tensorHessianBilinAt
     (V' := (TangentSpace I : M → Type _))
     (A := TensorRSSpace r s I y)
     (Φ := fun (X Y : Π b : M, TangentSpace I b) =>
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)) X T) y (Y y) -
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun T y
         ((leviCivitaConnection (I := I) g).toFun X y (Y y)))
     y
@@ -1022,11 +1021,11 @@ theorem tensorHessianBilinAt_apply
       (fun z : M => TotalSpace.mk' E
         (E := fun w : M => TangentSpace I w) z (Y z)) y) :
     tensorHessianBilinAt g r s T hT_total y (X y) (Y y) =
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)) X T) y (Y y) -
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)).toFun T y
         ((leviCivitaConnection (I := I) g).toFun X y (Y y)) := by
   classical
@@ -1084,8 +1083,8 @@ theorem rawTensorConnLap_eq_frame_trace
       map_smul' := by intro c v; ext z; simp }
   have hframe : ∀ u : TangentSpace I y,
       (∑ i : Fin (Module.finrank ℝ E), g.inner y (C i) u • C i) = u :=
-    orthonormal_tangent_expansion (I := I) g y C hC_orthonormal
-  have hparse := parseval_family_sum_bilin_eq (I := I) g y
+    DifferentialGeometry.Geometry.Metric.OrthonormalFrame.orthonormal_tangent_expansion (I := I) g y C hC_orthonormal
+  have hparse := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq (I := I) g y
     (W := C) hframe (e := B) hB_orthonormal Cbil
   change (∑ i : Fin (Module.finrank ℝ E), Ψ (C i) (C i)) =
     ∑ i : Fin (Module.finrank ℝ E), Ψ (B i) (B i)
@@ -1121,11 +1120,11 @@ theorem rawTensorConnLap_eq_fixedFrame_of_orthonormal
       (fun i => B i y) hB_orth
   have h_summand_eq : ∀ i : Fin (Module.finrank ℝ E),
       tensorHessianBilinAt g r s T hT_total y (B i y) (B i y) =
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) (B i) T) y (B i y) -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun
             T y
             ((leviCivitaConnection (I := I) g).toFun (B i) y (B i y)) := by
@@ -1170,7 +1169,7 @@ private lemma rawTensorConnLap_eq_rawBundleConnLap_section
     (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
       (E := fun z : M => TensorRSSpace r s I z) y
       (rawBundleConnLap (I := I) g
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)) T y)) := by
   funext y
   rfl
@@ -1187,11 +1186,11 @@ private theorem rawBundleConnLap_tensorRSCovariantDerivative_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (rawBundleConnLap (I := I) g
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) T y)) := by
   let cov : CovariantDerivative I (TensorRSModel r s ℝ E)
       (fun z : M => TensorRSSpace r s I z) :=
-    TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+    TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   have hcov : ContMDiffCovariantDerivative cov ∞ := inferInstance
   have hLC : ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := inferInstance
   change ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞

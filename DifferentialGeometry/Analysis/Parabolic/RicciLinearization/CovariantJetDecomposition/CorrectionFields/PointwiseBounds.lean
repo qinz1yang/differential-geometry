@@ -54,8 +54,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -64,22 +64,20 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -91,7 +89,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 
-local instance PointwiseBounds.tensorRSRiemannianNormedAddCommGroup
+local instance tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
@@ -100,11 +98,11 @@ local instance PointwiseBounds.tensorRSRiemannianNormedAddCommGroup
 
 def gInvDiffQuadResidualFieldMetricPerturbationPath (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) : SmoothCcTensor g₀ 2 2 :=
-  connectionDifferenceBiContrCoeffField (I := I) (M := M)
+  Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrCoeffField (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
 
@@ -117,11 +115,11 @@ private lemma fiberNormSqComponent_connectionDifferenceBiContrFib_self
     (K J : Fin 2 → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J =
+          TensorRSSpace.ofCLM (Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J =
       ∑ aa : Fin (Module.finrank ℝ E), ∑ bb : Fin (Module.finrank ℝ E),
         g₀.inner x
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+              (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x aa x)
                 (smoothOrthoFrame (I := I) g₀ x bb x))
               (e (J 0)))
@@ -130,10 +128,10 @@ private lemma fiberNormSqComponent_connectionDifferenceBiContrFib_self
             g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x)) := by
   classical
   change Tensor0SSpace.eval
-    ((connectionDifferenceBiContrFibFixedFrame (I := I) g₁ g₀ g₁ g₀
+    ((Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFibFixedFrame (I := I) g₁ g₀ g₁ g₀
       (smoothOrthoFrame (I := I) g₀ x) x) (coframeS (I := I) (M := M) g₀ x 2 e K))
     (fun i => e (J i)) = _
-  rw [connectionDifferenceBiContrFibFixedFrame_eval]
+  rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFibFixedFrame_eval]
   refine Finset.sum_congr rfl (fun aa _ => Finset.sum_congr rfl (fun bb _ => ?_))
   have hcf : Tensor0SSpace.eval (coframeS (I := I) (M := M) g₀ x 2 e K)
         ![smoothOrthoFrame (I := I) g₀ x aa x, smoothOrthoFrame (I := I) g₀ x bb x]
@@ -182,8 +180,8 @@ private lemma sum_sq_fin_two_components_le {m n : ℕ} (hn : n = m) (C G : ℝ)
       rw [hn]
       ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -192,36 +190,36 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
       (_h : ∀ y v w, g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
       {δ : ℝ} (_hδ : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-      (_hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+      (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
       (x : M),
-      letI instTens : Bundle.RiemannianBundle (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-      letI : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-        fun y => PointwiseBounds.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
+      letI instTens : Bundle.RiemannianBundle (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      letI : ∀ y : M, NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+        fun y => CorrectionFields.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           (show TensorRSSpace 2 2 I x from
-            TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) ≤
-        C * ‖((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
-            Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ^ 4 := by
+            TensorRSSpace.ofCLM (Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) ≤
+        C * ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
+            DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ^ 4 := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-  let instNorm : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    fun y => PointwiseBounds.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+  let instNorm : ∀ y : M, NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    fun y => CorrectionFields.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
   obtain ⟨C₀, hC₀0, hpw⟩ :=
-    connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one (I := I) (M := M) g₀ hδ₀
+    Tensor.CovGrad.ConnectionDifference.connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one (I := I) (M := M) g₀ hδ₀
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 4 * C₀ ^ 2) ^ 2, by positivity, ?_⟩
   intro g₁ P h δ hδ hδ0 hbound x
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum_riemannianFiberNormSq⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
+  set G : ℝ := ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hG_def
   have hG_nn : 0 ≤ G := norm_nonneg _
   let B : TangentSpace I x → TangentSpace I x → ℝ := fun v w => g₀.inner x v w
   let A : TangentSpace I x → TangentSpace I x → TangentSpace I x :=
-    fun v w => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w
+    fun v w => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w
   let frame : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun aa => smoothOrthoFrame (I := I) g₀ x aa x
   have hcs : ∀ v w, |B v w| ≤ Real.sqrt (B v v) * Real.sqrt (B w w) :=
@@ -243,14 +241,14 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
     change g₀.inner x (e j) (e j) = 1
     rw [horth j j]
     simp
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
-      (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x))
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x))
     e bse hnE hbse horth]
   have heach : ∀ (K J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J) ^ 2 ≤
+          TensorRSSpace.ofCLM (Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J) ^ 2 ≤
         ((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2 := by
     intro K J
     rw [fiberNormSqComponent_connectionDifferenceBiContrFib_self (I := I) g₀ g₁ x e K J]
@@ -291,8 +289,8 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
     simpa only [mul_assoc] using sq_double_sum_le term hterm
   exact sum_sq_fin_two_components_le hnE C₀ G _ heach
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -300,11 +298,11 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
     ∃ Λ : ℝ, 0 ≤ Λ ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
         {δ' : ℝ} (_hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
+        (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               ((gInvDiffQuadResidualFieldMetricPerturbationPath (I := I) g₀ T T' hδ hδ' s).toSection x) ≤
@@ -314,14 +312,14 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
     riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one (I := I) (M := M) g₀
       (δ₀ := max δ₀ 0) (max_lt hδ₀ (by norm_num))
   obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
+    Sobolev.Embedding.Tensor.exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
   refine ⟨C * (Csob * R) ^ 4, by positivity, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-  let instNorm : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    fun y => PointwiseBounds.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+  let instNorm : ∀ y : M, NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    fun y => CorrectionFields.tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : 0 ≤ m := le_max_right _ _
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
@@ -342,7 +340,7 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
     have h2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
     have hδ₀_le : δ₀ ≤ m := le_max_left _ _
     nlinarith [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hδs : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) m := by
     intro y v w
     refine le_trans (hδs_raw y v w) ?_
@@ -354,29 +352,29 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
     (convexPerturbation (I := I) g₀ T T' s) htie (le_of_eq hm_def.symm) hm0 hδs x
   rw [show (gInvDiffQuadResidualFieldMetricPerturbationPath (I := I) g₀ T T' hδ hδ' s).toSection x =
       (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I)
+        TensorRSSpace.ofCLM (Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x)) from rfl]
   refine le_trans hmain ?_
-  have hG_le : ‖((iteratedCovGrad (I := I) g₀ 0 2 1
+  have hG_le : ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
         (convexPerturbation (I := I) g₀ T T' s)).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ≤ Csob * R := by
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ≤ Csob * R := by
     have hCsob_sum := hCsob T T' hR hTball hT'ball s ⟨hs0, hs1⟩ x
     have hterms : ∀ k ∈ Finset.range 3, 0 ≤
         (letI instTensK : Bundle.RiemannianBundle
-            (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-        letI : ∀ b : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-          fun b => PointwiseBounds.tensorRSRiemannianNormedAddCommGroup (I := I) 0 (2 + k) (h := instTensK) b
-        ‖(iteratedCovGrad (I := I) g₀ 0 2 k
+            (fun b : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 (2 + k) I b) :=
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
+        letI : ∀ b : M, NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 (2 + k) I b) :=
+          fun b => CorrectionFields.tensorRSRiemannianNormedAddCommGroup (I := I) 0 (2 + k) (h := instTensK) b
+        ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 k
             (convexPerturbation (I := I) g₀ T T' s)).toSection x‖) := by
       intro k _
       let instTensK : Bundle.RiemannianBundle
-          (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
+          (fun b : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 (2 + k) I b) :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
       let instNormK : ∀ b : M, NormedAddCommGroup
-          (Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        fun b => PointwiseBounds.tensorRSRiemannianNormedAddCommGroup (I := I) 0 (2 + k)
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 (2 + k) I b) :=
+        fun b => CorrectionFields.tensorRSRiemannianNormedAddCommGroup (I := I) 0 (2 + k)
           (h := instTensK) b
       exact norm_nonneg _
     exact le_trans (Finset.single_le_sum hterms
@@ -396,7 +394,7 @@ def backgroundRiemannKernelBilin (g₀ : SmoothRiemannianMetric I M) (x : M)
     (p : TangentSpace I x) (D : Tensor0SSpace 2 I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x) ℝ
-      (((DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm
+      (((DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x)).symm
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)).flip p)).comp
     (riemannOp (leviCivitaConnection (I := I) g₀) x p)
 
@@ -410,7 +408,7 @@ omit [SigmaCompactSpace M] in
         ![riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1, p] := by
   rw [backgroundRiemannKernelBilin, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
-  exact DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply (TangentSpace I x)
+  exact DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_symm_apply (TangentSpace I x)
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)
     (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1) p
 
@@ -448,7 +446,7 @@ def backgroundRiemannSummandFib (g₀ : SmoothRiemannianMetric I M) (x : M) (p :
   haveI : FiniteDimensional ℝ (Tensor0SSpace 2 I x) := inferInstance
   LinearMap.toContinuousLinearMap
     { toFun := fun D => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
-        (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)
+        (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x)
           (backgroundRiemannKernelBilin (I := I) g₀ x p D))
       map_add' := fun D D' => by
         rw [backgroundRiemannKernelBilin_add_right, map_add, map_add]
@@ -467,9 +465,9 @@ omit [SigmaCompactSpace M] in
         ![riemannOp (leviCivitaConnection (I := I) g₀) x p (v 0) (v 1), p] := by
   rw [backgroundRiemannSummandFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
-  change (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)
+  change (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x)
     (backgroundRiemannKernelBilin (I := I) g₀ x p D)) v = _
-  rw [DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_apply, backgroundRiemannKernelBilin_apply]
+  rw [DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_apply, backgroundRiemannKernelBilin_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -558,7 +556,7 @@ theorem backgroundRiemannKernelBilin_homSection_contMDiff (g₀ : SmoothRiemanni
   have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => Tensor0SSpace.toModel (Y x)
         ![(riemannSec (leviCivitaConnection (I := I) g₀) p V0 W x : E), (p x : E)]) := by
-    have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+    have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
       (fun b => Y b) Y.contMDiff
       (![fun z => riemannSec (leviCivitaConnection (I := I) g₀) p V0 W z, fun z => p z])
       (by
@@ -599,7 +597,7 @@ theorem backgroundRiemannBiContrFibFixedFrame_apply_section_contMDiff
           (E := fun z : M => Tensor0SSpace 2 I z) x
           (backgroundRiemannSummandFib (I := I) g₀ x (B c x) (Y x))) := by
     intro c
-    have hbilin := contMDiff_bilinSection_of_homSection (I := I)
+    have hbilin := Tensor.CovGrad.RicciDeTurck.SectionDifference.contMDiff_bilinSection_of_homSection (I := I)
       (fun x => backgroundRiemannKernelBilin (I := I) g₀ x (B c x) (Y x))
       (backgroundRiemannKernelBilin_homSection_contMDiff (I := I) g₀ (hB c) Y)
     refine hbilin.congr ?_
@@ -655,7 +653,7 @@ def backgroundRiemannTraceKernel (g₀ : SmoothRiemannianMetric I M) (x : M)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun p =>
-        ((DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm
+        ((DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x)).symm
           (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D))
           (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1)
       map_add' := fun p p' => by
@@ -682,7 +680,7 @@ theorem backgroundRiemannTraceKernel_apply (g₀ : SmoothRiemannianMetric I M) (
         ![riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1, q] := by
   rw [backgroundRiemannTraceKernel, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
-  exact DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply (TangentSpace I x)
+  exact DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_symm_apply (TangentSpace I x)
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)
     (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1) q
 
@@ -813,8 +811,8 @@ private lemma fiberNormSqComponent_bgRBiContrFib
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [hcf]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g₁ : SmoothRiemannianMetric I M)
@@ -822,14 +820,14 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
       (_h : ∀ y v w, g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
       {δ : ℝ} (_hδ : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-      (_hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+      (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
       (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           (show TensorRSSpace 2 2 I x from
             TensorRSSpace.ofCLM (backgroundRiemannBiContrFib (I := I) g₀ g₁ x)) ≤ C := by
   classical
   obtain ⟨Kbase, hKbase0, hKbase⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g₀
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g₀
   have h1mδ₀ : 0 < 1 - δ₀ := by linarith
   set Bt : ℝ := Real.sqrt Kbase * (1 / (1 - δ₀)) with hBt_def
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 4) * ((Module.finrank ℝ E : ℝ) * Bt) ^ 2,
@@ -863,7 +861,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
         mul_le_mul_of_nonneg_right (by linarith) hff_nn
       nlinarith [hmono, hkey]
     rw [le_div_iff₀ h1mδ₀]; exact hkey₀
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (backgroundRiemannBiContrFib (I := I) g₀ g₁ x))
     e bse hnE hbse horth]
@@ -938,8 +936,8 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
           push_cast; ring
         rw [hcard, ← hnE]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem
     ricci_background_curvature_coefficient_uniform_bound_on_metric_path
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -948,11 +946,11 @@ theorem
     ∃ Λ : ℝ, 0 ≤ Λ ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
         {δ' : ℝ} (_hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
+        (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) g₀
@@ -983,7 +981,7 @@ theorem
     have h2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
     have hδ₀_le : δ₀ ≤ m := le_max_left _ _
     nlinarith [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hδs : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) m := by
     intro y v w
     refine le_trans (hδs_raw y v w) ?_
@@ -996,7 +994,7 @@ theorem
   rw [ricciOrderZeroBackgroundCurvatureCoeffField_toSection]
   exact hmain
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields

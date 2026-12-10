@@ -69,13 +69,13 @@ noncomputable section
 open Bundle Filter Set
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Product
 open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "CI" => SpatialNeckCylinderModel
@@ -164,7 +164,7 @@ theorem ricciTensor_chart {y : SpatialNeckCylinder} (hy : y ∈ e.source)
     rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner, hd]
     exact he z z.2 v w
   have h1 := ricciTensor_localPull g Phi hPhi ⟨y, hy⟩ a b
-  have h2 := CheegerGromovCompactness.ricciTensor_restrictOpen sphericalProductModelMetric O
+  have h2 := RicciRestriction.ricciTensor_restrictOpen sphericalProductModelMetric O
     ⟨y, hy⟩ a b
   have h3 : ∀ c : TangentSpace CI y,
       mfderiv CI CI (Subtype.val : O → SpatialNeckCylinder) ⟨y, hy⟩ c = c := fun c =>
@@ -321,18 +321,18 @@ theorem chartVertical_parallel_along
       (chartVertical e (δ s) : E) := Eventually.of_forall fun s => rfl
   refine ⟨?_, ?_⟩
   · have hpush :=
-      Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_partialDiffeomorph_comp
+      ParallelTransport.Naturality.differentiableAt_chartRepAt_partialDiffeomorph_comp
         e c Vc hcz hc hVc
-    exact ((Riemannian.chartRep_congr_curve (I := I) _ _ hcurve
+    exact ((ParallelTransport.Derivative.chartRep_congr_curve (I := I) _ _ hcurve
       hfield).differentiableAt_iff).mp hpush
-  · have hnat := Riemannian.CovariantDerivativeAlong.mfderiv_covDerivAlong_partialDiffeomorph
+  · have hnat := ParallelTransport.Naturality.mfderiv_covDerivAlong_partialDiffeomorph
       sphericalProductModelMetric g e he c Vc hcz hc hVc
     have hmodel : covDerivAlong (I := CI) sphericalProductModelMetric c Vc z = 0 := by
-      rw [covDerivAlong_eq_leviCivita_of_eventuallyEq sphericalProductModelMetric c z hc1
+      rw [Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq sphericalProductModelMetric c z hc1
         verticalField.mdifferentiableAt (Eventually.of_forall fun s => rfl)]
       exact leviCivita_verticalField _ _
     rw [hmodel, map_zero] at hnat
-    have hcongr := Riemannian.covDerivAlong_congr_curve (I := I) g
+    have hcongr := ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
       (fun s => mfderiv CI I e (c s) (Vc s)) (fun s => chartVertical e (δ s)) hcurve hfield
     rw [← hnat] at hcongr
     exact hcongr.symm
@@ -349,16 +349,16 @@ theorem isParallelSubmoduleFamily_ricciLine :
   let L : ℝ := b - a
   have hL : 0 < L := sub_pos.mpr hab
   have hpreserves (v : TangentSpace I (δ 0)) (hv : v ∈ S.fiber (δ 0)) :
-      Riemannian.Variation.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL v ∈
+      ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL v ∈
         S.fiber (δ L) := by
     let V : ∀ r, TangentSpace I (δ r) :=
-      Riemannian.Variation.parallelTransportSectionOnIcc (I := I) g δ hδ hL v
+      ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g δ hδ hL v
     have hVdiff : ∀ r ∈ Set.Icc (0 : ℝ) L,
         DifferentiableAt ℝ (chartRepAt (I := I) δ V r) r := fun r hr =>
-      Riemannian.Variation.parallelTransportSectionOnIcc_differentiableAt
+      ParallelTransport.Construction.parallelTransportSectionOnIcc_differentiableAt
         (I := I) g δ hδ hL v hr
     have hVpar : ∀ r ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g δ V r = 0 := fun r hr =>
-      Riemannian.Variation.parallelTransportSectionOnIcc_covDerivAlong (I := I) g δ hδ hL v hr
+      ParallelTransport.Construction.parallelTransportSectionOnIcc_covDerivAlong (I := I) g δ hδ hL v hr
     let P : Set.Icc (0 : ℝ) L → Prop := fun r => V r ∈ S.fiber (δ r)
     let : PreconnectedSpace (Set.Icc (0 : ℝ) L) :=
       Subtype.preconnectedSpace isPreconnected_Icc
@@ -394,20 +394,20 @@ theorem isParallelSubmoduleFamily_ricciLine :
           intro z hz
           rw [show chartRepAt (I := I) δ W z =
             fun y => c • chartRepAt (I := I) δ (fun x => chartVertical e (δ x)) z y by
-              simpa [W] using chartRepAt_smul (I := I) δ c (fun x => chartVertical e (δ x)) z]
+              simpa [W] using ParallelTransport.Derivative.chartRepAt_smul (I := I) δ c (fun x => chartVertical e (δ x)) z]
           exact ((chartVertical_parallel_along g he δ hδ (hseg z hz)).1).const_smul c
         have hWpar : ∀ z ∈ Set.Icc (min (r₀ : ℝ) (r₁ : ℝ)) (max (r₀ : ℝ) (r₁ : ℝ)),
             covDerivAlong (I := I) g δ W z = 0 := by
           intro z hz
           rw [show W = fun y => c • chartVertical e (δ y) from rfl,
-            covDerivAlong_smul (I := I) g δ c (fun y => chartVertical e (δ y)) z,
+            ParallelTransport.Derivative.covDerivAlong_smul (I := I) g δ c (fun y => chartVertical e (δ y)) z,
             (chartVertical_parallel_along g he δ hδ (hseg z hz)).2, smul_zero]
         have hseg_global : Set.Icc (min (r₀ : ℝ) (r₁ : ℝ)) (max (r₀ : ℝ) (r₁ : ℝ)) ⊆
             Set.Icc (0 : ℝ) L := by
           intro z hz
           exact ⟨(le_min r₀.2.1 r₁.2.1).trans hz.1, hz.2.trans (max_le r₀.2.2 r₁.2.2)⟩
         have hagree : V r₀ = W r₀ := hc.symm
-        have hEq := Riemannian.Variation.parallel_transport_unique_of_eq_at_point
+        have hEq := ParallelTransport.Construction.parallel_transport_unique_of_eq_at_point
           (I := I) g δ le_rfl hδ V W
             (fun z hz => hVdiff z (hseg_global hz)) hWdiff
             (fun z hz => hVpar z (hseg_global hz)) hWpar
@@ -428,32 +428,32 @@ theorem isParallelSubmoduleFamily_ricciLine :
         ⟨fun x y z => Iff.trans⟩ r q
     have hPzero : P ⟨0, le_rfl, le_of_lt hL⟩ := by
       change V 0 ∈ S.fiber (δ 0)
-      change Riemannian.Variation.parallelTransportSectionOnIcc (I := I) g δ hδ hL v 0 ∈
+      change ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g δ hδ hL v 0 ∈
         S.fiber (δ 0)
-      rw [Riemannian.Variation.parallelTransportSectionOnIcc_initial (I := I) g δ hδ hL]
+      rw [ParallelTransport.Construction.parallelTransportSectionOnIcc_initial (I := I) g δ hδ hL]
       exact hv
     have hPL : P ⟨L, le_of_lt hL, le_rfl⟩ :=
       (hPall ⟨0, le_rfl, le_of_lt hL⟩ ⟨L, le_of_lt hL, le_rfl⟩).mp hPzero
     change V L ∈ S.fiber (δ L) at hPL
-    simpa [V, Riemannian.Variation.parallelTransportLinearEquivOnIcc_apply] using hPL
+    simpa [V, ParallelTransport.Construction.parallelTransportLinearEquivOnIcc_apply] using hPL
   have hshiftMap :
-      Submodule.map (Riemannian.Variation.parallelTransportLinearEquivOnIcc
+      Submodule.map (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
         (I := I) g δ hδ hL).toLinearMap (S.fiber (δ 0)) = S.fiber (δ L) := by
     apply Submodule.eq_of_le_of_finrank_le
     · rintro w ⟨v, hv, rfl⟩
       exact hpreserves v hv
     · rw [← (Submodule.equivMapOfInjective
-        (Riemannian.Variation.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL).toLinearMap
-        (Riemannian.Variation.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL).injective
+        (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL).toLinearMap
+        (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g δ hδ hL).injective
         (S.fiber (δ 0))).finrank_eq,
         S.finrank_fiber, S.finrank_fiber]
   dsimp only [δ, L] at hshiftMap
   rw [show (0 : ℝ) + a = a by ring, show (b - a) + a = b by ring] at hshiftMap
-  unfold Riemannian.Variation.parallelTransportLinearEquivBetween
+  unfold ParallelTransport.Construction.parallelTransportLinearEquivBetween
   exact hshiftMap
 
 end Parallel
 
 end Line
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

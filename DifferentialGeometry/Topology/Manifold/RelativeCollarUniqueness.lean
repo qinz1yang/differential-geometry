@@ -19,7 +19,7 @@ noncomputable section
 open Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -44,7 +44,7 @@ theorem exists_pos_forall_mem_of_isCompact_zeroSection
     refine hrsub ?_
     rw [Metric.mem_ball]
     have hmem : dist t.1 (0 : EuclideanSpace ℝ (Fin 1)) < r := by
-      rw [dist_eq_norm, sub_zero, MetricGeometry.norm_euclideanSpace_fin_one, abs_of_nonneg t.2]
+      rw [dist_eq_norm, sub_zero, DifferentialGeometry.Geometry.Metric.Approximation.norm_euclideanSpace_fin_one, abs_of_nonneg t.2]
       exact ht
     exact hmem
   choose ε hεpos hεV using hε
@@ -100,4 +100,4 @@ theorem exists_diffeomorph_of_eqOn_halfStrip
   intro x _
   rfl
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

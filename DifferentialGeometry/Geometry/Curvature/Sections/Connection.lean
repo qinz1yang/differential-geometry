@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -136,7 +136,7 @@ theorem rm13Comp_eq_connection
       hframe.coeff a x ((connectionRiemannCurvatureField (I := I) cov
         (fun y => frame b y) (fun y => frame c y) (fun y => frame d y)) x) := by
   simpa [rm13Comp] using
-    hRm (frame b) (frame c) (frame d) x (dualToCotangent (hframe.coeff a x))
+    hRm (frame b) (frame c) (frame d) x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (hframe.coeff a x))
 
 namespace CurvatureSections
 

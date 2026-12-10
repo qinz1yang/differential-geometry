@@ -50,9 +50,7 @@ namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 def cylinderReferenceMetric (s : ℝ) : SmoothRiemannianMetric CylinderModel Cylinder :=
   cylinderMetric (I := SphereModel)
@@ -65,8 +63,8 @@ theorem cylinderReferenceMetric_inner (s : ℝ) (hs : s ≤ 0) (y : Cylinder)
     (cylinderReferenceMetric s).inner y v w =
       2 * (1 - s) *
         inner ℝ
-          (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-          (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
+          (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
+          (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
       + v.2 * w.2 := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := by
     apply max_eq_left
@@ -77,8 +75,8 @@ theorem cylinderReferenceMetric_inner (s : ℝ) (hs : s ≤ 0) (y : Cylinder)
 theorem cylinderReferenceMetric_zero_inner (y : Cylinder) (v w : TangentSpace CylinderModel y) :
     (cylinderReferenceMetric 0).inner y v w =
       2 * inner ℝ
-          (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-          (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
+          (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
+          (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
       + v.2 * w.2 := by
   simpa using cylinderReferenceMetric_inner 0 le_rfl y v w
 

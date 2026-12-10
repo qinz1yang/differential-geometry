@@ -59,7 +59,7 @@ theorem det_fderiv_neg_conj {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt �
     (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)) = -LinearMap.det (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)
   rw [LinearMap.det_comp]
   have hneg : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 :=
-    Geometry.det_neg_conj_clm
+    Analysis.LinearAlgebra.det_neg_conj_clm
   rw [hneg]
   ring
 

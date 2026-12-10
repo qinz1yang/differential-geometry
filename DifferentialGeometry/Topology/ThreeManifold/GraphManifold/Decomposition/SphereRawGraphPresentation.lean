@@ -9,17 +9,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphere_rawGraphPresentation_or_boundaryless_nonnegativeSectionalCurvature :
-    Nonempty (RawGraphPresentation sphereW) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation sphereW) ∨
       (sphereW.model.boundary sphereW.Carrier = ∅ ∧
         ∃ g' : SmoothRiemannianMetric sphereW.model sphereW.Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) :=
+          DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0) :=
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct sphereW
     sphereJointCertificate sphereJointCertificate_rimProduct
 
@@ -45,7 +45,7 @@ theorem sphereStrongCertificate_sphereMeasure_pos :
   change 0 < 1 + _
   omega
 
-theorem sphereStrongCertificate_raw : Nonempty (RawGraphPresentation sphereW) :=
+theorem sphereStrongCertificate_raw : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation sphereW) :=
   nonempty_rawGraphPresentation_of_rimProduct_of_steps
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
     DecompositionCertificate.exists_sphereRecursionStep
@@ -58,7 +58,7 @@ theorem sphereStrongCertificate_raw : Nonempty (RawGraphPresentation sphereW) :=
 
 theorem sphere_vertex_ne_closedZero_and_sphereMeasure_pos_and_rawGraphPresentation :
     (¬ ∃ k C, sphereStrongCertificate.1.vertex k = .closedZero C) ∧
-      0 < sphereStrongCertificate.1.sphereMeasure ∧ Nonempty (RawGraphPresentation sphereW) :=
+      0 < sphereStrongCertificate.1.sphereMeasure ∧ Nonempty (Geometrization.GraphPresentation.RawGraphPresentation sphereW) :=
   ⟨fun ⟨k, C, h⟩ => sphereStrongCertificate_vertex_ne_closedZero k C h,
     sphereStrongCertificate_sphereMeasure_pos, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.sphereStrongCertificate_raw⟩
 

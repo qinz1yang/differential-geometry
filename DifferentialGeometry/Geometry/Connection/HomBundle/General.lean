@@ -15,7 +15,7 @@ noncomputable section
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Connection.HomBundle
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,7 +38,7 @@ variable
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V I]
 
-namespace HomConnection
+
 
 def Psi
     (cov_U : CovariantDerivative I E_U U)
@@ -48,11 +48,10 @@ def Psi
     (Y : Π x : M, U x) (x : M) : V x :=
   cov_V (fun y => τ y (Y y)) x (V_field x) - τ x (cov_U Y x (V_field x))
 
-end HomConnection
 
-namespace HomConnectionGen
 
-open HomConnection
+namespace General
+
 
 abbrev MDiffAtHom
     (τ : Π x : M, (U x →L[ℝ] V x)) (x : M) : Prop :=
@@ -534,6 +533,6 @@ theorem homBundleCovariantDerivativeGen_apply
     hτ_diff hV_diff hY_diff]
   rfl
 
-end HomConnectionGen
+end General
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Connection.HomBundle

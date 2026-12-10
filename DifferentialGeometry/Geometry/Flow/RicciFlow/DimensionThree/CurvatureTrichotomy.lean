@@ -15,11 +15,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.DimensionThree
 
 open _root_.Bundle Set
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open CovariantDerivative
 open PositiveSystem
 open scoped ContDiff _root_.Manifold InnerProductSpace BigOperators
@@ -55,7 +53,7 @@ inductive CurvatureTimeSliceGlobalAlternative
       (hzero : ∀ x, curvatureOperatorEndomorphismAt (I := I) g x
         ⟨metricRm04 (I := I) g x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ = 0)
-      (hcover : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover
+      (hcover : DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover
         (I := I) (M := M) g)
   | rankOne
       (hrank : ∀ x, Module.finrank Real
@@ -138,8 +136,8 @@ theorem flow_time_slice_global_trichotomy_of_derived_data
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hg : ∀ t ∈ D.carrier,
       DifferentialGeometry.RiemannianMetricComplete (I := I) (S.metric t))
     {t : Real} (ht : t ∈ D.carrier)
@@ -239,7 +237,7 @@ structure CurvatureFlowDerivedData
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M]
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) where
   complete : ∀ t ∈ D.carrier,
     DifferentialGeometry.RiemannianMetricComplete (I := I) (S.metric t)
   slice : ∀ t ∈ D.carrier,
@@ -253,7 +251,7 @@ inductive WholeFlowCurvatureAlternative
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop where
   | flat
       (hzero : ∀ t ∈ D.carrier, ∀ x,
         curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
@@ -261,7 +259,7 @@ inductive WholeFlowCurvatureAlternative
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
               (I := I) (S.metric t) x⟩ = 0)
       (hcover : ∀ t ∈ D.carrier,
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover
+        DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover
           (I := I) (M := M) (S.metric t))
   | rankOne
       (hrank : ∀ t ∈ D.carrier, ∀ x, curvatureOperatorImageRank (S.metric t) x = 1)
@@ -286,8 +284,8 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (data : CurvatureFlowDerivedData (I := I) (M := M) S D)
     (hmode : ∃ q : Nat, ∀ t ∈ D.carrier, ∀ x,
       curvatureOperatorImageRank (S.metric t) x = q)
@@ -429,15 +427,15 @@ theorem ancient_curvature_trichotomy_of_constant_rank_mode
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {T : Real}
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
-    (data : CurvatureFlowDerivedData (I := I) (M := M) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (data : CurvatureFlowDerivedData (I := I) (M := M) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T))
     (hmode : ∃ q : Nat, ∀ t ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier,
       ∀ x, curvatureOperatorImageRank (S.metric t) x = q) :
-    WholeFlowCurvatureAlternative S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T) := by
+    WholeFlowCurvatureAlternative S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T) := by
   apply whole_flow_trichotomy_of_constant_rank_mode S data hmode
   exact ⟨T - 1,
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).initial_mem⟩
+    (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).initial_mem⟩
 
 theorem flow_time_slice_global_trichotomy_at_later_time
     {H : Type} [TopologicalSpace H]
@@ -445,7 +443,7 @@ theorem flow_time_slice_global_trichotomy_at_later_time
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
       (⟨metricRm04At (S.metric r) x,
@@ -493,7 +491,7 @@ theorem flow_time_slice_global_trichotomy_exclusive_at_later_time
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
       (⟨metricRm04At (S.metric r) x,
@@ -504,7 +502,7 @@ theorem flow_time_slice_global_trichotomy_exclusive_at_later_time
     let g := S.metric t
     let flat := (∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
-      Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover g
+      DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover g
     let rankOne := (∀ x, curvatureOperatorImageRank g x = 1) ∧
       Geometry.Curvature.DimensionThree.HasCurvatureSurfaceProductSplitting g
     let positive := (∀ x, curvatureOperatorImageRank g x = 3) ∧
@@ -553,7 +551,7 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
@@ -592,7 +590,7 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
           h.prod ((euclideanMetric (E := ℝ)).restrictOpen O)) ∧
       (∀ k : K, 0 < metricScalarAt h k) ∧
       (∀ (k : K) (v w : TangentSpace (perpModel g x e) k),
-        LinearIndependent ℝ ![v, w] → 0 < Geometry.Riemannian.sectionalCurvature h k v w) ∧
+        LinearIndependent ℝ ![v, w] → 0 < Riemann.SectionalCurvature.sectionalCurvature h k v w) ∧
       ∀ k ∈ K, ∀ r ∈ O, ∀ v : TangentSpace I (phi (k, r)),
         (v ∈ curvatureOperatorImageAnnihilatorAt g (phi (k, r))
           ⟨metricRm04At g (phi (k, r)),
@@ -684,7 +682,7 @@ theorem flow_time_slice_dichotomy_of_least_eigenvalue_eq_zero_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
@@ -758,7 +756,7 @@ theorem flow_time_slice_global_dichotomy_of_least_eigenvalue_eq_zero_at_later_ti
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
       (⟨metricRm04At (S.metric r) x,
@@ -773,7 +771,7 @@ theorem flow_time_slice_global_dichotomy_of_least_eigenvalue_eq_zero_at_later_ti
     let flat := metricScalarAt g x₀ = 0 ∧
       (∀ x, curvatureOperatorEndomorphismAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
-      Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover g
+      DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover g
     let rankOne := 0 < metricScalarAt g x₀ ∧
       (∀ x, curvatureOperatorImageRank g x = 1) ∧ HasCurvatureSurfaceProductSplitting g
     (flat ∨ rankOne) ∧ ¬(flat ∧ rankOne) := by
@@ -800,7 +798,7 @@ theorem flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
@@ -809,7 +807,7 @@ theorem flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {x₀ : M} (v w : TangentSpace I x₀) (hvw : LinearIndependent Real ![v, w])
-    (hzero : Geometry.Riemannian.sectionalCurvature (S.metric t) x₀ v w = 0) :
+    (hzero : Riemann.SectionalCurvature.sectionalCurvature (S.metric t) x₀ v w = 0) :
     let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧ ∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0
@@ -828,7 +826,7 @@ theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
       (⟨metricRm04At (S.metric r) x,
@@ -837,12 +835,12 @@ theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (hcomplete : RiemannianMetricComplete (S.metric t))
     {x₀ : M} (v w : TangentSpace I x₀) (hvw : LinearIndependent Real ![v, w])
-    (hzero : Geometry.Riemannian.sectionalCurvature (S.metric t) x₀ v w = 0) :
+    (hzero : Riemann.SectionalCurvature.sectionalCurvature (S.metric t) x₀ v w = 0) :
     let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧
       (∀ x, curvatureOperatorEndomorphismAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
-      Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover g
+      DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover g
     let rankOne := 0 < metricScalarAt g x₀ ∧
       (∀ x, curvatureOperatorImageRank g x = 1) ∧ HasCurvatureSurfaceProductSplitting g
     (flat ∨ rankOne) ∧ ¬(flat ∧ rankOne) := by

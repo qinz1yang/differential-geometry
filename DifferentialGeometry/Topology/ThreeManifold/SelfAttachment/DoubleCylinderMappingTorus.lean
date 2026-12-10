@@ -12,8 +12,8 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology
-namespace DoubleCylinder
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
+
 
 abbrev Cylinder := SphereTwo × Icc (0 : ℝ) 1
 
@@ -23,10 +23,10 @@ def attachingMap : Bool × SphereTwo → Cylinder
   | (false, z) => (z, ⟨0, by norm_num⟩)
   | (true, z) => (f.symm z, ⟨1, by norm_num⟩)
 
-abbrev Space := AdjunctionSpace (SelfAttachment.boundaryInclusion (n := 3)) (attachingMap f)
+abbrev Space := AdjunctionSpace (Defs.boundaryInclusion (n := 3)) (attachingMap f)
 
 def core : Cylinder → Space f := adjunctionLower (attachingMap f)
-def band : Cylinder → Space f := adjunctionCell SelfAttachment.boundaryInclusion (attachingMap f)
+def band : Cylinder → Space f := adjunctionCell Defs.boundaryInclusion (attachingMap f)
 
 def coreToMappingTorus (p : Cylinder) : SphereMappingTorus f :=
   Quotient.mk _ (p.1, ⟨p.2.val / 2, by constructor <;> linarith [p.2.property.1, p.2.property.2]⟩)
@@ -36,13 +36,13 @@ def bandToMappingTorus (p : Cylinder) : SphereMappingTorus f :=
     ⟨1 - p.2.val / 2, by constructor <;> linarith [p.2.property.1, p.2.property.2]⟩)
 
 theorem toMappingTorus_seam (q : Bool × SphereTwo) :
-    bandToMappingTorus f (SelfAttachment.boundaryInclusion q) =
+    bandToMappingTorus f (Defs.boundaryInclusion q) =
       coreToMappingTorus f (attachingMap f q) := by
   rcases q with ⟨b, z⟩
   cases b
   · apply Quotient.sound
     apply Relation.EqvGen.rel
-    refine ⟨by norm_num [SelfAttachment.boundaryInclusion], by norm_num [attachingMap], ?_⟩
+    refine ⟨by norm_num [Defs.boundaryInclusion], by norm_num [attachingMap], ?_⟩
     exact (f.apply_symm_apply z).symm
   · change Quotient.mk (sphereMappingTorusSetoid f) (f.symm z, ⟨1 - 1 / 2, _⟩) = Quotient.mk (sphereMappingTorusSetoid f) (f.symm z, ⟨1 / 2, _⟩)
     congr 1
@@ -109,8 +109,8 @@ theorem continuous_fromRepresentative : Continuous (fromRepresentative f) := by
     norm_num
   dsimp only [comp_apply]
   rw [hc1, hb1]
-  have h := (adjunction_coherence SelfAttachment.boundaryInclusion (attachingMap f) (true, f p.1)).symm
-  simpa only [attachingMap, SelfAttachment.boundaryInclusion, f.symm_apply_apply] using h
+  have h := (adjunction_coherence Defs.boundaryInclusion (attachingMap f) (true, f p.1)).symm
+  simpa only [attachingMap, Defs.boundaryInclusion, f.symm_apply_apply] using h
 
 theorem fromRepresentative_eq_of_rel {p q : Cylinder} (h : sphereMappingTorusRel f p q) :
     fromRepresentative f p = fromRepresentative f q := by
@@ -118,7 +118,7 @@ theorem fromRepresentative_eq_of_rel {p q : Cylinder} (h : sphereMappingTorusRel
   rw [fromRepresentative_of_gt f p (by rw [hp]; norm_num),
     fromRepresentative_of_le f q (by rw [hq]; norm_num)]
   have hpa : (f p.1, (⟨2 - 2 * p.2.val, by rw [hp]; norm_num⟩ : Icc (0 : ℝ) 1)) =
-      SelfAttachment.boundaryInclusion (false, f p.1) := by
+      Defs.boundaryInclusion (false, f p.1) := by
     refine Prod.ext (by rfl) (Subtype.ext ?_)
     change 2 - 2 * p.2.val = 0
     rw [hp]
@@ -155,7 +155,7 @@ theorem from_to_band (p : Cylinder) : fromMappingTorus f (toMappingTorus f (band
       change 2 * (1 - p.2.val / 2) = 1
       rw [hp]
       norm_num
-    have he : SelfAttachment.boundaryInclusion (true, p.1) = p := by
+    have he : Defs.boundaryInclusion (true, p.1) = p := by
       exact Prod.ext rfl (Subtype.ext hp.symm)
     rw [hq, ← he]
     exact (adjunction_coherence _ _ _).symm
@@ -329,5 +329,5 @@ theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
   rw [heq] at h
   exact h
 
-end DoubleCylinder
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment

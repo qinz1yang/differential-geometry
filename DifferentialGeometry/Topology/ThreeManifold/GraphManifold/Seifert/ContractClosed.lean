@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count))
@@ -126,4 +126,4 @@ theorem contractOfSeamConnected_pairing_count (h0 : T.externalCount = 0)
   T.contract_pairing_count S (T.hext_of_externalCount_eq_zero S h0)
     (T.cutCarrier_kind_of_pos hp) (T.isConnected_of_seamConnected S hS)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

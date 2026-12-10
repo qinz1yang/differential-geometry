@@ -22,22 +22,21 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_zero_left tensorInnerPointwise_zero_right)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_zero_left tensorInnerPointwise_zero_right)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,43 +63,43 @@ private noncomputable def pointInnerRight
 omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmooth (I := I) g r s T).toFun v.toFun =
-      tensorL2Inner (I := I) (M := M) g r s T.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s T.toFun
         (oneMinusConnLapSmooth (I := I) g r s v).toFun := by
   have hTfun : (oneMinusConnLapSmooth (I := I) g r s T).toFun =
-      T.toFun - (rawTensorConnLapSmooth (I := I) g r s T).toFun := by
+      T.toFun - (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun := by
     unfold oneMinusConnLapSmooth
     rw [SmoothCcTensor.toFun_sub]
   have hvfun : (oneMinusConnLapSmooth (I := I) g r s v).toFun =
-      v.toFun - (rawTensorConnLapSmooth (I := I) g r s v).toFun := by
+      v.toFun - (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s v).toFun := by
     unfold oneMinusConnLapSmooth
     rw [SmoothCcTensor.toFun_sub]
   rw [hTfun, hvfun,
     tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g r s T
-      (rawTensorConnLapSmooth (I := I) g r s T) v,
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T) v,
     tensorL2Inner_sub_right_smoothCc (I := I) (M := M) g r s T v
-      (rawTensorConnLapSmooth (I := I) g r s v)]
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s v)]
   rw [rawTensorConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g r s T v]
 
 omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (A B : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmooth (I := I) g r s A).toFun B.toFun =
-      tensorL2Inner (I := I) (M := M) g r s A.toFun B.toFun +
-        tensorL2Inner (I := I) (M := M) g r (s + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s A.toFun B.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s A).toFun
           (covGrad (I := I) (M := M) g r s B).toFun := by
   have hAfun : (oneMinusConnLapSmooth (I := I) g r s A).toFun =
-      A.toFun - (rawTensorConnLapSmooth (I := I) g r s A).toFun := by
+      A.toFun - (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s A).toFun := by
     unfold oneMinusConnLapSmooth
     rw [SmoothCcTensor.toFun_sub]
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (I := I) (M := M) g r s A B
   rw [hAfun,
     tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g r s A
-      (rawTensorConnLapSmooth (I := I) g r s A) B,
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s A) B,
     hgreen]
   ring
 
@@ -121,9 +120,9 @@ omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (n : ℕ)
     (T v : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s n T).toFun v.toFun =
-      tensorL2Inner (I := I) (M := M) g r s T.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s T.toFun
         (oneMinusConnLapSmoothIter (I := I) g r s n v).toFun := by
   induction n generalizing v with
   | zero => simp only [oneMinusConnLapSmoothIter_zero]
@@ -152,9 +151,9 @@ omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_sym_split
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a b : ℕ)
     (A B : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s (a + b) A).toFun B.toFun =
-      tensorL2Inner (I := I) (M := M) g r s
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s b A).toFun
         (oneMinusConnLapSmoothIter (I := I) g r s a B).toFun := by
   rw [oneMinusConnLapSmoothIter_add (I := I) (M := M) g r s a b A]
@@ -165,11 +164,11 @@ omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_eq_add_sum_covGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (n : ℕ)
     (A B : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s n A).toFun B.toFun =
-      tensorL2Inner (I := I) (M := M) g r s A.toFun B.toFun +
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s A.toFun B.toFun +
         ∑ m ∈ Finset.range n,
-          tensorL2Inner (I := I) (M := M) g r (s + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
             (covGrad (I := I) (M := M) g r s
               (oneMinusConnLapSmoothIter (I := I) g r s m A)).toFun
             (covGrad (I := I) (M := M) g r s B).toFun := by
@@ -187,10 +186,10 @@ omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem rawConnLap_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (A B : SmoothCcTensor g r s) :
-    rawTensorConnLapSmooth (I := I) g r s (A + B) =
-      rawTensorConnLapSmooth (I := I) g r s A +
-        rawTensorConnLapSmooth (I := I) g r s B := by
-  have h0 : rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s (A + B) =
+      DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s A +
+        DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s B := by
+  have h0 : DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
     have h := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A A
     rw [sub_self, sub_self] at h
     exact h
@@ -235,7 +234,7 @@ theorem covGrad_oneMinus (g : SmoothRiemannianMetric I M) (s : ℕ)
   have hcomm := pointwiseTensorCurv_commutator_eq (I := I) (M := M) g s S
   unfold oneMinusConnLapSmooth
   rw [covGrad_sub (I := I) (M := M) g 0 s S
-    (rawTensorConnLapSmooth (I := I) g 0 s S)]
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)]
   rw [hcomm]
   abel
 

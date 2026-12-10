@@ -7,26 +7,23 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Un
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -96,12 +93,12 @@ private theorem exists_const_covDerivLowerOrderCoeff_bdd
           Jdx Jdx' y| ≤ C := by
   classical
   obtain ⟨Cχ, hCχ_nn, hCχ⟩ :=
-    chartChristoffel_bdd_on_pou_tsupport (I := I) (M := M) g α
+    Estimates.ChristoffelCorrection.chartChristoffel_bdd_on_pou_tsupport (I := I) (M := M) g α
   refine ⟨(r + s) * Cχ, by positivity, ?_⟩
   intro m Idx Idx' Jdx Jdx' y hy hb
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hb_chart
@@ -117,7 +114,7 @@ private theorem exists_const_covDerivLowerOrderCoeff_bdd
       chartLeviCivitaParallelCLM_coordEntry_eq_chartChristoffel
         (I := I) (M := M) g α hb_base m (Idx k) (Idx' k),
       abs_mul]
-    calc |chartChristoffel (I := I) g α (Idx' k) m (Idx k)
+    calc |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α (Idx' k) m (Idx k)
               (extChartAt I α b)| *
             |∏ i ∈ Finset.univ.erase k,
               (if Idx' i = Idx i then (1 : ℝ) else 0)|
@@ -133,7 +130,7 @@ private theorem exists_const_covDerivLowerOrderCoeff_bdd
       chartLeviCivitaParallelCLM_coordEntry_eq_chartChristoffel
         (I := I) (M := M) g α hb_base m (Jdx' l) (Jdx l),
       abs_mul]
-    calc |chartChristoffel (I := I) g α (Jdx l) m (Jdx' l)
+    calc |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α (Jdx l) m (Jdx' l)
               (extChartAt I α b)| *
             |∏ j ∈ Finset.univ.erase l,
               (if Jdx j = Jdx' j then (1 : ℝ) else 0)|
@@ -176,17 +173,17 @@ private lemma chartPushedRaw_pou_mul_raw_eq_component
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-      tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y := by
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y := by
   classical
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
       (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) hy,
-    tensorChartComponent_def,
-    chartPushedRaw_apply_of_mem (I := I) (M := M) α
-      (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) hy]
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def,
+    Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) hy]
   rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -198,18 +195,18 @@ private lemma chartPushedRaw_pou_mul_lowerOrderTerm_eq
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y *
         covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y =
       ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
-          tensorChartComponent (I := I) (M := M) g r s S α p.1 p.2 y := by
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α p.1 p.2 y := by
   classical
   rw [covDerivLowerOrderTerm_def
     (I := I) (M := M) g r s S α m Idx Jdx y, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [← mul_assoc, mul_comm (chartPushedRaw (I := I) (M := M) α
+  rw [← mul_assoc, mul_comm (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y)
       (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y),
     mul_assoc,
@@ -223,7 +220,7 @@ private lemma mem_pouTsupport_of_tensorChartComponent_ne_zero
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN}
-    (hne : tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y ≠ 0) :
+    (hne : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y ≠ 0) :
     y ∈ chartTargetEuclid (I := I) (M := M) α ∧
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
         pouTsupport (I := I) (M := M) α := by
@@ -231,16 +228,16 @@ private lemma mem_pouTsupport_of_tensorChartComponent_ne_zero
   have hy : y ∈ chartTargetEuclid (I := I) (M := M) α := by
     by_contra hy
     exact hne (by
-      rw [tensorChartComponent_def,
-        chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy])
+      rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def,
+        Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy])
   refine ⟨hy, ?_⟩
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hval : tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y =
+  have hval : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y =
       (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
-    rw [tensorChartComponent_def,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α
-        (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) hy]
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
+    rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def,
+      Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) hy]
     rfl
   rw [hval] at hne
   have hρ_ne : (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b ≠ 0 := by
@@ -268,11 +265,11 @@ private lemma eLpNorm_coeff_mul_component_le
         (fun y : EuclN =>
           covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
               Jdx Jdx' y *
-            tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' y) 2
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' y) 2
         ((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)) ≤
       ENNReal.ofReal Ccoeff *
-        eLpNorm (tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx') 2
+        eLpNorm (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx') 2
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
@@ -280,23 +277,23 @@ private lemma eLpNorm_coeff_mul_component_le
     (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
     with hμ_def
   set comp : EuclN → ℝ :=
-    tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' with hcomp_def
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' with hcomp_def
   set coeff : EuclN → ℝ :=
     fun y => covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
       Jdx Jdx' y with hcoeff_def
   have hμ_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
+    Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   have hmeas : AEStronglyMeasurable (fun y : EuclN => coeff y * comp y) μ := by
     rw [hμ_def]
     refine ContinuousOn.aestronglyMeasurable ?_ hμ_meas
     exact (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M)
       g r s α m Idx Idx' Jdx Jdx').continuousOn.mul
-      (tensorChartComponent_continuous (I := I) (M := M)
+      (Integration.L2.Tensor.tensorChartComponent_continuous (I := I) (M := M)
         g r s S α Idx' Jdx').continuousOn
   have hb : ∀ᵐ y ∂μ, comp y ≠ 0 → ‖coeff y‖ ≤ Ccoeff := by
     rw [hμ_def, ae_restrict_iff' hμ_meas]
     exact Filter.Eventually.of_forall (fun y hy hne => by
-      have hne' : tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' y ≠ 0 := by
+      have hne' : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' y ≠ 0 := by
         rwa [← hcomp_def]
       obtain ⟨hy_target, hy_support⟩ :=
         mem_pouTsupport_of_tensorChartComponent_ne_zero
@@ -308,13 +305,13 @@ private lemma eLpNorm_coeff_mul_component_le
 omit [CompleteSpace E] in
 theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensorH1 g r s)
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Variational.SmoothCcTensorH1 g r s)
       (Idx : Fin r → Fin (Module.finrank ℝ E))
       (Jdx : Fin s → Fin (Module.finrank ℝ E)),
       ∑ m : Fin (Module.finrank ℝ E),
         eLpNorm
           (fun y : EuclN =>
-            chartPushedRaw (I := I) (M := M) α
+            Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
                 (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y *
               covDerivLowerOrderTerm (I := I) (M := M) g r s S.toCcTensor α
                 m Idx Jdx y) 2
@@ -325,7 +322,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
   obtain ⟨Ccoeff, hCcoeff_nn, hCcoeff⟩ :=
     exists_const_covDerivLowerOrderCoeff_bdd (I := I) (M := M) g r s α
   obtain ⟨Ccomp, hCcomp_nn, hCcomp⟩ :=
-    tensorChartComponent_eLpNorm_le_uniform (I := I) (M := M) g r s α
+    Integration.L2.Tensor.tensorChartComponent_eLpNorm_le_uniform (I := I) (M := M) g r s α
   set n : ℕ := Module.finrank ℝ E with hn_def
   set Npair : ℕ := Fintype.card ((Fin r → Fin n) × (Fin s → Fin n))
     with hNpair_def
@@ -343,11 +340,11 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
     (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
     with hμ_def
   have hμ_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
+    Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   have hdir : ∀ m : Fin n,
       eLpNorm
           (fun y : EuclN =>
-            chartPushedRaw (I := I) (M := M) α
+            Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
                 (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y *
               covDerivLowerOrderTerm (I := I) (M := M) g r s S.toCcTensor α
                 m Idx Jdx y) 2 μ ≤
@@ -355,7 +352,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
     intro m
     have hae :
         (fun y : EuclN =>
-            chartPushedRaw (I := I) (M := M) α
+            Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
                 (⇑(chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)) y *
               covDerivLowerOrderTerm (I := I) (M := M) g r s S.toCcTensor α
                 m Idx Jdx y)
@@ -364,7 +361,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
           (fun y : EuclN =>
             covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1
                 Jdx p.2 y *
-              tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
                 p.1 p.2 y) := by
       rw [hμ_def]
       refine (ae_restrict_iff' hμ_meas).mpr ?_
@@ -374,7 +371,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
         (I := I) (M := M) g r s S.toCcTensor α m Idx Jdx hy
     rw [eLpNorm_congr_ae hae]
     have hcomp_h1 : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
-        eLpNorm (tensorChartComponent (I := I) (M := M)
+        eLpNorm (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M)
             g r s S.toCcTensor α p.1 p.2) 2 μ ≤
           ENNReal.ofReal Ccomp * (‖S‖₊ : ℝ≥0∞) := by
       intro p
@@ -384,13 +381,13 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
       refine hb.trans (mul_le_mul_of_nonneg_left ?_ (zero_le))
       rw [← hnorm_cast]
       exact ENNReal.ofReal_le_ofReal
-        (SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)
+        (Variational.SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)
     have hsummand : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
         eLpNorm
             (fun y : EuclN =>
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1
                   Jdx p.2 y *
-                tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
                   p.1 p.2 y) 2 μ ≤
           ENNReal.ofReal (Ccoeff * Ccomp) * (‖S‖₊ : ℝ≥0∞) := by
       intro p
@@ -399,10 +396,10 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
               (fun y : EuclN =>
                 covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1
                     Jdx p.2 y *
-                  tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
+                  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
                     p.1 p.2 y) 2 μ ≤
             ENNReal.ofReal Ccoeff *
-              eLpNorm (tensorChartComponent (I := I) (M := M)
+              eLpNorm (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M)
                 g r s S.toCcTensor α p.1 p.2) 2 μ := by
         rw [hμ_def]
         exact eLpNorm_coeff_mul_component_le (I := I) (M := M) g r s
@@ -419,9 +416,9 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   exact (hconstant n (Npair * (Ccoeff * Ccomp))).le
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder
 
 end

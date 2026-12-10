@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def ObservationTower.UniformScalarComparisonsAbove {P : OrientedThreeStage.{u}} {g : P.Metric}
+def ObservationTower.UniformScalarComparisonsAbove {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (c A : ℝ) : Prop :=
   ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
     ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
@@ -35,7 +35,7 @@ def ObservationTower.UniformScalarComparisonsAbove {P : OrientedThreeStage.{u}} 
         ScalarComparisonHypotheses c (T.observe b hb.le).horizon
           (T.observe b hb.le).eventTimes W ∧ W 0 ≤ A
 
-def ObservationTower.UniformSlopeBoundsAbove {P : OrientedThreeStage.{u}} {g : P.Metric}
+def ObservationTower.UniformSlopeBoundsAbove {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (c A : ℝ) : Prop :=
   ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
     ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
@@ -48,11 +48,11 @@ def ObservationTower.UniformSlopeBoundsAbove {P : OrientedThreeStage.{u}} {g : P
         (∀ e ∈ (T.observe b hb.le).eventTimes,
           (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e)) ∧
         (∀ t ∈ Ico 0 (T.observe b hb.le).horizon, t ∉ (T.observe b hb.le).eventTimes →
-          UpperRightDiniSlopeBound W c t) ∧
+          DifferentialGeometry.Topology.ThreeManifold.UpperRightDiniSlopeBound W c t) ∧
         W 0 ≤ A
 
 theorem ObservationTower.uniformRecordsAbove_iff_uniformScalarComparisonsAbove
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ} :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ} :
     T.UniformRecordsAbove c A ↔ T.UniformScalarComparisonsAbove c A := by
   constructor
   · intro h b hb hlt terminal
@@ -63,7 +63,7 @@ theorem ObservationTower.uniformRecordsAbove_iff_uniformScalarComparisonsAbove
     exact ⟨{ value := W, hypotheses := hW, initial_le := hinit }⟩
 
 theorem ObservationTower.uniformRecordsAbove_iff_isEmpty_above_threshold
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ} :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ} :
     T.UniformRecordsAbove c A ↔
       ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
         IsEmpty ((T.observe b hb.le).stage
@@ -72,7 +72,7 @@ theorem ObservationTower.uniformRecordsAbove_iff_isEmpty_above_threshold
     T.uniformRecordsAbove_of_records_vacuous⟩
 
 theorem ObservationTower.not_uniformRecordsAbove_of_nonempty_above_threshold
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ}
     (h : ∃ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b ∧
       Nonempty ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier) :
@@ -83,33 +83,33 @@ theorem ObservationTower.not_uniformRecordsAbove_of_nonempty_above_threshold
     (T.uniformRecordsAbove_iff_isEmpty_above_threshold.mp hrec b hb hlt).false x
 
 theorem ObservationTower.uniformRecordsAbove_of_uniformSlopeBoundsAbove
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) {c A : ℝ}
     (hc : 0 < c) (h : T.UniformSlopeBoundsAbove c A) : T.UniformRecordsAbove c A := by
   rw [T.uniformRecordsAbove_iff_uniformScalarComparisonsAbove]
   intro b hb hlt terminal
   obtain ⟨W, hnonneg, hcont, hrcont, hjump, hslope, hinit⟩ := h b hb hlt terminal
   refine ⟨W, DifferentialGeometry.Analysis.ODE.scalarComparisonHypotheses_of_slopeBound hc (by simpa using hb)
-    (ObservedHistory.eventTimes_finite (T.observe b hb.le))
-    (ObservedHistory.eventTimes_subset_Ioc (T.observe b hb.le))
+    (EventData.ObservedHistory.eventTimes_finite (T.observe b hb.le))
+    (EventData.ObservedHistory.eventTimes_subset_Ioc (T.observe b hb.le))
     hnonneg hcont hrcont hjump hslope, hinit⟩
 
-theorem observedComparisonRecord_nonempty_of_slopeBound {H : ObservedHistory.{u}} {c A : ℝ}
+theorem observedComparisonRecord_nonempty_of_slopeBound {H : EventData.ObservedHistory.{u}} {c A : ℝ}
     {W : ℝ → ℝ} (hc : 0 < c) (hH : 0 < H.horizon)
     (hnonneg : ∀ t ∈ Icc 0 H.horizon, 0 ≤ W t)
     (hcont : ∀ t ∈ Icc 0 H.horizon, t ∉ H.eventTimes →
       ContinuousWithinAt W (Icc 0 H.horizon) t)
     (hrcont : ∀ t ∈ Ico 0 H.horizon, ContinuousWithinAt W (Ici t) t)
     (hjump : ∀ e ∈ H.eventTimes, (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e))
-    (hslope : ∀ t ∈ Ico 0 H.horizon, t ∉ H.eventTimes → UpperRightDiniSlopeBound W c t)
+    (hslope : ∀ t ∈ Ico 0 H.horizon, t ∉ H.eventTimes → DifferentialGeometry.Topology.ThreeManifold.UpperRightDiniSlopeBound W c t)
     (hinit : W 0 ≤ A) :
-    Nonempty (ObservedComparisonRecord H c A) :=
+    Nonempty (Extinction.Families.ObservedComparisonRecord H c A) :=
   ⟨{ value := W
      hypotheses := DifferentialGeometry.Analysis.ODE.scalarComparisonHypotheses_of_slopeBound hc hH
-       (ObservedHistory.eventTimes_finite H) (ObservedHistory.eventTimes_subset_Ioc H)
+       (EventData.ObservedHistory.eventTimes_finite H) (EventData.ObservedHistory.eventTimes_subset_Ioc H)
        hnonneg hcont hrcont hjump hslope
      initial_le := hinit }⟩
 
-theorem ObservationTower.uniformRecordsAbove_empty (P : OrientedThreeStage.{u})
+theorem ObservationTower.uniformRecordsAbove_empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     [hP : IsEmpty P.Carrier] (g : P.Metric) (c A : ℝ) :
     (RetainedCoreObservationTower.empty P g).toObservationTower.UniformRecordsAbove c A :=
   ObservationTower.uniformRecordsAbove_of_records_vacuous _
@@ -134,7 +134,7 @@ theorem hasCoreCompatibleObservationTower_of_retainedCoreTower_uniformRecordsAbo
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (hrec : T.toObservationTower.UniformRecordsAbove c A) :
     hasCoreCompatibleObservationTower M g :=
@@ -145,7 +145,7 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_uniformRecordsAbove
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (hrec : T.toObservationTower.UniformRecordsAbove c A) :
     hasExtinctObservationTower M g :=
@@ -156,7 +156,7 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_uniformScalarComparisons
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (h : T.toObservationTower.UniformScalarComparisonsAbove c A) :
     hasExtinctObservationTower M g :=
@@ -167,7 +167,7 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_uniformSlopeBoundsAbove
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (hc : 0 < c) (h : T.toObservationTower.UniformSlopeBoundsAbove c A) :
     hasExtinctObservationTower M g :=
@@ -178,7 +178,7 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_isEmpty_above_threshold
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     {c A : ℝ} (h : ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
       (T.toObservationTower.observe b hb.le).IsExtinctAtHorizon) :

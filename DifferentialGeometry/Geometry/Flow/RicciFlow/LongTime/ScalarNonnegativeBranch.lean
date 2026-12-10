@@ -11,31 +11,31 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def EventuallyNonnegativeScalar {P : OrientedThreeStage.{u}} {g : P.Metric}
+def EventuallyNonnegativeScalar {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ x : s.stage.Carrier, 0 ≤ metricScalarAt s.metric x
 
-def NormalizedVolumeVanishes {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NormalizedVolumeVanishes {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ T : ℝ,
     ∀ s : RegularSlice F.observation, T ≤ s.time →
       normalizedTotalVolume s < ENNReal.ofReal η
 
-def NoFixedNormalizedSeedSequence {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NoFixedNormalizedSeedSequence {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∀ (S : LatePointSequence F) (a v : ℝ), 0 < a → 0 < v →
     ¬ (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem exists_nonnegative_slice_after
@@ -55,7 +55,7 @@ theorem normalizedVolumeVanishes_of_physical_bound
   let V := (sliceTotalVolume s₀).toReal
   have hfin : sliceTotalVolume s₀ ≠ ⊤ :=
     (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := ThreeModel) (M := s₀.stage.Carrier) s₀.metric).measure_univ_lt_top.ne
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := s₀.stage.Carrier) s₀.metric).measure_univ_lt_top.ne
   have hlimit : Tendsto (fun t : ℝ => (Real.sqrt t⁻¹) ^ 3 * V) atTop (𝓝 0) := by
     have hi : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero
     have hs := Real.continuous_sqrt.continuousAt.tendsto.comp hi
@@ -89,7 +89,7 @@ theorem noFixedNormalizedSeedSequence_of_normalizedVolumeVanishes
   intro S a v ha hv hseed
   obtain ⟨T, hT⟩ := hvol (v * a ^ 3) (mul_pos hv (pow_pos ha _))
   obtain ⟨j, hj⟩ := ((tendsto_atTop.mp S.times_tendsto) T).exists
-  have hball : ballVolume (S.slices j).normalizedMetric (S.point j) a ≤
+  have hball : DifferentialGeometry.Geometry.Measure.ballVolume (S.slices j).normalizedMetric (S.point j) a ≤
       normalizedTotalVolume (S.slices j) := measure_mono (subset_univ _)
   exact (not_lt_of_ge ((hseed j).2.trans hball)) (hT (S.slices j) hj)
 

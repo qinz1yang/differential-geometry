@@ -133,7 +133,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure ConeFilling where
   p : ℕ
@@ -651,4 +651,4 @@ abbrev filledCutCarrier : CompactCarrier.{u} where
 
 end ConeFilling
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

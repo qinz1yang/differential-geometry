@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Notation
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
 
 open Set
 
@@ -89,4 +89,4 @@ theorem faceWeightCoord_eq_of_sum_eq {v : ι → E} (hv : AffineIndependent ℝ 
     rw [faceWeightCoord_eq_zero_of_not_mem C a hiC,
       faceWeightCoord_eq_zero_of_not_mem D b hiD]
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

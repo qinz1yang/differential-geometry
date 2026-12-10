@@ -7,23 +7,19 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set Metric Module
-open DifferentialGeometry.Integral
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.CovariantDerivativeAlong
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -380,7 +376,7 @@ theorem greatCircle_geodesic
       (I := 𝓡 n) (g := roundMetric (E := E) (n := n))
       (γ := γ) (X := fun y => Y y) (r₀ := t) hγ hY
   have halong :
-      covDerivAlong (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ
+      ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ
           (fun r => (mfderiv 𝓘(ℝ, ℝ) (𝓡 n) γ r) (1 : ℝ)) t = 0 := by
     have hvelocity : (fun r => (mfderiv 𝓘(ℝ, ℝ) (𝓡 n) γ r) (1 : ℝ)) =
         fun r => Y (γ r) := by
@@ -393,7 +389,7 @@ theorem greatCircle_geodesic
     simpa [leviCivitaConnection,
       DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
   exact
-    (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    (ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ t hγ).mp halong
 
 end Geometry

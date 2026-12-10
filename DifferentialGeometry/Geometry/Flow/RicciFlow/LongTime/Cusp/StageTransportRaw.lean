@@ -19,7 +19,7 @@ universe u
 
 section Survivor
 
-variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+variable (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
 def backwardSurvivorContinuousMap (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
     C(H.backwardSurvivorDomain first last hle, (H.stage j).Carrier) :=
@@ -31,7 +31,7 @@ end Survivor
 
 section ActiveStage
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
 theorem activeStage_eq_of_no_event (s t : Icc (0 : ℝ) H.horizon) (hst : (s : ℝ) ≤ t)
     (hno : ∀ i : Fin (H.eventCount + 1), H.time i ∉ Ioc (s : ℝ) t) :
@@ -48,7 +48,7 @@ end ActiveStage
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens H.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → H.Carrier → (postStage F.observation t).Carrier}

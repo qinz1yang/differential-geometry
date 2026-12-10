@@ -17,23 +17,23 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance BallHandleCycleCover.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance Decomposition.BallHandleCycleCover.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance BallHandleCycleCover.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance Decomposition.BallHandleCycleCover.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance BallHandleCycleCover.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance Decomposition.BallHandleCycleCover.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance BallHandleCycleCover.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance Decomposition.BallHandleCycleCover.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace DecompositionCertificate
 
 namespace CyclePartition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {D : DecompositionCertificate W E}
   (P : D.CyclePartition)
 
 theorem toBallHandleCycle_spec (hprodD : D.RimProduct) (j : Fin P.cnt) :
@@ -45,7 +45,7 @@ theorem toBallHandleCycle_spec (hprodD : D.RimProduct) (j : Fin P.cnt) :
 
 end CyclePartition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem exists_ballHandleCycles_of_badVertexCount_eq_zero (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) :

@@ -53,7 +53,7 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
       rw [hψsp]; exact hgψ
     have hτmd : MDifferentiableAt 𝓘(ℝ, Fin n → ℝ) I ψ (ψ.symm p) := by
       rw [hψsp]; exact hψmd
-    have key := MorseExistence.isCriticalPointAt_iff_fderiv_of_localInverse I hleft hright hψsmd
+    have key := Strip.Foundations.isCriticalPointAt_iff_fderiv_of_localInverse I hleft hright hψsmd
       hτmd hh
     rw [hψsp] at key
     have heq : g =ᶠ[𝓝 p] ((g ∘ ψ) ∘ ψ.symm) := by
@@ -63,7 +63,7 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
     rw [heq.mfderiv_eq]
     exact key
   refine ⟨hcrit_iff, fun hcrit => ?_⟩
-  set h : (Fin n → ℝ) → ℝ := MorseExistence.chartRep I g p with hhdef
+  set h : (Fin n → ℝ) → ℝ := Strip.Foundations.chartRep I g p with hhdef
   set σ : (Fin n → ℝ) → (Fin n → ℝ) := e ∘ ψ with hσdef
   set τ : (Fin n → ℝ) → (Fin n → ℝ) := ψ.symm ∘ e.symm with hτdef
   have hσx : σ y₀ = e p := rfl
@@ -88,11 +88,11 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
       exact hψs.contMDiffAt (ψ.open_target.mem_nhds hψt)
     exact h2.comp _ h1
   have hσ : ContDiffAt ℝ 2 σ y₀ :=
-    (contMDiffAt_iff_contDiffAt.1 hσsm).of_le MorseExistence.two_le_infty
+    (contMDiffAt_iff_contDiffAt.1 hσsm).of_le Strip.Foundations.two_le_infty
   have hτ : ContDiffAt ℝ 2 τ (σ y₀) :=
-    (contMDiffAt_iff_contDiffAt.1 hτsm).of_le MorseExistence.two_le_infty
+    (contMDiffAt_iff_contDiffAt.1 hτsm).of_le Strip.Foundations.two_le_infty
   have hh : ContDiffAt ℝ 2 h (σ y₀) :=
-    (MorseExistence.contDiffAt_chartRep hg hep).of_le MorseExistence.two_le_infty
+    (Strip.Foundations.contDiffAt_chartRep hg hep).of_le Strip.Foundations.two_le_infty
   have hτσ : τ ∘ σ =ᶠ[𝓝 y₀] id := by
     filter_upwards [hUσ] with y hy
     simp only [hτdef, hσdef, Function.comp_apply, id, e.left_inv hy.2, ψ.left_inv hy.1]
@@ -104,16 +104,16 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
     change g (ψ y) = g (e.symm (e (ψ y)))
     rw [e.left_inv hy.2]
   have hcrit' : fderiv ℝ h (σ y₀) = 0 := by
-    rw [← MorseExistence.fderiv_comp_eq_zero_iff hh hσ hτ hτσ hστ, ← hgeq.fderiv_eq]
+    rw [← Strip.Foundations.fderiv_comp_eq_zero_iff hh hσ hτ hτσ hστ, ← hgeq.fderiv_eq]
     exact hcrit
   have hcritp : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g p := hcrit_iff.2 hcrit
   have hHess : DifferentialGeometry.Topology.Morse.chartHessianAt (g ∘ ψ) y₀ = DifferentialGeometry.Topology.Morse.chartHessianAt (h ∘ σ) y₀ :=
-    MorseExistence.chartHessianAt_congr hgeq
+    Strip.Foundations.chartHessianAt_congr hgeq
   have hHessp : hessianAt I g p = DifferentialGeometry.Topology.Morse.chartHessianAt h (σ y₀) := rfl
   refine ⟨?_, ?_⟩
   · change (Morse.IsCriticalPointAt I g p ∧
       (QuadraticMap.associated (R := ℝ) (hessianAt I g p)).SeparatingLeft) ↔ _
-    rw [hHessp, hHess, MorseExistence.separatingLeft_chartHessianAt_comp_iff hh hσ hτ hτσ hστ
+    rw [hHessp, hHess, Strip.Foundations.separatingLeft_chartHessianAt_comp_iff hh hσ hτ hτσ hστ
       hcrit']
     exact ⟨fun hx => hx.2, fun hx => ⟨hcritp, hx⟩⟩
   · unfold morseIndex
@@ -152,7 +152,7 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
       refine ⟨⟨L, fun u => ?_⟩⟩
       change fderiv ℝ (fderiv ℝ h) (σ y₀) (S u) (S u) =
         fderiv ℝ (fderiv ℝ (h ∘ σ)) y₀ u u
-      rw [MorseExistence.fderiv_fderiv_comp_of_fderiv_eq_zero hh hσ hcrit']
+      rw [Strip.Foundations.fderiv_fderiv_comp_of_fderiv_eq_zero hh hσ hcrit']
     exact hequiv.sigNeg_eq.symm
 
 end

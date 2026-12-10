@@ -8,12 +8,12 @@ public import Mathlib.Geometry.Manifold.VectorField.Pullback
 
 @[expose] public section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
-noncomputable def Diffeomorph.pushforward
+noncomputable def pushforward
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -22,7 +22,7 @@ noncomputable def Diffeomorph.pushforward
     ∀ x : M, TangentSpace I x :=
   fun x => Φ.apply_symm_apply x ▸ (mfderiv I I Φ (Φ.symm x)) (W (Φ.symm x))
 
-theorem Diffeomorph.pushforward_image
+theorem pushforward_image
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -40,7 +40,7 @@ theorem Diffeomorph.pushforward_image
       (W (Φ.symm (Φ x))))).trans ?_
   rw [hbase]
 
-theorem Diffeomorph.mfderiv_symm_self
+theorem mfderiv_symm_self
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -62,7 +62,7 @@ theorem Diffeomorph.mfderiv_symm_self
   simpa only [ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply] using! happ
 
-theorem Diffeomorph.mfderiv_self_symm
+theorem mfderiv_self_symm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -91,7 +91,7 @@ theorem Diffeomorph.mfderiv_self_symm
   simpa only [ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply] using! happ
 
-@[simp] theorem Diffeomorph.pushforward_refl
+@[simp] theorem pushforward_refl
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -102,7 +102,7 @@ theorem Diffeomorph.mfderiv_self_symm
     (Diffeomorph.pushforward_image (I := I)
       (Diffeomorph.refl I M ∞) W x)
 
-theorem Diffeomorph.pushforward_eq_mpullback_symm
+theorem pushforward_eq_mpullback_symm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -143,7 +143,7 @@ theorem Diffeomorph.pushforward_eq_mpullback_symm
   exact eqRec_heq (φ := fun w => TangentSpace I w) (Φ.apply_symm_apply z)
     ((mfderiv I I (⇑Φ) (Φ.symm z)) (Y (Φ.symm z)))
 
-theorem Diffeomorph.pushforward_contMDiff
+theorem pushforward_contMDiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -164,4 +164,4 @@ theorem Diffeomorph.pushforward_contMDiff
     (f := ⇑Φ.symm) (m := (∞ : WithTop ℕ∞)) (n := (∞ : WithTop ℕ∞))
     hY Φ.symm.contMDiff hinv (by simp)
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph

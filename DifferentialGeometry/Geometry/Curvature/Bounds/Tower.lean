@@ -14,7 +14,6 @@ public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -23,12 +22,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
+
 
 open scoped Manifold ContDiff _root_.Topology
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -42,9 +40,9 @@ variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
 noncomputable def ricCovTower
     (g gRef : SmoothRiemannianMetric I M) (s : Nat) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (2 + s) :=
-  iterCov (I := I) gRef 2
+  DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gRef 2
     (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
       (I := I) (M := M)
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
@@ -53,10 +51,10 @@ noncomputable def ricCovTower
 
 
 
-end CheegerGromovCompactness
-end DifferentialGeometry
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.Bounds
+
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Connection
@@ -76,16 +74,15 @@ theorem ricCovTower_scaleMetric_right (c : ℝ) (hc : 0 < c) (g h : SmoothRieman
     (s : ℕ) :
     ricCovTower (I := I) g (scaleMetric c hc h) s = ricCovTower (I := I) g h s := by
   unfold ricCovTower
-  exact DifferentialGeometry.Geometry.Tensor.iterCov_scaleMetric h c hc 2 _ s
+  exact DifferentialGeometry.Geometry.Metric.Tensor.iterCov_scaleMetric h c hc 2 _ s
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.Bounds
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
 
 open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -96,26 +93,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem sqrt_normSq0S_ricCovTower_le_curvDerivNorm
     (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     Real.sqrt (normSq0S g x (2 + m) (ricCovTower g g m x)) ≤
-      Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * curvDerivNorm m g x := by
+      Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * CurvatureOperator.Derivatives.curvDerivNorm m g x := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hric : ricCovTower (I := I) g g m =
-      iterCov (I := I) g 2
-        (DifferentialGeometry.Tensor.RSTensor.metricTraceCovariantFourField
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 2
+        (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceCovariantFourField
           (I := I) (M := M) g
           (DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M) g)) m := by
     unfold ricCovTower
-    rw [DifferentialGeometry.Geometry.Connection.levi_civita_ricci_section_eq_riemann_trace]
+    rw [DifferentialGeometry.Geometry.Curvature.Metric.levi_civita_ricci_section_eq_riemann_trace]
     rfl
   have hsq : normSq0S g x (2 + m) (ricCovTower g g m x) ≤
-      (Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2) * curvDerivNormSq m g x := by
+      (Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2) * CurvatureOperator.Derivatives.curvDerivNormSq m g x := by
     rw [hric]
-    have h := iterRic_normSq_le (I := I) (M := M) g
+    have h := DifferentialGeometry.Geometry.Metric.iterRic_normSq_le (I := I) (M := M) g
       (DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M) g) m x
-    rw [← curvCovDeriv_normSq_eq (I := I) (M := M) g m x] at h
-    simpa [curvDerivNormSq] using h
+    rw [← CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq (I := I) (M := M) g m x] at h
+    simpa [CurvatureOperator.Derivatives.curvDerivNormSq] using h
   have hsqrt := Real.sqrt_le_sqrt hsq
   rw [Real.sqrt_mul (by positivity)] at hsqrt
   exact hsqrt
 
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.Bounds

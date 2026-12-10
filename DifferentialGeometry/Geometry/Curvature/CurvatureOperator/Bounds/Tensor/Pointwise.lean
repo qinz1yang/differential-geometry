@@ -6,12 +6,11 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Pointwi
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (exists_riemannianFiberNormSq_pointwise_bound
     riemannianFiberNormSq)
 open DifferentialGeometry.SmoothRiemannianMetric
   (metricInnerOpNorm)
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -22,8 +21,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

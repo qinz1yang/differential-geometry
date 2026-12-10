@@ -12,9 +12,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -34,19 +32,19 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable {g : SmoothRiemannianMetric I M}
 
 noncomputable def timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     {σ T : ℝ} (hσ : 0 ≤ σ)
-    (F : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T) :
-    timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T :=
+    (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T :=
   (S σ hσ).compLpL 2 (timeMeasure T) F
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem timeL2Map_coeFn
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     {σ T : ℝ} (hσ : 0 ≤ σ)
-    (F : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T) :
+    (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T) :
     timeL2Map (I := I) (M := M) (g := g) S hσ F =ᵐ[timeMeasure T]
       fun t => S σ hσ (F t) :=
   (S σ hσ).coeFn_compLpL (p := 2) (μ := timeMeasure T) F
@@ -70,17 +68,17 @@ lemma coeFn_sum_smul {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem timeModeCoeff_timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
       TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
     {σ T : ℝ} (hσ : 0 ≤ σ)
-    (F : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T)
+    (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T)
     (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
     timeModeCoeff (I := I) (M := M)
         (timeL2Map (I := I) (M := M) (g := g) S hσ F) i =
@@ -101,10 +99,10 @@ theorem timeModeCoeff_timeL2Map
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem timeL2Map_add
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     {σ T : ℝ} (hσ : 0 ≤ σ)
-    (F G : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T) :
+    (F G : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ) T) :
     timeL2Map (I := I) (M := M) (g := g) S hσ (F + G) =
       timeL2Map (I := I) (M := M) (g := g) S hσ F +
         timeL2Map (I := I) (M := M) (g := g) S hσ G := by
@@ -114,7 +112,7 @@ theorem timeL2Map_add
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma homModeCoeff_coeFn {a T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ j) =ᵐ[timeMeasure T]
       fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j) * t) *
@@ -132,8 +130,8 @@ lemma perModeConvolutionL2_congr {lam lam' T : ℝ} (h : lam = lam')
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem homModeCoeff_timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
@@ -141,11 +139,11 @@ theorem homModeCoeff_timeL2Map
     (hblock : ∀ i j : TensorEigenIdx (I := I) (M := M) g 0 2,
       j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
         TensorEigenIdx.lambda (I := I) (M := M) i)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
     {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
         (S (a + 2) h2 u₀) i =
@@ -170,8 +168,8 @@ theorem homModeCoeff_timeL2Map
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem solutionModeCoeff_timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
@@ -179,11 +177,11 @@ theorem solutionModeCoeff_timeL2Map
     (hblock : ∀ i j : TensorEigenIdx (I := I) (M := M) g 0 2,
       j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
         TensorEigenIdx.lambda (I := I) (M := M) i)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
     {a T : ℝ} (ha : (0 : ℝ) ≤ a) (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T)
     (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
     solutionModeCoeff (I := I) (M := M) (a := a) hT
         (timeL2Map (I := I) (M := M) (g := g) S ha f) i =
@@ -203,8 +201,8 @@ theorem solutionModeCoeff_timeL2Map
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem homogeneousSolutionField_timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
@@ -212,12 +210,12 @@ theorem homogeneousSolutionField_timeL2Map
     (hblock : ∀ i j : TensorEigenIdx (I := I) (M := M) g 0 2,
       j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
         TensorEigenIdx.lambda (I := I) (M := M) i)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
-    (hCompact : IsCompactOperator ⇑(tensorResolventL2 (I := I) (M := M) g 0 2))
+    (hCompact : IsCompactOperator ⇑(Spectral.Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g 0 2))
     {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2) (hT : 0 ≤ T)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
     timeL2Map (I := I) (M := M) (g := g) S h2
         (maximalRegularityHomogeneousSolutionField (I := I) (M := M) a T u₀) =
       maximalRegularityHomogeneousSolutionField (I := I) (M := M) a T
@@ -234,8 +232,8 @@ theorem homogeneousSolutionField_timeL2Map
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem solutionField_timeL2Map
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
@@ -243,12 +241,12 @@ theorem solutionField_timeL2Map
     (hblock : ∀ i j : TensorEigenIdx (I := I) (M := M) g 0 2,
       j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
         TensorEigenIdx.lambda (I := I) (M := M) i)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
-    (hCompact : IsCompactOperator ⇑(tensorResolventL2 (I := I) (M := M) g 0 2))
+    (hCompact : IsCompactOperator ⇑(Spectral.Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g 0 2))
     {a T : ℝ} (ha : (0 : ℝ) ≤ a) (h2 : (0 : ℝ) ≤ a + 2) (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     timeL2Map (I := I) (M := M) (g := g) S h2
         (maximalRegularitySolutionField (I := I) (M := M) a hT f) =
       maximalRegularitySolutionField (I := I) (M := M) a hT
@@ -265,8 +263,8 @@ theorem solutionField_timeL2Map
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem commute_duhamel_of_eigenspace_invariant
-    (S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ)
+    (S : ∀ σ : ℝ, 0 ≤ σ → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (block : TensorEigenIdx (I := I) (M := M) g 0 2 →
       Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (A : TensorEigenIdx (I := I) (M := M) g 0 2 →
@@ -274,13 +272,13 @@ theorem commute_duhamel_of_eigenspace_invariant
     (hblock : ∀ i j : TensorEigenIdx (I := I) (M := M) g 0 2,
       j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
         TensorEigenIdx.lambda (I := I) (M := M) i)
-    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
       (i : TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j)
-    (hCompact : IsCompactOperator ⇑(tensorResolventL2 (I := I) (M := M) g 0 2))
+    (hCompact : IsCompactOperator ⇑(Spectral.Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g 0 2))
     {a T : ℝ} (ha : (0 : ℝ) ≤ a) (h2 : (0 : ℝ) ≤ a + 2) (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     timeL2Map (I := I) (M := M) (g := g) S h2
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ f) =
       maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT

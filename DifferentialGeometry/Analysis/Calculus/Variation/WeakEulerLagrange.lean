@@ -31,7 +31,7 @@ theorem weak_euler_lagrange_of_isLocalMinOn
           inner ℝ (A t (u.toFun t) (u.deriv t)) (v.deriv t)) 0)
     (hmin : IsLocalMinOn
       (fun w : timeH1 X L => ∫ t in (0 : ℝ)..L,
-        quadraticLagrangian A V w t) (sameTimeEnds u) u)
+        quadraticLagrangian A V w t) (EulerLagrange.sameTimeEnds u) u)
     (hFint : IntegrableOn
       (fun t => quadraticVariationalForce A V t (u.toFun t) (u.deriv t))
       (Icc (0 : ℝ) L) volume) :
@@ -48,7 +48,7 @@ theorem weak_euler_lagrange_of_isLocalMinOn
   intro v hv0 hvL
   let line : ℝ → timeH1 X L := fun c => u + c • v
   have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
+  have hmaps : univ ⊆ line ⁻¹' EulerLagrange.sameTimeEnds u := by
     intro c _
     constructor
     · simp only [line, timeH1.initial_add, timeH1.initial_smul,
@@ -62,7 +62,7 @@ theorem weak_euler_lagrange_of_isLocalMinOn
     rw [← isLocalMinOn_univ_iff]
     have hmin' : IsLocalMinOn
         (fun w : timeH1 X L => ∫ t in (0 : ℝ)..L,
-          quadraticLagrangian A V w t) (sameTimeEnds u) (line 0) := by
+          quadraticLagrangian A V w t) (EulerLagrange.sameTimeEnds u) (line 0) := by
       simpa only [hline0] using hmin
     exact hmin'.comp_continuousOn hmaps
       (continuous_const.add (continuous_id.smul continuous_const)).continuousOn

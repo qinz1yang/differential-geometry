@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -63,4 +63,4 @@ theorem expMap_injective_on_ray {r : ℕ∞} (hr : 1 ≤ r)
   rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hs0] at hkey
   nlinarith
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

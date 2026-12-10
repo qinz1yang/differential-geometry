@@ -10,11 +10,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
@@ -60,12 +59,12 @@ abbrev PieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
 instance actualPieceTop (k) : TopologicalSpace (PieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;> dsimp only [PieceCarrier, Sum.elim] <;> infer_instance
 
-instance actualPieceChart (k) : ChartedSpace ThreeSpace
+instance actualPieceChart (k) : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
     (PieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;> dsimp only [PieceCarrier, actualPieceTop, Sum.elim] <;>
     infer_instance
 
-instance actualPieceManifold (k) : IsManifold ThreeModel ∞
+instance actualPieceManifold (k) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
     (PieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;>
     dsimp only [PieceCarrier, actualPieceTop, actualPieceChart, Sum.elim] <;> infer_instance
@@ -76,4 +75,4 @@ instance actualPieceT2 (k) : T2Space (PieceCarrier H first last j e W k) := by
 
 end Carrier
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

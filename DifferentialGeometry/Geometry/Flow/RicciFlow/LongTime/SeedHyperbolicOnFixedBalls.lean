@@ -13,11 +13,11 @@ public section
 
 section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -26,7 +26,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hP6 : hasLateCanonicalNeighbourhoods Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
@@ -38,7 +38,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -49,7 +49,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
         HasNormalizedSeed s p a v →
         ∀ y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time),
           C / s.time ≤ metricScalarAt s.metric y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
             W.capTubeHasNeckChart Hp.epsilon := by
   intro a v L ha hv hL
   obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
@@ -114,10 +114,10 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
       (hj : s.history.activeStage (sliceTop s) = j) (p : (s.history.stage j).Carrier),
       (∀ q' ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q' (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (v * ρ ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric j s.time) p ρ →
+      ENNReal.ofReal (v * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric j s.time) p ρ →
       ∀ y ∈ riemannianBallOf (s.history.stageMetric j s.time) p (L * Real.sqrt s.time),
         max 1 (K1 / (q * b1 ^ 2)) / s.time ≤ metricScalarAt (s.history.stageMetric j s.time) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
           W.capTubeHasNeckChart Hp.epsilon := by
     intro j hj p hsec hvol y hy hRy
     obtain ⟨hs1, hv1⟩ := hsd _ (s.history.stageMetric j s.time) p v ρ r hv hrpos hrρ hsec hvol
@@ -163,7 +163,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
       have h1 : 1 / (csd * (csd * v)) ≤ A := le_max_left _ _
       have := inv_anti₀ (by positivity : 0 < 1 / (csd * (csd * v))) h1
       rwa [one_div, inv_inv] at this
-    have hvolA : ENNReal.ofReal (A⁻¹ * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
+    have hvolA : ENNReal.ofReal (A⁻¹ * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
         (s.history.activeStage (sliceTop s)) s.time) p r0 := by
       refine le_trans (ENNReal.ofReal_le_ofReal ?_) hv2
       exact mul_le_mul_of_nonneg_right hAinv (by positivity)
@@ -193,7 +193,7 @@ section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -202,7 +202,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_seed_point {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a v L Cq T κ b : ℝ} (hL : 0 < L) (hCq : 1 ≤ Cq) (hb : 0 < b)
     (hbC : b ^ 2 * Hp.C2 * Cq ≤ 1)
@@ -210,13 +210,13 @@ theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
         HasNormalizedSeed s p a v →
         ∀ y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time),
           Cq / s.time ≤ metricScalarAt s.metric y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
             W.capTubeHasNeckChart Hp.epsilon)
     (hκ : ∀ (s : RegularSlice F.observation) (z : s.stage.Carrier)
-        (W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 z),
+        (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 z),
         W.capTubeHasNeckChart Hp.epsilon → W.alternative.requiresVolume →
-        ∀ r : ℝ, 0 < r → r ^ 4 * Tensor0SBundle.normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
-          ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)
+        ∀ r : ℝ, 0 < r → r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
+          ENNReal.ofReal (κ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric z r)
     (s : RegularSlice F.observation) (hT : T ≤ s.time) (p : s.stage.Carrier)
     (hseed : HasNormalizedSeed s p a v)
     (hdef : NormalizedRicciDefect s p < 1)
@@ -266,7 +266,7 @@ theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hzR, mul_div_cancel₀ _ ht.ne']
     exact hbC
 
-theorem exists_metricScalarAt_upper_bound_of_normalizedSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_metricScalarAt_upper_bound_of_normalizedSeed {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hP6 : hasLateCanonicalNeighbourhoods Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
@@ -278,7 +278,7 @@ theorem exists_metricScalarAt_upper_bound_of_normalizedSeed {P : OrientedThreeSt
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -347,8 +347,8 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal
@@ -356,7 +356,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F) (hP6 : hasLateCanonicalNeighbourhoods Hp)
@@ -369,7 +369,7 @@ theorem seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRe
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -380,7 +380,7 @@ theorem seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRe
   seedHyperbolicOnFixedBallsSeq Hp hdec hneg (hcenter Hp hW2)
     (hcurv_of_scalar_upper Hp (exists_metricScalarAt_upper_bound_of_normalizedSeed Hp hP6 hW2 (hcenter Hp hW2)))
 
-theorem seedHyperbolicOnFixedBallsSeq_of_canonicalNeighborhood_and_backwardSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedHyperbolicOnFixedBallsSeq_of_canonicalNeighborhood_and_backwardSeed {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F) (hP6 : hasLateCanonicalNeighbourhoods Hp)
@@ -392,7 +392,7 @@ theorem seedHyperbolicOnFixedBallsSeq_of_canonicalNeighborhood_and_backwardSeed 
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -403,7 +403,7 @@ theorem seedHyperbolicOnFixedBallsSeq_of_canonicalNeighborhood_and_backwardSeed 
             (v.val = s.time → HEq yv y) ∧
             hasSmallParabolicCurvature s.history v yv (a * r) ∧
             ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
             ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                 (s.history.activeStage (sliceTop s))
                 (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,

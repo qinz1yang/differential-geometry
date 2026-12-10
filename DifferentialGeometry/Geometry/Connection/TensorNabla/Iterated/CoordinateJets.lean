@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -33,7 +33,7 @@ private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
         (fun q => Tensor0SSpace s I q))) x) :
     tensor0SModelInChart (s + 1) x (metricCovariantDerivative g s A)
       =ᶠ[𝓝 (extChartAt I x x)]
-        (fun y => totalCovDerivTensor0SModelAt s
+        (fun y => Iterated.totalCovDerivTensor0SModelAt s
           (fderiv ℝ (tensor0SModelInChart s x A) y)
           (connectionEndomorphismInChartL (leviCivitaConnection g) x y)
           (tensor0SModelInChart s x A y)) := by
@@ -70,7 +70,7 @@ theorem iteratedFDeriv_metricCovariantDerivative_eq_of_coordinate_jets
   let Γ := connectionEndomorphismInChartL (leviCivitaConnection g) x
   let Φ : E × Tensor0SModel s ℝ E × (E →L[ℝ] Tensor0SModel s ℝ E) →
       Tensor0SModel (s + 1) ℝ E :=
-    fun z => totalCovDerivTensor0SModelAt s z.2.2 (Γ z.1) z.2.1
+    fun z => Iterated.totalCovDerivTensor0SModelAt s z.2.2 (Γ z.1) z.2.1
   have hΓ : ContDiffAt ℝ n Γ (extChartAt I x x) :=
     ((connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnection g)
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) x
@@ -167,7 +167,7 @@ theorem iteratedMetricCovariantDerivative_eq_of_coordinate_jets
       tensor0SModelAt (s + k) x x (iteratedMetricCovariantDerivative g s A k x) =
         tensor0SModelAt (s + k) x x (iteratedMetricCovariantDerivative g s B k x) := by
     simpa only [iteratedFDeriv_zero_apply,
-      tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
+      FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
   let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + k)
   let e := trivializationAt (Tensor0SModel (s + k) ℝ E)
     (fun p : M => Tensor0SSpace (s + k) I p) x

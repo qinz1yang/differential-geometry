@@ -15,8 +15,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff ENNReal
 
@@ -24,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hev {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hev {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ n, ∀ {a t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon} {τ r K Λ : ℝ},
       0 < τ → 0 < r → 0 < K → 1 ≤ Λ → 2 * (9 * K) < Λ ^ 2 → Real.exp (9 * K * τ) < 2 →
@@ -56,7 +55,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -64,7 +63,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isTracedRegion_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem isTracedRegion_of_scalarBound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
     (hCrm : ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (v : ℝ) ≤ s.time →

@@ -14,9 +14,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {n : ℕ} [NeZero n]
@@ -28,7 +27,6 @@ variable {M : Type*} [TopologicalSpace M]
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))

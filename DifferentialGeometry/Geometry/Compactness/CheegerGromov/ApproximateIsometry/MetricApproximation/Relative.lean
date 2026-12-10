@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 universe u uQ uE uF uH uH'
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 open Set Filter
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -43,13 +43,13 @@ theorem exists_relative_map_metric_approximation_of_pullback_bound
     (hsrc : K' ⊆ (Φ.symm.trans Ψ).source)
     (hcapture : K ⊆ (fun z : U => (Φ : Q → M) z) '' L)
     {p : ℕ} {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1)
-    (hbound : ∀ a ≤ p, ∀ z ∈ L, metricDerivNorm (I := I) a GΨ GΦ GΦ z ≤ eps) :
+    (hbound : ∀ a ≤ p, ∀ z ∈ L, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a GΨ GΦ GΦ z ≤ eps) :
     Nonempty (MapMetricApproximationOn (I := J) K eps p (Φ.symm.trans Ψ : M → N) g h) := by
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hKK : K ⊆ K' := hKK'.trans interior_subset
   have hKsrc : K ⊆ (Φ.symm.trans Ψ).source := hKK.trans hsrc
   obtain ⟨P, A, hPA, hA, hP⟩ :=
-    exists_metric_tensor_field_eq_pullback_on_compact (I := J) (Φ.symm.trans Ψ) hK' hsrc h g
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_metric_tensor_field_eq_pullback_on_compact (I := J) (Φ.symm.trans Ψ) hK' hsrc h g
   refine ⟨MapMetricApproximationOn.ofMetricDerivNorm A g h heps heps1
     ((Φ.symm.trans Ψ).contMDiffOn_toFun.mono hKsrc) ?_ ?_⟩
   · intro y hy v
@@ -63,7 +63,7 @@ theorem exists_relative_map_metric_approximation_of_pullback_bound
           (mfderiv J J (Φ.symm.trans Ψ : M → N) y w) := by
       filter_upwards [isOpen_interior.mem_nhds (hKK' hy)] with y hy
       exact hA y (interior_subset hy)
-    rw [metricDerivNorm_relative_pullback Φ Ψ U hΦ hΨ g h GΦ GΨ hGΦ hGΨ A a z hnear]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_relative_pullback Φ Ψ U hΦ hΨ g h GΦ GΨ hGΦ hGΨ A a z hnear]
     exact hbound a ha z hz
 
 theorem exists_relative_partial_diffeomorph_metric_approximation_of_pullback_bounds
@@ -82,8 +82,8 @@ theorem exists_relative_partial_diffeomorph_metric_approximation_of_pullback_bou
     (hsrc : K' ⊆ (Φ.symm.trans Ψ).source)
     (hcapture : K ⊆ (fun z : U => (Φ : Q → M) z) '' L)
     {p : ℕ} {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1)
-    (hforward : ∀ a ≤ p, ∀ z ∈ L, metricDerivNorm (I := I) a GΨ GΦ GΦ z ≤ eps)
-    (hreverse : ∀ a ≤ p, ∀ z ∈ L, metricDerivNorm (I := I) a GΦ GΨ GΨ z ≤ eps) :
+    (hforward : ∀ a ≤ p, ∀ z ∈ L, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a GΨ GΦ GΦ z ≤ eps)
+    (hreverse : ∀ a ≤ p, ∀ z ∈ L, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a GΦ GΨ GΨ z ≤ eps) :
     Nonempty (PartialDiffeomorphMetricApproximation (I := J) K eps p (Φ.symm.trans Ψ) g h) := by
   let R := Φ.symm.trans Ψ
   obtain ⟨hfwd⟩ := exists_relative_map_metric_approximation_of_pullback_bound Φ Ψ U hΦ hΨ
@@ -111,12 +111,12 @@ theorem exists_relative_partial_diffeomorph_metric_approximation_of_pullback_bou
     h g GΨ GΦ hGΨ hGΦ hRK' hRinterior hRsrc hRcapture heps heps1 hreverse
   exact ⟨{ source_sub := hKK.trans hsrc, forward := hfwd, reverse := hrev }⟩
 
-theorem MetricCInfConvergenceOnCompacts.eventually_relative_partial_diffeomorph_metric_approximation
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts.eventually_relative_partial_diffeomorph_metric_approximation
     {Y : ℕ → Type u} [∀ k, TopologicalSpace (Y k)] [∀ k, ChartedSpace H' (Y k)]
     [∀ k, T2Space (Y k)] [∀ k, IsManifold J ∞ (Y k)] [∀ k, SigmaCompactSpace (Y k)]
     (U : TopologicalSpace.Opens Q) [SigmaCompactSpace U]
     (G : ℕ → SmoothRiemannianMetric I U) (gInf : SmoothRiemannianMetric I U)
-    (hconv : MetricCInfConvergenceOnCompacts (I := I) G gInf gInf)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I) G gInf gInf)
     (g : ∀ k, SmoothRiemannianMetric J (Y k))
     {L : Set U} (hL : IsCompact L) (p : ℕ) {eps : ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) :
@@ -145,4 +145,4 @@ theorem MetricCInfConvergenceOnCompacts.eventually_relative_partial_diffeomorph_
     (fun a ha z hz => (hn₀ l hl k hk a ha z hz).le)
     (fun a ha z hz => (hn₀ k hk l hl a ha z hz).le)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

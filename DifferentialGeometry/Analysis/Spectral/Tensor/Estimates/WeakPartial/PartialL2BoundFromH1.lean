@@ -7,21 +7,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.PartialL2BoundFromH1
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -42,21 +41,21 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma exists_eLpNorm_tensorChartComponentScalar_le_const_mul_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        eLpNorm (tensorChartComponentScalar (I := I) (M := M)
+        eLpNorm (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   obtain ⟨C₂, hC₂_nn, h_man⟩ :=
-    tensorChartComponentScalar_eLpNorm_le_uniform
+    ChartComponent.tensorChartComponentScalar_eLpNorm_le_uniform
       (I := I) (M := M) (E := E) g r s α
   refine ⟨C₂, hC₂_nn, ?_⟩
   intro S Idx Jdx
   have hB :
-      eLpNorm (tensorChartComponentScalar (I := I) (M := M)
+      eLpNorm (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S.toCcTensor α Idx Jdx) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal C₂ *
@@ -79,11 +78,11 @@ private lemma exists_eLpNorm_tensorChartComponentScalar_le_const_mul_h1Norm
   have h_l2_le_h1 :
       (‖S.toCcTensor‖₊ : ℝ≥0∞) ≤ (‖S‖₊ : ℝ≥0∞) := by
     have h_real : ‖S.toCcTensor‖ ≤ ‖S‖ :=
-      SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
+      Variational.SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
     have h_nnreal : ‖S.toCcTensor‖₊ ≤ ‖S‖₊ := h_real
     exact_mod_cast h_nnreal
   have hB' :
-      eLpNorm (tensorChartComponentScalar (I := I) (M := M)
+      eLpNorm (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S.toCcTensor α Idx Jdx) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal C₂ * (‖S‖₊ : ℝ≥0∞) :=
@@ -95,28 +94,28 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (k : Fin (Module.finrank ℝ E))
     {C_grad : ℝ} (hC_grad_nn : 0 ≤ C_grad)
-    (hC_grad_bound : ∀ (S : SmoothCcTensorH1 g r s)
+    (hC_grad_bound : ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (fun x : M => Real.sqrt
             (g.inner x
               (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) x)
               (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) x))) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C_grad * (‖S‖₊ : ℝ≥0∞)) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 k
               (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx))
               (chartTargetEuclid (I := I) (M := M) α)) 2
             (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
@@ -125,7 +124,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
   have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have hp_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
   obtain ⟨C_env, hC_env_nn, h_env⟩ :=
-    Analysis.Sobolev.EquivalenceReverse.eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
+    Sobolev.Intrinsic.Equivalence.IntrinsicToChart.eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
       (I := I) (M := M) g α (p := (2 : ℝ≥0∞)) hp_one hp_top
   obtain ⟨C_L2, hC_L2_nn, h_L2⟩ :=
     exists_eLpNorm_tensorChartComponentScalar_le_const_mul_h1Norm
@@ -134,7 +133,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
     mul_nonneg hC_env_nn (add_nonneg hC_L2_nn hC_grad_nn), ?_⟩
   intro S Idx Jdx
   set u : M → ℝ :=
-    tensorChartComponentScalar (I := I) (M := M)
+    ChartComponent.tensorChartComponentScalar (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx with hu_def
   set μM : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμM_def
   set μE : Measure (EuclN E) :=
@@ -143,7 +142,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
   set NS : ℝ≥0∞ := (‖S‖₊ : ℝ≥0∞) with hNS_def
   have hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u := by
     rw [hu_def]
-    exact tensorChartComponentScalar_contMDiff
+    exact ChartComponent.tensorChartComponentScalar_contMDiff
       (I := I) (M := M) g r s S.toCcTensor α Idx Jdx
   have h_bridge :
       eLpNorm
@@ -153,7 +152,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
             (chartTargetEuclid (I := I) (M := M) α)) 2 μE =
         eLpNorm
           (fun y : EuclN E => fderiv ℝ
-            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               (fun z : M => ((chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
               (EuclideanSpace.single k (1 : ℝ))) 2 μE :=
@@ -162,7 +161,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
   have h_env_apply :
       eLpNorm
           (fun y : EuclN E => fderiv ℝ
-            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               (fun z : M => ((chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
               (EuclideanSpace.single k (1 : ℝ))) 2 μE ≤
@@ -216,7 +215,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
               (chartTargetEuclid (I := I) (M := M) α)) 2 μE
         = eLpNorm
             (fun y : EuclN E => fderiv ℝ
-              (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+              (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
                 (fun z : M => ((chartAtlasPOU I M α
                   : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
                 (EuclideanSpace.single k (1 : ℝ))) 2 μE := h_bridge
@@ -250,9 +249,9 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
   rw [h_final_form] at h_main
   exact h_main
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.PartialL2BoundFromH1
 
 end

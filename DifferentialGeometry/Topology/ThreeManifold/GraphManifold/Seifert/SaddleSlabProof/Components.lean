@@ -132,12 +132,12 @@ noncomputable section
 open Set Function Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
 universe uN
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 variable {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -184,7 +184,7 @@ theorem exists_levelCircle (hdim : Module.finrank ℝ E = 2) {f : N → ℝ}
   have hK : Continuous (fun y : f ⁻¹' {a} => (⟨y.1, hmemK y.1 y.2⟩ : slabSet f a b)) :=
     continuous_subtype_val.subtype_mk _
   have hB : Continuous (fun y : f ⁻¹' {a} =>
-      (⟨⟨y.1, hmemK y.1 y.2⟩, hbdK y.1 y.2⟩ : BoundaryManifold (𝓡∂ 2) (slabSet f a b))) :=
+      (⟨⟨y.1, hmemK y.1 y.2⟩, hbdK y.1 y.2⟩ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 2) (slabSet f a b))) :=
     hK.subtype_mk _
   have htoL : Continuous toL := hB.subtype_mk _
   let Φ : L ≃ₜ f ⁻¹' {a} :=
@@ -288,7 +288,7 @@ theorem locallyConnectedSpace_level (hdim : Module.finrank ℝ E = 2) {f : N →
   have hK : Continuous (fun y : f ⁻¹' {a} => (⟨y.1, hmemK y.1 y.2⟩ : slabSet f a b)) :=
     continuous_subtype_val.subtype_mk _
   have hB : Continuous (fun y : f ⁻¹' {a} =>
-      (⟨⟨y.1, hmemK y.1 y.2⟩, hbdK y.1 y.2⟩ : BoundaryManifold (𝓡∂ 2) (slabSet f a b))) :=
+      (⟨⟨y.1, hmemK y.1 y.2⟩, hbdK y.1 y.2⟩ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 2) (slabSet f a b))) :=
     hK.subtype_mk _
   have htoL : Continuous toL := hB.subtype_mk _
   let Φ : L ≃ₜ f ⁻¹' {a} :=
@@ -300,7 +300,7 @@ theorem locallyConnectedSpace_level (hdim : Module.finrank ℝ E = 2) {f : N →
       continuous_invFun := htoL }
   exact Φ.symm.isOpenEmbedding.locallyConnectedSpace
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 end
 end
 
@@ -312,9 +312,9 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 variable {H : Type} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ} {p : M}
@@ -582,4 +582,4 @@ theorem connectedComponentIn_eq_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk 
       simp only [neg_zero, GradientLikeStrip.flow_zero]⟩
     exact hST (hLS hyL) hyT
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof

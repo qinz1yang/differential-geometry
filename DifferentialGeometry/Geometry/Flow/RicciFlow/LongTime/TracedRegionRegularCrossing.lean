@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,20 +14,17 @@ noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-theorem hwitC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+theorem hwitC_half {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
     {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {Rc : ℕ → ℝ}
     {eps C1' C2' : ℝ}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -39,11 +35,11 @@ theorem hwitC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ)
             (D / Real.sqrt (2 * Rc n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / (2 * Rc n) ≤ v →
         (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
           4 * (2 * Rc n) < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) :
     ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -53,11 +49,11 @@ theorem hwitC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ)
             (D / Real.sqrt (Rc n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / Rc n ≤ v →
         (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
           8 * Rc n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps := by
   intro φ hφ D T K hD hT hK htr
@@ -77,7 +73,7 @@ theorem hwitC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ)
   intro n hn x hx v hvt hv hlt hact tr hsc
   exact hn x (by rwa [e1]) v hvt (by rwa [e2]) hlt hact tr (by linarith)
 
-theorem hderivC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+theorem hderivC_half {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
     {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {Rc : ℕ → ℝ}
     {Ctime' : ℝ≥0}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -88,7 +84,7 @@ theorem hderivC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : �
             (D / Real.sqrt (2 * Rc n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / (2 * Rc n) ≤ v →
         (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
           4 * (2 * Rc n) < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
@@ -104,7 +100,7 @@ theorem hderivC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : �
             (D / Real.sqrt (Rc n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / Rc n ≤ v →
         (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
           8 * Rc n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
@@ -130,11 +126,11 @@ theorem hderivC_half {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : �
   intro n hn x hx v hvt hv hlt hact tr hsc
   exact hn x (by rwa [e1]) v hvt (by rwa [e2]) hlt hact tr (by linarith)
 
-theorem false_of_depthExtendable_Rc {Hs : ℕ → ObservedHistory.{u}}
+theorem false_of_depthExtendable_Rc {Hs : ℕ → EventData.ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R Rc : ℕ → ℝ} {σ : ℕ → ℕ} {T r : ℝ} (hσ : StrictMono σ) (hr : 0 < r) (hT : 0 < T)
     (hR : ∀ n, 0 < R n) (hRc : ∀ n, 0 < Rc n) (hRc2 : ∀ n, Rc n < 2 * R n)
-    (hDE : ObservedHistory.DepthExtendable Hs ts ys Rc σ (2 * T))
+    (hDE : EventData.ObservedHistory.DepthExtendable Hs ts ys Rc σ (2 * T))
     (hbad : ∀ n, ¬ (Hs n).isTracedRegion (ts n) (ys n) (r / Real.sqrt (R n)) (T / R n)
       ((n : ℝ) * R n)) : False := by
   obtain ⟨K₀, hK₀, hev⟩ := hDE (2 * r) (by positivity)
@@ -163,45 +159,45 @@ theorem false_of_depthExtendable_Rc {Hs : ℕ → ObservedHistory.{u}}
 
 theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+      {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : Surgery.Topology.CutoffParameters}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-        GeometricCutoffRecord (F.tower.history n).toHistory e pF),
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
       pF.modelAccuracy ≤ ε₀ → 2 ≤ pF.modelOrder →
-      StandardCap.transitionEnd + 10 < pF.modelRadius →
-      0 < ε → ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
-      ε ≤ coneAccuracy → 0 ≤ C2 →
-      ∀ (q : CutoffParameters), AntitoneOn q.neckRadius (Ici 0) → Tendsto q.delta atTop (𝓝 0) →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < pF.modelRadius →
+      0 < ε → ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} → ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} →
+      ε ≤ Surgery.Topology.coneAccuracy → 0 ≤ C2 →
+      ∀ (q : Surgery.Topology.CutoffParameters), AntitoneOn q.neckRadius (Ici 0) → Tendsto q.delta atTop (𝓝 0) →
       ∀ (recQ : ∀ n (e : Fin (F.tower.history n).eventCount),
-        GeometricCutoffRecord (F.tower.history n).toHistory e q),
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e q),
       (∀ ε' : ℝ, 0 < ε' → ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t →
         ∀ n (i : Fin (F.tower.history n).eventCount),
         (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
         ∀ h, (recQ n i).nominalRadius h ≤ ε' * q.neckRadius t) →
-      (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+      (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
         ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
             T₀ ≤ (F.tower.history n).time i.succ →
-            GeometricCutoffRecord (F.tower.history n).toHistory i p,
+            Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale) →
       DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime →
       (∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-          KappaSeedWindowFwd
+          PickedBallKappaSeed.KappaSeedWindowFwd
             (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
             (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) →
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -234,14 +230,14 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
               (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale) →
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -297,7 +293,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
       ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-          let Kh : ℕ → ObservedHistory.{u} := fun k =>
+          let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
             ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
           ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -305,14 +301,14 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
             (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
                 (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
                   (pT k) 1)) →
             (∀ k, 2 < (Tn k : ℝ)) →
             (∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
               q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1) →
-          ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+          ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
             (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -381,7 +377,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     hcross hslab hclose hcmp hcmpL hgood'
   have hsepWK' := hsepWK ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hceil i hi
-  let K : ℕ → RetainedCoreHistory.{u} := fun n =>
+  let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale (c n) (hc n)
   let Rc : ℕ → ℝ := centerScalar K t y'
   have hRc2 : ∀ n, Rc n < 2 * R n := hcmp
@@ -414,7 +410,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     hgateP hceil t y' hat hts Rc 1 1 zero_le_one zero_le_one hRcl hRc2 hRcr hradiic hclose hcompR
     hgood'
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
-    RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
+    Surgery.Topology.RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
   have hRcK : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
@@ -424,7 +420,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood'
     (fun k => (le_max_left _ _).trans (hΘ k)) h2R
-  have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable Kh (K := K) rfl t y'
+  have hanchor0 := EventData.ObservedHistory.hanchor0_driver_of_kernel_comparable Kh (K := K) rfl t y'
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
     (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRcK (fun _ => rfl) Rc
     hRcpos one_pos (Filter.Eventually.of_forall fun n => (one_mul (Rc n)).symm.le) hhK
@@ -465,7 +461,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     (fun n => (hts n).trans (hsT n)) hat pT seedTrace hhalf htime
     (fun n => mul_pos two_pos (hRcpos n)) hL2 (Filter.Eventually.of_forall hsm)
     (Filter.Eventually.of_forall hclock) hRr1X (a₀ := 0) le_rfl (Filter.Eventually.of_forall
-      fun n => ObservedHistory.hpin_rescaled_of_records F records ind c hc n)
+      fun n => EventData.ObservedHistory.hpin_rescaled_of_records F records ind c hc n)
     (fun n => pF.rescale (c n) (hc n)) (fun _ => 0)
     (fun n e _ => (records (ind n) e).rescale (c n) (hc n))
     (Filter.Eventually.of_forall fun n e _ b =>
@@ -530,15 +526,15 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     have hK1' : 0 < K1 + 1 := add_pos_of_nonneg_of_pos hK1 zero_lt_one
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
       _ = 1 := one_div_mul_cancel (ne_of_gt hK1')
-  have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced (Kh n) (t n) (y' n)
+  have hctrl := hTR1.mono fun n hn => EventData.ObservedHistory.controlled_of_traced (Kh n) (t n) (y' n)
     (hRcpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
-  have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT hRcpos
+  have hhseed := EventData.ObservedHistory.hseed_of_tracedKappa_smallT hRcpos
     (fun _ : ℕ => (1 : ℝ) / 200) hradiic hT0pos hkap1 hr₀pos hctrl
   have hhpinch : ∀ D T' : ℝ, 0 < D → 0 < T' → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
           (D / Real.sqrt (Rc n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T' / Rc n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
         ((Kh n).activeStage_mono hvt) x,
         curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -551,13 +547,13 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     have hvw : (1 / 2 : ℝ) ≤ v :=
       (half_le_self zero_le_one).trans ((hone n).trans (hn.trans hv))
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-    exact ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K n) (hpinK ind c hc n) v hvw
+    exact EventData.ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _
-  obtain ⟨σd, hσd, hDE⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC Kh t y'
+  obtain ⟨σd, hσd, hDE⟩ := EventData.ObservedHistory.exists_subseq_forall_depthExtendable_kappaC Kh t y'
     Rc hRcpos hRclim hhsurvive hanchor0 hhextend hr₀pos hκA hhseed hκA (fun _ => 1 / 200) hradiic
     hhkappaC hphi hhpinch hε hεX hεN (Cs := 8) (qs := fun n => 8 * Rc n) (fun _ => le_rfl) hwC
     (Cq := 8) (qcan := fun n => 8 * Rc n) (fun _ => le_rfl) hdC hhbcadC
   exact false_of_depthExtendable_Rc hσd hr hT hRpos hRcpos hRc2 (hDE (2 * T) (by linarith only [hT]))
     hbadTR
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

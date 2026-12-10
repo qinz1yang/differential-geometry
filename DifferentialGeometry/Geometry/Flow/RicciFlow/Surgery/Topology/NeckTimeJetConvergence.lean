@@ -57,8 +57,8 @@ noncomputable section
 
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
@@ -67,69 +67,69 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     (δ a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ metric := fun t =>
-      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } :
-      SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (RealTimeInterval.closed a 0 ha) := by
-  let : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
-      (neckBuffer δ).isOpen)
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) (Analysis.TimeInterval.RealTimeInterval.closed a 0 ha) := by
+  let : SigmaCompactSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel
+      (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ).isOpen)
   have hcyl := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
-    (E := ThreeSpace) (by linarith : a < 1) (le_refl (1 : ℝ))
+    (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by linarith : a < 1) (le_refl (1 : ℝ))
   have htime := isSolutionOn_timeRestrict
-    (D' := RealTimeInterval.closed a 0 ha) hcyl
+    (D' := Analysis.TimeInterval.RealTimeInterval.closed a 0 ha) hcyl
     (fun t ht => ⟨ht.1, by linarith [ht.2]⟩)
     (fun t ht => ⟨ht.1, by linarith [ht.2]⟩)
-  exact isSolutionOn_restrictOpen _ htime (neckBuffer δ)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen _ htime (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
 
 theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_convergence
-    {δ a c : ℝ} {D : RealTimeInterval} (hac : a < c) (hc0 : c < 0)
-    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    {δ a c : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} (hac : a < c) (hc0 : c < 0)
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
     (hS : ∀ n, IsSolutionOn (S n) D)
     (hcarrier : Icc a 0 ⊆ D.carrier) (hregular : Ioo a 0 ⊆ D.regular)
-    (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
+    (hconv : ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c 0,
         metricDerivNormSupOn K r ((S n).metric t)
-          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-          (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
-    ∃ Z : ℕ → ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) < ε) :
+    ∃ Z : ℕ → ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2,
       (∀ n q t, t ∈ Icc c 0 → ∀ x,
         Z n q t x = iteratedDerivWithin q
           (fun s => metricTensorField ((S n).metric s) x -
             metricTensorField
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
-                (neckBuffer δ)) x) (Icc c 0) t) ∧
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) s).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x) (Icc c 0) t) ∧
       (∀ n q t, t ∈ Icc c 0 → ∀ x,
         HasDerivWithinAt (fun s => Z n q s x) (Z n (q + 1) t x) (Icc c 0) t) ∧
-      ∀ K : Set (neckBuffer δ), IsCompact K → ∀ k : ℕ, ∀ η : ℝ, 0 < η →
+      ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ k : ℕ, ∀ η : ℝ, 0 < η →
         ∃ N : ℕ, ∀ n ≥ N, ∀ r q : ℕ, r + 2 * q ≤ k →
           ∀ t ∈ Icc c 0, ∀ x ∈ K,
-            tensor02CovDerivNormWith r (Z n q t)
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
-                (neckBuffer δ))
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
-                (neckBuffer δ)) x ≤ η := by
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith r (Z n q t)
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x ≤ η := by
   classical
-  let : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
-      (neckBuffer δ).isOpen)
+  let : SigmaCompactSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel
+      (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ).isOpen)
   have ha0 : a ≤ 0 := hac.le.trans hc0.le
-  let D₀ := RealTimeInterval.closed a 0 ha0
-  let U : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ) :=
+  let D₀ := Analysis.TimeInterval.RealTimeInterval.closed a 0 ha0
+  let U : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :=
     fun n => (S n)
   have hU (n : ℕ) : IsSolutionOn (U n) D₀ :=
     isSolutionOn_timeRestrict (hS n) hcarrier hregular
-  let C : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ) :=
+  let C : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :=
     { metric := fun t =>
-        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) }
   have hC : IsSolutionOn C D₀ := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed δ a ha0
   choose B hBzero hB using (fun n =>
-    Perelman.KappaSolutions.exists_ordinary_metric_time_jets_on_closed_interval
+    Evolution.Metric.exists_ordinary_metric_time_jets_on_closed_interval
       (U n) (hU n) hac hc0 rfl Subset.rfl)
   obtain ⟨A, hAzero, hA⟩ :=
-    Perelman.KappaSolutions.exists_ordinary_metric_time_jets_on_closed_interval
+    Evolution.Metric.exists_ordinary_metric_time_jets_on_closed_interval
       C hC hac hc0 rfl Subset.rfl
-  let Z : ℕ → ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
+  let Z : ℕ → ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2 :=
     fun n q t => B n q t - A q t
-  have hZ (n q : ℕ) (t : ℝ) (ht : t ∈ Icc c 0) (x : neckBuffer δ) :
+  have hZ (n q : ℕ) (t : ℝ) (ht : t ∈ Icc c 0) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
       HasDerivWithinAt (fun s => Z n q s x) (Z n (q + 1) t x) (Icc c 0) t :=
     (hB n q t ht x).2.sub (hA q t ht x).2
   refine ⟨Z, ?_, hZ, ?_⟩
@@ -142,10 +142,10 @@ theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_converge
     rw [hBzero, hAzero]
   · intro K hK k η hη
     have hbound (r q : ℕ) : ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c 0, ∀ x ∈ K,
-        tensor02CovDerivNormWith r (Z n q t) (C.metric t) (C.metric t) x ≤ η :=
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith r (Z n q t) (C.metric t) (C.metric t) x ≤ η :=
       Perelman.KappaSolutions.metric_time_jet_errors_uniform_on_compacts_of_closed_interval
         U hU C hC hac hc0 rfl Subset.rfl
-        (roundCylinderMetric.restrictOpen (neckBuffer δ)) hconv B A hBzero hAzero
+        (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) hconv B A hBzero hAzero
         (fun n q t ht x => (hB n q t ht x).2) (fun q t ht x => (hA q t ht x).2)
         hK r q η hη
     choose N hN using hbound
@@ -160,63 +160,63 @@ theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_converge
         (Finset.mem_range.mpr (by omega)))
 
 theorem exists_neckBuffer_metric_difference_time_jets_of_spatial_convergence
-    {δ a : ℝ} {D : RealTimeInterval} (ha : a < -1)
-    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    {δ a : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} (ha : a < -1)
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
     (hS : ∀ n, IsSolutionOn (S n) D)
     (hcarrier : Icc a 0 ⊆ D.carrier) (hregular : Ioo a 0 ⊆ D.regular)
-    (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
+    (hconv : ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn K r ((S n).metric t)
-          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-          (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
-    ∃ Z : ℕ → ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) < ε) :
+    ∃ Z : ℕ → ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2,
       (∀ n q t, t ∈ Icc (-1 : ℝ) 0 → ∀ x,
         Z n q t x = iteratedDerivWithin q
           (fun s => metricTensorField ((S n).metric s) x -
             metricTensorField
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
-                (neckBuffer δ)) x) (Icc (-1 : ℝ) 0) t) ∧
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) s).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x) (Icc (-1 : ℝ) 0) t) ∧
       (∀ n q t, t ∈ Icc (-1 : ℝ) 0 → ∀ x,
         HasDerivWithinAt (fun s => Z n q s x) (Z n (q + 1) t x) (Icc (-1 : ℝ) 0) t) ∧
-      ∀ K : Set (neckBuffer δ), IsCompact K → ∀ k : ℕ, ∀ η : ℝ, 0 < η →
+      ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ k : ℕ, ∀ η : ℝ, 0 < η →
         ∃ N : ℕ, ∀ n ≥ N, ∀ r q : ℕ, r + 2 * q ≤ k →
           ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ K,
-            tensor02CovDerivNormWith r (Z n q t)
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
-                (neckBuffer δ))
-              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
-                (neckBuffer δ)) x ≤ η := by
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith r (Z n q t)
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x ≤ η := by
   exact exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_convergence
     ha (by norm_num) S hS hcarrier hregular hconv
 
 theorem eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergence
-    {δ a c : ℝ} {D : RealTimeInterval} (hδ : 0 < δ) (hac : a < c) (hc0 : c < 0) (k : ℕ)
-    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    {δ a c : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} (hδ : 0 < δ) (hac : a < c) (hc0 : c < 0) (k : ℕ)
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
     (hS : ∀ n, IsSolutionOn (S n) D)
     (hcarrier : Icc a 0 ⊆ D.carrier) (hregular : Ioo a 0 ⊆ D.regular)
-    (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
+    (hconv : ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c 0,
         metricDerivNormSupOn K r ((S n).metric t)
-          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-          (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ Z : (b : ℕ) → Icc c 0 →
-        Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
+        DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2,
         (∀ b v x, Z b v x = iteratedDerivWithin b (fun t =>
           metricTensorField ((S n).metric t) x -
-            metricTensorField ((shrinkingCylinderMetric
+            metricTensorField ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
               ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
-                (neckBuffer δ)) x) (Icc c 0) v.1) ∧
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x) (Icc c 0) v.1) ∧
         ∃ η : ℝ, η < δ ∧ ∀ r q : ℕ, r + 2 * q ≤ k →
-          ∀ v : Icc c 0, ∀ x ∈ neckClosedTest δ,
-            let g := (shrinkingCylinderMetric
-              ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)
-            Real.sqrt (normSq0S g x (r + 2)
+          ∀ v : Icc c 0, ∀ x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ,
+            let g := (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
+              ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
+            Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (r + 2)
               (cylinderTensorCovDeriv g (Z q v) r x)) ≤ η := by
   obtain ⟨Z, hZ, _, hbound⟩ :=
     exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_convergence
       hac hc0 S hS hcarrier hregular hconv
-  obtain ⟨N, hN⟩ := hbound (neckClosedTest δ) (isCompact_neckClosedTest δ) k (δ / 2)
+  obtain ⟨N, hN⟩ := hbound (DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ) (DifferentialGeometry.Geometry.Neck.isCompact_neckClosedTest δ) k (δ / 2)
     (half_pos hδ)
   filter_upwards [eventually_ge_atTop N] with n hn
   refine ⟨fun b v => Z n b v.1, ?_, δ / 2, half_lt_self hδ, ?_⟩
@@ -228,35 +228,35 @@ theorem eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergenc
   · intro r q hrq v x hx
     have hh := hN n hn r q hrq v.1 v.2 x hx
     simp only [cylinderTensorCovDeriv_eq_tensor02CovDeriv]
-    change tensor02CovDerivNormWith r (Z n q v.1)
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
-        (neckBuffer δ)) x ≤ δ / 2
+    change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith r (Z n q v.1)
+      ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+      ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
+        (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x ≤ δ / 2
     simpa only [shrinkingCylinderMetric_eq_flow] using hh
 
 theorem eventually_exists_neck_time_difference_jets_of_spatial_convergence
-    {δ a : ℝ} {D : RealTimeInterval} (hδ : 0 < δ) (ha : a < -1) (k : ℕ)
-    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    {δ a : ℝ} {D : Analysis.TimeInterval.RealTimeInterval} (hδ : 0 < δ) (ha : a < -1) (k : ℕ)
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
     (hS : ∀ n, IsSolutionOn (S n) D)
     (hcarrier : Icc a 0 ⊆ D.carrier) (hregular : Ioo a 0 ⊆ D.regular)
-    (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
+    (hconv : ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn K r ((S n).metric t)
-          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-          (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
-        Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
+        DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2,
         (∀ b v x, Z b v x = iteratedDerivWithin b (fun t =>
           metricTensorField ((S n).metric t) x -
-            metricTensorField ((shrinkingCylinderMetric
+            metricTensorField ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
               ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
-                (neckBuffer δ)) x) (Icc (-1 : ℝ) 0) v.1) ∧
+                (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x) (Icc (-1 : ℝ) 0) v.1) ∧
         ∃ η : ℝ, η < δ ∧ ∀ r q : ℕ, r + 2 * q ≤ k →
-          ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
-            let g := (shrinkingCylinderMetric
-              ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)
-            Real.sqrt (normSq0S g x (r + 2)
+          ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ,
+            let g := (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
+              ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
+            Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (r + 2)
               (cylinderTensorCovDeriv g (Z q v) r x)) ≤ η := by
   exact eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergence
     hδ ha (by norm_num) k S hS hcarrier hregular hconv

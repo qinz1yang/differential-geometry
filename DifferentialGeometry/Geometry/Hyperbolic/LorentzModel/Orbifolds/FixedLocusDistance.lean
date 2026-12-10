@@ -12,14 +12,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Ax
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.FixedLocusDistance
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity OrbifoldStrata FixedLocusGeometry LorentzExtremal
-open AxisGeometry AxialStratumDeformation
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 

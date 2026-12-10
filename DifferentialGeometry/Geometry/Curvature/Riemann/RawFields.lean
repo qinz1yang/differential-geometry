@@ -171,9 +171,9 @@ end MetricTrace
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Integral.Connection
+namespace DifferentialGeometry.Geometry.Curvature.Riemann
 
 abbrev InverseMetricComponents :=
   DifferentialGeometry.Geometry.Curvature.InverseMetricComponents
 
-end DifferentialGeometry.Integral.Connection
+end DifferentialGeometry.Geometry.Curvature.Riemann

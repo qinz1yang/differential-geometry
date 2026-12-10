@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem activeStage_eq_of_no_event_right (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
     (ha : 0 ≤ a) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ}
@@ -77,7 +77,7 @@ theorem postMetric_heq_outgoing_initial (O : ObservationTower P g) (n : ℕ)
         ((O.history n).initialMetric i.succ) := by
     intro j hj
     subst hj
-    exact heq_of_eq (ObservedHistory.stageMetric_initial (O.history n) _)
+    exact heq_of_eq (EventData.ObservedHistory.stageMetric_initial (O.history n) _)
   exact h.trans (key _ hact)
 
 theorem postMetric_heq_outputMetric (O : ObservationTower P g) (n : ℕ)
@@ -87,21 +87,21 @@ theorem postMetric_heq_outputMetric (O : ObservationTower P g) (n : ℕ)
   rw [(O.history n).event_output i]
   exact postMetric_heq_outgoing_initial O n i hn
 
-theorem exists_contDiffAt_ext_inner (Q : OrientedThreeStage.{u}) (m : ℝ → Q.Metric)
+theorem exists_contDiffAt_ext_inner (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (m : ℝ → Q.Metric)
     (J : Set ℝ) (hsm : Q.MetricSmoothUpTo m J) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (x : Q.Carrier)
-    (v w : TangentSpace ThreeModel x) :
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     ∃ F : ℝ → ℝ, ContDiffAt ℝ ∞ F t₁ ∧ ∀ᶠ s in 𝓝 t₁, s ∈ J → (m s).inner x v w = F s := by
   obtain ⟨U, hU, hxU, hbase, V, hV, ht₁V, A, hA, heq⟩ := hsm x t₁ ht₁
   have hA' : ∀ i j : Fin 3, ContDiffAt ℝ ∞ (fun s : ℝ => A (s, x) i j) t₁ := by
     intro i j
-    have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞ (fun z => A z i j) (t₁, x) :=
+    have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞ (fun z => A z i j) (t₁, x) :=
       (hA i j).contMDiffAt ((hV.prod hU).mem_nhds ⟨ht₁V, hxU⟩)
-    have h2 : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod ThreeModel) ∞ (fun s : ℝ => (s, x)) t₁ :=
+    have h2 : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ∞ (fun s : ℝ => (s, x)) t₁ :=
       contMDiffAt_id.prodMk contMDiffAt_const
     exact contMDiffAt_iff_contDiffAt.mp (h1.comp t₁ h2)
   refine ⟨fun s : ℝ => ∑ i : Fin 3, ∑ j : Fin 3,
-      ((trivializationAt ThreeSpace (TangentSpace ThreeModel) x).continuousLinearMapAt ℝ x v i) *
-      ((trivializationAt ThreeSpace (TangentSpace ThreeModel) x).continuousLinearMapAt ℝ x w j) *
+      ((trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x).continuousLinearMapAt ℝ x v i) *
+      ((trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x).continuousLinearMapAt ℝ x w j) *
         A (s, x) i j,
     ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => contDiffAt_const.mul (hA' i j), ?_⟩
   filter_upwards [hV.mem_nhds ht₁V] with s hs hsJ
@@ -109,13 +109,13 @@ theorem exists_contDiffAt_ext_inner (Q : OrientedThreeStage.{u}) (m : ℝ → Q.
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [heq s ⟨hs, hsJ⟩ x hxU i j]
 
-theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)) (hS : IsSolutionOn S D)
+theorem hasDerivWithinAt_ricci_right {Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q.Carrier)) (hS : IsSolutionOn S D)
     (hsm : Q.MetricSmoothUpTo S.metric D.carrier) {a b : ℝ} (hab : a < b)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : Q.Carrier)
-    (A B : TangentSpace ThreeModel x) :
+    (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivWithinAt (fun r : ℝ => (S.metric r).inner x A B)
-      (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B) (Ici a) a := by
+      (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric a) x A B) (Ici a) a := by
   have haD : a ∈ D.carrier := hcar ⟨le_rfl, hab⟩
   obtain ⟨F, hF, hev⟩ := exists_contDiffAt_ext_inner Q S.metric D.carrier hsm haD x A B
   have hFd : HasDerivAt F (deriv F a) a := (hF.differentiableAt (by simp)).hasDerivAt
@@ -125,7 +125,7 @@ theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeI
       nhdsWithin_le_nhds hev
     filter_upwards [h1, hIco] with s hs hsI using hs (hcar hsI)
   have hfa : (S.metric a).inner x A B = F a := hev.self_of_nhds haD
-  have h2 : deriv F a = -2 * ricciTensor (I := ThreeModel) (S.metric a) x A B := by
+  have h2 : deriv F a = -2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric a) x A B := by
     have hcontF : ContinuousAt (deriv F) a := (hF.derivWithin (m := 0) (by simp)).continuousAt
     have T1 : Tendsto (deriv F) (𝓝[>] a) (𝓝 (deriv F a)) :=
       hcontF.tendsto.mono_left nhdsWithin_le_nhds
@@ -133,18 +133,18 @@ theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeI
     have hIoo : Ioo a b ∈ 𝓝[>] a := Ioo_mem_nhdsGT hab
     have hsub : 𝓝[>] a ≤ 𝓝[D.carrier] a :=
       nhdsWithin_le_iff.2 (mem_of_superset hIoo fun s hs => hcar ⟨hs.1.le, hs.2⟩)
-    have T2 : Tendsto (fun s => -2 * ricciTensor (I := ThreeModel) (S.metric s) x A B)
-        (𝓝[>] a) (𝓝 (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B)) :=
+    have T2 : Tendsto (fun s => -2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric s) x A B)
+        (𝓝[>] a) (𝓝 (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric a) x A B)) :=
       (hRic.tendsto.const_mul (-2)).mono_left hsub
     obtain ⟨O, hOsub, hOo, haO⟩ := mem_nhds_iff.1 hev
     have T3 : ∀ᶠ s in 𝓝[>] a,
-        deriv F s = -2 * ricciTensor (I := ThreeModel) (S.metric s) x A B := by
+        deriv F s = -2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric s) x A B := by
       filter_upwards [hIoo, mem_nhdsWithin_of_mem_nhds (hOo.mem_nhds haO)] with s hs hsO
       have hd := (hS.equation ⟨s, hreg hs⟩ x A B).hasDerivAt
         (D.regular_mem_nhds (hreg hs))
-      have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt s x A B =
-          ricciTensor (I := ThreeModel) (S.metric s) x A B :=
-        DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
+      have hric : DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) S.ricciAt s x A B =
+          ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric s) x A B :=
+        DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) _ x A B
       rw [hric] at hd
       have hFe : F =ᶠ[𝓝 s] fun r : ℝ => (S.metric r).inner x A B := by
         filter_upwards [(hOo.inter isOpen_Ioo).mem_nhds (show s ∈ O ∩ Ioo a b from ⟨hsO, hs⟩)]
@@ -155,11 +155,11 @@ theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeI
   rw [← h2]
   exact hFd.hasDerivWithinAt.congr_of_eventuallyEq hevw hfa
 
-theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem exists_stage_flow_right (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {a b : ℝ} (hab : a < b) (hj : H.time j ≤ a)
     (hnext : ∀ i : Fin H.eventCount, j = i.castSucc → b ≤ H.time i.succ)
     (hlast : j = Fin.last H.eventCount → b ≤ H.horizon) :
-    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier)),
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier)),
       IsSolutionOn S D ∧ (H.stage j).MetricSmoothUpTo S.metric D.carrier ∧
         Ico a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular ∧
         ∀ s ∈ Ico a b, S.metric s = H.stageMetric j s := by
@@ -167,16 +167,16 @@ theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount
   | last =>
     have h : H.time (Fin.last H.eventCount) < H.horizon :=
       lt_of_le_of_lt hj (lt_of_lt_of_le hab (hlast rfl))
-    refine ⟨RealTimeInterval.closed _ _ h.le, (H.finalSlab h).flow, (H.finalSlab h).equation,
+    refine ⟨Analysis.TimeInterval.RealTimeInterval.closed _ _ h.le, (H.finalSlab h).flow, (H.finalSlab h).equation,
       (H.finalSlab h).smoothUpTo, ?_, ?_, ?_⟩
     · intro s hs
       exact ⟨hj.trans hs.1, hs.2.le.trans (hlast rfl)⟩
     · intro s hs
       exact ⟨hj.trans_lt hs.1, hs.2.trans_le (hlast rfl)⟩
     · intro s _
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
   | cast i =>
-    refine ⟨RealTimeInterval.closedOpen _ _ (H.time_strictMono (Fin.castSucc_lt_succ (i := i))),
+    refine ⟨Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.time_strictMono (Fin.castSucc_lt_succ (i := i))),
       (H.event i).incoming.flow, (H.event i).incoming.equation, (H.event i).incoming.smoothUpTo,
       ?_, ?_, ?_⟩
     · intro s hs
@@ -184,14 +184,14 @@ theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount
     · intro s hs
       exact ⟨hj.trans_lt hs.1, hs.2.trans_le (hnext i rfl)⟩
     · intro s _
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
 
-theorem exists_flow_transfer_right {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
+theorem exists_flow_transfer_right {Q Q' : ThreeManifold.EventData.OrientedThreeStage.{u}} (e : Q = Q')
     (J R : Set ℝ) (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
-    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q'.Carrier)),
+    (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q'.Carrier)),
       IsSolutionOn S D ∧ Q'.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.carrier ∧
         R ⊆ D.regular ∧ ∀ s ∈ J, S.metric s = m' s) →
-    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)),
+    (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q.Carrier)),
       IsSolutionOn S D ∧ Q.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.carrier ∧
         R ⊆ D.regular ∧ ∀ s ∈ J, S.metric s = m s) := by
   subst e
@@ -200,18 +200,18 @@ theorem exists_flow_transfer_right {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
 
 theorem exists_stageFlow_right_of_no_event (O : ObservationTower P g) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) :
-    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (postStage O a).Carrier)),
-      IsSolutionOn S D ∧ MetricFamilySmoothOn D S.metric ∧
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (postStage O a).Carrier)),
+      IsSolutionOn S D ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D S.metric ∧
       (postStage O a).MetricSmoothUpTo S.metric D.carrier ∧
       Ico a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular ∧
       (∀ s ∈ Ico a b, S.metric s = postMetricAt O a s) ∧
       S.metric a = postMetric O a ∧
-      (∀ s ∈ Ioo a b, ∀ (x : (postStage O a).Carrier) (A B : TangentSpace ThreeModel x),
+      (∀ s ∈ Ioo a b, ∀ (x : (postStage O a).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivAt (fun r : ℝ => (S.metric r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (S.metric s) x A B) s) ∧
-      (∀ (x : (postStage O a).Carrier) (A B : TangentSpace ThreeModel x),
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric s) x A B) s) ∧
+      (∀ (x : (postStage O a).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivWithinAt (fun r : ℝ => (S.metric r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B) (Ici a) a) := by
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric a) x A B) (Ici a) a) := by
   have han : a ≤ (⌈b⌉₊ : ℕ) := hab.le.trans (Nat.le_ceil b)
   set j₀ := (O.history ⌈b⌉₊).activeStage (timeIn O ⌈b⌉₊ ha han) with hj₀
   have hpost : postStage O a = (O.history ⌈b⌉₊).stage j₀ :=
@@ -250,9 +250,9 @@ theorem exists_stageFlow_right_of_no_event (O : ObservationTower P g) {a b : ℝ
     (hmeq a ⟨le_rfl, hab⟩).trans (postMetricAt_self O a), ?_, ?_⟩
   · intro s hs x A B
     have hd := (hS.equation ⟨s, hreg hs⟩ x A B).hasDerivAt (D.regular_mem_nhds (hreg hs))
-    have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt s x A B =
-        ricciTensor (I := ThreeModel) (S.metric s) x A B :=
-      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
+    have hric : DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) S.ricciAt s x A B =
+        ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric s) x A B :=
+      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) _ x A B
     rw [hric] at hd
     exact hd
   · intro x A B

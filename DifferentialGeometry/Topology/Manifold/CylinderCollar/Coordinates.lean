@@ -29,45 +29,45 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-@[simp] theorem cylinderExponentialChart_apply (v : Coordinates.S2) (q : SphereCylinder) :
-    cylinderExponentialChart v q = Real.exp q.2 • (q.1 : Coordinates.E3) := by
-  change (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace Coordinates.E3)
+@[simp] theorem cylinderExponentialChart_apply (v : CylinderCollar.Coordinates.S2) (q : SphereCylinder) :
+    cylinderExponentialChart v q = Real.exp q.2 • (q.1 : CylinderCollar.Coordinates.E3) := by
+  change (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace CylinderCollar.Coordinates.E3)
       ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩)
-    ((sphereProdRealDiffeomorphPunctured (n := 2) v) q) = Real.exp q.2 • (q.1 : Coordinates.E3)
+    ((sphereProdRealDiffeomorphPunctured (n := 2) v) q) = Real.exp q.2 • (q.1 : CylinderCollar.Coordinates.E3)
   rfl
 
-@[simp] theorem cylinderExponentialChart_source (v : Coordinates.S2) :
+@[simp] theorem cylinderExponentialChart_source (v : CylinderCollar.Coordinates.S2) :
     (cylinderExponentialChart v).source = univ := by
   ext q
   change (q ∈ univ ∧ _ ∈ univ) ↔ q ∈ univ
   simp
 
-@[simp] theorem cylinderExponentialChart_target (v : Coordinates.S2) :
+@[simp] theorem cylinderExponentialChart_target (v : CylinderCollar.Coordinates.S2) :
     (cylinderExponentialChart v).target = {0}ᶜ := by
   ext x
-  change (x ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace Coordinates.E3)
-      ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩).target ∧ _ ∈ univ) ↔ x ∈ ({0}ᶜ : Set Coordinates.E3)
+  change (x ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace CylinderCollar.Coordinates.E3)
+      ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩).target ∧ _ ∈ univ) ↔ x ∈ ({0}ᶜ : Set CylinderCollar.Coordinates.E3)
   rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
   simp [puncturedSpace]
 
-theorem cylinderExponentialChart_symm_apply (v : Coordinates.S2) (x : Coordinates.E3) (hx : x ≠ 0) :
+theorem cylinderExponentialChart_symm_apply (v : CylinderCollar.Coordinates.S2) (x : CylinderCollar.Coordinates.E3) (hx : x ≠ 0) :
     (cylinderExponentialChart v).symm x = (sphereDirection v x, Real.log ‖x‖) := by
   change (sphereProdRealDiffeomorphPunctured (n := 2) v).symm
-    ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace Coordinates.E3)
+    ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace CylinderCollar.Coordinates.E3)
       ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩).symm x) = _
   rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply _ _ _ hx]
   rfl
 
-theorem norm_cylinderExponentialChart (v : Coordinates.S2) (q : SphereCylinder) :
+theorem norm_cylinderExponentialChart (v : CylinderCollar.Coordinates.S2) (q : SphereCylinder) :
     ‖cylinderExponentialChart v q‖ = Real.exp q.2 := by
   rw [cylinderExponentialChart_apply, norm_smul, Real.norm_eq_abs,
     abs_of_pos (Real.exp_pos _), norm_eq_of_mem_sphere, mul_one]
 
-theorem cylinderExponentialChart_zero (v p : Coordinates.S2) :
+theorem cylinderExponentialChart_zero (v p : CylinderCollar.Coordinates.S2) :
     cylinderExponentialChart v (p, 0) = p.val := by
   simp
 
-theorem cylinderExponentialChart_symm_sphere (v p : Coordinates.S2) :
+theorem cylinderExponentialChart_symm_sphere (v p : CylinderCollar.Coordinates.S2) :
     (cylinderExponentialChart v).symm p.val = (p, 0) := by
   rw [← cylinderExponentialChart_zero v p]
   exact (cylinderExponentialChart v).left_inv (by rw [cylinderExponentialChart_source]; trivial)

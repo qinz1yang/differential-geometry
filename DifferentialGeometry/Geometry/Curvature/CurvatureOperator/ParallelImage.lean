@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -37,7 +37,7 @@ theorem is_parallel_image_of_is_parallel_kernel
     IsParallelContinuousAlternatingSubmoduleFamily g
       (fun x => (A x).range) := by
   intro γ hγ a b hab
-  let e := Riemannian.Variation.parallelTransportLinearEquivBetween
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween
     (I := I) g γ hγ hab
   let F := e.toContinuousLinearEquiv.continuousAlternatingMapCongrLeft
     (ι := Fin 2) (F := Real)
@@ -64,7 +64,7 @@ theorem is_parallel_image_of_is_parallel_kernel
       intro u v
       apply twoFormMetricData_inner_congrLeft
       intro X Y
-      exact Riemannian.Variation.parallelTransportLinearEquivBetween_inner
+      exact ParallelTransport.Construction.parallelTransportLinearEquivBetween_inner
         (I := I) g γ hγ hab X Y
     _ = (twoFormMetricData (I := I) g (γ b)).orthogonal
         ((A (γ b)).ker) := by

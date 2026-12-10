@@ -11,10 +11,9 @@ open DifferentialGeometry.RicciFlow
 set_option autoImplicit false
 noncomputable section
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -123,7 +122,6 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_eq_two_mul_leastUpperRi
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x B hB,
     leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt]
 
-open DifferentialGeometry.Geometry.Riemannian in
 theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) (v : TangentSpace (𝓡 3) x) :
     2 * leastUpperRicciAt g x * g.inner x v v ≤ ricciTensor g x v v := by
@@ -161,7 +159,7 @@ theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
   have hcurv (i : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x))) :
       metricRm04StandardAt g x (B i) v v (B i) =
         g.inner x (riemannOp (leviCivitaConnection g) x (B i) v v) (B i) := by
-    rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, g.symm]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp, g.symm]
   rw [Finset.sum_congr rfl (fun i _ => hcurv i), ← htrace] at hsum
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
   rw [hdim] at hsum

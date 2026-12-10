@@ -29,7 +29,7 @@ theorem NearlyCuspidalBoundary.exists_collar_ball_data_of_distanceToBoundary_le_
           q'.2.val 0 < 98}) ∧
       (∀ x y : Topology.Torus, riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤
         ENNReal.ofReal (2 * δ)) ∧
-      (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
   obtain ⟨i, x, z, hz0, hz, hxp⟩ := B.exists_collar_height_lt_eleven hδ hp
   have hval : (halfSpaceOneLift z).val 0 = z :=

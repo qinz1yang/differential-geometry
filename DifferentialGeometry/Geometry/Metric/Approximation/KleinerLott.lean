@@ -13,16 +13,16 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
 theorem kleinerLottApprox_punit_of_diam_le {N : Type u} [mN : MetricSpace N] (n : N)
     (hb : Bornology.IsBounded (univ : Set N)) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (R : ℝ)
     (hR : 0 < R) (hRε : Metric.diam (univ : Set N) ≤ ε * R) :
-    Nonempty (@KleinerLottApprox N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _
+    Nonempty (@KleinerLottApproximation.KleinerLottApprox N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _
       n PUnit.unit ε) := by
-  refine ⟨@KleinerLottApprox.mk N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit ε
+  refine ⟨@KleinerLottApproximation.KleinerLottApprox.mk N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit ε
     hε hε1 (fun _ => PUnit.unit) rfl ?_ ?_⟩
   · intro x _ x' _
     rw [dist_self, zero_sub, abs_neg, MetricSpace.rescale_dist,
@@ -39,11 +39,11 @@ theorem kleinerLottApprox_punit_of_diam_le {N : Type u} [mN : MetricSpace N] (n 
     rw [Metric.infDist_zero_of_mem hmem]
     exact hε.le
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem exists_recentered_product_approx {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {y₀ : Y} {b δ : ℝ} (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
@@ -97,4 +97,4 @@ theorem exists_recentered_product_approx {X Y : Type*} [MetricSpace X] [MetricSp
     rw [← hew, he]
     linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

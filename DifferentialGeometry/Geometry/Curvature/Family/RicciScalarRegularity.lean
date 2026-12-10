@@ -15,9 +15,9 @@ public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Family
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 def cartesianTimeDerivative (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E)
@@ -94,10 +94,10 @@ theorem cartesianRicciFamily_contDiffOn
 theorem ricciFamilyContinuous_of_cartesian
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hg : ContinuousOn (cartesianRicciFamily g) (K ×ˢ (univ : Set E))) :
-    tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 2 K
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 2 K
       (fun t x => metricRicci (g t) x) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  apply tensor0SFamilyContinuousOnSet_of_chartComp
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartComp
     (N := fun _ => (univ : Set E)) (hN := fun _ => Filter.univ_mem)
   intro x₀ idx
   have hfull : Continuous (fun q : {t : ℝ // t ∈ K} × E =>
@@ -105,20 +105,20 @@ theorem ricciFamilyContinuous_of_cartesian
     hg.comp_continuous
       ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
       (fun q => ⟨q.1.property, mem_univ q.2⟩)
-  have hpair := (hfull.clm_apply (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 0)))).clm_apply
-    (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 1)))
+  have hpair := (hfull.clm_apply (continuous_const (y := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 0)))).clm_apply
+    (continuous_const (y := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 1)))
   apply hpair.continuousOn.congr
   intro q _
   simp only [metricRicci_apply, TangentBundle.symmL_model_space]
-  change metricRicciAt (g q.1.val) q.2 (fun k => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx k)) =
-    cartesianRicciFamily g (q.1.val, q.2) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 1))
-  have he : (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx k)) =
-      vec2 (I := 𝓘(ℝ, E)) (x := q.2) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 1)) := by
+  change metricRicciAt (g q.1.val) q.2 (fun k => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx k)) =
+    cartesianRicciFamily g (q.1.val, q.2) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 1))
+  have he : (fun k : Fin 2 => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx k)) =
+      vec2 (I := 𝓘(ℝ, E)) (x := q.2) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 1)) := by
     funext k
     fin_cases k <;> rfl
   rw [he]
   exact metricRicciAt_apply_eq_ricciTensor (g q.1.val) q.2
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 1))
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E (idx 1))
 
 theorem scalarFamily_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
@@ -129,16 +129,16 @@ theorem scalarFamily_contDiffOn
   have hsum : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (g p.1) p.2 p.2 i j *
-          cartesianRicciFamily g p (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))
+          cartesianRicciFamily g p (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))
       (K ×ˢ (univ : Set E)) := by
     refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
     exact (DifferentialGeometry.Geometry.Metric.cartesianInverseMetric_contDiffOn g K hg i j).mul
-      ((hRic.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))).clm_apply
-        (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
+      ((hRic.clm_apply (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))).clm_apply
+        (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)))
   apply hsum.congr
   intro p _
   rw [metric_scalar_at_eq_chart_ricci_sum]
-  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   rfl
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature.Family

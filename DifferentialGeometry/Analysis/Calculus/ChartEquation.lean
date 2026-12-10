@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 @[expose] public section
 
 section
@@ -13,9 +15,9 @@ set_option autoImplicit false
 
 open Set
 open scoped ContDiff
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -130,7 +132,7 @@ theorem secondDeriv_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[�
     fderiv ℝ (fderiv ℝ Ψ) y a b) (fun c => by simp [key c])
   exact (sub_eq_zero.1 h).symm
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Analysis.Calculus
 
 end
 
@@ -141,10 +143,9 @@ set_option autoImplicit false
 
 open Set
 open scoped ContDiff
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -175,11 +176,10 @@ theorem contDiff_koszul : ContDiff ℝ ∞ (koszul (E := E)) := by
   rw [h]
   exact (contDiff_id.add fl.contDiff).sub (contDiff_const.clm_comp fl.contDiff)
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -231,7 +231,7 @@ theorem contDiffOn_chartEquation [FiniteDimensional ℝ E] {P : E → E →L[ℝ
 
 end DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -253,4 +253,4 @@ theorem fderiv_chartPair_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
   rw [chartODE_apply_snd]
   exact secondDeriv_eq hP hΨ2 hsym hA a b
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Analysis.Calculus

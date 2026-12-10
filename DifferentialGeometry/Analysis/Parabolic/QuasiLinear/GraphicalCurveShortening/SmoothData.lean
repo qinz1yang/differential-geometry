@@ -8,6 +8,9 @@ public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.Paramet
 public import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 public section
 
 noncomputable section
@@ -179,17 +182,16 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 private theorem graph_initial_derivative_eval
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : ι → C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯)
     (i : ι) (x : AddCircle (1 : ℝ)) :
-    let f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
-      WithLp.toLp 2 (fun j => ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (F j)))
+    let f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
+      WithLp.toLp 2 (fun j => TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (F j)))
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
@@ -199,17 +201,17 @@ private theorem graph_initial_derivative_eval
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (F i) x (AddCircle.parameterTangent x) := by
   intro f₀ J
   have hf₀ : J f₀ = WithLp.toLp 2 (fun j =>
-      ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) (scalarCc g (F j))) := by
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) (scalarCc g (F j))) := by
     apply PiLp.ext
     intro j
     exact tensorHsInclusion_ccTensorToHs g 0 (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2) (scalarCc g (F j))
   rw [hf₀, AddCircle.parameterDerivativeHsPi_apply_ccTensorToHs]
   have hc {a b : ℝ} (hab : a = b) (S : SmoothCcTensor g 0 0) :
-      tensorHsCongrL g 0 0 hab (ccTensorToHs g 0 a S) = ccTensorToHs g 0 b S := by
+      tensorHsCongrL g 0 0 hab (TensorHilbert.CovariantJet.ccTensorToHs g 0 a S) = TensorHilbert.CovariantJet.ccTensorToHs g 0 b S := by
     cases hab
     rfl
   change scalarH1ToContinuous g
-    (tensorHsCongrL g 0 0 _ (ccTensorToHs g 0 ((1 : ℕ) : ℝ)
+    (tensorHsCongrL g 0 0 _ (TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ)
       (AddCircle.parameterDerivativeCcTensor g (scalarCc g (F i))))) x = _
   rw [hc, scalarH1ToContinuous_apply_ccTensorToHs,
     AddCircle.scalar0_parameterDerivativeCcTensor, scalar0_scalarCc]
@@ -236,7 +238,7 @@ private theorem hasDerivWithinAt_of_integral_equation
     (hint : ∀ t ∈ Icc 0 T, IntervalIntegrable q volume 0 t ∧
       f t = f 0 + ∫ s in 0..t, q s) :
     ∀ t ∈ Icc 0 T, HasDerivWithinAt f (q t) (Icc 0 T) t := by
-  exact DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_of_integral_equation f q hq hint
+  exact DifferentialGeometry.Analysis.Integration.IntervalIntegral.hasDerivWithinAt_of_integral_equation f q hq hint
 
 private theorem hasDerivWithinAt_of_joint_integral_equation
     {X Y : Type*} [TopologicalSpace X]
@@ -247,7 +249,7 @@ private theorem hasDerivWithinAt_of_joint_integral_equation
     (hint : ∀ x t, t ∈ Icc 0 T → IntervalIntegrable (fun s => q s x) volume 0 t ∧
       f t x = f₀ x + ∫ s in 0..t, q s x) :
     ∀ t ∈ Icc 0 T, ∀ x, HasDerivWithinAt (fun s => f s x) (q t x) (Icc 0 T) t := by
-  exact DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_of_joint_integral_equation f q f₀ hinit hq hint
+  exact DifferentialGeometry.Analysis.Integration.IntervalIntegral.hasDerivWithinAt_of_joint_integral_equation f q f₀ hinit hq hint
 
 private theorem integral_eq_of_timeH1_ae_derivative
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -263,9 +265,9 @@ private theorem integral_eq_of_timeH1_ae_derivative
 private theorem continuousOn_iteratedDeriv_of_circle_h3_representative
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
-    (W : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+    (W : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {s : Set X} (hW : ContinuousOn W s)
     (n : ℕ) (hn : n ≤ 2) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -292,15 +294,15 @@ private theorem continuousOn_iteratedDeriv_of_circle_h3_representative
   rw [← hWu t ht, ← map_add]
   apply PiLp.ext
   intro i
-  apply TensorHs.ext
+  apply Tensor.SobolevScale.TensorHs.ext
   rfl
 
 private theorem graphical_rhs_continuousOn_of_circle_h3_representative
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
-    (W : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+    (W : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
     {s : Set X} (hW : ContinuousOn W s) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -362,12 +364,12 @@ private theorem exists_graphical_curve_shortening_coordinates
       ((PiLp.proj 2 (fun _ : ι => ℝ) i).contDiff.contMDiff).comp F₀.contMDiff⟩
   have hφ (i : ι) : (φ i : AddCircle (1 : ℝ) → ℝ) = fun z => F₀ z i := rfl
   clear_value φ
-  let f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
-    WithLp.toLp 2 (fun i => ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
-  let f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) :=
-    WithLp.toLp 2 (fun i => ccTensorToHs g 0 (((2 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
-  let P : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
+  let f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
+    WithLp.toLp 2 (fun i => TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
+  let f₄ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) :=
+    WithLp.toLp 2 (fun i => TensorHilbert.CovariantJet.ccTensorToHs g 0 (((2 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
+  let P : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
@@ -377,20 +379,20 @@ private theorem exists_graphical_curve_shortening_coordinates
     exact tensorHsInclusion_ccTensorToHs g 0
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2) (scalarCc g (φ i))
   have hf₀ : f₀ = WithLp.toLp 2 (fun i =>
-      ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i))) := rfl
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i))) := rfl
   clear_value f₀ f₄
-  let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
+  let J : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
-  let K : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
+  let K : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
-  let C : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let C : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
@@ -440,7 +442,7 @@ private theorem exists_graphical_curve_shortening_coordinates
     change scalarH1ToContinuous g
       (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
         (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
-          (ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i))))) _ = _
+          (TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i))))) _ = _
     rw [tensorHsInclusion_ccTensorToHs, tensorHsInclusion_ccTensorToHs,
       scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
     exact congrFun (hφ i) _
@@ -451,7 +453,7 @@ private theorem exists_graphical_curve_shortening_coordinates
     exact (hstate.comp continuousOn_fst Set.mapsTo_fst_prod).eval
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).continuousOn
   · intro x
-    let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=
+    let L : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=
       (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
       ((scalarH1PiToContinuous g).comp C)
     exact integral_eq_of_timeH1_ae_derivative hT u L (K (P f₄)) _

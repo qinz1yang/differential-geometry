@@ -214,7 +214,6 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ} [NeZero d]

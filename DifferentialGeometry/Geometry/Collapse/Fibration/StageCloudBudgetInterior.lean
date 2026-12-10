@@ -12,7 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -37,23 +36,23 @@ theorem nb_cw_stage_selection :
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
-        ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel x) = x) →
         ∀ sg : ℝ, 0 < sg → 128 * bb * sg ≤ 1 / 5 →
         ∀ Γ : ℝ, 0 < Γ → Γ * ((80 * (5 / 3) + 31) * bb + 2) < 1 →
-        ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∀ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           Module.finrank ℝ (plane x) = gafStageDim st) →
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
               ball x (sg * ρ (sel x) / Γ))
             ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-        ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        ∀ (I : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
           (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
           I.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) →
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -85,7 +84,7 @@ theorem nb_cw_stage_selection :
   have hmo : 128 * bb⁻¹⁻¹ * sg ≤ 1 / 5 := by rwa [inv_inv]
   have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hbinv
     hsg hmo
-  exact hK (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+  exact hK (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
     hin.1 (fun x => sg * ρ (sel x)) (fun x _ => mul_pos hsg (hρ (sel x))) plane hdim
     (fun x hx y hy hd => hin.2.2.2 x (hin.1 hx) y (hin.1 hy) (by rwa [inv_inv])) Γ hΓ hint hcloud

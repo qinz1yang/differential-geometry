@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
 
 section SliceChart
 
@@ -138,7 +138,7 @@ theorem fderiv_sliceTransition_apply (hk : k ≠ 0) {q : M}
         (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z w) : E) := by
   have hcd : MDifferentiableAt I 𝓘(ℝ, E) c ((extChartAt I q).symm z) := c.mdifferentiableAt hk hz.2
   have hsd : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I q).symm z :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q).symm.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ q).symm.mdifferentiableAt (by simp)
       hz.1
   have hcomp := mfderiv_comp z hcd hsd
   rw [mfderiv_eq_fderiv] at hcomp
@@ -187,10 +187,10 @@ theorem chartCoeffFinite_sliceTransition (hk : k ≠ 0) {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {z : E}
     (hz : z ∈ (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) (u v : E) :
-    DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
       (fderiv ℝ (c ∘ (extChartAt I q).symm) z u) (fderiv ℝ (c ∘ (extChartAt I q).symm) z v) := by
   rw [fderiv_sliceTransition_apply hk hz, fderiv_sliceTransition_apply hk hz]
-  calc DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v
+  calc DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z u v
       = g.inner ((extChartAt I q).symm z) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z u)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z v) := rfl
     _ = _ := inner_eq_sliceCoeffFinite hk g hz.2 _ _
@@ -251,7 +251,7 @@ theorem hasDerivWithinAt_sliceRep (hr : 1 ≤ r)
   have hmaps : MapsTo Φ ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) c.target :=
     fun z hz => c.toPartialEquiv.map_source hz.2
   have key := hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_sliceTransition_source q c)
-    c.open_target (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (c := sliceCoeffFinite g c) (Φ := Φ)
+    c.open_target (b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (c := sliceCoeffFinite g c) (Φ := Φ)
     (contDiffOn_sliceCoeffFinite g (m := 1) (by exact_mod_cast le_add_self)
       (by rw [one_add_one_eq_two]; exact hk) c)
     (fun z _ u v => sliceCoeffFinite_symm g c z u v)
@@ -376,10 +376,10 @@ local instance continuousDualEquivPTse : DifferentialGeometry.ContinuousDualEqui
 theorem raisedKoszulOp_comm (B : E →L[ℝ] E →L[ℝ] ℝ) {D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ}
     (hDsymm : ∀ a u v : E, D a u v = D a v u) (u w : E) :
     raisedKoszulOp B D u w = raisedKoszulOp B D w u := by
-  rw [MetricKoszul.raisedKoszulOp_apply, MetricKoszul.raisedKoszulOp_apply]
+  rw [Geodesic.Equation.raisedKoszulOp_apply, Geodesic.Equation.raisedKoszulOp_apply]
   congr 2
   ext z
-  rw [MetricKoszul.koszul_cov_apply, MetricKoszul.koszul_cov_apply, hDsymm z u w]
+  rw [Geodesic.Equation.koszul_cov_apply, Geodesic.Equation.koszul_cov_apply, hDsymm z u w]
   ring
 
 end Tangency
@@ -518,9 +518,9 @@ end SliceTangency
 local macro "PVF[" H:term ", " g:term ", " p:term ", " V:term ", " s:term "]" : term =>
   `(∀ t ∈ $s, ∀ q, (Bundle.ContMDiffRiemannianMetric.geodesicFlow $g $p t).proj ∈
     (chartAt $H q).source →
-    HasDerivWithinAt (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V)
-      (DifferentialGeometry.Geometry.FiniteSoul.parallelCoeffFinite $g $p q t
-        (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
+    HasDerivWithinAt (DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V)
+      (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.parallelCoeffFinite $g $p q t
+        (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
 
 section Frozen
 
@@ -530,8 +530,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -608,7 +608,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
       (cZ (g.geodesicFlow p τ).proj)
       (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd))) with hBdef
     have hΓ : ContinuousOn (sliceChristoffelFinite g cZ) cZ.target :=
-      (MetricKoszul.raisedOp_contDiffOn_succ (n := 0) cZ.open_target
+      (Geodesic.Equation.raisedOp_contDiffOn_succ (n := 0) cZ.open_target
         (contDiffOn_sliceCoeffFinite g (m := 0 + 1) (by exact_mod_cast le_add_self)
           (by rw [zero_add, one_add_one_eq_two]; exact hk2) cZ)
         (fun z hz => isCoercive_sliceCoeffFinite hk0 g hz)).continuousOn
@@ -670,4 +670,4 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
 
 end Frozen
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

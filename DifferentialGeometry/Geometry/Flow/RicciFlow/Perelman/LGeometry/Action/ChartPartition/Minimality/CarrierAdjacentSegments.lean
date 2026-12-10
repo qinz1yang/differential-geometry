@@ -15,7 +15,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,12 +24,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)

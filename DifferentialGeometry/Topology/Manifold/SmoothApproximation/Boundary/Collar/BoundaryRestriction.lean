@@ -23,7 +23,7 @@ noncomputable section
 
 open Set Function Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
@@ -35,8 +35,8 @@ variable {n : ℕ}
 
 def Diffeomorph.boundaryRestrict {k : ℕ∞ω} (hk : 1 ≤ k) (hk' : k ≤ ∞)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) :
-    BoundaryManifold (𝓡∂ (n + 1)) A ≃ₘ^k⟮HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)),
-      HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))⟯ BoundaryManifold (𝓡∂ (n + 1)) B where
+    BoundaryManifold (𝓡∂ (n + 1)) A ≃ₘ^k⟮DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)),
+      DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))⟯ BoundaryManifold (𝓡∂ (n + 1)) B where
   toFun p := ⟨h p, ((((h.isLocalDiffeomorph p).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk).ne')).symm).mpr p.2⟩
   invFun q := ⟨h.symm q, by
     have h1 := ((((h.isLocalDiffeomorph (h.symm q)).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk).ne')).symm).mp
@@ -46,11 +46,11 @@ def Diffeomorph.boundaryRestrict {k : ℕ∞ω} (hk : 1 ≤ k) (hk' : k ≤ ∞)
   right_inv q := Subtype.ext (h.apply_symm_apply q.1)
   contMDiff_toFun := by
     refine (DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff hk').mpr ?_
-    exact h.contMDiff.comp ((boundaryInclusion_contMDiff (I := 𝓡∂ (n + 1)) (M := A)).of_le hk')
+    exact h.contMDiff.comp ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := 𝓡∂ (n + 1)) (M := A)).of_le hk')
   contMDiff_invFun := by
     refine (DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff hk').mpr ?_
     exact h.symm.contMDiff.comp
-      ((boundaryInclusion_contMDiff (I := 𝓡∂ (n + 1)) (M := B)).of_le hk')
+      ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := 𝓡∂ (n + 1)) (M := B)).of_le hk')
 
 @[simp]
 theorem Diffeomorph.boundaryRestrict_apply_coe {k : ℕ∞ω} (hk : 1 ≤ k) (hk' : k ≤ ∞)

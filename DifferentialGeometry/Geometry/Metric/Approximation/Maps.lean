@@ -13,7 +13,7 @@ section MetricApproximationLocality
 
 noncomputable section
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -28,25 +28,25 @@ private theorem metricDerivNorm_pullbackMetricOn_restrict
     (Φ : PartialDiffeomorph I I M N ∞) (U V : TopologicalSpace.Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (hVU : V ≤ U)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N) (a : ℕ) (x : V) :
-    CheegerGromovCompactness.metricDerivNorm a
-      (pullbackMetricOn Φ V (fun _ hx => hU (hVU hx)) h) (g.restrictOpen V) (g.restrictOpen V) x =
-    CheegerGromovCompactness.metricDerivNorm a
-      (pullbackMetricOn Φ U hU h) (g.restrictOpen U) (g.restrictOpen U)
+    Convergence.metricDerivNorm a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ V (fun _ hx => hU (hVU hx)) h) (g.restrictOpen V) (g.restrictOpen V) x =
+    Convergence.metricDerivNorm a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U hU h) (g.restrictOpen U) (g.restrictOpen U)
       (TopologicalSpace.Opens.inclusion hVU x) := by
-  have hpull : (pullbackMetricOn Φ U hU h).restrictOpenOfSubset hVU =
-      pullbackMetricOn Φ V (fun _ hx => hU (hVU hx)) h := by
+  have hpull : (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U hU h).restrictOpenOfSubset hVU =
+      DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ V (fun _ hx => hU (hVU hx)) h := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [SmoothRiemannianMetric.restrictSubset_inner]
-    exact (pullbackMetricOn_inner Φ U hU h (TopologicalSpace.Opens.inclusion hVU y) v w).trans
-      (pullbackMetricOn_inner Φ V (fun _ hy => hU (hVU hy)) h y v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner Φ U hU h (TopologicalSpace.Opens.inclusion hVU y) v w).trans
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner Φ V (fun _ hy => hU (hVU hy)) h y v w).symm
   have hg : (g.restrictOpen U).restrictOpenOfSubset hVU = g.restrictOpen V := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rfl
   simpa only [hpull, hg] using
-    CheegerGromovCompactness.MetricDerivativeNorm.metricDerivNorm_flat hVU
-      (pullbackMetricOn Φ U hU h) (g.restrictOpen U) (g.restrictOpen U) a x
+    Convergence.DerivativeNorm.Invariance.metricDerivNorm_flat hVU
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U hU h) (g.restrictOpen U) (g.restrictOpen U) a x
 
 theorem metricCkErrorOn_congr_of_eqOn_open
     (Φ Ψ : PartialDiffeomorph I I M N ∞) (U : TopologicalSpace.Opens M)
@@ -60,26 +60,26 @@ theorem metricCkErrorOn_congr_of_eqOn_open
   let W : TopologicalSpace.Opens M := SΦ ⊓ SΨ
   have hWΦ : (W : Set M) ⊆ Φ.source := fun _ hx => hx.1
   have hWΨ : (W : Set M) ⊆ Ψ.source := fun _ hx => hx.2
-  let A := pullbackMetricOn Φ W hWΦ h
-  let B := pullbackMetricOn Ψ W hWΨ h
+  let A := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ W hWΦ h
+  let B := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Ψ W hWΨ h
   let R := g.restrictOpen W
   have hnorm (a : ℕ) : Set.EqOn
-      (fun z : W => CheegerGromovCompactness.metricDerivNorm a A R R z)
-      (fun z : W => CheegerGromovCompactness.metricDerivNorm a B R R z)
+      (fun z : W => Convergence.metricDerivNorm a A R R z)
+      (fun z : W => Convergence.metricDerivNorm a B R R z)
       (Subtype.val ⁻¹' (U : Set M)) := by
     intro x hx
-    apply CheegerGromovCompactness.metricDerivNorm_eq_of_metric_eventuallyEq
+    apply Convergence.DerivativeNorm.metricDerivNorm_eq_of_metric_eventuallyEq
     filter_upwards [(U.isOpen.preimage continuous_subtype_val).mem_nhds hx] with y hy v w
     have hmap : (Φ : M → N) =ᶠ[𝓝 (y : M)] (Ψ : M → N) :=
       Filter.Eventually.mono (U.isOpen.mem_nhds hy) fun z hz => heq hz
-    change (pullbackMetricOn Φ W hWΦ h).inner y v w =
-      (pullbackMetricOn Ψ W hWΨ h).inner y v w
-    rw [pullbackMetricOn_inner, pullbackMetricOn_inner,
+    change (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ W hWΦ h).inner y v w =
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Ψ W hWΨ h).inner y v w
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner,
       hmap.eq_of_nhds, hmap.mfderiv_eq]
     rfl
   have hnormClosure (a : ℕ) : Set.EqOn
-      (fun z : W => CheegerGromovCompactness.metricDerivNorm a A R R z)
-      (fun z : W => CheegerGromovCompactness.metricDerivNorm a B R R z)
+      (fun z : W => Convergence.metricDerivNorm a A R R z)
+      (fun z : W => Convergence.metricDerivNorm a B R R z)
       (Subtype.val ⁻¹' closure (U : Set M)) := by
     have hcl : (Subtype.val : W → M) ⁻¹' closure (U : Set M) =
         closure ((Subtype.val : W → M) ⁻¹' (U : Set M)) :=
@@ -87,20 +87,20 @@ theorem metricCkErrorOn_congr_of_eqOn_open
         continuous_subtype_val (U : Set M)
     rw [hcl]
     exact (hnorm a).closure
-      (CheegerGromovCompactness.metricDerivNorm_cont a A R R)
-      (CheegerGromovCompactness.metricDerivNorm_cont a B R R)
+      (Convergence.CovariantDerivative.metricDerivNorm_cont a A R R)
+      (Convergence.CovariantDerivative.metricDerivNorm_cont a B R R)
   have hpoint (a : ℕ) (x : M) (hx : x ∈ closure (U : Set M)) :
-      CheegerGromovCompactness.metricDerivNorm a
-        (pullbackMetricOn Φ SΦ Set.Subset.rfl h) (g.restrictOpen SΦ) (g.restrictOpen SΦ)
+      Convergence.metricDerivNorm a
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ SΦ Set.Subset.rfl h) (g.restrictOpen SΦ) (g.restrictOpen SΦ)
         ⟨x, hΦ hx⟩ =
-      CheegerGromovCompactness.metricDerivNorm a
-        (pullbackMetricOn Ψ SΨ Set.Subset.rfl h) (g.restrictOpen SΨ) (g.restrictOpen SΨ)
+      Convergence.metricDerivNorm a
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Ψ SΨ Set.Subset.rfl h) (g.restrictOpen SΨ) (g.restrictOpen SΨ)
         ⟨x, hΨ hx⟩ := by
     let z : W := ⟨x, hΦ hx, hΨ hx⟩
     exact (metricDerivNorm_pullbackMetricOn_restrict Φ SΦ W Set.Subset.rfl hWΦ g h a z).symm.trans
       ((hnormClosure a hx).trans
         (metricDerivNorm_pullbackMetricOn_restrict Ψ SΨ W Set.Subset.rfl hWΨ g h a z))
-  unfold metricCkErrorOn CheegerGromovCompactness.metricCkENormOn
+  unfold metricCkErrorOn Convergence.metricCkENormOn
   apply Finset.sum_congr rfl
   intro a _
   congr 1
@@ -124,7 +124,7 @@ theorem isMetricApproximationOn_congr_of_eqOn_open
   simp only [isMetricApproximationOn, hΦ, hΨ, true_and,
     metricCkErrorOn_congr_of_eqOn_open Φ Ψ U hΦ hΨ heq p g h]
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 end
 
@@ -134,7 +134,7 @@ section ClosedBall
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -156,7 +156,7 @@ theorem metricCkErrorOn_congr_of_eqOn_riemannianBallOf
       metricCkErrorOn Ψ (riemannianClosedBallOf g x r) p g h := by
   let U : TopologicalSpace.Opens M :=
     ⟨riemannianBallOf g x r,
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g x) continuous_const⟩
+      isOpen_lt (Comparison.Distance.continuous_riemannianEDist g x) continuous_const⟩
   have hcl : closure (U : Set M) = riemannianClosedBallOf g x r :=
     closure_riemannianBallOf g hg x hr
   have hleft : closure (U : Set M) ⊆ Φ.source := by rwa [hcl]
@@ -176,7 +176,7 @@ theorem isMetricApproximationOn_congr_of_eqOn_riemannianBallOf
   simp only [isMetricApproximationOn, hΦ, hΨ, true_and,
     metricCkErrorOn_congr_of_eqOn_riemannianBallOf Φ Ψ g hg h x hr hΦ hΨ heq p]
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 end ClosedBall
 
@@ -197,7 +197,7 @@ def isMetricApproximationOnBall {D : Set M} (f : D → N)
     (x : M) (r : ℝ) (p : ℕ) (ε : ℝ) : Prop :=
   0 < r ∧ riemannianClosedBallOf g x r ⊆ D ∧
     ∃ Φ : PartialDiffeomorph I I M N ∞,
-      PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h ∧
+      DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h ∧
       Set.EqOn (fun y : D => Φ y) f (Subtype.val ⁻¹' riemannianClosedBallOf g x r)
 
 theorem isMetricApproximationOnBall.radius_pos
@@ -256,7 +256,7 @@ theorem isMetricApproximationOnBall_univ_iff
     (x : M) (r : ℝ) (p : ℕ) (ε : ℝ) :
     isMetricApproximationOnBall (fun y : (Set.univ : Set M) => f y) g h x r p ε ↔
       0 < r ∧ ∃ Φ : PartialDiffeomorph I I M N ∞,
-        PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h ∧
         Set.EqOn (Φ : M → N) f (riemannianClosedBallOf g x r) := by
   constructor
   · rintro ⟨hr, _, Φ, hΦ, hf⟩
@@ -278,7 +278,7 @@ theorem isMetricApproximationOnBall_iff_of_eqOn
     (heq : Set.EqOn (fun y : D => Φ y) f (Subtype.val ⁻¹' riemannianClosedBallOf g x r))
     (p : ℕ) (ε : ℝ) :
     isMetricApproximationOnBall f g h x r p ε ↔
-      PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h := by
+      DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g x r) p ε g h := by
   constructor
   · rintro ⟨_, _, Ψ, hΨ, hf⟩
     have hmaps : Set.EqOn (Φ : M → N) (Ψ : M → N) (riemannianBallOf g x r) := by
@@ -286,7 +286,7 @@ theorem isMetricApproximationOnBall_iff_of_eqOn
       have hy' : y ∈ riemannianClosedBallOf g x r :=
         (show riemannianEDistOf g x y < ENNReal.ofReal r from hy).le
       exact (heq (x := ⟨y, hD hy'⟩) hy').trans (hf (x := ⟨y, hD hy'⟩) hy').symm
-    exact (PartialDiffeomorph.isMetricApproximationOn_congr_of_eqOn_riemannianBallOf
+    exact (DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn_congr_of_eqOn_riemannianBallOf
       Φ Ψ g hg h x hr hΦ hΨ.1 hmaps p ε).mpr hΨ
   · intro happrox
     exact ⟨hr, hD, Φ, happrox, heq⟩

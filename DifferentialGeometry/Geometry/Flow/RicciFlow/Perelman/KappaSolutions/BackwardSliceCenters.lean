@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -20,7 +20,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance backwardCenterTopology : TopologicalSpace F.M := F.topology
 local instance backwardCenterCharted : ChartedSpace H F.M := F.charted
@@ -55,7 +55,7 @@ theorem exists_backward_slice_centers_with_curvDerivNorm_bounds
         ∀ i : ℕ, ∀ x : F.M,
           riemannianEDistOf ((backwardSliceSequence F tau htau q).obj i).metric (q i) x ≤
             ENNReal.ofReal R →
-          curvDerivNorm (I := I) m ((backwardSliceSequence F tau htau q).obj i).metric x ≤ C := by
+          DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) m ((backwardSliceSequence F tau htau q).obj i).metric x ≤ C := by
   classical
   choose q hq using fun i => exists_redLength_le_half_finrank_of_ancient F hF p (htau i)
   refine ⟨q, hq, ?_⟩

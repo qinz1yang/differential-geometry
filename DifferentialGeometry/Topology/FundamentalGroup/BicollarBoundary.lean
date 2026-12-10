@@ -14,7 +14,7 @@ public section
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -124,4 +124,4 @@ theorem exists_nontrivial_fundamentalGroup_kernel_boundary_of_simplyConnectedSpa
         (FundamentalGroup.map z s g))).asHom = (1 : FundamentalGroup _ _).asHom
     rw [hg, hp', map_one]
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

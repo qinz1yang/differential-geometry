@@ -11,14 +11,14 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness
+
+
+
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.ODE
-open Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Maximal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -86,13 +86,13 @@ private theorem exists_contMDiff_eq_expMap_nhds
   change {q : TangentBundle I M | χ q = 1} ∈ 𝓝ˢ K at hχone
   obtain ⟨O, hO_open, hKO, hOχ⟩ := mem_nhdsSet_iff_exists.mp hχone
   let X : (q : TangentBundle I M) → TangentSpace I.tangent q :=
-    fun q => χ q • geodesicVectorField (I := I) g q
+    fun q => χ q • Geodesic.Equation.geodesicVectorField (I := I) g q
   have hX : ContMDiff I.tangent I.tangent.tangent ∞
       (fun q : TangentBundle I M =>
         (⟨q, X q⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
-    exact hχ.smul_section (contMDiff_geodesicVectorField (I := I) g)
+    exact hχ.smul_section (Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
   have hXc : IsCompact (tsupport X) := by
-    change HasCompactSupport (χ • geodesicVectorField (I := I) g)
+    change HasCompactSupport (χ • Geodesic.Equation.geodesicVectorField (I := I) g)
     exact hχc.smul_right
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ q : TangentBundle I M,
@@ -148,7 +148,7 @@ private theorem exists_contMDiff_eq_expMap_nhds
         expMap (I := I) g p (show TangentSpace I p from w) = F w := by
     let q : TangentBundle I M := ⟨p, w⟩
     let η : ℝ → TangentBundle I M := curveAt X hcomplete q
-    have hη_g : IsMIntegralCurveOn η (geodesicVectorField (I := I) g)
+    have hη_g : IsMIntegralCurveOn η (Geodesic.Equation.geodesicVectorField (I := I) g)
         (Set.Ioo a b) := by
       intro t ht
       have hflowO : curveAt X hcomplete q t ∈ O := by
@@ -160,12 +160,12 @@ private theorem exists_contMDiff_eq_expMap_nhds
         (Set.Ioo a b) t ht
       simpa only [η, X, hχt, one_smul] using hder
     have hgeo : IsGeodesicOnWithInitial (I := I) g
-        (projectCurve (I := I) η) (Set.Ioo a b) p w := by
+        (Geodesic.Local.projectCurve (I := I) η) (Set.Ioo a b) p w := by
       refine ⟨η, (fun _ => rfl), ?_, hη_g⟩
       simp only [η, q, curveAt_zero]
     have hwdom : (show TangentSpace I p from w) ∈ expDomain (I := I) g p := by
       change HasGeodesicAt (I := I) g p w 1
-      exact ⟨projectCurve (I := I) η, Set.Ioo a b, isOpen_Ioo,
+      exact ⟨Geodesic.Local.projectCurve (I := I) η, Set.Ioo a b, isOpen_Ioo,
         isPreconnected_Ioo, h0ab, h1ab, hgeo⟩
     have heq := maximalGeodesic_eqOn (I := I) g isOpen_Ioo isPreconnected_Ioo h0ab hgeo
     refine ⟨hwdom, ?_⟩
@@ -287,9 +287,9 @@ theorem exists_contMDiff_extension_expMap_smul
     (contMDiffOn_expMap g p).comp hline.contMDiffOn (fun _ ht => ht)
   exact hcurve.exists_extension_uIcc hU hseg
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness
 
 end

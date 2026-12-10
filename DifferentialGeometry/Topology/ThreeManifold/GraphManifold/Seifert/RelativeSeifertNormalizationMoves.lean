@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -66,4 +66,4 @@ def OrientedSingleSphere : Prop :=
         OIso (connectedSum (X.capped.component (X.cutCapVertex a false))
           sphereTwoTimesCircleLift.ulift.{0, u}) M)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

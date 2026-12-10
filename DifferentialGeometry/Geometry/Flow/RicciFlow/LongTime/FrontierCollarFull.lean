@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter TopologicalSpace
 open scoped Topology NNReal
@@ -17,22 +17,22 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem rfca_tube_mem_core {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
-    (α : T.Index) (w : TubeDomain) (hw : 1 ≤ |(w.2 : ℝ)|) : T.tube α w ∈ T.core := by
+private theorem rfca_tube_mem_core {M : Type*} [TopologicalSpace M] (T : DifferentialGeometry.Topology.ThreeManifold.TubeSystem M)
+    (α : T.Index) (w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain) (hw : 1 ≤ |(w.2 : ℝ)|) : T.tube α w ∈ T.core := by
   intro hm
   obtain ⟨a, z, hz, heq⟩ := by
-    simpa only [mem_iUnion, TubeSystem.removedBand, mem_image] using hm
+    simpa only [mem_iUnion, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.removedBand, mem_image] using hm
   have ha : a = α := by
     by_contra hne
     exact Set.disjoint_left.mp (T.disjoint hne) (Set.mem_range_self z) ⟨w, heq.symm⟩
   subst ha
-  have hcoord : (z.2 : ℝ) = w.2 := congrArg (fun z : TubeDomain => (z.2 : ℝ))
+  have hcoord : (z.2 : ℝ) = w.2 := congrArg (fun z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain => (z.2 : ℝ))
     ((T.embedding a).injective heq)
   rw [← hcoord] at hw
   exact absurd hw (not_le.mpr (abs_lt.mpr hz))
 
-private theorem rfca_mem_interior {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (x : E.old)
+private theorem rfca_mem_interior {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (x : E.old)
     (hx : ∀ α w, E.transition.trace.tubes.tube α w ≠ x.1.1) :
     E.oldOutput x ∈ interior (range E.oldOutput) := by
   have : CompactSpace E.transition.trace.tubes.core := E.transition.core_compact
@@ -88,15 +88,15 @@ private theorem rfca_mem_interior {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
 section Record
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
 private theorem rfca_side (R : GeometricCutoffRecord H i pp) (x : (H.event i).old)
-    (α : (H.event i).transition.trace.tubes.Index) (s : Bool) (u : Sphere 2) (t : ℝ)
+    (α : (H.event i).transition.trace.tubes.Index) (s : Bool) (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : ℝ)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (hz : (if s then (1 : ℝ) else -1) * (1 + t) ∈ Icc (-2 : ℝ) 2)
     (hw : (H.event i).transition.trace.tubes.tube α (u, ⟨_, hz⟩) = x.1.1) :
     ∃ (b : (H.event i).RetainedBoundaryIndex)
-      (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
+      (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
         (R.static b).inclusion ((R.static b).witness.retained c) = (H.event i).oldOutput x := by
   have hlev : ∀ r : Icc (0 : ℝ) 1, (if s then (1 : ℝ) else -1) * (1 + r) ∈ Icc (-2 : ℝ) 2 := by
     rintro ⟨r, hr0, hr1⟩
@@ -116,37 +116,37 @@ private theorem rfca_side (R : GeometricCutoffRecord H i pp) (x : (H.event i).ol
       linarith
   have hret : (H.event i).RetainedBoundary (α, s) := by
     intro y
-    let φ : Sphere 2 × Icc (0 : ℝ) 1 → (H.event i).transition.trace.tubes.core := fun p =>
+    let φ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (0 : ℝ) 1 → (H.event i).transition.trace.tubes.core := fun p =>
       ⟨(H.event i).transition.trace.tubes.tube α (p.1, ⟨_, hlev p.2⟩),
         rfca_tube_mem_core _ α _ (habs p.2)⟩
     have hφ : Continuous φ := by
       refine continuous_induced_rng.2 (((H.event i).transition.trace.tubes.tube α).continuous.comp'
         (continuous_fst.prodMk (Continuous.subtype_mk ?_ _)))
       exact continuous_const.mul (continuous_const.add (continuous_subtype_val.comp continuous_snd))
-    have : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    have : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
       (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
         (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
     have : PreconnectedSpace (Icc (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Icc
     have hsub := (isPreconnected_range hφ).subset_isClopen
-      (CutCapTopology.isClopen_retainedCore (H.event i).transition.trace)
+      (DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.isClopen_retainedCore (H.event i).transition.trace)
       ⟨x.1, ⟨(u, ⟨t, ht0, ht1⟩), Subtype.ext hw⟩, (H.event i).old_retained x.2⟩
     have hy := hsub ⟨(y, ⟨0, le_rfl, zero_le_one⟩), rfl⟩
     have heq : (H.event i).transition.trace.tubes.coreBoundarySphere (α, s) y =
         φ (y, ⟨0, le_rfl, zero_le_one⟩) := by
       refine Subtype.ext (congrArg ((H.event i).transition.trace.tubes.tube α)
         (Prod.ext rfl (Subtype.ext ?_)))
-      cases s <;> simp [TubeSystem.boundaryLevel]
+      cases s <;> simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel]
     rw [heq]
     exact hy
   let b : (H.event i).RetainedBoundaryIndex := ⟨(α, s), hret⟩
   have hδ := (R.static b).neck.delta_pos
   have hinv : 1 < (R.static b).delta⁻¹ := (one_lt_inv₀ hδ).mpr (R.static b).neck.delta_lt_one
-  let c : neckRetainedCollar (R.static b).delta := ⟨(u, t), ht0, by linarith⟩
-  have hc : c.1 ∈ neckBuffer (R.static b).delta := by
+  let c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta := ⟨(u, t), ht0, by linarith⟩
+  have hc : c.1 ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta := by
     change -(R.static b).delta⁻¹ - 1 < t ∧ t < (R.static b).delta⁻¹ + 1
     constructor <;> linarith
   have hx2 : (c.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + c.1.2)) ∈
-      neckBuffer (R.delta b.1.1) := R.tube_in_buffer α (u, ⟨_, hz⟩)
+      DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1) := R.tube_in_buffer α (u, ⟨_, hz⟩)
   have hpt : ((R.static b).retainedPoint c).1 = x.1 := by
     apply Subtype.ext
     rw [(R.static b).retained_point_eq c hc, R.recenter_chart b ⟨c.1, hc⟩ hx2]
@@ -162,7 +162,7 @@ theorem frontierCollarClause (R : GeometricCutoffRecord H i pp) :
   have : CompactSpace (H.event i).old := isCompact_iff_compactSpace.mp (H.event i).old_compact
   obtain ⟨x, rfl⟩ :=
     (isCompact_range (H.event i).oldOutput.continuous).isClosed.frontier_subset hy
-  by_cases htube : ∃ (α : (H.event i).transition.trace.tubes.Index) (w : TubeDomain),
+  by_cases htube : ∃ (α : (H.event i).transition.trace.tubes.Index) (w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain),
       (H.event i).transition.trace.tubes.tube α w = x.1.1
   · obtain ⟨α, ⟨u, z, hz⟩, hw⟩ := htube
     have hcore : ¬ ((-1 : ℝ) < z ∧ z < 1) := fun hlt =>
@@ -191,41 +191,41 @@ theorem frontierCollarClause (R : GeometricCutoffRecord H i pp) :
 
 end Record
 
-theorem frontierCollarSupplyFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem frontierCollarSupplyFull {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) :
     FrontierCollarSupplyFull F q :=
   fun _ _ _ _ _ _ _ _ _ _ R _ => frontierCollarClause R
 
-theorem frontierCollarSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem frontierCollarSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : FrontierCollarSupply F q :=
   frontierCollarSupply_of_full (frontierCollarSupplyFull F q)
 
-theorem rfcaFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem rfcaFull {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     hasFrontierCollarFull Hp :=
   frontierCollarSupplyFull F Hp.parameters
 
-theorem hasEnhancedAdmissibilityFull_of_enhanced {P : OrientedThreeStage.{u}}
+theorem hasEnhancedAdmissibilityFull_of_enhanced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (h : hasEnhancedAdmissibility F δ) : hasEnhancedAdmissibilityFull F δ :=
   let ⟨E⟩ := h
   ⟨E.toFull (rfcaFull _)⟩
 
-theorem hasEnhancedAdmissibilityFull_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasEnhancedAdmissibilityFull_iff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} :
     hasEnhancedAdmissibilityFull F δ ↔ hasEnhancedAdmissibility F δ :=
   ⟨hasEnhancedAdmissibility_of_full, hasEnhancedAdmissibilityFull_of_enhanced⟩
 
-theorem enhanced_surgery_full_existence_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem enhanced_surgery_full_existence_iff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} :
     enhancedSurgeryFullExistence P g ↔ enhancedSurgeryExistence P g :=
   ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩
 
 theorem enhancedSurgeryFullExistence_of_preparedSpatialChain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧

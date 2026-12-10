@@ -23,7 +23,7 @@ variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_local_product_from_common_parallel_unit_section
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : Set ℝ) (t₀ : ℝ) (ht₀ : t₀ ∈ T) (hT : T ⊆ D.regular)
     (x : M) {U : Set M} (hUopen : IsOpen U) (hxU : x ∈ U)
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯)
@@ -68,10 +68,10 @@ theorem exists_local_product_from_common_parallel_unit_section
     simp only [Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨y, rfl⟩
   let _ : SigmaCompactSpace K := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
       (perpModel (S.metric t₀) x (s x)) K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
   classical
   let H : ℝ → SmoothRiemannianMetric (perpModel (S.metric t₀) x (s x)) K :=
     fun a => if ha : a ∈ T then h ⟨a, ha⟩ else h ⟨t₀, ht₀⟩

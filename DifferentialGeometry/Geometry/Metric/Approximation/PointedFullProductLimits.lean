@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z v' w'
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -22,9 +22,9 @@ variable {δ ν : ℕ → ℝ}
 
 theorem exists_two_full_product_limits
     (hpointed : PointedGHConverges o q)
-    (Φ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0))
-    (Ψ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (c, d i)) (ν i))
+    (Ψ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (c, d i)) (ν i))
     (hν : Tendsto ν atTop (𝓝 0)) :
     ∃ (W : Type) (mW : MetricSpace W), letI := mW
       ∃ (V : Type) (mV : MetricSpace V), letI := mV
@@ -85,4 +85,4 @@ theorem exists_two_full_product_limits
     hJ.comp hα.tendsto_atTop, hεzero.comp hα.tendsto_atTop,
     hP, hτ, hQ, hη, (fun i => f (α i)), g, h, hcontrol⟩
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

@@ -12,12 +12,10 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 section Static
@@ -89,8 +87,8 @@ theorem exists_ball_volume_eq_half_euclidean
 
 end Static
 
-end VolumeComparison
-end Riemannian
+
+end Comparison.Volume
 end Geometry
 end DifferentialGeometry
 end
@@ -101,9 +99,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -158,7 +155,7 @@ theorem exists_halfEuclideanScales_tendsto_zero
     let _ : ConnectedSpace (X.obj i).M := hconnected i
     have hg : RiemannianMetricComplete (I := I) (X.obj i).metric :=
       ⟨hcomplete.complete i⟩
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_ball_volume_eq_half_euclidean (I := I) (X.obj i).metric hg
+    exact DifferentialGeometry.Geometry.Comparison.Volume.exists_ball_volume_eq_half_euclidean (I := I) (X.obj i).metric hg
       (X.obj i).basepoint (hunit i)
   choose delta hpositive hsmall hequal using hscales
   refine ⟨delta, fun i => ⟨hpositive i, hsmall i, hequal i⟩, ?_⟩

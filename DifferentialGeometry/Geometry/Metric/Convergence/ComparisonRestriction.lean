@@ -10,10 +10,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -22,10 +21,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U : Set N}
+def restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : N → M} {U : Set N}
     {times times' : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (hsub : times' ⊆ times) (huniq : UniqueDiffOn ℝ times')
@@ -44,17 +43,17 @@ def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
 section
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-def MetricComparisonOn.restrictTimeSingleton
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+def restrictTimeSingleton
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) {t : ℝ} (ht : t ∈ times)
     (heps : 0 ≤ eps) : MetricComparisonOn h g F U {t} order eps where
@@ -85,14 +84,14 @@ def MetricComparisonOn.restrictTimeSingleton
     · subst b
       exact C.close a 0 hab t ht y hy
     · have hz : tensor02CovDerivNormWith (I := I) a 0 (h t) (h t) y = 0 := by
-        rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
-          covDerivOfField_zero_tensor]
+        rw [tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
         simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-          MetricFiberData.inner, map_zero, Real.sqrt_zero]
+          DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero]
       exact hz.le.trans heps
 
-def MetricComparisonOn.freezeTime
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+def freezeTime
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) {t : ℝ} (ht : t ∈ times)
     (heps : 0 ≤ eps) (T : Set ℝ) :
@@ -114,14 +113,14 @@ def MetricComparisonOn.freezeTime
     · subst b
       exact C.close a 0 hab t ht y hy
     · have hz : tensor02CovDerivNormWith (I := I) a 0 (h t) (h t) y = 0 := by
-        rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
-          covDerivOfField_zero_tensor]
+        rw [tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
         simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-          MetricFiberData.inner, map_zero, Real.sqrt_zero]
+          DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero]
       exact hz.le.trans heps
 
 end
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
 end

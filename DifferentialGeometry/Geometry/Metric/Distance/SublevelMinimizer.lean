@@ -8,7 +8,6 @@ public section
 
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -58,8 +57,8 @@ private theorem nearest_level_edist_le
     (hdist.trans (metricPathELength_mono g γ le_rfl ht.2))
   exact (not_lt_of_ge hbound) hlength
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)] in
 private theorem exists_closest_level_in_complete_extension
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (hf : Continuous f)
@@ -86,7 +85,7 @@ private theorem exists_closest_level_in_complete_extension
   have hne : level.Nonempty := ⟨γ t, hlevel⟩
   have hcont : Continuous (fun y => riemannianEDistOf g' p y) := by
     unfold riemannianEDistOf
-    exact Riemannian.continuous_riemannianEDist g' p
+    exact Comparison.Distance.continuous_riemannianEDist g' p
   obtain ⟨q, hq, hmin⟩ := hlevelK.exists_isMinOn hne hcont.continuousOn
   have hnearest : ∀ y, f y = A → riemannianEDistOf g' p q ≤ riemannianEDistOf g' p y := hmin
   have hnearOriginal : ∀ y, A ≤ f y → riemannianEDistOf g' p q ≤ riemannianEDistOf g p y :=
@@ -98,8 +97,8 @@ private theorem exists_closest_level_in_complete_extension
   exact ⟨g', U, q, hcomplete, hU, hKU, heq, hmono, hq, hfinq, heqdist,
     heqdist ▸ hnearOriginal z hz, hnearest⟩
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_minimizing_segment_to_level_of_isCompact_sublevel
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (hf : Continuous f)
     {A : ℝ} (hK : IsCompact {x | f x ≤ A}) (p z : M)
@@ -124,13 +123,13 @@ theorem exists_minimizing_segment_to_level_of_isCompact_sublevel
     let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g'.toRiemannianMetric⟩
     let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
       ⟨g'.inner, g'.contMDiff.continuous, fun _ _ _ => rfl⟩
-    have hpq : p = q := Riemannian.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) p q hzero
+    have hpq : p = q := DifferentialGeometry.Geometry.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) p q hzero
     exact hp.ne (hpq ▸ hq)
   have hL : 0 < L := ENNReal.toReal_pos hnonzero hfinq
   have hr : riemannianEDistOf g' p q < ENNReal.ofReal (L + 1) :=
     (ENNReal.lt_ofReal_iff_toReal_lt hfinq).mpr (lt_add_one _)
   obtain ⟨gamma, h0, h1, hsmooth, hmin⟩ :=
-    Riemannian.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g' p q hr
+    DifferentialGeometry.Geometry.Metric.Distance.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g' p q hr
       (hcomplete.closedEBall_isCompact p (L + 1))
   have hbelow : ∀ t ∈ Ico 0 L, f (gamma t) < A := by
     intro t ht

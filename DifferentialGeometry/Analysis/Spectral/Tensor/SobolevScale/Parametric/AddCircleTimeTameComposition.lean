@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeComposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleFirstJet
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 @[expose] public section
 
 noncomputable section
@@ -16,7 +18,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
@@ -37,11 +38,11 @@ private theorem mul_add_mul_add_le (a b c d : ℝ) (had : 0 ≤ a * d) :
 theorem memLp_scalarHsTimeCoordinate_firstJetHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) (T : ℝ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)))
-    (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) T) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)))
+    (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) T) :
     MemLp (fun t => scalarHsTimeCoordinate g (n : ℝ)
       (t, firstJetHs g n (f₀ + u t))) 2 (timeMeasure T) := by
-  let V := PiLp 2 (fun _ : ι ⊕ ι => TensorHs g 0 0 (n : ℝ))
+  let V := PiLp 2 (fun _ : ι ⊕ ι => Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ))
   have ht : MemLp (fun t : ℝ => (t, (0 : V))) 2 (timeMeasure T) :=
     memLp_of_continuousOn (continuousOn_id.prodMk continuousOn_const)
   have hu : MemLp (fun t => f₀ + u t) 2 (timeMeasure T) :=
@@ -60,9 +61,9 @@ theorem memLp_scalarHsTimeCoordinate_firstJetHs
 theorem scalarHsTimeCoordinate_firstJetHs_ae_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (T : ℝ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)))
-    (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)))
+    (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (show (1 : ℝ) ≤ (n : ℝ) by exact_mod_cast hn)
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -91,18 +92,18 @@ theorem scalarHsTimeCoordinate_firstJetHs_ae_eq
     rw [hh]
     apply PiLp.ext
     intro j
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
 
 theorem exists_timeL2_scalarH2_composition_firstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
-    (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
+    (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)))
     (hw : ContinuousOn w (Icc 0 T))
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {S : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
-    (a : ℝ → TensorHs g 0 0 1) (ha : AEStronglyMeasurable a (timeMeasure T)) :
+    (a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 1) (ha : AEStronglyMeasurable a (timeMeasure T)) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1))
@@ -114,7 +115,7 @@ theorem exists_timeL2_scalarH2_composition_firstJet
     (∀ t ∈ Icc 0 T, range (scalarH1PiToContinuous g (q t)) ⊆ S) →
     (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (a t) x =
       F (scalarH1PiToContinuous g (q t) x)) →
-    ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+    ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
       (fun t => tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T] a := by
   classical
   intro K L q hwu hRange hEval
@@ -136,7 +137,7 @@ theorem exists_timeL2_scalarH2_composition_firstJet
     refine Eq.trans ?_ ht
     apply PiLp.ext
     intro j
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hq : ContinuousOn q (Icc 0 T) := by
     exact (scalarH1TimeCoordinate g).continuous.comp_continuousOn
@@ -179,7 +180,7 @@ theorem exists_timeL2_scalarH2_composition_firstJet
 
 theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {S K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S) (hK : IsCompact K) (hKS : K ⊆ S)
     (R : ℝ) :
@@ -192,21 +193,21 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ 2))
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : ℝ, T ≤ 1 →
-      ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
-      ∀ a : ℝ → TensorHs g 0 0 1, AEStronglyMeasurable a (timeMeasure T) →
+      ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
+      ∀ a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 1, AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, range (scalarH1PiToContinuous g (Q (V t (f₀ + u t)))) ⊆ K) →
       (∀ᵐ t ∂timeMeasure T, (∑ i, ‖Q (V t (f₀ + u t)) i‖) ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (a t) x =
         F (scalarH1PiToContinuous g (Q (V t (f₀ + u t))) x)) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
         (fun t => tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T] a ∧
         ‖a₂‖ ≤ C * (Real.sqrt T + ‖u‖) := by
   classical
   intro P V Q
   obtain ⟨C₀, hC₀, hc⟩ := exists_lp_scalarH2_composition_bound_of_h1_bound
     (Ω := ℝ) g F hF hS hK hKS R
-  let X := PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))
-  let H : ℝ × X →L[ℝ] PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 2) :=
+  let X := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))
+  let H : ℝ × X →L[ℝ] PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 2) :=
     P.comp ((scalarHsTimeCoordinate g ((2 : ℕ) : ℝ)).comp
       ((ContinuousLinearMap.fst ℝ ℝ X).prod
         ((firstJetHs g 2).comp (ContinuousLinearMap.snd ℝ ℝ X))))
@@ -260,9 +261,9 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
 theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n m : ℕ} (h : n ≤ m) (T : ℝ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 1)))
-    (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 1))) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((m : ℝ) + 1)))
+    (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((m : ℝ) + 1))) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast h)
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -290,7 +291,7 @@ omit [Fintype ι] in
 private theorem piLpMap_tensorHsInclusion_comp_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c)
-    (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 c)) :
+    (v : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 c)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0) hab)
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -299,41 +300,41 @@ private theorem piLpMap_tensorHsInclusion_comp_apply
       tensorHsInclusion (g := g) (r := 0) (s := 0) (hab.trans hbc)) v := by
   apply PiLp.ext
   intro i
-  apply TensorHs.ext
+  apply Tensor.SobolevScale.TensorHs.ext
   rfl
 
 private theorem exists_timeL2_scalarHs_composition_of_continuous_lower_order
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
-    (v : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2)))
+    (v : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)))
     (hv : MemLp v 2 (timeMeasure T))
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hw : ContinuousOn w (Icc 0 T))
     (F : (ι → ℝ) → ℝ) {S : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
-    (a : ℝ → TensorHs g 0 0 ((k : ℝ) + 1))
+    (a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
     (ha : AEStronglyMeasurable a (timeMeasure T)) :
-    let A : TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] TensorHs g 0 0 ((k : ℝ) + 1) :=
+    let A : Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) :=
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by linarith only [] : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
-    let J : TensorHs g 0 0 ((k : ℝ) + 1) →L[ℝ] TensorHs g 0 0 1 :=
+    let J : Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 1 :=
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (1 : ℝ) ≤ (k : ℝ) + 1)
-    let P : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)) →L[ℝ]
-        PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    let P : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) →L[ℝ]
+        PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
       ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : ι => A) (v t)) =ᵐ[timeMeasure T] w →
     (∀ t ∈ Icc 0 T, range (scalarH1PiToContinuous g (P (w t))) ⊆ S) →
     (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (J (a t)) x =
       F (scalarH1PiToContinuous g (P (w t)) x)) →
-    ∃ aHigh : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T,
+    ∃ aHigh : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T,
       (fun t => A (aHigh t)) =ᵐ[timeMeasure T] a := by
   classical
   intro A J P hwv hRange hEval
   have hA : (k : ℝ) + 1 ≤ (k : ℝ) + 2 := by linarith only []
   have hJ : (1 : ℝ) ≤ (k : ℝ) + 1 := by
     linarith only [Nat.cast_nonneg (α := ℝ) k]
-  let Q : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let Q : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0) (hJ.trans hA))
   have hqv : (fun t => Q (v t)) =ᵐ[timeMeasure T] (fun t => P (w t)) :=
@@ -381,13 +382,13 @@ private theorem exists_timeL2_scalarHs_composition_of_continuous_lower_order
 
 theorem exists_timeL2_scalarHs_composition_firstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
-    (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hw : ContinuousOn w (Icc 0 T))
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {S : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
-    (a : ℝ → TensorHs g 0 0 ((k : ℝ) + 1))
+    (a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
     (ha : AEStronglyMeasurable a (timeMeasure T)) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -404,7 +405,7 @@ theorem exists_timeL2_scalarHs_composition_firstJet
     (∀ t ∈ Icc 0 T, range (scalarH1PiToContinuous g (q t)) ⊆ S) →
     (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (J (a t)) x =
       F (scalarH1PiToContinuous g (q t) x)) →
-    ∃ aHigh : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T,
+    ∃ aHigh : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T,
       (fun t => tensorHsInclusion (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
         (aHigh t)) =ᵐ[timeMeasure T] a := by
   classical
@@ -417,25 +418,25 @@ theorem exists_timeL2_scalarHs_composition_firstJet
   have hJ : (1 : ℝ) ≤ (k : ℝ) + 1 := by
     linarith only [Nat.cast_nonneg (α := ℝ) k]
   let V : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) =>
-      TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) :=
+      Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) :=
     fun t => scalarHsTimeCoordinate g ((k + 2 : ℕ) : ℝ)
     (t, firstJetHs g (k + 2) (f₀ + u t))
-  let P : PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) →L[ℝ]
-      PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+  let P : PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
       tensorHsInclusion (g := g) (r := 0) (s := 0) hHigh)
-  let v : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+  let v : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) :=
     fun t => P (V t)
   have hV : MemLp V 2 (timeMeasure T) :=
     memLp_scalarHsTimeCoordinate_firstJetHs g (k + 2) T f₀ u
   have hv : MemLp v 2 (timeMeasure T) := P.comp_memLp' hV
-  let A : TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] TensorHs g 0 0 ((k : ℝ) + 1) :=
+  let A : Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) :=
     tensorHsInclusion (g := g) (r := 0) (s := 0) hA
-  let B : PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 1 : ℕ) : ℝ)) →L[ℝ]
-      PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+  let B : PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k + 1 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
       tensorHsInclusion (g := g) (r := 0) (s := 0) hLow)
-  let qLow : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+  let qLow : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) :=
     fun t => B (scalarHsTimeCoordinate g ((k + 1 : ℕ) : ℝ)
     (t, firstJetHs g (k + 1) (K f₀ + w t)))
   have hlow := scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq g
@@ -481,19 +482,19 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le_of_norm_le
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ 2))
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ f : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)), ‖f‖ ≤ B →
+      ∀ f : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)), ‖f‖ ≤ B →
       ∀ T : ℝ, T ≤ 1 →
-      ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
-      ∀ a : ℝ → TensorHs g 0 0 1, AEStronglyMeasurable a (timeMeasure T) →
+      ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
+      ∀ a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 1, AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, range (scalarH1PiToContinuous g (Q (V t (f + u t)))) ⊆ K) →
       (∀ᵐ t ∂timeMeasure T, (∑ i, ‖Q (V t (f + u t)) i‖) ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (a t) x =
         F (scalarH1PiToContinuous g (Q (V t (f + u t))) x)) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
         (fun t => tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T] a ∧
         ‖a₂‖ ≤ C * (Real.sqrt T + ‖u‖) := by
   intro P V Q
-  let X := PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))
+  let X := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))
   obtain ⟨C₀, hC₀, hc⟩ := exists_timeL2_scalarH2_composition_firstJet_norm_le
     g (0 : X) F hF hS hK hKS R
   refine ⟨C₀ * (1 + max B 0), mul_nonneg hC₀ (by positivity), ?_⟩
@@ -545,15 +546,15 @@ theorem exists_timeL2_vectorH2_composition_firstJet_norm_le_of_norm_le
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ 2))
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ f : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)), ‖f‖ ≤ B →
+      ∀ f : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)), ‖f‖ ≤ B →
       ∀ T : ℝ, T ≤ 1 →
-      ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
-      ∀ a : ℝ → PiLp 2 (fun _ : ν => TensorHs g 0 0 1), AEStronglyMeasurable a (timeMeasure T) →
+      ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
+      ∀ a : ℝ → PiLp 2 (fun _ : ν => Tensor.SobolevScale.TensorHs g 0 0 1), AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, range (scalarH1PiToContinuous g (Q (V t (f + u t)))) ⊆ K) →
       (∀ᵐ t ∂timeMeasure T, (∑ i, ‖Q (V t (f + u t)) i‖) ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x j, scalarH1ToContinuous g (a t j) x =
         F (scalarH1PiToContinuous g (Q (V t (f + u t))) x) j) →
-      ∃ a₂ : timeL2 (PiLp 2 (fun _ : ν => TensorHs g 0 0 2)) T,
+      ∃ a₂ : timeL2 (PiLp 2 (fun _ : ν => Tensor.SobolevScale.TensorHs g 0 0 2)) T,
         (fun t => (ContinuousLinearMap.piLpMap 2 fun _ : ν => tensorHsInclusion
           (g := g) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 2)) (a₂ t)) =ᵐ[timeMeasure T] a ∧
         ‖a₂‖ ≤ C * (Real.sqrt T + ‖u‖) := by
@@ -565,16 +566,16 @@ theorem exists_timeL2_vectorH2_composition_firstJet_norm_le_of_norm_le
   refine ⟨∑ j, C j, Finset.sum_nonneg (fun j _ => hC j), ?_⟩
   intro f hf T hT u a ha hRange hBound hEval
   have hcoord (j : ν) := hc j f hf T hT u (fun t => a t j)
-    ((PiLp.continuous_apply 2 (fun _ : ν => TensorHs g 0 0 1) j).comp_aestronglyMeasurable ha)
+    ((PiLp.continuous_apply 2 (fun _ : ν => Tensor.SobolevScale.TensorHs g 0 0 1) j).comp_aestronglyMeasurable ha)
     hRange hBound (by filter_upwards [hEval] with t ht using fun x => ht x j)
   choose v hv hvnorm using hcoord
-  let e₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : ν => TensorHs g 0 0 2) (timeMeasure T)
-  let vpi : PiLp 2 (fun _ : ν => timeL2 (TensorHs g 0 0 2) T) := WithLp.toLp 2 v
+  let e₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : ν => Tensor.SobolevScale.TensorHs g 0 0 2) (timeMeasure T)
+  let vpi : PiLp 2 (fun _ : ν => timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T) := WithLp.toLp 2 v
   let a₂ := e₂.symm vpi
   have ha₂ : ∀ᵐ t ∂timeMeasure T, ∀ j, a₂ t j = v j t := by
     filter_upwards [Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) vpi] with t ht
     intro j
-    exact congrArg (fun z : PiLp 2 (fun _ : ν => TensorHs g 0 0 2) => z j) ht
+    exact congrArg (fun z : PiLp 2 (fun _ : ν => Tensor.SobolevScale.TensorHs g 0 0 2) => z j) ht
   have ha₂norm : ‖a₂‖ ≤ ∑ j, ‖v j‖ := by
     change ‖e₂.symm vpi‖ ≤ _
     rw [e₂.symm.norm_map]
@@ -585,7 +586,7 @@ theorem exists_timeL2_vectorH2_composition_firstJet_norm_le_of_norm_le
     rw [hs]
     simpa only [PiLp.norm_single] using norm_sum_le Finset.univ
       (fun j : ν => (PiLp.single 2 j (v j) :
-        PiLp 2 (fun _ : ν => timeL2 (TensorHs g 0 0 2) T)))
+        PiLp 2 (fun _ : ν => timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T)))
   refine ⟨a₂, ?_, ha₂norm.trans ?_⟩
   · filter_upwards [ha₂, Filter.eventually_all.mpr hv] with t ht hvt
     apply PiLp.ext
@@ -611,14 +612,14 @@ theorem exists_timeL2_scalarHs_composition_norm_le_of_lower_order_bound
     let K₁ := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))) T,
-      ∀ a : ℝ → TensorHs g 0 0 ((k : ℝ) + 1),
+      ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) T,
+      ∀ a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1),
       AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, range (scalarH1PiToContinuous g (P (u t))) ⊆ K) →
       (∀ᵐ t ∂timeMeasure T, (∑ i, ‖L (u t i)‖) ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (K₁ (a t)) x =
         F (scalarH1PiToContinuous g (P (u t)) x)) →
-      ∃ v : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T,
+      ∃ v : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T,
         (fun t => L (v t)) =ᵐ[timeMeasure T] a ∧
         ‖v‖ ≤ C * (Real.sqrt T + ‖u‖) := by
   intro J P L K₁
@@ -651,8 +652,8 @@ theorem exists_timeL2_scalarHs_composition_norm_le_of_lower_order_bound
 
 def scalarHsTimeFirstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 (n : ℝ)) :=
+    ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)) →L[ℝ]
+      PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ)) :=
   (scalarHsTimeCoordinate g (n : ℝ)).comp
     ((ContinuousLinearMap.fst ℝ ℝ _).prod
       ((firstJetHs g n).comp (ContinuousLinearMap.snd ℝ ℝ _)))
@@ -660,23 +661,23 @@ def scalarHsTimeFirstJet
 omit [Fintype ι] in
 @[simp] theorem scalarHsTimeFirstJet_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1))) :
     scalarHsTimeFirstJet g n p = scalarHsTimeCoordinate g (n : ℝ) (p.1, firstJetHs g n p.2) := rfl
 
 theorem exists_timeL2_scalarHs_composition_firstJet_norm_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
     (T : ℝ) (hT : T ≤ 1)
     (F : (Option (ι ⊕ ι) → ℝ) → ℝ) {S K : Set (Option (ι ⊕ ι) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S) (hK : IsCompact K) (hKS : K ⊆ S)
     (R : ℝ) :
-    let P : PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) →L[ℝ]
-        PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+    let P : PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) →L[ℝ]
+        PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) :=
       ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
-    let H : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)) →L[ℝ]
-        PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+    let H : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)) →L[ℝ]
+        PiLp 2 (fun _ : Option (ι ⊕ ι) => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) :=
       P.comp (scalarHsTimeFirstJet (ι := ι) g (k + 2))
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -686,13 +687,13 @@ theorem exists_timeL2_scalarHs_composition_firstJet_norm_le
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T,
-      ∀ a : ℝ → TensorHs g 0 0 ((k : ℝ) + 1), AEStronglyMeasurable a (timeMeasure T) →
+      ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1))) T,
+      ∀ a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1), AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, range (scalarH1PiToContinuous g (Q (H (t, f₀ + u t)))) ⊆ K) →
       (∀ᵐ t ∂timeMeasure T, (∑ i, ‖A (H (t, f₀ + u t) i)‖) ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (J (a t)) x =
         F (scalarH1PiToContinuous g (Q (H (t, f₀ + u t))) x)) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) T,
         (fun t => A (a₂ t)) =ᵐ[timeMeasure T] a ∧
         ‖a₂‖ ≤ C * (Real.sqrt T + ‖u‖) := by
   intro P H Q A J

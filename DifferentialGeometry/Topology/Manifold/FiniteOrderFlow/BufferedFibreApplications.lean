@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 section PointFibre
 
@@ -152,4 +152,4 @@ theorem exists_smooth_isotopy_sublevel_interval :
 
 end Interval
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

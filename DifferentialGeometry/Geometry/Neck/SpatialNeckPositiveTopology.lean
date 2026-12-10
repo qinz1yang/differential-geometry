@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,12 +23,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [T2Space (TangentBundle I N)] [SigmaCompactSpace N]
   [ConnectedSpace N] [NoncompactSpace N]
 
-namespace SpatialNeckWitness
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem compact_end_sides
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     ∃ B U : Set N,
@@ -58,9 +57,9 @@ theorem compact_end_sides
     rw [edist_dist, riemMetric_dist_eq (I := I)]
     exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I) x y)⟩
   obtain ⟨_S, _s, _hs, _hne, _hcompact, _hconv, _hboundary, _hdim, e, _he⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_point_soul_diffeomorph h hEnorm hsec p
+    DifferentialGeometry.Geometry.Comparison.Soul.exists_point_soul_diffeomorph h hEnorm hsec p
   exact W.compact_end_sides_of_homeomorph e.toHomeomorph
 
-end SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness

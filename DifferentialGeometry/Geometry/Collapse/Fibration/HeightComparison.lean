@@ -18,8 +18,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,8 +28,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def planeSwap : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
   toFun z := WithLp.toLp 2 (z.snd, z.fst)
@@ -122,12 +122,12 @@ theorem EdgeFamily.collar_height
     have h1' : Δ / 10 ≤ Fs p / ρ j / (ρ p / ρ j) := by rw [hq]; exact h1
     have h2' : Fs p / ρ j / (ρ p / ρ j) ≤ 10 * Δ := by rw [hq]; exact h2
     obtain ⟨hqq, ⟨Φ, hΦ⟩, hJsm, -, -, -, -, htest⟩ := C.collar p hmem hcoord' h1' h2'
-    refine ⟨fun z => (@planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
+    refine ⟨fun z => (@DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
     · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
         ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
         _ _ _ _ _ Φ planeSwap (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
-      obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Φs
-      obtain ⟨φ'', hφ''⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ'
+      obtain ⟨φ', hφ'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split Φs
+      obtain ⟨φ'', hφ''⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ'
       refine ⟨φ'', fun z => ?_⟩
       rw [congrFun hφ'' z, hφ' z]
       congr 1

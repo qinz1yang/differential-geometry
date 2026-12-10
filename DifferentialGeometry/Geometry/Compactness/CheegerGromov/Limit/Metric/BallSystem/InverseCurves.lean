@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
 open Set TopologicalSpace
 open scoped _root_.Manifold ContDiff
@@ -32,7 +32,7 @@ variable (U : ∀ n, Opens (M n)) [∀ n, Nonempty (U n)]
 
 private theorem liftTargetOpen_symm_apply_of_incl
     (S : SmoothSeqSystem I (fun n => U n)) (n : ℕ) (x : U n) :
-    (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
         (x : M n) = S.toSeqSystem.incl n x := by
   change S.toSeqSystem.incl n
       (Function.invFun (Subtype.val : U n → M n) (x : M n)) = _
@@ -41,46 +41,46 @@ private theorem liftTargetOpen_symm_apply_of_incl
 private theorem liftTargetOpen_symm_chainComp
     (n k : ℕ) (x : U n) :
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hU hmap
-    (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
-        ((chainComp Ψ n k : M n → M (n + k)) x) =
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
+        ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k : M n → M (n + k)) x) =
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
         (x : M n) := by
   let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hU hmap
   have hsymm : ∀ (j : ℕ) (q : U j),
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo j) rfl).symm
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo j) rfl).symm
           (q : M j) = S.toSeqSystem.incl j q := by
     intro j q
     exact liftTargetOpen_symm_apply_of_incl U S j q
   let y : U (n + k) := S.toSeqSystem.map (Nat.le_add_right n k) x
-  have hy : (y : M (n + k)) = chainComp Ψ n k x :=
+  have hy : (y : M (n + k)) = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k x :=
     SmoothSeqSystem.ofPartialDiffeomorphs_map_apply U Ψ hU hmap n k x
   calc
-    (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
-        (chainComp Ψ n k x) =
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k x) =
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm
         (y : M (n + k)) := congrArg _ hy.symm
     _ = S.toSeqSystem.incl (n + k) y := hsymm (n + k) y
     _ = S.toSeqSystem.incl n x := S.toSeqSystem.incl_comp (Nat.le_add_right n k) x
-    _ = (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
+    _ = (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
         (x : M n) := (hsymm n x).symm
 
 private theorem liftTargetOpen_symm_chainComp_of_image
     (n k : ℕ) {C : Set (M n)} (hC : C ⊆ (U n : Set (M n)))
-    (hCsource : C ⊆ (chainComp Ψ n k).source)
+    (hCsource : C ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).source)
     {y : M (n + k)}
-    (hy : y ∈ (chainComp Ψ n k : M n → M (n + k)) '' C) :
+    (hy : y ∈ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k : M n → M (n + k)) '' C) :
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hU hmap
-    (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm y =
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
-        ((chainComp Ψ n k).symm y) := by
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl).symm y =
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
+        ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).symm y) := by
   rcases hy with ⟨x, hxC, rfl⟩
   have hright :
-      (chainComp Ψ n k).symm ((chainComp Ψ n k : M n → M (n + k)) x) = x :=
-    (chainComp Ψ n k).left_inv' (hCsource hxC)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).symm ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k : M n → M (n + k)) x) = x :=
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).left_inv' (hCsource hxC)
   rw [hright]
   exact liftTargetOpen_symm_chainComp U Ψ hU hmap n k ⟨x, hC hxC⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
 end
 
@@ -92,9 +92,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
-open Set TopologicalSpace Filter Bundle
+open Set TopologicalSpace Filter _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 universe u uE uH
@@ -108,8 +108,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, Bundle.RiemannianBundle (fun x : M n => TangentSpace I x)]
   [∀ n, IsRiemannianManifold I (M n)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
     (U : ∀ n, Opens (M n)) [∀ n, Nonempty (U n)]
     (Ψ : ∀ n, PartialDiffeomorph I I (M n) (M (n + 1)) ∞)
@@ -119,13 +119,13 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
     (base : ∀ n, M n)
     (hbase : ∀ n, Ψ n (base n) = base (n + 1))
     (g : ∀ n, SmoothRiemannianMetric I (M n))
-    (hnorm : ∀ n, Geometry.Riemannian.IsMetricNorm (g n))
+    (hnorm : ∀ n, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (g n))
     (n : ℕ) {R A ε : ℝ}
     (hcompact : IsCompact (Metric.closedBall (base n) R))
     (hball : Metric.closedBall (base n) R ⊆ (U n : Set (M n)))
     (hmargin : Real.sqrt (1 + ε) * A < R)
-    (D : ∀ k, Nonempty (PartialDiffeomorphMetricApproximation
-      (Metric.closedBall (base n) R) ε 0 (chainComp Ψ n k) (g n) (g (n + k))))
+    (D : ∀ k, Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
+      (Metric.closedBall (base n) R) ε 0 (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k) (g n) (g (n + k))))
     (gamma : ∀ k, ℝ → M (n + k)) {a b : ℝ} {C : ℝ≥0}
     (hgamma : ∀ k, LipschitzOnWith C (gamma k) (Icc a b))
     (hmem : ∀ k, MapsTo (gamma k) (Icc a b) (Metric.ball (base (n + k)) A)) :
@@ -133,7 +133,7 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
     ∀ G : SmoothRiemannianMetric I S.toSeqSystem.Lim,
       ∃ K : Set S.toSeqSystem.Lim, IsCompact K ∧ ∃ L : ℝ≥0, ∀ k,
         let Φ : PartialDiffeomorph I I S.toSeqSystem.Lim (M (n + k)) ∞ :=
-          PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl
+          DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl
         K ⊆ Φ.source ∧
         MapsTo ((Φ.symm : M (n + k) → S.toSeqSystem.Lim) ∘ gamma k) (Icc a b) K ∧
           (∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
@@ -152,7 +152,7 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
   let : IsContinuousRiemannianBundle E (fun x : M n => TangentSpace I x) :=
     (hnorm n).isContinuousRiemannianBundle
   let ι : PartialDiffeomorph I I (M n) S.toSeqSystem.Lim ∞ :=
-    (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl).symm
   have hsource : Metric.closedBall (base n) R ⊆ ι.source := hball
   have hlocal : ∀ x ∈ Metric.closedBall (base n) R,
       ∃ B : ℝ≥0, ∃ V ∈ 𝓝 x, LipschitzOnWith B (ι : M n → S.toSeqSystem.Lim) V := by
@@ -170,13 +170,13 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
   refine ⟨K, hK, B * (⟨Real.sqrt (1 + ε), Real.sqrt_nonneg _⟩ * C), ?_⟩
   intro k Φ
   obtain ⟨Dk⟩ := D k
-  have hmem' : MapsTo (gamma k) (Icc a b) (Metric.ball (chainComp Ψ n k (base n)) A) := by
-    simpa only [chainComp_base Ψ base hbase] using hmem k
+  have hmem' : MapsTo (gamma k) (Icc a b) (Metric.ball (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k (base n)) A) := by
+    simpa only [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base Ψ base hbase] using hmem k
   obtain ⟨hlip, htrap, hforward⟩ := Dk.lipschitzOnWith_symm_comp_of_mapsTo_ball
-    (chainComp Ψ n k) (hnorm n) (hnorm (n + k)) hcompact
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k) (hnorm n) (hnorm (n + k)) hcompact
     (Metric.mem_ball_self hr) hmargin' (hgamma k) hmem'
   have htransport : ∀ s ∈ Icc a b,
-      Φ.symm (gamma k s) = ι ((chainComp Ψ n k).symm (gamma k s)) := by
+      Φ.symm (gamma k s) = ι ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).symm (gamma k s)) := by
     intro s hs
     exact liftTargetOpen_symm_chainComp_of_image U Ψ hU hmap n k hball Dk.source_sub
       ⟨_, htrap hs, hforward s hs⟩
@@ -203,13 +203,13 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
   · intro s hs
     have hy : gamma k s ∈ Φ.target := by
       have hincl := SmoothSeqSystem.ofPartialDiffeomorphs_map_apply U Ψ hU hmap n k
-        ⟨(chainComp Ψ n k).symm (gamma k s), hball (htrap hs)⟩
+        ⟨(DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).symm (gamma k s), hball (htrap hs)⟩
       rw [hforward s hs] at hincl
       exact hincl ▸ (S.toSeqSystem.map (Nat.le_add_right n k)
-        ⟨(chainComp Ψ n k).symm (gamma k s), hball (htrap hs)⟩).property
+        ⟨(DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k).symm (gamma k s), hball (htrap hs)⟩).property
     exact Φ.right_inv' hy
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
 end
 
@@ -221,9 +221,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
-open Set TopologicalSpace Filter Bundle
+open Set TopologicalSpace Filter _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 universe u uE uH
@@ -237,8 +237,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, Bundle.RiemannianBundle (fun x : M n => TangentSpace I x)]
   [∀ n, IsRiemannianManifold I (M n)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approximations
     (U : ∀ n, Opens (M n)) [∀ n, Nonempty (U n)]
     (Ψ : ∀ n, PartialDiffeomorph I I (M n) (M (n + 1)) ∞)
@@ -248,13 +248,13 @@ theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approxi
     (base : ∀ n, M n)
     (hbase : ∀ n, Ψ n (base n) = base (n + 1))
     (g : ∀ n, SmoothRiemannianMetric I (M n))
-    (hnorm : ∀ n, Geometry.Riemannian.IsMetricNorm (g n))
+    (hnorm : ∀ n, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (g n))
     (r : ℕ → ℝ) {ell : ℝ} (hr : Tendsto r atTop (𝓝 ell))
     (hcompact : ∀ᶠ n in atTop, IsCompact (Metric.closedBall (base n) (r n)))
     (hball : ∀ᶠ n in atTop, Metric.ball (base n) (r n) ⊆ (U n : Set (M n)))
     (hdata : ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ J : ℕ, ∀ n, J ≤ n → ∀ k,
-      Nonempty (PartialDiffeomorphMetricApproximation
-        (Metric.closedBall (base n) (r n)) ε 0 (chainComp Ψ n k) (g n) (g (n + k))))
+      Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
+        (Metric.closedBall (base n) (r n)) ε 0 (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k) (g n) (g (n + k))))
     (gamma : ∀ n, ℝ → M n) {a b A : ℝ} {C : ℝ≥0}
     (hAL : A < ell)
     (hgamma : ∀ᶠ n in atTop, LipschitzOnWith C (gamma n) (Icc a b))
@@ -263,7 +263,7 @@ theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approxi
     ∀ G : SmoothRiemannianMetric I S.toSeqSystem.Lim,
       ∃ K : Set S.toSeqSystem.Lim, IsCompact K ∧ ∃ L : ℝ≥0, ∀ᶠ m in atTop,
         let Φ : PartialDiffeomorph I I S.toSeqSystem.Lim (M m) ∞ :=
-          PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
+          DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
         K ⊆ Φ.source ∧
         MapsTo ((Φ.symm : M m → S.toSeqSystem.Lim) ∘ gamma m) (Icc a b) K ∧
           (∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
@@ -304,8 +304,8 @@ theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approxi
   let R := (T + r n) / 2
   have hTR : T < R := by dsimp [R]; linarith
   have hRr : R < r n := by dsimp [R]; linarith
-  have D : ∀ k, Nonempty (PartialDiffeomorphMetricApproximation
-      (Metric.closedBall (base n) R) ε 0 (chainComp Ψ n k) (g n) (g (n + k))) := by
+  have D : ∀ k, Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
+      (Metric.closedBall (base n) R) ε 0 (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ n k) (g n) (g (n + k))) := by
     intro k
     obtain ⟨D⟩ := hJ n hnJ k
     exact ⟨D.mono (_root_.Metric.closedBall_subset_closedBall hRr.le) le_rfl hε1⟩
@@ -323,7 +323,7 @@ theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approxi
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
   exact hL k
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
 end
 

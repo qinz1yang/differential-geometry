@@ -67,7 +67,7 @@ section MoveProjectiveBallChart
 open Set Function Module Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ProjectiveSpace
@@ -420,7 +420,7 @@ theorem exists_orientedBallChart_image_ball_eq :
       rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm, norm_neg]]
     exact bandChart_image_sphere
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+end DifferentialGeometry.Geometry.Collapse.ZeroModel
 end MoveProjectiveBallChart
 
 section MoveZeroModelRow
@@ -522,21 +522,20 @@ section MoveSelectedZeroModelBallsApplications
 
 open Bundle Manifold Set Real Filter Metric
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -557,14 +556,14 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
     [∀ b, T2Space (TangentBundle I (N b))] [mC : ∀ b, MetricSpace (C b)]
     [∀ b, ProperSpace (C b)]
     (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, IsMetricNorm (I := I) (gN b))
-    (hsecN : ∀ b x, SectionalBoundedBelowAt (gN b) x 0)
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (hsecN : ∀ b x, Comparison.SectionalBoundedBelowAt (gN b) x 0)
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
       Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (inducedMetricSpace (g (a (k j)))).rescale (ρ (a (k j)) (z (k j)))⁻¹
             (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b) ∧
@@ -574,7 +573,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
               Set (N b)) ⊆ (jm (l + i₀)).source,
             ∀ K : Set (⟨Metric.ball (n b) r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens (N b)),
               IsCompact K → MetricCPConvergenceOn K 1
-                (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
+                (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
                   (scaleMetric ((ρ (a (k (l + i₀))) (z (k (l + i₀))))⁻¹ ^ 2)
                     (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k (l + i₀))))))
                 ((gN b).restrictOpen _) ((gN b).restrictOpen _)) ∧
@@ -582,7 +581,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
           ∀ y ∈ @Metric.ball (M (a (k j)))
             ((inducedMetricSpace (g (a (k j)))).rescale (ρ (a (k j)) (z (k j)))⁻¹
               (inv_pos.mpr (hρ _ _))).toPseudoMetricSpace (z (k j)) (Hb j),
-            SectionalBoundedBelowAt (scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2)
+            Comparison.SectionalBoundedBelowAt (scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k j)))) y (-((Hb j)⁻¹ ^ 2)))
     {e : ℝ} (he : 0 < e) (he1 : e < 1 / 40) :
     ∃ ε δ Λ' T V : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ ∧ 0 < Λ' ∧ 0 < T ∧ 20 * Λ' ≤ T ∧ T ≤ V ∧
@@ -592,14 +591,14 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
         (∀ p, T * ρ α p ≤ r p ∧ r p ≤ V * ρ α p) ∧
         ∃ J : Set (M α), J.Finite ∧ J.PairwiseDisjoint (fun i => ball i (r i)) ∧
           (∀ i ∈ J, (ball i (r i) ∩
-            {q | @splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 = 0}
+            {q | @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 = 0}
             ).Nonempty) ∧
           (∀ i ∈ J, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i ∧ T / 20 ≤ r i / ρ α q) ∧
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-            @HasEuclideanSplitting.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q 1
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q 1
               (β 1) ∧
-            @splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 ≠ 0) ∧
-          {q | @splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 = 0} ⊆
+            @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 ≠ 0) ∧
+          {q | @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (M α) (m.rescale (ρ α q)⁻¹ (inv_pos.mpr (hρ α q))) q β 3 = 0} ⊆
             ⋃ i ∈ J, ball i (r i / 10) ∧
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
             ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
@@ -617,7 +616,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
             let hri := hr i
             let mr := m.rescale (r i)⁻¹ (inv_pos.mpr hri)
             let gr := scaleMetric ((r i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) (g α)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) (g α)
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) (g α)
               (inducedMetricSpace_hmetric (g α)) hri
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr

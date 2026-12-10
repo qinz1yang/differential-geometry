@@ -8,7 +8,7 @@ public section
 
 section
 
-namespace DifferentialGeometry.Analysis.Spectral
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 theorem leastEigenpair_map_linearIsometry_smul
     {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
@@ -79,4 +79,4 @@ theorem leastEigenpair_map_linearIsometry_smul
       exact Module.End.mem_eigenspace_iff.mpr heigen
   exact ⟨hunit, heigen, hmin', hsimple'⟩
 
-end DifferentialGeometry.Analysis.Spectral
+end DifferentialGeometry.Analysis.LinearAlgebra

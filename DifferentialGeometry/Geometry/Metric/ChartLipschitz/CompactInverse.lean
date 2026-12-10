@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -41,4 +41,4 @@ theorem exists_lipschitzOnWith_extChartAt_symm_near_isCompact
   obtain ⟨C, hC⟩ := (hlocal.mono hVt).exists_lipschitzOnWith_of_compact hVc
   exact ⟨C, V, hV, hKV, hVt, hVc, hC⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ChartLipschitz

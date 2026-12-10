@@ -8,14 +8,13 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Measure.Area
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -24,12 +23,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
   [ChartedSpace H P] [ChartedSpace G Q] [IsManifold I ∞ P] [IsManifold J ∞ Q]
 
-theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : ContinuousFreeLoop P) (hγ : IsLipschitzLoop g γ) :
-    IsLipschitzLoop h (f.comp γ) := by
+    (γ : ContinuousFreeLoop P) (hγ : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop g γ) :
+    DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop h (f.comp γ) := by
   obtain ⟨V, hV⟩ := hγ
   refine ⟨L * V, fun x y => ?_⟩
   exact (hf (γ x) (γ y)).trans (by
@@ -47,14 +46,14 @@ omit connectedP connectedQ in
 theorem loopLength_le_of_lipschitz (h : SmoothRiemannianMetric J Q)
     (γ : ContinuousFreeLoop Q) (V : ℝ≥0)
     (hV : ∀ x y, riemannianEDistOf h (γ x) (γ y) ≤ (V : ℝ≥0∞) * edist x y) :
-    loopLength h γ ≤ (V : ℝ) := by
+    DifferentialGeometry.Topology.LoopSpace.loopLength h γ ≤ (V : ℝ) := by
   apply (ENNReal.ofReal_le_ofReal_iff V.coe_nonneg).mp
   rw [loopLength_eq_riemannianCurveLength h γ ⟨V, hV⟩,
     ENNReal.ofReal_coe_nnreal]
   unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine iSup_le fun p => ?_
-  have hstep (i : ℕ) : edist ((p.2.1 (i + 1) : ℝ) : Surgery.Topology.Circle)
-      ((p.2.1 i : ℝ) : Surgery.Topology.Circle) ≤
+  have hstep (i : ℕ) : edist ((p.2.1 (i + 1) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+      ((p.2.1 i : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ≤
         ENNReal.ofReal (p.2.1 (i + 1) - p.2.1 i) := by
     rw [edist_dist]
     apply ENNReal.ofReal_le_ofReal
@@ -78,8 +77,8 @@ theorem loopLength_le_of_lipschitz (h : SmoothRiemannianMetric J Q)
     _ = _ := mul_one _
 
 omit connectedP connectedQ finiteDimensionalF boundarylessJ in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_loopUniformDistance_lt {K α : Type*}
     [TopologicalSpace K] [CompactSpace K] [LocallyCompactSpace K]
     (h : SmoothRiemannianMetric J Q) {p : Filter α}
@@ -106,14 +105,14 @@ theorem loopLength_postcompose_le (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : ContinuousFreeLoop P) (hlip : IsLipschitzLoop g γ) :
-    loopLength h (f.comp γ) ≤ (L : ℝ) * loopLength g γ := by
+    (γ : ContinuousFreeLoop P) (hlip : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop g γ) :
+    DifferentialGeometry.Topology.LoopSpace.loopLength h (f.comp γ) ≤ (L : ℝ) * DifferentialGeometry.Topology.LoopSpace.loopLength g γ := by
   apply (ENNReal.ofReal_le_ofReal_iff
-    (mul_nonneg L.coe_nonneg (loopLength_nonneg g γ))).mp
+    (mul_nonneg L.coe_nonneg (DifferentialGeometry.Topology.LoopSpace.loopLength_nonneg g γ))).mp
   rw [ENNReal.ofReal_mul L.coe_nonneg, ENNReal.ofReal_coe_nnreal,
     loopLength_eq_riemannianCurveLength g γ hlip,
     loopLength_eq_riemannianCurveLength h (f.comp γ)
-      (IsLipschitzLoop.postcompose g h f L hf γ hlip)]
-  exact Geometry.Metric.CurveVariation.riemannianCurveLength_comp_le g h f L hf (loopLift γ) 0 1
+      (DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop.postcompose g h f L hf γ hlip)]
+  exact Geometry.Metric.CurveVariation.riemannianCurveLength_comp_le g h f L hf (DifferentialGeometry.Topology.LoopSpace.loopLift γ) 0 1
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Measure.Area

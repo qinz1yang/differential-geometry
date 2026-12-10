@@ -10,13 +10,12 @@ set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 universe u v
 
@@ -73,13 +72,13 @@ theorem exists_uniform_lifted_configuration_of_growing_sectional_lower_bound
   intro η hη
   exact (hρ.eventually (eventually_gt_atTop (256 * R))).and (hpacket' η hη)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open scoped _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 universe u v uE uH
 
@@ -93,7 +92,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianSeq.exists_uniform_lifted_configuration_of_sectional_lower_bound
+theorem exists_uniform_lifted_configuration_of_sectional_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uH} I)
     (hcomplete : ∀ i, MetricComplete (X.obj i))
     (hconn : ∀ i, ConnectedSpace (X.obj i).M)
@@ -105,7 +104,7 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_configuration_of_sectional_lo
     (hpacket : PairedAngleComparison (δ / 2) {c none}
       (fun j => c (some (j, true))) (fun j => c (some (j, false)))) :
     let : ∀ i, MetricSpace (X.obj i).M := fun i =>
-      (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
+      (CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
     PointedGHConverges (fun i => (X.obj i).basepoint) x →
     ∃ a A r R : ℝ, 0 < a ∧ a ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 2 < R ∧
       ∀ η : ℝ, 0 < η → ∀ᶠ i in atTop,
@@ -124,7 +123,7 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_configuration_of_sectional_lo
           (∀ w ∈ ball (z none).val (2 * r), ∀ j,
             dist w (z (some j)).val ∈ Icc a A) ∧
           IsComplete (closedBall (z none).val r) := by
-  let P := fun i => properMetricOn (X.obj i) (hcomplete i) (hconn i)
+  let P := fun i => CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)
   let : ∀ i, MetricSpace (X.obj i).M := fun i => (P i).alignedMetricSpace (X.obj i)
   have : ∀ i, ProperSpace (X.obj i).M := fun i => (P i).properSpace_aligned (X.obj i)
   have : ∀ i, CompleteSpace (X.obj i).M := fun i => inferInstance
@@ -141,4 +140,4 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_configuration_of_sectional_lo
   exact exists_uniform_lifted_configuration_of_growing_sectional_lower_bound
     (fun i => (X.obj i).metric) hmetric hconv hρ hsec' c hc hq hδ hpacket
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq

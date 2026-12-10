@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Group.Defs
 
 public section
 
-namespace DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 theorem actionValues_eq_iUnion_image2_add
     {A T : Type*} [AddCommMonoid A]
@@ -25,4 +25,4 @@ theorem actionValues_eq_iUnion_image2_add
     obtain ⟨b, hb, d, hd, rfl⟩ := Set.mem_image2.1 hz
     exact hconcat z b hb d hd
 
-end DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
+end DifferentialGeometry.Analysis.Calculus.Variation

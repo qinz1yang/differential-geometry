@@ -50,7 +50,7 @@ theorem eq_compactSide_or_eq_endSide_of_isOpen_of_closure_subset
       isConnected_right := d.isConnected_endSide
       disjoint := d.disjoint
       union_eq_compl := d.union_eq_compl }
-  exact _root_.DifferentialGeometry.Topology.ComplementPair.eq_left_or_eq_right_of_isOpen_of_closure_subset
+  exact _root_.DifferentialGeometry.Topology.Separation.eq_left_or_eq_right_of_isOpen_of_closure_subset
     p hCopen hCconn hCcompl hclosure
 
 theorem compactSide_inter_compactSide_nonempty (d₁ d₂ : SphereSides S) :
@@ -215,7 +215,7 @@ theorem not_same_side_of_halves
     (hSU : S ⊆ U) (hcover : A ∪ B ∪ S = U) :
     ¬ ((A ⊆ d.compactSide ∧ B ⊆ d.compactSide) ∨
         (A ⊆ d.endSide ∧ B ⊆ d.endSide)) := by
-  exact _root_.DifferentialGeometry.Topology.TwoSidedSeparation.not_same_side_of_open_cover
+  exact _root_.DifferentialGeometry.Topology.Separation.not_same_side_of_open_cover
     (toOpenTwoSidedSeparation d) hSne hUopen hSU hcover
 
 theorem halves_subset_opposite_sides
@@ -224,7 +224,7 @@ theorem halves_subset_opposite_sides
     (hApre : IsPreconnected A) (hAc : A ⊆ Sᶜ)
     (hBpre : IsPreconnected B) (hBc : B ⊆ Sᶜ) :
     (A ⊆ d.compactSide ∧ B ⊆ d.endSide) ∨ (A ⊆ d.endSide ∧ B ⊆ d.compactSide) := by
-  exact _root_.DifferentialGeometry.Topology.TwoSidedSeparation.subset_opposite_sides_of_open_cover
+  exact _root_.DifferentialGeometry.Topology.Separation.subset_opposite_sides_of_open_cover
     (toOpenTwoSidedSeparation d) hSne hUopen hSU hcover hApre hAc hBpre hBc
 
 end SphereSides

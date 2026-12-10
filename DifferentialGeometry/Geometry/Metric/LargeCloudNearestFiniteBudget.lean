@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 def finiteCloudJetBudget (F C : ℕ → ℝ) (K : ℕ) : ℝ :=
@@ -144,7 +144,7 @@ theorem exists_uniform_large_cloud_nearest_finite_budget
                        (ε / 3) * r x * ((r x)⁻¹) ^ j) ∧
                 (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                 (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                  ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+                  ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
           (let N : Set H := ⋃ x ∈ S, ball x (r x);
             IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
           (Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
@@ -242,7 +242,7 @@ theorem exists_uniform_large_cloud_nearest_finite_budget
             ((x : H) + (P x).starProjection (y - x))) (z : H)‖ ≤ ε / 3 := by
         simpa only [pow_one, mul_assoc, mul_inv_cancel₀ hr.ne', mul_one] using hh
       exact (nearestAmbientExtension_error_mfderiv_norm Ω p hemb (P x) x zΩ).trans_le hjet1
-    have hnormal := norm_actualZeroSetNormalProjector_sub_le Ω p hemb hp (P x)
+    have hnormal := DifferentialGeometry.Geometry.Normal.norm_actualZeroSetNormalProjector_sub_le Ω p hemb hp (P x)
       (hdim x x.property) (ε / 3) (by positivity) (by linarith) zΩ hclose
     rw [hfixed z zΩ.property] at hnormal
     calc
@@ -257,7 +257,7 @@ theorem exists_uniform_large_cloud_nearest_finite_budget
         (mul_le_mul_of_nonneg_right hFbudget (by linarith [hlower x x.property]))
         (by positivity))
 
-namespace NearestJetsExamples
+
 
 theorem two_center_cloud_has_finite_budget_nearest_jets :
     dist (center false) (center true) = 1 ∧
@@ -310,7 +310,7 @@ theorem two_center_cloud_has_finite_budget_nearest_jets :
                    (1 / 60 : ℝ) * 2 * ((2 : ℝ)⁻¹) ^ j) ∧
             (∀ z : W, ∀ hz : (z : (EuclideanSpace ℝ (Fin 2))) ∈ Ω, q ⟨(z : (EuclideanSpace ℝ (Fin 2))), hz⟩ = z) ∧
             (∀ x : S, ∀ z : W, (z : (EuclideanSpace ℝ (Fin 2))) ∈ ball (x : (EuclideanSpace ℝ (Fin 2))) 2 →
-              ‖actualZeroSetNormalProjector 1 W z - tangentᗮ.starProjection‖ ≤ 1 / 20) := by
+              ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector 1 W z - tangentᗮ.starProjection‖ ≤ 1 / 20) := by
   classical
   refine ⟨distinct_centers_and_nonempty_overlap.1,
     distinct_centers_and_nonempty_overlap.2, ?_⟩
@@ -410,6 +410,6 @@ theorem two_center_cloud_has_finite_budget_nearest_jets :
     intro x z hz j hj
     simpa only [show (1 / 20 : ℝ) / 3 = 1 / 60 by norm_num] using hfinite x z hz j hj
 
-end NearestJetsExamples
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric

@@ -650,7 +650,7 @@ theorem exists_fixed_boundary_crosscut_tendsto_uniformly
   have hright : Tendsto (fun n => F n a) atTop (𝓝 (η (c a))) :=
     (hboundary _ (Complex.norm_circleMap_neg_one_arccos ρ hρ0.le hρ2.le)).comp hσ.tendsto_atTop
   obtain ⟨β, hβ, hβv, hβleft, hβright, hmod⟩ :=
-    Sobolev.exists_continuous_Icc_extension_of_ae_tendsto_of_endpoint_tendsto
+    Calculus.Compactness.Interval.exists_continuous_Icc_extension_of_ae_tendsto_of_endpoint_tendsto
       hab F (fun n => K (σ n) * Real.nnabs ρ) hF hE hleft hright (v ∘ c) hvc hfv
   refine ⟨ρ, hρ, σ, hσ, β, ?_, ?_, hβleft, hβright, hmod⟩
   · rw [Metric.tendstoUniformly_iff]

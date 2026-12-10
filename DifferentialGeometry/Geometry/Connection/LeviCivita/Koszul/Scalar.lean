@@ -21,15 +21,13 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open _root_.Bundle Filter
-open scoped Bundle Manifold ContDiff Topology
+open scoped _root_.Bundle Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -42,11 +40,11 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
 theorem tangentConstInChart_eq_extend_of_mem
     (x : M) (v : TangentSpace I x) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+    TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p =
       (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) p := by
   unfold FiberBundle.extend
-  rw [TensorLieDeriv.tangentConstInChart_apply,
+  rw [TensorNabla.tangentConstInChart_apply,
     ← Trivialization.symmL_apply (R := Real) (F := E) (E := TangentSpace I)
       (e := trivializationAt E (TangentSpace I) x) hp]
   congr 1
@@ -58,7 +56,7 @@ theorem tangentConstInChart_eq_extend_of_mem
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tangentConstInChart_eventuallyEq_extend
     (x : M) (v : TangentSpace I x) :
-    (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+    (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x
           ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) :
         (p : M) → TangentSpace I p) =ᶠ[𝓝 x]
       (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) := by
@@ -77,7 +75,7 @@ theorem extend_tangent_add_of_mem
     ← tangentConstInChart_eq_extend_of_mem x v hp,
     ← tangentConstInChart_eq_extend_of_mem x w hp]
   rw [map_add]
-  exact congrFun (TensorLieDeriv.tangentConstInChart_add (𝕜 := Real) (I := I) x _ _) p
+  exact congrFun (TensorNabla.tangentConstInChart_add (𝕜 := Real) (I := I) x _ _) p
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem extend_tangent_smul_of_mem
@@ -88,12 +86,12 @@ theorem extend_tangent_smul_of_mem
   rw [← tangentConstInChart_eq_extend_of_mem x (a • v) hp,
     ← tangentConstInChart_eq_extend_of_mem x v hp]
   rw [map_smul]
-  exact congrFun (TensorLieDeriv.tangentConstInChart_smul (𝕜 := Real) (I := I) x a _) p
+  exact congrFun (TensorNabla.tangentConstInChart_smul (𝕜 := Real) (I := I) x a _) p
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem mdifferentiableAt_tangentConstInChart_self
     (x : M) (v : TangentSpace I x) :
-    MDiffAt (T% (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+    MDiffAt (T% (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) :
       (p : M) → TangentSpace I p)) x := by
   have h := FiberBundle.mdifferentiableAt_extend (I := I) (F := E) (V := TangentSpace I) v

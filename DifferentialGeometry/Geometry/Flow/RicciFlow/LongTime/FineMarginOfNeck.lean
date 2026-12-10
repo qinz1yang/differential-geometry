@@ -13,19 +13,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
-    ∃ W' : SpatialCanonicalWitness g eps (max C1 9) C2 x,
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps (max C1 9) C2 x,
       W'.capTubeHasNeckChart alpha ∧ W'.HasMargins (1 / 20) ∧ W'.domain = W.domain := by
   obtain ⟨data, hdata⟩ := hneck
   set Q := metricScalarAt g x with hQdef
@@ -66,7 +66,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps
   have houter : W.domain.carrier ⊆ riemannianBallOf g x (2 * (9 / Real.sqrt Q)) :=
     houter'.trans (riemannianBallOf_mono _ _
       (mul_le_mul_of_nonneg_right (by norm_num) (by positivity)))
-  let W' : SpatialCanonicalWitness g eps (max C1 9) C2 x :=
+  let W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps (max C1 9) C2 x :=
     { Q_pos := W.Q_pos
       eps_pos := W.eps_pos
       eps_lt_one := W.eps_lt_one
@@ -84,7 +84,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps
       alternative := W.alternative
       volume := W.volume
       gradient := W.gradient }
-  have halt : W'.alternative = SpatialCanonicalAlternative.neck data := hdata
+  have halt : W'.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck data := hdata
   refine ⟨W', ?_, ⟨Or.inl ⟨data, halt⟩, ?_, hinner', houter', ?_⟩, rfl⟩
   · intro cap depth heq
     rw [halt] at heq
@@ -94,39 +94,39 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps
     rw [halt] at heq
     cases heq
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
-    (W : SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
-    ∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
-  obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_neck (alpha := η) W hneck
-  have hM₃ := (hasMargins_mono (hasMargins_monoEps hM₁ hη hη') hm).enlarge_constants
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
+  obtain ⟨W₁, hW₁, hM₁, -⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_hasMargins_of_neck (alpha := η) W hneck
+  have hM₃ := (LongTime.hasMargins_mono (LongTime.hasMargins_monoEps hM₁ hη hη') hm).enlarge_constants
     hC1 hC2
   exact ⟨(W₁.monoEps hη hη').enlargeConstants hC1 hC2,
     (hW₁.mono_eps hη hη' hη hη').enlarge_constants hC1 hC2, hM₃⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
-    (hgood : ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η) :
-    (∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m) ∨
-      ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η ∧
-        ((∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
+    (hgood : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η) :
+    (∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m) ∨
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η ∧
+        ((∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   obtain ⟨W, hW⟩ := hgood
   cases hA : W.alternative with
-  | neck data => exact Or.inl (fineMarginGood_of_neck hη hη' hC1 hC2 hm W ⟨data, hA⟩)
+  | neck data => exact Or.inl (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.fineMarginGood_of_neck hη hη' hC1 hC2 hm W ⟨data, hA⟩)
   | cap data deep => exact Or.inr ⟨W, hW, Or.inl ⟨data, deep, hA⟩⟩
   | positive whole data sec => exact Or.inr ⟨W, hW, Or.inr whole⟩
   | round whole data => exact Or.inr ⟨W, hW, Or.inr whole⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.neck_free_of_not_fineMarginGood {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.neck_free_of_not_fineMarginGood {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
-    (hbad : ¬ ∃ W' : SpatialCanonicalWitness g η' C1' C2' x,
+    (hbad : ¬ ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η' C1' C2' x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m)
-    (W : SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = SpatialCanonicalAlternative.neck n :=
-  fun hneck => hbad (fineMarginGood_of_neck hη hη' hC1 hC2 hm W hneck)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n :=
+  fun hneck => hbad (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.fineMarginGood_of_neck hη hη' hC1 hC2 hm W hneck)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
-    (h : ¬ ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
-    (∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x := by
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x)
+    (h : ¬ ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    (∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x := by
   cases hA : W.alternative with
   | neck data => exact absurd ⟨data, hA⟩ h
   | cap data deep => exact Or.inl ⟨data, deep, rfl⟩
@@ -135,34 +135,36 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.cap_or_whole_of_not_neck {η C
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1' C2 m : ℝ} {k : ℕ}
 
 theorem frequently_neck_free (D : E.BufferedFootprintData p q ηout C1' C2 m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2)) {η C1 : ℝ} (hη : η ≤ ηfine)
     (hC1 : max C1 9 ≤ C1') (hm : m ≤ 1 / 20) {C1out C2out : ℝ} (h1 : 2 * C1' ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) η C1 C2 p,
-      ¬ ∃ nn, W.alternative = SpatialCanonicalAlternative.neck nn := by
+    ∃ᶠ n in atTop, ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) η C1 C2 p,
+      ¬ ∃ nn, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nn := by
   have hfine : ηfine < 1 / 11 := by
     have := (hle.trans (neckModelTolerance_le _))
     linarith [D.ηout_lt]
   exact (frequently_not_fineMargin D hle h1 h2 hnot).mono fun n hn W =>
-    neck_free_of_not_fineMarginGood hη hfine hC1 le_rfl hm hn W
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.neck_free_of_not_fineMarginGood hη hfine hC1 le_rfl hm hn W
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

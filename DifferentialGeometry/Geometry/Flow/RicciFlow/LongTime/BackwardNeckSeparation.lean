@@ -31,16 +31,16 @@ universe u
 
 namespace GeometricCutoffRecord
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem mem_backwardNeck_range_of_dist_lt {H : EventData.ObservedHistory.{u}}
     {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
     (G₂ : GeometricCutoffRecord H e₂ parameters) (α : (H.event e₂).transition.trace.tubes.Index)
     (hδ : G₂.delta α ≤ 1 / 40000) (hji : e₁.val < e₂.val) (hlt : H.time e₁.succ < H.time e₂.succ)
     (hhalf : H.time e₂.succ - H.time e₁.succ ≤ (G₂.nominalRadius ⟨α⟩) ^ 2 / 2)
     (hn : H.time e₂.succ - (G₂.nominalRadius ⟨α⟩) ^ 2 <
       H.time (⟨e₁.val + 1, by omega⟩ : Fin H.eventCount).succ)
-    (w₀ : neckBuffer (G₂.delta α)) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < (G₂.delta α)⁻¹)
+    (w₀ : Neck.StaticCap.neckBuffer (G₂.delta α)) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < (G₂.delta α)⁻¹)
     {q : (H.stage e₁.succ).Carrier}
     (hq : riemannianEDistOf (H.event e₁).outputMetric
         ((G₂.backward α).stageChart ⟨e₁.val + 1, by omega⟩
@@ -95,8 +95,8 @@ theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), div_eq_mul_inv]
   have hdz : ∀ p ∈ Set.range (B.stageChart nx hnx hn),
       |Neck.chartHeight (B.stageChart nx hnx hn) p| ≤ (G₂.delta α)⁻¹ →
-      ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight (B.stageChart nx hnx hn)) p w) ^ 2 ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+      (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight (B.stageChart nx hnx hn)) p w) ^ 2 ≤
         (K : ℝ) ^ 2 * (H.event e₁).outputMetric.inner p w w := by
     intro p hp hZp w
     have h := hband.2 p hp (abs_le.mp hZp) w
@@ -175,23 +175,23 @@ theorem sep_closing {C s r Dx X h₀ dinv : ℝ} (hC : 0 < C) (hs : 0 < s) (hr :
 
 theorem sep_of_records :
     ∃ C : ℝ, 0 < C ∧
-    ∀ {H : ObservedHistory.{u}} {p : CutoffParameters}
+    ∀ {H : EventData.ObservedHistory.{u}} {p : CutoffParameters}
       (records : ∀ i, GeometricCutoffRecord H i p),
       (∀ i b, ((records i).static b).hasCanonicalWindow) →
       p.modelAccuracy ≤ 1 / 2 → 2 ≤ p.modelOrder →
     ∀ (B Q θ Dx : ℝ), 0 < Q → 0 ≤ θ → 16 * (B * θ) ≤ 1 →
     ∀ (e₁ e₂ : Fin H.eventCount) (hl : e₁.succ ≤ e₂.castSucc)
       (y : (H.stage e₂.castSucc).Carrier) (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
-      (b : (H.event e₁).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.event e₁).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point e₁.succ le_rfl hl = ((records e₁).static b).window x →
       ‖x.val‖ < Dx → Dx ≤ p.modelRadius →
       H.time e₂.succ - H.time e₁.succ ≤ θ / Q →
       (∀ α, (records e₂).delta α *
         (8 * Real.sqrt (5 * C) * Dx + 40000 + 2 * p.recenterConstant) ≤ 1) →
       (∀ (y₂ : (H.stage e₂.succ).Carrier), (H.event e₂).RegularCrossing y y₂ →
-        ∀ (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : standardCapWindow
+        ∀ (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : Neck.StaticCap.standardCapWindow
             p.modelRadius),
-          StandardCap.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ StandardCap.transitionEnd + 10 →
+          Neck.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ Neck.transitionEnd + 10 →
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
   obtain ⟨C, hC, hM3⟩ := exists_scale_match.{u}
@@ -224,8 +224,8 @@ theorem sep_of_records :
     nlinarith [pow_pos hr 2]
   have hlt : H.time e₁.succ < H.time e₂.succ :=
     H.time_strictMono (lt_of_le_of_lt hl (Fin.castSucc_lt_succ (i := e₂)))
-  have hx0 : (0 : ThreeSpace) ∈ standardCapWindow p.modelRadius := by
-    change ‖(0 : ThreeSpace)‖ < p.modelRadius + 1
+  have hx0 : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ Neck.StaticCap.standardCapWindow p.modelRadius := by
+    change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < p.modelRadius + 1
     rw [norm_zero]
     linarith [p.modelRadius_pos]
   obtain ⟨hji, hn, w, hw, hpx, hne⟩ :=

@@ -10,7 +10,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Ring k] {ι : Type*} {c : ComplexShape ι}
   (K : _root_.HomologicalComplex (ModuleCat.{v} k) c) (B : End K)
 
@@ -46,4 +46,4 @@ theorem isZero_homology_of_locallyNilpotent (H : Homotopy B.asHom (𝟙 K))
   rw [hz, map_zero] at hh
   exact hh
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

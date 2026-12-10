@@ -46,7 +46,6 @@ import all Mathlib.Topology.VectorBundle.Constructions
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -55,8 +54,8 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -70,9 +69,9 @@ variable [T2Space M] [CompactSpace M]
 
 theorem ricci_tendsto_left
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hbound : exists K : Real, forall t : Real, forall x : M,
       alpha <= t -> t < omega ->
         normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) <= K)
@@ -88,10 +87,10 @@ theorem ricci_tendsto_left
     (hleft : forall x0 x : M,
       forall i j : Fin (Module.finrank Real E),
         Tendsto
-          (fun s : Real => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+          (fun s : Real => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (S.metric s) x0 x i j)
           (nhdsWithin omega (Set.Iio omega))
-          (nhds (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gInf x0 x i j)))
+          (nhds (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gInf x0 x i j)))
     (x : M) (v w : TangentSpace I x) :
     Tendsto (fun s : Real => ricciTensor (I := I) (S.metric s) x v w)
       (nhdsWithin omega (Set.Iio omega))
@@ -133,7 +132,7 @@ theorem ricci_tendsto_left
       hqShift.mono_right nhdsWithin_le_nhds
     obtain ⟨k0, hk0⟩ :=
       ((tendsto_order.1 hqNhds).1 tq htq.2).exists_forall_of_atTop
-    apply cov_bdd_of_eventual (I := I) hK q gSeq gRef
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.cov_bdd_of_eventual (I := I) hK q gSeq gRef
     refine ⟨k0, Cq, ?_⟩
     intro k hk z hz
     exact hq (qShift k) ⟨(hk0 k hk).le, (hShiftMem k).2⟩ q (le_refl q) z
@@ -146,7 +145,7 @@ theorem ricci_tendsto_left
   have hLambdaInv : 0 < Lambda⁻¹ :=
     inv_pos.mpr (lt_of_lt_of_le zero_lt_one hLambda)
   obtain ⟨phi, hPhi, gLim, hInner, hDerivConvergence⟩ :=
-    exists_metric_subsequence_tendsto_on_compact (I := I) ⟨x⟩
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_subsequence_tendsto_on_compact (I := I) ⟨x⟩
       Set.univ isCompact_univ 2 gRef gSeq hbdd
       ⟨Lambda⁻¹, hLambdaInv, hlowSeq⟩
   have hInnerEq : forall y : M, gLim.inner y = gInf.inner y := by
@@ -154,7 +153,7 @@ theorem ricci_tendsto_left
     have hy : y ∈ (trivializationAt E (TangentSpace I) y).baseSet :=
       mem_baseSet_trivializationAt E (TangentSpace I) y
     let b : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I y) :=
-      DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) y hy
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) y hy
     have hb : forall i j : Fin (Module.finrank Real E),
         gLim.inner y (b i) (b j) = gInf.inner y (b i) (b j) := by
       intro i j
@@ -172,17 +171,17 @@ theorem ricci_tendsto_left
           (fun k => (gSeq (phi k)).inner y (b i) (b j)) atTop
           (nhds (gInf.inner y (b i) (b j))) := by
         have hend := (hleft y y i j).comp (hqShift.comp hPhi.tendsto_atTop)
-        have hlimit : DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gInf y y i j =
+        have hlimit : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gInf y y i j =
             gInf.inner y (b i) (b j) := by
-          simp only [b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-            DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+          simp only [b, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
         rw [hlimit] at hend
         refine Filter.Tendsto.congr'
           (Filter.Eventually.of_forall fun k => ?_)
           hend
         simp only [Function.comp_apply, gSeq, qShift, qSeq, b,
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-          DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
       exact tendsto_nhds_unique hLimSeq hEndSeq
     have hcoe : (gLim.inner y).toLinearMap = (gInf.inner y).toLinearMap := by
       apply Module.Basis.ext b
@@ -262,7 +261,7 @@ theorem ricci_tendsto_left
               metricCovDerivNorm (I := I) b gInf gRef x)
             (fun b _ => add_nonneg (le_max_left 0 (C b)) (Real.sqrt_nonneg _)) haMem)
     exact (le_add_of_nonneg_left (le_max_left 0 (C a))).trans hterm
-  have hRicEps := ricciConvergence_of_dnConvergence (I := I) gRef x
+  have hRicEps := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ricciConvergence_of_dnConvergence (I := I) gRef x
     (fun k _ => gSeq (phi k)) (fun _ => gInf)
     0 0 Lambda⁻¹ B hLambdaInv hB
     (fun k _ _ xi => hlowSeq (phi k) x xi)

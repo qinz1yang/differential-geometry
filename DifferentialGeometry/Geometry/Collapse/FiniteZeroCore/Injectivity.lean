@@ -36,13 +36,12 @@ attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Morse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -242,15 +241,15 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
     exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
-  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar_source.{0}
-  let j : Torus → Nc := fun t => (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val
+  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0}
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar_source.{0}
+  let j : Torus → Nc := fun t => (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀
   have hj : ContMDiff torusModel I3 ∞ j := hval.comp (Φ.symm.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.symm.injective.comp hsinj)
   have hdj : ∀ t, Injective (mfderiv torusModel I3 j t) := fun t =>
     DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
-      (f := fun t => Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))
+      (f := fun t => Φ.symm (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))
       (g := Subtype.val) ((Φ.symm.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
       (DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
@@ -258,22 +257,22 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
         (Φ.symm.contMDiff.mdifferentiableAt (by simp)) (hds t)
         (Φ.symm.mfderiv_injective _))
       (discCore_val_mfderiv_injective D hd T₀ hT₀ _)
-  have hbd : ∀ w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0},
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0 ↔
-        ∃ t, DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero) = w := fun w => by
-    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.isBoundaryPoint_iff_external, DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
+  have hbd : ∀ w : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0},
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction w.val = 0 ↔
+        ∃ t, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero) = w := fun w => by
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isBoundaryPoint_iff_external, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
   have hrange : range j = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      refine (hΦ (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))).mpr ?_
+      refine (hΦ (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))).mpr ?_
       rw [Φ.apply_symm_apply]
       exact (hbd _).mpr ⟨t, rfl⟩
     · intro hy
       have hy' : ‖(D.symm y).2‖ ≤ T₀ := le_of_eq hy
       obtain ⟨t, ht⟩ := (hbd (Φ ⟨y, hy'⟩)).mp ((hΦ ⟨y, hy'⟩).mp hy)
       refine ⟨t, ?_⟩
-      change (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val = y
+      change (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val = y
       rw [ht, Φ.symm_apply_apply]
   exact DifferentialGeometry.Topology.Manifold.exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs
     hcl j hj hjinj hdj (hrange.trans hfr.symm)

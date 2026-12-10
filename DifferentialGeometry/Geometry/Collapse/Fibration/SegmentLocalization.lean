@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -191,7 +191,7 @@ theorem stageOne_plateau
     (hp : ∃ j : P.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6)
     (hPst : J (Pst (Q.starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p))) = c) :
-    J (adjustmentMap Q Pst (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+    J (adjustmentMap Q Pst (Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
       (gafCircleVector P) (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)) = c :=
   adjustmentMap_apply_eq Q Pst _ J hJQ hPst
     (Or.inl ((stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p hp))

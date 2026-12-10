@@ -129,7 +129,7 @@ theorem exists_isSolutionOn_finite_gluing (n : ℕ)
             (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
         (Icc (time 0) (time (Fin.last (n + 1))) ×ˢ (univ : Set M)) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (time 0) (time (Fin.last (n + 1)))
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed (time 0) (time (Fin.last (n + 1)))
             (htime.monotone (by simp))) := by
   obtain ⟨G, hG, hGpde, hGeq⟩ :=
     exists_finite_gluing_metric n time htime g hsmooth hpde hmatch

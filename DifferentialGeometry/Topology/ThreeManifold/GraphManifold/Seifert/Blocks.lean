@@ -133,7 +133,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def planarCenter (k : ℕ) (j : Fin k) : ℝ :=
   if k = 2 then 0 else if j.val = 1 then 3 / 2 else if j.val = 2 then -(3 / 2) else 0
@@ -177,18 +177,18 @@ abbrev circleCollarModel := (𝓡 1).prod (𝓡∂ 1)
 def circleCollarSource : Set (Circle × EuclideanHalfSpace 1) := {p | p.2.val 0 < 1}
 
 structure PlanarBase (k : ℕ) where
-  surface : CompactSurface.{u}
-  collar : Fin k → PartialDiffeomorph circleCollarModel (SurfaceModel.model surface.kind)
+  surface : Geometrization.GraphPresentation.CompactSurface.{u}
+  collar : Fin k → PartialDiffeomorph circleCollarModel (Geometrization.GraphPresentation.SurfaceModel.model surface.kind)
     (Circle × EuclideanHalfSpace 1) surface.Carrier ∞
   source_eq : ∀ j, (collar j).source = circleCollarSource
   boundary_zero : ∀ j t,
-    (SurfaceModel.model surface.kind).IsBoundaryPoint (collar j (t, halfZero))
+    (Geometrization.GraphPresentation.SurfaceModel.model surface.kind).IsBoundaryPoint (collar j (t, halfZero))
   disjoint : Pairwise fun i j => Disjoint (collar i).target (collar j).target
-  boundary_exhausted : (SurfaceModel.model surface.kind).boundary surface.Carrier =
+  boundary_exhausted : (Geometrization.GraphPresentation.SurfaceModel.model surface.kind).boundary surface.Carrier =
     ⋃ j, range fun t => collar j (t, halfZero)
   embedding : surface.Carrier → ℂ
   isSmoothEmbedding :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model surface.kind) 𝓘(ℝ, ℂ) ∞ embedding
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model surface.kind) 𝓘(ℝ, ℂ) ∞ embedding
   range_embedding : range embedding = planarModel k
   embedding_collar : ∀ j t, embedding (collar j (t, halfZero)) = planarCircleMap k j t
 
@@ -197,7 +197,7 @@ structure ProductFibredPiece {W : CompactCarrier.{u}} (T : TorusPresentation.{u}
   base : PlanarBase.{u} k
   port : Fin k ≃ T.OwnedSide i
   trivialization : (base.surface.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
+    (Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
   collar_eq : ∀ j p, p ∈ halfCollarSource →
     T.pieceCollar i (port j) p = trivialization (base.collar j (p.1.1, p.2), p.1.2)
 
@@ -207,8 +207,8 @@ variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.compo
   {k : ℕ}
 
 def fibration (P : ProductFibredPiece T i k) :
-    CircleFibration T.cutCarrier (T.components.piece i) :=
-  CircleFibration.ofProductDiffeomorph P.base.surface P.trivialization.symm
+    Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph P.base.surface P.trivialization.symm
 
 theorem fibration_projection_pieceCollar (P : ProductFibredPiece T i k) (j : Fin k)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -225,7 +225,7 @@ abbrev SolidTorusPiece {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W)
     (i : Fin T.components.count) :=
   ProductFibredPiece T i 1
 
-namespace SeifertData
+namespace Data.SeifertData
 
 abbrev fillingCount (d : SeifertData) : ℕ := d.cones.length + d.normals.length
 
@@ -237,7 +237,7 @@ def fillingSlope (d : SeifertData) : Fin d.fillingCount → ℤ × ℤ :=
     (fun n : Fin d.normals.length => (1, d.normals[n]))
 
 theorem isPrimitive_fillingSlope (d : SeifertData) (m : Fin d.fillingCount) :
-    IsPrimitive (d.fillingSlope m) := by
+    DehnFilling.IsPrimitive (d.fillingSlope m) := by
   induction m using Fin.addCases with
   | left c =>
     rw [fillingSlope, Fin.append_left]
@@ -258,11 +258,11 @@ theorem fillingSlope_fst_pos (d : SeifertData) (m : Fin d.fillingCount) :
     rw [fillingSlope, Fin.append_right]
     exact one_pos
 
-end SeifertData
+end Data.SeifertData
 
-def fiberSlope : PrimitiveSlope := PrimitiveSlope.mk (0, 1) (by decide)
+def fiberSlope : DehnFilling.PrimitiveSlope := DehnFilling.PrimitiveSlope.mk (0, 1) (by decide)
 
-structure SeifertBlock (W : CompactCarrier.{u}) (d : SeifertData) where
+structure SeifertBlock (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) where
   presentation : TorusPresentation.{u} W
   piece : Option (Fin d.fillingCount) ≃ Fin presentation.components.count
   product : ProductFibredPiece presentation (piece none) d.k
@@ -274,11 +274,11 @@ structure SeifertBlock (W : CompactCarrier.{u}) (d : SeifertData) where
   filled_port : ∀ m, (product.port (port (.inr m))).val = .inr (.inl (seam m))
   solid_port : ∀ m, ((solid m).port 0).val = .inl (seam m)
   slope : ∀ m, torusUnit (presentation.pairing.matching (seam m)) • meridianSlope =
-    PrimitiveSlope.mk (d.fillingSlope m) (d.isPrimitive_fillingSlope m)
+    DehnFilling.PrimitiveSlope.mk (d.fillingSlope m) (d.isPrimitive_fillingSlope m)
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem components_count (B : SeifertBlock W d) :
     B.presentation.components.count = d.fillingCount + 1 := by
@@ -293,22 +293,22 @@ theorem externalCount_eq (B : SeifertBlock W d) : B.presentation.externalCount =
   (Fin.equiv_iff_eq.mp ⟨B.free⟩).symm
 
 theorem torusMatrix_meridian (B : SeifertBlock W d) (m : Fin d.fillingCount) :
-    (torusMatrix (B.presentation.pairing.matching (B.seam m)) 0 0,
-        torusMatrix (B.presentation.pairing.matching (B.seam m)) 1 0) = d.fillingSlope m ∨
-      (torusMatrix (B.presentation.pairing.matching (B.seam m)) 0 0,
-        torusMatrix (B.presentation.pairing.matching (B.seam m)) 1 0) = -d.fillingSlope m := by
+    (DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam m)) 0 0,
+        DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam m)) 1 0) = d.fillingSlope m ∨
+      (DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam m)) 0 0,
+        DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam m)) 1 0) = -d.fillingSlope m := by
   have h := B.slope m
-  rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff] at h
-  simp only [smulVec, torusUnit, Units.val_mk, mul_one, mul_zero, add_zero] at h
+  rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff] at h
+  simp only [DehnFilling.smulVec, torusUnit, Units.val_mk, mul_one, mul_zero, add_zero] at h
   rcases h with h | h
   · exact Or.inl h.symm
   · exact Or.inr (by rw [h, neg_neg])
 
 theorem delta_fiberSlope (B : SeifertBlock W d) (m : Fin d.fillingCount) :
-    PrimitiveSlope.delta (torusUnit (B.presentation.pairing.matching (B.seam m)) • meridianSlope)
+    DehnFilling.PrimitiveSlope.delta (torusUnit (B.presentation.pairing.matching (B.seam m)) • meridianSlope)
       fiberSlope = (d.fillingSlope m).1.natAbs := by
-  rw [B.slope m, fiberSlope, PrimitiveSlope.delta_mk]
-  simp [slopeDet]
+  rw [B.slope m, fiberSlope, DehnFilling.PrimitiveSlope.delta_mk]
+  simp [DifferentialGeometry.Topology.FundamentalGroup.slopeDet]
 
 def IsGoodBlock (B : SeifertBlock W d) : Prop := B.presentation.external.incompressible
 
@@ -325,34 +325,34 @@ theorem isGoodBlock_of_ports_eq_zero (B : SeifertBlock W d) (h : d.ports = 0) :
 
 end SeifertBlock
 
-def t2IntervalData : SeifertData :=
+def t2IntervalData : Seifert.Data.SeifertData :=
   ⟨2, 2, [], [], by norm_num, by norm_num, by decide, by decide, rfl⟩
 
-def twistedIBundleData : SeifertData :=
+def twistedIBundleData : Seifert.Data.SeifertData :=
   ⟨3, 1, [(2, 1), (2, -1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
 
-theorem twistedIBundleData_eq_retwist : twistedIBundleData = SeifertData.retwist
+theorem twistedIBundleData_eq_retwist : twistedIBundleData = Seifert.Data.SeifertData.retwist
     ⟨3, 1, [(2, 1), (2, 1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩ ![0, 1] := by
-  simp [twistedIBundleData, SeifertData.retwist, List.ofFn_succ]
+  simp [twistedIBundleData, Seifert.Data.SeifertData.retwist, List.ofFn_succ]
 
 abbrev T2Interval (W : CompactCarrier.{u}) := SeifertBlock W t2IntervalData
 
 abbrev TwistedIBundle (W : CompactCarrier.{u}) := SeifertBlock W twistedIBundleData
 
 theorem not_isSolidTorus_t2IntervalData : ¬ t2IntervalData.IsSolidTorus := by
-  simp [SeifertData.IsSolidTorus, t2IntervalData]
+  simp [Seifert.Data.SeifertData.IsSolidTorus, t2IntervalData]
 
 theorem not_isSolidTorus_twistedIBundleData : ¬ twistedIBundleData.IsSolidTorus := by
-  simp [SeifertData.IsSolidTorus, twistedIBundleData]
+  simp [Seifert.Data.SeifertData.IsSolidTorus, twistedIBundleData]
 
 theorem openModelOf_t2IntervalData :
     t2IntervalData.openModelOf (by decide) not_isSolidTorus_t2IntervalData = .euclidean :=
-  (SeifertData.openModelOf_eq_euclidean_iff _ _ _).2 (Or.inl ⟨rfl, rfl⟩)
+  (Seifert.Data.SeifertData.openModelOf_eq_euclidean_iff _ _ _).2 (Or.inl ⟨rfl, rfl⟩)
 
 theorem openModelOf_twistedIBundleData :
     twistedIBundleData.openModelOf (by decide) not_isSolidTorus_twistedIBundleData =
       .euclidean :=
-  (SeifertData.openModelOf_eq_euclidean_iff _ _ _).2 (Or.inr ⟨rfl, rfl⟩)
+  (Seifert.Data.SeifertData.openModelOf_eq_euclidean_iff _ _ _).2 (Or.inr ⟨rfl, rfl⟩)
 
 def SphereBoundsBallIn (W : CompactCarrier.{u})
     (e : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → W.Carrier) : Prop :=
@@ -366,8 +366,8 @@ def IsIrreducibleCarrier (W : CompactCarrier.{u}) : Prop :=
       SphereBoundsBallIn W e
 
 theorem isIrreducibleCarrier_carrier_iff (P : ConnectedClosedOrientedManifold.{u} 3) :
-    IsIrreducibleCarrier (NoCuts.carrier P) ↔ ThreeManifold.IsIrreducible P :=
+    IsIrreducibleCarrier (Geometrization.carrier P) ↔ ThreeManifold.IsIrreducible P :=
   ⟨fun h e he => h e he fun _ _ => BoundarylessManifold.isInteriorPoint,
     fun h e he _ => h e he⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

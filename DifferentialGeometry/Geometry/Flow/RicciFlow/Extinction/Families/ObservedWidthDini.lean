@@ -7,12 +7,10 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Set Filter
 open Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 open scoped Topology ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
@@ -27,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Families
 universe u
 
 theorem two_mul_le_componentHalfScalar (P : OrientedThreeStage.{u})
-    (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (F : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
     (p : ConnectedComponents P.Carrier) (t a : ℝ)
     (h : ∀ x : (P.component p).Carrier, 2 * a ≤ F.scalar t x.1) :
     a ≤ componentHalfScalar P F p t := by
@@ -40,16 +38,15 @@ theorem two_mul_le_componentHalfScalar (P : OrientedThreeStage.{u})
 
 theorem componentHalfScalar_congr (P : OrientedThreeStage.{u})
     (p : ConnectedComponents P.Carrier) (t : ℝ)
-    {F G : SolutionFamily (I := ThreeModel) (M := P.Carrier)}
+    {F G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)}
     (h : ∀ s, F.metric s = G.metric s) :
     componentHalfScalar P F p t = componentHalfScalar P G p t := by
-  simp only [componentHalfScalar, SolutionFamily.scalar, h t]
+  simp only [componentHalfScalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, h t]
 
 end DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -65,4 +62,4 @@ theorem slopeBound_of_halfScalarBound {W : ℝ → ℝ} {t c ρ : ℝ} (hWt : 0 
   have hmul : (-3 / (4 * (t + c))) * W t ≤ ρ * W t := mul_le_mul_of_nonneg_right hρ hWt
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Extinction.Families

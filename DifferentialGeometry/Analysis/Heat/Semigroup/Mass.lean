@@ -39,9 +39,9 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Semigroup
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,10 +53,10 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance instMeasurableSpaceMassM : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
@@ -103,7 +103,7 @@ theorem heatMass_hasDerivAt
     HasDerivAt (fun s : ℝ => heatMass (I := I) (M := M) g u₀ s)
       ⟪heatMassOne (I := I) (M := M) g, -(heatPower (I := I) (M := M) g 1 t u₀)⟫_ℝ t := by
   obtain ⟨u_smooth, du_smooth, hu, hdu, hderiv, hlap⟩ :=
-    heatSemigroup_has_smooth_generator_representative_of_closed (I := I) (M := M) g ht u₀
+    Smoothing.Regularity.heatSemigroup_has_smooth_generator_representative_of_closed (I := I) (M := M) g ht u₀
   let L : heatMassSpace g →L[ℝ] ℝ :=
     innerSL (𝕜 := ℝ) (E := heatMassSpace g)
       (heatMassOne (I := I) (M := M) g)
@@ -129,7 +129,7 @@ theorem heatMass_deriv_zero
   have hval : ⟪heatMassOne (I := I) (M := M) g,
       -(heatPower (I := I) (M := M) g 1 t u₀)⟫_ℝ = 0 := by
     obtain ⟨u_smooth, du_smooth, hu, hdu, hderiv', hlap⟩ :=
-      heatSemigroup_has_smooth_generator_representative_of_closed (I := I) (M := M) g ht u₀
+      Smoothing.Regularity.heatSemigroup_has_smooth_generator_representative_of_closed (I := I) (M := M) g ht u₀
     rw [← hdu]
     classical
     set μ := riemannianVolumeMeasure I M g with hμ
@@ -155,8 +155,8 @@ theorem heatMass_deriv_zero
       exact hae
     rw [hint_congr]
     have htoFun : du_smooth.toFun = ΔG (I := I) g u_smooth.toContMDiffMap := by
-      rw [← congrArg SmoothScalar.toFun hlap]
-      exact SmoothScalar.laplacian_toFun u_smooth
+      rw [← congrArg Elliptic.Regularity.SmoothScalar.toFun hlap]
+      exact Elliptic.Regularity.SmoothScalar.laplacian_toFun u_smooth
     rw [htoFun]
     exact laplacian_integral_eq_zero (I := I) (M := M) g u_smooth.smooth
   simpa [hval] using hderiv
@@ -181,7 +181,7 @@ theorem heatSemigroup_mass_invariant
     simp [heatSemigroup_zero]
   · have hcont : ContinuousOn (fun s : ℝ => heatMass (I := I) (M := M) g u₀ s)
         (Icc 0 t) := by
-      have hcontIci := heatSemigroup_continuous_on_nonneg (I := I) (M := M) g u₀
+      have hcontIci := Heat.Semigroup.Solution.heatSemigroup_continuous_on_nonneg (I := I) (M := M) g u₀
       have hcomp : ContinuousOn (fun s : ℝ =>
           L (heatSemigroup (I := I) (M := M) g s u₀)) (Ici 0) :=
         L.continuous.comp_continuousOn hcontIci
@@ -241,8 +241,8 @@ theorem heatSemigroup_mass_invariant
         rw [heatMass_eq_integral (I := I) (M := M) g u₀ 0]
         simp [heatSemigroup_zero]
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat.Semigroup
 
 end

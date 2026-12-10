@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Bundle Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -22,8 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem contMDiffOn_height_of_normalizedUniversalCoverProjection_eq
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (κ : ℝ) (hκ : κ < 0) (x₀ : M)
@@ -52,7 +52,7 @@ theorem contMDiffOn_height_of_normalizedUniversalCoverProjection_eq
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
-      ∀ (ξ : HyperbolicBoundary.BoundaryH 3) (c : ℝ) (height : M → ℝ),
+      ∀ (ξ : LorentzModel.Boundary.BoundaryH 3) (c : ℝ) (height : M → ℝ),
         (∀ z : H₃, Busemann.busemann ξ z < c → height (pH z) = 2 * Busemann.busemann ξ z) →
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ height (pH '' {z : H₃ | Busemann.busemann ξ z < c}) := by
   let _ : Inhabited M := ⟨x₀⟩
@@ -80,11 +80,11 @@ theorem contMDiffOn_height_of_normalizedUniversalCoverProjection_eq
   obtain ⟨z, hz, rfl⟩ := hy
   let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
   have hopen : IsOpen {w : H₃ | Busemann.busemann ξ w < c} :=
-    isOpen_lt (Busemann.contMDiff_busemann ξ ∞).continuous continuous_const
+    isOpen_lt (LorentzModel.Horosphere.contMDiff_busemann ξ ∞).continuous continuous_const
   have heq : (height ∘ pH) =ᶠ[𝓝 z] (fun w : H₃ => 2 * Busemann.busemann ξ w) :=
     Filter.Eventually.mono (hopen.mem_nhds hz) (fun w hw => htie w hw)
   have hcomp : ContMDiffAt I₃ 𝓘(ℝ, ℝ) ∞ (height ∘ pH) z :=
-    (contMDiff_const.mul (Busemann.contMDiff_busemann ξ ∞)).contMDiffAt.congr_of_eventuallyEq heq
+    (contMDiff_const.mul (LorentzModel.Horosphere.contMDiff_busemann ξ ∞)).contMDiffAt.congr_of_eventuallyEq heq
   exact ((normalizedUniversalCoverProjection_isLocalDiffeomorph g hg κ hκ x₀ hsec i z).contMDiffAt_of_comp
     hcomp).contMDiffWithinAt
 

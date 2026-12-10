@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter Topology Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_uniform_hinge_angle_limit
     {X : Type*} [MetricSpace X] {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X}
@@ -225,4 +225,4 @@ theorem endpointHingeComparison.modelSide_ge_dist
     (germComparisonAngle_mem_Icc _ _ _).2
     (h x R S γ β hR hS hsum hend hγrad hβrad hγmin hβmin)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

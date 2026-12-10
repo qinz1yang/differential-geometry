@@ -10,14 +10,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Def
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.BoundaryTopology
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
 open Matrix Filter
 
 variable {n : ℕ}
@@ -337,4 +334,4 @@ theorem tendsto_geodesicRay (ξ : BoundaryH n) :
 
 end GeodesicRays
 
-end DifferentialGeometry.BoundaryTopology
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology

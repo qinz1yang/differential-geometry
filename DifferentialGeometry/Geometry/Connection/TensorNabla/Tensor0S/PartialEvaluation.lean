@@ -9,11 +9,11 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open Bundle
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 
-namespace DifferentialGeometry
-namespace Tensor0SPartialEval
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
+
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -51,7 +51,7 @@ theorem tensor0SPartialEval_toModel_apply {s : ℕ}
   change Tensor0SSpace.toModel
       (tensor0SCurry (I := I) (M := M) s b (T b) (Y b)) v =
     Tensor0SSpace.toModel (T b) (Fin.cons (Y b) v)
-  exact TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  exact Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := T b) (v0 := Y b) (vs := v)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -71,7 +71,7 @@ theorem contMDiff_tensor0SPartialEval {s : ℕ}
       (fun b : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
         b (curriedSection I M T b)) :=
-    (contMDiff_curriedSection_iff_section (I := I) (M := M) T).mp hT
+    (Connection.Realization.contMDiff_curriedSection_iff_section (I := I) (M := M) T).mp hT
   have hApplied : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
         (E := fun x : M => Tensor0SSpace s I x) b
@@ -104,7 +104,7 @@ theorem contMDiff_tensor0SPartialEval_of_smoothSections {s : ℕ}
   exact contMDiff_tensor0SPartialEval (I := I) (M := M) (s := s)
     (T := fun b => T b) T.contMDiff (Y := fun b => Y b) Y.contMDiff
 
-end Tensor0SPartialEval
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 end

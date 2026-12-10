@@ -14,7 +14,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -104,14 +103,14 @@ theorem vector_stageQ {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, Char
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3} {t : GlobalBlockIndex L Z}
-    (ht : t ∈ gafStageTags L Z st) (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    (ht : t ∈ gafStageTags L Z st) (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) t ((gafStageQ L Z st).starProjection y) =
       blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) t y := by
-  simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, blockRestrict_apply,
+  simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply,
     ite_eq_left ht]
 
 def circleRatio (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
-    Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Lmax τ γ δ εr e T V) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
     {w | 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inl i) w ∧
@@ -119,7 +118,7 @@ def circleRatio (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b 
         4 * blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl i) w}
 
 def slimRatio (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
-    Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Lmax τ γ δ εr e T V) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
     {w | 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inl i)) w ∧
@@ -277,10 +276,10 @@ theorem marker_bounds (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000
     hℓ i (C.prefix_am0.2.2 i) C.stage_error_lt.2.2
 
 theorem proper (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3)
-    (B : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    (B : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
     IsProperMap (B.restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))) ∧
-    ∀ Kc : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact Kc →
+    ∀ Kc : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact Kc →
       IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p)) ⁻¹'
         Kc) := by
   have hcont : Continuous
@@ -468,7 +467,7 @@ theorem slim_coordinate (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 10
   rwa [norm_planeAxis] at h
 
 theorem circle_interface (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
-    (W : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    (W : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball i.1 (200 * ρ i.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2) →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ W →
@@ -487,7 +486,7 @@ theorem circle_interface (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1
     fun p hp => C.circle_total_subset hc p hp.2, (C.proper 0 _).1⟩
 
 theorem slim_interface (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
-    (W : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    (W : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
@@ -552,7 +551,7 @@ theorem circle_and_slim_ratio_membership {vs ζ Λz : ℝ} {oM : ManifoldOrienta
     {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
-    (W₁ W₃ : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    (W₁ W₃ : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
         W₁ ∩ circleRatio P.toLocalChartAtlas →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,

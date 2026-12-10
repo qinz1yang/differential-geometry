@@ -81,9 +81,9 @@ theorem Isometry.eventually_isCompact_scaled_closedBall
   rw [dist_comm (f (x n)) (f y)] at htri₁
   constructor <;> linarith only [htri₁, htri₂, hxy, hsmall]
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.MetricSpace.IsCompact
 
-theorem IsCompact.exists_closedBall_subset_ball {E : Type*} [NormedAddCommGroup E]
+theorem exists_closedBall_subset_ball {E : Type*} [NormedAddCommGroup E]
     {K : Set E} (hK : IsCompact K) {r : ℝ} (hr : 0 < r)
     (hKr : K ⊆ Metric.ball 0 r) : ∃ R < r, K ⊆ Metric.closedBall 0 R := by
   rcases K.eq_empty_or_nonempty with he | hne
@@ -95,4 +95,4 @@ theorem IsCompact.exists_closedBall_subset_ball {E : Type*} [NormedAddCommGroup 
     refine ⟨‖x₀‖, hx₀r, fun x hx => ?_⟩
     simpa only [Metric.mem_closedBall, dist_zero_right, mem_ofPred_eq] using hmax hx
 
-end DifferentialGeometry
+end DifferentialGeometry.Topology.MetricSpace.IsCompact

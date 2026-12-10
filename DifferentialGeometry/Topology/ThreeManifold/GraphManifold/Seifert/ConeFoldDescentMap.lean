@@ -129,7 +129,7 @@ open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem unitOf_pos_smul {r : ℝ} (hr : 0 < r) {w : ℂ} (hw : w ≠ 0) :
     unitOf ((r : ℂ) * w) = unitOf w := by
@@ -142,12 +142,12 @@ theorem unitOf_three_mul {w : ℂ} (hw : w ≠ 0) : unitOf (3 * w) = unitOf w :=
   push_cast at h
   exact h
 
-theorem coe_logPoint' (p : ModelCoordinates) : (logPoint p : ℂ) = ⟨p 0, Real.exp (p 1)⟩ := by
-  rw [show (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I from
+theorem coe_logPoint' (p : ModelCoordinates) : (Hyperbolic.logPoint p : ℂ) = ⟨p 0, Real.exp (p 1)⟩ := by
+  rw [show (Hyperbolic.logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I from
     UpperHalfPlane.coe_mk _ _]
   apply Complex.ext <;> simp [-Complex.ofReal_exp]
 
-theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (logPoint p : ℂ).im := by
+theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (Hyperbolic.logPoint p : ℂ).im := by
   rw [coe_logPoint']
   exact Real.exp_pos _
 
@@ -205,22 +205,22 @@ namespace ConeShape
 variable (σ : ConeShape) (c : ConeFilling)
 
 def tubeMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  (ULift.up (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
+  (ULift.up (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
     Circle.exp (2 * Real.pi * c.p * p 2))
 
 theorem tubeMap_fst (p : ModelCoordinates) : (σ.tubeMap.{u} c p).1.down =
-    3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
+    3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
 
 theorem tubeMap_snd (p : ModelCoordinates) :
     (σ.tubeMap.{u} c p).2 = Circle.exp (2 * Real.pi * c.p * p 2) := rfl
 
 theorem conePoint_tubeMap (p : ModelCoordinates) :
-    c.conePoint (σ.tubeMap.{u} c p) = σ.coneApexOne c.p (logPoint p) := by
+    c.conePoint (σ.tubeMap.{u} c p) = σ.coneApexOne c.p (Hyperbolic.logPoint p) := by
   simp only [ConeFilling.conePoint, tubeMap_fst, tubeMap_snd, coneApexOne, Circle.coe_zpow,
     Circle.coe_exp]
-  have h1 : (3 : ℂ) * Hyperbolic.coneDisc σ.vertexOne (logPoint p) *
+  have h1 : (3 : ℂ) * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) *
       exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) / 3 =
-      Hyperbolic.coneDisc σ.vertexOne (logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
+      Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
     ring
   have h2 : exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) ^ c.p *
       exp (((2 * Real.pi * c.p * p 2 : ℝ) : ℂ) * I) ^ (-c.a) = 1 := by
@@ -242,19 +242,19 @@ theorem coneDisc_ne_zero_of_ne {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOn
   · exact sub_eq_zero.mp h
   · exact absurd h hne
 
-theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ.vertexOne) :
+theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (Hyperbolic.logPoint p : ℂ) ≠ σ.vertexOne) :
     c.coneChart (σ.tubeMap.{u} c p) =
-      (ULift.up (σ.coneApexOne c.p (logPoint p)),
-        Circle.exp (2 * Real.pi * p 2) * (unitOf (Hyperbolic.coneDisc σ.vertexOne (logPoint p)) ^ c.q)⁻¹) := by
+      (ULift.up (σ.coneApexOne c.p (Hyperbolic.logPoint p)),
+        Circle.exp (2 * Real.pi * p 2) * (unitOf (Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p)) ^ c.q)⁻¹) := by
   have hω := σ.coneDisc_ne_zero_of_ne (logPoint_im_pos p) hv
   refine Prod.ext (ULift.ext (σ.conePoint_tubeMap c p)) ?_
   change (linearTorusMap c.chartMatrix
     (unitOf (σ.tubeMap.{u} c p).1.down, (σ.tubeMap.{u} c p).2)).2 = _
   rw [tubeMap_fst, tubeMap_snd, mul_comm,
     show unitOf ((Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) *
-        (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p))) =
+        (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p))) =
       Circle.exp (2 * Real.pi * c.a * p 2) *
-        unitOf (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p)) from
+        unitOf (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p)) from
       Complex.unitOf_circle_mul _ (mul_ne_zero (by norm_num) hω),
     unitOf_three_mul hω]
   simp only [linearTorusMap, ConeFilling.chartMatrix, Matrix.of_apply, Matrix.cons_val',
@@ -276,23 +276,23 @@ namespace ConeShape.FoldData
 variable {σ : ConeShape} (D : σ.FoldData) (c : ConeFilling)
 
 def baseMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  (ULift.up (D.f (logPoint p)),
-    Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹)
+  (ULift.up (D.f (Hyperbolic.logPoint p)),
+    Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹)
 
 def liftMap (p : ModelCoordinates) : PlaneLift.{u} × Circle := c.coneLift (D.baseMap c p)
 
 def totalMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  if (logPoint p : ℂ) = σ.vertexOne then σ.tubeMap c p else D.liftMap c p
+  if (Hyperbolic.logPoint p : ℂ) = σ.vertexOne then σ.tubeMap c p else D.liftMap c p
 
-theorem baseMap_fst (p : ModelCoordinates) : (D.baseMap.{u} c p).1.down = D.f (logPoint p) := rfl
+theorem baseMap_fst (p : ModelCoordinates) : (D.baseMap.{u} c p).1.down = D.f (Hyperbolic.logPoint p) := rfl
 
 theorem baseMap_snd (p : ModelCoordinates) :
-    (D.baseMap.{u} c p).2 = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹ :=
+    (D.baseMap.{u} c p).2 = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹ :=
   rfl
 
-theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ.vertexOne)
-    (hfar : (logPoint p : ℂ) ∈ σ.foldFar)
-    (hf : D.f (logPoint p) = σ.coneApexOne c.p (logPoint p)) :
+theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (Hyperbolic.logPoint p : ℂ) ≠ σ.vertexOne)
+    (hfar : (Hyperbolic.logPoint p : ℂ) ∈ σ.foldFar)
+    (hf : D.f (Hyperbolic.logPoint p) = σ.coneApexOne c.p (Hyperbolic.logPoint p)) :
     σ.tubeMap.{u} c p = D.liftMap c p := by
   have hω := σ.coneDisc_ne_zero_of_ne (logPoint_im_pos p) hv
   have hne : (σ.tubeMap.{u} c p).1.down ≠ 0 := by
@@ -302,11 +302,11 @@ theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ �
   congr 1
   refine Prod.ext (ULift.ext ?_) ?_
   · exact hf.symm
-  · change _ = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹
+  · change _ = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹
     rw [σ.foldPhase_eq_unitOf c.q (logPoint_im_pos p) hv hfar]
 
-theorem conePoint_liftMap {p : ModelCoordinates} (hf : D.f (logPoint p) ≠ 3 / 2) :
-    c.conePoint (D.liftMap.{u} c p) = D.f (logPoint p) := by
+theorem conePoint_liftMap {p : ModelCoordinates} (hf : D.f (Hyperbolic.logPoint p) ≠ 3 / 2) :
+    c.conePoint (D.liftMap.{u} c p) = D.f (Hyperbolic.logPoint p) := by
   rw [liftMap, c.conePoint_coneLift _ (by rw [baseMap_fst]; push_cast; exact hf)]
   rfl
 
@@ -342,7 +342,7 @@ theorem flipMap_flipMap (p : ModelCoordinates) : flipMap (flipMap p) = p := by
   fin_cases i <;> simp
 
 theorem coe_logPoint_flipMap (p : ModelCoordinates) :
-    (logPoint (flipMap p) : ℂ) = σ.refl 0 (logPoint p) := by
+    (Hyperbolic.logPoint (flipMap p) : ℂ) = σ.refl 0 (Hyperbolic.logPoint p) := by
   rw [coe_logPoint', coe_logPoint']
   apply Complex.ext <;> simp [ConeShape.refl]
 
@@ -362,4 +362,4 @@ def mirrorMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
 
 end ConeShape.FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

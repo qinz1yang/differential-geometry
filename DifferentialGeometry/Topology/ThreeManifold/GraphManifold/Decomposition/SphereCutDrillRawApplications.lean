@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped ContDiff
 
 universe u
@@ -16,10 +16,10 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_relativeRawPhysicalExcision (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    (G : RawGraphPresentation W) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞,
       {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧ φ.target ⊆ W.interior ∧
-      ∃ (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : RawGraphPresentation L)
+      ∃ (L : CompactCarrier.{u}) (η : L.Carrier → W.Carrier) (R : Geometrization.GraphPresentation.RawGraphPresentation L)
         (he : R.externalCount = G.externalCount + 1) (δ : ℝ) (hδ : 0 < δ),
         δ ≤ 1 ∧ L.kind = .withBoundary ∧ ConnectedSpace L.Carrier ∧
         IsSmoothEmbedding L.model W.model ∞ η ∧

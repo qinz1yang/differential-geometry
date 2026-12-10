@@ -11,14 +11,14 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
 open Bundle Set
 open scoped Manifold ContDiff Topology

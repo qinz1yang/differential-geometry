@@ -21,11 +21,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open MeasureTheory
 
 universe u uE uH
@@ -37,16 +34,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lIndexIntegrand
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (tau : Real) : Real :=
   let t := T - tau
   let g := S.metric t
   let cov := S.connection t
-  let X := lVelocity (I := I) gamma tau
+  let X := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
   let DY := lJacobiVelocity S T gamma Y tau
   let DW := lJacobiVelocity S T gamma W tau
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
@@ -66,7 +63,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem lIndexIntegrand_symm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (tau : Real) :
     lIndexIntegrand S T gamma Y W tau =
@@ -74,7 +71,7 @@ theorem lIndexIntegrand_symm
   let t := T - tau
   let g := S.metric t
   let x := gamma tau
-  let X := lVelocity (I := I) gamma tau
+  let X := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
   let DY := lJacobiVelocity S T gamma Y tau
   let DW := lJacobiVelocity S T gamma W tau
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
@@ -113,15 +110,15 @@ theorem lIndexIntegrand_symm
           (metricCov_smooth (I := I) g)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
           (vec2 (W tau) (Y tau)) := by
-    simpa only [g, t, SolutionFamily.connection] using
+    simpa only [g, t, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
       DifferentialGeometry.Geometry.Connection.hessSymm
         (I := I) (M := M) g (S.scalar t)
         (scalarSmoothOfSolution (I := I) S t) (Y tau) (W tau)
   have hdRic :
       dRic (vec3 X (Y tau) (W tau)) =
         dRic (vec3 X (W tau) (Y tau)) := by
-    simpa only [dRic, g, t, x, SolutionFamily.connection,
-      SolutionFamily.ricci, SolutionFamily.ricci, metricCov] using
+    simpa only [dRic, g, t, x, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricCov] using
       DifferentialGeometry.Geometry.Curvature.metricNablaSymm
         (I := I) (M := M) g x X (Y tau) (W tau)
   simp only [lIndexIntegrand]
@@ -132,14 +129,14 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem lIndexIntegrand_self
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y : ∀ tau, TangentSpace I (gamma tau))
     (tau : Real) :
     lIndexIntegrand S T gamma Y Y tau =
       let t := T - tau
       let g := S.metric t
       let cov := S.connection t
-      let X := lVelocity (I := I) gamma tau
+      let X := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
       let DY := lJacobiVelocity S T gamma Y tau
       let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
         2 cov (S.ricci t) (gamma tau)
@@ -158,7 +155,7 @@ theorem lIndexIntegrand_self
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lIndex_balance
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (tau : Real) (hpos : 0 < tau) :
     2 * lIndexIntegrand S T gamma Y W tau +
@@ -183,7 +180,7 @@ theorem lIndex_balance
   ring
 
 noncomputable def lIndex
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (a b : Real) : Real :=
   ∫ tau in a..b, lIndexIntegrand S T gamma Y W tau
@@ -192,7 +189,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem lIndex_symm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real) :
     lIndex S T gamma Y W a b =
@@ -205,7 +202,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless]
   [SigmaCompactSpace M] in
 @[simp] theorem lIndex_self
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (a : Real) :
     lIndex S T gamma Y W a a = 0 := by
@@ -214,7 +211,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_green
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)
@@ -314,7 +311,7 @@ theorem lIndex_green
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)
@@ -354,7 +351,7 @@ theorem lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_eq_boundary_of_isLJacobi
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)

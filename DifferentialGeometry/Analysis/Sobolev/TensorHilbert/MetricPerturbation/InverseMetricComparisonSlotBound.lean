@@ -11,23 +11,19 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 public section
 
-open DifferentialGeometry.SmoothRiemannianMetric
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 open DifferentialGeometry.Geometry.Connection
 
 variable
@@ -60,10 +56,10 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R D2 : ℝ),
         0 ≤ R → 0 ≤ D2 →
@@ -71,9 +67,9 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
         covariantJetNormSq (I := I) (M := M) g 2 U ≤ R ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (slotInsertEndoCc (I := I) (M := M) g 1
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g gT) -
-            slotInsertEndoCc (I := I) (M := M) g 1
+            Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g gU)) ≤
         (B R * D2) ^ 2 := by
   obtain ⟨Bh, hBh, hbdd⟩ :=
@@ -94,22 +90,22 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     R D2 hR hD2 hT2 hU2 hTU2
   let LT : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gT)
   let LU : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gU)
   let P : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
-      (symmRaiseEndo (I := I) (M := M) g (T - U))
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
+      (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))
   let X : SmoothCcTensor g 2 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g 2 2 2 P LT
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 P LT
   let Y : SmoothCcTensor g 2 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g 2 2 2 LU X
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 LU X
   have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    have hTs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
+    have hTs := DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self
       (I := I) (M := M) g T hT
-    have hUs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
+    have hUs := DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self
       (I := I) (M := M) g U hU
     change ccTensor02Symm (I := I) (M := M) g T = T at hTs
     change ccTensor02Symm (I := I) (M := M) g U = U at hUs
@@ -182,9 +178,9 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     rw [sub_apply, sub_apply,
       metricComparisonEndomorphismField_apply, metricComparisonEndomorphismField_apply,
       show metricComparisonDifferenceEndomorphismField (I := I) g gT x =
-        metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
       show metricComparisonDifferenceEndomorphismField (I := I) g gU x =
-        metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl,
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl,
       metricComparisonEndomorphism_eq_diff_add_id (I := I) g gT x v,
       metricComparisonEndomorphism_eq_diff_add_id (I := I) g gU x v]
     abel
@@ -193,14 +189,14 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     simp only [LT, LU]
-    rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-      inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
+    rw [Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
+      Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
       ← slotInsertEndoCc_sub, ← slotInsertEndoCc_sub,
       hcmp]
   rw [show
-      slotInsertEndoCc (I := I) (M := M) g 1
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gT) -
-          slotInsertEndoCc (I := I) (M := M) g 1
+          Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gU) =
         LT - LU from rfl,
     hslot,
@@ -208,13 +204,13 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     Analysis.Sobolev.covariantJetNormSq_neg (I := I) (M := M) g 2]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-          (slotInsertEndoCc (I := I) (M := M) g 1
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gU))
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-            (slotInsertEndoCc (I := I) (M := M) g 1
-              (symmRaiseEndo (I := I) (M := M) g (T - U)))
-            (slotInsertEndoCc (I := I) (M := M) g 1
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
+              (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U)))
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g gT)))) =
       covariantJetNormSq (I := I) (M := M) g 2 Y := rfl
     _ ≤ Z R * D2 ^ 2 := hY2

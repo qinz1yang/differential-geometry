@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 variable {n : ℕ}
 
@@ -348,4 +348,4 @@ theorem mixedBackgroundHalfBlock_eq
     rw [hga1s al i c, hga0s al i c, hga1s m a d, hgbgs m a d]
     ring]
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm

@@ -39,7 +39,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -50,7 +49,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem cut_hasFDerivAt_written
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
@@ -99,7 +98,7 @@ private theorem written_prod_inv
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExpTime_local
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hconj : ¬ IsLConjugate S D T x Z tau) :
@@ -222,7 +221,7 @@ theorem lExpTime_local
     rfl
   have hfdinv := written_prod_inv hFdiff hDinv
   obtain ⟨Psi, hZPsi, hPsiU, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := J) (J := K) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hUopen hZU (hFU.of_le (by exact_mod_cast le_top)) hfdinv
@@ -242,7 +241,7 @@ theorem lExpTime_local
         (by simp)
     exact written_prod_inv hFp hmfdinv
   obtain ⟨Phi, hZPhi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := J) (J := K) Psi.open_source hZPsi hFPsi hinvPsi
   exact ⟨Phi, by simpa only [z] using hZPhi,
     by simpa only [F, f, z] using hEqPhi⟩

@@ -17,12 +17,11 @@ public import Mathlib.RingTheory.Derivation.Lie
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Neck
 
 inductive CurvatureExpression : ℕ → Type where
   | curvature (k : ℕ) : CurvatureExpression (4 + k)
@@ -43,7 +42,7 @@ def CurvatureExpression.spatialDerivative : {s : ℕ} →
   | _, .product (s := s) (q := q) A B =>
       .add (.perm (leibnizLeftEquiv s q) (.product A.spatialDerivative B))
         (.perm (leibnizRightEquiv s q) (.product A B.spatialDerivative))
-  | _, .perm e A => .perm (frontExtendEquiv e) A.spatialDerivative
+  | _, .perm e A => .perm (TensorNabla.Naturality.frontExtendEquiv e) A.spatialDerivative
   | s, .trace A => .trace (.perm (traceNablaShuffle s) A.spatialDerivative)
 
 def baseTerm (e : Fin 8 ≃ Fin 8) : CurvatureExpression 4 :=
@@ -55,4 +54,4 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [CompleteSpace E]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Neck

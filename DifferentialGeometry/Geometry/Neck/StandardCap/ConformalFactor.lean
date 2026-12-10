@@ -6,14 +6,13 @@ public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 def conformalFactor (z : ℝ) : ℝ :=
   Real.log (warpingFunction (conformalRadius z) / Real.sqrt 2)

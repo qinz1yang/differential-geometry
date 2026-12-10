@@ -9,11 +9,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -21,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -31,7 +30,7 @@ theorem rfs_ramp_window_data_of_length_evolution
     (L₀ Theta₀ ell eta threshold : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t)
@@ -39,7 +38,7 @@ theorem rfs_ramp_window_data_of_length_evolution
     let R := min K.radius (min (Real.exp (-(B.B₀ * (b - a))) * ell / 2)
       (K.delta ^ 2 / threshold))
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -109,7 +108,7 @@ theorem rfs_ramp_window_data_of_length_evolution
           hR] using h
       have hlen' : Real.exp (-(B.B₀ * (b - a))) * ell ≤
           c.length (fun _ => B.family.metric t) lambda t := hlenlower t htIcc
-      have hb := DifferentialGeometry.Geometry.CurveShortening.angle_le_of_curvature_le
+      have hb := DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.angle_le_of_curvature_le
         (g := B.family.metric t) (c := c) (lam := lambda) (t := t)
         (ell := Real.exp (-(B.B₀ * (b - a))) * ell) (K := Kang)
         hlambda (mul_pos (Real.exp_pos _) hell) hKangpos

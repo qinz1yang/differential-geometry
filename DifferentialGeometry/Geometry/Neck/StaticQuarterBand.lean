@@ -9,8 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {eps : ℝ} {p : M} {W : Set M}
 
 theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph

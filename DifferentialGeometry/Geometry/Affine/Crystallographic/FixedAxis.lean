@@ -57,7 +57,7 @@ private theorem cube_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
     intro x
     exact congrArg (fun f : E3 →ₗ[ℝ] E3 => f x) hl
   have htrA : A.trace = 0 :=
-    DifferentialGeometry.Geometry.FlatSurface.orthogonal_nontrivial_cube_trace
+    DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_nontrivial_cube_trace
       A horth hdet hA3 hAn
   have htrace : LinearMap.trace ℝ E3 L.toLinearMap = 0 := by
     rw [LinearMap.trace_eq_matrix_trace ℝ e.toBasis]
@@ -65,7 +65,7 @@ private theorem cube_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
   have htrace2 : LinearMap.trace ℝ E3 (L ^ 2).toLinearMap = 0 := by
     have hl2 : (L ^ 2).toLinearMap = L.toLinearMap ^ 2 := rfl
     rw [hl2, LinearMap.trace_eq_matrix_trace ℝ e.toBasis, ← LinearMap.toMatrix_pow]
-    exact (DifferentialGeometry.Geometry.FlatSurface.orthogonal_cube_trace_square
+    exact (DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_cube_trace_square
       A horth hA3).trans htrA
   exact ⟨htrace, htrace2⟩
 
@@ -127,7 +127,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
   have hne : L ≠ 1 := by
     intro he
     rcases ho with h | h | h | h <;> simp [he] at h
-  have hdet : LinearMap.det L.toLinearMap = 1 := EuclideanAffine.linearIsometryEquiv_det_eq_one_of_pos L hpos
+  have hdet : LinearMap.det L.toLinearMap = 1 := Crystallographic.linearIsometryEquiv_det_eq_one_of_pos L hpos
   have hfin : Module.finrank ℝ E3 = 3 := by simp
   have hdet_ne : LinearMap.det L.toLinearMap ≠ (-1 : ℝ) ^ Module.finrank ℝ E3 := by
     rw [hdet, hfin]
@@ -141,7 +141,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
     intro v hfixv
     rcases ho with h2 | h3 | h4 | h6
     · have hp : L ^ 2 = 1 := by simpa only [h2] using pow_orderOf_eq_one L
-      exact FlatSurface.involution_fixedVector_uniqueLine L hp hne hpos q v hq hfixq hfixv
+      exact Exponential.Flat.involution_fixedVector_uniqueLine L hp hne hpos q v hq hfixq hfixv
     · have hp : L ^ 3 = 1 := by simpa only [h3] using pow_orderOf_eq_one L
       exact eq_smul_of_fixed_of_order_three L hp hne hpos q v hq hfixq hfixv
     · have hp : (L ^ 2) ^ 2 = 1 := by
@@ -162,7 +162,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
       have hv2 : (L ^ 2) v = v := by
         change L (L v) = v
         rw [hfixv, hfixv]
-      exact FlatSurface.involution_fixedVector_uniqueLine (L ^ 2) hp hne2 hpos2
+      exact Exponential.Flat.involution_fixedVector_uniqueLine (L ^ 2) hp hne2 hpos2
         q v hq hq2 hv2
     · have hp : (L ^ 2) ^ 3 = 1 := by
         rw [← pow_mul]

@@ -35,7 +35,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G
@@ -184,33 +184,33 @@ universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
-    (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
+    (E : EventData.MetricCutCapEvent P Q a s)
     (h : E.discarded.toClosedOrientedManifold.componentwiseConnectedSumStandardFactor) :
     E.poincareStandardDiscarded :=
   fun q => Topology.componentwise_isPoincareStandard_of_componentwiseConnectedSumStandardFactor
     E.discarded.toClosedOrientedManifold h q
 
-theorem poincareStandardDiscarded_of_componentwiseStandardFactor
-    (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseStandardFactor
+    (E : EventData.MetricCutCapEvent P Q a s)
     (h : E.discarded.toClosedOrientedManifold.componentwiseStandardFactor) :
     E.poincareStandardDiscarded :=
-  poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor E
+  EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor E
     (Topology.componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor
       E.discarded.toClosedOrientedManifold h)
 
-theorem poincareStandardDiscarded_of_isEmpty_discarded (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_isEmpty_discarded (E : EventData.MetricCutCapEvent P Q a s)
     [IsEmpty E.discarded.Carrier] : E.poincareStandardDiscarded := by
   have hC : IsEmpty (ConnectedComponents E.discarded.Carrier) :=
     ConnectedComponents.isEmpty_iff_isEmpty.mpr inferInstance
   exact fun q => (hC.false q).elim
 
-theorem poincareStandardDiscarded_iff_transition_poincareControlled
-    (E : MetricCutCapEvent P Q a s) (hc : SmoothCutCapCompletion E.transition) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_iff_transition_poincareControlled
+    (E : EventData.MetricCutCapEvent P Q a s) (hc : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion E.transition) :
     E.poincareStandardDiscarded ↔
-      (Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+      (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition
         E.transition hc).poincareControlled :=
   Iff.rfl
 
@@ -218,7 +218,7 @@ end MetricCutCapEvent
 
 namespace RetainedCoreObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem hasPoincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
     (T : RetainedCoreObservationTower P g)
@@ -226,7 +226,7 @@ theorem hasPoincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
       ((T.history n).coreEvent j).toMetricCutCapEvent.discarded.toClosedOrientedManifold
         |>.componentwiseConnectedSumStandardFactor) :
     T.hasPoincareStandardDiscarded :=
-  fun n j => MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
+  fun n j => EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseConnectedSumStandardFactor
     ((T.history n).coreEvent j).toMetricCutCapEvent (h n j)
 
 theorem hasPoincareStandardDiscarded_of_componentwiseStandardFactor

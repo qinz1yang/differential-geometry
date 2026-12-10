@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 section MeanValue
 
@@ -177,4 +177,4 @@ theorem exists_basis_span_eq_of_discrete_of_cocompact (L : Submodule ℤ V) [Dis
 
 end Lattice
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -13,10 +13,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle MeasureTheory Set
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open scoped ContDiff ENNReal Manifold Topology
 
@@ -28,14 +28,14 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-local instance FixedSetVolumeComparison.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
 theorem fixed_set_metric_comparison_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T r : ℝ) {U : Set M} (hr : 0 < r)
     (hslab : Icc (T - r ^ 2) T ⊆ D.carrier)
     (hreg : Ioc (T - r ^ 2) T ⊆ D.regular)
@@ -80,12 +80,12 @@ theorem fixed_set_metric_comparison_of_rm
         (S.rm04 t x) ≤ 1 / r ^ 4 := by
       apply (le_div_iff₀ (pow_pos hr 4)).2
       simpa only [mul_comm] using hRm t (hbig ht) x hx
-    have hquad := ricci_quadratic_form_bound_of_solution_curvature_bound
+    have hquad := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S x v hcurv
     rw [← metricRicciAt_apply_eq_ricciTensor, hsqrt] at hquad
-    simpa only [SolutionFamily.ricciAt,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
       A, n, div_eq_mul_inv, one_mul] using hquad
-  have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
+  have hequiv := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metric_uniform_equivalent_on_window_of_solutions (I := I)
     (fun _ : ℕ ↦ S) (fun _ ↦ hS) U (T - eps * r ^ 2) T T 1 A
     (S.metric T) hwin hT (by norm_num) hA
     (fun _ ↦ by
@@ -110,7 +110,7 @@ theorem fixed_set_metric_comparison_of_rm
       2 * A * |t - T| ≤ 2 * A * (eps * r ^ 2) :=
         mul_le_mul_of_nonneg_left habs (mul_nonneg (by norm_num) hA)
       _ = 2 * n ^ 2 * eps := hscale
-  have hpair := (metricUniformEquivalentOn_of_le
+  have hpair := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le
     (hequiv 0 t ht) hFQ).2 x hx v
   change (S.metric T).inner x v v ≤ Q * (S.metric t).inner x v v ∧
     (S.metric t).inner x v v ≤ Q * (S.metric T).inner x v v
@@ -123,7 +123,7 @@ theorem fixed_set_metric_comparison_of_rm
       mul_le_mul_of_nonneg_left hpair.1 hQ.le
 
 theorem fixed_set_volume_comparison_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T r : ℝ) {U : Set M} (hU : MeasurableSet U) (hr : 0 < r)
     (hslab : Icc (T - r ^ 2) T ⊆ D.carrier)
     (hreg : Ioc (T - r ^ 2) T ⊆ D.regular)

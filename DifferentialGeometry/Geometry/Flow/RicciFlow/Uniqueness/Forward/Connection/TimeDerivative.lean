@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,7 +39,7 @@ def connectionDifferenceDot (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
         (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
           (metricCov (I := I) (g₂ t)) x) +
-    lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x)
+    lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceDot_apply (g₁ g₂ : Real → SmoothRiemannianMetric I M)
@@ -58,11 +58,11 @@ theorem connectionDifferenceDot_apply (g₁ g₂ : Real → SmoothRiemannianMetr
             lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
               (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
                 (metricCov (I := I) (g₂ t)) x)) +
-          lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x)) v := rfl
+          lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x)) v := rfl
   rw [hadd, Tensor0SSpace.eval_add, Tensor0SSpace.eval_smul,
     lowerBilin_apply, lowerBilin_apply, Tensor0SSpace.eval_eq,
     Tensor0SSpace.eval_eq, smul_eq_mul,
-    metricTensorField_apply]
+    MetricCompatibility.Tensor.metricTensorField_apply]
   simp
 
 end Speed
@@ -127,7 +127,7 @@ theorem connectionDifferenceLow_hasDerivAt
         h (F t) (b l)) = fun l => (g₁ t).inner x Fdot (b l) := by
       funext l
       ring
-    rw [hcoef, DifferentialGeometry.TensorMetric.raiseAt_lower] at hgen
+    rw [hcoef, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.raiseAt_lower] at hgen
     exact hgen
   have hpair := Geometry.Metric.Family.hasDerivAt_inner_of_hasDerivAt
     (I := I) g₁ b F Fdot h hPDE' hAderiv (v 2)
@@ -162,9 +162,9 @@ theorem connectionDifferenceLow_hasDerivAt_frame [Finite Idx]
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (hframe.coeff k x ((Adot x (frame j x)) (frame i x))) t)
     (v : Fin 3 -> TangentSpace I x) :
@@ -222,13 +222,13 @@ variable {Idx : Type*} {u : Set M}
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffel_symbol_in_frame_eq_solution_metric_connection
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (s : Real) (x : M) (i j k : Idx) :
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (S.connection s) frame hframe x i j k =
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (metricCov (I := I) (S.metric s)) frame hframe x i j k := rfl
 
 end SolutionBridge

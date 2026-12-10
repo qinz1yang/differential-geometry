@@ -172,16 +172,16 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
 
-theorem CapCore.exists_cap_core_side_of_sphere_embedding
+theorem exists_cap_core_side_of_sphere_embedding
     {U : Set M} (cap : CapCore U)
-    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ e)
+    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel ThreeManifold.CapCore.ThreeSpaceModel ∞ e)
     (hinside : range e ⊆ interior U) :
     ∃ K : Set M, Nonempty (CapCore K) ∧ IsCompact K ∧ closure (interior K) = K ∧
       frontier K = range e ∧ K ⊆ interior U := by
@@ -205,7 +205,7 @@ theorem CapCore.exists_cap_core_side_of_sphere_embedding
     · rw [← B.image_frontier_of_isCompact (isCompact_closedBall _ _) hB,
         frontier_closedBall _ one_ne_zero, hBs]
   | projective Z pr C hC F hF hcore =>
-    have hp : IsLocalDiffeomorph (𝓡 3) Topology.Manifold.ThreeSpaceModel ∞ pr.quotient :=
+    have hp : IsLocalDiffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel ∞ pr.quotient :=
       DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
         pr.quotient pr.smooth (fun x => (pr.local_diffeo x).injective) rfl
     have hC1 : closedBall (0 : ThreeSpace) 1 ⊆ C.source :=
@@ -239,7 +239,7 @@ theorem CapCore.exists_cap_core_side_of_sphere_embedding
       refine ⟨CapCore.projective Z pr B' hB' F hBF ?_⟩
       rw [hBo, ← hK]
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 end
 

@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -27,32 +27,32 @@ theorem metricDerivNorm_eq_tensor02CovDerivNormWith_of_eqOn
     (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric J U)
     (h : SmoothRiemannianMetric J N)
-    (T : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := J) (M := N)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := J) (M := N)
       (n := ∞) 2)
     (hT : ∀ (z : U) (slots : Fin 2 → TangentSpace J z),
       (metricTensorField G - metricTensorField (h.restrictOpen U)) z slots =
         T (z : N) slots)
     (a : ℕ) (y : U) :
-    metricDerivNorm (I := J) a G (h.restrictOpen U) (h.restrictOpen U) y =
-      tensor02CovDerivNormWith (I := J) a T h h (y : N) := by
+    Convergence.metricDerivNorm (I := J) a G (h.restrictOpen U) (h.restrictOpen U) y =
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := J) a T h h (y : N) := by
   let hR := h.restrictOpen U
-  have htower := covDerivOfField_restrictOpen (I := J) h U
+  have htower := Convergence.CovariantDerivative.covDerivOfField_restrictOpen (I := J) h U
     (metricTensorField G - metricTensorField hR) T hT a y
-  have hdiff : metricDiffCovDerivAt (I := J) a G hR hR y =
-      covDerivOfField (I := J) h T a (y : N) := by
-    have hsub : metricDiffCovDerivAt (I := J) a G hR hR y =
-        covDerivOfField (I := J) hR
+  have hdiff : Convergence.metricDiffCovDerivAt (I := J) a G hR hR y =
+      Convergence.CovariantDerivative.covDerivOfField (I := J) h T a (y : N) := by
+    have hsub : Convergence.metricDiffCovDerivAt (I := J) a G hR hR y =
+        Convergence.CovariantDerivative.covDerivOfField (I := J) hR
           (metricTensorField G - metricTensorField hR) a y := by
-      rw [covDerivOfField_sub]
+      rw [Convergence.CovariantDerivative.covDerivOfField_sub]
       rfl
     rw [hsub]
     exact ContinuousMultilinearMap.ext htower
-  change Real.sqrt (normSq0S (I := J) hR y (a + 2)
-    (metricDiffCovDerivAt (I := J) a G hR hR y)) = _
+  change Real.sqrt (FiberMetric.normSq0S (I := J) hR y (a + 2)
+    (Convergence.metricDiffCovDerivAt (I := J) a G hR hR y)) = _
   rw [hdiff]
-  unfold tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field]
+  unfold Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith
+  rw [Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field]
   congr 1
-  exact normSq0S_restrictOpen_apply (I := J) h U (a + 2) y _
+  exact Tensor0S.normSq0S_restrictOpen_apply (I := J) h U (a + 2) y _
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.TensorInner

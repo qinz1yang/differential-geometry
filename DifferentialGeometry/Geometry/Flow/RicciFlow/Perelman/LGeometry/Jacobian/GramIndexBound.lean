@@ -19,8 +19,7 @@ open Set
 open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -30,7 +29,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M] in
@@ -50,16 +49,16 @@ private theorem differentiableAt_chartRepAt_of_mem_span
     exact differentiableAt_const _
   | add x y _ _ hx hy =>
     intro s hs
-    rw [show x + y = fun r => x r + y r from rfl, chartRepAt_add]
+    rw [show x + y = fun r => x r + y r from rfl, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_add]
     exact (hx s hs).add (hy s hs)
   | smul c x _ hx =>
     intro s hs
-    rw [show c • x = fun r => c • x r from rfl, chartRepAt_smul]
+    rw [show c • x = fun r => c • x r from rfl, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smul]
     exact (hx s hs).const_smul c
 
 omit [I.Boundaryless] in
 private theorem intervalIntegrable_integrand_of_mem_span
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
     (G : Set (∀ r, TangentSpace I (alpha r))) (a b : ℝ)
     (hG : ∀ X ∈ G, ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := I) alpha X s) s)
     (hGint : ∀ X ∈ G, ∀ Y ∈ G, IntervalIntegrable (lRegularizedIndexIntegrand S T alpha X Y)
@@ -116,13 +115,13 @@ private theorem intervalIntegrable_integrand_of_mem_span
     exact ix.const_mul c
 
 theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (alpha : ℝ → M) (J W : ι → ∀ r, TangentSpace I (alpha r)) (a b : ℝ)
     (ht : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular)
     (halpha : ∀ s ∈ uIcc a b, ∀ᶠ r in nhds s,
       MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I alpha r)
     (hA : ∀ s ∈ uIcc a b, DifferentiableAt ℝ
-      (chartRepAt (I := I) alpha (fun r ↦ lVelocity (I := I) alpha r) s) s)
+      (chartRepAt (I := I) alpha (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : ∀ i, IsLRegularizedJacobi S T alpha (J i) (uIcc a b))
     (hWd : ∀ k, ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := I) alpha (W k) s) s)
     (hJJ : ∀ i j, IntervalIntegrable (lRegularizedIndexIntegrand S T alpha (J i) (J j))
@@ -192,14 +191,14 @@ theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
     hJA hWA hJa hWa hspan hON
 
 theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (alpha : ℝ → M) (J W : ι → ∀ r, TangentSpace I (alpha r)) (a : ℝ) {tau : ℝ}
     (htau : 0 < tau)
     (ht : ∀ s ∈ uIcc a (Real.sqrt tau), T - s ^ 2 ∈ D.regular)
     (halpha : ∀ s ∈ uIcc a (Real.sqrt tau), ∀ᶠ r in nhds s,
       MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I alpha r)
     (hA : ∀ s ∈ uIcc a (Real.sqrt tau), DifferentiableAt ℝ
-      (chartRepAt (I := I) alpha (fun r ↦ lVelocity (I := I) alpha r) s) s)
+      (chartRepAt (I := I) alpha (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : ∀ i, IsLRegularizedJacobi S T alpha (J i) (uIcc a (Real.sqrt tau)))
     (hWd : ∀ k, ∀ s ∈ uIcc a (Real.sqrt tau),
       DifferentiableAt ℝ (chartRepAt (I := I) alpha (W k) s) s)
@@ -241,7 +240,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
       (fun q => J i (Real.sqrt q)) tau =
         (1 / (2 * b)) • covDerivAlong (I := I) g alpha (J i) b := by
     intro i
-    rw [covDerivAlong_comp (I := I) g alpha (J i) Real.sqrt tau (halpha b hbmem).self_of_nhds
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_comp (I := I) g alpha (J i) Real.sqrt tau (halpha b hbmem).self_of_nhds
       (hjac i b hbmem).2.1 (Real.hasDerivAt_sqrt htau.ne').differentiableAt,
       (Real.hasDerivAt_sqrt htau.ne').deriv]
   have hGD : lGramDeriv S T (fun q => alpha (Real.sqrt q)) (fun i q => J i (Real.sqrt q)) tau =
@@ -287,7 +286,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
 
 theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
     [NeZero (Module.finrank ℝ E)]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (x : M) (Z : TangentSpace I x) {tau : ℝ} (htau : 0 < tau)
     (hbdom : Real.sqrt tau ∈ lRegularizedDomain S D T x Z)
     (J P : Fin (Module.finrank ℝ E) → ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
@@ -296,7 +295,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
       MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I (lRegularizedCurve S D T x Z) r)
     (hA : ∀ s ∈ uIcc 0 (Real.sqrt tau), DifferentiableAt ℝ
       (chartRepAt (I := I) (lRegularizedCurve S D T x Z)
-        (fun r ↦ lVelocity (I := I) (lRegularizedCurve S D T x Z) r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) r) s) s)
     (hjac : ∀ i, IsLRegularizedJacobi S T (lRegularizedCurve S D T x Z) (J i)
       (uIcc 0 (Real.sqrt tau)))
     (hJ0 : ∀ i, J i 0 = 0)
@@ -354,7 +353,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
   have hWd : ∀ k, ∀ s ∈ uIcc 0 b,
       DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (W k) s) s := by
     intro k s hs
-    rw [show W k = fun r => (r / b) • P k r from rfl, chartRepAt_smulFun]
+    rw [show W k = fun r => (r / b) • P k r from rfl, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smulFun]
     exact (differentiableAt_id.div_const b).smul (hP k s (hIcc ▸ hs))
   have h1 := half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex S hS T
     (lRegularizedCurve S D T x Z) J W 0 htau ht halpha hA hjac hWd hJJ hJW hWW hnonneg hJ0

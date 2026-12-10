@@ -11,11 +11,10 @@ public section
 noncomputable section
 
 open Manifold Set
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison.Volume
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -23,21 +22,21 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 
 theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
-    (hdim : Module.finrank ℝ E = 3) (hneg : ¬ SectionalBoundedBelow g 0) {w : ℝ}
+    (hdim : Module.finrank ℝ E = 3) (hneg : ¬ Comparison.SectionalBoundedBelow g 0) {w : ℝ}
     (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (p : M) :
     curvatureRadius g p ≠ ⊤ ∧ 0 < (curvatureRadius g p).toReal ∧ 0 < firstVolumeScale g p w ∧
-      (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
         4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
       ((curvatureRadius g p).toReal < firstVolumeScale g p w →
-        w < (ballVolume g p (curvatureRadius g p).toReal).toReal /
+        w < (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
           (curvatureRadius g p).toReal ^ 3) ∧
       (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
-        (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
           (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) ∧
       (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
         (curvatureRadius g p).toReal ≤ 2 * firstVolumeScale g p w →
         w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-          (ballVolume g p (curvatureRadius g p).toReal).toReal /
+          (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
             (curvatureRadius g p).toReal ^ 3) := by
   have hfin : curvatureRadius g p ≠ ⊤ :=
     fun htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
@@ -49,7 +48,7 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
   obtain ⟨hr, -, hbefore⟩ := firstVolumeScale_spec g hdim p hw hwc
   have hvol := ballVolume_firstVolumeScale g hdim p hw hwc
   refine ⟨hfin, hR, hr,
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume_div_cube_le_of_le_curvatureRadius
+    DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_div_cube_le_of_le_curvatureRadius
       (R := (curvatureRadius g p).toReal) g hg hdim p hR hRp,
     fun hlt => (lt_div_iff₀ (pow_pos hR 3)).mpr (hbefore _ hR hlt), fun hle => ?_,
     fun hle hle2 => ?_⟩
@@ -71,7 +70,7 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
 omit [ConnectedSpace M] in
 theorem firstVolumeScale_le_of_volumeCollapsedAtCurvatureScale (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) {p : M}
-    (hfin : curvatureRadius g p ≠ ⊤) (hcol : volumeCollapsedAtCurvatureScale g w p) :
+    (hfin : curvatureRadius g p ≠ ⊤) (hcol : VolumeScale.volumeCollapsedAtCurvatureScale g w p) :
     firstVolumeScale g p w ≤ (curvatureRadius g p).toReal := by
   have hR : 0 < (curvatureRadius g p).toReal :=
     ENNReal.toReal_pos (curvatureRadius_pos g p).ne' hfin
@@ -84,7 +83,7 @@ theorem firstVolumeScale_le_of_volumeCollapsedAtCurvatureScale (g : SmoothRieman
 theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) {p : M}
     (hle : firstVolumeScale g p w ≤ (curvatureRadius g p).toReal) :
-    volumeCollapsedAtCurvatureScale g ((3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) p := by
+    VolumeScale.volumeCollapsedAtCurvatureScale g ((3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) p := by
   intro R hR hRp
   have hreal : (curvatureRadius g p).toReal = R := by
     rw [hRp, ENNReal.toReal_ofReal hR.le]
@@ -104,4 +103,4 @@ theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRieman
   rw [← ENNReal.ofReal_toReal (ballVolume_ne_top g p R)]
   exact ENNReal.ofReal_le_ofReal (by linarith only [h])
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

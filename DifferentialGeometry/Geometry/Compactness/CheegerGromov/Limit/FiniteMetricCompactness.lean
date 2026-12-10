@@ -11,14 +11,14 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 universe u
 
 theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
@@ -59,13 +59,13 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∃ (φ : ℕ → ℕ) (X : Type) (m : MetricSpace X),
       letI := m
       StrictMono φ ∧ ProperSpace X ∧ CompleteSpace X ∧ PathConnectedSpace X ∧ ConnectedSpace X ∧
@@ -153,13 +153,13 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
           D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (P (φ (ν (τ i)))).metric (Φ j (τ i))) (b j)) ∧
       (∀ j d : Option (ℕ × ℕ),
         ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
           S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
@@ -233,7 +233,7 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
       riemannianEDistOf (P i).metric x y = ENNReal.ofReal (dist x y) :=
     edist_dist x y
   have hlimit :=
-    exists_pointed_limit_of_original_finite_curvature_bounds (I := 𝓘(ℝ, E))
+    RiemannianExtraction.exists_pointed_limit_of_original_finite_curvature_bounds (I := 𝓘(ℝ, E))
       (X := fun i => (P i).M) K (fun i => (P i).metric) hmetric (fun i => (P i).basepoint) A
       hcurv
   refine Exists.elim hlimit (fun Y hlimit₁ => ?_)
@@ -262,4 +262,4 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
       (fun i => Q (φ (ν i))) (fun i => hvol (φ (ν i))) (fun ρ hρ i => hcurv ρ hρ (φ (ν i)))
       Y hlen q₀ R ε F hR hε
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

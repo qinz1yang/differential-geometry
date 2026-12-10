@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-structure DecompositionCertificate (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure DecompositionCertificate (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   external_exhausted : W.model.boundary W.Carrier = E.image
   vertexCount : ℕ
   vertex : Fin vertexCount → Vertex W
@@ -186,9 +186,9 @@ structure DecompositionCertificate (W : CompactCarrier.{u}) {n : ℕ} (E : Bound
     Disjoint (sphereSeam c).collar.target (range (handle h).map)
 
 abbrev ClosedDecompositionCertificate (W : CompactCarrier.{u}) :=
-  Σ E : BoundaryTori W 0, DecompositionCertificate W E
+  Σ E : Geometrization.GraphPresentation.BoundaryTori W 0, DecompositionCertificate W E
 
-def DecompositionCertificate.toClosed {W : CompactCarrier.{u}} {E : BoundaryTori W 0}
+def DecompositionCertificate.toClosed {W : CompactCarrier.{u}} {E : Geometrization.GraphPresentation.BoundaryTori W 0}
     (D : DecompositionCertificate W E) : ClosedDecompositionCertificate W :=
   ⟨E, D⟩
 
@@ -196,26 +196,26 @@ namespace ClosedDecompositionCertificate
 
 variable {W : CompactCarrier.{u}}
 
-abbrev tori (D : ClosedDecompositionCertificate W) : BoundaryTori W 0 :=
+abbrev tori (D : ClosedDecompositionCertificate W) : Geometrization.GraphPresentation.BoundaryTori W 0 :=
   D.1
 
 abbrev cert (D : ClosedDecompositionCertificate W) : DecompositionCertificate W D.tori :=
   D.2
 
 @[simp]
-theorem toClosed_cert {E : BoundaryTori W 0} (C : DecompositionCertificate W E) :
+theorem toClosed_cert {E : Geometrization.GraphPresentation.BoundaryTori W 0} (C : DecompositionCertificate W E) :
     C.toClosed.cert = C :=
   rfl
 
 @[simp]
-theorem toClosed_tori {E : BoundaryTori W 0} (C : DecompositionCertificate W E) :
+theorem toClosed_tori {E : Geometrization.GraphPresentation.BoundaryTori W 0} (C : DecompositionCertificate W E) :
     C.toClosed.tori = E :=
   rfl
 
 theorem boundary_eq_empty (D : ClosedDecompositionCertificate W) :
     W.model.boundary W.Carrier = ∅ := by
   rw [D.cert.external_exhausted]
-  simp [BoundaryTori.image]
+  simp [Geometrization.GraphPresentation.BoundaryTori.image]
 
 end ClosedDecompositionCertificate
 

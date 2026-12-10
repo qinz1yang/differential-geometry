@@ -25,7 +25,7 @@ noncomputable section
 open Set Metric Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 
@@ -35,59 +35,59 @@ variable {V : Type v} {E : Type w} [Finite E]
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
+variable (b : ThreeManifold.LFlag endpoint s ⊕ ThreeManifold.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-      ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
+      ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
   (D : SmoothBoundaryAtlas (𝓡 3) 3 (⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ)
   (C' : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (mergeFactor N endpoint chart s a v).Carrier |
       (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
-        ⋃ p, flagMap (mergeFactor N endpoint chart s a)
+        ⋃ p, PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
-    (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+    (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v))
 
 variable
-  (hL : ∀ x : PuncturedFactor N endpoint chart (endpoint s false),
+  (hL : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s false),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s false, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s false hends x).val)
-  (hR : ∀ x : PuncturedFactor N endpoint chart (endpoint s true),
+  (hR : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s true),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PairedBallGluing.PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
 include hdisj hends hL hR hu D in
 theorem exists_smooth_distinct_merge_of_representatives
     (hbL : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
           (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inl p)).chart x = ConnectedSumQuotient.inl (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
     (hbR : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
           (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inr p)).chart x = ConnectedSumQuotient.inr (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
-    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v) :=
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
+    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v) :=
       fun v => (C v).toChartedSpace
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-      (PuncturedFactor (mergeFactor N endpoint chart s a)
+      (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).toChartedSpace
     ∃ Qcharts : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
@@ -96,19 +96,19 @@ theorem exists_smooth_distinct_merge_of_representatives
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
         IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
-          (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+          (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
             (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ∞,
           ∀ x, diff x = H x := by
-  let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v) :=
+  let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v) :=
     fun v => (C v).toChartedSpace
-  let _ : ∀ v, IsManifold (𝓡∂ 3) ∞ (PuncturedFactor N endpoint chart v) := fun v => (C v).isManifold
+  let _ : ∀ v, IsManifold (𝓡∂ 3) ∞ (PairedBallGluing.PuncturedFactor N endpoint chart v) := fun v => (C v).isManifold
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-    (PuncturedFactor (mergeFactor N endpoint chart s a)
+    (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).toChartedSpace
   let _ : ∀ v, IsManifold (𝓡∂ 3) ∞
-    (PuncturedFactor (mergeFactor N endpoint chart s a)
+    (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).isManifold
   let _ : ChartedSpace (EuclideanHalfSpace 3)
@@ -118,14 +118,14 @@ theorem exists_smooth_distinct_merge_of_representatives
   let _ : ChartedSpace (EuclideanHalfSpace 3)
       ↥((⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ) := D.toChartedSpace
   let _ : ChartedSpace (EuclideanHalfSpace 3)
-      (Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) :=
-    sigmaChartedSpace (M := fun v : PairedBallMerge.RemainingVertex endpoint s => PuncturedFactor N endpoint chart v.val)
+      (Σ v : PairedBallMerge.RemainingVertex endpoint s, PairedBallGluing.PuncturedFactor N endpoint chart v.val) :=
+    sigmaChartedSpace (M := fun v : PairedBallMerge.RemainingVertex endpoint s => PairedBallGluing.PuncturedFactor N endpoint chart v.val)
   dsimp only
-  let split : (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+  let split : (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ≃ₜ
       (↥((⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ) ⊕
-        (Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val)) :=
+        (Σ v : PairedBallMerge.RemainingVertex endpoint s, PairedBallGluing.PuncturedFactor N endpoint chart v.val)) :=
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
   have hsplit : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ split :=
     mergePuncturedFactorHomeomorph_isLocalDiffeomorph N endpoint chart s a hends b C D C'
@@ -146,7 +146,7 @@ theorem exists_smooth_distinct_merge_of_representatives
       (hsplit _) (hseam x)
   exact exists_smooth_seam_atlas_of_comp_local_maps N endpoint chart hdisj s a H hcore' hseam'
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -159,7 +159,7 @@ noncomputable section
 open Set Metric Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 
@@ -169,37 +169,37 @@ variable {V : Type v} {E : Type w} [Finite E]
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
+variable (b : ThreeManifold.LFlag endpoint s ⊕ ThreeManifold.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-      ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
+      ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
   (C' : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (mergeFactor N endpoint chart s a v).Carrier |
       (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
-        ⋃ p, flagMap (mergeFactor N endpoint chart s a)
+        ⋃ p, PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
-    (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+    (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v))
 
 variable
-  (hL : ∀ x : PuncturedFactor N endpoint chart (endpoint s false),
+  (hL : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s false),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s false, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s false hends x).val)
-  (hR : ∀ x : PuncturedFactor N endpoint chart (endpoint s true),
+  (hR : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s true),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PairedBallGluing.PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -208,21 +208,21 @@ theorem exists_smooth_distinct_merge_of_factor_representatives
     (hb : Pairwise fun p q => Disjoint ((b p).chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
       ((b q).chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     (hbL : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
           (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inl p)).chart x = ConnectedSumQuotient.inl (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
     (hbR : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
           (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inr p)).chart x = ConnectedSumQuotient.inr (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
-    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v) :=
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
+    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v) :=
       fun v => (C v).toChartedSpace
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-      (PuncturedFactor (mergeFactor N endpoint chart s a)
+      (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).toChartedSpace
     ∃ Qcharts : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
@@ -231,7 +231,7 @@ theorem exists_smooth_distinct_merge_of_factor_representatives
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
         IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
-          (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+          (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
             (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ∞,
           ∀ x, diff x = H x := by
@@ -240,7 +240,7 @@ theorem exists_smooth_distinct_merge_of_factor_representatives
   exact exists_smooth_distinct_merge_of_representatives N endpoint chart hdisj s a hends
     b C D C' H hL hR hu hbL hbR
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -253,7 +253,7 @@ noncomputable section
 open Set Metric Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 
@@ -263,28 +263,28 @@ variable {V : Type v} {E : Type w} [Finite E]
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
+    Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+      (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
+variable (b : ThreeManifold.LFlag endpoint s ⊕ ThreeManifold.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
-    (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+    (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v))
 
 variable
-  (hL : ∀ x : PuncturedFactor N endpoint chart (endpoint s false),
+  (hL : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s false),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s false, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s false hends x).val)
-  (hR : ∀ x : PuncturedFactor N endpoint chart (endpoint s true),
+  (hR : ∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s true),
     ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PairedBallGluing.PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -293,30 +293,30 @@ theorem exists_smooth_distinct_merge_atlas
     (hb : Pairwise fun p q => Disjoint ((b p).chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
       ((b q).chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     (hbL : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
           (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inl p)).chart x = ConnectedSumQuotient.inl (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
     (hbR : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-      ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
+      ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
           (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inr p)).chart x = ConnectedSumQuotient.inr (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
-          ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
+          ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
     ∃ C : (v : V) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-          ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
+          ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
       ∃ C' : (v : Option (PairedBallMerge.RemainingVertex endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (mergeFactor N endpoint chart s a v).Carrier |
           (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
-            ⋃ p, flagMap (mergeFactor N endpoint chart s a)
+            ⋃ p, PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
               (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
               (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
-    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v) :=
+    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v) :=
       fun v => (C v).toChartedSpace
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-      (PuncturedFactor (mergeFactor N endpoint chart s a)
+      (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).toChartedSpace
     ∃ Qcharts : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
@@ -325,7 +325,7 @@ theorem exists_smooth_distinct_merge_atlas
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
         IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
-          (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+          (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
             (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ∞,
           ∀ x, diff x = H x := by
@@ -340,7 +340,7 @@ theorem exists_smooth_distinct_merge_atlas
   exact exists_smooth_distinct_merge_of_factor_representatives N endpoint chart hdisj s a hends
     b C C' H hL hR hu hb hbL hbR
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -350,7 +350,7 @@ section
 
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u v w
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -363,10 +363,10 @@ variable {V : Type v} {E : Type w}
 include hends in
 theorem pairwise_disjoint_survivorChart_of_mergeFlag
     (hb : Pairwise fun p q =>
-      Disjoint (flagMap (mergeFactor N endpoint chart s a)
+      Disjoint (PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-        (flagMap (mergeFactor N endpoint chart s a)
+        (PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)) :
     Pairwise fun p q => Disjoint ((b p).chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
@@ -391,7 +391,7 @@ theorem pairwise_disjoint_survivorChart_of_mergeFlag
           ((congrArg (fun z : E × Bool => endpoint z.1 z.2) hbase.symm).trans p.property.2)))
       | inr q => exact congrArg Sum.inr (Subtype.ext hbase)
   have heq (p) (x : (EuclideanSpace ℝ (Fin 3))) :
-      flagMap (mergeFactor N endpoint chart s a)
+      PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (f p) x = ⟨none,(b p).chart x⟩ := by
     cases p with
@@ -405,15 +405,15 @@ theorem pairwise_disjoint_survivorChart_of_mergeFlag
   rw [disjoint_left]
   rintro x ⟨y,hy,hyx⟩ ⟨z,hz,hzx⟩
   apply disjoint_left.mp (hb (show f p ≠ f q from fun h => hpq (hfinj h)))
-    (⟨y,hy,rfl⟩ : flagMap (mergeFactor N endpoint chart s a)
+    (⟨y,hy,rfl⟩ : PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (f p) y ∈
-      flagMap (mergeFactor N endpoint chart s a)
+      PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (f p) '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
   refine ⟨z,hz,?_⟩
   rw [heq,heq,hyx,hzx]
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -426,7 +426,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 variable {V : Type v} {E : Type w} [Finite E]
@@ -438,48 +438,48 @@ variable {V : Type v} {E : Type w} [Finite E]
 
 theorem exists_smooth_merge_homeomorph
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
+      Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     (hends : endpoint s false ≠ endpoint s true) :
-    ∃ b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s →
+    ∃ b : ThreeManifold.LFlag endpoint s ⊕ ThreeManifold.RFlag endpoint s →
       OrientedBallChart (mergeFactor N endpoint chart s a none).toClosedOrientedManifold,
       (∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-        ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
+        ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
             (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
           (b (Sum.inl p)).chart x = ConnectedSumQuotient.inl
             (chart s false).toBallChart (chart s true).toBallChart a.1.toHomeomorph
-            ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩) ∧
+            ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩) ∧
       (∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
-        ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
+        ∃ hx : (PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
             (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
           (b (Sum.inr p)).chart x = ConnectedSumQuotient.inr
             (chart s false).toBallChart (chart s true).toBallChart a.1.toHomeomorph
-            ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) ∧
+            ⟨(PairedBallGluing.remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) ∧
       ∃ hb : Pairwise fun p q =>
-        Disjoint (flagMap (mergeFactor N endpoint chart s a)
+        Disjoint (PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
-        (flagMap (mergeFactor N endpoint chart s a)
+        (PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2),
         ∃ H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
-          (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+          (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
             (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v),
-          (∀ x : PuncturedFactor N endpoint chart (endpoint s false),
+          (∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s false),
             ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
                 (H (Quot.mk _ ⟨endpoint s false, x⟩)) = Sum.inl y ∧
               y.val = ConnectedSumQuotient.inl (chart s false).toBallChart
                 (chart s true).toBallChart a.1.toHomeomorph
                 (selectedPuncturedFactorHomeomorph N endpoint chart s false hends x).val) ∧
-          (∀ x : PuncturedFactor N endpoint chart (endpoint s true),
+          (∀ x : PairedBallGluing.PuncturedFactor N endpoint chart (endpoint s true),
             ∃ y, mergePuncturedFactorHomeomorph N endpoint chart s a b hends
                 (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
               y.val = ConnectedSumQuotient.inr (chart s false).toBallChart
                 (chart s true).toBallChart a.1.toHomeomorph
                 (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val) ∧
           (∀ (v : {v // v ≠ endpoint s false ∧ v ≠ endpoint s true})
-            (x : PuncturedFactor N endpoint chart v.val),
+            (x : PairedBallGluing.PuncturedFactor N endpoint chart v.val),
             mergePuncturedFactorHomeomorph N endpoint chart s a b hends
               (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩) ∧
           (∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1),
@@ -490,17 +490,17 @@ theorem exists_smooth_merge_homeomorph
                   (fun e t => (mergeFlag N endpoint chart s a b e t).snd) hb e t z⟩) ∧
     ∃ C : (v : V) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-          ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
+          ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
       ∃ C' : (v : Option (PairedBallMerge.RemainingVertex endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (mergeFactor N endpoint chart s a v).Carrier |
           (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
-            ⋃ p, flagMap (mergeFactor N endpoint chart s a)
+            ⋃ p, PairedBallGluing.flagMap (mergeFactor N endpoint chart s a)
               (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
               (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1},
-    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PuncturedFactor N endpoint chart v) :=
+    let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3) (PairedBallGluing.PuncturedFactor N endpoint chart v) :=
       fun v => (C v).toChartedSpace
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-      (PuncturedFactor (mergeFactor N endpoint chart s a)
+      (PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
         (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) := fun v => (C' v).toChartedSpace
     ∃ Qcharts : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
@@ -509,7 +509,7 @@ theorem exists_smooth_merge_homeomorph
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
         IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
-          (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
+          (Σ v, PairedBallGluing.PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
             (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ∞,
           ∀ x, diff x = H x := by
@@ -518,7 +518,7 @@ theorem exists_smooth_merge_homeomorph
   have hbd := pairwise_disjoint_survivorChart_of_mergeFlag N endpoint chart s a hends b hb
   exact exists_smooth_distinct_merge_atlas N endpoint chart hdisj s a hends b H hL hR hu hbd hbL hbR
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 

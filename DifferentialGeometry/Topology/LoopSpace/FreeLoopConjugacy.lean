@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-namespace FreeLoop
+namespace LoopSpace
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -27,21 +27,21 @@ open Classical in
   Classical.choose (exists_basedCircle_free_homotopic x γ)
 
 theorem basedRepresentative_homotopic [PathConnectedSpace X] (γ : freeLoop X) (x : X) :
-    (FreeLoop.basedRepresentative γ x).val.Homotopic γ :=
+    (DifferentialGeometry.Topology.LoopSpace.basedRepresentative γ x).val.Homotopic γ :=
   Classical.choose_spec (exists_basedCircle_free_homotopic x γ)
 
 open Classical in
 @[expose] noncomputable def fundamentalGroupRepresentative [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) : FundamentalGroup X x :=
   FundamentalGroup.fromPath
-    (Path.Homotopic.Quotient.mk (circleToPath (FreeLoop.basedRepresentative γ x)))
+    (Path.Homotopic.Quotient.mk (circleToPath (DifferentialGeometry.Topology.LoopSpace.basedRepresentative γ x)))
 
 open Classical in
 @[expose] noncomputable def conjugacyClass [PathConnectedSpace X] (γ : freeLoop X) (x : X) :
     ConjClasses (FundamentalGroup X x) :=
-  ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x)
+  ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x)
 
-end FreeLoop
+end LoopSpace
 
 @[expose] def basedCircleFundamentalGroupClass {X : Type u} [TopologicalSpace X] {x : X}
     (γ : basedCircleLoop x) : FundamentalGroup X x :=
@@ -65,24 +65,24 @@ theorem isConj_circleToPath_of_freeHomotopic {X : Type u} [TopologicalSpace X] {
     _ = basedCircleFundamentalGroupClass δ := by
       rw [mul_assoc, mul_inv_cancel, mul_one]
 
-theorem FreeLoop.conjugacyClass_eq_mk_circleToPath
+theorem LoopSpace.conjugacyClass_eq_mk_circleToPath
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) (δ : basedCircleLoop x)
     (hδ : δ.val.Homotopic γ) :
-    FreeLoop.conjugacyClass γ x =
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x =
       ConjClasses.mk (basedCircleFundamentalGroupClass δ) := by
   apply ConjClasses.mk_eq_mk_iff_isConj.mpr
-  exact isConj_circleToPath_of_freeHomotopic (FreeLoop.basedRepresentative γ x) δ
-    ((FreeLoop.basedRepresentative_homotopic γ x).trans hδ.symm)
+  exact isConj_circleToPath_of_freeHomotopic (DifferentialGeometry.Topology.LoopSpace.basedRepresentative γ x) δ
+    ((DifferentialGeometry.Topology.LoopSpace.basedRepresentative_homotopic γ x).trans hδ.symm)
 
-theorem FreeLoop.conjugacyClass_eq_of_homotopic
+theorem LoopSpace.conjugacyClass_eq_of_homotopic
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     {γ δ : freeLoop X} (h : γ.Homotopic δ) (x : X) :
-    FreeLoop.conjugacyClass γ x = FreeLoop.conjugacyClass δ x := by
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x = DifferentialGeometry.Topology.LoopSpace.conjugacyClass δ x := by
   apply ConjClasses.mk_eq_mk_iff_isConj.mpr
-  exact isConj_circleToPath_of_freeHomotopic (FreeLoop.basedRepresentative γ x)
-    (FreeLoop.basedRepresentative δ x) ((FreeLoop.basedRepresentative_homotopic γ x).trans
-      (h.trans (FreeLoop.basedRepresentative_homotopic δ x).symm))
+  exact isConj_circleToPath_of_freeHomotopic (DifferentialGeometry.Topology.LoopSpace.basedRepresentative γ x)
+    (DifferentialGeometry.Topology.LoopSpace.basedRepresentative δ x) ((DifferentialGeometry.Topology.LoopSpace.basedRepresentative_homotopic γ x).trans
+      (h.trans (DifferentialGeometry.Topology.LoopSpace.basedRepresentative_homotopic δ x).symm))
 
 open Classical in
 @[expose] noncomputable def loopRepresentativeAlong
@@ -121,10 +121,10 @@ theorem loopRepresentativeAlong_isConj
   refine ⟨(connectorLoop q q')⁻¹, ?_⟩
   rw [loopRepresentativeAlong_connector q q' γ, MulAut.conj_apply]
 
-theorem FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong
+theorem LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     {x y : X} (q : Path x y) (γ : basedCircleLoop y) :
-    FreeLoop.conjugacyClass γ.val x = ConjClasses.mk (loopRepresentativeAlong q γ) := by
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x = ConjClasses.mk (loopRepresentativeAlong q γ) := by
   let p : Path x x := q.trans ((circleToPath γ).trans q.symm)
   let δ : basedCircleLoop x := basedPathCircleHomeomorph x p
   have hδ : δ.val.Homotopic γ.val := by
@@ -133,9 +133,9 @@ theorem FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong
     rw [show pathToCircle (circleToPath γ) = γ.val from
       congrArg Subtype.val ((basedPathCircleHomeomorph y).apply_symm_apply γ)]
   calc
-    FreeLoop.conjugacyClass γ.val x =
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x =
         ConjClasses.mk (basedCircleFundamentalGroupClass δ) :=
-      FreeLoop.conjugacyClass_eq_mk_circleToPath γ.val x δ hδ
+      DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_circleToPath γ.val x δ hδ
     _ = ConjClasses.mk (loopRepresentativeAlong q γ) := by
       congr 1
       rw [basedCircleFundamentalGroupClass,
@@ -176,20 +176,20 @@ theorem conjugacyClass_subset_or_disjoint_normal
 
 @[expose] def loopClassMeets {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) (N : Subgroup (FundamentalGroup X x)) : Prop :=
-  conjugacyClassMeets (FreeLoop.conjugacyClass γ x) N
+  conjugacyClassMeets (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x) N
 
 theorem loopClassMeets_iff_carrier_subset
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) (N : Subgroup (FundamentalGroup X x)) [N.Normal] :
     loopClassMeets γ x N ↔
-      (FreeLoop.conjugacyClass γ x).carrier ⊆ (N : Set _) := by
-  exact conjugacyClassMeets_iff_carrier_subset (FreeLoop.conjugacyClass γ x) N
+      (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x).carrier ⊆ (N : Set _) := by
+  exact conjugacyClassMeets_iff_carrier_subset (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x) N
 
 theorem loopConjugacyClass_subset_or_disjoint_normal
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) (N : Subgroup (FundamentalGroup X x)) [N.Normal] :
-    (FreeLoop.conjugacyClass γ x).carrier ⊆ (N : Set _) ∨
-      Disjoint (FreeLoop.conjugacyClass γ x).carrier (N : Set _) := by
-  exact conjugacyClass_subset_or_disjoint_normal (FreeLoop.conjugacyClass γ x) N
+    (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x).carrier ⊆ (N : Set _) ∨
+      Disjoint (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x).carrier (N : Set _) := by
+  exact conjugacyClass_subset_or_disjoint_normal (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x) N
 
 end DifferentialGeometry.Topology

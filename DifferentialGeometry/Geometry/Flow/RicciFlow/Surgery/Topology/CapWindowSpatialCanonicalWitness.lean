@@ -28,12 +28,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 namespace RetainedCoreHistory
 
-theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage.{u})
+theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧
     ∀ (Ctime Cgrad : ℝ≥0) (Dw θcap : ℝ), 0 < Dw → θcap < 1 →
@@ -53,11 +52,11 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore Ctime qcan t →
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dw θcap →
       qcan < Gk.flow.scalar t y →
-      (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v)) →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.metric t) ε Cs (max Cs (Cgrad : ℝ)) y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (Gk.flow.metric t) ε Cs (max Cs (Cgrad : ℝ)) y,
         W.capTubeHasNeckChart ε := by
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨Cw, hCw, hM4⟩ := exists_window_spatialCanonicalWitness_of_standard_close hε hε'
@@ -75,9 +74,9 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   obtain ⟨D, N, e, hrD, he, hwin⟩ := hM4 Θ (Dw + 1 + Λ * (L + 1)) hΘ1
   have hD : 0 < D := by linarith only [hDw, hrD, hΛL]
-  let : T2Space (standardCapWindow D) := instT2SpaceSubtype
-  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (standardCapWindow D) := inferInstance
-  let : ChartedSpace ThreeSpace (standardCapWindow D) := (standardCapWindow D).instChartedSpace
+  let : T2Space (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) := instT2SpaceSubtype
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) := inferInstance
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) := (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D).instChartedSpace
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ Ctime hΘ0 hΘ1
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridge D e eta hD he heta N
@@ -151,7 +150,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
           (mul_le_mul_of_nonneg_right (le_max_right Cw (Cgrad : ℝ)) hRpos)
           (Real.sqrt_nonneg _))
         (Real.sqrt_nonneg _))
-  have hlow := (hlower Q (standardCapWindow D) (S.metric T) T hTΘ z
+  have hlow := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTΘ z
     (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
   rw [metricScalarAt_restrictOpen] at hlow
   have hQ1 : 1 ≤ metricScalarAt (Q.val.metric T) z.val :=
@@ -161,17 +160,17 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     linarith only [hxD, hrD]
   obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.metric T)
     (fun v w =>
-      (hlower Q (standardCapWindow D) (S.metric T) T hTΘ v
+      (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTΘ v
         (fun i hi => ((hclose T hTmem).2 i hi v).le)).1 w)
-  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
+  have key : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.metric t)) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
     obtain ⟨W, hW⟩ := hwin Q T hT0 (hTθ.trans hθΘ) S hS3
       (fun τ hτ i hi v => (hclose τ hτ).1 i hi v) z (by rw [hzx]; linarith only [hxD, hΛL]) C2
       (le_max_left _ _) (by
-        change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-          |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
+        change ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+          |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
             C2 * metricScalarAt (S.metric T) z *
               Real.sqrt (metricScalarAt (S.metric T) z) *
               Real.sqrt ((S.metric T).inner z v v)
@@ -197,7 +196,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   rw [← hscale]
   exact
     ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
-      Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
         (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
 
 end RetainedCoreHistory

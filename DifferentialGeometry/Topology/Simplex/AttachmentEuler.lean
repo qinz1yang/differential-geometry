@@ -10,11 +10,11 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 open Convexity.StdSimplex
 
-namespace DifferentialGeometry.Simplex.Attachment
+namespace DifferentialGeometry.Simplex
 variable (k : Type) [Field k] {n : ℕ} {X P : TopCat.{0}}
   {g : TopCat.of (boundary (Fin (n + 1))) ⟶ X}
   {r : TopCat.of (coordinateSet ℝ (Fin (n + 1))) ⟶ P} {b : X ⟶ P}
-  (h : IsPushout boundaryι g r b)
+  (h : IsPushout Attachment.boundaryι g r b)
 include h
 
 private theorem finite_euler_of_attachment
@@ -30,20 +30,20 @@ private theorem finite_euler_of_attachment
     ⟨coordinateBarycenter, coordinateBarycenter.prop⟩
   have hD : DifferentialGeometry.Homology.finiteHomologyType k D :=
     DifferentialGeometry.Homology.finiteHomologyType_of_contractible k
-  let e : X ≃ₜ TopCat.of s := (DifferentialGeometry.TopCat.Pushout.isClosedEmbedding_inr h
-    isClosedEmbedding_boundaryι).isEmbedding.toHomeomorph
+  let e : X ≃ₜ TopCat.of s := (DifferentialGeometry.TopCat.isClosedEmbedding_inr h
+    Attachment.isClosedEmbedding_boundaryι).isEmbedding.toHomeomorph
   have hs : DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of s) := (DifferentialGeometry.Homology.finiteHomologyType_iff_of_homeomorph k e).mp hX
   have hCell := DifferentialGeometry.Homology.finiteHomologyType_relativeChainComplex D B k hB hD
   let q := cellRelativeChainMap R h
   have : QuasiIso q := quasiIso_cellRelativeChainMap R h
-  have hRel : DifferentialGeometry.HomologicalComplex.finiteHomologyType
+  have hRel : DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (DifferentialGeometry.Homology.relativeChainComplex P s R) :=
-    (DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso q).mp hCell
+    (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso q).mp hCell
   have hP : DifferentialGeometry.Homology.finiteHomologyType k P :=
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType_middle
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_middle
       (DifferentialGeometry.Homology.relativeShortComplex P s R)
       (DifferentialGeometry.Homology.relativeShortExact P s R) hs hRel
-  have he := DifferentialGeometry.HomologicalComplex.homologyEulerChar_eq_of_quasiIso q
+  have he := DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyEulerChar_eq_of_quasiIso q
   change DifferentialGeometry.Homology.relativeEulerChar D B k = DifferentialGeometry.Homology.relativeEulerChar P s k at he
   rw [DifferentialGeometry.Homology.relativeEulerChar_eq_sub D B k hB hD,
     DifferentialGeometry.Homology.relativeEulerChar_eq_sub P s k hs hP] at he
@@ -60,4 +60,4 @@ theorem eulerChar_attachment (hX : DifferentialGeometry.Homology.finiteHomologyT
     DifferentialGeometry.Homology.eulerChar k P = DifferentialGeometry.Homology.eulerChar k X + (-1 : ℤ)^n :=
   (finite_euler_of_attachment k h hX).2
 
-end DifferentialGeometry.Simplex.Attachment
+end DifferentialGeometry.Simplex

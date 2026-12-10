@@ -19,8 +19,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -39,7 +39,7 @@ variable [T2Space M] [CompactSpace M]
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 noncomputable def directionalDerivativeSmoothScalar
     (q : SmoothRiemannianMetric (halfSpaceModel n) M)

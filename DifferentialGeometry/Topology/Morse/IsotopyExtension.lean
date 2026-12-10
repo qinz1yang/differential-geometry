@@ -14,8 +14,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-open DifferentialGeometry.Topology.IndexOnePartner
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Handle.Partners
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
 noncomputable section
 

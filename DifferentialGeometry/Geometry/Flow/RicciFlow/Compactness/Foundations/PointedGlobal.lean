@@ -13,7 +13,6 @@ public import DifferentialGeometry.Topology.LocalHomeomorph.Global
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -21,8 +20,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
+
 
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -32,11 +31,11 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-namespace PointedCGHMaps
+
 
 theorem exists_source_univ
     {X : PointedFlowSeq.{u} (I := I)}
-    {P : PointedRiemannianManifold.{u} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u} (I := I)}
     {subseq : Nat -> Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq)
     (hcompact :
@@ -50,7 +49,7 @@ theorem exists_source_univ
 
 theorem target_univ
     {X : PointedFlowSeq.{u} (I := I)}
-    {P : PointedRiemannianManifold.{u} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u} (I := I)}
     {subseq : Nat -> Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (hcompact :
@@ -88,7 +87,7 @@ theorem target_univ
 
 noncomputable def globalDiffeomorph
     {X : PointedFlowSeq.{u} (I := I)}
-    {P : PointedRiemannianManifold.{u} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u} (I := I)}
     {subseq : Nat -> Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (hsource : Phi.source k = Set.univ)
@@ -121,6 +120,6 @@ noncomputable def globalDiffeomorph
       phi.toPartialEquiv.surjective_of_target_eq_univ htarget'⟩
   exact hlocal.diffeomorphOfBijective hbijective
 
-end PointedCGHMaps
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps

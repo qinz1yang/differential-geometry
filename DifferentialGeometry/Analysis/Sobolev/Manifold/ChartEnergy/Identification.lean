@@ -12,7 +12,7 @@ section
 open Set Filter MeasureTheory Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -93,7 +93,7 @@ theorem weakChartEnergyDensity_ae_eq_of_contMDiffOn
     apply Finset.sum_congr rfl
     intro j _
     rw [hL j]
-    exact pullbackMetricCoefficients_fderiv_symm g Φ hdU (hOT hxS.2) _ _
+    exact DifferentialGeometry.Geometry.pullbackMetricCoefficients_fderiv_symm g Φ hdU (hOT hxS.2) _ _
   rw [ae_restrict_iff' hΩ.measurableSet]
   have hh := (ae_restrict_iff' hS.measurableSet).mp hlocal
   filter_upwards [hh] with x hx hxΩ hxO
@@ -127,7 +127,7 @@ theorem chartPartitionEnergyDensity_ae_eq_of_contMDiffOn
   rw [← hvx]
   exact hρ i (subset_closure hix)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 

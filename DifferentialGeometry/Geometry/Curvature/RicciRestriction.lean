@@ -7,9 +7,9 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -42,9 +42,9 @@ theorem riemannOp_restrictOpen
       riemannOp (leviCivitaConnection g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
         (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  apply tangentFlatLinear_injective (I := I) g (x : M)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g (x : M)
   ext z
-  simp only [tangentFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   obtain ⟨q, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
   rw [inclusionTangentEquiv_apply]
   have h := metricRm04StandardAt_restrictOpen g U x u v w q
@@ -77,9 +77,9 @@ theorem ricciSharp_restrictOpen
     (x : U) (v : TangentSpace I x) :
     mfderiv I I (Subtype.val : U → M) x (ricciSharp (g.restrictOpen U) x v) =
       ricciSharp g (x : M) (mfderiv I I (Subtype.val : U → M) x v) := by
-  apply tangentFlatLinear_injective (I := I) g (x : M)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g (x : M)
   ext z
-  simp only [tangentFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   obtain ⟨w, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
   rw [inclusionTangentEquiv_apply, ← inner_restrictOpen, inner_ricciSharp, inner_ricciSharp]
   exact ricciTensor_restrictOpen g U x v w
@@ -88,12 +88,11 @@ end DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RicciIdentity DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open Set Function Filter Bundle Manifold DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold Topology ContDiff ENNReal
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.RicciRestriction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
@@ -115,7 +114,7 @@ theorem ricciTensor_restrictOpen
           (mfderiv I I (Subtype.val : U → M) x v)
           (mfderiv I I (Subtype.val : U → M) x w) := by
   classical
-  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := M) g (x : M)
+  obtain ⟨B, hB⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := M) g (x : M)
   let hdim : Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I (x : M)) := by
     rfl
   let Bf : Fin (Module.finrank ℝ E) → TangentSpace I (x : M) :=
@@ -239,7 +238,7 @@ theorem metricScalarAt_restrictOpen
     metricScalarAt (I := I) (M := U) (g.restrictOpen (I := I) U) x
       = metricScalarAt (I := I) (M := M) g (x : M) := by
   classical
-  obtain ⟨basisU, hONU⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := U)
+  obtain ⟨basisU, hONU⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := U)
     (g.restrictOpen (I := I) U) x
   let eM : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (x : M) :=
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).toLinearEquiv.trans
@@ -267,18 +266,18 @@ theorem metricScalarAt_restrictOpen
         exact (SmoothRiemannianMetric.restrictOpen_inner g U x
           (basisU i) (basisU j)).symm
       _ = _ := hONU i j
-  have hinvU : MetricInverseInBasis (I := I) (M := U)
+  have hinvU : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
       (g.restrictOpen (I := I) U) x basisU
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    change MetricInverseInBasis (I := I) (M := U)
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
       (g.restrictOpen (I := I) U) x basisU (fun a k => if a = k then 1 else 0)
-    exact DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (M := U)
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := U)
       (g.restrictOpen (I := I) U) basisU hONU
-  have hinvM : MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
+  have hinvM : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    change MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
       (fun a k => if a = k then 1 else 0)
-    exact DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (M := M) g basisM hONM
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := M) g basisM hONM
   rw [metricScalarAt_def, metricScalarAt_def,
     metricTracePair0SAt_eq_sum_basis (I := I) (M := U)
       (g.restrictOpen (I := I) U) basisU
@@ -349,5 +348,5 @@ theorem metricRm04_restrictOpen_eval
   rw [hLHS, hRHS]
   exact metricRm04StandardAt_restrictOpen (I := I) g U x (slots 0) (slots 1) (slots 2) (slots 3)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.RicciRestriction
 end

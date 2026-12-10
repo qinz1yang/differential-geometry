@@ -20,9 +20,9 @@ open DifferentialGeometry
 
 namespace DifferentialGeometry
 namespace Geometry
-namespace Riemannian
+namespace Metric
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -78,31 +78,31 @@ theorem arcLength_sq_le_curveEnergy (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hE : IntegrableOn (fun t => g.inner (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)) (Icc a b)) :
-    Variation.arcLength (I := I) g γ a b ^ 2 ≤ (b - a) * curveEnergy (I := I) g γ a b := by
+    Comparison.Variation.Curve.arcLength (I := I) g γ a b ^ 2 ≤ (b - a) * curveEnergy (I := I) g γ a b := by
   have h := arcLength_le_energy g hab hE
-  have hs := (sq_le_sq₀ (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+  have hs := (sq_le_sq₀ (show 0 ≤ Comparison.Variation.Curve.arcLength (I := I) g γ a b from
       intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
     (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).mpr h
   simpa only [mul_pow, Real.sq_sqrt (sub_nonneg.mpr hab),
     Real.sq_sqrt (curveEnergy_nonneg g hab)] using hs
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_toReal_le_arcLength (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
-    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ≤ Variation.arcLength (I := I) g γ a b := by
+    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ≤ Comparison.Variation.Curve.arcLength (I := I) g γ a b := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hbound := Geodesic.riemannianEDist_le_arcLength (I := I) g hab hγ
-    (fun t _ => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g (γ t)
+  have hbound := Comparison.Variation.Curve.riemannianEDist_le_arcLength (I := I) g hab hγ
+    (fun t _ => TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1))
   have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hbound
   have hreal := (ENNReal.toReal_le_toReal hfinite ENNReal.ofReal_ne_top).mpr hbound
   simpa only [riemannianEDistOf, ENNReal.toReal_ofReal
-    (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+    (show 0 ≤ Comparison.Variation.Curve.arcLength (I := I) g γ a b from
       intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))] using hreal
 
-end Riemannian
+end Metric
 end Geometry
 end DifferentialGeometry
 
@@ -113,7 +113,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -123,13 +123,13 @@ theorem riemannianEDistOf_toReal_sq_le_curveEnergy_of_mem_Icc
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b s t : ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    (riemannianEDistOf g (γ s) (γ t)).toReal ^ 2 ≤ (b - a) * curveEnergy g γ a b := by
-  have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn g hγ
+    (riemannianEDistOf g (γ s) (γ t)).toReal ^ 2 ≤ (b - a) * Comparison.curveEnergy g γ a b := by
+  have hE := Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn g hγ
   have hordered (u v : ℝ) (hu : u ∈ Icc a b) (hv : v ∈ Icc a b) (huv : u ≤ v) :
-      (riemannianEDistOf g (γ u) (γ v)).toReal ^ 2 ≤ (b - a) * curveEnergy g γ a b := by
+      (riemannianEDistOf g (γ u) (γ v)).toReal ^ 2 ≤ (b - a) * Comparison.curveEnergy g γ a b := by
     have hsub : Icc u v ⊆ Icc a b := Icc_subset_Icc hu.1 hv.2
     have hd := riemannianEDistOf_toReal_sq_le_curveEnergy g huv (hγ.mono hsub) (hE.mono_set hsub)
-    have hmono := curveEnergy_mono g hu.1 huv hv.2 hE
+    have hmono := Comparison.curveEnergy_mono g hu.1 huv hv.2 hE
     exact hd.trans ((mul_le_mul_of_nonneg_left hmono (sub_nonneg.mpr huv)).trans
       (mul_le_mul_of_nonneg_right (by linarith [hu.1, hv.2]) (curveEnergy_nonneg g (hu.1.trans hu.2))))
   rcases le_total s t with hst | hts
@@ -142,12 +142,12 @@ theorem riemannianEDistOf_ne_top_of_mem_Icc
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     riemannianEDistOf g (γ s) (γ t) ≠ ⊤ := by
-  have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn g hγ
+  have hE := Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn g hγ
   have hordered (u v : ℝ) (hu : u ∈ Icc a b) (hv : v ∈ Icc a b) (huv : u ≤ v) :
       riemannianEDistOf g (γ u) (γ v) ≠ ⊤ := by
     have hsub : Icc u v ⊆ Icc a b := Icc_subset_Icc hu.1 hv.2
     exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-      (edistOf_le_energy g huv (hγ.mono hsub) (hE.mono_set hsub))
+      (Comparison.edistOf_le_energy g huv (hγ.mono hsub) (hE.mono_set hsub))
   rcases le_total s t with hst | hts
   · exact hordered s t hs ht hst
   · rw [riemannianEDistOf_comm g (γ s) (γ t)]
@@ -159,7 +159,7 @@ theorem sq_le_curveEnergy_of_not_mapsTo_of_ball_subset
     (ht : t ∈ Icc a b) (hr : 0 ≤ r)
     (hball : riemannianBallOf g (γ t) r ⊆ U)
     (hexit : ¬ MapsTo γ (Icc a b) U) :
-    r ^ 2 ≤ (b - a) * curveEnergy g γ a b := by
+    r ^ 2 ≤ (b - a) * Comparison.curveEnergy g γ a b := by
   obtain ⟨s, hs, hsU⟩ : ∃ s ∈ Icc a b, γ s ∉ U := by
     simpa only [MapsTo, not_forall, exists_prop] using hexit
   have hfar : ENNReal.ofReal r ≤ riemannianEDistOf g (γ t) (γ s) := by
@@ -171,7 +171,7 @@ theorem sq_le_curveEnergy_of_not_mapsTo_of_ball_subset
   exact (pow_le_pow_left₀ hr hreal 2).trans
     (riemannianEDistOf_toReal_sq_le_curveEnergy_of_mem_Icc g hγ ht hs)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 

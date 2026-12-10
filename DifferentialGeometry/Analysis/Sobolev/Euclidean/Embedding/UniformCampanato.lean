@@ -392,7 +392,7 @@ theorem exists_uniform_local_holder_representative_of_scaled_dyadic_energy
     rw [Real.norm_eq_abs]
     exact (hwholder x hx y hy).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg (norm_nonneg _) _))
-  exact ⟨w, hwae, DifferentialGeometry.Analysis.continuousOn_of_norm_sub_le_rpow hH hα hbound,
+  exact ⟨w, hwae, DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hH hα hbound,
     hbound⟩
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

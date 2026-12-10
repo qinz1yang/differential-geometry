@@ -134,7 +134,7 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold.Attachment
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem radialCapBoundary_covers_sphere {L : ℝ} (hL : 0 < L)
@@ -153,39 +153,39 @@ variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, Injective (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 
-def finiteCapOpenInteriors : Set (FiniteCapQuotient hL hδ f hf hdisj) :=
-  finiteCapInclusion hL hδ f hf hdisj '' {x : IndexedCaps ι L | ‖x.2.val‖ < L}
+def finiteCapOpenInteriors : Set (Surgery.FiniteCapQuotient hL hδ f hf hdisj) :=
+  Surgery.finiteCapInclusion hL hδ f hf hdisj '' {x : Surgery.IndexedCaps ι L | ‖x.2.val‖ < L}
 
 theorem finiteCoreInclusion_range_eq_compl_openCaps :
-    range (finiteCoreInclusion hL hδ f hf hdisj) =
+    range (Surgery.finiteCoreInclusion hL hδ f hf hdisj) =
       (finiteCapOpenInteriors hL hδ f hf hdisj)ᶜ := by
   ext q
   constructor
   · intro hq
     rintro ⟨⟨b, x⟩, hx, he⟩
-    exact finiteCapInclusion_not_mem_core_of_norm_lt hL hδ f hf hdisj b x hx
+    exact Surgery.finiteCapInclusion_not_mem_core_of_norm_lt hL hδ f hf hdisj b x hx
       (he.symm ▸ hq)
   · intro hq
-    have hcover := eq_univ_iff_forall.mp (finiteCapQuotient_cover hL hδ f hf hdisj) q
+    have hcover := eq_univ_iff_forall.mp (Surgery.finiteCapQuotient_cover hL hδ f hf hdisj) q
     rcases hcover with ⟨⟨b, x⟩, rfl⟩ | hcore
     · have hnot : ¬ ‖x.val‖ < L := fun hx => hq ⟨⟨b, x⟩, hx, rfl⟩
       have hx : ‖x.val‖ = L := le_antisymm x.property (le_of_not_gt hnot)
       obtain ⟨y, rfl⟩ := radialCapBoundary_covers_sphere hL x hx
-      exact ⟨cuttingSphereAttachment hδ f hf hdisj ⟨b, y⟩,
-        (finiteCapQuotient_coherence hL hδ f hf hdisj ⟨b, y⟩).symm⟩
+      exact ⟨Surgery.cuttingSphereAttachment hδ f hf hdisj ⟨b, y⟩,
+        (Surgery.finiteCapQuotient_coherence hL hδ f hf hdisj ⟨b, y⟩).symm⟩
     · exact hcore
 
 def finiteCoreHomeomorphCapComplement [Finite ι] [TopologicalSpace M] [T2Space M]
     (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) :
-    cutCore f ≃ₜ ↥((finiteCapOpenInteriors hL hδ f (fun i => (ho i).injective) hdisj)ᶜ) := by
-  let j := finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj
+    Surgery.cutCore f ≃ₜ ↥((finiteCapOpenInteriors hL hδ f (fun i => (ho i).injective) hdisj)ᶜ) := by
+  let j := Surgery.finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj
   let U := (finiteCapOpenInteriors hL hδ f (fun i => (ho i).injective) hdisj)ᶜ
   have hr : range j = U := finiteCoreInclusion_range_eq_compl_openCaps hL hδ f
     (fun i => (ho i).injective) hdisj
-  have hm (p : cutCore f) : j p ∈ U := hr ▸ mem_range_self p
-  let F : cutCore f → U := fun p => ⟨j p, hm p⟩
+  have hm (p : Surgery.cutCore f) : j p ∈ U := hr ▸ mem_range_self p
+  let F : Surgery.cutCore f → U := fun p => ⟨j p, hm p⟩
   have he : _root_.Topology.IsEmbedding F :=
-    (isClosedEmbedding_finiteCoreInclusion hL hδ f ho hdisj).isEmbedding.codRestrict U hm
+    (Surgery.isClosedEmbedding_finiteCoreInclusion hL hδ f ho hdisj).isEmbedding.codRestrict U hm
   have hs : Surjective F := by
     intro q
     have hq : q.val ∈ range j := by
@@ -196,27 +196,27 @@ def finiteCoreHomeomorphCapComplement [Finite ι] [TopologicalSpace M] [T2Space 
   exact (Equiv.ofBijective F ⟨he.injective, hs⟩).toHomeomorphOfIsInducing he.isInducing
 
 theorem finiteCoreHomeomorphCapComplement_apply [Finite ι] [TopologicalSpace M] [T2Space M]
-    (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (p : cutCore f) :
+    (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (p : Surgery.cutCore f) :
     (finiteCoreHomeomorphCapComplement hL hδ f hdisj ho p).val =
-      finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj p := rfl
+      Surgery.finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj p := rfl
 
 def finiteCoreComponentHomeomorphCapComplement [Finite ι] [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M]
     (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-    (c : ConnectedComponents (cutCore f)) :
-    retainedCore f {c} ≃ₜ
+    (c : ConnectedComponents (Surgery.cutCore f)) :
+    Surgery.retainedCore f {c} ≃ₜ
       {q : ↥((finiteCapOpenInteriors hL hδ f (fun i => (ho i).injective) hdisj)ᶜ) //
-        finiteCapComponentLabel hL hδ f ho hdisj q.val = c} :=
+        Surgery.finiteCapComponentLabel hL hδ f ho hdisj q.val = c} :=
   (finiteCoreHomeomorphCapComplement hL hδ f hdisj ho).subtype (fun _ => Iff.rfl)
 
 theorem finiteCoreComponentHomeomorphCapComplement_apply
     [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
     (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-    (c : ConnectedComponents (cutCore f)) (p : retainedCore f {c}) :
+    (c : ConnectedComponents (Surgery.cutCore f)) (p : Surgery.retainedCore f {c}) :
     (finiteCoreComponentHomeomorphCapComplement hL hδ f hdisj ho c p).val.val =
-      finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj p.val := rfl
+      Surgery.finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj p.val := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
 end
 
@@ -229,9 +229,9 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
-abbrev CuttingSphereCollarSelection.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.CuttingSphereCollarSelection.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
   [LocallyPathConnectedSpace M] {precision : ι → ℝ}
 
@@ -240,16 +240,16 @@ theorem cuttingSphereTwoSidedCollar_component_eq (hδ : ∀ i, 0 < precision i)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
     (b : ι × Bool) (y : CuttingSphereCollarSelection.S2) (t : ℝ) (ht : t ≤ 0) :
-    ConnectedComponents.mk (⟨(cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t),
-      (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩ : cutCore f) =
-      cuttingSphereComponent hδ f hf hdisj b := by
-  let : LocallyPathConnectedSpace (cutCore f) :=
-    cutCore_locallyPathConnectedSpace hδ f hf hdisj
+    ConnectedComponents.mk (⟨(Surgery.cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t),
+      (Surgery.cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩ : Surgery.cutCore f) =
+      Surgery.cuttingSphereComponent hδ f hf hdisj b := by
+  let : LocallyPathConnectedSpace (Surgery.cutCore f) :=
+    Surgery.cutCore_locallyPathConnectedSpace hδ f hf hdisj
   let : ConnectedSpace (Iic (0 : ℝ)) := isConnected_iff_connectedSpace.mp isConnected_Iic
-  let c := cuttingSphereTwoSidedCollar hδ f hf b
-  let g : Iic (0 : ℝ) → cutCore f := fun u =>
+  let c := Surgery.cuttingSphereTwoSidedCollar hδ f hf b
+  let g : Iic (0 : ℝ) → Surgery.cutCore f := fun u =>
     ⟨c.toFun (y, u.val),
-      (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y u.val).mpr u.property⟩
+      (Surgery.cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y u.val).mpr u.property⟩
   have hg : Continuous g :=
     (c.isOpenEmbedding_toFun.continuous.comp
       (continuous_const.prodMk continuous_subtype_val)).subtype_mk _
@@ -257,37 +257,37 @@ theorem cuttingSphereTwoSidedCollar_component_eq (hδ : ∀ i, 0 < precision i)
       ConnectedComponents.mk (g ⟨0, (le_rfl : (0 : ℝ) ≤ 0)⟩) :=
     (ConnectedComponents.continuous_coe.comp hg).isConst_of_preconnectedSpace _ _
   have hz : g ⟨0, (le_rfl : (0 : ℝ) ≤ 0)⟩ =
-      cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ :=
+      Surgery.cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ :=
     Subtype.ext (c.zero_eq y)
   exact he.trans ((congrArg ConnectedComponents.mk hz).trans
-    (cuttingSphere_component_eq hδ f hf hdisj b y))
+    (Surgery.cuttingSphere_component_eq hδ f hf hdisj b y))
 
 theorem cuttingSphereTwoSidedCollar_mem_selected_iff (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (R : Set (ConnectedComponents (cutCore f))) (b : ι × Bool) (y : CuttingSphereCollarSelection.S2) (t : ℝ) :
-    (cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) ∈
-      (Subtype.val : cutCore f → M) '' retainedCore f R ↔
-        t ≤ 0 ∧ cuttingSphereComponent hδ f hf hdisj b ∈ R := by
+    (R : Set (ConnectedComponents (Surgery.cutCore f))) (b : ι × Bool) (y : CuttingSphereCollarSelection.S2) (t : ℝ) :
+    (Surgery.cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) ∈
+      (Subtype.val : Surgery.cutCore f → M) '' Surgery.retainedCore f R ↔
+        t ≤ 0 ∧ Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R := by
   constructor
   · rintro ⟨p, hp, he⟩
     have ht : t ≤ 0 :=
-      (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mp (he ▸ p.property)
+      (Surgery.cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mp (he ▸ p.property)
     refine ⟨ht, ?_⟩
     have hlabel := cuttingSphereTwoSidedCollar_component_eq hδ f hf hdisj b y t ht
-    have hpoint : p = ⟨(cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t),
-        (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩ :=
+    have hpoint : p = ⟨(Surgery.cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t),
+        (Surgery.cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩ :=
       Subtype.ext he
     change ConnectedComponents.mk p ∈ R at hp
     rwa [hpoint, hlabel] at hp
   · rintro ⟨ht, hb⟩
-    refine ⟨⟨_, (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩,
+    refine ⟨⟨_, (Surgery.cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩,
       ?_, rfl⟩
     change ConnectedComponents.mk _ ∈ R
     rwa [cuttingSphereTwoSidedCollar_component_eq hδ f hf hdisj b y t ht]
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
 end
 
@@ -300,66 +300,66 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
-abbrev SelectedCoreBoundaryCollar.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.SelectedCoreBoundaryCollar.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
   [LocallyPathConnectedSpace M] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 
-abbrev SelectedCuttingSpheres (R : Set (ConnectedComponents (cutCore f))) :=
-  Σ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (b, SelectedCoreBoundaryCollar.S2).2
+abbrev SelectedCuttingSpheres (R : Set (ConnectedComponents (Surgery.cutCore f))) :=
+  Σ b : {b : ι × Bool // Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R}, (b, SelectedCoreBoundaryCollar.S2).2
 
-def selectedCuttingSphereMap (R : Set (ConnectedComponents (cutCore f))) :
+def selectedCuttingSphereMap (R : Set (ConnectedComponents (Surgery.cutCore f))) :
     SelectedCuttingSpheres hδ f hf hdisj R → M :=
-  fun p => cuttingSphereMap hδ f ⟨p.1.val, p.2⟩
+  fun p => Surgery.cuttingSphereMap hδ f ⟨p.1.val, p.2⟩
 
 theorem frontier_selectedCore_subset_sphere_range
-    (R : Set (ConnectedComponents (cutCore f))) :
-    frontier ((Subtype.val : cutCore f → M) '' retainedCore f R) ⊆
+    (R : Set (ConnectedComponents (Surgery.cutCore f))) :
+    frontier ((Subtype.val : Surgery.cutCore f → M) '' Surgery.retainedCore f R) ⊆
       range (selectedCuttingSphereMap hδ f hf hdisj R) := by
   intro x hx
   have h := DifferentialGeometry.Topology.frontier_subtype_image_subset_of_isClopen
-    (isClosed_cutCore f hf) (isClopen_retained_discardedCore hδ f hf hdisj R).1 hx
-  have hfront : x ∈ range (cuttingSphereMap hδ f) := by
-    rw [range_cuttingSphereMap, ← frontier_cutCore hδ f hf hdisj]
+    (Surgery.isClosed_cutCore f hf) (Surgery.isClopen_retained_discardedCore hδ f hf hdisj R).1 hx
+  have hfront : x ∈ range (Surgery.cuttingSphereMap hδ f) := by
+    rw [Surgery.range_cuttingSphereMap, ← Surgery.frontier_cutCore hδ f hf hdisj]
     exact h.1
   obtain ⟨⟨b, y⟩, he⟩ := hfront
   obtain ⟨p, hp, hpv⟩ := h.2
-  have hp' : p = cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ :=
+  have hp' : p = Surgery.cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ :=
     Subtype.ext (hpv.trans he.symm)
-  have hb : cuttingSphereComponent hδ f hf hdisj b ∈ R :=
-    (cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y).mp (hp' ▸ hp)
+  have hb : Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R :=
+    (Surgery.cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y).mp (hp' ▸ hp)
   exact ⟨⟨⟨b, hb⟩, y⟩, he⟩
 
-def selectedCoreBoundaryCollar (R : Set (ConnectedComponents (cutCore f))) :
-    TwoSidedCollar (selectedCuttingSphereMap hδ f hf hdisj R) :=
-  TwoSidedCollar.sigma
-    (fun b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} =>
-      cuttingSphereTwoSidedCollar hδ f hf b.val)
+def selectedCoreBoundaryCollar (R : Set (ConnectedComponents (Surgery.cutCore f))) :
+    VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (selectedCuttingSphereMap hδ f hf hdisj R) :=
+  VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.sigma
+    (fun b : {b : ι × Bool // Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R} =>
+      Surgery.cuttingSphereTwoSidedCollar hδ f hf b.val)
     (fun b c h => by
       have hbc : b.val ≠ c.val := fun he => h (Subtype.ext he)
-      exact pairwise_disjoint_cuttingSphereTwoSidedCollars hδ f hf hdisj hbc)
+      exact Surgery.pairwise_disjoint_cuttingSphereTwoSidedCollars hδ f hf hdisj hbc)
 
 omit [Finite ι] [T2Space M] [LocallyPathConnectedSpace M] in
-theorem selectedCoreBoundaryCollar_apply (R : Set (ConnectedComponents (cutCore f)))
-    (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R})
+theorem selectedCoreBoundaryCollar_apply (R : Set (ConnectedComponents (Surgery.cutCore f)))
+    (b : {b : ι × Bool // Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R})
     (y : SelectedCoreBoundaryCollar.S2) (t : ℝ) :
     (selectedCoreBoundaryCollar hδ f hf hdisj R).toFun (⟨b, y⟩, t) =
-      (cuttingSphereTwoSidedCollar hδ f hf b.val).toFun (y, t) := rfl
+      (Surgery.cuttingSphereTwoSidedCollar hδ f hf b.val).toFun (y, t) := rfl
 
-theorem selectedCoreBoundaryCollar_mem_iff (R : Set (ConnectedComponents (cutCore f)))
+theorem selectedCoreBoundaryCollar_mem_iff (R : Set (ConnectedComponents (Surgery.cutCore f)))
     (p : SelectedCuttingSpheres hδ f hf hdisj R × ℝ) :
     (selectedCoreBoundaryCollar hδ f hf hdisj R).toFun p ∈
-      (Subtype.val : cutCore f → M) '' retainedCore f R ↔ p.2 ≤ 0 := by
+      (Subtype.val : Surgery.cutCore f → M) '' Surgery.retainedCore f R ↔ p.2 ≤ 0 := by
   rcases p with ⟨⟨b, y⟩, t⟩
   rw [selectedCoreBoundaryCollar_apply hδ f hf hdisj R b y t,
     cuttingSphereTwoSidedCollar_mem_selected_iff hδ f hf hdisj R b.val y t]
   exact and_iff_left b.property
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
 end
 
@@ -373,7 +373,7 @@ open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
 private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
@@ -383,10 +383,10 @@ variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (preci
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 
 omit [Finite ι] [T2Space M] [LocallyPathConnectedSpace M] in
-private theorem selectedSphere_paths_thin (R : Set (ConnectedComponents (cutCore f)))
+private theorem selectedSphere_paths_thin (R : Set (ConnectedComponents (Surgery.cutCore f)))
     (x y : SelectedCuttingSpheres hδ f hf hdisj R) :
     Subsingleton (Path.Homotopic.Quotient x y) := by
-  let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
+  let B := {b : ι × Bool // Surgery.cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let : TopologicalSpace B := ⊥
   let : DiscreteTopology B := ⟨rfl⟩
   let : SimplyConnectedSpace S2 :=
@@ -402,28 +402,28 @@ private theorem selectedSphere_paths_thin (R : Set (ConnectedComponents (cutCore
     DifferentialGeometry.Topology.subsingleton_pathHomotopicQuotient_of_totallyDisconnected
     (fun x y => inferInstance)
 
-def retainedCoreAmbientInclusion (R : Set (ConnectedComponents (cutCore f))) :
-    C(retainedCore f R, M) :=
+def retainedCoreAmbientInclusion (R : Set (ConnectedComponents (Surgery.cutCore f))) :
+    C(Surgery.retainedCore f R, M) :=
   ⟨fun p => p.val.val, continuous_subtype_val.comp continuous_subtype_val⟩
 
 include hδ hf hdisj in
 theorem injective_fundamentalGroup_retainedCoreAmbientInclusion
-    (c : ConnectedComponents (cutCore f)) (x : retainedCore f {c}) :
+    (c : ConnectedComponents (Surgery.cutCore f)) (x : Surgery.retainedCore f {c}) :
     Injective (FundamentalGroup.map (retainedCoreAmbientInclusion f {c}) x) := by
-  let K : Set M := (Subtype.val : cutCore f → M) '' retainedCore f {c}
-  let e : retainedCore f {c} ≃ₜ K :=
-    _root_.Topology.IsEmbedding.subtypeVal.homeomorphImage (retainedCore f {c})
-  let : PathConnectedSpace (retainedCore f {c}) :=
-    retainedCore_singleton_pathConnectedSpace hδ f hdisj hf c
+  let K : Set M := (Subtype.val : Surgery.cutCore f → M) '' Surgery.retainedCore f {c}
+  let e : Surgery.retainedCore f {c} ≃ₜ K :=
+    _root_.Topology.IsEmbedding.subtypeVal.homeomorphImage (Surgery.retainedCore f {c})
+  let : PathConnectedSpace (Surgery.retainedCore f {c}) :=
+    Surgery.retainedCore_singleton_pathConnectedSpace hδ f hdisj hf c
   let : PathConnectedSpace K := e.pathConnectedSpace
   let d := selectedCoreBoundaryCollar hδ f hf hdisj {c}
   have hi := d.injective_fundamentalGroup_map_domain
-    (isClosed_retainedCore_ambient hδ f hf hdisj {c})
+    (Surgery.isClosed_retainedCore_ambient hδ f hf hdisj {c})
     (frontier_selectedCore_subset_sphere_range hδ f hf hdisj {c})
     (selectedCoreBoundaryCollar_mem_iff hδ f hf hdisj {c})
     (selectedSphere_paths_thin hδ f hf hdisj {c}) (e x)
-  let emap : C(retainedCore f {c}, K) := e
-  let einv : C(K, retainedCore f {c}) := e.symm
+  let emap : C(Surgery.retainedCore f {c}, K) := e
+  let einv : C(K, Surgery.retainedCore f {c}) := e.symm
   have he := DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_leftInverse
     emap einv e.left_inv x
   intro p q hpq
@@ -435,7 +435,7 @@ theorem injective_fundamentalGroup_retainedCoreAmbientInclusion
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
   exact congrArg CategoryTheory.End.asHom hpq
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective.Surgery
 
 end
 
@@ -449,7 +449,7 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ContinuousMap
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 def cutCapTubeCoordinate (z : bufferedCylinder 1) :
@@ -582,12 +582,12 @@ theorem cutCapCoreComponentAmbient_injective (T : SphericalTubeSystem M)
   let g : C(retainedCore (cutCapPortBufferedMap T)
       {ConnectedComponents.mk (cutCapCoreHomeomorph T x)}, connectedComponent x) := e.symm
   have he := injective_fundamentalGroup_map_of_leftInverse f g e.left_inv y
-  have hi := injective_fundamentalGroup_retainedCoreAmbientInclusion
+  have hi := CutCapPortInjective.Surgery.injective_fundamentalGroup_retainedCoreAmbientInclusion
     (fun a : T.Index => (by norm_num : (0 : ℝ) < 1)) (cutCapPortBufferedMap T)
     (cutCapPortBufferedMap_isOpenEmbedding T) (cutCapPortBufferedMap_disjoint T)
     (ConnectedComponents.mk (cutCapCoreHomeomorph T x)) (f y)
   have hcomp : cutCapCoreComponentAmbient T x =
-      (retainedCoreAmbientInclusion (cutCapPortBufferedMap T)
+      (CutCapPortInjective.Surgery.retainedCoreAmbientInclusion (cutCapPortBufferedMap T)
         {ConnectedComponents.mk (cutCapCoreHomeomorph T x)}).comp f := by
     ext z
     exact (cutCapCoreHomeomorph_val T z.val).symm
@@ -597,7 +597,7 @@ theorem cutCapCoreComponentAmbient_injective (T : SphericalTubeSystem M)
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 def cutCapPortCoreLift (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) :
     C(Torus, X.tubes.core) := by
   have hmem (t : Torus) : G.seamTorus j t ∈ X.tubes.core := by
@@ -610,7 +610,7 @@ def cutCapPortCoreLift (X : SphericalCutCapTransition Q.toClosedOrientedManifold
   exact ⟨fun t => ⟨G.seamTorus j t, hmem t⟩, (G.seamTorus j).continuous.subtype_mk hmem⟩
 
 def cutCapPortComponentLift (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) (t₀ : Torus) :
     C(Torus, connectedComponent (cutCapPortCoreLift X G j havoid t₀)) :=
   ⟨fun t => ⟨cutCapPortCoreLift X G j havoid t,
@@ -619,7 +619,7 @@ def cutCapPortComponentLift (X : SphericalCutCapTransition Q.toClosedOrientedMan
     (cutCapPortCoreLift X G j havoid).continuous.subtype_mk _⟩
 
 def cutCapPortCappedMap (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) (t₀ : Torus) :
     C(Torus, (X.capped.component (ConnectedComponents.mk
       (X.capping.coreInclusion (cutCapPortCoreLift X G j havoid t₀)))).Carrier) :=
@@ -630,7 +630,7 @@ def cutCapPortCappedMap (X : SphericalCutCapTransition Q.toClosedOrientedManifol
 
 theorem cutCapPortComponentLift_ambient
     (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) (t₀ : Torus) :
     (cutCapCoreComponentAmbient X.tubes (cutCapPortCoreLift X G j havoid t₀)).comp
       (cutCapPortComponentLift X G j havoid t₀) = G.seamTorus j :=
@@ -638,7 +638,7 @@ theorem cutCapPortComponentLift_ambient
 
 theorem cutCapPortCappedMap_inclusion
     (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) (t₀ : Torus) :
     (⟨Subtype.val, continuous_subtype_val⟩ :
       C((X.capped.component (ConnectedComponents.mk
@@ -651,7 +651,7 @@ theorem cutCapPortCappedMap_inclusion
 
 theorem cutCapPortInjective_iff
     (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion) (t₀ : Torus) :
     Injective (FundamentalGroup.map (G.seamTorus j) t₀) ↔
       Injective (FundamentalGroup.map (cutCapPortCappedMap X G j havoid t₀) t₀) := by
@@ -677,4 +677,4 @@ theorem cutCapPortInjective_iff
       exact h (congrArg (FundamentalGroup.map κ (i t₀)) hab)
     exact ha.comp hi
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

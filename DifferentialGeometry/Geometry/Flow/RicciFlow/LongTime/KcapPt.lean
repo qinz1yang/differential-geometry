@@ -5,24 +5,21 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 def kcapPt (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -39,13 +36,13 @@ def kcapPt (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
           ∀ z ∈ riemannianBallOf s.metric y (A / Real.sqrt (metricScalarAt s.metric y)),
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
-    (Dcap : ℝ → ℝ) (hD : ∀ A : ℝ, StandardCap.transitionEnd < Dcap A) :
+    (Dcap : ℝ → ℝ) (hD : ∀ A : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap A) :
     ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop :=
   fun A s y =>
     if hA : 0 < A then
@@ -66,7 +63,7 @@ def kcapPt (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl y)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow p.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap A + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
                 θ * (((records j hj).static b).neck.scale)⁻¹)
@@ -74,7 +71,7 @@ def kcapPt (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
 
 theorem hcap_of_Kcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -91,13 +88,13 @@ theorem hcap_of_Kcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
           ∀ z ∈ riemannianBallOf s.metric y (A / Real.sqrt (metricScalarAt s.metric y)),
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
-    (Dcap : ℝ → ℝ) (hD : ∀ A : ℝ, StandardCap.transitionEnd < Dcap A) :
+    (Dcap : ℝ → ℝ) (hD : ∀ A : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap A) :
     ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
         (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric y →

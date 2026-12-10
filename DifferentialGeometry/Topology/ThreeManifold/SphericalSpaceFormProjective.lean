@@ -27,7 +27,7 @@ private theorem antipodalIsometry_inv : antipodalIsometry⁻¹ = antipodalIsomet
   exact antipodalIsometry_mul_self
 
 private theorem antipodalIsometry_fixed_point_free (x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
-    DifferentialGeometry.Geometry.sphereDiffeo (n := 3) antipodalIsometry x ≠ x := by
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) antipodalIsometry x ≠ x := by
   intro h
   have hx : -(x : (EuclideanSpace ℝ (Fin 4))) = (x : (EuclideanSpace ℝ (Fin 4))) := by
     have hval := congrArg (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) => (z : (EuclideanSpace ℝ (Fin 4)))) h
@@ -72,7 +72,7 @@ noncomputable def antipodal : SphericalSpaceFormGroup where
     intro γ
     rcases γ.2 with h | h
     · rw [h]
-      exact DifferentialGeometry.Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _
         (by
           change LinearMap.det (1 : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) = 1
           exact LinearMap.det_id)

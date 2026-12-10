@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -22,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -70,7 +69,7 @@ theorem zsp_radial_facts (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o 
 
 def zeroBlockRadialFunctional (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
   ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ •
     ((EuclideanSpace.proj (0 : Fin 2)).comp
         (blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inr (.inl k))))) -
@@ -79,7 +78,7 @@ def zeroBlockRadialFunctional (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ 
 theorem zeroBlockRadialFunctional_apply
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     zeroBlockRadialFunctional L Z k y = ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       (((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
         2 / 5 * (y (.inr (.inr (.inr (.inl k))))).snd) := by
@@ -88,7 +87,7 @@ theorem zeroBlockRadialFunctional_apply
 theorem abs_zeroBlockRadialFunctional_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     |zeroBlockRadialFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       ‖y (.inr (.inr (.inr (.inl k))))‖ ∧
     |zeroBlockRadialFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
@@ -129,7 +128,7 @@ theorem zeroBlockRadialFunctional_globalMap
 theorem zsp_q_close
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
@@ -153,9 +152,9 @@ theorem zsp_q_close
 theorem zsp_q_deriv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {Hd : ℝ} (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p), ‖mvfderiv 𝓘(ℝ, E3) f p W -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W‖ ≤ Hd * Real.sqrt (g.inner p W W))
     {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
@@ -200,9 +199,9 @@ theorem zsp_q_deriv
 theorem zsp_level_transversal
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -326,8 +325,8 @@ theorem contMDiff_zspH0 (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o �
 theorem contMDiff_zspK
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f) :
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun z =>
       zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
         (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
@@ -362,7 +361,7 @@ theorem contMDiff_zspK
 
 def zspDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
   ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
     {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
@@ -372,7 +371,7 @@ def zspDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
 
 def zspFace (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
   {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
       (f p (.inr (.inr (.inr (.inl k))))).snd ∧
     ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
@@ -404,7 +403,7 @@ private theorem zsp_sublevel_convex_lt {x y a t : ℝ}
 theorem zsp_sublevel_eq
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) (he : e < 1 / 40) :
@@ -565,9 +564,9 @@ theorem zsp_sublevel_eq
 theorem exists_zero_domain_diffeomorphism
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -690,7 +689,7 @@ theorem exists_zero_domain_diffeomorphism
 theorem zsp_band_marker
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
@@ -709,9 +708,9 @@ theorem zsp_band_marker
 theorem zsp_q_grad_pos
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {Hd : ℝ} (hHd : Hd < 1 / 100) (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
       ‖mvfderiv 𝓘(ℝ, E3) f p W - mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W))
@@ -748,9 +747,9 @@ theorem zsp_q_grad_pos
 theorem zsp_defining
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <

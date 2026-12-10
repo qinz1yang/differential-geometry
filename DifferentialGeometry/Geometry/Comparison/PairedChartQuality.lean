@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def pairedChartQuality (n k : ℕ) : ℝ :=
   200 ^ k / (400 * ((n : ℝ) + 1) * 200 ^ (n + 1))
@@ -59,14 +59,14 @@ theorem pairedChartQuality_eq_reciprocal (n : ℕ) {k : ℕ} (hk : k ≤ n + 1) 
   rw [hp]
   field_simp
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 section
 
 set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def pairedChartDistortion (n : ℕ) : ℝ :=
   max (sqrt n) ((100 * Real.pi / pairedChartQuality n 1) ^ 2)
@@ -95,7 +95,7 @@ theorem inverse_pairedChartDistortion_le_quality {n k : ℕ} (hk : 1 ≤ k) :
   exact h.trans (pow_le_pow_left₀ (by positivity)
     (div_le_div_of_nonneg_right hmono hpi.le) 2)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 section
 
@@ -104,7 +104,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -183,5 +183,5 @@ theorem exists_distance_chart_of_scaled_quality_in_open_set
     ((ball_subset_ball (show r ≤ R by linarith)).trans hRV).trans hVO, U, hU, e, he, hlo, ?_⟩
   simpa only [Fintype.card_fin] using hLip
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

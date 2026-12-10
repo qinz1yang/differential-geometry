@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def cylinderArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (H : ℝ × loopCircle → M) : ℝ :=
   riemannianArea g (cylinderLift H) unitSquare
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
 theorem cylinderLift_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {H : ℝ × loopCircle → M} {K : ℝ≥0}

@@ -20,7 +20,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -30,12 +29,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def metricBasis (g : SmoothRiemannianMetric I M) (p : M) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I p) := by
-  exact (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g p).choose
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g p).choose
 
 private theorem metricBasis_inner (g : SmoothRiemannianMetric I M) (p : M)
     (i j : Fin (Module.finrank ℝ E)) :
     g.inner p (metricBasis g p i) (metricBasis g p j) = if i = j then 1 else 0 :=
-  (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g p).choose_spec i j
+  (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g p).choose_spec i j
 
 def metricEuclideanFrame (g : SmoothRiemannianMetric I M) (p : M) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃L[ℝ] TangentSpace I p :=

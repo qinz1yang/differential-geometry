@@ -14,24 +14,23 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
 
 variable [T2Space M]
 
 variable [SigmaCompactSpace M]
 
 theorem domain_eq_component_of_posOrRound {η C1 C2 : ℝ} {p : M}
-    (W : SpatialCanonicalWitness g η C1 C2 p)
-    (h : (∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) :
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 p)
+    (h : (∃ wh d sc, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R) :
     W.domain.carrier = connectedComponent p := by
   rcases h with ⟨wh, -, -, -⟩ | ⟨wh, -, -⟩ <;> exact wh
 
@@ -57,12 +56,12 @@ private theorem real_contra_CXHB2 {eps C1 s t a b : ℝ} (heps : 0 < eps) (heps'
   nlinarith
 
 theorem disjoint_slab_of_wholeComponent {η C1 C2 eps : ℝ} {p x : M}
-    (W : SpatialCanonicalWitness g η C1 C2 p) (hwhole : W.domain.carrier = connectedComponent p)
-    (nk : SpatialNeck g eps x) (hsmall : eps * (10 * C1 * Real.sqrt C2) ≤ 1) :
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 p) (hwhole : W.domain.carrier = connectedComponent p)
+    (nk : Neck.SpatialNeck g eps x) (hsmall : eps * (10 * C1 * Real.sqrt C2) ≤ 1) :
     Disjoint (connectedComponent p) (nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) := by
   rw [Set.disjoint_left]
   intro w hwp hw
-  have hsub := slab_subset_component nk hw hwp
+  have hsub := Neck.slab_subset_component nk hw hwp
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
   have hx : x ∈ W.domain.carrier := by
     rw [hwhole]
@@ -97,7 +96,7 @@ theorem disjoint_slab_of_wholeComponent {η C1 C2 eps : ℝ} {p x : M}
       _ = ENNReal.ofReal (4 * W.radius) := by
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
           ring_nf
-  have hlow := (edist_far_lower nk).trans_lt hxy
+  have hlow := (Neck.edist_far_lower nk).trans_lt hxy
   rw [ENNReal.ofReal_lt_ofReal_iff (by positivity)] at hlow
   have hrad : 4 * W.radius ≤ 4 * (C1 / Real.sqrt (metricScalarAt g p)) := by
     linarith [W.radius_upper]
@@ -108,4 +107,4 @@ theorem disjoint_slab_of_wholeComponent {η C1 C2 eps : ℝ} {p x : M}
   exact real_contra_CXHB2 nk.eps_pos nk.eps_small (Real.sqrt_pos.mpr hRx)
     (Real.sqrt_pos.mpr hRp) hC1 hxs rfl hsmall (hlow.trans_le hrad)
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime

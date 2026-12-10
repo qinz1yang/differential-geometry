@@ -14,8 +14,8 @@ noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,10 +23,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Binding
 
@@ -37,11 +37,11 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
 omit [ConnectedSpace W.Carrier] in
 theorem contMDiff_comp_val {ρ : W.Carrier → ℝ} (hρ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : W.pieceInterior ⊤ => ρ x) :=
-  hρ.comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
+  hρ.comp (Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
 theorem lipschitzWith_comp_val_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     {ρ : W.Carrier → ℝ} {Λ : ℝ}
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) :
     @LipschitzWith (W.pieceInterior ⊤) ℝ (inducedMetricSpace ĝ).toPseudoEMetricSpace _
@@ -50,11 +50,11 @@ theorem lipschitzWith_comp_val_completion
   have : Nonempty (W.pieceInterior ⊤) := ⟨x⟩
   rw [edist_dist, Real.dist_eq]
   exact (hlip x y).trans (mul_le_mul' (le_of_eq rfl)
-    (riemannianEDistOf_val_le_completion W g ĝ hle x y))
+    (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle x y))
 
 theorem ofReal_ten_lt_of_near
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (v z : W.pieceInterior ⊤) {ρv V m n : ℝ} (hρv : 0 < ρv) (hV : 0 ≤ V) (hm : 0 < m)
     (hVn : 13 * V ≤ m * n)
     (hbcp : n * (distanceToBoundary W g v).toReal / ((distanceToBoundary W g v).toReal + 3) <
@@ -79,7 +79,7 @@ theorem ofReal_ten_lt_of_near
       nlinarith [mul_le_mul_of_nonneg_right hVn hρv.le]
     have h2 : m * (n * ρv) < m * 13 := mul_lt_mul_of_pos_left hnρ hm
     nlinarith [hV0]
-  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
+  have hdist := (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   let em : PseudoEMetricSpace W.Carrier := (inducedEMetricSpace g).toPseudoEMetricSpace
   have hbd (x : W.Carrier) :
       @Metric.infEDist W.Carrier em x (W.model.boundary W.Carrier) =
@@ -105,7 +105,7 @@ theorem ofReal_ten_lt_of_near
 
 theorem margin_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔ : 0 ≤ Δ) (hΔn : 13 * Δ ≤ 10 * n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -116,7 +116,7 @@ theorem margin_completion
         a ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := by
   let _ := inducedMetricSpace ĝ
   intro p hp a hap
-  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary W g a
+  obtain ⟨s, hs, hsD⟩ := DifferentialGeometry.Geometry.Boundary.exists_pos_ofReal_le_distanceToBoundary W g a
   have hDa : 0 < distanceToBoundary W g a := (ENNReal.ofReal_pos.mpr hs).trans_le hsD
   have hvz : riemannianEDistOf ĝ a p < ENNReal.ofReal (Δ * ρ a) := by
     rw [inducedMetricSpace_hmetric ĝ a p]
@@ -152,12 +152,12 @@ theorem sectional_of_normalized_buffer {p : W.Carrier} {r n L : ℝ} (hr : 0 < r
 
 theorem regional_point_data
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 5 < distanceToBoundary W g q)
     {r n v Lbig : ℝ} (hr : 0 < r) {K : ℕ} {Aprof : ℝ → ℝ}
     (hbcp : n * (distanceToBoundary W g q).toReal / ((distanceToBoundary W g q).toReal + 3) <
       (distanceToBoundary W g q).toReal / r)
-    (hvol : v ≤ (ballVolume g q.val r).toReal / r ^ 3)
+    (hvol : v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q.val r).toReal / r ^ 3)
     (hsec : ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val (n / 4),
       SectionalBoundedBelowAt (normalizedCenterMetric g r hr) y (-((n / 4) ^ 2)⁻¹))
     (hder : ∀ R, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
@@ -167,7 +167,7 @@ theorem regional_point_data
     (∀ L, 0 < L → L ≤ Lbig →
       ∀ y ∈ @Metric.ball _ (inducedMetricSpace ĝ).toPseudoMetricSpace q (L * r),
         SectionalBoundedBelowAt ĝ y (-((L * r) ^ 2)⁻¹)) ∧
-    v ≤ (ballVolume (normalizedCenterMetric ĝ r hr) q 1).toReal ∧
+    v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric ĝ r hr) q 1).toReal ∧
     (∀ R, 0 < R → R ≤ Lbig → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ r hr) q R,
         curvatureDerivativeNorm (normalizedCenterMetric ĝ r hr) k y ≤ Aprof R) := by
@@ -209,13 +209,13 @@ theorem model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+          ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
         (∀ p, 0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
             (distanceToBoundary W g p).toReal / ρ p) →
         8 * L₀ ≤ n → 16 ≤ n → ∀ {w : ℝ}, 0 < w → w < w₀ →
-        (∀ p, firstVolumeScale g p w / 2 < ρ p) →
+        (∀ p, Volume.firstVolumeScale g p w / 2 < ρ p) →
         (∀ p : W.Carrier,
           ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
             SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
@@ -235,9 +235,9 @@ theorem model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
   have hd : 0 < distanceToBoundary W g q.val := (zero_le).trans_lt hq
   obtain ⟨hpos, hhit, -⟩ :=
     firstVolumeScale_spec_of_distanceToBoundary_pos W g q.val hd hw (hww.trans hw₀c)
-  have hvol : ballVolume g q.val (firstVolumeScale g q.val w) =
-      ENNReal.ofReal (w * firstVolumeScale g q.val w ^ 3) := by
-    rw [← hhit, ENNReal.ofReal_toReal (ballVolume_ne_top g _ _)]
+  have hvol : DifferentialGeometry.Geometry.Measure.ballVolume g q.val (Volume.firstVolumeScale g q.val w) =
+      ENNReal.ofReal (w * Volume.firstVolumeScale g q.val w ^ 3) := by
+    rw [← hhit, ENNReal.ofReal_toReal (Volume.ballVolume_ne_top g _ _)]
   have hsec := sectional_of_normalized_buffer W g (p := q.val) (hρ q) (hsecN q.val)
     (L := L₀) ((by norm_num : (0 : ℝ) < 4).trans_le hL₀)
     (by linarith only [hL₀, hnL])
@@ -255,15 +255,15 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+          ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+          (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
         (∀ p, 0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
             (distanceToBoundary W g p).toReal / ρ p) →
         8 * LD ≤ n → 16 ≤ n → ∀ {w : ℝ}, 0 < w → w < wD →
-        (∀ p, firstVolumeScale g p w / 2 < ρ p) →
+        (∀ p, Volume.firstVolumeScale g p w / 2 < ρ p) →
         (∀ p : W.Carrier,
           ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
             SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
@@ -272,7 +272,7 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
           ENNReal.ofReal Λ * riemannianEDistOf g x y) → Λ < 1 / (1000000 * Δ) →
         ∀ βE : ℝ, 0 < βE → βE < 1 / 100 → ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < bD βE →
         ∀ p : W.pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary W g p →
-        p ∈ @scaledSplittingStratum.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
+        p ∈ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
           (fun x => ρ x) (fun x => hρ x) β 1 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
@@ -280,10 +280,10 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
             ((inducedMetricSpace ĝ).rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
         ∀ (b' s' : ℝ) (q : W.pieceInterior ⊤), b' < 1 / 100000000 → s' < 1 / 100000000 →
-          @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
+          @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} (W.pieceInterior ⊤)
             ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q Δ b' s' →
           @dist (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toDist q p < 10 * Δ * ρ p →
-          ∃ a : W.pieceInterior ⊤, @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
+          ∃ a : W.pieceInterior ⊤, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} (W.pieceInterior ⊤)
               ((inducedMetricSpace ĝ).rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ βE s ∧
             @dist (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toDist q a < ρ a := by
   obtain ⟨a₀, ha₀, hpar⟩ := exists_strong_edge_density_riemannian.{0, 0, 0, 0}

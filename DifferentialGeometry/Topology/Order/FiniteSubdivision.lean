@@ -15,8 +15,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Order
+
 
 private theorem eq_of_no_pos
     {alpha : Type*} [LinearOrder alpha] {m : Nat}
@@ -161,7 +161,7 @@ theorem exists_strict_subdiv
       simpa only [s, dite_eq_right hlastNe, hlastPred] using htail
   exact ⟨k, s, Q, hsstrict, Q.strictMono, rfl, hlast, hseg⟩
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Order
 
 end

@@ -20,7 +20,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Punctures
 
 lemma integerCoefficients_eq_zsmul_one (a : integerCoefficients.{u}) : a = a.down • (ULift.up 1 : integerCoefficients.{u}) :=
   ULift.ext (by simp)
@@ -41,16 +41,16 @@ section charted
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
-theorem epi_relπ_compl_singleton_modularCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M) (d : ℕ) [NeZero d] :
+theorem epi_relπ_compl_singleton_modularCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M) (d : ℕ) [NeZero d] :
     Epi (relπ (modularCoefficients.{u} d) (TopCat.of M) {c}ᶜ n) := by
   have hn1 : 1 ≤ n := by omega
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_sphere hn1 e
   have hmono : Mono (relπ (modularCoefficients.{u} d) (TopCat.of M) {c}ᶜ n) :=
-    mono_relπ_compl_singleton (modularCoefficients d) hn1 c
+    Local.mono_relπ_compl_singleton (modularCoefficients d) hn1 c
   let iH : singularHomology (modularCoefficients.{u} d) (TopCat.of M) n ≅ modularCoefficients.{u} d :=
-    Sphere.singularHomologyTopIsoOfHomotopyEquivSphere (modularCoefficients d) e (by omega)
+    Spheres.singularHomologyTopIsoOfHomotopyEquivSphere (modularCoefficients d) e (by omega)
   let iR : relativeHomology (modularCoefficients.{u} d) (TopCat.of M) {c}ᶜ n ≅ modularCoefficients.{u} d :=
-    relativeHomologyManifoldPointIso (modularCoefficients d) hn1 c
+    Local.relativeHomologyManifoldPointIso (modularCoefficients d) hn1 c
   set f : modularCoefficients.{u} d ⟶ modularCoefficients.{u} d := iH.inv ≫ relπ (modularCoefficients.{u} d) (TopCat.of M) {c}ᶜ n ≫ iR.hom with hf
   have hfmono : Mono f := by infer_instance
   have hfepi : Epi f := by
@@ -61,16 +61,16 @@ theorem epi_relπ_compl_singleton_modularCoefficients (hn : 2 ≤ n) (e : M ≃�
   rw [this]
   infer_instance
 
-theorem epi_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M) :
+theorem epi_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M) :
     Epi (relπ integerCoefficients.{u} (TopCat.of M) {c}ᶜ n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   have hn1 : 1 ≤ m + 2 := by omega
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_sphere hn1 e
   set X : TopCat.{u} := TopCat.of M with hX
   set φ := relπ integerCoefficients.{u} X {c}ᶜ (m + 2) with hφ
-  have hmono : Mono φ := mono_relπ_compl_singleton integerCoefficients hn1 c
-  let iH : singularHomology integerCoefficients.{u} X (m + 2) ≅ integerCoefficients.{u} := Sphere.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)
-  let iR : relativeHomology integerCoefficients.{u} X {c}ᶜ (m + 2) ≅ integerCoefficients.{u} := relativeHomologyManifoldPointIso integerCoefficients hn1 c
+  have hmono : Mono φ := Local.mono_relπ_compl_singleton integerCoefficients hn1 c
+  let iH : singularHomology integerCoefficients.{u} X (m + 2) ≅ integerCoefficients.{u} := Spheres.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)
+  let iR : relativeHomology integerCoefficients.{u} X {c}ᶜ (m + 2) ≅ integerCoefficients.{u} := Local.relativeHomologyManifoldPointIso integerCoefficients hn1 c
   set g₀ : singularHomology integerCoefficients.{u} X (m + 2) := iH.inv (ULift.up 1) with hg₀
   set r₀ : relativeHomology integerCoefficients.{u} X {c}ᶜ (m + 2) := iR.inv (ULift.up 1) with hr₀
   set a : ℤ := (iR.hom (φ g₀)).down with ha
@@ -91,7 +91,7 @@ theorem epi_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃�
   have h1 : ∀ g : singularHomology integerCoefficients.{u} (TopCat.of ({c}ᶜ : Set M)) (m + 1), (d : ℤ) • g = 0 := by
     intro g
     have hincl : inclMap integerCoefficients.{u} X {c}ᶜ (m + 1) g = 0 := by
-      rw [(Sphere.isZero_singularHomology_of_homotopyEquiv_sphere integerCoefficients e (m + 1) (by omega) (by omega)).eq_zero_of_tgt
+      rw [(Spheres.isZero_singularHomology_of_homotopyEquiv_sphere integerCoefficients e (m + 1) (by omega) (by omega)).eq_zero_of_tgt
         (inclMap integerCoefficients.{u} X {c}ᶜ (m + 1))]
       rfl
     obtain ⟨β, hβ⟩ := (ShortComplex.moduleCat_exact_iff _).1 (les_exact₁ integerCoefficients X {c}ᶜ (m + 1)) g hincl
@@ -112,18 +112,18 @@ theorem epi_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃�
     exact ModuleCat.isZero_of_subsingleton _
   exact (les_exact₃ integerCoefficients X {c}ᶜ (m + 1)).epi_f_iff.2 (hG.eq_zero_of_tgt _)
 
-theorem isIso_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M) :
+theorem isIso_relπ_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M) :
     IsIso (relπ integerCoefficients.{u} (TopCat.of M) {c}ᶜ n) := by
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_sphere (by omega) e
-  have := mono_relπ_compl_singleton integerCoefficients (by omega : 1 ≤ n) c
+  have := Local.mono_relπ_compl_singleton integerCoefficients (by omega : 1 ≤ n) c
   have := epi_relπ_compl_singleton_integerCoefficients hn e c
   exact isIso_of_mono_of_epi _
 
-theorem acyclic_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M) :
+theorem acyclic_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M) :
     acyclic integerCoefficients.{u} (TopCat.of ({c}ᶜ : Set M)) :=
   acyclic_compl_singleton_of_homotopyEquiv_sphere integerCoefficients hn e c (epi_relπ_compl_singleton_integerCoefficients hn e c)
 
-theorem isZero_singularHomology_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n) (c : M) :
+theorem isZero_singularHomology_compl_singleton_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n) (c : M) :
     IsZero (singularHomology integerCoefficients.{u} (TopCat.of ({c}ᶜ : Set M)) (n - 1)) :=
   (acyclic_compl_singleton_integerCoefficients hn e c).1 (n - 1) (by omega)
 
@@ -131,12 +131,12 @@ end charted
 
 section LocalizationCriteria
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem localizationBijective_iff_surjective_and_subsingleton_punctured
     (x : M) :
     Function.Bijective (absoluteToRelative M ({x}ᶜ) 3) ↔
@@ -168,14 +168,14 @@ theorem localizationInjective_of_subsingleton_topHomology {M : Type u} [Topologi
   fun w w' _ => h.allEq w w'
 
 theorem not_forall_surjective_absoluteToRelative_of_manifold_t2 :
-    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] (x : M),
+    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] (x : M),
       Function.Surjective (absoluteToRelative M ({x}ᶜ) 3)) :=
-  fun h => not_surjective_absoluteToRelative_threeSpace_compl_origin (h ThreeSpace 0)
+  fun h => not_surjective_absoluteToRelative_threeSpace_compl_origin (h DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace 0)
 
 theorem not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace :
-    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] (x₀ : M),
+    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M] (x₀ : M),
       Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) := by
   intro h
   exact ThreeManifold.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion
@@ -186,6 +186,6 @@ theorem not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace 
 
 end LocalizationCriteria
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Punctures
 
 end

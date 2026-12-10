@@ -28,7 +28,7 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
     letI := S.fiberBundle
     letI := S.vectorPrebundle.toVectorBundle
     let _ := S.contMDiffVectorBundle
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
       (fun x => S.fiber x) F V (cov.restrict S hS) cov
       (fun x => (S.fiber x).subtypeL) = 0 := by
   let _ := S.totalSpaceTopology
@@ -42,7 +42,7 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
   intro u
   obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Fin S.rank → ℝ) (V := fun x => S.fiber x) (n := (⊤ : ℕ∞)) x u
-  have h := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have h := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M (Fin S.rank → ℝ) (fun x => S.fiber x) F V
     (cov.restrict S hS) cov
     (⟨fun y => (S.fiber y).subtypeL,
@@ -56,7 +56,7 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
     cov (fun y => (S.fiber y).subtypeL (σ y)) x v at hr
   change _ = 0
   have h' :
-      ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
+      ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
           (fun x => S.fiber x) F V (cov.restrict S hS) cov
           (fun y => (S.fiber y).subtypeL) x v) u) =
         cov (fun y => (S.fiber y).subtypeL (σ y)) x v -

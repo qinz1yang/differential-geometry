@@ -169,7 +169,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
     exact fullJacobi_scalar_identity _ _ _ _ hgauss
   refine ⟨VJ, fun _ => rfl, hcoeff, ?_⟩
   intro q
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gN q
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis gN q
   have hdimTwo : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
     change Module.finrank ℝ ℂ = 2
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]

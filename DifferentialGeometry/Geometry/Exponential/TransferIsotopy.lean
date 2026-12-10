@@ -5,18 +5,18 @@ public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 
-variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+variable (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
 
 omit [LocallyCompactSpace M] in
 theorem exists_ambientIsotopy_of_smallDisplacement
@@ -79,15 +79,15 @@ theorem exists_ambientIsotopy_of_smallDisplacement
     simp only [hF, scaledExp, expMapIntrinsic_def, intrinsicGeodesic_smul]
     exact intrinsicGeodesic_riemannianEDist_le g hEnorm x (X x) hst
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -123,7 +123,7 @@ theorem transfer_isotopy_of_field (A : CkAtlas I M) {D : Set M} (hD : IsCompact 
             ENNReal.ofReal (tanLen g (secBundle X x) * (t - s))) := by
   obtain ⟨ε, hε, hgood⟩ := transfer_family_good g hEnorm A hD hDA
   refine ⟨ε, hε, fun X hX hsmall => ?_⟩
-  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_ambientIsotopy_of_smallDisplacement
+  exact DifferentialGeometry.Geometry.Exponential.exists_ambientIsotopy_of_smallDisplacement
     g hEnorm hX hD (isOpen_iUnion fun i => A.isOpen_U i) hDA
     (fun t ht => hgood X hX hsmall t ht)
 
@@ -242,4 +242,4 @@ theorem transfer_isotopy (A : CkAtlas I M) {D D1 D2 : Set M} (hD : IsCompact D)
     exact mul_le_mul_of_nonneg_right (hlen x hx) (by linarith)
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

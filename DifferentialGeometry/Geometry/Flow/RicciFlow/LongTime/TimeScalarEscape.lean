@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -36,7 +36,7 @@ private theorem escape_primary_radius_CXSP {chi Q : ℝ}
   field_simp [(Real.sqrt_pos.mpr hchi).ne', (Real.sqrt_pos.mpr hQ).ne']
 
 private theorem escape_primary_traced_region_CXSP
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon} {x : (H.stageAt t).Carrier}
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon} {x : (H.stageAt t).Carrier}
     {chi Q R beta K : ℝ} (hchi : 0 < chi) (hQ : 0 < Q)
     (h : H.isTracedRegion t x ((R / Real.sqrt chi) / Real.sqrt Q)
       (beta / Q) (K * Q)) :
@@ -51,11 +51,11 @@ private theorem escape_primary_traced_region_CXSP
   exact h
 
 theorem exists_prepared_time_scalar_escape
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -70,23 +70,23 @@ theorem exists_prepared_time_scalar_escape
         ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
           dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
         ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
           (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
           (∀ i, q.neckRadius (time i) ≤ r i) →
           Tendsto (fun i => (time i : ℝ)) atTop atTop →
-        let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+        let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
         let metric : ∀ i, (stage i).Metric :=
           fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
         let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
         let hQbase : ∀ i, 0 < Qbase i := fun i =>
           mul_pos (zero_lt_one.trans_le hchi)
             (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
-        let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (stage i).Carrier
                 basepoint := anchor i
@@ -103,12 +103,12 @@ theorem exists_prepared_time_scalar_escape
           let X := Xall.subseq ind
           ∃ f : ℕ → ℕ, StrictMono f ∧
             ∃ rad : ℕ → ℝ, (∀ n, 0 < rad n ∧ rad n < rho) ∧ Tendsto rad atTop (𝓝 rho) ∧
-            ∃ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-              (maps : PointedRiemannianConvergenceMaps X.connectedComponent Pl f),
-              let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
+            ∃ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+              (maps : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent Pl f),
+              let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint
               let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
               let maps' := maps.liftTargetOpen U hp
-              ∃ M : MetricConvergenceData maps',
+              ∃ M : Convergence.MetricConvergenceData maps',
                 metricScalarAt Pl.metric Pl.basepoint = 1 ∧
                 (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData maps' n) ∧
                 (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) ∧
@@ -117,14 +117,14 @@ theorem exists_prepared_time_scalar_escape
                 (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint
                   (rad n) ⊆ maps'.target n) ∧
                 (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop, ∀ y ∈ maps'.source n,
-                  ∀ v : TangentSpace ThreeModel y,
+                  ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                     (1 - eta) * Pl.metric.inner y v v ≤
                       (X.obj (f n)).metric.inner (maps'.map n y)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v) ∧
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v)
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v) ∧
                     (X.obj (f n)).metric.inner (maps'.map n y)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v) ≤
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v)
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v) ≤
                       (1 + eta) * Pl.metric.inner y v v) ∧
                 (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint
                   (z (f n)) ≠ ⊤) ∧
@@ -164,7 +164,7 @@ theorem exists_prepared_time_scalar_escape
     dsimp only [Qbase]
     nlinarith only [hmul]
   have hbase : ∀ᶠ i in atTop,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
@@ -208,7 +208,7 @@ theorem exists_prepared_time_scalar_escape
     exact hfail ⟨B, hB⟩
   have hrhoRad : rho + 2 ≤ Rad := by linarith only [hrhoBad, hRbadRad]
   have hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-      ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
+      ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
     intro R hR hRrho k
     let Rwide : ℝ := (R + rho) / 2
     have hRRwide : R < Rwide := by dsimp only [Rwide]; linarith only [hRrho]
@@ -285,7 +285,7 @@ theorem exists_prepared_time_scalar_escape
   obtain ⟨f, hf, rad, hrad, hradlim, Pl, maps, M, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric⟩ := hconv
   have hscalarOne : metricScalarAt Pl.metric Pl.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric (Qbase (ind (f n))) (hQbase (ind (f n)))

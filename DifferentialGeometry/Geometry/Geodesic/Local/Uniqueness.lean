@@ -12,18 +12,17 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff NNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
+
+
+namespace Local
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 open DifferentialGeometry.Geometry.Operator
 
 section ChartFixedUniqueness
@@ -36,29 +35,29 @@ theorem isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
     {g : SmoothRiemannianMetric I M} {α : M} {t₀ : ℝ}
     {f₁ f₂ : ℝ → TangentBundle I M}
     (hα_source : (f₁ t₀).proj ∈ (chartAt H α).source)
-    (hf₁ : IsMIntegralCurveAt f₁ (geodesicVectorFieldChart (I := I) g α) t₀)
-    (hf₂ : IsMIntegralCurveAt f₂ (geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₁ : IsMIntegralCurveAt f₁ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₂ : IsMIntegralCurveAt f₂ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
     (h0 : f₁ t₀ = f₂ t₀) :
     f₁ =ᶠ[𝓝 t₀] f₂ := by
   have hsmooth_inf :
       ContMDiffAt I.tangent I.tangent.tangent ∞
         (fun p : TangentBundle I M =>
-          (⟨p, geodesicVectorFieldChart (I := I) g α p⟩ :
+          (⟨p, Equation.geodesicVectorFieldChart (I := I) g α p⟩ :
             TangentBundle I.tangent (TangentBundle I M)))
         (f₁ t₀) :=
-    geodesicVectorFieldChart_contMDiffAt (I := I) g α
+    Equation.geodesicVectorFieldChart_contMDiffAt (I := I) g α
       (p₀ := f₁ t₀) hα_source
   have hsmooth1 :
       ContMDiffAt I.tangent I.tangent.tangent 1
         (fun p : TangentBundle I M =>
-          (⟨p, geodesicVectorFieldChart (I := I) g α p⟩ :
+          (⟨p, Equation.geodesicVectorFieldChart (I := I) g α p⟩ :
             TangentBundle I.tangent (TangentBundle I M)))
         (f₁ t₀) :=
     hsmooth_inf.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
   exact
     isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless
       (I := I.tangent) (M := TangentBundle I M)
-      (v := geodesicVectorFieldChart (I := I) g α)
+      (v := Equation.geodesicVectorFieldChart (I := I) g α)
       (γ := f₁) (γ' := f₂) (t₀ := t₀)
       hsmooth1 hf₁ hf₂ h0
 
@@ -68,8 +67,8 @@ theorem projectCurve_eventuallyEq_of_isMIntegralCurveAt_geodesicVectorFieldChart
     {g : SmoothRiemannianMetric I M} {α : M} {t₀ : ℝ}
     {f₁ f₂ : ℝ → TangentBundle I M}
     (hα_source : (f₁ t₀).proj ∈ (chartAt H α).source)
-    (hf₁ : IsMIntegralCurveAt f₁ (geodesicVectorFieldChart (I := I) g α) t₀)
-    (hf₂ : IsMIntegralCurveAt f₂ (geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₁ : IsMIntegralCurveAt f₁ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₂ : IsMIntegralCurveAt f₂ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
     (h0 : f₁ t₀ = f₂ t₀) :
     projectCurve (I := I) f₁ =ᶠ[𝓝 t₀] projectCurve (I := I) f₂ := by
   have heq :=
@@ -94,8 +93,8 @@ theorem isGeodesicAt_eventuallyEq
     (hα_source : γ₁ t₀ ∈ (chartAt H α).source)
     (hproj₁ : ∀ t, (f₁ t).proj = γ₁ t)
     (hproj₂ : ∀ t, (f₂ t).proj = γ₂ t)
-    (hf₁ : IsMIntegralCurveAt f₁ (geodesicVectorFieldChart (I := I) g α) t₀)
-    (hf₂ : IsMIntegralCurveAt f₂ (geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₁ : IsMIntegralCurveAt f₁ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
+    (hf₂ : IsMIntegralCurveAt f₂ (Equation.geodesicVectorFieldChart (I := I) g α) t₀)
     (h0 : f₁ t₀ = f₂ t₀) :
     γ₁ =ᶠ[𝓝 t₀] γ₂ := by
   have hα_source' : (f₁ t₀).proj ∈ (chartAt H α).source := by
@@ -117,9 +116,9 @@ theorem isGeodesicAt_eventuallyEq_of_lift_eq
     (hproj₁ : ∀ t, (f₁ t).proj = γ₁ t)
     (hproj₂ : ∀ t, (f₂ t).proj = γ₂ t)
     (hf₁ : IsMIntegralCurveAt f₁
-      (geodesicVectorFieldChart (I := I) g (γ₁ t₀)) t₀)
+      (Equation.geodesicVectorFieldChart (I := I) g (γ₁ t₀)) t₀)
     (hf₂ : IsMIntegralCurveAt f₂
-      (geodesicVectorFieldChart (I := I) g (γ₁ t₀)) t₀)
+      (Equation.geodesicVectorFieldChart (I := I) g (γ₁ t₀)) t₀)
     (h0 : f₁ t₀ = f₂ t₀) :
     γ₁ =ᶠ[𝓝 t₀] γ₂ :=
   isGeodesicAt_eventuallyEq (I := I) (g := g) (γ₁ := γ₁) (γ₂ := γ₂)
@@ -137,9 +136,9 @@ theorem hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
     (g : SmoothRiemannianMetric I M) (y : M) {γ : ℝ → M} {t : ℝ}
     (hγ_cont : ContinuousAt γ t)
     (hy : γ t ∈ (chartAt H y).source)
-    (h : HasGeodesicEquationAt (I := I) g γ t) :
+    (h : Equation.HasGeodesicEquationAt (I := I) g γ t) :
     HasDerivAt (deriv (chartCurve (I := I) y γ))
-      (- chartChristoffelContraction (I := I) g y
+      (- Equation.chartChristoffelContraction (I := I) g y
           (deriv (chartCurve (I := I) y γ) t)
           (deriv (chartCurve (I := I) y γ) t)
           (chartCurve (I := I) y γ t)) t := by
@@ -147,14 +146,14 @@ theorem hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
   set α : M := γ t with hα_def
   set x : E := chartCurve (I := I) α γ t with hx_def
   obtain ⟨-, v, a, hv0, hev0, ha0, hgeo⟩ := h
-  have hwdef : chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
-    funext s; rw [chartLocalCurve_def, hα_def, chartCurve_def]
+  have hwdef : Equation.chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
+    funext s; rw [Equation.chartLocalCurve_def, hα_def, Connection.ParallelTransport.chartCurve_def]
   rw [hwdef] at hv0 hev0 ha0
   have hα_source : γ t ∈ (chartAt H α).source := by
     rw [hα_def]; exact mem_chart_source H (γ t)
-  have hx_source : x ∈ chartTransitionSource (I := I) α y :=
-    extChartAt_mem_chartTransitionSource (I := I) α y hα_source hy
-  have hx_eq : x = extChartAt I (γ t) (γ t) := by rw [hx_def, chartCurve_def, hα_def]
+  have hx_source : x ∈ Chart.chartTransitionSource (I := I) α y :=
+    Chart.extChartAt_mem_chartTransitionSource (I := I) α y hα_source hy
+  have hx_eq : x = extChartAt I (γ t) (γ t) := by rw [hx_def, Connection.ParallelTransport.chartCurve_def, hα_def]
   have hboth_nhds : (fun s => γ s) ⁻¹'
       ((chartAt H α).source ∩ (chartAt H y).source) ∈ 𝓝 t :=
     hγ_cont.preimage_mem_nhds
@@ -163,108 +162,108 @@ theorem hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
   set w : ℝ → E := chartCurve (I := I) α γ with hw_def
   have hwt : w t = x := by rw [hw_def, hx_def]
   have hcurve_eq : u =ᶠ[𝓝 t]
-      (fun s => chartTransitionMap (I := I) α y (w s)) := by
+      (fun s => Chart.chartTransitionMap (I := I) α y (w s)) := by
     filter_upwards [hboth_nhds] with s hs
     obtain ⟨hsα, _hsy⟩ := hs
-    rw [hu_def, hw_def, chartCurve_def, chartCurve_def]
-    exact (chartTransitionMap_apply_extChartAt (I := I) α y hsα).symm
-  have hTdiff : ∀ {z : E}, z ∈ chartTransitionSource (I := I) α y →
-      DifferentiableAt ℝ (chartTransitionMap (I := I) α y) z :=
-    fun hz => chartTransitionMap_differentiableAt (I := I) α y hz
+    rw [hu_def, hw_def, Connection.ParallelTransport.chartCurve_def, Connection.ParallelTransport.chartCurve_def]
+    exact (Chart.chartTransitionMap_apply_extChartAt (I := I) α y hsα).symm
+  have hTdiff : ∀ {z : E}, z ∈ Chart.chartTransitionSource (I := I) α y →
+      DifferentiableAt ℝ (Chart.chartTransitionMap (I := I) α y) z :=
+    fun hz => Chart.chartTransitionMap_differentiableAt (I := I) α y hz
   have hu_hasDerivAt_ev : ∀ᶠ s in 𝓝 t,
-      HasDerivAt u (chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
+      HasDerivAt u (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
     filter_upwards [hev0, hboth_nhds, hcurve_eq.eventually_nhds] with s hs hs_both hs_eq
-    have hws_source : w s ∈ chartTransitionSource (I := I) α y := by
-      rw [hw_def, chartCurve_def]
-      exact extChartAt_mem_chartTransitionSource (I := I) α y hs_both.1 hs_both.2
+    have hws_source : w s ∈ Chart.chartTransitionSource (I := I) α y := by
+      rw [hw_def, Connection.ParallelTransport.chartCurve_def]
+      exact Chart.extChartAt_mem_chartTransitionSource (I := I) α y hs_both.1 hs_both.2
     have hcomp : HasDerivAt
-        (fun r => chartTransitionMap (I := I) α y (w r))
-        (chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
+        (fun r => Chart.chartTransitionMap (I := I) α y (w r))
+        (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
       have := (hTdiff hws_source).hasFDerivAt.comp_hasDerivAt s hs
       change HasDerivAt
-        (fun r => chartTransitionMap (I := I) α y (w r))
-        (chartTransitionAt (I := I) α y (w s) (deriv w s)) s at this
+        (fun r => Chart.chartTransitionMap (I := I) α y (w r))
+        (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s at this
       exact this
     exact hcomp.congr_of_eventuallyEq hs_eq
   have hdw_t : deriv w t = v := hv0.deriv
-  have hu_deriv_t : HasDerivAt u (chartTransitionAt (I := I) α y x v) t := by
+  have hu_deriv_t : HasDerivAt u (Chart.chartTransitionAt (I := I) α y x v) t := by
     have h0 := hu_hasDerivAt_ev.self_of_nhds
     rwa [hwt, hdw_t] at h0
-  have hderiv_u_t : deriv u t = chartTransitionAt (I := I) α y x v := hu_deriv_t.deriv
+  have hderiv_u_t : deriv u t = Chart.chartTransitionAt (I := I) α y x v := hu_deriv_t.deriv
   have hderiv_u_ev : (fun s => deriv u s) =ᶠ[𝓝 t]
-      (fun s => chartTransitionAt (I := I) α y (w s) (deriv w s)) := by
+      (fun s => Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) := by
     filter_upwards [hu_hasDerivAt_ev] with s hds
     exact hds.deriv
   have hAdiff : DifferentiableAt ℝ
-      (fun z => (chartTransitionAt (I := I) α y z : E →L[ℝ] E)) x := by
-    have h_open : IsOpen (chartTransitionSource (I := I) α y) :=
-      chartTransitionSource_isOpen (I := I) α y
-    exact ((chartTransitionAt_smooth (I := I) α y).contDiffAt
+      (fun z => (Chart.chartTransitionAt (I := I) α y z : E →L[ℝ] E)) x := by
+    have h_open : IsOpen (Chart.chartTransitionSource (I := I) α y) :=
+      Chart.chartTransitionSource_isOpen (I := I) α y
+    exact ((Chart.chartTransitionAt_smooth (I := I) α y).contDiffAt
       (h_open.mem_nhds hx_source)).differentiableAt (by simp)
   have hAdiff_wt : DifferentiableAt ℝ
-      (fun z => (chartTransitionAt (I := I) α y z : E →L[ℝ] E)) (w t) := by
+      (fun z => (Chart.chartTransitionAt (I := I) α y z : E →L[ℝ] E)) (w t) := by
     rw [hwt]; exact hAdiff
   have hcA : HasDerivAt
-      (fun s => (chartTransitionAt (I := I) α y (w s) : E →L[ℝ] E))
-      ((fderiv ℝ (fun z => chartTransitionAt (I := I) α y z) x) v) t := by
+      (fun s => (Chart.chartTransitionAt (I := I) α y (w s) : E →L[ℝ] E))
+      ((fderiv ℝ (fun z => Chart.chartTransitionAt (I := I) α y z) x) v) t := by
     have hc0 := hAdiff_wt.hasFDerivAt.comp_hasDerivAt t hv0
     rw [hwt] at hc0
     exact hc0
   have hVderiv : HasDerivAt
-      (fun s => chartTransitionAt (I := I) α y (w s) (deriv w s))
-      (((fderiv ℝ (fun z => chartTransitionAt (I := I) α y z) x) v) v
-        + chartTransitionAt (I := I) α y x a) t := by
+      (fun s => Chart.chartTransitionAt (I := I) α y (w s) (deriv w s))
+      (((fderiv ℝ (fun z => Chart.chartTransitionAt (I := I) α y z) x) v) v
+        + Chart.chartTransitionAt (I := I) α y x a) t := by
     have hclm := hcA.clm_apply ha0
     rw [hwt, hdw_t] at hclm
     exact hclm
   have hUderiv : HasDerivAt (deriv u)
-      (((fderiv ℝ (fun z => chartTransitionAt (I := I) α y z) x) v) v
-        + chartTransitionAt (I := I) α y x a) t :=
+      (((fderiv ℝ (fun z => Chart.chartTransitionAt (I := I) α y z) x) v) v
+        + Chart.chartTransitionAt (I := I) α y x a) t :=
     hVderiv.congr_of_eventuallyEq hderiv_u_ev
   have hfoot :
-      ((fderiv ℝ (fun z => chartTransitionAt (I := I) α y z) x) v) v =
-        chartTransitionAt (I := I) α y x
-          (chartTransitionSecondDerivCorrection (I := I) α y v v x) :=
-    fderiv_chartTransitionAt_apply_eq_pushCorrection (I := I) α y hx_source v v
+      ((fderiv ℝ (fun z => Chart.chartTransitionAt (I := I) α y z) x) v) v =
+        Chart.chartTransitionAt (I := I) α y x
+          (Connection.MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α y v v x) :=
+    Connection.MetricCompatibility.Chart.fderiv_chartTransitionAt_apply_eq_pushCorrection (I := I) α y hx_source v v
   have htransform :
-      chartChristoffelContraction (I := I) g α v v x =
-        chartTransitionAt (I := I) y α (chartTransitionMap (I := I) α y x)
-            (chartChristoffelContraction (I := I) g y
-              (chartTransitionAt (I := I) α y x v)
-              (chartTransitionAt (I := I) α y x v)
-              (chartTransitionMap (I := I) α y x))
-          + chartTransitionSecondDerivCorrection (I := I) α y v v x := by
+      Equation.chartChristoffelContraction (I := I) g α v v x =
+        Chart.chartTransitionAt (I := I) y α (Chart.chartTransitionMap (I := I) α y x)
+            (Equation.chartChristoffelContraction (I := I) g y
+              (Chart.chartTransitionAt (I := I) α y x v)
+              (Chart.chartTransitionAt (I := I) α y x v)
+              (Chart.chartTransitionMap (I := I) α y x))
+          + Connection.MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α y v v x := by
     rw [hx_eq]
-    exact chartChristoffelContraction_transform (I := I) g α y hα_source hy v v
-  have hu_t : u t = chartTransitionMap (I := I) α y x := by
-    have hxα : x = extChartAt I α (γ t) := by rw [hx_def, hw_def, chartCurve_def]
-    rw [hu_def, chartCurve_def, hxα]
-    exact (chartTransitionMap_apply_extChartAt (I := I) α y hα_source).symm
-  have hu'_t : deriv u t = chartTransitionAt (I := I) α y x v := hderiv_u_t
+    exact Connection.MetricCompatibility.Chart.chartChristoffelContraction_transform (I := I) g α y hα_source hy v v
+  have hu_t : u t = Chart.chartTransitionMap (I := I) α y x := by
+    have hxα : x = extChartAt I α (γ t) := by rw [hx_def, hw_def, Connection.ParallelTransport.chartCurve_def]
+    rw [hu_def, Connection.ParallelTransport.chartCurve_def, hxα]
+    exact (Chart.chartTransitionMap_apply_extChartAt (I := I) α y hα_source).symm
+  have hu'_t : deriv u t = Chart.chartTransitionAt (I := I) α y x v := hderiv_u_t
   have hDcollapse :
-      ((fderiv ℝ (fun z => chartTransitionAt (I := I) α y z) x) v) v
-        + chartTransitionAt (I := I) α y x a
-        = - chartChristoffelContraction (I := I) g y
+      ((fderiv ℝ (fun z => Chart.chartTransitionAt (I := I) α y z) x) v) v
+        + Chart.chartTransitionAt (I := I) α y x a
+        = - Equation.chartChristoffelContraction (I := I) g y
             (deriv u t) (deriv u t) (u t) := by
-    have ha_eq : a = - chartChristoffelContraction (I := I) g α v v x := by
+    have ha_eq : a = - Equation.chartChristoffelContraction (I := I) g α v v x := by
       rw [hx_eq]; exact eq_neg_of_add_eq_zero_left hgeo
     rw [hfoot, ha_eq, map_neg, ← sub_eq_add_neg, ← map_sub]
     have hsub :
-        chartTransitionSecondDerivCorrection (I := I) α y v v x -
-            chartChristoffelContraction (I := I) g α v v x =
-          - chartTransitionAt (I := I) y α (chartTransitionMap (I := I) α y x)
-              (chartChristoffelContraction (I := I) g y
-                (chartTransitionAt (I := I) α y x v)
-                (chartTransitionAt (I := I) α y x v)
-                (chartTransitionMap (I := I) α y x)) := by
+        Connection.MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α y v v x -
+            Equation.chartChristoffelContraction (I := I) g α v v x =
+          - Chart.chartTransitionAt (I := I) y α (Chart.chartTransitionMap (I := I) α y x)
+              (Equation.chartChristoffelContraction (I := I) g y
+                (Chart.chartTransitionAt (I := I) α y x v)
+                (Chart.chartTransitionAt (I := I) α y x v)
+                (Chart.chartTransitionMap (I := I) α y x)) := by
       rw [htransform]; abel
     rw [hsub, map_neg]
-    have hinv := chartTransitionAt_reverse_comp (I := I) α y hx_source
+    have hinv := Chart.chartTransitionAt_reverse_comp (I := I) α y hx_source
     have hid := congrArg (fun L : E →L[ℝ] E => L
-        (chartChristoffelContraction (I := I) g y
-          (chartTransitionAt (I := I) α y x v)
-          (chartTransitionAt (I := I) α y x v)
-          (chartTransitionMap (I := I) α y x))) hinv
+        (Equation.chartChristoffelContraction (I := I) g y
+          (Chart.chartTransitionAt (I := I) α y x v)
+          (Chart.chartTransitionAt (I := I) α y x v)
+          (Chart.chartTransitionMap (I := I) α y x))) hinv
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hid
     rw [hid, hu_t, hu'_t]
   rw [hDcollapse] at hUderiv
@@ -275,14 +274,14 @@ theorem hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
     (g : SmoothRiemannianMetric I M) (y : M) {γ : ℝ → M} {t : ℝ}
     (hγ_cont : ContinuousAt γ t)
     (hy : γ t ∈ (chartAt H y).source)
-    (h : HasGeodesicEquationAt (I := I) g γ t) :
+    (h : Equation.HasGeodesicEquationAt (I := I) g γ t) :
     ∀ᶠ s in nhds t,
       HasDerivAt (chartCurve (I := I) y γ) (deriv (chartCurve (I := I) y γ) s) s := by
   classical
   set α : M := γ t with hα_def
   obtain ⟨-, v, a, hv0, hev0, ha0, hgeo⟩ := h
-  have hwdef : chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
-    funext s; rw [chartLocalCurve_def, hα_def, chartCurve_def]
+  have hwdef : Equation.chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
+    funext s; rw [Equation.chartLocalCurve_def, hα_def, Connection.ParallelTransport.chartCurve_def]
   rw [hwdef] at hev0
   have hα_source : γ t ∈ (chartAt H α).source := by
     rw [hα_def]; exact mem_chart_source H (γ t)
@@ -293,27 +292,27 @@ theorem hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
   set u : ℝ → E := chartCurve (I := I) y γ with hu_def
   set w : ℝ → E := chartCurve (I := I) α γ with hw_def
   have hcurve_eq : u =ᶠ[𝓝 t]
-      (fun s => chartTransitionMap (I := I) α y (w s)) := by
+      (fun s => Chart.chartTransitionMap (I := I) α y (w s)) := by
     filter_upwards [hboth_nhds] with s hs
     obtain ⟨hsα, _hsy⟩ := hs
-    rw [hu_def, hw_def, chartCurve_def, chartCurve_def]
-    exact (chartTransitionMap_apply_extChartAt (I := I) α y hsα).symm
-  have hTdiff : ∀ {z : E}, z ∈ chartTransitionSource (I := I) α y →
-      DifferentiableAt ℝ (chartTransitionMap (I := I) α y) z :=
-    fun hz => chartTransitionMap_differentiableAt (I := I) α y hz
+    rw [hu_def, hw_def, Connection.ParallelTransport.chartCurve_def, Connection.ParallelTransport.chartCurve_def]
+    exact (Chart.chartTransitionMap_apply_extChartAt (I := I) α y hsα).symm
+  have hTdiff : ∀ {z : E}, z ∈ Chart.chartTransitionSource (I := I) α y →
+      DifferentiableAt ℝ (Chart.chartTransitionMap (I := I) α y) z :=
+    fun hz => Chart.chartTransitionMap_differentiableAt (I := I) α y hz
   have hu_hasDerivAt_ev : ∀ᶠ s in 𝓝 t,
-      HasDerivAt u (chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
+      HasDerivAt u (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
     filter_upwards [hev0, hboth_nhds, hcurve_eq.eventually_nhds] with s hs hs_both hs_eq
-    have hws_source : w s ∈ chartTransitionSource (I := I) α y := by
-      rw [hw_def, chartCurve_def]
-      exact extChartAt_mem_chartTransitionSource (I := I) α y hs_both.1 hs_both.2
+    have hws_source : w s ∈ Chart.chartTransitionSource (I := I) α y := by
+      rw [hw_def, Connection.ParallelTransport.chartCurve_def]
+      exact Chart.extChartAt_mem_chartTransitionSource (I := I) α y hs_both.1 hs_both.2
     have hcomp : HasDerivAt
-        (fun r => chartTransitionMap (I := I) α y (w r))
-        (chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
+        (fun r => Chart.chartTransitionMap (I := I) α y (w r))
+        (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s := by
       have := (hTdiff hws_source).hasFDerivAt.comp_hasDerivAt s hs
       change HasDerivAt
-        (fun r => chartTransitionMap (I := I) α y (w r))
-        (chartTransitionAt (I := I) α y (w s) (deriv w s)) s at this
+        (fun r => Chart.chartTransitionMap (I := I) α y (w r))
+        (Chart.chartTransitionAt (I := I) α y (w s) (deriv w s)) s at this
       exact this
     exact hcomp.congr_of_eventuallyEq hs_eq
   filter_upwards [hu_hasDerivAt_ev] with s hs
@@ -326,14 +325,14 @@ section ChartPhaseSmoothness
 variable [I.Boundaryless]
 
 private def uniqChartPhaseVF (g : SmoothRiemannianMetric I M) (α : M) : E × E → E × E :=
-  fun z => (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+  fun z => (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 private lemma uniqChartPhaseVF_apply (g : SmoothRiemannianMetric I M) (α : M)
     (z : E × E) :
     uniqChartPhaseVF (I := I) g α z =
-      (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
+      (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
 
 
 variable [I.Boundaryless]
@@ -346,17 +345,17 @@ lemma contDiffOn_chartChristoffelContraction_scalarCoeff
     ContDiffOn ℝ ∞
       (fun z : E × E =>
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
-            chartCoord (E := E) i z.2 *
-            chartCoord (E := E) j z.2)
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
+            Equation.chartCoord (E := E) i z.2 *
+            Equation.chartCoord (E := E) j z.2)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
   classical
   refine ContDiffOn.sum (fun i _ => ?_)
   refine ContDiffOn.sum (fun j _ => ?_)
   have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffel (I := I) g α i j k z.1)
+      (fun z : E × E => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-    have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+    have hbase : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
         (interior (extChartAt I α).target) :=
       chartChristoffel_contDiffOn_interior (I := I) g α i j k
     have hfst : ContDiff ℝ ∞ (Prod.fst : E × E → E) := contDiff_fst
@@ -365,17 +364,17 @@ lemma contDiffOn_chartChristoffelContraction_scalarCoeff
         (interior (extChartAt I α).target) :=
       fun _ hp => hp.1
     exact hbase.comp hfst.contDiffOn hmapsto
-  have hCLM_i : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
-  have hCLM_j : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
+  have hCLM_i : ContDiff ℝ ∞ (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
+  have hCLM_j : ContDiff ℝ ∞ (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
   have hsnd : ContDiff ℝ ∞ (Prod.snd : E × E → E) := contDiff_snd
   have hci : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) i z.2)
+      (fun z : E × E => Equation.chartCoord (E := E) i z.2)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     (hCLM_i.comp hsnd).contDiffOn
   have hcj : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) j z.2)
+      (fun z : E × E => Equation.chartCoord (E := E) j z.2)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     (hCLM_j.comp hsnd).contDiffOn
   exact (hΓ.mul hci).mul hcj
@@ -385,15 +384,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma contDiffOn_chartChristoffelContraction
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+      (fun z : E × E => Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
   classical
-  unfold chartChristoffelContraction
+  unfold Equation.chartChristoffelContraction
   refine ContDiffOn.sum (fun k _ => ?_)
   have hscalar :=
     contDiffOn_chartChristoffelContraction_scalarCoeff (I := I) g α k
   have hconst : ContDiffOn ℝ ∞
-      (fun _ : E × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      (fun _ : E × E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiffOn_const
   exact hscalar.smul hconst
@@ -408,7 +407,7 @@ private theorem uniqChartPhaseVF_contDiffOn
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiff_snd.contDiffOn
   have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+      (fun z : E × E => Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiffOn_chartChristoffelContraction (I := I) g α
   exact hfst.prodMk hΓ.neg
@@ -425,7 +424,7 @@ private theorem chartPhase_eventually_of_geodesicOn_uniq
     (hO_open : IsOpen O) (htO : t ∈ O)
     (hγ_cont : ContinuousOn γ O)
     (hsrc : ∀ s ∈ O, γ s ∈ (chartAt H q).source)
-    (hgeo : ∀ s ∈ O, Geodesic.HasGeodesicEquationAt (I := I) g γ s) :
+    (hgeo : ∀ s ∈ O, Equation.HasGeodesicEquationAt (I := I) g γ s) :
     ∀ᶠ s in 𝓝 t,
       HasDerivAt (fun r => (chartCurve (I := I) q γ r, deriv (chartCurve (I := I) q γ) r))
         (uniqChartPhaseVF (I := I) g q
@@ -440,29 +439,29 @@ private theorem chartPhase_eventually_of_geodesicOn_uniq
   have hγ_contAt : ContinuousAt γ t :=
     (hγ_cont t htO).continuousAt hO_nhds
   have hev_first : ∀ᶠ s in 𝓝 t, HasDerivAt w (deriv w s) s :=
-    Geodesic.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g q
+    Local.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g q
       hγ_contAt (hsrc t htO) (hgeo t htO)
-  have hgeo_ev : ∀ᶠ s in 𝓝 t, Geodesic.HasGeodesicEquationAt (I := I) g γ s := by
+  have hgeo_ev : ∀ᶠ s in 𝓝 t, Equation.HasGeodesicEquationAt (I := I) g γ s := by
     filter_upwards [hO_nhds] with s hs; exact hgeo s hs
   have hcontAt_ev : ∀ᶠ s in 𝓝 t, ContinuousAt γ s := by
     filter_upwards [hO_nhds] with s hs
     exact (hγ_cont s hs).continuousAt (hO_open.mem_nhds hs)
   have hev_second : ∀ᶠ s in 𝓝 t,
       HasDerivAt (deriv w)
-        (- Geodesic.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
+        (- Equation.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
             (w s)) s := by
     filter_upwards [hsrc_ev, hgeo_ev, hcontAt_ev] with s hsrcs hgeos hcs
-    exact Geodesic.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g q
+    exact Local.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g q
       hcs hsrcs hgeos
   filter_upwards [hev_first, hev_second, hsrc_ev] with s hf hsd hsrcs
   refine ⟨?_, ?_⟩
   · have hpair : HasDerivAt (fun r => (w r, deriv w r))
         ((deriv w s,
-          - Geodesic.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
+          - Equation.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
               (w s))) s := hf.prodMk hsd
     have hrhs : uniqChartPhaseVF (I := I) g q (w s, deriv w s) =
         (deriv w s,
-          - Geodesic.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
+          - Equation.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
               (w s)) := by
       simp only [uniqChartPhaseVF_apply]
     rw [hrhs]; exact hpair
@@ -471,10 +470,10 @@ private theorem chartPhase_eventually_of_geodesicOn_uniq
       rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hsrcs
     have hp_target : extChartAt I q (γ s) ∈ (extChartAt I q).target :=
       (extChartAt I q).map_source hp_ext_source
-    have hws : w s = extChartAt I q (γ s) := by rw [hw_def, chartCurve_def]
+    have hws : w s = extChartAt I q (γ s) := by rw [hw_def, Connection.ParallelTransport.chartCurve_def]
     rw [hws]
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) q hp_target
 
 private def uniqChartPhaseVFAuto (g : SmoothRiemannianMetric I M) (α : M) :
@@ -611,14 +610,14 @@ private theorem chartPhase_continuousAt_of_geodesicOn_uniq
     (hO_open : IsOpen O) (htO : t ∈ O)
     (hγ_cont : ContinuousOn γ O)
     (hsrc : ∀ s ∈ O, γ s ∈ (chartAt H q).source)
-    (hgeo : ∀ s ∈ O, Geodesic.HasGeodesicEquationAt (I := I) g γ s) :
+    (hgeo : ∀ s ∈ O, Equation.HasGeodesicEquationAt (I := I) g γ s) :
     ContinuousAt
       (fun r => (chartCurve (I := I) q γ r, deriv (chartCurve (I := I) q γ) r)) t := by
   have hev := chartPhase_eventually_of_geodesicOn_uniq (I := I) g q hO_open htO hγ_cont hsrc hgeo
   exact (hev.self_of_nhds.1).continuousAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem geodesic_eventuallyEq_of_chartPhase_eq_uniq
     (g : SmoothRiemannianMetric I M) (q : M) {γ₁ γ₂ : ℝ → M} {O : Set ℝ} {t : ℝ}
@@ -626,8 +625,8 @@ private theorem geodesic_eventuallyEq_of_chartPhase_eq_uniq
     (hγ₁_cont : ContinuousOn γ₁ O) (hγ₂_cont : ContinuousOn γ₂ O)
     (hsrc₁ : ∀ s ∈ O, γ₁ s ∈ (chartAt H q).source)
     (hsrc₂ : ∀ s ∈ O, γ₂ s ∈ (chartAt H q).source)
-    (hgeo₁ : ∀ s ∈ O, Geodesic.HasGeodesicEquationAt (I := I) g γ₁ s)
-    (hgeo₂ : ∀ s ∈ O, Geodesic.HasGeodesicEquationAt (I := I) g γ₂ s)
+    (hgeo₁ : ∀ s ∈ O, Equation.HasGeodesicEquationAt (I := I) g γ₁ s)
+    (hgeo₂ : ∀ s ∈ O, Equation.HasGeodesicEquationAt (I := I) g γ₂ s)
     (hphase :
       (chartCurve (I := I) q γ₁ t, deriv (chartCurve (I := I) q γ₁) t)
         = (chartCurve (I := I) q γ₂ t, deriv (chartCurve (I := I) q γ₂) t)) :
@@ -653,7 +652,7 @@ private theorem geodesic_eventuallyEq_of_chartPhase_eq_uniq
   filter_upwards [hceq, hsrc₁_ev, hsrc₂_ev] with s hs hs₁ hs₂
   have hfst : extChartAt I q (γ₁ s) = extChartAt I q (γ₂ s) := by
     have := congrArg Prod.fst hs
-    simpa [hc₁_def, hc₂_def, chartCurve_def] using this
+    simpa [hc₁_def, hc₂_def, Connection.ParallelTransport.chartCurve_def] using this
   have hγ₁_es : γ₁ s ∈ (extChartAt I q).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hs₁
   have hγ₂_es : γ₂ s ∈ (extChartAt I q).source := by
@@ -667,10 +666,10 @@ section GlobalUniqueness
 variable [I.Boundaryless] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsGeodesicOn.eqOn_of_eventuallyEq
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn.eqOn_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {f h : ℝ → M} {O : Set ℝ}
     (hO_open : IsOpen O) (hO_conn : IsPreconnected O)
-    (hf : IsGeodesicOn (I := I) g f O) (hh : IsGeodesicOn (I := I) g h O)
+    (hf : Equation.IsGeodesicOn (I := I) g f O) (hh : Equation.IsGeodesicOn (I := I) g h O)
     (hfc : ContinuousOn f O) (hhc : ContinuousOn h O)
     {q : ℝ} (hq : q ∈ O) (hgerm : f =ᶠ[𝓝 q] h) : EqOn f h O := by
   classical
@@ -749,7 +748,7 @@ theorem IsGeodesicOn.eqOn_of_eventuallyEq
       have hcc : chartCurve (I := I) p f =ᶠ[𝓝 (y : ℝ)]
           chartCurve (I := I) p h := by
         filter_upwards [hy] with r hr
-        simp only [chartCurve_def, hr]
+        simp only [Connection.ParallelTransport.chartCurve_def, hr]
       have hfst : chartCurve (I := I) p f (y : ℝ) =
           chartCurve (I := I) p h (y : ℝ) := hcc.self_of_nhds
       have hsnd : deriv (chartCurve (I := I) p f) (y : ℝ) =
@@ -801,7 +800,7 @@ theorem IsGeodesicOn.eqOn_of_eventuallyEq
           (chartCurve (I := I) p h q, deriv (chartCurve (I := I) p h) q) := by
       have hcc : chartCurve (I := I) p f =ᶠ[𝓝 q] chartCurve (I := I) p h := by
         filter_upwards [hgerm] with r hr
-        rw [chartCurve_def, chartCurve_def, hr]
+        rw [Connection.ParallelTransport.chartCurve_def, Connection.ParallelTransport.chartCurve_def, hr]
       have hfst : chartCurve (I := I) p f q = chartCurve (I := I) p h q :=
         hcc.self_of_nhds
       have hsnd : deriv (chartCurve (I := I) p f) q =
@@ -819,9 +818,9 @@ theorem IsGeodesicOn.eqOn_of_eventuallyEq
 
 end GlobalUniqueness
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+end Local
+
+
+end DifferentialGeometry.Geometry.Geodesic
 
 end

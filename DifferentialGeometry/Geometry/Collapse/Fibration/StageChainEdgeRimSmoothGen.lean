@@ -11,9 +11,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +22,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -47,46 +46,46 @@ variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 theorem exists_edge_functional (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) (cc : Ĉ.edgeBaseOpens) :
     let _ := A.edgeChartedSpace1
-    ∃ ℓ : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ,
+    ∃ ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ,
       mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' => ℓ (Ĉ.edgeValB c')) cc ≠ 0 := by
   intro _
   have hA := A.edge_isManifold1
   have hinj := hA.2.2 cc.1
-  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
+  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
       L.zero => ℝ²)) (Subtype.val : Ĉ.toChain.finalBase 1 → _) cc.1 :=
     (hA.2.1.mdifferentiable (by simp)) cc.1
-  have hval : mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
-      Ĉ.edgeValB cc = mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
+  have hval : mfderiv (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      Ĉ.edgeValB cc = mfderiv (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
         L.zero => ℝ²)) (Subtype.val : Ĉ.toChain.finalBase 1 → _) cc.1 :=
     mfderiv_comp_subtype_val (I := 𝓡 1) Ĉ.edgeBaseOpens (f := Subtype.val)
       (g := Ĉ.edgeValB) (fun _ => rfl) cc hmd
   have hinj' : Function.Injective (mfderiv (𝓡 1)
-      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) Ĉ.edgeValB cc) := by
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) Ĉ.edgeValB cc) := by
     rw [hval]
     exact hinj
   obtain ⟨v', hv'⟩ : ∃ v : EuclideanSpace ℝ (Fin 1), v ≠ 0 :=
     ⟨EuclideanSpace.single 0 1, by simp⟩
   let v : TangentSpace (𝓡 1) cc := v'
   have hv : v ≠ 0 := hv'
-  let w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
-    mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+  let w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
+    mfderiv (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
       Ĉ.edgeValB cc v
   have hw' : w ≠ 0 := fun h0 => hv (hinj' (h0.trans (map_zero _).symm))
   obtain ⟨ℓ, -, hℓ⟩ := exists_dual_vector ℝ w (norm_ne_zero_iff.mpr hw')
   refine ⟨ℓ, fun h0 => ?_⟩
   have hcomp : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' => ℓ (Ĉ.edgeValB c')) cc =
-      ℓ.comp (mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      ℓ.comp (mfderiv (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         Ĉ.edgeValB cc) := by
-    have h2 : mfderiv 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+    have h2 : mfderiv 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         𝓘(ℝ, ℝ) ℓ (Ĉ.edgeValB cc) = ℓ := by
       rw [mfderiv_eq_fderiv]
       exact ℓ.fderiv
     have h1 := mfderiv_comp (I := 𝓡 1) cc (ℓ.mdifferentiableAt (x := Ĉ.edgeValB cc))
       (((Ĉ.contMDiff_edgeValB A) cc).mdifferentiableAt (by simp))
     refine h1.trans ?_
-    exact congrArg (fun M' : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ]
+    exact congrArg (fun M' : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ]
       ℝ => M'.comp (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         Ĉ.edgeValB cc)) h2
   have h6 := hcomp.symm.trans h0
   have h5 : ℓ w = 0 := by
@@ -119,7 +118,7 @@ theorem rim_chart
     (hX₁ : (x₀ : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
-    ∃ (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    ∃ (ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
       (Φ : PartialDiffeomorph 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ × ℝ) C.circleBaseOpens (ℝ × ℝ) ∞),
       C.circleProj ⟨x₀.1, hX₁⟩ ∈ Φ.source ∧
       ∀ y : C.circleDomain, C.circleProj y ∈ Φ.source →
@@ -128,9 +127,9 @@ theorem rim_chart
           ℓ (C.edgeBlockProj y.1)) := by
   intro _ _
   obtain ⟨ℓ, hℓ⟩ := C.toStageChainWithPlanes.exists_edge_functional A (C.edgeProj x₀)
-  have hN : IsOpen (Set.univ : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
+  have hN : IsOpen (Set.univ : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
     ℝ²))) := isOpen_univ
-  have hhN : ContDiffOn ℝ ∞ ℓ (Set.univ : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
+  have hhN : ContDiffOn ℝ ∞ ℓ (Set.univ : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
     P.zero => ℝ²))) := ℓ.contDiff.contDiffOn
   have hfib := C.edge_rim_fibre_in_source hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     x₀ hT hX₁
@@ -159,7 +158,7 @@ theorem rim_local_chart
     (hX₁ : (x₀ : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
-    ∃ (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    ∃ (ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
       (Φ : PartialDiffeomorph 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ × ℝ) C.circleBaseOpens (ℝ × ℝ) ∞)
       (U₀ : Set C.edgeBaseOpens), IsOpen U₀ ∧ C.edgeProj x₀ ∈ U₀ ∧
       C.circleProj ⟨x₀.1, hX₁⟩ ∈ Φ.source ∧
@@ -184,7 +183,7 @@ theorem rim_local_chart
     have hq1 : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E y.1) =
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x₀.1) :=
       congrArg (fun v : C.edgeBaseOpens =>
-        ((v : C.toChain.finalBase 1) : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
+        ((v : C.toChain.finalBase 1) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²))) hy1
     have hy0 : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y.1) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) :=
@@ -284,8 +283,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold

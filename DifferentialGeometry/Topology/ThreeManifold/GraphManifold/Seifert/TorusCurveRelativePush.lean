@@ -20,9 +20,8 @@ open Set Filter Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Planar DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 private theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Ψ (p.1 + m, p.2 + n) = ((Ψ p).1 + m, (Ψ p).2 + n))
@@ -623,7 +622,7 @@ private theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
   · exact torusCover_not_mem_image_of_int hNo2 (k := 0) (by simp) (hCN hx)
   · exact fun hw => ((hiff w).mp hw).1
 
-private theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
+private theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) {U : Set Torus}
     (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) {s : Circle}
     (hs : ∀ w, (φ (betaCircle w)).1 = s →
       mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0)
@@ -728,7 +727,7 @@ private theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix 
   · rintro _ ⟨z, rfl⟩
     refine ⟨hαU ⟨z, rfl⟩, ?_⟩
     have hz : alphaCircle z = torusCover (rep z, 0) := by
-      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, cexp_rep]
+      rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.alphaCircle_cexp, cexp_rep]
     rw [hz]
     exact hCα _
   · rintro p ⟨hpU, hpC⟩
@@ -741,7 +740,7 @@ private theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix 
     rw [hev.mfderiv_eq]
     exact hs w (himp w hw)
 
-theorem exists_isotopic_beta_push (φ : TDiff) (h : torusMatrix φ = 1) (U : Set Torus)
+theorem exists_isotopic_beta_push (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) (U : Set Torus)
     (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) (s : Circle)
     (hs : ∀ w, (φ (betaCircle w)).1 = s →
       mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0)
@@ -759,4 +758,4 @@ theorem exists_isotopic_beta_push (φ : TDiff) (h : torusMatrix φ = 1) (U : Set
       rw [this, hg₁, hσ]⟩
   exact ⟨ψ, hψ, hU', hreg, by omega⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

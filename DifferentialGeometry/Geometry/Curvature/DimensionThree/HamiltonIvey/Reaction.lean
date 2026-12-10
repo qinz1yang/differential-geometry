@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
 open scoped Matrix.Norms.Frobenius
 
@@ -464,9 +464,9 @@ private lemma barrier_ineq_small
         (l1 := l1) (l2 := l2) (l3 := l3) (K := K) (τ := tau)
         h21 h32 hl3 hK hden hboundary
       simpa [S', X, X', reactionSectionalSum3, reactionPinchHeight3,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction23] using hmain
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23] using hmain
     have hg_deriv : HasDerivAt g (S' - (Real.log (X / K) + Real.log (1 + 2 * K * tau) - 2) * X' -
         X * (2 * K / (1 + 2 * K * tau))) 0 := by
       have hBderiv := hasDerivAt_barrier_comp (K := K) (τ := tau) (X := X) (X' := X') hK htau hX
@@ -519,9 +519,9 @@ private lemma reactionDiagonal_trace (l1 l2 l3 : ℝ) :
       reactionSectionalSum3 l1 l2 l3 := by
   rw [hamiltonIveyMatrixReaction_diagonal]
   unfold reactionSectionalSum3
-  simp [DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23, Fin.sum_univ_three]
+  simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23, Fin.sum_univ_three]
 
 private lemma diagonal_add_smul_reaction
     (l1 l2 l3 t : ℝ) :
@@ -605,9 +605,9 @@ private theorem hamiltonIveyConvexMatrixRegion_reaction_small_time_diagonal
   let X : ℝ := max (-l3) 0
   have hS'eq : S' = 2 * (l1 ^ 2 + l2 * l3) + 2 * (l2 ^ 2 + l1 * l3) + 2 * (l3 ^ 2 + l1 * l2) := by
     dsimp [S', reactionSectionalSum3]
-    simp [DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-      DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-      DifferentialGeometry.Dim3Reaction.sectionalReaction23]
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23]
   have hmin0 : minimumRayleighQuotient3 D = l3 := by
     dsimp [D]
     exact minimumRayleighQuotient3_diagonal_eq_last l1 l2 l3 h21 h32
@@ -1041,17 +1041,17 @@ theorem hamiltonIveyConvexMatrixRegionEuclidean_fiber_tangent
 
 def curvatureOperatorMatrixOfRicci (R : Fin 3 → Fin 3 → ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ :=
-  fun i j => rm R (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2 (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1
+  fun i j => rm R (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1
 
 lemma curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction
     (R : Fin 3 → Fin 3 → ℝ) (hR : ∀ i j, R i j = R j i) :
-    (fun i j : Fin 3 => -2 * Bsharp R (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-        (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1) =
+    (fun i j : Fin 3 => -2 * Bsharp R (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+        (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1) =
       hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Bsharp, Bt, rm, curvatureOperatorMatrixOfRicci, hamiltonIveyMatrixReaction, Matrix.mul_apply,
-      Matrix.adjugate_apply, Tensor.LinearAlgebra.bivectorIndex3, kd, sc, Fin.sum_univ_three,
+      Matrix.adjugate_apply, Analysis.LinearAlgebra.bivectorIndex3, kd, sc, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.updateRow_apply,
       hR] <;> ring
 

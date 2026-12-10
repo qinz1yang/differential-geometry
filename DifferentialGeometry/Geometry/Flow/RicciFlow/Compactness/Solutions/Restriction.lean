@@ -11,9 +11,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped _root_.Manifold ContDiff
 
@@ -21,10 +20,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-variable {D D' D'' : RealTimeInterval}
+variable {D D' D'' : Analysis.TimeInterval.RealTimeInterval}
 
 def timeRestrict (F : PointedFlowData.{u, uE, uH} I D)
-    (D' : RealTimeInterval) (hcarrier : D'.carrier ⊆ D.carrier)
+    (D' : Analysis.TimeInterval.RealTimeInterval) (hcarrier : D'.carrier ⊆ D.carrier)
     (hregular : D'.regular ⊆ D.regular) : PointedFlowData.{u, uE, uH} I D' := by
   letI : TopologicalSpace F.M := F.topology
   letI : ChartedSpace H F.M := F.charted
@@ -51,4 +50,4 @@ theorem timeRestrict_self (F : PointedFlowData.{u, uE, uH} I D)
   cases F
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData

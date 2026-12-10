@@ -22,8 +22,8 @@ theorem contDiffOn_diskConformalFactor [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) :
     ContDiffOn ℝ ∞ (diskConformalFactor g q) (Metric.ball (0 : ℂ) 1) := by
-  have hG : MetricFamilySmoothOn (RealTimeInterval.univ 0) (fun _ : ℝ => g) :=
-    metricFamilySmoothOn_stationary g (RealTimeInterval.univ 0)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (Analysis.TimeInterval.RealTimeInterval.univ 0) (fun _ : ℝ => g) :=
+    DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g (Analysis.TimeInterval.RealTimeInterval.univ 0)
   have h : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ => g.inner (diskExtension q p.2)
       (diskMapPartial (diskExtension q) p.2 1) (diskMapPartial (diskExtension q) p.2 1))
       (univ ×ˢ Metric.ball (0 : ℂ) 1) :=

@@ -13,7 +13,6 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
 namespace DiskRegularity
@@ -67,7 +66,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
   obtain ⟨_, hstrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)
@@ -91,7 +90,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
   have hboundary := hQ.boundary_fiber_eq hγ hσ htrace hrankQ hseparate
   have hsingle (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1)
       (w : closedDisk) (hw : q w = q z) : w = z := by
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
+    obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hz
     have hθz : diskBoundary θ = z := Subtype.ext hθ
     exact (hboundary θ w (hw.trans (congrArg q hθz).symm)).trans hθz
   obtain ⟨r₀, hr₀, hr₀1, hcollar⟩ := hQ.exists_singleton_regular_collar hsingle hrankQ

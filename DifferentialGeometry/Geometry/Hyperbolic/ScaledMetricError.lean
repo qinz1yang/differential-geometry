@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Curvature
 open Manifold
 open scoped Manifold ContDiff ENNReal
 
@@ -19,7 +19,7 @@ universe u
 def scaledMetricError (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) :
-    Tensor0SSpace 2 (𝓡 3) p :=
+    TensorField.Tensor0SSpace 2 (𝓡 3) p :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
     (c • localPullInner g' f p - H.metric.inner p)).uncurryLeft
 
@@ -39,7 +39,7 @@ theorem pullback_inner_le_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Ty
     (h0 : Geometry.Hyperbolic.ckErr H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
     c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) ≤
       (1 + δ) * H.metric.inner p w w := by
-  change tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hb := abs_apply_le_sqrt_normSq0S (I := 𝓡 3) H.metric p 2 basis hON
     (scaledMetricError H g' c f p) (vec2 w w)
@@ -105,13 +105,13 @@ theorem ckErr_zero_le_of_quad (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     Geometry.Hyperbolic.ckErr H g' c f 0 p ≤ 3 * e := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) p) = 3 := finrank_euclideanSpace_fin
-  have hinv : MetricInverseInBasis (I := 𝓡 3) H.metric p basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := 𝓡 3) H.metric p basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 3) p)))) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
   have h := sqrt_normSq0S_le_card_of_component_bound (I := 𝓡 3) H.metric p 2 basis hinv
     (scaledMetricError H g' c f p) e he (fun slots => by
-      rw [component0S_apply]
+      rw [TensorField.Coordinates.component0S_apply]
       have e1 : (fun a : Fin 2 => basis (slots a)) = vec2 (basis (slots 0)) (basis (slots 1)) := by
         funext a; fin_cases a <;> rfl
       rw [e1, scaledMetricError_apply_vec2]

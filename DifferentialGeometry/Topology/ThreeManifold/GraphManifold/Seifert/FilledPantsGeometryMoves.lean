@@ -46,9 +46,9 @@ open Set Complex Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold UpperHalfPlane
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMoves
 
-namespace TwoConeFold
+
 
 section Rel
 
@@ -57,7 +57,7 @@ variable {M : Type*} (g : SmoothRiemannianMetric (𝓡 3) ModelCoordinates)
 
 def FoldRel (y y' : ModelCoordinates) : Prop :=
   ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-    Diffeomorph.pullbackMetric g γ = g ∧ γ y = y' ∧
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g ∧ γ y = y' ∧
       ∃ U : TopologicalSpace.Opens ModelCoordinates, y ∈ U ∧ (U : Set ModelCoordinates) ⊆ N ∧
         MapsTo γ (U : Set ModelCoordinates) N ∧ ∀ z ∈ U, F (γ z) = F z
 
@@ -68,26 +68,26 @@ theorem FoldRel.refl' {y : ModelCoordinates} (hN : IsOpen N) (hy : y ∈ N) : Fo
     fun z hz => hz, fun z _ => rfl⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change g.inner x (mfderiv (𝓡 3) (𝓡 3) id x v) (mfderiv (𝓡 3) (𝓡 3) id x w) = _
   rw [mfderiv_id]
   rfl
 
 theorem pullbackMetric_symm_iso {γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (h : Diffeomorph.pullbackMetric g γ = g) : Diffeomorph.pullbackMetric g γ.symm = g := by
+    (h : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g) : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ.symm = g := by
   conv_lhs => rw [← h]
-  rw [Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change g.inner x (mfderiv (𝓡 3) (𝓡 3) id x v) (mfderiv (𝓡 3) (𝓡 3) id x w) = _
   rw [mfderiv_id]
   rfl
 
 theorem pullbackMetric_trans_iso {γ δ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hγ : Diffeomorph.pullbackMetric g γ = g) (hδ : Diffeomorph.pullbackMetric g δ = g) :
-    Diffeomorph.pullbackMetric g (γ.trans δ) = g := by
-  rw [← Diffeomorph.pullbackMetric_trans, hδ, hγ]
+    (hγ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g) (hδ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g δ = g) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (γ.trans δ) = g := by
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, hδ, hγ]
 
 protected theorem FoldRel.symm {y y' : ModelCoordinates} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
   obtain ⟨γ, hγ, hyy, U, hyU, hUN, hmaps, hF⟩ := h
@@ -148,11 +148,11 @@ def rhoTwo (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordina
     (glOfDet_det_pos _ (circleMatrix_det σ)) 0)
 
 theorem zOf_mobiusLogMap (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    zOf (mobiusLogMap g' t p) = ((g' • logPoint p : ℍ) : ℂ) := by
-  rw [zOf, mobiusLogMap, logPoint_logCoords]
+    zOf (Hyperbolic.mobiusLogMap g' t p) = ((g' • Hyperbolic.logPoint p : ℍ) : ℂ) := by
+  rw [zOf, Hyperbolic.mobiusLogMap, Hyperbolic.logPoint_logCoords]
 
 theorem zOf_moveTrans (t : ℝ) (p : ModelCoordinates) : zOf (moveTrans t p) = zOf p := by
-  change zOf (mobiusLogMap _ t p) = _
+  change zOf (Hyperbolic.mobiusLogMap _ t p) = _
   rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   simp [transMatrix, zOf]
 
@@ -167,7 +167,7 @@ theorem zOf_rhoZero (c : ℝ) (p : ModelCoordinates) : zOf (rhoZero c p) = σ.re
 theorem rhoZero_two (c : ℝ) (p : ModelCoordinates) : rhoZero c p 2 = c - p 2 := flipMap_two c p
 
 theorem zOf_rhoOne (p : ModelCoordinates) : zOf (rhoOne σ p) = σ.refl 1 (zOf p) := by
-  change zOf (mobiusLogMap _ 0 (flipMap 0 p)) = _
+  change zOf (Hyperbolic.mobiusLogMap _ 0 (flipMap 0 p)) = _
   rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   change _ = 2 * (σ.width : ℂ) - conj (zOf p)
   have h := coe_logPoint_flipMap 0 p
@@ -179,13 +179,13 @@ theorem zOf_rhoOne (p : ModelCoordinates) : zOf (rhoOne σ p) = σ.refl 1 (zOf p
   ring
 
 theorem rhoOne_two (p : ModelCoordinates) : rhoOne σ p 2 = -p 2 := by
-  change mobiusLogMap _ 0 (flipMap 0 p) 2 = _
+  change Hyperbolic.mobiusLogMap _ 0 (flipMap 0 p) 2 = _
   rw [mobiusLogMap_two, flipMap_two]
   ring
 
 theorem zOf_rhoTwo (c : ℝ) (p : ModelCoordinates) (hp : 0 < (zOf p).im) :
     zOf (rhoTwo σ c p) = σ.refl 2 (zOf p) := by
-  change zOf (mobiusLogMap _ 0 (flipMap c p)) = _
+  change zOf (Hyperbolic.mobiusLogMap _ 0 (flipMap c p)) = _
   rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   have h := coe_logPoint_flipMap c p
   rw [zOf] at h
@@ -204,32 +204,32 @@ theorem zOf_rhoTwo (c : ℝ) (p : ModelCoordinates) (hp : 0 < (zOf p).im) :
   ring
 
 theorem rhoTwo_two (c : ℝ) (p : ModelCoordinates) : rhoTwo σ c p 2 = c - p 2 := by
-  change mobiusLogMap _ 0 (flipMap c p) 2 = _
+  change Hyperbolic.mobiusLogMap _ 0 (flipMap c p) 2 = _
   rw [mobiusLogMap_two, flipMap_two]
   ring
 
 theorem pullbackMetric_moveTrans (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (moveTrans t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (moveTrans t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_pairingDiffeo _ _ _
 
 theorem pullbackMetric_rhoZero (c : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoZero c) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoZero c) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_foldFlip c
 
 theorem pullbackMetric_rhoOne :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoOne σ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoOne σ) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_iso (pullbackMetric_foldFlip 0) (pullbackMetric_pairingDiffeo _ _ _)
 
 theorem pullbackMetric_rhoTwo (c : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoTwo σ c) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (rhoTwo σ c) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_iso (pullbackMetric_foldFlip c) (pullbackMetric_pairingDiffeo _ _ _)
 
 end Moves
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMoves

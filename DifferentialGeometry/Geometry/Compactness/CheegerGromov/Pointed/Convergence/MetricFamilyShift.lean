@@ -22,54 +22,52 @@ public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe v w
 
 theorem eventually_metricDerivNorm_swap_le {M : Type v} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {gs : ℕ → SmoothRiemannianMetric ThreeSpaceModel M} {g gRef : SmoothRiemannianMetric ThreeSpaceModel M}
-    (hconv : CheegerGromovCompactness.MetricCInfConvergenceOnCompacts gs g gRef)
+    [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {gs : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {g gRef : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts gs g gRef)
     {K : Set M} (hK : IsCompact K) (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ i in atTop, ∀ x ∈ K, ∀ q : ℕ, q ≤ p →
-      CheegerGromovCompactness.metricDerivNorm q g (gs i) (gs i) x ≤ ε := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q g (gs i) (gs i) x ≤ ε := by
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   obtain ⟨u, hu, hKu, hcl⟩ := exists_isOpen_superset_and_isCompact_closure hK
   obtain ⟨δ, hδ, hδ1, hdim, hbudget⟩ :=
-    CheegerGromovCompactness.exists_metric_reference_change_delta (E := ThreeSpace) p hε
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := ThreeSpace) p hε
   obtain ⟨N, hN⟩ := (hconv.change_reference g) (closure u) hcl p δ hδ
   filter_upwards [eventually_ge_atTop N] with n hn x hx q hq
-  apply CheegerGromovCompactness.metric_deriv_norm_reference_change_le hu g (gs n) g p hδ.le
+  apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le hu g (gs n) g p hδ.le
     hδ1.le hdim hbudget
   · intro y _ r _
-    rw [CheegerGromovCompactness.metricDerivNorm_self]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_self]
     exact hδ.le
   · intro y hy r hr
-    exact (CheegerGromovCompactness.derivNorm_le_sup hcl hr (gs n) g g (subset_closure hy)).trans
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hcl hr (gs n) g g (subset_closure hy)).trans
       (hN n hn).le
   · exact hKu hx
   · exact hq
 
 section PointedMetricConvergence
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Metric.Convergence
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
-    {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} {V : ℕ → Opens P.M}
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} {V : ℕ → Opens P.M}
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} {ψ : ℕ → ℕ}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
+    {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M} {ψ : ℕ → ℕ}
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K p
@@ -89,13 +87,13 @@ theorem metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
 
 end PointedMetricConvergence
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 section ShiftedConvergenceAtZero
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Metric.Convergence
 
 universe w
 
@@ -105,18 +103,18 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 private local instance opensSigmaCompactShiftedAtZero {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
+  isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U.isOpen)
 
 theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
-    {X : PointedRiemannianSeq.{w, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
@@ -143,12 +141,12 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
   let _ : SigmaCompactSpace U := opensSigmaCompactShiftedAtZero U
   let g₁ := P.metric.restrictOpen (V k)
   let g₀_U := g₁.restrictOpen U
-  let A : (i : ℕ) → (hi : N k ≤ ψ i) → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (V k) :=
+  let A : (i : ℕ) → (hi : N k ≤ ψ i) → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (V k) :=
     fun i hi t => localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi)
-  let g_seq : ℕ → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U :=
+  let g_seq : ℕ → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U :=
     fun i t => if hi : N k ≤ ψ i then (A i hi t).restrictOpen U else g₀_U
   have h0k : (0 : ℝ) ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 := ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩
-  have hconvC := Geometry.Neck.metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
+  have hconvC := CheegerGromov.Pointed.Convergence.metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
     (h := fun k n _ => h k n 0) (G := fun _ => P.metric)
     (fun k K hK p η hη => (hconv0 k K hK p η hη).imp fun _ hj i hi =>
       (hj i hi).imp fun _ hb _ _ => hb) k h0k
@@ -175,7 +173,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
       eventually_ge_atTop j₁] with i hi hij₁
     obtain ⟨hi', hlt⟩ := hj₁ i hij₁
     dsimp only [g_seq]
-    rw [dite_eq_left hi, metricDerivNormSupOn_restrictOpen]
+    rw [dite_eq_left hi, DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen]
     simpa only [A] using hlt
   have hLip_U : ∀ p' : ℕ, ∃ L : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ Icc (-c k) 0, ∀ t' ∈ Icc (-c k) 0, ∀ x : U, ∀ a : ℕ, a ≤ p' →
@@ -184,11 +182,11 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
     obtain ⟨L₀, hL₀⟩ := hLip k p'
     set L₀' := max L₀ 0
     have hL₀'0 : 0 ≤ L₀' := le_max_right _ _
-    set D := metricCovariantDerivativeComparisonConstant (E := ThreeSpace) 2 p'
-    have hD0 : 0 ≤ D := metric_covariant_derivative_comparison_constant_nonneg (E := ThreeSpace) 2 p'
+    set D := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := ThreeSpace) 2 p'
+    have hD0 : 0 ≤ D := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := ThreeSpace) 2 p'
     set Λ := Real.sqrt ((1 + 1) ^ (2 + p')) * (1 + 1 * D * ((p' : ℝ) + 1))
     refine ⟨Λ * L₀', ?_⟩
-    have hswap := Geometry.Neck.eventually_metricDerivNorm_swap_le hconvC hcl p'
+    have hswap := CheegerGromov.Pointed.Convergence.eventually_metricDerivNorm_swap_le hconvC hcl p'
       (show (0 : ℝ) < 1 / 2 by norm_num)
     filter_upwards [hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k)),
       hψ.tendsto_atTop.eventually himage, hfψ.eventually hL₀, hswap] with i hi ⟨_, himg⟩ hLi hsw
@@ -206,7 +204,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
     set Z := A i hi 0
     have hZ : ∀ y ∈ u, ∀ q : ℕ, q ≤ p' → metricDerivNorm q g₁ Z Z y ≤ 1 / 2 := fun y hy q hq => by
       simpa only [dite_eq_left hi, A, Z] using hsw y (subset_closure hy) q hq
-    have hequiv : ∀ y ∈ u, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    have hequiv : ∀ y ∈ u, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         (1 + 1 : ℝ)⁻¹ * Z.inner y v v ≤ g₁.inner y v v ∧
           g₁.inner y v v ≤ (1 + 1) * Z.inner y v v := fun y hy v => by
       have hb := Geometry.Metric.inner_bounds_of_metricDerivNorm_le Z g₁ y
@@ -217,22 +215,22 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
         · exact (Z.pos y v hv).le
       norm_num
       constructor <;> linarith only [hnn, hb.1, hb.2]
-    have hcov : ∀ y ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p' → metricCovDerivNorm q g₁ Z y ≤ 1 := by
+    have hcov : ∀ y ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p' → DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q g₁ Z y ≤ 1 := by
       intro y hy q hq1 hqp
       obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_le' hq1
-      rw [← metricDerivNorm_succ_self_reference]
+      rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_succ_self_reference]
       linarith only [hZ y hy _ hqp]
     intro t ht t' ht' x a ha
     dsimp only [g_seq]
-    rw [dite_eq_left hi, dite_eq_left hi, metricDerivNorm_restrictOpen]
+    rw [dite_eq_left hi, dite_eq_left hi, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     have hpt : ∀ r ≤ p', metricDerivNorm r (A i hi t) (A i hi t') Z (x : V k) ≤ L₀' * |t - t'| := by
       intro r hr
       dsimp only [A, Z]
-      rw [metricDerivNorm_localPullMetric]
+      rw [DerivativeNorm.metricDerivNorm_localPullMetric]
       exact (hLi t ht t' ht' _ (hball x) r hr).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _))
     rcases Nat.eq_zero_or_pos a with rfl | hapos
-    · have hzero := diffNorm_zero_change (A i hi t) (A i hi t') g₁ Z (x : V k)
+    · have hzero := DerivativeNorm.diffNorm_zero_change (A i hi t) (A i hi t') g₁ Z (x : V k)
         (by norm_num) (hequiv (x : V k) x.2)
       have h1 : Real.sqrt ((1 + 1 : ℝ) ^ 2) ≤ Real.sqrt ((1 + 1 : ℝ) ^ (2 + p')) :=
         Real.sqrt_le_sqrt (pow_le_pow_right₀ (by norm_num) (by omega))
@@ -249,7 +247,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
         _ ≤ Λ * (L₀' * |t - t'|) :=
             mul_le_mul hΛ_ge (hpt 0 ha) (Real.sqrt_nonneg _) (by positivity)
         _ = Λ * L₀' * |t - t'| := by ring
-    · have hswapPt := metricDerivNorm_le_of_reference_swap_of_covDerivNorm hu
+    · have hswapPt := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_le_of_reference_swap_of_covDerivNorm hu
         (A i hi t) (A i hi t') g₁ Z p' zero_le_one le_rfl hequiv hcov hapos ha x.2
       have hsum : ∑ q ∈ Finset.range a, metricDerivNorm q (A i hi t) (A i hi t') Z (x : V k) ≤
           (a : ℝ) * (L₀' * |t - t'|) := by
@@ -299,22 +297,22 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
   obtain ⟨hi, hσi, hlt⟩ := hj₀ i hij
   refine ⟨hi, hσi, ?_⟩
   dsimp only [g_seq] at hlt
-  rw [dite_eq_left hi, metricDerivNormSupOn_restrictOpen, himgK] at hlt
+  rw [dite_eq_left hi, DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen, himgK] at hlt
   exact hlt
 
 theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_window
-    {X : PointedRiemannianSeq.{w, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
-    {c : ℕ → ℝ} {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} (hG0 : G 0 = P.metric) {ψ : ℕ → ℕ}
+    {c : ℕ → ℝ} {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M} (hG0 : G 0 = P.metric) {ψ : ℕ → ℕ}
     (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
@@ -337,8 +335,8 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
   obtain ⟨L, hL⟩ := hLip k p
   set L' := max L 0 with hL'_def
   have hL'0 : 0 ≤ L' := le_max_right _ _
-  set D := metricCovariantDerivativeComparisonConstant (E := ThreeSpace) 2 p with hD_def
-  have hD0 : 0 ≤ D := metric_covariant_derivative_comparison_constant_nonneg (E := ThreeSpace) 2 p
+  set D := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := ThreeSpace) 2 p with hD_def
+  have hD0 : 0 ≤ D := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := ThreeSpace) 2 p
   set Λ := Real.sqrt ((1 + 1) ^ (2 + p)) * (1 + 1 * D * ((p : ℝ) + 1)) with hΛ_def
   have hΛ0 : 0 ≤ Λ := by positivity
   have hsk : s ∈ Icc (-c k) 0 := ⟨hk.le, hs⟩
@@ -357,7 +355,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     exact hb t ht
   have hconv0 := hconvAt h0k
   rw [hG0] at hconv0
-  have hswap := Geometry.Neck.eventually_metricDerivNorm_swap_le hconv0 hcl p
+  have hswap := CheegerGromov.Pointed.Convergence.eventually_metricDerivNorm_swap_le hconv0 hcl p
     (show (0 : ℝ) < 1 / 2 by norm_num)
   obtain ⟨j₁, hj₁⟩ := hconvAt hsk K hK p (η / 2) (by positivity)
   have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
@@ -415,7 +413,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
   set B := localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi) with hB_def
   set Z := localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi) with hZ_def
   set g₁ := P.metric.restrictOpen (V k) with hg₁_def
-  have hequiv : ∀ x ∈ u, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+  have hequiv : ∀ x ∈ u, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
       (1 + 1 : ℝ)⁻¹ * Z.inner x v v ≤ g₁.inner x v v ∧
         g₁.inner x v v ≤ (1 + 1) * Z.inner x v v := by
     intro x hx v
@@ -427,18 +425,18 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
       · exact (Z.pos x v hv).le
     norm_num
     constructor <;> linarith only [hb.1, hb.2, hnn]
-  have hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p → metricCovDerivNorm q g₁ Z x ≤ 1 := by
+  have hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q g₁ Z x ≤ 1 := by
     intro x hx q hq1 hqp
     obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_le' hq1
-    rw [← metricDerivNorm_succ_self_reference]
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_succ_self_reference]
     exact (hZ x hx _ hqp).trans (by norm_num)
   have hlipK : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn K r A B Z ≤ L' * |σi - s| := by
     intro r hr
-    refine metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
-    rw [hA_def, hB_def, hZ_def, metricDerivNorm_localPullMetric]
+    refine DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
+    rw [hA_def, hB_def, hZ_def, DerivativeNorm.metricDerivNorm_localPullMetric]
     exact (hLi σi hσI s hsk _ (hball x) a (ha.trans hr)).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _))
-  have hswapK := metricDerivNormSupOn_le_of_reference_swap_of_covDerivNorm hK hu hKu A B g₁ Z p
+  have hswapK := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNormSupOn_le_of_reference_swap_of_covDerivNorm hK hu hKu A B g₁ Z p
     zero_le_one le_rfl (by positivity : 0 ≤ L' * |σi - s|) hequiv hcov hlipK
   have hS2nn : 0 ≤ metricDerivNormSupOn K p B ((G s).restrictOpen (V k)) g₁ :=
     Real.sSup_nonneg fun r ⟨a, _, x, _, hr⟩ => hr ▸ Real.sqrt_nonneg _
@@ -449,12 +447,12 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     have h1 := mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_right zero_le_one : Λ * L' ≤ Λ * L' + 1) (abs_nonneg (σi - s))
     nlinarith only [hlt, h1]
-  refine lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ _
+  refine lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall K p _ _ _
     (Λ * (L' * |σi - s|) + metricDerivNormSupOn K p B ((G s).restrictOpen (V k)) g₁)
     (by positivity) fun a ha x hx => ?_) (by simpa only [add_halves] using add_lt_add hsmall hS2)
-  exact (metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
-    ((derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (derivNorm_le_sup hK ha B _ g₁ hx))
+  exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
+    ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK ha B _ g₁ hx))
 
 end ShiftedConvergenceAtZero
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

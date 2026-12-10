@@ -17,7 +17,6 @@ open scoped Manifold ContDiff Topology RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -29,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomorphism
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJD : J ⊆ D.regular)
     (hι : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -45,15 +44,15 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomo
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
       (fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
         ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-        (rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))) (J ×ˢ (Set.univ : Set M)) := by
+        (DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))) (J ×ˢ (Set.univ : Set M)) := by
   apply Bundle.ExteriorPower.contMDiffOnSpacetimeEndomorphism_traceNormalizedCurvatureEndomorphism F V _
-    (fun t x => rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
+    (fun t x => DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
   exact ((contMDiffOn_regular_of_solution S hS).mono
     (Set.prod_mono hJD Set.Subset.rfl)).multilinear_bundle_comp (fun _ => hι)
 
 omit [I.Boundaryless] in
 theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJD : J ⊆ D.carrier)
     (hι : ContinuousOn
@@ -70,7 +69,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
         (exteriorPower.traceNormalizedCurvatureEndomorphism
           ((S.rm04 p.1 p.2).compContinuousLinearMap
             (fun _ => (ι p.1 p.2).toContinuousLinearMap))
-          (rm04_compContinuousLinearMap_isAlgCurvForm S p.1 p.2 (ι p.1 p.2))))
+          (DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S p.1 p.2 (ι p.1 p.2))))
       (J ×ˢ (Set.univ : Set M)) := by
   have hTzero : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)) 0
@@ -95,7 +94,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
     (I := I) F V 0 (by simp)
     (fun q : ℝ × M => (S.rm04 q.1 q.2).compContinuousLinearMap
       (fun _ => (ι q.1 q.2).toContinuousLinearMap))
-    (fun q => rm04_compContinuousLinearMap_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
+    (fun q => DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
     (hTpull p hp)).continuousWithinAt
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [I.Boundaryless] [IsContMDiffRiemannianBundle I ∞ F V] in
@@ -135,7 +134,7 @@ private theorem exists_symmetric_endomorphism_sections_of_slices
       (TotalSpace.mk' (F →L[ℝ] F) p.2) (hAeq p.1 hp.1 p.2))
 
 theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J K : Set ℝ} (hJD : J ⊆ D.carrier) (hKJ : K ⊆ J) (hKD : K ⊆ D.regular)
     (hι : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -149,7 +148,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
+      (DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
     ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
       (∀ t ∈ J, ∀ x, A t x = R t x) ∧
@@ -168,7 +167,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
     ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-    (rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
+    (DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
   have hιslice (t : ℝ) (ht : t ∈ J) : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun x => ⟨ht, Set.mem_univ x⟩)
@@ -185,7 +184,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
     (traceNormalizedCurvatureEndomorphism_pullback_continuousOn S hS ι hJD hι.continuousOn)
 
 theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJD : J ⊆ D.regular)
     (hι : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -199,7 +198,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
+      (DifferentialGeometry.Geometry.Metric.Family.rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
     ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
       (∀ t ∈ J, ∀ x, A t x = R t x) ∧

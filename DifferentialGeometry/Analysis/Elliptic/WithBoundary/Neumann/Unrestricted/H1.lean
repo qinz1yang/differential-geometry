@@ -22,20 +22,18 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
   borel _
@@ -304,10 +302,10 @@ theorem unrestrictedNeumannResolvent_inner_eq_lpFunctional
   rw [ContinuousLinearMap.comp_apply, unrestrictedH1ComplRieszRepr_inner,
     lpFunctionalCLMUnrestricted_apply]
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end

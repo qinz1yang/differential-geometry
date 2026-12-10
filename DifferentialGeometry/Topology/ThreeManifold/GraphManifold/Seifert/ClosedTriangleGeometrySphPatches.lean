@@ -45,38 +45,37 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace Lay
 
-open TwoConeFold
+
+
+
 
 variable (K : SphDatum)
 
 def goodZero (z : ℂ) : Prop :=
   0 < K.σ.wallSide 1 z ∧ 0 < K.σ.wallSide 2 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
-    0 < (1 + conj K.σ.vertexTwo * z).re ∧ (K.D.f z).re < -(3 / 2) ∧ |z.im| < sphMu K / 2 ∧
-    (radTwo K < ‖K.σ.rotTwo z‖ ∨
+    0 < (1 + conj K.σ.vertexTwo * z).re ∧ (K.D.f z).re < -(3 / 2) ∧ |z.im| < ClosedTriangleGeometrySphDiscs.sphMu K / 2 ∧
+    (ClosedTriangleGeometrySphDiscs.radTwo K < ‖K.σ.rotTwo z‖ ∨
       exp (-((K.σ.θ₂ : ℂ) * I)) * K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2)) ∧
-    (radThree K < ‖z‖ ∨ z ∈ wedgeSet (K.σ.θ₃ / 2))
+    (ClosedTriangleGeometrySphDiscs.radThree K < ‖z‖ ∨ z ∈ wedgeSet (K.σ.θ₃ / 2))
 
 def goodOne (z : ℂ) : Prop :=
   0 < K.σ.wallSide 0 z ∧ 0 < K.σ.wallSide 2 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
     0 < (1 + conj K.σ.vertexTwo * z).re ∧ 3 / 2 < (K.D.f z).re ∧
-    (radOne K < ‖K.σ.rotOne z‖ ∨ K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
-    (radThree K < ‖z‖ ∨ exp (-((K.σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (K.σ.θ₃ / 2))
+    (ClosedTriangleGeometrySphDiscs.radOne K < ‖K.σ.rotOne z‖ ∨ K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
+    (ClosedTriangleGeometrySphDiscs.radThree K < ‖z‖ ∨ exp (-((K.σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (K.σ.θ₃ / 2))
 
 def goodTwo (z : ℂ) : Prop :=
   0 < K.σ.wallSide 0 z ∧ 0 < K.σ.wallSide 1 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
     0 < (1 + conj K.σ.vertexTwo * z).re ∧ -(3 / 2) < (K.D.f z).re ∧ (K.D.f z).re < 3 / 2 ∧
     normSq (K.D.f z) < 25 / 4 ∧
-    (radOne K < ‖K.σ.rotOne z‖ ∨
+    (ClosedTriangleGeometrySphDiscs.radOne K < ‖K.σ.rotOne z‖ ∨
       exp (-((K.σ.θ₁ : ℂ) * I)) * K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
-    (radTwo K < ‖K.σ.rotTwo z‖ ∨ K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2))
+    (ClosedTriangleGeometrySphDiscs.radTwo K < ‖K.σ.rotTwo z‖ ∨ K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2))
 
 def defect (z : ℂ) : ℝ :=
   psiS K.σ.vertexOne z + psiS K.σ.vertexOne (K.σ.refl 2 z) - psiS K.σ.vertexTwo z -
@@ -388,11 +387,11 @@ theorem main_conj : ∀ z ∈ mainSet K, conj z ∈ mainSet K → z ∈ patchZer
   · rw [conj_im] at h'
     exact absurd h' (not_lt.mpr (neg_nonpos.mpr h.le))
 
-theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (radOne K) := by
+theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) := by
   intro z hz h1
-  have hi := im_gt_of_mem_discOne K h1
+  have hi := ClosedTriangleGeometrySphDiscs.im_gt_of_mem_discOne K h1
   rw [conj_im] at hi
-  have hm := sphMu_pos K
+  have hm := ClosedTriangleGeometrySphDiscs.sphMu_pos K
   rcases im_pos_or_patchZero K z hz with h | h
   · have hb := (abs_lt.mp h.2.1.2.2.2.2.2.1).1
     linarith only [hb, hi, hm]
@@ -400,10 +399,10 @@ theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (radOne K) := b
 
 end Main
 
-end Lay
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches

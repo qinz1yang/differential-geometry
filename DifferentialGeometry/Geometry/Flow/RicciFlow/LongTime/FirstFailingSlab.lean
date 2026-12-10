@@ -61,7 +61,7 @@ theorem eventSlabsDerivative_or_firstBadSlab (Ctime : ℝ≥0) (q : ℝ)
     have hbad : ¬ (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime q
         (H.time i.succ) := fun hb => hiBad (fun _ => hb)
     refine ⟨i, hik, ?_, ?_⟩
-    · unfold OrientedThreeStage.IncomingSlab.DerivativeBoundBefore at hbad
+    · unfold DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore at hbad
       push Not at hbad
       exact hbad
     · intro j hj
@@ -111,7 +111,7 @@ theorem activeStage_eq_castSucc_of_mem (j : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.toHistory.horizon)
     (hv : (v : ℝ) ∈ Ioo (H.time j.castSucc) (H.time j.succ)) :
     H.toHistory.activeStage v = j.castSucc := by
-  refine ObservedHistory.activeStage_eq_of_maximal _ v j.castSucc hv.1.le fun k' hk' => ?_
+  refine EventData.ObservedHistory.activeStage_eq_of_maximal _ v j.castSucc hv.1.le fun k' hk' => ?_
   have hk'lt : H.time k' < H.time j.succ := lt_of_le_of_lt hk' hv.2
   have : k' < j.succ := H.time_strictMono.lt_iff_lt.mp hk'lt
   exact Fin.le_castSucc_iff.mpr this
@@ -130,7 +130,7 @@ theorem eventSlabsDerivative_of_hfirst {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {q σ
   have hhor : H.time j.succ ≤ H.horizon :=
     (H.time_strictMono.monotone (Fin.le_last _)).trans H.time_le_horizon
   have ht0 : (0 : ℝ) ≤ t :=
-    le_trans (ObservedHistory.time_nonneg H.toHistory j.castSucc) ht.1.le
+    le_trans (EventData.ObservedHistory.time_nonneg H.toHistory j.castSucc) ht.1.le
   let v : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, ht0, ht.2.le.trans hhor⟩
   have hA : H.toHistory.activeStage v = j.castSucc :=
     activeStage_eq_castSucc_of_mem j v ht
@@ -142,9 +142,9 @@ theorem eventSlabsDerivative_of_hfirst {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {q σ
         Ctime * metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) t) z ^ 2 :=
     fun z hz => (hfirst v htσ z hz).2
   rw [hA] at h2
-  have h3 := h2 y (by rw [ObservedHistory.stageMetric_castSucc_apply]; exact hR) ht.1
+  have h3 := h2 y (by rw [EventData.ObservedHistory.stageMetric_castSucc_apply]; exact hR) ht.1
     (lt_of_lt_of_le ht.2 hhor)
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h3
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h3
   exact h3
 
 theorem not_dt_clause_of_heq {Ctime : ℝ≥0} (j : Fin H.eventCount)
@@ -161,7 +161,7 @@ theorem not_dt_clause_of_heq {Ctime : ℝ≥0} (j : Fin H.eventCount)
   have hzy : z = y := eq_of_heq hz
   subst hzy
   have h := hdt ht.1 hhor
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact absurd h (not_le.mpr hbad)
 
 theorem not_hasSpatialCanonicalTimeControl_of_slab {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -175,7 +175,7 @@ theorem not_hasSpatialCanonicalTimeControl_of_slab {eps C1 C2 : ℝ} {Ctime : �
       ∀ z : (H.toHistory.stageAt v).Carrier, HEq z y →
         ¬ H.toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
   have ht0 : (0 : ℝ) ≤ t :=
-    le_trans (ObservedHistory.time_nonneg H.toHistory j.castSucc) ht.1.le
+    le_trans (EventData.ObservedHistory.time_nonneg H.toHistory j.castSucc) ht.1.le
   let v : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, ht0, hhor.le⟩
   have hA : H.toHistory.activeStage v = j.castSucc :=
     activeStage_eq_castSucc_of_mem j v ht

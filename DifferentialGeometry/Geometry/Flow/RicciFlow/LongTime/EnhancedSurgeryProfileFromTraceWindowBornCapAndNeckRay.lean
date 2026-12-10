@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -26,12 +26,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -63,7 +63,7 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -80,11 +80,11 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
               A.pairEDist (hat := hat) B v hav hvt ≤
-                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-                    ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                      (StandardCap.transitionEnd + 11) ^ 2)))
-                    (4 * (StandardCap.transitionEnd + 11) *
-                      (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+                    ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+                    (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) *
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))) ^ (2 * n₀) *
                   (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
@@ -95,8 +95,8 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
@@ -104,7 +104,7 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -139,8 +139,8 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
                 (H.activeStage_mono hut) x,
               B.isRmBoundedBy (hat := hut) (K * Q) ∧
               ∃ (b : (H.event e).RetainedBoundaryIndex)
-                (z : standardCapWindow params.modelRadius),
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                 HEq (((records n e).static b).window z)
                   (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                 ((records n e).static b).neck.scale ≤ c * Q
@@ -151,11 +151,11 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
           Born x) →
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
-          curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
+          CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J)
     (hneckRay : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -171,7 +171,7 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
+            DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
               ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, r i < q.neckRadius (t i)) →
           (∀ i, riemannianEDistOf ((F.tower.history (idx i)).toHistory.stageMetric
@@ -179,16 +179,16 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
             ENNReal.ofReal (A * r i)) →
         ∀ (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i), (∀ i, Q i = Hbase * (r i ^ 2)⁻¹) →
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps
             ({ obj := fun i =>
                 { M := ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier
                   basepoint := anchor i
                   metric := scaleMetric (Q i) (hQ i)
                     ((F.tower.history (idx i)).toHistory.stageMetric
                       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) } } :
-              PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-          (M : MetricConvergenceData Phi),
+              PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+          (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
           (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) →
         let _ : EMetricSpace Pl.M := Pl.emetricSpace

@@ -13,7 +13,7 @@ open Complex
 open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {K : ℝ}
 
@@ -208,4 +208,4 @@ theorem contDiffAt_innerBridge (hK : 0 < K) {fη₂ fη₁ fw fq : ℂ → ℝ} 
         ((hη₂.pow 2 |>.add contDiffAt_const).mul (hη₁.pow 2 |>.add contDiffAt_const)) (hd z)))
   exact contDiffAt_twoCircle hA hB hw hP (innerCofactor_pos hK hη₂0 hη₁0 hq0) (by norm_num)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

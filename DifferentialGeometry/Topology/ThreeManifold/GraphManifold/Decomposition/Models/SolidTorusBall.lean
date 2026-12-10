@@ -16,9 +16,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall
 
-abbrev Wc : CompactCarrier.{0} := RadialBand.carrier
+abbrev Wc : CompactCarrier.{0} := Models.carrier
 
 local instance carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -321,7 +321,7 @@ theorem pieceBoundary_capPiece :
     nlinarith
 
 def ballNear : TopologicalSpace.Opens Wc.Carrier :=
-  ⟨{p | RadialBand.height p < 0}, isOpen_lt RadialBand.height_continuous continuous_const⟩
+  ⟨{p | Models.height p < 0}, isOpen_lt Models.height_continuous continuous_const⟩
 
 theorem ballNear_interior : (ballNear : Set Wc.Carrier) ⊆ Wc.interior := by
   intro p hp
@@ -343,7 +343,7 @@ def ballZeroDomains : ZeroDomains Wc where
   model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
 
 theorem height_lt_of_ratio {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val).re) :
-    RadialBand.height p < -(1 / 4 : ℝ) := by
+    Models.height p < -(1 / 4 : ℝ) := by
   have h1 := norm_sphereSecond_sq_eq p.val
   have h2 : (4 / 5 : ℝ) ^ 2 ≤ ‖sphereSecond p.val‖ ^ 2 := by
     apply pow_le_pow_left₀ (by norm_num)
@@ -352,15 +352,15 @@ theorem height_lt_of_ratio {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val).
   nlinarith
 
 theorem ball_cusp_disjoint :
-    Disjoint (range capPiece.map) (range RadialBand.cuspPiece.map) := by
+    Disjoint (range capPiece.map) (range RadialTorusCusp.cuspPiece.map) := by
   rw [Set.disjoint_left]
   rintro p hp hc
-  change p ∈ range RadialBand.cuspToCarrier at hc
-  rw [RadialBand.cuspToCarrier_range] at hc
+  change p ∈ range RadialTorusCusp.cuspToCarrier at hc
+  rw [RadialTorusCusp.cuspToCarrier_range] at hc
   have hr : p ∈ range capPiece.map := hp
   rw [range_capPiece] at hr
   have := height_lt_of_ratio (ratioBall_le_zero_iff.1 hr)
-  have hc' : -(1 / 4 : ℝ) ≤ RadialBand.height p := hc
+  have hc' : -(1 / 4 : ℝ) ≤ Models.height p := hc
   linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall

@@ -22,12 +22,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Curvature
 
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -95,7 +93,7 @@ private theorem eval_mkDerivation_C_eq_sum_pderiv {σ : Type*} [Fintype σ]
 
 omit [I.Boundaryless] in
 private theorem curvatureJetPolynomialValues_cast
-    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (v : CurvatureJetPolynomialVariable n N) :
     curvatureJetPolynomialValues S (N + 1) t basis (curvatureJetVariableCast n N v) =
       curvatureJetPolynomialValues S N t basis v := by
@@ -214,12 +212,12 @@ private theorem mvfderiv_congr_of_eventuallyEq {f₁ f : M → ℝ} {x : M}
 
 omit [I.Boundaryless] in
 theorem component0S_totalNabla_curvatureJetPolynomial
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) {t : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {t : ℝ}
     (ht : t ∈ D.regular) {n N r : ℕ}
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ)
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) r)
-    (nablaA : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) (r + 1))
-    (hreal : TotalNabla0SRealizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) r)
+    (nablaA : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) (r + 1))
+    (hreal : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       r (S.connection t) A nablaA)
     (hA : ∀ (y : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I y)) (s : Fin r → Fin n),
       component0S (I := I) b (A y) s =
@@ -233,7 +231,7 @@ theorem component0S_totalNabla_curvatureJetPolynomial
   set w : TangentSpace I x := basis (slots 0) with hw
   obtain ⟨V, hVx, hVpar, hVsm⟩ :=
     DifferentialGeometry.Geometry.Connection.exists_localFrame_parallelAt (I := I) n x basis w (S.connection t)
-  obtain ⟨basisOf, hbasisOf⟩ := DifferentialGeometry.VectorBundle.exists_basis_family_eventually_eq_of_frame_at (I := I) n x basis V hVx
+  obtain ⟨basisOf, hbasisOf⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_basis_family_eventually_eq_of_frame_at (I := I) n x basis V hVx
     (fun a => (hVsm a).contMDiffAt.of_le (by simp))
   have hbasisOfx : basisOf x = basis := by
     ext a
@@ -258,11 +256,11 @@ theorem component0S_totalNabla_curvatureJetPolynomial
       (X := fun y => V a y) (Y := fun y => V b y)
       (hVsm a).contMDiffAt (hVsm b).contMDiffAt (by simp)
     simpa only [Gram, Matrix.of_apply] using h
-  have hprod : Matrix.of (basisInvMetric (I := I) (S.metric t) x (basisOf x)) * Gram x = 1 := by
+  have hprod : Matrix.of (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x (basisOf x)) * Gram x = 1 := by
     ext a b
     rw [Matrix.mul_apply, Matrix.one_apply]
     simpa only [Gram, Matrix.of_apply, hbasisOfx, hVx] using
-      (basisInvMetric_isInverse (I := I) (S.metric t) x (basisOf x) a b).1
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (S.metric t) x (basisOf x) a b).1
   have hdetGram : (Gram x).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
   have hv : ∀ i : CurvatureJetPolynomialVariable n N,
       MDiffAt (fun y => curvatureJetPolynomialValues S N t (basisOf y) i) x := by
@@ -278,13 +276,13 @@ theorem component0S_totalNabla_curvatureJetPolynomial
           ext i j
           simp only [Matrix.of_apply, Gram]
           rw [hp i, hp j]
-        rw [basisInvMetric_eq_matrix_inv, hmat]
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_eq_matrix_inv, hmat]
       exact ((contMDiffAt_matrix_inv_entry (I := I) (G := Gram) hGram hdetGram a.1 a.2
         ).mdifferentiableAt (by simp)).congr_of_eventuallyEq heq
     | inr b =>
       have heq : (fun y => curvatureJetPolynomialValues S N t (basisOf y) (Sum.inr b))
           =ᶠ[𝓝 x]
-          fun y => nablaKRm04Field (I := I) S t b.1.val y
+          fun y => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t b.1.val y
             (fun a : Fin (4 + b.1.val) => V (b.2 a) y) := by
         filter_upwards [hbasisOf] with p hp
         simp only [curvatureJetPolynomialValues, component0S_apply]
@@ -292,22 +290,22 @@ theorem component0S_totalNabla_curvatureJetPolynomial
         funext a
         exact hp (b.2 a)
       have hcont : ContMDiffAt I 𝓘(ℝ) ∞
-          (fun y => nablaKRm04Field (I := I) S t b.1.val y
+          (fun y => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t b.1.val y
             (fun a : Fin (4 + b.1.val) => V (b.2 a) y)) x :=
-        DifferentialGeometry.TensorMultilinear.contMDiffAt_section_apply
+        DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiffAt_section_apply
           (𝕜 := ℝ) (I := I)
-          (T := fun y => nablaKRm04Field (I := I) S t b.1.val y)
+          (T := fun y => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t b.1.val y)
           (v := fun a y => V (b.2 a) y)
-          ((nablaKRm04Field (I := I) S t b.1.val).contMDiff x)
+          ((DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t b.1.val).contMDiff x)
           (fun a => (hVsm (b.2 a)).contMDiffAt)
       exact (hcont.mdifferentiableAt (by simp)).congr_of_eventuallyEq heq
   have hmetricCompatible : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (S.connection t) (S.metric t) := by
-    simpa only [SolutionFamily.family_connection, RealTimeInterval.regularToFlow_val] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_connection, Analysis.TimeInterval.RealTimeInterval.regularToFlow_val] using
       S.metricCompatible (D.regularToFlow ⟨t, ht⟩)
   have hd0 : ∀ a : Fin n × Fin n,
       mvfderiv I (fun p => curvatureJetPolynomialValues S N t (basisOf p) (Sum.inl a)) x w = 0 :=
-    fun a => DifferentialGeometry.Geometry.Riemannian.mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame (I := I)
+    fun a => DifferentialGeometry.Geometry.Connection.ParallelTransport.mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame (I := I)
       hmetricCompatible V basisOf hbasisOf hVmet hVs hVpar a.1 a.2
   have hd : ∀ (k : Fin (N + 1)) (ts : Fin (4 + k.val) → Fin n),
       mvfderiv I (fun p => curvatureJetPolynomialValues S N t (basisOf p) (Sum.inr ⟨k, ts⟩)) x w
@@ -316,14 +314,14 @@ theorem component0S_totalNabla_curvatureJetPolynomial
     intro k ts
     have heq : (fun p => curvatureJetPolynomialValues S N t (basisOf p) (Sum.inr ⟨k, ts⟩))
         =ᶠ[𝓝 x]
-        fun p => nablaKRm04Field (I := I) S t k.val p (fun a : Fin (4 + k.val) => V (ts a) p) := by
+        fun p => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k.val p (fun a : Fin (4 + k.val) => V (ts a) p) := by
       filter_upwards [hbasisOf] with p hp
       simp only [curvatureJetPolynomialValues, component0S_apply]
       congr 1
       funext a
       exact hp (ts a)
     rw [mvfderiv_congr_of_eventuallyEq heq]
-    rw [mvfderiv_nablaKRm04Field_frameComp (I := I) S t k.val x w V ts hVpar
+    rw [DifferentialGeometry.Geometry.Metric.Family.mvfderiv_nablaKRm04Field_frameComp (I := I) S t k.val x w V ts hVpar
       (fun a => (hVsm a).contMDiffAt.of_le (by simp))]
     rw [curvatureJetSuccessorVariable, hw]
     simp only [curvatureJetPolynomialValues, component0S_apply]
@@ -334,7 +332,7 @@ theorem component0S_totalNabla_curvatureJetPolynomial
     | succ a => simp [hVx]
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞)) (F := E)
     (V := TangentSpace I) x w
-  have hstep := TotalNabla0SRealizes.eval_C1_slots (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  have hstep := DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_C1_slots (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (cov := S.connection t) (α := A) (nablaAlpha := nablaA) hreal X
     (fun a : Fin r => V (slots a.succ)) x
     (fun a => (hVsm (slots a.succ)).contMDiffAt.of_le (by simp))
@@ -396,12 +394,12 @@ theorem exists_covariantDerivativePolynomial (n N r : ℕ)
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ) :
     ∃ P' : (Fin (r + 1) → Fin n) →
         MvPolynomial (CurvatureJetPolynomialVariable n (N + 1)) ℝ,
-      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) {t : ℝ}
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {t : ℝ}
         (_ht : t ∈ D.regular)
-        (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) r)
-        (nablaA : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) r)
+        (nablaA : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           (n := ∞) (r + 1))
-        (_hreal : TotalNabla0SRealizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        (_hreal : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           r (S.connection t) A nablaA),
         (∀ (y : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I y)) (s : Fin r → Fin n),
           component0S (I := I) b (A y) s =
@@ -415,6 +413,6 @@ theorem exists_covariantDerivativePolynomial (n N r : ℕ)
   intro D S t ht A nablaA hreal hA x basis slots
   exact component0S_totalNabla_curvatureJetPolynomial S ht P A nablaA hreal hA basis slots
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Curvature
 
 end

@@ -28,24 +28,24 @@ private theorem contMDiff_upper_coordinate (n : ℕ) (r : ℕ∞ω) (i : Fin n) 
   exact hc.contMDiff.comp
     (Hyperboloid.contMDiff_space.comp (Hyperboloid.hUpperDiffeomorph n r).contMDiff)
 
-namespace Busemann
+namespace Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic HyperbolicBoundary
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 theorem busemann_eq_log_native {n : ℕ} (ξ : BoundaryH n) (x : HUpper n) :
-    busemann ξ x = Real.log ((Hyperboloid.hUpperIsometryEquiv n x).time -
-      inner ℝ (Hyperboloid.hUpperIsometryEquiv n x).space (BoundaryTopology.spatial ξ)) := by
-  have hi : inner ℝ (Hyperboloid.hUpperIsometryEquiv n x).space (BoundaryTopology.spatial ξ) =
+    Busemann.busemann ξ x = Real.log ((Hyperboloid.hUpperIsometryEquiv n x).time -
+      inner ℝ (Hyperboloid.hUpperIsometryEquiv n x).space (LorentzModel.Boundary.Topology.spatial ξ)) := by
+  have hi : inner ℝ (Hyperboloid.hUpperIsometryEquiv n x).space (LorentzModel.Boundary.Topology.spatial ξ) =
       sdot x.val ξ.val := by
     simp only [PiLp.inner_apply, Real.inner_apply, Hyperboloid.hUpperIsometryEquiv_space_apply,
-      BoundaryTopology.spatial_apply, sdot]
+      LorentzModel.Boundary.Topology.spatial_apply, sdot]
   rw [hi, Hyperboloid.hUpperIsometryEquiv_time]
   change Real.log (-(sdot x.val ξ.val - tc x.val * tc ξ.val)) = _
   rw [ξ.tc_eq, mul_one, neg_sub]
   rfl
 
 theorem contMDiff_busemann {n : ℕ} (ξ : BoundaryH n) (r : ℕ∞ω) :
-    ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℝ) r (busemann ξ) := by
+    ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℝ) r (Busemann.busemann ξ) := by
   have hsum : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℝ) r
       (fun x : HUpper n => sdot x.val ξ.val) := by
     unfold sdot
@@ -55,13 +55,13 @@ theorem contMDiff_busemann {n : ℕ} (ξ : BoundaryH n) (r : ℕ∞ω) :
     have h := ((contMDiff_upper_time n r).mul (contMDiff_const (c := tc ξ.val))).sub hsum
     simpa only [lorB, neg_sub, Pi.mul_apply] using h
   intro x
-  exact (Real.contDiffAt_log.mpr (neg_lorB_upper_boundary_pos x ξ).ne').contMDiffAt.comp x (harg x)
+  exact (Real.contDiffAt_log.mpr (Busemann.neg_lorB_upper_boundary_pos x ξ).ne').contMDiffAt.comp x (harg x)
 
-end Busemann
+end Geometry.Hyperbolic.LorentzModel.Horosphere
 
-namespace Horospherical
+namespace Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic
+open DifferentialGeometry.Hyperbolic
 
 local notation "P" => (TopologicalSpace.Opens.mk (Set.Ioi (0 : ℝ)) isOpen_Ioi)
 
@@ -112,11 +112,11 @@ theorem contMDiff_ofCoords (m : ℕ) (r : ℕ∞ω) :
     intro j
     refine Fin.lastCases ?_ (fun i => ?_) j
     · simp only [ofCoords, ofCoordsVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        MobiusBoundary.horoVec_last, MobiusBoundary.ptInfty_val_last, mul_one]
+        LorentzModel.Boundary.MobiusTransformations.horoVec_last, LorentzModel.Boundary.MobiusTransformations.ptInfty_val_last, mul_one]
       simp_rw [normSq_horizontal]
       exact (hinv.mul ((hnorm.sub contMDiff_const).div_const 2)).add (hh.div_const 2)
     · simp only [ofCoords, ofCoordsVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        MobiusBoundary.horoVec_castSucc, MobiusBoundary.ptInfty_val_castSucc, mul_zero, add_zero]
+        LorentzModel.Boundary.MobiusTransformations.horoVec_castSucc, LorentzModel.Boundary.MobiusTransformations.ptInfty_val_castSucc, mul_zero, add_zero]
       exact hinv.mul (hc i)
   have hs := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (m + 1) => ℝ)).symm.contDiff.contMDiff.comp hraw
   have hnative := Hyperboloid.contMDiff_ofSpace.comp hs
@@ -147,5 +147,5 @@ def coordsDiffeomorph (m : ℕ) (r : ℕ∞ω := ∞) :
 @[simp] theorem coordsDiffeomorph_symm_apply (m : ℕ) (r : ℕ∞ω) (p : Horizontal m × P) :
     (coordsDiffeomorph m r).symm p = ofCoords p.1 p.2.val p.2.property := rfl
 
-end Horospherical
+end Geometry.Hyperbolic.LorentzModel.Horosphere
 end DifferentialGeometry

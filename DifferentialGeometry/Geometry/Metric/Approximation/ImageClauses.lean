@@ -12,9 +12,9 @@ noncomputable section
 open Set Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem edgeReference_image_clauses {X : Type*} [MetricSpace X] {x : X} {β γ : ℝ}
     (hβ : 0 < β) (hβγ : β < γ / 1000) (hγ : 0 < γ) (hγ1 : γ < 1 / 100)
@@ -88,4 +88,4 @@ theorem edgeReference_image_clauses {X : Type*} [MetricSpace X] {x : X} {β γ :
     simp only [dist_eq_norm] at htri'
     linarith [hclose y hy100]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -12,11 +12,10 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 open _root_.Bundle _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 def spatialNeckControlEpsilon : ℝ := (100 * (1 + Real.pi))⁻¹
@@ -52,27 +51,27 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance spatialNeckControlC1 : IsManifold I 1 N :=
   IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
-theorem SpatialNeckWitness.normalized_inner_bilipschitz
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+theorem SpatialNeck.SpatialNeckWitness.normalized_inner_bilipschitz
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x : spatialNeckBuffer epsilon) (hx : x ∈ spatialNeckClosedCore epsilon)
-    (v : TangentSpace SpatialNeckCylinderModel x) :
-    let gRef := unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)
+    (v : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
+    let gRef := DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)
     (11 / 12 : ℝ) ^ 2 * gRef.inner x v v ≤
         ((spatialNeckScale h p) ^ 2)⁻¹ * h.inner (W.embedding x)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v) ∧
+          (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x v)
+          (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x v) ∧
       ((spatialNeckScale h p) ^ 2)⁻¹ * h.inner (W.embedding x)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v) ≤
+          (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x v)
+          (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x v) ≤
         (13 / 12 : ℝ) ^ 2 * gRef.inner x v v := by
-  let gRef := unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)
+  let gRef := DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)
   have href : 0 ≤ gRef.inner x v v := by
     by_cases hv : v = 0
     · simp [hv]
     · exact (gRef.pos x v hv).le
-  have hnorm : metricDerivNorm (I := SpatialNeckCylinderModel) 0
+  have hnorm : metricDerivNorm (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) 0
       W.normalizedMetric gRef gRef x ≤ 23 / 144 :=
     (W.metricDerivNorm_lt 0 (Nat.zero_le _) x hx).le.trans
       (hsmall.trans spatialNeckControlEpsilon_le)
@@ -85,6 +84,6 @@ theorem SpatialNeckWitness.normalized_inner_bilipschitz
     _ ≤ (13 / 12 : ℝ) ^ 2 * gRef.inner x v v
   constructor <;> nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 end

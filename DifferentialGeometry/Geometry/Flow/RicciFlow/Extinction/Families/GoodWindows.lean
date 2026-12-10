@@ -15,7 +15,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
@@ -27,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -83,7 +82,7 @@ theorem rfs_finite_good_windows_of_energy_input (B : RicciBackground (I := I) (M
       let r := min r₀ (min (ell / 2) (delta ^ 2 / threshold))
       let d := delta * r ^ 2
       d < b - a →
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -109,7 +108,7 @@ theorem rfs_finite_good_windows_of_energy_input (B : RicciBackground (I := I) (M
   have hEint : IntervalIntegrable (c.energy B.family.metric lambda) volume a b :=
     (intervalIntegrable_iff_integrableOn_Icc_of_le B.lt.le).mpr hintE
   have hEnn : ∀ t ∈ Icc a b, 0 ≤ c.energy B.family.metric lambda t :=
-    fun t _ => productCurve_energy_nonneg c B.family.metric lambda t
+    fun t _ => DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_energy_nonneg c B.family.metric lambda t
   obtain ⟨starts, hmem, hsub, hvol, hwin⟩ :=
     exists_goodWindow_finset_of_energy_bound hdpos B.lt.le hEint hEnn hboundE hth
   refine ⟨starts, hmem, hsub, hvol, ?_, hwin⟩
@@ -139,7 +138,7 @@ theorem rfs_finite_good_windows_of_energy_input (B : RicciBackground (I := I) (M
       c.arcLength B.family.metric lambda p q w = r →
       c.arcTotalCurvature B.family.metric lambda p q w ≤ K.delta := by
     intro p q hpq hqp hlen_eq
-    obtain ⟨h1, h2⟩ := productCurve_arcTotalCurvature_le_sqrt B.family.metric lambda c
+    obtain ⟨h1, h2⟩ := DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_arcTotalCurvature_le_sqrt B.family.metric lambda c
       hsol.smooth hsol.immersed p q w hpq hqp hwIccab (fun _ _ _ => hslice)
     calc c.arcTotalCurvature B.family.metric lambda p q w
         ≤ Real.sqrt (c.arcLength B.family.metric lambda p q w *
@@ -159,20 +158,20 @@ theorem rfs_finite_good_windows_of_energy_input (B : RicciBackground (I := I) (M
     hlen hcurv w hwtmem r hrpos hrle hwlen harc 0 x t htmem hwt htle
   have hbound : c.normSq B.family.metric lambda (c.curvatureVector B.family.metric lambda) x t ≤
       K.coefficient 0 * (t - w) ^ (-(1 : ℤ)) := by
-    rw [productCurve_iteratedDs_zero] at hkey
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_iteratedDs_zero] at hkey
     exact hkey
-  exact productCurve_curvature_le_of_window B.family.metric lambda x t w (K.coefficient 0) d
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_curvature_le_of_window B.family.metric lambda x t w (K.coefficient 0) d
     hdpos (K.coefficient_pos 0).le (by linarith [htw.1, hdpos]) hbound
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_finite_good_windows_of_energy_bound (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ : ℝ) (K : CurveShorteningRegularityInput B L₀ Theta₀)
-    (henergy : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (henergy : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       IntegrableOn (c.energy B.family.metric lambda) (Icc a b) ∧
         (∫ v in a..b, c.energy B.family.metric lambda v) ≤ Real.exp (B.B₀ * (b - a)) * L₀)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t) :
@@ -184,7 +183,7 @@ theorem rfs_finite_good_windows_of_energy_bound (B : RicciBackground (I := I) (M
       let r := min r₀ (min (ell / 2) (delta ^ 2 / threshold))
       let d := delta * r ^ 2
       d < b - a →
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -209,7 +208,7 @@ theorem rfs_finite_good_windows_of_energy_bound (B : RicciBackground (I := I) (M
   have hEint : IntervalIntegrable (c.energy B.family.metric lambda) volume a b :=
     (intervalIntegrable_iff_integrableOn_Icc_of_le B.lt.le).mpr hintE
   have hEnn : ∀ t ∈ Icc a b, 0 ≤ c.energy B.family.metric lambda t :=
-    fun t _ => productCurve_energy_nonneg c B.family.metric lambda t
+    fun t _ => DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_energy_nonneg c B.family.metric lambda t
   obtain ⟨starts, hmem, hsub, hvol, hwin⟩ :=
     exists_goodWindow_finset_of_energy_bound hdpos B.lt.le hEint hEnn hboundE hth
   refine ⟨starts, hmem, hsub, hvol, ?_, hwin⟩
@@ -238,7 +237,7 @@ theorem rfs_finite_good_windows_of_energy_bound (B : RicciBackground (I := I) (M
       c.arcLength B.family.metric lambda p q w = r →
       c.arcTotalCurvature B.family.metric lambda p q w ≤ K.delta := by
     intro p q hpq hqp hlen_eq
-    obtain ⟨h1, h2⟩ := productCurve_arcTotalCurvature_le_sqrt B.family.metric lambda c
+    obtain ⟨h1, h2⟩ := DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_arcTotalCurvature_le_sqrt B.family.metric lambda c
       hsol.smooth hsol.immersed p q w hpq hqp hwIccab (fun _ _ _ => hslice_w)
     calc c.arcTotalCurvature B.family.metric lambda p q w
         ≤ Real.sqrt (c.arcLength B.family.metric lambda p q w *
@@ -258,9 +257,9 @@ theorem rfs_finite_good_windows_of_energy_bound (B : RicciBackground (I := I) (M
     hlen hcurv w hwtmem r hrpos hrle hwlen harc 0 x t htmem hwt htle
   have hbound : c.normSq B.family.metric lambda (c.curvatureVector B.family.metric lambda) x t ≤
       K.coefficient 0 * (t - w) ^ (-(1 : ℤ)) := by
-    rw [productCurve_iteratedDs_zero] at hkey
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_iteratedDs_zero] at hkey
     exact hkey
-  exact productCurve_curvature_le_of_window B.family.metric lambda x t w (K.coefficient 0) d
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.productCurve_curvature_le_of_window B.family.metric lambda x t w (K.coefficient 0) d
     hdpos (K.coefficient_pos 0).le (by linarith [htw.1, hdpos]) hbound
 
 

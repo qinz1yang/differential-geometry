@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical
 open DifferentialGeometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

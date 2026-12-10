@@ -16,11 +16,11 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs
 
 open DifferentialGeometry.Geometry.Euclidean
 
-namespace ClosedTriangle
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
@@ -333,6 +333,6 @@ theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) (h0 : z ≠ 0) :
 
 end Discs
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs

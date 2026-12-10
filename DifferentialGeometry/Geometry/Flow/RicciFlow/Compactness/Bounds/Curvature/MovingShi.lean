@@ -11,9 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,17 +27,17 @@ theorem exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
       (U : Set M) (a b : ℝ),
       (∀ r ≤ N, ∀ i, ∀ t ∈ Icc a b, ∀ x ∈ U,
         curvDerivNorm (I := I) r (gSeq i t) x ≤ C r) →
-      MovingShiBoundOn (I := I) U a b gSeq N K := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) U a b gSeq N K := by
   let A : ℕ → ℝ := fun r => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + r) + 2)) *
     max (C r) 0
   have hA (r : ℕ) : 0 ≤ A r := mul_nonneg (Real.sqrt_nonneg _) (le_max_right _ _)
   refine ⟨∑ r ∈ Finset.range (N + 1), A r, Finset.sum_nonneg (fun r _ => hA r), ?_⟩
   intro gSeq U a b hcurv r hr i t ht x hx
-  have hbase := sqrt_normSq0S_ricCovTower_le_curvDerivNorm (I := I) (gSeq i t) r x
+  have hbase := Bounds.sqrt_normSq0S_ricCovTower_le_curvDerivNorm (I := I) (gSeq i t) r x
   have hbound : curvDerivNorm (I := I) r (gSeq i t) x ≤ C r := hcurv r hr i t ht x hx
   calc
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x (2 + r)
-        (ricCovTower (I := I) (gSeq i t) (gSeq i t) r x)) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (gSeq i t) x (2 + r)
+        (Bounds.ricCovTower (I := I) (gSeq i t) (gSeq i t) r x)) ≤
       Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + r) + 2)) *
         curvDerivNorm (I := I) r (gSeq i t) x := hbase
     _ ≤ A r := mul_le_mul_of_nonneg_left

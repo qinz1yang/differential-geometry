@@ -15,7 +15,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace SmoothExtension
+namespace Calculus.SmoothExtension.JetGluing
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -167,7 +167,7 @@ theorem contMDiffAt_ite_of_jet_match {fL fR : ℝ → M} {a b x₀ : ℝ} (ha : 
   rw [hglue]
   exact ContDiffAt.contMDiffAt hchart
 
-end SmoothExtension
+end Calculus.SmoothExtension.JetGluing
 end Analysis
 end DifferentialGeometry
 

@@ -14,13 +14,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -31,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [CompleteSpace E] [T2Space M] in
 theorem raw_contMDiffAt_of_open_tensor
     (U : Opens M) (s : ℕ) (A : (y : M) → Tensor0SSpace s I y)
-    (AU : Tensor0SField (I := I) (M := U) (n := ∞) s)
+    (AU : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) s)
     (hA : ∀ (y : U) (v : Fin s → TangentSpace I y), AU y v = A (y : M) v)
     (x : U) :
     letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
@@ -65,10 +65,10 @@ theorem raw_contMDiffAt_of_open_tensor
 theorem raw_covariant_derivative_restrict
     (h : SmoothRiemannianMetric I M) (U : Opens M) (s : ℕ)
     (A : (y : M) → Tensor0SSpace s I y)
-    (AU : Tensor0SField (I := I) (M := U) (n := ∞) s)
+    (AU : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) s)
     (hA : ∀ (y : U) (v : Fin s → TangentSpace I y), AU y v = A (y : M) v)
     (x : U) (slots : Fin (s + 1) → TangentSpace I x) :
-    totalNabla0SFun s (metricCov (h.restrictOpen U)) AU x slots =
+    Iterated.totalNabla0SFun s (metricCov (h.restrictOpen U)) AU x slots =
       metricCovariantDerivative h s A (x : M) slots := by
   classical
   let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
@@ -99,8 +99,8 @@ theorem raw_covariant_derivative_restrict
   have hVM (q : Fin s) : ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
       (fun y => (⟨y, V q y⟩ : TotalSpace E (TangentSpace I : M → Type _)))
       (x : M) := (V q).contMDiff.contMDiffAt.of_le (by simp)
-  have hl := (totalNabla0SFun_apply_section s (metricCov (h.restrictOpen U)) XU AU x
-    (fun q => VU q x)).trans (nabla0SFun_eval_smooth_slots _ XU VU AU x)
+  have hl := (Iterated.totalNabla0SFun_apply_section s (metricCov (h.restrictOpen U)) XU AU x
+    (fun q => VU q x)).trans (Regularity.nabla0SFun_eval_smooth_slots _ XU VU AU x)
   have hr := metricCovariantDerivative_apply_of_contMDiffAt h s A X
     (fun q y => V q y) (x : M) hAM hVM
   rw [hslotsU] at hl
@@ -112,7 +112,7 @@ theorem raw_covariant_derivative_restrict
     simpa only [VU, restrictOpenTangentSection_apply] using hA y (fun q => VU q y)
   have hf : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun y : M => A y (fun q => V q y)) (x : M) :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hAM (fun q y => V q y)
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hAM (fun q y => V q y)
       hVM).mdifferentiableAt (by norm_num)
   apply congrArg₂ (· - ·)
   · rw [hscalar]
@@ -139,7 +139,7 @@ theorem raw_covariant_derivative_restrict
 theorem raw_iterated_covariant_derivative_restrict
     (h : SmoothRiemannianMetric I M) (U : Opens M) (s : ℕ)
     (A : (y : M) → Tensor0SSpace s I y)
-    (AU : Tensor0SField (I := I) (M := U) (n := ∞) s)
+    (AU : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) s)
     (hA : ∀ (y : U) (v : Fin s → TangentSpace I y), AU y v = A (y : M) v)
     (k : ℕ) (x : U) (v : Fin (s + k) → TangentSpace I x) :
     iteratedMetricCovariantDerivative h s A k (x : M) v =
@@ -149,7 +149,7 @@ theorem raw_iterated_covariant_derivative_restrict
   | succ k ih =>
     change metricCovariantDerivative h (s + k)
         (iteratedMetricCovariantDerivative h s A k) (x : M) v =
-      totalNabla0SFun (s + k) (metricCov (h.restrictOpen U))
+      Iterated.totalNabla0SFun (s + k) (metricCov (h.restrictOpen U))
         (iterCov (h.restrictOpen U) s AU k) x v
     exact (raw_covariant_derivative_restrict h U (s + k)
       (iteratedMetricCovariantDerivative h s A k) (iterCov (h.restrictOpen U) s AU k)
@@ -160,26 +160,26 @@ theorem metricDerivNorm_eq_raw_on_open
     (gU : SmoothRiemannianMetric I U)
     (A : (y : M) → Tensor0SSpace 2 I y)
     (hA : ∀ (y : U) (v : Fin 2 → TangentSpace I y),
-      (metricTensorField gU - metricTensorField (h.restrictOpen U)) y v = A (y : M) v)
+      (MetricCompatibility.Tensor.metricTensorField gU - MetricCompatibility.Tensor.metricTensorField (h.restrictOpen U)) y v = A (y : M) v)
     (k : ℕ) (x : U) :
     metricDerivNorm k gU (h.restrictOpen U) (h.restrictOpen U) x =
-      tensor0SFiberNorm h (x : M) (2 + k)
+      TensorInner.FiberMetric.tensor0SFiberNorm h (x : M) (2 + k)
         (iteratedMetricCovariantDerivative h 2 A k (x : M)) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (h.restrictOpen U) x
-  have hinv : MetricInverseInBasis (h.restrictOpen U) x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hh := metricInverseInBasis_of_orthonormal (h.restrictOpen U) basis hON
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (h.restrictOpen U) x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (h.restrictOpen U) x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have hh := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (h.restrictOpen U) basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using hh i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hh i j
   rw [metricDerivNorm_eq_iterCov gU (h.restrictOpen U) (h.restrictOpen U) k basis hinv]
   have htensor : iterCov (h.restrictOpen U) 2
-      (metricTensorField gU - metricTensorField (h.restrictOpen U)) k x =
+      (MetricCompatibility.Tensor.metricTensorField gU - MetricCompatibility.Tensor.metricTensorField (h.restrictOpen U)) k x =
         iteratedMetricCovariantDerivative h 2 A k (x : M) := by
     ext v
     exact (raw_iterated_covariant_derivative_restrict h U 2 A _ hA k x v).symm
   rw [htensor]
-  exact congrArg Real.sqrt (normSq0S_restrictOpen_apply h U (2 + k) x _)
+  exact congrArg Real.sqrt (TensorInner.Tensor0S.normSq0S_restrictOpen_apply h U (2 + k) x _)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -194,7 +194,7 @@ theorem metricDerivNorm_scaled_localPullMetric_eq_raw
     (c : ℝ) (hc : 0 < c) (k : ℕ) (x : U) :
     metricDerivNorm k (localPullMetric (scaleMetric c hc g) (fun y : U => f y) hf)
         (h.restrictOpen U) (h.restrictOpen U) x =
-      tensor0SFiberNorm h (x : M) (2 + k)
+      TensorInner.FiberMetric.tensor0SFiberNorm h (x : M) (2 + k)
         (iteratedMetricCovariantDerivative h 2
           (fun p : M =>
             ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
@@ -203,7 +203,7 @@ theorem metricDerivNorm_scaled_localPullMetric_eq_raw
   apply metricDerivNorm_eq_raw_on_open h U _ _ ?_ k x
   intro y v
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-    metricTensorField_apply, localPullMetric_inner, scaleMetric_inner,
+    MetricCompatibility.Tensor.metricTensorField_apply, localPullMetric_inner, scaleMetric_inner,
     DifferentialGeometry.mfderiv_restrict_open]
   change c * g.inner (f (y : M))
       (mfderiv I J f (y : M) (v 0)) (mfderiv I J f (y : M) (v 1)) -
@@ -212,4 +212,4 @@ theorem metricDerivNorm_scaled_localPullMetric_eq_raw
       TangentSpace I (y : M) →L[ℝ] TangentSpace I (y : M) →L[ℝ] ℝ) (v 0) (v 1)
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

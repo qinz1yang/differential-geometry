@@ -9,11 +9,8 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -28,7 +25,7 @@ theorem curvatureSq_sub_le_arcLength (c : CurveMap M) (g : ℝ → SmoothRiemann
   have hdf (z : ℝ) (hz : z ∈ Icc p q) :
       |c.ds g (c.curvatureSq g) z t| ≤ 2 * Real.sqrt Λ * Real.sqrt N := by
     rw [c.ds_curvatureSq_eq g J hc hi z t ht, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-    have hh := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt
+    have hh := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt
       (g t) (c.lift z t) (c.Ds g (c.curvatureVector g) z t) (c.curvatureVector g z t)
     have hb := mul_le_mul (Real.sqrt_le_sqrt (hderiv z hz)) (Real.sqrt_le_sqrt (hcurv z hz))
       (Real.sqrt_nonneg _) (Real.sqrt_nonneg N)
@@ -122,6 +119,6 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_peak
   exact ⟨v, hv, heq, by rwa [hmass] at htc⟩
 
 variable [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

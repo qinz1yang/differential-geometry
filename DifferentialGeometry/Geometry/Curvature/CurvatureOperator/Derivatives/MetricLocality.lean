@@ -9,7 +9,7 @@ noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -52,6 +52,6 @@ theorem curvDerivNormSq_eq_of_metric_eventuallyEq
   have hh := congrArg (fun t : ℝ => t ^ 2)
     (curvDerivNorm_eq_of_metric_eventuallyEq g h x hmetric m)
   simpa only [curvDerivNorm, curvDerivNormSq,
-    Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] using hh
+    Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _)] using hh
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

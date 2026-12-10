@@ -50,26 +50,26 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 
 open Set TopologicalSpace MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
-abbrev StaticWitnessVolume.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 := EuclideanSpace ℝ (Fin 3)
 
-local instance StaticWitnessVolume.instMeasurableSpaceE3 : MeasurableSpace StaticWitnessVolume.E3 := borel StaticWitnessVolume.E3
-local instance StaticWitnessVolume.instBorelSpaceE3 : BorelSpace StaticWitnessVolume.E3 := ⟨rfl⟩
-local instance StaticWitnessVolume.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace StaticWitnessVolume.E3 (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instMeasurableSpaceE3 : MeasurableSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 := borel DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instBorelSpaceE3 : BorelSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance StaticWitnessVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-local instance StaticWitnessVolume.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
-local instance StaticWitnessVolume.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
 
 private theorem cap_volume_coefficient_le {Q Qloc : ℝ}
     (hQ : 0 < Q) (hlocal : Q / 2 ≤ Qloc) :
@@ -96,19 +96,19 @@ private theorem cap_volume_coefficient_le {Q Qloc : ℝ}
         (mul_le_mul_of_nonneg_left htwo (Real.rpow_nonneg hQ.le _)) (by norm_num)
     _ = _ := by ring
 
-private abbrev VolumeCap := {x : StaticWitnessVolume.E3 // ‖x‖ ≤ transitionEnd}
+private abbrev VolumeCap := {x : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 // ‖x‖ ≤ transitionEnd}
 
 private theorem staticWitnessVolume_original_cap_range {B : ℝ} (hB : 0 < B) :
     range (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) =
       (radialCapAttachmentDiffeomorph transitionEnd_pos hB) ⁻¹'
-        {x : insertionBall B | ‖(x : StaticWitnessVolume.E3)‖ ≤ transitionEnd} := by
+        {x : insertionBall B | ‖(x : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3)‖ ≤ transitionEnd} := by
   let D : InsertionQuotient hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall B :=
     radialCapAttachmentDiffeomorph transitionEnd_pos hB
   ext p
   constructor
   · rintro ⟨x, rfl⟩
-    change ‖(D (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : StaticWitnessVolume.E3)‖ ≤ transitionEnd
-    rw [show (D (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : StaticWitnessVolume.E3) = x.val from
+    change ‖(D (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3)‖ ≤ transitionEnd
+    rw [show (D (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3) = x.val from
       radialCapAttachmentHomeomorph_cap transitionEnd_pos hB x]
     exact x.property
   · intro hp
@@ -147,8 +147,8 @@ private theorem staticWitnessVolume_precision_for_input_error (A : ℝ) (hA : 0 
   exact (hδle.trans (min_le_left _ _)).trans_lt (half_lt_self hr)
 
 section StaticWitnessVolumeGeometry
-private local instance (U : Opens StaticWitnessVolume.E3) : MeasurableSpace U := borel U
-private local instance (U : Opens StaticWitnessVolume.E3) : BorelSpace U := ⟨rfl⟩
+private local instance (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3) : MeasurableSpace U := borel U
+private local instance (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3) : BorelSpace U := ⟨rfl⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -162,7 +162,7 @@ private theorem staticWitnessVolume_quotient_cap_volume_eq (d : normalizedDatum 
       (d.positiveSideInsertionMetric hA hAB)
       (range (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary (inv_pos.mpr d.precision_pos)))) =
     riemannianVolumeMeasure (𝓡 3) (insertionBall δ⁻¹) (d.positiveSideCollapseMetric hA hAB)
-      {x | ‖(x : StaticWitnessVolume.E3)‖ ≤ transitionEnd} := by
+      {x | ‖(x : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3)‖ ≤ transitionEnd} := by
   rw [staticWitnessVolume_original_cap_range, d.positiveSideInsertionMetric_eq_pullback_collapseMetric hA hAB]
   exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_pullbackOpen_preimage (d.positiveSideCollapseMetric hA hAB)
     (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos))
@@ -182,7 +182,7 @@ private theorem staticWitnessVolume_exists_normalizedDatum_cap_volume_bound (A :
           riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := staticWitnessVolume_precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -193,8 +193,8 @@ private theorem staticWitnessVolume_exists_normalizedDatum_cap_volume_bound (A :
   dsimp only
   have hin : DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn
       {q : openCylinder δ⁻¹ | q.val.2 ∈ Icc (-2 * A) 0} 0 d.controlledMetric
-      ((DifferentialGeometry.Geometry.Metric.roundCylinderMetric (E := StaticWitnessVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
-      ((DifferentialGeometry.Geometry.Metric.roundCylinderMetric (E := StaticWitnessVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
+      ((DifferentialGeometry.Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
+      ((DifferentialGeometry.Geometry.Metric.roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
     (DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn_mono (subset_univ _) (Nat.zero_le k) _ _ _).trans_lt d.controlledMetric_error_lt
   have hsum := ENNReal.add_lt_add_right (a := ENNReal.ofReal (Real.sqrt δ)) ENNReal.ofReal_ne_top hin
   rw [← ENNReal.ofReal_add hδ.le (Real.sqrt_nonneg _)] at hsum
@@ -227,7 +227,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
           w.data.outMetric (range w.data.capMap) ≤
           ENNReal.ofReal (2 * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δ₀, hδ₀, hhalf, hvolume⟩ :=
     staticWitnessVolume_exists_normalizedDatum_cap_volume_bound A hA
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -238,9 +238,9 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
   rw [w.properties.outMetric_eq, w.properties.capMap_eq, w.properties.capInclusion_eq]
   have hfactor :
       ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-          (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) =
+          (2 * riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}) =
         ENNReal.ofReal (2 * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-          riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
+          riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} := by
     rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), ENNReal.ofReal_ofNat]
     rw [← mul_assoc, mul_comm _ (2 : ℝ≥0∞)]
   exact hvol.trans_eq hfactor
@@ -258,7 +258,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
           w.data.outMetric (range w.data.capMap) ≤
           ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δ₀, hδ₀, hhalf, hvolume⟩ :=
     exists_canonicalStaticInsertionWitness_cap_volume_bound A hA
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -266,4 +266,4 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower
   exact (hvolume δ hδ hle k g x₀ d D m ε w).trans
     (mul_le_mul' (ENNReal.ofReal_le_ofReal (cap_volume_coefficient_le hQ hlocal)) le_rfl)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

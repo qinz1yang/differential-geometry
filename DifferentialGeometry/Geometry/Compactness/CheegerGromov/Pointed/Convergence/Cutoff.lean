@@ -25,7 +25,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open Filter Set
 open scoped _root_.Manifold ContDiff CompactlySupported _root_.Topology
@@ -75,7 +75,7 @@ theorem exists_pointed_inverse_capture_cutoff_at
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace H L.M
   have hKclosed : IsClosed (riemannianClosedBallOf L.metric z (factor * s)) :=
-    isClosed_le (Geometry.Riemannian.continuous_riemannianEDist L.metric z) continuous_const
+    isClosed_le (Comparison.Distance.continuous_riemannianEDist L.metric z) continuous_const
   have hK : IsCompact (riemannianClosedBallOf L.metric z (factor * s)) :=
     hcompact.of_isClosed_subset hKclosed
       (riemannianClosedBallOf_mono L.metric z hbuffer.le)
@@ -93,6 +93,6 @@ theorem exists_pointed_inverse_capture_cutoff_at
   obtain ⟨hyt, hys, hyK, hmap⟩ := hkcap.2 y hy
   exact ⟨hyt, hys, hmap, hfK (Or.inr hyK)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
@@ -104,11 +104,11 @@ theorem image_bufferedCylinderOrientation_controlledCylinder (δ σ : ℝ) (hσ 
     exact ⟨bufferedCylinderOrientation δ σ hσ q, hm q hq, orientationMap_involutive δ σ hσ q⟩
 
 theorem pullback_referenceMetric_bufferedCylinderOrientation (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
-    Diffeomorph.pullbackMetric (referenceMetric δ) (bufferedCylinderOrientation δ σ hσ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (referenceMetric δ) (bufferedCylinderOrientation δ σ hσ) =
       referenceMetric δ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change (roundCylinderMetric (E := Orientation.E3) (n := 2)).inner
     (bufferedCylinderOrientation δ σ hσ x).val
     (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ σ hσ) x v)
@@ -126,19 +126,19 @@ theorem pullback_referenceMetric_bufferedCylinderOrientation (δ σ : ℝ) (hσ 
 theorem metricDerivENormSupOn_bufferedCylinderOrientation (δ σ : ℝ) (hσ : σ ^ 2 = 1)
     (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)) (p : ℕ) :
     metricDerivENormSupOn (controlledCylinder δ) p
-      (Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
-      (Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) =
     metricDerivENormSupOn (controlledCylinder δ) p H HInf (referenceMetric δ) := by
   have hn : ∀ j q, metricDerivNorm j
-      (Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
-      (Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) q =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) q =
       metricDerivNorm j H HInf (referenceMetric δ) (bufferedCylinderOrientation δ σ hσ q) := by
     intro j q
     simpa only [pullback_referenceMetric_bufferedCylinderOrientation] using
-      metricDerivNorm_pullback H HInf (referenceMetric δ) (bufferedCylinderOrientation δ σ hσ) j q
+      Convergence.CovariantDerivative.metricDerivNorm_pullback H HInf (referenceMetric δ) (bufferedCylinderOrientation δ σ hσ) j q
   have he : metricDerivENormSupOn (controlledCylinder δ) p
-      (Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
-      (Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) =
     metricDerivENormSupOn (bufferedCylinderOrientation δ σ hσ '' controlledCylinder δ) p
       H HInf (referenceMetric δ) := by
     simp only [metricDerivENormSupOn, hn, iSup_image]
@@ -182,11 +182,11 @@ def oriented (d : normalizedDatum g x₀ δ k) : normalizedDatum g x₀ δ k := 
     simp)
   have he : pullbackMetricOfInjectiveLocalDiffeomorph
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos g) φ hloc hi =
-      Diffeomorph.pullbackMetric d.normalizedMetric f := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric d.normalizedMetric f := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner,
-      Diffeomorph.pullbackMetric_inner, d.normalizedMetric_inner]
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, d.normalizedMetric_inner]
     rw [show φ = d.map ∘ f from rfl,
       mfderiv_comp x (d.smooth.mdifferentiable (by simp) _) (f.contMDiff.mdifferentiable (by simp) _)]
     rfl
@@ -235,11 +235,11 @@ theorem oriented_map_mfderiv (d : normalizedDatum g x₀ δ k) (q : bufferedCyli
   rw [bufferedCylinderOrientation_mfderiv]
 
 theorem oriented_normalizedMetric (d : normalizedDatum g x₀ δ k) :
-    d.oriented.normalizedMetric = Diffeomorph.pullbackMetric d.normalizedMetric
+    d.oriented.normalizedMetric = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric d.normalizedMetric
       (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
-  rw [normalizedMetric_inner, Diffeomorph.pullbackMetric_inner, normalizedMetric_inner]
+  rw [normalizedMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, normalizedMetric_inner]
   change metricScalarAt g x₀ *
     g.inner (d.map (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq q))
       (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v)
@@ -296,7 +296,7 @@ end normalizedDatum
 
 theorem image_bufferedCylinderOrientation_neckClosedTest
     (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
-    bufferedCylinderOrientation δ σ hσ '' DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ = DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ :=
+    bufferedCylinderOrientation δ σ hσ '' DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ = DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ :=
   image_bufferedCylinderOrientation_controlledCylinder δ σ hσ
 
 end DifferentialGeometry.Geometry.Neck

@@ -37,7 +37,7 @@ open Set
 
 namespace DifferentialGeometry.Analysis
 
-namespace ContinuousLinearMap
+namespace Calculus.FDeriv
 
 theorem ker_eq_of_continuousOn_const_finrank
     {W Z : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -72,7 +72,7 @@ theorem ker_eq_of_continuousOn_const_finrank
     Submodule.eq_of_le_of_finrank_eq (hcle r hr) (hdim r hr)
   exact (heq a ⟨le_rfl, hab.le⟩).symm.trans (heq b ⟨hab.le, le_rfl⟩)
 
-end ContinuousLinearMap
+end Calculus.FDeriv
 
 end DifferentialGeometry.Analysis
 end ContinuousLinearMapRank

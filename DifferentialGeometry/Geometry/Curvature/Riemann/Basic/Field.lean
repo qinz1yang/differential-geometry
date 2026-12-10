@@ -14,13 +14,12 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 set_option autoImplicit false
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle
 open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff Topology
 
@@ -40,15 +39,15 @@ theorem cov_tangentConst_apply_mdiffAt_self
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)
     (x : M) (v w : TangentSpace I x) :
     MDiffAt
-      (T% (fun p : M => (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) p)
-        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p))) x := by
+      (T% (fun p : M => (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) p)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p))) x := by
   let e := trivializationAt E (TangentSpace I) x
   let vModel : E := e.continuousLinearMapAt Real x v
   let wModel : E := e.continuousLinearMapAt Real x w
   change MDiffAt
     (T% (fun p : M =>
-      (cov (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
-        (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) x
+      (cov (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
+        (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) x
   have hx : x ∈ e.baseSet := by
     simp [e]
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
@@ -58,36 +57,36 @@ theorem cov_tangentConst_apply_mdiffAt_self
   have h_on :
       CMDiff[e.baseSet] ∞
         (T% (fun p : M =>
-          (cov (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
-            (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) := by
+          (cov (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
+            (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) := by
     have hσ :
         CMDiff[e.baseSet] (∞ + 1)
-          (T% (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x vModel :
+          (T% (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x vModel :
             (p : M) → TangentSpace I p)) := by
       simpa [e] using
-        (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+        (TensorNabla.tangentConstInChart_contMDiffOn_baseSet
           (𝕜 := Real) (I := I) (M := M) (n := (∞ : WithTop ℕ∞) + 1) x vModel)
     have hcovσ :
         ContMDiffOn I (I.prod 𝓘(Real, E →L[Real] E)) ∞
           (fun p : M =>
             (⟨p, cov
-              (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p⟩ :
+              (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p⟩ :
               TotalSpace (E →L[Real] E)
                 (fun p : M => TangentSpace I p →L[Real] TangentSpace I p)))
           e.baseSet := by
       exact (hcov e.open_baseSet).contMDiff hσ
     have hX :
         CMDiff[e.baseSet] ∞
-          (T% (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x wModel :
+          (T% (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x wModel :
             (p : M) → TangentSpace I p)) := by
       simpa [e] using
-        (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+        (TensorNabla.tangentConstInChart_contMDiffOn_baseSet
           (𝕜 := Real) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) x wModel)
     simpa [e] using hcovσ.clm_bundle_apply hX
   have h_at : CMDiffAt ∞
       (T% (fun p : M =>
-        (cov (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
-          (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) x :=
+        (cov (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x vModel) p)
+          (TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x wModel p))) x :=
     (h_on x hx).contMDiffAt (e.open_baseSet.mem_nhds hx)
   exact h_at.mdifferentiableAt (by simp)
 
@@ -324,25 +323,25 @@ theorem cov_tangentConst_add_apply_eventuallyEq
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) (v₁ v₂ w : TangentSpace I x) :
     ∀ᶠ p in 𝓝 x,
-      (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v₁ + v₂))) p)
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) =
-      (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₁)) p) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) +
-        (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₂)) p) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) := by
+      (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v₁ + v₂))) p)
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) =
+      (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₁)) p) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) +
+        (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₂)) p) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) := by
   let e := trivializationAt E (TangentSpace I) x
   have hx : x ∈ e.baseSet := by
     simp [e]
   filter_upwards [e.open_baseSet.mem_nhds hx] with p hp
-  have hv₁ : MDiffAt (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₁) : (p : M) → TangentSpace I p)) p := by
-    exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  have hv₁ : MDiffAt (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₁) : (p : M) → TangentSpace I p)) p := by
+    exact TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
       (𝕜 := Real) (I := I) (x₀ := x) (p := p)
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₁)
       (by simpa [e] using hp)
-  have hv₂ : MDiffAt (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₂) : (p : M) → TangentSpace I p)) p := by
-    exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  have hv₂ : MDiffAt (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₂) : (p : M) → TangentSpace I p)) p := by
+    exact TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
       (𝕜 := Real) (I := I) (x₀ := x) (p := p)
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v₂)
       (by simpa [e] using hp)
-  rw [map_add, TensorLieDeriv.tangentConstInChart_add]
+  rw [map_add, TensorNabla.tangentConstInChart_add]
   rw [cov.isCovariantDerivativeOnUniv.add hv₁ hv₂]
   rfl
 
@@ -351,19 +350,19 @@ theorem cov_tangentConst_smul_apply_eventuallyEq
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) (a : Real) (v w : TangentSpace I x) :
     ∀ᶠ p in 𝓝 x,
-      (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (a • v))) p)
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) =
-        a • (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) p) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) := by
+      (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (a • v))) p)
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) =
+        a • (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) p) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) p) := by
   let e := trivializationAt E (TangentSpace I) x
   have hx : x ∈ e.baseSet := by
     simp [e]
   filter_upwards [e.open_baseSet.mem_nhds hx] with p hp
-  have hv : MDiffAt (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) : (p : M) → TangentSpace I p)) p := by
-    exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  have hv : MDiffAt (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) : (p : M) → TangentSpace I p)) p := by
+    exact TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
       (𝕜 := Real) (I := I) (x₀ := x) (p := p)
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
       (by simpa [e] using hp)
-  rw [map_smul, TensorLieDeriv.tangentConstInChart_smul]
+  rw [map_smul, TensorNabla.tangentConstInChart_smul]
   rw [cov.isCovariantDerivativeOnUniv.smul_const a hv]
   rfl
 

@@ -160,7 +160,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_twoSidedCollar_of_interior_su
     (hLK : L.space ⊆ K.space) (hBd : Disjoint L.space (boundaryComplex 3 K).space)
     (htwo : IsTwoSided (((↑) : K.space → E) ⁻¹' L.space))
     {U : Set E} (hU : U ∈ 𝓝ˢ[K.space] L.space) :
-    ∃ c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK),
+    ∃ c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK),
       range (((↑) : K.space → E) ∘ c.toFun) ⊆ U := by
   let _ : CompactSpace L.space := isCompact_iff_compactSpace.mp (isPolyhedron_space L).isCompact
   obtain ⟨W, ρ, _, hWK, hWU, hWnhds, hρ, hzero⟩ := hK.exists_bicollar hL hLK hBd htwo hU

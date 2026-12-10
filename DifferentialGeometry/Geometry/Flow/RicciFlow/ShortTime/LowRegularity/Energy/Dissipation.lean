@@ -8,22 +8,18 @@ public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Energy
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq)
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
-    spectralNorm_le_iteratedCovGrad_sum)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_add spectralNorm_le_iteratedCovGrad_sum)
+open DifferentialGeometry.Analysis.Spectral (deTurckSmoothRemainder)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -38,7 +34,7 @@ private theorem jetSq_le_hs
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : SmoothCcTensor g 0 s,
       covariantJetNormSq (I := I) (M := M) g n T ≤
         (C * ‖ccTensorToHs (I := I) (M := M) g s (n : ℝ) T‖) ^ 2 := by
-  obtain ⟨C, hC, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s n
+  obtain ⟨C, hC, hjet⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s n
   refine ⟨C, hC, fun T => ?_⟩
   simp only [covariantJetNormSq]
   refine (Finset.sum_sq_le_sq_sum_of_nonneg (fun _ _ => norm_nonneg _)).trans ?_
@@ -54,9 +50,9 @@ theorem n_diff_h1_rung
           ccTensorBilin (I := I) g₀ T x u v =
             ccTensorBilin (I := I) g₀ T x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ),
         ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
@@ -70,14 +66,14 @@ theorem n_diff_h1_rung
           Cδ₀ * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ +
             C₀ * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
   classical
-  obtain ⟨ρ2, Cc2, hρ2, hCc2, hc2⟩ := exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound (I := I) (M := M) hDim g₀
+  obtain ⟨ρ2, Cc2, hρ2, hCc2, hc2⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound (I := I) (M := M) hDim g₀
   obtain ⟨Capp, hCapp, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g₀ 2 2
-  obtain ⟨_, _, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
-  obtain ⟨Ka1, hKa1, hcoef⟩ := exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
-  obtain ⟨Ca1, hCa1, ha1⟩ := exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
+  obtain ⟨_, _, hsplit⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowData_split (I := I) (M := M) g₀ g₀
+  obtain ⟨Ka1, hKa1, hcoef⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
+  obtain ⟨Ca1, hCa1, ha1⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
   obtain ⟨Chs2, hChs2, hjet2⟩ := jetSq_le_hs (I := I) (M := M) g₀ 2 2
   obtain ⟨Chs3, hChs3, hjet3⟩ := jetSq_le_hs (I := I) (M := M) g₀ 2 3
-  obtain ⟨Csp, hCsp, hsp⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 1
+  obtain ⟨Csp, hCsp, hsp⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 1
   have hcc : (0 : ℝ) ≤ Capp * Cc2 := mul_nonneg hCapp hCc2
   have hden : (0 : ℝ) < 2 * (Capp * Cc2 + 1) := by linarith
   obtain ⟨ρ, hρpos, hρ2le, hsmall⟩ :
@@ -105,7 +101,7 @@ theorem n_diff_h1_rung
   have hN3 : (0 : ℝ) ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ :=
     norm_nonneg _
   obtain ⟨A, hsplitA, hc2pt, hc2jet, hcoefT⟩ :
-      ∃ A : LowerScaleActionCoefficients g₀,
+      ∃ A : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g₀,
         deTurckSmoothRemainder (I := I) g₀ g₀ T
               (lt_of_le_of_lt hδ_le (by norm_num)) hδ -
             deTurckSmoothRemainder (I := I) g₀ g₀
@@ -119,7 +115,7 @@ theorem n_diff_h1_rung
         covariantJetNormSq (I := I) (M := M) g₀ 2 A.zeroOrderCoefficient +
             covariantJetNormSq (I := I) (M := M) g₀ 2 A.firstOrderCoefficient ≤
           Ka1 * (1 + covariantJetNormSq (I := I) (M := M) g₀ 3 T) ^ 6 := by
-    refine ⟨lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
+    refine ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
       (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ,
       (hsplit T hT hδ_le hδ0 hδ hδZ).1,
       (hc2 T hT hδ_le hδ0 hδ hδZ (R := ρ) hρpos.le hρ2le hball2).1,
@@ -221,7 +217,7 @@ theorem n_diff_h1_rung
   rw [ccTensorToHs_add (I := I) (M := M) g₀ 2 (1 : ℝ)]
   simpa only [sub_zero] using DifferentialGeometry.Analysis.Spectral.nonlinear_secondOrder_remainder_h1_bound_at
     (X := SmoothCcTensor g₀ 0 2)
-    (Y := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs (I := I) (M := M) g₀ 0 2 (1 : ℝ))
+    (Y := DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (1 : ℝ))
     (R := fun T : SmoothCcTensor g₀ 0 2 =>
       ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
           (A.secondOrderAction (I := I) (M := M) T) +
@@ -243,6 +239,6 @@ theorem n_diff_h1_rung
     (C2 := Capp * Cc2 * ρ) (C1 := 2 * Csp * Ca1 * B * Chs2)
     (h2 := ha2) (h1 := ha1norm)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Energy
 
 end

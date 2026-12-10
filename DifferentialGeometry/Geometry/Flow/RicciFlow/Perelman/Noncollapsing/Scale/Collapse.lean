@@ -8,18 +8,17 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Metri
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set MeasureTheory
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric Set MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal _root_.Bundle
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 universe u uE uH
 
@@ -30,12 +29,12 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-namespace FlowMetricBall
 
-variable {S : SolutionFamily (I := I) (M := M)}
-variable {time : RealTimeInterval.FlowTime D}
+
+variable {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+variable {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
 
 def shrink (B : FlowMetricBall S time) (q : ℝ) (hq : 0 < q) :
     FlowMetricBall S time where
@@ -148,10 +147,10 @@ theorem exists_coll_scale
       Manifold.riemannianEDist I p x < ENNReal.ofReal s
     rw [Manifold.riemannianEDist_comm]
   have : IsFiniteMeasure mu :=
-    DifferentialGeometry.Integral.Measure.volumeMeasureOn_isFiniteMeasure_of_compactSpace
+    DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (S.family D) time
   obtain ⟨ε, ρ, hε, hρ, hvol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_edist_vol
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_edist_vol
       (I := I) (g := g) p
   have hr : 0 < r := by simpa only [r] using B.radius_pos
   have ha_tend : Filter.Tendsto (fun j : ℕ => r / (2 : ℝ) ^ j) Filter.atTop (nhds 0) := by
@@ -170,9 +169,9 @@ theorem exists_coll_scale
     have hjpos : 0 < r / (2 : ℝ) ^ j := div_pos hr (pow_pos (by norm_num) j)
     have h := hvol (r / (2 : ℝ) ^ j) hjpos hj
     rw [hball]
-    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using h
+    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
   obtain ⟨j, hjbase, hjdrop⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_dyadic_ball_volume_drop
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_dyadic_ball_volume_drop
       mu p hr n
       ⟨ε, hε, hlowW⟩
   have hrad : ∀ k : ℕ, (B.dyadic k).radius = r / (2 : ℝ) ^ k := by
@@ -216,8 +215,8 @@ theorem exists_coll_scale
     rw [← hvol (j + 1)]
     exact hjdrop'
 
-end FlowMetricBall
+
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

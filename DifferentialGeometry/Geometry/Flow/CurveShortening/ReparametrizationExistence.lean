@@ -19,7 +19,7 @@ noncomputable section
 open Set Filter Function
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 private theorem exists_extended_affine_periodic_lift
     {a b : ℝ} {g : ℝ × ℝ → ℝ}
@@ -240,4 +240,4 @@ theorem CurveMap.SmoothOn.exists_reparametrization_of_initial_identity
   rw [hP t (hsubV ht) x, hFg t ⟨ht.1, ht.2.trans htaub⟩ x]
   exact hglift (x, t) ⟨mem_univ x, ht.1, ht.2.trans htaub⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

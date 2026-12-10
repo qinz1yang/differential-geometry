@@ -10,7 +10,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 theorem exists_outward_collar_of_two_components
     {B C X : Type*} [TopologicalSpace B] [CompactSpace B] [ConnectedSpace B]
@@ -38,4 +38,4 @@ theorem exists_outward_collar_of_two_components
   · exact hcside (b, t)
   · exact hdside (b, t)
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

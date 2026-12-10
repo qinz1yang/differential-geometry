@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -14,14 +14,14 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,11 +29,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {y1 y2 : SpatialNeckSphere}
+
+variable {h : SmoothRiemannianMetric I N} {y1 y2 : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p1 p2 : N} {epsilon : ℝ}
-  {W1 : SpatialNeckWitness h y1 p1 epsilon} {W2 : SpatialNeckWitness h y2 p2 epsilon}
+  {W1 : SpatialNeck.SpatialNeckWitness h y1 p1 epsilon} {W2 : SpatialNeck.SpatialNeckWitness h y2 p2 epsilon}
   (D1 : SpatialNeckSideData W1) (D2 : SpatialNeckSideData W2)
 
 theorem outer_center_mem_upper (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -46,18 +46,18 @@ theorem outer_center_mem_upper (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   have hA : |5 * Real.pi| < epsilon⁻¹ + 1 := by
     rw [abs_of_pos (by positivity : 0 < 5 * Real.pi)]
     linarith [Real.pi_pos]
-  have hp2slice : p2 ∈ W2.embedding '' {z : spatialNeckBuffer epsilon | z.val.2 = 0} :=
-    ⟨spatialNeckCentralPoint epsilon W2.epsilon_pos y2, rfl, W2.marked⟩
+  have hp2slice : p2 ∈ W2.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | z.val.2 = 0} :=
+    ⟨SpatialNeck.spatialNeckCentralPoint epsilon W2.epsilon_pos y2, rfl, W2.marked⟩
   have hp2notlower : p2 ∉ D2.lower 0 := by
     intro hp2
-    have havoid : p2 ∉ W2.embedding '' {z : spatialNeckBuffer epsilon | z.val.2 = 0} := by
-      change p2 ∈ (W2.embedding '' {z : spatialNeckBuffer epsilon | z.val.2 = 0})ᶜ
+    have havoid : p2 ∉ W2.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | z.val.2 = 0} := by
+      change p2 ∈ (W2.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | z.val.2 = 0})ᶜ
       rw [← (D2.slice_spec 0 hzero).2.2.2.2.2.1]
       exact Or.inl hp2
     exact havoid hp2slice
   have hp2notzero : p2 ∉ closure (D1.lower 0) := fun hx => hp2notlower (horder hx)
   have hp2core : p2 ∈ W2.core :=
-    ⟨spatialNeckCentralPoint epsilon W2.epsilon_pos y2,
+    ⟨SpatialNeck.spatialNeckCentralPoint epsilon W2.epsilon_pos y2,
       spatialNeckCentralDomain_subset_core epsilon W2.epsilon_pos rfl, W2.marked⟩
   have hp2notcore : p2 ∉ W1.core := fun hx => Set.disjoint_left.mp hcores hx hp2core
   have hp2notA : p2 ∉ closure (D1.lower (5 * Real.pi)) := by
@@ -79,14 +79,14 @@ variable [I.Boundaryless] [ConnectedSpace N]
   [IsRiemannianManifold I N]
 
 private theorem exists_ray_of_neck [NoncompactSpace N]
-    (W1 : SpatialNeckWitness h y1 p1 epsilon) (hEnorm : IsMetricNorm (I := I) h)
+    (W1 : SpatialNeck.SpatialNeckWitness h y1 p1 epsilon) (hEnorm : IsMetricNorm (I := I) h)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h) :
     ∃ c : ℝ≥0 → N, Isometry c := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [W1.dimension_three]; norm_num⟩
   let _ : CompleteSpace N := completeMetric_compatible_completeSpace h hEnorm W1.complete
   by_contra! hno
   have hcompact := isCompact_rayBusemannSublevel h hEnorm hsec p1 (k := 0)
-  have heq : rayBusemannSublevel p1 0 = univ := by
+  have heq : SoulConvexCore.rayBusemannSublevel p1 0 = univ := by
     apply eq_univ_of_forall
     intro q c hc _hc0
     exact False.elim (hno c hc)
@@ -111,9 +111,9 @@ theorem outward_scalar_le [NoncompactSpace N]
     (ciInf_le hbelow p1) hlevels.le
   have hlower := (D1.busemann_level_diam_bounds hEnorm hsmall hsec hc).1
   have hupper := (D2.busemann_level_diam_bounds hEnorm hsmall hsec hc).2
-  have hscales : spatialNeckScale h p1 ≤ 12 * spatialNeckScale h p2 := by
-    have hmul : (11 * Real.pi) * spatialNeckScale h p1 ≤
-        (11 * Real.pi) * (12 * spatialNeckScale h p2) := by
+  have hscales : SpatialNeck.spatialNeckScale h p1 ≤ 12 * SpatialNeck.spatialNeckScale h p2 := by
+    have hmul : (11 * Real.pi) * SpatialNeck.spatialNeckScale h p1 ≤
+        (11 * Real.pi) * (12 * SpatialNeck.spatialNeckScale h p2) := by
       nlinarith
     exact (mul_le_mul_iff_right₀ (by positivity : 0 < 11 * Real.pi)).mp hmul
   have hR1 := W1.scalar_pos
@@ -122,7 +122,7 @@ theorem outward_scalar_le [NoncompactSpace N]
   have hsqrt2 : 0 < Real.sqrt (metricScalarAt (I := I) h p2) := Real.sqrt_pos.mpr hR2
   have hratio : Real.sqrt 2 / Real.sqrt (metricScalarAt (I := I) h p1) ≤
       (12 * Real.sqrt 2) / Real.sqrt (metricScalarAt (I := I) h p2) := by
-    simpa only [spatialNeckScale, mul_div_assoc] using hscales
+    simpa only [SpatialNeck.spatialNeckScale, mul_div_assoc] using hscales
   have hcross := (div_le_div_iff₀ hsqrt1 hsqrt2).mp hratio
   have hsqrt : Real.sqrt (metricScalarAt (I := I) h p2) ≤
       12 * Real.sqrt (metricScalarAt (I := I) h p1) := by
@@ -136,6 +136,6 @@ theorem outward_scalar_le [NoncompactSpace N]
 
 end CompatibleMetric
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData

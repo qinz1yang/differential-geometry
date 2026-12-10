@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem sinh_mul_sub_le_cosh_sub_cosh {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) :
     sinh u * (v - u) ≤ cosh v - cosh u := by
@@ -157,7 +157,7 @@ theorem inward_prefix_radial_eq {X : Type*} [MetricSpace X] {p q w : X}
   rw [dist_comm p w, dist_comm p q, ← hw]
   ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -166,11 +166,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Real Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u v
 
@@ -198,7 +197,7 @@ private theorem original_annular_chord {σ θ : ℝ} (hσ : 0 < σ) (hσone : σ
         1 - cos σ := by
       rw [he]
       exact hbudget
-    simpa only [sq_sqrt hσ.le] using pi_sub_lt_comparisonAngleNegCurvature_of_excess
+    simpa only [sq_sqrt hσ.le] using DifferentialGeometry.Geometry.Metric.Approximation.pi_sub_lt_comparisonAngleNegCurvature_of_excess
       (sqrt_nonneg σ) hL hL (by simpa only [sub_self, abs_zero] using hc) hcmax hσ.le hb
   have hφ : Real.pi - σ ∈ Icc (0 : ℝ) Real.pi :=
     ⟨by linarith [two_le_pi], by linarith⟩
@@ -225,7 +224,7 @@ theorem exists_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (hσone : σ
       (∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X, Continuous f ∧
         f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
-      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+      ∀ (p : X) (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o → ∀ {δ : ℝ}, DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < δσ → fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
       ∃ z : X, dist q z = dist p q ∧ 2 * dist p q - dist p z < 15 * δ ∧
@@ -242,7 +241,7 @@ theorem exists_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (hσone : σ
           dist q a + dist a p = dist q p ∧ dist q b + dist b z = dist q z ∧
           Real.pi - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
             (lam * dist a b) := by
-  obtain ⟨θ, hθ, hθone, hθbudget⟩ := exists_annular_strainer_angle hσ hσone
+  obtain ⟨θ, hθ, hθone, hθbudget⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_annular_strainer_angle hσ hσone
   have hcosθ : 0 < 1 - cos θ := by
     have h := cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [two_le_pi]) hθ
     rw [cos_zero] at h
@@ -346,7 +345,7 @@ theorem exists_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (hσone : σ
       have h := dist_triangle a q b
       rw [dist_comm a q, hqa, hqb] at h
       linarith
-    have hchord := two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
+    have hchord := DifferentialGeometry.Geometry.Metric.Approximation.two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
       dist_nonneg hab_up hθ.le (by linarith [two_le_pi]) hangle_s
     have hlams : lam * s = L := by
       rw [hs]
@@ -360,7 +359,7 @@ theorem exists_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (hσone : σ
         2 * L * cos (θ / 2) = lam * (2 * s * cos (θ / 2)) := by rw [← hlams]; ring
         _ < lam * dist a b := mul_lt_mul_of_pos_left hchord hlampos
     have hfinal : π - σ < comparisonAngleNegCurvature (sqrt σ ^ 2) L L (lam * dist a b) := by
-      apply pi_sub_lt_comparisonAngleNegCurvature_of_excess (sqrt_nonneg σ) hLpos hLpos
+      apply DifferentialGeometry.Geometry.Metric.Approximation.pi_sub_lt_comparisonAngleNegCurvature_of_excess (sqrt_nonneg σ) hLpos hLpos
         (by rw [sub_self, abs_zero]; positivity) hc_up hσ.le
       have hK : 0 < cosh (sqrt σ * (L + L)) := cosh_pos _
       rw [div_lt_iff₀ (by positivity)]
@@ -388,8 +387,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_simultaneous_original_annular_strainers {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
@@ -403,8 +402,8 @@ theorem exists_simultaneous_original_annular_strainers {σ : ℝ} (hσ : 0 < σ)
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
       (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δσ →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
+      ∀ {δ : ℝ}, DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p o δ → δ < δσ →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
       ∃ z : M, dist q z = dist p q ∧ 2 * dist p q - dist p z < 15 * δ ∧
         Real.pi - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2)
@@ -464,11 +463,11 @@ theorem exists_simultaneous_original_annular_strainers {σ : ℝ} (hσ : 0 < σ)
     have h1 : dist y q < σ⁻¹ / lam := hy'
     change dist y p < 400
     linarith [dist_triangle y q p, dist_comm q p]
-  have h := DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_scaleMetric
+  have h := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_scaleMetric
     ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
     (lam ^ 2) (pow_pos hlam 2)
   rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h
 
 end Riemannian
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison

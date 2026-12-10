@@ -5,20 +5,20 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,8 +49,8 @@ structure DiffBilinOp (g : SmoothRiemannianMetric I M) where
         riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
           ((iteratedCovGrad g 0 r q W).toSection x)
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 
 end

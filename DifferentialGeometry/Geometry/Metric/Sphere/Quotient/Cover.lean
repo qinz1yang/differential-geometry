@@ -18,7 +18,7 @@ open scoped ContDiff Manifold RealInnerProductSpace Topology
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -29,7 +29,7 @@ noncomputable def roundSphereQuotientOfUniversalCover
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
     [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
-    [Riemannian.Topology.SemilocallySimplyConnectedSpace Q] [Inhabited Q]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace Q] [Inhabited Q]
     (g : SmoothRiemannianMetric (𝓡 n) Q)
     (d : sphere (0 : E) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ UniversalCover Q)
     (hd : ∀ x (v w : TangentSpace (𝓡 n) x),
@@ -124,7 +124,7 @@ noncomputable def roundSphereQuotientOfUniversalCover
     Classical.choose
       (orth_rep_of_iso (E := E) (n := n) φ
         (Nat.pos_of_ne_zero (NeZero.ne n)) hone hmul hiso)
-  have hρ : ∀ a, sphereDiffeo (n := n) (ρ a) = φ a :=
+  have hρ : ∀ a, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ a) = φ a :=
     Classical.choose_spec
       (orth_rep_of_iso (E := E) (n := n) φ
         (Nat.pos_of_ne_zero (NeZero.ne n)) hone hmul hiso)
@@ -166,7 +166,7 @@ noncomputable def roundSphereQuotientOfUniversalCover
     change a • d x = d x at h
     exact h
   · intro a x
-    change UniversalCover.proj (d (sphereDiffeo (ρ a) x)) =
+    change UniversalCover.proj (d (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (ρ a) x)) =
       UniversalCover.proj (d x)
     rw [hρ a]
     have hφbase : d (φ a x) = a • d x := by

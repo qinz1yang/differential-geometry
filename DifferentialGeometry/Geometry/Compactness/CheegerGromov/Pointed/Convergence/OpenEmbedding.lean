@@ -31,7 +31,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -94,7 +94,7 @@ theorem exists_pointed_convergence_of_injective_local_diffeomorphs
     (hlocal : ∀ K : Set P.M, IsCompact K →
       ∃ V : TopologicalSpace.Opens P.M, K ⊆ V ∧
         ∃ G : ℕ → SmoothRiemannianMetric I V,
-          MetricCInfConvergenceOnCompacts G (P.metric.restrictOpen V) (P.metric.restrictOpen V) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (P.metric.restrictOpen V) (P.metric.restrictOpen V) ∧
           ∀ᶠ i in atTop, ∃ hVU : V ≤ U i,
             ∀ (x : V) (v w : TangentSpace I x),
               (G i).inner x v w = (X.obj (f i)).metric.inner
@@ -120,7 +120,7 @@ theorem exists_pointed_convergence_of_injective_local_diffeomorphs
   let W : TopologicalSpace.Opens P.M := ⟨W0, hW0⟩
   have hWV' : W ≤ V := subset_closure.trans hWV
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   let GW := fun n => (G (k n)).restrictOpenOfSubset hWV'
   have hlimit : (P.metric.restrictOpen V).restrictOpenOfSubset hWV' = P.metric.restrictOpen W := by
     apply SmoothRiemannianMetric.ext_inner
@@ -153,4 +153,4 @@ theorem exists_pointed_convergence_of_injective_local_diffeomorphs
     exact congrArg₂ (fun v' w' => (X.obj (f (k n))).metric.inner (F.map n (x : P.M)) v' w')
       (hd v) (hd w))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

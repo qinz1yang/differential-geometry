@@ -10,8 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

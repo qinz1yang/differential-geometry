@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Operator.DivergenceMetricChange
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -18,15 +21,15 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal RealInnerProductS
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian (smoothMulLp)
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar (smoothMulLp)
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -50,23 +53,23 @@ private theorem integral_dirichlet_heat_adjoint
     (a : C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯) (U : DirichletHs q 0) (φ : SmoothScalarDirichlet q) :
     (∫ x, dirichletHsZeroEquivL2 q U x *
       WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support x
-      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
+      ∂Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
     (∫ x, dirichletHsZeroEquivL2 q U x *
       divergence (leviCivitaConnection q)
         (WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
           WithBoundary.gradGWithBoundarySection q φ.smooth φ.interior_support) x
-      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) -
+      ∂Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) -
     (∫ x, dirichletHsZeroEquivL2 q U x *
       (tangentSectionAction Y φ.toFun x +
         (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x)
-      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) =
+      ∂Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) =
     ∫ x, dirichletHsZeroEquivL2 q U x *
       (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
         (fun y => φ.toFun y / riemannianVolumeDensity q h y) x - a x * φ.toFun x)
-      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q := by
-  let μ := riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q
+      ∂Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q := by
+  let μ := Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q
   let _ : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := HeatEvolution.halfSpaceModel n) (M := M) q
+    Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := HeatEvolution.halfSpaceModel n) (M := M) q
   let V := dirichletHsZeroEquivL2 q U
   let Δφ := WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support
   let Z := WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
@@ -80,7 +83,7 @@ private theorem integral_dirichlet_heat_adjoint
   have hiΔ := hi Δφ (WithBoundary.Δ_g_with_boundary_continuous q φ.smooth φ.interior_support)
   have hib := hi b (leviCivita_divergence_contMDiff q Z).continuous
   have hic := hi c
-    ((DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction_contMDiff
+    ((DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff
       Y φ.smooth).continuous.add
       (((leviCivita_divergence_contMDiff q Y).continuous.add a.contMDiff.continuous).mul
         φ.smooth.continuous))
@@ -95,7 +98,7 @@ private theorem integral_dirichlet_heat_adjoint
         (gradientFun q φ.toFun) x := by
       dsimp only [Δφ]
       rw [WithBoundary.Δ_g_with_boundary_def,
-        DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov]
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.divergence_g_with_boundary_eq_divergence_metricCov]
       rfl
     have hb : b x = divergence (leviCivitaConnection q)
         (gradientFun h φ.toFun) x -
@@ -113,9 +116,9 @@ private theorem integral_dirichlet_heat_adjoint
     ring
 
 theorem exists_local_dirichlet_heat_weak_solution
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric (HeatEvolution.halfSpaceModel n) M}
-    (hG : MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
     (h0reg : (0 : ℝ) ∈ D.regular)
     (a : ℝ → C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯)
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
@@ -131,16 +134,16 @@ theorem exists_local_dirichlet_heat_weak_solution
           (∀ t ∈ Icc (0 : ℝ) T,
             dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U₀ t) = u.toFun t) ∧
           ∀ᵐ t ∂timeMeasure T, ∀ φ : SmoothScalarDirichlet q,
-            dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q φ) =
+            DirichletHs.dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q φ) =
               (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
                 (riemannianVolumeDensity q (g t) x *
                   laplacian (leviCivitaConnection (g t)) (g t)
                     (fun y => φ.toFun y / riemannianVolumeDensity q (g t) y) x -
                   a t x * φ.toFun x)
-                ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
-              dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by
+                ∂Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
+              DirichletHs.dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by
   intro q
-  let G : MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -190,9 +193,9 @@ theorem exists_local_dirichlet_heat_weak_solution
   exact integral_dirichlet_heat_adjoint q (g t) (Y t) rfl (a t) (U₀ t) φ
 
 theorem exists_local_dirichlet_heat_variational_solution
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric (HeatEvolution.halfSpaceModel n) M}
-    (hG : MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
     (h0reg : (0 : ℝ) ∈ D.regular)
     (a : ℝ → C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯)
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
@@ -205,13 +208,13 @@ theorem exists_local_dirichlet_heat_variational_solution
           (g t).inner x w w ≤ Cg * q.inner x w w,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) (g t) ≤
-          Cv • riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q,
-      ∀ (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q))
+        Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) (g t) ≤
+          Cv • Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q,
+      ∀ (u₀ : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q))
         (f₀ : timeL2 (H1ComplDirichlet q →L[ℝ] ℝ) T),
         ∃ (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
           (V : timeL2 (H1ComplDirichlet q) T)
-          (U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q)),
+          (U : ℝ → Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q)),
           ContinuousOn U (Icc (0 : ℝ) T) ∧ U 0 = u₀ ∧
           (fun t => H1ComplDirichletToLp q (V t)) =ᵐ[timeMeasure T] U ∧
           (∀ t ∈ Icc (0 : ℝ) T, ∀ v : H1ComplDirichlet q,
@@ -225,48 +228,48 @@ theorem exists_local_dirichlet_heat_variational_solution
   intro q
   obtain ⟨T, hT, hreg, hsol⟩ := exists_local_dirichlet_heat_weak_solution hG h0reg a ha
   obtain ⟨Cg, hCg, hequiv⟩ :=
-    exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
       g hG (fun _ ht => D.regular_subset (hreg ht)) q
-  let G : MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
-  obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := volume_uniform_equiv
+  obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := Riemannian.volume_uniform_equiv
     (I := HeatEvolution.halfSpaceModel n) (M := M) q g isCompact_Icc
-    (fun x₀ i j => MetricFamilySmoothOn.chartGramMatrix_continuousOn (G := G) hG hreg x₀ i j)
+    (fun x₀ i j => DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramMatrix_continuousOn (G := G) hG hreg x₀ i j)
   let hvol := fun t ht => (hvolBoth t ht).1
   refine ⟨T, hT, hreg, Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, fun u₀ f₀ => ?_⟩
-  let J := (dirichletHsNegOneEquivH1Dual q).symm.toContinuousLinearMap
+  let J := (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm.toContinuousLinearMap
   let fHs := J.compLpL 2 (timeMeasure T) f₀
   obtain ⟨u, U₂, U₀, hcont, hinit, hfield, hpoint, heq⟩ :=
     hsol ((dirichletHsZeroEquivL2 q).symm u₀) fHs
   obtain ⟨w, _, hw, hwd⟩ :=
-    exists_timeH1_comp_clm (dirichletHsNegOneEquivH1Dual q).toContinuousLinearMap u
+    exists_timeH1_comp_clm (DirichletHs.dirichletHsNegOneEquivH1Dual q).toContinuousLinearMap u
   simp only [ContinuousLinearEquiv.coe_coe] at hw hwd
-  let K := (dirichletHsOneEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
+  let K := (DirichletHs.dirichletHsOneEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
   let V := K.compLpL 2 (timeMeasure T) U₂
   let U := fun t => dirichletHsZeroEquivL2 q (U₀ t)
-  have hV : V =ᵐ[timeMeasure T] fun t => dirichletHsOneEquivH1Compl q (U₂ t) :=
+  have hV : V =ᵐ[timeMeasure T] fun t => DirichletHs.dirichletHsOneEquivH1Compl q (U₂ t) :=
     K.coeFn_compLpL U₂
-  have hf : fHs =ᵐ[timeMeasure T] fun t => (dirichletHsNegOneEquivH1Dual q).symm (f₀ t) :=
+  have hf : fHs =ᵐ[timeMeasure T] fun t => (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm (f₀ t) :=
     J.coeFn_compLpL f₀
   refine ⟨w, V, U, (dirichletHsZeroEquivL2 q).continuous.comp_continuousOn hcont,
     ?_, ?_, ?_, ?_⟩
   · change dirichletHsZeroEquivL2 q (U₀ 0) = u₀
     rw [hinit, LinearIsometryEquiv.apply_symm_apply]
   · filter_upwards [hV, hfield] with t hVt hfieldt
-    rw [hVt, H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hfieldt]
+    rw [hVt, DirichletHs.H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hfieldt]
   · intro t ht v
     rw [hw t ht, ← hpoint t ht]
-    exact dirichletHsNegOneEquivH1Dual_inclusion_zero_apply q (U₀ t) v
+    exact DirichletHs.dirichletHsNegOneEquivH1Dual_inclusion_zero_apply q (U₀ t) v
   · filter_upwards [heq, hfield, hV, hf, hwd] with t heqt hfieldt hVt hft hwdt
     intro ht v
-    have hU : H1ComplDirichletToLp q (dirichletHsOneEquivH1Compl q (U₂ t)) = U t := by
-      rw [H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hfieldt]
+    have hU : H1ComplDirichletToLp q (DirichletHs.dirichletHsOneEquivH1Compl q (U₂ t)) = U t := by
+      rw [DirichletHs.H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hfieldt]
     have h := eq_dirichletWeakFormCompl_of_heat_adjoint (g t) hCg (hequiv t ht)
-      Cv hCv0 hCvtop (hvol t ht) (a t) (dirichletHsOneEquivH1Compl q (U₂ t))
-      (dirichletHsNegOneEquivH1Dual q (u.deriv t))
-      (dirichletHsNegOneEquivH1Dual q (fHs t))
+      Cv hCv0 hCvtop (hvol t ht) (a t) (DirichletHs.dirichletHsOneEquivH1Compl q (U₂ t))
+      (DirichletHs.dirichletHsNegOneEquivH1Dual q (u.deriv t))
+      (DirichletHs.dirichletHsNegOneEquivH1Dual q (fHs t))
       (by intro φ; rw [hU]; exact heqt φ) v
     rw [hU, hft, ContinuousLinearEquiv.apply_symm_apply] at h
     rw [hwdt, hVt]

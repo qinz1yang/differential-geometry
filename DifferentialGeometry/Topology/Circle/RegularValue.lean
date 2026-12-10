@@ -42,7 +42,7 @@ theorem circle_mfderiv_bijective {f : Circle → Circle} {z : Circle}
     exact congrArg
       (fun L : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) => L v) hzero
   have hbij : Function.Bijective L' :=
-    DifferentialGeometry.Analysis.LinearMap.bijective_of_ne_zero_of_finrank_eq_one hrank hL'
+    DifferentialGeometry.Analysis.LinearAlgebra.bijective_of_ne_zero_of_finrank_eq_one hrank hL'
   change Function.Bijective L'
   exact hbij
 

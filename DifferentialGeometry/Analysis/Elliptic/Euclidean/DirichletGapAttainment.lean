@@ -10,7 +10,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -29,4 +29,4 @@ theorem exists_attained_dirichlet_gap (hΩ : IsOpen Ω) (hΩb : Bornology.IsBoun
   · intro v hv0 hv
     simpa using hmin v hv0 hv
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

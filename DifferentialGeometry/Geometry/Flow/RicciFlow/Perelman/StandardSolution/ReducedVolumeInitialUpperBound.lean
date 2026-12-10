@@ -18,9 +18,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Function MeasureTheory Set Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
@@ -31,13 +31,13 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [ConnectedSpace M] {D : RealTimeInterval}
+  [T2Space M] [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lCost_competitors_nonempty
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 < tau) :
     Set.Nonempty {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
@@ -50,7 +50,7 @@ theorem lCost_competitors_nonempty
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
     lt_of_le_of_ne le_top
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
         (I := I) x y)
   obtain ⟨p, hp, _hlen⟩ :=
     Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -69,7 +69,7 @@ theorem lCost_competitors_nonempty
 
 omit [I.Boundaryless] in
 theorem lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (x y : M) (tau : ℝ) (htau : 0 < tau)
     (hcarrier : Icc (T - tau) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
@@ -155,7 +155,7 @@ theorem lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
 
 omit [I.Boundaryless] in
 theorem redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (x y : M) (tau : ℝ) (htau : 0 < tau)
     (hcarrier : Icc (T - tau) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
@@ -218,7 +218,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [ConnectedSpace M] in
 private theorem original_redDensity_measurable_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
@@ -246,7 +246,7 @@ private theorem original_redDensity_measurable_of_rm
 
 omit [ConnectedSpace M] [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in
 private theorem original_initial_measure_le_evolved
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hreg : Ioc (0 : ℝ) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
@@ -260,7 +260,7 @@ private theorem original_initial_measure_le_evolved
       |ricciTensor (I := I) (S.metric s) z v v| ≤
         k * (S.metric s).inner z v v := by
     intro s hs z v
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound S z v (hRm s hs z)
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S z v (hRm s hs z)
   have hequiv := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
     (metricPDE_Icc S hS hcarrier (fun _ ht ↦ hreg ⟨ht.1, ht.2.le⟩)) hric
   have hcomp : ∀ z : M, ∀ v : TangentSpace I z,
@@ -289,7 +289,7 @@ private theorem original_initial_measure_le_evolved
   exact hmeasure
 
 theorem redVolume_initial_le_liminf_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hT : 0 < T)
     (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
@@ -337,7 +337,7 @@ theorem redVolume_initial_le_liminf_of_rm
   simpa only [redVolume, F, mu0, sub_self] using hmain
 
 theorem redVolume_initial_le_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hT : 0 < T)
     (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
@@ -375,7 +375,7 @@ theorem redVolume_initial_le_of_rm
       (liminf_le_of_frequently_le (Eventually.of_forall hanti).frequently)
 
 theorem redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)

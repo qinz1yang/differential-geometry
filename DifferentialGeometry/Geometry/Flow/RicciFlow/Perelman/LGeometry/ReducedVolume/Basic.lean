@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ja
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 public import DifferentialGeometry.Geometry.Metric.Path.Length
 
+open DifferentialGeometry.Geometry.Metric.SolutionBasic
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -22,7 +24,7 @@ open scoped ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+  {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem redDensity_le_of_redLength_ge
     (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M) (tau C : ℝ)
@@ -39,9 +41,7 @@ end DensityBound
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open MeasureTheory
 
 universe u uE uH
@@ -52,11 +52,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance Basic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
@@ -66,8 +66,8 @@ theorem redDensity_pos
     (tau : Real) : 0 < redDensity S T x y tau :=
   Real.exp_pos _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lExpPartial
     (S : SolutionFamily (I := I) (M := M))
@@ -91,7 +91,7 @@ theorem exists_lExpPartial
     rintro ⟨Z, hZ⟩
     exact lInj_local S hS T x tau htau hZ
   obtain ⟨Φ, hsource, htarget, hEq⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
+    DifferentialGeometry.Geometry.Comparison.NormalCoordinates.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
       hlocal hdomain.1 hdomain.2
   let Ψ : PartialDiffeomorph (modelWithCornersSelf Real E) I E M 1 :=
     { toPartialEquiv := Φ.toPartialEquiv
@@ -138,15 +138,15 @@ theorem lExpPartial_apply
     lExpPartial S hS T x tau htau Z = lExp S D T x Z tau :=
   (Classical.choose_spec (exists_lExpPartial S hS T x tau htau)).2.2 hZ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExpPartial_density
     (S : SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau) {Z : E}
     (hZ : Z ∈ lInjDomain S D T x tau) :
-    paramDensity (S.metric (T - tau))
+    Analysis.Integration.Measure.Parametric.paramDensity (S.metric (T - tau))
         (lExpPartial S hS T x tau htau) Z =
       lExpDensity S D T x Z tau := by
   have hsource : Z ∈ (lExpPartial S hS T x tau htau).source := by
@@ -161,13 +161,13 @@ theorem lExpPartial_density
     apply lExpPartial_apply S hS T x tau htau
     rw [← lExpPartial_source S hS T x tau htau]
     exact hW
-  unfold paramDensity paramGramMatrix lExpDensity lExpGram lGram lExpField
+  unfold Analysis.Integration.Measure.Parametric.paramDensity Analysis.Integration.Measure.Parametric.paramGramMatrix lExpDensity lExpGram lGram lExpField
   rw [hev.eq_of_nhds,
     hev.mfderiv_eq (I := modelWithCornersSelf Real E) (I' := I)]
   congr 2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lReducedJacobian_eq
     (S : SolutionFamily (I := I) (M := M))
@@ -193,8 +193,8 @@ theorem lReducedJacobian_eq
     ring
   rw [hexp, Real.exp_add, Real.exp_log hJ]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lReducedJacobian_mul_source
     (S : SolutionFamily (I := I) (M := M))
@@ -208,8 +208,8 @@ theorem lReducedJacobian_mul_source
   rw [lReducedJacobian_eq S hS T x htau hZ, lExpJacobian]
   field_simp [ne_of_gt (lSourceDensity_pos S T x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lintegral_lReducedJacobian_mul_source
     (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
@@ -219,14 +219,14 @@ theorem lintegral_lReducedJacobian_mul_source
       ∂modelHaar (E := E)) =
       ∫⁻ y in (fun Z : E => lExp S D T x Z tau) '' A,
         ENNReal.ofReal (redDensity S T x y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
   let Ψ := lExpPartial S hS T x tau htau
   have hAsource : A ⊆ Ψ.source := by
     rw [lExpPartial_source S hS T x tau htau]
     exact hAinj
   have himage : Ψ '' A = (fun Z : E => lExp S D T x Z tau) '' A :=
     Set.image_congr fun Z hZ => lExpPartial_apply S hS T x tau htau (hAinj hZ)
-  rw [← himage, riemVol_param_lint (S.metric (T - tau)) Ψ
+  rw [← himage, Analysis.Integration.Measure.Parametric.riemVol_param_lint (S.metric (T - tau)) Ψ
     (fun y => ENNReal.ofReal (redDensity S T x y tau)) hAmeas hAsource]
   apply setLIntegral_congr_fun hAmeas
   intro Z hZ
@@ -236,8 +236,8 @@ theorem lintegral_lReducedJacobian_mul_source
     ← ENNReal.ofReal_mul (lExpDensity_pos S hS T x htau (hAinj hZ)).le]
   exact congrArg ENNReal.ofReal (lReducedJacobian_mul_source S hS T x htau (hAinj hZ))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lintegral_lReducedJacobian_mul_source_le
     (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
@@ -249,7 +249,7 @@ theorem lintegral_lReducedJacobian_mul_source_le
     (∫⁻ Z in A, ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
       ∂modelHaar (E := E)) ≤
       ENNReal.ofReal c *
-        riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) K := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) K := by
   rw [lintegral_lReducedJacobian_mul_source S hS T x htau hAmeas hAinj]
   have hmeas : MeasurableSet ((fun Z : E => lExp S D T x Z tau) '' A) := by
     let Ψ := lExpPartial S hS T x tau htau
@@ -259,20 +259,20 @@ theorem lintegral_lReducedJacobian_mul_source_le
     have himage : Ψ '' A = (fun Z : E => lExp S D T x Z tau) '' A :=
       Set.image_congr fun Z hZ => lExpPartial_apply S hS T x tau htau (hAinj hZ)
     rw [← himage]
-    exact measurableSet_image_param_global Ψ hAmeas hAsource
+    exact Analysis.Integration.Measure.Parametric.measurableSet_image_param_global Ψ hAmeas hAsource
   calc
     _ ≤ ∫⁻ _y in (fun Z : E => lExp S D T x Z tau) '' A, ENNReal.ofReal c
-        ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
       apply setLIntegral_mono' hmeas
       rintro y ⟨Z, hZ, rfl⟩
       exact ENNReal.ofReal_le_ofReal (hden Z hZ)
     _ ≤ ∫⁻ _y in K, ENNReal.ofReal c
-        ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
       lintegral_mono_set (by rintro y ⟨Z, hZ, rfl⟩; exact hImage Z hZ)
     _ = _ := setLIntegral_const _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_lMin_slab
     [ConnectedSpace M]
     (S : SolutionFamily (I := I) (M := M))
@@ -289,7 +289,7 @@ private theorem exists_lMin_slab
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
     lt_of_le_of_ne le_top
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
         (I := I) x y)
   obtain ⟨p, hp, _hlen⟩ :=
     Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -320,8 +320,8 @@ private theorem exists_lMin_slab
     (fun r hr ↦ D.regular_subset (hslab hr))
     hback x y alpha halpha ha0 hab (fun s hs ↦ hslab (hback s hs))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lExp_inj_cover
     [ConnectedSpace M]
     (S : SolutionFamily (I := I) (M := M))
@@ -346,14 +346,14 @@ theorem lExp_inj_ae
     (tau : Real) (htau : 0 < tau)
     (hslab : Set.Icc (T - tau) T ⊆ D.regular) :
     (fun Z : E ↦ lExp S D T x Z tau) '' lInjDomain S D T x tau ∈
-      ae (riemannianVolumeMeasure (I := I) (M := M)
+      ae (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric (T - tau))) := by
   apply mem_ae_iff.mpr
   exact measure_mono_null (lExp_inj_cover S hS T x tau htau hslab)
     (lCut_null S hS T x tau (S.metric (T - tau)))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redVolume_lint
     [ConnectedSpace M]
     (S : SolutionFamily (I := I) (M := M))
@@ -370,7 +370,7 @@ theorem redVolume_lint
     redVolume S T x tau =
         ∫⁻ y in (fun Z : E ↦ lExp S D T x Z tau) '' U,
           ENNReal.ofReal (redDensity S T x y tau)
-          ∂riemannianVolumeMeasure (I := I) (M := M)
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
             (S.metric (T - tau)) := by
       unfold redVolume
       exact congrArg
@@ -383,8 +383,8 @@ theorem redVolume_lint
         ∂modelHaar (E := E) :=
       (lintegral_lReducedJacobian_mul_source S hS T x htau hUmeas Subset.rfl).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redVolume_anti
     [ConnectedSpace M]
     (S : SolutionFamily (I := I) (M := M))

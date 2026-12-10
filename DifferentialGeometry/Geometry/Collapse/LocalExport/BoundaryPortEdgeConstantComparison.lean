@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X]
@@ -58,7 +58,7 @@ theorem exists_unit_speed_minimizing_segment_rescaled (g : SmoothRiemannianMetri
   have _ : CompleteSpace X := ‹CompleteSpace X›
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) g := isMetricNorm_of_riemannianBundle g
   obtain ⟨w₀, hw₀, hseg⟩ :=
-    _root_.DifferentialGeometry.Geometry.Riemannian.Exponential.exists_unit_speed_minimizing_segment_rescaled (I := 𝓘(ℝ, E3)) (M := X)
+    _root_.DifferentialGeometry.Geometry.Exponential.FiniteMetric.exists_unit_speed_minimizing_segment_rescaled (I := 𝓘(ℝ, E3)) (M := X)
       g hEnorm hxy
   have hgeo : intrinsicGeodesic (I := 𝓘(ℝ, E3)) g hEnorm x w₀ (dist x y) = y := by
     obtain ⟨z, hxz, hzy, hzdef⟩ := hseg (dist x y) dist_nonneg le_rfl
@@ -69,7 +69,7 @@ theorem exists_unit_speed_minimizing_segment_rescaled (g : SmoothRiemannianMetri
   have hunit : Real.sqrt (g.inner x w₀ w₀) = 1 := by rw [hw₀, Real.sqrt_one]
   have hle : ∀ a c : ℝ, a ≤ c → dist (intrinsicGeodesic g hEnorm x w₀ a)
       (intrinsicGeodesic g hEnorm x w₀ c) ≤ c - a := fun a c hac => by
-    simpa only [hunit, one_mul] using dist_intrinsicGeodesic_le_mul g hEnorm x w₀ hac
+    simpa only [hunit, one_mul] using Geodesic.dist_intrinsicGeodesic_le_mul g hEnorm x w₀ hac
   have h0 : intrinsicGeodesic g hEnorm x w₀ 0 = x := intrinsicGeodesic_zero g hEnorm x w₀
   refine ⟨w₀, hw₀, fun t ht0 ht1 => ?_⟩
   set z := intrinsicGeodesic g hEnorm x w₀ t with hz
@@ -268,12 +268,12 @@ theorem exists_edge_raw_lift (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric �
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord L hj
-  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
+  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_unit_product_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
     f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
@@ -724,7 +724,7 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   obtain ⟨hs, -⟩ := hE1 j hj hmeet
   let Ai := P.circleAdapted i hi
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P hj
-  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split f
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
     hratio.2 (by rw [dist_comm]; linarith) hsec₁ hno Y Ai.Y mY Ai.instY q Ai.a b (β 2) hbη hβ2σ f'
     Ai.split

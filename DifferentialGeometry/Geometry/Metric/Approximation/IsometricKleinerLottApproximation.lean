@@ -11,7 +11,7 @@ namespace IsometryEquiv
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
 def toKleinerLottApprox (e : X ≃ᵢ Y) {p : X} {q : Y} (hp : e p = q)
-    {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) : DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ where
+    {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p q δ where
   error_pos := hδ
   error_lt_one := hδone
   toFun := e

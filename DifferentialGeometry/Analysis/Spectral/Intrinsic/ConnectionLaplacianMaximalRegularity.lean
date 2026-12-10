@@ -6,21 +6,17 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open Bundle
 open scoped _root_.Manifold ContDiff
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian
 
 private theorem apply_eq_apply_add_of_eq
     {X Y : Type*} [Add X] [Add Y]
@@ -201,18 +197,18 @@ theorem connection_laplacian_l2_maximal_regularity
       (∀ f : timeL2 (TensorL2 r s g) T,
         (SolutionOp f).initial = (0 : TensorL2 r s g)) ∧
       ∃ SolutionField : timeL2 (TensorL2 r s g) T →L[ℝ]
-          timeL2 (TensorHs (I := I) (M := M) g r s 2) T,
+          timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 2) T,
         ‖SolutionField‖ ≤ 1 + T ∧
-        ∃ LapField : timeL2 (TensorHs (I := I) (M := M) g r s 2) T →L[ℝ]
+        ∃ LapField : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 2) T →L[ℝ]
             timeL2 (TensorL2 r s g) T,
           ∀ f : timeL2 (TensorL2 r s g) T,
             (SolutionOp f).deriv = LapField (SolutionField f) + f := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
-  let ψ := tensorHsZeroEquivL2 (I := I) (M := M) h_compact
-  let Φ : timeL2 (TensorHs (I := I) (M := M) g r s 0) T →L[ℝ] timeL2 (TensorL2 r s g) T :=
+  let ψ := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M) h_compact
+  let Φ : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0) T →L[ℝ] timeL2 (TensorL2 r s g) T :=
     (ψ.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T)
   have hΦ : Φ = (ψ.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T) := rfl
-  let Φsymm : timeL2 (TensorL2 r s g) T →L[ℝ] timeL2 (TensorHs (I := I) (M := M) g r s 0) T :=
+  let Φsymm : timeL2 (TensorL2 r s g) T →L[ℝ] timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0) T :=
     (ψ.symm.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T)
   have hΦsymm : Φsymm =
       (ψ.symm.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T) := rfl
@@ -224,14 +220,14 @@ theorem connection_laplacian_l2_maximal_regularity
       (fun x => (ψ.symm.norm_map x).le)
   have hΦΦsymm : ∀ f, Φ (Φsymm f) = f :=
     timeL2_transport_apply_symm_apply ψ
-  let c22 : timeL2 (TensorHs (I := I) (M := M) g r s (0 + 2)) T ≃ₗᵢ[ℝ]
-      timeL2 (TensorHs (I := I) (M := M) g r s 2) T :=
+  let c22 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (0 + 2)) T ≃ₗᵢ[ℝ]
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 2) T :=
     (by rw [show (0:ℝ) + 2 = 2 from by norm_num];
         exact LinearIsometryEquiv.refl ℝ _ :
-      timeL2 (TensorHs (I := I) (M := M) g r s (0 + 2)) T ≃ₗᵢ[ℝ]
-        timeL2 (TensorHs (I := I) (M := M) g r s 2) T)
-  let Aop : timeL2 (TensorHs (I := I) (M := M) g r s 0) T →L[ℝ]
-      timeH1 (TensorHs (I := I) (M := M) g r s 0) T :=
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (0 + 2)) T ≃ₗᵢ[ℝ]
+        timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 2) T)
+  let Aop : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0) T →L[ℝ]
+      timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0) T :=
     LinearMap.mkContinuous
       { toFun := fun w => maximalRegularityOp (I := I) (M := M) 0 _hT w
         map_add' := fun w w' =>
@@ -249,7 +245,7 @@ theorem connection_laplacian_l2_maximal_regularity
     (fun x => (ψ.norm_map x).le) hΦ_apply
   have hH1t_initial : ∀ u, (H1t u).initial = ψ u.initial := fun u => rfl
   have hH1t_deriv : ∀ u, (H1t u).deriv = Φ u.deriv := fun u => rfl
-  have hcoeff : ∀ (u : timeL2 (TensorHs (I := I) (M := M) g r s 0) T)
+  have hcoeff : ∀ (u : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0) T)
       (i : TensorEigenIdx (I := I) (M := M) g r s),
       timeModeCoeff (I := I) (M := M)
           (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le u) i =

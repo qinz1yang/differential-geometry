@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonempty W.Carrier]
-    {n : ℕ} (E : BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
     (Q : ι → PieceEmbedding W) (hcov : ⋃ j, range (Q j).map = univ)
     (S : σ → TorusSeam W)
     (hSdisj : Pairwise fun c d => Disjoint (S c).collar.target (S d).collar.target)
@@ -33,9 +33,9 @@ theorem exists_rawGraphPresentation_of_pieceEmbeddings {W : CompactCarrier.{u}} 
       ⋃ c, range fun t => (S c).collar (t, 0))
     (hext : W.model.boundary W.Carrier = E.image)
     (hES : ∀ i c, Disjoint (E.collar i).target (S c).collar.target)
-    (hraw : ∀ j, ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+    (hraw : ∀ j, ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
       Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (Q j).Piece)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨R, hR⟩ := exists_regularCutData_of_pieceEmbeddings E Q hcov S hSdisj side hside own
     hown hbd hover hext hES
   refine exists_rawGraphPresentation_of_regularCutData R fun j => ?_
@@ -45,7 +45,7 @@ theorem exists_rawGraphPresentation_of_pieceEmbeddings {W : CompactCarrier.{u}} 
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem nonempty_rawGraphPresentation_of_cycleUnions [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
@@ -55,9 +55,9 @@ theorem nonempty_rawGraphPresentation_of_cycleUnions [Nonempty W.Carrier]
       (fib : SlimFibre P p) (hcl : (𝓡∂ 3).boundary P.Piece = ∅),
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl))
     (hcyc : ∀ (P : D.CyclePartition) (j : Fin P.cnt), ∃ X : CompactCarrier.{u},
-      Nonempty (RawGraphPresentation X) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
         Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (P.roundedUnion j).Piece)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨δ, hδ, hδ1, P, R, hR⟩ :=
     D.exists_regularCutData_of_badVertexCount_eq_zero hsph hbad hnz hslim
   refine exists_rawGraphPresentation_of_regularCutData R fun j => ?_
@@ -78,7 +78,7 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycl
       (_hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)),
       Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
         C.union.Piece)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   have hsph : D.sphereSeamCount = 0 := by
     unfold sphereMeasure at hμ
     omega

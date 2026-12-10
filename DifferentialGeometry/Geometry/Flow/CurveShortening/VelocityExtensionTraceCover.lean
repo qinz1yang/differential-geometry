@@ -10,9 +10,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis
 
@@ -25,9 +25,9 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] in
 theorem exists_isOpen_trace_lift_mem {a b t₀ x₀ : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hinj : Injective (γ t₀)) {V : Set (ℝ × ℝ)} (hVo : IsOpen V) (hV : (t₀, x₀) ∈ V) :
-    ∃ O : Set (ℝ × M), IsOpen O ∧ (t₀, γ t₀ (x₀ : Surgery.Topology.Circle)) ∈ O ∧
-      ∀ t ∈ Icc a b, ∀ z : Surgery.Topology.Circle, (t, γ t z) ∈ O →
-        ∃ y : ℝ, (y : Surgery.Topology.Circle) = z ∧ (t, y) ∈ V := by
+    ∃ O : Set (ℝ × M), IsOpen O ∧ (t₀, γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∈ O ∧
+      ∀ t ∈ Icc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, (t, γ t z) ∈ O →
+        ∃ y : ℝ, (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z ∧ (t, y) ∈ V := by
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hVo.mem_nhds hV)
   set r : ℝ := ε / 2 with hrdef
   have hr : 0 < r := by rw [hrdef]; linarith
@@ -44,33 +44,33 @@ theorem exists_isOpen_trace_lift_mem {a b t₀ x₀ : ℝ} {γ : ℝ → Continu
         abs_sub_lt_iff.mpr ⟨by linarith [hp.2.2], by linarith [hp.2.1]⟩
       rw [hrdef] at h2
       linarith
-  set A : Set Surgery.Topology.Circle :=
-    (fun y : ℝ => (y : Surgery.Topology.Circle)) '' Ioo (x₀ - r) (x₀ + r) with hAdef
+  set A : Set DifferentialGeometry.Topology.Homotopy.LoopModel.Circle :=
+    (fun y : ℝ => (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) '' Ioo (x₀ - r) (x₀ + r) with hAdef
   have hAo : IsOpen A := by
     rw [hAdef]
     exact QuotientAddGroup.isOpenMap_coe (Ioo (x₀ - r) (x₀ + r)) isOpen_Ioo
   have hAc : IsClosed Aᶜ := hAo.isClosed_compl
-  have hcoe : Continuous (fun y : ℝ => (y : Surgery.Topology.Circle)) :=
+  have hcoe : Continuous (fun y : ℝ => (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     AddCircle.continuous_mk' (1 : ℝ)
   set K : Set ℝ :=
-    Icc (x₀ - 1) x₀ ∩ (fun y : ℝ => (y : Surgery.Topology.Circle)) ⁻¹' Aᶜ with hKdef
+    Icc (x₀ - 1) x₀ ∩ (fun y : ℝ => (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ⁻¹' Aᶜ with hKdef
   have hKc : IsCompact K := by
     rw [hKdef]
     exact isCompact_Icc.inter_right (hAc.preimage hcoe)
-  have hrepr : ∀ z : Surgery.Topology.Circle,
-      ∃ y : ℝ, y ∈ Icc (x₀ - 1) x₀ ∧ (y : Surgery.Topology.Circle) = z := by
+  have hrepr : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
+      ∃ y : ℝ, y ∈ Icc (x₀ - 1) x₀ ∧ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z := by
     intro z
     have h : z ∈ (QuotientAddGroup.mk '' Icc (x₀ - 1) ((x₀ - 1) + 1) :
-        Set Surgery.Topology.Circle) := by
+        Set DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       rw [AddCircle.coe_image_Icc_eq (1 : ℝ) (x₀ - 1)]
       exact mem_univ z
     rw [show (x₀ - 1) + 1 = x₀ from by ring] at h
     exact h
-  set Φ : ℝ × ℝ → ℝ × M := fun p => (p.2, γ p.2 (p.1 : Surgery.Topology.Circle))
+  set Φ : ℝ × ℝ → ℝ × M := fun p => (p.2, γ p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     with hΦdef
   have hΦcont : ContinuousOn Φ (univ ×ˢ Icc a b) := by
     have h1 : ContinuousOn (fun p : ℝ × ℝ => p.2) (univ ×ˢ Icc a b) := continuousOn_snd
-    have h2 : ContinuousOn (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle))
+    have h2 : ContinuousOn (fun p : ℝ × ℝ => γ p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (univ ×ˢ Icc a b) := hγ.continuousOn
     simpa only [hΦdef] using h1.prodMk h2
   set F : Set (ℝ × M) := Φ '' (K ×ˢ Icc a b) with hFdef
@@ -79,22 +79,22 @@ theorem exists_isOpen_trace_lift_mem {a b t₀ x₀ : ℝ} {γ : ℝ → Continu
     exact (hKc.prod isCompact_Icc).image_of_continuousOn
       (hΦcont.mono fun p hp => ⟨trivial, hp.2⟩)
   have hFcl : IsClosed F := hFc.isClosed
-  have hnot : (t₀, γ t₀ (x₀ : Surgery.Topology.Circle)) ∉ F := by
+  have hnot : (t₀, γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∉ F := by
     rintro ⟨p, hp, hpe⟩
     have hpt : p.2 = t₀ := by
       have h := congrArg Prod.fst hpe
       simpa only [hΦdef] using h
-    have hps : γ p.2 (p.1 : Surgery.Topology.Circle) =
-        γ t₀ (x₀ : Surgery.Topology.Circle) := by
+    have hps : γ p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+        γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       have h := congrArg Prod.snd hpe
       simpa only [hΦdef] using h
-    have hps' : γ t₀ (p.1 : Surgery.Topology.Circle) =
-        γ t₀ (x₀ : Surgery.Topology.Circle) := by
+    have hps' : γ t₀ (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+        γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       rw [hpt] at hps
       exact hps
-    have heq : (p.1 : Surgery.Topology.Circle) = (x₀ : Surgery.Topology.Circle) :=
+    have heq : (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
       hinj hps'
-    have hmem : (p.1 : Surgery.Topology.Circle) ∈ A := by
+    have hmem : (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ A := by
       rw [heq]
       exact ⟨x₀, ⟨by linarith, by linarith⟩, rfl⟩
     exact hp.1.2 hmem
@@ -110,7 +110,7 @@ theorem exists_isOpen_trace_lift_mem {a b t₀ x₀ : ℝ} {γ : ℝ → Continu
       have hyK : y ∈ K := by
         rw [hKdef]
         refine ⟨hy, ?_⟩
-        change (y : Surgery.Topology.Circle) ∉ A
+        change (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∉ A
         rw [hyz]
         exact hznot
       have hmem : Φ (y, t) ∈ F := by
@@ -127,26 +127,26 @@ def LoopFamilyVelocityExtensionChartReading (γ : ℝ → ContinuousFreeLoop M)
     IsOpen W ∧ (t₀, x₀) ∈ W ∧
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => gE p.1 p.2) W ∧
     ∀ p ∈ W, p.1 ∈ Icc a b →
-      γ p.1 (p.2 : Surgery.Topology.Circle)
-          ∈ (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source ∧
-        gE p.1 p.2 = extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle))
-          (γ p.1 (p.2 : Surgery.Topology.Circle))
+      γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+          ∈ (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source ∧
+        gE p.1 p.2 = extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          (γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private theorem hasMFDerivWithinAt_trace_of_chartReading {a b t₀ x₀ t y : ℝ}
-    {γ : ℝ → ContinuousFreeLoop M} {z : Surgery.Topology.Circle} {S : Set ℝ}
+    {γ : ℝ → ContinuousFreeLoop M} {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle} {S : Set ℝ}
     {gE : ℝ → ℝ → E} {W : Set (ℝ × ℝ)}
     (hwo : IsOpen W) (hsm : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => gE p.1 p.2) W)
     (hag : ∀ p ∈ W, p.1 ∈ Icc a b →
-      γ p.1 (p.2 : Surgery.Topology.Circle)
-          ∈ (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source ∧
-        gE p.1 p.2 = extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle))
-          (γ p.1 (p.2 : Surgery.Topology.Circle)))
-    (ht : t ∈ Icc a b) (hyW : (t, y) ∈ W) (hyz : (y : Surgery.Topology.Circle) = z)
+      γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+          ∈ (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source ∧
+        gE p.1 p.2 = extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          (γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+    (ht : t ∈ Icc a b) (hyW : (t, y) ∈ W) (hyz : (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z)
     (hSicc : Icc a b ∈ 𝓝[S] t) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) S t
       ((1 : ℝ →L[ℝ] ℝ).smulRight
-        (trivFromE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle))
+        (trivFromE (I := I) (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (γ t z) (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y) (1, 0)))) := by
   set T : Set ℝ := Icc a b ∩ {s : ℝ | (s, y) ∈ W} with hTdef
   have hslice : {s : ℝ | (s, y) ∈ W} ∈ 𝓝 t := by
@@ -166,18 +166,18 @@ private theorem hasMFDerivWithinAt_trace_of_chartReading {a b t₀ x₀ t y : �
         ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] ℝ))) t :=
     HasFDerivAt.comp (x := t) hD hinl
   have hEqOn : Set.EqOn (fun s : ℝ => gE s y)
-      (fun s : ℝ => extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ s z)) T := by
+      (fun s : ℝ => extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ s z)) T := by
     intro s hs
     obtain ⟨hsI, hsW⟩ := hs
     simpa only [hyz] using (hag (s, y) hsW hsI).2
   have hF : HasFDerivWithinAt
-      (fun s : ℝ => extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ s z))
+      (fun s : ℝ => extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ s z))
       ((fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y)).comp
         ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] ℝ))) T t :=
     (hcomp.hasFDerivWithinAt).congr_of_eventuallyEq
       (Filter.eventually_of_mem self_mem_nhdsWithin hEqOn.symm) (hEqOn htT).symm
   have hsrc : ∀ s ∈ T,
-      γ s z ∈ (chartAt H (γ t₀ (x₀ : Surgery.Topology.Circle))).source := by
+      γ s z ∈ (chartAt H (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).source := by
     intro s hs
     obtain ⟨hsI, hsW⟩ := hs
     rw [← hyz]
@@ -192,28 +192,28 @@ private theorem hasMFDerivWithinAt_trace_of_chartReading {a b t₀ x₀ t y : �
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem trace_apply_leftInverse {t₀ x₀ t y : ℝ} {γ : ℝ → ContinuousFreeLoop M}
-    {z : Surgery.Topology.Circle} {gE : ℝ → ℝ → E} {V : Set (ℝ × ℝ)}
+    {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle} {gE : ℝ → ℝ → E} {V : Set (ℝ × ℝ)}
     {r : ℝ × E → ℝ × ℝ}
     (hleft : ∀ y' ∈ V, r (y'.1, gE y'.1 y'.2) = y') (hyV : (t, y) ∈ V)
-    (he : gE t y = extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z)) :
-    r (t, extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z)) = (t, y) := by
+    (he : gE t y = extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z)) :
+    r (t, extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z)) = (t, y) := by
   have h2 : ((t, y).1, gE (t, y).1 (t, y).2) =
-      (t, extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z)) := by
-    change (t, gE t y) = (t, extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z))
+      (t, extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z)) := by
+    change (t, gE t y) = (t, extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z))
     rw [he]
   rw [← h2]
   exact hleft (t, y) hyV
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private theorem traceVelocity_eq {t₀ x₀ t y : ℝ} {γ : ℝ → ContinuousFreeLoop M}
-    {z : Surgery.Topology.Circle} {gE : ℝ → ℝ → E} {V : Set (ℝ × ℝ)}
+    {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle} {gE : ℝ → ℝ → E} {V : Set (ℝ × ℝ)}
     {r : ℝ × E → ℝ × ℝ}
     (hleft : ∀ y' ∈ V, r (y'.1, gE y'.1 y'.2) = y') (hyV : (t, y) ∈ V)
-    (he : gE t y = extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z)) :
-    (trivFromE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z))
+    (he : gE t y = extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z)) :
+    (trivFromE (I := I) (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z))
         (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2)
-          (r (t, extChartAt I (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z))) (1, 0)) =
-      (trivFromE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle)) (γ t z))
+          (r (t, extChartAt I (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z))) (1, 0)) =
+      (trivFromE (I := I) (γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (γ t z))
         (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y) (1, 0)) := by
   rw [trace_apply_leftInverse (I := I) hleft hyV he]
 
@@ -225,10 +225,10 @@ theorem loopFamilyVelocityExtensionLocalAt_of_chartReading {a b t₀ x₀ : ℝ}
     (hinj : Injective (γ t₀)) (ht₀ : t₀ ∈ Icc a b)
     (hread : LoopFamilyVelocityExtensionChartReading (I := I) γ a b t₀ x₀) :
     LoopFamilyVelocityExtensionLocalAt (I := I) γ a b
-      (t₀, γ t₀ (x₀ : Surgery.Topology.Circle)) := by
+      (t₀, γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
   classical
   obtain ⟨gE, W, hWo, hW₀, hsm, hag⟩ := hread
-  set α : M := γ t₀ (x₀ : Surgery.Topology.Circle) with hα
+  set α : M := γ t₀ (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hα
   obtain ⟨r, U, V, hUo, hfxU, hVo, hV₀, hVW, hr, hleft, hleft₀⟩ :=
     exists_smooth_local_leftInverse (f := fun p : ℝ × ℝ => (p.1, gE p.1 p.2))
       hWo (contDiffOn_fst.prodMk hsm) hW₀
@@ -344,9 +344,9 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpa
 theorem chartReading_constLoopFamily {a b t₀ x₀ : ℝ} (m : M) :
     LoopFamilyVelocityExtensionChartReading (I := I)
       (fun _ : ℝ => constantLoops m) a b t₀ x₀ := by
-  refine ⟨fun _ _ => extChartAt I ((constantLoops m) (x₀ : Surgery.Topology.Circle)) m,
+  refine ⟨fun _ _ => extChartAt I ((constantLoops m) (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) m,
     univ, isOpen_univ, mem_univ _, contDiffOn_const, ?_⟩
   intro p _ _
   exact ⟨mem_chart_source H _, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

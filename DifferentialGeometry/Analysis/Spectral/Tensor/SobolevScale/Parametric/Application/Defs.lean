@@ -37,11 +37,10 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -60,17 +59,17 @@ noncomputable def operatorFieldApplicationLin
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) :
     SmoothCcTensor g 0 b →ₗ[ℝ] SmoothCcTensor g 0 c where
-  toFun := operatorFieldApply (I := I) (M := M) g b c Φ
-  map_add' := operatorFieldApplication_add_right (I := I) (M := M) g b c Φ
+  toFun := DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ
+  map_add' := DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_add_right (I := I) (M := M) g b c Φ
   map_smul' := fun m W => by
     simpa only [RingHom.id_apply] using
-      operatorFieldApplication_smul_right (I := I) (M := M) g b c m Φ W
+      DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_smul_right (I := I) (M := M) g b c m Φ W
 
 noncomputable def appHs
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ : SmoothCcTensor g b c) :
-    TensorHs (I := I) (M := M) g 0 b (n : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 c (n : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 c (n : ℝ) :=
   ((ccToHsLin (I := I) (M := M) g c (n : ℝ)).comp
       (operatorFieldApplicationLin g b c Φ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) g b (n : ℝ))

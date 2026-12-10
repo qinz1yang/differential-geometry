@@ -104,9 +104,9 @@ lemma gNorm_add_le
 noncomputable def metricInnerOpNorm
     (g : SmoothRiemannianMetric I M) (x : M) : ℝ :=
   letI : NormedAddCommGroup (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup x
+    DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
   letI : NormedSpace ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace x
+    DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   ContinuousLinearMap.opNorm (g.inner x)
 
 lemma metricInnerOpNorm_nonneg

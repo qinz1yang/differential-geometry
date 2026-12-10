@@ -306,8 +306,8 @@ universe w
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type w} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem cap_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -336,7 +336,7 @@ theorem cap_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
         exact lipschitzWith_affine (Aff i) (b i) x y
       _ = ((C * ‖Aff i‖₊ : ℝ≥0) : ℝ≥0∞) * edist x y := by rw [ENNReal.coe_mul, mul_assoc]
       _ ≤ (K : ℝ≥0∞) * edist x y := by gcongr; exact_mod_cast hK i
-  have hglob := lipschitz_of_piecewise_lipschitz (convex_closedBall (0 : ℂ) 1) hq hqc hcover
+  have hglob := Analysis.Calculus.Lipschitz.lipschitz_of_piecewise_lipschitz (convex_closedBall (0 : ℂ) 1) hq hqc hcover
     hpiece
   intro z w
   have h := hglob z.2 w.2

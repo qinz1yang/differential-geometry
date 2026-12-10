@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem faceModel_handleFace_eq_inl (h : Fin D.handleCount) (b : Bool) :
     ∃ φ, D.faceModel (D.handleFace h b) = Sum.inl φ := by
@@ -74,9 +74,9 @@ theorem ClosedZeroPiece.boundary_eq_empty_of_range_eq_univ {W : CompactCarrier.{
 
 def closedCertificateOfClosedZeroPiece {W : CompactCarrier.{u}} (C : ClosedZeroPiece W)
     (hcover : range C.piece.map = univ) : ClosedDecompositionCertificate W :=
-  DecompositionCertificate.toClosed (E := BoundaryTori.empty W)
+  DecompositionCertificate.toClosed (E := Geometrization.GraphPresentation.BoundaryTori.empty W)
     { external_exhausted := by
-        rw [C.boundary_eq_empty_of_range_eq_univ hcover, BoundaryTori.empty_image]
+        rw [C.boundary_eq_empty_of_range_eq_univ hcover, Geometrization.GraphPresentation.BoundaryTori.empty_image]
       vertexCount := 1
       vertex := fun _ => .closedZero C
       handleCount := 0

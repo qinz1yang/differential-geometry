@@ -20,8 +20,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 universe u uE uH
 
@@ -32,7 +32,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
@@ -40,21 +40,21 @@ private theorem sum_diag_eq_trace
     (g : SmoothRiemannianMetric I M) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0)
-    (B : Tensor0SSpace 2 I x) :
+    (B : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) :
     ∑ i, B (vec2 (e i) (e i)) = metricTracePair0SAt (I := I) g B := by
   classical
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+    DifferentialGeometry.Geometry.Metric.exists_basis_of_metric_orthonormal
       (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
     rw [hbasis i, hbasis j]
     exact hON i j
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
-    (identityInvMetric (Idx := Fin (Module.finrank Real E))) hinv]
-  simp [identityInvMetric, diagonalInvMetric, hbasis]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real E))) hinv]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hbasis]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -64,19 +64,19 @@ private theorem sum_ricciSharp_sq
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
     ∑ i, g.inner x (ricciSharp (I := I) g x (e i))
         (ricciSharp (I := I) g x (e i)) =
-      normSq0S (I := I) g x 2 (metricRicci (I := I) (M := M) g x) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (metricRicci (I := I) (M := M) g x) := by
   classical
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+    DifferentialGeometry.Geometry.Metric.exists_basis_of_metric_orthonormal
       (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
     rw [hbasis i, hbasis j]
     exact hON i j
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv]
-  rw [sum_fin_two_fun]
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
   apply Finset.sum_congr rfl
   intro i _
   rw [g_inner_eq_orthonormal_parseval_sum (I := I) g x
@@ -85,7 +85,7 @@ private theorem sum_ricciSharp_sq
   intro j _
   rw [inner_ricciSharp (I := I) g x (e i) (e j),
     inner_ricciSharp_right (I := I) g x (e i) (e j)]
-  simp only [component0S_apply, hbasis, metricRicci_apply]
+  simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hbasis, metricRicci_apply]
   have hslots : (fun a : Fin 2 => e (if a = 0 then i else j)) =
       vec2 (e i) (e j) := by
     funext a
@@ -180,7 +180,7 @@ private theorem sum_nablaRicci_first
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose_spec
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
     (metricRicci (I := I) (M := M) g) x
-  let Q : Tensor0SSpace 2 I x := tensor0SCurry (I := I) 2 x dRic A
+  let Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x := DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) 2 x dRic A
   let B : Fin (Module.finrank Real E) → TangentSpace I x :=
     fun i ↦ smoothOrthoFrame (I := I) g x i x
   have hBON : ∀ i j, g.inner x (B i) (B j) = if i = j then 1 else 0 :=
@@ -188,8 +188,8 @@ private theorem sum_nablaRicci_first
   have htrace := (sum_diag_eq_trace (I := I) g x e hON Q).trans
     (sum_diag_eq_trace (I := I) g x B hBON Q).symm
   have hQ (v : TangentSpace I x) : Q (vec2 v v) = dRic (vec3 A v v) := by
-    change (tensor0SCurry (I := I) 2 x dRic A) (vec2 v v) = _
-    rw [tensor0S_curry_apply_cons]
+    change (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) 2 x dRic A) (vec2 v v) = _
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     congr 1
     funext q
     fin_cases q <;> rfl
@@ -222,8 +222,8 @@ private theorem sum_nablaRicci_div
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose_spec
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
     (metricRicci (I := I) (M := M) g) x
-  let dRic' : Tensor0SSpace 3 I x := dRic.domDomCongr (Equiv.swap 0 2)
-  let Q : Tensor0SSpace 2 I x := tensor0SCurry (I := I) 2 x dRic' A
+  let dRic' : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x := dRic.domDomCongr (Equiv.swap 0 2)
+  let Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x := DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) 2 x dRic' A
   let B : Fin (Module.finrank Real E) → TangentSpace I x :=
     fun i ↦ smoothOrthoFrame (I := I) g x i x
   have hBON : ∀ i j, g.inner x (B i) (B j) = if i = j then 1 else 0 :=
@@ -231,10 +231,10 @@ private theorem sum_nablaRicci_div
   have htrace := (sum_diag_eq_trace (I := I) g x e hON Q).trans
     (sum_diag_eq_trace (I := I) g x B hBON Q).symm
   have hQ (v : TangentSpace I x) : Q (vec2 v v) = dRic (vec3 v v A) := by
-    change (tensor0SCurry (I := I) 2 x dRic' A) (vec2 v v) = _
-    rw [tensor0S_curry_apply_cons]
+    change (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) 2 x dRic' A) (vec2 v v) = _
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     change dRic.domDomCongr (Equiv.swap 0 2) _ = _
-    rw [Tensor0SSpace.domDomCongr_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.domDomCongr_apply]
     congr 1
     funext q
     fin_cases q <;> rfl
@@ -253,7 +253,7 @@ private theorem sum_nablaRicci_div
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_trace
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (s : Real)
@@ -266,9 +266,9 @@ theorem lRegularizedIndexIntegrand_trace
         if i = j then 1 else 0) :
     ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndexIntegrand S T alpha (P i) (P i) s =
-      2 * s ^ 2 * ricciNorm (I := I) S (T - s ^ 2) (alpha s) -
+      2 * s ^ 2 * DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (T - s ^ 2) (alpha s) -
         (1 / 2 : Real) * S.ricciAt (T - s ^ 2) (alpha s)
-          (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) +
+          (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) +
         s ^ 2 * laplacian (I := I)
           (leviCivitaConnection (I := I) (S.metric (T - s ^ 2)))
           (S.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s) := by
@@ -276,14 +276,14 @@ theorem lRegularizedIndexIntegrand_trace
   let t := T - s ^ 2
   let g := S.metric t
   let x := alpha s
-  let A := lVelocity (I := I) alpha s
+  let A := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2
     (S.connection t) (S.ricci t) x
   have hD :
       ∑ i, g.inner x
           (covDerivAlong (I := I) g alpha (P i) s)
           (covDerivAlong (I := I) g alpha (P i) s) =
-        4 * s ^ 2 * ricciNorm (I := I) S t x := by
+        4 * s ^ 2 * DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t x := by
     simp_rw [g, t, x, hDP]
     simp only [map_smul, smul_apply, smul_eq_mul]
     rw [← Finset.mul_sum, ← Finset.mul_sum]
@@ -291,8 +291,8 @@ theorem lRegularizedIndexIntegrand_trace
         ∑ i, (S.metric (T - s ^ 2)).inner (alpha s)
             (ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P i s))
             (ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P i s)) =
-          ricciNorm (I := I) S (T - s ^ 2) (alpha s) := by
-      simpa only [g, t, x, ricciNorm, SolutionFamily.family, SolutionFamily.ricci] using
+          DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (T - s ^ 2) (alpha s) := by
+      simpa only [g, t, x, DifferentialGeometry.Geometry.Metric.Family.ricciNorm, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci] using
         (sum_ricciSharp_sq (I := I) g x (fun i ↦ P i s) hON)
     rw [hsharp]
     ring
@@ -365,7 +365,7 @@ theorem lRegularizedIndexIntegrand_trace
         s * (dRic (vec3 A (P i s) (P i s)) -
           dRic (vec3 (P i s) A (P i s)) -
           dRic (vec3 (P i s) A (P i s)))) =
-      2 * s ^ 2 * ricciNorm (I := I) S t x -
+      2 * s ^ 2 * DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t x -
         (1 / 2 : Real) * S.ricciAt t x (vec2 A A) +
         s ^ 2 * laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]

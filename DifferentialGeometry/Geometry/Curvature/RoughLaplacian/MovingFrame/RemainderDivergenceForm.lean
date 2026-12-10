@@ -4,23 +4,22 @@ public import DifferentialGeometry.Analysis.Integration.L2.Pairing.MovingFrameBr
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise)
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,10 +44,10 @@ theorem tensorL2Inner_movingFrameRemainder_eq_zero_of_pointwise_divergence
               ((covGrad (I := I) (M := M) g 0 s S).toFun x))
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       (fun x : M => divergenceG (I := I) g X x)) :
-    tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+    Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S - Gcurv - GcurvDeriv).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun = 0 :=
-  tensorL2Inner_eq_zero_of_pointwise_inner_eq_divergence (I := I) (M := M) g s
+  Analysis.Integration.L2.Pairing.tensorL2Inner_eq_zero_of_pointwise_inner_eq_divergence (I := I) (M := M) g s
     (pointwiseTensorCurv (I := I) (M := M) g s S - Gcurv - GcurvDeriv)
     (covGrad (I := I) (M := M) g 0 s S) X hdiv
 
@@ -62,16 +61,16 @@ theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_pointwise_
               ((covGrad (I := I) (M := M) g 0 s S).toFun x))
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       (fun x : M => divergenceG (I := I) g X x)) :
-    tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun
+    Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun := by
   classical
   set Curv : SmoothCcTensor g 0 (s + 1) := pointwiseTensorCurv (I := I) (M := M) g s S with hCurv
   set gradS : SmoothCcTensor g 0 (s + 1) := covGrad (I := I) (M := M) g 0 s S with hgrad
   have hnull :
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
           (Curv - Gcurv - GcurvDeriv).toFun gradS.toFun = 0 :=
     tensorL2Inner_movingFrameRemainder_eq_zero_of_pointwise_divergence
       (I := I) (M := M) g s S Gcurv GcurvDeriv X hdiv
@@ -83,13 +82,13 @@ theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_pointwise_
   have hint₂ :=
     SmoothCcTensor.integrable_inner_cross (I := I) (M := M) (Curv - Gcurv - GcurvDeriv) gradS
   have hsplit :
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1) Curv.toFun gradS.toFun =
-        tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun gradS.toFun +
-          tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) Curv.toFun gradS.toFun =
+        Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun gradS.toFun +
+          Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
             (Curv - Gcurv - GcurvDeriv).toFun gradS.toFun := by
     nth_rewrite 1 [hCurv_eq]
     rw [hfun]
-    exact tensorL2Inner_add_left (I := I) (M := M) g 0 (s + 1)
+    exact Analysis.Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g 0 (s + 1)
       (Gcurv + GcurvDeriv).toFun (Curv - Gcurv - GcurvDeriv).toFun gradS.toFun hint₁ hint₂
   rw [hnull] at hsplit
   linarith [hsplit]
@@ -98,12 +97,12 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_movingFrameRemainder_nullity
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Gcurv GcurvDeriv : SmoothCcTensor g 0 (s + 1))
-    (hnull : tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+    (hnull : Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S - Gcurv - GcurvDeriv).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun = 0) :
-    tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun
+    Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pointwiseTensorCurv (I := I) (M := M) g s S).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun := by
   classical
@@ -117,13 +116,13 @@ theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_movingFram
   have hint₂ :=
     SmoothCcTensor.integrable_inner_cross (I := I) (M := M) (Curv - Gcurv - GcurvDeriv) gradS
   have hsplit :
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1) Curv.toFun gradS.toFun =
-        tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun gradS.toFun +
-          tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) Curv.toFun gradS.toFun =
+        Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1) (Gcurv + GcurvDeriv).toFun gradS.toFun +
+          Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
             (Curv - Gcurv - GcurvDeriv).toFun gradS.toFun := by
     nth_rewrite 1 [hCurv_eq]
     rw [hfun]
-    exact tensorL2Inner_add_left (I := I) (M := M) g 0 (s + 1)
+    exact Analysis.Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g 0 (s + 1)
       (Gcurv + GcurvDeriv).toFun (Curv - Gcurv - GcurvDeriv).toFun gradS.toFun hint₁ hint₂
   rw [hnull] at hsplit
   linarith [hsplit]

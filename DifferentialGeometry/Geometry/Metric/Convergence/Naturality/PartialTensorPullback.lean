@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -46,7 +46,7 @@ theorem exists_partial_pullback_tensor_time_tower
         HasDerivWithinAt (fun s => B q s y) (B (q + 1) t y) times t := by
   let V : TopologicalSpace.Opens M := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
   let psi : Diffeomorph J I U V ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
   let C : ℕ → ℝ → Tensor0SField (I := J) (M := U) (n := ∞) 2 :=
     fun q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := I) 2 (V := V) (A q t))
   have hC (q : ℕ) (t : ℝ) (ht : t ∈ times) (y : U) :
@@ -55,7 +55,7 @@ theorem exists_partial_pullback_tensor_time_tower
       (fun s => restrictOpen0S (I := I) 2 (V := V) (A q s))
       (restrictOpen0S (I := I) 2 (V := V) (A (q + 1) t)) y
     let basis := Module.finBasis ℝ (TangentSpace I (psi y))
-    apply tensor0S_hasDerivWithinAt_of_components basis
+    apply DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_hasDerivWithinAt_of_components basis
     intro slots
     apply Geometry.Metric.Convergence.hasDerivWithinAt_restrictOpenTensor02Field V (fun s => A q s) (A (q + 1) t)
       (psi y) (fun j => basis (slots j))
@@ -76,7 +76,7 @@ theorem exists_partial_pullback_tensor_time_tower
     change A q t (Phi y) (fun j => mfderiv J I psi (⟨y, hy⟩ : U) (v j)) = _
     congr 1
     funext j
-    exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       Phi hU (⟨y, hy⟩ : U) (v j)
   exact (hvalue q t y hy v).trans (congrArg (fun z => chi y * z) hc)
 
@@ -95,30 +95,30 @@ theorem ricCovTower_normSq0S_localPullback
       g.inner x v w = h.inner (Phi x)
         (mfderiv I I (Phi : M → N) x v) (mfderiv I I (Phi : M → N) x w))
     (p : ℕ) (x : U) :
-    Tensor0SBundle.normSq0S (I := I) g (x : M) (2 + p)
-        (DifferentialGeometry.CheegerGromovCompactness.ricCovTower (I := I) g g p (x : M)) =
-      Tensor0SBundle.normSq0S (I := I) h (Phi (x : M)) (2 + p)
-        (DifferentialGeometry.CheegerGromovCompactness.ricCovTower (I := I) h h p (Phi (x : M))) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g (x : M) (2 + p)
+        (DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower (I := I) g g p (x : M)) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h (Phi (x : M)) (2 + p)
+        (DifferentialGeometry.Geometry.Curvature.Bounds.ricCovTower (I := I) h h p (Phi (x : M))) := by
   let V : TopologicalSpace.Opens N :=
     ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  have heq : Diffeomorph.pullbackMetric (I := I) (h.restrictOpen (I := I) V) e =
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
+  let e : U ≃ₘ⟮I, I⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
+  have heq : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (h.restrictOpen (I := I) V) e =
       g.restrictOpen (I := I) U := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     exact (congrArg₂ (fun v' w' => h.inner (Phi (y : M)) v' w')
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).trans
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).trans
       (hmet (y : M) y.property v w).symm
-  rw [← DifferentialGeometry.CheegerGromovCompactness.ricCovTower_normSq0S_restrictOpen
+  rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_normSq0S_restrictOpen
       (I := I) g U p x, ← heq,
-    DifferentialGeometry.CheegerGromovCompactness.ricCovTower_normSq0S_pullback
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_normSq0S_pullback
       (I := I) (h.restrictOpen (I := I) V) e p x,
-    DifferentialGeometry.CheegerGromovCompactness.ricCovTower_normSq0S_restrictOpen
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_normSq0S_restrictOpen
       (I := I) h V p (e x)]
   rfl
 

@@ -6,24 +6,22 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (g0FlatCLM g0FlatCLM_apply)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism (g0FlatCLM)
+open DifferentialGeometry.Geometry.Metric (g0FlatCLM_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField
 
-open DifferentialGeometry.Integral.L2
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,8 +31,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
@@ -55,44 +53,44 @@ lemma coframeS_one_eq_g0FlatCLM
   rw [g0FlatCLM_apply, dualToCotangent_apply]
   rfl
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt
     (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (W : TensorRSSpace 1 3 I x) (d a b c : TangentSpace I x) :
+    (W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x) (d a b c : TangentSpace I x) :
     letI : Bundle.RiemannianBundle
-        (fun y : M => Tensor0SBundle.TensorRSSpace 1 3 I y) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
-    |Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from W)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I y) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
+    |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+        ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x from W)
           (g0FlatCLM (I := I) g₀ x d))
         (Fin.cons a (Fin.cons b ![c]))| ≤
-      ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ *
+      ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ *
         Real.sqrt (g₀.inner x d d) *
         Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
           Real.sqrt (g₀.inner x c c) := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 1 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
-  have hbound := DifferentialGeometry.TensorMetric.abs_tensorRS_eval_le_fiberNorm_mul
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
+  have hbound := DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.abs_tensorRS_eval_le_fiberNorm_mul
     (I := I) (M := M) g₀ x (r := 1) (s := 3) W
     (g0FlatCLM (I := I) g₀ x d) ![a, b, c]
   have hWnorm : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x W) =
-      ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ := by
+      ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ := by
     rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 1 3 x W]
     exact Real.sqrt_sq (norm_nonneg _)
   have hflat (v : TangentSpace I x) :
       g0FlatCLM (I := I) g₀ x v =
-        dualToCotangent (I := I) (tangentFlatLinear (I := I) g₀ x v) := by
+        dualToCotangent (I := I) (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g₀ x v) := by
     rw [g0FlatCLM_apply]
     rfl
-  have hAnorm : Real.sqrt (normSq0S (I := I) g₀ x 1 (g0FlatCLM (I := I) g₀ x d)) =
+  have hAnorm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x 1 (g0FlatCLM (I := I) g₀ x d)) =
       Real.sqrt (g₀.inner x d d) := by
     congr 1
-    rw [normSq0S, inner0S_one_eq_cotangent, hflat d,
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent, hflat d,
       cotangentInner_dualToCotangent_tangentFlat]
   have hprod : (∏ j : Fin 3,
         Real.sqrt (g₀.inner x (![a, b, c] j) (![a, b, c] j))) =
@@ -100,30 +98,30 @@ theorem abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt
         Real.sqrt (g₀.inner x c c) := by
     rw [Fin.prod_univ_three]
     rfl
-  change |Tensor0SSpace.eval (W (g0FlatCLM (I := I) g₀ x d)) ![a, b, c]| ≤
-      ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ *
+  change |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (W (g0FlatCLM (I := I) g₀ x d)) ![a, b, c]| ≤
+      ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ *
         Real.sqrt (g₀.inner x d d) *
         Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
           Real.sqrt (g₀.inner x c c)
   calc
-    |Tensor0SSpace.eval (W (g0FlatCLM (I := I) g₀ x d)) ![a, b, c]| ≤
+    |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (W (g0FlatCLM (I := I) g₀ x d)) ![a, b, c]| ≤
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x W) *
-          Real.sqrt (normSq0S (I := I) g₀ x 1 (g0FlatCLM (I := I) g₀ x d)) *
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x 1 (g0FlatCLM (I := I) g₀ x d)) *
           ∏ j : Fin 3,
             Real.sqrt (g₀.inner x (![a, b, c] j) (![a, b, c] j)) := hbound
-    _ = ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ *
+    _ = ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ *
           Real.sqrt (g₀.inner x d d) *
           (Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
             Real.sqrt (g₀.inner x c c)) := by
           rw [hWnorm, hAnorm, hprod]
-    _ = ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ *
+    _ = ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ *
           Real.sqrt (g₀.inner x d d) *
           Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
             Real.sqrt (g₀.inner x c c) := by
           ring
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField
 
 end

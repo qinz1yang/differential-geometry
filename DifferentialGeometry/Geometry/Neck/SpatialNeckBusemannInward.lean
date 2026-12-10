@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -22,10 +22,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 theorem ray_eventually_upper {c : ℝ≥0 → N} (hc : Isometry c)
@@ -43,8 +43,8 @@ theorem ray_eventually_upper {c : ℝ≥0 → N} (hc : Isometry c)
   filter_upwards [hescape.eventually hcompact.compl_mem_cocompact] with t ht
   simpa only [D.closure_lower_eq_compl_upper s hs, mem_compl_iff, not_not] using ht
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section CompatibleMetric
 
@@ -55,30 +55,30 @@ variable [I.Boundaryless]
 
 omit [I.Boundaryless] in
 omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
-private theorem central_dist_upper (W : SpatialNeckWitness h yStar p epsilon)
+private theorem central_dist_upper (W : SpatialNeck.SpatialNeckWitness h yStar p epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
-    (z : spatialNeckBuffer epsilon) (hz : z.val.2 = 0) :
-    dist p (W.embedding z) ≤ 13 / 12 * spatialNeckScale h p * Real.pi := by
-  let x := spatialNeckCentralPoint epsilon W.epsilon_pos yStar
-  have hxcore : x ∈ spatialNeckClosedCore epsilon :=
+    (z : SpatialNeck.spatialNeckBuffer epsilon) (hz : z.val.2 = 0) :
+    dist p (W.embedding z) ≤ 13 / 12 * SpatialNeck.spatialNeckScale h p * Real.pi := by
+  let x := SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar
+  have hxcore : x ∈ SpatialNeck.spatialNeckClosedCore epsilon :=
     spatialNeckCentralDomain_subset_core epsilon W.epsilon_pos rfl
-  have hzcore : z ∈ spatialNeckClosedCore epsilon :=
+  have hzcore : z ∈ SpatialNeck.spatialNeckClosedCore epsilon :=
     spatialNeckCentralDomain_subset_core epsilon W.epsilon_pos hz
   have hedist := W.slice_edist_upper hsmall x z hxcore hzcore hz
   change riemannianEDistOf (I := I) h
-    (W.embedding (spatialNeckCentralPoint epsilon W.epsilon_pos yStar)) (W.embedding z) ≤ _ at hedist
+    (W.embedding (SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar)) (W.embedding z) ≤ _ at hedist
   rw [W.marked, riemannianEDistOf_eq_riemannianEDist h hEnorm,
     ← IsRiemannianManifold.out (I := I)] at hedist
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  exact (edist_le_ofReal (by positivity : 0 ≤ 13 / 12 * spatialNeckScale h p * Real.pi)).mp hedist
+  exact (edist_le_ofReal (by positivity : 0 ≤ 13 / 12 * SpatialNeck.spatialNeckScale h p * Real.pi)).mp hedist
 
 omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem busemann_inward_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c) {q : N}
     (hq : q ∈ D.lower (-(5 * Real.pi))) :
-    busemann c q ≤ busemann c p - 7 / 2 * Real.pi * spatialNeckScale h p := by
+    busemann c q ≤ busemann c p - 7 / 2 * Real.pi * SpatialNeck.spatialNeckScale h p := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hzero : |(0 : ℝ)| < epsilon⁻¹ + 1 := by
     rw [abs_zero]
@@ -91,7 +91,7 @@ theorem busemann_inward_le (hEnorm : IsMetricNorm (I := I) h)
       (subset_closure hq)
   have hevent : ∀ᶠ t in atTop,
       busemannApprox c t q - busemannApprox c t p ≤
-        -(7 / 2 * Real.pi * spatialNeckScale h p) := by
+        -(7 / 2 * Real.pi * SpatialNeck.spatialNeckScale h p) := by
     filter_upwards [D.ray_eventually_upper hc 0 hzero] with t ht
     obtain ⟨z, ⟨w, hw, rfl⟩, hadd⟩ := D.exists_slice_distance_add hEnorm 0 hzero hqzero ht
     have hlower := D.inward_center_distance_lower hEnorm hsmall hq w hw
@@ -110,11 +110,11 @@ theorem busemann_inward_lt (hEnorm : IsMetricNorm (I := I) h)
     (hq : q ∈ D.lower (-(5 * Real.pi))) : busemann c q < busemann c p := by
   have hbound := D.busemann_inward_le hEnorm hsmall hc hq
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  have hpositive : 0 < 7 / 2 * Real.pi * spatialNeckScale h p := by positivity
+  have hpositive : 0 < 7 / 2 * Real.pi * SpatialNeck.spatialNeckScale h p := by positivity
   linarith
 
 end CompatibleMetric
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData

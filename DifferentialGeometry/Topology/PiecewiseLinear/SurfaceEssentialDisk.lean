@@ -103,7 +103,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_manifold_pair_of_map_eq_one
     (hAbd : L.space ⊆ (boundaryComplex 3 A).space)
     (hBbd : L.space ⊆ (boundaryComplex 3 B).space)
     (hLc : IsConnected L.space)
-    (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK))
+    (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK))
     (s : L.space) (g : FundamentalGroup L.space s) (hg : g ≠ 1)
     (hnull : FundamentalGroup.map (⟨Set.inclusion hLK, continuous_inclusion hLK⟩ :
       C(L.space, K.space)) s g = 1) :
@@ -186,7 +186,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_manifold_pair
     (hAbd : L.space ⊆ (boundaryComplex 3 A).space)
     (hBbd : L.space ⊆ (boundaryComplex 3 B).space)
     (hLc : IsConnected L.space) (hLn : ¬ SimplyConnectedSpace L.space)
-    (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK))
+    (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK))
     (s : L.space) :
     ∃ g : FundamentalGroup L.space s, g ≠ 1 ∧
       ((∃ hLA : L.space ⊆ A.space,
@@ -214,7 +214,7 @@ theorem exists_boundary_component_kernel_of_manifold_pair_of_map_eq_one
     (hCA : (connectedComponentComplex (boundaryComplex 3 A) cA).space = L.space)
     (hCB : (connectedComponentComplex (boundaryComplex 3 B) cB).space = L.space)
     (hLc : IsConnected L.space)
-    (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK))
+    (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK))
     (s : L.space) (g : FundamentalGroup L.space s) (hg : g ≠ 1)
     (hnull : FundamentalGroup.map (⟨Set.inclusion hLK, continuous_inclusion hLK⟩ :
       C(L.space, K.space)) s g = 1) :
@@ -259,7 +259,7 @@ theorem exists_boundary_component_kernel_of_manifold_pair
     (hCA : (connectedComponentComplex (boundaryComplex 3 A) cA).space = L.space)
     (hCB : (connectedComponentComplex (boundaryComplex 3 B) cB).space = L.space)
     (hLc : IsConnected L.space) (hLn : ¬ SimplyConnectedSpace L.space)
-    (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK))
+    (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK))
     (s : L.space) :
     (∃ (hsub : (connectedComponentComplex (boundaryComplex 3 A) cA).space ⊆ A.space)
         (x : (connectedComponentComplex (boundaryComplex 3 A) cA).space)
@@ -301,7 +301,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_boundary_component_kernel_of_
       (⟨Set.inclusion (hLint.trans sdiff_subset), continuous_inclusion _⟩ :
         C(L.space, K.space)) s g = 1)
     {U : Set E} (hU : U ∈ 𝓝ˢ[K.space] L.space) :
-    ∃ (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK)),
+    ∃ (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK)),
       range (((↑) : K.space → E) ∘ c.toFun) ⊆ U ∧
       ∃ (R : Geometry.SimplicialComplex ℝ E) (hRfin : R.faces.Finite),
         letI := hRfin.to_subtype
@@ -353,7 +353,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_boundary_component_kernel_of_
     (hLint : L.space ⊆ K.space \ (boundaryComplex 3 K).space)
     (hLc : IsConnected L.space) (s : L.space) (g : FundamentalGroup L.space s) (hg : g ≠ 1)
     {U : Set E} (hU : U ∈ 𝓝ˢ[K.space] L.space) :
-    ∃ (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK)),
+    ∃ (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK)),
       range (((↑) : K.space → E) ∘ c.toFun) ⊆ U ∧
       ∃ (R : Geometry.SimplicialComplex ℝ E) (hRfin : R.faces.Finite),
         letI := hRfin.to_subtype
@@ -395,7 +395,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_essential_disk_of_loop_theore
       (⟨Set.inclusion (hLint.trans sdiff_subset), continuous_inclusion _⟩ :
         C(L.space, K.space)) s g = 1)
     {U : Set E} (hU : U ∈ 𝓝ˢ[K.space] L.space) :
-    ∃ (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK)),
+    ∃ (hLK : L.space ⊆ K.space) (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Set.inclusion hLK)),
       range (((↑) : K.space → E) ∘ c.toFun) ⊆ U ∧
       ∃ (D : Set E) (r : (Fin 3 → ℝ) → E),
         IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧

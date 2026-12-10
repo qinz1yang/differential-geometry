@@ -26,11 +26,11 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison
 
 universe u v w
 
@@ -49,13 +49,13 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
     {F : Type v} [MetricSpace F] [ProperSpace F] {a : F} {Z : ℕ → Type w}
     [∀ i, MetricSpace (Z i)] {b : ∀ i, Z i} {δ : ℕ → ℝ}
-    (Φ : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
@@ -77,7 +77,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin n))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -126,13 +126,13 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
     {F : Type v} [MetricSpace F] [ProperSpace F] {a : F} {Z : ℕ → Type w}
     [∀ i, MetricSpace (Z i)] {b : ∀ i, Z i} {δ : ℕ → ℝ}
-    (Φ : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) {D : ℝ} (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
@@ -154,7 +154,7 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin n))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -187,4 +187,4 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
     hcov, hsecG, W, m, w, hWp, hcpt, hdiam, hzW, e, he, hcoord⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

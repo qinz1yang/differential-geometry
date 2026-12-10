@@ -17,8 +17,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+  DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open TopologicalSpace Set
 open scoped Manifold ContDiff
 
@@ -32,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
 def rawPullbackError (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
-    (Fm : M → N) (y : M) : Tensor0SSpace 2 I y :=
+    (Fm : M → N) (y : M) : TensorField.Tensor0SSpace 2 I y :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I y) ℝ).symm.toContinuousLinearMap.comp
     (localPullInner g Fm y - G.inner y)).uncurryLeft
 
@@ -61,7 +61,7 @@ section
 variable {Eip : Type*} [NormedAddCommGroup Eip] [InnerProductSpace ℝ Eip]
   [FiniteDimensional ℝ Eip]
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pullbackMetric_le
+theorem metricDerivNorm_pullbackMetric_le
     (V : Opens Eip) [T2Space V]
     (G g : SmoothRiemannianMetric 𝓘(ℝ, Eip) V)
     (Q B : Eip → Eip →L[ℝ] Eip →L[ℝ] ℝ) (a : ℕ) (z : V) {bnd : ℝ}
@@ -74,7 +74,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank ℝ Eip),
       |iterCovComp (I := 𝓘(ℝ, Eip)) (M := V)
         (fun i _ => (stdOrthonormalBasis ℝ Eip).toBasis i)
-        (fun y => Tensor.Coordinates.christoffelSymbolInFrame
+        (fun y => Coordinates.Connection.christoffelSymbolInFrame
           (Geometry.Connection.leviCivitaConnection
             (I := 𝓘(ℝ, Eip)) g)
           (fun i (_ : V) => (stdOrthonormalBasis ℝ Eip).toBasis i)
@@ -84,7 +84,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
             ((stdOrthonormalBasis ℝ Eip).toBasis (slots 0))
             ((stdOrthonormalBasis ℝ Eip).toBasis (slots 1)))
         a z slots| ≤ bnd) :
-    metricDerivNorm (I := 𝓘(ℝ, Eip)) a G g g z ≤
+    Convergence.metricDerivNorm (I := 𝓘(ℝ, Eip)) a G g g z ≤
       Real.sqrt (2 ^ (2 + a)) *
         (Real.sqrt
           (Fintype.card
@@ -92,8 +92,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
   apply metricDerivNorm_le_of_iterCovComp_le V G g a z hbnd hequiv
   intro slots
   have hbase :
-      frameComp0S (Tensor0SBundle.metricTensorField (I := 𝓘(ℝ, Eip)) G -
-        Tensor0SBundle.metricTensorField (I := 𝓘(ℝ, Eip)) g)
+      frameComp0S (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(ℝ, Eip)) G -
+        MetricCompatibility.Tensor.metricTensorField (I := 𝓘(ℝ, Eip)) g)
         (fun i (_ : V) => (stdOrthonormalBasis ℝ Eip).toBasis i) =
       fun (y : V) (slots : Fin 2 → Fin (Module.finrank ℝ Eip)) =>
         (Q (y : Eip) - B (y : Eip))
@@ -112,7 +112,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
   rw [hbase]
   exact hcomp slots
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_of_basis_component_le
+theorem metricDerivNorm_le_of_basis_component_le
     (V : TopologicalSpace.Opens Eip) [T2Space V]
     (G g : SmoothRiemannianMetric 𝓘(Real, Eip) V) (a : Nat) (z : V)
     (e : Module.Basis (Fin (Module.finrank Real Eip)) Real Eip)
@@ -122,21 +122,21 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real Eip),
       |iterCovComp (I := 𝓘(Real, Eip)) (M := V)
           (fun i _ ↦ e i)
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g)
             (fun i (_ : V) ↦ e i)
             (constantBasis_isLocalFrameOn V e) y)
           (frameComp0S (I := 𝓘(Real, Eip))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g)
             (fun i (_ : V) ↦ e i))
           a z slots| ≤ B) :
     let coordSum :=
       ∑ i : Fin (Module.finrank Real Eip),
         ‖(e.coord i).toContinuousLinearMap‖
     let epsBasis := (1 / 2 : Real)⁻¹ * coordSum ^ 2 + 1
-    metricDerivNorm (I := 𝓘(Real, Eip)) a G g g z ≤
+    Convergence.metricDerivNorm (I := 𝓘(Real, Eip)) a G g g z ≤
       Real.sqrt
           (((1 + epsBasis) *
             (Fintype.card (Fin (Module.finrank Real Eip)) : Real)) ^ (2 + a)) *
@@ -150,46 +150,46 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
   let hframe : IsLocalFrameOn 𝓘(Real, Eip) Eip (1 : WithTop ℕ∞)
       frame Set.univ := constantBasis_isLocalFrameOn V e
   obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := 𝓘(Real, Eip)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
+  have hbinv : TensorInner.Cotangent.MetricInverseInBasis
       (I := 𝓘(Real, Eip)) g z b
-      (Tensor0SBundle.identityInvMetric
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, Eip) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := 𝓘(Real, Eip)) g b hbON
     with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
+      change TensorInner.Cotangent.MetricInverseInBasis
         (I := modelWithCornersSelf Real Eip) g z b
           (fun a k => if a = k then 1 else 0)
     exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, Eip)) G g g a b hbinv]
-  apply Tensor0SBundle.sqrt_normSq0S_le_of_component_bound_of_coercive
+  rw [Convergence.DerivativeNorm.metricDerivNorm_eq_iterCov (I := 𝓘(Real, Eip)) G g g a b hbinv]
+  apply TensorInner.Estimates.sqrt_normSq0S_le_of_component_bound_of_coercive
     (I := 𝓘(Real, Eip)) g z (2 + a) e
       (c := (1 / 2 : Real)) (B := B) (by norm_num) hlow _ hB
   intro slots
   with_unfolding_all
     change
       |iterCov (I := modelWithCornersSelf Real Eip) g 2
-        (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) G -
-          Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) g)
+        (MetricCompatibility.Tensor.metricTensorField (I := modelWithCornersSelf Real Eip) G -
+          MetricCompatibility.Tensor.metricTensorField (I := modelWithCornersSelf Real Eip) g)
         a z (fun q ↦ e (slots q))| ≤ B
   have ht := Convergence.iterCovComp_eq_iterCov (I := 𝓘(Real, Eip)) g
-    (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-      Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
+    (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+      MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g)
     frame hframe isOpen_univ a (Set.mem_univ z) slots
   have ht' :
       iterCovComp (I := 𝓘(Real, Eip)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, Eip))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g) frame)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g) frame)
           a z slots =
         iterCov (I := 𝓘(Real, Eip)) g 2
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
+          (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+            MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g)
           a z (fun q ↦ e (slots q)) := by
     have htuple : frameTuple (I := modelWithCornersSelf Real Eip) frame z slots =
         fun q ↦ e (slots q) := by
@@ -200,23 +200,23 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
     exact ht
   calc
     |iterCov (I := 𝓘(Real, Eip)) g 2
-        (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-          Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
+        (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+          MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g)
         a z (fun q ↦ e (slots q))| =
         |iterCovComp (I := 𝓘(Real, Eip)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, Eip))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g) frame)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, Eip)) g) frame)
           a z slots| := congrArg abs ht'.symm
     _ ≤ B := by simpa only [frame, hframe] using hcomp slots
 
 end
 
 omit [FiniteDimensional ℝ F'] in
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.rawPullbackError_norm_eq_metricDerivNorm
+theorem rawPullbackError_norm_eq_metricDerivNorm
     (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M) (Fm : M → N)
     (U : Opens M) (H : SmoothRiemannianMetric I U)
     (hH : ∀ (z : U) (v w : TangentSpace I z),
@@ -224,8 +224,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.rawPullbackError_no
     (k : ℕ) (x : U) :
     tensor0SFiberNorm G (x : M) (2 + k)
         (iteratedMetricCovariantDerivative G 2 (rawPullbackError g G Fm) k (x : M)) =
-      metricDerivNorm k H (G.restrictOpen U) (G.restrictOpen U) x := by
-  rw [metricDerivNorm_eq_iterated_inner_difference]
+      Convergence.metricDerivNorm k H (G.restrictOpen U) (G.restrictOpen U) x := by
+  rw [TensorNabla.Iterated.metricDerivNorm_eq_iterated_inner_difference]
   rw [← tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen G U
     (rawPullbackError g G Fm) k x]
   congr 3
@@ -243,7 +243,7 @@ theorem rawNorm_eq_metricDerivNorm (g : SmoothRiemannianMetric J N)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv I J Fm y)) (k : ℕ) (x : U) :
     tensor0SFiberNorm G (x : M) (2 + k)
         (iteratedMetricCovariantDerivative G 2 (rawPullbackError g G Fm) k (x : M)) =
-      metricDerivNorm k
+      Convergence.metricDerivNorm k
         (g.pullbackOfImmersion (I := I) (fun z : U => Fm z) (contMDiff_restrict Fm U hF)
           (fun z => by
             intro v w hvw
@@ -267,19 +267,19 @@ theorem rawNorm_eq_metricDerivNorm (g : SmoothRiemannianMetric J N)
       mfderiv_comp_val Fm U hF z w]
     exact (localPullInner_apply (I := I) (J := J) g Fm (z : M) v w).symm
   simpa only [H] using
-    CheegerGromovCompactness.rawPullbackError_norm_eq_metricDerivNorm
+    DifferentialGeometry.Geometry.Metric.Pullback.rawPullbackError_norm_eq_metricDerivNorm
       g G Fm U H hH k x
 
 theorem continuous_metricDerivNorm (g h G : SmoothRiemannianMetric I M) (k : ℕ) :
-    Continuous (fun x : M => metricDerivNorm k g h G x) := by
-  have hfun : (fun x : M => metricDerivNorm k g h G x) = fun x =>
+    Continuous (fun x : M => Convergence.metricDerivNorm k g h G x) := by
+  have hfun : (fun x : M => Convergence.metricDerivNorm k g h G x) = fun x =>
       Real.sqrt (normSq0S G x (2 + k)
-        (iterCov G 2 (metricTensorField g - metricTensorField h) k x)) := by
+        (iterCov G 2 (MetricCompatibility.Tensor.metricTensorField g - MetricCompatibility.Tensor.metricTensorField h) k x)) := by
     funext x
-    rw [metricDerivNorm_eq_iteratedMetricCovariantDerivative]
+    rw [TensorNabla.Iterated.metricDerivNorm_eq_iteratedMetricCovariantDerivative]
     unfold tensor0SFiberNorm
     have := iteratedMetricCovariantDerivative_eq_iterCov G 2
-      (metricTensorField g - metricTensorField h) k x
+      (MetricCompatibility.Tensor.metricTensorField g - MetricCompatibility.Tensor.metricTensorField h) k x
     congr 2
   rw [hfun]
   exact Real.continuous_sqrt.comp (normSq0S_cont G _)

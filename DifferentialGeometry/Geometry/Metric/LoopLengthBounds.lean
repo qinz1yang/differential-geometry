@@ -35,8 +35,8 @@ theorem riemannianCurveLength_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 variable [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem loopPoint_edist_le_length (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) {C : ℝ≥0}
     (hγ : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -77,10 +77,10 @@ theorem loopDistance_from_constant_le_length (g : SmoothRiemannianMetric 𝓘(�
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.Metric.CurveVariation
+namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -129,8 +129,8 @@ private theorem exists_pos_derivative_bound
       conv_lhs => rw [hvw, map_smul, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
     exact heq.trans_le ((mul_le_mul_of_nonneg_left hb hr.le).trans_eq (mul_comm _ _))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 private theorem edist_le_of_derivative_bound
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -172,7 +172,7 @@ theorem ae_mdifferentiable_loopLift (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
       MDifferentiableAt 𝓘(ℝ, ℝ) I (loopLift γ) t := by
-  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
     simp only [NNReal.coe_one, one_mul, dist_eq_norm]
@@ -187,19 +187,19 @@ theorem ae_mdifferentiable_loopLift (g : SmoothRiemannianMetric I Q)
   obtain ⟨L, hL⟩ := hlip
   have hlip : LipschitzWith (Cn * L) (e.map ∘ loopLift γ) := by
     intro x y
-    have hq : edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ≤
+    have hq : edist (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ≤
         edist x y := by
       simpa only [ENNReal.coe_one, one_mul] using hquot x y
-    change edist (e.map (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
-      (e.map (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) ≤ _
+    change edist (e.map (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+      (e.map (γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ≤ _
     calc
-      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
-          (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          (γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
         edist_le_of_derivative_bound g e.map (e.smooth.of_le (by simp)) hC (fun q v => by
           rw [norm_tangentSpace_vectorSpace]
           exact hbound q v) _ _
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) *
-          edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+          edist (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
         mul_le_mul' le_rfl (hL _ _)
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) * edist x y) :=
         mul_le_mul' le_rfl (mul_le_mul' le_rfl hq)
@@ -397,14 +397,14 @@ private theorem smoothLoopEmbedding_inverse_derivative_bound
       _ = C * (r * ‖mfderiv I 𝓘(ℝ, F) e.map q w‖) := by ring
       _ = C * ‖mfderiv I 𝓘(ℝ, F) e.map q v‖ := by rw [← heq]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit boundarylessI connectedQ in
 private theorem embedded_loop_lipschitz {N : ℕ}
     (g : SmoothRiemannianMetric I Q) (e : SmoothLoopEmbedding (I := I) (Q := Q) N)
-    (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ∃ L : ℝ≥0, LipschitzWith L (e.map ∘ loopLift γ) := by
-  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
     simp only [NNReal.coe_one, one_mul, dist_eq_norm]
@@ -418,19 +418,19 @@ private theorem embedded_loop_lipschitz {N : ℕ}
   obtain ⟨L, hL⟩ := hlip
   have hlip : LipschitzWith (Cn * L) (e.map ∘ loopLift γ) := by
     intro x y
-    have hq : edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ≤
+    have hq : edist (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ≤
         edist x y := by
       simpa only [ENNReal.coe_one, one_mul] using hquot x y
-    change edist (e.map (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
-      (e.map (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) ≤ _
+    change edist (e.map (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+      (e.map (γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ≤ _
     calc
-      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
-          (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          (γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
         edist_le_of_derivative_bound g e.map (e.smooth.of_le (by simp)) hC (fun q v => by
           rw [norm_tangentSpace_vectorSpace]
           exact hbound q v) _ _
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) *
-          edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+          edist (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
         mul_le_mul' le_rfl (hL _ _)
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) * edist x y) :=
         mul_le_mul' le_rfl (mul_le_mul' le_rfl hq)
@@ -439,7 +439,7 @@ private theorem embedded_loop_lipschitz {N : ℕ}
 
 omit connectedQ in
 private theorem aemeasurable_loopSpeed_actual (g : SmoothRiemannianMetric I Q)
-    (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     AEMeasurable (fun t : ℝ => Real.sqrt (g.inner (loopLift γ t)
       (loopVelocity (I := I) γ t) (loopVelocity (I := I) γ t)))
       (volume.restrict (Icc (0 : ℝ) 1)) := by
@@ -643,7 +643,7 @@ private theorem loopLength_le_riemannianCurveVariation_aux (g : SmoothRiemannian
       ENNReal.ofReal (loopLength g γ) := by
   obtain ⟨L, hL⟩ := hlip
   have hlip' : IsLipschitzLoop g γ := ⟨L, hL⟩
-  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
     simp only [NNReal.coe_one, one_mul, dist_eq_norm]
@@ -651,7 +651,7 @@ private theorem loopLength_le_riemannianCurveVariation_aux (g : SmoothRiemannian
     exact QuotientAddGroup.norm_mk_le_norm
   have hγC : ∀ x y : ℝ,
       riemannianEDistOf g (loopLift γ x) (loopLift γ y) ≤ (L : ℝ≥0∞) * edist x y :=
-    fun x y => (hL (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)).trans
+    fun x y => (hL (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).trans
       (mul_le_mul' le_rfl (by simpa using hquot.edist_le_mul x y))
   have hint01 : IntervalIntegrable (curveSpeed g (loopLift γ)) volume 0 1 := by
     have h : IntegrableOn (curveSpeed g (loopLift γ)) (uIcc (0 : ℝ) 1) := by
@@ -721,14 +721,14 @@ private theorem ofReal_loopLength_le_riemannianCurveVariation_aux (g : SmoothRie
   let : PseudoEMetricSpace Q := .ofRiemannianMetric I Q
   obtain ⟨L, hL⟩ := hlip
   have hlip' : IsLipschitzLoop g γ := ⟨L, hL⟩
-  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
     simp only [NNReal.coe_one, one_mul, dist_eq_norm]
     rw [← AddCircle.coe_sub]
     exact QuotientAddGroup.norm_mk_le_norm
   have hlift : LipschitzWith L (loopLift γ) := fun x y =>
-    (hL (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)).trans
+    (hL (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).trans
       (mul_le_mul' le_rfl (by simpa using hquot.edist_le_mul x y))
   have hV : LipschitzWith L (variationOnFromTo (loopLift γ) univ 0) :=
     DifferentialGeometry.Analysis.lipschitz_variationOnFromTo hlift 0
@@ -772,7 +772,7 @@ private theorem ofReal_loopLength_le_riemannianCurveVariation_aux (g : SmoothRie
     _ = CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 := rfl
 
 
-end DifferentialGeometry.Geometry.Metric.CurveVariation
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry
 
@@ -781,15 +781,15 @@ theorem _root_.DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q]
-    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.ContinuousFreeLoop Q)
-    (hlip : DifferentialGeometry.RicciFlow.Extinction.Width.IsLipschitzLoop g γ) :
-    ENNReal.ofReal (DifferentialGeometry.RicciFlow.Extinction.Width.loopLength g γ) =
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
+    (hlip : DifferentialGeometry.Topology.LoopSpace.IsLipschitzLoop g γ) :
+    ENNReal.ofReal (DifferentialGeometry.Topology.LoopSpace.loopLength g γ) =
       riemannianCurveVariation g
-        (DifferentialGeometry.RicciFlow.Extinction.Width.loopLift γ) 0 1 := by
+        (DifferentialGeometry.Topology.LoopSpace.loopLift γ) 0 1 := by
   exact le_antisymm
-    (DifferentialGeometry.Geometry.Metric.CurveVariation.ofReal_loopLength_le_riemannianCurveVariation_aux
+    (DifferentialGeometry.Geometry.Metric.ofReal_loopLength_le_riemannianCurveVariation_aux
       g γ hlip)
-    (DifferentialGeometry.Geometry.Metric.CurveVariation.loopLength_le_riemannianCurveVariation_aux
+    (DifferentialGeometry.Geometry.Metric.loopLength_le_riemannianCurveVariation_aux
       g γ hlip)
 
 end DifferentialGeometry.Geometry

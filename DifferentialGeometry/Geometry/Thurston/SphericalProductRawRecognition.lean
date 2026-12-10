@@ -14,11 +14,11 @@ public section
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
 universe u
 
@@ -29,35 +29,35 @@ theorem nonempty_rawGraphPresentation_of_cyclicCylinderPresentation
     (hA : LinearMap.det (A.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ]
       EuclideanSpace ℝ (Fin 3)) = 1)
     (hc : c ≠ 0)
-    (pr : DifferentialGeometry.Geometry.SphericalProduct.CylinderQuotientPresentation
+    (pr : DifferentialGeometry.Geometry.Thurston.CylinderQuotientPresentation
       (Subgroup.zpowers (A, AffineIsometryEquiv.vaddConst ℝ c)) Q.Carrier) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
-  obtain ⟨e⟩ := DifferentialGeometry.Geometry.SphericalProduct.nonempty_diffeomorph_of_cyclic_presentation
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
+  obtain ⟨e⟩ := DifferentialGeometry.Geometry.Thurston.nonempty_diffeomorph_of_cyclic_presentation
     A c hA hc pr
-  exact GraphManifold.exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph
-    (NoCuts.carrier Q) e
+  exact Geometrization.exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph
+    (Geometrization.carrier Q) e
 
 theorem rawGraphPresentation_of_sphericalProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (hboundary : W.model.boundary W.Carrier = ∅)
     (G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier)
-    (hG : G.model = .sphericalProduct) : Nonempty (RawGraphPresentation W) := by
+    (hG : G.model = .sphericalProduct) : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨Q, e, hOrientation⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   let H := G.pullback e.symm
   have hH : H.model = .sphericalProduct := hG
   obtain ⟨Γ, ⟨pr⟩, hClass⟩ :=
-    DifferentialGeometry.Geometry.SphericalProduct.exists_classified_presentation_of_universalCover
-      DifferentialGeometry.Geometry.SphericalProduct.sphericalProductUniversalCover Q H hH
-  have hRaw : Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
+    DifferentialGeometry.Geometry.Thurston.exists_classified_presentation_of_universalCover
+      DifferentialGeometry.Geometry.Thurston.sphericalProductUniversalCover Q H hH
+  have hRaw : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
     rcases hClass with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
     · exact nonempty_rawGraphPresentation_of_cyclicCylinderPresentation Q A c hA hc pr
-    · obtain ⟨f⟩ := DifferentialGeometry.Geometry.SphericalProduct.dihedralCylinderQuotientIsProjectiveSum
+    · obtain ⟨f⟩ := DifferentialGeometry.Geometry.Thurston.dihedralCylinderQuotientIsProjectiveSum
         Q.Carrier c₁ c₂ hne pr
-      obtain ⟨R⟩ := nonempty_rawGraphPresentation_projectiveThreeSpaceLift.{u}
-      obtain ⟨S⟩ := rawGraphPresentation_connectedSum
+      obtain ⟨R⟩ := Geometrization.nonempty_rawGraphPresentation_projectiveThreeSpaceLift.{u}
+      obtain ⟨S⟩ := GraphManifold.rawGraphPresentation_connectedSum
         projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u} R R
-      exact nonempty_rawGraphPresentation_of_carrierDiffeomorph S f.symm
+      exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph S f.symm
   obtain ⟨R⟩ := hRaw
   exact ⟨R.transport e.symm (Diffeomorph.preservesOrientation_symm hOrientation)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Thurston

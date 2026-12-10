@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimDerivat
 public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
 
+open DifferentialGeometry.Geometry.Metric
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,21 +17,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 section
 noncomputable section
 
-open DifferentialGeometry.Topology.Ehresmann
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -96,7 +96,7 @@ theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = i.1 := hc0
-  have hz : a ∈ normedBallOpens (F := ℝ²) 100 := mem_normedBallOpens_iff.mpr ha
+  have hz : a ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr ha
   have hf := (c.fibres ⟨a, hz⟩).2
   have him := hf.image Subtype.val continuous_subtype_val.continuousOn
   convert him using 1
@@ -217,8 +217,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC

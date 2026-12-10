@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 
@@ -19,7 +19,7 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     (hB : ∀ n, ContDiffOn ℝ ∞ (B n) U) (hBInf : ContDiffOn ℝ ∞ BInf U)
     (hco : ∀ n z, z ∈ U → IsCoercive (B n z))
     (hcoInf : ∀ z, z ∈ U → IsCoercive (BInf z))
-    (hconv : MapCInfConvergenceOnCompacts U B BInf)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U B BInf)
     {qStage qInf δStage δInf : ℝ} (hqInf : 0 < qInf) (hq : qInf < qStage)
     (hδStage : 0 < δStage) (hδInf : 0 < δInf)
     {Φ : ℕ → (E × E) → ℝ → E × E} {ΦInf : (E × E) → ℝ → E × E}
@@ -27,10 +27,10 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     (hΦ : ∀ n z, z ∈ Metric.ball (0 : E × E) qInf →
       Φ n z 0 = z ∧ IsIntegralCurveOn (Φ n z)
-        (fun _ => MetricKoszul.metricSpray (B n)) (Icc 0 1))
+        (fun _ => Geodesic.Equation.MetricSpray.metricSpray (B n)) (Icc 0 1))
     (hΦInf : ∀ z, z ∈ Metric.ball (0 : E × E) qInf →
       ΦInf z 0 = z ∧ IsIntegralCurveOn (ΦInf z)
-        (fun _ => MetricKoszul.metricSpray BInf) (Icc 0 1))
+        (fun _ => Geodesic.Equation.MetricSpray.metricSpray BInf) (Icc 0 1))
     (hstay : ∀ n z, z ∈ Metric.ball (0 : E × E) qInf →
       ∀ t ∈ Icc (0 : ℝ) 1, (Φ n z t).1 ∈ U)
     (hstayInf : ∀ z, z ∈ Metric.ball (0 : E × E) qInf →
@@ -44,16 +44,16 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     (hInfSmooth : ContDiffOn ℝ ∞ (eInf : E × E → E × E) eInf.source)
     (hInfSymmSmooth : ContDiffOn ℝ ∞ eInf.symm eInf.target)
     (hInfTarget : Metric.closedBall (0 : E × E) δInf ⊆ eInf.target) :
-    MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun n => (e n : E × E → E × E)) eInf ∧
       ∃ δ : ℝ, 0 < δ ∧ δ < min δStage δInf ∧
         eInf.symm '' Metric.closedBall (0 : E × E) δ ⊆ Metric.ball 0 qInf ∧
         (∀ᶠ n in atTop, MapsTo (e n).symm (Metric.closedBall 0 δ) (Metric.ball 0 qInf)) ∧
-        MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) δ)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) δ)
           (fun n => ((e n).symm : E × E → E × E)) eInf.symm := by
   have hforwardFormula := normalDiag_end_convergence hU Metric.isOpen_ball hB hBInf hco hcoInf
     hconv hΦ hΦInf hstay hstayInf
-  have hforward : MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+  have hforward : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
       (fun n => (e n : E × E → E × E)) eInf :=
     hforwardFormula.congr Metric.isOpen_ball
       (fun n z _ => congrFun (he n) z) (fun z _ => congrFun heInf z)
@@ -85,6 +85,6 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     (hInfSmooth.mono interior_subset)
     (hInfSymmSmooth.mono (Metric.ball_subset_closedBall.trans hInfTargetMin)) hbase
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 end

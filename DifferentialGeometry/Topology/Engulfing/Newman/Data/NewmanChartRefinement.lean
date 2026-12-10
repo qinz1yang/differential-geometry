@@ -70,7 +70,7 @@ theorem exists_finiteAdaptedPiecewiseLinearCover (K L : SimplicialComplex ℝ E)
       g x ∈ b.toBufferedChart.core) : Nonempty (FiniteAdaptedPiecewiseLinearCover K L g X n p) := by
   classical
   let : CompactSpace K.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   choose b hb using hlocal
   have hcover : (univ : Set K.space) ⊆ ⋃ x, g ⁻¹' (b x).toBufferedChart.core :=
     fun x _ => mem_iUnion.mpr ⟨x, hb x⟩

@@ -14,9 +14,9 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem slice_defect_quad {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_defect_quad {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (s : RegularSlice T) (q : s.stage.Carrier)
-    (V : TangentSpace ThreeModel q) :
+    (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q) :
     |2 * s.time * ricciTensor s.metric q V V + s.metric.inner q V V| ≤
       NormalizedRicciDefect s q * s.metric.inner q V V := by
   have hq := defect_quad_le s.normalizedMetric q V

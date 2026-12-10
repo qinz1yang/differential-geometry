@@ -17,11 +17,10 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -41,7 +40,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -63,7 +62,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -111,4 +110,4 @@ theorem exists_finite_cheeger_gromov_limit_oriented
     exact orientation_map_mfderiv_eq_of_det_pos hK0 oE oN (o (φ i)) (σ a) (d a i) (hσo a)
       (hdo a i) (j i) hx hu hσu ht hdet
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

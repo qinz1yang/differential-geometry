@@ -18,7 +18,7 @@ noncomputable section
 open Filter Set
 open scoped Topology InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple
 
 theorem inner_deriv_nonpos_of_nonneg_endpoint {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] {A : ℝ → W →L[ℝ] W} {B : W →L[ℝ] W} {a b : ℝ} (hab : a < b)
@@ -38,7 +38,7 @@ theorem inner_deriv_nonpos_of_nonneg_endpoint {W : Type*} [NormedAddCommGroup W]
   exact div_nonpos_of_nonneg_of_nonpos
     ((hpos t ⟨ht.1.le, ht.2.le⟩).inner_nonneg_left v) (sub_nonpos.mpr ht.2.le)
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple
 
 end
 
@@ -74,7 +74,7 @@ private theorem terminal_derivative_inner_nonpos
     (hab : a < b) (hd : HasDerivWithinAt A B (Iic b) b)
     (hpos : ∀ t ∈ Icc a b, (A t).IsPositive)
     (v : W) (hv : A b v = 0) : inner ℝ (B v) v ≤ 0 := by
-  exact DifferentialGeometry.Analysis.Calculus.inner_deriv_nonpos_of_nonneg_endpoint
+  exact DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.inner_deriv_nonpos_of_nonneg_endpoint
     hab hd hpos hv
 
 private theorem local_kernel_covariantDerivatives_mem_of_nonpos
@@ -89,12 +89,12 @@ private theorem local_kernel_covariantDerivatives_mem_of_nonpos
     (hB : 0 ≤ inner ℝ (B (w x)) (w x))
     (hL : inner ℝ
       ((rawBundleEndomorphismConnLap (I := I) g cov (fun y => A y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y => A y) x Z + B) (w x)) (w x) ≤ 0) :
     (∀ Y : TangentSpace I x, cov (fun y => w y) x Y ∈ (A x).ker) ∧
       inner ℝ (B (w x)) (w x) = 0 := by
   have hdrift :=
-    HomConnectionGen.inner_homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
+    HomBundle.inner_homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
       cov A hA w hU hxU hw Z
   have hlap := inner_rawBundleEndomorphismConnLap_apply_of_eventually_mem_ker
     g cov hcov A hA w hU hxU hw
@@ -143,7 +143,7 @@ theorem local_kernel_section_covariantDerivative_mem_and_reaction_inner_eq_zero_
     (hB : 0 ≤ inner ℝ (B (w x)) (w x))
     (hevolution : HasDerivWithinAt (fun t => A t x)
       (rawBundleEndomorphismConnLap (I := I) g cov (fun y => A b y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y => A b y) x Z + B) (Iic b) b) :
     (∀ Y : TangentSpace I x, cov (fun y => w y) x Y ∈ (A b x).ker) ∧
       inner ℝ (B (w x)) (w x) = 0 := by
@@ -161,7 +161,7 @@ theorem kernel_isCovariantlyInvariant_at_right_endpoint
     (hB : ∀ x v, A b x v = 0 → 0 ≤ inner ℝ (B x v) v)
     (hevolution : ∀ x, HasDerivWithinAt (fun t => A t x)
       (rawBundleEndomorphismConnLap (I := I) g cov (fun y => A b y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y => A b y) x (Z x) + B x) (Iic b) b) :
     IsCovariantlyInvariantSubmoduleFamily cov (fun x => (A b x).ker) := by
   intro w U hU hw x hx Y
@@ -183,7 +183,7 @@ theorem exists_parallel_kernel_at_right_endpoint_of_constant_rank
     (hB : ∀ x v, A b x v = 0 → 0 ≤ inner ℝ (B x v) v)
     (hevolution : ∀ x, HasDerivWithinAt (fun t => A t x)
       (rawBundleEndomorphismConnLap (I := I) g cov (fun y => A b y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y => A b y) x (Z x) + B x) (Iic b) b)
     (k : ℕ) (hker : ∀ x, Module.finrank ℝ (A b x).ker = k) :
     ∃ K : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞),

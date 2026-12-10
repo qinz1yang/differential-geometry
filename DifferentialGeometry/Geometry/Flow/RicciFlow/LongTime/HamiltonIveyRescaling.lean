@@ -14,21 +14,22 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.rescale_initial_hamilton_ivey (H : RetainedCoreHistory.{u}) {c : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescale_initial_hamilton_ivey (H : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ}
     (hc : 0 < c) (j : Fin (H.eventCount + 1)) {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hHI : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric j) a₀ x ∧
+    (hHI : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric j) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (H.initialMetric j) x) (x : (H.stage j).Carrier) :
-    InFixedHamiltonIveyRegion ((H.rescale c hc).initialMetric j) (a₀ / c) x ∧
+    Surgery.Topology.InFixedHamiltonIveyRegion ((H.rescale c hc).initialMetric j) (a₀ / c) x ∧
       -3 / (a₀ / c) ≤ metricScalarAt ((H.rescale c hc).initialMetric j) x := by
   have hca : c * (a₀ / c) = a₀ := mul_div_cancel₀ a₀ hc.ne'
   refine ⟨?_, ?_⟩
-  · change InFixedHamiltonIveyRegion (scaleMetric c⁻¹ (inv_pos.mpr hc) (H.initialMetric j))
+  · change Surgery.Topology.InFixedHamiltonIveyRegion (scaleMetric c⁻¹ (inv_pos.mpr hc) (H.initialMetric j))
       (a₀ / c) x
-    rw [inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc, hca]
+    rw [Local.inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc, hca]
     exact (hHI x).1
   · change -3 / (a₀ / c) ≤ metricScalarAt (scaleMetric c⁻¹ (inv_pos.mpr hc) (H.initialMetric j)) x
     rw [metricScalarAt_scaleMetric, inv_inv]
@@ -38,18 +39,18 @@ theorem RetainedCoreHistory.rescale_initial_hamilton_ivey (H : RetainedCoreHisto
     rw [he]
     exact mul_le_mul_of_nonneg_left h2 hc.le
 
-def recordsRaise {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ : ℝ} (T₁ : ℝ)
-    (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H i p) :
-    ∀ i : Fin H.eventCount, max T₀ T₁ ≤ H.time i.succ → GeometricCutoffRecord H i p :=
+def recordsRaise {H : EventData.ObservedHistory.{u}} {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (T₁ : ℝ)
+    (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → Surgery.Topology.GeometricCutoffRecord H i p) :
+    ∀ i : Fin H.eventCount, max T₀ T₁ ≤ H.time i.succ → Surgery.Topology.GeometricCutoffRecord H i p :=
   fun i h => records i ((le_max_left T₀ T₁).trans h)
 
 theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-    ∀ (H : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-      (pF : ℕ → CutoffParameters)
-      (_recordsF : ∀ n i, GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),
+    ∀ (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+      (pF : ℕ → Surgery.Topology.CutoffParameters)
+      (_recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),
       (∀ n, 0 < a₀ n) →
-      (∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x) →
       ∀ T₀ : ℕ → ℝ, (∀ n, T₁ ≤ T₀ n) →
       (∀ n (i : Fin ((H n).rescale (c n) (hc n)).eventCount), Perelman.PhiAlmostNonnegative
@@ -79,11 +80,11 @@ theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
 
 theorem hpinch_rescaled_const {T₁ : ℝ} (hT₁ : 0 < T₁) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-    ∀ (H : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-      (pF : ℕ → CutoffParameters)
-      (_recordsF : ∀ n i, GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),
+    ∀ (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+      (pF : ℕ → Surgery.Topology.CutoffParameters)
+      (_recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),
       (∀ n, 0 < a₀ n) →
-      (∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x) →
       ∀ n (i : Fin ((H n).rescale (c n) (hc n)).eventCount), Perelman.PhiAlmostNonnegative
         (((H n).rescale (c n) (hc n)).toHistory.event i).incoming.flow
@@ -93,4 +94,4 @@ theorem hpinch_rescaled_const {T₁ : ℝ} (hT₁ : 0 < T₁) :
   exact ⟨Phi, hPhi, fun H c hc pF recordsF a₀ ha₀ hHI =>
     (hP H c hc pF recordsF a₀ ha₀ hHI (fun _ => T₁) (fun _ => le_rfl)).1⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

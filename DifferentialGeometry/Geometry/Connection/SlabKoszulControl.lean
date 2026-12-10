@@ -15,8 +15,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Coordinates.Connection DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -187,33 +186,33 @@ theorem metric_component_succ_le_metric_error
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
     {y : M} (hy : y ∈ u)
-    (hcomp : ∀ (s : ℕ) (A : Tensor0SSpace s I y),
-      (∑ k : Fin s → Idx, component0S (I := I) (hframe.toBasisAt hy) A k ^ 2) ≤
-        2 ^ s * normSq0S (I := I) gRef y s A)
+    (hcomp : ∀ (s : ℕ) (A : TensorField.Tensor0SSpace s I y),
+      (∑ k : Fin s → Idx, TensorField.Coordinates.component0S (I := I) (hframe.toBasisAt hy) A k ^ 2) ≤
+        2 ^ s * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef y s A)
     (a : ℕ) :
     compL2 (iterCovComp (I := I) frame
       (fun z => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe z)
       (frameComp0S (I := I) (metricTensorField (I := I) gK) frame) (a + 1) y) ≤
-      2 ^ (2 + (a + 1)) * DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm
+      2 ^ (2 + (a + 1)) * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm
         (I := I) (a + 1) gK gRef gRef y := by
   classical
-  have hnorm : DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm
+  have hnorm : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm
       (I := I) (a + 1) gK gRef gRef y =
-      DifferentialGeometry.CheegerGromovCompactness.metricCovDerivNorm
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm
         (I := I) (a + 1) gK gRef y := by
-    unfold DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm
-      DifferentialGeometry.CheegerGromovCompactness.metricDiffCovDerivAt
-    rw [DifferentialGeometry.CheegerGromovCompactness.covDeriv_self_succ (I := I) gRef a]
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDiffCovDerivAt
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDeriv_self_succ (I := I) gRef a]
     simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sub_zero]
     rfl
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) gRef y
-  have hinv : MetricInverseInBasis (I := I) gRef y basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I y)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) gRef basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gRef y
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) gRef y basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I y)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) gRef basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
-  rw [hnorm, DifferentialGeometry.CheegerGromovCompactness.metricCovDerivNorm_eq_iterCov
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
+  rw [hnorm, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricCovDerivNorm_eq_iterCov
     (I := I) gK gRef (a + 1) basis hinv]
   exact Metric.Convergence.compL2_tower_le gRef gRef (metricTensorField (I := I) gK)
     frame hframe hu hy hcomp (a + 1)

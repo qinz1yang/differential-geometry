@@ -14,10 +14,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EuclideanMorrey
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
+
+
+
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -2363,7 +2363,7 @@ theorem morrey_sup_bound
   rw [h_sum_eq]
   exact h_sup x hx
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey

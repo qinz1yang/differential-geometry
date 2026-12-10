@@ -10,34 +10,32 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section GenericOwn
 
 variable {τ : Type*} [Fintype τ]
 
-def blockOwnCLM (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ² :=
+def blockOwnCLM (t : τ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ² :=
   (WithLp.fstL 2 ℝ ℝ² ℝ).comp (PiLp.proj 2 (fun _ : τ => WithLp 2 (ℝ² × ℝ)) t)
 
 omit [Fintype τ] in
-theorem blockOwnCLM_apply (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
+theorem blockOwnCLM_apply (t : τ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²)) :
     blockOwnCLM t z = (z t).fst :=
   rfl
 
-theorem norm_blockOwnCLM_apply_le (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
+theorem norm_blockOwnCLM_apply_le (t : τ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²)) :
     ‖blockOwnCLM t z‖ ≤ ‖z‖ := by
   rw [blockOwnCLM_apply]
   exact (WithLp.norm_fst_le _ _).trans (PiLp.norm_apply_le _ _)
@@ -61,7 +59,7 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 open Classical in
 def circleStageModel (a : W.pieceInterior ⊤) :
-    ℝ² → BlockSpace (fun _ : S.IntTag => ℝ²) :=
+    ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.circle.centres then
@@ -75,7 +73,7 @@ theorem circleStageModel_comp {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.circle.centres)) :
-    ⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+    ⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.circleStageModel Acf ccf A1f c1f Bτf cτf a =
       S.circleModelOf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩
         (Acf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩) (ccf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩)
@@ -88,7 +86,7 @@ theorem circleStageModel_comp {a : W.pieceInterior ⊤}
 
 open Classical in
 def circleStageOwn (a : W.pieceInterior ⊤) :
-    BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ² :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ² :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.circle.centres then
@@ -110,12 +108,12 @@ theorem circleTable_M
         ‖fderiv ℝ (fderiv ℝ (S.circleModelOf i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i)
           (cτf i))) u‖ ≤ tcpGraphConst) :
     ∀ a ∈ S.stageCentres 0,
-      ContDiff ℝ 2 (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ContDiff ℝ 2 (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.circleStageModel Acf ccf A1f c1f Bτf cτf a) ∧ ∀ u,
-        ‖fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        ‖fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u‖ ≤ tcpGraphConst ∧
         ‖fderiv ℝ (fderiv ℝ (⇑(ContinuousLinearMap.id ℝ
-          (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+          (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.circleStageModel Acf ccf A1f c1f Bτf cτf a)) u‖ ≤ tcpGraphConst := by
   intro a ha
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -141,10 +139,10 @@ theorem circleStageOwn_spec
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres 0, (∀ z, ‖S.circleStageOwn a z‖ ≤ ‖z‖) ∧
       (∀ u, S.circleStageOwn a ((⇑(ContinuousLinearMap.id ℝ
-        (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u) = u) ∧
       ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧ ‖S.circleEta a x‖ ≤ 8) →
-        S.circleStageOwn a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 0)
+        S.circleStageOwn a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0)
           (S.interiorMapOn x)) = S.circleEta a x := by
   intro a ha
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -159,10 +157,10 @@ theorem circleStageOwn_spec
 
 theorem circleTable_Q :
     ∀ a ∈ S.stageCentres 0, ∀ u,
-      blockRestrict (S.stageTags 0) ((⇑(ContinuousLinearMap.id ℝ
-        (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) ((⇑(ContinuousLinearMap.id ℝ
+        (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u) =
-        (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u :=
   fun _ _ _ => S.blockRestrict_stageTags_zero _
 
@@ -181,13 +179,13 @@ theorem circleStageModel_value_derivative_comparison {eg : ℝ}
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres 0, ∀ x : W.pieceInterior ⊤,
       (dist x a < 200 * S.rho a ∧ ‖S.circleEta a x‖ ≤ 8) →
-      ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 0) (S.interiorMapOn x) -
-          (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) (S.interiorMapOn x) -
+          (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.circleStageModel Acf ccf A1f c1f Bτf cτf a) (S.circleEta a x)‖ < eg ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => blockRestrict (S.stageTags 0) (S.interiorMapOn y)) x w -
-          fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) (S.interiorMapOn y)) x w -
+          fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.circleStageModel Acf ccf A1f c1f Bτf cτf a) (S.circleEta a x)
             (mvfderiv 𝓘(ℝ, E3) (S.circleEta a) x w)‖ ≤
           eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
@@ -203,7 +201,7 @@ theorem circleStageModel_value_derivative_comparison {eg : ℝ}
       letI := S.completion.complete
       S.family.circle.centres) := ha
   have h := hTG i x hx.1 hx.2
-  have hmodel : (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+  have hmodel : (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
       S.circleStageModel Acf ccf A1f c1f Bτf cτf i.1) =
       S.circleModelOf i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i) := by
     rw [S.circleStageModel_comp Acf ccf A1f c1f Bτf cτf hi_mem]
@@ -212,7 +210,7 @@ theorem circleStageModel_value_derivative_comparison {eg : ℝ}
     exact h.1
   · intro w
     have hderiv := DifferentialGeometry.Analysis.mvfderiv_congr (Iint := 𝓘(ℝ, E3))
-      (f := fun y : W.pieceInterior ⊤ => blockRestrict (S.stageTags 0)
+      (f := fun y : W.pieceInterior ⊤ => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0)
         (S.interiorMapOn y)) (f' := S.interiorMapOn)
       (Filter.Eventually.of_forall (fun y =>
         S.blockRestrict_stageTags_zero (S.interiorMapOn y))) w
@@ -224,7 +222,7 @@ theorem circleStageModel_scale_derivative_eq_zero
       ((fderiv ℝ (S.circleModelOf i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i)) u v)
         S.scaleTag).snd = 0) :
     ∀ a ∈ S.stageCentres 0, ∀ u v : ℝ²,
-      ((fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ((fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u v) S.scaleTag).snd = 0 := by
   intro a ha u v
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -236,7 +234,7 @@ theorem circleStageModel_scale_derivative_eq_zero
 theorem circleStageModel_marker_eq_zero_of_small_radius :
     ∀ a ∈ S.stageCentres 0, ∀ m : S.MarkerIdx,
       S.rho (S.markerCentre m) ≤ smallBlockFactor 0 * S.rho a →
-      ∀ u, (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ∀ u, (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.circleStageModel Acf ccf A1f c1f Bτf cτf a) u (S.markerTag m) = 0 := by
   intro a ha m hm u
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -336,7 +334,7 @@ theorem circleStage_small_marker_derivative_eq_zero (hΛ : 0 ≤ Λ) (hΛΔ : 10
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
         ∀ v : ℝ², ((fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
               S.circleStageModel Acf ccf A1f c1f Bτf cτf (jref ⟨x, hx⟩).1)
           (S.circleEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) v) (S.markerTag m)).snd = 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -355,7 +353,7 @@ theorem circleStage_small_marker_derivative_eq_zero (hΛ : 0 ≤ Λ) (hΛΔ : 10
     have h1 : S.rho q.val / 5 ≤ S.rho (jref ⟨x, hx⟩).1 / 2 := by linarith only [hqa, hra]
     exact (hm.trans_le h1).le
   rw [S.circleStageModel_comp Acf ccf A1f c1f Bτf cτf hj]
-  rw [BlockSpace.fderiv_eq_zero_of_eq_zero _ _
+  rw [DifferentialGeometry.Geometry.Metric.BlockSpace.fderiv_eq_zero_of_eq_zero _ _
     (S.circleModelOf_marker _ _ _ _ _ _ _ m hsmall) _ v]
   rfl
 

@@ -12,7 +12,7 @@ section
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 open scoped BigOperators RealInnerProductSpace
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric
 
 theorem exists_basis_diagonalizing_of_quadraticForm_le
     {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]

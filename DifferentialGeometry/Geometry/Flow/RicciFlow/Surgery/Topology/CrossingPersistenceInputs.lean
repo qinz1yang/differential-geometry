@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_capWindow_persistence_inputs_eventually {P₀ : OrientedThreeStage.{u}}
+theorem exists_capWindow_persistence_inputs_eventually {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g₀ : P₀.Metric} {Ctime : ℝ≥0} {D qcan t₀ s : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters}
     {δb ρb : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -101,7 +101,7 @@ theorem RetainedCoreHistory.CapWindowPoint.exists_standard_comparison_anchor
     {y : (H.stage k).Carrier} {t Dcap D θ Θ : ℝ} (hD : Dcap ≤ D) (hθ : θ ≤ Θ)
     (hy : H.CapWindowPoint records k y t Dcap θ) :
     ∃ (j : Fin H.eventCount) (hl : j.succ ≤ k) (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x ∧
       t - H.time j.succ ≤ Θ * (((records j).static b).neck.scale)⁻¹ ∧ ‖x.val‖ < D + 1 := by
   obtain ⟨j, hl, A, b, x, hA, hx, hage⟩ := hy

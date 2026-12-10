@@ -12,18 +12,17 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C R T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
@@ -46,7 +45,7 @@ theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
 
 theorem lCost_lowerSemicontinuousWithinAt_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
@@ -78,17 +77,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_upperSemicontinuousWithinAt_of_scalar_nonneg
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdown : ∀ {a b : ℝ}, b ∈ D.carrier → a ≤ b → a ∈ D.carrier)
     (hscalar : ∀ t ∈ D.carrier, ∀ z : M, 0 ≤ S.scalar t z)
     {T tau : ℝ} (hT : T ∈ D.carrier) (htau : 0 < tau) (x y : M) :

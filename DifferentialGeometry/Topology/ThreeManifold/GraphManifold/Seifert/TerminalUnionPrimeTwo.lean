@@ -15,7 +15,7 @@ open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -161,7 +161,7 @@ end CoverFibre
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem exists_bijective_leafRetraction (m : Fin d.fillingCount) :
     ∃ f : C(B.presentation.leftRegion (B.seam m),
@@ -433,4 +433,4 @@ theorem indecomposableNoncyclic (hB : B.IsGoodBlock) (hp : d.ports ≠ 0) (x : W
 
 end SeifertBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

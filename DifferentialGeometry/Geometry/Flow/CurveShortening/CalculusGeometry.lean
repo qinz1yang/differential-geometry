@@ -14,10 +14,9 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -178,10 +177,10 @@ theorem Dx_add_period (g : ℝ → SmoothRiemannianMetric I M)
     c.Dx g V (x + 1) t = c.Dx g V x t := by
   have hVdiff : DifferentiableAt ℝ
       (chartRepAt (I := I) (fun y => c.lift y t) (fun y => V y t) (x + 1)) (x + 1) :=
-    differentiableAt_chartRepAt_of_contMDiff_two
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiff_two
       (hVsmooth.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))) (x + 1)
   have hφ : DifferentiableAt ℝ (fun s : ℝ => s + 1) x := differentiableAt_id.add_const 1
-  have hcomp := covDerivAlong_comp (g t) (fun y => c.lift y t) (fun y => V y t)
+  have hcomp := Connection.ParallelTransport.Derivative.covDerivAlong_comp (g t) (fun y => c.lift y t) (fun y => V y t)
     (fun s : ℝ => s + 1) x hγ hVdiff hφ
   have hF : (fun s => c.lift (s + 1) t) = fun s => c.lift s t :=
     funext (fun s => c.lift_add_period t s)
@@ -229,15 +228,14 @@ theorem curvatureSq_speed_periodic (g : ℝ → SmoothRiemannianMetric I M)
 
 end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -278,6 +276,6 @@ theorem iteratedDeriv_neg_deriv_speed_div_sq_div_speed
     funext (neg_deriv_speed_div_sq_div_speed_eq hc hi ht)
   rw [heq, iteratedDeriv_const_mul_field, iteratedDeriv_succ']
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

@@ -14,6 +14,8 @@ public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
+open DifferentialGeometry.Analysis.Complex
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -30,7 +32,7 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 

@@ -16,9 +16,9 @@ variable (X : TopCat.{u}) [T2Space X] (Z : Set X) (hZ : Z.Finite)
 include hZ
 
 theorem finiteHomologyType_finitePuncture
-    (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    (h : ∀ p : Z, DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X ({p.val}ᶜ : Set X) (ModuleCat.of k k))) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X Zᶜ (ModuleCat.of k k)) := by
   let := hZ.to_subtype
   constructor
@@ -32,7 +32,7 @@ theorem finiteHomologyType_finitePuncture
       (fun p => hN p n ((hB p).trans_lt hn))⟩
 
 theorem relativeEulerChar_finitePuncture
-    (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    (h : ∀ p : Z, DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X ({p.val}ᶜ : Set X) (ModuleCat.of k k))) :
     relativeEulerChar X Zᶜ k = ∑ᶠ p : Z, relativeEulerChar X ({p.val}ᶜ : Set X) k := by
   let := hZ.fintype

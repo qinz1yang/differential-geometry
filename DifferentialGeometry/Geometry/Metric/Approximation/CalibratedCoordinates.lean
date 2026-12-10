@@ -8,7 +8,7 @@ public section
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 variable {p : X} {γ : ℝ → Y} {z : Z} {R ε E η ζ B T : ℝ}
@@ -106,4 +106,4 @@ theorem eventually_abs_distance_coordinate_error_lt_of_opposite_calibration
   exact eventually_abs_coordinate_error_lt_of_opposite_calibration e halign f hr hε
     (fun i x => dist (o i) (a i) - dist x (a i)) hLip hE hEzero hηzero hcalibration
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

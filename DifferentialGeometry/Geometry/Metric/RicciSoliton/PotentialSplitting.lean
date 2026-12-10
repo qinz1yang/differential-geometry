@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Curvature Operator Connection
+open Curvature Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

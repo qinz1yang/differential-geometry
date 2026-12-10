@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -14,13 +13,11 @@ noncomputable section
 open Bundle Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,7 +42,7 @@ def HasChartJetLip
   ∀ N : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K,
     ‖iteratedFDerivWithin ℝ N (fun z => F g₁ z - F g₂ z)
         (interior (extChartAt I α).target) y‖ ≤
-      C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α
+      C * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α
         (interior (extChartAt I α).target) y
 
 omit [FiniteDimensional ℝ E] in
@@ -96,7 +93,7 @@ theorem HasChartJetLip.of_le
   obtain ⟨C, hC_pos, hC⟩ := hF N
   refine ⟨C, hC_pos, fun y hy => (hC y hy).trans ?_⟩
   refine mul_le_mul_of_nonneg_left ?_ hC_pos.le
-  exact chartGramJetDiffSeminormSum_mono (I := I) (M := M) (by omega) g₁ g₂ α _ y
+  exact InverseGram.chartGramJetDiffSeminormSum_mono (I := I) (M := M) (by omega) g₁ g₂ α _ y
 
 omit [FiniteDimensional ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -176,14 +173,14 @@ theorem HasChartJetLip.const_smul
         (by exact_mod_cast le_top)) hs_open.uniqueDiffOn hyS]
   refine (norm_smul_le c _).trans ?_
   rw [Real.norm_eq_abs]
-  have hsem_nn : 0 ≤ chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
-    chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α s y
+  have hsem_nn : 0 ≤ InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
+    InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α s y
   calc |c| * ‖iteratedFDerivWithin ℝ N (fun w => F g₁ w - F g₂ w) s y‖
-      ≤ |c| * (C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y) :=
+      ≤ |c| * (C * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y) :=
         mul_le_mul_of_nonneg_left (hC y hy) (abs_nonneg _)
-    _ = (|c| * C) * chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y := by ring
+    _ = (|c| * C) * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y := by ring
     _ ≤ (|c| * C + 1) *
-          chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y := by
+          InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y := by
         refine mul_le_mul_of_nonneg_right ?_ hsem_nn; linarith
 
 omit [FiniteDimensional ℝ E] in
@@ -264,8 +261,8 @@ theorem HasChartJetLip.add
         (by exact_mod_cast le_top)) hs_open.uniqueDiffOn hyS
   rw [hadd]
   have hsem_nn : 0 ≤
-      chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y :=
-    chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y
+      InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y :=
+    InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y
   refine (norm_add_le _ _).trans ?_
   refine (add_le_add (hCF y hy) (hCG y hy)).trans ?_
   rw [← add_mul]
@@ -341,27 +338,27 @@ theorem HasChartJetLip.seminorm_le
     ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K,
       iteratedFDerivSeminorm N (fun z => F g₁ z - F g₂ z)
           (interior (extChartAt I α).target) y ≤
-        C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α
+        C * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α
           (interior (extChartAt I α).target) y := by
   classical
   set s : Set E := interior (extChartAt I α).target with hs_def
   have hper : ∀ l : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K,
       ‖iteratedFDerivWithin ℝ l (fun z => F g₁ z - F g₂ z) s y‖ ≤
-        C * chartGramJetDiffSeminormSum (I := I) (M := M) (l + d) g₁ g₂ α s y :=
+        C * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (l + d) g₁ g₂ α s y :=
     fun l => hF l
   choose Cl hCl_pos hCl using hper
   refine ⟨∑ l ∈ Finset.range (N + 1), Cl l, ?_, fun y hy => ?_⟩
   · refine Finset.sum_pos (fun l _ => hCl_pos l) ⟨0, Finset.mem_range.mpr (by omega)⟩
-  · have hsem_nn : 0 ≤ chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
-      chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α s y
+  · have hsem_nn : 0 ≤ InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
+      InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α s y
     unfold iteratedFDerivSeminorm
     rw [Finset.sum_mul]
     refine Finset.sum_le_sum fun l hl => ?_
     have hlN : l ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hl)
     refine (hCl l y hy).trans ?_
-    have hmono : chartGramJetDiffSeminormSum (I := I) (M := M) (l + d) g₁ g₂ α s y ≤
-        chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
-      chartGramJetDiffSeminormSum_mono (I := I) (M := M) (by omega) g₁ g₂ α s y
+    have hmono : InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (l + d) g₁ g₂ α s y ≤
+        InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α s y :=
+      InverseGram.chartGramJetDiffSeminormSum_mono (I := I) (M := M) (by omega) g₁ g₂ α s y
     exact mul_le_mul_of_nonneg_left hmono (hCl_pos l).le
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -397,31 +394,31 @@ theorem HasChartJetLip.mul
     hy
   refine hbnd.trans ?_
   have hsem_nn : 0 ≤
-      chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y :=
-    chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y
+      InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y :=
+    InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y
   have hF_le : iteratedFDerivSeminorm N (fun z => F g₁ z - F g₂ z) s y ≤
-      CF * chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
+      CF * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
     refine (hCF y hy).trans ?_
     refine mul_le_mul_of_nonneg_left ?_ hCF_pos.le
-    exact chartGramJetDiffSeminormSum_mono (I := I) (M := M)
+    exact InverseGram.chartGramJetDiffSeminormSum_mono (I := I) (M := M)
       (by omega) g₁ g₂ α s y
   have hG_le : iteratedFDerivSeminorm N (fun z => G g₁ z - G g₂ z) s y ≤
-      CG * chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
+      CG * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
     refine (hCG y hy).trans ?_
     refine mul_le_mul_of_nonneg_left ?_ hCG_pos.le
-    exact chartGramJetDiffSeminormSum_mono (I := I) (M := M)
+    exact InverseGram.chartGramJetDiffSeminormSum_mono (I := I) (M := M)
       (by omega) g₁ g₂ α s y
   calc 2 ^ N * B *
         (iteratedFDerivSeminorm N (fun z => F g₁ z - F g₂ z) s y +
           iteratedFDerivSeminorm N (fun z => G g₁ z - G g₂ z) s y)
       ≤ 2 ^ N * B *
-          (CF * chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y +
-            CG * chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y) :=
+          (CF * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y +
+            CG * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y) :=
         mul_le_mul_of_nonneg_left (add_le_add hF_le hG_le) (by positivity)
     _ = (2 ^ N * B * (CF + CG)) *
-          chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by ring
+          InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by ring
     _ ≤ (2 ^ N * B * (CF + CG) + 1) *
-          chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
+          InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + max dF dG) g₁ g₂ α s y := by
         refine mul_le_mul_of_nonneg_right ?_ hsem_nn; linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -430,7 +427,7 @@ theorem HasChartJetContDiff.partialDeriv
     (hF : HasChartJetContDiff (I := I) (M := M) α F)
     (i : Fin (Module.finrank ℝ E)) :
     HasChartJetContDiff (I := I) (M := M) α
-      (fun g => DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g)) := by
+      (fun g => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i (F g)) := by
   intro g
   exact partialDeriv_contDiffOn_of_isOpen isOpen_interior (hF g) i
 
@@ -443,13 +440,13 @@ theorem HasChartJetBound.partialDeriv
     (hF : HasChartJetBound g₁ g₂ α K F)
     (i : Fin (Module.finrank ℝ E)) :
     HasChartJetBound g₁ g₂ α K
-      (fun g => DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g)) := by
+      (fun g => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i (F g)) := by
   classical
   set s : Set E := interior (extChartAt I α).target with hs_def
   have hs_open : IsOpen s := isOpen_interior
   intro N
   obtain ⟨B, hB_nn, hB⟩ := hF (N + 1)
-  refine ⟨‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ * B,
+  refine ⟨‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ * B,
     mul_nonneg (norm_nonneg _) hB_nn, fun y hy m hm => ?_⟩
   have hyS : y ∈ s := hKsub hy
   obtain ⟨hB1, hB2⟩ := hB y hy (m + 1) (by omega)
@@ -468,38 +465,38 @@ theorem HasChartJetLip.partialDeriv
     (hF : HasChartJetLip g₁ g₂ α K F d)
     (i : Fin (Module.finrank ℝ E)) :
     HasChartJetLip g₁ g₂ α K
-      (fun g => DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g))
+      (fun g => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i (F g))
       (d + 1) := by
   classical
   set s : Set E := interior (extChartAt I α).target with hs_def
   have hs_open : IsOpen s := isOpen_interior
   intro N
   obtain ⟨C, hC_pos, hC⟩ := hF (N + 1)
-  refine ⟨‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ * C + 1, by positivity, fun y hy => ?_⟩
+  refine ⟨‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ * C + 1, by positivity, fun y hy => ?_⟩
   have hyS : y ∈ s := hKsub hy
   have hEqOn : EqOn
-      (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g₁) z -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g₂) z)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+      (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i (F g₁) z -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i (F g₂) z)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
         (fun z => F g₁ z - F g₂ z)) s :=
     partialDeriv_sub_eqOn hs_open (hcont g₁) (hcont g₂) i
   rw [iteratedFDerivWithin_congr hEqOn hyS N]
   refine (norm_iteratedFDerivWithin_partialDeriv_le hs_open
     ((hcont g₁).sub (hcont g₂)) i N hyS).trans ?_
   have hsem_nn : 0 ≤
-      chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y :=
-    chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y
+      InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y :=
+    InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y
   have hN1d : N + 1 + d = N + (d + 1) := by omega
-  calc ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ *
+  calc ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ *
           ‖iteratedFDerivWithin ℝ (N + 1) (fun z => F g₁ z - F g₂ z) s y‖
-      ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ *
-          (C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + 1 + d) g₁ g₂ α s y) :=
+      ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ *
+          (C * InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + 1 + d) g₁ g₂ α s y) :=
         mul_le_mul_of_nonneg_left (hC y hy) (norm_nonneg _)
-    _ = (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ * C) *
-          chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y := by
+    _ = (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ * C) *
+          InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y := by
         rw [hN1d]; ring
-    _ ≤ (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ * C + 1) *
-          chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y := by
+    _ ≤ (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ * C + 1) *
+          InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) (N + (d + 1)) g₁ g₂ α s y := by
         refine mul_le_mul_of_nonneg_right ?_ hsem_nn; linarith
 
 omit [FiniteDimensional ℝ E] in
@@ -584,7 +581,7 @@ theorem HasChartJetLip.sum
     rw [iteratedFDerivWithin_fun_zero]
     simp only [Pi.zero_apply, norm_zero]
     exact mul_nonneg one_pos.le
-      (chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α _ y)
+      (InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + d) g₁ g₂ α _ y)
   | insert a u ha ih =>
     have hheadcont : HasChartJetContDiff (I := I) (M := M) α (F a) :=
       hcont a (Finset.mem_insert_self a u)
@@ -664,15 +661,15 @@ theorem hasChartJetLip_const
   rw [hzero, iteratedFDerivWithin_fun_zero]
   simp only [Pi.zero_apply, norm_zero]
   exact mul_nonneg one_pos.le
-    (chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + 0) g₁ g₂ α _ y)
+    (InverseGram.chartGramJetDiffSeminormSum_nonneg (I := I) (M := M) (N + 0) g₁ g₂ α _ y)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasChartJetContDiff_chartGramOnE
     (α : M) (a b : Fin (Module.finrank ℝ E)) :
     HasChartJetContDiff (I := I) (M := M) α
-      (fun g => chartGramOnE (I := I) g α a b) := by
+      (fun g => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) := by
   intro g
-  exact chartGramOnE_contDiffOn_int (I := I) g α a b
+  exact InverseGram.chartGramOnE_contDiffOn_int (I := I) g α a b
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasChartJetBound_chartGramOnE
@@ -680,15 +677,15 @@ theorem hasChartJetBound_chartGramOnE
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (a b : Fin (Module.finrank ℝ E)) :
-    HasChartJetBound g₁ g₂ α K (fun g => chartGramOnE (I := I) g α a b) := by
+    HasChartJetBound g₁ g₂ α K (fun g => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) := by
   classical
   set s : Set E := interior (extChartAt I α).target with hs_def
   have hs_open : IsOpen s := isOpen_interior
   intro N
   obtain ⟨B1, hB1_nn, hB1⟩ := exists_uniform_iteratedFDerivWithin_bound_of_contDiffOn
-    hs_open (chartGramOnE_contDiffOn_int (I := I) g₁ α a b) hK hKsub N
+    hs_open (InverseGram.chartGramOnE_contDiffOn_int (I := I) g₁ α a b) hK hKsub N
   obtain ⟨B2, hB2_nn, hB2⟩ := exists_uniform_iteratedFDerivWithin_bound_of_contDiffOn
-    hs_open (chartGramOnE_contDiffOn_int (I := I) g₂ α a b) hK hKsub N
+    hs_open (InverseGram.chartGramOnE_contDiffOn_int (I := I) g₂ α a b) hK hKsub N
   refine ⟨max B1 B2, le_max_of_le_left hB1_nn, fun y hy m hm => ?_⟩
   exact ⟨(hB1 y hy m hm).trans (le_max_left _ _), (hB2 y hy m hm).trans (le_max_right _ _)⟩
 
@@ -697,22 +694,22 @@ theorem hasChartJetLip_chartGramOnE
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     {K : Set E}
     (a b : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K (fun g => chartGramOnE (I := I) g α a b) 0 := by
+    HasChartJetLip g₁ g₂ α K (fun g => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) 0 := by
   classical
   set s : Set E := interior (extChartAt I α).target with hs_def
   intro N
   refine ⟨1, one_pos, fun y hy => ?_⟩
   rw [one_mul, add_zero]
   have h1 : ‖iteratedFDerivWithin ℝ N
-      (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y‖ ≤
+      (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y‖ ≤
       iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y :=
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y :=
     Finset.single_le_sum
       (f := fun l => ‖iteratedFDerivWithin ℝ l
-        (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y‖)
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y‖)
       (fun _ _ => norm_nonneg _)
       (Finset.mem_range.mpr (Nat.lt_succ_of_le (le_refl N)))
-  exact h1.trans (iteratedFDerivSeminorm_gramDiff_le_sum (I := I) (M := M) N g₁ g₂ α s y a b)
+  exact h1.trans (InverseGram.iteratedFDerivSeminorm_gramDiff_le_sum (I := I) (M := M) N g₁ g₂ α s y a b)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasChartJetContDiff_chartInvGramOnE
@@ -720,7 +717,7 @@ theorem hasChartJetContDiff_chartInvGramOnE
     HasChartJetContDiff (I := I) (M := M) α
       (fun g => chartInvGramOnE (I := I) g α k l) := by
   intro g
-  exact chartInvGramOnE_contDiffOn_int (I := I) g α k l
+  exact InverseGram.chartInvGramOnE_contDiffOn_int (I := I) g α k l
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasChartJetBound_chartInvGramOnE
@@ -734,9 +731,9 @@ theorem hasChartJetBound_chartInvGramOnE
   have hs_open : IsOpen s := isOpen_interior
   intro N
   obtain ⟨B1, hB1_nn, hB1⟩ := exists_uniform_iteratedFDerivWithin_bound_of_contDiffOn
-    hs_open (chartInvGramOnE_contDiffOn_int (I := I) g₁ α k l) hK hKsub N
+    hs_open (InverseGram.chartInvGramOnE_contDiffOn_int (I := I) g₁ α k l) hK hKsub N
   obtain ⟨B2, hB2_nn, hB2⟩ := exists_uniform_iteratedFDerivWithin_bound_of_contDiffOn
-    hs_open (chartInvGramOnE_contDiffOn_int (I := I) g₂ α k l) hK hKsub N
+    hs_open (InverseGram.chartInvGramOnE_contDiffOn_int (I := I) g₂ α k l) hK hKsub N
   refine ⟨max B1 B2, le_max_of_le_left hB1_nn, fun y hy m hm => ?_⟩
   exact ⟨(hB1 y hy m hm).trans (le_max_left _ _), (hB2 y hy m hm).trans (le_max_right _ _)⟩
 
@@ -751,15 +748,15 @@ theorem hasChartJetLip_chartInvGramOnE
   set s : Set E := interior (extChartAt I α).target with hs_def
   intro N
   obtain ⟨C, hC_pos, hC⟩ :=
-    exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
+    InverseGram.exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
       (I := I) (M := M) g₁ g₂ α hK hKsub N
   refine ⟨C, hC_pos, fun y hy => ?_⟩
   rw [add_zero]
   exact hC y hy k l
 
-end DeTurckCoefficients
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
 
 end

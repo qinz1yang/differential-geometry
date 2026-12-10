@@ -11,10 +11,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Hs
+namespace DifferentialGeometry.Analysis.Sobolev.DirichletHs
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -26,7 +26,7 @@ abbrev Laplacian.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 instance dirichletSobolevWeightPositive
     (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
@@ -158,7 +158,7 @@ def dirichletHsOneSubLaplacian
   change v.coeff i - (-dirichletLaplacianEigenvalue i * v.coeff i) = _
   ring
 
-end Hs
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.DirichletHs

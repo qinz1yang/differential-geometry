@@ -11,11 +11,9 @@ public section
 
 noncomputable section
 open Bundle Filter Set
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow
@@ -32,7 +30,7 @@ end
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -44,9 +42,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M]
 
 theorem tendsto_forwardUniqueDensity_zero_of_connectionDifferenceSq_tendsto
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier) (hcarrier₂ : Icc a b ⊆ D₂.carrier)
@@ -56,19 +54,19 @@ theorem tendsto_forwardUniqueDensity_zero_of_connectionDifferenceSq_tendsto
       (𝓝[Ioo a b] a) (𝓝 0)) :
     Tendsto (fun t => forwardUniqueDensity S₁.metric S₂.metric t x)
       (𝓝[Ioo a b] a) (𝓝 0) := by
-  have hg₁ : tensor0SFamilyContinuousOnSet 2 (Icc a b)
+  have hg₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 (Icc a b)
       (fun t y => metricTensorField (S₁.metric t) y) :=
     hS₁.smoothMetric.metricTensor_cont.mono hcarrier₁
-  have hg₂ : tensor0SFamilyContinuousOnSet 2 (Icc a b)
+  have hg₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 (Icc a b)
       (fun t y => metricTensorField (S₂.metric t) y) :=
     hS₂.smoothMetric.metricTensor_cont.mono hcarrier₂
   have hmetric := Geometry.Metric.Family.tendsto_metricDiffSq_of_metricTensor_continuous
     S₁.metric S₂.metric hg₁ hg₂ (left_mem_Icc.mpr hab.le) hinit x
   have hmetric' := hmetric.mono_left (nhdsWithin_mono a Ioo_subset_Icc_self)
-  have hrm₁ : tensor0SFamilyContinuousOnSet 4 (Icc a b)
+  have hrm₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 (Icc a b)
       (fun t y => metricRm04At (S₁.metric t) y) :=
     hS₁.rm04Cont.mono hcarrier₁
-  have hrm₂ : tensor0SFamilyContinuousOnSet 4 (Icc a b)
+  have hrm₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 (Icc a b)
       (fun t y => metricRm04At (S₂.metric t) y) :=
     hS₂.rm04Cont.mono hcarrier₂
   have hcurv := DifferentialGeometry.Geometry.tendsto_rmDiffSq_of_metricTensor_continuous

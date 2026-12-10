@@ -12,11 +12,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -30,9 +30,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_stage_scaled_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
         (Q : ℝ) (hQ : 0 < Q) (p : P.Carrier)
-        (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+        (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
         (∀ z ∈ riemannianClosedBallOf (scaleMetric Q hQ g) p R,
           Real.sqrt (normSq0S (scaleMetric Q hQ g) z 4
@@ -54,11 +54,11 @@ theorem exists_stage_scaled_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
   exact hvol (W.scaleMetric Q hQ) (hchart.scaleMetric Q hQ) y hy hgapQ hRm x hx
 
 theorem stage_volume_window_of_jets
-    (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ}
     (hcan : ∀ᶠ n in atTop,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x n),
           C2 * metricScalarAt (g n) y < metricScalarAt (g n) (x n)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
@@ -67,12 +67,12 @@ theorem stage_volume_window_of_jets
             basepoint := x n
             metric := scaleMetric (Q n) (hQ n) (g n) } }
     (∀ R : ℝ, 0 < R → R < rho → ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R k J) →
+      ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R k J) →
     ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
         ∀ᶠ n in atTop,
           ∀ y ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
-            ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
+            ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
               riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
                 (riemannianBallOf (X.obj n).metric y a) := by
   dsimp only
@@ -93,7 +93,7 @@ theorem stage_volume_window_of_jets
     rw [metricRm04_apply] at h
     exact h
   have hv := hvol (Q n) (hQ n) (x n) W hchart y hy hgap hRm
-  simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv
+  simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv
 
 end DifferentialGeometry.RicciFlow.LongTime
 
@@ -105,9 +105,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -120,11 +120,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_stage_pointed_convergence_of_jets
-    (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ} (hrho : 0 < rho)
     (hcan : ∀ᶠ n in atTop,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x n),
           C2 * metricScalarAt (g n) y < metricScalarAt (g n) (x n)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
@@ -133,15 +133,15 @@ theorem exists_stage_pointed_convergence_of_jets
             basepoint := x n
             metric := scaleMetric (Q n) (hQ n) (g n) } }
     (∀ R : ℝ, 0 < R → R < rho → ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R k J) →
+      ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R k J) →
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
       ∃ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (F : PointedRiemannianConvergenceMaps X.connectedComponent L f),
+        (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent L f),
         let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
         let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
         let F' := F.liftTargetOpen U hp
-        ∃ C : MetricConvergenceData F',
+        ∃ C : Convergence.MetricConvergenceData F',
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
         (∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho) ∧
         (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧

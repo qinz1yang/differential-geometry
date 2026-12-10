@@ -6,9 +6,8 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -27,13 +26,13 @@ theorem metricDerivNorm_zero_le_of_equiv_pointwise
       4 * (Module.finrank ℝ (TangentSpace I y) : ℝ) * (C - 1) := by
   classical
   set nE : ℕ := Module.finrank ℝ (TangentSpace I y) with hnE
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ y
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g₀ y basis
-      (Tensor0SBundle.identityInvMetric
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₀ y
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g₀ y basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank ℝ (TangentSpace I y)))) := by
-    have h := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
+    have h := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
     intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hCpos : 0 < C := lt_of_lt_of_le zero_lt_one hCge
   have hq : ∀ v : TangentSpace I y,
       |gk.inner y v v - g₀.inner y v v| ≤ (C - 1) * g₀.inner y v v := by
@@ -47,20 +46,20 @@ theorem metricDerivNorm_zero_le_of_equiv_pointwise
     constructor <;> nlinarith [hlow, hhigh, hgnn, hCC, hinvnn, hCge,
       mul_nonneg hgnn hgnn]
   have hcomp := metricDifference_comp_le (I := I) gk g₀ hCge y basis hON hq
-  have hnsq : Tensor0SBundle.normSq0S (I := I) g₀ y 2
+  have hnsq : TensorInner.FiberMetric.normSq0S (I := I) g₀ y 2
         (metricDiffCovDerivAt (I := I) 0 gk g₀ g₀ y) ≤
       (nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2 := by
-    rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) g₀ y 2 basis hinv _]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g₀ y 2 basis hinv _]
     have hterm : ∀ slots : Fin 2 → Fin nE,
-        (Tensor0SBundle.component0S (I := I) basis
+        (TensorField.Coordinates.component0S (I := I) basis
           (metricDiffCovDerivAt (I := I) 0 gk g₀ g₀ y) slots) ^ 2
           ≤ (4 * (C - 1)) ^ 2 := by
       intro slots
-      have heq : Tensor0SBundle.component0S (I := I) basis
+      have heq : TensorField.Coordinates.component0S (I := I) basis
             (metricDiffCovDerivAt (I := I) 0 gk g₀ g₀ y) slots
           = gk.inner y (basis (slots 0)) (basis (slots 1))
             - g₀.inner y (basis (slots 0)) (basis (slots 1)) := by
-        rw [Tensor0SBundle.component0S_apply]
+        rw [TensorField.Coordinates.component0S_apply]
         rw [show (fun a => basis (slots a))
             = vec2 (I := I) (basis (slots 0)) (basis (slots 1)) from by
           funext a; fin_cases a <;> rfl]
@@ -68,7 +67,7 @@ theorem metricDerivNorm_zero_le_of_equiv_pointwise
       rw [heq, ← sq_abs]
       exact pow_le_pow_left₀ (abs_nonneg _) (hcomp (slots 0) (slots 1)) 2
     calc ∑ slots : Fin 2 → Fin nE,
-            (Tensor0SBundle.component0S (I := I) basis
+            (TensorField.Coordinates.component0S (I := I) basis
               (metricDiffCovDerivAt (I := I) 0 gk g₀ g₀ y) slots) ^ 2
         ≤ ∑ _slots : Fin 2 → Fin nE, (4 * (C - 1)) ^ 2 :=
           Finset.sum_le_sum (fun slots _ => hterm slots)
@@ -78,7 +77,7 @@ theorem metricDerivNorm_zero_le_of_equiv_pointwise
           push_cast; ring
   rw [metricDerivNorm]
   have hbnn : 0 ≤ 4 * (nE : ℝ) * (C - 1) := by positivity
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ y 2
+  calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ y 2
           (metricDiffCovDerivAt (I := I) 0 gk g₀ g₀ y))
       ≤ Real.sqrt ((nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2) := Real.sqrt_le_sqrt hnsq
     _ = 4 * (nE : ℝ) * (C - 1) := by

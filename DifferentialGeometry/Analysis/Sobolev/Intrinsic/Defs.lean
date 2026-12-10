@@ -33,9 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -147,13 +146,13 @@ theorem integral_inner_gradFun_eq_neg_integral_mul_divergence
         ∂(riemannianVolumeMeasure I M g) := by
   have hpointwise : ∀ x : M,
       g.inner x (gradFun (I := I) g u x) (X x) =
-        tangentSectionAction (I := I) X u x := by
+        DirectionalDerivative.tangentSectionAction (I := I) X u x := by
     intro x
     have hsymm := g.symm x (gradFun (I := I) g u x) (X x)
     rw [hsymm]
     exact inner_gradFun_right (I := I) g u x (X x)
   rw [integral_congr_ae (Filter.Eventually.of_forall hpointwise)]
-  exact integral_tangentSectionAction_eq_neg_integral_smul_divergence
+  exact Integration.DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (I := I) (M := M) g hu X hX
 
 theorem hasWeakRiemannianGrad_grad_g_of_contMDiff
@@ -217,7 +216,7 @@ theorem HasWeakRiemannianGrad.add
   rw [integral_add h_int_G h_int_G']
   rw [h₁.pairing_eq X hX, h₂.pairing_eq X hX]
   have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
   have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
       (riemannianVolumeMeasure I M g) := by
     have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=
@@ -328,7 +327,7 @@ theorem HasWeakRiemannianGrad.const_smul
   rw [integral_const_mul c]
   rw [h.pairing_eq X hX]
   have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
   have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
       (riemannianVolumeMeasure I M g) := by
     have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=

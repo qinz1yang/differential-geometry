@@ -5,38 +5,37 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
-namespace ObservedHistory
 
-theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
@@ -46,31 +45,31 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
         ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
-    {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    {pBase : Surgery.Topology.CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
+    (W : ∀ m, DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hTower : F.tower = S.tower)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, LongTime.lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -79,7 +78,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -118,9 +117,9 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -139,7 +138,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
           (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
-        ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
           ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
@@ -148,22 +147,22 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
               ((Ho n).toHistory.activeStage_mono hvt))
             (ϱ / Real.sqrt (R n / c n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)))
     (hJ15F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -172,7 +171,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -211,9 +210,9 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -245,7 +244,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
             (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -268,21 +267,21 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)))))
     (hOpenFJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -291,7 +290,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -330,9 +329,9 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -347,9 +346,9 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
         ¬ (∃ (i : Fin (K n).eventCount)
         (hi : max 1 (T₀ n / c n) ≤ (K n).time i.succ)
         (hl : i.succ ≤ Fin.last (K n).eventCount)
-        (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl =
           (((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -363,7 +362,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -396,7 +395,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -413,7 +412,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -440,9 +439,9 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    canonicalCutoffFourfoldGap F q ε C1 C2 Ctime T₀ Qt := by
+    LongTime.canonicalCutoffFourfoldGap F q ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
+    Surgery.Topology.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -452,7 +451,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
   obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom (H := F.tower.history) records
+    Classical.choose_spec (LongTime.diagonalPack_nom (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2)
       (fun n => ⟨div_pos one_pos (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos) 2),
@@ -462,7 +461,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
       ha₀ (fun _ => 0) hP5L hδq hanti) T₀
       (fun n => by
         have h := hT₀ n
-        unfold lateCanonicalCutoffThreshold at h
+        unfold LongTime.lateCanonicalCutoffThreshold at h
         simp only [eq_true ha₀, dite_true] at h
         exact h) ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
@@ -477,7 +476,7 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale (hc n) (records (ind n)) ha₀ (hHI (ind n))
   have hR1 : ∀ n, 1 ≤ R n := fun n =>
     (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
@@ -498,10 +497,10 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
       (DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F
         hTower (ind n)),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_rescale (hc n)
-      (finalSlabDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
+      (LongTime.finalSlabDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
     fun n => max_le (h1 n) ((div_le_iff₀ (hc n)).2
       (by simpa only [mul_comm] using hT₀l n)),
-    hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
+    hCWS, ⟨κd, hκd, LongTime.hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, fun T hT =>
       (hwin T hT).mono fun n hn v _ hv x =>
         ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩⟩,
@@ -518,17 +517,17 @@ theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThr
           _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le)
       le_rfl hpin hJ16, hclosGF⟩
 
-theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
@@ -538,31 +537,31 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
         ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
-    {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    {pBase : Surgery.Topology.CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
+    (W : ∀ m, DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hTower : F.tower = S.tower)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, LongTime.lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -571,7 +570,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -613,9 +612,9 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -634,7 +633,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
           (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
-        ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
           ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
@@ -643,22 +642,22 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
               ((Ho n).toHistory.activeStage_mono hvt))
             (ϱ / Real.sqrt (R n / c n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)))
     (hJ15F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -667,7 +666,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -709,9 +708,9 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -743,7 +742,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
             (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -766,21 +765,21 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)))))
     (hOpenF8J : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -789,7 +788,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -831,9 +830,9 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
-        (∀ (p : ℕ → CutoffParameters)
+        (∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -848,9 +847,9 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
         ¬ (∃ (i : Fin (K n).eventCount)
         (hi : max 1 (T₀ n / c n) ≤ (K n).time i.succ)
         (hl : i.succ ≤ Fin.last (K n).eventCount)
-        (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl =
           (((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -864,7 +863,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -897,7 +896,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -914,7 +913,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
             hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ (Fin.last (Kh n).eventCount))
           (h2 : (Fin.last (Kh n).eventCount) ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage
@@ -941,11 +940,11 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    canonicalCutoffEightfoldGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    LongTime.canonicalCutoffEightfoldGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hpinching⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
+    Surgery.Topology.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
   have hPhi := hpinching.1
   have hphi := hpinching.2
@@ -957,7 +956,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
   obtain ⟨p, recordsK, hrecordFacts⟩ :=
-    Classical.choose_spec (diagonalPack_nom (H := F.tower.history) records
+    Classical.choose_spec (LongTime.diagonalPack_nom (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2)
       (fun n => ⟨div_pos one_pos (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos) 2),
@@ -967,7 +966,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
       ha₀ (fun _ => 0) hP5L hδq hanti) T₀
       (fun n => by
         have h := hT₀ n
-        unfold lateCanonicalCutoffThreshold at h
+        unfold LongTime.lateCanonicalCutoffThreshold at h
         simp only [eq_true ha₀, dite_true] at h
         exact h) ind
   have hcan := hrecordFacts.1
@@ -999,7 +998,7 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
   have hκR := hvolumeRescaled.2.2.1
   have hκRF := hvolumeRescaled.2.2.2
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale (hc n) (records (ind n)) ha₀ (hHI (ind n))
   have hR1 : ∀ n, 1 ≤ R n := fun n =>
     (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
@@ -1020,10 +1019,10 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
       (DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F
         hTower (ind n)),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_rescale (hc n)
-      (finalSlabDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
+      (LongTime.finalSlabDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
     fun n => max_le (h1 n) ((div_le_iff₀ (hc n)).2
       (by simpa only [mul_comm] using hT₀l n)),
-    hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
+    hCWS, ⟨κd, hκd, LongTime.hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, fun T hT =>
       (hwin T hT).mono fun n hn v _ hv x =>
         ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩⟩,
@@ -1040,6 +1039,6 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial
           _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le)
       le_rfl hpin hJ16, hclosGF⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -85,7 +85,7 @@ theorem exists_smooth_parallel_curvatureOperatorImageLine
   apply exists_smooth_parallel_contractionAnnihilator hE g K rfl
   intro gamma hgamma a b hab
   change Submodule.map
-      (((Riemannian.Variation.parallelTransportLinearEquivBetween
+      (((ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g gamma hgamma hab).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap)
       (curvatureOperatorImageAt (I := I) g (gamma a)

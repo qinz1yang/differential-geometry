@@ -18,15 +18,11 @@ namespace DifferentialGeometry.Geometry.Metric.Cylinder
 open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.Coordinates
-  (chartCoordCLM chartGramBilin chartGramBilin_eq_innerJinv)
-open DifferentialGeometry.TensorMetric (modelInnerAt_apply)
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartCoordCLM chartGramBilin)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramBilin_eq_innerJinv)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (modelInnerAt_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderChartMetric.SphereModel := EuclideanSpace ℝ (Fin 2)

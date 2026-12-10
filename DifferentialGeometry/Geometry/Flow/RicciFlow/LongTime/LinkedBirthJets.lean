@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -24,13 +24,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_linked_window_birth_jets
-    (fixed : StaticCapScaffold) (D : ℝ) (hD : 0 < D) (j : ℕ) :
+    (fixed : StaticCap.StaticCapScaffold) (D : ℝ) (hD : 0 < D) (j : ℕ) :
     ∃ C δstar : ℝ, 0 < C ∧ 0 < δstar ∧
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
+      ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
         {m : ℕ} {ε : ℝ} {b : E.RetainedBoundaryIndex}
         (S : E.PresentedStaticCap fixed D m ε b),
         S.hasLinkedCanonicalWindow → S.delta ≤ δstar →
-        ∀ x : standardCapWindow D, ‖x.val‖ < D →
+        ∀ x : StaticCap.standardCapWindow D, ‖x.val‖ < D →
           curvDerivNormSq j E.outputMetric (S.window x) ≤
             C ^ 2 * S.neck.scale ^ (j + 2) := by
   obtain ⟨C, hC, hbound⟩ := StandardCap.exists_uniform_window_curvature_derivative_bounds j
@@ -53,7 +53,7 @@ theorem exists_linked_window_birth_jets
   have hjk : j + 2 ≤ k := by omega
   obtain ⟨hAB, hfit, hclose⟩ := hwindow δ d.precision_pos hδw'
   have htip : DifferentialGeometry.Geometry.Neck.StandardCap.collapseTip fixed.collarLength ∈
-      Ioo (-δ⁻¹) (-2 * fixed.collarLength - StandardCap.transitionEnd) :=
+      Ioo (-δ⁻¹) (-2 * fixed.collarLength - DifferentialGeometry.Geometry.Neck.transitionEnd) :=
     w.properties.profileTip_eq ▸ w.properties.profileTip_location
   let w' := StandardCap.canonicalStaticInsertionWitness d
     fixed.collarLength fixed.collar_pos D hD (j + 2) (1 / 2) hAB hfit htip
@@ -86,9 +86,9 @@ theorem exists_linked_window_birth_jets
     (pow_nonneg S.neck.scale_pos.le _)).trans_eq (mul_comm _ _)
 
 theorem exists_prepared_linked_birth_jets
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
@@ -108,7 +108,7 @@ theorem exists_prepared_linked_birth_jets
           T ≤ (F.tower.history n).time e.succ →
           ∀ b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex,
             let cap := (records n e).static b
-            (∀ x : standardCapWindow params.modelRadius, ‖x.val‖ < params.modelRadius →
+            (∀ x : StaticCap.standardCapWindow params.modelRadius, ‖x.val‖ < params.modelRadius →
               curvDerivNormSq j ((F.tower.history n).toHistory.event e).outputMetric
                 (cap.window x) ≤ C ^ 2 * cap.neck.scale ^ (j + 2)) ∧
             (∀ z : Topology.Manifold.ThreeBall,
@@ -132,12 +132,12 @@ theorem exists_prepared_linked_birth_jets
     have hδ : params.delta t = (chainDiagonal S).delta t := hp.1
     have hnr : params.neckRadius t = (chainDiagonal S).neckRadius t := hp.2.1
     exact ⟨hδ.trans (hdiag t ht).1.symm, hnr.trans (hdiag t ht).2.symm⟩
-  have hcore : StandardCap.transitionEnd < params.modelRadius := by
+  have hcore : DifferentialGeometry.Geometry.Neck.transitionEnd < params.modelRadius := by
     rw [hstatic.2.1]
-    have ht := StandardCap.transitionEnd_pos
+    have ht := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius at hD
     linarith
-  have hDpos : 0 < params.modelRadius := StandardCap.transitionEnd_pos.trans hcore
+  have hDpos : 0 < params.modelRadius := DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hcore
   have hrec : 0 < params.recenterConstant := by linarith [params.recenterConstant_ge_four]
   refine ⟨params, records, hstatic, hparams, hlinked, hdecay, ?_⟩
   intro j
@@ -162,7 +162,7 @@ theorem exists_prepared_linked_birth_jets
     _ ≤ params.recenterConstant * params.delta ((F.tower.history n).time e.succ) :=
       mul_le_mul_of_nonneg_left ((records n e).delta_le b.1.1) hrec.le
     _ ≤ δstar := hmul
-  have hfull : ∀ x : standardCapWindow params.modelRadius, ‖x.val‖ < params.modelRadius →
+  have hfull : ∀ x : StaticCap.standardCapWindow params.modelRadius, ‖x.val‖ < params.modelRadius →
       curvDerivNormSq j ((F.tower.history n).toHistory.event e).outputMetric
         (cap.window x) ≤ C ^ 2 * cap.neck.scale ^ (j + 2) :=
     hjets cap (hlinked n e b) hsmall

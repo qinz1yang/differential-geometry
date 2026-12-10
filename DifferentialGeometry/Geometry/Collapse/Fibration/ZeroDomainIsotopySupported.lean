@@ -11,17 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -33,7 +30,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def zspIsoFamily (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : ℝ × X → ℝ :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : ℝ × X → ℝ :=
   fun q => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
     Real.smoothTransition q.1 *
       (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
@@ -43,9 +40,9 @@ def zspIsoFamily (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
 theorem supported_isotopy_kernel
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -135,7 +132,7 @@ theorem supported_isotopy_kernel
     obtain ⟨h1, h2⟩ := abs_lt.mp (hloc q hq)
     exact ⟨by linarith, by linarith⟩
   obtain ⟨K', Φ₂, hK', hK'N, hΦs, hΦ0, hΦid, hΦW, -⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_smooth hΨ hB htrans
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_regularSublevel_smooth hΨ hB htrans
       (fun q _ h1 => absurd h1 one_ne_zero) hS hWS hN hSN
   have hΦc : Continuous fun q : ℝ × X => Φ₂ 0 q.1 q.2 :=
     (hΦs.comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)).continuous

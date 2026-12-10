@@ -76,10 +76,10 @@ theorem loopCoreDefining_corner (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2
         ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).map_source hsource) hc
   rw [loopComplementVertex_range] at hnc
   have hlt : cliffordHeight p < 3 / 4 := not_le.mp hnc
-  have he : (loopBaseCorner b v).val = modelPlaneComplex.symm (sphereSecond p) :=
+  have he : (loopBaseCorner b v).val = SolidTorus.modelPlaneComplex.symm (sphereSecond p) :=
     (loopBaseCorner_val b v hv).trans ((loopCornerChart_apply b v).trans rfl)
   change 1 / 8 - ‖(loopBaseCorner b v).val‖ ^ 2 < 0
-  rw [he, modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
+  rw [he, SolidTorus.modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
   linarith
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

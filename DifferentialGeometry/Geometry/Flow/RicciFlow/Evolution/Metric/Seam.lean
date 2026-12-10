@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -32,7 +32,7 @@ private theorem chartGramPi_hasDerivAt_of_metricPDE
       HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (I := I) (g t) x v w) t)
     {y : E} (hy : y ∈ (extChartAt I p).target) :
     HasDerivAt (fun s => chartGramPi (I := I) (g s) p y)
-      (jetRicciFlow (chartModelBasis E) (jet2 (chartGramPi (I := I) (g t) p) y)) t := by
+      (Coordinates.MetricJet.jetRicciFlow (Multilinear.Coordinates.chartModelBasis E) (jet2 (chartGramPi (I := I) (g t) p) y)) t := by
   have hstatic : ContDiffOn ℝ ∞ (chartGramPi (I := I) (g t) p) (extChartAt I p).target :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
       chartGramOnE_contDiffOn (I := I) (g t) p i j
@@ -54,8 +54,8 @@ private theorem chartGramPi_hasDerivAt_of_metricPDE
     (hAt.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)
   refine hasDerivAt_pi.mpr fun i => hasDerivAt_pi.mpr fun j => ?_
   have hmetric := hpde ((extChartAt I p).symm y)
-    (chartBasisVecFiber (I := I) p i ((extChartAt I p).symm y))
-    (chartBasisVecFiber (I := I) p j ((extChartAt I p).symm y))
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p i ((extChartAt I p).symm y))
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p j ((extChartAt I p).symm y))
   have hentry := chartGramEntryPDE_of_metricPDE (I := I) g p hgood hxy i j
     (sL := univ) hmetric.hasDerivWithinAt
   have hflow := jetRicciFlow_chartGram (I := I) (g t) p hyint
@@ -84,30 +84,30 @@ theorem metricCLMSection_jointContMDiffOn_ite_of_ricciFlow
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (univ : Set M)) := by
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     (fun t => if t ≤ c then gL t else gR t) (Icc a b)
   intro p i j
-  let Ω : Set (MatJet E (Module.finrank ℝ E)) := {z | (Matrix.of z.1).det ≠ 0}
-  have hdet : Continuous (fun z : MatJet E (Module.finrank ℝ E) => (Matrix.of z.1).det) :=
-    (contDiff_det_of_entries (fun z : MatJet E (Module.finrank ℝ E) => Matrix.of z.1)
-      (fun i j => contDiff_jetVal i j)).continuous
+  let Ω : Set (Coordinates.MetricJet.MatJet E (Module.finrank ℝ E)) := {z | (Matrix.of z.1).det ≠ 0}
+  have hdet : Continuous (fun z : Coordinates.MetricJet.MatJet E (Module.finrank ℝ E) => (Matrix.of z.1).det) :=
+    (contDiff_det_of_entries (fun z : Coordinates.MetricJet.MatJet E (Module.finrank ℝ E) => Matrix.of z.1)
+      (fun i j => Coordinates.MetricJet.contDiff_jetVal i j)).continuous
   have hΩ : IsOpen Ω := by
     simpa only [Ω, Set.mem_ofPred_eq] using
       (isOpen_ne_fun hdet (continuous_const : Continuous
-        (fun _ : MatJet E (Module.finrank ℝ E) => (0 : ℝ))))
-  have hΦ : ContDiffOn ℝ ∞ (jetRicciFlow (chartModelBasis E)) Ω :=
-    fun z hz => (contDiffAt_jetRicciFlow (chartModelBasis E) hz).contDiffWithinAt
+        (fun _ : Coordinates.MetricJet.MatJet E (Module.finrank ℝ E) => (0 : ℝ))))
+  have hΦ : ContDiffOn ℝ ∞ (Coordinates.MetricJet.jetRicciFlow (Multilinear.Coordinates.chartModelBasis E)) Ω :=
+    fun z hz => (Coordinates.MetricJet.contDiffAt_jetRicciFlow (Multilinear.Coordinates.chartModelBasis E) hz).contDiffWithinAt
   have hGL : ContDiffOn ℝ ∞ (Function.uncurry (fun t => chartGramPi (I := I) (gL t) p))
       (Icc a c ×ˢ (extChartAt I p).target) :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-      chartGramOnE_joint_contDiffOn gL (Icc a c) hL p i j
+      DifferentialGeometry.Geometry.Metric.Family.chartGramOnE_joint_contDiffOn gL (Icc a c) hL p i j
   have hGR : ContDiffOn ℝ ∞ (Function.uncurry (fun t => chartGramPi (I := I) (gR t) p))
       (Icc c b ×ˢ (extChartAt I p).target) :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-      chartGramOnE_joint_contDiffOn gR (Icc c b) hR p i j
+      DifferentialGeometry.Geometry.Metric.Family.chartGramOnE_joint_contDiffOn gR (Icc c b) hR p i j
   have hG := contDiffOn_ite_of_jet_pde ha hb (isOpen_extChartAt_target p) hΩ hGL hGR hΦ
-    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne_zero (gL q.1) p hq.2)
-    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne_zero (gR q.1) p hq.2)
+    (fun q hq => DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.chartGram_jet2_det_ne_zero (gL q.1) p hq.2)
+    (fun q hq => DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.chartGram_jet2_det_ne_zero (gR q.1) p hq.2)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gL p (hpdeL t ht) hy)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gR p (hpdeR t ht) hy)
     (fun y _ => congrArg (fun g => chartGramPi (I := I) g p y) hmatch)
@@ -152,19 +152,19 @@ theorem metricTensorField_iteratedDerivWithin_eq_of_ricciFlow
     (hpdeR : ∀ t ∈ Ioo c b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun s => (gR s).inner x v w) (-2 * ricciTensor (I := I) (gR t) x v w) t)
     (hmatch : gL c = gR c) (m : ℕ) (x : M) :
-    iteratedDerivWithin m (fun t => Tensor0SBundle.metricTensorField (gL t) x) (Icc a c) c =
-      iteratedDerivWithin m (fun t => Tensor0SBundle.metricTensorField (gR t) x) (Icc c b) c := by
+    iteratedDerivWithin m (fun t => MetricCompatibility.Tensor.metricTensorField (gL t) x) (Icc a c) c =
+      iteratedDerivWithin m (fun t => MetricCompatibility.Tensor.metricTensorField (gR t) x) (Icc c b) c := by
   let g := fun t => if t ≤ c then gL t else gR t
   have hg := metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch
-  have htime := metricTensorField_contDiffOn_time g (Icc a b) hg x
-  have htc : ContDiffAt ℝ ∞ (fun t => Tensor0SBundle.metricTensorField (g t) x) c :=
+  have htime := DifferentialGeometry.Geometry.Metric.Family.metricTensorField_contDiffOn_time g (Icc a b) hg x
+  have htc : ContDiffAt ℝ ∞ (fun t => MetricCompatibility.Tensor.metricTensorField (g t) x) c :=
     htime.contDiffAt (Icc_mem_nhds ha hb)
-  have heqL : EqOn (fun t => Tensor0SBundle.metricTensorField (g t) x)
-      (fun t => Tensor0SBundle.metricTensorField (gL t) x) (Icc a c) := by
+  have heqL : EqOn (fun t => MetricCompatibility.Tensor.metricTensorField (g t) x)
+      (fun t => MetricCompatibility.Tensor.metricTensorField (gL t) x) (Icc a c) := by
     intro t ht
     simp only [g, ite_eq_left ht.2]
-  have heqR : EqOn (fun t => Tensor0SBundle.metricTensorField (g t) x)
-      (fun t => Tensor0SBundle.metricTensorField (gR t) x) (Icc c b) := by
+  have heqR : EqOn (fun t => MetricCompatibility.Tensor.metricTensorField (g t) x)
+      (fun t => MetricCompatibility.Tensor.metricTensorField (gR t) x) (Icc c b) := by
     intro t ht
     by_cases htc : t ≤ c
     · have he : t = c := le_antisymm htc ht.1

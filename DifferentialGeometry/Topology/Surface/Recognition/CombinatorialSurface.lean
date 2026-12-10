@@ -10,7 +10,7 @@ public section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Surface.Recognition
 
 private theorem exists_mem_ball_apply_one_neg_of_injOn
     {c : EuclideanSpace ℝ (Fin 2)} {r : ℝ} (hr : 0 < r)
@@ -85,7 +85,7 @@ private theorem biUnion_convexHull_superset_mem_nhdsWithin
   have hyB : y ∉ B := by
     intro hyB
     obtain ⟨σ, ⟨hσ, hnt⟩, hyσ⟩ := mem_iUnion₂.mp hyB
-    exact hnt (face_subset_of_mem_openSimplex_of_mem_convexHull K ht hσ hy hyσ)
+    exact hnt (PiecewiseLinear.face_subset_of_mem_openSimplex_of_mem_convexHull K ht hσ hy hyσ)
   refine mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr ⟨Bᶜ, hB.isOpen_compl.mem_nhds hyB, ?_⟩
   rintro x ⟨hxB, hxK⟩
   obtain ⟨σ, hσ, hxσ⟩ := K.mem_space_iff.mp hxK
@@ -223,14 +223,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 private theorem exists_mem_openSimplex_mem_of_mem {s : Finset E} (hs : s.Nonempty) {v : E}
     (hv : v ∈ s) {W : Set E} (hW : W ∈ 𝓝 v) : ∃ y ∈ Analysis.Convex.openSimplex s, y ∈ W := by
-  have hc := centroid_mem_openSimplex hs
+  have hc := PiecewiseLinear.centroid_mem_openSimplex hs
   have hlim : Filter.Tendsto (fun r : ℝ => s.centroid ℝ id + r • (v - s.centroid ℝ id))
       (𝓝[<] 1) (𝓝 v) := by
     have hcont : Continuous fun r : ℝ => s.centroid ℝ id + r • (v - s.centroid ℝ id) := by
       fun_prop
     simpa using (hcont.tendsto 1).mono_left nhdsWithin_le_nhds
   obtain ⟨r, hrW, hr⟩ := ((hlim.eventually hW).and (Ioo_mem_nhdsLT (zero_lt_one' ℝ))).exists
-  exact ⟨_, add_smul_sub_mem_openSimplex hc (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv))
+  exact ⟨_, PiecewiseLinear.add_smul_sub_mem_openSimplex hc (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv))
     hr.1.le hr.2, hrW⟩
 
 omit [FiniteDimensional ℝ E] in
@@ -253,8 +253,8 @@ private theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialCo
   rw [not_or] at hne
   have hi₁ := affineIndependent_triple_of_mem_faces K hab hac₁ hbc₁ h₁
   have hi₂ := affineIndependent_triple_of_mem_faces K hab hac₂ hbc₂ h₂
-  have hΦ₁ := (isPLHomeomorphOn_linearCombination_of_affineIndependent hi₁).bijOn
-  have hΦ₂ := (isPLHomeomorphOn_linearCombination_of_affineIndependent hi₂).bijOn
+  have hΦ₁ := (PiecewiseLinear.isPLHomeomorphOn_linearCombination_of_affineIndependent hi₁).bijOn
+  have hΦ₂ := (PiecewiseLinear.isPLHomeomorphOn_linearCombination_of_affineIndependent hi₂).bijOn
   rw [range_vecCons_triple] at hΦ₁ hΦ₂
   let O : Set (EuclideanSpace ℝ (Fin 2)) := {p | 0 < p 0 ∧ p 0 + |p 1| < 1}
   have hc0 : Continuous fun p : EuclideanSpace ℝ (Fin 2) => p 0 := by fun_prop
@@ -307,7 +307,7 @@ private theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialCo
     obtain ⟨l, m, hl, hm, hlm, hz⟩ := hseg
     have hs : ![l, m, 0] ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := mem_stdSimplex_triple hl hm le_rfl (by
       rw [add_zero]; exact hlm)
-    have heq := (isPLHomeomorphOn_linearCombination_of_affineIndependent hi).bijOn.injOn hs hx
+    have heq := (PiecewiseLinear.isPLHomeomorphOn_linearCombination_of_affineIndependent hi).bijOn.injOn hs hx
       (by rw [linearCombination_triple_apply, ← hz]; simp)
     rw [← heq]
     rfl
@@ -368,14 +368,14 @@ private theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialCo
     apply convexHull_mono (Finset.coe_subset.mpr habτ)
     rw [Finset.coe_pair, convexHull_pair]
     exact ⟨1 - t, t, by linarith [ht.2], ht.1.le, by ring, rfl⟩
-  have hcl := convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hτ) hy
+  have hcl := PiecewiseLinear.convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hτ) hy
   obtain ⟨V, hV, hVsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hnhds
   obtain ⟨z, hzV, hzτ⟩ := mem_closure_iff_nhds.mp hcl V hV
   have hzK : z ∈ K.space := K.convexHull_subset_space hτ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
   obtain ⟨p, hp, rfl⟩ := hVsub ⟨hzV, hzK⟩
   rcases hmem p hp.1 with hz | hz
-  · exact hne.1 (face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₁ hzτ hz)
-  · exact hne.2 (face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₂ hzτ hz)
+  · exact hne.1 (PiecewiseLinear.face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₁ hzτ hz)
+  · exact hne.2 (PiecewiseLinear.face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₂ hzτ hz)
 
 omit [FiniteDimensional ℝ E] in
 open Classical in
@@ -515,7 +515,7 @@ private theorem exists_second_triangle_of_inter_eq (K : Geometry.SimplicialCompl
     (K.convexHull_subset_space he (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy))
     (Filter.mem_of_superset hnhds hN)
   have hi := affineIndependent_triple_of_mem_faces K hab hac hbc ht
-  have hΦ := isPLHomeomorphOn_linearCombination_of_affineIndependent hi
+  have hΦ := PiecewiseLinear.isPLHomeomorphOn_linearCombination_of_affineIndependent hi
   rw [range_vecCons_triple] at hΦ
   set Φ := Fintype.linearCombination ℝ ![a, b, c]
   set Ψ := Function.invFunOn Φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
@@ -613,7 +613,7 @@ private theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.Simp
           rcases hy with rfl | rfl | rfl
           exacts [hvσ, hx, hx']
       exact hr.trans hadj.reachable
-  have hcover : closedStar K v ⊆ Z (· ∈ A) ∪ Z (· ∉ A) := by
+  have hcover : PiecewiseLinear.closedStar K v ⊆ Z (· ∈ A) ∪ Z (· ∉ A) := by
     intro z hz
     obtain ⟨σ, ⟨hσ, hvσ⟩, hzσ⟩ := mem_iUnion₂.mp hz
     have hvσ' : v ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hσ).mp hvσ
@@ -636,7 +636,7 @@ private theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.Simp
     rwa [convexHull_singleton] at h'
   obtain ⟨c, r, h, hr, hhc, hhi, hhm, hhv⟩ := exists_ball_chart_of_inter_eq hU ψ hW hWK hvW
     (K.convexHull_subset_space hv (by simp))
-    (Filter.inter_mem (closedStar_mem_nhdsWithin K v)
+    (Filter.inter_mem (PiecewiseLinear.closedStar_mem_nhdsWithin K v)
       (mem_nhdsWithin_of_mem_nhds (hW.mem_nhds hvW)))
   have hW' := image_mem_nhdsWithin_of_inter_eq ψ hW hWK Metric.isOpen_ball hhc hhi
     (fun z hz => ⟨(hhm hz).1, (hhm hz).2.2⟩) (Metric.mem_ball_self hr)
@@ -694,7 +694,7 @@ private theorem isPLSphere_one_geometricLink_of_homeomorph (K : Geometry.Simplic
     [Finite K.faces] {M : Set E} {U : Set (EuclideanSpace ℝ (Fin 2))} (hU : IsOpen U)
     (ψ : M ≃ₜ U) {v : E} (hv : ({v} : Finset E) ∈ K.faces)
     (hvM : ∀ᶠ y in 𝓝 v, y ∈ K.space ↔ y ∈ M) :
-    IsPLSphere 1 (SimplicialComplex.geometricLink K {v}).space := by
+    PiecewiseLinear.IsPLSphere 1 (SimplicialComplex.geometricLink K {v}).space := by
   obtain ⟨W, hWp, hW, hvW⟩ := eventually_nhds_iff.mp hvM
   have hWK : W ∩ K.space = W ∩ M := by
     ext y
@@ -787,8 +787,8 @@ private theorem isPLSphere_one_geometricLink_of_homeomorph (K : Geometry.Simplic
   set Lk := SimplicialComplex.geometricLink K {v}
   have hmemLk (s : Finset E) : s ∈ Lk.faces ↔ s.Nonempty ∧ v ∉ s ∧ insert v s ∈ K.faces :=
     SimplicialComplex.mem_geometricLink_singleton K v s
-  have hLk1 : IsCombinatorialManifold 1 Lk := by
-    refine (isCombinatorialManifold_one_iff Lk).mpr ⟨fun s hs => ?_, fun w hw => ?_⟩
+  have hLk1 : PiecewiseLinear.IsCombinatorialManifold 1 Lk := by
+    refine (PiecewiseLinear.isCombinatorialManifold_one_iff Lk).mpr ⟨fun s hs => ?_, fun w hw => ?_⟩
     · obtain ⟨-, hvs, hins⟩ := (hmemLk s).mp hs
       have := hcard _ hins (Finset.mem_insert_self v s)
       rw [Finset.card_insert_of_notMem hvs] at this
@@ -828,7 +828,7 @@ private theorem isPLSphere_one_geometricLink_of_homeomorph (K : Geometry.Simplic
     simp only [Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl
     exacts [hvt (Finset.mem_singleton_self _), hwt]
-  exact isPLSphere_one_of_edgeGraph_connected Lk hLk1
+  exact PiecewiseLinear.isPLSphere_one_of_edgeGraph_connected Lk hLk1
     (edgeGraph_geometricLink_connected_of_inter_eq K hU ψ hW hWK hv hvW hwv.symm hvw)
 
 open Classical in
@@ -837,7 +837,7 @@ theorem isCombinatorialManifold_two_of_homeomorph_closed_surface
     {S : Type} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     (h : K.space ≃ₜ S) :
-    IsCombinatorialManifold 2 K := by
+    PiecewiseLinear.IsCombinatorialManifold 2 K := by
   intro v hv
   have hvK : v ∈ K.space :=
     K.mem_space_iff.mpr ⟨{v}, hv, subset_convexHull ℝ _ (Finset.mem_singleton_self v)⟩
@@ -876,4 +876,4 @@ theorem isCombinatorialManifold_two_of_homeomorph_closed_surface
 
 end Complex
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Surface.Recognition

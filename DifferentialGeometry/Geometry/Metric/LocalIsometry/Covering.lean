@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -22,8 +22,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem isEvenlyCovered_of_complete_of_starConvex
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -172,8 +172,8 @@ private theorem isEvenlyCovered_of_complete_of_starConvex
         hdisjoint hexhaust') (by
           simpa only [IsOpen.trivializationDiscrete_baseSet] using φ.map_source hz₀)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isCoveringMap_of_complete [J.Boundaryless]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -201,4 +201,4 @@ theorem isCoveringMap_of_complete [J.Boundaryless]
   change IsEvenlyCovered f (φ.toPartialEquiv z₀) (f ⁻¹' {φ.toPartialEquiv z₀}) at h
   rwa [hφ] at h
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry

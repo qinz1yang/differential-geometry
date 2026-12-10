@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
 variable [Nonempty C.Carrier] [Nonempty D.Carrier]
-variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+variable {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
 
 def boundaryPortLeftCollar :
     PartialDiffeomorph halfCollarModel (withBoundarySum C D hC hD).model
@@ -112,7 +112,7 @@ theorem boundaryPortRightCollar_boundary (i : Fin (n + 1)) (t : Torus) :
   rw [withBoundarySum_boundary]
   exact Or.inr ⟨E2.collar i (t, halfZero), E2.boundary_zero i t, rfl⟩
 
-def boundaryPortRemaining : BoundaryTori (withBoundarySum C D hC hD) n where
+def boundaryPortRemaining : Geometrization.GraphPresentation.BoundaryTori (withBoundarySum C D hC hD) n where
   collar i := boundaryPortRightCollar C D hC hD E2 i.succ
   source_eq i := boundaryPortRightCollar_source C D hC hD E2 i.succ
   boundary_zero i t := boundaryPortRightCollar_boundary C D hC hD E2 i.succ t
@@ -157,7 +157,7 @@ def boundaryPortPairing (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hrev : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E1)
       (fun p => boundaryPortRightCollar C D hC hD E2 0 (f p.1, p.2))) :
-    TorusPairing (withBoundarySum C D hC hD) where
+    Geometrization.GraphPresentation.TorusPairing (withBoundarySum C D hC hD) where
   count := 1
   gluing := boundaryPortGluing C D hC hD E1 E2 f
   leftParam j := (boundaryPortLeftMap_embedding C D hC hD E1).toHomeomorph
@@ -224,7 +224,7 @@ omit [Nonempty C.Carrier] in
 theorem boundaryPortRemaining_image :
     (boundaryPortRemaining C D hC hD E2).image =
       ⋃ i : Fin n, range (boundaryPortRightMap C D hC hD E2 i.succ) := by
-  unfold BoundaryTori.image
+  unfold Geometrization.GraphPresentation.BoundaryTori.image
   congr 1
   funext i
   exact congrArg range (funext (boundaryPortRemaining_torusMap C D hC hD E2 i))

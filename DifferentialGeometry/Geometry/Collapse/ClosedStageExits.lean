@@ -12,15 +12,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -84,7 +84,7 @@ theorem closed_rows_of_stage_exits
     (faces : JunctionFaceExitWithCharts (S.closedStagesAt hT hεr A zero) slim edge final)
     (rims : JunctionRimExitWithCharts (S.closedStagesAt hT hεr A zero) slim edge final
       faces) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
       ClosedRowsLinkAt S (S.goodCut hT hεr) Rw :=
   exists_rows_link_of_geometricExports S
     (S.exitsAt hT hεr A zero slim edge final faces rims).toExports

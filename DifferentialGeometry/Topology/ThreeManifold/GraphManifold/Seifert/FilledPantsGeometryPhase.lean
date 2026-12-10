@@ -13,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 
 def phaseArg (c : ℝ) (u : ℂ) : ℝ := arg (-I * (u - c)) + Real.pi / 2
@@ -134,4 +134,4 @@ theorem basePhase_conj_of_lt (k₁ k₂ : ℝ) {u : ℂ} (h : u.re < -(3 / 2)) :
   congr 1
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -19,8 +19,8 @@ open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -32,16 +32,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 attribute [-instance] InnerProductSpace.toNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private noncomputable def lIndexPotential
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) : E → E → Real :=
   let t := T - s ^ 2
-  let v := lVelocity (I := I) alpha s
+  let v := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let Rm := S.rm04 t (alpha s)
   let Hess := hessianSec (I := I) (S.connection t)
     (metricCov_smooth (I := I) (S.metric t)) (S.scalar t)
@@ -56,12 +56,12 @@ private noncomputable def lIndexPotential
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem lIndexPotential_smul
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s c : Real) (Y W : E) :
     lIndexPotential S T alpha s (c • Y) (c • W) =
       c ^ 2 * lIndexPotential S T alpha s Y W := by
   let t := T - s ^ 2
-  let v := lVelocity (I := I) alpha s
+  let v := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let Rm := S.rm04 t (alpha s)
   let Hess := hessianSec (I := I) (S.connection t)
     (metricCov_smooth (I := I) (S.metric t)) (S.scalar t)
@@ -276,7 +276,7 @@ private theorem lIndexPotential_smul
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (f : Real → Real) (f' s : Real)
     (hf : DifferentiableAt Real f s) (hderiv : deriv f s = f')
@@ -295,7 +295,7 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
     simpa only [IsLAdaptedAt, g, A] using hDP
   have hDW0 : covDerivAlong (I := I) g alpha (fun r => f r • P r) s =
       (deriv f s) • P s + f s • covDerivAlong (I := I) g alpha P s :=
-    covDerivAlong_smulFun (I := I) g alpha f P s hf hP
+    ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g alpha f P s hf hP
   have hDW : covDerivAlong (I := I) g alpha (fun r => f r • P r) s =
       f' • P s + f s • covDerivAlong (I := I) g alpha P s := by
     rw [← hderiv]
@@ -354,7 +354,7 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (f : Real → Real) (s : Real)
     (hf : DifferentiableAt Real f s)
@@ -373,7 +373,7 @@ theorem lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_linear_cutoff_self_of_isLAdaptedAt
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (b s : Real) (hb : b ≠ 0)
     (hP : DifferentiableAt Real (chartRepAt (I := I) alpha P s) s)
@@ -396,7 +396,7 @@ theorem lRegularizedIndexIntegrand_linear_cutoff_self_of_isLAdaptedAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndex_linear_cutoff_self_of_isLAdapted
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (b : Real) (hb : 0 < b)

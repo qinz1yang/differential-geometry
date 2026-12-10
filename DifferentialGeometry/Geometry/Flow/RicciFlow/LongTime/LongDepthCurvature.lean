@@ -15,25 +15,24 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def ObservedHistory.longDepthExitGuard (Kh : ℕ → ObservedHistory.{u})
+def longDepthExitGuard (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (n : ℕ) (j' : Fin (Kh n).eventCount)
@@ -47,11 +46,11 @@ def ObservedHistory.longDepthExitGuard (Kh : ℕ → ObservedHistory.{u})
           ((Kh n).activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal (L n / Real.sqrt (R n))
 
-def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u})
+def longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (B : ℝ) : Prop :=
   ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -61,7 +60,7 @@ def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u
     ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
         (Dw / Real.sqrt (R n)),
     ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-      (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+      (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
     ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
       riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -77,7 +76,7 @@ def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
       ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         (Kh n).time j'.castSucc < s →
-        Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
+        EventData.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
         ∀ z : ((Kh n).stage j'.castSucc).Carrier,
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
               ENNReal.ofReal
@@ -85,14 +84,14 @@ def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w
 
-theorem ObservedHistory.scalar_bound_first_exit_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
+theorem scalar_bound_first_exit_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
-    (hU : ∀ B : ℝ, Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    (hU : ∀ B : ℝ, EventData.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
       ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
@@ -100,7 +99,7 @@ theorem ObservedHistory.scalar_bound_first_exit_of_long_depth_admission (Kh : �
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
         riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -130,16 +129,16 @@ theorem ObservedHistory.scalar_bound_first_exit_of_long_depth_admission (Kh : �
                 C * ((Kh n).event j').incoming.flow.scalar v w :=
   fun Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd => hU B Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
 
-theorem ObservedHistory.longDepthCurvatureAdmission.mono (Kh : ℕ → ObservedHistory.{u})
+theorem longDepthCurvatureAdmission.mono (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {B B' : ℝ} (hBB : B ≤ B')
-    (h : Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
-    Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
+    (h : EventData.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
+    EventData.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
   intro Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨C, hC, hev⟩ := h Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨C, hC, hev.mono ?_⟩
@@ -152,15 +151,15 @@ theorem ObservedHistory.longDepthCurvatureAdmission.mono (Kh : ℕ → ObservedH
   exact hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx s
     (hle.trans hs1) hsv hs3 hg z hz
 
-theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
+theorem longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop) {B : ℝ} (hB : 0 ≤ B)
-    (h : Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
+    (h : EventData.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
     (Rad σ₁ σ₂ : ℝ) (h12 : σ₁ ≤ σ₂) (hσ₂ : σ₂ < 0) (Dw Dd : ℝ) (hDw : 0 < Dw) (hDd : 0 < Dd) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
@@ -168,7 +167,7 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
         riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -206,9 +205,9 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
     have := le_max_right Rad 0
     have : 0 ≤ L n := by linarith
     positivity
-  have hguard : Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j'
+  have hguard : EventData.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j'
       h1 h2 v x := by
-    unfold Topology.ObservedHistory.longDepthExitGuard
+    unfold EventData.ObservedHistory.longDepthExitGuard
     calc riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) x
         ≤ riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -238,4 +237,4 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
   exact hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx v
     (by linarith) le_rfl hv1 hguard x hxx
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

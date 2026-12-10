@@ -96,19 +96,19 @@ theorem exists_homeomorph_affinePeriodic_of_slope_bounds {f : ℝ → ℝ}
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Homeomorph
 
 theorem exists_homeomorph_affinePeriodic_of_lowerSlope {f : ℝ → ℝ}
     (hc : Continuous f) (hp : ∀ t, f (t + 1) = f t + 1) {τ : ℝ} (hτ : 0 < τ)
     (hl : ∀ x y, x ≤ y → τ * (y - x) ≤ f y - f x) :
     ∃ (F : ℝ ≃ₜ ℝ) (L : ℝ≥0), (∀ x, F x = f x) ∧ LipschitzWith L F.symm := by
-  obtain ⟨B, _, hB⟩ := exists_bound_of_continuous_unit_periodic
-    (hc.sub continuous_id) (affinePeriodic_sub_id hp)
+  obtain ⟨B, _, hB⟩ := Analysis.exists_bound_of_continuous_unit_periodic
+    (hc.sub continuous_id) (Analysis.affinePeriodic_sub_id hp)
   obtain ⟨F, hF, hL⟩ :=
     DifferentialGeometry.Analysis.exists_homeomorph_of_lowerSlope_of_boundedDisplacement hc
     ⟨B, fun x => by simpa only [Pi.sub_apply, id_eq, Real.norm_eq_abs] using hB x⟩ hτ hl
   exact ⟨F, Real.toNNReal (τ⁻¹), hF, hL⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Homeomorph
 
 end

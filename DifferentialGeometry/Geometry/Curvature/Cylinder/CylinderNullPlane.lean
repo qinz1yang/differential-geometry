@@ -14,12 +14,10 @@ noncomputable section
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Module
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 open scoped _root_.Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -44,11 +42,11 @@ theorem cylinderCover_exists_null_plane
       0 < g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2 ∧
         metricRm04StandardAt g x a b b a = 0 := by
   let h := scaleMetric lambda hlambda gS
-  let gP := Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
   have hprod : ∀ (y : S) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a b : ℝ),
       gP.inner (y, s) (v, a) (w, b) = h.inner y v w + a * b := by
     intro y s v w a b
-    exact (Diffeomorph.pullbackMetricCross_inner
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) g) Psi (y, s) (v, a) (w, b)).trans
         (by simpa only [h, scaleMetric_inner] using hproduct y s v w a b)
   let y : S := ProjectiveSpace.sphereEquator 0

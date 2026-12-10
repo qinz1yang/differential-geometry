@@ -20,10 +20,10 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+  {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem perelmanPotential_redDensity
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     {tau : ℝ} (htau : 0 < tau) :
     perelmanPotential (Module.finrank ℝ E) tau (fun y => redDensity S T x y tau) =
       fun y => redLength S T x y tau := by
@@ -37,7 +37,7 @@ theorem perelmanPotential_redDensity
   ring
 
 theorem redDensity_eq_perelmanDensity
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     {tau : ℝ} (htau : 0 < tau) :
     (fun y => redDensity S T x y tau) =
       perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength S T x y tau) := by
@@ -55,10 +55,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Entropy
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -68,10 +66,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem gradientRicciSoliton_and_hamiltonNormalized_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -91,7 +89,7 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_redVolume_eq_one
   have hsb : s < b := by dsimp only [b]; linarith only [hstau]
   have hbtau : b < tau := by dsimp only [b]; linarith only [hstau]
   have hab : a < b := has.trans hsb
-  let Dr := RealTimeInterval.closed a b hab.le
+  let Dr := Analysis.TimeInterval.RealTimeInterval.closed a b hab.le
   let u := fun r y => redDensity S T x y r
   have hu := isHeatPotOn_redDensity_of_redVolume_eq_one
     S hS T hg x hRm ha hab hbtau hslab hvol
@@ -100,10 +98,10 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_redVolume_eq_one
     exact Real.exp_pos _
   have hHJ : ∀ r, r ∈ Dr.regular → 0 < r → ∀ y : M,
       2 * deriv (fun q => perelmanPotential (Module.finrank ℝ E) q (u q) y) r +
-        ((reverseFamily (flowG S) T).metric r).inner y
-          (gradientFun (I := I) ((reverseFamily (flowG S) T).metric r)
+        ((reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T).metric r).inner y
+          (gradientFun (I := I) ((reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T).metric r)
             (perelmanPotential (Module.finrank ℝ E) r (u r)) y)
-          (gradientFun (I := I) ((reverseFamily (flowG S) T).metric r)
+          (gradientFun (I := I) ((reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T).metric r)
             (perelmanPotential (Module.finrank ℝ E) r (u r)) y) -
         S.scalar (T - r) y + perelmanPotential (Module.finrank ℝ E) r (u r) y / r = 0 := by
     intro r hr hrpos y
@@ -140,7 +138,7 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_redVolume_eq_one
     S hS T u hu hpos hsDr hs hTs hHJ
   have he : perelmanPotential (Module.finrank ℝ E) s (u s) =
       fun y => redLength S T x y s := perelmanPotential_redDensity S T x hs
-  have hf := potential_slice Dr (reverseFamily (flowG S) T)
+  have hf := potential_slice Dr (reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T)
     (fun r y => -S.scalar (T - r) y) u (Module.finrank ℝ E) hu hsDr hs
     (hpos s ⟨hsDr, hs⟩)
   have hf' : ContMDiff I 𝓘(ℝ) ∞ (fun y => redLength S T x y s) := he ▸ hf

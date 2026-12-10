@@ -31,6 +31,8 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -39,16 +41,15 @@ noncomputable section
 
 open Bundle Manifold Set Metric MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v
 
@@ -64,14 +65,14 @@ theorem exists_zero_stratum_small_core_cover_envelope {β : ℕ → ℝ} (hβ : 
       20 * Λ' ≤ T → ∀ (hlower : ∀ p, T * ρ p ≤ r p), 0 < rmin → (∀ p, rmin ≤ r p) →
       (∀ p, r p ≤ R) →
       ∀ (Z S : Set X), TotallyBounded S →
-      Z ⊆ {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
+      Z ⊆ {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
       (∀ w, (ball w (r w) ∩ Z).Nonempty → w ∈ S) →
       ∃ I : Set X, I.Finite ∧ (∀ i ∈ I, (ball i (r i) ∩ Z).Nonempty) ∧
         I.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → T / 20 ≤ r i / ρ q) ∧
         ((∀ i ∈ I, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) ∧
             ∃ (C : Type v) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧ ∃ δ : ℝ,
-              δ < δ' ∧ Nonempty (@KleinerLottApprox X C
+              δ < δ' ∧ Nonempty (@KleinerLottApproximation.KleinerLottApprox X C
                 (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
                 mC i o δ)) →
           Z ⊆ ⋃ i ∈ I, ball i (r i / 10)) := by
@@ -91,7 +92,7 @@ theorem exists_zero_stratum_small_core_cover_envelope {β : ℕ → ℝ} (hβ : 
   refine ⟨I, hfin, fun i hi => (hmax i hi).1, hdisj, hlocal, fun hdata => ?_⟩
   have hcurves := arbitrarily_short_curves_of_metric_segments hsegments
   have hshell : ∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-      @HasEuclideanSplitting.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1) := by
+      @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1) := by
     intro i hi q hq1 hq2
     obtain ⟨hcomp1, C, mC, o, ⟨H⟩, δ, hδ, ⟨φ⟩⟩ := hdata i hi
     have hcomp := hcomp1.forall_ge (by positivity)
@@ -154,7 +155,7 @@ theorem exists_zero_stratum_small_core_cover_envelope {β : ℕ → ℝ} (hβ : 
       field_simp at this ⊢
       linarith
   have hrank : ∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-      @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0 := by
+      @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0 := by
     intro i hi q hq1 hq2
     have h := @le_splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 1
       (by norm_num) (hshell i hi q hq1 hq2)
@@ -207,7 +208,7 @@ theorem exists_selected_zero_family_envelope (hE : Module.finrank ℝ E = 3)
       20 * Λ' ≤ T → ∀ (hlower : ∀ p, T * ρ p ≤ r p), 0 < rmin → (∀ p, rmin ≤ r p) →
       (∀ p, r p ≤ R) →
       ∀ (Z S : Set M), TotallyBounded S →
-      Z ⊆ {q | @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
+      Z ⊆ {q | @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
       (∀ w, (ball w (r w) ∩ Z).Nonempty → w ∈ S) →
       ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ J, (ball i (r i) ∩ Z).Nonempty) ∧
@@ -219,10 +220,10 @@ theorem exists_selected_zero_family_envelope (hE : Module.finrank ℝ E = 3)
               Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
               ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
             (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N i) (C i)
+              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox (N i) (C i)
                 ((mN i).rescale R⁻¹ (inv_pos.mpr hR)) (mC i) (n₀ i) (o i) δ₁)) ∧
             δ i < δ' ∧
-            Nonempty (@KleinerLottApprox M (C i)
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox M (C i)
               (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
               (mC i) i (o i) (δ i))) →
           Z ⊆ ⋃ i ∈ J, ball i (r i / 10) ∧

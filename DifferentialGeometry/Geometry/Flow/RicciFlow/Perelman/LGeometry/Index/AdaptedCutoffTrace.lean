@@ -13,17 +13,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped BigOperators _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem hasDerivAt_scalar_cutoff_trace
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (chi : Real → Real) {s q : Real} (hs : s ≠ 0) (hchi : HasDerivAt chi q s)
@@ -103,7 +103,7 @@ private theorem hasDerivAt_scalar_cutoff_trace
   ring
 
 theorem lRegularizedIndex_trace_smul_function
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (chi dchi : Real → Real) (a b : Real) (ha : 0 < a) (hab : a ≤ b)
@@ -178,7 +178,7 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -191,8 +191,8 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
     {n : ℕ} (M : Fin (n + 1) → Type*)
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval)
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ) (ht : Monotone t) (ht0 : 0 < t 0)
     (α : (i : Fin (n + 1)) → ℝ → M i)

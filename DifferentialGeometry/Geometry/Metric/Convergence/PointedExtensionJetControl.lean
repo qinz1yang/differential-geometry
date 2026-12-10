@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -22,8 +22,8 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 local instance extensionJetTopology : TopologicalSpace L.M := L.topology
 local instance extensionJetCharted : ChartedSpace H L.M := L.charted
@@ -47,10 +47,10 @@ theorem canonicalSource_extension_sup_eq
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (K : Set L.M) (hKU : K ⊆ U) (p : ℕ) :
     metricDerivNormSupOn (I := I) K p g L.metric L.metric =
-      (CanonicalMetricCompactness.canonicalSourceData Phi i).derivNormSupOn
+      (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi i).derivNormSupOn
         (I := I) K p := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let e : L.M ≃ₘ⟮I, I⟯ L.M := _root_.Diffeomorph.refl I L.M ∞
   have hU' : e '' (U : Set L.M) ⊆ Phi.source i := by
     rintro _ ⟨x, hx, rfl⟩
@@ -75,10 +75,10 @@ theorem canonicalSource_extension_sup_eq
     exact (hmet (x : L.M) x.property v w).trans
       (congrArg₂ (fun v' w' => (X.obj (phi i)).metric.inner (Phi.map i (x : L.M))
         v' w') (hd v) (hd w)).symm
-  have hlimit : Diffeomorph.pullbackMetricCross L.metric e = L.metric := by
+  have hlimit : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = L.metric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     change L.metric.inner x (mfderiv I I id x v) (mfderiv I I id x w) =
       L.metric.inner x v w
     rw [mfderiv_id]
@@ -95,13 +95,13 @@ theorem canonicalSource_extension_sup_eq
     rw [himage]
     exact Set.image_id K
   have hs := canonicalSource_fixedDomain_sup_eq Phi e U i hU' KU p
-  rw [← hmetric, hlimit, metricDerivNormSupOn_restrictOpen, heimage, himage] at hs
+  rw [← hmetric, hlimit, DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen, heimage, himage] at hs
   exact hs
 
 theorem eventually_pointed_extension_metric_close
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
+    (hcanonical : ∀ i, C.domain i = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi i)
     (g : ℕ → SmoothRiemannianMetric I L.M) (K : Set L.M) (hK : IsCompact K)
     (hmet : ∀ᶠ i in atTop, ∃ U : TopologicalSpace.Opens L.M,
       K ⊆ U ∧ (U : Set L.M) ⊆ Phi.source i ∧
@@ -121,7 +121,7 @@ theorem eventually_pointed_extension_metric_close
 theorem eventually_pointed_extension_positive_covariant_bound
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
+    (hcanonical : ∀ i, C.domain i = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi i)
     (g : ℕ → SmoothRiemannianMetric I L.M) (K : Set L.M) (hK : IsCompact K)
     (hmet : ∀ᶠ i in atTop, ∃ U : TopologicalSpace.Opens L.M,
       K ⊆ U ∧ (U : Set L.M) ⊆ Phi.source i ∧
@@ -130,14 +130,14 @@ theorem eventually_pointed_extension_positive_covariant_bound
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (p : ℕ) (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∀ᶠ i in atTop, ∀ q : ℕ, 1 ≤ q → q ≤ p → ∀ x ∈ K,
-      metricCovDerivNorm (I := I) q (g i) L.metric x ≤ epsilon := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (g i) L.metric x ≤ epsilon := by
   filter_upwards [eventually_pointed_extension_metric_close Phi C hcanonical
     g K hK hmet p epsilon hepsilon] with i hi
   intro q hq hqp x hx
   obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
-  have hbound := covNorm_le_add (I := I) (r + 1) (g i) L.metric L.metric x
-  rw [covNorm_self_succ, zero_add] at hbound
-  exact hbound.trans ((derivNorm_le_sup (I := I) hK hqp
+  have hbound := Convergence.CovariantDerivative.covNorm_le_add (I := I) (r + 1) (g i) L.metric L.metric x
+  rw [Convergence.CovariantDerivative.covNorm_self_succ, zero_add] at hbound
+  exact hbound.trans ((Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK hqp
     (g i) L.metric L.metric hx).trans hi.le)
 
 end DifferentialGeometry.Geometry.Metric.Convergence

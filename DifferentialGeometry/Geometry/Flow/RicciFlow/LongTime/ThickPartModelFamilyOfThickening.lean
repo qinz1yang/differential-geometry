@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartMod
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
 public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ParameterSelection
@@ -13,9 +15,9 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence Function
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -49,7 +51,7 @@ private theorem snoc_good_O80 {Y : Type u} (Single : Y → Prop) (PD : Y → Y �
         rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
         exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
 
-theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_disjoint_family_of_steps_of_thickening {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -74,7 +76,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
           ∀ r : ℝ, 0 < r →
             curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) =
               ENNReal.ofReal r →
-            ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
               ENNReal.ofReal (wstar * r ^ 3)) →
     (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
@@ -126,7 +128,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
           ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -154,7 +156,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-        ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+        ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
           (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
       (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
         map t hn H.basepoint ∉
@@ -231,7 +233,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
           ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
@@ -296,7 +298,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         (∀ t (ht : sH ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
             (postMetric F.observation t)) (mapH t ht y) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hsH.trans_le ht)) (postMetric F.observation t)) (mapH t ht y) r)) →
           (∀ i : Fin count, ∃ T : ℝ, ∀ t (hn : sH ≤ t) (hi : start i ≤ t), T ≤ t →
             mapH t hn H.basepoint ∉

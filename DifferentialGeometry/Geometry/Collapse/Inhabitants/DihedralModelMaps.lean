@@ -58,14 +58,14 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Thurston
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem dihedralStandard_integer_normalForm {γ : CylinderIsometry}
+theorem dihedralStandard_integer_normalForm {γ : SphereLine.CylinderIsometry}
     (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
     ∃ n : ℤ, (∀ p : sphereCylinder, cylinderAct γ p = (p.1, p.2 + (n : ℝ))) ∨
       (∀ p : sphereCylinder, cylinderAct γ p = (-p.1, (n : ℝ) - p.2)) := by
@@ -158,7 +158,7 @@ theorem dihedralProjection_middle_injOn : Set.InjOn dihedralStandardPresentation
 theorem dihedralProjection_quarter_same_diagonal {p q : sphereCylinder}
     (hp : |p.2| < 1 / 4) (hq : |q.2| < 1 / 4)
     (hpq : dihedralStandardPresentation.{u}.proj p = dihedralStandardPresentation.proj q) :
-    cylinderDiagonalQuotientMap p = cylinderDiagonalQuotientMap q := by
+    ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p = ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q := by
   obtain ⟨γ, hγ, hact⟩ := (dihedralStandardPresentation.fibres p q).mp hpq
   obtain ⟨n, hn⟩ := dihedralStandard_integer_normalForm hγ
   have hsum : |q.2| + |p.2| < (1 : ℝ) :=
@@ -189,19 +189,19 @@ theorem dihedralProjection_quarter_same_diagonal {p q : sphereCylinder}
   rcases hn with h | h
   · have heq : p = q := by
       simpa only [Int.cast_zero, add_zero, Prod.mk.eta] using (h p).symm.trans hact
-    exact congrArg cylinderDiagonalQuotientMap heq
-  · have heq : q = cylinderDiagonalDiffeomorph p := by
-      rw [cylinderDiagonalDiffeomorph_apply]
-      simpa only [cylinderDiagonal, Int.cast_zero, zero_sub] using
+    exact congrArg ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap heq
+  · have heq : q = ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph p := by
+      rw [ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
+      simpa only [ProjectiveSpace.CylinderQuotient.cylinderDiagonal, Int.cast_zero, zero_sub] using
         ((h p).symm.trans hact).symm
-    exact (cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr heq)).symm
+    exact (ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr heq)).symm
 
 def dihedralLineDilation (L : ℝ) (hL : 0 < L) : sphereCylinder ≃ₘ⟮
     (𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ sphereCylinder :=
   (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).prodCongr
     (LinearEquiv.smulOfNeZero ℝ ℝ (2 * L)⁻¹
       (inv_ne_zero (mul_ne_zero (by norm_num) hL.ne'))).toContinuousLinearEquiv.toDiffeomorph
-def dihedralPhysicalDiffeo (L : ℝ) (hL : 0 < L) (γ : CylinderIsometry) :
+def dihedralPhysicalDiffeo (L : ℝ) (hL : 0 < L) (γ : SphereLine.CylinderIsometry) :
     sphereCylinderRechart ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereCylinderRechart :=
   sphereCylinderRechartDiffeomorph.symm.trans
     (((cylinderActDiffeo γ).trans (dihedralLineDilation L hL)).trans
@@ -210,11 +210,11 @@ def dihedralCylinderPhysicalDiffeo (L : ℝ) (hL : 0 < L) (s : ℝ)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
     sphereCylinderRechart ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereCylinderRechart :=
   dihedralPhysicalDiffeo L hL (A, AffineIsometryEquiv.constVAdd ℝ ℝ s)
-def dihedralPhysicalMap (L : ℝ) (hL : 0 < L) (γ : CylinderIsometry) :
+def dihedralPhysicalMap (L : ℝ) (hL : 0 < L) (γ : SphereLine.CylinderIsometry) :
     sphereCylinderRechart →
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
   dihedralProjection ∘ dihedralPhysicalDiffeo L hL γ
-theorem dihedralPhysicalMap_localDiffeomorph (L : ℝ) (hL : 0 < L) (γ : CylinderIsometry) :
+theorem dihedralPhysicalMap_localDiffeomorph (L : ℝ) (hL : 0 < L) (γ : SphereLine.CylinderIsometry) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (dihedralPhysicalMap.{u} L hL γ) :=
   isLocalDiffeomorph_comp dihedralProjection_localDiffeomorph
     (dihedralPhysicalDiffeo L hL γ).isLocalDiffeomorph
@@ -222,7 +222,7 @@ theorem dihedralCylinderPhysical_formula (L : ℝ) (hL : 0 < L) (s : ℝ)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (z : sphereCylinderRechart) :
     sphereCylinderRechartDiffeomorph.symm (dihedralCylinderPhysicalDiffeo L hL s A z) =
-      ((sphereDiffeo (n := 2) A) z.point.1, (s + z.point.2) / (2 * L)) := by
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) z.point.1, (s + z.point.2) / (2 * L)) := by
   change sphereCylinderRechartDiffeomorph.symm
     (sphereCylinderRechartDiffeomorph
       (dihedralLineDilation L hL (cylinderActDiffeo
@@ -281,20 +281,20 @@ theorem exists_dihedralCylinderPartial (L : ℝ) (hL : 0 < L) (s : ℝ) (hs : 0 
     change -s < (0 : ℝ) ∧ (0 : ℝ) < L - s
     constructor <;> linarith
   obtain ⟨jm, hsrc, htgt, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       ((dihedralCylinderMap_localDiffeomorph L hL s A).isLocalDiffeomorphOn _)
       (dihedralCylinderDomain_open L s) ⟨_, hn⟩ (dihedralCylinderMap_injOn L hL s A)
   exact ⟨jm, hsrc, htgt, hfun, hsrc.symm ▸ hn⟩
 
 private theorem dihedralThinDilationMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
-    Diffeomorph.pullbackMetric (dihedralThinCylinderMetric ε L hε hL)
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (dihedralThinCylinderMetric ε L hε hL)
       (dihedralLineDilation L hL) = dihedralThinCylinderMetric ε (1 / 2) hε (by norm_num) := by
   simp only [dihedralThinCylinderMetric]
-  rw [dihedralLineDilation, Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl]
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetricCross_scaleMetric,
-    Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetric_euclidean_smul]
+  rw [dihedralLineDilation, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_euclidean_smul]
   congr 1
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -305,7 +305,7 @@ private theorem dihedralThinDilationMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 <
   rw [← mul_assoc, he, one_mul]
 open private localPullMetric_eq_pullbackMetricCross from DifferentialGeometry.Geometry.Metric.DistancePullback
 theorem dihedralPhysicalMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
-    (γ : CylinderIsometry) :
+    (γ : SphereLine.CylinderIsometry) :
     localPullMetric (dihedralMetric.{u} ε L hε hL) (dihedralPhysicalMap L hL γ)
       (dihedralPhysicalMap_localDiffeomorph L hL γ) =
       dihedralRechartedMetric ε (1 / 2) hε (by norm_num) := by
@@ -330,13 +330,13 @@ theorem dihedralPhysicalMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 
         dihedralProjection_localDiffeomorph
         (dihedralPhysicalDiffeo L hL γ).isLocalDiffeomorph
         (dihedralPhysicalMap_localDiffeomorph L hL γ)).symm
-    _ = Diffeomorph.pullbackMetricCross (dihedralRechartedMetric ε L hε hL)
+    _ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralRechartedMetric ε L hε hL)
         (dihedralPhysicalDiffeo L hL γ) := by
       rw [dihedralMetric_pullback, localPullMetric_eq_pullbackMetricCross]
     _ = _ := by
-      rw [dihedralRechartedMetric, Diffeomorph.pullbackMetricCross_trans, heq,
-        ← Diffeomorph.pullbackMetricCross_trans,
-        Diffeomorph.pullbackMetricCross_eq_pullbackMetric, ← Diffeomorph.pullbackMetric_trans,
+      rw [dihedralRechartedMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, heq,
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans,
         dihedralThinDilationMetric, dihedralThinCylinderMetric_invariant]
       rfl
 
@@ -386,10 +386,10 @@ theorem dihedralCylinderDomain_ball_subset (ε L s R : ℝ) (hε : 0 < ε) (hR :
   have habs := abs_lt.mp ht
   constructor <;> linarith [habs.1, habs.2]
 
-theorem dihedralPhysical_formula (L : ℝ) (hL : 0 < L) (γ : CylinderIsometry)
+theorem dihedralPhysical_formula (L : ℝ) (hL : 0 < L) (γ : SphereLine.CylinderIsometry)
     (z : sphereCylinderRechart) :
     sphereCylinderRechartDiffeomorph.symm (dihedralPhysicalDiffeo L hL γ z) =
-      ((sphereDiffeo (n := 2) γ.1) z.point.1, γ.2 z.point.2 / (2 * L)) := by
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) γ.1) z.point.1, γ.2 z.point.2 / (2 * L)) := by
   change sphereCylinderRechartDiffeomorph.symm
     (sphereCylinderRechartDiffeomorph
       (dihedralLineDilation L hL (cylinderActDiffeo γ

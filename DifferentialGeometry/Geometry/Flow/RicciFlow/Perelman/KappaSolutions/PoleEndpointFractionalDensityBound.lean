@@ -9,11 +9,11 @@ public section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -26,7 +26,7 @@ section AncientFractionalDensityBound
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 
 theorem ancient_lintegral_exp_neg_mul_redLength_le
@@ -45,10 +45,10 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let g := F.S.metric (-1)
-  have htime : (-1 : ℝ) ∈ ancientTimeInterval.carrier := by
+  have htime : (-1 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     change (-1 : ℝ) ≤ 0
     norm_num
   have hcomplete : RiemannianMetricComplete (I := I) g := ⟨hF.complete (-1) htime⟩
@@ -59,7 +59,7 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric (-1)) x).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-1) htime x n c a b
   have hdecay : 0 < η / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2) :=
     div_pos hη (by positivity)
@@ -90,7 +90,7 @@ omit F in
 theorem exists_uniform_ancient_lintegral_exp_neg_mul_redLength_bound
     {η B : ℝ} (hη : 0 < η) :
     ∃ C : ℝ≥0∞, C < ⊤ ∧
-      ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+      ∀ (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
         ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
         ∀ p q : F.M, redLength F.S 0 p q 1 ≤ B →
           (∫⁻ x : F.M, ENNReal.ofReal
@@ -128,7 +128,7 @@ section PoleEndpointFractionalDensityBound
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 variable [I.Boundaryless]

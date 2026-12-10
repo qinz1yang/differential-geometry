@@ -51,7 +51,7 @@ private theorem exists_compactlySupported_smoothDerivativeLift_of_local
     ∃ X : Cₛ^∞⟮I; E, TangentSpace I⟯,
       (∀ x, mfderiv I J f x (X x) = Z (f x)) ∧
       tsupport X ⊆ f ⁻¹' tsupport Z ∧ IsCompact (tsupport X) := by
-  rcases DifferentialGeometry.Geometry.Submersion.exists_vector_field_lift_of_local
+  rcases DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_local
       f hf.continuous Z Hloc with
     ⟨X, hrel, hsupp⟩
   exact ⟨X, hrel, hsupp,
@@ -98,7 +98,7 @@ theorem exists_compactlySupported_smoothDerivativeLift_of_surjective
     ∃ X : Cₛ^∞⟮I; E, TangentSpace I⟯,
       (∀ x, mfderiv I J f x (X x) = Z (f x)) ∧
       tsupport X ⊆ f ⁻¹' tsupport Z ∧ IsCompact (tsupport X) :=
-  DifferentialGeometry.Geometry.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
+  DifferentialGeometry.Geometry.Manifold.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
     f hf hfSmooth hsurj Z hZsmooth hZcompact
 
 theorem exists_compactlySupported_relatedFlow_of_surjective
@@ -118,7 +118,7 @@ theorem exists_compactlySupported_relatedFlow_of_surjective
         f (compactSupportFlowDiffeomorph X X.contMDiff hXcompact t x) =
           compactSupportFlowDiffeomorph Z hZsmooth hZcompact t (f x) := by
   obtain ⟨X, hrel, hsupp, hXcompact⟩ :=
-    DifferentialGeometry.Geometry.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
+    DifferentialGeometry.Geometry.Manifold.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
       f hf hfSmooth hsurj Z hZsmooth hZcompact
   refine ⟨X, hXcompact, hrel, hsupp, ?_⟩
   intro t x

@@ -20,31 +20,25 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDi
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Contraction
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -62,19 +56,19 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private theorem unit_sub
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S V : SmoothCcTensor g 0 s) (x : M) :
-    unitModel (I := I) (M := M) g s (S - V) x =
-      unitModel (I := I) (M := M) g s S x -
-        unitModel (I := I) (M := M) g s V x := by
-  rw [unitModel, unitModel, unitModel]
+    Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s (S - V) x =
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s S x -
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s V x := by
+  rw [Tensor.CovGrad.UnitModel.unitModel, Tensor.CovGrad.UnitModel.unitModel, Tensor.CovGrad.UnitModel.unitModel]
   have hsec : (S - V).toSection x = S.toSection x - V.toSection x := by
     rw [SmoothCcTensor.toSection_sub]
     rfl
   rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-          (S - V).toSection x) (unitTensor (I := I) (M := M) x)) =
+          (S - V).toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-          S.toSection x) (unitTensor (I := I) (M := M) x) -
+          S.toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-          V.toSection x) (unitTensor (I := I) (M := M) x) from by
+          V.toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) from by
     rw [hsec]
     rfl]
   rw [Tensor0SSpace.toModel_sub]
@@ -82,17 +76,17 @@ private theorem unit_sub
 
 private noncomputable def fullSlot3
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
-  endoSlotZeroCcTensor (I := I) (M := M) g 2
+  Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
     (metricComparisonEndomorphismField (I := I) (M := M) g gm)
 
 
 private noncomputable def raiseLast
     (g gm : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 3) : SmoothCcTensor g 0 3 :=
-  domDomCongrSection (I := I) g connectionDifferenceLowOrderPermutation
-    (operatorFieldApply (I := I) (M := M) g 3 3
+  Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g connectionDifferenceLowOrderPermutation
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
       (fullSlot3 (I := I) (M := M) g gm)
-      (domDomCongrSection (I := I) g (finRotate 3) S))
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S))
 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -102,21 +96,21 @@ private theorem koszulOp_app
     (hT : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g T x u v =
         ccTensorBilin (I := I) g T x v u) :
-    ccOperatorFieldComp (I := I) (M := M) g 0 3 3
-        (koszulOp (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 T) =
-      koszulCovecCc (I := I) g T := by
-  have hs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT
-  rw [koszulOp, ccOperatorFieldComp_smul_left, operatorFieldComposition_sub_left,
-    operatorFieldComposition_add_left, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
-  rw [koszulCovecCc, ccTensor02SymmCovGrad3, hs]
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+        (Intrinsic.DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) g)
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) =
+      Tensor.koszulCovecCc (I := I) g T := by
+  have hs := DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g T hT
+  rw [Intrinsic.DeTurck.RicciConnectionDifference.koszulOp, OperatorField.ccOperatorFieldComp_smul_left, OperatorField.operatorFieldComposition_sub_left,
+    OperatorField.operatorFieldComposition_add_left, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
+  rw [Tensor.koszulCovecCc, Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3, hs]
 
 
 private noncomputable def kappaOp
     (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
-  ccOperatorFieldComp (I := I) (M := M) g 3 3 3
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (permCoeff (I := I) (M := M) g (finRotate 3).symm)
-    (koszulOp (I := I) (M := M) g)
+    (Intrinsic.DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) g)
 
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
@@ -128,18 +122,18 @@ private theorem kappaOp_app
     (htie : ∀ (x : M) (u v : TangentSpace I x),
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g T x u v) :
-    ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
         (kappaOp (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 T) =
-      lieCorrectionZeroKappa (I := I) (M := M) g gm g := by
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply, kappaOp, ← operatorFieldApply_assoc]
-  rw [show operatorFieldApply (I := I) (M := M) g 3 3
-      (koszulOp (I := I) (M := M) g)
-      (covGrad (I := I) (M := M) g 0 2 T) =
-        koszulCovecCc (I := I) g T by
-      rw [← operatorFieldComposition_zero_eq_operatorFieldApply]
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) =
+      DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gm g := by
+  rw [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, kappaOp, ← OperatorField.operatorFieldApply_assoc]
+  rw [show OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
+      (Intrinsic.DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) g)
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) =
+        Tensor.koszulCovecCc (I := I) g T by
+      rw [← OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply]
       exact koszulOp_app (I := I) (M := M) g T hT]
-  rw [← operatorFieldComposition_zero_eq_operatorFieldApply, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
+  rw [← OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
   exact (kappa_self (I := I) (M := M) g gm T htie).symm
 
 
@@ -159,14 +153,14 @@ private theorem kappa_pair
     (hUtie : ∀ (x : M) (u v : TangentSpace I x),
       gU.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) :
-    lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-        lieCorrectionZeroKappa (I := I) (M := M) g gU g =
-      ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+    DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+        DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g =
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
         (kappaOp (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 (T - U)) := by
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) := by
   rw [← kappaOp_app (I := I) (M := M) g gT T hT hTtie,
     ← kappaOp_app (I := I) (M := M) g gU U hU hUtie]
-  rw [← ccOperatorFieldComp_sub_right, ← covGrad_sub]
+  rw [← OperatorField.ccOperatorFieldComp_sub_right, ← covGrad_sub]
 
 
 private def correctionPermA : Equiv.Perm (Fin 5) :=
@@ -180,16 +174,16 @@ private def correctionPermB : Equiv.Perm (Fin 5) :=
 private noncomputable def correctionPk3
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 5 :=
-  slotExtend (I := I) (M := M) g 2 4
-    (slotExtend (I := I) (M := M) g 1 3
-      (slotExtend (I := I) (M := M) g 0 2 P))
+  OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 P))
 
 
 private noncomputable def correctionPhi
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     (σ : Equiv.Perm (Fin 5)) : SmoothCcTensor g 3 3 :=
-  ccOperatorFieldComp (I := I) (M := M) g 3 5 3
-    (reindexCoefficientInputSlots (I := I) (M := M) g 5 3
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 5 3
+    (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 5 3
       (cometricDoubleTraceField (I := I) g 3) σ)
     (correctionPk3 (I := I) (M := M) g P)
 
@@ -199,11 +193,11 @@ omit [I.Boundaryless] in
 private theorem correction_formula
     (g gm g_bg : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g 0 2) :
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g_bg P =
-      (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g_bg P =
+      (1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g P correctionPermA)
           (metricLoweredConnectionDifference (I := I) (M := M) g gm g_bg) +
-        (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+        (1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g P correctionPermB)
           (metricLoweredConnectionDifference (I := I) (M := M) g gm g_bg) := by
   rfl
@@ -213,9 +207,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem correction_cross
     (g gT gU : SmoothRiemannianMetric I M)
     (U : SmoothCcTensor g 0 2) :
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U =
-      -metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U := by
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+        LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U =
+      -LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U := by
   let WT : SmoothCcTensor g 0 3 :=
     metricLoweredConnectionDifference (I := I) (M := M) g gT g
   let WU : SmoothCcTensor g 0 3 :=
@@ -225,57 +219,57 @@ private theorem correction_cross
   have hW : WT - WU = -WC := by
     simp only [WT, WU, WC, metricLoweredConnectionDifference]
     module
-  have hA := operatorFieldApplication_sub_right (I := I) (M := M) g 3 3
+  have hA := OperatorField.Basic.Spectral.operatorFieldApplication_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermA) WT WU
-  have hB := operatorFieldApplication_sub_right (I := I) (M := M) g 3 3
+  have hB := OperatorField.Basic.Spectral.operatorFieldApplication_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermB) WT WU
-  have hAn := operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
+  have hAn := OperatorField.Basic.Spectral.operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
     (-1 : ℝ) (correctionPhi (I := I) (M := M) g U correctionPermA) WC
-  have hBn := operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
+  have hBn := OperatorField.Basic.Spectral.operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
     (-1 : ℝ) (correctionPhi (I := I) (M := M) g U correctionPermB) WC
   simp only [neg_one_smul] at hAn hBn
   have hA' :
-      operatorFieldApply (I := I) (M := M) g 3 3
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermA) WT -
-        operatorFieldApply (I := I) (M := M) g 3 3
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermA) WU =
-      -operatorFieldApply (I := I) (M := M) g 3 3
+      -OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
         (correctionPhi (I := I) (M := M) g U correctionPermA) WC := by
     rw [← hA, hW, hAn]
   have hB' :
-      operatorFieldApply (I := I) (M := M) g 3 3
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermB) WT -
-        operatorFieldApply (I := I) (M := M) g 3 3
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermB) WU =
-      -operatorFieldApply (I := I) (M := M) g 3 3
+      -OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
         (correctionPhi (I := I) (M := M) g U correctionPermB) WC := by
     rw [← hB, hW, hBn]
   rw [correction_formula (I := I) (M := M) g gT g U,
     correction_formula (I := I) (M := M) g gU g U,
     correction_formula (I := I) (M := M) g gU gT U]
   change
-    ((1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+    ((1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermA) WT +
-        (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+        (1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermB) WT) -
-      ((1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+      ((1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermA) WU +
-        (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+        (1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermB) WU) =
-    -((1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+    -((1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermA) WC +
-        (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g 3 3
+        (1 / 2 : ℝ) • OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (correctionPhi (I := I) (M := M) g U correctionPermB) WC)
   calc
     _ = (1 / 2 : ℝ) •
-          (operatorFieldApply (I := I) (M := M) g 3 3
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
               (correctionPhi (I := I) (M := M) g U correctionPermA) WT -
-            operatorFieldApply (I := I) (M := M) g 3 3
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
               (correctionPhi (I := I) (M := M) g U correctionPermA) WU) +
         (1 / 2 : ℝ) •
-          (operatorFieldApply (I := I) (M := M) g 3 3
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
               (correctionPhi (I := I) (M := M) g U correctionPermB) WT -
-            operatorFieldApply (I := I) (M := M) g 3 3
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
               (correctionPhi (I := I) (M := M) g U correctionPermB) WU) := by
       module
     _ = _ := by rw [hA', hB']; module
@@ -286,19 +280,19 @@ omit [I.Boundaryless] in
 private theorem raise_cross
     (g gT gU : SmoothRiemannianMetric I M) :
     raiseLast (I := I) (M := M) g gU
-        (-lieCorrectionZeroKappa (I := I) (M := M) g gU gT) =
-      metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
-  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
+        (-DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT) =
+      Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+  refine Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
   refine ContinuousMultilinearMap.ext fun v => ?_
-  rw [raiseLast, domDomCongrSection_unitModel,
+  rw [raiseLast, Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   have hv₀ : (fun i => v (connectionDifferenceLowOrderPermutation i)) = ![v 2, v 0, v 1] := by
     funext i
     fin_cases i <;> rfl
   rw [hv₀]
-  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
-  simp only [fullSlot3, slotInsertEndoCc_toSection]
+  rw [Tensor.CovGrad.UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
+  simp only [fullSlot3, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection]
   rw [slotInsertEndoFib_apply_eval]
   simp only [Matrix.cons_val_zero]
   have hv :
@@ -313,19 +307,19 @@ private theorem raise_cross
   rw [hv]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (-lieCorrectionZeroKappa (I := I) (M := M) g gU gT)).toSection x)
-        (unitTensor (I := I) (M := M) x))
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+          (-DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT)).toSection x)
+        (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))
       ![tangentLinearMapToModel
           (metricComparisonEndomorphismField (I := I) (M := M) g gU x) (v 2),
         v 0, v 1] =
-      unitModel (I := I) (M := M) g 3
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (-lieCorrectionZeroKappa (I := I) (M := M) g gU gT)) x
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 3
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+          (-DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT)) x
         ![tangentLinearMapToModel
             (metricComparisonEndomorphismField (I := I) (M := M) g gU x) (v 2),
           v 0, v 1] from rfl]
-  rw [domDomCongrSection_unitModel,
+  rw [Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   have hv₁ :
       (fun i =>
@@ -338,11 +332,11 @@ private theorem raise_cross
     funext i
     fin_cases i <;> simp
   rw [hv₁]
-  rw [show unitModel (I := I) (M := M) g 3
-      (-lieCorrectionZeroKappa (I := I) (M := M) g gU gT) x =
-      -unitModel (I := I) (M := M) g 3
-        (lieCorrectionZeroKappa (I := I) (M := M) g gU gT) x by
-    simp only [unitModel]
+  rw [show Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 3
+      (-DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT) x =
+      -Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 3
+        (DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT) x by
+    simp only [Tensor.CovGrad.UnitModel.unitModel]
     rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg,
       Pi.neg_apply, neg_apply,
       Tensor0SSpace.toModel_neg]]
@@ -362,19 +356,19 @@ private theorem raise_cross
   let b := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
   let c := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)
   change -gU.inner x
-      (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gU gT x a b)
       (metricComparisonEndomorphismField (I := I) (M := M) g gU x c) = _
   rw [gU.symm x
-    (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)
+    (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gU gT x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
   rw [DifferentialGeometry.Analysis.Spectral.metricComparisonEndomorphismField_inner_eq (I := I) (M := M)]
-  rw [g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)]
-  have hc := RicciFlow.DeTurck.connectionDifference_cocycle
+  rw [g.symm x c (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gU gT x a b)]
+  have hc := DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.connectionDifference_cocycle
     (I := I) gT gU g x a b
-  have hlowT := connectionDifferenceLoweredCc_unitModel_apply
+  have hlowT := DeTurckRicci.VectorField.connectionDifferenceLoweredCc_unitModel_apply
     (I := I) (M := M) g gT x
     (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i))
-  have hlowU := connectionDifferenceLoweredCc_unitModel_apply
+  have hlowU := DeTurckRicci.VectorField.connectionDifferenceLoweredCc_unitModel_apply
     (I := I) (M := M) g gU x
     (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i))
   simp only [ContinuousLinearEquiv.apply_symm_apply] at hlowT hlowU
@@ -395,49 +389,49 @@ private theorem moving_correction
       gU.inner x v w =
         g.inner x v w + ccTensorBilinSymm (I := I) g U x v w) :
     raiseLast (I := I) (M := M) g gU
-        (lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-          lieCorrectionZeroKappa (I := I) (M := M) g gU g -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) =
-      metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
-  have hmT := metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gT g T hTtie
-  have hmU := metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU g U hUtie
-  rw [metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gT] at hmT
-  rw [metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gU] at hmU
-  have hsub := metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g T U
+        (DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+          DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g -
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) =
+      Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+  have hmT := LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gT g T hTtie
+  have hmU := LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU g U hUtie
+  rw [LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gT] at hmT
+  rw [LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gU] at hmU
+  have hsub := LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g T U
   have hcross := correction_cross (I := I) (M := M) g gT gU U
-  have hmC := metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU gT U hUtie
+  have hmC := LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU gT U hUtie
   have hwC :
       metricLoweredConnectionDifference (I := I) (M := M) g gU gT =
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gU -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gT := by
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT := by
     simp only [metricLoweredConnectionDifference]
   rw [hwC] at hmC
   have hcore :
-      lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-          lieCorrectionZeroKappa (I := I) (M := M) g gU g -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) =
-        -lieCorrectionZeroKappa (I := I) (M := M) g gU gT := by
+      DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+          DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g -
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) =
+        -DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU gT := by
     change
       metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
           metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) =
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) =
         -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU gT
     rw [hmT, hmU, hsub]
     calc
-      _ = (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-            metricLoweredConnectionDifferenceCoefficient (I := I) g gU) +
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-            metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
+      _ = (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+            Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) +
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+            LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
         module
-      _ = (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-            metricLoweredConnectionDifferenceCoefficient (I := I) g gU) -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U := by
+      _ = (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+            Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) -
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U := by
         rw [hcross]
         module
-      _ = -(metricLoweredConnectionDifferenceCoefficient (I := I) g gU -
-            metricLoweredConnectionDifferenceCoefficient (I := I) g gT +
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U) := by
+      _ = -(Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU -
+            Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT +
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU gT U) := by
         module
       _ = -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU gT := by
         rw [← hmC]
@@ -449,14 +443,14 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem connSec_sub_eq
     (g gT gU : SmoothRiemannianMetric I M) :
-    connectionDifferenceSection (I := I) gT g -
-        connectionDifferenceSection (I := I) gU g =
-      cometricRaiseSlot0Field (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-            metricLoweredConnectionDifferenceCoefficient (I := I) g gU)) := by
-  rw [Integral.Connection.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gT,
-    Integral.Connection.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gU,
+    ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+        ConnectionDifference.connectionDifferenceSection (I := I) gU g =
+      Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+          (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+            Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU)) := by
+  rw [DeTurckVectorField.EndomorphismInsertion.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gT,
+    DeTurckVectorField.EndomorphismInsertion.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gU,
     ← raise_sub (I := I) (M := M) g,
     ← domDomCongrSection_sub (I := I) (M := M) g]
 
@@ -466,21 +460,21 @@ private theorem raisePerm_h2
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g (finRotate 3) S)) =
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) =
       covariantJetNormSq (I := I) (M := M) g 2 S := by
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g (finRotate 3) S)) =
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g (finRotate 3) S) := by
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) := by
           unfold covariantJetNormSq
           apply Finset.sum_congr rfl
           intro q _
-          rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
+          rw [EndomorphismInsertion.norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g 1
-            (domDomCongrSection (I := I) g (finRotate 3) S) q]
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
       covariantJetNormSq_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
@@ -489,11 +483,11 @@ omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h2_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU) := by
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) := by
   rw [connSec_sub_eq (I := I) (M := M) g gT gU]
   exact raisePerm_h2 (I := I) (M := M) g _
 
@@ -503,21 +497,21 @@ private theorem raisePerm_h1
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 1
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g (finRotate 3) S)) =
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) =
       covariantJetNormSq (I := I) (M := M) g 1 S := by
   calc
     covariantJetNormSq (I := I) (M := M) g 1
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g (finRotate 3) S)) =
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) =
       covariantJetNormSq (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g (finRotate 3) S) := by
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) := by
           unfold covariantJetNormSq
           apply Finset.sum_congr rfl
           intro q _
-          rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
+          rw [EndomorphismInsertion.norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g 1
-            (domDomCongrSection (I := I) g (finRotate 3) S) q]
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) q]
     _ = covariantJetNormSq (I := I) (M := M) g 1 S :=
       covariantJetNormSq_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
@@ -526,11 +520,11 @@ omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h1_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) =
       covariantJetNormSq (I := I) (M := M) g 1
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU) := by
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) := by
   rw [connSec_sub_eq (I := I) (M := M) g gT gU]
   exact raisePerm_h1 (I := I) (M := M) g _
 
@@ -539,34 +533,34 @@ omit [I.Boundaryless] in
 private theorem slotExt_norm_le
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g r s Φ)‖ ≤
+    ‖CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)‖ ≤
       Real.sqrt (Module.finrank ℝ E) *
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ := by
   classical
   let F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
     riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+      ((CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
   have hFint : Integrable F
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
+    exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Φ)).const_mul _
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)).const_mul _
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (r + 1) ((s + 1) + i)
-    (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g r s Φ))
+    (CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ))
     F hFint (fun x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
       (I := I) (M := M) g r s Φ i x)
   have hint :
       (∫ x,
         riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-          ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g r (s + i)]
   dsimp only [F] at hsq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
@@ -581,48 +575,48 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 private theorem sharp_eq_slot0
     (g gm : SmoothRiemannianMetric I M) :
-    sharpFlatEndoCc (I := I) g gm =
-      endoSlotZeroCcTensor (I := I) (M := M) g 0
+    Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gm =
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
         (metricComparisonEndomorphismField (I := I) (M := M) g gm) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
   intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)).toSection x) om =
-      slotInsertEndoFib (I := I) (M := M) 1 0 x
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 1 0 x
         (metricComparisonEndomorphism (I := I) g gm x) om from rfl]
-  rw [cotangent_slot_apply (I := I) (M := M) x
+  rw [Tensor.CovGrad.OperatorField.Calculus.cotangent_slot_apply (I := I) (M := M) x
     (metricComparisonEndomorphism (I := I) g gm x) om w]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g gm).toSection x) om =
-      g0FlatCLM (I := I) g x
+        (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gm).toSection x) om =
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x
         (inverseMetricSharpFib (I := I) gm x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I) om
+  rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
+  rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) om
       (metricComparisonEndomorphism (I := I) g gm x w) =
       gm.inner x (inverseMetricSharpFib (I := I) gm x om)
         (metricComparisonEndomorphism (I := I) g gm x w) from by
-    rw [← cotangentToDualLinear_apply]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
     exact (inverseMetricSharpFib_inner (I := I) gm x om
       (metricComparisonEndomorphism (I := I) g gm x w)).symm]
   rw [show metricComparisonEndomorphism (I := I) g gm x w =
       inverseMetricSharpFib (I := I) gm x
-        (g0FlatCLM (I := I) g x w) by
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w) by
     rw [metricComparisonEndomorphism_apply]]
   rw [gm.symm x (inverseMetricSharpFib (I := I) gm x om)
     (inverseMetricSharpFib (I := I) gm x
-      (g0FlatCLM (I := I) g x w))]
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w))]
   rw [inverseMetricSharpFib_inner (I := I) gm x
-    (g0FlatCLM (I := I) g x w)
+    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
     (inverseMetricSharpFib (I := I) gm x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   rw [g.symm x w (inverseMetricSharpFib (I := I) gm x om)]
 
 
@@ -631,38 +625,38 @@ private theorem endo_slot_l2
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)‖ ^ 2 ≤
+    ‖CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s Λ)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) ^ s *
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
   let F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) ^ s *
     riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-      ((iteratedCovGrad (I := I) g 1 1 i
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)).toSection x)
+      ((CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)).toSection x)
   have hF : MeasureTheory.Integrable F
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
+    exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g 1 (1 + i)
-      (iteratedCovGrad (I := I) g 1 1 i
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ))).const_mul _
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ))).const_mul _
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (s + 1) ((s + 1) + i)
-    (iteratedCovGrad (I := I) g (s + 1) (s + 1) i
-      (endoSlotZeroCcTensor (I := I) (M := M) g s Λ))
+    (CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s Λ))
     F hF (fun x =>
       riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
         (I := I) (M := M) g s Λ i x)
   have hint :
       (∫ x, riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-          ((iteratedCovGrad (I := I) g 1 1 i
-            (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   dsimp only [F] at hsq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
@@ -674,24 +668,24 @@ private theorem endo_slot_h2
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) ≤
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s Λ) ≤
       (Module.finrank ℝ E : ℝ) ^ s *
         covariantJetNormSq (I := I) (M := M) g 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ) := by
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ) := by
   unfold covariantJetNormSq
   calc
     ∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
-          (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)‖ ^ 2 ≤
+        ‖CovariantGradient.iteratedCovGrad (I := I) g (s + 1) (s + 1) i
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g s Λ)‖ ^ 2 ≤
       ∑ i ∈ Finset.range 3, (Module.finrank ℝ E : ℝ) ^ s *
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 :=
       Finset.sum_le_sum fun i _ =>
         endo_slot_l2 (I := I) (M := M) g s i Λ
     _ = (Module.finrank ℝ E : ℝ) ^ s *
         ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 1 1 i
-            (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 1 1 i
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
 
@@ -708,13 +702,13 @@ private theorem full_slot_h2
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ),
       covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
   obtain ⟨K₀, hK₀, hsharp⟩ :=
-    DifferentialGeometry.Geometry.Metric.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
+    DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   let fr : ℝ := Module.finrank ℝ E
   let K : ℝ := fr ^ 2 * K₀
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
@@ -725,13 +719,13 @@ private theorem full_slot_h2
     covariantJetNormSq (I := I) (M := M) g 2
         (fullSlot3 (I := I) (M := M) g gm) ≤
       fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
       simpa only [fullSlot3, fr] using
         endo_slot_h2 (I := I) (M := M) g 2
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)
     _ = fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
-        (sharpFlatEndoCc (I := I) g gm) := by
+        (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gm) := by
       rw [sharp_eq_slot0 (I := I) (M := M) g gm]
     _ ≤ fr ^ 2 * (K₀ *
         (1 + covariantJetNormSq (I := I) (M := M) g 2 P)) :=
@@ -761,20 +755,20 @@ private theorem raiseLast_h2
     covariantJetNormSq (I := I) (M := M) g 2
         (raiseLast (I := I) (M := M) g gm S) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (operatorFieldApply (I := I) (M := M) g 3 3
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
-          (domDomCongrSection (I := I) g (finRotate 3) S)) := by
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) := by
       exact covariantJetNormSq_domDomCongrSection (I := I) (M := M) g connectionDifferenceLowOrderPermutation
-        (operatorFieldApply (I := I) (M := M) g 3 3
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
-          (domDomCongrSection (I := I) g (finRotate 3) S))
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S))
     _ ≤ C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 2
-          (domDomCongrSection (I := I) g (finRotate 3) S) := by
-      simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using happ
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) := by
+      simpa only [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using happ
         (fullSlot3 (I := I) (M := M) g gm)
-        (domDomCongrSection (I := I) g (finRotate 3) S)
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)
     _ = C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 2 S := by
@@ -800,20 +794,20 @@ private theorem raiseLast_h1
     covariantJetNormSq (I := I) (M := M) g 1
         (raiseLast (I := I) (M := M) g gm S) =
       covariantJetNormSq (I := I) (M := M) g 1
-        (operatorFieldApply (I := I) (M := M) g 3 3
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
-          (domDomCongrSection (I := I) g (finRotate 3) S)) := by
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)) := by
       exact covariantJetNormSq_domDomCongrSection (I := I) (M := M) g connectionDifferenceLowOrderPermutation
-        (operatorFieldApply (I := I) (M := M) g 3 3
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
-          (domDomCongrSection (I := I) g (finRotate 3) S))
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S))
     _ ≤ C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g (finRotate 3) S) := by
-      simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using happ
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S) := by
+      simpa only [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using happ
         (fullSlot3 (I := I) (M := M) g gm)
-        (domDomCongrSection (I := I) g (finRotate 3) S)
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3) S)
     _ = C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 1 S := by
@@ -839,8 +833,8 @@ private theorem kappa_pair_h2
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v),
       covariantJetNormSq (I := I) (M := M) g 2
-          (lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-            lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
+          (DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+            DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
         K * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
   obtain ⟨C, hC, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 3
@@ -857,15 +851,15 @@ private theorem kappa_pair_h2
     hT hU hTtie hUtie]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
           (kappaOp (I := I) (M := M) g)
-          (covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
       C * Jop *
         covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) := by
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) := by
       simpa only [Jop] using happ
         (kappaOp (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 (T - U))
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))
     _ ≤ C * Jop *
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) :=
       mul_le_mul_of_nonneg_left
@@ -893,8 +887,8 @@ private theorem kappa_pair_h1
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v),
       covariantJetNormSq (I := I) (M := M) g 1
-          (lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-            lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
+          (DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+            DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
         K * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
   obtain ⟨C, hC, happ⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 3
@@ -911,15 +905,15 @@ private theorem kappa_pair_h1
     hT hU hTtie hUtie]
   calc
     covariantJetNormSq (I := I) (M := M) g 1
-        (ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
           (kappaOp (I := I) (M := M) g)
-          (covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
       C * Jop *
         covariantJetNormSq (I := I) (M := M) g 1
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) := by
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) := by
       simpa only [Jop] using happ
         (kappaOp (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 (T - U))
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))
     _ ≤ C * Jop *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) :=
       mul_le_mul_of_nonneg_left
@@ -942,14 +936,14 @@ private theorem correction_diff_h2
           gT.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ),
       covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 3 T) *
           covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
   obtain ⟨C, hC, hmul⟩ :=
-    metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
   obtain ⟨Kw, hKw, hw⟩ :=
     wXi_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   let K : ℝ := C * Kw
@@ -958,7 +952,7 @@ private theorem correction_diff_h2
   intro gT T U hT hTtie δ hδ_le hδ0 hδ
   have hraw :
       covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
         C * covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
           covariantJetNormSq (I := I) (M := M) g 2
             (metricLoweredConnectionDifference (I := I) (M := M) g gT g) := by
@@ -974,7 +968,7 @@ private theorem correction_diff_h2
     covariantJetNormSq_nonneg (I := I) (M := M) g _
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+        (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
       C * covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
         covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) := hraw
@@ -1007,14 +1001,14 @@ private theorem correction_diff_h2_low
           gT.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ),
       covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 3 T) *
           covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
   obtain ⟨C, hC, hmul⟩ :=
-    metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
   obtain ⟨Kw, hKw, hw⟩ :=
     wXi_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   let K : ℝ := C * Kw
@@ -1023,7 +1017,7 @@ private theorem correction_diff_h2_low
   intro gT T U hT hTtie δ hδ_le hδ0 hδ
   have hraw :
       covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
         C * covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
           covariantJetNormSq (I := I) (M := M) g 2
             (metricLoweredConnectionDifference (I := I) (M := M) g gT g) := by
@@ -1034,7 +1028,7 @@ private theorem correction_diff_h2_low
     covariantJetNormSq_nonneg (I := I) (M := M) g _
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
+        (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
       C * covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
         covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) := hraw
@@ -1051,8 +1045,8 @@ private theorem correction_diff_h2_low
 private noncomputable def perturb0
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 1 1 :=
-  endoSlotZeroCcTensor (I := I) (M := M) g 0
-    (symmRaiseEndo (I := I) (M := M) g T)
+  Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
+    (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g T)
 
 
 omit [I.Boundaryless] in
@@ -1065,81 +1059,81 @@ private theorem correctionPk3_h2
       27 * covariantJetNormSq (I := I) (M := M) g 2 P := by
   let fr : ℝ := Module.finrank ℝ E
   have hper : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 5 q
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)‖ ≤
         Real.sqrt fr *
           (Real.sqrt fr *
             (Real.sqrt fr *
-              ‖iteratedCovGrad (I := I) g 0 2 q P‖)) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖)) := by
     intro q
     calc
-      ‖iteratedCovGrad (I := I) g 3 5 q
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)‖ ≤
         Real.sqrt (Module.finrank ℝ E) *
-          ‖iteratedCovGrad (I := I) g 2 4 q
-            (slotExtend (I := I) (M := M) g 1 3
-              (slotExtend (I := I) (M := M) g 0 2 P))‖ := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 2 4 q
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 P))‖ := by
             simpa only [correctionPk3, fr] using
               slotExt_norm_le (I := I) (M := M) g 2 4 q
-                (slotExtend (I := I) (M := M) g 1 3
-                  (slotExtend (I := I) (M := M) g 0 2 P))
+                (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+                  (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 P))
       _ ≤ Real.sqrt fr *
           (Real.sqrt fr *
-            ‖iteratedCovGrad (I := I) g 1 3 q
-              (slotExtend (I := I) (M := M) g 0 2 P)‖) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 1 3 q
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 P)‖) := by
             exact mul_le_mul_of_nonneg_left
               (slotExt_norm_le (I := I) (M := M) g 1 3 q
-                (slotExtend (I := I) (M := M) g 0 2 P))
+                (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 P))
               (Real.sqrt_nonneg _)
       _ ≤ Real.sqrt fr *
           (Real.sqrt fr *
             (Real.sqrt fr *
-              ‖iteratedCovGrad (I := I) g 0 2 q P‖)) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖)) := by
             exact mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left
                 (slotExt_norm_le (I := I) (M := M) g 0 2 q P)
                 (Real.sqrt_nonneg _))
               (Real.sqrt_nonneg _)
   have hsq : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 5 q
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)‖ ^ 2 ≤
-        27 * ‖iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
+        27 * ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
     intro q
     have h := pow_le_pow_left₀
       (norm_nonneg
-        (iteratedCovGrad (I := I) g 3 5 q
+        (CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)))
       (hper q) 2
     have hs : Real.sqrt ((3 : ℕ) : ℝ) ^ 2 = 3 :=
       Real.sq_sqrt (by norm_num)
     calc
-      ‖iteratedCovGrad (I := I) g 3 5 q
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)‖ ^ 2 ≤
         (Real.sqrt fr *
           (Real.sqrt fr *
             (Real.sqrt fr *
-              ‖iteratedCovGrad (I := I) g 0 2 q P‖))) ^ 2 := h
-      _ = 27 * ‖iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖))) ^ 2 := h
+      _ = 27 * ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
         simp only [fr, hDim]
         rw [show
           (Real.sqrt ((3 : ℕ) : ℝ) *
             (Real.sqrt ((3 : ℕ) : ℝ) *
               (Real.sqrt ((3 : ℕ) : ℝ) *
-                ‖iteratedCovGrad (I := I) g 0 2 q P‖))) ^ 2 =
+                ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖))) ^ 2 =
             (Real.sqrt ((3 : ℕ) : ℝ) ^ 2) ^ 3 *
-              ‖iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 by ring,
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 by ring,
           hs]
         norm_num
   unfold covariantJetNormSq
   calc
     ∑ q ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 3 5 q
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 3 5 q
           (correctionPk3 (I := I) (M := M) g P)‖ ^ 2 ≤
       ∑ q ∈ Finset.range 3,
-        27 * ‖iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 :=
+        27 * ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 :=
       Finset.sum_le_sum fun q _ => hsq q
     _ = 27 * ∑ q ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 q P‖ ^ 2 := by
       rw [Finset.mul_sum]
 
 
@@ -1165,7 +1159,7 @@ private theorem correctionPhi_h2
   intro P σ
   have hpk := correctionPk3_h2 (I := I) (M := M) hDim g P
   have hraw := happ
-    (reindexCoefficientInputSlots (I := I) (M := M) g 5 3
+    (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 5 3
       (cometricDoubleTraceField (I := I) g 3) σ)
     (correctionPk3 (I := I) (M := M) g P)
   rw [covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g
@@ -1188,40 +1182,40 @@ private theorem correctionPhi_h2
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem perturb_h2_eq
     (g : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)
-    (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
+    (hD : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D = D) :
     covariantJetNormSq (I := I) (M := M) g 2
         (perturb0 (I := I) (M := M) g D) =
       covariantJetNormSq (I := I) (M := M) g 2 D := by
   rw [show perturb0 (I := I) (M := M) g D =
-      cometricRaiseSlot0Field (I := I) (M := M) g 0
-        (domDomCongrSection (I := I) g
+      Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
           (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g D)) by
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) by
     simpa only [perturb0] using
-      insert_symmRaise_eq (I := I) (M := M) g D]
+      SymmetricEndomorphism.insert_symmRaise_eq (I := I) (M := M) g D]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 0
-          (domDomCongrSection (I := I) g
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g D))) =
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D))) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
           (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g D)) := by
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) := by
         unfold covariantJetNormSq
         apply Finset.sum_congr rfl
         intro q _
-        rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
+        rw [EndomorphismInsertion.norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
           (I := I) (M := M) g 0
-          (domDomCongrSection (I := I) g
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g D)) q]
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2
-          (ccTensor02Symm (I := I) (M := M) g D) :=
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D) :=
       covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
         (Equiv.swap (0 : Fin 2) 1)
-        (ccTensor02Symm (I := I) (M := M) g D)
+        (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
 
 
@@ -1231,12 +1225,12 @@ omit [I.Boundaryless] in
 private theorem correction_tel
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2) :
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U =
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) +
-        (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
-  rw [metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g T U]
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+        LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U =
+      LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U) +
+        (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+          LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
+  rw [LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g T U]
   abel
 
 
@@ -1247,7 +1241,7 @@ private theorem correction_h1_mul
       ∀ (gm g_bg : SmoothRiemannianMetric I M)
         (P : SmoothCcTensor g 0 2),
         covariantJetNormSq (I := I) (M := M) g 1
-            (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g_bg P) ≤
+            (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g_bg P) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 P *
             covariantJetNormSq (I := I) (M := M) g 1
               (metricLoweredConnectionDifference (I := I) (M := M) g gm g_bg) := by
@@ -1266,9 +1260,9 @@ private theorem correction_h1_mul
   let ΦB : SmoothCcTensor g 3 3 :=
     correctionPhi (I := I) (M := M) g P correctionPermB
   let UA : SmoothCcTensor g 0 3 :=
-    operatorFieldApply (I := I) (M := M) g 3 3 ΦA W
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3 ΦA W
   let UB : SmoothCcTensor g 0 3 :=
-    operatorFieldApply (I := I) (M := M) g 3 3 ΦB W
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3 ΦB W
   let JP : ℝ := covariantJetNormSq (I := I) (M := M) g 2 P
   let JW : ℝ := covariantJetNormSq (I := I) (M := M) g 1 W
   have hJP : 0 ≤ JP := covariantJetNormSq_nonneg (I := I) (M := M) g P
@@ -1278,7 +1272,7 @@ private theorem correction_h1_mul
     calc
       covariantJetNormSq (I := I) (M := M) g 1 UA ≤
           Ca * covariantJetNormSq (I := I) (M := M) g 2 ΦA * JW := by
-        simpa only [UA, ΦA, W, JW, operatorFieldComposition_zero_eq_operatorFieldApply] using
+        simpa only [UA, ΦA, W, JW, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
           happ ΦA W
       _ ≤ Ca * (Cφ * JP) * JW := by
         exact mul_le_mul_of_nonneg_right
@@ -1293,7 +1287,7 @@ private theorem correction_h1_mul
     calc
       covariantJetNormSq (I := I) (M := M) g 1 UB ≤
           Ca * covariantJetNormSq (I := I) (M := M) g 2 ΦB * JW := by
-        simpa only [UB, ΦB, W, JW, operatorFieldComposition_zero_eq_operatorFieldApply] using
+        simpa only [UB, ΦB, W, JW, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
           happ ΦB W
       _ ≤ Ca * (Cφ * JP) * JW := by
         exact mul_le_mul_of_nonneg_right
@@ -1335,10 +1329,10 @@ private theorem mcd_sub_eq
         metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g =
       (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
         metricLoweredConnectionDifference (I := I) (M := M) g gU g) +
-      (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
-  rw [metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gT g T hTtie,
-    metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU g U hUtie]
+      (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+        LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) := by
+  rw [LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gT g T hTtie,
+    LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gU g U hUtie]
   module
 
 
@@ -1356,14 +1350,14 @@ private theorem fullSlot1_h2
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ),
       covariantJetNormSq (I := I) (M := M) g 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gm)) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
   obtain ⟨K₀, hK₀, hsharp⟩ :=
-    DifferentialGeometry.Geometry.Metric.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
+    DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   let fr : ℝ := Module.finrank ℝ E
   let K : ℝ := fr ^ 1 * K₀
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
@@ -1372,16 +1366,16 @@ private theorem fullSlot1_h2
   intro gm P hP htie δ hδ_le hδ0 hδ
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) ≤
       fr ^ 1 * covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
       simpa only [fr] using
         endo_slot_h2 (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)
     _ = fr ^ 1 * covariantJetNormSq (I := I) (M := M) g 2
-        (sharpFlatEndoCc (I := I) g gm) := by
+        (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gm) := by
       rw [sharp_eq_slot0 (I := I) (M := M) g gm]
     _ ≤ fr ^ 1 * (K₀ *
         (1 + covariantJetNormSq (I := I) (M := M) g 2 P)) :=
@@ -1413,10 +1407,10 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU),
       covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
@@ -1444,15 +1438,15 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
   let JU : ℝ := covariantJetNormSq (I := I) (M := M) g 3 U
   let JD : ℝ := covariantJetNormSq (I := I) (M := M) g 3 (T - U)
   let X : SmoothCcTensor g 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-      lieCorrectionZeroKappa (I := I) (M := M) g gU g
+    DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+      DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
   have hbg :
       metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
           metricLoweredConnectionDifference (I := I) (M := M) g gU g_bg =
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
     simp only [metricLoweredConnectionDifference]
     module
   have hexact :
@@ -1572,10 +1566,10 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 →
@@ -1622,15 +1616,15 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
   let JT : ℝ := covariantJetNormSq (I := I) (M := M) g 3 T
   let JD : ℝ := covariantJetNormSq (I := I) (M := M) g 2 (T - U)
   let X : SmoothCcTensor g 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-      lieCorrectionZeroKappa (I := I) (M := M) g gU g
+    DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+      DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
   have hbg :
       metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
           metricLoweredConnectionDifference (I := I) (M := M) g gU g_bg =
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
     simp only [metricLoweredConnectionDifference]
     module
   have hexact :
@@ -1789,10 +1783,10 @@ theorem exists_connectionSecondOrder_pairing_h1_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 →
@@ -1800,8 +1794,8 @@ theorem exists_connectionSecondOrder_pairing_h1_bound
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 1
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) ≤
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) ≤
         (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
@@ -1811,11 +1805,11 @@ theorem exists_connectionSecondOrder_pairing_h1_bound
     R A D2 hR hA hD2 hU2 hT3 hTU2
   calc
     covariantJetNormSq (I := I) (M := M) g 1
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) =
       covariantJetNormSq (I := I) (M := M) g 1
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU) :=
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) :=
       connSec_h1_eq (I := I) (M := M) g gT gU
     _ = covariantJetNormSq (I := I) (M := M) g 1
         (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
@@ -1836,8 +1830,8 @@ theorem exists_metricCorrection_pairing_h1_bound
       ∀ (gT gU : SmoothRiemannianMetric I M)
         (T U : SmoothCcTensor g 0 2),
       covariantJetNormSq (I := I) (M := M) g 1
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-            metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+            LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
         C *
           (covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
               covariantJetNormSq (I := I) (M := M) g 1
@@ -1857,10 +1851,10 @@ theorem exists_metricCorrection_pairing_h1_bound
   let WU : SmoothCcTensor g 0 3 :=
     metricLoweredConnectionDifference (I := I) (M := M) g gU g
   let X : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+      LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
   let A : ℝ :=
     covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
       covariantJetNormSq (I := I) (M := M) g 1 WT
@@ -1883,8 +1877,8 @@ theorem exists_metricCorrection_pairing_h1_bound
   have hY :
       covariantJetNormSq (I := I) (M := M) g 1 Y ≤ C0 * B := by
     change covariantJetNormSq (I := I) (M := M) g 1
-      (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤ C0 * B
+      (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+        LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤ C0 * B
     rw [correction_cross (I := I) (M := M) g gT gU U,
       covariantJetNormSq_neg (I := I) (M := M) g 1]
     have hraw := hmul gU gT U
@@ -1927,10 +1921,10 @@ theorem exists_metricConnectionDifference_pairing_h1_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 →
@@ -1985,8 +1979,8 @@ theorem exists_metricConnectionDifference_pairing_h1_bound
       linarith [hT3]
     exact mul_le_mul_of_nonneg_left this hKw
   have hcd : covariantJetNormSq (I := I) (M := M) g 1
-      (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
+      (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+        LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
       Cc * (D2 ^ 2 * (Kw * (1 + A ^ 2)) +
         R ^ 2 * (W0 R * D2 + W1 R * A * D2) ^ 2) := by
     refine (hcp gT gU T U).trans
@@ -2010,14 +2004,14 @@ theorem exists_metricConnectionDifference_pairing_h1_bound
   have hadd := covariantJetNormSq_add_le (I := I) (M := M) g 1
     (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
       metricLoweredConnectionDifference (I := I) (M := M) g gU g)
-    (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)
+    (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+      LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)
   have hcross : (W0 R * D2 + W1 R * A * D2) ^ 2 ≤
       2 * (W0 R) ^ 2 * D2 ^ 2 + 2 * (W1 R) ^ 2 * (A ^ 2 * D2 ^ 2) := by
     calc
       (W0 R * D2 + W1 R * A * D2) ^ 2 ≤
           2 * (W0 R * D2) ^ 2 + 2 * (W1 R * A * D2) ^ 2 :=
-        sq_add_le_two_mul_sq_add_sq _ _
+        Tensor.NormEstimates.Gradient.sq_add_le_two_mul_sq_add_sq _ _
       _ = 2 * (W0 R) ^ 2 * D2 ^ 2 +
           2 * (W1 R) ^ 2 * (A ^ 2 * D2 ^ 2) := by ring
   have hs0 : Real.sqrt (Q0 R) ^ 2 = Q0 R :=
@@ -2043,14 +2037,14 @@ theorem exists_metricConnectionDifference_pairing_h1_bound
     covariantJetNormSq (I := I) (M := M) g 1
         ((metricLoweredConnectionDifference (I := I) (M := M) g gT g -
             metricLoweredConnectionDifference (I := I) (M := M) g gU g) +
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-            metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+            LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)) ≤
       2 * (covariantJetNormSq (I := I) (M := M) g 1
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
             metricLoweredConnectionDifference (I := I) (M := M) g gU g) +
         covariantJetNormSq (I := I) (M := M) g 1
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-            metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)) := hadd
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+            LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U)) := hadd
     _ ≤ 2 * ((W0 R * D2 + W1 R * A * D2) ^ 2 +
         Cc * (D2 ^ 2 * (Kw * (1 + A ^ 2)) +
           R ^ 2 * (W0 R * D2 + W1 R * A * D2) ^ 2)) := by
@@ -2107,10 +2101,10 @@ theorem exists_fullSlot_deTurckLie_pairing_h1_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 →
@@ -2118,9 +2112,9 @@ theorem exists_fullSlot_deTurckLie_pairing_h1_bound
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 1
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g gT) -
-            endoSlotZeroCcTensor (I := I) (M := M) g 1
+            Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g gU)) ≤
         (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨K, hK, hfull⟩ :=
@@ -2142,9 +2136,9 @@ theorem exists_fullSlot_deTurckLie_pairing_h1_bound
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     R A D2 hR hA hD2 hU2 hT3 hTU2
-  have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    rw [ccTensor02Symm_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
+  have hsymm : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
+    rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_sub, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
+      DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
   have hdiff :
       metricComparisonEndomorphismField (I := I) (M := M) g gT -
           metricComparisonEndomorphismField (I := I) (M := M) g gU =
@@ -2159,55 +2153,55 @@ theorem exists_fullSlot_deTurckLie_pairing_h1_bound
     rw [sub_apply, sub_apply,
       metricComparisonEndomorphismField_apply, metricComparisonEndomorphismField_apply,
       show metricComparisonDifferenceEndomorphismField (I := I) g gT x =
-        metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
       show metricComparisonDifferenceEndomorphismField (I := I) g gU x =
-        metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl,
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl,
       metricComparisonEndomorphism_eq_diff_add_id (I := I) g gT x v,
       metricComparisonEndomorphism_eq_diff_add_id (I := I) g gU x v]
     abel
   have hslot :
-      endoSlotZeroCcTensor (I := I) (M := M) g 1
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gT) -
-          endoSlotZeroCcTensor (I := I) (M := M) g 1
+          Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gU) =
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
-    rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-      inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
-      ← slotInsertEndoCc_sub, ← slotInsertEndoCc_sub, hdiff]
+    rw [Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
+      Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
+      ← EndomorphismInsertion.slotInsertEndoCc_sub, ← EndomorphismInsertion.slotInsertEndoCc_sub, hdiff]
   have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ A ^ 2 :=
     (covariantJetNormSq_mono (I := I) (M := M) (m := 2) (n := 3) g
       (by norm_num) T).trans hT3
   have hbdU : covariantJetNormSq (I := I) (M := M) g 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gU)) ≤
       K * (1 + R ^ 2) :=
     (hfull gU U hU hUtie hδU_le hδU0 hδU).trans
       (mul_le_mul_of_nonneg_left (by linarith) hK)
   have hbdT2 : covariantJetNormSq (I := I) (M := M) g 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)) ≤
       K * (1 + A ^ 2) :=
     (hfull gT T hT hTtie hδT_le hδT0 hδT).trans
       (mul_le_mul_of_nonneg_left (by linarith) hK)
   have hbdT1 : covariantJetNormSq (I := I) (M := M) g 1
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)) ≤
       K * (1 + A ^ 2) :=
     (covariantJetNormSq_mono (I := I) (M := M) (m := 1) (n := 2) g
       (by norm_num) _).trans hbdT2
   have hbdP : covariantJetNormSq (I := I) (M := M) g 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
-        (symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
       fr * D2 ^ 2 := by
     have h1 := endo_slot_h2 (I := I) (M := M) g 1
-      (symmRaiseEndo (I := I) (M := M) g (T - U))
+      (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))
     have h2 : covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0
-          (symmRaiseEndo (I := I) (M := M) g (T - U))) =
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
+          (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))) =
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
-      rw [show endoSlotZeroCcTensor (I := I) (M := M) g 0
-          (symmRaiseEndo (I := I) (M := M) g (T - U)) =
+      rw [show Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
+          (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U)) =
           perturb0 (I := I) (M := M) g (T - U) from rfl]
       exact perturb_h2_eq (I := I) (M := M) g (T - U) hsymm
     rw [h2] at h1
@@ -2238,17 +2232,17 @@ theorem exists_fullSlot_deTurckLie_pairing_h1_bound
     simp only [Z]
     ring
   have hinner := happ
-    (endoSlotZeroCcTensor (I := I) (M := M) g 1
-      (symmRaiseEndo (I := I) (M := M) g (T - U)))
-    (endoSlotZeroCcTensor (I := I) (M := M) g 1
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
+      (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U)))
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gT))
   have houter := happ
-    (endoSlotZeroCcTensor (I := I) (M := M) g 1
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gU))
-    (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
-        (symmRaiseEndo (I := I) (M := M) g (T - U)))
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U)))
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)))
   rw [hslot,
     inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M) g gT gU T U hTtie hUtie,
@@ -2292,19 +2286,19 @@ omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem connectionSecondOrder_covariantJetNormSq_two_bound
     (g gm : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gm g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gm g) =
       covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifference (I := I) (M := M) g gm g) := by
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gm g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gm g) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gm g -
-          connectionDifferenceSection (I := I) g g) := by
-            rw [connectionDifferenceSection_self (I := I) (M := M) g, sub_zero]
+        (ConnectionDifference.connectionDifferenceSection (I := I) gm g -
+          ConnectionDifference.connectionDifferenceSection (I := I) g g) := by
+            rw [ConnectionDifference.connectionDifferenceSection_self (I := I) (M := M) g, sub_zero]
     _ = covariantJetNormSq (I := I) (M := M) g 2
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g g) :=
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g g) :=
       connSec_h2_eq (I := I) (M := M) g gm g
     _ = covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifference (I := I) (M := M) g gm g) := rfl
@@ -2317,8 +2311,8 @@ private theorem correction_pair_h2
       ∀ (gT gU : SmoothRiemannianMetric I M)
         (T U : SmoothCcTensor g 0 2),
       covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-            metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
+          (LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+            LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
         C *
           (covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
               covariantJetNormSq (I := I) (M := M) g 2
@@ -2328,19 +2322,19 @@ private theorem correction_pair_h2
                 (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
                   metricLoweredConnectionDifference (I := I) (M := M) g gU g)) := by
   obtain ⟨C0, hC0, hmul⟩ :=
-    metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
   obtain ⟨C1, hC1, hmove⟩ :=
-    metricLoweredConnectionDifferenceCorrection_metric_difference_sobolev_two_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_metric_difference_sobolev_two_bound (I := I) (M := M) hDim g
   let C : ℝ := 2 * max C0 C1
   have hCmax : 0 ≤ max C0 C1 := hC0.trans (le_max_left C0 C1)
   have hC : 0 ≤ C := mul_nonneg (by norm_num) hCmax
   refine ⟨C, hC, ?_⟩
   intro gT gU T U
   let X : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
+      LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
   let A : ℝ :=
     covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
       covariantJetNormSq (I := I) (M := M) g 2
@@ -2402,67 +2396,67 @@ private theorem insert_h2
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 1 2) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-          (slotExtend (I := I) (M := M) g 2 3
-            (slotExtend (I := I) (M := M) g 1 2 S))
+        (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 S))
           connectionDifferenceContractionInputCycleZeroTwoOne) ≤
       9 * covariantJetNormSq (I := I) (M := M) g 2 S := by
   classical
   have hper : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 4 i
-          (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-            (slotExtend (I := I) (M := M) g 2 3
-              (slotExtend (I := I) (M := M) g 1 2 S))
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
+          (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 S))
             connectionDifferenceContractionInputCycleZeroTwoOne)‖ ≤
-        3 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ := by
+        3 * ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ := by
     intro i
-    rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
-      norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
+    rw [Tensor.CovGrad.Permutation.iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
+      Tensor.CovGrad.Permutation.norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
     calc
       _ ≤ Real.sqrt (Module.finrank ℝ E) *
-          ‖iteratedCovGrad (I := I) g 2 3 i
-            (slotExtend (I := I) (M := M) g 1 2 S)‖ :=
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 2 3 i
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 S)‖ :=
         slotExt_norm_le (I := I) (M := M) g 2 3 i _
       _ ≤ Real.sqrt (Module.finrank ℝ E) *
           (Real.sqrt (Module.finrank ℝ E) *
-            ‖iteratedCovGrad (I := I) g 1 2 i S‖) :=
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖) :=
         mul_le_mul_of_nonneg_left
           (slotExt_norm_le (I := I) (M := M) g 1 2 i S)
           (Real.sqrt_nonneg _)
-      _ = 3 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ := by
+      _ = 3 * ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ := by
         rw [hDim]
         have hs : Real.sqrt (3 : ℝ) ^ 2 = 3 :=
           Real.sq_sqrt (by norm_num)
         calc
           Real.sqrt (3 : ℝ) *
               (Real.sqrt (3 : ℝ) *
-                ‖iteratedCovGrad (I := I) g 1 2 i S‖) =
+                ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖) =
               Real.sqrt (3 : ℝ) ^ 2 *
-                ‖iteratedCovGrad (I := I) g 1 2 i S‖ := by ring
-          _ = 3 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ := by rw [hs]
+                ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ := by ring
+          _ = 3 * ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ := by rw [hs]
   have hsq : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 4 i
-          (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-            (slotExtend (I := I) (M := M) g 2 3
-              (slotExtend (I := I) (M := M) g 1 2 S))
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
+          (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 S))
             connectionDifferenceContractionInputCycleZeroTwoOne)‖ ^ 2 ≤
-        9 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 := by
+        9 * ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 := by
     intro i
     have h := pow_le_pow_left₀ (norm_nonneg _) (hper i) 2
     nlinarith
   unfold covariantJetNormSq
   calc
     (∑ i ∈ Finset.range (2 + 1),
-        ‖iteratedCovGrad (I := I) g 3 4 i
-          (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-            (slotExtend (I := I) (M := M) g 2 3
-              (slotExtend (I := I) (M := M) g 1 2 S))
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
+          (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 S))
             connectionDifferenceContractionInputCycleZeroTwoOne)‖ ^ 2) ≤
       ∑ i ∈ Finset.range (2 + 1),
-        9 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 :=
+        9 * ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => hsq i
     _ = 9 * (∑ i ∈ Finset.range (2 + 1),
-        ‖iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2) := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2) := by
       rw [Finset.mul_sum]
 
 
@@ -2471,38 +2465,38 @@ theorem connIns_sub_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     connectionDifferenceContravariantInsertionField (I := I) g gT -
         connectionDifferenceContravariantInsertionField (I := I) g gU =
-      reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-        (slotExtend (I := I) (M := M) g 2 3
-          (slotExtend (I := I) (M := M) g 1 2
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)))
+      Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)))
         connectionDifferenceContractionInputCycleZeroTwoOne := by
   rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gT,
     connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gU,
     ← reindex_sub_c1 (I := I) (M := M) g,
-    ← slotExtend_sub, ← slotExtend_sub]
-  rw [show Geometry.Connection.connectionDifferenceLowOrderPermutation = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
+    ← OperatorField.Basic.Spectral.slotExtend_sub, ← OperatorField.Basic.Spectral.slotExtend_sub]
+  rw [show RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
 
 
 noncomputable def kerOfIns
     (g : SmoothRiemannianMetric I M)
     (Q : SmoothCcTensor g 3 4) : SmoothCcTensor g 3 4 :=
-  -(reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+  -(Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g kernelOutputSlotCycleOneThreeTwo) Q) kernelInputSlotSwapZeroOne
-    + reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+    + Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g kernelOutputSlotSwapOneTwo) Q) kernelInputSlotCycleZeroOneTwo
-    + ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-        (permCoeff (I := I) (M := M) g permutationFinFourSwapBlocks) Q
-    + reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-          (permCoeff (I := I) (M := M) g permutationFinFourCycleZeroOneThreeTwo) Q) kernelInputSlotSwapZeroOne
-    + reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-          (permCoeff (I := I) (M := M) g permutationFinFourCycleZeroOneTwo) Q) kernelInputSlotCycleZeroOneTwo)
+    + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+        (permCoeff (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourSwapBlocks) Q
+    + Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+          (permCoeff (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourCycleZeroOneThreeTwo) Q) kernelInputSlotSwapZeroOne
+    + Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+          (permCoeff (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourCycleZeroOneTwo) Q) kernelInputSlotCycleZeroOneTwo)
 
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -2525,7 +2519,7 @@ theorem kerOfIns_sub
     kerOfIns (I := I) (M := M) g (A - B) =
       kerOfIns (I := I) (M := M) g A -
         kerOfIns (I := I) (M := M) g B := by
-  simp only [kerOfIns, ccOperatorFieldComp_sub_right,
+  simp only [kerOfIns, OperatorField.ccOperatorFieldComp_sub_right,
     reindex_sub_c1 (I := I) (M := M)]
   module
 
@@ -2536,24 +2530,24 @@ private theorem outPerm_riemannianFiberNormSq
     (σ : Equiv.Perm (Fin 4)) (Q : SmoothCcTensor g 3 4)
     (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g 3 4 q
-          (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+        ((CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
             (permCoeff (I := I) (M := M) g σ) Q)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g 3 4 q Q).toSection x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g 3 4 q Q).toSection x) := by
   refine DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
     (I := I) (M := M) g 3 4 σ Q
-    (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
       (permCoeff (I := I) (M := M) g σ) Q)
     (fun y d => ?_) q x
   have hy :
       (show Tensor0SSpace 3 I y →L[ℝ] Tensor0SSpace 4 I y from
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g σ) Q).toSection y) d =
-        slotPermCLM (I := I) σ y
+        RicciLinearization.ConnectionDifference.slotPermCLM (I := I) σ y
           ((show Tensor0SSpace 3 I y →L[ℝ] Tensor0SSpace 4 I y from
             Q.toSection y) d) := rfl
-  rw [hy, slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]
+  rw [hy, RicciLinearization.ConnectionDifference.slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]
 
 
 omit [I.Boundaryless] in
@@ -2561,14 +2555,14 @@ private theorem outPerm_norm
     (g : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (Q : SmoothCcTensor g 3 4)
     (q : ℕ) :
-    ‖iteratedCovGrad (I := I) g 3 4 q
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+    ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g σ) Q)‖ =
-      ‖iteratedCovGrad (I := I) g 3 4 q Q‖ := by
-  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q Q‖ := by
+  refine DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   exact MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x =>
       outPerm_riemannianFiberNormSq (I := I) (M := M) g σ Q q x)
@@ -2579,17 +2573,17 @@ private theorem fullPerm_norm
     (g : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3))
     (Q : SmoothCcTensor g 3 4) (q : ℕ) :
-    ‖iteratedCovGrad (I := I) g 3 4 q
-        (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-          (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+    ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
+        (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
             (permCoeff (I := I) (M := M) g σ) Q) ρ)‖ =
-      ‖iteratedCovGrad (I := I) g 3 4 q Q‖ := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q Q‖ := by
   calc
-    _ = ‖iteratedCovGrad (I := I) g 3 4 q
-        (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
+    _ = ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g σ) Q)‖ := by
-      rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
-        norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
+      rw [Tensor.CovGrad.Permutation.iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
+        Tensor.CovGrad.Permutation.norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
     _ = _ := outPerm_norm (I := I) (M := M) g σ Q q
 
 
@@ -2602,35 +2596,35 @@ private theorem kerOfIns_h2
       25 * covariantJetNormSq (I := I) (M := M) g 2 Q := by
   classical
   have hper : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 4 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
           (kerOfIns (I := I) (M := M) g Q)‖ ≤
-        5 * ‖iteratedCovGrad (I := I) g 3 4 i Q‖ := by
+        5 * ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i Q‖ := by
     intro i
     simp only [kerOfIns, iteratedCovGrad_neg, norm_neg,
       iteratedCovGrad_add]
     exact norm_add_five_le_of_norm_eq
       (fullPerm_norm (I := I) (M := M) g kernelOutputSlotCycleOneThreeTwo kernelInputSlotSwapZeroOne Q i)
       (fullPerm_norm (I := I) (M := M) g kernelOutputSlotSwapOneTwo kernelInputSlotCycleZeroOneTwo Q i)
-      (outPerm_norm (I := I) (M := M) g permutationFinFourSwapBlocks Q i)
-      (fullPerm_norm (I := I) (M := M) g permutationFinFourCycleZeroOneThreeTwo kernelInputSlotSwapZeroOne Q i)
-      (fullPerm_norm (I := I) (M := M) g permutationFinFourCycleZeroOneTwo kernelInputSlotCycleZeroOneTwo Q i)
+      (outPerm_norm (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourSwapBlocks Q i)
+      (fullPerm_norm (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourCycleZeroOneThreeTwo kernelInputSlotSwapZeroOne Q i)
+      (fullPerm_norm (I := I) (M := M) g RicciLinearization.ConnectionDifference.permutationFinFourCycleZeroOneTwo kernelInputSlotCycleZeroOneTwo Q i)
   have hsq : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 4 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
           (kerOfIns (I := I) (M := M) g Q)‖ ^ 2 ≤
-        25 * ‖iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2 := by
+        25 * ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2 := by
     intro i
     have h := pow_le_pow_left₀ (norm_nonneg _) (hper i) 2
     nlinarith
   unfold covariantJetNormSq
   calc
     (∑ i ∈ Finset.range (2 + 1),
-        ‖iteratedCovGrad (I := I) g 3 4 i
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i
           (kerOfIns (I := I) (M := M) g Q)‖ ^ 2) ≤
       ∑ i ∈ Finset.range (2 + 1),
-        25 * ‖iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2 :=
+        25 * ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => hsq i
     _ = 25 * (∑ i ∈ Finset.range (2 + 1),
-        ‖iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2) := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 i Q‖ ^ 2) := by
       rw [Finset.mul_sum]
 
 
@@ -2670,10 +2664,10 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -2692,7 +2686,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
   obtain ⟨Kk, hKk, hkappa⟩ :=
     kappa_pair_h2 (I := I) (M := M) hDim g
   obtain ⟨Cc, hCc, hcorr⟩ :=
-    metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
   obtain ⟨Kw, hKw, hwXi⟩ :=
     wXi_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   let Q0 : ℝ → ℝ := fun R =>
@@ -2721,15 +2715,15 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
   let X : SmoothCcTensor g 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-      lieCorrectionZeroKappa (I := I) (M := M) g gU g
+    DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+      DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)
   have hbg :
       metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
           metricLoweredConnectionDifference (I := I) (M := M) g gU g_bg =
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+        Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
     simp only [metricLoweredConnectionDifference]
     module
   have hexact :
@@ -2891,10 +2885,10 @@ theorem exists_connectionSecondOrder_difference_tame_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -2903,8 +2897,8 @@ theorem exists_connectionSecondOrder_difference_tame_bound
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) ≤
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) ≤
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
@@ -2914,11 +2908,11 @@ theorem exists_connectionSecondOrder_difference_tame_bound
     R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) =
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g gU) :=
+        (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+          Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gU) :=
       connSec_h2_eq (I := I) (M := M) g gT gU
     _ = covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
@@ -2955,10 +2949,10 @@ theorem exists_connectionInsertion_difference_tame_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -2982,8 +2976,8 @@ theorem exists_connectionInsertion_difference_tame_bound
   let X : ℝ := C0 R * D3 + C1 R * D2 + C1 R * A * D2
   have hX :
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) ≤ X ^ 2 := by
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) ≤ X ^ 2 := by
     simpa only [X] using
       hpair gT gU T U hT hU hTtie hUtie
         hδT_le hδT0 hδT hδU_le hδU0 hδU
@@ -2994,16 +2988,16 @@ theorem exists_connectionInsertion_difference_tame_bound
         (connectionDifferenceContravariantInsertionField (I := I) g gT -
           connectionDifferenceContravariantInsertionField (I := I) g gU) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
-          (slotExtend (I := I) (M := M) g 2 3
-            (slotExtend (I := I) (M := M) g 1 2
-              (connectionDifferenceSection (I := I) gT g -
-                connectionDifferenceSection (I := I) gU g)))
+        (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 3 4
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 3
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+              (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+                ConnectionDifference.connectionDifferenceSection (I := I) gU g)))
           connectionDifferenceContractionInputCycleZeroTwoOne) := by
             rw [connIns_sub_eq (I := I) (M := M) g gT gU]
     _ ≤ 9 * covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) :=
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) :=
       insert_h2 (I := I) (M := M) hDim g _
     _ ≤ 9 * X ^ 2 := mul_le_mul_of_nonneg_left hX h9
     _ = (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
@@ -3034,10 +3028,10 @@ theorem ricciKer_sub_tame
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -3101,12 +3095,12 @@ theorem exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_boun
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ)
         (R : ℝ), 0 ≤ R →
         covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gm)) ≤
         (B R) ^ 2 := by
   obtain ⟨K, hK, hfull⟩ :=
@@ -3122,7 +3116,7 @@ theorem exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_boun
     simpa only [B] using Real.sq_sqrt (hQ R hR)
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) ≤
       K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) :=
         hfull gm P hP htie hδ_le hδ0 hδ
@@ -3155,10 +3149,10 @@ theorem exists_metricConnectionDifference_pairing_h2_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -3205,8 +3199,8 @@ theorem exists_metricConnectionDifference_pairing_h2_bound
     metricLoweredConnectionDifference (I := I) (M := M) g gT g -
       metricLoweredConnectionDifference (I := I) (M := M) g gU g
   let CD : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
+      LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U
   let X : ℝ := W0 R * D3 + W1 R * D2 + W1 R * A * D2
   let S : ℝ := Hw * (D2 + A * D2)
   let Y : ℝ := R * X
@@ -3329,7 +3323,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 →
@@ -3340,7 +3334,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
   obtain ⟨Kw, hKw, hw⟩ :=
     wXi_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨Cc, hCc, hmul⟩ :=
-    metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound (I := I) (M := M) hDim g
   let Q : ℝ → ℝ := fun R => 2 * Kw * (1 + Cc * R ^ 2)
   let B : ℝ → ℝ := fun R => Real.sqrt (Q R)
   have hQ : ∀ R : ℝ, 0 ≤ R → 0 ≤ Q R := by
@@ -3352,7 +3346,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
   let X : SmoothCcTensor g 0 3 :=
     metricLoweredConnectionDifference (I := I) (M := M) g gm g
   let Y : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g P
+    LieCorrection.ZeroOrder.Coefficient.metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gm g P
   have hX :
       covariantJetNormSq (I := I) (M := M) g 2 X ≤
         Kw * (1 + A ^ 2) := by
@@ -3370,7 +3364,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
         (mul_le_mul_of_nonneg_left hP2 hCc) hX
         (covariantJetNormSq_nonneg (I := I) (M := M) g X)
         (mul_nonneg hCc (sq_nonneg R)))
-  rw [metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gm g P htie]
+  rw [LieCorrection.ZeroOrder.Coefficient.metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gm g P htie]
   change covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤ _
   have hBsq : (B R) ^ 2 = Q R := by
     simpa only [B] using Real.sq_sqrt (hQ R hR)
@@ -3410,33 +3404,33 @@ theorem exists_reverseSlot_deTurckLie_pairing_h2_bound
       gU.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
             (metricComparisonEndomorphismField (I := I) (M := M) gT g) -
-          endoSlotZeroCcTensor (I := I) (M := M) g 2
+          Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
             (metricComparisonEndomorphismField (I := I) (M := M) gU g)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
   have hsymm :
-      ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    rw [ccTensor02Symm_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
-  rw [← slotInsertEndoCc_sub,
+      Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
+    rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_sub, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
+      DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
+  rw [← EndomorphismInsertion.slotInsertEndoCc_sub,
     DifferentialGeometry.Analysis.Spectral.reverseMetricSlot_sub (I := I) (M := M) g gT gU T U hTtie hUtie]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 2
-          (symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
+          (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 0
-            (symmRaiseEndo (I := I) (M := M) g (T - U))) :=
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
+            (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))) :=
       endo_slot_h2 (I := I) (M := M) g 2
-        (symmRaiseEndo (I := I) (M := M) g (T - U))
+        (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U))
     _ = (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
       rw [show
-        endoSlotZeroCcTensor (I := I) (M := M) g 0
-            (symmRaiseEndo (I := I) (M := M) g (T - U)) =
+        Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
+            (SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g (T - U)) =
           perturb0 (I := I) (M := M) g (T - U) from rfl,
         perturb_h2_eq (I := I) (M := M) g (T - U) hsymm]
 
@@ -3456,11 +3450,11 @@ theorem reverse_slot_sobolev_two_bound
         (R : ℝ), 0 ≤ R →
         covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
             (metricComparisonEndomorphismField (I := I) (M := M) gm g)) ≤
         (C * (1 + R)) ^ 2 := by
   let A0 : SmoothCcTensor g 3 3 :=
-    endoSlotZeroCcTensor (I := I) (M := M) g 2
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
       (metricComparisonEndomorphismField (I := I) (M := M) g g)
   let J0 : ℝ := covariantJetNormSq (I := I) (M := M) g 2 A0
   let fr : ℝ := Module.finrank ℝ E
@@ -3480,7 +3474,7 @@ theorem reverse_slot_sobolev_two_bound
           ccTensorBilin (I := I) g
             (0 : SmoothCcTensor g 0 2) x v u := by
     intro x u v
-    rw [ccTensorBilin_zero, ccTensorBilin_zero]
+    rw [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
   have hzeroTie :
       ∀ (x : M) (u v : TangentSpace I x),
         g.inner x u v =
@@ -3488,11 +3482,11 @@ theorem reverse_slot_sobolev_two_bound
             ccTensorBilinSymm (I := I) g
               (0 : SmoothCcTensor g 0 2) x u v := by
     intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
+    rw [ccTensorBilinSymm_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero,
+      Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
     ring
   let A : SmoothCcTensor g 3 3 :=
-    endoSlotZeroCcTensor (I := I) (M := M) g 2
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 2
       (metricComparisonEndomorphismField (I := I) (M := M) gm g)
   have hpair :
       covariantJetNormSq (I := I) (M := M) g 2 (A - A0) ≤

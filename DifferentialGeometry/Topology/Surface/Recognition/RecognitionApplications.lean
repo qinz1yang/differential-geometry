@@ -10,7 +10,6 @@ open Set Function
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 theorem sphereTwo_not_single_bundle_face :
     ¬ ∃ p : ↥(univ : Set SphereTwo) → Circle, Continuous p ∧ IsOpenMap p := by

@@ -51,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
     (hR : ∀ t < T, ∀ x,
@@ -95,7 +95,7 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval_of_complete_ancient
     [ConnectedSpace M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
     (hcomplete : ∀ t < T, RiemannianMetricComplete (I := I) (S.metric t)) :
@@ -116,7 +116,7 @@ section Nonflat
 variable [SigmaCompactSpace M] [ConnectedSpace M]
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem rm04_eq_zero_of_image_finrank_eq_zero
@@ -137,7 +137,7 @@ private theorem rm04_eq_zero_of_image_finrank_eq_zero
   exact hmem
 
 theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
     (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))
@@ -187,7 +187,7 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
     exact hy ((normSq0S_eq_zero_iff _ y 4 _).mp hz)
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null_plane
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
     (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))

@@ -7,8 +7,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
@@ -18,12 +18,12 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_positive (θ : ℝ) (hθ 
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ a b : ℕ, a + 2 * b ≤ N →
       ∀ t ∈ Ioc 0 θ, ∀ x : (EuclideanSpace ℝ (Fin 3)),
       Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
-        (iteratedCovariantTimeDerivWithin S.val.metric
-          (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by
+        (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin S.val.metric
+          (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by
   obtain ⟨C, hC, hnorm⟩ := uniformStandardLifetime_curvature_derivative_bounds_closed θ hθ hlt N
   obtain ⟨hT, _⟩ := uniformStandardLifetime_slab θ hθ hlt
-  let F := fun a b => ((CurvatureExpression.curvature a).timeIter b).normBound 3 C
-  have hF (a b : ℕ) : 0 ≤ F a b := CurvatureExpression.normBound_nonneg 3 C hC _
+  let F := fun a b => ((DifferentialGeometry.Geometry.Neck.CurvatureExpression.curvature a).timeIter b).normBound 3 C
+  have hF (a b : ℕ) : 0 ≤ F a b := DifferentialGeometry.Geometry.Neck.CurvatureExpression.normBound_nonneg 3 C hC _
   refine ⟨∑ a ∈ Finset.range (N + 1), ∑ b ∈ Finset.range (N + 1), F a b,
     Finset.sum_nonneg (fun a _ => Finset.sum_nonneg (fun b _ => hF a b)), ?_⟩
   intro S a b hab t ht x
@@ -33,8 +33,8 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_positive (θ : ℝ) (hθ 
   have hb := curvature_mixed_time_bound S.val.toSolutionOn S.val.isSolutionOn a b ⟨t, hreg⟩ x C hC
     (fun k hk => hnorm S k (hk.trans hab) t ⟨ht.1.le, ht.2⟩ x)
   have hb' : Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
-      (iteratedCovariantTimeDerivWithin S.val.metric
-        (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ F a b := by
+      (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin S.val.metric
+        (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ F a b := by
     simp only [finrank_euclideanSpace, Fintype.card_fin] at hb
     exact hb
   have hinner : F a b ≤ ∑ j ∈ Finset.range (N + 1), F a j :=
@@ -50,8 +50,8 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_closed (θ : ℝ) (hθ : 
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ a b : ℕ, a + 2 * b ≤ N →
       ∀ t ∈ Icc 0 θ, ∀ x : (EuclideanSpace ℝ (Fin 3)),
       Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
-        (iteratedCovariantTimeDerivWithin S.val.metric
-          (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by
+        (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin S.val.metric
+          (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by
   obtain ⟨η, hη, hθη, hηL⟩ := ENNReal.lt_iff_exists_real_btwn.mp hlt
   have hltη : θ < η := lt_of_not_ge (fun h =>
     (not_le_of_gt hθη) (ENNReal.ofReal_le_ofReal h))
@@ -61,8 +61,8 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_closed (θ : ℝ) (hθ : 
   refine ⟨B, hB, ?_⟩
   intro S a b hab t ht x
   let f := fun r => Real.sqrt (normSq0S (S.val.metric r) x (4 + a)
-    (iteratedCovariantTimeDerivWithin S.val.metric
-      (fun q => nablaKRm04Field S.val.toSolutionOn q a x) S.val.domain b r))
+    (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin S.val.metric
+      (fun q => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S.val.toSolutionOn q a x) S.val.domain b r))
   have hcont : ContinuousOn f (Icc 0 η) := by
     have hh := (S.val.curvature_time_jet_regular a b x).2.continuousOn.sqrt
     have hsub : Icc 0 η ⊆ S.val.domain := fun r hr =>

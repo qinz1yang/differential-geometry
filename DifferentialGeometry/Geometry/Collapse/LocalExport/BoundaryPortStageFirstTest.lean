@@ -14,16 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -55,27 +53,27 @@ theorem stage_target_zero : stageTarget L Z 0 = ⊤ := by
   apply top_unique
   intro v _
   apply mem_global_stage_target_iff.mpr
-  change blockRestrict Finset.univ v = v
-  exact congrFun (congrArg DFunLike.coe blockRestrict_univ) v
+  change DifferentialGeometry.Geometry.Metric.blockRestrict Finset.univ v = v
+  exact congrFun (congrArg DFunLike.coe DifferentialGeometry.Geometry.Metric.blockRestrict_univ) v
 
 theorem first_stage_comparison_transfer
-    (plane : BlockSpace (fun _ : BlockTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : BlockTag L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
+    (plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
     (hdim : ∀ x ∈ globalBlockMap L Z '' circleCoreSet L Z 7, Module.finrank ℝ (plane x) = 2)
     (hcs : ∀ x ∈ globalBlockMap L Z '' circleCoreSet L Z 7,
       hausdorffEDist (globalBlockMap L Z '' circleCoreSet L Z 8 ∩
-          ball x (scaleRadius (scaleBlockTag L Z) sg x / Γ))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : BlockTag L Z => ℝ²))) ∩
-          ball x (scaleRadius (scaleBlockTag L Z) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag L Z) sg x)) :
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x / Γ))
+        ((AffineSubspace.mk' x (plane x) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))) ∩
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x)) :
     (∀ x ∈ stageCloud L Z 0, Module.finrank ℝ (plane x) = gafStageDim 0 ∧
       plane x ≤ stageTarget L Z 0) ∧
-    ∀ sel : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X,
+    ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) → X,
       (∀ x ∈ stageCloudEnlarged L Z 0, projectedGlobalMap L Z (stageTags L Z 0) (sel
           x) = x) →
       ∀ x ∈ stageCloud L Z 0,
         hausdorffEDist (stageCloudEnlarged L Z 0 ∩ ball x (sg * ρ (sel x) / Γ))
-          ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : BlockTag L Z => ℝ²))) ∩
+          ((AffineSubspace.mk' x (plane x) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
   refine ⟨fun x hx => ⟨hdim x ((first_stage_cloud_zero L Z) ▸ hx), ?_⟩,
     fun sel hsel x hx => ?_⟩
@@ -87,9 +85,9 @@ theorem first_stage_comparison_transfer
   have hF : globalBlockMap L Z (sel x) = x :=
     (congrFun (projectedGlobalMap_univ L Z) (sel x)).symm.trans
       (hsel x ((cloud_enlarged_zero L Z).symm ▸ hx8))
-  have hr : scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) := by
+  have hr : DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) := by
     have h0 := (first_cloud_scale_control L Z (L' := 0) hsg (by norm_num)).1 (sel x)
-    exact (congrArg (scaleRadius (scaleBlockTag L Z) sg) hF).symm.trans h0
+    exact (congrArg (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg) hF).symm.trans h0
   exact (cloud_enlarged_zero L Z).symm ▸ hr ▸ hcs x hx7
 
 end Model

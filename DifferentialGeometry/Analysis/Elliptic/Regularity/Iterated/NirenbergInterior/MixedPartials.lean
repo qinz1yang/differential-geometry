@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -13,28 +12,20 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace IteratedMixedPartials
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartChosenFirstPartial
-open DifferentialGeometry.Analysis.Laplacian.ChosenThirdMixedPartialChartPushed
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -53,7 +44,7 @@ noncomputable def chosenMthMixedPartialChartPushedU
   | 0, _ =>
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
   | m + 1, idx =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 (idx (Fin.last m))
@@ -69,7 +60,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h 0 idx =
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) := rfl
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chosenMthMixedPartialChartPushedU_succ
@@ -151,7 +142,7 @@ private theorem chosenMthMixedPartialChartPushedU_eq_iteratedWeakPartial
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakPartial 2 m idx
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α) := by
   induction m with
@@ -170,7 +161,7 @@ theorem chosenMthMixedPartialChartPushedU_memWkp_of_chartPushed_memWkp
         (d := Module.finrank ℝ E) (k + m) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α) →
       ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
@@ -194,7 +185,7 @@ theorem chosenMthMixedPartialChartPushedU_memLp_two
       (d := Module.finrank ℝ E) m 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α))
     (idx : Fin m → Fin (Module.finrank ℝ E)) :
@@ -208,7 +199,7 @@ theorem chosenMthMixedPartialChartPushedU_memLp_two
       (d := Module.finrank ℝ E) (0 + m) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
     simpa only [Nat.zero_add] using h_parent
@@ -226,7 +217,7 @@ theorem chosenMthMixedPartialChartPushedU_memW1p_two
       (d := Module.finrank ℝ E) (m + 1) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α))
     (idx : Fin m → Fin (Module.finrank ℝ E)) :
@@ -239,7 +230,7 @@ theorem chosenMthMixedPartialChartPushedU_memW1p_two
       (d := Module.finrank ℝ E) (1 + m) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
     simpa only [Nat.add_comm] using h_parent
@@ -257,7 +248,7 @@ theorem chosenMthMixedPartialChartPushedU_locally_memLp
       (d := Module.finrank ℝ E) m 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α))
     (idx : Fin m → Fin (Module.finrank ℝ E))
@@ -286,9 +277,9 @@ theorem chosenMthMixedPartialChartPushedU_locally_memLp
   rw [← h_eq]
   exact h_global.restrict K
 
-end IteratedMixedPartials
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
 
 end

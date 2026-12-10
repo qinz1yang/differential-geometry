@@ -17,12 +17,12 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.Capping
+namespace DifferentialGeometry.Topology.ThreeManifold.Capping
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   {T : TubeSystem M} (K : Capping T N)
   (A : T.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
-  (a : T.Boundary → Sphere 2 ≃ₜ Sphere 2)
+  (a : T.Boundary → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
   (hboundary : ∀ b y, A b (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a b y))
 
 def reparametrizeCaps : Capping T N where
@@ -58,14 +58,14 @@ theorem range_cap_reparametrizeCaps (b : T.Boundary) :
     range ((K.reparametrizeCaps A a hboundary).cap b) = range (K.cap b) :=
   (A b).surjective.range_comp (K.cap b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.Capping
+end DifferentialGeometry.Topology.ThreeManifold.Capping
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
   (A : E.tubes.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
-  (a : E.tubes.Boundary → Sphere 2 ≃ₜ Sphere 2)
+  (a : E.tubes.Boundary → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
   (hboundary : ∀ b y, A b (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a b y))
 
 def reparametrizeCaps : CutCapTopology M Q D N where
@@ -77,4 +77,4 @@ def reparametrizeCaps : CutCapTopology M Q D N where
 
 
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.Topology.ThreeManifold.CutCapTopology

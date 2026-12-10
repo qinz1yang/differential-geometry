@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {MP MI H : Type*}
 
@@ -183,4 +183,4 @@ theorem constant_marker_halfTube_containment (p q : ℝ) {σ e : ℝ}
     () () rfl hσ he (by simpa only [Real.norm_eq_abs, mul_one] using hf)
   simpa only [ContinuousLinearMap.id_apply, mul_one] using hh.2.2.2.2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

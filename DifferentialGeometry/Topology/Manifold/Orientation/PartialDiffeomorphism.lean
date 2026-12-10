@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Bundle Manifold DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Bundle Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.Manifold
 

@@ -59,8 +59,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 
 section IsometricBundle
 
@@ -75,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 private theorem curvature_rank_spreading_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a T : ℝ} (ha : a < 0) (hT : 0 < T)
     (hslab : Icc a T ⊆ D.carrier) (hreg : Ioo a T ⊆ D.regular)
     (hdim : Module.finrank ℝ F = 3)
@@ -182,7 +181,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem curvature_rank_spreading_metric_on_closed_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a T : ℝ} (ha : a < 0) (hT : 0 < T)
     (hslab : Set.Icc a T ⊆ D.carrier) (hreg : Set.Ioo a T ⊆ D.regular)
@@ -238,7 +237,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem curvatureOperatorImageAt_finrank_le_at_later_time_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a s t : ℝ} (has : a < s) (hst : s < t)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -280,7 +279,7 @@ theorem curvatureOperatorImageAt_finrank_le_at_later_time_on_closed_interval
   simpa only [zero_add, sub_add_cancel] using hout
 
 theorem curvatureOperatorImageAt_finrank_eq_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)

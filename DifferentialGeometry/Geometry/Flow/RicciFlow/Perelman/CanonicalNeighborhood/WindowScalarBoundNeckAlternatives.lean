@@ -25,10 +25,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
@@ -39,27 +39,27 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} [ConnectedSpace P.M]
       [NoncompactSpace P.M], RiemannianMetricComplete P.metric →
       (∀ x : P.M, metricAlgebraicCurvatureTensorAt P.metric x ∈
         algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {κ K : ℝ}, 0 < κ → MetricNoncollapsed P κ (Ioc 0 1) →
-      (∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
+      (∀ x : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
       ∀ {ε C1 C2 q A : ℝ}, ε ≤ εfar → 0 ≤ A → ∀ p : P.M,
-      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M, RiemannianMetricComplete g →
+      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M, RiemannianMetricComplete g →
         (∀ x : P.M, metricAlgebraicCurvatureTensorAt g x ∈
           algebraicCurvatureOperatorNonnegativeCone) →
         (∀ x : P.M, q < metricScalarAt g x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) →
-        (∀ x y : P.M, Geometry.Metric.metricDistance P.metric x y ≤ Geometry.Metric.metricDistance g x y ∧
-          Geometry.Metric.metricDistance g x y ≤ Geometry.Metric.metricDistance P.metric x y + A) →
-        ∀ y : P.M, Rf < Geometry.Metric.metricDistance P.metric p y → metricScalarAt g y ≤ Cf := by
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) →
+        (∀ x y : P.M, DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance g x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y + A) →
+        ∀ y : P.M, Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p y → metricScalarAt g y ≤ Cf := by
   obtain ⟨eta0, heta0, hsep⟩ :=
     Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   refine ⟨eta0, heta0, ?_⟩
   intro P _ _ hcomplete0 hcone0 κ K hκ hnc hK ε C1 C2 q A heps hA p
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hsecOf : ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M, (∀ x : P.M,
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hsecOf : ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M, (∀ x : P.M,
       metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g := fun g hc =>
     (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr fun x v w =>
@@ -68,7 +68,7 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
   let _ : EMetricSpace P.M := P.emetricSpace
   have hfinite (x y : P.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top P.metric x y
   let _ : MetricSpace P.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : P.M) : dist x y = Geometry.Metric.metricDistance P.metric x y := rfl
+  have hdist (x y : P.M) : dist x y = DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y := rfl
   have hPc : MetricComplete P := hcomplete0.complete
   obtain ⟨r, hr, hball⟩ := exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
     hκ (le_max_right K 0) P hPc ‹_› hnc (fun x => (hK x).trans (le_max_left K 0))
@@ -129,9 +129,9 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
     nlinarith
   have hC0v : C0 < Rv := (le_max_left _ _).trans_lt hRvbig
   have hscalev : (Cd / r) ^ 2 < Rv := (le_max_right _ _).trans_lt hRvbig
-  have hyv : Geometry.Metric.metricDistance g y v < 1 := by
+  have hyv : DifferentialGeometry.Geometry.Neck.metricDistance g y v < 1 := by
     have hball2 := W.inside_ball hvdom
-    have hlt : Geometry.Metric.metricDistance g y v < 2 * W.radius := ENNReal.toReal_lt_of_lt_ofReal hball2
+    have hlt : DifferentialGeometry.Geometry.Neck.metricDistance g y v < 2 * W.radius := ENNReal.toReal_lt_of_lt_ofReal hball2
     have hrad : 2 * W.radius ≤ 1 := by
       have hup := W.radius_upper
       have hroot : 2 * C1 < Real.sqrt Ry := by
@@ -146,21 +146,21 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
   have hyv0 : dist y v < 1 := by
     rw [hdist]
     exact (herror y v).1.trans_lt hyv
-  have hpv : max D0 r + 1 < Geometry.Metric.metricDistance P.metric p v := by
+  have hpv : max D0 r + 1 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     have htri := dist_triangle p v y
     rw [dist_comm v y] at htri
     rw [hdist, hdist] at htri
     linarith
-  have hD0v : D0 < Geometry.Metric.metricDistance P.metric p v := by
+  have hD0v : D0 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     linarith [le_max_left D0 r]
-  have hrv : r < Geometry.Metric.metricDistance P.metric p v := by
+  have hrv : r < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     linarith [le_max_right D0 r]
-  have habs : ∀ x z : P.M, |Geometry.Metric.metricDistance g x z - Geometry.Metric.metricDistance P.metric x z| ≤ A := by
+  have habs : ∀ x z : P.M, |DifferentialGeometry.Geometry.Neck.metricDistance g x z - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x z| ≤ A := by
     intro x z
     rw [abs_of_nonneg (sub_nonneg.mpr (herror x z).1)]
     linarith [(herror x z).2]
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate g hg (hsecOf g hcone) ε v nk heps habs hD0v hC0v
-    (Geometry.Metric.metricDistance P.metric p v + r)
+    (DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v + r)
   have hdiamr : Cd / Real.sqrt Rv < r := by
     have hq : 0 < Rv := by linarith [sq_nonneg (Cd / r)]
     have hdiv : 0 ≤ Cd / r := div_nonneg hCd.le hr.le
@@ -185,14 +185,14 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
   have hp : p ∈ (riemannianBallOf P.metric v r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change Geometry.Metric.metricDistance P.metric v p < r at hsmall
-    rw [show Geometry.Metric.metricDistance P.metric v p = Geometry.Metric.metricDistance P.metric p v from
-      by simp only [Geometry.Metric.metricDistance, riemannianEDistOf_comm]] at hsmall
+    change DifferentialGeometry.Geometry.Neck.metricDistance P.metric v p < r at hsmall
+    rw [show DifferentialGeometry.Geometry.Neck.metricDistance P.metric v p = DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v from
+      by simp only [DifferentialGeometry.Geometry.Neck.metricDistance, riemannianEDistOf_comm]] at hsmall
     linarith
   have hz : z ∈ (riemannianBallOf P.metric v r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change Geometry.Metric.metricDistance P.metric v z < r at hsmall
+    change DifferentialGeometry.Geometry.Neck.metricDistance P.metric v z < r at hsmall
     have htri := dist_triangle p v z
     rw [hdist, hdist, hdist] at htri
     linarith
@@ -202,9 +202,9 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
   exact hzcomp (hcomponent hz)
 
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitness :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
-      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M),
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} [ConnectedSpace P.M]
+      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M),
+      IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
       G 0 = P.metric →
       (∀ τ ∈ Ioc (-Tstar) 0, RiemannianMetricComplete (G τ)) →
       (∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M,
@@ -212,7 +212,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
       (∃ κ : ℝ, 0 < κ ∧ MetricNoncollapsed P κ (Ioc 0 1)) →
       ∀ {ε C1 C2 q : ℝ} {Ctime : ℝ≥0}, ε ≤ εfar →
       (∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M, q < metricScalarAt (G τ) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G τ) ε C1 C2 x, W.capTubeHasNeckChart ε) →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G τ) ε C1 C2 x, W.capTubeHasNeckChart ε) →
       (∀ τ ∈ Ioo (-Tstar) 0, ∀ x : P.M, q < metricScalarAt (G τ) x →
         |derivWithin (fun v => metricScalarAt (G v) x) (Iic τ) τ| ≤
           Ctime * metricScalarAt (G τ) x ^ 2) →
@@ -221,13 +221,13 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
           metricScalarAt (G τ) x ≤ C) →
       ∃ C : ℝ, ∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ C := by
   obtain ⟨eps₀, heps₀, hslice⟩ :=
-    Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness.{u}
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness.{u}
   obtain ⟨εF, hεF, hfar⟩ := exists_scalar_bound_far_of_spatialCanonicalWitness.{u}
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C1 C2 q Ctime heps hW hderiv hRP
-  let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith only [hT], le_rfl⟩
-  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := G }
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  let D := Analysis.TimeInterval.RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith only [hT], le_rfl⟩
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M) := { metric := G }
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨by linarith only [hT], le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ := hslice (G 0) (hcomplete 0 h0mem) (hcone 0 h0mem)
     (heps.trans (min_le_left _ _)) (hW 0 h0mem)
@@ -246,8 +246,8 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
   have hc₀ : 0 ≤ c₀ := by positivity
   have hdistance : ∀ s ∈ Ioc (-Tstar) 0,
       (∃ K : ℝ, ∀ τ ∈ Icc s 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ K) →
-      ∀ x y : P.M, Geometry.Metric.metricDistance P.metric x y ≤ Geometry.Metric.metricDistance (G s) x y ∧
-        Geometry.Metric.metricDistance (G s) x y ≤ Geometry.Metric.metricDistance P.metric x y + c₀ := by
+      ∀ x y : P.M, DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y ∧
+        DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y + c₀ := by
     intro s hs hKs x y
     obtain ⟨K, hK⟩ := hKs
     rcases hs.2.eq_or_lt with h | h
@@ -256,26 +256,26 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
       exact ⟨le_rfl, le_add_of_nonneg_right hc₀⟩
     · have hsub : Icc s 0 ⊆ Ioc (-Tstar) 0 := fun r hr => ⟨hs.1.trans_le hr.1, hr.2⟩
       have hbound : ∃ C : ℝ, ∀ r ∈ Icc s 0, ∀ z : P.M,
-          Tensor0SBundle.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
         refine ⟨100 ^ 2 * (max K 0) ^ 2, fun r hr z => ?_⟩
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
           (G r) z hdim (hcone r (hsub hr) z)
         have hR0 := metricScalarAt_nonnegative_of_curvatureOperator_nonnegative (G r) z
           (hcone r (hsub hr) z)
-        change Tensor0SBundle.normSq0S (G r) z 4 (metricRm04 (G r) z) ≤ _
+        change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G r) z 4 (metricRm04 (G r) z) ≤ _
         exact hnorm.trans (mul_le_mul_of_nonneg_left
           (pow_le_pow_left₀ hR0 ((hK r hr z).trans (le_max_left _ _)) 2) (by norm_num))
       have hd := ricciFlow_additive_distance_bound_of_terminal_scalar S hS
-        (by simp [ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
+        (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
         (fun r hr => hcomplete r (hsub hr)) hbound (fun r hr => hcone r (hsub hr)) hQ
         hterminal ⟨le_rfl, h.le⟩ x y
       rw [show S.metric 0 = P.metric from hG0] at hd
-      have hd' : 0 ≤ Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ∧
-          Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ≤
+      have hd' : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤
             (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) *
               (Real.sqrt (0 - s) - Real.sqrt (s - s)) := by
-        simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
-          show (3 : ℝ) - 1 = 2 by norm_num, Geometry.Metric.metricDistance] using hd
+        simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
+          show (3 : ℝ) - 1 = 2 by norm_num, DifferentialGeometry.Geometry.Neck.metricDistance] using hd
       have hcoeff : (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) ≤
           (20 / 3 : ℝ) * Real.sqrt (2 * Tstar * Q) :=
         mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
@@ -292,8 +292,8 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
   let _ : EMetricSpace P.M := P.emetricSpace
   have hfinite (x y : P.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top P.metric x y
   let _ : MetricSpace P.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : P.M) : dist x y = Geometry.Metric.metricDistance P.metric x y := rfl
-  have hedist : ∀ (s Dd : ℝ) (z x : P.M), Geometry.Metric.metricDistance (G s) z x < Dd →
+  have hdist (x y : P.M) : dist x y = DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y := rfl
+  have hedist : ∀ (s Dd : ℝ) (z x : P.M), DifferentialGeometry.Geometry.Neck.metricDistance (G s) z x < Dd →
       riemannianEDistOf (G s) z x < ENNReal.ofReal Dd := by
     intro s Dd z x hlt
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)]
@@ -305,7 +305,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
     · obtain ⟨R, _hR, hballR⟩ :=
         (isCompact_univ : IsCompact (univ : Set P.M)).isBounded.subset_closedBall_lt
           0 P.basepoint
-      have hdiam (x y : P.M) : Geometry.Metric.metricDistance P.metric x y ≤ 2 * R := by
+      have hdiam (x y : P.M) : DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ 2 * R := by
         have hx := hballR (mem_univ x)
         have hy := hballR (mem_univ y)
         rw [Metric.mem_closedBall] at hx hy
@@ -328,7 +328,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
         exact (hC' s ⟨hs.1, h⟩ z x hzQ hlt).trans (le_max_right _ _)
     · let _ : NoncompactSpace P.M := ⟨fun h => hcpt (isCompact_univ_iff.mp h)⟩
       obtain ⟨κ, hκ, hncκ⟩ := hnc
-      have hK0 : ∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤
+      have hK0 : ∀ x : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤
           100 ^ 2 * Q ^ 2 := by
         intro x
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
@@ -342,7 +342,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
         exact hcomplete 0 h0mem
       obtain ⟨Rf, Cf, hfarb⟩ := hfar (P := P) hcomplete0 hcone0 hκ hncκ hK0
         (heps.trans (min_le_right _ _)) hc₀ P.basepoint
-      have hescape : ∃ z : P.M, max Rf 0 < Geometry.Metric.metricDistance P.metric P.basepoint z := by
+      have hescape : ∃ z : P.M, max Rf 0 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint z := by
         by_contra! hbound
         have hball : (univ : Set P.M) ⊆
             riemannianClosedBallOf P.metric P.basepoint (max Rf 0) := by
@@ -353,9 +353,9 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
           (max Rf 0)).of_isClosed_subset isClosed_univ hball
         exact hcpt (isCompact_univ_iff.mp hcomp)
       obtain ⟨z, hz⟩ := hescape
-      have hzf : Rf < Geometry.Metric.metricDistance P.metric P.basepoint z :=
+      have hzf : Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint z :=
         (le_max_left _ _).trans_lt hz
-      set Dd := Geometry.Metric.metricDistance P.metric z P.basepoint + Rf + c₀ + 1 with hDd
+      set Dd := DifferentialGeometry.Geometry.Neck.metricDistance P.metric z P.basepoint + Rf + c₀ + 1 with hDd
       obtain ⟨C', hC'⟩ := hRP Cf Dd
       refine ⟨max Q (max Cf C'), le_max_left _ _, ?_⟩
       intro s hs hKs x
@@ -364,10 +364,10 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
         exact (hterminal x).trans (le_max_left _ _)
       · have herror := hdistance s hs hKs
         have hfs := hfarb (G s) (hcomplete s hs) (hcone s hs) (hW s hs) herror
-        by_cases hx : Rf < Geometry.Metric.metricDistance P.metric P.basepoint x
+        by_cases hx : Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint x
         · exact (hfs x hx).trans ((le_max_left _ _).trans (le_max_right _ _))
-        · have hRx : Geometry.Metric.metricDistance P.metric P.basepoint x ≤ Rf := le_of_not_gt hx
-          have hzx : Geometry.Metric.metricDistance (G s) z x < Dd := by
+        · have hRx : DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint x ≤ Rf := le_of_not_gt hx
+          have hzx : DifferentialGeometry.Geometry.Neck.metricDistance (G s) z x < Dd := by
             have htri := dist_triangle z P.basepoint x
             rw [hdist, hdist, hdist] at htri
             have hd := (herror z x).2
@@ -457,7 +457,7 @@ def windowFarAccuracy : ℝ :=
 theorem windowFarAccuracy_pos : 0 < windowFarAccuracy.{u} :=
   exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitness.{u}.choose_spec.1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 end
@@ -468,10 +468,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
@@ -482,14 +482,14 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_scalar_bound_far_of_neck_alternatives :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} [ConnectedSpace P.M]
       [NoncompactSpace P.M], RiemannianMetricComplete P.metric →
       (∀ x : P.M, metricAlgebraicCurvatureTensorAt P.metric x ∈
         algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {κ K : ℝ}, 0 < κ → MetricNoncollapsed P κ (Ioc 0 1) →
-      (∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
+      (∀ x : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
       ∀ {ε C q A : ℝ}, ε ≤ εfar → 0 ≤ A → ∀ p : P.M,
-      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M, RiemannianMetricComplete g →
+      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M, RiemannianMetricComplete g →
         (∀ x : P.M, metricAlgebraicCurvatureTensorAt g x ∈
           algebraicCurvatureOperatorNonnegativeCone) →
         (∀ x : P.M, q < metricScalarAt g x →
@@ -498,15 +498,15 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
             metricScalarAt g x ≤ C * metricScalarAt g w ∧
             riemannianEDistOf g x w < ENNReal.ofReal 2) ∨
           CompactSpace P.M) →
-        (∀ x y : P.M, Geometry.Metric.metricDistance P.metric x y ≤ Geometry.Metric.metricDistance g x y ∧
-          Geometry.Metric.metricDistance g x y ≤ Geometry.Metric.metricDistance P.metric x y + A) →
-        ∀ y : P.M, Rf < Geometry.Metric.metricDistance P.metric p y → metricScalarAt g y ≤ Cf := by
+        (∀ x y : P.M, DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance g x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y + A) →
+        ∀ y : P.M, Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p y → metricScalarAt g y ≤ Cf := by
   obtain ⟨eta0, heta0, hsep⟩ :=
     Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   refine ⟨eta0, heta0, ?_⟩
   intro P _ _ hcomplete0 hcone0 κ K hκ hnc hK ε C q A heps hA p
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hsecOf : ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M, (∀ x : P.M,
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hsecOf : ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M, (∀ x : P.M,
       metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g := fun g hc =>
     (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr fun x v w =>
@@ -515,7 +515,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   let _ : EMetricSpace P.M := P.emetricSpace
   have hfinite (x y : P.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top P.metric x y
   let _ : MetricSpace P.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : P.M) : dist x y = Geometry.Metric.metricDistance P.metric x y := rfl
+  have hdist (x y : P.M) : dist x y = DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y := rfl
   have hPc : MetricComplete P := hcomplete0.complete
   obtain ⟨r, hr, hball⟩ := exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
     hκ (le_max_right K 0) P hPc ‹_› hnc (fun x => (hK x).trans (le_max_left K 0))
@@ -537,7 +537,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
       mul_nonneg (by linarith) ((sq_nonneg _).trans (le_max_right _ _))
     linarith
   obtain ⟨v, nk, hRvlow, hyv⟩ : ∃ (v : P.M) (_ : Geometry.Neck.SpatialNeck g ε v),
-      Ry ≤ C2 * metricScalarAt g v ∧ Geometry.Metric.metricDistance g y v < 2 := by
+      Ry ≤ C2 * metricScalarAt g v ∧ DifferentialGeometry.Geometry.Neck.metricDistance g y v < 2 := by
     rcases hW y hqy with ⟨⟨nk⟩⟩ | ⟨w, ⟨nk⟩, hyw, hdw⟩ | hcpt
     · refine ⟨y, nk, ?_, ?_⟩
       · nlinarith
@@ -560,21 +560,21 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   have hyv0 : dist y v < 2 := by
     rw [hdist]
     exact (herror y v).1.trans_lt hyv
-  have hpv : max D0 r + 1 < Geometry.Metric.metricDistance P.metric p v := by
+  have hpv : max D0 r + 1 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     have htri := dist_triangle p v y
     rw [dist_comm v y] at htri
     rw [hdist, hdist] at htri
     linarith
-  have hD0v : D0 < Geometry.Metric.metricDistance P.metric p v := by
+  have hD0v : D0 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     linarith [le_max_left D0 r]
-  have hrv : r < Geometry.Metric.metricDistance P.metric p v := by
+  have hrv : r < DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v := by
     linarith [le_max_right D0 r]
-  have habs : ∀ x z : P.M, |Geometry.Metric.metricDistance g x z - Geometry.Metric.metricDistance P.metric x z| ≤ A := by
+  have habs : ∀ x z : P.M, |DifferentialGeometry.Geometry.Neck.metricDistance g x z - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x z| ≤ A := by
     intro x z
     rw [abs_of_nonneg (sub_nonneg.mpr (herror x z).1)]
     linarith [(herror x z).2]
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate g hg (hsecOf g hcone) ε v nk heps habs hD0v hC0v
-    (Geometry.Metric.metricDistance P.metric p v + r)
+    (DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v + r)
   have hdiamr : Cd / Real.sqrt Rv < r := by
     have hq : 0 < Rv := by linarith [sq_nonneg (Cd / r)]
     have hdiv : 0 ≤ Cd / r := div_nonneg hCd.le hr.le
@@ -599,14 +599,14 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   have hp : p ∈ (riemannianBallOf P.metric v r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change Geometry.Metric.metricDistance P.metric v p < r at hsmall
-    rw [show Geometry.Metric.metricDistance P.metric v p = Geometry.Metric.metricDistance P.metric p v from
-      by simp only [Geometry.Metric.metricDistance, riemannianEDistOf_comm]] at hsmall
+    change DifferentialGeometry.Geometry.Neck.metricDistance P.metric v p < r at hsmall
+    rw [show DifferentialGeometry.Geometry.Neck.metricDistance P.metric v p = DifferentialGeometry.Geometry.Neck.metricDistance P.metric p v from
+      by simp only [DifferentialGeometry.Geometry.Neck.metricDistance, riemannianEDistOf_comm]] at hsmall
     linarith
   have hz : z ∈ (riemannianBallOf P.metric v r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change Geometry.Metric.metricDistance P.metric v z < r at hsmall
+    change DifferentialGeometry.Geometry.Neck.metricDistance P.metric v z < r at hsmall
     have htri := dist_triangle p v z
     rw [hdist, hdist, hdist] at htri
     linarith
@@ -616,9 +616,9 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   exact hzcomp (hcomponent hz)
 
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
-      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M),
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} [ConnectedSpace P.M]
+      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M),
+      IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
       G 0 = P.metric →
       (∀ τ ∈ Ioc (-Tstar) 0, RiemannianMetricComplete (G τ)) →
       (∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M,
@@ -643,9 +643,9 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   obtain ⟨εF, hεF, hfar⟩ := exists_scalar_bound_far_of_neck_alternatives.{u}
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C q Ctime heps hW hderiv hRP
-  let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := G }
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  let D := Analysis.TimeInterval.RealTimeInterval.openClosed (-Tstar) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M) := { metric := G }
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨neg_lt_zero.mpr hT, le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀ : ℝ, ∀ x : P.M, metricScalarAt (G 0) x ≤ Q₀ := by
     by_cases hcpt0 : CompactSpace P.M
@@ -672,8 +672,8 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   have hc₀ : 0 ≤ c₀ := by positivity
   have hdistance : ∀ s ∈ Ioc (-Tstar) 0,
       (∃ K : ℝ, ∀ τ ∈ Icc s 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ K) →
-      ∀ x y : P.M, Geometry.Metric.metricDistance P.metric x y ≤ Geometry.Metric.metricDistance (G s) x y ∧
-        Geometry.Metric.metricDistance (G s) x y ≤ Geometry.Metric.metricDistance P.metric x y + c₀ := by
+      ∀ x y : P.M, DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y ∧
+        DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y + c₀ := by
     intro s hs hKs x y
     obtain ⟨K, hK⟩ := hKs
     rcases hs.2.eq_or_lt with h | h
@@ -682,26 +682,26 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
       exact ⟨le_rfl, le_add_of_nonneg_right hc₀⟩
     · have hsub : Icc s 0 ⊆ Ioc (-Tstar) 0 := fun r hr => ⟨hs.1.trans_le hr.1, hr.2⟩
       have hbound : ∃ C : ℝ, ∀ r ∈ Icc s 0, ∀ z : P.M,
-          Tensor0SBundle.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
         refine ⟨100 ^ 2 * (max K 0) ^ 2, fun r hr z => ?_⟩
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
           (G r) z hdim (hcone r (hsub hr) z)
         have hR0 := metricScalarAt_nonnegative_of_curvatureOperator_nonnegative (G r) z
           (hcone r (hsub hr) z)
-        change Tensor0SBundle.normSq0S (G r) z 4 (metricRm04 (G r) z) ≤ _
+        change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G r) z 4 (metricRm04 (G r) z) ≤ _
         exact hnorm.trans (mul_le_mul_of_nonneg_left
           (pow_le_pow_left₀ hR0 ((hK r hr z).trans (le_max_left _ _)) 2) (by norm_num))
       have hd := ricciFlow_additive_distance_bound_of_terminal_scalar S hS
-        (by simp [ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
+        (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
         (fun r hr => hcomplete r (hsub hr)) hbound (fun r hr => hcone r (hsub hr)) hQ
         hterminal ⟨le_rfl, h.le⟩ x y
       rw [show S.metric 0 = P.metric from hG0] at hd
-      have hd' : 0 ≤ Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ∧
-          Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ≤
+      have hd' : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance (G s) x y - DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤
             (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) *
               (Real.sqrt (0 - s) - Real.sqrt (s - s)) := by
-        simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
-          show (3 : ℝ) - 1 = 2 by norm_num, Geometry.Metric.metricDistance] using hd
+        simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
+          show (3 : ℝ) - 1 = 2 by norm_num, DifferentialGeometry.Geometry.Neck.metricDistance] using hd
       have hcoeff : (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) ≤
           (20 / 3 : ℝ) * Real.sqrt (2 * Tstar * Q) :=
         mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by nlinarith only [hs.1, hQ]))
@@ -718,8 +718,8 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   let _ : EMetricSpace P.M := P.emetricSpace
   have hfinite (x y : P.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top P.metric x y
   let _ : MetricSpace P.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : P.M) : dist x y = Geometry.Metric.metricDistance P.metric x y := rfl
-  have hedist : ∀ (s Dd : ℝ) (z x : P.M), Geometry.Metric.metricDistance (G s) z x < Dd →
+  have hdist (x y : P.M) : dist x y = DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y := rfl
+  have hedist : ∀ (s Dd : ℝ) (z x : P.M), DifferentialGeometry.Geometry.Neck.metricDistance (G s) z x < Dd →
       riemannianEDistOf (G s) z x < ENNReal.ofReal Dd := by
     intro s Dd z x hlt
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)]
@@ -731,7 +731,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
     · obtain ⟨R, _hR, hballR⟩ :=
         (isCompact_univ : IsCompact (univ : Set P.M)).isBounded.subset_closedBall_lt
           0 P.basepoint
-      have hdiam (x y : P.M) : Geometry.Metric.metricDistance P.metric x y ≤ 2 * R := by
+      have hdiam (x y : P.M) : DifferentialGeometry.Geometry.Neck.metricDistance P.metric x y ≤ 2 * R := by
         have hx := hballR (mem_univ x)
         have hy := hballR (mem_univ y)
         rw [Metric.mem_closedBall] at hx hy
@@ -754,7 +754,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         exact (hC' s ⟨hs.1, h⟩ z x hzQ hlt).trans (le_max_right _ _)
     · let _ : NoncompactSpace P.M := ⟨fun h => hcpt (isCompact_univ_iff.mp h)⟩
       obtain ⟨κ, hκ, hncκ⟩ := hnc
-      have hK0 : ∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤
+      have hK0 : ∀ x : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤
           100 ^ 2 * Q ^ 2 := by
         intro x
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
@@ -768,7 +768,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         exact hcomplete 0 h0mem
       obtain ⟨Rf, Cf, hfarb⟩ := hfar (P := P) hcomplete0 hcone0 hκ hncκ hK0
         (heps.trans (min_le_right _ _)) hc₀ P.basepoint
-      have hescape : ∃ z : P.M, max Rf 0 < Geometry.Metric.metricDistance P.metric P.basepoint z := by
+      have hescape : ∃ z : P.M, max Rf 0 < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint z := by
         by_contra! hbound
         have hball : (univ : Set P.M) ⊆
             riemannianClosedBallOf P.metric P.basepoint (max Rf 0) := by
@@ -779,9 +779,9 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
           (max Rf 0)).of_isClosed_subset isClosed_univ hball
         exact hcpt (isCompact_univ_iff.mp hcomp)
       obtain ⟨z, hz⟩ := hescape
-      have hzf : Rf < Geometry.Metric.metricDistance P.metric P.basepoint z :=
+      have hzf : Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint z :=
         (le_max_left _ _).trans_lt hz
-      set Dd := Geometry.Metric.metricDistance P.metric z P.basepoint + Rf + c₀ + 1 with hDd
+      set Dd := DifferentialGeometry.Geometry.Neck.metricDistance P.metric z P.basepoint + Rf + c₀ + 1 with hDd
       obtain ⟨C', hC'⟩ := hRP Cf Dd
       refine ⟨max Q (max Cf C'), le_max_left _ _, ?_⟩
       intro s hs hKs x
@@ -790,10 +790,10 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         exact (hterminal x).trans (le_max_left _ _)
       · have herror := hdistance s hs hKs
         have hfs := hfarb (G s) (hcomplete s hs) (hcone s hs) (hW s hs) herror
-        by_cases hx : Rf < Geometry.Metric.metricDistance P.metric P.basepoint x
+        by_cases hx : Rf < DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint x
         · exact (hfs x hx).trans ((le_max_left _ _).trans (le_max_right _ _))
-        · have hRx : Geometry.Metric.metricDistance P.metric P.basepoint x ≤ Rf := le_of_not_gt hx
-          have hzx : Geometry.Metric.metricDistance (G s) z x < Dd := by
+        · have hRx : DifferentialGeometry.Geometry.Neck.metricDistance P.metric P.basepoint x ≤ Rf := le_of_not_gt hx
+          have hzx : DifferentialGeometry.Geometry.Neck.metricDistance (G s) z x < Dd := by
             have htri := dist_triangle z P.basepoint x
             rw [hdist, hdist, hdist] at htri
             have hd := (herror z x).2
@@ -883,4 +883,4 @@ def windowNeckAccuracy : ℝ :=
 theorem windowNeckAccuracy_pos : 0 < windowNeckAccuracy.{u} :=
   exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives.{u}.choose_spec.1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

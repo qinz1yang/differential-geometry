@@ -71,9 +71,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {B : CompactSurface.{u}}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}}
 
 section Split
 
@@ -82,7 +82,7 @@ variable (D : BaseMorseData B)
 structure SplitData (i : Fin D.m) (x₀ : Ambient B) where
   e : letI := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
         x₀)).toChartedSpace
-      letI := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
+      letI := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.toChartedSpace
       slabSet (pieceFun D.f (slabOpens D i x₀)) (D.level i.castSucc) (D.level i.succ) ≃ₘ⟮𝓡∂ 2,
         𝓡∂ 2⟯ slabSet mobiusHeight 0 2
   he : ∀ x : slabSet (pieceFun D.f (slabOpens D i x₀)) (D.level i.castSucc) (D.level i.succ),
@@ -98,8 +98,8 @@ theorem nonempty_slabPiece_or_split (i : Fin D.m) (x₀ : Ambient B) (hx₀ : x�
       (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)
   · obtain ⟨p, hp, hpK⟩ := hcrit
     by_cases hidx : sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1
     · by_cases hdis : ¬ IsPreconnected (pieceFun D.f (slabOpens D i x₀) ⁻¹' {D.level i.castSucc}) ∨
           ¬ IsPreconnected (pieceFun D.f (slabOpens D i x₀) ⁻¹' {D.level i.succ})
       · exact Or.inl (nonempty_slabPiece_of_saddle D i hx₀ hp hidx hpK hdis)
@@ -136,7 +136,7 @@ theorem nonempty_slabPiece_or_split (i : Fin D.m) (x₀ : Ambient B) (hx₀ : x�
             Cs.toChartedSpace _ Dsh
           exact ⟨⟨@Diffeomorph.trans _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
             Cs.toChartedSpace _ _ Cp.toChartedSpace _ _
-            DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace _ DshInv e, he⟩⟩
+            DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.toChartedSpace _ DshInv e, he⟩⟩
     · exact Or.inl (nonempty_slabPiece_of_extremum D i hx₀ hp hidx hpK)
   · refine Or.inl (nonempty_slabPiece_of_regular D i hx₀ fun y hy hz =>
       hcrit ⟨ambientVal y, ?_, ?_⟩)
@@ -361,7 +361,7 @@ def SplitData.levelCircles {i : Fin D.m} {x₀ : Ambient B} (sd : SplitData D i 
     LevelCircles D i x₀ :=
   letI := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
     x₀)).toChartedSpace
-  letI := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
+  letI := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.toChartedSpace
   { k := 2
     lev := fun l => decide (l.val = 1)
     γ := fun l t => sd.e.symm (kCircle l t)
@@ -464,7 +464,7 @@ theorem coreLift_val (y₀ : D.core.Carrier) {z : B.Carrier} (h : D.level 0 ≤ 
   simp [coreLift, h]
 
 theorem contMDiffOn_coreLift (y₀ : D.core.Carrier) :
-    ContMDiffOn (SurfaceModel.model B.kind) (𝓡∂ 2) ∞ (coreLift D y₀) {z | D.level 0 < D.f z} := by
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (𝓡∂ 2) ∞ (coreLift D y₀) {z | D.level 0 < D.f z} := by
   refine (D.coreAtlas.contMDiffOn_iff_subtype_val _ _).mpr ?_
   exact contMDiffOn_id.congr fun z hz => coreLift_val D y₀ (le_of_lt hz)
 
@@ -472,7 +472,7 @@ def coreToSurfacePartialDiffeomorph {M E'' H'' : Type*} [NormedAddCommGroup E'']
     [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
     [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
     (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) :
-    PartialDiffeomorph I'' (SurfaceModel.model B.kind) M B.Carrier ∞ :=
+    PartialDiffeomorph I'' (Geometrization.GraphPresentation.SurfaceModel.model B.kind) M B.Carrier ∞ :=
   have hlift : ∀ y : D.core.Carrier, coreLift D y₀ y.val = y := fun y =>
     Subtype.ext (coreLift_val D y₀ y.2)
   have himg : ∀ z ∈ {z : B.Carrier | ∃ y : D.core.Carrier, y ∈ c.target ∧ y.val = z},
@@ -512,7 +512,7 @@ section HalfHyps
 variable (D : BaseMorseData B)
 
 private theorem halfCollar_hyps (i : Fin D.m) (x₀ : Ambient B)
-    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞} (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) {κ'' : ℝ} (hκ'' : 0 < κ'')
     {L : ℝ} (hcf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = L + κ'' * s) {ε : ℝ}
     (hLε : (L = D.level i.castSucc ∧ ε = 1) ∨ (L = D.level i.succ ∧ ε = -1))
@@ -548,18 +548,18 @@ variable {Y Z : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2)
   [IsManifold (𝓡∂ 2) ∞ Z]
 
 omit [IsManifold (𝓡∂ 2) ∞ Y] in
-private theorem isSmoothEmbedding_comp_of_localDiffeo {S' : CompactSurface.{u}}
+private theorem isSmoothEmbedding_comp_of_localDiffeo {S' : Geometrization.GraphPresentation.CompactSurface.{u}}
     (hS : S'.kind = .withBoundary) (ι₀ : S'.Carrier → Y)
-    (hι₀ : Manifold.IsSmoothEmbedding (SurfaceModel.model S'.kind) (𝓡∂ 2) ∞ ι₀)
+    (hι₀ : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model S'.kind) (𝓡∂ 2) ∞ ι₀)
     (G : Y → Z) (hG : Manifold.IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 2) ∞ G)
     {U : Set Y} (hU : IsOpen U) {V : Set Z} (hV : IsOpen V)
     (hGs : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ G U) (hGU : MapsTo G U V) (ψG : Z → Y)
     (hψGs : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ ψG V) (hψV : MapsTo ψG V U)
     (hψG : ∀ y ∈ U, ψG (G y) = y) (hGψ : ∀ z ∈ V, G (ψG z) = z)
     {W : Set Y} (hW : IsOpen W) (ψ : Y → S'.Carrier)
-    (hψ : ContMDiffOn (𝓡∂ 2) (SurfaceModel.model S'.kind) ∞ ψ W)
+    (hψ : ContMDiffOn (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model S'.kind) ∞ ψ W)
     (hψι : ∀ y ∈ W, ι₀ (ψ y) = y) (hcov : ∀ x, ι₀ x ∈ U ∨ ι₀ x ∈ W) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model S'.kind) (𝓡∂ 2) ∞ (G ∘ ι₀) := by
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model S'.kind) (𝓡∂ 2) ∞ (G ∘ ι₀) := by
   obtain ⟨⟨kind, Carrier, top, charts, smooth, t2, cpt, sc⟩, conn⟩ := S'
   subst hS
   refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_isImmersionAt fun x => ?_,
@@ -587,7 +587,7 @@ private theorem eq_lvlOf_of_level_eq (a b : ℝ) (hab : a < b) (l : Fin 2) (d : 
   cases d <;> fin_cases l <;> simp_all [sideCopy, hab.ne, Ne.symm hab.ne]
 
 theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i x₀)
-    (c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+    (c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞)
     (hcs : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1})
     (κl : Fin 2 → ℝ) (hκl : ∀ l, 0 < κl l) (hκD : ∀ l, κl l ≤ D.κ)
@@ -604,10 +604,10 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
       (ιQ : Q.surface.Carrier → D.core.Carrier)
       (cc : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ) D.core.Carrier ∞)
       (jc : Fin 3) (jl : Fin 2 → Fin 3),
-      Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind)
-        (SurfaceModel.model D.core.kind) ∞ ιM ∧
-      Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-        (SurfaceModel.model D.core.kind) ∞ ιQ ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind)
+        (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ ιM ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+        (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ ιQ ∧
       cc.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
       (∀ y ∈ cc.target, D.level i.castSucc + D.κ < D.f y.val ∧
         D.f y.val < D.level i.succ - D.κ) ∧
@@ -635,8 +635,8 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   have ha : D.level 0 ≤ D.level i.castSucc := D.level_strictMono.monotone (Fin.zero_le _)
   let Cp := pieceAtlas D.smooth hab hreg x₀
   let Cs := shiftAtlas Cp
-  let := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
-  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.isManifold
+  let := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.toChartedSpace
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlabAtlas.isManifold
   let := Cs.toChartedSpace
   have := Cs.isManifold
   let lc := sd.levelCircles
@@ -747,7 +747,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     exact ⟨t', by rw [hcolapp, hy', hxe]⟩
   obtain ⟨ιM₀, Q, ιQ₀, cK, jc, lv, hkind, hembM, hembQ, hcKs, hband, hKcov, hov, hMcol,
     ⟨σc, hσc⟩, hQlev, hlvinj, hbdry, W, hW, hWlev, ψ, hψ, hψι⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlab_split_quarter.{u} col hsrcC hlevC htgtC hcovC
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusSlab_split_quarter.{u} col hsrcC hlevC htgtC hcovC
   let z₀ : compSet D i x₀ := sd.e.symm (kCircle 0 1)
   let G : slabSet mobiusHeight 0 2 → D.core.Carrier := fun y =>
     pieceToCore D hab hreg x₀ ha (sd.e.symm y)
@@ -827,7 +827,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
       ((contMDiffOn_coreToPiece_shift D hab hreg x₀ z₀).mono inter_subset_left)
   have hMU : ∀ x, ιM₀ x ∈ U := fun x =>
     hbandInterior _ (hband (ιM₀ x) (Or.inr ⟨x, rfl⟩))
-  have hMemb : Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind)
+  have hMemb : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind)
       (𝓡∂ 2) ∞ (G ∘ ιM₀) :=
     isSmoothEmbedding_comp_of_localDiffeo (S' := mobiusBase.{u}.surface) rfl ιM₀ hembM G hG hUo
       hVo hGsm.contMDiffOn hGU ψG hψGs hψV hψG hGψ (W := ∅) isOpen_empty
@@ -845,7 +845,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
       · right
         by_contra h2
         exact h ⟨lt_of_le_of_ne hK.1 (Ne.symm h0), lt_of_le_of_ne hK.2 h2⟩
-  have hQemb : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
+  have hQemb : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
       (𝓡∂ 2) ∞ (G ∘ ιQ₀) :=
     isSmoothEmbedding_comp_of_localDiffeo (S' := Q.surface) hkind ιQ₀ hembQ G hG hUo
       hVo hGsm.contMDiffOn hGU ψG hψGs hψV hψG hGψ hW ψ hψ hψι hQcov
@@ -962,4 +962,4 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
 
 end SplitPieces
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -7,23 +7,21 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCa
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window)
 
 theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     (r k Aact rTerm : ℝ) (hr : 0 < r) (hk : 0 ≤ k)
     (hhalf : k ^ 2 ≤ r ^ 2 / 2)
@@ -33,7 +31,7 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
     (hseedBudget : 3 * r ≤ Aact)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (htrace : seedTrace.isRmControlled (hat := hSeedTime) r)
     (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
@@ -49,9 +47,9 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
         L ≤ Aact →
         ∀ c : (H.event i).RetainedBoundaryIndex,
           q ∉ (S c).window ''
-            {z : standardCapWindow D | ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (gamma : (j : H.StageInterval i.succ (H.activeStage t)) → ℝ → (H.stage j.val).Carrier)
-    (hC1 : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j))
+    (hC1 : ∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j))
     (hInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
       (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val k j.val))
     (hterminal : gamma ⟨H.activeStage t, hl, le_rfl⟩ 0 = x)
@@ -73,10 +71,10 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
       (H.event i).oldOutput z = gamma ⟨i.succ, le_rfl, hl⟩ k ∧
       (∀ c : (H.event i).RetainedBoundaryIndex,
         (H.event i).oldOutput O ∉ (S c).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+          {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) ∧
       (∀ c : (H.event i).RetainedBoundaryIndex,
         (H.event i).oldOutput z ∉ (S c).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) := by
+          {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) := by
   classical
   have hseedBefore : (aSeed : ℝ) < H.time i.succ := by
     rw [hSeedClock, ← hevent]
@@ -118,7 +116,7 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
       _ ≤ Aact := hseedBudget
   have hOoutside : ∀ c : (H.event i).RetainedBoundaryIndex,
       (H.event i).oldOutput O ∉ (S c).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10} := by
+        {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
     refine hEndpoint p (hseed.mono_radius H hrTerm hrTermLe) Lseed _ ?_ hseedSmall
     rw [hOout]
     exact hLseed
@@ -143,11 +141,11 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
     by_contra hnot
     obtain ⟨c, y, hy, hyq⟩ := exceptional_mem_inner_window
       (H.event i) S (records i).old_eq_retained hcanonical hnot
-    exact hqoutside c ⟨y, by change ‖y.val‖ ≤ StandardCap.transitionEnd + 10; linarith, hyq⟩
+    exact hqoutside c ⟨y, by change ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10; linarith, hyq⟩
   obtain ⟨z, hz⟩ := interior_subset hqInterior
   refine ⟨hfSeed, O, z, hOin, hOout, hz, hOoutside, ?_⟩
   intro c
   rw [hz]
   exact hqoutside c
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

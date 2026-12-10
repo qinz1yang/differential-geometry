@@ -15,11 +15,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -154,7 +154,7 @@ theorem exists_boundary_common_pole_family (g : SmoothRiemannianMetric I M) (p :
   exact (boundaryInteriorAtlas_geodesicEquation_iff g (fun t => ρ (q.1, t)) q.2 hslice).mpr
     horig
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section BoundaryRayInitialAlive
 
@@ -162,20 +162,17 @@ set_option autoImplicit false
 
 noncomputable section
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 open Bundle Filter Manifold MeasureTheory Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -205,8 +202,8 @@ theorem boundaryCompleteFlow_radial_small
   have hcompleteE : CompleteSpace E := hcomplete.complete
   let : CompleteSpace E := hcompleteE
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨by intro x z; rfl⟩
-  let hEnorm : IsMetricNorm G := isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G
-  obtain ⟨r, hr, hradial⟩ := radial_riemannianEDist_eq_of_small
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm G := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G
+  obtain ⟨r, hr, hradial⟩ := Exponential.radial_riemannianEDist_eq_of_small
     (I := 𝓘(ℝ, E)) G hEnorm y
   refine ⟨r, hr, ?_⟩
   intro t ht htr
@@ -270,7 +267,7 @@ theorem boundaryOriginal_chartRadial_lowerBound
   have hGdist := hradial t ht.le htRadial
   exact le_antisymm (hupper t ht htBirth) (hGdist.symm.le.trans hchartLower)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

@@ -18,9 +18,9 @@ public import Mathlib.Topology.VectorBundle.Hom
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open Bundle
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -164,7 +164,7 @@ private theorem exists_compact_frame_bounds
   have hT : IsCompact T := hK.prod hS
   let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => G.inner x
   let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (I := 𝓘(ℝ, E)) (leviCivitaConnection G) x
-  have hB : Continuous B := (DifferentialGeometry.Geometry.Riemannian.contDiff_metric_inner G).continuous
+  have hB : Continuous B := (DifferentialGeometry.Geometry.Metric.Euclidean.contDiff_metric_inner G).continuous
   have hR : Continuous R := continuous_riemannOp_model G
   let f (p : E × (E × E)) := B p.1 p.2.1 (R p.1 p.2.1 p.2.2 p.2.2)
   let F (p : E × (E × E)) := max (Real.sqrt (B p.1 p.2.1 p.2.1))
@@ -198,12 +198,12 @@ private theorem exists_compact_frame_bounds
     have hplane : 0 < ‖u‖ ^ 2 * ‖v‖ ^ 2 - ⟪u, v⟫_ℝ ^ 2 := by rw [hu, hv, huv]; norm_num
     have hgram := bilinear_gram_pos_of_euclidean_gram_pos (B x) (G.symm x) (G.pos x) u v hplane
     have hs := hpos x hx u v (ne_of_gt hgram)
-    rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hs
+    rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hs
     have hnum := (div_pos_iff.mp hs).resolve_right (fun h => (not_lt_of_ge hgram.le) h.2)
     change 0 < G.inner x u (riemannOp (leviCivitaConnection G) x u v v)
     have hstd : metricRm04StandardAt (I := 𝓘(ℝ, E)) G x u v v u =
         G.inner x u (riemannOp (leviCivitaConnection G) x u v v) :=
-      metricRm04StandardAt_eq_inner_riemannOp (I := 𝓘(ℝ, E)) G x u v v u
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp (I := 𝓘(ℝ, E)) G x u v v u
     rw [← hstd]
     exact hnum.1
   by_cases hne : T.Nonempty
@@ -216,7 +216,7 @@ private theorem exists_compact_frame_bounds
     have hb : F (x, u, v) ≤ max 1 C :=
       (le_abs_self _).trans (hc.trans (le_max_right _ _))
     have hh : f p ≤ metricRm04StandardAt G x u v v u := by
-      rw [metricRm04StandardAt_eq_inner_riemannOp]
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
       exact hpmin hm
     exact ⟨hh, (le_max_left _ _).trans hb,
       (le_max_left _ _).trans ((le_max_right _ _).trans hb),
@@ -284,7 +284,7 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
     euclidean_gram_pos_of_bilinear_gram_ne_zero B u v hplane
   have hnum := sectionalCurvature_pos_of_pos_on_orthonormal A hA hunit hEuclid
   have hden := bilinear_gram_pos_of_euclidean_gram_pos B (g.symm x) (g.pos x) u v hEuclid
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
   exact div_pos hnum hden
 
 end DifferentialGeometry.Geometry.Curvature

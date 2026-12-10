@@ -11,13 +11,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
 universe u
 
@@ -48,11 +45,11 @@ theorem exists_uniform_injRadius_of_base_volume
         ENNReal.ofReal v ≤ riemannianVolumeMeasure _ X.M X.metric
           (riemannianBallOf X.metric X.basepoint r) →
         (∀ y ∈ riemannianBallOf X.metric X.basepoint (2 * S + r + 2),
-          Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4
             (metricRm04At X.metric y)) ≤ A) →
         ∀ x ∈ riemannianBallOf X.metric X.basepoint S, HasInjRadiusAt X x iota := by
-  exact Geometry.Riemannian.exists_uniform_injectivityRadius_of_base_ball_volume.{u}
+  exact CheegerGromov.Pointed.Bounds.exists_uniform_injectivityRadius_of_base_ball_volume.{u}
     n (by omega) hr hv hS hA
 
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

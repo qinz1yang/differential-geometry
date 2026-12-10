@@ -11,29 +11,20 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.B
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,7 +40,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem sharp_eq_slot0
     (g gm : SmoothRiemannianMetric I M) :
     sharpFlatEndoCc (I := I) g gm =
-      endoSlotZeroCcTensor (I := I) (M := M) g 0
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
         (metricComparisonEndomorphismField (I := I) (M := M) g gm) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -60,18 +51,18 @@ private theorem sharp_eq_slot0
   apply LinearMap.ext
   intro w
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g 0
+  rw [show (show TensorField.Tensor0SSpace 1 I x →L[ℝ] TensorField.Tensor0SSpace 1 I x from
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)).toSection x) om =
-      slotInsertEndoFib (I := I) (M := M) 1 0 x
+      TensorField.SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 1 0 x
         (metricComparisonEndomorphism (I := I) g gm x) om from rfl]
-  rw [cotangent_slot_apply (I := I) (M := M) x
+  rw [Tensor.CovGrad.OperatorField.Calculus.cotangent_slot_apply (I := I) (M := M) x
     (metricComparisonEndomorphism (I := I) g gm x) om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+  rw [show (show TensorField.Tensor0SSpace 1 I x →L[ℝ] TensorField.Tensor0SSpace 1 I x from
         (sharpFlatEndoCc (I := I) g gm).toSection x) om =
-      g0FlatCLM (I := I) g x
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x
         (inverseMetricSharpFib (I := I) gm x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
+  rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   rw [show cotangentToDual (I := I) om
       (metricComparisonEndomorphism (I := I) g gm x w) =
       gm.inner x (inverseMetricSharpFib (I := I) gm x om)
@@ -81,15 +72,15 @@ private theorem sharp_eq_slot0
       (metricComparisonEndomorphism (I := I) g gm x w)).symm]
   rw [show metricComparisonEndomorphism (I := I) g gm x w =
       inverseMetricSharpFib (I := I) gm x
-        (g0FlatCLM (I := I) g x w) by
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w) by
     rw [metricComparisonEndomorphism_apply]]
   rw [gm.symm x (inverseMetricSharpFib (I := I) gm x om)
     (inverseMetricSharpFib (I := I) gm x
-      (g0FlatCLM (I := I) g x w))]
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w))]
   rw [inverseMetricSharpFib_inner (I := I) gm x
-    (g0FlatCLM (I := I) g x w)
+    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x w)
     (inverseMetricSharpFib (I := I) gm x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+  rw [cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   rw [g.symm x w (inverseMetricSharpFib (I := I) gm x om)]
 
 theorem sharp_h2_low
@@ -105,7 +96,7 @@ theorem sharp_h2_low
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ),
       covariantJetNormSq (I := I) (M := M) g 2
           (sharpFlatEndoCc (I := I) g gm) ≤
@@ -115,19 +106,19 @@ theorem sharp_h2_low
   have hΛ₀0 : 0 ≤ Λ₀ :=
     mul_nonneg (Nat.cast_nonneg _) hδ₀0
   obtain ⟨Λ, Flow, hΛ, hFlow0, hFlow⟩ :=
-    sharpFlatEndoCc_lowOrder_jetL2_radiusFree
+    DeTurckVectorField.sharpFlatEndoCc_lowOrder_jetL2_radiusFree
       (I := I) (M := M) g
         (2 * Module.finrank ℝ E + 10) hδ₀ hΛ₀0
   refine ⟨Flow 2, hFlow0 2, ?_⟩
   intro gm P hP htie δ hδ_le hδ0 hδ
-  have hsymm : ccTensor02Symm (I := I) (M := M) g P = P :=
+  have hsymm : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g P = P :=
     ccTensor02Symm_eq_self (I := I) (M := M) g P hP
   have hsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (P.toSection x) ≤ Λ₀ ^ 2 := by
     intro x
     rw [← hsymm]
-    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
+    exact Analysis.FunctionalAnalysis.TensorField.riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
       (I := I) (M := M) g hδ₀0 P hδ_le hδ0 hδ x
   simpa only [covariantJetNormSq, Nat.reduceAdd] using
     (hFlow gm P htie hδ_le hδ0 hδ hsup).2 2 (by omega)
@@ -145,13 +136,13 @@ private theorem raise_rev
   intro x
   apply ContinuousLinearMap.ext
   intro v
-  apply (metricFlatMap (I := I) g x).injective
+  apply (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).injective
   ext w
-  rw [metricFlatMap_apply, metricFlatMap_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatMap_apply, DifferentialGeometry.Geometry.Metric.metricFlatMap_apply]
   rw [symmRaiseEndo_apply, inner_symmRaiseEndo]
   rw [show metricComparisonDifferenceEndomorphismField (I := I) gm g x =
-      metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
-  rw [inner_g1_metricComparisonDifferenceEndomorphism (I := I) gm g x v w]
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
+  rw [DifferentialGeometry.Geometry.Metric.inner_g1_metricComparisonDifferenceEndomorphism (I := I) gm g x v w]
   rw [htie x v w]
   ring
 
@@ -165,9 +156,9 @@ private theorem raise_cancel
   intro v
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
     metricComparisonEndomorphism_apply, metricComparisonEndomorphism_apply]
-  rw [g0FlatCLM_inverseMetricSharpFib (I := I) a x
-    (g0FlatCLM (I := I) b x v)]
-  rw [inverseMetricSharpFib_g0FlatCLM (I := I) b x v]
+  rw [DifferentialGeometry.Geometry.Metric.g0FlatCLM_inverseMetricSharpFib (I := I) a x
+    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) b x v)]
+  rw [DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM (I := I) b x v]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [SigmaCompactSpace M] in
@@ -254,7 +245,7 @@ private theorem raise_pair
 private noncomputable def perturb0
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 1 1 :=
-  endoSlotZeroCcTensor (I := I) (M := M) g 0
+  Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 0
     (symmRaiseEndo (I := I) (M := M) g T)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -270,9 +261,9 @@ private theorem sharp_pair
         g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) :
     sharpFlatEndoCc (I := I) g gT -
         sharpFlatEndoCc (I := I) g gU =
-      -ccOperatorFieldComp (I := I) (M := M) g 1 1 1
+      -OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 1
         (sharpFlatEndoCc (I := I) g gU)
-        (ccOperatorFieldComp (I := I) (M := M) g 1 1 1
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 1
           (perturb0 (I := I) (M := M) g (T - U))
           (sharpFlatEndoCc (I := I) g gT)) := by
   rw [sharp_eq_slot0 (I := I) (M := M) g gT,
@@ -283,10 +274,10 @@ private theorem sharp_pair
   intro x
   rw [SmoothCcTensor.toSection_neg]
   simp only [ContMDiffSection.coe_neg, Pi.neg_apply]
-  rw [operatorFieldComposition_toSection, operatorFieldComposition_toSection]
-  simp only [perturb0, slotInsertEndoCc_toSection,
+  rw [OperatorField.operatorFieldComposition_toSection, OperatorField.operatorFieldComposition_toSection]
+  simp only [perturb0, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection,
     metricComparisonEndomorphismField_apply]
-  rw [slotInsertFib_comp, slotInsertFib_comp]
+  rw [Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_comp, Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_comp]
   rw [ContMDiffSection.coe_sub, Pi.sub_apply]
   have hinv :
       metricComparisonDifferenceEndomorphismField (I := I) g gT x -
@@ -316,46 +307,46 @@ private theorem sharp_pair
       (-1 : ℝ) • ((metricComparisonEndomorphism (I := I) g gT x).comp
         ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
           (metricComparisonEndomorphism (I := I) g gU x))) by rw [neg_one_smul],
-    slotInsertEndoFib_smul_left, neg_one_smul]
+    TensorField.slotInsertEndoFib_smul_left, neg_one_smul]
   rw [ContinuousLinearMap.comp_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem perturb_h2_eq
     (g : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)
-    (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
+    (hD : Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D = D) :
     covariantJetNormSq (I := I) (M := M) g 2
         (perturb0 (I := I) (M := M) g D) =
       covariantJetNormSq (I := I) (M := M) g 2 D := by
   rw [show perturb0 (I := I) (M := M) g D =
-      cometricRaiseSlot0Field (I := I) (M := M) g 0
-        (domDomCongrSection (I := I) g
+      Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
           (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g D)) by
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) by
     simpa only [perturb0] using
       insert_symmRaise_eq (I := I) (M := M) g D]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 0
-          (domDomCongrSection (I := I) g
+        (Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g D))) =
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D))) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
           (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g D)) := by
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) := by
         unfold covariantJetNormSq
         apply Finset.sum_congr rfl
         intro q _
         rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
           (I := I) (M := M) g 0
-          (domDomCongrSection (I := I) g
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g D)) q]
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2
-          (ccTensor02Symm (I := I) (M := M) g D) :=
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D) :=
       covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
         (Equiv.swap (0 : Fin 2) 1)
-        (ccTensor02Symm (I := I) (M := M) g D)
+        (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g D)
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
 
 omit [CompactSpace M] in
@@ -374,7 +365,7 @@ private theorem app_h2_mul
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Phi : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g 2
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Phi W) ≤
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Phi W) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 Phi *
             covariantJetNormSq (I := I) (M := M) g 2 W := by
   obtain ⟨C0, hC0, happ⟩ :=
@@ -401,7 +392,7 @@ private theorem app_h2_mul
     (by exact le_of_eq hsW.symm)
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Phi W) ≤
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Phi W) ≤
       (C0 *
         Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Phi) *
         Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 W)) ^ 2 := by
@@ -431,17 +422,17 @@ theorem sharp_pair_h2
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
       covariantJetNormSq (I := I) (M := M) g 2
           (sharpFlatEndoCc (I := I) g gT -
             sharpFlatEndoCc (I := I) g gU) ≤
-        (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+        (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (T - U)‖) ^ 2 := by
   obtain ⟨Ks, hKs, hsharp⟩ :=
     sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
@@ -460,20 +451,20 @@ theorem sharp_pair_h2
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU hTHs hUHs
   let N : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+    ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   let X : SmoothCcTensor g 1 1 :=
-    ccOperatorFieldComp (I := I) (M := M) g 1 1 1
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 1
       (perturb0 (I := I) (M := M) g (T - U))
       (sharpFlatEndoCc (I := I) g gT)
   let Y : SmoothCcTensor g 1 1 :=
-    ccOperatorFieldComp (I := I) (M := M) g 1 1 1
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 1
       (sharpFlatEndoCc (I := I) g gU) X
   have hN : 0 ≤ N := norm_nonneg _
   have hT2 :
       covariantJetNormSq (I := I) (M := M) g 2 T ≤ Ch ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 T ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) T‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -485,7 +476,7 @@ theorem sharp_pair_h2
       covariantJetNormSq (I := I) (M := M) g 2 U ≤ Ch ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 U ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) U‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -516,8 +507,8 @@ theorem sharp_pair_h2
         dsimp only [S0]
         exact mul_le_mul_of_nonneg_left (add_le_add le_rfl hU2) hKs
   have hDsymm :
-      ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    rw [ccTensor02Symm_sub, ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
+      Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
+    rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_sub, ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
       ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
   have hD2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤
@@ -589,13 +580,13 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
       covariantJetNormSq (I := I) (M := M) g 2
           (sharpFlatEndoCc (I := I) g gT) ≤ S ^ 2 ∧
         covariantJetNormSq (I := I) (M := M) g 2
@@ -603,7 +594,7 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
         covariantJetNormSq (I := I) (M := M) g 2
           (sharpFlatEndoCc (I := I) g gT -
             sharpFlatEndoCc (I := I) g gU) ≤
-          (C * ‖ccTensorToHs (I := I) (M := M) g 2
+          (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) (T - U)‖) ^ 2 := by
   obtain ⟨ρs, Cs, hρs, hCs, hsharpPair⟩ :=
     sharp_pair_h2 (I := I) (M := M) hDim g hδ₀0 hδ₀
@@ -623,18 +614,18 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
   refine ⟨ρ, S, Cs, hρ, hS, hCs, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU hTHs hUHs
-  have hTHss : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hTHss : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ ρs := hTHs.trans (min_le_left _ _)
-  have hUHss : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hUHss : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ ρs := hUHs.trans (min_le_left _ _)
-  have hTHs1 : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hTHs1 : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ 1 := hTHs.trans (min_le_right _ _)
-  have hUHs1 : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hUHs1 : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ 1 := hUHs.trans (min_le_right _ _)
   have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ Ch ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 T ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) T‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
       _ ≤ (Ch * 1) ^ 2 :=
@@ -645,7 +636,7 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
   have hU2 : covariantJetNormSq (I := I) (M := M) g 2 U ≤ Ch ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 U ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) U‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
       _ ≤ (Ch * 1) ^ 2 :=
@@ -678,12 +669,12 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
   have hSD : covariantJetNormSq (I := I) (M := M) g 2
       (sharpFlatEndoCc (I := I) g gT -
         sharpFlatEndoCc (I := I) g gU) ≤
-      (Cs * ‖ccTensorToHs (I := I) (M := M) g 2
+      (Cs * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
         (2 : ℝ) (T - U)‖) ^ 2 := by
     exact hsharpPair gT gU T U hT hU hTtie hUtie
       hδT_le hδT0 hδT hδU_le hδU0 hδU hTHss hUHss
   exact ⟨hST, hSU, hSD⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 
 end

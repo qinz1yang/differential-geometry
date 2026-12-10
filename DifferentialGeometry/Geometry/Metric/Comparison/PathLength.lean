@@ -7,9 +7,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+
 
 open Bundle Manifold
 open scoped Manifold ContDiff ENNReal
@@ -204,6 +204,6 @@ theorem image_eball_subset_closedEBall_of_path_length_le
     _ ≤ K * ENNReal.ofReal r := by
       gcongr
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.Comparison

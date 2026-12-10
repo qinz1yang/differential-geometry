@@ -13,7 +13,7 @@ noncomputable section
 
 universe u v
 
-namespace DifferentialGeometry.Algebra.Group
+namespace DifferentialGeometry.Topology.VanKampen.Group
 
 def coprodLiftInl (G : Type u) (H : Type v) [Group G] [Group H] :
     Group.Abelianization G →* Group.Abelianization (Monoid.Coprod G H) :=
@@ -139,7 +139,7 @@ theorem abelianizationMulEquivProdOfCoprod (G : Type u) (H : Type v) [Group G] [
     Nonempty (Group.Abelianization K ≃* Group.Abelianization G × Group.Abelianization H) :=
   ⟨(MulEquiv.abelianizationCongr e).trans (abelianizationCoprodEquivProd G H)⟩
 
-end DifferentialGeometry.Algebra.Group
+end DifferentialGeometry.Topology.VanKampen.Group
 
 namespace DifferentialGeometry.Topology
 
@@ -149,7 +149,7 @@ theorem abelianization_fundamentalGroup_connectedSum
         (FundamentalGroup (connectedSum M N).Carrier (chosenPoint (connectedSum M N))) ≃*
       Group.Abelianization (FundamentalGroup M.Carrier (chosenPoint M)) ×
         Group.Abelianization (FundamentalGroup N.Carrier (chosenPoint N))) :=
-  DifferentialGeometry.Algebra.Group.abelianizationMulEquivProdOfCoprod
+  DifferentialGeometry.Topology.VanKampen.Group.abelianizationMulEquivProdOfCoprod
     (FundamentalGroup M.Carrier (chosenPoint M))
     (FundamentalGroup N.Carrier (chosenPoint N))
     (connectedSumBasedFreeProduct_of_orientedBallCharts M N).some

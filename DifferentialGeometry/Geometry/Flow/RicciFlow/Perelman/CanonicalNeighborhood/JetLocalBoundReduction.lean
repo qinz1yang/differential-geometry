@@ -9,12 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -24,40 +23,39 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_universal_mixed_jet_bound_of_harnackCollapse (a b : ℕ)
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
-    ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
-  obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
-  exact exists_universal_mixed_jet_bound_of_localCurvatureBound.{u} a b hround
-    (kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound hcollapse) hgap
+    (hcollapse : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) KappaSolutions.universalKappaConstant)
+    (hgap : KappaSolutions.AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) :
+    ∃ C : ℝ, 0 < C ∧ KappaSolutions.UniversalMixedJetBound.{u} a b C := by
+  obtain ⟨C₁, _, hround⟩ := KappaSolutions.exists_round_mixed_jet_bound.{u} a b
+  exact KappaSolutions.exists_universal_mixed_jet_bound_of_localCurvatureBound.{u} a b hround
+    (KappaSolutions.kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound hcollapse) hgap
 
 theorem exists_kappa_universal_derivatives_of_harnackCollapse (a b : ℕ)
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
+    (hcollapse : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) KappaSolutions.universalKappaConstant)
+    (hgap : KappaSolutions.AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
-        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-        ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C :=
-  exists_kappa_universal_derivatives_of_localCurvatureBound.{u} a b
-    (kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound hcollapse) hgap
+      ∀ P : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P 1 →
+        ∀ J : KappaSolutions.MixedCurvatureJet P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C :=
+  KappaSolutions.exists_kappa_universal_derivatives_of_localCurvatureBound.{u} a b
+    (KappaSolutions.kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound hcollapse) hgap
 
 theorem exists_ancientModelMixedBound_of_harnackCollapse (a b : ℕ)
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
+    (hcollapse : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) KappaSolutions.universalKappaConstant)
+    (hgap : KappaSolutions.AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C := by
   obtain ⟨C, hC, hU⟩ :=
     exists_universal_mixed_jet_bound_of_harnackCollapse a b hcollapse hgap
   exact ⟨C, hC, ancientModelMixedBound_of_universalMixedJetBound a b hU⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology
@@ -92,20 +90,20 @@ theorem highCurvatureDerivativePullback_of_eta_le (a b : ℕ) {eta eta' : ℝ} (
   refine ⟨Q0, hQ0, fun x t ht hQ y hy => hmain x t ht hQ y ?_⟩
   have hQpos : 0 < S.scalar t x := lt_of_lt_of_le hQ0 hQ
   have hroot : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.2 hQpos
-  exact DifferentialGeometry.riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
+  exact DifferentialGeometry.riemannianBallOf_mono (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x
     (div_le_div_of_nonneg_right heta hroot.le) hy
 
 theorem highCurvatureModelReduction_of_harnackCollapse (a b : ℕ)
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
+    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
     (hpb : HighCurvatureDerivativePullback.{u} a b eta) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ HighCurvatureModelReduction.{u} a b C eta := by
   obtain ⟨C, hC, hM⟩ := exists_ancientModelMixedBound_of_harnackCollapse a b hcollapse hgap
   exact ⟨C, eta, hC, heta, highCurvatureModelReduction_of_derivativePullback a b hM hpb⟩
 
 theorem exists_jetLocalBound_of_harnackCollapse (a b : ℕ)
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
+    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
     (hpb : HighCurvatureDerivativePullback.{u} a b eta) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ JetLocalBound.{u} a b C eta := by
   obtain ⟨C, eta', hC, heta', hred⟩ :=
@@ -113,33 +111,33 @@ theorem exists_jetLocalBound_of_harnackCollapse (a b : ℕ)
   exact high_curvature_derivatives_of_modelReduction a b hC heta' hred
 
 theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
-    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
+    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C :=
   exists_ancientModelMixedBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap
 
 theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
-    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
+    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant)
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)) {eta : ℝ} (heta : 0 < eta)
     (hpb : HighCurvatureDerivativePullback.{u} a b eta) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ JetLocalBound.{u} a b C eta :=
   exists_jetLocalBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
 
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
-      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+      [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] (T : ℝ)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     HighCurvatureDerivativePullback.{u} a b eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
-  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar (D := (RealTimeInterval.closedOpen 0 T hT)) S
+  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar (D := (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) S
     (hneg M T S)
   exact ⟨Q0, hQ0, fun x t ht hQ y hy => by
     obtain ⟨hpos, kappa, P, hP, hbase, hle⟩ := hmain x t ht hQ y hy
@@ -147,9 +145,9 @@ theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta :
 
 theorem highCurvatureModelReduction_of_scalar_nonpositive (a b : ℕ) {C eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
-      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+      [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] (T : ℝ)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     HighCurvatureModelReduction.{u} a b C eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
@@ -158,9 +156,9 @@ theorem highCurvatureModelReduction_of_scalar_nonpositive (a b : ℕ) {C eta : �
 
 theorem jetLocalBound_of_scalar_nonpositive (a b : ℕ) {C eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
-      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+      [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] (T : ℝ)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     JetLocalBound.{u} a b C eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _

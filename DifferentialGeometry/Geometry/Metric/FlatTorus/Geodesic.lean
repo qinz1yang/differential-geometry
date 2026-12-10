@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.FlatTorus
@@ -56,7 +56,7 @@ theorem isGeodesic_torPi_line (Λ : DifferentialGeometry.FlatTorus.LatticePeriod
     have hsm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) ∞
         (fun t : ℝ => x + t • (Real.sqrt c • v)) := by
       exact (contDiff_const.add (contDiff_id.smul contDiff_const)).contMDiff
-    have h := isGeodesic_map_of_pullbackMetric_eq_const_mul (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
+    have h := DifferentialGeometry.Geometry.Geodesic.Naturality.isGeodesic_map_of_pullbackMetric_eq_const_mul (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
       (F := id) hid (euclideanMetric (E := E3))
       (scaleMetric c hc (euclideanMetric (E := E3))) hc hmetric
       (γ := fun t : ℝ => x + t • (Real.sqrt c • v)) hsm
@@ -80,7 +80,7 @@ theorem isGeodesic_torPi_line (Λ : DifferentialGeometry.FlatTorus.LatticePeriod
     apply congrArg (fun r : ℝ => c * r)
     rw [← localPullMetric_inner (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ)
       (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ), DifferentialGeometry.FlatTorus.torMetric_localPull]
-  have h := geoOn_map_localIso (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
+  have h := DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.geoOn_map_localIso (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
     (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (DifferentialGeometry.FlatTorus.torMetric Λ))
     (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
     isOpen_univ

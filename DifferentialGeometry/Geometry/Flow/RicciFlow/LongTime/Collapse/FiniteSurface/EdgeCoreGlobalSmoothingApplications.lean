@@ -13,14 +13,14 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
 open DifferentialGeometry.Topology DifferentialGeometry.Manifold.RegularLevel
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -44,7 +44,7 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
         (∀ x, |Δ * F x - Δ * dist x z₀| < μ * Δ) ∧
         (∀ x, Δ * Analysis.edgeModelCore F x =
           Δ * DifferentialGeometry.Analysis.edgeSublevelProfile (Δ * F x / Δ)) ∧
-        Nonempty (ClosedCell 2 ≃ₜ {x : edgeModelCylinder z₀ Δ //
+        Nonempty (ClosedCell 2 ≃ₜ {x : Collapse.edgeModelCylinder z₀ Δ //
           (((x : ℝ × Z).1, Δ * Analysis.edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
           0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * Analysis.edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).2}) := by
   obtain ⟨δ₀, hδ₀, hrow⟩ := finiteSurface_edge_model_core_global o k hr hnorm hK hε hε1
@@ -59,12 +59,12 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
     rfl
   · rw [← hEq]
     let _ := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
-      (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
-      (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
-      (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
-      (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-    obtain ⟨φ⟩ := (edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
+      (Collapse.edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
+      (Collapse.edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
+      (Collapse.edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
+      (Collapse.edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
+    obtain ⟨φ⟩ := (Collapse.edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
       hW hW9 hh h4 hb hrange hΔ).1
     exact ⟨φ.toHomeomorph⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

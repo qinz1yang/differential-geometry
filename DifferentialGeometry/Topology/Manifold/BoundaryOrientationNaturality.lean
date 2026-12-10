@@ -9,11 +9,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u

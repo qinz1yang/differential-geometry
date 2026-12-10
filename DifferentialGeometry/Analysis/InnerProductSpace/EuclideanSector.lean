@@ -12,7 +12,7 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
-namespace DifferentialGeometry.Toponogov
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
 
@@ -131,4 +131,4 @@ theorem exists_euclideanSector_interpolation {A B : ℝ} (hA : 0 ≤ A) (hB : 0 
         rw [InnerProductGeometry.angle_smul_left_of_pos _ _ hradius]
         exact angle_unitRay_add hB hB_pi
 
-end DifferentialGeometry.Toponogov
+end DifferentialGeometry.Analysis.InnerProductSpace

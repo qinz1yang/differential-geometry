@@ -12,12 +12,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem embeddedSlice_inclusion_isRiemannianIsometricImmersion
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -46,6 +46,6 @@ theorem embeddedSlice_inclusion_isRiemannianIsometricImmersion
   intro p u v
   exact (inducedSliceMetric_inner g hS p u v).symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

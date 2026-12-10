@@ -13,12 +13,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -97,7 +96,7 @@ theorem scalar_hess_graph
       ∫ x, Hess x ∂μ =
         (∫ x, LapSq x ∂μ) - ∫ x, Ric x ∂μ := by
     simpa only [Hess, LapSq, Ric, fMap, μ] using
-      integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad (I := I) g hf
+      Bochner.integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad (I := I) g hf
   have hRic_lower : ∀ x : M, -C * Grad x ≤ Ric x := by
     intro x
     have hx := hRic x (gradFun (I := I) g f x)
@@ -121,8 +120,8 @@ theorem scalar_hess_graph
   rw [hbalance]
   linarith
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic
 
 end

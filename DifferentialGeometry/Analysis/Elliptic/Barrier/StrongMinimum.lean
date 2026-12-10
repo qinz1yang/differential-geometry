@@ -16,10 +16,8 @@ noncomputable section
 open Bundle Filter Manifold Set Topology
 open scoped ENNReal Manifold NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Barrier
 
-open DifferentialGeometry.Analysis.Laplacian.DistributionalSupersolution
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Operator
 
@@ -37,9 +35,9 @@ theorem eq_zero_of_isLaplacianLE_of_nonneg_of_eq_zero
     (g : SmoothRiemannianMetric I M) (hd : 2 < Module.finrank ℝ E)
     {u : M → ℝ} (hu : Continuous u) (hnonneg : ∀ x, 0 ≤ u x)
     (hloc : ∀ α : M, ∃ r : ℝ, 0 < r ∧
-      DeGiorgi.MemW1p 2 (Chart.chartPushedRaw (I := I) (M := M) α u)
+      DeGiorgi.MemW1p 2 (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u)
         (Metric.ball (toEuclidean (E := E) (extChartAt I α α)) r))
-    (hlap : IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) Set.univ)
+    (hlap : WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) Set.univ)
     (x₀ : M) (hzero : u x₀ = 0) : ∀ x, u x = 0 := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -56,7 +54,7 @@ theorem eq_zero_of_isLaplacianLE_of_nonneg_of_eq_zero
     let c : EuclN :=
       toEuclidean (E := E) (extChartAt I alpha alpha)
     let uE : EuclN → ℝ :=
-      Chart.chartPushedRaw (I := I) (M := M) alpha u
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) alpha u
     have hc_target :
         c ∈ Chart.chartTargetEuclid (I := I) (M := M) alpha := by
       refine ⟨extChartAt I alpha alpha,
@@ -103,22 +101,22 @@ theorem eq_zero_of_isLaplacianLE_of_nonneg_of_eq_zero
               ((toEuclidean (E := E)).symm y)))
           (Metric.ball c R) :=
         hu.comp_continuousOn'
-          ((Chart.continuousOn_symm_toEuclideanSymm
+          ((Integration.Measure.Chart.continuousOn_symm_toEuclideanSymm
             (I := I) (M := M) alpha).mono hball_target)
       refine ContinuousOn.congr hcomp ?_
       intro y hy
-      change Chart.chartPushedRaw (I := I) (M := M) alpha u y = _
-      exact Chart.chartPushedRaw_apply_of_mem
+      change Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) alpha u y = _
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) alpha u (hball_target hy)
     have huE_nonneg : ∀ y ∈ Metric.ball c R, 0 ≤ uE y := by
       intro y hy
       dsimp only [uE]
-      rw [Chart.chartPushedRaw_apply_of_mem
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) alpha u (hball_target hy)]
       exact hnonneg _
     have hc_zero : uE c = 0 := by
       dsimp only [uE]
-      rw [Chart.chartPushedRaw_apply_of_mem
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) alpha u hc_target]
       simpa only [c, (toEuclidean (E := E)).symm_apply_apply,
         (extChartAt I alpha).left_inv
@@ -166,7 +164,7 @@ theorem eq_zero_of_isLaplacianLE_of_nonneg_of_eq_zero
     have hz_eval :
         uE z = u ((extChartAt I alpha).symm
           ((toEuclidean (E := E)).symm z)) := by
-      exact Chart.chartPushedRaw_apply_of_mem
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) alpha u hz_target
     have hz_zero : uE z = 0 := by
       simpa only using huE_zero hz_ball
@@ -184,7 +182,7 @@ theorem eq_zero_of_isLaplacianLE_of_nonneg_of_eq_zero
     exact Set.mem_univ x
   simpa only [Z, Set.mem_ofPred_eq] using hxZ
 
-end DifferentialGeometry.Analysis.Laplacian
+end DifferentialGeometry.Analysis.Elliptic.Barrier
 
 end
 
@@ -216,7 +214,7 @@ private theorem gradient_affine_local (g : SmoothRiemannianMetric I M) (f : M �
   rw [zero_add]
   exact gradientFun_const_smul g c hy
 
-private theorem affine_sub_local (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+private theorem affine_sub_local (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x) (u : ℝ → M → ℝ)
     (t : ℝ) (x : M) (A b : ℝ) (huniq : UniqueDiffWithinAt ℝ (Icc 0 T) t)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -244,14 +242,14 @@ private theorem affine_sub_local (G : MetricConnectionFamily (I := I) (M := M) �
   have hadd := parabolic_add_local G T X (fun s _ => A + b * s) (fun s y => (-1 : ℝ) * u s y)
     t x haff.differentiableWithinAt (hu_time.const_mul (-1)) haffspace hnegspace haffgrad hneggrad
   have hp : parabolicOperatorWithDrift G T X (fun s _ => A + b * s) t x = b := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
     rw [haff.derivWithin huniq, laplacian_const]
-    simp only [driftTerm, gradientAt, gradientFun_const, map_zero, zero_add, sub_zero]
+    simp only [Family.driftTerm, Family.gradientAt, gradientFun_const, map_zero, zero_add, sub_zero]
   rw [hp, hneg] at hadd
   simpa only [neg_one_mul, zero_mul, add_zero, sub_eq_add_neg] using hadd
 
 theorem scalar_linear_reaction_bound_support [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (X : ℝ → (x : M) → TangentSpace I x) (u : ℝ → M → ℝ)
     (K : Set M) (hK : IsCompact K) (a b A : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hA : 0 ≤ A)
     (hcont : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ K))

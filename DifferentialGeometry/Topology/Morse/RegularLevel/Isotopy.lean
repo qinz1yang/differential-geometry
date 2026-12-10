@@ -7,7 +7,7 @@ public section
 
 namespace DifferentialGeometry.Topology.Morse
 
-open _root_.Manifold Set Filter DifferentialGeometry.Analysis.ODE
+open _root_.Manifold Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology Filter
 
 noncomputable section

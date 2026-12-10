@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 

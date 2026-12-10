@@ -13,23 +13,22 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology
 
-namespace PiecewiseLinear
+namespace FundamentalGroup
 
 @[expose] def CarriesFundamentalGroupOnto {Y : Type*} [TopologicalSpace Y] (J T : Set Y) : Prop :=
   J ⊆ T ∧ ∀ (hJT : J ⊆ T) (b : J),
     Function.Surjective
       (FundamentalGroup.map (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)) b)
 
-end PiecewiseLinear
+end FundamentalGroup
 
-open PiecewiseLinear
 
 theorem carriesFundamentalGroupOnto_of_homeomorph_aux {Y Z : Type*}
     [TopologicalSpace Y] [TopologicalSpace Z] {J T : Set Y} {J' T' : Set Z}
     (hJT : J ⊆ T) (hJT' : J' ⊆ T') (Φ : T ≃ₜ T')
     (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : Z) ∈ J')
-    (hcarry : CarriesFundamentalGroupOnto J' T') :
-    CarriesFundamentalGroupOnto J T := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J' T') :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T := by
   have hto : ∀ y : J, ((Φ (inclusion hJT y) : T') : Z) ∈ J' :=
     fun y => (hΦ (inclusion hJT y)).1 y.2
   have hfrom : ∀ z : J', ((Φ.symm (inclusion hJT' z) : T) : Y) ∈ J := by
@@ -83,7 +82,7 @@ theorem carriesFundamentalGroupOnto_iff_of_homeomorph {Y Z : Type*}
     [TopologicalSpace Y] [TopologicalSpace Z] {J T : Set Y} {J' T' : Set Z}
     (hJT : J ⊆ T) (hJT' : J' ⊆ T') (Φ : T ≃ₜ T')
     (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : Z) ∈ J') :
-    CarriesFundamentalGroupOnto J T ↔ CarriesFundamentalGroupOnto J' T' := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T ↔ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J' T' := by
   constructor
   · intro h
     refine carriesFundamentalGroupOnto_of_homeomorph_aux hJT' hJT Φ.symm ?_ h

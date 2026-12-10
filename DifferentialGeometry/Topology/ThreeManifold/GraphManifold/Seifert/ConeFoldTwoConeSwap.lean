@@ -13,7 +13,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem outerBridge_neg_b (K y η w q : ℝ) :
     outerBridge K (-(3 / 2)) y η w q = -conj (outerBridge K (3 / 2) y η w q) := by
@@ -315,4 +315,4 @@ end Swap
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

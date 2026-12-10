@@ -30,9 +30,8 @@ public import DifferentialGeometry.Analysis.Order.Intervals
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -43,11 +42,11 @@ variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
   [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def curveShorteningLoopFamilyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b) (d : ℝ) (had : a < d)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
   letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
   ∃ window : ℝ, 0 < window ∧ window ≤ d - a ∧
     (∀ (c : CurveMap M) (hc : CurveMap.IsSolutionOn (I := I) c B.family.metric (Icc a d)),
@@ -84,7 +83,7 @@ theorem rfs_csf_family_dependence_of_familyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc a d))
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (H : curveShorteningLoopFamilyExtension (I := I) (M := M) B d had e) :
     letI := smoothImmersionTopology e
     ∃ U : Set (SmoothImmersion (I := I) (M := M)),
@@ -175,7 +174,7 @@ theorem rfs_csf_family_dependence_of_familyExtension
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem curveShorteningLoopFamilyExtension_of_isEmpty [IsEmpty M]
     (B : SmoothMetricWindow (I := I) (M := M) D a b) {d : ℝ} (had : a < d)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     curveShorteningLoopFamilyExtension (I := I) (M := M) B d had e := by
   refine ⟨(d - a) / 2, by linarith, by linarith, ?_, ?_⟩
   · intro c hc
@@ -183,4 +182,4 @@ theorem curveShorteningLoopFamilyExtension_of_isEmpty [IsEmpty M]
   · intro T hTa hTd c hc U hU sols hcont hsol hp
     exact (IsEmpty.false (c 0 0)).elim
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

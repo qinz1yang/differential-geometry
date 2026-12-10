@@ -200,7 +200,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_closedBal
     fun n => hL (σ n), fun n => hwK (σ n), hval.comp hσ.tendsto_atTop,
     fun j => (hder j).comp hσ.tendsto_atTop, hpoint, ?_⟩
   intro A hA
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     measurableSet_closedBall Subset.rfl hK A hA f (w ∘ σ)
     (fun n => (hwsmooth (σ n)).contDiffOn.of_le (by simp))
     (fun n x _ => hwK (σ n) x)
@@ -342,7 +342,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_subsets
       2 (volume.restrict S) :=
     MemLp.of_eval_piLp fun i => ((hf i).weakGrad_component_memLp j).mono_measure
       (Measure.restrict_mono_set volume (hSsub.trans hball))
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     hS hSsub hK A hA f v (fun n => (hv n).contDiffOn.of_le (by simp))
     (fun n x _ => hvK n x)
     (ae_mono (Measure.restrict_mono_set volume (hSsub.trans hball)) hfK) haeS

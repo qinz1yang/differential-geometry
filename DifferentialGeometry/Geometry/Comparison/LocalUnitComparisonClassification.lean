@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -122,4 +122,4 @@ theorem pointed_one_dimensional_classification_of_local_unit_comparison
   exact ⟨pointed_one_dimensional_model_of_local_unit_comparison hcurves hlocal hdim p,
     one_dimensional_model_types_pairwise⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

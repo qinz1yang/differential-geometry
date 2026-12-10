@@ -15,7 +15,7 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -113,7 +113,7 @@ theorem height_difference_model (hd3 : Module.finrank ℝ E = 3)
       e₁ e₂ he₁s he₂s he₁ he₂ hei₁ hei₂ hOo hO₁ hO₂ hsegment
   obtain ⟨hh₁, hh₂, hw, hrecon, -, hA, hbeta, hc, hpde⟩ := hdata
   let Lℓ : ℂ →ₗ[ℝ] E :=
-    { toFun := fun w => (chartModelBasis E).equivFunL.symm
+    { toFun := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
         (fun i => (2 : ℝ) * (w * chartComplexGradient (X a) X i a).re)
       map_add' := fun w w' => by
         rw [← map_add]

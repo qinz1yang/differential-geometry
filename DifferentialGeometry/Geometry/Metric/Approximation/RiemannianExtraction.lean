@@ -9,10 +9,9 @@ public section
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -105,4 +104,4 @@ theorem exists_pointed_limit_of_growing_sectional_lower_bound
     ring
   rwa [heq] at hcard
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

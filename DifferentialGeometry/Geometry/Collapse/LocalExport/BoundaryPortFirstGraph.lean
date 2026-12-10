@@ -19,14 +19,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -550,7 +549,7 @@ theorem globalBlockMap_close_blockModelGraph
     (c1 : BlockTag P P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {x : X}
     (hF : MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : BlockTag P P.zero => ℝ²))
+      𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P P.zero => ℝ²))
       (globalBlockMap P P.zero) x)
     (hx : x ∈ ball i (10 * ρ i)) (hxi : x ∈ ball i (200 * ρ i))
     (h8 : ‖circleCoord P i hi x‖ ≤ 8)

@@ -35,7 +35,7 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -320,4 +320,4 @@ theorem embeddedSlice_inclusion_range_mfderiv (hS : IsEmbeddedSlice I d S) (p : 
     change (D.equiv.symm (D.equiv ⟨Dc v, hv⟩) : E) = Dc v
     rw [D.equiv.symm_apply_apply]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

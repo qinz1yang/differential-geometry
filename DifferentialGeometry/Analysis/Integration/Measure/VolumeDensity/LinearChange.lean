@@ -11,9 +11,9 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold ContDiff Matrix
-open DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Coordinates
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,14 +24,14 @@ theorem chartDensity_eq_abs_det_mul_of_inner_eq
     (hx : x ∈ (chartAt H α).source)
     (L : TangentSpace I x →ₗ[ℝ] TangentSpace I x)
     (hL : ∀ v w, h.inner x v w = q.inner x (L v) (L w)) :
-    chartDensity h α x = |LinearMap.det L| * chartDensity q α x := by
+    Chart.chartDensity h α x = |LinearMap.det L| * Chart.chartDensity q α x := by
   classical
-  let b := chartBasisFamily (I := I) α hx
+  let b := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx
   let B : LinearMap.BilinForm ℝ (TangentSpace I x) := (q.inner x).toBilinForm
   let M := LinearMap.toMatrix b b L
   have hb (i : Fin (Module.finrank ℝ E)) :
-      b i = chartBasisVecFiber (I := I) α i x :=
-    chartBasisFamily_apply (I := I) α hx i
+      b i = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x :=
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx i
   have hq : chartGramMatrix q α x = LinearMap.BilinForm.toMatrix b B := by
     ext i j
     rw [LinearMap.BilinForm.toMatrix_apply, hb, hb]
@@ -47,6 +47,6 @@ theorem chartDensity_eq_abs_det_mul_of_inner_eq
       _ = M.transpose * chartGramMatrix q α x * M := by rw [hq]
   have hdet := Matrix.sqrt_det_eq_abs_det_mul_sqrt_det_of_mul_transpose
     (Q := chartGramMatrix q α x) (H := chartGramMatrix h α x) (L := M) hh
-  simpa only [chartDensity, M, LinearMap.det_toMatrix] using hdet
+  simpa only [Chart.chartDensity, M, LinearMap.det_toMatrix] using hdet
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity

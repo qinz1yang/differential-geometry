@@ -27,6 +27,9 @@ public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Topology.LevelSet
+
 public section
 
 set_option autoImplicit false
@@ -36,15 +39,15 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -352,4 +355,4 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
     rw [hbb]
     exact (edgeCoreLevel_eq hμ' hFr2 hs).symm
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

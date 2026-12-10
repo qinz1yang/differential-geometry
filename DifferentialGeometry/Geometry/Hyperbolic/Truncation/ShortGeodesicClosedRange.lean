@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -95,7 +95,7 @@ theorem isClosed_range_cuspMap (i : Fin T.count) : IsClosed (range (T.cuspMap i)
         exact hpi ⟨q, rfl⟩
       rcases q.2.2.eq_or_lt with h0 | hpos
       · have hq : q = (q.1, halfZero) :=
-          Prod.ext rfl (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord h0.symm)
+          Prod.ext rfl (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation.eq_halfZero_of_coord h0.symm)
         rw [hq]
         exact exists_nhds_disjoint_boundary T k i hki q.1
       · refine ⟨cuspW T k, (isOpen_cuspW T k).mem_nhds ⟨q, hpos, rfl⟩, ?_⟩
@@ -106,4 +106,4 @@ theorem isClosed_range_cuspMap (i : Fin T.count) : IsClosed (range (T.cuspMap i)
   obtain ⟨y, hy1, hy2⟩ := mem_closure_iff_nhds.mp hp V hVn
   exact Set.disjoint_left.mp hVd hy1 hy2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

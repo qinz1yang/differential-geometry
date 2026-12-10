@@ -13,12 +13,11 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Energy
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -131,7 +130,7 @@ theorem evolvingLocalizedDirichletEnergy_continuousOn
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
@@ -139,7 +138,7 @@ theorem evolvingLocalizedDirichletEnergy_continuousOn
       (fun p : ℝ × M => u p.1 p.2)) :
     ContinuousOn
       (evolvingLocalizedDirichletEnergy (I := I) (M := M) g cutoff u) K := by
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
       connection := fun s => leviCivitaConnection (I := I) (g s)
       metricCompatible := fun s => by
@@ -169,7 +168,7 @@ theorem evolvingCutoffGradientError_continuousOn
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
@@ -177,7 +176,7 @@ theorem evolvingCutoffGradientError_continuousOn
       (fun p : ℝ × M => u p.1 p.2)) :
     ContinuousOn
       (evolvingCutoffGradientError (I := I) (M := M) g cutoff u) K := by
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
       connection := fun s => leviCivitaConnection (I := I) (g s)
       metricCompatible := fun s => by
@@ -211,7 +210,7 @@ theorem evolvingCutoffGradientError_continuous
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
@@ -242,7 +241,7 @@ theorem intervalIntegral_evolvingCutoffGradientError_le_evolvingLocalizedL2Mass
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgrad : ∀ t ∈ Icc a b, ∀ x : M,
       (g t).inner x
@@ -295,7 +294,7 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcutoff_le : ∀ x : M, cutoff x ^ 2 ≤ outer x ^ 2)
     (hgrad : ∀ s ∈ Icc a t₁, ∀ x : M,
@@ -481,7 +480,7 @@ theorem deriv_evolvingLocalizedL2Mass_eq_deriv_localizedL2Mass_add_volume
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hu_t : Continuous (u t) :=
     (hu.comp (contMDiff_const.prodMk contMDiff_id)).continuous
@@ -717,7 +716,7 @@ private theorem caccioppoli_evolving_of_differential
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {weight dweight : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b)
@@ -820,7 +819,7 @@ theorem caccioppoli_evolving
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {weight dweight : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b)
@@ -874,7 +873,7 @@ theorem caccioppoli_evolving_of_subsolution
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {weight dweight : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b)
@@ -929,7 +928,7 @@ theorem caccioppoli_evolving_inner_energy_of_subsolution
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {weight dweight : ℝ → ℝ} {a t₀ t₁ A : ℝ}
     (hat₀ : a ≤ t₀) (ht₀t₁ : t₀ ≤ t₁)

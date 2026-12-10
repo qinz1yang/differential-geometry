@@ -13,10 +13,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation
 
 theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
@@ -24,8 +22,8 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (X M : Type*) [TopologicalSpace X] [ConnectedSpace X]
           [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
           (f : X → M), _root_.Topology.IsOpenEmbedding f →
           (∀ x ∈ range f, Nonempty (Geometry.Neck.SpatialNeck g eps x)) →
           ¬ IsCompact (connectedComponent p) →
@@ -34,7 +32,7 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
   obtain ⟨eta,heta,hexclude⟩ := Geometry.Neck.exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨eta,heta,?_⟩
   intro eps heps X M _ _ _ _ _ _ g p nk f hf hall hnoncompact S hS ⟨d⟩
-  let U := DifferentialGeometry.connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) p
+  let U := DifferentialGeometry.connectedComponentOpen (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) p
   let : LocallyConnectedSpace U := ChartedSpace.locallyConnectedSpace ThreeSpace U
   let : ConnectedSpace U := DifferentialGeometry.connectedComponentOpen_connectedSpace p
   let : NoncompactSpace U := ⟨by

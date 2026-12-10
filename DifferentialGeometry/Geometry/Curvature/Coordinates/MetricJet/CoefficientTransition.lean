@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 theorem fderiv_fderiv_eq_raisedKoszulOp_of_pullback {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ContinuousDualEquiv E] [FiniteDimensional ℝ E]
@@ -23,18 +23,18 @@ theorem fderiv_fderiv_eq_raisedKoszulOp_of_pullback {E : Type*} [NormedAddCommGr
     (hpull : ∀ y ∈ U, ∀ u v : E, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
     {y : E} (hy : y ∈ U) (X u : E) :
     fderiv ℝ (fderiv ℝ Φ) y X u =
-      fderiv ℝ Φ y (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) X u) -
-        MetricKoszul.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
+      fderiv ℝ Φ y (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) X u) -
+        Geodesic.Equation.MetricSpray.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
           (fderiv ℝ Φ y u) := by
   have hBco : IsCoercive (b y) := isCoercive_of_pullback hcco hΦUV hΦinv hpull y hy
   have hCco : IsCoercive (c (Φ y)) := hcco (Φ y) (hΦUV hy)
   have h' : fderiv ℝ (fderiv ℝ Φ) y X u =
-      fderiv ℝ Φ y (MetricKoszul.koszulVec hBco (fderiv ℝ b y) X u) -
-        MetricKoszul.koszulVec hCco (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X) (fderiv ℝ Φ y u) := by
+      fderiv ℝ Φ y (Geodesic.Equation.koszulVec hBco (fderiv ℝ b y) X u) -
+        Geodesic.Equation.koszulVec hCco (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X) (fderiv ℝ Φ y u) := by
     let _ : ContinuousDualEquiv E := IsCoercive.continuousDualEquivOfFiniteDimensional
-    simpa only [MetricKoszul.raisedKoszulOp_eq hBco, MetricKoszul.raisedKoszulOp_eq hCco] using
+    simpa only [Geodesic.Equation.raisedKoszulOp_eq hBco, Geodesic.Equation.raisedKoszulOp_eq hCco] using
       fderiv_fderiv_eq_raisedKoszulOp_of_pullback_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy X u
-  rw [MetricKoszul.raisedKoszulOp_eq hBco, MetricKoszul.raisedKoszulOp_eq hCco]
+  rw [Geodesic.Equation.raisedKoszulOp_eq hBco, Geodesic.Equation.raisedKoszulOp_eq hCco]
   exact h'
 
 private theorem bundleMapCovDeriv_pullback_apply {E : Type*} [NormedAddCommGroup E]
@@ -55,9 +55,9 @@ theorem bundleMapCovDeriv_raisedKoszulOp_of_pullback {E : Type*} [NormedAddCommG
     (hpull : ∀ y ∈ U, ∀ u v : E, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v)) :
     ∀ y ∈ U, ∀ X u : E,
       Geometry.Connection.bundleMapCovDeriv
-        (fun z => (MetricKoszul.raisedKoszulOp (b z) (fderiv ℝ b z) : E →L[ℝ] E →L[ℝ] E))
+        (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b z) (fderiv ℝ b z) : E →L[ℝ] E →L[ℝ] E))
         (Geometry.Connection.pullbackConnectionForm
-          (fun z => (MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
+          (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
         (fderiv ℝ Φ) y X u = 0 := by
   intro y hy X u
   rw [bundleMapCovDeriv_pullback_apply,
@@ -72,9 +72,9 @@ theorem coefficientRm04_transition {E : Type*} [NormedAddCommGroup E] [NormedSpa
     (hΦinv : ∀ y ∈ U, (fderiv ℝ Φ y).IsInvertible)
     (hpull : ∀ y ∈ U, ∀ u v : E, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
     {x : E} (hx : x ∈ U) (X Y Z W : E) :
-    coefficientRm04 b x X Y Z W =
-      coefficientRm04 c (Φ x) (fderiv ℝ Φ x X) (fderiv ℝ Φ x Y) (fderiv ℝ Φ x Z)
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W =
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c (Φ x) (fderiv ℝ Φ x X) (fderiv ℝ Φ x Y) (fderiv ℝ Φ x Z)
         (fderiv ℝ Φ x W) := by
   exact coefficientRm04_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hx X Y Z W
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

@@ -71,7 +71,7 @@ theorem boundaryless_manifold_of_subsingleton_model
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Homology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -84,22 +84,22 @@ variable (k : Type u) [Field k]
 include I
 
 theorem finiteHomologyType_of_subsingleton_model :
-    finiteHomologyType k (TopCat.of M) := by
+    Homology.finiteHomologyType k (TopCat.of M) := by
   let _ : DiscreteTopology M :=
     DifferentialGeometry.discrete_topology_of_subsingleton_model I
   let _ : Finite M :=
     DifferentialGeometry.finite_of_compact_subsingleton_model I
-  exact finiteHomologyType_of_finite_totallyDisconnected k
+  exact Homology.finiteHomologyType_of_finite_totallyDisconnected k
 
 theorem eulerChar_of_subsingleton_model :
-    eulerChar k (TopCat.of M) = Nat.card M := by
+    Homology.eulerChar k (TopCat.of M) = Nat.card M := by
   let _ : DiscreteTopology M :=
     DifferentialGeometry.discrete_topology_of_subsingleton_model I
   let _ : Finite M :=
     DifferentialGeometry.finite_of_compact_subsingleton_model I
-  exact eulerChar_of_finite_totallyDisconnected k
+  exact Homology.eulerChar_of_finite_totallyDisconnected k
 
-end DifferentialGeometry.Homology
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.VectorField
 
@@ -118,7 +118,7 @@ theorem sum_one_zeroSet_eq_eulerChar_of_subsingleton_model [CompactSpace M]
     DifferentialGeometry.finite_of_compact_subsingleton_model I
   have he : {x : M | V x = 0} ≃ M :=
     Equiv.subtypeUnivEquiv (fun x => Subsingleton.elim (α := E) _ _)
-  rw [DifferentialGeometry.Homology.eulerChar_of_subsingleton_model k I M]
+  rw [DifferentialGeometry.Topology.Manifold.eulerChar_of_subsingleton_model k I M]
   classical
   let _ : Fintype {x : M | V x = 0} := Fintype.ofFinite _
   rw [finsum_eq_sum_of_fintype]

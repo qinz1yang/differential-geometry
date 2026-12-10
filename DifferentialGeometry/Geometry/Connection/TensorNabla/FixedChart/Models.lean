@@ -5,14 +5,14 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnec
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -85,5 +85,5 @@ end SmoothVectorFieldRSNabla
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart

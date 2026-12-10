@@ -14,11 +14,11 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 def hopfLift (u : RoundThree) : ModelCoordinates :=
   hopfChartAmbient (arg (hopfAngleCoord 0 (u : EuclideanSpace ℝ (Fin 4))))
@@ -60,7 +60,7 @@ theorem hopfParam_hopfLift {u : RoundThree}
   Subtype.ext (hopfAmbient_hopfChartAmbient _ _ (hopfAngleCoord_arg_mem hu)
     (sum_sq_roundThree u))
 
-theorem ne_zero_of_mem_hopfChart_source {a : ℝ} {u : RoundThree} (hu : u ∈ (hopfChart a).source) :
+theorem ne_zero_of_mem_hopfChart_source {a : ℝ} {u : RoundThree} (hu : u ∈ (DifferentialGeometry.Geometry.hopfChart a).source) :
     (u : EuclideanSpace ℝ (Fin 4)) 0 ^ 2 + (u : EuclideanSpace ℝ (Fin 4)) 1 ^ 2 ≠ 0 := by
   rw [← normSq_hopfAngleCoord a]
   exact (normSq_pos.2 (slitPlane_ne_zero hu)).ne'
@@ -73,19 +73,19 @@ theorem ne_zero_hopfParam (x : ModelCoordinates) :
   exact h
 
 theorem hopfParam_mem_hopfChart_source (x : ModelCoordinates) :
-    hopfParam x ∈ (hopfChart (x 2)).source :=
-  (hopfChart (x 2)).map_target (show x ∈ (hopfChart (x 2)).target from
+    hopfParam x ∈ (DifferentialGeometry.Geometry.hopfChart (x 2)).source :=
+  (DifferentialGeometry.Geometry.hopfChart (x 2)).map_target (show x ∈ (DifferentialGeometry.Geometry.hopfChart (x 2)).target from
     ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩)
 
-theorem hopfChart_hopfParam (x : ModelCoordinates) : hopfChart (x 2) (hopfParam x) = x :=
-  (hopfChart (x 2)).right_inv (show x ∈ (hopfChart (x 2)).target from
+theorem hopfChart_hopfParam (x : ModelCoordinates) : DifferentialGeometry.Geometry.hopfChart (x 2) (hopfParam x) = x :=
+  (DifferentialGeometry.Geometry.hopfChart (x 2)).right_inv (show x ∈ (DifferentialGeometry.Geometry.hopfChart (x 2)).target from
     ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩)
 
 theorem isOpen_image_hopfParam {U : Set ModelCoordinates} (hU : IsOpen U) :
     IsOpen (hopfParam '' U) := by
   rw [isOpen_iff_forall_mem_open]
   rintro _ ⟨x, hx, rfl⟩
-  set e := hopfChart (x 2) with he
+  set e := DifferentialGeometry.Geometry.hopfChart (x 2) with he
   have hxt : x ∈ e.target := ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
   refine ⟨e.symm '' (U ∩ e.target), ?_, ?_, ⟨x, ⟨hx, hxt⟩, rfl⟩⟩
   · rintro _ ⟨y, hy, rfl⟩
@@ -149,18 +149,18 @@ theorem sphMap_hopfParam {G : ModelCoordinates → M}
 theorem sphMap_eq_of_mem_source {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
-    {a : ℝ} {u : RoundThree} (hu : u ∈ (hopfChart a).source) :
-    sphMap G u = G (hopfChart a u) := by
-  have h1 : hopfParam (hopfChart a u) = u := (hopfChart a).left_inv hu
+    {a : ℝ} {u : RoundThree} (hu : u ∈ (DifferentialGeometry.Geometry.hopfChart a).source) :
+    sphMap G u = G (DifferentialGeometry.Geometry.hopfChart a u) := by
+  have h1 : hopfParam (DifferentialGeometry.Geometry.hopfChart a u) = u := (DifferentialGeometry.Geometry.hopfChart a).left_inv hu
   conv_lhs => rw [← h1]
   exact sphMap_hopfParam hper _
 
 def sphDomain (Ω : Set ℂ) (hΩ : IsOpen Ω) : TopologicalSpace.Opens RoundThree :=
-  ⟨hopfParam '' (planeOf ⁻¹' Ω),
+  ⟨hopfParam '' (SolidTorus.planeOf ⁻¹' Ω),
     isOpen_image_hopfParam (hΩ.preimage DifferentialGeometry.Geometry.ScrewGroup.contDiff_planeOf.continuous)⟩
 
 theorem hopfParam_mem_sphDomain {Ω : Set ℂ} (hΩ : IsOpen Ω) {x : ModelCoordinates}
-    (hx : planeOf x ∈ Ω) : hopfParam x ∈ sphDomain Ω hΩ :=
+    (hx : SolidTorus.planeOf x ∈ Ω) : hopfParam x ∈ sphDomain Ω hΩ :=
   ⟨x, hx, rfl⟩
 
 variable [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -169,18 +169,18 @@ theorem isLocalDiffeomorphAt_sphMap {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
-    (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
+    (hG : ∀ x, SolidTorus.planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
     {u : RoundThree} (hu : u ∈ sphDomain Ω hΩ) :
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (sphMap G) u := by
   obtain ⟨x, hx, rfl⟩ := hu
-  set e := hopfChart (x 2) with he
+  set e := DifferentialGeometry.Geometry.hopfChart (x 2) with he
   have hs : hopfParam x ∈ e.source := hopfParam_mem_hopfChart_source x
   have hex : e (hopfParam x) = x := hopfChart_hopfParam x
   have h1 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (G ∘ e) (hopfParam x) :=
     IsLocalDiffeomorphAt.comp
       (hf := _root_.PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ e hs)
       (hg := by rw [hex]; exact hG x hx)
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ h1
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h1
   exact Filter.eventuallyEq_of_mem (e.open_source.mem_nhds hs)
     fun v hv => sphMap_eq_of_mem_source hper hv
 
@@ -188,7 +188,7 @@ theorem isLocalDiffeomorph_sphMap {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
-    (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x) :
+    (hG : ∀ x, SolidTorus.planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun p : sphDomain Ω hΩ => sphMap G p) :=
   isLocalDiffeomorph_restrict_open (sphDomain Ω hΩ)
     fun u => isLocalDiffeomorphAt_sphMap hper hΩ hG u.2
@@ -199,10 +199,10 @@ theorem foldRel_sphMap {G : ModelCoordinates → M}
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (γ : S3Lift) (σ : ModelCoordinates → ModelCoordinates)
     {U : Set ModelCoordinates} (hU : IsOpen U) {x : ModelCoordinates} (hx : x ∈ U)
-    (hUΩ : ∀ z ∈ U, planeOf z ∈ Ω) (hσΩ : ∀ z ∈ U, planeOf (σ z) ∈ Ω)
+    (hUΩ : ∀ z ∈ U, SolidTorus.planeOf z ∈ Ω) (hσΩ : ∀ z ∈ U, SolidTorus.planeOf (σ z) ∈ Ω)
     (hσ : ∀ z ∈ U, s3Diffeo γ (hopfParam z) = hopfParam (σ z))
     (hGσ : ∀ z ∈ U, G (σ z) = G z) :
-    FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam (σ x)) := by
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam (σ x)) := by
   refine ⟨s3Diffeo γ, s3Diffeo_isometry γ, hσ x hx, hopfParam '' U, isOpen_image_hopfParam hU,
     ⟨x, hx, rfl⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
@@ -223,16 +223,16 @@ def sphGeometry (G : ModelCoordinates → M)
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
-    (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
-    (hsurj : ∀ y : M, ∃ x, planeOf x ∈ Ω ∧ G x = y)
-    (hrel : ∀ x x' : ModelCoordinates, planeOf x ∈ Ω → planeOf x' ∈ Ω → G x = G x' →
-      FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam x')) :
+    (hG : ∀ x, SolidTorus.planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
+    (hsurj : ∀ y : M, ∃ x, SolidTorus.planeOf x ∈ Ω ∧ G x = y)
+    (hrel : ∀ x x' : ModelCoordinates, SolidTorus.planeOf x ∈ Ω → SolidTorus.planeOf x' ∈ Ω → G x = G x' →
+      ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam x')) :
     GeometricStructure (𝓡 3) M :=
   have hF := isLocalDiffeomorph_sphMap hper hΩ hG
   have hs : Function.Surjective (fun p : sphDomain Ω hΩ => sphMap G p) := fun y => by
     obtain ⟨x, hx, rfl⟩ := hsurj y
     exact ⟨⟨hopfParam x, hopfParam_mem_sphDomain hΩ hx⟩, sphMap_hopfParam hper x⟩
-  have hc := metricFiberCompatible_of_foldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) hF
+  have hc := ClosedTriangleGeometryRelation.metricFiberCompatible_of_foldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) hF
     (by
       rintro _ _ ⟨x, hx, rfl⟩ ⟨x', hx', rfl⟩ h
       rw [sphMap_hopfParam hper, sphMap_hopfParam hper] at h
@@ -246,15 +246,15 @@ theorem sphGeometry_model (G : ModelCoordinates → M)
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
-    (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
-    (hsurj : ∀ y : M, ∃ x, planeOf x ∈ Ω ∧ G x = y)
-    (hrel : ∀ x x' : ModelCoordinates, planeOf x ∈ Ω → planeOf x' ∈ Ω → G x = G x' →
-      FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam x')) :
+    (hG : ∀ x, SolidTorus.planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
+    (hsurj : ∀ y : M, ∃ x, SolidTorus.planeOf x ∈ Ω ∧ G x = y)
+    (hrel : ∀ x x' : ModelCoordinates, SolidTorus.planeOf x ∈ Ω → SolidTorus.planeOf x' ∈ Ω → G x = G x' →
+      ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain Ω hΩ) (sphMap G) (hopfParam x) (hopfParam x')) :
     (sphGeometry G hper hΩ hG hsurj hrel).model = .spherical :=
   rfl
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

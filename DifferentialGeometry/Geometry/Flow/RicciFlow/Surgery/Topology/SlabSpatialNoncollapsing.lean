@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -113,13 +113,13 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
         {qcan t' κ ρ₀ : ℝ},
-        Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
         G.DerivativeBoundBefore Ctime qcan t' →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t' → B.radius ≤ ρ₀ →
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t' → B.radius ≤ ρ₀ →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
-        ∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        ∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           a ≤ (τ : ℝ) - B.radius ^ 2 → (τ : ℝ) ≤ t' → c * B.radius ≤ ρ₀ →
           B.radius ≤ 1 → qcan * B.radius ^ 2 < 9 →
           B.IsSpatiallyKappaNoncollapsed (κ * c ^ 3) := by
@@ -145,7 +145,7 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
   have hcCp : c ≤ 1 / (18 * Cp) := (min_le_right _ _).trans (min_le_right _ _)
   refine ⟨c, hc0, hc1, ?_⟩
   intro P a s G qcan t' κ ρ₀ hpinch hder hpar τ B ha hτt hcρ hr1 hq hRm
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hr := B.radius_pos
   have hr2 : 0 < B.radius ^ 2 := by positivity
   have hτs : (τ : ℝ) < s := τ.2.2
@@ -167,9 +167,9 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
       linarith only [h, ha, hcr1]
     intro u hu x hx
     change (τ : ℝ) - (c * B.radius) ^ 2 ≤ u ∧ u ≤ (τ : ℝ) at hu
-    change (c * B.radius) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ 1
-    have hxB : x ∈ B.set := Perelman.FlowMetricBall.shrink_setAt B hc0 hc1 τ hx
-    have hsp := Perelman.scalar_le_of_spatial_rm B hRm hxB
+    change (c * B.radius) ^ 4 * RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x ≤ 1
+    have hxB : x ∈ B.set := RicciFlow.Noncollapsing.FlowMetricBall.shrink_setAt B hc0 hc1 τ hx
+    have hsp := RicciFlow.Perelman.scalar_le_of_spatial_rm B hRm hxB
     have h9 : ((3 : ℕ) : ℝ) ^ 2 = 9 := by norm_num
     rw [hdim, h9] at hsp
     have hy : G.flow.scalar (τ : ℝ) x ≤ 9 / B.radius ^ 2 := by
@@ -183,18 +183,18 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
     have hut : u ∈ Ico a s :=
       ⟨by linarith only [hu.1, ha, hcr1], lt_of_le_of_lt hu.2 hτs⟩
     have hpin :=
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+      RicciFlow.Surgery.Topology.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
         hPhi hpinch hdim hut x
     rw [← hCp] at hpin
     have h18 : 1 ≤ 18 / B.radius ^ 2 := by
       rw [le_div_iff₀ hr2]
       nlinarith only [hr, hr1]
     have hmax : max (G.flow.scalar u x) 1 ≤ 18 / B.radius ^ 2 := max_le hsc h18
-    have hsq : Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) ≤
+    have hsq : Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) ≤
         Cp * (18 / B.radius ^ 2) :=
       hpin.trans (mul_le_mul_of_nonneg_left hmax hCp0.le)
     have hkey : (c * B.radius) ^ 2 *
-        Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) ≤ 1 := by
+        Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) ≤ 1 := by
       have h1 : (c * B.radius) ^ 2 * (Cp * (18 / B.radius ^ 2)) = 18 * Cp * c ^ 2 := by
         field_simp
       have h2 : 18 * Cp * c ≤ 1 := by
@@ -206,28 +206,28 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
           _ ≤ 1 * c := mul_le_mul_of_nonneg_right h2 hc0.le
           _ = c := one_mul c
           _ ≤ 1 := hc1
-      calc (c * B.radius) ^ 2 * Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x)
+      calc (c * B.radius) ^ 2 * Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x)
           ≤ (c * B.radius) ^ 2 * (Cp * (18 / B.radius ^ 2)) :=
             mul_le_mul_of_nonneg_left hsq (sq_nonneg _)
         _ = 18 * Cp * c ^ 2 := h1
         _ ≤ 1 := h3
-    rcases le_or_gt 0 (Perelman.FlowMetricBall.rmNormSq G.flow u x) with hN | hN
+    rcases le_or_gt 0 (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) with hN | hN
     · have hNeq := Real.sq_sqrt hN
       have hnn : 0 ≤ (c * B.radius) ^ 2 *
-          Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) := by positivity
-      calc (c * B.radius) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x
+          Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) := by positivity
+      calc (c * B.radius) ^ 4 * RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x
           = (c * B.radius) ^ 4 *
-              Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) ^ 2 := by
+              Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) ^ 2 := by
             rw [hNeq]
         _ = ((c * B.radius) ^ 2 *
-              Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x)) ^ 2 := by ring
+              Real.sqrt (RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x)) ^ 2 := by ring
         _ ≤ 1 := pow_le_one₀ hnn hkey
-    · have : (c * B.radius) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ 0 :=
+    · have : (c * B.radius) ^ 4 * RicciFlow.Noncollapsing.FlowMetricBall.rmNormSq G.flow u x ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (by positivity) hN.le
       exact this.trans zero_le_one
   have hk := hpar τ (B.shrink c hc0) hτt hcρ hpar'
   have hvol : (B.shrink c hc0).volume ≤ B.volume :=
-    Perelman.FlowMetricBall.volume_mono (Perelman.FlowMetricBall.shrink_nested B hc0 hc1)
+    RicciFlow.Noncollapsing.FlowMetricBall.volume_mono (RicciFlow.Noncollapsing.FlowMetricBall.shrink_nested B hc0 hc1)
   refine ⟨mul_pos hk.1 (pow_pos hc0 3), ?_⟩
   have hk2 := hk.2
   rw [hdim] at hk2 ⊢
@@ -246,15 +246,15 @@ theorem exists_spatial_noncollapsing_on_window_of_parabolic_of_derivative_bound
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
         {qcan t' κ ρ₀ rho t₀ t₁ : ℝ},
-        Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi →
         G.DerivativeBoundBefore Ctime qcan t' →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t' → B.radius ≤ ρ₀ →
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t' → B.radius ≤ ρ₀ →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
         rho ≤ 1 → c * rho ≤ ρ₀ → qcan * rho ^ 2 < 9 → a ≤ t₀ - rho ^ 2 →
         t₁ ≤ t' →
-        ∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        ∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t₀ ≤ (τ : ℝ) → (τ : ℝ) ≤ t₁ → B.radius ≤ rho →
           B.IsSpatiallyKappaNoncollapsed (κ * c ^ 3) := by
   obtain ⟨c, hc0, hc1, hmain⟩ :=
@@ -271,4 +271,4 @@ theorem exists_spatial_noncollapsing_on_window_of_parabolic_of_derivative_bound
   refine hmain G hpinch hder hpar τ B (by linarith) (hτ₁.trans ht₁) ?_ (hrB.trans hrho1) hq0
   exact (mul_le_mul_of_nonneg_left hrB hc0.le).trans hcρ
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

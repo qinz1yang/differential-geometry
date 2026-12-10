@@ -16,7 +16,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -42,7 +41,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
 
 theorem gafCloud_preimage_ratio_two (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x) :
     ∀ x ∈ gafCloud L Z st, ∀ q, (gafStageQ L Z st).starProjection (cgpGlobalMap L Z q) = x →
       3 / 5 * ρ q ≤ ρ (sel x) ∧ ρ (sel x) ≤ 5 / 3 * ρ q := by
@@ -89,16 +88,16 @@ theorem gafCloud_preimage_ratio_two (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
 
 theorem gafStage_step_value (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
-    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
-    (Pst : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (ψ : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
+    (plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (Pst : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (ψ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
     {Ξ sg E : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10)
     (hPst : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
       ‖Pst z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * (sg * ρ (sel x)))
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (p : X)
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (p : X)
     (hloc : f p ∈ tsupport ψ →
       (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st)
     (hprior : ‖f p - cgpGlobalMap L Z p‖ ≤ E * ρ p) :
@@ -110,28 +109,28 @@ theorem gafStage_step_value (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
 
 theorem gafStage_step_deriv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
-    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
-    (Pst : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (ψ : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
+    (plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (Pst : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (ψ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
     {Ξ sg E bc Ld H₀ ν : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10)
     (hbc : 0 ≤ bc) (hLd : 0 ≤ Ld) (hH₀ : 0 ≤ H₀) (hν : 0 ≤ ν)
     (hPst : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
       ‖Pst z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * (sg * ρ (sel x)))
     (hPd : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
       DifferentiableAt ℝ Pst z ∧ ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ)
-    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (p : X)
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (p : X)
     (hloc : f p ∈ tsupport ψ →
       (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st)
     (hprior : ‖f p - cgpGlobalMap L Z p‖ ≤ E * ρ p)
-    (hf : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) f p)
+    (hf : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) f p)
     (hψd : f p ∈ tsupport ψ → DifferentiableAt ℝ ψ (f p) ∧ ‖fderiv ℝ ψ (f p)‖ ≤ bc / ρ p)
     (Nw : TangentSpace 𝓘(ℝ, E3) p → ℝ) (hN : ∀ w, 0 ≤ Nw w)
     (hfirst : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w‖ ≤ Ld * Nw w)
     (hnormal : (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st → ∀ w,
-      ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
+      ‖(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
           (plane ((gafStageQ L Z st).starProjection (cgpGlobalMap L Z p))).starProjection)
         ((gafStageQ L Z st).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w))‖ ≤
         ν * Nw w)

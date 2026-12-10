@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Connection.Hessian
 
 public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -19,8 +19,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,7 +44,7 @@ private theorem nabla0SFun_one_eval_smooth_slots
       (TangentSpace I : M -> Type _) := fun _ => Y
   have hpair : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin 1 => V a p)) x := by
-    have hEval := TensorMultilinear.contMDiff_tensor0SField_apply
+    have hEval := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := 1)
       α Ysec
     exact (by
@@ -55,23 +54,23 @@ private theorem nabla0SFun_one_eval_smooth_slots
     exact Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hVmodel : ∀ a : Fin 1,
       DifferentiableWithinAt Real
-        (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
+        (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
         (Set.range I) (extChartAt I x x) := by
     intro a
     exact
-      tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (V a) x Y.contMDiff.contMDiffAt
   have hcoord : ∀ a : Fin 1, ∀ i : Fin (Module.finrank Real E),
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M =>
           (Module.finBasis Real E).coord i
-            (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
+            (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
               (extChartAt I x p))) x := by
     intro a i
     exact
-      tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
+      Regularity.tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
         (I := I) (V a) x Y.contMDiff.contMDiffAt i
-  have h := Tensor0SBundle.nabla0SFun_eval_coordFrame_moving
+  have h := Regularity.nabla0SFun_eval_coordFrame_moving
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (s := 1) cov X V α x hpair hV hVmodel hcoord
   have hupdate (w : TangentSpace I x) :
@@ -220,7 +219,7 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     {x : M}
     (nabla2Du :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
       (leviCivitaConnection (I := I) g) duSec nablaDuSec x nabla2Du) :
@@ -266,7 +265,7 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
   have hright := nabla2OneFormRealizesAt_apply
     (I := I) cov duSec nablaDuSec x nabla2Du hnabla2 S Z Y
   have hs :=
-    DifferentialGeometry.Tensor.Coordinates.nabla0SFun_two_symm_of_symm
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.nabla0SFun_two_symm_of_symm
       (I := I) cov S nablaDuSec x hsymm Y Z
   rw [← hSx]
   rw [hleft, hright]

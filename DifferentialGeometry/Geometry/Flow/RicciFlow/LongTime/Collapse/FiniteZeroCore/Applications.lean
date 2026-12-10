@@ -12,19 +12,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 section Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,7 +47,7 @@ end Scale
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
 open DifferentialGeometry.Topology
 
@@ -67,17 +61,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [CompactSpace N] [ConnectedSpace N]
 
-theorem TransportedCarrier.exists_smooth_sectional_nonneg (hdim : Module.finrank ℝ E = 3)
+theorem exists_smooth_sectional_nonneg (hdim : Module.finrank ℝ E = 3)
     {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) (hr : 3 ≤ r) {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hsec : ∀ (x : N) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
     ∃ h : SmoothRiemannianMetric IX (TransportedCarrier F.toHomeomorph),
-      Riemannian.SectionalBoundedBelow h 0 := by
+      Comparison.SectionalBoundedBelow h 0 := by
   have hmr : (2 : WithTop ℕ∞) + 1 ≤ (r : WithTop ℕ∞) :=
     WithTop.coe_le_coe.mpr hr
-  exact MetricSmoothing.exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
-    hdim le_rfl (TransportedCarrier.metric F g hn hmr)
-    (TransportedCarrier.metric_sectionalCurvature_nonneg F g hn hmr hr le_rfl hn hsec)
+  exact DimensionThree.exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
+    hdim le_rfl (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hn hmr)
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric_sectionalCurvature_nonneg F g hn hmr hr le_rfl hn hsec)
 
 end Carrier
 
@@ -87,4 +81,4 @@ universe v
 
 end Classification
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore

@@ -14,9 +14,9 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
 
 local instance instChartedSpaceMixedSideDataAdapter : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
@@ -107,4 +107,4 @@ theorem exists_sideData_of_collarGerm (G : σ.SideDataGerm SD K a) :
     ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (σ.SideData SD K a δ₂) :=
   ⟨G.bound, mul_pos G.δ_star_pos (lt_min one_pos (lt_min (G.η_pos false) (G.η_pos true))), fun δ₂ hδ₂ hbound => ⟨sideDataOfCollarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

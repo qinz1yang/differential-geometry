@@ -14,9 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 

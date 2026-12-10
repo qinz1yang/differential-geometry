@@ -70,7 +70,7 @@ import all Mathlib.Topology.UniformSpace.Uniformizable
 noncomputable section
 
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Real
 
@@ -96,8 +96,8 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       let lm : ℝ := Real.sqrt ((1 - δ) * Real.exp (-(4 / 100)))
       let lp : ℝ := Real.sqrt (1 + δ)
       ∀ r : ℝ, 0 < r → r ≤ 1 / 100 →
-        lm ^ 3 * F (r / lp) ≤ (ballVolume g q r).toReal ∧
-          (ballVolume g q r).toReal ≤ lp ^ 3 * F (r / lm) := by
+        lm ^ 3 * F (r / lp) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g q r).toReal ∧
+          (DifferentialGeometry.Geometry.Measure.ballVolume g q r).toReal ≤ lp ^ 3 * F (r / lm) := by
   have hδ1 : δ < 1 := by linarith only [hδ]
   set m := Real.sqrt (1 - δ) with hm
   have hm2 : 1 / 2 ≤ m := Real.le_sqrt_of_sq_le (by nlinarith only [hδ])
@@ -237,9 +237,9 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   have hfin : IsFiniteMeasure (riemannianVolumeMeasure W.model W.Carrier g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := W.model) (M := W.Carrier) g
-  have hV : ballVolume g q r = riemannianVolumeMeasure W.model W.Carrier g
+  have hV : DifferentialGeometry.Geometry.Measure.ballVolume g q r = riemannianVolumeMeasure W.model W.Carrier g
       (riemannianBallOf g q r) := rfl
-  have hVtop : ballVolume g q r ≠ ⊤ := by rw [hV]; exact measure_ne_top _ _
+  have hVtop : DifferentialGeometry.Geometry.Measure.ballVolume g q r ≠ ⊤ := by rw [hV]; exact measure_ne_top _ _
   have hlow := (e.volume_transfer hδ0 hδ1 (hEm (r / lp))
     (hEd (r / lp) hrlp0 (by linarith only [hrlp, hr1]))).1
   have hup := (e.volume_transfer hδ0 hδ1 (hEm (r / lm))
@@ -254,7 +254,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
     (measurableSet_prod_of_borel (hEm (r / lm))) fun p hp => hp.1
   have hFtop : ∀ ρ, μ₀ (E ρ) ≠ ⊤ := fun ρ => halfEllipsoid_measure_ne_top gT x z₁ ρ
   constructor
-  · have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ ballVolume g q r := by
+  · have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g q r := by
       calc ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp))
           ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2) * Real.exp (-(4 / 100))) *
             μ₀ (E (r / lp)) :=
@@ -265,11 +265,11 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
         _ ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) * μH (E (r / lp)) :=
           mul_le_mul_of_nonneg_left hHlow zero_le
         _ ≤ riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' E (r / lp))) := hlow
-        _ ≤ ballVolume g q r := by rw [hV]; exact measure_mono hin1
+        _ ≤ DifferentialGeometry.Geometry.Measure.ballVolume g q r := by rw [hV]; exact measure_mono hin1
     have := ENNReal.toReal_mono hVtop hENN
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hlmpos.le 3)] at this
-  · have hENN : ballVolume g q r ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
-      calc ballVolume g q r
+  · have hENN : DifferentialGeometry.Geometry.Measure.ballVolume g q r ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
+      calc DifferentialGeometry.Geometry.Measure.ballVolume g q r
           ≤ riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' E (r / lm))) := by
             rw [hV]; exact measure_mono hin2
         _ ≤ ENNReal.ofReal ((1 + δ) ^ ((3 : ℝ) / 2)) * μH (E (r / lm)) := hup

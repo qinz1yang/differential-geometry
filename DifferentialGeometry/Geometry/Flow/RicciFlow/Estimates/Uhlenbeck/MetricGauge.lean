@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem metricGaugeVelocityWithin_eq_ricciSharp [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {J : Set ℝ} {t : ℝ}
     (ht : t ∈ D.regular) (hJ : UniqueDiffWithinAt ℝ J t) (x : M) :
     metricGaugeVelocityWithin S.metric J t x =
@@ -30,12 +30,12 @@ theorem metricGaugeVelocityWithin_eq_ricciSharp [BoundarylessManifold I M]
     (((hS.smoothMetric.metricCLMSmoothAt
       (x := x) (D.regular_isOpen.mem_nhds ht)).contMDiffWithinAt).of_le (by simp))
   intro v w
-  simpa only [SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
     (metricDerivAt S hS ⟨t, ht⟩ x v w).hasDerivWithinAt (s := J)
 
 theorem metricGaugeVelocity_eq_ricciSharp [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {t : ℝ} (ht : t ∈ D.regular) (x : M) :
     metricGaugeVelocity S.metric t x =
       ricciSharp (I := I) (S.metric t) x := by
@@ -45,7 +45,7 @@ theorem metricGaugeVelocity_eq_ricciSharp [BoundarylessManifold I M]
   exact h
 
 theorem exists_uhlenbeck_isometry_on_interval [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
@@ -81,8 +81,8 @@ theorem exists_uhlenbeck_isometry_on_interval [I.Boundaryless]
   apply DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci hJ ht₀ S.metric hg
     (h := h) (ι₀ := ι₀) (hι₀ := hι₀) (h₀ := h₀)
   intro t ht x v w
-  simpa only [SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
     (metricDerivAt S hS ⟨t, hJD ht⟩ x v w).hasDerivWithinAt (s := J)
 
 end DifferentialGeometry.RicciFlow

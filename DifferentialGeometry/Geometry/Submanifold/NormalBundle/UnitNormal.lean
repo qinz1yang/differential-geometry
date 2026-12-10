@@ -55,20 +55,20 @@ theorem exists_contMDiff_unit_normal_of_transverse
   let h : SmoothRiemannianMetric I S := g.pullback f hf hinj
   let α : ∀ s, TangentSpace I s →ₗ[ℝ] ℝ := fun s =>
     ((g.inner (f s) (V s)).comp (mfderiv I J f s)).toLinearMap
-  let X : ∀ s, TangentSpace I s := fun s => metricSharp h s (α s)
+  let X : ∀ s, TangentSpace I s := fun s => DifferentialGeometry.Geometry.Metric.metricSharp h s (α s)
   have hdf : ContMDiff I.tangent J.tangent ∞ (tangentMap I J f) :=
     hf.contMDiff_tangentMap le_rfl
   have hX : ContMDiff I I.tangent ∞
       (fun s => (⟨s, X s⟩ : TangentBundle I S)) := by
     apply metricSharp_contMDiff_total h
     intro q j
-    have hb := Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) q j
+    have hb := Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) q j
     rw [TangentBundle.trivializationAt_baseSet] at hb
     have hdfb := hdf.comp_contMDiffOn hb
     have hpair : ContMDiffOn I (J.prod 𝓘(ℝ, ℝ)) ∞
         (fun s => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) (f s)
           (g.inner (f s) (V s)
-            (mfderiv I J f s (Tensor.Coordinates.chartBasisVecFiber (I := I) q j s))))
+            (mfderiv I J f s (Coordinates.Frame.chartBasisVecFiber (I := I) q j s))))
         (chartAt H q).source :=
       ContMDiffOn.clm_bundle_apply₂
         (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := fun _ : M => ℝ)
@@ -90,8 +90,8 @@ theorem exists_contMDiff_unit_normal_of_transverse
     dsimp only [N]
     rw [map_sub, sub_apply]
     change g.inner (f s) (V s) (mfderiv I J f s v) -
-      h.inner s (metricSharp h s (α s)) v = 0
-    rw [inner_metricSharp]
+      h.inner s (DifferentialGeometry.Geometry.Metric.metricSharp h s (α s)) v = 0
+    rw [DifferentialGeometry.Geometry.Metric.inner_metricSharp]
     exact sub_self _
   have hNne (s : S) : N s ≠ 0 := by
     intro hz

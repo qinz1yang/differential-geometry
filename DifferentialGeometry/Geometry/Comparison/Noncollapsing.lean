@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Matrix.Continuity
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -28,7 +28,7 @@ def metricFamilyRmControlledOnParabolicBall
     (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (x : M) (r : ℝ) : Prop :=
   ∀ s ∈ Icc (t - r ^ 2) t, ∀ y : M,
     riemannianEDistOf (I := I) (g s) x y < ENNReal.ofReal r →
-      r ^ 4 * CheegerGromovCompactness.curvDerivNormSq 0 (g s) y ≤ 1
+      r ^ 4 * Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) y ≤ 1
 
 def kappaNoncollapsedBelowScaleFrom
     (g : ℝ → SmoothRiemannianMetric I M) (kappa rho : ℝ) (T : Set ℝ := univ) : Prop :=
@@ -55,7 +55,7 @@ def metricEqOnNeighborhoodsOfParabolicBalls
 def spatialMetricFamilyRmControlledOnBall
     (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (x : M) (r : ℝ) : Prop :=
   ∀ y : M, riemannianEDistOf (I := I) (g t) x y < ENNReal.ofReal r →
-    r ^ 4 * CheegerGromovCompactness.curvDerivNormSq 0 (g t) y ≤ 1
+    r ^ 4 * Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g t) y ≤ 1
 
 def spatiallyKappaNoncollapsedBelowScaleFrom
     (g : ℝ → SmoothRiemannianMetric I M) (kappa rho : ℝ) (T : Set ℝ := univ) : Prop :=
@@ -91,7 +91,7 @@ theorem volume_lower_of_metricComparison
   have hBU : B ⊆ U := fun y hy => hUball (hsubset hy)
   have hvol' : riemannianVolumeMeasure I M (g t) B =
       riemannianVolumeMeasure I M (g' t) B := by
-    exact (Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
+    exact (DifferentialGeometry.Geometry.Comparison.Volume.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
       (I := I) (M := M) (g' t) (g t) hmeas (fun y hy v =>
         heq y (hBU hy) v v)).symm
   calc
@@ -123,9 +123,9 @@ theorem metricFamilyRmControlledOnParabolicBall_of_metricComparison
       (g s).inner z v w = (g' s).inner z v w := by
     filter_upwards [hU.mem_nhds hyU] with z hz v w
     exact (heq z hz v w).symm
-  have hnorm : CheegerGromovCompactness.curvDerivNormSq 0 (g s) y =
-      CheegerGromovCompactness.curvDerivNormSq 0 (g' s) y :=
-    CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
+  have hnorm : Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) y =
+      Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g' s) y :=
+    Curvature.CurvatureOperator.Derivatives.curvDerivNormSq_eq_of_metric_eventuallyEq
       (g s) (g' s) y hmetric 0
   rw [hnorm]
   exact h s hs y (hball hy)
@@ -152,9 +152,9 @@ theorem spatialMetricFamilyRmControlledOnBall_of_metricComparison
       (g t).inner z v w = (g' t).inner z v w := by
     filter_upwards [hU.mem_nhds hyU] with z hz v w
     exact (heq z hz v w).symm
-  have hnorm : CheegerGromovCompactness.curvDerivNormSq 0 (g t) y =
-      CheegerGromovCompactness.curvDerivNormSq 0 (g' t) y :=
-    CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
+  have hnorm : Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g t) y =
+      Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g' t) y :=
+    Curvature.CurvatureOperator.Derivatives.curvDerivNormSq_eq_of_metric_eventuallyEq
       (g t) (g' t) y hmetric 0
   rw [hnorm]
   exact h y (hball hy)
@@ -182,9 +182,9 @@ theorem kappaNoncollapsedBelowScale_of_metricComparison
         (g s).inner z v w = (g' s).inner z v w := by
       filter_upwards [hU.mem_nhds hyU] with z hz v w
       exact (heq z hz v w).symm
-    have hnorm : CheegerGromovCompactness.curvDerivNormSq 0 (g s) y =
-        CheegerGromovCompactness.curvDerivNormSq 0 (g' s) y :=
-      CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
+    have hnorm : Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) y =
+        Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g' s) y :=
+      Curvature.CurvatureOperator.Derivatives.curvDerivNormSq_eq_of_metric_eventuallyEq
         (g s) (g' s) y hmetric 0
     rw [hnorm]
     exact hcontrolled s hs y (hball s hs hy)
@@ -216,9 +216,9 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_metricComparison
         (g t).inner z v w = (g' t).inner z v w := by
       filter_upwards [hU.mem_nhds hyU] with z hz v w
       exact (heq z hz v w).symm
-    have hnorm : CheegerGromovCompactness.curvDerivNormSq 0 (g t) y =
-        CheegerGromovCompactness.curvDerivNormSq 0 (g' t) y :=
-      CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
+    have hnorm : Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g t) y =
+        Curvature.CurvatureOperator.Derivatives.curvDerivNormSq 0 (g' t) y :=
+      Curvature.CurvatureOperator.Derivatives.curvDerivNormSq_eq_of_metric_eventuallyEq
         (g t) (g' t) y hmetric 0
     rw [hnorm]
     exact hcontrolled y (hball hy)

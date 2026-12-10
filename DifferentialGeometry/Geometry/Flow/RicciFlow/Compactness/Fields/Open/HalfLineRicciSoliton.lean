@@ -18,13 +18,13 @@ open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : ℕ → ℕ} {Φ : PointedCGHMaps (I := I) X P subseq}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ} {Φ : Foundations.PointedCGHMaps (I := I) X P subseq}
   {R : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
@@ -35,13 +35,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 include htgt in
 theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
-    (hreg : Iio 0 ⊆ X.D.regular) (a : ℝ) (D : RealTimeInterval)
+    (hreg : Iio 0 ⊆ X.D.regular) (a : ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
     (f : ℝ → P.M → ℝ) {t : ℝ} (ht : t ∈ D.regular) (htpos : 0 < t) (hat : a < t) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    let G : MetricConnectionFamily (I := I) (M := P.M) ℝ :=
+    let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := P.M) ℝ :=
       { metric := fun r => co.gInf (a - r)
         connection := fun r => leviCivitaConnection (I := I) (co.gInf (a - r))
         metricCompatible := fun r =>
@@ -62,8 +62,8 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   intro G hu hHJ
-  let D₀ : RealTimeInterval := RealTimeInterval.infiniteOpen 0 (-1) (by norm_num)
-  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  let D₀ : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.infiniteOpen 0 (-1) (by norm_num)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
   have hS : IsSolutionOn S D₀ :=
     co.isSolutionOn_of_carrier_subset (htgt := htgt) (Φ := Φ) hreg (D := D₀) Subset.rfl
   have htime : a - t ∈ D₀.regular := by
@@ -72,4 +72,4 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
   exact gradientRicciSoliton_and_hamiltonNormalized_of_conjugate_density_and_hamilton_jacobi
     S hS a f hu ht htpos htime hHJ
 
-end DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData

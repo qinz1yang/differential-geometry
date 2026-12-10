@@ -24,30 +24,30 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
-namespace FundamentalClassRealization
 
-theorem eq_of_injective {o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M} {z z' : Topology.IntegralHomology M 3}
+
+theorem eq_of_injective {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {z z' : Topology.IntegralHomology M 3}
     (hz : DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z) (hz' : DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z') (x : M)
-    (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) : z = z' :=
+    (hinj : Function.Injective (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3)) : z = z' :=
   hinj (by rw [hz x, hz' x])
 
-theorem eq_of_subsingleton {o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M} {z z' : Topology.IntegralHomology M 3}
+theorem eq_of_subsingleton {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {z z' : Topology.IntegralHomology M 3}
     (hz : DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z) (hz' : DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z') (x : M)
     (hsub : Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 3)) : z = z' :=
   eq_of_injective hz hz' x
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x hsub)
+    (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x hsub)
 
-theorem eq_choose_of_injective {o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M}
+theorem eq_choose_of_injective {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M}
     (h : ∃ z : Topology.IntegralHomology M 3, DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z) (x : M)
-    (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3))
+    (hinj : Function.Injective (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3))
     {z' : Topology.IntegralHomology M 3} (hz' : DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z') :
     Classical.choose h = z' :=
   eq_of_injective (Classical.choose_spec h) hz' x hinj
 
-theorem existsUnique_iff_exists_and_unique (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
+theorem existsUnique_iff_exists_and_unique (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     (∃! z : Topology.IntegralHomology M 3, DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z) ↔
       (∃ z : Topology.IntegralHomology M 3, DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass o z) ∧
         ∀ z z' : Topology.IntegralHomology M 3,
@@ -55,7 +55,7 @@ theorem existsUnique_iff_exists_and_unique (o : DifferentialGeometry.RicciFlow.S
   ⟨fun h => ⟨h.exists, fun _ _ hz hz' => h.unique hz hz'⟩,
     fun h => existsUnique_of_exists_of_unique h.1 h.2⟩
 
-end FundamentalClassRealization
+
 
 end DifferentialGeometry.Topology.ThreeManifold
 
@@ -63,10 +63,10 @@ open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for n in [``DifferentialGeometry.Topology.ThreeManifold.IsFundamentalClass,
-      ``DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization.eq_of_injective,
-      ``DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization.eq_of_subsingleton,
-      ``DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization.eq_choose_of_injective,
-      ``DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization.existsUnique_iff_exists_and_unique] do
+      ``DifferentialGeometry.Topology.ThreeManifold.eq_of_injective,
+      ``DifferentialGeometry.Topology.ThreeManifold.eq_of_subsingleton,
+      ``DifferentialGeometry.Topology.ThreeManifold.eq_choose_of_injective,
+      ``DifferentialGeometry.Topology.ThreeManifold.existsUnique_iff_exists_and_unique] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

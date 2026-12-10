@@ -38,7 +38,6 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Function Bundle
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 
 section Bridge
 
@@ -126,7 +125,6 @@ end DifferentialGeometry.Analysis.ODE
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.ODE
 

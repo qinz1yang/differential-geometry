@@ -139,7 +139,7 @@ end MeasureTheory
 open MeasureTheory
 open scoped CompactlySupported NNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Radon
 
 theorem riesz_representation_nnreal
     (X : Type*) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
@@ -157,4 +157,4 @@ theorem riesz_representation_nnreal
     ∫ x, (f x : ℝ) ∂(NNRealRMK.rieszMeasure Λ).toOuterMeasure.toCaratheodoryMeasure
   rw [integral_radonCaratheodoryMeasure _ hf, NNRealRMK.integral_rieszMeasure]
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Radon

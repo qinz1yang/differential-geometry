@@ -4,9 +4,10 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Curvature
@@ -26,9 +27,9 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma pushforward_eval
     (Φ : M ≃ₘ⟮I, I⟯ M) (Y : ∀ x : M, TangentSpace I x) (b : M) :
-    Diffeomorph.pushforward Φ Y b = mfderiv I I (⇑Φ) (Φ.symm b) (Y (Φ.symm b)) := by
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y b = mfderiv I I (⇑Φ) (Φ.symm b) (Y (Φ.symm b)) := by
   conv_lhs => rw [show b = Φ (Φ.symm b) from (Φ.apply_symm_apply b).symm]
-  exact Diffeomorph.pushforward_image (I := I) Φ Y (Φ.symm b)
+  exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ Y (Φ.symm b)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -36,18 +37,18 @@ private lemma pushforward_covApply_eq
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     {Y Z : ∀ x : M, TangentSpace I x}
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
-    Diffeomorph.pushforward Φ
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ
         (covApply (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z)
-      = covApply (leviCivitaConnection (I := I) g) (Diffeomorph.pushforward Φ Y)
-          (Diffeomorph.pushforward Φ Z) := by
+      = covApply (leviCivitaConnection (I := I) g) (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y)
+          (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Z) := by
   funext b
   obtain ⟨y, rfl⟩ := Φ.surjective b
-  change Diffeomorph.pushforward Φ
+  change DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ
       (covApply (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z) (Φ y) =
-    (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ y)
-      (Diffeomorph.pushforward Φ Y (Φ y))
-  rw [Diffeomorph.pushforward_image (I := I) Φ _ y,
-    Diffeomorph.pushforward_image (I := I) Φ Y y]
+    (leviCivitaConnection (I := I) g).toFun (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Z) (Φ y)
+      (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y (Φ y))
+  rw [DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ _ y,
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ Y y]
   have hZ_at : MDifferentiableAt I I.tangent (T% Z) y :=
     (hZ y).mdifferentiableAt (by simp)
   simpa only [covApply] using
@@ -64,13 +65,13 @@ private lemma riemannSec_pullback_pointwise
     mfderiv I I (⇑Φ) x
         (riemannSec (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) X Y Z x)
       = riemannSec (leviCivitaConnection (I := I) g)
-          (Diffeomorph.pushforward Φ X) (Diffeomorph.pushforward Φ Y)
-            (Diffeomorph.pushforward Φ Z) (Φ x) := by
+          (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ X) (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y)
+            (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Z) (Φ x) := by
   set cov₁ := leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ) with hcov₁_def
   set cov₂ := leviCivitaConnection (I := I) g with hcov₂_def
-  set X' := Diffeomorph.pushforward Φ X with hX'_def
-  set Y' := Diffeomorph.pushforward Φ Y with hY'_def
-  set Z' := Diffeomorph.pushforward Φ Z with hZ'_def
+  set X' := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ X with hX'_def
+  set Y' := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y with hY'_def
+  set Z' := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Z with hZ'_def
   rw [riemannSec_def, riemannSec_def]
   rw [ContinuousLinearMap.map_sub, ContinuousLinearMap.map_sub]
   have hcovYZ_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov₁ Y Z)) := by
@@ -80,7 +81,7 @@ private lemma riemannSec_pullback_pointwise
   have hcovYZ_at : MDifferentiableAt I I.tangent (T% (covApply cov₁ Y Z)) x :=
     (hcovYZ_smooth x).mdifferentiableAt (by simp)
   have hterm1 : mfderiv I I (⇑Φ) x (cov₁.toFun (covApply cov₁ Y Z) x (X x))
-      = cov₂.toFun (Diffeomorph.pushforward Φ (covApply cov₁ Y Z)) (Φ x)
+      = cov₂.toFun (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ (covApply cov₁ Y Z)) (Φ x)
           (mfderiv I I (⇑Φ) x (X x)) :=
     leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ (X x)
       hcovYZ_at
@@ -91,7 +92,7 @@ private lemma riemannSec_pullback_pointwise
   have hcovXZ_at : MDifferentiableAt I I.tangent (T% (covApply cov₁ X Z)) x :=
     (hcovXZ_smooth x).mdifferentiableAt (by simp)
   have hterm2 : mfderiv I I (⇑Φ) x (cov₁.toFun (covApply cov₁ X Z) x (Y x))
-      = cov₂.toFun (Diffeomorph.pushforward Φ (covApply cov₁ X Z)) (Φ x)
+      = cov₂.toFun (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ (covApply cov₁ X Z)) (Φ x)
           (mfderiv I I (⇑Φ) x (Y x)) :=
     leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ (Y x)
       hcovXZ_at
@@ -106,22 +107,22 @@ private lemma riemannSec_pullback_pointwise
   have hcovYZ_eq := pushforward_covApply_eq (I := I) g Φ (Y := Y) hZ
   have hcovXZ_eq := pushforward_covApply_eq (I := I) g Φ (Y := X) hZ
   have hX_eval : mfderiv I I (⇑Φ) x (X x) = X' (Φ x) := by
-    rw [hX'_def]; exact (Diffeomorph.pushforward_image (I := I) Φ X x).symm
+    rw [hX'_def]; exact (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ X x).symm
   have hY_eval : mfderiv I I (⇑Φ) x (Y x) = Y' (Φ x) := by
-    rw [hY'_def]; exact (Diffeomorph.pushforward_image (I := I) Φ Y x).symm
+    rw [hY'_def]; exact (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ Y x).symm
   have hX_at : MDifferentiableAt I I.tangent (T% X) (Φ.symm (Φ x)) := by
     rw [Φ.symm_apply_apply]
     exact (hX x).mdifferentiableAt (by simp)
   have hY_at : MDifferentiableAt I I.tangent (T% Y) (Φ.symm (Φ x)) := by
     rw [Φ.symm_apply_apply]
     exact (hY x).mdifferentiableAt (by simp)
-  have hbracket_pf : Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x)
+  have hbracket_pf : DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x)
       = mfderiv I I (⇑Φ) x (mlieBracket I X Y x) :=
-    Diffeomorph.pushforward_image (I := I) Φ (mlieBracket I X Y) x
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ (mlieBracket I X Y) x
   have hbracket_nat :
-      mlieBracket I X' Y' (Φ x) = Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x) := by
+      mlieBracket I X' Y' (Φ x) = DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x) := by
     rw [hX'_def, hY'_def]
-    exact Diffeomorph.pushforward_mlieBracket (I := I) Φ X Y (Φ x) hX_at hY_at
+    exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_mlieBracket (I := I) Φ X Y (Φ x) hX_at hY_at
   have hbracket_eq : mfderiv I I (⇑Φ) x (mlieBracket I X Y x) = mlieBracket I X' Y' (Φ x) := by
     rw [← hbracket_pf, hbracket_nat]
   rw [hcovYZ_eq, hcovXZ_eq, hX_eval, hY_eval, hbracket_eq]
@@ -151,16 +152,16 @@ private lemma riemannOp_pullback_pointwise
   rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ))
         hU hV hW]
   rw [riemannSec_pullback_pointwise (I := I) g Φ hU hV hW]
-  have hPushU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ U)) :=
-    Diffeomorph.pushforward_contMDiff (I := I) Φ hU
-  have hPushV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ V)) :=
-    Diffeomorph.pushforward_contMDiff (I := I) Φ hV
-  have hPushW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ W)) :=
-    Diffeomorph.pushforward_contMDiff (I := I) Φ hW
+  have hPushU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ U)) :=
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (I := I) Φ hU
+  have hPushV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ V)) :=
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (I := I) Φ hV
+  have hPushW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ W)) :=
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (I := I) Φ hW
   rw [← riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hPushU hPushV hPushW]
-  rw [Diffeomorph.pushforward_image (I := I) Φ U x,
-      Diffeomorph.pushforward_image (I := I) Φ V x,
-      Diffeomorph.pushforward_image (I := I) Φ W x]
+  rw [DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ U x,
+      DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ V x,
+      DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) Φ W x]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -180,7 +181,7 @@ private lemma ricciEndo_conjugation
           (mfderiv I I (⇑Φ) x Z)
           (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w))
   rw [← riemannOp_pullback_pointwise (I := I) g Φ x v w Z]
-  rw [Diffeomorph.mfderiv_symm_self (I := I) Φ x]
+  rw [DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_symm_self (I := I) Φ x]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -202,7 +203,7 @@ theorem ricciTensor_pullback
     apply ContinuousLinearMap.ext
     intro y
     have h2 : mfderiv I I (⇑Φ) x (mfderiv I I (⇑Φ.symm) (Φ x) y) = y :=
-      Diffeomorph.mfderiv_self_symm (I := I) Φ x y
+      DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_self_symm (I := I) Φ x y
     have hee : (e : TangentSpace I x →L[ℝ] TangentSpace I (Φ x)) (e.symm y) = y := e.right_inv y
     have h1' : mfderiv I I (⇑Φ) x (e.symm y) = y := by
       rw [← he_coe]; exact hee

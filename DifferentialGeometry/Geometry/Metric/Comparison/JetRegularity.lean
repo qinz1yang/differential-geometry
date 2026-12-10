@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
@@ -22,14 +22,13 @@ theorem contDiffOn_of_derivWithin_tower
     (q : ℕ) :
     ContDiffOn ℝ ∞ (f q) J := by
   intro s hs
-  exact contDiffWithinAt_derivWithin_tower hJ hs (hzero s hs) hstep q
+  exact Analysis.contDiffWithinAt_derivWithin_tower hJ hs (hzero s hs) hstep q
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open Set
 open scoped Manifold ContDiff
 
@@ -41,21 +40,21 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   {h : ℝ → SmoothRiemannianMetric J N}
-  {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+  {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.jet_contDiffOn
-    (C : MetricComparisonOn h g F U times order eps)
+theorem _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.jet_contDiffOn
+    (C : Neck.MetricComparisonOn h g F U times order eps)
     (hJ : UniqueDiffOn ℝ times) (q : ℕ) (y : N)
     (v : Fin 2 → TangentSpace J y)
     (hzero : ContDiffOn ℝ ∞ (fun s => C.jet 0 s y v) times)
     (hjet : ∀ b s, s ∈ times →
       HasDerivWithinAt (fun r => C.jet b r y v) (C.jet (b + 1) s y v) times s) :
     ContDiffOn ℝ ∞ (fun s => C.jet q s y v) times := by
-  apply DifferentialGeometry.Analysis.contDiffOn_of_derivWithin_tower hJ
+  apply DifferentialGeometry.Geometry.Metric.Comparison.contDiffOn_of_derivWithin_tower hJ
     (fun b r => C.jet b r y v) hzero
   intro b s hs
   exact ((hjet b s hs).derivWithin (hJ s hs)).symm
@@ -72,30 +71,30 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 omit [T2Space P] [SigmaCompactSpace P] [SigmaCompactSpace N] in
 theorem jet_zero_eq_metric_difference
     {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {k : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P}
     {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
-    (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
-    (c₁ : MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
+    (Phi : N ≃ₘ⟮J, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ P)
+    (c₁ : Neck.MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
     ∀ x ∈ U,
-      (Tensor0SBundle.metricTensorField (I := J)
-          (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
-        - Tensor0SBundle.metricTensorField (I := J) (h s)) x = c₁.jet 0 s x := by
+      (Connection.MetricCompatibility.Tensor.metricTensorField (I := J)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (k s) Phi)
+        - Connection.MetricCompatibility.Tensor.metricTensorField (I := J) (h s)) x = c₁.jet 0 s x := by
   intro x hx
-  refine Tensor0SBundle.tensor0SSpace_ext (I := J) 2 x (fun v => ?_)
+  refine TensorField.tensor0SSpace_ext (I := J) 2 x (fun v => ?_)
   have hpull := c₁.pullback_eq s x hx v
   have hjet := c₁.jet_zero s x v
-  have hcross : (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x
-      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J ThreeSpaceModel Phi x (v 0))
-        (mfderiv J ThreeSpaceModel Phi x (v 1)) :=
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (k s) Phi x (v 0) (v 1)
-  simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
-    Tensor0SBundle.metricTensorField_apply]
+  have hcross : (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (k s) Phi).inner x
+      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Phi x (v 0))
+        (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Phi x (v 1)) :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (k s) Phi x (v 0) (v 1)
+  simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.sub_apply,
+    Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   rw [hjet, hpull, hcross]
 
 end JetZeroEqMetricDifference

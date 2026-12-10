@@ -10,16 +10,16 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature  DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lateCutBallInputs_level {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateCutBallInputs_level {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {B : BufferedPersistentCores F K}
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation) :
@@ -82,7 +82,7 @@ theorem lateCutBallInputs_level {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-theorem exists_restart_ball_inputs {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_restart_ball_inputs {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation)
@@ -112,7 +112,7 @@ theorem exists_restart_ball_inputs {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨T, hT, level, two_le, hlev, fun j hj => (hpt j (hlate j hj)).1,
     fun j hj => (hpt j (hlate j hj)).2.1, fun j hj => (hpt j (hlate j hj)).2.2⟩
 
-theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cut_family_of_cores {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
@@ -192,7 +192,7 @@ theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metr
             distanceToBoundary ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
               (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p →
-          volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
+          CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
             (cutPieceMap (realDec (B.restart T hT) base level two_le slices htimes hball j C) i p)) :
     Nonempty (LateCutFamily F K slices) := by
   obtain ⟨T, hT, level, two_le, hlev, hball, hcore, hinner⟩ :=

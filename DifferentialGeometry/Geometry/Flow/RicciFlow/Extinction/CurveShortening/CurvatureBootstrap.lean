@@ -11,11 +11,10 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 private theorem axial_separation_of_displacement
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -137,10 +136,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_uniform_curvatureSq_improvement_of_physical_chart_bounds
-    (B : RicciBackground (I := I) (M := M) D a b) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) :
     ∃ C₀ : ℝ, B.C ≤ C₀ ∧ ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M,
       ∀ J : Set ℝ, UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
       ∀ s u K C G₀ δ r L₀ Θ₀ p q x : ℝ,
@@ -157,8 +156,8 @@ theorem exists_uniform_curvatureSq_improvement_of_physical_chart_bounds
       let G := fun τ => coverProductMetric (B.family.metric τ) 1 zero_lt_one
       let W := fun y τ => A (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ y τ))
       let Q := Real.exp ((B.C + B.B₀) * (b - a)) * (Θ₀ + L₀)
-      let α := 64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r
-      let H₀ := 1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * G₀ * C ^ 3
+      let α := 64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r
+      let H₀ := 1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * G₀ * C ^ 3
       (∀ τ ∈ Icc s u, ∀ y ∈ Icc p q, γ y τ ∈ (chartAt (ModelProd H ℝ) β).source) →
       (∀ y ∈ Icc p q, ∀ V : TangentSpace (I.prod 𝓘(ℝ, ℝ)) (γ y s),
         Real.sqrt ((G s).inner (γ y s) V V) ≤ C *
@@ -217,7 +216,7 @@ theorem exists_uniform_curvatureSq_improvement_of_physical_chart_bounds
       (fun w hw => hchart u hu w (Icc_subset_Icc hy.1 hz.2 hw))
       (fun w hw => hupper u hu w (Icc_subset_Icc hy.1 hz.2 (Ioo_subset_Icc_self hw)))
   have hC₀nn : 0 ≤ C₀ := by
-    dsimp only [RicciBackground.C] at hC₀
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC₀
     linarith only [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg, hC₀]
   have hKpos : 0 < K := zero_lt_one.trans_le hK
   have htpos : 0 < u - s := sub_pos.mpr hsu
@@ -287,7 +286,7 @@ theorem exists_uniform_curvatureSq_improvement_of_physical_chart_bounds
   exact (not_lt_of_ge hlowerTC) (hupperTC.trans_lt hbudget)
 
 theorem exists_uniform_curvatureSq_improvement_in_physical_chart
-    (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ C G₀ R : ℝ)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ C G₀ R : ℝ)
     (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) (hC : 1 ≤ C) (hG₀ : 0 ≤ G₀) (hR : 0 < R) :
     ∃ δ r₀ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧
       ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M, ∀ J : Set ℝ,
@@ -317,18 +316,18 @@ theorem exists_uniform_curvatureSq_improvement_in_physical_chart
   obtain ⟨C₀, hC₀, himprove⟩ := exists_uniform_curvatureSq_improvement_of_physical_chart_bounds (F := F) B
   have hCpos : 0 < C := zero_lt_one.trans_le hC
   have hBC : 0 ≤ B.C := by
-    dsimp only [RicciBackground.C]
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C]
     linarith only [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hC₀nn : 0 ≤ C₀ := hBC.trans hC₀
   let μ := 1 / (128 * (1 + 64 * (1 + C₀)))
   let Q := Real.exp ((B.C + B.B₀) * (b - a)) * (Θ₀ + L₀)
-  let A₀ := 64 * CutoffProfile.derivBound * C ^ 2
-  let H₀ := 1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * G₀ * C ^ 3
+  let A₀ := 64 * Calculus.Cutoff.Profile.derivBound * C ^ 2
+  let H₀ := 1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * G₀ * C ^ 3
   let G₁ := Q * (2 * A₀ + H₀ + 2 * B.C + B.B₀)
   have hμ : 0 < μ := by dsimp only [μ]; positivity
   have hQ : 0 ≤ Q := by dsimp only [Q]; positivity
-  have hA₀ : 0 ≤ A₀ := by dsimp only [A₀]; exact mul_nonneg (mul_nonneg (by norm_num) CutoffProfile.derivBound_nonneg) (sq_nonneg C)
-  have hH₀ : 0 ≤ H₀ := by dsimp only [H₀]; have := CutoffProfile.derivBound_nonneg; positivity
+  have hA₀ : 0 ≤ A₀ := by dsimp only [A₀]; exact mul_nonneg (mul_nonneg (by norm_num) Calculus.Cutoff.Profile.derivBound_nonneg) (sq_nonneg C)
+  have hH₀ : 0 ≤ H₀ := by dsimp only [H₀]; have := Calculus.Cutoff.Profile.derivBound_nonneg; positivity
   have hG₁ : 0 ≤ G₁ := by dsimp only [G₁]; have := B.B₀_nonneg; positivity
   obtain ⟨δ, r₀, hδ, hδ1, hr₀, hr₀1, hmargin, hturn, hε, hbudget⟩ :=
     exists_bootstrap_parameters hCpos hG₀ hR hμ hG₁
@@ -388,7 +387,7 @@ theorem exists_uniform_curvatureSq_improvement_in_physical_chart
   ring
 
 theorem exists_uniform_curvatureSq_improvement
-    (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧
       ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M, ∀ J : Set ℝ,
       UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
@@ -428,4 +427,4 @@ theorem exists_uniform_curvatureSq_improvement
     rw [hunit τ]
     exact hΓ τ ⟨has.trans hτ.1, hτ.2.trans hub⟩ z hz v w
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Contraction
+namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
 
@@ -160,7 +160,7 @@ theorem curvature_reaction_eq_ricci
   rw [hquarter, hquarter, hquarter, hquarter, hA, hB, hC, hD]
   ring
 
-end DifferentialGeometry.Tensor.Contraction
+end DifferentialGeometry.Analysis.Spectral
 end
 end
 
@@ -240,11 +240,11 @@ theorem hamilton_trace_curvature_contraction
     (hPair : ∀ a b c d, R a b c d = R c d a b) :
     (∑ r, ∑ p, ∑ i, ∑ q, ∑ j,
         R p i j q * hamiltonTraceWedge v r p i * hamiltonTraceWedge v r q j) =
-      ∑ a, ∑ b, DifferentialGeometry.Tensor.Contraction.ricciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, DifferentialGeometry.Analysis.Spectral.ricciContraction R a b * v a * v b := by
   simpa only [hamiltonTraceWedge, hamiltonTraceWeight,
-    DifferentialGeometry.Tensor.Contraction.traceWedge,
-    DifferentialGeometry.Tensor.Contraction.ricciContraction] using
-      DifferentialGeometry.Tensor.Contraction.curvature_reaction_eq_ricci
+    DifferentialGeometry.Analysis.Spectral.traceWedge,
+    DifferentialGeometry.Analysis.Spectral.ricciContraction] using
+      DifferentialGeometry.Analysis.Spectral.curvature_reaction_eq_ricci
         R v hFirst hLast hPair
 
 end DifferentialGeometry.Analysis.Spectral
@@ -258,7 +258,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
-open DifferentialGeometry.Analysis.Spectral
 
 theorem hamilton_trace_from_block_nonneg
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -277,7 +276,7 @@ theorem hamilton_trace_from_block_nonneg
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b := by
   have hsum : 0 ≤ ∑ r, hamiltonBlockPolarized
       (fun a b c d => R a b d c) P M
       (fun a b => hamiltonTraceWedge v r a b)
@@ -317,7 +316,7 @@ theorem hamilton_trace_from_block_nonneg
       simpa [mul_assoc] using hdouble
         (fun r a b c => P a b c * hamiltonTraceWedge v r a b *
           hamiltonTraceWeight r c)
-    _ = (∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b) +
+    _ = (∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b) +
         (∑ a, dR a * v a) + ∑ a, M a a := by
       rw [← DifferentialGeometry.Analysis.Spectral.hamilton_trace_curvature_contraction
         R v hRFirst hRLast hRPair]
@@ -325,6 +324,6 @@ theorem hamilton_trace_from_block_nonneg
         P v dR hPFirst hPSecond]
       rw [← DifferentialGeometry.Analysis.Spectral.hamilton_trace_M_contraction M]
     _ = (∑ a, M a a) + ∑ a, dR a * v a +
-        ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by ring
+        ∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b := by ring
 
 end DifferentialGeometry.Analysis.Spectral

@@ -10,8 +10,8 @@ noncomputable section
 
 set_option autoImplicit false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open Bundle Manifold DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -119,7 +119,7 @@ theorem canNablaRm_apply
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 cov D Rm04 x (vec4 (I := I) (X x) (Y x) (Z x) (W x))
   have heval :=
-    nabla0SFun_eval_smooth_slots
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       cov D slots Rm04 x
   have hfun :
@@ -233,14 +233,14 @@ theorem canNablaRm_apply
   calc
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov Rm04 x (vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x)) =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov D Rm04 x (vec4 (I := I) (X x) (Y x) (Z x) (W x)) := by
           rw [show vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x) =
               Fin.cons (D x) (vec4 (I := I) (X x) (Y x) (Z x) (W x)) by
             funext a
             fin_cases a <;> rfl]
           exact htotal
-    _ = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    _ = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov D Rm04 x (fun a : Fin 4 => slots a x) := by
           congr 1
           funext a

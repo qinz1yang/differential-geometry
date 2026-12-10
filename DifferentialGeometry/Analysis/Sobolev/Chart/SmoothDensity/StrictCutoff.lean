@@ -30,7 +30,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 omit [T2Space M] [CompactSpace M] in
 lemma isClosed_compl_chartAt_source (α : M) :

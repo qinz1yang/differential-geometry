@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 

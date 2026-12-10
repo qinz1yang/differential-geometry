@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
@@ -21,12 +21,12 @@ private abbrev RecenteringMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : RecenteringMetric.E3) 1
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 def recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹)
     (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)) :
     SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder ε) :=
-  Diffeomorph.pullbackMetric
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     (H.restrictOpenOfSubset (cylinderAxialImage_bufferedCylinder_le hσ hfit))
     (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε))
 
@@ -37,7 +37,7 @@ theorem recenteringMetric_inner {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
       H.inner (recenteringCylinderMap hσ hfit x)
         (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (recenteringCylinderMap hσ hfit) x v)
         (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (recenteringCylinderMap hσ hfit) x w) := by
-  rw [recenteringMetric, Diffeomorph.pullbackMetric_inner,
+  rw [recenteringMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictSubset_inner]
   rw [cylinderAxialRestrict_mfderiv, cylinderAxialRestrict_mfderiv,
     recenteringCylinderMap_mfderiv, recenteringCylinderMap_mfderiv]
@@ -58,12 +58,12 @@ theorem metricDerivNorm_recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     metricDerivNorm j (recenteringMetric hσ hfit H) (recenteringMetric hσ hfit HInf)
       (referenceMetric ε) x =
     metricDerivNorm j H HInf (referenceMetric δ) (recenteringCylinderMap hσ hfit x) := by
-  have h := metricDerivNorm_pullback
+  have h := Convergence.CovariantDerivative.metricDerivNorm_pullback
     (H.restrictOpenOfSubset (cylinderAxialImage_bufferedCylinder_le hσ hfit))
     (HInf.restrictOpenOfSubset (cylinderAxialImage_bufferedCylinder_le hσ hfit))
     ((referenceMetric δ).restrictOpenOfSubset (cylinderAxialImage_bufferedCylinder_le hσ hfit))
     (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε)) j x
-  rw [metricDerivNorm_flat] at h
+  rw [DerivativeNorm.Flat.metricDerivNorm_flat] at h
   change metricDerivNorm j (recenteringMetric hσ hfit H) (recenteringMetric hσ hfit HInf)
     (recenteringMetric hσ hfit (referenceMetric δ)) x = _ at h
   rw [recenteringMetric_reference] at h

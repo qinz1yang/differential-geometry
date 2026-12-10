@@ -22,9 +22,9 @@ noncomputable section
 open Manifold Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -67,7 +67,7 @@ theorem boundary_geodesic_zero_contact (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   rw [hinner, houter] at hmax
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -80,9 +80,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -159,7 +159,7 @@ theorem boundary_geodesic_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (u : E
   intro v htangent hv
   exact hH t ht v hv
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -172,10 +172,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -237,7 +236,7 @@ theorem exists_boundary_short_segment (g : SmoothRiemannianMetric 𝓘(ℝ, E) E
     exists_smooth_geodesic_minimizer_of_compact_trapping g hK hr hfinite htrap
   exact ⟨γ, hstart, hend, hsmooth, fun t ht => hKO (hmem t ht), hlength, hgeo, hspeed⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -250,17 +249,17 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
   [ambientDimension : NeZero (Module.finrank ℝ E)]
 
 omit ambientFinite ambientDimension in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem boundary_ambient_edist_separates
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (a b : E)
     (hzero : riemannianEDistOf g a b = 0) : a = b := by
@@ -330,7 +329,7 @@ theorem exists_boundary_convex_segment (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   intro t ht
   exact (hpos t ht).trans_le (sub_le_self _ (mul_nonneg hc.le (sq_nonneg (u (γ t)))))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -344,7 +343,7 @@ open Manifold Set Bundle MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -356,10 +355,10 @@ variable [ambientFinite : FiniteDimensional ℝ E] [manifoldT2 : T2Space M]
 
 variable [ambientDimension : NeZero (Module.finrank ℝ E)]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_boundaryChart_intrinsic_segment
     (g : SmoothRiemannianMetric I M) (G : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (p : M) (U : TopologicalSpace.Opens E) (hpU : extChartAt I p p ∈ U)
@@ -470,7 +469,7 @@ theorem exists_boundaryChart_intrinsic_segment
       ⟨hmem t ⟨ht.1.le, ht.2.le⟩, htargetInt t ht⟩ (hη t)
       (hgeo t ⟨ht.1.le, ht.2.le⟩)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -484,7 +483,7 @@ open Manifold Set Bundle MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -496,10 +495,10 @@ variable [ambientFinite : FiniteDimensional ℝ E] [manifoldT2 : T2Space M]
 
 variable [ambientDimension : NeZero (Module.finrank ℝ E)]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundary_intrinsic_segment_zero_contact
     (g : SmoothRiemannianMetric I M) (G : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (p : M) (U : TopologicalSpace.Opens E) (hpU : extChartAt I p p ∈ U)
@@ -578,4 +577,4 @@ theorem boundary_intrinsic_segment_zero_contact
     (contMDiff_iff_contDiff.mpr hu) hzero hcompat hconv hζpoint hS hζdist hζdomain
 
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

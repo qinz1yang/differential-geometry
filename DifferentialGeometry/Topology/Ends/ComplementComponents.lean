@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 private theorem connectedComponentIn_eq_of_open_partition
     {X : Type*} [TopologicalSpace X] {S B E : Set X}
@@ -103,4 +103,4 @@ theorem exactly_one_compact_closure_of_not_hasAtLeastEnds_two
   · exact Or.inl ⟨hBc, fun hEc => hnotboth ⟨hBc, hEc⟩⟩
   · exact Or.inr ⟨hEc, fun hBc => hnotboth ⟨hBc, hEc⟩⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

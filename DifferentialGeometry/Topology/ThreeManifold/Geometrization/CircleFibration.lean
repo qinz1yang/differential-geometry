@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -259,4 +259,4 @@ theorem surjective_mfderiv_projection (F : CircleFibration C U) (x : U) :
   rw [← h1]
   exact h2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration

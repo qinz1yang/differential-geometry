@@ -15,23 +15,23 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M] [SimplyConnectedSpace M]
-variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
+variable {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] [T2Space N] [CompactSpace N]
   [ConnectedSpace N] [SimplyConnectedSpace N]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Width
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
   [SimplyConnectedSpace M]
-variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N] [ConnectedSpace N]
   [SimplyConnectedSpace N]
 
@@ -49,7 +49,7 @@ theorem canonicalWidth_le_liminf_of_integralHomologyMap
     (Topology.positiveFreeContractibleClass oM) (Topology.positiveFreeContractibleClass oN)
     (fun _ => f) ell hell
     (Eventually.of_forall fun _ =>
-      DifferentialGeometry.Topology.ThreeManifold.positiveFreeContractibleClass_natural_of_integralHomologyMap oM oN f hdegree)
+      DifferentialGeometry.Topology.LoopSpace.positiveFreeContractibleClass_natural_of_integralHomologyMap oM oN f hdegree)
     hlip
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Width

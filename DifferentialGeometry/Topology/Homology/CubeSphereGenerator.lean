@@ -19,7 +19,7 @@ open Convexity.StdSimplex (coordinateSet coordinateHomeomorph coordinateEquiv)
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 private def staircaseBarycenter : Fin 3 → ℝ := ![3 / 4, 1 / 2, 1 / 4]
 
@@ -46,7 +46,7 @@ private def tetrahedronStaircaseHomeomorph : liftedSphereSpace.{0} 1 ≃ₜ (Fin
 
 private theorem tetrahedronStaircaseHomeomorph_standardTetrahedronSimplex
     (q : coordinateSet ℝ (Fin 4)) :
-    tetrahedronStaircaseHomeomorph (SimplexDegree.standardTetrahedronSimplex q) =
+    tetrahedronStaircaseHomeomorph (Homology.standardTetrahedronSimplex q) =
       fun i => (staircaseSimplex (Equiv.refl (Fin 3)) ((coordinateHomeomorph ℝ _).symm q) i).val := by
   have hq := q.property.2
   simp [Fin.sum_univ_succ] at hq
@@ -78,53 +78,53 @@ private theorem liftedTetrahedronStaircaseHomeomorph_standardTetrahedronSimplex 
     (⟨liftedTetrahedronStaircaseHomeomorph.{u},
       liftedTetrahedronStaircaseHomeomorph.continuous⟩ :
         C(liftedSphereSpace.{u} 1, ULift.{u} (Fin 3 → ℝ))).comp
-      SimplexDegree.standardTetrahedronSimplex = liftedStaircaseSimplex := by
+      Homology.standardTetrahedronSimplex = liftedStaircaseSimplex := by
   ext q i
   exact congrFun (tetrahedronStaircaseHomeomorph_standardTetrahedronSimplex q) i
 
 private theorem liftedStaircaseSimplex_face_ne_barycenter (i : Fin 4)
     (q : coordinateSet ℝ (Fin 3)) :
-    liftedStaircaseSimplex.{u} (SimplexDegree.orientedSimplexFace i q) ≠
+    liftedStaircaseSimplex.{u} (Homology.orientedSimplexFace i q) ≠
       ULift.up staircaseBarycenter := by
   rw [← liftedTetrahedronStaircaseHomeomorph_standardTetrahedronSimplex,
     ← liftedTetrahedronStaircaseHomeomorph_zero]
   exact liftedTetrahedronStaircaseHomeomorph.injective.ne
-    (SimplexDegree.standardTetrahedronSimplex_face_ne_zero i q)
+    (Homology.standardTetrahedronSimplex_face_ne_zero i q)
 
 private theorem liftedStaircaseSimplex_localClass_generator_aux :
     Function.Bijective (fun z : ℤ => z •
-      SimplexDegree.simplexLocalClass (liftedTetrahedronStaircaseHomeomorph.{u} 0)
+      Homology.simplexLocalClass (liftedTetrahedronStaircaseHomeomorph.{u} 0)
         liftedStaircaseSimplex.{u} (fun i q => by
           rw [← liftedTetrahedronStaircaseHomeomorph_standardTetrahedronSimplex]
           apply liftedTetrahedronStaircaseHomeomorph.injective.ne
-          exact SimplexDegree.standardTetrahedronSimplex_face_ne_zero i q)) := by
+          exact Homology.standardTetrahedronSimplex_face_ne_zero i q)) := by
   let e := (integralLocalHomologyHomeomorphIso 3
     liftedTetrahedronStaircaseHomeomorph.{u} 0).toLinearEquiv
-  have hf : (fun z : ℤ => z • e SimplexDegree.euclideanStandardSimplexClass) =
-      e ∘ (fun z : ℤ => z • SimplexDegree.euclideanStandardSimplexClass.{u}) := by
+  have hf : (fun z : ℤ => z • e Homology.euclideanStandardSimplexClass) =
+      e ∘ (fun z : ℤ => z • Homology.euclideanStandardSimplexClass.{u}) := by
     funext z
     exact (map_zsmul e z _).symm
-  have hgen : Function.Bijective (fun z : ℤ => z • e SimplexDegree.euclideanStandardSimplexClass) := by
+  have hgen : Function.Bijective (fun z : ℤ => z • e Homology.euclideanStandardSimplexClass) := by
     rw [hf]
-    exact e.bijective.comp SimplexDegree.euclideanStandardSimplexClass_generator
+    exact e.bijective.comp Homology.euclideanStandardSimplexClass_generator
   change Function.Bijective (fun z : ℤ => z •
     (integralLocalHomologyHomeomorphIso 3 liftedTetrahedronStaircaseHomeomorph.{u} 0).hom.hom
-      (SimplexDegree.simplexLocalClass 0 SimplexDegree.standardTetrahedronSimplex
-        SimplexDegree.standardTetrahedronSimplex_face_ne_zero)) at hgen
-  simpa only [SimplexDegree.integralLocalHomologyHomeomorphIso_simplexLocalClass,
+      (Homology.simplexLocalClass 0 Homology.standardTetrahedronSimplex
+        Homology.standardTetrahedronSimplex_face_ne_zero)) at hgen
+  simpa only [Homology.integralLocalHomologyHomeomorphIso_simplexLocalClass,
     liftedTetrahedronStaircaseHomeomorph_standardTetrahedronSimplex] using hgen
 
 private theorem liftedStaircaseSimplex_localClass_generator :
     Function.Bijective (fun z : ℤ => z •
-      SimplexDegree.simplexLocalClass (ULift.up staircaseBarycenter)
+      Homology.simplexLocalClass (ULift.up staircaseBarycenter)
         liftedStaircaseSimplex.{u} liftedStaircaseSimplex_face_ne_barycenter) := by
   have transport (p q : ULift.{u} (Fin 3 → ℝ)) (heq : p = q)
-      (hp : ∀ i t, liftedStaircaseSimplex (SimplexDegree.orientedSimplexFace i t) ≠ p)
-      (hq : ∀ i t, liftedStaircaseSimplex (SimplexDegree.orientedSimplexFace i t) ≠ q) :
+      (hp : ∀ i t, liftedStaircaseSimplex (Homology.orientedSimplexFace i t) ≠ p)
+      (hq : ∀ i t, liftedStaircaseSimplex (Homology.orientedSimplexFace i t) ≠ q) :
       Function.Bijective (fun z : ℤ => z •
-        SimplexDegree.simplexLocalClass p liftedStaircaseSimplex hp) →
+        Homology.simplexLocalClass p liftedStaircaseSimplex hp) →
       Function.Bijective (fun z : ℤ => z •
-        SimplexDegree.simplexLocalClass q liftedStaircaseSimplex hq) := by
+        Homology.simplexLocalClass q liftedStaircaseSimplex hq) := by
     subst q
     exact id
   exact transport _ _ liftedTetrahedronStaircaseHomeomorph_zero _ _
@@ -136,7 +136,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -161,28 +161,28 @@ theorem liftedCubeLocalClass_generator :
     integralRelativeHomologyMap_liftedCubeCoordinateInclusion_bijective (Fin 3) 3 _
       cubeStaircasePoint_mem_interior
   have hfaces (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
-      liftedStaircaseSimplex.{u} (SimplexDegree.orientedSimplexFace i q) ≠
+      liftedStaircaseSimplex.{u} (Homology.orientedSimplexFace i q) ≠
         liftedCubeCoordinateInclusion (Fin 3) (ULift.up cubeStaircasePoint) := by
     rw [liftedCubeCoordinateInclusion_point]
     exact liftedStaircaseSimplex_face_ne_barycenter i q
   have himg : f liftedCubeLocalClass =
-      SimplexDegree.simplexLocalClass
+      Homology.simplexLocalClass
         (liftedCubeCoordinateInclusion (Fin 3) (ULift.up cubeStaircasePoint))
         liftedStaircaseSimplex hfaces := by
     rw [liftedCubeLocalClass_eq_simplexLocalClass]
-    exact SimplexDegree.integralRelativeHomologyMap_simplexLocalClass
+    exact Homology.integralRelativeHomologyMap_simplexLocalClass
       (liftedCubeCoordinateInclusion (Fin 3)) _ _ _ _ _
   have htarget : Function.Bijective (fun z : ℤ => z •
-      SimplexDegree.simplexLocalClass
+      Homology.simplexLocalClass
         (liftedCubeCoordinateInclusion (Fin 3) (ULift.up cubeStaircasePoint))
         liftedStaircaseSimplex hfaces) := by
     have transport (p q : ULift.{u} (Fin 3 → ℝ)) (heq : p = q)
-        (hp : ∀ i t, liftedStaircaseSimplex (SimplexDegree.orientedSimplexFace i t) ≠ p)
-        (hq : ∀ i t, liftedStaircaseSimplex (SimplexDegree.orientedSimplexFace i t) ≠ q) :
+        (hp : ∀ i t, liftedStaircaseSimplex (Homology.orientedSimplexFace i t) ≠ p)
+        (hq : ∀ i t, liftedStaircaseSimplex (Homology.orientedSimplexFace i t) ≠ q) :
         Function.Bijective (fun z : ℤ => z •
-          SimplexDegree.simplexLocalClass p liftedStaircaseSimplex hp) →
+          Homology.simplexLocalClass p liftedStaircaseSimplex hp) →
         Function.Bijective (fun z : ℤ => z •
-          SimplexDegree.simplexLocalClass q liftedStaircaseSimplex hq) := by
+          Homology.simplexLocalClass q liftedStaircaseSimplex hq) := by
       subst q
       exact id
     exact transport _ _ liftedCubeCoordinateInclusion_point.symm _ _

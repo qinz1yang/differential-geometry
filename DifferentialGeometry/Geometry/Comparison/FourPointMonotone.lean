@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem monotoneOn_mul_cosh_div_sinh :
     MonotoneOn (fun u : ℝ => u * Real.cosh u / Real.sinh u) (Ioi 0) := by
@@ -127,7 +127,7 @@ theorem comparisonAngleNegCurvature_abs (κ a b c : ℝ) :
     comparisonAngleNegCurvature κ a b |c| = comparisonAngleNegCurvature κ a b c := by
   unfold comparisonAngleNegCurvature
   split
-  · simp only [comparisonAngle, comparisonCosine, sq_abs]
+  · simp only [Toponogov.comparisonAngle, Toponogov.comparisonCosine, sq_abs]
   · have h : Real.cosh (Real.sqrt κ * |c|) = Real.cosh (Real.sqrt κ * c) := by
       rw [← Real.cosh_abs (Real.sqrt κ * c), abs_mul, abs_of_nonneg (Real.sqrt_nonneg κ)]
     rw [h]
@@ -136,8 +136,8 @@ theorem comparisonAngleNegCurvature_eq_pi_of_add_le {κ a b c : ℝ} (hκ : 0 �
     (ha : 0 < a) (hb : 0 < b) (hc : a + b ≤ c) :
     comparisonAngleNegCurvature κ a b c = Real.pi := by
   rcases hκ.eq_or_lt with rfl | hκ
-  · rw [comparisonAngleNegCurvature_zero, comparisonAngle, Real.arccos_eq_pi,
-      comparisonCosine, div_le_iff₀ (by positivity)]
+  · rw [comparisonAngleNegCurvature_zero, Toponogov.comparisonAngle, Real.arccos_eq_pi,
+      Toponogov.comparisonCosine, div_le_iff₀ (by positivity)]
     nlinarith [mul_le_mul hc hc (by positivity) (by linarith)]
   · have hs : 0 < Real.sqrt κ := Real.sqrt_pos.2 hκ
     have hden : 0 < Real.sinh (Real.sqrt κ * a) * Real.sinh (Real.sqrt κ * b) :=
@@ -155,8 +155,8 @@ theorem comparisonAngleNegCurvature_eq_zero_of_le_abs_sub {κ a b c : ℝ} (hκ 
     (ha : 0 < a) (hb : 0 < b) (hc0 : 0 ≤ c) (hc : c ≤ |a - b|) :
     comparisonAngleNegCurvature κ a b c = 0 := by
   rcases hκ.eq_or_lt with rfl | hκ
-  · rw [comparisonAngleNegCurvature_zero, comparisonAngle, Real.arccos_eq_zero,
-      comparisonCosine, le_div_iff₀ (by positivity)]
+  · rw [comparisonAngleNegCurvature_zero, Toponogov.comparisonAngle, Real.arccos_eq_zero,
+      Toponogov.comparisonCosine, le_div_iff₀ (by positivity)]
     nlinarith [mul_le_mul hc hc hc0 (abs_nonneg _), sq_abs (a - b)]
   · have hs : 0 < Real.sqrt κ := Real.sqrt_pos.2 hκ
     have hden : 0 < Real.sinh (Real.sqrt κ * a) * Real.sinh (Real.sqrt κ * b) :=
@@ -195,14 +195,14 @@ theorem antitoneOn_comparisonAngleNegCurvature {a b : ℝ} (ha : 0 < a) (hb : 0 
     AntitoneOn (fun κ => comparisonAngleNegCurvature κ a b c) (Ici 0) :=
   fun _ hκ _ _ hκκ' => comparisonAngleNegCurvature_le_of_le hκ hκκ' ha hb
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison.of_le {X : Type*} [MetricSpace X] {κ κ' : ℝ} {s : Set X}
     (h : fourPointComparison κ s) (hκ : 0 ≤ κ) (hκκ' : κ ≤ κ') :
@@ -228,4 +228,4 @@ theorem fourPointComparison.forall_ge {X : Type*} [MetricSpace X] {κ : ℝ} {s 
     ∀ K : ℝ, κ ≤ K → fourPointComparison K s :=
   fun _ hK => h.of_le hκ hK
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

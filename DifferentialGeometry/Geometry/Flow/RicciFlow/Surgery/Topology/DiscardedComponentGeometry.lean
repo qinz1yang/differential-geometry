@@ -14,8 +14,8 @@ noncomputable section
 universe u
 
 theorem metric_event_discarded_geometry
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : Topology.MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
     (C : ConnectedComponents E.discarded.Carrier) :
     Nonempty (StandardGeometricPresentation
       (E.discarded.toClosedOrientedManifold.component C).toClosedOrientedManifold) := by
@@ -35,7 +35,7 @@ theorem spherical_event_discarded_geometry
   exact ⟨G⟩
 
 theorem observed_history_discarded_geometry
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h : ∀ i : Fin H.eventCount, (H.event i).poincareStandardDiscarded) :
     ∀ (i : Fin H.eventCount)
       (C : ConnectedComponents (H.event i).discarded.Carrier),
@@ -44,7 +44,7 @@ theorem observed_history_discarded_geometry
   fun i C => metric_event_discarded_geometry (H.event i) (h i) C
 
 theorem tower_observation_discarded_geometry
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (h : T.hasPoincareStandardDiscarded)
     (b : ℝ) (hb : 0 ≤ b) :
     ∀ (i : Fin (T.toObservationTower.observe b hb).eventCount)

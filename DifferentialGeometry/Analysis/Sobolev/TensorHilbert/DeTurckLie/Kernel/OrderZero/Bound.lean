@@ -38,33 +38,28 @@ import all Mathlib.Topology.Metrizable.Basic
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
   (exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
-    deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
-    deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend
-    connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -72,8 +67,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency true in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -82,11 +77,11 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
     ∃ Λ : ℝ, 0 ≤ Λ ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
         {δ' : ℝ} (_hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
+        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ'),
+        (∀ j : ℕ, j ≤ a + 2 → ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+        (∀ j : ℕ, j ≤ a + 2 → ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀
@@ -99,7 +94,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
   set κ : ℝ := Real.sqrt (1 / (1 - δ₁)) with hκ_def
   have hκ_nn : 0 ≤ κ := Real.sqrt_nonneg _
   obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.exists_Csob_convexPerturbation_pointwise_C2_le
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.exists_Csob_convexPerturbation_pointwise_C2_le
       (I := I) (M := M) g₀ a ha_super
   set B : ℝ := Csob * R with hB_def
   have hB_nn : 0 ≤ B := mul_nonneg hCsob_nn hR
@@ -131,17 +126,17 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
   set P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s with hP_def
   have htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w := by
+      g₁.inner y v w = g₀.inner y v w + Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ P y v w := by
     intro y v w
     rw [hg₁, hP_def]
     exact metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w
-  have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+  have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ P)
       (|1 - s| * δ' + |s| * δ) := by
     rw [hP_def]
     exact convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
   set δP : ℝ := max (|1 - s| * δ' + |s| * δ) 0 with hδP_def
   have hδP_nn : 0 ≤ δP := le_max_right _ _
-  have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+  have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ P)
     δP :=
     metricCauchySchwarzBound_mono (I := I) (M := M) g₀ _ (le_max_left _ _) hδs_raw
   have hδP_le : δP ≤ δ₁ := by
@@ -155,7 +150,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
   rw [← hP_def, ← hB_def] at henv
   change (∑ k ∈ Finset.range 3,
     tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 (2 + k) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B at henv
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x)) ≤ B at henv
   have hquad : ∀ v w u : TangentSpace I x,
       covDerivConnectionDifferenceSqrt (I := I) g₀ g₁ x v w u ≤
         Cq * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
@@ -172,17 +167,17 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
     unfold covDerivConnectionDifferenceSqrt
     exact hCbg x v w u
   have hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
-          ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) := by
     intro u v
     have h := hCa0 g₁ P htie (δ := δP) hδP_le hδP_nn hδP_bound x u v
-    change Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+    change Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
-          ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) at h
     exact h
   exact deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_bounds

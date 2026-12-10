@@ -20,21 +20,21 @@ theorem exists_polyhedral_target_away_from_closed_core
     {C U : Set M} (hC : IsClosed C) (hU : IsOpen U) (hCU : C ⊆ U) :
     ∃ (D : SimplicialComplex ℝ E) (B : Set M),
       D.faces.Finite ∧ (∀ s ∈ D.faces, s.card ≤ p + 1) ∧
-      D.space ⊆ K.space ∧ simplicialRefines D K ∧
+      D.space ⊆ K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines D K ∧
       Disjoint (j '' D.space) C ∧ IsCompact B ∧ B ⊆ U ∧
       B ⊆ j '' K.space ∧ j '' K.space ⊆ B ∪ j '' D.space := by
   classical
   let A := K.space ∩ j ⁻¹' Uᶜ
   have hA : IsCompact A :=
-    (isCompact_space_of_finite_faces K hK).inter_right (hU.isClosed_compl.preimage hj)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK).inter_right (hU.isClosed_compl.preimage hj)
   have hAW : A ⊆ j ⁻¹' Cᶜ := by
     intro x hx hxC
     exact hx.2 (hCU hxC)
   obtain ⟨P, J, D, hP, hPspace, hPref, hPdim, _, _, _, _, hD, hDP, hDW, _, hinterior⟩ :=
-    exists_subcomplex_neighborhood_preserving K ⊥ hK (empty_subset _)
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.exists_subcomplex_neighborhood_preserving K ⊥ hK (empty_subset _)
       hA inter_subset_left (hC.isOpen_compl.preimage hj) hAW hdim
   let : CompactSpace P.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces P hP)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces P hP)
   let Z : Set P.space := (interior (Subtype.val ⁻¹' D.space))ᶜ
   let B : Set M := (fun x : P.space => j x.1) '' Z
   have hDK : D.space ⊆ K.space := by

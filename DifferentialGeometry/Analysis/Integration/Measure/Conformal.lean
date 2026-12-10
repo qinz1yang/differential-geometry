@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open MeasureTheory
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,9 +28,9 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem chartDensity_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (a x : M) :
-    chartDensity (conformalMetric g u) a x =
-      Real.exp ((Module.finrank Real E : Real) * u x) * chartDensity g a x := by
-  unfold chartDensity
+    Chart.chartDensity (conformalMetric g u) a x =
+      Real.exp ((Module.finrank Real E : Real) * u x) * Chart.chartDensity g a x := by
+  unfold Chart.chartDensity
   have hgram : chartGramMatrix (conformalMetric g u) a x =
       Real.exp (2 * u x) • chartGramMatrix g a x := by
     ext i j
@@ -48,16 +48,16 @@ theorem chartDensity_conformalMetric
 
 theorem chartLocalMeasure_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (a : M) :
-    chartLocalMeasure (I := I) (conformalMetric g u) a =
-      (chartLocalMeasure (I := I) g a).withDensity
+    Chart.chartLocalMeasure (I := I) (conformalMetric g u) a =
+      (Chart.chartLocalMeasure (I := I) g a).withDensity
         (fun x => ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))) := by
-  let μ := (modelHaar (E := E)).restrict (extChartAt I a).target
+  let μ := (Chart.modelHaar (E := E)).restrict (extChartAt I a).target
   let F := (extChartAt I a).symm
-  let d : E → ℝ≥0∞ := fun y => ENNReal.ofReal (chartDensity g a (F y))
+  let d : E → ℝ≥0∞ := fun y => ENNReal.ofReal (Chart.chartDensity g a (F y))
   let w : M → ℝ≥0∞ := fun x =>
     ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))
-  have hF : AEMeasurable F μ := aemeasurable_extChartAt_symm_restrict_target a
-  have hd : AEMeasurable d μ := aemeasurable_chartDensity_symm_pullback g a
+  have hF : AEMeasurable F μ := Riemannian.aemeasurable_extChartAt_symm_restrict_target a
+  have hd : AEMeasurable d μ := Riemannian.aemeasurable_chartDensity_symm_pullback g a
   have hw : Measurable w :=
     (Real.continuous_exp.comp (continuous_const.mul u.contMDiff.continuous)).measurable.ennreal_ofReal
   have hwF : AEMeasurable (w ∘ F) μ := hw.comp_aemeasurable hF
@@ -65,9 +65,9 @@ theorem chartLocalMeasure_conformalMetric
     hF.mono_ac (withDensity_absolutelyContinuous μ d)
   have hF'' : AEMeasurable F (μ.withDensity (d * (w ∘ F))) :=
     hF.mono_ac (withDensity_absolutelyContinuous μ _)
-  have hshape : chartLocalMeasure (I := I) (conformalMetric g u) a =
+  have hshape : Chart.chartLocalMeasure (I := I) (conformalMetric g u) a =
       Measure.map F (μ.withDensity (d * (w ∘ F))) := by
-    unfold chartLocalMeasure
+    unfold Chart.chartLocalMeasure
     congr 2
     funext y
     rw [chartDensity_conformalMetric, ENNReal.ofReal_mul (Real.exp_pos _).le]
@@ -90,21 +90,21 @@ theorem chartLocalMeasure_conformalMetric
 theorem riemannianMeasure_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (ρ : SmoothPartitionOfUnity M I M Set.univ) :
-    riemannianMeasure (I := I) (conformalMetric g u) ρ =
-      (riemannianMeasure (I := I) g ρ).withDensity
+    Riemannian.riemannianMeasure (I := I) (conformalMetric g u) ρ =
+      (Riemannian.riemannianMeasure (I := I) g ρ).withDensity
         (fun x => ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))) := by
   let w : M → ℝ≥0∞ := fun x =>
     ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))
   have hw : Measurable w :=
     (Real.continuous_exp.comp (continuous_const.mul u.contMDiff.continuous)).measurable.ennreal_ofReal
-  unfold riemannianMeasure
+  unfold Riemannian.riemannianMeasure
   rw [withDensity_sum]
   congr 1
   funext a
   rw [chartLocalMeasure_conformalMetric]
-  change ((chartLocalMeasure (I := I) g a).withDensity w).withDensity
+  change ((Chart.chartLocalMeasure (I := I) g a).withDensity w).withDensity
       (fun x => ENNReal.ofReal (ρ a x)) =
-    ((chartLocalMeasure (I := I) g a).withDensity
+    ((Chart.chartLocalMeasure (I := I) g a).withDensity
       (fun x => ENNReal.ofReal (ρ a x))).withDensity w
   have hρ : Measurable (fun x => ENNReal.ofReal (ρ a x)) :=
     (ρ a).contMDiff.continuous.measurable.ennreal_ofReal
@@ -114,21 +114,21 @@ theorem integral_conformalMetric_eq_integral_smul_exp
     [T2Space M] [SigmaCompactSpace M]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (f : M → V) :
-    (∫ x, f x ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
+    (∫ x, f x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
       ∫ x, Real.exp ((Module.finrank Real E : Real) * u x) • f x
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   have hvolume :
-      riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u) =
-        (riemannianVolumeMeasure (I := I) (M := M) g).withDensity
+      Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u) =
+        (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).withDensity
           (fun x => ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))) := by
-    simpa only [riemannianVolumeMeasure_def] using
-      riemannianMeasure_conformalMetric g u (chartAtlasPOU I M)
+    simpa only [Riemannian.riemannianVolumeMeasure_def] using
+      riemannianMeasure_conformalMetric g u (Riemannian.chartAtlasPOU I M)
   rw [hvolume]
   let w : M → ENNReal := fun x => ENNReal.ofReal
     (Real.exp ((Module.finrank Real E : Real) * u x))
   have hw : Measurable w :=
     (Real.continuous_exp.comp (continuous_const.mul u.contMDiff.continuous)).measurable.ennreal_ofReal
-  have hw_top : ∀ᵐ x ∂riemannianVolumeMeasure (I := I) (M := M) g, w x < (⊤ : ENNReal) :=
+  have hw_top : ∀ᵐ x ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g, w x < (⊤ : ENNReal) :=
     Filter.Eventually.of_forall fun x => by simp [w]
   rw [integral_withDensity_eq_integral_toReal_smul₀ hw.aemeasurable hw_top]
   apply integral_congr_ae
@@ -141,15 +141,15 @@ theorem integral_inner_gradientFun_conformalMetric
     (∫ x, (conformalMetric g u).inner x
         (Geometry.Operator.gradientFun (conformalMetric g u) f x)
         (Geometry.Operator.gradientFun (conformalMetric g u) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
+      ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
       ∫ x, Real.exp (((Module.finrank Real E : Real) - 2) * u x) *
         g.inner x (Geometry.Operator.gradientFun g f x) (Geometry.Operator.gradientFun g h x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   rw [integral_conformalMetric_eq_integral_smul_exp]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
   dsimp only
-  rw [Geometry.Operator.inner_gradientFun_conformalMetric]
+  rw [DifferentialGeometry.Geometry.Metric.Conformal.inner_gradientFun_conformalMetric]
   change Real.exp ((Module.finrank Real E : Real) * u x) *
       (Real.exp (-(2 * u x)) * _) = _
   rw [← mul_assoc, ← Real.exp_add]
@@ -163,10 +163,10 @@ theorem integral_inner_gradientFun_conformalMetric_of_finrank_eq_two
     (∫ x, (conformalMetric g u).inner x
         (Geometry.Operator.gradientFun (conformalMetric g u) f x)
         (Geometry.Operator.gradientFun (conformalMetric g u) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
+      ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
       ∫ x, g.inner x (Geometry.Operator.gradientFun g f x) (Geometry.Operator.gradientFun g h x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   rw [integral_inner_gradientFun_conformalMetric]
   simp only [hn, Nat.cast_ofNat, sub_self, zero_mul, Real.exp_zero, one_mul]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

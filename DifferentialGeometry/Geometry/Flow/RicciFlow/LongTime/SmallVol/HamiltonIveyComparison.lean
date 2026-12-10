@@ -12,10 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
@@ -24,8 +23,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem sqrt_normSq_le_of_mem_fixedHamiltonIveyRegion {X : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
-    (g : SmoothRiemannianMetric ThreeModel X) {a : ℝ} (ha : 0 < a) (x : X)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) {a : ℝ} (ha : 0 < a) (x : X)
     (hHI : InFixedHamiltonIveyRegion g a x) :
     Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤
       2 * Real.sqrt 3 * (3 / 2 * |metricScalarAt g x| + Real.exp 4 / a) := by
@@ -35,13 +34,13 @@ theorem sqrt_normSq_le_of_mem_fixedHamiltonIveyRegion {X : Type u} [TopologicalS
   let A := metricAlgebraicCurvatureTensorAt g x
   have hR := metricScalar_eq_two_mul_sum_ordered g x basis horth
   rw [Fin.sum_univ_three] at hR
-  set k0 := orderedSectionalCurvaturesAt (I := ThreeModel) x basis A 0 with hk0
-  set k1 := orderedSectionalCurvaturesAt (I := ThreeModel) x basis A 1 with hk1
-  set k2 := orderedSectionalCurvaturesAt (I := ThreeModel) x basis A 2 with hk2
-  have h10 : k1 ≤ k0 := orderedSectionalCurvaturesAt_one_le_zero (I := ThreeModel) x basis A
-  have h21 : k2 ≤ k1 := orderedSectionalCurvaturesAt_two_le_one (I := ThreeModel) x basis A
+  set k0 := orderedSectionalCurvaturesAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A 0 with hk0
+  set k1 := orderedSectionalCurvaturesAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A 1 with hk1
+  set k2 := orderedSectionalCurvaturesAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A 2 with hk2
+  have h10 : k1 ≤ k0 := orderedSectionalCurvaturesAt_one_le_zero (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A
+  have h21 : k2 ≤ k1 := orderedSectionalCurvaturesAt_two_le_one (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A
   have hmem := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion g a x).mp hHI
-  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := ThreeModel) g x basis horth A]
+  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x basis horth A]
     at hmem
   change 0 ≤ 2 * k2 ∨ fixedHamiltonIveyBarrier a (-(2 * k2)) ≤ metricScalarAt g x at hmem
   set R := metricScalarAt g x with hRdef
@@ -67,19 +66,19 @@ theorem sqrt_normSq_le_of_mem_fixedHamiltonIveyRegion {X : Type u} [TopologicalS
             rw [lt_div_iff₀ ha]
             linarith [not_le.mp haX]
           refine ⟨by linarith, by linarith⟩
-  have habs : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := ThreeModel) x basis A i| ≤ b := by
+  have habs : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A i| ≤ b := by
     intro i
-    have hanti := orderedSectionalCurvaturesAt_antitone (I := ThreeModel) x basis A
+    have hanti := orderedSectionalCurvaturesAt_antitone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A
     have hle0 := hanti (Fin.zero_le i)
-    have hle2 : orderedSectionalCurvaturesAt (I := ThreeModel) x basis A i ≥ k2 := by
+    have hle2 : orderedSectionalCurvaturesAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x basis A i ≥ k2 := by
       have hi : i ≤ (2 : Fin 3) := by fin_cases i <;> decide
       exact hanti hi
     rw [abs_le]
     exact ⟨by linarith [hk0b.2], by linarith [hk0b.1]⟩
-  exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeModel) g x basis
+  exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x basis
     horth A habs
 
-theorem invSq_le_scalar_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem invSq_le_scalar_of_hamiltonIvey {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {M c c' : ℝ} (hM : 0 < M)
     (hnr : ∀ s, 0 ≤ s → nr s ≤ M) (hc : 0 < c) (hc' : 0 < c')
     (hHI : ∀ n, let H := (F.tower.history n).toHistory;
@@ -156,9 +155,9 @@ theorem invSq_le_scalar_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metr
   nlinarith [mul_nonneg h30 hRpos.le]
 
 theorem localKappaWindow_zero_of_preparedChain_of_hamiltonIvey (D : ℝ)
-    (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
+    (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A c c' : ℝ}, 0 < A → 0 < c → 0 < c' →
       q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
       ∀ records : CutoffRecords F q,
@@ -182,7 +181,7 @@ theorem localKappaWindow_zero_of_preparedChain_of_hamiltonIvey (D : ℝ)
     (q.neckRadius_pos 0 le_rfl) (fun s hs => hanti (Set.mem_Ici.mpr le_rfl) hs hs) hc hc' hHI hlow
   exact hE hA hDq hacc' hord records hwin hanti hcanon hcomp hdeg hacc hwide
 
-theorem history_hamiltonIvey_and_scalar_lower_bound_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem history_hamiltonIvey_and_scalar_lower_bound_of_records {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords F q) :
     ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧
       (∀ n, let H := (F.tower.history n).toHistory;
@@ -201,9 +200,9 @@ theorem history_hamiltonIvey_and_scalar_lower_bound_of_records {P : OrientedThre
     exact h
 
 theorem localKappaWindow_zero_of_narrowTuple_records (D : ℝ)
-    (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
+    (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A : ℝ}, 0 < A →
       q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
       ∀ records : CutoffRecords F q,

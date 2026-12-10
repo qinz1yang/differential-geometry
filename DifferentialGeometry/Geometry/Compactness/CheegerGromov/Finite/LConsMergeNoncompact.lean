@@ -28,15 +28,15 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u w
 
@@ -67,7 +67,7 @@ theorem exists_coordinate_subsequence_of_comparison_maps {N : Type} [MetricSpace
     rw [hi x hx, id_eq, dist_self]
     exact hη
   obtain ⟨W, m, w, χ, hχ, hWp, hWc, -, -, e, he, hcoord, -⟩ :=
-    exists_product_limit_with_coordinate_pullback h hR hε (fun i => Φ (i + T))
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_product_limit_with_coordinate_pullback h hR hε (fun i => Φ (i + T))
       (hδ.comp (tendsto_add_atTop_nat T)) (fun i => j (i + T)) hdom hround
   exact ⟨fun i => χ i + T, hχ.add_const T, W, m, w, hWp, hWc, e, he, hcoord⟩
 
@@ -85,7 +85,7 @@ theorem exists_lcons_merge_noncompact
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
@@ -107,12 +107,12 @@ theorem exists_lcons_merge_noncompact
         (letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
           ⟨G.toRiemannianMetric⟩
          IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N) ∧
-        PointedGHConverges (fun i => p (φ i)) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => p (φ i)) q ∧
         (∀ i, q ∈ (j i).source ∧ j i q = p (φ i)) ∧
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin 3))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).symm))
             (chartCoeff G x)) ∧
@@ -177,7 +177,7 @@ theorem exists_lcons_merge_noncompact_oriented
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
@@ -200,12 +200,12 @@ theorem exists_lcons_merge_noncompact_oriented
         (letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
           ⟨G.toRiemannianMetric⟩
          IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N) ∧
-        PointedGHConverges (fun i => p (φ i)) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => p (φ i)) q ∧
         (∀ i, q ∈ (j i).source ∧ j i q = p (φ i)) ∧
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin 3))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).symm))
             (chartCoeff G x)) ∧
@@ -272,7 +272,7 @@ theorem exists_lcons_merge_noncompact_of_forall_bounds
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
@@ -294,12 +294,12 @@ theorem exists_lcons_merge_noncompact_of_forall_bounds
         (letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
           ⟨G.toRiemannianMetric⟩
          IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N) ∧
-        PointedGHConverges (fun i => p (φ i)) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => p (φ i)) q ∧
         (∀ i, q ∈ (j i).source ∧ j i q = p (φ i)) ∧
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin 3))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).symm))
             (chartCoeff G x)) ∧
@@ -335,7 +335,7 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
@@ -393,4 +393,4 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
     ?_⟩
   exact ⟨S, mS, cS, iS, hc, hconnS, ho, ⟨ψ⟩, κ, hsecS, hR⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

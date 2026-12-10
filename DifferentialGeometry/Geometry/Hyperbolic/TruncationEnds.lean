@@ -301,7 +301,7 @@ private theorem cuspCylinder_image_positive (i : Fin Tr.count) :
       (cuspCylinderHomeomorph.symm_apply_apply p)⟩
 
 theorem endCount_eq_count :
-    DifferentialGeometry.Geometry.Topology.endCount H.Carrier = (Tr.count : ℕ∞) := by
+    DifferentialGeometry.Topology.Ends.endCount H.Carrier = (Tr.count : ℕ∞) := by
   let C : Fin Tr.count → Type := fun _ => Topology.Torus
   let e : (i : Fin Tr.count) → C i × Ici (0 : ℝ) → H.Carrier :=
     fun i => Tr.cuspMap i ∘ cuspCylinderHomeomorph.symm
@@ -339,7 +339,7 @@ theorem endCount_eq_count :
     rw [hcore]
     exact isCompact_range Tr.inclusion.continuous
   simpa only [Nat.card_fin] using
-    DifferentialGeometry.Geometry.Topology.endCount_eq_card_of_finite_cylindrical_ends
+    DifferentialGeometry.Topology.Ends.endCount_eq_card_of_finite_cylindrical_ends
       C e he hopen hdisjoint hc
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

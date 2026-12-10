@@ -21,9 +21,8 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
+open DifferentialGeometry.RicciFlow
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
@@ -40,18 +39,18 @@ section Main
 
 variable [T2Space N] [SigmaCompactSpace N]
 
-theorem exists_solutionOn_pullbackRestrict {D : RealTimeInterval}
-    (S : SolutionFamily (I := 𝓡 3) (M := N)) (hS : IsSolutionOn (I := 𝓡 3) S D)
+theorem exists_solutionOn_pullbackRestrict {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := N)) (hS : IsSolutionOn (I := 𝓡 3) S D)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
-    ∃ S' : SolutionFamily (I := 𝓡 3) (M := U), IsSolutionOn (I := 𝓡 3) S' D ∧
+    ∃ S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U), IsSolutionOn (I := 𝓡 3) S' D ∧
       ∀ r : ℝ, S'.metric r = pullbackRestrict H (S.metric r) f U hF
         (DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_open_embedding
           (I := 𝓡 3) (J := 𝓡 3) f U hF hemb) := by
   obtain ⟨V, Φ, hΦ⟩ :=
     DifferentialGeometry.Geometry.Manifold.exists_diffeomorph_onto_open_of_isSmoothEmbedding f U hemb
   have : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
   have : SigmaCompactSpace U := Φ.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let S1 := solutionOnRestrictOpen (I := 𝓡 3) S V
   refine ⟨solutionOnPullback (I := 𝓡 3) S1 Φ,
@@ -69,8 +68,8 @@ theorem exists_solutionOn_pullbackRestrict {D : RealTimeInterval}
     exact mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) x
       ((contMDiff_subtype_val (I := 𝓡 3) (U := V)).mdifferentiableAt hinf)
       (Φ.contMDiff.mdifferentiableAt hinf) (v := u)
-  change (Diffeomorph.pullbackMetric (I := 𝓡 3) ((S.metric r).restrictOpen V) Φ).inner x v w = _
-  rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  change (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := 𝓡 3) ((S.metric r).restrictOpen V) Φ).inner x v w = _
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
     pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner, hd v, hd w]
   have hx : ((Φ x : V) : N) = f x := hΦ x
   have key : ∀ y y' : N, y = y' → ∀ a b : EuclideanSpace ℝ (Fin 3),
@@ -94,11 +93,11 @@ end
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow
 open Set Filter TopologicalSpace Bundle
-open DifferentialGeometry.Topology.Manifold Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 
@@ -124,7 +123,7 @@ theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [T2Space N] [SigmaCompactSpace N]
     (φ : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y)) (hφinj : Set.InjOn φ U)
-    (t : ℝ) (D : RealTimeInterval) (G : SolutionFamily (I := 𝓡 3) (M := N)) (hG : IsSolutionOn (I := 𝓡 3) G D)
+    (t : ℝ) (D : Analysis.TimeInterval.RealTimeInterval) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := N)) (hG : IsSolutionOn (I := 𝓡 3) G D)
     (hreg : Icc t (2 * t) ⊆ D.regular)
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3))
       ((𝓡 3).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)) ∞
@@ -133,11 +132,11 @@ theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           (fun x => TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x →L[ℝ] ℝ)))
       (Icc t (2 * t) ×ˢ (Set.univ : Set N)))
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (hgG : ∀ r ∈ Icc t (2 * t), G.metric r = g r) :
-    ∃ (D' : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := U)),
+    ∃ (D' : Analysis.TimeInterval.RealTimeInterval) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)),
       IsSolutionOn (I := 𝓡 3) S' D' ∧ Icc t (2 * t) ⊆ D'.regular ∧
       (∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S'.metric p.1) x₀ p.2 i j)
           (Icc t (2 * t) ×ˢ
             (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
@@ -147,7 +146,7 @@ theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   obtain ⟨S', hS', hmet⟩ := exists_solutionOn_pullbackRestrict H G hG φ U hF hemb
   refine ⟨D, S', hS', hreg, ?_, ?_⟩
   · intro x₀ i j
-    refine chartGramMatrix_joint_contMDiffOn_of_pullback G.metric (Icc t (2 * t)) hjoint
+    refine DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback G.metric (Icc t (2 * t)) hjoint
       S'.metric (fun x : U => φ x) (Geometry.Metric.Pullback.contMDiff_restrict φ U hF) ?_ x₀ i j
     intro r _ x u v
     rw [hmet r]

@@ -25,8 +25,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_aemeasurable_ae_tendsto_subseq_of_disk_energy_bounded
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M)) {A : ℝ}
@@ -57,7 +57,7 @@ theorem exists_aemeasurable_ae_tendsto_subseq_of_disk_energy_bounded
   let eC : EMetricSpace C := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) C
   let : EMetricSpace C := eC
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   let : UniformSpace C := mC.toUniformSpace
   have hedist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=

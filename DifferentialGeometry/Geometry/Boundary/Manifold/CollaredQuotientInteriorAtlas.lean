@@ -13,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -102,7 +101,6 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 theorem unitIntervalCollaredGluing_mem_interior :
     (⟨(1 : ℝ) / 2, by norm_num⟩ : Icc (0 : ℝ) 1) ∈ (𝓡∂ 1).interior (Icc (0 : ℝ) 1) := by

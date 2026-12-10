@@ -22,7 +22,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {kind : CarrierModel}
 
 def relativeCapNativePieceCarrier (S : EmbeddedCutSystem W kind) (i : Fin S.count) :
@@ -72,18 +72,18 @@ theorem relativeCapNativePieceDiffeomorph_apply (S : EmbeddedCutSystem W kind)
   S.pieceDiffeomorph_apply i q
 
 def relativeCapProductFibration (S : EmbeddedCutSystem W kind) (i : Fin S.count)
-    (B : CompactSurface.{u})
-    (e : (B.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.kind).prod (𝓡 1),
+    (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : (B.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1),
       (relativeCapNativePieceCarrier S i).model⟯ (relativeCapNativePieceCarrier S i).Carrier) :
-    CircleFibration S.cutCarrier (S.components.piece i) :=
-  CircleFibration.ofProductDiffeomorph B
+    Geometrization.GraphPresentation.CircleFibration S.cutCarrier (S.components.piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph B
     (e.trans (relativeCapNativePieceDiffeomorph S i)).symm
 
 def relativeCapProductRaw (S : EmbeddedCutSystem W kind) (i : Fin S.count)
-    (B : CompactSurface.{u})
-    (e : (B.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.kind).prod (𝓡 1),
+    (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : (B.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1),
       (relativeCapNativePieceCarrier S i).model⟯ (relativeCapNativePieceCarrier S i).Carrier) :
-    RawGraphPresentation (componentCarrier S.cutCarrier S.components i) :=
+    Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier S.cutCarrier S.components i) :=
   (S.toTorusPresentation.ofPiece i).withFibration fun j =>
     Fin.cases ((relativeCapProductFibration S i B e).toComponent S.components i)
       (fun r => r.elim0) j
@@ -107,4 +107,4 @@ theorem relativeCapTransportInteriorGeometry_model {C D : CompactCarrier.{u}}
     letI := Manifold.interiorIsManifold D.model ∞ (M := D.pieceInterior V)
     (transportInteriorGeometry e g).model = g.model := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

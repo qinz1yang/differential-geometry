@@ -19,13 +19,13 @@ universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 section Bridges
 
 end Bridges
 
-theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion (H : ObservedHistory.{u})
+theorem DifferentialGeometry.RicciFlow.EventData.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
     (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (htr : H.isTracedRegion t p (2 * s) (τ * s ^ 2) (C₀ / s ^ 2)) (m : ℕ) :
@@ -38,7 +38,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
   obtain ⟨a, hat, ha, U, hU, -, -, -, -, -, S, hS, -, hRm, hcurrent, -⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t p htr
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U :=
     hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t)
   have hmemU : ∀ y, riemannianEDistOf (H.stageMetric (H.activeStage t) t) p y <
@@ -68,11 +68,11 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
   have hlt : t.val - τ * s ^ 2 / 2 < t.val := by linarith
   have hK : 0 < C₀ / s ^ 2 := by positivity
   have hcarrier : Icc (t.val - τ * s ^ 2 / 2) t.val ⊆
-      (RealTimeInterval.closed a.val t.val hat).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).carrier := by
     intro u hu
     exact ⟨by rw [ha]; linarith [hu.1], hu.2⟩
   have hregular : Ico (t.val - τ * s ^ 2 / 2) t.val ⊆
-      (RealTimeInterval.closed a.val t.val hat).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).regular := by
     intro u hu
     exact ⟨by rw [ha]; linarith [hu.1], hu.2⟩
   have hcurv : ∀ u ∈ Icc (t.val - τ * s ^ 2 / 2) t.val,
@@ -88,7 +88,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
     finrank_euclideanSpace_fin] at h
   simpa only [Nat.cast_ofNat] using h
 
-theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
+theorem DifferentialGeometry.RicciFlow.EventData.ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
     (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (htr : H.isTracedRegion t p (2 * s) (τ * s ^ 2) (C₀ / s ^ 2)) (m : ℕ) :
@@ -99,4 +99,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.c
           C₀ / Real.sqrt (τ / 2) ^ m / s ^ (m + 2) := by
   intro q hq
   rw [curvatureDerivativeNorm_eq_curvDerivNorm]
-  exact ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq
+  exact EventData.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq

@@ -16,11 +16,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -33,8 +32,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -120,7 +119,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ :=
     hPweak 1 hone (Fin.cons i e) j
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -129,14 +128,14 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   have hΩW : closure Ω ⊆ W := hΩs
   have hbounded (C : ℝ × EuStd → ℝ) (hC : ContinuousOn C (D.regular ×ˢ W)) :
       MemLp C ∞ ν₀ := by
-    have hm := (hC.mono (prod_mono hreg hΩW)).memLp_top_of_subset_isCompact
+    have hm := (hC.mono (_root_.Set.prod_mono hreg hΩW)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hm
     exact hm.mono_measure hmeasure
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ W) :=
-    (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))
+    (Dirichlet.densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hρne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ W) : ρ p ≠ 0 :=
     ne_of_gt (densityOnEuclid_pos (g p.1) α ((image_mono interior_subset) hp.2))
   have hρinv := hbounded (fun p => (ρ p)⁻¹) (hρ.continuousOn.inv₀ hρne)
@@ -145,11 +144,11 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     (hρ.fderiv_of_isOpen (D.regular_isOpen.prod hW) (by simp)).clm_apply contDiffOn_const
   have hDρ := hbounded _ hDρsmooth.continuousOn
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ W) :=
-    weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
   have hAb (i j) := hbounded (A i j) (hA i j).continuousOn
   have hDAb (i j) : MemLp
       (fun p => fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1)) ∞ ν₀ :=
-    hbounded _ (((weightedInvGramOnEuclid_family_fderiv_contDiffOn
+    hbounded _ (((Dirichlet.weightedInvGramOnEuclid_family_fderiv_contDiffOn
       (G := G) hG Subset.rfl α hW Subset.rfl i j).clm_apply contDiffOn_const).continuousOn)
   have hAs (i j) : ∀ᵐ t ∂μ₀, ContDiffOn ℝ (⊤ : ℕ∞) (fun z => A i j (t, z)) Ω₀ := by
     filter_upwards [ae_restrict_of_ae (s := Icc c d)
@@ -157,7 +156,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     exact (hA i j).comp (contDiffOn_const.prodMk contDiffOn_id)
       (fun z hz => ⟨hreg ht, hΩW (subset_closure (hsub hz))⟩)
   have hregion : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ W :=
-    prod_mono (fun t ht => hreg ⟨(hac.trans ht.1).le, (ht.2.trans hdb).le⟩)
+    _root_.Set.prod_mono (fun t ht => hreg ⟨(hac.trans ht.1).le, (ht.2.trans hdb).le⟩)
       (hsub.trans (subset_closure.trans hΩW))
   have hweak₀ (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
@@ -165,9 +164,9 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
         (∑ i, ∑ j, ∫ p, A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
           ∫ p, S p * φ p ∂ν₀ := by
     have hbase := hweak φ hφ hφc
-      (hφs.trans (prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) hsub))
+      (hφs.trans (_root_.Set.prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) hsub))
     have hφsupport : tsupport φ ⊆ Icc c d ×ˢ Ω₀ :=
-      hφs.trans (prod_mono Ioo_subset_Icc_self Subset.rfl)
+      hφs.trans (_root_.Set.prod_mono Ioo_subset_Icc_self Subset.rfl)
     have hres (v : ℝ × EuStd) (C : ℝ × EuStd → ℝ) :
         (∫ p, C p * fderiv ℝ φ p v ∂ν) = ∫ p, C p * fderiv ℝ φ p v ∂ν₀ := by
       apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet hsub
@@ -238,7 +237,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   have hC (i) : ContDiffOn ℝ (⊤ : ℕ∞) (C i) (D.regular ×ˢ W) := by
     apply ContDiffOn.sum
     intro j _
-    exact hr.mul ((weightedInvGramOnEuclid_family_fderiv_contDiffOn
+    exact hr.mul ((Dirichlet.weightedInvGramOnEuclid_family_fderiv_contDiffOn
       (G := G) hG Subset.rfl α hW Subset.rfl i j).clm_apply contDiffOn_const)
   let Idx := (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
     (Fin (Module.finrank ℝ EuN) ⊕ Bool)
@@ -339,8 +338,8 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   simpa only [interior_Icc] using hRt
 
 theorem exists_local_second_weak_time_derivative_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -383,8 +382,8 @@ theorem exists_local_second_weak_time_derivative_of_metric_divergence_equation
   exact ⟨Q 0 (fun i => Fin.elim0 i), Rt 0 (fun i => Fin.elim0 i), hQ, hRt⟩
 
 theorem exists_local_weak_partial_trees_all_orders_of_metric_divergence_second_time_derivative
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -480,9 +479,8 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -495,8 +493,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_timeH1_weak_partial_trees_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -552,8 +550,8 @@ theorem exists_local_timeH1_weak_partial_trees_of_metric_divergence_equation
     (fun k _ γ i => hPweak k γ i) (fun k _ γ i => hQweak k γ i) hroot m le_rfl β
 
 private theorem exists_timeH1_partial_tree_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -602,8 +600,8 @@ private theorem exists_timeH1_partial_tree_of_metric_divergence_equation
   exact ht.1.trans hu
 
 theorem exists_local_timeH1_with_smooth_spatial_slices_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -637,8 +635,8 @@ theorem exists_local_timeH1_with_smooth_spatial_slices_of_metric_divergence_equa
     TimeSobolev.exists_contDiffOn_ae_eq_toFun_of_weak_partial_tree (sub_pos.mpr hcd) hΩ₀ W hWweak⟩
 
 theorem exists_local_timeH1_with_sobolev_continuity_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -742,8 +740,8 @@ private theorem exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_memLp
     fun _ h => h.1.trans h.2
 
 theorem exists_local_contDiffOn_timeH1_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -789,8 +787,8 @@ theorem exists_local_contDiffOn_timeH1_of_metric_divergence_equation
     (n := n) hcd hΩ₀ hμ₀ ((Lp.memLp U).mono_measure hmeasure) R Rt hR hRt
 
 theorem exists_local_contDiffOn_timeH1_of_homogeneous_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)

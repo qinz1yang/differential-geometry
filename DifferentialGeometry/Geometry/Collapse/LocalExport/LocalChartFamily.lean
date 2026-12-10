@@ -17,8 +17,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,8 +26,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Data
 
@@ -74,13 +74,13 @@ structure SlimFamily (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ) where
   centres : Set X
   finite_centres : centres.Finite
-  centres_subset : centres ⊆ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 1 ∧
+  centres_subset : centres ⊆ {p | p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρ β 1 ∧
     (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
       Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
   disjoint_centres : centres.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3))
-  covers : ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 1,
+  covers : ∀ p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρ β 1,
     (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
       Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
@@ -97,12 +97,12 @@ structure EdgeFamily (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   centres : Set X
   finite_centres : centres.Finite
   strong : ∀ j ∈ centres,
-    @isEdgePoint.{u, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) j Δ b s
+    @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) j Δ b s
   disjoint_centres : centres.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3))
   covers_strong : ∀ a : X,
-    @isEdgePoint.{u, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ b s →
+    @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ b s →
     ∃ j ∈ centres, dist a j < Δ * ρ j
-  covers_nonslim : ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 1,
+  covers_nonslim : ∀ p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρ β 1,
     ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
       Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
@@ -116,11 +116,11 @@ structure EdgeFamily (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   smoothing_nonneg : ∀ x, 0 ≤ smoothing x
   lipschitz_smoothing : LipschitzWith (Real.toNNReal (1 + ε)) smoothing
   smoothing_value : ∀ p ∈ centres, ∀ x, |smoothing x - infDist x (closure
-    {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'})| <
+    {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'})| <
       μ * (Δ * ρ p)
   chart : (j : X) → j ∈ centres →
     let A : Set X := closure
-      {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
+      {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
     let hMc : CompleteSpace X := complete_of_compact
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -155,7 +155,7 @@ structure LocalChartFamily (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   circle : CircleFamily 𝓘(ℝ, E3) X ρ hρ β
   slim : SlimFamily X g hmetric ρ hρ β Δ σs K
   edge : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc
-  exhaustion : ∀ x : X, x ∈ scaledSplittingStratum.{u, 0} ρ hρ β 0 ∨
+  exhaustion : ∀ x : X, x ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρ β 0 ∨
     (∃ j ∈ circle.centres, x ∈ ball j (2 * ρ j)) ∨
     (∃ j ∈ slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
     ∃ j ∈ edge.centres, dist x j < 2 * Δ * ρ j

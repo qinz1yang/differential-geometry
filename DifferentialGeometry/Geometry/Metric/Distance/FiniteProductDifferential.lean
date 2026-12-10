@@ -25,10 +25,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.FiniteMetricDistance
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -101,7 +101,7 @@ theorem inner_self_mfderiv_eq_of_l2_dist_sq
         inner ℝ (fderiv ℝ a x w) (fderiv ℝ a x w) :=
   inner_mfderiv_eq_of_l2_dist_sq g hr hnorm hu hv ha hdist w w
 
-open DifferentialGeometry.Geometry.ExactSplitting in
+open DifferentialGeometry.Geometry.Metric.Splitting in
 theorem real_l2_metric_differential (x w z : ℝ) :
     realFrameMetric.inner x w z = realFrameMetric.inner 0 0 0 + inner ℝ w z := by
   have hn : ∀ (p : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) p),
@@ -120,4 +120,4 @@ theorem real_l2_metric_differential (x w z : ℝ) :
   change realFrameMetric.inner x w z = realFrameMetric.inner 0 0 0 + inner ℝ w z at h
   exact h
 
-end DifferentialGeometry.Geometry.FiniteMetricDistance
+end DifferentialGeometry.Geometry.Metric.Distance

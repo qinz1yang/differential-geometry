@@ -15,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open MeasureTheory Set
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Defs DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
 variable {E F H G M N : Type*}

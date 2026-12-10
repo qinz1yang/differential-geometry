@@ -10,10 +10,8 @@ set_option autoImplicit false
 open Bundle Manifold MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,16 +25,16 @@ theorem gradient_norm_le_weak_gradient_norm
     (g : SmoothRiemannianMetric I M)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {G : ∀ x : M, TangentSpace I x}
-    (hG_weak : HasWeakRiemannianGradLp (I := I) (M := M) g u G)
+    (hG_weak : Intrinsic.Lp.HasWeakRiemannianGradLp (I := I) (M := M) g u G)
     (hG_p1 : MemLp (fun x : M => Real.sqrt (g.inner x (G x) (G x))) 1
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g)) :
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) :
     (fun x : M => Real.sqrt
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun
             (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun
             (I := I) g u x))) ≤ᵐ[
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g]
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g]
       (fun x : M => Real.sqrt (g.inner x (G x) (G x))) := by
   classical
   let : MeasurableSpace E := borel E
@@ -44,13 +42,13 @@ theorem gradient_norm_le_weak_gradient_norm
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have : IsFiniteMeasure
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
   set σ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨_, hu_smooth⟩ with hσ_def
   have hgradFun_weak :
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.HasWeakRiemannianGradLp
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.HasWeakRiemannianGradLp
         (I := I) (M := M) g u
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u) :=
     DifferentialGeometry.Analysis.Sobolev.Equivalence.hasWeakRiemannianGradLp_gradFun (I := I) (M := M) g hu_smooth
@@ -58,23 +56,23 @@ theorem gradient_norm_le_weak_gradient_norm
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x))) q
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) := by
     intro q
     exact DifferentialGeometry.Analysis.Sobolev.Equivalence.memLp_g_norm_gradFun_smooth (I := I) (M := M) g q hu_smooth
   have hgrad_p1 : MemLp (fun x : M => Real.sqrt
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x))) 1
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) :=
     hgrad_p_any 1
   have h_pair_zero :
       (fun x : M => g.inner x (G x) (σ x) -
         g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
           (σ x))
-      =ᵐ[DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g]
+      =ᵐ[DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g]
       (fun _ => 0) :=
-    HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
+    Intrinsic.Lp.HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
       (I := I) (M := M) hG_weak hgradFun_weak hG_p1 hgrad_p1 σ
   filter_upwards [h_pair_zero] with x hx
   have hσ_eq :
@@ -198,4 +196,4 @@ theorem gradient_norm_le_weak_gradient_norm
   · rw [← h_ww_zero, Real.sqrt_zero]
     exact Real.sqrt_nonneg _
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

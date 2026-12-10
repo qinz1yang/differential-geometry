@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem curvatureOperatorImageAt_finrank_le_one_of_initial_product
-    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D) (hdim : Module.finrank ℝ E = 2)
     {a₀ a b K : ℝ} (ha : a₀ < a) (hab : a < b)
     (hcarrier : Icc a₀ b ⊆ D.carrier) (hregular : Ioo a₀ b ⊆ D.regular)
@@ -42,22 +42,22 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_product
   intro t ht x
   have hcomp₀ := hcomplete a₀ ⟨le_rfl, ha.le.trans hab.le⟩
   have htranslate : ∀ c : ℝ,
-      Diffeomorph.pullbackMetricCross (S.metric t)
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t)
         ((Diffeomorph.refl I M ∞).prodCongr (Topology.translateDiffeomorph c)) =
           S.metric t := by
     intro c
     apply pullbackMetricCross_eq_of_initial_isometry_of_complete_bounded_curvature
       S hS ha hab hcarrier hregular hcomp₀ hK hcurvature _ ?_ t ht
     rw [hinitial]
-    exact Diffeomorph.pullbackMetricCross_prod_real_translation g₀ c
-  have hreflect : Diffeomorph.pullbackMetricCross (S.metric t)
+    exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prod_real_translation g₀ c
+  have hreflect : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t)
       ((Diffeomorph.refl I M ∞).prodCongr
         (LinearIsometryEquiv.neg ℝ : ℝ ≃ₗᵢ[ℝ] ℝ).toContinuousLinearEquiv.toDiffeomorph) =
           S.metric t := by
     apply pullbackMetricCross_eq_of_initial_isometry_of_complete_bounded_curvature
       S hS ha hab hcarrier hregular hcomp₀ hK hcurvature _ ?_ t ht
     rw [hinitial]
-    exact Diffeomorph.pullbackMetricCross_prod_real_reflection g₀
+    exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prod_real_reflection g₀
   have heq := (S.metric t).eq_prod_scaled_real_of_complete_nonnegative_curvature_symmetries
     (hcomplete t ⟨ha.le.trans ht.1, ht.2⟩) (hnonnegative t ht) htranslate hreflect x.1
   rw [heq]

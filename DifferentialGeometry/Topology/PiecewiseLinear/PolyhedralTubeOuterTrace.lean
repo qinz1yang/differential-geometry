@@ -283,7 +283,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_outerTrace
   let Din : Set E3 := Ψ ⁻¹' Schoenflies.inside (Ψ '' J) ∩ Eint e
   obtain ⟨W, hW, hWeq⟩ := continuousOn_iff'.mp hΨc _ hsep.isOpen_inside
   have hcell : IsTopologicalCellWithInterior 2 (Din ∪ J) Din := by
-    obtain ⟨θ⟩ := PlanarJordan.nonempty_homeomorph_closure_inside hJor₀
+    obtain ⟨θ⟩ := PiecewiseLinear.nonempty_homeomorph_closure_inside hJor₀
     let f : Metric.closedBall (0 : Schoenflies.Plane) 1 → E3 := fun q => Φ (θ.symm q)
     have hfc : Continuous f := hΦc.comp_continuous
       (continuous_subtype_val.comp θ.symm.continuous) fun q => hclball (θ.symm q).2

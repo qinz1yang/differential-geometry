@@ -22,9 +22,9 @@ open scoped ComplexConjugate ContDiff
 
 open DifferentialGeometry.Geometry.Hyperbolic (one_sub_normSq_mob norm_mob_lt_one norm_conj_mul_lt_one)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+section
 
 export Complex (one_sub_conj_mul_ne_zero one_add_conj_mul_ne_zero)
 
@@ -60,7 +60,7 @@ theorem one_sub_conj_mul_mobInv {a w : ℂ} (h : 1 + conj a * w ≠ 0) :
   field_simp
   ring
 
-end HypFold
+end
 
 namespace CompactShape
 
@@ -71,8 +71,8 @@ theorem disc_eq_mob (h : σ.curv = .hyperbolic) (v z : ℂ) : σ.disc v z = disk
   simp
 
 theorem discInv_eq_mobInv (h : σ.curv = .hyperbolic) (v w : ℂ) :
-    σ.discInv v w = HypFold.mobInv v w := by
-  rw [discInv, eps_of_hyp _ h, HypFold.mobInv]
+    σ.discInv v w = Seifert.mobInv v w := by
+  rw [discInv, eps_of_hyp _ h, Seifert.mobInv]
   simp
 
 theorem plane_hyp (h : σ.curv = .hyperbolic) : σ.plane = Metric.ball 0 1 := by
@@ -86,4 +86,4 @@ theorem plane_hyp (h : σ.curv = .hyperbolic) : σ.plane = Metric.ball 0 1 := by
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

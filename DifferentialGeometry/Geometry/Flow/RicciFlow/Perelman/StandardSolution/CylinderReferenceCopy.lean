@@ -45,18 +45,18 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 
-abbrev CylinderReferenceCopy.C := Metric.sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 × ℝ
-abbrev CylinderReferenceCopy.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.C := Metric.sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 × ℝ
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
-def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy CylinderReferenceCopy.CylinderModel CylinderReferenceCopy.C (EuclideanSpace ℝ (Fin 3)) :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := CylinderReferenceCopy.CylinderModel) (M := CylinderReferenceCopy.C)
+def cylinderReferenceCopy : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.CylinderModel DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.C (EuclideanSpace ℝ (Fin 3)) :=
+  DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.CylinderModel) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.C)
     (ContinuousLinearEquiv.ofFinrankEq (by simp))
 
 def cylinderReferenceMetric : SmoothRiemannianMetric (𝓡 3) cylinderReferenceCopy.Q :=
-  Diffeomorph.pullbackMetricCross (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2))
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2))
     cylinderReferenceCopy.equiv.symm
 
 theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
@@ -64,14 +64,14 @@ theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
     cylinderReferenceMetric.inner q v w =
       (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).inner
         (cylinderReferenceCopy.equiv.symm q)
-        (mfderiv (𝓡 3) CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q v)
-        (mfderiv (𝓡 3) CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q w) :=
-  Diffeomorph.pullbackMetricCross_inner _ _ q v w
+        (mfderiv (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q v)
+        (mfderiv (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q w) :=
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner _ _ q v w
 
 theorem pullback_cylinderReferenceMetric :
-    Diffeomorph.pullbackMetricCross cylinderReferenceMetric cylinderReferenceCopy.equiv =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross cylinderReferenceMetric cylinderReferenceCopy.equiv =
       roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) := by
-  apply Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
+  apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
   rfl
 
 theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
@@ -80,7 +80,7 @@ theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
         (cylinderReferenceCopy.equiv.symm q) (cylinderReferenceCopy.equiv.symm r) :=
   edistOf_pullbackMetricCross _ _ q r
 
-theorem cylinderReferenceMetric_edist_equiv (x y : CylinderReferenceCopy.C) :
+theorem cylinderReferenceMetric_edist_equiv (x y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy.C) :
     riemannianEDistOf cylinderReferenceMetric
       (cylinderReferenceCopy.equiv x) (cylinderReferenceCopy.equiv y) =
         riemannianEDistOf (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)) x y := by

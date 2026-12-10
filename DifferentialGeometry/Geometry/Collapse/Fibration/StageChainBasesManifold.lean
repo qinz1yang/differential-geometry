@@ -14,16 +14,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -47,14 +46,14 @@ def finalCorestrict (B : StageBases C) (st : Fin 3) (y₀ : ↥(C.finalBase st))
 theorem finalCorestrict_val (B : StageBases C) (st : Fin 3) (y₀ : ↥(C.finalBase st))
     {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (B.finalCorestrict st y₀ p :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) := by
   simp [finalCorestrict, hp]
 
 theorem finalCorestrict_eventuallyEq (B : StageBases C) (st : Fin 3)
     (y₀ : ↥(C.finalBase st)) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
-    (fun q => (B.finalCorestrict st y₀ q : BlockSpace
+    (fun q => (B.finalCorestrict st y₀ q : DifferentialGeometry.Geometry.Metric.BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) =ᶠ[𝓝 p]
       fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q) :=
   Filter.eventually_of_mem ((isOpen_gafStageDomain5 P.toLocalChartAtlas st).mem_nhds hp)
@@ -63,8 +62,8 @@ theorem finalCorestrict_eventuallyEq (B : StageBases C) (st : Fin 3)
 theorem finalCorestrict_cont (B : StageBases C) (st : Fin 3) (y₀ : ↥(C.finalBase st))
     {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     ContinuousAt (B.finalCorestrict st y₀) p ∧
-      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
-        (fun q => (B.finalCorestrict st y₀ q : BlockSpace
+      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+        (fun q => (B.finalCorestrict st y₀ q : DifferentialGeometry.Geometry.Metric.BlockSpace
           (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) p := by
   have hv := ((B.later.contMDiff_projection st).contMDiffAt (x := p)).congr_of_eventuallyEq
     (B.finalCorestrict_eventuallyEq st y₀ hp)
@@ -154,7 +153,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
 
 theorem edge_later_embedding (A : SmoothStageBasis C) (j : P.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.edgePatch j) :
     C.laterTransport 1 w = (C.laterTransport 1 ∘ A.edgeChart j) (((ρ j.1)⁻¹ • axisCoordCLM.comp
         (gafEdgeVector P.toLocalChartFamily P.zero j)) w) ∧
@@ -170,7 +169,7 @@ theorem edge_later_embedding (A : SmoothStageBasis C) (j : P.edge.finite_centres
   rw [hpar.2, hcw]
 
 theorem slim_later_embedding (A : SmoothStageBasis C) (j : P.slim.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimPatch j) :
     C.laterTransport 2 w = (C.laterTransport 2 ∘ A.slimChart j) (((ρ j.1)⁻¹ • axisCoordCLM.comp
         (gafSlimVector P.toLocalChartFamily P.zero j)) w) ∧

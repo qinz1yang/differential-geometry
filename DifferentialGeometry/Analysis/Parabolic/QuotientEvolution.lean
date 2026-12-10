@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -14,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open scoped _root_.Manifold ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -29,15 +26,15 @@ def quotField
   fun t x => phi t x ^ alpha * psi t x ^ (-beta)
 
 def quotLap
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi : Real -> M -> Real) (alpha beta : Real) :
     Real -> M -> Real :=
   fun t x =>
-    DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
       (quotField (M := M) phi psi alpha beta t) x
 
 def quotHeatRHS
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real) : Real -> M -> Real :=
   fun t x =>
@@ -48,25 +45,25 @@ def quotHeatRHS
       alpha * (alpha - 1) * phi t x ^ (alpha - 2) *
         psi t x ^ (-beta) *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x) -
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x) -
       ((-beta) * ((-beta) - 1)) * phi t x ^ alpha *
         psi t x ^ (-beta - 2) *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x) +
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x) +
       2 * alpha * beta * phi t x ^ (alpha - 1) *
         psi t x ^ (-beta - 1) *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x)
 
 def QuotientEvolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => quotField (M := M) phi psi alpha beta s x)
       (quotLap (I := I) G phi psi alpha beta (t : Real) x +
@@ -78,12 +75,12 @@ def QuotientEvolutionOn
 omit [Module.Finite ℝ E] in
 theorem quotHeat_at
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiLap psiLap phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (hphiDt :
       HasDerivWithinAt (fun s : Real => phi s x)
         (phiLap (t : Real) x + phiHeat (t : Real) x)
@@ -94,11 +91,11 @@ theorem quotHeat_at
         D.carrier (t : Real))
     (hphiLap :
       phiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (phi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (phi (t : Real))
           x)
     (hpsiLap :
       psiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (psi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (psi (t : Real))
           x)
     (hphiDiff :
       forall y : M, MDifferentiableAt I 𝓘(Real, Real) (phi (t : Real)) y)
@@ -141,20 +138,20 @@ theorem quotHeat_at
     exact DifferentialGeometry.Geometry.Operator.mdifferentiableAt_rpow
       (I := I) (-beta) (hpsiDiff y) (hpsiPos y)
   have hA_lap :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt_rpow (I := I) G tt
       (f := phi tt) (x := x) alpha hphiDiff hphiPos hgradPhi
   have hB_lap :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt_rpow (I := I) G tt
       (f := psi tt) (x := x) (-beta) hpsiDiff hpsiPos hgradPsi
   have hAB_lap :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_mul_of_scalarRegular (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt_mul_of_scalarRegular (I := I) G tt
       (f := A) (h := B) (x := x)
       hA_diff hB_diff hgradPhiPow hgradPsiPow
   have hgradA :=
-    DifferentialGeometry.Geometry.Curvature.gradientAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.gradientAt_rpow (I := I) G tt
       (f := phi tt) (x := x) alpha (hphiDiff x) (hphiPos x)
   have hgradB :=
-    DifferentialGeometry.Geometry.Curvature.gradientAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.gradientAt_rpow (I := I) G tt
       (f := psi tt) (x := x) (-beta) (hpsiDiff x) (hpsiPos x)
   have hphiPowDt :=
     hphiDt.rpow_const (p := alpha) (Or.inl (hphiPos x).ne')
@@ -184,59 +181,59 @@ theorem quotHeat_at
 omit [Module.Finite ℝ E] in
 theorem quotient_heat_equation
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiLap psiLap phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real)
-    (hphiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => phi s x)
         (phiLap (t : Real) x + phiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hpsiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => psi s x)
         (psiLap (t : Real) x + psiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hphiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       phiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (phi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (phi (t : Real))
           x)
-    (hpsiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       psiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (psi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (psi (t : Real))
           x)
-    (hphiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (phi (t : Real)) y)
-    (hpsiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (psi (t : Real)) y)
-    (hphiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < phi (t : Real) y)
-    (hpsiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < psi (t : Real) y)
-    (hgradPhi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPhi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (phi (t : Real)) y) x)
-    (hgradPsi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPsi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (psi (t : Real)) y) x)
-    (hgradPhiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPhiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (fun w : M => phi (t : Real) w ^ alpha) z) y)
-    (hgradPsiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPsiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
@@ -251,7 +248,7 @@ theorem quotient_heat_equation
     (hgradPhi t x) (hgradPsi t x) (hgradPhiPow t) (hgradPsiPow t)
 
 def quotHeatRHSDiv
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real) : Real -> M -> Real :=
   fun t x =>
@@ -262,23 +259,23 @@ def quotHeatRHSDiv
       alpha * (alpha - 1) * phi t x ^ (alpha - 2) /
         psi t x ^ beta *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x) -
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x) -
       beta * (beta + 1) * phi t x ^ alpha /
         psi t x ^ (beta + 2) *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x) +
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x) +
       2 * alpha * beta * phi t x ^ (alpha - 1) /
         psi t x ^ (beta + 1) *
           (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (phi t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (psi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (phi t) x)
+            (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) G t (psi t) x)
 
 omit [Module.Finite ℝ E] [IsManifold I 1 M] in
 theorem quotHeatRHSDiv_eq
     [FiniteDimensional Real E]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real) {t : Real} {x : M}
     (hpsi : 0 < psi t x) :
@@ -301,11 +298,11 @@ theorem quotHeatRHSDiv_eq
   ring_nf
 
 def QuotEvolutionDivOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => quotField (M := M) phi psi alpha beta s x)
       (quotLap (I := I) G phi psi alpha beta (t : Real) x +
@@ -317,59 +314,59 @@ def QuotEvolutionDivOn
 omit [Module.Finite ℝ E] in
 theorem quotHeat_one
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiLap psiLap phiHeat psiHeat : Real -> M -> Real)
     (beta : Real)
-    (hphiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => phi s x)
         (phiLap (t : Real) x + phiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hpsiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => psi s x)
         (psiLap (t : Real) x + psiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hphiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       phiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (phi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (phi (t : Real))
           x)
-    (hpsiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       psiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (psi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (psi (t : Real))
           x)
-    (hphiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (phi (t : Real)) y)
-    (hpsiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (psi (t : Real)) y)
-    (hphiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < phi (t : Real) y)
-    (hpsiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < psi (t : Real) y)
-    (hgradPhi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPhi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (phi (t : Real)) y) x)
-    (hgradPsi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPsi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (psi (t : Real)) y) x)
-    (hgradPhiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPhiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (fun w : M => phi (t : Real) w ^ (1 : Real)) z) y)
-    (hgradPsiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPsiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
@@ -384,51 +381,51 @@ theorem quotHeat_one
 omit [Module.Finite ℝ E] in
 theorem quotHeat1_of_nonneg
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiLap psiLap phiHeat psiHeat : Real -> M -> Real)
     (beta : Real)
-    (hphiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => phi s x)
         (phiLap (t : Real) x + phiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hpsiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => psi s x)
         (psiLap (t : Real) x + psiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hphiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       phiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (phi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (phi (t : Real))
           x)
-    (hpsiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       psiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (psi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (psi (t : Real))
           x)
-    (hphiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (phi (t : Real)) y)
-    (hpsiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (psi (t : Real)) y)
-    (hpsiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < psi (t : Real) y)
-    (hgradPhi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPhi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (phi (t : Real)) y) x)
-    (hgradPsi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPsi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (psi (t : Real)) y) x)
-    (hgradPsiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPsiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
@@ -443,23 +440,23 @@ theorem quotHeat1_of_nonneg
     exact DifferentialGeometry.Geometry.Operator.mdifferentiableAt_rpow
       (I := I) (-beta) (hpsiDiff t y) (hpsiPos t y)
   have hB_lap :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt_rpow (I := I) G tt
       (f := psi tt) (x := x) (-beta) (hpsiDiff t) (hpsiPos t)
       (hgradPsi t x)
   have hphiB_lap :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_mul_of_scalarRegular (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt_mul_of_scalarRegular (I := I) G tt
       (f := phi tt) (h := B) (x := x)
       (hphiDiff t) hB_diff (hgradPhi t) (hgradPsiPow t)
   have hgradB :=
-    DifferentialGeometry.Geometry.Curvature.gradientAt_rpow (I := I) G tt
+    DifferentialGeometry.Geometry.Operator.Family.gradientAt_rpow (I := I) G tt
       (f := psi tt) (x := x) (-beta) (hpsiDiff t x) (hpsiPos t x)
   have hpsiPowDt :=
     (hpsiDt t x).rpow_const (p := -beta) (Or.inl (hpsiPos t x).ne')
   have hdt := (hphiDt t x).mul hpsiPowDt
   have hfield_lap :
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G tt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G tt
           (fun y : M => phi tt y ^ (1 : Real) * psi tt y ^ (-beta)) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G tt
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G tt
           (fun y : M => phi tt y * B y) x := by
     congr 1
     funext y
@@ -486,59 +483,59 @@ theorem quotHeat1_of_nonneg
 omit [Module.Finite ℝ E] in
 theorem quotHeatDiv
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (phi psi phiLap psiLap phiHeat psiHeat : Real -> M -> Real)
     (alpha beta : Real)
-    (hphiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => phi s x)
         (phiLap (t : Real) x + phiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hpsiDt : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDt : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       HasDerivWithinAt (fun s : Real => psi s x)
         (psiLap (t : Real) x + psiHeat (t : Real) x)
         D.carrier (t : Real))
-    (hphiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       phiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (phi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (phi (t : Real))
           x)
-    (hpsiLap : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiLap : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       psiLap (t : Real) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real) (psi (t : Real))
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real) (psi (t : Real))
           x)
-    (hphiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (phi (t : Real)) y)
-    (hpsiDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiDiff : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       MDifferentiableAt I 𝓘(Real, Real) (psi (t : Real)) y)
-    (hphiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hphiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < phi (t : Real) y)
-    (hpsiPos : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hpsiPos : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       y,
       0 < psi (t : Real) y)
-    (hgradPhi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPhi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (phi (t : Real)) y) x)
-    (hgradPsi : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgradPsi : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (psi (t : Real)) y) x)
-    (hgradPhiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPhiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))
           (fun w : M => phi (t : Real) w ^ alpha) z) y)
-    (hgradPsiPow : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hgradPsiPow : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D) y,
       MDiffAt (T% fun z : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric (t : Real))

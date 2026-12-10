@@ -6,23 +6,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Operator.TensorHom
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,7 +50,7 @@ theorem exists_uniform_riemannianFiberNormSq_homTensorRSApply_le
 
 abbrev HomTensorRSField (r a c : ℕ) (I : ModelWithCorners ℝ E H)
     [IsManifold I ∞ M] : Type _ :=
-  Cₛ^∞⟮I; HomTensorRSModel r a c ℝ E, (fun x : M => HomTensorRSSpace r a c I x)⟯
+  Cₛ^∞⟮I; Connection.HomTensorRSModel r a c ℝ E, (fun x : M => Connection.HomTensorRSSpace r a c I x)⟯
 
 noncomputable def homTensorRSFieldApply (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r a c I) (W : SmoothCcTensor g r a) : SmoothCcTensor g r
@@ -158,13 +155,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem homTensorRSFieldApply_castCcTensorRank {a a' c c' : ℕ} (g : SmoothRiemannianMetric I M) (r : ℕ)
     (ha : a = a') (hc : c = c')
     (Q : HomTensorRSField (E := E) (M := M) r a c I) (V : SmoothCcTensor g r a) :
-    castCcTensorRank g r hc (homTensorRSFieldApply (I := I) (M := M) g r a c Q V) =
+    Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g r hc (homTensorRSFieldApply (I := I) (M := M) g r a c Q V) =
       homTensorRSFieldApply (I := I) (M := M) g r a' c'
         (castHomTensorRSFieldSourceRank (E := E) (M := M) r c' ha
-        (castHomTensorRSFieldTargetRank (E := E) (M := M) r a hc Q)) (castCcTensorRank g r ha V) := by
+        (castHomTensorRSFieldTargetRank (E := E) (M := M) r a hc Q)) (Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g r ha V) := by
   subst ha; subst hc; rfl
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.TensorHom
 
 end

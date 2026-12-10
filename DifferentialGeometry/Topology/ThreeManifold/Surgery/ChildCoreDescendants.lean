@@ -20,7 +20,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
@@ -32,9 +32,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 end DescendantInterior
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.ChildCore c) := by
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
@@ -121,8 +121,8 @@ theorem rfs_descendants (c : ConnectedComponents Q.Carrier) :
   ⟨E.childCore_nonempty c, E.childCore_compactSpace c, E.childCore_connected c,
     E.childCore_isManifold c, E.childCore_interior_connected c⟩
 
-end SmoothCutCapTransition
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 section ChildCarrierStarCover
 
@@ -134,7 +134,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 
 universe u
 

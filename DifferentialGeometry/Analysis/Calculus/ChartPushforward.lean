@@ -8,7 +8,7 @@ section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
@@ -38,10 +38,10 @@ omit [IsManifold I ∞ M] in
 lemma chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (α : M) {f : M → ℝ}
     {z : EuclN}
     (hz : z ∉ (toEuclidean (E := E)) '' ((extChartAt I α) '' tsupport f)) :
-    chartPushedRaw (I := I) (M := M) α f z = 0 := by
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f z = 0 := by
   classical
   by_cases hzt : z ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α f hzt]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α f hzt]
     by_contra hne
     rcases hzt with ⟨w, hw, hwz⟩
     have hw_eq : (toEuclidean (E := E)).symm z = w := by
@@ -54,12 +54,12 @@ lemma chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (α : M) {f : M → �
     · rw [hw_eq] at hx
       exact hx
     · exact (extChartAt I α).right_inv hw
-  · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α f hzt
+  · exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α f hzt
 
 omit [IsManifold I ∞ M] in
 theorem hasCompactSupport_chartPushedRaw_of_tsupport_subset (α : M) {f : M → ℝ}
     (hfc : HasCompactSupport f) (hsupp : tsupport f ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) := by
+    HasCompactSupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f) := by
   have hK := isCompact_chartImage_tsupport (I := I) (M := M) α hfc hsupp
   refine hK.of_isClosed_subset (isClosed_tsupport _) ?_
   refine closure_minimal ?_ hK.isClosed
@@ -71,8 +71,8 @@ theorem hasCompactSupport_chartPushedRaw_of_tsupport_subset (α : M) {f : M → 
 theorem contMDiff_chartPushedRaw_of_tsupport_subset [I.Boundaryless] (α : M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hfc : HasCompactSupport f)
     (hsupp : tsupport f ⊆ (chartAt H α).source) :
-    ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ (chartPushedRaw (I := I) (M := M) α f) ∧
-      HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) := by
+    ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f) ∧
+      HasCompactSupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f) := by
   classical
   have htarget_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -109,9 +109,9 @@ theorem contMDiff_chartPushedRaw_of_tsupport_subset [I.Boundaryless] (α : M) {f
       h_outer.comp h_inner.contMDiffOn hmaps
     have hcomp := hf.comp_contMDiffOn h_symm
     exact (contMDiffOn_iff_contDiffOn).mp hcomp
-  have hzero : ∀ z ∉ K, chartPushedRaw (I := I) (M := M) α f z = 0 :=
+  have hzero : ∀ z ∉ K, Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f z = 0 :=
     fun z hz => chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (I := I) (M := M) α hz
-  have hsmooth : ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ (chartPushedRaw (I := I) (M := M) α f) := by
+  have hsmooth : ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞ (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α f) := by
     rw [contMDiff_iff_contDiff]
     rw [contDiff_iff_contDiffAt]
     intro z
@@ -120,7 +120,7 @@ theorem contMDiff_chartPushedRaw_of_tsupport_subset [I.Boundaryless] (α : M) {f
         (hF_contDiffOn z hzt).contDiffAt (htarget_open.mem_nhds hzt)
       refine hAt.congr_of_eventuallyEq ?_
       filter_upwards [htarget_open.mem_nhds hzt] with z' hz'
-      exact chartPushedRaw_apply_of_mem (I := I) (M := M) α f hz'
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α f hz'
     · have hzK : z ∉ K := fun h => hzt (hK_subset h)
       have hcompl : IsOpen Kᶜ := hK_compact.isClosed.isOpen_compl
       refine ContDiffAt.congr_of_eventuallyEq

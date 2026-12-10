@@ -8,8 +8,6 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -18,19 +16,18 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace CenterOfMass.NormalCoordinates
 
-open Bundle _root_.Manifold Set TopologicalSpace
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped BigOperators ContDiff _root_.Manifold NNReal _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -48,7 +45,7 @@ private local instance : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
 noncomputable def normalPhaseRead
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : E × E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -64,10 +61,10 @@ noncomputable def normalPhaseRead
     (I := I) (M := Y.M) (n := ∞) (by decide)
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   exact (trivializationAt E (TangentSpace I) x
-    (normalTanHome (I := I) Y x z)).2
+    (NormalCoordinates.DiagonalInverse.normalTanHome (I := I) Y x z)).2
 
 noncomputable def normalReadCLM
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (u : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -85,8 +82,8 @@ noncomputable def normalReadCLM
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPhaseRead_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    {u v : E} (hu : u ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    {u v : E} (hu : u ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -103,8 +100,8 @@ theorem normalPhaseRead_eq
     (I := I) (M := Y.M) (n := ∞) (by decide)
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro hbase
-  rw [normalPhaseRead, normalTanHome_apply (I := I) Y x (u, v) hu]
-  unfold normalReadCLM normalTangent
+  rw [normalPhaseRead, NormalCoordinates.DiagonalInverse.normalTanHome_apply (I := I) Y x (u, v) hu]
+  unfold normalReadCLM NormalCoordinates.Phase.normalTangent
   with_unfolding_all
     change (trivializationAt E (TangentSpace I) x
         ⟨expMapDiffeo (I := I) Y.metric x u,
@@ -121,8 +118,8 @@ theorem normalPhaseRead_eq
     (trivializationAt E (TangentSpace I) x).coe_linearMapAt_of_mem hbase]
 
 noncomputable def normalReadCLE
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    {u : E} (hu : u ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    {u : E} (hu : u ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -141,7 +138,7 @@ noncomputable def normalReadCLE
   intro hbase
   exact ((PartialDiffeomorph.isLocalDiffeomorphAt
       (I := 𝓘(Real, E)) (J := I) (n := ∞)
-      (normalExpPD (I := I) Y x) (by
+      (NormalCoordinates.Metric.normalExpPD (I := I) Y x) (by
         with_unfolding_all
           exact hu)).mfderivToContinuousLinearEquiv
         (by simp)).trans
@@ -150,8 +147,8 @@ noncomputable def normalReadCLE
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalReadCLE_coe
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    {u : E} (hu : u ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    {u : E} (hu : u ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -170,10 +167,10 @@ theorem normalReadCLE_coe
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro hbase
   let hloc : IsLocalDiffeomorphAt 𝓘(Real, E) I ∞
-      (normalExpPD (I := I) Y x) u :=
+      (NormalCoordinates.Metric.normalExpPD (I := I) Y x) u :=
     PartialDiffeomorph.isLocalDiffeomorphAt
       (I := 𝓘(Real, E)) (J := I) (n := ∞)
-      (normalExpPD (I := I) Y x) (by
+      (NormalCoordinates.Metric.normalExpPD (I := I) Y x) (by
         with_unfolding_all
           exact hu)
   unfold normalReadCLE normalReadCLM
@@ -195,8 +192,8 @@ theorem normalReadCLE_coe
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPhaseRead_cd
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    {u v : E} (hu : u ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    {u v : E} (hu : u ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -213,17 +210,17 @@ theorem normalPhaseRead_cd
     (I := I) (M := Y.M) (n := ∞) (by decide)
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro hbase
-  have hzSource : (u, v) ∈ (normalTanHome (I := I) Y x).source := by
-    rw [normalTanHome_source]
+  have hzSource : (u, v) ∈ (NormalCoordinates.DiagonalInverse.normalTanHome (I := I) Y x).source := by
+    rw [NormalCoordinates.DiagonalInverse.normalTanHome_source]
     exact hu
   have htan : ContMDiffAt 𝓘(Real, E × E) I.tangent ∞
-      (normalTanHome (I := I) Y x) (u, v) :=
-    ((normalTanHome_contMDiffOn (I := I) Y x) (u, v) hzSource).contMDiffAt
-      ((normalTanHome (I := I) Y x).open_source.mem_nhds hzSource)
-  have hzTriv : normalTanHome (I := I) Y x (u, v) ∈
+      (NormalCoordinates.DiagonalInverse.normalTanHome (I := I) Y x) (u, v) :=
+    ((NormalCoordinates.DiagonalInverse.normalTanHome_contMDiffOn (I := I) Y x) (u, v) hzSource).contMDiffAt
+      ((NormalCoordinates.DiagonalInverse.normalTanHome (I := I) Y x).open_source.mem_nhds hzSource)
+  have hzTriv : NormalCoordinates.DiagonalInverse.normalTanHome (I := I) Y x (u, v) ∈
       (trivializationAt E (TangentSpace I) x).source := by
     apply (trivializationAt E (TangentSpace I) x).mem_source.mpr
-    rw [normalTanHome_apply (I := I) Y x (u, v) hu]
+    rw [NormalCoordinates.DiagonalInverse.normalTanHome_apply (I := I) Y x (u, v) hu]
     exact hbase
   have hread :=
     (((trivializationAt E (TangentSpace I) x).contMDiffAt_iff hzTriv).mp htan).2
@@ -231,8 +228,8 @@ theorem normalPhaseRead_cd
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalReadCLM_cd
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
-    {u : E} (hu : u ∈ normalBall (I := I) Y x) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    {u : E} (hu : u ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -259,15 +256,15 @@ theorem normalReadCLM_cd
     ((normalPhaseRead_cd (I := I) Y x (u := u) (v := v) hu hbase).comp u
       hpair).contMDiffAt
   refine hphase.congr_of_eventuallyEq ?_
-  have huSource : u ∈ (normalExpPD (I := I) Y x).source := by
+  have huSource : u ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Y x).source := by
     with_unfolding_all
       exact hu
   have hExp : ContinuousAt
       (fun a : E => expMapDiffeo (I := I) Y.metric x a) u := by
-    exact (((normalExpPD (I := I) Y x).contMDiffOn_toFun u huSource).contMDiffAt
-      ((normalExpPD (I := I) Y x).open_source.mem_nhds huSource)).continuousAt
-  have hnormal : (↑(normalBall (I := I) Y x) : Set E) ∈ nhds u :=
-    (normalBall (I := I) Y x).isOpen.mem_nhds hu
+    exact (((NormalCoordinates.Metric.normalExpPD (I := I) Y x).contMDiffOn_toFun u huSource).contMDiffAt
+      ((NormalCoordinates.Metric.normalExpPD (I := I) Y x).open_source.mem_nhds huSource)).continuousAt
+  have hnormal : (↑(NormalCoordinates.Metric.normalBall (I := I) Y x) : Set E) ∈ nhds u :=
+    (NormalCoordinates.Metric.normalBall (I := I) Y x).isOpen.mem_nhds hu
   have hbaseNhd :
       (fun a : E => expMapDiffeo (I := I) Y.metric x a) ⁻¹'
           (trivializationAt E (TangentSpace I) x).baseSet ∈ nhds u :=
@@ -354,10 +351,10 @@ theorem invVelocitySum_inv {ι : Type*} [Fintype ι]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalComp_inv {ι : Type*} [Fintype ι]
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (e : OpenPartialHomeomorph (E × E) (E × E))
     (mu : ι → Real) (xi : ι → E) {z : E} {eta : NNReal}
-    (hu : z ∈ normalBall (I := I) Y x)
+    (hu : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x)
     (hinv : ContDiffOn Real ∞ (e.symm : E × E → E × E) e.target)
     (htgt : ∀ i, (z, xi i) ∈ e.target)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -408,14 +405,14 @@ theorem normalComp_inv {ι : Type*} [Fintype ι]
 
 namespace IsNormalDiag
 
-theorem diagonalInverseCoordinates_normalPair_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.diagonalInverseCoordinates_normalPair_eq
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e) {w : E × E} (hw : w ∈ e.target) :
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e) {w : E × E} (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -435,9 +432,9 @@ theorem diagonalInverseCoordinates_normalPair_eq
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
-        (normalPair (I := I) Y x w) =
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
+        (NormalCoordinates.Phase.normalPair (I := I) Y x w) =
       normalReadCLM (I := I) Y x w.1 (e.symm w).2 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -458,7 +455,7 @@ theorem diagonalInverseCoordinates_normalPair_eq
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have heData := he
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -466,52 +463,52 @@ theorem diagonalInverseCoordinates_normalPair_eq
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z) at heData
+      NormalCoordinates.Phase.normalPair (I := I) Y x (e z) =
+        diagExp (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (NormalCoordinates.Phase.normalTangent (I := I) Y x z) at heData
   have hzBall : e.symm w ∈ Metric.ball (0 : E × E) q := by
     rw [← heData.1]
     exact e.map_target hw
   have hfence := hf
   change ∀ z ∈ Metric.closedBall (0 : E × E) q,
-    z.1 ∈ normalBall (I := I) Y x ∧
-    (e z).1 ∈ normalBall (I := I) Y x ∧
-    (e z).2 ∈ normalBall (I := I) Y x at hfence
-  have hzNormal : (e.symm w).1 ∈ normalBall (I := I) Y x :=
+    z.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e z).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e z).2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x at hfence
+  have hzNormal : (e.symm w).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x :=
     (hfence (e.symm w) (Metric.ball_subset_closedBall hzBall)).1
   have hzNormLt : ‖(e.symm w).1‖ <
-      expMapC2Radius (I := I) Y.metric x := by
+      Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x := by
     have hzNormal' := hzNormal
     change (e.symm w).1 ∈
-      Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric x) at hzNormal'
+      Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hzNormal'
     rwa [Metric.mem_ball, dist_zero_right] at hzNormal'
   have hzExpSource : (e.symm w).1 ∈
       (expMapDiffeo (I := I) Y.metric x).source :=
-    mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
+    Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
   have hbase : expMapDiffeo (I := I) Y.metric x (e.symm w).1 ∈
       (trivializationAt E (TangentSpace I) x).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact NormalCoordinates.exp_target_sub_chart (I := I) Y.metric x
       ((expMapDiffeo (I := I) Y.metric x).map_source hzExpSource)
-  have htransport := branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
-  unfold DiagonalInverseBranch.diagonalInverseCoordinates
+  have htransport := NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
+  unfold Exponential.DiagonalExponential.DiagonalInverseBranch.diagonalInverseCoordinates
   rw [htransport.2.2 w hw,
-    ← normalTanHome_apply (I := I) Y x (e.symm w) hzNormal]
+    ← NormalCoordinates.DiagonalInverse.normalTanHome_apply (I := I) Y x (e.symm w) hzNormal]
   change normalPhaseRead (I := I) Y x (e.symm w) = _
   rw [normalPhaseRead_eq (I := I) Y x hzNormal hbase,
-    symm_fst_eq (I := I) Y hcomplete hconn x he hf hw]
+    NormalCoordinates.Phase.IsNormalDiag.symm_fst_eq (I := I) Y hcomplete hconn x he hf hw]
 
 omit [CompleteSpace E] in
-theorem chartCenterOfMassEquation_factor
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_factor
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -533,9 +530,9 @@ theorem chartCenterOfMassEquation_factor
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) =
       invVelocitySum e mu xi z := by
   classical
@@ -558,29 +555,29 @@ theorem chartCenterOfMassEquation_factor
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   unfold chartCenterOfMassEquation invVelocitySum
   apply Finset.sum_congr rfl
   intro i _hi
   congr 1
   change
-    (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).chartDiagonalInverseCoordinates c
-        (normalPair (I := I) Y x (z, xi i) (c := c)) =
+    (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).chartDiagonalInverseCoordinates c
+        (NormalCoordinates.Phase.normalPair (I := I) Y x (z, xi i) (c := c)) =
       (e.symm (z, xi i)).2
-  exact IsNormalDiag.chartDiagonalInverseCoordinates_normalPair (I := I) Y hcomplete hconn x
+  exact NormalCoordinates.Phase.IsNormalDiag.chartDiagonalInverseCoordinates_normalPair (I := I) Y hcomplete hconn x
     hq he hf (htgt i)
 
 omit [CompleteSpace E] in
-theorem chartCenterOfMassEquation_zero_iff
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_zero_iff
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -602,24 +599,24 @@ theorem chartCenterOfMassEquation_zero_iff
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) = 0 ↔
       invVelocitySum e mu xi z = 0) := by
-  rw [chartCenterOfMassEquation_factor (I := I) Y hcomplete hconn x
+  rw [NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_factor (I := I) Y hcomplete hconn x
     hq he hf z mu xi htgt]
 
 omit [CompleteSpace E] in
-theorem HasCenterOfMassChartSolution.target_mem
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.HasCenterOfMassChartSolution.target_mem
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -641,9 +638,9 @@ theorem HasCenterOfMassChartSolution.target_mem
         (fun y : Y.M ↦ TangentSpace I y) :=
       Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    HasCenterOfMassChartSolution (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    HasCenterOfMassChartSolution (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) →
       ∀ i, (z, xi i) ∈ e.target := by
   let : TopologicalSpace Y.M := Y.topology
@@ -666,7 +663,7 @@ theorem HasCenterOfMassChartSolution.target_mem
       (fun y : Y.M ↦ TangentSpace I y) :=
     Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hsol
   rcases hsol with ⟨hzBall, hxiBall, hdom, _hzero, _hstrict⟩
   have hzTarget : c.hom z ∈ c.restrictBall.target := by
@@ -678,7 +675,7 @@ theorem HasCenterOfMassChartSolution.target_mem
     change c.hom (xi i) ∈ c.restrictBall.target at hmap
     exact hmap
   intro i
-  have hout := IsNormalDiag.target_of_inv_dom (I := I) Y hcomplete hconn x
+  have hout := NormalCoordinates.Phase.IsNormalDiag.target_of_inv_dom (I := I) Y hcomplete hconn x
     hq he hzTarget (hxiTarget i) (hdom i).1
   have hzDecode : c.inv (c.hom z) = z :=
     c.hom.left_inv (c.ball_subset hzBall)
@@ -687,16 +684,16 @@ theorem HasCenterOfMassChartSolution.target_mem
   rwa [hzDecode, hxiDecode] at hout
 
 omit [CompleteSpace E] in
-theorem HasCenterOfMassChartSolution.invVelocity_zero
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.HasCenterOfMassChartSolution.invVelocity_zero
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -718,9 +715,9 @@ theorem HasCenterOfMassChartSolution.invVelocity_zero
         (fun y : Y.M ↦ TangentSpace I y) :=
       Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    HasCenterOfMassChartSolution (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    HasCenterOfMassChartSolution (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) →
       invVelocitySum e mu xi z = 0 := by
   let : TopologicalSpace Y.M := Y.topology
@@ -743,23 +740,23 @@ theorem HasCenterOfMassChartSolution.invVelocity_zero
       (fun y : Y.M ↦ TangentSpace I y) :=
     Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hsol
-  have htgt := HasCenterOfMassChartSolution.target_mem (I := I) Y hcomplete hconn x
+  have htgt := NormalCoordinates.Phase.IsNormalDiag.HasCenterOfMassChartSolution.target_mem (I := I) Y hcomplete hconn x
     hq he z mu xi hsol
-  exact (IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) Y hcomplete hconn x
+  exact (NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) Y hcomplete hconn x
     hq he hf z mu xi htgt).mp hsol.2.2.2.1
 
-theorem chartCenterOfMassEquation_has_invertible_derivative
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_invertible_derivative
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -787,12 +784,12 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
         (fun u : E =>
-          chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+          chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+            (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
             u (mu, xi))
         (L : E →L[Real] E) z := by
   classical
@@ -815,7 +812,7 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have heData := he
   change e.source = Metric.ball (0 : E × E) q ∧
     e 0 = 0 ∧
@@ -823,9 +820,9 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e a) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x a (c := c)) at heData
+      NormalCoordinates.Phase.normalPair (I := I) Y x (e a) (c := c) =
+        diagExp (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (NormalCoordinates.Phase.normalTangent (I := I) Y x a (c := c)) at heData
   have hinv : ContDiffOn Real ∞ (e.symm : E × E → E × E) e.target :=
     heData.2.2.2.2.1
   obtain ⟨L, hL⟩ :=
@@ -836,25 +833,25 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
     exact hpair.preimage_mem_nhds (e.open_target.mem_nhds (htgt i))
   have heq :
       (fun u : E =>
-        chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
+        chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
+          (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
           u (mu, xi)) =ᶠ[nhds z]
       invVelocitySum e mu xi := by
     filter_upwards [Filter.eventually_all.mpr htgtNhd] with u hu
-    exact chartCenterOfMassEquation_factor (I := I) Y hcomplete hconn x
+    exact NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_factor (I := I) Y hcomplete hconn x
       hq he hf u mu xi hu
   exact ⟨L, hL.congr_of_eventuallyEq heq⟩
 
-theorem chartCenterOfMassEquation_has_strict_solution
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_strict_solution
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -883,12 +880,12 @@ theorem chartCenterOfMassEquation_has_strict_solution
       letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+      let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
       z ∈ Metric.ball (0 : E) c.radius ∧
         (∀ i, xi i ∈ Metric.ball (0 : E) c.radius) ∧
         (∀ i, (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c) ∧
-        chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
+        chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
           B z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -909,22 +906,22 @@ theorem chartCenterOfMassEquation_has_strict_solution
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E =>
-            chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+            chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
               x c B u (mu, xi))
           (L : E →L[Real] E) z ∧
         ∃ (f : ((ι → Real) × (ι → E)) → E)
             (Df : ((ι → Real) × (ι → E)) →L[Real] E),
           f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
             (∀ᶠ params in nhds (mu, xi),
-              chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+              chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                 x c B (f params) params = 0) ∧
             (∀ᶠ zp in nhds (z, (mu, xi)),
-              chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+              chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                   x c B zp.1 zp.2 = 0 →
                 zp.1 = f zp.2) := by
   classical
@@ -947,25 +944,25 @@ theorem chartCenterOfMassEquation_has_strict_solution
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   rcases hdata with ⟨hz, hxi, hdom, hzero⟩
-  obtain ⟨L, hL⟩ := chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
+  obtain ⟨L, hL⟩ := NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum
   refine ⟨L, hL, ?_⟩
-  exact chartCenterOfMassEquation_implicitFunction_hasStrictFDerivAt (I := I) Y.metric (normal_enorm (I := I) Y)
+  exact chartCenterOfMassEquation_implicitFunction_hasStrictFDerivAt (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
     x c B z (mu, xi) hz hxi hdom ⟨L, hL⟩ hzero
 
-theorem chartCenterOfMassEquation_has_contDiff_solution
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_contDiff_solution
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (x : Y.M) {c : NormalChartAt (I := I) Y x}
+    (x : Y.M) {c : NormalCoordinates.NormalChartAt (I := I) Y x}
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
-    (hf : NormalDiagFence (I := I) Y x q e (c := c))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -995,12 +992,12 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
       letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+      let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
       z ∈ Metric.ball (0 : E) c.radius ∧
         (∀ i, xi i ∈ Metric.ball (0 : E) c.radius) ∧
         (∀ i, (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c) ∧
-        chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
+        chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x c
           B z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1021,15 +1018,15 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ f : ((ι → Real) × (ι → E)) → E,
       f (mu, xi) = z ∧ ContDiffAt Real (n : ℕ∞) f (mu, xi) ∧
         (∀ᶠ params in nhds (mu, xi),
-          chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+          chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
             x c B (f params) params = 0) ∧
         (∀ᶠ zp in nhds (z, (mu, xi)),
-          chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+          chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
               x c B zp.1 zp.2 = 0 →
             zp.1 = f zp.2) := by
   classical
@@ -1052,21 +1049,21 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   rcases hdata with ⟨hz, hxi, hdom, hzero⟩
-  obtain ⟨L, hL⟩ := chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
+  obtain ⟨L, hL⟩ := NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum
-  exact chartCenterOfMassEquation_implicitFunction_contDiffAt (I := I) Y.metric (normal_enorm (I := I) Y)
+  exact chartCenterOfMassEquation_implicitFunction_contDiffAt (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
     x c B z (mu, xi) n hn hz hxi hdom ⟨L, hL⟩ hzero
-theorem normalChartCenterOfMassEquationWithBranch_factor
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_factor
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -1088,9 +1085,9 @@ theorem normalChartCenterOfMassEquationWithBranch_factor
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) =
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) z (mu, xi) =
       normalReadCLM (I := I) Y x z (invVelocitySum e mu xi z) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1111,29 +1108,29 @@ theorem normalChartCenterOfMassEquationWithBranch_factor
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   unfold normalChartCenterOfMassEquationWithBranch invVelocitySum
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro i hi
   rw [map_smul]
   congr 1
-  change (toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
-      (normalPair (I := I) Y x (z, xi i)) =
+  change (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
+      (NormalCoordinates.Phase.normalPair (I := I) Y x (z, xi i)) =
     normalReadCLM (I := I) Y x z (e.symm (z, xi i)).2
-  exact diagonalInverseCoordinates_normalPair_eq (I := I) Y hcomplete hconn x hq he hf (htgt i)
+  exact NormalCoordinates.Phase.IsNormalDiag.diagonalInverseCoordinates_normalPair_eq (I := I) Y hcomplete hconn x hq he hf (htgt i)
 
-theorem normalChartCenterOfMass_zero_iff
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMass_zero_iff
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target)
-    (hz : z ∈ normalBall (I := I) Y x) :
+    (hz : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1153,9 +1150,9 @@ theorem normalChartCenterOfMass_zero_iff
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 ↔
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    (normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 ↔
       invVelocitySum e mu xi z = 0) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1176,34 +1173,34 @@ theorem normalChartCenterOfMass_zero_iff
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  have hzNormLt : ‖z‖ < expMapC2Radius (I := I) Y.metric x := by
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  have hzNormLt : ‖z‖ < Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x := by
     have hz' := hz
     change z ∈ Metric.ball (0 : E)
-      (expMapC2Radius (I := I) Y.metric x) at hz'
+      (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hz'
     rwa [Metric.mem_ball, dist_zero_right] at hz'
   have hzSource : z ∈ (expMapDiffeo (I := I) Y.metric x).source :=
-    mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
+    Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
   have hbase : expMapDiffeo (I := I) Y.metric x z ∈
       (trivializationAt E (TangentSpace I) x).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact NormalCoordinates.exp_target_sub_chart (I := I) Y.metric x
       ((expMapDiffeo (I := I) Y.metric x).map_source hzSource)
-  rw [normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x hq he hf z mu xi htgt,
+  rw [NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x hq he hf z mu xi htgt,
     ← normalReadCLE_coe (I := I) Y x hz hbase]
   exact (normalReadCLE (I := I) Y x hz hbase).map_eq_zero_iff
 
-theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_solution_of_inverse_velocity_sum
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete x q delta e
-      (c := c2RadiusNormalBallChart (I := I) Y x))
-    (hf : NormalDiagFence (I := I) Y x q e
-      (c := c2RadiusNormalBallChart (I := I) Y x))
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e
+      (c := NormalCoordinates.c2RadiusNormalBallChart (I := I) Y x))
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e
+      (c := NormalCoordinates.c2RadiusNormalBallChart (I := I) Y x))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1212,7 +1209,7 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target)
     (hmu : ∀ i, 0 ≤ mu i) (hsum : ∑ i, mu i = 1)
-    (hz : z ∈ normalBall (I := I) Y x)
+    (hz : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x)
     (hvel : invVelocitySum e mu xi z = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -1233,23 +1230,23 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let c := c2RadiusNormalBallChart (I := I) Y x
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let c := NormalCoordinates.c2RadiusNormalBallChart (I := I) Y x
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E =>
-            chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+            chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
               x c B u (mu, xi))
           (L : E →L[Real] E) z ∧
         ∃ (f : ((ι → Real) × (ι → E)) → E)
             (Df : ((ι → Real) × (ι → E)) →L[Real] E),
           f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
             (∀ᶠ params in nhds (mu, xi),
-              chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+              chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                 x c B (f params) params = 0) ∧
             (∀ᶠ zp in nhds (z, (mu, xi)),
-              chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+              chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                   x c B zp.1 zp.2 = 0 →
                 zp.1 = f zp.2) := by
   classical
@@ -1272,45 +1269,45 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let c := c2RadiusNormalBallChart (I := I) Y x
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let c := NormalCoordinates.c2RadiusNormalBallChart (I := I) Y x
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hzBall : z ∈ Metric.ball (0 : E) c.radius := by
     with_unfolding_all
       exact hz
   have hxiBall (i : ι) : xi i ∈ Metric.ball (0 : E) c.radius :=
-    (IsNormalDiag.target_mem_ball (I := I) Y hcomplete hconn x
+    (NormalCoordinates.Phase.IsNormalDiag.target_mem_ball (I := I) Y hcomplete hconn x
       he hf (htgt i)).2
   have hzTarget : c.hom z ∈ c.restrictBall.target := by
     have hmap := c.restrictBall.map_source hzBall
-    simpa only [NormalBallChart.restrict_ball_apply] using hmap
+    simpa only [Exponential.NormalBall.NormalBallChart.restrict_ball_apply] using hmap
   have hdom (i : ι) :
       (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c := by
     have hpair :
-        normalPair (I := I) Y x (z, xi i) (c := c) ∈ B.dom := by
-      rw [← (IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn
+        NormalCoordinates.Phase.normalPair (I := I) Y x (z, xi i) (c := c) ∈ B.dom := by
+      rw [← (NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn
         x hq he hf).2.1]
       refine ⟨(z, xi i), htgt i, ?_⟩
       exact c.pairHome_apply (z, xi i)
     refine ⟨?_, hzTarget⟩
-    simpa only [normalPair, NormalBallChart.pair] using hpair
+    simpa only [NormalCoordinates.Phase.normalPair, Exponential.NormalBall.NormalBallChart.pair] using hpair
   have hzeroC :
-      chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y)
+      chartCenterOfMassEquation (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
         x c B z (mu, xi) = 0 :=
-    (IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) Y hcomplete hconn x
+    (NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) Y hcomplete hconn x
       hq he hf z mu xi htgt).mpr hvel
-  exact IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) Y hcomplete hconn x
+  exact NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) Y hcomplete hconn x
     hq he hf happrox heta z mu xi htgt hmu hsum
       ⟨hzBall, hxiBall, hdom, hzeroC⟩
 
-theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1338,14 +1335,14 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 →
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 →
       ∃ L : E ≃L[Real] E,
       HasFDerivAt
         (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
-          (normal_enorm (I := I) Y) x
-          (toBranch (I := I) Y hcomplete x hq he) u (mu, xi))
+          (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+          (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) u (mu, xi))
         (L : E →L[Real] E) z := by
   classical
   let : TopologicalSpace Y.M := Y.topology
@@ -1367,7 +1364,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro hzero
   have heData := he
   change e.source = Metric.ball (0 : E × E) q ∧
@@ -1376,9 +1373,9 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e a) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x a) at heData
+      NormalCoordinates.Phase.normalPair (I := I) Y x (e a) =
+        diagExp (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (NormalCoordinates.Phase.normalTangent (I := I) Y x a) at heData
   have hinv : ContDiffOn Real ∞ (e.symm : E × E → E × E) e.target :=
     heData.2.2.2.2.1
   have huniv : (Finset.univ : Finset ι).Nonempty := by
@@ -1393,26 +1390,26 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     exact e.map_target (htgt i0)
   have hfence := hf
   change ∀ a ∈ Metric.closedBall (0 : E × E) q,
-    a.1 ∈ normalBall (I := I) Y x ∧
-    (e a).1 ∈ normalBall (I := I) Y x ∧
-    (e a).2 ∈ normalBall (I := I) Y x at hfence
-  have hzNormal : z ∈ normalBall (I := I) Y x := by
+    a.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x at hfence
+  have hzNormal : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x := by
     have hz := (hfence (e.symm (z, xi i0))
       (Metric.ball_subset_closedBall hzBall)).2.1
     simpa only [e.right_inv (htgt i0)] using hz
-  have hzNormLt : ‖z‖ < expMapC2Radius (I := I) Y.metric x := by
+  have hzNormLt : ‖z‖ < Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x := by
     have hzNormal' := hzNormal
     change z ∈ Metric.ball (0 : E)
-      (expMapC2Radius (I := I) Y.metric x) at hzNormal'
+      (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hzNormal'
     rwa [Metric.mem_ball, dist_zero_right] at hzNormal'
   have hzExpSource : z ∈ (expMapDiffeo (I := I) Y.metric x).source :=
-    mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
+    Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzNormLt
   have hbase : expMapDiffeo (I := I) Y.metric x z ∈
       (trivializationAt E (TangentSpace I) x).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact NormalCoordinates.exp_target_sub_chart (I := I) Y.metric x
       ((expMapDiffeo (I := I) Y.metric x).map_source hzExpSource)
-  have hfactor := normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x
+  have hfactor := NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x
     hq he hf z mu xi htgt
   have hreadZero : normalReadCLM (I := I) Y x z (invVelocitySum e mu xi z) = 0 := by
     rw [← hfactor]
@@ -1435,22 +1432,22 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     exact hpair.preimage_mem_nhds (e.open_target.mem_nhds (htgt i))
   have heq :
       (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
-        (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) u (mu, xi)) =ᶠ[nhds z]
+        (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) u (mu, xi)) =ᶠ[nhds z]
       (fun u : E => normalReadCLM (I := I) Y x u (invVelocitySum e mu xi u)) := by
     filter_upwards [Filter.eventually_all.mpr htgtNhd] with u hu
-    exact normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x
+    exact NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x
       hq he hf u mu xi hu
   exact ⟨L, hL.congr_of_eventuallyEq heq⟩
 
-theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_strict_solution
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1479,9 +1476,9 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
       letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+      normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1501,21 +1498,21 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
-            (normal_enorm (I := I) Y) x B u (mu, xi))
+            (NormalCoordinates.Phase.normal_enorm (I := I) Y) x B u (mu, xi))
           (L : E →L[Real] E) z ∧
         ∃ (f : ((ι → Real) × (ι → E)) → E)
             (Df : ((ι → Real) × (ι → E)) →L[Real] E),
           f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
             (∀ᶠ params in nhds (mu, xi),
-              normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y)
+              normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                 x B (f params) params = 0) ∧
             (∀ᶠ zp in nhds (z, (mu, xi)),
-              normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y)
+              normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
                   x B zp.1 zp.2 = 0 →
                 zp.1 = f zp.2) := by
   classical
@@ -1538,9 +1535,9 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
   let : IsContinuousRiemannianBundle E
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := toBranch (I := I) Y hcomplete x hq he
-  obtain ⟨L, hL⟩ := normalChartCenterOfMassEquationWithBranch_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+  obtain ⟨L, hL⟩ := NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum hzero
   refine ⟨L, hL, ?_⟩
   have heData := he
@@ -1550,27 +1547,27 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e a) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x a) at heData
+      NormalCoordinates.Phase.normalPair (I := I) Y x (e a) =
+        diagExp (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (NormalCoordinates.Phase.normalTangent (I := I) Y x a) at heData
   have hfence := hf
   change ∀ a ∈ Metric.closedBall (0 : E × E) q,
-    a.1 ∈ normalBall (I := I) Y x ∧
-    (e a).1 ∈ normalBall (I := I) Y x ∧
-    (e a).2 ∈ normalBall (I := I) Y x at hfence
-  have hnormal (i : ι) : z ∈ normalBall (I := I) Y x ∧
-      xi i ∈ normalBall (I := I) Y x := by
+    a.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x at hfence
+  have hnormal (i : ι) : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+      xi i ∈ NormalCoordinates.Metric.normalBall (I := I) Y x := by
     have hpre : e.symm (z, xi i) ∈ Metric.ball (0 : E × E) q := by
       rw [← heData.1]
       exact e.map_target (htgt i)
     have hout := (hfence (e.symm (z, xi i))
       (Metric.ball_subset_closedBall hpre)).2
     simpa only [e.right_inv (htgt i)] using hout
-  have hcoordTarget {v : E} (hv : v ∈ normalBall (I := I) Y x) :
+  have hcoordTarget {v : E} (hv : v ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
       v ∈ (NormalCoordinates.normalChartAt (I := I) Y.metric x).target := by
-    change v ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric x) at hv
+    change v ∈ Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hv
     rw [NormalCoordinates.normalChartAt_target_eq]
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x
       (by rwa [Metric.mem_ball, dist_zero_right] at hv)
   have huniv : (Finset.univ : Finset ι).Nonempty := by
     by_contra hne
@@ -1595,7 +1592,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
       (I := I) Y.metric x (xi i) hiTarget).contMDiffAt
         ((NormalCoordinates.normalChartAt (I := I) Y.metric x).open_target.mem_nhds
           hiTarget)
-  have htransport := branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
+  have htransport := NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
   have hread (i : ι) :
       ContMDiffAt (I.prod I) 𝓘(Real, E) 1
         (fun yq : Y.M × Y.M => B.diagonalInverseCoordinates yq)
@@ -1622,17 +1619,17 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
     have hdata := B.diagonalInverseCoordinates_properties
     exact ((hdata.2.2.1 _ hmem).contMDiffAt (hdata.1.mem_nhds hmem)).of_le
       (by simp)
-  exact normalChartCenterOfMassEquationWithBranch_implicitFunction_hasStrictFDerivAt (I := I) Y.metric (normal_enorm (I := I) Y) x B
+  exact normalChartCenterOfMassEquationWithBranch_implicitFunction_hasStrictFDerivAt (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x B
     z (mu, xi) hchz hchxi hread ⟨L, hL⟩ hzero
 
-theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
-    (hf : NormalDiagFence (I := I) Y x q e)
+    (hq : 0 < q) (he : NormalCoordinates.Phase.IsNormalDiag (I := I) Y hcomplete x q delta e)
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1662,9 +1659,9 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
       letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+      normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1684,15 +1681,15 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
     letI : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete x hq he
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ f : ((ι → Real) × (ι → E)) → E,
       f (mu, xi) = z ∧ ContDiffAt Real (n : ℕ∞) f (mu, xi) ∧
         (∀ᶠ params in nhds (mu, xi),
-          normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y)
+          normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
             x B (f params) params = 0) ∧
         (∀ᶠ zp in nhds (z, (mu, xi)),
-          normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y)
+          normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
               x B zp.1 zp.2 = 0 →
             zp.1 = f zp.2) := by
   classical
@@ -1715,9 +1712,9 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := toBranch (I := I) Y hcomplete x hq he
-  obtain ⟨L, hL, _hstrict⟩ := normalChartCenterOfMassEquationWithBranch_has_strict_solution (I := I) Y hcomplete hconn x
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
+  obtain ⟨L, hL, _hstrict⟩ := NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_strict_solution (I := I) Y hcomplete hconn x
     hq he hf happrox heta z mu xi htgt hmu hsum hzero
   have heData := he
   change e.source = Metric.ball (0 : E × E) q ∧
@@ -1726,27 +1723,27 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
     Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e a) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x a) at heData
+      NormalCoordinates.Phase.normalPair (I := I) Y x (e a) =
+        diagExp (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          (NormalCoordinates.Phase.normalTangent (I := I) Y x a) at heData
   have hfence := hf
   change ∀ a ∈ Metric.closedBall (0 : E × E) q,
-    a.1 ∈ normalBall (I := I) Y x ∧
-    (e a).1 ∈ normalBall (I := I) Y x ∧
-    (e a).2 ∈ normalBall (I := I) Y x at hfence
-  have hnormal (i : ι) : z ∈ normalBall (I := I) Y x ∧
-      xi i ∈ normalBall (I := I) Y x := by
+    a.1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).1 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+    (e a).2 ∈ NormalCoordinates.Metric.normalBall (I := I) Y x at hfence
+  have hnormal (i : ι) : z ∈ NormalCoordinates.Metric.normalBall (I := I) Y x ∧
+      xi i ∈ NormalCoordinates.Metric.normalBall (I := I) Y x := by
     have hpre : e.symm (z, xi i) ∈ Metric.ball (0 : E × E) q := by
       rw [← heData.1]
       exact e.map_target (htgt i)
     have hout := (hfence (e.symm (z, xi i))
       (Metric.ball_subset_closedBall hpre)).2
     simpa only [e.right_inv (htgt i)] using hout
-  have hcoordTarget {v : E} (hv : v ∈ normalBall (I := I) Y x) :
+  have hcoordTarget {v : E} (hv : v ∈ NormalCoordinates.Metric.normalBall (I := I) Y x) :
       v ∈ (NormalCoordinates.normalChartAt (I := I) Y.metric x).target := by
-    change v ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric x) at hv
+    change v ∈ Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius (I := I) Y.metric x) at hv
     rw [NormalCoordinates.normalChartAt_target_eq]
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x
       (by rwa [Metric.mem_ball, dist_zero_right] at hv)
   have huniv : (Finset.univ : Finset ι).Nonempty := by
     by_contra hne
@@ -1760,7 +1757,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
         (NormalCoordinates.normalChartAt (I := I) Y.metric x).symm u) z := by
     change ContMDiffAt 𝓘(Real, E) I (n : ℕ∞)
       (fun u : E => expMapDiffeo (I := I) Y.metric x u) z
-    exact ((exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).contMDiffAt
+    exact ((NormalCoordinates.Metric.exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).contMDiffAt
       (Metric.isOpen_ball.mem_nhds (hnormal i0).1)).of_le
         (WithTop.coe_le_coe.mpr le_top)
   have hchxi (i : ι) : ContMDiffAt 𝓘(Real, E) I (n : ℕ∞)
@@ -1768,10 +1765,10 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
         (NormalCoordinates.normalChartAt (I := I) Y.metric x).symm u) (xi i) := by
     change ContMDiffAt 𝓘(Real, E) I (n : ℕ∞)
       (fun u : E => expMapDiffeo (I := I) Y.metric x u) (xi i)
-    exact ((exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).contMDiffAt
+    exact ((NormalCoordinates.Metric.exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).contMDiffAt
       (Metric.isOpen_ball.mem_nhds (hnormal i).2)).of_le
         (WithTop.coe_le_coe.mpr le_top)
-  have htransport := branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
+  have htransport := NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) Y hcomplete hconn x hq he hf
   have hread (i : ι) :
       ContMDiffAt (I.prod I) 𝓘(Real, E) (n : ℕ∞)
         (fun yq : Y.M × Y.M => B.diagonalInverseCoordinates yq)
@@ -1797,21 +1794,21 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
     have hdata := B.diagonalInverseCoordinates_properties
     exact ((hdata.2.2.1 _ hmem).contMDiffAt (hdata.1.mem_nhds hmem)).of_le
       (WithTop.coe_le_coe.mpr le_top)
-  exact normalChartCenterOfMassEquationWithBranch_implicitFunction_contDiffAt (I := I) Y.metric (normal_enorm (I := I) Y) x B
+  exact normalChartCenterOfMassEquationWithBranch_implicitFunction_contDiffAt (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y) x B
     z (mu, xi) n hn hchz hchxi hread ⟨L, hL⟩ hzero
 
 end IsNormalDiag
 
 namespace HasControlledNormalBranch
 
-theorem hess_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.hess_pos
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
+    (hfull : NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real)) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -1837,14 +1834,14 @@ theorem hess_pos
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
-    Metric.ball (0 : E) ρ ⊆ normalQuarter (I := I) (X.obj k) x →
+    Metric.ball (0 : E) ρ ⊆ NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x →
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ hb.radius k x →
-      ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      ρ / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
       ∀ {y pt : (X.obj k).M},
         max (riemannianEDist I x y) (riemannianEDist I x pt) <
             ENNReal.ofReal (ρ / 2) →
@@ -1875,11 +1872,11 @@ theorem hess_pos
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro hquarter hρ hρq hρmetric hρexp y pt hpairs v hv
-  dsimp only [HasControlledNormalBranch] at hfull
+  dsimp only [NormalCoordinates.DiagonalInverse.HasControlledNormalBranch] at hfull
   rcases hfull with
     ⟨hq, e, he, hf, _hclosed, _hδdom, _hhom, _hpair, _hinv,
       _hδinv, eta, heta, happrox⟩
@@ -1913,14 +1910,14 @@ theorem hess_pos
   have hzBall : z ∈ Metric.ball (0 : E) ρ := by
     rw [Metric.mem_ball, dist_zero_right]
     exact hzρ
-  have hzQ : z ∈ normalQuarter (I := I) (X.obj k) x := hquarter hzBall
+  have hzQ : z ∈ NormalCoordinates.Metric.normalQuarter (I := I) (X.obj k) x := hquarter hzBall
   have hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x) :=
     _root_.Metric.ball_subset_ball hρmetric hzBall
-  have hdom := (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
+  have hdom := (NormalCoordinates.Phase.IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
     hq he hf hρ hρq hρmetric hρexp hpairs).choose_spec.1
   have hw : (z, xi) ∈ e.target := by
     rw [← hz, ← hxi]
-    exact IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
+    exact NormalCoordinates.Phase.IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
       hq he hf hyControl.1 hptControl.1 hdom
   have hzSource : z ∈
       (expMapDiffeo (I := I) (X.obj k).metric x).source := by
@@ -1967,14 +1964,14 @@ theorem hess_pos
     exact dExpEquiv.apply_symm_apply v
   have hmetric := hb.metric_equiv k x z hzMetric u
   have hnorm : 0 < ‖u‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hu)
-  have hgpos : 0 < normalCoordMetric (I := I) (X.obj k) x z u u :=
+  have hgpos : 0 < NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x z u u :=
     (mul_pos (by norm_num : (0 : Real) < 1 / 2) hnorm).trans_le hmetric.1
-  have hhess := IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (I := I) hb k hcomplete hconn x
+  have hhess := NormalCoordinates.Phase.IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (I := I) hb k hcomplete hconn x
     hq he hf happrox heta hqAcc hw hzQ hzMetric u hρ hρq hρmetric hρexp hpairs
   rw [hdExp] at hhess
   exact (mul_pos (by norm_num : (0 : Real) < 1 / 6) hgpos).trans_le hhess
 
 end HasControlledNormalBranch
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end CenterOfMass.NormalCoordinates
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

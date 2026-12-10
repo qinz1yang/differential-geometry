@@ -15,7 +15,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V] [instSpace : NormedSpace ℝ V]
   {ι : Type*} [instIndex : Fintype ι] [instDec : DecidableEq ι]
@@ -42,4 +42,4 @@ theorem exists_affineLinear_integerMatrix (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     DifferentialGeometry.Geometry.Affine.exists_intMatrix_of_finite_latticeIsometry
       b (affineTranslationModule G) hb.symm A hmap hfin hposA
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

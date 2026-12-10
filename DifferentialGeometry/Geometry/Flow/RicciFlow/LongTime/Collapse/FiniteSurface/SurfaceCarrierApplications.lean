@@ -16,12 +16,11 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
-open DifferentialGeometry.Geometry.ExactSplitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -51,8 +50,8 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit {N W : Type u} [MetricSpace 
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   obtain ⟨S, mS, cS, iS, hc, hconn, φ, -, -, κ, -, hκ, hor⟩ :=
-    surfaceFactor_smoothCarrier (finiteMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
-      (finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) hD e
+    Perelman.Collapse.FiniteSurface.surfaceFactor_smoothCarrier (Collapse.finiteMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
+      (Collapse.finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) hD e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨φ⟩, κ, hκ, hor⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

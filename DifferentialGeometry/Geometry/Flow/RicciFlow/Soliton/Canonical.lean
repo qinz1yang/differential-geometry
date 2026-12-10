@@ -26,8 +26,8 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.RicciFlow.Pullback (cartan_formula_for_lie_deriv_metric)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (lieDerivMetric lieDerivMetric_smul_vectorField)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (cartan_formula_for_lie_deriv_metric)
 open DifferentialGeometry.Geometry.Metric (lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -284,7 +284,7 @@ noncomputable def canonicalMetric
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     {t : Real} (ht : t ∈ canonicalTimeDomain sigma) : SmoothRiemannianMetric I M :=
-  Diffeomorph.pullbackMetric
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     (scaleMetric (I := I) (1 - sigma * t) (mem_canonicalTimeDomain_iff.mp ht) g)
     (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
       (canonicalFlowParameter sigma t))
@@ -460,7 +460,7 @@ private theorem canonicalPullbackMetric_hasDerivAt
     (x : M) (v w : TangentSpace I x) :
     HasDerivAt
       (fun s : Real =>
-        (Diffeomorph.pullbackMetric g
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g
           (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma s))).inner x v w)
       ((2 / (1 - sigma * t)) *
@@ -560,7 +560,7 @@ private theorem canonicalPullbackMetric_hasDerivAt
     exact hcomp'.contMDiffWithinAt
   have hr : t - a ∈ Ioo (0 : Real) (b - a) := by
     constructor <;> linarith [htab.1, htab.2]
-  have hslot := Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) g Y (b - a) Phi hPhiOde hPhiJoint
+  have hslot := DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt (I := I) g Y (b - a) Phi hPhiOde hPhiJoint
     (t - a) hr x v w
   have hslotAt := hslot.hasDerivAt (Ici_mem_nhds hr.1)
   have hback := hslotAt.comp t ((hasDerivAt_id t).sub_const a)
@@ -614,11 +614,11 @@ private theorem canonicalPullbackMetric_hasDerivAt
           (mfderiv I I (Phi r : M → M) x w)) ∘
           (fun s : Real => id s - a)) =
         (fun s : Real =>
-          (Diffeomorph.pullbackMetric g
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g
             (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
               (canonicalFlowParameter sigma s))).inner x v w) := by
     funext s
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     simp only [Function.comp_apply, id_eq, Phi]
     rw [show a + (s - a) = s by ring]
     rfl
@@ -663,7 +663,7 @@ theorem canonicalMetricFamily_ricciFlow
     canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
       (canonicalFlowParameter sigma s)
   let pullbackInner : Real → Real := fun s =>
-    (Diffeomorph.pullbackMetric g (Phi s)).inner x v w
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Phi s)).inner x v w
   have hpullback : HasDerivAt pullbackInner
       ((2 / (1 - sigma * t)) *
         hessFun (I := I) g f (Phi t x)
@@ -704,7 +704,7 @@ theorem canonicalMetricFamily_ricciFlow
       exact (canonicalFlowDiffeomorph_apply
         (I := I) g f sigma hcomplete hsol _ _).symm
     rw [hPhiPoint]
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     let G : Real := g.inner (Phi t x)
       (mfderiv I I (Phi t : M → M) x v)
       (mfderiv I I (Phi t : M → M) x w)
@@ -733,10 +733,10 @@ theorem canonicalMetricFamily_ricciFlow
       (fun s : Real => (1 - sigma * s) * pullbackInner s) := by
     filter_upwards [hopen.eventually_mem ht] with s hs
     rw [canonicalMetricFamily_eq (I := I) g f sigma hcomplete hsol hs]
-    rw [canonicalMetric, Diffeomorph.pullbackMetric_inner,
+    rw [canonicalMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
       scaleMetric_inner]
     dsimp only [pullbackInner]
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   exact hproduct'.congr_of_eventuallyEq heq
 
 theorem canonicalMetric_gradientRicciSoliton
@@ -814,7 +814,7 @@ theorem canonicalMetric_inner
         (mfderiv I I
           (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma t) : M → M) x w) := by
-  rw [canonicalMetric, Diffeomorph.pullbackMetric_inner, scaleMetric_inner]
+  rw [canonicalMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, scaleMetric_inner]
   rw [canonicalFlowDiffeomorph_apply]
 
 theorem canonicalMetric_scalar
@@ -827,7 +827,7 @@ theorem canonicalMetric_scalar
       (1 - sigma * t)⁻¹ * metricScalarAt (I := I) g
         (canonicalFlowMap (I := I) g f sigma hcomplete hsol
           (canonicalFlowParameter sigma t) x) := by
-  rw [canonicalMetric, DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_pullback,
+  rw [canonicalMetric, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback,
     metricScalarAt_scaleMetric,
     canonicalFlowDiffeomorph_apply]
 
@@ -860,7 +860,7 @@ theorem canonicalMetric_normGradSqFun
           (gradientFun (I := I) (scaleMetric (I := I) tau hτ g)
             (f : M → Real) (Phi x)) := by
     change gradientFun (I := I)
-        (Diffeomorph.pullbackMetric (scaleMetric (I := I) tau hτ g) Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (scaleMetric (I := I) tau hτ g) Phi)
         (f ∘ (Phi : M → M)) x = _
     exact hgrad
   change ((canonicalMetric (I := I) g f sigma hcomplete hsol ht).inner x)
@@ -880,7 +880,7 @@ theorem canonicalMetric_normGradSqFun
           (canonicalFlowMap (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma t) x))
   rw [hgrad']
-  rw [canonicalMetric, Diffeomorph.pullbackMetric_inner]
+  rw [canonicalMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   rw [← Phi.mfderivToContinuousLinearEquiv_coe (by simp) (x := x)]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   rw [Operator.gradientFun_scale (I := I) tau hτ g (f : M → Real) (Phi x)]
@@ -1142,7 +1142,7 @@ theorem selfSimilarRicciFlow_slice_gradientRicciSoliton
       (fun q : Real × M => (Phi q.1 : M → M) q.2) (J ×ˢ Set.univ))
     (hself : ∀ (t : Real) (ht : t ∈ J),
       g t = scaleMetric (I := I) (c t) (hc t ht)
-        (Diffeomorph.pullbackMetric gbar (Phi t)))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t)))
     (hRicciFlow : ∀ t ∈ J, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun s : Real => (g s).inner x v w)
         ((-2 : Real) * ricciTensor (I := I) (g t) x v w) t)

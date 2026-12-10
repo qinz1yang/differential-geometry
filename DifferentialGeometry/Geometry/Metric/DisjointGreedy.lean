@@ -12,7 +12,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Classical in
 def disjointGreedyDelete {X Y : Type*} (A : X → Set Y) : ℕ → List X → List X
@@ -82,4 +82,4 @@ theorem exhaustive_disjoint_selection_eq {X Y : Type*} {S I : Set X} (A : X → 
   · simpa only [hxi] using hi
   · exact False.elim (Set.disjoint_left.mp (hd hx (hIS hi) hxi) hyx hyi)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

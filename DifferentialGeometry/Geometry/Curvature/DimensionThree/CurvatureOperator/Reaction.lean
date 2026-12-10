@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Dim3Reaction
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator
 
 open scoped BigOperators
 
@@ -38,11 +38,11 @@ def curvatureOperatorQuadraticEval3 {n : Nat}
 
 theorem curvatureTensorEval3_rm (K12 K13 K23 : Real)
     (v w z u : Fin 3 → Real) :
-    curvatureTensorEval3 (rm (ricciFromSectional3 K12 K13 K23)) v w z u =
+    curvatureTensorEval3 (DimensionThree.Algebra.rm (ricciFromSectional3 K12 K13 K23)) v w z u =
       K12 * bivectorCoordinate3 0 1 v w * bivectorCoordinate3 0 1 u z +
       K13 * bivectorCoordinate3 0 2 v w * bivectorCoordinate3 0 2 u z +
       K23 * bivectorCoordinate3 1 2 v w * bivectorCoordinate3 1 2 u z := by
-  unfold curvatureTensorEval3 rm ricciFromSectional3 sc kd bivectorCoordinate3
+  unfold curvatureTensorEval3 DimensionThree.Algebra.rm ricciFromSectional3 DimensionThree.Algebra.sc DimensionThree.Algebra.kd bivectorCoordinate3
   simp [Fin.sum_univ_three]
   ring
 
@@ -62,7 +62,7 @@ theorem curvatureOperatorQuadraticEval3_rm {n : Nat}
     (K12 K13 K23 : Real) (c : Fin n → Real)
     (v w : Fin n → Fin 3 → Real) :
     curvatureOperatorQuadraticEval3
-        (rm (ricciFromSectional3 K12 K13 K23)) c v w =
+        (DimensionThree.Algebra.rm (ricciFromSectional3 K12 K13 K23)) c v w =
       K12 * (∑ i, c i * bivectorCoordinate3 0 1 (v i) (w i)) ^ 2 +
       K13 * (∑ i, c i * bivectorCoordinate3 0 2 (v i) (w i)) ^ 2 +
       K23 * (∑ i, c i * bivectorCoordinate3 1 2 (v i) (w i)) ^ 2 := by
@@ -85,7 +85,7 @@ theorem curvatureOperatorQuadraticEval3_rm_nonneg {n : Nat}
     (K12 K13 K23 : Real) (h12 : 0 ≤ K12) (h13 : 0 ≤ K13) (h23 : 0 ≤ K23)
     (c : Fin n → Real) (v w : Fin n → Fin 3 → Real) :
     0 ≤ curvatureOperatorQuadraticEval3
-      (rm (ricciFromSectional3 K12 K13 K23)) c v w := by
+      (DimensionThree.Algebra.rm (ricciFromSectional3 K12 K13 K23)) c v w := by
   rw [curvatureOperatorQuadraticEval3_rm]
   positivity
 
@@ -100,12 +100,12 @@ def sectionalReaction23 (K12 K13 K23 : Real) : Real :=
 
 def curvatureTensorReaction3 (K12 K13 K23 : Real)
     (a b c d : Fin 3) : Real :=
-  -2 * Bsharp (ricciFromSectional3 K12 K13 K23) a b c d
+  -2 * DimensionThree.Algebra.Bsharp (ricciFromSectional3 K12 K13 K23) a b c d
 
 theorem curvatureTensorReaction3_eq_rm (K12 K13 K23 : Real)
     (a b c d : Fin 3) :
     curvatureTensorReaction3 K12 K13 K23 a b c d =
-      rm (ricciFromSectional3
+      DimensionThree.Algebra.rm (ricciFromSectional3
         (sectionalReaction12 K12 K13 K23)
         (sectionalReaction13 K12 K13 K23)
         (sectionalReaction23 K12 K13 K23)) a b c d := by
@@ -116,18 +116,18 @@ theorem curvatureTensorReaction3_eq_rm (K12 K13 K23 : Real)
     (sectionalReaction23 K12 K13 K23)
   have hsym : ∀ i j, R i j = R j i := by
     exact ricciFromSectional3_symm K12 K13 K23
-  have hCc (i j : Fin 3) : Cc R i j = -(S i j) / 2 := by
-    rw [cc_closed hsym]
+  have hCc (i j : Fin 3) : DimensionThree.Algebra.Cc R i j = -(S i j) / 2 := by
+    rw [DimensionThree.Algebra.cc_closed hsym]
     fin_cases i <;> fin_cases j <;>
       simp [R, S, ricciFromSectional3, sectionalReaction12, sectionalReaction13,
-        sectionalReaction23, sc, Rsq, normSq, kd, Fin.sum_univ_three] <;> ring
-  have hsc : sc S = 2 * normSq R := by
-    simp [sc, S, R, ricciFromSectional3, sectionalReaction12, sectionalReaction13,
-      sectionalReaction23, normSq, Fin.sum_univ_three]
+        sectionalReaction23, DimensionThree.Algebra.sc, DimensionThree.Algebra.Rsq, DimensionThree.Algebra.normSq, DimensionThree.Algebra.kd, Fin.sum_univ_three] <;> ring
+  have hsc : DimensionThree.Algebra.sc S = 2 * DimensionThree.Algebra.normSq R := by
+    simp [DimensionThree.Algebra.sc, S, R, ricciFromSectional3, sectionalReaction12, sectionalReaction13,
+      sectionalReaction23, DimensionThree.Algebra.normSq, Fin.sum_univ_three]
     ring
-  rw [curvatureTensorReaction3, bsharp_eq_knC hsym]
-  change -2 * knC R a b c d = rm S a b c d
-  simp only [knC, rm, hCc, hsc]
+  rw [curvatureTensorReaction3, DimensionThree.Algebra.bsharp_eq_knC hsym]
+  change -2 * DimensionThree.Algebra.knC R a b c d = DimensionThree.Algebra.rm S a b c d
+  simp only [DimensionThree.Algebra.knC, DimensionThree.Algebra.rm, hCc, hsc]
   ring
 
 theorem sectionalReaction12_nonneg (K12 K13 K23 : Real)
@@ -159,7 +159,7 @@ theorem curvatureOperatorQuadraticEval3_reaction {n : Nat}
         sectionalReaction23 K12 K13 K23 *
           (∑ i, c i * bivectorCoordinate3 1 2 (v i) (w i)) ^ 2 := by
   have hreaction : curvatureTensorReaction3 K12 K13 K23 =
-      rm (ricciFromSectional3
+      DimensionThree.Algebra.rm (ricciFromSectional3
         (sectionalReaction12 K12 K13 K23)
         (sectionalReaction13 K12 K13 K23)
         (sectionalReaction23 K12 K13 K23)) := by
@@ -179,4 +179,4 @@ theorem curvatureOperatorQuadraticEval3_reaction_nonneg {n : Nat}
       (mul_nonneg (sectionalReaction13_nonneg K12 K13 K23 h12 h23) (sq_nonneg _)))
     (mul_nonneg (sectionalReaction23_nonneg K12 K13 K23 h12 h13) (sq_nonneg _))
 
-end DifferentialGeometry.Dim3Reaction
+end DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator

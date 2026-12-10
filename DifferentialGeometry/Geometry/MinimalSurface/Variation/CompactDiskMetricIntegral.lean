@@ -11,7 +11,7 @@ public section
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_compact_image
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall 0 1 ⊆ s)
@@ -90,8 +90,8 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_compact_image
 
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z) :
     IntegrableOn (diskMapMetricVariationDensity G t₀ U) (Metric.closedBall 0 1) ∧
       HasDerivAt (fun t => riemannianDiskArea (G t) u)

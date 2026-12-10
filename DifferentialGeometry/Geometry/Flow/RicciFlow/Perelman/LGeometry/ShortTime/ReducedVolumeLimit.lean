@@ -18,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -29,15 +28,15 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem continuousOn_lReducedJacobian_mul_lSourceDensity
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     ContinuousOn
       (fun Z : E ↦ lReducedJacobian S D T x Z tau * lSourceDensity S T x)
@@ -48,9 +47,9 @@ private theorem continuousOn_lReducedJacobian_mul_lSourceDensity
     lExpPartial_source S hS T x tau htau
   have hden : ContinuousOn (fun Z : E ↦ lExpDensity S D T x Z tau) U := by
     have hpd : ContinuousOn
-        (paramDensity (S.metric (T - tau)) Ψ) U := by
+        (Analysis.Integration.Measure.Parametric.paramDensity (S.metric (T - tau)) Ψ) U := by
       simpa only [hsource] using
-        (paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ)
+        (Analysis.Integration.Measure.Parametric.paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ)
     apply hpd.congr
     intro Z hZ
     exact (lExpPartial_density S hS T x tau htau hZ).symm
@@ -91,11 +90,11 @@ private theorem continuousOn_lReducedJacobian_mul_lSourceDensity
   exact (hden.mul hred).congr fun Z hZ ↦
     lReducedJacobian_mul_source S hS T x htau hZ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redVolume_le_one
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau)
     (hslab : Set.Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau ≤ 1 := by
@@ -122,11 +121,11 @@ theorem redVolume_le_one
         (Set.subset_univ (lInjDomain S D T x tau))
     _ = 1 := lSourceGaussian_mass S T x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem tendsto_redVolume_at_zero
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (hT : T ∈ D.regular) :
     Tendsto (fun tau : Real ↦ redVolume S T x tau)
       (𝓝[>] (0 : Real)) (𝓝 (1 : ENNReal)) := by
@@ -219,8 +218,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -230,11 +228,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_uniform_redVolume_gt_half
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (a b rho : Real) (hrho : 0 < rho)
     (hreg : ∀ T ∈ Icc a b, Icc (T - rho) T ⊆ D.regular) :

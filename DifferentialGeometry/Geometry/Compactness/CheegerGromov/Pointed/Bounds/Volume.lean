@@ -12,13 +12,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
 universe u
 
@@ -30,8 +29,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem volume_ratio_on_component
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (x : M) {q b D : ℝ} (hq : 0 ≤ q) (hb : 0 < b) (hbD : b ≤ D)
@@ -79,7 +78,7 @@ private theorem volume_ratio_on_component
     intro y
     exact (DifferentialGeometry.Geometry.Metric.edistOf_restrictOpen_connCompOpen
       g x xU y).symm
-  have hRicU : ricciBoundedBelowOn gU
+  have hRicU : Comparison.BonnetMyers.ricciBoundedBelowOn gU
       {y : U | riemannianEDist I xU y < ENNReal.ofReal D}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) := by
     intro y hy w
@@ -97,7 +96,7 @@ private theorem volume_ratio_on_component
     intro t
     have hmeas : MeasurableSet (riemannianBallOf g x t) := by
       have hd : Continuous (fun y : M => riemannianEDistOf g x y) := by
-        simpa only [riemannianEDistOf] using continuous_riemannianEDist g x
+        simpa only [riemannianEDistOf] using Comparison.Distance.continuous_riemannianEDist g x
       exact (isOpen_lt hd continuous_const).measurableSet
     have hsub : riemannianBallOf g x t ⊆ (U : Set M) :=
       DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen g x t
@@ -108,7 +107,7 @@ private theorem volume_ratio_on_component
     rw [← hpre]
     exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
       g U hmeas hsub
-  have h := segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
+  have h := Comparison.Volume.segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
     gU hEnormU xU hq hb hbD hRicU
   simpa only [hvol] using h
 
@@ -121,7 +120,7 @@ private theorem volume_lower_of_base_volume
     (hvol : ENNReal.ofReal v ≤
       riemannianVolumeMeasure I M g (riemannianBallOf g p r))
     (hRm : ∀ y ∈ riemannianBallOf g p (2 * S + r + 2),
-      Real.sqrt (Tensor0SBundle.normSq0S g y 4 (metricRm04At g y)) ≤ A) :
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g y 4 (metricRm04At g y)) ≤ A) :
     ENNReal.ofReal (v *
         hyperbolicRadialVolume ((Module.finrank ℝ E : ℝ) * Real.sqrt A)
           (Module.finrank ℝ E - 1) b /
@@ -162,15 +161,15 @@ private theorem volume_lower_of_base_volume
     rcases eq_or_ne (Module.finrank ℝ E) 1 with hn1 | hn1
     · have hz : metricRm04At (I := I) g y = 0 :=
         metricRm04At_eq_zero_of_finrank_le_one g (by omega) y
-      have hb0 : Real.sqrt (Tensor0SBundle.normSq0S g y 4 (metricRm04At g y)) ≤ 0 := by
-        have hzero : (Tensor0SBundle.tensor0SMetricData (I := I) g y 4).inner
-            (0 : Tensor0SBundle.Tensor0SSpace 4 I y) 0 = 0 :=
-          (Tensor0SBundle.MetricFiberData.inner_self_eq_zero_iff _ _).mpr rfl
-        rw [hz, Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, hzero, Real.sqrt_zero]
-      have h := BonnetMyers.ricciLowerAt_of_rm g hb0 w
+      have hb0 : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g y 4 (metricRm04At g y)) ≤ 0 := by
+        have hzero : (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g y 4).inner
+            (0 : TensorField.Tensor0SSpace 4 I y) 0 = 0 :=
+          (DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_self_eq_zero_iff _ _).mpr rfl
+        rw [hz, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, hzero, Real.sqrt_zero]
+      have h := Comparison.BonnetMyers.ricciLowerAt_of_rm g hb0 w
       simpa [hn1] using h
     · have hn : 2 ≤ Module.finrank ℝ E := by omega
-      have h := BonnetMyers.ricciLowerAt_of_rm g (hRm y (hbuffer hy)) w
+      have h := Comparison.BonnetMyers.ricciLowerAt_of_rm g (hRm y (hbuffer hy)) w
       have hinner : 0 ≤ g.inner y w w := by
         rcases eq_or_ne w 0 with rfl | hw
         · simp
@@ -220,18 +219,18 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
 universe u
 
-attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
-  CheegerGromovCompactness.PointedRiemannianManifold.charted
-  CheegerGromovCompactness.PointedRiemannianManifold.smooth
-  CheegerGromovCompactness.PointedRiemannianManifold.t2
-  CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
-  CheegerGromovCompactness.PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_uniform_injectivityRadius_of_base_ball_volume
     (n : ℕ) (hn : 0 < n) {r v S A : ℝ}
@@ -244,7 +243,7 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
         ENNReal.ofReal v ≤ riemannianVolumeMeasure _ X.M X.metric
           (riemannianBallOf X.metric X.basepoint r) →
         (∀ y ∈ riemannianBallOf X.metric X.basepoint (2 * S + r + 2),
-          Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4
             (metricRm04At X.metric y)) ≤ A) →
         ∀ x ∈ riemannianBallOf X.metric X.basepoint S, HasInjRadiusAt X x iota := by
   let E := EuclideanSpace ℝ (Fin n)
@@ -276,7 +275,7 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
   let kappa : ℝ := w / b ^ n
   have hkappa : 0 < kappa := div_pos hw (pow_pos hb _)
   obtain ⟨eta, heta, hinj⟩ :=
-    Riemannian.local_metric_injectivity
+    Comparison.CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity
       (I := I) hkappa
   refine ⟨eta * b, mul_pos heta hb, ?_⟩
   intro X hcomplete hvol hRm x hx
@@ -287,7 +286,7 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
       volume_lower_of_base_volume X.metric hg X.basepoint x hr hS hA hb hb1
         (by rwa [hdim]) hx hvol hRm
   have hnormalized : ∀ y ∈ riemannianBallOf X.metric x b,
-      b ^ 4 * Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y) ≤ 1 := by
+      b ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4 (metricRm04At X.metric y) ≤ 1 := by
     intro y hy
     have hybig : y ∈ riemannianBallOf X.metric X.basepoint (2 * S + r + 2) := by
       change riemannianEDistOf X.metric X.basepoint y < ENNReal.ofReal (2 * S + r + 2)
@@ -299,7 +298,7 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
         _ = ENNReal.ofReal (S + b) := (ENNReal.ofReal_add hS.le hb.le).symm
         _ < ENNReal.ofReal (2 * S + r + 2) := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
     have hnorm := (sq_le_sq₀ (Real.sqrt_nonneg _) hA.le).mpr (hRm y hybig)
-    rw [Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] at hnorm
+    rw [Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _)] at hnorm
     exact (mul_le_mul_of_nonneg_left hnorm (pow_nonneg hb.le 4)).trans hb4A
   have hvolscaled : ENNReal.ofReal (kappa * b ^ Module.finrank ℝ E) ≤
       riemannianVolumeMeasure I X.M X.metric (riemannianBallOf X.metric x b) := by
@@ -307,4 +306,4 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
   exact hasInjRadiusAt_of_expMap_injOn X x (mul_pos heta hb)
     (hinj X.M X.metric hg x b hb hnormalized hvolscaled)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

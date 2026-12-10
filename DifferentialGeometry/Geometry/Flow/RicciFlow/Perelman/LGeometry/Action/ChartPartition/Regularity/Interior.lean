@@ -17,8 +17,7 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -28,11 +27,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
@@ -53,10 +52,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s =
-        lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+        lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
   classical
   intro s hs
   cases m with
@@ -114,7 +113,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
           have hgamma2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior (I := I) S hS T a b t ht ht0
             htlast p gamma hgamma u hsrc hrep hreg hmin i s hsopen
           exact ⟨hgamma2.mdifferentiableAt (by norm_num),
-            DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+            DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
               (I := I) gamma s hgamma2,
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep hreg hmin i s hsopen⟩
@@ -136,8 +135,7 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -147,11 +145,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
@@ -167,10 +165,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ J)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hScalFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -180,10 +178,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s =
-        lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+        lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
   classical
   intro s hs
   cases m with
@@ -241,7 +239,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
           have hgamma2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0
             htlast p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i s hsopen
           exact ⟨hgamma2.mdifferentiableAt (by norm_num),
-            DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+            DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
               (I := I) gamma s hgamma2,
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i s hsopen⟩

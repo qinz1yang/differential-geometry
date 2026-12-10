@@ -11,17 +11,15 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open Set
 open scoped Manifold ContDiff
 
@@ -164,16 +162,16 @@ private theorem inner_self_eq_sum_sq (g : SmoothRiemannianMetric I M) {x : M}
 omit [CompactSpace M] in
 theorem normSq0S_covStep_metricRm04_of_finrank_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (hR : ContMDiff I 𝓘(ℝ, ℝ) ∞ (metricScalarAt g)) (x : M) :
-    normSq0S g x (4 + 1) (covStep g 4 (metricRm04 g) x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (4 + 1) (covStep g 4 (metricRm04 g) x) =
       g.inner x (gradientFun g (metricScalarAt g) x) (gradientFun g (metricScalarAt g) x) := by
   obtain ⟨e, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
   rw [normSq0S_identity_eq_sum_sq g x (4 + 1) e (metricInverseInBasis_of_orthonormal g e horth),
     sum_fin_cons, inner_self_eq_sum_sq g e horth]
   have hcomp : ∀ (a : Fin 2) (J : Fin 4 → Fin 2),
-      component0S e (covStep g 4 (metricRm04 g) x) (Fin.cons a J) =
+      TensorField.Coordinates.component0S e (covStep g 4 (metricRm04 g) x) (Fin.cons a J) =
         mvfderiv I (metricScalarAt g) x (e a) / 2 * gG g (fun b => e (J b)) := by
     intro a J
-    rw [component0S_apply, ← covStep_metricRm04_apply_of_finrank_two hdim g hR x]
+    rw [TensorField.Coordinates.component0S_apply, ← covStep_metricRm04_apply_of_finrank_two hdim g hR x]
     congr 1
     funext b
     refine Fin.cases rfl (fun i => rfl) b

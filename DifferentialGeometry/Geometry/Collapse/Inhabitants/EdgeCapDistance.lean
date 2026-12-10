@@ -13,32 +13,29 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 local instance capPlaneNativeBundle : RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨surfaceMetric.toRiemannianMetric⟩
 local instance capAmbientNativeBundle : RiemannianBundle (TangentSpace (𝓡 3) : E3 → Type _) :=
-  ⟨Neck.StandardCap.metric.toRiemannianMetric⟩
+  ⟨DifferentialGeometry.Geometry.Neck.metric.toRiemannianMetric⟩
 
 theorem planeMap_fibre_norm (x : E2) (v : TangentSpace (𝓡 2) x) :
     ‖mfderiv (𝓡 2) (𝓡 3) planeMap x v‖ₑ = ‖v‖ₑ := by
-  rw [DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
-    Neck.StandardCap.metric,
-    DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner surfaceMetric]
+  rw [DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner
+    DifferentialGeometry.Geometry.Neck.metric,
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner surfaceMetric]
   rw [ContinuousLinearMap.mfderiv_eq planeMap]
   exact congrArg (fun a : ℝ => ENNReal.ofReal (Real.sqrt a))
     (surfaceMetric_inner x (show E2 from v) (show E2 from v)).symm
 
 theorem planeMap_edist_le (x y : E2) :
-    riemannianEDistOf Neck.StandardCap.metric (planeMap x) (planeMap y) ≤
+    riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (planeMap x) (planeMap y) ≤
       riemannianEDistOf surfaceMetric x y := by
   change riemannianEDist (𝓡 3) (planeMap x) (planeMap y) ≤ riemannianEDist (𝓡 2) x y
   refine le_of_forall_gt fun c hc => ?_
@@ -213,4 +210,4 @@ theorem capThreeHeight_axis_error (ε : ℝ) (hε : 0 < ε) (x : E3) :
   simpa only [capProduct_axis_infDist ε hε (capProductCoordinates.symm x), capThreeHeight]
     using hP
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

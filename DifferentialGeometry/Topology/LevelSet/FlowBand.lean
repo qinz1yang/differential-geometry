@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.LevelSet
 
 open DifferentialGeometry.Topology.Flow.FlowBand (hittingTime)
 
@@ -104,11 +104,10 @@ theorem isPathConnected_level_of_hittingTime {Φ : ℝ → X → X}
   · change Φ (hittingTime Φ η (γ 1) c) (γ 1) = y
     rw [γ.target, hself y hy, hΦ0]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.LevelSet
 
 namespace DifferentialGeometry.Topology.LevelSet
 
-open DifferentialGeometry.Geometry.Collapse
 
 theorem strictMonoOn_comp_hittingTime_of_rate {X : Type*} {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η F : X → ℝ} {U : Set X} {κ κ' : ℝ}

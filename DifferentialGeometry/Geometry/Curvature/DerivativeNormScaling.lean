@@ -10,8 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -23,10 +23,10 @@ theorem capScale_le_of_scalar {q ρ C₀ R : ℝ} (hlow : q / 4 ≤ R)
   simpa [mul_div_assoc] using this
 
 theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (y : M) (k : ℕ) (q ρ C₀ Bk : ℝ)
     (hq : 0 < q) (hρ : 0 < ρ) (hC₀ : 0 < C₀) (hB : 0 ≤ Bk)
-    (hjet : CheegerGromovCompactness.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk)
+    (hjet : CurvatureOperator.Derivatives.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk)
     (hqρ : q ≤ 4 * C₀ / ρ ^ 2) :
     curvatureDerivativeNorm g k y ≤ Real.sqrt Bk * (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ := by
   set K : ℝ := (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ with hK
@@ -44,7 +44,7 @@ theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
   have hX0 : 0 ≤ curvatureDerivativeNorm g k y := curvatureDerivativeNorm_nonneg g k y
   have hX2 : curvatureDerivativeNorm g k y ^ 2 ≤ Bk * K ^ 2 := by
     rw [curvatureDerivativeNorm_sq_eq_curvDerivNormSq, hK2]
-    calc CheegerGromovCompactness.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk := hjet
+    calc CurvatureOperator.Derivatives.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk := hjet
       _ ≤ (4 * C₀ / ρ ^ 2) ^ (k + 2) * Bk := mul_le_mul_of_nonneg_right hqpow hB
       _ = Bk * (4 * C₀ / ρ ^ 2) ^ (k + 2) := mul_comm _ _
   have hle := DifferentialGeometry.Analysis.Real.le_sqrt_mul_of_sq_le_mul_sq hX0 hB hK0 hX2
@@ -54,10 +54,10 @@ theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
   simpa only [hrhs] using hle
 
 theorem hptRight_of_capJets {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (y : M) (q ρ C₀ : ℝ) (Bj : ℕ → ℝ)
     (hq : 0 < q) (hρ : 0 < ρ) (hC₀ : 0 < C₀) (hB : ∀ k, 0 ≤ Bj k)
-    (hjets : ∀ k : ℕ, CheegerGromovCompactness.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bj k)
+    (hjets : ∀ k : ℕ, CurvatureOperator.Derivatives.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bj k)
     (hlow : q / 4 ≤ metricScalarAt g y) (hZ0 : metricScalarAt g y ≤ C₀ / ρ ^ 2) :
     ∀ k : ℕ, curvatureDerivativeNorm g k y ≤
       (Real.sqrt (Bj k) * (2 * Real.sqrt C₀) ^ (k + 2)) * (ρ ^ (k + 2))⁻¹ := fun k =>

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
@@ -20,13 +20,13 @@ abbrev PointwiseMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : PointwiseMetric.E3) 1
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 def pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
     (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L)) :
     SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder d) :=
-  Diffeomorph.pullbackMetric
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     (H.restrictOpenOfSubset (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
     (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d))
 
@@ -38,7 +38,7 @@ theorem pointwiseMetric_inner (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMe
       H.inner (pointwiseCylinderMap e z₀ hfit hBL x)
         (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) x v)
         (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) x w) := by
-  rw [pointwiseMetric, Diffeomorph.pullbackMetric_inner,
+  rw [pointwiseMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictSubset_inner]
   rw [roundCylinderRestrict_mfderiv, roundCylinderRestrict_mfderiv,
     pointwiseCylinderMap_mfderiv, pointwiseCylinderMap_mfderiv]
@@ -66,7 +66,7 @@ theorem metricDerivNorm_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] P
     ← SmoothRiemannianMetric.restrictOpen_flat
       (g := roundCylinderMetric (E := PointwiseMetric.E3) (n := 2))
       (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL),
-    metricDerivNorm_flat]
+    DerivativeNorm.Flat.metricDerivNorm_flat]
   rfl
 
 theorem metricDerivENormSupOn_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}

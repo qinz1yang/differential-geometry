@@ -29,12 +29,12 @@ variable (hC1 : C1.kind = .withBoundary) (hC2 : C2.kind = .withBoundary)
 variable (hQ2 : Q2.kind = .withBoundary)
 variable [Nonempty C1.Carrier] [Nonempty C2.Carrier] [Nonempty Q2.Carrier]
 variable (B : MixedBoundaryCertificate C2) (ht : B.torusCount = 1)
-variable (K : RelativeSphereCapping C2 Q2 B) (E1 : BoundaryTori C1 1)
+variable (K : RelativeSphereCapping C2 Q2 B) (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1)
 variable (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 
-def boundaryCappingTori : BoundaryTori C2 1 := ht ▸ B.tori
+def boundaryCappingTori : Geometrization.GraphPresentation.BoundaryTori C2 1 := ht ▸ B.tori
 
-def boundaryCappingRetained : BoundaryTori Q2 1 := ht ▸ K.retained
+def boundaryCappingRetained : Geometrization.GraphPresentation.BoundaryTori Q2 1 := ht ▸ K.retained
 
 variable (hrev0 : ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
   (boundaryPortLeftCollar C1 C2 hC1 hC2 E1)
@@ -45,10 +45,10 @@ variable (hrev1 : ReversesBoundaryOrientation (withBoundarySum C1 Q2 hC1 hQ2)
   (fun p => boundaryPortRightCollar C1 Q2 hC1 hQ2
     (boundaryCappingRetained C2 Q2 B ht K) 0 (f p.1, p.2)))
 
-def boundaryCappingUncappedPairing : TorusPairing (withBoundarySum C1 C2 hC1 hC2) :=
+def boundaryCappingUncappedPairing : Geometrization.GraphPresentation.TorusPairing (withBoundarySum C1 C2 hC1 hC2) :=
   boundaryPortPairing C1 C2 hC1 hC2 E1 (boundaryCappingTori C2 B ht) f hrev0
 
-def boundaryCappingCappedPairing : TorusPairing (withBoundarySum C1 Q2 hC1 hQ2) :=
+def boundaryCappingCappedPairing : Geometrization.GraphPresentation.TorusPairing (withBoundarySum C1 Q2 hC1 hQ2) :=
   boundaryPortPairing C1 Q2 hC1 hQ2 E1 (boundaryCappingRetained C2 Q2 B ht K) f hrev1
 
 local notation "P0" => boundaryCappingUncappedPairing C1 C2 hC1 hC2 B ht E1 f hrev0
@@ -59,13 +59,13 @@ private theorem cappingRetained_zero (t : Torus) :
     (boundaryCappingRetained C2 Q2 B ht K).torusMap 0 t =
       K.core ((boundaryCappingTori C2 B ht).torusMap 0 t) := by
   unfold boundaryCappingRetained boundaryCappingTori
-  rw [BoundaryTori.torusMap_cast ht K.retained, BoundaryTori.torusMap_cast ht B.tori]
+  rw [Geometrization.GraphPresentation.BoundaryTori.torusMap_cast ht K.retained, Geometrization.GraphPresentation.BoundaryTori.torusMap_cast ht B.tori]
   exact K.retained_zero (Fin.cast ht.symm 0) t
 
 private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     [Nonempty C.Carrier] [Nonempty D.Carrier]
-    (E : BoundaryTori C 1) (F : BoundaryTori D 1)
+    (E : Geometrization.GraphPresentation.BoundaryTori C 1) (F : Geometrization.GraphPresentation.BoundaryTori D 1)
     (g : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hg : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
       (boundaryPortLeftCollar C D hC hD E)
@@ -75,7 +75,7 @@ private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (g t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (g t))) := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -209,7 +209,7 @@ private theorem cappingCap_ne_retained (i : Fin B.sphereCount) (a : ClosedCell 3
   have heq := K.core_embedding.isEmbedding.injective hz
   change B.sphere i (z, halfZero) = (boundaryCappingTori C2 B ht).torusMap 0 t at heq
   unfold boundaryCappingTori at heq
-  rw [BoundaryTori.torusMap_cast ht B.tori] at heq
+  rw [Geometrization.GraphPresentation.BoundaryTori.torusMap_cast ht B.tori] at heq
   have htor : B.tori.torusMap (Fin.cast ht.symm 0) t ∈
       (B.tori.collar (Fin.cast ht.symm 0)).target :=
     (B.tori.collar (Fin.cast ht.symm 0)).map_source (by

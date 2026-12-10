@@ -96,7 +96,7 @@ theorem isConnected_roundedBaseComponent (j : ConnectedComponents R.roundedBase)
   rw [connectedComponents_preimage_singleton]
   exact isConnected_connectedComponent
 
-def roundedBaseSurface (j : ConnectedComponents R.roundedBase) : CompactSurface.{u} :=
+def roundedBaseSurface (j : ConnectedComponents R.roundedBase) : Geometrization.GraphPresentation.CompactSurface.{u} :=
   haveI : CompactSpace (R.roundedBaseComponent j) :=
     isCompact_iff_compactSpace.mp (R.isClosed_roundedBaseComponent j).isCompact
   haveI : SecondCountableTopology (EuclideanHalfSpace 2) :=
@@ -168,7 +168,7 @@ theorem pairwise_disjoint_range_roundedBaseIncl :
   exact hjj' (hj.symm.trans hj')
 
 theorem contMDiff_roundedBaseIncl (j : ConnectedComponents R.roundedBase) :
-    ContMDiff (SurfaceModel.model (R.roundedBaseSurface j).kind) (𝓡 2) ∞ (R.roundedBaseIncl j) :=
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind) (𝓡 2) ∞ (R.roundedBaseIncl j) :=
   R.contMDiff_roundedBase_val.comp
     (contMDiff_subtype_val (I := 𝓡∂ 2) (U := R.roundedBaseComponent j))
 
@@ -176,7 +176,7 @@ variable {R} in
 theorem contMDiff_roundedBaseSurface_iff {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {j : ConnectedComponents R.roundedBase} {f : X → (R.roundedBaseSurface j).Carrier} :
-    ContMDiff J (SurfaceModel.model (R.roundedBaseSurface j).kind) ∞ f ↔
+    ContMDiff J (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind) ∞ f ↔
       ContMDiff J (𝓡 2) ∞ (R.roundedBaseIncl j ∘ f) := by
   change ContMDiff J (𝓡∂ 2) ∞ (show X → R.roundedBaseComponent j from f) ↔ _
   rw [← ContMDiff.subtypeVal_comp_iff (R.roundedBaseComponent j), contMDiff_roundedBase_iff]
@@ -187,7 +187,7 @@ theorem contMDiffOn_roundedBaseSurface_iff {F G X : Type*} [NormedAddCommGroup F
     [NormedSpace ℝ F] [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X]
     [ChartedSpace G X] {j : ConnectedComponents R.roundedBase}
     {f : X → (R.roundedBaseSurface j).Carrier} {s : Set X} :
-    ContMDiffOn J (SurfaceModel.model (R.roundedBaseSurface j).kind) ∞ f s ↔
+    ContMDiffOn J (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind) ∞ f s ↔
       ContMDiffOn J (𝓡 2) ∞ (R.roundedBaseIncl j ∘ f) s := by
   change ContMDiffOn J (𝓡∂ 2) ∞ (show X → R.roundedBaseComponent j from f) s ↔ _
   have h1 : ContMDiffOn J (𝓡∂ 2) ∞ (show X → R.roundedBaseComponent j from f) s ↔
@@ -199,7 +199,7 @@ theorem contMDiffOn_roundedBaseSurface_iff {F G X : Type*} [NormedAddCommGroup F
 variable {R} in
 theorem roundedBaseSurface_isBoundaryPoint_iff {j : ConnectedComponents R.roundedBase}
     {b : (R.roundedBaseSurface j).Carrier} :
-    (SurfaceModel.model (R.roundedBaseSurface j).kind).IsBoundaryPoint b ↔
+    (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).IsBoundaryPoint b ↔
       R.rounding (R.roundedBaseIncl j b) = 0 := by
   change (𝓡∂ 2).IsBoundaryPoint (show R.roundedBaseComponent j from b) ↔ _
   rw [ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val]
@@ -208,7 +208,7 @@ theorem roundedBaseSurface_isBoundaryPoint_iff {j : ConnectedComponents R.rounde
 variable {R} in
 theorem roundedBaseSurface_isInteriorPoint_iff {j : ConnectedComponents R.roundedBase}
     {b : (R.roundedBaseSurface j).Carrier} :
-    (SurfaceModel.model (R.roundedBaseSurface j).kind).IsInteriorPoint b ↔
+    (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).IsInteriorPoint b ↔
       R.rounding (R.roundedBaseIncl j b) < 0 := by
   change (𝓡∂ 2).IsInteriorPoint (show R.roundedBaseComponent j from b) ↔ _
   rw [ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val]

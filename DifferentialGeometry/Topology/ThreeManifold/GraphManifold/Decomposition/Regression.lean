@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -110,7 +110,7 @@ theorem not_coverLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) (V
   exact Set.disjoint_left.1 hd hx hx
 
 theorem isEmpty_handleEndLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) {n : ℕ}
-    {E : BoundaryTori W n} (V : VertexLayer W) {circ : CircleRegion W} {S : SeamLayer W V circ}
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (V : VertexLayer W) {circ : CircleRegion W} {S : SeamLayer W V circ}
     {O : PortLayer W E V} (F : FaceLayer W E V S O) :
     IsEmpty (HandleEndLayer W V (H.duplicate h₀) F) := by
   refine ⟨fun HE => ?_⟩
@@ -140,7 +140,7 @@ theorem regressionA {P : EdgeBundle W} {M : EdgeComponentModels P} {H : EdgeLaye
     (L : EdgeComponentsLink P M H) (h₀ : Fin H.handleCount) :
     DryEdgeLink P (H.duplicate h₀) ∧
       (∀ (V : VertexLayer W) (circ : CircleRegion W), ¬ CoverLayer W V (H.duplicate h₀) circ) ∧
-      (∀ {n : ℕ} {E : BoundaryTori W n} (V : VertexLayer W) {circ : CircleRegion W}
+      (∀ {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (V : VertexLayer W) {circ : CircleRegion W}
         {S : SeamLayer W V circ} {O : PortLayer W E V} (F : FaceLayer W E V S O),
           IsEmpty (HandleEndLayer W V (H.duplicate h₀) F)) ∧
       IsEmpty (EdgeComponentsLink P M (H.duplicate h₀)) :=
@@ -148,7 +148,7 @@ theorem regressionA {P : EdgeBundle W} {M : EdgeComponentModels P} {H : EdgeLaye
     fun V _ _ _ F => isEmpty_handleEndLayer_duplicate H h₀ V F,
     isEmpty_componentsLink_duplicate P M H h₀⟩
 
-def DrySeamLink {n : ℕ} (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W n)
+def DrySeamLink {n : ℕ} (P : EdgeBundle W) (R : CircleBundle W) (E : Geometrization.GraphPresentation.BoundaryTori W n)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) : Prop :=
   (∀ c b, (S.torusSide c b).isSome) ∧
     (∀ c, Disjoint (closure (S.torusSeam c).collar.target) (P.edgePiece ∪ R.region)) ∧
@@ -156,7 +156,7 @@ def DrySeamLink {n : ℕ} (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryT
     (∀ i c, Disjoint (E.collar i).target (S.torusSeam c).collar.target) ∧
     (∀ i c, Disjoint (E.collar i).target (S.sphereSeam c).collar.target)
 
-theorem drySeamLink_of_empty (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 0)
+theorem drySeamLink_of_empty (P : EdgeBundle W) (R : CircleBundle W) (E : Geometrization.GraphPresentation.BoundaryTori W 0)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ)
     (hP : P.edgePiece = ∅) (hR : R.region = ∅) (hT : S.torusSeamCount = 0) :
     DrySeamLink P R E S := by
@@ -169,7 +169,7 @@ theorem drySeamLink_of_empty (P : EdgeBundle W) (R : CircleBundle W) (E : Bounda
 def closureSpherePoint : ClosureSphere.{u} :=
   ⟨⟨EuclideanSpace.single 0 1, by simp⟩⟩
 
-theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n}
+theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V)
     (c : Fin S.sphereSeamCount) (b : Bool)
     (hk : (𝓡∂ 3).boundary (V.vertex (S.sphereSide c b)).piece.Piece = ∅) :
@@ -188,7 +188,7 @@ theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n
   rw [hfo, Vertex.boundaryImage, hk, image_empty] at hy
   exact hy
 
-theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n}
+theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (Rw : Rows W E) {V : VertexLayer W} (VL : VertexModelLink Rw V) (O : PortLayer W E V)
     {circ : CircleRegion W} (S : SeamLayer W V circ) (F : FaceLayer W E V S O)
     (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) (c : Fin S.sphereSeamCount) (b : Bool)
@@ -199,7 +199,7 @@ theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori
   rw [hk] at hx
   exact hx
 
-theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
+theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Rw : Rows W E} {V : VertexLayer W} {VL : VertexModelLink Rw V} {O : PortLayer W E V}
     {circ : CircleRegion W} {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
     {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier} (L : SeamFacesLink Rw V VL O S F N)
@@ -208,7 +208,7 @@ theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
   have hσ := (L.sphereEquiv ⟨0, Nat.pos_of_ne_zero hne⟩).1.1.1.1.2
   omega
 
-theorem regressionB (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 0)
+theorem regressionB (P : EdgeBundle W) (R : CircleBundle W) (E : Geometrization.GraphPresentation.BoundaryTori W 0)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V)
     (hP : P.edgePiece = ∅) (hR : R.region = ∅) (hT : S.torusSeamCount = 0)
     (c : Fin S.sphereSeamCount) (b : Bool)
@@ -362,7 +362,7 @@ theorem not_rimVertex_swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimCha
   have h2 := (hv' hp').1 h1
   norm_num at h2
 
-theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E}
+theorem isEmpty_labelled_swap {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Pr : Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) :
     IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) := by
@@ -382,7 +382,7 @@ theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W 
   simp only [mul_one, mul_zero] at h2
   exact hscale.ne' h2
 
-theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E} {H : EdgeLayer W}
+theorem regressionC {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Pr : Prepared W E} {H : EdgeLayer W}
     {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     (V₀ : Set W.Carrier) (θ : Circle)
@@ -394,7 +394,7 @@ theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E} {H : Ed
       IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) :=
   ⟨DryCircleLink.swapAxes, ⟨K.swap⟩, not_rimVertex_swap K h b V₀ θ hv, isEmpty_labelled_swap L h⟩
 
-namespace Configuration
+
 
 theorem stageIdentSrc_of_parent_bot {k : ℕ} {W : CompactCarrier.{0}} {Bs : Type}
     [TopologicalSpace Bs] (Q : SmoothSubmersion W k) [IsEmpty Q.Base] (hQ : Q.parent = ⊥)
@@ -433,7 +433,7 @@ def sphereBoundaryData : BoundaryExitsData zeroW PUnit.{1} 0 (Fin 1) where
 
 def sphereBoundaryKernel :
     BoundaryExitsKernel sphereBoundaryData (fun i => i.elim0) where
-  Et := BoundaryTori.empty zeroW
+  Et := Geometrization.GraphPresentation.BoundaryTori.empty zeroW
   labels_eq := fun i => i.elim0
   zero := zeroDomains
   zero_link := ⟨finCongr rfl, fun _ => ⟨zeroClosedPiece_cover, rfl⟩⟩
@@ -473,7 +473,7 @@ def sphereBoundaryKernel :
   remainder_sat := (empty_inter _).symm
 
 theorem sphere_boundaryKernel_rows :
-    ∃ Rw : Rows zeroW (BoundaryTori.empty zeroW),
+    ∃ Rw : Rows zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW),
       Rw.zero.count = 1 ∧ (∀ k, range (Rw.zero.piece k).map = univ) ∧
       zeroCuspComplement Rw.zero Rw.cusp = ∅ ∧ edgeExcisedRegion Rw.slim Rw.edge = ∅ := by
   obtain ⟨Rw, ⟨σ, hσ⟩, -, -, -, -, h1, -, h3⟩ := sphereBoundaryKernel.rows_link
@@ -513,7 +513,7 @@ def slimLoopBoundaryData : BoundaryExitsData slimWc Circle 0 (Fin 0) where
 
 def slimLoopBoundaryKernel :
     BoundaryExitsKernel slimLoopBoundaryData (fun i => i.elim0) where
-  Et := BoundaryTori.empty slimWc
+  Et := Geometrization.GraphPresentation.BoundaryTori.empty slimWc
   labels_eq := fun i => i.elim0
   zero := slimZero
   zero_link := ⟨finCongr rfl, fun i => i.elim0⟩
@@ -554,7 +554,7 @@ def slimLoopBoundaryKernel :
   remainder_sat := (empty_inter _).symm
 
 theorem slimLoop_boundaryKernel_rows :
-    ∃ Rw : Rows slimWc (BoundaryTori.empty slimWc),
+    ∃ Rw : Rows slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc),
       Rw.slim.union = univ ∧
       (∃ σ : Fin Rw.slim.count ≃ Component (univ : Set Circle), ∀ j,
         range (Rw.slim.piece j).map = univ ∩ slimLoopQ ⁻¹' (σ j).1) ∧
@@ -562,6 +562,6 @@ theorem slimLoop_boundaryKernel_rows :
   obtain ⟨Rw, -, -, hs, -, -, h1, h2, -⟩ := slimLoopBoundaryKernel.rows_link
   exact ⟨Rw, hs.1, hs.2, h1, h2⟩
 
-end Configuration
+
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

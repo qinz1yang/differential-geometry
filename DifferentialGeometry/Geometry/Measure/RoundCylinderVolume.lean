@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 noncomputable section
 
 open Set Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 open scoped EuclideanSpace
 

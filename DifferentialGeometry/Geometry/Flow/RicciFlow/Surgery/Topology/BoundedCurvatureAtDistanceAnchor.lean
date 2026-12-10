@@ -29,13 +29,13 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
 private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) (CWP : M → Prop)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (CWP : M → Prop)
     {Rn A D QB AB D₁ D₂ r η₃ Cup Lc : ℝ} (hRn : 0 < Rn) (hA : 1 ≤ A) (hD : 0 < D)
     (hQB : 0 ≤ QB) (hCup : 0 < Cup) (hLc : 0 < Lc) (hAB : 2 * D * Real.sqrt A ≤ AB)
     (hr : 2 * D * Lc * Real.sqrt (2 * A) < r) (hD₂ : D₁ + 1 + r ≤ D₂)
@@ -43,28 +43,28 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
       riemannianEDistOf g w x < ENNReal.ofReal (AB / Real.sqrt (metricScalarAt g w)) →
         metricScalarAt g x ≤ QB * metricScalarAt g w)
     (hP1 : ∀ w, CWP w →
-      ∃ (Ξ : standardCapWindow D₂ → M) (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-        (z₀ : standardCapWindow D₂), Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < D₁ + 1 ∧
+      ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → M) (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+        (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂), Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < D₁ + 1 ∧
         ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
           τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-          ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+          ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
             metricDerivNorm m (localPullMetric (scaleMetric lam hlam g) Ξ hΞ)
-              ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-              (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+              ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+              (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃)
     (hP3 : ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (g : SmoothRiemannianMetric (𝓡 3) U), ∀ τ ∈ Icc (0 : ℝ) (1 / 2), ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j g ((Q.val.metric τ).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ η₃) →
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ η₃) →
         1 / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ Cup ∧
         ∀ v : TangentSpace (𝓡 3) x,
-          (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
     (z x : M) (hz : metricScalarAt g z ≤ A * Rn)
     (hzx : riemannianEDistOf g z x < ENNReal.ofReal (D / Real.sqrt Rn)) :
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
-  let U : TopologicalSpace.Opens ThreeSpace := standardCapWindow D₂
+  let U : TopologicalSpace.Opens DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂
   have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
-  refine DifferentialGeometry.RicciFlow.scalar_le_of_capWindow_dichotomy
-    g CWP U Geometry.Neck.StandardCap.metric (Rn := Rn) (A := A) (QB := QB) (AB := AB)
+  refine DifferentialGeometry.Geometry.Curvature.Bounds.scalar_le_of_capWindow_dichotomy
+    g CWP U DifferentialGeometry.Geometry.Neck.metric (Rn := Rn) (A := A) (QB := QB) (AB := AB)
     (D1 := D₁) (r := r) (eta3 := η₃) (Cup := Cup) (Lc := Lc)
     hRn hA hD hQB hCup hLc hAB hr ?_ ?_ z x hz hzx
   · exact hB3e
@@ -91,7 +91,7 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     · intro u m hm
       exact hcl u m hm
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D θcap qcan qs η t₀ t s : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -154,7 +154,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
   set r : ℝ := 2 * Dd * Lc * Real.sqrt (2 * A) + 1 with hrdef
   have hr0 : 0 < r := by positivity
   set D₂ : ℝ := Dcap + 1 + r with hD₂def
-  have hDcap0 : 0 < Dcap := StandardCap.transitionEnd_pos.trans hDcap
+  have hDcap0 : 0 < Dcap := DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hDcap
   obtain ⟨Cbirth, hCbirth, hP1⟩ :=
     RetainedCoreHistory.exists_capWindow_embedding_standard_close.{u} Ctime
   obtain ⟨RP, -, m₀, -, ζ₁, δ₀, hζ₁, hδ₀, hP1'⟩ :=
@@ -210,11 +210,11 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
   have hP1n := hP1' (H n) (p₀ n) (δb n) (ρb n) (records n) (hrec n) hδn
     ((le_max_left _ _).trans hRn') hmn (hζn.trans (min_le_left _ _)) (qcan n) a₀ hqcan0
     (fun x => (hinit n x).1) (fun x => (hinit n x).2) hbirth
-  have hderq : ∀ {P : OrientedThreeStage.{u}} {a b : ℝ} (S : P.IncomingSlab a b) (τ τ' : ℝ),
+  have hderq : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ} (S : P.IncomingSlab a b) (τ τ' : ℝ),
       τ ≤ τ' → S.DerivativeBoundBefore Ctime (qcan n) τ' →
       S.DerivativeBoundBefore Ctime (qs n) τ := fun S τ τ' hle h y' v hv hR =>
     h y' v ⟨hv.1, hv.2.trans_le hle⟩ (lt_of_le_of_lt (hq n).2.1 hR)
-  have hgradq : ∀ {P : OrientedThreeStage.{u}} {a b : ℝ} (S : P.IncomingSlab a b) (τ τ' : ℝ),
+  have hgradq : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ} (S : P.IncomingSlab a b) (τ τ' : ℝ),
       τ ≤ τ' → S.GradientBoundBefore Cgrad (qcan n) τ' →
       S.GradientBoundBefore Cgrad (qs n) τ := fun S τ τ' hle h y' v hv hR =>
     h y' v ⟨hv.1, hv.2.trans_le hle⟩ (lt_of_le_of_lt (hq n).2.1 hR)
@@ -274,7 +274,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
           ⟨hv.1, hv.2.trans hτj⟩ hR) w hcw
       exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ}
+private theorem scalar_le_of_right_shift {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (S : P.IncomingSlab a b) {v Rn A A' Dd D' C₁ e : ℝ} (hv : v ∈ Ico a b) (hRn : 1 ≤ Rn)
     (hA : A + 1 ≤ A') (hD : 0 < Dd) (hD' : Dd + 1 ≤ D') (he : 0 < e)
     (hbound : ∀ τ, v < τ → τ < v + e → τ < b → ∀ z x : P.Carrier,
@@ -306,7 +306,7 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
   have hsmall : ∀ t ∈ Icc v (v + e'), t ∈ Icc (max a (v - δ)) (v + δ) := by
     intro t ht
     exact ⟨max_le (hv.1.trans ht.1) (by linarith [ht.1]), by linarith [ht.2, he'δ]⟩
-  refine DifferentialGeometry.RicciFlow.scalar_le_of_forward_ball_bound
+  refine DifferentialGeometry.Geometry.Curvature.Bounds.scalar_le_of_forward_ball_bound
     (S.flow.metric) (S.flow.scalar) (v := v) (b := b) (e := e') (Rn := Rn)
     (A := A) (A' := A') (Dd := Dd) (D' := D') (C1 := C₁) (Q := 1 + ζ) (η := ζ)
     hRn hA hQ (hDq.trans hD') he' (by linarith) ?_ (le_trans (min_le_left _ _) hRn) ?_ ?_ z x hz hzx
@@ -346,7 +346,7 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
       (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ n + η n) ∧
       (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
         |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
-        ∀ v : TangentSpace ThreeModel x,
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           ((G n).flow.metric t').inner x v v ≤
             Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
           ((G n).flow.metric (t₀ n)).inner x v v ≤
@@ -416,7 +416,7 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
     cases k using Fin.lastCases with
     | last =>
       intro hmem z x hz hzx
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hmem
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hmem
       have hmet : (K n).toHistory.stageMetric (Fin.last _) v = (G n).flow.metric v :=
         (H n).stageMetric_extendHorizon_last _ _ _ (hbad n).1 v
       rw [hmet] at hz hzx ⊢
@@ -429,8 +429,8 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
       exact h.trans (mul_le_mul_of_nonneg_right hC hRn0.le)
     | cast i =>
       intro hmem z x hz hzx
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hz hzx ⊢
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hz hzx ⊢
       have h := scalar_le_of_right_shift ((H n).toHistory.event i).incoming (v := v) (Rn := Rn)
         (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1) (C₁ := C₁) (e := 1)
         ⟨hmem.1, hmem.2⟩ hR1 le_rfl hD le_rfl one_pos

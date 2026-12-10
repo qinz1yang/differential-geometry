@@ -100,7 +100,7 @@ theorem relHomologyVanishes_compl_chartDisks {n : ℕ} (hn : 3 ≤ n) {M : Type*
     (hdisj : Disjoint (range e₀) (range e₁)) :
     relHomologyVanishes ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M)
       (Subtype.val ⁻¹' (e₀ '' diskSphere n)) :=
-  SingularPair.relHomologyVanishes_compl_chartDisks (by omega) e h₀ h₁ hdisj
+  Homology.Punctures.relHomologyVanishes_compl_chartDisks (by omega) e h₀ h₁ hdisj
 
 theorem hcobordism_input_of_homotopy_sphere {n : ℕ} (hn : 3 ≤ n) {M : Type*}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]

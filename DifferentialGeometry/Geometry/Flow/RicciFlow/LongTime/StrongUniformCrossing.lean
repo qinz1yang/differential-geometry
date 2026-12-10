@@ -14,16 +14,16 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_spatial_crossing_bad_point le_static_scale_of_neckRadius_le metricScalarAt_extendAt_eq slab_metric_of_extendAt)
 
 universe u
 
-def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def StrongSpatialCrossingFullAt (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (ε Cx : ℝ) : Prop :=
   ∀ B : ℝ, 0 < B →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
@@ -33,11 +33,11 @@ def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
   ∀ qcan : ℝ, q₀ ≤ qcan →
   ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
   ∀ qs : ℝ, qcan ≤ qs → qs ≤ Cs * qcan →
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
-      (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
+      (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       H.EventSlabsPinched phi →
       (∀ j : Fin H.eventCount,
@@ -61,10 +61,10 @@ def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+                ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull j.castSucc
                     (H.toHistory.event j).incoming ε y t)) ∧
       ∀ (s : ℝ)
@@ -89,25 +89,25 @@ def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+                ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
 
 theorem exists_uniform_crossingFull :
     ∀ ε : ℝ, 0 < ε → ε ≤ εStrong.{u} →
-    ∃ Cx : ℝ, 1 ≤ Cx ∧ ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+    ∃ Cx : ℝ, 1 ≤ Cx ∧ ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
       StrongSpatialCrossingFullAt P₀ g₀ ε Cx := by
   intro ε hε hεbar
   have hε11 : ε < 1 / 11 := (hεbar.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   have hX5 :=
-    ObservedHistory.exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion.{u}
-  have hεcone : ε ≤ coneAccuracy := hεbar.trans (min_le_left _ _)
-  have hεW : ε ≤ ObservedHistory.crossingStrongEpsW.{u} :=
+    EventData.ObservedHistory.exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion.{u}
+  have hεcone : ε ≤ Surgery.Topology.coneAccuracy := hεbar.trans (min_le_left _ _)
+  have hεW : ε ≤ EventData.ObservedHistory.crossingStrongEpsW.{u} :=
     hεbar.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hεN : ε ≤ crossingNeckAccuracy.{u} :=
+  have hεN : ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} :=
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hεWN : ε ≤ crossingWindowNeckAccuracy.{u} :=
+  have hεWN : ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} :=
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨C, hC1, hX5⟩ := hX5 ε hε hε11 hεW
   refine ⟨C, hC1, ?_⟩
@@ -121,9 +121,9 @@ theorem exists_uniform_crossingFull :
         linarith) (by positivity)
   have hq0 : ∀ n : ℕ, 0 < qcan n := fun n =>
     (by positivity : (0 : ℝ) < (n : ℝ) + 1).trans_le (hqcan n)
-  have hpack : ∀ n : ℕ, ∃ (H : RetainedCoreHistory.{u}) (s : ℝ)
+  have hpack : ∀ n : ℕ, ∃ (H : Surgery.Topology.RetainedCoreHistory.{u}) (s : ℝ)
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (p p₀ : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
+      (p p₀ : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
       (δb ρb qs t₀ η t : ℝ) (y : (H.stage (Fin.last H.eventCount)).Carrier)
       (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δb ρb)
       (hG : H.IsContinuationSlab B (Fin.last H.eventCount) G),
@@ -148,7 +148,7 @@ theorem exists_uniform_crossingFull :
       (0 < η ∧ t₀ + η < s ∧ G.DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ + η) ∧
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan n / 4 ∧
-          ∀ v : TangentSpace ThreeModel x,
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
             (G.flow.metric t').inner x v v ≤
               Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
             (G.flow.metric t₀).inner x v v ≤
@@ -158,8 +158,8 @@ theorem exists_uniform_crossingFull :
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
-        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+      ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
+        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
           H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
@@ -178,12 +178,12 @@ theorem exists_uniform_crossingFull :
         hcOn, hfail⟩ := hev
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
+        Surgery.Topology.RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
-              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
+              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull j.castSucc
                   (H.toHistory.event j).incoming ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
@@ -196,7 +196,7 @@ theorem exists_uniform_crossingFull :
         H.inCutoffClass_prefixAt hH j.castSucc,
         ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
         H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
+        fun i b => Surgery.Topology.RetainedCoreHistory.le_static_scale_of_neckRadius_le
           (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
@@ -217,12 +217,12 @@ theorem exists_uniform_crossingFull :
         η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
+        Surgery.Topology.RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
-              W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
+              W.capTubeHasNeckChart ε → (∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -230,7 +230,7 @@ theorem exists_uniform_crossingFull :
             ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
               ht.2.2.2.2.2.2.2⟩)
       exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
+        fun i b => Surgery.Topology.RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩,
         ⟨hη, hηs, hder2, hsl, fun i b =>
@@ -242,8 +242,8 @@ theorem exists_uniform_crossingFull :
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
   have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
     (lt_of_lt_of_le (by positivity) (hq n).1).trans (hbad n).2.2.2.1
-  have hR := RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
-  have hRt := RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
+  have hR := Surgery.Topology.RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
+  have hRt := Surgery.Topology.RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
     hH G (fun n => (hG n).2) y (fun n => ⟨(hbad n).1.le, hts n⟩) hR
   have hgap : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * (t n - t₀ n)) atTop (𝓝 0) := by
     have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
@@ -255,7 +255,7 @@ theorem exists_uniform_crossingFull :
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       tendsto_one_div_add_atTop_nhds_zero_nat hlow hup
-  let K : ℕ → RetainedCoreHistory.{u} := fun n =>
+  let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun n =>
     (H n).extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1 (hts n)
   let τ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon := fun n =>
     (H n).extendAtTime (hH n).2.1 (G n) (hG n).2 (hbad n).1 (hts n)
@@ -271,22 +271,22 @@ theorem exists_uniform_crossingFull :
     fun n => by rw [htime n]; exact (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
-    fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
+    fun n => Surgery.Topology.RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1
     ((G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
   obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
-    (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    (fun σ T => EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ T)
-    (fun _ _ _ hT' hle h => ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
-    (fun _ _ _ hψ h => ObservedHistory.DepthExtendable.comp h hψ)
-    (fun _ _ _ hσ h => ObservedHistory.DepthExtendable.congr h hσ) id
-    (RetainedCoreHistory.exists_subseq_depthExtendable_pos hε hεcone hκ hphi hCs hH hG hrec hq
+    (fun _ _ _ hT' hle h => EventData.ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
+    (fun _ _ _ hψ h => EventData.ObservedHistory.DepthExtendable.comp h hψ)
+    (fun _ _ _ hσ h => EventData.ObservedHistory.DepthExtendable.congr h hσ) id
+    (Surgery.Topology.RetainedCoreHistory.exists_subseq_depthExtendable_pos hε hεcone hκ hphi hCs hH hG hrec hq
       hpar hscale (fun _ => le_rfl) hpinch hslabs hbefore hsliver hbad hεN id strictMono_id ŷ hŷ)
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · obtain ⟨σ, hσ, hall⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+        ∀ T : ℝ, 0 < T → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
           (fun n => (G n).flow.scalar (t n) (y n)) σ T :=
       ⟨ψ, hψ, hall⟩
     let Gs : ∀ m, (((K (σ m)).toHistory.stage
@@ -319,33 +319,33 @@ theorem exists_uniform_crossingFull :
           le_rfl (hdin (σ m)).1 (hdin (σ m)).2.1 (hdin (σ m)).2.2 v
           (hv.trans_le (hbad (σ m)).2.1) hvk p hpq)
       (fun m => s (σ m)) Gs (fun m => hts (σ m))
-      (fun m => RetainedCoreHistory.slab_metric_of_extendAt (H (σ m)) (hH (σ m)).2.1 (G (σ m))
+      (fun m => Surgery.Topology.RetainedCoreHistory.slab_metric_of_extendAt (H (σ m)) (hH (σ m)).2.1 (G (σ m))
         (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (Gs m) (hGs m))
     obtain ⟨i, Wt, hWt, hneck⟩ := hev.exists
-    exact hclause (σ (ψ₃ i)) (RetainedCoreHistory.strong_clause_full_of_extendAt
+    exact hclause (σ (ψ₃ i)) (Surgery.Topology.RetainedCoreHistory.strong_clause_full_of_extendAt
       (H (σ (ψ₃ i))) (hH (σ (ψ₃ i))).2.1 (G (σ (ψ₃ i))) (hG (σ (ψ₃ i))).2 (hbad (σ (ψ₃ i))).1
       (hts (σ (ψ₃ i))) (y (σ (ψ₃ i))) (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) (Gs (ψ₃ i)) (hGs (ψ₃ i))
       Wt hWt hneck)
   · obtain ⟨σ, hσ, hall, hmax⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
+        (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
           τ ŷ (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
         ∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
-          ¬ ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+          ¬ EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
             (fun n => (G n).flow.scalar (t n) (y n)) (σ ∘ χ) T :=
       ⟨ψ, hψ, hall, hmax⟩
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
-      RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
+      Surgery.Topology.RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
         hH hG hrec hq hpar hscale hpinch hslabs hbefore hsliver hbad hεWN hσ hT ŷ hŷ hall
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)))
       (lt_add_of_pos_right _ (by positivity)) ?_
-    exact depthExtendable_add_of_windowAnchorBound hphi (fun n => (hH n).1) (fun n => (hH n).2.1)
+    exact Surgery.Topology.depthExtendable_add_of_windowAnchorBound hphi (fun n => (hH n).1) (fun n => (hH n).2.1)
       (fun n => (hG n).2) hrec (fun n => (hq n).1) hpar hscale (fun _ => le_rfl) hpinch
       (fun n => (hslabs n).2.1) (fun n => (hbad n).1) hts
       (fun n => (G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
-      (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
+      (fun T hT0 hTT => EventData.ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -358,24 +358,25 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
     (hεS : ε ≤ εStrong.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
-    (∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw : ℝ),
+    (∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw : ℝ),
       0 < Dw → θw < 1 →
       ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
       ∀ qcan : ℝ, 0 < qcan →
       ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+      ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
         p₀.modelAccuracy ≤ εcap → Rw ≤ p₀.modelRadius → mw ≤ p₀.modelOrder →
         δbound ≤ δmax → ρbound ≤ ρmax →
-      ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+      ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
         p₀.recenterConstant * δbound ≤ 1 / 2 →
-      ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+      ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
         Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -384,16 +385,16 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
         H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
           fun y t => H.CapWindowPoint records k y t Dw θw ∧
             ¬ H.CapWindowPoint records k y t D₀ θ₀) →
-    ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
+    ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
       H.EventSlabsPinched phi →
       H.EventSlabsCanonical ε C1 C2 qcan τmin (Fin.last H.eventCount) →
       H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) →
@@ -415,7 +416,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
   have hε' : ε < 1 / 11 := (hεS.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull.{u} ε hε hεS
   obtain ⟨Cs₀, hCs₀, hcore⟩ :=
-    RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
+    Surgery.Topology.RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
       D₀ θ₀ hD₀ hθ₀
   refine ⟨max Cs₀ Cx, le_max_of_le_left hCs₀, fun Cu hwin => ?_⟩
   intro P₀ g₀ B hB C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
@@ -478,7 +479,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
       H.StronglyCanonicalBeforeFull k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
         (max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ))) qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
+    have h₁ := (Surgery.Topology.RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
       le_rfl hε' hcanG).mono_constants (le_max_left C1 (max (max Cs₀ Cx) Cu))
       (le_max_left C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)))
     have h₂ := (h0H k s G hinit (fun j _ => hderq j) hderG hgradG ε).mono_constants
@@ -496,7 +497,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
       by_cases hc : H.CapWindowPoint records k y t D₀ θ₀
       · exact h₂ y t ht hR hc
       · exact h₂' y t ht hR ⟨hcw, hc⟩
-    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
+    refine Surgery.Topology.RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
       fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold
@@ -542,7 +543,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith only [hη]) ht.2 hR hyng hcw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -557,24 +558,25 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0 < ε)
     (hεS : ε ≤ εStrong.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
-    (∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
+    (∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
       0 < Dw → θw < 1 →
       ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
       ∀ qcan : ℝ, 0 < qcan →
       ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+      ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
         p₀.modelAccuracy ≤ εcap → Rw ≤ p₀.modelRadius → mw ≤ p₀.modelOrder →
         δbound ≤ δmax → ρbound ≤ ρmax →
-      ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+      ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
         p₀.recenterConstant * δbound ≤ 1 / 2 →
-      ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+      ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
         Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -583,16 +585,16 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
         H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
           fun y t => H.CapWindowPoint records k y t Dw θw ∧
             ¬ H.CapWindowPoint records k y t D₀ θ₀ ∧ Gk.flow.scalar t y * (t - H.time k) < τw) →
-    ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
+    ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
       H.EventSlabsPinched phi →
       H.EventSlabsCanonical ε C1 C2 qcan τmin (Fin.last H.eventCount) →
       H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) →
@@ -614,7 +616,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
   have hε' : ε < 1 / 11 := (hεS.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull.{u} ε hε hεS
   obtain ⟨Cs₀, hCs₀, hcore⟩ :=
-    RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
+    Surgery.Topology.RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
       D₀ θ₀ hD₀ hθ₀
   refine ⟨max Cs₀ Cx, le_max_of_le_left hCs₀, fun Cu hwin => ?_⟩
   intro P₀ g₀ B hB C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
@@ -677,7 +679,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
       H.StronglyCanonicalBeforeFull k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
         (max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ))) qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
+    have h₁ := (Surgery.Topology.RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
       le_rfl hε' hcanG).mono_constants (le_max_left C1 (max (max Cs₀ Cx) Cu))
       (le_max_left C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)))
     have h₂ := (h0H k s G hinit (fun j _ => hderq j) hderG hgradG ε).mono_constants
@@ -696,7 +698,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
       by_cases hc : H.CapWindowPoint records k y t D₀ θ₀
       · exact h₂ y t ht hR hc
       · exact h₂' y t ht hR ⟨hcw, hc, hyng⟩
-    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
+    refine Surgery.Topology.RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
       fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold
@@ -742,7 +744,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 

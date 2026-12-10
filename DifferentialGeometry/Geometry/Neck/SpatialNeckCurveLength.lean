@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
+  {p : N} {epsilon : ℝ} (W : SpatialNeck.SpatialNeckWitness h yStar p epsilon)
 
 end DifferentialGeometry.Geometry.Neck

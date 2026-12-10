@@ -16,7 +16,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance carrierChartsCircleProduct :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -36,9 +36,9 @@ theorem radialLoop_inverse_height (q : loopCircleBase × Circle) :
   have hv : (radialLoopBundleSupply.symm q).val =
       radialLoopCoordinateSupply (q.1.val, q.2) := rfl
   have hs : sphereSecond (radialLoopCoordinateSupply (q.1.val, q.2)) =
-      modelPlaneComplex q.1.val := loopCircleCoordinates_second q.1.property
+      SolidTorus.modelPlaneComplex q.1.val := loopCircleCoordinates_second q.1.property
   have hh := norm_sphereSecond_sq_eq (radialLoopBundleSupply.symm q).val
-  rw [hv, hs, modelPlaneComplex.norm_map] at hh
+  rw [hv, hs, SolidTorus.modelPlaneComplex.norm_map] at hh
   rw [hv]
   linarith
 
@@ -174,7 +174,7 @@ theorem radialCircleProjection_height (p : radialCircleDomain) :
 theorem radialCircleProduct_meridian (p : radialCircleDomain) :
     (radialCircleProduct p).2 = unitOf (sphereFirst p.val.val) := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end
 
@@ -185,7 +185,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def radialBaseNorm (b : radialCircleBase) : ℝ := ‖b.val.val‖ ^ 2
 
@@ -385,7 +385,7 @@ theorem radialCircleCornerBase_compact : IsCompact radialCircleCornerBase := by
   rw [radialCircleCornerBase_image]
   exact radialCircleCornerAmbient_compact
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end
 
@@ -396,7 +396,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def radialRoundingAmbient (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (‖z‖ ^ 2 - (3 / 4 : ℝ)) * (‖z‖ ^ 2 - (7 / 8 : ℝ))
@@ -495,7 +495,7 @@ theorem radialCircleRounding_compact : IsCompact {b | radialCircleRounding b ≤
   rw [radialCircleRounding_sublevel]
   exact radialCircleCornerBase_compact
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end
 
@@ -504,7 +504,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance carrierChartsCircleRegion :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -649,4 +649,4 @@ theorem radialCircleRegion_rounded : radialCircleRegion.rounded = radialCircleRe
     Subtype.val '' (radialCircleProjection ⁻¹' radialCircleCornerBase)
   rw [radialCircleRounding_sublevel]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -9,14 +9,14 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffSq metricDiffSq_def)
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
+open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -70,11 +70,11 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
   have hu : IsOpen (trivializationAt E (TangentSpace I) x).baseSet :=
     (trivializationAt E (TangentSpace I) x).open_baseSet
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
-  let Ric₁ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Ric₁ : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₁ t))
       (metricCov_smooth (I := I) (g₁ t))
-  let Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Ric₂ : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₂ t))
       (metricCov_smooth (I := I) (g₂ t))
@@ -88,23 +88,23 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
       (metricCov_smooth (I := I) (g₂ t)) y
   have hS : IsRmDiffField (I := I) (g₁ t) (g₂ t) (forwardUniquenessSfield (I := I) g₁ g₂ t) :=
     fun y => forwardUniquenessSfield_apply (I := I) g₁ g₂ t y
-  have hgInv₁ : MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
+  have hgInv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₁ x t x i j) := by
     have hlocal := localFrameInv_real (I := I)
       (solutionOfMetric (I := I) g₁)
       (chartFrame I x) (chartFrame_isFrameTop I x)
-    simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
-  have hgInv₂ : MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
+  have hgInv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₂ x t x i j) := by
     have hlocal := localFrameInv_real (I := I)
       (solutionOfMetric (I := I) g₂)
       (chartFrame I x) (chartFrame_isFrameTop I x)
-    simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
   have hNR₁ : ∀ d i j : Fin (Module.finrank Real E),
       chartNablaRic (I := I) g₁ x t x d i j =
-        component0S (I := I) (hframe.toBasisAt hx)
+        DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) (hframe.toBasisAt hx)
           (metricNabla0S (I := I) (g₁ t) Ric₁ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
@@ -118,14 +118,14 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
       funext s
       fin_cases s <;>
         simp [DifferentialGeometry.Geometry.Curvature.vec3]
-    rw [component0S_apply, hslots, metricNabla0S_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hslots, metricNabla0S_apply]
     convert hreal.symm using 1 <;>
       simp [chartNablaRic, Ric₁, nablaRicComp, solutionOfMetric,
-        SolutionFamily.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci,
         metricCov]
   have hNR₂ : ∀ d i j : Fin (Module.finrank Real E),
       chartNablaRic (I := I) g₂ x t x d i j =
-        component0S (I := I) (hframe.toBasisAt hx)
+        DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) (hframe.toBasisAt hx)
           (metricNabla0S (I := I) (g₂ t) Ric₂ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
@@ -139,19 +139,19 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
       funext s
       fin_cases s <;>
         simp [DifferentialGeometry.Geometry.Curvature.vec3]
-    rw [component0S_apply, hslots, metricNabla0S_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hslots, metricNabla0S_apply]
     convert hreal.symm using 1 <;>
       simp [chartNablaRic, Ric₂, nablaRicComp, solutionOfMetric,
-        SolutionFamily.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci,
         metricCov]
   have hΓcoeff := forwardUniquenessGamma (I := I) g₁ g₂ hab h1smooth h2smooth h1pde h2pde
     t ht x
   have hΓ : ∀ i j k : Fin (Module.finrank Real E),
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (christoffelEvolutionRHSInFrame (M := M) (chartFrameInv (I := I) g₁ x)
             (chartNablaRic (I := I) g₁ x) t x i j k -
@@ -325,7 +325,7 @@ theorem forward_uniqueness_rate_rest_le
         movingReact0S (I := I) (g₁ t) x 4 (metricRicciAt (I := I) (g₁ t) x)
           (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) ≤
         C_R * forwardUniqueDensity (I := I) g₁ g₂ t x := by
-    have hstep (s : ℕ) (W : Tensor0SSpace s I x)
+    have hstep (s : ℕ) (W : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x)
         (hW : normSq0S (I := I) (g₁ t) x s W ≤ forwardUniqueDensity (I := I) g₁ g₂ t x) :
         movingReact0S (I := I) (g₁ t) x s (metricRicciAt (I := I) (g₁ t) x) W ≤
           2 * (s : ℝ) * n ^ (2 * s + 2) * Real.sqrt Λric *
@@ -349,7 +349,7 @@ theorem forward_uniqueness_rate_rest_le
   have hhdot : normSq0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x) =
       4 * normSq0S (I := I) (g₁ t) x 2
         (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x) := by
-    rw [metricDiffDot, normSq0S_smul]
+    rw [metricDiffDot, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
     ring
   have hh : 2 * inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
         (metricDiffAt (I := I) (g₁ t) (g₂ t) x) ≤
@@ -369,7 +369,7 @@ theorem forward_uniqueness_rate_rest_le
       (δ * C_A + δ⁻¹) * forwardUniqueDensity (I := I) g₁ g₂ t x +
         δ * C_A * normSq0S (I := I) (g₁ t) x 5
           (metricNabla0S (I := I) (g₁ t) Sfield x) := by
-    refine le_trans (two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
+    refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
     have hc : normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) =
         connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x := (connectionDifferenceSq_def (I := I) _ _ x).symm
     have hcle := connectionDifferenceSq_le_dens (I := I) g₁ g₂ t x

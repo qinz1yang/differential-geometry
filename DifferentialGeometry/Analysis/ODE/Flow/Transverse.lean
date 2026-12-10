@@ -14,7 +14,7 @@ open scoped Manifold ContDiff _root_.Topology
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.ODE.Flow
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
@@ -34,7 +34,7 @@ theorem exists_isInjImmersionOn_flow_of_transverse (Φ : Flow ℝ M)
       (∀ (t : ℝ) (v : Fin 2 → ℝ),
         mfderiv 𝓘(ℝ, Fin 2 → ℝ) I (fun p : Fin 2 → ℝ => Φ (p 1) (γ (p 0))) ![t, 0] v =
           v 0 • (mfderiv 𝓘(ℝ, ℝ) I γ t 1 : TangentSpace I (γ t)) + v 1 • X (γ t)) ∧
-      ∃ η > 0, isInjImmersionOn I (fun p : Fin 2 → ℝ => Φ (p 1) (γ (p 0)))
+      ∃ η > 0, DifferentialGeometry.Topology.isInjImmersionOn I (fun p : Fin 2 → ℝ => Φ (p 1) (γ (p 0)))
         {p | p 0 ∈ Ioo (t₀ - η) (t₁ + η) ∧ p 1 ∈ Ioo (-η) η} := by
   classical
   set F : (Fin 2 → ℝ) → M := fun p : Fin 2 → ℝ => Φ (p 1) (γ (p 0)) with hFdef
@@ -138,7 +138,7 @@ theorem exists_isInjImmersionOn_flow_of_transverse (Φ : Flow ℝ M)
     rintro _ ⟨s, hs, rfl⟩ _ ⟨s', hs', rfl⟩ hss'
     rw [hFι, hFι] at hss'
     rw [hinj hs hs' hss']
-  obtain ⟨U, hUo, hKU, -, hinjU, himmU⟩ := exists_injOn_nhds_of_immersion (I := I) isOpen_univ
+  obtain ⟨U, hUo, hKU, -, hinjU, himmU⟩ := DifferentialGeometry.Topology.exists_injOn_nhds_of_immersion (I := I) isOpen_univ
     ((hFs.of_le (by norm_num)).contMDiffOn) hK (subset_univ _) himmK hinjK
   obtain ⟨δ, hδ, hδU⟩ := hK.exists_thickening_subset_open hUo hKU
   have hbox : {p : Fin 2 → ℝ | p 0 ∈ Ioo (t₀ - δ) (t₁ + δ) ∧ p 1 ∈ Ioo (-δ) δ} ⊆ U := by
@@ -189,7 +189,7 @@ theorem exists_forall_flow_eq_zero_iff (Φ : Flow ℝ M)
   let dG : M → EuclideanSpace ℝ (Fin s) := fun x =>
     (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin s)) G x (X x) : EuclideanSpace ℝ (Fin s))
   have hdG : ContinuousOn dG O :=
-    continuousOn_mfderiv_apply hO (hG.of_le (by simp)) hX.continuous.continuousOn
+    DifferentialGeometry.Topology.continuousOn_mfderiv_apply hO (hG.of_le (by simp)) hX.continuous.continuousOn
   let W : Set (ℝ × ℝ) := F ⁻¹' O ∩ (fun q : ℝ × ℝ => γ q.1) ⁻¹' O
   have hW : IsOpen W :=
     (hO.preimage hFc).inter (hO.preimage (hγ.comp continuous_fst))
@@ -260,4 +260,4 @@ theorem exists_forall_flow_eq_zero_iff (Φ : Flow ℝ M)
   · rintro rfl
     rw [hΦ0]; exact hG0 t ht
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.ODE.Flow

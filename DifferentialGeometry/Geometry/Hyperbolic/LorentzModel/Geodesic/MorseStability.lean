@@ -9,13 +9,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Pro
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter
 
 namespace DifferentialGeometry.MorseStability
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicFaithful DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
-open DifferentialGeometry.AsymptoticRays DifferentialGeometry.GeodesicProjection DifferentialGeometry.BoundaryExtension
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 

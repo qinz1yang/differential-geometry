@@ -210,7 +210,7 @@ theorem isLocalDiffeomorphAt_of_comp {f : M → N} {g : N → P} {x : M} (hf : C
     change ψ x ∈ φ.target
     rw [key x hφx hψx]
     exact φ.map_source' hφx
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     ((ψ.trans φ.symm).isLocalDiffeomorphAt I J ∞ hx)
   filter_upwards [hU] with y hy
   rw [PartialDiffeomorph.trans_apply, key y hy.1 hy.2, PartialDiffeomorph.symm_apply_apply φ hy.1]
@@ -315,11 +315,11 @@ theorem exists_diffeomorph_collarStretch [CompactSpace B] [T2Space X]
       have h2 := h1.comp (K := K.prod (𝓡∂ 1)) (P := B × EuclideanHalfSpace 1)
         (G.isLocalDiffeomorph (c.symm x))
       have h3 := h2.comp (K := J) (P := Y) (hℓ _ (hGlt _ ((hsrc _).mp hpx)))
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h3
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h3
       filter_upwards [c.open_target.mem_nhds hxt] with y hy
       exact hΦin y hy
     · have hxK : x ∉ c '' L := fun h => hxt (hKt h)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hF x hxt)
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hF x hxt)
       filter_upwards [hKc.isOpen_compl.mem_nhds hxK] with y hy
       exact hΦF y hy
   have hbij : Bijective Φ := by

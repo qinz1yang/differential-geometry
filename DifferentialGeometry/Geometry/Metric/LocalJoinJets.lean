@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
@@ -95,7 +95,7 @@ theorem metricCovDeriv_restrictSubset_ref_apply
             (fun i => W i (y : M))) ?_ x (X (x : M))
         intro y
         simpa only [restrictOpenTangentSection_apply] using
-          (Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+          (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
             (metricCovDeriv h (gRef.restrictOpen U) m)
             (fun i => restrictOpenTangentSection U (W i)) y).mdifferentiableAt (by simp)
       · apply Finset.sum_congr rfl

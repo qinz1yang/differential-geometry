@@ -13,9 +13,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -66,7 +66,7 @@ def sphFoldBlend (σ : CompactShape) : ℂ → ℝ := σ.sphBlendThree 1 σ.sphC
 def sphPreFold (σ : CompactShape) (z : ℂ) : ℂ :=
   if ‖σ.rotOne z‖ < σ.sphGermRadius then σ.sphApexOne z
   else if ‖σ.rotTwo z‖ < σ.sphGermRadius then σ.sphApexTwo z
-  else if ‖z‖ < σ.sphOuterGermRadius then compactOuterGerm σ.p₃ z
+  else if ‖z‖ < σ.sphOuterGermRadius then DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z
   else if ‖σ.rotOne z‖ < σ.sphCornerRad 0 then σ.sphFoldCornerOne z
   else if ‖σ.rotTwo z‖ < σ.sphCornerRad 1 then σ.sphFoldCornerTwo z
   else if |σ.sphSideTwo z| < σ.sphLensWidth then σ.sphBridgeTwo z
@@ -75,6 +75,6 @@ def sphPreFold (σ : CompactShape) (z : ℂ) : ℂ :=
 def sphInCore (σ : CompactShape) (z : ℂ) : Prop :=
   ‖σ.rotTwo z - σ.sphCoreCenter‖ < σ.sphCoreRadius - σ.sphCoreMargin
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

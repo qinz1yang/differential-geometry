@@ -25,23 +25,23 @@ universe u
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_normalizedNeck_iff_of_le {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {L : ℕ} :
-    (∃ k : ℕ, L ≤ k ∧ Nonempty (NormalizedNeck g δ k)) ↔
-      Nonempty (NormalizedNeck g δ L) := by
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {L : ℕ} :
+    (∃ k : ℕ, L ≤ k ∧ Nonempty (DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k)) ↔
+      Nonempty (DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ L) := by
   constructor
   · rintro ⟨k, hLk, ⟨N⟩⟩
     exact ⟨N.lowerOrder hLk⟩
   · intro h
     exact ⟨L, le_rfl, h⟩
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem nominal_time_of_incomingBackwardNeck
     {nominalRadius : Nonempty (H.event i).transition.trace.tubes.Index → ℝ}
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}
-    (neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
+    (neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
     (backward : ∀ α, IncomingBackwardNeck H i (neck α) (nominalRadius ⟨α⟩)) :
     ∀ h, (nominalRadius h) ^ 2 ≤ H.time i.succ := by
   intro h
@@ -219,7 +219,7 @@ theorem exists_cutoffParameters_nominal_small (q : CutoffParameters) (htime : 0 
   exact ⟨q.withNeckRadius (fun _ => ρ) (fun _ _ => hρ), rfl, rfl, rfl, rfl, rfl, rfl, rfl,
     fun hq => hq.withNeckRadius _, hlt⟩
 
-theorem singularEndpoint_iff_not_bounded {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem singularEndpoint_iff_not_bounded {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) :
     G.SingularEndpoint ↔ ∀ d ∈ Ico a s, ¬ ∃ K : ℝ,
       ∀ t ∈ Ioo d s, ∀ x : P.Carrier, G.riemannNorm t x ≤ K := by
@@ -277,9 +277,9 @@ theorem retained_meets_protected_anti_protectedRadius {ρ₁ ρ₂ : ℝ} (h₁ 
   exact ⟨x, hx, hmk, hsc.trans hinv⟩
 
 def twoBallRetainedCutCap :
-    CutCapTopology TubeDomain (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) PEmpty (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) where
-  tubes := cylinderTubeSystem
-  capping := twoBallCapping
+    DifferentialGeometry.Topology.ThreeManifold.CutCapTopology DifferentialGeometry.Topology.ThreeManifold.TubeDomain (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) PEmpty (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) where
+  tubes := DifferentialGeometry.Topology.ThreeManifold.Surgery.cylinderTubeSystem
+  capping := DifferentialGeometry.Topology.ThreeManifold.Surgery.twoBallCapping
   presentation := (Homeomorph.sumEmpty (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) PEmpty).symm
   nontrivial := Or.inl ⟨PUnit.unit⟩
 
@@ -289,31 +289,31 @@ theorem twoBallRetainedCutCap_retainedCore_eq_univ :
   exact ⟨fun _ => Set.mem_univ x,
     fun _ => ⟨twoBallRetainedCutCap.capping.coreInclusion x, rfl⟩⟩
 
-theorem twoBallRetainedCutCap_retainedBoundary_true (z : Sphere 2) :
+theorem twoBallRetainedCutCap_retainedBoundary_true (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
       twoBallRetainedCutCap.retainedCore := by
   rw [twoBallRetainedCutCap_retainedCore_eq_univ]
   exact Set.mem_univ _
 
-theorem twoBallRetainedCutCap_retainedBoundary_false (z : Sphere 2) :
+theorem twoBallRetainedCutCap_retainedBoundary_false (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
       twoBallRetainedCutCap.retainedCore := by
   rw [twoBallRetainedCutCap_retainedCore_eq_univ]
   exact Set.mem_univ _
 
 theorem not_twoBallRetainedCutCap_one_retained_side :
-    ¬ ((∀ z : Sphere 2, twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
+    ¬ ((∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
           twoBallRetainedCutCap.retainedCore) ↔
-        ¬ (∀ z : Sphere 2,
+        ¬ (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
           twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
             twoBallRetainedCutCap.retainedCore)) :=
   fun h => (h.mp twoBallRetainedCutCap_retainedBoundary_true)
     twoBallRetainedCutCap_retainedBoundary_false
 
-structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+structure GeometricCutoffScaleFrontier (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (parameters : CutoffParameters) where
   neck : (H.event i).transition.trace.tubes.Index →
-    NormalizedNeck (H.event i).terminal.metric (parameters.delta (H.time i.succ))
+    DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (parameters.delta (H.time i.succ))
       (max (parameters.modelOrder + 6)
         (2 * ⌊(parameters.delta (H.time i.succ))⁻¹⌋₊ + 4))
   scale_const : ∀ α β, (neck α).scale = (neck β).scale
@@ -324,8 +324,8 @@ structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.even
   singular : (H.event i).incoming.SingularEndpoint
   buffer_disjoint : Pairwise fun α β =>
     Disjoint (Set.range (neck α).chart) (Set.range (neck β).chart)
-  tube_eq : ∀ α, ∀ x : TubeDomain,
-    ∀ hx : (x.1, x.2.1) ∈ neckBuffer (parameters.delta (H.time i.succ)),
+  tube_eq : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain,
+    ∀ hx : (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (parameters.delta (H.time i.succ)),
     (H.event i).transition.trace.tubes.tube α x = ((neck α).chart ⟨(x.1, x.2.1), hx⟩).1
   protected_interior : ∀ x : (H.event i).incoming.terminalRegularOpen,
     metricScalarAt (H.event i).terminal.metric x ≤
@@ -342,7 +342,7 @@ structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.even
   one_retained_side : ∀ α,
     (H.event i).RetainedBoundary (α, true) ↔ ¬ (H.event i).RetainedBoundary (α, false)
   old_tube_band : ∀ x ∈ (H.event i).transition.trace.retainedCore,
-    MetricCutCapEvent.TubeBandHit (H.event i) x → x ∈ (H.event i).old
+    EventData.MetricCutCapEvent.TubeBandHit (H.event i) x → x ∈ (H.event i).old
   curvature_preserving : ∀ a : ℝ, 0 < a →
     (∀ x : (H.event i).incoming.terminalRegularOpen,
       InFixedHamiltonIveyRegion (H.event i).terminal.metric a x) →
@@ -360,7 +360,7 @@ structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.even
 
 namespace GeometricCutoffScaleFrontier
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 def toGeometryFrontier (F : GeometricCutoffScaleFrontier H i parameters) :
     GeometricCutoffGeometryFrontier H i parameters where

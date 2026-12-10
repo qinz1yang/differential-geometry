@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Homology.Local.Radial
 public import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
 
+open DifferentialGeometry.Topology.Homology.Relative
+
 @[expose] public section
 
 open CategoryTheory Limits Metric
@@ -12,7 +14,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -110,13 +112,13 @@ theorem isZero_relativeHomology_euclideanSpace_compl_singleton {n : ℕ} (hn : 1
     have := nonempty_compl_singleton hn x
     exact isZero_relativeHomology_zero_of_pathConnected R (TopCat.of (EuclideanSpaceULift (m + 1))) {x}ᶜ
   | 1, hk =>
-    exact ((Sphere.isZero_reducedHomologyZero_sphere R m (by omega)).of_iso
-      (Sphere.reducedHomologyZeroIsoOfHomotopyEquivSphere R e)).of_iso
+    exact ((Spheres.isZero_reducedHomologyZero_sphere R m (by omega)).of_iso
+      (Spheres.reducedHomologyZeroIsoOfHomotopyEquivSphere R e)).of_iso
       (δredIsoOfIsZero R _ _ (isZero_singularHomology R (m + 1) 1 one_ne_zero)
         (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift (m + 1))))))
   | i + 2, hk =>
-    exact ((Sphere.isZero_singularHomology_sphere R m (i + 1) (by omega) (by omega)).of_iso
-      (Sphere.homologyIsoSphere R e (i + 1))).of_iso
+    exact ((Spheres.isZero_singularHomology_sphere R m (i + 1) (by omega) (by omega)).of_iso
+      (Spheres.homologyIsoSphere R e (i + 1))).of_iso
       (δIsoOfIsZero R _ _ i (isZero_singularHomology R (m + 1) (i + 2) (by omega))
         (isZero_singularHomology R (m + 1) (i + 1) (by omega)))
 
@@ -127,12 +129,12 @@ def relativeHomologyEuclideanPointIso {n : ℕ} (hn : 1 ≤ n) (x : EuclideanSpa
   | 1, _, x =>
     δredIsoOfIsZero R _ _ (isZero_singularHomology R 1 1 one_ne_zero)
         (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift 1)))) ≪≫
-      Sphere.reducedHomologyZeroIsoOfHomotopyEquivZeroSphere R (puncturedEuclideanSpaceHomotopyEquivUnitSphere 0 x)
+      Spheres.reducedHomologyZeroIsoOfHomotopyEquivZeroSphere R (puncturedEuclideanSpaceHomotopyEquivUnitSphere 0 x)
   | j + 2, _, x =>
     δIsoOfIsZero R _ _ j (isZero_singularHomology R (j + 2) (j + 2) (by omega))
         (isZero_singularHomology R (j + 2) (j + 1) (by omega)) ≪≫
-      Sphere.homologyIsoSphere R (puncturedEuclideanSpaceHomotopyEquivUnitSphere (j + 1) x) (j + 1) ≪≫
-        Sphere.singularHomologyTopLiftedSphereIso R (j + 1) (by omega)
+      Spheres.homologyIsoSphere R (puncturedEuclideanSpaceHomotopyEquivUnitSphere (j + 1) x) (j + 1) ≪≫
+        Spheres.singularHomologyTopLiftedSphereIso R (j + 1) (by omega)
 
 private lemma isIso_relπ_empty_aux (X : TopCat.{u}) (k : ℕ) : IsIso (relπ R X ∅ k) := by
   have : (pair X ∅).left.HasDimensionLT 0 := by
@@ -155,6 +157,6 @@ theorem isZero_relativeHomology_compl_convex {n : ℕ} {C : Set (EuclideanSpaceU
     exact (isZero_relativeHomology_euclideanSpace_compl_singleton R hn x (by omega)).of_iso
       (asIso (relativeHomologyMap R (𝟙 (TopCat.of (EuclideanSpaceULift n))) (compl_mapsTo hx) k))
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

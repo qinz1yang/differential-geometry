@@ -322,7 +322,7 @@ section GeneralBallChart
 
 variable {m : ℕ}
 
-local instance InteriorChart.closedCellCharts (m : ℕ) :
+local instance ClosedBall.InteriorChart.closedCellCharts (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 

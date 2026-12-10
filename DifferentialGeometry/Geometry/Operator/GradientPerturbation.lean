@@ -7,8 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
@@ -34,13 +33,13 @@ theorem abs_inner_gradFun_sub_le_of_metricDerivNorm
         h.inner x v v ≤ (1 + δ) * g.inner x v v := by
     have h := abs_le.mp (hb v)
     constructor <;> nlinarith
-  have h := abs_dualNormSq_sub_le (metricFlatLinear g x) (metricFlatLinear h x)
+  have h := abs_dualNormSq_sub_le (DifferentialGeometry.Geometry.Metric.metricFlatLinear g x) (DifferentialGeometry.Geometry.Metric.metricFlatLinear h x)
     (fun v w => g.symm x v w) (fun v w => h.symm x v w)
-    (fun v hv => by simpa only [metricFlatLinear_apply] using g.pos x v hv)
-    (fun v hv => by simpa only [metricFlatLinear_apply] using h.pos x v hv)
+    (fun v hv => by simpa only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using g.pos x v hv)
+    (fun v hv => by simpa only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using h.pos x v hv)
     hδ0 hδ (by
       intro v
-      simpa only [metricFlatLinear_apply] using hgh v)
+      simpa only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using hgh v)
     (mfderiv I 𝓘(ℝ, ℝ) F x).toLinearMap
   simpa only [dualNormSq_metricFlatLinear_gradFun] using h
 

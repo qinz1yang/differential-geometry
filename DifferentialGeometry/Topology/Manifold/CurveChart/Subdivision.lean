@@ -13,8 +13,8 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Manifold.CurveChart
+
 
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M]
@@ -87,7 +87,7 @@ theorem exists_compact_chart_subdivision
     exists_compact_closed_between hImage (chartAt H p).open_source hImageSource
   exact ⟨p, K, hKc, hKsrc, mapsTo_iff_image_subset.mpr hImageK⟩
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.CurveChart
 
 end

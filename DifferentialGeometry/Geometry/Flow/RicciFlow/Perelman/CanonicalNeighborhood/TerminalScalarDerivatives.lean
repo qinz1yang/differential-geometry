@@ -16,8 +16,8 @@ open scoped Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -34,10 +34,10 @@ theorem exists_uniform_recentered_backward_curvature_bound
               ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
                 (X.term i).S.scalar s z ≤ A →
                 Icc (s - δ) s ⊆ (X.interval i).carrier ∧
-                ∀ y v, Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ r →
+                ∀ y v, DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric s) z y ≤ r →
                   v ∈ Icc (s - δ) s →
                   (X.term i).S.scalar v y ≤ C ∧
-                    Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤ C := by
+                    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S v y) ≤ C := by
   obtain ⟨epsStar, c, K, hepsStar, hc, hK, hprop⟩ :=
     canonical_neighborhood_local_propagation.{u}
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -82,12 +82,12 @@ theorem exists_uniform_recentered_backward_curvature_bound
   refine ⟨hsubset.trans hcarrier, ?_⟩
   intro y v hd hv
   let : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
+  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     ((X.term i).S.metric s) z y
-  have hball : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
+  have hball : y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((X.term i).S.metric s) z (c / Real.sqrt L) :=
     (ENNReal.le_ofReal_iff_toReal_le hfin (div_pos hc (Real.sqrt_pos.mpr hL)).le).mpr
-      (by simpa only [Geometry.Metric.metricDistance] using hd.trans hrle)
+      (by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hd.trans hrle)
   have hb := hbound y v ⟨hball, hsubset hv⟩
   have herr : (Phi (4 * X.scale i * L) + Phi 0) / X.scale i < 1 :=
     herror L ⟨by dsimp [L]; linarith [abs_nonneg ((X.term i).S.scalar s z)], hLle⟩
@@ -106,8 +106,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -121,7 +121,7 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
         ∀ A : ℝ, ∀ m : ℕ, ∃ C : ℝ,
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
-              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
+              CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := exists_uniform_recentered_backward_curvature_bound
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi A m
@@ -138,14 +138,14 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
     rw [X.regular_eq i]
     intro t ht
     exact ⟨by linarith [ht.1], ht.2⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((X.term i).S.metric (-(delta / 2))) :=
     ⟨X.complete i _ (hcarrier ⟨by linarith, by linarith⟩)⟩
   have hrm : ∀ t ∈ Icc (-delta) 0, ∀ z ∈
       riemannianClosedBallOf ((X.term i).S.metric 0) y r,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
     intro t ht z hz
-    have hd : Geometry.Metric.metricDistance ((X.term i).S.metric 0) y z ≤ r :=
+    have hd : DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) y z ≤ r :=
       ENNReal.toReal_le_of_le_ofReal hr.le hz
     exact (Real.sqrt_le_iff.mp (hcurv z t hd ht).2).2
   exact curvDerivNorm_le_on_terminal_ball_of_curvature_bound (X.term i).S (X.term i).isSolution

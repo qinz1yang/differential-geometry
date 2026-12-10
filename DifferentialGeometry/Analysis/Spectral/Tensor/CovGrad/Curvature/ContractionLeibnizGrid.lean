@@ -8,9 +8,11 @@ public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear.Defs
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -20,16 +22,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -62,7 +63,7 @@ variable (g : SmoothRiemannianMetric I M)
   (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
 
 def diffCurvOp : ∀ (p r : ℕ) (_ : SmoothCcTensor g 0 r), SmoothCcTensor g 0 (r + p)
-  | 0, r => fun W => curvatureContraction (I := I) (M := M) g r W hX hY
+  | 0, r => fun W => CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W hX hY
   | (p + 1), r => fun W =>
       covGrad (I := I) (M := M) g 0 (r + p) (diffCurvOp p r W) -
         castRankCc g 0 (by omega : (r + 1) + p = r + (p + 1))
@@ -73,7 +74,7 @@ omit [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 theorem diffCurvOp_zero (r : ℕ) (W : SmoothCcTensor g 0 r) :
     diffCurvOp (I := I) (M := M) g hX hY 0 r W =
-      curvatureContraction (I := I) (M := M) g r W hX hY := rfl
+      CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W hX hY := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -93,19 +94,19 @@ theorem covGrad_diffCurvOp_eq (p r : ℕ) (W : SmoothCcTensor g 0 r) :
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem diffCurvOp_isOrderZeroCurvFactor :
-    IsPointwiseLinearLocalOperator (I := I) (M := M) g (diffCurvOp (I := I) (M := M) g hX hY) where
+    DifferentialGeometry.Geometry.Operator.Tensor.IsPointwiseLinearLocalOperator (I := I) (M := M) g (diffCurvOp (I := I) (M := M) g hX hY) where
   linear := by
     intro r c₁ c₂ W₁ W₂ x
     rw [show (diffCurvOp (I := I) (M := M) g hX hY 0 r (c₁ • W₁ + c₂ • W₂)).toSection x =
-          (curvatureContraction (I := I) (M := M) g r (c₁ • W₁ + c₂ • W₂) hX hY).toSection x from
+          (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r (c₁ • W₁ + c₂ • W₂) hX hY).toSection x from
             rfl,
       show (diffCurvOp (I := I) (M := M) g hX hY 0 r W₁).toSection x =
-          (curvatureContraction (I := I) (M := M) g r W₁ hX hY).toSection x from rfl,
+          (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W₁ hX hY).toSection x from rfl,
       show (diffCurvOp (I := I) (M := M) g hX hY 0 r W₂).toSection x =
-          (curvatureContraction (I := I) (M := M) g r W₂ hX hY).toSection x from rfl,
-      curvatureContraction_toSection_apply (I := I) (M := M) g r (c₁ • W₁ + c₂ • W₂) hX hY x,
-      curvatureContraction_toSection_apply (I := I) (M := M) g r W₁ hX hY x,
-      curvatureContraction_toSection_apply (I := I) (M := M) g r W₂ hX hY x]
+          (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W₂ hX hY).toSection x from rfl,
+      CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r (c₁ • W₁ + c₂ • W₂) hX hY x,
+      CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W₁ hX hY x,
+      CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W₂ hX hY x]
     rw [show (c₁ • W₁ + c₂ • W₂).toSection x = c₁ • W₁.toSection x + c₂ • W₂.toSection x from by
       rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
         SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
@@ -114,16 +115,16 @@ theorem diffCurvOp_isOrderZeroCurvFactor :
   locality := by
     intro r W₁ W₂ x hx
     rw [show (diffCurvOp (I := I) (M := M) g hX hY 0 r W₁).toSection x =
-          (curvatureContraction (I := I) (M := M) g r W₁ hX hY).toSection x from rfl,
+          (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W₁ hX hY).toSection x from rfl,
       show (diffCurvOp (I := I) (M := M) g hX hY 0 r W₂).toSection x =
-          (curvatureContraction (I := I) (M := M) g r W₂ hX hY).toSection x from rfl,
-      curvatureContraction_toSection_apply (I := I) (M := M) g r W₁ hX hY x,
-      curvatureContraction_toSection_apply (I := I) (M := M) g r W₂ hX hY x, hx]
+          (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W₂ hX hY).toSection x from rfl,
+      CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W₁ hX hY x,
+      CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W₂ hX hY x, hx]
 
 noncomputable def diffCurvPhi0Fib (g : SmoothRiemannianMetric I M)
     (X Y : Π b : M, TangentSpace I b) (r : ℕ) (x : M) : TensorRSSpace r r I x :=
   (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x from
-    riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) x (X x)
+    riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) x (X x)
       (Y x) :
     TensorRSSpace r r I x)
 
@@ -149,19 +150,19 @@ theorem diffCurvPhi0Fib_contMDiff (g : SmoothRiemannianMetric I M)
         diffCurvPhi0Fib (I := I) (M := M) g X Y r x) (Z x))) =
       (fun x : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
       (E := fun z : M => Tensor0SSpace r I z) x
-      (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      (riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => Y b) (fun b => Z b) x)) := by
     funext x
     rw [show (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x from
         diffCurvPhi0Fib (I := I) (M := M) g X Y r x) =
-      riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
         x (X x) (Y x) from rfl]
     rw [riemannOp_apply_smooth
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      (cov := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
       hX hY Z.contMDiff]
   rw [heq]
   exact riemannSec_contMDiff
-    (cov := Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+    (cov := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
     hX hY Z.contMDiff
 
 noncomputable def diffCurvPhi0 (g : SmoothRiemannianMetric I M)
@@ -179,7 +180,7 @@ theorem diffCurvOp_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) (r : ℕ) (W : SmoothCcTensor g 0 r) :
     diffCurvOp (I := I) (M := M) g hX hY 0 r W =
-      operatorFieldApply (I := I) (M := M) g r r (diffCurvPhi0 (I := I) (M := M) g hX hY r) W := by
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g r r (diffCurvPhi0 (I := I) (M := M) g hX hY r) W := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -188,12 +189,12 @@ theorem diffCurvOp_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M)
   change (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
       (diffCurvOp (I := I) (M := M) g hX hY 0 r W).toSection x) d =
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x from
-        riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+        riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
           x (X x) (Y x))
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d)
   rw [show (diffCurvOp (I := I) (M := M) g hX hY 0 r W).toSection x =
-      (curvatureContraction (I := I) (M := M) g r W hX hY).toSection x from rfl,
-    curvatureContraction_toSection_apply (I := I) (M := M) g r W hX hY x]
+      (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g r W hX hY).toSection x from rfl,
+    CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W hX hY x]
   obtain ⟨dSec, hdSec⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Tensor0SModel 0 ℝ E) (V := fun y : M => Tensor0SSpace 0 I y) (n := (⊤ : ℕ∞)) x d
   have hWd_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
@@ -211,44 +212,44 @@ theorem diffCurvOp_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M)
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
         riemannSec (tensorCov (I := I) g 0 r) (fun b => X b) (fun b => Y b)
           (fun b => W.toSection b) x) (dSec x) =
-      riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
           (fun b => X b) (fun b => Y b)
-          (HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
             (V := fun z : M => Tensor0SSpace r I z) (fun b => W.toSection b) (fun b => dSec b)) x -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x)
-          (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+          (riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
             (fun b => X b) (fun b => Y b) (fun b => dSec b) x) from
-    HomConnection.riemannSec_homBundle_apply_eq I M
+    CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M
       (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z)
       (Tensor0SModel r ℝ E) (fun z : M => Tensor0SSpace r I z)
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
-      (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
       ⟨fun b => X b, hX⟩ ⟨fun b => Y b, hY⟩ W.toSection dSec x]
-  rw [show riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+  rw [show riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => Y b) (fun b => dSec b) x = 0 from
     riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g ⟨fun b => X b, hX⟩ ⟨fun b => Y b, hY⟩
       (fun b => dSec b) dSec.contMDiff x]
   rw [map_zero, sub_zero]
   rw [show (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x from
-        riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+        riemannOp (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
           x (X x) (Y x))
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d) =
-      riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
+      riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
           (fun b => X b) (fun b => Y b)
-          (HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
             (V := fun z : M => Tensor0SSpace r I z) (fun b => W.toSection b) (fun b => dSec b)) x
               from by
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d =
-        HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
+        CurvatureOperator.TensorAction.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
           (V := fun z : M => Tensor0SSpace r I z) (fun b => W.toSection b) (fun b => dSec b) x
             from by
-      rw [HomConnection.pairedSection_apply, show d = dSec x from hdSec.symm]]
+      rw [CurvatureOperator.TensorAction.pairedSection_apply, show d = dSec x from hdSec.symm]]
     rw [riemannOp_apply_smooth
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) hX hY
+      (cov := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) hX hY
       (show ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
         (fun y : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
           (E := fun z : M => Tensor0SSpace r I z) y
-          (HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
             (V := fun z : M => Tensor0SSpace r I z) (fun b => W.toSection b) (fun b => dSec b) y))
         from hWd_smooth)]]
 
@@ -271,13 +272,13 @@ theorem exists_proportional_diffCurvOp_highOrder :
     rw [covGrad_diffCurvOp_eq (I := I) (M := M) g hX hY p r W]
     rfl
   have hNF : ∀ (p r : ℕ),
-      IsIteratedCovGradNormalForm (I := I) (M := M) g (diffCurvOp (I := I) (M := M) g hX hY) p r :=
-    fun p => normalForm_of_base (I := I) (M := M) g
+      OperatorField.IsIteratedCovGradNormalForm (I := I) (M := M) g (diffCurvOp (I := I) (M := M) g hX hY) p r :=
+    fun p => OperatorField.normalForm_of_base (I := I) (M := M) g
       (diffCurvOp (I := I) (M := M) g hX hY) hcovGrad_op
       (fun r => diffCurvPhi0 (I := I) (M := M) g hX hY r)
       (fun r W => diffCurvOp_zero_eq_operatorFieldApply (I := I) (M := M) g hX hY r W) p
   choose kap hkap_nn hkap using fun p r =>
-    exists_jet_bound_of_normalForm (I := I) (M := M) g
+    OperatorField.exists_jet_bound_of_normalForm (I := I) (M := M) g
       (diffCurvOp (I := I) (M := M) g hX hY) p r (hNF p r)
   refine ⟨fun p r => kap (p + 1) r, fun p r => hkap_nn (p + 1) r, fun p r W x => ?_⟩
   have h := hkap (p + 1) r W x
@@ -317,7 +318,7 @@ theorem exists_continuous_proportional_diffCurvOp (p : ℕ) :
   cases p with
   | zero =>
       choose Ccurv hCcurv_cont hCcurv_nn hCcurv using
-        fun r => exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
+        fun r => CurvatureOperator.Bounds.Uniform.exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
           (I := I) (M := M) g r
       refine ⟨fun r x => Ccurv r x * g.inner x (X x) (X x) * g.inner x (Y x) (Y x),
         fun r => ((hCcurv_cont r).mul hXcont).mul hYcont, fun r x => ?_, fun r W x => ?_⟩
@@ -325,7 +326,7 @@ theorem exists_continuous_proportional_diffCurvOp (p : ℕ) :
       · rw [Finset.sum_range_one]
         rw [show (diffCurvOp (I := I) (M := M) g hX hY 0 r W).toSection x =
             riemannOp (tensorCov (I := I) g 0 r) x (X x) (Y x) (W.toSection x) from
-          curvatureContraction_toSection_apply (I := I) (M := M) g r W hX hY x]
+          CurvatureOperator.Bounds.Uniform.curvatureContraction_toSection_apply (I := I) (M := M) g r W hX hY x]
         exact hCcurv r x (X x) (Y x) (W.toSection x)
   | succ p' =>
       obtain ⟨kappaHigh, hkappaHigh_nn, hkappaHigh⟩ :=
@@ -399,7 +400,7 @@ private lemma grid_step_scalar_bound_lg (kappa : ℕ → ℕ → ℝ)
     (2 : ℝ) * A + (2 : ℝ) * B ≤
       (4 : ℝ) ^ (j + 1) * gridWindowSum kappa p r (j + 1) *
         ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
-  have hK := gridWindowSum_nonneg hkappa_nn p r (j + 1)
+  have hK := Calculus.CovariantDerivative.gridWindowSum_nonneg hkappa_nn p r (j + 1)
   have hsA : (∑ q ∈ Finset.range ((p + 1) + j + 1), f q) ≤
       ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
     rw [show (p + 1) + j + 1 = p + (j + 1) + 1 by omega]
@@ -408,10 +409,10 @@ private lemma grid_step_scalar_bound_lg (kappa : ℕ → ℕ → ℝ)
     simpa only [show p + j + 1 + 1 = p + (j + 1) + 1 by omega] using
       sum_range_shift_le' (p + j + 1) f (fun q _ => hf q)
   have hprodA := mul_le_mul
-    (gridWindowSum_shift_le hkappa_nn p r j 1 0 le_rfl (Nat.zero_le _)) hsA
+    (Calculus.CovariantDerivative.gridWindowSum_shift_le hkappa_nn p r j 1 0 le_rfl (Nat.zero_le _)) hsA
     (Finset.sum_nonneg fun q _ => hf q) hK
   have hprodB := mul_le_mul
-    (gridWindowSum_shift_le hkappa_nn p r j 0 1 (Nat.zero_le _) le_rfl) hsB
+    (Calculus.CovariantDerivative.gridWindowSum_shift_le hkappa_nn p r j 0 1 (Nat.zero_le _) le_rfl) hsB
     (Finset.sum_nonneg fun q _ => hf (q + 1)) hK
   rw [mul_assoc] at hA hB ⊢
   exact grid_four_factor_bound_lg j A B _
@@ -458,7 +459,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
   induction j with
   | zero =>
       intro p r W x
-      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, gridWindowSum_zero,
+      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, Calculus.CovariantDerivative.gridWindowSum_zero,
         Nat.add_zero] using hkappa p r W x
   | succ j ih =>
       intro p r W x
@@ -508,7 +509,7 @@ theorem
       ∀ (Z : SmoothCcTensor g 0 s) (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
             ((iteratedCovGrad g 0 s j
-              (curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
+              (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
               x) ≤
           (4 : ℝ) ^ j * gridWindowSum kappa 0 s j *
             ∑ q ∈ Finset.range (j + 1),

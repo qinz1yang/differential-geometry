@@ -34,7 +34,7 @@ def hamiltonPerturbedCurvatureBlock
     hamiltonMetricCurvatureBlockPerturbation psi a b c d
 
 def hamiltonPerturbedMBlock
-    (clock : HarnackClock) (M : Idx -> Idx -> Real) (phi : Real) :
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (M : Idx -> Idx -> Real) (phi : Real) :
     Idx -> Idx -> Real :=
   by
     classical
@@ -52,7 +52,7 @@ private theorem metric_curvature_block_perturbation_abs_le
 
 omit [Fintype Idx] in
 private theorem perturbed_m_block_sub_abs_le
-    (clock : HarnackClock) (M : Idx -> Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (M : Idx -> Idx -> Real)
     (phi : Real) (hphi : 0 <= phi) (a b : Idx) :
     |hamiltonPerturbedMBlock clock M phi a b - M a b| <=
       phi / clock.elapsed := by
@@ -125,7 +125,7 @@ private theorem metric_curvature_block_perturbation_contraction
 
 private theorem diagonal_perturbation_quadratic
     [DecidableEq Idx]
-    (clock : HarnackClock) (phi : Real) (W : Idx -> Real) :
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (phi : Real) (W : Idx -> Real) :
     (∑ a, ∑ b,
       (phi / clock.elapsed) * (if a = b then 1 else 0) * W a * W b) =
       (phi / clock.elapsed) * (∑ a, (W a) ^ 2) := by
@@ -136,7 +136,7 @@ private theorem diagonal_perturbation_quadratic
   ring
 
 theorem hamiltonPerturbedBlockQuadratic_expand
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M : Idx -> Idx -> Real)
@@ -238,7 +238,7 @@ theorem hamiltonBlockSigmaSquare_perturbed_abs_sub_le
               (∑ a, ∑ b, (U a b) ^ 2) +
             (Fintype.card Idx : Real) ^ 2 *
               (∑ c, (W c) ^ 2)) := by
-    have h := DifferentialGeometry.Tensor0SBundle.abs_bilinear_sum_le
+    have h := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_bilinear_sum_le
       Pp Up W BP hBP (fun p c => hP p.1 p.2 c)
     rw [hUp, Fintype.card_prod] at h
     simp only [Nat.cast_mul] at h
@@ -254,7 +254,7 @@ theorem hamiltonBlockSigmaSquare_perturbed_abs_sub_le
       |∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * U c d| <=
         BK * (Fintype.card Idx : Real) ^ 2 *
           (∑ a, ∑ b, (U a b) ^ 2) := by
-    have h := DifferentialGeometry.Tensor0SBundle.abs_quadratic_sum_le
+    have h := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_quadratic_sum_le
       Kp Up BK hBK (fun p q => hK p.1 p.2 q.1 q.2)
     rw [hUp, Fintype.card_prod] at h
     simp only [Nat.cast_mul] at h
@@ -477,7 +477,7 @@ private theorem perturbation_jet_coefficient_le
   convert htotal using 1 <;> ring
 
 theorem hamiltonPerturbedBlock_heat_product_eq_exact
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M : Idx -> Idx -> Real)
@@ -545,7 +545,7 @@ theorem hamiltonPerturbedBlock_heat_product_eq_exact
 
 theorem hamiltonPerturbedBlock_heat_product_eq_j_add_sigma_square
     [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -654,7 +654,7 @@ theorem exists_hamiltonPerturbedBlock_control_constant
 
 theorem hamiltonPerturbedBlock_heat_product_ge
     [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -965,7 +965,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
   exact hfinal
 
 theorem hamiltonBlock_coefficient_bounds
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -1019,7 +1019,7 @@ theorem hamiltonBlock_coefficient_bounds
     intro a b
     rw [← hTrace a b]
     simpa only [N] using
-      DifferentialGeometry.Tensor0SBundle.abs_sum_le_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_sum_le_card_mul_of_bound
         (fun e : Idx => R e a b e) A0 (fun e => hRBound e a b e)
   have hP0 : forall a b c,
       |hamiltonPComponent nablaRic a b c| <= N * A1 := by
@@ -1034,7 +1034,7 @@ theorem hamiltonBlock_coefficient_bounds
         _ = ∑ e : Idx, nablaR e e c b a := (hContract c a b).symm
     rw [hP]
     simpa only [N] using
-      DifferentialGeometry.Tensor0SBundle.abs_sum_le_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_sum_le_card_mul_of_bound
         (fun e : Idx => nablaR e e c b a) A1
         (fun e => hNablaRBound e e c b a)
   have hDivP : forall a b,
@@ -1047,7 +1047,7 @@ theorem hamiltonBlock_coefficient_bounds
       exact (hDifferentiatedDiv e b a e).symm
     rw [hDiv]
     have hbound :=
-      DifferentialGeometry.Tensor0SBundle.abs_double_sum_le_card_mul_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_double_sum_le_card_mul_card_mul_of_bound
         (fun e c : Idx => nabla2R e c c b a e) A2
         (fun e c => hNabla2RBound e c c b a e)
     simpa only [N, pow_two] using hbound
@@ -1056,7 +1056,7 @@ theorem hamiltonBlock_coefficient_bounds
     intro a b
     unfold hamiltonCurvatureRicciComponent
     have hbound :=
-      DifferentialGeometry.Tensor0SBundle.abs_double_sum_le_card_mul_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_double_sum_le_card_mul_card_mul_of_bound
         (fun c d : Idx => R a c d b * Ric c d) (A0 * (N * A0)) (by
           intro c d
           rw [abs_mul]

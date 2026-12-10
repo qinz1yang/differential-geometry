@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -106,4 +106,4 @@ theorem affineFree_finite_unitPoleSet (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   obtain ⟨hnorm, a, ha, hfix⟩ := hv
   exact Set.mem_iUnion.mpr ⟨a, ha, hfix, hnorm⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -18,17 +18,16 @@ noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Analysis
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -63,7 +62,7 @@ theorem edge_cloud_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
               ‖fderiv ℝ (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)) a‖ ≤
                 egpGraphConst) ∧
             (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) a v‖) ∧
-            (∀ a, blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
+            (∀ a, DifferentialGeometry.Geometry.Metric.blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
               (egpModelGraph P.toLocalChartFamily P.zero i sgn c a) =
                 egpModelGraph P.toLocalChartFamily P.zero i sgn c a) ∧
             (∀ x ∈ ball i (100 * Δ * ρ i), |P.edge.coord i x| ≤ 8 * Δ →
@@ -86,29 +85,29 @@ theorem edge_cloud_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
                     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
                   (LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                     (P.edge.coord i p) : ℝ →ₗ[ℝ]
-                      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg) ∧
               (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
                 ‖(LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                     (P.edge.coord i p) : ℝ →ₗ[ℝ]
-                      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
               (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
                 1 / 2 ≤ ‖(LinearMap.range (fderiv ℝ
                     (egpModelGraph P.toLocalChartFamily P.zero i sgn c) (P.edge.coord i p) :
-                    ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+                    ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
                     ).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
                       (cgpProjMap P.toLocalChartFamily P.zero
                         (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
               (∀ k ∈ LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                   (P.edge.coord i p) : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                 ∃ w : TangentSpace 𝓘(ℝ, E3) q,
                   (LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                     (P.edge.coord i p) : ℝ →ₗ[ℝ]
-                      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w) = k)) ∧
             ∀ p ∈ ball i (100 * Δ * ρ i), |P.edge.coord i p| ≤ 7 * Δ →
@@ -123,8 +122,8 @@ theorem edge_cloud_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
                     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p)
                     (LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                       (P.edge.coord i p) : ℝ →ₗ[ℝ]
-                        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
-                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+                    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball (cgpProjMap P.toLocalChartFamily P.zero
                     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p) (Sg * ρ p' / Γ)) ≤
                 ENNReal.ofReal (Γ * (Sg * ρ p')) := by
@@ -185,11 +184,11 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
               edgeCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
-          (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ select : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
                 edgeCloudSet P.toLocalChartFamily 8,
               cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
@@ -200,38 +199,38 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
                   (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 8 ∩
                   ball x (Sg * ρ (select x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (Sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (Sg * ρ (select x)))) ∧
           ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
               edgeCloudSet P.toLocalChartFamily 7,
             ∃ (i : P.toLocalChartFamily.edge.finite_centres.toFinset)
-              (Tx : ℝ →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+              (Tx : ℝ →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
               plane x = LinearMap.range
-                (Tx : ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+                (Tx : ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
               ∀ q : X,
               cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
               (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
                 ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
                   (LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg) ∧
               (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
                 ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
               (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
                 1 / 2 ≤ ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
               ∀ k ∈ LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                 ∃ w : TangentSpace 𝓘(ℝ, E3) q,
                   (LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w) = k := by
   have h78 : (7 : ℝ) * Δ ≤ 8 * Δ :=
@@ -254,10 +253,10 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
   choose jx qx hjq using hW
   have hmem : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset, j.1 ∈ P.edge.centres :=
     fun j => (Set.Finite.mem_toFinset _).mp j.2
-  let Tx : (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) →
+  let Tx : (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) →
       x ∈ cgpProjMap P.toLocalChartFamily P.zero
         (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 7 →
-      (ℝ →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+      (ℝ →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun x hx => fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
       (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
       (P.edge.coord (jx x hx).1 (qx x hx))
@@ -266,18 +265,18 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
       LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
         (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
         (P.edge.coord (jx x hx).1 (qx x hx)) :
-          ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
+          ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
         LinearMap.range (Tx x hx : ℝ →ₗ[ℝ]
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun x hx => rfl
-  let plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+  let plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun x => if h : x ∈ cgpProjMap P.toLocalChartFamily P.zero
       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 7 then
-      LinearMap.range (Tx x h : ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) else ⊥
+      LinearMap.range (Tx x h : ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) else ⊥
   have hplane : ∀ x (hx : x ∈ cgpProjMap P.toLocalChartFamily P.zero
       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 7),
-      plane x = LinearMap.range (Tx x hx : ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
+      plane x = LinearMap.range (Tx x hx : ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
     intro x hx
     dsimp only [plane]
     exact dite_eq_left hx
@@ -285,7 +284,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
   · intro x hx
     rw [hplane x hx, ← hTx x hx]
     have hlow := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.1
-    refine DifferentialGeometry.Analysis.LinearMap.finrank_range_eq_one_of_norm_ge _ fun z => ?_
+    refine DifferentialGeometry.Analysis.LinearAlgebra.finrank_range_eq_one_of_norm_ge _ fun z => ?_
     have h := hlow (P.edge.coord (jx x hx).1 (qx x hx)) z
     rwa [Real.norm_eq_abs] at h
   · intro select hselect x hx
@@ -339,11 +338,11 @@ theorem exists_edge_cloud_plane_rank_one {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ 
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
               edgeCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
-          (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ select : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
                 edgeCloudSet P.toLocalChartFamily 8,
               cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
@@ -354,38 +353,38 @@ theorem exists_edge_cloud_plane_rank_one {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ 
                   (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 8 ∩
                   ball x (Sg * ρ (select x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (Sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (Sg * ρ (select x)))) ∧
           ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
               edgeCloudSet P.toLocalChartFamily 7,
             ∃ (i : P.toLocalChartFamily.edge.finite_centres.toFinset)
-              (Tx : ℝ →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+              (Tx : ℝ →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
               plane x = LinearMap.range
-                (Tx : ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+                (Tx : ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
               ∀ q : X,
               cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
               (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
                 ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
                   (LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg) ∧
               (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
                 ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
               (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
                 1 / 2 ≤ ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
               ∀ k ∈ LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                 ∃ w : TangentSpace 𝓘(ℝ, E3) q,
                   (LinearMap.range (Tx : ℝ →ₗ[ℝ]
-                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w) = k := egp07_row_C14_aux (Δ := Δ) (β₂ := β₂) (Γ := Γ) (Sg := Sg) (eg := eg) (hΔ := hΔ) (hβ₂ := hβ₂) (hβ₂1 := hβ₂1) (hΓ := hΓ) (hS := hS) (hSmin := hSmin) (heg := heg) (hemin := hemin)
 
@@ -411,9 +410,9 @@ theorem edge_coherence {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
-          ∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          ∀ select : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
                 edgeCloudSet P.toLocalChartFamily 8,
               cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)

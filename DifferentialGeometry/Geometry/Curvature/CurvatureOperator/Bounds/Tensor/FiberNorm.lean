@@ -6,34 +6,19 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.C
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (dualTensorFrameRS
-    dualTensorFrameS
-    exists_tangent_orthonormalBasisRS_with_norm_sum
-    fiberNormSqComponent
-    fiberNormSqComponent_add
-    fiberNormSqComponent_smul
-    fiberNormSqComponent_sum
-    fiberNormSqSummand
-    fiberNormSqSummand_eq_component_sq
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_sum_componentRS_sq
-    riemannianFiberNormSq_eq_sum_componentS_sq
-    riemannianFiberNormSq_nonneg
-    tensorRS_dualFrame_expansion
-    tensorS_dualFrame_expansion)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (dualTensorFrameRS dualTensorFrameS exists_tangent_orthonormalBasisRS_with_norm_sum riemannianFiberNormSq_eq_sum_componentRS_sq riemannianFiberNormSq_eq_sum_componentS_sq tensorRS_dualFrame_expansion tensorS_dualFrame_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqComponent_add fiberNormSqComponent_smul fiberNormSqComponent_sum fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -43,36 +28,36 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [BoundarylessManifold I M]
 
 private local instance clm1_ts (r s : ℕ) (x : M) :
-    TopologicalSpace (Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    TopologicalSpace (TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.topologicalSpace
 private local instance clm1_ca (r s : ℕ) (x : M) :
-    ContinuousAdd (Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    ContinuousAdd (TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.isTopologicalAddGroup.toContinuousAdd
 private local instance clm1_acm (r s : ℕ) (x : M) :
-    AddCommMonoid (Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    AddCommMonoid (TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.addCommMonoid
 private local instance clm1_mod (r s : ℕ) (x : M) :
-    Module ℝ (Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    Module ℝ (TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.module
 private local instance clm2_ts (r s : ℕ) (x : M) :
-    TopologicalSpace (TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    TopologicalSpace (TangentSpace I x →L[ℝ] TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.topologicalSpace
 private local instance clm2_ca (r s : ℕ) (x : M) :
-    ContinuousAdd (TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    ContinuousAdd (TangentSpace I x →L[ℝ] TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.isTopologicalAddGroup.toContinuousAdd
 private local instance clm2_acm (r s : ℕ) (x : M) :
-    AddCommMonoid (TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    AddCommMonoid (TangentSpace I x →L[ℝ] TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.addCommMonoid
 private local instance clm2_mod (r s : ℕ) (x : M) :
-    Module ℝ (TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x →L[ℝ]
-      Tensor0SBundle.TensorRSSpace r s I x) :=
+    Module ℝ (TangentSpace I x →L[ℝ] TensorField.TensorRSSpace r s I x →L[ℝ]
+      TensorField.TensorRSSpace r s I x) :=
   ContinuousLinearMap.module
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -253,7 +238,7 @@ lemma riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame_rs
                   (riemannOp (tensorCov (I := I) g r s) x (e i) (e j) T) n e K J from by
             refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
             exact hrepr (riemannOp (tensorCov (I := I) g r s) x (e i) (e j) T)]
-          exact sum_sum_sum_sum_comm (fun (K : Fin r → Fin n) (J : Fin s → Fin n)
+          exact CovariantTwoTensor.sum_sum_sum_sum_comm (fun (K : Fin r → Fin n) (J : Fin s → Fin n)
             (i : Fin n) (j : Fin n) =>
             fiberNormSqSummand (I := I) (M := M) g x r s
               (riemannOp (tensorCov (I := I) g r s) x (e i) (e j) T) n e K J)
@@ -331,7 +316,7 @@ lemma sum_riemannianFiberNormSq_riemannOpS_le_Cx
   have hParseval : (∑ J : Fin s → Fin n, cT J ^ 2) = F T :=
     (riemannianFiberNormSq_eq_sum_componentS_sq
       (I := I) (M := M) g x s e hrepr T K₀).symm
-  have h := sum_sum_sq_apply_le_mul_sum_sq_of_expand F L hF R hT hParseval
+  have h := Analysis.sum_sum_sq_apply_le_mul_sum_sq_of_expand F L hF R hT hParseval
   change (∑ i : Fin n, ∑ j : Fin n, F (R i j T)) ≤
     (∑ i : Fin n, ∑ j : Fin n, ∑ J : Fin s → Fin n, F (R i j (d J))) * F T
   exact h
@@ -386,7 +371,7 @@ lemma sum_riemannianFiberNormSq_riemannOpRS_le_Cx
   have hParseval : (∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n, cT K J ^ 2) = F T :=
     (riemannianFiberNormSq_eq_sum_componentRS_sq
       (I := I) (M := M) g x r s e hrepr T).symm
-  have h := sum_sum_sq_apply_le_mul_sum_sum_sq_of_expand F L hF R hT hParseval
+  have h := Analysis.sum_sum_sq_apply_le_mul_sum_sum_sq_of_expand F L hF R hT hParseval
   change (∑ i : Fin n, ∑ j : Fin n, F (R i j T)) ≤
     (∑ i : Fin n, ∑ j : Fin n, ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
       F (R i j (d K J))) * F T
@@ -457,8 +442,8 @@ theorem exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le
   exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le_rs
     (I := I) (M := M) g 0 s x
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor
 
 end

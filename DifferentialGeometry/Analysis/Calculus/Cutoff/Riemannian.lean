@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -21,43 +21,43 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem cutoff_clamp_mfderiv_bound
     (g : SmoothRiemannianMetric I M) {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) ∞ h)
     {B : ℝ}
     (hb : ∀ x (v : TangentSpace I x),
       |(show ℝ from mfderiv I 𝓘(ℝ) h x v)| ≤ B * Real.sqrt (g.inner x v v))
     (x : M) (v : TangentSpace I x) :
-    |(show ℝ from mfderiv I 𝓘(ℝ) (fun y => Analysis.CutoffProfile.value (5 / 2 - 2 * h y)) x v)| ≤
-      2 * Analysis.CutoffProfile.derivBound * B * Real.sqrt (g.inner x v v) := by
-  let φ : ℝ → ℝ := fun s => Analysis.CutoffProfile.value (5 / 2 - 2 * s)
+    |(show ℝ from mfderiv I 𝓘(ℝ) (fun y => Calculus.Cutoff.Profile.value (5 / 2 - 2 * h y)) x v)| ≤
+      2 * Calculus.Cutoff.Profile.derivBound * B * Real.sqrt (g.inner x v v) := by
+  let φ : ℝ → ℝ := fun s => Calculus.Cutoff.Profile.value (5 / 2 - 2 * s)
   have hφ (s : ℝ) : HasDerivAt φ
-      (deriv Analysis.CutoffProfile.value (5 / 2 - 2 * s) * (-2)) s := by
+      (deriv Calculus.Cutoff.Profile.value (5 / 2 - 2 * s) * (-2)) s := by
     have hlin : HasDerivAt (fun y : ℝ => 5 / 2 - 2 * y) (-2) s := by
       convert (hasDerivAt_const s (5 / 2)).sub ((hasDerivAt_id s).const_mul 2) using 1 <;> first | rfl | norm_num
-    exact ((Analysis.CutoffProfile.contDiff.differentiable (by simp) _).hasDerivAt).comp s hlin
+    exact ((Calculus.Cutoff.Profile.contDiff.differentiable (by simp) _).hasDerivAt).comp s hlin
   have hchain := mfderiv_comp x (hφ (h x)).hasFDerivAt.hasMFDerivAt.mdifferentiableAt
     (hh.mdifferentiable (by simp) x)
-  have heq : (show ℝ from mfderiv I 𝓘(ℝ) (fun y => Analysis.CutoffProfile.value (5 / 2 - 2 * h y)) x v) =
-      (deriv Analysis.CutoffProfile.value (5 / 2 - 2 * h x) * (-2)) *
+  have heq : (show ℝ from mfderiv I 𝓘(ℝ) (fun y => Calculus.Cutoff.Profile.value (5 / 2 - 2 * h y)) x v) =
+      (deriv Calculus.Cutoff.Profile.value (5 / 2 - 2 * h x) * (-2)) *
         (show ℝ from mfderiv I 𝓘(ℝ) h x v) := by
     change (show ℝ from mfderiv I 𝓘(ℝ) (φ ∘ h) x v) = _
     rw [hchain, mfderiv_eq_fderiv, (hφ (h x)).hasFDerivAt.fderiv]
     change (show ℝ from mfderiv I 𝓘(ℝ) h x v) *
-      (deriv Analysis.CutoffProfile.value (5 / 2 - 2 * h x) * (-2)) = _
+      (deriv Calculus.Cutoff.Profile.value (5 / 2 - 2 * h x) * (-2)) = _
     exact mul_comm _ _
   rw [heq, abs_mul, abs_mul]
-  have hd := Analysis.CutoffProfile.abs_deriv_le_derivBound (5 / 2 - 2 * h x)
+  have hd := Calculus.Cutoff.Profile.abs_deriv_le_derivBound (5 / 2 - 2 * h x)
   calc
-    _ ≤ (Analysis.CutoffProfile.derivBound * |(-2 : ℝ)|) *
+    _ ≤ (Calculus.Cutoff.Profile.derivBound * |(-2 : ℝ)|) *
         (B * Real.sqrt (g.inner x v v)) :=
       mul_le_mul (mul_le_mul_of_nonneg_right hd (abs_nonneg _)) (hb x v)
-        (abs_nonneg _) (mul_nonneg Analysis.CutoffProfile.derivBound_nonneg (abs_nonneg _))
+        (abs_nonneg _) (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg (abs_nonneg _))
     _ = _ := by norm_num; ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_distance_cutoff
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g) (o : M) :
     ∃ C : ℝ≥0, ∀ a : ℝ≥0, 0 < a → ∃ χ : M → ℝ,
@@ -67,45 +67,45 @@ theorem exists_contMDiff_distance_cutoff
       (∀ x, 2 ≤ (a : ℝ≥0∞) * riemannianEDistOf g o x → χ x = 0) ∧
       ∀ x (v : TangentSpace I x),
         |(show ℝ from mfderiv I 𝓘(ℝ) χ x v)| ≤ C * a * Real.sqrt (g.inner x v v) := by
-  let D : ℝ≥0 := ⟨Analysis.CutoffProfile.derivBound, Analysis.CutoffProfile.derivBound_nonneg⟩
+  let D : ℝ≥0 := ⟨Calculus.Cutoff.Profile.derivBound, Calculus.Cutoff.Profile.derivBound_nonneg⟩
   refine ⟨2 * D * (D + 1), fun a ha => ?_⟩
-  let f : M → ℝ := fun x => Analysis.CutoffProfile.evalue
+  let f : M → ℝ := fun x => Calculus.Cutoff.Profile.evalue
     ((a : ℝ≥0∞) * riemannianEDistOf g o x)
-  have hfc : HasCompactSupport f := hasCompactSupport_distance_cutoff g hg o ha
+  have hfc : HasCompactSupport f := DifferentialGeometry.Geometry.Comparison.hasCompactSupport_distance_cutoff g hg o ha
   have hf : ∀ x y, edist (f x) (f y) ≤ ((D * a : ℝ≥0) : ℝ≥0∞) * riemannianEDistOf g x y := by
     let : LocallyCompactSpace M := _root_.Manifold.locallyCompact_of_finiteDimensional (M := M) I
     let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
     let : PseudoEMetricSpace M := .ofRiemannianMetric I M
-    exact Analysis.CutoffProfile.lipschitzWith_edist a o
+    exact Calculus.Cutoff.Profile.lipschitzWith_edist a o
   let ε : ℝ := min (1 / 4) (a : ℝ)
   have hε : 0 < ε := lt_min (by norm_num) ha
-  obtain ⟨h, hh, _, _, herr, hbound⟩ := exists_contMDiff_approximation_of_lipschitz_hasCompactSupport
+  obtain ⟨h, hh, _, _, herr, hbound⟩ := Calculus.Manifold.exists_contMDiff_approximation_of_lipschitz_hasCompactSupport
     g hf hfc isOpen_univ (subset_univ _) hε
-  let χ : M → ℝ := fun x => Analysis.CutoffProfile.value (5 / 2 - 2 * h x)
+  let χ : M → ℝ := fun x => Calculus.Cutoff.Profile.value (5 / 2 - 2 * h x)
   have hχs : ContMDiff I 𝓘(ℝ) ∞ χ :=
-    Analysis.CutoffProfile.contDiff.contMDiff.comp (contMDiff_const.sub (contMDiff_const.mul hh))
+    Calculus.Cutoff.Profile.contDiff.contMDiff.comp (contMDiff_const.sub (contMDiff_const.mul hh))
   have hχzero (x : M) (hx : f x = 0) : χ x = 0 := by
     have he : h x < 1 / 4 := by
       have := (abs_lt.mp (herr x)).2
       rw [hx, sub_zero] at this
       exact this.trans_le (min_le_left _ _)
-    exact Analysis.CutoffProfile.zero_of_two_le (by linarith)
+    exact Calculus.Cutoff.Profile.zero_of_two_le (by linarith)
   have hsupp : tsupport χ ⊆ tsupport f :=
     closure_mono (fun x hx hfzero => hx (hχzero x hfzero))
   refine ⟨χ, hχs, hfc.of_isClosed_subset (isClosed_tsupport _) hsupp,
-    fun x => Analysis.CutoffProfile.mem_Icc _, ?_, ?_, ?_⟩
+    fun x => Calculus.Cutoff.Profile.mem_Icc _, ?_, ?_, ?_⟩
   · intro x hx
-    have hone : f x = 1 := Analysis.CutoffProfile.evalue_one_of_le hx
+    have hone : f x = 1 := Calculus.Cutoff.Profile.evalue_one_of_le hx
     have he : 3 / 4 < h x := by
       have := (abs_lt.mp (herr x)).1
       have hεle : ε ≤ 1 / 4 := min_le_left _ _
       rw [hone] at this
       linarith
-    exact Analysis.CutoffProfile.one_of_le_one (by linarith)
+    exact Calculus.Cutoff.Profile.one_of_le_one (by linarith)
   · intro x hx
-    exact hχzero x (Analysis.CutoffProfile.evalue_zero_of_ge hx)
+    exact hχzero x (Calculus.Cutoff.Profile.evalue_zero_of_ge hx)
   · intro x v
     have hb := cutoff_clamp_mfderiv_bound g hh (B := (D + 1) * a)
       (fun y w => (hbound y w).trans (mul_le_mul_of_nonneg_right
@@ -118,8 +118,8 @@ theorem exists_contMDiff_distance_cutoff
       2 * (D : ℝ) * ((D + 1) * a) * Real.sqrt (g.inner x v v)
     ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_distance_cutoff_sequence [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g) (o : M) :
     ∃ C : ℝ≥0, ∃ χ : ℕ → C^∞⟮I, M; ℝ⟯,
@@ -179,7 +179,7 @@ theorem exists_contMDiff_distance_cutoff_sequence [PreconnectedSpace M]
             mul_le_mul_right hnext.le _
           _ = _ := by rw [← mul_assoc, heq]
       have hdist : Continuous (fun y => (a n : ℝ≥0∞) * riemannianEDistOf g o y) :=
-        (ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp (continuous_riemannianEDist g o)
+        (ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g o)
       have hzero : χ n =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
         filter_upwards [hdist.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hlarge)] with y hy
         exact hχzero n y hy.le
@@ -192,4 +192,4 @@ theorem exists_contMDiff_distance_cutoff_sequence [PreconnectedSpace M]
       rw [abs_zero]
       exact mul_nonneg (mul_nonneg C.coe_nonneg (hχrange (n + 1) x).1) (Real.sqrt_nonneg _)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Analysis.Calculus.Cutoff

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X Z : Type*} [MetricSpace X] [MetricSpace Z] {k : ℕ}
 
@@ -160,4 +160,4 @@ theorem lineCoordinate_eq_euclidean_coordinate_of_aligned_isometry
   unfold lineCoordinate
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

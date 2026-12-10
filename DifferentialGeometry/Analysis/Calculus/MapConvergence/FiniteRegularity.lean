@@ -10,7 +10,7 @@ noncomputable section
 open Filter Topology Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section
 
@@ -58,4 +58,4 @@ theorem finite_fderiv_convergence
 
 end
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

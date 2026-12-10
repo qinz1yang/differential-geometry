@@ -9,12 +9,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (reLower reLowerPair)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RSTensor
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,19 +33,19 @@ theorem sdecRem_eq_sub_divergence
       TangentSpace I x) :
     sdecRem (I := I) g₁ g₂ P b R₀ Rm2dot =
       lowOfComp (I := I) g₁ b R₀ + gapDot (I := I) g₁ g₂ Rm2dot -
-        covDiv0SField (I := I) g₁
-          (reLower (I := I) g₂ g₁ (metricNabla0S (I := I) g₁ P) -
-            metricNabla0S (I := I) g₁ P) x := by
+        DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) g₁
+          (reLower (I := I) g₂ g₁ (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P) -
+            DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P) x := by
   have h := congrArg (fun F => F x)
     (covariant_divergence_relowering_defect (I := I) g₁ g₂ P)
-  change covDiv0SField (I := I) g₁
-      (reLower (I := I) g₂ g₁ (metricNabla0S (I := I) g₁ P) -
-        metricNabla0S (I := I) g₁ P) x =
-    (reLower (I := I) g₂ g₁ (roughLap0SField (I := I) g₁ P) -
-      roughLap0SField (I := I) g₁ P) x +
+  change DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) g₁
+      (reLower (I := I) g₂ g₁ (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P) -
+        DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P) x =
+    (reLower (I := I) g₂ g₁ (DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) g₁ P) -
+      DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) g₁ P) x +
     metricTraceFirstTwoField (I := I) g₁
-      (reLowerPair (I := I) g₁ (metricNabla0S (I := I) g₁ P)
-        (lapDiffFlux (I := I) g₁ g₂ (metricTensorField (I := I) g₂))) x at h
+      (reLowerPair (I := I) g₁ (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P)
+        (lapDiffFlux (I := I) g₁ g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₂))) x at h
   rw [sdecRem, h]
   abel
 
@@ -56,14 +56,14 @@ theorem covDiv_sdecFlux_add_sdecRem_eq
     (R₀ : Idx → Idx → Idx → Idx → ℝ)
     (Rm2dot : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
       TangentSpace I x) :
-    covDiv0SField (I := I) g₁ (sdecFlux (I := I) g₁ g₂ Tf₂ P) x +
+    DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) g₁ (sdecFlux (I := I) g₁ g₂ Tf₂ P) x +
         sdecRem (I := I) g₁ g₂ P b R₀ Rm2dot =
-      covDiv0SField (I := I) g₁
+      DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) g₁
         (sdecFlux (I := I) g₁ g₂ Tf₂ P -
-          (reLower (I := I) g₂ g₁ (metricNabla0S (I := I) g₁ P) -
-            metricNabla0S (I := I) g₁ P)) x +
+          (reLower (I := I) g₂ g₁ (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P) -
+            DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) g₁ P)) x +
         lowOfComp (I := I) g₁ b R₀ + gapDot (I := I) g₁ g₂ Rm2dot := by
-  simp only [sdecRem_eq_sub_divergence, covDiv0SField_sub,
+  simp only [sdecRem_eq_sub_divergence, DifferentialGeometry.Geometry.Operator.covDiv0SField_sub,
     ContMDiffSection.coe_sub, Pi.sub_apply]
   abel
 

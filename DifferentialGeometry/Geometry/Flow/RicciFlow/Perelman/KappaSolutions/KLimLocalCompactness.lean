@@ -56,12 +56,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal BigOperators
 
@@ -76,7 +75,7 @@ private local instance klimLocalBorelE : BorelSpace E := ⟨rfl⟩
 
 section OneFlow
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance klimLocalTopology : TopologicalSpace F.M := F.topology
 local instance klimLocalCharted : ChartedSpace H F.M := F.charted
@@ -123,8 +122,8 @@ theorem KLim.terminal_smallBall_volume_three (hK : KLim kappa F)
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3)
     (hquarter : ∀ z : F.M,
@@ -135,7 +134,7 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     (herror : ∀ a : ℝ, 0 ≤ a → a ≤ R →
       gronwallBound 0 (max (Real.sqrt (Module.finrank ℝ E : ℝ) * 7 * a ^ 2) 1)
         (Real.sqrt (Module.finrank ℝ E : ℝ) * 7 * a ^ 2) 1 ≤ 1 / 4) :
-    HasInjRadiusAt (I := I) (F.atTime (I := I) 0) F.basepoint
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (F.atTime (I := I) 0) F.basepoint
       (selectedCGTInjRadius E kappa R) := by
   have hη : 0 < selectedCGTInjRadius E kappa R :=
     selectedCGTInjRadius_pos (E := E) hK.kappa_pos hR
@@ -156,7 +155,7 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     Y.riemBundle_cont (I := I)
   let _ : EMetricSpace Y.M := Y.emetricSpace (I := I)
   have : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let _ : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let _ : CompleteSpace Y.M := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let _ : ConnectedSpace Y.M := hK.connected
   let hEnorm : IsMetricNorm (I := I) Y.metric := by
     intro y v
@@ -166,7 +165,7 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     F.S.metric 0
   have hRm : ∀ y : Y.M,
       riemannianEDist I Y.basepoint y < ENNReal.ofReal (1 / 4) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) Y.metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) Y.metric y 4
         (metricRm04At (I := I) Y.metric y)) ≤ 7 := by
     intro y hy
     have hyOf : @riemannianEDistOf E _ _ H _ I Y.M
@@ -179,10 +178,10 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
       ENNReal.ofReal (1 / 4) at hyOf
     have hsq := KLim.rmNormSq_le_of_terminal_scalar_le F hK hdim le_rfl y
       (hquarter y hyOf)
-    change Tensor0SBundle.normSq0S (I := I) g y 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04 (I := I) g y) ≤ 3 * 2 ^ 2 at hsq
     rw [metricRm04_apply] at hsq
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04At (I := I) g y)) ≤ 7
     apply Real.sqrt_le_iff.mpr
     exact ⟨by norm_num, hsq.trans (by norm_num)⟩
@@ -222,7 +221,7 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
           ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [hdim,
       riemannianEDistOf_eq_riemannianEDist (I := I) Y.metric hEnorm] using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball (I := I) Y.metric hEnorm Y.basepoint
+  have hcgt := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball (I := I) Y.metric hEnorm Y.basepoint
     (K := 7) (ρ := (1 / 4 : ℝ)) (R := R)
     (by norm_num) hR hRQuarter hRpi hRm herror
     (r₀ := R / 8) (s := R / 8) hs hs (by linarith) (by linarith)
@@ -299,7 +298,7 @@ theorem eventually_klim_three_rmNormSq_bound
   exact hbound
 
 theorem exists_klim_three_ancient_limit
-    (hD : X.D = ancientTimeInterval)
+    (hD : X.D = DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hK : ∀ i, KLim kappa (X.term i)) (hdim : Module.finrank ℝ E = 3)
     (r : ℕ → ℝ) (hlarge : ∀ i, 1 / 4 < r i)
     (hlocal : ∀ i,
@@ -315,22 +314,22 @@ theorem exists_klim_three_ancient_limit
       ∃ Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi,
         (let _ : TopologicalSpace L.M := L.topology
          ConnectedSpace L.M) ∧
-        (∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+        (∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
         ∀ t ∈ X.D.carrier,
-          ∃ C : MetricConvergenceData (I := I)
+          ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I)
               (Phi.atTime (X := X) (L := L) (phi := phi) t),
-            (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+            (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
               (I := I) (Phi.atTime (X := X) (L := L) (phi := phi) t) k) ∧
             (∀ k,
               let D := C.domain k
               let _ : TopologicalSpace
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := X) (L := L) (phi := phi) t) k) := D.topology
               let _ : ChartedSpace H
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := X) (L := L) (phi := phi) t) k) := D.charted
               let _ : IsManifold I ∞
-                (MetricSourceDomain (I := I)
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I)
                   (Phi.atTime (X := X) (L := L) (phi := phi) t) k) := D.smooth
               D.referenceMetric = D.limitMetric) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩

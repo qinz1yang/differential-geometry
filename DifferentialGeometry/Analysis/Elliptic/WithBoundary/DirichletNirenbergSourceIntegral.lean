@@ -10,7 +10,7 @@ noncomputable section
 open Filter MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 section
 
@@ -72,8 +72,7 @@ open _root_.Manifold Set Metric
 open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Sobolev (diffQuot)
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -85,7 +84,7 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-open DifferentialGeometry.Integral.DivergenceTheorem (scalarOnE_contDiffOn)
+open DifferentialGeometry.Geometry.Coordinates.Fields (scalarOnE_contDiffOn)
 
 theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -102,7 +101,7 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     |∫ z in Ω, f z * H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom v)) (x z)| ≤
       ε * (∫ z, (η z * diffQuot k h (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k v) z)^2) +
-      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ z in Ω, (f z)^2) +
+      (2 * ε)⁻¹ * (Regularity.SmoothScalar.phiSupBound φ)^2 * (∫ z in Ω, (f z)^2) +
       4 * ε * N^2 * (∫ z in tsupport η, (diffQuot k h U z)^2) := by
   intro x U
   let P := fun z => φ (x z)
@@ -114,14 +113,14 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     rw [← hyz, ContinuousLinearEquiv.symm_apply_apply]
     exact interior_subset hy
   have hfP : MemLp (fun z => f z * P z) 2 (volume.restrict Ω) := by
-    apply hf.of_le_mul (c := phiSupBound φ)
+    apply hf.of_le_mul (c := Regularity.SmoothScalar.phiSupBound φ)
       (hf.aestronglyMeasurable.mul (hP.aestronglyMeasurable hΩ.measurableSet))
     filter_upwards with z
-    change ‖f z * P z‖ ≤ phiSupBound φ * ‖f z‖
+    change ‖f z * P z‖ ≤ Regularity.SmoothScalar.phiSupBound φ * ‖f z‖
     rw [norm_mul, mul_comm, Real.norm_eq_abs (P z)]
-    exact mul_le_mul_of_nonneg_right (abs_phi_le_phiSupBound φ (x z)) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (Regularity.SmoothScalar.abs_phi_le_phiSupBound φ (x z)) (norm_nonneg _)
   have hsquare : (∫ z in Ω, (f z * P z)^2) ≤
-      (phiSupBound φ)^2 * ∫ z in Ω, (f z)^2 := by
+      (Regularity.SmoothScalar.phiSupBound φ)^2 * ∫ z in Ω, (f z)^2 := by
     rw [← integral_const_mul]
     apply integral_mono_ae hfP.integrable_sq (hf.integrable_sq.const_mul _)
     filter_upwards with z
@@ -129,8 +128,8 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     apply mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
     calc
       (P z)^2 = |P z|^2 := (sq_abs _).symm
-      _ ≤ (phiSupBound φ)^2 :=
-        pow_le_pow_left₀ (abs_nonneg _) (abs_phi_le_phiSupBound φ (x z)) 2
+      _ ≤ (Regularity.SmoothScalar.phiSupBound φ)^2 :=
+        pow_le_pow_left₀ (abs_nonneg _) (Regularity.SmoothScalar.abs_phi_le_phiSupBound φ (x z)) 2
   have heq : (∫ z in Ω, f z * H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom v)) (x z)) =
       ∫ z in Ω, (f z * P z) * H1ComplDirichletToLp q
@@ -138,10 +137,10 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     rw [H1ComplDirichletToLp_smoothMulH1ComplDirichlet]
     apply integral_congr_ae
     filter_upwards [ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) (smoothMulLp_apply_coeFn q φ
+      (hΩs.trans (image_mono interior_subset)) (Regularity.SmoothScalar.smoothMulLp_apply_coeFn q φ
         (H1ComplDirichletToLp q
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom v)))] with z hz
-    change smoothMulLp q φ _ (x z) = _ at hz
+    change Regularity.SmoothScalar.smoothMulLp q φ _ (x z) = _ at hz
     rw [hz]
     exact (mul_assoc _ _ _).symm
   rw [heq]
@@ -233,7 +232,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) (x z)) ∂μ| ≤
       ε * (∫ t, ζ t * (∫ z, (η z * diffQuot k h
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
-      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+      (2 * ε)⁻¹ * (Regularity.SmoothScalar.phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
       4 * ε * N^2 * (∫ t, ζ t * (∫ z in tsupport η, (diffQuot k h (U t) z)^2) ∂μ) := by
   intro x U
   let L := (smoothMulH1ComplDirichlet q φ).comp
@@ -246,7 +245,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
   have hB := integrable_integral_sq_diffQuot_chartInverse_on q α hΩ hΩc hΩs
     (isClosed_tsupport η).measurableSet k h hroom (Lp.memLp v)
   apply (integrable_mul_and_abs_integral_le_of_bound ε
-    ((2 * ε)⁻¹ * (phiSupBound φ)^2) (4 * ε * N^2)
+    ((2 * ε)⁻¹ * (Regularity.SmoothScalar.phiSupBound φ)^2) (4 * ε * N^2)
     hS.aestronglyMeasurable hA hF hB ?_ hζ hζpos).2
   filter_upwards [(Lp.memLp f).prodMk_left (by norm_num)] with t ht
   exact abs_integral_mul_smoothMul_dirichletNirenbergTest_le q α hΩ hΩc hΩs
@@ -258,11 +257,11 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le_of_mul
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) = 1)
     (v : Lp (H1ComplDirichlet q) 2 μ)
-    (f : Lp (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) 2 μ)
+    (f : Lp (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) 2 μ)
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     (hηb : ∀ x, |η x| ≤ 1) (k : Fin (Module.finrank ℝ EuN)) {N : ℝ}
     (hηd : ∀ x, |fderiv ℝ η x (EuclideanSpace.single k 1)| ≤ N)
@@ -272,7 +271,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le_of_mul
     let U := fun t z => H1ComplDirichletToLp q (v t) (x z)
     |∫ t, ζ t * (∫ y, f t y * H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) y
-        ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) ∂μ| ≤
+        ∂Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q) ∂μ| ≤
       ε * (∫ t, ζ t * (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
       (2 * ε)⁻¹ * (∫ t, ζ t * (∫ z in Ω, (f t (x z))^2) ∂μ) +
@@ -282,7 +281,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le_of_mul
   let L := (H1ComplDirichletToLp q).comp ((smoothMulH1ComplDirichlet q φ).comp
     (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom))
   have hS : Integrable (fun t => ∫ y, f t y * L (v t) y
-      ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) μ := by
+      ∂Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q) μ := by
     have hi := L2.integrable_inner (𝕜 := ℝ) f (L.compLpL 2 μ v)
     apply hi.congr
     filter_upwards [L.coeFn_compLpL v] with t ht
@@ -312,4 +311,4 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le_of_mul
     abs_integral_mul_smoothMul_dirichletNirenbergTest_le_of_mul_chartDensity
       q α hΩ hΩc hΩs φ hφ (f t) (v t) hη hηc hηb k hηd hε h hroom
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

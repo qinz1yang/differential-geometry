@@ -17,11 +17,8 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,12 +26,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-namespace CurveMap
 
-def ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
+
+def ricciTangent (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
   G.ricciAt t (c.lift x t) (vec2 (c.unitTangent G.metric x t) (c.unitTangent G.metric x t))
 
-def q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
+def q (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
   c.curvatureSq G.metric x t + c.ricciTangent G x t
 
 def normalCurvatureDerivative (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) :
@@ -45,8 +42,8 @@ def regularizedCurvature (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I 
     (ε x t : ℝ) : ℝ := Real.sqrt (c.curvatureSq g x t + ε ^ 2)
 
 
-end CurveMap
 
-variable {D : RealTimeInterval} {a b s u : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

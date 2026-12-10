@@ -11,8 +11,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.NearIdentity
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -49,7 +49,7 @@ theorem hlocOn_of_chartNeumann {F : M → N} {U : Set M} (n : ℕ) (hn : 1 ≤ n
   have hne : ((n : ℕ∞) : WithTop ℕ∞) ≠ ∞ := by exact_mod_cast (ENat.natCast_ne_top n)
   have : IsManifold I ((n : ℕ∞) : WithTop ℕ∞) M := IsManifold.of_le hle
   have : IsManifold I ((n : ℕ∞) : WithTop ℕ∞) N := IsManifold.of_le hle
-  exact Coordinates.contMDiffOn_isLocalDiffeomorphOn (by exact_mod_cast hn) hne hU hf
+  exact InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn (by exact_mod_cast hn) hne hU hf
     (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
 
 omit [CompleteSpace E] [MetricSpace M]
@@ -88,7 +88,7 @@ theorem hlocOn_of_chartNeumann_infty {F : M → N} {U : Set M} (hU : IsOpen U)
     (hneu : ∀ y ∈ U, ‖ContinuousLinearMap.id ℝ E -
         fderiv ℝ (writtenInExtChartAt I I y F) (extChartAt I y y)‖ < 1) :
     IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F U :=
-  Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
+  InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
     (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
 
 theorem hlocHinj_of_chartNeumann
@@ -111,16 +111,16 @@ theorem hlocHinj_of_chartNeumann
         fderiv ℝ (writtenInExtChartAt I₀ I₀ x₀ F) z‖ ≤ ε) :
     IsLocalDiffeomorphOn I₀ I₀ (∞ : WithTop ℕ∞) F U ∧ Set.InjOn F U := by
   have hloc : IsLocalDiffeomorphOn I₀ I₀ (∞ : WithTop ℕ∞) F U :=
-    Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
+    InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
       (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
   have hdiff : ∀ z ∈ (extChartAt I₀ x₀) '' U,
       DifferentiableAt ℝ (writtenInExtChartAt I₀ I₀ x₀ F) z :=
     chartRep_differentiableAt (I := I₀) (F := F) (U := U) x₀ hU hUsub hf hFsub
   have hinjChart : Set.InjOn (writtenInExtChartAt I₀ I₀ x₀ F)
       ((extChartAt I₀ x₀) '' U) :=
-    Coordinates.injOn_of_fderiv_near_id hconv hε hdiff hneu₀
-  exact ⟨hloc, Coordinates.injOn_of_writtenInExtChart (I := I₀) (J := I₀)
+    InverseFunctionTheorem.injOn_of_fderiv_near_id hconv hε hdiff hneu₀
+  exact ⟨hloc, InverseFunctionTheorem.injOn_of_writtenInExtChart (I := I₀) (J := I₀)
     x₀ hUsub hinjChart⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.NearIdentity

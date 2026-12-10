@@ -9,7 +9,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
@@ -21,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -104,7 +103,7 @@ omit hT2 hCompact hConnected hBoundary [FiniteDimensional ℝ E] [CompleteSpace 
   [SigmaCompactSpace Q] in
 theorem exists_ramp_with_not_immersed_projection (g : SmoothRiemannianMetric I Q) {lambda : ℝ}
     (hlambda : 0 < lambda) (q : Q) :
-    ∃ c : ProductCurve Q,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.SmoothOn (I := I) (univ : Set ℝ) ∧ c.IsRampOn (fun _ : ℝ => g) lambda (univ : Set ℝ) ∧
         c.degree = 1 ∧ ¬ c.projection.ImmersedOn (I := I) (univ : Set ℝ) :=
   ⟨_, initialRamp_constantLoop_rampData (I := I) g hlambda q⟩
@@ -124,7 +123,7 @@ theorem rfs_finite_good_windows_of_length_evolution_and_slice_regularity
       let r := min r₀ (min (ell / 2) (delta ^ 2 / threshold))
       let d := delta * r ^ 2
       d < b - a →
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →

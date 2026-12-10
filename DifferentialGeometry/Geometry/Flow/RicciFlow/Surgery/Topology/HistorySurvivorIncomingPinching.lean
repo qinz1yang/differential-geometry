@@ -23,13 +23,14 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
   (K : Set G.terminalRegularOpen)
-  (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+  (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (H.backwardSurvivorIncomingFootprint first last hle G K))
   (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
     ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -53,9 +54,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
         (Phi (metricScalarAt (gflow t) x)) := by
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    exact DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorIncomingMetric first last hle G L t)
+    exact DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorIncomingMetric first last hle G L t)
       (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
-      (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric (L.extendedMetric t)
+      (DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_localPullMetric (L.extendedMetric t)
         (H.backwardSurvivorIncomingMap first last hle G)
         (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) Phi
         (L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
@@ -75,13 +76,13 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
       refine ⟨H.activeStage_time_le tH, ?_⟩
       exact (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le
     rw [hslabs j hf hl t htj]
-    exact DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
+    exact DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen
       ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
         (H.backwardSurvivorIncomingDomain first last hle G))
       (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
-      (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorSlabMetric first last hle j hf hl t)
+      (DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorSlabMetric first last hle j hf hl t)
         (H.backwardSurvivorIncomingDomain first last hle G) Phi
-        (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric ((H.event j).terminal.extendedMetric t)
+        (DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_localPullMetric ((H.event j).terminal.extendedMetric t)
           (H.backwardSurvivorTerminalMap first last hle j hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl) Phi
           ((H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
@@ -94,19 +95,19 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     [TopologicalSpace M] [ChartedSpace J M] [IsManifold I ∞ M] [T2Space M]
     {Q θ : ℝ} (hQ : 0 < Q) (hstart : H.time first ≤ s - θ / Q)
     (f : M → H.backwardSurvivorIncomingFootprint first last hle G K)
-    (hf : IsLocalDiffeomorph I ThreeModel ∞ f)
-    (S : SolutionFamily (I := I) (M := M))
+    (hf : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hmetric : ∀ v ∈ Icc (-θ) 0,
       S.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
-  let U0 : SolutionFamily (I := ThreeModel)
+  let U0 : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) :=
     { metric := gflow }
   have hU0 : Perelman.PhiAlmostNonnegative U0 (Icc (H.time first) s) Phi := by
     intro v hv x
     exact H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
       first last hle G L K gflow hslabs hlast hPhi hpinch hpinchFinal hv x
-  let U : SolutionFamily (I := ThreeModel)
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) :=
     { metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
@@ -121,4 +122,4 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
   rw [hmetric v hv]
   exact hp v hv x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

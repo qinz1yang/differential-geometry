@@ -12,13 +12,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantM
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.TranslatedCusps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful Busemann HorosphereProjection
-open BoundaryStabilizer OrbifoldThinRegions CuspCrossSections CuspTruncation MatchedCusps
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ Λ : Subgroup (PO n 1)} {f : Γ ≃* Λ} {r : ℝ}
 
@@ -218,7 +218,7 @@ theorem exists_continuous_global_map (T : MatchedTruncation hn Γ Λ f r)
     intro h
     exact hx (openCuspSet_subset_interior T.source h)
   obtain ⟨Φ, hc, he, hΦ⟩ :=
-    EquivariantExtension.exists_continuous_equivariant_extension hn Γ Λ hΓ f
+    EquivariantMaps.exists_continuous_equivariant_extension hn Γ Λ hΓ f
       (isClosed_cuspSet T.source hΓ hre hgeom) T.source.compact_core
       (fun γ _ hx => smul_mem_cuspSet T.source γ hx) hcover
       (cuspidalMap T) (continuousOn_cuspidalMap T hΓ hre hgeom)
@@ -226,4 +226,4 @@ theorem exists_continuous_global_map (T : MatchedTruncation hn Γ Λ f r)
   exact ⟨Φ, hc, he, fun a x hx =>
     (hΦ (mem_iUnion.mpr ⟨a, hx⟩)).trans (cuspidalMap_eq_pieceMap T hΓ a hx)⟩
 
-end DifferentialGeometry.TranslatedCusps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

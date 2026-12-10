@@ -10,15 +10,13 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Gate
 
@@ -53,7 +51,7 @@ theorem closed_rowsAt_all_of_residuals :
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
       ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
-      ∃ Rw : Rows W (BoundaryTori.empty W),
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
         ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw :=
   fun T R W g M δ εr Λz S N Htail =>
     closed_rowsAt_of_residuals S N Htail (hres T R W g M δ εr Λz S N Htail)

@@ -11,7 +11,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 private theorem modelAtlas_localPull
     {E F V H K L X Y Z : Type*}
@@ -71,7 +71,7 @@ def torusFlatDeckDiffeomorph (γ : G ⧸ affineTranslationKernel G) :
 theorem torusFlatMetric_invariant
     (hdeck : ∀ γ : G ⧸ affineTranslationKernel G, ∀ z,
       f (finiteTorusDeckHom G b hb γ z) = f z) (γ : G ⧸ affineTranslationKernel G) :
-    Diffeomorph.pullbackMetric (torusFlatMetric P g f hl)
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (torusFlatMetric P g f hl)
       (torusFlatDeckDiffeomorph G b hb γ) = torusFlatMetric P g f hl := by
   apply pullbackMetric_localPullMetric_of_comp_eq
   exact funext (hdeck γ)
@@ -86,9 +86,9 @@ theorem torusFlatMetric_distance
       (torusFlatMetric P g f hl) x y := by
   have hd := DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross
     (torusFlatMetric P g f hl) (torusFlatDeckDiffeomorph G b hb γ) x y
-  have hm : Diffeomorph.pullbackMetricCross (torusFlatMetric P g f hl)
+  have hm : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (torusFlatMetric P g f hl)
       (torusFlatDeckDiffeomorph G b hb γ) = torusFlatMetric P g f hl := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact torusFlatMetric_invariant G b hb P g f hl hdeck γ
   rw [hm] at hd
   exact hd.symm
@@ -107,7 +107,7 @@ theorem exists_flatMetric_on_sameTorus
             (mfderiv addTripleModel (𝓡 3) π z v) (mfderiv addTripleModel (𝓡 3) π z w)) ∧
         ModelAtlas k euclideanModelMetric ∧
         (∀ γ : G ⧸ affineTranslationKernel G,
-          Diffeomorph.pullbackMetric k (torusFlatDeckDiffeomorph G b hb γ) = k) ∧
+          DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric k (torusFlatDeckDiffeomorph G b hb γ) = k) ∧
         ∀ γ : G ⧸ affineTranslationKernel G, ∀ x y : T3,
           riemannianEDistOf k (finiteTorusDeckHom G b hb γ x)
             (finiteTorusDeckHom G b hb γ y) = riemannianEDistOf k x y := by
@@ -129,4 +129,4 @@ theorem exists_flatMetric_on_sameTorus
     torusFlatMetric_invariant G b hb P g π hπ hdeck,
     torusFlatMetric_distance G b hb P g π hπ hdeck⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

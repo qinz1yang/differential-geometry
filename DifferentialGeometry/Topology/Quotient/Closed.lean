@@ -20,7 +20,7 @@ lemma mem_iff_of_preimage_image_eq {X Q : Type*} {q : X → Q} {U : Set X}
     rw [← hsat]
     exact hx
 
-theorem IsQuotientMap.restrict_compl_of_isClosedMap {X Q : Type*}
+theorem _root_.DifferentialGeometry.Quotient.Topology.IsQuotientMap.restrict_compl_of_isClosedMap {X Q : Type*}
     [TopologicalSpace X] [TopologicalSpace Q]
     {q : X → Q} (hq : IsQuotientMap q) (hc : IsClosedMap q) {U : Set X}
     (hU : IsOpen U) (hsat : q ⁻¹' (q '' U) = U) :
@@ -59,7 +59,7 @@ theorem IsQuotientMap.restrict_compl_of_isClosedMap {X Q : Type*}
       exact mem_image_of_mem q (by rwa [← hCF] at hxF)
   exact hclosed.isQuotientMap hcont hsurj
 
-theorem IsQuotientMap.restrict_preimage_compl_of_isClosedMap {X Q : Type*}
+theorem _root_.DifferentialGeometry.Quotient.Topology.IsQuotientMap.restrict_preimage_compl_of_isClosedMap {X Q : Type*}
     [TopologicalSpace X] [TopologicalSpace Q] {q : X → Q}
     (hq : IsQuotientMap q) (hc : IsClosedMap q) {V : Set Q} (hV : IsOpen V) :
     IsQuotientMap (fun x : {x : X // x ∉ q ⁻¹' V} =>
@@ -73,12 +73,12 @@ theorem IsQuotientMap.restrict_preimage_compl_of_isClosedMap {X Q : Type*}
   let e : {y : Q // y ∉ q '' (q ⁻¹' V)} ≃ₜ {y : Q // y ∉ V} :=
     Homeomorph.setCongr hcompl
   have h := e.isQuotientMap.comp
-    (IsQuotientMap.restrict_compl_of_isClosedMap hq hc (hV.preimage hq.continuous) hsat)
+    (DifferentialGeometry.Quotient.Topology.IsQuotientMap.restrict_compl_of_isClosedMap hq hc (hV.preimage hq.continuous) hsat)
   convert h using 1
   ext x
   rfl
 
-theorem IsQuotientMap.isHomeomorph_compl_of_isClosedMap {X Q : Type*}
+theorem _root_.DifferentialGeometry.Quotient.Topology.IsQuotientMap.isHomeomorph_compl_of_isClosedMap {X Q : Type*}
     [TopologicalSpace X] [TopologicalSpace Q] {q : X → Q}
     (hq : IsQuotientMap q) (hc : IsClosedMap q) {U : Set X} (hU : IsOpen U)
     (hsat : q ⁻¹' (q '' U) = U) (hinj : Set.InjOn q {x : X | x ∉ U}) :
@@ -86,7 +86,7 @@ theorem IsQuotientMap.isHomeomorph_compl_of_isClosedMap {X Q : Type*}
       (⟨q x, fun hqU => x.2 ((mem_iff_of_preimage_image_eq hsat x.val).mpr hqU)⟩ :
         {y : Q // y ∉ q '' U})) := by
   rw [isHomeomorph_iff_isQuotientMap_injective]
-  refine ⟨IsQuotientMap.restrict_compl_of_isClosedMap hq hc hU hsat, ?_⟩
+  refine ⟨DifferentialGeometry.Quotient.Topology.IsQuotientMap.restrict_compl_of_isClosedMap hq hc hU hsat, ?_⟩
   intro x y h
   exact Subtype.ext (hinj x.2 y.2 (congrArg Subtype.val h))
 

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageOneCutoff
 
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+
 public section
 
 set_option autoImplicit false
@@ -10,15 +12,15 @@ noncomputable section
 
 open Set Metric
 open scoped ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem one_sub_two_mul_le_cfsRamp_of_one_sub_le {d s : ℝ} (hd : 0 ≤ d) (hs : 1 - d ≤ s) :
     1 - 2 * cgpProfileBound * d ≤ cfsRamp edgeTransition (1 / 2) 1 s := by

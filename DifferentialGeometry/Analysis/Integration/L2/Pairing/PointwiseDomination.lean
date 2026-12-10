@@ -4,17 +4,15 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProdu
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (abs_tensorInnerPointwise_le_mul
-  riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise
-  tensorPointwiseNorm)
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (abs_tensorInnerPointwise_le_mul tensorInnerPointwise tensorPointwiseNorm)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq_eq_tensorInnerPointwise)
 
-namespace DifferentialGeometry.Analysis.Integral.L2
+namespace DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 open scoped _root_.Manifold _root_.Topology ContDiff ENNReal
 open MeasureTheory
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -36,11 +34,11 @@ theorem abs_inner_le_integral_of_pointwise_fiberNorm_le
     (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
     (K : ℝ)
     (hQ : ∀ x : M,
-      fiberLpFun g r s Q x ≤
-        K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x) :
+      Tensor.FiberNormProduct.fiberLpFun g r s Q x ≤
+        K * Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g rC sC C x) :
     |Inner.inner ℝ Q B| ≤
-      K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x
+      K * ∫ x, Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let : IsFiniteMeasure μ := by
@@ -52,39 +50,39 @@ theorem abs_inner_le_integral_of_pointwise_fiberNorm_le
         (Q.toFun x) (B.toFun x)) μ :=
     SmoothCcTensor.integrable_inner_cross (I := I) (M := M) Q B
   have hprod : Integrable
-      (fun x => K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-        fiberLpFun g rC sC C x)) μ := by
+      (fun x => K * (Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+        Tensor.FiberNormProduct.fiberLpFun g rC sC C x)) μ := by
     have hc : Continuous
-        (fun x => K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x)) :=
+        (fun x => K * (Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x)) :=
       continuous_const.mul
-        (((fiberLpFun_continuous (I := I) (M := M) g rA sA A).mul
-          (fiberLpFun_continuous (I := I) (M := M) g r s B)).mul
-          (fiberLpFun_continuous (I := I) (M := M) g rC sC C))
+        (((Tensor.fiberLpFun_continuous (I := I) (M := M) g rA sA A).mul
+          (Tensor.fiberLpFun_continuous (I := I) (M := M) g r s B)).mul
+          (Tensor.fiberLpFun_continuous (I := I) (M := M) g rC sC C))
     exact hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hpoint : ∀ x : M,
       |tensorInnerPointwise (I := I) (M := M) g r s x
           (Q.toFun x) (B.toFun x)| ≤
-        K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) := by
+        K * (Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x) := by
     intro x
     have hcs := abs_tensorInnerPointwise_le_mul
       (I := I) (M := M) g r s x (Q.toFun x) (B.toFun x)
     have hcs' :
         |tensorInnerPointwise (I := I) (M := M) g r s x
             (Q.toFun x) (B.toFun x)| ≤
-          fiberLpFun g r s Q x * fiberLpFun g r s B x := by
-      simpa only [fiberLpFun, tensorPointwiseNorm,
+          Tensor.FiberNormProduct.fiberLpFun g r s Q x * Tensor.FiberNormProduct.fiberLpFun g r s B x := by
+      simpa only [Tensor.FiberNormProduct.fiberLpFun, tensorPointwiseNorm,
         riemannianFiberNormSq_eq_tensorInnerPointwise,
         SmoothCcTensor.toFun_apply] using hcs
     calc
-      _ ≤ fiberLpFun g r s Q x * fiberLpFun g r s B x := hcs'
-      _ ≤ (K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x) *
-          fiberLpFun g r s B x :=
+      _ ≤ Tensor.FiberNormProduct.fiberLpFun g r s Q x * Tensor.FiberNormProduct.fiberLpFun g r s B x := hcs'
+      _ ≤ (K * Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g rC sC C x) *
+          Tensor.FiberNormProduct.fiberLpFun g r s B x :=
         mul_le_mul_of_nonneg_right (hQ x)
-          (fiberLpFun_nonneg (I := I) (M := M) g r s B x)
-      _ = K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) := by ring
+          (Tensor.fiberLpFun_nonneg (I := I) (M := M) g r s B x)
+      _ = K * (Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x) := by ring
   rw [SmoothCcTensor.inner_def]
   unfold tensorL2Inner
   calc
@@ -92,10 +90,10 @@ theorem abs_inner_le_integral_of_pointwise_fiberNorm_le
         (Q.toFun x) (B.toFun x) ∂μ| ≤
         ∫ x, |tensorInnerPointwise (I := I) (M := M) g r s x
           (Q.toFun x) (B.toFun x)| ∂μ := abs_integral_le_integral_abs
-    _ ≤ ∫ x, K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) ∂μ :=
+    _ ≤ ∫ x, K * (Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x) ∂μ :=
       integral_mono hinner.abs hprod hpoint
-    _ = K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x ∂μ := by rw [integral_const_mul]
+    _ = K * ∫ x, Tensor.FiberNormProduct.fiberLpFun g rA sA A x * Tensor.FiberNormProduct.fiberLpFun g r s B x *
+          Tensor.FiberNormProduct.fiberLpFun g rC sC C x ∂μ := by rw [integral_const_mul]
 
-end DifferentialGeometry.Analysis.Integral.L2
+end DifferentialGeometry.Analysis.Integration.L2.Pairing

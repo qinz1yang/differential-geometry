@@ -22,7 +22,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -55,7 +55,7 @@ theorem derivativeBound_inputs_at_birth (H : RetainedCoreHistory.{u})
     exact False.elim (by have := hv.1; have := hv.2; linarith)
 
 private theorem exists_birth_persistence_inputs_eventually
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     {D q : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -102,7 +102,7 @@ private theorem exists_birth_persistence_inputs_eventually
       _ ≤ a₀ * (((n : ℝ) + 1) * q n) := mul_le_mul_of_nonneg_left hsq ha₀.le
       _ ≤ a₀ * ((records n i).static b).neck.scale := mul_le_mul_of_nonneg_left hs ha₀.le
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {ε C1 C2 κ ρ : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D θcap q R : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -231,10 +231,10 @@ theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_on_ball
     dsimp [θ₁]
     linarith
   obtain ⟨Cbirth, hCb, hB⟩ := hB ((θ₁ + 1) / 2) hΘ0 (by linarith) Ctime
-  let Dcap : ℝ := 2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+  let Dcap : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
     Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A + 1
-  have hDs : StandardCap.transitionEnd < Dcap := by
-    have := StandardCap.transitionEnd_pos
+  have hDs : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have : 0 ≤ Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     dsimp [Dcap]
@@ -322,7 +322,7 @@ private theorem exists_spatialCanonicalWitness_before_birth
     (hvk : H.time (H.toHistory.activeStage v) < v)
     (z : (H.toHistory.stageAt v).Carrier)
     (hq : q < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) z) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (H.toHistory.stageMetric (H.toHistory.activeStage v) v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   have hk : H.toHistory.activeStage v < H.toHistory.activeStage t :=
@@ -330,14 +330,14 @@ private theorem exists_spatialCanonicalWitness_before_birth
       ((H.toHistory.activeStage_time_le v).trans_lt (by simpa only [hbirth] using hv))
   have hmem := H.toHistory.activeStage_mem v
   revert z hq
-  dsimp only [ObservedHistory.stageAt]
+  dsimp only [EventData.ObservedHistory.stageAt]
   generalize H.toHistory.activeStage v = k at hk hvk hmem ⊢
   intro z hq
   cases k using Fin.lastCases with
   | last => exact False.elim ((not_lt_of_ge (Fin.le_last _)) hk)
   | cast j =>
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
     exact hslab j hk z v ⟨hvk, hmem.2⟩ hq
 
 private theorem curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched
@@ -355,18 +355,18 @@ private theorem curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched
   have hk := H.toHistory.activeStage_mono hv
   have hmem := H.toHistory.activeStage_mem v
   revert z
-  dsimp only [ObservedHistory.stageAt]
+  dsimp only [EventData.ObservedHistory.stageAt]
   generalize H.toHistory.activeStage v = k at hk hmem ⊢
   intro z
   cases k using Fin.lastCases with
   | last =>
     obtain ⟨h, hp⟩ := hlast (le_antisymm (Fin.le_last _) hk)
-    rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     exact hp v hmem z
   | cast j =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
     exact hpinch j v hmem z
 
 include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale hθcap hpinch
@@ -390,7 +390,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_at_birth
   have hgap : Tendsto (fun n => R (σ n) * ((t (σ n) : ℝ) - (t (σ n) : ℝ)))
       atTop (𝓝 0) := by simpa only [sub_self, mul_zero] using
     (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
-  exact ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
+  exact EventData.ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (fun n => (H (σ n)).toHistory) (fun n => t (σ n)) (fun n => y (σ n)) (fun n => R (σ n))
     (fun n => birth_scalar_pos (σ n) (hq (σ n))) (hRlim.comp hσ.tendsto_atTop)
     τs hτs (fun k => (hτs8 k).trans (by norm_num))
@@ -409,7 +409,7 @@ include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale h
 theorem exists_subseq_depthExtendable_pos_at_birth
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u}) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ T₀ : ℝ, 0 < T₀ ∧
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ ∘ ψ) T₀ := by
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ ∘ ψ) T₀ := by
   obtain ⟨ψ, hψ, C₀, -, hball⟩ := exists_subseq_scalar_le_on_normalized_balls_at_birth
     hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale hθcap hpinch
     hlast hslabs hnc hnot hε hεX σ hσ
@@ -463,7 +463,7 @@ include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hpar hscale hθca
 theorem exists_subseq_depthExtendable_pos_at_birth_of_initialIdentification
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u}) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ T₀ : ℝ, 0 < T₀ ∧
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ ∘ ψ) T₀ := by
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ ∘ ψ) T₀ := by
   exact exists_subseq_depthExtendable_pos_at_birth
     hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne
     (tendsto_scale_mul_birth_time_atTop_of_initialIdentification (records := records)

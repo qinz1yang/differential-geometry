@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-namespace HolderPerChart
+namespace AtlasNorm
 
 variable [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
@@ -33,13 +33,13 @@ private noncomputable def K (α : M) :
     Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
   toEuclidean ''
     ((extChartAt I α) ''
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
 omit [I.Boundaryless] in
 private lemma K_isCompact [CompactSpace M] (α : M) :
     IsCompact (K (I := I) (M := M) α) :=
-  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
+  (Sobolev.Manifold.Embedding.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
@@ -55,31 +55,31 @@ private lemma K_volume_lt_top [CompactSpace M] (α : M) :
 omit [I.Boundaryless] in
 private lemma K_subset_target [CompactSpace M] (α : M) :
     K (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
+  (Sobolev.Manifold.Embedding.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).2
 
 private noncomputable def fRaw (α : M) (u : M → ℝ) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x)
 
 omit [I.Boundaryless] in
 private lemma fRaw_tsupport_subset_K [CompactSpace M] (α : M) (u : M → ℝ) :
     tsupport (fRaw (I := I) (M := M) α u) ⊆ K (I := I) (M := M) α :=
-  Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u
+  Sobolev.Manifold.Embedding.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u
 
 omit [I.Boundaryless] in
 private lemma chartPushed_ae_eq_fRaw (α : M) (u : M → ℝ) :
     chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u
       =ᵐ[(MeasureTheory.volume :
             MeasureTheory.Measure
               (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
       fRaw (I := I) (M := M) α u :=
-  chartPushed_eq_chartPushedRaw_pou_ae (I := I) (M := M)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+  Sobolev.Manifold.Rellich.Chart.chartPushed_eq_chartPushedRaw_pou_ae (I := I) (M := M)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u
 
 private lemma iterWeakPartial_cross_exponent_ae_eq
     {d : ℕ}
@@ -101,7 +101,7 @@ private lemma iterWeakPartial_cross_exponent_ae_eq
       have hfp_W1 := MemWkp.memW1p hfp
       have hfp'_W1 := MemWkp.memW1p hfp'
       have h_chosen_ae :=
-        Analysis.Sobolev.Chart.EuclideanIterated.chosenWeakPartialOrZero_cross_exponent_ae_eq
+        Analysis.Sobolev.Manifold.Embedding.chosenWeakPartialOrZero_cross_exponent_ae_eq
           (d := d) hp_one hp'_one hΩ_open hfp_W1 hfp'_W1 (β 0)
       have hg_memWkp_p := hfp.chosenWeakPartial_mem (β 0)
       have hg_memWkp_p' := hfp'.chosenWeakPartial_mem (β 0)
@@ -334,12 +334,12 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
         MemWkpChart (I := I) (M := M) k p u →
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p'
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal C *
               iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
                 (chartPushed (I := I) (M := M)
-                  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+                  (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
                 (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
@@ -358,7 +358,7 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
   intro u hu_mem
   set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     chartPushed (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u with hf_def
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u with hf_def
   set fR : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     fRaw (I := I) (M := M) α u with hfR_def
   have h_f_eq_fR : f =ᵐ[(MeasureTheory.volume :
@@ -379,10 +379,10 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
   rw [h_wkpNorm_p'_eq, h_wkpNorm_p_eq]
   have h_fR_memWkp_p : MemWkp (d := Module.finrank ℝ E) k p fR Ω := by
     rw [hfR_def]
-    exact ChartTower.memWkp_chartPushedRaw_pou_mul_of_memWkpChart
+    exact Sobolev.Manifold.Embedding.memWkp_chartPushedRaw_pou_mul_of_memWkpChart
       (I := I) (M := M) hp_one hu_mem α
   have h_fR_memWkp_p' :=
-    EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset
+    Sobolev.Manifold.Embedding.memWkp_mono_exponent_of_tsupport_subset
       (d := Module.finrank ℝ E) k hΩ_open hK_closed hK_vol_lt_top
       hp'_one hp'_le_p h_fR_support h_fR_memWkp_p
   unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
@@ -415,7 +415,7 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
                   (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict Ω) := by
         rw [h_Cenn_id]
 
-end HolderPerChart
+end AtlasNorm
 end Chart
 end Sobolev
 end Analysis

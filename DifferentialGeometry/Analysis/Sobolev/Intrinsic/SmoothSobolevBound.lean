@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -50,9 +50,9 @@ theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
     exact sub_nonneg.mpr (one_div_le_one_div_of_le hp0 hp2)
   let V : ℝ≥0∞ := μ univ ^ a
   have hV : V ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg ha (measure_ne_top μ univ)
-  obtain ⟨Cs, _hCs, hSobolev⟩ := Chart.sobolev_closed g hp hpdim
+  obtain ⟨Cs, _hCs, hSobolev⟩ := Sobolev.Manifold.Embedding.sobolev_closed g hp hpdim
   obtain ⟨Cr, _hCr, hReverse⟩ :=
-    EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    Intrinsic.Equivalence.IntrinsicToChart.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       g hpE ENNReal.ofReal_ne_top
   refine ⟨ENNReal.ofReal Cs * ENNReal.ofReal Cr * V,
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top) hV,
@@ -108,4 +108,4 @@ theorem exists_eLpNorm_gt_two_bound_smooth
   obtain ⟨C, hC, hbound⟩ := eLpNorm_subcritical_le_metricL2_smooth g hp hp2 hpdim
   exact ⟨_, hq, C, hC, hbound⟩
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

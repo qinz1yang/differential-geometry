@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter Manifold Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter Manifold Bundle DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Family
@@ -56,7 +56,7 @@ theorem continuousOn_tangentMap_family [IsManifold I ∞ M] (f : ℝ × M → M)
 
 end DifferentialGeometry.Geometry.Metric.Family
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -65,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
 theorem eventually_uniform_pullback_comparison [CompactSpace M]
-    (G : ℝ → SmoothRiemannianMetric I M) (D : RealTimeInterval) (hG : MetricFamilySmoothOn D G)
+    (G : ℝ → SmoothRiemannianMetric I M) (D : Analysis.TimeInterval.RealTimeInterval) (hG : MetricFamilySmoothOn D G)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJD : J ⊆ D.carrier) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (f : ℝ × M → M) (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ f (J ×ˢ univ))
     (hid : ∀ x, f (t₀, x) = x) {ε : ℝ} (hε : 0 < ε) :
@@ -78,7 +78,7 @@ theorem eventually_uniform_pullback_comparison [CompactSpace M]
   have hQ : Continuous (fun q : {t : ℝ // t ∈ D.carrier} × TangentBundle I M =>
       (G q.1.1).inner q.2.proj q.2.2 q.2.2) := by
     have hq := tensor0SFamily_quadCont (I := I) (M := M) hG.metricTensor_cont
-    simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using hq
+    simpa only [tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply] using hq
   have hTF := DifferentialGeometry.Geometry.Metric.Family.continuousOn_tangentMap_family f hJ hf
   let U := MetricUnitTangent (I := I) (M := M) (G t₀)
   have hS : IsCompact {p : U | MetricUnitTangent.base (I := I) (M := M) p ∈ (univ : Set M)} :=
@@ -154,11 +154,10 @@ theorem eventually_uniform_pullback_comparison [CompactSpace M]
   rw [hrr] at hlo' hhi'
   exact ⟨hlo'.le, hhi'.le⟩
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -167,8 +166,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [CompleteSpace E] in
 theorem metricFamily_uniform_comparison_on_compact_carrier
-    {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} (G : ℝ → SmoothRiemannianMetric I M)
+    (hG : Family.MetricFamilySmoothOn (I := I) D G)
     {J : Set ℝ} (hJ : IsCompact J) (hJD : J ⊆ D.carrier)
     (gRef : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :
     ∃ L : ℝ, 1 ≤ L ∧ ∀ t ∈ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
@@ -180,7 +179,7 @@ theorem metricFamily_uniform_comparison_on_compact_carrier
     MetricUnitTangent.base v ∈ K}
   let f : P → ℝ := metricUnitTimeSlabRefQuad G J gRef
   have hf : Continuous f := metricUnitTimeSlabRefQuad_cont_of_bundle G J gRef
-    (metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
+    (Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
   have hpos (q : P) : 0 < f q := metricUnitTimeSlabRefQuad_pos G J gRef q
   have hc : IsCompact Q := by
     have : CompactSpace {t : ℝ // t ∈ J} := isCompact_iff_compactSpace.mp hJ

@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -91,4 +91,4 @@ theorem exists_spectral_selection_of_nearest_plane_approximation
     (fun i hi => hrmin.trans_le (hlower i (hIS (hI.mem_toFinset.mp hi)))) P hℓ
     (hI.mem_toFinset.mpr hx₀) hv
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

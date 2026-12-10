@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.LoopSpace.RelativePhaseWidth
 
 noncomputable section
 open Set Metric
-open DifferentialGeometry.Analysis
 open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.Topology
@@ -60,7 +59,7 @@ theorem relativeDiskAnnulus_lipschitz {Q : Type*} [PseudoEMetricSpace Q]
     simpa only [one_mul] using (le_div_iff₀ (hpos _)).mp hz
   have hall : LipschitzOnWith (max (Ku * (8 * Kr + 6)) (Kh * 4))
       (relativeDiskAnnulus R u H) (univ : Set ℂ) := by
-    apply lipschitzOnWith_of_scalar_pieces convex_univ hΦ.continuous.norm
+    apply DifferentialGeometry.Topology.LoopSpace.lipschitzOnWith_of_scalar_pieces convex_univ hΦ.continuous.norm
     · intro x hx y hy
       rw [relativeDiskAnnulus_inner R u H (hin x hx.2),
         relativeDiskAnnulus_inner R u H (hin y hy.2)]

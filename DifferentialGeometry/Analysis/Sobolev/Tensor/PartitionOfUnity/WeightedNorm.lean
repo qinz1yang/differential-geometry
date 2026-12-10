@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -15,11 +15,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -76,7 +75,7 @@ private lemma tensorChartComponentRaw_zero_section
         (0 : SmoothCcTensor g r s) α Idx Jdx = (fun _ : M => 0) := by
   classical
   funext x
-  have h := tensorChartComponent_smul (I := I) (M := M) g r s (0 : ℝ)
+  have h := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_smul (I := I) (M := M) g r s (0 : ℝ)
     (0 : SmoothCcTensor g r s) α Idx Jdx
   unfold tensorChartComponentRaw
   have h0 : (trivializationAt (TensorRSModel r s ℝ E)

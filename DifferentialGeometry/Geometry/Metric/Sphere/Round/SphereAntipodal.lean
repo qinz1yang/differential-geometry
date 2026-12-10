@@ -12,15 +12,15 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem roundSphere_antipodal_distance_ge_pi
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :

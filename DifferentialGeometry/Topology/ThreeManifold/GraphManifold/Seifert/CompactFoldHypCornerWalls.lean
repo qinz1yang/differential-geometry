@@ -16,9 +16,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 variable {σ : CompactShape}
 
@@ -32,7 +32,7 @@ theorem rotTwo_refl_zero (z : ℂ) :
   change σ.rotTwo (conj z) = _
   have e : Complex.diskMoebius σ.vertexTwo (conj z) = conj (Complex.diskMoebius σ.vertexTwo z) := by
     rw [σ.vertexTwo_eq_real, ← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
-  rw [rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h, e, map_mul, map_neg, ← Complex.exp_conj,
+  rw [CompactFoldHypShape.rotTwo_eq_mul_mob h, CompactFoldHypShape.rotTwo_eq_mul_mob h, e, map_mul, map_neg, ← Complex.exp_conj,
     map_mul, Complex.conj_ofReal, Complex.conj_I]
   rw [show -exp ((σ.θ₂ : ℂ) * I) * conj (Complex.diskMoebius σ.vertexTwo z) =
       exp (2 * (σ.θ₂ : ℂ) * I) * (-exp ((σ.θ₂ : ℂ) * -I) * conj (Complex.diskMoebius σ.vertexTwo z)) by
@@ -54,15 +54,15 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
   have hc : Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (conj (exp (-((σ.θ₃ : ℂ) * I)) * z)) =
       conj (Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)) := by
     rw [← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
-  rw [rotOne_eq_mul_mob h, rotOne_eq_mul_mob h, hv, e1, Complex.diskMoebius_mul_mul hu1, hc]
+  rw [CompactFoldHypShape.rotOne_eq_mul_mob h, CompactFoldHypShape.rotOne_eq_mul_mob h, hv, e1, Complex.diskMoebius_mul_mul hu1, hc]
   conv_rhs => rw [e2, Complex.diskMoebius_mul_mul hu1]
   rw [map_mul, map_mul, ← hcu, map_neg, Complex.conj_conj]
   ring
 
 theorem rotOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     σ.rotOne (σ.refl 2 z) = exp (2 * (σ.θ₁ : ℂ) * I) * conj (σ.rotOne z) := by
-  rw [rotOne_eq_mob_rotTwo h (norm_refl_lt_one h 2 hz), rotTwo_refl_two h hz,
-    rotOne_eq_mob_rotTwo h hz]
+  rw [CompactFoldHypShape.rotOne_eq_mob_rotTwo h (CompactFoldHypTriangle.norm_refl_lt_one h 2 hz), CompactFoldHypTriangle.rotTwo_refl_two h hz,
+    CompactFoldHypShape.rotOne_eq_mob_rotTwo h hz]
   have hc : Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (conj (σ.rotTwo z)) =
       conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)) := by
     rw [← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
@@ -83,7 +83,7 @@ theorem psiOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z�
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem psiTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : psiTwo σ (σ.refl 2 z) = -psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_two h hz, Geometry.Euclidean.EuclidShape.discAngle_conj, psiTwo]
+  rw [psiTwo, CompactFoldHypTriangle.rotTwo_refl_two h hz, Geometry.Euclidean.EuclidShape.discAngle_conj, psiTwo]
 
 theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi) :
@@ -91,59 +91,59 @@ theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).
   rw [psiTwo, rotTwo_refl_zero h, Complex.two_mul_ofReal_mul_I]
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
-theorem modOne_refl_one (z : ℂ) : modOne σ (σ.refl 1 z) = modOne σ z := by
-  rw [modOne, modOne, canon_eq_of_hd (hd_refl_one_zero h z)]
+theorem modOne_refl_one (z : ℂ) : CompactFoldHypBridges.modOne σ (σ.refl 1 z) = CompactFoldHypBridges.modOne σ z := by
+  rw [CompactFoldHypBridges.modOne, CompactFoldHypBridges.modOne, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_one_zero h z)]
 
-theorem modOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) : modOne σ (σ.refl 2 z) = modOne σ z := by
-  rw [modOne, modOne, canon_eq_of_hd (hd_refl_two_zero h hz)]
+theorem modOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) : CompactFoldHypBridges.modOne σ (σ.refl 2 z) = CompactFoldHypBridges.modOne σ z := by
+  rw [CompactFoldHypBridges.modOne, CompactFoldHypBridges.modOne, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_two_zero h hz)]
 
-theorem modTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : modTwo σ (σ.refl 2 z) = modTwo σ z := by
-  rw [modTwo, modTwo, canon_eq_of_hd (hd_refl_two_one h hz)]
+theorem modTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : CompactFoldHypBridges.modTwo σ (σ.refl 2 z) = CompactFoldHypBridges.modTwo σ z := by
+  rw [CompactFoldHypBridges.modTwo, CompactFoldHypBridges.modTwo, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_two_one h hz)]
 
-theorem modTwo_refl_zero (z : ℂ) : modTwo σ (σ.refl 0 z) = modTwo σ z := by
-  rw [modTwo, modTwo, canon_eq_of_hd (hd_refl_zero_one h z)]
+theorem modTwo_refl_zero (z : ℂ) : CompactFoldHypBridges.modTwo σ (σ.refl 0 z) = CompactFoldHypBridges.modTwo σ z := by
+  rw [CompactFoldHypBridges.modTwo, CompactFoldHypBridges.modTwo, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_zero_one h z)]
 
-theorem modThree_refl_zero (z : ℂ) : modThree σ (σ.refl 0 z) = modThree σ z := by
-  rw [modThree, modThree, canon_eq_of_hd (hd_refl_zero_two h z)]
+theorem modThree_refl_zero (z : ℂ) : CompactFoldHypBridges.modThree σ (σ.refl 0 z) = CompactFoldHypBridges.modThree σ z := by
+  rw [CompactFoldHypBridges.modThree, CompactFoldHypBridges.modThree, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_zero_two h z)]
 
-theorem modThree_refl_one (z : ℂ) : modThree σ (σ.refl 1 z) = modThree σ z := by
-  rw [modThree, modThree, canon_eq_of_hd (hd_refl_one_two h z)]
+theorem modThree_refl_one (z : ℂ) : CompactFoldHypBridges.modThree σ (σ.refl 1 z) = CompactFoldHypBridges.modThree σ z := by
+  rw [CompactFoldHypBridges.modThree, CompactFoldHypBridges.modThree, CompactFoldHypBridges.canon_eq_of_hd (CompactFoldHypBridges.hd_refl_one_two h z)]
 
 theorem angleOneAtOne_refl_one (z : ℂ) :
     angleOneAtOne σ (σ.refl 1 z) = -angleOneAtOne σ z := by
-  rw [angleOneAtOne, angleOneAtOne, modOne_refl_one h, bridgeOne_refl_one h, conj_re, conj_im,
-    halfArg_neg]
+  rw [angleOneAtOne, angleOneAtOne, modOne_refl_one h, CompactFoldHypBridges.bridgeOne_refl_one h, conj_re, conj_im,
+    Analysis.Complex.halfArg_neg]
 
 theorem angleOneAtThree_refl_one (z : ℂ) :
     angleOneAtThree σ (σ.refl 1 z) = -angleOneAtThree σ z := by
-  rw [angleOneAtThree, angleOneAtThree, modThree_refl_one h, bridgeOne_refl_one h, conj_re,
-    conj_im, halfArg_neg]
+  rw [angleOneAtThree, angleOneAtThree, modThree_refl_one h, CompactFoldHypBridges.bridgeOne_refl_one h, conj_re,
+    conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleTwoAtOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     angleTwoAtOne σ (σ.refl 2 z) = 2 * Real.pi - angleTwoAtOne σ z := by
-  rw [angleTwoAtOne, angleTwoAtOne, modOne_refl_two h hz, bridgeTwo_refl_two h hz, conj_re,
-    conj_im, negHalfArg_neg]
+  rw [angleTwoAtOne, angleTwoAtOne, modOne_refl_two h hz, CompactFoldHypBridges.bridgeTwo_refl_two h hz, conj_re,
+    conj_im, Analysis.Complex.negHalfArg_neg]
 
 theorem angleTwoAtTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     angleTwoAtTwo σ (σ.refl 2 z) = -angleTwoAtTwo σ z := by
-  rw [angleTwoAtTwo, angleTwoAtTwo, modTwo_refl_two h hz, bridgeTwo_refl_two h hz, conj_re,
-    conj_im, halfArg_neg]
+  rw [angleTwoAtTwo, angleTwoAtTwo, modTwo_refl_two h hz, CompactFoldHypBridges.bridgeTwo_refl_two h hz, conj_re,
+    conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleZeroAtTwo_refl_zero (z : ℂ) :
     angleZeroAtTwo σ (σ.refl 0 z) = 2 * Real.pi - angleZeroAtTwo σ z := by
-  rw [angleZeroAtTwo, angleZeroAtTwo, modTwo_refl_zero h, bridgeZero_refl_zero h, conj_re,
-    conj_im, negHalfArg_neg]
+  rw [angleZeroAtTwo, angleZeroAtTwo, modTwo_refl_zero h, CompactFoldHypBridges.bridgeZero_refl_zero h, conj_re,
+    conj_im, Analysis.Complex.negHalfArg_neg]
 
 theorem angleZeroAtThree_refl_zero (z : ℂ) :
     angleZeroAtThree σ (σ.refl 0 z) = 2 * Real.pi - angleZeroAtThree σ z := by
-  rw [angleZeroAtThree, angleZeroAtThree, modThree_refl_zero h, bridgeZero_refl_zero h, conj_re,
-    conj_im, negHalfArg_neg]
+  rw [angleZeroAtThree, angleZeroAtThree, modThree_refl_zero h, CompactFoldHypBridges.bridgeZero_refl_zero h, conj_re,
+    conj_im, Analysis.Complex.negHalfArg_neg]
 
 theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
-    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 0 z) = 0 ∨
       (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' (σ.refl 1 z) = 1)) :
     cornerOne σ a b β β' (σ.refl 1 z) = conj (cornerOne σ a b β β' z) := by
-  have hn : hd σ 0 (σ.refl 1 z) = hd σ 0 z := hd_refl_one_zero h z
+  have hn : CompactFoldHypRadii.hd σ 0 (σ.refl 1 z) = CompactFoldHypRadii.hd σ 0 z := CompactFoldHypBridges.hd_refl_one_zero h z
   have hΘ : angleCornerOne σ a b β β' (σ.refl 1 z) = -angleCornerOne σ a b β β' z := by
     rw [angleCornerOne, angleCornerOne, hn, psiOne_refl_one h, angleOneAtOne_refl_one h]
     rcases hc with hc | ⟨h1, h2⟩
@@ -156,11 +156,11 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - psiOne σ z) (h2 : 2 * σ.θ₁ - psiOne σ z < Real.pi)
-    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 0 z) = 0 ∨
       (lensSwitch σ β β' z = 0 ∧ lensSwitch σ β β' (σ.refl 2 z) = 0)) :
     cornerOne σ a b β β' (σ.refl 2 z) = conj (cornerOne σ a b β β' z) := by
-  have hn : hd σ 0 (σ.refl 2 z) = hd σ 0 z := hd_refl_two_zero h hz
-  have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ
+  have hn : CompactFoldHypRadii.hd σ 0 (σ.refl 2 z) = CompactFoldHypRadii.hd σ 0 z := CompactFoldHypBridges.hd_refl_two_zero h hz
+  have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_mul_sph σ
   have hΘ : angleCornerOne σ a b β β' (σ.refl 2 z) =
       2 * Real.pi - angleCornerOne σ a b β β' z := by
     rw [angleCornerOne, angleCornerOne, hn, psiOne_refl_two h hz hψ h1 h2,
@@ -169,16 +169,16 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     · rw [hc]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z)) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 0 z)) * hp
   rw [cornerOne, cornerOne, hn, hΘ, Complex.conj_polar]
   simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
     Complex.exp_periodic.sub_eq']
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
-    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 1 z) = 0 ∨
       (lensSwitch σ β β' z = 0 ∧ lensSwitch σ β β' (σ.refl 2 z) = 0)) :
     cornerTwo σ a b β β' (σ.refl 2 z) = conj (cornerTwo σ a b β β' z) := by
-  have hn : hd σ 1 (σ.refl 2 z) = hd σ 1 z := hd_refl_two_one h hz
+  have hn : CompactFoldHypRadii.hd σ 1 (σ.refl 2 z) = CompactFoldHypRadii.hd σ 1 z := CompactFoldHypBridges.hd_refl_two_one h hz
   have hΘ : angleCornerTwo σ a b β β' (σ.refl 2 z) = -angleCornerTwo σ a b β β' z := by
     rw [angleCornerTwo, angleCornerTwo, hn, psiTwo_refl_two h hz, angleTwoAtTwo_refl_two h hz]
     rcases hc with hc | ⟨h1, h2⟩
@@ -191,10 +191,10 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi)
-    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 1 z) = 0 ∨
       (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' (σ.refl 0 z) = 1)) :
     cornerTwo σ a b β β' (σ.refl 0 z) = conj (cornerTwo σ a b β β' z) := by
-  have hn : hd σ 1 (σ.refl 0 z) = hd σ 1 z := hd_refl_zero_one h z
+  have hn : CompactFoldHypRadii.hd σ 1 (σ.refl 0 z) = CompactFoldHypRadii.hd σ 1 z := CompactFoldHypBridges.hd_refl_zero_one h z
   have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact CompactShape.θ₂_mul_sph σ
   have hΘ : angleCornerTwo σ a b β β' (σ.refl 0 z) =
       2 * Real.pi - angleCornerTwo σ a b β β' z := by
@@ -204,7 +204,7 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     · rw [hc]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z)) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (CompactFoldHypRadii.hd σ 1 z)) * hp
   rw [cornerTwo, cornerTwo, hn, hΘ, Complex.conj_polar]
   simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
     Complex.exp_periodic.sub_eq']
@@ -233,7 +233,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := by
     change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
     rw [norm_mul, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
-  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul σ
+  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₃_mul σ
   have hΘ : angleCornerThree σ a b w δ (σ.refl 1 z) = -angleCornerThree σ a b w δ z := by
     rw [angleCornerThree, angleCornerThree, hn, CompactShape.sphPsiThree_refl_one hψ h1 h2,
       angleOneAtThree_refl_one h]
@@ -245,89 +245,89 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
   rw [cornerThree, cornerThree, hn, hΘ, Complex.conj_polar]
 
 theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
-    3 / 2 < (bridgeOne σ z).re := by
-  have hA := modThree_mem h hz
-  have hB := modOne_mem h hz
-  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
-  have : 9 / 2 < modThree σ z ^ 2 - modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
+    3 / 2 < (CompactFoldHypBridges.bridgeOne σ z).re := by
+  have hA := CompactFoldHypBridges.modThree_mem h hz
+  have hB := CompactFoldHypBridges.modOne_mem h hz
+  rw [CompactFoldHypBridges.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
+  have : 9 / 2 < CompactFoldHypBridges.modThree σ z ^ 2 - CompactFoldHypBridges.modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
   have h2 : (3 / 2 : ℝ) * (2 * (3 / 2 - 0)) <
-      modThree σ z ^ 2 - modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
+      CompactFoldHypBridges.modThree σ z ^ 2 - CompactFoldHypBridges.modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
   have := (lt_div_iff₀ (by norm_num : (0 : ℝ) < 2 * (3 / 2 - 0))).2 h2
   linarith
 
-theorem re_bridgeZero_lt {z : ℂ} (hz : ‖z‖ < 1) : (bridgeZero σ z).re < -(3 / 2) := by
-  have hA := modThree_mem h hz
-  have hB := modTwo_mem h hz
-  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
-  have h2 : (3 / 2 : ℝ) * 3 < modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
+theorem re_bridgeZero_lt {z : ℂ} (hz : ‖z‖ < 1) : (CompactFoldHypBridges.bridgeZero σ z).re < -(3 / 2) := by
+  have hA := CompactFoldHypBridges.modThree_mem h hz
+  have hB := CompactFoldHypBridges.modTwo_mem h hz
+  rw [CompactFoldHypBridges.bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
+  have h2 : (3 / 2 : ℝ) * 3 < CompactFoldHypBridges.modThree σ z ^ 2 - CompactFoldHypBridges.modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
     nlinarith
-  have e : (modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2) / (2 * (-(3 / 2) - 0)) =
-      -((modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2) / 3) := by ring
+  have e : (CompactFoldHypBridges.modThree σ z ^ 2 - CompactFoldHypBridges.modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2) / (2 * (-(3 / 2) - 0)) =
+      -((CompactFoldHypBridges.modThree σ z ^ 2 - CompactFoldHypBridges.modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2) / 3) := by ring
   rw [e]
   have := (lt_div_iff₀ (by norm_num : (0 : ℝ) < 3)).2 h2
   linarith
 
-theorem abs_re_bridgeTwo_lt {z : ℂ} (hz : z ∈ domOneTwo σ) : |(bridgeTwo σ z).re| < 3 / 2 :=
-  lt_of_le_of_lt (Complex.abs_re_le_norm _) (norm_bridgeTwo_lt h hz)
+theorem abs_re_bridgeTwo_lt {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneTwo σ) : |(CompactFoldHypBridges.bridgeTwo σ z).re| < 3 / 2 :=
+  lt_of_le_of_lt (Complex.abs_re_le_norm _) (CompactFoldHypBridges.norm_bridgeTwo_lt h hz)
 
-theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz2 : z ∈ domOneTwo σ) (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2))
-    (hw1 : 0 ≤ σ.wallSide 1 z) (hw2 : 0 ≤ sideTwo σ z) :
+theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2))
+    (hw1 : 0 ≤ σ.wallSide 1 z) (hw2 : 0 ≤ CompactFoldHypBridges.sideTwo σ z) :
     angleOneAtOne σ z ≤ angleTwoAtOne σ z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hn1 : ‖bridgeOne σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
-    rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (norm_bridgeOne h hz1).2
-  have hn2 : ‖bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
-    rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (norm_bridgeTwo h hz2).1
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hn1 : ‖CompactFoldHypBridges.bridgeOne σ z - ((3 / 2 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modOne σ z := by
+    rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (CompactFoldHypBridges.norm_bridgeOne h hz1).2
+  have hn2 : ‖CompactFoldHypBridges.bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modOne σ z := by
+    rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (CompactFoldHypBridges.norm_bridgeTwo h hz2).1
   have hr1 := three_halves_lt_re_bridgeOne h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  exact Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
-    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn2) (by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
-    (by rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
+  exact Analysis.Complex.halfArg_le_negHalfArg (by linarith [(CompactFoldHypBridges.modOne_mem h hz).1]) hpos1 hpos2
+    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn2) (by rw [CompactFoldHypBridges.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [CompactFoldHypBridges.bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
 
-theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
-    (hz0 : z ∈ domZeroThree σ) (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2))
-    (hw2 : 0 ≤ sideTwo σ z) (hw0 : 0 ≤ σ.wallSide 0 z) :
+theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2))
+    (hw2 : 0 ≤ CompactFoldHypBridges.sideTwo σ z) (hw0 : 0 ≤ σ.wallSide 0 z) :
     angleTwoAtTwo σ z ≤ angleZeroAtTwo σ z := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hn2 : ‖bridgeTwo σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = modTwo σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hn2 : ‖CompactFoldHypBridges.bridgeTwo σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = CompactFoldHypBridges.modTwo σ z := by
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add]
-    exact (norm_bridgeTwo h hz2).2
-  have hn0 : ‖bridgeZero σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = modTwo σ z := by
+    exact (CompactFoldHypBridges.norm_bridgeTwo h hz2).2
+  have hn0 : ‖CompactFoldHypBridges.bridgeZero σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = CompactFoldHypBridges.modTwo σ z := by
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add]
-    exact (norm_bridgeZero h hz0).2
+    exact (CompactFoldHypBridges.norm_bridgeZero h hz0).2
   have hr0 := re_bridgeZero_lt h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
+  have := Analysis.Complex.halfArg_le_negHalfArg (by linarith [(CompactFoldHypBridges.modTwo_mem h hz).1])
     (by rw [sub_neg_eq_add]; exact hpos2) (by rw [sub_neg_eq_add]; exact hpos0)
-    (Complex.sq_of_norm_sub hn2) (Complex.sq_of_norm_sub hn0) (by rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
-    (by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
+    (Complex.sq_of_norm_sub hn2) (Complex.sq_of_norm_sub hn0) (by rw [CompactFoldHypBridges.bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [CompactFoldHypBridges.bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
   rw [sub_neg_eq_add, sub_neg_eq_add] at this
   exact this
 
-theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz0 : z ∈ domZeroThree σ) (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
-    (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re)
+theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
+    (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re)
     (hw1 : 0 ≤ σ.wallSide 1 z) (hw0 : 0 ≤ σ.wallSide 0 z) :
     angleOneAtThree σ z ≤ angleZeroAtThree σ z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hn1 : ‖bridgeOne σ z - ((0 : ℝ) : ℂ)‖ = modThree σ z := by
-    rw [ofReal_zero, sub_zero]; exact (norm_bridgeOne h hz1).1
-  have hn0 : ‖bridgeZero σ z - ((0 : ℝ) : ℂ)‖ = modThree σ z := by
-    rw [ofReal_zero, sub_zero]; exact (norm_bridgeZero h hz0).1
-  have hr1 := re_bridgeOne_pos h hz
-  have hr0 := re_bridgeZero_neg h hz
-  have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hn1 : ‖CompactFoldHypBridges.bridgeOne σ z - ((0 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modThree σ z := by
+    rw [ofReal_zero, sub_zero]; exact (CompactFoldHypBridges.norm_bridgeOne h hz1).1
+  have hn0 : ‖CompactFoldHypBridges.bridgeZero σ z - ((0 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modThree σ z := by
+    rw [ofReal_zero, sub_zero]; exact (CompactFoldHypBridges.norm_bridgeZero h hz0).1
+  have hr1 := CompactFoldHypBridges.re_bridgeOne_pos h hz
+  have hr0 := CompactFoldHypBridges.re_bridgeZero_neg h hz
+  have := Analysis.Complex.halfArg_le_negHalfArg (by linarith [(CompactFoldHypBridges.modThree_mem h hz).1])
     (by rw [sub_zero]; exact hpos1) (by rw [sub_zero]; exact hpos0)
-    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn0) (by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
-    (by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
+    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn0) (by rw [CompactFoldHypBridges.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [CompactFoldHypBridges.bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
   rw [sub_zero, sub_zero] at this
   exact this
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

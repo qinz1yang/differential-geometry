@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
@@ -256,14 +256,14 @@ theorem exists_radial_path {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) :
 theorem mem_closure_height_above {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : sphereHeight x < c) :
     x ∈ closure {z | sphereHeight x < sphereHeight z ∧ sphereHeight z < c} :=
-  (DifferentialGeometry.Analysis.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
+  (DifferentialGeometry.Topology.LevelSet.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
     (f := sphereHeight) (x := x) (contMDiff_sphereHeight x)
     (mfderiv_sphereHeight_ne_zero hx) c).1 hc
 
 theorem mem_closure_height_below {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : c < sphereHeight x) :
     x ∈ closure {z | c < sphereHeight z ∧ sphereHeight z < sphereHeight x} :=
-  (DifferentialGeometry.Analysis.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
+  (DifferentialGeometry.Topology.LevelSet.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
     (f := sphereHeight) (x := x) (contMDiff_sphereHeight x)
     (mfderiv_sphereHeight_ne_zero hx) c).2 hc
 
@@ -382,7 +382,7 @@ theorem sphere_interior_zero :
     change mfderiv sphereW.model 𝓘(ℝ, ℝ) (-g) x ≠ 0
     rw [mfderiv_neg]
     exact neg_ne_zero.mpr hne
-  have h := DifferentialGeometry.Analysis.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
+  have h := DifferentialGeometry.Topology.LevelSet.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
     (f := fun x => -g x) hg hreg
   have hleft : {y | -g y ≤ 0} =
       ({x : sphereW.Carrier | sphereHeight x ≤ -15 / 17} ∪
@@ -540,7 +540,7 @@ theorem sphere_interior :
     intro x hx
     exact mfderiv_shift_mul_ne_zero (c := -3 / 5) (d := 3 / 5)
       (by norm_num) (by norm_num) (by norm_num) hx
-  have h := DifferentialGeometry.Analysis.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
+  have h := DifferentialGeometry.Topology.LevelSet.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
     (f := g) hg hreg
   have hleft : {y | g y ≤ 0} =
       {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by

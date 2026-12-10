@@ -11,14 +11,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem normSq_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v C : ℝ) (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier)
@@ -34,7 +36,7 @@ theorem scalar_le_of_isTracedRegion_trace (H : ObservedHistory.{u})
     (hreg : H.isTracedRegion s y ρ δ C)
     (x : (H.stageAt s).Carrier) (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ)
     (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s) (hδv : (s : ℝ) - δ ≤ v)
-    (tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
+    (tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
     (e : Fin H.eventCount) (h3 : H.activeStage v ≤ e.castSucc) (h4 : e.succ ≤ H.activeStage s)
     (t' : ℝ) (hvt : (v : ℝ) < t') (h6 : H.time e.castSucc < t') (h7 : t' < H.time e.succ) :
     metricScalarAt (H.stageMetric e.castSucc t')
@@ -97,6 +99,6 @@ theorem scalar_le_of_isTracedRegion_window (H : ObservedHistory.{u})
   exact scalar_le_of_normSq_le _ _
     (normSq_congr_P6M H hact τ C _ _ hpt hb)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

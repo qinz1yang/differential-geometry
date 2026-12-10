@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem MapCPConvergenceOn.pullbackForm
     {X V W : Type*}
@@ -29,8 +29,8 @@ theorem MapCPConvergenceOn.pullbackForm
     (hDinf : ∀ x ∈ K, ContDiffAt ℝ p Dinf x)
     (hBc : ∀ᶠ i in atTop, ∀ x ∈ K, ContDiffAt ℝ p (B i) x)
     (hDc : ∀ᶠ i in atTop, ∀ x ∈ K, ContDiffAt ℝ p (D i) x) :
-    MapCPConvergenceOn K p (fun i x => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (B i x, D i x))
-      (fun x => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (Binf x, Dinf x)) := by
+    MapCPConvergenceOn K p (fun i x => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (B i x, D i x))
+      (fun x => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (Binf x, Dinf x)) := by
   let : NormedAddCommGroup (W →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let : NormedSpace ℝ (W →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   let : NormedAddCommGroup (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
@@ -61,18 +61,18 @@ theorem MapCPConvergenceOn.pullbackForm
       V →L[ℝ] V →L[ℝ] ℝ :=
     ContinuousLinearMap.precompR V (ContinuousLinearMap.compL ℝ V W ℝ).flip
   have heq (b : W →L[ℝ] W →L[ℝ] ℝ) (d : V →L[ℝ] W) :
-      L d (C b d) = _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (b, d) := by
+      L d (C b d) = _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (b, d) := by
     ext v w
     rfl
   have hresult := MapCPConvergenceOn.bilinear
     (E := X) (F := V →L[ℝ] W) (G := V →L[ℝ] W →L[ℝ] ℝ)
     (H := V →L[ℝ] V →L[ℝ] ℝ) L hK hD hBD hDinf hBDinf hDc hBDc
   have hseq : (fun i x => L (D i x) (C (B i x) (D i x))) =
-      (fun i x => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (B i x, D i x)) := by
+      (fun i x => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (B i x, D i x)) := by
     funext i x
     exact heq _ _
   have hlim : (fun x => L (Dinf x) (C (Binf x) (Dinf x))) =
-      (fun x => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm (Binf x, Dinf x)) := by
+      (fun x => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (Binf x, Dinf x)) := by
     funext x
     exact heq _ _
   rw [hseq, hlim] at hresult
@@ -148,4 +148,4 @@ theorem mapCPConvergenceOn_pullbackForm_comp_fderiv_locally
   intro x _
   simp only [A', ite_eq_left hi]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

@@ -11,16 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -56,8 +54,8 @@ def cgpSlimProjectionTags : Finset (GlobalBlockIndex L Z) :=
   Finset.univ.filter fun t => cgpInSlimProjectionTags L Z t = true
 
 open Classical in
-def cgpProjMap (t : Finset (GlobalBlockIndex L Z)) (p : X) : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
-  blockRestrict t (cgpGlobalMap L Z p)
+def cgpProjMap (t : Finset (GlobalBlockIndex L Z)) (p : X) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockRestrict t (cgpGlobalMap L Z p)
 
 
 end Defs

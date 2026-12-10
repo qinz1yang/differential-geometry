@@ -31,8 +31,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 structure MetricComparison
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,11 +45,11 @@ structure MetricComparison
     [T2Space N]
     (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric I M)
     (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
-  pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
+  pullback : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2
   pullback_eq : ∀ s, ∀ y ∈ U, ∀ (v : Fin 2 → TangentSpace J y),
     pullback s y v = (g s).inner (F y)
       (mfderiv J I F y (v 0)) (mfderiv J I F y (v 1))
-  jet : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
+  jet : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2
   jet_zero : ∀ s y v,
     jet 0 s y v = pullback s y v - (h s).inner y (v 0) (v 1)
   jet_succ : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v,
@@ -74,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 noncomputable def correction
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N) (s : ℝ) :
-    Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
   Geometry.Metric.Convergence.pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) -
     metricTensorField (I := J) (h s)
 
@@ -122,9 +122,9 @@ def compModelIsometry
         (h s).inner y v w)
     (hF : ∀ y ∈ T ⁻¹' U, MDifferentiableAt J I F (T y)) :
     MetricComparison h g (fun y => F (T y)) (T ⁻¹' U) times order eps := by
-  let PB : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
+  let PB : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
     fun s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s)
-  let JT : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
+  let JT : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
     fun b s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) + correction T h s
   refine
     { pullback := PB
@@ -213,7 +213,7 @@ def compModelIsometry
         contMDiffOn_invFun := fun x _ => T.symm.contMDiffWithinAt }
     have hΦ : (Φ : N → N) = T := rfl
     have hV : (⊤ : Set N) ⊆ Φ.source := fun _ _ => Set.mem_univ _
-    have hnorm := tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
+    have hnorm := DifferentialGeometry.Geometry.Metric.Pullback.tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
       (I := J) (Φ := Φ) (V := ⊤) hV
       (h s) (C.jet b s) (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s)) (h s)
       hδ hG a y (Set.mem_univ y)

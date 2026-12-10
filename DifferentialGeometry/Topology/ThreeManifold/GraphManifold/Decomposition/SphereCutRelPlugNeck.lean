@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -21,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 private theorem capCore_sphere_not_mem_caps (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {τ : ℝ}
@@ -234,7 +234,7 @@ theorem seam_symm_apply {z : ClosureSphere.{u}} {σ : ℝ} (hσ : |σ| < 1) :
   rw [Y.seam.source_eq]
   exact ⟨mem_univ _, (abs_lt.mp hσ).1, (abs_lt.mp hσ).2⟩
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   {X : SphereCutCapped W S E}
   (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
   (Ψ : X.Q.Carrier ≃ₘ⟮X.Q.model, X.Q.model⟯ X.Q.Carrier)

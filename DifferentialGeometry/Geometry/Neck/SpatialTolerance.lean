@@ -32,11 +32,10 @@ open Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 def SpatialNeck.mono {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {e f : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {e f : ℝ}
     (nk : SpatialNeck g e p) (hef : e ≤ f) (hf : f < 1 / 11) : SpatialNeck g f p where
   eps_pos := nk.eps_pos.trans_le hef
   eps_small := hf
@@ -50,7 +49,7 @@ def SpatialNeck.mono {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M
     exact fun y hy => nk.domain ⟨hy.1, (neg_le_neg hinv).trans_lt hy.2.1, hy.2.2.trans_le hinv⟩
   comparison := by
     have hinv := inv_anti₀ nk.eps_pos hef
-    exact Metric.Comparison.MetricComparisonOn.mono nk.comparison
+    exact DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono nk.comparison
       (fun y hy => ⟨hy.1, (neg_le_neg hinv).trans_lt hy.2.1, hy.2.2.trans_le hinv⟩)
       (Nat.ceil_le_ceil hinv) hef
 

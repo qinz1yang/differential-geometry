@@ -21,7 +21,7 @@ theorem eq_or_eq_neg_of_antipodal_projection_eq (x y : sphere (0 : E4) 1)
     (y : E4) = x ∨ (y : E4) = -x := by
   obtain ⟨γ, hγ⟩ := (SphericalSpaceFormGroup.antipodal.projection_eq_iff x y).1 h
   have hv := congrArg (fun z : sphere (0 : E4) 1 => (z : E4)) hγ
-  simp only [Geometry.sphereDiffeo_coe] at hv
+  simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] at hv
   rcases γ.2 with h1 | h1
   · left
     rw [← hv, h1]
@@ -41,7 +41,7 @@ theorem antipodal_projection_neg (p : sphere (0 : E4) 1) :
   refine (SphericalSpaceFormGroup.antipodal.projection_eq_iff _ _).2
     ⟨⟨LinearIsometryEquiv.neg ℝ, hmem⟩, ?_⟩
   refine Subtype.ext ?_
-  rw [Geometry.sphereDiffeo_coe]
+  rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
   exact rfl
 
 end DifferentialGeometry.Topology

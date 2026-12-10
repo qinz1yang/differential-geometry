@@ -12,10 +12,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -30,8 +27,8 @@ end CurveMap
 
 variable [SigmaCompactSpace M] [T2Space M]
 
-structure RicciBackground (D : RealTimeInterval) (a b : ℝ) extends
-    SmoothMetricWindow (I := I) (M := M) D a b where
+structure RicciBackground (D : Analysis.TimeInterval.RealTimeInterval) (a b : ℝ) extends
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothMetricWindow (I := I) (M := M) D a b where
   equation : DifferentialGeometry.RicciFlow.IsSolutionOn family D
   B₀ : ℝ
   B₁ : ℝ
@@ -45,9 +42,9 @@ structure RicciBackground (D : RealTimeInterval) (a b : ℝ) extends
     normSq0S (family.metric t) p 4 (family.rm04At t p) ≤ B₁ ^ 2
   nablaRicci_bound : ∀ t ∈ Icc a b, ∀ p : M,
     normSq0S (family.metric t) p 3
-      (totalNabla0SFun 2 (family.connection t) (family.ricci t) p) ≤ B₂ ^ 2
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 2 (family.connection t) (family.ricci t) p) ≤ B₂ ^ 2
 
-def RicciBackground.C {D : RealTimeInterval} {a b : ℝ}
+def RicciBackground.C {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) : ℝ :=
   1 + 3 * B.B₀ + B.B₁ + 3 * B.B₂
 
@@ -67,6 +64,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

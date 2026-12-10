@@ -40,13 +40,13 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem childCap_image_compl_range_sphereToThreeBall (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
@@ -130,7 +130,7 @@ theorem childCap_mem_childCapInterior_iff (c : ConnectedComponents Q.Carrier)
 
 def childCapInteriorMap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
-    C(Metric.ball (0 : ThreeSpace) 1,
+    C(Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1,
       E.childCapInterior c b) where
   toFun x := ⟨E.childCap c b ⟨x.1, Metric.ball_subset_closedBall x.2⟩,
     ⟨Set.mem_range_self _, (E.childCap_not_mem_core_iff c b _).mpr (by simpa only [Metric.mem_ball, dist_zero_right] using x.2)⟩⟩
@@ -139,7 +139,7 @@ def childCapInteriorMap (c : ConnectedComponents Q.Carrier)
 
 def childCapInteriorHomeomorph (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
-    Metric.ball (0 : ThreeSpace) 1 ≃ₜ
+    Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1 ≃ₜ
       E.childCapInterior c b := by
   have he : _root_.Topology.IsEmbedding (E.childCapInteriorMap c b) := by
     apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
@@ -157,23 +157,23 @@ def childCapInteriorHomeomorph (c : ConnectedComponents Q.Carrier)
 theorem simplyConnectedSpace_childCapInterior (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
     SimplyConnectedSpace (E.childCapInterior c b) := by
-  let : ContractibleSpace (Metric.ball (0 : ThreeSpace) 1) :=
+  let : ContractibleSpace (Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :=
     Metric.contractibleSpace_ball (by norm_num)
   exact (E.childCapInteriorHomeomorph c b).symm.toHomotopyEquiv.simplyConnectedSpace
 
 @[simp] theorem childCapInteriorHomeomorph_apply_val (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (x : Metric.ball (0 : ThreeSpace) 1) :
+    (b : E.ChildCapBoundary c) (x : Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :
     ((E.childCapInteriorHomeomorph c b x : E.childCapInterior c b) : SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ⟨x.1, Metric.ball_subset_closedBall x.2⟩ := rfl
 
 def annulusToThreeBall (r : ℝ) :
-    C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}, Topology.Manifold.ThreeBall) where
+    C({x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}, Topology.Manifold.ThreeBall) where
   toFun x := ⟨x.1, mem_closedBall_zero_iff.mpr x.2.2.le⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 
 def childCapOpenAnnulusMap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) :
-    C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1},
+    C({x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1},
       ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b)) where
   toFun x := ⟨E.childCap c b (annulusToThreeBall r x),
     ⟨(E.childCap_mem_childCoreNeighborhood_iff c b r _).mpr x.2.1,
@@ -183,7 +183,7 @@ def childCapOpenAnnulusMap (c : ConnectedComponents Q.Carrier)
 
 def childCoreNeighborhoodCapInteriorHomeomorph (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) :
-    {x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1} ≃ₜ
+    {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1} ≃ₜ
       ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b) := by
   have he : _root_.Topology.IsEmbedding (E.childCapOpenAnnulusMap c b r) := by
     apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
@@ -201,7 +201,7 @@ def childCoreNeighborhoodCapInteriorHomeomorph (c : ConnectedComponents Q.Carrie
 
 @[simp] theorem childCoreNeighborhoodCapInteriorHomeomorph_apply_val
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ)
-    (x : {x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}) :
+    (x : {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}) :
     ((E.childCoreNeighborhoodCapInteriorHomeomorph c b r x :
       ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b)) : SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ⟨x.1, mem_closedBall_zero_iff.mpr x.2.2.le⟩ := rfl
@@ -210,25 +210,25 @@ theorem simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) {r : ℝ}
     (hr1 : r < 1) :
     SimplyConnectedSpace ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b) := by
-  let : SimplyConnectedSpace (Metric.sphere (0 : ThreeSpace) 1) :=
+  let : SimplyConnectedSpace (Metric.sphere (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :=
     DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace
-  let : SimplyConnectedSpace ({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}) := by
+  let : SimplyConnectedSpace ({x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}) := by
     by_cases hr : 0 ≤ r
     · exact DifferentialGeometry.Topology.simplyConnectedSpace_annulus hr hr1
     · have hr0 : r < 0 := lt_of_not_ge hr
-      have hmodel : {x : ThreeSpace | r < ‖x‖ ∧ ‖x‖ < 1} =
-          Metric.ball (0 : ThreeSpace) 1 := by
+      have hmodel : {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace | r < ‖x‖ ∧ ‖x‖ < 1} =
+          Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1 := by
         ext x
         simp only [Set.mem_ofPred_eq, Metric.mem_ball, dist_zero_right]
         exact and_iff_right (hr0.trans_le (norm_nonneg x))
-      let : ContractibleSpace (Metric.ball (0 : ThreeSpace) 1) :=
+      let : ContractibleSpace (Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :=
         Metric.contractibleSpace_ball (by norm_num)
       exact (Homeomorph.setCongr hmodel).toHomotopyEquiv.simplyConnectedSpace
   exact (E.childCoreNeighborhoodCapInteriorHomeomorph c b r).symm.toHomotopyEquiv.simplyConnectedSpace
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 end ChildCapInteriorSource
@@ -245,11 +245,11 @@ noncomputable section
 open Bundle Function Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
@@ -266,7 +266,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
@@ -281,7 +281,7 @@ namespace GeometricCutoffRecord
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 end StaticNeckChildCoreSource

@@ -31,7 +31,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialEdgeLinkCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -47,12 +47,12 @@ def radialEdgeLayer : EdgeLayer carrier where
   edgeCircle _ := radialEdgeCircle
 
 theorem radialEdgeCircle_proj (q : radialEdgeSet) :
-    ∃ hx : edgeToCarrier q ∈ radialEdgeBundle.source,
-      radialEdgeBundle.proj ⟨edgeToCarrier q, hx⟩ = radialEdgeProjection q :=
-  ⟨(sub_nonpos.mp q.property).trans_lt (by norm_num : -(3 / 4 : ℝ) < 0), edgeLongitude_core q⟩
+    ∃ hx : edgeToCarrier q ∈ RadialEdgeBundle.radialEdgeBundle.source,
+      RadialEdgeBundle.radialEdgeBundle.proj ⟨edgeToCarrier q, hx⟩ = radialEdgeProjection q :=
+  ⟨(sub_nonpos.mp q.property).trans_lt (by norm_num : -(3 / 4 : ℝ) < 0), RadialEdgeBundle.edgeLongitude_core q⟩
 
 theorem radialEdgeCircle_disk (c : Circle) :
-    edgeToCarrier '' {q | radialEdgeProjection q = c} = radialEdgeBundle.disk c := by
+    edgeToCarrier '' {q | radialEdgeProjection q = c} = RadialEdgeBundle.radialEdgeBundle.disk c := by
   ext p
   constructor
   · rintro ⟨q, hc, rfl⟩
@@ -63,11 +63,11 @@ theorem radialEdgeCircle_disk (c : Circle) :
       rw [edgeToCarrier_range]
       exact hh
     obtain ⟨r, hr⟩ := hq
-    exact ⟨r, (edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc), hr⟩
+    exact ⟨r, (RadialEdgeBundle.edgeLongitude_core r).symm.trans ((congrArg RadialEdgeBundle.edgeLongitude hr).trans hc), hr⟩
 
 theorem radialEdgeCircle_rim (c : Circle) :
     edgeToCarrier '' {q | radialEdgeProjection q = c ∧ (𝓡∂ 3).IsBoundaryPoint q} =
-      radialEdgeBundle.rim c := by
+      RadialEdgeBundle.radialEdgeBundle.rim c := by
   ext p
   constructor
   · rintro ⟨q, ⟨hc, hb⟩, rfl⟩
@@ -78,13 +78,13 @@ theorem radialEdgeCircle_rim (c : Circle) :
       rw [edgeToCarrier_range]
       exact hh.le
     obtain ⟨r, hr⟩ := hq
-    refine ⟨r, ⟨(edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc), ?_⟩, hr⟩
+    refine ⟨r, ⟨(RadialEdgeBundle.edgeLongitude_core r).symm.trans ((congrArg RadialEdgeBundle.edgeLongitude hr).trans hc), ?_⟩, hr⟩
     apply radialEdge_boundary_iff.mpr
     change height (edgeToCarrier r) = -(3 / 4 : ℝ)
     exact (congrArg height hr).trans hh
 
 def radialEdgeComponentsLink :
-    EdgeComponentsLink radialEdgeBundle radialEdgeComponentModels radialEdgeLayer where
+    EdgeComponentsLink RadialEdgeBundle.radialEdgeBundle radialEdgeComponentModels radialEdgeLayer where
   handleEquiv := Equiv.refl (Fin 0)
   circleEquiv := Equiv.refl (Fin 1)
   handle_whole i := i.elim0
@@ -171,4 +171,4 @@ theorem radial_rimRegionLayer : RimRegionLayer carrier radialVertices radialEdge
   rim_handle := fun h => Fin.elim0 h
   rim_region := fun h => Fin.elim0 h
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -234,7 +234,7 @@ theorem area_variation_nonneg_of_family (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       (volume : Measure ℂ) hK hTo hΩ₁ hsub hf h0T' C hlocmin
   exact ⟨h2, h1, h3, h4⟩
 
-open Riemannian.CovariantDerivativeAlong in
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
 theorem area_variation_nonneg [T2Space M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -26,7 +26,7 @@ end ElementaryPresentation
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 end SeifertBlock
 
@@ -36,8 +36,8 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end BlockedPresentation
 
-theorem goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock (hA : FilledPantsBlockGeometry.{u})
-    (hC : ClosedTriangleBlockGeometry.{u}) : GoodBlockUnionGeometry.{u} :=
-  goodBlockUnionGeometry torusMappingClassLinear_holds hA hC
+theorem goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock (hA : Seifert.FilledPantsBlockGeometry.{u})
+    (hC : Seifert.ClosedTriangleBlockGeometry.{u}) : Seifert.GoodBlockUnionGeometry.{u} :=
+  goodBlockUnionGeometry Seifert.torusMappingClassLinear_holds hA hC
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert

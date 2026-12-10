@@ -344,7 +344,7 @@ theorem exists_partialDiffeomorph_openSubgraph_prod [FiniteDimensional ℝ F] [J
     rw [(hmono x₁).injOn h₁' h₂' e2]
   have hne : U.Nonempty := ⟨(Classical.arbitrary X, c), hch _⟩
   obtain ⟨Φ, hsrc, htgt, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hU hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hU hne hinj
   have happ : ∀ z, Φ z = (z.1, Q z) := fun z => by
     rw [hfun]
   refine ⟨Φ, hsrc, ?_, fun z => by rw [happ], fun z hz => ?_, fun x => ?_⟩

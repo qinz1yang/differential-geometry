@@ -14,16 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -59,7 +57,7 @@ theorem circlePatch_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i) w) ∧
     BijOn ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i) (C.toChain.circlePatch i)
       (ball 0 (11 / 2 * 1)) ∧
-    ∃ φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * 1)) ∧
       InvOn φ ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i) (C.toChain.circlePatch i)
         (ball 0 (11 / 2 * 1)) ∧
@@ -97,7 +95,7 @@ theorem circleBase_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     BijOn ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i)
       (C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas i)
         (gafCircleMarker P.toLocalChartAtlas i) (ρ i.1) 1) (ball 0 (11 / 2 * 1)) ∧
-    ∃ ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧
       InvOn ψ ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i)
         (C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas i)

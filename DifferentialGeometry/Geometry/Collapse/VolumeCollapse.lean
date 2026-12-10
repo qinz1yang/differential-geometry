@@ -18,8 +18,8 @@ universe u
 theorem boundaryVolumeCollapsed_of_curvatureRadius_floor (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {w R : ℝ} (hw : 0 < w) (hR : 0 < R)
     (hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
-      ENNReal.ofReal R ≤ curvatureRadius g p)
-    (hvolume : (Integral.Measure.riemannianVolumeMeasure W.model W.Carrier g) univ ≤
+      ENNReal.ofReal R ≤ CurvatureRadius.curvatureRadius g p)
+    (hvolume : (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure W.model W.Carrier g) univ ≤
       ENNReal.ofReal (w * R ^ 3)) : boundaryVolumeCollapsed W g w := by
   intro p hp r hr hrad
   have hf := hfloor p hp

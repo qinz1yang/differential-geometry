@@ -9,7 +9,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.DoubleCylinder
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 abbrev Interior := sphereMappingTorusInteriorDomain
 
@@ -117,4 +117,4 @@ theorem interiorBand_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
   rw [heq] at h
   exact h
 
-end DifferentialGeometry.Topology.DoubleCylinder
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment

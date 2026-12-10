@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -88,7 +88,7 @@ theorem isometry_diameterCircleCoordinate
         AddCircle.dist_coe_eq_abs_of_le_half_period h2D hbound, neg_sub_neg, abs_sub_comm]
       exact (dist_eq_abs_sub_of_outside_diameter_segment hκ hcomp hsegments hD.le hσ ho hdiam hx hy).symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -98,7 +98,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -174,7 +174,7 @@ theorem exists_opposite_diameter_arc_of_point_outside
   exact ⟨τ, hτ, hτ0, hτD, ⟨w, hτx⟩, hout,
     mem_range_or_mem_range_of_opposite_diameter_arcs hκ hcomp hsegments hD hσ hτ ho hdiam hτ0 hout⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -182,7 +182,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -262,7 +262,7 @@ theorem exists_circle_isometry_of_outside_diameter_segment
     hκ hcomp hsegments hD hσ hτ ho hdiam hzero hend hout
   exact ⟨e, hσe⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 
 section
@@ -271,7 +271,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [Nontrivial X]
 
@@ -306,6 +306,6 @@ theorem exists_interval_or_circle_isometry_of_compact_dimH_le_one
     change e p - e p = 0
     exact sub_self _
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

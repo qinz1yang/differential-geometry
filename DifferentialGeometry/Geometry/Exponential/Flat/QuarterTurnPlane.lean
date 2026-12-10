@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -58,4 +58,4 @@ theorem orderFour_orthogonal_square_neg (L : E3 ≃ₗᵢ[ℝ] E3) (horder : ord
     rw [hfix, hfix]
   exact involution_orthogonal_neg (L ^ 2) hp hn hpos2 q x hq hfix2 horth
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

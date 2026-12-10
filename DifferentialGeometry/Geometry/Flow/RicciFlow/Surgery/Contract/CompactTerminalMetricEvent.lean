@@ -24,7 +24,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 open scoped EuclideanSpace
@@ -37,7 +37,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 theorem exists_initialTerminalRegion_with_empty_boundary_of_compact_low_components
     (D : OneStepIncoming.{u}) {ε Λ r : ℝ}
@@ -65,7 +65,7 @@ theorem exists_initialTerminalRegion_with_empty_boundary_of_compact_low_componen
         metricScalarAt D.terminal.metric (rep c) ≤ (r ^ 2)⁻¹ :=
     Classical.choose_spec (hrep c)
   have hcore (c : {c // c ∈ component}) :
-      ∃ S : SmoothSphericalRegion D.stage,
+      ∃ S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage,
         S.region = Subtype.val '' connectedComponent (rep c) ∧ IsEmpty S.Boundary ∧
         S.interiorImage = Subtype.val '' connectedComponent (rep c) ∧
         ∀ x : D.slab.terminalRegularOpen,
@@ -76,10 +76,10 @@ theorem exists_initialTerminalRegion_with_empty_boundary_of_compact_low_componen
         (hcompact c.1 (rep c) (hrep_spec c).1 (hrep_spec c).2)
     refine ⟨S, hregion, hboundary, hinterior, ?_⟩
     intro x hx
-    apply SmoothSphericalRegion.interiorImage_subset_interior S
+    apply DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion.interiorImage_subset_interior S
     rw [hinterior]
     exact ⟨x, ConnectedComponents.coe_eq_coe'.mp hx, rfl⟩
-  let core : {c // c ∈ component} → SmoothSphericalRegion D.stage :=
+  let core : {c // c ∈ component} → DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage :=
     fun c => Classical.choose (hcore c)
   have hcore_spec (c : {c // c ∈ component}) :
       (core c).region = Subtype.val '' connectedComponent (rep c) ∧
@@ -186,8 +186,8 @@ theorem exists_metricCutCapEvent_of_compact_low_components
       metricScalarAt D.terminal.metric x ≤
         ((D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime) ^ 2)⁻¹ →
       IsCompact (connectedComponent x)) :
-    ∃ (Q : OrientedThreeStage.{u})
-      (E : Topology.MetricCutCapEvent D.stage Q D.startTime D.endTime),
+    ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+      (E : EventData.MetricCutCapEvent D.stage Q D.startTime D.endTime),
       E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
       IsEmpty E.transition.trace.tubes.Index ∧
       E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing ∧
@@ -210,8 +210,8 @@ theorem exists_metricCutCapEvent_of_compact_low_components
             metricScalarAt D.terminal.metric x ≤
               ((D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) ∧
       ∃ K : Set D.slab.terminalRegularOpen, IsCompact K ∧
-        riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric K := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ ≤
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.slab.terminalRegularOpen D.terminal.metric K := by
   classical
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hfamily⟩ :=
     exists_uniform_horn_cut_metricCutCapEvent_volume_debit.{u}
@@ -241,7 +241,7 @@ theorem exists_metricCutCapEvent_of_compact_low_components
       D.singular f R hRet
   have htraceImage := retained_image_eq_of_trace_heq hdisc hcap htrace
   have himage := htraceImage.trans (retained_image_of_buffered_finite_caps
-      StandardCap.transitionEnd_pos (fun j => (d j).precision_pos)
+      DifferentialGeometry.Geometry.Neck.transitionEnd_pos (fun j => (d j).precision_pos)
       (fun j => (d j).precision_lt_one) f hf hd R hnontrivial)
   refine ⟨_, E, hincoming, hterminal, hempty, hold, hbfr, hpinch, hscalar, ?_, ?_, ?_⟩
   · intro x hx
@@ -253,7 +253,7 @@ theorem exists_metricCutCapEvent_of_compact_low_components
     simpa only [P'.coreRadius_eq] using hx
   · have hcores : E.transition.trace.tubes.core = cutCore f := by
       rw [htubes]
-      exact TubeSystem.ofBufferedCharts_core (fun j => (d j).precision_pos)
+      exact DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts_core (fun j => (d j).precision_pos)
         (fun j => (d j).precision_lt_one) f hf hd
     have hmeets := retainedCore_component_meets_scalar_sublevel_of_image_subset
       D.slab.terminalRegularOpen D.terminal.metric f (P'.coreRadius ^ 2)⁻¹

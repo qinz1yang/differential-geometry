@@ -5,12 +5,14 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
 @[expose] public section
 
 open scoped ContDiff _root_.Topology RealInnerProductSpace
-open Set DifferentialGeometry.Topology.Morse.CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
-namespace DifferentialGeometry.Topology.ModelField
+namespace DifferentialGeometry.Topology.Morse.Strip.Foundations
 
 noncomputable section
 
@@ -1199,4 +1201,4 @@ theorem exists_avoid_image_euclidean {k l : â„•} (hlt : k < l) {O : Set (Fin k â
 
 end
 
-end DifferentialGeometry.Topology.ModelField
+end DifferentialGeometry.Topology.Morse.Strip.Foundations

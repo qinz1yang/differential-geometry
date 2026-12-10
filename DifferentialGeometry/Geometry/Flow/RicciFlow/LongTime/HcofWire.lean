@@ -53,13 +53,13 @@ private theorem preparedSpatialPhysicalQualityRequest_cofinal_C11HC
     (hζX.trans (le_add_of_nonneg_right zero_le_one))
 
 theorem hcof_of_cofinal_request {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
     (hCof : ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
       let req := request Aact E rTerm qDeriv ρ
       req.1 ≤ (E + 1)⁻¹ ∧ E ≤ req.2.1 ∧ E ≤ (req.2.2.1 : ℝ))
     (hrNext : ∀ n, 0 < rNext n)
-    (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
+    (W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
       (1 / ((n : ℝ) + 2)) (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) :

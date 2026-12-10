@@ -187,7 +187,7 @@ theorem exists_contDiff_compact_isotopy_eqOn_radial_interpolation
           (fun x hx => hB.subset ⟨x, hx, rfl⟩)
           (mem_sphere_zero_iff_norm.mp z.property.2) (hBx z.val.2 z.property.2) z.property.1
     obtain ⟨φ, hφK, hφ⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
         hGloc hK ((nonempty_Icc.mpr zero_le_one).prod hne) hGi
     have hφfst : ∀ z ∈ φ.source, (φ z).1 = z.1 := by
       intro z _

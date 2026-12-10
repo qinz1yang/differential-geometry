@@ -14,15 +14,14 @@ open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
 protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
     IsConnected (univ : Set W) := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -38,20 +37,20 @@ protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
 
 namespace FiniteHorn
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem edist_eq_ofReal_dist (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem edist_eq_ofReal_dist (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (x y : W) :
     riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
   let : ConnectedSpace W := connectedSpace_iff_univ.mpr H.tube.isConnected_univ
-  let : RiemannianBundle (fun z : W => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun z : W => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
+  let : RiemannianBundle (fun z : W => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun z : W => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
   have hfinite : riemannianEDistOf g x y ≠ ⊤ :=
-    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := Topology.Manifold.ThreeSpaceModel) x y
-  rw [H.intrinsic, Metric.metricDistance, ENNReal.ofReal_toReal hfinite]
+    DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x y
+  rw [H.intrinsic, Neck.metricDistance, ENNReal.ofReal_toReal hfinite]
 
-theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     ∃ delta : ℝ, 0 < delta ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < delta → x ∈ H.subend i := by
@@ -132,7 +131,7 @@ theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric Topology.Manif
   exact (not_lt_of_ge hlower) hupper
 
 private theorem radius_le_endpoint_dist_of_isCompact_closedBall
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) (x : W) {R : ℝ}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) (x : W) {R : ℝ}
     (hK : IsCompact (Metric.closedBall x R)) :
     R ≤ dist (x : UniformSpace.Completion W) H.endpoint := by
   by_contra hnot
@@ -163,18 +162,18 @@ private theorem radius_le_endpoint_dist_of_isCompact_closedBall
   exact H.endpoint_missing y heq
 
 theorem collar_endpoint_distance_lower_bound
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g)
-    {Q : ℝ} (hQ : 0 < Q) (C : CylinderReference)
-    (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞)
-    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
-    (cmp : Metric.Comparison.MetricComparisonOn (fun _ => C.metric 0)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g)
+    {Q : ℝ} (hQ : 0 < Q) (C : Neck.CylinderReference)
+    (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞)
+    {U : Set Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => C.metric 0)
       (fun _ => scaleMetric Q hQ g) F U times order eps)
     (heps : eps ≤ 1 / 2) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) :
     R / 4 ≤ Real.sqrt Q * dist (F (p, 0) : UniformSpace.Completion W) H.endpoint := by
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hcompact := collar_isCompact_closedBall C (fun _ => scaleMetric Q hQ g) F
+  have hcompact := Neck.collar_isCompact_closedBall C (fun _ => scaleMetric Q hQ g) F
     cmp rfl heps hzero hR (r := R / 4) (by linarith) hsource hslab p
   have hset : Metric.closedBall (F (p, 0)) (R / 4 / Real.sqrt Q) =
       riemannianClosedBallOf (scaleMetric Q hQ g) (F (p, 0)) (R / 4) := by
@@ -192,4 +191,4 @@ theorem collar_endpoint_distance_lower_bound
 
 end FiniteHorn
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

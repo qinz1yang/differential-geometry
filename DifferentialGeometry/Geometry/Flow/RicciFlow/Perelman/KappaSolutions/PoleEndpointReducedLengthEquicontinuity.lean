@@ -16,15 +16,14 @@ section AncientReducedLengthSpatialDifference
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -38,7 +37,7 @@ theorem abs_redLength_sub_le_of_ancient
         (riemannianEDistOf (F.S.metric (-tau)) x y).toReal := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have hnonneg (z : F.M) : 0 ≤ redLength F.S 0 p z tau := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -46,7 +45,7 @@ theorem abs_redLength_sub_le_of_ancient
     apply lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
     intro s hs w
     simpa only [zero_sub] using (hC (-s) (by
-      rw [ancientTimeInterval_carrier]
+      rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
       exact neg_nonpos.mpr hs.1) w).1
   have hcont := continuous_redLength_of_ancient F hF p htau
   have hmin := fun z ↦ exists_lRegularized_minimizer_of_ancient F hF p z htau
@@ -106,8 +105,7 @@ section AncientReducedLengthTimeModulus
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -115,7 +113,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -140,10 +138,9 @@ end AncientReducedLengthTimeModulus
 
 section PoleEndpointReducedLengthEquicontinuity
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -154,14 +151,14 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
-  PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
+  Compactness.Foundations.PointedFlowData.t2 Compactness.Foundations.PointedFlowData.sigmaCompact
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -169,22 +166,22 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
 namespace HalfLineMetricConvergenceData
 
-theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -197,7 +194,7 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (((U).term 0).S.metric s) z (by norm_num : 0 < 4) _ hz⟩
   have hapos : 0 < a := zero_lt_one.trans_le ha
   obtain ⟨n, hn⟩ := exists_nat_gt c
@@ -209,19 +206,19 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
         _ = 0 - c := (zero_sub c).symm
         _ ≤ 1 - c := sub_le_sub_right zero_le_one c).trans hs.1
     · exact hs.2.trans (sub_nonpos.mpr ha)
-  let coW : FlowMetricConvergenceData Phi R bf hsrc (1 - c) (1 - a) :=
-    FlowMetricConvergenceData.restrict Phi
-      (HalfLineMetricConvergenceData.atWindow Phi co n) hsub
+  let coW : Compactness.Fields.FlowMetricConvergenceData Phi R bf hsrc (1 - c) (1 - a) :=
+    Compactness.Fields.FlowMetricConvergenceData.restrict Phi
+      (Compactness.Fields.Open.HalfLineMetricConvergenceData.atWindow Phi co n) hsub
   have hcarrier : Icc (1 - c) (1 - a) ⊆ (Y).D.carrier := by
     intro s hs
     change s ≤ 0
     exact hs.2.trans (sub_nonpos.mpr ha)
-  have hG := FlowMetricConvergenceData.metric_cont (htgt := htgt) (Φ := Phi) hcarrier coW
+  have hG := Compactness.Fields.FlowMetricConvergenceData.metric_cont (htgt := htgt) (Φ := Phi) hcarrier coW
   obtain ⟨B, hB, hdist⟩ :=
-    FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_compact
+    Compactness.Fields.FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_compact
       Phi R hR bf hsrc coW hG hJ
   obtain ⟨V, _hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) hapos hbase
   refine ⟨(Real.sqrt 3 / Real.sqrt a * Real.sqrt V) * B,
@@ -258,12 +255,12 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
     hapos ht.1 (hcostk x hx t ht) (hcostk y hy t ht) hreal
   simpa only [mul_assoc] using hbound
 
-theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 0 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -273,7 +270,7 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_inte
         redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t| ≤
           C * |s - t| := by
   obtain ⟨V, hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   refine ⟨(2 * max c 0 / a ^ 2) * V, by positivity, ?_⟩
@@ -283,12 +280,12 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_inte
     ((U).term (phi (co.φ k))) (hancient (phi (co.φ k))) p (Phi.map (co.φ k) y)
     ha hs ht hV (hk y hy s hs) (hk y hy t ht)
 
-theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -300,11 +297,11 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on
         redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t| ≤
           C * (riemannianEDistOf R x y).toReal + D * |s - t| := by
   obtain ⟨C, hC, hspace⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact (htgt := htgt)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨Dt, hDt, htime⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval (htgt := htgt)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) (zero_lt_one.trans_le ha) hbase
   refine ⟨C, Dt, hC, hDt, ?_⟩
@@ -313,14 +310,14 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on
   exact (abs_sub_le _ _ _).trans
     (add_le_add (hspacek x hx y hy s hs hxy) (htimek y hy s hs t ht))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interval
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interval
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -331,18 +328,18 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (((U).term 0).S.metric s) z (by norm_num : 0 < 4) _ hz⟩
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance
   let : RiemannianBundle (fun x : P.M ↦ TangentSpace I x) := ⟨R.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : P.M ↦ TangentSpace I x) :=
     ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
-  let : MetricSpace P.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := P.M)
+  let : MetricSpace P.M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := P.M)
   have hedist (x y : P.M) : edist x y = riemannianEDistOf R x y :=
     IsRiemannianManifold.out (I := I) x y
   obtain ⟨C, Dt, _hC, _hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨N, hN⟩ := eventually_atTop.mp hmodulus
@@ -373,6 +370,6 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end PoleEndpointReducedLengthEquicontinuity

@@ -58,7 +58,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 

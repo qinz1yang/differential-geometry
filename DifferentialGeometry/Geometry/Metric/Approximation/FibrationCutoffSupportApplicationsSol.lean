@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
@@ -55,4 +55,4 @@ theorem slim_cutoff_original_domain_buffer {Z : Type*} [MetricSpace Z]
     (by simpa using hmeet)
   simpa using hb.1.trans hb.2.1
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

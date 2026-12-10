@@ -16,12 +16,11 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 private theorem hamiltonP_time_differentiableAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M) :
     DifferentiableAt ℝ (fun s =>
       tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x
@@ -53,7 +52,7 @@ private theorem ricciEndAt_metricRicci_eq_ricciSharp
   exact metricRicciAt_apply_eq_ricciTensor g x v w
 
 theorem hamiltonP_pullback_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F →L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -62,7 +61,7 @@ theorem hamiltonP_pullback_hasDerivWithinAt
     (v : Fin 3 → F) :
     HasDerivWithinAt (fun s => hamiltonPAt (S.metric s) x (fun q => ι s (v q)))
       (deriv (fun s => hamiltonPAt (S.metric s) x (fun q => ι t (v q))) t +
-        covariantEndomorphismAction0S (hamiltonPAt (S.metric t) x)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (hamiltonPAt (S.metric t) x)
           (ricciSharp (S.metric t) x) (fun q => ι t (v q))) J t := by
   let A := fun s => tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x
     (hamiltonPAt (S.metric s) x)
@@ -80,11 +79,11 @@ theorem hamiltonP_pullback_hasDerivWithinAt
     simpa only [A, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using heq
   have hd := hA.hasDerivAt.hasDerivWithinAt.continuousMultilinearMap_apply
     (fun q : Fin 3 => hι (v q))
-  rw [heval', covariantEndomorphismAction0S_apply]
+  rw [heval', DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S_apply]
   exact hd
 
 theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -113,15 +112,15 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
   have hevol := hamiltonP_fixed_heat_component_of_ricci_flow S hS t x B hB a b c
   dsimp only at hevol
   rw [ricciEndAt_metricRicci_eq_ricciSharp] at hevol
-  have hlap : metricTrace0S2TensorInBasis B (identityInvMetric (Idx := Fin n))
-      ((CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.metric t))
+  have hlap : metricTrace0S2TensorInBasis B (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n))
+      ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.metric t))
         (metricCov_smooth (S.metric t)) (hamiltonPField (S.metric t))).nabla2A x) =
       roughLap0SField (S.metric t) (hamiltonPField (S.metric t)) x := by
     ext tail
     rw [roughLap0SField_apply, roughLap0STensor_apply,
       metricTraceFirstTwo0SAt_eq_sum_basis (S.metric t) B
-        (identityInvMetric (Idx := Fin n))
-        (metricInverseInBasis_identity_of_orthonormal (S.metric t) B hB),
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (S.metric t) B hB),
       metricTrace0S2TensorInBasis_apply]
     rfl
   rw [hlap] at hevol
@@ -140,8 +139,8 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
   exact hresult
 
 private theorem hamiltonMOrigin_time_differentiableAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S D) (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     {n : ℕ} (x : M) (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (horth : ∀ i j, (S.metric clock.time).inner x (basis i) (basis j) =
       if i = j then 1 else 0) :
@@ -177,8 +176,8 @@ private theorem hamiltonMOrigin_time_differentiableAt
     (ContinuousLinearEquiv.refl ℝ (TangentSpace I x)) (by simp [A]) hA hTA
 
 theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S D) (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
@@ -277,8 +276,8 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   have hlap := hamiltonMOriginField_rough_laplacian_component clock.origin clock.time
     (S.metric clock.time) x B hB a b
   dsimp only at hlap
-  have htrace : metricTrace0S2TensorInBasis B (identityInvMetric (Idx := Fin n))
-      ((CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.metric clock.time))
+  have htrace : metricTrace0S2TensorInBasis B (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n))
+      ((TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.metric clock.time))
         (metricCov_smooth (S.metric clock.time))
         (hamiltonMOriginField clock.origin clock.time (S.metric clock.time))).nabla2A x) =
       roughLap0SField (S.metric clock.time)
@@ -286,8 +285,8 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
     ext tail
     rw [roughLap0SField_apply, roughLap0STensor_apply,
       metricTraceFirstTwo0SAt_eq_sum_basis (S.metric clock.time) B
-        (identityInvMetric (Idx := Fin n))
-        (metricInverseInBasis_identity_of_orthonormal (S.metric clock.time) B hB),
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (S.metric clock.time) B hB),
       metricTrace0S2TensorInBasis_apply]
     rfl
   rw [htrace] at hlap
@@ -301,7 +300,7 @@ variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace
   [ContMDiffVectorBundle ∞ F V I]
 
 theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) {n : ℕ}
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
@@ -357,8 +356,8 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
   exact hd
 
 theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S D) (clock : HarnackClock) (ht : clock.time ∈ D.regular) {n : ℕ}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular) {n : ℕ}
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι clock.time x).toContinuousLinearMap))

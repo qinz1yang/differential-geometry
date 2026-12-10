@@ -25,11 +25,11 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction (metricScalarAt_restrictOpen)
 open Set TopologicalSpace
 open scoped _root_.Manifold ContDiff
 
-variable {H : ObservedHistory.{u}} {first first' : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first first' : Fin (H.eventCount + 1)}
   {hle : first ≤ Fin.last H.eventCount}
 
 theorem regularOpenBackwardTrace_survivorDomain (hff : first ≤ first') :
@@ -52,7 +52,7 @@ section flow
 
 variable {s' : ℝ}
   {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s'}
-  {gflow : ℝ → SmoothRiemannianMetric ThreeModel
+  {gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle)}
 
 private theorem s16c_pullback_at
@@ -74,7 +74,7 @@ private theorem s16c_pullback_at
   · have hvi := hnext i rfl
     rw [hslab i hm (Fin.le_last _) v ⟨hmv, hvi.le⟩,
       H.backwardSurvivorSlabMetric_before first _ hle i hm (Fin.le_last _) hvi,
-      ObservedHistory.stageMetric_castSucc_apply]
+      EventData.ObservedHistory.stageMetric_castSucc_apply]
   · rw [hcur v ⟨hmv, hvh.trans_lt hs'⟩, hG v ⟨hmv, hvh⟩, ← localPullMetric_subtype_val]
     have hmap : H.backwardSurvivorMap first (Fin.last H.eventCount) hle (Fin.last H.eventCount)
         hm (Fin.le_last _) = Subtype.val :=
@@ -118,7 +118,7 @@ theorem survivorFlow_window
 
 end flow
 
-theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
+theorem strongNeckBranch_of_full (H : EventData.ObservedHistory.{u}) {s' : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s'}
     {ε t : ℝ} {y : (H.stage (Fin.last H.eventCount)).Carrier}
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) t,
@@ -129,9 +129,9 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
     ∃ (U : Opens (H.stage (Fin.last H.eventCount)).Carrier) (hyU : y ∈ U)
       (a : Icc (0 : ℝ) H.horizon)
       (E : RegularOpenBackwardTrace H (H.activeStage a) U)
-      (S : SolutionFamily (I := ThreeModel) (M := U)),
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
       (a : ℝ) = t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹ ∧
-      IsSolutionOn S (RealTimeInterval.closed
+      IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed
           (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
           (sub_le_self _ (inv_nonneg.mpr hpos.le))) ∧
       (∀ v : Icc (0 : ℝ) H.horizon, ∀ hav : a ≤ v,
@@ -140,7 +140,7 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
             (E.atStage (H.activeStage v) (H.activeStage_mono hav) (Fin.le_last _))
             (E.atStage_isLocalDiffeomorph _ _ _)) ∧
       S.metric t = (H.stageMetric (Fin.last H.eventCount) t).restrictOpen U ∧
-      Nonempty (StrongNeck S (RealTimeInterval.closed
+      Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed
           (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
           (sub_le_self _ (inv_nonneg.mpr hpos.le))) ε ⟨y, hyU⟩ t) := by
   subst ht
@@ -180,13 +180,13 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
 
 end StrongSupplyPack
 
-theorem strongCanonicalSupply_of_pointwise_full {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_of_pointwise_full {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (hfull : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (ρ s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric ε C1 C2 x,
         W.capTubeHasNeckChart ε ∧
-        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -201,13 +201,13 @@ theorem strongCanonicalSupply_of_pointwise_full {P : OrientedThreeStage.{u}} {g 
   exact strongNeckBranch_of_full s.history hG rfl
     (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR) hF
 
-theorem strongCanonicalSupply_of_towerFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_of_towerFull {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (hfull : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (ρ s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric ε C1 C2 x,
         W.capTubeHasNeckChart ε ∧
-        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -217,10 +217,10 @@ theorem strongCanonicalSupply_of_towerFull {P : OrientedThreeStage.{u}} {g : P.M
   strongCanonicalSupply_of_backwardTrace (strongCanonicalSupply_of_pointwise_full hfull)
 
 theorem a12Enhanced_of_chain_towerFull {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧
@@ -237,9 +237,9 @@ theorem a12Enhanced_of_chain_towerFull {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         (∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
           ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric ε C1 C2 x,
             W.capTubeHasNeckChart ε ∧
-            ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+            ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
               ∃ (s' : ℝ)
                 (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
                 (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,

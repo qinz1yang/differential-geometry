@@ -8,10 +8,10 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,7 +32,7 @@ theorem centralVariationAcceleration_eq_zero_of_geodesic_germ
 theorem centralVariationAcceleration_eq_zero_of_isGeodesicAt_germ
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (b : ℝ) {beta : ℝ → M}
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (b : ℝ) {beta : ℝ → M}
     (hbeta : IsGeodesicAt (I := I) g beta 0)
     (heq : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta) :
     centralVariationAcceleration (I := I) g f b = 0 := by
@@ -58,12 +58,12 @@ theorem centralVariationAcceleration_eq_zero_of_eventually_constant
     have hueq : (fun r ↦ f r c) =ᶠ[𝓝 u] fun _ ↦ p := hu
     rw [hueq.mfderiv_eq, mfderiv_const]
     rfl
-  change covDerivAlong (I := I) g (fun u ↦ f u c)
+  change CovariantDerivativeAlong.covDerivAlong (I := I) g (fun u ↦ f u c)
     (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I (fun r ↦ f r c) u (1 : ℝ)) 0 = 0
   calc
-    _ = covDerivAlong (I := I) g (fun u ↦ f u c)
+    _ = CovariantDerivativeAlong.covDerivAlong (I := I) g (fun u ↦ f u c)
         (fun u ↦ (0 : TangentSpace I (f u c))) 0 :=
-      covDerivAlong_congr_of_eventuallyEq (I := I) g (fun u ↦ f u c) hvel
+      Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g (fun u ↦ f u c) hvel
     _ = 0 := covDerivAlong_zero (I := I) g (fun u ↦ f u c) 0
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

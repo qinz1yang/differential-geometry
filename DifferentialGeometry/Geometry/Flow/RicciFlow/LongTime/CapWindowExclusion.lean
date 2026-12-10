@@ -10,14 +10,13 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
@@ -31,7 +30,7 @@ theorem hnotK_of_capWindowScalar {K : ℕ → RetainedCoreHistory.{u}}
       (hl : i.succ ≤ (j n).castSucc) (z : ((K n).stage (j n).castSucc).Carrier)
       (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl z)
       (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x →
       ‖x.val‖ < ((n : ℝ) + 1) + 1 →
       t n - (K n).time i.succ ≤
@@ -47,7 +46,7 @@ theorem hnotK_of_capWindowScalar {K : ℕ → RetainedCoreHistory.{u}}
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤
@@ -80,7 +79,7 @@ theorem stageDerivative_of_incoming (K : RetainedCoreHistory.{u}) {q : ℝ}
   subst hm
   have hfun : ∀ t, metricScalarAt (K.toHistory.stageMetric j.castSucc t) z =
       (K.toHistory.event j).incoming.flow.scalar t z := fun t => by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     rfl
   simp only [hfun] at hR ⊢
   exact h1 z v ⟨hlo, hv2⟩ hR
@@ -95,7 +94,7 @@ theorem hnotK_of_capWindowWitness {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
     (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount))
     (hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) <
       ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
-    {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
+    {Kh : ℕ → EventData.ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (hσ : ∀ n, (σ n : ℝ) = t n) (hyG : ∀ n, HEq (y n) (yG n))
     (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n))
@@ -103,7 +102,7 @@ theorem hnotK_of_capWindowWitness {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤
@@ -114,7 +113,7 @@ theorem hnotK_of_capWindowWitness {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤

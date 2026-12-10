@@ -6,20 +6,16 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Boc
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
 
 variable
@@ -39,37 +35,37 @@ theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x
         (Φ.toSection x) ≤ B ^ 2)
     (W : SmoothCcTensor g 0 2) :
-    |tensorL2Inner (I := I) (M := M) g 0 2
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2 W).toFun
-        (operatorFieldApply (I := I) (M := M) g 4 2 Φ
-          (iteratedCovGrad (I := I) g 0 2 2 W)).toFun| ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Φ
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W)).toFun| ≤
       B * h2CovsumC K *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ ^ 2 := by
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ ^ 2 := by
   classical
   let L : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 W
   let A : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 4 2 Φ
-      (iteratedCovGrad (I := I) g 0 2 2 W)
-  let H2 : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Φ
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W)
+  let H2 : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖
   have hH2 : 0 ≤ H2 := norm_nonneg _
   have hK : 0 ≤ h2CovsumC K := h2CovsumC_nonneg K
   have hW2sum :
-      ‖iteratedCovGrad (I := I) g 0 2 2 W‖ ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W‖ ≤
         ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j W‖ := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j W‖ := by
     exact Finset.single_le_sum
-      (fun j _ => norm_nonneg (iteratedCovGrad (I := I) g 0 2 j W))
+      (fun j _ => norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j W))
       (by decide)
   have hW2 :
-      ‖iteratedCovGrad (I := I) g 0 2 2 W‖ ≤ h2CovsumC K * H2 :=
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W‖ ≤ h2CovsumC K * H2 :=
     hW2sum.trans (by
       simpa only [H2] using
         covsum_hs_two (I := I) (M := M) g 2 hact W)
   have hA : ‖A‖ ≤ B * (h2CovsumC K * H2) := by
     have happ := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g 4 2 Φ
-      (iteratedCovGrad (I := I) g 0 2 2 W) B hB hΦ
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W) B hB hΦ
     exact happ.trans (mul_le_mul_of_nonneg_left hW2 hB)
   have hL : ‖L‖ = H2 := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
@@ -82,13 +78,13 @@ theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
     simpa only [L, H2, Nat.zero_add, Nat.reduceMul, Nat.cast_ofNat,
       norm_ccHs_eq_smoothHs] using heven.symm
   have hpair :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤
         ‖L‖ * ‖A‖ := by
     rw [← SmoothCcTensor.inner_def (I := I) (M := M) L A]
     exact abs_real_inner_le_norm L A
-  change |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤ _
+  change |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤ _
   calc
-    |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun|
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun|
         ≤ ‖L‖ * ‖A‖ := hpair
     _ ≤ H2 * (B * (h2CovsumC K * H2)) := by
       rw [hL]
@@ -104,20 +100,20 @@ theorem operator_field_application_second_covariant_derivative_pairing_h4_bound
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x
         (Φ.toSection x) ≤ B ^ 2)
     (U : SmoothCcTensor g 0 2) :
-    |tensorL2Inner (I := I) (M := M) g 0 2
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 U)).toFun
-        (operatorFieldApply (I := I) (M := M) g 4 2 Φ
-          (iteratedCovGrad (I := I) g 0 2 2
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Φ
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2
             (oneMinusConnLapSmooth (I := I) g 0 2 U))).toFun| ≤
       B * h2CovsumC K *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ ^ 2 := by
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ ^ 2 := by
   have hpair := operator_field_application_second_covariant_derivative_pairing_h2_bound (I := I) (M := M) g hact hB Φ hΦ
     (oneMinusConnLapSmooth (I := I) g 0 2 U)
   have hshift :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (oneMinusConnLapSmooth (I := I) g 0 2 U)‖ =
-        ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ := by
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ := by
     rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
       (I := I) (M := M) g 2 U).symm

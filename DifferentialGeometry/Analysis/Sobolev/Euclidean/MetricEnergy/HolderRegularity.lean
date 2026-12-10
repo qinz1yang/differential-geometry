@@ -68,7 +68,7 @@ theorem exists_harmonic_replacement_error_bound_of_metric_minimality
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j)) := by linarith
   refine ⟨h, hh, htrace, hhC, hEuler, ?_⟩
-  exact integral_weakGrad_difference_sq_le_of_harmonic_comparison hΩ hz hh htrace hEuler
+  exact Elliptic.Euclidean.Harmonic.integral_weakGrad_difference_sq_le_of_harmonic_comparison hΩ hz hh htrace hEuler
     A₀ hsym hlam hε hcoerce B
     (fun v w => (hBz.apply_continuousLinearMap v).apply_continuousLinearMap w)
     (fun v w => (hBh.apply_continuousLinearMap v).apply_continuousLinearMap w)
@@ -225,7 +225,7 @@ theorem exists_holder_harmonic_comparison_of_metric_minimality
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j)) := by linarith
   refine ⟨h, hh, hEuler, ?_⟩
-  exact integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison hR hα hLz hz hh
+  exact Elliptic.Euclidean.Harmonic.integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison hR hα hLz hz hh
     htrace hEuler B (DifferentialGeometry.Analysis.isCompact_coordinate_box C)
     hzC hhC hzc hBLip hsym hlam hcoerce hHolder hle'
 
@@ -324,7 +324,7 @@ theorem exists_energy_and_holder_bounds_of_continuous_metric_minimizer
     obtain ⟨h, hh, _, hEuler, herr⟩ := hc c s hs hcs
     exact ⟨h, hh, hEuler, herr⟩
   obtain ⟨σ, K, hσ, hσR, hK, hpower⟩ :=
-    exists_weak_energy_power_bound_of_arbitrarily_small_harmonic_error hz happ
+    Elliptic.Euclidean.Harmonic.exists_weak_energy_power_bound_of_arbitrarily_small_harmonic_error hz happ
       (by norm_num : (0 : ℝ) < 3 / 2) (by norm_num : (3 / 2 : ℝ) < 2)
   have hsub : ball (0 : V) σ ⊆ ball (0 : V) R := ball_subset_ball hσR.le
   let hzσ (i : Fin m) := (hz i).restrict isOpen_ball hsub

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarR
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -28,11 +28,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private theorem stage_segment_of_finite_edist
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (x y : P.Carrier)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (x y : P.Carrier)
     (hfinite : riemannianEDistOf g x y ≠ ⊤) :
     let ell := (riemannianEDistOf g x y).toReal
     ∃ γ : ℝ → P.Carrier, γ 0 = x ∧ γ ell = y ∧
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
       ∀ v ∈ Icc (0 : ℝ) ell, ∀ w ∈ Icc (0 : ℝ) ell,
         riemannianEDistOf g (γ v) (γ w) = ENNReal.ofReal |v - w| := by
   classical
@@ -66,7 +66,7 @@ private theorem stage_segment_of_finite_edist
     exact ⟨γ, hzero, hend, hsmooth, hmin⟩
 
 theorem exists_stage_escape_scalar_ray
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -75,7 +75,7 @@ theorem exists_stage_escape_scalar_ray
     (r : ℕ → ℝ) (htime : ∀ i, 2 * r i ^ 2 < (t i : ℝ))
     (hsmall : ∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
       (t i) (p i) (r i))
-    (hvol : ∀ i, ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤ ballVolume
+    (hvol : ∀ i, ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((F.tower.history (idx i)).toHistory.stageMetric
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i))
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
@@ -91,25 +91,25 @@ theorem exists_stage_escape_scalar_ray
     let stage := fun i => (F.tower.history (idx i)).toHistory.stageAt (t i)
     let metric := fun i => (F.tower.history (idx i)).toHistory.stageMetric
       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun i =>
           { M := (stage i).Carrier
             basepoint := anchor i
             metric := scaleMetric (Q i) (hQ i) (metric i) } }
     ∀ (σ : ℕ → ℕ), StrictMono σ →
-    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-      (maps : PointedRiemannianConvergenceMaps X Pl σ)
-      (M : MetricConvergenceData maps),
+    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (maps : Convergence.PointedRiemannianConvergenceMaps X Pl σ)
+      (M : Convergence.MetricConvergenceData maps),
       (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
     ∀ rad : ℕ → ℝ, (∀ n, 0 < rad n) → Tendsto rad atTop (𝓝 rho) →
       (∀ n, riemannianClosedBallOf (X.obj (σ n)).metric
         (X.obj (σ n)).basepoint (rad n) ⊆ maps.target n) →
       (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop, ∀ y ∈ maps.source n,
-        ∀ v : TangentSpace ThreeModel y,
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
           (1 - eta) * Pl.metric.inner y v v ≤
             (X.obj (σ n)).metric.inner (maps.map n y)
-              (mfderiv ThreeModel ThreeModel (maps.map n) y v)
-              (mfderiv ThreeModel ThreeModel (maps.map n) y v)) →
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.map n) y v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.map n) y v)) →
       (∀ R : ℝ, 0 ≤ R → R < rho →
         IsCompact (riemannianClosedBallOf Pl.metric Pl.basepoint R)) →
       (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) →
@@ -125,7 +125,7 @@ theorem exists_stage_escape_scalar_ray
         (riemannianEDistOf (X.obj (σ n)).metric (anchor (σ n)) (z n)).toReal) ∧
       Tendsto ell atTop (𝓝 rho) ∧
       (∀ n, γ n 0 = anchor (σ n) ∧ γ n (ell n) = z n ∧
-        ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (γ n)) ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (γ n)) ∧
       (∀ n, ∀ v ∈ Icc (0 : ℝ) (ell n), ∀ w ∈ Icc (0 : ℝ) (ell n),
         riemannianEDistOf (X.obj (σ n)).metric (γ n v) (γ n w) =
           ENNReal.ofReal |v - w|) ∧
@@ -180,21 +180,21 @@ theorem exists_stage_escape_scalar_ray
       (by linarith : 0 ≤ rho + 1) hdAnchor le_rfl (hanchor (σ n)) _ hphysical
     exact hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
       (mul_pos hA (hsmall (σ n)).1)).mpr (mul_lt_mul_of_pos_right hfit (hsmall (σ n)).1))
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨φ, ray, hφ, hray, hbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint hrho rad ell
       hrad hell hradlim helllim (fun n y hy => htarget n
         (show riemannianEDistOf _ _ _ ≤ _ from hy.le)) hlower (by
         intro K hK D hD
-        obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+        obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
           M (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
         filter_upwards [eventually_ge_atTop N] with n hn
         intro x hx v
         have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
         change (X.obj (σ n)).metric.inner (maps.partialDiffeomorph n x)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) -
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v) -
             Pl.metric.inner x v v ≤ (D ^ 2 - 1) * Pl.metric.inner x v v at hh
         calc
           _ ≤ (D ^ 2 - 1) * Pl.metric.inner x v v + Pl.metric.inner x v v :=
@@ -223,7 +223,7 @@ theorem exists_stage_escape_scalar_ray
   have hlimit (v : Ico (0 : ℝ) rho) : Tendsto (fun n =>
       metricScalarAt (metric (σ (φ n))) (γ (φ n) v) / Q (σ (φ n)))
       atTop (𝓝 (metricScalarAt Pl.metric (ray v))) := by
-    have hh := pointedScalar_tendsto_of_inverse_tendsto (M.compSubseq φ hφ) hcanonical'
+    have hh := Convergence.pointedScalar_tendsto_of_inverse_tendsto (M.compSubseq φ hφ) hcanonical'
       (fun n => γ (φ n) v) (hstay v)
       ((hconv {v} isCompact_singleton).tendsto_at (mem_singleton v))
     change Tendsto (fun n =>

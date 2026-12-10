@@ -16,11 +16,11 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 def discOneR (K : SphDatum) (r : ℝ) : Set ℂ :=
   {z | 1 + conj K.σ.vertexOne * z ≠ 0 ∧ ‖K.σ.rotOne z‖ < r}
@@ -121,8 +121,8 @@ def discOneMirror : Set ℂ := {z | conj z ∈ L.discOne}
 
 end SphLayout
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

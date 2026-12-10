@@ -9,14 +9,14 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε τ : ℝ}
 
 noncomputable def toKleinerLottOfSmallError (f : PointedBallApprox p q R ε)
     (hτ : 0 < τ) (hτone : τ < 1) (hR : τ⁻¹ ≤ R) (hε : 2 * ε ≤ τ) :
-    KleinerLottApprox p q τ := by
+    KleinerLottApproximation.KleinerLottApprox p q τ := by
   classical
   let F : X → Y := fun x => if hx : dist x p ≤ R then f.toFun ⟨x, hx⟩ else q
   have hF (x : X) (hx : dist x p ≤ R) : F x = f.toFun ⟨x, hx⟩ := by
@@ -47,4 +47,4 @@ theorem toKleinerLottOfSmallError_apply (f : PointedBallApprox p q R ε)
   classical
   simp only [toKleinerLottOfSmallError, dite_eq_left hx]
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

@@ -10,19 +10,18 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 
 universe u
@@ -31,7 +30,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section DyadicWindowLift
 
-theorem dyadic_window_lift {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem dyadic_window_lift {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -114,7 +113,7 @@ theorem dyadic_window_lift {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end DyadicWindowLift
 
-theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hstep_of_window_beta {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -189,7 +188,7 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r)) :
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
@@ -246,7 +245,7 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) := by
   intro ε R k hε hR
@@ -275,7 +274,7 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨n, first, last, ordered, a', b', hat, has, hsb, hb, stages, φ, hφ.mono hsub,
     fun r hr hrs p hp => hheq r hr hrs p (hsub hp)⟩
 
-theorem discrete_from_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem discrete_from_beta {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (β : ℝ → ℝ)
     (hreq :
@@ -333,7 +332,7 @@ theorem discrete_from_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r)) :
     ∃ (Tth : ℝ),
@@ -392,7 +391,7 @@ theorem discrete_from_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1))
             (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) ∧
         ∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),

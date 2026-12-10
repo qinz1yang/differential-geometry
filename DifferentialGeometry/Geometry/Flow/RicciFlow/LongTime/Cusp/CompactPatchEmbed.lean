@@ -18,8 +18,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regularCrossing_samePresentation {P Q P' Q' : OrientedThreeStage.{u}}
-    {a s a' s' : ℝ} {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
+theorem regularCrossing_samePresentation {P Q P' Q' : ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {a s a' s' : ℝ} {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
     F.RegularCrossing (carrierHomeo R.incomingStage_eq p)
       (carrierHomeo R.outgoingStage_eq q) := by
@@ -54,14 +54,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem carrierHomeo_trans {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h2 : B = C)
+theorem carrierHomeo_trans {A B C : ThreeManifold.EventData.OrientedThreeStage.{u}} (h1 : A = B) (h2 : B = C)
     (a : A.Carrier) :
     carrierHomeo (h1.trans h2) a = carrierHomeo h2 (carrierHomeo h1 a) := by
   subst h1; subst h2; rfl
 
 namespace HistEmb
 
-protected theorem trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
+protected theorem trans {H K L : EventData.ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
     HistEmb H L where
   le := E1.le.trans E2.le
   stage_eq j := (E1.stage_eq j).trans (E2.stage_eq (embIdx E1.le j))
@@ -84,7 +84,7 @@ protected theorem trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : H
 
 end HistEmb
 
-theorem HistEmb.of_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
+theorem HistEmb.of_samePresentation {H K : EventData.ObservedHistory.{u}} (R : H.SamePresentation K) :
     HistEmb H K where
   le := R.count_eq.le
   stage_eq j := R.stage_eq j
@@ -96,7 +96,7 @@ theorem HistEmb.of_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePrese
     have h2 := R.count_eq
     omega
 
-theorem HistEmb.restrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
+theorem HistEmb.restrict (K : EventData.ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
     HistEmb (K.restrict a) K where
   le := Nat.le_of_lt_succ (K.activeStage a).isLt
   stage_eq _ := rfl
@@ -111,7 +111,7 @@ theorem HistEmb.restrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon)
     rw [Fin.le_iff_val_le_val] at h2
     omega
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem HistEmb.tower (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
     HistEmb (T.history n) (T.history N) :=
@@ -119,7 +119,7 @@ theorem HistEmb.tower (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
     (HistEmb.restrict (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
       rw [T.horizon_eq]; exact_mod_cast hnN⟩)
 
-theorem HistEmb.activeStage {H K : ObservedHistory.{u}} (E : HistEmb H K)
+theorem HistEmb.activeStage {H K : EventData.ObservedHistory.{u}} (E : HistEmb H K)
     (t : Icc (0 : ℝ) H.horizon) :
     embIdx E.le (H.activeStage t) =
       K.activeStage ⟨t.1, t.2.1, t.2.2.trans E.horizon_le⟩ := by

@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.Manifold.OneManifold
 
 section Helpers
 

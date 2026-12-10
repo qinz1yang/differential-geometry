@@ -4,18 +4,17 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.P
 
 public section
 
-open DifferentialGeometry.TensorMetric (tensorPointwiseNorm)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorPointwiseNorm)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,6 +73,6 @@ theorem tensorPointwiseNorm_intervalIntegral_sq_le_of_affine_bound
     exact hmono
   exact pow_le_pow_left₀ hnorm_nonneg hfinal 2
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric

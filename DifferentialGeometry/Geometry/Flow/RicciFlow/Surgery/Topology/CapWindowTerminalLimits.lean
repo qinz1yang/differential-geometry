@@ -20,14 +20,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MinimizingSegment
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -41,17 +43,17 @@ namespace ObservedHistory
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.endpoint_scalar_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
+  RicciRestriction.metricScalarAt_restrictOpen _ _ _
 
 
-private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_growing_preparation :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_eventually_backward_window_on_bounded_scalar_ball_of_growing_preparation :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
     ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
-      ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+      ∀ (H : ℕ → EventData.ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
       (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
@@ -78,17 +80,17 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_grow
         |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤ C * (A i).flow.scalar t y ^ 2) →
       ∀ x : ∀ i, ((H i).stage (last i)).Carrier,
       Tendsto (fun i => (A i).flow.scalar (time i) (x i)) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       (∀ᶠ i in atTop, ∀ y, y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
           (R / Real.sqrt ((A i).flow.scalar (time i) (x i))) →
         (A i).flow.scalar (time i) y ≤ 2 * Amax * (A i).flow.scalar (time i) (x i)) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
       ∃ θ : ℝ, 0 < θ ∧ 6 * C * (Amax * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
@@ -97,19 +99,19 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_grow
           ∀ y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
             (R / Real.sqrt ((A i).flow.scalar (time i) (x i))),
             Nonempty (BackwardPointTrace (H i) first (last i) hle y) := by
-  obtain ⟨C, hC, hbase⟩ := exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact
+  obtain ⟨C, hC, hbase⟩ := EventData.ObservedHistory.exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact
   refine ⟨C, hC, ?_⟩
   intro R Amax hR hAmax eps heps hepssmall
-  let rcap := StandardCap.transitionEnd + eps⁻¹ + 2 +
-    2 * (2 * StandardCap.transitionEnd + (R + 1) * Real.sqrt (8 * Amax))
+  let rcap := DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 2 +
+    2 * (2 * DifferentialGeometry.Geometry.Neck.transitionEnd + (R + 1) * Real.sqrt (8 * Amax))
   let D := 64 * (rcap + eps⁻¹) + 1
-  have hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap := by
+  have hrcap : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < rcap := by
     dsimp [rcap]
-    nlinarith [StandardCap.transitionEnd_pos, Real.sqrt_nonneg (8 * Amax), mul_nonneg (by linarith : 0 ≤ R + 1) (Real.sqrt_nonneg (8 * Amax))]
+    nlinarith [DifferentialGeometry.Geometry.Neck.transitionEnd_pos, Real.sqrt_nonneg (8 * Amax), mul_nonneg (by linarith : 0 ≤ R + 1) (Real.sqrt_nonneg (8 * Amax))]
   have hfit : 64 * (rcap + eps⁻¹) < D := by dsimp [D]; linarith
-  have hcapture : 2 * StandardCap.transitionEnd + (R + 1) * Real.sqrt (8 * Amax) < rcap / 2 := by
+  have hcapture : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + (R + 1) * Real.sqrt (8 * Amax) < rcap / 2 := by
     dsimp [rcap]
-    nlinarith [StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+    nlinarith [DifferentialGeometry.Geometry.Neck.transitionEnd_pos, inv_pos.mpr heps]
   obtain ⟨δ₀, hδ₀, htrace⟩ := hbase R Amax hR hAmax 4 le_rfl D rcap eps
     heps hepssmall hrcap hfit hcapture
   intro H last time A hinit parameters records hcanonical hmargin hm herrorlim hcap
@@ -138,9 +140,9 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_grow
   simpa only [f, map_add_atTop_eq_nat] using hmapped
 
 
-private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_buffered_backward_traces_of_scalar_derivative_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
-      ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+      ∀ (H : ℕ → EventData.ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
       let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
@@ -169,8 +171,8 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
         |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤ C * (A i).flow.scalar t y ^ 2) →
       ∀ x : ∀ i, (G i).terminalRegularOpen,
       Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       ∀ hQ : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val,
@@ -180,10 +182,10 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
           y ∈ riemannianClosedBallOf
             (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQ i) (L i).metric) (x i) R →
           metricScalarAt (L i).metric y ≤ B * (A i).flow.scalar (time i) (x i).val) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i).val, v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i).val, v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i).val * Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i).val v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
       ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
@@ -199,7 +201,7 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
               (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQ i) (L i).metric) (x i) (R + r),
               Nonempty (BackwardPointTrace (H i) first (last i) hle y.val)) ∧
             (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val := by
-  obtain ⟨C, hC, hbase⟩ := exists_eventually_backward_window_on_bounded_scalar_ball_of_growing_preparation
+  obtain ⟨C, hC, hbase⟩ := EventData.ObservedHistory.exists_eventually_backward_window_on_bounded_scalar_ball_of_growing_preparation
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H last time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ rho hrho hupper hfail R hR hRrho
@@ -212,7 +214,7 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
   have hscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A i).flow.scalar (time i) y.val := by
     change metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) y = _
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     rfl
   have hbound : ∀ᶠ i in atTop, ∀ y,
       y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i).val
@@ -251,9 +253,9 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     exact ht y.val (((A i).mem_scaled_endpoint_closedBall_iff _ (hQ i) (x i) y (R + r)).mp hy)
 
 
-private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
-      ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+      ∀ (H : ℕ → EventData.ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
       let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
@@ -282,14 +284,14 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
         |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤ C * (A i).flow.scalar t y ^ 2) →
       ∀ x : ∀ i, (G i).terminalRegularOpen,
       Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       ∀ hQ : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val,
       (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (time i),
-        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-          |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
             C * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
               Real.sqrt (((G i).flow.metric t).inner y v v)) →
       (∀ i, q₀ ≤ (A i).flow.scalar (time i) (x i).val) →
@@ -298,10 +300,10 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
           riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQ i) (L i).metric)
             (x i) y < ENNReal.ofReal R →
           metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i).val, v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i).val, v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i).val * Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i).val v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
       ∃ (rho : ℝ), 0 < rho ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
@@ -327,14 +329,14 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
               (x (ind i)) (z i)).toReal) atTop (𝓝 rho) ∧
           Tendsto (fun i => metricScalarAt (L (ind i)).metric (z i) /
             (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) atTop atTop := by
-  obtain ⟨C, hC, hbuffer⟩ := exists_buffered_backward_traces_of_scalar_derivative_contacts
+  obtain ⟨C, hC, hbuffer⟩ := EventData.ObservedHistory.exists_buffered_backward_traces_of_scalar_derivative_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H last time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ hinterior hqQ hfailure hfail
   have hscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A i).flow.scalar (time i) y.val := by
     change metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) y = _
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     rfl
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds
@@ -351,13 +353,13 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
   exact (div_le_iff₀ (hQ i)).mp (hi.2 y hy)
 
 
-theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ C₀ η ε₀ δ₀ B : ℝ, 0 < C₀ ∧ 1 ≤ B ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (j : Fin H.eventCount) (last : Fin (H.eventCount + 1))
+      ∀ (H : EventData.ObservedHistory.{u}) (j : Fin H.eventCount) (last : Fin (H.eventCount + 1))
         (hle : j.succ ≤ last) (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s)
         (L : G.TerminalLimitMetric), G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (parameters : CutoffParameters) (records : ∀ k : Fin H.eventCount, GeometricCutoffRecord H k parameters)
@@ -384,12 +386,12 @@ theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
       ((records j).static b).neck.scale ≤ Cscale * Q → 0 ≤ d → 0 ≤ ρ →
       ∀ y : G.terminalRegularOpen,
       riemannianEDistOf L.metric x y ≤ ENNReal.ofReal (d / Real.sqrt Q) →
-      2 * StandardCap.transitionEnd + (d + ρ) * Real.sqrt Cscale < r / 2 →
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + (d + ρ) * Real.sqrt Cscale < r / 2 →
       ∀ p ∈ riemannianClosedBallOf L.metric y (ρ / Real.sqrt Q), ∀ k ≤ N,
-        curvDerivNormSq k (scaleMetric Q hQ L.metric) p ≤ Cscale ^ (k+2) * B ∧
-        curvDerivNorm k (scaleMetric Q hQ L.metric) p ≤ Real.sqrt (Cscale ^ (k+2) * B) := by
+        CurvatureOperator.Derivatives.curvDerivNormSq k (scaleMetric Q hQ L.metric) p ≤ Cscale ^ (k+2) * B ∧
+        CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ L.metric) p ≤ Real.sqrt (Cscale ^ (k+2) * B) := by
   obtain ⟨C₀, hC₀, _, η, ε₀, δ₀, B, hB, hη, hε₀, hεhalf, hδ₀, hprepared⟩ :=
-    exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bound.{u, 0, 0, u} N D r eps C heps hepssmall hr hfit
+    EventData.ObservedHistory.exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bound.{u, 0, 0, u} N D r eps C heps hepssmall hr hfit
   refine ⟨C₀, η, ε₀, δ₀, B, hC₀, hB, hη, hε₀, hεhalf, hδ₀, ?_⟩
   intro H j last hle s G L hinit parameters records b hcanonical hmargin hm hε q₀ a₀ hq₀
     hq₀cap hacap hfixed hlower hδ hderiv hfinal htime z x A hbirth Q Cscale d ρ hQ hCscale
@@ -398,23 +400,23 @@ theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
   obtain ⟨x₀, δ, k, datum, w, hdatum, hmetric, hcap⟩ := hcanonical
   obtain ⟨u, hu, hucap⟩ := hcap z
   have hD : 0 < D := by
-    have := StandardCap.transitionEnd_pos
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have := inv_pos.mpr heps
     linarith
-  let inc : standardCapWindow D → standardCapWindow parameters.modelRadius :=
+  let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow parameters.modelRadius :=
     TopologicalSpace.Opens.inclusion (by
       intro v hv
       change ‖v‖ < parameters.modelRadius + 1
       change ‖v‖ < D + 1 at hv
       linarith)
-  let uSmall : standardCapWindow D := ⟨u.val, by
+  let uSmall : StaticCap.standardCapWindow D := ⟨u.val, by
     change ‖u.val‖ < D + 1
     have := inv_pos.mpr heps
     linarith⟩
   have hinc : inc uSmall = u := Subtype.ext rfl
-  have hmetric' : ∀ v (a b : TangentSpace ThreeModel v), w.windowMetric.inner v a b =
+  have hmetric' : ∀ v (a b : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel v), w.windowMetric.inner v a b =
       S.neck.scale * (H.initialMetric j.succ).inner (S.window v)
-        (mfderiv ThreeModel ThreeModel S.window v a) (mfderiv ThreeModel ThreeModel S.window v b) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v a) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v b) := by
     intro v a b
     rw [← H.event_output j]
     exact hmetric v a b
@@ -430,19 +432,19 @@ theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
   linarith
 
 
-theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_terminal_closedBall_curvature_derivative_bound
     (N : ℕ) (D rcap eps : ℝ) (C : ℝ≥0)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
+    (hrcap : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < rcap)
     (hfit : 64 * (rcap + eps⁻¹) < D) :
     ∃ C₀ η ε₀ δ₀ Bcap : ℝ, 0 < C₀ ∧ 1 ≤ Bcap ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)), first ≤ last →
+      ∀ (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)), first ≤ last →
       ∀ (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (x : G.terminalRegularOpen) (a r q Q θ : ℝ),
       0 ≤ a → 0 < r → 0 < q → q ≤ Q → ∀ hQ : 1 ≤ Q, 0 < θ → θ ≤ 1 / 4 →
       6 * C * θ ≤ 1 → 4 * θ ≤ η →
-      2 * StandardCap.transitionEnd + (2 * a + r) * 2 < rcap / 2 →
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + (2 * a + r) * 2 < rcap / 2 →
       IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)) →
       ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
@@ -478,13 +480,13 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last → s - θ / Q < H.time k.succ) →
       let B := 4 * Real.sqrt 3 * (1 + Phi 4 + Phi 0)
       ∀ y ∈ riemannianClosedBallOf L.metric x (a / Real.sqrt Q), ∀ m ≤ N,
-        curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤
+        CurvatureOperator.Derivatives.curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤
           max (shiLocalUniformBound 3 m (B * (θ / 4))
             (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
               (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m)
             (Real.sqrt ((4 : ℝ) ^ (m+2) * Bcap)) := by
   obtain ⟨C₀, η, ε₀, δ₀, Bcap, hC₀, hBcap, hη, hε₀, hεhalf, hδ₀, hcapjets⟩ :=
-    exists_uniform_canonical_cap_closedBall_curvature_derivative_bound N D rcap eps C
+    EventData.ObservedHistory.exists_uniform_canonical_cap_closedBall_curvature_derivative_bound N D rcap eps C
       heps hepssmall hrcap hfit
   refine ⟨C₀, η, ε₀, δ₀, Bcap, hC₀, hBcap, hη, hε₀, hεhalf, hδ₀, ?_⟩
   intro H first last hle s G L hinit x a r q Q θ ha hr hq hqQ hQ hθ hθsmall
@@ -512,23 +514,23 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
     exact (hwhole y hy m hmN).2.trans (le_max_right _ _)
 
 
-theorem exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initialIdentification
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initialIdentification
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (N : ℕ) (D Dbig rcap eps c ρ q : ℝ) (C : ℝ≥0)
     (hmargin : D + 1 ≤ Dbig) (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
+    (hrcap : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < rcap)
     (hfit : 64 * (rcap + eps⁻¹) < D) :
     ∃ (Phi : ℝ → ℝ) (η ε₀ δ₀ Bcap : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       1 ≤ Bcap ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (first last : Fin (H.eventCount + 1)), first ≤ last →
       ∀ (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (x : G.terminalRegularOpen) (a r Q θ : ℝ),
       0 ≤ a → 0 < r → q ≤ Q → ∀ hQ : 1 ≤ Q, 0 < θ → θ ≤ 1 / 4 →
       6 * C * θ ≤ 1 → 4 * θ ≤ η →
-      2 * StandardCap.transitionEnd + (2 * a + r) * 2 < rcap / 2 →
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + (2 * a + r) * 2 < rcap / 2 →
       IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)) →
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
         ∀ y : (H.stage k.castSucc).Carrier, ∀ t ∈ Ioo (H.time k.castSucc) (H.time k.succ),
@@ -550,23 +552,23 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initial
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last → s - θ / Q < H.time k.succ) →
       let B := 4 * Real.sqrt 3 * (1 + Phi 4 + Phi 0)
       ∀ y ∈ riemannianClosedBallOf L.metric x (a / Real.sqrt Q), ∀ m ≤ N,
-        curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤
+        CurvatureOperator.Derivatives.curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤
           max (shiLocalUniformBound 3 m (B * (θ / 4))
             (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
               (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m)
             (Real.sqrt ((4 : ℝ) ^ (m+2) * Bcap)) := by
   obtain ⟨C₀, η, εjet, δjet, Bcap, hC₀, hBcap, hη, hεjet, hεjethalf, hδjet, hbound⟩ :=
-    exists_uniform_terminal_closedBall_curvature_derivative_bound N D rcap eps C
+    EventData.ObservedHistory.exists_uniform_terminal_closedBall_curvature_derivative_bound N D rcap eps C
       heps hepssmall hrcap hfit
-  have hDbig : StandardCap.transitionEnd < Dbig := by
-    have := StandardCap.transitionEnd_pos
+  have hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig := by
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have := inv_pos.mpr heps
     linarith
   obtain ⟨εscalar, hεscalar, hcaplower⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window Dbig hDbig
   obtain ⟨a₀, δscale, _, hδscale, hscales⟩ :=
     exists_uniform_identified_initial_pinching_and_static_cap_scale P g
       (q₀ := q) (C₀ := C₀) hc hρ hC₀
-  obtain ⟨Phi, hPhi, hpinch⟩ := Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
+  obtain ⟨Phi, hPhi, hpinch⟩ := Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
   refine ⟨Phi, η, min εjet εscalar, min δjet δscale, Bcap, hPhi, hBcap, hη,
     lt_min hεjet hεscalar, (min_le_left _ _).trans hεjethalf, lt_min hδjet hδscale, ?_⟩
   intro H hH first last hle s G L hinit x a r Q θ ha hr hqQ hQ hθ hθsmall hbudget
@@ -595,18 +597,18 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initial
     hroom hcrossTime
 
 
-theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
     (D rcap eps R₁ : ℝ) (C : ℝ≥0)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
+    (hrcap : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < rcap)
     (hfit : 64 * (rcap + eps⁻¹) < D)
     (hR₁ : 0 < R₁) (hRmargin : R₁ + 1 < D)
-    (hreserve : 2 * StandardCap.transitionEnd + 4 < R₁ / 2) :
+    (hreserve : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + 4 < R₁ / 2) :
     ∃ C₀ η ε₀ δ₀ κ : ℝ, 0 < C₀ ∧ 0 < κ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     ∀ (θ : ℝ) (hθ : 0 < θ), θ ≤ 1 / 4 → 4 * θ ≤ η →
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
-    ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    ∀ (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
       {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
       (x : G.terminalRegularOpen) {r q : ℝ} (hr : 0 < r),
     r ≤ 1 → let Q := 16 / r ^ 2;
@@ -648,7 +650,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
     6 * C * θ ≤ 1 →
     let K := riemannianClosedBallOf L.metric x (r / 2)
     (∃ (p : H.backwardSurvivorIncomingFootprint first last hle G K)
-      (S : SolutionFamily (I := ThreeModel)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (M := H.backwardSurvivorIncomingFootprint first last hle G K)),
       H.backwardSurvivorIncomingFootprintMap first last hle G K p = x ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
@@ -664,24 +666,24 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       (∀ t ∈ Icc (H.time last) s,
         S.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
           (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
-      ∃ B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed (s - θ / Q) s (sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q))))) S ⟨s, sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q)), le_rfl⟩,
+      ∃ B : Noncollapsing.FlowMetricBall (D := (RealTimeInterval.closed (s - θ / Q) s (sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q))))) S ⟨s, sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q)), le_rfl⟩,
         B.center = p ∧ B.radius = α * r / 4 ∧ B.IsParabolicallyRmControlled ∧
         B.set = riemannianBallOf (S.metric s) p (α * r / 4) ∧
         H.backwardSurvivorIncomingFootprintMap first last hle G K '' B.set =
           riemannianBallOf L.metric x (α * r / 4) ∧
-        B.volume = riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
+        B.volume = riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen L.metric
           (riemannianBallOf L.metric x (α * r / 4)) ∧
         IsCompact (riemannianClosedBallOf (S.metric s) p (α * r / 4))) ∨
       ENNReal.ofReal κ * ENNReal.ofReal (α * r / 4) ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen L.metric
           (riemannianBallOf L.metric x (α * r / 4)) := by
   obtain ⟨C₀,η,ε₀,δ₀,κ,hC₀,hκ,hη,hε₀,hεhalf,hδ₀,hvolume⟩ :=
-    exists_uniform_canonical_cap_nearby_ball_volume_lower D rcap eps R₁ C heps hepssmall
+    EventData.ObservedHistory.exists_uniform_canonical_cap_nearby_ball_volume_lower D rcap eps R₁ C heps hepssmall
       hrcap hfit hR₁ hRmargin
   refine ⟨C₀,η,ε₀,δ₀,κ,hC₀,hκ,hη,hε₀,hεhalf,hδ₀,?_⟩
   intro Phi hPhi θ hθ hθsmall hηθ
   obtain ⟨α,hα,hα1,hαθ,hball⟩ :=
-    exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound hPhi hθ hθsmall
+    EventData.ObservedHistory.exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound hPhi hθ hθsmall
   refine ⟨α,hα,hα1,hαθ,?_⟩
   intro H first last hle s G L x r q hr hr1 Q hinit hcompact hq hqQ hderiv hfinal hpinch hpinchFinal hRm hcrossTime parameters records hcap hmargin hm haccuracy hcanonical hδ a₀ hfixed hlower hscalePremises hroom hbudget
   rcases hball H first last hle G L x hr hr1 hinit hcompact hq hqQ
@@ -715,7 +717,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
     simpa only [hrad] using hv
 
 
-private theorem terminal_ray_sqrt_radius_lt_four
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.terminal_ray_sqrt_radius_lt_four
     (q radius : ℝ) (hq : 0 < q) (hradius : 0 < radius)
     (hqr : q < 4 * (16 / radius ^ 2)) :
     Real.sqrt q * (radius / 2) < 4 := by
@@ -731,19 +733,19 @@ private theorem terminal_ray_sqrt_radius_lt_four
   have hn := mul_nonneg (Real.sqrt_nonneg q) hradius.le
   nlinarith only [hs, hn]
 
-theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     (N : ℕ) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + 2 * eps⁻¹ + 1) < D)
-    (hdepth : 2 * StandardCap.transitionEnd + 4000 < r / 2)
+    (hdepth : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + 4000 < r / 2)
     (hN : ⌈eps⁻¹⌉₊ ≤ N) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ C : ℝ≥0,
       ∃ η ε₀ δ₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
       ∀ (rho : ℝ), 0 < rho → ∀ R : Ico 0 rho → ℝ,
       Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop →
       ∀ᶠ tau : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-      ∀ (H : ℕ → ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)
+      ∀ (H : ℕ → EventData.ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)
         (last : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, (event i).succ ≤ last i)
         (time : ℕ → ℝ)
         (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (time i))
@@ -793,16 +795,16 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
       Tendsto (fun i => metricScalarAt (L i).metric (γ i (ell i)) / Q i) atTop atTop → False := by
   let r₁ := r + eps⁻¹ + 1
   have hepssmall' : eps < 1 / 11 := by linarith only [hepssmall]
-  have hr₁ : StandardCap.transitionEnd + eps⁻¹ + 1 < r₁ := by
+  have hr₁ : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r₁ := by
     dsimp [r₁]
     linarith only [hr, inv_pos.mpr heps]
   have hfit₁ : 64 * (r₁ + eps⁻¹) < D := by dsimp [r₁]; linarith only [hfit]
   have hfit' : r + eps⁻¹ + 1 ≤ D := by
     have hrpos : 0 < r := by
-      linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+      linarith only [hr, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, inv_pos.mpr heps]
     linarith only [hfit, hrpos, inv_pos.mpr heps]
   obtain ⟨C₀, B, Cderiv, hC₀, hB, hCderiv, hproducer⟩ :=
-    exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
+    EventData.ObservedHistory.exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r₁ eps heps hepssmall hr₁ hfit₁
   refine ⟨C₀, hC₀, fun C => ?_⟩
   obtain ⟨η, ε₀, δ₀, hη, hε₀, hεhalf, hδ₀, hmake⟩ := hproducer C
@@ -831,20 +833,20 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     rw [← mul_assoc, div_mul_cancel₀ _ (hQ i).ne']
   have hqnorm (i) : 0 < qnorm i := div_pos (cap i).neck.scale_pos (hQ i)
   let Φ := fun i => (H i).backwardSurvivorIncomingMap (event i).succ (last i) (hle i) (G i) ∘ Ξ i
-  have hΦ (i) : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Φ i) :=
+  have hΦ (i) : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Φ i) :=
     isLocalDiffeomorph_comp ((H i).backwardSurvivorIncomingMap_isLocalDiffeomorph
       (event i).succ (last i) (hle i) (G i)) (hΞ i)
   have hinj (i) : Function.Injective (Φ i) :=
     ((H i).backwardSurvivorIncomingMap_injective (event i).succ (last i) (hle i) (G i)).comp
       (hΞsmooth i).isEmbedding.injective
-  have hmetric' (i) (z : standardCapWindow D) (v w : TangentSpace ThreeModel z) :
+  have hmetric' (i) (z : StaticCap.standardCapWindow D) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
       (g i).inner z v w = qnorm i * (h i).inner (Φ i z)
-        (mfderiv ThreeModel ThreeModel (Φ i) z v) (mfderiv ThreeModel ThreeModel (Φ i) z w) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ i) z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ i) z w) := by
     exact (hterminal i z v w).trans
       (hratio i
         ((L i).metric.inner (Φ i z)
-          (mfderiv ThreeModel ThreeModel (Φ i) z v)
-          (mfderiv ThreeModel ThreeModel (Φ i) z w)))
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ i) z v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ i) z w)))
   have hscaled (i) : scaleMetric (qnorm i) (hqnorm i) (h i) =
       scaleMetric (q i) (cap i).neck.scale_pos (L i).metric := by
     apply SmoothRiemannianMetric.ext_inner
@@ -855,7 +857,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     filter_upwards [hnear] with i hi
     rw [hscaled i, show Φ i (u i) = y i from hΞpoint i]
     have hroot : Real.sqrt ((cap i).neck.scale) * (radius i / 2) < 4 :=
-      terminal_ray_sqrt_radius_lt_four (cap i).neck.scale (radius i)
+      EventData.ObservedHistory.terminal_ray_sqrt_radius_lt_four (cap i).neck.scale (radius i)
         (cap i).neck.scale_pos hi.1 hi.2.1
     rw [edistOf_scale]
     apply le_of_lt
@@ -878,7 +880,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     (by simpa only [hscalar] using hmark) (by simpa only [hscalar] using hend)
 
 
-abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
+abbrev _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       ∀ (H : ℕ → RetainedCoreHistory.{u})
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -909,14 +911,14 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
         |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤ C * (A i).flow.scalar t y ^ 2) →
       ∀ x : ∀ i, (G i).terminalRegularOpen,
       Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       ∀ hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val,
       (∀ i y, ∀ t ∈ Ioo ((H i).time ((Fin.last (H i).eventCount))) (time i),
-        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-          |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
             C * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
               Real.sqrt (((G i).flow.metric t).inner y v v)) →
       (∀ i, q₀ ≤ (A i).flow.scalar (time i) (x i).val) →
@@ -925,10 +927,10 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
           riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i)) (L i).metric)
             (x i) y < ENNReal.ofReal R →
           metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i).val, v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i).val, v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i).val * Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i).val v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
       ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -944,7 +946,7 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
         ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ →
           B.toHistory.isParabolicallyRmControlledBall tm y b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b)) →
       ∃ (rho : ℝ), 0 < rho ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
@@ -964,7 +966,7 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                 (x i) (R + r), Nonempty (BackwardPointTrace (H i).toHistory first
                   (Fin.last (H i).eventCount) (Fin.le_last first) y.val)) ∧
               (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val) ∧
-        let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (G (ind i)).terminalRegularOpen
                 basepoint := x (ind i)
@@ -972,23 +974,23 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                   (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
         ∃ (f : ℕ → ℕ), StrictMono f ∧
           ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-          ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-            (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-            let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+          ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+            (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+            let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
             let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
             let F' := F.liftTargetOpen U hp;
-            ∃ M : MetricConvergenceData F',
+            ∃ M : Convergence.MetricConvergenceData F',
               metricScalarAt P.metric P.basepoint = 1 ∧
               (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
               (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
               (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf P.metric P.basepoint R)) ∧
               (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆ F'.target n) ∧
-              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace ThreeModel y,
+              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                 (1 - eps) * P.metric.inner y v v ≤
                     (X.obj (f n)).metric.inner (F'.map n y)
-                      (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                       (1 + eps) * P.metric.inner y v v) ∧
               (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
               Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n))).toReal)
@@ -997,10 +999,10 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                 (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val) atTop atTop
 
 
-private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
-      TestedPointedConvergenceBody C eps := by
-  obtain ⟨C, hC, hbase⟩ := exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts
+      EventData.ObservedHistory.TestedPointedConvergenceBody C eps := by
+  obtain ⟨C, hC, hbase⟩ := EventData.ObservedHistory.exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ hinterior hqQ hfailure hfail
@@ -1022,7 +1024,7 @@ private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar
         Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
         (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
         (fun i => hs (ind i)) (fun i => x (ind i)) (fun _ => q₀)
-        (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
+        (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (EventData.ObservedHistory.endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
         (fun i j => hderiv (ind i) j (Fin.le_last _)) (fun i => hfinal (ind i))
         (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) hrho (by
           intro R hR hRrho
@@ -1072,14 +1074,14 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
         |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤ C * (A i).flow.scalar t y ^ 2) →
       ∀ x : ∀ i, (G i).terminalRegularOpen,
       Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       ∀ hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val,
       (∀ i y, ∀ t ∈ Ioo ((H i).time ((Fin.last (H i).eventCount))) (time i),
-        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-          |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
             C * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
               Real.sqrt (((G i).flow.metric t).inner y v v)) →
       (∀ i, q₀ ≤ (A i).flow.scalar (time i) (x i).val) →
@@ -1088,10 +1090,10 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
           riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i)) (L i).metric)
             (x i) y < ENNReal.ofReal R →
           metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i).val, v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i).val, v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i).val * Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i).val v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
       ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -1107,12 +1109,12 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
         ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ →
           B.toHistory.isParabolicallyRmControlledBall tm y b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b)) →
       ∃ (rho : ℝ), 0 < rho ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
         ∃ z : ∀ i, (G (ind i)).terminalRegularOpen,
-        let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (G (ind i)).terminalRegularOpen
                 basepoint := x (ind i)
@@ -1120,30 +1122,30 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
                   (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
         ∃ (f : ℕ → ℕ), StrictMono f ∧
           ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-          ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-            (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-            let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+          ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+            (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+            let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
             let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
             let F' := F.liftTargetOpen U hp;
-            ∃ M : MetricConvergenceData F',
+            ∃ M : Convergence.MetricConvergenceData F',
               metricScalarAt P.metric P.basepoint = 1 ∧
               (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
               (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
               (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf P.metric P.basepoint R)) ∧
               (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆ F'.target n) ∧
-              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace ThreeModel y,
+              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                 (1 - eps) * P.metric.inner y v v ≤
                     (X.obj (f n)).metric.inner (F'.map n y)
-                      (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                       (1 + eps) * P.metric.inner y v v) ∧
               (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
               Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n))).toReal)
                 atTop (𝓝 rho) ∧
               Tendsto (fun n => metricScalarAt (L (ind (f n))).metric (z (f n)) /
                 (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val) atTop atTop := by
-  obtain ⟨C, hC, hbase⟩ := ObservedHistory.exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts
+  obtain ⟨C, hC, hbase⟩ := EventData.ObservedHistory.exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ hinterior hqQ hfailure hfail
@@ -1160,7 +1162,7 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
       Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
       (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
       (fun i => hs (ind i)) (fun i => x (ind i)) (fun _ => q₀)
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (ObservedHistory.endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
+      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (EventData.ObservedHistory.endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
       (fun i j => hderiv (ind i) j (Fin.le_last _)) (fun i => hfinal (ind i))
       (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) hrho (by
         intro R hR hRrho
@@ -1205,14 +1207,14 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       ∀ x : ∀ i, (G i).terminalRegularOpen,
       let Q := fun i => (A i).flow.scalar (time i) (x i).val;
       Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop →
-      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
-        |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
+      (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
             Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       ∀ hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val,
       (∀ i y, ∀ t ∈ Ioo ((H i).time ((Fin.last (H i).eventCount))) (time i),
-        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-          |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+        q₀ < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
             C * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
               Real.sqrt (((G i).flow.metric t).inner y v v)) →
       (∀ i, q₀ ≤ (A i).flow.scalar (time i) (x i).val) →
@@ -1221,10 +1223,10 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
           riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i)) (L i).metric)
             (x i) y < ENNReal.ofReal R →
           metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-      (∀ i, (∃ v : TangentSpace ThreeModel (x i).val, v ≠ 0 ∧
+      (∀ i, (∃ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (x i).val, v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i).val * Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
               Real.sqrt (((A i).flow.metric (time i)).inner (x i).val v v) ≤
-            |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
+            |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
       ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -1240,7 +1242,7 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
         ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ →
           B.toHistory.isParabolicallyRmControlledBall tm y b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b)) →
       ∃ (rho : ℝ), 0 < rho ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
@@ -1260,7 +1262,7 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                 (x i) (R + r), Nonempty (BackwardPointTrace (H i).toHistory first
                   (Fin.last (H i).eventCount) (Fin.le_last first) y.val)) ∧
               (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val) ∧
-        let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (G (ind i)).terminalRegularOpen
                 basepoint := x (ind i)
@@ -1268,23 +1270,23 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                   (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
         ∃ (f : ℕ → ℕ), StrictMono f ∧
           ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-          ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-            (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-            let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+          ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+            (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+            let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
             let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
             let F' := F.liftTargetOpen U hp;
-            ∃ M : MetricConvergenceData F',
+            ∃ M : Convergence.MetricConvergenceData F',
               metricScalarAt P.metric P.basepoint = 1 ∧
               (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
               (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
               (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf P.metric P.basepoint R)) ∧
               (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆ F'.target n) ∧
-              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace ThreeModel y,
+              (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                 (1 - eps) * P.metric.inner y v v ≤
                     (X.obj (f n)).metric.inner (F'.map n y)
-                      (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                       (1 + eps) * P.metric.inner y v v) ∧
               (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
               Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n))).toReal)
@@ -1293,7 +1295,7 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
                 (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val) atTop atTop ∧
               ∀ (V : ℕ → TopologicalSpace.Opens P.M), (∀ n, IsCompact (closure (V n : Set P.M))) →
     ∃ Rrow rrow Arow θ : ℕ → ℝ, ∃ hθ : ∀ n, 0 < θ n, ∃ B : ℕ → ℕ → ℝ, ∃ N : ℕ → ℕ,
-    ∃ S : ∀ n, ℕ → SolutionFamily (I := ThreeModel) (M := V n),
+    ∃ S : ∀ n, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V n),
       (∀ n, 0 < Rrow n ∧ 0 < rrow n ∧ Rrow n + rrow n < rho ∧ 1 ≤ Arow n ∧
         6 * C * (Arow n * θ n) ≤ 1 ∧ ∀ m, 0 ≤ B n m) ∧
       (∀ n i,
@@ -1301,9 +1303,9 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       ∃ (Ψ : (V n) → (H (ind (f (i + N n)))).toHistory.backwardSurvivorIncomingFootprint first (Fin.last (H (ind (f (i + N n)))).eventCount) hle
         (G (ind (f (i + N n)))) (riemannianClosedBallOf
           (scaleMetric (Q (ind (f (i + N n)))) (zero_lt_one.trans_le (hQ (ind (f (i + N n))))) (L (ind (f (i + N n)))).metric) (x (ind (f (i + N n)))) ((Rrow n) + (rrow n))))
-        (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
-        (hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : (V n) => F'.map (i + N n) z.val))
-        (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+        (hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ)
+        (hFv : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : (V n) => F'.map (i + N n) z.val))
+        (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((H (ind (f (i + N n)))).toHistory.backwardSurvivorIncomingFootprint first (Fin.last (H (ind (f (i + N n)))).eventCount) hle
             (G (ind (f (i + N n)))) (riemannianClosedBallOf
               (scaleMetric (Q (ind (f (i + N n)))) (zero_lt_one.trans_le (hQ (ind (f (i + N n))))) (L (ind (f (i + N n)))).metric) (x (ind (f (i + N n)))) ((Rrow n) + (rrow n))))),
@@ -1350,27 +1352,27 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
             (G (ind (f (i + N n)))) (riemannianClosedBallOf
               (scaleMetric (Q (ind (f (i + N n)))) (zero_lt_one.trans_le (hQ (ind (f (i + N n))))) (L (ind (f (i + N n)))).metric) (x (ind (f (i + N n)))) ((Rrow n) + (rrow n)))) ∧
         ∀ m : ℕ, ∀ t ∈ Icc (-((θ n) / 2)) 0, ∀ z : (V n),
-          curvDerivNorm m ((S n i).metric t) z ≤ (B n) m ) ∧
+          CurvatureOperator.Derivatives.curvDerivNorm m ((S n i).metric t) z ≤ (B n) m ) ∧
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel (V n),
+      ∃ g : ∀ n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (V n),
         (∀ n, g n 0 = P.metric.restrictOpen (V n)) ∧
-        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := ThreeModel) (M := V n)) (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n]))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V n)) (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n]))) ∧
         (∀ n, ∀ K : Set (V n), IsCompact K → ∀ k : ℕ, ∀ ε : ℝ, 0 < ε →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(θ n / 4)) 0,
-            metricDerivNormSupOn K k ((S n (ψ i - N n)).metric t)
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K k ((S n (ψ i - N n)).metric t)
               (g n t) (P.metric.restrictOpen (V n)) < ε) ∧
         (∀ n m t, t ∈ Icc (-(θ n / 4)) 0 → t ∈ Icc (-(θ m / 4)) 0 →
           (g n t).restrictOpenOfSubset (inf_le_left : V n ⊓ V m ≤ V n) =
             (g m t).restrictOpenOfSubset (inf_le_right : V n ⊓ V m ≤ V m)) ∧
         ∀ n t, t ∈ Icc (-(θ n / 4)) 0 → ∀ y : V n,
           metricAlgebraicCurvatureTensorAt (g n t) y ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)
+            algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
 
 
 theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scalar_escape_of_scalar_derivative_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
       CompatibleScalarEscapeBody C eps := by
-  obtain ⟨C, hC, hbase⟩ := ObservedHistory.exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts
+  obtain ⟨C, hC, hbase⟩ := EventData.ObservedHistory.exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x Q hhigh hgradient hQ hinterior hqQ hfailure hfail
@@ -1386,7 +1388,7 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
   refine ⟨hdomains, hradial, hcompact, hpointed.2.2.2.2.1, hpointed.2.2.2.2.2.1,
     hpointed.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.2, ?_⟩
   intro V hV
-  have hrows := ObservedHistory.exists_compatible_historical_solution_limits_of_pointed_convergence
+  have hrows := EventData.ObservedHistory.exists_compatible_historical_solution_limits_of_pointed_convergence
     (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
     (fun i => G (ind i)) (fun i => x (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
     (fun _ => q₀) (fun i => Q (ind i)) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
@@ -1410,13 +1412,13 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
     g, hsolution.1, hsolution.2.1, hgconv, hsolution.2.2.2, ?_⟩
   intro n t ht
   let _ : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (V n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (V n).isOpen)
   have hscale : Tendsto (fun i => Q (ind (f (ψ i - N n + N n)))) atTop atTop := by
     apply ((hhigh.comp hind.tendsto_atTop).comp (hf.comp hψ).tendsto_atTop).congr'
     filter_upwards [hψ.tendsto_atTop.eventually (eventually_ge_atTop (N n))] with i hi
     simp only [Function.comp_apply, Nat.sub_add_cancel hi]
     rfl
-  refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+  refine DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun i => (S n (ψ i - N n)).metric t) (g n t) (P.metric.restrictOpen (V n))
     ?_ hPhi (fun i => Q (ind (f (ψ i - N n + N n))))
     hscale ?_
@@ -1440,10 +1442,10 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
 theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_bound_and_tested_history
     (D rcap eps R₁ κtest : ℝ) (C : ℝ≥0) (hκtest : 0 < κtest)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
+    (hrcap : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < rcap)
     (hfit : 64 * (rcap + eps⁻¹) < D)
     (hR₁ : 0 < R₁) (hRmargin : R₁ + 1 < D)
-    (hreserve : 2 * StandardCap.transitionEnd + 4 < R₁ / 2) :
+    (hreserve : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + 4 < R₁ / 2) :
     ∃ C₀ η ε₀ δ₀ κ : ℝ, 0 < C₀ ∧ 0 < κ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     ∀ (θ : ℝ), 0 < θ → θ ≤ 1 / 4 → 4 * θ ≤ η →
@@ -1501,14 +1503,14 @@ theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_b
       ∀ (q : (A.toHistory.stageAt time).Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κtest * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) →
     ENNReal.ofReal κ * ENNReal.ofReal (α * r / 4) ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen L.metric
         (riemannianBallOf L.metric x (α * r / 4)) := by
   obtain ⟨C₀, η, ε₀, δ₀, κcap, hC₀, hκcap, hη, hε₀, hεhalf, hδ₀, hvolume⟩ :=
-    ObservedHistory.exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
+    EventData.ObservedHistory.exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       D rcap eps R₁ C heps hepssmall hrcap hfit hR₁ hRmargin hreserve
   refine ⟨C₀, η, ε₀, δ₀, min κcap κtest, hC₀, lt_min hκcap hκtest,
     hη, hε₀, hεhalf, hδ₀, ?_⟩
@@ -1529,7 +1531,7 @@ theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_b
     hflow | hcapvolume
   · obtain ⟨p, S, _, _, _, _, hslabs, hlast, B, _, hradius, hB, _, himage, _, _⟩ := hflow
     have hclosed : IsClosed (riemannianClosedBallOf L.metric x B.radius) :=
-      isClosed_le (Geometry.Riemannian.continuous_riemannianEDist L.metric x) continuous_const
+      isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist L.metric x) continuous_const
     have hradiusle : B.radius ≤ r / 2 := by rw [hradius]; nlinarith
     have hcompactB : IsCompact (riemannianClosedBallOf L.metric x B.radius) :=
       hcompact.of_isClosed_subset hclosed (riemannianClosedBallOf_mono L.metric x hradiusle)

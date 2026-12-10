@@ -12,34 +12,29 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.Se
 
 set_option autoImplicit false
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
-  riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg
-  riemannianFiberNormSq_sub_le tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,7 +49,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 theorem covariantJetNormSq_le_of_perOrder_bound (g : SmoothRiemannianMetric I M) {r c : ℕ}
     (X : SmoothCcTensor g r c) (i : ℕ) (A B : ℕ → ℝ) {u v : ℝ}
     (hstep : ∀ q ∈ Finset.range (i + 1),
-      ‖iteratedCovGrad (I := I) g r c q X‖ ^ 2 ≤ (A q + B q * u) * v) :
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r c q X‖ ^ 2 ≤ (A q + B q * u) * v) :
     covariantJetNormSq (I := I) (M := M) g i X ≤
       ((∑ q ∈ Finset.range (i + 1), A q) +
         (∑ q ∈ Finset.range (i + 1), B q) * u) * v := by
@@ -71,48 +66,48 @@ theorem covariantJetNormSq_le_of_jet_le (g : SmoothRiemannianMetric I M) {r c : 
     (X : SmoothCcTensor g r c) (i : ℕ) (A B : ℕ → ℝ)
     (hA : ∀ q, 0 ≤ A q) (hB : ∀ q, 0 ≤ B q)
     (P T : SmoothCcTensor g 0 2)
-    (hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2)
-    (hX : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g r c q X‖ ^ 2 ≤
+    (hPk : ∀ k : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2)
+    (hX : ∀ q : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g r c q X‖ ^ 2 ≤
       (A q + B q * ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
         (1 + ∑ j ∈ Finset.range (q + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2)) :
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2)) :
     covariantJetNormSq (I := I) (M := M) g i X ≤
       ((∑ q ∈ Finset.range (i + 1), A q) +
         (∑ q ∈ Finset.range (i + 1), B q) *
-          ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
+          ∑ j ∈ Finset.range 3, ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
   refine covariantJetNormSq_le_of_perOrder_bound (I := I) (M := M) g X i A B (fun q hq => ?_)
   have hqi : q ≤ i := by have := Finset.mem_range.mp hq; omega
   refine le_trans (hX q) ?_
   have hHP_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2 :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hHT_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hH3 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) ≤
-      ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) ≤
+      ∑ j ∈ Finset.range 3, ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 :=
     Finset.sum_le_sum (fun j _ => hPk (1 + j))
   have hbud : (1 + ∑ j ∈ Finset.range (q + 2),
-      ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤
-      1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
-    have h1 : (∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤
-        ∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤
+      1 + ∑ j ∈ Finset.range (i + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
+    have h1 : (∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤
+        ∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
       Finset.sum_le_sum (fun j _ => hPk j)
-    have h2 : (∑ j ∈ Finset.range (q + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
-        ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
+    have h2 : (∑ j ∈ Finset.range (q + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+        ∑ j ∈ Finset.range (i + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
       Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.range_mono (by omega)) (fun _ _ _ => sq_nonneg _)
     linarith
   have hbud_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (q + 2),
-      ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2 := by
     have : (0 : ℝ) ≤ ∑ j ∈ Finset.range (q + 2),
-        ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2 :=
       Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     linarith
   refine mul_le_mul (by nlinarith [hB q]) hbud hbud_nn ?_
@@ -127,9 +122,9 @@ theorem lieBackgroundJet
           ccTensorBilin (I := I) g T x v w =
             ccTensorBilin (I := I) g T x w v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (hδg : gFibreOpBound (I := I) (M := M) g
+        (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         {s : ℝ} (_hs : s ∈ Set.Icc (0 : ℝ) 1)
@@ -146,14 +141,14 @@ theorem lieBackgroundJet
                 deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
                   (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g)) ≤
           (K0 i + K2 i * ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
             (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
   obtain ⟨Ac, Bc, hAc_nn, hBc_nn, hcov⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_deTurckLieAction_jet_bound (I := I) (M := M) hDim g hδ₀
-  obtain ⟨Ca, hCa_nn, hCa⟩ := palatiniCovDerivTermDiff_pointwise_gridWindow (I := I) (M := M) g g_bg hδ₀
-  obtain ⟨Cb, hCb_nn, hCb⟩ := palatiniEndoTermDiff_pointwise_gridWindow (I := I) (M := M) g g_bg hδ₀
+  obtain ⟨Ca, hCa_nn, hCa⟩ := PalatiniDecomposition.palatiniCovDerivTermDiff_pointwise_gridWindow (I := I) (M := M) g g_bg hδ₀
+  obtain ⟨Cb, hCb_nn, hCb⟩ := PalatiniDecomposition.palatiniEndoTermDiff_pointwise_gridWindow (I := I) (M := M) g g_bg hδ₀
   obtain ⟨Kint, hKint_nn, hint⟩ :=
     antidiagonalTupleGridWindow_bound_to_covariant_jet_bound (I := I) (M := M) g (Λ₀ := 1) zero_le_one
   set Aa : ℕ → ℝ := fun q => Ca q * ∑ k ∈ Finset.range (q + 2), Kint k with hAa_def
@@ -192,7 +187,7 @@ theorem lieBackgroundJet
     intro y v w
     rw [hgm_def, hP_def]
     exact metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro y v w
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -202,14 +197,14 @@ theorem lieBackgroundJet
       ring
     rw [hP_def]
     rwa [heq] at hraw
-  have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
+  have hPk : ∀ k : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
     intro k
     rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g 0 2 k s T, norm_smul,
       Real.norm_eq_abs, mul_pow, sq_abs]
     have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+    nlinarith [sq_nonneg ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
   have hP0' : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (P.toSection x) ≤ (1 : ℝ) ^ 2 := by
     intro x
@@ -227,19 +222,19 @@ theorem lieBackgroundJet
       ((∑ q ∈ Finset.range (i + 1), Ac q) +
           (∑ q ∈ Finset.range (i + 1), Bc q) *
             ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
     apply covariantJetNormSq_le_of_jet_le (I := I) (M := M) g Xc i Ac Bc hAc_nn hBc_nn P T hPk
     intro q
     simpa only [Xc, gm] using
       hcov T hT hδ_le hδ0 hδg hδZ hs hP0 q
   have haStep : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 2 2 q Xa‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 q Xa‖ ^ 2 ≤
         (Aa q + 0 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
           (1 + ∑ j ∈ Finset.range (q + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
     intro q
     have hpt := hCa gm P htie hδ_le hδ0 hδP q
     have hraw := hint P hP0' 2 2 q 2
@@ -252,11 +247,11 @@ theorem lieBackgroundJet
     rw [hxa]
     simpa only [hAa_def, zero_mul, add_zero] using hraw
   have hbStep : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 2 2 q Xb‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 q Xb‖ ^ 2 ≤
         (Ab q + 0 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
           (1 + ∑ j ∈ Finset.range (q + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
     intro q
     have hpt := hCb gm P htie hδ_le hδ0 hδP q
     have hraw := hint P hP0' 2 2 q 2
@@ -271,14 +266,14 @@ theorem lieBackgroundJet
   have haL : covariantJetNormSq (I := I) (M := M) g i Xa ≤
       (∑ q ∈ Finset.range (i + 1), Aa q) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
     simpa only [Finset.sum_const_zero, zero_mul, add_zero] using
       (covariantJetNormSq_le_of_jet_le (I := I) (M := M) g Xa i Aa (fun _ => 0) hAa_nn
         (fun _ => le_rfl) P T hPk haStep)
   have hbL : covariantJetNormSq (I := I) (M := M) g i Xb ≤
       (∑ q ∈ Finset.range (i + 1), Ab q) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
     simpa only [Finset.sum_const_zero, zero_mul, add_zero] using
       (covariantJetNormSq_le_of_jet_le (I := I) (M := M) g Xb i Ab (fun _ => 0) hAb_nn
         (fun _ => le_rfl) P T hPk hbStep)
@@ -299,21 +294,21 @@ theorem lieBackgroundJet
           2 * (∑ q ∈ Finset.range (i + 1), Ab q)) +
         (4 * (∑ q ∈ Finset.range (i + 1), Bc q)) *
           ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) =
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) =
       4 * (((∑ q ∈ Finset.range (i + 1), Ac q) +
           (∑ q ∈ Finset.range (i + 1), Bc q) *
             ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
       4 * ((∑ q ∈ Finset.range (i + 1), Aa q) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
       2 * ((∑ q ∈ Finset.range (i + 1), Ab q) *
         (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) := by
     ring
   rw [hfin]
   linarith [j1, j2, hcovL, haL, hbL]
@@ -323,9 +318,9 @@ theorem insBackgroundJet
     ∃ K0 : ℕ → ℝ, (∀ i, 0 ≤ K0 i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (hδg : gFibreOpBound (I := I) (M := M) g
+        (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         {s : ℝ} (_hs : s ∈ Set.Icc (0 : ℝ) 1)
@@ -338,9 +333,9 @@ theorem insBackgroundJet
               lieCorrectionZeroInsertion (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g) ≤
           K0 i * (1 + ∑ j ∈ Finset.range (i + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow (I := I) (M := M) g g_bg hδ₀
+  obtain ⟨C, hC_nn, hC⟩ := TensorHilbert.LieCorrection.ZeroOrder.lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow (I := I) (M := M) g g_bg hδ₀
   obtain ⟨Kint, hKint_nn, hint⟩ :=
     antidiagonalTupleGridWindow_bound_to_covariant_jet_bound (I := I) (M := M) g (Λ₀ := 1) zero_le_one
   set A : ℕ → ℝ := fun q =>
@@ -366,7 +361,7 @@ theorem insBackgroundJet
     intro y v w
     rw [hgm_def, hP_def]
     exact metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro y v w
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -376,14 +371,14 @@ theorem insBackgroundJet
       ring
     rw [hP_def]
     rwa [heq] at hraw
-  have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
+  have hPk : ∀ k : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
     intro k
     rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g 0 2 k s T,
       norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+    nlinarith [sq_nonneg ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
   have hP0' : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (P.toSection x) ≤ (1 : ℝ) ^ 2 := by
     intro x
@@ -392,11 +387,11 @@ theorem insBackgroundJet
     lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
       lieCorrectionZeroInsertion (I := I) (M := M) g gm g
   have hstep : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 2 2 q X‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 q X‖ ^ 2 ≤
         (A q + 0 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 (1 + j) P‖ ^ 2) *
           (1 + ∑ j ∈ Finset.range (q + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := by
     intro q
     have hpt := hC gm P htie hδ_le hδ0 hδP q
     have hraw := hint P hP0' 2 2 q 2 X (C q) (hC_nn q) hpt
@@ -406,9 +401,9 @@ theorem insBackgroundJet
       (fun _ => le_rfl) P T hPk hstep)
 
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields
 
 end

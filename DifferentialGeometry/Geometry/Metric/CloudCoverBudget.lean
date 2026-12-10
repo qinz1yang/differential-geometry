@@ -43,12 +43,12 @@ theorem exists_selection_cutoff_budget (k : ℕ) (b : ℝ) :
   swap
   · exact ⟨0, le_rfl, fun h => (hb h).elim⟩
   obtain ⟨cw, hcw, hW⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_selection_weight_deriv_bound.{u} k b (5 / 3) hb
+    DifferentialGeometry.Geometry.Metric.exists_selection_weight_deriv_bound.{u} k b (5 / 3) hb
       (by norm_num)
   refine ⟨cw, hcw, fun _ => ?_⟩
   intro H _ _ _ S St hSSt r hr plane hdim hscale δ hδ hint hcloud I hI hIS hdisj
   refine ⟨fun x hx => ?_, fun htube x hx y hy => ?_⟩
-  · have hgeo := DifferentialGeometry.MetricGeometry.large_cloud_selected_center_geometry
+  · have hgeo := DifferentialGeometry.Geometry.Metric.large_cloud_selected_center_geometry
       S St hSSt r (fun x : S => plane x) k
       (fun x => hdim x x.2) I hIS hI hdisj hr b (5 / 3) δ hb (by norm_num) hδ hint hscale
       (fun x => hcloud x x.2) ⟨x, hx⟩

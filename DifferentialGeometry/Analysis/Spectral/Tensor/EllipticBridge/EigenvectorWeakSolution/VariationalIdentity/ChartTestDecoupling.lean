@@ -6,19 +6,18 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Eigen
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,15 +25,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+open DifferentialGeometry.Analysis.Elliptic.Operator
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -50,11 +46,11 @@ theorem tensorChartComponentRaw_prependCovGradSlot
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
-        (prependCovGradSlot (I := I) (M := M) g r s ζ S) α Idx Jdx b =
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+        (CovGrad.Bridge.prependCovGradSlot (I := I) (M := M) g r s ζ S) α Idx Jdx b =
       mvfderiv (I := I) (ζ : M → ℝ) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b) *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx 0) b) *
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx
           (Matrix.vecTail Jdx) b := by
   classical
   let : TopologicalSpace (TotalSpace (Tensor0SModel r ℝ E)
@@ -79,9 +75,9 @@ theorem tensorChartComponentRaw_prependCovGradSlot
     exact ⟨hb_base, hb_base⟩
   set Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     (mvfderiv (I := I) (ζ : M → ℝ) b).smulRight (S.toSection b) with hΦ_def
-  rw [tensorChartComponentRaw_def]
-  unfold tensorTrivProj
-  rw [prependCovGradSlot_toSection_apply (I := I) (M := M) g r s ζ S b]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
+  unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
+  rw [CovGrad.Bridge.prependCovGradSlot_toSection_apply (I := I) (M := M) g r s ζ S b]
   rw [show ((mvfderiv (I := I) (ζ : M → ℝ) b).smulRight (S.toSection b)) = Φ
     from rfl]
   rw [Bundle.Trivialization.continuousLinearMapAt_apply,
@@ -89,15 +85,15 @@ theorem tensorChartComponentRaw_prependCovGradSlot
         (fun y : M => TensorRSSpace r (s + 1) I y) α).coe_linearMapAt_of_mem
       (R := ℝ) hb_baseS1]
   beta_reduce
-  rw [covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_base Φ]
-  rw [tensorChartComponentProjection_apply,
-    covGradModelEquiv_apply (E := E) r s]
+  rw [Reindexing.covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_base Φ]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_apply,
+    Reindexing.covGradModelEquiv_apply (E := E) r s]
   rw [hom_trivializationAt,
     Bundle.Trivialization.continuousLinearMap_apply]
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   have hsymmL : (trivializationAt E (TangentSpace I) α).symmL ℝ b
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b := rfl
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx 0)) =
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx 0) b := rfl
   rw [hsymmL]
   rw [hΦ_def, ContinuousLinearMap.smulRight_apply]
   rw [ContinuousLinearMap.map_smul, smul_apply,
@@ -111,28 +107,28 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     mvfderiv (I := I) (ζ : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (chartPushedRaw I α (ζ : M → ℝ)) y := by
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m (Integration.Measure.Chart.chartPushedRaw I α (ζ : M → ℝ)) y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
     rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
   have hb_int :
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
     rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
     exact hy_pre
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) (ζ : M → ℝ)
-    (x := b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
+  rw [DifferentialGeometry.Analysis.Calculus.Manifold.mvfderiv_apply_scalar (I := I) (ζ : M → ℝ)
+    (x := b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b)]
   rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) α
     (ζ.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
     hb_chart hb_int m]
-  exact partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M)
+  exact Calculus.Manifold.partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M)
     (ζ : M → ℝ) α m hy
 
 omit [CompactSpace M] in
@@ -142,12 +138,12 @@ private lemma tensorCovDerivAt_sum_smul_dir
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (b : M)
     (c : Fin (Module.finrank ℝ E) → ℝ) (v : Fin (Module.finrank ℝ E) → E) :
-    tensorCovDerivAt (I := I) (M := M) g r s S b
+    CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
         (∑ m : Fin (Module.finrank ℝ E), c m • v m) =
       ∑ m : Fin (Module.finrank ℝ E),
-        c m • tensorCovDerivAt (I := I) (M := M) g r s S b (v m) := by
+        c m • CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (v m) := by
   classical
-  simp only [tensorCovDerivAt_def, map_sum, map_smul]
+  simp only [CovariantGradient.tensorCovDerivAt_def, map_sum, map_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -170,8 +166,8 @@ private lemma tensorChartComponentProjection_sum (r s : ℕ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {ι : Type*} (t : Finset ι) (u : ι → TensorRSModel r s ℝ E) :
-    tensorChartComponentProjection (E := E) r s Idx Jdx (∑ i ∈ t, u i) =
-      ∑ i ∈ t, tensorChartComponentProjection (E := E) r s Idx Jdx (u i) := by
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx (∑ i ∈ t, u i) =
+      ∑ i ∈ t, DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx (u i) := by
   classical
   induction t using Finset.induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, ContinuousLinearMap.map_zero]
@@ -185,27 +181,27 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
-        (covDerivAlongGrad (I := I) (M := M) g r s S ζ) α Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+        (EigenvectorWeakSolution.Cross.covDerivAlongGrad (I := I) (M := M) g r s S ζ) α Idx Jdx
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
       ∑ m : Fin (Module.finrank ℝ E),
         gradChartCoeff (I := I) g α (ζ : M → ℝ) m
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          (euclidPartial (E := E) m
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
+          (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+              (Integration.Measure.Chart.chartPushedRaw I α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
               y +
-            covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y) := by
+            Elliptic.TensorRegularity.CovDeriv.covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y) := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-    chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
+    ChartPartial.chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]; exact hb_chart
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
     rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
@@ -213,13 +209,13 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
     rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
     exact hy_pre
-  rw [tensorChartComponentRaw_def]
-  unfold tensorTrivProj
-  rw [covDerivAlongGrad_toSection_apply (I := I) (M := M) g r s S ζ b]
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
+  unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
+  rw [EigenvectorWeakSolution.Cross.covDerivAlongGrad_toSection_apply (I := I) (M := M) g r s S ζ b]
   have hgrad : gradFun (I := I) g (ζ : M → ℝ) b =
       ∑ m : Fin (Module.finrank ℝ E),
         gradChartCoeff (I := I) g α (ζ : M → ℝ) m b •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b := by
     rw [← gradChartLocal_eq_gradFun (I := I) g α
       (ζ.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
       hb_base hb_int]
@@ -230,7 +226,7 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
         ∑ m : Fin (Module.finrank ℝ E),
           gradChartCoeff (I := I) g α (ζ : M → ℝ) m b •
             tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b) := by
     rw [hgrad, map_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)
     rw [map_smul]
@@ -238,22 +234,22 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
   rw [tensorCovDerivAt_sum_smul_dir (I := I) (M := M) g r s S b
     (fun m => gradChartCoeff (I := I) g α (ζ : M → ℝ) m b)
     (fun m => tangentSpaceModelContinuousLinearEquiv (I := I) b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b))]
   rw [tensorTrivCLM_sum (I := I) (M := M), tensorChartComponentProjection_sum (E := E)]
   refine Finset.sum_congr rfl (fun m _ => ?_)
   rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul, smul_eq_mul]
   congr 1
-  rw [tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
+  rw [Elliptic.TensorRegularity.CovDeriv.tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
     g r s S α m hb_good]
-  exact DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
+  exact DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
     g r s S α m Idx Jdx hy
 
 noncomputable def crossLeftTestCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : CompIdx E r s) (Q : CompIdx E r (s + 1)) : EuclN → ℝ :=
   fun y =>
-    euclidPartial (E := E) (Q.2 0)
-        (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y *
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Q.2 0)
+        (Integration.Measure.Chart.chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y *
       covChartMetricGramInv (I := I) (M := M) g r s α y
         (Q.1, Matrix.vecTail Q.2) P₀
 
@@ -262,8 +258,8 @@ lemma crossLeftTestCoeff_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : CompIdx E r s) (Q : CompIdx E r (s + 1)) (y : EuclN) :
     crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y =
-      euclidPartial (E := E) (Q.2 0)
-          (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y *
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Q.2 0)
+          (Integration.Measure.Chart.chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y *
         covChartMetricGramInv (I := I) (M := M) g r s α y
           (Q.1, Matrix.vecTail Q.2) P₀ := rfl
 
@@ -274,20 +270,20 @@ theorem crossLeftTestCoeff_contDiffOn
     ContDiffOn ℝ ∞ (crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q)
       (chartTargetEuclid (I := I) (M := M) α) := by
   have hbump : ContDiffOn ℝ ∞
-      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
+      (Integration.Measure.Chart.chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_bump_contDiffOn (I := I) (M := M) α
+    Elliptic.TensorRegularity.DirichletForm.chartPushedRaw_bump_contDiffOn (I := I) (M := M) α
       (chartAtlasPOU I M α).contMDiff.contMDiffOn
   have hpartial : ContDiffOn ℝ ∞
-      (euclidPartial (E := E) (Q.2 0)
-        (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Q.2 0)
+        (Integration.Measure.Chart.chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    euclidPartial_contDiffOn_target (I := I) (M := M) α (Q.2 0) hbump
+    Elliptic.TensorRegularity.WeakSolution.euclidPartial_contDiffOn_target (I := I) (M := M) α (Q.2 0) hbump
   have hGinv : ContDiffOn ℝ ∞
       (fun y : EuclN => covChartMetricGramInv (I := I) (M := M) g r s α y
         (Q.1, Matrix.vecTail Q.2) P₀)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α
+    Elliptic.TensorRegularity.DirichletForm.covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α
       (Q.1, Matrix.vecTail Q.2) P₀
   exact hpartial.mul hGinv
 
@@ -299,33 +295,33 @@ theorem tensorComponentEuclid_prependCovGradSlot_rotatedTestSection_eqOn
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     (Q : CompIdx E r (s + 1)) :
     Set.EqOn
-      (tensorComponentEuclid (I := I) (M := M) g r (s + 1)
-        (prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
-          (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt))
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r (s + 1)
+        (CovGrad.Bridge.prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt))
         α Q)
       (fun y => crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y *
-        chartPushedRaw I α χ y)
+        Integration.Measure.Chart.chartPushedRaw I α χ y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
-  rw [tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r (s + 1)
-    (prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
-      (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)) α Q hy]
+  rw [Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r (s + 1)
+    (CovGrad.Bridge.prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
+      (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)) α Q hy]
   have hb_chart : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
       (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   rw [tensorChartComponentRaw_prependCovGradSlot (I := I) (M := M) g r s
     (chartAtlasPOU I M α)
-    (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2
+    (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2
     hb_chart]
-  rw [show tensorChartComponentRaw (I := I) (M := M) g r s
-        (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1
+  rw [show DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1
         (Matrix.vecTail Q.2)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-      tensorChartComponentRaw (I := I) (M := M) g r s
-        (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+        (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
         (Q.1, Matrix.vecTail Q.2).1 (Q.1, Matrix.vecTail Q.2).2
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) from rfl]
-  rw [rotatedTestSection_chartComp (I := I) (M := M) g r s α P₀ hχs hχt
+  rw [Elliptic.TensorRegularity.DirichletForm.rotatedTestSection_chartComp (I := I) (M := M) g r s α P₀ hχs hχt
     (Q.1, Matrix.vecTail Q.2) hy]
   rw [mvfderiv_chartBasisVecFiber_eq_euclidPartial (I := I) (M := M)
     (chartAtlasPOU I M α) α (Q.2 0) hy]
@@ -337,8 +333,8 @@ noncomputable def gradChartCoeffEuclid
     (m : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y =>
     ∑ j : Fin (Module.finrank ℝ E),
-      chartInvGramEuclid (I := I) g α m j y *
-        euclidPartial (E := E) j (chartPushedRaw I α ζ) y
+      DifferentialGeometry.Geometry.Coordinates.chartInvGramEuclid (I := I) g α m j y *
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) j (Integration.Measure.Chart.chartPushedRaw I α ζ) y
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem gradChartCoeff_eq_gradChartCoeffEuclid
@@ -353,9 +349,9 @@ theorem gradChartCoeff_eq_gradChartCoeffEuclid
   refine Finset.sum_congr rfl (fun j _ => ?_)
   rw [show chartInvGramMatrix (I := I) g α
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) m j =
-      chartInvGramEuclid (I := I) g α m j y from by
-    rw [chartInvGramEuclid_def, chartInvGramOnE_def]]
-  rw [partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M) ζ α j hy]
+      DifferentialGeometry.Geometry.Coordinates.chartInvGramEuclid (I := I) g α m j y from by
+    rw [DifferentialGeometry.Geometry.Coordinates.chartInvGramEuclid_def, chartInvGramOnE_def]]
+  rw [Calculus.Manifold.partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M) ζ α j hy]
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -366,12 +362,12 @@ theorem gradChartCoeffEuclid_contDiffOn
     ContDiffOn ℝ ∞ (gradChartCoeffEuclid (I := I) (M := M) g α ζ m)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hbump : ContDiffOn ℝ ∞ (chartPushedRaw I α ζ)
+  have hbump : ContDiffOn ℝ ∞ (Integration.Measure.Chart.chartPushedRaw I α ζ)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_bump_contDiffOn (I := I) (M := M) α hζ
+    Elliptic.TensorRegularity.DirichletForm.chartPushedRaw_bump_contDiffOn (I := I) (M := M) α hζ
   refine ContDiffOn.sum (fun j _ => ?_)
-  exact (chartInvGramEuclid_contDiffOn (I := I) (M := M) g α m j).mul
-    (euclidPartial_contDiffOn_target (I := I) (M := M) α j hbump)
+  exact (DifferentialGeometry.Geometry.Coordinates.chartInvGramEuclid_contDiffOn (I := I) (M := M) g α m j).mul
+    (Elliptic.TensorRegularity.WeakSolution.euclidPartial_contDiffOn_target (I := I) (M := M) α j hbump)
 
 noncomputable def crossRightTestGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -380,7 +376,7 @@ noncomputable def crossRightTestGradCoeff
   fun y =>
     gradChartCoeffEuclid (I := I) (M := M) g α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) l y *
-      gramInvEntry (I := I) (M := M) g r s α Q P₀ y
+      Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀ y
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma crossRightTestGradCoeff_def
@@ -390,7 +386,7 @@ lemma crossRightTestGradCoeff_def
     crossRightTestGradCoeff (I := I) (M := M) g r s α P₀ Q l y =
       gradChartCoeffEuclid (I := I) (M := M) g α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) l y *
-        gramInvEntry (I := I) (M := M) g r s α Q P₀ y := rfl
+        Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀ y := rfl
 
 noncomputable def crossRightTestValueCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -399,9 +395,9 @@ noncomputable def crossRightTestValueCoeff
     ∑ m : Fin (Module.finrank ℝ E),
       gradChartCoeffEuclid (I := I) (M := M) g α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
-        (euclidPartial (E := E) m
-            (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-          lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y)
+        (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
+          Elliptic.TensorRegularity.WeakSolution.lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma crossRightTestValueCoeff_def
@@ -411,9 +407,9 @@ lemma crossRightTestValueCoeff_def
       ∑ m : Fin (Module.finrank ℝ E),
         gradChartCoeffEuclid (I := I) (M := M) g α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
-          (euclidPartial (E := E) m
-              (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-            lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) := rfl
+          (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+              (Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
+            Elliptic.TensorRegularity.WeakSolution.lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) := rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -425,7 +421,7 @@ theorem crossRightTestGradCoeff_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
   (gradChartCoeffEuclid_contDiffOn (I := I) (M := M) g α
       (chartAtlasPOU I M α).contMDiff.contMDiffOn l).mul
-    (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)
+    (Elliptic.TensorRegularity.DirichletForm.gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -443,15 +439,15 @@ theorem crossRightTestValueCoeff_contDiffOn
     gradChartCoeffEuclid_contDiffOn (I := I) (M := M) g α
       (chartAtlasPOU I M α).contMDiff.contMDiffOn m
   have hGinvPartial : ContDiffOn ℝ ∞
-      (euclidPartial (E := E) m
-        (gramInvEntry (I := I) (M := M) g r s α Q P₀))
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    euclidPartial_contDiffOn_target (I := I) (M := M) α m
-      (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)
+    Elliptic.TensorRegularity.WeakSolution.euclidPartial_contDiffOn_target (I := I) (M := M) α m
+      (Elliptic.TensorRegularity.DirichletForm.gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)
   have hLO : ContDiffOn ℝ ∞
-      (lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q)
+      (Elliptic.TensorRegularity.WeakSolution.lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    lowerOrderRotationCoeff_contDiffOn (I := I) (M := M) g r s α P₀ m Q
+    Elliptic.TensorRegularity.WeakSolution.lowerOrderRotationCoeff_contDiffOn (I := I) (M := M) g r s α P₀ m Q
   exact hgrad.mul (hGinvPartial.add hLO)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -462,59 +458,59 @@ theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_eqOn
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     (Q : CompIdx E r s) :
     Set.EqOn
-      (tensorComponentEuclid (I := I) (M := M) g r s
-        (covDerivAlongGrad (I := I) (M := M) g r s
-          (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
+        (EigenvectorWeakSolution.Cross.covDerivAlongGrad (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
           (chartAtlasPOU I M α))
         α Q)
       (fun y => crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y *
-          chartPushedRaw I α χ y +
+          Integration.Measure.Chart.chartPushedRaw I α χ y +
         ∑ l : Fin (Module.finrank ℝ E),
           crossRightTestGradCoeff (I := I) (M := M) g r s α P₀ Q l y *
-            euclidPartial (E := E) l (chartPushedRaw I α χ) y)
+            DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l (Integration.Measure.Chart.chartPushedRaw I α χ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   intro y hy
-  rw [tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s
-    (covDerivAlongGrad (I := I) (M := M) g r s
-      (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
+  rw [Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s
+    (EigenvectorWeakSolution.Cross.covDerivAlongGrad (I := I) (M := M) g r s
+      (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
       (chartAtlasPOU I M α)) α Q hy]
   rw [tensorChartComponentRaw_covDerivAlongGrad (I := I) (M := M) g r s
     (chartAtlasPOU I M α)
-    (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2 hy]
+    (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2 hy]
   have hterm : ∀ m : Fin (Module.finrank ℝ E),
       gradChartCoeff (I := I) g α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          (euclidPartial (E := E) m
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s
-                  (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
+          (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+              (Integration.Measure.Chart.chartPushedRaw I α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+                  (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
                   Q.1 Q.2)) y +
-            covDerivLowerOrderTerm (I := I) (M := M) g r s
-              (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
+            Elliptic.TensorRegularity.CovDeriv.covDerivLowerOrderTerm (I := I) (M := M) g r s
+              (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
               α m Q.1 Q.2 y) =
         gradChartCoeffEuclid (I := I) (M := M) g α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
-            (euclidPartial (E := E) m
-                (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-              lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) *
-          chartPushedRaw I α χ y +
+            (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+                (Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
+              Elliptic.TensorRegularity.WeakSolution.lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) *
+          Integration.Measure.Chart.chartPushedRaw I α χ y +
         gradChartCoeffEuclid (I := I) (M := M) g α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
-            gramInvEntry (I := I) (M := M) g r s α Q P₀ y *
-          euclidPartial (E := E) m (chartPushedRaw I α χ) y := by
+            Elliptic.TensorRegularity.DirichletForm.gramInvEntry (I := I) (M := M) g r s α Q P₀ y *
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m (Integration.Measure.Chart.chartPushedRaw I α χ) y := by
     intro m
     rw [gradChartCoeff_eq_gradChartCoeffEuclid (I := I) (M := M) g α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m hy]
-    rw [show tensorChartComponentRaw (I := I) (M := M) g r s
-          (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2 =
-        tensorChartComponentRaw (I := I) (M := M) g r s
-          (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
+    rw [show DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α Q.1 Q.2 =
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt) α
           Q.1 Q.2 from rfl]
-    rw [euclidPartial_chartPushedRaw_rotatedTestSection_eqOn (I := I) (M := M)
+    rw [Elliptic.TensorRegularity.DirichletForm.euclidPartial_chartPushedRaw_rotatedTestSection_eqOn (I := I) (M := M)
       g r s α P₀ hχs hχt Q m hy]
-    rw [covDerivLowerOrderTerm_rotatedTestSection_eq (I := I) (M := M)
+    rw [Elliptic.TensorRegularity.WeakSolution.covDerivLowerOrderTerm_rotatedTestSection_eq (I := I) (M := M)
       g r s α P₀ hχs hχt m Q hy]
     ring
   rw [Finset.sum_congr rfl (fun m _ => hterm m)]
@@ -531,12 +527,12 @@ theorem tensorComponentEuclid_prependCovGradSlot_rotatedTestSection_chartTestPul
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
     (Q : CompIdx E r (s + 1)) :
     Set.EqOn
-      (tensorComponentEuclid (I := I) (M := M) g r (s + 1)
-        (prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
-          (rotatedTestSection (I := I) (M := M) g r s α P₀
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r (s + 1)
+        (CovGrad.Bridge.prependCovGradSlot (I := I) (M := M) g r s (chartAtlasPOU I M α)
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀
             (chartTestPullback (I := I) (M := M) α ψ)
-            (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-            (chartTestPullback_tsupport_subset_source (I := I) (M := M) α
+            (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
+            (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_tsupport_subset_source (I := I) (M := M) α
               hψ_cs hψ_support)))
         α Q)
       (fun y => crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y * ψ y)
@@ -544,11 +540,11 @@ theorem tensorComponentEuclid_prependCovGradSlot_rotatedTestSection_chartTestPul
   intro y hy
   rw [tensorComponentEuclid_prependCovGradSlot_rotatedTestSection_eqOn
     (I := I) (M := M) g r s α P₀
-    (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-    (chartTestPullback_tsupport_subset_source (I := I) (M := M) α hψ_cs hψ_support)
+    (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
+    (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_tsupport_subset_source (I := I) (M := M) α hψ_cs hψ_support)
     Q hy]
   beta_reduce
-  rw [chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α ψ hy]
+  rw [Elliptic.TensorRegularity.WeakSolution.chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α ψ hy]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_chartTestPullback_eqOn
@@ -559,12 +555,12 @@ theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_chartTestPull
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
     (Q : CompIdx E r s) :
     Set.EqOn
-      (tensorComponentEuclid (I := I) (M := M) g r s
-        (covDerivAlongGrad (I := I) (M := M) g r s
-          (rotatedTestSection (I := I) (M := M) g r s α P₀
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s
+        (EigenvectorWeakSolution.Cross.covDerivAlongGrad (I := I) (M := M) g r s
+          (Elliptic.TensorRegularity.DirichletForm.rotatedTestSection (I := I) (M := M) g r s α P₀
             (chartTestPullback (I := I) (M := M) α ψ)
-            (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-            (chartTestPullback_tsupport_subset_source (I := I) (M := M) α
+            (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
+            (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_tsupport_subset_source (I := I) (M := M) α
               hψ_cs hψ_support))
           (chartAtlasPOU I M α))
         α Q)
@@ -572,24 +568,24 @@ theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_chartTestPull
           ψ y +
         ∑ l : Fin (Module.finrank ℝ E),
           crossRightTestGradCoeff (I := I) (M := M) g r s α P₀ Q l y *
-            euclidPartial (E := E) l ψ y)
+            DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l ψ y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   rw [tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_eqOn
     (I := I) (M := M) g r s α P₀
-    (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-    (chartTestPullback_tsupport_subset_source (I := I) (M := M) α hψ_cs hψ_support)
+    (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
+    (Elliptic.TensorRegularity.WeakSolution.chartTestPullback_tsupport_subset_source (I := I) (M := M) α hψ_cs hψ_support)
     Q hy]
   beta_reduce
-  rw [chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α ψ hy]
+  rw [Elliptic.TensorRegularity.WeakSolution.chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α ψ hy]
   congr 1
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [euclidPartial_chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M)
+  rw [Elliptic.TensorRegularity.WeakSolution.euclidPartial_chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M)
     α ψ l hy]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
 
 end

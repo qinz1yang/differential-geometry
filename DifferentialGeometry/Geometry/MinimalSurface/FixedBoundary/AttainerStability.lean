@@ -155,8 +155,8 @@ section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -173,8 +173,8 @@ section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -191,7 +191,7 @@ private theorem exists_orthonormalBasis_finrank_two
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :
     ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
       ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 := by
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gD q
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis gD q
   have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
     change Module.finrank ℝ ℂ = 2
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
@@ -340,7 +340,7 @@ private theorem original_disk_jacobi_stability_of_all_normal_flow_localMin
       | none => exact hnormalTrace
       | some i => exact htangentTrace i
     change S = 0
-    rw [DifferentialGeometry.Geometry.Riemannian.expand_orthonormal
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.expand_orthonormal
       g (U q) hcard frame hframe S]
     simp only [hcoeff, zero_smul, Finset.sum_const_zero]
   let μ := riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := D) gD
@@ -371,7 +371,7 @@ private theorem original_disk_jacobi_stability_of_all_normal_flow_localMin
     rw [hgrad, hφq, map_zero,
       zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
   have hQint : Integrable Q μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       gD hQc hQcs
   obtain ⟨X, hX, hXc, hvelocity, hmin⟩ := hflows φ hφ hφc
   let L : ℝ → ℝ := fun t => riemannianDiskArea g
@@ -446,8 +446,8 @@ section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.MinimalSurface
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
@@ -623,8 +623,8 @@ section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.MinimalSurface
 open scoped Manifold ContDiff _root_.Topology BigOperators
 

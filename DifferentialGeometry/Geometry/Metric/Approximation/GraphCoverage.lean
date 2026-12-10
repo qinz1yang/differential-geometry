@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -26,7 +26,7 @@ theorem hausdorffDist_coordinate_graph_coverage_le (F : M → H) (η : M → E) 
     hausdorffDist (X ∩ closedBall x R)
       ((fun v => x + fderiv ℝ Φ (P x) v) '' (univ : Set E) ∩ closedBall x R) ≤
         3 * (2 * e + B * R ^ 2 / 2) := by
-  refine hausdorffDist_graph_tangent_closedBall_le Φ P hP hgraph X x hx hR hB he hreg hsecond
+  refine Analysis.Calculus.hausdorffDist_graph_tangent_closedBall_le Φ P hP hgraph X x hx hR hB he hreg hsecond
     ?_ ?_
   · intro y hy
     obtain ⟨q, hq, rfl, hPq⟩ := hlocal y hy
@@ -138,4 +138,4 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage (S Sh : Set H) (x : H) (hx : x
           exact add_le_add h3 (mul_le_mul_of_nonneg_left hdy.le hc.le)
         _ = d := by rw [← hd]; ring
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -120,7 +120,7 @@ theorem edgeHandleSphere_injective : Injective edgeHandleSphere := by
   intro p q h
   exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
 
-def standardEdgeHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{u}) where
+def standardEdgeHandle : EdgeHandle (Geometrization.carrier standardThreeSphereLift.{u}) where
   map := standardThreeSphereLiftDiffeomorph.{u} ∘ edgeHandleSphere
   smooth := standardThreeSphereLiftDiffeomorph.{u}.contMDiff.comp edgeHandleSphere_smooth
   mfderiv_bijective p := by

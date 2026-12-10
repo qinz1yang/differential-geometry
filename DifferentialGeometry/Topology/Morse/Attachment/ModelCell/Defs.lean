@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 public section
 
-namespace DifferentialGeometry.Topology.Morse
+namespace DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 open Filter
 
@@ -17,7 +17,7 @@ open scoped _root_.Topology
 
 noncomputable section
 
-namespace CellAttachment
+
 
 @[expose] def negIdx {n k : ℕ} (hk : k ≤ n) (i : Fin k) : Fin n :=
   Fin.castLE hk i
@@ -49,7 +49,7 @@ namespace CellAttachment
 abbrev morseNorm (n : ℕ) (y : MorseModel n) : ℝ :=
   ‖(WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))‖
 
-end CellAttachment
+
 
 end
-end DifferentialGeometry.Topology.Morse
+end DifferentialGeometry.Topology.Morse.Attachment.ModelCell

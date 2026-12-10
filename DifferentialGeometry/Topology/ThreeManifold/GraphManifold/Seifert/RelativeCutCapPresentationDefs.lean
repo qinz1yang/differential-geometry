@@ -11,15 +11,15 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier M))
+    (T : TorusPresentation (Geometrization.carrier M))
     (X : SphericalCutCapTransition M.toClosedOrientedManifold Q)
     (graphPieces : Finset (Fin T.components.count)) where
   presentation : ∀ c : ConnectedComponents X.capped.Carrier,
-    TorusPresentation (NoCuts.carrier (X.capped.component c))
+    TorusPresentation (Geometrization.carrier (X.capped.component c))
   pieces : ∀ c (i : Fin (presentation c).components.count),
     (∃ g : ((presentation c).cutCarrier).InteriorGeometry ((presentation c).components.piece i),
       letI := Manifold.interiorChartedSpace ((presentation c).cutCarrier).model ∞
@@ -27,7 +27,7 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
       letI := Manifold.interiorIsManifold ((presentation c).cutCarrier).model ∞
         (M := ((presentation c).cutCarrier).pieceInterior ((presentation c).components.piece i))
       g.model = .hyperbolic) ∨
-      Nonempty (RawGraphPresentation
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation
         (componentCarrier (presentation c).cutCarrier (presentation c).components i))
   marked : Fin T.pairing.count → Σ c, Fin (presentation c).pairing.count
   marked_injective : Function.Injective marked
@@ -59,4 +59,4 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     ∃ y : X.tubes.core, y.val = T.cutMap x.val ∧ X.capping.coreInclusion y =
       ((presentation (uncut i).1).cutMap (uncutDiffeomorph i x).val).val
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

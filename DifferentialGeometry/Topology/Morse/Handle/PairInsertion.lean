@@ -19,8 +19,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-open DifferentialGeometry.Topology.IndexOnePartner
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Handle.Partners
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
 noncomputable section
 
@@ -104,8 +104,8 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
     rw [(hev_box y hy).fderiv_eq, fderiv_add_const]
   have hhess₁ : ∀ y ∈ boxSet B.i₀ ρ L, DifferentialGeometry.Topology.Morse.chartHessianAt (f₁ ∘ B.ψ) y = DifferentialGeometry.Topology.Morse.chartHessianAt F y := by
     intro y hy
-    rw [MorseExistence.chartHessianAt_congr (hev_box y hy),
-      MonotoneShift.chartHessianAt_add_const]
+    rw [Strip.Foundations.chartHessianAt_congr (hev_box y hy),
+      Rearrangement.chartHessianAt_add_const]
   have hnocrit : ∀ y ∈ boxSet B.i₀ ρ L, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f (B.ψ y) := by
     intro y hy h
     have h0 := (hMf y hy).1.1 h
@@ -133,7 +133,7 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
       · exfalso
         obtain ⟨h1, h2⟩ := (hvalK x hxK).1
         rcases hx with h | h <;> rw [h] at h1 h2 <;> linarith
-      · rw [MonotoneShift.isCriticalPointAt_congr_nhds (hev_off x hxK)]
+      · rw [Rearrangement.isCriticalPointAt_congr_nhds (hev_off x hxK)]
         apply hf.regular
         rwa [← hf₁off x hxK]
     · intro x hx hcr
@@ -146,8 +146,8 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
         rcases h0 with rfl | rfl
         exacts [hnd₁, hnd₂]
       · have hxK : x ∉ B.ψ '' K := fun h => hxU (hKU h)
-        rw [MonotoneShift.isNondegenerateCriticalPointAt_congr_nhds (hev_off x hxK)]
-        rw [MonotoneShift.isCriticalPointAt_congr_nhds (hev_off x hxK)] at hcr
+        rw [Rearrangement.isNondegenerateCriticalPointAt_congr_nhds (hev_off x hxK)]
+        rw [Rearrangement.isCriticalPointAt_congr_nhds (hev_off x hxK)] at hcr
         exact hf.nondegenerate x (by rwa [← hf₁off x hxK]) hcr
   refine ⟨f₁, B.ψ (t₂ • Pi.single B.i₀ (1 : ℝ)), B.ψ (t₁ • Pi.single B.i₀ (1 : ℝ)), K, hK, hKin,
     hf₁off, ?_, ?_, hMS, mem_image_of_mem _ ht₂K, mem_image_of_mem _ ht₁K, ?_, ?_, ?_, ?_, ?_⟩
@@ -185,7 +185,7 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
       simp only [hnocrit y hy, false_or]
       exact or_comm
     · have hxK : x ∉ B.ψ '' K := fun h => hxU (hKU h)
-      rw [MonotoneShift.isCriticalPointAt_congr_nhds (hev_off x hxK)]
+      rw [Rearrangement.isCriticalPointAt_congr_nhds (hev_off x hxK)]
       have h2 : x ≠ B.ψ (t₂ • Pi.single B.i₀ (1 : ℝ)) :=
         fun h => hxK (h ▸ mem_image_of_mem _ ht₂K)
       have h1 : x ≠ B.ψ (t₁ • Pi.single B.i₀ (1 : ℝ)) :=
@@ -205,7 +205,7 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
     have hxK : x ∉ B.ψ '' K := by
       rintro ⟨y, hy, rfl⟩
       exact hnocrit y (hKbox hy) hx
-    exact MonotoneShift.morseIndex_congr_nhds (hev_off x hxK)
+    exact Rearrangement.morseIndex_congr_nhds (hev_off x hxK)
 
 private theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → ℝ}
     (hf₁ : MorseStrip I f₁ a b) {Kc O : Set M} (hKc : IsCompact Kc) (hO : IsOpen O)
@@ -226,10 +226,10 @@ private theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → �
       (∀ x ∈ Kc, x ≠ q → x ≠ r → dfV I f₁ V x < 0) ∧
       (∀ y, morseNorm n y < dq.R →
         mfderiv I 𝓘(ℝ, Fin n → ℝ) dq.χ.symm (dq.χ y) (V (dq.χ y)) =
-          ModelField.modelField dq.k dq.r₀ y) ∧
+          Strip.Foundations.modelField dq.k dq.r₀ y) ∧
       (∀ y, morseNorm n y < dr.R →
         mfderiv I 𝓘(ℝ, Fin n → ℝ) dr.χ.symm (dr.χ y) (V (dr.χ y)) =
-          ModelField.modelField dr.k dr.r₀ y) ∧
+          Strip.Foundations.modelField dr.k dr.r₀ y) ∧
       0 < ε' ∧ ε' ≤ ε ∧ dq.r₀ ^ 2 < 2 * ε' ∧ 8 * ε' < dq.R ^ 2 ∧ dr.r₀ ^ 2 < 2 * ε' ∧
       8 * ε' < dr.R ^ 2 := by
   classical
@@ -441,7 +441,7 @@ private theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → �
         nlinarith only [this]
   have hmodq : ∀ y, morseNorm n y < cq.R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) cq.χ.symm (cq.χ y) (V (cq.χ y)) =
-        ModelField.modelField cq.k cq.r₀ y := by
+        Strip.Foundations.modelField cq.k cq.r₀ y := by
     intro y hy
     have hyb : y ∈ Metric.ball (0 : Fin n → ℝ) cq.R' := cq.mem_ball_of_le (by linarith [cq.R_pos])
     have hxK : cq.χ y ∈ Kc := interior_subset (hcqimg (mem_image_of_mem _ hyb)).1.1
@@ -453,7 +453,7 @@ private theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → �
     exact cq.pullback_push_modelY (by linarith [cq.R_pos])
   have hmodr : ∀ y, morseNorm n y < cr.R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) cr.χ.symm (cr.χ y) (V (cr.χ y)) =
-        ModelField.modelField cr.k cr.r₀ y := by
+        Strip.Foundations.modelField cr.k cr.r₀ y := by
     intro y hy
     have hyb : y ∈ Metric.ball (0 : Fin n → ℝ) cr.R' := cr.mem_ball_of_le (by linarith [cr.R_pos])
     have hxK : cr.χ y ∈ Kc := interior_subset (hcrimg (mem_image_of_mem _ hyb)).1.1
@@ -797,7 +797,7 @@ theorem exists_gradientLike_add_two_critical_points [SigmaCompactSpace M] [Decid
       { k := (D.chart p hp).k
         hk := (D.chart p hp).hk
         hkidx := by
-          rw [MonotoneShift.morseIndex_congr_nhds
+          rw [Rearrangement.morseIndex_congr_nhds
             (hev p (hold_nK p hp p (D.chart p hp).p_mem_image_ball))]
           exact (D.chart p hp).hkidx
         χ := (D.chart p hp).χ
@@ -944,7 +944,7 @@ theorem exists_gradientLike_add_two_critical_points [SigmaCompactSpace M] [Decid
       exact D.hrm p hpc
   have hmodel₁ : ∀ p hp, ∀ y, morseNorm n y < rmf p hp →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (ch p hp).χ.symm ((ch p hp).χ y) (V₁ ((ch p hp).χ y)) =
-        ModelField.modelField (ch p hp).k (ch p hp).r₀ y := by
+        Strip.Foundations.modelField (ch p hp).k (ch p hp).r₀ y := by
     intro p hp y hy
     rcases hsplit p hp with rfl | rfl | ⟨hpq, hpr, hpc⟩
     · rw [hrmq] at hy

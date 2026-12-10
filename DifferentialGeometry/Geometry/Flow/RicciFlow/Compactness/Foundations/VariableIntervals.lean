@@ -5,25 +5,24 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Foundations
 
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 
 structure FlowSequence where
-  interval : ℕ → RealTimeInterval
-  term : ∀ i, PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (interval i)
+  interval : ℕ → Analysis.TimeInterval.RealTimeInterval
+  term : ∀ i, PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (interval i)
 
-def FlowSequence.atTime (X : FlowSequence.{u}) (t : ℝ) : PointedRiemannianSeq Topology.Manifold.ThreeSpaceModel :=
+def FlowSequence.atTime (X : FlowSequence.{u}) (t : ℝ) : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel :=
   ⟨fun i => (X.term i).atTime t⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Compactness.Foundations

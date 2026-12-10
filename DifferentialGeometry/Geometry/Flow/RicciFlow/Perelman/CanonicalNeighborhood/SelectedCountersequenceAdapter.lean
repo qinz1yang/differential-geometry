@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -12,8 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -25,22 +27,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 section ClosedSources
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-structure ClosedModelHypotheses (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+structure ClosedModelHypotheses (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop where
   isSolution : IsSolutionOn S D
   complete : ∀ s ∈ D.carrier, RiemannianMetricComplete (S.metric s)
   curvature : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
-    ∃ C : ℝ, ∀ s ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq S s x ≤ C
+    ∃ C : ℝ, ∀ s ∈ Set.Icc a b, ∀ x, Noncollapsing.FlowMetricBall.rmNormSq S s x ≤ C
   pinching : PhiAlmostNonnegative S D.carrier Phi
-  noncollapse : ParabolicallyKappaNoncollapsedBelowScale S D (modelNoncollapseFactor * kappa) sigma
+  noncollapse : ParabolicallyKappaNoncollapsedBelowScale S D (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) sigma
 
 def ModelRadiusWorksClosed (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (r : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    (o : TangentOrientationSection M) (T : ℝ) (hT : 1 ≤ T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (T : ℝ) (hT : 1 ≤ T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
     ClosedModelHypotheses S (RealTimeInterval.closed 0 T (by linarith)) kappa sigma Phi → ∀ x t, t ∈ Set.Icc 1 T →
       r⁻¹ ^ 2 ≤ S.scalar t x → OrientedWitness S (RealTimeInterval.closed 0 T (by linarith)) o eps kappa x t
 
@@ -53,9 +55,9 @@ structure SelectedCountersequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
 section Upstream
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-def WindowedModelWitness.timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+def WindowedModelWitness.timeRestrict {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t)
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier) :
@@ -74,7 +76,7 @@ def WindowedModelWitness.timeRestrict {S : SolutionFamily (I := Topology.Manifol
   comparison := W.comparison
   source_capture := W.source_capture
 
-def WindowedModelWitness.ofTimeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+def WindowedModelWitness.ofTimeRestrict {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {t : ℝ} {D' : RealTimeInterval}
     (W : WindowedModelWitness eps kappa S D' x t)
     (hsub : D'.carrier ⊆ D.carrier) :
@@ -93,7 +95,7 @@ def WindowedModelWitness.ofTimeRestrict {S : SolutionFamily (I := Topology.Manif
   comparison := W.comparison
   source_capture := W.source_capture
 
-def WindowedModelWitness.parabolic {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+def WindowedModelWitness.parabolic {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa S D x (parabolicTime tau A s)) :
     WindowedModelWitness eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s := by
@@ -135,7 +137,7 @@ def WindowedModelWitness.parabolic {S : SolutionFamily (I := Topology.Manifold.T
     exact ⟨hstart ▸ hmono hu.1, hmono hu.2⟩
   · let _ : TopologicalSpace W.model.M := W.model.topology
     let _ : ChartedSpace ThreeSpace W.model.M := W.model.charted
-    let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ W.model.M := W.model.smooth
+    let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W.model.M := W.model.smooth
     let _ : SigmaCompactSpace W.model.M := W.model.sigmaCompact
     let _ : T2Space W.model.M := W.model.t2
     rw [hmetric]
@@ -143,7 +145,7 @@ def WindowedModelWitness.parabolic {S : SolutionFamily (I := Topology.Manifold.T
   · rw [hmetric]
     exact W.source_capture
 
-def WindowedModelWitness.ofParabolic {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+def WindowedModelWitness.ofParabolic {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) x s) :
     WindowedModelWitness eps kappa S D x (parabolicTime tau A s) := by
@@ -194,7 +196,7 @@ def WindowedModelWitness.ofParabolic {S : SolutionFamily (I := Topology.Manifold
     simpa only [parabolicTime_back hA.ne'] using hsource
   · let _ : TopologicalSpace W.model.M := W.model.topology
     let _ : ChartedSpace ThreeSpace W.model.M := W.model.charted
-    let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ W.model.M := W.model.smooth
+    let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W.model.M := W.model.smooth
     let _ : SigmaCompactSpace W.model.M := W.model.sigmaCompact
     let _ : T2Space W.model.M := W.model.t2
     rw [← hmetric]
@@ -203,8 +205,8 @@ def WindowedModelWitness.ofParabolic {S : SolutionFamily (I := Topology.Manifold
     exact W.source_capture
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_paraSolution_iff (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (o : TangentOrientationSection M) {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier)
+theorem orientedWitness_paraSolution_iff (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier)
     (s : ℝ) (x : M) (eps kappa : ℝ) :
     OrientedWitness (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) o eps kappa x s ↔
       OrientedWitness S D o eps kappa x (parabolicTime tau A s) :=
@@ -212,8 +214,8 @@ theorem orientedWitness_paraSolution_iff (S : SolutionFamily (I := Topology.Mani
     fun h => h.elim fun W hW => ⟨W.parabolic hA htau, hW⟩⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-    {o : TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
+theorem orientedWitness_timeRestrict {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+    {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier)
     (h : OrientedWitness S D o eps kappa x t) :
@@ -221,14 +223,14 @@ theorem orientedWitness_timeRestrict {S : SolutionFamily (I := Topology.Manifold
   h.elim fun W hW => ⟨W.timeRestrict D' htime hwindow, hW⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_of_timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-    {o : TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
+theorem orientedWitness_of_timeRestrict {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+    {o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
     {D' : RealTimeInterval} (hsub : D'.carrier ⊆ D.carrier)
     (h : OrientedWitness S D' o eps kappa x t) :
     OrientedWitness S D o eps kappa x t :=
   h.elim fun W hW => ⟨W.ofTimeRestrict hsub, hW⟩
 
-theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+theorem spatiallyKappaNoncollapsed_timeRestrict {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : Perelman.SpatiallyKappaNoncollapsedBelowScale S D kappa rho) :
     Perelman.SpatiallyKappaNoncollapsedBelowScale S D' kappa rho := by
@@ -237,7 +239,7 @@ theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionFamily (I := Topolo
   exact h.2 ⟨(t : ℝ), hsub t.2⟩ ⟨B.center, B.radius, B.radius_pos⟩ hradius
 
 theorem parabolicallyKappaNoncollapsedBelowScale_timeRestrict
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : ParabolicallyKappaNoncollapsedBelowScale S D kappa rho) :
     ParabolicallyKappaNoncollapsedBelowScale S D' kappa rho := by
@@ -251,14 +253,14 @@ structure ClosedModelCounterexample (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) 
   M : Type u
   [topology : TopologicalSpace M]
   [charted : ChartedSpace ThreeSpace M]
-  [smooth : IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [smooth : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [t2 : T2Space M]
   [sigmaCompact : SigmaCompactSpace M]
   [connected : ConnectedSpace M]
-  orientation : TangentOrientationSection M
+  orientation : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M
   T : ℝ
   one_le_T : 1 ≤ T
-  S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+  S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
   hyp : ClosedModelHypotheses S (RealTimeInterval.closed 0 T (le_trans zero_le_one one_le_T)) kappa sigma Phi
   point : M
   time : ℝ
@@ -285,53 +287,53 @@ theorem nonempty_closedModelCounterexample {eps kappa sigma r : ℝ} {Phi : ℝ 
 
 open DifferentialGeometry.Geometry.Neck
 
-private def _root_.DifferentialGeometry.Geometry.Neck.adapterDepth (small : ℝ) (n : ℕ) : ℝ := max (modelDepth small) (n : ℝ)
+private def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth (small : ℝ) (n : ℕ) : ℝ := max (modelDepth small) (n : ℝ)
 
-private def _root_.DifferentialGeometry.Geometry.Neck.adapterRadius (eps small : ℝ) (n : ℕ) : ℝ :=
-  min (Real.sqrt eps) (1 / (8 * adapterDepth small n + 1))
+private def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius (eps small : ℝ) (n : ℕ) : ℝ :=
+  min (Real.sqrt eps) (1 / (8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1))
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_nonneg (small : ℝ) (n : ℕ) : 0 ≤ adapterDepth small n :=
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_nonneg (small : ℝ) (n : ℕ) : 0 ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n :=
   le_trans (Nat.cast_nonneg n) (le_max_right _ _)
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.modelDepth_le_adapterDepth (small : ℝ) (n : ℕ) :
-    modelDepth small ≤ adapterDepth small n := le_max_left _ _
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelDepth_le_adapterDepth (small : ℝ) (n : ℕ) :
+    modelDepth small ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n := le_max_left _ _
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_pos {small : ℝ} (hsmall : 0 < small) (n : ℕ) :
-    0 < adapterDepth small n :=
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_pos {small : ℝ} (hsmall : 0 < small) (n : ℕ) :
+    0 < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n :=
   lt_of_lt_of_le (inv_pos.mpr hsmall) (le_max_left _ _)
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_tendsto (small : ℝ) :
-    Filter.Tendsto (adapterDepth small) Filter.atTop Filter.atTop := by
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_tendsto (small : ℝ) :
+    Filter.Tendsto (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small) Filter.atTop Filter.atTop := by
   have hnat : Filter.Tendsto (fun i : ℕ => (i : ℝ)) Filter.atTop Filter.atTop := by
     refine Filter.tendsto_atTop_atTop.2 fun b => ⟨⌈b⌉₊, fun n hn => ?_⟩
     refine le_trans (Nat.le_ceil b) ?_
     exact_mod_cast hn
   exact Filter.tendsto_atTop_mono (fun n => le_max_right _ _) hnat
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterRadius_pos {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
-    0 < adapterRadius eps small n := by
-  have hd := adapterDepth_nonneg small n
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius_pos {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
+    0 < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n := by
+  have hd := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_nonneg small n
   exact lt_min (Real.sqrt_pos.mpr heps) (div_pos one_pos (by linarith))
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
-    8 * adapterDepth small n + 1 ≤ (adapterRadius eps small n)⁻¹ ^ 2 := by
-  have hd := adapterDepth_nonneg small n
-  have hA : (0:ℝ) < 8 * adapterDepth small n + 1 := by linarith
-  have hr := adapterRadius_pos small heps n
-  have hle : adapterRadius eps small n ≤ 1 / (8 * adapterDepth small n + 1) :=
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
+    8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1 ≤ (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n)⁻¹ ^ 2 := by
+  have hd := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_nonneg small n
+  have hA : (0:ℝ) < 8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1 := by linarith
+  have hr := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius_pos small heps n
+  have hle : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ≤ 1 / (8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1) :=
     min_le_right _ _
-  have hmul : adapterRadius eps small n * (8 * adapterDepth small n + 1) ≤ 1 :=
+  have hmul : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n * (8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1) ≤ 1 :=
     (le_div_iff₀ hA).mp hle
-  have hle1 : adapterRadius eps small n ≤ 1 := by
+  have hle1 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ≤ 1 := by
     refine hle.trans ?_
     rw [div_le_one hA]
     linarith
-  have hsq : (0:ℝ) < adapterRadius eps small n ^ 2 := pow_pos hr 2
-  have hstep : (8 * adapterDepth small n + 1) * adapterRadius eps small n ^ 2 ≤ 1 := by
+  have hsq : (0:ℝ) < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ^ 2 := pow_pos hr 2
+  have hstep : (8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1) * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ^ 2 ≤ 1 := by
     nlinarith
-  calc 8 * adapterDepth small n + 1 ≤ 1 / adapterRadius eps small n ^ 2 :=
+  calc 8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1 ≤ 1 / DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ^ 2 :=
         (le_div_iff₀ hsq).mpr hstep
-    _ = (adapterRadius eps small n)⁻¹ ^ 2 := by rw [one_div, inv_pow]
+    _ = (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n)⁻¹ ^ 2 := by rw [one_div, inv_pow]
 
 theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hsmall : 0 < small) (hs : small ≤ eps)
@@ -339,18 +341,18 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
       ¬ ModelRadiusWorksClosed.{u} eps kappa sigma Phi r) :
     Nonempty (SelectedCountersequence.{u} small kappa sigma Phi) := by
   classical
-  have hrad : ∀ n : ℕ, adapterRadius eps small n ≤ Real.sqrt eps := by
+  have hrad : ∀ n : ℕ, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n ≤ Real.sqrt eps := by
     intro n
-    simpa only [adapterRadius] using
-      min_le_left (Real.sqrt eps) (1 / (8 * adapterDepth small n + 1))
+    simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius] using
+      min_le_left (Real.sqrt eps) (1 / (8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1))
   obtain ⟨CE⟩ : Nonempty (∀ n : ℕ,
-      ClosedModelCounterexample.{u} eps kappa sigma Phi (adapterRadius eps small n)) :=
+      ClosedModelCounterexample.{u} eps kappa sigma Phi (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius eps small n)) :=
     ⟨fun n => Classical.choice (nonempty_closedModelCounterexample
-      (failure _ (adapterRadius_pos small heps n) (hrad n)))⟩
-  have hdnn : ∀ n : ℕ, (0:ℝ) ≤ adapterDepth small n := adapterDepth_nonneg small
-  have hQhat : ∀ n : ℕ, 8 * adapterDepth small n + 1 ≤
+      (failure _ (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterRadius_pos small heps n) (hrad n)))⟩
+  have hdnn : ∀ n : ℕ, (0:ℝ) ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_nonneg small
+  have hQhat : ∀ n : ℕ, 8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1 ≤
       (CE n).S.scalar (CE n).time (CE n).point := fun n =>
-    le_trans (adapterDepth_le_threshold small heps n) (CE n).scalar_ge
+    le_trans (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_le_threshold small heps n) (CE n).scalar_ge
   have hQhatpos : ∀ n : ℕ, 0 < (CE n).S.scalar (CE n).time (CE n).point := by
     intro n
     have := hQhat n
@@ -368,11 +370,11 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     obtain ⟨Cn, hCn⟩ := (CE n).hyp.curvature 0 (CE n).T
       (le_trans zero_le_one (CE n).one_le_T) Set.Subset.rfl
     refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt Cn, fun y s hs => ?_⟩
-    have h1 := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((CE n).S.metric s) y
-    have h2 : DifferentialGeometry.Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel)
-        ((CE n).S.metric s) y 4 (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((CE n).S.metric s) y)
+    have h1 := scalar_abs_le_rm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((CE n).S.metric s) y
+    have h2 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+        ((CE n).S.metric s) y 4 (metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((CE n).S.metric s) y)
         ≤ Cn := hCn s hs y
-    have h3 : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+    have h3 : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
     have h4 : (0:ℝ) ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 := by positivity
     rw [h3] at h1
     exact le_trans (le_abs_self _)
@@ -382,17 +384,17 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
         (RealTimeInterval.closed 0 (CE n).T (le_trans zero_le_one (CE n).one_le_T)) (CE n).orientation small kappa x t ∧
         (CE n).S.scalar (CE n).time (CE n).point ≤ (CE n).S.scalar t x ∧
         t ∈ Set.Icc (1 / 2) (CE n).time ∧
-        2 * adapterDepth small n / (CE n).S.scalar t x ≤ 1 / 4 ∧
-        Set.Icc (t - 2 * adapterDepth small n / (CE n).S.scalar t x) t ⊆
+        2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / (CE n).S.scalar t x ≤ 1 / 4 ∧
+        Set.Icc (t - 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / (CE n).S.scalar t x) t ⊆
           Set.Icc (0:ℝ) (CE n).T ∧
         ∀ (y : (CE n).M), ∀ s ∈ Set.Icc
-            (t - 2 * adapterDepth small n / (CE n).S.scalar t x) t,
+            (t - 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / (CE n).S.scalar t x) t,
           2 * (CE n).S.scalar t x ≤ (CE n).S.scalar s y →
             OrientedWitness (CE n).S
         (RealTimeInterval.closed 0 (CE n).T (le_trans zero_le_one (CE n).one_le_T)) (CE n).orientation small kappa y s := by
     intro n
     obtain ⟨K, hK⟩ := hscalarBound n
-    have hdq : 2 * adapterDepth small n ≤
+    have hdq : 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n ≤
         (CE n).S.scalar (CE n).time (CE n).point / 4 := by
       have h1 := hQhat n
       have h2 := hdnn n
@@ -408,41 +410,41 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     intro n
     rw [hQ n]
     exact lt_of_lt_of_le (hQhatpos n) (hQle n)
-  have hQge : ∀ n, 8 * adapterDepth small n + 1 ≤ Q n := by
+  have hQge : ∀ n, 8 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n + 1 ≤ Q n := by
     intro n
     rw [hQ n]
     exact le_trans (hQhat n) (hQle n)
-  have hwin' : ∀ n, Set.Icc (tsel n - 2 * adapterDepth small n / Q n) (tsel n) ⊆
+  have hwin' : ∀ n, Set.Icc (tsel n - 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / Q n) (tsel n) ⊆
       Set.Icc (0:ℝ) (CE n).T := by
     intro n
     rw [hQ n]
     exact hwin n
-  have hdiv : ∀ n, (0:ℝ) ≤ 2 * adapterDepth small n / Q n := fun n =>
+  have hdiv : ∀ n, (0:ℝ) ≤ 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / Q n := fun n =>
     div_nonneg (by linarith [hdnn n]) (hQpos n).le
-  have hlow : ∀ n, (0:ℝ) ≤ tsel n - 2 * adapterDepth small n / Q n := fun n =>
+  have hlow : ∀ n, (0:ℝ) ≤ tsel n - 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / Q n := fun n =>
     (hwin' n ⟨le_rfl, by linarith [hdiv n]⟩).1
   have hupp : ∀ n, tsel n ≤ (CE n).T := fun n =>
     (hwin' n ⟨by linarith [hdiv n], le_rfl⟩).2
   have htcar : ∀ n, tsel n ∈
       (RealTimeInterval.closed 0 (CE n).T (le_trans zero_le_one (CE n).one_le_T)).carrier :=
     fun n => hwin' n ⟨by linarith [hdiv n], le_rfl⟩
-  have hparaWin : ∀ (n : ℕ) (s : ℝ), s ∈ Set.Icc (-(2 * adapterDepth small n)) 0 →
+  have hparaWin : ∀ (n : ℕ) (s : ℝ), s ∈ Set.Icc (-(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n)) 0 →
       parabolicTime (tsel n) (Q n) s ∈
-        Set.Icc (tsel n - 2 * adapterDepth small n / Q n) (tsel n) := by
+        Set.Icc (tsel n - 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n / Q n) (tsel n) := by
     intro n s hs
-    have h1 : -(2 * adapterDepth small n) / Q n ≤ s / Q n :=
+    have h1 : -(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n) / Q n ≤ s / Q n :=
       div_le_div_of_nonneg_right hs.1 (hQpos n).le
     have h2 : s / Q n ≤ 0 / Q n := div_le_div_of_nonneg_right hs.2 (hQpos n).le
     rw [zero_div] at h2
     rw [neg_div] at h1
     exact ⟨by dsimp only [parabolicTime]; linarith, by dsimp only [parabolicTime]; linarith⟩
-  have hcarSub : ∀ n : ℕ, ∀ s : ℝ, s ∈ Set.Icc (-(2 * adapterDepth small n)) 0 →
+  have hcarSub : ∀ n : ℕ, ∀ s : ℝ, s ∈ Set.Icc (-(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n)) 0 →
       parabolicTime (tsel n) (Q n) s ∈ Set.Icc (0:ℝ) (CE n).T := fun n s hs =>
     hwin' n (hparaWin n s hs)
-  have hregSub : ∀ n : ℕ, ∀ s : ℝ, s ∈ Set.Ioo (-(2 * adapterDepth small n)) 0 →
+  have hregSub : ∀ n : ℕ, ∀ s : ℝ, s ∈ Set.Ioo (-(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n)) 0 →
       parabolicTime (tsel n) (Q n) s ∈ Set.Ioo (0:ℝ) (CE n).T := by
     intro n s hs
-    have h1 : -(2 * adapterDepth small n) / Q n < s / Q n :=
+    have h1 : -(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n) / Q n < s / Q n :=
       div_lt_div_of_pos_right hs.1 (hQpos n)
     have h2 : s / Q n < 0 / Q n := div_lt_div_of_pos_right hs.2 (hQpos n)
     rw [zero_div] at h2
@@ -450,12 +452,12 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     have h3 := hlow n
     have h4 := hupp n
     exact ⟨by dsimp only [parabolicTime]; linarith, by dsimp only [parabolicTime]; linarith⟩
-  have hIle : ∀ n : ℕ, -(2 * adapterDepth small n) ≤ 0 := fun n => by linarith [hdnn n]
+  have hIle : ∀ n : ℕ, -(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n) ≤ 0 := fun n => by linarith [hdnn n]
   have hpara : ∀ n : ℕ, IsSolutionOn
       (parabolicSolution (CE n).S (tsel n) (Q n) (hQpos n)) _ := fun n =>
     parabolicSolution_isSolutionOn (CE n).S (CE n).hyp.isSolution (tsel n) (Q n) (hQpos n) (htcar n)
   refine ⟨{
-    interval := fun n => RealTimeInterval.closed (-(2 * adapterDepth small n)) 0 (hIle n)
+    interval := fun n => RealTimeInterval.closed (-(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n)) 0 (hIle n)
     term := fun n =>
       { M := (CE n).M
         topology := (CE n).topology
@@ -468,12 +470,12 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
         S := (parabolicSolution (CE n).S (tsel n) (Q n) (hQpos n))
         isSolution := isSolutionOn_timeRestrict (hpara n) (fun s hs => hcarSub n s hs)
           (fun s hs => hregSub n s hs) }
-    depth := adapterDepth small
+    depth := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small
     scale := Q
-    depth_pos := fun n => adapterDepth_pos hsmall n
-    depth_buffer := fun n => modelDepth_le_adapterDepth small n
+    depth_pos := fun n => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_pos hsmall n
+    depth_buffer := fun n => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelDepth_le_adapterDepth small n
     scale_pos := hQpos
-    depth_tendsto := adapterDepth_tendsto small
+    depth_tendsto := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_tendsto small
     scale_tendsto := ?_
     carrier_eq := fun _ => rfl
     regular_eq := fun _ => rfl
@@ -486,15 +488,15 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     pinching := ?_
     higher_good := ?_
     bad := ?_ }⟩
-  · refine Filter.tendsto_atTop_mono (fun n => ?_) (adapterDepth_tendsto small)
+  · refine Filter.tendsto_atTop_mono (fun n => ?_) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth_tendsto small)
     have h1 := hQge n
     have h2 := hdnn n
     linarith
   · intro n s hs
     have hmem := hcarSub n s hs
     have hg := (CE n).hyp.complete (parabolicTime (tsel n) (Q n) s) hmem
-    have hscaled : DifferentialGeometry.RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Q n) (hQpos n)
+    have hscaled : DifferentialGeometry.RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+        (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q n) (hQpos n)
           ((CE n).S.metric (parabolicTime (tsel n) (Q n) s))) :=
       DifferentialGeometry.RiemannianMetricComplete.of_lower hg (hQpos n)
         (fun _ _ => le_rfl)
@@ -522,7 +524,7 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     exact phiAlmostNonnegative_paraSolution (CE n).S (hQpos n)
       (CE n).hyp.pinching s (hcarSub n s hs) y
   · intro n s hs y hy
-    have hmem2 : s ∈ Set.Icc (-(2 * adapterDepth small n)) 0 :=
+    have hmem2 : s ∈ Set.Icc (-(2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n)) 0 :=
       ⟨by linarith [hs.1, hdnn n], hs.2⟩
     have hy' : 2 ≤ (parabolicSolution (CE n).S (tsel n) (Q n) (hQpos n)).scalar s y := hy
     have hne : Q n ≠ 0 := ne_of_gt (hQpos n)
@@ -548,8 +550,8 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
         ).scalar s y)⁻¹ ≤ (small * 2)⁻¹ := by
       rw [inv_eq_one_div, inv_eq_one_div]
       exact div_le_div_of_nonneg_left zero_le_one hRpos hRle
-    have hhalf : (small * 2)⁻¹ ≤ adapterDepth small n := by
-      refine le_trans ?_ (modelDepth_le_adapterDepth small n)
+    have hhalf : (small * 2)⁻¹ ≤ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.adapterDepth small n := by
+      refine le_trans ?_ (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelDepth_le_adapterDepth small n)
       have hm : modelDepth small = small⁻¹ := rfl
       rw [hm, mul_comm, mul_inv]
       have h2 : (2:ℝ)⁻¹ ≤ 1 := by norm_num

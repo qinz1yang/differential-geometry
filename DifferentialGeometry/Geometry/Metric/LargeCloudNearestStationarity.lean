@@ -7,9 +7,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Normal
 open scoped BigOperators ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem two_center_cloud_has_nearest_stationarity :
     dist (center false) (center true) = 1 ∧
@@ -68,6 +68,6 @@ theorem two_center_cloud_has_nearest_stationarity :
   let := hcs
   refine ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hnormal, ?_⟩
-  exact nearestMap_residual_mem_normal _ q hemb (fun z => (hnearest z).1)
+  exact NearestPoint.nearestMap_residual_mem_normal _ q hemb (fun z => (hnearest z).1)
 
-end DifferentialGeometry.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.Geometry.Metric

@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Topology
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.NearestPoint
 
 variable {H : Type*} [NormedAddCommGroup H]
 
@@ -21,7 +21,7 @@ def nearestDiscDomain (Ω : TopologicalSpace.Opens H) (Z : Set H) (p : Ω → Z)
 
 def actualNormalDisc [InnerProductSpace ℝ H] (k : ℕ) (Z : Set H)
     [ChartedSpace (Fin k → ℝ) Z] (V : Set Z) (ρ : ℝ) : Set (Z × H) :=
-  {yn | yn.1 ∈ V ∧ yn.2 ∈ (actualZeroSetTangentSpace k Z yn.1)ᗮ ∧ ‖yn.2‖ ≤ ρ}
+  {yn | yn.1 ∈ V ∧ yn.2 ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z yn.1)ᗮ ∧ ‖yn.2‖ ≤ ρ}
 
 theorem nearestResidualCoordinates_injective (Ω : TopologicalSpace.Opens H) (Z : Set H)
     (p : Ω → Z) : Function.Injective (nearestResidualCoordinates Ω Z p) := by
@@ -114,4 +114,4 @@ theorem mem_originalNearestCore_of_quarterBase (S : Set H) (r : H → ℝ) (Z : 
   rw [mem_ball, dist_eq_norm, heq]
   exact (norm_add_le _ _).trans_lt (by linarith)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.NearestPoint

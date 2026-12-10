@@ -7,9 +7,7 @@ public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry
 
 universe u v
@@ -37,8 +35,8 @@ def Analysis.Parabolic.QuasiLinear.IsStrictlyParabolicMetricRHS
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g : SmoothRiemannianMetric I M) : Prop :=
-  ∃ σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M,
-    DifferentialGeometry.RicciFlow.HasPrincipalSymbol F g σ
+  ∃ σ : DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.TensorSymbol (E := E) I M,
+    DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.HasPrincipalSymbol F g σ
 
 def Analysis.Parabolic.QuasiLinear.IsSmoothQuasilinearMetricRHS
     (F : SmoothRiemannianMetric I M →
@@ -47,9 +45,9 @@ def Analysis.Parabolic.QuasiLinear.IsSmoothQuasilinearMetricRHS
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun x => F g x
           ((trivializationAt E (TangentSpace I) α).symmL ℝ x
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))
           ((trivializationAt E (TangentSpace I) α).symmL ℝ x
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)))
         (chartAt H α).source)
     ∧ ∀ g : SmoothRiemannianMetric I M, Analysis.Parabolic.QuasiLinear.IsStrictlyParabolicMetricRHS F g
 

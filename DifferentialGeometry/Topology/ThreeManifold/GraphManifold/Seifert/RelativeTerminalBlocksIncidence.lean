@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -43,7 +43,7 @@ theorem inner_solid_host_not_one {j : Fin σ.toTorus.pairing.count} (b : Bool)
     rw [hr] at P
     exact P
   obtain ⟨k, hkP⟩ := hp
-  have hi := DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.mem_seamPair_of_solidSides σ.toTorus j PL PR (σ.toTorus.leftPiece k)
+  have hi := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation.mem_seamPair_of_solidSides σ.toTorus j PL PR (σ.toTorus.leftPiece k)
   rcases σ.toTorus.eq_or_eq_of_mem_seamPair hi with he | he
   · have hk1 : σ.kind (σ.toTorus.leftPiece k) = 1 := by rw [he]; exact hl
     have hf : σ.toTorus.leftPiece k ∉ σ.frozen := by
@@ -64,4 +64,4 @@ theorem terminal_inner_solid_host_eq_three (ht : σ.IsTerminal)
   have h2 := σ.terminal_inner_solid_host_ne_two ht b hj hk
   omega
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

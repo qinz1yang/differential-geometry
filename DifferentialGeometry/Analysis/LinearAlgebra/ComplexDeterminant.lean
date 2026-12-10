@@ -44,7 +44,7 @@ end
 
 open Complex
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 theorem complex_linearMap_det (A : ℂ →ₗ[ℝ] ℂ) :
     A.det = (A 1).re * (A Complex.I).im - (A Complex.I).re * (A 1).im := by
@@ -75,7 +75,7 @@ theorem complex_fderiv_det_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ}
   rw [DifferentialGeometry.Analysis.fderiv_apply_one_of_hasDerivAt hF hx,
     DifferentialGeometry.Analysis.fderiv_apply_I_of_hasDerivAt hF hy]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.LinearAlgebra
 
 section
 

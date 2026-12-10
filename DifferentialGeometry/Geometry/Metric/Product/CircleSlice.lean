@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open Bundle Set
 open scoped Manifold ContDiff
 
@@ -39,7 +39,7 @@ theorem mfderiv_circleSlice_injective (θ : S1) (x : M) :
 def sliceMetric (hdim : Module.finrank ℝ E = 2) (θ : S1)
     (G : SmoothRiemannianMetric (circleProductModel I hdim) (M × S1)) :
     SmoothRiemannianMetric I M :=
-  (Diffeomorph.pullbackMetricCross G (circleProductChange I M hdim)).pullbackOfImmersion
+  (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G (circleProductChange I M hdim)).pullbackOfImmersion
     (circleSlice M θ)
     (show ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞ (circleSlice M θ) from
       contMDiff_id.prodMk contMDiff_const)
@@ -49,16 +49,16 @@ theorem sliceMetric_inner (hdim : Module.finrank ℝ E = 2) (θ : S1)
     (G : SmoothRiemannianMetric (circleProductModel I hdim) (M × S1)) (x : M)
     (v w : TangentSpace I x) :
     (sliceMetric hdim θ G).inner x v w =
-      (Diffeomorph.pullbackMetricCross G (circleProductChange I M hdim)).inner (x, θ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G (circleProductChange I M hdim)).inner (x, θ)
         ((v, 0) : E × ℝ) ((w, 0) : E × ℝ) := by
   rw [sliceMetric, SmoothRiemannianMetric.pullbackOfImmersion_inner, mfderiv_circleSlice_apply,
     mfderiv_circleSlice_apply]
   rfl
 
 theorem metricFamilySmoothOn_sliceMetric (hdim : Module.finrank ℝ E = 2) (θ : S1)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric (circleProductModel I hdim) (M × S1)}
-    (hG : MetricFamilySmoothOn D G) :
-    MetricFamilySmoothOn D (fun t => sliceMetric hdim θ (G t)) :=
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric (circleProductModel I hdim) (M × S1)}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) :
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => sliceMetric hdim θ (G t)) :=
   (hG.pullback G (circleProductChange I M hdim)).of_pullback _ (circleSlice M θ)
     (show ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞ (circleSlice M θ) from
       contMDiff_id.prodMk contMDiff_const)

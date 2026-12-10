@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -83,4 +83,4 @@ theorem paramDensity_le_rpow_mul_sqrt_det (g : SmoothRiemannianMetric I M) (Ψ :
   rw [paramDensity_apply, ← hsqrt, ← Real.sqrt_mul (pow_nonneg hc _)]
   exact Real.sqrt_le_sqrt hdet
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

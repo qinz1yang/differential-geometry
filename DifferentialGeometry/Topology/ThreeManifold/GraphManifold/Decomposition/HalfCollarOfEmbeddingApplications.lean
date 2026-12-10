@@ -11,10 +11,9 @@ noncomputable section
 
 open Set Function Filter Topology
 open scoped Manifold ContDiff
-open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold DifferentialGeometry
 
-namespace DifferentialGeometry.Topology.HalfCollar
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem halfCollar_instance_torusIcc :
     ∃ d : PartialDiffeomorph halfCollarModel halfCollarModel (Torus × EuclideanHalfSpace 1)
@@ -43,4 +42,4 @@ theorem halfCollar_instance_torusIcc :
     (IsSmoothEmbedding.id (I := halfCollarModel) (M := Torus × Icc (0 : ℝ) 1) (n := ∞)) h0
   exact ⟨d, hs, ht.trans (image_id _), hv⟩
 
-end DifferentialGeometry.Topology.HalfCollar
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

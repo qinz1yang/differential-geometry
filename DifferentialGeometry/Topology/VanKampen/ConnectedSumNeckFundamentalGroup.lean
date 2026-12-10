@@ -17,11 +17,8 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
-open DifferentialGeometry.Topology.VanKampen
 
 noncomputable def connectedSumNeckLeftConnectorTime (t : unitInterval) : unitInterval :=
   ⟨(1 - (t : ℝ)) / 2, by
@@ -305,4 +302,4 @@ theorem fundamentalGroupEquivConnectedSumNeck_comp_right
     (connectedSumNeckRightConnector
       leftBoundary rightBoundary hright glue b)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

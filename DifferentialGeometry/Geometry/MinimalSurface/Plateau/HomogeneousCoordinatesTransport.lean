@@ -175,17 +175,17 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical.HomogeneousCoordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
   {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
 
-def HomogeneousCoordinates.postcomposeDiffeomorph
+def postcomposeDiffeomorph
     (g : SmoothRiemannianMetric I Q) {n : ℕ} (h : HomogeneousCoordinates g n)
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) :
-    HomogeneousCoordinates (Diffeomorph.pullbackMetricCross g Φ.symm) n := by
+    HomogeneousCoordinates (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) n := by
   let V := EuclideanSpace ℝ (Fin n)
   let ψ : A → CubeChart (I := I) (Q := Q) n := fun p => h.atPoint (Φ.symm p)
   let chart : A → OpenPartialHomeomorph V A := fun p =>
@@ -233,7 +233,7 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
       smooth := hsm p
       smooth_inverse := hsymm p }
   have hident (p : A) {y : V} (hy : y ∈ (chart p).source) (v w : V) :
-      (atPoint p).pullMetric (Diffeomorph.pullbackMetricCross g Φ.symm) y v w =
+      (atPoint p).pullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) y v w =
         (ψ p).pullMetric g y v w := by
     have hys : y ∈ (ψ p).chart.source := (hsource p) ▸ hy
     have hψ : MDifferentiableAt 𝓘(ℝ, V) I (ψ p).chart y :=
@@ -247,11 +247,11 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
         mfderiv I 𝓘(ℝ, E) Φ ((ψ p).chart y) (mfderiv 𝓘(ℝ, V) I (ψ p).chart y v) := by
       rw [hderiv]
       rfl
-    change (Diffeomorph.pullbackMetricCross g Φ.symm).inner ((chart p) y)
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm).inner ((chart p) y)
       (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) (chart p) y v)
       (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) (chart p) y w) = _
     rw [happly v, happly w, hmap p]
-    exact DifferentialGeometry.Diffeomorph.inner_pullbackMetricCross_comp g Φ ((ψ p).chart y)
+    exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp g Φ ((ψ p).chart y)
       (mfderiv 𝓘(ℝ, V) I (ψ p).chart y v) (mfderiv 𝓘(ℝ, V) I (ψ p).chart y w)
   refine {
     atPoint := atPoint
@@ -274,7 +274,7 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
   · intro k
     obtain ⟨C, hC, hbound⟩ := h.derivative_bounds k
     refine ⟨C, hC, fun p y hy i j => ?_⟩
-    have heq : (fun z => (atPoint p).pullMetric (Diffeomorph.pullbackMetricCross g Φ.symm)
+    have heq : (fun z => (atPoint p).pullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
         z (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) =ᶠ[𝓝 y]
         (fun z => (ψ p).pullMetric g z (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) := by
       filter_upwards [(chart p).open_source.mem_nhds (hsrc p hy)] with z hz
@@ -282,4 +282,4 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
     rw [(Filter.EventuallyEq.iteratedFDeriv (𝕜 := ℝ) heq k).eq_of_nhds]
     exact hbound (Φ.symm p) y hy i j
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical.HomogeneousCoordinates

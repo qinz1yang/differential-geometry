@@ -13,7 +13,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -24,7 +24,7 @@ variable {H : Type} [TopologicalSpace H]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 variable {N : Type} [TopologicalSpace N]
@@ -41,7 +41,7 @@ theorem compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod
     (F : Diffeomorph
       ((𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ))
       I (N × ℝ) (UniversalCover M) ∞)
-    (hprod : Diffeomorph.pullbackMetricCross (liftedMetric g) F =
+    (hprod : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric g) F =
       h.prod (euclideanMetric (E := ℝ)))
     (hscalar : ∀ x, 0 < metricScalarAt g x) : CompactSpace N := by
   let _ : CompleteSpace (DifferentialGeometry.Topology.Morse.MorseModel 3) :=
@@ -61,7 +61,7 @@ theorem compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod
         metricScalarAt h y := by
       rw [metricScalarAt_productMetric,
         metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp), add_zero]
-    have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+    have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
       (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ))
       (J := I) (g := liftedMetric g) (Phi := F) (x := (y, 0))
     have hs := congrArg
@@ -70,7 +70,7 @@ theorem compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod
         (N × ℝ) => metricScalarAt q (y, 0)) hprod
     rw [hprod'] at hs
     exact hs.symm.trans (hpull.trans (metricScalarAt_lifted g (F (y, 0))))
-  have hRic : BonnetMyers.RicciBoundedBelow h
+  have hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow h
       (((Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 2) : ℝ) - 1) *
         (metricScalarAt g x / 2)) := by
     intro y v
@@ -88,13 +88,13 @@ theorem compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod
         simp
       · exact (h.pos y v hv).le
     exact mul_le_mul_of_nonneg_right (by linarith) hinner
-  exact BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h hcomplete
+  exact DifferentialGeometry.Geometry.Comparison.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h hcomplete
     (by simp [DifferentialGeometry.Topology.Morse.MorseModel])
     (by linarith [hscalar x]) hRic
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.GlobalSurfaceProductSplitting
+namespace DifferentialGeometry.Topology.Covering.UniversalCover.GlobalSurfaceProductSplitting
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -105,7 +105,7 @@ variable {H : Type} [TopologicalSpace H]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 variable (g : SmoothRiemannianMetric I M)
@@ -125,7 +125,7 @@ theorem metricScalarAt_eq_base (y : P.N) (t : ℝ) :
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) P.N := P.manifoldN
   let _ : T2Space P.N := P.t2N
   have hprod := metricScalarAt_prod_flat P.metricN y t
-  have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+  have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
     (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ))
     (J := I) (g := liftedMetric g) (Phi := P.F) (x := (y, t))
   have heq := P.pullbackMetric_eq_prod g
@@ -167,4 +167,4 @@ theorem compactSpace_of_compact_of_nonnegative_of_rank_one [CompactSpace M]
     metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
       (by simp [DifferentialGeometry.Topology.Morse.MorseModel]) g x (hcone x) (hrank x)
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.GlobalSurfaceProductSplitting
+end DifferentialGeometry.Topology.Covering.UniversalCover.GlobalSurfaceProductSplitting

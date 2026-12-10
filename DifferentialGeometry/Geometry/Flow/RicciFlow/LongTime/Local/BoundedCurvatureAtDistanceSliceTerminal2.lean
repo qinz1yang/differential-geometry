@@ -5,15 +5,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Boun
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -46,7 +43,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
       ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ᶠ n in atTop, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -66,8 +63,8 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
         Ctime * (G n).flow.scalar v x ^ 2)
     (hgrad : ∀ᶠ n in atTop, ∀ x ∈ U n,
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ n, (H n).EventSlabsPinched phi)
@@ -82,7 +79,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                   yy b))
@@ -140,12 +137,12 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
       ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, 2 * qcan n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hgrad : ∀ᶠ n in atTop, ∀ x ∈ U n,
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
-      2 * qcan n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      2 * qcan n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ᶠ n in atTop, ∀ (T : ℝ) (hT : (H n).time (Fin.last (H n).eventCount) < T)
@@ -157,7 +154,7 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                   yy b))

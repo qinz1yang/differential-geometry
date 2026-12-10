@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.Covering.DeckFixedPoint
 
 noncomputable section
 open Set Function
-open DifferentialGeometry.Geometry.Riemannian.Topology
 
 namespace DifferentialGeometry.Topology.Covering
 

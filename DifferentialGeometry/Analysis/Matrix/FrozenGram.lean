@@ -129,7 +129,6 @@ end
 
 
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -139,8 +138,7 @@ namespace DifferentialGeometry.Analysis.Matrix
 open DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold _root_.Topology BigOperators RealInnerProductSpace
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 variable
@@ -172,18 +170,18 @@ omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
 theorem frozenGram_posDef {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     (chartInvGramMatrix (I := I) (gSeq k) alpha b).PosDef := by
   have hHerm : ∀ (_ : Unit) (_ : Unit),
       (chartInvGramMatrix (I := I) (gSeq k) alpha b).IsHermitian := by
     intro _ _
     simpa only [chartInvGramMatrix] using
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian
         (I := I) (gSeq k) alpha b).inv
   have hEll : ∀ (_ : Unit) (_ : Unit)
       (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
@@ -202,12 +200,12 @@ theorem frozenGram_posDef {index : Type*}
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem frozenGram_bounds {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ))
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ))
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     D.ellMin * ‖x‖ ^ 2 ≤
         ⟪x, Matrix.toEuclideanCLM (𝕜 := ℝ)
@@ -226,12 +224,12 @@ theorem frozenGram_bounds {index : Type*}
 
 def frozenGramEquiv {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
   spdSqrtEquiv (chartInvGramMatrix (I := I) (gSeq k) alpha b)
@@ -241,12 +239,12 @@ omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
 theorem frozenGram_comp {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ))
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ))
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     frozenGramEquiv (I := I) gBase gSeq D hD alpha hAlpha k b hb
         (frozenGramEquiv (I := I) gBase gSeq D hD alpha hAlpha k b hb x) =
@@ -257,12 +255,12 @@ theorem frozenGram_comp {index : Type*}
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem frozenGram_norm_le {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     ‖(frozenGramEquiv (I := I) gBase gSeq D hD alpha hAlpha k b hb :
       EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ]
         EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))‖ ≤ √D.ellMax := by
@@ -273,12 +271,12 @@ theorem frozenGram_norm_le {index : Type*}
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem frozenGram_inv_le {index : Type*}
     (gBase : SmoothRiemannianMetric I M)
-    (gSeq : index → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
-    (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
+    (gSeq : index → SmoothRiemannianMetric I M) (D : DifferentialGeometry.Geometry.Metric.Convergence.LowRegularityCoefficientBounds)
+    (hD : DifferentialGeometry.Geometry.Metric.Convergence.HasLowRegularityCoefficientBounds (I := I) gBase gSeq D)
     (alpha : M) (hAlpha : alpha ∈ chartAtlasPOUFinset (I := I) (M := M))
     (k : index) (b : M)
     (hb : b ∈ tsupport
-      ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     ‖((frozenGramEquiv (I := I) gBase gSeq D hD alpha hAlpha k b hb).symm :
       EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ]
         EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))‖ ≤ (√D.ellMin)⁻¹ := by

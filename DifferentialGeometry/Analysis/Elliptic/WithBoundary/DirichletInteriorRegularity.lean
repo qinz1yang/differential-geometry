@@ -15,12 +15,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Fields.Vector
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -46,7 +44,7 @@ private theorem chartCoeffOnE_zero_on_chart
       ← extChartAt_source_eq_chartAt_source (I := I_hs)]
     exact (extChartAt I_hs α).map_target hy
   unfold chartCoeffOnE chartCoeff
-  change (chartModelBasis EuN).repr
+  change (Multilinear.Coordinates.chartModelBasis EuN).repr
     ((trivializationAt EuN (TangentSpace I_hs) α)
       ⟨(extChartAt I_hs α).symm y, 0⟩).2 i = 0
   rw [(trivializationAt EuN (TangentSpace I_hs) α).apply_eq_prod_continuousLinearEquivAt
@@ -138,7 +136,7 @@ theorem dirichletLaplacian_inner_chartPullback_eq_neg_integral
   dsimp only at he
   simpa only [neg_sub] using congrArg Neg.neg he
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 
@@ -147,12 +145,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -295,7 +291,7 @@ theorem hasWeakDiv_dirichlet_chart_gradient
   rw [Finset.sum_comm]
   exact he
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 end
@@ -305,12 +301,10 @@ noncomputable section
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Parabolic.Dirichlet
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private theorem coordinateFlux_component_eq {d : ℕ}
     (a : Matrix (Fin d) (Fin d) ℝ) (v : EuclideanSpace ℝ (Fin d))
@@ -420,4 +414,4 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain
     ((toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior) hΩc hΩs
     ((densityOnEuclid_contDiffOn q α).mono (image_mono interior_subset)) hf
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

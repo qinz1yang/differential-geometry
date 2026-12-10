@@ -34,15 +34,11 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.Invers
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Integration
 
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 variable {M : Type*}

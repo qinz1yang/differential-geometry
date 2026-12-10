@@ -13,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -50,15 +50,14 @@ theorem sectionalBoundedBelowAt_of_lt_curvatureRadius
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 theorem curvatureRadius_le_of_metricRm04StandardAt_le
     (g : SmoothRiemannianMetric I M) {p q : M} {R : ℝ}
     (hR : 0 < R) (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal R)
     (v w : TangentSpace I q)
-    (hvw : 0 < sectionalCurvatureDenominator g q v w)
+    (hvw : 0 < Riemann.SectionalCurvature.sectionalCurvatureDenominator g q v w)
     (hsec : metricRm04StandardAt g q v w w v ≤
-      -(R ^ 2)⁻¹ * sectionalCurvatureDenominator g q v w) :
+      -(R ^ 2)⁻¹ * Riemann.SectionalCurvature.sectionalCurvatureDenominator g q v w) :
     curvatureRadius g p ≤ ENNReal.ofReal R := by
   apply ENNReal.le_of_forall_pos_le_add
   intro ε hε _
@@ -70,7 +69,7 @@ theorem curvatureRadius_le_of_metricRm04StandardAt_le
   have hinv : ((R + (ε : ℝ)) ^ 2)⁻¹ < (R ^ 2)⁻¹ :=
     inv_strictAnti₀ (sq_pos_of_pos hR) hsquare
   have hstrict : metricRm04StandardAt g q v w w v <
-      -((R + (ε : ℝ)) ^ 2)⁻¹ * sectionalCurvatureDenominator g q v w :=
+      -((R + (ε : ℝ)) ^ 2)⁻¹ * Riemann.SectionalCurvature.sectionalCurvatureDenominator g q v w :=
     hsec.trans_lt (mul_lt_mul_of_pos_right (neg_lt_neg hinv) hvw)
   have hnot : ¬ SectionalBoundedBelowAt g q (-((R + (ε : ℝ)) ^ 2)⁻¹) := by
     intro h
@@ -84,20 +83,19 @@ theorem curvatureRadius_le_of_sectionalCurvature_le [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p q : M} {R : ℝ}
     (hR : 0 < R) (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal R)
     (v w : TangentSpace I q) (hvw : LinearIndependent ℝ ![v, w])
-    (hsec : sectionalCurvature g q v w ≤ -(R ^ 2)⁻¹) :
+    (hsec : Riemann.SectionalCurvature.sectionalCurvature g q v w ≤ -(R ^ 2)⁻¹) :
     curvatureRadius g p ≤ ENNReal.ofReal R := by
-  have hden := sectionalCurvatureDenominator_pos_of_linearIndependent g q v w hvw
+  have hden := Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g q v w hvw
   apply curvatureRadius_le_of_metricRm04StandardAt_le g hR hq v w hden
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div] at hsec
+  rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hsec
   exact (div_le_iff₀ hden).mp hsec
 
 end
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 universe u v w
 
@@ -132,7 +130,7 @@ theorem exists_sectional_tolerance_curvatureRadius_close
         (∀ q ∈ riemannianBallOf g p (1 / Real.sqrt κ),
           SectionalBoundedBelowAt g q (-(κ + δ))) →
         (∃ v w : TangentSpace I p, LinearIndependent ℝ ![v, w] ∧
-          sectionalCurvature g p v w ≤ -(κ - δ)) →
+          Riemann.SectionalCurvature.sectionalCurvature g p v w ≤ -(κ - δ)) →
         curvatureRadius g p ≠ ⊤ ∧
           |(curvatureRadius g p).toReal - 1 / Real.sqrt κ| < ε := by
   obtain ⟨δ, hδ, hδκ, hleft, hright⟩ := exists_inverse_sqrt_pinching hκ hε
@@ -189,7 +187,7 @@ theorem tendsto_curvatureRadius_of_uniform_sectional_pinching
       (∀ q ∈ riemannianBallOf (g t) (p t x) (1 / Real.sqrt κ),
         SectionalBoundedBelowAt (g t) q (-(κ + δ))) ∧
       ∃ v w : TangentSpace (I t) (p t x), LinearIndependent ℝ ![v, w] ∧
-        sectionalCurvature (g t) (p t x) v w ≤ -(κ - δ)) :
+        Riemann.SectionalCurvature.sectionalCurvature (g t) (p t x) v w ≤ -(κ - δ)) :
     Tendsto (fun z : ι × α => curvatureRadius (g z.1) (p z.1 z.2))
       (l ×ˢ 𝓟 s) (𝓝 (ENNReal.ofReal (1 / Real.sqrt κ))) := by
   have hclose : ∀ ε > 0, ∀ᶠ t in l, ∀ x ∈ s,
@@ -226,4 +224,4 @@ theorem tendsto_curvatureRadius_of_uniform_sectional_pinching
 
 end
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

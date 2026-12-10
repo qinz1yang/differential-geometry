@@ -7,14 +7,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
 
@@ -45,12 +43,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hsmall : rmTowerCost (Module.finrank ℝ E) 0 * (K ^ 2 + 1) * T ≤ 1 / 2)
-    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hslab : Icc 0 T ⊆ D.carrier)
     (hreg : ∀ t ∈ Icc 0 T, 0 < t → t ∈ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hinit : ∀ x : M, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
     ∀ t ∈ Icc 0 T, ∀ x : M,
@@ -67,17 +65,17 @@ private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
     intro p _
     dsimp only [u]
     unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm_eq_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
     rfl
   have htime (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : M) :
       DifferentiableWithinAt ℝ (fun r => u r x) (Icc 0 T) t := by
     obtain ⟨d, hd, _⟩ := towerHeatBoundOn_of_solution S hS 0 ⟨t, hreg t ht hp⟩ x
     exact (hd.mono hslab).differentiableWithinAt
   have hheat (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : M) :
-      parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) u t x ≤ c * (u t x + 1) ^ 2 := by
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0) u t x ≤ c * (u t x + 1) ^ 2 := by
     obtain ⟨d, hd, hle⟩ := towerHeatBoundOn_of_solution S hS 0 ⟨t, hreg t ht hp⟩ x
     have hderiv := (hd.mono hslab).derivWithin ((uniqueDiffOn_Icc hT) t ht)
-    rw [parabolicOperatorWithDrift_eq, hderiv, heatOperatorWithDrift_zero_drift]
+    rw [parabolicOperatorWithDrift_eq, hderiv, Family.heatOperatorWithDrift_zero_drift]
     change d - nablaKNormLap S 0 t x ≤ _
     have hnonneg : 0 ≤ u t x := nablaKRm04NormSqIntrinsic_nonneg S 0 t x
     have hs := Real.sq_sqrt hnonneg
@@ -98,26 +96,26 @@ private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
     have hm := mul_le_mul_of_nonneg_left hroot (mul_nonneg hc hnonneg)
     have hnext := nablaKRm04NormSqIntrinsic_nonneg S 1 t x
     nlinarith [mul_nonneg hc (show 0 ≤ u t x + 1 by linarith)]
-  have hb := DifferentialGeometry.Analysis.scalar_quadratic_reaction_bound_compact (flowG S) T hT.le (fun _ _ => 0) u c (K ^ 2)
+  have hb := DifferentialGeometry.Analysis.scalar_quadratic_reaction_bound_compact (DifferentialGeometry.Geometry.Metric.Family.flowG S) T hT.le (fun _ _ => 0) u c (K ^ 2)
     hc (sq_nonneg K) hsmall hu htime (fun t _ _ => nablaKNorm_smooth S t 0) hheat ?_
   · intro t ht x
     have hh := Real.sqrt_le_sqrt (hb t ht x)
-    simp only [u, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] at hh
+    simp only [u, nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] at hh
     convert hh using 1
     rfl
   · intro x
     have hh := (Real.sqrt_le_iff.mp (hinit x)).2
-    simp only [u, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero]
+    simp only [u, nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero]
     convert hh using 1
     rfl
 
 theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hinit : ∀ x : M, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
     ∀ t ∈ Icc 0 T, ∀ x : M,
@@ -137,7 +135,7 @@ theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
       exact curvature_bound_regular τ hτ K
         (compactCurvatureControlTime_reaction_bound _ K τ (hτT.le.trans hcontrol)) D S hS
         (hsub.trans hslab) (fun q hq hqp => hregular ⟨hqp, hq.2.trans_lt hτT⟩)
-        (fun x₀ i j => (hgram x₀ i j).mono (prod_mono hsub subset_rfl)) hinit r ⟨hr.1, hrτ⟩ x
+        (fun x₀ i j => (hgram x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl)) hinit r ⟨hr.1, hrτ⟩ x
     have hc : ContinuousOn (fun r =>
         Real.sqrt (normSq0S (S.metric r) x 4 (metricRm04 (S.metric r) x))) (Icc 0 T) := by
       have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)

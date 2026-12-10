@@ -15,23 +15,23 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
 theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M), RiemannianMetricComplete g →
       (∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {eps C1 C2 q : ℝ}, eps ≤ eps₀ →
       (∀ x : M, q < metricScalarAt g x →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) →
       ∃ C : ℝ, ∀ x : M, metricScalarAt g x ≤ C := by
-  obtain ⟨eta₀, heta₀, hneck⟩ := exists_spatialNeck_scalar_upper_bound.{u}
+  obtain ⟨eta₀, heta₀, hneck⟩ := Neck.exists_spatialNeck_scalar_upper_bound.{u}
   refine ⟨eta₀, heta₀, ?_⟩
   intro M _ _ _ _ _ _ g hg hcone eps C1 C2 q heps hW
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -78,4 +78,4 @@ theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonical
   | round whole data => exact (hwhole whole).elim
 
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

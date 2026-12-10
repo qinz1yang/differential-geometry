@@ -15,12 +15,11 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev Distance.E3 := EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private local instance metricBundle : RiemannianBundle (fun x : Distance.E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.toRiemannianMetric⟩
@@ -151,7 +150,7 @@ theorem isCompact_core : IsCompact core := by
 
 end DifferentialGeometry.Geometry.Neck.StandardCap
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 theorem ratio_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X}
@@ -185,4 +184,4 @@ theorem buffer_ratio_of_support_meet {Y : Type*} [PseudoMetricSpace Y] {ρ : Y �
     rwa [div_lt_iff₀ hx] at this
   nlinarith
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Neck.StandardCap

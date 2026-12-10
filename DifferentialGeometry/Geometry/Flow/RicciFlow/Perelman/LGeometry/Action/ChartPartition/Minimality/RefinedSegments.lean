@@ -18,7 +18,6 @@ open _root_.Bundle Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -28,12 +27,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 theorem lChartAction_cast {a b : Real} (h : a = b)
-    (S : SolutionFamily (I := I) (M := M)) (T s : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T s : Real) (p : M)
     (v : timeH1 E b) :
     lChartAction S D T s p (h.symm ▸ v : timeH1 E a) = lChartAction S D T s p v := by
   subst b
@@ -41,8 +40,8 @@ theorem lChartAction_cast {a b : Real} (h : a = b)
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)

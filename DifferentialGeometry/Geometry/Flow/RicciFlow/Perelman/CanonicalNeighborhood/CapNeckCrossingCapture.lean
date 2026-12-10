@@ -23,27 +23,26 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S D epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S D epsc x t witness.domain.carrier)
           (depth : ∀ z ∈ cap.tube,
-            10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z),
+            10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z),
           witness.alternative = CanonicalAlternative.cap cap depth →
           ∀ (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 4 → nk.map (u, a) = cap.tubeMap (v, 0) →
             ∃ (q : M) (tube : StrongNeck S D eps q t)
-              (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (f : Sphere 2 → ℝ),
-              (∀ z, tube.map z = cap.tubeMap z) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
+              (eta : Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ Sphere 2) (f : Sphere 2 → ℝ),
+              (∀ z, tube.map z = cap.tubeMap z) ∧ ContMDiff DifferentialGeometry.Geometry.Neck.SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               (∀ z, (z, f z) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
               (∀ z, nk.map (z, f z) = cap.tubeMap (eta z, 0)) ∧
@@ -76,19 +75,19 @@ theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
 theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S D epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S D epsc x t witness.domain.carrier)
           (depth : ∀ z ∈ cap.tube,
-            10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z),
+            10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z),
           witness.alternative = CanonicalAlternative.cap cap depth →
           ∀ (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) →
-            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
-              (b = -2 ∨ b = 2) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
+            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ Sphere 2)
+              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+              (b = -2 ∨ b = 2) ∧ ContMDiff DifferentialGeometry.Geometry.Neck.SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
               (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧
@@ -96,7 +95,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
               (∀ z, A (z, 1) = nk.map (z, b)) ∧
               IsCompact (A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
               A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ cap.core.carrier = frontier cap.core.carrier ∧
-              Nonempty (Geometry.Neck.CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
+              Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
               IsCompact (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
               closure (interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) =
                 cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
@@ -123,7 +122,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
     obtain ⟨v, hv⟩ := hAf ▸ hx
     have he := A.toPartialEquiv.injOn (hA ⟨mem_univ _, by norm_num⟩) (hA ⟨mem_univ _, ha⟩) hv
     exact (congrArg Prod.snd he).symm
-  have hmodel := Geometry.Neck.CapCore.nonempty_union_cylinder cap.coreModel A hA hAf hside
+  have hmodel := DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap.coreModel A hA hAf hside
   exact ⟨b, _, f, A, hb, hf, hsmall, hpoint, hA, hformula,
     fun z => (hzero z).trans (hmap z), hone, hcompact, hinter, hmodel,
     cap.core.compact.union hcompact, hreg, hnew⟩
@@ -131,19 +130,19 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
 theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_and_capture_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S D epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S D epsc x t witness.domain.carrier)
           (depth : ∀ z ∈ cap.tube,
-            10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z),
+            10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z),
           witness.alternative = CanonicalAlternative.cap cap depth →
           ∀ (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) →
-            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
-              (b = -2 ∨ b = 2) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
+            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ Sphere 2)
+              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+              (b = -2 ∨ b = 2) ∧ ContMDiff DifferentialGeometry.Geometry.Neck.SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
               (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧
@@ -153,7 +152,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_and_capture_toleranc
               A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ cap.core.carrier = frontier cap.core.carrier ∧
               nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆
                 interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
-              Nonempty (Geometry.Neck.CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
+              Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
               IsCompact (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
               closure (interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) =
                 cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) ∧

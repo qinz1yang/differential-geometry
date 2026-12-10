@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,7 +24,7 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem metricFamilySmoothOn_retractionMetric
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
@@ -51,7 +51,7 @@ theorem metricFamilySmoothOn_retractionMetric
   exact hpull
 
 theorem exists_metricFamilySmoothOn_totally_geodesic_extension [I.Boundaryless] [CompactSpace M] [Nonempty M]
-    {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -73,11 +73,11 @@ theorem exists_metricFamilySmoothOn_totally_geodesic_extension [I.Boundaryless] 
   · intro t p v w
     exact retractionMetric_inner_map (g t) he hrU heV hleft p v w
   · intro t
-    exact hasVanishingSecondFundamentalFormAlongCurves_retractionMetric
+    exact Submanifold.SecondFundamentalForm.hasVanishingSecondFundamentalFormAlongCurves_retractionMetric
       (g t) he hrU heV hleft
 
 theorem exists_metricFamilySmoothOn_extension [I.Boundaryless] [CompactSpace M] [Nonempty M]
-    {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -92,4 +92,4 @@ theorem exists_metricFamilySmoothOn_extension [I.Boundaryless] [CompactSpace M] 
     exists_metricFamilySmoothOn_totally_geodesic_extension g hg he hemb hi
   exact ⟨U, hEU, G, hG, hinner⟩
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

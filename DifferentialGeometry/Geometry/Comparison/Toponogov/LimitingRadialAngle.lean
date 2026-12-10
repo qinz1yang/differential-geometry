@@ -149,7 +149,7 @@ private theorem limitingRadialAngle_triangle_fin3 {X : Type*} [MetricSpace X]
   · have hsum : A + B < Real.pi := lt_of_not_ge hlarge
     obtain ⟨O, X₀, Y, Z₀, hOX, hOZ, hOYpos, hOYle, hYseg,
         hangleA, hangleB⟩ :=
-      exists_euclideanSector_interpolation hA.1 hB.1 hsum
+      Analysis.InnerProductSpace.exists_euclideanSector_interpolation hA.1 hB.1 hsum
     have hne02 := positiveRectangleValues_radial_nonempty γ (hL 0) (hL 2)
     apply csSup_le hne02
     rintro z ⟨s, hs, t, ht, rfl⟩

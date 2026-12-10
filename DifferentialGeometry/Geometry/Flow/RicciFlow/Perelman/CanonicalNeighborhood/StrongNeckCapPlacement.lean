@@ -21,24 +21,26 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero sliceImage)
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData)
+open DifferentialGeometry.Geometry.Metric.Product (SpatialNeckSphere)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (SpatialNeckWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialNeckSideData)
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps eta t : ℝ} {v p : M}
-  {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {yStar : SpatialNeckSphere}
+  {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {yStar : SpatialNeckSphere}
   {W : SpatialNeckWitness h yStar p eta}
 
 namespace StrongNeck
 
 theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S D eps v t)
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) (sides : SpatialNeckSideData W)
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞) (sides : SpatialNeckSideData W)
     (hsphere : nk.map '' (univ ×ˢ ({0} : Set ℝ)) = W.centralSphere) :
     (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide = sides.lower 0 ∧
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).endSide = sides.upper 0 := by
@@ -69,38 +71,37 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology NNReal
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness (side_data_of_oriented)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness (side_data_of_oriented)
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (axialZero IsAxiallyOriented)
-open KappaSolutions (SpatialNeckWitness SpatialNeckSideData spatialNeckControlEpsilon
-  spatialNeckControlEpsilon_pos spatialNeckScale spatialNeckScale_pos spatialNeckBuffer
-  spatialNeckCentralPoint)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (SpatialNeckWitness spatialNeckScale spatialNeckBuffer spatialNeckCentralPoint)
+open DifferentialGeometry.Geometry.Neck (SpatialNeckSideData spatialNeckControlEpsilon spatialNeckControlEpsilon_pos spatialNeckScale_pos)
 open DifferentialGeometry.Geometry.Metric.Cylinder (cylinderAxialScale)
 open DifferentialGeometry.Geometry.Metric.Cylinder (cylinderAxialScale_central)
 open DifferentialGeometry.Geometry.Neck (spatialNeckReflection_val)
-open DifferentialGeometry.Geometry.Topology (busemann)
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray (busemann)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_localCapOfCompactSide_outer_radius :
     ∃ eta C : ℝ, 0 < eta ∧ 0 < C ∧
-      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        [CompleteSpace M] (J : RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (eps time : ℝ) (v : M) (nk : StrongNeck S J eps v time)
-        (psi : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞)
+        (psi : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞)
         (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides psi))
-        (core : Geometry.Neck.CapCore (closure
+        (core : DifferentialGeometry.Topology.ThreeManifold.CapCore (closure
           (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide))
         (p : M) (hp : p ∈ (nk.bicollarSides psi
           (axialZero (inv_pos.mpr nk.eps_pos))).compactSide),
         eps ≤ eta →
-        (∀ x y : M, dist x y = Geometry.Metric.metricDistance (S.metric time) x y) →
+        (∀ x y : M, dist x y = DifferentialGeometry.Geometry.Neck.metricDistance (S.metric time) x y) →
         Geometry.HasNonnegativeSectionalCurvature (S.metric time) →
         ∀ c : ℝ≥0 → M, Isometry c → c 0 = p →
           IsCompact {x : M | busemann c x ≤ 0} ∧
@@ -120,18 +121,18 @@ theorem exists_localCapOfCompactSide_outer_radius :
   let _ : NoncompactSpace M := psi.symm.toHomeomorph.isClosedEmbedding.noncompactSpace
   let _ : LocallyPathConnectedSpace M := psi.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let g := S.metric time
-  let : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have hnorm : Geometry.Riemannian.IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g :=
-    Geometry.Riemannian.isMetricNorm_of_riemannianBundle g
-  let : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M := by
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g
+  let : IsRiemannianManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M := by
     refine ⟨fun y z => ?_⟩
     rw [edist_dist, hintrinsic]
-    rw [Geometry.Metric.metricDistance, riemannianEDistOf_eq_riemannianEDist g hnorm]
-    exact ENNReal.ofReal_toReal (Geometry.Riemannian.Exponential.riemannianEDist_ne_top y z)
+    rw [DifferentialGeometry.Geometry.Neck.metricDistance, riemannianEDistOf_eq_riemannianEDist g hnorm]
+    exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top y z)
   have hcomplete : RiemannianMetricComplete g :=
-    Geometry.Topology.riemannianMetricComplete_of_isMetricNorm g hnorm
+    DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_of_isMetricNorm g hnorm
   obtain ⟨W, hW⟩ := hconvert M g hcomplete v eps heps nk.toSpatialNeck
   have hsphere : nk.map '' (univ ×ˢ ({0} : Set ℝ)) = W.centralSphere := by
     rw [W.centralSphere_eq_range]
@@ -209,12 +210,12 @@ theorem exists_localCapOfCompactSide_outer_radius :
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (le_add_of_nonneg_left hCd.le) hscale.le
   have hbv : busemann c v ≤ dist p v := by
-    have hb := Geometry.Topology.abs_busemann_le hc v
+    have hb := DifferentialGeometry.Geometry.Comparison.Busemann.Ray.abs_busemann_le hc v
     rw [hc0, dist_comm] at hb
     exact (le_abs_self _).trans hb
   have hpzero : p ∈ {x : M | busemann c x ≤ 0} := by
     rw [← hc0]
-    exact (Geometry.Topology.busemann_ray hc 0).le
+    exact (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann_ray hc 0).le
   rcases hx with hx | hx
   · by_cases hxzero : busemann c x ≤ 0
     · have hd := Metric.dist_le_diam_of_mem hzero.isBounded hpzero hxzero
@@ -224,12 +225,12 @@ theorem exists_localCapOfCompactSide_outer_radius :
     · have hxpos : 0 ≤ busemann c x := (lt_of_not_ge hxzero).le
       let a : ℝ≥0 := ⟨busemann c x, hxpos⟩
       obtain ⟨hCa, _hCv, hlevel⟩ :=
-        Geometry.Topology.busemann_level_diameter_le_of_compact_sublevel
+        DifferentialGeometry.Geometry.Comparison.Soul.busemann_level_diameter_le_of_compact_sublevel
           g hnorm hsec hc hxlow ⟨x, rfl⟩ (hsublevel (busemann c v))
       have hd := Metric.dist_le_diam_of_mem hCa.isBounded
         (by rfl : x ∈ {z : M | busemann c z = busemann c x})
         (show c a ∈ {z : M | busemann c z = busemann c x} from
-          Geometry.Topology.busemann_ray hc a)
+          DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann_ray hc a)
       have hdiameter := (D.busemann_level_diam_bounds hnorm le_rfl hsec hc).2
       have hpdist : dist p (c a) = busemann c x := by
         rw [← hc0, hc.dist_eq]
@@ -239,7 +240,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
       rw [hpdist, dist_comm (c a) x] at htri
       linarith only [htri, hd, hlevel, hdiameter, hxlow, hbv, hsum,
         Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})]
-    · have hgap := KappaSolutions.spatialNeckControlEpsilon_inverse_gap
+    · have hgap := DifferentialGeometry.Geometry.Neck.spatialNeckControlEpsilon_inverse_gap
         W'.epsilon_pos (le_refl spatialNeckControlEpsilon)
       have h0 : |(0 : ℝ)| < spatialNeckControlEpsilon⁻¹ + 1 := by
         rw [abs_zero]
@@ -267,7 +268,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
         (by change |(0 : ℝ)| ≤ 5 * Real.pi; rw [abs_zero]; positivity)
         (abs_le.mpr ⟨hz.1, hz.2.trans (by positivity)⟩)
       rw [W'.marked, riemannianEDistOf_eq_riemannianEDist g hnorm,
-        ← IsRiemannianManifold.out (I := Topology.Manifold.ThreeSpaceModel)] at hedist
+        ← IsRiemannianManifold.out (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)] at hedist
       have hd : dist v (W'.embedding z) ≤ 11 * Real.pi * spatialNeckScale g v := by
         have hs := spatialNeckScale_pos g v nk.Q_pos
         exact (edist_le_ofReal (by positivity)).mp hedist.le
@@ -299,24 +300,26 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.Geometry.Riemannian (IsMetricNorm)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (IsMetricNorm)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (axialZero)
-open KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData StrongNeckWitness
-  spatialNeckBuffer spatialNeckCentralDomain spatialNeckControlEpsilon)
+open DifferentialGeometry.Geometry.Metric.Product (SpatialNeckSphere)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (SpatialNeckWitness spatialNeckBuffer spatialNeckCentralDomain)
+open DifferentialGeometry.Geometry.Neck (SpatialNeckSideData spatialNeckControlEpsilon)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (StrongNeckWitness)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q)]
-  [IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-  {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [RiemannianBundle (fun q : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q)]
+  [IsRiemannianManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M]
+  {D : RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+  {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {marks : ℕ → SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_family
@@ -325,13 +328,13 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
     (strong : ∀ i : ℕ, StrongNeckWitness S D (marks i) (centers i) t eps)
     (hsphere : ∀ i : ℕ,
       (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
-    (hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) h)
+    (hEnorm : IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h)
     (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
-    (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := Topology.Manifold.ThreeSpaceModel) h)
+    (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h)
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise (fun i j : ℕ => Disjoint (spatial i).core (spatial j).core))
     (hescape : Tendsto centers atTop (cocompact M))
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) (K : Set M) (hK : IsCompact K) :
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
       K ⊆ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧
       nk.map.source = spatialNeckBuffer eps ∧
@@ -339,7 +342,7 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
       nk.center = marks i ∧
       (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere := by
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun q : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q) :=
     hEnorm.isContinuousRiemannianBundle
   obtain ⟨phi, _, _, hexhaust⟩ :=
     Geometry.Neck.exists_outward_spatialNeck_exhaustion spatial sides
@@ -366,38 +369,37 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation (axialZero)
 open KappaSolutions
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
-  [RiemannianBundle (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q)]
-  [IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-  {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-  {mark : SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
+  [RiemannianBundle (fun q : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q)]
+  [IsRiemannianManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+  {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+  {mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
     (strong : ∀ i, StrongNeckWitness S D mark (centers i) t eps)
-    (spatial : ∀ i, SpatialNeckWitness h mark (centers i) eta)
-    (hsphere : ∀ i, (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
-    (hEnorm : IsMetricNorm h) (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
+    (spatial : ∀ i, DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness h mark (centers i) eta)
+    (hsphere : ∀ i, (strong i).embedding '' DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralDomain eps = (spatial i).centralSphere)
+    (hEnorm : IsMetricNorm h) (heta : eta ≤ DifferentialGeometry.Geometry.Neck.spatialNeckControlEpsilon) (heps : eps < 1 / 11)
     (hsec : Geometry.HasPositiveSectionalCurvature h)
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
-    (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
+    (psi : M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
-      nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
-      nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
+      nk.map.source = DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
+      nk.center = mark ∧ (∀ z : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere ∧
       ∃ neck : StrongNeck S D eps (centers i) t,
         (neck = nk ∨ neck = nk.axialReflection) ∧
@@ -405,8 +407,8 @@ theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
         insert p K ⊆ (neck.bicollarSides psi (axialZero (inv_pos.mpr neck.eps_pos))).compactSide := by
   choose spatial' _hchoice hcentral hcore _himage hside using fun i =>
     (spatial i).exists_ordered_compact_end_sides hsec
-  let sides : ∀ i, SpatialNeckSideData (spatial' i) := fun i => Classical.choice (hside i)
-  have hsphere' (i : ℕ) : (strong i).embedding '' spatialNeckCentralDomain eps = (spatial' i).centralSphere :=
+  let sides : ∀ i, DifferentialGeometry.Geometry.Neck.SpatialNeckSideData (spatial' i) := fun i => Classical.choice (hside i)
+  have hsphere' (i : ℕ) : (strong i).embedding '' DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralDomain eps = (spatial' i).centralSphere :=
     (hsphere i).trans (hcentral i).symm
   have hcores' : Pairwise fun i j => Disjoint (spatial' i).core (spatial' j).core := by
     intro i j hij
@@ -426,17 +428,17 @@ theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
 
 theorem exists_localCap_of_disjoint_escaping_neckWitnesses
     (strong : ∀ i, StrongNeckWitness S D mark (centers i) t eps)
-    (spatial : ∀ i, SpatialNeckWitness h mark (centers i) eta)
-    (hsphere : ∀ i, (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
-    (hEnorm : IsMetricNorm h) (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
+    (spatial : ∀ i, DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness h mark (centers i) eta)
+    (hsphere : ∀ i, (strong i).embedding '' DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralDomain eps = (spatial i).centralSphere)
+    (hEnorm : IsMetricNorm h) (heta : eta ≤ DifferentialGeometry.Geometry.Neck.spatialNeckControlEpsilon) (heps : eps < 1 / 11)
     (hsec : Geometry.HasPositiveSectionalCurvature h)
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
-    (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
+    (psi : M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
-      nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
-      nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
+      nk.map.source = DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
+      nk.center = mark ∧ (∀ z : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere ∧
       ∃ (neck : StrongNeck S D eps (centers i) t) (U : Set M) (cap : LocalCap S D eps p t U),
         (neck = nk ∨ neck = nk.axialReflection) ∧

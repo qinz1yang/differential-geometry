@@ -25,7 +25,7 @@ noncomputable def quadraticLagrangian
 
 noncomputable def quadraticVariationalForce
     (A : ℝ → X → X →L[ℝ] X) (V : ℝ → X → ℝ) (t : ℝ) (x y : X) : X :=
-  (1 / 2 : ℝ) • coeffForce (fderiv ℝ (A t) x) y +
+  (1 / 2 : ℝ) • EulerLagrange.coeffForce (fderiv ℝ (A t) x) y +
     (InnerProductSpace.toDual ℝ X).symm (fderiv ℝ (V t) x)
 
 theorem inner_quadraticVariationalForce
@@ -34,7 +34,7 @@ theorem inner_quadraticVariationalForce
       (1 / 2 : ℝ) * inner ℝ ((fderiv ℝ (A t) x w) y) y +
         fderiv ℝ (V t) x w := by
   unfold quadraticVariationalForce
-  rw [inner_add_left, real_inner_smul_left, coeffForce_apply]
+  rw [inner_add_left, real_inner_smul_left, EulerLagrange.coeffForce_apply]
   have hdual : (InnerProductSpace.toDual ℝ X)
       ((InnerProductSpace.toDual ℝ X).symm (fderiv ℝ (V t) x)) =
         fderiv ℝ (V t) x :=
@@ -121,7 +121,7 @@ private theorem coeff_int_deriv_bound
     (hCB0 : 0 ≤ CB) (hCD0 : 0 ≤ CD) (hV0 : 0 ≤ V)
     (hcabs : ‖c‖ ≤ 1) (hb : ‖B‖ ≤ CB) (hvb : ‖val‖ ≤ V)
     (hdb : ∀ x y : X, ‖DB x y‖ ≤ CD * ‖x‖ * ‖y‖) :
-    ‖inner ℝ (coeffForce DB (du + c • dv)) val +
+    ‖inner ℝ (EulerLagrange.coeffForce DB (du + c • dv)) val +
       2 * inner ℝ (B (du + c • dv)) dv‖ ≤
       (2 * CD * V + 3 * CB) * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
   let z : X := du + c • dv
@@ -132,9 +132,9 @@ private theorem coeff_int_deriv_bound
       _ ≤ ‖du‖ + 1 * ‖dv‖ := by gcongr
       _ = ‖du‖ + ‖dv‖ := by ring
   have hforce :
-      ‖inner ℝ (coeffForce DB z) val‖ ≤
+      ‖inner ℝ (EulerLagrange.coeffForce DB z) val‖ ≤
         CD * (‖du‖ + ‖dv‖) ^ 2 * V := by
-    rw [coeffForce_apply]
+    rw [EulerLagrange.coeffForce_apply]
     calc
       ‖inner ℝ (DB val z) z‖ ≤ ‖DB val z‖ * ‖z‖ := norm_inner_le_norm _ _
       _ ≤ (CD * ‖val‖ * ‖z‖) * ‖z‖ := by
@@ -155,7 +155,7 @@ private theorem coeff_int_deriv_bound
       _ ≤ 2 * ((‖B‖ * ‖z‖) * ‖dv‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
       _ ≤ 2 * ((CB * (‖du‖ + ‖dv‖)) * ‖dv‖) := by gcongr
       _ = 2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ := by ring
-  change ‖inner ℝ (coeffForce DB z) val +
+  change ‖inner ℝ (EulerLagrange.coeffForce DB z) val +
     2 * inner ℝ (B z) dv‖ ≤ (2 * CD * V + 3 * CB) * (‖du‖ ^ 2 + ‖dv‖ ^ 2)
   have hsumSq : (‖du‖ + ‖dv‖) ^ 2 ≤
       2 * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
@@ -183,7 +183,7 @@ private theorem coeff_int_deriv_bound
         mul_le_mul_of_nonneg_left hcrossBase hCB0
       _ = _ := by ring
   calc
-    _ ≤ ‖inner ℝ (coeffForce DB z) val‖ +
+    _ ≤ ‖inner ℝ (EulerLagrange.coeffForce DB z) val‖ +
         ‖2 * inner ℝ (B z) dv‖ := norm_add_le _ _
     _ ≤ CD * (‖du‖ + ‖dv‖) ^ 2 * V +
         2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ := add_le_add hforce hmom
@@ -199,7 +199,7 @@ private theorem coeff_int_deriv_meas
     (hA0 : AEStronglyMeasurable (fun r => B r (u.toFun r)) (timeMeasure L))
     (hD0Meas : AEStronglyMeasurable (fun r => DB r (u.toFun r))
       (timeMeasure L)) :
-    AEStronglyMeasurable (coeffLineDeriv B DB u v 0)
+    AEStronglyMeasurable (EulerLagrange.coeffLineDeriv B DB u v 0)
       (volume.restrict (uIoc (0 : ℝ) L)) := by
   have hpMeas := Lp.aestronglyMeasurable u.deriv
   have hvMeas : AEStronglyMeasurable v.toFun (timeMeasure L) := by
@@ -207,8 +207,8 @@ private theorem coeff_int_deriv_meas
       v.continuousOn_toFun.aestronglyMeasurable measurableSet_Icc
   have hvdMeas := Lp.aestronglyMeasurable v.deriv
   have hcfCont : Continuous
-      (fun q : (X →L[ℝ] (X →L[ℝ] X)) × X => coeffForce q.1 q.2) := by
-    unfold coeffForce
+      (fun q : (X →L[ℝ] (X →L[ℝ] X)) × X => EulerLagrange.coeffForce q.1 q.2) := by
+    unfold EulerLagrange.coeffForce
     fun_prop
   have hforce := hcfCont.comp_aestronglyMeasurable (hD0Meas.prodMk hpMeas)
   have hBvec : AEStronglyMeasurable
@@ -223,7 +223,7 @@ private theorem coeff_int_deriv_meas
     (hBvec.prodMk hvdMeas)).const_mul 2
   have hm := hfirst.add hsecond
   have hm' : AEStronglyMeasurable
-      (fun r => inner ℝ (coeffForce (DB r (u.toFun r)) (u.deriv r)) (v.toFun r) +
+      (fun r => inner ℝ (EulerLagrange.coeffForce (DB r (u.toFun r)) (u.deriv r)) (v.toFun r) +
         2 * inner ℝ (B r (u.toFun r) (u.deriv r)) (v.deriv r))
       (volume.restrict (uIoc (0 : ℝ) L)) := by
     simp only [timeMeasure] at hm
@@ -231,7 +231,7 @@ private theorem coeff_int_deriv_meas
     refine hm.congr (Eventually.of_forall fun r => ?_)
     rfl
   refine hm'.congr (Eventually.of_forall fun r => ?_)
-  simp only [coeffLineDeriv, zero_smul, add_zero]
+  simp only [EulerLagrange.coeffLineDeriv, zero_smul, add_zero]
 
 omit [CompleteSpace X] in
 private theorem intervalIntegrable_coeffLineLag
@@ -277,7 +277,7 @@ private theorem eventually_aestronglyMeasurable_coeffLineLag
       (fun q : ℝ × ℝ => B q.2 (u.toFun q.2 + q.1 • v.toFun q.2))
       (Icc (-1 : ℝ) 1 ×ˢ Icc (0 : ℝ) L)) :
     ∀ᶠ c in nhds (0 : ℝ), AEStronglyMeasurable
-      (coeffLineLag B u v c) (volume.restrict (uIoc (0 : ℝ) L)) := by
+      (EulerLagrange.coeffLineLag B u v c) (volume.restrict (uIoc (0 : ℝ) L)) := by
   filter_upwards [Icc_mem_nhds (by norm_num : (-1 : ℝ) < 0)
     (by norm_num : (0 : ℝ) < 1)] with c hc
   have hAc : ContinuousOn
@@ -317,11 +317,11 @@ private theorem timeCoeff_action_line_of_contDiffOn
       (fun r => inner ℝ (B r ((u + c • v).toFun r)
         ((u + c • v).deriv r)) ((u + c • v).deriv r)) volume 0 L) ∧
       IntervalIntegrable
-        (coeffLineDeriv B (fun t x => fderiv ℝ (B t) x) u v 0)
+        (EulerLagrange.coeffLineDeriv B (fun t x => fderiv ℝ (B t) x) u v 0)
         volume 0 L ∧
-        HasDerivAt (fun c : ℝ => timeCoeffAction B (u + c • v))
+        HasDerivAt (fun c : ℝ => EulerLagrange.timeCoeffAction B (u + c • v))
           (∫ t in (0 : ℝ)..L,
-            coeffLineDeriv B (fun t x => fderiv ℝ (B t) x) u v 0 t) 0 := by
+            EulerLagrange.coeffLineDeriv B (fun t x => fderiv ℝ (B t) x) u v 0 t) 0 := by
   let DB : ℝ → X → X →L[ℝ] (X →L[ℝ] X) := fun t x => fderiv ℝ (B t) x
   have hDB : ContDiffOn ℝ 0
       (fun p : ℝ × X => fderiv ℝ (B p.1) p.2) W :=
@@ -397,7 +397,7 @@ private theorem timeCoeff_action_line_of_contDiffOn
       change ‖B q.2 (u.toFun q.2 + q.1 • v.toFun q.2)‖ ≤ CB
       exact hCB q hq)
   have hlineMeas : ∀ᶠ c in nhds (0 : ℝ),
-      AEStronglyMeasurable (coeffLineLag B u v c)
+      AEStronglyMeasurable (EulerLagrange.coeffLineLag B u v c)
         (volume.restrict (uIoc (0 : ℝ) L)) :=
     eventually_aestronglyMeasurable_coeffLineLag hL B u v hBJoint
   have hA0 : AEStronglyMeasurable
@@ -415,11 +415,11 @@ private theorem timeCoeff_action_line_of_contDiffOn
     have h := hCB (0, r) ⟨by norm_num, hr⟩
     simpa only [pos, zero_smul, add_zero] using h
   have hint : IntervalIntegrable
-      (coeffLineLag B u v 0) volume 0 L := by
+      (EulerLagrange.coeffLineLag B u v 0) volume 0 L := by
     refine (timeQuad_int (fun r => B r (u.toFun r))
       hA0 CBn hA0b hL u.deriv).congr ?_
     intro r _
-    simp only [coeffLineLag, zero_smul, add_zero]
+    simp only [EulerLagrange.coeffLineLag, zero_smul, add_zero]
   have hD0Meas : AEStronglyMeasurable
       (fun r => DB r (u.toFun r)) (timeMeasure L) := by
     have hc : ContinuousOn (fun r => fderiv ℝ (B r) (pos (0, r)))
@@ -429,7 +429,7 @@ private theorem timeCoeff_action_line_of_contDiffOn
     simpa only [timeMeasure, DB, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hdlineMeas : AEStronglyMeasurable
-      (coeffLineDeriv B DB u v 0)
+      (EulerLagrange.coeffLineDeriv B DB u v 0)
       (volume.restrict (uIoc (0 : ℝ) L)) :=
     coeff_int_deriv_meas hL B DB u v hA0 hD0Meas
   obtain ⟨V₀, hV₀⟩ := isCompact_Icc.bddAbove_image
@@ -447,7 +447,7 @@ private theorem timeCoeff_action_line_of_contDiffOn
     C * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2)
   have hbound : ∀ᵐ r ∂volume, r ∈ uIoc (0 : ℝ) L →
       ∀ c ∈ Icc (-1 : ℝ) 1,
-        ‖coeffLineDeriv B DB u v c r‖ ≤ bound r := by
+        ‖EulerLagrange.coeffLineDeriv B DB u v c r‖ ≤ bound r := by
     filter_upwards [] with r hr c hc
     have hr' : r ∈ Icc (0 : ℝ) L := by
       simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr
@@ -652,7 +652,7 @@ theorem hasDerivAt_integral_quadraticLagrangian_line
     rw [timeH1.toFun_add u (c • v) ht, timeH1.toFun_smul c v ht]
   have heq : ∀ᶠ c in nhds (0 : ℝ),
       (∫ t in (0 : ℝ)..L, quadraticLagrangian A V (u + c • v) t) =
-        (1 / 2 : ℝ) * timeCoeffAction A (u + c • v) +
+        (1 / 2 : ℝ) * EulerLagrange.timeCoeffAction A (u + c • v) +
           ∫ t in (0 : ℝ)..L, V t (u.toFun t + c • v.toFun t) := by
     filter_upwards [Icc_mem_nhds (by norm_num : (-1 : ℝ) < 0)
       (by norm_num : (0 : ℝ) < 1)] with c hc
@@ -665,7 +665,7 @@ theorem hasDerivAt_integral_quadraticLagrangian_line
       apply intervalIntegral.integral_congr
       intro t ht
       exact hpointV c t (by simpa [uIcc_of_le hL] using ht)
-    rw [timeCoeffAction]
+    rw [EulerLagrange.timeCoeffAction]
     rw [← intervalIntegral.integral_const_mul]
     rw [← hVeq]
     have hkinInt : IntervalIntegrable
@@ -678,13 +678,13 @@ theorem hasDerivAt_integral_quadraticLagrangian_line
     intro t ht
     rfl
   have heq' : (fun c : ℝ =>
-        (1 / 2 : ℝ) * timeCoeffAction A (u + c • v) +
+        (1 / 2 : ℝ) * EulerLagrange.timeCoeffAction A (u + c • v) +
           ∫ t in (0 : ℝ)..L, V t (u.toFun t + c • v.toFun t)) =ᶠ[nhds (0 : ℝ)]
       (fun c : ℝ => ∫ t in (0 : ℝ)..L,
         quadraticLagrangian A V (u + c • v) t) := by
     filter_upwards [heq] with c hc
     exact hc.symm
-  have heq'' : ((fun y : ℝ => (1 / 2 : ℝ) * timeCoeffAction A (u + y • v)) +
+  have heq'' : ((fun y : ℝ => (1 / 2 : ℝ) * EulerLagrange.timeCoeffAction A (u + y • v)) +
       fun c : ℝ => ∫ t in (0 : ℝ)..L, V t (u.toFun t + c • v.toFun t)) =ᶠ[nhds (0 : ℝ)]
       (fun c : ℝ => ∫ t in (0 : ℝ)..L,
         quadraticLagrangian A V (u + c • v) t) := by
@@ -705,7 +705,7 @@ theorem hasDerivAt_integral_quadraticLagrangian_line
       ((InnerProductSpace.toDual ℝ X).apply_symm_apply
         (fderiv ℝ (V t) (u.toFun t)))
     simpa only [InnerProductSpace.toDual_apply_apply] using h
-  simp only [coeffLineDeriv, zero_smul, add_zero, coeffForce_apply, hdual]
+  simp only [EulerLagrange.coeffLineDeriv, zero_smul, add_zero, EulerLagrange.coeffForce_apply, hdual]
   ring
 
 end DifferentialGeometry.Analysis.Calculus.Variation

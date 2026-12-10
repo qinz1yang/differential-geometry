@@ -173,7 +173,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   have hinjS : InjOn G (sphere (0 : E2) 1) := by
     intro x hx y hy hxy
     rwa [hGfix x (mem_sphere_zero_iff_norm.mp hx), hGfix y (mem_sphere_zero_iff_norm.mp hy)] at hxy
-  obtain ⟨φ, hφs, hφG⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+  obtain ⟨φ, hφs, hφG⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hloc (isCompact_sphere _ _)
     (NormedSpace.sphere_nonempty.mpr zero_le_one) hinjS
   have hUb : IsOpen {x : E2 | b < ‖x‖} := isOpen_lt continuous_const continuous_norm

@@ -18,22 +18,20 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_nominal_bound {K : ObservedHistory.{u}} {i : Fin K.eventCount}
+theorem exists_nominal_bound {K : EventData.ObservedHistory.{u}} {i : Fin K.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord K i p) :
     ∃ r0 : ℝ, 0 < r0 ∧ ∀ h, R.nominalRadius h ≤ r0 := by
   by_cases hne : Nonempty (K.event i).transition.trace.tubes.Index
   · exact ⟨R.nominalRadius hne, R.nominal_pos hne, fun _ => le_of_eq rfl⟩
   · exact ⟨1, one_pos, fun h => absurd h hne⟩
 
-theorem exists_regularCrossing_of_scalar_nonpos {K : ObservedHistory.{u}}
+theorem exists_regularCrossing_of_scalar_nonpos {K : EventData.ObservedHistory.{u}}
     {i : Fin K.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord K i p)
     (hscale : ∀ (b : (K.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
@@ -47,7 +45,7 @@ theorem exists_regularCrossing_of_scalar_nonpos {K : ObservedHistory.{u}}
   rw [K.event_output i]
   exact lt_of_le_of_lt hq (by positivity)
 
-theorem exists_extend_survivor {K : ObservedHistory.{u}} {i : Fin K.eventCount}
+theorem exists_extend_survivor {K : EventData.ObservedHistory.{u}} {i : Fin K.eventCount}
     {last : Fin (K.eventCount + 1)} (ordered : i.succ ≤ last)
     (x : K.backwardSurvivorDomain i.succ last ordered)
     (hz : ∃ z : (K.stage i.castSucc).Carrier, (K.event i).RegularCrossing z
@@ -90,8 +88,6 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -99,7 +95,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hlift_Ioo_core {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
-    (K : ObservedHistory.{u})
+    (K : EventData.ObservedHistory.{u})
     {p : CutoffParameters}
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i p)
     {t0 : ℝ}

@@ -23,7 +23,7 @@ theorem noncollapsedBefore_kappa_mono {H : RetainedCoreHistory.{u}} {κ κ' ρ t
   fun t p r ht hr hball =>
     (mul_le_mul' (ENNReal.ofReal_le_ofReal hκ) le_rfl).trans (h t p r ht hr hball)
 
-theorem history_isPrefixOf_succ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem history_isPrefixOf_succ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (n : ℕ) :
     (T.history n).toHistory.IsPrefixOf (T.history (n + 1)).toHistory := by
   have hle : (T.history n).horizon ≤ (T.history (n + 1)).horizon := by
@@ -40,14 +40,14 @@ theorem history_isPrefixOf_succ {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [ha]
   exact T.successor n
 
-theorem history_isPrefixOf {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem history_isPrefixOf {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) {m n : ℕ} (hmn : m ≤ n) :
     (T.history m).toHistory.IsPrefixOf (T.history n).toHistory := by
   induction n, hmn using Nat.le_induction with
-  | base => exact ObservedHistory.IsPrefixOf.refl _
+  | base => exact EventData.ObservedHistory.IsPrefixOf.refl _
   | succ n _ ih => exact ih.trans (history_isPrefixOf_succ T n)
 
-theorem exists_noncollapse_profile_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_noncollapse_profile_of_levels {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (κ : ℕ → ℝ) (ρ : ℝ)
     (hnc : ∀ n : ℕ, 0 < κ n ∧ (T.history n).NoncollapsedBefore (κ n) ρ n) :
     ∃ κ' : ℝ → ℝ, (∀ t : ℝ, 0 < κ' t) ∧ Antitone κ' ∧
@@ -68,7 +68,7 @@ theorem exists_noncollapse_profile_of_levels {P : OrientedThreeStage.{u}} {g : P
     (history_isPrefixOf T (Nat.ceil_le.mpr ht.2))
     (by rw [T.horizon_eq]; exact Nat.le_ceil t) hsmall
 
-theorem noncollapseSupply_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem noncollapseSupply_of_levels {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (κ : ℕ → ℝ) (ε : ℝ)
     (hnc : ∀ n : ℕ, 0 < κ n ∧ (F.tower.history n).NoncollapsedBefore (κ n) ε n) :
     ∃ κ' : ℝ → ℝ, NoncollapseSupply F κ' ε ∧ (∀ t : ℝ, 0 < κ' t) ∧ Antitone κ' ∧
@@ -78,7 +78,7 @@ theorem noncollapseSupply_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨κ', ⟨fun t _ => hκ t, fun s _ t _ hst => hanti hst, fun n => ?_⟩, hκ, hanti, hall⟩
   exact hall n (n : ℝ) ⟨Nat.cast_nonneg n, le_rfl⟩
 
-theorem noncollapseSupply_iff_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem noncollapseSupply_iff_levels {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε : ℝ} :
     (∃ κ : ℝ → ℝ, NoncollapseSupply F κ ε) ↔
       ∀ n : ℕ, ∃ k : ℝ, 0 < k ∧ (F.tower.history n).NoncollapsedBefore k ε n := by

@@ -144,7 +144,7 @@ theorem sphereBoundsBall_of_isCoveringMap {M : Type*} [TopologicalSpace M]
   have hBavoid : Disjoint B (p ⁻¹' range e) := by
     rw [hcover]
     exact hDavoid
-  have hinj := IsCoveringMap.injOn_closure_of_lifted_frontier hp he.isEmbedding.injective
+  have hinj := Covering.IsCoveringMap.injOn_closure_of_lifted_frontier hp he.isEmbedding.injective
     (hproj a) hBopen hBconn hBfront hBavoid
   have hcompinj : InjOn (p ∘ D) (closedBall (0 : E3) 1) := by
     intro z hz w hw hzw
@@ -159,7 +159,7 @@ theorem sphereBoundsBall_of_isCoveringMap {M : Type*} [TopologicalSpace M]
       IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ (p ∘ D) (closedBall (0 : E3) 1) := by
     intro z
     exact (D.isLocalDiffeomorph z.val).comp (𝓡 3) M (hlocal (D z.val))
-  obtain ⟨G, hGsrc, hG⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+  obtain ⟨G, hGsrc, hG⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hcompLocal (isCompact_closedBall (0 : E3) 1) ⟨0, mem_closedBall_self zero_le_one⟩ hcompinj
   refine ⟨G, hGsrc, ?_⟩
   rw [hG, image_comp, hDsphere, ← range_comp]

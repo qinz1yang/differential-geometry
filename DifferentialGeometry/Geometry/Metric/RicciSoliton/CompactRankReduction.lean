@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
 open Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]

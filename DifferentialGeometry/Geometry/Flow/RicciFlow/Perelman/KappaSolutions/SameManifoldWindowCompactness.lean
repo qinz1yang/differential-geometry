@@ -14,7 +14,7 @@ public section
 noncomputable section
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -25,9 +25,9 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-@[simp] theorem PointedCGHMaps.ofDiffeomorphFamily_map
+@[simp] theorem ofDiffeomorphFamily_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
     (phi : forall k : Nat,
       letI : TopologicalSpace P.M := P.topology
@@ -45,15 +45,15 @@ variable {I : ModelWithCorners Real E H}
     (PointedCGHMaps.ofDiffeomorphFamily (I := I) phi hbase).map k x = phi k x := by
   rfl
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
 end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -138,19 +138,19 @@ theorem SameManifoldFlowSeq.tendsto_scalar_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
     Tendsto (fun k : Nat => (Y.solution (subseq k)).scalar t x) atTop
       (nhds (metricScalarAt (I := I) gInf x)) := by
-  have h := tendsto_metricScalarAt_of_jetConvergence (I := I) gRef x
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_metricScalarAt_of_jetConvergence (I := I) gRef x
     (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
-    DifferentialGeometry.RicciFlow.SolutionFamily.family_metric] using h
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
 
 theorem SameManifoldFlowSeq.tendsto_ricciAt_of_jetConvergence [I.Boundaryless]
     [NeZero (Module.finrank Real E)]
@@ -162,17 +162,17 @@ theorem SameManifoldFlowSeq.tendsto_ricciAt_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε)
     (v w : TangentSpace I x) :
     Tendsto (fun k : Nat =>
         metricRicciAt (I := I) ((Y.solution (subseq k)).metric t) x (vec2 v w)) atTop
       (nhds (metricRicciAt (I := I) gInf x (vec2 v w))) :=
-  tendsto_metricRicciAt_of_jetConvergence (I := I) gRef x
+  DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_metricRicciAt_of_jetConvergence (I := I) gRef x
     (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv v w
 
@@ -186,17 +186,17 @@ theorem SameManifoldFlowSeq.tendsto_ricciNorm_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
-    Tendsto (fun k : Nat => DifferentialGeometry.RicciFlow.ricciNorm (I := I) (Y.solution (subseq k)) t x) atTop
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
+    Tendsto (fun k : Nat => DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (Y.solution (subseq k)) t x) atTop
       (nhds (normSq0S (I := I) gInf x 2 (metricRicci (I := I) (M := M) gInf x))) := by
-  have h := tendsto_metricRicciNormSq_of_jetConvergence (I := I) gRef x
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_metricRicciNormSq_of_jetConvergence (I := I) gRef x
     (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [DifferentialGeometry.RicciFlow.ricciNorm, DifferentialGeometry.RicciFlow.SolutionFamily.ricci, DifferentialGeometry.RicciFlow.SolutionFamily.family_metric] using h
+  simpa only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

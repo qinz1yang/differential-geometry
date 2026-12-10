@@ -15,17 +15,17 @@ noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Binding
 
@@ -40,7 +40,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -49,44 +49,44 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ Lmax : ℝ, ∃ L₀ : ℝ, 0 < L₀ ∧ ∀ Lbig : ℝ, L₀ ≤ Lbig → Lmax ≤ Lbig →
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
         DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
-        (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+        (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ Collapse.distanceToBoundary W g x →
+          ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
         (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
       ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ →
         (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) →
-        (∀ p, firstVolumeScale g p w / 2 < ρ p) →
+        (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 < ρ p) →
       ∀ n : ℝ, 8 * Lbig ≤ n → 2300 * Δ ≤ n → 16 ≤ n →
         (∀ p : W.Carrier,
           w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-              (ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
-          (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
+              (DifferentialGeometry.Geometry.Measure.ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
+          (∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
+            Comparison.SectionalBoundedBelowAt (Collapse.normalizedCenterMetric g (ρ p) (hρ p)) y
               (-((n / 4) ^ 2)⁻¹)) ∧
           (∀ R : ℝ, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
-            ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p R,
-              curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρ p)) k y ≤
-                (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
+            ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρ p)) p R,
+              curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ p) (hρ p)) k y ≤
+                (2 : ℝ) ^ (K + 2) * Collapse.boundaryDerivativeConstant A K (2 * R + 2)
                   (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
-          (0 < distanceToBoundary W g p →
-            n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-              (distanceToBoundary W g p).toReal / ρ p)) →
+          (0 < Collapse.distanceToBoundary W g p →
+            n * (Collapse.distanceToBoundary W g p).toReal / ((Collapse.distanceToBoundary W g p).toReal + 3) <
+              (Collapse.distanceToBoundary W g p).toReal / ρ p)) →
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
-      ∃ L : ChartFamilyEOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∃ L : Collapse.ChartFamilyEOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
-          {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-          {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x},
+          {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x}
+          {x | ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary W g x},
         Nonempty (∀ j (hj : j ∈ L.circle.centres),
-          CircleAdaptedCentreOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+          Collapse.CircleAdaptedCentreOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
             (fun x => ρ x) (fun x => hρ x) β γ
-            {x | ENNReal.ofReal 10 < distanceToBoundary W g x} L.circle j hj) ∧
+            {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x} L.circle j hj) ∧
         (∀ j (hj : j ∈ L.circle.centres),
           let c := L.circle.chart j hj
           letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -94,29 +94,29 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
         (∀ j (hj : j ∈ L.slim.centres), ∀ x ∈ ball j (10 ^ 6 * Δ * ρ j),
           |(L.slim.centre j hj).coord x -
             (letI := (L.slim.centre j hj).instZ
-             @KleinerLottApprox.toFun (W.pieceInterior ⊤) (WithLp 2 (ℝ × (L.slim.centre j hj).Z))
+             @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.toFun (W.pieceInterior ⊤) (WithLp 2 (ℝ × (L.slim.centre j hj).Z))
               ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _ (β 1)
                 (L.slim.centre j hj).split x).fst| < vs) ∧
-        (∀ x ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x},
+        (∀ x ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x},
           scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y) (fun y => hρ y) β x
             ≤ 2) ∧
-        ∃ E : EdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+        ∃ E : Collapse.EdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
             (fun x => hρ x) β Δ σc μ b s b' s' ε γc βc
-            {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
-            {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x},
+            {x | ENNReal.ofReal 20 < Collapse.distanceToBoundary W g x}
+            {x | ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary W g x},
           (∀ j (hj : j ∈ E.centres),
             let c := E.chart j hj
             let A : Set (W.pieceInterior ⊤) := closure
-              {y | @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
+              {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} (W.pieceInterior ⊤)
                 ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
             let hMc : CompleteSpace (W.pieceInterior ⊤) := ‹CompleteSpace (W.pieceInterior ⊤)›
             letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-            letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+            letI := Collapse.radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
-              radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
+              Collapse.radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : CompleteSpace (W.pieceInterior ⊤) :=
               ((inducedMetricSpace ĝ).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr
@@ -134,16 +134,16 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
             let c := E.chart j hj
             let Fs := E.smoothing
             let A : Set (W.pieceInterior ⊤) := closure
-              {y | @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
+              {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} (W.pieceInterior ⊤)
                 ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
             let hMc : CompleteSpace (W.pieceInterior ⊤) := ‹CompleteSpace (W.pieceInterior ⊤)›
             letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-            letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+            letI := Collapse.radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
-              radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
+              Collapse.radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : CompleteSpace (W.pieceInterior ⊤) :=
               ((inducedMetricSpace ĝ).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr
@@ -152,19 +152,19 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := W.pieceInterior ⊤) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : Collapse.EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
           (∀ j (hj : j ∈ E.centres),
             let c := E.chart j hj
             let Fs := E.smoothing
             let hMc : CompleteSpace (W.pieceInterior ⊤) := ‹CompleteSpace (W.pieceInterior ⊤)›
             letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-            letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+            letI := Collapse.radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
-              radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
+              Collapse.radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : CompleteSpace (W.pieceInterior ⊤) :=
               ((inducedMetricSpace ĝ).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr
@@ -173,8 +173,8 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
               ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
                 Fs (sec a) / ρ j / (ρ (sec a) / ρ j) < Δ / 100 ∧ dist (sec a) j < 10 * Δ) ∧
           (∀ j ∈ E.centres, ball j (1000 * Δ * ρ j) ⊆
-            {x | ENNReal.ofReal 10 < distanceToBoundary W g x}) ∧
-          ∀ x ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary W g x},
+            {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x}) ∧
+          ∀ x ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary W g x},
             x ∈ scaledSplittingStratum.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y) (fun y => hρ y)
               β 0 ∨
             (∃ j ∈ L.circle.centres, x ∈ ball j (2 * ρ j)) ∨
@@ -198,8 +198,8 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, ?_⟩
   intro σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
-  obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion.{0} hσ hσ1
+  have hσ1 : σ < 1 := hση.trans_lt (Collapse.threeSplittingExclusionThreshold_lt.trans (by norm_num))
+  obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := Collapse.model_completion.{0} hσ hσ1
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
@@ -208,7 +208,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos hw' (lt_of_lt_of_le (by norm_num) Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq)
   obtain ⟨bd₀, hbd₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
-    (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
+    (fun R => (2 : ℝ) ^ (K + 2) * Collapse.boundaryDerivativeConstant A K (2 * R + 2)
       (w / (2 * (1 + 2 / Λ) ^ 3)))
   refine ⟨bd₀, hbd₀, ?_⟩
   intro b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
@@ -220,7 +220,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
   intro Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
     hlip hfirst n hn8 hn2300 hn16 hdata
   let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-  have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion W ĝ hcomp
+  have hcN : CompleteSpace (W.pieceInterior ⊤) := Collapse.completeSpace_completion W ĝ hcomp
   have hpN : ProperSpace (W.pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
   obtain ⟨o⟩ := Boundary.nonempty_interiorOrientation W
@@ -230,16 +230,16 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
   have hnLm : 8 * Lm ≤ n :=
     (mul_le_mul_of_nonneg_left hLmb (by norm_num : (0 : ℝ) ≤ 8)).trans hn8
   have hn8' : (8 : ℝ) ≤ n := (by norm_num : (8 : ℝ) ≤ 16).trans hn16
-  have hbcp : ∀ p, 0 < distanceToBoundary W g p →
-      n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-        (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
-  have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
-      ENNReal.ofReal 5 < distanceToBoundary W g q := fun q hq =>
+  have hbcp : ∀ p, 0 < Collapse.distanceToBoundary W g p →
+      n * (Collapse.distanceToBoundary W g p).toReal / ((Collapse.distanceToBoundary W g p).toReal + 3) <
+        (Collapse.distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
+  have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < Collapse.distanceToBoundary W g q →
+      ENNReal.ofReal 5 < Collapse.distanceToBoundary W g q := fun q hq =>
     lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
       (by norm_num : (5 : ℝ) < 10)) hq
-  have hpt := fun (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 10 < distanceToBoundary W g q) =>
-    regional_point_data W g ĝ heq q (hpos5 q hq) (hρ q)
-      (Aprof := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
+  have hpt := fun (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 10 < Collapse.distanceToBoundary W g q) =>
+    Collapse.regional_point_data W g ĝ heq q (hpos5 q hq) (hρ q)
+      (Aprof := fun R => (2 : ℝ) ^ (K + 2) * Collapse.boundaryDerivativeConstant A K (2 * R + 2)
         (w / (2 * (1 + 2 / Λ) ^ 3)))
       (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
   have hΔn : 13 * Δ ≤ 10 * n := calc
@@ -253,31 +253,31 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
     _ = 15 * (2300 * Δ) := mul_assoc _ _ _
     _ ≤ 15 * n := mul_le_mul_of_nonneg_left hn2300 (by norm_num : (0 : ℝ) ≤ 15)
   exact ⟨hcN, h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
-    (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val W hρsm)
-    (lipschitzWith_comp_val_completion W g ĝ hle hlip)
-    {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-    {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
-    {x | ENNReal.ofReal 10 ≤ distanceToBoundary W g x}
+    (fun x => ρ x) (fun x => hρ x) (Collapse.contMDiff_comp_val W hρsm)
+    (Collapse.lipschitzWith_comp_val_completion W g ĝ hle hlip)
+    {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x}
+    {x | ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary W g x}
+    {x | ENNReal.ofReal 10 ≤ Collapse.distanceToBoundary W g x}
     (DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num))
-    (fun x (hx : ENNReal.ofReal 10 < distanceToBoundary W g x) => show
-      ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
-    (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show
-      ENNReal.ofReal 10 < distanceToBoundary W g x from lt_of_lt_of_le
+    (fun x (hx : ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x) => show
+      ENNReal.ofReal 10 ≤ Collapse.distanceToBoundary W g x from le_of_lt hx)
+    (fun x (hx : ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary W g x) => show
+      ENNReal.ofReal 10 < Collapse.distanceToBoundary W g x from lt_of_lt_of_le
         ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
           (by norm_num : (10 : ℝ) < 20)) hx)
-    (margin_completion W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
-    {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
-    {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x}
-    (fun x (hx : ENNReal.ofReal 35 ≤ distanceToBoundary W g x) => show
-      ENNReal.ofReal 20 < distanceToBoundary W g x from lt_of_lt_of_le
+    (Collapse.margin_completion W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
+    {x | ENNReal.ofReal 20 < Collapse.distanceToBoundary W g x}
+    {x | ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary W g x}
+    (fun x (hx : ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary W g x) => show
+      ENNReal.ofReal 20 < Collapse.distanceToBoundary W g x from lt_of_lt_of_le
         ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 35)).mpr
           (by norm_num : (20 : ℝ) < 35)) hx)
-    (margin_level_completion W g ĝ hle ρ hρ hΔn' hbcp)
-    (ball_subset_level_completion W g ĝ hle ρ hρ hn2300 hbcp)
+    (Collapse.margin_level_completion W g ĝ hle ρ hρ hΔn' hbcp)
+    (Collapse.ball_subset_level_completion W g ĝ hle ρ hρ hn2300 hbcp)
     (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
       (fun q => (hdata q).2.1) p (hpos5 p hp))
     (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)⟩
 
 end Binding
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

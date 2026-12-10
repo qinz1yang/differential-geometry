@@ -8,9 +8,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology
 
 universe u v w
@@ -34,7 +34,7 @@ private theorem pointed_convergence_of_eventually_approximate_models
     (by linarith) hεR⟩
 
 theorem pointedGHConverges_iff_of_kleinerLott_sequence {ε : ℕ → ℝ}
-    (f : ∀ i, KleinerLottApprox (p i) (q i) (ε i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (q i) (ε i))
     (hε : Tendsto ε atTop (𝓝 0)) :
     PointedGHConverges p z ↔ PointedGHConverges q z := by
   have hpairs : ∀ R η : ℝ, 0 < η → η < R →
@@ -61,4 +61,4 @@ theorem pointedGHConverges_iff_of_kleinerLott_sequence {ε : ℕ → ℝ}
   exact ⟨fun h => pointed_convergence_of_eventually_approximate_models h hreverse,
     fun h => pointed_convergence_of_eventually_approximate_models h hpairs⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

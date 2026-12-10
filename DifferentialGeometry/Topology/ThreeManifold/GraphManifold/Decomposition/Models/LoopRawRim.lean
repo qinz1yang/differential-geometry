@@ -82,7 +82,7 @@ theorem loopRaw_rimCenter_notInterior (b : Bool) (θ : Circle) :
   have hnot : ((0 : ℝ), (0 : ℝ)) ∉
       interior ({v : ℝ × ℝ | (ContinuousLinearMap.fst ℝ ℝ ℝ) v ≤ 0} ∪
         {v : ℝ × ℝ | (ContinuousLinearMap.snd ℝ ℝ ℝ) v ≤ 0}) := by
-    rw [DifferentialGeometry.Geometry.Boundary.interior_union_setOf_le_eq
+    rw [DifferentialGeometry.Topology.Manifold.Corner.interior_union_setOf_le_eq
       (l1 := ContinuousLinearMap.fst ℝ ℝ ℝ)
       (l2 := ContinuousLinearMap.snd ℝ ℝ ℝ)
       (hpos := ⟨(1, 1), by norm_num, by norm_num⟩)]

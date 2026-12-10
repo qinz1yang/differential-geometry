@@ -15,24 +15,23 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Function TopologicalSpace Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardInitialCylinderCharts.S2 := Metric.sphere (0 : StandardInitialCylinderCharts.E3) 1
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.S2 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) 1
 
 theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
-    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : StandardInitialCylinderCharts.E3,
+    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3,
       D ≤ (riemannianEDistOf (S.val.metric 0) 0 x).toReal →
       ∃ hfit : transitionEnd + (A + 1) ≤ ‖x‖,
         (StandardCap.initialCylinderChart (StandardCap.pointedInitialRotation x) ‖x‖ (A + 1) hfit
-          ⟨(spherePoint, 0), by constructor <;> linarith⟩ : StandardInitialCylinderCharts.E3) = x ∧
-        Diffeomorph.pullbackMetricCross
+          ⟨(spherePoint, 0), by constructor <;> linarith⟩ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) = x ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((S.val.metric 0).restrictOpen
             (StandardCap.initialCylinderImage (StandardCap.pointedInitialRotation x) ‖x‖ (A + 1) hfit))
           (StandardCap.initialCylinderChart (StandardCap.pointedInitialRotation x) ‖x‖ (A + 1) hfit) =
-          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder (A + 1)) := by
+          (roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder (A + 1)) := by
   refine ⟨transitionEnd + A + 2, by linarith [transitionEnd_pos], ?_⟩
   intro S x hx
   rw [S.val.initial, StandardCap.distance_zero] at hx
@@ -42,16 +41,16 @@ theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
   exact StandardCap.initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_exhaust
-    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → StandardInitialCylinderCharts.E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
-      atTop atTop) {K : Set (StandardInitialCylinderCharts.S2 × ℝ)} (hK : IsCompact K) :
-    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (StandardInitialCylinderCharts.S2 × ℝ)) ∧
+      atTop atTop) {K : Set (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.S2 × ℝ)} (hK : IsCompact K) :
+    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.S2 × ℝ)) ∧
       ∀ᶠ i in atTop, ∃ hfit : transitionEnd + L ≤ ‖x i‖,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (((S i).val.metric 0).restrictOpen
             (StandardCap.initialCylinderImage (StandardCap.pointedInitialRotation (x i)) ‖x i‖ L hfit))
           (StandardCap.initialCylinderChart (StandardCap.pointedInitialRotation (x i)) ‖x i‖ L hfit) =
-          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder L) := by
+          (roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder L) := by
   obtain ⟨L, hL, hKL⟩ := compact_subset_openCylinder hK
   refine ⟨L, hL, hKL, ?_⟩
   filter_upwards [hescape.eventually_ge_atTop (transitionEnd + L)] with i hi
@@ -61,7 +60,7 @@ theorem escaping_initial_centers_exhaust
   exact StandardCap.initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_growing_subsequence
-    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → StandardInitialCylinderCharts.E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
       atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k : ℕ,
@@ -71,14 +70,14 @@ theorem escaping_initial_centers_growing_subsequence
           ⟨(spherePoint, 0), by
             change -((k : ℝ) + 1) < 0 ∧ (0 : ℝ) < (k : ℝ) + 1
             have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
-            exact ⟨neg_neg_of_pos hk, hk⟩⟩ : StandardInitialCylinderCharts.E3) = x (φ k) ∧
-        Diffeomorph.pullbackMetricCross
+            exact ⟨neg_neg_of_pos hk, hk⟩⟩ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) = x (φ k) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (((S (φ k)).val.metric 0).restrictOpen
             (StandardCap.initialCylinderImage (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖
               ((k : ℝ) + 1) hfit))
           (StandardCap.initialCylinderChart (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖
             ((k : ℝ) + 1) hfit) =
-          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen
+          (roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen
             (openCylinder ((k : ℝ) + 1)) := by
   classical
   have hN : ∀ k : ℕ, ∃ N : ℕ, ∀ i ≥ N,
@@ -113,41 +112,41 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardCylinderPointedMaps.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 := EuclideanSpace ℝ (Fin 3)
 private theorem copied_chart_subtype_deriv
-    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) CylinderReferenceInitialCharts.Q StandardCylinderPointedMaps.E3 ∞)
-    (U : TopologicalSpace.Opens CylinderReferenceInitialCharts.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : StandardCylinderPointedMaps.E3) :
+    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 ∞)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3) :
     mfderiv (𝓡 3) (𝓡 3) (fun y : U => Ψ y.val) q u =
       mfderiv (𝓡 3) (𝓡 3) Ψ q.val u := by
   have hh := mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
-    (f := (Subtype.val : U → CylinderReferenceInitialCharts.Q)) (g := Ψ) q
+    (f := (Subtype.val : U → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q)) (g := Ψ) q
     (Ψ.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0) hq)
     ((hasMFDerivAt_subtype_val (I := 𝓡 3) U q).mdifferentiableAt) u
   exact hh.trans (congrArg (mfderiv (𝓡 3) (𝓡 3) Ψ q.val)
     (mfderiv_subtype_val_apply (I := 𝓡 3) U q u))
 
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace StandardCylinderPointedMaps.E3 cylinderPointedReference.M := cylinderPointedReference.charted
+private local instance : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 
 def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
+    (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
     (hfit : ∀ k : ℕ, transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖) :
     PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
       cylinderPointedReference φ where
   partialDiffeomorph k := cylinderReferenceInitialMap
     (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
   source_exhausts := by
-    change @ExhaustsByOpen CylinderReferenceInitialCharts.Q cylinderReferenceCopy.topos
+    change @DifferentialGeometry.Topology.ExhaustsByOpen DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q cylinderReferenceCopy.topos
       (fun k : ℕ => (cylinderReferenceInitialMap
         (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source)
     simpa only [cylinderReferenceInitialMap_source] using
@@ -168,17 +167,17 @@ section Maps
 
 variable (τ : ℝ) (hτ : 0 < τ)
   (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-  (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
+  (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
   (hfit : ∀ k : ℕ, transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖)
 
 theorem standardCylinderPointedMaps_source (k : ℕ) :
     (standardCylinderPointedMaps τ hτ hlt S x φ hfit).source k =
-      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set CylinderReferenceInitialCharts.Q) :=
+      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) :=
   cylinderReferenceInitialMap_source _ _ _ _
 
 theorem standardCylinderPointedMaps_target (k : ℕ) :
     (standardCylinderPointedMaps τ hτ hlt S x φ hfit).target k =
-      {y : StandardCylinderPointedMaps.E3 | ‖x (φ k)‖ - ((k : ℝ) + 1) < ‖y‖ ∧
+      {y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 | ‖x (φ k)‖ - ((k : ℝ) + 1) < ‖y‖ ∧
         ‖y‖ < ‖x (φ k)‖ + ((k : ℝ) + 1)} :=
   cylinderReferenceInitialMap_target_shell _ _ _ _
 
@@ -186,7 +185,7 @@ private local instance (k : ℕ) :
     TopologicalSpace (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
   sourceDomTop (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k
 private local instance (k : ℕ) :
-    ChartedSpace StandardCylinderPointedMaps.E3 (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
+    ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
   sourceDomCharted (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k
 private local instance (k : ℕ) :
     T2Space (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
@@ -196,8 +195,8 @@ private local instance (k : ℕ) :
   sourceDomSmooth (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k
 
 variable
-  (hsrc : SourceIsSigmaCompact (standardCylinderPointedMaps τ hτ hlt S x φ hfit))
-  (htgt : TargetIsSigmaCompact (standardCylinderPointedMaps τ hτ hlt S x φ hfit))
+  (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact (standardCylinderPointedMaps τ hτ hlt S x φ hfit))
+  (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact (standardCylinderPointedMaps τ hτ hlt S x φ hfit))
 
 private local instance (k : ℕ) :
     SigmaCompactSpace (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
@@ -207,8 +206,8 @@ private local instance (k : ℕ) :
 
 include hsrc in
 theorem standardCylinderPointedMaps_initial (k : ℕ) :
-    sourceMetric (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k 0 =
-      sourceMetricRestriction (standardCylinderPointedMaps τ hτ hlt S x φ hfit) cylinderReferenceMetric k := by
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k 0 =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (standardCylinderPointedMaps τ hτ hlt S x φ hfit) cylinderReferenceMetric k := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
   let Φ := standardCylinderPointedMaps τ hτ hlt S x φ hfit
@@ -219,7 +218,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
     (fun _ => cylinderReferenceMetric.restrictOpen (sourceOpen Φ k))
     (fun _ => cylinderReferenceMetric)
   let : TopologicalSpace (SourceDomain Φ k) := data.topology
-  let : ChartedSpace StandardCylinderPointedMaps.E3 (SourceDomain Φ k) := data.charted
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3 (SourceDomain Φ k) := data.charted
   let : T2Space (SourceDomain Φ k) := data.t2
   let : IsManifold (𝓡 3) ∞ (SourceDomain Φ k) := data.smooth
   let : SigmaCompactSpace (SourceDomain Φ k) := data.sigmaCompact
@@ -227,7 +226,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
   dsimp only [TangentSpace] at v w ⊢
   erw [data.pullback_inner]
   have hqsrc : q.val ∈ Ψ.source := q.property
-  have hd (u : StandardCylinderPointedMaps.E3) :
+  have hd (u : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3) :
       mfderiv (𝓡 3) (𝓡 3) (fun y : SourceDomain Φ k => Φ.map k y.val) q u =
         mfderiv (𝓡 3) (𝓡 3) Ψ q.val u :=
     copied_chart_subtype_deriv Ψ (sourceOpen Φ k) q hqsrc u
@@ -245,7 +244,7 @@ end Maps
 
 theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3)
+    (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps.E3)
     (hescape : Tendsto
       (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal) atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
@@ -254,9 +253,9 @@ theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
         (∀ k : ℕ, ∃ hfit : transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖,
           Φ.partialDiffeomorph k = cylinderReferenceInitialMap
             (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) hfit) ∧
-        (∀ k : ℕ, sourceMetric Φ
+        (∀ k : ℕ, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ
           k 0 =
-            sourceMetricRestriction Φ cylinderReferenceMetric k) := by
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ cylinderReferenceMetric k) := by
   classical
   obtain ⟨φ, hφ, hcharts⟩ := escaping_initial_centers_growing_subsequence S x hescape
   have hfit : ∀ k : ℕ, transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖ :=

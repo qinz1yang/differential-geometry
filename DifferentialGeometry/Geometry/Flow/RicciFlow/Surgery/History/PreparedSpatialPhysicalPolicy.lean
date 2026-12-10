@@ -20,17 +20,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 def preparedSpatialPhysicalActionFactor (A : ℝ) : ℝ :=
-  Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound
-    (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40) / 2 +
+  Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+    (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40) / 2 +
       32 / Real.sqrt 2) + 1
 
 def preparedSpatialPhysicalQualityRequest
@@ -68,25 +65,25 @@ private theorem physical_request_box_bounds_of_le_start
     (Real.le_sqrt hv hB.le).mpr (by nlinarith)
   have hradius : r < Real.sqrt (2 * (3 : ℝ) ^ m) :=
     (Real.lt_sqrt hr.le).mpr (by nlinarith)
-  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
   let zB := 2 * (12 * (3 : ℝ) ^ m) +
-    160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+    160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
   have hzA : 0 ≤ zA := by
     dsimp only [zA]
-    nlinarith [sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
+    nlinarith [sq_nonneg DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound]
   have hzAB : zA ≤ zB := by
     dsimp only [zA, zB]
     linarith
   have hsq : zA ^ 2 ≤ zB ^ 2 := pow_le_pow_left₀ hzA hzAB 2
-  have hbound : DifferentialGeometry.Analysis.SingularBarrier.bound zA ≤
-      DifferentialGeometry.Analysis.SingularBarrier.bound zB := by
-    unfold DifferentialGeometry.Analysis.SingularBarrier.bound
+  have hbound : DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA ≤
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zB := by
+    unfold DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
     nlinarith
   have hfactor : preparedSpatialPhysicalActionFactor A ≤
       preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) := by
-    change Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound zA / 2 +
+    change Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA / 2 +
       32 / Real.sqrt 2) + 1 ≤
-      Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound zB / 2 +
+      Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zB / 2 +
         32 / Real.sqrt 2) + 1
     refine add_le_add ?_ le_rfl
     apply Real.exp_le_exp.mpr

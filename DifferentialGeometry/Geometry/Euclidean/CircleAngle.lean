@@ -14,7 +14,7 @@ noncomputable section
 
 open Complex
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Euclidean
 
 def halfArg (S R J : ℝ) : ℝ := 2 * Real.arctan (J / (S + R))
 
@@ -60,11 +60,10 @@ theorem polar_of_cos_sin {S R J θ : ℝ} (hS : 0 < S) (hc : Real.cos θ = R / S
     field_simp
     ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Euclidean
 
 namespace DifferentialGeometry.Geometry.Euclidean
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem halfArg_polar {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S + R) (h : R ^ 2 + J ^ 2 = S ^ 2) :
     (⟨R, J⟩ : ℂ) = (S : ℂ) * exp ((halfArg S R J : ℂ) * I) :=

@@ -9,7 +9,6 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Topology
 
 open Set
-open DifferentialGeometry.Topology DifferentialGeometry.Topology
 
 section Family
 

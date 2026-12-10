@@ -36,7 +36,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 namespace TubeSystem
 
@@ -44,7 +44,7 @@ variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
 end TubeSystem
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
@@ -52,29 +52,29 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end SmoothCutCapTransition
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
@@ -83,7 +83,7 @@ noncomputable section
 open Set
 open scoped unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 namespace TubeSystem
 
@@ -91,11 +91,11 @@ variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem puncturedCoreComponent_mem_parent (c : ConnectedComponents Q.Carrier)
     (x : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) :
@@ -105,19 +105,19 @@ theorem puncturedCoreComponent_mem_parent (c : ConnectedComponents Q.Carrier)
       E.trace.tubes.coreFun_mem_core (p := ((1 : I), (x.1 : P.Carrier))) x.1.2⟩, x.2⟩
   exact (E.trace.tubes.mk_coreFun 1 x.1.1).symm.trans (E.childCore_mem_parent c y)
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 universe u
-namespace SmoothCutCapTransition
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem puncturedCoreComponent_connected (c : ConnectedComponents Q.Carrier) :
     ConnectedSpace (E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) := by
@@ -126,20 +126,20 @@ theorem puncturedCoreComponent_connected (c : ConnectedComponents Q.Carrier) :
     (fun a => E.tube_smooth a) (E.childCoreComponent c)
   exact isConnected_iff_connectedSpace.mp (hu ▸ isConnected_connectedComponent)
 
-end SmoothCutCapTransition
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 end ChildCoreSimplyConnectedMerge
@@ -149,14 +149,14 @@ noncomputable section
 open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end SmoothCutCapTransition
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

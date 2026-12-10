@@ -11,15 +11,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :
@@ -61,9 +61,9 @@ theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1
   have hρj := hρ j
   have hjU : j ∈ U₁ := (F.slim.centres_subset hj).1
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
-  have hrank : scaledSplittingRank ρ hρ β j = ((1 : Fin 4) : ℕ) := (F.slim.centres_subset hj).2.1
-  have hno2 := (scaledSplittingRank_eq_iff.mp hrank).2.2 2 (by decide) (by decide)
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν := by
+  have hrank : DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingRank ρ hρ β j = ((1 : Fin 4) : ℕ) := (F.slim.centres_subset hj).2.1
+  have hno2 := (DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_eq_iff.mp hrank).2.2 2 (by decide) (by decide)
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν := by
     rintro ⟨Y, mY, q, ⟨f⟩⟩
     exact hno2 ⟨Y, mY, q, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
       _ _ _ _ _ _ f hν2 hβ2⟩⟩
@@ -114,7 +114,7 @@ theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1
     _ < 50 * τ' + vs + vs := by linarith
     _ ≤ θ := by linarith
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem slim_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :
@@ -129,7 +129,7 @@ theorem slim_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1
       (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
         ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
           (distanceToBoundary W g p).toReal / ρ p) →

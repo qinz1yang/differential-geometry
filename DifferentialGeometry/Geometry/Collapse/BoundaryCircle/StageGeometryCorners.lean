@@ -16,20 +16,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -240,15 +239,15 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-namespace BoundaryStage
+namespace BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -260,44 +259,44 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
-  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Φ : BoundaryStage.Slots P M F} {D : BoundaryStage.AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BI" => BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace BaseCornerCharts
+
 
 theorem circle_corners_base
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {dec : BoundaryDecompositionSourceBufferedFive C.toChain}
-    {zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
-    (G : BoundaryStageGeometryOfBufferedDecomposition zc)
-    (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
+    {dec : BoundaryStage.BoundaryDecompositionSourceBufferedFive C.toChain}
+    {zc : BoundaryStage.BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
+    (G : BoundaryStage.BoundaryStageGeometryOfBufferedDecomposition zc)
+    (geom : BoundaryStage.BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
     (hS : IsCompact (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen))
     (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BA) ∞ G.ιcircle)
     {c' : G.cut.circleBaseOpen}
     (hc : c' ∈ frontier (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen)) :
     ∃ U : TopologicalSpace.Opens G.cut.circleBaseOpen, c' ∈ U ∧
-      ∃ (L : Finset (CircleFaceLabel dec.slim))
-        (φ : CircleFaceLabel dec.slim → G.cut.circleBaseOpen → ℝ),
+      ∃ (L : Finset (BoundaryStage.CircleFaceLabel dec.slim))
+        (φ : BoundaryStage.CircleFaceLabel dec.slim → G.cut.circleBaseOpen → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c' = 0 ∧
           {b | b ∈ U ∧ b.1 ∈ G.cut.C₁ ∧ φ f b = 0} =
             {b | b ∈ U ∧ b.1 ∈ G.cut.C₁ ∧
-              {z | C.toChain.stageMap 0 z = G.ιcircle b.1} ⊆ circleFaceSet dec.slim f}) ∧
+              {z | C.toChain.stageMap 0 z = G.ιcircle b.1} ⊆ BoundaryStage.circleFaceSet dec.slim f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c' =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c' w) ∧
         (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen) ∩ U =
           {b | b ∈ U ∧ ∀ f ∈ L, φ f b ≤ 0} := by
-  obtain ⟨hcC, hmem, hnri⟩ := BoundaryStageChainWithBounds.frontier_circle_cbase (C := C.toChain) G hS hc
+  obtain ⟨hcC, hmem, hnri⟩ := BoundaryStage.frontier_circle_cbase (C := C.toChain) G hS hc
   obtain ⟨O, L, φ, hO, hyO, hc1, hc2, hface, hsurj, hsign⟩ := geom.circleCorners _ hmem hnri
   have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient BI
       (Fin P.cusp.count)) ∞ (fun b : G.cut.circleBaseOpen => G.ιcircle b.1) :=
@@ -336,7 +335,7 @@ theorem circle_corners_base
       exact ⟨hbU, hbC, ((hb.1 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
     · rintro ⟨hbU, hbC, h0⟩
       exact ⟨hbU, hbC, ((hb.2 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
-  · exact BoundaryStageChainWithBounds.circle_corners_surj C hmap hcore htr hztm G L φ hO hιc hyO
+  · exact BoundaryStage.FacesLabelsLayer.BoundaryStageChainWithBounds.circle_corners_surj C hmap hcore htr hztm G L φ hO hιc hyO
       (fun f hf => (hface f hf).1) hsurj
   · ext b
     have hb := Set.ext_iff.1 hsign (G.ιcircle b.1)
@@ -350,9 +349,9 @@ theorem circle_corners_base
       exact ⟨(hZ b).1 this.1, hbU⟩
 
 
-end BaseCornerCharts
 
-end BoundaryStage
+
+end BoundaryCircle
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -364,20 +363,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

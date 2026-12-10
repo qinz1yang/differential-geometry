@@ -78,7 +78,7 @@ namespace ScrewGroup
 variable {θ ℓ : ℝ}
 
 theorem norm_untwist_fst (x : ModelCoordinates) :
-    ‖(untwist θ ℓ x).1‖ = ‖planeOf x‖ := by
+    ‖(untwist θ ℓ x).1‖ = ‖DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x‖ := by
   simp only [untwist, norm_mul, Circle.norm_coe, one_mul]
 
 end ScrewGroup
@@ -88,7 +88,7 @@ namespace ScrewGroup
 variable {θ ℓ : ℝ} [Fact (ℓ ≠ 0)]
 
 @[simp] theorem untwistDiffeo_mk (x : ModelCoordinates) :
-    _root_.DifferentialGeometry.Topology.ScrewQuotient.untwistDiffeo θ ℓ (Quotient.mk'' x) = untwist θ ℓ x := by
+    _root_.DifferentialGeometry.Topology.ThreeManifold.SolidTorus.untwistDiffeo θ ℓ (Quotient.mk'' x) = untwist θ ℓ x := by
   change (isLocalDiffeomorph_untwistQuotient.diffeomorphOfBijective
     bijective_untwistQuotient) (Quotient.mk'' x) = untwist θ ℓ x
   rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
@@ -169,11 +169,11 @@ def discDiffeo : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ openUnitDisc whe
 
 def solidTorusDiffeo (p : ℕ+) (q : ℤ) :
     FibredSolidTorus p q ≃ₘ⟮𝓡 3, 𝓘(ℝ, ℂ).prod (𝓡 1)⟯ openUnitDisc × Circle :=
-  (_root_.DifferentialGeometry.Topology.ScrewQuotient.untwistDiffeo _ _).trans
+  (_root_.DifferentialGeometry.Topology.ThreeManifold.SolidTorus.untwistDiffeo _ _).trans
     (discDiffeo.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
 
 theorem ScrewGroup.mk_eq_mk_iff {θ ℓ : ℝ} {x y : ModelCoordinates} :
-    (Quotient.mk'' x : ScrewQuotient θ ℓ) = Quotient.mk'' y ↔ ∃ γ : ScrewGroup θ ℓ, γ • y = x := by
+    (Quotient.mk'' x : DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ScrewQuotient θ ℓ) = Quotient.mk'' y ↔ ∃ γ : ScrewGroup θ ℓ, γ • y = x := by
   rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
 
 section SolidTorus
@@ -182,7 +182,7 @@ variable (p : ℕ+) (q : ℤ)
 
 theorem solidTorusDiffeo_mk (x : ModelCoordinates) :
     solidTorusDiffeo p q (Quotient.mk'' x) =
-      (discDiffeo ((Circle.exp (-(2 * Real.pi * q * x 2)) : ℂ) * planeOf x),
+      (discDiffeo ((Circle.exp (-(2 * Real.pi * q * x 2)) : ℂ) * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x),
         Circle.exp (2 * Real.pi * p * x 2)) := by
   have hp : (p : ℝ) ≠ 0 := by positivity
   change (discDiffeo (ScrewGroup.untwist (2 * Real.pi * q / p) (1 / p) x).1,
@@ -195,7 +195,7 @@ theorem solidTorusDiffeo_core (t : ℝ) :
     solidTorusDiffeo p q (Quotient.mk'' (fibreShift t)) =
       (discDiffeo 0, Circle.exp (2 * Real.pi * p * t)) := by
   rw [solidTorusDiffeo_mk]
-  have h0 : planeOf (fibreShift t) = 0 := by apply Complex.ext <;> simp
+  have h0 : DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf (fibreShift t) = 0 := by apply Complex.ext <;> simp
   simp [h0]
 
 theorem mk_fibreShift_eq_mk_fibreShift_iff (t s : ℝ) :
@@ -217,7 +217,7 @@ theorem mk_fibreShift_eq_mk_fibreShift_iff (t s : ℝ) :
     ring
 
 theorem mk_add_fibreShift_eq_mk_iff (hpq : IsCoprime (p : ℤ) q) {x : ModelCoordinates}
-    (hx : planeOf x ≠ 0) (s : ℝ) :
+    (hx : DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x ≠ 0) (s : ℝ) :
     (Quotient.mk'' (x + fibreShift s) : FibredSolidTorus p q) = Quotient.mk'' x ↔
       ∃ n : ℤ, s = n := by
   have hp : (p : ℝ) ≠ 0 := by positivity
@@ -229,8 +229,8 @@ theorem mk_add_fibreShift_eq_mk_iff (hpq : IsCoprime (p : ℤ) q) {x : ModelCoor
     have h2' : x 2 + 1 / p * γ.shift = x 2 + s := by
       rw [h2]
       simp
-    have hplane := congrArg planeOf hγ
-    rw [ScrewGroup.planeOf_smul, planeOf_add_fibreShift] at hplane
+    have hplane := congrArg DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf hγ
+    rw [ScrewGroup.planeOf_smul, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift] at hplane
     have hone : Circle.exp (2 * Real.pi * q / p * γ.shift) = 1 := by
       apply Subtype.ext
       have h := mul_right_cancel₀ hx (hplane.trans (one_mul _).symm)
@@ -250,8 +250,8 @@ theorem mk_add_fibreShift_eq_mk_iff (hpq : IsCoprime (p : ℤ) q) {x : ModelCoor
     linarith
   · rintro ⟨j, rfl⟩
     refine ⟨⟨p * j⟩, ?_⟩
-    apply modelCoordinates_ext
-    · rw [ScrewGroup.planeOf_smul, planeOf_add_fibreShift]
+    apply DifferentialGeometry.Topology.ThreeManifold.SolidTorus.modelCoordinates_ext
+    · rw [ScrewGroup.planeOf_smul, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift]
       rw [show 2 * Real.pi * q / p * (((p : ℤ) * j : ℤ) : ℝ) = ((q * j : ℤ) : ℝ) * (2 * Real.pi) by
         push_cast; field_simp, Circle.exp_int_mul_two_pi, Circle.coe_one, one_mul]
     · rw [ScrewGroup.smul_apply_two]
@@ -260,32 +260,32 @@ theorem mk_add_fibreShift_eq_mk_iff (hpq : IsCoprime (p : ℤ) q) {x : ModelCoor
       field_simp
 
 theorem screwHelix_int (z : ℂ) (n : ℤ) :
-    ofPlane ((Circle.exp (2 * Real.pi * q * n / p) : ℂ) * z) (n / p) =
-      (⟨n⟩ : FibredSolidTorusGroup p q) • ofPlane z 0 := by
-  apply modelCoordinates_ext
-  · rw [ScrewGroup.planeOf_smul, planeOf_ofPlane, planeOf_ofPlane]
+    DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((Circle.exp (2 * Real.pi * q * n / p) : ℂ) * z) (n / p) =
+      (⟨n⟩ : FibredSolidTorusGroup p q) • DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane z 0 := by
+  apply DifferentialGeometry.Topology.ThreeManifold.SolidTorus.modelCoordinates_ext
+  · rw [ScrewGroup.planeOf_smul, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_ofPlane, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_ofPlane]
     congr 3
     ring
   · rw [ScrewGroup.smul_apply_two]
-    simp only [ofPlane_apply_two]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane_apply_two]
     ring
 
 theorem solidTorusDiffeo_symm_apply (w : openUnitDisc) (s : ℝ) :
     (solidTorusDiffeo p q).symm (w, Circle.exp (2 * Real.pi * s)) =
-      Quotient.mk'' (ofPlane ((Circle.exp (2 * Real.pi * q * s / p) : ℂ) * discInv w) (s / p)) := by
+      Quotient.mk'' (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((Circle.exp (2 * Real.pi * q * s / p) : ℂ) * discInv w) (s / p)) := by
   have hp : (p : ℝ) ≠ 0 := by positivity
   have h : solidTorusDiffeo p q (Quotient.mk''
-      (ofPlane ((Circle.exp (2 * Real.pi * q * s / p) : ℂ) * discInv w) (s / p))) =
+      (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((Circle.exp (2 * Real.pi * q * s / p) : ℂ) * discInv w) (s / p))) =
       (w, Circle.exp (2 * Real.pi * s)) := by
-    rw [solidTorusDiffeo_mk, planeOf_ofPlane, ofPlane_apply_two,
+    rw [solidTorusDiffeo_mk, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_ofPlane, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane_apply_two,
       show 2 * Real.pi * q * (s / p) = 2 * Real.pi * q * s / p by ring,
-      circleExp_neg_mul_circleExp, ← discDiffeo_symm_apply, Diffeomorph.apply_symm_apply,
+      DifferentialGeometry.Topology.ThreeManifold.SolidTorus.circleExp_neg_mul_circleExp, ← discDiffeo_symm_apply, Diffeomorph.apply_symm_apply,
       show 2 * Real.pi * p * (s / p) = 2 * Real.pi * s by field_simp]
   rw [← h, Diffeomorph.symm_apply_apply]
 
 def coneSolidTorusMetric (m : ConnectionModel) :
     SmoothRiemannianMetric (𝓘(ℝ, ℂ).prod (𝓡 1)) (openUnitDisc × Circle) :=
-  Diffeomorph.pullbackMetricCross (fibredSolidTorusMetric m p q) (solidTorusDiffeo p q).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (fibredSolidTorusMetric m p q) (solidTorusDiffeo p q).symm
 
 theorem coneSolidTorusAtlas (m : ConnectionModel) :
     HasThurstonAtlas (coneSolidTorusMetric p q m) m.thurston :=

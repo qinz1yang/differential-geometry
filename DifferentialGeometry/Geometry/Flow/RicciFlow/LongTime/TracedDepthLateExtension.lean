@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Scalar
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,15 +13,14 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.hanchor0_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -53,7 +51,7 @@ theorem RetainedCoreHistory.hanchor0_late
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / ((G n).flow.scalar (t n) (y n)))
@@ -68,8 +66,8 @@ theorem RetainedCoreHistory.hanchor0_late
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - B / ((G n).flow.scalar (t n) (y n)) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ (T : ℝ)
@@ -84,7 +82,7 @@ theorem RetainedCoreHistory.hanchor0_late
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b))
@@ -146,7 +144,7 @@ theorem RetainedCoreHistory.hanchor0_late
 
 namespace ObservedHistory
 
-theorem hsurvive_of_extendAt_late
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hsurvive_of_extendAt_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -181,12 +179,12 @@ theorem hsurvive_of_extendAt_late
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -230,7 +228,7 @@ theorem hsurvive_of_extendAt_late
     linarith
   · nlinarith [hqR n]
 
-theorem hextend_of_extendAt_late
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hextend_of_extendAt_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -265,18 +263,18 @@ theorem hextend_of_extendAt_late
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
     (hys : ∀ n, HEq (ys n) (y n)) (hRn : ∀ n, R n = (G n).flow.scalar (t n) (y n)) :
     ∀ σ : ℕ → ℕ, StrictMono σ → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
-    (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable Hs ts ys R σ T) →
+    (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable Hs ts ys R σ T) →
     (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
     ∀ x ∈ riemannianBallOf ((Hs (σ i)).stageMetric
         ((Hs (σ i)).activeStage (ts (σ i))) (ts (σ i))) (ys (σ i))
@@ -291,16 +289,16 @@ theorem hextend_of_extendAt_late
         (Bt.point ((Hs (σ i)).activeStage w) le_rfl
           ((Hs (σ i)).activeStage_mono hwt)) ≤
         M * R (σ i)) →
-    DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
+    EventData.ObservedHistory.DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
   subst hHs
   obtain rfl := eq_of_heq hts'
   have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
   subst hRfun
   intro σ hσ Tstar M hT hM hext hanc
-  exact depthExtendable_add_of_windowAnchorBound_late hphi recordsF ha₀ hHI hend hGi hcan hδF
+  exact LongTime.Local.depthExtendable_add_of_windowAnchorBound_late hphi recordsF ha₀ hHI hend hGi hcan hδF
     hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt hσ hT hM ys hys hext hanc
 
-theorem exists_subseq_htraced_extendAt_late
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_subseq_htraced_extendAt_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -335,7 +333,7 @@ theorem exists_subseq_htraced_extendAt_late
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
@@ -344,7 +342,7 @@ theorem exists_subseq_htraced_extendAt_late
       ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n))
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -352,7 +350,7 @@ theorem exists_subseq_htraced_extendAt_late
     {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hseed : ∀ᶠ n in atTop,
         ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((Hs n).stageAt (ts n)).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hs n).stageAt (ts n)).Carrier
             ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
             (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
               (r₀ / Real.sqrt (R n))))
@@ -368,7 +366,7 @@ theorem exists_subseq_htraced_extendAt_late
           (Hs n).isParabolicallyRmControlledBall v
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'')
     {ε : ℝ} (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) {C1s C2s Cs : ℝ}
@@ -404,7 +402,7 @@ theorem exists_subseq_htraced_extendAt_late
             ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
+    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → EventData.ObservedHistory.DepthExtendable Hs ts ys R σ T := by
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact ((add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le
@@ -417,21 +415,21 @@ theorem exists_subseq_htraced_extendAt_late
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
     exact mul_le_mul_of_nonneg_left (hqR n).le (by norm_num : (0 : ℝ) ≤ 2)
-  refine exists_subseq_forall_depthExtendable Hs ts ys R hR hRlim (Cst := Ctime) ?_ ?_ ?_
+  refine EventData.ObservedHistory.exists_subseq_forall_depthExtendable Hs ts ys R hR hRlim (Cst := Ctime) ?_ ?_ ?_
     hr₀ hw hseed hκ ρnc hradii hkappa hphi ?_
     hε hεX hεN hqs hwit (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
     ?_ hbcad
-  · exact hsurvive_of_extendAt_late (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
+  · exact EventData.ObservedHistory.hsurvive_of_extendAt_late (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
       (s := s) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records) (G := G) (y := y)
       hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
       hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn
-  · exact hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn
-  · exact hextend_of_extendAt_late (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
+  · exact EventData.ObservedHistory.hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn
+  · exact EventData.ObservedHistory.hextend_of_extendAt_late (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
       (s := s) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records) (G := G) (y := y)
       hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
       hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn
-  · exact hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts'
-  · exact hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
+  · exact EventData.ObservedHistory.hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts'
+  · exact EventData.ObservedHistory.hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
 
 end ObservedHistory
 

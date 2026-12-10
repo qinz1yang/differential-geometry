@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
 def loopCertificate : DecompositionCertificate
-    (NoCuts.carrier standardThreeSphereLift.{0})
-    (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0})) :=
+    (Geometrization.carrier standardThreeSphereLift.{0})
+    (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{0})) :=
   ofLayers loopVertexLayer loopEdgeLayer loopCircleRegionData loopPortLayer loopSeamLayer
     loopFaceLayer loopHandleEndLayer loopRimChartLayer loopArcLayer loopCoverLayer loopVerticalLayer
     loopRimRegionLayer loopProtectionLayer
@@ -25,16 +25,16 @@ theorem loopCertificate_rimProduct : loopCertificate.RimProduct := by
   exact standardLoopBallHandleCycle_rimProduct ⟨0,standardLoopBallHandleCycle.len_pos⟩ b
 
 def loopStrongCertificate : StrongCertificate
-    (NoCuts.carrier standardThreeSphereLift.{0})
-    (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0})) :=
+    (Geometrization.carrier standardThreeSphereLift.{0})
+    (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{0})) :=
   ⟨loopCertificate,loopCertificate_rimProduct⟩
 
 def loopStrongClosedCertificate :
-    StrongClosedCertificate (NoCuts.carrier standardThreeSphereLift.{0}) :=
+    StrongClosedCertificate (Geometrization.carrier standardThreeSphereLift.{0}) :=
   loopStrongCertificate.toClosed
 
 def loopClosedCertificate :
-    ClosedDecompositionCertificate (NoCuts.carrier standardThreeSphereLift.{0}) :=
+    ClosedDecompositionCertificate (Geometrization.carrier standardThreeSphereLift.{0}) :=
   loopStrongClosedCertificate.toClosedCertificate
 
 theorem loopCertificate_counts :

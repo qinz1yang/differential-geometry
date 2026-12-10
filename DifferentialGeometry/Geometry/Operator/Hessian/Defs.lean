@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Ch
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -22,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 variable (I) in
 abbrev pointwiseBilin :=
@@ -34,24 +32,24 @@ def IsPointwiseSymm (B : pointwiseBilin (M := M) I) : Prop :=
 def frobeniusSqFun (B : pointwiseBilin (M := M) I) (x : M) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
-      (B x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j))^2
+      (B x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j))^2
 
 def traceFun (B : pointwiseBilin (M := M) I) (x : M) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E),
-    B x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+    B x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
 
 def chartIteratedPartialDeriv
     (α : M) (f : M → ℝ) (i j : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
-  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) y
+  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) y
 
 def chartHessianTensor (g : SmoothRiemannianMetric I M)
     (α : M) (f : M → ℝ) (i j : Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
   chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x) -
     ∑ k : Fin (Module.finrank ℝ E),
-      chartChristoffel (I := I) g α i j k (extChartAt I α x) *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x)
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x)
 
 def hessFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
     pointwiseBilin (M := M) I :=
@@ -59,14 +57,14 @@ def hessFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
     (fun v w =>
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) i *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) j *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) i *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) j *
             chartHessianTensor (I := I) g x f i j x)
     (fun v₁ v₂ w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) =
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₁ +
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₂ := map_add _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₁ +
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₂ := map_add _ _ _
       rw [hrepr]
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl ?_
@@ -78,8 +76,8 @@ def hessFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
       ring)
     (fun c v w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (c • v) =
-          c • (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v := map_smul _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (c • v) =
+          c • (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v := map_smul _ _ _
       rw [hrepr]
       simp only [smul_eq_mul, Finsupp.coe_smul, Pi.smul_apply]
       rw [Finset.mul_sum]
@@ -91,9 +89,9 @@ def hessFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
       ring)
     (fun v w₁ w₂ => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (w₁ + w₂) =
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w₁ +
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w₂ := map_add _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (w₁ + w₂) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w₁ +
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w₂ := map_add _ _ _
       rw [hrepr]
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl ?_
@@ -105,8 +103,8 @@ def hessFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
       ring)
     (fun c v w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (c • w) =
-          c • (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w := map_smul _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (c • w) =
+          c • (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w := map_smul _ _ _
       rw [hrepr]
       simp only [smul_eq_mul, Finsupp.coe_smul, Pi.smul_apply]
       rw [Finset.mul_sum]

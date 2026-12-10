@@ -11,13 +11,13 @@ noncomputable section
 open Set Function Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,13 +29,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 abbrev gUnitTangentSphere (g : SmoothRiemannianMetric I M) (x : M) :=
   {u : TangentSpace I x // g.inner x u u = 1}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def cutRadiusSet [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -45,8 +45,8 @@ def cutRadiusSet [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   {a | ∃ r : ℝ, 0 ≤ r ∧ a = ENNReal.ofReal r ∧
     r • (u : TangentSpace I x) ∈ SegmentDom (I := I) g hEnorm x}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def cutTime [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -55,8 +55,8 @@ def cutTime [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     (u : gUnitTangentSphere (I := I) g x) : ℝ≥0∞ :=
   sSup (cutRadiusSet (I := I) g hEnorm x u)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -121,15 +121,15 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   have hγw_cont : Continuous γw :=
     intrinsicGeodesic_continuous (I := I) g hEnorm x z
   have hγw_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γw :=
-    isGeodesic_contMDiff (I := I) g hγw_geo hγw_cont
+    Exponential.isGeodesic_contMDiff (I := I) g hγw_geo hγw_cont
   have hγv_unit (t : ℝ) :
       g.inner (γv t) (mfderiv 𝓘(ℝ, ℝ) I γv t 1)
         (mfderiv 𝓘(ℝ, ℝ) I γv t 1) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t).trans hu_unit
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t).trans hu_unit
   have hγw_unit (t : ℝ) :
       g.inner (γw t) (mfderiv 𝓘(ℝ, ℝ) I γw t 1)
         (mfderiv 𝓘(ℝ, ℝ) I γw t 1) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t).trans hz_unit
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t).trans hz_unit
   have hγvL : γv L = expMapIntrinsic (I := I) g hEnorm x v :=
     (intrinsicGeodesic_smul (I := I) g hEnorm x u L).symm.trans
       (congrArg (expMapIntrinsic (I := I) g hEnorm x) hLu)
@@ -143,14 +143,14 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   have hσ_cont : Continuous σ :=
     intrinsicGeodesic_continuous (I := I) g hEnorm (γv L) a
   have hσ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ σ :=
-    isGeodesic_contMDiff (I := I) g hσ_geo hσ_cont
+    Exponential.isGeodesic_contMDiff (I := I) g hσ_geo hσ_cont
   have ha_unit : g.inner (γv L) a a = 1 := hγv_unit L
   have hσ_unit (t : ℝ) :
       g.inner (σ t) (mfderiv 𝓘(ℝ, ℝ) I σ t 1)
         (mfderiv 𝓘(ℝ, ℝ) I σ t 1) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t).trans ha_unit
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t).trans ha_unit
   have hcontv : (fun s => γv (s + L)) = σ :=
-    intrinsicGeodesic_continuation (I := I) g hEnorm x u L
+    Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x u L
   have hcvscale : (c * L) • u = c • v :=
     (mul_smul c L u).trans (congrArg (fun b : TangentSpace I x => c • b) hLu)
   have hσell : σ ell = expMapIntrinsic (I := I) g hEnorm x (c • v) :=
@@ -163,10 +163,10 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
       ENNReal.ofReal (c * L) := by
     have hreal : c * L = (riemannianEDist I x
         (expMapIntrinsic (I := I) g hEnorm x (c • v))).toReal :=
-      (sqrt_gInner_smul_self (I := I) g x hc0.le v).symm.trans
+      (Exponential.sqrt_gInner_smul_self (I := I) g x hc0.le v).symm.trans
         ((mem_segmentDom (I := I)).mp hcv)
     exact (ENNReal.ofReal_toReal
-      (riemannianEDist_ne_top (I := I) x
+      (Exponential.riemannianEDist_ne_top (I := I) x
         (expMapIntrinsic (I := I) g hEnorm x (c • v)))).symm.trans
       (congrArg ENNReal.ofReal hreal.symm)
   have hγw0 : γw 0 = x := intrinsicGeodesic_zero (I := I) g hEnorm x z
@@ -180,7 +180,7 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
       (hdistc.trans (congrArg ENNReal.ofReal hLell.symm))
   have hmatch : mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ) =
       mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) :=
-    broken_minimizer_velocity_match (I := I) g hEnorm hLpos hell
+    Exponential.broken_minimizer_velocity_match (I := I) g hEnorm hLpos hell
       (hγw_geo.isGeodesicOn (Icc 0 L))
       (hσ_geo.isGeodesicOn (Icc 0 ell)) hγw_smooth hσ_smooth
       (fun t _ => hγw_unit t) (fun t _ => hσ_unit t) hjunc hmin
@@ -189,7 +189,7 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   have hvel : (mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I γv L (1 : ℝ) : E) :=
     hmatch.trans hσvel
-  have hcontw := intrinsicGeodesic_continuation (I := I) g hEnorm x z L
+  have hcontw := Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x z L
   have hfoot : γw L = γv L := hγwL.trans (heq.symm.trans hγvL.symm)
   have hcontw' : (fun s => γw (s + L)) = σ :=
     hcontw.trans (congrArg₂
@@ -212,8 +212,8 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
     _ = L • z := congrArg (fun y : E => L • y) huz.symm
     _ = w := hLz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -238,11 +238,11 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
   have hF_cont : Continuous F := by
     dsimp only [F]
     exact (expMapIntrinsic_continuous (I := I) g hEnorm x).comp hcoec
-  have hv_no_conj : ¬ IsConjVec (I := I) g hEnorm x (L v) := by
+  have hv_no_conj : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x (L v) := by
     simpa only [L, tangentSpaceModelContinuousLinearEquiv_apply] using
       segmentInt_no_conj (I := I) g hEnorm hv
   obtain ⟨B, hv_source⟩ :=
-    branch_of_not_conj (I := I) g hEnorm hv_no_conj
+    Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hv_no_conj
   let source : Set E := φ ⁻¹' B.hom.source
   have hsource_open : IsOpen source := B.hom.open_source.preimage hφ_cont
   have hv_source' : (v : E) ∈ source := by
@@ -252,13 +252,13 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
   let R : ℝ := Real.sqrt (g.inner x v v) + 1
   let K : Set E :=
     ({w : E | (show TangentSpace I x from w) ∈ SegmentDom (I := I) g hEnorm x} ∩
-      closedGBall (I := I) g x R) ∩ sourceᶜ
+      Segment.Polar.closedGBall (I := I) g x R) ∩ sourceᶜ
   have hseg_closed : IsClosed
       {w : E | (show TangentSpace I x from w) ∈ SegmentDom (I := I) g hEnorm x} :=
     (isClosed_segmentDom (I := I) g hEnorm x).preimage hcoec
   have hK_compact : IsCompact K := by
-    refine (isCompact_closedGBall (I := I) g x R).of_isClosed_subset
-      ((hseg_closed.inter (isClosed_closedGBall (I := I) g x R)).inter
+    refine (Segment.Polar.isCompact_closedGBall (I := I) g x R).of_isClosed_subset
+      ((hseg_closed.inter (Segment.Polar.isClosed_closedGBall (I := I) g x R)).inter
         hsource_open.isClosed_compl) ?_
     intro w hw
     exact hw.1.2
@@ -273,11 +273,11 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
     exact hvwE ▸ hv_source'
   have hdist_cont : Continuous (fun q : M => (riemannianEDist I x q).toReal) := by
     have hbase : Continuous (fun q : M => riemannianEDist I q x) :=
-      continuous_riemannianEDist_to (I := I) x
+      Exponential.continuous_riemannianEDist_to (I := I) x
     have hedist : Continuous (fun q : M => riemannianEDist I x q) :=
       hbase.congr fun q => Manifold.riemannianEDist_comm
     exact ENNReal.continuousOn_toReal.comp_continuous hedist
-      (fun q => riemannianEDist_ne_top (I := I) x q)
+      (fun q => Exponential.riemannianEDist_ne_top (I := I) x q)
   let target : Set M :=
     (B.hom.target ∩ (F '' K)ᶜ) ∩
       {q : M | (riemannianEDist I x q).toReal < R}
@@ -307,11 +307,11 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
   refine ⟨U, hU_open, hvU, ?_⟩
   intro w hwU
   obtain ⟨m, hm_exp, hm_len⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing
+    Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
       (I := I) g hEnorm x (F w)
   have hmD : m ∈ SegmentDom (I := I) g hEnorm x :=
     (mem_segmentDom (I := I)).mpr (by rw [hm_exp]; exact hm_len)
-  have hm_ball : (m : E) ∈ closedGBall (I := I) g x R := by
+  have hm_ball : (m : E) ∈ Segment.Polar.closedGBall (I := I) g x R := by
     change Real.sqrt (g.inner x m m) ≤ R
     rw [hm_len]
     exact le_of_lt hwU.2.2
@@ -342,8 +342,8 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
     simpa only [φ] using hcoord
   simpa only [hwm] using hmD
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
@@ -354,8 +354,8 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     g.inner x (u : TangentSpace I x) u = 1 :=
   u.property
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem ofReal_le_cutTime_of_smul_mem_segmentDom
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -367,8 +367,8 @@ theorem ofReal_le_cutTime_of_smul_mem_segmentDom
     ENNReal.ofReal r ≤ cutTime (I := I) g hEnorm x u := by
   exact le_sSup ⟨r, hr, rfl, hseg⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem smul_mem_segmentDom_of_le
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -391,8 +391,8 @@ theorem smul_mem_segmentDom_of_le
     have hscaled := segmentDom_smul (I := I) g hEnorm hrseg hratio0 hratio1
     simpa only [smul_smul, div_mul_cancel₀ s hr0] using hscaled
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem smul_mem_segmentDom_iff_forall_le
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -410,8 +410,8 @@ theorem smul_mem_segmentDom_iff_forall_le
   · intro h
     exact h r hr le_rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem ofReal_lt_cutTime_iff_smul_mem_segInt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -446,8 +446,8 @@ theorem ofReal_lt_cutTime_iff_smul_mem_segInt
       r = 1 * r := (one_mul r).symm
       _ < c * r := mul_lt_mul_of_pos_right hc hr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_pos_le_cutTime [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -456,21 +456,21 @@ theorem exists_uniform_pos_le_cutTime [PseudoEMetricSpace M]
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ u : gUnitTangentSphere (I := I) g x,
       ENNReal.ofReal ρ ≤ cutTime (I := I) g hEnorm x u := by
   obtain ⟨ρ0, hρ0, hsmall⟩ :=
-    radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
+    Exponential.radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
   refine ⟨ρ0 / 2, half_pos hρ0, fun u => ?_⟩
   have hρ : 0 < ρ0 / 2 := half_pos hρ0
   have hseg : (ρ0 / 2) • (u : TangentSpace I x) ∈
       SegmentDom (I := I) g hEnorm x := by
     rw [mem_segmentDom,
-      sqrt_gInner_smul_self (I := I) g x hρ.le (u : TangentSpace I x),
+      Exponential.sqrt_gInner_smul_self (I := I) g x hρ.le (u : TangentSpace I x),
       u.property, Real.sqrt_one, mul_one,
       hsmall u.property hρ.le (by linarith),
       ENNReal.toReal_ofReal hρ.le]
   exact ofReal_le_cutTime_of_smul_mem_segmentDom
     (I := I) g hEnorm x u hρ.le hseg
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem cutTime_pos [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -481,8 +481,8 @@ theorem cutTime_pos [PseudoEMetricSpace M]
   obtain ⟨ρ, hρ, hle⟩ := exists_uniform_pos_le_cutTime (I := I) g hEnorm x
   exact (ENNReal.ofReal_pos.mpr hρ).trans_le (hle u)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem isOpen_segInt [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -511,8 +511,8 @@ theorem isOpen_segInt [ConnectedSpace M] [PseudoEMetricSpace M]
   · exact hU_open.preimage (continuous_const_smul d)
   · exact hdvU
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem isOpen_cutTime_superlevel_of_isOpen_segInt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -534,8 +534,8 @@ theorem isOpen_cutTime_superlevel_of_isOpen_segInt
   exact hOpen.preimage
     (continuous_const_smul r |>.comp continuous_subtype_val)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem cutTime_lowerSemicontinuous [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
@@ -562,6 +562,6 @@ theorem cutTime_lowerSemicontinuous [ConnectedSpace M]
   exact isOpen_cutTime_superlevel_of_isOpen_segInt
     (I := I) g hEnorm x (isOpen_segInt (I := I) g hEnorm x) hapos
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

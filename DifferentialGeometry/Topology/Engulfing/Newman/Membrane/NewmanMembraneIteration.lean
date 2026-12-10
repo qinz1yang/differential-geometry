@@ -17,25 +17,25 @@ variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace M]
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
-theorem simplicialRefines.old_face_subset_skeleton {P K : SimplicialComplex ℝ E}
-    (href : simplicialRefines P K) (hspace : P.space = K.space)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.old_face_subset_skeleton {P K : SimplicialComplex ℝ E}
+    (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K) (hspace : P.space = K.space)
     {t : Finset E} (ht : t ∈ K.faces) {q : ℕ} (htcard : t.card ≤ q + 1) :
-    convexHull ℝ (t : Set E) ⊆ (skeleton P q).space := by
+    convexHull ℝ (t : Set E) ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton P q).space := by
   classical
   intro x hx
   have hxP : x ∈ P.space := hspace.symm ▸ K.convexHull_subset_space ht hx
-  have hxR : x ∈ (vertexRestriction P (convexHull ℝ (t : Set E))).space := by
+  have hxR : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction P (convexHull ℝ (t : Set E))).space := by
     rw [href.vertexRestriction_space ht]
     exact ⟨hxP, hx⟩
   obtain ⟨u, hu, hxu⟩ := SimplicialComplex.mem_space_iff.mp hxR
   have hcard := (P.indep hu.1).card_le_card_of_subset_affineSpan
     (fun y hy => convexHull_subset_affineSpan _ (hu.2 hy))
-  exact (skeleton P q).convexHull_subset_space ⟨hu.1, hcard.trans htcard⟩ hxu
+  exact (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton P q).convexHull_subset_space ⟨hu.1, hcard.trans htcard⟩ hxu
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
-theorem simplicialRefines.old_skeleton_subset {P K : SimplicialComplex ℝ E}
-    (href : simplicialRefines P K) (hspace : P.space = K.space) (q : ℕ) :
-    (skeleton K q).space ⊆ (skeleton P q).space := by
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.old_skeleton_subset {P K : SimplicialComplex ℝ E}
+    (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K) (hspace : P.space = K.space) (q : ℕ) :
+    (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton P q).space := by
   classical
   intro x hx
   obtain ⟨t, ht, hxt⟩ := SimplicialComplex.mem_space_iff.mp hx
@@ -60,16 +60,16 @@ theorem remaining_lift_subcomplex (D : NewmanPreparedMembrane P s) :
     ⟨t, D.remaining_subcomplex ht, rfl⟩
 
 theorem covered_subset_skeleton (D : NewmanPreparedMembrane P s) :
-    D.covered ⊆ (skeleton D.source p).space := by
+    D.covered ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D.source p).space := by
   rintro x (hx | hx)
   · have hxR : x ∈ (coneBaseComplex D.remaining).space := by
       simpa only [coneBaseComplex_space] using hx
     obtain ⟨t, ht, hxt⟩ := SimplicialComplex.mem_space_iff.mp hxR
     have hdim : ∀ t ∈ (coneBaseComplex D.remaining).faces, t.card ≤ p + 1 :=
       coneBaseComplex_face_card_le D.remaining (fun t ht => P.target_dimension t ht.1)
-    exact (skeleton D.source p).convexHull_subset_space
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D.source p).convexHull_subset_space
       ⟨D.remaining_lift_subcomplex ht, hdim t ht⟩ hxt
-  · have hroof : D.roof = simplexRoof (coneVertexSet D.vertices)
+  · have hroof : D.roof = DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof (coneVertexSet D.vertices)
         ((coneSplit (Fin.last (q + 1))).right.image (coneVertices D.vertices)) := by
       rw [coneVertexSet, simplexRoof_image_vertices _
         (coneVertices_independent D.vertices D.independent)]
@@ -83,36 +83,36 @@ theorem covered_subset_skeleton (D : NewmanPreparedMembrane P s) :
     exact hc.trans (Nat.add_le_add_right D.index_le 2)
 
 theorem covered_subcomplex (D : NewmanPreparedMembrane P s) :
-    isSubcomplexSpace D.source D.covered := by
-  have hR : isSubcomplexSpace D.source (coneInclusion '' D.remaining.space) := by
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace D.source D.covered := by
+  have hR : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace D.source (coneInclusion '' D.remaining.space) := by
     simpa only [coneBaseComplex_space] using
-      isSubcomplexSpace.of_faces_subset D.remaining_lift_subcomplex
+      DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.of_faces_subset D.remaining_lift_subcomplex
   apply hR.union
-  have hroof : D.roof = simplexRoof (coneVertexSet D.vertices)
+  have hroof : D.roof = DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof (coneVertexSet D.vertices)
       ((coneSplit (Fin.last (q + 1))).right.image (coneVertices D.vertices)) := by
     rw [coneVertexSet, simplexRoof_image_vertices _
       (coneVertices_independent D.vertices D.independent)]
     rfl
   rw [hroof]
-  apply isSubcomplexSpace.iUnion
+  apply DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.iUnion
   intro i
   by_cases hi : i ∈ (coneSplit (Fin.last (q + 1))).right.image (coneVertices D.vertices)
-  · simpa only [hi, iUnion_true] using isSubcomplexSpace.subface
+  · simpa only [hi, iUnion_true] using DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.subface
       (coneAttachmentComplex_cone_face P.source D.vertices D.independent D.source_face)
       (Finset.erase_subset i _)
-  · simpa only [hi, iUnion_false] using isSubcomplexSpace.empty D.source
+  · simpa only [hi, iUnion_false] using DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.empty D.source
 
 theorem membrane_subcomplex (D : NewmanPreparedMembrane P s) :
-    isSubcomplexSpace D.source D.membrane := by
-  have hR : isSubcomplexSpace D.source (coneInclusion '' D.remaining.space) := by
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace D.source D.membrane := by
+  have hR : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace D.source (coneInclusion '' D.remaining.space) := by
     simpa only [coneBaseComplex_space] using
-      isSubcomplexSpace.of_faces_subset D.remaining_lift_subcomplex
+      DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.of_faces_subset D.remaining_lift_subcomplex
   apply hR.union
-  simpa only [convexHull_coneVertexSet] using isSubcomplexSpace.face
+  simpa only [convexHull_coneVertexSet] using DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.face
     (coneAttachmentComplex_cone_face P.source D.vertices D.independent D.source_face)
 
 theorem refined_face_support (D : NewmanPreparedMembrane P s)
-    {K : SimplicialComplex ℝ (ConeSpace E)} (href : simplicialRefines K D.source)
+    {K : SimplicialComplex ℝ (ConeSpace E)} (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines K D.source)
     {V : Finset (ConeSpace E)} (hV : V ∈ K.faces)
     (hmem : convexHull ℝ (V : Set (ConeSpace E)) ⊆ D.membrane) :
     convexHull ℝ (V : Set (ConeSpace E)) ⊆ D.covered ∨
@@ -129,12 +129,12 @@ theorem refined_face_support (D : NewmanPreparedMembrane P s)
     exact hc.trans (Finset.card_image_le.trans (by simp))
 
 theorem original_target_subset_skeletalCovered (D : NewmanPreparedMembrane P s)
-    {K : SimplicialComplex ℝ (ConeSpace E)} (href : simplicialRefines K D.source)
+    {K : SimplicialComplex ℝ (ConeSpace E)} (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines K D.source)
     (hspace : K.space = D.source.space) :
     coneInclusion '' P.target.space ⊆ skeletalCovered K D.covered D.membrane q := by
   rintro _ ⟨x, hx, rfl⟩
   have htarget := D.original_target_subset (mem_image_of_mem coneInclusion hx)
-  rw [← erasePrincipalSimplex_space_union P.target s D.principal] at hx
+  rw [← DifferentialGeometry.Topology.SimplicialComplex.Expansion.erasePrincipalSimplex_space_union P.target s D.principal] at hx
   rcases hx with hx | hx
   · exact Or.inl (Or.inl (mem_image_of_mem _ hx))
   · refine Or.inr ⟨htarget, ?_⟩
@@ -155,15 +155,15 @@ theorem original_target_subset_skeletalCovered (D : NewmanPreparedMembrane P s)
 
 theorem conclusion_of_skeletal_expansion (D : NewmanPreparedMembrane P s)
     (K J : SimplicialComplex ℝ (ConeSpace E)) (hK : K.faces.Finite)
-    (href : simplicialRefines K D.source) (hspace : K.space = D.source.space)
+    (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines K D.source) (hspace : K.space = D.source.space)
     (hJspace : J.space = (coneBaseComplex P.fixed).space)
     (F : C(K.space, M)) (hF : ∀ x, F x = D.map ⟨x.1, hspace ▸ x.2⟩)
     (Good : C(K.space, M) → Prop) (hGood : Good F)
-    (hexp : FiniteSimplexExpansionIn K D.covered D.membrane)
+    (hexp : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K D.covered D.membrane)
     (hstep : mapSkeletalSimplexStep K J P.obstacle P.openSet Good D.covered D.membrane p q)
     {ε : ℝ} (hε : 0 < ε) : P.conclusion ε := by
   have hmemK : D.membrane ⊆ K.space := fun x hx => hspace.symm ▸ D.membrane_subset_source hx
-  have hAdim : D.covered ⊆ (skeleton K p).space :=
+  have hAdim : D.covered ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space :=
     D.covered_subset_skeleton.trans (href.old_skeleton_subset hspace p)
   have hbound : ∀ V ∈ K.faces, convexHull ℝ (V : Set (ConeSpace E)) ⊆ D.membrane →
       convexHull ℝ (V : Set (ConeSpace E)) ⊆ D.covered ∨ V.card ≤ q + 2 := by
@@ -200,17 +200,17 @@ structure AssignedRefinement (D : NewmanPreparedMembrane P s) where
   source : SimplicialComplex ℝ (ConeSpace E)
   fixed : SimplicialComplex ℝ (ConeSpace E)
   finite : source.faces.Finite
-  refines : simplicialRefines source D.source
+  refines : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines source D.source
   dimension : ∀ t ∈ source.faces, t.card ≤ p + 2
   fixed_faces : fixed.faces ⊆ source.faces
   fixed_space : fixed.space = (coneBaseComplex P.fixed).space
-  fixed_refines : simplicialRefines fixed (coneBaseComplex P.fixed)
+  fixed_refines : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines fixed (coneBaseComplex P.fixed)
   space : source.space = D.source.space
   map : C(source.space, M)
   map_eq : ∀ x, map x = D.map ⟨x.1, space ▸ x.2⟩
   charts : source.faces → AdaptedPiecewiseLinearChart source fixed map P.obstacle n p
   assigned : facesInAssignedCharts source (fun t => (charts t).toBufferedChart) map
-  expansion : FiniteSimplexExpansionIn source D.covered D.membrane
+  expansion : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn source D.covered D.membrane
 
 theorem exists_assignedRefinement (D : NewmanPreparedMembrane P s) :
     Nonempty D.AssignedRefinement := by

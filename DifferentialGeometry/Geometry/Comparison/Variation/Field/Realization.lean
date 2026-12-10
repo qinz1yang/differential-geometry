@@ -11,14 +11,11 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -37,7 +34,7 @@ theorem exists_var_fix_ends
           TangentBundle I M)))
     (hVa : V a = 0) (hVb : V b = 0) :
     ∃ f : Real → Real → M,
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t, f 0 t = gamma t) ∧
       (∀ t ∈ uIcc a b,
         (mfderiv 𝓘(Real, Real) I (fun u => f u t) 0 1 : E) = V t) ∧
@@ -58,7 +55,7 @@ theorem exists_var_fix_ends
         (E := (TangentSpace I : M → Type _)) (gamma t) (W t) :
           TangentBundle I M)) t
     intro t
-    exact DifferentialGeometry.Geometry.Riemannian.Variation.ContMDiffAt.smul_tangentBundleAlong
+    exact DifferentialGeometry.Geometry.Comparison.Variation.ContMDiffAt.smul_tangentBundleAlong
       (gamma := gamma) (a := fun t : Real => chi t) (V := V) (t := t) (n := (8 : WithTop ℕ∞))
       (chi.contDiff.contMDiff.contMDiffAt.of_le
         (by norm_num : (8 : WithTop ℕ∞) ≤ ∞)) (hV.contMDiffAt)
@@ -77,7 +74,7 @@ theorem exists_var_fix_ends
     DifferentialGeometry.Topology.Manifold.exists_homotopy_with_prescribed_initial_velocity
       (g := g) (n := (8 : ℕ∞)) hW hWc
   let f : Real → Real → M := fun s t => F (s, t)
-  have hf : IsSmoothVariation (I := I) f := by
+  have hf : Coordinates.IsSmoothVariation (I := I) f := by
     change ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : Nat) F
     exact hF
   refine ⟨f, hf, ?_, ?_, ?_, ?_⟩
@@ -128,7 +125,7 @@ theorem exists_var_fix_ends
       rw [hVb, smul_zero]
     simpa only [f] using hstat b hWb u
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

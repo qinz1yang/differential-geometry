@@ -13,10 +13,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EuclideanMorrey
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
+
+
+
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -886,10 +886,10 @@ lemma smooth_norm_average_le
           ((volume (Metric.ball x₀ R)).toReal) ^ (-(1 / p)) := by
         rw [h_rpow_collapse]
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
 end
 
 noncomputable section
@@ -897,10 +897,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EuclideanMorrey
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
+
+
+
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -1457,7 +1457,7 @@ theorem smooth_morrey_sup_bound_uniform
     linarith
   linarith
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey

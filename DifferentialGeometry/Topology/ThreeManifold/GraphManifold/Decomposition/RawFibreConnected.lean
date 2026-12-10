@@ -126,15 +126,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
-  (G : RawGraphPresentation (NoCuts.carrier M))
+  (G : RawGraphPresentation (Geometrization.carrier M))
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
   (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
 variable (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -227,4 +227,4 @@ theorem fibreRetainedQuotient_connected :
   let e := G.fibreRetainedQuotientHomeomorph φ h3 hI K ι hι hrange
   exact e.symm.surjective.connectedSpace e.symm.continuous
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 noncomputable section
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -38,7 +38,7 @@ theorem riemannianVolumeMeasure_image_eq_of_injOn_local_isometry
     {S : Set M} (hS : MeasurableSet S) (hSU : S ⊆ U) :
     riemannianVolumeMeasure I M g S = riemannianVolumeMeasure J N h (f '' S) := by
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let fU : U → N := fun x => f x
   have hfU : IsLocalDiffeomorph I J ∞ fU := isLocalDiffeomorph_restrict_open U hf
   have hinjU : Function.Injective fU := fun x y hxy =>

@@ -21,8 +21,8 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem exp_ray_edist_le
     (g : SmoothRiemannianMetric I M) (c : ℝ → M) (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c)
@@ -69,8 +69,8 @@ private theorem ray_limit_mem_of_complete {X Y : Type*} [EMetricSpace X]
     hlim.comp (Filter.tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
   exact ⟨q, tendsto_nhds_unique hval hlimit⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_riemannianMetricComplete_restrictOpen_of_escaping_ray (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (c : ℝ → U)
     (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {p : M} (hp : p ∉ U)

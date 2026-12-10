@@ -27,7 +27,7 @@ theorem roundSphereTwo_metricScalarAt (x : SphereTwo) :
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 2) x) = 2 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2
     simp
-  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (I := 𝓡 2) sphereMetric x
   rw [hdim] at hb
   obtain ⟨b, hb⟩ := hb

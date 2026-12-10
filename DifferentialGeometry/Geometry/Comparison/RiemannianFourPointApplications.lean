@@ -34,12 +34,11 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped ContDiff
-open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,4 +63,4 @@ theorem fourPointComparison_of_sectional_lower_bound_on_compact_induced_ball
   rw [inducedMetricSpace_ball g o (8 * R)] at hy
   exact hsec y hy
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

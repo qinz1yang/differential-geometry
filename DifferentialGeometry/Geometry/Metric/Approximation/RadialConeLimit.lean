@@ -10,9 +10,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology NNReal
 
 universe u v
@@ -152,4 +152,4 @@ theorem PointedGHConverges.nonempty_radialConeData
   exact nonempty_radialConeData_of_pointed_approximations
     (fun i => Classical.choice (hf i)) hr hezero (fun i => H (β i))
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

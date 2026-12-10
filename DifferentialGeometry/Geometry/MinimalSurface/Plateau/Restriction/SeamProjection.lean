@@ -26,14 +26,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold ComplexConjugate
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.morrey_seam_projection_and_split
+theorem DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.morrey_seam_projection_and_split
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (QOriginal : ℂ → M) (hQ : SmoothDiskExtension (E := E) u QOriginal)
@@ -46,7 +46,7 @@ theorem DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.morrey
     let b : Fin (Module.finrank ℝ E) → ℂ := fun i => chartComplexGradient p QOriginal i (χ 0)
     let Q := chartGramBilin g p (QOriginal (χ 0))
     let proj := chartLeadingPlaneProjection g p (QOriginal (χ 0)) b
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     (proj.comp (fderiv ℝ
       (fun z => extChartAt 𝓘(ℝ, E) p (QOriginal (χ (conj z)))) 0)).IsInvertible ∧

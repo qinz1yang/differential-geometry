@@ -8,7 +8,6 @@ public section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -17,8 +16,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isMetricCompatible_iff_covariantDerivative_isMetricCompatible
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) :
@@ -41,8 +40,8 @@ theorem isMetricCompatible_iff_covariantDerivative_isMetricCompatible
     simpa only [mvfderiv, ContinuousLinearMap.comp_apply,
       NormedSpace.fromTangentSpace, tangentSpaceCastModel] using! h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isLeviCivita_iff_isLeviCivitaConnection
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) :

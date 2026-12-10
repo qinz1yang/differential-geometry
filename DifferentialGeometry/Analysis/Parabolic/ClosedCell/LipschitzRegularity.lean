@@ -12,15 +12,13 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn)
 
-local instance LipschitzRegularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance ClosedCell.LipschitzRegularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -36,11 +34,11 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
+attribute [local instance] DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
 theorem contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)

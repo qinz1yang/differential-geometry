@@ -11,13 +11,13 @@ open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Noncollapsing
 
 noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory
+open _root_.Bundle MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,20 +27,20 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-structure FlowMetricBall (S : SolutionFamily (I := I) (M := M))
-    (time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D) where
+structure FlowMetricBall (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D) where
   center : M
   radius : Real
   radius_pos : 0 < radius
 
 namespace FlowMetricBall
 
-variable {S : SolutionFamily (I := I) (M := M)}
-variable {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-variable {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+variable {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+variable {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+variable {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
 
 def setAt (B : FlowMetricBall S time) (t : Real) : Set M :=
   {x : M | DifferentialGeometry.riemannianEDistOf
@@ -50,11 +50,11 @@ def set (B : FlowMetricBall S time) : Set M :=
   B.setAt (time : Real)
 
 def volume (B : FlowMetricBall S time) : ℝ≥0∞ :=
-  DifferentialGeometry.Integral.Measure.volumeMeasureOn
+  DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn
     (I := I) (M := M) (S.family D) time B.set
 
-def rmNormSq (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) : Real :=
-  Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)
+def rmNormSq (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) : Real :=
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)
 
 def IsRmControlled (B : FlowMetricBall S time) : Prop :=
   Set.Icc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.carrier ∧
@@ -76,15 +76,15 @@ theorem volume_mono {small large : FlowMetricBall S time} (h : small.Nested larg
 end FlowMetricBall
 
 def KappaNoncollapsedBelowScale
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : Real) : Prop :=
-  0 < rho ∧ ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (kappa rho : Real) : Prop :=
+  0 < rho ∧ ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (B : FlowMetricBall S t), B.radius ≤ rho →
     B.IsRmControlled → B.IsKappaNoncollapsed kappa
 
 def NoLocalCollapsing
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (rho : Real) : Prop :=
   ∃ kappa : Real, 0 < kappa ∧ KappaNoncollapsedBelowScale S D kappa rho
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Noncollapsing

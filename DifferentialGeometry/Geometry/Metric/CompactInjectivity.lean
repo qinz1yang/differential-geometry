@@ -10,18 +10,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def intrinsicInjectivityRadius (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (hg : RiemannianMetricComplete g) (p : E) : ℝ≥0∞ := by
@@ -37,7 +36,7 @@ def intrinsicInjectivityRadius (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     intro x v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
-  exact intrinsicInjRadius g hnorm p
+  exact Comparison.InjectivityRadius.intrinsicInjRadius g hnorm p
 
 theorem exists_pos_le_intrinsicInjectivityRadius_on_compact (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (hg : RiemannianMetricComplete g) {K : Set E} (hK : IsCompact K) :
@@ -82,22 +81,22 @@ theorem exists_pos_le_intrinsicInjectivityRadius_on_compact (g : SmoothRiemannia
     let ρ := Real.sqrt c * a
     have hρ : 0 < ρ := mul_pos (Real.sqrt_pos.mpr hc) ha
     refine ⟨ρ, hρ, fun p hp => ?_⟩
-    change ENNReal.ofReal ρ ≤ intrinsicInjRadius g hnorm p
-    apply le_intrInjRadius g hnorm p
-    change Set.InjOn (intrinsicFramedExp g hnorm p) _
+    change ENNReal.ofReal ρ ≤ Comparison.InjectivityRadius.intrinsicInjRadius g hnorm p
+    apply Comparison.InjectivityRadius.le_intrInjRadius g hnorm p
+    change Set.InjOn (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnorm p) _
     rw [Metric.eball_ofReal]
     intro v hv w hw heq
     obtain ⟨q, hqt, hpq⟩ := Set.mem_iUnion₂.mp (hcover hp)
-    have hvel : ∀ u : E, ‖u‖ < ρ → ‖intrinsicFrameCLM g p u‖ < a := by
+    have hvel : ∀ u : E, ‖u‖ < ρ → ‖Exponential.Intrinsic.Framed.Coordinates.intrinsicFrameCLM g p u‖ < a := by
       intro u hu
-      have hbound : c * ‖intrinsicFrameCLM g p u‖ ^ 2 ≤ ‖u‖ ^ 2 := calc
-        c * ‖intrinsicFrameCLM g p u‖ ^ 2 =
+      have hbound : c * ‖Exponential.Intrinsic.Framed.Coordinates.intrinsicFrameCLM g p u‖ ^ 2 ≤ ‖u‖ ^ 2 := calc
+        c * ‖Exponential.Intrinsic.Framed.Coordinates.intrinsicFrameCLM g p u‖ ^ 2 =
             c * (flatModelMetric E).inner p (normalFrame g p u) (normalFrame g p u) :=
-          congrArg (fun z => c * z) (hflat p (intrinsicFrameCLM g p u)).symm
+          congrArg (fun z => c * z) (hflat p (Exponential.Intrinsic.Framed.Coordinates.intrinsicFrameCLM g p u)).symm
         _ ≤ g.inner p (normalFrame g p u) (normalFrame g p u) :=
           hlower p hp (normalFrame g p u)
         _ = ‖u‖ ^ 2 := normalFrame_normSq g p u
-      have hsq : (Real.sqrt c * ‖intrinsicFrameCLM g p u‖) ^ 2 ≤ ‖u‖ ^ 2 := by
+      have hsq : (Real.sqrt c * ‖Exponential.Intrinsic.Framed.Coordinates.intrinsicFrameCLM g p u‖) ^ 2 ≤ ‖u‖ ^ 2 := by
         rwa [mul_pow, Real.sq_sqrt hc.le]
       have hle := (sq_le_sq₀ (mul_nonneg (Real.sqrt_nonneg c) (norm_nonneg _))
         (norm_nonneg u)).mp hsq
@@ -108,8 +107,8 @@ theorem exists_pos_le_intrinsicInjectivityRadius_on_compact (g : SmoothRiemannia
     have hsrcw := hsource q p (normalFrame g p w) hpq
       ((hvel w (by simpa only [Metric.mem_ball, dist_zero_right] using hw)).trans_le
         (Finset.inf'_le δ hqt))
-    have hdiag : diagExp g hnorm (⟨p, normalFrame g p v⟩ : TangentBundle 𝓘(ℝ, E) E) =
-        diagExp g hnorm (⟨p, normalFrame g p w⟩ : TangentBundle 𝓘(ℝ, E) E) :=
+    have hdiag : Exponential.Variation.Smoothness.diagExp g hnorm (⟨p, normalFrame g p v⟩ : TangentBundle 𝓘(ℝ, E) E) =
+        Exponential.Variation.Smoothness.diagExp g hnorm (⟨p, normalFrame g p w⟩ : TangentBundle 𝓘(ℝ, E) E) :=
       Prod.ext rfl heq
     have htotal := (standardDiagonalInverseBranch g hnorm q).hom.injOn hsrcv hsrcw
       (((standardDiagonalInverseBranch g hnorm q).hom_eq hsrcv).trans
@@ -129,4 +128,4 @@ theorem intrinsicInjectivityRadius_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     exists_pos_le_intrinsicInjectivityRadius_on_compact g hg (K := {p}) isCompact_singleton
   exact (ENNReal.ofReal_pos.mpr hρ).trans_le (hbound p (mem_singleton p))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

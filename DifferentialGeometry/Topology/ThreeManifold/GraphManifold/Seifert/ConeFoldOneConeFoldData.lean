@@ -14,11 +14,10 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-open ConeLayout
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -428,6 +427,6 @@ noncomputable def oneConeFoldData (hθ : σ.θ₂ = 0) {p : ℕ} (hpθ : σ.θ�
     σ.FoldData :=
   Classical.choice (σ.nonempty_foldData hθ hpθ)
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

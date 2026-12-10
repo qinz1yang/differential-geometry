@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 section
 
@@ -85,4 +85,4 @@ theorem range_subset_connectedComponentIn_complement
 
 end
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

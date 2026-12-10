@@ -12,9 +12,9 @@ noncomputable section
 open Set Function Filter Topology Manifold TopologicalSpace
 open DifferentialGeometry.Manifold.BoundaryCollar
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
-namespace DifferentialGeometry.Geometry.Boundary
+namespace DifferentialGeometry.Topology.Manifold.BoundaryCollar
 
 private theorem isMIntegralCurveOn_Icc_local_unique
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -215,13 +215,13 @@ theorem exists_boundary_flow_rightInverse
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M] [T2Space M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M] [T2Space M]
     {p : M} (hp : I.IsBoundaryPoint p) {V : (y : M) → TangentSpace I y}
     (hV : ContMDiff I I.tangent ∞
       (fun y => (⟨y, V y⟩ : TangentBundle I M)))
     (hinward : let b : BoundaryManifold I M := ⟨p, hp⟩
       ∃ (w : TangentSpace hI.boundaryI b) (c : ℝ), 0 < c ∧
-        V p = boundaryInclusionMfderiv b w + c • inwardCoord b)
+        V p = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv b w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord b)
     {U : Set M} (hU : IsOpen U) (hpU : p ∈ U) {ε : ℝ} (hε : 0 < ε)
     {F : M × ℝ → M} (hzero : ∀ q ∈ U, F (q, 0) = q)
     (hcurve : ∀ q ∈ U, IsMIntegralCurveOn (fun t => F (q, t)) V (Icc (0 : ℝ) ε)) :
@@ -231,7 +231,7 @@ theorem exists_boundary_flow_rightInverse
         (R y).2 ∈ Ico (0 : ℝ) ε ∧ F (R y) = y := by
   let x : BoundaryManifold I M := ⟨p, hp⟩
   obtain ⟨ε₀, hε₀, V₀, hV₀, hpV₀, Φ, hzeroΦ, hΦ, hcurveΦ, hiΦ⟩ :=
-    exists_inward_localFlow hV x hinward
+    DifferentialGeometry.Geometry.Boundary.exists_inward_localFlow hV x hinward
   let τ := min (ε₀ / 2) (ε / 2)
   have hτ : 0 < τ := lt_min (half_pos hε₀) (half_pos hε)
   have hτε : τ < ε := (min_le_right _ _).trans_lt (half_lt_self hε)
@@ -243,7 +243,7 @@ theorem exists_boundary_flow_rightInverse
   have hφ : ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ φ (B ×ˢ Icc (0 : ℝ) τ) := by
     have hbase : ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞
         (fun z : BoundaryManifold I M × ℝ => (z.1 : M)) (B ×ˢ Icc (0 : ℝ) τ) :=
-      (boundaryInclusion_contMDiff (I := I) (M := M)).comp_contMDiffOn
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).comp_contMDiffOn
         (contMDiffOn_fst (I := hI.boundaryI) (J := 𝓘(ℝ)) (s := B ×ˢ Icc (0 : ℝ) τ))
     have htime : ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) 𝓘(ℝ) ∞
         (fun z : BoundaryManifold I M × ℝ => z.2) (B ×ˢ Icc (0 : ℝ) τ) :=
@@ -263,11 +263,11 @@ theorem exists_boundary_flow_rightInverse
       simpa only [ContinuousLinearMap.smulRight_one_eq_toSpanSingleton] using hd.mono hsub
     simpa only [φ] using hd0
   have hinwardx : ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      V (Φ (x.1, 0)) = boundaryInclusionMfderiv x w + c • inwardCoord x := by
+      V (Φ (x.1, 0)) = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x := by
     rw [hzeroΦ x.1 hpV₀]
     simpa only [x] using hinward
   obtain ⟨d, hxd, hdsource, hd, hdi, hdeq⟩ :=
-    exists_collar_coordinates_of_one_sided hB hxB hτ hφ hzeroφ hderiv hinwardx
+    DifferentialGeometry.Geometry.Boundary.exists_collar_coordinates_of_one_sided hB hxB hτ hφ hzeroφ hderiv hinwardx
   let O : Opens M := ⟨d.target, d.open_target⟩
   have hpO : p ∈ O := by
     have hmem := d.map_source hxd
@@ -280,7 +280,7 @@ theorem exists_boundary_flow_rightInverse
     have h1sub : ContMDiffOn I hI.boundaryI ∞ (fun y => (d.symm y).1) O :=
       contMDiff_fst.comp_contMDiffOn hdi
     have h1 : ContMDiffOn I I ∞ (fun y => ((d.symm y).1 : M)) O :=
-      (boundaryInclusion_contMDiff (I := I) (M := M)).comp_contMDiffOn h1sub
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).comp_contMDiffOn h1sub
     have h2 : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ((d.symm y).2).1 0) O := by
       have hhalf : ContMDiffOn I (𝓡∂ 1) ∞ (fun y => (d.symm y).2) O :=
         contMDiff_snd.comp_contMDiffOn hdi
@@ -331,4 +331,4 @@ theorem exists_boundary_flow_rightInverse
       exact (hyAt.trans hlastAt).symm
   exact ⟨hqU, hqbd, htI, hflow⟩
 
-end DifferentialGeometry.Geometry.Boundary
+end DifferentialGeometry.Topology.Manifold.BoundaryCollar

@@ -9,11 +9,9 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -146,6 +144,6 @@ theorem discrete_log_convex_power_interpolation (a : ℕ → ℝ) (ha : ∀ i, 0
 
 end LpDiscreteLogConvex
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
 end

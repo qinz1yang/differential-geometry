@@ -81,7 +81,7 @@ theorem exists_diskBoundary_eq_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) :
   have hc := congrArg (fun x : Circle => (x : ℂ)) hθ
   simpa only [AddCircle.homeomorphCircle_apply] using! hc
 
-open DifferentialGeometry.Topology.PeriodicCurve
+open DifferentialGeometry.Topology.Embedding
   (exists_compactly_supported_ambient_isotopy_of_increasing_lift) in
 theorem exists_disk_diffeomorph_of_increasing_lift {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hp : ∀ x, g (x + 1) = g x + 1) (hder : ∀ x, 0 < deriv g x) :
@@ -124,11 +124,11 @@ theorem exists_disk_diffeomorph_of_increasing_lift {g : ℝ → ℝ} (hg : ContD
     obtain ⟨s, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one (mem_sphere_zero_iff_norm.mp hx)
     change (Φ 1) _ ∈ Metric.sphere (0 : ℂ) 1
     rw [hbd s, mem_sphere_zero_iff_norm]
-    exact diskBoundary_norm_coe _
+    exact Analysis.Calculus.diskBoundary_norm_coe _
   · intro hz
     obtain ⟨y, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one (mem_sphere_zero_iff_norm.mp hz)
     obtain ⟨s, rfl⟩ := hsurj y
-    exact ⟨_, mem_sphere_zero_iff_norm.mpr (diskBoundary_norm_coe _), hbd s⟩
+    exact ⟨_, mem_sphere_zero_iff_norm.mpr (Analysis.Calculus.diskBoundary_norm_coe _), hbd s⟩
 
 theorem conj_diskBoundary (s : ℝ) :
     starRingEnd ℂ (diskBoundary (s : loopCircle) : ℂ) =

@@ -9,17 +9,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
 public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.HyperbolicGeodesic
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.HyperbolicGeometry
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 open Matrix
 open scoped unitInterval
 
@@ -133,7 +129,7 @@ theorem exists_isometric_segment (hn : 1 ≤ n) (x y : HUpper n) :
     have ht0 : t = 0 := by linarith
     rw [hs0, ht0]
     simp
-  · obtain ⟨g, hg⟩ := HyperbolicTransitive.exists_po_smul_basepoint hn x
+  · obtain ⟨g, hg⟩ := LorentzModel.exists_po_smul_basepoint hn x
     let := poMulAction hn
     have hg' : g • basepointH = x := hg
     set y' : HUpper n := g⁻¹ • y with hy'def
@@ -181,4 +177,4 @@ theorem pathConnectedSpace (hn : 1 ≤ n) : PathConnectedSpace (HUpper n) := by
     rw [one_mul]
     exact hd
 
-end DifferentialGeometry.HyperbolicGeodesic
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

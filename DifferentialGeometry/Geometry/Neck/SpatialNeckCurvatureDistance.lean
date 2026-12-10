@@ -16,14 +16,12 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 theorem SpatialNeck.scalar_distance_lower_bound (nk : SpatialNeck g eps x)
     (hsmall : eps ≤ 1 / 4323) (q : UniformSpace.Completion M)
@@ -40,7 +38,7 @@ theorem SpatialNeck.scalar_distance_lower_bound (nk : SpatialNeck g eps x)
         (c / (2 * Real.sqrt (metricScalarAt g x))) := by
     rw [Metric.mem_closedBall, UniformSpace.Completion.dist_eq, dist_comm]
     exact hnear
-  exact DifferentialGeometry.Analysis.Metric.mul_dist_sq_lower_of_le_on_ball
+  exact DifferentialGeometry.Topology.MetricSpace.mul_dist_sq_lower_of_le_on_ball
     (w := fun _ => metricScalarAt g y) (x := (x : UniformSpace.Completion M))
     (y := (y : UniformSpace.Completion M)) (q := q) (lam := metricScalarAt g x)
     (c := c) (δ := 4323 * eps) nk.Q_pos hfactor hlow hquant hball

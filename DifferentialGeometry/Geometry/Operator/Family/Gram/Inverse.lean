@@ -12,10 +12,8 @@ noncomputable section
 open Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral
-open Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -24,9 +22,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-theorem chartGramOp_unit {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_unit {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (alpha : M) {K : Set E}
     (hK : K ⊆ interior (extChartAt I alpha).target)
     (p : Real × E) (hp : p ∈ J ×ˢ K) :
@@ -41,7 +39,7 @@ theorem chartGramOp_unit {D : RealTimeInterval}
       exact hK hp.2)
     isCompact_singleton
   let B : E →L[Real] E →L[Real] Real :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
       ((extChartAt I alpha).symm p.2)
   have hco : IsCoercive B := by
     refine ⟨c, hc, ?_⟩
@@ -50,16 +48,16 @@ theorem chartGramOp_unit {D : RealTimeInterval}
     have heq : B v v =
         inner Real (chartGramOp (I := I) G alpha p v) v := by
       dsimp only [B]
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_eq_innerJinv]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_eq_innerJinv]
       exact (chartGramOp_inner (I := I) G alpha p v v).symm
     rw [heq]
     simpa only [pow_two, mul_assoc] using hv
   change IsUnit (IsCoercive.gramCLM B)
   exact IsCoercive.gramCLM_isUnit hco
 
-theorem chartGramInv_smooth {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramInv_smooth {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (alpha : M) {K : Set E}
     (hK : K ⊆ interior (extChartAt I alpha).target) :
     ContDiffOn Real ∞
@@ -74,9 +72,9 @@ theorem chartGramInv_smooth {D : RealTimeInterval}
   exact (contDiffAt_ringInverse Real (IsUnit.unit hunit)).comp_contDiffWithinAt
     p (hGram p hp)
 
-theorem chartGramInv_cont {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramInv_cont {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (alpha : M) {K : Set E}
     (hK : K ⊆ interior (extChartAt I alpha).target) :
     ContinuousOn (fun p => Ring.inverse (chartGramOp (I := I) G alpha p))
@@ -90,7 +88,7 @@ theorem chartGramInv_cont {D : RealTimeInterval}
   simpa only [Function.comp_def] using hinv.continuousWithinAt.comp
     (chartGramOp_cont (I := I) hG hJ alpha hK p hp) (mapsTo_univ _ _)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 
@@ -101,10 +99,8 @@ noncomputable section
 open Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral
-open Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -113,9 +109,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-theorem chartGramOp_unit_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_unit_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.carrier) (alpha : M) {K : Set E}
     (hK : K ⊆ (extChartAt I alpha).target)
     (p : Real × E) (hp : p ∈ J ×ˢ K) :
@@ -130,7 +126,7 @@ theorem chartGramOp_unit_of_carrier {D : RealTimeInterval}
       exact hK hp.2)
     isCompact_singleton
   let B : E →L[Real] E →L[Real] Real :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
       ((extChartAt I alpha).symm p.2)
   have hco : IsCoercive B := by
     refine ⟨c, hc, ?_⟩
@@ -139,16 +135,16 @@ theorem chartGramOp_unit_of_carrier {D : RealTimeInterval}
     have heq : B v v =
         inner Real (chartGramOp (I := I) G alpha p v) v := by
       dsimp only [B]
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_eq_innerJinv]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_eq_innerJinv]
       exact (chartGramOp_inner (I := I) G alpha p v v).symm
     rw [heq]
     simpa only [pow_two, mul_assoc] using hv
   change IsUnit (IsCoercive.gramCLM B)
   exact IsCoercive.gramCLM_isUnit hco
 
-theorem chartGramInv_continuousOn_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramInv_continuousOn_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.carrier) (alpha : M) {K : Set E}
     (hK : K ⊆ (extChartAt I alpha).target) :
     ContinuousOn (fun p => Ring.inverse (chartGramOp (I := I) G alpha p))
@@ -162,7 +158,7 @@ theorem chartGramInv_continuousOn_of_carrier {D : RealTimeInterval}
   simpa only [Function.comp_def] using hinv.continuousWithinAt.comp
     (chartGramOp_continuousOn_of_carrier (I := I) hG hJ alpha hK p hp) (mapsTo_univ _ _)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 section
@@ -174,7 +170,7 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -183,9 +179,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem contDiffOn_chart_velocity_of_momentum {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem contDiffOn_chart_velocity_of_momentum {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) (tau : Real → Real) (u q P : Real → E) {U : Set Real}
     {n : ℕ∞} (htau : ContDiffOn Real n tau U)
     (hu : ContDiffOn Real n u U) (hP : ContDiffOn Real n P U)
@@ -209,7 +205,7 @@ theorem contDiffOn_chart_velocity_of_momentum {D : RealTimeInterval}
   norm_num only [one_div, inv_mul_cancel₀ (by norm_num : (2 : Real) ≠ 0), one_smul]
   simpa only [mul_apply_eq_comp, one_apply_eq_self] using hmul.symm
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 

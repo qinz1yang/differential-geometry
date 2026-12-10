@@ -21,15 +21,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Interval
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 universe u
 
@@ -283,7 +283,7 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' 
   [CompactSpace M'] [I'.Boundaryless] [BoundarylessManifold I' M'] [T2Space M']
   [SigmaCompactSpace M']
 
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath in
 omit [NeZero (Module.finrank ℝ E')] [BoundarylessManifold I' M'] [T2Space M']
     [SigmaCompactSpace M'] in
 theorem path_sub_eq
@@ -291,11 +291,11 @@ theorem path_sub_eq
     {δ δ' : ℝ}
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (Φ Ψ : ℝ → SmoothCcTensor g r 2)
-    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
+    (hΦ : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
       (δ := δ) (δ' := δ'))
-    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
+    (hΨ : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
       (δ := δ) (δ' := δ'))
-    (hD : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
+    (hD : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
       (fun t => Φ t - Ψ t) (δ := δ) (δ' := δ')) :
     pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
           (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
@@ -307,7 +307,7 @@ theorem path_sub_eq
         (fun t => Φ t - Ψ t)
         (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
         metricPerturbationPathDomain_isOpen hSI hD := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hD
+  rw [Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hD
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro y
@@ -345,7 +345,7 @@ theorem path_sub_eq
     Pi.sub_apply, hsub]
   rw [intervalIntegral.integral_sub hIΦ hIΨ]
 
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath in
 omit [NeZero (Module.finrank ℝ E')] [BoundarylessManifold I' M'] [T2Space M']
     [SigmaCompactSpace M'] in
 theorem path_add_sub_eq
@@ -353,11 +353,11 @@ theorem path_add_sub_eq
     {δ δ' : ℝ}
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (Φ Ψ : ℝ → SmoothCcTensor g r 2) (C : SmoothCcTensor g r 2)
-    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
+    (hΦ : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
       (δ := δ) (δ' := δ'))
-    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
+    (hΨ : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
       (δ := δ) (δ' := δ'))
-    (hK : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
+    (hK : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
       (fun t => Φ t + Ψ t - C) (δ := δ) (δ' := δ')) :
     pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
           (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
@@ -370,7 +370,7 @@ theorem path_add_sub_eq
         (fun t => Φ t + Ψ t - C)
         (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
         metricPerturbationPathDomain_isOpen hSI hK := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hK
+  rw [Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hK
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro y
@@ -425,26 +425,26 @@ theorem pathIntegralCoeffField_operatorFieldApplication_eq (g₀ : SmoothRiemann
       ((univ : Set M) ×ˢ S))
     (hcont : ∀ x : M, ContinuousOn (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x)) S)
     (x : M) (v : Fin s' → E) :
-    unitModel (I := I) (M := M) g₀ s'
-        (operatorFieldApply (I := I) (M := M) g₀ r s'
+    UnitModel.unitModel (I := I) (M := M) g₀ s'
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s'
           (pathIntegralCoeffField (I := I) (M := M) g₀ r s' Φ S hS hSI hjoint) W) x v =
       ∫ t in (0 : ℝ)..1,
-        unitModel (I := I) (M := M) g₀ s' (operatorFieldApply (I := I) (M := M) g₀ r s' (Φ t) W) x
+        UnitModel.unitModel (I := I) (M := M) g₀ s' (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s' (Φ t) W) x
           v := by
   let u : Tensor0SSpace r I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x)
+      (UnitModel.unitTensor (I := I) (M := M) x)
   let L : TensorRSModel r s' ℝ E →L[ℝ] ℝ :=
     (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s' => E) ℝ v).comp
       (ContinuousLinearMap.apply ℝ (Tensor0SModel s' ℝ E) (Tensor0SSpace.toModel u))
   have key : ∀ Ψ : SmoothCcTensor g₀ r s',
-      unitModel (I := I) (M := M) g₀ s' (operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
+      UnitModel.unitModel (I := I) (M := M) g₀ s' (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
         L (TensorRSSpace.toModel (Ψ.toSection x)) := by
     intro Ψ
-    change unitModel (I := I) (M := M) g₀ s'
-        (operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
+    change UnitModel.unitModel (I := I) (M := M) g₀ s'
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
       ((TensorRSSpace.toModel (Ψ.toSection x)) (Tensor0SSpace.toModel u)) v
-    rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    rw [UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
       toModel_tensorRS_apply (I := I) r s' x (Ψ.toSection x) u]
   have hIIm : IntervalIntegrable (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x))
       volume 0 1 := ((hcont x).mono hSI).intervalIntegrable
@@ -467,30 +467,30 @@ theorem coeffApp_integrable
       (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x)) S)
     (x : M) (v : Fin s → TangentSpace I x) :
     IntervalIntegrable
-      (fun t : ℝ => unitModel (I := I) (M := M) g₀ s
-        (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v)
+      (fun t : ℝ => UnitModel.unitModel (I := I) (M := M) g₀ s
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v)
       volume 0 1 := by
   let u : Tensor0SSpace r I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x)
+      (UnitModel.unitTensor (I := I) (M := M) x)
   let L : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
     (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v).comp
       (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) (Tensor0SSpace.toModel u))
-  have hkey : (fun t : ℝ => unitModel (I := I) (M := M) g₀ s
-      (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v) =
+  have hkey : (fun t : ℝ => UnitModel.unitModel (I := I) (M := M) g₀ s
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v) =
       (fun t : ℝ => L (TensorRSSpace.toModel ((Φ t).toSection x))) := by
     funext t
-    change unitModel (I := I) (M := M) g₀ s
-        (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v =
+    change UnitModel.unitModel (I := I) (M := M) g₀ s
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v =
       ((TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) v
-    rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    rw [UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
       toModel_tensorRS_apply (I := I) r s x ((Φ t).toSection x) u]
   rw [hkey]
   exact ((L.continuous.comp_continuousOn (hcont x)).mono hSI).intervalIntegrable
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 end

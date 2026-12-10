@@ -11,9 +11,9 @@ noncomputable section
 open Set Function Manifold TopologicalSpace
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -76,4 +76,4 @@ theorem lifted_tube_smooth_data {n : ℕ} {Φ : Sc × ℝ → M} {σ : Sc → Sc
     contMDiff_lifted_deck hF hτc (fun w => hequiv _ _), fun w => rfl, fun ⟨p₀⟩ =>
     ⟨liftedTube hF p₀, liftedTube_source hF p₀, fun p hp => liftedTube_apply hF p₀ hp⟩⟩
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

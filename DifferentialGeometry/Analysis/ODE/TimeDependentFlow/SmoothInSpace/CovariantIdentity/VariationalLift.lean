@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Function Bundle
 open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,25 +14,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -47,19 +36,19 @@ theorem exists_strong_edge_density_tail {Δ β₂ s Λ₀ : ℝ} (hβ₂ : 0 < �
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         ∀ᶠ i in atTop, ∀ βE : ℝ, 0 < βE → βE < 1 / 100 →
         ∀ (Λ : NNReal) (ρ : X i → ℝ) (hρpos : ∀ x, 0 < ρ x), LipschitzWith Λ ρ →
           (Λ : ℝ) < 1 / (1000000 * Δ) →
         ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < b₀ βE →
-        ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
-        firstVolumeScale (g i) p w / 2 ≤ ρ p →
-        ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3)) →
+        ∀ p ∈ SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 1,
+        Comparison.Volume.firstVolumeScale (g i) p w / 2 ≤ ρ p →
+        ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3)) →
         (letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
           ∀ (A : Type) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
             diam (univ : Set A) < 1000 * Δ →
-            ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
+            ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
         (∃ a : X i, (@isEdgePoint.{u, 0} (X i)
             ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s) ∧ dist a p < Δ * ρ a) ∧
           ∀ (b' s' : ℝ) (q : X i), b' < 1 / 100000000 → s' < 1 / 100000000 →

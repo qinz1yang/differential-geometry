@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Boundary
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -55,7 +55,7 @@ inductive SelectedSmoothCore {X : Type v} [TopologicalSpace X] [ChartedSpace E3 
       (hrange : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
   | closed (S : SolidModel.{u, v} A) (Q : ConnectedClosedOrientedManifold.{u} 3)
       (metric : SmoothRiemannianMetric (𝓡 3) Q.Carrier)
-      (nonneg : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow metric 0)
+      (nonneg : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow metric 0)
       (ident : S.Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Q.Carrier)
       (boundary_empty : (𝓡∂ 3).boundary S.Piece = ∅)
 
@@ -161,7 +161,7 @@ theorem model_isRight_iff {W : CompactCarrier.{u}} {Q : SelectedSmoothCore.{u, v
 
 theorem model_closed {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A)
     (Qm : ConnectedClosedOrientedManifold.{u} 3) (metric : SmoothRiemannianMetric (𝓡 3) Qm.Carrier)
-    (nonneg : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow metric 0)
+    (nonneg : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow metric 0)
     (ident : S.Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Qm.Carrier) (be : (𝓡∂ 3).boundary S.Piece = ∅)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     (SelectedSmoothCore.closed S Qm metric nonneg ident be).model Ψ e =

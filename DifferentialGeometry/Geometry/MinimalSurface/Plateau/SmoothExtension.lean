@@ -97,7 +97,7 @@ theorem exists_contDiff_diskTrace_approx
     ∃ u : ℕ → ℂ → F, (∀ j, ContDiff ℝ ∞ (u j)) ∧
       (∀ j θ, u j (diskBoundary θ : ℂ) = γ θ) ∧
       ∀ ε : ℝ, 0 < ε → ∃ J : ℕ, ∀ j ≥ J, ∀ z : ℂ, ‖z‖ ≤ 1 → ‖u j z - v z‖ ≤ ε := by
-  obtain ⟨q, hqs, hqtr⟩ := exists_contDiff_diskTrace_extension γ hγ
+  obtain ⟨q, hqs, hqtr⟩ := Analysis.Calculus.exists_contDiff_diskTrace_extension γ hγ
   have hw (j : ℕ) : ∃ w : ℂ → F, ContDiff ℝ ∞ w ∧
       ∀ z, dist (w z) (v z) < 1 / ((j : ℝ) + 1) := by
     obtain ⟨w, hws, hwv, -⟩ := hv.exists_contDiff_approx (⊤ : ℕ∞)
@@ -116,7 +116,7 @@ theorem exists_contDiff_diskTrace_approx
       (tendsto_add_atTop_nat 3)
     simpa only [δ, Function.comp_def, Nat.cast_add, Nat.cast_ofNat, add_assoc,
       show (3 : ℝ) + 1 = 4 by norm_num] using ht
-  have hχ (j : ℕ) := isDiskCollarCutoff_diskCollarCutoff (hδ j) (hδ' j).le
+  have hχ (j : ℕ) := Analysis.Calculus.isDiskCollarCutoff_diskCollarCutoff (hδ j) (hδ' j).le
   have hwlim : ∀ ε : ℝ, 0 < ε → ∃ J : ℕ, ∀ j ≥ J, ∀ z : ℂ, ‖z‖ ≤ 1 → ‖w j z - v z‖ ≤ ε := by
     intro ε hε
     obtain ⟨J, hJ⟩ := exists_nat_one_div_lt hε
@@ -127,11 +127,11 @@ theorem exists_contDiff_diskTrace_approx
     exact ((hwv j z).trans_le h1).le.trans hJ.le
   have hqb : ∀ θ : loopCircle, q ((diskBoundary θ : closedDisk) : ℂ) = γ θ := hqtr
   have hvb : ∀ θ : loopCircle, v ((diskBoundary θ : closedDisk) : ℂ) = γ θ := htr
-  refine ⟨diskCollarFamily (fun j => diskCollarCutoff (δ j)) w q, fun j => ?_,
-    diskCollarFamily_diskBoundary hχ hqb, ?_⟩
-  · exact diskCollarInterpolation_contDiff (hχ j) (hδ' j) (diskCollarCutoff_contDiff _)
+  refine ⟨Analysis.Calculus.diskCollarFamily (fun j => Analysis.Calculus.diskCollarCutoff (δ j)) w q, fun j => ?_,
+    Analysis.Calculus.diskCollarFamily_diskBoundary hχ hqb, ?_⟩
+  · exact Analysis.Calculus.diskCollarInterpolation_contDiff (hχ j) (hδ' j) (Analysis.Calculus.diskCollarCutoff_contDiff _)
       (hws j) hqs.contDiffOn
-  · exact tendstoUniformly_diskCollarFamily hv hqs.continuous hvb hqb hwlim hδlim hχ
+  · exact Analysis.Calculus.tendstoUniformly_diskCollarFamily hv hqs.continuous hvb hqb hwlim hδlim hχ
 
 theorem exists_smoothDiskExtension_diskTrace_of_continuous
     [FiniteDimensional ℝ E] [T2Space M]
@@ -143,7 +143,7 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous
       SmoothDiskExtension (E := E) v V ∧ diskTrace v = γ ∧ Set.range v ⊆ W := by
   let _ : Nonempty M := ⟨q ⟨0, by simp⟩⟩
   obtain ⟨N, n, e, r, U, hKN, he, -, -, -, hU, heNU, hr, hleftN⟩ :=
-    exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
       (isCompact_range q.continuous) (range_nonempty q)
   have hleft (p : M) (hp : p ∈ Set.range q) : r (e p) = p := hleftN p (hKN hp)
   have hγq (θ : loopCircle) : γ θ = q (diskBoundary θ) :=

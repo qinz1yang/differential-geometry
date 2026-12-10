@@ -17,7 +17,7 @@ noncomputable section
 
 open Set Metric Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry

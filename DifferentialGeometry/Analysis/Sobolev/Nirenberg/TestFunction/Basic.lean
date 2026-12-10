@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ} [NeZero d]
 
@@ -187,4 +187,4 @@ theorem tsupport_nirenbergTestFunction_subset
     exact Metric.cthickening_subset_of_subset |h|
       (tsupport_eta_sq_diffQuot_subset η u k h)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

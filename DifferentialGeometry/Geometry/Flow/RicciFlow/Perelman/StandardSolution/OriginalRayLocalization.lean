@@ -6,15 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
@@ -49,15 +48,15 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
-  [T2Space (TangentBundle I M)] {D : RealTimeInterval}
+  [T2Space (TangentBundle I M)] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem original_ray_prefix_edist_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
-      ∀ x ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S t x ≤ 1)
+      ∀ x ∈ B.set, B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t x ≤ 1)
     (hcomplete : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       RiemannianMetricComplete (I := I) (S.metric t))
     (hqual : ∃ K : ℝ, 0 ≤ K ∧
@@ -117,29 +116,29 @@ private theorem original_ray_prefix_edist_lt
   have hgrad (s : ℝ) (hs : s ∈ Icc (0 : ℝ) a) :
       |(S.metric (T - s ^ 2)).inner (alpha s)
         (gradientFun (I := I) (S.metric (T - s ^ 2))
-          (S.scalar (T - s ^ 2)) (alpha s)) (lVelocity (I := I) alpha s)| ≤
+          (S.scalar (T - s ^ 2)) (alpha s)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)| ≤
         (fixedBallScalarGradientConstant n / r ^ 3) *
           Real.sqrt (lRegularizedSpeedSq S T alpha s) := by
-    let clock : RealTimeInterval.FlowTime D := ⟨T - s ^ 2, hslab (hbig s hs)⟩
+    let clock : Analysis.TimeInterval.RealTimeInterval.FlowTime D := ⟨T - s ^ 2, hslab (hbig s hs)⟩
     have h := (fixed_ball_curvature_and_scalar_gradient_bound S hS B hslab hreg
       hRm hcomplete hqual (alpha s) (hhalf s hs) clock (hlate s hs)).2
-    simpa only [lRegularizedSpeedSq] using h (lVelocity (I := I) alpha s)
+    simpa only [lRegularizedSpeedSq] using h (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   have hsqrt : Real.sqrt (1 / r ^ 4) = 1 / r ^ 2 := by
     rw [show r ^ 4 = (r ^ 2) ^ 2 by ring,
       show 1 / (r ^ 2) ^ 2 = (1 / r ^ 2) ^ 2 by field_simp]
     exact Real.sqrt_sq (one_div_pos.mpr (sq_pos_of_pos hr)).le
   have hric (s : ℝ) (hs : s ∈ Icc (0 : ℝ) a) :
       |S.ricciAt (T - s ^ 2) (alpha s)
-        (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))| ≤
+        (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))| ≤
       ((n : ℝ) ^ 2 / r ^ 2) * lRegularizedSpeedSq S T alpha s := by
     have hcurv : normSq0S (I := I) (S.metric (T - s ^ 2)) (alpha s) 4
         (S.rm04 (T - s ^ 2) (alpha s)) ≤ 1 / r ^ 4 := by
       apply (le_div_iff₀ (pow_pos hr 4)).mpr
-      simpa only [FlowMetricBall.rmNormSq, mul_comm] using hRm (T - s ^ 2) (hbig s hs) (alpha s) (hinball s hs)
-    have h := ricci_quadratic_form_bound_of_solution_curvature_bound
-      (I := I) S (alpha s) (lVelocity (I := I) alpha s) hcurv
+      simpa only [Noncollapsing.FlowMetricBall.rmNormSq, mul_comm] using hRm (T - s ^ 2) (hbig s hs) (alpha s) (hinball s hs)
+    have h := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
+      (I := I) S (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) hcurv
     rw [← metricRicciAt_apply_eq_ricciTensor, hsqrt] at h
-    simpa only [SolutionFamily.ricciAt, lRegularizedSpeedSq,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, lRegularizedSpeedSq,
       n, div_eq_mul_inv, one_mul] using h
   have hspeed := lRegCurve_speedSq_le_of_local_bounds S hS T B.center Z
     r hr epsilon hepsilon hepsSpeed a ha (haScale.trans_eq hscale) haDom hZ hgrad hric
@@ -147,10 +146,10 @@ private theorem original_ray_prefix_edist_lt
     hepsilon heps1
   have hfactor := localization_metric_factor_le n epsilon hepsilon hepsilonSmall
   have hreference (s : ℝ) (hs : s ∈ Icc (0 : ℝ) a) :
-      (S.metric T).inner (alpha s) (lVelocity (I := I) alpha s)
-        (lVelocity (I := I) alpha s) ≤ 4 / (45 * epsilon) := by
+      (S.metric T).inner (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) ≤ 4 / (45 * epsilon) := by
     have hcomp := (hmetric (T - s ^ 2) (hclock s hs)).2
-      (alpha s) (hinball s hs) (lVelocity (I := I) alpha s)
+      (alpha s) (hinball s hs) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
     calc
       _ ≤ Real.exp (2 * (n : ℝ) ^ 2 * epsilon) * lRegularizedSpeedSq S T alpha s := hcomp.1
       _ ≤ (4 / 3 : ℝ) * (1 / (15 * epsilon)) :=
@@ -160,12 +159,12 @@ private theorem original_ray_prefix_edist_lt
     simpa only [uIcc_of_le ha.le] using lRegularizedCurve_isLRegularizedCurveOn S hS T B.center Z ha haDom
   have hE := lRegCurve_reference_integrable (S.metric T) hregular
   have hEI : IntervalIntegrable (fun s ↦ (S.metric T).inner (alpha s)
-      (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume 0 a := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume 0 a := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le ha.le] using hE
   have hEC : curveEnergy (S.metric T) alpha 0 a ≤ a * (4 / (45 * epsilon)) := by
     have h := intervalIntegral.integral_mono_on ha.le hEI intervalIntegrable_const hreference
-    simpa only [curveEnergy, lVelocity, intervalIntegral.integral_const,
+    simpa only [curveEnergy, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, intervalIntegral.integral_const,
       sub_zero, smul_eq_mul] using h
   have hdist := edistOf_le_budget (S.metric T) ha.le
     (lRegularizedCurve_c1On S hS T B.center Z haDom) hE hEC
@@ -198,15 +197,15 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
-  [T2Space (TangentBundle I M)] {D : RealTimeInterval}
+  [T2Space (TangentBundle I M)] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegCurve_mem_terminal_third_ball_of_fixed_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
-      ∀ x ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S t x ≤ 1)
+      ∀ x ∈ B.set, B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t x ≤ 1)
     (hcomplete : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       RiemannianMetricComplete (I := I) (S.metric t))
     (hqual : ∃ K : ℝ, 0 ≤ K ∧
@@ -238,7 +237,7 @@ theorem lRegCurve_mem_terminal_third_ball_of_fixed_rm
       s ∈ lRegularizedDomain S D (time : ℝ) B.center Z :=
     lRegularizedDomain_segment S (time : ℝ) B.center Z hbDom hs.1 hs.2
   have hcont : Continuous (fun x : M ↦ riemannianEDistOf g B.center x) := by
-    simpa only [riemannianEDistOf] using continuous_riemannianEDist g B.center
+    simpa only [riemannianEDistOf] using DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g B.center
   have hK : IsClosed K := isClosed_le hcont continuous_const
   have hO : IsOpen O := isOpen_lt hcont continuous_const
   have hOK : O ⊆ interior K := by

@@ -7,24 +7,20 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHil
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -86,7 +82,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank (g : SmoothRieman
     (r : ℕ)
     {a b : ℕ} (h : a = b) (W : SmoothCcTensor g r a) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (b + j) x
-        ((iteratedCovGrad g r b j (castCcTensorRank g r h W)).toSection x) =
+        ((iteratedCovGrad g r b j (BilinearLeibniz.castCcTensorRank g r h W)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (a + j) x
         ((iteratedCovGrad g r a j W).toSection x) := by
   subst h; rfl
@@ -102,18 +98,18 @@ lemma sum_range_le_succ_of_nonneg (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n
   exact le_add_of_nonneg_right hlast
 
 theorem gridWindowSum_nonneg {κ : ℕ → ℕ → ℝ} (hκ : ∀ p r, 0 ≤ κ p r) (p r j : ℕ) :
-    0 ≤ gridWindowSum κ p r j :=
+    0 ≤ BilinearLeibniz.gridWindowSum κ p r j :=
   Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => hκ _ _
 
 theorem gridWindowSum_zero (κ : ℕ → ℕ → ℝ) (p r : ℕ) :
-    gridWindowSum κ p r 0 = κ p r := by
-  simp [gridWindowSum]
+    BilinearLeibniz.gridWindowSum κ p r 0 = κ p r := by
+  simp [BilinearLeibniz.gridWindowSum]
 
 theorem gridWindowSum_shift_le {κ : ℕ → ℕ → ℝ} (hκ : ∀ p r, 0 ≤ κ p r)
     (p r j dp dr : ℕ) (hdp : dp ≤ 1) (hdr : dr ≤ 1) :
-    gridWindowSum κ (p + dp) (r + dr) j ≤ gridWindowSum κ p r (j + 1) := by
+    BilinearLeibniz.gridWindowSum κ (p + dp) (r + dr) j ≤ BilinearLeibniz.gridWindowSum κ p r (j + 1) := by
   classical
-  unfold gridWindowSum
+  unfold BilinearLeibniz.gridWindowSum
   rw [← Finset.sum_product', ← Finset.sum_product']
   set f : ℕ × ℕ → ℝ := fun b => κ (p + b.1) (r + b.2) with hf_def
   have hshift : ∑ b ∈ (Finset.range (j + 1) ×ˢ Finset.range (j + 1)),
@@ -137,7 +133,7 @@ theorem gridWindowSum_shift_le {κ : ℕ → ℕ → ℝ} (hκ : ∀ p r, 0 ≤ 
 
 end RankCast
 
-namespace DiffBilinOp
+namespace BilinearLeibniz.DiffBilinOp
 
 variable {g : SmoothRiemannianMetric I M}
 
@@ -180,7 +176,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : DiffBilinOp g) (j : ℕ
             ((iteratedCovGrad g 0 ((r + p) + 1) j
               (covGrad g 0 (r + p) (Φ.op p r W))).toSection x) from
         (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db g 0 (r + p) j (Φ.op p r W) x).symm]
-      rw [Φ.covGrad_op p r W, iteratedCovGrad_add]
+      rw [Φ.covGrad_op p r W, Spectral.iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g 0 (((r + p) + 1) + j) x
           ((iteratedCovGrad g 0 ((r + p) + 1) j (Φ.op (p + 1) r W)).toSection x)
           ((iteratedCovGrad g 0 ((r + p) + 1) j
@@ -341,7 +337,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid_at
             ((iteratedCovGrad g 0 ((r + p) + 1) j
               (covGrad g 0 (r + p) (op p r W))).toSection x₀) from
         (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db g 0 (r + p) j (op p r W) x₀).symm]
-      rw [hcovGrad_op p r W, iteratedCovGrad_add]
+      rw [hcovGrad_op p r W, Spectral.iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g 0 (((r + p) + 1) + j) x₀
           ((iteratedCovGrad g 0 ((r + p) + 1) j (op (p + 1) r W)).toSection x₀)
           ((iteratedCovGrad g 0 ((r + p) + 1) j
@@ -468,10 +464,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
   subst h
   rfl
 
-end DiffBilinOp
+end BilinearLeibniz.DiffBilinOp
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
 end

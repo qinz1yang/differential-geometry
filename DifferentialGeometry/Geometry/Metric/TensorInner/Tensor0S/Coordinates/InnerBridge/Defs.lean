@@ -21,9 +21,9 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Tensor0SRiemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -40,8 +40,8 @@ noncomputable def chartTrivializationLinearMapSymm (α : M) (b : M) : E →L[ℝ
   (tangentSpaceModelContinuousLinearEquiv (I := I) b).toContinuousLinearMap.comp
     ((trivializationAt E (TangentSpace I) α).symmL ℝ b)
 
-end Tensor0SRiemannian
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 end

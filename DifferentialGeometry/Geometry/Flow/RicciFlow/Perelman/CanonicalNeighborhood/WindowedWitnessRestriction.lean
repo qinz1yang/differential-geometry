@@ -56,8 +56,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -65,11 +65,11 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
-def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
+def WindowedModelWitness.monoOfRegular {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
     {delta eps kappa : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S D x t)
     (hde : delta ≤ eps) (he : eps < 1)
@@ -80,9 +80,9 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
   have hdepth := modelDepth_anti W.eps_pos hde
   have htimes : Set.Icc (-modelDepth eps) 0 ⊆ Set.Icc (-modelDepth delta) 0 :=
     Set.Icc_subset_Icc (by linarith) le_rfl
-  have hball : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+  have hball : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius eps) ⊆
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+        riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta) :=
     riemannianClosedBallOf_mono _ _ (modelRadius_anti W.eps_pos hde)
   refine
@@ -128,13 +128,13 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     have htime : ContDiff ℝ ∞ (parabolicTime t (S.scalar t x)) :=
       contDiff_const.add (contDiff_id.div_const _)
     have hsource := (hS.smoothMetric.coeff (W.embedding y)
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0))
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1))).comp htime.contDiffOn hreg
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 0))
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 1))).comp htime.contDiffOn hreg
     have hscaled : ContDiffOn ℝ ∞
         (fun a => (rescaledMetric S t (S.scalar t x) W.scalar_pos a).inner
-          (W.embedding y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0))
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1))) (Set.Ioo (-modelDepth delta) 0) := by
-      simpa only [rescaledMetric, scaleMetric_inner, SolutionFamily.family,
+          (W.embedding y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 0))
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 1))) (Set.Ioo (-modelDepth delta) 0) := by
+      simpa only [rescaledMetric, scaleMetric_inner, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
         Function.comp_def, smul_eq_mul] using
         hsource.const_smul (S.scalar t x)
     have hpull : ContDiffOn ℝ ∞ (fun a => W.comparison.pullback a y v)
@@ -147,7 +147,7 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     exact (hpull.sub hmodel).congr (fun a _ => W.comparison.jet_zero a y v)
   · intro s hs y hy v
     obtain ⟨hl, hu⟩ := W.comparison.equivalence s (htimes hs) y (hball hy) v
-    have hn := HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric s) y v
+    have hn := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric s) y v
     constructor <;> nlinarith
   · intro a b hab s hs y hy
     exact (W.comparison.close a b (hab.trans (modelOrder_anti W.eps_pos hde))
@@ -155,8 +155,8 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
   · exact (DifferentialGeometry.riemannianBallOf_mono _ _
       (sub_le_sub_right (modelRadius_anti W.eps_pos hde) 1)).trans W.source_capture
 
-theorem orientedWitness_mono_of_regular {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+theorem orientedWitness_mono_of_regular {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     (hS : IsSolutionOn S D) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1) {x : M} {t : ℝ}
     (hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
@@ -167,11 +167,11 @@ theorem orientedWitness_mono_of_regular {D : RealTimeInterval}
   exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
 
 theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed 0 T hT)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT)) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
-    {x : M} {t : ℝ} (hw : OrientedWitness S (RealTimeInterval.closed 0 T hT) o delta kappa x t) :
-    OrientedWitness S (RealTimeInterval.closed 0 T hT) o eps kappa x t := by
+    {x : M} {t : ℝ} (hw : OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT) o delta kappa x t) :
+    OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT) o eps kappa x t := by
   obtain ⟨W, oN, hO⟩ := hw
   have hstart : 0 ≤ t - (delta * S.scalar t x)⁻¹ := by
     exact (W.window_mem ⟨le_rfl, sub_le_self _
@@ -180,7 +180,7 @@ theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
     simpa only [modelDepth, mul_inv, div_eq_mul_inv, neg_mul, sub_eq_add_neg] using hstart
   have hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈
-        (RealTimeInterval.closed 0 T hT).regular := by
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
     intro s hs
     have hl := div_lt_div_of_pos_right hs.1 W.scalar_pos
     have hr := div_neg_of_neg_of_pos hs.2 W.scalar_pos

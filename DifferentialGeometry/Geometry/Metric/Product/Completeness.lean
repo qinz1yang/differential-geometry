@@ -27,8 +27,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_fst_le_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x y : M × N) :
@@ -67,8 +67,8 @@ theorem riemannianEDistOf_fst_le_prod
         simp only [map_zero, le_refl]
       · exact (h.pos (γ t).2 v hv).le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_snd_le_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x y : M × N) :
@@ -107,8 +107,8 @@ theorem riemannianEDistOf_snd_le_prod
         simp only [map_zero, le_refl]
       · exact (g.pos (γ t).1 v hv).le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_prod_left
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x y : M) (z : N) :
@@ -155,8 +155,8 @@ theorem riemannianEDistOf_prod_left
         simp
   · exact riemannianEDistOf_fst_le_prod g h (x, z) (y, z)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_prod_right
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M) (y z : N) :
@@ -203,8 +203,8 @@ theorem riemannianEDistOf_prod_right
         simp
   · exact riemannianEDistOf_snd_le_prod g h (x, y) (x, z)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.prod
     [SigmaCompactSpace M] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
@@ -284,8 +284,8 @@ theorem RiemannianMetricComplete.prod
   obtain ⟨y, hy⟩ := hsSnd
   exact ⟨(x, y), by simpa only [Prod.eta] using hx.prodMk_nhds hy⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.fst_of_prod
     [SigmaCompactSpace M] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
@@ -334,8 +334,8 @@ theorem RiemannianMetricComplete.fst_of_prod
   simpa only [Function.comp_def] using
     continuous_fst.continuousAt.tendsto.comp hp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.snd_of_prod
     [SigmaCompactSpace M] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}

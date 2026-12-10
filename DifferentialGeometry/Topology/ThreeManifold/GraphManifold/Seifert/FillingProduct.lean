@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.PointwiseCurvatureBound
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -19,11 +21,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem fillingProduct_internal (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProduct_internal (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     ∀ r ∈ ({j} : Finset (Fin E.toTorus.pairing.count)),
       E.toTorus.leftPiece r ∈ E.toTorus.seamPair j ∧
@@ -34,40 +36,40 @@ theorem fillingProduct_internal (E : ElementaryPresentation (NoCuts.carrier Q))
   exact ⟨E.toTorus.left_mem_seamPair j, E.toTorus.right_mem_seamPair j⟩
 
 @[reducible]
-def fillingProductCarrier (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingProductCarrier (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) : CompactCarrier.{u} :=
   E.toTorus.restrictAlongCarrier (E.toTorus.seamPair j) {j} (fillingProduct_internal E j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
-instance fillingProductCarrierCharts (E : ElementaryPresentation (NoCuts.carrier Q))
+instance fillingProductCarrierCharts (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     ChartedSpace (EuclideanHalfSpace 3) (fillingProductCarrier E j).Carrier :=
   (fillingProductCarrier E j).charts
 
-instance fillingProductCarrier_smooth (E : ElementaryPresentation (NoCuts.carrier Q))
+instance fillingProductCarrier_smooth (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     IsManifold (modelWithCornersEuclideanHalfSpace 3) ∞ (fillingProductCarrier E j).Carrier :=
   (fillingProductCarrier E j).smooth
 
-def fillingProductFold (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingProductFold (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) : (fillingProductCarrier E j).Carrier → Q.Carrier :=
   E.toTorus.restrictAlongMap (E.toTorus.seamPair j) {j} (fillingProduct_internal E j)
 
-theorem fillingProductFold_smooth (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductFold_smooth (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
-    ContMDiff (fillingProductCarrier E j).model (NoCuts.carrier Q).model ∞
+    ContMDiff (fillingProductCarrier E j).model (Geometrization.carrier Q).model ∞
       (fillingProductFold E j) :=
   E.toTorus.contMDiff_restrictAlongMap (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
-theorem fillingProductFold_mfderiv (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductFold_mfderiv (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (x : (fillingProductCarrier E j).Carrier) :
-    Function.Bijective (mfderiv (fillingProductCarrier E j).model (NoCuts.carrier Q).model
+    Function.Bijective (mfderiv (fillingProductCarrier E j).model (Geometrization.carrier Q).model
       (fillingProductFold E j) x) :=
   E.toTorus.mfderiv_restrictAlongMap_bijective (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _) x
 
-def fillingProductCollar (E : ElementaryPresentation (NoCuts.carrier Q))
+def fillingProductCollar (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count)
     (a : E.toTorus.AlongBoundarySide (E.toTorus.seamPair j) {j}) :
     PartialDiffeomorph halfCollarModel (fillingProductCarrier E j).model
@@ -75,21 +77,21 @@ def fillingProductCollar (E : ElementaryPresentation (NoCuts.carrier Q))
   E.toTorus.restrictAlongBoundaryCollar (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _) a
 
-theorem fillingProductCollar_source (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductCollar_source (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count)
     (a : E.toTorus.AlongBoundarySide (E.toTorus.seamPair j) {j}) :
     (fillingProductCollar E j a).source = halfCollarSource :=
   E.toTorus.restrictAlongHalfCollar_source (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) a
 
-theorem fillingProductCollar_disjoint (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductCollar_disjoint (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     Pairwise fun a a' : E.toTorus.AlongBoundarySide (E.toTorus.seamPair j) {j} =>
       Disjoint (fillingProductCollar E j a).target (fillingProductCollar E j a').target :=
   E.toTorus.restrictAlongHalfCollar_disjoint (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j)
 
-theorem fillingProduct_boundary_iff (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProduct_boundary_iff (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (x : (fillingProductCarrier E j).Carrier) :
     (fillingProductCarrier E j).model.IsBoundaryPoint x ↔
       ∃ a : E.toTorus.AlongBoundarySide (E.toTorus.seamPair j) {j}, ∃ t : Torus,
@@ -99,7 +101,7 @@ theorem fillingProduct_boundary_iff (E : ElementaryPresentation (NoCuts.carrier 
       (E.toTorus.alongBoundaryImage_mem_iff (E.toTorus.seamPair j) {j}
         (fillingProduct_internal E j) x)
 
-theorem fillingProductFold_collar (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductFold_collar (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count)
     (a : E.toTorus.AlongBoundarySide (E.toTorus.seamPair j) {j})
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -114,22 +116,22 @@ theorem fillingProductFold_collar (E : ElementaryPresentation (NoCuts.carrier Q)
 
 def fillingHostFibreChange {r : ℕ} (B : PlanarBase.{u} r)
     (g : B.surface.Carrier → Circle)
-    (hg : ContMDiff (SurfaceModel.model B.surface.kind) (𝓡 1) ∞ g) :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
-      (SurfaceModel.model B.surface.kind).prod (𝓡 1)⟯ B.surface.Carrier × Circle where
+    (hg : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) (𝓡 1) ∞ g) :
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)⟯ B.surface.Carrier × Circle where
   toFun x := (x.1, g x.1 * x.2)
   invFun y := (y.1, (g y.1)⁻¹ * y.2)
   left_inv x := by simp
   right_inv y := by simp
   contMDiff_toFun := by
-    have h := (AnnulusStraightening.fibreRotate g hg 1 (Or.inl rfl)).contMDiff
+    have h := (Seifert.fibreRotate g hg 1 (Or.inl rfl)).contMDiff
     exact h.congr (fun x => by
       change (x.1, g x.1 * x.2) = (x.1, g x.1 * x.2 ^ (1 : ℤ))
       rw [zpow_one])
   contMDiff_invFun := by
-    have h := (AnnulusStraightening.fibreRotate g hg 1 (Or.inl rfl)).symm.contMDiff
+    have h := (Seifert.fibreRotate g hg 1 (Or.inl rfl)).symm.contMDiff
     exact h.congr (fun x => by
-      rw [AnnulusStraightening.fibreRotate_symm_apply, zpow_one]
+      rw [Seifert.fibreRotate_symm_apply, zpow_one]
       change (x.1, (g x.1)⁻¹ * x.2) = (x.1, (g x.1)⁻¹ * x.2)
       rfl)
 
@@ -139,7 +141,7 @@ def fillingHostPhase {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r) (n : ℤ)
 
 theorem fillingHostPhase_smooth {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
     (hi : i.val ≠ 0) (n : ℤ) :
-    ContMDiff (SurfaceModel.model B.surface.kind) (𝓡 1) ∞ (fillingHostPhase B i n) := by
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) (𝓡 1) ∞ (fillingHostPhase B i n) := by
   intro z
   have hz : B.embedding z ∈ planarModel r := B.range_embedding ▸ Set.mem_range_self z
   have hnorm := hz.2 i hi
@@ -162,18 +164,18 @@ theorem fillingHostPhase_inner {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
     simp [planarCircleMap, planarRadius, hi, Complex.real_smul]
   rw [he, unitOf_smul (by norm_num), inv_zpow']
 
-theorem fillingMeridian_normalization (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingMeridian_normalization (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b) :
-    ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
-      Merge.fibreShear (-q) • E.mergeSlope j b = meridianSlope := by
+    ∃ q : ℤ, E.mergeSlope j b = Seifert.sectionSlope q ∧
+      Seifert.fibreShear (-q) • E.mergeSlope j b = meridianSlope := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
   refine ⟨q, hq, ?_⟩
-  rw [hq, Merge.fibreShear_smul_sectionSlope, add_neg_cancel, Merge.sectionSlope_zero]
+  rw [hq, Seifert.fibreShear_smul_sectionSlope, add_neg_cancel, Seifert.sectionSlope_zero]
 
 def fillingHostInnerChange {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
     (hi : i.val ≠ 0) (q : ℤ) :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
-      (SurfaceModel.model B.surface.kind).prod (𝓡 1)⟯ B.surface.Carrier × Circle :=
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)⟯ B.surface.Carrier × Circle :=
   fillingHostFibreChange B (fillingHostPhase B i q) (fillingHostPhase_smooth B i hi q)
 
 theorem fillingHostInnerChange_boundary {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
@@ -216,9 +218,9 @@ theorem fillingSolidBasisChange_meridian (n : ℤ) (t : Circle) :
     · rfl
   rw [hb, one_zpow, one_mul]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open Set
 open DifferentialGeometry.Topology.Manifold
@@ -491,9 +493,9 @@ theorem exists_solidExtension_of_meridianStabilizer
   rw [← fillingSolidDiscCircle_boundary, solidTorusDiscCircle.symm_apply_apply, hΘ]
   exact fillingSolidDiscCircle_boundary (f (t, v)).1 (f (t, v)).2
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 def cappingBaseSet : Set PlaneLift.{u} :=
   {z | ConeFilling.filledFunction z.down ≤ 0}
@@ -528,15 +530,15 @@ instance : IsManifold (𝓡∂ 2) ∞ cappingBaseSet.{u} := cappingBaseAtlas.isM
 
 def sectionCappingDiffeomorph (q : ℤ) :
     (cappingBaseSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯
-      (Merge.sectionFilling q).filledSet.{u} where
+      (Seifert.sectionFilling q).filledSet.{u} where
   toFun x := ⟨(ULift.up (6 * (x.1.val.down - ((3 / 2 : ℝ) : ℂ))), x.2), by
-    rw [Merge.mem_filledSet_sectionFilling_iff]
+    rw [Seifert.mem_filledSet_sectionFilling_iff]
     have he : ((3 / 2 : ℝ) : ℂ) + 6 * (x.1.val.down - ((3 / 2 : ℝ) : ℂ)) / 6 =
         x.1.val.down := by ring
     rw [he]
     exact x.1.property⟩
   invFun y := (⟨ULift.up (((3 / 2 : ℝ) : ℂ) + y.val.1.down / 6),
-    (Merge.mem_filledSet_sectionFilling_iff q y.val).mp y.property⟩, y.val.2)
+    (Seifert.mem_filledSet_sectionFilling_iff q y.val).mp y.property⟩, y.val.2)
   left_inv x := by
     apply Prod.ext
     · apply Subtype.ext
@@ -552,7 +554,7 @@ def sectionCappingDiffeomorph (q : ℤ) :
       ring
     · rfl
   contMDiff_toFun := by
-    apply ((Merge.sectionFilling q).filledAtlas.contMDiff_iff_subtype_val _).mpr
+    apply ((Seifert.sectionFilling q).filledAtlas.contMDiff_iff_subtype_val _).mpr
     have ha : ContDiff ℝ ∞ (fun z : ℂ => 6 * (z - ((3 / 2 : ℝ) : ℂ))) :=
       contDiff_const.mul (contDiff_id.sub contDiff_const)
     exact (contMDiff_planeLift_up.comp (ha.contMDiff.comp
@@ -560,16 +562,16 @@ def sectionCappingDiffeomorph (q : ℤ) :
         (cappingBaseAtlas.contMDiff_subtype_val.comp contMDiff_fst)))).prodMk contMDiff_snd
   contMDiff_invFun := by
     refine ContMDiff.prodMk ?_
-      (contMDiff_snd.comp (Merge.sectionFilling q).filledAtlas.contMDiff_subtype_val)
+      (contMDiff_snd.comp (Seifert.sectionFilling q).filledAtlas.contMDiff_subtype_val)
     apply (cappingBaseAtlas.contMDiff_iff_subtype_val _).mpr
     have ha : ContDiff ℝ ∞ (fun z : ℂ => ((3 / 2 : ℝ) : ℂ) + z / 6) :=
       contDiff_const.add (contDiff_id.div_const 6)
     exact contMDiff_planeLift_up.comp (ha.contMDiff.comp
       (contMDiff_planeLift_down.comp
-        (contMDiff_fst.comp (Merge.sectionFilling q).filledAtlas.contMDiff_subtype_val)))
+        (contMDiff_fst.comp (Seifert.sectionFilling q).filledAtlas.contMDiff_subtype_val)))
 
 def cappingPantsBaseDiffeomorph (B : PlanarBase.{u} 3) :
-    planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, SurfaceModel.model B.surface.kind⟯ B.surface.Carrier :=
+    planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind⟯ B.surface.Carrier :=
   pantsPlanarBase.isSmoothEmbedding.diffeomorphOfRangeEq B.isSmoothEmbedding
     (by rw [pantsPlanarBase.range_embedding, B.range_embedding])
 
@@ -645,7 +647,7 @@ theorem cappingPolarPoint_outer (t : Circle) :
   have hsq : ‖cappingPolarPoint (cappingOuterRadius t) t‖ ^ 2 = 3 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
+  exact Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
 
 theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
     ConeFilling.filledFunction (cappingPolarPoint r t) ≤ 0 ↔
@@ -688,7 +690,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hsq.le
     rw [← hf] at hprod
     have h9 : ‖cappingPolarPoint r t‖ ^ 2 ≤ 3 ^ 2 := by linarith only [hn, hprod]
-    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) h9
+    exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (by norm_num) h9
 
 theorem cappingOuterRadius_smooth : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ cappingOuterRadius := by
   have h : ContDiff ℝ ∞ (fun z : ℂ =>
@@ -884,7 +886,7 @@ def cappingAnnulusDiffeomorph :
 
 def sectionCappingAnnulusProductDiffeomorph (q : ℤ) :
     (planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯
-      (Merge.sectionFilling q).filledSet.{u} :=
+      (Seifert.sectionFilling q).filledSet.{u} :=
   (cappingAnnulusDiffeomorph.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (sectionCappingDiffeomorph q)
 
@@ -944,23 +946,23 @@ theorem cappingHostPhase_other (B : PlanarBase.{u} 3) (q : ℤ) (t : Circle) :
 theorem sectionCappingDiffeomorph_retainedCollar (q : ℤ) (i : Fin 2)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     ((sectionCappingDiffeomorph.{u} q).symm
-      ((Merge.sectionFilling q).externalCollar.{u} i p)).1.val.down =
+      ((Seifert.sectionFilling q).externalCollar.{u} i p)).1.val.down =
         (productCollar.{u} 3 (Or.inr rfl) (ConeFilling.externalPort i) p).val.1.down ∧
     ((sectionCappingDiffeomorph.{u} q).symm
-      ((Merge.sectionFilling q).externalCollar.{u} i p)).2 =
+      ((Seifert.sectionFilling q).externalCollar.{u} i p)).2 =
         unitOf ((productCollar.{u} 3 (Or.inr rfl) (ConeFilling.externalPort i) p).val.1.down -
           ((3 / 2 : ℝ) : ℂ)) ^ q * p.1.2 := by
-  have hval := (Merge.sectionFilling q).externalCollar_apply_val.{u} i hp
+  have hval := (Seifert.sectionFilling q).externalCollar_apply_val.{u} i hp
   constructor
   · change ((3 / 2 : ℝ) : ℂ) +
-      ((Merge.sectionFilling q).externalCollar i p).val.1.down / 6 = _
-    rw [← Merge.conePoint_sectionFilling, hval]
-    exact (Merge.sectionFilling q).conePoint_coneLift _
-      ((Merge.sectionFilling q).mem_outerAmbient_source_of.{u}
+      ((Seifert.sectionFilling q).externalCollar i p).val.1.down / 6 = _
+    rw [← Seifert.conePoint_sectionFilling, hval]
+    exact (Seifert.sectionFilling q).conePoint_coneLift _
+      ((Seifert.sectionFilling q).mem_outerAmbient_source_of.{u}
         (lt_trans (by norm_num) (ConeFilling.productCollar_far.{u} i hp))).1
-  · change ((Merge.sectionFilling q).externalCollar i p).val.2 = _
+  · change ((Seifert.sectionFilling q).externalCollar i p).val.2 = _
     have hs := congrArg Prod.snd hval
-    rw [Merge.coneLift_snd_sectionFilling] at hs
+    rw [Seifert.coneLift_snd_sectionFilling] at hs
     have hp2 : (productCollar.{u} 3 (Or.inr rfl)
         (ConeFilling.externalPort i) p).val.2 = p.1.2 := rfl
     rw [hp2] at hs
@@ -969,8 +971,8 @@ theorem sectionCappingDiffeomorph_retainedCollar (q : ℤ) (i : Fin 2)
 theorem exists_sectionCapping_annulusProduct (q : ℤ) :
     ∃ B : PlanarBase.{u} 2,
       Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮
-        (SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
-          (Merge.sectionFilling q).filledSet.{u}) :=
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
+          (Seifert.sectionFilling q).filledSet.{u}) :=
   ⟨annulusPlanarBase, ⟨sectionCappingAnnulusProductDiffeomorph q⟩⟩
 
 def cappingOuterPhasePath (q : ℤ) : C(unitInterval × Circle, Circle) where
@@ -1219,7 +1221,7 @@ theorem cappingOuterDisc_denominator (x : UnitDisc.{u}) :
   have hx : ‖x.down.val‖ ≤ 1 := by
     have hh := x.down.property
     change ‖x.down.val‖ ^ 2 ≤ 1 at hh
-    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
+    exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
   intro he
   have hh := congrArg norm (sub_eq_zero.mp he)
   rw [norm_mul] at hh
@@ -1258,9 +1260,9 @@ theorem cappingOuter_boundary_identity (t : Circle) :
     field_simp
   rw [he, inv_div]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 def outerCappingRing : Set ℂ :=
   {w | ‖w‖ ≤ 2 ∧ 2 / 35 ≤ ‖w + (12 / 35 : ℂ)‖}
@@ -1308,7 +1310,7 @@ theorem outerCapping_inverse_mem (z : ℂ)
     exact (div_le_iff₀ hd).mpr (by linarith only [hp])
   · have hsq : (2 / 35 : ℝ) ^ 2 ≤
         ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 := by linarith only [hf']
-    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (norm_nonneg _) hsq
+    exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (norm_nonneg _) hsq
 
 theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
     (z - (3 / 2 : ℂ))⁻¹ ∈ outerCappingRing ↔
@@ -1349,7 +1351,7 @@ theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
       have h4' : 0 ≤ (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) * (4 / 35 : ℝ) := by
         rw [mul_comm]; exact h4
       have h5 := nonneg_of_mul_nonneg_left h4' (by norm_num : (0 : ℝ) < 4 / 35)
-      exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (norm_nonneg _) (by linarith only [h5])
+      exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (norm_nonneg _) (by linarith only [h5])
   · rintro ⟨hp, hm⟩
     exact outerCapping_inverse_mem z hp hm
 
@@ -1548,7 +1550,7 @@ def outerCappingDisc (x : UnitDisc.{u}) : outerCappingBaseSet.{u} :=
     have hx : ‖x.down.val‖ ≤ 1 := by
       have hh := x.down.property
       change ‖x.down.val‖ ^ 2 ≤ 1 at hh
-      exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
+      exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
     exact (outerCappingFunction_nonpos_iff _).mpr
       (outerCapping_disc_mem x.down.val hx)⟩
 
@@ -1604,9 +1606,9 @@ theorem outerCapping_cover (y : outerCappingBaseSet.{u}) :
     · apply Subtype.ext
       exact ULift.ext he.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 theorem outerCapping_overlap (z x : ℂ) (hz : z ∈ planarModel 3) (hx : ‖x‖ ≤ 1)
     (he : (z - (3 / 2 : ℂ))⁻¹ = x / (3 - (3 / 2 : ℂ) * x)) :
@@ -1641,9 +1643,9 @@ theorem outerCapping_overlap (z x : ℂ) (hz : z ∈ planarModel 3) (hx : ‖x�
   rw [hx1, one_mul] at hn
   linarith only [hn]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 theorem outerCappingFunction_nonpos_iff_radius (z : ℂ) :
     outerCappingFunction z ≤ 0 ↔
@@ -1713,7 +1715,7 @@ theorem outerCappingPolarPoint_outer (t : Circle) :
   have hsq : ‖outerCappingPolarPoint (outerCappingOuterRadius t) t‖ ^ 2 = 2 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
+  exact Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
 
 theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle) :
     outerCappingFunction (outerCappingPolarPoint r t) ≤ 0 ↔
@@ -1756,7 +1758,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hsq.le
     rw [← hf] at hprod
     have h9 : ‖outerCappingPolarPoint r t‖ ^ 2 ≤ 2 ^ 2 := by linarith only [hn, hprod]
-    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) h9
+    exact DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.nonneg_le_of_sq_le_sq (by norm_num) h9
 
 theorem outerCappingOuterRadius_smooth : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ outerCappingOuterRadius := by
   have h : ContDiff ℝ ∞ (fun z : ℂ =>
@@ -2005,7 +2007,7 @@ def outerCappingAnnulusProductDiffeomorph :
 theorem exists_outerCapping_annulusProduct :
     ∃ B : PlanarBase.{u} 2,
       Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮
-        (SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
           outerCappingProductSet.{u}) :=
   ⟨annulusPlanarBase, ⟨outerCappingAnnulusProductDiffeomorph⟩⟩
 
@@ -2030,17 +2032,17 @@ def outerCappingCapFibreChange (q : ℤ) :
   left_inv x := by simp
   right_inv y := by simp
   contMDiff_toFun := by
-    have h := (AnnulusStraightening.fibreRotate (outerCappingCapPhase q)
+    have h := (Seifert.fibreRotate (outerCappingCapPhase q)
       (outerCappingCapPhase_smooth q) 1 (Or.inl rfl)).contMDiff
     exact h.congr (fun x => by
       change (x.1, outerCappingCapPhase q x.1 * x.2) =
         (x.1, outerCappingCapPhase q x.1 * x.2 ^ (1 : ℤ))
       rw [zpow_one])
   contMDiff_invFun := by
-    have h := (AnnulusStraightening.fibreRotate (outerCappingCapPhase q)
+    have h := (Seifert.fibreRotate (outerCappingCapPhase q)
       (outerCappingCapPhase_smooth q) 1 (Or.inl rfl)).symm.contMDiff
     exact h.congr (fun x => by
-      rw [AnnulusStraightening.fibreRotate_symm_apply, zpow_one]
+      rw [Seifert.fibreRotate_symm_apply, zpow_one]
       change (x.1, (outerCappingCapPhase q x.1)⁻¹ * x.2) =
         (x.1, (outerCappingCapPhase q x.1)⁻¹ * x.2)
       rfl)
@@ -2142,4 +2144,4 @@ theorem outerCappingProduct_cover (q : ℤ) (y : outerCappingProductSet.{u}) :
     rw [hx, mul_inv_cancel_left]
     exact outerCappingProductDiffeomorph.apply_symm_apply y
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

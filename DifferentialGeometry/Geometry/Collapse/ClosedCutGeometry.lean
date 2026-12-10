@@ -60,7 +60,7 @@ inductive HyperbolicOrCollapsed {M : ConnectedClosedOrientedManifold.{u} 3}
       (metric : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
       (induced : isInducedCutMetric g D i metric)
       (closed : (D.component i).model.boundary (D.component i).Carrier = ∅)
-      (curvature : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow metric 0)
+      (curvature : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow metric 0)
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -171,29 +171,29 @@ theorem exists_sectionalBoundedBelow_isInducedCutMetric_of_closed_cut_component
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (hclosed : (D.component i).model.boundary (D.component i).Carrier = ∅)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier) {K : ℝ}
-    (hsec : Riemannian.SectionalBoundedBelow h K) :
+    (hsec : Comparison.SectionalBoundedBelow h K) :
     ∃ g' : SmoothRiemannianMetric (𝓡 3) M.Carrier,
-      Riemannian.SectionalBoundedBelow g' K ∧ isInducedCutMetric g' D i h := by
+      Comparison.SectionalBoundedBelow g' K ∧ isInducedCutMetric g' D i h := by
   obtain ⟨e, he⟩ := exists_diffeomorph_of_closed_cut_component M D i hclosed
   have hfun : (⇑e : (D.component i).Carrier → M.Carrier) = cutPieceMap D i := funext he
-  refine ⟨DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm,
-    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h e.symm,
+    DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec, ?_⟩
   intro x v w
-  have hback := DifferentialGeometry.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm h e
+  have hback := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm h e
   calc h.inner x v w
-      = (DifferentialGeometry.Diffeomorph.pullbackMetricCross
-          (DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm) e).inner x v w := by
+      = (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h e.symm) e).inner x v w := by
         rw [hback]
     _ = _ := by
-        rw [DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner, hfun]
+        rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hfun]
 
 theorem exists_sectional_nonneg_of_closed_cut_component (M : ConnectedClosedOrientedManifold.{u} 3)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (hclosed : (D.component i).model.boundary (D.component i).Carrier = ∅)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
-    (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow h 0) :
+    (hsec : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow h 0) :
     ∃ g' : SmoothRiemannianMetric (𝓡 3) M.Carrier,
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0 := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0 := by
   obtain ⟨g', hg', -⟩ :=
     exists_sectionalBoundedBelow_isInducedCutMetric_of_closed_cut_component M D i hclosed h hsec
   exact ⟨g', hg'⟩
@@ -204,20 +204,20 @@ theorem sectionalBoundedBelow_of_isInducedCutMetric_of_closed
     (hclosed : (D.component i).model.boundary (D.component i).Carrier = ∅)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {K : ℝ}
-    (hsec : Riemannian.SectionalBoundedBelow h K) :
-    Riemannian.SectionalBoundedBelow g K := by
+    (hsec : Comparison.SectionalBoundedBelow h K) :
+    Comparison.SectionalBoundedBelow g K := by
   obtain ⟨e, he⟩ := exists_diffeomorph_of_closed_cut_component M D i hclosed
   have hfun : (⇑e : (D.component i).Carrier → M.Carrier) = cutPieceMap D i := funext he
-  have hh : h = DifferentialGeometry.Diffeomorph.pullbackMetricCross g e := by
+  have hh : h = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner, hfun]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hfun]
     exact hind x v w
-  have hg : g = DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm := by
+  have hg : g = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h e.symm := by
     rw [hh]
-    exact (DifferentialGeometry.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm g e.symm).symm
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm g e.symm).symm
   rw [hg]
-  exact DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
+  exact DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
 
 theorem sectionalBoundedBelow_zero_of_nonnegative_cut_piece
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M)
@@ -225,8 +225,8 @@ theorem sectionalBoundedBelow_zero_of_nonnegative_cut_piece
     (metric : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (induced : isInducedCutMetric g D i metric)
     (closed : (D.component i).model.boundary (D.component i).Carrier = ∅)
-    (curvature : Riemannian.SectionalBoundedBelow metric 0) :
-    Riemannian.SectionalBoundedBelow g 0 ∧
+    (curvature : Comparison.SectionalBoundedBelow metric 0) :
+    Comparison.SectionalBoundedBelow g 0 ∧
       ∃ e : Diffeomorph (D.component i).model (𝓡 3) (D.component i).Carrier M.Carrier ∞,
         ∀ x, e x = cutPieceMap D i x := by
   exact ⟨sectionalBoundedBelow_of_isInducedCutMetric_of_closed g D i closed metric induced

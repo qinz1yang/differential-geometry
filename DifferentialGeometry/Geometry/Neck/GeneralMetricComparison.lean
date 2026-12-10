@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -15,16 +14,15 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
     {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps) :
+    (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) :
     DifferentialGeometry.MetricComparison h g F U times order eps where
   pullback := C.pullback
   pullback_eq := C.pullback_eq
@@ -36,12 +34,12 @@ noncomputable def _root_.DifferentialGeometry.Geometry.Neck.toGeneralMetricCompa
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
     {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : DifferentialGeometry.MetricComparison h g F U times order eps) :
-    Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps where
+    DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps where
   pullback := C.pullback
   pullback_eq := C.pullback_eq
   jet := C.jet

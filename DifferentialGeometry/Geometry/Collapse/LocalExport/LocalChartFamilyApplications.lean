@@ -14,9 +14,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,8 +26,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Abstract
 
@@ -301,7 +300,7 @@ variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s
 theorem exists_cutoff_eq_one
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (x : X) :
-    x ∈ scaledSplittingStratum.{u, 0} ρ hρ β 0 ∨
+    x ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρ β 0 ∨
       (∃ j ∈ L.circle.centres, L.circle.cutoff j x = 1) ∨
       (∃ j ∈ L.slim.centres, L.slim.cutoff j x = 1) ∨
       ∃ j ∈ L.edge.centres, L.edge.cutoff j x = 1 := by
@@ -367,7 +366,6 @@ end Family
 
 section Tail
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 
 end Tail
 

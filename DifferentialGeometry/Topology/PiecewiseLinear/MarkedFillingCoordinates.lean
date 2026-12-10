@@ -19,7 +19,7 @@ theorem IsPLHomeomorphInto.exists_boundary_product_coordinates_of_carrying_rims
     {n : ℕ} (L : Fin n → Set M) (hn : 1 < n)
     (hL : ∀ i, IsPolyhedralSphere (n := 3) 1 (L i))
     (hLC : ∀ i, L i ⊆ u '' frontier C) (hdis : Pairwise fun i j => Disjoint (L i) (L j))
-    (hgen : ∀ i, CarriesFundamentalGroupOnto (L i) S) :
+    (hgen : ∀ i, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (L i) S) :
     ∃ (J Q : Set (EuclideanSpace ℝ (Fin 3)))
       (f : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
       (q : Fin n → EuclideanSpace ℝ (Fin 3)),
@@ -129,7 +129,7 @@ theorem exists_marked_filling_boundary_coordinates
     · exact hdis e i hi j hj hij
     · exact (hdis e i hi j hj hij).symm
     · exact (hkl rfl).elim
-  have hgen : ∀ k, CarriesFundamentalGroupOnto (L k) (Sp e) := by
+  have hgen : ∀ k, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (L k) (Sp e) := by
     intro k
     fin_cases k
     · exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1

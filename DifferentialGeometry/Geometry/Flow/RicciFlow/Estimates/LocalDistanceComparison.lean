@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -17,10 +17,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem riemannianEDistOf_exp_bounds_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C s t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ r ∈ Icc a b, ∀ x : M,
@@ -48,7 +48,7 @@ theorem riemannianEDistOf_exp_bounds_of_curvature_bound
 
 theorem riemannianEDistOf_exp_bounds_on_terminal_ball
     (g : SmoothRiemannianMetric I M) (W : TopologicalSpace.Opens M)
-    (S : SolutionFamily (I := I) (M := W)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ r ∈ Icc a b, ∀ x : W,
@@ -75,7 +75,7 @@ theorem riemannianEDistOf_exp_bounds_on_terminal_ball
 
 theorem isCompact_intrinsic_closedBall_of_terminal_ball
     (g : SmoothRiemannianMetric I M) (W : TopologicalSpace.Opens M)
-    (S : SolutionFamily (I := I) (M := W)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ u ∈ Icc a b, ∀ x : W,
@@ -102,7 +102,7 @@ theorem isCompact_intrinsic_closedBall_of_terminal_ball
   have hclosed : IsClosed {x : W | riemannianEDistOf (S.metric t) p x ≤ r} := by
     apply isClosed_le ?_ continuous_const
     unfold riemannianEDistOf
-    exact Geometry.Riemannian.continuous_riemannianEDist (S.metric t) p
+    exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric t) p
   apply hK.of_isClosed_subset hclosed
   intro x hx
   have hbound := (riemannianEDistOf_exp_bounds_of_curvature_bound S hS hcarrier hregular hRm

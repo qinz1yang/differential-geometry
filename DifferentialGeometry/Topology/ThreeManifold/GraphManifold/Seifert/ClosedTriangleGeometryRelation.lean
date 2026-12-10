@@ -127,14 +127,14 @@ noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
 
 variable {E H X M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
 
 def FoldRel (g : SmoothRiemannianMetric I X) (N : Set X) (F : X → M) (y y' : X) : Prop :=
-  ∃ γ : X ≃ₘ⟮I, I⟯ X, Diffeomorph.pullbackMetric g γ = g ∧ γ y = y' ∧
+  ∃ γ : X ≃ₘ⟮I, I⟯ X, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g ∧ γ y = y' ∧
     ∃ U : Set X, IsOpen U ∧ y ∈ U ∧ U ⊆ N ∧ Set.MapsTo γ U N ∧ ∀ z ∈ U, F (γ z) = F z
 
 namespace FoldRel
@@ -142,12 +142,12 @@ namespace FoldRel
 variable {g : SmoothRiemannianMetric I X} {N : Set X} {F : X → M}
 
 protected theorem refl (hN : IsOpen N) {y : X} (hy : y ∈ N) : FoldRel g N F y y :=
-  ⟨Diffeomorph.refl I X ∞, Diffeomorph.pullbackMetric_refl g, rfl, N, hN, hy, subset_rfl,
+  ⟨Diffeomorph.refl I X ∞, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl g, rfl, N, hN, hy, subset_rfl,
     fun _ hz => hz, fun _ _ => rfl⟩
 
 protected theorem symm {y y' : X} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
-  refine ⟨γ.symm, DifferentialGeometry.Diffeomorph.pullbackMetric_symm_eq (g := g) (γ := γ) hγ, ?_, γ.symm ⁻¹' U, hU.preimage γ.symm.continuous, ?_, ?_, ?_,
+  refine ⟨γ.symm, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_symm_eq (g := g) (γ := γ) hγ, ?_, γ.symm ⁻¹' U, hU.preimage γ.symm.continuous, ?_, ?_, ?_,
     ?_⟩
   · rw [← hyy, Diffeomorph.symm_apply_apply]
   · change γ.symm y' ∈ U
@@ -167,7 +167,7 @@ protected theorem trans {y y' y'' : X} (h : FoldRel g N F y y') (h' : FoldRel g 
     FoldRel g N F y y'' := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
   obtain ⟨γ', hγ', hyy', U', hU', hyU', hUN', hmaps', hF'⟩ := h'
-  refine ⟨γ.trans γ', DifferentialGeometry.Diffeomorph.pullbackMetric_trans_eq_of_isometry (g := g) (γ := γ) (γ' := γ') hγ hγ', ?_, U ∩ γ ⁻¹' U',
+  refine ⟨γ.trans γ', DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans_eq_of_isometry (g := g) (γ := γ) (γ' := γ') hγ hγ', ?_, U ∩ γ ⁻¹' U',
     hU.inter (hU'.preimage γ.continuous), ⟨hyU, ?_⟩, fun z hz => hUN hz.1, ?_, ?_⟩
   · change γ' (γ y) = y''
     rw [hyy, hyy']
@@ -203,8 +203,8 @@ theorem metricFiberCompatible_of_foldRel [TopologicalSpace M] [ChartedSpace H M]
     (hF : IsLocalDiffeomorph I I ∞ (fun p : N => F p))
     (hrel : ∀ y y' : X, y ∈ N → y' ∈ N → F y = F y' → FoldRel g N F y y') :
     metricFiberCompatible (g.restrictOpen N) (fun p : N => F p) hF := by
-  refine metricFiberCompatible_of_foldPairs g N _ hF fun y y' hyy => ?_
+  refine DifferentialGeometry.Geometry.metricFiberCompatible_of_foldPairs g N _ hF fun y y' hyy => ?_
   obtain ⟨γ, hγ, hyy', U, hU, hyU, hUN, hmaps, hFU⟩ := hrel y y' y.2 y'.2 hyy
   exact ⟨γ, hγ, hyy', ⟨U, hU⟩, hyU, hUN, hmaps, fun z => hFU z z.2⟩
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation

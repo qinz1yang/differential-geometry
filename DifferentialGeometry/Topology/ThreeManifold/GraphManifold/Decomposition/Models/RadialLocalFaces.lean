@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialFibreFacesCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -49,33 +49,33 @@ theorem radial_fibre_level_iff {b : radialCircleBase} {t : ℝ} :
     change height p = t
     exact (radial_fibre_height b p hp).trans ht
 
-theorem radial_fibre_horizontal_iff {b : radialCircleBase} {F : radialSlims.ResidualFace} :
-    radialCircleBundle.fibre b ⊆ radialSlims.residualSet F ↔
+theorem radial_fibre_horizontal_iff {b : radialCircleBase} {F : RadialTorusSlimCores.radialSlims.ResidualFace} :
+    radialCircleBundle.fibre b ⊆ RadialTorusSlimCores.radialSlims.residualSet F ↔
       ‖b.val.val‖ ^ 2 = (3 / 4 : ℝ) := by
   rw [radial_residual_height, radial_fibre_level_iff]
   constructor <;> intro h <;> linarith only [h]
 
-theorem radial_wholeVertical_height (C : radialEdgeBundle.EdgeBaseComponent) :
-    radialEdgeBundle.wholeVertical C = {p | height p = -(3 / 4 : ℝ)} := by
+theorem radial_wholeVertical_height (C : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent) :
+    RadialEdgeBundle.radialEdgeBundle.wholeVertical C = {p | height p = -(3 / 4 : ℝ)} := by
   unfold EdgeBundle.wholeVertical
   rw [radialBaseComponent_univ]
   exact radial_vertical_height
 
 theorem radial_fibre_vertical_iff {b : radialCircleBase}
-    {C : radialEdgeBundle.EdgeBaseComponent} :
-    radialCircleBundle.fibre b ⊆ radialEdgeBundle.wholeVertical C ↔
+    {C : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent} :
+    radialCircleBundle.fibre b ⊆ RadialEdgeBundle.radialEdgeBundle.wholeVertical C ↔
       ‖b.val.val‖ ^ 2 = (7 / 8 : ℝ) := by
   rw [radial_wholeVertical_height, radial_fibre_level_iff]
   constructor <;> intro h <;> linarith only [h]
 
-theorem radial_newEnd_unique (e : radialSlims.NewEnd) : e = radialNewEnd := by
+theorem radial_newEnd_unique (e : RadialTorusSlimCores.radialSlims.NewEnd) : e = radialNewEnd := by
   apply Subtype.ext
   apply Subtype.ext
   apply Prod.ext
   · exact @Subsingleton.elim (Fin 1) inferInstance _ _
-  · exact radialSlim_new_true e
+  · exact RadialTorusSlimCores.radialSlim_new_true e
 
-theorem radial_residual_unique (F : radialSlims.ResidualFace) : F = radialResidualFace := by
+theorem radial_residual_unique (F : RadialTorusSlimCores.radialSlims.ResidualFace) : F = radialResidualFace := by
   cases F with
   | inl F =>
     have hf := radial_neighbour_unique F.val
@@ -84,13 +84,13 @@ theorem radial_residual_unique (F : radialSlims.ResidualFace) : F = radialResidu
     exact (hn rfl).elim
   | inr e => exact congrArg Sum.inr (radial_newEnd_unique e)
 
-theorem radial_component_unique (C : radialEdgeBundle.EdgeBaseComponent) :
+theorem radial_component_unique (C : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent) :
     C = radialBaseComponent := by
   apply Subtype.ext
   rw [radialBaseComponent_univ, radialBaseComponent_univ]
 
-def radialFaceEquiv : Fin 2 ≃ CircleFaceLabel radialSlims.ResidualFace
-    radialEdgeBundle.EdgeBaseComponent where
+def radialFaceEquiv : Fin 2 ≃ CircleFaceLabel RadialTorusSlimCores.radialSlims.ResidualFace
+    RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent where
   toFun l := if l = 0 then .horizontal radialResidualFace else .vertical radialBaseComponent
   invFun f := match f with
     | .horizontal _ => 0
@@ -111,19 +111,19 @@ def radialFaceEquiv : Fin 2 ≃ CircleFaceLabel radialSlims.ResidualFace
       rfl
 
 theorem radial_fibre_face_iff {l : Fin 2} {b : radialCircleBase} :
-    radialCircleBundle.fibre b ⊆ circleFaceSet radialSlims radialEdgeBundle
+    radialCircleBundle.fibre b ⊆ circleFaceSet RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle
       (radialFaceEquiv l) ↔ radialCircleDefining l b = 0 := by
   fin_cases l
-  · change radialCircleBundle.fibre b ⊆ radialSlims.residualSet radialResidualFace ↔
+  · change radialCircleBundle.fibre b ⊆ RadialTorusSlimCores.radialSlims.residualSet radialResidualFace ↔
       (3 / 4 : ℝ) - ‖b.val.val‖ ^ 2 = 0
     rw [radial_fibre_horizontal_iff]
     constructor <;> intro h <;> linarith only [h]
-  · change radialCircleBundle.fibre b ⊆ radialEdgeBundle.wholeVertical radialBaseComponent ↔
+  · change radialCircleBundle.fibre b ⊆ RadialEdgeBundle.radialEdgeBundle.wholeVertical radialBaseComponent ↔
       ‖b.val.val‖ ^ 2 - (7 / 8 : ℝ) = 0
     rw [radial_fibre_vertical_iff]
     constructor <;> intro h <;> linarith only [h]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end radialFibreFacesDonor
 
@@ -132,7 +132,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 theorem radial_cbase_iff {b : radialCircleBase} : b ∈ radialCircleBundle.cbase ↔
     ∀ l : Fin 2, radialCircleDefining l b ≤ 0 := by
@@ -206,15 +206,15 @@ theorem radial_defining_onto (l : Fin 2) (b : radialCircleBase) :
 
 theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
     ∃ U : TopologicalSpace.Opens radialCircleBase, c ∈ U ∧
-      ∃ (L : Finset (CircleFaceLabel radialSlims.ResidualFace
-          radialEdgeBundle.EdgeBaseComponent))
-        (φ : CircleFaceLabel radialSlims.ResidualFace radialEdgeBundle.EdgeBaseComponent →
+      ∃ (L : Finset (CircleFaceLabel RadialTorusSlimCores.radialSlims.ResidualFace
+          RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent))
+        (φ : CircleFaceLabel RadialTorusSlimCores.radialSlims.ResidualFace RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent →
           radialCircleBase → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
           {c' | c' ∈ U ∧ c' ∈ radialCircleBundle.cbase ∧ φ f c' = 0} =
             {c' | c' ∈ U ∧ c' ∈ radialCircleBundle.cbase ∧
-              radialCircleBundle.fibre c' ⊆ circleFaceSet radialSlims radialEdgeBundle f}) ∧
+              radialCircleBundle.fibre c' ⊆ circleFaceSet RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
         radialCircleBundle.cbase ∩ (U : Set radialCircleBase) =
@@ -228,9 +228,9 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
       (isClosed_le continuous_const radialBaseNorm_smooth.continuous).inter
         (isClosed_le radialBaseNorm_smooth.continuous continuous_const)
     exact hcl.frontier_subset hc
-  let L : Finset (CircleFaceLabel radialSlims.ResidualFace
-      radialEdgeBundle.EdgeBaseComponent) := {radialFaceEquiv l}
-  let φ : CircleFaceLabel radialSlims.ResidualFace radialEdgeBundle.EdgeBaseComponent →
+  let L : Finset (CircleFaceLabel RadialTorusSlimCores.radialSlims.ResidualFace
+      RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent) := {radialFaceEquiv l}
+  let φ : CircleFaceLabel RadialTorusSlimCores.radialSlims.ResidualFace RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent →
       radialCircleBase → ℝ := fun f => radialCircleDefining (radialFaceEquiv.symm f)
   have hφ : φ (radialFaceEquiv l) = radialCircleDefining l := by
     change radialCircleDefining (radialFaceEquiv.symm (radialFaceEquiv l)) = _
@@ -267,4 +267,4 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
       have h := hb (radialFaceEquiv l) (Finset.mem_singleton_self _)
       rwa [hφ] at h
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

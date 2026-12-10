@@ -11,26 +11,26 @@ section
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardCurvatureBlowup.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_curvature_unbounded_before_finite_lifetime
     (S : StandardSolution)
     (T : ℝ) (hT : 0 < T)
     (hLifetime : S.val.lifetime = ENNReal.ofReal T)
     (θ : ℝ) (hθ : θ ∈ Ico 0 T) (K : ℝ) :
-    ∃ t ∈ Ioo θ T, ∃ x : StandardCurvatureBlowup.E3,
+    ∃ t ∈ Ioo θ T, ∃ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3,
       K < Real.sqrt
         (normSq0S (S.val.metric t) x 4
           (metricRm04 (S.val.metric t) x)) := by
   by_contra hno
   have htail :
-      ∀ t ∈ Ioo θ T, ∀ x : StandardCurvatureBlowup.E3,
+      ∀ t ∈ Ioo θ T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3,
         Real.sqrt
           (normSq0S (S.val.metric t) x 4
             (metricRm04 (S.val.metric t) x)) ≤ K := by
@@ -43,7 +43,7 @@ theorem standard_curvature_unbounded_before_finite_lifetime
     S.val.curvature_bound θ hθ.1 hθlife
   have hK : 0 ≤ max K₀ K := hK₀.trans (le_max_left K₀ K)
   have hwhole :
-      ∀ t ∈ Ico 0 T, ∀ x : StandardCurvatureBlowup.E3,
+      ∀ t ∈ Ico 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3,
         Real.sqrt
           (normSq0S (S.val.metric t) x 4
             (metricRm04 (S.val.metric t) x)) ≤ max K₀ K := by
@@ -62,7 +62,7 @@ theorem standard_curvature_limsup_eq_top
     (S : StandardSolution) (hfinite : S.val.lifetime ≠ ⊤) :
     Filter.limsup
       (fun t : ℝ =>
-        ⨆ x : StandardCurvatureBlowup.E3,
+        ⨆ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3,
           ENNReal.ofReal
             (Real.sqrt
               (normSq0S (S.val.metric t) x 4
@@ -94,7 +94,7 @@ theorem standard_curvature_limsup_eq_top
     simpa only [ENNReal.ofReal_coe_nnreal] using hh
   exact hr.trans
     (le_iSup
-      (fun y : StandardCurvatureBlowup.E3 =>
+      (fun y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.StandardCurvatureBlowup.E3 =>
         ENNReal.ofReal
           (Real.sqrt
             (normSq0S (S.val.metric t) y 4
@@ -108,17 +108,17 @@ end
 end
 
 noncomputable section
-open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardUniformCurvatureBlowup.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
     {T B : ℝ} (hT : 0 < T) (hT1 : T < 1)
-    (hbound : ∀ S : StandardSolution, ∀ t ∈ S.val.domain, t < T → ∀ x : StandardUniformCurvatureBlowup.E3,
+    (hbound : ∀ S : StandardSolution, ∀ t ∈ S.val.domain, t < T → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3,
       metricScalarAt (S.val.metric t) x ≤ B) :
     ENNReal.ofReal T < uniformStandardLifetime := by
   obtain ⟨C, hC, hderivative⟩ := exists_standard_high_scalar_time_derivative_bound
@@ -147,7 +147,7 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
     dsimp [H, a]
     nlinarith only [hdCA]
   have hscalar (S : StandardSolution) (t : ℝ) (ht : t ∈ S.val.domain) (htH : t < H)
-      (x : StandardUniformCurvatureBlowup.E3) : metricScalarAt (S.val.metric t) x < 2 * A := by
+      (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3) : metricScalarAt (S.val.metric t) x < 2 * A := by
     by_cases hta : t < a
     · have hb := hbound S t ht (hta.trans haT) x
       linarith only [hb, hBA, hA]
@@ -178,7 +178,7 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
       rw [hinverse] at hcross
       exact (not_le_of_gt hbudget) (hcross.trans
         (mul_le_mul_of_nonneg_left (sub_le_sub_right htH.le a) hC.le))
-  have hRm (S : StandardSolution) (t : ℝ) (ht : t ∈ S.val.domain) (htH : t < H) (x : StandardUniformCurvatureBlowup.E3) :
+  have hRm (S : StandardSolution) (t : ℝ) (ht : t ∈ S.val.domain) (htH : t < H) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3) :
       Real.sqrt (normSq0S (S.val.metric t) x 4 (metricRm04 (S.val.metric t) x)) ≤ 200 * A := by
     have hRpos := S.val.one_le_scalar t ht x
     have hb := S.val.normSq_rm_le_scalar_sq t ht x
@@ -221,10 +221,10 @@ theorem standard_family_scalar_unbounded_before_uniform_lifetime
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hLifetime : uniformStandardLifetime = ENNReal.ofReal T)
     (θ : ℝ) (hθ : θ ∈ Ico 0 T) (B : ℝ) :
-    ∃ (S : StandardSolution) (t : ℝ) (x : StandardUniformCurvatureBlowup.E3), t ∈ Ioo θ T ∧
+    ∃ (S : StandardSolution) (t : ℝ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3), t ∈ Ioo θ T ∧
       B < metricScalarAt (S.val.metric t) x := by
   by_contra hno
-  have htail : ∀ (S : StandardSolution) (t : ℝ), t ∈ Ioo θ T → ∀ x : StandardUniformCurvatureBlowup.E3,
+  have htail : ∀ (S : StandardSolution) (t : ℝ), t ∈ Ioo θ T → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3,
       metricScalarAt (S.val.metric t) x ≤ B := by
     intro S t ht x
     exact le_of_not_gt (fun hx => hno ⟨S, t, x, ht, hx⟩)
@@ -232,14 +232,14 @@ theorem standard_family_scalar_unbounded_before_uniform_lifetime
     rw [hLifetime]
     exact (ENNReal.ofReal_lt_ofReal_iff hT).mpr hθ.2
   obtain ⟨_, K, _, hprefix⟩ := uniformStandardLifetime_slab θ hθ.1 hθLife
-  have hprefixScalar (S : StandardSolution) (t : ℝ) (ht : t ∈ Icc 0 θ) (x : StandardUniformCurvatureBlowup.E3) :
+  have hprefixScalar (S : StandardSolution) (t : ℝ) (ht : t ∈ Icc 0 θ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3) :
       metricScalarAt (S.val.metric t) x ≤ 9 * K := by
     have hs := scalar_abs_le_rm (S.val.metric t) x
-    change |metricScalarAt (S.val.metric t) x| ≤ (Module.finrank ℝ StandardUniformCurvatureBlowup.E3 : ℝ) ^ 2 * _ at hs
+    change |metricScalarAt (S.val.metric t) x| ≤ (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3 : ℝ) ^ 2 * _ at hs
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hs
     exact (le_abs_self _).trans (hs.trans
       (mul_le_mul_of_nonneg_left (hprefix S t ht x) (by norm_num)))
-  have hwhole : ∀ (S : StandardSolution) (t : ℝ), t ∈ S.val.domain → t < T → ∀ x : StandardUniformCurvatureBlowup.E3,
+  have hwhole : ∀ (S : StandardSolution) (t : ℝ), t ∈ S.val.domain → t < T → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3,
       metricScalarAt (S.val.metric t) x ≤ max (9 * K) B := by
     intro S t ht htT x
     by_cases htθ : t ≤ θ
@@ -254,7 +254,7 @@ theorem standard_family_scalar_unbounded_before_uniform_lifetime
 theorem standard_family_scalar_blowup_sequence
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hLifetime : uniformStandardLifetime = ENNReal.ofReal T) :
-    ∃ (S : ℕ → StandardSolution) (t : ℕ → ℝ) (x : ℕ → StandardUniformCurvatureBlowup.E3),
+    ∃ (S : ℕ → StandardSolution) (t : ℕ → ℝ) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup.E3),
       (∀ n, t n ∈ Ioo 0 T) ∧
       (∀ n, t n ∈ (S n).val.domain) ∧ Tendsto t atTop (𝓝[<] T) ∧
       Tendsto (fun n => metricScalarAt ((S n).val.metric (t n)) (x n)) atTop atTop := by

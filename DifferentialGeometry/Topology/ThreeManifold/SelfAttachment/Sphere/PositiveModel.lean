@@ -74,17 +74,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-open ThreeManifold.ConnectedSum.SeamOrientation
+open DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 open DifferentialGeometry.Topology.Manifold
 
-abbrev StereographicBallChartOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StereographicBallChartOrientation.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev StereographicBallChartOrientation.S3 := Metric.sphere (0 : StereographicBallChartOrientation.E4) 1
-local instance instNegStereographicBallChartOrientation : Neg standardThreeSphere.Carrier := inferInstanceAs (Neg StereographicBallChartOrientation.S3)
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3 := Metric.sphere (0 : StereographicBallChartOrientation.E4) 1
+local instance instNegStereographicBallChartOrientation : Neg standardThreeSphere.Carrier := inferInstanceAs (Neg ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3)
 
-theorem exists_oriented_stereographic_ballChart (P : StereographicBallChartOrientation.S3) :
-    ∃ A : StereographicBallChartOrientation.E3 ≃ₗᵢ[ℝ] StereographicBallChartOrientation.E3,
-      (A = LinearIsometryEquiv.refl ℝ StereographicBallChartOrientation.E3 ∨ A = LinearIsometryEquiv.neg ℝ) ∧
+theorem exists_oriented_stereographic_ballChart (P : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3) :
+    ∃ A : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3,
+      (A = LinearIsometryEquiv.refl ℝ ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3 ∨ A = LinearIsometryEquiv.neg ℝ) ∧
       ∃ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
         ∀ x, c.chart x = (SphereUnitFilling.sphereBallChart P).chart (A x) := by
   let A₁ : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3 :=
@@ -94,9 +94,9 @@ theorem exists_oriented_stereographic_ballChart (P : StereographicBallChartOrien
       (reindexManifoldOrientation (𝓡 3) csIdx standardThreeSphere.orientation)
   let oF : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 :=
     pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-      (fun u => SphereUnitFilling.sphereChartPartialIso A₁ P u)
-      (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-      (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph
+      (fun u => ThreeManifold.ConnectedSum.sphereChartPartialIso A₁ P u)
+      (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₁ P)
+      (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph
   let oE : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 :=
     euclideanSmoothOrientation SphereUnitFilling.E3 stdOrientationModel
   rcases smoothOrientation_eq_or_eq_neg 𝓘(ℝ, SphereUnitFilling.E3) oF oE 0 with hcase | hcase
@@ -140,78 +140,78 @@ theorem exists_oriented_stereographic_ballChart (P : StereographicBallChartOrien
       rw [hD]
       exact tangentOrientationEquiv_negLinearEquiv stdOrientationModel
     have h₂ : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-        (fun u => SphereUnitFilling.sphereChartPartialIso A₂ P u)
-        (SphereUnitFilling.contMDiff_sphereChartPartialIso A₂ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
+        (fun u => ThreeManifold.ConnectedSum.sphereChartPartialIso A₂ P u)
+        (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₂ P)
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
       refine Subtype.ext (funext (fun x => ?_))
       have hcomp := pullbackSmoothOrientation_comp_apply 𝓘(ℝ, SphereUnitFilling.E3)
         𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3) (fun u : SphereUnitFilling.E3 => A₂ u)
-        (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-        hA₂ (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P) hbA₂
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
+        (fun v : SphereUnitFilling.E3 => ThreeManifold.ConnectedSum.sphereChartPartialIso A₁ P v)
+        hA₂ (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₁ P) hbA₂
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₁ P)
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
       erw [hcomp]
       have hinner : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-          (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-          (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph = oF := rfl
+          (fun v : SphereUnitFilling.E3 => ThreeManifold.ConnectedSum.sphereChartPartialIso A₁ P v)
+          (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₁ P)
+          (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph = oF := rfl
       rw [hinner, hneg, hApull]
     exact ⟨A₂, Or.inr rfl, orientedBallChartOfPullbackSmoothOrientation A₂ P h₂,
       fun _ => rfl⟩
 
 theorem sphereAntipodalDiffeomorph_preserves_orientation_three :
-    (sphereAntipodalDiffeomorph (E := StereographicBallChartOrientation.E4) (n := 3)).preservesOrientation
+    (sphereAntipodalDiffeomorph (E := ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) (n := 3)).preservesOrientation
       standardThreeSphere.orientation standardThreeSphere.orientation := by
   have hdet : LinearMap.det
-      ((LinearIsometryEquiv.neg ℝ : StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] StereographicBallChartOrientation.E4).toLinearEquiv : StereographicBallChartOrientation.E4 →ₗ[ℝ] StereographicBallChartOrientation.E4) = 1 := by
-    have hmap : ((LinearIsometryEquiv.neg ℝ : StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] StereographicBallChartOrientation.E4).toLinearEquiv : StereographicBallChartOrientation.E4 →ₗ[ℝ] StereographicBallChartOrientation.E4) =
-        (-1 : ℝ) • (LinearMap.id : StereographicBallChartOrientation.E4 →ₗ[ℝ] StereographicBallChartOrientation.E4) := by
+      ((LinearIsometryEquiv.neg ℝ : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4).toLinearEquiv : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 →ₗ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) = 1 := by
+    have hmap : ((LinearIsometryEquiv.neg ℝ : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4).toLinearEquiv : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 →ₗ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) =
+        (-1 : ℝ) • (LinearMap.id : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 →ₗ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) := by
       ext v
       simp
     rw [hmap, LinearMap.det_smul, LinearMap.det_id]
     norm_num
-  have heq : sphereAntipodalDiffeomorph (E := StereographicBallChartOrientation.E4) (n := 3) =
-      Geometry.sphereDiffeo (n := 3) (LinearIsometryEquiv.neg ℝ : StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] StereographicBallChartOrientation.E4) := by
+  have heq : sphereAntipodalDiffeomorph (E := ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) (n := 3) =
+      SphereOrthogonalAction.sphereDiffeo (n := 3) (LinearIsometryEquiv.neg ℝ : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) := by
     ext x
     rfl
   rw [heq]
-  exact Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _ hdet
+  exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ hdet
 
 def antipodalOrientedSphereBallChart
     (c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold) :
     OrientedBallChart standardThreeSphere.toClosedOrientedManifold where
-  chart := compPartialDiffeomorph c.chart (sphereAntipodalDiffeomorph (E := StereographicBallChartOrientation.E4) (n := 3))
+  chart := compPartialDiffeomorph c.chart (sphereAntipodalDiffeomorph (E := ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) (n := 3))
   closedBall_subset_source := c.closedBall_subset_source
   preserves_orientation := preservesOrientation_compPartialDiffeomorph c.chart
     standardThreeSphere.orientation standardThreeSphere.orientation
-    (sphereAntipodalDiffeomorph (E := StereographicBallChartOrientation.E4) (n := 3))
+    (sphereAntipodalDiffeomorph (E := ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E4) (n := 3))
     sphereAntipodalDiffeomorph_preserves_orientation_three c.preserves_orientation
 
 theorem antipodalOrientedSphereBallChart_apply
-    (c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold) (x : StereographicBallChartOrientation.E3) :
-    (antipodalOrientedSphereBallChart c).chart x = -(c.chart x : StereographicBallChartOrientation.S3) := rfl
+    (c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold) (x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3) :
+    (antipodalOrientedSphereBallChart c).chart x = -(c.chart x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3) := rfl
 
-theorem exists_oriented_stereographic_small_ballCharts (P : StereographicBallChartOrientation.S3) :
-    ∃ A : StereographicBallChartOrientation.E3 ≃ₗᵢ[ℝ] StereographicBallChartOrientation.E3,
-      (A = LinearIsometryEquiv.refl ℝ StereographicBallChartOrientation.E3 ∨ A = LinearIsometryEquiv.neg ℝ) ∧
+theorem exists_oriented_stereographic_small_ballCharts (P : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3) :
+    ∃ A : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3,
+      (A = LinearIsometryEquiv.refl ℝ ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3 ∨ A = LinearIsometryEquiv.neg ℝ) ∧
       ∃ c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-        (∀ x, c.chart x = (stereographicSmallBallChart P).chart (A x)) ∧
-        (∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (A x)) ∧
-        (∀ x, d.chart x = -(c.chart x : StereographicBallChartOrientation.S3)) ∧
+        (∀ x, c.chart x = (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P).chart (A x)) ∧
+        (∀ x, d.chart x = (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P).chart (A x)) ∧
+        (∀ x, d.chart x = -(c.chart x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3)) ∧
         Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2) := by
   obtain ⟨A, hA, c₀, hc₀⟩ := exists_oriented_stereographic_ballChart P
   let c := c₀.affine 0 (1 / 4) (by norm_num) (by norm_num)
   let d := antipodalOrientedSphereBallChart c
-  have hc (x : StereographicBallChartOrientation.E3) : c.chart x = (stereographicSmallBallChart P).chart (A x) := by
+  have hc (x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3) : c.chart x = (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P).chart (A x) := by
     rw [show c.chart x = c₀.chart (0 + (1 / 4 : ℝ) • x) from rfl, zero_add, hc₀]
     change (SphereUnitFilling.sphereBallChart P).chart (A ((1 / 4 : ℝ) • x)) =
       (SphereUnitFilling.sphereBallChart P).chart ((1 / 4 : ℝ) • A x)
     rw [map_smul]
-  have hd (x : StereographicBallChartOrientation.E3) : d.chart x = (oppositeStereographicSmallBallChart P).chart (A x) := by
-    rw [show d.chart x = -(c.chart x : StereographicBallChartOrientation.S3) from rfl, hc, oppositeStereographicSmallBallChart_apply]
+  have hd (x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.E3) : d.chart x = (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P).chart (A x) := by
+    rw [show d.chart x = -(c.chart x : ThreeManifold.SelfAttachment.Sphere.PositiveModel.StereographicBallChartOrientation.S3) from rfl, hc, ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart_apply]
     rfl
   refine ⟨A, hA, c, d, hc, hd, fun _ => rfl, ?_⟩
-  apply (stereographicSmallBallChart_disjoint P).mono
+  apply (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart_disjoint P).mono
   · rintro y ⟨x, hx, rfl⟩
     refine ⟨A x, ?_, (hc x).symm⟩
     simpa only [Metric.mem_closedBall, dist_zero_right, A.norm_map] using hx
@@ -233,7 +233,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 abbrev Orientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Orientation.E4 := EuclideanSpace ℝ (Fin 4)
@@ -252,20 +252,20 @@ theorem connectedSpace_sphereDoublePuncturedInteriorImage :
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) (0 : Orientation.E3) (by norm_num))
   have hc : IsConnected (univ ×ˢ Ioo (0 : ℝ) 1 : Set (Orientation.S2 × ℝ)) :=
     isConnected_univ.prod (isConnected_Ioo zero_lt_one)
-  let _ : ConnectedSpace DoubleCylinder.Interior := isConnected_iff_connectedSpace.mp hc
+  let _ : ConnectedSpace SelfAttachment.Interior := isConnected_iff_connectedSpace.mp hc
   exact (sphereDoublePuncturedInteriorDiffeomorph P D hI).toHomeomorph.connectedSpace_iff.mp inferInstance
 
 theorem exists_sphereSelfAttachment_orientation_extending_core
     (hJ : ContMDiff Orientation.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
     (hJi : ContMDiff Orientation.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (o : SmoothOrientation (𝓡 3) Orientation.S3) :
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓡 3) Orientation.S3) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
     let _ := sphereSelfAttachment_isManifold P a D hI h0 h1 J hJtarget
     let hc : IsLocalDiffeomorph (𝓡 3) Orientation.CollarModel ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
       sphereSelfAttachmentCoreMap_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
-    ∃ O : SmoothOrientation Orientation.CollarModel (SphereSelfAttachment P a),
+    ∃ O : DifferentialGeometry.Topology.Manifold.SmoothOrientation Orientation.CollarModel (SphereSelfAttachment P a),
       ∀ x : sphereDoublePuncturedInteriorImage P D hI,
-        tangentOrientationEquiv
+        DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv
           (hc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (o.val x.val) =
           O.val (sphereSelfAttachmentCoreMap P a D hI x) := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
@@ -273,49 +273,49 @@ theorem exists_sphereSelfAttachment_orientation_extending_core
   let _ := connectedSpace_sphereDoublePuncturedInteriorImage P D hI
   let F : Diffeomorph Orientation.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
-  let OF := pullbackSmoothOrientation Orientation.CollarModel ((𝓡 2).prod (𝓡 1)) F F.contMDiff
+  let OF := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation Orientation.CollarModel ((𝓡 2).prod (𝓡 1)) F F.contMDiff
     (fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) sphereTwoTimesCircleSmoothOrientation
   let hc : IsLocalDiffeomorph (𝓡 3) Orientation.CollarModel ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
     sphereSelfAttachmentCoreMap_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
   let hbij : ∀ x, Bijective (mfderiv (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) x) := by
     intro x
     exact (hc.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  let Oc := pullbackSmoothOrientation (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI)
+  let Oc := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI)
     hc.contMDiff hbij OF
-  let oU := restrictSmoothOrientation (𝓡 3) (sphereDoublePuncturedInteriorImage P D hI) o
+  let oU := DifferentialGeometry.Topology.Manifold.restrictSmoothOrientation (𝓡 3) (sphereDoublePuncturedInteriorImage P D hI) o
   have heq (x : sphereDoublePuncturedInteriorImage P D hI) :
-      (differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv =
+      (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv =
         (hc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    change differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x v =
+    change DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x v =
       (hc.mfderivToContinuousLinearEquiv (by simp) x) v
-    exact (differentialEquivOfBijective_apply (𝓡 3) Orientation.CollarModel
+    exact (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective_apply (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hbij x v).trans rfl
   obtain ⟨x₀⟩ : Nonempty (sphereDoublePuncturedInteriorImage P D hI) := inferInstance
-  rcases smoothOrientation_eq_or_eq_neg (𝓡 3) Oc oU x₀ with hpos | hneg
+  rcases DifferentialGeometry.Topology.Manifold.smoothOrientation_eq_or_eq_neg (𝓡 3) Oc oU x₀ with hpos | hneg
   · refine ⟨OF, ?_⟩
     intro x
-    have h := pullbackSmoothOrientation_eq_iff (𝓡 3) Orientation.CollarModel
+    have h := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation_eq_iff (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hc.contMDiff hbij OF oU x |>.mp (hpos x)
     rw [heq] at h
     exact h
-  · refine ⟨negSmoothOrientation Orientation.CollarModel OF, ?_⟩
+  · refine ⟨DifferentialGeometry.Topology.Manifold.negSmoothOrientation Orientation.CollarModel OF, ?_⟩
     intro x
-    have h := pullbackSmoothOrientation_pushforward (𝓡 3) Orientation.CollarModel
+    have h := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation_pushforward (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hc.contMDiff hbij OF x
-    change tangentOrientationEquiv
-      (differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv
+    change DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv
+      (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv
       (Oc.val x) = OF.val (sphereSelfAttachmentCoreMap P a D hI x) at h
     rw [heq, hneg x] at h
-    have he := tangentOrientationEquiv_neg
+    have he := DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_neg
       (hc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (oU.val x)
     have h' := he.symm.trans h
     have hn := congrArg Neg.neg h'
     have hn' := (neg_neg _).symm.trans hn
     exact hn'
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 end
 
@@ -329,20 +329,20 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-abbrev OrientedRetainedChart.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev OrientedRetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev OrientedRetainedChart.S2 := Metric.sphere (0 : OrientedRetainedChart.E3) 1
-abbrev OrientedRetainedChart.S3 := Metric.sphere (0 : OrientedRetainedChart.E4) 1
-abbrev OrientedRetainedChart.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PositiveModel.OrientedRetainedChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveModel.OrientedRetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveModel.OrientedRetainedChart.S2 := Metric.sphere (0 : OrientedRetainedChart.E3) 1
+abbrev PositiveModel.OrientedRetainedChart.S3 := Metric.sphere (0 : OrientedRetainedChart.E4) 1
+abbrev PositiveModel.OrientedRetainedChart.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-variable (P : OrientedRetainedChart.S3) (a : OrientedRetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ OrientedRetainedChart.S2)
+variable (P : PositiveModel.OrientedRetainedChart.S3) (a : PositiveModel.OrientedRetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ PositiveModel.OrientedRetainedChart.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
-  (hJ : ContMDiff OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-  (hJi : ContMDiff OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+  (hJ : ContMDiff PositiveModel.OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff PositiveModel.OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
 
 theorem exists_sphereProduct_orientation_correction :
     ∃ r : sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereTwoTimesCircleLift.Carrier,
@@ -358,34 +358,34 @@ theorem exists_sphereProduct_orientation_correction :
     sphereSelfAttachmentCoreToSphereProduct_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
   let _ := connectedSpace_sphereDoublePuncturedInteriorImage P D hI
   let o := standardThreeSphere.orientation.restrictOpen (sphereDoublePuncturedInteriorImage P D hI)
-  rcases localDiffeomorph_orientation_dichotomy f hf
+  rcases DifferentialGeometry.Topology.Manifold.localDiffeomorph_orientation_dichotomy f hf
     (sphereSelfAttachmentCoreToSphereProduct_injective P a D hI h0 h1 J hJtarget) o
     sphereTwoTimesCircleLift.orientation with hp | hn
   · refine ⟨Diffeomorph.refl (𝓡 3) sphereTwoTimesCircleLift.Carrier ∞, ?_⟩
-    exact localDiffeomorph_orientation_comp f hf o _ _ hp _
+    exact DifferentialGeometry.Topology.Manifold.localDiffeomorph_orientation_comp f hf o _ _ hp _
       (Diffeomorph.preservesOrientation_refl sphereTwoTimesCircleLift.orientation)
-  · obtain ⟨r, hr⟩ := exists_orientationReversing_sphereTwoTimesCircleLift
+  · obtain ⟨r, hr⟩ := DifferentialGeometry.Topology.Manifold.exists_orientationReversing_sphereTwoTimesCircleLift
     refine ⟨r, ?_⟩
-    exact localDiffeomorph_orientation_comp f hf o sphereTwoTimesCircleLift.orientation.opposite
+    exact DifferentialGeometry.Topology.Manifold.localDiffeomorph_orientation_comp f hf o sphereTwoTimesCircleLift.orientation.opposite
       sphereTwoTimesCircleLift.orientation hn r hr
 
 include hJ hJi in
 theorem exists_orientedBallChart_sphereProduct_of_retained_chart :
     ∃ r : sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereTwoTimesCircleLift.Carrier,
       ∀ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-      (∀ x ∈ Metric.closedBall (0 : OrientedRetainedChart.E3) 2,
+      (∀ x ∈ Metric.closedBall (0 : PositiveModel.OrientedRetainedChart.E3) 2,
         c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
           (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1) →
       ∃ c' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-        ∀ x ∈ Metric.closedBall (0 : OrientedRetainedChart.E3) 2,
+        ∀ x ∈ Metric.closedBall (0 : PositiveModel.OrientedRetainedChart.E3) 2,
           ∃ hx : c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI,
             c'.chart x = r (sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget ⟨c.chart x, hx⟩) := by
   obtain ⟨r, hr⟩ := exists_sphereProduct_orientation_correction P a D hI h0 h1 J hJtarget hJ hJi
   refine ⟨r, ?_⟩
   intro c havoid
-  have hU : ∀ x ∈ Metric.closedBall (0 : OrientedRetainedChart.E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
+  have hU : ∀ x ∈ Metric.closedBall (0 : PositiveModel.OrientedRetainedChart.E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
     intro x hx
-    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set OrientedRetainedChart.S3)
+    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set PositiveModel.OrientedRetainedChart.S3)
     rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
     exact havoid x hx
   let f := sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget
@@ -398,7 +398,7 @@ theorem exists_orientedBallChart_sphereProduct_of_retained_chart :
     (r.injective.comp (sphereSelfAttachmentCoreToSphereProduct_injective P a D hI h0 h1 J hJtarget)) hr hU
   exact ⟨c', fun x hx => ⟨hU x hx, hc' x hx⟩⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 end
 
@@ -412,40 +412,40 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-abbrev Oriented.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Oriented.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev Oriented.S2 := Metric.sphere (0 : Oriented.E3) 1
-abbrev Oriented.S3 := Metric.sphere (0 : Oriented.E4) 1
-abbrev Oriented.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PositiveModel.Oriented.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveModel.Oriented.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveModel.Oriented.S2 := Metric.sphere (0 : Oriented.E3) 1
+abbrev PositiveModel.Oriented.S3 := Metric.sphere (0 : Oriented.E4) 1
+abbrev PositiveModel.Oriented.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
-    [TopologicalSpace M] [ChartedSpace Oriented.E3 M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace N] [ChartedSpace Oriented.E3 N] [IsManifold (𝓡 3) ∞ N]
+    [TopologicalSpace M] [ChartedSpace PositiveModel.Oriented.E3 M] [IsManifold (𝓡 3) ∞ M]
+    [TopologicalSpace N] [ChartedSpace PositiveModel.Oriented.E3 N] [IsManifold (𝓡 3) ∞ N]
     (F : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (oN : ManifoldOrientation (𝓡 3) N 3) :
     ∃ oM : ManifoldOrientation (𝓡 3) M 3, F.preservesOrientation oM oN := by
-  let so := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr oN.dimension_eq.symm) oN)
+  let so := DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation (𝓡 3)
+    (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3) (finCongr oN.dimension_eq.symm) oN)
   let hbij : ∀ x, Bijective (mfderiv (𝓡 3) (𝓡 3) F x) :=
     fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  let po := pullbackSmoothOrientation (𝓡 3) (𝓡 3) F F.contMDiff hbij so
-  obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3) po
-  let oM := ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ Oriented.E3 = 3)) O
+  let po := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation (𝓡 3) (𝓡 3) F F.contMDiff hbij so
+  obtain ⟨O, hO⟩ := DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3) po
+  let oM := DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ PositiveModel.Oriented.E3 = 3)) O
   refine ⟨oM, ?_⟩
-  apply Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff hbij so oM oN
+  apply DifferentialGeometry.Topology.Manifold.Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff hbij so oM oN
   · intro y
     rfl
   · intro x
-    change Orientation.reindex ℝ Oriented.E3 _ (O.orientation x) = _
+    change Orientation.reindex ℝ PositiveModel.Oriented.E3 _ (O.orientation x) = _
     rw [hO]
 
-variable (P : Oriented.S3) (a : Oriented.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Oriented.S2)
+variable (P : PositiveModel.Oriented.S3) (a : PositiveModel.Oriented.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ PositiveModel.Oriented.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
-  (hJ : ContMDiff Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-  (hJi : ContMDiff Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+  (hJ : ContMDiff PositiveModel.Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff PositiveModel.Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
 
 theorem exists_sphereSelfAttachment_oriented_diffeomorph :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
@@ -460,11 +460,11 @@ theorem exists_sphereSelfAttachment_oriented_diffeomorph :
         F.preservesOrientation O sphereTwoTimesCircleLift.orientation ∧
         (∀ q, F q = r (sphereSelfAttachmentStandardHomeomorph P a D hI h0 h1 J hJtarget q)) ∧
         ∀ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-          (∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2,
+          (∀ x ∈ Metric.closedBall (0 : PositiveModel.Oriented.E3) 2,
             c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
               (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1) →
           ∃ c' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-            ∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2,
+            ∀ x ∈ Metric.closedBall (0 : PositiveModel.Oriented.E3) 2,
               ∃ hx : c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI,
                 c'.chart x = F (sphereSelfAttachmentCoreMap P a D hI ⟨c.chart x, hx⟩) := by
   let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
@@ -499,13 +499,13 @@ theorem exists_sphereSelfAttachment_oriented_diffeomorph :
       rw [he]
       exact mfderiv_comp_apply x (F.mdifferentiable (by simp) _) (hc.mdifferentiable (by simp) _) v
     rw [heq] at h
-    erw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between] at h
+    erw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between] at h
     exact h
   refine ⟨r, O, hcore, F, hF, fun _ => rfl, ?_⟩
   intro c havoid
-  have hU : ∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
+  have hU : ∀ x ∈ Metric.closedBall (0 : PositiveModel.Oriented.E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
     intro x hx
-    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set Oriented.S3)
+    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set PositiveModel.Oriented.S3)
     rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
     exact havoid x hx
   let f := sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget
@@ -518,7 +518,7 @@ theorem exists_sphereSelfAttachment_oriented_diffeomorph :
     (r.injective.comp (sphereSelfAttachmentCoreToSphereProduct_injective P a D hI h0 h1 J hJtarget)) hr hU
   exact ⟨c', fun x hx => ⟨hU x hx, hc' x hx⟩⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 end
 
@@ -532,19 +532,19 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-abbrev Antipodal.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Antipodal.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev Antipodal.S2 := Metric.sphere (0 : Antipodal.E3) 1
-abbrev Antipodal.S3 := Metric.sphere (0 : Antipodal.E4) 1
+abbrev PositiveModel.Antipodal.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveModel.Antipodal.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveModel.Antipodal.S2 := Metric.sphere (0 : Antipodal.E3) 1
+abbrev PositiveModel.Antipodal.S3 := Metric.sphere (0 : Antipodal.E4) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-abbrev antipodalAttachment : Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Antipodal.S2 :=
-  sphereAntipodalDiffeomorph (E := Antipodal.E3) (n := 2)
+abbrev antipodalAttachment : PositiveModel.Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ PositiveModel.Antipodal.S2 :=
+  DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (E := PositiveModel.Antipodal.E3) (n := 2)
 
 theorem sphereSelfAttachmentMonodromy_antipodal :
-    sphereSelfAttachmentMonodromy antipodalAttachment = Diffeomorph.refl (𝓡 2) Antipodal.S2 ∞ := by
+    sphereSelfAttachmentMonodromy antipodalAttachment = Diffeomorph.refl (𝓡 2) PositiveModel.Antipodal.S2 ∞ := by
   apply Diffeomorph.ext
   intro z
   exact neg_neg z
@@ -553,7 +553,7 @@ theorem sphereMappingTorusIsotopyRefl_target :
     sphereMappingTorusIsotopyRefl.target = sphereSelfAttachmentMonodromy antipodalAttachment :=
   sphereSelfAttachmentMonodromy_antipodal.symm
 
-variable (P : Antipodal.S3) (a : Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Antipodal.S2)
+variable (P : PositiveModel.Antipodal.S3) (a : PositiveModel.Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ PositiveModel.Antipodal.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
@@ -592,11 +592,11 @@ theorem exists_antipodalSelfAttachment_oriented_model :
           (sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
             sphereMappingTorusIsotopyRefl_target O).toClosedOrientedManifold sphereTwoTimesCircleLift.toClosedOrientedManifold,
           ∀ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-            (∀ x ∈ Metric.closedBall (0 : Antipodal.E3) 2,
+            (∀ x ∈ Metric.closedBall (0 : PositiveModel.Antipodal.E3) 2,
               c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
                 (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1) →
             ∃ c' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-              ∀ x ∈ Metric.closedBall (0 : Antipodal.E3) 2,
+              ∀ x ∈ Metric.closedBall (0 : PositiveModel.Antipodal.E3) 2,
                 ∃ hx : c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI,
                   c'.chart x = F.val (sphereSelfAttachmentCoreMap P antipodalAttachment D hI ⟨c.chart x, hx⟩) := by
   obtain ⟨D, _, hI, hlow, hupp⟩ := exists_stereographic_cylinder_reparametrization
@@ -613,7 +613,7 @@ theorem exists_antipodalSelfAttachment_oriented_model :
     contMDiff_fst contMDiff_fst
   exact ⟨O, hcore, ⟨F, hF⟩, hmark⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 end
 
@@ -629,13 +629,13 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
-abbrev PositiveModel.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev PositiveModel.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev PositiveModel.S2 := Metric.sphere (0 : PositiveModel.E3) 1
-abbrev PositiveModel.S3 := Metric.sphere (0 : PositiveModel.E4) 1
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.S2 := Metric.sphere (0 : PositiveModel.E3) 1
+abbrev ThreeManifold.SelfAttachment.Sphere.PositiveModel.S3 := Metric.sphere (0 : PositiveModel.E4) 1
 
 theorem chart_closedBall_image_of_common_isometry
-    (B : PositiveModel.E3 ≃ₗᵢ[ℝ] PositiveModel.E3) (c c' : BallChart 3 (𝓡 3) PositiveModel.S3)
+    (B : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3) (c c' : BallChart 3 (𝓡 3) ThreeManifold.SelfAttachment.Sphere.PositiveModel.S3)
     (h : ∀ x, c'.chart x = c.chart (B x)) :
     c'.chart '' Metric.closedBall 0 1 = c.chart '' Metric.closedBall 0 1 := by
   ext y
@@ -646,64 +646,64 @@ theorem chart_closedBall_image_of_common_isometry
     refine ⟨B.symm x, by simpa only [Metric.mem_closedBall, dist_zero_right, B.symm.norm_map] using hx, ?_⟩
     rw [h, B.apply_symm_apply]
 
-theorem sphereIsometry_comm_antipodal (B : PositiveModel.E3 ≃ₗᵢ[ℝ] PositiveModel.E3) (z : PositiveModel.S2) :
-    Geometry.sphereDiffeo (n := 2) B (antipodalAttachment z) =
-      antipodalAttachment (Geometry.sphereDiffeo (n := 2) B z) := by
+theorem sphereIsometry_comm_antipodal (B : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3) (z : ThreeManifold.SelfAttachment.Sphere.PositiveModel.S2) :
+    SphereOrthogonalAction.sphereDiffeo (n := 2) B (ThreeManifold.SelfAttachment.Sphere.antipodalAttachment z) =
+      ThreeManifold.SelfAttachment.Sphere.antipodalAttachment (SphereOrthogonalAction.sphereDiffeo (n := 2) B z) := by
   apply Subtype.ext
   exact map_neg B z.val
 
-def positiveSphereAttachmentHomeomorph (P : PositiveModel.S3)
+def positiveSphereAttachmentHomeomorph (P : ThreeManifold.SelfAttachment.Sphere.PositiveModel.S3)
     (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
     (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-    (B : PositiveModel.E3 ≃ₗᵢ[ℝ] PositiveModel.E3)
-    (hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x))
-    (hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x)) :
-    SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph ≃ₜ
-      SphereSelfAttachment P antipodalAttachment :=
-  SelfAttachment.homeomorphOfAngularTransport (stereographicSmallBallChart P)
-    (oppositeStereographicSmallBallChart P) c.toBallChart d.toBallChart
-    (stereographicSmallBallChart_disjoint P) hcd B (fun x _ => hc x) (fun x _ => hd x)
-    antipodalAttachment.toHomeomorph (sphereIsometry_comm_antipodal B)
+    (B : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3)
+    (hc : ∀ x, c.chart x = (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P).chart (B x))
+    (hd : ∀ x, d.chart x = (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P).chart (B x)) :
+    ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph ≃ₜ
+      ThreeManifold.SelfAttachment.Sphere.SphereSelfAttachment P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment :=
+  ThreeManifold.SelfAttachment.homeomorphOfAngularTransport (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P)
+    (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P) c.toBallChart d.toBallChart
+    (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart_disjoint P) hcd B (fun x _ => hc x) (fun x _ => hd x)
+    ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph (sphereIsometry_comm_antipodal B)
 
-theorem exists_positive_sphere_selfAttachment_model (P : PositiveModel.S3) :
+theorem exists_positive_sphere_selfAttachment_model (P : ThreeManifold.SelfAttachment.Sphere.PositiveModel.S3) :
     ∃ (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
       (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)),
       ∃ (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
         (h0 : D 0 = 0) (h1 : D 1 = 1),
-      ∃ B : PositiveModel.E3 ≃ₗᵢ[ℝ] PositiveModel.E3,
-      ∃ hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x),
-      ∃ hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x),
-      let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
-        sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
-      ∃ O : ManifoldOrientation (𝓡 3) (SphereSelfAttachment P antipodalAttachment) 3,
-      let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
-        sphereMappingTorusIsotopyRefl_target O
+      ∃ B : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3 ≃ₗᵢ[ℝ] ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3,
+      ∃ hc : ∀ x, c.chart x = (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P).chart (B x),
+      ∃ hd : ∀ x, d.chart x = (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P).chart (B x),
+      let _ := ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentStandardCharts P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI h0 h1
+        sphereMappingTorusIsotopyRefl ThreeManifold.SelfAttachment.Sphere.sphereMappingTorusIsotopyRefl_target
+      ∃ O : ManifoldOrientation (𝓡 3) (ThreeManifold.SelfAttachment.Sphere.SphereSelfAttachment P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment) 3,
+      let Q := ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentManifold P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
+        ThreeManifold.SelfAttachment.Sphere.sphereMappingTorusIsotopyRefl_target O
       let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
       ∃ F : ClosedOrientedManifold.OrientedDiffeomorph (Q.pullback H).toClosedOrientedManifold
         sphereTwoTimesCircleLift.toClosedOrientedManifold,
         ∀ e : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-          (∀ x ∈ Metric.closedBall (0 : PositiveModel.E3) 2,
+          (∀ x ∈ Metric.closedBall (0 : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3) 2,
             e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1) →
           ∃ e' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-            ∀ x ∈ Metric.closedBall (0 : PositiveModel.E3) 2,
+            ∀ x ∈ Metric.closedBall (0 : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3) 2,
               ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
-                e'.chart x = F.val (SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd
-                  antipodalAttachment.toHomeomorph ⟨e.chart x, hx⟩) := by
+                e'.chart x = F.val (ThreeManifold.SelfAttachment.Defs.coreInclusion c.toBallChart d.toBallChart hcd
+                  ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph ⟨e.chart x, hx⟩) := by
   obtain ⟨B, _, c, d, hc, hd, _, hcd⟩ := exists_oriented_stereographic_small_ballCharts P
-  obtain ⟨D, hI, h0, h1, _, _, O, _, F₀, hmark⟩ := exists_antipodalSelfAttachment_oriented_model P
+  obtain ⟨D, hI, h0, h1, _, _, O, _, F₀, hmark⟩ := ThreeManifold.SelfAttachment.Sphere.exists_antipodalSelfAttachment_oriented_model P
   refine ⟨c, d, hcd, D, hI, h0, h1, B, hc, hd, O, ?_⟩
-  let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
-    sphereMappingTorusIsotopyRefl_target O
+  let Q := ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentManifold P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
+    ThreeManifold.SelfAttachment.Sphere.sphereMappingTorusIsotopyRefl_target O
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
   let F := (Q.pullbackOrientedDiffeomorph H).trans F₀
   refine ⟨F, ?_⟩
   intro e he
-  have heRaw : ∀ x ∈ Metric.closedBall (0 : PositiveModel.E3) 2,
-      e.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
-        (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 := by
+  have heRaw : ∀ x ∈ Metric.closedBall (0 : ThreeManifold.SelfAttachment.Sphere.PositiveModel.E3) 2,
+      e.chart x ∉ (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
+        (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 := by
     intro x hx
-    rw [← chart_closedBall_image_of_common_isometry B (stereographicSmallBallChart P) c.toBallChart hc,
-      ← chart_closedBall_image_of_common_isometry B (oppositeStereographicSmallBallChart P) d.toBallChart hd]
+    rw [← chart_closedBall_image_of_common_isometry B (ThreeManifold.SelfAttachment.Sphere.stereographicSmallBallChart P) c.toBallChart hc,
+      ← chart_closedBall_image_of_common_isometry B (ThreeManifold.SelfAttachment.Sphere.oppositeStereographicSmallBallChart P) d.toBallChart hd]
     exact he x hx
   obtain ⟨e', he'⟩ := hmark e heRaw
   refine ⟨e', ?_⟩
@@ -714,11 +714,11 @@ theorem exists_positive_sphere_selfAttachment_model (P : PositiveModel.S3) :
     · exact he x hx (Or.inl (Set.image_mono Metric.ball_subset_closedBall h))
     · exact he x hx (Or.inr (Set.image_mono Metric.ball_subset_closedBall h))
   refine ⟨hxK, hval.trans ?_⟩
-  change F₀.val (sphereSelfAttachmentCoreMap P antipodalAttachment D hI ⟨e.chart x, hcore⟩) =
-    F₀.val (H (SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd
-      antipodalAttachment.toHomeomorph ⟨e.chart x, hxK⟩))
+  change F₀.val (ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentCoreMap P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI ⟨e.chart x, hcore⟩) =
+    F₀.val (H (ThreeManifold.SelfAttachment.Defs.coreInclusion c.toBallChart d.toBallChart hcd
+      ThreeManifold.SelfAttachment.Sphere.antipodalAttachment.toHomeomorph ⟨e.chart x, hxK⟩))
   apply congrArg F₀.val
-  obtain ⟨hraw, hmap⟩ := sphereSelfAttachmentCoreMap_eq P antipodalAttachment D hI ⟨e.chart x, hcore⟩
+  obtain ⟨hraw, hmap⟩ := ThreeManifold.SelfAttachment.Sphere.sphereSelfAttachmentCoreMap_eq P ThreeManifold.SelfAttachment.Sphere.antipodalAttachment D hI ⟨e.chart x, hcore⟩
   rw [hmap]
   rfl
 

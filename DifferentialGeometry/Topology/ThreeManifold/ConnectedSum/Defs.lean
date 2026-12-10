@@ -97,7 +97,7 @@ theorem boundary_eq (s : SmoothConnectedSum c d a)
 
 end SmoothConnectedSum
 
-abbrev Defs.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.ConnectedSum.Defs.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem orientation_map_trans {A F G : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup F] [Module ℝ F] [AddCommGroup G] [Module ℝ G]
@@ -112,11 +112,11 @@ theorem orientation_map_symm_map {M N : Type*} [AddCommGroup M] [Module ℝ M]
     Orientation.map_refl]
   rfl
 
-theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ Defs.E3 (Fin 3)) :
-    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ Defs.E3 c (ne_of_gt hc)) x = x := by
-  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ Defs.E3)]
-  have hlm : ((LinearEquiv.smulOfNeZero ℝ Defs.E3 c (ne_of_gt hc) : Defs.E3 ≃ₗ[ℝ] Defs.E3) : Defs.E3 →ₗ[ℝ] Defs.E3)
-      = c • (LinearMap.id : Defs.E3 →ₗ[ℝ] Defs.E3) := by
+theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ ThreeManifold.ConnectedSum.Defs.E3 (Fin 3)) :
+    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ ThreeManifold.ConnectedSum.Defs.E3 c (ne_of_gt hc)) x = x := by
+  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ ThreeManifold.ConnectedSum.Defs.E3)]
+  have hlm : ((LinearEquiv.smulOfNeZero ℝ ThreeManifold.ConnectedSum.Defs.E3 c (ne_of_gt hc) : ThreeManifold.ConnectedSum.Defs.E3 ≃ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3) : ThreeManifold.ConnectedSum.Defs.E3 →ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3)
+      = c • (LinearMap.id : ThreeManifold.ConnectedSum.Defs.E3 →ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3) := by
     ext v
     simp [LinearEquiv.smulOfNeZero_apply]
   rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]

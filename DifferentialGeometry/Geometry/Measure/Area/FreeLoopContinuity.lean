@@ -11,15 +11,14 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Extinction.Width
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.LoopSpace
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 open Bundle Manifold Set MeasureTheory Topology ContinuousMap Function
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+namespace DifferentialGeometry.Geometry.Measure.Area
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
@@ -135,16 +134,16 @@ theorem regularLoopTopologicalSpace_eq_induced_regularLoopTopology
       apply ContinuousMap.continuous_of_continuous_uncurry
       have hgper : ∀ k : RegularLoop 𝓘(ℝ, E) Q,
           Periodic (fun t : ℝ => deriv (fun r : ℝ =>
-            e.map (k.toContinuousLoop (r : Surgery.Topology.Circle))) t) 1 := by
+            e.map (k.toContinuousLoop (r : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) t) 1 := by
         intro k
         have h1 : Periodic (fun r : ℝ =>
-            e.map (k.toContinuousLoop (r : Surgery.Topology.Circle))) 1 := by
+            e.map (k.toContinuousLoop (r : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) 1 := by
           intro r
           exact congrArg (fun x => e.map (k.toContinuousLoop x)) (AddCircle.coe_add_period (1 : ℝ) r)
         simpa only [iteratedDeriv_one] using
           DifferentialGeometry.Topology.periodic_iteratedDeriv h1 1
       have hg : Continuous (fun p : RegularLoop 𝓘(ℝ, E) Q × ℝ => deriv (fun r : ℝ =>
-          e.map (p.1.toContinuousLoop (r : Surgery.Topology.Circle))) p.2) := by
+          e.map (p.1.toContinuousLoop (r : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) := by
         refine DifferentialGeometry.Topology.continuous_of_continuousOn_Icc_of_add_one ?_ ?_
         · have hjet : Continuous (fun γ : RegularLoop 𝓘(ℝ, E) Q => embeddingFirstJet e γ) :=
             continuous_embeddingFirstJet e
@@ -177,7 +176,7 @@ theorem regularLoopTopologicalSpace_eq_induced_regularLoopTopology
     rw [← continuous_iff_le_induced]
     have hc : Continuous (fun q : (DifferentialGeometry.Topology.freeLoop (EuclideanSpace ℝ (Fin N)) ×
         DifferentialGeometry.Topology.freeLoop (EuclideanSpace ℝ (Fin N))) × Icc (0 : ℝ) 1 =>
-        (((q.2 : Icc (0 : ℝ) 1) : ℝ) : Surgery.Topology.Circle)) :=
+        (((q.2 : Icc (0 : ℝ) 1) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       (AddCircle.continuous_mk' (1 : ℝ)).comp
         ((continuous_subtype_val : Continuous fun q : Icc (0 : ℝ) 1 => (q : ℝ)).comp continuous_snd)
     let Res : C(DifferentialGeometry.Topology.freeLoop (EuclideanSpace ℝ (Fin N)) ×
@@ -185,7 +184,7 @@ theorem regularLoopTopologicalSpace_eq_induced_regularLoopTopology
         C(Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N))) :=
       ContinuousMap.curry ⟨fun q : (DifferentialGeometry.Topology.freeLoop (EuclideanSpace ℝ (Fin N)) ×
           DifferentialGeometry.Topology.freeLoop (EuclideanSpace ℝ (Fin N))) × Icc (0 : ℝ) 1 =>
-          (q.1.1 (q.2 : Surgery.Topology.Circle), q.1.2 (q.2 : Surgery.Topology.Circle)),
+          (q.1.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle), q.1.2 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)),
         ((continuous_eval.comp (((continuous_fst.comp continuous_fst).prodMk hc))).prodMk
           (continuous_eval.comp (((continuous_snd.comp continuous_fst).prodMk hc))))⟩
     have hme : (fun γ : RegularLoop 𝓘(ℝ, E) Q =>
@@ -236,8 +235,8 @@ theorem continuous_regularLeastArea
     [I.Boundaryless] [T2Space Q] [CompactSpace Q] [Nonempty Q]
     (g : SmoothRiemannianMetric I Q) : Continuous (regularLeastArea g) := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   let _ : Nonempty c.Q := ⟨c.equiv (Classical.choice (inferInstance : Nonempty Q))⟩
@@ -245,7 +244,7 @@ theorem continuous_regularLeastArea
   let Ψ : c.Q ≃ₘ⟮𝓘(ℝ, E), I⟯ Q := c.equiv.symm
   let Φc : C(Q, c.Q) := ⟨c.equiv, c.equiv.continuous⟩
   let Ψc : C(c.Q, Q) := ⟨fun x => Ψ x, Ψ.continuous⟩
-  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g Ψ
+  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ
   have hcont' : Continuous (regularLeastArea g') := continuous_regularLeastArea_stdModel g'
   let T : ContractibleRegularLoop (I := I) (Q := Q) →
       ContractibleRegularLoop (I := 𝓘(ℝ, E)) (Q := c.Q) :=
@@ -269,4 +268,4 @@ theorem continuous_regularLeastArea
   rw [hfun]
   exact hcont'.comp hT
 
-end DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+end DifferentialGeometry.Geometry.Measure.Area

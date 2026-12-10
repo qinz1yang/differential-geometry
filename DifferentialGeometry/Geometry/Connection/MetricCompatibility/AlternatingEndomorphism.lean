@@ -32,7 +32,7 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
     let _ : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
         (Module.finBasis ℝ F)).finiteDimensional_of_finite
-    let D := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+    let D := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
       (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (F [⋀^Fin k]→L[ℝ] ℝ)
@@ -62,7 +62,7 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
   have hcov' : (CovariantDerivative.alternating cov k).IsMetricCompatible := hcov.alternating k
   have hA' : ∀ y, (A y : (V y [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ]
       V y [⋀^Fin k]→L[ℝ] ℝ).IsSymmetric := hA
-  exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric
+  exact DifferentialGeometry.Geometry.Connection.HomBundle.homBundleCovariantDerivativeGen_isSymmetric
     (CovariantDerivative.alternating cov k) hcov' A hA' x X a b
 
 theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
@@ -75,7 +75,7 @@ theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
       (alternatingRiemannianMetric (F := F) V k).inner y (A y a) b =
         (alternatingRiemannianMetric (F := F) V k).inner y a (A y b))
     (X Y : TangentSpace I x) (a b : V x [⋀^Fin k]→L[ℝ] ℝ) :
-    let D := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+    let D := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
       (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (F [⋀^Fin k]→L[ℝ] ℝ)
@@ -99,7 +99,7 @@ theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
     ⟨(alternatingRiemannianMetric (F := F) V k).inner,
       contMDiff_alternatingRiemannianMetric_inner (IB := I) (n := 1) V k,
       fun _ _ _ => rfl⟩
-  exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_hessian_isSymmetric_of_eventually
+  exact DifferentialGeometry.Geometry.Connection.homBundleCovariantDerivativeGen_hessian_isSymmetric_of_eventually
     (CovariantDerivative.alternating cov k) (hcov.alternating k) base A hA X Y a b
 
 theorem IsMetricCompatible.alternating_endomorphism_laplacian_self_adjoint

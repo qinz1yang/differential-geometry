@@ -13,30 +13,26 @@ import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise
-    tensorInnerPointwise_0s_eq_diag_sum_orthoFrame
-    tensorInnerPointwise_0s_symm)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise tensorInnerPointwise_0s_symm)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -147,31 +143,31 @@ theorem ricTraceSection_apply_leadingSlot
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (ricTraceSection (I := I) (M := M) g s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) (Fin.cons v0 vs) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Fin.cons v0 vs) =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (ricEndoRaisedFib (I := I) g x v0) vs) := by
   classical
   have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (ricTraceSection (I := I) (M := M) g s S).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       ricSlotOpFib (I := I) (M := M) g s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) := by
     rw [ricTraceSection_toSection, ricSlotOpField_toSection]
     rfl
   rw [hval]
   rw [ricSlotOpFib_apply_eval (I := I) (M := M) g s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (covGrad (I := I) (M := M) g 0 s S).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) v0 vs]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v0 vs]
   rw [tensor0S_curry_apply_eval (I := I) (M := M) (n := s)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (covGrad (I := I) (M := M) g 0 s S).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (ricEndoRaisedFib (I := I) g x v0) vs]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (ricEndoRaisedFib (I := I) g x v0) vs]
 
 private lemma slot_skew_cancel {n s : ℕ} (k : Fin (s + 1)) (Rmat : Fin n → Fin n → ℝ)
     (hskew : ∀ a c, Rmat a c + Rmat c a = 0)

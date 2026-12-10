@@ -19,11 +19,11 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem nonempty_positiveAge_tangentOrientation :
-    Nonempty (Surgery.Topology.TangentOrientationSection (EuclideanSpace ℝ (Fin 3))) := by
+    Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (EuclideanSpace ℝ (Fin 3))) := by
   let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
   let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
     (EuclideanSpace ℝ (Fin 3))
@@ -124,7 +124,7 @@ theorem PartialStandardSolution.exists_spatialCanonicalWitness_with_cap_neck_cha
     ∃ C τmin : ℝ, 1 ≤ C ∧ 0 < τmin ∧ ∀ (S : PartialStandardSolution)
       (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ), t ∈ S.domain → t < 1 →
         τmin ≤ t * metricScalarAt (S.metric t) x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.metric t) eps C C x, W.capTubeHasNeckChart eps := by
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.metric t) eps C C x, W.capTubeHasNeckChart eps := by
   obtain ⟨C, τmin, hC, hτ, hK⟩ :=
     exists_canonicalWitness_with_cap_neck_charts_of_age heps hsmall
   refine ⟨C, τmin, hC, hτ, fun S x t ht ht1 hage => ?_⟩
@@ -134,7 +134,7 @@ theorem PartialStandardSolution.exists_spatialCanonicalWitness_with_cap_neck_cha
 def StandardSolution.YoungSpatiallyCanonical (Θ eps C τmin : ℝ) : Prop :=
   ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ), t ∈ Icc 0 Θ →
     t * metricScalarAt (S.val.metric t) x < τmin →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps
 
 theorem StandardSolution.mem_domain_of_mem_Icc (S : StandardSolution) {Θ t : ℝ} (hΘ : Θ < 1)
     (ht : t ∈ Icc 0 Θ) : t ∈ S.val.domain := by
@@ -148,7 +148,7 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
       ∃ C : ℝ, 1 ≤ C ∧ StandardSolution.YoungSpatiallyCanonical Θ eps C τmin) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ Icc 0 Θ →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
   obtain ⟨Cold, τmin, hCold, hτ, hold⟩ :=
     PartialStandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_age heps hsmall
   obtain ⟨Cyoung, hCyoung, hyoung⟩ := hyoung τmin hτ

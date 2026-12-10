@@ -72,11 +72,10 @@ end DifferentialGeometry.Analysis
 end
 
 section
-open DifferentialGeometry.Geometry.Curvature
 open Manifold Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -85,7 +84,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ : ℝ}
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 theorem tendsto_of_coeff_of_summable_bound {α : Type*} {l : Filter α}
     {f : α → TensorHs (I := I) (M := M) g r s σ}
@@ -119,11 +118,10 @@ theorem continuousOn_of_coeff_of_summable_bound {α : Type*} [TopologicalSpace �
   exact tendsto_of_coeff_of_summable_bound (fun i => hcoeff i x hx) hB
     (mem_of_superset self_mem_nhdsWithin fun y hy => hbound y hy)
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
 end
 
 section
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry
 
@@ -131,8 +129,8 @@ open _root_.Bundle _root_.Manifold MeasureTheory Set Filter
 open scoped _root_.Manifold _root_.Topology ContDiff ENNReal BigOperators
 
 namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace Spectral.Tensor.SobolevScale
+namespace Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -140,10 +138,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -152,7 +147,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tensorHs_continuousOn_of_coeff_of_higher_mass
     (g : SmoothRiemannianMetric I M) {σ σ' : ℝ}
-    (hσσ' : ((weylSobolevExp (E := E) : ℕ) : ℝ) < σ' - σ)
+    (hσσ' : ((Spectrum.weylSobolevExp (E := E) : ℕ) : ℝ) < σ' - σ)
     {s : Set ℝ} (W : ℝ → TensorHs (I := I) (M := M) g 0 2 σ)
     (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hcoeff : ∀ t ∈ s, ∀ i, (W t).coeff i = φ i t)
@@ -191,7 +186,7 @@ theorem tensorHs_continuousOn_of_coeff_of_higher_mass
     have hratio : Summable (fun i =>
         tensorSobolevWeight (I := I) (M := M) i σ /
           tensorSobolevWeight (I := I) (M := M) i σ') :=
-      hratio_eq ▸ tensorEigen_summable_negpow (I := I) (M := M) g (σ' - σ) hσσ'
+      hratio_eq ▸ Spectrum.tensorEigen_summable_negpow (I := I) (M := M) g (σ' - σ) hσσ'
     have hmass_le : ∀ t ∈ s, ∀ i,
         tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2 ≤ C ^ 2 := by
       intro t ht i
@@ -337,8 +332,8 @@ theorem mass_le_of_compact
       simp only [B]
       ring
 
-end TensorHeatEquation
-end Parabolic
+end Regularity
+end Spectral.Tensor.SobolevScale
 end Analysis
 end DifferentialGeometry
 end

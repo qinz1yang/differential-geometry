@@ -9,7 +9,7 @@ public section
 
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ}
 
@@ -71,4 +71,4 @@ theorem continuousOn_orientation_transport (hdim : Module.finrank ℝ V = n)
   convert h.comp hc using 1
   rfl
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

@@ -26,7 +26,7 @@ universe u
 
 section Child
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : ThreeManifold.EventData.OrientedThreeStage.{u}} (E : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
 
 def childCoreToQ (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
   ⟨fun y => (E.childCoreInclusion c y).1,
@@ -40,9 +40,9 @@ theorem injective_childCoreInclusion (c : ConnectedComponents Q.Carrier)
   have hr : 0 ≤ r := by norm_num [r]
   have hr1 : r < 1 := by norm_num [r]
   let H := E.childCoreNeighborhoodHomotopyEquiv c hr hr1
-  let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
+  let : PathConnectedSpace (E.ChildCore c) := ThreeManifold.Surgery.SmoothCutCapTransition.pathConnectedSpace_childCore E c
   let : PathConnectedSpace (E.childCoreNeighborhood c r) :=
-    ThreeManifold.pathConnectedSpace_of_homotopyEquiv H
+    VanKampen.pathConnectedSpace_of_homotopyEquiv H
   have hsc : ∀ b : E.ChildCapBoundary c,
       SimplyConnectedSpace ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b) :=
     fun b => E.simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior c b hr1
@@ -71,7 +71,7 @@ theorem injective_childCoreToQ (c : ConnectedComponents Q.Carrier) (x : E.ChildC
   have h1 := injective_childCoreInclusion E c x
   have hcl : IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
     have : LocallyConnectedSpace Q.Carrier :=
-      ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
+      ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q.Carrier
     obtain ⟨x₀, rfl⟩ := ConnectedComponents.surjective_coe c
     have h : {y : Q.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x₀} =
         connectedComponent x₀ := by
@@ -103,8 +103,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem kernel_eq_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : Topology.MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
+theorem kernel_eq_of_regularCrossing {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
     (u : C(X, P.Carrier)) (v : C(X, Q.Carrier))
     (hcross : ∀ y, E.RegularCrossing (u y) (v y)) (x : X) :
     (FundamentalGroup.map u x).ker = (FundamentalGroup.map v x).ker := by
@@ -123,10 +123,10 @@ theorem kernel_eq_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have hpres : ∀ y, Etr.trace.presentation (Etr.trace.capping.coreInclusion (a₀ y)) =
       Sum.inl (v y) := fun y => (E.oldOutput_eq (z y)).trans (congrArg Sum.inl (hzv y))
   have hc : Etr.childCoreComponent c = ConnectedComponents.mk (a₀ x) := by
-    unfold SmoothCutCapTransition.childCoreComponent CutCapTopology.childCore
+    unfold ThreeManifold.Surgery.SmoothCutCapTransition.childCoreComponent ThreeManifold.CutCapTopology.childCore
     rw [Equiv.symm_apply_eq]
     change ConnectedComponents.mk _ = _
-    simp only [Capping.componentEquiv]
+    simp only [ThreeManifold.Capping.componentEquiv]
     congr 1
     exact (Etr.trace.presentation.symm_apply_eq).mpr (hpres x).symm
   have hmem : ∀ y, ConnectedComponents.mk (a₀ y) = Etr.childCoreComponent c := by
@@ -171,7 +171,7 @@ universe u v
 
 section Survivor
 
-variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+variable (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
   (q : C(X, H.backwardSurvivorDomain first last hle)) (x : X)
 
@@ -220,20 +220,20 @@ end Survivor
 
 section StageSlice
 
-def carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B) : A.Carrier ≃ₜ B.Carrier := by
+def carrierHomeo {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) : A.Carrier ≃ₜ B.Carrier := by
   subst h
   exact Homeomorph.refl _
 
-theorem carrierHomeo_heq {A B : OrientedThreeStage.{u}} (h : A = B) (a : A.Carrier) :
+theorem carrierHomeo_heq {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) (a : A.Carrier) :
     HEq (carrierHomeo h a) a := by
   subst h
   rfl
 
-theorem carrierHomeo_eq_of_heq {A B : OrientedThreeStage.{u}} (h : A = B) (a : A.Carrier)
+theorem carrierHomeo_eq_of_heq {A B : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) (a : A.Carrier)
     (b : B.Carrier) (hab : HEq a b) : carrierHomeo h a = b :=
   eq_of_heq ((carrierHomeo_heq h a).trans hab)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem observe_stage_last_eq (T : ObservationTower P g) (n : ℕ) (b : ℝ) (hb : 0 ≤ b)
     (hbn : b ≤ (n : ℝ)) :
@@ -260,7 +260,7 @@ end StageSlice
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens H.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → H.Carrier → (postStage F.observation t).Carrier}

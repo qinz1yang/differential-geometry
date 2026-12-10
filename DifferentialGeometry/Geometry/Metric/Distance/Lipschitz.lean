@@ -42,8 +42,8 @@ theorem riemannianDistance_toReal_lipschitz
   exact ENNReal.ofReal_le_ofReal habs
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edist_le_mul_edist_of_mfderiv_norm_le
     {E H M F G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]

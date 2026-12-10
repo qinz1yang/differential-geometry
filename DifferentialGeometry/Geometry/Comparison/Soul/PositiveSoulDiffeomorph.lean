@@ -19,12 +19,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem normalSpace_eq_top_of_maxSliceDim_eq_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) (hdim : maxSliceDim I S = 0)
     {x : M} (hx : x ∈ S) : normalSpace (I := I) g S x = ⊤ := by
   let _ : FiniteDimensional ℝ (TangentSpace I x) :=
@@ -56,7 +56,7 @@ theorem normalSpace_eq_top_of_maxSliceDim_eq_zero
 
 theorem exists_point_normalBundle_diffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hne : S.Nonempty) (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hne : S.Nonempty) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) (hdim : maxSliceDim I S = 0) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -127,7 +127,7 @@ theorem exists_point_normalBundle_diffeomorph
   change L (d ⟨q, 0⟩) = 0
   rw [hzero, map_zero]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -141,14 +141,14 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -162,7 +162,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_unit_geodesic_in_soul_of_pos_dim
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) (hdim : 0 < maxSliceDim I S)
     {x : M} (hx : x ∈ S) :
     ∃ γ : ℝ → M, γ 0 = x ∧ ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧
@@ -197,15 +197,15 @@ theorem exists_unit_geodesic_in_soul_of_pos_dim
     intrinsicGeodesic_isGeodesic g hEnorm x u.1
   refine ⟨γ, intrinsicGeodesic_zero g hEnorm x u.1, hγsmooth, hγgeo, ?_, ?_, ?_⟩
   · intro t
-    exact isGeodesicAt_of_eventually_hasGeodesicEquationAt g
+    exact Geodesic.isGeodesicAt_of_eventually_hasGeodesicEquationAt g
       (Filter.Eventually.of_forall hγgeo)
       (Filter.Eventually.of_forall (fun _ => hγsmooth.continuous.continuousAt))
   · intro t
-    exact (intrinsicGeodesic_speedSq_eq g hEnorm x u.1 t).trans hu
+    exact (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm x u.1 t).trans hu
   · intro t
     exact intrinsicGeodesic_mem_of_relBoundary_eq_empty g hEnorm hconv hclosed hB hx u.2 t
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -217,12 +217,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -239,12 +239,12 @@ theorem maxSliceDim_eq_zero_of_positiveSectionalCurvature
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     {S : Set M} (hne : S.Nonempty) (hcompact : IsCompact S)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     maxSliceDim I S = 0 := by
   by_contra hzero
   have hpos : 0 < maxSliceDim I S := Nat.pos_of_ne_zero hzero
   apply DifferentialGeometry.Geometry.no_compact_geodesic_carrier (I := I) g
-    (riemannianMetricComplete_of_isMetricNorm g hEnorm) hsec hdim S hne hcompact
+    (DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_of_isMetricNorm g hEnorm) hsec hdim S hne hcompact
   intro x hx
   obtain ⟨γ, hγzero, hγsmooth, hγgeo, hγgerm, hγunit, hγmem⟩ :=
     exists_unit_geodesic_in_soul_of_pos_dim g hEnorm hconv hcompact.isClosed hB hpos hx
@@ -260,7 +260,7 @@ theorem exists_point_soul_diffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g) (p : M) :
     ∃ (S : Set M) (s : M), S = {s} ∧ S.Nonempty ∧ IsCompact S ∧
-      IsTotallyConvex (I := I) g S ∧ relBoundary I S = ∅ ∧ maxSliceDim I S = 0 ∧
+      SoulConvexCore.IsTotallyConvex (I := I) g S ∧ relBoundary I S = ∅ ∧ maxSliceDim I S = 0 ∧
       ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ E, e s = 0 := by
   classical
   obtain ⟨S, hconv, hB, hne, hcompact, _hconnected, hcodim, _hgeodesic, hbundle⟩ :=
@@ -291,6 +291,6 @@ theorem exists_point_soul_diffeomorph
   rw [← hΦq, Φ.symm_apply_apply]
   exact hΨzero q
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

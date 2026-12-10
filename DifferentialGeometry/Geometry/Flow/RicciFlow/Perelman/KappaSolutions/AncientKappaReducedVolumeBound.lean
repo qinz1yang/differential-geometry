@@ -13,9 +13,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
@@ -26,33 +26,33 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 local instance reducedVolumeBoundTopology
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
 local instance reducedVolumeBoundCharted
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
 local instance reducedVolumeBoundSmooth
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
 local instance reducedVolumeBoundC1
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance reducedVolumeBoundT2
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     T2Space F.M := F.t2
 local instance reducedVolumeBoundSigma
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 
 def AncientKappaReducedVolumeLowerBound : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
     IsAncientKappaSolution (I := I) kappa F → Module.finrank ℝ E = 3 →
       ¬ IsShrinkingSphericalSpaceFormFlow (I := I) F → ∀ p : F.M,
         ∀ tau0 : ℝ, 0 < tau0 →
           ENNReal.ofReal (Real.exp (-1)) ≤ intrinsicReducedVolume F.S 0 p tau0
 
 def AncientKappaReducedVolumeUpperBound : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
     IsAncientKappaSolution (I := I) kappa F → Module.finrank ℝ E = 3 →
       ∀ p : F.M, ∀ {r v theta : ℝ}, 0 < r → 0 < v → 0 < theta →
         (∀ x ∈ riemannianBallOf (I := I) (F.S.metric 0) p r,
@@ -73,7 +73,7 @@ omit [I.Boundaryless] in
 theorem ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
     (hlower : AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I))
     (hupper : AncientKappaReducedVolumeUpperBound.{u, uE, uH} (I := I))
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I) F) (p : F.M)
@@ -104,7 +104,7 @@ theorem ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
 theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
     (hlower : AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I))
     (hupper : AncientKappaReducedVolumeUpperBound.{u, uE, uH} (I := I))
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I) F) :
@@ -119,16 +119,16 @@ theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
     intro hround
     exact hnotround (round_of_curvatureNormalizedFlow_round F hdim hF.connected
       t Q hQ t.2 B.center hround)
-  let s : (parabolicInterval ancientTimeInterval t Q t.2).FlowTime :=
+  let s : (parabolicInterval DifferentialGeometry.Geometry.Neck.ancientTimeInterval t Q t.2).FlowTime :=
     ⟨0, by
       change parabolicTime t Q 0 ≤ 0
       rw [parabolicTime_zero]
       exact t.2⟩
-  let B0 : FlowMetricBall F.S (parabolicFlowTime t Q t.2 s) :=
+  let B0 : Noncollapsing.FlowMetricBall F.S (parabolicFlowTime t Q t.2 s) :=
     ⟨B.center, B.radius, B.radius_pos⟩
   have hRm0 : B0.IsSpatiallyRmControlled := by
-    simpa only [FlowMetricBall.IsSpatiallyRmControlled, FlowMetricBall.set,
-      FlowMetricBall.setAt, B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hRm
+    simpa only [Noncollapsing.FlowMetricBall.IsSpatiallyRmControlled, Noncollapsing.FlowMetricBall.set,
+      Noncollapsing.FlowMetricBall.setAt, B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hRm
   let Bhat := parabolicBall F.S t Q hQ t.2 s B0
   have hRmhat : Bhat.IsSpatiallyRmControlled :=
     parabolicBall_spatial_rm F.S t Q hQ t.2 s B0 hRm0
@@ -142,20 +142,20 @@ theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
     refine ⟨universalKappaConstant_pos, ?_⟩
     rw [hdim]
     simpa only [ENNReal.ofReal_mul universalKappaConstant_pos.le,
-      ENNReal.ofReal_pow Bhat.radius_pos.le, FlowMetricBall.volume,
-      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
-      FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf, s, G,
+      ENNReal.ofReal_pow Bhat.radius_pos.le, Noncollapsing.FlowMetricBall.volume,
+      Analysis.Integration.Measure.Family.volumeMeasureOn, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+      Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt, riemannianBallOf, s, G,
       curvatureNormalizedFlow, curvatureNormalizedSolution] using hvolume
   have hback := (parabolicBall_kappa_iff F.S t Q hQ t.2 s B0 universalKappaConstant).mp hscaled
-  simpa only [FlowMetricBall.IsKappaNoncollapsed, FlowMetricBall.volume,
-    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
-    FlowMetricBall.set, FlowMetricBall.setAt,
+  simpa only [Noncollapsing.FlowMetricBall.IsKappaNoncollapsed, Noncollapsing.FlowMetricBall.volume,
+    Analysis.Integration.Measure.Family.volumeMeasureOn, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+    Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
 
 theorem ancientKappaThree_universal_kappa_gap_of_reducedVolume
     (hlower : AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I))
     (hupper : AncientKappaReducedVolumeUpperBound.{u, uE, uH} (I := I))
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) :
     IsShrinkingSphericalSpaceFormFlow (I := I) F ∨

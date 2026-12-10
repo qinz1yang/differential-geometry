@@ -16,10 +16,10 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 attribute [local instance] Fintype.ofFinite
-namespace CheegerGromovCompactness
+
 
 open scoped Manifold ContDiff Topology
 
@@ -37,9 +37,9 @@ variable [SigmaCompactSpace M]
 noncomputable def metricCovDerivStep
     (gRef : SmoothRiemannianMetric I M) (a : Nat)
     (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 3) := by
   have : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -59,21 +59,21 @@ noncomputable def metricCovDerivStep
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
-    Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+    Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
       (I := I) (M := M) (a + 2) cov hcov A
   simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm, cov, hcov, hreg]
     using
-      Tensor0SBundle.totalNabla0S (𝕜 := Real) (E := E) (H := H)
+      Connection.TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (a + 2) cov A hreg
 
 noncomputable def metricCovDeriv
     (h gRef : SmoothRiemannianMetric I M) :
     (a : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2) :=
   Nat.rec
     (motive := fun a : Nat =>
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2))
     (by
       have : IsManifold I 1 M :=
@@ -82,7 +82,7 @@ noncomputable def metricCovDeriv
       have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
         change IsManifold I ∞ M
         infer_instance
-      exact Tensor0SBundle.metricTensorField (I := I) (M := M) h)
+      exact Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (M := M) h)
     (fun a A =>
       by
         simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
@@ -96,7 +96,7 @@ theorem metricCovDeriv_one_apply_section
         (TangentSpace I : M -> Type _))
     (x : M) (slots : Fin 2 -> TangentSpace I x) :
     metricCovDeriv (I := I) h gRef 1 x (Fin.cons (X x) slots) =
-      Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H)
+      Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         X (metricCovDeriv (I := I) h gRef 0) x slots := by
@@ -111,7 +111,7 @@ theorem metricCovDeriv_one_apply_section
     infer_instance
   let cov :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
-  let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
     metricCovDeriv (I := I) h gRef 0
   let hcov :
@@ -121,14 +121,14 @@ theorem metricCovDeriv_one_apply_section
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
-    Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+    Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
       (I := I) (M := M) 2 cov hcov A
   change
-    (Tensor0SBundle.totalNabla0S (𝕜 := Real) (E := E) (H := H)
+    (Connection.TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2 cov A hreg x) (Fin.cons (X x) slots) =
-      Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H)
+      Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2 cov X A x slots
-  exact Tensor0SBundle.totalNabla0SFun_apply_section
+  exact Connection.TensorNabla.Iterated.totalNabla0SFun_apply_section
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov X A x slots
 
 omit [SigmaCompactSpace M] in
@@ -169,17 +169,17 @@ theorem metricCovDeriv_one_eval_smooth_slots
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   have hzero :
       metricCovDeriv (I := I) h gRef 0 =
-        Tensor0SBundle.metricTensorField (I := I) h := by
+        Connection.MetricCompatibility.Tensor.metricTensorField (I := I) h := by
     rfl
   have hdir :=
     metricCovDeriv_one_apply_section (I := I) h gRef X x
       (fun a : Fin 2 => V a x)
   have heval :=
-    Tensor0SBundle.nabla0SFun_eval_smooth_slots (𝕜 := Real)
+    Connection.TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real)
       (E := E) (H := H) (I := I) (M := M)
       cov X V (metricCovDeriv (I := I) h gRef 0) x
   rw [hdir, heval]
-  simp [hzero, cov, Tensor0SBundle.metricTensorField_apply]
+  simp [hzero, cov, Connection.MetricCompatibility.Tensor.metricTensorField_apply]
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDeriv_one_eval_localFrame
@@ -285,7 +285,7 @@ theorem metricCovDeriv_one_eval_localFrame
           (fun y : M => h.inner y (frame a y) (frame b y)) x
           (frame d x) := by
     rw [hXx]
-    exact Tensor.Coordinates.deriv_congr_nhds (I := I) (x := x)
+    exact Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) (x := x)
       (frame d x) hpair_ev
   calc
     metricCovDeriv (I := I) h gRef 1 x
@@ -321,7 +321,7 @@ theorem metricCovDeriv_one_component_localFrame
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
     (hu : IsOpen u) {x : M} (hx : x ∈ u)
     (d a b : Idx) :
-    Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hx)
+    TensorField.Coordinates.component0S (I := I) (hframe.toBasisAt hx)
         (metricCovDeriv (I := I) h gRef 1 x)
         (Fin.cons d (fun q : Fin 2 => if q = 0 then a else b) :
           Fin 3 -> Idx) =
@@ -335,7 +335,7 @@ theorem metricCovDeriv_one_component_localFrame
             (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame b) x) (frame d x))) := by
   classical
-  rw [Tensor0SBundle.component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply]
   simp only [IsLocalFrameOn.toBasisAt_coe]
   have hslots :
       (fun a_1 : Fin 3 =>
@@ -355,5 +355,5 @@ theorem metricCovDeriv_one_component_localFrame
 
 end FixedManifoldMetricConvergence
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

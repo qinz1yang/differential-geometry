@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem keptPortsKeptRecastDiffeomorph_apply
     (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) (x : C.Carrier) :
@@ -356,4 +356,4 @@ theorem contractAlongKeptTransfer_cutMap {i : Fin T.components.count} (hi : i âˆ
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

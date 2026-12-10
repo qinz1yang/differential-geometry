@@ -9,7 +9,7 @@ noncomputable section
 
 open Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology (ClosedOrientedManifold SphericalCutCapTransition)
 open scoped Manifold ContDiff
 
@@ -35,8 +35,8 @@ def metricSmoothUpTo (M : ClosedOrientedManifold.{u} 3)
 
 structure IncomingSlab (M : ClosedOrientedManifold.{u} 3) (a s : ℝ) where
   lt : a < s
-  flow : SolutionFamily (I := 𝓡 3) (M := M.Carrier)
-  equation : IsSolutionOn flow (RealTimeInterval.closedOpen a s lt)
+  flow : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := M.Carrier)
+  equation : IsSolutionOn flow (Analysis.TimeInterval.RealTimeInterval.closedOpen a s lt)
   smoothUpTo : metricSmoothUpTo M flow.metric (Ico a s)
 
 
@@ -70,7 +70,7 @@ def terminalMetricConverges
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) G.terminalRegularOpen
   ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K,
-      DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen) gbar gbar x < ε
 
 structure TerminalLimitMetric where

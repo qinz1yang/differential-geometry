@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,19 +13,18 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_fs_P6M (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_fs_P6M (H : EventData.ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
@@ -36,7 +34,7 @@ private theorem activeStage_eq_last_fs_P6M (K : RetainedCoreHistory.{u})
     (τ : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time (Fin.last K.eventCount) ≤ τ) :
     K.toHistory.activeStage τ = Fin.last K.eventCount :=
   (K.toHistory.mem_stageDomain_iff τ (Fin.last _)).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using
+    simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] using
       (show (τ : ℝ) ∈ Icc (K.time (Fin.last K.eventCount)) K.horizon from ⟨h1, τ.2.2⟩))
 
 private theorem mem_ball_final_fs_P6M (K : RetainedCoreHistory.{u})
@@ -51,7 +49,7 @@ private theorem mem_ball_final_fs_P6M (K : RetainedCoreHistory.{u})
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
 private theorem scalar_final_fs_P6M (K : RetainedCoreHistory.{u})
@@ -64,7 +62,7 @@ private theorem scalar_final_fs_P6M (K : RetainedCoreHistory.{u})
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
 private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
@@ -79,7 +77,7 @@ private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
 theorem tested_kappa_window (K : RetainedCoreHistory.{u})
@@ -99,7 +97,7 @@ theorem tested_kappa_window (K : RetainedCoreHistory.{u})
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time (Fin.last K.eventCount) < τ →
@@ -107,7 +105,7 @@ theorem tested_kappa_window (K : RetainedCoreHistory.{u})
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
   intro τ haτ hτt hjτ z hz zz hzz b hb hbρ hball
@@ -138,7 +136,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hnc_window
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hnc_window
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -163,7 +161,7 @@ theorem hnc_window
           (tr.point ((K n).toHistory.activeStage v) le_rfl
             ((K n).toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume
+          DifferentialGeometry.Geometry.Measure.ballVolume
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
@@ -184,7 +182,7 @@ theorem hnc_window
         ∀ (b : ℝ), 0 < b → b ≤ ρnc n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b) := by
@@ -213,7 +211,7 @@ theorem hnc_window
   have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
   linarith
 
-theorem exists_spatialCanonicalWitness_of_canonical_control_terminal {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_spatialCanonicalWitness_of_canonical_control_terminal {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -277,7 +275,7 @@ theorem exists_spatialCanonicalWitness_of_canonical_control_terminal {eps C1' C2
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -338,8 +336,8 @@ theorem hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
       ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
       t n - B / (G n).flow.scalar (t n) (yG n) ≤ v →
       4 * R n < (G n).flow.scalar v x →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w) := by
   intro Rad B

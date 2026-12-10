@@ -13,14 +13,13 @@ noncomputable section
 
 open Bundle Manifold Set Metric MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -75,7 +74,7 @@ theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩
   have h := normalizedHausdorffMeasure_eq_riemannianVolumeMeasure g hEnorm
-  have _ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
+  have _ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
     (I := I) g
   have hK : ∀ k, dimH (compactCovering M k) ≤ Module.finrank ℝ E := by
     intro k
@@ -95,4 +94,4 @@ theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
   rw [← iUnion_compactCovering M, dimH_iUnion]
   exact iSup_le hK
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

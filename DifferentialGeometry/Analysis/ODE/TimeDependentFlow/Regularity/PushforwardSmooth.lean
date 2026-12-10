@@ -45,8 +45,8 @@ theorem flowFamily_pushforward_contMDiff
       (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (Y x))) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x
-        (DifferentialGeometry.Diffeomorph.pushforward (Φ_fam s) Y x)) := by
-  exact Diffeomorph.pushforward_contMDiff (I := I) (Φ_fam s) hY
+        (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ_fam s) Y x)) := by
+  exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (I := I) (Φ_fam s) hY
 
 end Pushforward
 

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -76,4 +76,4 @@ theorem isometry_raySignedDistance {κ : ℝ} (hκ : 0 ≤ κ)
       rw [neg_sub_neg, abs_sub_comm]
       exact hd.symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

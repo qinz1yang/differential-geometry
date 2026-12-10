@@ -26,20 +26,19 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -135,20 +134,20 @@ private lemma sum_chartAtlasPOU_transportChartCenters_eq_one
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pou_smul_raw_eq_transition_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (β α : M)
-    (P₀ : TensorCompIdx (E := E) r s) {x : M}
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (β α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx_α : x ∈ (chartAt H α).source) :
     ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
-      ∑ Q : TensorCompIdx (E := E) r s,
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-          transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
-            tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
+          TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
   classical
   by_cases hβ : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
   · rw [hβ, zero_mul]
     refine (Finset.sum_eq_zero (fun Q _ => ?_)).symm
-    unfold tensorChartComponentPou
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
     rw [hβ]
     ring
   · have hx_support : x ∈
@@ -165,20 +164,20 @@ private lemma pou_smul_raw_eq_transition_sum
         (E := E) (I := I) (M := M) g r s S β α P₀ ⟨hx_β, hx_α⟩
     rw [hdecomp, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun Q _ => ?_)
-    unfold tensorChartComponentPou
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
     rw [hχβ]
     ring
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffComponentScalar_eq_pou_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) (x : M) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (x : M) :
     cutoffComponentScalar (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
       ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-            tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
   classical
   unfold cutoffComponentScalar
   set χα : ℝ := ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
@@ -198,16 +197,16 @@ private lemma cutoffComponentScalar_eq_pou_transport_sum
       chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α hx_support
     have h_rhs :
         (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-          ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-              tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) =
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) =
         χα *
           ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-            ∑ Q : TensorCompIdx (E := E) r s,
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
               ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
                   M → ℝ) x *
-                transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
-                tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
+                TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun β _ => ?_)
       rw [Finset.mul_sum]
@@ -219,14 +218,14 @@ private lemma cutoffComponentScalar_eq_pou_transport_sum
     rw [h_rhs]
     have h_inner :
         (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-          ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
                 M → ℝ) x *
-              transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
-              tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) =
+              TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) =
         ∑ β ∈ transportChartCenters (I := I) (M := M) α,
           ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-            tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x := by
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x := by
       refine Finset.sum_congr rfl (fun β _ => ?_)
       exact (pou_smul_raw_eq_transition_sum
         (I := I) (M := M) g r s S β α P₀ hx_α).symm
@@ -238,29 +237,29 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [Com
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chartPushedRaw_finsetSum
     (α : M) {ι : Type*} (s : Finset ι) (F : ι → M → ℝ) (y : EuclN) :
-    chartPushedRaw I α (fun x : M => ∑ a ∈ s, F a x) y =
-      ∑ a ∈ s, chartPushedRaw I α (F a) y := by
+    Integration.Measure.Chart.chartPushedRaw I α (fun x : M => ∑ a ∈ s, F a x) y =
+      ∑ a ∈ s, Integration.Measure.Chart.chartPushedRaw I α (F a) y := by
   classical
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
     refine (Finset.sum_eq_zero (fun a _ => ?_)).symm
-    rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffComponentEuclid_eq_pou_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) (y : EuclN) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (y : EuclN) :
     cutoffComponentEuclid (I := I) (M := M) g r s S α P₀.1 P₀.2 y =
       ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
-          chartPushedRaw I α
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          Integration.Measure.Chart.chartPushedRaw I α
             (fun x : M =>
               transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-                tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
             y := by
   classical
   rw [cutoffComponentEuclid_eq_chartPushedRaw (I := I) (M := M) g r s S α
@@ -269,23 +268,23 @@ private lemma cutoffComponentEuclid_eq_pou_transport_sum
       cutoffComponentScalar (I := I) (M := M) g r s S α P₀.1 P₀.2 =
         fun x : M =>
           ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-            ∑ Q : TensorCompIdx (E := E) r s,
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
               transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-                tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x := by
     funext x
     exact cutoffComponentScalar_eq_pou_transport_sum
       (I := I) (M := M) g r s S α P₀ x
   rw [h_scalar]
   rw [chartPushedRaw_finsetSum (I := I) (M := M) α
     (transportChartCenters (I := I) (M := M) α)
-    (fun β x => ∑ Q : TensorCompIdx (E := E) r s,
+    (fun β x => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-        tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y]
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y]
   refine Finset.sum_congr rfl (fun β _ => ?_)
   exact chartPushedRaw_finsetSum (I := I) (M := M) α
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
     (fun Q x => transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-      tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -311,14 +310,14 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorL2ChartComponentCutoff_smooth_eq_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tensorL2ChartComponentCutoff (I := I) (M := M) g r s
         (S : TensorL2 r s g) α P₀ =
       ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
               (S : TensorL2 r s g) β Q) := by
   classical
   apply Lp.ext
@@ -326,44 +325,44 @@ private lemma tensorL2ChartComponentCutoff_smooth_eq_transport_sum
     (I := I) (M := M) g r s S α P₀).trans ?_
   have h_rhs_coeFn :
       ((∑ β ∈ transportChartCenters (I := I) (M := M) α,
-          ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-              (tensorL2ChartComponent (I := I) (M := M) g r s
+              (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
                 (S : TensorL2 r s g) β Q)) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) =ᵐ[
           chartLebesgueMeasure (I := I) (M := M) α]
         fun y => ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            chartPushedRaw I α
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+            Integration.Measure.Chart.chartPushedRaw I α
               (fun x : M =>
                 transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-                  tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
+                  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
               y := by
     refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
       (transportChartCenters (I := I) (M := M) α)
-      (fun β => ∑ Q : TensorCompIdx (E := E) r s,
+      (fun β => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
             (S : TensorL2 r s g) β Q))).trans ?_
     refine finsetSum_ae_eq (I := I) (M := M) α
       (transportChartCenters (I := I) (M := M) α) (fun β _ => ?_)
     refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
       (fun Q => chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-        (tensorL2ChartComponent (I := I) (M := M) g r s
+        (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
           (S : TensorL2 r s g) β Q))).trans ?_
     refine finsetSum_ae_eq (I := I) (M := M) α
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s)) (fun Q _ => ?_)
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)) (fun Q _ => ?_)
     exact chartTransitionTransportCLM_coeFn_smooth
       (I := I) (M := M) g r s β α S P₀ Q
   have h_pointwise :
       cutoffComponentEuclid (I := I) (M := M) g r s S α P₀.1 P₀.2 =
         fun y => ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            chartPushedRaw I α
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+            Integration.Measure.Chart.chartPushedRaw I α
               (fun x : M =>
                 transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-                  tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
+                  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
               y := by
     funext y
     exact cutoffComponentEuclid_eq_pou_transport_sum
@@ -375,37 +374,37 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma continuous_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Continuous (fun u : TensorL2 r s g =>
       ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s u β Q)) := by
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q)) := by
   classical
   refine continuous_finsetSum _ (fun β _ => ?_)
   refine continuous_finsetSum _ (fun Q _ => ?_)
   exact (chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q).continuous.comp
-    (continuous_tensorL2ChartComponent (I := I) (M := M) g r s β Q)
+    (Integration.L2.Tensor.continuous_tensorL2ChartComponent (I := I) (M := M) g r s β Q)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorL2ChartComponentCutoff_eq_pou_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ =
       ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) := by
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) := by
   classical
   set lhs : TensorL2 r s g → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
     fun v => tensorL2ChartComponentCutoff (I := I) (M := M) g r s v α P₀
     with hlhs_def
   set rhs : TensorL2 r s g → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
     fun v => ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-      ∑ Q : TensorCompIdx (E := E) r s,
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s v β Q)
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s v β Q)
     with hrhs_def
   suffices h_eq : lhs = rhs by
     exact congrFun h_eq u
@@ -422,7 +421,7 @@ theorem tensorL2ChartComponentCutoff_eq_pou_transport_sum
     rw [hrhs_def]
     exact continuous_transport_sum (I := I) (M := M) g r s α P₀
   have h_denseRange :
-      DenseRange ((↑) : SmoothCcTensor g r s → TensorL2 r s g) :=
+      DenseRange ((↑) : Integration.L2.SmoothSections.SmoothCcTensor g r s → TensorL2 r s g) :=
     UniformSpace.Completion.denseRange_coe
   refine h_denseRange.equalizer h_lhs_cont h_rhs_cont ?_
   funext S
@@ -434,33 +433,33 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       (fun y => ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-              (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
+              (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
   classical
   rw [tensorL2ChartComponentCutoff_eq_pou_transport_sum
     (I := I) (M := M) g r s u α P₀]
   refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
     (transportChartCenters (I := I) (M := M) α)
-    (fun β => ∑ Q : TensorCompIdx (E := E) r s,
+    (fun β => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-        (tensorL2ChartComponent (I := I) (M := M) g r s u β Q))).trans ?_
+        (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q))).trans ?_
   refine finsetSum_ae_eq (I := I) (M := M) α
     (transportChartCenters (I := I) (M := M) α) (fun β _ => ?_)
   exact coeFn_finsetSum_chartL2 (I := I) (M := M) α
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
     (fun Q => chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-      (tensorL2ChartComponent (I := I) (M := M) g r s u β Q))
+      (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q))
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
 end

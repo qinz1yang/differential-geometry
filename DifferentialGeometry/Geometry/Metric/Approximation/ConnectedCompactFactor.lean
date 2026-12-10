@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem pathConnectedSpace_of_curves {Y : Type*} [MetricSpace Y] [Nonempty Y]
     (hcurves : ∀ a b : Y, ∃ c : unitInterval → Y, Continuous c ∧ c 0 = a ∧ c 1 = b) :
@@ -59,7 +59,7 @@ theorem exists_connected_compact_factor_of_approximate_products
     (hcurves : ∀ n, ∀ a b : X n, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X n, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -76,4 +76,4 @@ theorem exists_connected_compact_factor_of_approximate_products
 
 end PointedGHConverges
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

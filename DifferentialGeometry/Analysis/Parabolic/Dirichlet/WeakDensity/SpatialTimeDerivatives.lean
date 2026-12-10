@@ -15,7 +15,7 @@ noncomputable section
 open Filter MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -65,7 +65,7 @@ theorem exists_lp_weak_partial_tree_succ_of_weak_partials
       have hmK : m < K := Nat.lt_of_succ_lt_succ hm
       simpa only [W, Fin.cons_last, hinit] using hweak (α (Fin.last m)) m hmK (Fin.init α) j
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 end
 
@@ -78,7 +78,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -110,7 +110,7 @@ theorem exists_lp_weak_partial_tree_restrict
   exact (DeGiorgi.HasWeakPartialDeriv.restrict hΩ' hsub ht).congr_ae
     (Filter.EventuallyEq.symm hroot) (Filter.EventuallyEq.symm hchild)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 end
 
@@ -123,7 +123,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -222,10 +222,10 @@ theorem exists_lp_weak_partial_tree_of_weighted_divergence_source
       Bool.false_eq_true, ↓reduceIte, hsingle, hdouble]
     simp only [mul_sub, mul_add, Finset.mul_sum, Finset.sum_add_distrib, mul_assoc]
     ring
-  exact exists_lp_weak_partial_tree_of_smooth_finite_sum hp hI.uniqueDiffOn hT hTI
+  exact Sobolev.Euclidean.exists_lp_weak_partial_tree_of_smooth_finite_sum hp hI.uniqueDiffOn hT hTI
     hO hΩ hΩc hΩO m R B Y hB hY hRsum
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 end
 
@@ -238,7 +238,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -352,11 +352,11 @@ theorem exists_lp_weak_partial_tree_of_weighted_gradient_source
       one_mul, neg_mul, Finset.sum_add_distrib]
     ring
   choose W hroot hweak using fun k =>
-    exists_lp_weak_partial_tree_of_smooth_finite_sum hp hI.uniqueDiffOn hT hTI
+    Sobolev.Euclidean.exists_lp_weak_partial_tree_of_smooth_finite_sum hp hI.uniqueDiffOn hT hTI
       hO hΩ hΩc hΩO m (S k) (D k) (Y k) (hD k) (hY k) (hSsum k)
   exact ⟨W, hroot, hweak⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity
 
 end
 
@@ -371,9 +371,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -389,8 +386,8 @@ private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem exists_local_lp_second_partial_tree
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -403,9 +400,9 @@ private theorem exists_local_lp_second_partial_tree
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) =
-        (∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        (∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) -
@@ -447,11 +444,11 @@ private theorem exists_local_lp_second_partial_tree
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hK₀ i)] with t ht hk
     exact ht.congr_ae (Filter.EventuallyEq.symm hk) Filter.EventuallyEq.rfl
   choose W hroot _ hW using fun i =>
-    Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
+    Dirichlet.WeakDensity.exists_lp_weak_partial_tree_succ_of_weak_partials
       0 (K₀ i) (H i) (fun j _ _ => H i j) (fun _ => rfl) (hsecond i)
       (fun _ j hj => (Nat.not_lt_zero j hj).elim)
   obtain ⟨V, hVroot, hVone, hVweak⟩ :=
-    Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
+    Dirichlet.WeakDensity.exists_lp_weak_partial_tree_succ_of_weak_partials
       1 U₀ K₀ W hroot hfirst hW
   refine ⟨V, ?_, ?_, hVweak⟩
   · simpa only [hVroot] using hU₀
@@ -480,8 +477,8 @@ private theorem ae_weak_partial_congr_of_ae_prod_eq
 
 theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
     (m : ℕ)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -494,9 +491,9 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) =
-        (∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        (∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) -
@@ -538,9 +535,9 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
           · intro j hj β i
             simp only [hμzero, ae_zero, Filter.eventually_bot]
         let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
-        let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+        let ρ := fun q : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric q.1) α q.2
         let A := fun i j (q : ℝ × EuStd) =>
-          MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+          Elliptic.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
         have hΩ₀c : IsCompact (closure Ω₀) :=
           hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
         obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω⟩ :=
@@ -592,22 +589,22 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
               (hVweak 1 (Nat.succ_lt_succ (Nat.zero_lt_succ m)) (Fin.cons i e) j)
               (hVone i) Filter.EventuallyEq.rfl
         obtain ⟨F₁, hF₁eq, hF₁weak⟩ :=
-          Sobolev.Euclidean.exists_lp_weak_partial_tree_restrict
+          Dirichlet.WeakDensity.exists_lp_weak_partial_tree_restrict
             hμ₁ hΩ₁ hsub₁ (m + 1) FTree hFweak
         have hF₁root : F₁ 0 e =ᵐ[ν₁] F := by
           simpa only [hFroot'] using hF₁eq 0 e
         let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
         have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-        have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+        have hOt : O ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
           image_mono interior_subset
         have hAsmooth (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-          MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
+          Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
             Subset.rfl i j
         have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-          (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+          (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
             (prod_mono Subset.rfl hOt)
         have hρne (q : ℝ × EuStd) (hq : q ∈ D.regular ×ˢ O) : ρ q ≠ 0 :=
-          (MetricExtension.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
+          (Elliptic.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
         have hRformulaV : R =ᵐ[ν₁] fun q => (ρ q)⁻¹ *
             ((∑ i, ∑ j, (A i j q * V 2 (Fin.cons j (Fin.cons i e)) q +
               fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
@@ -618,7 +615,7 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
               filter_upwards [hVzero, ae_all_iff.mpr hVone, hF₁root] with q hu hk hf
               simp only [hHmatch, ← hu, ← hk, ← hf]; rfl)
         obtain ⟨RTree, hRroot, hRweak⟩ :=
-          Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
+          Dirichlet.WeakDensity.exists_lp_weak_partial_tree_of_weighted_divergence_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
             ρ A hρsmooth hρne hAsmooth V F₁ R hVweak
             (fun j hj => hF₁weak j (Nat.lt_succ_of_lt hj)) hRformulaV
@@ -638,7 +635,7 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
                 with q hu hk hf
               simp only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf]; rfl)
         obtain ⟨STree, hSroot, hSweak⟩ :=
-          Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_gradient_source
+          Dirichlet.WeakDensity.exists_lp_weak_partial_tree_of_weighted_gradient_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
             ρ A hρsmooth hAsmooth V F₁ RTree S hVweak hF₁weak hRweak hSformulaV
         have hKspatial (k i) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
@@ -672,7 +669,7 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
               DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ (hsub₀.trans hsub₁) ht)
             hU₀.symm (hK₀ k).symm
         obtain ⟨Y, hYroot, hYone, hYweak⟩ :=
-          Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
+          Dirichlet.WeakDensity.exists_lp_weak_partial_tree_succ_of_weak_partials
             (m + 2) U₀ (fun k => W k 0 e) W (fun _ => rfl) hfirst hWweak
         refine ⟨Y, ?_, ?_, ?_⟩
         · simpa only [hYroot] using hU₀
@@ -692,9 +689,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -711,8 +705,8 @@ private local instance : MeasurableSpace EuStd :=
 
 theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equation
     (m : ℕ)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -725,9 +719,9 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) =
-        (∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        (∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) -
@@ -742,9 +736,9 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
     {c d : ℝ} (hac : a < c) (hdb : d < b)
     {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let ν := (volume.restrict (Icc c d)).prod (volume.restrict Ω₀)
-    let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+    let ρ := fun q : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric q.1) α q.2
     let A := fun i j (q : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+      Elliptic.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
     ∃ V RTree : ∀ j : ℕ, (Fin j → Fin (Module.finrank ℝ EuN)) → Lp ℝ 2 ν,
       (V 0 (fun i => Fin.elim0 i) =ᵐ[ν] U) ∧
       (∀ k, V 1 (Fin.cons k (fun i => Fin.elim0 i)) =ᵐ[ν] K k) ∧
@@ -787,20 +781,20 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
       Measure.ae_ae_of_ae_prod (hVone i)] with t ht he
     exact ht.congr_ae he Filter.EventuallyEq.rfl
   obtain ⟨F₀, hF₀eq, hF₀weak⟩ :=
-    Sobolev.Euclidean.exists_lp_weak_partial_tree_restrict hμ hΩ₀ hsub m FTree hFweak
+    Dirichlet.WeakDensity.exists_lp_weak_partial_tree_restrict hμ hΩ₀ hsub m FTree hFweak
   have hFroot' : FTree 0 e = F := hFroot
   have hF₀root : F₀ 0 e =ᵐ[ν] F := by
     simpa only [hFroot'] using hF₀eq 0 e
   let O : Set EuStd := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-  have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α := image_mono interior_subset
+  have hOt : O ⊆ Elliptic.chartTargetEuclid (I := I_hs) α := image_mono interior_subset
   have hAsmooth (i j : Fin (Module.finrank ℝ EuN)) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (prod_mono Subset.rfl hOt)
   have hρne (q : ℝ × EuStd) (hq : q ∈ D.regular ×ˢ O) : ρ q ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
+    (Elliptic.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
   have hRformulaV : R =ᵐ[ν] fun q => (ρ q)⁻¹ *
       ((∑ i, ∑ j, (A i j q * V 2 (Fin.cons j (Fin.cons i e)) q +
         fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
@@ -808,7 +802,7 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
     filter_upwards [hRformula, hVzero, ae_all_iff.mpr hVone, hF₀root] with q hq hu hk hf
     simpa only [hHmatch, ← hu, ← hk, ← hf] using hq
   obtain ⟨RTree, hRroot, hRweak⟩ :=
-    Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
+    Dirichlet.WeakDensity.exists_lp_weak_partial_tree_of_weighted_divergence_source
       hTwo D.regular_isOpen isCompact_Icc (hI.trans hreg) hO hΩ₀ hΩ₀c hΩ₀s m
       ρ A hρsmooth hρne hAsmooth V F₀ R hVweak hF₀weak hRformulaV
   have htimeRoot (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)

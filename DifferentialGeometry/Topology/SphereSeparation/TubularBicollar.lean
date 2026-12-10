@@ -602,7 +602,7 @@ theorem exists_partialDiffeomorph_normalFieldParametrization
   let p : SphereTwo := ⟨EuclideanSpace.single 0 1, by
     rw [mem_sphere_zero_iff_norm]
     simp⟩
-  exact DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hlocal isCompact_normalZeroSection ⟨(p, 0), mem_range_self _⟩ hinj
 
 end DifferentialGeometry.Topology.SphereSeparation

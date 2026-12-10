@@ -8,9 +8,8 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -19,13 +18,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
   [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem curveShorteningLoopFamilyExtension_of_uniformLocalDependence
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (H : CurveShorteningUniformLocalDependence (I := I) (M := M) B d) :
     curveShorteningLoopFamilyExtension (I := I) (M := M) B d had e :=
   letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
@@ -59,7 +58,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem curveShorteningUniformLocalDependence_of_familyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d)
-    (H : ∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+    (H : ∀ (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
       curveShorteningLoopFamilyExtension (I := I) (M := M) B d had e)
     (hex : ∀ c₀ : SmoothImmersion (I := I) (M := M), ∃ c : CurveMap M,
       c.IsSolutionOn B.family.metric (Icc a d) ∧ ∀ z, c z a = c₀.map z) :
@@ -87,4 +86,4 @@ theorem exists_solutionOn_Icc_of_finrank_eq_one
     (staticCurve_smoothOn c₀.map c₀.smooth (Icc a d))
     (staticCurve_immersedOn c₀.map (Icc a d) c₀.immersed) ht).symm
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -16,10 +16,7 @@ open Filter MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.Coordinates (chartCoordCLM)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartCoordCLM)
 
 universe u uE uH
 
@@ -29,23 +26,23 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lGramDir
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : E →L[Real] E :=
   (1 / 2 : Real) •
-    (fderiv Real (chartGramOp (I := I) (S.family D) p) q) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+    (fderiv Real (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p) q) (0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
 
 noncomputable def lScalarDir
-    (S : SolutionFamily (I := I) (M := M)) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : Real :=
   let x := (extChartAt I p).symm q.2
   mvfderiv (I := I) (S.scalar q.1) x
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p i x)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p i x)
 
 noncomputable def lChartPositionDerivative
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : E →L[Real] Real :=
   ∑ i : Fin (Module.finrank Real E),
     (inner Real
@@ -58,14 +55,14 @@ noncomputable def lChartPositionDerivative
       chartCoordCLM E i
 
 noncomputable def lChartForce
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : E :=
   (lChartPositionDerivative (I := I) S D T a p u r).adjoint 1
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 theorem inner_lChartForce
-    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) (v : E) :
     inner Real (lChartForce (I := I) S D T a p u r) v =
       lChartPositionDerivative (I := I) S D T a p u r v := by
@@ -76,7 +73,7 @@ theorem inner_lChartForce
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem integrableOn_lChartForce
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
@@ -96,11 +93,11 @@ theorem integrableOn_lChartForce
     intro r hr
     exact ⟨hreg r hr, hchart hr⟩
   have hGram : ContDiffOn Real ∞
-      (chartGramOp (I := I) (S.family D) p) U := by
-    simpa only [U] using chartGramOp_smooth (I := I) hS.smoothMetric p
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p) U := by
+    simpa only [U] using DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_smooth (I := I) hS.smoothMetric p
       (K := interior (extChartAt I p).target) Subset.rfl
   have hGramFd : ContinuousOn
-      (fderiv Real (chartGramOp (I := I) (S.family D) p)) U :=
+      (fderiv Real (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p)) U :=
     hGram.continuousOn_fderiv_of_isOpen (D.regular_isOpen.prod isOpen_interior) (by simp)
   let A : Fin (Module.finrank Real E) → Real → E →L[Real] E := fun i r ↦
     lGramDir (I := I) S D p i (tau r, u.toFun r)

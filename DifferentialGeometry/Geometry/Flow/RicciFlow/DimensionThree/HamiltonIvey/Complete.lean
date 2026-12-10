@@ -77,8 +77,7 @@ open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.RicciFlow
@@ -114,7 +113,7 @@ private theorem exists_pos_cutoff_scale (T R B L C : ℝ) :
   exact hsmall.exists
 
 private theorem hamilton_ivey_of_complete_endomorphism_evolution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Ioc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -143,18 +142,18 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   obtain ⟨K, hK, hRic⟩ := exists_ricci_bound_on_distance_ball_on_compact
     S hS isCompact_Icc hslab hcomplete O 1
-  obtain ⟨C, hC, hprofile⟩ := Analysis.CutoffProfile.exists_deriv_sq
-  let B := Analysis.CutoffProfile.derivBound
+  obtain ⟨C, hC, hprofile⟩ := Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
+  let B := Analysis.Calculus.Cutoff.Profile.derivBound
   obtain ⟨a, ha, haR, haerror⟩ := exists_pos_cutoff_scale T 1 B
     (2 * (Module.finrank ℝ E - 1 : ℝ) * B ^ 2 / 1 + K * 1) C
-  let χ : ℝ → M → ℝ := fun s y => Analysis.CutoffProfile.evalue
+  let χ : ℝ → M → ℝ := fun s y => Analysis.Calculus.Cutoff.Profile.evalue
     (ENNReal.ofReal a * riemannianEDistOf (I := I) (S.metric s) O y)
   let δ := B * (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * B ^ 2 / 1 + K * 1) + a ^ 2)
   let ε := C * a ^ 2
   have hδ : 0 ≤ δ := by
     dsimp only [δ]
     rw [hdimE]
-    have hB : 0 ≤ B := Analysis.CutoffProfile.derivBound_nonneg
+    have hB : 0 ≤ B := Analysis.Calculus.Cutoff.Profile.derivBound_nonneg
     norm_num
     positivity
   have hε : 0 ≤ ε := mul_nonneg hC (sq_nonneg a)
@@ -186,13 +185,13 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
       ha.le haR hprofile x
   have hself : χ T O = 1 := by
     simp only [χ, riemannianEDistOf_self, mul_zero]
-    exact Analysis.CutoffProfile.evalue_one_of_le (by norm_num)
+    exact Analysis.Calculus.Cutoff.Profile.evalue_one_of_le (by norm_num)
   exact hamilton_ivey_inequality_of_complete_endomorphism_evolution
     (I := I) (M := M) (F := F) (V := V)
-    (flowG (I := I) S) S.scalar hT
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) S.scalar hT
     (fun t ht => rfl) hscalarR O χ hL
     (hχcont.mono (Set.prod_mono Set.Subset.rfl (Set.subset_univ L)))
-    (fun t ht x => Analysis.CutoffProfile.evalue_mem_Icc _) hsupport hself
+    (fun t ht x => Analysis.Calculus.Cutoff.Profile.evalue_mem_Icc _) hsupport hself
     hδ hε haerror
     (fun t ht x _ => by
       obtain ⟨φ, heq, hle, htime, hspace, hgrad, hP, hG⟩ := hcut t ht x
@@ -266,7 +265,7 @@ private theorem actual_curvature_operator_minimum_of_metric
 omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
 private theorem actual_curvature_operator_minimum
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hmetric : ∀ x v w, (S.metric t).inner x (ι x v) (ι x w) = ⟪v, w⟫_ℝ)
     (x : M) (hdim : Module.finrank ℝ (V x) = 3) :
@@ -285,7 +284,7 @@ private theorem actual_curvature_operator_minimum
     ι hmetric x hdim
 
 private theorem hamilton_ivey_of_complete_fixed_inner_product
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Icc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -372,7 +371,7 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
 end FixedInnerProduct
 
 section FixedMetric
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -385,7 +384,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [SigmaCompactSpace M]
 
 private theorem hamilton_ivey_of_complete_fixed_metric
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Icc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -443,7 +442,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M]
 
 private theorem hamilton_ivey_of_complete_regular_slab
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Icc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -483,7 +482,7 @@ private theorem logarithmic_bound_of_time_shifts {T q r : ℝ} (hT : 0 < T) (hq 
   exact hbound σ hσ
 
 private theorem hamilton_ivey_of_complete_regular_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Ioc 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -522,10 +521,10 @@ private theorem hamilton_ivey_of_complete_regular_endpoint
   have hneg' : leastCurvatureOperatorEigenvalueAt (I := I) ((S.timeShift σ).metric (T - σ)) O
       ⟨metricRm04At ((S.timeShift σ).metric (T - σ)) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift σ).metric (T - σ)) O⟩ < 0 := by
-    simpa only [SolutionFamily.timeShift_metric, sub_add_cancel] using hneg
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, sub_add_cancel] using hneg
   have hbound := hamilton_ivey_of_complete_regular_slab (S.timeShift σ) (isSolutionOn_timeShift hS σ)
     (sub_pos.mpr hσ.2) hslab' hregular' hcomplete' hdim O hneg'
-  simpa only [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar, sub_add_cancel, ν] using hbound
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar, sub_add_cancel, ν] using hbound
 
 private theorem endpoint_logarithmic_estimate {T : ℝ} {q r : ℝ → ℝ}
     (hT : 0 < T) (hqcont : ContinuousOn q (Icc 0 T))
@@ -555,21 +554,21 @@ private theorem endpoint_logarithmic_estimate {T : ℝ} {q r : ℝ → ℝ}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem continuousOn_least_curvature_eigenvalue_on_slab
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Ioo 0 T ⊆ D.regular) (hdim : Module.finrank ℝ E = 3) (O : M) :
     ContinuousOn (fun t => leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) O
       ⟨metricRm04At (S.metric t) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) O⟩) (Icc 0 T) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hclosed : IsSolutionOn S (RealTimeInterval.closed 0 T hT.le) :=
+  have hclosed : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) :=
     isSolutionOn_timeRestrict hS hslab hregular
   exact continuousOn_leastCurvatureOperatorEigenvalueAt_time hT
     S hclosed
     (fun x => (VectorBundle.finrank_eq ℝ E (TangentSpace I) x).trans hdim) O
 
 theorem hamilton_ivey_inequality_of_complete
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Ioo 0 T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (I := I) (S.metric t))
@@ -610,7 +609,7 @@ theorem hamilton_ivey_inequality_of_complete
   exact hbound
 
 theorem hamilton_ivey_inequality_on_interval_of_complete
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (I := I) (S.metric t))
@@ -641,14 +640,14 @@ theorem hamilton_ivey_inequality_on_interval_of_complete
   have hneg' : leastCurvatureOperatorEigenvalueAt (I := I) ((S.timeShift a).metric (b - a)) O
       ⟨metricRm04At ((S.timeShift a).metric (b - a)) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift a).metric (b - a)) O⟩ < 0 := by
-    simpa only [SolutionFamily.timeShift_metric, sub_add_cancel] using hneg
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, sub_add_cancel] using hneg
   have h := hamilton_ivey_inequality_of_complete (I := I) (M := M)
     (S.timeShift a) (isSolutionOn_timeShift hS a) (sub_pos.mpr hab)
     hslab' hregular' hcomplete' hdim O hneg'
-  simpa only [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar, sub_add_cancel] using h
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar, sub_add_cancel] using h
 
 theorem curvatureOperator_nonnegative_of_complete_ancient
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {t : ℝ}
     (hcarrier : Iic t ⊆ D.carrier) (hregular : Iio t ⊆ D.regular)
     (hcomplete : ∀ s ∈ Iic t,

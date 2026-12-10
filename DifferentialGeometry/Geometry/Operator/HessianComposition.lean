@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

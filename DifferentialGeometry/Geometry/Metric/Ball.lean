@@ -18,7 +18,7 @@ noncomputable section
 open scoped Manifold ContDiff ENNReal Bundle
 open Bundle
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 namespace DifferentialGeometry
 
@@ -36,8 +36,8 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ball_eq_univ_of_compact_metric
     {N : Type*} [MetricSpace N]
     [CompactSpace N] [Nonempty N]
@@ -148,43 +148,43 @@ end CompactScaledBall
 
 section CompactBall
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     [CompactSpace M] [PreconnectedSpace M] (x : M) :
     ∃ R : ℝ, 0 < R ∧ (Set.univ : Set M) ⊆ riemannianBallOf g x R := by
   have : Nonempty M := ⟨x⟩
-  let : Bundle.RiemannianBundle (fun y : M => TangentSpace Topology.Manifold.ThreeSpaceModel y) :=
+  let : Bundle.RiemannianBundle (fun y : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :=
     ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace
-      (fun y : M => TangentSpace Topology.Manifold.ThreeSpaceModel y) :=
+  let : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+      (fun y : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  have hfin : ∀ y : M, Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y ≠ ⊤ := by
+  have hfin : ∀ y : M, Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y ≠ ⊤ := by
     intro y
-    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x y ≠ ⊤
-    exact riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) g x y
+    change riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x y ≠ ⊤
+    exact riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x y
   have hcontOn := continuousOn_riemannianEDist_toReal_on_finite
-    (I := Topology.Manifold.ThreeSpaceModel) g x
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x
   have hfinite_set : {q : M |
-      Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
+      Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
     ext q
     simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact hfin q
   have hcont : Continuous (fun y : M =>
-      (Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y).toReal) :=
+      (Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y).toReal) :=
     continuousOn_univ.mp (by simpa only [hfinite_set] using hcontOn)
   obtain ⟨y₀, _, hmax⟩ :=
     isCompact_univ.exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
-  refine ⟨max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 + 1,
+  refine ⟨max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 + 1,
     by positivity, fun y hy => ?_⟩
-  change Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y <
-    ENNReal.ofReal (max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 + 1)
+  change Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y <
+    ENNReal.ofReal (max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 + 1)
   apply (ENNReal.lt_ofReal_iff_toReal_lt (hfin y)).mpr
-  have hle : (Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y).toReal ≤
-      max ((Manifold.riemannianEDist Topology.Manifold.ThreeSpaceModel x y₀).toReal) 1 :=
+  have hle : (Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y).toReal ≤
+      max ((Manifold.riemannianEDist DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x y₀).toReal) 1 :=
     (hmax trivial).trans (le_max_left _ _)
   exact hle.trans_lt (lt_add_one _)
 
@@ -192,9 +192,9 @@ end CompactBall
 
 
 theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
     (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
     (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
     (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :

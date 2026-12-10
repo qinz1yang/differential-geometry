@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -48,6 +48,6 @@ theorem ptRes_injective (hn : 1 ≤ n) [CompactSpace M] [ConnectedSpace M] (x : 
 
 end charted
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

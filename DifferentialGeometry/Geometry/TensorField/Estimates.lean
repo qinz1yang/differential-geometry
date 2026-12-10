@@ -20,14 +20,13 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def traceNormSq_le)
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -57,9 +56,9 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x b (identityInvMetric (Idx := Idx)) := by
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
   intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  constructor <;> simp [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
 
 private def slotEq2 {Idx : Type*} : (Fin 2 -> Idx) ≃ Idx × Idx where
   toFun s := (s 0, s 1)
@@ -100,7 +99,7 @@ private theorem comp_lowerBilin {Idx : Type*} {x : M}
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
     (i j k : Idx) :
-    component0S (I := I) b (lowerBilin (I := I) q A)
+    Coordinates.component0S (I := I) b (lowerBilin (I := I) q A)
         (fun a : Fin 3 => if a = 0 then i else if a = 1 then j else k) =
       Tensor0SSpace.eval q
         (fun a : Fin 2 => if a = 0 then (A (b j)) (b i) else b k) := by
@@ -114,38 +113,38 @@ omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem normSq_lowerBilin_le_tensor (g : SmoothRiemannianMetric I M) (x : M)
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x) :
-    normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) ≤
-      normSq0S (I := I) g x 2 q *
-        normSq0S (I := I) g x 3
-          (lowerBilin (I := I) (metricTensorField (I := I) g x) A) := by
+    TensorInner.FiberMetric.normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) ≤
+      TensorInner.FiberMetric.normSq0S (I := I) g x 2 q *
+        TensorInner.FiberMetric.normSq0S (I := I) g x 3
+          (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A) := by
   classical
-  obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨b, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have hinv := onFrame_inv (I := I) g b hON
-  have hq : normSq0S (I := I) g x 2 q =
+  have hq : TensorInner.FiberMetric.normSq0S (I := I) g x 2 q =
       ∑ l : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ k : Fin (Module.finrank Real (TangentSpace I x)),
           (Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b l else b k)) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 b hinv, sumSlots2]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 2 b hinv, sumSlots2]
     refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
-    rw [component0S_apply]
+    rw [Coordinates.component0S_apply]
     congr 1
     funext a
     by_cases ha : a = 0 <;> simp [ha]
-  have href : normSq0S (I := I) g x 3
-      (lowerBilin (I := I) (metricTensorField (I := I) g x) A) =
+  have href : TensorInner.FiberMetric.normSq0S (I := I) g x 3
+      (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A) =
       ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ j : Fin (Module.finrank Real (TangentSpace I x)),
           ∑ l : Fin (Module.finrank Real (TangentSpace I x)),
             (b.repr ((A (b j)) (b i)) l) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun l _ => ?_
     congr 1
-    rw [comp_lowerBilin (I := I) b _ A i j l, metricTensorField_eval,
+    rw [comp_lowerBilin (I := I) b _ A i j l, MetricCompatibility.Tensor.metricTensorField_eval,
       basis_repr_eq_inner_of_orthonormal (I := I) g b hON]
     simp
-  have hlow : normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) =
+  have hlow : TensorInner.FiberMetric.normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) =
       ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ j : Fin (Module.finrank Real (TangentSpace I x)),
           ∑ k : Fin (Module.finrank Real (TangentSpace I x)),
@@ -153,7 +152,7 @@ theorem normSq_lowerBilin_le_tensor (g : SmoothRiemannianMetric I M) (x : M)
               b.repr ((A (b j)) (b i)) l *
                 Tensor0SSpace.eval q
                   (fun a : Fin 2 => if a = 0 then b l else b k)) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun k _ => ?_
     congr 1
@@ -195,14 +194,14 @@ private theorem inner_le_sum_sq {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
       g.inner x v v = ∑ k : Idx, g₁.inner x v (b k) * g.inner x v (b k) := by
     intro g
     have hv : g.inner x v v =
-        Tensor0SSpace.eval (metricTensorField (I := I) g x)
+        Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (fun a : Fin 2 => if a = 0 then v else v) := by
-      rw [metricTensorField_eval]; simp
-    rw [hv, tensor02_expand_eval (I := I) (metricTensorField (I := I) g x) b v v]
+      rw [MetricCompatibility.Tensor.metricTensorField_eval]; simp
+    rw [hv, tensor02_expand_eval (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) b v v]
     refine Finset.sum_congr rfl fun k _ => ?_
-    have hval : Tensor0SSpace.eval (metricTensorField (I := I) g x)
+    have hval : Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (fun a : Fin 2 => if a = 0 then b k else v) = g.inner x (b k) v := by
-      rw [metricTensorField_eval]; simp
+      rw [MetricCompatibility.Tensor.metricTensorField_eval]; simp
     rw [hval, g.symm x (b k) v, hrepr k]
   set N : Real := ∑ k : Idx, (g₁.inner x v (b k)) ^ 2 with hNdef
   set Q : Real := ∑ k : Idx, (g₂.inner x v (b k)) ^ 2 with hQdef
@@ -227,32 +226,32 @@ omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem normSq_lowerBilin_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     {Λ : Real} (hΛ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ Λ * g₂.inner x v v)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x) :
-    normSq0S (I := I) g₁ x 3 (lowerBilin (I := I) (metricTensorField (I := I) g₁ x) A) ≤
-      Λ ^ 2 * normSq0S (I := I) g₁ x 3
-        (lowerBilin (I := I) (metricTensorField (I := I) g₂ x) A) := by
+    TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3 (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A) ≤
+      Λ ^ 2 * TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3
+        (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₂ x) A) := by
   classical
-  obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  obtain ⟨b, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
   have hinv := onFrame_inv (I := I) g₁ b hON
   have hexp : ∀ q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x,
-      normSq0S (I := I) g₁ x 3 (lowerBilin (I := I) q A) =
+      TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3 (lowerBilin (I := I) q A) =
         ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
           ∑ j : Fin (Module.finrank Real (TangentSpace I x)),
             ∑ k : Fin (Module.finrank Real (TangentSpace I x)),
               (Tensor0SSpace.eval q
                 (fun a : Fin 2 => if a = 0 then (A (b j)) (b i) else b k)) ^ 2 := by
     intro q
-    rw [normSq0S_identity_eq_sum_sq (I := I) g₁ x 3 b hinv, sumSlots3]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g₁ x 3 b hinv, sumSlots3]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun k _ => ?_
     congr 1
     rw [comp_lowerBilin (I := I) b q A i j k]
   have hcomp : ∀ (g : SmoothRiemannianMetric I M) (w : TangentSpace I x)
       (k : Fin (Module.finrank Real (TangentSpace I x))),
-      Tensor0SSpace.eval (metricTensorField (I := I) g x)
+      Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (fun a : Fin 2 => if a = 0 then w else b k) =
         g.inner x w (b k) := by
     intro g w k
-    rw [metricTensorField_eval]; simp
+    rw [MetricCompatibility.Tensor.metricTensorField_eval]; simp
   rw [hexp, hexp, Finset.mul_sum]
   refine Finset.sum_le_sum fun i _ => ?_
   rw [Finset.mul_sum]
@@ -266,7 +265,7 @@ theorem sum_invGram_mul_inner_eq {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {
     (g : SmoothRiemannianMetric I M)
     (b : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x b gInv)
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b gInv)
     (L : Idx -> Real) (k : Idx) :
     ∑ m : Idx, (∑ l : Idx, gInv m l * L l) * g.inner x (b m) (b k) = L k := by
   classical
@@ -293,7 +292,7 @@ private theorem rem_onFrame (g : SmoothRiemannianMetric I M) (x : M) :
         (TangentSpace I x),
       ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0 := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
@@ -305,8 +304,8 @@ private theorem rem_onFrame (g : SmoothRiemannianMetric I M) (x : M) :
   have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.realizes_inner
-    (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
+  rw [← TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+    (TensorInner.Fiber.tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
   exact ob.inner_eq_ite i j
@@ -320,18 +319,18 @@ private theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
     (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
       TangentSpace I x) :
-    normSq0S (I := I) g x 4 (lowerTri (I := I) Q A) ≤
+    TensorInner.FiberMetric.normSq0S (I := I) g x 4 (lowerTri (I := I) Q A) ≤
       (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g x 2 Q *
-          normSq0S (I := I) g x 4
-            (lowerTri (I := I) (metricTensorField (I := I) g x) A)) := by
+        (TensorInner.FiberMetric.normSq0S (I := I) g x 2 Q *
+          TensorInner.FiberMetric.normSq0S (I := I) g x 4
+            (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A)) := by
   classical
   obtain ⟨basis, hON⟩ := rem_onFrame (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   let P : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
-    lowerTri (I := I) (metricTensorField (I := I) g x) A
+    lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A
   let V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x :=
     (Tensor0SSpace.product P Q).domDomCongr lowerTriPerm
   have htrace :
@@ -342,7 +341,7 @@ private theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
       Tensor0SSpace.eval (metricTraceFirstTwo0STensor (I := I) g V) u
     have htraceBasis :
         Tensor0SSpace.eval (metricTraceFirstTwo0STensor (I := I) g V) u =
-          metricTrace0S2InBasis (I := I) basis identityInvMetric V u := by
+          metricTrace0S2InBasis (I := I) basis TensorInner.Tensor0S.Coordinates.identityInvMetric V u := by
       change metricTraceFirstTwo0STensor (I := I) g V u = _
       rw [metricTraceFirstTwo0STensor_apply,
         metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis _ hinv]
@@ -350,24 +349,24 @@ private theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
     unfold metricTrace0S2InBasis
     change Tensor0SSpace.eval Q
         (fun a : Fin 2 => if a = 0 then ((A (u 0)) (u 1)) (u 2) else u 3) =
-      ∑ i, ∑ j, identityInvMetric i j *
+      ∑ i, ∑ j, TensorInner.Tensor0S.Coordinates.identityInvMetric i j *
         Tensor0SSpace.eval V (metricTraceInput (I := I) (basis i) (basis j) u)
     have hV : ∀ i j,
         Tensor0SSpace.eval V (metricTraceInput (I := I) (basis i) (basis j) u) =
-          Tensor0SSpace.eval (lowerTri (I := I) (metricTensorField (I := I) g x) A)
+          Tensor0SSpace.eval (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A)
               ![u 0, u 1, u 2, basis i] *
             Tensor0SSpace.eval Q (fun a : Fin 2 => if a = 0 then basis j else u 3) := by
       intro i j
       dsimp only [V, P]
       rw [Tensor0SSpace.eval_domDomCongr]
       have hproduct := Tensor0SSpace.product_apply
-        (lowerTri (I := I) (metricTensorField (I := I) g x) A) Q
+        (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A) Q
         (metricTraceInput (I := I) (basis i) (basis j) u ∘ lowerTriPerm)
       change Tensor0SSpace.eval
           (Tensor0SSpace.product
-            (lowerTri (I := I) (metricTensorField (I := I) g x) A) Q) _ =
+            (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A) Q) _ =
         Tensor0SSpace.eval
-            (lowerTri (I := I) (metricTensorField (I := I) g x) A) _ *
+            (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) A) _ *
           Tensor0SSpace.eval Q _ at hproduct
       rw [hproduct]
       have hPslots :
@@ -388,7 +387,7 @@ private theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
             metricTraceInput_apply]
       rw [hPslots, hQslots]
     simp_rw [hV]
-    simp only [identityInvMetric, diagonalInvMetric, ite_mul, one_mul, zero_mul]
+    simp only [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric, ite_mul, one_mul, zero_mul]
     have hQ := tensor02_expand (I := I) Q basis
       (((A (u 0)) (u 1)) (u 2)) (u 3)
     change Tensor0SSpace.eval Q
@@ -402,13 +401,13 @@ private theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
   rw [htrace]
   have htr := traceNormSq_le (I := I) (s := 4) g x V
   have hcongr :
-      normSq0S (I := I) g x 6 V =
-        normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv lowerTriPerm _
+      TensorInner.FiberMetric.normSq0S (I := I) g x 6 V =
+        TensorInner.FiberMetric.normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) :=
+    TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv lowerTriPerm _
   have hprod :
-      normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) =
-        normSq0S (I := I) g x 4 P * normSq0S (I := I) g x 2 Q :=
-    normSq0S_prod (I := I) g x basis hinv P Q
+      TensorInner.FiberMetric.normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) =
+        TensorInner.FiberMetric.normSq0S (I := I) g x 4 P * TensorInner.FiberMetric.normSq0S (I := I) g x 2 Q :=
+    TensorInner.Estimates.normSq0S_prod (I := I) g x basis hinv P Q
   rw [hcongr, hprod] at htr
   simpa [P, mul_comm] using htr
 
@@ -417,23 +416,23 @@ theorem normSq_lowerTri_metricDiff_le (g₁ g₂ : SmoothRiemannianMetric I M)
     {x : M}
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
       TangentSpace I x) :
-    normSq0S (I := I) g₁ x 4
+    TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
       (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 4
-            (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) *
+        (TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
+            (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A) *
           metricDiffSq (I := I) g₁ g₂ x) := by
   simpa only [metricDiffSq_def, mul_comm] using
     (lowerTriSq_le (I := I) g₁ (metricDiffAt (I := I) g₁ g₂ x) A)
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem normSq_metricTrace_product_le (g : SmoothRiemannianMetric I M) {a b r : ℕ}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) a)
-    (B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) b)
     (σ : Fin (a + b) ≃ Fin (r + 2)) (x : M) :
-    normSq0S (I := I) g x r
+    TensorInner.FiberMetric.normSq0S (I := I) g x r
         (metricTraceFirstTwoField (I := I) (M := M) (s := r) g
           (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (∞ : WithTop ℕ∞) σ
@@ -441,13 +440,13 @@ theorem normSq_metricTrace_product_le (g : SmoothRiemannianMetric I M) {a b r : 
               (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
               (s := a) (q := b) A B)) x) ≤
       (Module.finrank Real E : Real) ^ (r + 2) *
-        (normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x)) := by
+        (TensorInner.FiberMetric.normSq0S (I := I) g x a (A x) * TensorInner.FiberMetric.normSq0S (I := I) g x b (B x)) := by
   classical
   obtain ⟨basis, hON⟩ := rem_onFrame (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  let W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  let W : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (r + 2) :=
     MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
       (E := TangentSpace I) (∞ : WithTop ℕ∞) σ
@@ -458,27 +457,27 @@ theorem normSq_metricTrace_product_le (g : SmoothRiemannianMetric I M) {a b r : 
       metricTraceFirstTwo0STensor (I := I) g (W x) from rfl]
   have htr := traceNormSq_le (I := I) (s := r) g x (W x)
   have hcongr :
-      normSq0S (I := I) g x (r + 2) (W x) =
-        normSq0S (I := I) g x (a + b)
+      TensorInner.FiberMetric.normSq0S (I := I) g x (r + 2) (W x) =
+        TensorInner.FiberMetric.normSq0S (I := I) g x (a + b)
           (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
             (s := a) (q := b) A B x) := by
-    change normSq0S (I := I) g x (r + 2)
+    change TensorInner.FiberMetric.normSq0S (I := I) g x (r + 2)
         (ContinuousMultilinearMap.domDomCongr σ
           (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
             (s := a) (q := b) A B x)) = _
-    exact normSq0S_domDomCongr (I := I) g x basis hinv σ
+    exact TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv σ
       (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
         (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
         (s := a) (q := b) A B x)
   have hprod :
-      normSq0S (I := I) g x (a + b)
+      TensorInner.FiberMetric.normSq0S (I := I) g x (a + b)
           (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
             (s := a) (q := b) A B x) =
-        normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x) :=
-    normSq0S_product (I := I) g x basis hinv A B
+        TensorInner.FiberMetric.normSq0S (I := I) g x a (A x) * TensorInner.FiberMetric.normSq0S (I := I) g x b (B x) :=
+    TensorInner.Estimates.normSq0S_product (I := I) g x basis hinv A B
   rw [hcongr, hprod] at htr
   exact htr
 
@@ -490,13 +489,13 @@ omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem exists_normSq_bound_on_slab {a c : ℝ} {s : ℕ}
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℝ → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
-    (hA : ContinuousOn (fun p : ℝ × M => normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
+    (hA : ContinuousOn (fun p : ℝ × M => TensorInner.FiberMetric.normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
       (Set.Icc a c ×ˢ (Set.univ : Set M))) :
     ∃ B : ℝ, 0 ≤ B ∧
-      ∀ t ∈ Set.Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B := by
+      ∀ t ∈ Set.Icc a c, ∀ x : M, TensorInner.FiberMetric.normSq0S (I := I) (g t) x s (A t x) ≤ B := by
   obtain ⟨B, hB0, hB⟩ :=
     DifferentialGeometry.Topology.exists_abs_bound_on_compact_slab (M := M)
-      (fun t x => normSq0S (I := I) (g t) x s (A t x)) hA
+      (fun t x => TensorInner.FiberMetric.normSq0S (I := I) (g t) x s (A t x)) hA
   exact ⟨B, hB0, fun t ht x => (le_abs_self _).trans (hB t ht x)⟩
 
 end SlabBound

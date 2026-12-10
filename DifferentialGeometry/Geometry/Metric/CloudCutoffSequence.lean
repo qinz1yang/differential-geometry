@@ -10,7 +10,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem actualCloud_marker_budget
     {N P : ℝ} (hN : 0 ≤ N) (hP : 1 ≤ P) {c₁ c₂ c₃ t₂ t₃ : ℝ}
@@ -48,10 +48,10 @@ theorem actualCloud_first_stage_localization {H : Type*} [NormedAddCommGroup H] 
     (hplateau : ∀ i p, p ∈ U i → ‖η i p‖ < 6 → ζ i p = 1)
     {G : Type*} (π : H → G) (S₁ : Set G)
     (hS₁ : ∀ q, (∃ i, q ∈ U i ∧ ‖η i q‖ < 7) → π (F q) ∈ S₁) :
-    ∀ q, markerLocalitySourceCutoff χ R u v (F q) ≠ 0 →
+    ∀ q, Calculus.Cutoff.markerLocalitySourceCutoff χ R u v (F q) ≠ 0 →
       (∃ i, q ∈ U i ∧ ‖η i q‖ < 7) ∧ π (F q) ∈ S₁ := by
   intro q hq
-  obtain ⟨i, hiU, hη⟩ := (markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv R hR
+  obtain ⟨i, hiU, hη⟩ := (Calculus.Cutoff.markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv R hR
     ρ hρ U η ζ F hζU hblock hcount hcomp hplateau).2.2.2.1 q (subset_tsupport _ hq)
   have hA : ∃ i, q ∈ U i ∧ ‖η i q‖ < 7 := ⟨i, hiU, by linarith⟩
   exact ⟨hA, hS₁ q hA⟩
@@ -170,19 +170,19 @@ theorem actualCloud_third_cutoff_of_stages {I : Type*} [Fintype I] {E : I → Ty
     (hc₂ : c₂ ≤ min t₃ (min (4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5) (1 / 512)))
     (hcum : ∀ q, ‖g n q - F q‖ ≤ c₂ * ρ q) :
     (∀ p, ‖g n p - F p‖ ≤ t₃ * ρ p) ∧
-      ContDiff ℝ ∞ (cfsUniformAxisCutoff χ ℓ R u v) ∧
-      (∀ z, cfsUniformAxisCutoff χ ℓ R u v z ∈ Icc (0 : ℝ) 1) ∧
-      (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * ℓ) → cfsUniformAxisCutoff χ ℓ R u v (g n p) = 1) ∧
-      (∀ p, g n p ∈ tsupport (cfsUniformAxisCutoff χ ℓ R u v) →
+      ContDiff ℝ ∞ (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) ∧
+      (∀ z, Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v z ∈ Icc (0 : ℝ) 1) ∧
+      (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * ℓ) → Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v (g n p) = 1) ∧
+      (∀ p, g n p ∈ tsupport (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) →
         ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ) ∧
       (∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
-        ‖fderiv ℝ (cfsUniformAxisCutoff χ ℓ R u v) ((1 - t) • F p + t • g n p)‖ ≤
+        ‖fderiv ℝ (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ R u v) ((1 - t) • F p + t • g n p)‖ ≤
           10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) := by
   obtain ⟨hpert, htube, hZM, -⟩ := actualCloud_stage_output_supplies_cutoff_contract v hv R hR ρ hρ ζ
     (fun i p => (hζI i p).1) F (fun i p => (hblock i p).2)
     (fun i p hζ => ⟨(hcomp i p hζ).1, (hcomp i p hζ).2.1⟩) n Q Pst hPst ψ g hg0 hstep hretained S
     select σ e hsupport hfull hselect hσ he hloc herror hnear hc0 hc₂ hcum
-  exact ⟨htube, uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F (g n) hζU
+  exact ⟨htube, Calculus.Cutoff.uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F (g n) hζU
     hblock hcount hcomp hplateau hpert hZM⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

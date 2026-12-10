@@ -11,11 +11,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -23,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -43,7 +42,7 @@ theorem rfs_ramp_uniform_bounds_of_input
     let Thetabar := (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * delta)
     let Abar := Real.exp (2 * B.B₀ * delta) * (Ainit + delta * Thetabar)
     let Cup := Real.exp (2 * B.B₀ * delta) * (2 * B.B₀ * Abar + Thetabar)
-    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
@@ -51,16 +50,16 @@ theorem rfs_ramp_uniform_bounds_of_input
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) :=
   rfs_ramp_uniform_bounds_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ h.1 h.2
 
@@ -84,10 +83,10 @@ theorem rfs_prepared_family_flow_of_input
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
     (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
     (h : PreparedFamilyFlowInput B e) :
-    ∃ solutions : Sphere 2 → ProductCurve Q,
+    ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       ∃ projected : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
         (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
           (solutions p).degree = 1 ∧
@@ -120,7 +119,7 @@ theorem rfs_uniform_ramp_alternative_of_input
     (hAinit : 0 ≤ Ainit) (ell epsilon : ℝ) (hell : 0 < ell)
     (hepsilon : 0 < epsilon) (h : UniformRampAlternativeInput B L₀ Theta₀ Ainit ell) :
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         ∀ γ : ℝ → ContinuousFreeLoop Q,
@@ -128,10 +127,10 @@ theorem rfs_uniform_ramp_alternative_of_input
           (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
           c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ b ≤
+              affineComparison B.family a b (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a) +
                 epsilon :=
   rfs_uniform_ramp_alternative_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon h.1 h.2.1 h.2.2
@@ -154,10 +153,10 @@ theorem rfs_family_deformation_of_input
     (epsilon ell : ℝ) (hepsilon : 0 < epsilon)
     (h : FamilyDeformationInput B e Γ ell epsilon) :
     ∃ lambda : ℝ, 0 < lambda ∧ lambda ≤ 1 ∧
-      ∃ solutions : Sphere 2 → ProductCurve Q,
+      ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         ∃ deformed : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-          @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-            (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+          @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
           (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
             (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧ (solutions p).degree = 1) ∧
           (∀ t : Icc a b, ∀ p z,
@@ -165,13 +164,13 @@ theorem rfs_family_deformation_of_input
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   obtain ⟨L₀, Theta₀, Ainit, hL₀, hTheta₀, hAinit, hprepared, hflow, halt⟩ := h
   exact rfs_family_deformation_of_frontier B e Γ epsilon ell hepsilon
     L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit hprepared hflow halt
@@ -179,13 +178,13 @@ theorem rfs_family_deformation_of_input
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] hCompact hConnected
   hBoundary hT2 in
 theorem productCurve_not_isRampOn_zero_of_nonempty
-    (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) {J : Set ℝ}
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) {J : Set ℝ}
     (hJ : J.Nonempty) : ¬ c.IsRampOn g 0 J := by
   rintro ⟨-, hangle⟩
   obtain ⟨t, ht⟩ := hJ
   have hzero : c.angle g 0 0 t = 0 := by
-    simp [ProductCurve.angle, ProductCurve.inner, ProductCurve.unitTangent,
-      ProductCurve.verticalUnit]
+    simp [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent,
+      DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.verticalUnit]
   have hpos := hangle 0 t ht
   rw [hzero] at hpos
   exact lt_irrefl 0 hpos

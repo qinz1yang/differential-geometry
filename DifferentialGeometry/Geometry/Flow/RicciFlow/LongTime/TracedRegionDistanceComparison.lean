@@ -6,18 +6,17 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,7 +24,7 @@ section Main
 
 theorem traceDistance_le_seedDistance_add_of_tracedRegion :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
+    ∀ (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
       (∀ᶠ n in atTop, t n < (K n).time (j n).succ) →
     ∀ (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -33,7 +32,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
       (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-      (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory
         ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
         ((K n).toHistory.activeStage_mono (haT n)) (pT n)),
       (∀ᶠ n in atTop, (σ n : ℝ) ≤ t n) →
@@ -47,15 +46,15 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
       (∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
         (x : ((K n).toHistory.stageAt τ').Carrier),
-        InFixedHamiltonIveyRegion
+        Surgery.Topology.InFixedHamiltonIveyRegion
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ') (a₀ + τ') x) →
-    ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    ∀ (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (q n)),
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q n)),
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) → (∀ᶠ n in atTop, 2 ≤ (q n).modelOrder) →
-      (∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
           (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -69,7 +68,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
           ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvs) x,
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -83,7 +82,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := LongTime.Dist.hdistC_of_traced_anySeed.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ φ hφ D T Kc hD hT
@@ -107,7 +106,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-theorem eventually_modelAccuracy_le {p : ℕ → CutoffParameters}
+theorem eventually_modelAccuracy_le {p : ℕ → Surgery.Topology.CutoffParameters}
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) {ε₀ : ℝ} (hε₀ : 0 < ε₀) :
     ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ε₀ := by
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε₀)
@@ -119,10 +118,10 @@ theorem eventually_modelAccuracy_le {p : ℕ → CutoffParameters}
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     {s t Tn r R ρn : ℕ → ℝ}
     (hjt : ∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) (htT : ∀ᶠ n in atTop, t n ≤ Tn n)
     (hhalf : ∀ᶠ n in atTop, Tn n - r n ^ 2 / 2 ≤ s n)
@@ -154,7 +153,7 @@ theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → RetainedCore
 
 theorem traceDistance_le_seedDistance_add_of_tracedRegion_with_separation :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
+    ∀ (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
       (∀ᶠ n in atTop, t n < (K n).time (j n).succ) →
     ∀ (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -162,7 +161,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion_with_separation :
       (R r L : ℕ → ℝ) (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
       (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-      (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory
         ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
         ((K n).toHistory.activeStage_mono (haT n)) (pT n)),
       (∀ᶠ n in atTop, (σ n : ℝ) ≤ t n) →
@@ -176,15 +175,15 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion_with_separation :
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
       (∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
         (x : ((K n).toHistory.stageAt τ').Carrier),
-        InFixedHamiltonIveyRegion
+        Surgery.Topology.InFixedHamiltonIveyRegion
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ') (a₀ + τ') x) →
-    ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    ∀ (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (q n)),
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (q n)),
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) → (∀ᶠ n in atTop, 2 ≤ (q n).modelOrder) →
-      (∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ᶠ n in atTop, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
     ∀ ρn : ℕ → ℝ, (∀ᶠ n in atTop, t n ≤ (Tn n : ℝ)) →
       (∀ᶠ n in atTop, R n ≤ (ρn n ^ 2)⁻¹) →
       (∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount),
@@ -202,7 +201,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion_with_separation :
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
           ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvs) x,
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -231,4 +230,4 @@ section Consumers
 
 end Consumers
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

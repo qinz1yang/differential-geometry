@@ -10,13 +10,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -24,12 +23,12 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+  {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
 
-theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_acceleration_bound
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_mapped_reference_geodesic_acceleration_bound
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -39,7 +38,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      MetricFamilySmoothOn X.D co.gInf)
+      DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular)
     {K : Set P.M} (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K) :
     letI : TopologicalSpace P.M := P.topology
@@ -73,7 +72,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
     FlowMetricConvergenceData.exists_eventually_reference_geodesic_acceleration_bound
       Φ R bf hsrc co hG hreg hK
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Compactness.Fields.eventually_gSeqExt_eq_pullback
       Φ R bf hsrc K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   refine ⟨C, hC, max N₁ N₂, ?_⟩
@@ -91,10 +90,10 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
   have hf : IsLocalDiffeomorphOn I I ∞ (Φ.map (co.φ k)) U := by
     intro x
     exact (Φ.partialDiffeomorph (co.φ k)).isLocalDiffeomorphAt I I ∞ (hUs x.2)
-  have hnorm := covDerivAlong_velocity_norm_map_of_local_isometry_on
+  have hnorm := ParallelTransport.Naturality.covDerivAlong_velocity_norm_map_of_local_isometry_on
     (gSeqExt Φ R bf hsrc (co.φ k) t)
     ((X.term (subseq (co.φ k))).S.metric t) hU hf (hmetric t)
     beta (hKU hbetaK) (DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hbeta)
   exact hnorm.le.trans (hN₁ k ((le_max_left _ _).trans hk) t ht beta r hbetaK hbeta)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

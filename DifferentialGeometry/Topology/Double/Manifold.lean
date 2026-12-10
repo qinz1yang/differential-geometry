@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 namespace DifferentialGeometry.Topology
 
 theorem exists_smoothStructure_double_of_collar
@@ -73,8 +73,8 @@ theorem exists_smoothStructure_double_boundary
   let I := 𝓡∂ (n + 1)
   let J := HasSmoothBoundary.boundaryModel I
   let _ : ChartedSpace (HasSmoothBoundary.boundaryH I) (I.boundary M) :=
-    inferInstanceAs (ChartedSpace (HasSmoothBoundary.boundaryH I) (BoundaryManifold I M))
-  let _ : IsManifold J ∞ (I.boundary M) := inferInstanceAs (IsManifold J ∞ (BoundaryManifold I M))
+    inferInstanceAs (ChartedSpace (HasSmoothBoundary.boundaryH I) (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M))
+  let _ : IsManifold J ∞ (I.boundary M) := inferInstanceAs (IsManifold J ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M))
   obtain ⟨r, _, hn, hzero, a, ha, c, hc, _, _, hheight, hrange, Y, hY, d, hd⟩ :=
     DifferentialGeometry.Manifold.Boundary.exists_definingFunction_sublevel_collar (n := n) (M := M)
   let _ : Fact ((0 : ℝ) < a) := ⟨ha⟩

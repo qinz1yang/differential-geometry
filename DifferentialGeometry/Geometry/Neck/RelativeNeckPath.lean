@@ -23,9 +23,8 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -34,13 +33,13 @@ universe u v
 section RelativeNeckPath
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ}
   {ι : Type v} [Finite ι] (point : ι → M) (savedNeck : ∀ i, SpatialNeck g eps (point i))
   (savedLevel : ι → ℝ) (W : Set M) (lower : Sphere 2 → M)
 
 private structure RelativeNeckPath where
-  map : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞
+  map : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞
   source : univ ×ˢ Icc (0 : ℝ) 1 ⊆ map.source
   lower_eq : ∀ q, map (q, 0) = lower q
   point : M
@@ -129,7 +128,7 @@ private theorem RelativeNeckPath.outward_graph
 private def RelativeNeckPath.returned
     (T : RelativeNeckPath g point savedNeck savedLevel W lower) : Prop :=
   ∃ (i : ι) (ρ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-    (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+    (R : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
     (∀ q, R (q, 0) = lower q) ∧
     (∀ q, R (q, 1) = (savedNeck i).map (ρ q, savedLevel i)) ∧
@@ -338,8 +337,8 @@ omit [Finite ι] in
 theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
         (ι : Type v) [Finite ι] (point : ι → M)
         (saved : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ) (W : Set M),
         IsCompact (closure Wᶜ) →
@@ -348,7 +347,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
         Pairwise (fun i j => Disjoint
           (range (fun q : Sphere 2 => (saved i).map (q, level i)))
           (range (fun q : Sphere 2 => (saved j).map (q, level j)))) →
-        ∀ (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+        ∀ (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source →
           (∀ i, Disjoint (range (fun q : Sphere 2 => A (q,0)))
             (range (fun q : Sphere 2 => (saved i).map (q,level i)))) →
@@ -362,7 +361,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
             frontier (W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) =
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ i, range (fun q : Sphere 2 => (saved i).map (q,level i)) →
-            (∃ (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) (p' : M)
+            (∃ (R : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞) (p' : M)
               (nk' : SpatialNeck g eps p') (a' : ℝ) (κ' : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a'| ≤ 4 ∧
               (∀ q : Sphere 2, R (q,0) = A (q,0)) ∧
@@ -377,7 +376,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
                   ⋃ i, range (fun q : Sphere 2 => (saved i).map (q,level i)) ∧
               ¬ Nonempty (SpatialNeck g eps (nk'.map (nk'.center,a')))) ∨
             (∃ (i : ι) (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-              (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+              (R : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
               (∀ q : Sphere 2, R (q,0) = A (q,0)) ∧
               (∀ q : Sphere 2, R (q,1) = (saved i).map (ρ q,level i)) ∧
@@ -412,7 +411,7 @@ end RelativeNeckPath
 
 theorem exists_spatialNeck_window_edist_le :
     ∃ D : ℝ, 0 < D ∧ ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {p : M}
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} {p : M}
       (nk : SpatialNeck g eps p), ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,
         riemannianEDistOf g p (nk.map y) ≤
           ENNReal.ofReal ((D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g p)) := by
@@ -464,27 +463,27 @@ theorem exists_spatialNeck_window_edist_le :
 section LocalTransport
 
 variable {N M : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N} {eps : ℝ}
 
 private def mapIsometryLocal {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
     [IsManifold J ∞ Z] [T2Space Z]
-    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
-    {g₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
+    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N}
+    {g₂ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (C : MetricComparisonOn k g₁ F V times order eps)
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      (g₂ s).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = (g₁ s).inner z v w)
-    (hF : ∀ y ∈ V, MDifferentiableAt J ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
+    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      (g₂ s).inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = (g₁ s).inner z v w)
+    (hF : ∀ y ∈ V, MDifferentiableAt J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
     MetricComparisonOn k g₂ (fun y => e (F y)) V times order eps where
   pullback := C.pullback
   pullback_eq s y hy v := by
-    have hc : mfderiv J ThreeSpaceModel (fun y => e (F y)) y =
-        (mfderiv ThreeSpaceModel ThreeSpaceModel e (F y)).comp (mfderiv J ThreeSpaceModel F y) :=
+    have hc : mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun y => e (F y)) y =
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (F y)).comp (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y) :=
       mfderiv_comp y (e.mdifferentiableAt (by decide) (hV y hy)) (hF y hy)
     rw [C.pullback_eq s y hy v, hc, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.comp_apply, hiso s (F y) (hV y hy)]
@@ -494,9 +493,9 @@ private def mapIsometryLocal {E' : Type*} [NormedAddCommGroup E'] [NormedSpace �
   equivalence := C.equivalence
   close := C.close
 
-private def spatialNeckPushforwardLocal {p : N} (nk : SpatialNeck h eps p) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+private def spatialNeckPushforwardLocal {p : N} (nk : SpatialNeck h eps p) (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      g.inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = h.inner z v w)
     (hwin : ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map z ∈ e.source) :
     SpatialNeck g eps (e p) := by
   have hp : p ∈ e.source := by
@@ -505,10 +504,10 @@ private def spatialNeckPushforwardLocal {p : N} (nk : SpatialNeck h eps p) (e : 
   have hQ : 0 < metricScalarAt g (e p) := by
     rw [metricScalarAt_eq_of_isometryOn e hiso hp]
     exact nk.Q_pos
-  have hscale : ∀ (_ : ℝ), ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
+  have hscale : ∀ (_ : ℝ), ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
       (DifferentialGeometry.scaleMetric (metricScalarAt g (e p)) hQ g).inner (e z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel e z v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) =
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) =
         (DifferentialGeometry.scaleMetric (metricScalarAt h p) nk.Q_pos h).inner z v w := by
     intro _ z hz v w
     rw [scaleMetric_inner, scaleMetric_inner,
@@ -530,12 +529,12 @@ private def spatialNeckPushforwardLocal {p : N} (nk : SpatialNeck h eps p) (e : 
 
 theorem exists_neckAlternatives_localPull_of_metric_lower :
     ∃ D : ℝ, 0 < D ∧ ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N]
-      [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
-      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) {f : N → M}
-      (hf : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C : ℝ},
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N]
+      [ChartedSpace ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N]
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) {f : N → M}
+      (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C : ℝ},
       0 < r → 0 < L → 1 ≤ C → IsCompact (riemannianClosedBallOf h0 z r) →
-      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         h0.inner y u u ≤ L ^ 2 * (localPullMetric g f hf).inner y u u) →
       0 < metricScalarAt g (f z) →
       L * (C + (D + 2 * eps⁻¹) * Real.sqrt C) < r * Real.sqrt (metricScalarAt g (f z)) →
@@ -560,13 +559,13 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
   intro M N _ _ _ _ _ _ _ _ g h0 f hf hinj z r L eps C hr hL hC hcpt hlower hQ hsmall halt
   set gp := localPullMetric g f hf with hgp
   set Q := metricScalarAt g (f z) with hQdef
-  obtain ⟨Φ, hs, ht, hΦ⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hs, ht, hΦ⟩ := LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨z, trivial⟩ hinj.injOn
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs
   have htgt : Φ.target = range f := by rw [← image_univ]; exact ht
-  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      g.inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) = gp.inner y v w := by
+  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+      g.inner (Φ y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y w) = gp.inner y v w := by
     intro y _ v w
     rw [hgp, localPullMetric_inner, hΦf]
   have hisoS := Metric.isometryOn_symm_of_isometryOn Φ hiso
@@ -576,7 +575,7 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
   have hsc : ∀ y : N, metricScalarAt gp y = metricScalarAt g (f y) := fun y =>
     metricScalarAt_localPull g f hf y
   have hcap : riemannianBallOf g (f z) (r / L) ⊆ range f := by
-    have h1 := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
+    have h1 := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
       (by rw [hsrc]; exact subset_univ _) (fun y hy u => by
         rw [hΦf]
         have h2 := hlower y hy u

@@ -38,7 +38,7 @@ theorem isLocalDiffeomorph_unrounding
     rw [← hcomm x hx, R₁.symm_apply_apply]
   intro x
   by_cases hx : x ∈ K
-  · apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  · apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (hg := c.isLocalDiffeomorphAt I J n (hUc (hKU hx)))
     filter_upwards [hU.mem_nhds (hKU hx)] with z hz
     exact hFc hz

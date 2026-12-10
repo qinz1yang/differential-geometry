@@ -13,14 +13,12 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -40,8 +38,8 @@ def tcpPrunedModel
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²)
     (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ) (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
-    ℝ² → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-  ⇑(blockRestrict (V := fun _ : BlockTag L Z => ℝ²) (firstStageKeepTags L Z (ρ i))) ∘
+    ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
+  ⇑(DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : BlockTag L Z => ℝ²) (firstStageKeepTags L Z (ρ i))) ∘
     blockModelGraph L Z i (listedBlockTags L Z i) (listedEdgeTags L i) Ac cc A1 c1
       Bτ cτ
 
@@ -55,7 +53,7 @@ theorem tcpPrunedModel_marker
     tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u (markerTag L Z a) = 0 := by
   classical
   unfold tcpPrunedModel
-  rw [Function.comp_apply, blockRestrict_apply]
+  rw [Function.comp_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   exact ite_eq_right_iff.mpr fun h => absurd h (first_keep_marker L Z a ha)
 
 end Generic

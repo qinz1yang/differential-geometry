@@ -10,10 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.QuaternionPrism
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "UQ" => unitary (Quaternion ℝ)
 
@@ -39,4 +37,4 @@ theorem prismQuotientGroupMap_action (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) :
     (prismQuotientGroupMap n q).val = quaternionLeftHom (value n q) := rfl
 
-end DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
+end DifferentialGeometry.Geometry.Thurston

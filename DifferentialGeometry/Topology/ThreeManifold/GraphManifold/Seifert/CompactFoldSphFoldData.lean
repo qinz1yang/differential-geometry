@@ -14,9 +14,9 @@ noncomputable section
 open Complex Set Filter Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -200,6 +200,6 @@ theorem exists_foldData_spherical (σ : CompactShape) (hs : σ.curv = .spherical
       (injOn_sphPreFold hs)
   exact nonempty_foldData_of_sphCore hs hUo h0U hTU hUmem hF hdet hagree hbij
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

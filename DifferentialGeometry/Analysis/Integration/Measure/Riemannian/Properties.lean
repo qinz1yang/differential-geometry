@@ -18,9 +18,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Function
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+
 
 theorem prod_mono
     {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -54,14 +54,14 @@ theorem chartLocalMeasure_compact_lt_top
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     {K : Set M} (hK : IsCompact K) (hKsub : K ⊆ (chartAt H x₀).source) :
-    chartLocalMeasure (I := I) g x₀ K < (⊤ : ℝ≥0∞) := by
+    Chart.chartLocalMeasure (I := I) g x₀ K < (⊤ : ℝ≥0∞) := by
   classical
   have hKmeas : MeasurableSet K := hK.isClosed.measurableSet
   have hind_meas : Measurable (fun x : M => K.indicator (fun _ => (1 : ℝ≥0∞)) x) :=
     (measurable_const).indicator hKmeas
   have hlint := chartLocalMeasure_lintegral (I := I) (M := M) g x₀ hind_meas
-  have hmeas_eq : chartLocalMeasure (I := I) g x₀ K =
-      ∫⁻ x, K.indicator (fun _ => (1 : ℝ≥0∞)) x ∂ chartLocalMeasure (I := I) g x₀ := by
+  have hmeas_eq : Chart.chartLocalMeasure (I := I) g x₀ K =
+      ∫⁻ x, K.indicator (fun _ => (1 : ℝ≥0∞)) x ∂ Chart.chartLocalMeasure (I := I) g x₀ := by
     rw [lintegral_indicator hKmeas, setLIntegral_const,
         one_mul]
   rw [hmeas_eq, hlint]
@@ -85,11 +85,11 @@ theorem chartLocalMeasure_compact_lt_top
       (extChartAt I x₀).map_source hxsrc
     rw [hxy] at this
     exact this
-  have hcontDensity_source : ContinuousOn (chartDensity g x₀) (chartAt H x₀).source :=
+  have hcontDensity_source : ContinuousOn (Chart.chartDensity g x₀) (chartAt H x₀).source :=
     chartDensity_continuousOn (I := I) g x₀
-  have hcontDensity_K : ContinuousOn (chartDensity g x₀) K :=
+  have hcontDensity_K : ContinuousOn (Chart.chartDensity g x₀) K :=
     hcontDensity_source.mono hKsub
-  have hbddAbove : BddAbove (chartDensity g x₀ '' K) :=
+  have hbddAbove : BddAbove (Chart.chartDensity g x₀ '' K) :=
     (hK.image_of_continuousOn hcontDensity_K).bddAbove
   rcases hbddAbove with ⟨C, hC⟩
   have hsymm_in_K_iff : ∀ y ∈ T, ((extChartAt I x₀).symm y ∈ K ↔ y ∈ KE) := by
@@ -106,7 +106,7 @@ theorem chartLocalMeasure_compact_lt_top
         exact (extChartAt I x₀).left_inv hxsrc
       rw [this]; exact hxK
   have hbound_pt : ∀ y ∈ T,
-      ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+      ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           K.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y) ≤
         ENNReal.ofReal C * KE.indicator (fun _ => (1 : ℝ≥0∞)) y := by
     intro y hyT
@@ -119,7 +119,7 @@ theorem chartLocalMeasure_compact_lt_top
         exact (extChartAt I x₀).left_inv hxsrc
       rw [Set.indicator_of_mem hsymmK, Set.indicator_of_mem (show y ∈ KE from ⟨x, hxK, hxy⟩),
           hleft, mul_one, mul_one]
-      have hle : chartDensity g x₀ x ≤ C := hC (Set.mem_image_of_mem _ hxK)
+      have hle : Chart.chartDensity g x₀ x ≤ C := hC (Set.mem_image_of_mem _ hxK)
       exact ENNReal.ofReal_le_ofReal hle
     · have hsymm_notin : (extChartAt I x₀).symm y ∉ K := by
         intro hmem
@@ -130,20 +130,20 @@ theorem chartLocalMeasure_compact_lt_top
       (fun y : E => ENNReal.ofReal C * KE.indicator (fun _ => (1 : ℝ≥0∞)) y) :=
     (measurable_const).mul ((measurable_const).indicator hKE_meas)
   calc
-    ∫⁻ y in T, ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+    ∫⁻ y in T, ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           K.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y)
-            ∂(modelHaar (E := E))
+            ∂(Chart.modelHaar (E := E))
         ≤ ∫⁻ y in T, ENNReal.ofReal C *
-            KE.indicator (fun _ => (1 : ℝ≥0∞)) y ∂(modelHaar (E := E)) := by
+            KE.indicator (fun _ => (1 : ℝ≥0∞)) y ∂(Chart.modelHaar (E := E)) := by
           refine MeasureTheory.setLIntegral_mono_ae hrhs_meas.aemeasurable ?_
           exact Filter.Eventually.of_forall (fun y hyT => hbound_pt y hyT)
       _ = ENNReal.ofReal C *
-            ∫⁻ y in T, KE.indicator (fun _ => (1 : ℝ≥0∞)) y ∂(modelHaar (E := E)) := by
+            ∫⁻ y in T, KE.indicator (fun _ => (1 : ℝ≥0∞)) y ∂(Chart.modelHaar (E := E)) := by
           rw [lintegral_const_mul _ ((measurable_const).indicator hKE_meas)]
-      _ = ENNReal.ofReal C * (modelHaar (E := E)) (KE ∩ T) := by
+      _ = ENNReal.ofReal C * (Chart.modelHaar (E := E)) (KE ∩ T) := by
           rw [lintegral_indicator hKE_meas, setLIntegral_const, one_mul,
               Measure.restrict_apply hKE_meas]
-      _ ≤ ENNReal.ofReal C * (modelHaar (E := E)) KE := by
+      _ ≤ ENNReal.ofReal C * (Chart.modelHaar (E := E)) KE := by
           gcongr
           exact Set.inter_subset_left
       _ < (⊤ : ℝ≥0∞) := by
@@ -154,7 +154,7 @@ private lemma pou_term_zero_of_tsupport_disjoint
     (ρ : SmoothPartitionOfUnity M I M univ)
     {K : Set M} (hK : MeasurableSet K) (α : M)
     (hdisj : Disjoint K (tsupport (ρ α))) :
-    ((chartLocalMeasure (I := I) g α).withDensity
+    ((Chart.chartLocalMeasure (I := I) g α).withDensity
         (fun x : M => ENNReal.ofReal (ρ α x))) K = 0 := by
   have hfmeas : Measurable (fun x : M => ENNReal.ofReal (ρ α x)) :=
     measurable_ofReal_pou_weight (I := I) (M := M) ρ α
@@ -172,9 +172,9 @@ private lemma pou_term_le_chartLocalMeasure
     (g : SmoothRiemannianMetric I M)
     (ρ : SmoothPartitionOfUnity M I M univ)
     {K : Set M} (hK : MeasurableSet K) (α : M) :
-    ((chartLocalMeasure (I := I) g α).withDensity
+    ((Chart.chartLocalMeasure (I := I) g α).withDensity
         (fun x : M => ENNReal.ofReal (ρ α x))) K ≤
-      chartLocalMeasure (I := I) g α (K ∩ tsupport (ρ α)) := by
+      Chart.chartLocalMeasure (I := I) g α (K ∩ tsupport (ρ α)) := by
   have htsup_closed : IsClosed (tsupport (ρ α)) := isClosed_tsupport _
   have htsup_meas : MeasurableSet (tsupport (ρ α)) := htsup_closed.measurableSet
   have hKts_meas : MeasurableSet (K ∩ tsupport (ρ α)) := hK.inter htsup_meas
@@ -195,13 +195,13 @@ private lemma pou_term_le_chartLocalMeasure
     · rw [Set.indicator_of_mem hx]; exact hle_one x
     · rw [Set.indicator_of_notMem hx, hρ_zero_off x hx, ENNReal.ofReal_zero]
   calc
-    ∫⁻ x in K, ENNReal.ofReal (ρ α x) ∂ chartLocalMeasure (I := I) g α
+    ∫⁻ x in K, ENNReal.ofReal (ρ α x) ∂ Chart.chartLocalMeasure (I := I) g α
         ≤ ∫⁻ x in K, (tsupport (ρ α)).indicator (fun _ => (1 : ℝ≥0∞)) x
-            ∂ chartLocalMeasure (I := I) g α := by
+            ∂ Chart.chartLocalMeasure (I := I) g α := by
           refine MeasureTheory.setLIntegral_mono_ae
             ((measurable_const).indicator htsup_meas).aemeasurable ?_
           exact Filter.Eventually.of_forall (fun x _ => hpt x)
-      _ = chartLocalMeasure (I := I) g α (K ∩ tsupport (ρ α)) := by
+      _ = Chart.chartLocalMeasure (I := I) g α (K ∩ tsupport (ρ α)) := by
           rw [lintegral_indicator htsup_meas, Measure.restrict_restrict htsup_meas,
               setLIntegral_const, one_mul, Set.inter_comm]
 
@@ -210,7 +210,7 @@ theorem vol_le_tsum_support
     (g : SmoothRiemannianMetric I M)
     {S : Set M} (hS : MeasurableSet S) :
     riemannianVolumeMeasure (I := I) (M := M) g S ≤
-      ∑' α : M, chartLocalMeasure (I := I) g α (S ∩ tsupport (chartAtlasPOU I M α)) := by
+      ∑' α : M, Chart.chartLocalMeasure (I := I) g α (S ∩ tsupport (chartAtlasPOU I M α)) := by
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ hS]
   exact tsum_le_tsum
     (fun α => pou_term_le_chartLocalMeasure g (chartAtlasPOU I M) hS α)
@@ -220,7 +220,7 @@ theorem vol_le_tsum_chart
     (g : SmoothRiemannianMetric I M)
     {S : Set M} (hS : MeasurableSet S) :
     riemannianVolumeMeasure (I := I) (M := M) g S ≤
-      ∑' α : M, chartLocalMeasure (I := I) g α S :=
+      ∑' α : M, Chart.chartLocalMeasure (I := I) g α S :=
   (vol_le_tsum_support g hS).trans
     (tsum_le_tsum (fun _ => measure_mono Set.inter_subset_left))
 
@@ -234,7 +234,7 @@ theorem riemannianMeasure_compact_lt_top
   classical
   have hKmeas : MeasurableSet K := hK.isClosed.measurableSet
   have hdecomp : riemannianMeasure (I := I) g ρ K =
-      ∑' α : M, ((chartLocalMeasure (I := I) g α).withDensity
+      ∑' α : M, ((Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun x : M => ENNReal.ofReal (ρ α x))) K := by
     rw [riemannianMeasure_def, Measure.sum_apply _ hKmeas]
   rw [hdecomp]
@@ -242,7 +242,7 @@ theorem riemannianMeasure_compact_lt_top
   have hlf_ts : LocallyFinite (fun α : M => tsupport (ρ α)) := ρ.locallyFinite.closure
   have hS_fin : S.Finite := hlf_ts.finite_nonempty_inter_compact hK
   have hzero_off : ∀ α, α ∉ S →
-      ((chartLocalMeasure (I := I) g α).withDensity
+      ((Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun x : M => ENNReal.ofReal (ρ α x))) K = 0 := by
     intro α hα
     have hdisj : Disjoint K (tsupport (ρ α)) := by
@@ -250,9 +250,9 @@ theorem riemannianMeasure_compact_lt_top
       simp only [hS_def, Set.mem_ofPred_eq, Set.not_nonempty_iff_eq_empty] at hα
       exact hα
     exact pou_term_zero_of_tsupport_disjoint (I := I) (M := M) g ρ hKmeas α hdisj
-  have htsum_eq : ∑' α : M, ((chartLocalMeasure (I := I) g α).withDensity
+  have htsum_eq : ∑' α : M, ((Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun x : M => ENNReal.ofReal (ρ α x))) K =
-        ∑ α ∈ hS_fin.toFinset, ((chartLocalMeasure (I := I) g α).withDensity
+        ∑ α ∈ hS_fin.toFinset, ((Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun x : M => ENNReal.ofReal (ρ α x))) K := by
     refine tsum_eq_sum (s := hS_fin.toFinset) ?_
     intro α hα
@@ -398,14 +398,14 @@ private lemma chartLocalMeasure_open_pos_of_mem
     {V : Set M} (hVopen : IsOpen V) {x₁ : M} (hx₁V : x₁ ∈ V)
     (hVsub : V ⊆ (chartAt H α).source)
     (hx₁_int : extChartAt I α x₁ ∈ interior (range I)) :
-    0 < chartLocalMeasure (I := I) g α V := by
+    0 < Chart.chartLocalMeasure (I := I) g α V := by
   classical
   have hVmeas : MeasurableSet V := hVopen.measurableSet
   have hind_meas : Measurable (V.indicator (fun _ => (1 : ℝ≥0∞))) :=
     (measurable_const).indicator hVmeas
   have hlint := chartLocalMeasure_lintegral (I := I) (M := M) g α hind_meas
-  have hVvol : chartLocalMeasure (I := I) g α V =
-      ∫⁻ x, V.indicator (fun _ => (1 : ℝ≥0∞)) x ∂ chartLocalMeasure (I := I) g α := by
+  have hVvol : Chart.chartLocalMeasure (I := I) g α V =
+      ∫⁻ x, V.indicator (fun _ => (1 : ℝ≥0∞)) x ∂ Chart.chartLocalMeasure (I := I) g α := by
     rw [lintegral_indicator hVmeas, setLIntegral_const, one_mul]
   rw [hVvol, hlint]
   set T : Set E := (extChartAt I α).target with hT_def
@@ -420,14 +420,14 @@ private lemma chartLocalMeasure_open_pos_of_mem
   rcases mem_nhds_iff.mp hImageNhd with ⟨W, hW_sub, hW_open, hW_mem⟩
   have hW_meas : MeasurableSet W := hW_open.measurableSet
   have hW_ne : W.Nonempty := ⟨(extChartAt I α) x₁, hW_mem⟩
-  have hW_pos : 0 < (modelHaar (E := E)) W := hW_open.measure_pos _ hW_ne
+  have hW_pos : 0 < (Chart.modelHaar (E := E)) W := hW_open.measure_pos _ hW_ne
   have hW_sub_T : W ⊆ T := by
     intro y hyW
     rcases hW_sub hyW with ⟨x, hxV, hxy⟩
     have hxsrc : x ∈ (extChartAt I α).source := hVsub' hxV
     have : (extChartAt I α) x ∈ T := (extChartAt I α).map_source hxsrc
     rwa [hxy] at this
-  have hdensity_on_W : ∀ y ∈ W, 0 < chartDensity g α ((extChartAt I α).symm y) := by
+  have hdensity_on_W : ∀ y ∈ W, 0 < Chart.chartDensity g α ((extChartAt I α).symm y) := by
     intro y hyW
     rcases hW_sub hyW with ⟨x, hxV, hxy⟩
     have hxsrc : x ∈ (extChartAt I α).source := hVsub' hxV
@@ -436,7 +436,7 @@ private lemma chartLocalMeasure_open_pos_of_mem
     rw [hleft]
     have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
       rw [trivializationAt_baseSet_eq_chartAt_source]; exact hVsub hxV
-    exact chartDensity_pos (I := I) g α hxbase
+    exact Chart.chartDensity_pos (I := I) g α hxbase
   have hind_on_W : ∀ y ∈ W,
       V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y) = 1 := by
     intro y hyW
@@ -446,36 +446,36 @@ private lemma chartLocalMeasure_open_pos_of_mem
       rw [← hxy]; exact (extChartAt I α).left_inv hxsrc
     rw [hleft, Set.indicator_of_mem hxV]
   have h_restrict_subset :
-      ∫⁻ y in W, ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) *
+      ∫⁻ y in W, ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)) *
             V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y)
-              ∂(modelHaar (E := E))
-        ≤ ∫⁻ y in T, ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) *
+              ∂(Chart.modelHaar (E := E))
+        ≤ ∫⁻ y in T, ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)) *
             V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y)
-              ∂(modelHaar (E := E)) :=
+              ∂(Chart.modelHaar (E := E)) :=
     lintegral_mono_set hW_sub_T
   refine lt_of_lt_of_le ?_ h_restrict_subset
   by_contra h0
   have h0' : ¬ (0 < ∫⁻ y in W, ENNReal.ofReal
-      (chartDensity g α ((extChartAt I α).symm y)) *
+      (Chart.chartDensity g α ((extChartAt I α).symm y)) *
         V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y)
-          ∂(modelHaar (E := E))) := h0
+          ∂(Chart.modelHaar (E := E))) := h0
   have h0eq :
-      ∫⁻ y in W, ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) *
+      ∫⁻ y in W, ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)) *
           V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y)
-            ∂(modelHaar (E := E)) = 0 :=
+            ∂(Chart.modelHaar (E := E)) = 0 :=
     le_antisymm (not_lt.mp h0') zero_le
   have haem_integrand :
       AEMeasurable
         (fun y : E => ENNReal.ofReal
-            (chartDensity g α ((extChartAt I α).symm y)) *
+            (Chart.chartDensity g α ((extChartAt I α).symm y)) *
           V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y))
-        ((modelHaar (E := E)).restrict W) := by
+        ((Chart.modelHaar (E := E)).restrict W) := by
     have hdensity_aem :
         AEMeasurable
-          (fun y : E => chartDensity g α ((extChartAt I α).symm y))
-          ((modelHaar (E := E)).restrict T) := by
+          (fun y : E => Chart.chartDensity g α ((extChartAt I α).symm y))
+          ((Chart.modelHaar (E := E)).restrict T) := by
       have hcontOn : ContinuousOn
-          (fun y : E => chartDensity g α ((extChartAt I α).symm y)) T := by
+          (fun y : E => Chart.chartDensity g α ((extChartAt I α).symm y)) T := by
         refine (chartDensity_continuousOn (I := I) g α).comp
           (continuousOn_extChartAt_symm (I := I) α) ?_
         intro y hyT
@@ -486,37 +486,37 @@ private lemma chartLocalMeasure_open_pos_of_mem
       exact hcontOn.aemeasurable hT_meas
     have hdensity_aem_W :
         AEMeasurable
-          (fun y : E => chartDensity g α ((extChartAt I α).symm y))
-          ((modelHaar (E := E)).restrict W) :=
+          (fun y : E => Chart.chartDensity g α ((extChartAt I α).symm y))
+          ((Chart.modelHaar (E := E)).restrict W) :=
       hdensity_aem.mono_measure (Measure.restrict_mono hW_sub_T le_rfl)
     have h1 : AEMeasurable
-        (fun y : E => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)))
-        ((modelHaar (E := E)).restrict W) :=
+        (fun y : E => ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)))
+        ((Chart.modelHaar (E := E)).restrict W) :=
       ENNReal.measurable_ofReal.comp_aemeasurable hdensity_aem_W
     have hsymm_aem : AEMeasurable (extChartAt I α).symm
-        ((modelHaar (E := E)).restrict T) :=
+        ((Chart.modelHaar (E := E)).restrict T) :=
       (continuousOn_extChartAt_symm (I := I) α).aemeasurable hT_meas
     have hsymm_aem_W : AEMeasurable (extChartAt I α).symm
-        ((modelHaar (E := E)).restrict W) :=
+        ((Chart.modelHaar (E := E)).restrict W) :=
       hsymm_aem.mono_measure (Measure.restrict_mono hW_sub_T le_rfl)
     have hind_meas : Measurable (V.indicator (fun _ => (1 : ℝ≥0∞))) :=
       (measurable_const).indicator hVmeas
     have h2 : AEMeasurable
         (fun y : E => V.indicator (fun _ => (1 : ℝ≥0∞))
           ((extChartAt I α).symm y))
-        ((modelHaar (E := E)).restrict W) := hind_meas.comp_aemeasurable hsymm_aem_W
+        ((Chart.modelHaar (E := E)).restrict W) := hind_meas.comp_aemeasurable hsymm_aem_W
     exact h1.mul h2
   have hae_zero := (MeasureTheory.lintegral_eq_zero_iff' haem_integrand).mp h0eq
   have hW_ae_zero :
-      ∀ᵐ y ∂(modelHaar (E := E)), y ∈ W →
-        ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) *
+      ∀ᵐ y ∂(Chart.modelHaar (E := E)), y ∈ W →
+        ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)) *
           V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y) = 0 :=
     (MeasureTheory.ae_restrict_iff' hW_meas).mp hae_zero
-  have hW_full_empty : (modelHaar (E := E)) W = 0 := by
-    have hyNotW : ∀ᵐ y ∂(modelHaar (E := E)), y ∉ W := by
+  have hW_full_empty : (Chart.modelHaar (E := E)) W = 0 := by
+    have hyNotW : ∀ᵐ y ∂(Chart.modelHaar (E := E)), y ∉ W := by
       filter_upwards [hW_ae_zero] with y hy
       intro hyW
-      have hpos : 0 < ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) *
+      have hpos : 0 < ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y)) *
           V.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I α).symm y) := by
         rw [hind_on_W y hyW, mul_one]
         exact ENNReal.ofReal_pos.mpr (hdensity_on_W y hyW)
@@ -573,27 +573,27 @@ theorem riemannianMeasure_isOpenPosMeasure
   have hx_intRange : extChartAt I α x ∈ interior (range I) :=
     (chartAt H α).interior_extend_target_subset_interior_range hx_intExtTarget
   have hind_le :
-      (ENNReal.ofReal c) * chartLocalMeasure (I := I) g α V ≤
-        ((chartLocalMeasure (I := I) g α).withDensity
+      (ENNReal.ofReal c) * Chart.chartLocalMeasure (I := I) g α V ≤
+        ((Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun y : M => ENNReal.ofReal (ρ α y))) V := by
     rw [withDensity_apply _ hVmeas]
-    calc (ENNReal.ofReal c) * chartLocalMeasure (I := I) g α V
-        = ∫⁻ _ in V, ENNReal.ofReal c ∂ chartLocalMeasure (I := I) g α := by
+    calc (ENNReal.ofReal c) * Chart.chartLocalMeasure (I := I) g α V
+        = ∫⁻ _ in V, ENNReal.ofReal c ∂ Chart.chartLocalMeasure (I := I) g α := by
           rw [setLIntegral_const, mul_comm]
-      _ ≤ ∫⁻ y in V, ENNReal.ofReal (ρ α y) ∂ chartLocalMeasure (I := I) g α := by
+      _ ≤ ∫⁻ y in V, ENNReal.ofReal (ρ α y) ∂ Chart.chartLocalMeasure (I := I) g α := by
           refine MeasureTheory.setLIntegral_mono_ae
             (measurable_ofReal_pou_weight (I := I) (M := M) ρ α).aemeasurable ?_
           exact Filter.Eventually.of_forall (fun y hyV =>
             ENNReal.ofReal_le_ofReal (hcbound y hyV))
   have hc_enn_pos : 0 < ENNReal.ofReal c := ENNReal.ofReal_pos.mpr hcpos
-  have hμV_pos : 0 < chartLocalMeasure (I := I) g α V :=
+  have hμV_pos : 0 < Chart.chartLocalMeasure (I := I) g α V :=
     chartLocalMeasure_open_pos_of_mem (I := I) (M := M) g α hVopen hxV hVsource
       hx_intRange
-  have hpos : 0 < ((chartLocalMeasure (I := I) g α).withDensity
+  have hpos : 0 < ((Chart.chartLocalMeasure (I := I) g α).withDensity
       (fun y : M => ENNReal.ofReal (ρ α y))) V := by
     refine lt_of_lt_of_le ?_ hind_le
     exact ENNReal.mul_pos (ne_of_gt hc_enn_pos) (ne_of_gt hμV_pos)
-  have hle_g : ((chartLocalMeasure (I := I) g α).withDensity
+  have hle_g : ((Chart.chartLocalMeasure (I := I) g α).withDensity
       (fun y : M => ENNReal.ofReal (ρ α y))) V ≤ riemannianMeasure (I := I) g ρ V :=
     chartLocalMeasure_withDensity_le_riemannianMeasure
       (I := I) (M := M) g ρ α V
@@ -637,6 +637,6 @@ theorem integrable_of_continuous_riemannianVolumeMeasure
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

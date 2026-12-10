@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -24,10 +23,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redLength_lExp_le_of_scalar_nonneg
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {s tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x) (hs : 0 < s) (hst : s ≤ tau)
     (hscalar : ∀ᵐ r ∂volume.restrict (Icc (Real.sqrt s) (Real.sqrt tau)),

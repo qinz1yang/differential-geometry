@@ -41,13 +41,12 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v w w'
 
@@ -64,16 +63,16 @@ theorem exists_slim_splitting_of_bounded_factor_riemannian
     {c : ℝ} (hc : 0 < c) {X : Type v} {Y : Type w} [MetricSpace X] [MetricSpace Y]
     {p : M} {x₀ : X} {y₀ : Y} {b η Δ : ℝ}
     (hY : Bornology.IsBounded (univ : Set Y)) (hD : diam (univ : Set Y) ≤ 500 * Δ)
-    (hΔ : 1 ≤ Δ) (hη : 900 * Δ < η⁻¹) (G : KleinerLottApprox x₀ y₀ η) :
+    (hΔ : 1 ≤ Δ) (hη : 900 * Δ < η⁻¹) (G : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η) :
     letI := m.rescale c hc
-    ∀ f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), x₀)) b,
-    ∃ F : KleinerLottApprox p
+    ∀ f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), x₀)) b,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox p
       (WithLp.toLp 2 ((0 : ℝ), (⟨x₀, mem_ball_self (by linarith)⟩ : ball x₀ (600 * Δ)))) b,
       (∀ z, (F.toFun z).fst = (f.toFun z).fst) ∧
       (∀ z ∈ ball p b⁻¹, ((F.toFun z).snd : X) = (f.toFun z).snd) ∧
       Bornology.IsBounded (univ : Set (ball x₀ (600 * Δ))) ∧
       diam (univ : Set (ball x₀ (600 * Δ))) < 1000 * Δ := by
-  have hseg := rescale_segments m hc (segments_of_riemannianEDistOf_eq g hmetric)
+  have hseg := rescale_segments m hc (Comparison.HopfRinow.segments_of_riemannianEDistOf_eq g hmetric)
   let := m.rescale c hc
   intro f
   exact exists_factor_approximation_of_bounded_target f G
@@ -83,15 +82,15 @@ theorem exists_slim_splitting_of_bounded_factor_riemannian
 
 theorem exists_nearby_endpoint_of_mem_scaledSplittingStratum_one
     {M : Type u} [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ x, 0 < ρ x} {β : ℕ → ℝ} {p : M}
-    (hp : p ∈ scaledSplittingStratum.{u, w} ρ hρ β 1)
+    (hp : p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρ β 1)
     {Y : Type v} [MetricSpace Y] [CompleteSpace Y] {q : Y} {e Δ : ℝ}
-    (F : @KleinerLottApprox M _ (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
+    (F : @KleinerLottApproximation.KleinerLottApprox M _ (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
       (WithLp.toLp 2 ((0 : ℝ), q)) e)
     (hβ₂ : 0 < β 2) (hβ₂small : β 2 < 1 / 100) (hΔ : 100 / β 2 < Δ) (he : e < β 2 / 100)
     (hsegments : ∀ a b : Y, ∃ γ : Icc (0 : ℝ) 1 → Y, Continuous γ ∧
       γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (γ s) (γ t) = dist a b * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set Y)) (hdim : dimH (univ : Set Y) ≤ 1)
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (hdim : dimH (univ : Set Y) ≤ 1)
     (hlarge : ∃ a b : Y, 500 * Δ < dist a b) :
     (∃ C : ℝ, 500 * Δ < C ∧ ∃ f : Y ≃ᵢ Icc (0 : ℝ) C, (f q).val < Δ / 2) ∨
       (∃ f : Y ≃ᵢ Ici (0 : ℝ), (f q).val < Δ / 2) := by
@@ -110,18 +109,18 @@ theorem exists_strong_edge_density_riemannian
       ∀ (Λ : NNReal) (ρ : M → ℝ) (hρpos : ∀ x, 0 < ρ x), LipschitzWith Λ ρ →
         (Λ : ℝ) < 1 / (1000000 * Δ) →
       ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < b₀ →
-      ∀ p ∈ scaledSplittingStratum.{u, w} ρ hρpos β 1,
+      ∀ p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρpos β 1,
       (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
         ∀ (A : Type w) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
           diam (univ : Set A) < 1000 * Δ →
-          ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
+          ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
       ∀ (C : Type v) [MetricSpace C] [CompleteSpace C] (c : C) (σ : ℝ),
       (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
         f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (f s) (f t) = dist a b * dist s t) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) → σ ≤ a₀ →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) → σ ≤ a₀ →
       (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
-        Nonempty (KleinerLottApprox p c σ)) →
+        Nonempty (KleinerLottApproximation.KleinerLottApprox p c σ)) →
       (∃ a : M, (@isEdgePoint.{u, w} M
           (m.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s) ∧ dist a p < Δ * ρ a) ∧
         ∀ (b' s' : ℝ) (q : M), b' < 1 / 100000000 → s' < 1 / 100000000 →
@@ -137,11 +136,11 @@ theorem exists_strong_edge_density_riemannian
   intro M m _ _ _ _ g hmetric Λ ρ hρpos hρ hscale β hβ2 hβ1 p hp hnonslim C _ _ c σ hCseg hdim
     hcomp hσ hmodel
   obtain ⟨hone, hno⟩ := splitting_one_and_no_two_of_mem_scaledSplittingStratum_one hp
-  have hseg := rescale_segments m (inv_pos.mpr (hρpos p)) (segments_of_riemannianEDistOf_eq g hmetric)
+  have hseg := rescale_segments m (inv_pos.mpr (hρpos p)) (Comparison.HopfRinow.segments_of_riemannianEDistOf_eq g hmetric)
   let := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
   obtain ⟨Z, mZ, z, ⟨F⟩⟩ := hasEuclideanSplitting_one_iff.mp hone
   obtain ⟨f⟩ := hmodel
-  have hnoplane : ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂) := by
+  have hnoplane : ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂) := by
     rintro ⟨P⟩
     exact hno (hβ2 ▸ hasEuclideanSplitting_two_of_plane_approximation.{u, w} P)
   exact hdata M m p Λ ρ hρpos hρ hscale C c
@@ -166,18 +165,18 @@ theorem exists_finite_strong_edge_cover_riemannian
         J.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
         (∀ a : M, @isEdgePoint.{u, w} M (m.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s →
           ∃ i ∈ J, dist a i < Δ * ρ i) ∧
-        ∀ p ∈ scaledSplittingStratum.{u, w} ρ hρpos β 1,
+        ∀ p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρpos β 1,
         (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
           ∀ (A : Type w) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
             diam (univ : Set A) < 1000 * Δ →
-            ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
+            ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
         (∃ (C : Type v) (mC : MetricSpace C) (c : C) (σ : ℝ), letI := mC;
           CompleteSpace C ∧
           (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
             f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
             ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-          dimH (univ : Set C) ≤ 2 ∧ fourPointComparison 0 (univ : Set C) ∧ σ ≤ a₀ ∧
-          Nonempty (@KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
+          dimH (univ : Set C) ≤ 2 ∧ Comparison.fourPointComparison 0 (univ : Set C) ∧ σ ≤ a₀ ∧
+          Nonempty (@KleinerLottApproximation.KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
         (∃ i ∈ J, dist p i < 2 * Δ * ρ i) ∧
           ∀ q : M, (@isEdgePoint.{u, w'} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q Δ b' s') →
             dist q p < 10 * Δ * ρ p → ∃ i ∈ J, dist q i < 2 * Δ * ρ i := by
@@ -195,18 +194,18 @@ theorem exists_finite_strong_edge_cover_riemannian
     have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 1000000 * Δ)).mp hscale
     nlinarith
   let E : Set M := {a | @isEdgePoint.{u, w} M (m.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s}
-  let N : Set M := {p | p ∈ scaledSplittingStratum.{u, w} ρ hρpos β 1 ∧
+  let N : Set M := {p | p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρpos β 1 ∧
     (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
       ∀ (A : Type w) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
         diam (univ : Set A) < 1000 * Δ →
-        ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) ∧
+        ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) ∧
     (∃ (C : Type v) (mC : MetricSpace C) (c : C) (σ : ℝ), letI := mC;
       CompleteSpace C ∧
       (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
         f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-      dimH (univ : Set C) ≤ 2 ∧ fourPointComparison 0 (univ : Set C) ∧ σ ≤ a₀ ∧
-      Nonempty (@KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ))}
+      dimH (univ : Set C) ≤ 2 ∧ Comparison.fourPointComparison 0 (univ : Set C) ∧ σ ≤ a₀ ∧
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ))}
   let W : Set M := {q | @isEdgePoint.{u, w'} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q Δ b' s' ∧
     ∃ p ∈ N, dist q p < 10 * Δ * ρ p}
   obtain ⟨J, hJE, hfin, hdisj, hcov, hcovE⟩ :=
@@ -234,12 +233,12 @@ theorem closedManifold_slim_splitting_of_bounded_factor (g : SmoothRiemannianMet
     {ρ : M → ℝ} (hρ : ∀ x, 0 < ρ x) {X : Type v} {Y : Type w} [MetricSpace X] [MetricSpace Y]
     {p : M} {x₀ : X} {y₀ : Y} {b η Δ : ℝ}
     (hY : Bornology.IsBounded (univ : Set Y)) (hD : diam (univ : Set Y) ≤ 500 * Δ)
-    (hΔ : 1 ≤ Δ) (hη : 900 * Δ < η⁻¹) (G : KleinerLottApprox x₀ y₀ η) :
+    (hΔ : 1 ≤ Δ) (hη : 900 * Δ < η⁻¹) (G : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η) :
     letI := (inducedMetricSpace g).rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))
-    KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), x₀)) b →
+    KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), x₀)) b →
     ∃ (A : Type v) (_ : MetricSpace A) (a : A), Bornology.IsBounded (univ : Set A) ∧
       diam (univ : Set A) < 1000 * Δ ∧
-      Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) b) := by
+      Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) b) := by
   let m := inducedMetricSpace g
   have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   intro f
@@ -255,18 +254,18 @@ theorem closedManifold_strong_edge_density {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
       ∀ (Λ : NNReal) (ρ : M → ℝ) (hρpos : ∀ x, 0 < ρ x), LipschitzWith Λ ρ →
         (Λ : ℝ) < 1 / (1000000 * Δ) →
       ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < b₀ →
-      ∀ p ∈ scaledSplittingStratum.{u, w} ρ hρpos β 1,
+      ∀ p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρpos β 1,
       (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
         ∀ (A : Type w) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
           diam (univ : Set A) < 1000 * Δ →
-          ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
+          ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
       ∀ (C : Type v) [MetricSpace C] [CompleteSpace C] (c : C) (σ : ℝ),
       (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
         f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (f s) (f t) = dist a b * dist s t) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) → σ ≤ a₀ →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) → σ ≤ a₀ →
       (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
-        Nonempty (KleinerLottApprox p c σ)) →
+        Nonempty (KleinerLottApproximation.KleinerLottApprox p c σ)) →
       ∃ a : M, (@isEdgePoint.{u, w} M
           (m.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s) ∧ dist a p < Δ * ρ a := by
   obtain ⟨a₀, ha₀, hpar⟩ := exists_strong_edge_density_riemannian.{u, v, w, 0} (I := I)
@@ -287,7 +286,6 @@ end Main
 section Tail
 
 open Filter
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -301,20 +299,20 @@ theorem exists_prescribed_one_dimensional_model_tail (hdim : Module.finrank ℝ 
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
-        ∀ᶠ i in atTop, ∀ (p : X i) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale (g i) p w / 2 ≤ ρ →
-          ρ ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3)) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
+        ∀ᶠ i in atTop, ∀ (p : X i) (ρ : ℝ) (hρ : 0 < ρ), Comparison.Volume.firstVolumeScale (g i) p w / 2 ≤ ρ →
+          ρ ≤ 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3)) →
           ∀ (Z : Type w) [MetricSpace Z] (z : Z) (β : ℝ), β ≤ a₀ →
           letI := (mX i).rescale ρ⁻¹ (inv_pos.mpr hρ)
-          ∀ F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β,
+          ∀ F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β,
           ∃ (W : Type) (mW : MetricSpace W), letI := mW
             ∃ q : W, ProperSpace W ∧ CompleteSpace W ∧
-              fourPointComparison 0 (univ : Set W) ∧ dimH (univ : Set W) ≤ 1 ∧
+              Comparison.fourPointComparison 0 (univ : Set W) ∧ dimH (univ : Set W) ≤ 1 ∧
               (∀ a b : W, ∃ γ : Icc (0 : ℝ) 1 → W, Continuous γ ∧
                 γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
                 ∀ s t, dist (γ s) (γ t) = dist a b * dist s t) ∧
-              ∃ G : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) e,
+              ∃ G : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) e,
                 ∀ x : X i, (G.toFun x).fst = (F.toFun x).fst := by
   obtain ⟨a₀, ha₀, ha₀e, hker⟩ := exists_prescribed_one_dimensional_model_parameter.{u, 0, w} he heone
   have ha₀one : a₀ < 1 := ha₀e.trans (by linarith)
@@ -338,13 +336,13 @@ theorem exists_strong_edge_cover_tail (hdim : Module.finrank ℝ E = 3)
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
         ∀ᶠ i in atTop, ∀ βE : ℝ, 0 < βE → βE < 1 / 100 →
         ∀ (Λ : NNReal) (ρ : X i → ℝ) (hρpos : ∀ x, 0 < ρ x), LipschitzWith Λ ρ →
           (Λ : ℝ) < 1 / (1000000 * Δ) →
-        (∀ x, firstVolumeScale (g i) x w / 2 ≤ ρ x ∧
-          ρ x ≤ 2 * firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ x, Comparison.Volume.firstVolumeScale (g i) x w / 2 ≤ ρ x ∧
+          ρ x ≤ 2 * Comparison.Volume.firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < b₀ βE →
         ∀ b' s' : ℝ, b' < 1 / 100000000 → s' < 1 / 100000000 →
         ∃ J : Set (X i), J.Finite ∧
@@ -353,11 +351,11 @@ theorem exists_strong_edge_cover_tail (hdim : Module.finrank ℝ E = 3)
           J.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
           (∀ a : X i, @isEdgePoint.{u, w} (X i) ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a)))
             a Δ βE s → ∃ j ∈ J, dist a j < Δ * ρ j) ∧
-          ∀ p ∈ scaledSplittingStratum.{u, w} ρ hρpos β 1,
+          ∀ p ∈ SplittingRankStrata.scaledSplittingStratum.{u, w} ρ hρpos β 1,
           (letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p));
             ∀ (A : Type w) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
               diam (univ : Set A) < 1000 * Δ →
-              ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
+              ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
           (∃ j ∈ J, dist p j < 2 * Δ * ρ j) ∧
             ∀ q : X i, (@isEdgePoint.{u, w'} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q)))
               q Δ b' s') → dist q p < 10 * Δ * ρ p → ∃ j ∈ J, dist q j < 2 * Δ * ρ j := by
@@ -382,12 +380,12 @@ end Tail
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse
 
 theorem plane_identity_chart_kleinerLott :
     letI := (inferInstance : MetricSpace (ULift.{0} (WithLp 2 (ℝ × ℝ)))).rescale (1 : ℝ)⁻¹
       (by norm_num)
-    ∃ Φ : KleinerLottApprox (ULift.up.{0} (WithLp.toLp 2 ((0 : ℝ), (10000000 : ℝ))))
+    ∃ Φ : KleinerLottApproximation.KleinerLottApprox (ULift.up.{0} (WithLp.toLp 2 ((0 : ℝ), (10000000 : ℝ))))
         (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 200),
       ∀ y, Φ.toFun y = @planeComparisonMap (ULift.{0} (WithLp 2 (ℝ × ℝ))) instMetricSpaceULift ULift.down
         (ULift.up.{0} 0) (ULift.up.{0} (WithLp.toLp 2 ((0 : ℝ), (10000000 : ℝ)))) 100000000 1 y := by
@@ -419,4 +417,4 @@ theorem plane_identity_chart_kleinerLott :
     (fun x _ y _ => by simp [ULift.dist_eq]) hcover hx (by simp; norm_num) (by simp; norm_num)
     (by norm_num) (by norm_num)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse

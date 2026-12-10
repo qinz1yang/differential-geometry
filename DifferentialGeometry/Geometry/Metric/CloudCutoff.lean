@@ -10,7 +10,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem actualCloud_cutoff_sequence
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -39,11 +39,11 @@ theorem actualCloud_cutoff_sequence
     (hcount₂ : ∀ p, (Finset.univ.filter fun i => 0 < ζ (ι₂ i) p).card ≤ N)
     (hη₂ : ∀ i p, 0 < ζ (ι₂ i) p → ‖η₂ i p‖ ≤ 9 * Δ)
     (tE : X → ℝ) (h : ℝ → ℝ) (hhI : ∀ s, h s ∈ Icc (0 : ℝ) 1)
-    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - Calculus.Cutoff.cfsRamp χ 8 9 s) (hxρF : ∀ p, xρ (F p) = ρ p)
     (hedgeblock : ∀ p, (∃ i, p ∈ U₂ i) →
-      ‖x1 (F p)‖ = ρ p * tE p * (h (tE p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)) ∧
-      x2 (F p) = ρ p * (h (tE p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)))
-    (hedge : ∀ i p, p ∈ U₂ i → ‖η₂ i p‖ < 8 * Δ → ζ (ι₂ i) p = 1 - cfsRamp χ 8 9 (tE p / Δ))
+      ‖x1 (F p)‖ = ρ p * tE p * (h (tE p / Δ) * Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)) ∧
+      x2 (F p) = ρ p * (h (tE p / Δ) * Calculus.Cutoff.cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)))
+    (hedge : ∀ i p, p ∈ U₂ i → ‖η₂ i p‖ < 8 * Δ → ζ (ι₂ i) p = 1 - Calculus.Cutoff.cfsRamp χ 8 9 (tE p / Δ))
     {I₃ : Type*} [Fintype I₃] {E₃ : I₃ → Type*} [∀ i, NormedAddCommGroup (E₃ i)]
     [∀ i, InnerProductSpace ℝ (E₃ i)] (ι₃ : I₃ → A) (u₃ : ∀ i, H →L[ℝ] E₃ i)
     (hu₃ : ∀ i, ‖u₃ i‖ ≤ 1) {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (U₃ : I₃ → Set X) (η₃ : ∀ i, X → E₃ i)
@@ -55,11 +55,11 @@ theorem actualCloud_cutoff_sequence
     (Q : ℕ → Submodule ℝ H) (Pst : ℕ → H → H) (hPst : ∀ k z, Pst k z ∈ Q k)
     (g : ℕ → X → H) (hg0 : ∀ q, g 0 q = F q)
     (hstep₀ : ∀ q, g 1 q = adjustmentMap (Q 0) (Pst 0)
-      (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) (g 0 q))
+      (Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) (g 0 q))
     (hstep₁ : ∀ q, g 2 q = adjustmentMap (Q 1) (Pst 1)
-      (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2) (g 1 q))
+      (Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2) (g 1 q))
     (hstep₂ : ∀ q, g 3 q = adjustmentMap (Q 2) (Pst 2)
-      (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) (g 2 q))
+      (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) (g 2 q))
     (hretained : ∀ k < 3, ∀ a,
       (LinearMap.ker (v a : H →ₗ[ℝ] ℝ))ᗮ ≤ Q k ∨ (LinearMap.ker (v a : H →ₗ[ℝ] ℝ))ᗮ ≤ (Q k)ᗮ)
     (S : ℕ → Set H) (select : ℕ → H → X) (σ : ℕ → ℝ)
@@ -81,36 +81,36 @@ theorem actualCloud_cutoff_sequence
     (hc₃ : c₃ ≤ 1 / 512) (ht₂ : t₂ ≤ 3 * σ 1 / 10) (ht₃ : t₃ ≤ 3 * σ 2 / 10)
     (hcum₁ : ∀ q, ‖g 1 q - F q‖ ≤ c₁ * ρ q) (hcum₂ : ∀ q, ‖g 2 q - F q‖ ≤ c₂ * ρ q)
     (hcum₃ : ∀ q, ‖g 3 q - F q‖ ≤ c₃ * ρ q) :
-    (ContDiff ℝ ∞ (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) ∧
+    (ContDiff ℝ ∞ (Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) ∧
       (∀ p, (∃ i, p ∈ U₁ i ∧ ‖η₁ i p‖ < 6) →
-        markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) (F p) = 1) ∧
-      (∀ p, F p ∈ tsupport (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) →
+        Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) (F p) = 1) ∧
+      (∀ p, F p ∈ tsupport (Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) →
         ∃ i, p ∈ U₁ i ∧ ‖η₁ i p‖ < 7) ∧
-      (∀ p, ‖fderiv ℝ (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)))
+      (∀ p, ‖fderiv ℝ (Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)))
         (F p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
-    (ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
+    (ContDiffOn ℝ ∞ (Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
         {z | 0 < xρ z} ∧
       (∀ p, (∃ i, p ∈ U₂ i ∧ ‖η₂ i p‖ < 6 * Δ ∧ tE p < 6 * Δ) →
-        cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 (g 1 p) = 1) ∧
+        Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 (g 1 p) = 1) ∧
       (∀ p, g 1 p ∈ tsupport
-          (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2) →
+          (Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2) →
         ∃ i, p ∈ U₂ i ∧ ‖η₂ i p‖ < 7 * Δ ∧ tE p < 7 * Δ) ∧
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • g 1 p) ∧
-        ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
+        ‖fderiv ℝ (Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
           ((1 - s) • F p + s • g 1 p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
-    (ContDiff ℝ ∞ (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) ∧
+    (ContDiff ℝ ∞ (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) ∧
       (∀ p, (∃ i, p ∈ U₃ i ∧ ‖η₃ i p‖ < 6 * ℓ) →
-        cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) (g 2 p) = 1) ∧
-      (∀ p, g 2 p ∈ tsupport (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) →
+        Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) (g 2 p) = 1) ∧
+      (∀ p, g 2 p ∈ tsupport (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) →
         ∃ i, p ∈ U₃ i ∧ ‖η₃ i p‖ < 7 * ℓ) ∧
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1,
-        ‖fderiv ℝ (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)))
+        ‖fderiv ℝ (Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)))
           ((1 - s) • F p + s • g 2 p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
     (∀ k ≤ 3, ∀ q a, R a < ρ q / 16 → v a (g k q) = 0) ∧
     ∀ a p, ζ a p = 0 → ∀ z ∈ segment ℝ (F p) (g 3 p), |v a z| ≤ R a / 32 := by
-  set ψ₁ := markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) with hψ₁
-  set ψe := cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 with hψe
-  set ψs := cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) with hψs
+  set ψ₁ := Calculus.Cutoff.markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) with hψ₁
+  set ψe := Calculus.Cutoff.cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 with hψe
+  set ψs := Calculus.Cutoff.cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) with hψs
   let ψ : ℕ → H → ℝ := fun k => if k = 0 then ψ₁ else if k = 1 then ψe else ψs
   have hψ0 : ψ 0 = ψ₁ := rfl
   have hψ1 : ψ 1 = ψe := rfl
@@ -134,7 +134,7 @@ theorem actualCloud_cutoff_sequence
     · rw [he0]; linarith [hσ 0 (by norm_num)]
     · rw [he1]; exact ht₂
     · rw [he2]; exact ht₃
-  have row₁ := markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u₁ (fun i => v (ι₁ i)) hu₁
+  have row₁ := Calculus.Cutoff.markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u₁ (fun i => v (ι₁ i)) hu₁
     (fun i => hv _) (fun i => R (ι₁ i)) (fun i => hR _) ρ hρ U₁ η₁ (fun i => ζ (ι₁ i)) F hζU₁
     (fun i p => ⟨hu₁F i p, hvF _ p⟩) hcount₁ (fun i p hpos => hcompA _ p hpos) hplateau₁
   have hloc0 : ∀ q, ψ 0 (g 0 q) ≠ 0 → (Q 0).starProjection (F q) ∈ S 0 := by
@@ -153,7 +153,7 @@ theorem actualCloud_cutoff_sequence
     (fun k hk => by obtain rfl : k = 0 := (by omega); exact hloc0)
     (fun k hk q _ => by obtain rfl : k = 0 := (by omega); exact herr0 q)
     (fun k hk => hnear k (by omega)) hc₁0 hc₁ hcum₁
-  have row₂ := bufferedEdgeCutoff_row (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
+  have row₂ := Calculus.Cutoff.bufferedEdgeCutoff_row (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
     hP1 hP N hu₂ (fun i => hv _) hxρ hx1 hx2 hΔ (fun i => hR _) ρ hρ U₂ η₂ (fun i => ζ (ι₂ i))
     (fun i p => hζI _ p) F (g 1) hζU₂ (fun i p => ⟨hu₂F i p, hvF _ p⟩) hcount₂
     (fun i p hpos => ⟨(hcompA _ p hpos).1, (hcompA _ p hpos).2, hη₂ i p hpos⟩) hpert₁
@@ -180,7 +180,7 @@ theorem actualCloud_cutoff_sequence
     (fun k hk => hselect k (by omega)) (fun k hk => hσ k (by omega))
     (fun k hk => he012 k (by omega)) hloc01 herr01
     (fun k hk => hnear k (by omega)) hc₂0 hc₂ hcum₂
-  have row₃ := uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u₃ (fun i => v (ι₃ i)) hu₃ (fun i => hv _) hℓ
+  have row₃ := Calculus.Cutoff.uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u₃ (fun i => v (ι₃ i)) hu₃ (fun i => hv _) hℓ
     (fun i => R (ι₃ i)) (fun i => hR _) ρ hρ U₃ η₃ (fun i => ζ (ι₃ i)) (fun i p => hζI _ p) F
     (g 2) hζU₃ (fun i p => ⟨hu₃F i p, hvF _ p⟩) hcount₃
     (fun i p hpos => ⟨(hcompA _ p hpos).1, (hcompA _ p hpos).2, hη₃ i p hpos⟩) hplateau₃ hpert₂
@@ -212,4 +212,4 @@ theorem actualCloud_cutoff_sequence
   obtain ⟨i, hiU, hη⟩ := row₁.2.2.2.1 p hp
   exact ⟨i, hiU, by linarith⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

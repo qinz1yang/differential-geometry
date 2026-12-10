@@ -13,13 +13,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {k : CarrierModel}
 
 def pieceOfCertificateData (S : EmbeddedCutSystem W k) (j : Fin S.count)
     (base : PlanarBase.{u} (S.torusCount j))
-    (triv : (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+    (triv : (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
       k.model⟯ S.Piece j)
     (hcol : ∀ l p, p ∈ halfCollarSource →
       S.collar j l p = triv (base.collar l (p.1.1, p.2), p.1.2)) :
@@ -126,7 +126,7 @@ end MixedRefinement
 
 namespace MixedRefinement
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {T : TorusPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {T : TorusPresentation (Geometrization.carrier Q)}
   (R : MixedRefinement T k)
 
 def oldSeam (d : Fin T.pairing.count) : Fin R.splice.pairing.count :=
@@ -193,4 +193,4 @@ theorem toMixedStage_collarLedger (d : Fin T.pairing.count) :
 
 end MixedRefinement
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -78,7 +78,7 @@ theorem exists_slice_image [CompleteSpace E] [FiniteDimensional ℝ E]
     have hyInv : (fderiv ℝ H y).IsInvertible := (hW'sub hy).2
     simpa only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_symm,
       PartialEquiv.refl_coe, Function.id_comp, Function.comp_id, id_eq] using hyInv
-  obtain ⟨c, hac, hcW', hHc⟩ := Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+  obtain ⟨c, hac, hcW', hHc⟩ := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
     (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hW'open haW'
       (hH.mono (hW'sub.trans inter_subset_left)).contMDiffOn hinv
   let V : Set F := j ⁻¹' c.source

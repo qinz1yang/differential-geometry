@@ -22,7 +22,7 @@ noncomputable def orientedSphericalMetric
     (M : ClosedOrientedManifold.{u} 3) (G : SphericalSpaceFormGroup)
     (f : ClosedOrientedManifold.OrientedDiffeomorph M G.manifold.toClosedOrientedManifold) :
     SmoothRiemannianMetric (𝓡 3) M.Carrier :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G)) f.1
 
 theorem oriented_carrier_metric_inner
@@ -32,7 +32,7 @@ theorem oriented_carrier_metric_inner
     (orientedSphericalMetric M G f).inner x v w =
       (sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G)).inner
         (f.1 x) (mfderiv (𝓡 3) (𝓡 3) f.1 x v) (mfderiv (𝓡 3) (𝓡 3) f.1 x w) :=
-  Diffeomorph.pullbackMetricCross_inner _ f.1 x v w
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner _ f.1 x v w
 
 theorem complete_spherical_metric_from_oriented_model
     (M : ClosedOrientedManifold.{u} 3) (G : SphericalSpaceFormGroup)
@@ -63,7 +63,7 @@ theorem complete_spherical_metric_of_positive_space_form
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (h : ∃ g : SmoothRiemannianMetric (𝓡 3) M.Carrier,
       ∃ κ : ℝ, 0 < κ ∧ ∀ x (v w : TangentSpace (𝓡 3) x),
-        LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g x v w = κ) :
+        LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g x v w = κ) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) M.Carrier, RiemannianMetricComplete g ∧
       ∀ (x : M.Carrier) (v w : TangentSpace (𝓡 3) x),
         metricRm04StandardAt g x v w w v =

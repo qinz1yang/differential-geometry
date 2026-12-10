@@ -12,8 +12,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Neck
@@ -22,7 +21,7 @@ abbrev InsertionInput.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionInput.E3) 1
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 theorem openCylinder_inv_le_bufferedCylinder (δ : ℝ) :
     openCylinder δ⁻¹ ≤ bufferedCylinder δ := by
@@ -89,7 +88,7 @@ private theorem metricDerivNorm_controlledMetric (d : normalizedDatum g x₀ δ 
       metricDerivNorm j d.normalizedMetric (referenceMetric δ) (referenceMetric δ)
         (Opens.inclusion (openCylinder_inv_le_bufferedCylinder δ) q) := by
   simpa only [controlledMetric, referenceMetric, SmoothRiemannianMetric.restrictOpen_flat]
-    using! metricDerivNorm_flat (openCylinder_inv_le_bufferedCylinder δ)
+    using! DerivativeNorm.Flat.metricDerivNorm_flat (openCylinder_inv_le_bufferedCylinder δ)
       d.normalizedMetric (referenceMetric δ) (referenceMetric δ) j q
 
 theorem controlledMetric_error_lt (d : normalizedDatum g x₀ δ k) :

@@ -26,7 +26,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Function Manifold MeasureTheory Set TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -88,7 +88,7 @@ private theorem restriction_param_density
     (Phi : PartialDiffeomorph I I U M 1)
     (hPhi : EqOn (Subtype.val : U → M) Phi Phi.source)
     {w : E} (hw : w ∈ (Psi.trans Phi).source) :
-    paramDensity (g.restrictOpen U) Psi w = paramDensity g (Psi.trans Phi) w := by
+    Analysis.Integration.Measure.Parametric.paramDensity (g.restrictOpen U) Psi w = Analysis.Integration.Measure.Parametric.paramDensity g (Psi.trans Phi) w := by
   have hw' : w ∈ Psi.source ∧ Psi w ∈ Phi.source := hw
   have he : (Subtype.val ∘ Psi : E → M) =ᶠ[𝓝 w] (Psi.trans Phi : E → M) :=
     Filter.eventuallyEq_of_mem ((Psi.trans Phi).open_source.mem_nhds hw) (by
@@ -100,21 +100,21 @@ private theorem restriction_param_density
   change (mfderiv 𝓘(ℝ, E) I Psi w : E →L[ℝ] E) =
     (mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w : E →L[ℝ] E) at hd
   have hpoint : (Psi w : U).val = (Psi.trans Phi) w := hPhi hw'.2
-  rw [paramDensity_apply, paramDensity_apply]
+  rw [Analysis.Integration.Measure.Parametric.paramDensity_apply, Analysis.Integration.Measure.Parametric.paramDensity_apply]
   congr 2
   ext i j
-  simp only [paramGramMatrix_apply, SmoothRiemannianMetric.restrictOpen_inner]
+  simp only [Analysis.Integration.Measure.Parametric.paramGramMatrix_apply, SmoothRiemannianMetric.restrictOpen_inner]
   change g.inner (Psi w : M)
-      ((mfderiv 𝓘(ℝ, E) I Psi w : E →L[ℝ] E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-      ((mfderiv 𝓘(ℝ, E) I Psi w : E →L[ℝ] E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
+      ((mfderiv 𝓘(ℝ, E) I Psi w : E →L[ℝ] E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+      ((mfderiv 𝓘(ℝ, E) I Psi w : E →L[ℝ] E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =
     g.inner ((Psi.trans Phi) w)
-      ((mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w : E →L[ℝ] E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-      ((mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w : E →L[ℝ] E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+      ((mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w : E →L[ℝ] E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+      ((mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w : E →L[ℝ] E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
   rw [hd]
   exact congrArg
     (fun z : M ↦ g.inner z
-      (mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-      (mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) hpoint
+      (mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+      (mfderiv 𝓘(ℝ, E) I (Psi.trans Phi) w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) hpoint
 
 omit [I.Boundaryless] in
 private theorem restriction_volume_on_param_patch
@@ -129,7 +129,7 @@ private theorem restriction_volume_on_param_patch
   let : SigmaCompactSpace U := openSubtype_sigmaCompact (I := I) U
   let B : Set E := Psi.symm '' A
   have hB : MeasurableSet B :=
-    measurableSet_symm_image_param Psi hA (fun z hz ↦ (hpatch hz).1)
+    Analysis.Integration.Measure.Parametric.measurableSet_symm_image_param Psi hA (fun z hz ↦ (hpatch hz).1)
   have hsource : B ⊆ Psi.source := by
     rintro w ⟨z, hz, rfl⟩
     exact Psi.toPartialEquiv.map_target (hpatch hz).1
@@ -157,18 +157,18 @@ private theorem restriction_volume_on_param_patch
       _ = Subtype.val '' A := by rw [hPsiB]
   calc
     riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) A =
-        ∫⁻ w in B, ENNReal.ofReal (paramDensity (g.restrictOpen U) Psi w)
-          ∂modelHaar (E := E) := by
+        ∫⁻ w in B, ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (g.restrictOpen U) Psi w)
+          ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) := by
       rw [← hPsiB]
-      exact riemannianVolumeMeasure_image_param_eq (g.restrictOpen U) Psi hB hsource
-    _ = ∫⁻ w in B, ENNReal.ofReal (paramDensity g (Psi.trans Phi) w)
-        ∂modelHaar (E := E) := by
+      exact Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_param_eq (g.restrictOpen U) Psi hB hsource
+    _ = ∫⁻ w in B, ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity g (Psi.trans Phi) w)
+        ∂Analysis.Integration.Measure.Chart.modelHaar (E := E) := by
       apply setLIntegral_congr_fun hB
       intro w hw
       exact congrArg ENNReal.ofReal (restriction_param_density g U Psi Phi hPhi (htransSource hw))
     _ = riemannianVolumeMeasure (I := I) (M := M) g (Subtype.val '' A) := by
       rw [← htransB]
-      exact (riemannianVolumeMeasure_image_param_eq g (Psi.trans Phi) hB htransSource).symm
+      exact (Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_param_eq g (Psi.trans Phi) hB htransSource).symm
 
 private theorem restriction_volume_eq_comap
     (g : SmoothRiemannianMetric I M) (U : Opens M) :

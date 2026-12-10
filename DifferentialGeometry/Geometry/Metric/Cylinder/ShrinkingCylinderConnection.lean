@@ -15,15 +15,12 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Product
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 private theorem scalarOneShrinkingCylinderMetric_eq_prod (s : ℝ) (hs : s < 1) :
@@ -101,8 +98,8 @@ theorem shrinkingCylinder_chartChristoffel_eq (s t : ℝ) (hs : s < 1) (ht : t <
     (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target)
     (i j k : Fin (Module.finrank ℝ CylinderChartMetric.CylinderModel)) :
-    chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p i j k y =
-      chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) p i j k y := by
+    ChartBridge.Christoffel.chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p i j k y =
+      ChartBridge.Christoffel.chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) p i j k y := by
   classical
   have hcontraction :=
     (shrinkingCylinder_chartChristoffelContraction s hs p y hy
@@ -137,7 +134,7 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
 
 theorem shrinkingCylinder_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1) :
-    DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference
       (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) = 0 := by
   classical
   funext x
@@ -148,21 +145,21 @@ theorem shrinkingCylinder_connectionDifference_eq_zero
   obtain ⟨sigma, hsigma⟩ := ContMDiffSection.exists_eq_at
     (I := SpatialNeckCylinderModel) (n := (⊤ : ℕ∞))
     (F := CylinderChartMetric.CylinderModel) (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _)) x w
-  have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
+  have hdiff := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_apply
     (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
     sigma.mdifferentiableAt v
   have heq := shrinkingCylinder_leviCivita_apply_eq s t hs ht x (fun y => sigma y)
     sigma.mdifferentiableAt v
-  have hzero : DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
+  have hzero : DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference
       (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
         x (sigma x) v = 0 := hdiff.trans (sub_eq_zero.mpr heq)
   simpa only [hsigma, Pi.zero_apply, zero_apply] using hzero
 
 theorem shrinkingCylinder_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel) :
-    DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
+    DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL
       (leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs)) p y =
-    DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
+    DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL
       (leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)) p y := by
   classical
   apply ContinuousLinearMap.ext
@@ -170,17 +167,17 @@ theorem shrinkingCylinder_connectionEndomorphism_eq
   apply ContinuousLinearMap.ext
   intro v
   by_cases hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target
-  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem _ p hy,
-      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem _ p hy]
+  · rw [DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_mem _ p hy,
+      DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_mem _ p hy]
     have hbase : (extChartAt SpatialNeckCylinderModel p).symm y ∈
         (trivializationAt CylinderChartMetric.CylinderModel (TangentSpace SpatialNeckCylinderModel) p).baseSet := by
       simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
         (extChartAt SpatialNeckCylinderModel p).map_target hy
     apply congrArg
     exact shrinkingCylinder_leviCivita_apply_eq s t hs ht _ _
-      (DifferentialGeometry.TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
         v hbase) _
-  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy,
-      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy]
+  · rw [DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_notMem _ p hy,
+      DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_notMem _ p hy]
 
 end DifferentialGeometry.Geometry.Metric.Cylinder

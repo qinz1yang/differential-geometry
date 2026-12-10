@@ -46,11 +46,11 @@ private theorem orderedNormalizedBoundary_surfaceOrientationChain
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (o : CoherentOrientation 2 K) :
     let _ := o.vertexOrder
-    SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+    PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
       K.toPreAbstractSimplicialComplex 1 (surfaceOrientationChain K o) = 0 := by
   dsimp
   let _ := o.vertexOrder
-  change SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
     K.toPreAbstractSimplicialComplex 1 (fun s => (o.sign s.1 : ℚ)) = 0
   ext t
   simp only [Pi.zero_apply]
@@ -81,7 +81,7 @@ private theorem surfaceCycle_weighted_eq_of_dualGraph_adj
     (hK : IsCombinatorialManifold 2 K) (o : CoherentOrientation 2 K)
     (c : SurfaceFace K → ℚ)
     (hcycle : let _ := o.vertexOrder
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1 c = 0)
     {s t : SurfaceFace K} (hadj : (dualGraph 2 K).Adj s t) :
     c s * (o.sign s.1 : ℚ) = c t * (o.sign t.1 : ℚ) := by
@@ -106,25 +106,25 @@ private theorem surfaceCycle_weighted_eq_of_dualGraph_adj
     simp [surfaceChainCoeff, u.2.1, u.2.2]
   rw [← hc] at hzero
   have hformula :
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
           K.toPreAbstractSimplicialComplex 1
             (fun u => surfaceChainCoeff K c u.1) f' =
         ∑ u ∈ faceCofaces K f'.1 3,
           surfaceChainCoeff K c u *
-            (simplexBoundaryCoefficient o.vertexOrder u f'.1 : ℚ) :=
+            (Homology.simplexBoundaryCoefficient o.vertexOrder u f'.1 : ℚ) :=
     orderedNormalizedBoundary_apply_eq_sum_faceCofaces o.vertexOrder K 1
       (surfaceChainCoeff K c) f'
   have hsum :
       (∑ u ∈ faceCofaces K f'.1 3,
           surfaceChainCoeff K c u *
-            (simplexBoundaryCoefficient o.vertexOrder u f'.1 : ℚ)) = 0 :=
+            (Homology.simplexBoundaryCoefficient o.vertexOrder u f'.1 : ℚ)) = 0 :=
     hformula.symm.trans hzero
   change (∑ u ∈ faceCofaces K f 3,
       surfaceChainCoeff K c u *
-        (simplexBoundaryCoefficient o.vertexOrder u f : ℚ)) = 0 at hsum
+        (Homology.simplexBoundaryCoefficient o.vertexOrder u f : ℚ)) = 0 at hsum
   rw [hpair] at hsum
-  have hsum' : c s * (simplexBoundaryCoefficient o.vertexOrder s.1 f : ℚ) +
-      c t * (simplexBoundaryCoefficient o.vertexOrder t.1 f : ℚ) = 0 := by
+  have hsum' : c s * (Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f : ℚ) +
+      c t * (Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f : ℚ) = 0 := by
     simpa [surfaceChainCoeff, s.2.1, s.2.2, t.2.1, t.2.2, hst] using hsum
   have hcancel := o.pair_cancel_of_faceCofaces_eq hf hfcard hst hpair
   rcases o.sign_top s.1 s.2.1 s.2.2 with hs | hs <;>
@@ -144,7 +144,7 @@ private theorem surfaceCycle_weighted_eq_of_dualGraph_reachable
     (hK : IsCombinatorialManifold 2 K) (o : CoherentOrientation 2 K)
     (c : SurfaceFace K → ℚ)
     (hcycle : let _ := o.vertexOrder
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1 c = 0)
     {s t : SurfaceFace K} (hreach : (dualGraph 2 K).Reachable s t) :
     c s * (o.sign s.1 : ℚ) = c t * (o.sign t.1 : ℚ) := by
@@ -162,7 +162,7 @@ private theorem finrank_ker_surfaceBoundary_eq_one
     (o : CoherentOrientation 2 K) :
     let _ := o.vertexOrder
     Module.finrank ℚ (LinearMap.ker
-      (SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      (PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1)) = 1 := by
   dsimp
   let _ := o.vertexOrder
@@ -170,7 +170,7 @@ private theorem finrank_ker_surfaceBoundary_eq_one
     (fun s => (⟨s.1, s.2.1⟩ : K.faces))
     (fun _ _ h => Subtype.ext (congrArg (fun u : K.faces => u.1) h))
   let _ : FiniteDimensional ℚ (SurfaceFace K → ℚ) := by infer_instance
-  let D := SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+  let D := PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
     K.toPreAbstractSimplicialComplex 1
   let z : LinearMap.ker D :=
     ⟨surfaceOrientationChain K o,
@@ -226,7 +226,7 @@ private theorem surfaceCycle_sq_eq_of_dualGraph_adj
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (c : SurfaceFace K → ℚ)
     (hcycle : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1 c = 0)
     {s t : SurfaceFace K} (hadj : (dualGraph 2 K).Adj s t) :
     c s ^ 2 = c t ^ 2 := by
@@ -251,25 +251,25 @@ private theorem surfaceCycle_sq_eq_of_dualGraph_adj
     simp [surfaceChainCoeff, u.2.1, u.2.2]
   rw [← hc] at hzero
   have hformula :
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
           K.toPreAbstractSimplicialComplex 1
             (fun u => surfaceChainCoeff K c u.1) f' =
         ∑ u ∈ faceCofaces K f'.1 3,
           surfaceChainCoeff K c u *
-            (simplexBoundaryCoefficient r u f'.1 : ℚ) :=
+            (Homology.simplexBoundaryCoefficient r u f'.1 : ℚ) :=
     orderedNormalizedBoundary_apply_eq_sum_faceCofaces r K 1
       (surfaceChainCoeff K c) f'
   have hsum :
       (∑ u ∈ faceCofaces K f'.1 3,
           surfaceChainCoeff K c u *
-            (simplexBoundaryCoefficient r u f'.1 : ℚ)) = 0 :=
+            (Homology.simplexBoundaryCoefficient r u f'.1 : ℚ)) = 0 :=
     hformula.symm.trans hzero
   change (∑ u ∈ faceCofaces K f 3,
       surfaceChainCoeff K c u *
-        (simplexBoundaryCoefficient r u f : ℚ)) = 0 at hsum
+        (Homology.simplexBoundaryCoefficient r u f : ℚ)) = 0 at hsum
   rw [hpair] at hsum
-  have hsum' : c s * (simplexBoundaryCoefficient r s.1 f : ℚ) +
-      c t * (simplexBoundaryCoefficient r t.1 f : ℚ) = 0 := by
+  have hsum' : c s * (Homology.simplexBoundaryCoefficient r s.1 f : ℚ) +
+      c t * (Homology.simplexBoundaryCoefficient r t.1 f : ℚ) = 0 := by
     simpa [surfaceChainCoeff, s.2.1, s.2.2, t.2.1, t.2.2, hst] using hsum
   rcases simplexBoundaryCoefficient_eq_one_or_neg_one r hfs (by omega) with hs | hs
   · rcases simplexBoundaryCoefficient_eq_one_or_neg_one r hft (by omega) with ht | ht
@@ -300,7 +300,7 @@ private theorem surfaceCycle_sq_eq_of_dualGraph_reachable
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (c : SurfaceFace K → ℚ)
     (hcycle : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1 c = 0)
     {s t : SurfaceFace K} (hreach : (dualGraph 2 K).Reachable s t) :
     c s ^ 2 = c t ^ 2 := by
@@ -318,7 +318,7 @@ private theorem isOrientable_of_surfaceCycle_ne_zero
     (hK : IsCombinatorialManifold 2 K) (hconn : _root_.IsConnected K.space)
     (c : SurfaceFace K → ℚ)
     (hcycle : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1 c = 0)
     (hc : c ≠ 0) : IsOrientable 2 K := by
   have hexists : ∃ s, c s ≠ 0 := by
@@ -355,7 +355,7 @@ private theorem isOrientable_of_surfaceCycle_ne_zero
     · exact Or.inr (by simp [sign, hs, hscard, hsa])
   · intro t ht htcard _
     let _ := r
-    let D := SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+    let D := PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
       K.toPreAbstractSimplicialComplex 1
     let d : SurfaceFace K → ℚ := fun s => (sign s.1 : ℚ)
     have hboundary : D d = 0 := by
@@ -368,7 +368,7 @@ private theorem isOrientable_of_surfaceCycle_ne_zero
     simp only [Pi.zero_apply] at hvalue
     have hcast := orderedNormalizedBoundary_intCast_apply (k := ℚ) r K 1 sign t'
     have : (orientedBoundary r K 2 sign t : ℚ) = 0 := by
-      change SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      change PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1
           (fun s => (sign s.1 : ℚ)) t' = 0 at hvalue
       exact hcast.symm.trans hvalue
@@ -383,11 +383,11 @@ private theorem finrank_ker_surfaceBoundary_eq_zero_of_not_isOrientable
     (ho : ¬ IsOrientable 2 K) :
     let _ := r
     Module.finrank ℚ (LinearMap.ker
-      (SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+      (PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
         K.toPreAbstractSimplicialComplex 1)) = 0 := by
   dsimp
   let _ := r
-  let D := SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+  let D := PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
     K.toPreAbstractSimplicialComplex 1
   let _ : Subsingleton (LinearMap.ker D) := ⟨by
     intro x y
@@ -409,18 +409,18 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
     let _ := r
     Homology.bettiNumber ℚ (TopCat.of K.space) 2 =
       Module.finrank ℚ (LinearMap.ker
-        (SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+        (PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
           K.toPreAbstractSimplicialComplex 1)) := by
   dsimp
   let _ := r
   let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
   let R := ModuleCat.of ℚ ℚ
   let C := X.normalizedChainComplex R
-  let e₁ := SimplicialComplex.orderedNormalizedChainEquiv (k := ℚ)
+  let e₁ := PiecewiseLinear.orderedNormalizedChainEquiv (k := ℚ)
     K.toPreAbstractSimplicialComplex 1
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := ℚ)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := ℚ)
     K.toPreAbstractSimplicialComplex 2
-  let D := SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+  let D := PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
     K.toPreAbstractSimplicialComplex 1
   let eKer : LinearMap.ker (C.d 2 1).hom ≃ₗ[ℚ] LinearMap.ker D := {
     toFun := fun z => ⟨e₂ z.1, by
@@ -429,7 +429,7 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
     invFun := fun z => ⟨e₂.symm z.1, by
       apply e₁.injective
       change e₁ ((C.d 2 1).hom (e₂.symm z.1)) = e₁ 0
-      simpa [D, SimplicialComplex.orderedNormalizedBoundary, X, C, e₁, e₂] using z.2⟩
+      simpa [D, PiecewiseLinear.orderedNormalizedBoundary, X, C, e₁, e₂] using z.2⟩
     left_inv := fun z => by
       apply Subtype.ext
       exact e₂.symm_apply_apply z.1
@@ -444,7 +444,7 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
       exact map_smul e₂ _ _
   }
   let _ : FiniteDimensional ℚ (C.X 2) :=
-    DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R 2
+    DifferentialGeometry.Topology.SimplicialSet.SSet.finiteDimensional_normalizedChainComplex_X X R 2
   let _ : FiniteDimensional ℚ (C.sc' 3 2 1).X₂ := by
     change FiniteDimensional ℚ (C.X 2)
     infer_instance
@@ -457,7 +457,7 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
     ext x
     rw [show x = 0 from Subsingleton.elim _ _, map_zero]
     rfl
-  have hker := DifferentialGeometry.ShortComplex.finrank_ker_eq_homology_add_range
+  have hker := DifferentialGeometry.Topology.PiecewiseLinear.finrank_ker_eq_homology_add_range
     (C.sc' 3 2 1)
   change Module.finrank ℚ (LinearMap.ker (C.d 2 1).hom) =
     Module.finrank ℚ (C.sc' 3 2 1).homology +
@@ -470,7 +470,7 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
   have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) 2).toLinearEquiv.finrank_eq
   change Module.finrank ℚ ((X.chainComplex R).homology 2) =
     Module.finrank ℚ (C.homology 2) at hnorm
-  have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X 2).toLinearEquiv.finrank_eq
+  have hreal := (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X 2).toLinearEquiv.finrank_eq
   let F := (singularHomologyFunctor (ModuleCat ℚ) 2).obj R
   let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
     TopCat.isoOfHomeo (by simpa [X] using
@@ -492,7 +492,7 @@ private theorem bettiNumber_two_eq_finrank_ker_surfaceBoundary
     _ = Module.finrank ℚ (LinearMap.ker (C.d 2 1).hom) := hker.symm
     _ = Module.finrank ℚ (LinearMap.ker D) := eKer.finrank_eq
     _ = Module.finrank ℚ (LinearMap.ker
-        (SimplicialComplex.orderedNormalizedBoundary (k := ℚ)
+        (PiecewiseLinear.orderedNormalizedBoundary (k := ℚ)
           K.toPreAbstractSimplicialComplex 1)) := rfl
 
 open Classical in

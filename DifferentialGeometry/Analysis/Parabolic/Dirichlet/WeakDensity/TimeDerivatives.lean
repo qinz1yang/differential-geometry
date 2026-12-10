@@ -12,9 +12,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (exists_lp_time_weak_derivative_trees_of_homogeneous_weighted_divergence_equation)
 
@@ -30,8 +27,8 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equation
     (m k : ℕ)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -44,9 +41,9 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) =
-        ∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        ∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω))
@@ -54,9 +51,9 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
     {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let ν := (volume.restrict (Icc c d)).prod (volume.restrict Ω₀)
     let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
-    let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+    let ρ := fun q : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric q.1) α q.2
     let A := fun i j (q : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+      Elliptic.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
     ∃ X : Fin (k + 2) → ∀ j : ℕ,
         (Fin j → Fin (Module.finrank ℝ EuN)) → Lp ℝ 2 ν,
       (X 0 0 e =ᵐ[ν] U) ∧
@@ -91,9 +88,9 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
     exact hzero.congr_ae (Filter.EventuallyEq.symm ht) (Filter.EventuallyEq.symm ht)
   have hweakF (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂ν₀) =
-        (∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        (∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) - ∫ p, F p * φ p ∂ν₀ := by
     have hz : (∫ p, F p * φ p ∂ν₀) = 0 := by
@@ -122,14 +119,14 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
     simpa only [← hu, ← hk, hf, add_zero] using hq
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-  have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α := image_mono interior_subset
+  have hOt : O ⊆ Elliptic.chartTargetEuclid (I := I_hs) α := image_mono interior_subset
   have hAsmooth (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (prod_mono Subset.rfl hOt)
   have hρne (q : ℝ × EuStd) (hq : q ∈ D.regular ×ˢ O) : ρ q ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
+    (Elliptic.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)

@@ -18,7 +18,7 @@ import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeCompariso
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Real
 
@@ -81,11 +81,10 @@ theorem modelSide_short_hinge_le {a₀ a ℓ θ α : ℝ}
   have hle := cosh_le_cosh.mp hh
   rwa [abs_of_nonneg (modelSideNegCurvature_nonneg ha'.le hℓ.le), abs_of_nonneg htarget] at hle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
@@ -94,9 +93,9 @@ theorem distance_drop_of_short_hinge (H : MinimizingHinge p q) {a₀ θ : ℝ}
     (hθ : 0 < θ) (hθhalf : θ < Real.pi / 2)
     (hangle : H.germAngle 1 ≤ Real.pi / 2 - θ)
     (hcomparison : dist p q ≤ H.modelSide 1)
-    (hshort : dist H.center q ≤ shortHingeScale a₀ θ) :
+    (hshort : dist H.center q ≤ DifferentialGeometry.Geometry.Comparison.shortHingeScale a₀ θ) :
     (Real.sin θ / 2) * dist H.center q ≤ dist H.center p - dist p q := by
-  have h := modelSide_short_hinge_le ha₀ ha hℓ hθ hθhalf
+  have h := DifferentialGeometry.Geometry.Comparison.modelSide_short_hinge_le ha₀ ha hℓ hθ hθhalf
     (H.germAngle_mem_Icc 1).1 hangle hshort
   change H.modelSide 1 ≤ _ at h
   linarith
@@ -108,7 +107,7 @@ end
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Set _root_.Metric
 open scoped NNReal
@@ -160,14 +159,14 @@ theorem exists_centered_distance_embedding_of_angular_obstruction
   rw [hc, dist_comm (a j) y] at hdrop
   exact ⟨j, hdrop⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 @[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Set _root_.Metric Filter
 open scoped _root_.Topology NNReal
@@ -323,14 +322,14 @@ theorem exists_uniform_strut_chart_of_dense_directions
     exact ⟨(mul_le_mul_of_nonneg_right hLinv dist_nonneg).trans (hloF x y),
       (hLipF.dist_le_mul x y).trans (mul_le_mul_of_nonneg_right hsqrt dist_nonneg)⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 @[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Set _root_.Metric Filter
 open scoped _root_.Topology NNReal
@@ -415,7 +414,7 @@ theorem exists_uniform_strut_chart_of_intrinsic_8_buffer
     (fun i => hsub (haδ i)), hsubδ.trans hsub, hL, E, F, hF, hzero, hbounds, he⟩
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 @[expose] public section
@@ -424,7 +423,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_uniform_strut_chart_of_euclidean_tangent
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -506,7 +505,7 @@ theorem exists_uniform_strut_chart_of_euclidean_tangent
     (fun v hv ε hε => TangentCone.exists_representative_angle_lt e he v hv hε) hangle
     D direction hangular hhinges
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 @[expose] public section
@@ -516,7 +515,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_uniform_strut_charts_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
@@ -615,4 +614,4 @@ theorem exists_dense_uniform_strut_charts_of_intrinsic_eight_comparison_and_dimH
     hρη.trans_le (min_le_left _ _), hanchors,
     (fun x hx => hball x (lt_trans hx hρη)), hL, E, F, hF, hFq, hdist, hhomeo⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

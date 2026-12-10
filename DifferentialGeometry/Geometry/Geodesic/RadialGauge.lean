@@ -15,10 +15,10 @@ noncomputable section
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Geodesic
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,15 +26,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
 section RadialCurve
 
@@ -43,14 +42,14 @@ theorem radialCurve_contMDiffOn_two (g : SmoothRiemannianMetric I M) (p : M)
     (v : TangentSpace I p) :
     ContMDiffOn 𝓘(ℝ, ℝ) I 2
       (fun s : ℝ => (expMap (I := I) g p (s • v) : M))
-      {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} := by
+      {s : ℝ | ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} := by
   rw [ContMDiffOn]
   intro t₀ ht₀
-  exact (radialCurve_contMDiffAt2 (I := I) g p (v : E) t₀ ht₀).contMDiffWithinAt
+  exact (GaussLemma.radialCurve_contMDiffAt2 (I := I) g p (v : E) t₀ ht₀).contMDiffWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem radialCurve_contMDiffOn_two_Icc (g : SmoothRiemannianMetric I M) (p : M)
-    (v : TangentSpace I p) (hv : ‖(v : E)‖ < expMapC2Radius (I := I) g p) :
+    (v : TangentSpace I p) (hv : ‖(v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p) :
     ContMDiffOn 𝓘(ℝ, ℝ) I 2
       (fun s : ℝ => (expMap (I := I) g p (s • v) : M)) (Set.Icc (0 : ℝ) 1) := by
   refine (radialCurve_contMDiffOn_two (I := I) g p v).mono ?_
@@ -75,39 +74,39 @@ theorem radialCurve_velocity (g : SmoothRiemannianMetric I M) (p : M)
       (fun u : ℝ => expMap (I := I) g p
         (show TangentSpace I p from u • (v : E))) 0 (1 : ℝ) =
     (show TangentSpace I p from (v : E))
-  exact radialCurve_launch_velocity (I := I) g p (v : E)
+  exact GaussLemma.radialCurve_launch_velocity (I := I) g p (v : E)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem radial_curve_hasGeodesicEquationAt (g : SmoothRiemannianMetric I M) (p : M)
-    (v : TangentSpace I p) (hv : ‖(v : E)‖ < expMapC2Radius (I := I) g p)
+    (v : TangentSpace I p) (hv : ‖(v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p)
     {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
     HasGeodesicEquationAt (I := I) g (fun s : ℝ => (expMap (I := I) g p (s • v) : M)) t := by
   change HasGeodesicEquationAt (I := I) g
     (fun u : ℝ => expMap (I := I) g p
       (show TangentSpace I p from u • (v : E))) t
-  exact radial_geo_at (I := I) g p (v : E) hv t ht
+  exact GaussLemma.radial_geo_at (I := I) g p (v : E) hv t ht
 
 def radialRadius (g : SmoothRiemannianMetric I M) (p : M) : ℝ :=
-  expMapC2Radius (I := I) g p / 2
+  GaussLemma.expMapC2Radius (I := I) g p / 2
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma radialRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
     0 < radialRadius (I := I) g p := by
   rw [radialRadius]
-  exact div_pos (expMapC2Radius_pos (I := I) g p) (by norm_num)
+  exact div_pos (GaussLemma.expMapC2Radius_pos (I := I) g p) (by norm_num)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_smul_lt_expMapC2Radius_of_lt_radialRadius (g : SmoothRiemannianMetric I M)
     (p : M) {v : TangentSpace I p} (hv : ‖(v : E)‖ < radialRadius (I := I) g p)
     {s : ℝ} (hs : s ∈ Set.Icc (-1 : ℝ) 2) :
-    ‖s • (v : E)‖ < expMapC2Radius (I := I) g p := by
+    ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
   have hnorm : ‖s • (v : E)‖ ≤ 2 * ‖(v : E)‖ := by
     rw [norm_smul, Real.norm_eq_abs]
     have habs : |s| ≤ 2 := by
       rw [abs_le]
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
     exact mul_le_mul_of_nonneg_right habs (norm_nonneg (v : E))
-  have hlt : 2 * ‖(v : E)‖ < expMapC2Radius (I := I) g p := by
+  have hlt : 2 * ‖(v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     rw [radialRadius] at hv
     linarith
   exact lt_of_le_of_lt hnorm hlt
@@ -117,10 +116,10 @@ lemma radialCurve_mem_chartAt_source_of_lt_radialRadius (g : SmoothRiemannianMet
     (p : M) {v : TangentSpace I p} (hv : ‖(v : E)‖ < radialRadius (I := I) g p)
     {s : ℝ} (hs : s ∈ Set.Icc (-1 : ℝ) 2) :
     expMap (I := I) g p (s • v) ∈ (chartAt H p).source := by
-  have hsv : ‖s • (v : E)‖ < expMapC2Radius (I := I) g p :=
+  have hsv : ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p :=
     norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hv hs
   have hsrcE : s • (v : E) ∈ (expMapDiffeo (I := I) g p).source :=
-    mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hsv
+    GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hsv
   have hmap : expMapDiffeo (I := I) g p (s • (v : E)) ∈ (expMapDiffeo (I := I) g p).target :=
     (expMapDiffeo (I := I) g p).map_source hsrcE
   have hmem : expMap (I := I) g p (s • v) ∈ (expMapDiffeo (I := I) g p).target := by
@@ -130,10 +129,10 @@ lemma radialCurve_mem_chartAt_source_of_lt_radialRadius (g : SmoothRiemannianMet
 omit [NeZero (Module.finrank ℝ E)] in
 lemma radialCurve_mem_chartAt_source_of_norm_lt (g : SmoothRiemannianMetric I M) (p : M)
     {v : TangentSpace I p} {s : ℝ}
-    (hs : ‖s • (v : E)‖ < expMapC2Radius (I := I) g p) :
+    (hs : ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p) :
     expMap (I := I) g p (s • v) ∈ (chartAt H p).source := by
   have hsrcE : s • (v : E) ∈ (expMapDiffeo (I := I) g p).source :=
-    mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hs
+    GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hs
   have hmap : expMapDiffeo (I := I) g p (s • (v : E)) ∈ (expMapDiffeo (I := I) g p).target :=
     (expMapDiffeo (I := I) g p).map_source hsrcE
   have hmem : expMap (I := I) g p (s • v) ∈ (expMapDiffeo (I := I) g p).target := by
@@ -144,15 +143,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma radialCurve_chartCurve_contDiffOn (g : SmoothRiemannianMetric I M) (p : M)
     {v : TangentSpace I p} :
     ContDiffOn ℝ 2 (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • v)))
-      {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} := by
+      {s : ℝ | ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} := by
   have h_comp_mdiff : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2
       ((extChartAt I p) ∘ (fun s : ℝ => expMap (I := I) g p (s • v)))
-      {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} := by
+      {s : ℝ | ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} := by
     have hφ : ContMDiffOn I 𝓘(ℝ, E) 2 (extChartAt I p) (chartAt H p).source :=
       (contMDiffOn_extChartAt (I := I) (n := ∞) (x := p)).of_le
         (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
     have hmaps : MapsTo (fun s : ℝ => expMap (I := I) g p (s • v))
-        {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} (chartAt H p).source :=
+        {s : ℝ | ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} (chartAt H p).source :=
       fun s hs => radialCurve_mem_chartAt_source_of_norm_lt (I := I) g p hs
     exact hφ.comp (radialCurve_contMDiffOn_two (I := I) g p v) hmaps
   have hfun : (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • v))) =
@@ -163,7 +162,7 @@ lemma radialCurve_chartCurve_contDiffOn (g : SmoothRiemannianMetric I M) (p : M)
 omit [NeZero (Module.finrank ℝ E)] in
 lemma radialCurve_domain_isOpen (g : SmoothRiemannianMetric I M) (p : M)
     (v : TangentSpace I p) :
-    IsOpen {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} :=
+    IsOpen {s : ℝ | ‖s • (v : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} :=
   (isOpen_Iio.preimage (continuous_norm.comp (continuous_id.smul continuous_const)))
 
 end RadialCurve
@@ -194,10 +193,10 @@ lemma radialCurve_chartCurve_deriv_zero (g : SmoothRiemannianMetric I M) (p : M)
     exact radialCurve_velocity (I := I) g p X
   have hγ2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ 0 := by
     rw [hγ]
-    have h0 : ‖(0 : ℝ) • (X : E)‖ < expMapC2Radius (I := I) g p := by
+    have h0 : ‖(0 : ℝ) • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
       rw [zero_smul, norm_zero]
-      exact expMapC2Radius_pos (I := I) g p
-    exact radialCurve_contMDiffAt2 (I := I) g p (X : E) 0 h0
+      exact GaussLemma.expMapC2Radius_pos (I := I) g p
+    exact GaussLemma.radialCurve_contMDiffAt2 (I := I) g p (X : E) 0 h0
   have hsrc : γ 0 ∈ (chartAt H p).source := by
     rw [hγ0]
     exact mem_chart_source H p
@@ -227,15 +226,15 @@ private lemma chartChristoffelContraction_constArg_contDiffOn (g : SmoothRiemann
   have hscalar : ContDiffOn ℝ 1
       (fun z : E × E =>
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
             chartCoord (E := E) i a * chartCoord (E := E) j z.2)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
     refine ContDiffOn.sum (fun i _ => ?_)
     refine ContDiffOn.sum (fun j _ => ?_)
     have hΓ : ContDiffOn ℝ 1
-        (fun z : E × E => chartChristoffel (I := I) g α i j k z.1)
+        (fun z : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1)
         ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-      have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+      have hbase : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
           (interior (extChartAt I α).target) :=
         chartChristoffel_contDiffOn_interior (I := I) g α i j k
       have hfst : ContDiff ℝ 1 (Prod.fst : E × E → E) :=
@@ -248,8 +247,8 @@ private lemma chartChristoffelContraction_constArg_contDiffOn (g : SmoothRiemann
         (fun _ : E × E => chartCoord (E := E) i a)
         ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
       contDiffOn_const
-    have hCLM_j : ContDiff ℝ 1 (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.of_le
+    have hCLM_j : ContDiff ℝ 1 (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.of_le
         (WithTop.coe_le_coe.2 (le_top : (1 : ℕ∞) ≤ (⊤ : ℕ∞)))
     have hsnd : ContDiff ℝ 1 (Prod.snd : E × E → E) :=
       contDiff_snd.of_le (WithTop.coe_le_coe.2 (le_top : (1 : ℕ∞) ≤ (⊤ : ℕ∞)))
@@ -259,7 +258,7 @@ private lemma chartChristoffelContraction_constArg_contDiffOn (g : SmoothRiemann
       (hCLM_j.comp hsnd).contDiffOn
     exact (hΓ.mul hconst).mul hcj
   have hconstk : ContDiffOn ℝ 1
-      (fun _ : E × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      (fun _ : E × E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiffOn_const
   exact hscalar.smul hconstk
@@ -345,15 +344,15 @@ private lemma deriv_chartContraction_constArg_along (g : SmoothRiemannianMetric 
   have hv : (fderiv ℝ H (x₀, s 0)) (0, su) =
       chartChristoffelContraction (I := I) g p e su x₀ := by
     rw [hslice]
-    have hlin : (fun w : E => H (x₀, w)) = chartChristoffelContractionRightCLM (I := I) g p e x₀ := by
+    have hlin : (fun w : E => H (x₀, w)) = ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p e x₀ := by
       funext w
       rfl
     rw [hlin]
-    have hld : fderiv ℝ (chartChristoffelContractionRightCLM (I := I) g p e x₀) (s 0) =
-        chartChristoffelContractionRightCLM (I := I) g p e x₀ :=
-      (chartChristoffelContractionRightCLM (I := I) g p e x₀).hasFDerivAt.fderiv
+    have hld : fderiv ℝ (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p e x₀) (s 0) =
+        ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p e x₀ :=
+      (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p e x₀).hasFDerivAt.fderiv
     rw [hld]
-    exact chartChristoffelContractionRightCLM_apply (I := I) g p e x₀ su
+    exact ParallelTransport.chartChristoffelContractionRightCLM_apply (I := I) g p e x₀ su
   have hsplit : (fderiv ℝ H (x₀, s 0)) (xu, su) =
       (fderiv ℝ H (x₀, s 0)) (xu, 0) + (fderiv ℝ H (x₀, s 0)) (0, su) := by
     have hlin1 : (xu, su) = (xu, 0) + (0, su) := by ext <;> simp
@@ -390,25 +389,25 @@ private lemma chartChristoffelContraction_joint_contDiffOn (g : SmoothRiemannian
   have hscalar : ContDiffOn ℝ 1
       (fun z : E × E × E =>
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
             chartCoord (E := E) i z.2.1 * chartCoord (E := E) j z.2.2)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) ×ˢ (Set.univ : Set E)) := by
     refine ContDiffOn.sum (fun i _ => ?_)
     refine ContDiffOn.sum (fun j _ => ?_)
     have hΓ : ContDiffOn ℝ 1
-        (fun z : E × E × E => chartChristoffel (I := I) g α i j k z.1)
+        (fun z : E × E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1)
         ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) ×ˢ (Set.univ : Set E)) := by
-      have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+      have hbase : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
           (interior (extChartAt I α).target) :=
         chartChristoffel_contDiffOn_interior (I := I) g α i j k
       have hmapsto : MapsTo (fun z : E × E × E => z.1)
           ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) ×ˢ (Set.univ : Set E))
           (interior (extChartAt I α).target) := fun _ hp => hp.1
       exact (hbase.of_le hle).comp hfst.contDiffOn hmapsto
-    have hCLM_i : ContDiff ℝ 1 (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.of_le hle
-    have hCLM_j : ContDiff ℝ 1 (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.of_le hle
+    have hCLM_i : ContDiff ℝ 1 (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.of_le hle
+    have hCLM_j : ContDiff ℝ 1 (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.of_le hle
     have hvi : ContDiffOn ℝ 1
         (fun z : E × E × E => chartCoord (E := E) i z.2.1)
         ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) ×ˢ (Set.univ : Set E)) :=
@@ -419,7 +418,7 @@ private lemma chartChristoffelContraction_joint_contDiffOn (g : SmoothRiemannian
       (hCLM_j.comp hproj22).contDiffOn
     exact (hΓ.mul hvi).mul hwj
   have hconstk : ContDiffOn ℝ 1
-      (fun _ : E × E × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      (fun _ : E × E × E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) ×ˢ (Set.univ : Set E)) :=
     contDiffOn_const
   exact hscalar.smul hconstk
@@ -518,18 +517,18 @@ private lemma deriv_chartChristoffelContraction_along (g : SmoothRiemannianMetri
       chartChristoffelContraction (I := I) g p xuu (s 0) x₀ := by
     rw [hs2slice]
     have hlin : (fun v : E => H (x₀, (v, s 0))) =
-        chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀ := by
+        ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀ := by
       funext v
       rw [hH]
       change chartChristoffelContraction (I := I) g p v (s 0) x₀ = _
-      rw [chartChristoffelContractionRightCLM_apply]
+      rw [ParallelTransport.chartChristoffelContractionRightCLM_apply]
       exact (chartChristoffelContraction_symm (I := I) g p v (s 0) x₀)
     rw [hlin]
-    have hld : fderiv ℝ (chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀) u0 =
-        chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀ :=
-      (chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀).hasFDerivAt.fderiv
+    have hld : fderiv ℝ (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀) u0 =
+        ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀ :=
+      (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p (s 0) x₀).hasFDerivAt.fderiv
     rw [hld]
-    rw [chartChristoffelContractionRightCLM_apply]
+    rw [ParallelTransport.chartChristoffelContractionRightCLM_apply]
     exact (chartChristoffelContraction_symm (I := I) g p xuu (s 0) x₀).symm
   have hs3slice : (fderiv ℝ H P) (0, 0, su) =
       fderiv ℝ (fun w : E => H (x₀, (u0, w))) (s 0) su := by
@@ -558,15 +557,15 @@ private lemma deriv_chartChristoffelContraction_along (g : SmoothRiemannianMetri
   have hs3 : (fderiv ℝ H P) (0, 0, su) =
       chartChristoffelContraction (I := I) g p u0 su x₀ := by
     rw [hs3slice]
-    have hlin : (fun w : E => H (x₀, (u0, w))) = chartChristoffelContractionRightCLM (I := I) g p u0 x₀ := by
+    have hlin : (fun w : E => H (x₀, (u0, w))) = ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p u0 x₀ := by
       funext w
       rfl
     rw [hlin]
-    have hld : fderiv ℝ (chartChristoffelContractionRightCLM (I := I) g p u0 x₀) (s 0) =
-        chartChristoffelContractionRightCLM (I := I) g p u0 x₀ :=
-      (chartChristoffelContractionRightCLM (I := I) g p u0 x₀).hasFDerivAt.fderiv
+    have hld : fderiv ℝ (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p u0 x₀) (s 0) =
+        ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p u0 x₀ :=
+      (ParallelTransport.chartChristoffelContractionRightCLM (I := I) g p u0 x₀).hasFDerivAt.fderiv
     rw [hld]
-    rw [chartChristoffelContractionRightCLM_apply]
+    rw [ParallelTransport.chartChristoffelContractionRightCLM_apply]
   have hsplit : (fderiv ℝ H P) (xu, (xuu, su)) =
       (fderiv ℝ H P) (xu, 0, 0) + (fderiv ℝ H P) (0, xuu, 0) +
         (fderiv ℝ H P) (0, 0, su) := by
@@ -793,18 +792,18 @@ private lemma chartDirSecondDerivAlongRadial_zero
   have hx₀_eq : x₀ = extChartAt I p p := by
     rw [hx₀_def, hxcrv_def]
     change chartCurve (I := I) p γ 0 = extChartAt I p p
-    rw [chartCurve_def, hγ0]
+    rw [ParallelTransport.chartCurve_def, hγ0]
   have hx₀_int : x₀ ∈ interior (extChartAt I p).target := by
     rw [hx₀_eq]
     exact extChartAt_target_subset_interior_of_boundaryless (I := I) p
       ((extChartAt I p).map_source (by rw [extChartAt_source]; exact mem_chart_source H p))
-  have hxcd : ContDiffOn ℝ 2 xcrv {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p} := by
+  have hxcd : ContDiffOn ℝ 2 xcrv {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} := by
     rw [hxcrv_def, hγ]
     exact radialCurve_chartCurve_contDiffOn (I := I) g p (v := X)
-  have hdom_nhd : {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p} ∈ 𝓝 0 := by
-    have h0 : ‖(0 : ℝ) • (X : E)‖ < expMapC2Radius (I := I) g p := by
+  have hdom_nhd : {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} ∈ 𝓝 0 := by
+    have h0 : ‖(0 : ℝ) • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
       rw [zero_smul, norm_zero]
-      exact expMapC2Radius_pos (I := I) g p
+      exact GaussLemma.expMapC2Radius_pos (I := I) g p
     exact (radialCurve_domain_isOpen (I := I) g p X).mem_nhds h0
   have hxcdAt : ContDiffAt ℝ 2 xcrv 0 := hxcd.contDiffAt hdom_nhd
   have hx' : HasDerivAt xcrv v 0 := by
@@ -850,7 +849,7 @@ private lemma chartDirSecondDerivAlongRadial_zero
     rw [hxcrv_def]
     change expMap (I := I) g p (t • X) =
       (extChartAt I p).symm (chartCurve (I := I) p γ t)
-    rw [chartCurve_def, (extChartAt I p).left_inv (hsrc_γ t ht)]
+    rw [ParallelTransport.chartCurve_def, (extChartAt I p).left_inv (hsrc_γ t ht)]
   have hODE_sec : ∀ᶠ t in 𝓝 (0 : ℝ), HasDerivAt sec
       (- chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) t := by
     have h0 : (0 : ℝ) ∈ Set.Ioo (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
@@ -972,7 +971,7 @@ private lemma chartDirSecondDerivAlongRadial_zero
       (C := chartChristoffelContraction (I := I) g p) hx' hx'' hfdAt hxd_nhd hfd_nhd hODE_sec
       (by
         intro a b w y
-        rw [ChartChristoffel.contraction_add_left (I := I) (v₁ := a) (v₂ := b) (w := w)])
+        rw [ParallelTransport.contraction_add_left (I := I) (v₁ := a) (v₂ := b) (w := w)])
       hBd hLd hL' hfirst
   have hfun_eq : (fun t : ℝ =>
       (fderiv ℝ (chartESectionRepr (I := I) p σ ∘ (extChartAt I p).symm) (chartCurve (I := I) p γ t))
@@ -1033,7 +1032,7 @@ theorem covDeriv_center_eq_zero_of_chartODE
     rw [hx]
     change chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • X)) 0 =
       extChartAt I p p
-    rw [chartCurve_def, radialCurve_zero]
+    rw [ParallelTransport.chartCurve_def, radialCurve_zero]
   have hbase : p ∈ (trivializationAt E (TangentSpace I) p).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact mem_chart_source H p
@@ -1045,13 +1044,13 @@ theorem covDeriv_center_eq_zero_of_chartODE
       (mem_chart_source H p) hbase hx0_int).mp hσ
     simpa [f, hx0] using h
   have hx_cd : ContDiffOn ℝ 2 x
-      {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p} := by
+      {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} := by
     rw [hx]
     exact radialCurve_chartCurve_contDiffOn (I := I) g p (v := X)
-  have hdom_nhd : {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p} ∈ 𝓝 (0 : ℝ) := by
-    have h0 : ‖(0 : ℝ) • (X : E)‖ < expMapC2Radius (I := I) g p := by
+  have hdom_nhd : {s : ℝ | ‖s • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p} ∈ 𝓝 (0 : ℝ) := by
+    have h0 : ‖(0 : ℝ) • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
       rw [zero_smul, norm_zero]
-      exact expMapC2Radius_pos (I := I) g p
+      exact GaussLemma.expMapC2Radius_pos (I := I) g p
     exact (radialCurve_domain_isOpen (I := I) g p X).mem_nhds h0
   have hx_at : ContDiffAt ℝ 2 x 0 := hx_cd.contDiffAt hdom_nhd
   have hx_deriv_x : HasDerivAt x (X : E) 0 := by
@@ -1079,7 +1078,7 @@ theorem covDeriv_center_eq_zero_of_chartODE
     change expMap (I := I) g p (t • X) =
       (extChartAt I p).symm (chartCurve (I := I) p
         (fun s : ℝ => expMap (I := I) g p (s • X)) t)
-    rw [chartCurve_def, (extChartAt I p).left_inv ht]
+    rw [ParallelTransport.chartCurve_def, (extChartAt I p).left_inv ht]
   have hODE0 : HasDerivAt (fun t : ℝ => chartESectionRepr (I := I) p σ
       (expMap (I := I) g p (t • X)))
       (- chartChristoffelContraction (I := I) g p (X : E)
@@ -1089,7 +1088,7 @@ theorem covDeriv_center_eq_zero_of_chartODE
       radialCurve_zero (I := I) g p X
     have hcurve0 : chartCurve (I := I) p
         (fun s : ℝ => expMap (I := I) g p (s • X)) 0 = extChartAt I p p := by
-      rw [chartCurve_def, h0X]
+      rw [ParallelTransport.chartCurve_def, h0X]
     rw [hx_deriv.deriv, h0X, hcurve0] at h
     exact h
   have hchain : HasDerivAt (fun t : ℝ => chartESectionRepr (I := I) p σ
@@ -1199,16 +1198,16 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     exact radialCurve_velocity (I := I) g p X
   have hγ2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ 0 := by
     rw [hγ]
-    have h0 : ‖(0 : ℝ) • (X : E)‖ < expMapC2Radius (I := I) g p := by
+    have h0 : ‖(0 : ℝ) • (X : E)‖ < GaussLemma.expMapC2Radius (I := I) g p := by
       rw [zero_smul, norm_zero]
-      exact expMapC2Radius_pos (I := I) g p
-    exact radialCurve_contMDiffAt2 (I := I) g p (X : E) 0 h0
+      exact GaussLemma.expMapC2Radius_pos (I := I) g p
+    exact GaussLemma.radialCurve_contMDiffAt2 (I := I) g p (X : E) 0 h0
   have hvelE : deriv (chartCurve (I := I) p γ) 0 = (X : E) :=
     radialCurve_chartCurve_deriv_zero (I := I) g p X
   have hvelE' : deriv (chartCurve (I := I) p γ) 0 = c • v₀ := by
     rw [hvelE, hXE]
   have hx₀ : chartCurve (I := I) p γ 0 = extChartAt I p p := by
-    rw [chartCurve_def, hγ0]
+    rw [ParallelTransport.chartCurve_def, hγ0]
   have hσmd : MDiffAt (T% σ) p := hσ.mdifferentiableAt (by decide)
   have hσ_at2 : ContMDiffAt I I.tangent (2 : WithTop ℕ∞) (T% σ) p :=
     hσ.of_le (by exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
@@ -1266,7 +1265,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     intro t ht
     rw [hf]
     congr 1
-    rw [chartCurve_def]
+    rw [ParallelTransport.chartCurve_def]
     exact ((extChartAt I p).left_inv ht).symm
   have hcore := chartDirSecondDerivAlongRadial_zero (I := I) g p σ hX hσ (hODE X hX) hfirstAll
   have hlinN : (fun t : ℝ =>
@@ -1288,7 +1287,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     rw [hsec_id t ht_source]
     rw [hXE]
     rw [map_smul]
-    rw [ChartChristoffel.contraction_smul_left c v₀ (f (chartCurve (I := I) p γ t))]
+    rw [ParallelTransport.contraction_smul_left c v₀ (f (chartCurve (I := I) p γ t))]
     rw [smul_add]
   have hNderiv0 : deriv N 0 = 0 := by
     have hcs : deriv (fun t : ℝ => c • N t) 0 = c • deriv N 0 := by
@@ -1342,7 +1341,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     rw [covDerivAlong_def]
     rw [hγ0]
     have hz : chartCovDerivAlong (I := I) g p γ (chartRepAt (I := I) γ (fun s => W' (γ s)) 0) 0 = 0 := by
-      rw [chartCovDerivAlong_def]
+      rw [ParallelTransport.chartCovDerivAlong_def]
       rw [hrep_deriv0]
       rw [hrep0]
       rw [hvelE']
@@ -1352,7 +1351,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
       (chartCovDerivAlong (I := I) g p γ (chartRepAt (I := I) γ (fun s => W' (γ s)) 0) 0) = 0
     rw [hz]
     exact map_zero (trivFromE (I := I) p p)
-  have hbridge := covDerivAlong_eq_leviCivita_of_eventuallyEq (I := I) g γ 0
+  have hbridge := Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq (I := I) g γ 0
     (hγ2.of_le (by norm_num)) (by simpa [hγ0] using hmdW') (hV := by rfl)
   have hb : covDerivAlong (I := I) g γ (fun s => W' (γ s)) 0 =
       (leviCivitaConnection (I := I) g).toFun W' p (c • w) := by
@@ -1368,7 +1367,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     exact hpar
   simpa [hW', hXw, coordExtensionTangent_self] using hmain
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic

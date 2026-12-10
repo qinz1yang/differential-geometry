@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.ContinuousMap
 
 open scoped Classical in
 theorem continuousOn_piecewise_of_norm_sub_le_boundary_vanishing
@@ -49,7 +49,7 @@ theorem continuousOn_piecewise_of_norm_sub_le_boundary_vanishing
     rw [piecewise_eq_of_notMem Ω u f hxΩ]
     simpa only [sub_add_cancel, zero_add] using hh
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.ContinuousMap
 
 end
 

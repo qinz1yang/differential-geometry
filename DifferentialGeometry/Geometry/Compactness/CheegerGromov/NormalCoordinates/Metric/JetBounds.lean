@@ -15,11 +15,11 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.NormalCoordinates
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 universe u uE uH
 
@@ -40,8 +40,8 @@ local instance formNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 theorem intrinsic_metric_jet_abs_le
@@ -82,13 +82,13 @@ theorem intrinsic_metric_jet_abs_le
     (C := B) (hC := hB) (hv := fun k hk => by rw [hnorm]; exact hjet k hk)
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_metric_jet_le_of_bounded_geometry
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
-    (hP : BoundedGeometry (I := I) P)
+    (hP : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) P)
     (p : P.M) (u a b : E) (n : Nat) {U D : Real} (hD : 0 ≤ D) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -107,7 +107,7 @@ theorem intrinsic_metric_jet_le_of_bounded_geometry
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
     let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal
@@ -115,13 +115,13 @@ theorem intrinsic_metric_jet_le_of_bounded_geometry
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     Real.sqrt (P.metric.inner p u u) ≤ U →
     Real.sqrt (P.metric.inner p a a) ≤ D →
     Real.sqrt (P.metric.inner p b b) ≤ D →
     |intrinsicMetricJet (I := I) P.metric hEnorm p u a b n 0| ≤
-      2 ^ n * jacobiJetBound hP.C U D n ^ 2 := by
+      2 ^ n * NormalCoordinates.Jacobi.jacobiJetBound hP.C U D n ^ 2 := by
   let _ : TopologicalSpace P.M := P.topology
   let _ : ChartedSpace H P.M := P.charted
   let _ : IsManifold I ∞ P.M := P.smooth
@@ -139,7 +139,7 @@ theorem intrinsic_metric_jet_le_of_bounded_geometry
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
   let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal
@@ -147,27 +147,27 @@ theorem intrinsic_metric_jet_le_of_bounded_geometry
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   dsimp only
   intro hu ha hb
   have hjets :=
-    intrinsic_jacobi_jets_le (I := I) P hcomplete hconn hP p u
+    NormalCoordinates.Jacobi.intrinsic_jacobi_jets_le (I := I) P hcomplete hconn hP p u
       (R := 0) (U := U) (D := D) hD (by simpa using hu)
       n a b ha hb 0 (by simp)
   apply intrinsic_metric_jet_abs_le (I := I) P.metric hEnorm p u a b n 0
-    (jacobiJetBound hP.C U D n) (jacobi_jet_bound_nonneg hP.C hD n)
+    (NormalCoordinates.Jacobi.jacobiJetBound hP.C U D n) (NormalCoordinates.Jacobi.jacobi_jet_bound_nonneg hP.C hD n)
   intro k hk
-  simpa only [IntrinsicJacobiJetAtom.eval, intrinsicLaunchJet] using
+  simpa only [NormalCoordinates.Jacobi.IntrinsicJacobiJetAtom.eval, intrinsicLaunchJet] using
     hjets.1 k hk 1 (by constructor <;> norm_num)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_frame_metric_iterated_fderiv_norm_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
-    (hP : BoundedGeometry (I := I) P)
+    (hP : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) P)
     (p : P.M) (z : E) (n : Nat) (U : Real)
     (hzU : ‖z‖ ≤ U) :
     letI : TopologicalSpace P.M := P.topology
@@ -187,7 +187,7 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
     let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal
@@ -195,14 +195,14 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     ContDiffAt Real ∞
-        (intrinsicFrameMetric (I := I) P.metric hEnorm p) z →
+        (Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p) z →
       ‖iteratedFDeriv Real n
-          (intrinsicFrameMetric (I := I) P.metric hEnorm p) z‖ ≤
+          (Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p) z‖ ≤
         ContinuousMultilinearMap.polarConst n *
-          (2 * (2 ^ n * jacobiJetBound hP.C U 1 n ^ 2)) := by
+          (2 * (2 ^ n * NormalCoordinates.Jacobi.jacobiJetBound hP.C U 1 n ^ 2)) := by
   let _ : TopologicalSpace P.M := P.topology
   let _ : ChartedSpace H P.M := P.charted
   let _ : IsManifold I ∞ P.M := P.smooth
@@ -220,7 +220,7 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
   let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal
@@ -228,14 +228,14 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   dsimp only
   intro hsmooth
   let A :=
     iteratedFDeriv Real n
-      (intrinsicFrameMetric (I := I) P.metric hEnorm p) z
-  let S : Real := 2 ^ n * jacobiJetBound hP.C U 1 n ^ 2
+      (Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p) z
+  let S : Real := 2 ^ n * NormalCoordinates.Jacobi.jacobiJetBound hP.C U 1 n ^ 2
   have hS : 0 ≤ S := by
     exact mul_nonneg (by positivity) (sq_nonneg _)
   have htwoS : 0 ≤ 2 * S := mul_nonneg (by norm_num) hS
@@ -250,9 +250,9 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
       intro v w
       have hmetric :
           (fun y : E =>
-              intrinsicFrameMetric (I := I) P.metric hEnorm p y v w) =
+              Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p y v w) =
             fun y : E =>
-              intrinsicFrameMetric (I := I) P.metric hEnorm p y w v := by
+              Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p y w v := by
         funext y
         rw [intrinsicFrameMetric_apply, intrinsicFrameMetric_apply]
         exact P.metric.symm _ _ _
@@ -260,12 +260,12 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
         B v w =
             iteratedFDeriv Real n
               (fun y : E =>
-                intrinsicFrameMetric (I := I) P.metric hEnorm p y v w) z
+                Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p y v w) z
               (fun _ => a) := by
           exact (iterFDeriv_apply₂ hsmooth n v w (fun _ => a)).symm
         _ = iteratedFDeriv Real n
               (fun y : E =>
-                intrinsicFrameMetric (I := I) P.metric hEnorm p y w v) z
+                Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p y w v) z
               (fun _ => a) := by rw [hmetric]
         _ = B w v :=
           iterFDeriv_apply₂ hsmooth n w v (fun _ => a)
@@ -297,7 +297,7 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
           (U := U) (D := 1) (by norm_num) hzu hau hbu
       change
         |iteratedFDeriv Real n
-            (intrinsicFrameMetric (I := I) P.metric hEnorm p) z
+            (Coordinates.intrinsicFrameMetric (I := I) P.metric hEnorm p) z
             (fun _ => a) b b| ≤ S
       rw [intrinsicMetric_diag_jet (I := I) P.metric hEnorm p z a b n
         hsmooth]
@@ -310,7 +310,7 @@ theorem intrinsic_frame_metric_iterated_fderiv_norm_le
       hAsymm htwoS hdiag
   simpa only [A, S] using hbound
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
 end

@@ -7,7 +7,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,8 +15,8 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -25,12 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-namespace FlowMetricConvergenceData
+
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
@@ -63,7 +62,7 @@ theorem lower_of
   have hinner : Filter.Tendsto
       (fun k ↦ (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v)
       Filter.atTop (nhds ((co.gInf t).inner x v v)) := by
-    apply metricInner_tendsto (I := I)
+    apply DifferentialGeometry.Geometry.Metric.Convergence.metricInner_tendsto (I := I)
       (fun k ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
       (co.gInf t) R x
     intro ε hε
@@ -72,6 +71,6 @@ theorem lower_of
   exact ge_of_tendsto hinner
     (Filter.Eventually.of_forall fun k ↦ hseq k t ht x v)
 
-end FlowMetricConvergenceData
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

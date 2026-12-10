@@ -9,19 +9,18 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Intrin
 
 section
 
-open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -158,30 +157,28 @@ end
 
 end
 
-open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise gramMatrixAt
   gramMatrixAt_inv_mul_self gramMatrixAt_isUnit tensorInnerPointwise tensorInnerPointwise_0s_succ
   tensorInnerPointwise_0s_zero_arity)
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle Filter
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.TensorField Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -599,8 +596,8 @@ private noncomputable def harmonicMapFlowFiberExp
       (⟨x, (show TangentSpace I x from v)⟩ : TangentBundle I M)).2
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem harmonicMapFlowFiberExp_mfd
     (q : SmoothRiemannianMetric I M) (x : M) :
     mfderiv 𝓘(ℝ, E) I (harmonicMapFlowFiberExp (I := I) (M := M) q x) 0 =
@@ -701,37 +698,37 @@ private theorem harmonicMapFlowUnitLift
       S.toSection x := by
   apply ContinuousLinearMap.ext
   intro c
-  have hc : c = (tensor0SSpaceEvalScalar
+  have hc : c = (Coordinates.tensor0SSpaceEvalScalar
       (𝕜 := ℝ) (I := I) (M := M) x) c •
-      unitZeroSec (I := I) (M := M) x := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
     apply Tensor0SSpace.toModel_injective
     apply ContinuousMultilinearMap.ext
     intro v
     change Tensor0SSpace.toModel c v =
       Tensor0SSpace.toModel
-        ((tensor0SSpaceEvalScalar
+        ((Coordinates.tensor0SSpaceEvalScalar
           (𝕜 := ℝ) (I := I) (M := M) x) c •
-          unitZeroSec (I := I) (M := M) x) v
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) v
     rw [Tensor0SSpace.toModel_smul,
-      smul_apply, unitZeroSec_apply,
+      smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply,
       Tensor0SSpace.toModel_ofModel,
       ContinuousMultilinearMap.constOfIsEmpty_apply, smul_eq_mul,
       Tensor0SSpace.evalScalar_apply, mul_one]
     exact congrArg (Tensor0SSpace.toModel c)
       (Subsingleton.elim v Fin.elim0)
-  change (tensor0SSpaceEvalScalar
+  change (Coordinates.tensor0SSpaceEvalScalar
       (𝕜 := ℝ) (I := I) (M := M) x) c •
       unitEvalSection (I := I) (M := M) q 1 S x =
     (S.toSection x) c
   rw [unitEvalSection_apply]
   calc
-    (tensor0SSpaceEvalScalar
+    (Coordinates.tensor0SSpaceEvalScalar
         (𝕜 := ℝ) (I := I) (M := M) x) c •
-          (S.toSection x) (unitZeroSec (I := I) (M := M) x) =
+          (S.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         (S.toSection x)
-          ((tensor0SSpaceEvalScalar
+          ((Coordinates.tensor0SSpaceEvalScalar
             (𝕜 := ℝ) (I := I) (M := M) x) c •
-            unitZeroSec (I := I) (M := M) x) := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
       rw [map_smul]
     _ = (S.toSection x) c := congrArg (S.toSection x) hc.symm
 
@@ -739,7 +736,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [T2Space 
   [SigmaCompactSpace M] [BoundarylessManifold I M] [ConnectedSpace M] in
 private theorem harmonicMapFlowChartInv
     (q : SmoothRiemannianMetric I M) (x : M) :
-    MetricInverseInBasis (I := I) q x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) q x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
       (fun i j ↦ (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j) := by
   classical
   have hdet : IsUnit (gramMatrixAt (I := I) (M := M) q x).det :=
@@ -771,36 +768,36 @@ private theorem harmonicMapFlowCovInner
   classical
   have hsharp : ∀ γ : Tensor0SSpace 1 I x,
       inverseMetricSharpFib (I := I) q x γ =
-        cotangentSharp (I := I) q x γ := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) q x γ := by
     intro γ
-    apply metricFlatLinear_injective (I := I) q x
+    apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) q x
     ext w
     change q.inner x (inverseMetricSharpFib (I := I) q x γ) w =
-      q.inner x (cotangentSharp (I := I) q x γ) w
-    rw [inverseMetricSharpFib_inner, cotangentSharp_inner,
-      cotangentToDualLinear_apply]
+      q.inner x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) q x γ) w
+    rw [inverseMetricSharpFib_inner, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
   let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let gInv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j ↦ (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j
-  have hinv : MetricInverseInBasis (I := I) q x basis gInv :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) q x basis gInv :=
     harmonicMapFlowChartInv (I := I) (M := M) q x
   have hcurry : ∀ (γ : Tensor0SSpace 1 I x) (i : Fin (Module.finrank ℝ E)),
       (Tensor0SSpace.toModel γ).curryLeft
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
           (fun k : Fin 0 ↦ Fin.elim0 k) =
-        cotangentToDual (I := I) γ (basis i) := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) γ (basis i) := by
     intro γ i
     rw [ContinuousMultilinearMap.curryLeft_apply,
-      Tensor0SSpace.toModel_apply_model_vector, cotangentToDual_apply]
+      Tensor0SSpace.toModel_apply_model_vector, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
     congr 1
     funext k
     fin_cases k
     rfl
-  rw [hsharp α, hsharp β, ← cotangentInner_eq_sharp,
-    ← inner0S_one_eq_cotangent,
-    inner0S_eq_coord (I := I) q x 1 basis gInv hinv,
-    coordInner0S_one_eq]
+  rw [hsharp α, hsharp β, ← DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp,
+    ← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent,
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_eq_coord (I := I) q x 1 basis gInv hinv,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.coordInner0S_one_eq]
   rw [tensorInnerPointwise_0s_succ]
   apply Finset.sum_congr rfl
   intro i _

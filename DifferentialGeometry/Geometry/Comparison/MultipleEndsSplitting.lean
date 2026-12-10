@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Metric MeasureTheory
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -50,4 +50,4 @@ theorem exists_isometryEquiv_real_prod_compact_of_unbounded_components
   rw [← he 0, e.symm_apply_apply]
   exact hγK
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

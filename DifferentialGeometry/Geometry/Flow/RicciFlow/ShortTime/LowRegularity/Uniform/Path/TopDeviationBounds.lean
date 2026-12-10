@@ -10,20 +10,18 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter Topology DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Path
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 
@@ -46,12 +44,12 @@ theorem top_path_dev_uniform
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (T T' : SmoothCcTensor g 0 2)
           {δ : ℝ} (hδ_lt : δ < 1)
-          (hδ : gFibreOpBound g (ccTensorBilinSymm (I := I) g T) δ)
+          (hδ : gFibreOpBound g (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
           {δ' : ℝ} (hδ'_lt : δ' < 1)
-          (hδ' : gFibreOpBound g (ccTensorBilinSymm (I := I) g T') δ')
+          (hδ' : gFibreOpBound g (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T') δ')
           {R : ℝ}, 0 ≤ R → R ≤ ρ →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
             (∀ x : M,
               riemannianFiberNormSq (I := I) (M := M) g 4 2 x
                   ((rhsTopPathIntegral (I := I) (M := M) g T T'
@@ -59,14 +57,14 @@ theorem top_path_dev_uniform
                     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g).toSection x) ≤
                 (C * R) ^ 2) ∧
               (∑ i ∈ Finset.range 3,
-                ‖iteratedCovGrad (I := I) g 4 2 i
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
                   (rhsTopPathIntegral (I := I) (M := M) g T T'
                       hδ_lt hδ hδ'_lt hδ' -
                     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g)‖ ^ 2) ≤
                 (C * R) ^ 2 := by
   classical
   obtain ⟨ρ, C, hρ, hC, hdev⟩ :=
-    phi_dev_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    Coefficients.phi_dev_h2_uniform (I := I) (M := M) hDim gBase hΛ
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro g hEq hjet T T' δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT'
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ') := by
@@ -79,7 +77,7 @@ theorem top_path_dev_uniform
         (metricPerturbationPath (I := I) g T T' hδ hδ' s) -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   have hjpath := rhs_top_path_joint (I := I) (M := M) g T T' hδ hδ'
-  have hjdev : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4 Φ
+  have hjdev : Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4 Φ
       (δ := δ) (δ' := δ') := by
     simpa [Φ] using phi_dev_joint (I := I) (M := M) g T T' hδ hδ'
   let Pdev : SmoothCcTensor g 4 2 :=
@@ -92,7 +90,7 @@ theorem top_path_dev_uniform
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     intro x
     have h := hjpath
-    rw [linearizedRicciCovariantJetJointSmoothness] at h
+    rw [Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness] at h
     exact jointContMDiff_toModel_continuous_slice (I := I) g 4 2
       (fun s => deTurckMetricPrincipalDefectTotal (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T T' hδ hδ' s))
@@ -171,7 +169,7 @@ theorem top_path_dev_uniform
       (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 4 2 x
           ((Φ s).toSection x) ≤ (C * R) ^ 2) ∧
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 4 2 i (Φ s)‖ ^ 2) ≤ (C * R) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i (Φ s)‖ ^ 2) ≤ (C * R) ^ 2 := by
     intro s hs
     simpa [Φ] using hdev g hEq hjet T T' hδ_lt hδ hδ'_lt hδ'
       hR hRρ hT hT' hs.1 hs.2
@@ -198,6 +196,6 @@ theorem top_path_dev_uniform
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hjdev
       (fun t ht => by simpa using (hper t ht).2)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Path
 
 end

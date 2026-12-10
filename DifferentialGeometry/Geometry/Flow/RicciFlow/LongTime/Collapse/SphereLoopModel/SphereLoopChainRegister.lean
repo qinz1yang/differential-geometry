@@ -7,21 +7,21 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry Filter
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle Filter
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
 attribute [local instance] instMetricSpaceNSphereLoopStageSlim instChartedSpaceNSphereLoopStageSlim instMetricSpaceCSphereLoopStageSlim
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -95,4 +95,4 @@ theorem exists_sphere_loop_local_chart_family_with_slim_centre {σs vs : ℝ} (h
   · rw [hβ1]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   · rw [hβ1]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel

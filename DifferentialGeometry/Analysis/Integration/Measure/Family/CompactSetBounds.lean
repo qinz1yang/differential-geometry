@@ -8,8 +8,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityCon
 noncomputable section
 open Set Filter MeasureTheory Bundle
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -24,8 +24,8 @@ theorem eventually_mul_riemannianVolumeMeasure_le_on_compact
       ContinuousOn (fun p : P × M => chartGramMatrix (g p.1) z p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) z).baseSet))
     {p : P} (hp : J ∈ 𝓝 p) {K : Set M} (hK : IsCompact K) {a : ℝ} (ha : a < 1) :
-    ∀ᶠ q in 𝓝 p, ENNReal.ofReal a * riemannianVolumeMeasure I M (g p) K ≤
-      riemannianVolumeMeasure I M (g q) K := by
+    ∀ᶠ q in 𝓝 p, ENNReal.ofReal a * Riemannian.riemannianVolumeMeasure I M (g p) K ≤
+      Riemannian.riemannianVolumeMeasure I M (g q) K := by
   have hρ := riemannianVolumeDensity_family_continuousOn (g p) g hg
   have hev : ∀ᶠ q in 𝓝 p, ∀ z ∈ K, a < riemannianVolumeDensity (g p) (g q) z := by
     apply hK.eventually_forall_of_forall_eventually
@@ -37,8 +37,8 @@ theorem eventually_mul_riemannianVolumeMeasure_le_on_compact
     exact hc.eventually (Ioi_mem_nhds hless)
   filter_upwards [hev] with q hq
   rw [riemannianVolumeMeasure_eq_withDensity (g p) (g q), withDensity_apply _ hK.isClosed.measurableSet]
-  have hh : (∫⁻ z in K, ENNReal.ofReal a ∂riemannianVolumeMeasure I M (g p)) ≤
-      ∫⁻ z in K, ENNReal.ofReal (riemannianVolumeDensity (g p) (g q) z) ∂riemannianVolumeMeasure I M (g p) := by
+  have hh : (∫⁻ z in K, ENNReal.ofReal a ∂Riemannian.riemannianVolumeMeasure I M (g p)) ≤
+      ∫⁻ z in K, ENNReal.ofReal (riemannianVolumeDensity (g p) (g q) z) ∂Riemannian.riemannianVolumeMeasure I M (g p) := by
     apply lintegral_mono_ae
     filter_upwards [ae_restrict_mem hK.isClosed.measurableSet] with z hz
     exact ENNReal.ofReal_le_ofReal (hq z hz).le
@@ -50,10 +50,10 @@ theorem eventually_lt_riemannianVolumeMeasure_on_compact
       ContinuousOn (fun p : P × M => chartGramMatrix (g p.1) z p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) z).baseSet))
     {p : P} (hp : J ∈ 𝓝 p) {K : Set M} (hK : IsCompact K)
-    {b : ℝ≥0∞} (hb : b < riemannianVolumeMeasure I M (g p) K) :
-    ∀ᶠ q in 𝓝 p, b < riemannianVolumeMeasure I M (g q) K := by
-  let μ := riemannianVolumeMeasure I M (g p)
-  let _ : IsLocallyFiniteMeasure μ := riemannianVolumeMeasure_isLocallyFiniteMeasure (g p)
+    {b : ℝ≥0∞} (hb : b < Riemannian.riemannianVolumeMeasure I M (g p) K) :
+    ∀ᶠ q in 𝓝 p, b < Riemannian.riemannianVolumeMeasure I M (g q) K := by
+  let μ := Riemannian.riemannianVolumeMeasure I M (g p)
+  let _ : IsLocallyFiniteMeasure μ := Riemannian.riemannianVolumeMeasure_isLocallyFiniteMeasure (g p)
   have hfinite : μ K ≠ ⊤ := hK.measure_lt_top.ne
   have hbfinite : b ≠ ⊤ := ne_top_of_lt hb
   have hpos : 0 < (μ K).toReal := ENNReal.toReal_pos (ne_of_gt (bot_le.trans_lt hb)) hfinite
@@ -77,6 +77,6 @@ theorem eventually_lt_riemannianVolumeMeasure_on_compact
   filter_upwards [eventually_mul_riemannianVolumeMeasure_le_on_compact g hg hp hK ha] with q hq
   exact hstrict.trans_le hq
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family
 
 end

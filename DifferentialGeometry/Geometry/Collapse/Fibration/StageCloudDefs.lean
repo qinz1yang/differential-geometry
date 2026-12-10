@@ -11,16 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -41,10 +39,10 @@ def gafStageCore : Fin 3 → Set X := ![circleCloudSet L Z 7, edgeCloudSet L 7, 
 
 def gafStageEnlargement : Fin 3 → Set X := ![circleCloudSet L Z 8, edgeCloudSet L 8, slimCloudSet L 8]
 
-def gafCloud (st : Fin 3) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
+def gafCloud (st : Fin 3) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageCore L Z st
 
-def gafCloudEnlarged (st : Fin 3) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
+def gafCloudEnlarged (st : Fin 3) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageEnlargement L Z st
 
 theorem gafCloud_subset_enlarged (hΔ : 0 ≤ Δ) (st : Fin 3) :

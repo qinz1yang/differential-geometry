@@ -94,7 +94,7 @@ theorem exists_locallyLipschitz_subseq_limit_of_eventually_lipschitzOn_closedBal
         mul_lt_mul_of_pos_right (lt_add_one _) (by positivity)
       _ = epsilon := by field_simp
   obtain ⟨sigma, limit, hsigma, hconv⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
+    DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
       G hequi hbound
   have hpoint (x : X) : Tendsto (fun n => G (sigma n) x) atTop (𝓝 (limit x)) :=
     (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x)

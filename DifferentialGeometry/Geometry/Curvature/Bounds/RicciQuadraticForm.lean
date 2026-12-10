@@ -14,8 +14,7 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,7 +28,7 @@ private theorem sqrt_normSq0S_metricRicciAt_le
       (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   let n := Module.finrank ℝ (TangentSpace I x)
   let B := Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x))
   have hB0 : 0 ≤ B := Real.sqrt_nonneg _
@@ -39,27 +38,27 @@ private theorem sqrt_normSq0S_metricRicciAt_le
     intro i j
     simpa only [n, B, Fintype.card_fin] using
       metricRicciComp_le (I := I) g basis hON i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin n)) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n)) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hnorm : normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) =
       ∑ i : Fin n, ∑ j : Fin n,
         (metricRicciAt (I := I) g x (vec2 (I := I) (basis i) (basis j))) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv]
-    rw [sum_fin_two_fun]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl
     intro j _
-    change (component0S (I := I) basis (metricRicciAt (I := I) g x)
+    change (TensorField.Coordinates.component0S (I := I) basis (metricRicciAt (I := I) g x)
       (slots2 i j)) ^ 2 =
         (metricRicciAt (I := I) g x (vec2 (I := I) (basis i) (basis j))) ^ 2
     have h := ricciCompAt_apply (I := I) basis
       (metricRicciAt (I := I) g x) i j
     simpa only [ricciCompAt] using congrArg (fun z : ℝ => z ^ 2) h
-  have hsum := DifferentialGeometry.TensorMetric.sum_sq_le_card_mul_sq
+  have hsum := DifferentialGeometry.Geometry.Metric.TensorInner.sum_sq_le_card_mul_sq
     (ι := Fin n × Fin n)
     (f := fun p : Fin n × Fin n =>
       metricRicciAt (I := I) g x (vec2 (I := I) (basis p.1) (basis p.2)))
@@ -92,7 +91,7 @@ theorem abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
         Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) *
           Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have hnorm := sqrt_normSq0S_metricRicciAt_le (I := I) g x
-  have heval := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 2
+  have heval := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 2
     (metricRicciAt (I := I) g x) (vec2 (I := I) v w)
   have hprod : (∏ a : Fin 2,
       Real.sqrt (g.inner x ((vec2 (I := I) v w) a) ((vec2 (I := I) v w) a))) =

@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 def holonomyPow (σ : ℤˣ) (k : ℤ) : ℝ := (((σ ^ k : ℤˣ) : ℤ) : ℝ)
 
@@ -83,4 +83,4 @@ def fiberAbs : NormalLineBundle σ → ℝ :=
 
 end NormalLineBundle
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

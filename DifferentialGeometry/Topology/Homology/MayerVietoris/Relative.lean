@@ -22,7 +22,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 section BiprodCofork
 
@@ -418,4 +418,4 @@ theorem quotMV_exact₃' (n : ℕ) :
   exact ShortComplex.isoMk (homologyBiprodIsoOf _ _ (n + 1)) (Iso.refl _) (Iso.refl _)
     (by simp [← homologyBiprodIsoOf_inv_homologyMap_quot_desc]) (by simp)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

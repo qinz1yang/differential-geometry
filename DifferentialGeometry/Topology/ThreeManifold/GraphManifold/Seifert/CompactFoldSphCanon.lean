@@ -16,7 +16,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphPairNum (t : ℝ) (ζ : ℂ) : ℝ :=
   (1 + t * ζ.re) * ‖sphMoeb t ζ‖ + t - ζ.re
@@ -141,7 +141,7 @@ theorem sphCanon_refl_zero_two (z : ℂ) : σ.sphCanon 2 (σ.refl 0 z) = σ.sphC
   sphCanon_congr (norm_refl_zero_sph z)
 
 theorem sphCanon_refl_one_two (z : ℂ) : σ.sphCanon 2 (σ.refl 1 z) = σ.sphCanon 2 z :=
-  sphCanon_congr (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_refl_one_sph z)
+  sphCanon_congr (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.norm_refl_one_sph z)
 
 section Spherical
 
@@ -353,7 +353,7 @@ theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) 
     rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
   have hd2 : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ := (norm_exp_neg_mul_sph z).symm
   have hw : σ.wallSide 1 z ^ 2 = (exp (-((σ.θ₃ : ℂ) * I)) * z).im ^ 2 := by
-    rw [HypFold.wallSide_one_eq_neg_im]
+    rw [CompactFoldHypShape.wallSide_one_eq_neg_im]
     ring
   rw [← norm_exp_neg_mul_sph z] at h1
   rw [sphCanon, sphCanon, sph_canon_add_eq (t := σ.sideTanOne)
@@ -519,7 +519,7 @@ theorem sphCanon_add_zero_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
 theorem sphCanon_add_one_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) :
     σ.sphCanon 2 z + σ.sphCanon 0 z = 0 := by
   have hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
-    rw [HypFold.wallSide_one_eq_neg_im] at hw
+    rw [CompactFoldHypShape.wallSide_one_eq_neg_im] at hw
     linarith
   have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     change ‖σ.rotOne z‖ = _
@@ -575,4 +575,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

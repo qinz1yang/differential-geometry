@@ -18,7 +18,7 @@ theorem quasiIso_smallChainMap
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i) :
     QuasiIso (smallChainMap X U R) := by
   let := mono_smallChainMap X U R
-  apply DifferentialGeometry.HomologicalComplex.quasiIso_of_eventually_in_image (smallChainMap X U R)
+  apply DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_of_eventually_in_image (smallChainMap X U R)
     (smallSingularSubdivision X U R) (End.of (singularSubdivision R X))
     (smallSingularSubdivision_inclusion X U R).symm
     (singularSubdivisionHomotopy R X) (smallSingularSubdivisionHomotopyMap X U R)

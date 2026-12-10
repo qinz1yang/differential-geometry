@@ -13,18 +13,19 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def recentThrN {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+def recentThrN {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records) (Nf : ℕ → ℝ) (n : ℕ) : ℝ :=
   Classical.choose (hrcs (1 / (2 * max ((n : ℝ) + 1) (Nf n))) (by positivity))
 
-theorem birthN_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem birthN_of_recent {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -65,8 +66,8 @@ theorem birthN_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     hηpos.le hηN (hTno0 n) ((hTr n).trans (hseed n)) hlate
     (fun t ht hm h => hrec t ht (ind n) i hm h)
 
-theorem lateScale_of_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem lateScale_of_delta {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     {S : ℝ} (hS1 : 1 ≤ S) :
@@ -102,7 +103,7 @@ theorem lateScale_of_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
       have := q.delta_lt_one _ ht0
       nlinarith
     exact (mul_le_mul_of_nonneg_right h5 hρ₁.le).trans h4
-  have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
+  have hlt := Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
     (records m i) (δ₀ := q.delta ((F.tower.history m).time i.succ)) (ρ₁ := q.neckRadius 0)
     (ρ₀ := 1 / (2 * S)) hΛδ le_rfl hρle hδρ b
   have heq : (2 * (1 / (2 * S)) ^ 2)⁻¹ = 2 * S ^ 2 := by
@@ -110,20 +111,20 @@ theorem lateScale_of_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [heq] at hlt
   nlinarith [hS1]
 
-theorem drvResE_records_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem drvResE_records_of_engine {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : Surgery.Topology.CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
           T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hζ : ∀ n, 0 < ζ n) (hδ₀ : ∀ n, 0 < δ₀ n) :
     ∃ Θ : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Θ n ≤ T₀ n) → ∀ (ind : ℕ → ℕ) (c σ L R Tn Tno : ℕ → ℝ)
@@ -131,10 +132,10 @@ theorem drvResE_records_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ n, 2 * c n < Tno n) → (∀ n, T₀ n ≤ Tno n) →
       (∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) → (∀ n : ℕ, (n : ℝ) + 1 ≤ R n) →
       (∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recKHo : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
         (∀ n, (p n).modelAccuracy ≤ ζ n) ∧ (∀ n, Rn n ≤ (p n).modelRadius) ∧
         (∀ n, m₀ n ≤ (p n).modelOrder) ∧
         (∀ n i hi b, ((recKHo n i hi).static b).hasCanonicalWindow) ∧
@@ -156,7 +157,7 @@ theorem drvResE_records_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
           1 ≤ a₀ / c n *
             ((((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) i hi).static b
               ).neck.scale)) ∧
-        (∀ n x, InFixedHamiltonIveyRegion
+        (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion
             (((F.tower.history (ind n)).rescale (c n) (hc n)).initialMetric 0) (a₀ / c n) x ∧
           -3 / (a₀ / c n) ≤ metricScalarAt
             (((F.tower.history (ind n)).rescale (c n) (hc n)).initialMetric 0) x) := by
@@ -254,4 +255,4 @@ theorem t0K_tail {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀
   · have := mul_le_mul_of_nonneg_left (show σ n - L n / R n ≤ σ n - T / R n by linarith) hcn.le
     nlinarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Isoperimetric
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 private theorem mass_lt_top :
     ∀ (P n : ℕ) (T : CurrentOn (univ : Set (Eucl P)) n),

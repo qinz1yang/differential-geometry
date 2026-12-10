@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal Topology
-open Set MeasureTheory Filter DifferentialGeometry.Topology.ThreeManifold
+open Set MeasureTheory Filter
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 

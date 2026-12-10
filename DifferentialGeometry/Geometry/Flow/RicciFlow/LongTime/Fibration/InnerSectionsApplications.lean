@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.Ed
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,26 +13,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_local_chart_sections
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
@@ -48,7 +38,7 @@ theorem exists_local_chart_sections
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -57,7 +47,7 @@ theorem exists_local_chart_sections
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ ζ : ℝ, β 1 < ζ → ζ < 1 →
       ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
@@ -67,19 +57,19 @@ theorem exists_local_chart_sections
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ L : LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        ∃ L : Collapse.LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
             σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V,
           (∀ j (hj : j ∈ L.circle.centres), ∃ sec : ball (0 : ℝ²) (23 / 4) → X i, Continuous sec ∧
             ∀ a, (let c := L.circle.chart j hj;
@@ -125,8 +115,8 @@ theorem exists_local_chart_sections
   filter_upwards [h] with i hi
   obtain ⟨ρ, hρpos, hρb, L, hL⟩ := hi
   have hΔ0 : 0 < Δ := by linarith
-  refine ⟨ρ, hρpos, hρb, L, fun j hj => circle_section L.toLocalChartFamily hΛ.le hb102 hj,
-    fun j hj => slim_section L.toLocalChartFamily hΔ0 hΛ.le hbslim hj, fun j hj => ?_⟩
+  refine ⟨ρ, hρpos, hρb, L, fun j hj => Collapse.circle_section L.toLocalChartFamily hΛ.le hb102 hj,
+    fun j hj => Collapse.slim_section L.toLocalChartFamily hΔ0 hΛ.le hbslim hj, fun j hj => ?_⟩
   obtain ⟨sec, hsc, hsec⟩ := hL j hj
   let ι : ball (0 : ℝ) (23 / 4 * Δ) → Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := fun a =>
     ⟨a, by
@@ -140,8 +130,8 @@ theorem exists_local_chart_sections
     have := mem_ball_zero_iff.mp a.2
     rwa [Real.norm_eq_abs] at this
   have hco' : L.edge.coord j (sec (ι a)) = a := hco
-  obtain ⟨hU, hcut, hsc1, hsc2⟩ := edge_point L.toLocalChartFamily hΔ0 hΛ.le hbedge hj
+  obtain ⟨hU, hcut, hsc1, hsc2⟩ := Collapse.edge_point L.toLocalChartFamily hΔ0 hΛ.le hbedge hj
     (x := sec (ι a)) (by rw [hco']; linarith) (by linarith) hd
   exact ⟨hco', hU, ht, hcut, hsc1, hsc2⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

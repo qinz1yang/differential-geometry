@@ -14,7 +14,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal BigOperators
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local
 
 theorem eLpNorm_iteratedFDeriv_mul_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
@@ -67,7 +67,7 @@ theorem eLpNorm_iteratedFDeriv_mul_le
   rw [h_smul, eLpNorm_const_smul,
     Real.eNorm_eq_ofReal (mul_nonneg (Nat.cast_nonneg _) hCχ)]
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local
 
 end
 end
@@ -82,8 +82,7 @@ namespace Analysis
 namespace Sobolev
 namespace Euclidean
 
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Chart.TowerStep
+open DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding
   (subcriticalConstant subcriticalConstant_nonneg MemWkp_subcritical_iterated)
 
 variable {d : ℕ} [NeZero d]
@@ -93,7 +92,7 @@ local notation "EuN" => EuclideanSpace ℝ (Fin d)
 private theorem tower_to_supercritical_quant
     {Ω : Set EuN} (hΩ_open : IsOpen Ω) (m : ℕ) :
     ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
-      RegularExponent.IsRegular (d : ℝ) p (s + 1) →
+      Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p (s + 1) →
       (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p →
       ∀ {f : EuN → ℝ}, HasCompactSupport f → tsupport f ⊆ Ω →
         MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p) f Ω →
@@ -140,11 +139,11 @@ private theorem tower_to_supercritical_quant
             rw [hkp_cast] at hkp
             exact hkp
           have h_id :=
-            DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
+            DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.kp1_real_gt_d_of_kp1p_gt_d
               (d := d) (s + 1) p hp_pos hp_lt h_form
           rw [hp_1_def]
           exact h_id
-        have hreg_p_1 : RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by
+        have hreg_p_1 : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p_1 (s + 1) := by
           rw [hp_1_def]
           exact hreg.tower_step hp_one hp_lt
         have h_mem_p1' : MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p_1) f Ω := by
@@ -182,7 +181,7 @@ private theorem tower_to_supercritical_quant
 private theorem tower_to_supercritical_quant_uniform
     {Ω : Set EuN} (hΩ_open : IsOpen Ω) (m : ℕ) :
     ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
-      RegularExponent.IsRegular (d : ℝ) p (s + 1) →
+      Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p (s + 1) →
       (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p →
         ∃ q : ℝ, 1 ≤ q ∧ (d : ℝ) < q ∧
           ∃ C : ℝ, 0 ≤ C ∧
@@ -222,10 +221,10 @@ private theorem tower_to_supercritical_quant_uniform
                 ((s + 1 : ℕ) + 1 : ℝ) * p := by push_cast; ring
             rw [hkp_cast] at hkp; exact hkp
           have h_id :=
-            DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
+            DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.kp1_real_gt_d_of_kp1p_gt_d
               (d := d) (s + 1) p hp_pos hp_lt h_form
           rw [hp_1_def]; exact h_id
-        have hreg_p_1 : RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by
+        have hreg_p_1 : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p_1 (s + 1) := by
           rw [hp_1_def]; exact hreg.tower_step hp_one hp_lt
         obtain ⟨q, hq_one, hq_dim, C', hC'_nn, h_uniform⟩ :=
           ih hp_1_one hreg_p_1 hkp_next
@@ -374,7 +373,7 @@ theorem eLpNorm_iteratedFDeriv_mul_le
           eLpNorm (fun z => ‖iteratedFDeriv ℝ (j - i) f z‖) 2
             (volume.restrict (Metric.ball x₀ R)) := by
   classical
-  exact DifferentialGeometry.Analysis.Calculus.eLpNorm_iteratedFDeriv_mul_le
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.eLpNorm_iteratedFDeriv_mul_le
     hχ hf hCχ j hχ_bound
 
 theorem exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
@@ -423,7 +422,7 @@ theorem exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
   have hp'_pos : 0 < p' := by linarith
   have hp'_lb : (d : ℝ) / (m) < p' :=
     lt_of_le_of_lt (le_max_right _ _) hL_le_p'
-  have hreg : RegularExponent.IsRegular (d : ℝ) p' (m) := by
+  have hreg : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p' (m) := by
     intro t ht ht_le htp
     apply hp'_notMem
     rw [Finset.mem_image]
@@ -438,11 +437,11 @@ theorem exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
     rw [h_lb]
     calc (d : ℝ) / m * m < p' * m := mul_lt_mul_of_pos_right hp'_lb hm_pos
       _ = (m : ℝ) * p' := by ring
-  have hreg_s : RegularExponent.IsRegular (d : ℝ) p' (s + 1) := by rw [hs1]; exact hreg
+  have hreg_s : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p' (s + 1) := by rw [hs1]; exact hreg
   obtain ⟨q, hq_one, hq_dim, C₁, hC₁_nn, h_tower⟩ :=
     tower_to_supercritical_quant_uniform (d := d) hΩ_open 0 s hp'_one hreg_s hkp
   obtain ⟨C₂, hC₂_nn, hC₂_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.smooth_morrey_iteratedFDeriv_bound_uniform
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_iteratedFDeriv_bound_uniform
       (d := d) (p := q) hq_dim (x₀ := x₀) (R := R) hR 0
   set Vexp : ℝ := (volume Ω ^ (1 / p' - 1 / (2 : ℝ))).toReal with hVexp_def
   have hVexp_nn : 0 ≤ Vexp := ENNReal.toReal_nonneg
@@ -791,7 +790,7 @@ theorem exists_local_pointwise_sup_bound_of_iterated_eLpNorm
             (volume.restrict (Metric.ball x₀ R))).toReal := by
         rw [Finset.sum_mul]
   have hcoord_norm : ‖e (f x)‖ ≤ ∑ i, ‖(e (f x)).ofLp i‖ :=
-    DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.euclidean_norm_le_sum_norms
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.euclidean_norm_le_sum_norms
       (d := n) (e (f x))
   have hnorm : ‖f x‖ ≤ ‖e.symm.toContinuousLinearMap‖ * ∑ i, ‖(e (f x)).ofLp i‖ := by
     calc

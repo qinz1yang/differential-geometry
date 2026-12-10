@@ -12,12 +12,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -27,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -64,7 +64,7 @@ private theorem scaled_smoothed_anchor_coordinate
         intrinsicGeodesic g hEnorm x w (dist x z) = z →
         |mvfderiv (I := I) φ x w -
           ((α.toFun z).fst - (α.toFun x).fst) / dist x z| < ε + τ := by
-  let : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  let : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   obtain ⟨θ, hθ, hθτ, hangle⟩ := hangle
   have hdir : ∀ x ∈ Metric.ball q (2 * L),
       ∀ u ∈ minimizingDirectionsTo g hEnorm {a} x,
@@ -112,7 +112,7 @@ private theorem scaled_smoothed_anchor_coordinate
     have hFx := (hFO x hxO).contMDiffAt (hO.mem_nhds hxO)
     have hxY : 0 < Metric.infDist x ({a} : Set M) :=
       (isClosed_singleton.notMem_iff_infDist_pos (singleton_nonempty a)).mp (hUY hx2)
-    obtain ⟨u, hu, hFu⟩ := DifferentialGeometry.Geometry.Collapse.exists_minimizingDirection_smoothing_derivative_bound
+    obtain ⟨u, hu, hFu⟩ := DifferentialGeometry.Geometry.Comparison.exists_minimizingDirection_smoothing_derivative_bound
       g hEnorm hε.le isClosed_singleton (singleton_nonempty a) hxY
       (hFx.mdifferentiableAt (by simp)) hdiff
     have hφder : mvfderiv (I := I) φ x w = -mvfderiv (I := I) F x w := by

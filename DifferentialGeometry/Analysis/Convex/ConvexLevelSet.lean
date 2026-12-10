@@ -9,7 +9,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -96,4 +96,4 @@ theorem exists_mem_interior_preimage_Ioo_of_convex {C : Set E} (hC : Convex ℝ 
     · push Not at hne
       obtain ⟨w, hw⟩ := hinter
       exact ⟨w, hw, by rw [hne w (interior_subset hw)]; exact ⟨hax, hxb⟩⟩
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Convex

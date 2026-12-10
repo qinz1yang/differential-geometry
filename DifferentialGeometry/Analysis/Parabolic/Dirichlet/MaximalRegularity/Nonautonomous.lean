@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
 public import DifferentialGeometry.Analysis.Parabolic.Semilinear
 
+open DifferentialGeometry.Analysis.Sobolev
+
 @[expose] public section
 
 noncomputable section
@@ -27,9 +29,8 @@ abbrev Nonautonomous.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {g : SmoothRiemannianMetric (Nonautonomous.halfSpaceModel n) M}
 variable {a T : ℝ}
@@ -167,7 +168,7 @@ theorem nonautonomous_forced_timeH1_exists
         =ᵐ[timeMeasure T] u.toFun := by
   obtain ⟨u, ⟨huinit, f, huf, hf, hdom₂, hdom₁, -⟩, -⟩ :=
     exists_semilinear_timeH1_solution (T := T) hT
-      (dirichletHsLaplacian g a)
+      (DirichletHs.dirichletHsLaplacian g a)
       (dirichletHsInclusion (show a ≤ a + 2 by linarith))
       (dirichletHsInclusion (show a ≤ a + 1 by linarith))
       A₂ hA₂ C₂ hC₂ A₁ hA₁ C₁ hC₁
@@ -306,7 +307,7 @@ theorem exists_nonautonomous_solution
       (fun t => dirichletHsInclusion (show a ≤ a + 1 by linarith) (U₁ t))
         =ᵐ[timeMeasure T] u.toFun ∧
       u.deriv =ᵐ[timeMeasure T] fun t =>
-        dirichletHsLaplacian g a (U₂ t) + A₂ t (U₂ t) + A₁ t (U₁ t) + f₀ t := by
+        DirichletHs.dirichletHsLaplacian g a (U₂ t) + A₂ t (U₂ t) + A₁ t (U₁ t) + f₀ t := by
   obtain ⟨u, f, hu, hf, htrace, heq, hfield₂, hfield₁⟩ :=
     nonautonomous_forced_timeH1_exists hT hT1 u₀ A₂ hA₂ C₂ hC₂
       A₁ hA₁ C₁ hC₁ f₀ hsmall
@@ -347,7 +348,7 @@ theorem exists_local_nonautonomous_solution
           (fun t => dirichletHsInclusion (show a ≤ a + 1 by linarith) (U₁ t))
             =ᵐ[timeMeasure T] u.toFun ∧
           u.deriv =ᵐ[timeMeasure T] fun t =>
-            dirichletHsLaplacian g a (U₂ t) + A₂ t (U₂ t) + A₁ t (U₁ t) + f₀ t := by
+            DirichletHs.dirichletHsLaplacian g a (U₂ t) + A₂ t (U₂ t) + A₁ t (U₁ t) + f₀ t := by
   have hcont : ContinuousAt
       (fun t : ℝ => (C₂ : ℝ) * (1 + t) + (C₁ : ℝ) * (2 * Real.sqrt t)) 0 :=
     (continuousAt_const.mul (continuousAt_const.add continuousAt_id)).add

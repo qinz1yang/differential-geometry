@@ -41,10 +41,10 @@ theorem ae_mdifferentiableAt_slice_of_chart_locallyLipschitzOn
     (hψ : ∀ alpha : M, LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)))
     {t : P} (ht : t ∈ S) :
-    ∀ᵐ x ∂DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t),
+    ∀ᵐ x ∂DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t),
       MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => ψ (t, x)) x := by
   apply ae_iff.mpr
-  apply DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_nondiff_null
+  apply DifferentialGeometry.Analysis.Calculus.Rademacher.riemannianVolumeMeasure_nondiff_null
   intro alpha
   exact locallyLipschitzOn_slice (hψ alpha) ht
 

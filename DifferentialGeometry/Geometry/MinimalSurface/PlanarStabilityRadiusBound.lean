@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 
@@ -74,7 +74,7 @@ theorem radius_bound_of_planarStability [FiniteDimensional ℝ E]
     exact Metric.closedBall_subset_ball hρ'1
   have hlam : ContDiffOn ℝ (⊤ : ℕ∞) lam (Metric.ball (0 : ℂ) 1) :=
     contDiffOn_diskConformalFactor g hq
-  obtain ⟨u, μ, hu, hu0, hμ, -, hpde, -⟩ := exists_positive_first_eigenfunction_complex
+  obtain ⟨u, μ, hu, hu0, hμ, -, hpde, -⟩ := Analysis.Elliptic.Euclidean.exists_positive_first_eigenfunction_complex
     Metric.isOpen_ball Metric.isBounded_ball (convex_ball _ _).isPreconnected
     ⟨z₀, hBΩ hz₀B⟩ Metric.isOpen_ball hcl hlam (hlam.mul hVJ)
     (fun z hz => diskConformalFactor_pos g (himm z (hcl hz)))

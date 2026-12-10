@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 local instance targetCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
@@ -186,4 +186,4 @@ theorem edgeFibreAt_embedding (c : Circle) :
     sphereInteriorToCarrier_embedding.comp
       (edgeFibreSphereInterior_embedding c).isEmbedding⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

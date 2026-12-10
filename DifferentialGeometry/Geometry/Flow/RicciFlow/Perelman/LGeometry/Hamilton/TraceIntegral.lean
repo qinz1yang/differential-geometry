@@ -20,7 +20,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 open Filter
 
@@ -33,25 +33,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lKTail
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b : Real) : Real :=
   2 * ∫ s in a..b, ((s - a) / s) ^ 2 * lHamSq S T alpha s
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
     [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lKTail_sq
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (a b : Real) (ha : 0 ≤ a) (hab : a ≤ b) :
     lKTail S T (squareReparametrization gamma) a b =
       ∫ rho in a ^ 2..b ^ 2,
         Real.sqrt rho * (Real.sqrt rho - a) ^ 2 *
-          lHamilton S T rho (gamma rho) (lVelocity (I := I) gamma rho) := by
+          lHamilton S T rho (gamma rho) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma rho) := by
   let k : Real → Real := fun rho ↦
     Real.sqrt rho * (Real.sqrt rho - a) ^ 2 *
-      lHamilton S T rho (gamma rho) (lVelocity (I := I) gamma rho)
+      lHamilton S T rho (gamma rho) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma rho)
   have hsub :=
     intervalIntegral.integral_comp_mul_deriv_of_deriv_nonneg
       (g := k) (f := fun s : Real ↦ s ^ 2)
@@ -78,7 +78,7 @@ theorem lKTail_sq
       simp [lHamSq, k]
     · have hspos : 0 < s := lt_of_le_of_ne hsnonneg (Ne.symm hs0)
       rw [lHamSq_eq S T (squareReparametrization gamma) s
-        (lVelocity (I := I) gamma (s ^ 2))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma (s ^ 2))
         (lVelocity_squareReparametrization_of_pos (I := I) gamma s hspos)]
       simp only [k, Function.comp_apply, squareReparametrization, Real.sqrt_sq hspos.le]
       field_simp [hs0]
@@ -94,7 +94,7 @@ theorem lKTail_sq
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lKTail_tendsto
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
@@ -117,7 +117,7 @@ theorem lKTail_tendsto
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 private theorem lTraceInt_data
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -331,7 +331,7 @@ private theorem lTraceInt_data
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 private theorem lTracePos_data
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {a b : Real}
     (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -554,7 +554,7 @@ private theorem lTracePos_data
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lHamSq_int
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -583,7 +583,7 @@ theorem lHamSq_int
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lTraceInt_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
@@ -616,7 +616,7 @@ theorem lTraceInt_eq
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lTraceInt_pos
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {a b : Real}
     (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)

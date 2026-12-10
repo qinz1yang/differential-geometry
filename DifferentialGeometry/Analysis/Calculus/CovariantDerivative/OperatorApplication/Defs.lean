@@ -2,27 +2,24 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,12 +33,12 @@ def slotExtendIter (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ) :
     ∀ (w : ℕ), SmoothCcTensor g b₀ s₀ → SmoothCcTensor g (b₀ + w) (s₀ + w)
   | 0, C => C
   | (w + 1), C =>
-      slotExtend (I := I) (M := M) g (b₀ + w) (s₀ + w) (slotExtendIter g b₀ s₀ w C)
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (b₀ + w) (s₀ + w) (slotExtendIter g b₀ s₀ w C)
 
 def operatorFieldApplicationLeibnizTower (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ) (C : SmoothCcTensor g b₀ s₀) :
     ∀ (p w : ℕ), SmoothCcTensor g 0 (b₀ + w) → SmoothCcTensor g 0 ((s₀ + w) + p)
   | 0, w => fun W =>
-      ccOperatorFieldComp (I := I) (M := M) g 0 (b₀ + w) (s₀ + w) (slotExtendIter g b₀ s₀ w C) W
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (b₀ + w) (s₀ + w) (slotExtendIter g b₀ s₀ w C) W
   | (p + 1), w => fun W =>
       covGrad (I := I) (M := M) g 0 ((s₀ + w) + p)
           (operatorFieldApplicationLeibnizTower g b₀ s₀ C p w W) -
@@ -54,7 +51,7 @@ def DropTowerNormalForm (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     ∀ W : SmoothCcTensor g 0 (b₀ + w),
       operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W =
         ∑ k ∈ Finset.range (p + 1),
-          ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p) (Ψ k)
+          DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p) (Ψ k)
             (iteratedCovGrad g 0 (b₀ + w) k W)
 
 def dropTowerPsi (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
@@ -71,9 +68,9 @@ def dropTowerPsi (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
               covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p)
                 (dropTowerPsi g b₀ s₀ C p w (k + 1))
             else 0)
-          + (slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
+          + (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
               (dropTowerPsi g b₀ s₀ C p w k) -
-            castCcTensorSourceRank g ((s₀ + w) + (p + 1))
+            DifferentialGeometry.Geometry.Connection.OperatorField.castCcTensorSourceRank g ((s₀ + w) + (p + 1))
               (by omega : (b₀ + (w + 1)) + k = (b₀ + w) + (k + 1))
               (castCcTensorRank g ((b₀ + (w + 1)) + k)
                 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
@@ -89,6 +86,6 @@ def dropKappa (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ) (C : SmoothCcTe
   fun p w => (p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), dropFibreSup (I := I) (M := M) g b₀ s₀ C p w
                k
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication

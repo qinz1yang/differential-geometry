@@ -84,7 +84,7 @@ theorem fundamentalGroupoidMap_comp_representativeRetraction
           inv (J.map (dY.normalizedHom y)) := by simp
       exact (heq_of_eq hmapInv).trans
         (by simpa only [Groupoid.inv_eq_inv] using
-          Groupoid.inv_heq hyObj rfl hyHom)
+          VanKampen.inv_heq hyObj rfl hyHom)
     have hfirst : J.map (dY.normalizedHom x) ≫ J.map g ≍
         dZ.normalizedHom (J.obj x) ≫ J.map g :=
       CategoryTheory.heq_comp hxObj rfl rfl hxHom HEq.rfl
@@ -336,13 +336,13 @@ theorem interToLeft_map_normalizedHom_heq
   by_cases hzA : z.as.1 ∈ A
   · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
     have hzU : J.obj z ∈ {q | q.as ∈ selectedIn A U} := hzA
-    have hmap := Functor.map_heq J (dW.normalizedObj_of_mem hzW) rfl
+    have hmap := VanKampen.map_heq J (dW.normalizedObj_of_mem hzW) rfl
       (dW.normalizedHom_heq_id_of_mem hzW)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dU.normalizedHom_heq_id_of_mem hzU).symm)
   · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
     have hzU : J.obj z ∉ {q | q.as ∈ selectedIn A U} := hzA
-    have hmap := Functor.map_heq J
+    have hmap := VanKampen.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzW]) rfl
       (dW.normalizedHom_heq_hom_of_not_mem hzW)
     have hraw : dU.hom (J.obj z) ≍ J.map (dW.hom z) := by
@@ -351,7 +351,7 @@ theorem interToLeft_map_normalizedHom_heq
             FundamentalGroupoid (↑(U ∩ V))) ≍ dW.hom z := by
         cases hzw
         rfl
-      have hmapraw := Functor.map_heq J (congrArg dW.obj hzw) hzw hhom
+      have hmapraw := VanKampen.map_heq J (congrArg dW.obj hzw) hzw hhom
       simpa [dU, leftRepresentativeChoice, J, hzV'] using hmapraw
     exact hmap.trans (hraw.symm.trans
       (dU.normalizedHom_heq_hom_of_not_mem hzU).symm)
@@ -429,13 +429,13 @@ theorem interToRight_map_normalizedHom_heq
   by_cases hzA : z.as.1 ∈ A
   · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
     have hzV : J.obj z ∈ {q | q.as ∈ selectedIn A V} := hzA
-    have hmap := Functor.map_heq J (dW.normalizedObj_of_mem hzW) rfl
+    have hmap := VanKampen.map_heq J (dW.normalizedObj_of_mem hzW) rfl
       (dW.normalizedHom_heq_id_of_mem hzW)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dV.normalizedHom_heq_id_of_mem hzV).symm)
   · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
     have hzV : J.obj z ∉ {q | q.as ∈ selectedIn A V} := hzA
-    have hmap := Functor.map_heq J
+    have hmap := VanKampen.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzW]) rfl
       (dW.normalizedHom_heq_hom_of_not_mem hzW)
     have hraw : dV.hom (J.obj z) ≍ J.map (dW.hom z) := by
@@ -444,7 +444,7 @@ theorem interToRight_map_normalizedHom_heq
             FundamentalGroupoid (↑(U ∩ V))) ≍ dW.hom z := by
         cases hzw
         rfl
-      have hmapraw := Functor.map_heq J (congrArg dW.obj hzw) hzw hhom
+      have hmapraw := VanKampen.map_heq J (congrArg dW.obj hzw) hzw hhom
       simpa [dV, rightRepresentativeChoice, J, hzU'] using hmapraw
     exact hmap.trans (hraw.symm.trans
       (dV.normalizedHom_heq_hom_of_not_mem hzV).symm)
@@ -515,13 +515,13 @@ theorem leftToAmbient_map_normalizedHom_heq
   by_cases hzA : z.as.1 ∈ A
   · have hzSelU : z ∈ {q | q.as ∈ selectedIn A U} := hzA
     have hzSelX : J.obj z ∈ {q | q.as ∈ A} := hzA
-    have hmap := Functor.map_heq J (dU.normalizedObj_of_mem hzSelU) rfl
+    have hmap := VanKampen.map_heq J (dU.normalizedObj_of_mem hzSelU) rfl
       (dU.normalizedHom_heq_id_of_mem hzSelU)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dX.normalizedHom_heq_id_of_mem hzSelX).symm)
   · have hzSelU : z ∉ {q | q.as ∈ selectedIn A U} := hzA
     have hzSelX : J.obj z ∉ {q | q.as ∈ A} := hzA
-    have hmap := Functor.map_heq J
+    have hmap := VanKampen.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzSelU]) rfl
       (dU.normalizedHom_heq_hom_of_not_mem hzSelU)
     have hraw : dX.hom (J.obj z) ≍ J.map (dU.hom z) := by
@@ -529,7 +529,7 @@ theorem leftToAmbient_map_normalizedHom_heq
           dU.hom z := by
         cases hzu
         rfl
-      have hmapraw := Functor.map_heq J (congrArg dU.obj hzu) hzu hhom
+      have hmapraw := VanKampen.map_heq J (congrArg dU.obj hzu) hzu hhom
       simpa [dX, ambientRepresentativeChoice, J, hzU'] using hmapraw
     exact hmap.trans (hraw.symm.trans
       (dX.normalizedHom_heq_hom_of_not_mem hzSelX).symm)
@@ -647,18 +647,18 @@ theorem rightToAmbient_map_normalizedHom_heq
       have htransport : dV.normalizedHom z ≍ dV.normalizedHom (KWV.obj w) := by
         cases hVz
         rfl
-      exact Functor.map_heq JV
+      exact VanKampen.map_heq JV
         (congrArg dV.normalizedObj hVz.symm) hVz.symm htransport
     have hRight := interToRight_map_normalizedHom_heq A U V hAV dW w
     have hThroughRight : JV.map (dV.normalizedHom (KWV.obj w)) ≍
         JV.map (KWV.map (dW.normalizedHom w)) := by
-      exact Functor.map_heq JV
+      exact VanKampen.map_heq JV
         (interToRight_map_normalizedObj_eq A U V hAV dW w).symm rfl hRight.symm
     have hSquare := Functor.hcongr_hom
       (fundamentalGroupoid_coverSquare_commutes U V) (dW.normalizedHom w)
     have hThroughLeft : JU.map (KWU.map (dW.normalizedHom w)) ≍
         JU.map (dU.normalizedHom (KWU.obj w)) := by
-      exact Functor.map_heq JU
+      exact VanKampen.map_heq JU
         (interToLeft_map_normalizedObj_eq A U V hAU dW w) rfl
         (interToLeft_map_normalizedHom_heq A U V hAU dW w)
     have hAmbient := leftToAmbient_map_normalizedHom_heq
@@ -682,13 +682,13 @@ theorem rightToAmbient_map_normalizedHom_heq
     by_cases hzA : z.as.1 ∈ A
     · have hzSelV : z ∈ {q | q.as ∈ selectedIn A V} := hzA
       have hzSelX : JV.obj z ∈ {q | q.as ∈ A} := hzA
-      have hmap := Functor.map_heq JV (dV.normalizedObj_of_mem hzSelV) rfl
+      have hmap := VanKampen.map_heq JV (dV.normalizedObj_of_mem hzSelV) rfl
         (dV.normalizedHom_heq_id_of_mem hzSelV)
       exact hmap.trans ((heq_of_eq (JV.map_id z)).trans
         (dX.normalizedHom_heq_id_of_mem hzSelX).symm)
     · have hzSelV : z ∉ {q | q.as ∈ selectedIn A V} := hzA
       have hzSelX : JV.obj z ∉ {q | q.as ∈ A} := hzA
-      have hmap := Functor.map_heq JV
+      have hmap := VanKampen.map_heq JV
         (by simp [RepresentativeChoice.normalizedObj, hzSelV]) rfl
         (dV.normalizedHom_heq_hom_of_not_mem hzSelV)
       have hraw : dX.hom (JV.obj z) ≍ JV.map (dV.hom z) := by
@@ -696,7 +696,7 @@ theorem rightToAmbient_map_normalizedHom_heq
             dV.hom z := by
           cases hzv
           rfl
-        have hmapraw := Functor.map_heq JV (congrArg dV.obj hzv) hzv hhom
+        have hmapraw := VanKampen.map_heq JV (congrArg dV.obj hzv) hzv hhom
         simpa [dX, ambientRepresentativeChoice, JV, hzU'', hzV'] using hmapraw
       exact hmap.trans (hraw.symm.trans
         (dX.normalizedHom_heq_hom_of_not_mem hzSelX).symm)

@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def zeroDomains : ZeroDomains zeroW where
   count := 1
@@ -23,8 +23,8 @@ def zeroDomains : ZeroDomains zeroW where
   disjoint i j h := (h (Subsingleton.elim i j)).elim
   ratio i := wholeFunction standardThreeSphere
   near i := ⊤
-  near_interior i x hx := ((NoCuts.interiorDiffeomorph standardThreeSphere).symm x).property
-  ratio_smooth i := (contMDiff_const : ContMDiff (NoCuts.carrier standardThreeSphere).model 𝓘(ℝ, ℝ) ∞ (wholeFunction standardThreeSphere))
+  near_interior i x hx := ((Geometrization.interiorDiffeomorph standardThreeSphere).symm x).property
+  ratio_smooth i := (contMDiff_const : ContMDiff (Geometrization.carrier standardThreeSphere).model 𝓘(ℝ, ℝ) ∞ (wholeFunction standardThreeSphere))
   ratio_regular i := wholeFunction_regular standardThreeSphere
   zero_subset_near i x hx := trivial
   boundary_eq i := by
@@ -42,8 +42,8 @@ def zeroDomains : ZeroDomains zeroW where
   model i := .inr ⟨zeroClosedPiece, rfl⟩
 
 def emptyCusps (Q : ConnectedClosedOrientedManifold.{0} 3) :
-    CuspCores (NoCuts.carrier Q) (BoundaryTori.empty (NoCuts.carrier Q)) where
-  ports := by rw [closedCarrier_boundary_eq_empty, BoundaryTori.empty_image]
+    CuspCores (Geometrization.carrier Q) (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier Q)) where
+  ports := by rw [closedCarrier_boundary_eq_empty, Geometrization.GraphPresentation.BoundaryTori.empty_image]
   piece b := b.elim0
   product b := b.elim0
   external_end b := b.elim0
@@ -121,7 +121,7 @@ def slimPieces : SlimPieces slimW slimZero slimCusps where
   endFn_level e := e.1.2.elim
   endFn_eq e := e.1.2.elim
 
-def emptyEdges (Q : ConnectedClosedOrientedManifold.{0} 3) : EdgeBundle (NoCuts.carrier Q) where
+def emptyEdges (Q : ConnectedClosedOrientedManifold.{0} 3) : EdgeBundle (Geometrization.carrier Q) where
   Base := PEmpty
   baseCharts := ChartedSpace.empty _ _
   baseSmooth := by
@@ -130,7 +130,7 @@ def emptyEdges (Q : ConnectedClosedOrientedManifold.{0} 3) : EdgeBundle (NoCuts.
     exact IsManifold.empty ∞
   source := ⊥
   source_interior := by simp
-  proj := CircleRegion.emptyProj (NoCuts.carrier Q)
+  proj := CircleRegion.emptyProj (Geometrization.carrier Q)
   proj_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   proj_submersion x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   height x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
@@ -151,21 +151,21 @@ def emptyEdges (Q : ConnectedClosedOrientedManifold.{0} 3) : EdgeBundle (NoCuts.
   cbase_domain c := c.elim
 
 def emptyCircles (Q : ConnectedClosedOrientedManifold.{0} 3) :
-    CircleBundle (NoCuts.carrier Q) where
-  Base := (CircleRegion.empty (NoCuts.carrier Q)).Base
-  baseTop := (CircleRegion.empty (NoCuts.carrier Q)).baseTop
-  baseCharts := (CircleRegion.empty (NoCuts.carrier Q)).baseCharts
-  baseSmooth := (CircleRegion.empty (NoCuts.carrier Q)).baseSmooth
-  baseT2 := (CircleRegion.empty (NoCuts.carrier Q)).baseT2
-  domain := (CircleRegion.empty (NoCuts.carrier Q)).domain
-  domain_interior := (CircleRegion.empty (NoCuts.carrier Q)).domain_interior
-  proj := (CircleRegion.empty (NoCuts.carrier Q)).proj
-  proj_smooth := (CircleRegion.empty (NoCuts.carrier Q)).proj_smooth
-  proj_submersion := (CircleRegion.empty (NoCuts.carrier Q)).proj_submersion
-  neighborhood := (CircleRegion.empty (NoCuts.carrier Q)).neighborhood
-  mem_neighborhood := (CircleRegion.empty (NoCuts.carrier Q)).mem_neighborhood
-  trivialization := (CircleRegion.empty (NoCuts.carrier Q)).trivialization
-  projection_trivialization := (CircleRegion.empty (NoCuts.carrier Q)).projection_trivialization
+    CircleBundle (Geometrization.carrier Q) where
+  Base := (CircleRegion.empty (Geometrization.carrier Q)).Base
+  baseTop := (CircleRegion.empty (Geometrization.carrier Q)).baseTop
+  baseCharts := (CircleRegion.empty (Geometrization.carrier Q)).baseCharts
+  baseSmooth := (CircleRegion.empty (Geometrization.carrier Q)).baseSmooth
+  baseT2 := (CircleRegion.empty (Geometrization.carrier Q)).baseT2
+  domain := (CircleRegion.empty (Geometrization.carrier Q)).domain
+  domain_interior := (CircleRegion.empty (Geometrization.carrier Q)).domain_interior
+  proj := (CircleRegion.empty (Geometrization.carrier Q)).proj
+  proj_smooth := (CircleRegion.empty (Geometrization.carrier Q)).proj_smooth
+  proj_submersion := (CircleRegion.empty (Geometrization.carrier Q)).proj_submersion
+  neighborhood := (CircleRegion.empty (Geometrization.carrier Q)).neighborhood
+  mem_neighborhood := (CircleRegion.empty (Geometrization.carrier Q)).mem_neighborhood
+  trivialization := (CircleRegion.empty (Geometrization.carrier Q)).trivialization
+  projection_trivialization := (CircleRegion.empty (Geometrization.carrier Q)).projection_trivialization
   cbase := ∅
   cbase_compact := isCompact_empty
 
@@ -234,7 +234,7 @@ def configurationZero : (b : Bool) → ZeroDomains (configurationW b)
   | true => slimZero
 
 def configurationCusps (b : Bool) : CuspCores (configurationW b)
-    (BoundaryTori.empty (configurationW b)) := emptyCusps (configurationQ b)
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) := emptyCusps (configurationQ b)
 
 def configurationSlim : (b : Bool) → SlimPieces (configurationW b)
     (configurationZero b) (configurationCusps b)
@@ -351,7 +351,7 @@ theorem configurationResidualBoundary_eq_empty (b : Bool) : (configurationSlim b
   exact iUnion_of_empty _
 
 def configurationJunctions (b : Bool) : Junctions (configurationW b)
-    (BoundaryTori.empty (configurationW b)) (configurationZero b) (configurationCusps b)
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) (configurationZero b) (configurationCusps b)
     (configurationSlim b) (configurationEdgeBundle b) (configurationCircleBundle b) where
   cover := by
     refine eq_univ_of_univ_subset fun x hx => mem_iUnion.2
@@ -410,7 +410,7 @@ def configurationTubes (b : Bool) : LabelledCornerTubes (configurationJunctions 
   region_side {e} := e.1.elim
 
 def configurationRows (b : Bool) : Rows (configurationW b)
-    (BoundaryTori.empty (configurationW b)) where
+    (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b)) where
   zero := configurationZero b
   cusp := configurationCusps b
   slim := configurationSlim b
@@ -420,4 +420,4 @@ def configurationRows (b : Bool) : Rows (configurationW b)
   junctions := configurationJunctions b
   labelledTubes := configurationTubes b
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

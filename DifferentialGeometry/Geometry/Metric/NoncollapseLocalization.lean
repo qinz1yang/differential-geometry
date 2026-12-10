@@ -40,7 +40,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Tensor0SBundle
@@ -63,8 +62,8 @@ variable [T2Space M] [SigmaCompactSpace M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isOpen_riemannianBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : Real) :
     IsOpen (riemannianBallOf (I := I) g p r) := by
   let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩

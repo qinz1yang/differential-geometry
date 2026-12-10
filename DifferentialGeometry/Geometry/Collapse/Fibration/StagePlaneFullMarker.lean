@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -19,8 +18,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
@@ -41,7 +40,7 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
 
 end Generic
 
-theorem lift_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ => ℝ²)}
+theorem lift_block_close {κ : Type*} [Fintype κ] {y m : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)}
     {r e R : ℝ} (t : κ) {η : ℝ} {b : WithLp 2 (ℝ × ℝ)} (h : ‖r⁻¹ • y - m‖ < e)
     (hy : y t = WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1)) (hm : m t = blockLift b) :
     ‖(WithLp.toLp 2 ((R / r) • η, R / r) : WithLp 2 (ℝ × ℝ)) - b‖ < e := by
@@ -56,7 +55,7 @@ theorem lift_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ
     DifferentialGeometry.Geometry.Metric.smul_fullBlock] at h1
   exact lt_of_le_of_lt h1 h
 
-theorem embed_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ => ℝ²)}
+theorem embed_block_close {κ : Type*} [Fintype κ] {y m : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)}
     {r e R : ℝ} (t : κ) {η : ℝ} {b : WithLp 2 (ℝ × ℝ)} (h : ‖r⁻¹ • y - m‖ < e)
     (hy : y t = WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1)) (hm : m t = sgpBlockEmbed b) :
     ‖(WithLp.toLp 2 ((R / r) • η, R / r) : WithLp 2 (ℝ × ℝ)) - b‖ < e := by
@@ -86,7 +85,7 @@ theorem EdgeStagePlanes.full_marker
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hηp : |P.edge.coord i.1 p| ≤ 7 * Δ)
     (htp : cgpHeight P.toLocalChartFamily p ≤ 7 * Δ) {x y :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p =
       x)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 1)
@@ -96,8 +95,8 @@ theorem EdgeStagePlanes.full_marker
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hi := (Set.Finite.mem_toFinset _).mp i.2
@@ -197,7 +196,7 @@ theorem EdgeStagePlanes.full_marker
     rw [cgpProjMap_apply_of_mem P.toLocalChartFamily P.zero (a := .inr (.inr (.inl i)))
       (edge_marker_mem_cgpEdgeProjectionTags P.toLocalChartFamily P.zero i), ← hcutq]
     rfl
-  have hmt : (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
+  have hmt : (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²))) ∘ egpModelGraph P.toLocalChartFamily P.zero a.1
       (A.sgn a) (A.trans a)) (P.edge.coord a.1 q) (.inr (.inr (.inl i))) =
       blockLift (scaledModelBlock Δ (ρ i.1 / ρ a.1)
@@ -220,7 +219,7 @@ theorem FirstStagePlanes.pre_plateau
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖cgpCircleCoord P.toLocalChartFamily i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p =
       x)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 0)
@@ -307,7 +306,7 @@ theorem FirstStagePlanes.full_marker
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖cgpCircleCoord P.toLocalChartFamily i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p =
       x)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 0)
@@ -317,8 +316,8 @@ theorem FirstStagePlanes.full_marker
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hri := hρ i.1
   have hmemt : ∀ t : GlobalBlockIndex P.toLocalChartFamily P.zero,
       t ∈ gafStageTags P.toLocalChartFamily P.zero 0 := fun t => Finset.mem_univ t
@@ -348,7 +347,7 @@ theorem FirstStagePlanes.full_marker
     exact ((contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
   change blockMarkerCLM _ (fderiv ℝ (A.prune a ∘ A.model a) (A.coord a q) h) = 0
   rw [fderiv_comp _ (A.prune a).differentiableAt hdiff, (A.prune a).fderiv,
-    ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, blockRestrict_apply]
+    ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with hkeep
   swap
   · rfl
@@ -365,12 +364,12 @@ theorem FirstStagePlanes.full_marker
     change A.prune a (A.model a (A.coord a q)) (.inl i) = _
     have hkeep' : (.inl i : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈
         firstKeepTags P.toLocalChartFamily P.zero (ρ a.1) := hkeep
-    rw [A.prune_eq a, blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
+    rw [A.prune_eq a, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
     change tcpModelComponent P.toLocalChartFamily P.zero a.1
       (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
       (A.Ac a) (A.cc a) (A.scalarLinearCoefficient a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
     simp only [tcpModelComponent, hia, hlist, ite_true, ite_false]
-  have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
+  have hcl := DifferentialGeometry.Geometry.Metric.norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
   exact scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
@@ -383,7 +382,7 @@ theorem SlimStagePlanes.pre_plateau
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hηp : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 * (10 ^ 5 * Δ))
-    {x y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) p =
       x)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 2)
@@ -488,7 +487,7 @@ theorem SlimStagePlanes.full_marker
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hηp : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 * (10 ^ 5 * Δ))
-    {x y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) p =
       x)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 2)
@@ -498,8 +497,8 @@ theorem SlimStagePlanes.full_marker
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
@@ -537,7 +536,7 @@ theorem SlimStagePlanes.full_marker
     rw [cgpProjMap_apply_of_mem P.toLocalChartFamily P.zero (a := .inr (.inl i))
       (slim_marker_mem_cgpSlimProjectionTags P.toLocalChartFamily P.zero i), ← hcutq]
     rfl
-  have hmt : (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
+  have hmt : (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²))) ∘ sgpFullGraph P.toLocalChartFamily P.zero a (A.sgn a) (A.trans a) (A.zsgn a)
       (A.ztrans a)) ((P.slim.centre a.1 ((Set.Finite.mem_toFinset _).mp a.2)).coord q)
       (.inr (.inl i)) =

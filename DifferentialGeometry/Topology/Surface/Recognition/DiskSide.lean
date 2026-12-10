@@ -13,7 +13,6 @@ open Set Function
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 theorem isConnected_cellInteriorSet (n : ℕ) :
     IsConnected {x : ClosedCell n | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1} := by

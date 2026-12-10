@@ -12,10 +12,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Hs
+namespace DifferentialGeometry.Analysis.Sobolev.DirichletHs
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,8 +27,8 @@ abbrev EnergyDuality.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 def dirichletHsOneEquivH1Compl
     (g : SmoothRiemannianMetric (EnergyDuality.halfSpaceModel n) M) :
@@ -424,7 +424,7 @@ theorem dirichletHsNegOneEquivH1Dual_inclusion_zero_apply_smooth
   change smoothToLpDirichlet g φ x = φ.toFun x at hx
   rw [Real.inner_apply, hx, mul_comm]
 
-end Hs
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.DirichletHs

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration.L2
 
 open MeasureTheory
 
@@ -45,7 +45,7 @@ theorem integral_rpow_le_of_two_anchor_bounds
   have key : ∫ x, F x ^ (1 / θ) ∂μ ≤
       KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
         R ^ (2 : ℝ) := by
-    have h1 := lyapunov_pow_le (μ := μ) F (Filter.Eventually.of_forall hF) hpA hpB
+    have h1 := Tensor.lyapunov_pow_le (μ := μ) F (Filter.Eventually.of_forall hF) hpA hpB
       hlam0 hlam1 hmix hIA hIB
     have h2 : (∫ x, F x ^ pA ∂μ) ^ lam * (∫ x, F x ^ pB ∂μ) ^ (1 - lam) ≤
         (KA ^ pA * R ^ (2 : ℝ)) ^ lam *
@@ -117,6 +117,6 @@ theorem integral_rpow_le_of_two_anchor_bounds
     _ = KA * KB ^ (2 : ℝ) * Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by ring
 
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration.L2
 
 end

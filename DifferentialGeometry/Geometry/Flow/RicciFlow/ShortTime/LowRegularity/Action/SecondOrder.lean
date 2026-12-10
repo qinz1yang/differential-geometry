@@ -8,14 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
@@ -23,10 +23,8 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,30 +35,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def secondOrderActionCore
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
+    (g : SmoothRiemannianMetric I M) (A : Remainder.LowerScaleActionCoefficients g)
     (σ : ℝ) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ where
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ where
   toFun := fun W =>
-    ccTensorToHs (I := I) (M := M) g 2 σ
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 σ
       (A.secondOrderAction (I := I) (M := M) W)
   map_add' := fun W V => by
-    simp only [LowerScaleActionCoefficients.secondOrderAction, iteratedCovGrad_add,
-      operatorFieldApplication_add_right, ccTensorToHs_add]
+    simp only [Remainder.LowerScaleActionCoefficients.secondOrderAction, iteratedCovGrad_add,
+      OperatorField.Basic.Spectral.operatorFieldApplication_add_right, TensorHilbert.CovariantJet.ccTensorToHs_add]
   map_smul' := fun c W => by
-    simp only [RingHom.id_apply, LowerScaleActionCoefficients.secondOrderAction,
-      iteratedCovGrad_smul, operatorFieldApplication_smul_right, ccTensorToHs_smul]
+    simp only [RingHom.id_apply, Remainder.LowerScaleActionCoefficients.secondOrderAction,
+      iteratedCovGrad_smul, OperatorField.Basic.Spectral.operatorFieldApplication_smul_right, TensorHilbert.CovariantJet.ccTensorToHs_smul]
 
-noncomputable def LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder
+noncomputable def Remainder.LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder
     {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g) :
-    TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) :=
   secondCovariantDerivativeApplication (I := I) (M := M) g 2 2 A.secondOrderCoefficient
 
-noncomputable def LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder
+noncomputable def Remainder.LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder
     {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g) :
-    TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (1 : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ) :=
   (secondOrderActionCore (I := I) (M := M) g A (1 : ℝ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
 
@@ -69,7 +67,7 @@ theorem secondOrderAction_sobolev_extension_bounds
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (A : LowerScaleActionCoefficients g) (B : ℝ), 0 ≤ B →
+      ∀ (A : Remainder.LowerScaleActionCoefficients g) (B : ℝ), 0 ≤ B →
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g 4 2 x
               (A.secondOrderCoefficient.toSection x) ≤ B ^ 2) →
@@ -78,19 +76,19 @@ theorem secondOrderAction_sobolev_extension_bounds
         ‖A.secondOrderActionThirdToFirstOrder (I := I) (M := M)‖ ≤ C * B ∧
         (∀ W : SmoothCcTensor g 0 2,
           A.secondOrderActionFourthToSecondOrder (I := I) (M := M)
-              (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
               (A.secondOrderAction (I := I) (M := M) W)) ∧
         (∀ W : SmoothCcTensor g 0 2,
           A.secondOrderActionThirdToFirstOrder (I := I) (M := M)
-              (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
               (A.secondOrderAction (I := I) (M := M) W)) ∧
-        (tensorHsInclusion (I := I) (M := M) (g := g)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
             (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
               (A.secondOrderActionFourthToSecondOrder (I := I) (M := M)) =
           (A.secondOrderActionThirdToFirstOrder (I := I) (M := M)).comp
-            (tensorHsInclusion (I := I) (M := M) (g := g)
+            (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
               (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num)) := by
   obtain ⟨Ch, hCh, hhigh⟩ :=
     secondCovariantDerivativeApplication_norm (I := I) (M := M) hDim g 2 2
@@ -109,33 +107,33 @@ theorem secondOrderAction_sobolev_extension_bounds
       ∀ W : SmoothCcTensor g 0 2,
         ‖secondOrderActionCore (I := I) (M := M) g A (1 : ℝ) W‖ ≤
           (Cl * B) *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ := by
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ := by
     intro W
-    change ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
-      (operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
-        (iteratedCovGrad (I := I) g 0 2 2 W))‖ ≤ _
+    change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W))‖ ≤ _
     simpa only [covariantJetNormSq, Nat.reduceAdd] using
       hlow A.secondOrderCoefficient W B hB hsup hjet
   have hHiNorm :
       ‖A.secondOrderActionFourthToSecondOrder (I := I) (M := M)‖ ≤ Ch * B := by
-    simpa only [LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, covariantJetNormSq] using
+    simpa only [Remainder.LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, covariantJetNormSq] using
       hhigh A.secondOrderCoefficient B hB hjet
   have hLoNorm :
       ‖A.secondOrderActionThirdToFirstOrder (I := I) (M := M)‖ ≤ Cl * B := by
-    unfold LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder
+    unfold Remainder.LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder
     exact LinearMap.opNorm_extendOfNorm_le
       hdense3 (mul_nonneg hCl hB) hlowMap
   have hHiCore (W : SmoothCcTensor g 0 2) :
       A.secondOrderActionFourthToSecondOrder (I := I) (M := M)
-          (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
-        ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (A.secondOrderAction (I := I) (M := M) W) := by
-    simpa only [LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, LowerScaleActionCoefficients.secondOrderAction] using
+    simpa only [Remainder.LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, Remainder.LowerScaleActionCoefficients.secondOrderAction] using
       secondCovariantDerivativeApplication_ccTensorToHs (I := I) (M := M) hDim g 2 2 A.secondOrderCoefficient W
   have hLoCore (W : SmoothCcTensor g 0 2) :
       A.secondOrderActionThirdToFirstOrder (I := I) (M := M)
-          (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-        ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
           (A.secondOrderAction (I := I) (M := M) W) := by
     change
       ((secondOrderActionCore (I := I) (M := M) g A (1 : ℝ)).extendOfNorm
@@ -156,12 +154,12 @@ theorem secondOrderAction_sobolev_extension_bounds
         (le_add_of_nonneg_left hCh) hB)
   refine ⟨hHiNorm', hLoNorm', hHiCore, hLoCore, ?_⟩
   let L :=
-    (tensorHsInclusion (I := I) (M := M) (g := g)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
       (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
         (A.secondOrderActionFourthToSecondOrder (I := I) (M := M))
   let R :=
     (A.secondOrderActionThirdToFirstOrder (I := I) (M := M)).comp
-      (tensorHsInclusion (I := I) (M := M) (g := g)
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num))
   have hfun : (L : _ → _) = R :=
     hdense4.equalizer L.continuous R.continuous (by
@@ -170,24 +168,24 @@ theorem secondOrderAction_sobolev_extension_bounds
         ContinuousLinearMap.comp_apply]
       rw [hHiCore]
       have hin :
-          tensorHsInclusion (I := I) (M := M) (g := g)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
               (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num)
-              (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W := by
-        apply TensorHs.ext
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W := by
+        apply Tensor.SobolevScale.TensorHs.ext
         funext i
-        simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+        simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
       rw [hin, hLoCore]
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       funext i
-      simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff])
+      simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff])
   apply ContinuousLinearMap.ext
   intro W
   exact congrFun hfun W
 
 private noncomputable def secondOrderCoefficientDifference
     {g : SmoothRiemannianMetric I M}
-    (A B : LowerScaleActionCoefficients g) : LowerScaleActionCoefficients g where
+    (A B : Remainder.LowerScaleActionCoefficients g) : Remainder.LowerScaleActionCoefficients g where
   zeroOrderCoefficient := 0
   firstOrderCoefficient := 0
   secondOrderCoefficient := A.secondOrderCoefficient - B.secondOrderCoefficient
@@ -195,27 +193,27 @@ private noncomputable def secondOrderCoefficientDifference
 omit [BoundarylessManifold I M] in
 theorem secondOrderActionFourthToSecondOrder_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
+    (g : SmoothRiemannianMetric I M) (A : Remainder.LowerScaleActionCoefficients g)
     (W : SmoothCcTensor g 0 2) :
     A.secondOrderActionFourthToSecondOrder (I := I) (M := M)
-        (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (A.secondOrderAction (I := I) (M := M) W) := by
-  simpa only [LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, LowerScaleActionCoefficients.secondOrderAction] using
+  simpa only [Remainder.LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, Remainder.LowerScaleActionCoefficients.secondOrderAction] using
     secondCovariantDerivativeApplication_ccTensorToHs (I := I) (M := M) hDim g 2 2 A.secondOrderCoefficient W
 
 omit [BoundarylessManifold I M] in
 theorem secondOrderActionThirdToFirstOrder_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
+    (g : SmoothRiemannianMetric I M) (A : Remainder.LowerScaleActionCoefficients g)
     (W : SmoothCcTensor g 0 2) :
     A.secondOrderActionThirdToFirstOrder (I := I) (M := M)
-        (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
         (A.secondOrderAction (I := I) (M := M) W) := by
   obtain ⟨C, hC, hpair⟩ := secondOrderAction_sobolev_extension_bounds (I := I) (M := M) hDim g
   obtain ⟨K, hK, hpoint⟩ :=
-    exists_bound_riemannianFiberNormSq_smoothCcTensor
+    Analysis.Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g 4 2 A.secondOrderCoefficient
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2 A.secondOrderCoefficient
   let B : ℝ := Real.sqrt (K + J)
@@ -240,20 +238,20 @@ theorem secondOrderActionThirdToFirstOrder_ccTensorToHs
 omit [BoundarylessManifold I M] in
 theorem secondOrderAction_sobolev_extensions_commute
     (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g) :
-    (tensorHsInclusion (I := I) (M := M) (g := g)
+    (g : SmoothRiemannianMetric I M) (A : Remainder.LowerScaleActionCoefficients g) :
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
           (A.secondOrderActionFourthToSecondOrder (I := I) (M := M)) =
       (A.secondOrderActionThirdToFirstOrder (I := I) (M := M)).comp
-        (tensorHsInclusion (I := I) (M := M) (g := g)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
           (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num)) := by
   let L :=
-    (tensorHsInclusion (I := I) (M := M) (g := g)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
       (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
         (A.secondOrderActionFourthToSecondOrder (I := I) (M := M))
   let R :=
     (A.secondOrderActionThirdToFirstOrder (I := I) (M := M)).comp
-      (tensorHsInclusion (I := I) (M := M) (g := g)
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num))
   have hdense4 : DenseRange
       (ccToHsLin (I := I) (M := M) g 2 (4 : ℝ)) :=
@@ -265,17 +263,17 @@ theorem secondOrderAction_sobolev_extensions_commute
         ContinuousLinearMap.comp_apply]
       rw [secondOrderActionFourthToSecondOrder_ccTensorToHs (I := I) (M := M) hDim g A]
       have hin :
-          tensorHsInclusion (I := I) (M := M) (g := g)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
               (r := 0) (s := 2) (show (3 : ℝ) ≤ 4 by norm_num)
-              (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W := by
-        apply TensorHs.ext
+              (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) W) =
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W := by
+        apply Tensor.SobolevScale.TensorHs.ext
         funext i
-        simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+        simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
       rw [hin, secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g A]
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       funext i
-      simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff])
+      simp only [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff])
   apply ContinuousLinearMap.ext
   intro W
   exact congrFun hfun W
@@ -285,7 +283,7 @@ theorem secondOrderAction_sobolev_extension_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (A B : LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
+      ∀ (A B : Remainder.LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g 4 2 x
               ((A.secondOrderCoefficient - B.secondOrderCoefficient).toSection x) ≤ R ^ 2) →
@@ -297,7 +295,7 @@ theorem secondOrderAction_sobolev_extension_difference_bound
   obtain ⟨C, hC, hpair⟩ := secondOrderAction_sobolev_extension_bounds (I := I) (M := M) hDim g
   refine ⟨C, hC, ?_⟩
   intro A B R hR hpoint hjet
-  let D : LowerScaleActionCoefficients g := secondOrderCoefficientDifference A B
+  let D : Remainder.LowerScaleActionCoefficients g := secondOrderCoefficientDifference A B
   have hDpoint : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x
           (D.secondOrderCoefficient.toSection x) ≤ R ^ 2 := by
@@ -328,13 +326,13 @@ theorem secondOrderAction_sobolev_extension_difference_bound
         rw [hDhiCore,
           secondOrderActionFourthToSecondOrder_ccTensorToHs (I := I) (M := M) hDim g A W,
           secondOrderActionFourthToSecondOrder_ccTensorToHs (I := I) (M := M) hDim g B W]
-        simp only [D, secondOrderCoefficientDifference, LowerScaleActionCoefficients.secondOrderAction, operatorFieldApplication_sub_left]
+        simp only [D, secondOrderCoefficientDifference, Remainder.LowerScaleActionCoefficients.secondOrderAction, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left]
         simpa only [ccToHsLin_apply] using
           map_sub (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
-            (operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
-              (iteratedCovGrad (I := I) g 0 2 2 W))
-            (operatorFieldApply (I := I) (M := M) g 4 2 B.secondOrderCoefficient
-              (iteratedCovGrad (I := I) g 0 2 2 W)))
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
+              (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W))
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 B.secondOrderCoefficient
+              (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W)))
     apply ContinuousLinearMap.ext
     intro W
     exact congrFun hfun W
@@ -353,13 +351,13 @@ theorem secondOrderAction_sobolev_extension_difference_bound
         rw [hDloCore,
           secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g A W,
           secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g B W]
-        simp only [D, secondOrderCoefficientDifference, LowerScaleActionCoefficients.secondOrderAction, operatorFieldApplication_sub_left]
+        simp only [D, secondOrderCoefficientDifference, Remainder.LowerScaleActionCoefficients.secondOrderAction, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left]
         simpa only [ccToHsLin_apply] using
           map_sub (ccToHsLin (I := I) (M := M) g 2 (1 : ℝ))
-            (operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
-              (iteratedCovGrad (I := I) g 0 2 2 W))
-            (operatorFieldApply (I := I) (M := M) g 4 2 B.secondOrderCoefficient
-              (iteratedCovGrad (I := I) g 0 2 2 W)))
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
+              (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W))
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 B.secondOrderCoefficient
+              (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 W)))
     apply ContinuousLinearMap.ext
     intro W
     exact congrFun hfun W
@@ -367,8 +365,8 @@ theorem secondOrderAction_sobolev_extension_difference_bound
   · rwa [← hHi]
   · rwa [← hLo]
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
 end

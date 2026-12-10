@@ -11,9 +11,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+   DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -22,16 +21,16 @@ universe u
 
 variable {δ : ℝ → ℝ}
 
-theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hbirth : ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (Cb bH TH θH εH : ℝ), 0 < Cb ∧ 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -50,7 +49,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -59,7 +58,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -82,7 +81,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -92,13 +91,13 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
             ((records j hj).static b).neck.scale ≤ Cb / ρ ^ 2)
     :
     ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -117,7 +116,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -126,7 +125,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -149,7 +148,7 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube_forty {P : OrientedThreeStage.
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ / 40) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ / 40)) →

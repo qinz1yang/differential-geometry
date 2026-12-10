@@ -30,10 +30,10 @@ noncomputable section
 open Set Function Topology Bundle Manifold MeasureTheory Bornology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Metric
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -55,23 +55,23 @@ local instance instNormedSpaceInduced2 : NormedSpace ℝ (E →L[ℝ] E →L[ℝ
 private local instance (x : M) : ContinuousAdd (TangentSpace I x →L[ℝ] ℝ) :=
   (ContinuousLinearMap.isTopologicalAddGroup (𝕜₁ := ℝ) (𝕜₂ := ℝ)).toContinuousAdd
 
-private def Phi (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I] :
+private def Phi (I : ModelWithCorners ℝ E H) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] :
     hI.boundaryE → E :=
   (I : H → E) ∘ hI.inclH ∘ hI.boundaryI.symm
 
 omit [FiniteDimensional ℝ E] in
-private lemma Phi_eq (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I] :
+private lemma Phi_eq (I : ModelWithCorners ℝ E H) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] :
     Phi I = (I : H → E) ∘ hI.inclH ∘ hI.boundaryI.symm := rfl
 
 omit [FiniteDimensional ℝ E] in
 private lemma Phi_contDiff (I : ModelWithCorners ℝ E H)
-    [hI : HasSmoothBoundary E H I] :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] :
     ContDiff ℝ ∞ (Phi I) :=
   hI.I_inclH_boundaryI_symm_contDiff
 
 omit [FiniteDimensional ℝ E] in
 private lemma projE_comp_Phi (I : ModelWithCorners ℝ E H)
-    [hI : HasSmoothBoundary E H I] :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] :
     hI.projE ∘ Phi I = id := by
   funext e
   have h1 : hI.projE (I (hI.inclH (hI.boundaryI.symm e)))
@@ -88,28 +88,28 @@ private lemma projE_comp_Phi (I : ModelWithCorners ℝ E H)
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusion_contMDiff
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M] :
-    ContMDiff hI.boundaryI I ∞ (boundaryInclusion I M) := by
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M] :
+    ContMDiff hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) := by
   refine contMDiff_of_locally_contMDiffOn ?_
   intro x
   by_cases hN : Nonempty hI.boundaryH
   · have := hN
-    refine ⟨BoundaryManifold.boundaryChartSource (I := I) x,
-      BoundaryManifold.isOpen_boundaryChartSource (I := I) x,
-      BoundaryManifold.mem_boundaryChartSource_self (I := I) x, ?_⟩
-    have h_chart_eq : chartAt hI.boundaryH x = BoundaryManifold.boundaryChart (I := I) x := by
-      change BoundaryManifold.defaultBoundaryChart (I := I) x =
-        BoundaryManifold.boundaryChart (I := I) x
-      exact BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := I) x
-    have hs : BoundaryManifold.boundaryChartSource (I := I) x ⊆
+    refine ⟨DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChartSource (I := I) x,
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isOpen_boundaryChartSource (I := I) x,
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.mem_boundaryChartSource_self (I := I) x, ?_⟩
+    have h_chart_eq : chartAt hI.boundaryH x = DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x := by
+      change DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.defaultBoundaryChart (I := I) x =
+        DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x
+      exact DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := I) x
+    have hs : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChartSource (I := I) x ⊆
         (chartAt hI.boundaryH x).source := by
       intro y hy
       rw [h_chart_eq]
-      change y ∈ BoundaryManifold.boundaryChartSource (I := I) x
+      change y ∈ DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChartSource (I := I) x
       exact hy
-    have h2s : MapsTo (boundaryInclusion I M)
-        (BoundaryManifold.boundaryChartSource (I := I) x)
-        (chartAt H ((boundaryInclusion I M x : M))).source := by
+    have h2s : MapsTo (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+        (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChartSource (I := I) x)
+        (chartAt H ((DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M x : M))).source := by
       intro y hy
       change (y : M) ∈ (chartAt H (x : M)).source at hy
       change (y : M) ∈ (chartAt H ((x : M))).source
@@ -121,27 +121,27 @@ theorem boundaryInclusion_contMDiff
     intro e he
     rcases he with ⟨y, hy_source, hy_eq⟩
     change (y : M) ∈ (chartAt H (x : M)).source at hy_source
-    change (extChartAt I (boundaryInclusion I M x) ∘ boundaryInclusion I M ∘
+    change (extChartAt I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M x) ∘ DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M ∘
       (extChartAt hI.boundaryI x).symm) e = Phi I e
     simp only [Function.comp_apply]
     have h_e_eq :
-        e = hI.boundaryI (BoundaryManifold.boundaryChart (I := I) x y) := by
+        e = hI.boundaryI (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x y) := by
       rw [← hy_eq]
       change hI.boundaryI (chartAt hI.boundaryH x y) =
-        hI.boundaryI (BoundaryManifold.boundaryChart (I := I) x y)
+        hI.boundaryI (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x y)
       rw [h_chart_eq]
     have h_y_in_source :
-        y ∈ (BoundaryManifold.boundaryChart (I := I) x).source := hy_source
+        y ∈ (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x).source := hy_source
     have h_inv : (extChartAt hI.boundaryI x).symm e = y := by
       rw [h_e_eq]
       change (chartAt hI.boundaryH x).symm
           (hI.boundaryI.symm (hI.boundaryI
-            (BoundaryManifold.boundaryChart (I := I) x y))) = y
+            (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x y))) = y
       rw [hI.boundaryI.left_inv]
       rw [h_chart_eq]
-      exact (BoundaryManifold.boundaryChart (I := I) x).left_inv h_y_in_source
+      exact (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x).left_inv h_y_in_source
     rw [h_inv]
-    have hinclH := BoundaryManifold.inclH_boundaryChart_apply
+    have hinclH := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.inclH_boundaryChart_apply
       (I := I) x y hy_source
     change I (chartAt H (x : M) (y : M)) = Phi I e
     rw [h_e_eq, Phi_eq]
@@ -149,11 +149,11 @@ theorem boundaryInclusion_contMDiff
     rw [hI.boundaryI.left_inv]
     rw [hinclH]
   · have : IsEmpty hI.boundaryH := not_nonempty_iff.mp hN
-    have : IsEmpty (BoundaryManifold I M) :=
-      BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false x).elim
 
-variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 local instance instNormedAddCommGroupInduced2 : NormedAddCommGroup (hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -167,23 +167,23 @@ local instance instNormedAddCommGroupInduced3 : NormedAddCommGroup (hI.boundaryE
 local instance instNormedSpaceInduced4 : NormedSpace ℝ (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance (x : BoundaryManifold I M) :
+private local instance (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContinuousAdd (TangentSpace hI.boundaryI x →L[ℝ] ℝ) :=
   (ContinuousLinearMap.isTopologicalAddGroup (𝕜₁ := ℝ) (𝕜₂ := ℝ)).toContinuousAdd
 
-noncomputable def boundaryInclusionMfderiv (x : BoundaryManifold I M) :
+noncomputable def boundaryInclusionMfderiv (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace hI.boundaryI x →L[ℝ] TangentSpace I (x : M) :=
-  mfderiv hI.boundaryI I (boundaryInclusion I M) x
+  mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x
 
 noncomputable def boundaryInclusionModelMfderiv
-    (x : BoundaryManifold I M) : hI.boundaryE →L[ℝ] E :=
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : hI.boundaryE →L[ℝ] E :=
   (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x).arrowCongr
     (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M))
     (boundaryInclusionMfderiv x)
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma boundaryInclusionModelMfderiv_apply
-    (x : BoundaryManifold I M) (v : hI.boundaryE) :
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (v : hI.boundaryE) :
     boundaryInclusionModelMfderiv x v =
       tangentSpaceModelContinuousLinearEquiv (I := I) (x : M)
         (boundaryInclusionMfderiv x
@@ -191,19 +191,19 @@ omit [FiniteDimensional ℝ E] in
   rfl
 
 omit [FiniteDimensional ℝ E] in
-@[simp] lemma dincl_eq (x : BoundaryManifold I M) :
+@[simp] lemma dincl_eq (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     (boundaryInclusionMfderiv x :
       TangentSpace hI.boundaryI x →L[ℝ] TangentSpace I (x : M)) =
-      mfderiv hI.boundaryI I (boundaryInclusion I M) x := rfl
+      mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x := rfl
 
 omit [FiniteDimensional ℝ E] in
-private lemma boundaryInclusion_mdifferentiableAt (x : BoundaryManifold I M) :
-    MDifferentiableAt hI.boundaryI I (boundaryInclusion I M) x :=
+private lemma boundaryInclusion_mdifferentiableAt (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
+    MDifferentiableAt hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x :=
   (boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
 
 omit [FiniteDimensional ℝ E] in
-theorem boundaryInclusionMfderiv_model_eq_fderiv (x : BoundaryManifold I M) :
+theorem boundaryInclusionMfderiv_model_eq_fderiv (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x).arrowCongr
         (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M))
         (boundaryInclusionMfderiv x) =
@@ -216,33 +216,33 @@ theorem boundaryInclusionMfderiv_model_eq_fderiv (x : BoundaryManifold I M) :
   rw [(boundaryInclusion_mdifferentiableAt (I := I) (M := M) x).mfderiv]
   have h_range : Set.range hI.boundaryI = Set.univ := hI.boundaryI.range_eq_univ
   rw [h_range, fderivWithin_univ]
-  have h_chart_eq : chartAt hI.boundaryH x = BoundaryManifold.boundaryChart (I := I) x := by
-    change BoundaryManifold.defaultBoundaryChart (I := I) x =
-      BoundaryManifold.boundaryChart (I := I) x
-    exact BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := I) x
-  have h_eq : (writtenInExtChartAt hI.boundaryI I x (boundaryInclusion I M))
+  have h_chart_eq : chartAt hI.boundaryH x = DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x := by
+    change DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.defaultBoundaryChart (I := I) x =
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChart (I := I) x
+    exact DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := I) x
+  have h_eq : (writtenInExtChartAt hI.boundaryI I x (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M))
       =ᶠ[𝓝 (extChartAt hI.boundaryI x x)] Phi I := by
     have h_target_mem : (extChartAt hI.boundaryI x).target ∈
         𝓝 (extChartAt hI.boundaryI x x) :=
-      extChartAt_target_mem_nhds (I := hI.boundaryI) (M := BoundaryManifold I M) x
+      extChartAt_target_mem_nhds (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) x
     filter_upwards [h_target_mem] with e he
     have he_target_chart : hI.boundaryI.symm e ∈ (chartAt hI.boundaryH x).target := by
       rw [extChartAt_target] at he
       exact he.1
     rw [h_chart_eq] at he_target_chart
     have h_extChart_symm_val :
-        (((extChartAt hI.boundaryI x).symm e : BoundaryManifold I M) : M) =
+        (((extChartAt hI.boundaryI x).symm e : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : M) =
           (chartAt H (x : M)).symm (hI.inclH (hI.boundaryI.symm e)) := by
       change (((chartAt hI.boundaryH x).symm (hI.boundaryI.symm e) :
-          BoundaryManifold I M) : M) = _
+          DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : M) = _
       rw [h_chart_eq]
-      exact BoundaryManifold.boundaryChartInvFun_val_of_mem_target
+      exact DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.boundaryChartInvFun_val_of_mem_target
         (I := I) x he_target_chart
-    change writtenInExtChartAt hI.boundaryI I x (boundaryInclusion I M) e = Phi I e
+    change writtenInExtChartAt hI.boundaryI I x (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) e = Phi I e
     unfold writtenInExtChartAt
     simp only [Function.comp_apply]
-    change extChartAt I (boundaryInclusion I M x)
-        (((extChartAt hI.boundaryI x).symm e : BoundaryManifold I M) : M) = Phi I e
+    change extChartAt I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M x)
+        (((extChartAt hI.boundaryI x).symm e : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : M) = Phi I e
     rw [h_extChart_symm_val]
     change I (chartAt H (x : M) ((chartAt H (x : M)).symm
       (hI.inclH (hI.boundaryI.symm e)))) = Phi I e
@@ -278,7 +278,7 @@ private lemma fderiv_Phi_injective (e : hI.boundaryE) :
   simpa using h_apply
 
 omit [FiniteDimensional ℝ E] in
-lemma dincl_injective (x : BoundaryManifold I M) :
+lemma dincl_injective (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     Function.Injective (boundaryInclusionMfderiv x) := by
   by_cases hN : Nonempty hI.boundaryH
   · have := hN
@@ -298,29 +298,29 @@ lemma dincl_injective (x : BoundaryManifold I M) :
         (boundaryInclusionMfderiv x w)
     exact congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M)) hvw
   · have : IsEmpty hI.boundaryH := not_nonempty_iff.mp hN
-    have : IsEmpty (BoundaryManifold I M) :=
-      BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false x).elim
 
 
 omit [FiniteDimensional ℝ E] hI in
 @[simp] private lemma ambientMetricInnerModel_apply
     (g : SmoothRiemannianMetric I M) (x : M) (v w : E) :
-    DifferentialGeometry.TensorMetric.modelInnerAt g x v w =
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt g x v w =
       g.inner x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm w) := by
   rfl
 
 noncomputable def inducedMetricInnerModel
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ :=
-  (DifferentialGeometry.TensorMetric.modelInnerAt g (x : M)).bilinearComp
+  (DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt g (x : M)).bilinearComp
     (boundaryInclusionModelMfderiv x) (boundaryInclusionModelMfderiv x)
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma inducedMetricInnerModel_apply_ambient
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v w : hI.boundaryE) :
     inducedMetricInnerModel g x v w =
       g.inner (x : M)
@@ -335,7 +335,7 @@ omit [FiniteDimensional ℝ E] in
     (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M)).symm_apply_apply]
 
 noncomputable def inducedMetricInner
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace hI.boundaryI x →L[ℝ] TangentSpace hI.boundaryI x →L[ℝ] ℝ :=
   let e := tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x
   (e.arrowCongr (e.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ))).symm
@@ -343,7 +343,7 @@ noncomputable def inducedMetricInner
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma inducedMetricInner_apply
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v w : TangentSpace hI.boundaryI x) :
     inducedMetricInner g x v w = g.inner (x : M) (boundaryInclusionMfderiv x v)
       (boundaryInclusionMfderiv x w) := by
@@ -357,7 +357,7 @@ omit [FiniteDimensional ℝ E] in
 
 omit [FiniteDimensional ℝ E] in
 private lemma inducedMetricInnerModel_apply
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v w : hI.boundaryE) :
     inducedMetricInnerModel g x v w =
       inducedMetricInner g x
@@ -368,7 +368,7 @@ private lemma inducedMetricInnerModel_apply
 
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetricInner_symm
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v w : TangentSpace hI.boundaryI x) :
     inducedMetricInner g x v w = inducedMetricInner g x w v := by
   rw [inducedMetricInner_apply, inducedMetricInner_apply]
@@ -376,7 +376,7 @@ lemma inducedMetricInner_symm
 
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetricInner_pos
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v : TangentSpace hI.boundaryI x) (hv : v ≠ 0) :
     0 < inducedMetricInner g x v v := by
   rw [inducedMetricInner_apply]
@@ -388,7 +388,7 @@ lemma inducedMetricInner_pos
 
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetricInner_isVonNBounded
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     IsVonNBounded ℝ
       {v : TangentSpace hI.boundaryI x | inducedMetricInner g x v v < 1} := by
   have hc := (inducedMetricInnerModel g x).isCoercive_of_posDef
@@ -444,11 +444,11 @@ private lemma gInnerCharted_contMDiffAt
 
 omit [FiniteDimensional ℝ E] in
 private lemma gInnerCharted_along_inclusion_contMDiffAt
-    (g : SmoothRiemannianMetric I M) (x₀ : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         gInnerCharted (I := I) (M := M) g (x₀ : M) (b : M)) x₀ := by
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) x₀ :=
+  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x₀ :=
     boundaryInclusion_contMDiff.contMDiffAt
   have h_at : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞
       (gInnerCharted (I := I) (M := M) g (x₀ : M)) (x₀ : M) :=
@@ -475,13 +475,13 @@ private lemma gInnerCharted_eval
 
 omit [FiniteDimensional ℝ E] in
 private lemma inducedMetricInner_chart_eval
-    (g : SmoothRiemannianMetric I M) (x₀ : BoundaryManifold I M)
-    (b : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (hb_ambient : (b : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet)
     (hb_bdy : b ∈ (trivializationAt hI.boundaryE
         (TangentSpace hI.boundaryI) x₀).baseSet) (v w : hI.boundaryE) :
     ((trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-        (fun y : BoundaryManifold I M =>
+        (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
           TangentSpace hI.boundaryI y →L[ℝ]
           TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀)
       ⟨b, inducedMetricInner g b⟩).2 v w =
@@ -494,9 +494,9 @@ private lemma inducedMetricInner_chart_eval
           (TangentSpace hI.boundaryI) x₀).symm b w))) := by
   rw [hom_trivializationAt_apply]
   rw [inCoordinates_apply_eq₂ (𝕜 := ℝ) hb_bdy hb_bdy (Set.mem_univ _)]
-  change (trivializationAt ℝ (Bundle.Trivial (BoundaryManifold I M) ℝ) x₀).linearMapAt ℝ b _ = _
-  change (Bundle.Trivial.trivialization (BoundaryManifold I M) ℝ).linearMapAt ℝ b _ = _
-  rw [Bundle.Trivial.linearMapAt_trivialization (𝕜 := ℝ) (B := BoundaryManifold I M) (F := ℝ) b]
+  change (trivializationAt ℝ (Bundle.Trivial (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ) x₀).linearMapAt ℝ b _ = _
+  change (Bundle.Trivial.trivialization (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ).linearMapAt ℝ b _ = _
+  rw [Bundle.Trivial.linearMapAt_trivialization (𝕜 := ℝ) (B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (F := ℝ) b]
   change inducedMetricInner g b _ _ = _
   rw [inducedMetricInner_apply]
   rw [gInnerCharted_eval g (x₀ : M) (b : M) hb_ambient]
@@ -526,47 +526,47 @@ private lemma inducedMetricInner_chart_eval
 
 omit [FiniteDimensional ℝ E] in
 private lemma dincl_chart_conjugated_contMDiffAt
-    (x₀ : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] E) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
           ((boundaryInclusionMfderiv b).comp
             ((trivializationAt hI.boundaryE
                 (TangentSpace hI.boundaryI) x₀).symmL ℝ b))) x₀ := by
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) x₀ :=
+  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x₀ :=
     boundaryInclusion_contMDiff.contMDiffAt
   have h_mfderiv : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] E) ∞
-      (inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-        (mfderiv hI.boundaryI I (boundaryInclusion I M)) x₀) x₀ := by
+      (inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+        (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) x₀) x₀ := by
     have h_top_add : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by
       have h_eq : (∞ : WithTop ℕ∞) + 1 = (∞ : WithTop ℕ∞) := by
         rfl
       rw [h_eq]
     exact h_inclusion_at.mfderiv_const h_top_add
   have h_nhds : ∀ᶠ b in 𝓝 x₀,
-      inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-        (mfderiv hI.boundaryI I (boundaryInclusion I M)) x₀ b
+      inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+        (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) x₀ b
       = ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
         ((boundaryInclusionMfderiv b).comp
           ((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) x₀).symmL ℝ b)) := by
-    have h_nhds_amb : ∀ᶠ b : BoundaryManifold I M in 𝓝 x₀,
+    have h_nhds_amb : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 x₀,
         (b : M) ∈ (chartAt H (x₀ : M)).source := by
       have h_open : IsOpen ((chartAt H (x₀ : M)).source) := (chartAt H (x₀ : M)).open_source
       have h_x₀_in : (x₀ : M) ∈ (chartAt H (x₀ : M)).source := mem_chart_source H _
       have h_continuous : Continuous (Subtype.val :
           {x : M // x ∈ I.boundary M} → M) := continuous_subtype_val
-      have h_continuous_b : Continuous (fun b : BoundaryManifold I M => (b : M)) :=
+      have h_continuous_b : Continuous (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M => (b : M)) :=
         continuous_subtype_val
       exact (h_continuous_b.continuousAt.preimage_mem_nhds (h_open.mem_nhds h_x₀_in))
-    have h_nhds_bdy : ∀ᶠ b : BoundaryManifold I M in 𝓝 x₀,
+    have h_nhds_bdy : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 x₀,
         b ∈ (chartAt hI.boundaryH x₀).source := by
       exact (chartAt hI.boundaryH x₀).open_source.mem_nhds (mem_chart_source _ _)
     filter_upwards [h_nhds_amb, h_nhds_bdy] with b h_amb h_bdy
     have h_inT := inTangentCoordinates_eq_mfderiv_comp
       (I := hI.boundaryI) (I' := I) (𝕜 := ℝ)
-      (f := id) (g := boundaryInclusion I M)
-      (ϕ := mfderiv hI.boundaryI I (boundaryInclusion I M)) (x₀ := x₀) (x := b)
+      (f := id) (g := DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+      (ϕ := mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) (x₀ := x₀) (x := b)
       (hx := h_bdy) (hy := h_amb)
     have h_clmAt_eq : (trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)
         = mfderiv I 𝓘(ℝ, E) (extChartAt I (x₀ : M)) (b : M) :=
@@ -588,31 +588,31 @@ theorem inducedMetricInner_contMDiff
     (g : SmoothRiemannianMetric I M) :
     ContMDiff hI.boundaryI
       (hI.boundaryI.prod 𝓘(ℝ, hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-          (E := fun y : BoundaryManifold I M =>
+          (E := fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
             TangentSpace hI.boundaryI y →L[ℝ] TangentSpace hI.boundaryI y →L[ℝ] ℝ)
           b (inducedMetricInner g b)) := by
   by_cases hN : Nonempty hI.boundaryH
   · have := hN
     intro x₀
     rw [(trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-      (fun y : BoundaryManifold I M =>
+      (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TangentSpace hI.boundaryI y →L[ℝ] TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀).contMDiffAt_section_iff
       (FiberBundle.mem_baseSet_trivializationAt' x₀)]
     have h_gInner_at : ContMDiffAt hI.boundaryI 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞
-        (fun b : BoundaryManifold I M =>
+        (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
           gInnerCharted (I := I) (M := M) g (x₀ : M) (b : M)) x₀ :=
       gInnerCharted_along_inclusion_contMDiffAt g x₀
     have h_L_at : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] E) ∞
-        (fun b : BoundaryManifold I M =>
+        (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
           ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
             ((boundaryInclusionMfderiv b).comp
               ((trivializationAt hI.boundaryE
                   (TangentSpace hI.boundaryI) x₀).symmL ℝ b))) x₀ :=
       dincl_chart_conjugated_contMDiffAt x₀
     have h_bilinearComp : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) ∞
-        (fun b : BoundaryManifold I M =>
+        (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
           (gInnerCharted (I := I) (M := M) g (x₀ : M) (b : M)).bilinearComp
             (((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
               ((boundaryInclusionMfderiv b).comp
@@ -622,9 +622,9 @@ theorem inducedMetricInner_contMDiff
               ((boundaryInclusionMfderiv b).comp
                 ((trivializationAt hI.boundaryE
                     (TangentSpace hI.boundaryI) x₀).symmL ℝ b)))) x₀ := by
-      let ψ := fun b : BoundaryManifold I M =>
+      let ψ := fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         gInnerCharted (I := I) (M := M) g (x₀ : M) (b : M)
-      let L := fun b : BoundaryManifold I M =>
+      let L := fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
           ((boundaryInclusionMfderiv b).comp
             ((trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).symmL ℝ b))
@@ -644,16 +644,16 @@ theorem inducedMetricInner_contMDiff
         ext v w
         rfl
     refine h_bilinearComp.congr_of_eventuallyEq ?_
-    have h_nhds_amb : ∀ᶠ b : BoundaryManifold I M in 𝓝 x₀,
+    have h_nhds_amb : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 x₀,
         (b : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
       have h_open : IsOpen ((trivializationAt E (TangentSpace I) (x₀ : M)).baseSet) :=
         (trivializationAt E (TangentSpace I) (x₀ : M)).open_baseSet
       have h_x₀_in : (x₀ : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet :=
         FiberBundle.mem_baseSet_trivializationAt' (x₀ : M)
-      have h_continuous : Continuous (fun b : BoundaryManifold I M => (b : M)) :=
+      have h_continuous : Continuous (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M => (b : M)) :=
         continuous_subtype_val
       exact (h_continuous.continuousAt.preimage_mem_nhds (h_open.mem_nhds h_x₀_in))
-    have h_nhds_bdy : ∀ᶠ b : BoundaryManifold I M in 𝓝 x₀,
+    have h_nhds_bdy : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 x₀,
         b ∈ (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).baseSet := by
       have h_open : IsOpen ((trivializationAt hI.boundaryE
         (TangentSpace hI.boundaryI) x₀).baseSet) :=
@@ -680,13 +680,13 @@ theorem inducedMetricInner_contMDiff
     rw [(trivializationAt hI.boundaryE
       (TangentSpace hI.boundaryI) x₀).symmL_apply (R := ℝ) hb_bdy]
   · have : IsEmpty hI.boundaryH := not_nonempty_iff.mp hN
-    have : IsEmpty (BoundaryManifold I M) :=
-      BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     intro x; exact (IsEmpty.false x).elim
 
 noncomputable def inducedMetric
     (g : SmoothRiemannianMetric I M) :
-    SmoothRiemannianMetric hI.boundaryI (BoundaryManifold I M) where
+    SmoothRiemannianMetric hI.boundaryI (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) where
   inner := inducedMetricInner g
   symm := inducedMetricInner_symm g
   pos := inducedMetricInner_pos g
@@ -695,18 +695,18 @@ noncomputable def inducedMetric
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma inducedMetric_inner
-    (g : SmoothRiemannianMetric I M) (b : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     (inducedMetric g).inner b = inducedMetricInner g b := rfl
 
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetric_inner_apply
-    (g : SmoothRiemannianMetric I M) (b : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v w : TangentSpace hI.boundaryI b) :
     (inducedMetric g).inner b v w = g.inner (b : M) (boundaryInclusionMfderiv b v)
       (boundaryInclusionMfderiv b w) :=
   inducedMetricInner_apply g b v w
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Metric

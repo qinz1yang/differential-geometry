@@ -126,9 +126,9 @@ noncomputable section
 open Set Complex Filter
 open scoped Topology ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
+
 
 open ConeShape
 
@@ -442,7 +442,7 @@ theorem eventually_wedge {g : ℂ → ℂ} {z : ℂ} (hg : ContinuousAt g z) {r 
   · filter_upwards [hg.eventually ((isOpen_wedgeSet ha).mem_nhds h)] with w hw
     exact Or.inr hw
 
-namespace Fold
+namespace FilledPantsGeometryDomain
 
 variable {σ : ConeShape} (D : σ.FoldData) {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁ * p₁ = Real.pi)
   (hθ₂ : σ.θ₂ * p₂ = Real.pi)
@@ -555,13 +555,13 @@ def baseDomain : Set ℂ :=
 
 include hθ₁ in
 theorem pi_div_le_one : Real.pi / (2 * p₁) ≤ Real.pi := by
-  have hp : (1 : ℝ) ≤ p₁ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₁_ne_zero hθ₁)
+  have hp : (1 : ℝ) ≤ p₁ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
   rw [div_le_iff₀ (by positivity)]
   nlinarith [Real.pi_pos]
 
 include hθ₂ in
 theorem pi_div_le_two : Real.pi / (2 * p₂) ≤ Real.pi := by
-  have hp : (1 : ℝ) ≤ p₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₂_ne_zero hθ₂)
+  have hp : (1 : ℝ) ≤ p₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
   rw [div_le_iff₀ (by positivity)]
   nlinarith [Real.pi_pos]
 
@@ -706,25 +706,25 @@ theorem triangle_subset :
     obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     refine ⟨hz.1, D.foldWall_subset_V 0 hwall, by rw [hx, abs_zero]; linarith [σ.width_pos],
       wallSide_two_pos_of_wallZero σ hwall hne2, ?_,
-      (re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
+      (FilledPantsGeometryWalls.re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
     · change 0 < σ.wallSide 2 (σ.refl 0 z)
       rw [hfix]
       exact wallSide_two_pos_of_wallZero σ hwall hne2
     · rw [hωa, abs_zero]
       have := pi_div_le_two hθ₂
-      have hp : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
+      have hp : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
       positivity
   · left; right
     have hx : z.re = σ.width := by change σ.width - z.re = 0 at hi0; linarith
     obtain ⟨hω0, hωa⟩ := coneDisc_vertexOne_wallOne σ hwall hne1
     refine ⟨hz.1, D.foldWall_subset_V 1 hwall, by rw [hx]; linarith [σ.width_pos],
       by rw [hx]; linarith [σ.width_pos], wallSide_two_pos_of_wallOne σ hwall hne1, ?_,
-      (re_f_of_mem_foldWall_one D hθ₁ hwall hne1).1, Or.inr ⟨hω0, ?_⟩⟩
+      (FilledPantsGeometryWalls.re_f_of_mem_foldWall_one D hθ₁ hwall hne1).1, Or.inr ⟨hω0, ?_⟩⟩
     · change 0 < σ.wallSide 2 (σ.refl 1 z)
       rw [hfix]
       exact wallSide_two_pos_of_wallOne σ hwall hne1
     · rw [hωa, abs_zero]
-      have hp : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
+      have hp : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
       positivity
   · right
     have hx0 : 0 < z.re := by
@@ -745,9 +745,9 @@ theorem triangle_subset :
         linarith
     obtain ⟨t₁, ht₁, he₁⟩ := rot_coneDisc_one_of_wallTwo σ hwall hx1
     obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
-    have hp₁ : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
-    have hp₂ : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
-    have hre := re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
+    have hp₁ : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
+    have hp₂ : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
+    have hre := FilledPantsGeometryWalls.re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
     refine ⟨hz.1, D.foldWall_subset_V 2 hwall, hx0, hx1, by rw [hfix]; exact hx0,
       by rw [hfix]; exact hx1, hre.1, hre.2, Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩⟩
     · rw [he₁]; exact_mod_cast ht₁.ne'
@@ -763,7 +763,7 @@ include hθ₁ in
 theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ discOne D hθ₁) :
     Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 ∧ -(Real.pi / 2) < p₁ * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) ∧
       p₁ * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) < 3 * Real.pi / 2 := by
-  have hp : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
+  have hp : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
   have hθp : p₁ * σ.θ₁ = Real.pi := by rw [mul_comm]; exact hθ₁
   have hx := re_of_mem_discOne D hθ₁ hd
   rcases hm with ((hm | hm) | hm) | hm
@@ -787,7 +787,7 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
       have h1 : p₁ * (Real.pi / (2 * p₁)) = Real.pi / 2 := by field_simp
       have hπ2 : Real.pi / (2 * p₁) ≤ Real.pi / 2 := by
         rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-        have : (1 : ℝ) ≤ p₁ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₁_ne_zero hθ₁)
+        have : (1 : ℝ) ≤ p₁ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
         nlinarith [Real.pi_pos]
       have heq : arg (exp ((σ.θ₁ : ℝ) * I) * (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
           σ.θ₁ + arg (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z) :=
@@ -803,13 +803,13 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
     exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 ∧
       -(Real.pi / 2) < p₂ * arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) ∧
       p₂ * arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) < 3 * Real.pi / 2 := by
-  have hp : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
+  have hp : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
   have hθp : p₂ * σ.θ₂ = Real.pi := by rw [mul_comm]; exact hθ₂
   have hx := re_of_mem_discTwo D hθ₂ hd
   have h1 : p₂ * (Real.pi / (2 * p₂)) = Real.pi / 2 := by field_simp
   have hπ2 : Real.pi / (2 * p₂) ≤ Real.pi / 2 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    have : (1 : ℝ) ≤ p₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₂_ne_zero hθ₂)
+    have : (1 : ℝ) ≤ p₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
     nlinarith [Real.pi_pos]
   rcases hm with ((hm | hm) | hm) | hm
   · obtain ⟨h0, hw⟩ := hm
@@ -837,8 +837,8 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
 
 end Sectors
 
-end Fold
+end FilledPantsGeometryDomain
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

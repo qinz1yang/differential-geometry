@@ -17,15 +17,15 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem scalar_derivWithin_Iic_ge_of_ricci_deriv
-    (S : SolutionFamily (I := I) (M := M))
-    {x : M} {t a β : ℝ} (hat : a < t) (B : Tensor0SSpace (I := I) 2 x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    {x : M} {t a β : ℝ} (hat : a < t) (B : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (I := I) 2 x)
     (hg : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun r => (S.metric r).inner x v w)
         (-2 * S.ricciAt t x (vec2 v w)) (Icc a t) t)
@@ -40,22 +40,22 @@ theorem scalar_derivWithin_Iic_ge_of_ricci_deriv
     (g := S.metric) (x := x) (t := t) B
     (by
       intro v w
-      simpa only [SolutionFamily.ricciAt] using hg v w)
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hg v w)
     (by
       intro v
-      simpa only [SolutionFamily.ricciAt] using hRic v)
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hRic v)
   have hd : HasDerivWithinAt (fun r => S.scalar r x)
       (2 * normSq0S (S.metric t) x 2 (S.ricciAt t x) -
         1 / 2 * metricTracePair0SAt (S.metric t) B) (Icc a t) t := by
-    simpa only [SolutionFamily.scalar,
-      SolutionFamily.ricciAt, SolutionFamily.ricciAt] using hd0
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hd0
   have hnear : Icc a t ∈ 𝓝[≤] t :=
     Icc_mem_nhdsLE hat
   have hderiv := (hd.mono_of_mem_nhdsWithin hnear).derivWithin (uniqueDiffWithinAt_Iic t)
   classical
   let b := Module.finBasis ℝ (TangentSpace I x)
   have htr := metricTracePair0SAt_sq_le_card_mul_normSq0S (S.metric t) b
-    (basisInvMetric (S.metric t) x b) (basisInvMetric_isInverse (S.metric t) x b)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (S.metric t) x b) (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (S.metric t) x b)
     (S.ricciAt t x)
   simp only [Fintype.card_fin] at htr
   change S.scalar t x ^ 2 ≤ (Module.finrank ℝ E : ℝ) *

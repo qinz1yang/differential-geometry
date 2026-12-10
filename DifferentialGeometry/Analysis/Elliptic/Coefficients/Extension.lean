@@ -16,8 +16,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff Topology RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
-open Laplacian.MetricExtension
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -208,14 +207,14 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Coefficients
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-theorem SmoothEllipticBilinearForm.posDef
-    {Ω : Set V} (B : SmoothEllipticBilinearForm d Ω) {x : V} (hx : x ∈ Ω) :
+theorem _root_.DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.posDef
+    {Ω : Set V} (B : Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm d Ω) {x : V} (hx : x ∈ Ω) :
     (B.a x).PosDef := by
   apply Matrix.posDef_iff_dotProduct_mulVec.mpr
   refine ⟨?_, ?_⟩
@@ -233,7 +232,7 @@ theorem SmoothEllipticBilinearForm.posDef
     simpa only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, DeGiorgi.matMulE_apply,
       Matrix.mulVec, dotProduct, Pi.star_apply, star_trivial, mul_comm] using hh
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+end DifferentialGeometry.Analysis.Elliptic.Coefficients
 
 end
 

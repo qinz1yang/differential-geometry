@@ -11,6 +11,9 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDista
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+
 public section
 
 section
@@ -21,12 +24,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,8 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -109,7 +110,7 @@ theorem contMDiffAt_dist_of_unique_minimizing_exp
     (p q : M) (u : TangentSpace I p)
     (hexp : expMapIntrinsic (I := I) g hEnorm p u = q)
     (hupos : 0 < g.inner p u u)
-    (hnot : ¬ IsConjVec (I := I) g hEnorm p
+    (hnot : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
       (tangentSpaceModelContinuousLinearEquiv (I := I) p u))
     (huniq : ∀ w : TangentSpace I p,
       expMapIntrinsic (I := I) g hEnorm p w = q →
@@ -126,22 +127,22 @@ theorem contMDiffAt_dist_of_unique_minimizing_exp
       minExp_of_ne_top (I := I) g hEnorm p y hfin
   choose v hv hlen using hmin
   have hvlim := tendsto_minimizing_vectors_of_unique (I := I) g hEnorm p q u v hv hlen huniq
-  obtain ⟨B, huB⟩ := branch_of_not_conj (I := I) g hEnorm hnot
+  obtain ⟨B, huB⟩ := Inverse.branch_of_not_conj (I := I) g hEnorm hnot
   have hmem : ∀ᶠ y in 𝓝 q,
       tangentSpaceModelContinuousLinearEquiv (I := I) p (v y) ∈ B.hom.source :=
     ((tangentSpaceModelContinuousLinearEquiv (I := I) p).continuous.tendsto u).comp hvlim
       (B.hom.open_source.mem_nhds huB)
-  have hagree : branchRadius (I := I) g B =ᶠ[𝓝 q] fun y => dist p y := by
+  have hagree : Inverse.branchRadius (I := I) g B =ᶠ[𝓝 q] fun y => dist p y := by
     filter_upwards [hmem] with y hy
     calc
-      _ = branchRadius (I := I) g B (expMapIntrinsic (I := I) g hEnorm p (v y)) := by rw [hv]
-      _ = Real.sqrt (g.inner p (v y) (v y)) := branchRadius_exp (I := I) B hy
+      _ = Inverse.branchRadius (I := I) g B (expMapIntrinsic (I := I) g hEnorm p (v y)) := by rw [hv]
+      _ = Real.sqrt (g.inner p (v y) (v y)) := Inverse.branchRadius_exp (I := I) B hy
       _ = dist p y := hlen y
-  have hsmooth := branchRadius_infAt (I := I) B huB hupos
+  have hsmooth := Inverse.branchRadius_infAt (I := I) B huB hupos
   rw [hexp] at hsmooth
   exact hsmooth.congr_of_eventuallyEq hagree.symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 end
 
@@ -153,16 +154,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology NNReal ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -170,8 +168,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -186,11 +184,11 @@ private theorem riemannian_toReal_eq_dist (p q : M) :
     ENNReal.toReal_ofReal dist_nonneg]
 
 private theorem exists_open_smooth_distance_of_unique
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p q : M) (u : TangentSpace I p)
     (hexp : expMapIntrinsic (I := I) g hEnorm p u = q)
     (hupos : 0 < g.inner p u u)
-    (hnot : ¬ IsConjVec (I := I) g hEnorm p
+    (hnot : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
       (tangentSpaceModelContinuousLinearEquiv (I := I) p u))
     (huniq : ∀ w : TangentSpace I p,
       expMapIntrinsic (I := I) g hEnorm p w = q →
@@ -207,13 +205,13 @@ private theorem exists_open_smooth_distance_of_unique
     simpa only [riemannian_toReal_eq_dist (I := I)] using
       minExp_of_ne_top (I := I) g hEnorm p y hfin
   choose v hv hlen using hmin
-  have hvlim := DifferentialGeometry.Geometry.Topology.tendsto_minimizing_vectors_of_unique (I := I) g hEnorm p q u v hv hlen huniq
-  obtain ⟨B, huB⟩ := branch_of_not_conj (I := I) g hEnorm hnot
+  have hvlim := DifferentialGeometry.Geometry.Comparison.Distance.tendsto_minimizing_vectors_of_unique (I := I) g hEnorm p q u v hv hlen huniq
+  obtain ⟨B, huB⟩ := Inverse.branch_of_not_conj (I := I) g hEnorm hnot
   have hmem : ∀ᶠ y in 𝓝 q,
       tangentSpaceModelContinuousLinearEquiv (I := I) p (v y) ∈ B.hom.source :=
     ((tangentSpaceModelContinuousLinearEquiv (I := I) p).continuous.tendsto u).comp hvlim
       (B.hom.open_source.mem_nhds huB)
-  obtain ⟨U, hU, hqU, hsmooth⟩ := branchRadius_open (I := I) B huB hupos
+  obtain ⟨U, hU, hqU, hsmooth⟩ := Inverse.branchRadius_open (I := I) B huB hupos
   rw [hexp] at hqU
   obtain ⟨V, hVsub, hV, hqV⟩ := mem_nhds_iff.mp hmem
   refine ⟨U ∩ V, hU.inter hV, ⟨hqU, hqV⟩, ?_⟩
@@ -222,12 +220,12 @@ private theorem exists_open_smooth_distance_of_unique
   have hsource := hVsub hy.2
   calc
     dist p y = Real.sqrt (g.inner p (v y) (v y)) := (hlen y).symm
-    _ = branchRadius (I := I) g B (expMapIntrinsic (I := I) g hEnorm p (v y)) :=
-      (branchRadius_exp (I := I) B hsource).symm
-    _ = branchRadius (I := I) g B y := by rw [hv]
+    _ = Inverse.branchRadius (I := I) g B (expMapIntrinsic (I := I) g hEnorm p (v y)) :=
+      (Inverse.branchRadius_exp (I := I) B hsource).symm
+    _ = Inverse.branchRadius (I := I) g B y := by rw [hv]
 
 theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
     (s : ℝ) (hs : 0 < s)
     (hmin : dist p (intrinsicGeodesic (I := I) g hEnorm p u (2 * s)) = 2 * s) :
@@ -281,7 +279,7 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
     intro hz
     rw [hz, map_zero] at hu
     norm_num at hu
-  have hnoForward : ¬ IsConjVec (I := I) g hEnorm p ((s • u : TangentSpace I p) : E) := by
+  have hnoForward : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p ((s • u : TangentSpace I p) : E) := by
     have h := segmentDom_no_conj (I := I) g hEnorm hlong hlong_ne
       (1 / 2) (by norm_num)
     have hhalf : (1 / 2 : ℝ) • ((2 * s) • u) = s • u := by
@@ -307,10 +305,10 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
       s • (curveVelocity (I := I) gamma s : E) at h
     rw [hshort]
     exact h
-  have hnoReverse : ¬ IsConjVec (I := I) g hEnorm (gamma s)
+  have hnoReverse : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm (gamma s)
       (tangentSpaceModelContinuousLinearEquiv (I := I) (gamma s) w0) := by
-    have h := (conjVec_reverse (I := I) g hEnorm p (s • u)).not.mp hnoForward
-    change ¬ IsConjVec (I := I) g hEnorm (short 1)
+    have h := (ConjugatePoint.conjVec_reverse (I := I) g hEnorm p (s • u)).not.mp hnoForward
+    change ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm (short 1)
       (-(curveVelocity (I := I) short 1) : E) at h
     have hvec : (-(curveVelocity (I := I) short 1) : E) = (w0 : E) := by
       change -(curveVelocity (I := I) short 1 : E) =
@@ -388,4 +386,4 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
     g hEnorm (gamma s) p w0 hrevExp hw0pos hnoReverse huniq
   simpa only [dist_comm] using hdistSmooth
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance

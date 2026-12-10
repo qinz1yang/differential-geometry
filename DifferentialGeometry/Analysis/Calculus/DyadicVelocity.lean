@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 @[expose] public section
 
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
@@ -16,8 +15,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {V W HM HN M N : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]

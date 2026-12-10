@@ -22,13 +22,13 @@ section BoundaryAffineHeightNormalized
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Normalized
 
@@ -74,7 +74,7 @@ theorem differential_normalized (g : SmoothRiemannianMetric I M)
   have hℓpos : 0 < dist x y := lt_of_lt_of_le zero_lt_one hℓ1
   have hxy' : x ≠ y := fun h => by rw [h, dist_self] at hℓpos; exact lt_irrefl 0 hℓpos
   obtain ⟨w, hw, hgeo⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_unit_geodesic_eq g hEnorm x y hxy'
+    DifferentialGeometry.Geometry.Geodesic.exists_unit_geodesic_eq g hEnorm x y hxy'
   have hrxx : x ∈ ball p rx := mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hx) hrx)
   have hyfar : y ∈ ball p rfar := mem_ball.mpr (by linarith only [hy, hfar, hβ])
   have hsepxy : sep < dist x y := by linarith only [hsep, hℓ.1, hβ]
@@ -152,7 +152,7 @@ section BoundaryInteriorBudget
 
 open Set Manifold
 open scoped ENNReal Manifold
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -190,15 +190,15 @@ theorem ofReal_buffer_lt_distanceToBoundary (ρ : W.Carrier → ℝ) (hρ : ∀ 
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by nlinarith [hρ p])).mpr
     (buffer_lt_of_distance_ratio hd (hρ p) hn h)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem image_val_ball_of_budget [ConnectedSpace W.Carrier]
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <

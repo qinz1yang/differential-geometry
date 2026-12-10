@@ -10,14 +10,14 @@ set_option autoImplicit false
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem record_seed_tracedRegion (H : ObservedHistory.{u}) (params : CutoffParameters)
+theorem record_seed_tracedRegion (H : EventData.ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
     {a t : Icc (0 : ℝ) H.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)

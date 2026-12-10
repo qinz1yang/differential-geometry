@@ -15,22 +15,21 @@ set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricWindowCurvature.ThreeSpace := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricWindowCurvature.ThreeSpace (InsertionQuotient hB) :=
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+abbrev ThreeSpace := EuclideanSpace ℝ (Fin 3)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace StandardCap.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonIveyRegion
-    {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
-    [BoundarylessManifold ThreeModel X] (g : SmoothRiemannianMetric ThreeModel X) {P a Q B : ℝ}
+    {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold Background.ThreeModel ∞ X] [T2Space X] [CompactSpace X]
+    [BoundarylessManifold Background.ThreeModel X] (g : SmoothRiemannianMetric Background.ThreeModel X) {P a Q B : ℝ}
     (hP : 0 < P) (hQ : 0 < Q) (ha : P ≤ a * Q)
     (hfixed : ∀ x, InFixedHamiltonIveyRegion g a x)
     (hscalar : ∀ x, metricScalarAt g x ≤ B * Q) :
@@ -53,7 +52,7 @@ private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonI
   intro t ht x
   have hh := hRm (t / Q) ⟨div_nonneg ht.1 hQ.le,
     (div_le_div_iff_of_pos_right hQ).mpr ht.2⟩ x
-  have hscale := CheegerGromovCompactness.curvDerivNorm_scaleMetric
+  have hscale := CurvatureOperator.Derivatives.curvDerivNorm_scaleMetric
     (G.S.metric (t / Q)) Q hQ 0 x
   have heq : Real.sqrt (normSq0S (H.S.metric t) x 4 (H.S.rm04 t x)) =
       Real.sqrt (normSq0S (G.S.metric (t / Q)) x 4
@@ -68,39 +67,39 @@ private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonI
     exact (div_le_iff₀ hQ).mpr hh
   have hsq := (Real.sqrt_le_iff.mp hn).2
   rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * K ^ 2 + 1)] at hsq
-  simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hsq
+  simpa only [nablaKRm04NormSqIntrinsic, Family.nablaKRm04Field_zero, Nat.add_zero] using hsq
 
 private theorem nablaKRm04NormSqIntrinsic_localPullback
-    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
+    {X Y : Type*} [TopologicalSpace X] [ChartedSpace StandardCap.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
+    [TopologicalSpace Y] [ChartedSpace StandardCap.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    (S : SolutionFamily (I := 𝓡 3) (M := Y))
+    (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := Y))
     (p : X → Y) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (j : ℕ) (t : ℝ) (x : X) :
     nablaKRm04NormSqIntrinsic (S.localPullback p hp) j t x =
       nablaKRm04NormSqIntrinsic S j t (p x) := by
   rw [← curvNormSq_eq, ← curvNormSq_eq]
-  unfold curvDerivNormSq
-  rw [curvCovDeriv_normSq_eq, curvCovDeriv_normSq_eq]
+  unfold CurvatureOperator.Derivatives.curvDerivNormSq
+  rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq, CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
   exact S.localPullback_curvature_derivative_normSq p hp t j x
 
 private theorem nablaKRm04NormSqIntrinsic_eq_of_metric_eq
-    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace StandardCap.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    (S : SolutionFamily (I := 𝓡 3) (M := X))
-    (L : SolutionFamily (I := 𝓡 3) (M := X)) (j : ℕ) (t : ℝ) (x : X)
+    (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
+    (L : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X)) (j : ℕ) (t : ℝ) (x : X)
     (hmetric : S.metric t = L.metric t) :
     nablaKRm04NormSqIntrinsic S j t x = nablaKRm04NormSqIntrinsic L j t x := by
   rw [← curvNormSq_eq, ← curvNormSq_eq, hmetric]
 
 private theorem nablaKRm04NormSqIntrinsic_eq_of_pullback_inner
-    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
+    {X Y : Type*} [TopologicalSpace X] [ChartedSpace StandardCap.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
+    [TopologicalSpace Y] [ChartedSpace StandardCap.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    (S : SolutionFamily (I := 𝓡 3) (M := Y))
-    (L : SolutionFamily (I := 𝓡 3) (M := X))
+    (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := Y))
+    (L : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     (p : X → Y) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (t : ℝ) (j : ℕ) (x : X)
     (hmetric : ∀ y (v z : TangentSpace (𝓡 3) y),
@@ -115,16 +114,16 @@ private theorem nablaKRm04NormSqIntrinsic_eq_of_pullback_inner
     nablaKRm04NormSqIntrinsic_localPullback]
 
 private theorem initial_nablaKRm04NormSqIntrinsic_le_of_metric_bound
-    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace StandardCap.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    (S : SolutionFamily (I := 𝓡 3) (M := X))
+    (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     (g₀ : SmoothRiemannianMetric (𝓡 3) X) (hstart : S.metric 0 = g₀)
     (j : ℕ) (x : X) (C : ℝ)
-    (hbound : normSq0S g₀ x (4 + j) (iterCov g₀ 4 (metricRm04 g₀) j x) ≤ C) :
+    (hbound : normSq0S g₀ x (4 + j) (Convergence.CovariantDerivative.iterCov g₀ 4 (metricRm04 g₀) j x) ≤ C) :
     nablaKRm04NormSqIntrinsic S j 0 x ≤ C := by
   rw [← curvNormSq_eq, hstart]
-  unfold curvDerivNormSq
-  rw [curvCovDeriv_normSq_eq]
+  unfold CurvatureOperator.Derivatives.curvDerivNormSq
+  rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
   exact hbound
 
 private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivative_bound
@@ -155,12 +154,12 @@ private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivativ
       (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
       [SigmaCompactSpace M] (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}), ε ≤ 1 / 2 → N + 2 ≤ m → ρ < D →
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricWindowCurvature.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace StandardCap.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -238,12 +237,12 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
       (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
       [SigmaCompactSpace M] (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}), ε ≤ 1 / 2 → N + 2 ≤ m → ρ < D →
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricWindowCurvature.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace StandardCap.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -251,21 +250,21 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
       (∀ x, InFixedHamiltonIveyRegion gRet a x) →
       (∀ x, metricScalarAt gRet x ≤ B * Q) →
       ∃ T : ℝ, τ < T ∧ ∃ H : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
-        ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
-          IsSolutionOn L (RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
-          (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
+        ∃ L : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn L (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
+          (∀ t (x : StaticCap.standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
             (L.metric t).inner x v z = (H.S.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
-          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricWindowCurvature.ThreeSpace)),
+          (∀ (p : StaticCap.standardCapWindow D) (i j : Fin (Module.finrank ℝ StandardCap.ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
-              (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
-              (Icc 0 τ ×ˢ (trivializationAt FullMetricWindowCurvature.ThreeSpace (TangentSpace (𝓡 3)) p).baseSet)) ∧
+              (fun q : ℝ × StaticCap.standardCapWindow D =>
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
+              (Icc 0 τ ×ˢ (trivializationAt StandardCap.ThreeSpace (TangentSpace (𝓡 3)) p).baseSet)) ∧
           (∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
             riemannianEDistOf (H.S.metric 0) (F ((w b).data.tip)) x ≤
               ENNReal.ofReal (ρ / 8) → nablaKRm04NormSqIntrinsic H.S k t x ≤ C) ∧
-          ∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
+          ∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
             nablaKRm04NormSqIntrinsic L k t x ≤ C := by
   refine (exists_uniform_finiteFullPreparedMetric_flow_curvature_derivative_bound
     N ρ P B hρ hP).elim fun τ hτC => hτC.elim fun C hbounds => ?_
@@ -299,8 +298,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
     have himage := finiteFullPreparedMetric_window_image_subset_normalized_tip_ball
       I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b
       heps (div_pos hρ (by norm_num : (0 : ℝ) < 8)) hρsmall
-      (show Φ x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ (ρ / 8) / 4} from
+      (show Φ x ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ (ρ / 8) / 4} from
         ⟨x, by change ‖x.val‖ ≤ (ρ / 8) / 4; simpa only [show (ρ / 8) / 4 = ρ / 32 by ring] using hx, rfl⟩)
     exact himage.le
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

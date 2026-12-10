@@ -8,14 +8,16 @@ noncomputable section
 open Set
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 structure SamePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : MetricCutCapEvent P Q a s) (F : MetricCutCapEvent P' Q' a' s') : Prop where
   incomingStage_eq : P = P'
   outgoingStage_eq : Q = Q'
@@ -35,7 +37,7 @@ structure SamePresentation
   oldOutput_heq : HEq E.oldOutput F.oldOutput
 
 @[refl] protected theorem SamePresentation.refl
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
     E.SamePresentation E where
   incomingStage_eq := rfl
   outgoingStage_eq := rfl
@@ -54,7 +56,7 @@ structure SamePresentation
   oldOutput_heq := HEq.rfl
 
 @[symm] protected theorem SamePresentation.symm
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) : F.SamePresentation E where
   incomingStage_eq := R.incomingStage_eq.symm
@@ -75,7 +77,7 @@ structure SamePresentation
   oldOutput_heq := R.oldOutput_heq.symm
 
 @[trans] protected theorem SamePresentation.trans
-    {P Q P' Q' P'' Q'' : OrientedThreeStage.{u}} {a s a' s' a'' s'' : ℝ}
+    {P Q P' Q' P'' Q'' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' a'' s'' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     {G : MetricCutCapEvent P'' Q'' a'' s''}
     (R : E.SamePresentation F) (S : F.SamePresentation G) : E.SamePresentation G where
@@ -99,6 +101,7 @@ structure SamePresentation
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 structure SamePresentation (H K : ObservedHistory.{u}) : Prop where
   horizon_eq : H.horizon = K.horizon
@@ -209,4 +212,4 @@ theorem SamePresentation.stageDomain_eq {H K : ObservedHistory.{u}}
     exact (hj j) ▸ (R.metric_heq j t ht).trans
       (S.metric_heq (Fin.cast (congrArg (· + 1) R.count_eq) j) t ht')
 end ObservedHistory
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData

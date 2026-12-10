@@ -63,7 +63,7 @@ noncomputable section
 open Set Filter Metric MeasureTheory MeasureTheory.Measure
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.QuasiconformalACL
+namespace DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
@@ -174,7 +174,7 @@ theorem lintegral_ball_measure_le (ν : Measure (V × ℝ)) [SFinite ν]
       rw [lintegral_indicator_const (measurableSet_closedBall.prod measurableSet_Icc),
         transverseMeasure_apply ν _ _ measurableSet_closedBall]
 
-open MetricDifferentiability CurveAbsoluteContinuity
+open MetricDifferentiability DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 
 theorem integral_differenceQuotient_pow_le (μ : Measure (V × ℝ)) [IsAddHaarMeasure μ]
     (f : (V × ℝ) ≃ₜ (V × ℝ)) {H : ℝ} (hH : 0 < H)
@@ -348,4 +348,4 @@ theorem ae_absolutelyContinuousOn_linear_coordinates [Nontrivial V]
   change AbsolutelyContinuousOnInterval (fun t => e (e.symm (f (e (z, t))))) a b at h
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
 
-end DifferentialGeometry.QuasiconformalACL
+end DifferentialGeometry.Analysis.Calculus.Quasiconformal

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -53,4 +53,4 @@ theorem polynomial_nets_of_nonnegative_comparison
   intro ε hε hεone
   exact exists_polynomial_net_of_nonnegative_comparison hcurves hcomp hn hdim p hR hε hεone
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

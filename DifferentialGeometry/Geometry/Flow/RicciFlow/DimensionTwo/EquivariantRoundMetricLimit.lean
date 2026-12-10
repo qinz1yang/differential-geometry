@@ -62,7 +62,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -74,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [Nonempty M]
 
 theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M)) {t₀ : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {t₀ : ℝ}
     (ht₀ : t₀ < Tm)
     (hbdd : ∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
       metricCovDerivNorm q
@@ -89,7 +89,7 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
       (∀ x (v w : TangentSpace I x), Tendsto (fun k => 1 / (2 * (Tm - τ k)) *
         (S.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
       ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k → ∀ a : ℕ, a ≤ 2 → ∀ x,
-        metricDerivNorm a (scaleMetric (1 / (2 * (Tm - τ k)))
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (scaleMetric (1 / (2 * (Tm - τ k)))
           ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2) (S.metric (τ k))) hlim
           (S.metric 0) x < ε := by
   set s₀ := max t₀ 0 with hs₀
@@ -119,7 +119,7 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
     obtain ⟨c, hc, hcl⟩ := hlow
     exact ⟨c, hc, Eventually.of_forall fun k v => hcl (tk k) (hmem k) x v⟩
   obtain ⟨phi, hphi, hlim, hconv, hderiv⟩ :=
-    exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower (I := I)
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower (I := I)
       inferInstance univ isCompact_univ 2 (S.metric 0) gSeq hbdd' hlow'
   refine ⟨fun k => tk (phi k), fun k => htk (phi k), hlim, ?_, ?_, ?_⟩
   · have hden : Tendsto (fun k : ℕ => (k : ℝ) + 2) atTop atTop :=
@@ -139,7 +139,7 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
     exact ⟨k₀, fun k hk a ha x => hk₀ k hk a ha x (mem_univ x)⟩
 
 theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hfixed : ∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
@@ -179,15 +179,15 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
   obtain ⟨k₁, hk₁⟩ := hderiv 1 one_pos
   have hBlim : ∀ y, ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a hlim g0 y ≤ B + 1 := by
     intro y a ha
-    have h := covNorm_le_add (I := I) a hlim (gk k₁) g0 y
-    rw [metricDerivNorm_symm] at h
+    have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) a hlim (gk k₁) g0 y
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm] at h
     linarith [hB k₁ y a ha, hk₁ k₁ le_rfl a ha y]
   have hlowk : ∀ k, ∀ y ∈ (univ : Set M), ∀ ξ : TangentSpace I y,
       c * g0.inner y ξ ξ ≤ (gk k).inner y ξ ξ := fun k y _ ξ => hlow (τ k) (hτt₀ k) y ξ
   have hlowlim : ∀ y ∈ (univ : Set M), ∀ ξ : TangentSpace I y,
       c * g0.inner y ξ ξ ≤ hlim.inner y ξ ξ := fun y _ ξ =>
     ge_of_tendsto (hconv y ξ ξ) (Eventually.of_forall fun k => hlowk k y (mem_univ y) ξ)
-  obtain ⟨Csc, hCsc, hsc⟩ := exists_abs_metricScalarAt_sub_le g0 isCompact_univ c (B + 1) hc
+  obtain ⟨Csc, hCsc, hsc⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.exists_abs_metricScalarAt_sub_le g0 isCompact_univ c (B + 1) hc
   have hscal2 : ∀ y, metricScalarAt hlim y = 2 := by
     intro y
     have hto_lim : Tendsto (fun k => metricScalarAt (gk k) y) atTop
@@ -200,7 +200,7 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
       have h := hsc (gk k) hlim (hlowk k) hlowlim
         (fun y _ a ha => (hB k y a ha).trans (by linarith)) (fun y _ a ha => hBlim y a ha) y
         (mem_univ y)
-      have hsum : ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q (gk k) hlim g0 y <
+      have hsum : ∑ q ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q (gk k) hlim g0 y <
           ∑ _q ∈ Finset.range 3, ε / (3 * Csc) :=
         Finset.sum_lt_sum_of_nonempty ⟨0, by simp⟩ fun q hq =>
           hk₀ k hk q (by simp at hq; omega) y
@@ -210,7 +210,7 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
         ring
       rw [h3] at hsum
       calc |metricScalarAt (gk k) y - metricScalarAt hlim y|
-          ≤ Csc * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q (gk k) hlim g0 y := h
+          ≤ Csc * ∑ q ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q (gk k) hlim g0 y := h
         _ < Csc * (ε / Csc) := mul_lt_mul_of_pos_left hsum hCsc
         _ = ε := by field_simp
     have hto_two : Tendsto (fun k => metricScalarAt (gk k) y) atTop (𝓝 2) := by

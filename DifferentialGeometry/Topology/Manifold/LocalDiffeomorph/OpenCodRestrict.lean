@@ -36,7 +36,7 @@ theorem isLocalDiffeomorphAt_of_comp {f : M → N} {g : N → P} {x : M}
     exact hgf
   have h2 : IsLocalDiffeomorphAt J K n ((g ∘ f) ∘ hf.localInverse) (f x) :=
     (hf.localInverse_isLocalDiffeomorphAt).comp (K := K) (P := P) h1
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ h2
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h2
   filter_upwards [hf.localInverse_eventuallyEq_right] with y hy
   exact (congrArg g hy).symm
 

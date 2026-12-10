@@ -15,9 +15,11 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval laplacianAt ricciSharp)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Operator.Family (laplacianAt)
+open DifferentialGeometry.Geometry.Curvature (ricciSharp)
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,25 +30,25 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
 theorem scalarHessSec_metricTrace_tensor0SPullbackCLE_eq_laplacianAt
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (hiso : ∀ u v, (S.metric t).inner y (e u) (e v) = gSource.inner x u v) :
     metricTracePair0SAt gSource
         (tensor0SPullbackCLE 2 e (scalarHessSec S t y)) =
-      laplacianAt (flowG (I := I) S) t (S.scalar t) y := by
+      laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) y := by
   exact metricTracePair0SAt_tensor0SPullbackCLE_hessianSec
     (S.connection t) (S.connection_contMDiffLocally t) gSource (S.metric t)
-    (solution_isMetricCompatible (I := I) S t) (fun z => S.scalar t z)
+    (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t) (fun z => S.scalar t z)
     (by
-      simpa [SolutionFamily.scalar] using
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
         DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric t)) e hiso
 
 theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (hiso : ∀ u v,
@@ -65,7 +67,7 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
 
 theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {J : Set Real} {s : Real} (hJ : J.OrdConnected) (hs : s ∈ J)
     (hJD : J ⊆ D.regular) :
@@ -90,7 +92,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
       (∀ t ∈ J, ∀ x v w,
         (S.metric t).inner x (ι t x v) (ι t x w) =
           (S.metric s).inner x v w) ∧
-      ∀ (clock : HarnackClock) (ht : clock.time ∈ J),
+      ∀ (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ J),
         let φ := ι clock.time
         let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
           (fun y => (φ y).toLinearEquiv)
@@ -140,7 +142,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
   · intro x X
     exact tensor0SPullbackCLE_duSec_apply _
       (by
-        simpa [SolutionFamily.scalar] using
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
           DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric clock.time))
       (ι clock.time x).toLinearEquiv X
   · intro x X tail
@@ -149,7 +151,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
       (S.connection clock.time) (S.connection_contMDiffLocally clock.time)
       (fun z => S.scalar clock.time z)
       (by
-        simpa [SolutionFamily.scalar] using
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
           DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric clock.time)) x X tail
   · intro x
     exact ⟨hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
@@ -162,9 +164,9 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
 theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
-    (clock : HarnackClock) {s : Real}
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) {s : Real}
     (hs : 0 < s) (hst : s < clock.time) (htT : clock.time < T) :
     ∃ (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
       (hφ : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) ∞

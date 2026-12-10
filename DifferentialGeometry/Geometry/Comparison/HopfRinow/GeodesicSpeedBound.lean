@@ -20,7 +20,6 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -29,17 +28,13 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -129,7 +124,7 @@ theorem geodesic_speed_constant
     have hγ_eq : HasGeodesicEquationAt (I := I) g γ t := hγ t
     set α : M := γ t with hα_def
     obtain ⟨-, v, a, hv, hev, ha, hgeo⟩ := hγ_eq
-    set u : ℝ → E := chartCurve (I := I) α γ with hu_def
+    set u : ℝ → E := AlongCurve.chartCurve (I := I) α γ with hu_def
     set V : ℝ → E := fun s => deriv u s with hV_def
     have hv' : HasDerivAt u v t := hv
     have hev' : ∀ᶠ s in nhds t, HasDerivAt u (deriv u s) s := hev
@@ -152,12 +147,12 @@ theorem geodesic_speed_constant
       (t := t) hv' hmem ha' ha'
     have hval0 :
         (∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartGramOnE (I := I) g α l j (u t) *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (u t) *
               chartCoord (E := E) l
                 (a + chartChristoffelContraction (I := I) g α v (V t) (u t)) *
               chartCoord (E := E) j (V t))
           + (∑ i : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-            chartGramOnE (I := I) g α i l (u t) *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l (u t) *
               chartCoord (E := E) i (V t) *
               chartCoord (E := E) l
                 (a + chartChristoffelContraction (I := I) g α v (V t) (u t)))
@@ -167,12 +162,12 @@ theorem geodesic_speed_constant
         rw [hVt]; exact hDV0
       simp only [hcorr0, chartCoord_zero, mul_zero, zero_mul,
         Finset.sum_const_zero, add_zero]
-    have hcov0 : HasDerivAt (fun s => chartGramAlongCurve (I := I) g α γ V V s)
+    have hcov0 : HasDerivAt (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V V s)
         0 t := by
       have := hcov
       rw [hval0] at this
       exact this
-    have hF_eq : F =ᶠ[nhds t] (fun s => chartGramAlongCurve (I := I) g α γ V V s) := by
+    have hF_eq : F =ᶠ[nhds t] (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V V s) := by
       have hsrc_nhds : {s : ℝ | γ s ∈ (chartAt H α).source} ∈ nhds t := by
         have hcont : Continuous γ := hγ_C1.continuous
         exact hcont.continuousAt.preimage_mem_nhds
@@ -186,7 +181,7 @@ theorem geodesic_speed_constant
       have hmf : (mfderiv 𝓘(ℝ, ℝ) I γ s) (1 : ℝ) =
           ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s)) (V s) := by
         rw [hraw, hfderiv_eq]
-      change F s = chartGramAlongCurve (I := I) g α γ V V s
+      change F s = AlongCurve.chartGramAlongCurve (I := I) g α γ V V s
       have hFs : F s =
           (g.inner (γ s))
             (((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s)) (V s))
@@ -203,7 +198,7 @@ theorem geodesic_speed_constant
         rw [hu_def, chartCurve_def]
         exact (extChartAt I α).left_inv (by
           rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hsrc)
-      rw [chartGramOnE_def, hinv]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hinv]
     exact hcov0.congr_of_eventuallyEq hF_eq
   have hF_diff : Differentiable ℝ F :=
     fun t => (hF_deriv t).differentiableAt
@@ -235,7 +230,7 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
   have hγ_eq : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
   set α : M := γ t with hα_def
   obtain ⟨-, v, a, hv, hev, ha, hgeo⟩ := hγ_eq
-  set u : ℝ → E := chartCurve (I := I) α γ with hu_def
+  set u : ℝ → E := AlongCurve.chartCurve (I := I) α γ with hu_def
   set V : ℝ → E := fun r => deriv u r with hV_def
   have hv' : HasDerivAt u v t := hv
   have ha' : HasDerivAt V a t := ha
@@ -256,12 +251,12 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
     (t := t) hv' hmem ha' ha'
   have hval0 :
       (∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α l j (u t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (u t) *
             chartCoord (E := E) l
               (a + chartChristoffelContraction (I := I) g α v (V t) (u t)) *
             chartCoord (E := E) j (V t))
         + (∑ i : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i l (u t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l (u t) *
             chartCoord (E := E) i (V t) *
             chartCoord (E := E) l
               (a + chartChristoffelContraction (I := I) g α v (V t) (u t)))
@@ -271,12 +266,12 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
       rw [hVt]; exact hDV0
     simp only [hcorr0, chartCoord_zero, mul_zero, zero_mul,
       Finset.sum_const_zero, add_zero]
-  have hcov0 : HasDerivAt (fun r => chartGramAlongCurve (I := I) g α γ V V r)
+  have hcov0 : HasDerivAt (fun r => AlongCurve.chartGramAlongCurve (I := I) g α γ V V r)
       0 t := by
     have := hcov
     rw [hval0] at this
     exact this
-  have hF_eq : F =ᶠ[nhds t] (fun r => chartGramAlongCurve (I := I) g α γ V V r) := by
+  have hF_eq : F =ᶠ[nhds t] (fun r => AlongCurve.chartGramAlongCurve (I := I) g α γ V V r) := by
     have hsrc_nhds : {r : ℝ | γ r ∈ (chartAt H α).source} ∈ nhds t := by
       have hcont : ContinuousAt γ t :=
         (hγ_C1.continuousOn.continuousAt (hs.mem_nhds ht))
@@ -292,7 +287,7 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
     have hmf : (mfderiv 𝓘(ℝ, ℝ) I γ r) (1 : ℝ) =
         ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ r)) (V r) := by
       rw [hraw, hfderiv_eq]
-    change F r = chartGramAlongCurve (I := I) g α γ V V r
+    change F r = AlongCurve.chartGramAlongCurve (I := I) g α γ V V r
     have hFr : F r =
         (g.inner (γ r))
           (((trivializationAt E (TangentSpace I) α).symmL ℝ (γ r)) (V r))
@@ -309,7 +304,7 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
       rw [hu_def, chartCurve_def]
       exact (extChartAt I α).left_inv (by
         rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hsrc)
-    rw [chartGramOnE_def, hinv]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hinv]
   exact hcov0.congr_of_eventuallyEq hF_eq
 
 omit [T2Space M] [SigmaCompactSpace M]
@@ -352,8 +347,8 @@ theorem isGeodesicOn_speedSq_const
 
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [PseudoEMetricSpace M]
   [IsRiemannianManifold I M] in
@@ -362,17 +357,17 @@ theorem maximalGeodesic_edist_le_speed_mul_time
     {s t : ℝ}
     (hst : s ≤ t)
     (hγ_smooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1
-      (maximalGeodesic (I := I) g p v) (Set.Icc s t))
+      (Geodesic.Maximal.maximalGeodesic (I := I) g p v) (Set.Icc s t))
     (hSpeedBound : ∀ τ : ℝ,
-      ‖mfderiv 𝓘(ℝ, ℝ) I (maximalGeodesic (I := I) g p v) τ (1 : ℝ)‖ₑ
+      ‖mfderiv 𝓘(ℝ, ℝ) I (Geodesic.Maximal.maximalGeodesic (I := I) g p v) τ (1 : ℝ)‖ₑ
         ≤ ENNReal.ofReal (Real.sqrt ((g.inner p) v v))) :
     riemannianEDist I
-        (maximalGeodesic (I := I) g p v s)
-        (maximalGeodesic (I := I) g p v t) ≤
+        (Geodesic.Maximal.maximalGeodesic (I := I) g p v s)
+        (Geodesic.Maximal.maximalGeodesic (I := I) g p v t) ≤
       ENNReal.ofReal (Real.sqrt ((g.inner p) v v) * (t - s)) := by
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  set γ : ℝ → M := maximalGeodesic (I := I) g p v with hγ_def
+  set γ : ℝ → M := Geodesic.Maximal.maximalGeodesic (I := I) g p v with hγ_def
   set c : ℝ := Real.sqrt ((g.inner p) v v) with hc_def
   have hc_nonneg : (0 : ℝ) ≤ c := Real.sqrt_nonneg _
   have h_pathLen_le :
@@ -408,8 +403,8 @@ theorem maximalGeodesic_edist_le_speed_mul_time
 
 variable [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [CompleteSpace M] in
 theorem maximalGeodesic_cauchySeq_of_tendsto_sup
@@ -417,12 +412,12 @@ theorem maximalGeodesic_cauchySeq_of_tendsto_sup
     {T : ℝ}
     {tₙ : ℕ → ℝ}
     (htₙ_lim : Tendsto tₙ atTop (𝓝 T))
-    (hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I 1 (maximalGeodesic (I := I) g p v))
+    (hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I 1 (Geodesic.Maximal.maximalGeodesic (I := I) g p v))
     (hSpeedBound : ∀ τ : ℝ,
-      ‖mfderiv 𝓘(ℝ, ℝ) I (maximalGeodesic (I := I) g p v) τ (1 : ℝ)‖ₑ
+      ‖mfderiv 𝓘(ℝ, ℝ) I (Geodesic.Maximal.maximalGeodesic (I := I) g p v) τ (1 : ℝ)‖ₑ
         ≤ ENNReal.ofReal (Real.sqrt ((g.inner p) v v))) :
-    CauchySeq (fun n => maximalGeodesic (I := I) g p v (tₙ n)) := by
-  set γ : ℝ → M := maximalGeodesic (I := I) g p v with hγ_def
+    CauchySeq (fun n => Geodesic.Maximal.maximalGeodesic (I := I) g p v (tₙ n)) := by
+  set γ : ℝ → M := Geodesic.Maximal.maximalGeodesic (I := I) g p v with hγ_def
   set c : ℝ := Real.sqrt ((g.inner p) v v) with hc_def
   let C : ℝ≥0 := ⟨c, Real.sqrt_nonneg _⟩
   have hLip : LipschitzWith C γ := by
@@ -452,7 +447,7 @@ theorem maximalGeodesic_cauchySeq_of_tendsto_sup
           rw [edist_dist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hst)]
           rw [ENNReal.coe_nnreal_eq]
           exact ENNReal.ofReal_mul C.2
-  have hcauchy := DifferentialGeometry.Cauchy.cauchySeq_comp_of_lipschitzOnWith
+  have hcauchy := DifferentialGeometry.Topology.EMetricSpace.Cauchy.cauchySeq_comp_of_lipschitzOnWith
     (s := Set.univ) (fun x _ y _ => hLip x y) htₙ_lim (by simp)
   simpa only [hγ_def] using hcauchy
 omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
@@ -488,8 +483,8 @@ theorem exists_maximalGeodesic_limit_tangent_speed_eq
     rw [hs_def]; exact Real.mul_self_sqrt hratio_nn
   rw [step1, hs_sq, div_mul_cancel₀ _ hc_ne]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
@@ -504,8 +499,8 @@ theorem curve_edist_le_speed_mul_time
     (fun τ hτ => hSpeedBound τ ⟨hτ.1.le, hτ.2.le⟩)
   simpa only [← ENNReal.ofReal_mul hc_nonneg] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [CompleteSpace M] in
@@ -545,10 +540,10 @@ theorem curve_cauchy_speed
           rw [edist_dist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hst)]
           rw [ENNReal.coe_nnreal_eq]
           exact ENNReal.ofReal_mul C.2
-  exact DifferentialGeometry.Cauchy.map_nhdsLT_of_lipschitzOnWith hab hLip
+  exact DifferentialGeometry.Topology.EMetricSpace.Cauchy.map_nhdsLT_of_lipschitzOnWith hab hLip
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_curve_limit_of_bounded_speed
@@ -562,8 +557,8 @@ theorem exists_curve_limit_of_bounded_speed
   exact cauchy_map_iff_exists_tendsto.mp
     (curve_cauchy_speed (I := I) hab hc_nonneg hγ_smooth hSpeedBound)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [CompleteSpace M] in
@@ -582,8 +577,8 @@ theorem curve_lim_of_compact
     rw [le_principal_iff, mem_map]
     exact hγK)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   [CompleteSpace M] in
@@ -601,8 +596,8 @@ theorem eventually_mem_nhds_of_tendsto_riemannianEDist
   filter_upwards [hev] with a ha
   exact hc ha
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace M] in
 theorem tendsto_riemannianEDist_of_tendsto_metric_nhds
@@ -616,8 +611,8 @@ theorem tendsto_riemannianEDist_of_tendsto_metric_nhds
   rw [IsRiemannianManifold.out (I := I) (f a) p, riemannianEDist_comm] at ha
   exact ha.le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
  [CompleteSpace M] in
 theorem eventually_mem_nhds_of_tendsto_metric_nhds
@@ -628,8 +623,8 @@ theorem eventually_mem_nhds_of_tendsto_metric_nhds
   exact eventually_mem_nhds_of_tendsto_riemannianEDist (I := I) hs
     (tendsto_riemannianEDist_of_tendsto_metric_nhds (I := I) h)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
  [CompleteSpace M] in
 theorem tendsto_nhds_of_tendsto_metric_nhds
@@ -641,10 +636,10 @@ theorem tendsto_nhds_of_tendsto_metric_nhds
   intro s hs hps
   exact eventually_mem_nhds_of_tendsto_metric_nhds (I := I) (hs.mem_nhds hps) h
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 section
 

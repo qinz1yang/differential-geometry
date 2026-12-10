@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -61,13 +61,13 @@ theorem hcomp (H : FiniteVolumeHyperbolicModel.{u}) (k : ℕ) {ε : ℝ} (hε : 
     fun y hy => (ckErr0_immersion H g' c f y (hlt y hy)).2
   have habs' : ∀ A gHat gBase : SmoothRiemannianMetric (𝓡 3) U,
       (∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤
           min δa (1 / 2)) →
       (∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤
           min δa (1 / 2)) →
       ∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε / 2 :=
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε / 2 :=
     fun A gHat gBase h1 h2 x q hq =>
       habs (N := U) isOpen_univ A gHat gBase
         (fun y _ r hr => (h1 y r hr).trans (min_le_left _ _))
@@ -86,7 +86,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -102,7 +102,7 @@ theorem isotopy_image_ball (H : FiniteVolumeHyperbolicModel.{u}) (E : ℕ → �
   exact isotopy_mem_ball H (E j) (fun μ => (hEb j μ).1) (hsupp j) μ hρr
     (riemannianBallOf_mono _ _ hRr hx)
 
-theorem smoothed_ckErr_threshold {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothed_ckErr_threshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
@@ -161,7 +161,7 @@ theorem smoothed_ckErr_threshold {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨J, fun j hj μ hμ t ht k hk p hp =>
     hJ j hj k (Finset.mem_range.2 (Nat.lt_succ_of_le hk)) μ hμ t ht p hp⟩
 
-theorem exists_alpha_ckErr {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_alpha_ckErr {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)

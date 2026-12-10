@@ -11,10 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
 
 section Geometry
 
@@ -25,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 export DifferentialGeometry.Geometry.Connection (totalNabla0S_chartComponent)
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 omit [FiniteDimensional ℝ E] in
 theorem mapCInfConvergence_sumOn {J : Type*} {W : Set E} (hW : IsOpen W) (s : Finset J)
@@ -47,7 +43,7 @@ end Geometry
 
 section Flow
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

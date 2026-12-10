@@ -14,9 +14,9 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -54,7 +54,7 @@ theorem chartCoeff_eqOn_bilinearComp_fderiv
     rintro y _ rfl v w
     rfl
   ext v w
-  rw [chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, ← hG (τ u) hτu]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, ← hG (τ u) hτu]
   change G.inner (c u) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c u v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c u w) = _
   rw [hd]
   exact key _ _ hστ.symm _ _
@@ -75,10 +75,10 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
     (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K)
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ a (S : Set E), IsCompact S → S ⊆ (σ a).source →
-      MapCPConvergenceOn S (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → Y i) ∘ σ a)) (b a))
     (x : N) {L : Set E} (hL : IsCompact L) (hLt : L ⊆ (extChartAt 𝓘(ℝ, E) x).target) :
-    MapCPConvergenceOn L (K - 1)
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
       (fun i => pullbackMetricCoefficients (g i)
         ((j i : N → Y i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
       (chartCoeff G x) := by
@@ -90,7 +90,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
   have hUo : ∀ ak, IsOpen (U ak) := fun ak =>
     (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x)
       ((σ ak.1).open_target.inter isOpen_ball)
-  refine DifferentialGeometry.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
+  refine DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
     (by rintro _ ⟨ak, rfl⟩; exact hUo ak) ?_ hL ?_
   · rintro _ ⟨⟨a, k⟩, rfl⟩ Q hQ hQU
     let τ : E → E := (σ a).symm ∘ c
@@ -135,4 +135,4 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
     obtain ⟨k, hk⟩ := exists_nat_gt (dist (c u) x)
     exact ⟨U (a, k), ⟨(a, k), rfl⟩, hLt hu, ha, mem_ball.mpr hk⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

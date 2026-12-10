@@ -15,8 +15,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Filter DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open Set Metric Filter DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open scoped BigOperators NNReal ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -132,7 +132,7 @@ theorem exists_three_stage_adjustment_choice (K : ℕ) :
                                ((Ξ st Γ) / 3) * r x * ((r x)⁻¹) ^ j) ∧
                         (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                         (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                          ‖actualZeroSetNormalProjector (gafStageDim st) Z z -
+                          ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector (gafStageDim st) Z z -
                             (P x)ᗮ.starProjection‖ ≤ (Ξ st Γ))) ∧
                   (let N : Set H := ⋃ x ∈ S, ball x (r x);
                     IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧

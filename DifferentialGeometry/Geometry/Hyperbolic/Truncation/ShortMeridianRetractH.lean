@@ -15,7 +15,7 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 def cutoff (b : ℝ) (q : CuspHalfSpace) : CuspHalfSpace :=
   (q.1, halfSpaceOneLift (max (q.2.val 0) b))
@@ -142,4 +142,4 @@ theorem not_mem_interior_core_iff_mem_cuspExterior (p : H.Carrier) :
     obtain ⟨k, hk⟩ := mem_iUnion.mp hp
     exact inclusion_not_mem_range_of_interior T k hc hk
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

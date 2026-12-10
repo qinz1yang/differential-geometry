@@ -16,7 +16,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -28,12 +28,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_trace_linear_cutoff
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ s, TangentSpace I (alpha s))
@@ -218,7 +218,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_trace_linear_cutoff_zero
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ s, TangentSpace I (alpha s))

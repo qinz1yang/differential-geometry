@@ -9,14 +9,14 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
+namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.Coordinates
+
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -30,11 +30,11 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
     (TT SS : M × ℝ → ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)
     (_hT : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-        (fun p : M × ℝ => (TT p) (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+        (fun p : M × ℝ => (TT p) (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T))
     (_hS : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-        (fun p : M × ℝ => (SS p) (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+        (fun p : M × ℝ => (SS p) (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
         (fun p : M × ℝ =>
@@ -54,7 +54,7 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
       have hT0 := hT (fun i : Fin 0 => Fin.elim0 i)
       have hS0 := hS (fun i : Fin 0 => Fin.elim0 i)
       have hempty :
-          (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))
+          (fun k : Fin 0 => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))
             = (fun i : Fin 0 => (Fin.elim0 i : E)) := by
         funext i; exact Fin.elim0 i
       have hT_smooth :
@@ -63,7 +63,7 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
             ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
         have : (fun p : M × ℝ => (TT p) (fun i : Fin 0 => Fin.elim0 i)) =
             (fun p : M × ℝ => (TT p)
-              (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
+              (fun k : Fin 0 => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
           funext p; congr 1; rw [hempty]
         rw [this]; exact hT0
       have hS_smooth :
@@ -72,7 +72,7 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
             ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
         have : (fun p : M × ℝ => (SS p) (fun i : Fin 0 => Fin.elim0 i)) =
             (fun p : M × ℝ => (SS p)
-              (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
+              (fun k : Fin 0 => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
           funext p; congr 1; rw [hempty]
         rw [this]; exact hS0
       exact hT_smooth.mul hS_smooth
@@ -83,10 +83,10 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
           fun p : M × ℝ =>
             ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p.1)⁻¹ i j *
+                (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p.1)⁻¹ i j *
                   chartTensorInnerPointwise0s (I := I) (M := M) n g α p.1
-                    ((TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                    ((SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+                    ((TT p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                    ((SS p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
         funext p
         rw [chartTensorInnerPointwise_0s_succ]
       rw [heq]
@@ -99,17 +99,17 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
         rw [hbase_eq] at hinv
         exact (hinv.of_le hN).comp contMDiffOn_fst (fun p hp => hp.1)
       · refine ih
-            (fun p : M × ℝ => (TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (fun p : M × ℝ => (SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+            (fun p : M × ℝ => (TT p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (fun p : M × ℝ => (SS p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
             ?_ ?_
         · intro ψ
           set ψ' : Fin (n + 1) → Fin (Module.finrank ℝ E) :=
             Fin.cons (α := fun _ => Fin (Module.finrank ℝ E)) i ψ with hψ'
           have heq' :
-              (fun p : M × ℝ => ((TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+              (fun p : M × ℝ => ((TT p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
                 = fun p : M × ℝ =>
-                    (TT p) (fun k : Fin (n + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ' k)) := by
+                    (TT p) (fun k : Fin (n + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ' k)) := by
             funext p
             rw [ContinuousMultilinearMap.curryLeft_apply]
             congr 1
@@ -123,10 +123,10 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_ofOrder
           set ψ' : Fin (n + 1) → Fin (Module.finrank ℝ E) :=
             Fin.cons (α := fun _ => Fin (Module.finrank ℝ E)) j ψ with hψ'
           have heq' :
-              (fun p : M × ℝ => ((SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
-                  (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
+              (fun p : M × ℝ => ((SS p).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
+                  (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
                 = fun p : M × ℝ =>
-                    (SS p) (fun k : Fin (n + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ' k)) := by
+                    (SS p) (fun k : Fin (n + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ' k)) := by
             funext p
             rw [ContinuousMultilinearMap.curryLeft_apply]
             congr 1
@@ -146,14 +146,14 @@ theorem tensorInnerPointwise_jointContMDiffOn
         (fun p : M × ℝ =>
           loweredCompose (I := I) (M := M) g r s α p.1 (TensorRSSpace.toModel (A p))
             (fun k : Fin (r + s) =>
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T))
     (hB : ∀ φ : Fin (r + s) → Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
         (fun p : M × ℝ =>
           loweredCompose (I := I) (M := M) g r s α p.1 (TensorRSSpace.toModel (B p))
             (fun k : Fin (r + s) =>
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
       (fun p : M × ℝ =>
@@ -178,5 +178,5 @@ theorem tensorInnerPointwise_jointContMDiffOn
     (fun p => loweredCompose (I := I) (M := M) g r s α p.1 (TensorRSSpace.toModel (B p)))
     hA hB
 
-end Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric

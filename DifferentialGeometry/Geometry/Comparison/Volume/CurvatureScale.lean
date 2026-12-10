@@ -9,14 +9,13 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -61,7 +60,7 @@ theorem ballVolume_ratio_at_curvature_scale [I.Boundaryless]
     (ha : 0 < a) (haR : a ≤ R)
     (hscale : ENNReal.ofReal R ≤ curvatureRadius g p) :
     ENNReal.ofReal (Real.exp (-4) * (a / (2 * R)) ^ 3) *
-        DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p a := by
+        DifferentialGeometry.Geometry.Measure.ballVolume g p R ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p a := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hR : 0 < R := ha.trans_le haR
   have hRic : ∀ y ∈ riemannianBallOf g p R,
@@ -81,7 +80,7 @@ theorem ballVolume_ratio_at_curvature_scale [I.Boundaryless]
   have hexp : -(2 / R * (2 : ℝ) * R) = -4 := by
     field_simp
     ring
-  simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat, hexp, DifferentialGeometry.Geometry.Collapse.ballVolume] using h
+  simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat, hexp, DifferentialGeometry.Geometry.Measure.ballVolume] using h
 
 omit [CompleteSpace E] in
 theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
@@ -90,8 +89,8 @@ theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
     (hg : RiemannianMetricComplete g) (p : M) {a R ε : ℝ}
     (ha : 0 < a) (haR : a ≤ R)
     (hscale : ENNReal.ofReal R ≤ curvatureRadius g p)
-    (hsmall : DifferentialGeometry.Geometry.Collapse.ballVolume g p a ≤ ENNReal.ofReal (ε * a ^ 3)) :
-    DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
+    (hsmall : DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (ε * a ^ 3)) :
+    DifferentialGeometry.Geometry.Measure.ballVolume g p R ≤ ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
   have hR : 0 < R := ha.trans_le haR
   let c := Real.exp (-4) * (a / (2 * R)) ^ 3
   have hc : 0 < c := by dsimp only [c]; positivity
@@ -108,12 +107,12 @@ theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
   apply (ENNReal.mul_le_mul_iff_right
     (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top).mp
   calc
-    ENNReal.ofReal c * DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p a := hratio
+    ENNReal.ofReal c * DifferentialGeometry.Geometry.Measure.ballVolume g p R ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p a := hratio
     _ ≤ ENNReal.ofReal (ε * a ^ 3) := hsmall
     _ = ENNReal.ofReal c * ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
       rw [← ENNReal.ofReal_mul hc.le, hfactor]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -123,12 +122,10 @@ open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -140,37 +137,37 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-theorem CurvatureJetTerm.finSum_eval
+theorem finSum_eval
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) {n : ℕ}
-    (terms : Fin n → DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm)
+    (terms : Fin n → DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm)
     (q : ℝ × ℝ) :
-    (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.finSum terms).eval
+    (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm.finSum terms).eval
         (I := I) g hEnorm p u a b q =
       ∑ i, (terms i).eval (I := I) g hEnorm p u a b q := by
   induction n with
   | zero =>
-      rw [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.finSum]
+      rw [DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm.finSum]
       change (0 : TangentSpace I
         (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))) =
           ∑ i : Fin 0, (terms i).eval (I := I) g hEnorm p u a b q
       simp only [Finset.univ_eq_empty, Finset.sum_empty]
   | succ n ih =>
-      rw [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.finSum]
+      rw [DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm.finSum]
       change
         (terms 0).eval (I := I) g hEnorm p u a b q +
-            (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.finSum
+            (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm.finSum
               (fun i ↦ terms i.succ)).eval (I := I) g hEnorm p u a b q =
           ∑ i, (terms i).eval (I := I) g hEnorm p u a b q
       rw [Fin.sum_univ_succ, ih]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm
 
 end
 

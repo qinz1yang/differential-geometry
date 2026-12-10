@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Metric.LieDerivative
 
 universe uE uH uM
 
@@ -22,9 +22,8 @@ variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 open DifferentialGeometry.Geometry (spatial_pushforward_chartCoord_contMDiffAt)
 
@@ -115,10 +114,10 @@ theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_veloci
         (contMDiffAt_extChartAt (I := I) (x := γ t)).of_le h8le
       exact hφ.comp t hγ_at
     exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
+  have hmc := Comparison.Variation.FirstVariation.metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
     g γ V W t hγ_at.continuousAt hchartDeriv (hchartRepDiff v) (hchartRepDiff w)
-  have hG2v := DifferentialGeometry.RicciFlow.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
-  have hG2w := DifferentialGeometry.RicciFlow.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
+  have hG2v := DifferentialGeometry.Geometry.Comparison.Variation.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
+  have hG2w := DifferentialGeometry.Geometry.Comparison.Variation.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
   have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
       = -g.inner ((Φ_fam t : M → M) x)
           ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
@@ -140,7 +139,7 @@ theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_veloci
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w) := by
     rw [hAval, hBval,
-      DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+      DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
     ring
   have hmc' : HasDerivAt (fun s : ℝ => g.inner (γ s) (V s) (W s))
       (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
@@ -183,6 +182,6 @@ theorem flow_metric_pairing_hasDerivWithinAt
     lieDerivMetric_smul_vectorField]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Metric.LieDerivative
 
 end

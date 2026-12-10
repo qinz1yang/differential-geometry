@@ -16,9 +16,9 @@ public section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-open CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] {H : Type*} [TopologicalSpace H]
@@ -45,13 +45,13 @@ theorem exists_parallel_orthonormal_frame_of_contMDiff
       (∀ t ∈ Set.Icc (0 : ℝ) L, DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g γ V t = 0) :=
     fun i =>
-      Variation.exists_parallel_transport_on_Icc
+      ParallelTransport.Construction.exists_parallel_transport_on_Icc
         (I := I) g γ hN hγ hL (v i)
   choose Vfun hV0 hVdiff hVpar using htransport
   refine ⟨Vfun, hV0, hVdiff, hVpar, ?_⟩
   intro t ht i j
   have hconst :=
-    Variation.parallel_transport_preserves_inner_product
+    ParallelTransport.Construction.parallel_transport_preserves_inner_product
       (I := I) g γ hN hγ (Vfun i) (Vfun j)
       (hVdiff i) (hVdiff j) (hVpar i) (hVpar j) t ht
   rw [hconst, hV0 i, hV0 j]
@@ -95,11 +95,11 @@ private theorem exists_parallel_frame_on_Icc_zero
   · intro i
     exact hFG0 i
   · intro i t ht
-    have hrep := chartRep_congr_curve (I := I) (F i) (FG i)
+    have hrep := Derivative.chartRep_congr_curve (I := I) (F i) (FG i)
       (hgerm t ht).symm (hfield i t)
     exact hrep.differentiableAt_iff.mpr (hFGdiff i t (hsub ht))
   · intro i t ht
-    have hcongr := covDerivAlong_congr_curve (I := I) g (F i) (FG i)
+    have hcongr := Derivative.covDerivAlong_congr_curve (I := I) g (F i) (FG i)
       (hgerm t ht).symm (hfield i t)
     exact hcongr.trans (hFGpar i t (hsub ht))
   · intro t ht i j
@@ -155,7 +155,7 @@ theorem exists_parallel_frame_on_Icc
   · intro i t ht
     have hcomp := (hFΓdiff i (t - a) (htshift t ht)).comp t
       (differentiableAt_id.sub_const a)
-    have hrep := chartRep_congr_curve (I := I) (F i) (fun s => FΓ i (s - a))
+    have hrep := Derivative.chartRep_congr_curve (I := I) (F i) (fun s => FΓ i (s - a))
       (hcurve t) (hfield i t)
     apply hrep.differentiableAt_iff.mpr
     exact hcomp
@@ -163,10 +163,10 @@ theorem exists_parallel_frame_on_Icc
     have htV : t - a ∈ V := hVseg (htshift t ht)
     have hΓat : MDifferentiableAt 𝓘(ℝ, ℝ) I Γ (t - a) :=
       ((hΓ (t - a) htV).contMDiffAt (hV.mem_nhds htV)).mdifferentiableAt (by norm_num)
-    have hcomp := covDerivAlong_comp g Γ (FΓ i) (fun s => s - a) t hΓat
+    have hcomp := Derivative.covDerivAlong_comp g Γ (FΓ i) (fun s => s - a) t hΓat
       (hFΓdiff i (t - a) (htshift t ht)) (differentiableAt_id.sub_const a)
     rw [hFΓpar i (t - a) (htshift t ht), smul_zero] at hcomp
-    exact (covDerivAlong_congr_curve g (F i) (fun s => FΓ i (s - a))
+    exact (Derivative.covDerivAlong_congr_curve g (F i) (fun s => FΓ i (s - a))
       (hcurve t) (hfield i t)).trans hcomp
   · intro t ht i j
     have h := hFΓON (t - a) (htshift t ht) i j
@@ -176,7 +176,7 @@ theorem exists_parallel_frame_on_Icc
     rw [sub_add_cancel] at h
     exact h
 
-open Variation _root_.Bundle in
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction _root_.Bundle in
 theorem exists_smooth_parallel_frame_on_Ioo
     (q : SmoothRiemannianMetric I M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
@@ -261,13 +261,13 @@ theorem exists_smooth_parallel_frame_on_Ioo
       DifferentiableAt Real (chartRepAt (I := I) alpha (F i) s) s := by
     intro i s hs
     have hAt := (hFsmooth i s hs).contMDiffAt (isOpen_Ioo.mem_nhds hs)
-    exact (differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (hAt.of_le (by
+    exact (Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (hAt.of_le (by
       change (↑(2 : ℕ∞) : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       exact WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))))
   have hFpar : ∀ i, ∀ s ∈ Set.Ioo (a - eps) (b + eps),
       covDerivAlong (I := I) q alpha (F i) s = 0 := by
     intro i s hs
-    have hcomp := covDerivAlong_comp (I := I) q beta (P i) phi s
+    have hcomp := Derivative.covDerivAlong_comp (I := I) q beta (P i) phi s
       (hbeta.mdifferentiableAt (by simp)) (hPdiff i (phi s) (hrev s hs i))
       hphiDiff.differentiableAt
     have hzero := hPpar i (phi s) (hrev s hs i)
@@ -345,13 +345,13 @@ theorem exists_smooth_parallel_orthonormal_frame_on_Ioo
       (∀ s ∈ Set.Ioo (a - eps) (b + eps), ∀ i j,
         q.inner (alpha s) (F i s) (F j s) = if i = j then 1 else 0) := by
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) q (alpha b)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) q (alpha b)
   obtain ⟨eps, heps, F, _, hF⟩ :=
     exists_smooth_parallel_frame_on_Ioo q alpha halpha hab basis hbasis
   exact ⟨eps, heps, F, hF⟩
 
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 omit [I.Boundaryless] in
 theorem mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame {n : ℕ} {x : M}
@@ -374,4 +374,4 @@ theorem mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame {n : 
       simpa using h)
     i j
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Connection.ParallelTransport

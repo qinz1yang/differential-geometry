@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

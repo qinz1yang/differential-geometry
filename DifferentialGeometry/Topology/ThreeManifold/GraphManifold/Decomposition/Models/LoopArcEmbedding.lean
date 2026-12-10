@@ -8,20 +8,19 @@ public import DifferentialGeometry.Topology.Manifold.Interval.Embedding
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def arcRecover (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
-  (3 / 5 - Complex.arg (modelPlaneComplex z) / modelAngleScale 1) / (6 / 5)
+  (3 / 5 - Complex.arg (SolidTorus.modelPlaneComplex z) / SolidTorus.modelAngleScale 1) / (6 / 5)
 
 private theorem arcRecover_left (t : Set.Icc (0 : ℝ) 1) :
     arcRecover (loopBallArcBase t).val = t.val := by
   unfold arcRecover
   rw [loopBallArcBase_arg]
-  have hk := modelAngleScale_pos (by norm_num : 0 < 1)
-  have hd : (-modelAngleScale 1 * GraphManifold.latitudeHeight t) / modelAngleScale 1 =
+  have hk := SolidTorus.modelAngleScale_pos (by norm_num : 0 < 1)
+  have hd : (-SolidTorus.modelAngleScale 1 * GraphManifold.latitudeHeight t) / SolidTorus.modelAngleScale 1 =
       -GraphManifold.latitudeHeight t := by
     rw [div_eq_iff hk.ne']
     ring
@@ -32,10 +31,10 @@ private theorem arcRecover_left (t : Set.Icc (0 : ℝ) 1) :
 private theorem arcRecover_smooth (t : Set.Icc (0 : ℝ) 1) :
     ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ arcRecover (loopBallArcBase t).val := by
   have harg : ContDiffAt ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 2) =>
-      Complex.arg (modelPlaneComplex z)) (loopBallArcBase t).val :=
+      Complex.arg (SolidTorus.modelPlaneComplex z)) (loopBallArcBase t).val :=
     (DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane
       (loopBallArcBase_slit t)).comp _
-      modelPlaneComplex.toContinuousLinearEquiv.contDiff.contDiffAt
+      SolidTorus.modelPlaneComplex.toContinuousLinearEquiv.contDiff.contDiffAt
   exact ((contDiffAt_const.sub (harg.div_const _)).div_const _).contMDiffAt
 
 private theorem arcAmbient_embedding : IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞

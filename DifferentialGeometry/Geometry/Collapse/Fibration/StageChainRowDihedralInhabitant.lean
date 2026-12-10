@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] dihedralTinyMetricSpace
 
@@ -123,7 +121,7 @@ theorem core_row_dihedralTiny (Kj : ℕ) :
       (C : StageChain (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas Kj Ξ Γ S eg
         c cw),
       0 < β₂ ∧
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex
         (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
         (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero => ℝ²)) ∞ C.E ∧
       (∀ p, ‖C.E p - cgpGlobalMap (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily

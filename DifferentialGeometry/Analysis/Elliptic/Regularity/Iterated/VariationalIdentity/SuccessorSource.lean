@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Variati
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -14,27 +12,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace IteratedVariationalIdentitySuccessorSource
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.IteratedMixedPartials
-open DifferentialGeometry.Analysis.Laplacian.IteratedDifferentiatedData
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -47,12 +40,12 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 private abbrev Kα (α : M) : Set EuclN :=
-  chartImagePOUTsupport (I := I) (M := M) α
+  Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_compact (α : M) :
     IsCompact (Kα (I := I) (M := M) α) :=
-  chartImagePOUTsupport_isCompact (I := I) (M := M) α
+  Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_meas (α : M) :
@@ -61,8 +54,8 @@ private lemma Kα_meas (α : M) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma Kα_subset_target (α : M) :
-    Kα (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    Kα (I := I) (M := M) α ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem per_pair_ibp_chosenMthMixed
@@ -74,7 +67,7 @@ theorem per_pair_ibp_chosenMthMixed
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     {φ : EuclN → ℝ}
@@ -286,7 +279,7 @@ noncomputable def fChartEffectiveStep
     (dirs : Fin m → Fin (Module.finrank ℝ E))
     (fChartEffectivePrev : EuclN → ℝ)
     (l : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
-  Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+  Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
     (fun y => fChartEffectiveStepNumerator
         (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l y /
       densityOnEuclid (I := I) g α y)
@@ -300,7 +293,7 @@ theorem fChartEffectiveStep_apply
     (l : Fin (Module.finrank ℝ E))
     (y : EuclN) :
     fChartEffectiveStep (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l y =
-      Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+      Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
         (fun z => fChartEffectiveStepNumerator
           (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l z /
           densityOnEuclid (I := I) g α z) y := rfl
@@ -317,12 +310,12 @@ theorem density_mul_fChartEffectiveStep_eq_indicator_numerator
       (I := I) (M := M) α) :
     densityOnEuclid (I := I) g α y *
         fChartEffectiveStep (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l y =
-      Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+      Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
         (fun z => fChartEffectiveStepNumerator
           (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l z) y := by
   classical
   rw [fChartEffectiveStep_apply]
-  by_cases hy_K : y ∈ chartImagePOUTsupport (I := I) (M := M) α
+  by_cases hy_K : y ∈ Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
   · rw [Set.indicator_of_mem hy_K, Set.indicator_of_mem hy_K]
     have h_pos : 0 < densityOnEuclid (I := I) g α y :=
       densityOnEuclid_pos (I := I) g α hy
@@ -342,7 +335,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   obtain ⟨C, hC_bd⟩ :=
-    DiffChartEffectiveSource.exists_abs_bound_of_continuousOn_compact (I := I) (M := M) (α := α)
+    DiffChart.Differentiated.exists_abs_bound_of_continuousOn_compact (I := I) (M := M) (α := α)
       hh_contOn (Kα_compact (I := I) (M := M) α)
       (Kα_subset_target (I := I) (M := M) α)
   have h_meas :
@@ -358,7 +351,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
     refine Filter.Eventually.of_forall ?_
     intro y hy
     exact hC_bd y hy
-  exact DiffChartEffectiveSource.memLp_two_mul_of_bounded (h := h) h_meas h_ae_bd hf
+  exact DiffChart.Differentiated.memLp_two_mul_of_bounded (h := h) h_meas h_ae_bd hf
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma memLp_restrict_Kα_of_memLp_chartTarget
@@ -391,7 +384,7 @@ private lemma termA_pair_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (l : Fin (Module.finrank ℝ E))
@@ -413,7 +406,7 @@ private lemma termA_pair_memLp_vol_K
       (Kα_compact (I := I) (M := M) α)
       (Kα_subset_target (I := I) (M := M) α)
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
-    (DiffChartEffectiveSource.weightedInvGramDerivOnEuclid_partial_continuousOn
+    (DiffChart.Differentiated.weightedInvGramDerivOnEuclid_partial_continuousOn
       (I := I) (M := M) g α i j l) h_factor
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -426,7 +419,7 @@ private lemma termB_pair_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 2) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (l : Fin (Module.finrank ℝ E))
@@ -461,7 +454,7 @@ private lemma termC_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (l : Fin (Module.finrank ℝ E)) :
@@ -476,7 +469,7 @@ private lemma termC_memLp_vol_K
         (d := Module.finrank ℝ E) m 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α) := by
     exact h_chart_regularity_1.le_succ
@@ -508,7 +501,7 @@ private lemma termD_memLp_vol_K
   have h_prev_vol_K :
       MemLp fChartEffectivePrev 2
         ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
+    ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
       (I := I) (M := M) (g := g) (α := α) h_prev_memLp_weighted
       (Kα_compact (I := I) (M := M) α)
       (Kα_meas (I := I) (M := M) α)
@@ -551,7 +544,7 @@ private lemma termE_memLp_vol_K
           ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) :=
       memLp_restrict_Kα_of_memLp_chartTarget (I := I) (M := M) α h_global
     exact memLp_two_continuousOn_mul_on_Kα (α := α)
-      (densityOnEuclid_continuousOn (I := I) g α) h_K
+      (ChartBilinear.densityOnEuclid_continuousOn (I := I) g α) h_K
   · have h_zero :
         DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 l fChartEffectivePrev
@@ -579,7 +572,7 @@ private lemma fChartEffectiveStepNumerator_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (h_chart_regularity_2 :
@@ -587,7 +580,7 @@ private lemma fChartEffectiveStepNumerator_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 2) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (fChartEffectivePrev : EuclN → ℝ)
@@ -650,7 +643,7 @@ private lemma fChartEffectiveStepNumerator_div_density_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (h_chart_regularity_2 :
@@ -658,7 +651,7 @@ private lemma fChartEffectiveStepNumerator_div_density_memLp_vol_K
         (d := Module.finrank ℝ E) (m + 2) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (fChartEffectivePrev : EuclN → ℝ)
@@ -687,7 +680,7 @@ private lemma fChartEffectiveStepNumerator_div_density_memLp_vol_K
     rw [one_div, mul_comm, ← div_eq_mul_inv]
   rw [h_eq]
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
-    (DiffChartEffectiveSource.one_div_densityOnEuclid_continuousOn (I := I) (M := M) g α) h_num
+    (DiffChart.Differentiated.one_div_densityOnEuclid_continuousOn (I := I) (M := M) g α) h_num
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fChartEffectiveStep_memLp_two_weighted
@@ -699,7 +692,7 @@ theorem fChartEffectiveStep_memLp_two_weighted
         (d := Module.finrank ℝ E) (m + 1) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     (h_chart_regularity_2 :
@@ -707,7 +700,7 @@ theorem fChartEffectiveStep_memLp_two_weighted
         (d := Module.finrank ℝ E) (m + 2) 2
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
     {fChartEffectivePrev : EuclN → ℝ}
@@ -754,16 +747,16 @@ theorem fChartEffectiveStep_memLp_two_weighted
     congr 1
     exact Set.inter_eq_self_of_subset_left hK_in
   rw [h_double_restrict]
-  refine DiffChartEffectiveSource.memLp_chartPulledWeighted_of_memLp_volume
+  refine DiffChart.Differentiated.memLp_chartPulledWeighted_of_memLp_volume
     (g := g) (α := α) hK_compact hK_meas hK_in ?_
   exact fChartEffectiveStepNumerator_div_density_memLp_vol_K
     (I := I) (M := M) g α u_h m dirs
     h_chart_regularity_1 h_chart_regularity_2 fChartEffectivePrev
     h_prev_memLp_weighted l
 
-end IteratedVariationalIdentitySuccessorSource
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
 
 end

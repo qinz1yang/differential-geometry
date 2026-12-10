@@ -49,7 +49,7 @@ noncomputable section
 section
 open scoped EuclideanSpace
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 theorem flatCircle_model_atlas :
@@ -106,7 +106,7 @@ def sphereTwoTimesCircleToPeriodic :
 
 def sphereTwoTimesCircleMetric : SmoothRiemannianMetric ((𝓡 2).prod (𝓡 1))
     DifferentialGeometry.Topology.SphereTwoTimesCircle :=
-  Diffeomorph.pullbackMetricCross periodicCylinderMetric sphereTwoTimesCircleToPeriodic
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross periodicCylinderMetric sphereTwoTimesCircleToPeriodic
 
 theorem sphereTwoTimesCircle_complete_model_atlas :
     CompleteModelAtlas sphereTwoTimesCircleMetric sphericalProductModelMetric :=
@@ -121,7 +121,7 @@ theorem sphereTwoTimesCircle_factor_geometry
     (f : M ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ DifferentialGeometry.Topology.SphereTwoTimesCircle) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) M,
       CompleteModelAtlas g sphericalProductModelMetric :=
-  ⟨Diffeomorph.pullbackMetricCross sphereTwoTimesCircleMetric f,
+  ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross sphereTwoTimesCircleMetric f,
     sphereTwoTimesCircle_complete_model_atlas.pullback f⟩
 end
 

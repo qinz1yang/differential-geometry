@@ -21,27 +21,27 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+variable (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
-    (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (P.S.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (P.S.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)
-    (hradial : ∀ j r, metricDistance (P.S.metric 0) P.basepoint (rays (j, r)) = r)
+    (hradial : ∀ j r, DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) P.basepoint (rays (j, r)) = r)
     (f : ℕ → Fin 2 × ℝ≥0 → P.M) (hcluster : MapClusterPt rays atTop f)
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ r : ℝ≥0, 0 < r → theta ≤ comparisonAngle r r
-      (metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r))))
+      (DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r))))
     (H : ℝ) :
     ∃ r : ℝ≥0, 0 < r ∧
       ((∃ᶠ i in atTop, (e.symm (f i (0, r))).2 < -H ∧
@@ -53,7 +53,7 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
   let r : ℝ≥0 := ⟨R, hR.le⟩
   have hbaseinv : e.symm P.basepoint = (p, (0 : ℝ)) := by
     rw [← hmark, e.symm_apply_apply]
-  have hdist (z w : P.M) : metricDistance (P.S.metric 0) z w =
+  have hdist (z w : P.M) : DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) z w =
       (riemannianEDistOf (Geometry.Neck.cylinderReference.metric 0) (e.symm z) (e.symm w)).toReal := by
     have hh := edistOf_pullbackMetricCross (P.S.metric 0) e (e.symm z) (e.symm w)
     rw [hmetric, e.apply_symm_apply, e.apply_symm_apply] at hh
@@ -64,7 +64,7 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
     change abs (R - abs ((0 : ℝ) - (e.symm (rays (j, r))).2)) ≤ D at hh
     simpa only [zero_sub, abs_neg] using hh
   have hpairerr :
-      |metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r)) -
+      |DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r)) -
         (|(e.symm (rays (0, r))).2 - (e.symm (rays (1, r))).2|)| ≤ D := by
     rw [hdist]
     exact herror Geometry.Neck.cylinderReference _ _
@@ -104,22 +104,22 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
 
 theorem exists_strict_original_inverse_arm_endpoint_sides
     {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-    [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
-    (g : ∀ i, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M i)) (x : ∀ i, M i)
-    (Psi : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M (M i) ∞)
+    [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)]
+    (g : ∀ i, SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (M i)) (x : ∀ i, M i)
+    (Psi : ∀ i, PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M (M i) ∞)
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
     (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm (g i) (x i))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt (Q i) * (arms i j).length) atTop atTop)
-    (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (P.S.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (P.S.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)
-    (hradial : ∀ j r, metricDistance (P.S.metric 0) P.basepoint (rays (j, r)) = r)
+    (hradial : ∀ j r, DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) P.basepoint (rays (j, r)) = r)
     (hcluster : MapClusterPt rays atTop
       (fun i z => (Psi i).symm ((arms i z.1).point ((z.2 : ℝ) / Real.sqrt (Q i)))))
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ r : ℝ≥0, 0 < r → theta ≤ comparisonAngle r r
-      (metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r)))) (H : ℝ) :
+      (DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) (rays (0, r)) (rays (1, r)))) (H : ℝ) :
     ∃ r : ℝ≥0, 0 < r ∧
       ((∃ᶠ i in atTop,
         (r : ℝ) / Real.sqrt (Q i) ∈ Ioo 0 (arms i 0).length ∧

@@ -13,9 +13,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Riemannian.Geodesic
-open Riemannian.AlongCurve
-open Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -71,13 +71,13 @@ theorem derivAlongWithin_leviCivita_eq_covDerivAlong
       (mfderiv 𝓘(ℝ, ℝ) I γ t ((NormedSpace.fromTangentSpace t).symm 1)) =
         deriv (chartCurve (I := I) (γ t) γ) t := by
     have h :=
-      Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) hγ (γ t) (mem_chart_source H (γ t))
     change trivToE (I := I) (γ t) (γ t)
       ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] _) (1 : ℝ)) = _
     rw [trivToE, h]
     exact fderiv_apply_one_eq_deriv
-  simp only [CovariantDerivative.derivAlongWithin, covDerivAlong_def, chartCovDerivAlong_def,
+  simp only [CovariantDerivative.derivAlongWithin, covDerivAlong_def, ParallelTransport.chartCovDerivAlong_def,
     derivWithin_of_mem_nhds hJ, mfderivWithin_of_mem_nhds hJ]
   rw [connectionForm_leviCivita_apply g (γ t) hgood, hvel]
   rfl
@@ -98,7 +98,7 @@ theorem derivAlongWithin_velocity_eq_zero_of_hasGeodesicEquationAt
     (by rw [mfderivWithin_of_mem_nhds hJ])]
   rw [derivAlongWithin_leviCivita_eq_covDerivAlong g γ _ hJ
     (hγ.mdifferentiableAt (by norm_num)) hint]
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t hγ hgeo
+  exact ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t hγ hgeo
 
 end DifferentialGeometry.Geometry.Connection
 
@@ -106,7 +106,7 @@ namespace CovariantDerivative
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -140,7 +140,7 @@ end CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

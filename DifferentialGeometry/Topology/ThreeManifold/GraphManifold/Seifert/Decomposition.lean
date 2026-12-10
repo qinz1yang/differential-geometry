@@ -30,7 +30,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
   (Manifold.exists_manifoldOrientation_diffeomorph_map sphereOneDiffeomorphCircle
@@ -79,7 +79,7 @@ theorem toTorusGluing_torusMap (i : Fin T.pairing.count) (t : Torus) :
 end Gluing
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem externalCount_eq_zero : T.externalCount = 0 := by
   by_contra h
@@ -237,16 +237,15 @@ end Closed
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 variable {P : ConnectedClosedOrientedManifold.{u} 3}
 
-def toTorusDecomposition (G : RawGraphPresentation (NoCuts.carrier P)) : TorusDecomposition P :=
+def toTorusDecomposition (G : RawGraphPresentation (Geometrization.carrier P)) : TorusDecomposition P :=
   G.toTorusPresentation.toTorusDecomposition
 
-variable (G : RawGraphPresentation (NoCuts.carrier P))
+variable (G : RawGraphPresentation (Geometrization.carrier P))
 
 @[simp] theorem toTorusDecomposition_components_count :
     G.toTorusDecomposition.components.count = G.components.count := rfl
@@ -260,4 +259,4 @@ theorem toTorusDecomposition_torusInPrime (i : Fin G.toTorusDecomposition.bounda
       G.toTorusDecomposition.reconstruction i t = G.seam i (t, 0) :=
   G.toTorusPresentation.toTorusDecomposition_torusInPrime i t
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

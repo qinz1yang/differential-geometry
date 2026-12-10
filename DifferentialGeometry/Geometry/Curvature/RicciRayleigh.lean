@@ -13,16 +13,15 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 abbrev RicciRayleigh.E3 := EuclideanSpace ℝ (Fin 3)
 
 def upperRicciTensorAt (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3) :
     Tensor02At (I := 𝓡 3) (M := RicciRayleigh.E3) x :=
-  (metricScalarAt g x / 2) • metricTensorField g x - metricRicciAt g x
+  (metricScalarAt g x / 2) • Connection.MetricCompatibility.Tensor.metricTensorField g x - metricRicciAt g x
 
 def upperRicciRayleighAt (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x v : RicciRayleigh.E3) : ℝ :=
   ((metricScalarAt g x / 2) * g.inner x v v - ricciTensor g x v v) /
@@ -48,7 +47,7 @@ private noncomputable def upperRicciBilin
 private noncomputable def upperRicciEndo
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3) :
     TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x :=
-  ((metricFlatMap (I := 𝓡 3) g x).symm.toLinearMap.comp
+  ((DifferentialGeometry.Geometry.Metric.metricFlatMap (I := 𝓡 3) g x).symm.toLinearMap.comp
     ((ContinuousLinearMap.coeLM ℝ).comp
       (upperRicciBilin g x).toLinearMap)).toContinuousLinearMap
 
@@ -56,9 +55,9 @@ private theorem upperRicciEndo_inner
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3)
     (v w : TangentSpace (𝓡 3) x) :
     g.inner x (upperRicciEndo g x v) w = upperRicciBilin g x v w := by
-  change g.inner x (metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v)) w =
+  change g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v)) w =
     upperRicciBilin g x v w
-  exact inner_metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v) w
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v) w
 
 private theorem upperRicciBilin_symm
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3)

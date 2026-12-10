@@ -42,11 +42,11 @@ theorem exists_subdivision_faces_near_compact
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) {A U : Set E}
     (hA : IsCompact A) (hU : IsOpen U) (hAU : A ⊆ U) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ ∀ s ∈ L.faces,
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ ∀ s ∈ L.faces,
         (convexHull ℝ (s : Set E) ∩ A).Nonempty → convexHull ℝ (s : Set E) ⊆ U := by
   classical
   obtain ⟨δ, hδ, hδU⟩ := hA.exists_thickening_subset_open hU hAU
-  obtain ⟨L, hL, heq, href, hmesh, -⟩ := exists_fine_subdivision K hK hδ
+  obtain ⟨L, hL, heq, href, hmesh, -⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_fine_subdivision K hK hδ
   refine ⟨L, hL, heq, href, ?_⟩
   intro s hs hmeet x hx
   obtain ⟨a, has, haA⟩ := hmeet
@@ -62,7 +62,7 @@ theorem exists_local_replacement_subdivision
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) {A U : Set E}
     (hA : IsCompact A) (hU : IsOpen U) (hAU : A ⊆ U) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ ∀ g h : C(L.space, F), ∃ f : C(L.space, F),
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ ∀ g h : C(L.space, F), ∃ f : C(L.space, F),
         (∀ x : L.space, x.1 ∉ U → f x = g x) ∧
         (∀ x, h x = g x → f x = g x) ∧ (∀ x, ‖f x - g x‖ ≤ ‖h x - g x‖) ∧
         (∀ s ∈ L.faces, (convexHull ℝ (s : Set E) ∩ A).Nonempty →

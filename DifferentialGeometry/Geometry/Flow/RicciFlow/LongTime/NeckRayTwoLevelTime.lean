@@ -6,15 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -28,12 +26,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -55,10 +53,10 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
           ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
             (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
             ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
-      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-            (StandardCap.transitionEnd + 11) ^ 2)))
-        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+          ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+            (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+        (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) * (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
@@ -69,7 +67,7 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -99,32 +97,32 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q)) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+        DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon) (s : ℕ → RegularSlice F.observation),
         (∀ i, (s i).time = (t i : ℝ)) →
       ∀ (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -137,12 +135,12 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
   native_hnzero_of_flowRay P g
     (exists_neck_ray_of_uniform_curvature_derivative_bound P g (exists_uniform_curvDerivNorm_bound_of_bounded_ball P g hSL1))
 
-theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem spine_two_level_time_of_neck_ray (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -164,10 +162,10 @@ theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Met
           ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
             (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
             ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
-      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-            (StandardCap.transitionEnd + 11) ^ 2)))
-        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+          ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+            (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+        (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) * (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
@@ -178,7 +176,7 @@ theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Met
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -208,8 +206,8 @@ theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Met
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q)) :
@@ -217,12 +215,12 @@ theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Met
   hspineTwoLevelTime_of_hnreg P g
     (native_hnreg_of_hnzero P g (no_scalar_curvature_blowup_sequence_of_neck_ray P g hSL1))
 
-theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_full_conclusion_of_neck_ray (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -244,10 +242,10 @@ theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P
           ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
             (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
             ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
-      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-            (StandardCap.transitionEnd + 11) ^ 2)))
-        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+          ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+            (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+        (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) * (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
@@ -258,7 +256,7 @@ theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -288,8 +286,8 @@ theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))

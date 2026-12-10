@@ -16,17 +16,16 @@ noncomputable section
 
 open Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
 universe u
 
 theorem not_completeSpace_of_nonempty_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W}
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) : ¬ CompleteSpace W := by
   rintro hcomplete
   obtain ⟨H⟩ := h
@@ -42,17 +41,17 @@ theorem not_completeSpace_of_nonempty_finiteHorn {W : Type u} [MetricSpace W]
   exact H.endpoint_missing (e H.endpoint) (congrFun hfix H.endpoint)
 
 theorem not_nonempty_finiteHorn_of_completeSpace {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
     [CompleteSpace W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W} :
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} :
     ¬ Nonempty (FiniteHorn g) :=
   fun h => not_completeSpace_of_nonempty_finiteHorn h inferInstance
 
 namespace FiniteHorn
 
 theorem exists_axial_metricScalarAt_gt {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W}
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (H : FiniteHorn g) (C : ℝ) :
     ∃ s ∈ Set.Ioc 0 H.axial.length, C < metricScalarAt g (H.axial.point s) := by
   obtain ⟨i, hi⟩ := H.curvature_diverges C
@@ -62,16 +61,16 @@ theorem exists_axial_metricScalarAt_gt {W : Type u} [MetricSpace W]
 end FiniteHorn
 
 theorem exists_metricScalarAt_gt_of_nonempty_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W}
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) (C : ℝ) : ∃ x : W, C < metricScalarAt g x := by
   obtain ⟨H⟩ := h
   obtain ⟨s, _hs, hsc⟩ := FiniteHorn.exists_axial_metricScalarAt_gt H C
   exact ⟨H.axial.point s, hsc⟩
 
 theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W}
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (H : FiniteHorn g) : ∃ x : W, metricScalarAt g x ≠ 0 := by
   obtain ⟨i, hi⟩ := H.curvature_diverges 0
   obtain ⟨d, hd, _hdle, hmem⟩ := H.cofinal_axial i
@@ -79,9 +78,9 @@ theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
     ne_of_gt (hi _ (hmem (d / 2) ⟨by linarith, by linarith⟩))⟩
 
 theorem not_nonempty_finiteHorn_of_ricciTensor_eq_zero {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
-    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W)
-    (hric : ∀ x (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ThreeSpaceModel x),
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
+    (hric : ∀ x (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
       ricciTensor g x v w = 0) :
     ¬ Nonempty (FiniteHorn g) := by
   rintro ⟨H⟩
@@ -101,9 +100,9 @@ theorem not_nonempty_finiteHorn_euclideanMetric :
     (fun x v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
 
 theorem not_nonempty_finiteHorn_of_compactSpace {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ W]
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
     [CompactSpace W]
-    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel W} :
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} :
     ¬ Nonempty (FiniteHorn g) := by
   rintro ⟨H⟩
   obtain ⟨d, hd, -, htail⟩ := H.cofinal_axial 0
@@ -124,4 +123,4 @@ theorem not_nonempty_finiteHorn_roundSphere_three :
       (E := EuclideanSpace ℝ (Fin 4)) (n := 3))) :=
   not_nonempty_finiteHorn_of_compactSpace
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

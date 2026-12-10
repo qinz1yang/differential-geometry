@@ -11,14 +11,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Bundle Manifold Filter
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -27,34 +29,34 @@ universe u
 
 section
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_historical_footprint_flow_limit
-    (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
+    (A : ℕ → EventData.ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
     (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
     (δ₀ : ℕ → ℝ) (eps : ℝ) (k : ℕ → ℕ)
-    (N : ∀ n, NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n))
+    (N : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n))
     (hprecision : ∀ n, δ₀ n ≤ eps) (hk : ∀ n, ⌈eps⁻¹⌉₊ ≤ k n)
     (a : ℝ) (ha : 24 < a) (hfit : 4 * a < eps⁻¹)
     {θ : ℝ} (hθ : 0 < θ)
     (htrace : ∀ n, ∀ x ∈ (N n).chart ''
-      {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
+      {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
         Nonempty (BackwardPointTrace (A n) (first n) (i n).castSucc (hle n) x.val)) :
-    ∀ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})),
-      (∀ n, (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) =
+    ∀ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})),
+      (∀ n, (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) =
         (N n).center) →
-    ∀ S : ∀ n, SolutionFamily (I := ThreeModel) (M := ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
-      (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) →
+    ∀ S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
+      (∀ n, IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) →
       (∀ n, (S n).metric 0 = scaleMetric (N n).scale (N n).scale_pos
         (localPullMetric ((A n).event (i n)).terminal.metric
-          ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-          ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))) →
+          ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+          ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))) →
       (∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (p n) (2*a))) →
       (∀ n, ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (p n) (2*a),
         curvDerivNormSq 0 ((S n).metric 0) x ≤ (8 * Real.sqrt 3)^2) →
@@ -63,15 +65,15 @@ theorem exists_historical_footprint_flow_limit
       ∃ phi : ℕ → ℕ, StrictMono phi ∧
         ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
         ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-        ∃ hman : IsManifold ThreeModel ∞ Q, letI := hman
+        ∃ hman : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q, letI := hman
         ∃ hT2 : T2Space Q, letI := hT2
         ∃ hSecondCountable : SecondCountableTopology Q, letI := hSecondCountable
-        ∃ (gQ : SmoothRiemannianMetric ThreeModel Q)
+        ∃ (gQ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q)
           (V : TopologicalSpace.Opens Q) (q : Q)
-          (Φ : ∀ n, PartialDiffeomorph ThreeModel ThreeModel Q
+          (Φ : ∀ n, PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q
             ((A (phi n)).backwardSurvivorFootprintInterior
-              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
-          (G : ℕ → SmoothRiemannianMetric ThreeModel V),
+              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
+          (G : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
           IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
           (∀ n, closure (V : Set Q) ⊆ (Φ n).source) ∧
           (∀ n, Φ n q = p (phi n)) ∧
@@ -79,24 +81,24 @@ theorem exists_historical_footprint_flow_limit
             (Φ n) '' (V : Set Q)) ∧
           (∀ n, (Φ n) '' closure (V : Set Q) ⊆
             riemannianClosedBallOf ((S (phi n)).metric 0) (p (phi n)) (a/8)) ∧
-          (∀ n (x : V) (v w : TangentSpace ThreeModel x),
+          (∀ n (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
             (G n).inner x v w = ((S (phi n)).metric 0).inner (Φ n x)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) v)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) w)) ∧
-          MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-          ∃ L : ℕ → SolutionFamily (I := ThreeModel) (M := V),
-            (∀ n, IsSolutionOn (L n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
-            (∀ n t (x : V) (v w : TangentSpace ThreeModel x),
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) w)) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
+          ∃ L : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V),
+            (∀ n, IsSolutionOn (L n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
+            (∀ n t (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
               ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Φ n x)
-                (mfderiv ThreeModel ThreeModel (Φ n) x v)
-                (mfderiv ThreeModel ThreeModel (Φ n) x w)) ∧
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x v)
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x w)) ∧
             (∀ n, (L n).metric 0 = G n) ∧
-            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeModel V,
+            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V,
               g 0 = gQ.restrictOpen V ∧
-              IsSolutionOn ({metric := g} : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
+              IsSolutionOn ({metric := g} : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
               ∀ B : Set V, IsCompact B → ∀ m : ℕ, ∀ ε : ℝ, 0 < ε →
                 ∃ N0 : ℕ, ∀ n ≥ N0, ∀ t ∈ Icc (-(θ/4)) 0,
-                  metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
                     (gQ.restrictOpen V) < ε := by
   intro p hp S hS hzero hcpt hcurv hflowJets
   let g₀ := fun n => (S n).metric 0
@@ -108,7 +110,7 @@ theorem exists_historical_footprint_flow_limit
     exact ⟨C,hC,fun n => hb n 0 ⟨by linarith only [hθ],le_rfl⟩⟩
   classical
   let K := fun n => (N n).chart ''
-    {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
+    {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
   let W := fun n => (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)
   let η : ℝ := exists_complete_historical_footprint_metric_with_injectivity.{u}.choose
   have hη : 0 < η := exists_complete_historical_footprint_metric_with_injectivity.{u}.choose_spec.1
@@ -116,14 +118,14 @@ theorem exists_historical_footprint_flow_limit
   choose g' U hcomplete hU hKU heq hlemetric hjets hclosed hinj using fun n =>
     hinjectivity (N n) (hprecision n) (hk n) a ha hfit (htrace n) (p n) (hp n)
       (g₀ n) (hg₀ n) (hcpt n) (hcurv n)
-  let X : PointedRiemannianSeq.{u,0,0} ThreeModel := {
+  let X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u,0,0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel := {
     obj := fun n => { M := W n, basepoint := p n, metric := g' n } }
-  have hcompleteX : SeqMetricComplete X := ⟨fun n => (hcomplete n).complete⟩
+  have hcompleteX : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SeqMetricComplete X := ⟨fun n => (hcomplete n).complete⟩
   have hconn : ∀ n, ConnectedSpace (X.obj n).M := by
     intro n
     exact (N n).connectedSpace_historical_footprint (hprecision n) a (by linarith only [ha]) hfit (htrace n)
   have hjetsX : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in Filter.atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint (a/8) m C := by
+      ∀ᶠ n in Filter.atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint (a/8) m C := by
     intro m
     obtain ⟨C,hC,hbound⟩ := hderiv m
     refine ⟨C,hC,Filter.Eventually.of_forall fun n x hx => ?_⟩
@@ -137,20 +139,20 @@ theorem exists_historical_footprint_flow_limit
     exact hbound n x (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha])))
   have hinjX : ∀ᶠ n in Filter.atTop, ∀ x : (X.obj n).M,
       riemannianEDistOf (X.obj n).metric (X.obj n).basepoint x ≤ ENNReal.ofReal (a/16) →
-        HasInjRadiusAt (X.obj n) x η := by
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt (X.obj n) x η := by
     refine Filter.Eventually.of_forall fun n x hx => ?_
-    exact hasInjRadiusAt_of_expMap_injOn (X.obj n) x hη
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.hasInjRadiusAt_of_expMap_injOn (X.obj n) x hη
       (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))
   have hslab : Icc (-(θ/4)) 0 ⊆
-      (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).carrier := by
     intro t ht
     exact ⟨by linarith only [hθ, ht.1],ht.2⟩
   have hregular : Ico (-(θ/4)) 0 ⊆
-      (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).regular := by
     intro t ht
     exact ⟨by linarith only [hθ, ht.1],ht.2⟩
   apply exists_local_flow_limit_of_local_metric_agreement X
-    (fun n => (S n : SolutionFamily (I := ThreeModel) (M := (X.obj n).M))) hS hcompleteX hconn
+    (fun n => (S n : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (X.obj n).M))) hS hcompleteX hconn
     (by linarith only [ha] : 0 ≤ a/16) (by linarith only [ha] : a/16 < a/8) hη
     (by linarith only [hθ] : -(θ/4) < 0) hslab hregular hjetsX hinjX
     (Filter.Eventually.of_forall fun n x hx => by
@@ -173,15 +175,15 @@ end
 section
 
 theorem metricScalarAt_eq_one_of_historical_footprint_limit
-    (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
+    (A : ℕ → EventData.ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
     (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
     (δ : ℕ → ℝ) (k : ℕ → ℕ)
-    (N : ∀ n, NormalizedNeck ((A n).event (i n)).terminal.metric (δ n) (k n))
+    (N : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((A n).event (i n)).terminal.metric (δ n) (k n))
     (K : ∀ n, Set ((A n).event (i n)).incoming.terminalRegularOpen)
     (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n))
     (hp : ∀ n, (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) (K n) (p n) =
       (N n).center)
-    (S : ∀ n, SmoothRiemannianMetric ThreeModel
+    (S : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)))
     (hS : ∀ n, S n = scaleMetric (N n).scale (N n).scale_pos
       (localPullMetric ((A n).event (i n)).terminal.metric
@@ -189,28 +191,28 @@ theorem metricScalarAt_eq_one_of_historical_footprint_limit
         ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph
           (first n) (i n) (hle n) (K n))))
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q]
-    [IsManifold ThreeModel ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
     (V : TopologicalSpace.Opens Q) (q : V) (phi : ℕ → ℕ)
-    (F : ∀ n, PartialDiffeomorph ThreeModel ThreeModel Q
+    (F : ∀ n, PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q
       ((A (phi n)).backwardSurvivorFootprintInterior
         (first (phi n)) (i (phi n)) (hle (phi n)) (K (phi n))) ∞)
     (hsource : ∀ n, (V : Set Q) ⊆ (F n).source)
     (hbase : ∀ n, F n q = p (phi n))
-    (G : ℕ → SmoothRiemannianMetric ThreeModel V) (g r : SmoothRiemannianMetric ThreeModel V)
-    (hmetric : ∀ n (x : V) (v w : TangentSpace ThreeModel x),
+    (G : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) (g r : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
+    (hmetric : ∀ n (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (G n).inner x v w = (S (phi n)).inner (F n x)
-        (mfderiv ThreeModel ThreeModel (F n) x v)
-        (mfderiv ThreeModel ThreeModel (F n) x w))
-    (hconv : MetricCInfConvergenceOnCompacts G g r) :
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F n) x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F n) x w))
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G g r) :
     metricScalarAt g q = 1 := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
   have hscalar (n : ℕ) : metricScalarAt (G n) q = 1 := by
-    rw [metricScalarAt_eq_of_partialDiffeomorph_restriction
+    rw [Naturality.Pullback.metricScalarAt_eq_of_partialDiffeomorph_restriction
       (F n) V (hsource n) (G n) (S (phi n)) (hmetric n) q, hbase, hS,
       metricScalarAt_scaleMetric, metricScalarAt_localPull, hp, ← (N (phi n)).scale_scalar]
     exact inv_mul_cancel₀ (N (phi n)).scale_pos.ne'
-  have hcompact : MetricCPConvergenceOn {q} 2 G g r := hconv {q} isCompact_singleton 2
+  have hcompact : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn {q} 2 G g r := hconv {q} isCompact_singleton 2
   have hlimit := (hcompact.tendstoUniformlyOn_metricScalarAt isCompact_singleton).tendsto_at
     (mem_singleton q)
   have hconstant : Tendsto (fun n => metricScalarAt (G n) q) atTop (𝓝 (1 : ℝ)) := by
@@ -221,9 +223,9 @@ end
 theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧
-      ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+      ∀ {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
         {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc},
-      ∀ {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
+      ∀ {δ₀ δ eps : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ₀ k)
     (_ : Q0 ≤ N.scale)
     (_ : δ₀ ≤ δ) (_ : δ < 1) (_ : δ₀ ≤ eps)
     (_ : eps ≤ 1 / 8646) (_ : ⌈eps⁻¹⌉₊ ≤ k)
@@ -237,14 +239,14 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
     (_ : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
-    (_ : ∀ x ∈ N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
+    (_ : ∀ x ∈ N.chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
       Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
     {θ : ℝ} (hθ : 0 < θ) (_ : H.time first ≤ H.time i.succ - θ / N.scale)
     (_ : 6 * C * θ ≤ 1),
-    let K := N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
+    let K := N.chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
     let B := 4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0)
     ∃ (p : H.backwardSurvivorFootprintInterior first i hle K)
-      (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorFootprintInterior first i hle K)),
       H.backwardSurvivorFootprintMap first i hle K p = N.center ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
@@ -259,13 +261,13 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed (H.time i.succ - θ / N.scale) (H.time i.succ)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (Analysis.TimeInterval.RealTimeInterval.closed (H.time i.succ - θ / N.scale) (H.time i.succ)
             (sub_le_self _ (div_nonneg hθ.le N.scale_pos.le))) ∧
       (∀ t ∈ Icc (H.time i.succ - θ / N.scale) (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       IsCompact (riemannianClosedBallOf (G (H.time i.succ)) p
         (2*a / Real.sqrt N.scale)) ∧
-      ∃ S : SolutionFamily (I := ThreeModel)
+      ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := H.backwardSurvivorFootprintInterior first i hle K),
         (∀ s : ℝ, S.metric s = scaleMetric N.scale N.scale_pos
           (G (H.time i.succ + s / N.scale))) ∧
@@ -273,7 +275,7 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
           (localPullMetric (H.event i).terminal.metric
             (H.backwardSurvivorFootprintMap first i hle K)
             (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K)) ∧
-        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
         IsCompact (riemannianClosedBallOf (S.metric 0) p (2*a)) ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf (S.metric 0) p (2*a),
           curvDerivNormSq 0 (S.metric s) x ≤ (8 * Real.sqrt 3) ^ 2) ∧
@@ -309,8 +311,8 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
     N.exists_historical_footprint_curvature_derivative_bounds hδ hδ1 hprecision hsmall hk
       a ha hpublic hfit hq hqQ hPhi hbound hpinch htrace hc hcs hbudget
   dsimp only
-  let K := N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
-  let Gsol : SolutionFamily (I := ThreeModel)
+  let K := N.chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
+  let Gsol : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorFootprintInterior first i hle K) := { metric := G }
   let S := parabolicSolution Gsol (H.time i.succ) N.scale N.scale_pos
   have hcurv : ∀ t ∈ Icc (H.time i.succ - θ / N.scale) (H.time i.succ),
@@ -341,9 +343,9 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
 theorem exists_parabolic_historical_footprint_injectivity
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 η : ℝ, 0 < Q0 ∧ 0 < η ∧
-      ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+      ∀ {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
         {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc},
-      ∀ {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
+      ∀ {δ₀ δ eps : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ₀ k)
     (_ : Q0 ≤ N.scale)
     (_ : δ₀ ≤ δ) (_ : δ < 1) (_ : δ₀ ≤ eps)
     (_ : eps ≤ 1 / 8646) (_ : ⌈eps⁻¹⌉₊ ≤ k)
@@ -357,14 +359,14 @@ theorem exists_parabolic_historical_footprint_injectivity
     (_ : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
-    (_ : ∀ x ∈ N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
+    (_ : ∀ x ∈ N.chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
       Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
     {θ : ℝ} (hθ : 0 < θ) (_ : H.time first ≤ H.time i.succ - θ / N.scale)
     (_ : 6 * C * θ ≤ 1),
-    let K := N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
+    let K := N.chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
     let B := 4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0)
     ∃ (p : H.backwardSurvivorFootprintInterior first i hle K)
-      (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorFootprintInterior first i hle K)),
       H.backwardSurvivorFootprintMap first i hle K p = N.center ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
@@ -379,13 +381,13 @@ theorem exists_parabolic_historical_footprint_injectivity
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed (H.time i.succ - θ / N.scale) (H.time i.succ)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (Analysis.TimeInterval.RealTimeInterval.closed (H.time i.succ - θ / N.scale) (H.time i.succ)
             (sub_le_self _ (div_nonneg hθ.le N.scale_pos.le))) ∧
       (∀ t ∈ Icc (H.time i.succ - θ / N.scale) (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       IsCompact (riemannianClosedBallOf (G (H.time i.succ)) p
         (2*a / Real.sqrt N.scale)) ∧
-      ∃ S : SolutionFamily (I := ThreeModel)
+      ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := H.backwardSurvivorFootprintInterior first i hle K),
         (∀ s : ℝ, S.metric s = scaleMetric N.scale N.scale_pos
           (G (H.time i.succ + s / N.scale))) ∧
@@ -393,7 +395,7 @@ theorem exists_parabolic_historical_footprint_injectivity
           (localPullMetric (H.event i).terminal.metric
             (H.backwardSurvivorFootprintMap first i hle K)
             (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K)) ∧
-        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
         IsCompact (riemannianClosedBallOf (S.metric 0) p (2*a)) ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf (S.metric 0) p (2*a),
           curvDerivNormSq 0 (S.metric s) x ≤ (8 * Real.sqrt 3) ^ 2) ∧
@@ -405,20 +407,20 @@ theorem exists_parabolic_historical_footprint_injectivity
                   Real.sqrt (8 * Real.sqrt 3) /
                     (4 * Real.exp (9 * (8 * Real.sqrt 3) * (θ / 4)))) *
                   (8 * Real.sqrt 3) / Real.sqrt (θ / 4) ^ m) ∧
-        ∃ (g' : SmoothRiemannianMetric ThreeModel
+        ∃ (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (H.backwardSurvivorFootprintInterior first i hle K))
           (U : Set (H.backwardSurvivorFootprintInterior first i hle K)),
           RiemannianMetricComplete g' ∧ IsOpen U ∧
           riemannianClosedBallOf (S.metric 0) p (2*a) ⊆ U ∧
           (∀ x ∈ U, g'.inner x = (S.metric 0).inner x) ∧
-          (∀ x (v : TangentSpace ThreeModel x),
+          (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
             (S.metric 0).inner x v v ≤ g'.inner x v v) ∧
           (∀ m : ℕ, ∀ x ∈ U, curvDerivNorm m g' x = curvDerivNorm m (S.metric 0) x) ∧
           (∀ r : ℝ, 0 ≤ r → r < 2*a →
             riemannianClosedBallOf g' p r = riemannianClosedBallOf (S.metric 0) p r) ∧
           ∀ x ∈ riemannianClosedBallOf g' p (a / 8),
-            Set.InjOn (fun v : TangentSpace ThreeModel x =>
-              Geometry.Riemannian.Exponential.expMap g' x v)
+            Set.InjOn (fun v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x =>
+              DifferentialGeometry.Geometry.Exponential.expMap g' x v)
               {v | Real.sqrt (g'.inner x v v) < η} := by
   obtain ⟨Q0,hQ0,hflow⟩ := exists_parabolic_historical_footprint_curvature_derivative_bounds hPhi
   obtain ⟨η,hη,hinj⟩ := exists_complete_historical_footprint_metric_with_injectivity
@@ -436,10 +438,10 @@ theorem exists_parabolic_historical_footprint_injectivity
 theorem exists_parabolic_historical_footprint_flow_limit
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧
-      ∀ (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
+      ∀ (A : ℕ → EventData.ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
         (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
         (δ₀ : ℕ → ℝ) (δ eps : ℝ) (k : ℕ → ℕ)
-        (N : ∀ n, NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n)),
+        (N : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n)),
         (∀ n, Q0 ≤ (N n).scale) → (∀ n, δ₀ n ≤ δ) → δ < 1 →
         (∀ n, δ₀ n ≤ eps) → eps ≤ 1/8646 → (∀ n, ⌈eps⁻¹⌉₊ ≤ k n) →
         ∀ a : ℝ, 24 < a → δ⁻¹+1 ≤ a → 4*a < eps⁻¹ →
@@ -454,31 +456,31 @@ theorem exists_parabolic_historical_footprint_flow_limit
           Perelman.PhiAlmostNonnegative ((A n).event j).incoming.flow
             (Ico ((A n).time j.castSucc) ((A n).time j.succ)) Phi) →
         (∀ n, ∀ x ∈ (N n).chart ''
-          {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
+          {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
             Nonempty (BackwardPointTrace (A n) (first n) (i n).castSucc (hle n) x.val)) →
         ∀ (θ : ℝ) (hθ : 0 < θ),
           (∀ n, (A n).time (first n) ≤ (A n).time (i n).succ - θ / (N n).scale) →
           6*C*θ ≤ 1 →
-          ∃ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-            (G : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))
-            (S : ∀ n, SolutionFamily (I := ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
+          ∃ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+            (G : ∀ n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))
+            (S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
             (∀ n,
-      (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) = (N n).center ∧
+      (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) = (N n).center ∧
       (∀ (j : Fin (A n).eventCount) (hf : (first n) ≤ j.castSucc) (hl : j.succ ≤ (i n).castSucc),
         ∀ t ∈ Icc ((A n).time j.castSucc) ((A n).time j.succ),
           (G n) t = (((A n).backwardSurvivorSlabMetric (first n) (i n).castSucc (hle n) j hf hl t).restrictOpen
             ((A n).backwardSurvivorTerminalFace (first n) (i n) (hle n))).restrictOpen
-              ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+              ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
       (∀ t ∈ Icc ((A n).time (i n).castSucc) ((A n).time (i n).succ),
         (G n) t = ((A n).backwardSurvivorTerminalFaceMetric (first n) (i n) (hle n) t).restrictOpen
-          ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+          ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
       (G n) ((A n).time (i n).succ) = localPullMetric ((A n).event (i n)).terminal.metric
-        ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-        ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∧
+        ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+        ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∧
       IsSolutionOn ({ metric := (G n) } :
-        SolutionFamily (I := ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) (RealTimeInterval.closed ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) (Analysis.TimeInterval.RealTimeInterval.closed ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ)
             (sub_le_self _ (div_nonneg hθ.le (N n).scale_pos.le))) ∧
-      (∀ t ∈ Icc ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ), ∀ x : (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}),
+      (∀ t ∈ Icc ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ), ∀ x : (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}),
         normSq0S ((G n) t) x 4 (metricRm04At ((G n) t) x) ≤ (4 * Real.sqrt 3 * ((N n).scale + Phi (4*(N n).scale) + Phi 0)) ^ 2) ∧
       IsCompact (riemannianClosedBallOf ((G n) ((A n).time (i n).succ)) (p n)
         (2*a / Real.sqrt (N n).scale)) ∧
@@ -486,9 +488,9 @@ theorem exists_parabolic_historical_footprint_flow_limit
           ((G n) ((A n).time (i n).succ + s / (N n).scale))) ∧
         (S n).metric 0 = scaleMetric (N n).scale (N n).scale_pos
           (localPullMetric ((A n).event (i n)).terminal.metric
-            ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-            ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
-        IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+            ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+            ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+        IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
         IsCompact (riemannianClosedBallOf ((S n).metric 0) (p n) (2*a)) ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (p n) (2*a),
           curvDerivNormSq 0 ((S n).metric s) x ≤ (8 * Real.sqrt 3) ^ 2)) ∧
@@ -499,15 +501,15 @@ theorem exists_parabolic_historical_footprint_flow_limit
       ∃ phi : ℕ → ℕ, StrictMono phi ∧
         ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
         ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-        ∃ hman : IsManifold ThreeModel ∞ Q, letI := hman
+        ∃ hman : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q, letI := hman
         ∃ hT2 : T2Space Q, letI := hT2
         ∃ hSecondCountable : SecondCountableTopology Q, letI := hSecondCountable
-        ∃ (gQ : SmoothRiemannianMetric ThreeModel Q)
+        ∃ (gQ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q)
           (V : TopologicalSpace.Opens Q) (q : Q)
-          (Φ : ∀ n, PartialDiffeomorph ThreeModel ThreeModel Q
+          (Φ : ∀ n, PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q
             ((A (phi n)).backwardSurvivorFootprintInterior
-              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
-          (G : ℕ → SmoothRiemannianMetric ThreeModel V),
+              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
+          (G : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
           IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
           (∀ n, closure (V : Set Q) ⊆ (Φ n).source) ∧
           (∀ n, Φ n q = p (phi n)) ∧
@@ -515,24 +517,24 @@ theorem exists_parabolic_historical_footprint_flow_limit
             (Φ n) '' (V : Set Q)) ∧
           (∀ n, (Φ n) '' closure (V : Set Q) ⊆
             riemannianClosedBallOf ((S (phi n)).metric 0) (p (phi n)) (a/8)) ∧
-          (∀ n (x : V) (v w : TangentSpace ThreeModel x),
+          (∀ n (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
             (G n).inner x v w = ((S (phi n)).metric 0).inner (Φ n x)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) v)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) w)) ∧
-          MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-          ∃ L : ℕ → SolutionFamily (I := ThreeModel) (M := V),
-            (∀ n, IsSolutionOn (L n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
-            (∀ n t (x : V) (v w : TangentSpace ThreeModel x),
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) w)) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
+          ∃ L : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V),
+            (∀ n, IsSolutionOn (L n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
+            (∀ n t (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
               ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Φ n x)
-                (mfderiv ThreeModel ThreeModel (Φ n) x v)
-                (mfderiv ThreeModel ThreeModel (Φ n) x w)) ∧
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x v)
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x w)) ∧
             (∀ n, (L n).metric 0 = G n) ∧
-            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeModel V,
+            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V,
               g 0 = gQ.restrictOpen V ∧
-              IsSolutionOn ({metric := g} : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
+              IsSolutionOn ({metric := g} : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
               ∀ B : Set V, IsCompact B → ∀ m : ℕ, ∀ ε : ℝ, 0 < ε →
                 ∃ N0 : ℕ, ∀ n ≥ N0, ∀ t ∈ Icc (-(θ/4)) 0,
-                  metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
                     (gQ.restrictOpen V) < ε := by
   let Q0 := (exists_parabolic_historical_footprint_curvature_derivative_bounds.{u} hPhi).choose
   have hQ0 := (exists_parabolic_historical_footprint_curvature_derivative_bounds.{u} hPhi).choose_spec.1
@@ -573,10 +575,10 @@ theorem exists_parabolic_historical_footprint_flow_limit
 theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧
-      ∀ (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
+      ∀ (A : ℕ → EventData.ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
         (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
         (δ₀ : ℕ → ℝ) (δ eps : ℝ) (k : ℕ → ℕ)
-        (N : ∀ n, NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n)),
+        (N : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((A n).event (i n)).terminal.metric (δ₀ n) (k n)),
         (∀ n, Q0 ≤ (N n).scale) → (∀ n, δ₀ n ≤ δ) → δ < 1 →
         (∀ n, δ₀ n ≤ eps) → eps ≤ 1/8646 → (∀ n, ⌈eps⁻¹⌉₊ ≤ k n) →
         ∀ a : ℝ, 24 < a → δ⁻¹+1 ≤ a → 4*a < eps⁻¹ →
@@ -591,32 +593,32 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
           Perelman.PhiAlmostNonnegative ((A n).event j).incoming.flow
             (Ico ((A n).time j.castSucc) ((A n).time j.succ)) Phi) →
         (∀ n, ∀ x ∈ (N n).chart ''
-          {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
+          {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
             Nonempty (BackwardPointTrace (A n) (first n) (i n).castSucc (hle n) x.val)) →
         ∀ (θ : ℝ) (hθ : 0 < θ),
           (∀ n, (A n).time (first n) ≤ (A n).time (i n).succ - θ / (N n).scale) →
           6*C*θ ≤ 1 →
           Tendsto (fun n => (N n).scale) atTop atTop →
-          ∃ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-            (G : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))
-            (S : ∀ n, SolutionFamily (I := ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
+          ∃ (p : ∀ n, (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+            (G : ∀ n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})))
+            (S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))),
             (∀ n,
-      (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) = (N n).center ∧
+      (A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) (p n) = (N n).center ∧
       (∀ (j : Fin (A n).eventCount) (hf : (first n) ≤ j.castSucc) (hl : j.succ ≤ (i n).castSucc),
         ∀ t ∈ Icc ((A n).time j.castSucc) ((A n).time j.succ),
           (G n) t = (((A n).backwardSurvivorSlabMetric (first n) (i n).castSucc (hle n) j hf hl t).restrictOpen
             ((A n).backwardSurvivorTerminalFace (first n) (i n) (hle n))).restrictOpen
-              ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+              ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
       (∀ t ∈ Icc ((A n).time (i n).castSucc) ((A n).time (i n).succ),
         (G n) t = ((A n).backwardSurvivorTerminalFaceMetric (first n) (i n) (hle n) t).restrictOpen
-          ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+          ((A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
       (G n) ((A n).time (i n).succ) = localPullMetric ((A n).event (i n)).terminal.metric
-        ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-        ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∧
+        ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+        ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∧
       IsSolutionOn ({ metric := (G n) } :
-        SolutionFamily (I := ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) (RealTimeInterval.closed ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) (Analysis.TimeInterval.RealTimeInterval.closed ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ)
             (sub_le_self _ (div_nonneg hθ.le (N n).scale_pos.le))) ∧
-      (∀ t ∈ Icc ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ), ∀ x : (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}),
+      (∀ t ∈ Icc ((A n).time (i n).succ - θ / (N n).scale) ((A n).time (i n).succ), ∀ x : (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}),
         normSq0S ((G n) t) x 4 (metricRm04At ((G n) t) x) ≤ (4 * Real.sqrt 3 * ((N n).scale + Phi (4*(N n).scale) + Phi 0)) ^ 2) ∧
       IsCompact (riemannianClosedBallOf ((G n) ((A n).time (i n).succ)) (p n)
         (2*a / Real.sqrt (N n).scale)) ∧
@@ -624,9 +626,9 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
           ((G n) ((A n).time (i n).succ + s / (N n).scale))) ∧
         (S n).metric 0 = scaleMetric (N n).scale (N n).scale_pos
           (localPullMetric ((A n).event (i n)).terminal.metric
-            ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
-            ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
-        IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+            ((A n).backwardSurvivorFootprintMap (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))
+            ((A n).backwardSurvivorFootprintMap_isLocalDiffeomorph (first n) (i n) (hle n) ((N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}))) ∧
+        IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
         IsCompact (riemannianClosedBallOf ((S n).metric 0) (p n) (2*a)) ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (p n) (2*a),
           curvDerivNormSq 0 ((S n).metric s) x ≤ (8 * Real.sqrt 3) ^ 2)) ∧
@@ -639,15 +641,15 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
       ∃ phi : ℕ → ℕ, StrictMono phi ∧
         ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
         ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-        ∃ hman : IsManifold ThreeModel ∞ Q, letI := hman
+        ∃ hman : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q, letI := hman
         ∃ hT2 : T2Space Q, letI := hT2
         ∃ hSecondCountable : SecondCountableTopology Q, letI := hSecondCountable
-        ∃ (gQ : SmoothRiemannianMetric ThreeModel Q)
+        ∃ (gQ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q)
           (V : TopologicalSpace.Opens Q) (q : Q)
-          (Φ : ∀ n, PartialDiffeomorph ThreeModel ThreeModel Q
+          (Φ : ∀ n, PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q
             ((A (phi n)).backwardSurvivorFootprintInterior
-              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
-          (G : ℕ → SmoothRiemannianMetric ThreeModel V),
+              (first (phi n)) (i (phi n)) (hle (phi n)) ((N (phi n)).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ (phi n)) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})) ∞)
+          (G : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
           IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
           (∀ n, closure (V : Set Q) ⊆ (Φ n).source) ∧
           (∀ n, Φ n q = p (phi n)) ∧
@@ -655,28 +657,28 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
             (Φ n) '' (V : Set Q)) ∧
           (∀ n, (Φ n) '' closure (V : Set Q) ⊆
             riemannianClosedBallOf ((S (phi n)).metric 0) (p (phi n)) (a/8)) ∧
-          (∀ n (x : V) (v w : TangentSpace ThreeModel x),
+          (∀ n (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
             (G n).inner x v w = ((S (phi n)).metric 0).inner (Φ n x)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) v)
-              (mfderiv ThreeModel ThreeModel (Φ n) (x : Q) w)) ∧
-          MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-          ∃ L : ℕ → SolutionFamily (I := ThreeModel) (M := V),
-            (∀ n, IsSolutionOn (L n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
-            (∀ n t (x : V) (v w : TangentSpace ThreeModel x),
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) (x : Q) w)) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
+          ∃ L : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V),
+            (∀ n, IsSolutionOn (L n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))) ∧
+            (∀ n t (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
               ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Φ n x)
-                (mfderiv ThreeModel ThreeModel (Φ n) x v)
-                (mfderiv ThreeModel ThreeModel (Φ n) x w)) ∧
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x v)
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Φ n) x w)) ∧
             (∀ n, (L n).metric 0 = G n) ∧
-            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeModel V,
+            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V,
               g 0 = gQ.restrictOpen V ∧
-              IsSolutionOn ({metric := g} : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
+              IsSolutionOn ({metric := g} : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-(θ/4)) 0 (by linarith)) ∧
               (∀ hqV : q ∈ V, metricScalarAt (g 0) ⟨q, hqV⟩ = 1) ∧
               (∀ t ∈ Icc (-(θ/4)) 0, ∀ x : V,
                 metricAlgebraicCurvatureTensorAt (g t) x ∈
-                  algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+                  algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
               ∀ B : Set V, IsCompact B → ∀ m : ℕ, ∀ ε : ℝ, 0 < ε →
                 ∃ N0 : ℕ, ∀ n ≥ N0, ∀ t ∈ Icc (-(θ/4)) 0,
-                  metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn B m ((L (rho n)).metric t) (g t)
                     (gQ.restrictOpen V) < ε := by
   let Q0 := (exists_parabolic_historical_footprint_flow_limit.{u} hPhi).choose
   have hQ0 := (exists_parabolic_historical_footprint_flow_limit.{u} hPhi).choose_spec.1
@@ -729,7 +731,7 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
   obtain ⟨V, hrest13⟩ := hrest12
   refine ⟨V, ?_⟩
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
   obtain ⟨q0, hrest14⟩ := hrest13
   refine ⟨q0, ?_⟩
   obtain ⟨Φ, hrest15⟩ := hrest14
@@ -771,12 +773,12 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
     subset_closure.trans (hsource n)
   have hnonnegative : ∀ t ∈ Icc (-(θ/4)) 0, ∀ x : V,
       metricAlgebraicCurvatureTensorAt (g t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel) := by
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) := by
     intro t ht
-    let Lm : ℕ → SmoothRiemannianMetric ThreeModel V := fun n => (L (rho n)).metric t
+    let Lm : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V := fun n => (L (rho n)).metric t
     let sc : ℕ → ℝ := fun n => (N (phi (rho n))).scale
     have scpos : ∀ n, 0 < sc n := fun n => (N (phi (rho n))).scale_pos
-    refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+    refine DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       Lm (g t) (gQ.restrictOpen V) ?_ hPhi
       sc
       (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
@@ -784,11 +786,11 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
       obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
       exact ⟨N0, fun n hn => hN0 n hn t ht⟩
     · exact Eventually.of_forall fun n x => by
-        have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
+        have hscalar := Naturality.Pullback.metricScalarAt_eq_of_partialDiffeomorph_restriction
           (Φ (rho n)) V (hVsource (rho n)) (Lm n)
           ((S (phi (rho n))).metric t) (hLmetric (rho n) t) x
         rw [hscalar]
-        apply curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
+        apply Naturality.Pullback.curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
           (Φ (rho n)) V (hVsource (rho n))
           (Lm n) ((S (phi (rho n))).metric t)
           (hLmetric (rho n) t)
@@ -796,7 +798,7 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
   have hnormalized : ∀ hqV : q0 ∈ V, metricScalarAt (g 0) ⟨q0, hqV⟩ = 1 := by
     intro hq
     refine metricScalarAt_eq_one_of_historical_footprint_limit A i first hle δ₀ k N
-      (fun n => (N n).chart '' {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})
+      (fun n => (N n).chart '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a})
       p (fun n => (hstat n).1) (fun n => (S n).metric 0) ?_
       V ⟨q0, hq⟩ (phi ∘ rho) (fun n => Φ (rho n)) (fun n => hVsource (rho n))
       (fun n => hbase (rho n)) (fun n => (L (rho n)).metric 0) (g 0)

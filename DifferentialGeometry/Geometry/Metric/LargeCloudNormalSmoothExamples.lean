@@ -6,9 +6,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric.NearestPoint
 open scoped BigOperators ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem two_center_cloud_has_smooth_normal_projector :
     dist (center false) (center true) = 1 ∧
@@ -55,20 +55,20 @@ theorem two_center_cloud_has_smooth_normal_projector :
                  (fun y => qAmbient y - ((x : (EuclideanSpace ℝ (Fin 2))) + tangent.starProjection (y - x))) z‖ ≤
                    C j * δ * 2 * ((2 : ℝ)⁻¹) ^ j) ∧
             (∀ y : W, y ∈ nearestQuarterBase S (fun _point => 2) W → ∀ n : (EuclideanSpace ℝ (Fin 2)), ‖n‖ ≤ 2 / 4 →
-              n ∈ (actualZeroSetTangentSpace 1 W y)ᗮ →
+              n ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace 1 W y)ᗮ →
               ∃ hz : (y : (EuclideanSpace ℝ (Fin 2))) + n ∈ Ω, q ⟨(y : (EuclideanSpace ℝ (Fin 2))) + n, hz⟩ = y) ∧
             (∃ e : nearestDiscDomain Ω W q (nearestQuarterBase S (fun _point => 2) W) (2 / 4) ≃ₜ
                 actualNormalDisc 1 W (nearestQuarterBase S (fun _point => 2) W) (2 / 4),
               (∀ z, (e z : W × (EuclideanSpace ℝ (Fin 2))) = nearestResidualCoordinates Ω W q z) ∧
                 (nearestQuarterBase S (fun _point => 2) W : Set W).Nonempty ∧
-                IsProperMap (actualNormalDiscProjection 1 W
+                IsProperMap (DifferentialGeometry.Geometry.Normal.actualNormalDiscProjection 1 W
                   (nearestQuarterBase S (fun _point => 2) W) (2 / 4)) ∧
-                IsProperMap (nearestDiscProjection Ω q
+                IsProperMap (DifferentialGeometry.Geometry.Normal.nearestDiscProjection Ω q
                   (nearestQuarterBase S (fun _point => 2) W) (2 / 4)) ∧
-                Function.Surjective (nearestDiscProjection Ω q
+                Function.Surjective (DifferentialGeometry.Geometry.Normal.nearestDiscProjection Ω q
                   (nearestQuarterBase S (fun _point => 2) W) (2 / 4)) ∧
                 ContMDiff 𝓘(ℝ, Fin 1 → ℝ) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) →L[ℝ] (EuclideanSpace ℝ (Fin 2))) ∞
-                  (actualZeroSetNormalProjector 1 W)) := by
+                  (DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector 1 W)) := by
   classical
   let S : Set (EuclideanSpace ℝ (Fin 2)) := range center
   let V : S → TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 2)) := fun x => ⟨ball (x : (EuclideanSpace ℝ (Fin 2))) 2, isOpen_ball⟩
@@ -92,6 +92,6 @@ theorem two_center_cloud_has_smooth_normal_projector :
   let : IsManifold 𝓘(ℝ, Fin 1 → ℝ) ∞ W := hcs
   exact ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hinverse, e, he, hV,
-    hPN, hP, honto, contMDiff_actualZeroSetNormalProjector hemb⟩
+    hPN, hP, honto, DifferentialGeometry.Geometry.Normal.contMDiff_actualZeroSetNormalProjector hemb⟩
 
-end DifferentialGeometry.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.Geometry.Metric

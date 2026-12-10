@@ -25,11 +25,11 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
+open DifferentialGeometry.Geometry.Neck (MetricComparisonOn)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 private local instance scalarTransferC1 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] : IsManifold ThreeSpaceModel 1 M :=
@@ -49,18 +49,18 @@ private theorem metricComparisonOn_jet_zero_eq {M N : Type*}
       C.pullback s y - metricTensorField (h s) y := by
     simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
   rw [hy]
-  exact tensor0SSpace_ext 2 y (fun v => by
-    rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
+  exact TensorField.tensor0SSpace_ext 2 y (fun v => by
+    rw [C.jet_zero, TensorField.Tensor0SSpace.sub_apply, metricTensorField_apply])
 
 private theorem tensor02CovDeriv_succ_sub_metricTensorField {N : Type*}
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N]
     (g : SmoothRiemannianMetric ThreeSpaceModel N)
-    (A : Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2) (a : ℕ) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2) (a : ℕ) :
     tensor02CovDeriv (I := ThreeSpaceModel) (A - metricTensorField g) g (a + 1) =
       tensor02CovDeriv (I := ThreeSpaceModel) A g (a + 1) := by
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field,
-    covDerivOfField_sub, ← metricCovDeriv_eq_covDerivOfField, covDeriv_self_succ, sub_zero]
+  rw [Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+    Convergence.CovariantDerivative.covDerivOfField_sub, ← Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField, Convergence.CovariantDerivative.covDeriv_self_succ, sub_zero]
 
 theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
@@ -98,7 +98,7 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
   obtain ⟨xu, rfl⟩ : ∃ xu : U, (xu : N) = x := ⟨⟨x, hxU⟩, rfl⟩
   let _ : SigmaCompactSpace U :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   have hxuK : xu ∈
       (Subtype.val ⁻¹' riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R : Set U) := hx
   have hpos : 0 < 1 - eps := by linarith
@@ -110,14 +110,14 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
     nlinarith [sq_nonneg eps]
   have hequiv : ∀ v : TangentSpace ThreeSpaceModel xu,
       ((1 - eps)⁻¹)⁻¹ * ((h s).restrictOpen U).inner xu v v ≤
-          (PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v ∧
-        (PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v ≤
+          (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v ∧
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v ≤
           (1 - eps)⁻¹ * ((h s).restrictOpen U).inner xu v v := by
     intro v
     obtain ⟨hlow, hhigh⟩ := C.equivalence s hs (xu : N) hx v
-    have hpb : (PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v =
+    have hpb : (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)).inner xu v v =
         C.pullback s (xu : N) (fun _ => v) := by
-      rw [PartialDiffeomorph.pullbackMetricOn_inner]
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner]
       exact (C.pullback_eq s (xu : N) hx (fun _ => v)).symm
     have href : ((h s).restrictOpen U).inner xu v v = (h s).inner (xu : N) v v := rfl
     rw [hpb, href, inv_inv]
@@ -125,17 +125,17 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
       (mul_le_mul_of_nonneg_right hlam2
         (DifferentialGeometry.metric_inner_self_nonneg (h s) (xu : N) v))⟩
   have hzero := metricDerivNorm_zero_le_of_equiv_pointwise (I := ThreeSpaceModel) (y := xu)
-    (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) hlam1 hequiv
+    (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) hlam1 hequiv
   have hfin : (Module.finrank ℝ (TangentSpace ThreeSpaceModel xu) : ℝ) =
       (Module.finrank ℝ ThreeSpace : ℝ) := rfl
-  have hstep : metricDerivNorm (I := ThreeSpaceModel) 0
-      (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U)
+  have hstep : Convergence.metricDerivNorm (I := ThreeSpaceModel) 0
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U)
       ((h s).restrictOpen U) xu ≤
       4 * (Module.finrank ℝ ThreeSpace : ℝ) * ((1 - eps)⁻¹ - 1) := by
     simpa only [hfin] using hzero
   have hcov : ∀ a : ℕ, 1 ≤ a → a ≤ order →
       metricCovDerivNorm (I := ThreeSpaceModel) a
-        (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) xu ≤ eps := by
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) xu ≤ eps := by
     intro a ha1 ha
     let O : Set U := Subtype.val ⁻¹' riemannianBallOf (I := ThreeSpaceModel) g₀ p R
     have hO : IsOpen O := (isOpen_riemannianBallOf g₀ p R).preimage continuous_subtype_val
@@ -149,32 +149,32 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
         _ = _ := congrArg (fun S : Set N => (Subtype.val : U → N) ⁻¹' S)
           (DifferentialGeometry.closure_riemannianBallOf g₀ hg₀ p hR)
     have hAB : ∀ y ∈ O,
-        metricTensorField (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) y =
+        metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) y =
           restrictOpen0S (I := ThreeSpaceModel) 2 (V := U) (C.pullback s) y := by
       intro y hy
       have hyK : (y : N) ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R := by
         change riemannianEDistOf (I := ThreeSpaceModel) g₀ p (y : N) ≤ ENNReal.ofReal R
         exact hy.le
-      apply tensor0SSpace_ext 2 y
+      apply TensorField.tensor0SSpace_ext 2 y
       intro v
-      change metricTensorField (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) y v =
+      change metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) y v =
         C.pullback s (y : N) v
-      rw [metricTensorField_apply, PartialDiffeomorph.pullbackMetricOn_inner]
+      rw [metricTensorField_apply, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner]
       exact (C.pullback_eq s (y : N) hyK v).symm
     have hyclosure : xu ∈ closure O := by
       rw [hclosure]
       exact hxuK
     have hnorm := tensor02CovDerivNormWith_eq_on_closure ((h s).restrictOpen U)
       ((h s).restrictOpen U)
-      (metricTensorField (PartialDiffeomorph.pullbackMetricOn F U hU (g s)))
+      (metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)))
       (restrictOpen0S (I := ThreeSpaceModel) 2 (V := U) (C.pullback s)) hO hAB a hyclosure
     have hactual : metricCovDerivNorm (I := ThreeSpaceModel) a
-        (PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) xu =
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) ((h s).restrictOpen U) xu =
         tensor02CovDerivNormWith a
-          (metricTensorField (PartialDiffeomorph.pullbackMetricOn F U hU (g s)))
+          (metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)))
           ((h s).restrictOpen U) ((h s).restrictOpen U) xu := by
       simp only [metricCovDerivNorm, tensor02CovDerivNormWith,
-        metricCovDeriv_eq_covDerivOfField, tensor02_cov_deriv_eq_cov_deriv_of_field]
+        Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField, Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field]
     have hrestrict : tensor02CovDerivNormWith a
         (restrictOpen0S (I := ThreeSpaceModel) 2 (V := U) (C.pullback s))
         ((h s).restrictOpen U) ((h s).restrictOpen U) xu =
@@ -191,17 +191,17 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
     rw [hactual, hnorm, hrestrict, hjetnorm]
     exact C.close a 0 (by simpa only [mul_zero, add_zero] using ha) s hs (xu : N) hx
   have hjet : ∀ a : ℕ, a ≤ 2 →
-      metricDerivNorm (I := ThreeSpaceModel) a (PartialDiffeomorph.pullbackMetricOn F U hU (g s))
+      Convergence.metricDerivNorm (I := ThreeSpaceModel) a (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s))
         ((h s).restrictOpen U) ((h s).restrictOpen U) xu ≤ delta := by
     intro a ha
     interval_cases a
     · exact hstep.trans hlambda
-    · rw [metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
-        (A := PartialDiffeomorph.pullbackMetricOn F U hU (g s))
+    · rw [Convergence.CovariantDerivative.metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
+        (A := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s))
         (gRef := (h s).restrictOpen U) 0 xu]
       exact (hcov 1 le_rfl (by omega)).trans hepsd
-    · rw [metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
-        (A := PartialDiffeomorph.pullbackMetricOn F U hU (g s))
+    · rw [Convergence.CovariantDerivative.metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
+        (A := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s))
         (gRef := (h s).restrictOpen U) 1 xu]
       exact (hcov 2 (by omega) horder).trans hepsd
   have hKbU : ∀ v : TangentSpace ThreeSpaceModel xu,
@@ -210,14 +210,14 @@ theorem metricComparisonOn_scalar_sub_le_of_ball {M N : Type*}
     intro v
     have hv : mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → N) xu v = v :=
       mfderiv_subtype_val_apply (I := ThreeSpaceModel) U xu v
-    rw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen,
+    rw [DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen,
       SmoothRiemannianMetric.restrictOpen_inner, hv]
     exact hKb (xu : N) hx v
-  have hmain := metricScalar_difference_le_relative_two_jets (I := ThreeSpaceModel)
-    (g := (h s).restrictOpen U) (h := PartialDiffeomorph.pullbackMetricOn F U hU (g s)) xu
+  have hmain := Convergence.Curvature.metricScalar_difference_le_relative_two_jets (I := ThreeSpaceModel)
+    (g := (h s).restrictOpen U) (h := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU (g s)) xu
     hdelta0 hdelta1 hsmall hjet hKbU
-  rw [PartialDiffeomorph.metricScalarAt_pullbackMetricOn,
-    DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen] at hmain
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.metricScalarAt_pullbackMetricOn,
+    DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen] at hmain
   exact hmain
 
 end DifferentialGeometry.Geometry.Metric

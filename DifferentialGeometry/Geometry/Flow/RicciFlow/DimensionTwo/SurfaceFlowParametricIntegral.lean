@@ -17,8 +17,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
@@ -63,7 +63,7 @@ theorem contDiffOn_integral_of_contMDiffOn_Ioo (μ : Measure M) [IsFiniteMeasure
 
 omit [I.Boundaryless] in
 theorem surfaceFlow_contDiffOn_integral
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (G : ℝ → M → ℝ)
     (hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => G q.1 q.2)
       (Ioo 0 T ×ˢ univ)) :
@@ -73,15 +73,15 @@ theorem surfaceFlow_contDiffOn_integral
   let _ : IsFiniteMeasure (riemannianVolumeMeasure I M q) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
   have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => riemannianVolumeDensity q (S.metric p.1) p.2) (Ioo 0 T ×ˢ univ) :=
-    riemannianVolumeDensity_family_contMDiffOn q S.metric isOpen_Ioo
-      (fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (RealTimeInterval.closedOpen 0 T hT)))
+      (fun p : ℝ × M => Analysis.Integration.Measure.riemannianVolumeDensity q (S.metric p.1) p.2) (Ioo 0 T ×ˢ univ) :=
+    Analysis.Integration.Measure.riemannianVolumeDensity_family_contMDiffOn q S.metric isOpen_Ioo
+      (fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)))
         (fun _ h => h) α i j)
   have hH := contDiffOn_integral_of_contMDiffOn_Ioo (riemannianVolumeMeasure I M q)
-    (fun t x => riemannianVolumeDensity q (S.metric t) x * G t x) (hρ.mul hG)
+    (fun t x => Analysis.Integration.Measure.riemannianVolumeDensity q (S.metric t) x * G t x) (hρ.mul hG)
   refine hH.congr fun t _ => ?_
   simpa only [smul_eq_mul] using
-    integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q (S.metric t) (G t)
+    Analysis.Integration.Measure.integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q (S.metric t) (G t)
 
 end DifferentialGeometry.Geometry
 

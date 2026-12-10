@@ -20,9 +20,9 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology
 
-namespace DifferentialGeometry.FrameTensorDynamics
+namespace DifferentialGeometry.Analysis.Ergodic
 
-open DifferentialGeometry.HomogeneousSpaceMeasure DifferentialGeometry.HomogeneousSpaceDynamics
+open DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 section Transfer
 
@@ -33,11 +33,11 @@ variable [T2Space Y] [SecondCountableTopology Y]
 theorem quotient_ae_eq_iff (Γ : Subgroup G) (μ : Measure G)
     (ν : Measure (FrameQuotient Γ))
     (hn : ∀ U : Set (FrameQuotient Γ), MeasurableSet U →
-      (ν U = 0 ↔ μ (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ ⁻¹' U) = 0))
+      (ν U = 0 ↔ μ (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ ⁻¹' U) = 0))
     {F H : FrameQuotient Γ → Y} (hF : Measurable F) (hH : Measurable H) :
     F =ᵐ[ν] H ↔
-      (fun g => F (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g))
-        =ᵐ[μ] (fun g => H (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) :=
+      (fun g => F (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g))
+        =ᵐ[μ] (fun g => H (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g)) :=
   hn {q | F q ≠ H q} (measurableSet_eq_fun hF hH).compl
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]
@@ -45,19 +45,19 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]
 theorem quotient_right_invariance_iff (Γ : Subgroup G) (μ : Measure G)
     [Measure.IsMulRightInvariant μ] (ν : Measure (FrameQuotient Γ))
     (hn : ∀ U : Set (FrameQuotient Γ), MeasurableSet U →
-      (ν U = 0 ↔ μ (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ ⁻¹' U) = 0))
+      (ν U = 0 ↔ μ (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ ⁻¹' U) = 0))
     (Fq : FrameQuotient Γ → Y) (hFq : Measurable Fq) (F : G → Y)
-    (he : (fun g => Fq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) =ᵐ[μ] F) (a : G) :
+    (he : (fun g => Fq (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g)) =ᵐ[μ] F) (a : G) :
     (fun q => Fq (right Γ a q)) =ᵐ[ν] Fq ↔
       (fun g => F (g * a)) =ᵐ[μ] F := by
   have ht := quotient_ae_eq_iff Γ μ ν hn (hFq.comp (measurable_right Γ a)) hFq
   simp only [Function.comp_def] at ht
   rw [ht]
-  have hea : (fun g => Fq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ (g * a)))
+  have hea : (fun g => Fq (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ (g * a)))
       =ᵐ[μ] (fun g => F (g * a)) :=
     (measurePreserving_mul_right μ a).quasiMeasurePreserving.ae he
-  change (fun g => Fq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ (g * a))) =ᵐ[μ]
-    (fun g => Fq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) ↔ _
+  change (fun g => Fq (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ (g * a))) =ᵐ[μ]
+    (fun g => Fq (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g)) ↔ _
   exact ⟨fun h => hea.symm.trans (h.trans he), fun h => hea.trans (h.trans he.symm)⟩
 
 def rightFieldStabilizer (Γ : Subgroup G) (ν : Measure (FrameQuotient Γ))
@@ -83,4 +83,4 @@ def rightFieldStabilizer (Γ : Subgroup G) (ν : Measure (FrameQuotient Γ))
 
 end Transfer
 
-end DifferentialGeometry.FrameTensorDynamics
+end DifferentialGeometry.Analysis.Ergodic

@@ -31,8 +31,8 @@ theorem isConformalVectorField_iff_lieDerivMetric [T2Space M] [BoundarylessManif
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     IsConformalVectorField g X ↔
       ∃ φ : M → Real, ∀ (x : M) (v w : TangentSpace I x),
-        RicciFlow.DeTurck.lieDerivMetric g X x v w = φ x * g.inner x v w := by
-  simp only [IsConformalVectorField, DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+        DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric g X x v w = φ x * g.inner x v w := by
+  simp only [IsConformalVectorField, DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
 
 theorem isConformalVectorField_of_finrank_eq_zero
     (hn : Module.finrank Real E = 0) (g : SmoothRiemannianMetric I M)
@@ -43,7 +43,7 @@ theorem isConformalVectorField_of_finrank_eq_zero
   have hv : v = 0 := Subsingleton.elim (α := E) _ _
   simp only [hv, map_zero, zero_apply, add_zero, mul_zero]
 
-open DifferentialGeometry.Integral.DivergenceTheorem (divergenceG)
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula (divergenceG)
 
 variable [I.Boundaryless] [T2Space M]
 
@@ -57,9 +57,9 @@ theorem conformal_factor_mul_finrank_eq_two_mul_divergence
   classical
   let b : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
     Module.finBasis Real E
-  let q := Tensor0SBundle.basisInvMetric (I := I) g x b
-  have hq := Tensor0SBundle.basisInvMetric_isInverse (I := I) g x b
-  have hqs := Tensor0SBundle.basisInvMetric_symm (I := I) g x b
+  let q := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x b
+  have hq := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x b
+  have hqs := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_symm (I := I) g x b
   have hd : divergenceG g X x = ∑ i, ∑ j,
       q i j * g.inner x ((leviCivitaConnection g) X x (b i)) (b j) := by
     rw [← Connection.metricTracePair0SAt_nablaCov_eq_divergence,

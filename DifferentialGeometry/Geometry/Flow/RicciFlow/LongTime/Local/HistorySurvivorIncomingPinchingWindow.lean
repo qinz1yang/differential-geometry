@@ -44,29 +44,31 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
 
 namespace TerminalLimitMetric
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
     (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt L.metric x (metricAlgebraicCurvatureTensorAt L.metric x)
       (Phi (metricScalarAt L.metric x)) := by
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt L.metric x (by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace])
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   apply (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
     basis horth).mpr
   apply le_of_tendsto_of_tendsto
     ((L.tendsto_leastCurvatureOperatorEigenvalueAt x).neg)
     ((hPhi.tendsto _).comp (L.tendsto_metricScalarAt x))
-  have hp := (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    G.flow (Ico a s ∩ Ici c) Phi (by simp [ThreeSpace])).mp hpinch
+  have hp := (RicciFlow.Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
+    G.flow (Ico a s ∩ Ici c) Phi (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp hpinch
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs] with t ht hct
   have htP := hp t ⟨⟨ht.1.le, ht.2⟩, hct.1.le⟩ x.val
   change -Phi (metricScalarAt (G.flow.metric t) x.val) ≤
@@ -79,7 +81,7 @@ theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
 
 theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (hct : c ≤ t) (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt (L.extendedMetric t) x
       (metricAlgebraicCurvatureTensorAt (L.extendedMetric t) x)
@@ -93,15 +95,16 @@ theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_win
 
 end TerminalLimitMetric
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
   (K : Set G.terminalRegularOpen)
-  (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+  (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (H.backwardSurvivorIncomingFootprint first last hle G K))
   (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
     ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -126,9 +129,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
         (Phi (metricScalarAt (gflow t) x)) := by
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
+    apply DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen
     unfold backwardSurvivorIncomingMetric
-    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric
+    apply DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_localPullMetric
     exact L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi hcs hpinchFinal ⟨hlasttime, ht.2⟩ ht.1
   · have hti : t < H.time last := lt_of_not_ge hlasttime
@@ -146,10 +149,10 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
       ⟨H.activeStage_time_le tH,
         H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)⟩
     rw [hslabs j hf hl t (Ico_subset_Icc_self htj)]
-    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
-    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
+    apply DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen
+    apply DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_restrictOpen
     unfold backwardSurvivorSlabMetric
-    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric
+    apply DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBound_localPullMetric
     let Lj := (H.event j).terminal
     exact Lj.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi (ht.1.trans_lt htj.2) (hpinch j hf hl) (Ico_subset_Icc_self htj) ht.1
@@ -161,12 +164,12 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     [TopologicalSpace M] [ChartedSpace J M] [IsManifold I ∞ M] [T2Space M]
     {Q θ : ℝ} (hQ : 0 < Q) (hstart : c ≤ s - θ / Q)
     (f : M → H.backwardSurvivorIncomingFootprint first last hle G K)
-    (hf : IsLocalDiffeomorph I ThreeModel ∞ f)
-    (S : SolutionFamily (I := I) (M := M))
+    (hf : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hmetric : ∀ v ∈ Icc (-θ) 0,
       S.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
-  let U : SolutionFamily (I := ThreeModel)
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) :=
     { metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
@@ -193,5 +196,5 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
   rw [hmetric v hv]
   exact hp v hv x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 

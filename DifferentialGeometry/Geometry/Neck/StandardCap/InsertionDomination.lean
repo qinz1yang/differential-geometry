@@ -7,14 +7,11 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 

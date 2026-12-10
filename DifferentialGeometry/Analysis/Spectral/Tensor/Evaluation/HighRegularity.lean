@@ -12,10 +12,9 @@ namespace DifferentialGeometry.Analysis.Spectral
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,26 +26,26 @@ variable
 
 theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
     (g : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : 2 * Module.finrank ℝ E + 4 + (weylSobolevExp (E := E) + 1) ≤ a)
+    (ha : 2 * Module.finrank ℝ E + 4 + (Tensor.Spectrum.weylSobolevExp (E := E) + 1) ≤ a)
     (x : M) (v w : TangentSpace I x) :
-    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0
       2 =>
-      tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
         (eigenBilinScalar (I := I) g x v w i *
-          (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) ^ 2) := by
+          (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) ^ 2) := by
   set m : ℕ := 2 * Module.finrank ℝ E + 4 with hm_def
-  set sW : ℕ := weylSobolevExp (E := E) + 1 with hsW_def
+  set sW : ℕ := Tensor.Spectrum.weylSobolevExp (E := E) + 1 with hsW_def
   have hm_le : 2 * Module.finrank ℝ E + 4 ≤ m := by rw [hm_def]
   have hmsW : m + sW ≤ a := by
     simpa [hm_def, hsW_def, add_assoc] using ha
-  have hsW_gt : ((weylSobolevExp (E := E) : ℕ) : ℝ) < (sW : ℝ) := by
+  have hsW_gt : ((Tensor.Spectrum.weylSobolevExp (E := E) : ℕ) : ℝ) < (sW : ℝ) := by
     rw [hsW_def]
     push_cast
     linarith
-  have hweyl : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I)
+  have hweyl : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I)
     (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) :=
-    tensorEigen_summable_negpow (I := I) (M := M) g (sW : ℝ) hsW_gt
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) :=
+    Tensor.Spectrum.tensorEigen_summable_negpow (I := I) (M := M) g (sW : ℝ) hsW_gt
   obtain ⟨C, hC_pos, hC⟩ :=
     abs_eigenBilinScalar_le (I := I) (M := M) g m hm_le x v w
   set K : ℝ := Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) with hK_def
@@ -58,26 +57,26 @@ theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
     rw [hD_def]
     exact mul_nonneg hC_pos.le hK_nn
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) (hweyl.mul_left (D ^ 2))
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i _)
+  · exact mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _)
       (sq_nonneg _)
-  · set wa := tensorSobolevWeight (I := I) (M := M) i (a : ℝ) with hwa_def
-    set wm := tensorSobolevWeight (I := I) (M := M) i (m : ℝ) with hwm_def
+  · set wa := Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) with hwa_def
+    set wm := Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ) with hwm_def
     set e := eigenBilinScalar (I := I) g x v w i with he_def
     have hwa_pos : 0 < wa := by
       rw [hwa_def]
-      exact tensorSobolevWeight_pos (I := I) (M := M) i (a : ℝ)
+      exact Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i (a : ℝ)
     have hwm_nn : 0 ≤ wm := by
       rw [hwm_def]
-      exact tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)
+      exact Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)
     have he_le : |e| ≤ D * Real.sqrt wm := by
       rw [he_def, hD_def, hK_def, hwm_def]
       calc
         |eigenBilinScalar (I := I) g x v w i|
             ≤ C * Real.sqrt
-                (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
+                (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
               (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := hC i
         _ = (C * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w))) *
-              Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) := by
+              Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) := by
               ring
     have hright_nn : 0 ≤ D * Real.sqrt wm :=
       mul_nonneg hD_nn (Real.sqrt_nonneg _)
@@ -97,11 +96,11 @@ theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
         exact_mod_cast hmsW
       linarith
     have hweight_le :
-        tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) - (a : ℝ)) ≤
-          tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) := by
-      unfold tensorSobolevWeight
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) - (a : ℝ)) ≤
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) := by
+      unfold Tensor.SobolevScale.tensorSobolevWeight
       exact Real.rpow_le_rpow_of_exponent_le
-        (one_le_one_add_lambda (I := I) (M := M) i) hexp
+        (Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i) hexp
     have hterm :
         wa * (e * wa⁻¹) ^ 2 = e ^ 2 * wa⁻¹ := by
       calc
@@ -113,58 +112,58 @@ theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
         mul_le_mul_of_nonneg_right he_sq (inv_nonneg.mpr hwa_pos.le)
       _ = D ^ 2 * (wm * wa⁻¹) := by ring
       _ = D ^ 2 *
-          tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) - (a : ℝ)) := by
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) - (a : ℝ)) := by
         rw [hwm_def, hwa_def,
-          TensorHs.tensorSobolevWeight_sub (I := I) (M := M)]
-      _ ≤ D ^ 2 * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) :=
+          Tensor.SobolevScale.TensorHs.tensorSobolevWeight_sub (I := I) (M := M)]
+      _ ≤ D ^ 2 * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) :=
         mul_le_mul_of_nonneg_left hweight_le (sq_nonneg D)
 
 theorem hasSum_tensorL2Coeff_mul_eigenBilinScalar_of_sobolev
     (g : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : 2 * Module.finrank ℝ E + 4 + (weylSobolevExp (E := E) + 1) ≤ a)
+    (ha : 2 * Module.finrank ℝ E + 4 + (Tensor.Spectrum.weylSobolevExp (E := E) + 1) ≤ a)
     (T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
     HasSum
-      (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-        tensorL2Coeff (I := I) (M := M)
+      (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 T) i *
           eigenBilinScalar (I := I) g x v w i)
       (ccTensorBilinSymm (I := I) g T x v w) := by
   classical
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2
-  let c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 T) i
-  let e : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun i => Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 T) i
+  let e : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => eigenBilinScalar (I := I) g x v w i
-  let wrep : TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
+  let wrep : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
     { coeff := fun i => e i *
-          (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹
+          (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹
       weighted_summable :=
         summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv (I := I) (M := M) g a ha x v w }
-  let zrep : TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
+  let zrep : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
     { coeff := c
       weighted_summable :=
         smoothCcTensor_tensorL2Coeff_weighted_summable
           (I := I) (M := M) g (a : ℝ) T hc }
   have hsum : Summable (fun i => c i * e i) := by
-    have hprod := TensorHs.weightedProd_summable
+    have hprod := Tensor.SobolevScale.TensorHs.weightedProd_summable
       (I := I) (M := M) wrep zrep
     refine hprod.congr (fun i => ?_)
-    change tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
-        ((e i * (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * c i) =
+    change Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+        ((e i * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * c i) =
       c i * e i
     have hw_pos :=
-      tensorSobolevWeight_pos (I := I) (M := M) i (a : ℝ)
+      Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i (a : ℝ)
     calc
-      tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
-          ((e i * (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * c i) =
-        (tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
-          (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * (c i * e i) := by
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+          ((e i * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * c i) =
+        (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+          (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹) * (c i * e i) := by
             ring
       _ = c i * e i := by rw [mul_inv_cancel₀ hw_pos.ne', one_mul]
   have hmem : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ vH : TensorHs (I := I) (M := M) g 0 2 σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      ∃ vH : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
             hc hσ vH = SmoothCcTensor.toL2 T := by
     intro σ hσ
     refine allHs_of_weighted_summable (I := I) (M := M) g

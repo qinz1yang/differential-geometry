@@ -90,8 +90,7 @@ namespace Parabolic
 namespace QuasiLinear
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
@@ -139,8 +138,8 @@ theorem duhamel_incl
     (hT : 0 < T) (hT1 : T ≤ 1)
     (hcompact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)

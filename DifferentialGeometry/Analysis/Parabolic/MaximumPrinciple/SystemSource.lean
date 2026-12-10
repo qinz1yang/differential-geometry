@@ -75,7 +75,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x y : M) :
@@ -87,8 +87,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
   have hspread : ∀ {a b : ℝ}, 0 < a → a < b → b < T → ∀ z w,
       Module.finrank ℝ (A a z).range ≤ Module.finrank ℝ (A b w).range := by
     intro a b ha hab hb z w
-    let D := (RealTimeInterval.closedOpen 0 T hT).timeShift a
-    let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+    let D := (TimeInterval.RealTimeInterval.closedOpen 0 T hT).timeShift a
+    let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
       { metric := fun q => g (q + a)
         connection := fun q => leviCivitaConnection (g (q + a))
         metricCompatible := fun q => by
@@ -96,8 +96,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
     have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
         (fun p : ℝ × M => (p.1 + a, p.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
-    have hgshift : MetricFamilySmoothOn (I := I) (M := M) D G.metric := by
-      apply metricFamilySmoothOn_of_contMDiffOn
+    have hgshift : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric := by
+      apply DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_contMDiffOn
       exact hg.comp hshift.contMDiffOn (fun p hp => ⟨hp.1, hp.2⟩)
     have hshiftmem {q : ℝ} (hq : q ∈ Ico 0 (T - a)) : q + a ∈ Ioo 0 T := by
       constructor <;> linarith [hq.1, hq.2]
@@ -131,7 +131,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
         HasDerivAt (fun r => A (r + a) v)
           (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov (q + a))
               (fun w => A (q + a) w) v +
-            HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+            HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
               (cov (q + a)) (cov (q + a)) (fun w => A (q + a) w) v (X (q + a) v) +
             reaction (q + a) v (A (q + a) v)) q := by
       intro q hq v
@@ -212,7 +212,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
  :
@@ -291,7 +291,7 @@ theorem rank_finite_interval_partition_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < T) :
@@ -365,7 +365,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (x y : M) :
@@ -378,7 +378,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     IsContMDiffRiemannianBundle.isContinuousRiemannianBundle (I := I) (n := ∞)
   have hT : 0 < T := (hs.trans_lt hst).trans_le ht
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
       connection := fun q => leviCivitaConnection (g q)
       metricCompatible := fun q => by
@@ -458,7 +458,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
       HasDerivAt (fun r => A' r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov' q)
             (fun w => A' q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov' q) (cov' q) (fun w => A' q w) z (X q z) +
           reaction' q z (A' q z)) q := by
     intro q hq z
@@ -480,7 +480,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     G cov' hcov' hT A' hAsymm' hApos'
     (fun k hk => hAcont'.lowerKyFanSum_bundle (fun p => hAsymm' p.1 p.2) hk)
     hbound X reaction' hnull hlip
-    (fun rho hrho => gradient_norm_sq_continuousOn_of_contMDiffOn g hg hrho)
+    (fun rho hrho => DifferentialGeometry.Geometry.Metric.Family.Regularity.gradient_norm_sq_continuousOn_of_contMDiffOn g hg hrho)
     (fun rho hrho => G.heatOperatorWithDrift_continuousOn_of_contMDiffOn
       hg (uniqueDiffOn_Icc hT) (fun _ _ => rfl) X hX hrho)
     (fun _ _ => rfl)
@@ -526,7 +526,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
  :
@@ -597,7 +597,7 @@ theorem rank_finite_interval_partition_of_contMDiffOn_on_Icc
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b ≤ T) :

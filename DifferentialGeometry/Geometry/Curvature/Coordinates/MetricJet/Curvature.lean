@@ -8,8 +8,8 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
 
@@ -39,7 +39,7 @@ theorem contDiff_jetD2 (d e : E) (a b : Fin n) :
 
 theorem contDiffAt_jetInvGram {p₀ : MatJet E n} (hp₀ : (Matrix.of p₀.1).det ≠ 0) (k l : Fin n) :
     ContDiffAt ℝ ∞ (fun p : MatJet E n => (Matrix.of p.1)⁻¹ k l) p₀ :=
-  contDiffAt_inv_of_entries (fun p : MatJet E n => Matrix.of p.1)
+  Analysis.contDiffAt_inv_of_entries (fun p : MatJet E n => Matrix.of p.1)
     (fun a b => contDiff_jetVal a b) hp₀ k l
 
 theorem contDiffAt_jetInvGramDeriv (b : Fin n → E) {p₀ : MatJet E n}
@@ -117,7 +117,7 @@ theorem contDiffAt_jetRicciFlow (b : Fin n → E) {p₀ : MatJet E n}
   refine contDiffAt_pi.mpr (fun i => contDiffAt_pi.mpr (fun k => ?_))
   exact contDiffAt_const.mul (contDiffAt_jetRicci b hp₀ i k)
 
-end Analysis
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 end

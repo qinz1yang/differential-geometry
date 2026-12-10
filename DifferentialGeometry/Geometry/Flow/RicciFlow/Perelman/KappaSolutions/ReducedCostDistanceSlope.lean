@@ -14,8 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory intervalIntegral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -24,7 +23,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance distanceSlopeTopology : TopologicalSpace F.M := F.topology
 local instance distanceSlopeCharted : ChartedSpace H F.M := F.charted
@@ -33,7 +32,7 @@ local instance distanceSlopeT2 : T2Space F.M := F.t2
 local instance distanceSlopeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 def ReducedCostDistanceSlope
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
     let _ := hdim
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 
 public section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 noncomputable section
@@ -16,20 +16,12 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -52,16 +44,16 @@ theorem exists_lipschitz_endoSlotZero_metricComparisonDifferenceEndomorphismFiel
           gU.inner y v w =
             g.inner y v w +
               ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖appHs (I := I) (M := M) g 4 4 2
-              (endoSlotZeroCcTensor (I := I) (M := M) g 3
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 3
                 (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
             appHs (I := I) (M := M) g 4 4 2
-              (endoSlotZeroCcTensor (I := I) (M := M) g 3
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 3
                 (metricComparisonDifferenceEndomorphismField (I := I) g gU))‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
+          C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
+            CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
   obtain ⟨ρLip, C, hρLip, hC, hLip⟩ :=
     exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound (I := I) (M := M) hDim g
   obtain ⟨ρCore, _, hρCore, _, hCore⟩ :=
@@ -71,9 +63,9 @@ theorem exists_lipschitz_endoSlotZero_metricComparisonDifferenceEndomorphismFiel
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T U gT gU hTtie hUtie hT hU
   let TH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
+    CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
   let UH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
+    CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
   have hTLip : ‖TH2‖ ≤ ρLip :=
     hT.trans (min_le_left ρLip ρCore)
   have hULip : ‖UH2‖ ≤ ρLip :=
@@ -89,10 +81,10 @@ theorem exists_lipschitz_endoSlotZero_metricComparisonDifferenceEndomorphismFiel
       ‖metricPerturbationOperatorH2 (I := I) (M := M) g UH2‖ < 1 :=
     (hCore UH2 hUCore).1.trans_lt (by norm_num)
   have hTcore :=
-    inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
+    Intrinsic.DeTurck.PrincipalOperator.inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
       hDim g gT T hTtie hTsmall
   have hUcore :=
-    inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
+    Intrinsic.DeTurck.PrincipalOperator.inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
       hDim g gU U hUtie hUsmall
   rw [← hTcore, ← hUcore]
   exact hLip TH2 UH2 hTLip hULip

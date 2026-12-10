@@ -17,18 +17,18 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 open DifferentialGeometry.Geometry
 
-def hb (x : ModelCoordinates) : ℂ := Complex.poincareDisk (planeOf x)
+def hb (x : ModelCoordinates) : ℂ := Complex.poincareDisk (SolidTorus.planeOf x)
 
-theorem normSq_planeOf (x : ModelCoordinates) : normSq (planeOf x) = x 0 ^ 2 + x 1 ^ 2 := by
-  rw [normSq_apply, planeOf_re, planeOf_im]
+theorem normSq_planeOf (x : ModelCoordinates) : normSq (SolidTorus.planeOf x) = x 0 ^ 2 + x 1 ^ 2 := by
+  rw [normSq_apply, SolidTorus.planeOf_re, SolidTorus.planeOf_im]
   ring
 
 theorem cay_alg (X E E' : ℝ) (hEE : E * E' = 1) :
@@ -43,7 +43,7 @@ theorem cay_alg (X E E' : ℝ) (hEE : E * E' = 1) :
 theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
     hb (hyperboloidMap l g) = cay ((g 0 : ℂ) + I * (Real.exp (g 1) : ℂ)) := by
   have hH := hyperboloidHeight_hyperboloidMap l g
-  have hsq : Real.sqrt (1 + normSq (planeOf (hyperboloidMap l g))) =
+  have hsq : Real.sqrt (1 + normSq (SolidTorus.planeOf (hyperboloidMap l g))) =
       g 0 ^ 2 * Real.exp (-g 1) / 2 + (Real.exp (g 1) + Real.exp (-g 1)) / 2 := by
     rw [← hH, hyperboloidHeight, normSq_planeOf]
     congr 1
@@ -70,10 +70,10 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
       positivity
     exact ofReal_ne_zero.mpr this.ne'
   rw [div_eq_div_iff hD hden]
-  have hp : planeOf (hyperboloidMap l g) = ((g 0 * Real.exp (-g 1) : ℝ) : ℂ) +
+  have hp : SolidTorus.planeOf (hyperboloidMap l g) = ((g 0 * Real.exp (-g 1) : ℝ) : ℂ) +
       ((g 0 ^ 2 * Real.exp (-g 1) / 2 + (Real.exp (g 1) - Real.exp (-g 1)) / 2 : ℝ) : ℂ) *
         I := by
-    rw [planeOf, h0, h1]
+    rw [SolidTorus.planeOf, h0, h1]
   rw [hp]
   exact cay_alg (g 0) (Real.exp (g 1)) (Real.exp (-g 1)) hEE
 
@@ -151,7 +151,7 @@ theorem mob_hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
 
 theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
     hb (screwDiffeomorph θ s y) = (Circle.exp θ : ℂ) * hb y := by
-  rw [hb, screwDiffeomorph_apply, planeOf_add_fibreShift, planeOf_planeRotation,
+  rw [hb, screwDiffeomorph_apply, SolidTorus.planeOf_add_fibreShift, SolidTorus.planeOf_planeRotation,
     Complex.poincareDisk_mul_circle]
   rfl
 
@@ -177,13 +177,13 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
   simp [hyperboloidMap, hyperboloidInv, coordinateShift, coordinateShiftLinear, fibreShift]
   ring
 
-def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (Complex.poincareDiskInv w) 0
+def hypVertex (w : ℂ) : ModelCoordinates := SolidTorus.ofPlane (Complex.poincareDiskInv w) 0
 
 theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
-  rw [hb, hypVertex, planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hw]
+  rw [hb, hypVertex, SolidTorus.planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hw]
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

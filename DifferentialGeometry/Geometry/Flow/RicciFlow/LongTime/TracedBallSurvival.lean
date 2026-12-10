@@ -10,14 +10,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem activeStage_le_of_mem_stageDomain (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) {j : Fin (H.eventCount + 1)} {t' : ℝ}
@@ -43,7 +45,7 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
     (x : (H.stageAt s).Carrier)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y r)
     (j : Fin (H.eventCount + 1)) (hjs : j ≤ H.activeStage s)
-    (tr : BackwardPointTrace H j (H.activeStage s) hjs x)
+    (tr : Surgery.Topology.BackwardPointTrace H j (H.activeStage s) hjs x)
     (t' : ℝ) (ht'a : (s : ℝ) - θ ≤ t') (ht's : t' ≤ s) (hdom : t' ∈ H.stageDomain j)
     (z : (H.stage j).Carrier)
     (hz : riemannianEDistOf (H.stageMetric j t') (tr.point j le_rfl hjs) z <
@@ -51,11 +53,11 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
     ∃ x' ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ,
       riemannianEDistOf (H.stageMetric (H.activeStage s) s) x x' ≤
         ENNReal.ofReal (Real.exp (9 * K * θ) * ℓ) ∧
-      ∃ A : BackwardPointTrace H j (H.activeStage s) hjs x', A.point j le_rfl hjs = z ∧
+      ∃ A : Surgery.Topology.BackwardPointTrace H j (H.activeStage s) hjs x', A.point j le_rfl hjs = z ∧
         normSq0S (H.stageMetric j t') z 4 (metricRm04At (H.stageMetric j t') z) ≤ K ^ 2 := by
   classical
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H s y htr
+    DifferentialGeometry.RicciFlow.Surgery.History.exists_common_flow_of_backwardTraces H s y htr
   have hat' : (a : ℝ) ≤ t' := by rw [ha]; exact ht'a
   have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain a hdom hat'
   set L : ℝ := Real.exp (9 * K * θ) with hLdef
@@ -68,7 +70,7 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
     change riemannianEDistOf _ y x < ENNReal.ofReal ρ
     exact hx'.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
   let pU : U := ⟨x, hxU⟩
-  have htraceU : ∀ q : U, ∃ B : BackwardPointTrace H j (H.activeStage s) hjs q.val,
+  have htraceU : ∀ q : U, ∃ B : Surgery.Topology.BackwardPointTrace H j (H.activeStage s) hjs q.val,
       ∀ (k : Fin (H.eventCount + 1)) (hk1 : j ≤ k) (hk2 : k ≤ H.activeStage s),
         B.point k hk1 hk2 = f ⟨k, haj.trans hk1, hk2⟩ q := by
     intro q
@@ -84,13 +86,13 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
     ⟨H.activeStage s, H.activeStage_mono hat, le_rfl⟩
   have hfl : f Jl = Subtype.val := funext hlast
   have hsdom : (s : ℝ) ∈ H.stageDomain (H.activeStage s) := H.activeStage_mem s
-  have hcar : Icc (a : ℝ) s ⊆ (RealTimeInterval.closed (a : ℝ) s hat).carrier := fun _ h => h
-  have hreg : Ioo (a : ℝ) s ⊆ (RealTimeInterval.closed (a : ℝ) s hat).regular := fun _ h => h
+  have hcar : Icc (a : ℝ) s ⊆ (Analysis.TimeInterval.RealTimeInterval.closed (a : ℝ) s hat).carrier := fun _ h => h
+  have hreg : Ioo (a : ℝ) s ⊆ (Analysis.TimeInterval.RealTimeInterval.closed (a : ℝ) s hat).regular := fun _ h => h
   have hsI : (s : ℝ) ∈ Icc (a : ℝ) s := ⟨hat, le_rfl⟩
   have ht'I : t' ∈ Icc (a : ℝ) s := ⟨hat', ht's⟩
-  have hexp : Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) *
+  have hexp : Real.exp (2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) *
       |(s : ℝ) - t'|) ≤ L ^ 2 := by
-    have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+    have hfin : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     have hst : |(s : ℝ) - t'| ≤ θ := by
       rw [abs_of_nonneg (by linarith)]
       linarith
@@ -98,11 +100,11 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
     exact Real.exp_le_exp.2 (by push_cast; nlinarith [mul_le_mul_of_nonneg_left hst hK])
   have hlower : ∀ q : U,
       q.val ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage s) s) pU.val (L * ℓ) →
-      ∀ v : TangentSpace ThreeModel q,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.stageMetric (H.activeStage s) s).inner q.val v v ≤
           L ^ 2 * (H.stageMetric j t').inner (f J q)
-            (mfderiv ThreeModel ThreeModel (f J) q v)
-            (mfderiv ThreeModel ThreeModel (f J) q v) := by
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f J) q v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f J) q v) := by
     intro q _ v
     have hb := (metric_inner_exp_bounds_of_curvature_bound S hS hcar hreg q
       (fun r' hr' => hRm r' hr' q) hsI ht'I v).2
@@ -127,7 +129,7 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
           ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hw') hx' hw'
       _ = ENNReal.ofReal (r + L * ℓ) := (ENNReal.ofReal_add hr.le hLℓ.le).symm
       _ ≤ ENNReal.ofReal ρ := ENNReal.ofReal_le_ofReal hrad
-  have hcap := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
+  have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens
     (H.stageMetric j t') (H.stageMetric (H.activeStage s) s) U (f J) (hf J) (hinj J) pU
     hLℓ hL hcompact hsource hlower
   have hdiv : L * ℓ / L = ℓ := by field_simp
@@ -152,7 +154,7 @@ theorem survives_backwardSurvivorDomain_of_traced_ball (H : ObservedHistory.{u})
     (x : (H.stageAt s).Carrier)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y r)
     (j : Fin (H.eventCount + 1)) (hjs : j ≤ H.activeStage s)
-    (tr : BackwardPointTrace H j (H.activeStage s) hjs x)
+    (tr : Surgery.Topology.BackwardPointTrace H j (H.activeStage s) hjs x)
     (t' : ℝ) (ht'a : (s : ℝ) - θ ≤ t') (ht's : t' ≤ s) (hdom : t' ∈ H.stageDomain j)
     (z : (H.stage j).Carrier)
     (hz : riemannianEDistOf (H.stageMetric j t') (tr.point j le_rfl hjs) z <
@@ -165,6 +167,6 @@ theorem survives_backwardSurvivorDomain_of_traced_ball (H : ObservedHistory.{u})
   exact ⟨⟨x', ⟨A⟩⟩, hx', (H.backwardSurvivorMap_eq_point j (H.activeStage s) hjs j le_rfl hjs
     ⟨x', ⟨A⟩⟩ A).trans hA⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

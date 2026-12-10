@@ -6,14 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.I
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,16 +27,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem frameTowerSmooth
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     {Idx : Type} [Fintype Idx]
     (frame : Idx -> (y : M) -> TangentSpace I y) {u : Set M}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
     (hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
     (hu : IsOpen u)
     (x0 : M)
-    (t : RealTimeInterval.RegularTime
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x : M) (hx : x ∈ chartLeviCivitaGoodSet (I := I) x0)
     (hxu : x ∈ u)
     (k : Nat) (idx : Fin (4 + k) -> Idx) :
@@ -45,7 +44,7 @@ theorem frameTowerSmooth
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M =>
         iteratedRmComp (I := I) frame
-          (fun s y => christoffelSymbolInFrame (S.connection s) frame
+          (fun s y => Connection.christoffelSymbolInFrame (S.connection s) frame
             hframe1 y)
           (fun s => frameComp0S (I := I) (S.rm04 s) frame)
           k p.1 p.2 idx)
@@ -94,10 +93,10 @@ theorem frameTowerSmooth
     exact ((hu.inter (coordinateFrameSet_open (I := I) x0)).preimage
       continuous_snd).mem_nhds ⟨hxu, hxcoord⟩
   filter_upwards [hdomain] with p hp
-  let A := nablaKRm04Field (I := I) S p.1 k p.2
+  let A := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S p.1 k p.2
   calc
     iteratedRmComp (I := I) frame
-          (fun s y => christoffelSymbolInFrame (S.connection s) frame hframe1 y)
+          (fun s y => Connection.christoffelSymbolInFrame (S.connection s) frame hframe1 y)
           (fun s => frameComp0S (I := I) (S.rm04 s) frame)
           k p.1 p.2 idx =
         A (fun q => frame (idx q) p.2) := by

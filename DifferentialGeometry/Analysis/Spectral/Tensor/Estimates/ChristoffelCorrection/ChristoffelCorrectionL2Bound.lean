@@ -6,24 +6,22 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -220,9 +218,9 @@ theorem
           (S.toFun b) (S.toFun b) := by ring
   linarith
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
 end

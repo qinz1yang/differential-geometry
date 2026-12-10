@@ -41,13 +41,12 @@ section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -61,14 +60,14 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
     (N : ℕ) (C : ℕ → ℝ) {K : ℝ} (hK : 0 ≤ K) :
     ∀ q ≤ N, ∃ L : ℝ, 0 ≤ L ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M)
-        (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := U)),
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U)),
       IsSolutionOn S D →
       (∀ t, S.metric t = (g t).restrictOpen U) →
       ∀ {a b : ℝ}, a < b → (Icc a b ⊆ D.carrier) → (Ico a b ⊆ D.regular) →
-      (∀ t ∈ Ico a b, MetricUniformEquivalentOn U gRef (g t) B) →
+      (∀ t ∈ Ico a b, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn U gRef (g t) B) →
       (∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico a b, ∀ x ∈ U,
-        metricCovDerivNorm r (g t) gRef x ≤ C r) →
-      (∀ ψ ∈ Ico a b, MovingShiBoundOn U a ψ (fun _ t => g t) N K) →
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm r (g t) gRef x ≤ C r) →
+      (∀ ψ ∈ Ico a b, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U a ψ (fun _ t => g t) N K) →
       ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ U,
         metricDerivNorm q (g s) (g t) gRef x ≤ L * |s - t| := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -81,7 +80,7 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
   intro g D S hS hmet a b hab hslab hreg hequiv hcov hShi
   have hinter := hbound g hequiv hcov hShi
     (fun t ht x hx v =>
-      Perelman.KappaSolutions.metricCovDeriv_hasDerivAt_of_local_solution
+      Compactness.Metric.TimeContinuity.metricCovDeriv_hasDerivAt_of_local_solution
         g gRef U S hS hmet q (hreg ht) ⟨x, hx⟩ v)
   have hterminal (s : ℝ) (x : M) (hx : x ∈ U) :
       ContinuousWithinAt (fun t => metricDerivNorm q (g s) (g t) gRef x) (Iic b) b := by
@@ -93,8 +92,8 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
     have hnorm (h : SmoothRiemannianMetric I U) :
         metricDerivNorm q ((g s).restrictOpen U) h R y = Real.sqrt
           (∑ slots : Fin (q + 2) → Fin (Module.finrank ℝ (TangentSpace I y)),
-            (component0S basis (metricCovDeriv ((g s).restrictOpen U) R q y) slots -
-              component0S basis (metricCovDeriv h R q y) slots) ^ 2) := by
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv ((g s).restrictOpen U) R q y) slots -
+              DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv h R q y) slots) ^ 2) := by
       rw [metricDerivNorm, metricDiffCovDerivAt,
         normSq0S_identity_eq_sum_sq R y (q + 2) basis hinv]
       congr 1
@@ -112,7 +111,7 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
         (fun t => metricDerivNorm q (g s) (g t) gRef x) := by
       funext t
       rw [hmet t]
-      exact metricDerivNorm_restrictOpen (g s) (g t) gRef U q y
+      exact DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (g s) (g t) gRef U q y
     rwa [heq] at hc
   have hright (s : ℝ) (hs : s ∈ Ico a b) (x : M) (hx : x ∈ U) :
       metricDerivNorm q (g s) (g b) gRef x ≤ L * |s - b| := by
@@ -131,10 +130,10 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
       exact hright s ⟨hs.1, hsb⟩ x hx
   · subst s
     rcases ht.2.lt_or_eq with htb | htb
-    · rw [metricDerivNorm_symm, abs_sub_comm]
+    · rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm, abs_sub_comm]
       exact hright t ⟨ht.1, htb⟩ x hx
     · subst t
-      rw [metricDerivNorm_self, sub_self, abs_zero, mul_zero]
+      rw [DerivativeNorm.metricDerivNorm_self, sub_self, abs_zero, mul_zero]
 
 end DifferentialGeometry.RicciFlow
 
@@ -147,21 +146,20 @@ section
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

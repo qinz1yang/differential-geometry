@@ -15,11 +15,9 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -27,7 +25,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hRRF : ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
@@ -75,7 +73,7 @@ theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P
             x ∈ mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (ρ + 1)) :=
   fun i ρ => hRRF (Hold i) (sold i) K (α i) (Ω i) (mold i) (hb i) ρ
 
-theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_slice_approximation_family_of_compactness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -101,9 +99,9 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r)
     (hcptF : ∀ wstar : ℝ, 0 < wstar → ∀ S : LatePointSequence F, IsWThickSequence S wstar →
       ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
@@ -113,7 +111,7 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
       (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
-      (_hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
+      (_hcan : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k),
       (∃ α : Fin old → ℝ → ℝ, (∀ i t, 0 < α i t) ∧
       (∀ i, Filter.Tendsto (α i) Filter.atTop (nhds 0)) ∧
       (∀ i t (hi : sold i ≤ t), ∃ U : TopologicalSpace.Opens (Hold i).Carrier,
@@ -186,9 +184,9 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
             Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) := by
   intro wstar hw old Hold sold mold H S Φ C hcan hgo hRR hW hMIN

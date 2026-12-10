@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v w z
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 theorem isFreeFactor_of_large_coprod {G A : Type u} {B : Type v} {C : Type w}
     [Group G] [Group A] [Group B] [Group C]
@@ -39,4 +39,4 @@ theorem isFreeFactor_of_indexed_equiv {ι : Type v} (M : ι → Type w)
     (e : Monoid.CoprodI M ≃* G) (i : ι) (a : M i ≃* A) : IsFreeFactor A G :=
   isFreeFactor_of_large_coprod ((coprodIFactorEquiv M i).symm.trans e) a
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

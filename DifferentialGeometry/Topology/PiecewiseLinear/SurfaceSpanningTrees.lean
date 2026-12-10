@@ -45,7 +45,7 @@ theorem edgeGraph_connected_of_isConnected_space
     let _ : Finite (starComplex K z).faces := (starComplex_faces_finite K z).to_subtype
     exact (isPolyhedron_space (starComplex K z)).isClosed
   have hcover : K.space ⊆ P ∪ Q := by
-    rw [space_eq_iUnion_closedStar K]
+    rw [DifferentialGeometry.Topology.SimplicialComplex.space_eq_iUnion_closedStar K]
     apply iUnion_subset
     intro z y hy
     by_cases hz : (SimplicialComplex.edgeGraph K).Reachable u z

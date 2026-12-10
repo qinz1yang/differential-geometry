@@ -11,14 +11,13 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem exists_bad_point_of_floor_weight
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hK : ∀ y s, s ∈ Set.Icc (0 : ℝ) T → S.scalar s y ≤ K) :
     ∀ n : ℕ, ∀ y s, ⌊K / S.scalar s y⌋₊ = n →
@@ -68,7 +67,7 @@ private theorem exists_bad_point_of_floor_weight
       exact hex ⟨y', s', hs', hRy', hcon⟩
 
 theorem exists_closed_window_bad_point
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hwindow : Set.Icc 0 T ⊆ D.carrier)
     (hK : ∀ y s, s ∈ Set.Icc 0 T → S.scalar s y ≤ K)

@@ -11,11 +11,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.Morse
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.ClosedSurface
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -28,8 +27,8 @@ theorem simplyConnectedSpace_of_scalar_pos (o : ManifoldOrientation (𝓡 2) Z 2
     (h : SmoothRiemannianMetric (𝓡 2) Z) (hscal : ∀ x, 0 < metricScalarAt h x) :
     SimplyConnectedSpace Z :=
   synge_simplyConnected_of_even_dim (n := 2) (by simp) le_rfl even_two h
-    (Riemannian.hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two h
+    (DimensionTwo.hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two h
       (by simp) hscal)
     ⟨o.orientation, DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation o⟩
 
-end DifferentialGeometry.Geometry.ClosedSurface
+end DifferentialGeometry.Geometry.Curvature.Surface

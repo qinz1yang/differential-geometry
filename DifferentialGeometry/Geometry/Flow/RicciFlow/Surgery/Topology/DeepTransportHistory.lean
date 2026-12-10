@@ -42,7 +42,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (incomingBackwardNeckOfPrefix)
 
 def IncomingBackwardNeckDeep.ofInitialEmbedding
-    {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
+    {H J : EventData.ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
     (htime : ∀ j : Fin (H.eventCount + 1),
       J.time (j.castLE (Nat.succ_le_succ hcount)) = H.time j)
     (hstage : ∀ j : Fin (H.eventCount + 1),
@@ -50,22 +50,22 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     (hevent : ∀ j : Fin H.eventCount,
       HEq (J.event (j.castLE hcount)) (H.event j))
     {i : Fin H.eventCount} {δ r θ : ℝ} {k : ℕ}
-    {N : NormalizedNeck (H.event i).terminal.metric δ k}
-    {N' : NormalizedNeck (J.event (i.castLE hcount)).terminal.metric δ k}
+    {N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k}
+    {N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (J.event (i.castLE hcount)).terminal.metric δ k}
     (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H i N r θ) :
     IncomingBackwardNeckDeep J (i.castLE hcount) N' r θ := by
-  have castStageMap_smooth_deep {P Q : OrientedThreeStage.{u}} (h : P = Q)
-      {δ₀ : ℝ} (f : C(neckBuffer δ₀, P.Carrier))
-      (hf : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ f) :
-      IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (castStageMap h f) := by
+  have castStageMap_smooth_deep {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
+      {δ₀ : ℝ} (f : C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀, P.Carrier))
+      (hf : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f) :
+      IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (castStageMap h f) := by
     cases h
     exact hf
   have crossing_transport_deep
-      {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+      {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
       (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-      {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+      {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
       (hE : HEq E F) {δ₀ : ℝ}
-      (f : C(neckBuffer δ₀, P.Carrier)) (g : C(neckBuffer δ₀, Q.Carrier))
+      (f : C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀, P.Carrier)) (g : C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀, Q.Carrier))
       (hf : ∀ x, E.RegularCrossing (f x) (g x)) :
       ∀ x, F.RegularCrossing (castStageMap hP f x) (castStageMap hQ g x) := by
     cases hP
@@ -75,18 +75,18 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     cases eq_of_heq hE
     exact hf
   have metric_transport_deep
-      {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+      {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
       (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-      {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+      {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
       (hE : HEq E F) {δ₀ : ℝ}
-      (f : C(neckBuffer δ₀, P.Carrier)) (t : ℝ) (x : neckBuffer δ₀)
-      (V W : TangentSpace NeckCylinderModel x) :
+      (f : C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀, P.Carrier)) (t : ℝ) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ₀)
+      (V W : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x) :
       (F.incoming.flow.metric t).inner (castStageMap hP f x)
-        (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x V)
-        (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x W) =
+        (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (castStageMap hP f) x V)
+        (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (castStageMap hP f) x W) =
       (E.incoming.flow.metric t).inner (f x)
-        (mfderiv NeckCylinderModel ThreeModel f x V)
-        (mfderiv NeckCylinderModel ThreeModel f x W) := by
+        (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x V)
+        (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x W) := by
     cases hP
     cases hQ
     cases ha
@@ -103,7 +103,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
       J.time j.castSucc = H.time (old j hj).castSucc := htime (old j hj).castSucc
   let deepChart (j : Fin J.eventCount) (hj : j.val ≤ (i.castLE hcount).val)
       (ha : J.time (i.castLE hcount).succ - θ * r ^ 2 < J.time j.succ) :
-      C(neckBuffer δ, (J.stage j.castSucc).Carrier) :=
+      C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (J.stage j.castSucc).Carrier) :=
     castStageMap (hstage (old j hj).castSucc).symm
       (D.deepChart (old j hj) hj
         (by rwa [htimeSucc, htimeOldSucc j hj] at ha))
@@ -152,9 +152,9 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     change (D.metric v).inner x V W = (r ^ 2)⁻¹ *
       ((J.event j).incoming.flow.metric (J.time (i.castLE hcount).succ + r ^ 2 * v)).inner
       (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀) x)
-      (mfderiv NeckCylinderModel ThreeModel
+      (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀)) x V)
-      (mfderiv NeckCylinderModel ThreeModel
+      (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀)) x W)
     rw [show J.time (i.castLE hcount).succ = H.time i.succ from htime i.succ]
     have hmetric := metric_transport_deep (hstage j₀.castSucc).symm (hstage j₀.succ).symm
@@ -164,15 +164,15 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
 def IncomingBackwardNeckDeep.appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {δ r θ : ℝ} {k : ℕ}
-    {N : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
-    {N' : NormalizedNeck
+    {N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
+    {N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
       ((H.appendEvent hs E hinit).toHistory.event i.castSucc).terminal.metric δ k}
     (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H.toHistory i N r θ) :
     IncomingBackwardNeckDeep (H.appendEvent hs E hinit).toHistory i.castSucc N' r θ := by
@@ -187,7 +187,7 @@ def IncomingBackwardNeckDeep.appendEvent
 def IncomingBackwardNeckDeep.ofPrefix (H : RetainedCoreHistory.{u})
     (k : Fin (H.eventCount + 1))
     {i : Fin (H.prefixAt k).eventCount} {δ r θ : ℝ} {m : ℕ}
-    {neck : NormalizedNeck ((H.prefixAt k).toHistory.event i).terminal.metric δ m}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((H.prefixAt k).toHistory.event i).terminal.metric δ m}
     (D : IncomingBackwardNeckDeep H.toHistory (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)
       neck r θ) :
     IncomingBackwardNeckDeep (H.prefixAt k).toHistory i neck r θ where

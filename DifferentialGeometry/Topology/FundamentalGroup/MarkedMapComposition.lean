@@ -54,7 +54,6 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 

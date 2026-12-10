@@ -11,18 +11,18 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 abbrev circleBundle : CircleBundle Wc :=
-  circleBundleOfCut (stageGeometry ballZeroDomainsL) (cutChoice ballZeroDomainsL)
+  circleBundleOfCut (SolidTorusEdgeBase.stageGeometry ballZeroDomainsL) (SolidTorusEdgeBase.cutChoice ballZeroDomainsL)
     circleFacts
 
 theorem circleBundle_region :
-    circleBundle.region = {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
-      RadialBand.height p ≤ -(1 / 4 : ℝ)} :=
-  ((cutChoice ballZeroDomainsL).region_circleBundleOfCut_eq_M₃ circleFacts).trans
+    circleBundle.region = {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ Models.height p ∧
+      Models.height p ≤ -(1 / 4 : ℝ)} :=
+  ((SolidTorusEdgeBase.cutChoice ballZeroDomainsL).region_circleBundleOfCut_eq_M₃ circleFacts).trans
     regionThree_eq_sphereSecondRe_le_and_height_mem_Icc
 
 theorem circleBundle_cbase_compact : IsCompact circleBundle.cbase :=
@@ -36,4 +36,4 @@ theorem circleBundle_neighborhood_top (c : circleBundle.Base) :
     circleBundle.neighborhood c = ⊤ :=
   eq_top_iff.mpr fun _ _ => trivial
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

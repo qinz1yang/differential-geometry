@@ -16,18 +16,18 @@ universe u
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}}
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
 
-@[expose] def retainedCoreOpens (X : SmoothCutCapTransition P Q D N) :
+@[expose] def _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.retainedCoreOpens (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) :
     TopologicalSpace.Opens X.trace.tubes.core :=
   ⟨X.trace.retainedCore, X.trace.retainedCore_isOpen⟩
 
 end SmoothCutCapTransition
 
-structure RetainedCoreEvent (P Q : OrientedThreeStage.{u}) (a s : ℝ) where
-  discarded : OrientedThreeStage.{u}
-  capped : OrientedThreeStage.{u}
-  transition : SmoothCutCapTransition P Q discarded capped
+structure RetainedCoreEvent (P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℝ) where
+  discarded : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}
+  capped : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}
+  transition : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q discarded capped
   incoming : P.IncomingSlab a s
   terminal : incoming.TerminalLimitMetric
   outputMetric : Q.Metric
@@ -40,19 +40,19 @@ structure RetainedCoreEvent (P Q : OrientedThreeStage.{u}) (a s : ℝ) where
   old_metric_eq : letI := transition.coreOpensCharts transition.retainedCoreOpens
     ∀ (x : transition.retainedCoreOpens) (v w : TangentSpace (𝓡∂ 3) x),
       terminal.metric.inner (oldTerminal x)
-          (mfderiv (𝓡∂ 3) ThreeModel oldTerminal x v)
-          (mfderiv (𝓡∂ 3) ThreeModel oldTerminal x w) =
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel oldTerminal x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel oldTerminal x w) =
         outputMetric.inner (oldOutput x)
-          (mfderiv (𝓡∂ 3) ThreeModel oldOutput x v)
-          (mfderiv (𝓡∂ 3) ThreeModel oldOutput x w)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel oldOutput x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel oldOutput x w)
   every_child_meets_old : ∀ c : ConnectedComponents Q.Carrier,
     ∃ x : transition.retainedCoreOpens, ConnectedComponents.mk (oldOutput x) = c
 
 namespace RetainedCoreEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-@[expose] def toMetricCutCapEvent (E : RetainedCoreEvent P Q a s) : MetricCutCapEvent P Q a s :=
+@[expose] def toMetricCutCapEvent (E : RetainedCoreEvent P Q a s) : EventData.MetricCutCapEvent P Q a s :=
   letI : ChartedSpace (EuclideanHalfSpace 3) E.transition.trace.tubes.core :=
     E.transition.coreCharts
   letI : IsManifold (𝓡∂ 3) ∞ E.transition.trace.tubes.core := E.transition.coreSmooth
@@ -64,13 +64,13 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     terminal := E.terminal
     outputMetric := E.outputMetric
     old := E.transition.trace.retainedCore
-    old_compact := (CutCapTopology.isClopen_retainedCore E.transition.trace).isClosed.isCompact
+    old_compact := (DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.isClopen_retainedCore E.transition.trace).isClosed.isCompact
     old_retained := subset_rfl
     oldCharts := E.transition.coreOpensCharts E.transition.retainedCoreOpens
     oldSmooth := TopologicalSpace.Opens.instIsManifoldSubtypeMem
       E.transition.retainedCoreOpens
     old_induced := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_restrictOpen
-      (𝓡∂ 3) ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
     oldTerminal := E.oldTerminal
     oldTerminal_eq := E.oldTerminal_eq
     oldOutput := E.oldOutput
@@ -89,7 +89,7 @@ structure RetainedCoreHistory where
   time_strictMono : StrictMono time
   time_zero : time 0 = 0
   time_le_horizon : time (Fin.last eventCount) ≤ horizon
-  stage : Fin (eventCount + 1) → OrientedThreeStage.{u}
+  stage : Fin (eventCount + 1) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}
   initialMetric : (i : Fin (eventCount + 1)) → (stage i).Metric
   coreEvent : (i : Fin eventCount) →
     RetainedCoreEvent (stage i.castSucc) (stage i.succ) (time i.castSucc) (time i.succ)
@@ -106,7 +106,7 @@ structure RetainedCoreHistory where
 
 namespace RetainedCoreHistory
 
-abbrev toHistory (H : RetainedCoreHistory.{u}) : ObservedHistory.{u} where
+abbrev toHistory (H : RetainedCoreHistory.{u}) : EventData.ObservedHistory.{u} where
   horizon := H.horizon
   horizon_nonneg := H.horizon_nonneg
   eventCount := H.eventCount
@@ -124,11 +124,11 @@ abbrev toHistory (H : RetainedCoreHistory.{u}) : ObservedHistory.{u} where
 
 end RetainedCoreHistory
 
-structure RetainedCoreObservationTower (P : OrientedThreeStage.{u}) (g : P.Metric) where
+structure RetainedCoreObservationTower (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
   history : ℕ → RetainedCoreHistory.{u}
   horizon_eq : ∀ n : ℕ, (history n).horizon = (n : ℝ)
   initial : ∀ n : ℕ, InitialIdentification P g (history n).toHistory
-  successor : ∀ n : ℕ, ObservedHistory.SamePresentation
+  successor : ∀ n : ℕ, EventData.ObservedHistory.SamePresentation
     (((history (n + 1)).toHistory).restrict
       ⟨(n : ℝ), Nat.cast_nonneg n, by
         simp only [horizon_eq]
@@ -143,7 +143,7 @@ structure RetainedCoreObservationTower (P : OrientedThreeStage.{u}) (g : P.Metri
 
 namespace RetainedCoreObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
 
 @[expose] def toObservationTower : ObservationTower P g where
   history := fun n => (T.history n).toHistory
@@ -156,11 +156,11 @@ end RetainedCoreObservationTower
 
 namespace ObservedHistory
 
-theorem IsPrefixOf.restrict_prefix {H K : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.restrict_prefix {H K : EventData.ObservedHistory.{u}}
     (h : H.IsPrefixOf K) {t : Icc (0 : ℝ) K.horizon} (ht : H.horizon ≤ t.1) :
     H.IsPrefixOf (K.restrict t) := by
   refine ⟨ht, ?_⟩
-  have h1 := ObservedHistory.restrict_restrict K t ⟨H.horizon, H.horizon_nonneg, ht⟩
+  have h1 := EventData.ObservedHistory.restrict_restrict K t ⟨H.horizon, H.horizon_nonneg, ht⟩
   have h2 := h.presentation
   have hs : (⟨H.horizon, H.horizon_nonneg, ht.trans t.2.2⟩ : Icc (0 : ℝ) K.horizon) =
       ⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩ := Subtype.ext rfl
@@ -171,7 +171,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-abbrev atZero (P : OrientedThreeStage.{u}) (g : P.Metric) : RetainedCoreHistory.{u} where
+abbrev atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : RetainedCoreHistory.{u} where
   horizon := 0
   horizon_nonneg := le_rfl
   eventCount := 0
@@ -218,18 +218,18 @@ theorem toHistory_emptyExtension (H : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-def initialIdentificationAtZero (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+def initialIdentificationAtZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) : InitialIdentification P g (RetainedCoreHistory.atZero P g).toHistory where
-  map := Diffeomorph.refl ThreeModel
+  map := Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     ((RetainedCoreHistory.atZero P g).toHistory.stage 0).Carrier ∞
-  positive := ⟨(Diffeomorph.refl ThreeModel
+  positive := ⟨(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((RetainedCoreHistory.atZero P g).toHistory.stage 0).Carrier ∞).contMDiff_toFun,
     fun x => isEmptyElim x⟩
   metric_eq := fun x => isEmptyElim x
 
 namespace RetainedCoreObservationTower
 
-@[expose] def empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier] (g : P.Metric) :
+@[expose] def empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier] (g : P.Metric) :
     RetainedCoreObservationTower P g :=
   letI : IsEmpty ((RetainedCoreHistory.atZero P g).stage
       (Fin.last (RetainedCoreHistory.atZero P g).eventCount)).Carrier := hP
@@ -239,13 +239,13 @@ namespace RetainedCoreObservationTower
     horizon_eq := fun n => rfl
     initial := fun n => (initialIdentificationAtZero P g).emptyExtension n (Nat.cast_nonneg n)
     successor := fun n => by
-      refine (ObservedHistory.emptyExtension_unique ((RetainedCoreHistory.atZero P g).toHistory) n
+      refine (EventData.ObservedHistory.emptyExtension_unique ((RetainedCoreHistory.atZero P g).toHistory) n
         (Nat.cast_nonneg n) _ ?_ ?_).symm
-      · refine ObservedHistory.IsPrefixOf.restrict_prefix ?_ ?_
+      · refine EventData.ObservedHistory.IsPrefixOf.restrict_prefix ?_ ?_
         · rw [RetainedCoreHistory.toHistory_emptyExtension]
-          exact ObservedHistory.isPrefixOf_emptyExtension _ _ (Nat.cast_nonneg (n + 1))
+          exact EventData.ObservedHistory.isPrefixOf_emptyExtension _ _ (Nat.cast_nonneg (n + 1))
         · exact Nat.cast_nonneg n
-      · simp only [ObservedHistory.restrict_horizon]
+      · simp only [EventData.ObservedHistory.restrict_horizon]
     initial_successor := fun n => HEq.rfl }
 
 end RetainedCoreObservationTower

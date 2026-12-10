@@ -10,27 +10,27 @@ section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-  {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {f : ℕ → ℕ} {F : Convergence.PointedRiemannianConvergenceMaps X L f}
 
 theorem eventually_spatial_neck_on_limit_ray_of_source_necks
-    (C : MetricConvergenceData F)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {alpha rho : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11)
     (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
@@ -79,18 +79,18 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
       rw [heq]
       linarith
     have hc := hcompact R (hr.trans hrR).le hRrho
-    have hm : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
+    have hm : Convergence.metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
         (riemannianClosedBallOf L.metric L.basepoint R) 0 := by
       rw [← funext hcanonical]
       exact C.converges _ hc 0
-    filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
+    filter_upwards [Convergence.pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
       hfactor hbuffer hc hm, hbase] with n hn hb
     apply (hn.2 (gamma n t) ?_).1
     change riemannianEDistOf (X.obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint)
       (gamma n t) ≤ ENNReal.ofReal r
     rw [F.basepoint_map]
     exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r]; linarith [t.property.2]))
-  have hscalarLimit := pointedScalar_tendsto_of_inverse_tendsto C hcanonical
+  have hscalarLimit := Convergence.pointedScalar_tendsto_of_inverse_tendsto C hcanonical
     (fun n => gamma n t) hstay (hconv t)
   have hsourceNecks : ∀ᶠ n in atTop, Nonempty (Geometry.Neck.SpatialNeck (X.obj (f n)).metric
       (min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (gamma n t)) := by
@@ -107,7 +107,7 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     halpha halphaSmall (fun n => gamma n t) (fun n => gamma n (ell n)) (g t)
     t.property.1 t.property.2 hcompact ht (hconv t) hblow ell hell hdist hbase hsourceNecks
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end
@@ -119,23 +119,23 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11) :
-    ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ X : FlowSequence.{u},
-      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
-        (F : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
-        (C : MetricConvergenceData F),
+    ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ X : Compactness.Foundations.FlowSequence.{u},
+      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+        (F : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f)
+        (C : Convergence.MetricConvergenceData F),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
       ∀ rho : ℝ, 0 < rho → ∀ ell : ℕ → ℝ, Tendsto ell atTop (𝓝 rho) →
       (∀ R : ℝ, 0 ≤ R → R < rho →
@@ -203,11 +203,11 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
         rw [heq]
         linarith only [hrR]
       have hc := hcompact R (hr.trans hrR).le hRrho
-      have hm : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
+      have hm : Convergence.metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
           (riemannianClosedBallOf L.metric L.basepoint R) 0 := by
         rw [← funext hcanonical]
         exact C.converges _ hc 0
-      refine ((pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
+      refine ((Convergence.pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
         hfactor hbuffer hc hm).and hbase).mono ?_
       rintro n ⟨hn, hb⟩
       apply (hn.2 (gamma n t) ?_).1
@@ -216,7 +216,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
       rw [F.basepoint_map]
       exact hb.trans (ENNReal.ofReal_le_ofReal
         (by dsimp only [r]; linarith only [t.property.2]))
-    exact pointedScalar_tendsto_of_inverse_tendsto C hcanonical
+    exact Convergence.pointedScalar_tendsto_of_inverse_tendsto C hcanonical
       (fun n => gamma n t) hstay (hconv t)
   have hgood' (t : Ico 0 rho) (ht : 2 < metricScalarAt L.metric (g t)) :
       ∀ᶠ n in atTop, ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (X.interval (f n)) (gamma n t) 0,
@@ -242,7 +242,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     simpa only [mul_div_cancel₀ beta (two_ne_zero : (2 : ℝ) ≠ 0)] using
       (show Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.metric 0)
         (2 * (beta / 2)) (gamma n t)) from ⟨nk'⟩)
-  exact eventually_spatial_neck_on_limit_ray_of_source_necks C hcanonical halpha halphaSmall
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_spatial_neck_on_limit_ray_of_source_necks C hcanonical halpha halphaSmall
     ell hell hcompact gamma hstart hmin g hconv hblow hscalar hspatial
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

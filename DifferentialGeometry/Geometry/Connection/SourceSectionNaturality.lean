@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
@@ -48,7 +48,7 @@ theorem sourceSectionCovariantDerivative_ambient
         (fun t => Y (U (line t))) 0 : E) =
       (leviCivitaConnection g) Y (U (line 0))
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ)) :=
-    covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
+    Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
       (X := Y) (V := fun t => Y (U (line t)))
       g (fun t => U (line t)) 0 hγ hX (Eventually.of_forall (fun _ => rfl))
   change (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))

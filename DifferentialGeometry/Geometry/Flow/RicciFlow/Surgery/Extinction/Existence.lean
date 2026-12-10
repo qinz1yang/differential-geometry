@@ -21,12 +21,12 @@ theorem exists_poincare_controlled_extinction
     [SimplyConnectedSpace M.Carrier]
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) :
     Nonempty (PoincareControlledExtinction M g) := by
-  have : SimplyConnectedSpace (OrientedThreeStage.ofClosedOrientedManifold M).Carrier :=
+  have : SimplyConnectedSpace (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M).Carrier :=
     inferInstanceAs (SimplyConnectedSpace M.Carrier)
-  exact exists_poincare_controlled_extinction_of_uniformDebitSurgeryStepStrong
-    (OrientedThreeStage.ofClosedOrientedManifold M) g
-    (uniform_debit_surgery_step (OrientedThreeStage.ofClosedOrientedManifold M) g)
-    (canonical_neighborhoods_through_surgery (OrientedThreeStage.ofClosedOrientedManifold M) g)
+  exact CanonicalNeighborhood.exists_poincare_controlled_extinction_of_uniformDebitSurgeryStepStrong
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M) g
+    (Contract.uniform_debit_surgery_step (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M) g)
+    (CanonicalNeighborhood.canonical_neighborhoods_through_surgery (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M) g)
 
 end DifferentialGeometry.RicciFlow.Surgery
 

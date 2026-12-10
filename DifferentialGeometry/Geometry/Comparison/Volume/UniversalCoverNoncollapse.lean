@@ -16,10 +16,10 @@ namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -153,7 +153,7 @@ theorem universalCover_volume_image_le_geometry
         ((UniversalCover.proj_localDiffeo (I := I) (M := M)).isLocalDiffeomorphOn (S n))
         (hS_inj n)
     let Φ₁ : PartialDiffeomorph I I (UniversalCover M) M 1 :=
-      DifferentialGeometry.PartialDiffeomorph.ofLE Φ (by norm_num)
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ (by norm_num)
     have hsrc₁ : Φ₁.source = S n := hsrc
     have htgt₁ : Φ₁.target = proj '' S n := htgt
     have hcoe₁ : (Φ₁ : UniversalCover M → M) = proj := hcoe
@@ -169,7 +169,7 @@ theorem universalCover_volume_image_le_geometry
         g.inner (Φ₁ x) (mfderiv I I Φ₁ x v) (mfderiv I I Φ₁ x w)
       rw [hcoe_x, hd]
       rfl
-    have hvol := riemannianVolumeMeasure_partialIsometry (I := I) (J := I)
+    have hvol := Analysis.Integration.Measure.riemannianVolumeMeasure_partialIsometry (I := I) (J := I)
       gX g Φ₁ hisom
     have hAΦ : A n ⊆ Φ₁.source := by rw [hsrc₁]; exact hAS n
     have hsymm_meas : AEMeasurable (Φ₁.symm : M → UniversalCover M)

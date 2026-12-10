@@ -11,7 +11,6 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry
 
@@ -30,7 +29,7 @@ theorem riemannianAreaDensity_pullbackMetricCross_general
     {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
     [T2Space M₁]
     (g : SmoothRiemannianMetric I₂ M₂) (Ψ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂) (U : ℂ → M₁) (z : ℂ) :
-    riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
+    riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) U z =
       riemannianAreaDensity g (fun w => Ψ (U w)) z := by
   by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ U z
   · have hd : mfderiv 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z =
@@ -42,7 +41,7 @@ theorem riemannianAreaDensity_pullbackMetricCross_general
       rw [hd]
       rfl
     simp only [riemannianAreaDensity, tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv]
   · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z := by
       intro h
       refine hU ?_
@@ -58,7 +57,7 @@ omit [T2Space Q] hBoundary in
 theorem riemannianAreaDensity_pullbackMetricCross
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
-    riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
+    riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) U z =
       riemannianAreaDensity g (fun w => Ψ (U w)) z :=
   riemannianAreaDensity_pullbackMetricCross_general
     (I₁ := 𝓘(ℝ, E)) (M₁ := A) (I₂ := I) (M₂ := Q) g Ψ U z
@@ -80,10 +79,10 @@ private theorem inner_pullbackMetricCross_comp_diffeomorphCross
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q) (x : Q)
     (a b : TangentSpace 𝓘(ℝ, E) (φ x)) :
-    (Diffeomorph.pullbackMetricCross g φ.symm).inner (φ x) a b =
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g φ.symm).inner (φ x) a b =
       g.inner x (mfderiv 𝓘(ℝ, E) I (φ.symm : A → Q) (φ x) a)
         (mfderiv 𝓘(ℝ, E) I (φ.symm : A → Q) (φ x) b) := by
-  rw [Diffeomorph.pullbackMetricCross_inner, φ.symm_apply_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, φ.symm_apply_apply]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] hBoundary in
 theorem mfderiv_symm_apply_mfderiv_apply
@@ -101,12 +100,12 @@ theorem mfderiv_symm_apply_mfderiv_apply
   rw [hid, mfderiv_id] at hcomp
   exact (congrArg (fun (L : TangentSpace I p →L[ℝ] TangentSpace I p) => L X) hcomp).symm
 
-variable {D : RealTimeInterval} {t₀ : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {t₀ : ℝ}
 
 omit [T2Space Q] hBoundary in
 theorem hasDerivAt_integral_riemannianAreaDensity_metricFamily
-    (c : Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
-    {g : ℝ → SmoothRiemannianMetric I Q} {hG : MetricFamilySmoothOn D g}
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
+    {g : ℝ → SmoothRiemannianMetric I Q} {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g}
     (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → Q} {s : Set ℂ} (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U s)
     (hDs : Metric.closedBall (0 : ℂ) 1 ⊆ s) :
@@ -129,11 +128,11 @@ theorem hasDerivAt_integral_riemannianAreaDensity_metricFamily
   intro K hconf
   let φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let g' : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    fun t => Diffeomorph.pullbackMetricCross (g t) φ.symm
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) φ.symm
   let U' : ℂ → c.Q := fun z => φ (U z)
-  have hg' : MetricFamilySmoothOn D g' :=
-    MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
-      (fun t x v w => Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
+  have hg' : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g' :=
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.of_pullback hG g' (fun x => φ.symm x) φ.symm.contMDiff
+      (fun t x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g t) φ.symm x v w)
   have hU'sm : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U' s :=
     φ.contMDiff.comp_contMDiffOn hU
   let u' : C(Metric.closedBall (0 : ℂ) 1, c.Q) :=

@@ -13,7 +13,7 @@ noncomputable section
 open Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -117,4 +117,4 @@ theorem eventually_sectionalBoundedBelowAt_original_scale
     (fun a ha z => ⟨id, strictMono_id, fun j => Hs (a j), hHs.comp ha,
       fun j y hy => hbd (a j) (z j) y hy⟩) V
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

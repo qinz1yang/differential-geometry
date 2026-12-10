@@ -9,8 +9,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
@@ -25,25 +24,25 @@ theorem exists_compatible_endpoint_model_parameters
       (∀ a b : C, ∀ ε : ℝ, 0 < ε →
         ∃ f : unitInterval → C, Continuous f ∧ f 0 = a ∧ f 1 = b ∧
           eVariationOn f univ < ENNReal.ofReal (dist a b + ε)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ (Z : Type w) [MetricSpace Z] (z : Z) (σ β : ℝ), σ ≤ a₀ → β ≤ a₀ →
-        KleinerLottApprox p c σ →
-        ∀ F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β,
+        KleinerLottApproximation.KleinerLottApprox p c σ →
+        ∀ F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β,
         (∀ a b : X, ∃ γ : Icc (0 : ℝ) 1 → X,
           γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (γ s) (γ t) = dist a b * dist s t) →
-        (¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
+        (¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
         (∀ (A : Type w) [MetricSpace A] (a : A),
           Bornology.IsBounded (univ : Set A) → diam (univ : Set A) < 1000 * Δ →
-            ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
+            ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
         (∃ D : ℝ, 500 * Δ < D ∧ ∃ o : Icc (0 : ℝ) D, o.val < Δ / 2 ∧
-          ∃ G : KleinerLottApprox z o η,
-            ∃ H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e,
+          ∃ G : KleinerLottApproximation.KleinerLottApprox z o η,
+            ∃ H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e,
               (∀ x, (H.toFun x).fst = (F.toFun x).fst) ∧
               ∀ x ∈ ball p L, dist (G.toFun (F.toFun x).snd) (H.toFun x).snd < θ) ∨
         (∃ o : Ici (0 : ℝ), o.val < Δ / 2 ∧
-          ∃ G : KleinerLottApprox z o η,
-            ∃ H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e,
+          ∃ G : KleinerLottApproximation.KleinerLottApprox z o η,
+            ∃ H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e,
               (∀ x, (H.toFun x).fst = (F.toFun x).fst) ∧
               ∀ x ∈ ball p L, dist (G.toFun (F.toFun x).snd) (H.toFun x).snd < θ) := by
   obtain ⟨ξ, hξ, hcancel⟩ :=
@@ -86,4 +85,4 @@ theorem exists_compatible_endpoint_model_parameters
     · intro x hx
       exact (fY.dist_eq _ _).trans_lt (hG x hx)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

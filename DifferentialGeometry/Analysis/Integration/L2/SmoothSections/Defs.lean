@@ -20,14 +20,13 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 
 noncomputable section
 
-open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -341,8 +340,8 @@ lemma toSection_sum_apply {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 end SmoothCcTensor
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 end

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNo
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -16,8 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -44,47 +42,47 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04Reaction_orthoBasis_eq_compContract
     [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M)) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ)
     (basis : (x : M) → Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real → M → Idx → Idx → Real)
     (ric : Real → M → Idx → Idx → Real)
-    (Tdot : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (4 + k) x)
     (t : Real) (x : M)
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis x i) (basis x j) =
         if i = j then (1 : Real) else 0)
-    (hgInv : gInv t x = identityInvMetric (Idx := Idx)) :
+    (hgInv : gInv t x = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :
     nablaKRm04ReactionIntrinsic (I := I) S k basis gInv ric Tdot t x =
       2 * ∑ m : Fin (4 + k) → Idx,
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
             (fun i => basis x i) m *
           combinedStarArray (ric t x)
             (fun I0 : Fin (4 + k) → Idx =>
-              tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+              tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
                 (fun i => basis x i) I0)
             (fun m : Fin (4 + k) → Idx =>
               tensor0SComponent (I := I)
                 (Tdot t x -
                   metricTrace0S2TensorInBasis (I := I) (basis x) (gInv t x)
-                    (nablaKRm04Field (I := I) S t (k + 2) x))
+                    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
                 (fun i => basis x i) m)
             m := by
   classical
   rw [nablaKRm04ReactionIntrinsic]
   set rmC : (Fin (4 + k) → Idx) → Real :=
-    fun I0 => tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+    fun I0 => tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
       (fun i => basis x i) I0 with hrmC
-  set resid : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k) x :=
+  set resid : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k) x :=
     Tdot t x -
       metricTrace0S2TensorInBasis (I := I) (basis x) (gInv t x)
-        (nablaKRm04Field (I := I) S t (k + 2) x) with hresid
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x) with hresid
   set residC : (Fin (4 + k) → Idx) → Real :=
     fun m => tensor0SComponent (I := I) resid (fun i => basis x i) m with hresidC
   rw [hgInv]
-  rw [metricVariationContract_identityInvMetric (Idx := Idx) (ric t x) rmC rmC]
+  rw [DifferentialGeometry.Geometry.Metric.QuadraticBounds.metricVariationContract_identityInvMetric (Idx := Idx) (ric t x) rmC rmC]
   rw [inner0S_orthoBasis_eq_compContract (I := I) (S.metric t) (basis x) horth
-    resid (nablaKRm04Field (I := I) S t k x)]
+    resid (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)]
   have hcombine :
       (∑ I0 : Fin (4 + k) → Idx, rmC I0 * covariantEndomorphismActionArray (ric t x) rmC I0) +
           (∑ m : Fin (4 + k) → Idx, residC m * rmC m) =
@@ -107,44 +105,44 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKReactionAt_eq
     [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M)) (k : ℕ) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ) (t : Real) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv ric : Idx → Idx → Real)
-    (Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x)
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
-    (hgInv : gInv = identityInvMetric (Idx := Idx)) :
+    (hgInv : gInv = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :
     nablaKReactionAt (I := I) S k t x basis gInv ric Tdot =
       2 * ∑ m : Fin (4 + k) → Idx,
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
             (fun i => basis i) m *
           combinedStarArray ric
             (fun I0 : Fin (4 + k) → Idx =>
-              tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+              tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
                 (fun i => basis i) I0)
             (fun m : Fin (4 + k) → Idx =>
               tensor0SComponent (I := I)
                 (Tdot - metricTrace0S2TensorInBasis (I := I) basis gInv
-                    (nablaKRm04Field (I := I) S t (k + 2) x))
+                    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
                 (fun i => basis i) m)
             m := by
   classical
   rw [nablaKReactionAt]
   set rmC : (Fin (4 + k) → Idx) → Real :=
-    fun I0 => tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+    fun I0 => tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
       (fun i => basis i) I0 with hrmC
-  set resid : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  set resid : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x :=
     Tdot - metricTrace0S2TensorInBasis (I := I) basis gInv
-      (nablaKRm04Field (I := I) S t (k + 2) x) with hresid
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x) with hresid
   set residC : (Fin (4 + k) → Idx) → Real :=
     fun m => tensor0SComponent (I := I) resid (fun i => basis i) m with hresidC
   rw [hgInv]
-  rw [metricVariationContract_identityInvMetric (Idx := Idx) ric rmC rmC]
+  rw [DifferentialGeometry.Geometry.Metric.QuadraticBounds.metricVariationContract_identityInvMetric (Idx := Idx) ric rmC rmC]
   rw [inner0S_orthoBasis_eq_compContract (I := I) (S.metric t) basis horth
-    resid (nablaKRm04Field (I := I) S t k x)]
+    resid (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)]
   have hcombine :
       (∑ I0 : Fin (4 + k) → Idx, rmC I0 * covariantEndomorphismActionArray ric rmC I0) +
           (∑ m : Fin (4 + k) → Idx, residC m * rmC m) =

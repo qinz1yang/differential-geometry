@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -33,11 +33,11 @@ theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     {R r η : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
     (hinj : ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
       riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-        ENNReal.ofReal r → HasInjRadiusAt (I := I) (X.obj k) x η)
+        ENNReal.ofReal r → Bounds.HasInjRadiusAt (I := I) (X.obj k) x η)
     (hmetric : ∀ᶠ k in atTop, ∀ y ∈ riemannianBallOf
       (X.obj k).metric (X.obj k).basepoint R,
       (g₀ k).inner y = (X.obj k).metric.inner y) :
@@ -63,11 +63,11 @@ theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
           (G k).inner x v w = (g₀ (phi k)).inner (Φ k x)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) v)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) w)) ∧
-        MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
   classical
   obtain ⟨phi, hphi, Q, top, charts, hman, hT2, hsecond, gQ, V, U, q, F, G,
     hV, hVU, hq, hG, hconv, hPhi⟩ :=
-    exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
+    NormalCoordinates.Quotient.exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
       X hcomplete hconn hr hrR hη hjets hinj
   let _ := top
   let _ := charts
@@ -112,7 +112,7 @@ theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
 
 open _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal
 
 private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
@@ -124,9 +124,9 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     (hcompact : ∀ k, IsCompact (riemannianClosedBallOf
       (X.obj k).metric (X.obj k).basepoint R₀))
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
-    (hcurv : ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+    (hcurv : ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
       (X.obj k) (X.obj k).basepoint R 0 C₀)
     (hvol : ∀ᶠ k in atTop, ∀ x ∈ riemannianClosedBallOf
         (X.obj k).metric (X.obj k).basepoint r,
@@ -155,7 +155,7 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
           (G k).inner x v w = (X.obj (phi k)).metric.inner (Φ k x)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) v)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) w)) ∧
-        MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
   classical
   choose g U hcomplete hU hKU hsame hmono hdist hopen hclosed hpairs using fun k =>
     Geometry.exists_complete_metric_extension_of_riemannianClosedBall
@@ -164,7 +164,7 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     { obj := fun k => { X.obj k with metric := g k } }
   have hcompleteY : SeqMetricComplete Y := ⟨fun k => (hcomplete k).complete⟩
   have hjetsY : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (Y.obj k) (Y.obj k).basepoint R p C := by
     intro p
     obtain ⟨C, hC, hbound⟩ := hjets p
@@ -176,15 +176,15 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     have hgerm : ∀ᶠ y in 𝓝 x, ∀ v w, (g k).inner y v w = (X.obj k).metric.inner y v w := by
       filter_upwards [(hU k).mem_nhds hxU] with y hy v w
       exact congrArg (fun A => A v w) (hsame k y hy)
-    change curvDerivNorm p (g k) x ≤ C
-    rw [curvDerivNorm_eq_of_metric_eventuallyEq (g k) (X.obj k).metric x hgerm p]
+    change CurvatureOperator.Derivatives.curvDerivNorm p (g k) x ≤ C
+    rw [CurvatureOperator.Derivatives.curvDerivNorm_eq_of_metric_eventuallyEq (g k) (X.obj k).metric x hgerm p]
     exact hk x hxg
   obtain ⟨iota, hiota, hinj⟩ :=
     DifferentialGeometry.Geometry.exists_uniform_injectivity_of_complete_metric_extension.{u}
       (I := I) hκ
   have hinjY : ∀ᶠ k in atTop, ∀ x : (Y.obj k).M,
       riemannianEDistOf (Y.obj k).metric (Y.obj k).basepoint x ≤ ENNReal.ofReal r →
-        HasInjRadiusAt (Y.obj k) x (iota * a) := by
+        Bounds.HasInjRadiusAt (Y.obj k) x (iota * a) := by
     filter_upwards [hcurv, hvol] with k hk hv x hx
     have hxg : x ∈ riemannianClosedBallOf (X.obj k).metric (X.obj k).basepoint r := by
       change x ∈ riemannianClosedBallOf (g k) (X.obj k).basepoint r at hx
@@ -219,9 +219,9 @@ theorem exists_finite_pointed_metric_convergence_of_compact_balls
     (hcompact : ∀ᶠ k in atTop, IsCompact (riemannianClosedBallOf
       (X.obj k).metric (X.obj k).basepoint R₀))
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
-    (hcurv : ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+    (hcurv : ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
       (X.obj k) (X.obj k).basepoint R 0 C₀)
     (hvol : ∀ᶠ k in atTop, ∀ x ∈ riemannianClosedBallOf
         (X.obj k).metric (X.obj k).basepoint r,
@@ -250,13 +250,13 @@ theorem exists_finite_pointed_metric_convergence_of_compact_balls
           (G k).inner x v w = (X.obj (phi k)).metric.inner (Φ k x)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) v)
             (mfderiv (modelWithCornersSelf ℝ E) I (Φ k) (x : Q) w)) ∧
-        MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp hcompact
   let shift : ℕ → ℕ := fun k => k + N
   have hshift : StrictMono shift := fun _ _ h => Nat.add_lt_add_right h N
   have hcompact' (k) := hN (shift k) (Nat.le_add_left N k)
   have hjets' : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         ((X.subseq shift).obj k) ((X.subseq shift).obj k).basepoint R p C := by
     intro p
     obtain ⟨C, hC, hb⟩ := hjets p
@@ -270,4 +270,4 @@ theorem exists_finite_pointed_metric_convergence_of_compact_balls
   exact ⟨shift ∘ phi, hshift.comp hphi, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Φ, G,
     hV, hq, hsource, hbase, hcapture, hupper, hmetric, hconv⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

@@ -20,15 +20,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Pres
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -62,7 +61,7 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -70,18 +69,18 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     c * ((records j hj).static b).neck.scale ≤ Gk.flow.scalar t y ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ C' * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           C' * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 0
   obtain ⟨ε₁, A₁, hε₁, hA₁, hjet₁⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 1
   obtain ⟨ε₂, A₂, hε₂, hA₂, hjet₂⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 2
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
@@ -91,9 +90,9 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
   have hc : 0 < c := by positivity
   set ε : ℝ := min (min ε₀ ε₁) (min ε₂ eta) with hεdef
   have hε : 0 < ε := lt_min (lt_min hε₀ hε₁) (lt_min hε₂ heta)
-  refine ⟨c, ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
-    2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
-    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hc,
+  refine ⟨c, ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
+    2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
+    (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hc,
     by positivity, fun C => ?_⟩
   obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ hΘ1
@@ -118,9 +117,9 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
     linarith only [h1, h2, hTdef, hθ]
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).1
-  have hsmall : ∀ i ≤ 4, metricDerivNorm i (S.metric T)
-      ((Q.val.metric T).restrictOpen (standardCapWindow D))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε :=
+  have hsmall : ∀ i ≤ 4, Convergence.metricDerivNorm i (S.metric T)
+      ((Q.val.metric T).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)) z ≤ ε :=
     fun i hi => (hclT i hi z).le
   have hjS : ∀ i ≤ 2, curvDerivNormSq i (S.metric T) z ≤ B := by
     intro i hi
@@ -135,9 +134,9 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
         ((min_le_right _ _).trans (min_le_left _ _)))
       linarith only [h, hBdef, hA₀, hA₁]
   have hRS : c ≤ metricScalarAt (S.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.metric T) T hTmem z (fun i hi =>
+    have h := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTmem z (fun i hi =>
       (hsmall i (by omega)).trans ((min_le_right _ _).trans (min_le_right _ _)))).2
-    rw [metricScalarAt_restrictOpen] at h
+    rw [RicciRestriction.metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
     have hdiv : c₀ ≤ c₀ / (1 - T) := by
       rw [le_div_iff₀ (by linarith only [hTΘ, hΘ1])]
@@ -156,13 +155,13 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
     congrArg Subtype.val hΞmark
   have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
-      ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
+      EventData.ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
         (Gk.flow.metric t) hL, hpoint]
     rfl
   have hjG : ∀ i ≤ 2, curvDerivNormSq i (Gk.flow.metric t) y ≤ q ^ (i + 2) * B := by
     intro i hi
     have h := curvDerivNormSq_localPullMetric_scaleMetric (gflow t) Ξ hΞ hq i z
-    rw [← hST, hgt, ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
+    rw [← hST, hgt, EventData.ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
       _ _ _ _ _ _ (Gk.flow.metric t) hL, hpoint] at h
     have h' : curvDerivNormSq i (Gk.flow.metric t) y =
         q ^ (i + 2) * curvDerivNormSq i (S.metric T) z := by
@@ -174,7 +173,7 @@ theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) 
       rw [hscalarT, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul]
     rw [h, mul_comm c q]
     exact mul_le_mul_of_nonneg_left hRS hq.le
-  have hreg : t ∈ (RealTimeInterval.closedOpen (H.time k) s Gk.lt).regular := ⟨hkt, hts⟩
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time k) s Gk.lt).regular := ⟨hkt, hts⟩
   obtain ⟨hd, hg⟩ := abs_scalar_derivatives_le_of_scaled_curvature_jets Gk.flow Gk.equation hreg
     hq hB hc y hjG hRG
   exact ⟨hRG, hd, hg⟩
@@ -203,7 +202,7 @@ theorem capWindow_trace_localDt :
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < Dcap + 1 →
@@ -211,15 +210,15 @@ theorem capWindow_trace_localDt :
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         (Ctime₀ : ℝ) * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           (Ctime₀ : ℝ) * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨τQ, hτQ, hL6⟩ :=
     exists_uniform_orientedWitness_of_standard_close_endpoint (δ := 1 / 4) (by norm_num)
       (by norm_num)
   obtain ⟨CA, hCA, hA⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
@@ -293,9 +292,9 @@ theorem capWindow_trace_localDt :
       have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
       rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
     have hT1 : T < 1 := hTθ.trans_lt hθcap
-    have hlow := (hlower Q (standardCapWindow DW) (S.metric T) T
+    have hlow := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW) (S.metric T) T
       ⟨hT0, hTθ.trans hθΘ⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
-    rw [metricScalarAt_restrictOpen] at hlow
+    rw [RicciRestriction.metricScalarAt_restrictOpen] at hlow
     have hτ := le_mul_of_half_standard_scalar_lower hτQ.le hc₀ hT1
       (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
     have hw : ∀ o, OrientedWitness S _ o (1 / 4) standardModelKappa z T := fun o =>

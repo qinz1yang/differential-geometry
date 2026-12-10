@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma nf_O0_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (dg ga1 : Fin n → Fin n → Fin n → ℝ)
@@ -1048,4 +1048,4 @@ theorem zero_order_correction_normal_form {n : ℕ} (ig cg f : Fin n → Fin n �
     ring
   exact h1.trans h2
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm

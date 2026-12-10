@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,9 +31,9 @@ open DifferentialGeometry.Geometry.Curvature (vec2) in
 theorem abs_metricTracePair0SAt_le_of_metric_le
     (g h : SmoothRiemannianMetric I M) (x : M) {C : ℝ}
     (hmetric : ∀ v : TangentSpace I x, h.inner x v v ≤ C * g.inner x v v)
-    (T : Tensor0SSpace (I := I) 2 x) :
+    (T : TensorField.Tensor0SSpace (I := I) 2 x) :
     |metricTracePair0SAt g T| ≤
-      (Module.finrank ℝ E : ℝ) * C * Real.sqrt (normSq0S h x 2 T) := by
+      (Module.finrank ℝ E : ℝ) * C * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S h x 2 T) := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   have htrace : metricTracePair0SAt g T =
@@ -61,9 +61,9 @@ theorem abs_metricTracePair0SAt_le_of_metric_le
 theorem abs_metricTracePair0SAt_le_of_metric_lower_bound
     (g h : SmoothRiemannianMetric I M) (x : M) {c : ℝ} (hc : 0 < c)
     (hmetric : ∀ v : TangentSpace I x, c * h.inner x v v ≤ g.inner x v v)
-    (T : Tensor0SSpace (I := I) 2 x) :
+    (T : TensorField.Tensor0SSpace (I := I) 2 x) :
     |metricTracePair0SAt g T| ≤
-      (Module.finrank ℝ E : ℝ) / c * Real.sqrt (normSq0S h x 2 T) := by
+      (Module.finrank ℝ E : ℝ) / c * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S h x 2 T) := by
   have hm (v : TangentSpace I x) : h.inner x v v ≤ c⁻¹ * g.inner x v v := by
     have hh := mul_le_mul_of_nonneg_left (hmetric v) (inv_pos.mpr hc).le
     simpa only [inv_mul_cancel_left₀ hc.ne'] using hh

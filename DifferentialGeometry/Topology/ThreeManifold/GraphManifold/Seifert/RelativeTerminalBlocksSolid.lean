@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -78,12 +78,12 @@ theorem solid_seam_not_protected
     ((σ.toTorus.pieceBoundaryTori i).boundaryMap m (1, 1)))
 
 theorem solid_incident_seam_not_injective
-    {T : TorusPresentation (NoCuts.carrier Q)} {i : Fin T.components.count}
+    {T : TorusPresentation (Geometrization.carrier Q)} {i : Fin T.components.count}
     {j : Fin T.pairing.count} (P : SolidTorusPiece T i)
     (hside : T.leftPiece j = i ∨ T.rightPiece j = i) :
     ¬ ∀ t, Function.Injective (FundamentalGroup.map (T.seamTorus j) t) := by
   intro hinj
-  obtain ⟨s, f, hf, hs⟩ : ∃ (s : T.OwnedSide i) (f : C(Torus, (NoCuts.carrier Q).Carrier)),
+  obtain ⟨s, f, hf, hs⟩ : ∃ (s : T.OwnedSide i) (f : C(Torus, (Geometrization.carrier Q).Carrier)),
       (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧
         ∀ t, T.cutMap (T.sideCollar s.val (t, halfZero)) = f t := by
     rcases hside with hl | hr
@@ -131,4 +131,4 @@ theorem terminal_inner_solid_distance_ge_two (ht : σ.IsTerminal)
     fun h => (ht j b).1 ⟨hj, hk, by omega, h⟩
   omega
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

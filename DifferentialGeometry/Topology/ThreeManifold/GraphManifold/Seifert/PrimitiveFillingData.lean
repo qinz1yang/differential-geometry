@@ -139,7 +139,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure PrimitiveFillingPresentation (W : CompactCarrier.{u}) (n r : ℕ) where
   presentation : TorusPresentation W
@@ -152,18 +152,18 @@ structure PrimitiveFillingPresentation (W : CompactCarrier.{u}) (n r : ℕ) wher
   free_port : ∀ a, (product.port (port (.inl a))).val = .inr (.inr (free a))
   filled_port : ∀ m, (product.port (port (.inr m))).val = .inr (.inl (seam m))
   solid_port : ∀ m, ((solid m).port 0).val = .inl (seam m)
-  slope : Fin n → PrimitiveSlope
+  slope : Fin n → DehnFilling.PrimitiveSlope
   slope_eq : ∀ m, torusUnit (presentation.pairing.matching (seam m)) • meridianSlope = slope m
 
 structure PrimitiveFillingPieces (C : CompactCarrier.{u}) (D : C.Components)
-    (P : TorusPairing C) {r : ℕ} (E : BoundaryTori C r) (n : ℕ) where
+    (P : Geometrization.GraphPresentation.TorusPairing C) {r : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C r) (n : ℕ) where
   piece : Option (Fin n) ≃ Fin D.count
   base : PlanarBase.{u} (r + n)
   host : (base.surface.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model base.surface.kind).prod (𝓡 1), C.model⟯ D.piece (piece none)
+    (Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1), C.model⟯ D.piece (piece none)
   solidBase : Fin n → PlanarBase.{u} 1
   solid : (m : Fin n) → ((solidBase m).surface.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model (solidBase m).surface.kind).prod (𝓡 1), C.model⟯
+    (Geometrization.GraphPresentation.SurfaceModel.model (solidBase m).surface.kind).prod (𝓡 1), C.model⟯
       D.piece (piece (some m))
   port : Fin r ⊕ Fin n ≃ Fin (r + n)
   seam : Fin n ≃ Fin P.count
@@ -173,7 +173,7 @@ structure PrimitiveFillingPieces (C : CompactCarrier.{u}) (D : C.Components)
     (host (base.collar (port (.inr m)) (p.1.1, p.2), p.1.2)).val
   solid_collar : ∀ m p, p ∈ halfCollarSource → P.leftCollar (seam m) p =
     (solid m ((solidBase m).collar 0 (p.1.1, p.2), p.1.2)).val
-  slope : Fin n → PrimitiveSlope
+  slope : Fin n → DehnFilling.PrimitiveSlope
   slope_eq : ∀ m, torusUnit (P.matching (seam m)) • meridianSlope = slope m
   boundary_exhausted : C.model.boundary C.Carrier = (⋃ j, P.gluing.block j) ∪ E.image
   external_disjoint : Disjoint (⋃ j, P.gluing.block j) E.image
@@ -190,10 +190,10 @@ theorem correction_preserves_meridian {W' : CompactCarrier.{u}}
     (B' : PrimitiveFillingPresentation W' n r)
     (ψ : Fin r ⊕ Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (hψ : ∀ m, torusUnit (ψ (.inr m)) • B.slope m = B'.slope m) (m : Fin n) :
-    torusUnit (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+    torusUnit (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
       (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m))) • meridianSlope =
         meridianSlope :=
-  DifferentialGeometry.Geometry.primitiveFillingCorrection_preserves_meridian _ _ _ _ _
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.primitiveFillingCorrection_preserves_meridian _ _ _ _ _
     (B.slope_eq m) (B'.slope_eq m)
     (hψ m)
 
@@ -201,8 +201,8 @@ end PrimitiveFillingPresentation
 
 namespace PrimitiveFillingPieces
 
-variable {C : CompactCarrier.{u}} {D : C.Components} {P : TorusPairing C} {n r : ℕ}
-  {E : BoundaryTori C r} (A : PrimitiveFillingPieces C D P E n)
+variable {C : CompactCarrier.{u}} {D : C.Components} {P : Geometrization.GraphPresentation.TorusPairing C} {n r : ℕ}
+  {E : Geometrization.GraphPresentation.BoundaryTori C r} (A : PrimitiveFillingPieces C D P E n)
 
 theorem left_owned (j : Fin P.count) :
     P.gluing.left j ⊆ D.piece (A.piece (some (A.seam.symm j))) := by
@@ -233,4 +233,4 @@ theorem external_owned (a : Fin r) : range (E.torusMap a) ⊆ D.piece (A.piece n
 
 end PrimitiveFillingPieces
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

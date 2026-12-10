@@ -15,9 +15,8 @@ open scoped _root_.Manifold ContDiff
 
 open Set Bundle Manifold
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -30,18 +29,18 @@ theorem contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric
     (hg : ContDiffOn ℝ ∞ (Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (x₀ : E) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet) := by
   have hpair := (hg.clm_apply
-    (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))).clm_apply
-    (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))
+    (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))).clm_apply
+    (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))
   have hgram : ContDiffOn ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (K ×ˢ (univ : Set E)) := by
     apply hpair.congr
     intro p _
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber,
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber,
       TangentBundle.symmL_model_space]
     rfl
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
@@ -56,7 +55,7 @@ private theorem metricRm04_coord_eq
       ∑ l : Fin (Module.finrank ℝ E),
         chartRiemannTensor (I := 𝓘(ℝ, E)) g x₀ (idx 2) (idx 0) (idx 1) l
             (↑(extChartAt 𝓘(ℝ, E) x₀ x)) *
-          chartGramMatrix (I := 𝓘(ℝ, E)) g x₀ x (idx 3) l := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) g x₀ x (idx 3) l := by
   have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := 𝓘(ℝ, E)) g
   have hvec : (fun k : Fin 4 => chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ (idx k) x) =
       vec4 (chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ (idx 0) x)
@@ -70,7 +69,7 @@ private theorem metricRm04_coord_eq
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := 𝓘(ℝ, E)) (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (hcov := hcov),
     riemannOp_chartBasisVec_alpha_eq (I := 𝓘(ℝ, E)) g x₀ (idx 2) (idx 0) (idx 1) hx, map_sum]
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [map_smul, smul_eq_mul, ← chartGramMatrix_apply]
+  rw [map_smul, smul_eq_mul, ← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
 
 theorem tensor0SFamilyContinuousOn_metricRm04
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -78,16 +77,16 @@ theorem tensor0SFamilyContinuousOn_metricRm04
     (hK : UniqueDiffOn ℝ K)
     (hg : ContDiffOn ℝ ∞ (Metric.Family.cartesianMetricFamily g)
       (K ×ˢ (univ : Set E))) :
-    tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 4 K
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 4 K
       (fun t x => metricRm04 (g t) x) := by
   classical
   have hgram : ∀ (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × E =>
-          chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet) :=
     fun x₀ i j => contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric g K hg x₀ i j
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp
     (N := fun x₀ => chartLeviCivitaGoodSet (I := 𝓘(ℝ, E)) x₀)
     (hN := fun x₀ => (chartLeviCivitaGoodSet_isOpen (I := 𝓘(ℝ, E)) x₀).mem_nhds
       (self_mem_chartLeviCivitaGoodSet (I := 𝓘(ℝ, E)) x₀))
@@ -130,7 +129,7 @@ theorem tensor0SFamilyContinuousOn_metricRm04
         ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := 𝓘(ℝ, E)) (g q.1.1) x₀ (idx 2) (idx 0) (idx 1) l
               (↑(extChartAt 𝓘(ℝ, E) x₀ q.2)) *
-            chartGramMatrix (I := 𝓘(ℝ, E)) (g q.1.1) x₀ q.2 (idx 3) l)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g q.1.1) x₀ q.2 (idx 3) l)
       {q : {t : ℝ // t ∈ K} × E |
         q.2 ∈ chartLeviCivitaGoodSet (I := 𝓘(ℝ, E)) x₀} := by
     refine continuousOn_finsetSum _ (fun l _ => ?_)

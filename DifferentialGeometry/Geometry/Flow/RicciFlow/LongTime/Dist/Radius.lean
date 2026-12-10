@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Distanc
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -12,18 +11,19 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Dist
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
-    (Hs : ℕ → ObservedHistory.{u})
+    (Hs : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-    (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -34,7 +34,7 @@ theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
     (hlate : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((s n : ℝ) - T / R n))
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
-      InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ + τ) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ + τ) x)
     (hscal : ∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
@@ -48,7 +48,7 @@ theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -76,13 +76,13 @@ theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
           (v : ℝ) < t' → (Hs n).time e.castSucc < t' → t' < (Hs n).time e.succ →
-        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (riemannianEDistOf ((Hs n).stageMetric e.castSucc t')
               ((seedTrace n).point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2)) z <
               ENNReal.ofReal (ℓ / Real.sqrt (R n)) ∨
@@ -138,10 +138,10 @@ theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
 
 theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ (Hs : ℕ → ObservedHistory.{u})
+    ∀ (Hs : ℕ → EventData.ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
       (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-      (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
@@ -152,7 +152,7 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((s n : ℝ) - T / R n)) →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
       (∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
-        InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ + τ) x) →
+        Surgery.Topology.InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ + τ) x) →
       (∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
         (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
             (D / Real.sqrt (R n)),
@@ -166,7 +166,7 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
             (D / Real.sqrt (R n)),
           ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
             (s n : ℝ) - T / R n ≤ v →
-          ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+          ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
             ((Hs n).activeStage_mono hvs) x,
           ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
             (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -176,13 +176,13 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
                 (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) z <
               ENNReal.ofReal (ℓ₀ / Real.sqrt (R n)) →
             metricScalarAt ((Hs n).stageMetric e.castSucc t') z ≤ C * R n)) →
-    ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    ∀ (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
       (records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
-        GeometricCutoffRecord (Hs n) e (q n)),
+        Surgery.Topology.GeometricCutoffRecord (Hs n) e (q n)),
       (∀ n (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
         ((records n e he).static b).hasCanonicalWindow) →
       (∀ n, (q n).modelAccuracy ≤ ε₀) → (∀ n, 2 ≤ (q n).modelOrder) →
-      (∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
+      (∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius) →
       (∀ C : ℝ, 0 ≤ C → ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
           (s n : ℝ) - T / R n < (Hs n).time e.succ →
@@ -205,7 +205,7 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -213,23 +213,23 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
         ∀ (he : T₀ n ≤ (Hs n).time e.succ) b,
           (seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
             tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) ∧
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
           (v : ℝ) < t' → (Hs n).time e.castSucc < t' → t' < (Hs n).time e.succ →
-        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (riemannianEDistOf ((Hs n).stageMetric e.castSucc t')
               ((seedTrace n).point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2)) z <
               ENNReal.ofReal (ℓ / Real.sqrt (R n)) ∨
@@ -239,7 +239,7 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window.{u}
+  obtain ⟨ε₀, hε₀, hP⟩ := EventData.ObservedHistory.exists_hprot_window.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
@@ -253,7 +253,7 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
       (y n) (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
         (s n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
         ((Hs n).activeStage_mono hvs) x,
       ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -267,4 +267,4 @@ theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Dist

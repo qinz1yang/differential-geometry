@@ -9,7 +9,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
@@ -17,10 +16,8 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,8 +51,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem tensor2_eval_contOn {K : Set ℝ}
     {A : (t : ℝ) → (x : M) →
-      Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x}
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x}
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn (fun s : ℝ => A s x (vec2 v w)) K := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -67,8 +64,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem ricciFlowPDE_Ici_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω)) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω)) :
     ∀ t ∈ Set.Ico alpha omega, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : ℝ => (S.metric s).inner x v w)
         ((-2 : ℝ) * ricciTensor (I := I) (S.metric t) x v w) (Set.Ici alpha) t := by
@@ -87,7 +84,7 @@ theorem ricciFlowPDE_Ici_of_solution
     intro x v w
     refine (tensor2_eval_contOn hS.ricciCont x v w).congr (fun s _ => ?_)
     have e1 : S.ricci s x = metricRicciAt (S.metric s) x := by
-      simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change ricciTensor (I := I) (S.metric s) x v w =
       S.ricci s x (vec2 v w)
     rw [e1]
@@ -100,7 +97,7 @@ theorem ricciFlowPDE_Ici_of_solution
       (fun s hs => hinterior s hs x v w)
     · refine (tensor2_eval_contOn hS.smoothMetric.metricTensor_cont x v w).congr
         (fun s _ => ?_)
-      simp [Tensor0SBundle.metricTensorField_apply, vec2]
+      simp [MetricCompatibility.Tensor.metricTensorField_apply, vec2]
     · have hmem : Set.Ico alpha omega ∈ nhdsWithin alpha (Set.Ioi alpha) :=
         Filter.mem_of_superset (Ioo_mem_nhdsGT hαω) Set.Ioo_subset_Ico_self
       exact (((hric_cont x v w).continuousWithinAt ⟨le_rfl, hαω⟩).mono_of_mem_nhdsWithin
@@ -111,8 +108,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem hell_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     {K : ℝ} (hK : 0 ≤ K)
     (hric : ∀ t ∈ Set.Ico alpha omega, ∀ x : M, ∀ v : TangentSpace I x,
       |ricciTensor (I := I) (S.metric t) x v v| ≤ K * (S.metric t).inner x v v) :
@@ -163,30 +160,30 @@ private theorem chartGramEntry_le_of_equiv
     (gRef g : SmoothRiemannianMetric I M) {C M0 : ℝ} (hC0 : 0 ≤ C) (hM0 : 0 ≤ M0) (α₀ : M)
     {Q : Set M} (hequiv : MetricUniformEquivalentOn Q gRef g C)
     (hgRef : ∀ (a : Fin (Module.finrank ℝ E)) (b : M), b ∈ Q →
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0)
     (i j : Fin (Module.finrank ℝ E)) {x : M} (hx : x ∈ Q) :
-    |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α₀ x i j| ≤ C * M0 := by
+    |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α₀ x i j| ≤ C * M0 := by
   have hdiag : ∀ a : Fin (Module.finrank ℝ E),
-      0 ≤ g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ a x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ a x) ∧
-        g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ a x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ a x) ≤ C *
+      0 ≤ g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ a x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ a x) ∧
+        g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ a x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ a x) ≤ C *
           M0 := by
     intro a
-    set e := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ a x with he
+    set e := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ a x with he
     have hnn : 0 ≤ g.inner x e e := by
       rcases eq_or_ne e 0 with he0 | hne
       · rw [he0]; simp
       · exact (g.pos x e hne).le
     refine ⟨hnn, ?_⟩
     have hup : g.inner x e e ≤ C * gRef.inner x e e := (hequiv.2 x hx e).2
-    have hg : gRef.inner x e e = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ x a a :=
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply gRef α₀ x a a).symm
+    have hg : gRef.inner x e e = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ x a a :=
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply gRef α₀ x a a).symm
     calc g.inner x e e ≤ C * gRef.inner x e e := hup
-      _ = C * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ x a a := by rw [hg]
+      _ = C * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ x a a := by rw [hg]
       _ ≤ C * M0 := by
         apply mul_le_mul_of_nonneg_left (hgRef a x hx) hC0
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-  set ei := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ i x
-  set ej := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₀ j x
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
+  set ei := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ i x
+  set ej := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₀ j x
   have hcs : (g.inner x ei ej) ^ 2 ≤ (C * M0) * (C * M0) := by
     calc (g.inner x ei ej) ^ 2 ≤ g.inner x ei ei * g.inner x ej ej := metricInnerSq_le g x ei ej
       _ ≤ (C * M0) * (C * M0) :=
@@ -201,14 +198,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
 private theorem exists_gRefDiag_bound (gRef : SmoothRiemannianMetric I M) (α₀ : M)
     {Q : Set M} (hQc : IsCompact Q) (hQs : Q ⊆ (chartAt H α₀).source) :
     ∃ M0 : ℝ, 0 ≤ M0 ∧ ∀ (a : Fin (Module.finrank ℝ E)) (b : M), b ∈ Q →
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0 := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0 := by
   classical
   choose Ci hCi_pos hCi using fun a : Fin (Module.finrank ℝ E) =>
-    chartGramMatrix_entry_isBounded_on_compact gRef α₀ a a hQc hQs
+    Analysis.Spectral.Tensor.UniformChartBounds.Metric.chartGramMatrix_entry_isBounded_on_compact gRef α₀ a a hQc hQs
   refine ⟨∑ a : Fin (Module.finrank ℝ E), Ci a,
     Finset.sum_nonneg (fun a _ => (hCi_pos a).le), ?_⟩
   intro a b hb
-  calc DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ b a a ≤ |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ b a a| := le_abs_self _
+  calc DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ b a a ≤ |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ b a a| := le_abs_self _
     _ ≤ Ci a := hCi a b hb
     _ ≤ ∑ a' : Fin (Module.finrank ℝ E), Ci a' :=
         Finset.single_le_sum (fun i _ => (hCi_pos i).le) (Finset.mem_univ a)
@@ -220,16 +217,16 @@ private theorem chartJet0_le_of_equiv
     {Q : Set M} (hQ : Q ⊆ chartLeviCivitaGoodSet (I := I) α₀)
     (hequiv : MetricUniformEquivalentOn Q gRef g C)
     (hgRef : ∀ (a : Fin (Module.finrank ℝ E)) (b : M), b ∈ Q →
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix gRef α₀ b a a ≤ M0)
     (i j : Fin (Module.finrank ℝ E)) {x : M} (hx : x ∈ Q) :
-    |DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α₀ i j
+    |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α₀ i j
       (extChartAt I α₀ x)| ≤ C * M0 := by
   have hxsrc : x ∈ (extChartAt I α₀).source := by
     rw [extChartAt_source]; exact (fun hz => extChartAt_source I α₀ ▸ hz.1.1) (hQ hx)
-  have hred : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α₀ i j
+  have hred : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α₀ i j
     (extChartAt I α₀ x)
-      = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α₀ x i j := by
-    rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, (extChartAt I α₀).left_inv hxsrc]
+      = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α₀ x i j := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, (extChartAt I α₀).left_inv hxsrc]
   rw [hred]
   exact chartGramEntry_le_of_equiv gRef g hC0 hM0 α₀ hequiv hgRef i j hx
 
@@ -237,40 +234,40 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem chartGram_smooth_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
       (Set.Ioo alpha omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   set e := trivializationAt E (TangentSpace I) x₀ with he
-  have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
-    e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+  have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) e.baseSet :=
+    e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
   have hbridge : ∀ {x : M} (hx : x ∈ e.baseSet) (k : Fin (Module.finrank ℝ E)),
-      e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k x
-        = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k x := by
+      e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k x
+        = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k x := by
     intro x hx k
-    rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx]
-    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+    rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
+    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
     rw [Module.Basis.map_apply]
-    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
-  have h := hS.smoothMetric.frameCompSmooth (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j
+    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
+  have h := hS.smoothMetric.frameCompSmooth (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) hframe i j
   refine h.congr fun p hp => ?_
   have hx : p.2 ∈ e.baseSet := hp.2
-  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hx i, hbridge hx j
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, hbridge hx i, hbridge hx j
     ]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [SigmaCompactSpace M] in
 theorem chartGram_cont_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
       (Set.Ico alpha omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
   rw [continuousOn_iff_continuous_domRestrict]
@@ -281,50 +278,50 @@ theorem chartGram_cont_of_solution
   have hb : Continuous (fun q : ↥s => ((q : ℝ × M)).2) :=
     continuous_snd.comp continuous_subtype_val
   have hτK : ∀ q : ↥s,
-      ((q : ℝ × M)).1 ∈ (RealTimeInterval.closedOpen alpha omega hαω).carrier :=
+      ((q : ℝ × M)).1 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω).carrier :=
     fun q => q.2.1
   have hv : ∀ k : Fin 2,
       Continuous (fun q : ↥s =>
         TotalSpace.mk' E (E := fun y : M => TangentSpace I y)
           ((q : ℝ × M)).2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀
             (if k = 0 then i else j) ((q : ℝ × M)).2)) := by
     intro k
     rw [continuous_iff_continuousAt]
     intro q
     have hframe :=
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ (if k = 0 then i else j)).contMDiffAt
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ (if k = 0 then i else j)).contMDiffAt
         ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds q.2.2)
     exact ContinuousAt.comp
       (g := fun y : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) y
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (if k = 0 then i else j) y))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (if k = 0 then i else j) y))
       hframe.continuousAt hb.continuousAt
   have heval :=
     (hS.smoothMetric.metricTensor_cont).eval_continuous (P := ↥s) hτ hτK hb hv
   refine heval.congr (fun q => ?_)
-  rw [Tensor0SBundle.metricTensorField_apply]
-  simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]
+  simp [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
 
 omit [SigmaCompactSpace M] in
 theorem movingShi_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (_hdim : Module.finrank ℝ E = 3)
-    (_hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    (_hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     (_hbound : ∃ K : ℝ, ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
       normSq0S (I := I) (S.metric t) x 4 ((S.rm04 t) x) ≤ K) :
     ∃ KShi : ℝ, 0 ≤ KShi ∧ ∃ tShi ∈ Set.Ico alpha omega,
       ∀ ψ ∈ Set.Ico tShi omega,
-        MovingShiBoundOn (I := I) Set.univ tShi ψ
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) Set.univ tShi ψ
           (fun _ t => S.metric t) 3 KShi := by
   exact movingShiBoundSolution (I := I) _hdim _hS _hbound
 
 omit [SigmaCompactSpace M] in
 theorem shiCovBound_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (_hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    (_hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     (_hbound : ∃ K : ℝ, ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
       normSq0S (I := I) (S.metric t) x 4 ((S.rm04 t) x) ≤ K)
     (hEquiv : ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico alpha omega,
@@ -344,7 +341,7 @@ theorem shiCovBound_of_solution
   have htShit₂ : tShi ≤ t₂ := le_trans (le_max_right _ _) hmaxt₂.le
   have hαt₂ : alpha < t₂ :=
     lt_of_le_of_lt (le_trans ht₁.1 (le_max_left _ _)) hmaxt₂
-  let D := RealTimeInterval.closedOpen alpha omega hαω
+  let D := Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω
   let gSeq : Nat → ℝ → SmoothRiemannianMetric I M := fun _ t => S.metric t
   let gRef : SmoothRiemannianMetric I M := S.metric alpha
   have hequivWindow : ∀ ψ ∈ Set.Ico t₂ omega,
@@ -354,7 +351,7 @@ theorem shiCovBound_of_solution
     intro x _hx v
     exact hEquivTail t ⟨le_trans ht₁t₂ ht.1, lt_of_le_of_lt ht.2 hψ.2⟩ x v
   have hShiWindow : ∀ ψ ∈ Set.Ico t₂ omega,
-      MovingShiBoundOn (I := I) Set.univ t₂ ψ gSeq 3 KShi := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) Set.univ t₂ ψ gSeq 3 KShi := by
     intro ψ hψ q hq i t ht x hx
     exact hShi ψ ⟨le_trans htShit₂ hψ.1, hψ.2⟩ q hq i t
       ⟨le_trans htShit₂ ht.1, ht.2⟩ x hx
@@ -364,21 +361,21 @@ theorem shiCovBound_of_solution
       ∀ i : Nat, ∀ x ∈ Set.univ, ∀ s ∈ Set.Icc t₂ ψ,
         ∀ v : Fin (q + 2) → TangentSpace I x,
           HasDerivAt
-            (fun r : ℝ => metricCovDeriv (I := I) (gSeq i r) gRef q x v)
-            (((-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
+            (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r) gRef q x v)
+            (((-2 : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
     intro ψ hψ q _hq1 _hq3 i x _hx
-    exact (hevComp_of_solutions (I := I) (β := t₂) (ψ := ψ) (N := q)
+    exact (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := I) (β := t₂) (ψ := ψ) (N := q)
       (fun _ => D) (fun _ => S) (fun _ => _hS) (fun _ _ => rfl)
       (fun _ t ht => by
         change t ∈ Set.Ioo alpha omega
         exact ⟨lt_of_lt_of_le hαt₂ ht.1, lt_of_le_of_lt ht.2 hψ.2⟩)
-      (fun _ p hp V x₀ => solutionTowerSwap_regularity (I := I) gRef S _hS q hDreg p hp V x₀)) i x
-  obtain ⟨initialC, hinitC0, hinit⟩ := exists_metricCovDerivNorm_bound (I := I) (S.metric t₂) gRef
+      (fun _ p hp V x₀ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity (I := I) gRef S _hS q hDreg p hp V x₀)) i x
+  obtain ⟨initialC, hinitC0, hinit⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.exists_metricCovDerivNorm_bound (I := I) (S.metric t₂) gRef
   have htime : ∀ t ∈ Set.Ico t₂ omega, |t - t₂| ≤ omega - t₂ := by
     intro t ht
     rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
     linarith [ht.2]
-  have hpos := covOrder_Ico_tail (I := I)
+  have hpos := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_Ico_tail (I := I)
     (K := Set.univ) (U := Set.univ) (t0 := t₂) (omega := omega)
     (gSeq := gSeq) (gRef := gRef)
     isCompact_univ isOpen_univ (subset_refl Set.univ) 3 Λ hΛ KShi hKShi0
@@ -404,7 +401,7 @@ theorem shiCovBound_of_solution
   have hC₀ : ∀ s ∈ Set.Ico t₂ omega,
       MetricCovDerivOrderBoundOn (I := I) Set.univ 0 (S.metric s) gRef C₀ := by
     intro s hs
-    apply covOrder_zero_le (I := I)
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (I := I)
     refine ⟨hΛ, ?_⟩
     intro x _hx v
     exact hEquivTail s ⟨le_trans ht₁t₂ hs.1, hs.2⟩ x v
@@ -422,9 +419,9 @@ theorem shiCovBound_of_solution
 omit [SigmaCompactSpace M] in
 theorem exists_metric_equivalence_and_covariant_derivative_bounds_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
     {K : ℝ} (hK : 0 ≤ K)
     (hric : ∀ t ∈ Set.Ico alpha omega, ∀ x : M, ∀ v : TangentSpace I x,
       |ricciTensor (I := I) (S.metric t) x v v| ≤ K * (S.metric t).inner x v v)

@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open Module Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 universe u
 
@@ -44,4 +44,4 @@ theorem exists_euclideanDeckLattice (P : ConnectedClosedOrientedManifold.{u} 3)
   exact ⟨p, hp, hs, hl, hIso, b.reindex e, hb', hf,
     fun x y => isometricDeckAffineGroup_fibres hIso hp⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

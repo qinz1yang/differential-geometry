@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Soliton
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
@@ -23,10 +23,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem metric_eq_canonicalMetricFamily_of_gradientRicciSoliton
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b sigma R : ℝ} (hbuffer : a₀ < a)
     (hcarrier : Icc a₀ b ⊆ D.carrier)
     (hregular : Ioo a₀ b ⊆ D.regular)
@@ -54,7 +54,7 @@ theorem metric_eq_canonicalMetricFamily_of_gradientRicciSoliton
   obtain ⟨K, hK, hcanonical⟩ := canonicalMetricFamily_curvature_bound_on_Icc
     (S.metric a) f sigma hcomplete hsol hR hscale
     (fun x => hcurv' a ha x)
-  let C := RealTimeInterval.closed 0 (t - a) hta.le
+  let C := Analysis.TimeInterval.RealTimeInterval.closed 0 (t - a) hta.le
   let U := canonicalSolutionOn (S.metric a) f sigma hcomplete hsol
   have hC : C.carrier ⊆ canonicalTimeDomain sigma := by
     intro q hq
@@ -78,7 +78,7 @@ theorem metric_eq_canonicalMetricFamily_of_gradientRicciSoliton
     exact hregular ⟨by linarith only [hq.1], by linarith only [hq.2, ht.2]⟩
   have hshift_complete : RiemannianMetricComplete
       ((S.timeShift a).metric (a₀ - a)) := by
-    simpa only [SolutionFamily.timeShift_metric, sub_add_cancel] using hcomplete₀
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, sub_add_cancel] using hcomplete₀
   have hshift_curv : ∀ q ∈ Icc (a₀ - a) (t - a), ∀ x : M,
       normSq0S ((S.timeShift a).metric q) x 4
         ((S.timeShift a).rm04 q x) ≤ max R 0 := by
@@ -99,7 +99,7 @@ theorem metric_eq_canonicalMetricFamily_of_gradientRicciSoliton
   simpa only [sub_add_cancel] using heq.symm
 
 theorem metricScalarAt_eq_zero_of_gradientRicciSoliton_slice
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T r rho R : ℝ} (hr : 0 < r) (hrrho : r < rho)
     (hcarrier : Icc (T - rho) T ⊆ D.carrier)
     (hregular : Ioo (T - rho) T ⊆ D.regular)

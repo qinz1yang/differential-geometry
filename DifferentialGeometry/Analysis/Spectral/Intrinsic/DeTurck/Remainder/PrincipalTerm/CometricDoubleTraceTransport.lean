@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.
 
 public section
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -21,11 +19,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -52,7 +48,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.TensorField in
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
@@ -61,7 +57,7 @@ private lemma rawTensorConnLap_frame_sum_apply (g : SmoothRiemannianMetric I M) 
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x) D) m =
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s Φ).toSection x) D) m =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
@@ -69,17 +65,17 @@ private lemma rawTensorConnLap_frame_sum_apply (g : SmoothRiemannianMetric I M) 
           (Fin.cons (smoothOrthoFrame (I := I) g x i x)
             (Fin.cons (smoothOrthoFrame (I := I) g x i x) m)) := by
   classical
-  have hsec : (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
+  have hsec : (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
           tensorSecondCovDeriv (I := I) g r s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun z : M => Φ.toSection z) x) := by
-    rw [rawTensorConnLapSmooth_toSection_apply (I := I) g r s Φ x,
+    rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) g r s Φ x,
       rawTensorConnLap_eq_frame_trace_secondCovDeriv (I := I) g r s
         (fun z : M => Φ.toSection z) x]
   have happ : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x) D =
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s Φ).toSection x) D =
       ∑ i : Fin (Module.finrank ℝ E),
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
           tensorSecondCovDeriv (I := I) g r s
@@ -95,7 +91,7 @@ private lemma rawTensorConnLap_frame_sum_apply (g : SmoothRiemannianMetric I M) 
     (smoothOrthoFrame_smooth (I := I) g x i) (smoothOrthoFrame_smooth (I := I) g x i)
     x D m).symm
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.TensorField in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -104,43 +100,43 @@ private lemma operatorFieldComposition_cometricDoubleTrace_apply (g : SmoothRiem
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-            (DeTurck.cometricDoubleTraceField (I := I) g s) K).toSection x) D) m =
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g s) K).toSection x) D) m =
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
             K.toSection x) D)
           (Fin.cons ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DeTurck.cometricLmodel (I := I) g x
-                (modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricLmodel (I := I) g x
+                (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))))
             (Fin.cons ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
               ((Module.finBasis ℝ E) k)) m)) := by
   rw [show (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-          (DeTurck.cometricDoubleTraceField (I := I) g s) K).toSection x) D =
-      DeTurck.cometricDoubleTraceFib (I := I) g s x
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
+          (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g s) K).toSection x) D =
+      DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricDoubleTraceFib (I := I) g s x
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
           K.toSection x) D) from rfl]
   rw [← Tensor0SSpace.toModel_apply_tangent]
-  rw [DeTurck.cometricDoubleTraceFib_toModel]
+  rw [DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_toModel]
   simp only [← Tensor0SSpace.toModel_apply_tangent]
   simpa only [tangentSpaceModel_cons_cons, Fin.cons_zero, Fin.cons_succ,
     ContinuousLinearEquiv.apply_symm_apply] using
-    DeTurck.modelDoubleTrace_apply (E := E) s (DeTurck.cometricLmodel (I := I) g x)
+    DifferentialGeometry.Geometry.Metric.Contraction.modelDoubleTrace_apply (E := E) s (DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricLmodel (I := I) g x)
       (Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
           K.toSection x) D))
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
 
 omit [BoundarylessManifold I M] in
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.TensorField in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (x : M) :
-    (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
-      (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-        (DeTurck.cometricDoubleTraceField (I := I) g s)
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g s)
         (iteratedCovGrad (I := I) g r s 2 Φ)).toSection x := by
   classical
   apply tensorRS_eq_of_eval_eq
@@ -151,7 +147,7 @@ private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiema
   simp only [← Tensor0SSpace.toModel_apply_tangent]
   simpa only [tangentSpaceModel_cons_cons, Fin.cons_zero, Fin.cons_succ,
     ContinuousLinearEquiv.apply_symm_apply] using
-    (DeTurck.cometric_dualTrace_eq_orthoFrame_diag (I := I) g (s := s) x
+    (DifferentialGeometry.Geometry.Metric.Contraction.cometric_dualTrace_eq_orthoFrame_diag (I := I) g (s := s) x
       (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
       (Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
@@ -162,9 +158,9 @@ omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) :
-    rawTensorConnLapSmooth (I := I) g r s Φ =
-      ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-        (DeTurck.cometricDoubleTraceField (I := I) g s)
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s Φ =
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g s)
         (iteratedCovGrad (I := I) g r s 2 Φ) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -173,25 +169,25 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_r
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2) :
-    oneMinusConnLapSmooth (I := I) g₀ 0 2 (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) =
-      operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmooth (I := I) g₀ 2 2 Φ) W +
-        (-(operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
-          - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
-                (slotExtend (I := I) (M := M) g₀ 2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φ))
+    oneMinusConnLapSmooth (I := I) g₀ 0 2 (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) =
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmooth (I := I) g₀ 2 2 Φ) W +
+        (-(OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
+          - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+                (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φ))
                 (covGrad (I := I) (M := M) g₀ 0 2 W))
-          - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+          - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                 (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                  (slotExtend (I := I) (M := M) g₀ 2 2 Φ))
+                  (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 2 Φ))
                 (covGrad (I := I) (M := M) g₀ 0 2 W))) := by
-  have hlap : operatorFieldApply (I := I) (M := M) g₀ 2 2 (rawTensorConnLapSmooth (I := I) g₀ 2 2 Φ)
+  have hlap : OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 2 2 Φ)
     W =
-      operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-        (operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 2)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 2)
           (covGrad (I := I) (M := M) g₀ 2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φ)) W) := by
     rw [rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_rs (I := I) (M := M) g₀ 2 2 Φ]
     rw [show iteratedCovGrad (I := I) g₀ 2 2 2 Φ =
@@ -199,49 +195,49 @@ private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g
     exact (SmoothCcTensor.ext_iff.mpr rfl).symm
   have hpeel := rawTensorConnLap_operatorFieldApplication_comm_of_rank (I := I) g₀ 2 2 Φ W
   unfold oneMinusConnLapSmooth
-  rw [hpeel, operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2 Φ
-    (rawTensorConnLapSmooth (I := I) g₀ 2 2 Φ) W, hlap]
+  rw [hpeel, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2 Φ
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 2 2 Φ) W, hlap]
   abel
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_decomposition (Φ : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2) (p : ℕ) :
-    oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) =
-      operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W
+lemma Intrinsic.DeTurck.Remainder.PrincipalTerm.connLapIterate_operatorFieldApplication_decomposition (Φ : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2) (p : ℕ) :
+    oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) =
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W
         +
         ∑ q ∈ Finset.range p, oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p - 1 - q)
-          (-(operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (-(OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)
-                (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
-            - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-                (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
-                  (slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
+            - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+              (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+                (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+                  (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
                     (covGrad (I := I) (M := M) g₀ 2 2
                       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
                   (covGrad (I := I) (M := M) g₀ 0 2 W))
-            - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-                (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+            - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+              (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+                (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                   (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                    (slotExtend (I := I) (M := M) g₀ 2 2
+                    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 2
                       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
                   (covGrad (I := I) (M := M) g₀ 0 2 W))) := by
   classical
   set Efun : ℕ → SmoothCcTensor g₀ 0 2 := fun q =>
-    -(operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
-      - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
-            (slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
+    -(OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
+      - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
               (covGrad (I := I) (M := M) g₀ 2 2
                 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
             (covGrad (I := I) (M := M) g₀ 0 2 W))
-      - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
+      - OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-              (slotExtend (I := I) (M := M) g₀ 2 2
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 2
                 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
             (covGrad (I := I) (M := M) g₀ 0 2 W)) with hEfun
   induction p with
@@ -256,18 +252,18 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
     have hpeelp := operatorFieldApplication_connLap_commutator (I := I) (M := M) g₀
       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W
     calc oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) = oneMinusConnLapSmooth (I := I) g₀ 0 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) = oneMinusConnLapSmooth (I := I) g₀ 0 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W)) := by
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W)) := by
           rw [oneMinusConnLapSmoothIter_succ]
       _ = oneMinusConnLapSmooth (I := I) g₀ 0 2
-            (operatorFieldApply (I := I) (M := M) g₀ 2 2
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W +
               ∑ q ∈ Finset.range p,
                 oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p - 1 - q) (Efun q)) := by
           rw [ih]
       _ = oneMinusConnLapSmooth (I := I) g₀ 0 2
-            (operatorFieldApply (I := I) (M := M) g₀ 2 2
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W) +
             ∑ q ∈ Finset.range p,
               oneMinusConnLapSmooth (I := I) g₀ 0 2
@@ -277,13 +273,13 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
           exact map_sum (AddMonoidHom.mk' (oneMinusConnLapSmooth (I := I) g₀ 0 2)
             (fun A B => hPhom A B)) (fun q => oneMinusConnLapSmoothIter (I := I) g₀ 0 2
               (p - 1 - q) (Efun q)) (Finset.range p)
-      _ = (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      _ = (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 (p + 1) Φ) W + Efun p) +
             ∑ q ∈ Finset.range p,
               oneMinusConnLapSmooth (I := I) g₀ 0 2
                 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p - 1 - q) (Efun q)) := by
           rw [hpeelp, ← oneMinusConnLapSmoothIter_succ (I := I) g₀ 2 2 p Φ]
-      _ = (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      _ = (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 (p + 1) Φ) W + Efun p) +
             ∑ q ∈ Finset.range p,
               oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1 - 1 - q) (Efun q) := by
@@ -292,7 +288,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
           have hqlt : q < p := Finset.mem_range.mp hq
           rw [← oneMinusConnLapSmoothIter_succ (I := I) g₀ 0 2 (p - 1 - q) (Efun q),
             show p - 1 - q + 1 = p + 1 - 1 - q from by omega]
-      _ = operatorFieldApply (I := I) (M := M) g₀ 2 2
+      _ = OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 (p + 1) Φ) W +
             ∑ q ∈ Finset.range (p + 1),
               oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1 - 1 - q) (Efun q) := by

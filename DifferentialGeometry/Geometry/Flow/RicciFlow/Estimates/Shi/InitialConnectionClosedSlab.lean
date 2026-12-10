@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -42,7 +42,7 @@ theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
     intro p _
     dsimp only
     unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm_eq_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
     rfl
   exact hn.comp (continuous_id.prodMk continuous_const).continuousOn
     (fun _ ht => ⟨ht, mem_univ x⟩)
@@ -61,8 +61,8 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
     chartLeviCivitaGoodSet_extChartAt_mem_interior
       (self_mem_chartLeviCivitaGoodSet (I := I) x)
   have hconn : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (g t) x i j k (extChartAt I x x))
-        (𝓝[Icc 0 T] 0) (𝓝 (chartChristoffel (g 0) x i j k (extChartAt I x x))) := by
+      Tendsto (fun t => ChartBridge.Christoffel.chartChristoffel (g t) x i j k (extChartAt I x x))
+        (𝓝[Icc 0 T] 0) (𝓝 (ChartBridge.Christoffel.chartChristoffel (g 0) x i j k (extChartAt I x x))) := by
     intro i j k
     have hc := (chartChristoffel_contDiffOn g (Icc 0 T)
       (uniqueDiffOn_Icc hT) hgram x i j k).continuousOn
@@ -72,7 +72,7 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
     g (g 0) (g 0) x hconn u w v
   have hzero : CovariantDerivative.difference
       (leviCivitaConnection (g 0)) (leviCivitaConnection (g 0)) x u w = 0 := by
-    have h := congrFun (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
+    have h := congrFun (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_self
       (I := I) (g 0)) x
     exact congrArg (fun A : TangentSpace I x →L[ℝ]
       TangentSpace I x →L[ℝ] TangentSpace I x => A u w) h
@@ -80,7 +80,7 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
   simpa only [hzero, map_zero, zero_apply] using hlim
 
 theorem initialConnectionDifferenceBound_of_metric_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T K : ℝ} {B : Set M} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
@@ -123,7 +123,7 @@ theorem initialConnectionDifferenceBound_of_metric_regular
     exact Icc_subset_Icc le_rfl ht.2)
 
 theorem initialDistanceFlowLaplacianBound_of_metric_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T K Ksec r₁ : ℝ} {B : Set M} (p : M)
     (hT : 0 < T) (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)

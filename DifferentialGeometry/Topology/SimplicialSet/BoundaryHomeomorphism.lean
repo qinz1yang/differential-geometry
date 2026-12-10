@@ -15,7 +15,7 @@ open Convexity.StdSimplex
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def coordinateRealizationHomeomorph (n : SimplexCategory) :
     _root_.SSet.toTop.obj (_root_.SSet.stdSimplex.obj n : _root_.SSet.{u}) ≃ₜ
@@ -336,4 +336,4 @@ theorem isClosedEmbedding_boundaryRealizationMap (n : ℕ) :
     (boundaryRealizationHomeomorph.{u} n).isClosedEmbedding
   simpa only [Function.comp_def, boundaryRealizationHomeomorph_ambient] using h
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

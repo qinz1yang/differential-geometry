@@ -81,6 +81,8 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.DenselyOrdered
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -103,7 +105,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 private theorem curvature_rank_le_one_at_negative_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (hcarrier : D.carrier = Iic 0) (hregular : D.regular = Iio 0)
     (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
@@ -153,7 +155,7 @@ private theorem curvature_rank_le_one_at_negative_time
   omega
 
 theorem curvatureOperatorImageAt_finrank_le_one_of_terminal_least_eigenvalue_eq_zero
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (hcarrier : D.carrier = Iic 0) (hregular : D.regular = Iio 0)
     (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
@@ -201,7 +203,7 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_terminal_least_eigenvalue_eq_
 open scoped _root_.Topology in
 open Filter in
 theorem exists_curvatureOperatorImageAt_finrank_eq_one_on_terminal_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (hcarrier : D.carrier = Iic 0) (hregular : D.regular = Iio 0)
     (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
@@ -272,9 +274,9 @@ section TerminalCurvatureTrichotomy
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -283,7 +285,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalTrichotomyTopology : TopologicalSpace F.M := F.topology
 local instance terminalTrichotomyCharted : ChartedSpace H F.M := F.charted
@@ -321,7 +323,7 @@ theorem klim_terminal_curvature_trichotomy_of_nullPlaneSplitting
   · refine Or.inr ?_
     have hnot : ¬ ∀ x : F.M,
         CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
-      fun h => hpos ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      fun h => hpos ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (I := I) (M := F.M) (F.S.metric 0) hdim).mpr h)
     have hnonneg : ∀ x : F.M,
         metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
@@ -333,9 +335,9 @@ theorem klim_terminal_curvature_trichotomy_of_nullPlaneSplitting
         simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
       have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
       simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-        tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+        tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
     obtain ⟨x, a, b, hgram, hnull⟩ :=
-      exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
+      DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
         (F.S.metric 0) hdim hnonneg hnot
     exact hsplit x a b hgram hnull
 
@@ -348,7 +350,7 @@ private theorem terminal_surface_product_of_morse_product
     (h : SmoothRiemannianMetric 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
     (Phi : (N × ℝ) ≃ₘ⟮(𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod
       𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
-    (hproduct : Diffeomorph.pullbackMetricCross
+    (hproduct : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (F.S.metric 0)) Phi =
         h.prod (euclideanMetric (E := ℝ)))
     (hcomplete : RiemannianMetricComplete h)
@@ -387,13 +389,13 @@ private theorem terminal_surface_product_of_morse_product
     (PsiN.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans Phi
   let _ : ConnectedSpace (ULift.{u} N) :=
     PsiN.symm.surjective.connectedSpace PsiN.symm.continuous
-  let k := Diffeomorph.pullbackMetricCross h PsiN
-  have heq : Diffeomorph.pullbackMetricCross
+  let k := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h PsiN
+  have heq : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (F.S.metric 0)) Psi =
         k.prod (euclideanMetric (E := ℝ)) := by
     rw [show Psi = (PsiN.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans Phi from rfl,
-      ← Diffeomorph.pullbackMetricCross_trans, hproduct,
-      Diffeomorph.pullbackMetricCross_prodCongr, Diffeomorph.pullbackMetricCross_refl]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hproduct,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prodCongr, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   refine ⟨{
     S := ULift.{u} N
     h := k
@@ -403,7 +405,7 @@ private theorem terminal_surface_product_of_morse_product
     positive := ?_ }⟩
   · intro y s v w a c
     have hp := congrArg (fun m => m.inner (y, s) (v, a) (w, c)) heq
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at hp
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner] at hp
     have hf : (euclideanMetric (E := ℝ)).inner s a c = a * c := by
       change inner ℝ a c = a * c
       rw [RCLike.inner_apply, conj_trivial, mul_comm]
@@ -412,7 +414,7 @@ private theorem terminal_surface_product_of_morse_product
   · apply hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two
       k (by simp)
     intro y
-    change 0 < metricScalarAt (Diffeomorph.pullbackMetricCross h PsiN) y
+    change 0 < metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h PsiN) y
     rw [metricScalar_cross]
     exact hscalar (PsiN y)
 
@@ -466,8 +468,8 @@ private theorem terminal_surface_product_of_rank_one_on_interval
     rw [← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
       _ _ hdimP]
     change DimensionThree.metricCurvatureOperatorRankAt
-      (Diffeomorph.pullbackMetricCross (U.metric t) e) x hdimP = 1
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (U.metric t) e) x hdimP = 1
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       DimensionThree.metricCurvatureOperatorRankAt_localPull _ _ _ _ hdimP hdim,
       metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank]
     exact (UniversalCover.curvatureOperatorImageAt_finrank_liftedMetric
@@ -485,8 +487,8 @@ private theorem terminal_surface_product_of_rank_one_on_interval
   let g := fun t => (W.metric t).sliceFst (0 : ℝ)
   have hproduct (t : ℝ) (ht : t ∈ Set.Ioo s 0) :
       W.metric t = (h t).prod (euclideanMetric (E := ℝ)) := by
-    change Diffeomorph.pullbackMetricCross (U.metric t) (Phi₀.trans e) = _
-    rw [← Diffeomorph.pullbackMetricCross_trans]
+    change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (U.metric t) (Phi₀.trans e) = _
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
     exact hprod₀ t ht
   have hslice (t : ℝ) (ht : t ∈ Set.Ioo s 0) : g t = h t := by
     apply SmoothRiemannianMetric.ext_inner
@@ -551,34 +553,34 @@ theorem klim_terminal_curvature_trichotomy {kappa : ℝ} (hK : KLim (I := I) kap
     have htcar : t ∈ D.carrier := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht
     have h := hK.nonnegativeCurvatureOperator t htcar x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   have hnot : ¬ ∀ x : F.M,
       CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
-    fun h => hpos ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+    fun h => hpos ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
       (I := I) (M := F.M) (F.S.metric 0) hdim).mpr h)
   obtain ⟨x, a, b, hgram, hnull⟩ :=
-    exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt
+    DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt
       (F.S.metric 0) hdim (hR 0 le_rfl) hnot
   have hpair : LinearIndependent ℝ ![a, b] :=
-    Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (F.S.metric 0) x a b
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+      (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
   have hzero : leastCurvatureOperatorEigenvalueAt (F.S.metric 0) x
       (metricAlgebraicCurvatureTensorAt (F.S.metric 0) x) = 0 := by
     apply DimensionThree.leastCurvatureOperatorEigenvalueAt_eq_zero_of_sectionalCurvature_eq_zero
         (F.S.metric 0) x hdim (hR 0 le_rfl x) a b hpair
-    exact Geometry.Riemannian.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
+    exact DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
       (F.S.metric 0) x a b hnull
   have hnotflat : ∃ t ≤ (0 : ℝ), ∃ y : F.M, metricRm04At (F.S.metric t) y ≠ 0 := by
     obtain ⟨t, ht, y, hy⟩ := hK.notFlat
     refine ⟨t, by simpa only [hK.carrier_eq, Set.mem_Iic] using ht, y, ?_⟩
     intro hz
     apply hy
-    change DifferentialGeometry.Tensor0SBundle.normSq0S (F.S.metric t) y 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (F.S.metric t) y 4
       (metricRm04At (F.S.metric t) y) = 0
     rw [hz]
-    simp [DifferentialGeometry.Tensor0SBundle.normSq0S,
-      DifferentialGeometry.Tensor0SBundle.inner0S]
+    simp [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S,
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S]
   obtain ⟨s, hs, hrank⟩ :=
     exists_curvatureOperatorImageAt_finrank_eq_one_on_terminal_interval
       F.S F.isSolution hdim hK.carrier_eq hK.regular_eq hR hnotflat x hzero

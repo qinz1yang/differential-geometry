@@ -41,14 +41,14 @@ omit [FiniteDimensional ℝ V] in
 theorem kochLammTermTime_int (t : ℝ) :
     ∫ s : ℝ in t / 2..t, (t - s) ^ kochLammHeatExp V =
       (t / 2) ^ (kochLammHeatExp V + 1) / (kochLammHeatExp V + 1) := by
-  exact DifferentialGeometry.Analysis.Calculus.integral_interval_comp_sub_left_rpow
+  exact DifferentialGeometry.Analysis.Integration.integral_interval_comp_sub_left_rpow
     (a := kochLammHeatExp V) (t := t) (kochLammHeatExp_gt (V := V))
 
 omit [FiniteDimensional ℝ V] in
 theorem kochLammTermTime_set {t : ℝ} (ht : 0 < t) :
     ∫ s : ℝ in Set.Ioc (t / 2) t, (t - s) ^ kochLammHeatExp V =
       (t / 2) ^ (kochLammHeatExp V + 1) / (kochLammHeatExp V + 1) := by
-  exact DifferentialGeometry.Analysis.Calculus.integral_Ioc_comp_sub_left_rpow
+  exact DifferentialGeometry.Analysis.Integration.integral_Ioc_comp_sub_left_rpow
     (a := kochLammHeatExp V) (t := t) (kochLammHeatExp_gt (V := V)) ht.le
 
 end Euclidean

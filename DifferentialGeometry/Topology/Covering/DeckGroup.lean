@@ -278,10 +278,10 @@ theorem isometry_of_comp_eq_of_localPullMetric
     (hpull : localPullMetric g pi hlocal = h)
     (tau : Diffeomorph I I N N ∞)
     (hcomp : pi ∘ (tau : N → N) = pi) :
-    Diffeomorph.pullbackMetric h tau = h := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h tau = h := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner, ← hpull,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, ← hpull,
     localPullMetric_inner, localPullMetric_inner]
   have hproj : pi (tau x) = pi x := congrFun hcomp x
   rw [← hproj]
@@ -310,7 +310,7 @@ theorem coveringDeckGroup_isometry
     (hpull : localPullMetric g pi hlocal = h)
     (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
     (htau : ∀ x, tau x = gamma • x) :
-    Diffeomorph.pullbackMetric h tau = h := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h tau = h := by
   apply isometry_of_comp_eq_of_localPullMetric hlocal hpull tau
   funext x
   rw [Function.comp_apply, htau x]
@@ -329,8 +329,8 @@ theorem coveringDeckGroup_isometry_cross
     (hpull : localPullMetric g pi hlocal = h)
     (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
     (htau : ∀ x, tau x = gamma • x) :
-    Diffeomorph.pullbackMetricCross h tau = h := by
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h tau = h := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   exact coveringDeckGroup_isometry hlocal hpull gamma tau htau
 
 theorem coveringDeckGroup_comp_eq

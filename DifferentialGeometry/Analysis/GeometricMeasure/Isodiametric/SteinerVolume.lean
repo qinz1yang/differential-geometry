@@ -140,7 +140,7 @@ end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 open Set MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 theorem volume_add_le_twice_of_cross_dist_le
     {A B : Set ℝ} (hA : A.Nonempty) (hB : B.Nonempty) {d : ℝ}
@@ -254,12 +254,12 @@ theorem dist_le_centeredSlice
         (abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩)
         (abs_le.mpr ⟨by linarith [hy.1], by linarith [hy.2]⟩)
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 open Metric Set MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 private theorem euclidean_dist_sq_coordinate_update {n : ℕ} (j : Fin n)
     (x y : EuclideanSpace ℝ (Fin n)) (a b : ℝ) :
@@ -337,12 +337,12 @@ theorem ediam_steinerSymmetrization_le {n : ℕ} (j : Fin n)
     nlinarith [dist_nonneg (x := x) (y := y), diam_nonneg (s := A)]
   simpa only [diam, ENNReal.ofReal_toReal hfin] using hdiam
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 open Metric Set MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 theorem volume_le_volume_steinerSymmetrization
     {n : ℕ} (j : Fin n) {A : Set (EuclideanSpace ℝ (Fin n))} (hA : IsCompact A) :
@@ -418,4 +418,4 @@ theorem volume_le_volume_compactSteiner {n : ℕ} (j : Fin n)
     volume A ≤ volume (compactSteiner j A) :=
   (volume_le_volume_steinerSymmetrization j hA).trans (measure_mono subset_closure)
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric

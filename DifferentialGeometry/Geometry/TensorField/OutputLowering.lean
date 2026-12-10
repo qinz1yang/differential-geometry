@@ -7,9 +7,9 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -329,15 +329,15 @@ theorem bilin_expand {ι : Type*} [Fintype ι]
 
 end Expansion
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.TensorField
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -476,6 +476,6 @@ theorem lowerTri_apply
 
 end Lowering
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.TensorField
 
 end

@@ -9,7 +9,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 open Set
@@ -17,17 +16,15 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 section NeckReflection
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 noncomputable def StrongNeck.axialReflection (nk : StrongNeck S D eps x t) :
     StrongNeck S D eps x t := by
@@ -39,7 +36,7 @@ noncomputable def StrongNeck.axialReflection (nk : StrongNeck S D eps x t) :
     simp only [Geometry.Neck.cylinderAxialReflection_apply, Set.mem_Ioo] at *
     exact ⟨by linarith [h2.2], by linarith [h2.1]⟩
   have hF : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹,
-      MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map : Geometry.Neck.Cylinder → M) (Geometry.Neck.cylinderAxialReflection y) :=
+      MDifferentiableAt Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (nk.map : Geometry.Neck.Cylinder → M) (Geometry.Neck.cylinderAxialReflection y) :=
     fun y hy => nk.map.mdifferentiableAt (by decide) (nk.domain (hU y hy))
   have hiso : ∀ s ∈ Set.Icc (-1 : ℝ) 0, ∀ y : Geometry.Neck.Cylinder, ∀ v w : TangentSpace Geometry.Neck.CylinderModel y,
       (nk.cylinder.metric s).inner (Geometry.Neck.cylinderAxialReflection y)
@@ -115,16 +112,16 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Topology (SphereTwo)
 open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero)
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M}
 
 def StrongNeck.bicollar (nk : StrongNeck S D eps x t) :
@@ -132,17 +129,17 @@ def StrongNeck.bicollar (nk : StrongNeck S D eps x t) :
   fun z => nk.map (z.1, (z.2 : ℝ))
 
 theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S D eps x t) :
-    Manifold.IsSmoothEmbedding Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ nk.bicollar := by
+    Manifold.IsSmoothEmbedding Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ nk.bicollar := by
   let inc : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (SphereTwo × AxialInterval eps⁻¹) Geometry.Neck.Cylinder ∞ :=
     DifferentialGeometry.Topology.PartialDiffeomorph.prod
-      (Diffeomorph.refl SphereModel SphereTwo ∞).toPartialDiffeomorph
+      (Diffeomorph.refl DifferentialGeometry.Geometry.Neck.SphereModel SphereTwo ∞).toPartialDiffeomorph
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
         (I := 𝓘(ℝ, ℝ)) (AxialInterval eps⁻¹)
         ⟨axialZero (inv_pos.mpr nk.eps_pos)⟩)
   have hsource (z : SphereTwo × AxialInterval eps⁻¹) :
       (z.1, (z.2 : ℝ)) ∈ nk.map.source :=
     nk.domain ⟨Set.mem_univ _, z.2.property⟩
-  have hlocal : IsLocalDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ nk.bicollar := by
+  have hlocal : IsLocalDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ nk.bicollar := by
     intro z
     refine ⟨inc.trans nk.map, ?_, ?_⟩
     · change (True ∧ True) ∧ (z.1, (z.2 : ℝ)) ∈ nk.map.source
@@ -172,22 +169,22 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Topology (SphereTwo)
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M}
 
 namespace StrongNeck
 
 def bicollarSides (nk : StrongNeck S D eps x t)
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞)
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞)
     (c : AxialInterval eps⁻¹) : SphereSides (sliceImage nk.bicollar c) :=
   bicollarSliceSidesOpenThreeSpace nk.bicollar nk.bicollar_isSmoothEmbedding ψ c
 
@@ -219,7 +216,7 @@ theorem axialReflection_bicollar_zero_slice (nk : StrongNeck S D eps x t) :
     simpa only [← hpzero] using hzero p.1
 
 theorem axialReflection_bicollar_zero_sides (nk : StrongNeck S D eps x t)
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) :
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞) :
     (nk.axialReflection.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide =
         (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧
       (nk.axialReflection.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).endSide =
@@ -257,7 +254,7 @@ theorem axialReflection_bicollar_upper_half (nk : StrongNeck S D eps x t) :
   rfl
 
 theorem exists_axially_oriented (nk : StrongNeck S D eps x t)
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) :
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞) :
     ∃ neck : StrongNeck S D eps x t,
       (neck = nk ∨ neck = nk.axialReflection) ∧
         IsAxiallyOriented neck.bicollar (neck.bicollarSides ψ) := by
@@ -293,7 +290,7 @@ theorem bicollar_closed_slab (nk : StrongNeck S D eps x t)
     exact ⟨(p.1, c), ⟨mem_univ _, hp.2⟩, rfl⟩
 
 theorem exists_oriented_slab_decomposition (nk : StrongNeck S D eps x t)
-    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) :
+    (ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞) :
     ∃ neck : StrongNeck S D eps x t,
       (neck = nk ∨ neck = nk.axialReflection) ∧
         ∀ a b : AxialInterval eps⁻¹, a < b →

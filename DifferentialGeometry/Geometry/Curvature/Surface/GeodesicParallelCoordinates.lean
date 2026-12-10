@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -24,11 +24,11 @@ local instance parallelBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[�
 
 theorem coefficientSectional_congr_of_eventuallyEq'
     {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (h : b =ᶠ[𝓝 x] c) (v w : E) :
-    coefficientSectional b x v w = coefficientSectional c x v w := by
-  have hG : coefficientGram b =ᶠ[𝓝 x] coefficientGram c :=
-    h.mono fun y hy => congrArg (coefficientGramCLM E) hy
-  unfold coefficientSectional coefficientRm04
-  rw [jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
+    Coordinates.MetricJet.coefficientSectional b x v w = Coordinates.MetricJet.coefficientSectional c x v w := by
+  have hG : DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c :=
+    h.mono fun y hy => congrArg (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E) hy
+  unfold Coordinates.MetricJet.coefficientSectional DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
 theorem exists_global_coefficient_eventuallyEq {b : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E}
     (hU : IsOpen U) (hb : ContDiffOn ℝ 2 b U) (hsymm : ∀ y ∈ U, ∀ u v, b y u v = b y v u)
@@ -94,7 +94,7 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     (∀ᶠ s in 𝓝 (0 : ℝ), HasDerivAt (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁))
         (deriv (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁)) s) s) ∧
       HasDerivAt (deriv (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁)))
-        (-(coefficientSectional b y v₁ v₂ * Real.sqrt (b y v₁ v₁))) 0 := by
+        (-(Coordinates.MetricJet.coefficientSectional b y v₁ v₂ * Real.sqrt (b y v₁ v₁))) 0 := by
   obtain ⟨b', hb'c, hb's, hb'p, ε, hε, hballU, hb'eq⟩ :=
     exists_global_coefficient_eventuallyEq hU hb hsymm hpos hy
   set W := ball y ε with hW
@@ -146,7 +146,7 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
       eventually_of_mem (hWo.mem_nhds hyW) hQ
     rw [hev.fderiv_eq]
     simp
-  have hK : coefficientSectional b' y v₁ v₂ = coefficientSectional b y v₁ v₂ :=
+  have hK : Coordinates.MetricJet.coefficientSectional b' y v₁ v₂ = Coordinates.MetricJet.coefficientSectional b y v₁ v₂ :=
     coefficientSectional_congr_of_eventuallyEq'
       (eventually_of_mem (hWo.mem_nhds hyW) hb'eq) v₁ v₂
   rw [hQy, zero_apply, sub_zero, hD y hyW, hK] at hdiv
@@ -197,4 +197,4 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     rw [hy', hdiv]
     exact hPl.congr_of_eventuallyEq hderiv_eq
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

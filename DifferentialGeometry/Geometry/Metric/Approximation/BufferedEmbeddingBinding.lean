@@ -61,9 +61,9 @@ noncomputable section
 open Set Filter Function Metric Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt
 
-open Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 universe u uE uH
 
@@ -77,13 +77,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem HasInjRadiusAt.injOn_expMap {X : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem injOn_expMap {X : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {x : X.M} {ρ r : ℝ} (h : HasInjRadiusAt X x ρ) (hcomplete : MetricComplete X)
     (hr : r < ρ) :
     InjOn (fun v : TangentSpace I x =>
-      DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := I) X.metric x v)
+      DifferentialGeometry.Geometry.Exponential.expMap (I := I) X.metric x v)
       {v | Real.sqrt (X.metric.inner x v v) < r} := by
   have hinj := h.injOn_ball hcomplete hr
   let _ : IsManifold I 1 X.M :=
@@ -98,7 +98,7 @@ theorem HasInjRadiusAt.injOn_expMap {X : PointedRiemannianManifold.{u, uE, uH} (
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (X.metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) X.metric y w
   have hmem : ∀ v : TangentSpace I x, Real.sqrt (X.metric.inner x v v) < r →
       (normalFrame (I := I) X.metric x).symm v ∈ Metric.ball (0 : E) r := by
@@ -110,28 +110,28 @@ theorem HasInjRadiusAt.injOn_expMap {X : PointedRiemannianManifold.{u, uE, uH} (
   intro v hv w hw heq
   apply (normalFrame (I := I) X.metric x).symm.injective
   apply hinj (hmem v hv) (hmem w hw)
-  change intrinsicFramedExp (I := I) X.metric hEnorm x ((normalFrame (I := I) X.metric x).symm v) =
-    intrinsicFramedExp (I := I) X.metric hEnorm x ((normalFrame (I := I) X.metric x).symm w)
-  simp only [intrinsicFrame_apply, ContinuousLinearEquiv.apply_symm_apply,
-    ← DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_eq_expMapIntrinsic
+  change Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) X.metric hEnorm x ((normalFrame (I := I) X.metric x).symm v) =
+    Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) X.metric hEnorm x ((normalFrame (I := I) X.metric x).symm w)
+  simp only [Exponential.Intrinsic.Framed.intrinsicFrame_apply, ContinuousLinearEquiv.apply_symm_apply,
+    ← DifferentialGeometry.Geometry.Exponential.Intrinsic.expMap_eq_expMapIntrinsic
       (I := I) X.metric hEnorm x]
   exact heq
 
 end
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt
 
-namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.Geometry.MetricSmoothing (chartCoeff)
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing (chartCoeff)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_uniform_injOn_expMap_of_basepoint_volume (k : ℕ) (hk : 2 ≤ k) {r₀ v₀ : ℝ}
     (hr₀ : 0 < r₀) (hv₀ : 0 < v₀)
@@ -142,15 +142,15 @@ theorem exists_uniform_injOn_expMap_of_basepoint_volume (k : ℕ) (hk : 2 ≤ k)
     [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ ballVolume (g i) (q i) r₀)
+    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (q i) r₀)
     (hRm : letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
         ⟨by simpa using (show k ≠ 0 by omega)⟩
       ∀ S : ℝ, ∃ A : ℝ, 0 < A ∧ ∀ i, ∀ y ∈ ball (q i) S,
-        Real.sqrt (Tensor0SBundle.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
     (S : ℝ) :
     ∃ ι : ℝ, 0 < ι ∧ ∀ i, ∀ x ∈ ball (q i) S,
       InjOn (fun v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) x =>
-          Riemannian.Exponential.expMap (g i) x v)
+          DifferentialGeometry.Geometry.Exponential.expMap (g i) x v)
         {v | Real.sqrt ((g i).inner x v v) < ι} := by
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
     ⟨by simpa using (show k ≠ 0 by omega)⟩
@@ -183,11 +183,11 @@ theorem eventually_buffered_embedding_of_basepoint_volume (k : ℕ) (hk : 2 ≤ 
     [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ ballVolume (g i) (q i) r₀)
+    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (q i) r₀)
     (hRm : letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
         ⟨by simpa using (show k ≠ 0 by omega)⟩
       ∀ S : ℝ, ∃ A : ℝ, 0 < A ∧ ∀ i, ∀ y ∈ ball (q i) S,
-        Real.sqrt (Tensor0SBundle.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
     (f : ∀ i, N → X i) (p : N) (hp : ∀ i, f i p = q i)
     (U : ℕ → Set N) (hUo : ∀ i, IsOpen (U i))
     (hUK : ∀ K : Set N, IsCompact K → ∀ᶠ i in atTop, K ⊆ U i)
@@ -217,7 +217,7 @@ theorem eventually_buffered_embedding_of_basepoint_volume (k : ℕ) (hk : 2 ≤ 
     exact Manifold.properSpace_of_isRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin k))
   have hinjrad : ∀ S : ℝ, ∃ ι : ℝ, 0 < ι ∧ ∀ᶠ i in atTop, ∀ x ∈ ball (q i) S,
       InjOn (fun v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) x =>
-          Riemannian.Exponential.expMap (g i) x v)
+          DifferentialGeometry.Geometry.Exponential.expMap (g i) x v)
         {v | Real.sqrt ((g i).inner x v v) < ι} := fun S => by
     obtain ⟨ι, hι, h⟩ := exists_uniform_injOn_expMap_of_basepoint_volume k hk hr₀ hv₀ g hmetric q
       hvol hRm S
@@ -254,11 +254,11 @@ theorem eventually_buffered_embedding_closedBall_finset (k : ℕ) (hk : 2 ≤ k)
     [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ ballVolume (g i) (q i) r₀)
+    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (q i) r₀)
     (hRm : letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
         ⟨by simpa using (show k ≠ 0 by omega)⟩
       ∀ S : ℝ, ∃ A : ℝ, 0 < A ∧ ∀ i, ∀ y ∈ ball (q i) S,
-        Real.sqrt (Tensor0SBundle.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A)
     (f : ∀ i, N → X i) (p : N) (hp : ∀ i, f i p = q i)
     (U : ℕ → Set N) (hUo : ∀ i, IsOpen (U i))
     (hUK : ∀ K : Set N, IsCompact K → ∀ᶠ i in atTop, K ⊆ U i)
@@ -289,4 +289,4 @@ theorem eventually_buffered_embedding_closedBall_finset (k : ℕ) (hk : 2 ≤ k)
   rw [← hdf] at hxy
   exact d.toPartialEquiv.injOn (hsub hx) (hsub hy) hxy
 
-end DifferentialGeometry.Geometry.Collapse.FiniteCategory
+end DifferentialGeometry.Geometry.Metric.Approximation

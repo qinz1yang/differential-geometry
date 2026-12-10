@@ -35,7 +35,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryBase
 
@@ -45,10 +45,10 @@ def IsPlanar : ElementaryBase.{u} → Prop
 
 theorem planarData {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
     (e : ElementaryBase.{u}) (he : e.IsPlanar) (incl : e.surface.Carrier → X)
-    (hemb : Manifold.IsSmoothEmbedding (SurfaceModel.model e.surface.kind) (𝓡∂ 2) ∞ incl) :
+    (hemb : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model e.surface.kind) (𝓡∂ 2) ∞ incl) :
     ∃ (k : ℕ) (_ : k ∈ ({1, 2, 3} : Finset ℕ)) (Q : PlanarBase.{u} k)
       (incl' : Q.surface.Carrier → X) (eq : Fin k ≃ Fin e.boundaryCount),
-      Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ incl' ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ incl' ∧
       range incl' = range incl ∧ ∀ l p, incl' (Q.collar l p) = incl (e.collar (eq l) p) := by
   cases e with
   | planar k hk Q => exact ⟨k, hk, Q, incl, Equiv.refl _, hemb, rfl, fun _ _ => rfl⟩
@@ -56,9 +56,9 @@ theorem planarData {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanHal
 
 theorem mobiusData {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
     (e : ElementaryBase.{u}) (he : ¬ e.IsPlanar) (incl : e.surface.Carrier → X)
-    (hemb : Manifold.IsSmoothEmbedding (SurfaceModel.model e.surface.kind) (𝓡∂ 2) ∞ incl) :
+    (hemb : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model e.surface.kind) (𝓡∂ 2) ∞ incl) :
     ∃ (M : MobiusBase.{u}) (incl' : M.surface.Carrier → X) (l₀ : Fin e.boundaryCount),
-      Manifold.IsSmoothEmbedding (SurfaceModel.model M.surface.kind) (𝓡∂ 2) ∞ incl' ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) (𝓡∂ 2) ∞ incl' ∧
       range incl' = range incl ∧ (∀ l, l = l₀) ∧
         ∀ p, incl' (M.collar p) = incl (e.collar l₀ p) := by
   cases e with
@@ -70,22 +70,22 @@ end ElementaryBase
 
 section Decomposition
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B) (P : PlanarDecomposition D.core)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B) (P : PlanarDecomposition D.core)
 
 theorem cut_val_level (c : Fin P.cutCount) {t : Circle} {s : ℝ} (hs1 : -1 < s) (hs2 : s < 1) :
     D.level 0 < D.f (P.cut c (t, s)).val := by
   have hmem : (t, s) ∈ (P.cut c).source := by
     rw [P.cut_source c]
     exact ⟨hs1, hs2⟩
-  have hint : (SurfaceModel.model D.core.kind).IsInteriorPoint (P.cut c (t, s)) :=
+  have hint : (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).IsInteriorPoint (P.cut c (t, s)) :=
     P.cut_interior c ((P.cut c).map_source hmem)
   have hnb : ¬ (𝓡∂ 2).IsBoundaryPoint (P.cut c (t, s)) :=
-    ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hint
+    ((Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hint
   rw [D.core_isBoundaryPoint_iff] at hnb
   exact lt_of_le_of_ne (P.cut c (t, s)).2 (Ne.symm hnb)
 
 theorem nonempty_mobiusCore_of_decomposition
-    (hcut : ∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+    (hcut : ∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
         (Circle × ℝ) B.Carrier ∞, cB.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
           ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s))
     (hbot : ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier)
@@ -231,4 +231,4 @@ theorem nonempty_mobiusCore_of_decomposition
 
 end Decomposition
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

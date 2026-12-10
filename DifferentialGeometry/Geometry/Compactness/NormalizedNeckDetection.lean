@@ -11,11 +11,11 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry
-namespace NormalizedNeck
+namespace DifferentialGeometry.Geometry.Compactness
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
@@ -41,18 +41,18 @@ private theorem isCompact_neckClosedTest (δ : ℝ) : IsCompact (neckClosedTest 
     exact ⟨⟨x, hmem⟩, by simpa [neckClosedTest] using hx', rfl⟩
 
 theorem eventually_normalized_neck_of_pointed_cylinder_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel)}
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeModel)} {subseq : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := ThreeModel) X L subseq)
-    (C : MetricConvergenceData (I := ThreeModel) Phi)
+    {X : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)}
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)} {subseq : ℕ → ℕ}
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) X L subseq)
+    (C : Convergence.MetricConvergenceData (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
-    (g : ∀ i, SmoothRiemannianMetric ThreeModel (X.obj i).M)
+    (g : ∀ i, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (X.obj i).M)
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
     (hmetric : ∀ i, (X.obj i).metric = scaleMetric (Q i) (hQ i) (g i))
     (hscalar : ∀ i, Q i = metricScalarAt (g i) (X.obj i).basepoint)
-    (mark : Sphere 2) (e : NeckCylinder ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ L.M)
+    (mark : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (e : NeckCylinder ≃ₘ⟮NeckCylinderModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M)
     (hmark : e (mark, 0) = L.basepoint)
-    (hcylinder : Diffeomorph.pullbackMetricCross L.metric e = roundCylinderMetric)
+    (hcylinder : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = roundCylinderMetric)
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (k : ℕ) :
     ∀ᶠ i in atTop, ∃ N : NormalizedNeck (g (subseq i)) δ k,
       N.center = (X.obj (subseq i)).basepoint ∧ N.scale = Q (subseq i) ∧
@@ -64,7 +64,7 @@ theorem eventually_normalized_neck_of_pointed_cylinder_limit
     intro z hz
     exact ⟨mem_univ _, hz.1.le, hz.2.le⟩
   obtain ⟨i0, hi0⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedMaps_eventually_fixedDomain_metric_close
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedMaps_eventually_fixedDomain_metric_close
       Phi C hcanonical e (neckBuffer δ) Kbuffer hbuffer hUbuffer
       (neckClosedTest δ) (isCompact_neckClosedTest δ) k δ hδ
   filter_upwards [eventually_ge_atTop i0] with i hi
@@ -97,5 +97,5 @@ theorem eventually_normalized_neck_of_pointed_cylinder_limit
     closeness := by simpa only [hcylinder] using hclose }
   exact ⟨N, rfl, rfl, rfl, hfmap⟩
 
-end NormalizedNeck
-end DifferentialGeometry.Geometry
+
+end DifferentialGeometry.Geometry.Compactness

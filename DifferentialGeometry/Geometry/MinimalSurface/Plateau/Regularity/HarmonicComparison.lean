@@ -13,8 +13,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -287,8 +286,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -426,7 +424,7 @@ theorem exists_chart_harmonic_replacement_small_gradient_error_of_minimizing_seq
       exact integral_congr_ae ((ae_restrict_of_ae_restrict_of_subset hsub hbase).mono
         fun x hx => (hx j).symm)
     exact heq.trans_le hmetric
-  have herr := integral_weakGrad_difference_sq_le_of_harmonic_comparison
+  have herr := Elliptic.Euclidean.Harmonic.integral_weakGrad_difference_sq_le_of_harmonic_comparison
     Metric.isOpen_ball hza hh htrace hEuler (B 0) hsym hlam hε.le hcoerce B
     (fun v₁ v₂ => (hBz.apply_continuousLinearMap v₁).apply_continuousLinearMap v₂)
     (fun v₁ v₂ => (hBh.apply_continuousLinearMap v₁).apply_continuousLinearMap v₂)
@@ -444,8 +442,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

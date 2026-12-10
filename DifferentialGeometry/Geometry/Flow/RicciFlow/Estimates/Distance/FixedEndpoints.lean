@@ -17,7 +17,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 open scoped ENNReal Manifold ContDiff Topology
 
 
@@ -27,10 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [T2Space M] {D : RealTimeInterval}
+  [SigmaCompactSpace M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b ell : ℝ} (hab : a ≤ b) (hell : 0 < ell)
     (hcarrier : Icc a b ⊆ D.carrier)
@@ -130,9 +130,9 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
         exact hRicU _ ht z ξ hz)
     rw [hslope, add_zero, add_zero] at hh
     simpa only [d, hdist, hpU, hxUval] using hh
-  have hmetric := metricTensor_cont_restrict_of_metricFamilySmoothOn
+  have hmetric := Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
     S.metric hS.smoothMetric hcarrier
-  have hedist := Geometry.Riemannian.continuousOn_riemannianEDistOf
+  have hedist := DifferentialGeometry.Geometry.Comparison.continuousOn_riemannianEDistOf
     S.metric (J := Icc a b) ordConnected_Icc hmetric hcomplete p
   have hedistTime : ContinuousOn
       (fun t => riemannianEDistOf (S.metric t) p x) (Icc a b) := by

@@ -45,28 +45,21 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 
 public section
 
-open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq)
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,9 +67,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-local instance TensorHilbertSobolev.tensorRSRiemannianNormedAddCommGroup
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+local instance tensorRSRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
@@ -86,7 +79,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     (v w : TangentSpace I x) :
     smoothCcTensorBilinForm (I := I) g (0 : SmoothCcTensor g 0 2) x v w = 0 := by
   rw [ccTensorBilin_apply, ccTensorModel]
-  rw [show (ccTensorMultilinear (I := I) g (0 : SmoothCcTensor g 0 2) x :
+  rw [show (Mixed.ccTensorMultilinear (I := I) g (0 : SmoothCcTensor g 0 2) x :
       Tensor0SSpace 2 I x) =
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
       (0 : SmoothCcTensor g 0 2).toSection x)
@@ -97,25 +90,25 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
   with_unfolding_all
     rfl
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (x : M)
     (v w : TangentSpace I x) :
     letI : Bundle.RiemannianBundle
-        (fun b : M => Tensor0SBundle.TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+        (fun b : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I b) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
     |smoothCcTensorBilinForm (I := I) g₀ T x v w| ≤
-      ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
+      ‖(T.toSection x : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x)‖ *
         Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun b : M => Tensor0SBundle.TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+      (fun b : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I b) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
   obtain ⟨n, e, hn, horth, hpars, hexpand, hriemannianFiberNormSq⟩ :=
-    tangent_frame_expansion (I := I) (M := M) g₀ x
+    CurvatureOperator.Bounds.CovariantTwoTensor.tangent_frame_expansion (I := I) (M := M) g₀ x
   set B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
     smoothCcTensorBilinForm (I := I) g₀ T x with hB_def
   let C := g₀.toRiemannianMetric.toCore x
@@ -128,7 +121,7 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
       InnerProductSpace.ofCoreOfTopology C
         (g₀.toRiemannianMetric.continuousAt x)
         (g₀.toRiemannianMetric.isVonNBounded x)
-    show |B v w| ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
+    show |B v w| ≤ ‖(T.toSection x : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x)‖ *
       Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) by
       have hnorm : ∀ u : TangentSpace I x,
           ‖u‖ = Real.sqrt (g₀.inner x u u) := by
@@ -145,7 +138,7 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
       let eb : OrthonormalBasis (Fin n) ℝ (TangentSpace I x) :=
         hbasis.toOrthonormalBasis (by simpa [hbasis] using horth')
       have hgen :=
-        DifferentialGeometry.Tensor.Multilinear.abs_bilinForm_le_sum_sq_mul_norm eb B v w
+        DifferentialGeometry.Analysis.Multilinear.abs_bilinForm_le_sum_sq_mul_norm eb B v w
       have hgen' : |B v w| ≤
           Real.sqrt (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) * ‖v‖ * ‖w‖ := by
         simpa [eb, hbasis] using hgen
@@ -156,10 +149,10 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
         intro K i j
         have hconst : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
               (fun k : Fin 0 => g₀.inner x (e (K k))) :
-              Tensor0SBundle.Tensor0SSpace 0 I x) =
+              DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I x) =
             ContinuousMultilinearMap.constOfIsEmpty ℝ
               (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ) := by
-          apply Tensor0SBundle.tensor0SSpace_ext
+          apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext
           intro u
           change ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
               (fun k : Fin 0 => g₀.inner x (e (K k)))) u =
@@ -187,10 +180,10 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
                 (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)))
             ![e i, e j] : ℝ)
         unfold ccTensorModel
-        rw [ccTensorMultilinear_apply]
+        rw [Mixed.ccTensorMultilinear_apply]
         rfl
       have hcompsq : (∑ p : Fin n × Fin n, comp p ^ 2) =
-          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
+          ‖(T.toSection x : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x)‖ ^ 2 := by
         rw [← riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x
           (T.toSection x)]
         rw [hriemannianFiberNormSq (T.toSection x)]
@@ -209,12 +202,12 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
         rw [fiberNormSqSummand_eq_component_sq,
           hcomp_fiber (default : Fin 0 → Fin n) (J 0) (J 1), hJ]
       have hsum_eq : (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) =
-          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
+          ‖(T.toSection x : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x)‖ ^ 2 := by
         rw [← Fintype.sum_prod_type (f := fun p : Fin n × Fin n =>
           (B (e p.1) (e p.2)) ^ 2)]
         exact hcompsq
       have hsqrt_eq : Real.sqrt (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) =
-          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ := by
+          ‖(T.toSection x : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x)‖ := by
         rw [hsum_eq, Real.sqrt_sq (norm_nonneg _)]
       rw [hsqrt_eq, hnorm v, hnorm w] at hgen'
       simpa only [mul_assoc] using hgen'
@@ -236,7 +229,7 @@ theorem ccTensorBilin_contMDiff (g : SmoothRiemannianMetric I M)
     (V₂ := fun _ : M => ℝ)
     (φ := fun x : M => smoothCcTensorBilinForm (I := I) g T x (Y x))
   intro W
-  have h_scalar := ccTensorBilin_scalar_contMDiff (I := I) g T Y W
+  have h_scalar := TensorHilbertSobolev.ccTensorBilin_scalar_contMDiff (I := I) g T Y W
   intro x
   rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
@@ -252,21 +245,21 @@ omit [SigmaCompactSpace M] in
 theorem exists_smooth_metric_of_smooth_tensor_small
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ') :
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ') :
     ∃ g' : SmoothRiemannianMetric I M,
       ∀ (x : M) (v w : TangentSpace I x),
         g'.inner x v w =
-          g.inner x v w + ccTensorBilinSymm (I := I) g T x v w :=
-  ⟨tensorSectionRealizeMetric (I := I) g T hδ'_lt hδ',
-    fun x v w => tensorSectionRealizeMetric_inner (I := I) g T hδ'_lt hδ' x v w⟩
+          g.inner x v w + TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T x v w :=
+  ⟨TensorHilbertSobolev.tensorSectionRealizeMetric (I := I) g T hδ'_lt hδ',
+    fun x v w => TensorHilbertSobolev.tensorSectionRealizeMetric_inner (I := I) g T hδ'_lt hδ' x v w⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem ccTensorMultilinear_smul (g : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g 0 2) (x : M) :
-    (ccTensorMultilinear (I := I) g (c • T) x : Tensor0SSpace 2 I x)
-      = c • (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x) := by
-  unfold ccTensorMultilinear
+    (Mixed.ccTensorMultilinear (I := I) g (c • T) x : Tensor0SSpace 2 I x)
+      = c • (Mixed.ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x) := by
+  unfold Mixed.ccTensorMultilinear
   rw [SmoothCcTensor.toSection_smul]
   change ((c • T.toSection) x)
       (ContinuousMultilinearMap.constOfIsEmpty ℝ
@@ -289,9 +282,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem ccTensorBilinSymm_smul (g : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (c • T) x v w =
-      c * ccTensorBilinSymm (I := I) g T x v w := by
-  simp only [ccTensorBilinSymm_apply, ccTensorBilin_apply, ccTensorModel_smul,
+    TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (c • T) x v w =
+      c * TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T x v w := by
+  simp only [TensorHilbertSobolev.ccTensorBilinSymm_apply, ccTensorBilin_apply, ccTensorModel_smul,
     smul_apply, smul_eq_mul]
   ring
 
@@ -299,7 +292,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem ccTensorBilinSymm_zero_apply (g : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2) x v w = 0 := by
+    TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2) x v w = 0 := by
   have h := ccTensorBilinSymm_smul
     (I := I) g (0 : ℝ) (0 : SmoothCcTensor g 0 2) x v w
   simpa only [zero_smul, zero_mul] using h
@@ -307,8 +300,8 @@ theorem ccTensorBilinSymm_zero_apply (g : SmoothRiemannianMetric I M)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensorBilinSymm_zero (g : SmoothRiemannianMetric I M) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) 0 := by
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) 0 := by
   intro x v w
   rw [ccTensorBilinSymm_zero_apply]
   simp only [abs_zero, zero_mul, le_refl]
@@ -316,8 +309,8 @@ theorem gFibreOpBound_ccTensorBilinSymm_zero (g : SmoothRiemannianMetric I M) :
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg
     (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
-    gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
+    DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) δ := by
   intro x u v
   refine
@@ -332,90 +325,88 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensorBilinSymm_smul (g : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g 0 2) {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) δ) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (c • T)) (|c| * δ) := by
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ) :
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (c • T)) (|c| * δ) := by
   intro x v w
   rw [ccTensorBilinSymm_smul, abs_mul]
   have hb := hδ x v w
   have hsqv : 0 ≤ Real.sqrt (g.inner x v v) := Real.sqrt_nonneg _
   have hsqw : 0 ≤ Real.sqrt (g.inner x w w) := Real.sqrt_nonneg _
-  calc |c| * |ccTensorBilinSymm (I := I) g T x v w|
+  calc |c| * |TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T x v w|
       ≤ |c| * (δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :=
         mul_le_mul_of_nonneg_left hb (abs_nonneg c)
     _ = |c| * δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by ring
 
 @[expose] def tensorHsBilinFormSymm (g : SmoothRiemannianMetric I M) {σ : ℝ}
-    (u : TensorHs (I := I) (M := M) g 0 2 σ)
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ)
     (hu_fs : (Function.support u.coeff).Finite) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  ccTensorBilinSymm (I := I) g
-    (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+  TensorHilbertSobolev.ccTensorBilinSymm (I := I) g
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
       (I := I) (M := M) u hu_fs) x
 
 theorem exists_smooth_metric_of_tensorHs_small
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 σ)
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ)
     (hu_fs : (Function.support u.coeff).Finite)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
       (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ') :
     ∃ g' : SmoothRiemannianMetric I M,
       ∀ (x : M) (v w : TangentSpace I x),
         g'.inner x v w =
           g_bg.inner x v w + tensorHsBilinFormSymm (I := I) g_bg u hu_fs x v w :=
   exists_smooth_metric_of_smooth_tensor_small (I := I) g_bg
-    (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
       (I := I) (M := M) u hu_fs) hδ'_lt hδ'
 
 open scoped Classical in
 noncomputable def realizeMetricMap (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2)) :
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2)) :
     SmoothRiemannianMetric I M :=
   if h : ∃ (hu_fs : (Function.support u.coeff).Finite) (δ' : ℝ), δ' < 1 ∧
-      metricCauchySchwarzBound (I := I) (M := M) g_bg
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
         (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ' then
-    tensorSectionRealizeMetric (I := I) g_bg
-      (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+    TensorHilbertSobolev.tensorSectionRealizeMetric (I := I) g_bg
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
         (I := I) (M := M) u h.choose)
       h.choose_spec.choose_spec.1 h.choose_spec.choose_spec.2
   else
     g_bg
 
 theorem realizeMetricMap_eq_of_small (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
     (hu_fs : (Function.support u.coeff).Finite)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
       (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ')
     (x : M) (v w : TangentSpace I x) :
     (realizeMetricMap (I := I) g_bg a u).inner x v w =
       g_bg.inner x v w + tensorHsBilinFormSymm (I := I) g_bg u hu_fs x v w := by
   classical
   have hex : ∃ (hu_fs : (Function.support u.coeff).Finite) (δ' : ℝ), δ' < 1 ∧
-      metricCauchySchwarzBound (I := I) (M := M) g_bg
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
         (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ' :=
     ⟨hu_fs, δ', hδ'_lt, hδ'⟩
   rw [realizeMetricMap, dite_eq_left hex]
-  unfold tensorSectionRealizeMetric
+  unfold TensorHilbertSobolev.tensorSectionRealizeMetric
   change g_bg.inner x v w +
-      ccTensorBilinSymm (I := I) g_bg
-        (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+      TensorHilbertSobolev.ccTensorBilinSymm (I := I) g_bg
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
           (I := I) (M := M) u hu_fs) x v w = _
   rfl
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
 
-namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+
+open Bundle Set Filter DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -427,14 +418,14 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem realizeMetric_zero (g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : δ < 1)
-    (hb : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    tensorSectionRealizeMetric (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) hδ hb = g₀ := by
+    (hb : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
+    TensorHilbertSobolev.tensorSectionRealizeMetric (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) hδ hb = g₀ := by
   refine SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
-  rw [tensorSectionRealizeMetric_inner, ccTensorBilinSymm_apply,
+  rw [TensorHilbertSobolev.tensorSectionRealizeMetric_inner, TensorHilbertSobolev.ccTensorBilinSymm_apply,
     ccTensorBilin_zero, ccTensorBilin_zero]
   ring
 
-end DifferentialGeometry.Analysis.Spectral.MetricRealization
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 end

@@ -138,7 +138,7 @@ theorem sum_integral_pullback_gradient_eq_two_mul_riemannianDiskEnergy
       diskMapEnergyDensity g U z := by
     rw [riemannianDiskEnergy_eq_integral_of_eqOn_openDisk (g := g)
       (u := u) (U := U) (fun z _ => rfl)]
-    rw [restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
+    rw [Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
   change (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
       pullbackMetricCoefficients g r (Φ (U (eₗ x)))
         (fderiv ℝ v x (EuclideanSpace.single j 1))
@@ -220,7 +220,7 @@ theorem integrable_diskMapEnergyDensity_and_energy_eq_of_contDiffOn_representati
     rw [hx]
     rfl
   rw [henergy] at hmain
-  have hμ := restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)
+  have hμ := Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)
   have hclosed : IntegrableOn
       (diskMapEnergyDensity g (fun z => r (v (Complex.orthonormalBasisOneI.repr z))))
       (Metric.closedBall (0 : ℂ) 1) := by

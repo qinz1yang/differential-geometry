@@ -14,7 +14,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -72,7 +71,7 @@ theorem radial_facts (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ
 
 def zeroAdjustedFunctional (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset) :
-    BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ :=
   ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ •
     ((EuclideanSpace.proj (0 : Fin 2)).comp
         (blockVectorCLM (V := fun _ : BlockTag L Z => ℝ²) (.inr (.inr (.inr (.inl k))))) -
@@ -81,7 +80,7 @@ def zeroAdjustedFunctional (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ 
 theorem zeroAdjustedFunctional_apply
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
     zeroAdjustedFunctional L Z k y = ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       (((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
         2 / 5 * (y (.inr (.inr (.inr (.inl k))))).snd) := by
@@ -90,7 +89,7 @@ theorem zeroAdjustedFunctional_apply
 theorem abs_zeroAdjustedFunctional_le
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
     |zeroAdjustedFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       ‖y (.inr (.inr (.inr (.inl k))))‖ ∧
     |zeroAdjustedFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
@@ -134,7 +133,7 @@ theorem zeroAdjustedFunctional_globalZeroBlockMap
 theorem zeroAdjustedFunctional_close_radial
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
@@ -163,9 +162,9 @@ theorem zeroAdjustedFunctional_close_radial
 theorem zeroAdjustedFunctional_derivative_close
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {Hd : ℝ} (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p), ‖mvfderiv 𝓘(ℝ, E3) f p W -
       mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) p W‖ ≤ Hd * Real.sqrt (g.inner p W W))
     {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
@@ -215,9 +214,9 @@ theorem zeroAdjustedFunctional_derivative_close
 theorem level_differential_surjective
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -354,8 +353,8 @@ theorem contMDiff_referenceLevel (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ
 theorem contMDiff_correction
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f) :
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun z =>
       zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
         (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
@@ -392,7 +391,7 @@ theorem contMDiff_correction
 
 def zeroDomain (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) : Set X :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) : Set X :=
   ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
     {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
@@ -402,7 +401,7 @@ def zeroDomain (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ
 
 def zeroFace (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) : Set X :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) : Set X :=
   {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
       (f p (.inr (.inr (.inr (.inl k))))).snd ∧
     ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
@@ -421,7 +420,7 @@ private theorem zsp_blend_bounds_ZSP35_BGR {a b t : ℝ} (h0 : 0 ≤ t) (h1 : t 
 theorem zeroDomain_eq_sublevel_and_face
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) (he : e < 1 / 40) :
@@ -592,7 +591,7 @@ theorem zeroDomain_eq_sublevel_and_face
 theorem marker_gt_on_band
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
@@ -614,9 +613,9 @@ theorem marker_gt_on_band
 theorem zeroAdjustedFunctional_grad_pos
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {Hd : ℝ} (hHd : Hd < 1 / 100) (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
       ‖mvfderiv 𝓘(ℝ, E3) f p W - mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W))
@@ -654,9 +653,9 @@ theorem zeroAdjustedFunctional_grad_pos
 theorem exists_definingFunction_on_faceNeighborhood
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <

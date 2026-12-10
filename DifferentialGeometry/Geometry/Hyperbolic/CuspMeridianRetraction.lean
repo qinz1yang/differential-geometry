@@ -11,25 +11,23 @@ section x_descaf_design_110_28
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
 end
 end x_descaf_design_110_28
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 section Retr
 
@@ -42,4 +40,4 @@ theorem rho_of_not_mem_ext {H : FiniteVolumeHyperbolicModel.{u}} (T : Hyperbolic
 
 end Retr
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

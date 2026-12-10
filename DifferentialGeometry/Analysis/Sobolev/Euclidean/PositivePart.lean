@@ -158,7 +158,7 @@ theorem posPart_h01 {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded �
     (hu0 : MemW01p 2 u Ω) :
     MemW01p 2 (fun x => max (u x) 0) Ω ∧
       ∃ hp : MemW1pWitness 2 (fun x => max (u x) 0) Ω,
-        ∀ x, hp.weakGrad x = if 0 < u x then (h01Wit hu0).weakGrad x else 0 := by
+        ∀ x, hp.weakGrad x = if 0 < u x then (DifferentialGeometry.Analysis.Elliptic.Euclidean.h01Wit hu0).weakGrad x else 0 := by
   exact exists_posPart_memW01p hΩ hΩb hu0
 
 end DeGiorgi

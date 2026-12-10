@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology BigOperators
 
@@ -35,7 +35,7 @@ theorem gradient_const_mul_local (g : SmoothRiemannianMetric I M)
     (gradientFun_const_smul g a hy)
 
 theorem parabolic_clock_cutoff_pair_le
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε L t : ℝ) (χ : ℝ → M → ℝ) (x : M)
     (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (huniq : UniqueDiffWithinAt ℝ (Icc 0 T) t)
@@ -120,21 +120,21 @@ theorem parabolic_clock_cutoff_pair_le
     have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x
       (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
-    simp only [gradientAt] at hq
+    simp only [Family.gradientAt] at hq
     dsimp only [q]
     nlinarith only [hq, hp, hg0]
   have hUP : parabolicOperatorWithDrift G T (fun _ _ => 0) U t x ≤
       (φ t x ^ 2) * (-w + a * u t x) + 18 * ε * φ t x * u t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPu (sq_nonneg (φ t x))
     have hp2 := mul_le_mul_of_nonneg_left hqP hu
-    simp only [gradientAt] at hqu
+    simp only [Family.gradientAt] at hqu
     dsimp only [U, q] at hqu ⊢
     nlinarith only [hqu, hp1, hp2, hcrossU]
   have hVP : parabolicOperatorWithDrift G T (fun _ _ => 0) V t x ≤
       -φ t x * u t x + b * φ t x + 5 * ε * v t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPv hφ.1
     have hp2 := mul_le_mul_of_nonneg_left F.parabolic_le hv
-    simp only [gradientAt] at hφv
+    simp only [Family.gradientAt] at hφv
     dsimp only [V]
     nlinarith only [hφv, hp1, hp2, hcrossV]
   have hclock : 1 + 18 * ε * t ≤ A := by
@@ -198,7 +198,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
@@ -210,7 +210,7 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private theorem clock_pair_regular
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε A t : ℝ) (χ : ℝ → M → ℝ) (x : M)
     (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (u v : ℝ → M → ℝ)
@@ -271,7 +271,7 @@ variable [I.Boundaryless]
 section FiniteSupport
 
 variable
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T K ε a b A : ℝ) (hT : 0 < T) (hε : 0 ≤ ε)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hA : 1 + 18 * ε * T ≤ A)
     (χ u v w : ℝ → M → ℝ) (Cpt : Set M) (hCpt : IsCompact Cpt)

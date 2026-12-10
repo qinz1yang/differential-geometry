@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure CollarLedger {A : Type v} {B : Type w} (κ : A → B → Prop) (σ : Torus × ℝ → A)
     (σ' : Torus × ℝ → B) where
@@ -86,10 +86,10 @@ end Transition
 
 theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion)
     (c : ConnectedComponents X.capped.Carrier)
-    (G' : TorusPresentation (NoCuts.carrier (X.capped.component c))) (j' : Fin G'.pairing.count)
+    (G' : TorusPresentation (Geometrization.carrier (X.capped.component c))) (j' : Fin G'.pairing.count)
     (htrack : ∀ τ, coreTrack X c (G.seamTorus j τ) (G'.seamTorus j' τ)) :
     (∀ t₀, Injective (FundamentalGroup.map (G.seamTorus j) t₀)) ↔
       ∀ t₀, Injective (FundamentalGroup.map (G'.seamTorus j') t₀) := by
@@ -113,4 +113,4 @@ theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOriented
     exact h.trans (hlift τ)
   rw [cutCapPortInjective_iff X G j havoid t₀, heq]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

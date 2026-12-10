@@ -87,8 +87,8 @@ theorem det_fderiv_symm_comp_pos {n : ℕ} (o : ManifoldOrientation 𝓘(ℝ, E)
   have hBC : B.trans C = LinearEquiv.refl ℝ E :=
     LinearEquiv.ext fun w => mfderiv_symm_mfderiv_apply_of_mem_target hut w
   have hmap : Orientation.map (Fin n) (A.trans C) oE = oE := by
-    rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between A C oE, hA, ← hB,
-      DifferentialGeometry.VectorBundle.map_orientation_trans_between B C oE, hBC,
+    rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between A C oE, hA, ← hB,
+      DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between B C oE, hBC,
       Orientation.map_refl]
     rfl
   have hdet : 0 < LinearMap.det ((A.trans C : E ≃ₗ[ℝ] E) : E →ₗ[ℝ] E) :=

@@ -16,15 +16,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem smallParabolicCurvature_of_restriction (H : ObservedHistory.{u})
+theorem smallParabolicCurvature_of_restriction (H : EventData.ObservedHistory.{u})
     (cut : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (p : ((H.restrict cut).stageAt t).Carrier) {r : ℝ}
     (hseed : hasSmallParabolicCurvature (H.restrict cut) t p r) :
@@ -33,7 +32,7 @@ theorem smallParabolicCurvature_of_restriction (H : ObservedHistory.{u})
   refine ⟨hr, restrictTime H cut a, hat, ha, ?_⟩
   intro x hx
   obtain ⟨x', rfl⟩ := restrictPoint_surjective H cut t x
-  have hx' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hx' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t p).symm (restrictPoint_heq H cut t x').symm r).mpr hx
   obtain ⟨A, hA⟩ := htrace x' hx'
   let B := traceAtOfRestriction H cut (hat := hat) A
@@ -42,12 +41,12 @@ theorem smallParabolicCurvature_of_restriction (H : ObservedHistory.{u})
   exact traceAtOfRestriction_bounded H cut A
     ((A.isRmControlled_iff_isRmBoundedBy hscale).mp hA)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def sliceTowerIndex (s : RegularSlice F.observation) : ℕ := Nat.ceil s.time
 
-def sliceTowerHistory (s : RegularSlice F.observation) : ObservedHistory.{u} :=
+def sliceTowerHistory (s : RegularSlice F.observation) : EventData.ObservedHistory.{u} :=
   (F.tower.history (sliceTowerIndex s)).toHistory
 
 def sliceTowerTime (s : RegularSlice F.observation) :
@@ -76,7 +75,7 @@ theorem enlarged_rm_bound_of_slice_seed (Hp : AnalyticSurgeryProfile F δ)
         0 < r → T₀ ≤ (v : ℝ) → r ≤ ρ₀ * Real.sqrt v →
         hasSmallParabolicCurvature s.history v y (a * r) →
         ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-          ballVolume (s.history.stageMetric (s.history.activeStage v) v) y (a * r) →
+          DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) y (a * r) →
         ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v) y (20 * r),
           Real.sqrt (normSq0S (s.history.stageMetric (s.history.activeStage v) v) q 4
             (metricRm04At (s.history.stageMetric (s.history.activeStage v) v) q)) ≤ K₀ / r ^ 2 := by
@@ -86,12 +85,12 @@ theorem enlarged_rm_bound_of_slice_seed (Hp : AnalyticSurgeryProfile F δ)
   let H := sliceTowerHistory s
   let cut := sliceTowerTime s
   have hs := smallParabolicCurvature_of_restriction H cut v y hseed
-  have hvolume := DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
+  have hvolume := DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
     (restrictPoint_heq H cut v y).symm (a * r)
   have hv : ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage (restrictTime H cut v)) v)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage (restrictTime H cut v)) v)
         (restrictPoint H cut v y) (a * r) := hvol.trans_eq hvolume
-  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
+  have hq' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
     (restrictPoint_heq H cut v y).symm (restrictPoint_heq H cut v q).symm (20 * r)).mp hq
   have hb := hbound (sliceTowerIndex s) (restrictTime H cut v)
     (restrictPoint H cut v y) r hr hTv hrv hs hv (restrictPoint H cut v q) hq'
@@ -99,11 +98,11 @@ theorem enlarged_rm_bound_of_slice_seed (Hp : AnalyticSurgeryProfile F δ)
     (restrictPoint_heq H cut v q).symm
   exact (congrArg Real.sqrt heq).trans_le hb
 
-theorem hStrip {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hStrip {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
-      2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
+      2 ≤ Hp.parameters.modelOrder ∧ DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
     ∀ B : ℝ, 0 < B → ∃ C₀ b₂ T₂ : ℝ, 1 ≤ C₀ ∧ 0 < b₂ ∧ 0 < T₂ ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₂ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →

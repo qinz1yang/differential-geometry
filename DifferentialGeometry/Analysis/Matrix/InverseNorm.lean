@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 section
 
-namespace DifferentialGeometry.Matrix
+namespace DifferentialGeometry.Analysis.Matrix
 
 open scoped BigOperators
 
@@ -62,4 +62,4 @@ theorem frobenius_norm_inv_le_of_quadratic_lower_bound {iota : Type*} [Fintype i
     _ = Real.sqrt (Fintype.card iota) / c := Real.sqrt_sq
         (div_nonneg (Real.sqrt_nonneg _) hc.le)
 
-end DifferentialGeometry.Matrix
+end DifferentialGeometry.Analysis.Matrix

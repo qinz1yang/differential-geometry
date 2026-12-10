@@ -16,11 +16,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,8 +27,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 section
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -49,7 +47,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def levelIsotopyFamily (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ × X → ℝ :=
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ × X → ℝ :=
   fun q => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
     Real.smoothTransition q.1 *
       (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
@@ -59,9 +57,9 @@ def levelIsotopyFamily (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ 
 theorem exists_supported_isotopy_zeroDomain
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
+    (f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -151,7 +149,7 @@ theorem exists_supported_isotopy_zeroDomain
     obtain ⟨h1, h2⟩ := abs_lt.mp (hloc q hq)
     exact ⟨by linarith, by linarith⟩
   obtain ⟨K', Φ₂, hK', hK'N, hΦs, hΦ0, hΦid, hΦW, -⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_smooth hΨ hB htrans
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_regularSublevel_smooth hΨ hB htrans
       (fun q _ h1 => absurd h1 one_ne_zero) hS hWS hN hSN
   have hΦc : Continuous fun q : ℝ × X => Φ₂ 0 q.1 q.2 :=
     (hΦs.comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)).continuous
@@ -214,10 +212,10 @@ theorem exists_supported_isotopy_zeroDomain
 
 end
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -229,8 +227,8 @@ theorem BoundarySupply.transport_W
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (k : S.ZeroIdx) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hεr : εr < 1 / 2) (he : e < 1 / 40)
-    (f : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ f)
+    (f : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ f)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -269,7 +267,7 @@ theorem BoundarySupply.transport_W
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
       (globalBlockMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) := by
     rw [← S.interiorMapOn_eq_cgpGlobalMap]
     exact S.contMDiff_interiorMapOn hΛ hΔ hμ hτ hΔΛ (by linarith only [he])
@@ -433,7 +431,7 @@ theorem zeroBlockProjection_derivative_bound_of {Hd : ℝ} (hHd : 0 ≤ Hd)
   have e2 := S.mvfderiv_cgpGlobalMap p v hFd
   have hg : g.inner p.val (mfderiv (𝓡 3) W.model Subtype.val p v)
       (mfderiv (𝓡 3) W.model Subtype.val p v) ≤ S.completion.metric.inner p v v := by
-    rw [← pieceInteriorMetric_inner W g ⊤ p v v]
+    rw [← Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric_inner W g ⊤ p v v]
     exact S.completion.inner_le p v
   have key : ‖augIntProjCLM (ι := S.IntTag) (κ := Fin S.boundaryCollar.cusp.count)
         (mvfderiv W.model C.toChain.E p.val (mfderiv (𝓡 3) W.model Subtype.val p v)) -

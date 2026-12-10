@@ -10,7 +10,7 @@ public section
 open Filter Set
 open scoped MeasureTheory
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -195,4 +195,4 @@ theorem PointedGHConverges.dimH_le_of_ceil_covering
   simpa using PointedGHConverges.dimH_le_of_polynomial_covering h (Nat.cast_nonneg n)
     (polynomial_covering_of_ceil_covering n B hB hcover)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

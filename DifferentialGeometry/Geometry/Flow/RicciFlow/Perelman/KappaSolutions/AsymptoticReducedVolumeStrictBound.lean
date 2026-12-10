@@ -39,9 +39,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -50,7 +49,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance AsymptoticReducedVolumeStrictBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance AsymptoticReducedVolumeStrictBound.instChartedSpaceM : ChartedSpace H F.M := F.charted
@@ -69,7 +68,7 @@ theorem asymptoticReducedVolume_lt_one_of_ancient
     apply Real.sqrt_pos.2
     exact lt_of_le_of_ne
       (by
-        simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+        simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
           normSq0S_nonneg (I := I) (F.S.metric t) y 4 (F.S.rm04 t y))
       (Ne.symm hy)
   have hscalar : 0 < F.S.scalar t y := by

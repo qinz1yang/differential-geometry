@@ -8,11 +8,11 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,4 +41,4 @@ theorem ballVolume_firstVolumeScale_eq_of_pos (g : SmoothRiemannianMetric I M) (
   rw [← ENNReal.ofReal_toReal (ballVolume_ne_top g p (firstVolumeScale g p w)),
     le_antisymm hle hge]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Volume

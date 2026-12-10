@@ -17,20 +17,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open scoped InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
@@ -129,8 +128,8 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
   have hii : i ∈ ball i (20 * Δ * ρ i) := mem_ball_self (by have := hρ i; positivity)
   obtain ⟨h1, h2, -⟩ := zero_meeting_radius_and_scale_bounds P hΛ hΔ hLΛ he hT
     (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
-    @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
+    @DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s ν (P.edgeB.strong i hi) hb6 hs hν1
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn hi
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Y)) (WithLp 2 (E1 × Y))
@@ -145,7 +144,7 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
     have : dist x i < 600 * Δ * ρ i := hx
     rw [hH]
     linarith only [this]
-  have hui := DifferentialGeometry.MetricGeometry.KleinerLottApprox.abs_fst_le_of_rescale hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
+  have hui := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.abs_fst_le_of_rescale hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
       ψ x).fst = realFinOneIso (edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x) := by
@@ -327,7 +326,7 @@ theorem zero_edge_saturation_of_meeting_ball
   have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
   have h400 : |400 * Δ * a₀| = 400 * Δ := by
     rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Bi
+  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_offset_lift X Bi
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a₀) (by
       change |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]

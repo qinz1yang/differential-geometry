@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 open Set Filter TopologicalSpace
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -32,9 +32,9 @@ def ofLE (Φ : PartialDiffeomorph I J M N n) (h : m ≤ n) :
 theorem ofLE_toPartialEquiv (Φ : PartialDiffeomorph I J M N n) (h : m ≤ n) :
     (ofLE Φ h).toPartialEquiv = Φ.toPartialEquiv := rfl
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,6 +58,6 @@ theorem isLocalDiffeomorph_codRestrict (O : Opens N) {f : M → N}
   have hev : (hΘ.localInverse ∘ f) =ᶠ[𝓝 x] (fun y => (⟨f y, hO y⟩ : O)) := by
     filter_upwards [hsrc] with y hy
     exact Subtype.ext (hΘ.localInverse_right_inv hy)
-  exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev.symm hcomp
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev.symm hcomp
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

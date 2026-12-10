@@ -103,7 +103,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Calculus.Compactness.Interval
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -237,6 +237,6 @@ theorem exists_continuous_Icc_extension_of_ae_tendsto_of_endpoint_tendsto
   rw [Set.IccExtend_of_mem hab.le g ⟨hab.le, le_rfl⟩] at hright
   exact tendsto_nhds_unique hright hb
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Calculus.Compactness.Interval
 
 end

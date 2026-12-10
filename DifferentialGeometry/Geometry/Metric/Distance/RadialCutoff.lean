@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 open Set Filter _root_.Bundle
 open Geometry.Operator
@@ -85,7 +85,7 @@ theorem gradient_radialDistanceCutoff_norm_le_of_metric_le
     Real.sqrt (h.inner x (gradientFun h (radialDistanceCutoff g p R) x)
       (gradientFun h (radialDistanceCutoff g p R) x)) ≤ 1 / R := by
   let L : ℝ≥0 := ⟨1 / R, by positivity⟩
-  apply grad_norm_le_lip_all (L := L) h
+  apply Operator.Gradient.grad_norm_le_lip_all (L := L) h
   intro y z
   have hb := (edist_radialDistanceCutoff_le g p hR y z).trans
     (mul_le_mul_right (edistOf_mono g h hgh y z) (ENNReal.ofReal (1 / R)))
@@ -94,8 +94,8 @@ theorem gradient_radialDistanceCutoff_norm_le_of_metric_le
     exact ENNReal.ofReal_coe_nnreal
   rwa [hL] at hb
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzWith_radialDistanceCutoff
     [RegularSpace M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R) :
@@ -130,13 +130,13 @@ theorem tendsto_radialDistanceCutoff
     (tendsto_const_nhds.max hbase : Tendsto
       (fun i => max (0 : ℝ) (1 - (riemannianEDistOf g p x).toReal / R i)) l (𝓝 (max 0 1)))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -146,8 +146,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuous_radialDistanceCutoff
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r) :
     Continuous (radialDistanceCutoff g p r) := by
@@ -157,4 +157,4 @@ theorem continuous_radialDistanceCutoff
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   exact (lipschitzWith_radialDistanceCutoff g p hr).continuous
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance

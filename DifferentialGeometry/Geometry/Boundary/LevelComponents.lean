@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
+open DifferentialGeometry.Geometry.Boundary.Metric
+
 @[expose] public section
 
 noncomputable section
@@ -13,7 +15,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,7 +46,7 @@ def boundaryLevel (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u
     TopologicalSpace.Opens (BoundaryManifold I M) :=
   ⟨{x | u x.1 = a}, (isClopen_boundary_level_of_two_values hab hu hboundary).isOpen⟩
 
-variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem contMDiff_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b) :

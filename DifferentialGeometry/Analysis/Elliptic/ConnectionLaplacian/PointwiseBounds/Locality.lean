@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -48,7 +48,7 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff
     exact covApply_mdifferentiableAt
       (F := TensorRSModel r s ℝ E)
       (V := fun w : M => TensorRSSpace r s I w)
-      (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g))
       (smoothOrthoFrame_smooth (I := I) g b i) hT_smooth
 

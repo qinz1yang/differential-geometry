@@ -16,7 +16,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 private theorem isAlgCurvForm_linearMap_pullback
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -86,7 +86,7 @@ private theorem metricRm04_horizontal_pos_of_small_metric_derivatives
   have hRm : metricRm04StandardAt G x u v v u = 2 := by
     have hstd : metricRm04StandardAt G x u v v u =
         G.inner x u (riemannOp (leviCivitaConnection G) x u v v) :=
-      metricRm04StandardAt_eq_inner_riemannOp G x u v v u
+      Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp G x u v v u
     rw [hstd, hr]
     exact hu
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x

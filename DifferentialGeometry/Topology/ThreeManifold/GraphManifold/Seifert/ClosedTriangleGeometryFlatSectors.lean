@@ -125,13 +125,12 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 
 open DifferentialGeometry.Geometry.Euclidean
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
@@ -158,10 +157,10 @@ theorem arg_of_wedge {w : ℂ} {a : ℝ} (h : w ∈ wedgeSet a) :
     w ≠ 0 ∧ -a < arg w ∧ arg w < a :=
   ⟨h.1, (abs_lt.mp h.2).1, (abs_lt.mp h.2).2⟩
 
-theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re := by
-  rw [(f_of_mem_discOne D hd).2, Geometry.Euclidean.EuclidShape.apexOne]
+theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discOne D) : 1 ≤ (D.f z).re := by
+  rw [(ClosedTriangleGeometryFlatDiscs.f_of_mem_discOne D hd).2, Geometry.Euclidean.EuclidShape.apexOne]
   have hn : ‖σ.rotOne z‖ ≤ 1 / 2 := by
-    rw [EuclidShape.norm_rotOne]; exact (le_of_lt hd).trans (radOne_le_half D)
+    rw [EuclidShape.norm_rotOne]; exact (le_of_lt hd).trans (ClosedTriangleGeometryFlatDiscs.radOne_le_half D)
   have hp : ‖σ.rotOne z ^ σ.p₁ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have : ‖σ.rotOne z‖ ^ σ.p₁ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
@@ -172,10 +171,10 @@ theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re 
   norm_num
   linarith only [this.1]
 
-theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D) : (D.f z).re ≤ -1 := by
-  rw [(f_of_mem_discTwo D hd).2, Geometry.Euclidean.EuclidShape.apexTwo]
+theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discTwo D) : (D.f z).re ≤ -1 := by
+  rw [(ClosedTriangleGeometryFlatDiscs.f_of_mem_discTwo D hd).2, Geometry.Euclidean.EuclidShape.apexTwo]
   have hn : ‖σ.rotTwo z‖ ≤ 1 / 2 := by
-    rw [EuclidShape.norm_rotTwo]; exact (le_of_lt hd).trans (radTwo_le_half D)
+    rw [EuclidShape.norm_rotTwo]; exact (le_of_lt hd).trans (ClosedTriangleGeometryFlatDiscs.radTwo_le_half D)
   have hp : ‖σ.rotTwo z ^ σ.p₂ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have : ‖σ.rotTwo z‖ ^ σ.p₂ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
@@ -186,19 +185,19 @@ theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D) : (D.f z).re ≤ -1
   norm_num
   linarith only [this.2]
 
-theorem norm_f_of_mem_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : z ≠ 0) :
+theorem norm_f_of_mem_discThree {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discThree D) (h0 : z ≠ 0) :
     3 ≤ ‖D.f z‖ := by
-  rw [(f_of_mem_discThree D hd h0).2, compactOuterGerm, norm_neg, norm_mul, Complex.norm_real,
+  rw [(ClosedTriangleGeometryFlatDiscs.f_of_mem_discThree D hd h0).2, compactOuterGerm, norm_neg, norm_mul, Complex.norm_real,
     norm_pow, norm_div, Complex.norm_conj, Complex.norm_real, norm_norm,
     div_self (norm_ne_zero_iff.mpr h0), one_pow, mul_one]
   have hn : ‖z‖ ^ σ.p₃ ≤ 1 :=
-    pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith only [radThree_le_half D]))
+    pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith only [ClosedTriangleGeometryFlatDiscs.radThree_le_half D]))
   rw [Real.norm_of_nonneg (by linarith only [hn])]
   linarith only [hn]
 
-theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
+theorem sector_one {z : ℂ} (hm : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D) (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discOne D) :
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
-  have hnd : ¬ radOne D < ‖σ.rotOne z‖ := by rw [EuclidShape.norm_rotOne]; exact not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ := by rw [EuclidShape.norm_rotOne]; exact not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₁_pos
   rcases hm with ((h | h) | h) | h
   · have h1 : 0 < (σ.rotOne z).im := by rw [← σ.wallSide_one_eq_im_rotOne]; exact h 1
@@ -220,9 +219,9 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
     · obtain ⟨hne, a, b⟩ := arg_of_rot_wedge σ.θ₁_pos σ.θ₁_le h'
       exact ⟨hne, by linarith only [a, hθ], b⟩
 
-theorem sector_two {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discTwo D) :
+theorem sector_two {z : ℂ} (hm : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D) (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discTwo D) :
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
-  have hnd : ¬ radTwo D < ‖σ.rotTwo z‖ := by rw [EuclidShape.norm_rotTwo]; exact not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ := by rw [EuclidShape.norm_rotTwo]; exact not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₂_pos
   rcases hm with ((h | h) | h) | h
   · have h1 : 0 < (σ.rotTwo z).im := h 2
@@ -244,9 +243,9 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discTwo D) :
     · obtain ⟨hne, a, b⟩ := arg_of_wedge h'
       exact ⟨hne, a, by linarith only [b, hθ]⟩
 
-theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
+theorem sector_three {z : ℂ} (hm : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D) (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discThree D) :
     z ≠ 0 ∧ -(σ.θ₃ / 2) < arg z ∧ arg z < 3 * σ.θ₃ / 2 := by
-  have hnd : ¬ radThree D < ‖z‖ := not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ ClosedTriangleGeometryFlatDiscs.radThree D < ‖z‖ := not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₃_pos
   rcases hm with ((h | h) | h) | h
   · have h1 : 0 < z.im := h 0
@@ -269,12 +268,12 @@ theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
       intro h0
       have := h.2.1
       rw [h0, Geometry.Euclidean.EuclidShape.wallSide_zero_zero] at this
-      linarith only [this, kap_pos D]
+      linarith only [this, ClosedTriangleGeometryFlatDiscs.kap_pos D]
     have h3 := norm_f_of_mem_discThree D hd h0
     have h4 := h.2.2.2.2.2.2.2.1
     rw [normSq_eq_norm_sq] at h4
     nlinarith only [h3, h4, norm_nonneg (D.f z)]
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors

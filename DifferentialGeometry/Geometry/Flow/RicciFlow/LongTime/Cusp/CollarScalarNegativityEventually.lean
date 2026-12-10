@@ -14,7 +14,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -68,7 +68,7 @@ theorem sqrt_ricciSharp_restrictOpen_le_of_constSec {g : SmoothRiemannianMetric 
 
 end ConstantCurvature
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem PersistentHyperbolicCores.metricDerivNorm_ball_le
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ) (ht : cores.start ≤ t)
@@ -171,7 +171,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem PersistentHyperbolicCores.eventually_scalar_neg_on_collar
     (cores : PersistentHyperbolicCores F K) :
@@ -186,7 +186,7 @@ end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.eventually_scalar_neg_on_collar

@@ -77,7 +77,7 @@ theorem exists_marked_filling_longitude_family
   have hC := hg.isCombinatorialSolidTorus hB (by simp)
   have hRS := hRT.trans
     ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
-  have hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
+  have hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
     rw [← hPg₀]
     exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1
   have hlong (z : EuclideanSpace ℝ (Fin 3)) (hz : z ∈ Q') :=

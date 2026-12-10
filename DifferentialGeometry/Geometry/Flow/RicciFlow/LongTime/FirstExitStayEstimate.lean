@@ -13,7 +13,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +32,7 @@ theorem exists_heq_stage (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon
 
 theorem transport_at_stage (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {τ : Icc (0 : ℝ) H.horizon} (haτ : aSeed ≤ τ) (hτT : τ ≤ Tn) {k : Fin (H.eventCount + 1)}
     (hk : H.activeStage τ = k) {s : ℝ} (hs : (τ : ℝ) = s) (w : (H.stageAt τ).Carrier)
@@ -59,11 +60,11 @@ theorem hstopE_body_of_firstExit :
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (_ : 0 ≤ a₀)
     (_ : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (H.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (_ : 0 < R)
     (_ : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -85,13 +86,13 @@ theorem hstopE_body_of_firstExit :
     (_ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (_ : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / 2 / Real.sqrt R)
     (_ : ρb / Real.sqrt R + 8 / ℓ * (T / R) < L / 2 / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (aSeed : ℝ))
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (aSeed : ℝ))
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
     (_ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (_ : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (_ : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
     (_ : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b, (aSeed : ℝ) < H.time e.succ →
       2 * max (3 / r ^ 2) (2 * (Qb * R)) < ((records e he).static b).neck.scale)
@@ -111,7 +112,7 @@ theorem hstopE_body_of_firstExit :
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
           z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
-      ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
+      ∀ (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ tt),
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (seedTrace.point (H.activeStage v) (H.activeStage_mono (haS'.trans hav))
@@ -121,14 +122,14 @@ theorem hstopE_body_of_firstExit :
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.Dist.exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ ρb hC2 H Tn aSeed σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hsT has y R L hR hgood hQb hstep hT hTL hL hRa haσ hRy hℓ hKℓ hℓr hKr hKC hℓρ hρL
     hnum q T₀ hT₀ records hOld hcan hDm hacc hm hscale hfin i hσi p' q' hyq hcross hball
   have hnc : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
-      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
+      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
         w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
     intro e he w hw
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
@@ -137,10 +138,10 @@ theorem hstopE_body_of_firstExit :
   have hprot : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
       ∀ b, w ∉ ((records e he).static b).window ''
-        {x : standardCapWindow q.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} := by
+        {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
     intro e he w hw b hmem
     obtain ⟨x, hx, hzx⟩ := hmem
-    have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
+    have hx' : ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 := hx
     exact hnc e he w hw ⟨b, x, hzx.symm, hx'.trans_lt hDm⟩
   have hσact : H.activeStage σ = i.succ := by
     exact le_antisymm
@@ -279,4 +280,4 @@ theorem hstopE_body_of_firstExit :
     v hav hvt
   exact hres.trans ((add_le_add hdy le_rfl).trans (le_of_eq (hsum _)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

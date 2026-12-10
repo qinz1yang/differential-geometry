@@ -19,22 +19,17 @@ import all Mathlib.Topology.Metrizable.Basic
 public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-open DifferentialGeometry.Integral.L2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -51,7 +46,7 @@ theorem scalarPot_dyn_fin
       (fun p : M × Real => (zeta p.2 : M → Real) p.1)
       ((Set.univ : Set M) ×ˢ S))
     (m k : ℕ)
-    (U : Real → TensorHs (I := I) (M := M) q 0 0 (m : Real))
+    (U : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real))
     (hU : ContDiffOn Real k U S) :
     ContDiffOn Real k
       (fun t => scalarPotHs (I := I) (M := M) q (zeta t) m (U t)) S := by
@@ -69,7 +64,7 @@ theorem scalarPot_dyn_cd
       (fun p : M × Real => (zeta p.2 : M → Real) p.1)
       ((Set.univ : Set M) ×ˢ S))
     (m : ℕ)
-    (U : Real → TensorHs (I := I) (M := M) q 0 0 (m : Real))
+    (U : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (m : Real))
     (hU : ContDiffOn Real ∞ U S) :
     ContDiffOn Real ∞
       (fun t => scalarPotHs (I := I) (M := M) q (zeta t) m (U t)) S := by

@@ -5,27 +5,28 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Iterate
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.CalculusGeometry
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Connection
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {D : RealTimeInterval} {a b s u : ℝ}
+    [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-namespace CurveMap
+
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem Field.smoothOn_iteratedDs
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) (m : ℕ) :
@@ -45,7 +46,7 @@ theorem Ds_contMDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => (⟨c.lift x t, c.Ds g V x t⟩ : TangentBundle I M)) := by
   have hs := (c.speed_contDiff g J hc hi t ht).inv (fun x => (c.speed_pos g hi x t ht).ne')
-  exact hs.contMDiff.smul_bundle (contMDiff_covDerivAlong (g t) hV (m := ⊤) (by simp))
+  exact hs.contMDiff.smul_bundle (Connection.ParallelTransport.contMDiff_covDerivAlong (g t) hV (m := ⊤) (by simp))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem iteratedDs_contMDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -167,5 +168,5 @@ theorem iteratedDs_unitTangent_succ (c : CurveMap M)
     c.iteratedDs g (m + 1) (c.unitTangent g) = c.iteratedDs g m (c.curvatureVector g) := by
   simp only [CurveMap.iteratedDs, Function.iterate_succ_apply, CurveMap.curvatureVector]
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

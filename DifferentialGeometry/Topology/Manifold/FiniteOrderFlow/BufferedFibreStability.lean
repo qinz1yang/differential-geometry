@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -69,4 +69,4 @@ theorem exists_smooth_isotopy_fibre
       isOpen_univ (fun _ _ _ _ => mem_univ _)
   exact ⟨Φ, hΦ, h0, ⟨K, hK, hoff⟩, himg, himgb, h1, h1b⟩
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

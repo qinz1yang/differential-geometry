@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
@@ -20,7 +20,7 @@ universe u
 theorem exists_blockTower_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (cMax : ℝ) (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (X₀ : BlockState pBase C P g 0),
       Inv Cdist cMax Dstar εReserve X₀ ∧ X₀.history = RetainedCoreHistory.atZero P g ∧
       X₀.radius ≤ 1 ∧
@@ -35,7 +35,7 @@ theorem exists_blockTower_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
   exact ⟨pBase, X₀, hX₀, hhist, hrad,
     exists_chain_of_blockSteps hstep X₀ hX₀ hhist hrad⟩
 
-theorem a12_of_astra_blockSteps (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12_of_astra_blockSteps (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (cMax : ℝ) (hcMax : 0 < cMax)
     (hS8 : ∀ (Cdist : ℝ≥0) (C : ClosedBirthConstants) (pBase : CutoffParameters)

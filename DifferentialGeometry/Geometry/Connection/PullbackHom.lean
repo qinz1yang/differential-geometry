@@ -10,7 +10,7 @@ noncomputable section
 open Bundle CovariantDerivative
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -39,7 +39,7 @@ theorem homBundleCovariantDerivativeGen_pullbackFiberwiseLinearEquiv
       (fun x => (⟨x, (φ x).toContinuousLinearMap⟩ : TotalSpace (F₁ →L[ℝ] F₂)
         (fun x => V₁ x →L[ℝ] V₂ x))))
     (cov : CovariantDerivative I F₂ V₂) :
-    homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
+    HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
       (pullbackFiberwiseLinearEquiv (fun x => (φ x).toLinearEquiv) hφ.clm_bundle_map cov)
       cov (fun x => (φ x).toContinuousLinearMap) = 0 := by
   funext x
@@ -49,7 +49,7 @@ theorem homBundleCovariantDerivativeGen_pullbackFiberwiseLinearEquiv
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := F₁)
     (V := V₁) (n := (⊤ : ℕ∞)) x w
   rw [← hX, ← hY]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₂ V₂
+  rw [HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₂ V₂
     _ cov _ ((hφ x).mdifferentiableAt (by simp)) X.mdifferentiableAt Y.mdifferentiableAt]
   have hp := CovariantDerivative.map_pullbackFiberwiseLinearEquiv_apply
     (fun x => (φ x).toLinearEquiv) hφ.clm_bundle_map cov (fun y => Y y) x (X x)
@@ -72,12 +72,12 @@ theorem map_homBundleCovariantDerivativeGen_conjugate
         (fun y => V₂ y →L[ℝ] V₂ y))) x)
     (v : TangentSpace I x) :
     (φ x).toContinuousLinearMap.comp
-      (homBundleCovariantDerivativeGen I M F₁ V₁ F₁ V₁
+      (HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₁ V₁
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov)
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov)
         (fun y => (φ y).symm.toContinuousLinearMap.comp
           ((A y).comp (φ y).toContinuousLinearMap)) x v) =
-      (homBundleCovariantDerivativeGen I M F₂ V₂ F₂ V₂ cov cov A x v).comp
+      (HomBundle.General.homBundleCovariantDerivativeGen I M F₂ V₂ F₂ V₂ cov cov A x v).comp
         (φ x).toContinuousLinearMap := by
   let _ : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
   let D := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov
@@ -91,23 +91,23 @@ theorem map_homBundleCovariantDerivativeGen_conjugate
   have hφx := (hφ x).mdifferentiableAt (by simp)
   have hBx := ((hφinv x).mdifferentiableAt (by simp)).clm_bundle_comp
     (hA.clm_bundle_comp hφx)
-  have hp : homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
+  have hp : HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
       D cov (fun y => (φ y).toContinuousLinearMap) = 0 :=
     homBundleCovariantDerivativeGen_pullbackFiberwiseLinearEquiv φ hφ cov
-  have hl := homBundleCovariantDerivativeGen_comp D D cov hBx hφx v
-  have hr := homBundleCovariantDerivativeGen_comp D cov cov hφx hA v
+  have hl := HomBundle.homBundleCovariantDerivativeGen_comp D D cov hBx hφx v
+  have hr := HomBundle.homBundleCovariantDerivativeGen_comp D cov cov hφx hA v
   have heq : (fun y => (φ y).toContinuousLinearMap.comp (B y)) =
       (fun y => (A y).comp (φ y).toContinuousLinearMap) := by
     funext y
     ext w
     simp [B]
   change (φ x).toContinuousLinearMap.comp
-      (homBundleCovariantDerivativeGen I M F₁ V₁ F₁ V₁ D D B x v) = _
-  change homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂ D cov
+      (HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₁ V₁ D D B x v) = _
+  change HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂ D cov
     (fun y => (φ y).toContinuousLinearMap.comp (B y)) x v = _ at hl
   rw [hp] at hl hr
   simp only [Pi.zero_apply, zero_apply, ContinuousLinearMap.zero_comp, zero_add,
     ContinuousLinearMap.comp_zero, add_zero] at hl hr
   rw [← hl, heq, hr]
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection

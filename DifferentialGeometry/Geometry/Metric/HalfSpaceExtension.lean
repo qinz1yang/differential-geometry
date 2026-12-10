@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Bundle DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Tensor
+open DifferentialGeometry.Geometry.TensorField.BilinearForm
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
 

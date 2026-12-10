@@ -12,20 +12,20 @@ import all DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 @[expose] public section
 
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Manifold
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -180,11 +180,11 @@ private theorem compact_tensor_fiber_norm_bounds
     (hbase : ∀ y ∈ K, b y ∈ e.baseSet) (hb : ContinuousOn b K) :
     ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y (hy : y ∈ K), ∀ A : Tensor0SSpace s I (b y),
       m * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ ≤
-          tensor0SFiberNorm g (b y) s A ∧
-        tensor0SFiberNorm g (b y) s A ≤
+          TensorInner.FiberMetric.tensor0SFiberNorm g (b y) s A ∧
+        TensorInner.FiberMetric.tensor0SFiberNorm g (b y) s A ≤
           C * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ := by
   let f : X × Tensor0SModel s ℝ E → ℝ := fun z =>
-    tensor0SFiberNorm g (b z.1) s (e.symm (b z.1) z.2)
+    TensorInner.FiberMetric.tensor0SFiberNorm g (b z.1) s (e.symm (b z.1) z.2)
   have hmap : ContinuousOn (fun z : X × Tensor0SModel s ℝ E =>
       (TotalSpace.mk' (Tensor0SModel s ℝ E) (b z.1) (e.symm (b z.1) z.2) :
         TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p)))
@@ -195,7 +195,7 @@ private theorem compact_tensor_fiber_norm_bounds
     exact e.continuousOn_symm.comp h1 (fun z hz => ⟨hbase z.1 hz.1, mem_univ _⟩)
   have hf_aux :=
     Real.continuous_sqrt.comp_continuousOn
-      ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
+      ((TensorInner.FiberMetric.normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
   have hf : ContinuousOn f (K ×ˢ univ) := hf_aux
   have hsy : ∀ (p : M) (hp : p ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
       e.symm p v = (e.continuousLinearEquivAt ℝ p hp).symm v := by
@@ -210,9 +210,9 @@ private theorem compact_tensor_fiber_norm_bounds
       have h1 := congrArg (e.continuousLinearEquivAt ℝ _ (hbase z.1 hz.1)) h0
       rw [ContinuousLinearEquiv.apply_symm_apply, map_zero] at h1
       exact hz2 h1
-    have h0 := normSq0S_nonneg g (b z.1) s (e.symm (b z.1) z.2)
-    have h1 : normSq0S g (b z.1) s (e.symm (b z.1) z.2) ≠ 0 :=
-      fun h => hne ((normSq0S_eq_zero_iff g _ s _).1 h)
+    have h0 := TensorInner.FiberMetric.normSq0S_nonneg g (b z.1) s (e.symm (b z.1) z.2)
+    have h1 : TensorInner.FiberMetric.normSq0S g (b z.1) s (e.symm (b z.1) z.2) ≠ 0 :=
+      fun h => hne ((TensorInner.FiberMetric.normSq0S_eq_zero_iff g _ s _).1 h)
     exact Real.sqrt_pos.2 (lt_of_le_of_ne h0 (Ne.symm h1))
   have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
       f (y, t • v) = |t| * f (y, v) := by
@@ -233,8 +233,8 @@ private theorem chartFiberNorm_equiv (g : SmoothRiemannianMetric I M) (c : M) {K
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
     ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
       m * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ ≤
-          tensor0SFiberNorm g ((extChartAt I c).symm y) s A ∧
-        tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
+          TensorInner.FiberMetric.tensor0SFiberNorm g ((extChartAt I c).symm y) s A ∧
+        TensorInner.FiberMetric.tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
           C * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ := by
   let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) c
   have hbase : ∀ y ∈ (extChartAt I c).target, (extChartAt I c).symm y ∈ e.baseSet := by
@@ -252,7 +252,7 @@ omit [I.Boundaryless] in
 private theorem chartCovNormRevLow (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
-      tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
+      TensorInner.FiberMetric.tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
         C * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ := by
   obtain ⟨m, C, -, hC, h⟩ := chartFiberNorm_equiv g c hK hKt s
   exact ⟨C, hC, fun y hy A => (h y hy A).2⟩
@@ -264,7 +264,7 @@ private theorem chartCovRevLow [T2Space M] (g : SmoothRiemannianMetric I M) (c :
       ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
           (fun q => Tensor0SSpace s I q))) W →
-      ∀ y ∈ K, tensor0SFiberNorm g ((extChartAt I c).symm y) (s + j)
+      ∀ y ∈ K, TensorInner.FiberMetric.tensor0SFiberNorm g ((extChartAt I c).symm y) (s + j)
           (iteratedMetricCovariantDerivative g s T j ((extChartAt I c).symm y)) ≤
         C * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart s c T) y‖ := by
   obtain ⟨CA, hCA, hA⟩ := Metric.chartCovModelRevUnif g c hK hKt s j
@@ -383,7 +383,7 @@ theorem exists_ck_err_lt_of_ck_close [T2Space M]
       ∀ (F : M → M) (O : Set M), IsOpen O → D ⊆ O →
         ContMDiffOn I I ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
         ∀ j : ℕ, j ≤ k → ∀ q ∈ D,
-          tensor0SFiberNorm g q (2 + j)
+          TensorInner.FiberMetric.tensor0SFiberNorm g q (2 + j)
             (iteratedMetricCovariantDerivative g 2
               (localPullMetricErrorSection g F) j q) ≤ ε := by
   intro ε hε
@@ -475,7 +475,7 @@ theorem exists_ck_err_lt_of_ck_close [T2Space M]
             (hmod l (by rw [Finset.mem_range] at hl; omega)).trans
               (mul_le_mul_of_nonneg_left hsum (hCm i))
       _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
-  have h2 : tensor0SFiberNorm g q (2 + j)
+  have h2 : TensorInner.FiberMetric.tensor0SFiberNorm g q (2 + j)
       (iteratedMetricCovariantDerivative g 2 (localPullMetricErrorSection g F) j q) ≤ τ i j * δ := by
     have hcov := (hr i j) O hO (fun y hy => hDO hy.2) (localPullMetricErrorSection g F) hAerr
       (extChartAt I (A.ctr i) q) hxK
@@ -492,4 +492,4 @@ theorem exists_ck_err_lt_of_ck_close [T2Space M]
         mul_le_mul (hτQ i j hj) (min_le_left _ _) hδ0.le hQ0.le
     _ = ε := mul_div_cancel₀ ε (ne_of_gt hQ0)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Pullback

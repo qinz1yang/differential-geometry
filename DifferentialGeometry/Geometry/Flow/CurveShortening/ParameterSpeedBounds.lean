@@ -61,36 +61,33 @@ public section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
-variable [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+variable [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b T : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b T : ℝ}
 
-namespace CurveMap
+
 
 omit [SigmaCompactSpace M] in
-theorem contDiff_q_slice (G : SolutionFamily (I := I) (M := M)) (c : CurveMap M)
+theorem contDiff_q_slice (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (c : CurveMap M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     {t : ℝ} (ht : t ∈ J) : ContDiff ℝ ∞ (fun x => c.q G x t) := by
   have hT := c.unitTangent_contMDiff G.metric J hc hi t ht
@@ -100,15 +97,15 @@ theorem contDiff_q_slice (G : SolutionFamily (I := I) (M := M)) (c : CurveMap M)
     (contDiffWithinAt_univ.mp (c.contDiffWithinAt_ricciTangent_slice (G.metric t) J hc
       (c.unitTangent G.metric) (c.unitTangent G.metric) x t ht hT hT))
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

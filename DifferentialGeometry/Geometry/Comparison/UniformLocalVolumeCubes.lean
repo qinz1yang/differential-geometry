@@ -14,9 +14,9 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
-theorem PairedAngleComparison.cube_subset_distanceCoordinates_image_three
+theorem cube_subset_distanceCoordinates_image_three
     {X : Type*} [MetricSpace X]
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
@@ -79,7 +79,7 @@ theorem PairedAngleComparison.cube_subset_distanceCoordinates_image_three
       exact congrArg (fun v : PiLp 1 (fun _ : Fin 3 => ℝ) => v j) hfz
   · simpa using lipschitzWith_distanceCoordinates_two a
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 end
 
@@ -90,10 +90,9 @@ noncomputable section
 open Set Metric Filter Real
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 def localVolumeCubeRadius (a₀ A r : ℝ) : ℝ :=
   min 1 (min ((a₀ / 2) / 2)
@@ -142,4 +141,4 @@ theorem exists_uniform_local_volume_cubes
     hr hc (Subset.refl _) hb
   exact ⟨y, c, d, hy, hcn, hanc, hbuf, hp, hc, hb, hcube, hlip⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

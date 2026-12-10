@@ -204,8 +204,8 @@ private def affinePolarDiffeomorph (a b : ℝ) (hab : a < b) :
 private def stereographicRadialPartial (P : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (a b : ℝ) (hab : a < b) :
     PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ :=
   ((affinePolarDiffeomorph a b hab).toPartialDiffeomorph.trans
-    (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2))).trans
-      (SphereUnitFilling.sphereChartPartial P)
+    (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2))).trans
+      (ThreeManifold.ConnectedSum.SphereUnitFilling.sphereChartPartial P)
 
 private theorem stereographicRadialPartial_apply (P : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (a b : ℝ) (hab : a < b)
     (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :

@@ -10,7 +10,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -60,4 +60,4 @@ theorem affineFree_orderSix_normalizerHolonomy_isCyclic (G : Subgroup (E3 ≃ᵃ
     exact inverseNormalizer_square γ.val.linearIsometryEquiv g.val.linearIsometryEquiv (hc γ)
   exact affineFree_orderThree_normalizerHolonomy_isCyclic G b hb hfree hpos (g ^ 2) hp' hn' hs
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

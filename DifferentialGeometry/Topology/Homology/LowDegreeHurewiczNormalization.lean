@@ -116,7 +116,6 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 variable {M : Type u} [TopologicalSpace M] [SimplyConnectedSpace M]
 

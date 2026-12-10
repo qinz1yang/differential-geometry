@@ -10,15 +10,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
 
 abbrev carrierW : CompactCarrier.{0} := annulusCircleCarrier.{0}
 
-abbrev portsE : BoundaryTori carrierW 2 := productBoundaryTori.{0} 2 (Or.inl rfl)
+abbrev portsE : Geometrization.GraphPresentation.BoundaryTori carrierW 2 := productBoundaryTori.{0} 2 (Or.inl rfl)
 
 local instance carrierChartsCusps :
     ChartedSpace (EuclideanHalfSpace 3) carrierW.Carrier := by
@@ -90,7 +90,7 @@ theorem carrier_regular_of_ambient {F : PlaneLift.{0} × Circle → ℝ}
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : carrierW.Carrier => F y.val) x ≠ 0 := by
   have hval := (productAtlas.{0} 2).mfderiv_subtypeVal_bijective x
   have hchain := mfderiv_comp x (hF.mdifferentiableAt (by simp))
-    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort.contMDiff_carrierVal.mdifferentiableAt (by simp))
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand.contMDiff_carrierVal.mdifferentiableAt (by simp))
   intro hzero
   have hz : mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ)
       (F ∘ (Subtype.val : carrierW.Carrier → PlaneLift.{0} × Circle)) x = 0 := hzero
@@ -109,7 +109,7 @@ def carrierRadialFn (c σ : ℝ) (x : carrierW.Carrier) : ℝ := c + σ * rad x 
 
 theorem contMDiff_carrierRadialFn (c σ : ℝ) :
     ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ (carrierRadialFn c σ) :=
-  (contMDiff_radialFn c σ).comp DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort.contMDiff_carrierVal
+  (contMDiff_radialFn c σ).comp DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand.contMDiff_carrierVal
 
 theorem carrierRadialFn_regular {c σ : ℝ} (hσ : σ ≠ 0) (x : carrierW.Carrier) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (carrierRadialFn c σ) x ≠ 0 :=
@@ -153,7 +153,7 @@ theorem closure_portsE_target_one :
 
 def cuspInternalRadius (b : Fin 2) : ℝ := if b.val = 0 then 2 else 1
 
-def cuspRadii (b : Fin 2) : BandRadii where
+def cuspRadii (b : Fin 2) : ExternalPortBand.BandRadii where
   r0 := planarRadius b
   r1 := cuspInternalRadius b
   twist := b
@@ -163,11 +163,11 @@ def cuspRadii (b : Fin 2) : BandRadii where
   r1_le := by unfold cuspInternalRadius; split_ifs <;> norm_num
   ne := by unfold planarRadius cuspInternalRadius; split_ifs <;> norm_num
 
-def cuspPiece (b : Fin 2) : PieceEmbedding carrierW := bandPiece (cuspRadii b)
+def cuspPiece (b : Fin 2) : PieceEmbedding carrierW := ExternalPortBand.bandPiece (cuspRadii b)
 
 theorem range_cuspPiece_zero :
     range (cuspPiece 0).map = {x | 2 ≤ rad x} := by
-  rw [cuspPiece, range_bandPiece]
+  rw [cuspPiece, ExternalPortBand.range_bandPiece]
   ext x
   have hb := rad_bounds x
   change (rad x - planarRadius (0 : Fin 2)) * (rad x - cuspInternalRadius 0) ≤ 0 ↔ _
@@ -186,7 +186,7 @@ theorem range_cuspPiece_zero :
 
 theorem range_cuspPiece_one :
     range (cuspPiece 1).map = {x | rad x ≤ 1} := by
-  rw [cuspPiece, range_bandPiece]
+  rw [cuspPiece, ExternalPortBand.range_bandPiece]
   ext x
   have hb := rad_bounds x
   change (rad x - planarRadius (1 : Fin 2)) * (rad x - cuspInternalRadius 1) ≤ 0 ↔ _
@@ -205,9 +205,9 @@ theorem range_cuspPiece_one :
 
 theorem range_cuspInternal (b : Fin 2) :
     (range fun t => (cuspPiece b).map
-        (bandProduct (cuspRadii b) (t, GraphManifold.iccEnd true))) =
+        (ExternalPortBand.bandProduct (cuspRadii b) (t, GraphManifold.iccEnd true))) =
       {x | rad x = cuspInternalRadius b} :=
-  range_bandEnd_map (cuspRadii b) true
+  ExternalPortBand.range_bandEnd_map (cuspRadii b) true
 
 def cuspFn (b : Fin 2) : carrierW.Carrier → ℝ :=
   carrierRadialFn (-(planarSign b * cuspInternalRadius b ^ 2)) (planarSign b)
@@ -290,13 +290,13 @@ theorem cusp_near_eq (b : Fin 2) :
       exact ⟨by nlinarith, h1⟩
 
 theorem cusp_external_end (b : Fin 2) (t : Torus) :
-    (cuspPiece b).map (bandProduct (cuspRadii b) (t, GraphManifold.iccEnd false)) =
+    (cuspPiece b).map (ExternalPortBand.bandProduct (cuspRadii b) (t, GraphManifold.iccEnd false)) =
       portsE.torusMap b t := by
   apply Subtype.ext
   rw [portsE_torusMap_val, planarCircleMap_eq]
-  change ((ULift.up ((bandRadius (cuspRadii b) (GraphManifold.iccEnd false)) •
+  change ((ULift.up ((ExternalPortBand.bandRadius (cuspRadii b) (GraphManifold.iccEnd false)) •
     planarTwist b (t.1 : ℂ)), t.2) : PlaneLift.{0} × Circle) = _
-  rw [bandRadius_iccEnd]
+  rw [ExternalPortBand.bandRadius_iccEnd]
   rfl
 
 theorem cusp_collar_owned (b : Fin 2) :
@@ -317,7 +317,7 @@ theorem cusp_collar_owned (b : Fin 2) :
 theorem cusp_collar_closure_off (b : Fin 2) :
     Disjoint (closure (portsE.collar b).target)
       (range fun t => (cuspPiece b).map
-        (bandProduct (cuspRadii b) (t, GraphManifold.iccEnd true))) := by
+        (ExternalPortBand.bandProduct (cuspRadii b) (t, GraphManifold.iccEnd true))) := by
   rw [range_cuspInternal]
   fin_cases b
   · refine Set.disjoint_left.mpr fun x hx hx' => ?_
@@ -352,7 +352,7 @@ theorem cusp_disjoint :
 def extportCuspCores : CuspCores carrierW portsE where
   ports := productBoundary_eq.{0} 2 (Or.inl rfl)
   piece := cuspPiece
-  product b := bandProduct (cuspRadii b)
+  product b := ExternalPortBand.bandProduct (cuspRadii b)
   external_end := cusp_external_end
   collar_owned := cusp_collar_owned
   collar_closure_off := cusp_collar_closure_off
@@ -364,14 +364,14 @@ def extportCuspCores : CuspCores carrierW portsE where
   fn_regular b x _ _ := carrierRadialFn_regular (planarSign_ne_zero b) x
   internal_eq b := (range_cuspInternal b).trans (cusp_internal_eq b)
   near_eq := cusp_near_eq
-  internalModelFace b := bandModelFace (cuspRadii b) true
+  internalModelFace b := ExternalPortBand.bandModelFace (cuspRadii b) true
   internalModelFace_eq _ := rfl
-  externalModelFace b := bandModelFace (cuspRadii b) false
+  externalModelFace b := ExternalPortBand.bandModelFace (cuspRadii b) false
   externalModelFace_eq _ := rfl
-  modelFace_cases b F := (bandModelFace_cases (cuspRadii b) F).elim Or.inr Or.inl
+  modelFace_cases b F := (ExternalPortBand.bandModelFace_cases (cuspRadii b) F).elim Or.inr Or.inl
 
 theorem extportCuspCores_piece (b : Fin 2) :
     extportCuspCores.piece b = cuspPiece b :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps

@@ -43,7 +43,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -51,8 +51,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -220,13 +220,13 @@ open scoped Topology ContDiff Manifold NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Topology.VectorBundle
-open DifferentialGeometry.Topology.Morse DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Morse DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
   [instEF : FiniteDimensional ℝ E] [instEZ : NeZero (Module.finrank ℝ E)]
@@ -257,7 +257,7 @@ theorem exists_point_distance_discCore_at_every_scale
     (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
     (p : M) {C : Type*} [instC : MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ))
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hVB : ∀ x, g.inner x (V x) (V x) ≤ 4) {A : ℝ}
     (hVdir : ∀ x, A ≤ dist p x →
@@ -396,8 +396,8 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
     {C : Type*} [instC : MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ Rzero : ℝ,
       ∀ R : ℝ, ∀ hR : 0 < R, Rzero ≤ R →
-        Nonempty (@KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ))
-    {S : Set M} (hconv : IsTotallyConvex g S)
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ))
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex g S)
     (hB : relBoundary I S = ∅) (hScomp : IsCompact S)
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯) (ϕ : Flow ℝ M) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     (hIntegral : ∀ q, IsMIntegralCurve (fun t => ϕ t q) V)
@@ -447,9 +447,9 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
             let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
-              (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+              (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
             let _ :=
-              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT
+              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -461,7 +461,7 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
   obtain ⟨-, -, -, hdu⟩ :=
     normalFlow_radius_core_data g hEnorm hconv hB hScomp V ϕ hℓ hIntegral e he
   exact exists_point_distance_discCore_at_every_scale g hEnorm hsec p Hc hcone V hVB hVdir
-    e hℓ hdu (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S)
+    e hℓ hdu (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S)
 
 theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -469,8 +469,8 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
     {C : Type*} [instC : MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ Rzero : ℝ,
       ∀ R : ℝ, ∀ hR : 0 < R, Rzero ≤ R →
-        Nonempty (@KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ)) :
-    ∃ S : Set M, ∃ hconv : IsTotallyConvex g S, ∃ hB : relBoundary I S = ∅,
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox M C (m.rescale R⁻¹ (inv_pos.mpr hR)) instC p o τ)) :
+    ∃ S : Set M, ∃ hconv : SoulConvexCore.IsTotallyConvex g S, ∃ hB : relBoundary I S = ∅,
       S.Nonempty ∧ IsCompact S ∧
       ∃ V : Cₛ^∞⟮I; E, TangentSpace I⟯, ∃ ϕ : Flow ℝ M,
         ∃ ℓ : ℝ, 0 < ℓ ∧ ∃ A : ℝ, 0 < A ∧
@@ -522,9 +522,9 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
             let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
-              (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+              (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
             let _ :=
-              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT
+              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)

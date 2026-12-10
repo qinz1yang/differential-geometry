@@ -30,7 +30,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -250,8 +250,8 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     hδ0 hδ (fun v => DifferentialGeometry.metric_inner_self_nonneg e.cusp.metric q v)
     (fun v => e.one_sub_mul_le_pullback_inner hq v) nT hkey hnT
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {q : CuspHalfSpace}
     (hq : q ∈ cuspDomain)
@@ -306,8 +306,8 @@ private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
       _ = 3 * δ := by ring
   exact hw
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
     (hf2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f p)
     (P : (y : W.Carrier) → TangentSpace W.model y)
@@ -329,8 +329,8 @@ private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
   rw [hPv] at h
   rw [h, sub_sub_cancel]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
     {f : W.Carrier → ℝ} (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (t : Topology.Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
@@ -410,8 +410,8 @@ private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
     exact hderivΨ
   exact hiter
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {f : W.Carrier → ℝ}
     (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (t : Topology.Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)

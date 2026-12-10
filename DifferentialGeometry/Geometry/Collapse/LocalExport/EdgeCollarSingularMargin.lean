@@ -12,9 +12,9 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -125,7 +125,7 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
   have hfin : riemannianEDist I y z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm y z
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm y z
     hfin
   have hdlen : (riemannianEDist I y z).toReal = dist y z := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]

@@ -25,14 +25,14 @@ private theorem inner_cov_gradient_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     {f : N → ℝ} {x : M} (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (Φ x))
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
-    (Diffeomorph.pullbackMetricCross g Φ).inner x
-      (leviCivitaConnection (Diffeomorph.pullbackMetricCross g Φ)
-        (fun y => gradientFun (Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) y) x v) (X x) =
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x
+      (leviCivitaConnection (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)
+        (fun y => gradientFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) y) x v) (X x) =
       g.inner (Φ x) (leviCivitaConnection g (fun y => gradientFun g f y) (Φ x)
         (mfderiv I J Φ x v)) (mfderiv I J Φ x (X x)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
-  let h := Diffeomorph.pullbackMetricCross g Φ
+  let h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ
   let Y := pushFwdSectionCross Φ X
   have hcomp : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (f ∘ Φ) x :=
     hf.comp x (Φ.contMDiff.contMDiffAt.of_le (by decide))
@@ -78,10 +78,10 @@ omit [BoundarylessManifold I M] [T2Space N] [BoundarylessManifold J N] in
 theorem laplacian_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     {f : N → ℝ} {x : M} (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (Φ x)) :
-    laplacian (leviCivitaConnection (Diffeomorph.pullbackMetricCross g Φ))
-      (Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x =
+    laplacian (leviCivitaConnection (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x =
       laplacian (leviCivitaConnection g) g f (Φ x) := by
-  let h := Diffeomorph.pullbackMetricCross g Φ
+  let h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ
   let e := Φ.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0) x
   have he (v : TangentSpace I x) : e v = mfderiv I J Φ x v :=
     congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => L v)
@@ -95,7 +95,7 @@ theorem laplacian_pullbackCross
     obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := TangentSpace I) (n := (⊤ : ℕ∞)) x z
     rw [metricFlatEquiv_apply, metricFlatEquiv_apply, he, he, he,
-      ← Diffeomorph.pullbackMetricCross_inner]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     rw [← hX]
     exact inner_cov_gradient_pullbackCross g Φ hf X v
   let A := (leviCivitaConnection h (fun y => gradientFun h (f ∘ Φ) y) x).toLinearMap
@@ -123,15 +123,15 @@ theorem laplacian_eq_of_partialDiffeomorph_inner
   have hU : (U : Set M) ⊆ Φ.source := fun y hy => (hs hy).2
   let V : TopologicalSpace.Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), DifferentialGeometry.image_opens_isOpen Φ hU⟩
-  let Ψ : U ≃ₘ⟮I, J⟯ V := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU
+  let Ψ : U ≃ₘ⟮I, J⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   let xu : U := ⟨x, hxs⟩
   have hΨd (y : U) (v : TangentSpace I y) :
       mfderiv I J Ψ y v = mfderiv I J Φ (y : M) v :=
-    DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
-  have hmetric : g.restrictOpen U = Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ := by
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
+  have hmetric : g.restrictOpen U = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    simp only [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    simp only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       hΨd]
     exact (hs y.property).1 v w
   have hcomp : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (f ∘ Φ) x :=
@@ -143,8 +143,8 @@ theorem laplacian_eq_of_partialDiffeomorph_inner
     _ = laplacian (leviCivitaConnection (g.restrictOpen U)) (g.restrictOpen U)
         (fun y : U => f (Φ (y : M))) xu :=
       (laplacian_restrictOpen_of_contMDiffAt g U (x := xu) (f := f ∘ Φ) hcomp).symm
-    _ = laplacian (leviCivitaConnection (Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ))
-        (Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ)
+    _ = laplacian (leviCivitaConnection (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) Ψ)
         ((fun y : V => f (y : N)) ∘ Ψ) xu := by rw [hmetric]; rfl
     _ = laplacian (leviCivitaConnection (h.restrictOpen V)) (h.restrictOpen V)
         (fun y : V => f (y : N)) (Ψ xu) := laplacian_pullbackCross (h.restrictOpen V) Ψ (x := xu) (f := fun y : V => f (y : N)) hfV

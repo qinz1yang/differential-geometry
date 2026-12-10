@@ -30,7 +30,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
@@ -40,7 +40,8 @@ universe u
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,7 +49,7 @@ universe u
 
 private theorem rm_sq_eq_of_open_heq_CXSP {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    (gU : SmoothRiemannianMetric ThreeModel U) (gV : SmoothRiemannianMetric ThreeModel V)
+    (gU : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U) (gV : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
     (hg : HEq gU gV) (xU : U) (xV : V) (hx : HEq xU xV) :
     normSq0S gU xU 4 (metricRm04At gU xU) =
       normSq0S gV xV 4 (metricRm04At gV xV) := by
@@ -71,4 +72,4 @@ theorem TerminalLimitMetric.weighted_rm_sq_rescale
   rw [hnorm]
   exact weighted_normSq0S_rm04_scaleMetric L.metric c hc r x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

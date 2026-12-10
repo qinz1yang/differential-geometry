@@ -27,7 +27,7 @@ theorem exists_disk_of_acyclic_filling (hn : 6 ≤ n) {G : M → ℝ}
     (hreg : ∀ x, G x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) G x)
     (hB : SimplyConnectedSpace (G ⁻¹' Iic 0))
     (hV : SimplyConnectedSpace (G ⁻¹' {0}))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
+    (hacyclic : Homology.Punctures.acyclic Homology.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
     ∃ e : Disk n → M, IsClosedEmbedding e ∧ range e = G ⁻¹' Iic 0 ∧
       e '' diskSphere n = G ⁻¹' {0} := by
   obtain ⟨e, F, he, hF, hle, hlt, heq, hle0, heq0, hFreg, hD0⟩ :=
@@ -36,7 +36,7 @@ theorem exists_disk_of_acyclic_filling (hn : 6 ≤ n) {G : M → ℝ}
     intro x hx
     exact (show G x < 0 from hD0 hx).le
   have hW := isSimplyConnected_sdiff_chartDisk (by omega : 3 ≤ n) he hD hB
-  have hH := SingularPair.relHomologyVanishes_puncturedFilling he hD hacyclic
+  have hH := Homology.Punctures.relHomologyVanishes_puncturedFilling he hD hacyclic
   have hS := he.simplyConnectedSpace_image_diskSphere (by omega : 3 ≤ n)
   have hstrip : (G ⁻¹' Iic 0) \ e '' diskInterior n = F ⁻¹' Icc (-5/8) 0 := by
     rw [← hle0, ← hlt]
@@ -65,7 +65,7 @@ theorem nonempty_homeomorph_boundary_of_acyclic_filling (hn : 6 ≤ n) {G : M �
     (hreg : ∀ x, G x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) G x)
     (hB : SimplyConnectedSpace (G ⁻¹' Iic 0))
     (hV : SimplyConnectedSpace (G ⁻¹' {0}))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
+    (hacyclic : Homology.Punctures.acyclic Homology.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
     Nonempty ((G ⁻¹' {0}) ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) := by
   obtain ⟨e, he, -, heq⟩ := exists_disk_of_acyclic_filling hn hG hcompact hne hreg hB hV hacyclic
   exact ⟨(Homeomorph.setCongr heq.symm).trans
@@ -73,7 +73,7 @@ theorem nonempty_homeomorph_boundary_of_acyclic_filling (hn : 6 ≤ n) {G : M �
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.RoundedDouble
+namespace DifferentialGeometry.Topology.Cobordism.Filling
 
 open Set _root_.Topology
 open scoped _root_.Manifold ContDiff
@@ -84,12 +84,12 @@ variable {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M
 theorem nonempty_homeomorph_boundary_sphere (hn : 5 ≤ n) {g : M → ℝ}
     (hg : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ g) (hne : (g ⁻¹' Iio 0).Nonempty)
     (hreg : ∀ x, g x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) g x)
-    (hB : SimplyConnectedSpace (base g)) (hV : SimplyConnectedSpace (boundary g))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (base g))) :
-    Nonempty (boundary g ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
+    (hB : SimplyConnectedSpace (Double.Rounded.base g)) (hV : SimplyConnectedSpace (Double.Rounded.boundary g))
+    (hacyclic : Homology.Punctures.acyclic Homology.integerCoefficients.{u} (TopCat.of (Double.Rounded.base g))) :
+    Nonempty (Double.Rounded.boundary g ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
   let G : M × ℝ → ℝ := fun p => g p.1 + p.2 ^ 2
-  have hGprod := contMDiff_height (𝓡 n) hg
-  have hregprod := regular_height_zero (𝓡 n) hg hreg
+  have hGprod := Morse.RoundedSublevel.contMDiff_height (𝓡 n) hg
+  have hregprod := Morse.RoundedSublevel.regular_height_zero (𝓡 n) hg hreg
   let := productChartedSpace n M
   let : IsManifold (𝓡 (n + 1)) ∞ (M × ℝ) := product_isManifold
   have hG : ContMDiff (𝓡 (n + 1)) 𝓘(ℝ, ℝ) ∞ G :=
@@ -104,7 +104,7 @@ theorem nonempty_homeomorph_boundary_sphere (hn : 5 ≤ n) {g : M → ℝ}
       add_zero] using hx⟩
   let := hB
   exact nonempty_homeomorph_boundary_of_acyclic_filling (by omega : 6 ≤ n + 1)
-    hG (isCompact_filling hg.continuous) hGne hGregular
-    (simplyConnectedSpace_filling g) hV (acyclic_filling SingularPair.integerCoefficients g hacyclic)
+    hG (Double.Rounded.isCompact_filling hg.continuous) hGne hGregular
+    (Homology.Punctures.simplyConnectedSpace_filling g) hV (Homology.Punctures.acyclic_filling Homology.integerCoefficients g hacyclic)
 
-end DifferentialGeometry.Topology.RoundedDouble
+end DifferentialGeometry.Topology.Cobordism.Filling

@@ -29,8 +29,8 @@ def singularChainSigmaCofan : Cofan (fun i => ((singularChainComplexFunctor (Mod
 
 def singularChainSigmaCofanIsColimit : IsColimit (singularChainSigmaCofan X R) :=
   (Cofan.isColimitMapCoconeEquiv ((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R)
-    _ (DifferentialGeometry.TopCat.singularSigmaCofan X))
-    (isColimitOfPreserves _ (DifferentialGeometry.TopCat.singularSigmaCofanIsColimit X))
+    _ (DifferentialGeometry.Topology.Category.TopCat.singularSigmaCofan X))
+    (isColimitOfPreserves _ (DifferentialGeometry.Topology.Category.TopCat.singularSigmaCofanIsColimit X))
 
 def singularHomologySigmaCofan (n : ℕ) : Cofan (fun i =>
     (((singularHomologyFunctor (ModuleCat.{u} k) n).obj R).obj (X i))) :=

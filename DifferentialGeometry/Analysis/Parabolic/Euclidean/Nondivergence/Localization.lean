@@ -15,46 +15,46 @@ open Real Set
 open DifferentialGeometry.Analysis.Calculus
 open scoped InnerProductSpace NNReal
 
-namespace DifferentialGeometry.Analysis.Schauder
+namespace DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence
 
 variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace Real V]
   [NormedAddCommGroup F]
 
 def parabolicTimeCenteredBallRetraction (tau R : Real) :
-    ParabolicPoint V → ParabolicPoint V :=
-  fun p ↦ parabolicPoint (p.time - tau) (ballRetraction R p.space)
+    Schauder.ParabolicPoint V → Schauder.ParabolicPoint V :=
+  fun p ↦ Schauder.parabolicPoint (p.time - tau) (ballRetraction R p.space)
 
 def parabolicBallRetraction (R : Real) :
-    ParabolicPoint V → ParabolicPoint V :=
+    Schauder.ParabolicPoint V → Schauder.ParabolicPoint V :=
   parabolicTimeCenteredBallRetraction 0 R
 
 def parabolicTimeCenteredBallRetractionExtension
-    (tau R : Real) (f : ParabolicPoint V → F) :
-    ParabolicPoint V → F :=
+    (tau R : Real) (f : Schauder.ParabolicPoint V → F) :
+    Schauder.ParabolicPoint V → F :=
   f ∘ parabolicTimeCenteredBallRetraction tau R
 
 def parabolicBallRetractionExtension
-    (R : Real) (f : ParabolicPoint V → F) :
-    ParabolicPoint V → F :=
+    (R : Real) (f : Schauder.ParabolicPoint V → F) :
+    Schauder.ParabolicPoint V → F :=
   parabolicTimeCenteredBallRetractionExtension 0 R f
 
 @[simp]
 theorem parabolicTimeCenteredBallRetraction_apply
-    (tau R : Real) (p : ParabolicPoint V) :
+    (tau R : Real) (p : Schauder.ParabolicPoint V) :
     parabolicTimeCenteredBallRetraction tau R p =
-      parabolicPoint (p.time - tau) (ballRetraction R p.space) :=
+      Schauder.parabolicPoint (p.time - tau) (ballRetraction R p.space) :=
   rfl
 
 @[simp]
 theorem parabolicTimeCenteredBallRetraction_time
-    (tau R : Real) (p : ParabolicPoint V) :
+    (tau R : Real) (p : Schauder.ParabolicPoint V) :
     (parabolicTimeCenteredBallRetraction tau R p).time = p.time - tau :=
   rfl
 
 @[simp]
 theorem parabolicTimeCenteredBallRetraction_space
-    (tau R : Real) (p : ParabolicPoint V) :
+    (tau R : Real) (p : Schauder.ParabolicPoint V) :
     (parabolicTimeCenteredBallRetraction tau R p).space =
       ballRetraction R p.space :=
   rfl
@@ -62,35 +62,35 @@ theorem parabolicTimeCenteredBallRetraction_space
 omit [NormedAddCommGroup F] in
 @[simp]
 theorem parabolicTimeCenteredBallRetractionExtension_apply
-    (tau R : Real) (f : ParabolicPoint V → F) (p : ParabolicPoint V) :
+    (tau R : Real) (f : Schauder.ParabolicPoint V → F) (p : Schauder.ParabolicPoint V) :
     parabolicTimeCenteredBallRetractionExtension tau R f p =
       f (parabolicTimeCenteredBallRetraction tau R p) :=
   rfl
 
 @[simp]
 theorem parabolicBallRetraction_apply
-    (R : Real) (p : ParabolicPoint V) :
+    (R : Real) (p : Schauder.ParabolicPoint V) :
     parabolicBallRetraction R p =
-      parabolicPoint p.time (ballRetraction R p.space) := by
+      Schauder.parabolicPoint p.time (ballRetraction R p.space) := by
   simp only [parabolicBallRetraction,
     parabolicTimeCenteredBallRetraction_apply, sub_zero]
 
 theorem parabolicBallRetraction_time
-    (R : Real) (p : ParabolicPoint V) :
+    (R : Real) (p : Schauder.ParabolicPoint V) :
     (parabolicBallRetraction R p).time = p.time :=
   by simp only [parabolicBallRetraction,
     parabolicTimeCenteredBallRetraction_time, sub_zero]
 
 @[simp]
 theorem parabolicBallRetraction_space
-    (R : Real) (p : ParabolicPoint V) :
+    (R : Real) (p : Schauder.ParabolicPoint V) :
     (parabolicBallRetraction R p).space = ballRetraction R p.space :=
   rfl
 
 omit [NormedAddCommGroup F] in
 @[simp]
 theorem parabolicBallRetractionExtension_apply
-    (R : Real) (f : ParabolicPoint V → F) (p : ParabolicPoint V) :
+    (R : Real) (f : Schauder.ParabolicPoint V → F) (p : Schauder.ParabolicPoint V) :
     parabolicBallRetractionExtension R f p =
       f (parabolicBallRetraction R p) :=
   rfl
@@ -101,11 +101,11 @@ theorem lipschitzWith_one_parabolicTimeCenteredBallRetraction
       (parabolicTimeCenteredBallRetraction (V := V) tau R) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q
-  rw [NNReal.coe_one, one_mul, ← parabolicPoint_time_space p,
-    ← parabolicPoint_time_space q,
+  rw [NNReal.coe_one, one_mul, ← Schauder.parabolicPoint_time_space p,
+    ← Schauder.parabolicPoint_time_space q,
     parabolicTimeCenteredBallRetraction_apply,
     parabolicTimeCenteredBallRetraction_apply,
-    dist_parabolicPoint, dist_parabolicPoint]
+    Schauder.dist_parabolicPoint, Schauder.dist_parabolicPoint]
   change max (|(p.time - tau) - (q.time - tau)| ^ (1 / 2 : Real))
       (dist (ballRetraction R p.space) (ballRetraction R q.space)) ≤
     max (|p.time - q.time| ^ (1 / 2 : Real)) (dist p.space q.space)
@@ -125,19 +125,19 @@ theorem lipschitzWith_one_parabolicBallRetraction
     lipschitzWith_one_parabolicTimeCenteredBallRetraction (V := V) 0 hR
 
 theorem parabolicBallRetraction_eq_self_of_mem_closedBall
-    {R : Real} {p : ParabolicPoint V}
+    {R : Real} {p : Schauder.ParabolicPoint V}
     (hp : p.space ∈ Metric.closedBall (0 : V) R) :
     parabolicBallRetraction R p = p := by
   have hnorm : ‖p.space‖ ≤ R := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using hp
   rw [parabolicBallRetraction_apply,
-    ballRetraction_eq_self_of_mem hnorm, parabolicPoint_time_space]
+    ballRetraction_eq_self_of_mem hnorm, Schauder.parabolicPoint_time_space]
 
 theorem parabolicBallRetraction_mapsTo_parabolicCylinder_closedBall
     {J : Set Real} {R : Real} (hR : 0 ≤ R) :
     MapsTo (parabolicBallRetraction (V := V) R)
-      (parabolicCylinder J Set.univ)
-      (parabolicCylinder J (Metric.closedBall 0 R)) := by
+      (Schauder.parabolicCylinder J Set.univ)
+      (Schauder.parabolicCylinder J (Metric.closedBall 0 R)) := by
   intro p hp
   refine ⟨?_, ?_⟩
   · simpa only [parabolicBallRetraction_time] using hp.1
@@ -146,24 +146,24 @@ theorem parabolicBallRetraction_mapsTo_parabolicCylinder_closedBall
 
 theorem parabolicTimeCenteredBallRetraction_mem_ball
     (tau : Real) {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
-    {p : ParabolicPoint V}
+    {p : Schauder.ParabolicPoint V}
     (htime : |p.time - tau| ^ (1 / 2 : Real) < S) :
     parabolicTimeCenteredBallRetraction tau R p ∈
-      Metric.ball (parabolicPoint 0 0) S := by
-  rw [Metric.mem_ball, ← parabolicPoint_time_space p,
-    parabolicTimeCenteredBallRetraction_apply, dist_parabolicPoint]
+      Metric.ball (Schauder.parabolicPoint 0 0) S := by
+  rw [Metric.mem_ball, ← Schauder.parabolicPoint_time_space p,
+    parabolicTimeCenteredBallRetraction_apply, Schauder.dist_parabolicPoint]
   apply max_lt
-  · rw [parabolicPoint_time, sub_zero]
+  · rw [Schauder.parabolicPoint_time, sub_zero]
     exact htime
   · rw [dist_zero_right]
     exact (ballRetraction_mem_closedBall hR p.space).trans_lt hRS
 
 theorem parabolicBallRetraction_mem_ball
     {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
-    {p : ParabolicPoint V}
+    {p : Schauder.ParabolicPoint V}
     (htime : |p.time| ^ (1 / 2 : Real) < S) :
     parabolicBallRetraction R p ∈
-      Metric.ball (parabolicPoint 0 0) S := by
+      Metric.ball (Schauder.parabolicPoint 0 0) S := by
   exact parabolicTimeCenteredBallRetraction_mem_ball 0 hR hRS
     (by simpa only [sub_zero] using htime)
 
@@ -172,8 +172,8 @@ theorem parabolicTimeCenteredBallRetraction_mapsTo_ball
     (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t - tau| ^ (1 / 2 : Real) < S) :
     MapsTo (parabolicTimeCenteredBallRetraction (V := V) tau R)
-      (parabolicCylinder J Set.univ)
-      (Metric.ball (parabolicPoint 0 0) S) := by
+      (Schauder.parabolicCylinder J Set.univ)
+      (Metric.ball (Schauder.parabolicPoint 0 0) S) := by
   intro p hp
   exact parabolicTimeCenteredBallRetraction_mem_ball tau hR hRS
     (htime p.time hp.1)
@@ -182,8 +182,8 @@ theorem parabolicBallRetraction_mapsTo_ball
     {J : Set Real} {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t| ^ (1 / 2 : Real) < S) :
     MapsTo (parabolicBallRetraction (V := V) R)
-      (parabolicCylinder J Set.univ)
-      (Metric.ball (parabolicPoint 0 0) S) := by
+      (Schauder.parabolicCylinder J Set.univ)
+      (Metric.ball (Schauder.parabolicPoint 0 0) S) := by
   have htime' : ∀ t ∈ J, |t - 0| ^ (1 / 2 : Real) < S := by
     intro t ht
     simpa only [sub_zero] using htime t ht
@@ -193,11 +193,11 @@ theorem parabolicBallRetraction_mapsTo_ball
 
 omit [NormedAddCommGroup F] in
 theorem parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
-    (tau : Real) {R : Real} (f : ParabolicPoint V → F)
-    {p : ParabolicPoint V}
+    (tau : Real) {R : Real} (f : Schauder.ParabolicPoint V → F)
+    {p : Schauder.ParabolicPoint V}
     (hp : p.space ∈ Metric.closedBall (0 : V) R) :
     parabolicTimeCenteredBallRetractionExtension tau R f p =
-      f (parabolicPoint (p.time - tau) p.space) := by
+      f (Schauder.parabolicPoint (p.time - tau) p.space) := by
   rw [parabolicTimeCenteredBallRetractionExtension_apply,
     parabolicTimeCenteredBallRetraction_apply,
     ballRetraction_eq_self_of_mem]
@@ -205,12 +205,12 @@ theorem parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
 
 omit [NormedAddCommGroup F] in
 theorem parabolicBallRetractionExtension_eq_of_mem_closedBall
-    {R : Real} (f : ParabolicPoint V → F) {p : ParabolicPoint V}
+    {R : Real} (f : Schauder.ParabolicPoint V → F) {p : Schauder.ParabolicPoint V}
     (hp : p.space ∈ Metric.closedBall (0 : V) R) :
     parabolicBallRetractionExtension R f p = f p := by
   simpa only [parabolicBallRetractionExtension,
     parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall,
-    sub_zero, parabolicPoint_time_space] using
+    sub_zero, Schauder.parabolicPoint_time_space] using
     parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
       0 f hp
 
@@ -218,13 +218,13 @@ theorem parabolicTimeCenteredBallRetractionExtension_holderWith
     (tau : Real) {J : Set Real} {R S : Real}
     (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t - tau| ^ (1 / 2 : Real) < S)
-    {alpha K : NNReal} (f : ParabolicPoint V → F)
+    {alpha K : NNReal} (f : Schauder.ParabolicPoint V → F)
     (hf : HolderWith K alpha
-      ((Metric.ball (parabolicPoint 0 0) S).domRestrict f)) :
+      ((Metric.ball (Schauder.parabolicPoint 0 0) S).domRestrict f)) :
     HolderWith K alpha
-      ((parabolicCylinder J Set.univ).domRestrict
+      ((Schauder.parabolicCylinder J Set.univ).domRestrict
         (parabolicTimeCenteredBallRetractionExtension tau R f)) := by
-  have hresult := holderWith_restrict_comp_of_lipschitzWith
+  have hresult := Schauder.holderWith_restrict_comp_of_lipschitzWith
     (parabolicTimeCenteredBallRetraction tau R) f
     (lipschitzWith_one_parabolicTimeCenteredBallRetraction tau hR)
     (parabolicTimeCenteredBallRetraction_mapsTo_ball tau hR hRS htime) hf
@@ -234,11 +234,11 @@ theorem parabolicTimeCenteredBallRetractionExtension_holderWith
 theorem parabolicBallRetractionExtension_holderWith
     {J : Set Real} {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t| ^ (1 / 2 : Real) < S)
-    {alpha K : NNReal} (f : ParabolicPoint V → F)
+    {alpha K : NNReal} (f : Schauder.ParabolicPoint V → F)
     (hf : HolderWith K alpha
-      ((Metric.ball (parabolicPoint 0 0) S).domRestrict f)) :
+      ((Metric.ball (Schauder.parabolicPoint 0 0) S).domRestrict f)) :
     HolderWith K alpha
-      ((parabolicCylinder J Set.univ).domRestrict
+      ((Schauder.parabolicCylinder J Set.univ).domRestrict
         (parabolicBallRetractionExtension R f)) := by
   have htime' : ∀ t ∈ J, |t - 0| ^ (1 / 2 : Real) < S := by
     intro t ht
@@ -251,9 +251,9 @@ theorem norm_parabolicTimeCenteredBallRetractionExtension_le
     (tau : Real) {J : Set Real} {R S : Real}
     (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t - tau| ^ (1 / 2 : Real) < S)
-    {B : NNReal} (f : ParabolicPoint V → F)
-    (hf : ∀ p, p ∈ Metric.ball (parabolicPoint 0 0) S → ‖f p‖ ≤ B) :
-    ∀ p, p ∈ parabolicCylinder J Set.univ →
+    {B : NNReal} (f : Schauder.ParabolicPoint V → F)
+    (hf : ∀ p, p ∈ Metric.ball (Schauder.parabolicPoint 0 0) S → ‖f p‖ ≤ B) :
+    ∀ p, p ∈ Schauder.parabolicCylinder J Set.univ →
       ‖parabolicTimeCenteredBallRetractionExtension tau R f p‖ ≤ B := by
   intro p hp
   rw [parabolicTimeCenteredBallRetractionExtension_apply]
@@ -263,9 +263,9 @@ theorem norm_parabolicTimeCenteredBallRetractionExtension_le
 theorem norm_parabolicBallRetractionExtension_le
     {J : Set Real} {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t| ^ (1 / 2 : Real) < S)
-    {B : NNReal} (f : ParabolicPoint V → F)
-    (hf : ∀ p, p ∈ Metric.ball (parabolicPoint 0 0) S → ‖f p‖ ≤ B) :
-    ∀ p, p ∈ parabolicCylinder J Set.univ →
+    {B : NNReal} (f : Schauder.ParabolicPoint V → F)
+    (hf : ∀ p, p ∈ Metric.ball (Schauder.parabolicPoint 0 0) S → ‖f p‖ ≤ B) :
+    ∀ p, p ∈ Schauder.parabolicCylinder J Set.univ →
       ‖parabolicBallRetractionExtension R f p‖ ≤ B := by
   have htime' : ∀ t ∈ J, |t - 0| ^ (1 / 2 : Real) < S := by
     intro t ht
@@ -278,10 +278,10 @@ theorem norm_sub_parabolicTimeCenteredBallRetractionExtension_le
     (tau : Real) {J : Set Real} {R S : Real}
     (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t - tau| ^ (1 / 2 : Real) < S)
-    {omega : NNReal} (f0 : F) (f : ParabolicPoint V → F)
-    (hf : ∀ p, p ∈ Metric.ball (parabolicPoint 0 0) S →
+    {omega : NNReal} (f0 : F) (f : Schauder.ParabolicPoint V → F)
+    (hf : ∀ p, p ∈ Metric.ball (Schauder.parabolicPoint 0 0) S →
       ‖f0 - f p‖ ≤ omega) :
-    ∀ p, p ∈ parabolicCylinder J Set.univ →
+    ∀ p, p ∈ Schauder.parabolicCylinder J Set.univ →
       ‖f0 - parabolicTimeCenteredBallRetractionExtension tau R f p‖ ≤
         omega := by
   intro p hp
@@ -292,10 +292,10 @@ theorem norm_sub_parabolicTimeCenteredBallRetractionExtension_le
 theorem norm_sub_parabolicBallRetractionExtension_le
     {J : Set Real} {R S : Real} (hR : 0 ≤ R) (hRS : R < S)
     (htime : ∀ t ∈ J, |t| ^ (1 / 2 : Real) < S)
-    {omega : NNReal} (f0 : F) (f : ParabolicPoint V → F)
-    (hf : ∀ p, p ∈ Metric.ball (parabolicPoint 0 0) S →
+    {omega : NNReal} (f0 : F) (f : Schauder.ParabolicPoint V → F)
+    (hf : ∀ p, p ∈ Metric.ball (Schauder.parabolicPoint 0 0) S →
       ‖f0 - f p‖ ≤ omega) :
-    ∀ p, p ∈ parabolicCylinder J Set.univ →
+    ∀ p, p ∈ Schauder.parabolicCylinder J Set.univ →
       ‖f0 - parabolicBallRetractionExtension R f p‖ ≤ omega := by
   have htime' : ∀ t ∈ J, |t - 0| ^ (1 / 2 : Real) < S := by
     intro t ht
@@ -304,7 +304,7 @@ theorem norm_sub_parabolicBallRetractionExtension_le
     norm_sub_parabolicTimeCenteredBallRetractionExtension_le
       0 hR hRS htime' f0 f hf
 
-end DifferentialGeometry.Analysis.Schauder
+end DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence
 
 end
 
@@ -320,111 +320,111 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev Localization.Euc (n : Type*) := EuclideanSpace Real n
+abbrev Nondivergence.Localization.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 def parabolicMatrixCoefficientRescaleExtension
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real) :
-    n → n → ParabolicPoint (Localization.Euc n) → Real :=
-  fun i j ↦ parabolicTimeCenteredBallRetractionExtension tau R
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real) :
+    n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real :=
+  fun i j ↦ Nondivergence.parabolicTimeCenteredBallRetractionExtension tau R
     (parabolicMatrixCoefficientRescale rho p0 principal i j)
 
 def parabolicDriftCoefficientRescaleExtension
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real) :
-    n → ParabolicPoint (Localization.Euc n) → Real :=
-  fun i ↦ parabolicTimeCenteredBallRetractionExtension tau R
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real) :
+    n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real :=
+  fun i ↦ Nondivergence.parabolicTimeCenteredBallRetractionExtension tau R
     (parabolicDriftCoefficientRescale rho p0 drift i)
 
 def parabolicPotentialCoefficientRescaleExtension
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (potential : ParabolicPoint (Localization.Euc n) → Real) :
-    ParabolicPoint (Localization.Euc n) → Real :=
-  parabolicTimeCenteredBallRetractionExtension tau R
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real) :
+    ParabolicPoint (Nondivergence.Localization.Euc n) → Real :=
+  Nondivergence.parabolicTimeCenteredBallRetractionExtension tau R
     (parabolicPotentialCoefficientRescale rho p0 potential)
 
 omit [DecidableEq n] in
 @[simp]
 theorem parabolicMatrixCoefficientRescaleExtension_apply
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (i j : n) (p : ParabolicPoint (Localization.Euc n)) :
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (i j : n) (p : ParabolicPoint (Nondivergence.Localization.Euc n)) :
     parabolicMatrixCoefficientRescaleExtension
         tau R rho p0 principal i j p =
       parabolicMatrixCoefficientRescale rho p0 principal i j
-        (parabolicTimeCenteredBallRetraction tau R p) :=
+        (Nondivergence.parabolicTimeCenteredBallRetraction tau R p) :=
   rfl
 
 omit [DecidableEq n] in
 @[simp]
 theorem parabolicDriftCoefficientRescaleExtension_apply
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (i : n) (p : ParabolicPoint (Localization.Euc n)) :
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (i : n) (p : ParabolicPoint (Nondivergence.Localization.Euc n)) :
     parabolicDriftCoefficientRescaleExtension tau R rho p0 drift i p =
       parabolicDriftCoefficientRescale rho p0 drift i
-        (parabolicTimeCenteredBallRetraction tau R p) :=
+        (Nondivergence.parabolicTimeCenteredBallRetraction tau R p) :=
   rfl
 
 omit [DecidableEq n] in
 @[simp]
 theorem parabolicPotentialCoefficientRescaleExtension_apply
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (p : ParabolicPoint (Localization.Euc n)) :
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (p : ParabolicPoint (Nondivergence.Localization.Euc n)) :
     parabolicPotentialCoefficientRescaleExtension
         tau R rho p0 potential p =
       parabolicPotentialCoefficientRescale rho p0 potential
-        (parabolicTimeCenteredBallRetraction tau R p) :=
+        (Nondivergence.parabolicTimeCenteredBallRetraction tau R p) :=
   rfl
 
 omit [DecidableEq n] in
 theorem parabolicMatrixCoefficientRescaleExtension_eq_of_mem_closedBall
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (i j : n) {p : ParabolicPoint (Localization.Euc n)}
-    (hp : p.space ∈ Metric.closedBall (0 : Localization.Euc n) R) :
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (i j : n) {p : ParabolicPoint (Nondivergence.Localization.Euc n)}
+    (hp : p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R) :
     parabolicMatrixCoefficientRescaleExtension
         tau R rho p0 principal i j p =
       parabolicMatrixCoefficientRescale rho p0 principal i j
         (parabolicPoint (p.time - tau) p.space) := by
-  exact parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
+  exact Nondivergence.parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
     tau _ hp
 
 omit [DecidableEq n] in
 theorem parabolicDriftCoefficientRescaleExtension_eq_of_mem_closedBall
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (i : n) {p : ParabolicPoint (Localization.Euc n)}
-    (hp : p.space ∈ Metric.closedBall (0 : Localization.Euc n) R) :
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (i : n) {p : ParabolicPoint (Nondivergence.Localization.Euc n)}
+    (hp : p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R) :
     parabolicDriftCoefficientRescaleExtension tau R rho p0 drift i p =
       parabolicDriftCoefficientRescale rho p0 drift i
         (parabolicPoint (p.time - tau) p.space) := by
-  exact parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
+  exact Nondivergence.parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
     tau _ hp
 
 omit [DecidableEq n] in
 theorem parabolicPotentialCoefficientRescaleExtension_eq_of_mem_closedBall
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    {p : ParabolicPoint (Localization.Euc n)}
-    (hp : p.space ∈ Metric.closedBall (0 : Localization.Euc n) R) :
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    {p : ParabolicPoint (Nondivergence.Localization.Euc n)}
+    (hp : p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R) :
     parabolicPotentialCoefficientRescaleExtension
         tau R rho p0 potential p =
       parabolicPotentialCoefficientRescale rho p0 potential
         (parabolicPoint (p.time - tau) p.space) := by
-  exact parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
+  exact Nondivergence.parabolicTimeCenteredBallRetractionExtension_eq_of_mem_closedBall
     tau _ hp
 
 omit [DecidableEq n] in
 theorem parabolicMatrixCoefficientRescaleExtension_posDef
-    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
+    (tau R : Real) (rho : NNReal) (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
     (hA : (Matrix.of fun i j ↦ principal i j p0).PosDef) :
     (Matrix.of fun i j ↦ parabolicMatrixCoefficientRescaleExtension
       tau R rho p0 principal i j (parabolicPoint tau 0)).PosDef := by
@@ -434,8 +434,8 @@ theorem parabolicMatrixCoefficientRescaleExtension_posDef
         principal i j p0 := by
     intro i j
     simp [parabolicMatrixCoefficientRescaleExtension,
-      parabolicTimeCenteredBallRetractionExtension,
-      parabolicTimeCenteredBallRetraction, ballRetraction]
+      Nondivergence.parabolicTimeCenteredBallRetractionExtension,
+      Nondivergence.parabolicTimeCenteredBallRetraction, ballRetraction]
   simpa only [hcenter] using hA
 
 omit [DecidableEq n] in
@@ -443,16 +443,16 @@ theorem parabolicNondivergenceOperator_timeCenteredRescaleExtension
     {F : Type*}
     [NormedAddCommGroup F] [NormedSpace Real F]
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (u : Real → BoundedContinuousFunction (Localization.Euc n) F)
-    (p : ParabolicPoint (Localization.Euc n))
-    (hp : p.space ∈ Metric.closedBall (0 : Localization.Euc n) R)
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (u : Real → BoundedContinuousFunction (Nondivergence.Localization.Euc n) F)
+    (p : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (hp : p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R)
     (hspace : ContDiff Real 2
       (u (p0.time + (rho : Real) ^ 2 * (p.time - tau)) :
-        Localization.Euc n → F)) :
+        Nondivergence.Localization.Euc n → F)) :
     parabolicNondivergenceOperator
         (parabolicMatrixCoefficientRescaleExtension
           tau R rho p0 principal)
@@ -466,7 +466,7 @@ theorem parabolicNondivergenceOperator_timeCenteredRescaleExtension
         (parabolicNondivergenceOperator principal drift potential
           (fun t x ↦ u t x)) p := by
   classical
-  let pshift : ParabolicPoint (Localization.Euc n) :=
+  let pshift : ParabolicPoint (Nondivergence.Localization.Euc n) :=
     parabolicPoint (p0.time - (rho : Real) ^ 2 * tau) p0.space
   have hprincipal : ∀ i j,
       parabolicMatrixCoefficientRescaleExtension
@@ -508,7 +508,7 @@ theorem parabolicNondivergenceOperator_timeCenteredRescaleExtension
       BoundedContinuousFunction.coe_parabolicTimeCenteredRescaleAt
         tau rho p0 u
   have hspace' : ContDiff Real 2
-      (u (pshift.time + (rho : Real) ^ 2 * p.time) : Localization.Euc n → F) := by
+      (u (pshift.time + (rho : Real) ^ 2 * p.time) : Nondivergence.Localization.Euc n → F) := by
     dsimp only [pshift, parabolicPoint_time]
     convert hspace using 1
     ring_nf
@@ -548,18 +548,18 @@ omit [DecidableEq n] in
 theorem parabolicNondivergenceOperator_timeCenteredRescaleExtension_holderWith
     {F : Type*}
     [NormedAddCommGroup F] [NormedSpace Real F]
-    {alpha K : NNReal} {P Q : Set (ParabolicPoint (Localization.Euc n))}
+    {alpha K : NNReal} {P Q : Set (ParabolicPoint (Nondivergence.Localization.Euc n))}
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (u : Real → BoundedContinuousFunction (Localization.Euc n) F)
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (u : Real → BoundedContinuousFunction (Nondivergence.Localization.Euc n) F)
     (hspaceBall : ∀ p, p ∈ Q →
-      p.space ∈ Metric.closedBall (0 : Localization.Euc n) R)
+      p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R)
     (hspace : ∀ p, p ∈ Q → ContDiff Real 2
       (u (p0.time + (rho : Real) ^ 2 * (p.time - tau)) :
-        Localization.Euc n → F))
+        Nondivergence.Localization.Euc n → F))
     (hmap : MapsTo (parabolicTimeCenteredDilationAt tau rho p0) Q P)
     (hoperator : HolderWith K alpha
       (P.domRestrict (parabolicNondivergenceOperator principal drift potential
@@ -598,18 +598,18 @@ omit [DecidableEq n] in
 theorem norm_parabolicNondivergenceOperator_timeCenteredRescaleExtension_le
     {F : Type*}
     [NormedAddCommGroup F] [NormedSpace Real F]
-    {P Q : Set (ParabolicPoint (Localization.Euc n))}
+    {P Q : Set (ParabolicPoint (Nondivergence.Localization.Euc n))}
     (tau : Real) {R : Real} (rho : NNReal)
-    (p0 : ParabolicPoint (Localization.Euc n))
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (u : Real → BoundedContinuousFunction (Localization.Euc n) F) (B : NNReal)
+    (p0 : ParabolicPoint (Nondivergence.Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (u : Real → BoundedContinuousFunction (Nondivergence.Localization.Euc n) F) (B : NNReal)
     (hspaceBall : ∀ p, p ∈ Q →
-      p.space ∈ Metric.closedBall (0 : Localization.Euc n) R)
+      p.space ∈ Metric.closedBall (0 : Nondivergence.Localization.Euc n) R)
     (hspace : ∀ p, p ∈ Q → ContDiff Real 2
       (u (p0.time + (rho : Real) ^ 2 * (p.time - tau)) :
-        Localization.Euc n → F))
+        Nondivergence.Localization.Euc n → F))
     (hmap : MapsTo (parabolicTimeCenteredDilationAt tau rho p0) Q P)
     (hoperator : ∀ p, p ∈ P →
       ‖parabolicNondivergenceOperator principal drift potential
@@ -632,10 +632,10 @@ theorem norm_parabolicNondivergenceOperator_timeCenteredRescaleExtension_le
     tau rho p0 _ B hmap hoperator p hp
 
 def IsParabolicNondivergenceSchauderScale
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (p : ParabolicPoint (Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (p : ParabolicPoint (Nondivergence.Localization.Euc n))
     (hA : (Matrix.of fun i j ↦ principal i j p).PosDef)
     (alpha : NNReal) (Ka : n → n → NNReal)
     (Kb Bb : n → NNReal) (Kc Bc : NNReal)
@@ -664,10 +664,10 @@ def IsParabolicNondivergenceSchauderScale
     (fun i j ↦ Ka i j * rho ^ (alpha : Real)) T < 1
 
 theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
-    (p : ParabolicPoint (Localization.Euc n))
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (p : ParabolicPoint (Nondivergence.Localization.Euc n))
     (hA : (Matrix.of fun i j ↦ principal i j p).PosDef)
     (alpha : NNReal) (Ka : n → n → NNReal)
     (Kb Bb : n → NNReal) (Kc Bc : NNReal)
@@ -724,8 +724,8 @@ theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
         principal i j p := by
     intro i j
     simp [parabolicMatrixCoefficientRescaleExtension,
-      parabolicTimeCenteredBallRetractionExtension,
-      parabolicTimeCenteredBallRetraction, ballRetraction]
+      Nondivergence.parabolicTimeCenteredBallRetractionExtension,
+      Nondivergence.parabolicTimeCenteredBallRetraction, ballRetraction]
   have hAext : (Matrix.of fun i j ↦
       parabolicMatrixCoefficientRescaleExtension
         tau R rho p principal i j (parabolicPoint tau 0)).PosDef := by
@@ -733,19 +733,19 @@ theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
   refine ⟨hAext, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i j
     simpa only [parabolicMatrixCoefficientRescaleExtension] using
-      parabolicTimeCenteredBallRetractionExtension_holderWith
+      Nondivergence.parabolicTimeCenteredBallRetractionExtension_holderWith
         tau hR hRone htime
         (parabolicMatrixCoefficientRescale rho p principal i j) (ha i j)
   · intro i j q hq
     rw [hcenter]
-    exact norm_sub_parabolicTimeCenteredBallRetractionExtension_le
+    exact Nondivergence.norm_sub_parabolicTimeCenteredBallRetractionExtension_le
       (omega := Ka i j * rho ^ (alpha : Real))
       tau hR hRone htime (principal i j p)
       (parabolicMatrixCoefficientRescale rho p principal i j)
       (homega i j) q hq
   · intro i j q hq
     have hoscillation :=
-      norm_sub_parabolicTimeCenteredBallRetractionExtension_le
+      Nondivergence.norm_sub_parabolicTimeCenteredBallRetractionExtension_le
         (omega := Ka i j * rho ^ (alpha : Real))
         tau hR hRone htime (principal i j p)
         (parabolicMatrixCoefficientRescale rho p principal i j)
@@ -776,15 +776,15 @@ theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
         simp only [NNReal.coe_add, coe_nnNorm]
   · intro i
     simpa only [parabolicDriftCoefficientRescaleExtension] using
-      parabolicTimeCenteredBallRetractionExtension_holderWith
+      Nondivergence.parabolicTimeCenteredBallRetractionExtension_holderWith
         tau hR hRone htime
         (parabolicDriftCoefficientRescale rho p drift i) (hb i)
   · intro i q hq
-    exact norm_parabolicTimeCenteredBallRetractionExtension_le
+    exact Nondivergence.norm_parabolicTimeCenteredBallRetractionExtension_le
       (B := rho * Bb i) tau hR hRone htime
       (parabolicDriftCoefficientRescale rho p drift i) (hbNorm i) q hq
   · simpa only [parabolicPotentialCoefficientRescaleExtension] using
-      parabolicTimeCenteredBallRetractionExtension_holderWith
+      Nondivergence.parabolicTimeCenteredBallRetractionExtension_holderWith
         tau hR hRone htime
         (parabolicPotentialCoefficientRescale rho p potential) hc
   · intro q hq
@@ -794,18 +794,18 @@ theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
             (rho ^ 2 * Bc : NNReal) := by
       intro z hz
       simpa only [NNReal.coe_mul, NNReal.coe_pow] using hcNorm z hz
-    exact norm_parabolicTimeCenteredBallRetractionExtension_le
+    exact Nondivergence.norm_parabolicTimeCenteredBallRetractionExtension_le
       (B := rho ^ 2 * Bc) tau hR hRone htime
       (parabolicPotentialCoefficientRescale rho p potential) hcNorm' q hq
   · simpa only [hcenter] using hsmall
 
 theorem exists_finite_parabolicNondivergence_schauder_cover
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Localization.Euc n)
+    (center : Nondivergence.Localization.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
@@ -861,12 +861,12 @@ theorem exists_finite_parabolicNondivergence_schauder_cover
   exact ⟨localScale, s, hs⟩
 
 theorem exists_finite_buffered_parabolicNondivergence_schauder_cover
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Localization.Euc n)
+    (center : Nondivergence.Localization.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
@@ -917,12 +917,12 @@ theorem exists_finite_buffered_parabolicNondivergence_schauder_cover
 
 theorem exists_parabolicNondivergence_schauder_estimate_of_local_scaledBall_estimates
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    (principal : n → n → ParabolicPoint (Localization.Euc n) → Real)
-    (drift : n → ParabolicPoint (Localization.Euc n) → Real)
-    (potential : ParabolicPoint (Localization.Euc n) → Real)
+    (principal : n → n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (drift : n → ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
+    (potential : ParabolicPoint (Nondivergence.Localization.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Localization.Euc n)
+    (center : Nondivergence.Localization.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
@@ -946,7 +946,7 @@ theorem exists_parabolicNondivergence_schauder_estimate_of_local_scaledBall_esti
         ‖potential p‖ ≤ Bc)
     (innerRadius : NNReal) (hinnerRadius : 0 < innerRadius)
     (hinnerRadiusOne : innerRadius ≤ 1)
-    (u : Real → Localization.Euc n → F)
+    (u : Real → Nondivergence.Localization.Euc n → F)
     (hspace : ∀ p,
       p ∈ parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) →
         ContDiff Real 2 (u p.time))

@@ -16,7 +16,7 @@ noncomputable section
 open Set
 open scoped Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -77,4 +77,4 @@ theorem exists_neg_pairing_of_zero_notMem_convexHull (B : E →L[ℝ] E →L[ℝ
     have : 0 < c⁻¹ * B z u := mul_pos (inv_pos.2 hc0) h2
     linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -9,11 +9,10 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,12 +21,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem metricComparisonEndomorphism_gradFun
     (q h : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
-    metricComparisonEndomorphism (I := I) q h x (gradFun (I := I) q f x) =
-      gradFun (I := I) h f x := by
+    metricComparisonEndomorphism (I := I) q h x (DifferentialGeometry.Geometry.Operator.gradFun (I := I) q f x) =
+      DifferentialGeometry.Geometry.Operator.gradFun (I := I) h f x := by
   apply gradFun_unique h f
   intro v
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
-    cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  exact inner_gradFun q f x v
+    cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
+  exact DifferentialGeometry.Geometry.Operator.inner_gradFun q f x v
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation

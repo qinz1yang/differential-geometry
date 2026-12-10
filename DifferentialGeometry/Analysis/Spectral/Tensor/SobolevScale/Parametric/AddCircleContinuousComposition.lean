@@ -13,10 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 
@@ -26,13 +23,13 @@ private theorem exists_continuousOn_scalar_composition_of_order
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     {X : Type*} [TopologicalSpace X] {s : Set X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 σ))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ))
     (hu : ContinuousOn u s) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by rw [hσ]; norm_num : (1 : ℝ) ≤ σ)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ t ∈ s, range (scalarH1PiToContinuous g (P (u t))) ⊆ U) →
-    ∃ v : X → TensorHs g 0 0 σ, ContinuousOn v s ∧
+    ∃ v : X → Tensor.SobolevScale.TensorHs g 0 0 σ, ContinuousOn v s ∧
       ∀ t ∈ s, ∀ x, scalarH1ToContinuous g (J (v t)) x =
         F (scalarH1PiToContinuous g (P (u t)) x) := by
   subst σ
@@ -46,13 +43,13 @@ theorem exists_continuousOn_scalarHs_composition
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     {X : Type*} [TopologicalSpace X] {s : Set X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hu : ContinuousOn u s) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ t ∈ s, range (scalarH1PiToContinuous g (P (u t))) ⊆ U) →
-    ∃ v : X → TensorHs g 0 0 ((k : ℝ) + 1), ContinuousOn v s ∧
+    ∃ v : X → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1), ContinuousOn v s ∧
       ∀ t ∈ s, ∀ x, scalarH1ToContinuous g (J (v t)) x =
         F (scalarH1PiToContinuous g (P (u t)) x) := by
   exact exists_continuousOn_scalar_composition_of_order g k rfl F hF hU u hu
@@ -62,13 +59,13 @@ theorem exists_continuousOn_scalarH2_composition
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     {X : Type*} [TopologicalSpace X] {s : Set X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (hu : ContinuousOn u s) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ t ∈ s, range (scalarH1PiToContinuous g (P (u t))) ⊆ U) →
-    ∃ v : X → TensorHs g 0 0 2, ContinuousOn v s ∧
+    ∃ v : X → Tensor.SobolevScale.TensorHs g 0 0 2, ContinuousOn v s ∧
       ∀ t ∈ s, ∀ x, scalarH1ToContinuous g (J (v t)) x =
         F (scalarH1PiToContinuous g (P (u t)) x) := by
   exact exists_continuousOn_scalar_composition_of_order g 1 (by norm_num) F hF hU u hu
@@ -78,11 +75,11 @@ theorem tendsto_scalarHs_composition
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     {X : Type*} {l : Filter X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (v : X → TensorHs g 0 0 ((k : ℝ) + 1)) (v0 : TensorHs g 0 0 ((k : ℝ) + 1))
+    (u : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (v : X → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) (v0 : Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
     (hu : Tendsto u l (𝓝 u0)) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     range (scalarH1PiToContinuous g (P u0)) ⊆ U →
@@ -95,14 +92,14 @@ theorem tendsto_scalarHs_composition
   intro J P hRange hEval hEval0
   obtain ⟨r, hr, C, N, hN, _, hNeval, _⟩ :=
     exists_scalarHs_composition_on_ball g k F hF hU u0 hRange
-  let f : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)) →
-      TensorHs g 0 0 ((k : ℝ) + 1) := fun w =>
+  let f : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) →
+      Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) := fun w =>
     if hw : w ∈ Metric.ball u0 r then N ⟨w, hw⟩ else 0
   have hf : ContinuousOn f (Metric.ball u0 r) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     have heq : (Metric.ball u0 r).domRestrict f = N := by
       funext w
-      change (if hw : (w : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) ∈
+      change (if hw : (w : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) ∈
         Metric.ball u0 r then N ⟨w, hw⟩ else 0) = N w
       rw [dite_eq_left w.property]
     rw [heq]
@@ -113,7 +110,7 @@ theorem tendsto_scalarHs_composition
   have heq0 : f u0 = v0 := by
     change (if hw : u0 ∈ Metric.ball u0 r then N ⟨u0, hw⟩ else 0) = v0
     rw [dite_eq_left (Metric.mem_ball_self hr)]
-    apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     apply scalarH1ToContinuous_injective g
     exact ContinuousMap.ext (fun x =>
@@ -124,7 +121,7 @@ theorem tendsto_scalarHs_composition
   change u z ∈ Metric.ball u0 r at hz
   change (if hw : u z ∈ Metric.ball u0 r then N ⟨u z, hw⟩ else 0) = v z
   rw [dite_eq_left hz]
-  apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+  apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
     (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
   apply scalarH1ToContinuous_injective g
   exact ContinuousMap.ext (fun x => (hNeval ⟨u z, hz⟩ x).trans (hez x).symm)
@@ -140,20 +137,19 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 theorem tendstoUniformlyOn_scalarHs_composition_of_isCompact_image
     {ι X A : Type*} [Fintype ι] {l : Filter X} {s : Set A}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (u : X → A → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (u₀ : A → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (v : X → A → TensorHs g 0 0 ((k : ℝ) + 1))
-    (v₀ : A → TensorHs g 0 0 ((k : ℝ) + 1))
+    (u : X → A → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (u₀ : A → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (v : X → A → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
+    (v₀ : A → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
     (hK : IsCompact (u₀ '' s))
     (hu : TendstoUniformlyOn u u₀ l s) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ t ∈ s, range (scalarH1PiToContinuous g (P (u₀ t))) ⊆ U) →
@@ -164,8 +160,8 @@ theorem tendstoUniformlyOn_scalarHs_composition_of_isCompact_image
     TendstoUniformlyOn v v₀ l s := by
   classical
   intro J P hRange hEval hEval₀
-  let E := PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))
-  let H := TensorHs g 0 0 ((k : ℝ) + 1)
+  let E := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
+  let H := Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)
   let Rel : E → H → Prop := fun w y =>
     ∀ z, scalarH1ToContinuous g (J y) z = F (scalarH1PiToContinuous g (P w) z)
   let N : E → H := fun w => if hw : ∃ y, Rel w y then Classical.choose hw else 0
@@ -173,7 +169,7 @@ theorem tendstoUniformlyOn_scalarHs_composition_of_isCompact_image
     have hex : ∃ y, Rel w y := ⟨y, hy⟩
     change (if hw : ∃ y, Rel w y then Classical.choose hw else 0) = y
     rw [dite_eq_left hex]
-    apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     apply scalarH1ToContinuous_injective g
     exact ContinuousMap.ext (fun z => (Classical.choose_spec hex z).trans (hy z).symm)

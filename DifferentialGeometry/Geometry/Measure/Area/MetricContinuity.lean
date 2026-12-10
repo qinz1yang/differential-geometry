@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
@@ -94,8 +93,8 @@ theorem continuous_regularLeastArea_metric_loop_family {T : Type*} [TopologicalS
   linarith
 
 theorem continuous_regularLeastArea_of_metricFamilySmoothOn
-    {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hG : MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
     (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -106,6 +105,6 @@ theorem continuous_regularLeastArea_of_metricFamilySmoothOn
     regularContractibleLoopTopology e (he.of_le (by exact_mod_cast le_top))
   apply continuous_regularLeastArea_metric_loop_family (fun t : D.carrier => G t) ?_
     e he hemb hi (fun _ => γ) continuous_const
-  exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (Subset.refl _)
+  exact DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (Subset.refl _)
 
 end DifferentialGeometry.Geometry

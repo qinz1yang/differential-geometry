@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_regularCutData_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonempty W.Carrier]
-    {n : ℕ} (E : BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
     (Q : ι → PieceEmbedding W) (hcov : ⋃ j, range (Q j).map = univ)
     (S : σ → TorusSeam W)
     (hSdisj : Pairwise fun c d => Disjoint (S c).collar.target (S d).collar.target)

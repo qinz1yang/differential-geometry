@@ -10,16 +10,17 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem localGradientBound_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
@@ -27,8 +28,8 @@ private theorem localGradientBound_window
     (C : ℝ≥0) (U : ∀ n, Set (P n).Carrier) (c : ℕ → ℝ)
     (hc : ∀ n, c n < s n)
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
-      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
+      q n < (G n).flow.scalar t x → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |Evolution.Curvature.scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
         Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     {rho : ℝ} (gamma : ∀ n, Ico 0 rho → (G n).terminalRegularOpen)
     (t : Ico 0 rho) (n : ℕ) (hqn : q n ≤ qbar * Q n)
@@ -76,7 +77,7 @@ private theorem localGradientBound_window
   nlinarith only [hlocal]
 
 theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup_on_time_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
@@ -84,8 +85,8 @@ theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup_on_time_
     (C : ℝ≥0)
     (U : ∀ n, Set (P n).Carrier) (c : ℕ → ℝ) (hc : ∀ n, c n < s n)
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
-      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
+      q n < (G n).flow.scalar t x → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |Evolution.Curvature.scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
         Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (p : ∀ n, (G n).terminalRegularOpen)
     (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
@@ -122,7 +123,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
@@ -130,19 +131,19 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     (C : ℝ≥0)
     (U : ∀ n, Set (P n).Carrier) (c : ℕ → ℝ) (hc : ∀ n, c n < s n)
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
-      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
+      q n < (G n).flow.scalar t x → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |Evolution.Curvature.scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
         Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
-    (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+    (limit : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (maps : PointedRiemannianConvergenceMaps
+    (maps : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := basepoint n
             metric := scaleMetric (Q n) (hQ n) (L n).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) limit σ)
-    (Mconv : MetricConvergenceData maps)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) limit σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, Mconv.domain n = CanonicalMetricCompactness.canonicalSourceData maps n)
     {rho : ℝ} (hrho : 0 < rho)
     (r ell : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hell : ∀ n, 0 ≤ ell n)
@@ -150,16 +151,16 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     (htarget : ∀ n, riemannianBallOf (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric)
       (basepoint (σ n)) (r n) ⊆ maps.target n)
     (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
-      ∀ x ∈ maps.source n, ∀ v : TangentSpace ThreeModel x,
+      ∀ x ∈ maps.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         (1 - ε) * limit.metric.inner x v v ≤
           (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric).inner (maps.partialDiffeomorph n x)
-            (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-            (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v))
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v))
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
       IsCompact (riemannianClosedBallOf limit.metric limit.basepoint R))
     (hradial : ∀ x : limit.M, riemannianEDistOf limit.metric limit.basepoint x < ENNReal.ofReal rho)
     (γ : ∀ n, ℝ → (G (σ n)).terminalRegularOpen)
-    (hγ : ∀ n, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (γ n) (Icc 0 (ell n)))
+    (hγ : ∀ n, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (γ n) (Icc 0 (ell n)))
     (hstart : ∀ n, γ n 0 = basepoint (σ n))
     (hmin : ∀ n, ∀ t ∈ Icc 0 (ell n), ∀ u ∈ Icc 0 (ell n),
       riemannianEDistOf (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric)
@@ -182,22 +183,22 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
       (∀ x : limit.M, ¬ Tendsto g (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (𝓝 x)) ∧
       Tendsto (fun t => metricScalarAt limit.metric (g t))
         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   have hupper : ∀ K : Set limit.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
-      ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
+      ∀ x ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric).inner (maps.partialDiffeomorph n x)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) ≤
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v) ≤
             D ^ 2 * limit.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       Mconv (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
     have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
     change (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric).inner (maps.partialDiffeomorph n x)
-      (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-      (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) - limit.metric.inner x v v ≤
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v) - limit.metric.inner x v v ≤
         (D ^ 2 - 1) * limit.metric.inner x v v at hh
     nlinarith
   let _ : EMetricSpace limit.M := limit.emetricSpace
@@ -224,7 +225,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     rfl
   have hlimit (t : Ico 0 rho) : Tendsto (fun n => metricScalarAt (L (σ (φ n))).metric
       (γ (φ n) t) / Q (σ (φ n))) atTop (𝓝 (metricScalarAt limit.metric (g t))) := by
-    have ht := pointedScalar_tendsto_of_inverse_tendsto (Mconv.compSubseq φ hφ) hcanonical'
+    have ht := Convergence.pointedScalar_tendsto_of_inverse_tendsto (Mconv.compSubseq φ hφ) hcanonical'
       (fun n => γ (φ n) t) (hstay t)
       ((hconv {t} isCompact_singleton).tendsto_at (mem_singleton t))
     convert ht using 1
@@ -260,7 +261,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit hUφ
 
 theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
@@ -268,30 +269,30 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
     (C : ℝ≥0)
     (U : ∀ n, Set (P n).Carrier) (c : ℕ → ℝ) (hc : ∀ n, c n < s n)
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
-      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
+      q n < (G n).flow.scalar t x → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |Evolution.Curvature.scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
         Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
-    (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+    (limit : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (maps : PointedRiemannianConvergenceMaps
+    (maps : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := basepoint n
             metric := scaleMetric (Q n) (hQ n) (L n).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) limit σ)
-    (Mconv : MetricConvergenceData maps)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) limit σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, Mconv.domain n = CanonicalMetricCompactness.canonicalSourceData maps n)
     {rho : ℝ} (hrho : 0 < rho)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrconv : Tendsto r atTop (𝓝 rho))
     (htarget : ∀ n, riemannianBallOf (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric)
       (basepoint (σ n)) (r n) ⊆ maps.target n)
     (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
-      ∀ x ∈ maps.source n, ∀ v : TangentSpace ThreeModel x,
+      ∀ x ∈ maps.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         (1 - ε) * limit.metric.inner x v v ≤
           (scaleMetric (Q (σ n)) (hQ (σ n)) (L (σ n)).metric).inner (maps.partialDiffeomorph n x)
-            (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-            (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v))
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps.partialDiffeomorph n) x v))
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
       IsCompact (riemannianClosedBallOf limit.metric limit.basepoint R))
     (hradial : ∀ x : limit.M, riemannianEDistOf limit.metric limit.basepoint x < ENNReal.ofReal rho)
@@ -329,7 +330,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
           (scaleMetric (Q (σ (κ n))) (hQ (σ (κ n))) (L (σ (κ n))).metric)
           (basepoint (σ (κ n))) (z (κ n))) ∧
         (∀ n, γ n 0 = basepoint (σ (κ n)) ∧ γ n (ell n) = y n) ∧
-        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (γ n) (Icc 0 (ell n))) ∧
+        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (γ n) (Icc 0 (ell n))) ∧
         (∀ n, ∀ t ∈ Ico 0 (ell n),
           metricScalarAt (L (σ (κ n))).metric (γ n t) / Q (σ (κ n)) < A n) ∧
         (∀ n, ∀ t ∈ Icc 0 (ell n),
@@ -387,4 +388,4 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
     hends, hγ, hbelow, hbound, hmin, φ, g, hφ, hg, hbase, hconv, hstay, hscalar,
     hescape, hmissing, hblowup⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

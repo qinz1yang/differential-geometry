@@ -11,10 +11,9 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Component
 public section
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Calculus.PartialDerivative
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -39,7 +38,7 @@ private lemma chartChristoffel_differentiableAt_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (a b k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffel (I := I) g α a b k) y := by
+    DifferentiableAt ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y := by
   exact ((chartChristoffel_contDiffOn_interior (I := I) g α a b k).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
@@ -80,7 +79,7 @@ private lemma christ_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffel (I := I) g α i j k) y := by
+    DifferentiableAt ℝ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k) y := by
   exact ((chartChristoffel_contDiffOn_interior (I := I) g α i j k).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
@@ -90,7 +89,7 @@ private lemma christD_diffAt
     (d i j k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
     DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g α i j k)) y := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)) y := by
   have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
     (chartChristoffel_contDiffOn_interior (I := I) g α i j k) d
   exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
@@ -110,7 +109,7 @@ private lemma invD_diffAt
     (d a b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
     DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b)) y := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b)) y := by
   have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
     ((chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) d
   exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
@@ -120,32 +119,32 @@ theorem partialDeriv_chartRaisedConnectionDifference_eq
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k) y =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k) y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
-            (chartChristoffel (I := I) g α a b k y -
-              chartChristoffel (I := I) g_bg α a b k y)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+              ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y)
           + chartInvGramOnE (I := I) g α a b y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)) := by
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)) := by
   classical
-  have heq : DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k =
+  have heq : DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k =
       fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z) := by
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z) := by
     rfl
-  rw [show DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k) y =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+  rw [show DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k) y =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
           (fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b z *
-              (chartChristoffel (I := I) g α a b k z -
-                chartChristoffel (I := I) g_bg α a b k z)) y from by rw [heq]]
+              (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+                ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z)) y from by rw [heq]]
   have hsummand_diff : ∀ a b : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ
         (fun z : E => chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z)) y := by
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z)) y := by
     intro a b
     exact (chartInvGramOnE_differentiableAt_int' (I := I) g α a b hy).mul
       ((chartChristoffel_differentiableAt_int (I := I) g α a b k hy).sub
@@ -154,30 +153,30 @@ theorem partialDeriv_chartRaisedConnectionDifference_eq
       DifferentiableAt ℝ
         (fun z : E => ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b z *
-            (chartChristoffel (I := I) g α a b k z -
-              chartChristoffel (I := I) g_bg α a b k z)) y :=
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+              ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z)) y :=
     fun a => DifferentiableAt.fun_sum (fun b _ => hsummand_diff a b)
   rw [partialDeriv_sum (i := m) Finset.univ
       (fun a => fun z : E => ∑ b : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z))
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z))
       (fun a _ => hinner_diff a)]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [partialDeriv_sum (i := m) Finset.univ
       (fun b => fun z : E => chartInvGramOnE (I := I) g α a b z *
-        (chartChristoffel (I := I) g α a b k z -
-          chartChristoffel (I := I) g_bg α a b k z))
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z))
       (fun b _ => hsummand_diff a b)]
   refine Finset.sum_congr rfl (fun b _ => ?_)
   rw [partialDeriv_mul (i := m) (chartInvGramOnE (I := I) g α a b)
-      (fun z : E => chartChristoffel (I := I) g α a b k z -
-        chartChristoffel (I := I) g_bg α a b k z)
+      (fun z : E => ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z)
       (chartInvGramOnE_differentiableAt_int' (I := I) g α a b hy)
       ((chartChristoffel_differentiableAt_int (I := I) g α a b k hy).sub
         (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy))]
-  rw [partialDeriv_sub (i := m) (chartChristoffel (I := I) g α a b k)
-      (chartChristoffel (I := I) g_bg α a b k)
+  rw [partialDeriv_sub (i := m) (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)
       (chartChristoffel_differentiableAt_int (I := I) g α a b k hy)
       (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy)]
 
@@ -186,36 +185,36 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (d m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k)) y =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k)) y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y *
-            (chartChristoffel (I := I) g α a b k y -
-              chartChristoffel (I := I) g_bg α a b k y) +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g α a b k) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y) +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y) +
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y *
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+              ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
           chartInvGramOnE (I := I) g α a b y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k)) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)) := by
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)) y -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)) := by
   classical
   let s : Set E := interior (extChartAt I α).target
   have hs_open : IsOpen s := isOpen_interior
   have hEqOn : Set.EqOn
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k))
       (fun z => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
-            (chartChristoffel (I := I) g α a b k z -
-              chartChristoffel (I := I) g_bg α a b k z) +
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+              ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z) +
           chartInvGramOnE (I := I) g α a b z *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) z -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) z))) s := by
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) z -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) z))) s := by
     intro z hz
     exact partialDeriv_chartRaisedConnectionDifference_eq (I := I) g g_bg α m k hz
   have hCongr := partialDerivWithin_congr_of_eqOn_of_mem
@@ -224,12 +223,12 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
     partialDerivWithin_eq_partialDeriv_of_isOpen hs_open hy] at hCongr
   rw [hCongr]
   have hSummand : ∀ a b : Fin (Module.finrank ℝ E), DifferentiableAt ℝ
-      (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z) +
+      (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z) +
         chartInvGramOnE (I := I) g α a b z *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) z -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) z)) y := by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) z -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) z)) y := by
     intro a b
     exact ((invD_diffAt (I := I) g α m a b hy).mul
       ((christ_diffAt (I := I) g α a b k hy).sub
@@ -249,28 +248,28 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
   have hΓDdiff := (christD_diffAt (I := I) g α m a b k hy).sub
     (christD_diffAt (I := I) g_bg α m a b k hy)
   rw [partialDeriv_add (i := d)
-      (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
-        (chartChristoffel (I := I) g α a b k z -
-          chartChristoffel (I := I) g_bg α a b k z))
+      (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z))
       (fun z => chartInvGramOnE (I := I) g α a b z *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) z -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) z))
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) z -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) z))
       (hInvD.mul hΓdiff) (hInv.mul hΓDdiff),
     partialDeriv_mul (i := d)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b))
-      (fun z => chartChristoffel (I := I) g α a b k z -
-        chartChristoffel (I := I) g_bg α a b k z) hInvD hΓdiff,
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b))
+      (fun z => ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k z -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k z) hInvD hΓdiff,
     partialDeriv_mul (i := d) (chartInvGramOnE (I := I) g α a b)
-      (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) z -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) z)
+      (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) z -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) z)
       hInv hΓDdiff,
-    partialDeriv_sub (i := d) (chartChristoffel (I := I) g α a b k)
-      (chartChristoffel (I := I) g_bg α a b k)
+    partialDeriv_sub (i := d) (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)
       (christ_diffAt (I := I) g α a b k hy)
       (christ_diffAt (I := I) g_bg α a b k hy),
     partialDeriv_sub (i := d)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k))
       (christD_diffAt (I := I) g α m a b k hy)
       (christD_diffAt (I := I) g_bg α m a b k hy)]
   ring
@@ -282,40 +281,40 @@ theorem chartRaisedConnectionDifference_partialDeriv2_abs_le
     (d m k : Fin (Module.finrank ℝ E))
     {M_b D T P R S : ℝ} (hMb_nn : 0 ≤ M_b) (hD_nn : 0 ≤ D) (hT_nn : 0 ≤ T)
     (hMb : ∀ a b, |chartInvGramOnE (I := I) g α a b y| ≤ M_b)
-    (hD : ∀ e a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
+    (hD : ∀ e a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
       (chartInvGramOnE (I := I) g α a b) y| ≤ D)
-    (hT : ∀ e r a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g α a b)) y| ≤ T)
-    (hP : ∀ a b, |chartChristoffel (I := I) g α a b k y -
-      chartChristoffel (I := I) g_bg α a b k y| ≤ P)
-    (hR : ∀ e a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (chartChristoffel (I := I) g α a b k) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y| ≤ R)
-    (hS : ∀ e r a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g α a b k)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g_bg α a b k)) y| ≤ S) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k)) y| ≤
+    (hT : ∀ e r a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g α a b)) y| ≤ T)
+    (hP : ∀ a b, |ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+      ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y| ≤ P)
+    (hR : ∀ e a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y| ≤ R)
+    (hS : ∀ e r a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y| ≤ S) :
+    |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g g_bg α k)) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (T * P + 2 * D * R + M_b * S) := by
   classical
   rw [partialDeriv2_chartRaisedConnectionDifference_eq (I := I) g g_bg α d m k hy]
   have hterm : ∀ a b : Fin (Module.finrank ℝ E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y *
-          (chartChristoffel (I := I) g α a b k y -
-            chartChristoffel (I := I) g_bg α a b k y) +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g α a b k) y -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y) +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) y -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y) +
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y *
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) +
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k) y -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
         chartInvGramOnE (I := I) g α a b y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k)) y -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)| ≤
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)) y -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)| ≤
         T * P + 2 * D * R + M_b * S := by
     intro a b
     calc
@@ -349,170 +348,170 @@ theorem chartRaisedConnectionDifference_partialDeriv2_sub_abs_le
     (hMb_nn : 0 ≤ M_b) (hD_nn : 0 ≤ D) (hT_nn : 0 ≤ T)
     (hC₀_nn : 0 ≤ C₀) (hC₁_nn : 0 ≤ C₁) (hC₂_nn : 0 ≤ C₂)
     (hMb₂ : ∀ a b, |chartInvGramOnE (I := I) g₂ α a b y| ≤ M_b)
-    (hD₂ : ∀ e a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
+    (hD₂ : ∀ e a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
       (chartInvGramOnE (I := I) g₂ α a b) y| ≤ D)
-    (hT₂ : ∀ e r a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a b)) y| ≤ T)
-    (hP₁ : ∀ a b, |chartChristoffel (I := I) g₁ α a b k y -
-      chartChristoffel (I := I) g_bg α a b k y| ≤ P)
-    (hR₁ : ∀ e a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (chartChristoffel (I := I) g₁ α a b k) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y| ≤ R)
-    (hS₁ : ∀ e r a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g₁ α a b k)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g_bg α a b k)) y| ≤ S)
+    (hT₂ : ∀ e r a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a b)) y| ≤ T)
+    (hP₁ : ∀ a b, |ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+      ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y| ≤ P)
+    (hR₁ : ∀ e a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y| ≤ R)
+    (hS₁ : ∀ e r a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y| ≤ S)
     (hInv : ∀ a b, |chartInvGramOnE (I := I) g₁ α a b y -
       chartInvGramOnE (I := I) g₂ α a b y| ≤
-        C₀ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hInvD : ∀ e a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
+        C₀ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
+    (hInvD : ∀ e a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
         (chartInvGramOnE (I := I) g₁ α a b) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartInvGramOnE (I := I) g₂ α a b) y| ≤
-        C₁ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hInvD2 : ∀ e r a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₁ α a b)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a b)) y| ≤
-        C₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hΓ : ∀ a b q, |chartChristoffel (I := I) g₁ α a b q y -
-      chartChristoffel (I := I) g₂ α a b q y| ≤
-        G₀ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hΓD : ∀ e a b q, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (chartChristoffel (I := I) g₁ α a b q) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₂ α a b q) y| ≤
-        G₁ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hΓD2 : ∀ e r a b q, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g₁ α a b q)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g₂ α a b q)) y| ≤
-        G₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g₁ g_bg α k)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g₂ g_bg α k)) y| ≤
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (chartInvGramOnE (I := I) g₂ α a b) y| ≤
+        C₁ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
+    (hInvD2 : ∀ e r a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₁ α a b)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a b)) y| ≤
+        C₂ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
+    (hΓ : ∀ a b q, |ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b q y -
+      ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b q y| ≤
+        G₀ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
+    (hΓD : ∀ e a b q, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b q) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b q) y| ≤
+        G₁ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y)
+    (hΓD2 : ∀ e r a b q, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b q)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) r (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b q)) y| ≤
+        G₂ * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y) :
+    |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g₁ g_bg α k)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) g₂ g_bg α k)) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         ((C₂ * P + T * G₀) + 2 * (C₁ * R + D * G₁) + (C₀ * S + M_b * G₂)) *
-        DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
-  set J : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y with hJ_def
-  have hJ_nn : 0 ≤ J := DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum_nonneg (I := I) (M := M) g₁ g₂ α y
+  set J : ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y with hJ_def
+  have hJ_nn : 0 ≤ J := DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet3DiffSum_nonneg (I := I) (M := M) g₁ g₂ α y
   let K : ℝ := (C₂ * P + T * G₀) + 2 * (C₁ * R + D * G₁) + (C₀ * S + M_b * G₂)
   rw [partialDeriv2_chartRaisedConnectionDifference_eq (I := I) g₁ g_bg α d m k hy,
     partialDeriv2_chartRaisedConnectionDifference_eq (I := I) g₂ g_bg α d m k hy,
     ← Finset.sum_sub_distrib]
   simp_rw [← Finset.sum_sub_distrib]
   let F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun a b =>
-    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b)) y *
-        (chartChristoffel (I := I) g₁ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y) +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₁ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y) +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₁ α a b) y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y) +
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b)) y *
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₁ α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
       chartInvGramOnE (I := I) g₁ α a b y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)) -
-    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b)) y *
-        (chartChristoffel (I := I) g₂ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y) +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₂ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y) +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₂ α a b) y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y) +
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)) -
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b)) y *
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₂ α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) +
       chartInvGramOnE (I := I) g₂ α a b y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y))
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y))
   change |∑ a, ∑ b, F a b| ≤ (Module.finrank ℝ E : ℝ) ^ 2 * K * J
   refine (abs_sum2_bnd F (C := K * J) ?_).trans_eq ?_
   · intro a b
     dsimp only [F]
-    let A₁ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b)) y *
-      (chartChristoffel (I := I) g₁ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y)
-    let A₂ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b)) y *
-      (chartChristoffel (I := I) g₂ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y)
-    let B₁ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₁ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y)
-    let B₂ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₂ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g_bg α a b k) y)
-    let C₁' : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₁ α a b) y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)
-    let C₂' : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₂ α a b) y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)
+    let A₁ : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b)) y *
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y)
+    let A₂ : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b)) y *
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k y -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y)
+    let B₁ : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)
+    let B₂ : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)
+    let C₁' : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₁ α a b) y *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)
+    let C₂' : ℝ := DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g₂ α a b) y *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)
     let L₁ : ℝ := chartInvGramOnE (I := I) g₁ α a b y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k)) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)
     let L₂ : ℝ := chartInvGramOnE (I := I) g₂ α a b y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k)) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k)) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)
     change |(A₁ + B₁ + C₁' + L₁) - (A₂ + B₂ + C₂' + L₂)| ≤ K * J
-    have hΓ0 : |(chartChristoffel (I := I) g₁ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y) -
-        (chartChristoffel (I := I) g₂ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y)| ≤ G₀ * J := by
-      rw [show (chartChristoffel (I := I) g₁ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y) -
-        (chartChristoffel (I := I) g₂ α a b k y -
-          chartChristoffel (I := I) g_bg α a b k y) =
-        chartChristoffel (I := I) g₁ α a b k y -
-          chartChristoffel (I := I) g₂ α a b k y by ring]
+    have hΓ0 : |(ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) -
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y)| ≤ G₀ * J := by
+      rw [show (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) -
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k y) =
+        ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k y by ring]
       exact hΓ a b k
-    have hΓ1 : ∀ e, |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-            (chartChristoffel (I := I) g₁ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y) -
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₂ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y)| ≤
+    have hΓ1 : ∀ e, |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) -
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y)| ≤
         G₁ * J := by
       intro e
-      rw [show (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₁ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y) -
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₂ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g_bg α a b k) y) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₁ α a b k) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartChristoffel (I := I) g₂ α a b k) y by ring]
+      rw [show (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) -
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k) y) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) e (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k) y by ring]
       exact hΓD e a b k
-    have hΓ2 : |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y) -
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y)| ≤
+    have hΓ2 : |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y) -
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y)| ≤
         G₂ * J := by
-      rw [show (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y) -
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k)) y) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k)) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k)) y by ring]
+      rw [show (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y) -
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g_bg α a b k)) y) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α a b k)) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α a b k)) y by ring]
       exact hΓD2 d m a b k
     have hA : |A₁ - A₂| ≤ (C₂ * P + T * G₀) * J := by
       dsimp only [A₁, A₂]

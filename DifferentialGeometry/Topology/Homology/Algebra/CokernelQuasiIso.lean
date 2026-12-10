@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
   {A K B L : _root_.HomologicalComplex C c}
   (i : A ⟶ K) (j : B ⟶ L)
@@ -33,4 +33,4 @@ theorem quasiIso_cokernel_map [Mono i] [Mono j]
   exact _root_.HomologicalComplex.HomologySequence.quasiIso_τ₃ φ
     (cokernelSequence_shortExact i) (cokernelSequence_shortExact j) ha hb
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

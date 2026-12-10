@@ -44,10 +44,10 @@ private theorem fromTangentSpace_apply {G : Type*} [NormedAddCommGroup G] [Norme
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-theorem augDeriv_injective (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
-    (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (hPc : ∀ v, Pc (Tint v) = v)
+theorem augDeriv_injective (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
+    (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (hPc : ∀ v, Pc (Tint v) = v)
     (Tb : κ → E →L[ℝ] ℝ × ℝ) : Function.Injective (augDeriv Tint Tb) := by
-  let R : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] E := Pc.comp augIntProjCLM
+  let R : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] E := Pc.comp augIntProjCLM
   have hleft : ∀ v, R (augDeriv Tint Tb v) = v := by
     intro v
     change Pc (augIntProjCLM (augDeriv Tint Tb v)) = v
@@ -71,30 +71,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} 
   [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 theorem blockRestrict_disjSum_augDeriv (s : Finset ι)
-    (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (hfix : ∀ v, blockRestrict s (Tint v) = Tint v)
+    (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (hfix : ∀ v, DifferentialGeometry.Geometry.Metric.blockRestrict s (Tint v) = Tint v)
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (v : E) :
-    blockRestrict (s.disjSum Finset.univ) (augDeriv Tint Tb v) = augDeriv Tint Tb v := by
-  have hfix' : ∀ y, blockRestrict (s.disjSum Finset.univ) (augDeriv Tint Tb y) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) (augDeriv Tint Tb v) = augDeriv Tint Tb v := by
+  have hfix' : ∀ y, DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) (augDeriv Tint Tb y) =
       augDeriv Tint Tb y := by
     intro y
     refine PiLp.ext fun t => ?_
-    rw [blockRestrict_apply]
+    rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
     rcases t with i | b
     · by_cases hi : i ∈ s
       · rw [ite_eq_left (Finset.inl_mem_disjSum.mpr hi)]
       · rw [ite_eq_right (fun h => hi (Finset.inl_mem_disjSum.mp h)), augDeriv_apply_inl]
-        have h := congrArg (fun z : BlockSpace (fun _ : ι => ℝ²) => z i) (hfix y)
-        simp only [blockRestrict_apply, ite_eq_right hi] at h
+        have h := congrArg (fun z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) => z i) (hfix y)
+        simp only [DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_right hi] at h
         exact h
     · rw [ite_eq_left (Finset.inr_mem_disjSum.mpr (Finset.mem_univ b))]
   have h := DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq
-    (I := 𝓘(ℝ, E)) (M := E) (blockRestrict (s.disjSum Finset.univ))
-    (f := (augDeriv Tint Tb : E →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
+    (I := 𝓘(ℝ, E)) (M := E) (DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ))
+    (f := (augDeriv Tint Tb : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
     (x := (0 : E)) (Filter.Eventually.of_forall hfix') v
   have hfderiv : fderiv ℝ (fun y => augDeriv Tint Tb y) (0 : E) =
       augDeriv Tint Tb := (augDeriv Tint Tb).fderiv
   rw [mvfderiv_eq_fderiv, hfderiv] at h
-  change blockRestrict (s.disjSum Finset.univ) ((augDeriv Tint Tb) v) =
+  change DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) ((augDeriv Tint Tb) v) =
     (augDeriv Tint Tb) v at h
   exact h
 
@@ -105,35 +105,35 @@ section Functionals
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} [Fintype ι]
   [Fintype κ] [DecidableEq κ]
 
-theorem blockMarkerCLM_inl_augDeriv (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
+theorem blockMarkerCLM_inl_augDeriv (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (t : ι) (v : E) :
     blockMarkerCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) (augDeriv Tint Tb v) =
       (Tint v t).snd := by
   rw [blockMarkerCLM_apply, augDeriv_apply_inl]
 
-theorem blockProjCLM_inl_augDeriv (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
+theorem blockProjCLM_inl_augDeriv (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (t : ι) (v : E) :
     blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) (augDeriv Tint Tb v) =
       Tint v t := by
   rw [blockProjCLM_apply, augDeriv_apply_inl]
 
-theorem range_augDeriv_le_ker_marker (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
+theorem range_augDeriv_le_ker_marker (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (t : ι) (h : ∀ v, (Tint v t).snd = 0) :
-    LinearMap.range (augDeriv Tint Tb : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
+    LinearMap.range (augDeriv Tint Tb : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
       LinearMap.ker ((blockMarkerCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) :
-        BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ) : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] ℝ) := by
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] ℝ) := by
   rintro _ ⟨v, rfl⟩
   rw [LinearMap.mem_ker]
   change blockMarkerCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) (augDeriv Tint Tb v) = 0
   rw [blockMarkerCLM_inl_augDeriv]
   exact h v
 
-theorem range_augDeriv_le_ker_block (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
+theorem range_augDeriv_le_ker_block (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (t : ι) (h : ∀ v, Tint v t = 0) :
-    LinearMap.range (augDeriv Tint Tb : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
+    LinearMap.range (augDeriv Tint Tb : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
       LinearMap.ker ((blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) :
-        BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-          BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   rintro _ ⟨v, rfl⟩
   exact LinearMap.mem_ker.mpr
     ((blockProjCLM_inl_augDeriv Tint Tb t v).trans (h v))
@@ -146,27 +146,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} 
   [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 theorem augmented_plane_dimension
-    (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) {z : E}
-    (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ u, Pc ((Kint ∘ Φint) u) = u)
-    (s : Finset ι) (hQ : ∀ u, blockRestrict s ((Kint ∘ Φint) u) = (Kint ∘ Φint) u)
+    (Kint : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    (Φint : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) {z : E}
+    (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ u, Pc ((Kint ∘ Φint) u) = u)
+    (s : Finset ι) (hQ : ∀ u, DifferentialGeometry.Geometry.Metric.blockRestrict s ((Kint ∘ Φint) u) = (Kint ∘ Φint) u)
     (hint : DifferentiableAt ℝ (Kint ∘ Φint) z) (hb : ∀ b ∈ J, DifferentiableAt ℝ (Φb b) z) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘
-        augmentedModel Φint J Φb) z : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²))) =
+        augmentedModel Φint J Φb) z : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) =
       Module.finrank ℝ E ∧
     ∀ w ∈ LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘
-        augmentedModel Φint J Φb) z : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)),
-      blockRestrict (s.disjSum Finset.univ) w = w := by
+        augmentedModel Φint J Φb) z : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)),
+      DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) w = w := by
   rw [fderiv_augmented_pruned Kint hint hb]
   refine ⟨LinearMap.finrank_range_of_inj (augDeriv_injective Pc _ (leftInverse_fderiv Pc hPc hint) _), ?_⟩
   rintro _ ⟨v, rfl⟩
-  have hfix : ∀ v, blockRestrict s (fderiv ℝ (Kint ∘ Φint) z v) =
+  have hfix : ∀ v, DifferentialGeometry.Geometry.Metric.blockRestrict s (fderiv ℝ (Kint ∘ Φint) z v) =
       fderiv ℝ (Kint ∘ Φint) z v := fun v => by
     have h := DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq
-      (I := 𝓘(ℝ, E)) (M := E) (blockRestrict s) (f := fun y => (Kint ∘ Φint) y)
+      (I := 𝓘(ℝ, E)) (M := E) (DifferentialGeometry.Geometry.Metric.blockRestrict s) (f := fun y => (Kint ∘ Φint) y)
       (x := z) (Filter.Eventually.of_forall hQ) v
     rw [mvfderiv_eq_fderiv] at h
-    change blockRestrict s ((fderiv ℝ (Kint ∘ Φint) z) v) =
+    change DifferentialGeometry.Geometry.Metric.blockRestrict s ((fderiv ℝ (Kint ∘ Φint) z) v) =
       (fderiv ℝ (Kint ∘ Φint) z) v at h
     exact h
   exact blockRestrict_disjSum_augDeriv s _ hfix _ v

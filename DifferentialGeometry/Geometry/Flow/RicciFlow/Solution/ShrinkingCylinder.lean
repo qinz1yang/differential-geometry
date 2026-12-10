@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 
@@ -80,7 +80,7 @@ theorem ricciTensor_shrinkingCylinderMetric (t : ℝ)
     ((ricciTensor_scaleMetric (sphereScale t) (sphereScale_pos t)
       (roundMetric (E := E) (n := 2)) x.1 v.1 w.1).trans
         (by
-          have h := ricciTensor_roundSphere (n := 2) x.1 v.1 w.1
+          have h := DifferentialGeometry.Geometry.Metric.Sphere.Round.ricciTensor_roundSphere (n := 2) x.1 v.1 w.1
           norm_num at h ⊢
           exact h))
 
@@ -123,7 +123,7 @@ private theorem shrinkingCylinderMetric_jointGram
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod ((𝓡 2).prod 𝓘(ℝ))) 𝓘(ℝ) ∞
       (fun p : ℝ × (Metric.sphere (0 : E) 1 × ℝ) =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (shrinkingCylinderMetric (E := E) p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (shrinkingCylinderMetric (E := E) p.1) x₀ p.2 i j)
       (Ico a b ×ˢ
         (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
           (TangentSpace ((𝓡 2).prod 𝓘(ℝ))) x₀).baseSet) := by
@@ -134,9 +134,9 @@ private theorem shrinkingCylinderMetric_jointGram
   have hstatic (g : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ))
       (Metric.sphere (0 : E) 1 × ℝ)) :
       ContMDiffOn (𝓘(ℝ, ℝ).prod ((𝓡 2).prod 𝓘(ℝ))) 𝓘(ℝ) ∞
-        (fun p : ℝ × (Metric.sphere (0 : E) 1 × ℝ) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ p.2 i j)
+        (fun p : ℝ × (Metric.sphere (0 : E) 1 × ℝ) => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ p.2 i j)
         (Ico a b ×ˢ U) :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn g x₀ i j).comp contMDiffOn_snd
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn g x₀ i j).comp contMDiffOn_snd
       (fun _ hp => hp.2)
   have ha : ContMDiffOn (𝓘(ℝ, ℝ).prod ((𝓡 2).prod 𝓘(ℝ))) 𝓘(ℝ) ∞
       (fun p : ℝ × (Metric.sphere (0 : E) 1 × ℝ) => 1 - 2 * p.1)
@@ -148,12 +148,12 @@ private theorem shrinkingCylinderMetric_jointGram
   apply ((ha.mul (hstatic g₀)).add (hb.mul (hstatic g₁))).congr
   intro p hp
   dsimp only [Pi.mul_apply, Pi.add_apply]
-  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   exact shrinkingCylinderMetric_interpolate (hp.1.2.trans_le hbone) p.2 _ _
 
 theorem shrinkingCylinderMetric_isSolutionOn_interval {a b : ℝ} (hab : a < b) (hbone : b ≤ 1) :
     IsSolutionOn ({ metric := shrinkingCylinderMetric (E := E) } :
-      SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ)) (RealTimeInterval.closedOpen a b hab) := by
+      SolutionBasic.SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab (shrinkingCylinderMetric (E := E))
     (shrinkingCylinderMetric_jointGram hbone)
   intro t ht x v w

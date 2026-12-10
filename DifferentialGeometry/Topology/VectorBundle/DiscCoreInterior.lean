@@ -79,7 +79,7 @@ theorem exists_partialDiffeomorph_discCore_interior
     change (T⁻¹) ^ 2 * inner ℝ (c • z.2) (c • z.2) = c ^ 2 * ((T⁻¹) ^ 2 * inner ℝ z.2 z.2)
     rw [real_inner_smul_left, real_inner_smul_right]
     ring
-  obtain ⟨Ψ₀, hΨ₀s, hΨ₀t, -, -⟩ := VectorBundle.exists_openDisk_partialDiffeomorph Q hQ hQ0 hQsmul
+  obtain ⟨Ψ₀, hΨ₀s, hΨ₀t, -, -⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_openDisk_partialDiffeomorph Q hQ hQ0 hQsmul
   have hQdisc : {z : TotalSpace F V | Q z < 1} = {z | ‖z.2‖ < T} := by
     ext z
     change (T⁻¹) ^ 2 * inner ℝ z.2 z.2 < 1 ↔ ‖z.2‖ < T
@@ -102,7 +102,7 @@ theorem exists_partialDiffeomorph_discCore_interior
     have hint : interior (e.symm ⁻¹' {z : TotalSpace F V | ‖z.2‖ ≤ T}) =
         e.symm ⁻¹' interior {z : TotalSpace F V | ‖z.2‖ ≤ T} :=
       (e.symm.toHomeomorph.preimage_interior _).symm
-    rw [hOdef, hpre, hint, DifferentialGeometry.VectorBundle.interior_closedDisc_eq_openDisc
+    rw [hOdef, hpre, hint, DifferentialGeometry.Topology.VectorBundle.interior_closedDisc_eq_openDisc
       (continuous_fiberNorm IB (F := F) (V := V)) hT]
     exact image_preimage_eq _ e.symm.surjective
   obtain ⟨Φ₀, hΦ₀s, hΦ₀t, hΦ₀⟩ := Topology.Manifold.exists_partialDiffeomorph_restrict

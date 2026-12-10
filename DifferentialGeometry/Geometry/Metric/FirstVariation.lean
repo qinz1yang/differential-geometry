@@ -18,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 private theorem inner_nonpos_of_minimizingDirection_of_nearest
     {r : ℕ∞}

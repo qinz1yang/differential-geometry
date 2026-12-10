@@ -6,8 +6,6 @@ public import DifferentialGeometry.Topology.Compactness.Support
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -15,32 +13,31 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData
 
-open Filter Set Bundle _root_.Manifold
+
+open Filter Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace NetLimitData
 
-noncomputable def hatSourceBall (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+
+noncomputable def hatSourceBall (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (r : Real) (n : Nat) :
     Set (X.obj (L.φ n)).M :=
   letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
@@ -50,9 +47,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 @[simp] theorem hatSourceBall_subseq
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (r : Real) (n : Nat) {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     NetLimitData.hatSourceBall (I := I) (X := X) hd P (L.subseq hψ) r n =
       NetLimitData.hatSourceBall (I := I) (X := X) hd P L r (ψ n) := rfl
@@ -61,9 +58,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatSource_nhds
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     {R s : Real} (n : Nat) (hRs : R < s)
     {x : (X.obj (L.φ n)).M}
     (hx : x ∈ hatSourceBall (I := I) (X := X) hd P L R n) :
@@ -83,7 +80,7 @@ theorem hatSource_nhds
            Metric.ball Y.basepoint s) := by
       let : MetricSpace Y.M := (P (L.φ n)).ms
       exact Metric.isOpen_ball
-    rw [ProperMetricOn.top_eq Y (P (L.φ n))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Y (P (L.φ n))] at hb
     exact hb
   have hxopen :
       x ∈ (letI : MetricSpace Y.M := (P (L.φ n)).ms
@@ -100,15 +97,15 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatSourceCompact
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (r : Real) (n : Nat) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     IsCompact (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n) := by
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
   have : ProperSpace (X.obj (L.φ n)).M := (P (L.φ n)).proper
-  have htop := ProperMetricOn.top_eq (X.obj (L.φ n)) (P (L.φ n))
+  have htop := CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj (L.φ n)) (P (L.φ n))
   have hcompact :
       @IsCompact (X.obj (L.φ n)).M
         (P (L.φ n)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -122,10 +119,10 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem sourceComplete
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
-    (n : Nat) (hX : SeqMetricComplete (I := I) X) :
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
+    (n : Nat) (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -146,16 +143,16 @@ theorem sourceComplete
     letI : EMetricSpace (X.obj (L.φ n)).M :=
       EMetricSpace.ofRiemannianMetric I (X.obj (L.φ n)).M
     CompleteSpace (X.obj (L.φ n)).M := by
-  have h := MetricComplete.complete (I := I) (X.obj (L.φ n)) (hX.complete (L.φ n))
+  have h := CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n)) (hX.complete (L.φ n))
   simpa using h
 
 omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatBallInCompact
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (gamma : Fin (pb.A r)) :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     exists K : Set (X.obj (L.φ k)).M, IsCompact K ∧
@@ -165,7 +162,7 @@ theorem hatBallInCompact
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   have : ProperSpace (X.obj (L.φ k)).M := (P (L.φ k)).proper
-  have htop := ProperMetricOn.top_eq (X.obj (L.φ k)) (P (L.φ k))
+  have htop := CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj (L.φ k)) (P (L.φ k))
   cases hcenter : seqCenter hd D P (L.φ k) (gamma : Nat) with
   | none =>
       refine ⟨∅, isCompact_empty, ?_⟩
@@ -185,9 +182,9 @@ theorem hatBallInCompact
           simpa [NetLimitData.hatBall, hcenter, Metric.mem_ball] using hx
         simpa [Metric.mem_closedBall] using le_of_lt hdist
 
-noncomputable def hatSourceCage (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+noncomputable def hatSourceCage (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) (gamma : Fin (pb.A r)) :
     Set (X.obj (L.φ n)).M :=
   letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
@@ -201,9 +198,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 @[simp] theorem hatSourceCage_subseq
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) (gamma : Fin (pb.A r))
     {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     NetLimitData.hatSourceCage (I := I) (X := X) hd P (L.subseq hψ) pb r n gamma =
@@ -215,9 +212,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hat_source_cage_compact_and_covers_ball_intersection
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) (gamma : Fin (pb.A r)) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     IsCompact (NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma) ∧
@@ -248,9 +245,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatCageCompact
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     forall gamma : Fin (pb.A r),
@@ -263,9 +260,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatCageSub
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     forall gamma : Fin (pb.A r),
@@ -282,9 +279,9 @@ omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem hatCageInClosed
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat) (gamma : Fin (pb.A r))
     {c : (X.obj (L.φ n)).M}
     (hc : seqCenter hd D P (L.φ n) (gamma : Nat) = some c) :
@@ -294,7 +291,7 @@ theorem hatCageInClosed
       Metric.closedBall c (4 * L.lamInf (gamma : Nat)) := by
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
-  have htop := ProperMetricOn.top_eq (X.obj (L.φ n)) (P (L.φ n))
+  have htop := CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj (L.φ n)) (P (L.φ n))
   have hclosed :
       @IsClosed (X.obj (L.φ n)).M (X.obj (L.φ n)).topology
         (Metric.closedBall c (4 * L.lamInf (gamma : Nat))) := by
@@ -324,9 +321,9 @@ theorem hatCageInClosed
 omit [Module.Finite ℝ E] in
 theorem hat_source_cage_subset_normalChartAt_source_of_ball
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M) (gamma : Fin (pb.A r))
     (hcenter : seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
@@ -361,9 +358,9 @@ theorem hat_source_cage_subset_normalChartAt_source_of_ball
 omit [Module.Finite ℝ E] in
 theorem hat_source_cage_subset_normalChartAt_source_of_radius
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M) (gamma : Fin (pb.A r))
     (hcenter : seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
@@ -375,7 +372,7 @@ theorem hat_source_cage_subset_normalChartAt_source_of_radius
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
         (X.obj (L.φ n)).t2TangentBundle
       4 * L.lamInf (gamma : Nat) <
-        metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma)) :
+        Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma)) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -387,14 +384,14 @@ theorem hat_source_cage_subset_normalChartAt_source_of_radius
   exact
     NetLimitData.hat_source_cage_subset_normalChartAt_source_of_ball (X := X) hd P L pb r n center gamma
       hcenter
-      (closedBall_subset_normalChartAt_source_of_radius (I := I) (Y := X.obj (L.φ n)) (P := P (L.φ n)) hR)
+      (Gluing.Source.closedBall_subset_normalChartAt_source_of_radius (I := I) (Y := X.obj (L.φ n)) (P := P (L.φ n)) hR)
 
 omit [Module.Finite ℝ E] in
 theorem hat_source_cage_subset_normalChartAt_source
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (hR :
@@ -408,7 +405,7 @@ theorem hat_source_cage_subset_normalChartAt_source
         seqCenter hd D P (L.φ n) (gamma : Nat) = some c ->
           c = center gamma ∧
             4 * L.lamInf (gamma : Nat) <
-              metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) :
+              Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -430,9 +427,9 @@ theorem hat_source_cage_subset_normalChartAt_source
 omit [Module.Finite ℝ E] in
 theorem exists_compact_source_cages_for_weight_support
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (n : Nat)
     {s : Set (X.obj (L.φ n)).M} {ι : Type*}
     (mu : (X.obj (L.φ n)).M -> ι -> Real)
@@ -544,7 +541,7 @@ theorem exists_compact_source_cages_for_weight_support
     rcases hv with ⟨x, hx, rfl⟩
     exact (hK gamma).2.2 x hx
 
-end NetLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData

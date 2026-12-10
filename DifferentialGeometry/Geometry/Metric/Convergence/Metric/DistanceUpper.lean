@@ -10,7 +10,7 @@ open Filter Set Bundle Manifold MeasureTheory
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,4 +58,4 @@ theorem eventually_riemannianEDistOf_lt_of_compact_metric_upper
     _ = ENNReal.ofReal (B * S) := (ENNReal.ofReal_mul hBpos.le).symm
     _ < ENNReal.ofReal R := (ENNReal.ofReal_lt_ofReal_iff hR).mpr hBS
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Convergence

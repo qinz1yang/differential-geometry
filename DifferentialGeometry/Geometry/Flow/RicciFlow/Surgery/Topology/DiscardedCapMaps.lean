@@ -21,21 +21,21 @@ universe u
 namespace CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
-  [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
+  [TopologicalSpace D] [TopologicalSpace N] (E : DifferentialGeometry.Topology.ThreeManifold.CutCapTopology M Q D N)
 
-def discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b) : C(Topology.Manifold.ThreeBall, D) where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b) : C(Topology.Manifold.ThreeBall, D) where
   toFun := fun x => Classical.choose (hb x)
   continuous_toFun := by
     apply (_root_.Topology.IsEmbedding.inr (X := Q) (Y := D)).isInducing.continuous_iff.mpr
     exact (E.presentation.continuous.comp (E.capping.cap b).continuous).congr
       fun x => (Classical.choose_spec (hb x)).symm
 
-@[simp] theorem inr_discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b)
+@[simp] theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.inr_discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b)
     (x : Topology.Manifold.ThreeBall) :
     Sum.inr (E.discardedCap b hb x) = E.presentation (E.capping.cap b x) :=
   Classical.choose_spec (hb x)
 
-theorem discardedCap_isEmbedding (b : E.tubes.Boundary) (hb : E.capDiscarded b) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCap_isEmbedding (b : E.tubes.Boundary) (hb : E.capDiscarded b) :
     _root_.Topology.IsEmbedding (E.discardedCap b hb) := by
   apply (_root_.Topology.IsEmbedding.inr (X := Q) (Y := D)).of_comp_iff.mp
   have heq : (Sum.inr : D → Q ⊕ D) ∘ E.discardedCap b hb =
@@ -43,13 +43,13 @@ theorem discardedCap_isEmbedding (b : E.tubes.Boundary) (hb : E.capDiscarded b) 
   rw [heq]
   exact E.presentation.isEmbedding.comp (E.capping.capEmbedding b)
 
-theorem core_presentation_mem_range_inr (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.core_presentation_mem_range_inr (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
     E.presentation (E.capping.coreInclusion x.1) ∈ range (Sum.inr : D → Q ⊕ D) := by
   cases h : E.presentation (E.capping.coreInclusion x.1) with
   | inl q => exact (x.2 ⟨q, h⟩).elim
   | inr d => exact ⟨d, rfl⟩
 
-def discardedCoreInclusion : C({x : E.tubes.core // x ∉ E.retainedCore}, D) where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCoreInclusion : C({x : E.tubes.core // x ∉ E.retainedCore}, D) where
   toFun := fun x => Classical.choose (E.core_presentation_mem_range_inr x)
   continuous_toFun := by
     apply (_root_.Topology.IsEmbedding.inr (X := Q) (Y := D)).isInducing.continuous_iff.mpr
@@ -57,11 +57,11 @@ def discardedCoreInclusion : C({x : E.tubes.core // x ∉ E.retainedCore}, D) wh
       (E.capping.coreInclusion.continuous.comp continuous_subtype_val)).congr
         fun x => (Classical.choose_spec (E.core_presentation_mem_range_inr x)).symm
 
-@[simp] theorem inr_discardedCoreInclusion (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
+@[simp] theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.inr_discardedCoreInclusion (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
     Sum.inr (E.discardedCoreInclusion x) = E.presentation (E.capping.coreInclusion x.1) :=
   Classical.choose_spec (E.core_presentation_mem_range_inr x)
 
-theorem discardedCoreInclusion_isEmbedding :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCoreInclusion_isEmbedding :
     _root_.Topology.IsEmbedding E.discardedCoreInclusion := by
   apply (_root_.Topology.IsEmbedding.inr (X := Q) (Y := D)).of_comp_iff.mp
   have heq : (Sum.inr : D → Q ⊕ D) ∘ E.discardedCoreInclusion =
@@ -71,8 +71,8 @@ theorem discardedCoreInclusion_isEmbedding :
   exact E.presentation.isEmbedding.comp
     (E.capping.coreEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal)
 
-theorem discardedCap_boundary (b : E.tubes.Boundary) (hb : E.capDiscarded b)
-    (y : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCap_boundary (b : E.tubes.Boundary) (hb : E.capDiscarded b)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     E.discardedCap b hb (Topology.Manifold.sphereToThreeBall y) =
       E.discardedCoreInclusion
         ⟨E.tubes.coreBoundarySphere b (E.capping.attaching b y),
@@ -80,7 +80,7 @@ theorem discardedCap_boundary (b : E.tubes.Boundary) (hb : E.capDiscarded b)
   apply Sum.inr_injective (α := Q)
   rw [E.inr_discardedCap, E.inr_discardedCoreInclusion, E.capping.boundary_eq]
 
-theorem pairwise_disjoint_discardedCaps :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.pairwise_disjoint_discardedCaps :
     Pairwise fun b c : {b : E.tubes.Boundary // E.capDiscarded b} =>
       Disjoint (range (E.discardedCap b.1 b.2)) (range (E.discardedCap c.1 c.2)) := by
   intro b c hbc
@@ -91,10 +91,10 @@ theorem pairwise_disjoint_discardedCaps :
   refine ⟨y, E.presentation.injective ?_⟩
   rw [← E.inr_discardedCap b.1 b.2 x, ← E.inr_discardedCap c.1 c.2 y, hy]
 
-theorem discardedCoreInclusion_inter_discardedCap (b : E.tubes.Boundary)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCoreInclusion_inter_discardedCap (b : E.tubes.Boundary)
     (hb : E.capDiscarded b) :
     range E.discardedCoreInclusion ∩ range (E.discardedCap b hb) =
-      range (fun y : Sphere 2 => E.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := by
+      range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := by
   ext d
   constructor
   · rintro ⟨⟨x, hx⟩, ⟨y, rfl⟩⟩
@@ -116,7 +116,7 @@ theorem discardedCoreInclusion_inter_discardedCap (b : E.tubes.Boundary)
       E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b hb _⟩,
       (E.discardedCap_boundary b hb y).symm⟩, mem_range_self _⟩
 
-theorem discardedCoreInclusion_union_discardedCaps :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.discardedCoreInclusion_union_discardedCaps :
     range E.discardedCoreInclusion ∪
       (⋃ b : {b : E.tubes.Boundary // E.capDiscarded b}, range (E.discardedCap b.1 b.2)) =
       univ := by
@@ -154,11 +154,11 @@ end CutCapTopology
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-theorem discardedCap_contMDiff (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedCap_contMDiff (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
     let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
-    ContMDiff (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b hb) := by
+    ContMDiff (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.trace.discardedCap b hb) := by
   let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   apply contMDiff_of_contMDiff_inr (N := Q.Carrier)
   have heq : (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCap b hb =
@@ -169,12 +169,12 @@ theorem discardedCap_contMDiff (b : E.trace.tubes.Boundary) (hb : E.trace.capDis
   rw [heq]
   exact E.presentation.contMDiff.comp (E.cap_smooth b).contMDiff
 
-theorem discardedCap_isSmoothEmbedding (b : E.trace.tubes.Boundary)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.discardedCap_isSmoothEmbedding (b : E.trace.tubes.Boundary)
     (hb : E.trace.capDiscarded b) :
     let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b hb) := by
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.trace.discardedCap b hb) := by
   let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
-  have hinr : IsLocalDiffeomorph ThreeModel ThreeModel ∞
+  have hinr : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) := by
     apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       ContMDiff.inr
@@ -184,7 +184,7 @@ theorem discardedCap_isSmoothEmbedding (b : E.trace.tubes.Boundary)
     · rfl
   apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph hinr
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
-      (𝓡∂ 3) ThreeModel _ (E.cap_smooth b) E.presentation)
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ (E.cap_smooth b) E.presentation)
     (E.trace.discardedCap b hb).continuous
   intro x
   simp only [Function.comp_apply]
@@ -194,12 +194,12 @@ end SmoothCutCapTransition
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 def discardedCoreCollar (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) :
-    C(Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)), (H.event i).discarded.Carrier) :=
+    C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)), (H.event i).discarded.Carrier) :=
   (H.event i).transition.trace.discardedCoreInclusion.comp
     ⟨fun q => ⟨G.coreCollar b q,
         G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb Topology.SphericalCapping.sphereNorth q⟩,
@@ -208,7 +208,7 @@ def discardedCoreCollar (b : (H.event i).transition.trace.tubes.Boundary)
 @[simp] theorem inr_discardedCoreCollar
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b)
-    (q : Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :
+    (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :
     Sum.inr (G.discardedCoreCollar b hb q) =
       (H.event i).transition.trace.presentation
         ((H.event i).transition.trace.capping.coreInclusion (G.coreCollar b q)) :=
@@ -224,7 +224,7 @@ theorem discardedCoreCollar_isEmbedding
 
 theorem discardedCap_eq_discardedCoreCollar_zero
     (b : (H.event i).transition.trace.tubes.Boundary)
-    (hb : (H.event i).transition.trace.capDiscarded b) (y : Sphere 2) :
+    (hb : (H.event i).transition.trace.capDiscarded b) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y) =
       G.discardedCoreCollar b hb
         ((H.event i).transition.trace.capping.attaching b y,
@@ -240,7 +240,7 @@ theorem discardedCoreCollar_contMDiff
         (Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :=
       DifferentialGeometry.Topology.Manifold.halfClosedIntervalChartedSpace
         (cuttingCollarWidth_pos (G.delta_pos b.1))
-    ContMDiff ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (G.discardedCoreCollar b hb) := by
+    ContMDiff ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (G.discardedCoreCollar b hb) := by
   let : ChartedSpace (EuclideanHalfSpace 1)
       (Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :=
     DifferentialGeometry.Topology.Manifold.halfClosedIntervalChartedSpace
@@ -286,18 +286,19 @@ open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
   (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b)
-  (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-    (fun s : Sphere 2 => E.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
-  (capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
+  (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+    (fun s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
+  (capSide : C({q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
     q.2.val ≤ 0}, Topology.Manifold.ThreeBall))
 
-def discardedCapHalfCollar : C(Sphere 2 × Ico (0 : ℝ) c.radius, Topology.Manifold.ThreeBall) :=
+def discardedCapHalfCollar : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) c.radius, Topology.Manifold.ThreeBall) :=
   capSide.comp ⟨c.negativeHalfHomeomorph, c.negativeHalfHomeomorph.continuous⟩
 
 variable (hcap : ∀ q (hq : q.2.val ≤ 0),
@@ -329,7 +330,7 @@ theorem discardedCapHalfCollar_contMDiff :
   rw [E.discardedCap_comp_discardedCapHalfCollar b hb c capSide hcap]
   exact c.negativeHalfCollar_contMDiff
 
-@[simp] theorem discardedCapHalfCollar_zero (s : Sphere 2) :
+@[simp] theorem discardedCapHalfCollar_zero (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     E.discardedCapHalfCollar b hb c capSide (s, ⟨0, le_rfl, c.radius_pos⟩) =
       Topology.Manifold.sphereToThreeBall s := by
   apply (E.trace.discardedCap_isEmbedding b hb).injective
@@ -337,18 +338,18 @@ theorem discardedCapHalfCollar_contMDiff :
     (s, ⟨0, le_rfl, c.radius_pos⟩)
   exact h.trans (c.negativeHalfCollar_zero s)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (b : (H.event i).transition.trace.tubes.Boundary)
   (hb : (H.event i).transition.trace.capDiscarded b)
-  (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-    (fun s : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
+  (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+    (fun s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
   (hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1))
   (hcore : ∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
     ((H.event i).transition.trace.capping.attaching b q.1,
@@ -357,7 +358,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 include hcore
 
 theorem discardedCollar_pos_not_mem_range_discardedCap
-    (q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius)
+    (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius)
     (hq : 0 < q.2.val) :
     c.toFun q ∉ range ((H.event i).transition.trace.discardedCap b hb) := by
   intro hcap
@@ -370,11 +371,11 @@ theorem discardedCollar_pos_not_mem_range_discardedCap
   obtain ⟨y, hy⟩ := hmem
   have heq := c.isOpenEmbedding_toFun.injective ((c.toFun_zero y).trans hy)
   have ht : (0 : ℝ) = q.2.val := congrArg
-    (fun p : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius =>
+    (fun p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius =>
       p.2.val) heq
   exact (ne_of_gt hq) ht.symm
 
-variable (capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
+variable (capSide : C({q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
     q.2.val ≤ 0}, Topology.Manifold.ThreeBall))
   (hcap : ∀ q (hq : q.2.val ≤ 0), c.toFun q =
     (H.event i).transition.trace.discardedCap b hb (capSide ⟨q, hq⟩))

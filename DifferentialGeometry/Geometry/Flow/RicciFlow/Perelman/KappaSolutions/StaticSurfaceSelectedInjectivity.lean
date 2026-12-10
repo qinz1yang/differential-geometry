@@ -19,12 +19,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -40,8 +38,8 @@ private local instance staticSelectedBorel : BorelSpace M := ⟨rfl⟩
 
 variable [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
     (hnonneg : ∀ z, 0 ≤ metricScalarAt (I := I) g z)
@@ -50,7 +48,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
     (kappa : ℝ) (hkappa : 0 < kappa)
     (hnc : ∀ (p : M) (rho : ℝ), 0 < rho →
       (∀ z ∈ riemannianBallOf (I := I) g p rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) g z) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf (I := I) g p rho))
@@ -102,7 +100,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
     (Y.obj i).riemBundle_cont (I := I)
   let _ : EMetricSpace (Y.obj i).M := (Y.obj i).emetricSpace (I := I)
   have : IsRiemannianManifold I (Y.obj i).M := ⟨fun _ _ => rfl⟩
-  let _ : CompleteSpace (Y.obj i).M := MetricComplete.complete (I := I) (Y.obj i) hcomplete
+  let _ : CompleteSpace (Y.obj i).M := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (Y.obj i) hcomplete
   let _ : ConnectedSpace (Y.obj i).M := hconn
   let hEnorm : IsMetricNorm (I := I) (Y.obj i).metric := by
     intro y v
@@ -110,7 +108,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (Y.obj i).metric y v
   have hRm : ∀ y : (Y.obj i).M,
       riemannianEDist I (Y.obj i).basepoint y < ENNReal.ofReal (1 / 2) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (Y.obj i).metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (Y.obj i).metric y 4
         (metricRm04At (I := I) (Y.obj i).metric y)) ≤ 4 := by
     intro y hy
     have hyOf : riemannianEDistOf (I := I) (Y.obj i).metric (Y.obj i).basepoint y <
@@ -121,7 +119,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
         r i * Real.sqrt (metricScalarAt (I := I) g (x i)) := by
       rw [riemannianEDistOf_comm]
       exact (ENNReal.toReal_lt_of_lt_ofReal hyOf).trans (hlarge i)
-    have hsq := DifferentialGeometry.Geometry.Curvature.staticScalarNormalized_rmNormSq_le g hdim hnonneg x hQ i (r i)
+    have hsq := DifferentialGeometry.Geometry.Comparison.staticScalarNormalized_rmNormSq_le g hdim hnonneg x hQ i (r i)
       (hlocal i) y hyreal
     apply Real.sqrt_le_iff.mpr
     refine ⟨by norm_num, ?_⟩
@@ -144,7 +142,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
           (hsec y)) a b)
     have h := ricci_nonneg_of_sec (Y.obj i).metric y hscaled v
     simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, neg_zero, zero_mul] using h
-  have hvolOf := DifferentialGeometry.Geometry.Curvature.staticScalarNormalized_smallBall_volume
+  have hvolOf := DifferentialGeometry.Geometry.Comparison.staticScalarNormalized_smallBall_volume
     g hdim hnonneg kappa hnc x hQ i (r i) (hlocal i) (hlarge i) hs hsHalf
   have hvol : ENNReal.ofReal kappa * ENNReal.ofReal (R / 8) ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := (Y.obj i).M) (Y.obj i).metric
@@ -156,7 +154,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
           (Y.obj i).basepoint y < ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [riemannianEDistOf_eq_riemannianEDist (I := I) (Y.obj i).metric hEnorm]
       using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
+  have hcgt := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
     (Y.obj i).basepoint (K := 4) (ρ := (1 / 2 : ℝ)) (R := R)
     (by norm_num) hR hRHalf hRpi hRm
     (fun a ha haR => herror a ha (haR.trans hRj))
@@ -166,7 +164,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
   have hadd : R / 8 + R / 8 = R / 4 := by ring
   rw [hhalf, hadd] at hcgt
   have hinj := (selectedCGTInjRadius_le_quotient (E := E) hkappa.le hR).trans hcgt
-  simpa only [Y, PointedRiemannianManifold.intrinsicInjRadius] using hinj
+  simpa only [Y, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using hinj
 
 theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
@@ -177,7 +175,7 @@ theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
     (kappa : ℝ) (hkappa : 0 < kappa)
     (hnc : ∀ (p : M) (rho : ℝ), 0 < rho →
       (∀ z ∈ riemannianBallOf (I := I) g p rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) g z) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf (I := I) g p rho))
@@ -200,7 +198,7 @@ theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
           (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
           (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric (x i) = 1) := by
   obtain ⟨x, r, hr, hQescape, hQr, hdist, _hratio, hlocal⟩ :=
-    Geometry.Metric.exists_scalarSpatialPointSelection g hg hnonneg hunbounded p
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.exists_scalarSpatialPointSelection g hg hnonneg hunbounded p
   let hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i) := fun i => (hr i).2.2
   have hsqrt : Tendsto (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop := Real.tendsto_sqrt_atTop.comp hQescape

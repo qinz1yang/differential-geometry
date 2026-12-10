@@ -17,12 +17,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def postStageCurvatureShift {P : OrientedThreeStage.{u}} {g : P.Metric}
+def postStageCurvatureShift {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) : ℝ :=
   (curvatureLower_of_records F records).choose
 
-def profileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+def profileOfSupplies {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hrad : RadiusAntitoneSupply q) (hwin : CanonicalWindowsSupply records)
@@ -66,7 +66,7 @@ def profileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
   larger_ball_scalar_control := fun A _ => largerBallScalar_of_large hLB A
   recent_cutoff_smallness := hrcs
 
-theorem exists_surgery_with_decaying_accuracy_of_data {P : OrientedThreeStage.{u}}
+theorem exists_surgery_with_decaying_accuracy_of_data {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hδ : AccuracyDecaySupply q.delta)
@@ -85,7 +85,7 @@ theorem exists_surgery_with_decaying_accuracy_of_data {P : OrientedThreeStage.{u
     ⟨profileOfSupplies F q records eps C1 C2 κ α hrad hwin hconst hcan hnc hacc hLB hrcs⟩⟩
 
 theorem exists_surgery_with_decaying_accuracy_of_supplies
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (h : SurgerySupplies P g) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (h : SurgerySupplies P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
@@ -95,14 +95,14 @@ theorem exists_surgery_with_decaying_accuracy_of_supplies
   exact exists_surgery_with_decaying_accuracy_of_data F q records eps C1 C2 κ α hδ hrad
     hwin hconst hcan hnc hacc hLB hrcs
 
-theorem commonNeckAccuracy_of_supplies (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem commonNeckAccuracy_of_supplies (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (h : SurgerySupplies P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧ hasCommonNeckAccuracy F δ := by
   obtain ⟨δ, F, -, hdec, ⟨Hp⟩⟩ := exists_surgery_with_decaying_accuracy_of_supplies P g h
   exact ⟨δ, F, hdec, Hp.commonNeckAccuracy⟩
 
-theorem hrc_of_decay {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrc_of_decay {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ Trc : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),

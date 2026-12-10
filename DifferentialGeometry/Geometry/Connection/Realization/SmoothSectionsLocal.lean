@@ -69,7 +69,7 @@ theorem contMDiffAt_mvfderiv_apply
   obtain ⟨w, hw_one, hw_open, hxw⟩ := eventually_nhds_iff.mp b.eventuallyEq_one
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hxw⟩
   intro y hyw
-  refine Tensor.Coordinates.deriv_congr_nhds (I := I) (V y) ?_
+  refine Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) (V y) ?_
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hyw⟩
   intro z hzw
   simp [hftil_def, hw_one z hzw]

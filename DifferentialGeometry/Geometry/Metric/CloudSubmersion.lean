@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_local_submersion
@@ -116,4 +116,4 @@ theorem exists_uniform_cloud_local_submersion
   intro z hz
   exact (((hlocal x₀ hx₀ v hv).2.1 z hz).2).trans_lt hKδ
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

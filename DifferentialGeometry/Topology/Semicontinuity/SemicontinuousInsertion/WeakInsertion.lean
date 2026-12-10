@@ -8,7 +8,7 @@ public import Mathlib.Topology.EMetricSpace.Paracompact
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion
 
 open Set Metric _root_.Topology Filter
 
@@ -120,4 +120,4 @@ theorem exists_continuous_between_strict_where_lt {X : Type*} [MetricSpace X] {f
     have hpos := hδpos x (sub_pos.mpr hx)
     constructor <;> linarith
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion

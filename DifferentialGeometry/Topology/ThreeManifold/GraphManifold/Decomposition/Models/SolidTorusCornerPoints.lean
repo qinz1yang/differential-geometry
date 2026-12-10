@@ -12,9 +12,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance cornerPointsCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -91,14 +91,14 @@ theorem qPlus_ne_qMinus : qPlus ≠ qMinus := by
   have h2 : 0 < √119 := Real.sqrt_pos.2 (by norm_num)
   linarith
 
-theorem corner_labels (e : rows.edge.EdgeEnd) :
+theorem corner_labels (e : SolidTorusRows.rows.edge.EdgeEnd) :
     phiL labBall (rimBase e.1) = 0 ∧ phiL labVert (rimBase e.1) = 0 ∧
       phiL labCusp (rimBase e.1) < 0 ∧
-      rows.circle.fibre (rimBase e.1) ⊆
-        circleFaceSet rows.slimPieces rows.edge (.horizontal (faces.horizontal e)) ∧
-      rows.circle.fibre (rimBase e.1) ⊆
-        circleFaceSet rows.slimPieces rows.edge (.vertical e.component) ∧
-      rows.edge.rim e.1 = rows.circle.fibre (rimBase e.1) := by
+      SolidTorusRows.rows.circle.fibre (rimBase e.1) ⊆
+        circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge (.horizontal (faces.horizontal e)) ∧
+      SolidTorusRows.rows.circle.fibre (rimBase e.1) ⊆
+        circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge (.vertical e.component) ∧
+      SolidTorusRows.rows.edge.rim e.1 = SolidTorusRows.rows.circle.fibre (rimBase e.1) := by
   have hτ := edgeEnd_val e
   have hq := qOfBase_rimBase e.1
   have hn := norm_q_sq (rimBase e.1)
@@ -115,33 +115,33 @@ theorem corner_labels (e : rows.edge.EdgeEnd) :
     simp only [phiCusp, gCusp]
     rw [← hn, hq, norm_sq_qRim]
     norm_num
-  have hcb : rimBase e.1 ∈ rows.circle.cbase :=
+  have hcb : rimBase e.1 ∈ SolidTorusRows.rows.circle.cbase :=
     mem_cbase.2 ⟨hA.le, hV.le, hB.le⟩
   refine ⟨hB, hV, hA, ?_, ?_, rim_fibre e.1⟩
   · have h := (fibre_subset_circleFaceSet_iff_phiL_eq_zero (f := labBall) hcb).2 hB
     exact h
-  · have hc : e.component = cbaseComp := actualComponent_eq _
+  · have hc : e.component = SolidTorusEdgeBundle.cbaseComp := SolidTorusEdgeBundle.actualComponent_eq _
     rw [hc]
     exact (fibre_subset_circleFaceSet_iff_phiL_eq_zero (f := labVert) hcb).2 hV
 
-theorem corner_incidences : ∃ e₀ e₁ : rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
+theorem corner_incidences : ∃ e₀ e₁ : SolidTorusRows.rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
     faces.horizontal e₀ = faces.horizontal e₁ ∧
-    qOfBase (rimBase e₀.1).1 = qPlus ∧ qOfBase (rimBase e₁.1).1 = qMinus ∧
+    SolidTorusEdgeBase.qOfBase (rimBase e₀.1).1 = qPlus ∧ SolidTorusEdgeBase.qOfBase (rimBase e₁.1).1 = qMinus ∧
     rimBase e₀.1 ≠ rimBase e₁.1 ∧
-    Disjoint (rows.edge.rim e₀.1) (rows.edge.rim e₁.1) ∧
-    (rows.edge.rim e₀.1).Nonempty ∧ (rows.edge.rim e₁.1).Nonempty := by
+    Disjoint (SolidTorusRows.rows.edge.rim e₀.1) (SolidTorusRows.rows.edge.rim e₁.1) ∧
+    (SolidTorusRows.rows.edge.rim e₀.1).Nonempty ∧ (SolidTorusRows.rows.edge.rim e₁.1).Nonempty := by
   refine ⟨endAt 0 (Or.inl rfl), endAt 1 (Or.inr rfl), ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro h
-    have h1 := congrArg (fun e : rows.edge.EdgeEnd => coordE e.1) h
+    have h1 := congrArg (fun e : SolidTorusRows.rows.edge.EdgeEnd => coordE e.1) h
     simp [endAt, coordE] at h1
   · rw [qOfBase_rimBase]
     exact qRim_zero
   · rw [qOfBase_rimBase]
     exact qRim_one
   · intro h
-    have h1 := congrArg (fun b : rows.circle.Base => qOfBase b.1) h
-    change qOfBase (rimBase (endAt 0 (Or.inl rfl)).1).1 =
-      qOfBase (rimBase (endAt 1 (Or.inr rfl)).1).1 at h1
+    have h1 := congrArg (fun b : SolidTorusRows.rows.circle.Base => SolidTorusEdgeBase.qOfBase b.1) h
+    change SolidTorusEdgeBase.qOfBase (rimBase (endAt 0 (Or.inl rfl)).1).1 =
+      SolidTorusEdgeBase.qOfBase (rimBase (endAt 1 (Or.inr rfl)).1).1 at h1
     rw [qOfBase_rimBase, qOfBase_rimBase] at h1
     have h2 : qRim (coordE (endAt 0 (Or.inl rfl)).1) =
         qRim (coordE (endAt 1 (Or.inr rfl)).1) := h1
@@ -151,8 +151,8 @@ theorem corner_incidences : ∃ e₀ e₁ : rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
     exact qPlus_ne_qMinus h2
   · rw [Set.disjoint_left]
     intro y hy0 hy1
-    have h0 := rim_eq ballZeroDomainsL (endAt 0 (Or.inl rfl)).1
-    have h1 := rim_eq ballZeroDomainsL (endAt 1 (Or.inr rfl)).1
+    have h0 := SolidTorusEdgeBundle.rim_eq ballZeroDomainsL (endAt 0 (Or.inl rfl)).1
+    have h1 := SolidTorusEdgeBundle.rim_eq ballZeroDomainsL (endAt 1 (Or.inr rfl)).1
     have a0 := (Set.ext_iff.1 h0 y).1 hy0
     have a1 := (Set.ext_iff.1 h1 y).1 hy1
     obtain ⟨hp, ht0, -⟩ := a0
@@ -170,4 +170,4 @@ theorem corner_incidences : ∃ e₀ e₁ : rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
     rw [h]
     exact fibre_nonempty _
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

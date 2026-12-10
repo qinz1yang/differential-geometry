@@ -26,7 +26,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,8 +34,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (ha : 20 * τ ≤ H + 1) (ha2 : 2 * (H + 1) ≤ τ⁻¹) :
@@ -45,7 +45,7 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
         (∀ x y, riemannianEDistOf g x y = ENNReal.ofReal (dist x y)) →
         ∀ (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) (i j : M),
         (∀ y ∈ ball i (σ⁻¹ * ρ i), SectionalBoundedBelowAt g y (-((σ⁻¹ * ρ i) ^ 2)⁻¹)) →
-        ¬ @HasEuclideanSplitting.{0, 0} M (m.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) i 2 ν →
+        ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} M (m.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) i 2 ν →
         1 / 2 ≤ ρ j / ρ i → ρ j / ρ i ≤ 2 → dist i j ≤ C * ρ i →
         ∀ (A B : Type) [MetricSpace A] [MetricSpace B] (a : A) (b : B) {ε₁ ε₂ : ℝ},
         ε₁ ≤ η → 3 * ε₂ ≤ σ → ε₂ * (2 * (H + 1)) ≤ 1 →
@@ -70,7 +70,7 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
     lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 20) hτ) ha
   have hH2pos : 0 < 2 * (H + 1) := mul_pos (by norm_num) hHpos
   have hHH : H ≤ 2 * (H + 1) := by linarith only [hHpos]
-  obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
+  obtain ⟨σ, hσ, hσ1, hprop⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ hτ1 hν hν1
     hHpos (by push_cast; linarith only [hτ, ha]) ha2
   refine ⟨σ, hσ, hσ1, fun C hC => ?_⟩
@@ -86,7 +86,7 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
   have hdR : (ρ i)⁻¹ * dist i j ≤ C := by
     rw [inv_mul_le_iff₀ hri]
     simpa only [mul_comm] using hd
-  have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
+  have hmR := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g with hgR
   have hsecR : ∀ y, (ρ i)⁻¹ * dist y i < σ⁻¹ → SectionalBoundedBelowAt gR y (-σ) := by
@@ -278,8 +278,8 @@ theorem edge_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   have hjU : j ∈ U₁ := F.edge.centres_subset hj
   obtain ⟨Y, mY, q, f, hc0, hval⟩ := F.edge.exists_split hj
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
-    @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
+    @DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j Δ b s ν (F.edge.strong j hj) hb6 hs6 hν1
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'
   obtain ⟨a, ha, hlin⟩ := hk X g hmetric ρ hρ j j hsec hno (by rw [hr1]; norm_num)
@@ -306,7 +306,7 @@ theorem edge_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     _ < 50 * τ' + μ * Δ := by linarith only [hmain, h2]
     _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem edge_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (hΔ : 1 ≤ Δ) :
@@ -321,7 +321,7 @@ theorem edge_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1
       (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
         ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+        ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
           (distanceToBoundary W g p).toReal / ρ p) →

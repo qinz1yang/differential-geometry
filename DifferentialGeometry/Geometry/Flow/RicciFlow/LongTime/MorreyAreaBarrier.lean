@@ -23,7 +23,7 @@ universe u
 
 section Transport
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
@@ -108,7 +108,7 @@ end Transport
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
@@ -164,7 +164,6 @@ noncomputable section
 
 open Set Function Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Manifold
 
@@ -174,7 +173,7 @@ universe u
 
 section Window
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
@@ -185,7 +184,7 @@ theorem exists_C1_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
       A t ≤ riemannianDiskArea (postMetric O t) v)
     {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier}
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (hD : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (hD : D.regular ∈ 𝓝 t₀)
     (hG₀ : G t₀ = postMetric O t₀)
     {Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier}
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
@@ -193,7 +192,7 @@ theorem exists_C1_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     (hΦ₀ : Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage O t₀).Carrier ∞)
     (hι : ∀ t ∈ I, ∀ ht : T ≤ t,
       ∃ ι : (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier,
-        G t = Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
+        G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
         (∀ θ, ι (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
         MapsTo (fun p => ι (Φ t p)) (W t₀) (W t))
     {u : C(closedDisk, (postStage O t₀).Carrier)} {U : ℂ → (postStage O t₀).Carrier}
@@ -293,14 +292,14 @@ end Window
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
 theorem morreyAreaS_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β : ℝ)
     {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier}
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (hD : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (hD : D.regular ∈ 𝓝 t₀)
     (hG₀ : G t₀ = postMetric O t₀)
     {Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier}
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
@@ -308,7 +307,7 @@ theorem morreyAreaS_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β : 
     (hΦ₀ : Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage O t₀).Carrier ∞)
     (hι : ∀ t ∈ I, ∀ ht : T ≤ t,
       ∃ ι : (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier,
-        G t = Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
+        G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
         (∀ θ, ι (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
         MapsTo (fun p => ι (Φ t p)) (W t₀) (W t))
     {u : C(closedDisk, (postStage O t₀).Carrier)} {U : ℂ → (postStage O t₀).Carrier}

@@ -3,27 +3,27 @@ module
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication.Defs
 
+open DifferentialGeometry.Geometry.Connection.OperatorField
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Calculus.Manifold
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -69,15 +69,15 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] [CompleteSpace E] in
 theorem slotExtendIter_sub (g : SmoothRiemannianMetric I M) (b₀ s₀ w : ℕ)
     (A B : SmoothCcTensor g b₀ s₀) :
-    slotExtendIter (I := I) (M := M) g b₀ s₀ w (A - B) =
-      slotExtendIter (I := I) (M := M) g b₀ s₀ w A -
-        slotExtendIter (I := I) (M := M) g b₀ s₀ w B := by
+    OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w (A - B) =
+      OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w A -
+        OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w B := by
   induction w with
-  | zero => simp only [slotExtendIter]
+  | zero => simp only [OperatorApplication.slotExtendIter]
   | succ w ih =>
-      change slotExtend (I := I) (M := M) g (b₀ + w) (s₀ + w)
-          (slotExtendIter (I := I) (M := M) g b₀ s₀ w (A - B)) = _
-      rw [ih, slotExtend_sub]
+      change Defs.Spectral.slotExtend (I := I) (M := M) g (b₀ + w) (s₀ + w)
+          (OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w (A - B)) = _
+      rw [ih, Basic.Spectral.slotExtend_sub]
       rfl
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] in
@@ -86,15 +86,15 @@ omit [I.Boundaryless] in
 theorem DropTower_covGrad_op (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) (W : SmoothCcTensor g 0 (b₀ + w)) :
     covGrad (I := I) (M := M) g 0 ((s₀ + w) + p)
-        (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) =
-      operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W +
+        (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) =
+      OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W +
         castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-          (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+          (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
             (covGrad (I := I) (M := M) g 0 (b₀ + w) W)) := by
   change _ = (covGrad (I := I) (M := M) g 0 ((s₀ + w) + p)
-      (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
+      (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
       castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-        (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+        (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
           (covGrad (I := I) (M := M) g 0 (b₀ + w) W))) + _
   rw [sub_add_cancel]
 
@@ -113,7 +113,7 @@ theorem covGrad_dropNormalForm_sum (g : SmoothRiemannianMetric I M) (b₀ s₀ p
             (covGrad (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψ k))
             (iteratedCovGrad g 0 (b₀ + w) k W) +
           ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
-            (slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψ k))
+            (Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψ k))
             (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) := by
   rw [covGrad_finset_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -152,13 +152,13 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem dropNormalForm_succ (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p : ℕ)
-    (hp : ∀ w, DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C p w) (w : ℕ) :
-    DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C (p + 1) w := by
+    (hp : ∀ w, OperatorApplication.DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C p w) (w : ℕ) :
+    OperatorApplication.DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C (p + 1) w := by
   classical
   obtain ⟨Ψr, hΨr⟩ := hp w
   obtain ⟨Ψr1, hΨr1⟩ := hp (w + 1)
   set Tk : (k : ℕ) → SmoothCcTensor g ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1)) := fun k =>
-    slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψr k) -
+    Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψr k) -
       castCcTensorSourceRank g ((s₀ + w) + (p + 1))
         (by omega : (b₀ + (w + 1)) + k = (b₀ + w) + (k + 1))
         (castCcTensorRank g ((b₀ + (w + 1)) + k)
@@ -171,10 +171,10 @@ theorem dropNormalForm_succ (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
             covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p) (Ψr (k + 1)) else 0)
           + Tk k, ?_⟩
   intro W
-  have hrec : operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W =
-      covGrad g 0 ((s₀ + w) + p) (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
+  have hrec : OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W =
+      covGrad g 0 ((s₀ + w) + p) (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
         castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-          (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+          (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
             (covGrad (I := I) (M := M) g 0 (b₀ + w) W)) := by
     rw [DropTower_covGrad_op (I := I) (M := M) g b₀ s₀ C p w W]; abel
   rw [hrec, hΨr W]
@@ -227,7 +227,7 @@ theorem dropNormalForm_succ (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
           (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) =
       (∑ k ∈ Finset.range (p + 1),
         ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
-          (slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψr k))
+          (Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) (Ψr k))
           (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) -
       (∑ k ∈ Finset.range (p + 1),
         ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
@@ -250,7 +250,7 @@ theorem dropNormalForm_succ (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
           (covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p) (Ψr (k + 1)))
           (iteratedCovGrad g 0 (b₀ + w) (k + 1) W) from by
     rw [Finset.sum_range_succ]
-    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, add_zero]
+    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
   rw [Finset.sum_range_succ' (fun k =>
@@ -264,9 +264,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropNormalForm_zero (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (w : ℕ) :
-    DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C 0 w := by
+    OperatorApplication.DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C 0 w := by
   refine ⟨fun k => match k with
-    | 0 => slotExtendIter (I := I) (M := M) g b₀ s₀ w C
+    | 0 => OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w C
     | (_ + 1) => 0, fun W => ?_⟩
   rw [Finset.sum_range_one]
   rfl
@@ -276,7 +276,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem dropTower_normalForm (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p : ℕ) :
-    ∀ w : ℕ, DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C p w := by
+    ∀ w : ℕ, OperatorApplication.DropTowerNormalForm (I := I) (M := M) g b₀ s₀ C p w := by
   induction p with
   | zero => exact fun w => dropNormalForm_zero (I := I) (M := M) g b₀ s₀ C w
   | succ p ih => exact fun w => dropNormalForm_succ (I := I) (M := M) g b₀ s₀ C p ih w
@@ -286,9 +286,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropTowerPsi_zero (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (w : ℕ) :
-    dropTowerPsi (I := I) (M := M) g b₀ s₀ C 0 w =
+    OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C 0 w =
       fun k => match k with
-        | 0 => slotExtendIter (I := I) (M := M) g b₀ s₀ w C
+        | 0 => OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w C
         | (_ + 1) => 0 :=
   rfl
 
@@ -297,23 +297,23 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) (W : SmoothCcTensor g 0 (b₀ + w)) :
-    operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W =
+    OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W =
       ∑ k ∈ Finset.range (p + 1),
         ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p)
-          (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
+          (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
           (iteratedCovGrad g 0 (b₀ + w) k W) := by
   induction p generalizing w W with
   | zero =>
       rw [Finset.sum_range_one]
       change ccOperatorFieldComp (I := I) (M := M) g 0 (b₀ + w) (s₀ + w)
-          (slotExtendIter (I := I) (M := M) g b₀ s₀ w C) W = _
+          (OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ w C) W = _
       rw [iteratedCovGrad_zero]
       rfl
   | succ p ih =>
-      have hrec : operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W =
-          covGrad g 0 ((s₀ + w) + p) (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
+      have hrec : OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W =
+          covGrad g 0 ((s₀ + w) + p) (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) -
             castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+              (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
                 (covGrad (I := I) (M := M) g 0 (b₀ + w) W)) := by
         rw [DropTower_covGrad_op (I := I) (M := M) g b₀ s₀ C p w W]; abel
       rw [hrec, ih w W, covGrad_dropNormalForm_sum (I := I) (M := M) g b₀ s₀ p w _ W]
@@ -321,7 +321,7 @@ theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
       rw [show (∑ k ∈ Finset.range (p + 1),
             castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
               (ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + (w + 1)) + k) ((s₀ + (w + 1)) + p)
-                (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)
+                (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)
                 (iteratedCovGrad g 0 (b₀ + (w + 1)) k (covGrad g 0 (b₀ + w) W)))) =
           ∑ k ∈ Finset.range (p + 1),
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
@@ -329,47 +329,47 @@ theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
                 (by omega : (b₀ + (w + 1)) + k = (b₀ + w) + (k + 1))
                 (castCcTensorRank g ((b₀ + (w + 1)) + k)
                   (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-                  (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)))
+                  (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W) from
         Finset.sum_congr rfl (fun k _ =>
           castRankCc_operatorFieldComposition_drop_iteratedCovGrad_covGrad (I := I) (M := M) g b₀ s₀ p w k
-            (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k) W)]
+            (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k) W)]
       rw [Finset.sum_add_distrib]
       rw [Finset.sum_range_succ' (fun j =>
         ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + j) ((s₀ + w) + (p + 1))
-          (dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w j)
+          (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w j)
           (iteratedCovGrad g 0 (b₀ + w) j W)) (p + 1)]
-      have hPsi0 : dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w 0 =
+      have hPsi0 : OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w 0 =
           covGrad (I := I) (M := M) g ((b₀ + w) + 0) ((s₀ + w) + p)
-            (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w 0) := rfl
-      have hPsiSucc : ∀ k : ℕ, dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w (k + 1) =
+            (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w 0) := rfl
+      have hPsiSucc : ∀ k : ℕ, OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w (k + 1) =
           (if k + 1 < p + 1 then
               covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p)
-                (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
+                (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
             else 0)
-          + (slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
-              (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) -
+          + (Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
+              (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) -
             castCcTensorSourceRank g ((s₀ + w) + (p + 1))
               (by omega : (b₀ + (w + 1)) + k = (b₀ + w) + (k + 1))
               (castCcTensorRank g ((b₀ + (w + 1)) + k)
                 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-                (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k))) := fun k => rfl
+                (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k))) := fun k => rfl
       rw [hPsi0]
       have hsplit : (∑ k ∈ Finset.range (p + 1),
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
-              (dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w (k + 1))
+              (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C (p + 1) w (k + 1))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) =
           (∑ k ∈ Finset.range (p + 1),
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
               (if k + 1 < p + 1 then
                   covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p)
-                    (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
+                    (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
                 else 0)
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) +
           ((∑ k ∈ Finset.range (p + 1),
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
-              (slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
-                (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k))
+              (Defs.Spectral.slotExtend (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
+                (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) -
           (∑ k ∈ Finset.range (p + 1),
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
@@ -377,7 +377,7 @@ theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
                 (by omega : (b₀ + (w + 1)) + k = (b₀ + w) + (k + 1))
                 (castCcTensorRank g ((b₀ + (w + 1)) + k)
                   (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-                  (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)))
+                  (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p (w + 1) k)))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W))) := by
         rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -387,22 +387,22 @@ theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
               (if k + 1 < p + 1 then
                   covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p)
-                    (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
+                    (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1))
                 else 0)
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W)) =
           ∑ k ∈ Finset.range p,
             ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + (k + 1)) ((s₀ + w) + (p + 1))
               (covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p)
-                (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1)))
+                (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1)))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W) from by
         rw [Finset.sum_range_succ]
-        rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, add_zero]
+        rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_left, add_zero]
         refine Finset.sum_congr rfl (fun k hk => ?_)
         rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
       rw [Finset.sum_range_succ' (fun k =>
         ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + (p + 1))
           (covGrad (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p)
-            (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k))
+            (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k))
           (iteratedCovGrad g 0 (b₀ + w) k W)) p]
       abel
 
@@ -413,9 +413,9 @@ private theorem dropFibreSup_bddAbove (g : SmoothRiemannianMetric I M) (b₀ s�
     (C : SmoothCcTensor g b₀ s₀) (p w k : ℕ) :
     BddAbove (Set.range fun x : M =>
       riemannianFiberNormSq (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) x
-        ((dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)) := by
+        ((OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)) := by
   obtain ⟨K, _, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g
-    ((b₀ + w) + k) ((s₀ + w) + p) (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
+    ((b₀ + w) + k) ((s₀ + w) + p) (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
   exact ⟨K, by rintro _ ⟨x, rfl⟩; exact hK x⟩
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
@@ -424,8 +424,8 @@ omit [I.Boundaryless] in
 theorem dropFibreSup_fibre_le (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w k : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) x
-        ((dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x) ≤
-      dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
+        ((OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x) ≤
+      OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
   le_ciSup (dropFibreSup_bddAbove (I := I) (M := M) g b₀ s₀ C p w k) x
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] in
@@ -433,9 +433,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropFibreSup_nonneg (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w k : ℕ) :
-    0 ≤ dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
+    0 ≤ OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
   Real.iSup_nonneg fun x => riemannianFiberNormSq_nonneg (I := I) (M := M) g ((b₀ + w) + k)
-    ((s₀ + w) + p) x ((dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)
+    ((s₀ + w) + p) x ((OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -443,8 +443,8 @@ omit [I.Boundaryless] in
 theorem dropFibreSup_le_of_fibreNormSup (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w k : ℕ) {K : ℝ} (hK_nonneg : 0 ≤ K)
     (hK : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g ((b₀ + w) + k) ((s₀ + w) + p) x
-      ((dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x) ≤ K) :
-    dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k ≤ K :=
+      ((OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x) ≤ K) :
+    OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k ≤ K :=
   Real.iSup_le hK hK_nonneg
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
@@ -455,13 +455,13 @@ theorem dropFibreSup_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (W : SmoothCcTensor g 0 ((b₀ + w) + k)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((s₀ + w) + p) x
         ((ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p)
-          (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) W).toSection x) ≤
-      dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k *
+          (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) W).toSection x) ≤
+      OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k *
         riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + k) x (W.toSection x) := by
   rw [operatorFieldComposition_toSection (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p)
-    (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) W x]
+    (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k) W x]
   refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g 0 ((b₀ + w) + k)
-    ((s₀ + w) + p) x ((dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)
+    ((s₀ + w) + p) x ((OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k).toSection x)
     (W.toSection x)) ?_
   exact mul_le_mul_of_nonneg_right (dropFibreSup_fibre_le (I := I) (M := M) g b₀ s₀ C p w k x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 ((b₀ + w) + k) x (W.toSection x))
@@ -471,8 +471,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropKappa_eq_explicit (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) :
-    dropKappa (I := I) (M := M) g b₀ s₀ C p w =
-      (p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
+    OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w =
+      (p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k :=
   rfl
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] in
@@ -480,7 +480,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropKappa_nonneg (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) :
-    0 ≤ dropKappa (I := I) (M := M) g b₀ s₀ C p w :=
+    0 ≤ OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w :=
   mul_nonneg (by positivity)
     (Finset.sum_nonneg fun k _ => dropFibreSup_nonneg (I := I) (M := M) g b₀ s₀ C p w k)
 
@@ -489,8 +489,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropKappa_le_of_fibreNormSup (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) (S : ℕ → ℕ → ℕ → ℝ)
-    (hS : ∀ k ∈ Finset.range (p + 1), dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k ≤ S p w k) :
-    dropKappa (I := I) (M := M) g b₀ s₀ C p w ≤
+    (hS : ∀ k ∈ Finset.range (p + 1), OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k ≤ S p w k) :
+    OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w ≤
       (p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), S p w k := by
   rw [dropKappa_eq_explicit]
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum hS) (by positivity)
@@ -501,11 +501,11 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem dropTower_riemannianFiberNormSq_op_le (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) (W : SmoothCcTensor g 0 (b₀ + w)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((s₀ + w) + p) x
-        ((operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W).toSection x) ≤
-      dropKappa (I := I) (M := M) g b₀ s₀ C p w * ∑ q ∈ Finset.range (p + 1),
+        ((OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W).toSection x) ≤
+      OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w * ∑ q ∈ Finset.range (p + 1),
         riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
           ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) := by
-  set Ck : ℕ → ℝ := fun k => dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k with hCk_def
+  set Ck : ℕ → ℝ := fun k => OperatorApplication.dropFibreSup (I := I) (M := M) g b₀ s₀ C p w k with hCk_def
   have hCk_nn : ∀ k, 0 ≤ Ck k := fun k => dropFibreSup_nonneg (I := I) (M := M) g b₀ s₀ C p w k
   set a : ℕ → ℝ := fun k => riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + k) x
     ((iteratedCovGrad g 0 (b₀ + w) k W).toSection x) with ha_def
@@ -516,13 +516,13 @@ theorem dropTower_riemannianFiberNormSq_op_le (g : SmoothRiemannianMetric I M) (
   refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g 0 ((s₀ + w) + p) x
     (Finset.range (p + 1))
     (fun k => (ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p)
-      (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
+      (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
       (iteratedCovGrad g 0 (b₀ + w) k W)).toSection x)) ?_
   rw [Finset.card_range]
   have hsummand : ∀ k ∈ Finset.range (p + 1),
       riemannianFiberNormSq (I := I) (M := M) g 0 ((s₀ + w) + p) x
           ((ccOperatorFieldComp (I := I) (M := M) g 0 ((b₀ + w) + k) ((s₀ + w) + p)
-            (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
+            (OperatorApplication.dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w k)
             (iteratedCovGrad g 0 (b₀ + w) k W)).toSection x) ≤ Ck k * a k := fun k _ =>
     dropFibreSup_spec (I := I) (M := M) g b₀ s₀ C p w k _ x
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hsummand) (by positivity)) ?_
@@ -547,11 +547,11 @@ theorem exists_dropTower_jet_bound (g : SmoothRiemannianMetric I M) (b₀ s₀ :
     ∃ kappa : ℝ, 0 ≤ kappa ∧
       ∀ (W : SmoothCcTensor g 0 (b₀ + w)) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g 0 ((s₀ + w) + p) x
-            ((operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W).toSection x) ≤
+            ((OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W).toSection x) ≤
           kappa * ∑ q ∈ Finset.range (p + 1),
             riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
               ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) :=
-  ⟨dropKappa (I := I) (M := M) g b₀ s₀ C p w, dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C p w,
+  ⟨OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w, dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C p w,
     fun W x => dropTower_riemannianFiberNormSq_op_le (I := I) (M := M) g b₀ s₀ C p w W x⟩
 
 omit [CompleteSpace E] in
@@ -562,19 +562,19 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
     ∀ (p w : ℕ) (W : SmoothCcTensor g 0 (b₀ + w)) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 (((s₀ + w) + p) + j) x
           ((iteratedCovGrad g 0 ((s₀ + w) + p) j
-            (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W)).toSection x) ≤
-        (4 : ℝ) ^ j * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p w j *
+            (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W)).toSection x) ≤
+        (4 : ℝ) ^ j * gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p w j *
           ∑ q ∈ Finset.range (p + j + 1),
             riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
               ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) := by
   induction j with
   | zero =>
       intro p w W x
-      have hrhs : (4 : ℝ) ^ 0 * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p w 0 *
+      have hrhs : (4 : ℝ) ^ 0 * gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p w 0 *
             ∑ q ∈ Finset.range (p + 0 + 1),
               riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
                 ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) =
-          dropKappa (I := I) (M := M) g b₀ s₀ C p w * ∑ q ∈ Finset.range (p + 1),
+          OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C p w * ∑ q ∈ Finset.range (p + 1),
               riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
                 ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) := by
         rw [pow_zero, one_mul, gridWindowSum_zero, Nat.add_zero]
@@ -582,24 +582,24 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
       exact dropTower_riemannianFiberNormSq_op_le (I := I) (M := M) g b₀ s₀ C p w W x
   | succ j ih =>
       intro p w W x
-      set K : ℝ := gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p w (j + 1) with hK_def
+      set K : ℝ := gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p w (j + 1) with hK_def
       set S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1),
         riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
           ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) with hS_def
       have hK_nn : 0 ≤ K :=
         gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) p w (j + 1)
       rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop g ((s₀ + w) + p) j
-        (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) x]
+        (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) x]
       rw [DropTower_covGrad_op (I := I) (M := M) g b₀ s₀ C p w W, iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g 0 ((((s₀ + w) + p) + 1) + j) x
           ((iteratedCovGrad g 0 (((s₀ + w) + p) + 1) j
-            (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W)).toSection x)
+            (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W)).toSection x)
           ((iteratedCovGrad g 0 (((s₀ + w) + p) + 1) j
             (castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+              (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
                 (covGrad g 0 (b₀ + w) W)))).toSection x)).trans ?_
-      set kA : ℝ := gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) (p + 1) w j with hkA_def
-      set kB : ℝ := gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p (w + 1) j with hkB_def
+      set kA : ℝ := gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) (p + 1) w j with hkA_def
+      set kB : ℝ := gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p (w + 1) j with hkB_def
       set sA : ℝ := ∑ q ∈ Finset.range ((p + 1) + j + 1),
         riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
           ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) with hsA_def
@@ -608,12 +608,12 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           ((iteratedCovGrad g 0 (b₀ + w) (q + 1) W).toSection x) with hsB_def
       have hA : riemannianFiberNormSq (I := I) (M := M) g 0 (((s₀ + w) + (p + 1)) + j) x
             ((iteratedCovGrad g 0 ((s₀ + w) + (p + 1)) j
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W)).toSection x) ≤
+              (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C (p + 1) w W)).toSection x) ≤
           (4 : ℝ) ^ j * (kA * sA) := by
         refine (ih (p + 1) w W x).trans_eq ?_
         rw [hkA_def, hsA_def, mul_assoc]
       have hB0 := ih p (w + 1) (covGrad g 0 (b₀ + w) W) x
-      have hBshift : gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p (w + 1) j *
+      have hBshift : gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p (w + 1) j *
             ∑ q ∈ Finset.range (p + j + 1),
               riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + (w + 1)) + q) x
                 ((iteratedCovGrad g 0 (b₀ + (w + 1)) q (covGrad g 0 (b₀ + w) W)).toSection x) =
@@ -624,7 +624,7 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop g (b₀ + w) q W x
       have hB : riemannianFiberNormSq (I := I) (M := M) g 0 (((s₀ + (w + 1)) + p) + j) x
             ((iteratedCovGrad g 0 ((s₀ + (w + 1)) + p) j
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+              (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
                 (covGrad g 0 (b₀ + w) W))).toSection x) ≤
           (4 : ℝ) ^ j * (kB * sB) := by
         refine hB0.trans_eq ?_
@@ -661,7 +661,7 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
       have hprodB : kB * sB ≤ K * S := mul_le_mul hkB_le hsB_le hsB_nn hK_nn
       have hgoal := two_mul_pow_four_add_le_drop j hprodA hprodB
       have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
-          (4 : ℝ) ^ (j + 1) * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p w (j + 1) *
+          (4 : ℝ) ^ (j + 1) * gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) p w (j + 1) *
             ∑ q ∈ Finset.range (p + (j + 1) + 1),
               riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
                 ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) := by
@@ -671,15 +671,15 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
       have hb_eq : riemannianFiberNormSq (I := I) (M := M) g 0 ((((s₀ + w) + p) + 1) + j) x
             ((iteratedCovGrad g 0 (((s₀ + w) + p) + 1) j
               (castCcTensorRank g 0 (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-                (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+                (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
                   (covGrad g 0 (b₀ + w) W)))).toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g 0 (((s₀ + (w + 1)) + p) + j) x
             ((iteratedCovGrad g 0 ((s₀ + (w + 1)) + p) j
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
+              (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1)
                 (covGrad g 0 (b₀ + w) W))).toSection x) :=
         riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank g 0
           (by omega : (s₀ + (w + 1)) + p = (s₀ + w) + (p + 1))
-          (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1) (covGrad g 0 (b₀ + w) W)) j x
+          (OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p (w + 1) (covGrad g 0 (b₀ + w) W)) j x
       rw [hb_eq]
       exact add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
         (mul_le_mul_of_nonneg_left hB (by norm_num))
@@ -689,11 +689,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem dropTowerOp_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) :
-    operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C 0 0 W = operatorFieldApply (I := I) (M := M) g b₀
+    OperatorApplication.operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C 0 0 W = Defs.Spectral.operatorFieldApply (I := I) (M := M) g b₀
       s₀ C W := by
   change ccOperatorFieldComp (I := I) (M := M) g 0 (b₀ + 0) (s₀ + 0)
-      (slotExtendIter (I := I) (M := M) g b₀ s₀ 0 C) W = _
-  simp only [slotExtendIter, Nat.add_zero]
+      (OperatorApplication.slotExtendIter (I := I) (M := M) g b₀ s₀ 0 C) W = _
+  simp only [OperatorApplication.slotExtendIter, Nat.add_zero]
   rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g b₀ s₀ C W]
 
 omit [CompleteSpace E] in
@@ -703,9 +703,9 @@ theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le_explicit (g :
     (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s₀ + j) x
-        ((iteratedCovGrad g 0 s₀ j (operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x)
+        ((iteratedCovGrad g 0 s₀ j (Defs.Spectral.operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x)
           ≤
-      ((4 : ℝ) ^ j * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) 0 0 j) *
+      ((4 : ℝ) ^ j * gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) 0 0 j) *
         ∑ q ∈ Finset.range (j + 1),
           riemannianFiberNormSq (I := I) (M := M) g 0 (b₀ + q) x
             ((iteratedCovGrad g 0 b₀ q W).toSection x) := by
@@ -721,12 +721,12 @@ theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le (g : SmoothRi
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g 0 (s₀ + j) x
-            ((iteratedCovGrad g 0 s₀ j (operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection
+            ((iteratedCovGrad g 0 s₀ j (Defs.Spectral.operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection
               x) ≤
           K j * ∑ q ∈ Finset.range (j + 1),
             riemannianFiberNormSq (I := I) (M := M) g 0 (b₀ + q) x
               ((iteratedCovGrad g 0 b₀ q W).toSection x) :=
-  ⟨fun j => (4 : ℝ) ^ j * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) 0 0 j,
+  ⟨fun j => (4 : ℝ) ^ j * gridWindowSum (OperatorApplication.dropKappa (I := I) (M := M) g b₀ s₀ C) 0 0 j,
     fun j => mul_nonneg (by positivity)
       (gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) 0 0 j),
     fun W j x => operatorFieldApplication_iteratedCovGrad_drop_singleSum_le_explicit (I := I) (M := M) g b₀ s₀ C W j x⟩
@@ -735,18 +735,18 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem slotExtendIter_smul
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (a : ℝ) (X : SmoothCcTensor g r s) :
-    slotExtendIter (I := I) (M := M) g r s w (a • X) =
-      a • slotExtendIter (I := I) (M := M) g r s w X := by
+    OperatorApplication.slotExtendIter (I := I) (M := M) g r s w (a • X) =
+      a • OperatorApplication.slotExtendIter (I := I) (M := M) g r s w X := by
   induction w with
-  | zero => simp only [slotExtendIter]
+  | zero => simp only [OperatorApplication.slotExtendIter]
   | succ w ih =>
-      change slotExtend (I := I) (M := M) g (r + w) (s + w)
-          (slotExtendIter (I := I) (M := M) g r s w (a • X)) = _
-      rw [ih, slotExtend_smul]
+      change Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+          (OperatorApplication.slotExtendIter (I := I) (M := M) g r s w (a • X)) = _
+      rw [ih, Basic.Spectral.slotExtend_smul]
       rfl
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.CovariantDerivative
 
 end

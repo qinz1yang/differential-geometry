@@ -52,15 +52,15 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 universe u
 
-namespace ElementaryPresentation
+
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
 
 theorem seam_zero_eq_cutMap (c : Fin E.toTorus.pairing.count) (τ : Torus) :
@@ -78,30 +78,30 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin E.toTorus.pair
     (hc : c ≠ j) (τ : Torus) : (E.splitCharts h hlin).tubeMap q ≠ E.toTorus.seam c (τ, 0) := by
   set C := E.splitCharts h hlin
   have hy := (E.toTorus.sideCollar_zero_mem (E.seamSide c true) τ).1
-  rcases lt_trichotomy (SplitTube.seamHeight (SplitTube.heightOf q.1)) 0 with h1 | h1 | h1
+  rcases lt_trichotomy (MoveSplitCappedProfile.seamHeight (MoveSplitCappedCharts.heightOf q.1)) 0 with h1 | h1 | h1
   · rw [C.tubeMap_of_neg h1, E.seam_zero_eq_cutMap c τ]
-    have hn : ‖(SplitTube.capModel C.e₀ (SplitTube.SplitCharts.side q) q).1‖ < 3 := by
-      simp only [SplitTube.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
-      have := (SplitTube.seamHeight_neg_iff q.1).mp h1
+    have hn : ‖(MoveSplitCappedModel.capModel C.e₀ (Seifert.SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      have := (Seifert.seamHeight_neg_iff q.1).mp h1
       linarith
     exact (E.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampDisc hn)).symm
-  · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
+  · rw [C.tubeMap_of_zero h1, Seifert.SplitCharts.seamModel_of_zero h1]
     intro he
-    have hmem : E.seamCoord j b ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
-        SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
+    have hmem : E.seamCoord j b ((ThreeManifold.unitOf (MoveSplitCappedCharts.planeOf q.1),
+        MoveSplitCappedCharts.tubeFibre C.e₀ (Seifert.SplitCharts.side q) q.2), 0) ∈
         (E.toTorus.seam j).source := by
       rw [E.toTorus.seam_source, seamCoord_apply, neg_zero]
       change -1 < sideHeight b 0 ∧ sideHeight b 0 < 1
       cases b <;> simp [sideHeight]
-    have h2 : C.seam ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
-        SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
+    have h2 : C.seam ((ThreeManifold.unitOf (MoveSplitCappedCharts.planeOf q.1),
+        MoveSplitCappedCharts.tubeFibre C.e₀ (Seifert.SplitCharts.side q) q.2), 0) ∈
         (E.toTorus.seam j).target := (E.toTorus.seam j).map_source' hmem
     rw [he] at h2
     exact Set.disjoint_left.mp (E.toTorus.seam_disjoint (Ne.symm hc)) h2
       (E.seam_zero_mem_target c τ)
   · rw [C.tubeMap_of_pos h1, E.seam_zero_eq_cutMap c τ]
-    have hmem := (SplitTube.hostChart_strip_mem C.host
-      (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
+    have hmem := (Seifert.hostChart_strip_mem C.host
+      (Seifert.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact (E.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampPants hmem)).symm
 
 theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManifold}
@@ -139,6 +139,6 @@ theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManif
   · intro c hc τ s hs
     exact SphericalTubeSystem.mem_core_of_forall_tube_ne (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
-end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

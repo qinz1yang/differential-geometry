@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-namespace AffineModel
+namespace Manifold
 
 def affineDiffeomorph (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ) (hr : r ≠ 0) :
     Diffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ where
@@ -39,7 +39,7 @@ theorem mfderiv_affineDiffeomorph (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ) (
   rw [h1.mfderiv]
   exact ContinuousLinearMap.lsmul_apply ℝ ℝ r v
 
-end AffineModel
+end Manifold
 
 namespace BallChart
 
@@ -48,10 +48,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 def affine (c : BallChart 3 (𝓡 3) M) (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ) (hr : 0 < r)
     (hs : ‖s‖ + 2 * r ≤ 2) : BallChart 3 (𝓡 3) M where
   chart :=
-    (AffineModel.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph.trans c.chart
+    (DifferentialGeometry.Topology.Manifold.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph.trans c.chart
   closedBall_subset_source := by
     intro x hx
-    change x ∈ (((AffineModel.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph
+    change x ∈ (((DifferentialGeometry.Topology.Manifold.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph
       ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source
     rw [OpenPartialHomeomorph.trans_source]
     refine ⟨Set.mem_univ _, ?_⟩
@@ -81,14 +81,14 @@ theorem affine_source_subset (c : BallChart 3 (𝓡 3) M) (s : (EuclideanSpace �
     (hs : ‖s‖ + 2 * r ≤ 2) {x : (EuclideanSpace ℝ (Fin 3))} (hx : x ∈ (c.affine s r hr hs).chart.source) :
     s + r • x ∈ c.chart.source := by
   have hx' := hx
-  change x ∈ (((AffineModel.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph
+  change x ∈ (((DifferentialGeometry.Topology.Manifold.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph
     ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source at hx'
   rw [OpenPartialHomeomorph.trans_source] at hx'
   exact hx'.2
 
 end BallChart
 
-namespace SeamOrientation
+namespace Manifold
 
 theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (y : M) (r : ℝ) (hr : 0 < r)
@@ -106,7 +106,7 @@ theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
   rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]
   exact pow_pos hr _
 
-end SeamOrientation
+end Manifold
 
 theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (c : BallChart 3 (𝓡 3) M) (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ) (hr : 0 < r) {x v : (EuclideanSpace ℝ (Fin 3))}
@@ -119,7 +119,7 @@ theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpac
     mfderiv_comp (x := x) (f := fun y : (EuclideanSpace ℝ (Fin 3)) => s + r • y)
       (g := fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y)
       (PartialDiffeomorph.mdifferentiableAt c.chart (by simp) hxc)
-      ((AffineModel.affineDiffeomorph s r (ne_of_gt hr)).mdifferentiable (by simp) x)
+      ((DifferentialGeometry.Topology.Manifold.affineDiffeomorph s r (ne_of_gt hr)).mdifferentiable (by simp) x)
   calc
     mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart (s + r • y)) x v
         = ((mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y) (s + r • x)) ∘L
@@ -129,7 +129,7 @@ theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpac
           ((mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => s + r • y) x) v) :=
           ContinuousLinearMap.comp_apply _ _ _
     _ = (mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y) (s + r • x)) (r • v) := by
-          rw [AffineModel.mfderiv_affineDiffeomorph]
+          rw [DifferentialGeometry.Topology.Manifold.mfderiv_affineDiffeomorph]
     _ = r • (mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y) (s + r • x)) v :=
           ContinuousLinearMap.map_smul _ r v
 
@@ -145,28 +145,28 @@ def affine (c : OrientedBallChart M) (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ
     have hxc : s + r • x ∈ c.toBallChart.chart.source :=
       BallChart.affine_source_subset c.toBallChart s r hr hs hx
     have hchain :
-        (SeamOrientation.ballChartTangentEquiv (c.toBallChart.affine s r hr hs) hx
+        (ThreeManifold.ConnectedSum.ballChartTangentEquiv (c.toBallChart.affine s r hr hs) hx
             ).toLinearEquiv
-          = (SeamOrientation.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv.trans
+          = (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv.trans
             (LinearEquiv.smulOfNeZero ℝ
               (TangentSpace (𝓡 3) (c.toBallChart.chart (s + r • x))) r (ne_of_gt hr)) := by
       refine LinearEquiv.ext fun v => ?_
       erw [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
       exact affine_chart_mfderiv_apply c.toBallChart s r hr hxc (v := v)
-    change Orientation.map (Fin 3) (SeamOrientation.ballChartTangentEquiv
+    change Orientation.map (Fin 3) (ThreeManifold.ConnectedSum.ballChartTangentEquiv
         (c.toBallChart.affine s r hr hs) hx).toLinearEquiv
-        (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
+        (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)
       = M.orientation.orientation ((c.toBallChart.affine s r hr hs).chart x)
     rw [hchain]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
-      (SeamOrientation.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
+      (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv
       (LinearEquiv.smulOfNeZero ℝ
         (TangentSpace (𝓡 3) (c.toBallChart.chart (s + r • x))) r (ne_of_gt hr))
-      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
-    rw [show ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x = ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (s + r • x)
-      from ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation_eq x (s + r • x)]
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)]
+    rw [show DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x = DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation (s + r • x)
+      from DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation_eq x (s + r • x)]
     erw [c.preserves_orientation (s + r • x) hxc]
-    exact SeamOrientation.orientation_map_smulOfNeZero_tangent _ r hr _
+    exact DifferentialGeometry.Topology.Manifold.orientation_map_smulOfNeZero_tangent _ r hr _
 
 @[simp]
 theorem affine_apply (c : OrientedBallChart M) (s : (EuclideanSpace ℝ (Fin 3))) (r : ℝ) (hr : 0 < r)

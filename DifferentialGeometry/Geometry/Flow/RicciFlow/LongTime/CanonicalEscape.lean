@@ -12,11 +12,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,13 +26,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem canonical_endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
+private theorem canonical_endpoint_scalar_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
+  RicciRestriction.metricScalarAt_restrictOpen _ _ _
 
-private theorem canonical_endpoint_ball_subset {P : OrientedThreeStage.{u}}
+private theorem canonical_endpoint_ball_subset {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
     {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
@@ -59,8 +59,8 @@ private theorem canonical_endpoint_ball_subset {P : OrientedThreeStage.{u}}
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
-    (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
     let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
@@ -72,7 +72,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
     ∀ (a : ℕ → ℝ), (∀ i, a i < time i) →
     (∀ i, ∀ j : Fin (H i).eventCount,
       ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+      ∀ z ∈ U i, ∀ B : Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
@@ -86,8 +86,8 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2) →
     (∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+      a i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
             Real.sqrt (((G i).flow.metric t).inner y v v)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val),
@@ -106,7 +106,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
         ∀ y ∈ riemannianClosedBallOf
           (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
             (L i).metric) (x i) R,
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) y.val)) →
     (∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧ ¬ ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : (G i).terminalRegularOpen,
@@ -120,14 +120,14 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi) →
     ∀ ε C1 C2 : ℝ,
     (∀ᶠ i in atTop,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((A i).flow.metric (time i)) ε C1 C2 (x i).val,
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x i).val,
           C2 * metricScalarAt ((A i).flow.metric (time i)) y <
             metricScalarAt ((A i).flow.metric (time i)) (x i).val) →
     ∃ (rho : ℝ), 0 < rho ∧ rho + 2 ≤ Rad ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
       ∃ z : ∀ i, (G (ind i)).terminalRegularOpen,
-      let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+      let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
         { obj := fun i =>
             { M := (G (ind i)).terminalRegularOpen
               basepoint := x (ind i)
@@ -135,12 +135,12 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
                 (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
       ∃ (f : ℕ → ℕ), StrictMono f ∧
         ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-          let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+          let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
           let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
           let F' := F.liftTargetOpen U hp;
-          ∃ M : MetricConvergenceData F',
+          ∃ M : Convergence.MetricConvergenceData F',
             metricScalarAt P.metric P.basepoint = 1 ∧
             (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
             (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
@@ -149,14 +149,14 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
             (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆
               F'.target n) ∧
             (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n,
-              ∀ v : TangentSpace ThreeModel y,
+              ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
               (1 - eps) * P.metric.inner y v v ≤
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                 (X.obj (f n)).metric.inner (F'.map n y)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                     (1 + eps) * P.metric.inner y v v) ∧
             (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
             Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint
@@ -199,7 +199,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (canonical_endpoint_ball_subset (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_window
+    Local.exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U a ha hgradient hUt
@@ -231,7 +231,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
               (x i) (R + r),
-            Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+            Nonempty (Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
               (Fin.le_last first) y.val)) ∧
           (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val := by
     intro R hR hRrho
@@ -295,7 +295,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
               (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-            Nonempty (BackwardPointTrace (H (ind i)).toHistory first
+            Nonempty (Surgery.Topology.BackwardPointTrace (H (ind i)).toHistory first
               (Fin.last (H (ind i)).eventCount) hfirst y.val)) ∧
           (H (ind i)).time first ≤
             time (ind i) - θ / (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val := by
@@ -327,7 +327,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
   let hsQ := fun i => hQpos (ind i)
   let hrI := fun i => hUrho (ind i)
   have hjets :=
-    ObservedHistory.exists_terminal_derivative_bounds_of_fixed_depth
+    EventData.ObservedHistory.exists_terminal_derivative_bounds_of_fixed_depth
       Phi hPhi HH EE TT GG LL NN XX QQ SS hqI hqQI hQI UI aI
       hβ (hind.tendsto_atTop.eventually hdepth)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) hfI
@@ -338,7 +338,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
   refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_fixed_depth
+    EventData.ObservedHistory.exists_terminal_pointed_convergence_of_fixed_depth
       Phi hPhi HH EE TT GG LL NN XX QQ SS hqI hqQI hQI UI aI
       hβ (hind.tendsto_atTop.eventually hdepth)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) hfI
@@ -347,7 +347,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric
@@ -359,4 +359,4 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

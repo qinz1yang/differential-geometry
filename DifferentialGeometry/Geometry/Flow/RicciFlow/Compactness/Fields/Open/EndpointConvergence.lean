@@ -9,21 +9,21 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 open Set Filter _root_.Bundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
 
 theorem BumpMetricConvergence.tendstoUniformlyOn_chartGramMatrix
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     {hsrc : SourceIsSigmaCompact Φ}
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -54,7 +54,7 @@ theorem BumpMetricConvergence.tendstoUniformlyOn_chartGramMatrix
   intro x₀ K hK hchart i j
   apply SmoothRiemannianMetric.tendstoUniformlyOn_inner
     (fun k _ => gSeqExt Φ R bf hsrc (ρ k) t) (fun _ => gInf t) R
-    (fun x => x) (chartBasisVecFiber (I := I) x₀ i) (chartBasisVecFiber (I := I) x₀ j)
+    (fun x => x) (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i) (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j)
   · exact hK.bddAbove_image
       ((((chartGramMatrix_entry_contMDiffOn R x₀ i i).continuousOn.mono hchart).sqrt).mul
         (((chartGramMatrix_entry_contMDiffOn R x₀ j j).continuousOn.mono hchart).sqrt))
@@ -63,14 +63,14 @@ theorem BumpMetricConvergence.tendstoUniformlyOn_chartGramMatrix
     obtain ⟨N, hN⟩ := co.convergencePt K hK 0 ε hε
     filter_upwards [eventually_ge_atTop N] with k hk
     intro x hx
-    have hn : 0 ≤ metricDerivNorm 0 (gSeqExt Φ R bf hsrc (ρ k) t) (gInf t) R x :=
+    have hn : 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 (gSeqExt Φ R bf hsrc (ρ k) t) (gInf t) R x :=
       Real.sqrt_nonneg _
     simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using
       hN k hk t ht 0 le_rfl x hx
 
 theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_right_endpoint
     [I.Boundaryless]
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ B C : ℝ}
     (hcarrier : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
@@ -79,11 +79,11 @@ theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_righ
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (hmetric : ∀ k t, t ∈ Icc a b →
-      letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
-      letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-      MetricUniformEquivalentOn univ (sourceMetricRestriction Φ R k)
+      letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomCharted (I := I) Φ k
+      letI : T2Space (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomT2 (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomSmooth (I := I) Φ k
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn univ (sourceMetricRestriction Φ R k)
         (sourceMetric Φ k t) B)
     (hShiT : ∀ k,
       letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
@@ -91,7 +91,7 @@ theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_righ
       letI : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
-      MovingShiBoundOn (Φ.target k) a b
+      Bounds.Ricci.MovingShiBoundOn (Φ.target k) a b
         (fun _ t => (X.term (subseq k)).S.metric t) 0 C)
     (bf : BumpFamily Φ)
     (co : OpenMetricConvergenceData Φ R bf hsrc a b t₀)
@@ -126,4 +126,4 @@ theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_righ
     co.convergence_Icc Φ ht₀ (by simpa only [Icc_self, singleton_subset_iff] using ht)
   exact hbump.tendstoUniformlyOn_chartGramMatrix Φ ⟨le_rfl, le_rfl⟩ x₀ K hK hchart i j
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open

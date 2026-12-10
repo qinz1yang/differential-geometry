@@ -12,16 +12,16 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -43,17 +43,17 @@ theorem green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
   classical
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := gradG (I := I) g ⟨_, hh⟩ with hX_def
   have hX_cs : HasCompactSupport X := hasCompactSupport_grad_g (I := I) g ⟨_, hh⟩ hh_support
-  have h_ibp := integral_tangentSectionAction_eq_neg_integral_smul_divergence
+  have h_ibp := Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (I := I) g hf X hX_cs
   have hLHS_eq : ∀ x : M,
-      tangentSectionAction (I := I) X f x =
+      DirectionalDerivative.tangentSectionAction (I := I) X f x =
         g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
           ((gradG (I := I) g ⟨_, hh⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
     intro x
     let fb : C^∞⟮I, M; ℝ⟯ := ⟨f, hf⟩
-    change tangentSectionAction (I := I) X (⇑fb) x =
+    change DirectionalDerivative.tangentSectionAction (I := I) X (⇑fb) x =
       g.inner x ((gradG (I := I) g fb : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ((gradG (I := I) g ⟨_, hh⟩ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
     rw [tangentSectionAction_eq_inner_grad_g (I := I) g fb X x]
@@ -61,10 +61,10 @@ theorem green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
       g.inner x ((gradG (I := I) g fb : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) (X x)
     exact g.symm x _ _
   have hRHS_eq : ∀ x : M,
-      f x * divergenceG (I := I) g X x = f x * ΔG (I := I) g ⟨_, hh⟩ x := by
+      f x * Local.Formula.divergenceG (I := I) g X x = f x * ΔG (I := I) g ⟨_, hh⟩ x := by
     intro x
     rfl
-  have hLHS_int : ∫ x, tangentSectionAction (I := I) X f x
+  have hLHS_int : ∫ x, DirectionalDerivative.tangentSectionAction (I := I) X f x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
@@ -72,7 +72,7 @@ theorem green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall hLHS_eq)
-  have hRHS_int : ∫ x, f x * divergenceG (I := I) g X x
+  have hRHS_int : ∫ x, f x * Local.Formula.divergenceG (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, f x * ΔG (I := I) g ⟨_, hh⟩ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -124,12 +124,12 @@ theorem green_second_identity_of_hasCompactSupport
         (Y : (x : M) → TangentSpace I x))
     exact hXY_cs.1.add hXY_cs.2
   have hact_f (x : M) :
-      tangentSectionAction (I := I) gradH f x =
+      DirectionalDerivative.tangentSectionAction (I := I) gradH f x =
         g.inner x (gradH x) (gradF x) := by
     simpa [gradF] using
       tangentSectionAction_eq_inner_grad_g (I := I) g ⟨f, hf⟩ gradH x
   have hact_neg_h (x : M) :
-      tangentSectionAction (I := I) gradF (-h) x =
+      DirectionalDerivative.tangentSectionAction (I := I) gradF (-h) x =
         -g.inner x (gradF x) (gradH x) := by
     have hhx : MDifferentiableAt I 𝓘(ℝ, ℝ) h x :=
       hh.mdifferentiable (by simp) x
@@ -137,8 +137,8 @@ theorem green_second_identity_of_hasCompactSupport
         mfderiv I 𝓘(ℝ, ℝ) (-h) x = -mfderiv I 𝓘(ℝ, ℝ) h x := by
       exact hhx.hasMFDerivAt.neg.mfderiv
     have hneg :
-        tangentSectionAction (I := I) gradF (-h) x =
-          -tangentSectionAction (I := I) gradF h x := by
+        DirectionalDerivative.tangentSectionAction (I := I) gradF (-h) x =
+          -DirectionalDerivative.tangentSectionAction (I := I) gradF h x := by
       change mfderiv I 𝓘(ℝ, ℝ) (-h) x (gradF x) =
         -(mfderiv I 𝓘(ℝ, ℝ) h x (gradF x))
       rw [hmf]
@@ -148,16 +148,16 @@ theorem green_second_identity_of_hasCompactSupport
     simpa [gradH] using
       tangentSectionAction_eq_inner_grad_g (I := I) g ⟨h, hh⟩ gradF x
   have hdiv (x : M) :
-      divergenceG (I := I) g Z x =
+      Local.Formula.divergenceG (I := I) g Z x =
         f x * ΔG (I := I) g ⟨h, hh⟩ x -
           h x * ΔG (I := I) g ⟨f, hf⟩ x := by
-    change divergenceG (I := I) g (X + Y) x = _
-    rw [divergence_g_add (I := I) g X Y x]
+    change Local.Formula.divergenceG (I := I) g (X + Y) x = _
+    rw [Global.divergence_g_add (I := I) g X Y x]
     change
-      divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) f hf gradH) x +
-          divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) (-h) hh.neg gradF) x = _
-    rw [divergence_g_smoothSmul (I := I) g f hf gradH x]
-    rw [divergence_g_smoothSmul (I := I) g (-h) hh.neg gradF x]
+      Local.Formula.divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) f hf gradH) x +
+          Local.Formula.divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) (-h) hh.neg gradF) x = _
+    rw [Global.divergence_g_smoothSmul (I := I) g f hf gradH x]
+    rw [Global.divergence_g_smoothSmul (I := I) g (-h) hh.neg gradF x]
     rw [hact_f x, hact_neg_h x]
     change
       f x * ΔG (I := I) g ⟨h, hh⟩ x + g.inner x (gradH x) (gradF x) +
@@ -170,10 +170,10 @@ theorem green_second_identity_of_hasCompactSupport
   calc
     ∫ x, (f x * ΔG (I := I) g ⟨_, hh⟩ x - h x * ΔG (I := I) g ⟨_, hf⟩ x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, divergenceG (I := I) g Z x
+        ∫ x, Local.Formula.divergenceG (I := I) g Z x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
       exact integral_congr_ae (Filter.Eventually.of_forall (fun x ↦ (hdiv x).symm))
-    _ = 0 := integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
+    _ = 0 := Global.integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
 
 theorem green_second_integral_smul_laplacian_sub_eq_zero
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -272,15 +272,15 @@ theorem expNegLap
     (I := I) g hexp (gradG (I := I) g fMap) x
   rw [hsection] at hactExp
   have hactPhi :
-      tangentSectionAction (I := I) (gradG (I := I) g fMap) phi x =
+      DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g fMap) phi x =
         Real.exp (-(f x)) *
           g.inner x ((gradG (I := I) g fMap :
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
             ((gradG (I := I) g fMap :
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
     have hneg :
-        tangentSectionAction (I := I) (gradG (I := I) g fMap) phi x =
-          -tangentSectionAction (I := I) (gradG (I := I) g fMap) expNeg x := by
+        DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g fMap) phi x =
+          -DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g fMap) expNeg x := by
       have hmdiff_exp : MDifferentiableAt I 𝓘(ℝ, ℝ) expNeg x :=
         hexp.mdifferentiable (by simp) x
       have hmf :
@@ -301,16 +301,16 @@ theorem expNegLap
     rw [Geometry.Connection.sectionSmul_apply, grad_g_apply]
     dsimp [phi, expNeg]
     simp [smul_eq_mul]
-  change divergenceG (I := I) g
+  change Local.Formula.divergenceG (I := I) g
       (gradG (I := I) g expNegMap) x =
     Real.exp (-(f x)) *
-      (-divergenceG (I := I) g (gradG (I := I) g fMap) x +
+      (-Local.Formula.divergenceG (I := I) g (gradG (I := I) g fMap) x +
         g.inner x ((gradG (I := I) g fMap :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
           ((gradG (I := I) g fMap :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
   rw [hsection]
-  rw [divergence_g_smoothSmul (I := I) g phi hphi (gradG (I := I) g fMap) x]
+  rw [Global.divergence_g_smoothSmul (I := I) g phi hphi (gradG (I := I) g fMap) x]
   rw [hactPhi]
   simp [phi, expNeg]
   ring
@@ -373,7 +373,7 @@ theorem expNegLap_eq_gradSq
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   have hzero : ∫ x, ΔG (I := I) g ⟨expNeg, hexp⟩ x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
-    integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hexp
+    Global.integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hexp
       (HasCompactSupport.of_compactSpace expNeg)
   have hpoint : ∀ x : M, ΔG (I := I) g ⟨expNeg, hexp⟩ x =
       -(expNeg x * ΔG (I := I) g ⟨f, hf⟩ x) + expNeg x * G x := by
@@ -463,9 +463,9 @@ theorem laplacian_integral_eq_zero
     {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h) :
     ∫ x, ΔG (I := I) g ⟨h, hh⟩ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
-  integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hh
+  Global.integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hh
     (HasCompactSupport.of_compactSpace h)
 
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green

@@ -4,12 +4,12 @@ public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 
 public section
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral
 
 lemma pow_mul_exp_neg_le_heatPowerCoeffBound
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :
-    lam ^ k * Real.exp (-(lam * t)) ≤ heatPowerCoeffBound k t := by
-  unfold heatPowerCoeffBound
+    lam ^ k * Real.exp (-(lam * t)) ≤ Heat.Semigroup.heatPowerCoeffBound k t := by
+  unfold Heat.Semigroup.heatPowerCoeffBound
   rcases Nat.eq_zero_or_pos k with hk0 | hk_pos
   · subst hk0
     simp only [pow_zero, one_mul, Nat.cast_zero, neg_zero, Real.exp_zero,
@@ -58,28 +58,28 @@ lemma pow_mul_exp_neg_le_heatPowerCoeffBound
 lemma pow_mul_exp_neg_sq_le_heatPowerCoeffBound_sq
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :
     (lam ^ k * Real.exp (-(lam * t))) ^ 2 ≤
-      (heatPowerCoeffBound k t) ^ 2 := by
+      (Heat.Semigroup.heatPowerCoeffBound k t) ^ 2 := by
   have h_lhs_nn : 0 ≤ lam ^ k * Real.exp (-(lam * t)) :=
     mul_nonneg (pow_nonneg hlam k) (Real.exp_pos _).le
   have h_le : lam ^ k * Real.exp (-(lam * t)) ≤
-      heatPowerCoeffBound k t :=
+      Heat.Semigroup.heatPowerCoeffBound k t :=
     pow_mul_exp_neg_le_heatPowerCoeffBound k ht hlam
   exact pow_le_pow_left₀ h_lhs_nn h_le 2
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral
 
 section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral
 
 lemma abs_pow_mul_exp_neg_sub_add_le_heatPowerCoeffBound_mul_sq
     (k : ℕ) {t : ℝ} (ht : 0 < t) {h : ℝ} (hh : |h| ≤ t / 2)
     {lam : ℝ} (hlam : 0 ≤ lam) :
     |lam ^ k * (Real.exp (-(lam * (t + h))) - Real.exp (-(lam * t)) +
         lam * h * Real.exp (-(lam * t)))| ≤
-      heatPowerCoeffBound (k + 2) (t / 2) * h ^ 2 := by
+      Heat.Semigroup.heatPowerCoeffBound (k + 2) (t / 2) * h ^ 2 := by
   have h_factor :
       Real.exp (-(lam * (t + h))) - Real.exp (-(lam * t)) +
           lam * h * Real.exp (-(lam * t)) =
@@ -152,10 +152,10 @@ lemma abs_pow_mul_exp_neg_sub_add_le_heatPowerCoeffBound_mul_sq
   have h_t2_pos : 0 < t / 2 := half_pos ht
   have h_final :
       lam ^ (k + 2) * Real.exp (-(lam * (t / 2))) ≤
-        heatPowerCoeffBound (k + 2) (t / 2) :=
+        Heat.Semigroup.heatPowerCoeffBound (k + 2) (t / 2) :=
     pow_mul_exp_neg_le_heatPowerCoeffBound (k + 2) h_t2_pos hlam
   exact mul_le_mul_of_nonneg_right h_final h_h_sq_nn
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral
 
 end

@@ -19,12 +19,12 @@ theorem exists_positive_triangular_decomposition
         (b * (z + (s * z.im : ℝ)).im) • Complex.I) := by
   have ha : A 1 ≠ 0 := by
     intro h
-    rw [Geometry.complex_linearMap_det, h] at hA
+    rw [Analysis.LinearAlgebra.complex_linearMap_det, h] at hA
     simp at hA
   let q := A Complex.I / A 1
   have hq : 0 < q.im := by
     have he : q.im = A.det / Complex.normSq (A 1) := by
-      rw [Geometry.complex_linearMap_det]
+      rw [Analysis.LinearAlgebra.complex_linearMap_det]
       dsimp [q]
       rw [Complex.div_im]
       ring

@@ -43,7 +43,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 variable {F P : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -131,17 +131,17 @@ theorem raisedKoszulOp_prod_coefficient {W : Set P} (hW : IsOpen W)
     {b : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] ℝ}
     (hb : ∀ y : F × P, y.2 ∈ W → ∀ a a' : F × P, b y a a' = inner ℝ a.1 a'.1 + c y.2 a.2 a'.2)
     {y : F × P} (hy : y.2 ∈ W) (a a' : F × P) :
-    MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) a a' =
-      ((0 : F), MetricKoszul.raisedKoszulOp (c y.2) (fderiv ℝ c y.2) a.2 a'.2) := by
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) a a' =
+      ((0 : F), Geodesic.Equation.MetricSpray.raisedKoszulOp (c y.2) (fderiv ℝ c y.2) a.2 a'.2) := by
   have hbco : IsCoercive (b y) := isCoercive_prod_coefficient (hcco y.2 hy) (hb y hy)
   apply hbco.bilin_injective
   rw [apply_raisedKoszulOp hbco]
   refine ContinuousLinearMap.ext fun t => ?_
-  rw [MetricKoszul.koszul_cov_apply, hb y hy, fderiv_prod_coefficient_apply hW hc hb hy,
+  rw [Geodesic.Equation.koszul_cov_apply, hb y hy, fderiv_prod_coefficient_apply hW hc hb hy,
     fderiv_prod_coefficient_apply hW hc hb hy, fderiv_prod_coefficient_apply hW hc hb hy]
   have hcy := congrArg (fun L : P →L[ℝ] ℝ => L t.2)
     (apply_raisedKoszulOp (hcco y.2 hy) (fderiv ℝ c y.2) a.2 a'.2)
-  simp only [MetricKoszul.koszul_cov_apply] at hcy
+  simp only [Geodesic.Equation.koszul_cov_apply] at hcy
   simp only [inner_zero_left, zero_add]
   exact hcy.symm
 
@@ -196,11 +196,11 @@ theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[�
     (hcco : ∀ z ∈ W, IsCoercive (c z)) {b : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] ℝ}
     (hb : ∀ y : F × P, y.2 ∈ W → ∀ a a' : F × P, b y a a' = inner ℝ a.1 a'.1 + c y.2 a.2 a'.2)
     {y : F × P} (hy : y.2 ∈ W) (X Y Z T : P) :
-    coefficientRm04 b y (0, X) (0, Y) (0, Z) (0, T) = coefficientRm04 c y.2 X Y Z T := by
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y (0, X) (0, Y) (0, Z) (0, T) = DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c y.2 X Y Z T := by
   obtain ⟨u₀, z₀⟩ := y
   change z₀ ∈ W at hy
-  change coefficientRm04 b (u₀, z₀) (0, X) (0, Y) (0, Z) (0, T) =
-    coefficientRm04 c z₀ X Y Z T
+  change DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b (u₀, z₀) (0, X) (0, Y) (0, Z) (0, T) =
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c z₀ X Y Z T
   have hU : IsOpen (Prod.snd ⁻¹' W : Set (F × P)) := hW.preimage continuous_snd
   have hb2 : ContDiffOn ℝ 2 b (Prod.snd ⁻¹' W) := contDiffOn_prod_coefficient hc hb (y₀ := (u₀, z₀)) hy
   have hbsymm : ∀ y ∈ (Prod.snd ⁻¹' W : Set (F × P)), ∀ a a' : F × P, b y a a' = b y a' a := by
@@ -209,13 +209,13 @@ theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[�
   have hbco : ∀ y ∈ (Prod.snd ⁻¹' W : Set (F × P)), IsCoercive (b y) := fun y hy' =>
     isCoercive_prod_coefficient (hcco y.2 hy') (hb y hy')
   have hc1 : ContDiffOn ℝ 1 c W := hc.of_le (by norm_num)
-  let A : P → P →L[ℝ] P →L[ℝ] P := fun z => MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z)
+  let A : P → P →L[ℝ] P →L[ℝ] P := fun z => Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z)
   let Γ : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] (F × P) := fun y =>
-    MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y)
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y)
   have hA : DifferentiableAt ℝ A z₀ :=
     differentiableAt_raisedKoszulOp (hc.contDiffAt (hW.mem_nhds hy)) (hcco z₀ hy)
   have hΓ1 : ContDiffAt ℝ 1 Γ (u₀, z₀) :=
-    (MetricKoszul.raisedKoszulOp_contDiffOn (n := 1) (hb2.of_le (by norm_num))
+    (Geodesic.Equation.raisedKoszulOp_contDiffOn (n := 1) (hb2.of_le (by norm_num))
       (hb2.fderiv_of_isOpen hU (by norm_num)) hbco).contDiffAt (hU.mem_nhds hy)
   have hprod : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
       Γ (u₀, z) (0, X') (0, u) = (0, A z X' u) := by
@@ -242,4 +242,4 @@ theorem coefficientSectional_prod_snd {W : Set P} (hW : IsOpen W)
     coefficientRm04_prod_snd hW hc hcsymm hcco hb hy, hb y hy, hb y hy, hb y hy]
   simp
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

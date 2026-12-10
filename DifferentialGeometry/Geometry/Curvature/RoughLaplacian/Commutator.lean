@@ -5,27 +5,23 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.F
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,9 +45,9 @@ theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_bound
   obtain ⟨H_R, H_dR, hsec⟩ :=
     exists_pointwiseTensorCurv_firstOrder_homField_section (I := I) (M := M) g s
   obtain ⟨ccR, hccR_nn, hccR⟩ :=
-    exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
+    Analysis.Calculus.CovariantDerivative.exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
   obtain ⟨ccdR, hccdR_nn, hccdR⟩ :=
-    exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (I := I) (M := M) g 0 s (s + 1) H_dR
+    Analysis.Calculus.CovariantDerivative.exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (I := I) (M := M) g 0 s (s + 1) H_dR
   refine ⟨fun p => 2 * ccR p + 2 * ccdR p,
     fun p => by have := hccR_nn p; have := hccdR_nn p; positivity, fun p S x => ?_⟩
   set F : ℕ → ℝ := fun a =>
@@ -62,11 +58,11 @@ theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_bound
   set FULL : ℝ := ∑ a ∈ Finset.range (p + 2), F a with hFULL_def
   have hFULL_nn : 0 ≤ FULL := Finset.sum_nonneg (fun a _ => hF_nn a)
   set AR : SmoothCcTensor g 0 (s + 1) :=
-    homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
+    Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (s + 1) (s + 1) H_R
       (covGrad (I := I) (M := M) g 0 s S)
     with hAR_def
   set AdR : SmoothCcTensor g 0 (s + 1) :=
-    homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S with hAdR_def
+    Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 1) H_dR S with hAdR_def
   have hgradsplit :
       iteratedCovGrad (I := I) g 0 (s + 1) p (pointwiseTensorCurv (I := I) (M := M) g s S) =
         iteratedCovGrad (I := I) g 0 (s + 1) p AR + iteratedCovGrad (I := I) g 0 (s + 1) p
@@ -92,7 +88,7 @@ theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_bound
     rw [hAR_def, hcov1]
     refine h.trans_eq ?_
     refine congrArg (ccR p * ·) (Finset.sum_congr rfl (fun i _ => ?_))
-    have hcomp := riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s 1 i S x
+    have hcomp := Analysis.Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s 1 i S x
     have harg : F (1 + i) = F (i + 1) := by rw [Nat.add_comm 1 i]
     rw [← harg, hF_def]
     exact hcomp

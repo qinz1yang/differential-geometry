@@ -6,20 +6,15 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -38,37 +33,37 @@ theorem exists_lowerScaleSecondOrderCoefficient_background_smallPerturbation_sec
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (hδ_le : δ ≤ (1 : ℝ) / 3) (hδ0 : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         {R : ℝ}, 0 ≤ R → R ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-      let A := lowerScaleActionCoefficients (I := I) (M := M) g gB T
+      let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gB T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ
       (∀ x : M,
-        DifferentialGeometry.TensorMetric.riemannianFiberNormSq
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq
             (I := I) (M := M) g 4 2 x
             (A.secondOrderCoefficient.toSection x) ≤ (C * R) ^ 2) ∧
         covariantJetNormSq (I := I) (M := M) g 2
           A.secondOrderCoefficient ≤ (C * R) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hdiag⟩ :=
-    exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound
       (I := I) (M := M) hDim g
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T hT δ hδ_le hδ0 hδ hδZ R hR0 hRρ hTHs
   have hcoeff :
-      (lowerScaleActionCoefficients (I := I) (M := M) g gB T
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gB T
           (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).secondOrderCoefficient =
-        (lowerScaleActionCoefficients (I := I) (M := M) g g T
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g T
           (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).secondOrderCoefficient := by
-    rw [RicciDeTurckLowOrder.secondOrderCoefficient_eq,
-      RicciDeTurckLowOrder.secondOrderCoefficient_eq]
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.secondOrderCoefficient_eq,
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.secondOrderCoefficient_eq]
   dsimp only
   rw [hcoeff]
   exact hdiag T hT hδ_le hδ0 hδ hδZ hR0 hRρ hTHs
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
 end

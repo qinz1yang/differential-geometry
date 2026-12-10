@@ -14,14 +14,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -37,9 +36,9 @@ private theorem density_positive_linearIndependent (g : SmoothRiemannianMetric I
     LinearIndependent ℝ (fun i => J i t) := by
   classical
   have hPSD : (curveGram g γ J t).PosSemidef := by
-    refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (curveGram_herm g γ J t) ?_
+    refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (Variation.Jacobi.curveGram_herm g γ J t) ?_
     intro c
-    rw [curveGram_dotVec]
+    rw [Variation.Jacobi.curveGram_dotVec]
     by_cases hz : (∑ i, c i • J i t) = 0
     · simp only [hz, map_zero]
       exact le_rfl
@@ -53,7 +52,7 @@ private theorem density_positive_linearIndependent (g : SmoothRiemannianMetric I
     intro hz
     exact hi (congrFun hz i)
   have hgt := hPD.dotProduct_mulVec_pos hc0
-  rw [curveGram_dotVec, hc] at hgt
+  rw [Variation.Jacobi.curveGram_dotVec, hc] at hgt
   have hzero : (0 : ℝ) < 0 := by simpa only [map_zero] using hgt
   exact (lt_irrefl (0 : ℝ)) hzero
 
@@ -105,25 +104,25 @@ theorem exists_boundary_physical_birth_rank (g : SmoothRiemannianMetric I M) (p 
                     (fun r => boundaryPhasePoint k σ v (r - a)) t ∧
                   HasGeodesicEquationAt k (fun r => boundaryPhasePoint k σ v (r - a)) t ∧
                   k.inner (boundaryPhasePoint k σ v (t - a))
-                    (curveVelocity (I := 𝓘(ℝ, E))
+                    (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                       (fun r => boundaryPhasePoint k σ v (r - a)) t)
-                    (curveVelocity (I := 𝓘(ℝ, E))
+                    (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                       (fun r => boundaryPhasePoint k σ v (r - a)) t) = 1 ∧
                   (∀ w : E, G.inner (extChartAt I p p) w v = 0 →
                     k.inner (boundaryPhasePoint k σ v (t - a))
                       (boundaryPhaseJacobiLinear k σ v (t - a) w)
-                      (curveVelocity (I := 𝓘(ℝ, E))
+                      (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                         (fun r => boundaryPhasePoint k σ v (r - a)) t) = 0 ∧
                     k.inner (boundaryPhasePoint k σ v (t - a))
                       (covDerivAlong k (fun r => boundaryPhasePoint k σ v (r - a))
                         (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t)
-                      (curveVelocity (I := 𝓘(ℝ, E))
+                      (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                         (fun r => boundaryPhasePoint k σ v (r - a)) t) = 0) ∧
-                  (∀ w z : E, jacobiWronskian k
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w)
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
                       (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ v (r - a),
@@ -170,7 +169,7 @@ theorem exists_boundary_physical_birth_rank (g : SmoothRiemannianMetric I M) (p 
     (fun r => boundaryPhasePoint k σ v (r - a))
     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t hdensity⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -180,14 +179,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -233,7 +231,7 @@ theorem exists_boundary_physical_model_ratio (g : SmoothRiemannianMetric I M) (p
                     Tendsto (fun t : ℝ => curveDensity k
                       (fun r => boundaryPhasePoint k σ v (r - a))
                       (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t /
-                        modelRadius (-κ ^ 2) t ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) ∧
+                        Volume.Model.modelRadius (-κ ^ 2) t ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) ∧
                     ∃ η ∈ Ioo 0 δ, ∀ t ∈ Ioo 0 η,
                       (σ v, t - a) ∈ k.geodesicFlowDomain ∧
                       LinearIndependent ℝ (fun i : Fin 2 =>
@@ -241,31 +239,31 @@ theorem exists_boundary_physical_model_ratio (g : SmoothRiemannianMetric I M) (p
                       (1 : ℝ) / 2 ≤ curveDensity k
                         (fun r => boundaryPhasePoint k σ v (r - a))
                         (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t /
-                          modelRadius (-κ ^ 2) t ^ 2) ∧
+                          Volume.Model.modelRadius (-κ ^ 2) t ^ 2) ∧
                 ∀ t : ℝ, (σ v, t - a) ∈ k.geodesicFlowDomain →
                   ContMDiffAt 𝓘(ℝ) 𝓘(ℝ, E) ∞
                     (fun r => boundaryPhasePoint k σ v (r - a)) t ∧
                   HasGeodesicEquationAt k (fun r => boundaryPhasePoint k σ v (r - a)) t ∧
                   k.inner (boundaryPhasePoint k σ v (t - a))
-                    (curveVelocity (I := 𝓘(ℝ, E))
+                    (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                       (fun r => boundaryPhasePoint k σ v (r - a)) t)
-                    (curveVelocity (I := 𝓘(ℝ, E))
+                    (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                       (fun r => boundaryPhasePoint k σ v (r - a)) t) = 1 ∧
                   (∀ w : E, G.inner (extChartAt I p p) w v = 0 →
                     k.inner (boundaryPhasePoint k σ v (t - a))
                       (boundaryPhaseJacobiLinear k σ v (t - a) w)
-                      (curveVelocity (I := 𝓘(ℝ, E))
+                      (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                         (fun r => boundaryPhasePoint k σ v (r - a)) t) = 0 ∧
                     k.inner (boundaryPhasePoint k σ v (t - a))
                       (covDerivAlong k (fun r => boundaryPhasePoint k σ v (r - a))
                         (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t)
-                      (curveVelocity (I := 𝓘(ℝ, E))
+                      (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
                         (fun r => boundaryPhasePoint k σ v (r - a)) t) = 0) ∧
-                  (∀ w z : E, jacobiWronskian k
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w)
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
                       (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ v (r - a),
@@ -289,28 +287,28 @@ theorem exists_boundary_physical_model_ratio (g : SmoothRiemannianMetric I M) (p
   let D : ℝ → ℝ := fun t => curveDensity k
     (fun r => boundaryPhasePoint k σ v (r - a))
     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t
-  have hmodel : Tendsto (fun t : ℝ => (modelRadius (-κ ^ 2) t / t) ^ 2)
+  have hmodel : Tendsto (fun t : ℝ => (Volume.Model.modelRadius (-κ ^ 2) t / t) ^ 2)
       (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
-    simpa only [one_pow] using (modelRadiusRatio_tendsto (-κ ^ 2)).pow 2
+    simpa only [one_pow] using (Volume.Model.modelRadiusRatio_tendsto (-κ ^ 2)).pow 2
   have hD : Tendsto (fun t : ℝ => D t / t ^ 2)
       (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := hdensity
   have hraw := hD.div hmodel (by norm_num : (1 : ℝ) ≠ 0)
-  have heq : (fun t : ℝ => D t / t ^ 2 / (modelRadius (-κ ^ 2) t / t) ^ 2) =ᶠ[
-      𝓝[>] (0 : ℝ)] (fun t => D t / modelRadius (-κ ^ 2) t ^ 2) := by
+  have heq : (fun t : ℝ => D t / t ^ 2 / (Volume.Model.modelRadius (-κ ^ 2) t / t) ^ 2) =ᶠ[
+      𝓝[>] (0 : ℝ)] (fun t => D t / Volume.Model.modelRadius (-κ ^ 2) t ^ 2) := by
     filter_upwards [self_mem_nhdsWithin] with t ht
     rw [div_pow, div_div_div_cancel_right₀ (pow_ne_zero 2 (ne_of_gt ht))]
-  have hratio : Tendsto (fun t : ℝ => D t / modelRadius (-κ ^ 2) t ^ 2)
+  have hratio : Tendsto (fun t : ℝ => D t / Volume.Model.modelRadius (-κ ^ 2) t ^ 2)
       (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
     have hraw' : Tendsto (fun t : ℝ => D t / t ^ 2 /
-        (modelRadius (-κ ^ 2) t / t) ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
+        (Volume.Model.modelRadius (-κ ^ 2) t / t) ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
       have hpoint : Tendsto (fun t : ℝ => D t / t ^ 2 /
-          (modelRadius (-κ ^ 2) t / t) ^ 2)
+          (Volume.Model.modelRadius (-κ ^ 2) t / t) ^ 2)
           (𝓝[>] (0 : ℝ)) (𝓝 ((1 : ℝ) / 1)) :=
         hraw.congr' (Eventually.of_forall (fun t : ℝ => rfl))
       simpa only [div_one] using hpoint
     exact hraw'.congr' heq
   have hnear : ∀ᶠ t in 𝓝[>] (0 : ℝ), (1 : ℝ) / 2 <
-      D t / modelRadius (-κ ^ 2) t ^ 2 :=
+      D t / Volume.Model.modelRadius (-κ ^ 2) t ^ 2 :=
     Filter.Tendsto.eventually_const_lt (by norm_num : (1 : ℝ) / 2 < 1) hratio
   obtain ⟨η₁, hη₁, hηsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hnear
   let η := min η₀ η₁ / 2
@@ -323,4 +321,4 @@ theorem exists_boundary_physical_model_ratio (g : SmoothRiemannianMetric I M) (p
   have hdata := hborn t ⟨ht.1, ht.2.trans_le hηη₀⟩
   exact ⟨hdata.1, hdata.2.2, (hηsub ⟨ht.1, ht.2.trans_le hηη₁⟩).le⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -40,7 +40,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -159,7 +159,7 @@ theorem exists_newSeam (z : Σ i, Fin (R.system i).seamCount) :
       ((R.system z.1).seam z.2 |>.map_source ((R.system z.1).seam_source z.2 ▸ hy))
     exact (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val
       (I := T.cutCarrier.model) (u := T.components.piece z.1)).mp h
-  refine IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn ?_ ThreeManifold.isOpen_signedCollarSource
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn ?_ ThreeManifold.isOpen_signedCollarSource
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩ ?_
   · rintro ⟨y, hy⟩
     have hs := ((R.system z.1).seam z.2).isLocalDiffeomorphAt signedCollarModel
@@ -551,7 +551,7 @@ theorem mobiusPresentation_splice_seam (c : Fin 2) :
   mobiusPresentation.trivialRefinement_splice_seam_old c
 
 theorem elementarizeOnSubCollar_of_productRefinement
-    (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+    (h : ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
       ∃ (T : TorusPresentation W) (hT : T.externalCount = G.externalCount)
         (ψ : Fin G.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)),
         (∀ i t, T.external.collar (Fin.cast hT.symm i) (t, halfZero) =
@@ -563,7 +563,7 @@ theorem elementarizeOnSubCollar_of_productRefinement
     (R.toElementaryPresentation_external_collar _ (zero_mem_halfCollarSource t)).trans (h0 i t)⟩
 
 theorem elementarizeOnSubCollar_of_reparam_shrink
-    (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+    (h : ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
       ∃ (ψ : G.toTorusPresentation.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
         (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
         Nonempty ((G.toTorusPresentation.reparam ψ).shrink hδ hδ1).ProductRefinement) :
@@ -572,11 +572,11 @@ theorem elementarizeOnSubCollar_of_reparam_shrink
   obtain ⟨ψ, δ, hδ, hδ1, hR⟩ := h W G
   refine ⟨(G.toTorusPresentation.reparam ψ).shrink hδ hδ1, rfl, fun i => ψ (.inr (.inr i)),
     fun i t => ?_, hR⟩
-  exact (congrFun (BoundaryTori.shrink_torusMap (G.toTorusPresentation.reparam ψ).external
+  exact (congrFun (Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap (G.toTorusPresentation.reparam ψ).external
     hδ hδ1 i) t).trans rfl
 
 theorem elementarizeOnSubCollar_of_pieceRefinement
-    (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+    (h : ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
       ∃ (ψ : G.toTorusPresentation.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
         (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
         Nonempty ((G.toTorusPresentation.reparam ψ).shrink hδ hδ1).PieceRefinement) :
@@ -586,7 +586,7 @@ theorem elementarizeOnSubCollar_of_pieceRefinement
     exact ⟨ψ, δ, hδ, hδ1, ⟨R.toProductRefinement⟩⟩
 
 theorem elementarizeOnSubCollar_of_elementaryRefinement
-    (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+    (h : ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
       ∃ (ψ : G.toTorusPresentation.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
         (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
         Nonempty ((G.toTorusPresentation.reparam ψ).shrink hδ hδ1).ElementaryRefinement) :
@@ -595,4 +595,4 @@ theorem elementarizeOnSubCollar_of_elementaryRefinement
     obtain ⟨ψ, δ, hδ, hδ1, ⟨R⟩⟩ := h W G
     exact ⟨ψ, δ, hδ, hδ1, ⟨R.toPieceRefinement⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

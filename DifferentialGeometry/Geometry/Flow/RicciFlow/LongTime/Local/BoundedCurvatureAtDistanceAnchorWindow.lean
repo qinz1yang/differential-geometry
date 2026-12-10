@@ -12,13 +12,14 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
-theorem ObservedHistory.hscal_of_window_dichotomy :
+theorem hscal_of_window_dichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Hs : ℕ → ObservedHistory.{u}) (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -44,21 +45,21 @@ theorem ObservedHistory.hscal_of_window_dichotomy :
           (∀ w, riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) τ)
               (x) w <
               ENNReal.ofReal (1 / Real.sqrt (R n)) → CWP w →
-            ∃ (Ξ : standardCapWindow D₂ → ((Hs n).stageAt (s n)).Carrier)
-              (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+            ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((Hs n).stageAt (s n)).Carrier)
+              (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
               Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
               ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                 τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Hs n).stageMetric ((Hs n).activeStage (s n)) τ)) Ξ hΞ)
-                    ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
+                    ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃)) ∧
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -79,16 +80,16 @@ theorem ObservedHistory.hscal_of_window_dichotomy :
           (∀ w, riemannianEDistOf ((Hs n).stageMetric e.castSucc t')
               (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) w <
               ENNReal.ofReal (1 / Real.sqrt (R n)) → CWP w →
-            ∃ (Ξ : standardCapWindow D₂ → ((Hs n).stage e.castSucc).Carrier)
-              (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+            ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((Hs n).stage e.castSucc).Carrier)
+              (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
               Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
               ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                 τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Hs n).stageMetric e.castSucc t')) Ξ hΞ)
-                    ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃))) →
+                    ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃))) →
     ∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
@@ -102,7 +103,7 @@ theorem ObservedHistory.hscal_of_window_dichotomy :
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -124,12 +125,12 @@ theorem ObservedHistory.hscal_of_window_dichotomy :
   filter_upwards [hev, hR] with n hn hRn
   refine ⟨fun x hx τ h1 h2 h3 z hz => ?_, fun x hx v hav hvs hv tr e h3 h4 t' h5 h6 h7 z hz => ?_⟩
   · obtain ⟨hcen, CWP, hB3e, hP1⟩ := hn.1 x hx τ h1 h2 h3
-    exact scalar_le_of_rebase_capWindow_dichotomy _ CWP x (AB := 2 * Real.sqrt A + 1)
+    exact LongTime.Local.scalar_le_of_rebase_capWindow_dichotomy _ CWP x (AB := 2 * Real.sqrt A + 1)
       (r := 2 * Lc * Real.sqrt (2 * A) + 1) hRn hA one_pos hQB hCup hLc (by linarith)
       (by linarith) hD₂ hB3e hP1 hP3 z hcen hz
   · obtain ⟨hcen, CWP, hB3e, hP1⟩ := hn.2 x hx v hav hvs hv tr e h3 h4 t' h5 h6 h7
-    exact scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (AB := 2 * Real.sqrt A + 1)
+    exact LongTime.Local.scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (AB := 2 * Real.sqrt A + 1)
       (r := 2 * Lc * Real.sqrt (2 * A) + 1) hRn hA one_pos hQB hCup hLc (by linarith)
       (by linarith) hD₂ hB3e hP1 hP3 z hcen hz
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

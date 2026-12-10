@@ -10,15 +10,14 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse Set
+open Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem largerBallCanonicalLate_of_scalarLarge {P : OrientedThreeStage.{u}}
+theorem largerBallCanonicalLate_of_scalarLarge {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ ρ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {ε C1 C2 A : ℝ} (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
     (hS8 : LargerBallScalarAt F δ α A)
@@ -29,11 +28,11 @@ theorem largerBallCanonicalLate_of_scalarLarge {P : OrientedThreeStage.{u}}
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → rbar * Real.sqrt t < r → 2 * r ^ 2 < (t : ℝ) →
           hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε) →
         LargerBallCanonicalLateAt F ε C1 C2 A) := by
   obtain ⟨rbar, K, hrbar, hK, hbody⟩ := hS8

@@ -27,7 +27,7 @@ theorem exists_selfIndexing (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boun
     have hfx : f x ∈ Ioo a b := (hpre x).1 hx.1
     exact ⟨hfx, (hcrit₁ x hfx).1 hx.2⟩
   obtain ⟨g, hmod₂, hg, hself, hcrit₂, hidx₂⟩ :=
-    Swap.exists_selfIndexing_of_injOn _ f₁ hf₁ hinj rfl
+    Morse.Rearrangement.exists_selfIndexing_of_injOn _ f₁ hf₁ hinj rfl
   refine ⟨g, hmod₁.trans hmod₂, hg, hself, fun x hx => (hcrit₂ x).trans (hcrit₁ x hx),
     fun x hx hc => ?_⟩
   rw [hidx₂ x ((hcrit₁ x hx).2 hc), hidx₁ x hx hc]

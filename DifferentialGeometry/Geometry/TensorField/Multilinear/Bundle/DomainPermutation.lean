@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Tenso
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 

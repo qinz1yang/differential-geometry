@@ -74,18 +74,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 abbrev FiniteSurgeryHistory :=
-  {H : ObservedHistory.{u} // 0 < H.eventCount ∧ H.horizon = H.time (Fin.last H.eventCount)}
+  {H : EventData.ObservedHistory.{u} // 0 < H.eventCount ∧ H.horizon = H.time (Fin.last H.eventCount)}
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem restrict_last_eventCount :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.restrict_last_eventCount :
     (H.restrict (H.stageTime (Fin.last H.eventCount))).eventCount = H.eventCount := by
-  rw [restrict_eventCount, stageTime, activeStage_at_time]
+  rw [EventData.ObservedHistory.restrict_eventCount, EventData.ObservedHistory.stageTime, EventData.ObservedHistory.activeStage_at_time]
   rfl
 
-def toFiniteHistory (hn : 0 < H.eventCount) : FiniteSurgeryHistory.{u} := by
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory (hn : 0 < H.eventCount) : FiniteSurgeryHistory.{u} := by
   let F := H.restrict (H.stageTime (Fin.last H.eventCount))
   have hc : F.eventCount = H.eventCount := H.restrict_last_eventCount
   refine ⟨F, hc ▸ hn, ?_⟩
@@ -98,7 +98,7 @@ end ObservedHistory
 
 namespace InitialIdentification
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 def toFiniteHistory (A : InitialIdentification P g H) (hn : 0 < H.eventCount) :
     InitialIdentification P g (H.toFiniteHistory hn).1 := A.restrict _

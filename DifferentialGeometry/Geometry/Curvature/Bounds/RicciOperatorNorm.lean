@@ -18,8 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,12 +38,12 @@ theorem ricci_unitSphere_le_of_componentBound
     (u : TangentSpace I x) (hu : g.inner x u u = 1) :
     |Ric (vec2 (I := I) u u)| ≤ (n : Real) * R := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (fun a k => if a = k then (1 : Real) else 0) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hrepr : ∀ i, basis.repr u i = g.inner x u (basis i) := by
     intro i
-    rw [basis_repr_eq_sum_inv_inner (I := I) g x basis _ hinv u i]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis _ hinv u i]
     simp
   have hgexp : g.inner x u u = ∑ i, (basis.repr u i) ^ 2 := by
     calc g.inner x u u
@@ -56,12 +55,12 @@ theorem ricci_unitSphere_le_of_componentBound
   have hricexp : Ric (vec2 (I := I) u u)
       = ∑ i, ∑ j, basis.repr u i * basis.repr u j
           * Ric (vec2 (I := I) (basis i) (basis j)) := by
-    rw [tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) u u), sum_fin_two_fun]
+    rw [TensorField.Coordinates.tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) u u), DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
     have hc :
-        component0S (I := I) basis Ric (fun a : Fin 2 => if a = 0 then i else j)
+        TensorField.Coordinates.component0S (I := I) basis Ric (fun a : Fin 2 => if a = 0 then i else j)
           = Ric (vec2 (I := I) (basis i) (basis j)) := by
-      rw [component0S_apply]
+      rw [TensorField.Coordinates.component0S_apply]
       congr 1; funext a; fin_cases a <;> simp [vec2]
     have hp :
         (∏ a : Fin 2, basis.coord ((fun a : Fin 2 => if a = 0 then i else j) a)
@@ -103,22 +102,22 @@ theorem ricci_unitSphere_le_of_componentBound
 theorem abs_component0S_le_sqrt_normSq0S
     (g : SmoothRiemannianMetric I M) {x : M} {ι : Type*} [Fintype ι] [DecidableEq ι]
     {s : ℕ} (basis : Module.Basis ι Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := ι)))
-    (A : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := ι)))
+    (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots₀ : Fin s → ι) :
-    |component0S (I := I) basis A slots₀| ≤ Real.sqrt (normSq0S (I := I) g x s A) := by
+    |TensorField.Coordinates.component0S (I := I) basis A slots₀| ≤ Real.sqrt (normSq0S (I := I) g x s A) := by
   rw [← Real.sqrt_sq_eq_abs]
   apply Real.sqrt_le_sqrt
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv A]
-  exact Finset.single_le_sum (f := fun slots => (component0S (I := I) basis A slots) ^ 2)
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv A]
+  exact Finset.single_le_sum (f := fun slots => (TensorField.Coordinates.component0S (I := I) basis A slots) ^ 2)
     (fun slots _ => sq_nonneg _) (Finset.mem_univ slots₀)
 
 theorem ricciComp_le_rmNorm
     (g : SmoothRiemannianMetric I M) {x : M}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (basis : Module.Basis ι Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := ι)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := ι)))
     (Ric : Tensor02At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (htrace : ∀ i j, Ric (vec2 (I := I) (basis i) (basis j)) =
@@ -135,7 +134,7 @@ theorem ricciComp_le_rmNorm
       apply Finset.sum_le_sum
       intro a _
       have hcomp := abs_component0S_le_sqrt_normSq0S g basis hinv Rm04 (slots4 a i j a)
-      have heq : component0S (I := I) basis Rm04 (slots4 a i j a) =
+      have heq : TensorField.Coordinates.component0S (I := I) basis Rm04 (slots4 a i j a) =
           Rm04 (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) :=
         rm04CompAt_apply (I := I) basis Rm04 a i j a
       rwa [heq] at hcomp
@@ -153,9 +152,9 @@ theorem metricRicciComp_le
       (Fintype.card ι : Real) *
         Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) (M := M) g x)) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := ι)) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := ι)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   let D := metricCurvatureSections (I := I) (M := M) g
   have hLower : Rm04LowersRm13At (I := I) g x
       (metricRm13 (I := I) (M := M) g x)
@@ -186,7 +185,7 @@ theorem ricci_unitQuad_le_of_trace
     (g : SmoothRiemannianMetric I M) {x : M} {n : ℕ}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Fin n)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n)))
     (Ric : Tensor02At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (htrace : ∀ i j, Ric (vec2 (I := I) (basis i) (basis j))
@@ -206,7 +205,7 @@ theorem ricci_unitQuad_le_of_trace
           apply Finset.sum_le_sum
           intro a _
           have h3b := abs_component0S_le_sqrt_normSq0S g basis hinv Rm04 (slots4 a i j a)
-          have heq : component0S (I := I) basis Rm04 (slots4 a i j a)
+          have heq : TensorField.Coordinates.component0S (I := I) basis Rm04 (slots4 a i j a)
               = Rm04 (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) :=
             rm04CompAt_apply (I := I) basis Rm04 a i j a
           rwa [heq] at h3b
@@ -223,12 +222,12 @@ theorem tensor02_quadForm_abs_le_normSq
       ≤ (Module.finrank Real (TangentSpace I x) : Real)
           * Real.sqrt (normSq0S (I := I) g x 2 T) * g.inner x v v := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hunit : ∀ u : TangentSpace I x, g.inner x u u = 1 →
       |T (vec2 (I := I) u u)|
         ≤ (Module.finrank Real (TangentSpace I x) : Real)
@@ -237,7 +236,7 @@ theorem tensor02_quadForm_abs_le_normSq
     refine ricci_unitSphere_le_of_componentBound g T basis hON (Real.sqrt_nonneg _) ?_ u hu
     intro i j
     have hc := abs_component0S_le_sqrt_normSq0S (I := I) g basis hinv T (slots2 i j)
-    have heq : component0S (I := I) basis T (slots2 i j)
+    have heq : TensorField.Coordinates.component0S (I := I) basis T (slots2 i j)
         = T (vec2 (I := I) (basis i) (basis j)) :=
       ricciCompAt_apply (I := I) basis T i j
     rwa [heq] at hc
@@ -255,7 +254,7 @@ theorem exists_normSq_metricRm04_bound [T2Space M] [CompactSpace M]
   let f : M → Real := fun x =>
     normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x)
   have hf : Continuous f :=
-    Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
   have hcompact : IsCompact (Set.range f) := by
     rw [← Set.image_univ]
     exact isCompact_univ.image hf
@@ -275,12 +274,12 @@ theorem exists_ricci_bound
   have hC_nonneg : 0 ≤ C :=
     mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   refine ⟨C, hC_nonneg, fun x v => ?_⟩
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   let D := metricCurvatureSections (I := I) (M := M) g
   have hLower :
       Rm04LowersRm13At (I := I) g x
@@ -327,8 +326,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -344,12 +342,12 @@ theorem ricciSq_le_riemannCurvature04At (g₁ g₂ : SmoothRiemannianMetric I M)
           (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
             (metricCov_smooth (I := I) g₂) x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
-  have htr := DifferentialGeometry.TensorMetric.traceNormSq_le (I := I) (s := 2) g₁ x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
+  have htr := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.traceNormSq_le (I := I) (s := 2) g₁ x
     ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
       (metricCov_smooth (I := I) g₂) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots)
-  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv Geometry.Curvature.curvatureRicciContractionSlots _] at htr
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g₁ x basis hinv Geometry.Curvature.curvatureRicciContractionSlots _] at htr
   rw [metricRicci_eq_trace_cross (I := I) g₁ g₂ x]
   exact htr
 

@@ -52,9 +52,9 @@ private theorem simplyConnectedSpace_or_of_open_cover_of_isMulCommutative
   simp only [wab, wba, Monoid.CoprodI.Word.fstIdx_cons, Option.some.injEq,
     Bool.false_eq_true] at hi
 
-theorem ThreeManifold.TwoSidedCollar.simplyConnectedSpace_or_of_closed_cover_of_isMulCommutative
+theorem VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.simplyConnectedSpace_or_of_closed_cover_of_isMulCommutative
     {S X : Type*} [TopologicalSpace S] [TopologicalSpace X] [SimplyConnectedSpace S]
-    {e : S → X} (c : ThreeManifold.TwoSidedCollar e) {P Q : Set X}
+    {e : S → X} (c : TwoSidedCollarSeparation.TwoSidedCollar e) {P Q : Set X}
     [PathConnectedSpace P] [PathConnectedSpace Q]
     (hcover : P ∪ Q = univ) (hmeet : P ∩ Q = Set.range e)
     (hPcl : closure (P \ Q) = P) (hQcl : closure (Q \ P) = Q)
@@ -82,11 +82,11 @@ theorem ThreeManifold.TwoSidedCollar.simplyConnectedSpace_or_of_closed_cover_of_
       (d.isOpen_domainNeighborhood P) (d.reverse.isOpen_domainNeighborhood Q)
       hUV (e s) hx hcomm with hU | hV
   · let _ := hU
-    exact Or.inl (ThreeManifold.TwoSidedCollar.simplyConnectedSpace_of_retract
+    exact Or.inl (TwoSidedCollarSeparation.TwoSidedCollar.simplyConnectedSpace_of_retract
       (d.domainInclusion hP hPf.subset) (d.domainRetraction hdP)
       (ContinuousMap.ext (d.domainRetraction_leftInverse hP hPf.subset hdP)))
   · let _ := hV
-    exact Or.inr (ThreeManifold.TwoSidedCollar.simplyConnectedSpace_of_retract
+    exact Or.inr (TwoSidedCollarSeparation.TwoSidedCollar.simplyConnectedSpace_of_retract
       (d.reverse.domainInclusion hQ hQf.subset) (d.reverse.domainRetraction hdrQ)
       (ContinuousMap.ext (d.reverse.domainRetraction_leftInverse hQ hQf.subset hdrQ)))
 

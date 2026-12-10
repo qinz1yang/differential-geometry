@@ -14,8 +14,6 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry
 

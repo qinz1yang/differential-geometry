@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEven
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,37 +15,36 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.Metric}
+def DriverResidualEstimateWithSequenceRates {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
     (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) → (∀ n : ℕ, n + 2 ≤ m₀ n) →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -54,7 +52,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -92,9 +90,9 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -109,7 +107,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -118,7 +116,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -128,7 +126,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) ∧
           ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (Q a₀K : ℕ → ℝ),
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
@@ -167,7 +165,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -190,7 +188,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -211,23 +209,23 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.Metric}
+def DriverResidualEstimateWithUniformRates {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -235,7 +233,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -273,9 +271,9 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -290,7 +288,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -299,7 +297,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -315,10 +313,10 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
             ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
               (hi : T₀K n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
               (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-              (A' : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
+              (A' : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
                 (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
               (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-              (x : standardCapWindow (qK n).modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
               A'.point i.succ le_rfl hl =
                   (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                     b).window x ∧
@@ -327,7 +325,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
                   (1 - 1 / ((n : ℝ) + 2)) *
                     ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                       b).neck.scale)⁻¹) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -366,7 +364,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -389,7 +387,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -410,8 +408,8 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem driverResidualEstimate_of_sequenceRateEstimate {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem driverResidualEstimate_of_sequenceRateEstimate {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (h : DriverResidualEstimateWithSequenceRates F q records ε C1 C2 Ctime T₀ Qt) :
     DrvResE F q records ε C1 C2 Ctime T₀ Qt := by
@@ -455,17 +453,17 @@ theorem driverResidualEstimate_of_sequenceRateEstimate {P : OrientedThreeStage.{
 
 theorem uniformDriverResidualEstimate_of_sequenceRateEstimate {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ},
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DriverResidualEstimateWithSequenceRates F q records ε C1 C2 Ctime T₀ Qt →
       DriverResidualEstimateWithUniformRates F q records ε C1 C2 Ctime T₀ Qt := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := Surgery.Topology.RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records C1 C2 Ctime T₀ Qt hC1 hC2 hCt h
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
+    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) Surgery.Topology.RetainedCoreHistory.thetaCap_lt_one
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -516,7 +514,7 @@ theorem uniformDriverResidualEstimate_of_sequenceRateEstimate {ε : ℝ} (hε : 
       (le_of_lt (hQp n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, hslab, hrest2⟩
   intro j hjt htj yG hyG
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
+  refine Surgery.Topology.RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod (K := K) hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
@@ -534,13 +532,12 @@ theorem uniformDriverResidualEstimate_of_sequenceRateEstimate {ε : ℝ} (hε : 
       exact (inv_mul_le_iff₀ (hCb n)).mp h2)
     (fun n i hi b _ _ => hbA n i hi b) y hyG hsel
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
 end
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -634,7 +631,7 @@ theorem driverResidualUniformTimeBound_le_joint_bound (ε : ℝ) : driverResidua
 theorem sequenceRateDriverResidualUniformTimeBound_le_joint_bound (ε : ℝ) : ctSeq.{u} ε ≤ jointDriverResidualUniformTimeBound.{u} ε := le_max_right _ _
 
 theorem uniformDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate_and_joint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h1 : jointDriverResidualUniformCoefficientBound.{u} ε ≤ C1) (h2 : jointDriverResidualUniformCoefficientBound.{u} ε ≤ C2) (h3 : jointDriverResidualUniformTimeBound.{u} ε ≤ Ctime)
@@ -658,7 +655,7 @@ theorem uniformDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEsti
   exact hs k1 k2 k3 h
 
 theorem uniformDriverResidualEstimate_of_sequenceRateEstimate_and_joint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h1 : jointDriverResidualUniformCoefficientBound.{u} ε ≤ C1) (h2 : jointDriverResidualUniformCoefficientBound.{u} ε ≤ C2) (h3 : jointDriverResidualUniformTimeBound.{u} ε ≤ Ctime)

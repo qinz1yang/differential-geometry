@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
 private lemma nf_D1R_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
@@ -2648,4 +2648,4 @@ theorem first_derivative_remainder_normal_form {n : ℕ} (ig cg f : Fin n → Fi
   exact (d1r_expand ig cg f ga0 ga1 gbg i j).trans
     (d1r_normalized ig cg f ga0 ga1 gbg higs hcgs hfs hga0s hga1s hgbgs hcol i j)
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm

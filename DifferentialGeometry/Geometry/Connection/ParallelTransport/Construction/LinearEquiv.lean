@@ -10,18 +10,17 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 omit [NeZero (Module.finrank ℝ E)] in
 noncomputable def parallelTransportSectionOnIcc [I.Boundaryless]
@@ -131,7 +130,7 @@ theorem parallelTransportSectionOnIcc_add [I.Boundaryless]
   · intro s hs
     rw [show chartRepAt (I := I) γ W s =
       fun r ↦ chartRepAt (I := I) γ Vv s r + chartRepAt (I := I) γ Vw s r by
-        simpa [W] using chartRepAt_add (I := I) γ Vv Vw s]
+        simpa [W] using Derivative.chartRepAt_add (I := I) γ Vv Vw s]
     exact (parallelTransportSectionOnIcc_differentiableAt (I := I) g γ hγ hL v hs).add
       (parallelTransportSectionOnIcc_differentiableAt (I := I) g γ hγ hL w hs)
   · intro s hs
@@ -139,7 +138,7 @@ theorem parallelTransportSectionOnIcc_add [I.Boundaryless]
       parallelTransportSectionOnIcc_covDerivAlong (I := I) g γ hγ hL (v + w) hs
   · intro s hs
     change covDerivAlong (I := I) g γ (fun r ↦ Vv r + Vw r) s = 0
-    rw [covDerivAlong_add (I := I) g γ Vv Vw s
+    rw [Derivative.covDerivAlong_add (I := I) g γ Vv Vw s
       (parallelTransportSectionOnIcc_differentiableAt (I := I) g γ hγ hL v hs)
       (parallelTransportSectionOnIcc_differentiableAt (I := I) g γ hγ hL w hs)]
     rw [parallelTransportSectionOnIcc_covDerivAlong (I := I) g γ hγ hL v hs,
@@ -167,7 +166,7 @@ theorem parallelTransportSectionOnIcc_smul [I.Boundaryless]
   · intro s hs
     rw [show chartRepAt (I := I) γ W s =
       fun r ↦ c • chartRepAt (I := I) γ Vv s r by
-        simpa [W] using chartRepAt_smul (I := I) γ c Vv s]
+        simpa [W] using Derivative.chartRepAt_smul (I := I) γ c Vv s]
     exact (parallelTransportSectionOnIcc_differentiableAt
       (I := I) g γ hγ hL v hs).const_smul c
   · intro s hs
@@ -175,7 +174,7 @@ theorem parallelTransportSectionOnIcc_smul [I.Boundaryless]
       parallelTransportSectionOnIcc_covDerivAlong (I := I) g γ hγ hL (c • v) hs
   · intro s hs
     change covDerivAlong (I := I) g γ (fun r ↦ c • Vv r) s = 0
-    rw [covDerivAlong_smul (I := I) g γ c Vv s]
+    rw [Derivative.covDerivAlong_smul (I := I) g γ c Vv s]
     rw [parallelTransportSectionOnIcc_covDerivAlong (I := I) g γ hγ hL v hs]
     simp
   · exact ⟨le_rfl, le_of_lt hL⟩
@@ -348,14 +347,14 @@ theorem parallelTransportLinearEquivBetween_inner [I.Boundaryless]
   · rw [sub_add_cancel]
   · rw [zero_add]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open CovariantDerivativeAlong
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -369,8 +368,8 @@ theorem parallelTransportSectionOnIcc_mdifferentiableAt [I.Boundaryless]
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) L) :
     MDifferentiableAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E))
       (fun s => (⟨γ s, parallelTransportSectionOnIcc g γ hγ hL v₀ s⟩ : TangentBundle I M)) t :=
-  sectionAlongCurve_mdifferentiableAt_totalSpace γ _
+  Derivative.sectionAlongCurve_mdifferentiableAt_totalSpace γ _
     (hγ.mdifferentiable (by norm_num) t)
     (parallelTransportSectionOnIcc_differentiableAt g γ hγ hL v₀ ht)
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction

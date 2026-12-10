@@ -30,7 +30,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 def EuclideanStandardSimplexNormalization : Prop :=
   euclideanStandardSimplexClass.{u} =
@@ -74,7 +74,7 @@ theorem euclideanStandardSimplexNormalization_iff_puncturedBoundaryClassDetectin
     ThreeManifold.euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_eq_one
 
 theorem localOrientationClass_generator_of_euclideanStandardSimplexNormalization
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) (x : M)
     (h : EuclideanStandardSimplexNormalization.{u}) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) :=
@@ -82,7 +82,7 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplexNormalization
     (euclideanStandardSimplexNormalization_iff_bijective_zsmul.mp h)
 
 def PuncturedFundamentalClassFrontier {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) : Prop :=
   (∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z) ∧
     ∀ w w' : IntegralHomology M 3,
@@ -90,7 +90,7 @@ def PuncturedFundamentalClassFrontier {M : Type u} [TopologicalSpace M]
         absoluteToRelative M ({x}ᶜ) 3 w') → w = w'
 
 theorem exists_unique_fundamentalClass_iff_puncturedFundamentalClassFrontier
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) :
     (∃! z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z) ↔
       PuncturedFundamentalClassFrontier o := by
@@ -117,14 +117,14 @@ theorem injective_localization_of_exists_injective_at
   exact hx (hww x)
 
 theorem exists_unique_fundamentalClass_of_puncturedFundamentalClassFrontier
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M)
     (h : PuncturedFundamentalClassFrontier o) :
     ∃! z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z :=
   (exists_unique_fundamentalClass_iff_puncturedFundamentalClassFrontier o).mpr h
 
 theorem exists_fundamentalClass_generator_of_euclideanStandardSimplexNormalization
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) (x : M)
     (hN : EuclideanStandardSimplexNormalization.{u})
     (h : ∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z)
@@ -137,7 +137,7 @@ theorem exists_fundamentalClass_generator_of_euclideanStandardSimplexNormalizati
       (localOrientationClass_generator_of_euclideanStandardSimplexNormalization o x hN) hinj⟩
 
 theorem puncturedFundamentalClassFrontier_of_realization_and_injective_at
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M)
     (h : ∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z)
     (hinj : ∃ x : M, Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :
@@ -145,7 +145,7 @@ theorem puncturedFundamentalClassFrontier_of_realization_and_injective_at
   ⟨h, injective_localization_of_exists_injective_at hinj⟩
 
 theorem puncturedFundamentalClassFrontier_of_subsingleton_punctured
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) [ConnectedSpace M]
     (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2))
@@ -157,7 +157,7 @@ theorem puncturedFundamentalClassFrontier_of_subsingleton_punctured
     ⟨x₀, absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃⟩
 
 theorem not_puncturedFundamentalClassFrontier_of_subsingleton_topHomology
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) (x : M)
     (hsub : Subsingleton (IntegralHomology M 3))
     (hne : localOrientationClass o x ≠ 0) :
@@ -180,21 +180,20 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
 def ClosedConnectedFundamentalClassLocalizationBijective : Prop :=
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
     Function.Bijective (absoluteToRelative M ({x₀}ᶜ) 3)
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 theorem closedConnectedFundamentalClassLocalizationBijective_of_surjective_of_noncompactVanishing
-    (hsurj : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    (hsurj : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
       Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3))
     (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :

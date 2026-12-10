@@ -61,7 +61,7 @@ noncomputable section
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Analysis
 

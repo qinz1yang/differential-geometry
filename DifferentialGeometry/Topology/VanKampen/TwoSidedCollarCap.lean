@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology
-open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 namespace DifferentialGeometry.Topology
 

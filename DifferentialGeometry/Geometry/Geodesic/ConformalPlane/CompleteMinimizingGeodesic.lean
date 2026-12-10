@@ -15,10 +15,10 @@ open scoped ContDiff ENNReal Interval Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_minimizing_geodesic_of_complete {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -34,7 +34,7 @@ theorem exists_minimizing_geodesic_of_complete {E : Type*} [NormedAddCommGroup E
             (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) = 1) ∧
         (∀ eta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I 1 eta (Set.Icc 0 L) →
           eta 0 = gamma 0 → eta L = gamma L →
-          Variation.arcLength (I := I) g gamma 0 L ≤ Variation.arcLength (I := I) g eta 0 L) ∧
+          Comparison.Variation.Curve.arcLength (I := I) g gamma 0 L ≤ Comparison.Variation.Curve.arcLength (I := I) g eta 0 L) ∧
         riemannianEDistOf (I := I) g p q = ENNReal.ofReal L ∧
         (∀ t ∈ Icc (0 : ℝ) L, riemannianEDistOf (I := I) g p (gamma t) ≤ ENNReal.ofReal t) := by
   let _ : IsManifold I 1 M :=
@@ -53,8 +53,8 @@ theorem exists_minimizing_geodesic_of_complete {E : Type*} [NormedAddCommGroup E
   obtain ⟨gamma, L, hL, h0, hL', hsm, -, hunit, hmin, hdist⟩ :=
     exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
       (I := I) g hEnorm p q hpq
-  have hlen (a b : ℝ) : Variation.arcLength (I := I) g gamma a b = b - a := by
-    unfold Variation.arcLength
+  have hlen (a b : ℝ) : Comparison.Variation.Curve.arcLength (I := I) g gamma a b = b - a := by
+    unfold Comparison.Variation.Curve.arcLength
     calc (∫ t in a..b, Real.sqrt (g.inner (gamma t)
           (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))))
         = ∫ _t in a..b, (1 : ℝ) := by
@@ -66,13 +66,13 @@ theorem exists_minimizing_geodesic_of_complete {E : Type*} [NormedAddCommGroup E
       _ = b - a := by simp
   refine ⟨gamma, L, hL, h0, hL', hsm, hunit, hmin, hdist, ?_⟩
   intro t ht
-  have hed := Riemannian.Geodesic.riemannianEDist_le_arcLength (I := I) g ht.1
+  have hed := Comparison.Variation.Curve.riemannianEDist_le_arcLength (I := I) g ht.1
     (hsm.contMDiffOn.of_le (by simp)) (fun s _ => hEnorm (gamma s) _)
   rw [h0, hlen, sub_zero] at hed
   exact hed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuous_riemannianEDistOf {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

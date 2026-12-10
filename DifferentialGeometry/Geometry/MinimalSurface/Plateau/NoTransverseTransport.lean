@@ -188,7 +188,7 @@ theorem noTransverse_of_c1_limit_trimmed {q : C(closedDisk, M)} {Q : ℂ → M}
         ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) x).coprod
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) y))) :=
   noTransverse_of_trimmed hcol hr hρr fun _ hu _ hv' huv heq _ _ =>
-    DifferentialGeometry.Topology.Manifold.not_surjective_coprod_mfderiv_of_injective_c1_limit
+    DifferentialGeometry.Topology.Embedding.not_surjective_coprod_mfderiv_of_injective_c1_limit
       Metric.isOpen_ball hv
       (contMDiffOn_diskExtension_affineSubdisk_zero hQ hr.le hr1) hinj hval hchart hder
       hu hv' huv heq

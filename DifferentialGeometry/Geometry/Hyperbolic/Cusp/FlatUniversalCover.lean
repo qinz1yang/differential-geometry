@@ -46,17 +46,17 @@ theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     riemannOp (leviCivitaConnection C.torusMetric) p X Y Z = 0 := by
   let W := riemannOp (leviCivitaConnection C.torusMetric) p X Y Z
   have hz := C.torus_metricRm04_eq_zero p X Y Z W
-  rw [CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp] at hz
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp] at hz
   have hz' : C.torusMetric.inner p W W = 0 := by
     simpa only [W] using hz
   by_contra hW
   exact (ne_of_gt (C.torusMetric.pos p W hW)) hz'
 
 theorem torus_hasEuclideanUniversalCover (C : HyperbolicCusp) :
-    Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover C.torusMetric := by
+    DifferentialGeometry.Topology.Covering.UniversalCover.HasEuclideanUniversalCover C.torusMetric := by
   let : NeZero (Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) := ⟨by simp⟩
-  exact Riemannian.Topology.UniversalCover.hasEuclideanUniversalCover_of_riemannOp_eq_zero
+  exact DifferentialGeometry.Topology.Covering.UniversalCover.hasEuclideanUniversalCover_of_riemannOp_eq_zero
     C.torusMetric (RiemannianMetricComplete.of_compact C.torusMetric)
     C.torus_riemannOp_eq_zero
 

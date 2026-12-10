@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
    riemannianFiberNormSq_nonneg)
 
@@ -13,21 +13,17 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
+    (A : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
     SmoothCcTensor g 0 s where
   toSection :=
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
@@ -46,38 +42,38 @@ def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem smoothCompactTensorOfField_unit (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
+    (A : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
     ccUnitField (I := I) g s (smoothCompactTensorOfField (I := I) g s A) = A :=
   MixedSection.toMultilinearSection_fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
     (E := (TangentSpace I : M → Type _)) ∞ A
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_smoothCompactTensorOfField_eq (g : SmoothRiemannianMetric I M) (s j : ℕ)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
-        ((iteratedCovGrad (I := I) g 0 s j (smoothCompactTensorOfField (I := I) g s A)).toSection x) =
-      normSq0S (I := I) g x (s + j) (iterCov (I := I) g s A j x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g 0 s j (smoothCompactTensorOfField (I := I) g s A)).toSection x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + j) (iterCov (I := I) g s A j x) := by
   rw [riemannianFiberNormSq_iterCovGrad_eq (I := I) g s j (smoothCompactTensorOfField (I := I) g s A) x, smoothCompactTensorOfField_unit]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem zeroS_eq_unit (x : M) (D : Tensor0SSpace 0 I x) :
-    D = (Tensor0SNabla.tensor0Iso I M x D) • (unitZeroSec (I := I) (M := M) x) := by
+    D = (DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x D) • (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   classical
   have hunit :
-      Tensor0SNabla.tensor0Iso I M x (unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
-    have h := Tensor0SNabla.scalarFn_unitZero (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
+    have h := TensorNabla.Tensor0S.scalarFn_unitZero (I := I) (M := M)
     have hx := congrFun h x
-    simpa [Tensor0SNabla.scalarFn_apply, unitZeroSec_apply] using hx
-  apply (Tensor0SNabla.tensor0Iso I M x).injective
+    simpa [DifferentialGeometry.Geometry.Connection.Realization.scalarFn_apply, DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply] using hx
+  apply (DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x).injective
   rw [map_smul, hunit, smul_eq_mul, mul_one]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem rs0_apply_eq_smul {s : ℕ} (x : M)
     (Φ : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) (D : Tensor0SSpace 0 I x) :
-    Φ D = (Tensor0SNabla.tensor0Iso I M x D) • Φ (unitZeroSec (I := I) (M := M) x) := by
+    Φ D = (DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x D) • Φ (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   conv_lhs => rw [zeroS_eq_unit (I := I) (M := M) x D]
   rw [map_smul]
 
@@ -101,8 +97,8 @@ theorem smoothCompactTensor_ext_unitField (g : SmoothRiemannianMetric I M) {s : 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterCovGrad_smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s j : ℕ)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
-    iteratedCovGrad (I := I) g 0 s j (smoothCompactTensorOfField (I := I) g s A) =
+    (A : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
+    CovariantGradient.iteratedCovGrad (I := I) g 0 s j (smoothCompactTensorOfField (I := I) g s A) =
       smoothCompactTensorOfField (I := I) g (s + j) (iterCov (I := I) g s A j) := by
   refine smoothCompactTensor_ext_unitField (I := I) g _ _ (fun x => ?_)
   have hL := congrFun
@@ -122,8 +118,8 @@ def riemannCurvatureSection (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_riemannCurvatureSection_eq (g : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
-        ((iteratedCovGrad (I := I) g 0 4 j (riemannCurvatureSection (I := I) (M := M) g)).toSection x) =
-      normSq0S (I := I) g x (4 + j)
+        ((CovariantGradient.iteratedCovGrad (I := I) g 0 4 j (riemannCurvatureSection (I := I) (M := M) g)).toSection x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (4 + j)
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) j x) :=
   riemannianFiberNormSq_smoothCompactTensorOfField_eq (I := I) g 4 j (metricRm04 (I := I) (M := M) g) x
 
@@ -132,9 +128,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold
 theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 (4 + a) x
-          ((iteratedCovGrad (I := I) g 0 4 a (riemannCurvatureSection (I := I) (M := M) g)).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g 0 4 a (riemannCurvatureSection (I := I) (M := M) g)).toSection x) ≤
         K ^ 2 := by
-  obtain ⟨K, hK0, hK⟩ := exists_curvJet_sup (I := I) (M := M) g a
+  obtain ⟨K, hK0, hK⟩ := Bounds.exists_curvJet_sup (I := I) (M := M) g a
   refine ⟨K, hK0, fun x => ?_⟩
   refine Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (4 + a) x _) ?_
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g a x]
@@ -144,7 +140,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold
 theorem exists_riemannCurvatureSection_jet_bounds (g : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ j ≤ a, ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
-          ((iteratedCovGrad (I := I) g 0 4 j (riemannCurvatureSection (I := I) (M := M) g)).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g 0 4 j (riemannCurvatureSection (I := I) (M := M) g)).toSection x) ≤
         K ^ 2 := by
   induction a with
   | zero =>
@@ -168,21 +164,21 @@ theorem exists_uniform_riemannCurvatureSection_bound
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
           ((riemannCurvatureSection (I := I) (M := M) g₀).toSection x) ≤ C ^ 2 := by
   obtain ⟨C, hC0, hC⟩ :=
-    uniformRm04Sup (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2
+    Bounds.uniformRm04Sup (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2
   refine ⟨C, hC0, fun x => ?_⟩
   have hkey : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
         ((riemannCurvatureSection (I := I) (M := M) g₀).toSection x) =
-      normSq0S (I := I) g₀ x 4 (metricRm04 (I := I) (M := M) g₀ x) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x 4 (metricRm04 (I := I) (M := M) g₀ x) :=
     riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 0 x
   refine Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _) ?_
   rw [hkey]
   exact hC x
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections

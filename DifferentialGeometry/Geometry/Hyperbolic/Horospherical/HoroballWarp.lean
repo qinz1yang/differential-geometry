@@ -13,12 +13,12 @@ noncomputable section
 open Set Bundle Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.Riemannian.Geodesic (hasGeodesicEquationAt_comp_of_pullback)
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Geodesic.Naturality (hasGeodesicEquationAt_comp_of_pullback)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Warp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -79,7 +79,7 @@ theorem fderiv_warpCoeff_apply (p0 p1 p2 : E →L[ℝ] ℝ) (x u v w : E) :
 
 theorem warp_raisedKoszul_apply (p0 p1 p2 : E →L[ℝ] ℝ)
     (hinj : ∀ v : E, p0 v = 0 → p1 v = 0 → p2 v = 0 → v = 0) (x u w : E) :
-    warpCoeff p0 p1 p2 x (raisedKoszulOp (warpCoeff p0 p1 p2 x)
+    warpCoeff p0 p1 p2 x (MetricSpray.raisedKoszulOp (warpCoeff p0 p1 p2 x)
       (fderiv ℝ (warpCoeff p0 p1 p2) x) u u) w =
       (-Real.exp (-p2 x)) * p2 u * (p0 u * p0 w + p1 u * p1 w) -
         (1 / 2) * ((-Real.exp (-p2 x)) * p2 w * (p0 u * p0 u + p1 u * p1 u)) := by
@@ -104,7 +104,7 @@ theorem warp_curve_geodesic (p0 p1 p2 : E →L[ℝ] ℝ)
     (hode1 : ∀ τ, f'' τ = h' τ * f' τ)
     (hode2 : ∀ τ, h'' τ = -(1 / 2) * Real.exp (-h τ) * (f' τ * f' τ))
     (J : Set ℝ) (hJ : ∀ τ ∈ J, m + f τ • ev + h τ • k ∈ U) :
-    Geodesic.IsGeodesicOn (I := I) g (fun τ => F (m + f τ • ev + h τ • k)) J := by
+    Geodesic.Equation.IsGeodesicOn (I := I) g (fun τ => F (m + f τ • ev + h τ • k)) J := by
   intro τ hτ
   set γ : ℝ → E := fun s => m + f s • ev + h s • k with hγ
   set γ' : ℝ → E := fun s => f' s • ev + h' s • k with hγ'

@@ -11,7 +11,7 @@ open Set Filter Function
 namespace DifferentialGeometry.Topology.Morse
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.IndexOnePartner
+open DifferentialGeometry.Topology.Morse.Handle.Partners
 
 noncomputable section
 

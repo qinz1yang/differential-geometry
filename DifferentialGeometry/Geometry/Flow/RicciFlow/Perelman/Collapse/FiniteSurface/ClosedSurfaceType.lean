@@ -11,10 +11,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -29,13 +29,13 @@ theorem finiteSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
     Nonempty (Z ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
       (Nonempty (Z ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) ∧
         ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0) := by
-  rcases MetricSmoothing.exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two (I := 𝓡 2)
+  rcases DimensionTwo.exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two (I := 𝓡 2)
       (by simp) hn k hK with ⟨h, hflat⟩ | ⟨h, hpos⟩
-  · obtain ⟨Φ⟩ := ClosedSurface.nonempty_diffeomorph_torus_of_flat o h hflat
+  · obtain ⟨Φ⟩ := Exponential.Flat.nonempty_diffeomorph_torus_of_flat o h hflat
     exact Or.inr ⟨⟨Φ⟩,
       Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod
         (by simp) k hn Φ.symm hK⟩
-  · exact Or.inl (ClosedSurface.nonempty_diffeomorph_sphere_of_scalar_pos o h hpos)
+  · exact Or.inl (Curvature.Surface.nonempty_diffeomorph_sphere_of_scalar_pos o h hpos)
 
 theorem finiteSurface_sphere_or_torus (o : ManifoldOrientation (𝓡 2) Z 2) {n : ℕ∞ω}
     (hn : (2 : ℕ∞ω) ≤ n)
@@ -55,4 +55,4 @@ theorem finiteSurface_sphere_of_sectionalCurvature_pos (o : ManifoldOrientation 
   · exact hS
   · exact absurd (hflat x₀ v₀ w₀) hpos.ne'
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

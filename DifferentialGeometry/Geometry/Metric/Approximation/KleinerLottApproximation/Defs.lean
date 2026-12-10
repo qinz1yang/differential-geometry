@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -47,4 +47,4 @@ theorem coverage_witness (f : KleinerLottApprox p q δ)
 
 end KleinerLottApprox
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation

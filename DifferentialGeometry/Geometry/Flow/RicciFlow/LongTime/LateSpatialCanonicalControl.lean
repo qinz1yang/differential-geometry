@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -12,27 +11,27 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse Set Filter
+open Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem lateGoodAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateGoodAt_of_selected {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     {A : ℝ} (hA : 1 < A)
     (hP6 : ∀ (ind : ℕ → ℕ),
-      let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
         (r : ℕ → ℝ), (∀ k, 0 < r k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tn k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tn k : ℝ)) →
         (∀ k, hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤
-          ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) (r k)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - r k ^ 2) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -63,7 +62,7 @@ theorem lateGoodAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y := by
@@ -73,7 +72,7 @@ theorem lateGoodAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
       (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
       (k : ℝ) + 1 ≤ (t : ℝ) ∧ 2 * r ^ 2 < (t : ℝ) ∧
       hasSmallParabolicCurvature (F.tower.history n).toHistory t p r ∧
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((F.tower.history n).toHistory.stageMetric
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) p r ∧
       x ∈ riemannianBallOf ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
@@ -121,7 +120,7 @@ theorem lateGoodAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
       atTop atTop :=
     tendsto_atTop_mono (fun k : ℕ => (by linarith [hRx k] : (k : ℝ) ≤ _))
       tendsto_natCast_atTop_atTop
-  have hsel := ObservedHistory.selection_of_bad_sequence
+  have hsel := EventData.ObservedHistory.selection_of_bad_sequence
     (Kh := fun k => (F.tower.history (ind k)).toHistory) (fun _ => q) le_rfl le_rfl le_rfl
     (fun _ => hanti) (fun k => hcan (ind k))
     (fun k v z hlo hhi hR =>

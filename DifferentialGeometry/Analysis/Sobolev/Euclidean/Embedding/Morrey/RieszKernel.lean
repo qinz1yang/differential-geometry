@@ -125,7 +125,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace EuclideanMorrey
+namespace Euclidean.Embedding.Morrey
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -372,7 +372,7 @@ theorem riesz_kernel_memLp
       (μ := volume) (α := 1 - (d : ℝ)) (q := q) hd hq_pos hα_gt hR
   simpa [hq_def] using h
 
-end EuclideanMorrey
+end Euclidean.Embedding.Morrey
 end Sobolev
 end Analysis
 end DifferentialGeometry

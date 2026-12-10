@@ -25,11 +25,9 @@ open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,7 +40,7 @@ section SmoothExtension
 variable [I.Boundaryless] [T2Space Q] [CompactSpace Q] [hne : Nonempty Q]
 
 omit [CompleteSpace E] in
-theorem SmoothDisk.exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
+theorem exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ U : ℂ → Q, (∀ z : Disk, U z = u.map z) ∧
       ∃ N : Set ℂ, IsOpen N ∧ Metric.closedBall (0 : ℂ) 1 ⊆ N ∧
         ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U N := by
@@ -66,7 +64,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(�
   [T2Space M] [CompactSpace M]
 
 omit [CompleteSpace E] in
-theorem SmoothDisk.exists_smoothDiskExtension (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M)) :
+theorem exists_smoothDiskExtension (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M)) :
     ∃ U : ℂ → M, DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U := by
   have hT2 : T2Space M := ‹T2Space M›
   have hCompact : CompactSpace M := ‹CompactSpace M›
@@ -83,4 +81,4 @@ end StandardModelDensity
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
 include hBoundary hT2 hCompact
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk

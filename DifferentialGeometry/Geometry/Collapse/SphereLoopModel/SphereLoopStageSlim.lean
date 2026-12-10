@@ -9,14 +9,14 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete

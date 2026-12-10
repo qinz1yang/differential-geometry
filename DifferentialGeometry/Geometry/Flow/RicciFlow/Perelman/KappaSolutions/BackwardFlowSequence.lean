@@ -8,19 +8,19 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped ContDiff
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 def backwardFlowSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) :
     PointedFlowSeq.{u, uE, uH} (I := I) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  exact { D := ancientTimeInterval
+  exact { D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
           term := fun i => curvatureNormalizedFlow F rfl rfl (-tau i) (tau i)⁻¹
             (inv_pos.mpr (htau i)) (neg_nonpos.mpr (htau i).le) (q i) }
 

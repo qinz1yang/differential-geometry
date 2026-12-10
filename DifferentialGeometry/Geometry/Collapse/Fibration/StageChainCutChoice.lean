@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -34,7 +34,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def edgeRatio (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   {w | ∃ k : P.edge.finite_centres.toFinset,
     9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl k))) w ∧
@@ -59,14 +59,14 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz}
 
 def cutQ (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (j : Fin 3) :
-    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero j).starProjection (C.toChain.E p)
 
 def outsideZeroUnionInterior (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : Set X :=
   (interior C.zeroUnion)ᶜ
 
 def outsideSlimPieceInterior (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
   C.outsideZeroUnionInterior \ Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece Kb : Set C.outsideZeroUnionInterior)
 
 def edgeVertical (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : Set X :=
@@ -78,26 +78,26 @@ def edgeRegion (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : Set X :=
   C.cutQ 1 ⁻¹' (C.toChain.finalBase 1 ∩ edgeRatio P) ∩ C.edgeVertical
 
 def cutEdgeSet (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
   C.outsideSlimPieceInterior Kb ∩ C.edgeRegion
 
 def cutC2 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.cutQ 1 '' C.cutEdgeSet Kb
 
 def outsideEdgeSetInterior (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
   C.outsideSlimPieceInterior Kb \
     Subtype.val '' interior (Subtype.val ⁻¹' C.cutEdgeSet Kb : Set (C.outsideSlimPieceInterior Kb))
 
 def cutC1 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.cutQ 0 '' C.outsideEdgeSetInterior Kb
 
 theorem cutC2_subset (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
     C.cutC2 Kb ⊆ C.toChain.finalBase 1 ∩ edgeRatio P := fun _ ⟨_, hx, hxy⟩ =>
   hxy ▸ hx.2.1
 
@@ -114,11 +114,11 @@ structure StageChainCutChoice
   K₃_faces : Disjoint (K₃.carrier \
     Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     C.slimFacePoints
-  edgeBaseOpen : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+  edgeBaseOpen : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
   edgeBaseOpen_rel : ∃ G, IsOpen G ∧ G ∩ C.toChain.finalBase 1 = edgeBaseOpen
   edgeBaseOpen_sub : C.cutC2 K₃.carrier ⊆ edgeBaseOpen
   edgeBaseOpen_empty : C.cutC2 K₃.carrier = ∅ → edgeBaseOpen = ∅
-  circleBaseOpen : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+  circleBaseOpen : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
   circleBaseOpen_rel : ∃ G, IsOpen G ∧ G ∩ C.toChain.finalBase 0 = circleBaseOpen
   circleBaseOpen_sub : C.cutC1 K₃.carrier ⊆ circleBaseOpen
 
@@ -137,11 +137,11 @@ def circleSource (D : StageChainCutChoice C) : Set X :=
   C.cutQ 0 ⁻¹' D.circleBaseOpen
 
 def C₂ (D : StageChainCutChoice C) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.cutC2 D.K₃.carrier
 
 def C₁ (D : StageChainCutChoice C) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.cutC1 D.K₃.carrier
 
 def M₂ (D : StageChainCutChoice C) : Set X :=
@@ -192,7 +192,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 
 theorem outsideEdgeSetInterior_subset_circleBase (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
     (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
-    {Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
+    {Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (hK : C.toChain.slimSlabImage ⊆
       Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs))
     (hsl : C.slimPiece Kb = (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' Kb) :

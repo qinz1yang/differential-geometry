@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
@@ -22,7 +22,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -35,8 +35,8 @@ theorem ricciTensor_le_of_sqrt_redLength_le
     (v : TangentSpace I z) :
     ricciTensor (F.S.metric (-s)) z v v ≤
       3 * B ^ 2 / s * (F.S.metric (-s)).inner z v v := by
-  have htime : -s ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
+  have htime : -s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact neg_nonpos.mpr hs.le
   have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric (-s)) z ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
@@ -44,13 +44,13 @@ theorem ricciTensor_le_of_sqrt_redLength_le
     intro n c u w
     have h := hF.nonnegativeCurvatureOperator (-s) htime z n c u w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   have hnonneg : 0 ≤ redLength F.S 0 p z s := by
     unfold redLength
     refine div_nonneg (lCost_nonneg_of_scalar_nonneg F.S 0 hs.le ?_ p z) (by positivity)
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     intro t ht y
-    exact (hC (0-t) (by simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr ht.1) y).1
+    exact (hC (0-t) (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr ht.1) y).1
   have hellsq : redLength F.S 0 p z s ≤ B ^ 2 := by
     nlinarith [Real.sq_sqrt hnonneg, Real.sqrt_nonneg (redLength F.S 0 p z s)]
   have hR : metricScalarAt (I := I) (F.S.metric (-s)) z ≤ 3 * B ^ 2 / s :=

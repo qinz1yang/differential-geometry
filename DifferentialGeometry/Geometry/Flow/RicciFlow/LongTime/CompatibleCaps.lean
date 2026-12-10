@@ -20,7 +20,7 @@ universe u
 
 section SameCap
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
 
 theorem sign_mem_Icc (c : Bool) : (if c then (1 : ℝ) else -1) ∈ Icc (-2 : ℝ) 2 := by
   cases c <;> norm_num
@@ -55,7 +55,7 @@ theorem neck_scale_le_two_mul_static (R : GeometricCutoffRecord H i p)
   have hinv : 1 ≤ (Q.delta b.1.1)⁻¹ := (one_le_inv₀ hδpos).2 (by linarith)
   have hx : (⟨((R.static b).neck.sphereMark, if b.1.2 then (1 : ℝ) else -1),
       Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)⟩ :
-        neckBuffer (Q.delta b.1.1)) ∈ neckClosedTest (Q.delta b.1.1) := by
+        Neck.StaticCap.neckBuffer (Q.delta b.1.1)) ∈ Neck.StaticCap.neckClosedTest (Q.delta b.1.1) := by
     change -(Q.delta b.1.1)⁻¹ ≤ (if b.1.2 then (1 : ℝ) else -1) ∧
       (if b.1.2 then (1 : ℝ) else -1) ≤ (Q.delta b.1.1)⁻¹
     cases b.1.2 <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
@@ -75,7 +75,7 @@ theorem neck_scale_le_two_mul_static (R : GeometricCutoffRecord H i p)
 
 end SameCap
 
-theorem compatibleCapsSupply_of_eventDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem compatibleCapsSupply_of_eventDelta {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords F q)
     (hδ : ∀ n (i : Fin (F.tower.history n).eventCount),
       q.delta ((F.tower.history n).time i.succ) ≤ 1 / 8646) :
@@ -90,7 +90,7 @@ theorem compatibleCapsSupply_of_eventDelta {P : OrientedThreeStage.{u}} {g : P.M
       (records _ i)) b (((records _ i).delta_le b.1.1).trans (hδ _ i))
   exact ((records _ i).scale_eq b.1.1).symm.trans_le hQ
 
-theorem compatibleCapsSupply_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem compatibleCapsSupply_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords F q)
     (hδanti : AntitoneOn q.delta (Ici 0)) (hδ0 : q.delta 0 ≤ 1 / 8646) :
     CompatibleCapsSupply F q records :=
@@ -99,10 +99,10 @@ theorem compatibleCapsSupply_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric
       ((F.tower.history n).toHistory.time_nonneg i.succ)).trans hδ0
 
 theorem enhancedConclusion_of_chain_compatible {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧
@@ -127,10 +127,10 @@ theorem enhancedConclusion_of_chain_compatible {pBase : CutoffParameters}
     compatibleCapsSupply_of_astra records h7 hδ0, h20⟩
 
 theorem enhanced_surgery_full_existence_of_chain_with_delta_le {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧

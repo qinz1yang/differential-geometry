@@ -27,7 +27,7 @@ variable
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem uhlenbeck_section_eq_and_inner_eq_of_mem_curvatureOperatorImageAnnihilatorAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : J.OrdConnected) (hreg : J ⊆ D.regular)
@@ -97,7 +97,7 @@ theorem uhlenbeck_section_eq_and_inner_eq_of_mem_curvatureOperatorImageAnnihilat
     (fun r hr => hode r hr x v) hzero
 
 theorem exists_uhlenbeck_isometry_with_rank_one_fixed_section
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -147,7 +147,7 @@ theorem exists_uhlenbeck_isometry_with_rank_one_fixed_section
 
 private theorem unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {α β t : ℝ} (hreg : Ioo α β ⊆ D.regular) (ht : t ∈ Ioo α β)
     (hR : ∀ r ∈ Ioo α β, ∀ x,
@@ -194,7 +194,7 @@ private theorem unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
 
 theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {α β : ℝ} (hreg : Ioo α β ⊆ D.regular)

@@ -21,11 +21,11 @@ section
 set_option autoImplicit false
 
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Set DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.TensorField.Coordinates
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci DifferentialGeometry.RicciFlow
+open Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -33,26 +33,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem defectJet0_apply (S : SolutionFamily (I := 𝓡 3) (M := M))
+theorem defectJet0_apply (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := M))
     (h : SmoothRiemannianMetric (𝓡 3) M) (r : ℝ) (x : M) (slots : Fin 2 → TangentSpace (𝓡 3) x) :
     defectJet S h 0 r x slots =
       (S.metric r).inner x (slots 0) (slots 1) +
         2 * r * ricciTensor (S.metric r) x (slots 0) (slots 1) := by
-  have e1 : CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots =
+  have e1 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots =
       (S.metric r).inner x (slots 0) (slots 1) := by
-    simp [CheegerGromovCompactness.metricCovDeriv, Tensor0SBundle.metricTensorField]
+    simp [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv, MetricCompatibility.Tensor.metricTensorField]
   have e2 : nablaRicReal (I := 𝓡 3) (fun _ s => S.metric s) h 0 0 r x slots =
       ricciTensor (S.metric r) x (slots 0) (slots 1) := by
     rw [← metricRicciAt_apply_eq_ricciTensor]
-    unfold nablaRicReal ricCovTower
+    unfold nablaRicReal Bounds.ricCovTower
     have hv : vec2 (slots 0) (slots 1) = slots := by
       funext a; fin_cases a <;> rfl
     rw [hv]
     change ((CovariantDerivative.ricciSection (I := 𝓡 3) (M := M)
-      (leviCivitaConnection (S.metric r)) _ x).domDomCongr (acEquiv 0)) slots = _
+      (leviCivitaConnection (S.metric r)) _ x).domDomCongr (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.acEquiv 0)) slots = _
     rw [CovariantDerivative.ricciSection_apply]
     rfl
-  have e3 : defectJet S h 0 r x slots = CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots +
+  have e3 : defectJet S h 0 r x slots = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots +
       (2 * r) * nablaRicReal (I := 𝓡 3) (fun _ s => S.metric s) h 0 0 r x slots := rfl
   rw [e3, e1, e2]
 
@@ -60,16 +60,16 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci
 
 set_option autoImplicit false
 
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.TensorField.Coordinates
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -77,19 +77,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem sqrt_normSq0S_defect0_le (S : SolutionFamily (I := 𝓡 3) (M := M))
+theorem sqrt_normSq0S_defect0_le (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := M))
     (h : SmoothRiemannianMetric (𝓡 3) M) (r : ℝ) (x : M) {c : ℝ} (hc : 0 ≤ c)
     (hq : ∀ w : TangentSpace (𝓡 3) x,
       |(S.metric r).inner x w w + 2 * r * ricciTensor (S.metric r) x w w| ≤
         c * h.inner x w w) :
-    Real.sqrt (normSq0S h x 2 (defectJet S h 0 r x)) ≤ 3 * c := by
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S h x 2 (defectJet S h 0 r x)) ≤ 3 * c := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) h x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := 𝓡 3) h x
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
-  have hinv : MetricInverseInBasis (I := 𝓡 3) h x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := 𝓡 3) h x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+    constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
   let : Bundle.RiemannianBundle (TangentSpace (𝓡 3) : M → Type _) := ⟨h.toRiemannianMetric⟩
   let : NormedAddCommGroup (TangentSpace (𝓡 3) x) :=
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -165,7 +165,7 @@ theorem sqrt_normSq0S_defect0_le (S : SolutionFamily (I := 𝓡 3) (M := M))
       _ = (Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c :=
             Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hc)
       _ = 3 * c := by rw [hcard]
-  rw [normSq0S_identity_eq_sum_sq (I := 𝓡 3) h x 2 basis hinv (defectJet S h 0 r x)]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := 𝓡 3) h x 2 basis hinv (defectJet S h 0 r x)]
   exact hbound
 
 end DifferentialGeometry.RicciFlow.LongTime

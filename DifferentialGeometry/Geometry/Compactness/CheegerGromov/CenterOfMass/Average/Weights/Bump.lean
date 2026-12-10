@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights
+
 
 open scoped ContDiff BigOperators _root_.Topology
 
@@ -81,16 +81,16 @@ theorem bumpNumConvergence {ι : Type*} [DecidableEq ι] [ProperSpace E']
     {J : ι → Nat → E' → E'} {Jinf : ι → E' → E'} {i0 : ι}
     (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
     (hψ : ∀ i, ContDiff Real (∞ : WithTop ℕ∞) (ψ i))
-    (hJ : ∀ i, MapCInfConvergenceOnCompacts U (J i) (Jinf i))
+    (hJ : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (J i) (Jinf i))
     (hJc : ∀ i k, ContDiffOn Real (∞ : WithTop ℕ∞) (J i k) U)
     (hJinfc : ∀ i, ContDiffOn Real (∞ : WithTop ℕ∞) (Jinf i) U) (i : ι) :
-    MapCInfConvergenceOnCompacts U (fun k => bumpNum χ ψ (fun j => J j k) i0 i)
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => bumpNum χ ψ (fun j => J j k) i0 i)
       (bumpNum χ ψ Jinf i0 i) := by
   have hread : ∀ (g : E' → Real), ContDiff Real (∞ : WithTop ℕ∞) g → ∀ j : ι,
-      MapCInfConvergenceOnCompacts U (fun k z => g (J j k z)) (fun z => g (Jinf j z)) := by
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k z => g (J j k z)) (fun z => g (Jinf j z)) := by
     intro g hg j
-    exact MapCInfConvergenceOnCompacts.comp hU isOpen_univ (hJ j)
-      (mapCInfConvergence_const (U := (Set.univ : Set E')) g) (hJc j) (hJinfc j)
+    exact Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.comp hU isOpen_univ (hJ j)
+      (Analysis.Calculus.MapConvergence.mapCInfConvergence_const (U := (Set.univ : Set E')) g) (hJc j) (hJinfc j)
       (fun _ => hg.contDiffOn) hg.contDiffOn
       (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
   by_cases h : i = i0
@@ -99,7 +99,7 @@ theorem bumpNumConvergence {ι : Type*} [DecidableEq ι] [ProperSpace E']
     refine this.congr hU (fun k z _ => ?_) (fun z _ => ?_) <;> simp [bumpNum]
   · have h1 := hread χ hχ i0
     have h2 := hread (ψ i) (hψ i) i
-    have hmul := mapCInfConvergence_mul hU h1 h2
+    have hmul := Analysis.Calculus.MapConvergence.mapCInfConvergence_mul hU h1 h2
       (fun k => hχ.comp_contDiffOn (hJc i0 k)) (hχ.comp_contDiffOn (hJinfc i0))
       (fun k => (hψ i).comp_contDiffOn (hJc i k)) ((hψ i).comp_contDiffOn (hJinfc i))
     refine hmul.congr hU (fun k z _ => ?_) (fun z _ => ?_) <;> simp [bumpNum, h]
@@ -164,16 +164,16 @@ theorem weightsSlot {ι : Type*} [DecidableEq ι] [Fintype ι] [ProperSpace E']
     {δ : Real} (hδ : 0 < δ)
     (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
     (hψ : ∀ i, ContDiff Real (∞ : WithTop ℕ∞) (ψ i))
-    (hJ : ∀ i, MapCInfConvergenceOnCompacts U (J i) (Jinf i))
+    (hJ : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (J i) (Jinf i))
     (hJc : ∀ i k, ContDiffOn Real (∞ : WithTop ℕ∞) (J i k) U)
     (hJinfc : ∀ i, ContDiffOn Real (∞ : WithTop ℕ∞) (Jinf i) U)
     (hlow : ∀ k, ∀ z ∈ U, δ < ∑ j, bumpNum χ ψ (fun j' => J j' k) i0 j z)
     (hlowinf : ∀ z ∈ U, δ < ∑ j, bumpNum χ ψ Jinf i0 j z) (i : ι)
     (kn : Nat → Nat) (hkn : Filter.Tendsto kn Filter.atTop Filter.atTop) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n => normWeights (bumpNum χ ψ (fun j => J j (kn n)) i0) i)
       (normWeights (bumpNum χ ψ Jinf i0) i) := by
-  have hsingle : MapCInfConvergenceOnCompacts U
+  have hsingle : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => normWeights (bumpNum χ ψ (fun j => J j k) i0) i)
       (normWeights (bumpNum χ ψ Jinf i0) i) := by
     refine normWeightsConvergence hU hδ (fun j => bumpNumConvergence hU hχ hψ hJ hJc hJinfc j)
@@ -181,5 +181,5 @@ theorem weightsSlot {ι : Type*} [DecidableEq ι] [Fintype ι] [ProperSpace E']
       (fun j => bumpNum_contDiffOn hχ hψ hJinfc j) hlow hlowinf i
   exact hsingle.comp_tendsto_atTop hkn
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights

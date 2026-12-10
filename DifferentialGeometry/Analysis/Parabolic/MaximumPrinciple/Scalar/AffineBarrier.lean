@@ -8,7 +8,6 @@ set_option autoImplicit false
 section
 
 open Set Filter Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -32,7 +31,7 @@ omit [CompleteSpace E] [T2Space M] in
 theorem scalar_subsolution_affine_bound
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (F : Real -> M -> Real) (a b : Real)
@@ -150,7 +149,7 @@ end
 omit [CompleteSpace E] in
 theorem scalar_lower_affine_barrier
     [I.Boundaryless] [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T K : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (v : ℝ → M → ℝ)
     (hv_cont : ContinuousOn (fun p : ℝ × M => v p.1 p.2)
@@ -223,7 +222,7 @@ theorem scalar_lower_affine_barrier
 omit [CompleteSpace E] in
 theorem scalar_two_sided_affine_barrier
     [I.Boundaryless] [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T K : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (v : ℝ → M → ℝ)
     (hv_cont : ContinuousOn (fun p : ℝ × M => v p.1 p.2)

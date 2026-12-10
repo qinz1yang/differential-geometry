@@ -16,9 +16,9 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem iterCov_metricRicci_one_eq_totalNabla0SFun [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
     iterCov (I := I) g 2 (metricRicci (I := I) g) 1 x =
-      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (metricRicci (I := I) g) x := by
   have hcov : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
@@ -39,54 +39,54 @@ private theorem iterCov_metricRicci_one_eq_totalNabla0SFun [T2Space M]
       (I := I) g
   have h1 := Geometry.Metric.Convergence.iterCov_realizes (I := I) g
     (metricRicci (I := I) g) 0
-  have h2 := totalNabla0S_realizes (𝕜 := ℝ) 2
+  have h2 := DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := ℝ) 2
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (metricRicci (I := I) g)
-    (totalNabla0S_regularity 2 _ hcov (metricRicci (I := I) g))
-  exact congrArg (fun T => T x) (Tensor0SBundle.totalNabla0SRealizes_unique h1 h2)
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.totalNabla0S_regularity 2 _ hcov (metricRicci (I := I) g))
+  exact congrArg (fun T => T x) (DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.totalNabla0SRealizes_unique h1 h2)
 
-theorem exists_ricciBackground_quotientProduct_of_isSolutionOn (A : QuotientProductAtlas I M)
+theorem exists_ricciBackground_quotientProduct_of_isSolutionOn (A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M)
     [I.Boundaryless] [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda)
     (hflow : letI := A.charts
       letI := A.smoothManifold
-      IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-        (show SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) from
-          quotientProductFamily A B.family lambda hlambda) D) :
+      IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+        (show DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) from
+          DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda) D) :
     letI := A.charts
     letI := A.smoothManifold
-    ∃ Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D a b,
-      Bhat.family = quotientProductFamily A B.family lambda hlambda ∧
+    ∃ Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b,
+      Bhat.family = DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda ∧
       Bhat.B₀ = B.B₀ ∧ Bhat.B₁ = B.B₁ ∧ Bhat.B₂ = B.B₂ := by
   let := A.charts
   let := A.smoothManifold
-  have hricci : ∀ t ∈ Icc a b, ∀ p : M × Surgery.Topology.Circle,
-      normSq0S (quotientProductMetric A (B.family.metric t) lambda hlambda) p 2
-        (iterCov (quotientProductMetric A (B.family.metric t) lambda hlambda) 2
-          (metricRicci (quotientProductMetric A (B.family.metric t) lambda hlambda)) 0 p) ≤
+  have hricci : ∀ t ∈ Icc a b, ∀ p : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
+      normSq0S (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) p 2
+        (iterCov (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) 2
+          (metricRicci (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda)) 0 p) ≤
         B.B₀ ^ 2 := by
     intro t ht p
-    rw [(quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 0 p).2]
+    rw [(DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 0 p).2]
     exact B.ricci_bound t ht p.1
-  have hriemann : ∀ t ∈ Icc a b, ∀ p : M × Surgery.Topology.Circle,
-      normSq0S (quotientProductMetric A (B.family.metric t) lambda hlambda) p 4
-        (iterCov (quotientProductMetric A (B.family.metric t) lambda hlambda) 4
-          (metricRm04 (quotientProductMetric A (B.family.metric t) lambda hlambda)) 0 p) ≤
+  have hriemann : ∀ t ∈ Icc a b, ∀ p : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
+      normSq0S (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) p 4
+        (iterCov (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) 4
+          (metricRm04 (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda)) 0 p) ≤
         B.B₁ ^ 2 := by
     intro t ht p
-    rw [(quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 0 p).1]
+    rw [(DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 0 p).1]
     exact B.riemann_bound t ht p.1
-  have hnabla : ∀ t ∈ Icc a b, ∀ p : M × Surgery.Topology.Circle,
-      normSq0S (quotientProductMetric A (B.family.metric t) lambda hlambda) p 3
-        (iterCov (quotientProductMetric A (B.family.metric t) lambda hlambda) 2
-          (metricRicci (quotientProductMetric A (B.family.metric t) lambda hlambda)) 1 p) ≤
+  have hnabla : ∀ t ∈ Icc a b, ∀ p : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
+      normSq0S (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) p 3
+        (iterCov (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda) 2
+          (metricRicci (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric t) lambda hlambda)) 1 p) ≤
         B.B₂ ^ 2 := by
     intro t ht p
     have hb := iterCov_metricRicci_one_eq_totalNabla0SFun (I := I) (B.family.metric t) p.1
-    rw [(quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 1 p).2, hb]
+    rw [(DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda 1 p).2, hb]
     exact B.nablaRicci_bound t ht p.1
-  refine ⟨{ family := quotientProductFamily A B.family lambda hlambda
+  refine ⟨{ family := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda
             smooth := hflow.smoothMetric
             lt := B.lt
             regular := B.regular
@@ -119,45 +119,45 @@ private theorem ricciTensor_scaleEuclideanReal_eq_zero (lambda : ℝ) (hlambda :
 
 omit [CompleteSpace E] in
 private theorem ricciTensor_quotientProductMetric_eq_zero [T2Space M] [I.Boundaryless]
-    [BoundarylessManifold I M] (A : QuotientProductAtlas I M) (g : SmoothRiemannianMetric I M)
+    [BoundarylessManifold I M] (A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M) (g : SmoothRiemannianMetric I M)
     (hflat : ∀ (y : M) (v w : TangentSpace I y), ricciTensor g y v w = 0)
     (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
-    ∀ (q : M × Surgery.Topology.Circle), ∀ X Y : TangentSpace (I.prod 𝓘(ℝ, ℝ)) q,
-      ricciTensor (I := I.prod 𝓘(ℝ, ℝ)) (quotientProductMetric A g lambda hlambda) q X Y = 0 := by
+    ∀ (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle), ∀ X Y : TangentSpace (I.prod 𝓘(ℝ, ℝ)) q,
+      ricciTensor (I := I.prod 𝓘(ℝ, ℝ)) (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A g lambda hlambda) q X Y = 0 := by
   let := A.charts
   let := A.smoothManifold
   intro q X Y
-  obtain ⟨p, rfl⟩ := surjective_productCoverProjection (M := M) q
+  obtain ⟨p, rfl⟩ := DifferentialGeometry.Geometry.Flow.CurveShortening.surjective_productCoverProjection (M := M) q
   obtain ⟨V, hV⟩ := (A.cover_derivative_bijective p).2 X
   obtain ⟨W, hW⟩ := (A.cover_derivative_bijective p).2 Y
-  rw [← hV, ← hW, ← ricciTensor_localPull (g := quotientProductMetric A g lambda hlambda)
-    (Phi := productCoverProjection (M := M))
-    (hPhi := isLocalDiffeomorph_productCoverProjection A) p V W]
-  have hcover : coverProductMetric g lambda hlambda =
+  rw [← hV, ← hW, ← ricciTensor_localPull (g := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A g lambda hlambda)
+    (Phi := DifferentialGeometry.Geometry.Flow.CurveShortening.productCoverProjection (M := M))
+    (hPhi := DifferentialGeometry.Geometry.Flow.CurveShortening.isLocalDiffeomorph_productCoverProjection A) p V W]
+  have hcover : DifferentialGeometry.Geometry.Flow.CurveShortening.coverProductMetric g lambda hlambda =
       g.prod (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2)
         (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ))) := rfl
-  rw [quotientProductMetric_localPull, hcover, ricciTensor_productMetric, hflat p.1 V.1 W.1,
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric_localPull, hcover, ricciTensor_productMetric, hflat p.1 V.1 W.1,
     zero_add]
   exact ricciTensor_scaleEuclideanReal_eq_zero lambda hlambda p.2 V.2 W.2
 
 theorem isSolutionOn_const_quotientProductFamily_of_ricciTensor_eq_zero [T2Space M]
-    [I.Boundaryless] [BoundarylessManifold I M] (A : QuotientProductAtlas I M)
+    [I.Boundaryless] [BoundarylessManifold I M] (A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M)
     (g : SmoothRiemannianMetric I M)
     (hflat : ∀ (y : M) (v w : TangentSpace I y), ricciTensor g y v w = 0)
-    (lambda : ℝ) (hlambda : 0 < lambda) (D : RealTimeInterval) :
+    (lambda : ℝ) (hlambda : 0 < lambda) (D : Analysis.TimeInterval.RealTimeInterval) :
     letI := A.charts
     letI := A.smoothManifold
-    IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-      (show SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) from
-        quotientProductFamily A
-          (show SolutionFamily (I := I) (M := M) from ⟨fun _ => g⟩) lambda hlambda) D := by
+    IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+      (show DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) from
+        DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A
+          (show DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) from ⟨fun _ => g⟩) lambda hlambda) D := by
   let := A.charts
   let := A.smoothManifold
   exact DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero
-    (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-    (quotientProductMetric A g lambda hlambda)
+    (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A g lambda hlambda)
     (fun q X Y => ricciTensor_quotientProductMetric_eq_zero A g hflat lambda hlambda q X Y) D
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

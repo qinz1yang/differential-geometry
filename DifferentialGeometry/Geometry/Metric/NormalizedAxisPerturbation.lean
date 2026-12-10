@@ -7,8 +7,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric
 

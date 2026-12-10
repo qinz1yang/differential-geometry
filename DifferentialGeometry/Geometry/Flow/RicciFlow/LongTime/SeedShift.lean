@@ -13,18 +13,18 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_past_seed_core_traces_of_metric_distortion)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_past_seed_core_traces_of_metric_distortion)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem hasSmallParabolicCurvature_shift
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
@@ -87,7 +87,7 @@ theorem hasSmallParabolicCurvature_shift
       _ ≤ (10 : ℝ) ^ 2 := by norm_num
   have hmargin : r / 100 < (3 * r / 4) / (10 : ℝ) := by linarith
   obtain ⟨b0, hb0v, hb0, htraces⟩ :=
-    ObservedHistory.exists_past_seed_core_traces_of_metric_distortion H T v hvT p r clock
+    EventData.ObservedHistory.exists_past_seed_core_traces_of_metric_distortion H T v hvT p r clock
       hball hclockNonneg hclockLe hclockEq
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       (r / 100) 10 (by norm_num) hdistortion hmargin
@@ -129,7 +129,7 @@ variable (K : RetainedCoreHistory.{u})
 
 theorem hsmall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') {r : ℝ}
     (h : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
@@ -229,7 +229,7 @@ theorem hsmall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem exists_seed_hsmall_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
     (hasK : aK ≤ τ') (pTK : (K.toHistory.stageAt TnK).Carrier)
@@ -268,7 +268,7 @@ theorem exists_seed_hsmall_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E =
+    (E : EventData.ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory)
@@ -401,7 +401,7 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
 
 theorem exists_seed_hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E =
+    (E : EventData.ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory)
@@ -445,10 +445,10 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem exists_seedSeq_hsmall_eventPrefix {K : ℕ → RetainedCoreHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_seedSeq_hsmall_eventPrefix {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
-    {Hs : ℕ → ObservedHistory.{u}}
+    {Hs : ℕ → EventData.ObservedHistory.{u}}
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     (hσ : ∀ n, (ts n : ℝ) = σ n)
@@ -482,9 +482,9 @@ theorem exists_seedSeq_hsmall_eventPrefix {K : ℕ → RetainedCoreHistory.{u}}
   exact ⟨aE, haTE, pTE, seedE, fun n => (h n).1, fun n => (h n).2.1, fun n => (h n).2.2.1,
     fun n => (h n).2.2.2⟩
 
-theorem exists_seedSeq_hsmall {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_seedSeq_hsmall {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n} {htK : ∀ n, t n < (K n).horizon}
-    {Hs : ℕ → ObservedHistory.{u}}
+    {Hs : ℕ → EventData.ObservedHistory.{u}}
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))

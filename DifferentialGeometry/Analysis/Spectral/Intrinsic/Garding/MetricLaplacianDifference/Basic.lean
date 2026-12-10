@@ -46,19 +46,16 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -76,16 +73,16 @@ theorem lapDiff_energy_le
     (g : SmoothRiemannianMetric I M) :
     exists C : Real, 0 <= C ∧
       forall (h : SmoothRiemannianMetric I M)
-        (v : TensorHs (I := I) (M := M) g 0 0 2)
+        (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 2)
         (hv : (Function.support v.coeff).Finite),
         (Module.finrank Real E : Real) *
-            DifferentialGeometry.CheegerGromovCompactness.metricDerivNormSupOn
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
               (I := I) Set.univ 1 h g g <= (1 / 2 : Real) ->
         ∫ x, (ΔG (I := I) h ⟨_, (reprScalar0_smooth (I := I) (M := M) v hv)⟩ x -
             ΔG (I := I) g ⟨_, (reprScalar0_smooth (I := I) (M := M) v hv)⟩ x) ^ 2
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) <=
           C *
-            (DifferentialGeometry.CheegerGromovCompactness.metricDerivNormSupOn
+            (DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
               (I := I) Set.univ 1 h g g) ^ 2 * ‖v‖ ^ 2 := by
   obtain ⟨CH, hCH, hHess⟩ := hess_energy_le (I := I) (M := M) g
   let n : Real := Module.finrank Real E
@@ -98,15 +95,15 @@ theorem lapDiff_energy_le
   let hf : ContMDiff I 𝓘(Real, Real) ∞ f :=
     reprScalar0_smooth (I := I) (M := M) v hv
   let rho : Real :=
-    DifferentialGeometry.CheegerGromovCompactness.metricDerivNormSupOn
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
       (I := I) Set.univ 1 h g g
   let A : Real := 8 * n ^ 2 * rho ^ 2
   let B : Real := 72 * n * rho ^ 2
   let HessNorm : M -> Real := fun x =>
-    Tensor0SBundle.normSq0S (I := I) g x 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
       (leviHessSec (I := I) g f hf x)
   let duNorm : M -> Real := fun x =>
-    Tensor0SBundle.normSq0S (I := I) g x 1
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 1
       (duSec (I := I) f hf x)
   let lhs : M -> Real := fun x =>
     (ΔG (I := I) h ⟨_, hf⟩ x - ΔG (I := I) g ⟨_, hf⟩ x) ^ 2
@@ -147,7 +144,7 @@ theorem lapDiff_energy_le
   have hpoint : forall x : M, lhs x <= rhs x := by
     intro x
     simpa only [lhs, rhs, A, B, n, rho, HessNorm, duNorm, f, hf] using
-      DifferentialGeometry.CheegerGromovCompactness.lapDiff_sq_le
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.lapDiff_sq_le
         (I := I) g h hf x hsmall
   have hint :
       (∫ x, lhs x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <=
@@ -191,7 +188,7 @@ theorem lapDiff_energy_le
       simp only [A, B, C]
       ring
     _ = C *
-        (DifferentialGeometry.CheegerGromovCompactness.metricDerivNormSupOn
+        (DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
           (I := I) Set.univ 1 h g g) ^ 2 * ‖v‖ ^ 2 := by rfl
 
 end Spectral

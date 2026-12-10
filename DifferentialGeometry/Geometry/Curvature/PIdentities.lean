@@ -12,8 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 
@@ -205,10 +204,10 @@ noncomputable def hamiltonPAt
 
 noncomputable def hamiltonPField
     (g : SmoothRiemannianMetric I M) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
   metricNablaRic (I := I) (M := M) g -
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+    Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
       (Equiv.swap (0 : Fin 3) 1) (metricNablaRic (I := I) (M := M) g)
 
 omit [SigmaCompactSpace M] in
@@ -218,7 +217,7 @@ omit [SigmaCompactSpace M] in
   ext slots
   simp only [hamiltonPField, hamiltonPAt, hamiltonP,
     ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-    Tensor0SField.domDomCongr_apply]
+    Coordinates.Field.Tensor0SField.domDomCongr_apply]
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem hamiltonPAt_apply
@@ -254,7 +253,7 @@ theorem hamiltonPAt_first_trace
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : TangentSpace I x) :
     (∑ i : Idx, ∑ j : Idx,
         gInv i j * hamiltonPAt (I := I) g x (vec3 (basis i) X (basis j))) =
@@ -263,7 +262,7 @@ theorem hamiltonPAt_first_trace
           (fun y : M => metricScalarAt (I := I) (M := M) g y) x
           (fun _ : Fin 1 => X) := by
   let nablaRm04 :=
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 (metricCov (I := I) (M := M) g) (metricRm04 (I := I) (M := M) g) x
   let nablaRic :=
     metricNablaRic (I := I) (M := M) g x
@@ -277,10 +276,10 @@ theorem hamiltonPAt_first_trace
             DScalarTraceAt (I := I) basis gInv nablaRic dScalar := by
     simpa [nablaRm04, nablaRic, dScalar, metricNablaRic, metricCov, metricRm04,
       metricRicci, metricScalarAt, metricCov_smooth] using
-      (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_scalar_trace_identities
+      (DifferentialGeometry.Geometry.Curvature.Metric.levi_civita_bianchi_scalar_trace_identities
         (I := I) (M := M) g basis gInv hinv)
   have hInv : ∀ i j : Idx, gInv i j = gInv j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
   have hcontract :
       ContractedBianchiOfSecondAt (I := I) basis gInv nablaRm04
         nablaRic dScalar :=
@@ -300,7 +299,7 @@ theorem hamiltonPAt_second_trace
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : TangentSpace I x) :
     (∑ i : Idx, ∑ j : Idx,
         gInv i j * hamiltonPAt (I := I) g x (vec3 X (basis i) (basis j))) =
@@ -309,7 +308,7 @@ theorem hamiltonPAt_second_trace
           (fun y : M => metricScalarAt (I := I) (M := M) g y) x
           (fun _ : Fin 1 => X) := by
   let nablaRm04 :=
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 (metricCov (I := I) (M := M) g) (metricRm04 (I := I) (M := M) g) x
   let nablaRic :=
     metricNablaRic (I := I) (M := M) g x
@@ -323,10 +322,10 @@ theorem hamiltonPAt_second_trace
             DScalarTraceAt (I := I) basis gInv nablaRic dScalar := by
     simpa [nablaRm04, nablaRic, dScalar, metricNablaRic, metricCov, metricRm04,
       metricRicci, metricScalarAt, metricCov_smooth] using
-      (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_scalar_trace_identities
+      (DifferentialGeometry.Geometry.Curvature.Metric.levi_civita_bianchi_scalar_trace_identities
         (I := I) (M := M) g basis gInv hinv)
   have hInv : ∀ i j : Idx, gInv i j = gInv j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
   have hcontract :
       ContractedBianchiOfSecondAt (I := I) basis gInv nablaRm04
         nablaRic dScalar :=
@@ -346,16 +345,16 @@ theorem metric_curvature_divergence_eq_hamiltonPAt
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (A B D : TangentSpace I x) :
     (∑ i : Idx, ∑ j : Idx,
         gInv i j *
-          totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             4 (metricCov (I := I) (M := M) g) (metricRm04 (I := I) (M := M) g) x
             (vec5 (basis i) (basis j) D A B)) =
       hamiltonPAt (I := I) g x (vec3 B A D) := by
   let nablaRm04 :=
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 (metricCov (I := I) (M := M) g) (metricRm04 (I := I) (M := M) g) x
   let nablaRic :=
     metricNablaRic (I := I) (M := M) g x
@@ -369,7 +368,7 @@ theorem metric_curvature_divergence_eq_hamiltonPAt
             DScalarTraceAt (I := I) basis gInv nablaRic dScalar := by
     simpa [nablaRm04, nablaRic, dScalar, metricNablaRic, metricCov, metricRm04,
       metricRicci, metricScalarAt, metricCov_smooth] using
-      (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_scalar_trace_identities
+      (DifferentialGeometry.Geometry.Curvature.Metric.levi_civita_bianchi_scalar_trace_identities
         (I := I) (M := M) g basis gInv hinv)
   simpa [hamiltonPAt, nablaRm04, nablaRic] using
     curvature_divergence_eq_hamiltonP (I := I) basis gInv nablaRm04 nablaRic

@@ -43,7 +43,6 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -51,17 +50,16 @@ open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+open DifferentialGeometry.Geometry.Coordinates
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -185,9 +183,9 @@ lemma tensorChartComponent_contDiff_top
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiff ℝ (⊤ : ℕ∞)
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
   (contMDiff_iff_contDiff (n := (⊤ : ℕ∞))).mp
-    (tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
+    (Tensor.tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorChartComponent_tsupport_subset_chartPouKernel
@@ -195,11 +193,11 @@ lemma tensorChartComponent_tsupport_subset_chartPouKernel
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tsupport (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
+    tsupport (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
       chartPouKernel (I := I) (M := M) α := by
   classical
   have hsupp : Function.support
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
       chartPouKernel (I := I) (M := M) α := by
     intro z hz
     by_contra hzk
@@ -216,18 +214,18 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (k : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k
-        (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx)
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       euclidPartial (E := E) k
-        (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
   classical
   set u : EuclN → ℝ :=
-    tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx with hu_def
+    Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx with hu_def
   have hu_smooth : ContDiff ℝ (⊤ : ℕ∞) u :=
     tensorChartComponent_contDiff_top (I := I) (M := M) g r s S α Idx Jdx
   have hu_compact : HasCompactSupport u :=
-    tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
+    Tensor.tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
   have hu_tsupp : tsupport u ⊆ chartTargetEuclid (I := I) (M := M) α :=
     (tensorChartComponent_tsupport_subset_chartPouKernel
       (I := I) (M := M) g r s S α Idx Jdx).trans
@@ -261,7 +259,7 @@ lemma coeFn_finsetSum_toLp
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       fun y => ∑ a ∈ s, f a y := by
   classical
-  refine (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coeFn_finsetSum_chartL2 (I := I) (M := M) α s
+  refine (DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.coeFn_finsetSum_chartL2 (I := I) (M := M) α s
     (fun a => (hf a).toLp (f a))).trans ?_
   induction s using Finset.induction with
   | empty => simp
@@ -494,7 +492,7 @@ lemma differentiableAt_tensorChartComponent
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (y : EuclN) :
     DifferentiableAt ℝ
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) y :=
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) y :=
   ((tensorChartComponent_contDiff_top (I := I) (M := M) g r s S α Idx Jdx).differentiable
     (by simp)).differentiableAt
 
@@ -516,9 +514,9 @@ lemma toLp_add_eq
   filter_upwards [MemLp.coeFn_toLp hf₁, MemLp.coeFn_toLp hf₂] with y hy₁ hy₂
   rw [Pi.add_apply, hy₁, hy₂]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution
 
 end

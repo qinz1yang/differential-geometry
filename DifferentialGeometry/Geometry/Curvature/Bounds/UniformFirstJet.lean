@@ -11,7 +11,7 @@ import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
    riemannianFiberNormSq_nonneg)
 
@@ -19,18 +19,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -55,7 +50,7 @@ private theorem extSec1_apply (x : M) (v : TangentSpace I x) :
 noncomputable def curvConnAt
     (gBase g₀ : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z : TangentSpace I x) : TangentSpace I x :=
-  let A := DeTurck.connectionDifference (I := I) g₀ gBase x
+  let A := ConnectionDifference.connectionDifference (I := I) g₀ gBase x
   let R := riemannOp (cov := leviCivitaConnection (I := I) g₀) x
   A (R X Y Z) D -
       R (A X D) Y Z -
@@ -196,12 +191,12 @@ private lemma sqrt_sub_le
       Real.sqrt (g₀.inner x u u) + Real.sqrt (g₀.inner x v v) := by
   have hneg : Real.sqrt (g₀.inner x (-v) (-v)) = Real.sqrt (g₀.inner x v v) := by
     simpa only [neg_one_smul, abs_neg, abs_one, one_mul] using
-      Geometry.Riemannian.sqrt_inner_smul (I := I) g₀ x (-1 : ℝ) v
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul (I := I) g₀ x (-1 : ℝ) v
   calc
     Real.sqrt (g₀.inner x (u - v) (u - v))
         = Real.sqrt (g₀.inner x (u + -v) (u + -v)) := by rw [sub_eq_add_neg]
     _ ≤ Real.sqrt (g₀.inner x u u) + Real.sqrt (g₀.inner x (-v) (-v)) :=
-      Geometry.Riemannian.sqrt_inner_add_le (I := I) g₀ x u (-v)
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) g₀ x u (-v)
     _ = Real.sqrt (g₀.inner x u u) + Real.sqrt (g₀.inner x v v) := by rw [hneg]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -250,8 +245,8 @@ private theorem curvConn_le_of
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∀ (x : M) (D X Y Z : TangentSpace I x),
       Real.sqrt (g₀.inner x
           (curvConnAt (I := I) gBase g₀ x D X Y Z)
@@ -261,7 +256,7 @@ private theorem curvConn_le_of
           Real.sqrt (g₀.inner x Y Y) *
           Real.sqrt (g₀.inner x Z Z) := by
   classical
-  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
+  have hEq : Bounds.MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ => hcomp x⟩
   let C₀ : ℝ := 3 / 2 * Λ ^ 3 * Λ
   have hC₀0 : 0 ≤ C₀ := by
@@ -269,12 +264,12 @@ private theorem curvConn_le_of
     positivity
   have hC₀ : ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)) ≤
         C₀ * Real.sqrt (gBase.inner x v v) * Real.sqrt (gBase.inner x w w) := by
     intro x v w
-    have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-    simpa [C₀, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+    have h := Convergence.connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
+    simpa [C₀, DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference,
       mul_assoc, mul_left_comm, mul_comm] using h
   let F : ℝ := Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb)
   have hF0 : 0 ≤ F := by
@@ -286,7 +281,7 @@ private theorem curvConn_le_of
   intro x D X Y Z
   let L₀ : TangentSpace I x → ℝ := fun v => Real.sqrt (g₀.inner x v v)
   let LB : TangentSpace I x → ℝ := fun v => Real.sqrt (gBase.inner x v v)
-  let A := DeTurck.connectionDifference (I := I) g₀ gBase x
+  let A := ConnectionDifference.connectionDifference (I := I) g₀ gBase x
   let R := riemannOp (cov := leviCivitaConnection (I := I) g₀) x
   let B : ℝ := S ^ 3 * C₀ * F * L₀ D * L₀ X * L₀ Y * L₀ Z
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
@@ -379,8 +374,8 @@ private theorem curvConn_le
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (x : M) (D X Y Z : TangentSpace I x),
         Real.sqrt (g₀.inner x
@@ -391,7 +386,7 @@ private theorem curvConn_le
             Real.sqrt (g₀.inner x Y Y) *
             Real.sqrt (g₀.inner x Z Z) := by
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   refine ⟨curvConnC Λ Kb, ?_, ?_⟩
   · have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
     dsimp [curvConnC, riemannDiffC]
@@ -427,7 +422,7 @@ private theorem fixedRmOpOne_of (g : SmoothRiemannianMetric I M)
   have hA0 : 0 ≤ A := by
     dsimp [A]
     positivity
-  have hraw := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 5
+  have hraw := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 5
     (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x)
     (vec5 (I := I) D X Y Z R)
   rw [jet1_eval] at hraw
@@ -482,18 +477,18 @@ private theorem jet1_norm_le
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x)) ≤
       Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hunit : ∀ i, g.inner x (basis i) (basis i) = 1 := by
     intro i
     rw [hON i i]
     simp
   have hcompB : ∀ slots : Fin 5 → Fin (Module.finrank Real (TangentSpace I x)),
-      |component0S (I := I) basis
+      |TensorField.Coordinates.component0S (I := I) basis
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x) slots| ≤ K := by
     intro slots
     have hvec : (fun a : Fin 5 => basis (slots a)) =
@@ -501,12 +496,12 @@ private theorem jet1_norm_le
           (basis (slots 3)) (basis (slots 4)) := by
       funext a
       fin_cases a <;> simp [vec5]
-    have hval : component0S (I := I) basis
+    have hval : TensorField.Coordinates.component0S (I := I) basis
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x) slots =
         g.inner x (basis (slots 4))
           (nablaRiemannOp (I := I) g x (basis (slots 0)) (basis (slots 1))
             (basis (slots 2)) (basis (slots 3))) := by
-      rw [component0S, hvec]
+      rw [TensorField.Coordinates.component0S, hvec]
       exact jet1_eval (I := I) (M := M) g x _ _ _ _ _
     rw [hval]
     set N : TangentSpace I x :=
@@ -526,7 +521,7 @@ private theorem jet1_norm_le
         rw [hunit (slots 4)]
         simp
       _ ≤ K := hNN
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g x 5 basis hinv
+  have hcard := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g x 5 basis hinv
     (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x) K hK hcompB
   have hfr : Module.finrank Real (TangentSpace I x) = Module.finrank ℝ E := rfl
   have hcardval :
@@ -561,9 +556,9 @@ theorem uniformRmOpOne_of
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∀ (x : M) (D X Y Z : TangentSpace I x),
       Real.sqrt (g₀.inner x
           (nablaRiemannOp (I := I) g₀ x D X Y Z)
@@ -649,11 +644,11 @@ theorem uniformRmOpOne_of
     calc
       L₀ (Vc + Vp + Vb) ≤ L₀ (Vc + Vp) + L₀ Vb := by
         simpa [L₀] using
-          Geometry.Riemannian.sqrt_inner_add_le (I := I) g₀ x (Vc + Vp) Vb
+          DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) g₀ x (Vc + Vp) Vb
       _ ≤ (L₀ Vc + L₀ Vp) + L₀ Vb := by
         gcongr
         simpa [L₀] using
-          Geometry.Riemannian.sqrt_inner_add_le (I := I) g₀ x Vc Vp
+          DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) g₀ x Vc Vp
   calc
     Real.sqrt (g₀.inner x
         (nablaRiemannOp (I := I) g₀ x D X Y Z)
@@ -683,9 +678,9 @@ private theorem uniformRmOpOne
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (x : M) (D X Y Z : TangentSpace I x),
         Real.sqrt (g₀.inner x
@@ -696,7 +691,7 @@ private theorem uniformRmOpOne
             Real.sqrt (g₀.inner x Y Y) *
             Real.sqrt (g₀.inner x Z Z) := by
   obtain ⟨Kb₀, hKb₀0, hKb₀⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   obtain ⟨Kb₁, hKb₁0, hKb₁⟩ :=
     exists_curvJet_sup (I := I) (M := M) gBase 1
   refine ⟨rmOneOpC Λ Kb₀ Kb₁, ?_, ?_⟩
@@ -723,9 +718,9 @@ theorem uniformRmJetOne_of
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∀ x : M,
       Real.sqrt (normSq0S (I := I) g₀ x 5
         (iterCov (I := I) g₀ 4
@@ -758,20 +753,20 @@ theorem uniformRmSecOne_of
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + 1) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 1
-            (riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 1
+            (Analysis.Integration.L2.SmoothSections.riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤
         rmOneC (E := E) Λ Kb₀ Kb₁ ^ 2 := by
   intro x
   apply Analysis.le_sq_of_sqrt_le
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + 1) x _)
-  rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
+  rw [Analysis.Integration.L2.SmoothSections.riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
   exact uniformRmJetOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3 x
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Bounds

@@ -14,12 +14,11 @@ open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Metric.Product
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem cylinder_sphere_speed_le (q : SpatialNeckCylinder)
     (v : TangentSpace SpatialNeckCylinderModel q) :
@@ -77,4 +76,4 @@ theorem unitCylinder_antipodal_length_lower_on_open
   exact (unitCylinder_antipodal_length_lower hab hcomp hanti).trans_eq
     (unitCylinder_metricPathELength_restrict_open U hγ).symm
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Metric.Product

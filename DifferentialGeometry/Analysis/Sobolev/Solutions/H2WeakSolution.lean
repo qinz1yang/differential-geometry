@@ -10,12 +10,11 @@ public section
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.H2WeakSolution
+namespace DifferentialGeometry.Analysis.Sobolev.Solutions
 
 variable {d : ℕ} [NeZero d]
 
@@ -215,4 +214,4 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
         (hasCompactSupport_kdi_partial (hu_seq_support n) i k) Ω'').sub hg_l2 using 1
   · simpa only [gψ] using h_kdi_converges_Ω''
 
-end DifferentialGeometry.Analysis.Sobolev.H2WeakSolution
+end DifferentialGeometry.Analysis.Sobolev.Solutions

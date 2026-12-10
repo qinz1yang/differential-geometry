@@ -32,7 +32,6 @@ public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -41,10 +40,10 @@ open scoped Manifold ContDiff Topology
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -123,7 +122,7 @@ theorem varField_smooth
   intro t
   exact varField_smoothAt (I := I) f hf.contMDiffAt
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

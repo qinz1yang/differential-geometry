@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
-def isFiniteActionLCurve (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+def isFiniteActionLCurve (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (gamma : ℝ → M) : Prop :=
   (let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
     AbsolutelyContinuousOnInterval gamma a b) ∧
@@ -30,7 +30,7 @@ def isFiniteActionLCurve (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     ∀ s ∈ Icc a b, (gamma s, T - s) ∈ Ω
 
 theorem isFiniteActionLCurve_congr_region
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     {Ω Ω' : Set (M × ℝ)} {a b : ℝ} (gamma : ℝ → M)
     (hΩ : ∀ r ∈ Icc a b, (gamma r, T - r) ∈ Ω ↔ (gamma r, T - r) ∈ Ω') :
     isFiniteActionLCurve S T Ω a b gamma ↔ isFiniteActionLCurve S T Ω' a b gamma := by

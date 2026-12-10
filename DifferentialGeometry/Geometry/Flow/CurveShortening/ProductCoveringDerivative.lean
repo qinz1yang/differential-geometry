@@ -6,15 +6,17 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.CoverCovariantD
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCoveringMap
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 @[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -53,7 +55,7 @@ theorem chartRepAt_differentiableAt_of_field_smooth {J : Set ℝ} (V : c.Field (
       (fun z : ℝ => (⟨c.coverLift z t, V z t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) univ x :=
     ((hV t ht).contMDiffAt).contMDiffWithinAt
-  have hdiff := chartRepAtBase_differentiableWithinAt (I := I.prod 𝓘(ℝ, ℝ))
+  have hdiff := Connection.ParallelTransport.Derivative.chartRepAtBase_differentiableWithinAt (I := I.prod 𝓘(ℝ, ℝ))
     (γ := fun z => c.coverLift z t) (V := fun z => V z t) (J := univ) (t := x) hsec
   rw [differentiableWithinAt_univ] at hdiff
   exact hdiff
@@ -79,7 +81,7 @@ theorem covDerivAlong_productCoverProjection (A : QuotientProductAtlas I M) [T2S
   let := A.smoothManifold
   let : NeZero (Module.finrank ℝ (E × ℝ)) :=
     ⟨by rw [Module.finrank_prod, Module.finrank_self]; exact Nat.succ_ne_zero _⟩
-  exact covDerivAlong_map_of_eq_localPullMetric (I := I.prod 𝓘(ℝ, ℝ))
+  exact Connection.ParallelTransport.Naturality.covDerivAlong_map_of_eq_localPullMetric (I := I.prod 𝓘(ℝ, ℝ))
     (J := I.prod 𝓘(ℝ, ℝ))
     (g := quotientProductMetric A g lambda hlambda)
     (f := productCoverProjection (M := M))
@@ -190,4 +192,4 @@ theorem map_isSolutionOn_of_isSolutionOn_of_interval (A : QuotientProductAtlas I
 
 end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

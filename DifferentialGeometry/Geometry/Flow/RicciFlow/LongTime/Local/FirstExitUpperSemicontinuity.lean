@@ -22,45 +22,44 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
 
 universe u
 
-theorem exists_abs_ricci_bound {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+theorem exists_abs_ricci_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : Icc a b ⊆ D.carrier) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ q ∈ Icc a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ q ∈ Icc a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       |ricciTensor (S.metric q) z ξ ξ| ≤ K * (S.metric q).inner z ξ ξ := by
-  obtain ⟨K, hK, hbound⟩ := exists_tensor_quadratic_bound_on_compact
+  obtain ⟨K, hK, hbound⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_tensor_quadratic_bound_on_compact
     S.metric (fun t y => S.ricci t y) isCompact_Icc isCompact_univ
     (hS.smoothMetric.metricTensor_cont.mono hab) (hS.ricciCont.mono hab)
   refine ⟨K, hK, fun q hq z ξ => ?_⟩
   have hquad : tensorQuadraticForm (S.ricci q z) ξ = ricciTensor (S.metric q) z ξ ξ := by
-    simp only [tensorQuadraticForm, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [tensorQuadraticForm, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     convert metricRicciAt_apply_eq_ricciTensor (S.metric q) z ξ ξ using 2
     funext i
     fin_cases i <;> rfl
   rw [← hquad]
   exact hbound q hq z (mem_univ z) ξ
 
-theorem edist_lt_near_left {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+theorem edist_lt_near_left {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {a s₀ : ℝ} (has : a < s₀) (hreg : Icc a s₀ ⊆ D.regular) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (S.metric s₀) p q < X) :
     ∃ s₁ : ℝ, a ≤ s₁ ∧ s₁ < s₀ ∧
       ∀ s ∈ Icc s₁ s₀, riemannianEDistOf (S.metric s) p q < X := by
   obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound S hS
     (hreg.trans D.regular_subset)
-  have hpde : ∀ r ∈ Icc a s₀, ∀ z : P.Carrier, ∀ v : TangentSpace ThreeModel z,
+  have hpde : ∀ r ∈ Icc a s₀, ∀ z : P.Carrier, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       HasDerivWithinAt (fun u => (S.metric u).inner z v v)
         (-2 * ricciTensor (S.metric r) z v v) (Icc a s₀) r := by
     intro r hr z v
     have hraw := metricDerivAt S hS ⟨r, hreg hr⟩ z v v
-    simpa [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using
       hraw.hasDerivWithinAt (s := Icc a s₀)
   have hd : riemannianEDistOf (S.metric s₀) p q ≠ ⊤ := ne_top_of_lt hX
   have hcont : Continuous fun s : ℝ => ENNReal.ofReal (Real.exp (K * |s - s₀|)) :=
@@ -86,4 +85,4 @@ theorem edist_lt_near_left {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
   rw [Real.dist_eq, abs_of_nonpos (by linarith [hs.2])]
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -119,7 +119,7 @@ theorem riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     intro x _ v w
     exact hmetric x v w
   simpa [Φ, partialDiffeomorphOfInjectiveLocalDiffeomorph] using
-    riemannianVolumeMeasure_image_of_partialIsometry g h Φ hmetricΦ hS
+    Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry g h Φ hmetricΦ hS
       (by intro x _; exact mem_univ x)
 
 theorem riemannianVolumeMeasure_map_of_injective_local_isometry
@@ -174,7 +174,7 @@ theorem riemannianVolumeMeasure_ball_le_of_injective_local_isometry
     riemannianVolumeMeasure I M g (riemannianBallOf g x r) ≤
       riemannianVolumeMeasure J N h (riemannianBallOf h (f x) r) := by
   have hopen : IsOpen (riemannianBallOf g x r) :=
-    isOpen_lt (Riemannian.continuous_riemannianEDist g x) continuous_const
+    isOpen_lt (Comparison.Distance.continuous_riemannianEDist g x) continuous_const
   rw [riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     g h f hf hinj hmetric hopen.measurableSet]
   apply measure_mono
@@ -190,7 +190,7 @@ end
 
 noncomputable section
 open Set Manifold MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -216,7 +216,7 @@ theorem riemannianVolumeMeasure_ball_eq_of_localPullMetric
         (riemannianBallOf (localPullMetric g f hf) p r) =
       riemannianVolumeMeasure I N g (riemannianBallOf g (f p) r) := by
   have hmeas : MeasurableSet (riemannianBallOf (localPullMetric g f hf) p r) :=
-    (isOpen_lt (Riemannian.continuous_riemannianEDist _ p) continuous_const).measurableSet
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist _ p) continuous_const).measurableSet
   rw [riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (localPullMetric g f hf) g f hf hinj (localPullMetric_inner g f hf) hmeas]
   rw [Metric.image_riemannianBallOf_localPullMetric g f hf hinj p hr hrR hcpt]
@@ -227,11 +227,11 @@ namespace DifferentialGeometry.Geometry.Measure.LocalIsometry
 
 open _root_.Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N M : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric ThreeModel M} {h : SmoothRiemannianMetric ThreeModel N}
 
@@ -285,7 +285,7 @@ theorem riemannianVolumeMeasure_image_eq_of_isometryOn (e : PartialDiffeomorph T
     riemannianVolumeMeasure ThreeModel M g (e '' A) = riemannianVolumeMeasure ThreeModel N h A := by
   let S := isoSource e
   have : SigmaCompactSpace S := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel S.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel S.isOpen)
   let _ : MeasurableSpace S := borel S
   have : BorelSpace S := ⟨rfl⟩
   let B : Set S := Subtype.val ⁻¹' A

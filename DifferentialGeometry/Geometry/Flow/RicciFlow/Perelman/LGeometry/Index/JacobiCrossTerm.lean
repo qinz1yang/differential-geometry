@@ -13,8 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -25,12 +24,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedIndex_cross_pos_of_isLRegularizedJacobi
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (c b : Real) (hc0 : 0 < c) (hcb : c < b)
@@ -39,7 +38,7 @@ theorem lRegularizedIndex_cross_pos_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc (0 : Real) c, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : IsLRegularizedJacobi S T alpha Y (Set.uIcc (0 : Real) c))
     (hW : ∀ s ∈ Set.uIcc (0 : Real) c, DifferentiableAt Real
       (chartRepAt (I := I) alpha W s) s)
@@ -70,7 +69,7 @@ theorem lRegularizedIndex_cross_pos_of_isLRegularizedJacobi
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedIndex_cross_neg_of_isLRegularizedJacobi
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (c b : Real) (hc0 : 0 < c) (hcb : c < b)
@@ -79,7 +78,7 @@ theorem lRegularizedIndex_cross_neg_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ uIcc c b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : IsLRegularizedJacobi S T alpha Y (uIcc c b))
     (hW : ∀ s ∈ uIcc c b, DifferentiableAt Real
       (chartRepAt (I := I) alpha W s) s)

@@ -5,27 +5,15 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.L
 
 public section
 
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
@@ -58,9 +46,9 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
         (R A D2 D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
         covariantJetNormSq (I := I) (M := M) g 2 U ≤ R ^ 2 →
@@ -83,12 +71,12 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
     R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
   have hbT : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
       (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) =
-      connectionDifferenceSection (I := I) gT g :=
+      ConnectionDifference.connectionDifferenceSection (I := I) gT g :=
     (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
       (I := I) (M := M) g gT).symm
   have hbU : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
       (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU) =
-      connectionDifferenceSection (I := I) gU g :=
+      ConnectionDifference.connectionDifferenceSection (I := I) gU g :=
     (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
       (I := I) (M := M) g gU).symm
   have h0 : covariantJetNormSq (I := I) (M := M) g 2

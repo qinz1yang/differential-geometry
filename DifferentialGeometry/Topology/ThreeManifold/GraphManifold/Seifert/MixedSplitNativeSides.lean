@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -161,4 +161,4 @@ theorem capSide_bijective : Bijective (uncurry (capSide D hC)) := by
     change recover D hC (capSide D hC ⟨c, hc⟩ β) = _
     rw [recover_capSide, hcβ]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

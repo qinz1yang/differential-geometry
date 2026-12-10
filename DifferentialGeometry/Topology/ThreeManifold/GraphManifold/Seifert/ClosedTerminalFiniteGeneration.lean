@@ -13,15 +13,15 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeome
 open DifferentialGeometry.Topology.FundamentalGroup
 open scoped Topology ContinuousMap unitInterval
 universe u v
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock
 
 section Cover
 variable {X : Type u} [TopologicalSpace X]
 
 end Cover
 
-namespace SeifertBlock
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem exists_bijective_leafRetraction_with_seam (m : Fin d.fillingCount) :
     ∃ f : C(B.presentation.leftRegion (B.seam m),
@@ -176,8 +176,8 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       Subset.antisymm (fun w hw => hNcases w hw) (union_subset hL₀N hMN)
     rw [heq]
     exact (G.isPathConnected_leftRegion _).union hpcM
-      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ torusBase),
-        hc₀M (G.seamTorus_mem_seamCollar _ torusBase)⟩
+      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase),
+        hc₀M (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase)⟩
   have hcov₀ : (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∪
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
@@ -234,16 +234,16 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       hc₀M (G.seamTorus_mem_seamCollar _ t)⟩,
       ((G.seamTorus (B.seam m₀)).continuous.subtype_mk _).subtype_mk _⟩
   have hg₀ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₀) torusBase) := by
+      ((interToLeft _ _).comp g₀) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₀ = B.leafSeamIn m₀ hL₀N :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_leafSeamIn m₀ hL₀N torusBase
+    exact B.surjective_map_leafSeamIn m₀ hL₀N DehnFilling.torusBase
   have hsurj₀ := surjective_right_of_openCover_map _ _
     ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
     ((((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).inter
       (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
-    hcov₀ g₀ torusBase hg₀ (ιV₀ p)
+    hcov₀ g₀ DehnFilling.torusBase hg₀ (ιV₀ p)
   have hinner₀ : Function.Surjective (FundamentalGroup.map
       ((subsetToAmbient _).comp ιV₀) p) :=
     DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hιV₀.2 hsurj₀
@@ -294,15 +294,15 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       B.seamCollar_subset_rightRegion (Ne.symm h12) (G.seamTorus_mem_seamCollar _ t)⟩,
       ((G.seamTorus (B.seam m₁)).continuous.subtype_mk _).subtype_mk _⟩
   have hg₁ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₁) torusBase) := by
+      ((interToLeft _ _).comp g₁) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₁ = B.leafSeamIn m₁ hL₁R₂ :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_leafSeamIn m₁ hL₁R₂ torusBase
+    exact B.surjective_map_leafSeamIn m₁ hL₁R₂ DehnFilling.torusBase
   have hsurj₁ := surjective_right_of_openCover_map _ _
     ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
     (((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
-    hcov₁ g₁ torusBase hg₁ (ιV₁ p)
+    hcov₁ g₁ DehnFilling.torusBase hg₁ (ιV₁ p)
   let ιV₂ : C(G.components.piece (B.piece none), G.rightRegion (B.seam m₂)) :=
     (subsetToAmbient _).comp ιV₁
   have hιV₂ : Function.Surjective (FundamentalGroup.map ιV₂ p) :=
@@ -313,13 +313,13 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
   let g₂ := G.seamTorusIn (B.seam m₂) _
     (G.leftRegion_inter_rightRegion (B.seam m₂) (B.isSeparating_seam m₂)).ge
   have hg₂ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₂) torusBase) := by
+      ((interToLeft _ _).comp g₂) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₂ = G.seamTorusToLeft (B.seam m₂) :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_seamTorusToLeft m₂ torusBase
+    exact B.surjective_map_seamTorusToLeft m₂ DehnFilling.torusBase
   have hsurj₂ := surjective_right_of_openCover_map _ _ (G.isOpen_leftRegion _)
-    (G.isOpen_rightRegion _) (G.leftRegion_union_rightRegion _) g₂ torusBase hg₂ (ιV₂ p)
+    (G.isOpen_rightRegion _) (G.leftRegion_union_rightRegion _) g₂ DehnFilling.torusBase hg₂ (ιV₂ p)
   have hfinal := DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hιV₂ hsurj₂
   have heq : (subsetToAmbient _).comp ιV₂ = B.productToCarrier :=
     ContinuousMap.ext fun q => rfl
@@ -336,5 +336,5 @@ theorem surjective_productToCarrier_of_closed_three_cones (hclosed : d.ports = 0
     omega
   exact B.surjective_productToCarrier_of_fillingCount_eq_three hf p
 
-end SeifertBlock
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock

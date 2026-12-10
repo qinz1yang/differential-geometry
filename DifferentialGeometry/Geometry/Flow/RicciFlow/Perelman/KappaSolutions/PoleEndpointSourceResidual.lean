@@ -33,11 +33,11 @@ section PoleEndpointDensityGlobalIntegrability
 section
 
 open Filter Set Manifold MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates (scalarOnE)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Coordinates.Fields (scalarOnE)
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -46,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -55,7 +55,7 @@ noncomputable section
 open Filter Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -72,11 +72,11 @@ private theorem tsupport_time_spatial_residual_slice_subset
   intro x hx
   exact ⟨(t, x), by
     by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
+    exact hx (Analysis.Integration.Measure.Chart.time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Geometry.Operator MeasureTheory
 
@@ -92,16 +92,15 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-end DifferentialGeometry.Integral.Measure
-namespace DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set TopologicalSpace MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -112,11 +111,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -124,12 +123,12 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted
+  Compactness.Foundations.PointedFlowData.smooth Compactness.Foundations.PointedFlowData.sigmaCompact Compactness.Foundations.PointedFlowData.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -139,12 +138,12 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 namespace HalfLineMetricConvergenceData
 
-private theorem integrable_density_residual_of_chart_support
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_density_residual_of_chart_support
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -173,9 +172,9 @@ private theorem integrable_density_residual_of_chart_support
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) := by
   let C : Set P.M := Prod.snd '' tsupport ψ
   have hC : IsCompact C := hψc.image continuous_snd
@@ -191,7 +190,7 @@ private theorem integrable_density_residual_of_chart_support
     (Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))
   let f : ℝ × P.M → ℝ := fun z => ell (z.2, z.1)
   let v : ℝ × E → ℝ := fun z =>
-    Integral.DivergenceTheorem.chartPullZero (I := I) x (fun y => ψ (z.1, y)) z.2
+    Operator.DirectionalDerivative.chartPullZero (I := I) x (fun y => ψ (z.1, y)) z.2
   let raw : ℝ × E → ℝ := fun z => ψ (z.1, (extChartAt I x).symm z.2)
   let B := fun z : ℝ × E => chartGradientBilin (g z.1) x ((extChartAt I x).symm z.2)
   let d := fun z : ℝ × E =>
@@ -203,11 +202,11 @@ private theorem integrable_density_residual_of_chart_support
   let μ : Measure ℝ := volume.restrict (Ioo a' c')
   let ν : Measure E := (modelHaar (E := E)).restrict W
   have hvCompact : HasCompactSupport v :=
-    Integral.DivergenceTheorem.hasCompactSupport_chartPullZero_prod x hψc hψsource
+    Coordinates.Calculus.hasCompactSupport_chartPullZero_prod x hψc hψsource
   have hvSupport : tsupport v ⊆ Ioo a' c' ×ˢ W := by
     intro z hz
     obtain ⟨z', hz', rfl⟩ :=
-      Integral.DivergenceTheorem.tsupport_chartPullZero_prod_subset_image x hψc hψsource hz
+      Coordinates.Calculus.tsupport_chartPullZero_prod_subset_image x hψc hψsource hz
     exact ⟨(hψsupp hz').1, hCW ⟨z'.2, ⟨z', hz', rfl⟩, rfl⟩⟩
   let Ω : Set (ℝ × E) := Ioo a c ×ˢ (extChartAt I x).target
   have hΩ : IsOpen Ω := isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) x)
@@ -217,8 +216,8 @@ private theorem integrable_density_residual_of_chart_support
     refine ⟨K, V ∩ Ω, inter_mem hV self_mem_nhdsWithin, ?_⟩
     intro z₁ hz₁ z₂ hz₂
     dsimp only [v]
-    rw [Integral.DivergenceTheorem.chartPullZero_mem x _ hz₁.2.2,
-      Integral.DivergenceTheorem.chartPullZero_mem x _ hz₂.2.2]
+    rw [DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz₁.2.2,
+      DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz₂.2.2]
     exact hLip hz₁.1 hz₂.1
   have hvAmbient : tsupport v ⊆ Ω := by
     intro z hz
@@ -235,24 +234,24 @@ private theorem integrable_density_residual_of_chart_support
     fun y _ t ht => hconv y t ht
   have hlimitLip : LocallyLipschitzOn (Ioo a' c' ×ˢ W)
       (fun z : ℝ × E => f (z.1, (extChartAt I x).symm z.2)) :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconvJ x hWt hWJ).mono
         (fun _ hz => ⟨⟨(haa.trans hz.1.1).le, (hz.1.2.trans hcc).le⟩, hz.2⟩)
-  have hvInt := integrable_poleEndpoint_redDensity_limit_chart_residual
+  have hvInt := Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_poleEndpoint_redDensity_limit_chart_residual
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
     kappa hF p hJ ha hbase rho hrho ell hconvJ x hW hWt hWJ haa hcc v
     hvLip.locallyLipschitzOn hvCompact hvSupport
   have htime (y : E) (hy : y ∈ W) :
       (fun t => v (t, y)) = fun t => raw (t, y) := by
     funext t
-    exact Integral.DivergenceTheorem.chartPullZero_mem x _ (hWt hy)
+    exact DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ (hWt hy)
   have hspace (t : ℝ) (y : E) (hy : y ∈ W) :
       fderiv ℝ (fun z : E => v (t, z)) y =
         fderiv ℝ (fun z : E => raw (t, z)) y := by
     have hEq : (fun z : E => v (t, z)) =ᶠ[𝓝 y] fun z : E => raw (t, z) := by
       filter_upwards [(isOpen_extChartAt_target (I := I) x).mem_nhds (hWt hy)] with z hz
-      exact Integral.DivergenceTheorem.chartPullZero_mem x _ hz
+      exact DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz
     exact hEq.fderiv_eq
   have hEq : (fun z : ℝ × E => chartDensity (g z.1) x ((extChartAt I x).symm z.2) *
       u (z.1, (extChartAt I x).symm z.2) *
@@ -273,7 +272,7 @@ private theorem integrable_density_residual_of_chart_support
     intro z hz
     exact hCW ⟨z.2, ⟨z, hz, rfl⟩, rfl⟩
   have htransport :=
-    Integral.Measure.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+    Analysis.Integration.Measure.Chart.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
       (μ := volume) g x u f ψ isOpen_Ioo hW hWt hψc hψsource hψW
       hlimitLip hrawLip hslice
   let intrinsic := fun (t : ℝ) (y : P.M) => u (t, y) *
@@ -282,28 +281,28 @@ private theorem integrable_density_residual_of_chart_support
         (gradientFun (g t) (fun z => ψ (t, z)) y))
   have htransportOpen : ∀ᵐ t ∂μ,
       Integrable (intrinsic t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) ∧
-        (∫ y, intrinsic t y ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) ∧
+        (∫ y, intrinsic t y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
           ∫ y, Q (t, y) ∂ν :=
     (ae_restrict_iff' measurableSet_Ioo).mpr htransport
   have hspatial : ∀ᵐ t ∂μ, Integrable (intrinsic t)
-      (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) :=
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) :=
     htransportOpen.mono fun _ h => h.1
   have hintegral : (fun t => ∫ y, intrinsic t y
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =ᵐ[μ]
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =ᵐ[μ]
       (fun t => ∫ y, Q (t, y) ∂ν) := htransportOpen.mono fun _ h => h.2
   have houter : Integrable
       (fun t => ∫ y, intrinsic t y
-        ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) μ :=
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) μ :=
     hQIntOpen.integral_prod_left.congr hintegral.symm
   simpa only [μ, restrict_Ioo_eq_restrict_Ioc] using And.intro hspatial houter
 
-theorem integrable_poleEndpoint_redDensity_limit_residual
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_poleEndpoint_redDensity_limit_residual
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -330,9 +329,9 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) := by
   classical
   let : MeasurableSpace P.M := borel P.M
@@ -348,15 +347,15 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
     density (t, x) * deriv (fun r => v (r, x)) t +
       Aop (t, x) (mvfderiv I (fun y => v (t, y)) x)
   let μ : Measure ℝ := volume.restrict (Ioc a' c')
-  let ν := fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
-  let ρ := chartAtlasPOU I P.M
+  let ν := fun t => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+  let ρ := Analysis.Integration.Measure.Riemannian.chartAtlasPOU I P.M
   let K := Prod.snd '' tsupport ψ
   have hK : IsCompact K := hψc.image continuous_snd
   have hψK : ∀ t, Function.support (fun x => ψ (t, x)) ⊆ K := by
     intro t x hx
     exact ⟨(t, x), subset_tsupport ψ hx, rfl⟩
   have hρ : ρ.IsSubordinate (fun i : P.M => (chartAt H i).source) :=
-    chartAtlasPOU_isSubordinate I P.M
+    Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I P.M
   let v := fun (i : P.M) (z : ℝ × P.M) => ρ i z.2 * ψ z
   have hvc (i : P.M) : HasCompactSupport (v i) := hψc.mul_left
   have hvs (i : P.M) : tsupport (v i) ⊆ tsupport ψ := tsupport_mul_subset_right
@@ -367,11 +366,11 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
       (tsupport_mul_subset_left hz)
   have hv (i : P.M) : LocallyLipschitzOn (Ioo a c ×ˢ (extChartAt I i).target)
       (fun z : ℝ × E => v i (z.1, (extChartAt I i).symm z.2)) :=
-    Geometry.Riemannian.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
+    DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
   have hlocal (i : P.M) :
       (∀ᵐ t ∂μ, Integrable (L (v i) t) (ν t)) ∧
       Integrable (fun t => ∫ x, L (v i) t x ∂ν t) μ := by
-    have h := integrable_density_residual_of_chart_support
+    have h := Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_density_residual_of_chart_support
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
       kappa hF p ha hbase rho hrho ell hconv i haa hcc (v i) (hv i) (hvc i)
       ((hvs i).trans hψsupp) (hvsource i)
@@ -403,12 +402,12 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
     smul_apply, ContinuousLinearMap.apply_apply, smul_eq_mul, mul_add] using
     And.intro hspatial houter
 
-theorem integrable_poleEndpoint_redDensity_limit_residual_of_contMDiff
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_poleEndpoint_redDensity_limit_residual_of_contMDiff
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -434,19 +433,19 @@ theorem integrable_poleEndpoint_redDensity_limit_residual_of_contMDiff
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) := by
-  exact integrable_poleEndpoint_redDensity_limit_residual
+  exact Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_poleEndpoint_redDensity_limit_residual
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co kappa hF p ha hbase
     rho hrho ell hconv haa hcc ψ
-    (fun x => Geometry.Riemannian.locallyLipschitzOn_chart_prod_of_contMDiff
+    (fun x => DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_chart_prod_of_contMDiff
       (S := Ioo a c) x hψ) hψc hψsupp
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 end
 
 end PoleEndpointDensityGlobalIntegrability
@@ -456,11 +455,11 @@ section PoleEndpointDensityGlobalLipschitz
 section
 
 open Filter Set Manifold MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates (scalarOnE)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Coordinates.Fields (scalarOnE)
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -469,7 +468,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance instMeasurableSpacePoleEndpointDensityGlobalLipschitz : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -478,24 +477,23 @@ noncomputable section
 open Filter Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set TopologicalSpace MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -506,13 +504,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -520,9 +518,9 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -534,14 +532,14 @@ attribute [local instance] covectorNormedAddCommGroup covectorNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
-private theorem integrable_and_integral_density_subsolution_of_chart_support
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_and_integral_density_subsolution_of_chart_support
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
@@ -588,11 +586,11 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) ∧
-    0 ≤ ∫ t, ∫ x, residual t x ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+    0 ≤ ∫ t, ∫ x, residual t x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
       ∂volume.restrict (Ioc a' c') := by
   let C : Set P.M := Prod.snd '' tsupport ψ
   have hC : IsCompact C := hψc.image continuous_snd
@@ -608,7 +606,7 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     (Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))
   let f : ℝ × P.M → ℝ := fun z => ell (z.2, z.1)
   let v : ℝ × E → ℝ := fun z =>
-    Integral.DivergenceTheorem.chartPullZero (I := I) x (fun y => ψ (z.1, y)) z.2
+    Operator.DirectionalDerivative.chartPullZero (I := I) x (fun y => ψ (z.1, y)) z.2
   let raw : ℝ × E → ℝ := fun z => ψ (z.1, (extChartAt I x).symm z.2)
   let B := fun z : ℝ × E => chartGradientBilin (g z.1) x ((extChartAt I x).symm z.2)
   let d := fun z : ℝ × E =>
@@ -620,18 +618,18 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
   let μ : Measure ℝ := volume.restrict (Ioo a' c')
   let ν : Measure E := (modelHaar (E := E)).restrict W
   have hvCompact : HasCompactSupport v :=
-    Integral.DivergenceTheorem.hasCompactSupport_chartPullZero_prod x hψc hψsource
+    Coordinates.Calculus.hasCompactSupport_chartPullZero_prod x hψc hψsource
   have hvSupport : tsupport v ⊆ Ioo a' c' ×ˢ W := by
     intro z hz
     obtain ⟨z', hz', rfl⟩ :=
-      Integral.DivergenceTheorem.tsupport_chartPullZero_prod_subset_image x hψc hψsource hz
+      Coordinates.Calculus.tsupport_chartPullZero_prod_subset_image x hψc hψsource hz
     exact ⟨(hψsupp hz').1, hCW ⟨z'.2, ⟨z', hz', rfl⟩, rfl⟩⟩
   have hvNonneg : ∀ z, 0 ≤ v z := by
     intro z
     by_cases hz : z.2 ∈ (extChartAt I x).target
-    · simpa only [v, Integral.DivergenceTheorem.chartPullZero_mem x _ hz,
-        Tensor.Coordinates.scalarOnE_def] using hψnonneg (z.1, (extChartAt I x).symm z.2)
-    · simp only [v, Integral.DivergenceTheorem.chartPullZero_nmem x _ hz, le_refl]
+    · simpa only [v, DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz,
+        Coordinates.Fields.scalarOnE_def] using hψnonneg (z.1, (extChartAt I x).symm z.2)
+    · simp only [v, DifferentialGeometry.Geometry.Operator.chartPullZero_nmem x _ hz, le_refl]
   let Ω : Set (ℝ × E) := Ioo a c ×ˢ (extChartAt I x).target
   have hΩ : IsOpen Ω := isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) x)
   have hvLocal : LocallyLipschitzOn Ω v := by
@@ -640,8 +638,8 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     refine ⟨K, V ∩ Ω, inter_mem hV self_mem_nhdsWithin, ?_⟩
     intro z₁ hz₁ z₂ hz₂
     dsimp only [v]
-    rw [Integral.DivergenceTheorem.chartPullZero_mem x _ hz₁.2.2,
-      Integral.DivergenceTheorem.chartPullZero_mem x _ hz₂.2.2]
+    rw [DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz₁.2.2,
+      DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz₂.2.2]
     exact hLip hz₁.1 hz₂.1
   have hvAmbient : tsupport v ⊆ Ω := by
     intro z hz
@@ -658,12 +656,12 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     fun y _ t ht => hconv y t ht
   have hlimitLip : LocallyLipschitzOn (Ioo a' c' ×ˢ W)
       (fun z : ℝ × E => f (z.1, (extChartAt I x).symm z.2)) :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconvJ x hWt hWJ).mono
         (fun _ hz => ⟨⟨(haa.trans hz.1.1).le, (hz.1.2.trans hcc).le⟩, hz.2⟩)
   obtain ⟨hvInt, hvNonnegative⟩ :=
-    integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
       hcomplete hboundary kappa hF p hJ ha hbase rho hrho ell hconvJ
       x hW hWt hWJ (hlog W hW hWcompact hWclosure) haa hac hcc v
@@ -671,13 +669,13 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
   have htime (y : E) (hy : y ∈ W) :
       (fun t => v (t, y)) = fun t => raw (t, y) := by
     funext t
-    exact Integral.DivergenceTheorem.chartPullZero_mem x _ (hWt hy)
+    exact DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ (hWt hy)
   have hspace (t : ℝ) (y : E) (hy : y ∈ W) :
       fderiv ℝ (fun z : E => v (t, z)) y =
         fderiv ℝ (fun z : E => raw (t, z)) y := by
     have hEq : (fun z : E => v (t, z)) =ᶠ[𝓝 y] fun z : E => raw (t, z) := by
       filter_upwards [(isOpen_extChartAt_target (I := I) x).mem_nhds (hWt hy)] with z hz
-      exact Integral.DivergenceTheorem.chartPullZero_mem x _ hz
+      exact DifferentialGeometry.Geometry.Operator.chartPullZero_mem x _ hz
     exact hEq.fderiv_eq
   have hEq : (fun z : ℝ × E => chartDensity (g z.1) x ((extChartAt I x).symm z.2) *
       u (z.1, (extChartAt I x).symm z.2) *
@@ -703,7 +701,7 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     intro z hz
     exact hCW ⟨z.2, ⟨z, hz, rfl⟩, rfl⟩
   have htransport :=
-    Integral.Measure.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+    Analysis.Integration.Measure.Chart.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
       (μ := volume) g x u f ψ isOpen_Ioo hW hWt hψc hψsource hψW
       hlimitLip hrawLip hslice
   let intrinsic := fun (t : ℝ) (y : P.M) => u (t, y) *
@@ -712,24 +710,24 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
         (gradientFun (g t) (fun z => ψ (t, z)) y))
   have htransportOpen : ∀ᵐ t ∂μ,
       Integrable (intrinsic t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) ∧
-        (∫ y, intrinsic t y ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) ∧
+        (∫ y, intrinsic t y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
           ∫ y, Q (t, y) ∂ν :=
     (ae_restrict_iff' measurableSet_Ioo).mpr htransport
   have hout := DifferentialGeometry.Analysis.Integration.Measure.integrable_and_integral_nonneg_of_ae_spatial_integral_eq
     (mX := borel P.M)
-    μ ν (fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+    μ ν (fun t => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
     Q intrinsic hQIntOpen hQNonnegativeOpen htransportOpen
   simpa only [μ, restrict_Ioo_eq_restrict_Ioc] using hout
 
-theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
@@ -774,11 +772,11 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) ∧
-    0 ≤ ∫ t, ∫ x, residual t x ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+    0 ≤ ∫ t, ∫ x, residual t x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
       ∂volume.restrict (Ioc a' c') := by
   classical
   let g := fun t : ℝ => co.gInf (1 - t)
@@ -793,15 +791,15 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
     density (t, x) * deriv (fun r => v (r, x)) t +
       Aop (t, x) (mvfderiv I (fun y => v (t, y)) x)
   let μ : Measure ℝ := volume.restrict (Ioc a' c')
-  let ν := fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
-  let ρ := chartAtlasPOU I P.M
+  let ν := fun t => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+  let ρ := Analysis.Integration.Measure.Riemannian.chartAtlasPOU I P.M
   let K := Prod.snd '' tsupport ψ
   have hK : IsCompact K := hψc.image continuous_snd
   have hψK : ∀ t, Function.support (fun x => ψ (t, x)) ⊆ K := by
     intro t x hx
     exact ⟨(t, x), subset_tsupport ψ hx, rfl⟩
   have hρ : ρ.IsSubordinate (fun i : P.M => (chartAt H i).source) :=
-    chartAtlasPOU_isSubordinate I P.M
+    Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I P.M
   let v := fun (i : P.M) (z : ℝ × P.M) => ρ i z.2 * ψ z
   have hvc (i : P.M) : HasCompactSupport (v i) := hψc.mul_left
   have hvs (i : P.M) : tsupport (v i) ⊆ tsupport ψ := tsupport_mul_subset_right
@@ -812,14 +810,14 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
       (tsupport_mul_subset_left hz)
   have hv (i : P.M) : LocallyLipschitzOn (Ioo a c ×ˢ (extChartAt I i).target)
       (fun z : ℝ × E => v i (z.1, (extChartAt I i).symm z.2)) :=
-    Geometry.Riemannian.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
+    DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
   have hvnonneg (i : P.M) (z : ℝ × P.M) : 0 ≤ v i z :=
     mul_nonneg (ρ.nonneg i z.2) (hψnonneg z)
   have hlocal (i : P.M) :
       (∀ᵐ t ∂μ, Integrable (L (v i) t) (ν t)) ∧
       Integrable (fun t => ∫ x, L (v i) t x ∂ν t) μ ∧
       0 ≤ ∫ t, ∫ x, L (v i) t x ∂ν t ∂μ := by
-    have h := integrable_and_integral_density_subsolution_of_chart_support
+    have h := Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_and_integral_density_subsolution_of_chart_support
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
       hcomplete hboundary kappa hF p ha hbase rho hrho ell hconv i (hlog i)
       haa hac hcc (v i) (hv i) (hvc i) ((hvs i).trans hψsupp) (hvnonneg i)
@@ -849,7 +847,7 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
     filter_upwards [hCi i] with t ht
     have hm := (integrable_chartLocalMeasure_iff (g t) i (f := L (v i) t)).mpr
       (by simpa only [smul_eq_mul, C] using ht)
-    exact integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
+    exact Analysis.Integration.Measure.integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
       (g t) i (hLm i t) (hLs i t) hm.aestronglyMeasurable
   have hCfinite : ∀ᵐ t ∂μ, ∀ i ∈ ρ.toPartitionOfUnity.fintsupportOn K hK,
       Integrable (C i t) ((modelHaar (E := E)).restrict (extChartAt I i).target) := by
@@ -867,14 +865,14 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
     smul_apply, ContinuousLinearMap.apply_apply, smul_eq_mul, mul_add] using hout
 
 theorem
-    integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality_of_contMDiff
+    _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality_of_contMDiff
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
@@ -918,21 +916,21 @@ theorem
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
       Integrable (residual t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
     Integrable (fun t => ∫ x, residual t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
       (volume.restrict (Ioc a' c')) ∧
-    0 ≤ ∫ t, ∫ x, residual t x ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+    0 ≤ ∫ t, ∫ x, residual t x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
       ∂volume.restrict (Ioc a' c') := by
-  exact integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality
+  exact Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p ha hbase rho hrho ell hconv hlog haa hac hcc ψ
-    (fun x => Geometry.Riemannian.locallyLipschitzOn_chart_prod_of_contMDiff
+    (fun x => DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_chart_prod_of_contMDiff
       (S := Ioo a c) x hψ) hψc hψsupp hψnonneg
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 end
 
 end PoleEndpointDensityGlobalLipschitz
@@ -941,7 +939,7 @@ section PoleEndpointResidualVanishing
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Set Function _root_.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -959,13 +957,13 @@ private theorem radial_test_data
     {a c a' c' : ℝ} {η : ℝ → ℝ}
     (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η)
     (hηsupp : tsupport η ⊆ Ioo a' c') :
-    let φ := fun z : ℝ × M => η z.1 * radialDistanceCutoff g p R z.2
+    let φ := fun z : ℝ × M => η z.1 * DifferentialGeometry.Geometry.Metric.Distance.radialDistanceCutoff g p R z.2
     (∀ α : M,
       LocallyLipschitzOn (Ioo a c ×ˢ (extChartAt I α).target)
         (fun z : ℝ × E => φ (z.1, (extChartAt I α).symm z.2))) ∧
     HasCompactSupport φ ∧
     tsupport φ ⊆ Ioo a' c' ×ˢ (univ : Set M) := by
-  exact radialCutoff_testFunction g hg p hR (a := a) (c := c) (a' := a') (c' := c')
+  exact DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.radialCutoff_testFunction g hg p hR (a := a) (c := c) (a' := a') (c' := c')
     hη hηc hηsupp
 
 private theorem signed_radial_test_data
@@ -979,13 +977,13 @@ private theorem signed_radial_test_data
     (hψc : HasCompactSupport ψ)
     (hψsupp : tsupport ψ ⊆ Ioo a' c' ×ˢ (univ : Set M)) :
     let φ := fun z : ℝ × M =>
-      d * (η z.1 * radialDistanceCutoff g p R z.2) + e * ψ z
+      d * (η z.1 * DifferentialGeometry.Geometry.Metric.Distance.radialDistanceCutoff g p R z.2) + e * ψ z
     (∀ α : M,
       LocallyLipschitzOn (Ioo a c ×ˢ (extChartAt I α).target)
         (fun z : ℝ × E => φ (z.1, (extChartAt I α).symm z.2))) ∧
     HasCompactSupport φ ∧
     tsupport φ ⊆ Ioo a' c' ×ˢ (univ : Set M) := by
-  let φ₀ := fun z : ℝ × M => η z.1 * radialDistanceCutoff g p R z.2
+  let φ₀ := fun z : ℝ × M => η z.1 * DifferentialGeometry.Geometry.Metric.Distance.radialDistanceCutoff g p R z.2
   obtain ⟨hφ₀LL, hφ₀c, hφ₀supp⟩ :=
     radial_test_data g hg p hR (a := a) (c := c) hη hηc hηsupp
   have hdc : HasCompactSupport (fun z => d * φ₀ z) := by
@@ -1040,13 +1038,13 @@ private theorem signed_radial_test_data
   · exact (tsupport_add (fun z => d * φ₀ z) (fun z => e * ψ z)).trans
       (union_subset hdsupp hesupp)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Metric.Distance
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1063,28 +1061,28 @@ private theorem radial_product_slice_differentiability
     (g : ℝ → SmoothRiemannianMetric I M) (qref : SmoothRiemannianMetric I M)
     (z : M) {r : ℝ} (hr : 0 < r) {η : ℝ → ℝ} (hη : ContDiff ℝ 1 η) :
     (∀ t x, DifferentiableAt ℝ (fun s => η s * radialDistanceCutoff qref z r x) t) ∧
-      (∀ t, ∀ᵐ x ∂riemannianVolumeMeasure (I := I) (M := M) (g t),
+      (∀ t, ∀ᵐ x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t),
         MDifferentiableAt I 𝓘(ℝ)
           (fun y => η t * radialDistanceCutoff qref z r y) x) := by
   refine ⟨fun t x => (hη.differentiable one_ne_zero t).mul_const _, ?_⟩
   intro t
-  have hχ : ∀ᵐ x ∂riemannianVolumeMeasure (I := I) (M := M) (g t),
+  have hχ : ∀ᵐ x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t),
       MDifferentiableAt I 𝓘(ℝ) (radialDistanceCutoff qref z r) x :=
-    ae_iff.mpr (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_nondiff_null
+    ae_iff.mpr (DifferentialGeometry.Analysis.Calculus.Rademacher.riemannianVolumeMeasure_nondiff_null
       (g t) (radialDistanceCutoff qref z r)
-      (fun α => locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm qref z α hr))
+      (fun α => RadialCutoff.locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm qref z α hr))
   filter_upwards [hχ] with x hx
   exact hx.const_smul (η t)
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -1095,15 +1093,15 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 local instance instMeasurableSpacePoleEndpointResidualVanishing2 : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 
 local instance instTopologicalSpacePoleEndpointResidualVanishing : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -1113,9 +1111,9 @@ private local instance : T2Space F.M := F.t2
 local instance instMeasurableSpacePoleEndpointResidualVanishing3 : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local instance instMeasurableSpacePoleEndpointResidualVanishing4 : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -1127,14 +1125,14 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace HalfLineMetricConvergenceData
 
-theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff_limit
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff_limit
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
@@ -1184,7 +1182,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
             (g t).inner x (gradientFun (g t) (fun y => ell (y, t)) x)
               (gradientFun (g t)
                 (fun y => η t * radialDistanceCutoff qref zref (radii i) y) x))
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t)) l (𝓝 0)) :
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) l (𝓝 0)) :
     let g := fun t : ℝ => co.gInf (1 - t)
     let density := fun z : ℝ × P.M => Real.exp (-ell (z.2, z.1) -
       (Module.finrank ℝ E : ℝ) / 2 * Real.log z.1 -
@@ -1194,12 +1192,12 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
         (g t).inner x (gradientFun (g t) (fun y => ell (y, t)) x)
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
-      Integrable (residual t) (riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+      Integrable (residual t) (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
       Integrable (fun t => ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
         (volume.restrict (Ioc a' c')) ∧
       (∫ t in Ioc a' c', ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
   classical
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let _ : T2Space (TangentBundle I P.M) := inferInstance
@@ -1210,7 +1208,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
   let X : (t : ℝ) → (x : P.M) → TangentSpace I x :=
     fun t x => gradientFun (g t) (fun y => ell (y, t)) x
   let μ : Measure ℝ := volume.restrict (Ioc a' c')
-  let ν := fun t => riemannianVolumeMeasure (I := I) (M := P.M) (g t)
+  let ν := fun t => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)
   let residual := fun (v : ℝ × P.M → ℝ) (t : ℝ) (x : P.M) => density (t, x) *
     (deriv (fun s => v (s, x)) t +
       (g t).inner x (X t x) (gradientFun (g t) (fun y => v (t, y)) x))
@@ -1234,7 +1232,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
     exact ae_of_all μ fun t => ae_of_all (ν t) fun x =>
       (hψ.comp (contMDiff_const.prodMk contMDiff_id)).mdifferentiableAt one_ne_zero
   have hpos : ∀ᶠ i in l, 0 < radii i := hradii.eventually (eventually_gt_atTop 0)
-  obtain ⟨C, _, hdom⟩ := exists_eventually_abs_le_mul_radialDistanceCutoff qref zref
+  obtain ⟨C, _, hdom⟩ := RadialCutoff.exists_eventually_abs_le_mul_radialDistanceCutoff qref zref
     hψ.continuous hψc hηnonneg hηone hradii
   have hscaledLimit : Tendsto (fun i => C * L (χ i)) l (𝓝 0) := by
     simpa only [mul_zero] using hcutoff.const_mul C
@@ -1257,9 +1255,9 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
         MDifferentiableAt I 𝓘(ℝ) (fun y => χ i (t, y)) x :=
       ae_of_all μ fun t => (radial_product_slice_differentiability g qref zref hi hη).2 t
     have hlinear (d e : ℝ) : L (d • χ i + e • ψ) = d * L (χ i) + e * L ψ := by
-      have hd := integrable_and_integral_integral_parabolic_test_residual_const_mul
+      have hd := Analysis.Parabolic.WeakEquation.integrable_and_integral_integral_parabolic_test_residual_const_mul
         μ ν g density X d hχint.1 hχint.2
-      have he := integrable_and_integral_integral_parabolic_test_residual_const_mul
+      have he := Analysis.Parabolic.WeakEquation.integrable_and_integral_integral_parabolic_test_residual_const_mul
         μ ν g density X e hψint.1 hψint.2
       have hdt : ∀ᵐ t ∂μ, ∀ᵐ x ∂ν t,
           DifferentiableAt ℝ (fun s => (d • χ i) (s, x)) t := by
@@ -1281,7 +1279,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
         filter_upwards [hψx] with t ht
         filter_upwards [ht] with x hx
         exact hx.const_smul e
-      have hadd := integrable_and_integral_integral_parabolic_test_residual_add
+      have hadd := Analysis.Parabolic.WeakEquation.integrable_and_integral_integral_parabolic_test_residual_add
         μ ν g density X hdt het hdx hex hd.1 he.1 hd.2.1 he.2.1
       exact hadd.2.2.trans (congrArg₂ (fun x y : ℝ => x + y) hd.2.2 he.2.2)
     have hnonneg (e : ℝ) (he : ∀ q, 0 ≤ C * χ i q + e * ψ q) :
@@ -1312,7 +1310,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -1322,13 +1320,13 @@ section PoleEndpointConstantMassResidual
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -1339,15 +1337,15 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 local instance instMeasurableSpacePoleEndpointConstantMassResidual : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 
 local instance instTopologicalSpacePoleEndpointConstantMassResidual : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -1357,9 +1355,9 @@ private local instance : T2Space F.M := F.t2
 local instance instMeasurableSpacePoleEndpointConstantMassResidual2 : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local instance instMeasurableSpacePoleEndpointConstantMassResidual3 : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -1371,14 +1369,14 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace HalfLineMetricConvergenceData
 
-theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ} (ha : 1 < a)
@@ -1407,14 +1405,14 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
           B z (d z) (fderiv ℝ (fun y => v (z.1, y)) z.2))
         ∂(volume : Measure ℝ).prod (modelHaar (E := E)))
     {a' c' : ℝ} (haa : a < a') (hac : a' ≤ c') (hcc : c' < c)
-    (hcompleteOn : ∀ t ∈ Icc a' c', MetricComplete (I := I)
-      ({ P with metric := co.gInf (1 - t) } : PointedRiemannianManifold (I := I)))
+    (hcompleteOn : ∀ t ∈ Icc a' c', Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ P with metric := co.gInf (1 - t) } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)))
     (m : ℝ)
     (hmass : ∀ᵐ s : Ioo a' c', (∫ y,
       Real.exp (-ellC (y, (⟨(s : ℝ), (ha.le.trans haa.le).trans s.property.1.le⟩ : Ici (1 : ℝ))) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (s : ℝ) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
-      ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) = m)
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) = m)
     (ψ : ℝ × P.M → ℝ)
     (hψ : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, ℝ) 1 ψ)
     (hψc : HasCompactSupport ψ)
@@ -1428,12 +1426,12 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
         (g t).inner x (gradientFun (g t) (fun y => ell (y, t)) x)
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
-      Integrable (residual t) (riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+      Integrable (residual t) (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
       Integrable (fun t => ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
         (volume.restrict (Ioc a' c')) ∧
       (∫ t in Ioc a' c', ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
   have ha' : 1 ≤ a' := ha.le.trans haa.le
   have hbaseSelected : ∀ᶠ k in atTop,
       redLength ((U).term (phi (co.φ k))).S 0 p (q (phi (co.φ k))) 1 ≤ A :=
@@ -1479,7 +1477,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -1489,13 +1487,13 @@ section PoleEndpointSourceResidual
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
@@ -1506,11 +1504,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -1522,9 +1520,9 @@ private local instance : T2Space F.M := F.t2
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -1536,14 +1534,14 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace HalfLineMetricConvergenceData
 
-theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_contMDiff
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_contMDiff
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (hb : b < 0) {kappa0 : ℝ}
@@ -1559,8 +1557,8 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
     (ell : P.M × ℝ → ℝ)
     (hagree : ∀ (y : P.M) (t : ℝ) (ht : 1 ≤ t), ell (y, t) = ellC (y, ⟨t, ht⟩))
     {a' c' : ℝ} (haa : a < a') (hac : a' ≤ c') (hcc : c' < c)
-    (hcompleteOn : ∀ t ∈ Icc a' c', MetricComplete (I := I)
-      ({ P with metric := co.gInf (1 - t) } : PointedRiemannianManifold (I := I)))
+    (hcompleteOn : ∀ t ∈ Icc a' c', Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ P with metric := co.gInf (1 - t) } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)))
     (ψ : ℝ × P.M → ℝ)
     (hψ : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, ℝ) 1 ψ)
     (hψc : HasCompactSupport ψ)
@@ -1574,12 +1572,12 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
         (g t).inner x (gradientFun (g t) (fun y => ell (y, t)) x)
           (gradientFun (g t) (fun y => ψ (t, y)) x))
     (∀ᵐ t ∂volume.restrict (Ioc a' c'),
-      Integrable (residual t) (riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
+      Integrable (residual t) (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))) ∧
       Integrable (fun t => ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
         (volume.restrict (Ioc a' c')) ∧
       (∫ t in Ioc a' c', ∫ x, residual t x
-        ∂riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) = 0 := by
   have ha' : 1 ≤ a' := ha.le.trans haa.le
   have hmono : AntitoneOn (intrinsicReducedVolume F.S b p) (Ioi 0) :=
     hAncient.reducedVolume_antitone_of_regular_base p
@@ -1589,7 +1587,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
       Real.exp (-ellC (y, (⟨(s : ℝ), ha'.trans s.property.1.le⟩ : Ici (1 : ℝ))) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (s : ℝ) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
-      ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) = m := by
+      ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) = m := by
     apply Eventually.of_forall
     intro s
     exact co.poleEndpoint_real_mass_of_asymptotic_source_limit
@@ -1625,7 +1623,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
         ∂(volume : Measure ℝ).prod (modelHaar (E := E)) := by
     intro x W hW hWc hWt v hv hvc hvs hvn
     have hv2 : ContDiff ℝ 2 v := hv.of_le (by decide)
-    have hp := integrable_and_integral_poleEndpoint_logarithmic_nonneg_of_isCompact_closure
+    have hp := Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_and_integral_poleEndpoint_logarithmic_nonneg_of_isCompact_closure
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
       hb hAncient kappa hF p ha hbaseSelected psi hpsi.tendsto_atTop ell hconvPointwise
       x hW hWc hWt v hv2 hvc hvs hvn
@@ -1637,7 +1635,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end
 

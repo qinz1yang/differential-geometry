@@ -16,12 +16,12 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
 noncomputable def cylinderAntipodalQuotientDiffeomorph :
-    CylinderAntipodalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real),
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real),
       (𝓡 2).prod 𝓘(Real, Real)⟯ RealProjectivePlane × Real where
   toEquiv := cylinderAntipodalQuotientHomeomorph.toEquiv
   contMDiff_toFun := by
-    apply cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
-      cylinderAntipodalQuotientMap_surjective
+    apply DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
     change ContMDiff ((𝓡 2).prod 𝓘(Real, Real))
       ((𝓡 2).prod 𝓘(Real, Real)) ∞
       (fun x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real =>
@@ -40,35 +40,35 @@ noncomputable def cylinderAntipodalQuotientDiffeomorph :
       hlocal.contMDiffAt_localInverse.comp
         (f := fun z : RealProjectivePlane × Real => z.1)
         (realProjectivePlaneQuotientMap x, s) contMDiffAt_fst
-    have hsmooth := cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff.contMDiffAt.comp
+    have hsmooth := DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff.contMDiffAt.comp
       (realProjectivePlaneQuotientMap x, s) (hinv.prodMk contMDiffAt_snd)
     apply hsmooth.congr_of_eventuallyEq
     have hevent := hlocal.localInverse_eventuallyEq_right.comp_tendsto
       (continuous_fst.tendsto (realProjectivePlaneQuotientMap x, s))
     filter_upwards [hevent] with z hz
     change cylinderAntipodalQuotientHomeomorph.symm z =
-      cylinderAntipodalQuotientMap (hlocal.localInverse z.1, z.2)
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (hlocal.localInverse z.1, z.2)
     apply cylinderAntipodalQuotientHomeomorph.injective
     rw [Homeomorph.apply_symm_apply, cylinderAntipodalQuotientHomeomorph_apply]
     exact Prod.ext hz.symm rfl
 
 @[simp] theorem cylinderAntipodalQuotientDiffeomorph_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    cylinderAntipodalQuotientDiffeomorph (cylinderAntipodalQuotientMap x) =
+    cylinderAntipodalQuotientDiffeomorph (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap x) =
       (realProjectivePlaneQuotientMap x.1, x.2) := rfl
 
 @[simp] theorem cylinderAntipodalQuotientDiffeomorph_symm_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real) :
     cylinderAntipodalQuotientDiffeomorph.symm (realProjectivePlaneQuotientMap x, s) =
-      cylinderAntipodalQuotientMap (x, s) := rfl
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap (x, s) := rfl
 
 noncomputable def cylinderDiagonalQuotientDiffeomorph :
-    CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), 𝓡 3⟯
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), 𝓡 3⟯
       PuncturedRealProjectiveThreeSpace where
   toEquiv := cylinderDiagonalQuotientHomeomorph.toEquiv
   contMDiff_toFun := by
-    apply cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
-      cylinderDiagonalQuotientMap_surjective
+    apply DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
     apply (ContMDiff.subtypeVal_comp_iff
       (⟨{q : RealProjectiveThreeSpace | q ≠ realProjectiveThreeSpacePuncture},
         isOpen_compl_singleton⟩ : TopologicalSpace.Opens RealProjectiveThreeSpace) _).mp
@@ -107,7 +107,7 @@ noncomputable def cylinderDiagonalQuotientDiffeomorph :
         (realProjectiveSpaceQuotientMap z) at hl
       rw [hz] at hl
       exact hl.comp y hv
-    have hsmooth := cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.contMDiffAt.comp y
+    have hsmooth := DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.contMDiffAt.comp y
       (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture.symm.contMDiff
         |>.contMDiffAt.comp y hi)
     apply hsmooth.congr_of_eventuallyEq
@@ -118,7 +118,7 @@ noncomputable def cylinderDiagonalQuotientDiffeomorph :
     have hevent' := hevent.comp_tendsto (continuous_subtype_val.tendsto y)
     filter_upwards [hevent'] with q hq
     change cylinderDiagonalQuotientHomeomorph.symm q =
-      cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
         (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture.symm
           (hlocal.localInverse q.1))
     rw [← cylinderDiagonalQuotientHomeomorph_symm_apply]
@@ -127,7 +127,7 @@ noncomputable def cylinderDiagonalQuotientDiffeomorph :
 
 @[simp] theorem cylinderDiagonalQuotientDiffeomorph_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-    cylinderDiagonalQuotientDiffeomorph (cylinderDiagonalQuotientMap x) =
+    cylinderDiagonalQuotientDiffeomorph (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x) =
       ⟨realProjectiveSpaceQuotientMap
           (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture x).1,
         (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture x).2⟩ := rfl
@@ -136,7 +136,7 @@ noncomputable def cylinderDiagonalQuotientDiffeomorph :
     (z : threeSphereAwayFromRealProjectivePuncture) :
     cylinderDiagonalQuotientDiffeomorph.symm
         ⟨realProjectiveSpaceQuotientMap z.1, z.2⟩ =
-      cylinderDiagonalQuotientMap
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
         (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture.symm z) :=
   cylinderDiagonalQuotientHomeomorph_symm_apply z
 
@@ -173,8 +173,8 @@ private theorem roundProjectiveQuotientMap_inner
     (localPullMetric_roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))
   exact hround
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem sphereRealProduct_inner
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace Real (Fin 2)) M]
     [T2Space M]
@@ -184,8 +184,8 @@ private theorem sphereRealProduct_inner
     (g.prod h).inner x v w = g.inner x.1 v.1 w.1 + h.inner x.2 v.2 w.2 := by
   exact SmoothRiemannianMetric.prod_inner g h x v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem cylinderProjectiveQuotientMap_inner
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
@@ -221,17 +221,17 @@ private theorem cylinderProjectiveQuotientMap_inner
   norm_num
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem cylinderAntipodalQuotientDiffeomorph_pullbackMetric :
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((scaleMetric 2 (by norm_num)
         (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))).prod
         (euclideanMetric (E := Real))) cylinderAntipodalQuotientDiffeomorph =
       cylinderAntipodalQuotientMetric := by
-  apply localPullMetric_injective_of_surjective cylinderAntipodalQuotientMap
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph
-    cylinderAntipodalQuotientMap_surjective
+  apply localPullMetric_injective_of_surjective DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective
   rw [localPullMetric_cylinderAntipodalQuotientMetric]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -239,15 +239,15 @@ theorem cylinderAntipodalQuotientDiffeomorph_pullbackMetric :
       mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
         (Prod.map realProjectivePlaneQuotientMap id) x =
       (mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderAntipodalQuotientDiffeomorph (cylinderAntipodalQuotientMap x)).comp
+        cylinderAntipodalQuotientDiffeomorph (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap x)).comp
         (mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-          cylinderAntipodalQuotientMap x) :=
+          DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap x) :=
     mfderiv_comp x
       (cylinderAntipodalQuotientDiffeomorph.contMDiff.mdifferentiableAt (by simp))
-      (cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff.mdifferentiableAt (by simp))
+      (DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph.contMDiff.mdifferentiableAt (by simp))
   have hv := DFunLike.congr_fun hchain v
   have hw := DFunLike.congr_fun hchain w
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   have h := cylinderProjectiveQuotientMap_inner x v w
   rw [hv, hw] at h
   exact h
@@ -263,10 +263,10 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 theorem exists_diffeomorph_puncturedRealProjectiveThreeSpace :
-    ∃ e : CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), 𝓡 3⟯
+    ∃ e : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), 𝓡 3⟯
         PuncturedRealProjectiveThreeSpace,
       ∀ p : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real,
-        e (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.proj p) =
+        e (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj p) =
           ⟨realProjectiveSpaceQuotientMap
             (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture p).1,
             (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture p).2⟩ := by

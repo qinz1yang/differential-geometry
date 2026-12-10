@@ -10,7 +10,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -80,4 +80,4 @@ lemma scalarOnE_contDiffWithinAt
       (extChartAt I x₀).target y :=
   scalarOnE_contDiffOn (I := I) x₀ hf y hy
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Fields

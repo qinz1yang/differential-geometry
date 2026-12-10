@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

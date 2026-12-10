@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Metric.Cusp
+namespace DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -253,4 +253,4 @@ theorem ball_subset_height_gt
   change p.2.val 0 - r < q.2.val 0
   linarith [habs.1]
 
-end DifferentialGeometry.Geometry.Metric.Cusp
+end DifferentialGeometry.Geometry.Metric.WarpedProduct

@@ -14,7 +14,7 @@ universe u uE uH
 
 section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
 
 open scoped Manifold ContDiff ENNReal
 
@@ -22,16 +22,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-open Bundle in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PartialDiffeomorphMetricApproximation.mapsTo_riemannianBallOf
-    {P Q : PointedRiemannianManifold.{u, uE, uH} I}
+open _root_.Bundle in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem mapsTo_riemannianBallOf
+    {P Q : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} I}
     {Φ : PartialDiffeomorph I I P.M Q.M ∞} {r r₂ R ε : ℝ} {p : ℕ}
     (D : PartialDiffeomorphMetricApproximation
       (riemannianClosedBallOf P.metric P.basepoint r₂) ε p Φ P.metric Q.metric)
@@ -52,12 +52,12 @@ theorem PartialDiffeomorphMetricApproximation.mapsTo_riemannianBallOf
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (P.metric.inner x v v)) := by
     intro x v
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm P.metric x v
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm P.metric x v
   have hQnorm : ∀ (x : Q.M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Q.metric.inner x v v)) := by
     intro x v
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm Q.metric x v
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm Q.metric x v
   have hclosed : Metric.closedEBall P.basepoint (ENNReal.ofReal r₂) =
       riemannianClosedBallOf P.metric P.basepoint r₂ := by
     ext x
@@ -83,6 +83,6 @@ theorem PartialDiffeomorphMetricApproximation.mapsTo_riemannianBallOf
   have hRpos : 0 < R := (mul_nonneg (Real.sqrt_nonneg _) hr.le).trans_lt hR
   exact hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hR)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
 
 end

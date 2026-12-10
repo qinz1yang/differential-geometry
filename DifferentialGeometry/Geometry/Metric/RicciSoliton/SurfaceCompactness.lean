@@ -46,7 +46,7 @@ theorem normalizedGradientRicciSoliton_compactSpace_of_finrank_eq_two_of_not_isG
     rcases (mul_pos_iff.mp hx) with hpos | hneg
     · exact hpos.1
     · exact False.elim (not_lt_of_ge (Real.exp_pos (f x)).le hneg.2)
-  have hRic : Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+  have hRic : Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (((Module.finrank Real E : Real) - 1) * (c / 2)) := by
     intro x v
     rw [hdim]
@@ -62,7 +62,7 @@ theorem normalizedGradientRicciSoliton_compactSpace_of_finrank_eq_two_of_not_isG
         simp
       · exact (g.pos x v hv).le
     exact mul_le_mul_of_nonneg_right hcoef hinner
-  exact Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric
+  exact Comparison.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric
     (I := I) g h.1 (by omega) (by positivity) hRic
 
 theorem gradientRicciSoliton_compactSpace_of_finrank_eq_two_of_not_isGaussian

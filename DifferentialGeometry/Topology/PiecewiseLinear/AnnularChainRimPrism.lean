@@ -76,7 +76,7 @@ theorem exists_prism_rim_retraction
   let d : C(↥(D \ (R ∪ {P})), U) :=
     ⟨fun x => ⟨⟨x.val, hDQ x.property.1⟩, hDU x⟩,
       (continuous_subtype_val.subtype_mk _).subtype_mk _⟩
-  obtain ⟨s₀, hs₀⟩ := exists_open_simplex_radial_section
+  obtain ⟨s₀, hs₀⟩ := DifferentialGeometry.Topology.Simplex.exists_open_simplex_radial_section
   let f : R → X := fun x => (e (((s₀ (eB.symm x)).val.val), t₀) : X)
   have hfD (x : R) : f x ∈ D \ (R ∪ {P}) := by
     constructor

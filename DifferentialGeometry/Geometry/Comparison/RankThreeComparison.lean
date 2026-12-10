@@ -14,7 +14,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_rank_three_pairedAngleComparison_near_of_dimH_gt_two
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -62,7 +62,7 @@ theorem exists_local_paired_angle_anchors
   exact ⟨q, hq, a, b, hp, hp.injective_anchors hquality,
     hp.not_mem_anchors (by simp) hquality⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -71,7 +71,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_greatest_euclidean_tangent_rank_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
@@ -118,6 +118,6 @@ theorem exists_greatest_euclidean_tangent_rank_of_local_comparison_and_dimH
   · rintro k ⟨p, f, hf, _⟩
     exact hbound p k f hf
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

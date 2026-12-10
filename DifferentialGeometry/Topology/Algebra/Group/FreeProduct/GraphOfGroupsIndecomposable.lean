@@ -17,7 +17,7 @@ noncomputable section
 
 universe u v w
 
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 open GraphCoveringTheory.Kurosh Monoid.CoprodI
 
@@ -432,4 +432,4 @@ theorem IsIndecomposableGraphOfGroups.vertex_of_center (G : Type u) [Group G] (z
     IsIndecomposableGraphOfGroups G :=
   .vertex G (freelyIndecomposable_of_center_nontrivial G z hz hcen) hc
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

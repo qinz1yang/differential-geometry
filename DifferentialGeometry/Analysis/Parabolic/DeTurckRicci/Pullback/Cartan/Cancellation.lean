@@ -13,15 +13,14 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace Pullback
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan
+
+
 
 open Bundle
 open scoped Manifold _root_.Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -148,23 +147,23 @@ theorem deTurck_pullback_cartan_cancellation
     (A' B' Lpush : ℝ)
     (h_A_value : A' = -(g_DT t).inner (Φ_fam t x)
       ((leviCivitaConnection (I := I) (g_DT t))
-        (deTurckVF (I := I) (g_DT t) g_bg :
+        (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg :
             ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x v))
       (mfderiv I I (Φ_fam t : M → M) x w))
     (h_B_value : B' = -(g_DT t).inner (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
       ((leviCivitaConnection (I := I) (g_DT t))
-        (deTurckVF (I := I) (g_DT t) g_bg :
+        (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg :
             ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x w)))
     (h_sum : Lpush = A' + B') :
     Lpush = -lieDerivMetric (I := I) (g_DT t)
-      (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
       (mfderiv I I (Φ_fam t : M → M) x w) :=
   cartan_cancellation_value_identity (I := I) (g_DT t)
-    (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+    (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
     (mfderiv I I (Φ_fam t : M → M) x v)
     (mfderiv I I (Φ_fam t : M → M) x w)
     A' B' Lpush h_A_value h_B_value h_sum
@@ -184,29 +183,29 @@ theorem pullbackMetric_hasDerivWithinAt_ricciFlow_interior
               (mfderiv I I (Φ_fam t : M → M) x v)
               (mfderiv I I (Φ_fam t : M → M) x w)
             + lieDerivMetric (I := I) (g_DT t)
-                (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
                 (mfderiv I I (Φ_fam t : M → M) x v)
                 (mfderiv I I (Φ_fam t : M → M) x w))
           + (- lieDerivMetric (I := I) (g_DT t)
-                (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
                 (mfderiv I I (Φ_fam t : M → M) x v)
                 (mfderiv I I (Φ_fam t : M → M) x w))) (Set.Ici 0) t) :
     ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
         ((-2) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
-          (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
   intro t ht x v w
   set L : ℝ := lieDerivMetric (I := I) (g_DT t)
-      (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
       (mfderiv I I (Φ_fam t : M → M) x w) with hL_def
   set R_DT : ℝ := DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_DT t) (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
       (mfderiv I I (Φ_fam t : M → M) x w) with hR_DT_def
   set R_fam : ℝ := DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
-      (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w with hR_fam_def
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w with hR_fam_def
   have h_cancel : (((-2 : ℝ) * R_DT + L) + (-L)) = (-2 : ℝ) * R_DT := by ring
   have h_ric_nat : R_DT = R_fam := by
     rw [hR_fam_def, hR_DT_def]
@@ -224,6 +223,6 @@ theorem pullbackMetric_hasDerivWithinAt_ricciFlow_interior
   exact Geometry.Metric.Pullback.pullbackMetric_inner_hasDerivWithinAt_of_eval (I := I)
     g_DT Φ_fam x v w h_eval'
 
-end Pullback
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan

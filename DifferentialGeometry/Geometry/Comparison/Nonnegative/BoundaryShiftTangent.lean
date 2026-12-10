@@ -15,12 +15,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -61,7 +60,7 @@ private theorem shiftT_isParallelPerpUnitField_mono
 
 private theorem shiftT_no_escape
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {p : M} (hp : p ∈ maxSliceLocus I C) {v : TangentSpace I p}
     (hv : v ∈ sliceTangent I (maxSliceLocus I C) p) {T : ℝ} (hT : 0 ≤ T)
     (hstay : ∀ s ∈ Icc (0 : ℝ) T,
@@ -76,7 +75,7 @@ private theorem shiftT_no_escape
 
 private theorem shiftT_mem_of_before_after
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {q : M} {v : TangentSpace I q}
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {q : M} {v : TangentSpace I q}
     {s₀ : ℝ} (hs₀ : 0 < s₀)
     (hbefore : ∀ s : ℝ, 0 ≤ s → s < s₀ →
       intrinsicGeodesic (I := I) g hEnorm q v s ∈ maxSliceLocus I C)
@@ -112,7 +111,7 @@ private theorem shiftT_mem_of_before_after
 
 theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hBne : (relBoundary I C).Nonempty)
     (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C))
     (hrauch : HasParallelShiftBound (I := I) g hEnorm)
@@ -120,7 +119,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C (relBoundary I C) := by
   have hBclosed : IsClosed (relBoundary I C) :=
     isClosed_relBoundary (I := I) hEnorm hC hCclosed
-  have hproper : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  have hproper : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   intro x hx
   have hxN : x ∈ maxSliceLocus I C := by rwa [← sdiff_relBoundary (I := I) (C := C)]
   have hlx : 0 < Metric.infDist x (relBoundary I C) :=
@@ -219,7 +218,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
       linarith
     have hvlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u l)
         (h • ξ l) (h • ξ l)) = h := by
-      rw [sqrt_gInner_smul_self (I := I) g _ hh0, hξ.unit l hlIcc, Real.sqrt_one, mul_one]
+      rw [Exponential.sqrt_gInner_smul_self (I := I) g _ hh0, hξ.unit l hlIcc, Real.sqrt_one, mul_one]
     have hmem' : expMapIntrinsic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u l) (h • ξ l) ∈ maxSliceLocus I C := by
       rwa [parallelShift_apply] at hmem
@@ -435,13 +434,13 @@ theorem concaveOn_infDist_relBoundary_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hBne : (relBoundary I C).Nonempty)
     (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C))
     (hrauch : HasParallelShiftBound (I := I) g hEnorm)
     (hpar : HasSliceParallelTransport (I := I) g hEnorm C)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g γ (Icc a b))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C) :
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) (relBoundary I C)) :=
   concaveOn_infDist_boundary_tangent (I := I) g hEnorm hsec hC
@@ -455,12 +454,12 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hBne : (relBoundary I C).Nonempty)
     (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C))
     (hrauch : HasParallelShiftBound (I := I) g hEnorm)
     (hpar : HasSliceParallelTransport (I := I) g hEnorm C) (t : ℝ) :
-    IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
+    Soul.SoulConvexCore.IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
   isTotallyConvex_superlevel_infDist_tangent (I := I) g hEnorm hsec hC
     (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne sdiff_subset
     (sdiff_relBoundary (I := I) (C := C))
@@ -472,9 +471,9 @@ theorem shavingConcavity_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (hpar : ∀ C : Set M, IsTotallyConvex (I := I) g C → IsClosed C →
+    (hpar : ∀ C : Set M, Soul.SoulConvexCore.IsTotallyConvex (I := I) g C → IsClosed C →
       HasSliceParallelTransport (I := I) g hEnorm C) :
-    ShavingConcavity (I := I) g := fun C hCcomp hCne hconv hBne t =>
+    Soul.ShavingConcavity (I := I) g := fun C hCcomp hCne hconv hBne t =>
   isTotallyConvex_superlevel_infDist_relBoundary_tangent (I := I) g hEnorm hsec
     hconv hCcomp.isClosed hBne
     (hasSupportingHalfSpaces_relBoundary_of_totallyConvex (I := I) g hEnorm hsec hconv
@@ -486,13 +485,13 @@ theorem exists_soul_set_of_sec_nonneg [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (hpar : ∀ C : Set M, IsTotallyConvex (I := I) g C → IsClosed C →
+    (hpar : ∀ C : Set M, Soul.SoulConvexCore.IsTotallyConvex (I := I) g C → IsClosed C →
       HasSliceParallelTransport (I := I) g hEnorm C) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ Soul.SoulConvexCore.IsTotallyConvex (I := I) g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E :=
-  exists_soul_set (I := I) g hEnorm hsec
+  Soul.exists_soul_set (I := I) g hEnorm hsec
     (shavingConcavity_of_sec_nonneg (I := I) g hEnorm hsec hpar) p
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end

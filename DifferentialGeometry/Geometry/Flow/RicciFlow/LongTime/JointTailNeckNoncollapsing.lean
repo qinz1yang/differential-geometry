@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowPre
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -13,50 +12,49 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-private local instance stageSmoothTwo (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+private local instance stageSmoothTwo (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance stageSmoothThree (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel 3 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+private local instance stageSmoothThree (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 private local instance smoothOneOfInf {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
-    IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 private local instance smoothTwoOfInf {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
-    IsManifold ThreeModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 private local instance smoothThreeOfInf {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
-    IsManifold ThreeModel 3 M := IsManifold.of_le (n := ∞) (by decide)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3 M := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance stageT2Space (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageT2Space (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     T2Space (H.stage k).Carrier := inferInstance
 
-private local instance stageSigmaCompact (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageSigmaCompact (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     SigmaCompactSpace (H.stage k).Carrier := inferInstance
 
-attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
-  OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.topology DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.charts
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smooth DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.hausdorff DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.compact
 
-theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
+theorem j10ResE3_of_seq {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)}
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
     (hseq : ∀ (j : ∀ n, Fin (K n).eventCount) (_hjt : ∀ n, (K n).time (j n).castSucc < (σ n : ℝ))
@@ -66,10 +64,10 @@ theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
         ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
           (hi : T₀K n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
           (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-          (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
+          (A : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
             (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
           (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (qK n).modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
           A.point i.succ le_rfl hl =
               (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -109,25 +107,25 @@ theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
   cases hy
   exact hnot
 
-def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+def neckNoncollapsingResidual {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
     (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) → (∀ n : ℕ, n + 2 ≤ m₀ n) →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -135,7 +133,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -173,9 +171,9 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -189,7 +187,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -198,7 +196,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -209,7 +207,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
           ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (Q a₀K : ℕ → ℝ),
           (∀ n, a₀K n = a₀ / c n) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
@@ -249,7 +247,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -272,7 +270,7 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -293,27 +291,27 @@ def neckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : D
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
+def scaledNeckNoncollapsingResidual {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
     (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) → (∀ n : ℕ, n + 2 ≤ m₀ n) →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -321,7 +319,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -359,9 +357,9 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -375,7 +373,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -384,7 +382,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -395,7 +393,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (Q a₀K : ℕ → ℝ),
           (∀ n, a₀K n = a₀ / c n) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
@@ -435,7 +433,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -458,7 +456,7 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -481,17 +479,17 @@ def scaledNeckNoncollapsingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem joint_tail_driver_residual_of_neck_noncollapsing_residual {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       neckNoncollapsingResidual F q records ε C1 C2 Ctime T₀ Qt a₀ →
       TailShiftDriverResidualEstimate F q records ε C1 C2 Ctime T₀ Qt a₀ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := Surgery.Topology.RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records C1 C2 Ctime T₀ Qt a₀ hC1 hC2 hCt h
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
+    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) Surgery.Topology.RetainedCoreHistory.thetaCap_lt_one
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -518,7 +516,7 @@ theorem joint_tail_driver_residual_of_neck_noncollapsing_residual {ε : ℝ} (h�
       (le_of_lt (hQp n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, ?_, hT₀X, hslab, hrest2⟩
   refine j10ResE3_of_seq hev fun j hjt htj yG hyG => ?_
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
+  refine Surgery.Topology.RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
@@ -538,18 +536,18 @@ theorem joint_tail_driver_residual_of_neck_noncollapsing_residual {ε : ℝ} (h�
 
 theorem tail_shift_driver_residual_of_scaled_neck_noncollapsing_residual {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
       scaledNeckNoncollapsingResidual F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ →
       TailShiftDriverResidual F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := Surgery.Topology.RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records Cg ε C1 C2 Ctime C1b C2b Ctimeb T₀ Qt a₀ hC1 hC2 hCt h
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
+    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) Surgery.Topology.RetainedCoreHistory.thetaCap_lt_one
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -576,7 +574,7 @@ theorem tail_shift_driver_residual_of_scaled_neck_noncollapsing_residual {εb : 
       (le_of_lt (hQp n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, ?_, hT₀X, hslab, hrest2⟩
   refine j10ResE3_of_seq hev fun j hjt htj yG hyG => ?_
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
+  refine Surgery.Topology.RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
@@ -596,8 +594,8 @@ theorem tail_shift_driver_residual_of_scaled_neck_noncollapsing_residual {εb : 
 
 theorem driver_residual_of_neck_noncollapsing_residual {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       neckNoncollapsingResidual F q records ε C1 C2 Ctime T₀ Qt a₀ →
@@ -608,8 +606,8 @@ theorem driver_residual_of_neck_noncollapsing_residual {ε : ℝ} (hε : 0 < ε)
 
 theorem scaled_driver_residual_of_scaled_neck_noncollapsing_residual {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
@@ -619,4 +617,4 @@ theorem scaled_driver_residual_of_scaled_neck_noncollapsing_residual {εb : ℝ}
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
     driver_residual_of_tail_shift ha₀ hC2 (hall h1 h2 h3 h)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

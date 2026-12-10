@@ -19,7 +19,7 @@ def augmentedRelativeChainComplex : ChainComplex (ModuleCat.{u} k) ℕ :=
 
 def augmentedRelativeProjection :
     augmentedSingularChainComplex R X ⟶ augmentedRelativeChainComplex X s R :=
-  DifferentialGeometry.ChainComplex.augmentMap (d_singularAugmentation R X) (by simp)
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap (d_singularAugmentation R X) (by simp)
     (relativeProjection X s R) (0 : R ⟶ 0) (by simp)
 
 @[simp]

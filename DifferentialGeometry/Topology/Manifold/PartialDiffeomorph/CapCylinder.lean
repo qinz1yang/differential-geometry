@@ -202,7 +202,7 @@ theorem exists_ball_chart_of_ball_and_cylinder_eqOn_neighborhoods [T2Space M]
     dsimp only [a] at ha0
     linarith
   obtain ⟨F, hFball, V, hVo, hSV, hVH, hFH⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
   let C := F.symm.toPartialDiffeomorph.trans A
   have hFinvball : F.symm '' Metric.closedBall (0 : E3) 1 = Metric.closedBall (0 : E3) 1 := by
     calc

@@ -10,10 +10,10 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
-namespace QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
+
+
+
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,7 +42,7 @@ theorem quadraticForm_isometry_opNorm_le
     exact le_of_mul_le_mul_left hquad hα
   exact le_of_sq_le_sq hsquare (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg v))
 
-end QuadraticForm
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

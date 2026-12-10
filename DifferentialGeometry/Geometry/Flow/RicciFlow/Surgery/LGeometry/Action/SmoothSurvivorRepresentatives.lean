@@ -12,17 +12,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v z uSmoothJoin uPositiveStages uStageSmooth
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (survivor_lift_weighted_action_on_shrunk_collar exists_smooth_survivor_piece)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (survivor_lift_weighted_action_on_shrunk_collar exists_smooth_survivor_piece)
 
 theorem exists_smooth_prefix_survivor_representatives
     (H : ObservedHistory.{u}) (first last cut : Fin (H.eventCount + 1)) (hcl : cut ≤ last)
@@ -35,20 +34,20 @@ theorem exists_smooth_prefix_survivor_representatives
     ∀ (C D : E → ℝ) (hCs : ∀ i, C i < H.time i.val.succ)
       (hsD : ∀ i, H.time i.val.succ < D i)
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
-      (hlocalOld : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hlocalNew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (hlocalOld : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hlocalNew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (c0 d0 c d : E → ℝ) (eta : (i : E) → ℝ → W i),
-      (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le)) →
+      (∀ i, IsSolutionOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le)) →
       (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).metric t =
         localPullMetric (H.stageMetric i.val.castSucc t) (fun z : W i => z.val.val) (hlocalOld i)) →
       (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).metric t =
         localPullMetric (H.stageMetric i.val.succ t) (fun z : W i => F i z.val) (hlocalNew i)) →
-      (∀ i, Manifold.absolutelyContinuousOnInterval ThreeModel (eta i) (c0 i) (d0 i)) →
+      (∀ i, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (eta i) (c0 i) (d0 i)) →
       (∀ i, IntervalIntegrable (lRegularizedLagrangian (S i) T (eta i)) volume (c0 i) (d0 i)) →
-      (∀ i, IsLRegularizedGeodesicOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i))) →
+      (∀ i, IsLRegularizedGeodesicOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i))) →
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ eta i) (gamma (jn i))
         (Icc (c0 i) (Real.sqrt (T - H.time i.val.succ)))) →
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ eta i) (gamma (jo i))
@@ -59,10 +58,10 @@ theorem exists_smooth_prefix_survivor_representatives
     ∃ (low high : E → ℝ) (alpha : (i : E) → ℝ → W i),
       (∀ i, low i < c i ∧ d i < high i) ∧
       (∀ i, ∀ r ∈ Ioo (low i) (high i),
-        T - r ^ 2 ∈ (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le).regular) ∧
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha i)) ∧
+        T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le).regular) ∧
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alpha i)) ∧
       (∀ i, ∀ r ∈ Icc (c i) (d i), alpha i =ᶠ[𝓝 r] eta i) ∧
-      (∀ i, IsLRegularizedGeodesicOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (alpha i) (Icc (c i) (d i))) ∧
+      (∀ i, IsLRegularizedGeodesicOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (alpha i) (Icc (c i) (d i))) ∧
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ alpha i) (gamma (jn i))
         (Icc (c i) (Real.sqrt (T - H.time i.val.succ)))) ∧
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ alpha i) (gamma (jo i))
@@ -102,4 +101,4 @@ theorem exists_smooth_prefix_survivor_representatives
   exact ⟨low, high, alpha, fun i => ⟨hlo i, hhi i⟩, hreg, hsmooth, hgerm, hclosed,
     hnewBeta, holdBeta, hnewGerm, holdGerm, hdensity, hInt, haction, hweighted⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

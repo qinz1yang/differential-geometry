@@ -10,9 +10,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff ENNReal Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -51,7 +51,7 @@ def paramChartMap (x₀ : M)
 def paramJacobianMatrix (x₀ : M)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1) (w : E) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-  LinearMap.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+  LinearMap.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
     (fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).toLinearMap
 
 omit [IsManifold I ∞ M] in
@@ -59,9 +59,9 @@ omit [IsManifold I ∞ M] in
     (x₀ : M) (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1) (w : E)
     (k i : Fin (Module.finrank ℝ E)) :
     paramJacobianMatrix (I := I) x₀ Ψ w k i =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         ((fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) k := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) k := by
   simp [paramJacobianMatrix, LinearMap.toMatrix_apply]
 
 lemma paramDeriv_chartBasis_eq_sum
@@ -69,10 +69,10 @@ lemma paramDeriv_chartBasis_eq_sum
     {w : E} (hw : w ∈ Ψ.source)
     (hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (i : Fin (Module.finrank ℝ E)) :
-    mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
+    mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
       ∑ k, paramJacobianMatrix (I := I) x₀ Ψ w k i •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k (Ψ w) := by
-  exact DifferentialGeometry.Tensor.Coordinates.mfderiv_chartModelBasis_eq_sum
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k (Ψ w) := by
+  exact DifferentialGeometry.Geometry.Coordinates.Frame.mfderiv_chartModelBasis_eq_sum
     (I := I) Ψ (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx i
 
 lemma paramGramMatrix_pullback_eq_sum
@@ -85,7 +85,7 @@ lemma paramGramMatrix_pullback_eq_sum
       ∑ k, ∑ l,
         paramJacobianMatrix (I := I) x₀ Ψ w k i *
         paramJacobianMatrix (I := I) x₀ Ψ w l j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ (Ψ w) k l := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ (Ψ w) k l := by
   rw [paramGramMatrix_eq_mul (I := I) g Ψ (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx]
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul,
     paramJacobianMatrix]
@@ -101,7 +101,7 @@ theorem paramGramMatrix_pullback_eq_mul
     (hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     paramGramMatrix (I := I) g Ψ w =
       (paramJacobianMatrix (I := I) x₀ Ψ w)ᵀ *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ (Ψ w) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ (Ψ w) *
         paramJacobianMatrix (I := I) x₀ Ψ w := by
   exact paramGramMatrix_eq_mul (I := I) g Ψ
     (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx
@@ -113,7 +113,7 @@ lemma paramGramMatrix_det_pullback
     (hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     (paramGramMatrix (I := I) g Ψ w).det =
       ((fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).det) ^ 2 *
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ (Ψ w)).det := by
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ (Ψ w)).det := by
   exact paramGramMatrix_det_eq_sq_det_mul (I := I) g Ψ
     (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx
 
@@ -124,7 +124,7 @@ theorem paramDensity_eq_abs_det_mul_chartDensity
     (hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     paramDensity (I := I) g Ψ w =
       |(fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).det| *
-        chartDensity g x₀ (Ψ w) := by
+        Chart.chartDensity g x₀ (Ψ w) := by
   exact paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt (I := I) g Ψ
     (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx
 
@@ -140,7 +140,7 @@ lemma paramChartMap_contDiffOn
     contMDiffOn_extChartAt (I := I) (x := x₀) (n := 1)
   have hmaps : s ⊆ Ψ ⁻¹' (chartAt H x₀).source := by
     intro w hw
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
       hs_chart w hw
   have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) 1
       (extChartAt I x₀ ∘ Ψ) s :=
@@ -167,20 +167,20 @@ lemma paramGram_contOn
       (fun w => paramJacobianMatrix (I := I) x₀ Ψ w k i) s := by
     intro k i
     have happ : Continuous
-        (fun L : E →L[ℝ] E => L ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) :=
+        (fun L : E →L[ℝ] E => L ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) :=
       continuous_eval_const _
     have hcoord : Continuous
-        (fun v : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap v) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap.continuous
+        (fun v : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap v) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap.continuous
     unfold paramJacobianMatrix
     simp only [LinearMap.toMatrix_apply]
     exact hcoord.comp_continuousOn (happ.comp_continuousOn hfderiv)
   have hΨcont : ContinuousOn Ψ s :=
     (Ψ.contMDiffOn_toFun.mono hs_source).continuousOn
   have hG : ∀ k l, ContinuousOn
-      (fun w => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ (Ψ w) k l) s := by
+      (fun w => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ (Ψ w) k l) s := by
     intro k l
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ k l).continuousOn.comp
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ k l).continuousOn.comp
       hΨcont hs_chart
   rw [continuousOn_iff_continuous_domRestrict]
   apply continuous_matrix
@@ -189,7 +189,7 @@ lemma paramGram_contOn
       (fun w => ∑ k, ∑ l,
         paramJacobianMatrix (I := I) x₀ Ψ w k i *
         paramJacobianMatrix (I := I) x₀ Ψ w l j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ (Ψ w) k l) s := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ (Ψ w) k l) s := by
     refine continuousOn_finsetSum _ fun k _ => ?_
     refine continuousOn_finsetSum _ fun l _ => ?_
     exact ((hJ k i).mul (hJ l j)).mul (hG k l)
@@ -211,7 +211,7 @@ lemma aemeasurable_ofReal_paramDensity_on_chart
     (hs_source : s ⊆ Ψ.source)
     (hs_chart : ∀ w ∈ s, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     AEMeasurable (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
-      ((modelHaar (E := E)).restrict s) := by
+      ((Chart.modelHaar (E := E)).restrict s) := by
   have hcont : ContinuousOn (paramDensity (I := I) g Ψ) s :=
     paramDensity_continuousOn_chart (I := I) g x₀ Ψ hs_open hs_source hs_chart
   exact ENNReal.measurable_ofReal.comp_aemeasurable (hcont.aemeasurable hs_meas)
@@ -224,7 +224,7 @@ lemma paramChartMap_hasFDerivWithinAt
     HasFDerivWithinAt (paramChartMap (I := I) x₀ Ψ)
       (fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w) s w := by
   have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using hx
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using hx
   have hΨdiff : MDifferentiableAt 𝓘(ℝ, E) I Ψ w :=
     (Ψ.contMDiffOn_toFun.mdifferentiableOn one_ne_zero w hw).mdifferentiableAt
       (Ψ.open_source.mem_nhds hw)
@@ -244,16 +244,16 @@ lemma paramChartMap_injOn
     Set.InjOn (paramChartMap (I := I) x₀ Ψ) s := by
   intro u hu v hv huv
   have hu_chart : Ψ u ∈ (chartAt H x₀).source := by
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using
       hs_chart u hu
   have hv_chart : Ψ v ∈ (chartAt H x₀).source := by
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using
       hs_chart v hv
   have hu_ext : Ψ u ∈ (extChartAt I x₀).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hu_chart
   have hv_ext : Ψ v ∈ (extChartAt I x₀).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hv_chart
   have hΨuv : Ψ u = Ψ v :=
     (extChartAt I x₀).injOn hu_ext hv_ext huv
@@ -288,10 +288,10 @@ lemma measurableSet_image_param
     rw [hV_def]
     rintro y ⟨w, hw, rfl⟩
     have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-      simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+      simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
         hs_chart w hw
     have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hxchart
     exact (extChartAt I x₀).map_source hxsrc
   have hsymm_cont : ContinuousOn (extChartAt I x₀).symm V :=
@@ -311,10 +311,10 @@ lemma measurableSet_image_param
     · rw [hV_def]
       exact ⟨w, hw, rfl⟩
     · have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-        simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+        simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
           hs_chart w hw
       have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-        rw [extChartAt_source_eq_chartAt_source (I := I)]
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
         exact hxchart
       simpa [paramChartMap] using (extChartAt I x₀).left_inv hxsrc
   · rintro ⟨y, hyV, rfl⟩
@@ -322,10 +322,10 @@ lemma measurableSet_image_param
     rcases hyV with ⟨w, hw, rfl⟩
     refine ⟨w, hw, ?_⟩
     have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-      simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+      simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
         hs_chart w hw
     have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hxchart
     simpa [paramChartMap] using ((extChartAt I x₀).left_inv hxsrc).symm
 
@@ -406,7 +406,7 @@ lemma aemeasurable_ofReal_paramDensity_on_chartPiece
     {s : Set E} (hs_meas : MeasurableSet s)
     (hs_source : s ⊆ Ψ.source) :
     AEMeasurable (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
-      ((modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
+      ((Chart.modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
   set U : Set E := Ψ.source ∩ Ψ ⁻¹' (chartAt H x₀).source with hU_def
   have hΨcont : ContinuousOn Ψ Ψ.source :=
     Ψ.contMDiffOn_toFun.continuousOn
@@ -420,7 +420,7 @@ lemma aemeasurable_ofReal_paramDensity_on_chartPiece
       ∀ w ∈ U, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet := by
     intro w hw
     rw [hU_def] at hw
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using hw.2
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using hw.2
   have hcontU : ContinuousOn (paramDensity (I := I) g Ψ) U :=
     paramDensity_continuousOn_chart (I := I) g x₀ Ψ hUopen hU_source hU_chart
   have hpiece_meas : MeasurableSet (s ∩ Ψ ⁻¹' (chartAt H x₀).source) :=
@@ -439,7 +439,7 @@ lemma aemeasurable_ofReal_pou_param_on_chartPiece
     {s : Set E} (hs_meas : MeasurableSet s)
     (hs_source : s ⊆ Ψ.source) :
     AEMeasurable (fun w => ENNReal.ofReal (ρ x₀ (Ψ w)))
-      ((modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
+      ((Chart.modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
   set S : Set E := s ∩ Ψ ⁻¹' (chartAt H x₀).source with hS_def
   have hS_meas : MeasurableSet S := by
     rw [hS_def]
@@ -449,9 +449,9 @@ lemma aemeasurable_ofReal_pou_param_on_chartPiece
   have hS_sub_source : S ⊆ Ψ.source := by
     rw [hS_def]
     exact fun w hw => hs_source hw.1
-  have hΨ_aem : AEMeasurable Ψ ((modelHaar (E := E)).restrict S) :=
+  have hΨ_aem : AEMeasurable Ψ ((Chart.modelHaar (E := E)).restrict S) :=
     (hΨcont_source.mono hS_sub_source).aemeasurable hS_meas
-  exact (measurable_ofReal_pou_weight (I := I) ρ x₀).comp_aemeasurable hΨ_aem
+  exact (Riemannian.measurable_ofReal_pou_weight (I := I) ρ x₀).comp_aemeasurable hΨ_aem
 
 lemma aemeasurable_paramDensity_mul_pou_on_chartPiece
     (g : SmoothRiemannianMetric I M)
@@ -463,7 +463,7 @@ lemma aemeasurable_paramDensity_mul_pou_on_chartPiece
       (fun w =>
         ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
           ENNReal.ofReal (ρ x₀ (Ψ w)))
-      ((modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
+      ((Chart.modelHaar (E := E)).restrict (s ∩ Ψ ⁻¹' (chartAt H x₀).source)) := by
   exact (aemeasurable_ofReal_paramDensity_on_chartPiece (I := I) g x₀ Ψ
     hs_meas hs_source).mul
     (aemeasurable_ofReal_pou_param_on_chartPiece (I := I) ρ x₀ Ψ
@@ -480,7 +480,7 @@ lemma aemeasurable_paramDensity_mul_pou_indicator_chartPiece
         (fun w =>
           ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
             ENNReal.ofReal (ρ x₀ (Ψ w))))
-      (modelHaar (E := E)) := by
+      (Chart.modelHaar (E := E)) := by
   have hS_meas : MeasurableSet (s ∩ Ψ ⁻¹' (chartAt H x₀).source) :=
     measurableSet_param_chartPiece (I := I) x₀ Ψ hs_meas hs_source
   exact (aemeasurable_indicator_iff hS_meas).mpr
@@ -495,10 +495,10 @@ theorem lintegral_image_paramChartMap_chartDensity_eq
     (hs_chart : ∀ w ∈ s, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     ∫⁻ y in (paramChartMap (I := I) x₀ Ψ) '' s,
         ENNReal.ofReal
-          (chartDensity g x₀ ((extChartAt I x₀).symm y))
-        ∂(modelHaar (E := E)) =
+          (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y))
+        ∂(Chart.modelHaar (E := E)) =
       ∫⁻ w in s, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   have hf' : ∀ w ∈ s, HasFDerivWithinAt (paramChartMap (I := I) x₀ Ψ)
       (fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w) s w := by
     intro w hw
@@ -507,25 +507,25 @@ theorem lintegral_image_paramChartMap_chartDensity_eq
   have hinj : Set.InjOn (paramChartMap (I := I) x₀ Ψ) s :=
     paramChartMap_injOn (I := I) x₀ Ψ hs_source hs_chart
   rw [MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul
-    (μ := modelHaar (E := E)) hs_meas hf' hinj
+    (μ := Chart.modelHaar (E := E)) hs_meas hf' hinj
     (g := fun y : E =>
       ENNReal.ofReal
-        (chartDensity g x₀ ((extChartAt I x₀).symm y)))]
+        (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)))]
   refine MeasureTheory.setLIntegral_congr_fun hs_meas ?_
   intro w hw
   have hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     hs_chart w hw
   have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using hx
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] using hx
   have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hxchart
   have hsymm :
       (extChartAt I x₀).symm (paramChartMap (I := I) x₀ Ψ w) = Ψ w := by
     simpa [paramChartMap] using (extChartAt I x₀).left_inv hxsrc
   change ENNReal.ofReal |(fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).det| *
       ENNReal.ofReal
-        (chartDensity g x₀ ((extChartAt I x₀).symm
+        (Chart.chartDensity g x₀ ((extChartAt I x₀).symm
           (paramChartMap (I := I) x₀ Ψ w))) =
     ENNReal.ofReal (paramDensity (I := I) g Ψ w)
   rw [hsymm]
@@ -541,12 +541,12 @@ theorem lintegral_image_paramChartMap_mul_chartDensity_eq
     (F : M → ℝ≥0∞) :
     ∫⁻ y in (paramChartMap (I := I) x₀ Ψ) '' s,
         ENNReal.ofReal
-          (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+          (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           F ((extChartAt I x₀).symm y)
-        ∂(modelHaar (E := E)) =
+        ∂(Chart.modelHaar (E := E)) =
       ∫⁻ w in s,
         ENNReal.ofReal (paramDensity (I := I) g Ψ w) * F (Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   have hf' : ∀ w ∈ s, HasFDerivWithinAt (paramChartMap (I := I) x₀ Ψ)
       (fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w) s w := by
     intro w hw
@@ -555,26 +555,26 @@ theorem lintegral_image_paramChartMap_mul_chartDensity_eq
   have hinj : Set.InjOn (paramChartMap (I := I) x₀ Ψ) s :=
     paramChartMap_injOn (I := I) x₀ Ψ hs_source hs_chart
   rw [MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul
-    (μ := modelHaar (E := E)) hs_meas hf' hinj
+    (μ := Chart.modelHaar (E := E)) hs_meas hf' hinj
     (g := fun y : E =>
       ENNReal.ofReal
-          (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+          (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
         F ((extChartAt I x₀).symm y))]
   refine MeasureTheory.setLIntegral_congr_fun hs_meas ?_
   intro w hw
   have hx : Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     hs_chart w hw
   have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using hx
+    simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using hx
   have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hxchart
   have hsymm :
       (extChartAt I x₀).symm (paramChartMap (I := I) x₀ Ψ w) = Ψ w := by
     simpa [paramChartMap] using (extChartAt I x₀).left_inv hxsrc
   change ENNReal.ofReal |(fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).det| *
       (ENNReal.ofReal
-        (chartDensity g x₀ ((extChartAt I x₀).symm
+        (Chart.chartDensity g x₀ ((extChartAt I x₀).symm
           (paramChartMap (I := I) x₀ Ψ w))) *
         F ((extChartAt I x₀).symm (paramChartMap (I := I) x₀ Ψ w))) =
     ENNReal.ofReal (paramDensity (I := I) g Ψ w) * F (Ψ w)
@@ -590,12 +590,12 @@ theorem chartLocalMeasure_image_param_eq
     (hs_source : s ⊆ Ψ.source)
     (hs_chart : ∀ w ∈ s, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (himage_meas : MeasurableSet (Ψ '' s)) :
-    chartLocalMeasure (I := I) g x₀ (Ψ '' s) =
+    Chart.chartLocalMeasure (I := I) g x₀ (Ψ '' s) =
       ∫⁻ w in s, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   rw [← MeasureTheory.setLIntegral_one
-    (μ := chartLocalMeasure (I := I) g x₀) (s := Ψ '' s)]
-  rw [chartLocalMeasure_setLintegral_indicator (I := I) g x₀ himage_meas
+    (μ := Chart.chartLocalMeasure (I := I) g x₀) (s := Ψ '' s)]
+  rw [Riemannian.chartLocalMeasure_setLintegral_indicator (I := I) g x₀ himage_meas
     (measurable_const : Measurable (fun _ : M => (1 : ℝ≥0∞)))]
   set V : Set E := (paramChartMap (I := I) x₀ Ψ) '' s with hV_def
   have hV_meas : MeasurableSet V := by
@@ -605,10 +605,10 @@ theorem chartLocalMeasure_image_param_eq
     rw [hV_def]
     rintro y ⟨w, hw, rfl⟩
     have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-      simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+      simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
         hs_chart w hw
     have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hxchart
     exact (extChartAt I x₀).map_source hxsrc
   have hmem : ∀ y ∈ (extChartAt I x₀).target,
@@ -622,21 +622,21 @@ theorem chartLocalMeasure_image_param_eq
       rintro ⟨w, hw, rfl⟩
       refine ⟨w, hw, ?_⟩
       have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-        simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+        simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
           hs_chart w hw
       have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-        rw [extChartAt_source_eq_chartAt_source (I := I)]
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
         exact hxchart
       simpa [paramChartMap] using ((extChartAt I x₀).left_inv hxsrc).symm
   have htarget_meas : MeasurableSet (extChartAt I x₀).target :=
-    measurableSet_extChartAt_target (I := I) x₀
+    Riemannian.measurableSet_extChartAt_target (I := I) x₀
   have hpt : ∀ y ∈ (extChartAt I x₀).target,
-      ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+      ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           (Ψ '' s).indicator (fun _ : M => (1 : ℝ≥0∞))
             ((extChartAt I x₀).symm y) =
         V.indicator
           (fun y : E =>
-            ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y))) y := by
+            ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y))) y := by
     intro y hy
     by_cases hyV : y ∈ V
     · have hyU : (extChartAt I x₀).symm y ∈ Ψ '' s := (hmem y hy).2 hyV
@@ -664,9 +664,9 @@ theorem chartLocalMeasure_image_param_eq_t2
     {s : Set E} (hs_meas : MeasurableSet s)
     (hs_source : s ⊆ Ψ.source)
     (hs_chart : ∀ w ∈ s, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    chartLocalMeasure (I := I) g x₀ (Ψ '' s) =
+    Chart.chartLocalMeasure (I := I) g x₀ (Ψ '' s) =
       ∫⁻ w in s, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
   chartLocalMeasure_image_param_eq (I := I) g x₀ Ψ hs_meas hs_source hs_chart
     (measurableSet_image_param (I := I) x₀ Ψ hs_meas hs_source hs_chart)
 
@@ -678,13 +678,13 @@ theorem chartLocalMeasure_lintegral_image_param_eq_t2
     (hs_source : s ⊆ Ψ.source)
     (hs_chart : ∀ w ∈ s, Ψ w ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     {F : M → ℝ≥0∞} (hF : Measurable F) :
-    ∫⁻ x in Ψ '' s, F x ∂(chartLocalMeasure (I := I) g x₀) =
+    ∫⁻ x in Ψ '' s, F x ∂(Chart.chartLocalMeasure (I := I) g x₀) =
       ∫⁻ w in s,
         ENNReal.ofReal (paramDensity (I := I) g Ψ w) * F (Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   have himage_meas : MeasurableSet (Ψ '' s) :=
     measurableSet_image_param (I := I) x₀ Ψ hs_meas hs_source hs_chart
-  rw [chartLocalMeasure_setLintegral_indicator (I := I) g x₀ himage_meas hF]
+  rw [Riemannian.chartLocalMeasure_setLintegral_indicator (I := I) g x₀ himage_meas hF]
   set V : Set E := (paramChartMap (I := I) x₀ Ψ) '' s with hV_def
   have hV_meas : MeasurableSet V := by
     rw [hV_def]
@@ -693,10 +693,10 @@ theorem chartLocalMeasure_lintegral_image_param_eq_t2
     rw [hV_def]
     rintro y ⟨w, hw, rfl⟩
     have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-      simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+      simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
         hs_chart w hw
     have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hxchart
     exact (extChartAt I x₀).map_source hxsrc
   have hmem : ∀ y ∈ (extChartAt I x₀).target,
@@ -710,20 +710,20 @@ theorem chartLocalMeasure_lintegral_image_param_eq_t2
       rintro ⟨w, hw, rfl⟩
       refine ⟨w, hw, ?_⟩
       have hxchart : Ψ w ∈ (chartAt H x₀).source := by
-        simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using
+        simpa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)] using
           hs_chart w hw
       have hxsrc : Ψ w ∈ (extChartAt I x₀).source := by
-        rw [extChartAt_source_eq_chartAt_source (I := I)]
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
         exact hxchart
       simpa [paramChartMap] using ((extChartAt I x₀).left_inv hxsrc).symm
   have htarget_meas : MeasurableSet (extChartAt I x₀).target :=
-    measurableSet_extChartAt_target (I := I) x₀
+    Riemannian.measurableSet_extChartAt_target (I := I) x₀
   have hpt : ∀ y ∈ (extChartAt I x₀).target,
-      ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+      ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           (Ψ '' s).indicator F ((extChartAt I x₀).symm y) =
         V.indicator
           (fun y : E =>
-            ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+            ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) *
               F ((extChartAt I x₀).symm y)) y := by
     intro y hy
     by_cases hyV : y ∈ V
@@ -751,9 +751,9 @@ theorem riemannianVolumeMeasure_image_param_eq
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {B : Set E} (hB_meas : MeasurableSet B)
     (hB_source : B ⊆ Ψ.source) :
-    riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
       ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
   riemannianVolumeMeasure_image_eq (I := I) (M := M) g Ψ.open_source hB_meas hB_source
     Ψ.contMDiffOn_toFun
     (fun _x hx _y hy hxy =>
@@ -767,10 +767,10 @@ theorem riemannianMeasure_image_param_eq
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {B : Set E} (hB_meas : MeasurableSet B)
     (hB_source : B ⊆ Ψ.source) :
-    riemannianMeasure (I := I) g ρ (Ψ '' B) =
+    Riemannian.riemannianMeasure (I := I) g ρ (Ψ '' B) =
       ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
-  rw [riemannianMeasure_eq_riemannianVolumeMeasure (I := I) g ρ hρ]
+        ∂(Chart.modelHaar (E := E)) := by
+  rw [Riemannian.riemannianMeasure_eq_riemannianVolumeMeasure (I := I) g ρ hρ]
   exact riemannianVolumeMeasure_image_param_eq (I := I) g Ψ hB_meas hB_source
 
 omit [IsManifold I ∞ M] in
@@ -803,11 +803,11 @@ private lemma riemVol_param_map
     (hB_source : B ⊆ Ψ.source) :
     Measure.map (fun w : B => Ψ (w : E))
         (Measure.comap ((↑) : B → E)
-          ((modelHaar (E := E)).withDensity
+          ((Chart.modelHaar (E := E)).withDensity
             (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w)))) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict (Ψ '' B) := by
+      (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict (Ψ '' B) := by
   let ν : Measure E :=
-    (modelHaar (E := E)).withDensity
+    (Chart.modelHaar (E := E)).withDensity
       (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
   have hΨB : MeasurableEmbedding (fun w : B => Ψ (w : E)) :=
     param_measEmb (I := I) Ψ hB_meas hB_source
@@ -828,17 +828,17 @@ private lemma riemVol_param_map
       exact ⟨hwA, ⟨w, w.2, rfl⟩⟩
     · rintro ⟨hxA, w, hwB, rfl⟩
       exact ⟨w, ⟨⟨w, hwB⟩, hxA, rfl⟩, rfl⟩
-  change ν C = riemannianVolumeMeasure (I := I) (M := M) g (A ∩ Ψ '' B)
+  change ν C = Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (A ∩ Ψ '' B)
   calc
     ν C = ∫⁻ w in C, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
-      change ((modelHaar (E := E)).withDensity
+        ∂(Chart.modelHaar (E := E)) := by
+      change ((Chart.modelHaar (E := E)).withDensity
         (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))) C = _
       rw [MeasureTheory.withDensity_apply _ hC_meas]
-    _ = riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' C) :=
+    _ = Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' C) :=
       (riemannianVolumeMeasure_image_param_eq
         (I := I) g Ψ hC_meas hC_source).symm
-    _ = riemannianVolumeMeasure (I := I) (M := M) g (A ∩ Ψ '' B) := by
+    _ = Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (A ∩ Ψ '' B) := by
       rw [himage]
 
 theorem riemVol_param_lint
@@ -848,20 +848,20 @@ theorem riemVol_param_lint
     (F : M → ℝ≥0∞)
     {B : Set E} (hB_meas : MeasurableSet B)
     (hB_source : B ⊆ Ψ.source) :
-    ∫⁻ y in Ψ '' B, F y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+    ∫⁻ y in Ψ '' B, F y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w) * F (Ψ w)
-        ∂modelHaar (E := E) := by
+        ∂Chart.modelHaar (E := E) := by
   let ν : Measure E :=
-    (modelHaar (E := E)).withDensity
+    (Chart.modelHaar (E := E)).withDensity
       (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
   have hΨB : MeasurableEmbedding (fun w : B => Ψ (w : E)) :=
     param_measEmb (I := I) Ψ hB_meas hB_source
   have hdens : AEMeasurable
       (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
-      ((modelHaar (E := E)).restrict B) :=
+      ((Chart.modelHaar (E := E)).restrict B) :=
     ENNReal.measurable_ofReal.comp_aemeasurable
       (((paramDensity_contOn (I := I) g Ψ).mono hB_source).aemeasurable hB_meas)
-  have hdens_lt : ∀ᵐ w ∂(modelHaar (E := E)).restrict B,
+  have hdens_lt : ∀ᵐ w ∂(Chart.modelHaar (E := E)).restrict B,
       ENNReal.ofReal (paramDensity (I := I) g Ψ w) < (∞ : ℝ≥0∞) :=
     Filter.Eventually.of_forall (fun w => ENNReal.ofReal_lt_top)
   rw [← riemVol_param_map (I := I) g Ψ hB_meas hB_source]
@@ -870,7 +870,7 @@ theorem riemVol_param_lint
     (μ := Measure.comap ((↑) : B → E) ν) (fun w : E => F (Ψ w))]
   rw [map_comap_subtype_coe hB_meas]
   exact MeasureTheory.setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable₀
-    (modelHaar (E := E)) hdens (fun w => F (Ψ w)) hB_meas hdens_lt
+    (Chart.modelHaar (E := E)) hdens (fun w => F (Ψ w)) hB_meas hdens_lt
 
 theorem param_vol_ge
     [T2Space M] [SigmaCompactSpace M]
@@ -880,16 +880,16 @@ theorem param_vol_ge
     (hB_source : B ⊆ Ψ.source)
     {c : ℝ}
     (hdens : ∀ w ∈ B, c ≤ paramDensity (I := I) g Ψ w) :
-    ENNReal.ofReal c * (modelHaar (E := E)) B ≤
-      riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
+    ENNReal.ofReal c * (Chart.modelHaar (E := E)) B ≤
+      Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
   rw [riemannianVolumeMeasure_image_param_eq
     (I := I) g Ψ hB_meas hB_source]
   calc
-    ENNReal.ofReal c * (modelHaar (E := E)) B =
-        ∫⁻ _ in B, ENNReal.ofReal c ∂(modelHaar (E := E)) := by
+    ENNReal.ofReal c * (Chart.modelHaar (E := E)) B =
+        ∫⁻ _ in B, ENNReal.ofReal c ∂(Chart.modelHaar (E := E)) := by
       rw [MeasureTheory.setLIntegral_const]
     _ ≤ ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
       refine MeasureTheory.setLIntegral_mono' hB_meas ?_
       intro w hw
       exact ENNReal.ofReal_le_ofReal (hdens w hw)
@@ -900,9 +900,9 @@ theorem riemannianVolumeMeasure_param_target_eq
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {A : Set M} (hA_meas : MeasurableSet A)
     (hA_target : A ⊆ Ψ.target) :
-    riemannianVolumeMeasure (I := I) (M := M) g A =
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A =
       ∫⁻ w in Ψ.symm '' A, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   set B : Set E := Ψ.symm '' A with hB_def
   have hB_meas : MeasurableSet B := by
     rw [hB_def]
@@ -915,14 +915,14 @@ theorem riemannianVolumeMeasure_param_target_eq
     rw [hB_def]
     exact PartialEquiv.image_symm_image_of_subset_target Ψ.toPartialEquiv hA_target
   calc
-    riemannianVolumeMeasure (I := I) (M := M) g A =
-        riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A =
+        Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
           rw [himage]
     _ = ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
           exact riemannianVolumeMeasure_image_param_eq (I := I) g Ψ hB_meas hB_source
     _ = ∫⁻ w in Ψ.symm '' A, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
           rw [hB_def]
 
 lemma paramGramMatrix_isHermitian
@@ -935,8 +935,8 @@ lemma paramGramMatrix_isHermitian
     paramGramMatrix (I := I) g Ψ w i j
   simp only [paramGramMatrix_apply, star_trivial]
   exact g.symm (Ψ w)
-    (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
-    (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+    (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
+    (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
 
 lemma paramGramMatrix_dotProduct_mulVec
     (g : SmoothRiemannianMetric I M)
@@ -944,22 +944,22 @@ lemma paramGramMatrix_dotProduct_mulVec
     (c : Fin (Module.finrank ℝ E) → ℝ) :
     star c ⬝ᵥ (paramGramMatrix (I := I) g Ψ w) *ᵥ c =
       g.inner (Ψ w)
-        (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-        (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+        (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+        (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
   have hexpand' :
       g.inner (Ψ w)
-          (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-          (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+          (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
         = ∑ i, ∑ j, (c i * c j) *
             g.inner (Ψ w)
-              (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+              (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
     have hL :
         g.inner (Ψ w)
-            (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+            (∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
           = ∑ i, c i •
               g.inner (Ψ w)
-                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
       rw [map_sum]
       refine Finset.sum_congr rfl ?_
       intro i _
@@ -971,12 +971,12 @@ lemma paramGramMatrix_dotProduct_mulVec
     rw [smul_apply]
     have hR :
         g.inner (Ψ w)
-            (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+            (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (∑ j, c j • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
           = ∑ j, c j *
               g.inner (Ψ w)
-                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                (mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
       rw [map_sum]
       refine Finset.sum_congr rfl ?_
       intro j _
@@ -1003,16 +1003,16 @@ lemma paramGramMatrix_posDef
     (paramGramMatrix_isHermitian (I := I) g Ψ w) ?_
   intro c hc
   set v : TangentSpace I (Ψ w) :=
-    ∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) with hv_def
+    ∑ i, c i • mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) with hv_def
   have heq := paramGramMatrix_dotProduct_mulVec (I := I) g Ψ w c
   rw [heq]
   have hker := paramDeriv_ker (I := I) Ψ hw
   have hli : LinearIndependent ℝ
       (fun i : Fin (Module.finrank ℝ E) =>
-        mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+        mfderiv 𝓘(ℝ, E) I Ψ w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
     change LinearIndependent ℝ
-      ((mfderiv 𝓘(ℝ, E) I Ψ w).toLinearMap ∘ DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-    exact (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).linearIndependent.map'
+      ((mfderiv 𝓘(ℝ, E) I Ψ w).toLinearMap ∘ DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
+    exact (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).linearIndependent.map'
       (mfderiv 𝓘(ℝ, E) I Ψ w).toLinearMap hker
   have hvnz : v ≠ 0 := by
     intro hv0
@@ -1035,6 +1035,6 @@ lemma paramDensity_pos
     0 < paramDensity (I := I) g Ψ w :=
   Real.sqrt_pos.mpr (paramGramMatrix_det_pos (I := I) g Ψ hw)
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

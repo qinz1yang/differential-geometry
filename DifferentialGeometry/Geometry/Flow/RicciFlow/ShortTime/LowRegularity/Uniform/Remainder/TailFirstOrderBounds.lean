@@ -12,27 +12,18 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -66,28 +57,28 @@ theorem tail_h1_uniform
             g₁.inner y v w = g₀.inner y v w +
               ccTensorBilinSymm (I := I) g₀ P y v w) →
           ∀ {δ : ℝ}, δ ≤ δ₀ → 0 ≤ δ →
-          gFibreOpBound (I := I) (M := M) g₀
+          DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ P) δ →
           ∀ (R A : ℝ), 0 ≤ R → 0 ≤ A →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-          ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A →
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A →
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ gBase +
                 lieCorrectionZeroField (I := I) (M := M) g₀ g₁ gBase)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
   classical
   obtain ⟨BD, hBD, hD⟩ :=
-    exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_difference_jet_one_bound (I := I) (M := M) hDim gBase hΛ hδ₀
+    DeTurckLie.exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_difference_jet_one_bound (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨BI, hBI, hI⟩ :=
-    insert_h1_uniform (I := I) (M := M) hDim gBase hΛ hδ₀
+    Application.insert_h1_uniform (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨BV0, BV1, hBV0, hBV1, hV⟩ :=
     lieCorrectionZeroVectorBundle_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨BA0, BA1, hBA0, hBA1, hA⟩ :=
-    lieCorrectionZeroMixedConnection_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
+    Application.lieCorrectionZeroMixedConnection_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨BR0, BR1, hBR0, hBR1, hRiem⟩ :=
-    lieCorrectionZeroRiemann_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
+    Coefficients.lieCorrectionZeroRiemann_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
   let base : ℝ → ℝ := fun R =>
     BD R + BI R + BV0 R + BA0 R + BR0 R
   let slope : ℝ → ℝ := fun R => BV1 R + BA1 R + BR1 R
@@ -139,7 +130,7 @@ theorem tail_h1_uniform
   have hrR : 0 ≤ rR := by
     dsimp only [rR]
     exact add_nonneg (hBR0 R hR) (mul_nonneg (hBR1 R hR) hA_nonneg)
-  have htail := deTurckLieLowerOrderTail_h1_bound_of_component_bounds (I := I) (M := M) g₀ g₁ gBase
+  have htail := RicciLinearization.deTurckLieLowerOrderTail_h1_bound_of_component_bounds (I := I) (M := M) g₀ g₁ gBase
     dR iR vR aR rR
     (by simpa only [dR] using hDf)
     (by simpa only [iR] using hIf)
@@ -158,6 +149,6 @@ theorem tail_h1_uniform
   rw [hB]
   nlinarith [hfive, sq_nonneg (dR + iR + vR + aR + rR)]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
 end

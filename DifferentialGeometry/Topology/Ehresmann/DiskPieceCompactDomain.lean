@@ -25,7 +25,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Topology
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]

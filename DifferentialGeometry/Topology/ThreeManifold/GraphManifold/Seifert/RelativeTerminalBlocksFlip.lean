@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -58,10 +58,10 @@ theorem hostPiece_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :
   cases b <;> cases φ j <;> rfl
 
 theorem fillingDistance_false (j : Fin σ.toTorus.pairing.count) :
-    σ.fillingDistance j false = PrimitiveSlope.delta
+    σ.fillingDistance j false = DehnFilling.PrimitiveSlope.delta
       ((torusUnit (σ.toTorus.pairing.matching j))⁻¹ • meridianSlope) fiberSlope := by
-  rw [PrimitiveSlope.delta_comm,
-    ← PrimitiveSlope.delta_smul (torusUnit (σ.toTorus.pairing.matching j)), smul_inv_smul]
+  rw [DehnFilling.PrimitiveSlope.delta_comm,
+    ← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (σ.toTorus.pairing.matching j)), smul_inv_smul]
   rfl
 
 theorem fillingDistance_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :
@@ -71,13 +71,13 @@ theorem fillingDistance_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :
         (σ.toTorus.pairing.matching j).symm := ite_eq_left h
     cases b
     · simp only [h, Bool.false_xor]
-      change PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
-        fiberSlope) meridianSlope = PrimitiveSlope.delta
+      change DehnFilling.PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
+        fiberSlope) meridianSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (σ.toTorus.pairing.matching j) • meridianSlope) fiberSlope
-      rw [hm, ElementaryPresentation.torusUnit_symm, PrimitiveSlope.delta_comm,
-        ← PrimitiveSlope.delta_smul (torusUnit (σ.toTorus.pairing.matching j)), smul_inv_smul]
+      rw [hm, ElementaryPresentation.torusUnit_symm, DehnFilling.PrimitiveSlope.delta_comm,
+        ← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (σ.toTorus.pairing.matching j)), smul_inv_smul]
     · simp only [h, Bool.true_xor, Bool.not_true]
-      change PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
+      change DehnFilling.PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
         meridianSlope) fiberSlope = _
       rw [hm, ElementaryPresentation.torusUnit_symm, fillingDistance_false]
   · have hm : (σ.flip φ).toTorus.pairing.matching j = σ.toTorus.pairing.matching j :=
@@ -85,12 +85,12 @@ theorem fillingDistance_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :
     rw [Bool.not_eq_true] at h
     simp only [h, Bool.xor_false]
     cases b
-    · change PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
-        fiberSlope) meridianSlope = PrimitiveSlope.delta
+    · change DehnFilling.PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
+        fiberSlope) meridianSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (σ.toTorus.pairing.matching j) • fiberSlope) meridianSlope
       rw [hm]
-    · change PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
-        meridianSlope) fiberSlope = PrimitiveSlope.delta
+    · change DehnFilling.PrimitiveSlope.delta (torusUnit ((σ.flip φ).toTorus.pairing.matching j) •
+        meridianSlope) fiberSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (σ.toTorus.pairing.matching j) • meridianSlope) fiberSlope
       rw [hm]
 
@@ -199,4 +199,4 @@ theorem solidLeftFlip_protected_rightCollar
   rw [σ.solidLeftFlip_protected hInc j]
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

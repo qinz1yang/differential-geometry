@@ -8,9 +8,8 @@ public section
 noncomputable section
 
 open Set Filter Function Manifold
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
@@ -20,40 +19,40 @@ universe v
 theorem exists_scalar_normalized_marked_window_limit
     {D r : ℝ} (hmark : transitionEnd ≤ r) (hrD : r < D + 1)
     {N : ℕ} (hN : 2 ≤ N)
-    (g : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+    (g : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {z : standardCapWindow D | ‖z.val‖ ≤ r} N g
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)))
     (u : ℕ → standardCapWindow D) (hu : ∀ n, ‖(u n).val‖ ≤ transitionEnd)
-    (M : ℕ → Type v) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-    [∀ n, IsManifold ThreeModel ∞ (M n)] [∀ n, T2Space (M n)]
-    (h : ∀ n, SmoothRiemannianMetric ThreeModel (M n))
+    (M : ℕ → Type v) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (M n)]
+    [∀ n, IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (M n)] [∀ n, T2Space (M n)]
+    (h : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M n))
     (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)
     (Phi : ∀ n, standardCapWindow D → M n)
-    (hPhi : ∀ n, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Phi n))
+    (hPhi : ∀ n, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Phi n))
     (x : ∀ n, M n) (hpoint : ∀ n, Phi n (u n) = x n)
-    (hmetric : ∀ n (z : standardCapWindow D) (v w : TangentSpace ThreeModel z),
+    (hmetric : ∀ n (z : standardCapWindow D) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       (g n).inner z v w = (scaleMetric (q n) (hq n) (h n)).inner (Phi n z)
-        (mfderiv ThreeModel ThreeModel (Phi n) z v) (mfderiv ThreeModel ThreeModel (Phi n) z w)) :
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Phi n) z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Phi n) z w)) :
     ∃ (phi : ℕ → ℕ) (z : standardCapWindow D), StrictMono phi ∧
       ‖z.val‖ ≤ transitionEnd ∧ Tendsto (u ∘ phi) atTop (𝓝 z) ∧
-      ∃ hlim : 1 ≤ metricScalarAt Geometry.Neck.StandardCap.metric z.val,
+      ∃ hlim : 1 ≤ metricScalarAt DifferentialGeometry.Geometry.Neck.metric z.val,
       Tendsto (fun n => metricScalarAt (h (phi n)) (x (phi n)) / q (phi n)) atTop
-        (𝓝 (metricScalarAt Geometry.Neck.StandardCap.metric z.val)) ∧
+        (𝓝 (metricScalarAt DifferentialGeometry.Geometry.Neck.metric z.val)) ∧
       ∃ hR : ∀ n, 0 < metricScalarAt (h (phi n)) (x (phi n)),
         MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
           (fun n => localPullMetric
             (scaleMetric (metricScalarAt (h (phi n)) (x (phi n))) (hR n) (h (phi n)))
             (Phi (phi n)) (hPhi (phi n)))
-          (scaleMetric (metricScalarAt Geometry.Neck.StandardCap.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
-            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
-          (scaleMetric (metricScalarAt Geometry.Neck.StandardCap.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
-            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) := by
+          (scaleMetric (metricScalarAt DifferentialGeometry.Geometry.Neck.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)))
+          (scaleMetric (metricScalarAt DifferentialGeometry.Geometry.Neck.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))) := by
   classical
-  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
+  let gRef := DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)
   let K : Set (standardCapWindow D) := {y | ‖y.val‖ ≤ r}
   have hK : IsCompact K := by
-    have hc : IsCompact {z : ThreeSpace | ‖z‖ ≤ r} := by
-      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : ThreeSpace) r
+    have hc : IsCompact {z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace | ‖z‖ ≤ r} := by
+      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) r
     exact _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hc (by
       intro z hz
       exact ⟨⟨z, hz.trans_lt hrD⟩, rfl⟩)
@@ -68,7 +67,7 @@ theorem exists_scalar_normalized_marked_window_limit
     rw [hmetricEq, metricScalarAt_localPull, metricScalarAt_scaleMetric, hpoint]
     ring
   obtain ⟨phi, z, hphi, hz, hmarklim, hscalarlim, hlim, hpositive⟩ :=
-    Geometry.Neck.StandardCap.exists_subseq_marked_scalar_limit_of_metric_cp_convergence D r hmark hrD N hN g hconv u hu
+    DifferentialGeometry.Geometry.Neck.exists_subseq_marked_scalar_limit_of_metric_cp_convergence D r hmark hrD N hN g hconv u hu
   obtain ⟨N0, hN0⟩ := eventually_atTop.mp hpositive
   let ind : ℕ → ℕ := fun n => phi (n + N0)
   have hshift : StrictMono (fun n : ℕ => n + N0) := strictMono_id.add_const N0
@@ -98,8 +97,8 @@ theorem exists_scalar_normalized_marked_window_limit
     rw [scaleMetric_inner, hmetric (ind n), localPullMetric_inner, scaleMetric_inner,
       scaleMetric_inner, hscalarEq]
     field_simp [(hq (ind n)).ne']
-  have hlimAmbient : metricScalarAt gRef z = metricScalarAt Geometry.Neck.StandardCap.metric z.val :=
-    metricScalarAt_restrictOpen Geometry.Neck.StandardCap.metric (standardCapWindow D) z
+  have hlimAmbient : metricScalarAt gRef z = metricScalarAt DifferentialGeometry.Geometry.Neck.metric z.val :=
+    RicciRestriction.metricScalarAt_restrictOpen DifferentialGeometry.Geometry.Neck.metric (standardCapWindow D) z
   refine ⟨ind, z, hind, hz, hmarklim', hlimAmbient ▸ hlim, ?_, hR, ?_⟩
   · simpa only [hscalarEq, hlimAmbient] using hscalarlim'
   · simpa only [hnormalEq, hlimAmbient] using hnorm

@@ -10,20 +10,19 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-namespace CurveMap
 
-theorem ds_ricci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+
+theorem ds_ricci_eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (V W : c.Field (I := I)) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => V y t) x) x)
@@ -39,7 +38,7 @@ theorem ds_ricci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
     · exact hW)
   have hv (y τ : ℝ) : (fun i => ![V, W] i y τ) = vec2 (V y τ) (W y τ) := by
     funext i; fin_cases i <;> rfl
-  simp only [hv, SolutionFamily.ricci_apply, Fin.sum_univ_two, Matrix.cons_val_zero,
+  simp only [hv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, Fin.sum_univ_two, Matrix.cons_val_zero,
     Matrix.cons_val_one] at hh
   have h0 : Function.update (vec2 (V x t) (W x t)) 0 (c.Ds G.metric V x t) =
       vec2 (c.Ds G.metric V x t) (W x t) := by
@@ -48,9 +47,9 @@ theorem ds_ricci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
       vec2 (V x t) (c.Ds G.metric W x t) := by
     funext i; fin_cases i <;> rfl
   rw [h0, h1] at hh
-  simpa only [nablaRicci, SolutionFamily.connection, add_assoc] using hh
+  simpa only [nablaRicci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, add_assoc] using hh
 
-theorem ds_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_nablaRicci_eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U V W : c.Field (I := I)) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hU : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => U y t) x) x)
@@ -93,7 +92,7 @@ theorem ds_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M
       nablaRicci G t (c.lift x t) (U x t) (V x t) (c.Ds G.metric W x t)) at hh
   exact hh.trans (by ring)
 
-theorem ds_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_riemannCurvature_eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U V W Z : c.Field (I := I)) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hU : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => U y t) x) x)
@@ -139,7 +138,7 @@ theorem ds_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I := I) (
   exact hh.trans (by ring)
 
 omit [I.Boundaryless] in
-theorem contDiffAt_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem contDiffAt_riemannCurvature_eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U V W Z : c.Field (I := I)) (x t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun y => c.lift y t) x)
     (hU : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, U y t⟩ : TangentBundle I M)) x)
@@ -157,7 +156,7 @@ theorem contDiffAt_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I
       · exact hZ)
 
 omit [I.Boundaryless] in
-theorem contDiffAt_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem contDiffAt_nablaRicci_eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U V W : c.Field (I := I)) (x t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun y => c.lift y t) x)
     (hU : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, U y t⟩ : TangentBundle I M)) x)
@@ -176,7 +175,7 @@ theorem contDiffAt_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I)
 variable [CompleteSpace E] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem ds_ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_ricciTangent (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     c.ds G.metric (c.ricciTangent G) x t =
@@ -185,11 +184,11 @@ theorem ds_ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
       G.ricciAt t (c.lift x t) (vec2 (c.curvatureVector G.metric x t) (c.unitTangent G.metric x t)) +
       G.ricciAt t (c.lift x t) (vec2 (c.unitTangent G.metric x t) (c.curvatureVector G.metric x t)) := by
   have hγ := (contMDiffOn_univ.mp (c.space_slice_contMDiffOn J hc t ht)).mdifferentiable (by simp) x
-  have hT := chartRep_diff _ _ (c.unitTangent_contMDiff G.metric J hc hi t ht) x
+  have hT := ParallelTransport.Derivative.chartRep_diff _ _ (c.unitTangent_contMDiff G.metric J hc hi t ht) x
   exact c.ds_ricci_eval G (c.unitTangent G.metric) (c.unitTangent G.metric) x t hγ hT hT
 
 omit [SigmaCompactSpace M] in
-theorem ds_ds_ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_ds_ricciTangent (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     let T := c.unitTangent G.metric
@@ -211,8 +210,8 @@ theorem ds_ds_ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M
     contMDiffOn_univ.mp (c.space_slice_contMDiffOn J hc t ht)
   have hT := c.unitTangent_contMDiff G.metric J hc hi t ht
   have hH := c.curvatureVector_contMDiff G.metric J hc hi t ht
-  have hTr := chartRep_diff _ _ hT x
-  have hHr := chartRep_diff _ _ hH x
+  have hTr := ParallelTransport.Derivative.chartRep_diff _ _ hT x
+  have hHr := ParallelTransport.Derivative.chartRep_diff _ _ hH x
   have hN : DifferentiableAt ℝ
       (fun y => nablaRicci G t (c.lift y t) (T y t) (T y t) (T y t)) x :=
     (c.contDiffAt_nablaRicci_eval G T T T x t (hγ x) (hT x) (hT x) (hT x)).differentiableAt (by simp)
@@ -256,7 +255,7 @@ theorem inner_Ds_Ds_curvatureVector_unitTangent
       (fun y => (⟨c.lift y t, c.Ds g (c.curvatureVector g) y t⟩ : TangentBundle I M)) := by
     have hs := (c.speed_contDiff g J hc hi t ht).inv (fun y => (c.speed_pos g hi y t ht).ne')
     exact hs.contMDiff.smul_bundle (fun y =>
-      contMDiffAt_covDerivAlong (g t) (m := ⊤) (n := ⊤) (by simp) (hH y))
+      ParallelTransport.Derivative.contMDiffAt_covDerivAlong (g t) (m := ⊤) (n := ⊤) (by simp) (hH y))
   have hh := c.ds_inner g J hc (c.Ds g (c.curvatureVector g)) (c.unitTangent g) x t ht hD hT
   have heq : (fun y => (g t).inner (c.lift y t) (c.Ds g (c.curvatureVector g) y t)
       (c.unitTangent g y t)) = fun y => -c.curvatureSq g y t :=
@@ -273,7 +272,7 @@ theorem inner_Ds_Ds_curvatureVector_unitTangent
   linarith
 
 omit [SigmaCompactSpace M] in
-theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (Z : c.Field (I := I)) (x t : ℝ) (ht : t ∈ J)
     (hZ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -305,9 +304,9 @@ theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : SolutionFamily (I := 
     contMDiffOn_univ.mp (c.space_slice_contMDiffOn J hc t ht)
   have hT := c.unitTangent_contMDiff G.metric J hc hi t ht
   have hH := c.curvatureVector_contMDiff G.metric J hc hi t ht
-  have hTr := chartRep_diff _ _ hT x
-  have hHr := chartRep_diff _ _ hH x
-  have hZr := chartRep_diff _ _ hZ x
+  have hTr := ParallelTransport.Derivative.chartRep_diff _ _ hT x
+  have hHr := ParallelTransport.Derivative.chartRep_diff _ _ hH x
+  have hZr := ParallelTransport.Derivative.chartRep_diff _ _ hZ x
   have hR : DifferentiableAt ℝ
       (fun y => G.rm04At t (c.lift y t) (vec4 (Hc y t) (T y t) (T y t) (Z y t))) x :=
     (c.contDiffAt_riemannCurvature_eval G Hc T T Z x t (hγ x) (hH x) (hT x) (hT x) (hZ x)).differentiableAt (by simp)
@@ -341,7 +340,7 @@ theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : SolutionFamily (I := 
   ring
 
 omit [SigmaCompactSpace M] in
-theorem ds_q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_q (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     c.ds G.metric (c.q G) x t =
@@ -355,7 +354,7 @@ theorem ds_q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
   rw [c.ds_add G.metric _ _ x t hk hρ, c.ds_curvatureSq_eq G.metric J hc hi x t ht]
 
 omit [SigmaCompactSpace M] in
-theorem ds_ds_q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_ds_q (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     c.ds G.metric (c.ds G.metric (c.q G)) x t =
@@ -370,7 +369,7 @@ theorem ds_ds_q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
   have hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, V y t⟩ : TangentBundle I M)) := by
     have hs := (c.speed_contDiff G.metric J hc hi t ht).inv (fun y => (c.speed_pos G.metric hi y t ht).ne')
     exact hs.contMDiff.smul_bundle (fun y =>
-      contMDiffAt_covDerivAlong (G.metric t) (m := ⊤) (n := ⊤) (by simp) (hH y))
+      ParallelTransport.Derivative.contMDiffAt_covDerivAlong (G.metric t) (m := ⊤) (n := ⊤) (by simp) (hH y))
   have hpair := c.differentiableAt_inner_slice G.metric J hc V Hc x t ht hV hH
   have h2pair : DifferentiableAt ℝ
       (fun y => 2 * (G.metric t).inner (c.lift y t) (V y t) (Hc y t)) x := hpair.const_mul 2
@@ -393,7 +392,7 @@ theorem ds_ds_q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
   change 2 * (_ + c.normSq G.metric V x t) + _ = _
   ring
 
-variable {D : RealTimeInterval} {a b s u : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

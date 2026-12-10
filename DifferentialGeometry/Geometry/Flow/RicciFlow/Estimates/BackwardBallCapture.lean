@@ -13,20 +13,20 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
 theorem exists_uniform_backward_ball_capture (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧
-      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
         [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
         {a t : ℝ} (hat : a < t)
-        (S : SolutionFamily (I := ThreeModel) (M := M))
-        (_hSol : IsSolutionOn S (RealTimeInterval.closed a t hat.le)) (p : M) (r : ℝ), 0 < r →
+        (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := M))
+        (_hSol : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a t hat.le)) (p : M) (r : ℝ), 0 < r →
         τ * r ^ 2 ≤ t - a →
         (∀ s ∈ Icc (t - τ * r ^ 2) t,
           ∀ x ∈ riemannianClosedBallOf (S.metric t) p (3 * r),
@@ -49,13 +49,13 @@ theorem exists_uniform_backward_ball_capture (K : ℝ) :
     linarith
   refine ⟨τ, hτ, ?_⟩
   intro M _ _ _ _ _ a t hat S _hSol p r hr hage hRm s hs
-  have huse : IsSolutionOn S (RealTimeInterval.closed a t hat.le) := _hSol
+  have huse : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a t hat.le) := _hSol
   have hδ : 0 < τ * r ^ 2 := mul_pos hτ (sq_pos_of_pos hr)
   have hab : a < t := hat
   have hsa : s ∈ Icc a t := ⟨by linarith [hs.1, hage], hs.2⟩
   let V : Opens M :=
     ⟨riemannianBallOf (S.metric t) p (3 * r),
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   let pV : V := ⟨p, by
     change riemannianEDistOf (S.metric t) p p < ENNReal.ofReal (3 * r)
     rw [riemannianEDistOf_self]
@@ -67,7 +67,7 @@ theorem exists_uniform_backward_ball_capture (K : ℝ) :
     intro x hx
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hR3)
   have hclosed (u ρ : ℝ) : IsClosed (riemannianClosedBallOf (S.metric u) p ρ) :=
-    isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (S.metric u) p)
+    isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric u) p)
       continuous_const
   have hcpt : IsCompact (riemannianClosedBallOf (S.metric t) p R) :=
     (hclosed t R).isCompact
@@ -105,9 +105,9 @@ theorem exists_uniform_backward_ball_capture (K : ℝ) :
         hsource hx
       exact hxV.le
     let a' : ℝ := t - τ * r ^ 2
-    have hcarrier' : Icc a' t ⊆ (RealTimeInterval.closed a t hat.le).carrier :=
+    have hcarrier' : Icc a' t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a t hat.le).carrier :=
       fun u hu => ⟨by dsimp only [a'] at hu; linarith [hu.1, hage], hu.2⟩
-    have hregular' : Ioo a' t ⊆ (RealTimeInterval.closed a t hat.le).regular :=
+    have hregular' : Ioo a' t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a t hat.le).regular :=
       fun u hu => ⟨by dsimp only [a'] at hu; linarith [hu.1, hage], hu.2⟩
     have hRm' (u : ℝ) (hu : u ∈ Icc a' t) :
         normSq0S (S.metric u) x.val 4 (S.rm04 u x.val) ≤ K / r ^ 4 := by
@@ -116,15 +116,15 @@ theorem exists_uniform_backward_ball_capture (K : ℝ) :
       exact hRm u hu x.val hx3
     have hh := (metric_inner_exp_bounds_of_curvature_bound S huse
       hcarrier' hregular' x.val hRm' ⟨by dsimp only [a']; linarith [hδ.le], le_rfl⟩ hs w).2
-    have hexp : Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
+    have hexp : Real.exp (2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 *
         Real.sqrt (K / r ^ 4) * |t - s|) = L ^ 2 := by
       dsimp only [L]
       rw [← Real.exp_nat_mul]
       congr 1
-      norm_num [ThreeSpace]
+      norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       ring
     simpa only [hexp] using hh
-  have hcapture := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
+  have hcapture := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens
     (S.metric s) (S.metric t) V (Subtype.val : V → M)
     (isLocalDiffeomorph_subtype_val V) Subtype.val_injective pV
     hR hL hcpt hsource hlower

@@ -18,7 +18,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 
@@ -107,12 +107,12 @@ private noncomputable def chartPuncturedOpens {M : Type u} [TopologicalSpace M]
 
 private noncomputable def chartPuncturedMap {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) : puncturedBallTwo → chartPuncturedOpens c :=
-  DifferentialGeometry.PartialDiffeomorph.opensMap c.chart (fun _ hx => hx)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap c.chart (fun _ hx => hx)
 
 private theorem chartPuncturedMap_isOpenEmbedding {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     IsOpenEmbedding (chartPuncturedMap c) :=
-  DifferentialGeometry.PartialDiffeomorph.opensMap_isOpenEmb c.chart
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_isOpenEmb c.chart
     (puncturedBallTwo_subset_chart_source c) (fun _ hx => hx)
 
 private noncomputable def ballChartCollarCore {M : Type u} [TopologicalSpace M]
@@ -129,25 +129,25 @@ private theorem ballChartCollarCore_isOpenEmbedding {M : Type u} [TopologicalSpa
 noncomputable def ballChartCollarMap {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) : CellBoundary 3 × ℝ → M :=
   fun p => c.chart
-    ((1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
+    ((1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
       (p.1 : E3))
 
 private theorem one_add_radius_pos (t : ℝ) :
-    0 < 1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) := by
-  have h := Set.mem_Ioo.mp ((TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1).2)
+    0 < 1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) := by
+  have h := Set.mem_Ioo.mp ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1).2)
   linarith [h.1]
 
 private theorem one_add_radius_lt_one_iff (t : ℝ) :
-    1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 1 ↔ t < 0 := by
-  have h1 : (1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 1) ↔
-      ((TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 0 := by
+    1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 1 ↔ t < 0 := by
+  have h1 : (1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 1) ↔
+      ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos t : Set.Ioo (-1 : ℝ) 1) : ℝ) < 0 := by
     constructor <;> intro h <;> linarith
   rw [h1]
-  exact TwoSidedCollar.realHomeomorphIoo_neg_iff 1 one_pos t
+  exact TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo_neg_iff 1 one_pos t
 
 private theorem one_add_radius_zero :
-    1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos (0 : ℝ) : Set.Ioo (-1 : ℝ) 1) : ℝ) = 1 := by
-  rw [TwoSidedCollar.realHomeomorphIoo_zero]
+    1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos (0 : ℝ) : Set.Ioo (-1 : ℝ) 1) : ℝ) = 1 := by
+  rw [TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo_zero]
   norm_num
 
 theorem ballChartCollarMap_isOpenEmbedding {M : Type u} [TopologicalSpace M]
@@ -155,7 +155,7 @@ theorem ballChartCollarMap_isOpenEmbedding {M : Type u} [TopologicalSpace M]
     IsOpenEmbedding (ballChartCollarMap c) :=
   (ballChartCollarCore_isOpenEmbedding c).comp
     (((Homeomorph.refl (CellBoundary 3)).prodCongr
-      (TwoSidedCollar.realHomeomorphIoo 1 one_pos)).isOpenEmbedding)
+      (TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos)).isOpenEmbedding)
 
 noncomputable def closedCellOfBallChart {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) : ClosedCell 3 → M :=
@@ -217,10 +217,10 @@ private theorem chart_mem_chart_ball_iff {M : Type u} [TopologicalSpace M]
 theorem ballChartCollarMap_mem_complement_iff {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) (p : CellBoundary 3 × ℝ) :
     ballChartCollarMap c p ∈ embeddedCellComplement (closedCellOfBallChart c) ↔ 0 ≤ p.2 := by
-  have hsrc : (1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
+  have hsrc : (1 + ((TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
       (p.1 : E3) ∈ c.chart.source :=
     puncturedBallTwo_subset_chart_source c
-      (radialHomeomorph_mem (p.1, (TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2))
+      (radialHomeomorph_mem (p.1, (TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2))
   rw [ballChartCollarMap, embeddedCellComplement, Set.mem_compl_iff,
     embeddedCellInteriorImage_closedCellOfBallChart, chart_mem_chart_ball_iff c hsrc,
     mem_ball_zero_one_iff, norm_smul_cellBoundary p.1 _ (one_add_radius_pos p.2).le,
@@ -315,7 +315,7 @@ noncomputable def ballChartCellComplementHomeomorph {M : Type u} [TopologicalSpa
     rfl
   exact Homeomorph.setCongr hset
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen
 
 namespace DifferentialGeometry.Topology
 
@@ -326,13 +326,13 @@ theorem BallChart.simplyConnectedSpace_iff_punctured
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     (c : BallChart 3 (𝓡 3) M) :
     SimplyConnectedSpace M ↔ SimplyConnectedSpace c.Punctured := by
-  let B := smoothEmbeddedClosedThreeCellWithCollarOfBallChart c
-  let d := ballChartCellComplementHomeomorph c
+  let B := VanKampen.smoothEmbeddedClosedThreeCellWithCollarOfBallChart c
+  let d := VanKampen.ballChartCellComplementHomeomorph c
   constructor
   · intro h
     let _ : SimplyConnectedSpace M := h
     let _ : PathConnectedSpace B.complement :=
-      pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
+      VanKampen.pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
         B.toFun B.injective_toFun B.continuous_toFun B.isSmoothEmbedding_interior
         B.twoSidedCollar
     let x : B.complement := Classical.choice inferInstance
@@ -345,11 +345,11 @@ theorem BallChart.simplyConnectedSpace_iff_punctured
   · intro h
     let _ : SimplyConnectedSpace c.Punctured := h
     let _ : SimplyConnectedSpace B.complement := d.toHomotopyEquiv.simplyConnectedSpace
-    have hopen := isOpen_embeddedCellInteriorImage_of_isSmoothEmbedding B.toFun
+    have hopen := VanKampen.isOpen_embeddedCellInteriorImage_of_isSmoothEmbedding B.toFun
       B.isSmoothEmbedding_interior
-    let a := cellAdjunctionHomeomorphOfEmbeddedCell B.toFun B.injective_toFun
+    let a := VanKampen.cellAdjunctionHomeomorphOfEmbeddedCell B.toFun B.injective_toFun
       B.continuous_toFun hopen
-    let _ : Nonempty (CellBoundary 3) := ⟨CellAttachment.cellBoundaryThreeNorth⟩
+    let _ : Nonempty (CellBoundary 3) := ⟨VanKampen.cellBoundaryThreeNorth⟩
     let _ : PathConnectedSpace (ClosedCell 3) := by
       apply (isPathConnected_iff_pathConnectedSpace
         (F := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1})).mp
@@ -359,9 +359,9 @@ theorem BallChart.simplyConnectedSpace_iff_punctured
       exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).isPathConnected
         ⟨0, by simp⟩
     let _ : PathConnectedSpace (CellAdjunctionSpace 3
-        (embeddedCellBoundaryMap B.toFun B.injective_toFun)) :=
+        (VanKampen.embeddedCellBoundaryMap B.toFun B.injective_toFun)) :=
       pathConnectedSpace_adjunctionSpace (cellBoundaryInclusion 3)
-        (embeddedCellBoundaryMap B.toFun B.injective_toFun)
+        (VanKampen.embeddedCellBoundaryMap B.toFun B.injective_toFun)
     let _ : PathConnectedSpace M := a.surjective.pathConnectedSpace a.continuous
     let x : B.complement := Classical.choice inferInstance
     let e := B.fundamentalGroupComplementEquiv x

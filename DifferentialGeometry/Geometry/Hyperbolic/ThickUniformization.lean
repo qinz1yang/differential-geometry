@@ -14,10 +14,10 @@ open scoped Manifold ContDiff Bundle ENNReal
 open DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
-open DifferentialGeometry.LatticeCompactness (thickPart)
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices (thickPart)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -27,28 +27,28 @@ universe u
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
 local instance ThickUniformization.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
 private theorem mglA_mem_thickPart_of_mem_finiteLocus (Γ : Subgroup (PO 3 1))
     (htf : ∀ a : Γ, IsOfFinOrder a → a = 1) {r : ℝ} {x : HUpper 3}
-    (hx : x ∈ OrbifoldStrata.finiteLocus (Nat.le_add_left 1 2) Γ r) :
+    (hx : x ∈ LorentzModel.Orbifolds.finiteLocus (Nat.le_add_left 1 2) Γ r) :
     x ∈ thickPart (Nat.le_add_left 1 2) Γ r := by
   intro γ hγ
   by_contra hlt
-  let K := OrbifoldStrata.closedSmallSubgroup (Nat.le_add_left 1 2) Γ r x
+  let K := LorentzModel.Orbifolds.closedSmallSubgroup (Nat.le_add_left 1 2) Γ r x
   let _ : Finite K := hx
   have hmem : (γ : PO 3 1) ∈ K :=
     Subgroup.subset_closure ⟨γ.2, by rw [dist_comm]; exact (not_le.mp hlt).le⟩
-  have hle : K ≤ Γ := OrbifoldStrata.closedSmallSubgroup_le (Nat.le_add_left 1 2) Γ r x
+  have hle : K ≤ Γ := LorentzModel.Orbifolds.closedSmallSubgroup_le (Nat.le_add_left 1 2) Γ r x
   have hfin : IsOfFinOrder γ :=
     (Subgroup.inclusion hle).isOfFinOrder (isOfFinOrder_of_finite (⟨γ, hmem⟩ : K))
   exact hγ (htf γ hfin)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_thick_uniformization :
     ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
       ∃ (Γ : Subgroup (PO 3 1)) (_ : DiscreteTopology Γ) (_ : IsCancelSMul Γ (HUpper 3))
@@ -63,7 +63,7 @@ theorem exists_thick_uniformization :
               (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w)) ∧
         ∃ x : HUpper 3, x ∈ thickPart (Nat.le_add_left 1 2) Γ ε := by
   have hmargulis :=
-    BoundaryStabilizer.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
+    LorentzModel.Boundary.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
   obtain ⟨ε₀, hε₀, hgeom⟩ := hmargulis
   refine ⟨ε₀ / 2, half_pos hε₀, fun H => ?_⟩
   classical
@@ -146,7 +146,7 @@ theorem exists_thick_uniformization :
   have htf : ∀ a : σ.range, IsOfFinOrder a → a = 1 := fun a ha =>
     (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
       g H.complete (-1 / 4) hκ o hsec i a).mp ha
-  have hfinitelocus := OrbifoldThinRegions.finiteLocus_nonempty (Nat.le_add_left 1 2)
+  have hfinitelocus := LorentzModel.Orbifolds.finiteLocus_nonempty (Nat.le_add_left 1 2)
     (by norm_num) σ.range hΓ (half_pos hε₀).le (half_lt_self hε₀) (hgeom σ.range hΓ)
   obtain ⟨x, hx⟩ := hfinitelocus
   exact ⟨σ.range, inferInstance, inferInstance, e, he, hmetric, x,

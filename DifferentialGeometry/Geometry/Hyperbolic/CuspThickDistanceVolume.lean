@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Measure
@@ -62,9 +62,9 @@ theorem cusp_measure_le_torusArea_exp_mul (Hc : HyperbolicCusp) {S : Set (Topolo
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
 theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
-    paramDensity H.metric (T.cuspMap i ∘ cuspAngleParam) v ≤
+    Analysis.Integration.Measure.Parametric.paramDensity H.metric (T.cuspMap i ∘ cuspAngleParam) v ≤
       cuspAngleConstant * (Real.exp (-v 2) *
-        paramDensity (T.cusp i).torusMetric Measure.torusAngleParam (cuspCoordEquiv v).1) := by
+        Analysis.Integration.Measure.Parametric.paramDensity (T.cusp i).torusMetric Measure.torusAngleParam (cuspCoordEquiv v).1) := by
   set gT := (T.cusp i).torusMetric
   set u := (cuspCoordEquiv v).1
   set B : LinearMap.BilinForm ℝ E₃ :=
@@ -73,8 +73,8 @@ theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
   have hBapp : ∀ x y : E₃, B x y = cuspModelForm gT u (v 2) (cuspCoordEquiv x) (cuspCoordEquiv y) :=
     fun x y => rfl
   have hsqrt : Real.sqrt (LinearMap.BilinForm.toMatrix
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃) B).det =
-      cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT Measure.torusAngleParam u) :=
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E₃) B).det =
+      cuspAngleConstant * (Real.exp (-v 2) * Analysis.Integration.Measure.Parametric.paramDensity gT Measure.torusAngleParam u) :=
     sqrt_det_toMatrix_cuspModelForm_comp gT u (v 2)
   have hsymm : ∀ x y, B x y = B y x := by
     intro x y
@@ -90,7 +90,7 @@ theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
     intro x
     rw [mfderiv_comp v hmap hparam]
     rfl
-  have h := paramDensity_le_rpow_mul_sqrt_det H.metric (T.cuspMap i ∘ cuspAngleParam) v hsymm
+  have h := Analysis.Integration.Measure.Parametric.paramDensity_le_rpow_mul_sqrt_det H.metric (T.cuspMap i ∘ cuspAngleParam) v hsymm
     (zero_le_one : (0 : ℝ) ≤ 1) (fun x => by
       rw [hchain, one_mul]
       refine le_of_eq ?_
@@ -122,7 +122,7 @@ theorem volume_cuspMap_image_le {S : Set (Topology.Torus × ℝ)}
   have hT : T.cuspMap i '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S) =
       (T.cuspMap i ∘ cuspAngleParam) '' KS := by
     rw [image_lift_eq_image_cuspAngleSet, image_comp]
-  rw [hT, riemannianVolumeMeasure_image_eq H.metric hUo hKm hKU hΨ hinj,
+  rw [hT, Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq H.metric hUo hKm hKU hΨ hinj,
     ← setLIntegral_cuspAngleSet_eq (T.cusp i).torusMetric hS]
   refine setLIntegral_mono' hKm fun v hv => ?_
   exact ENNReal.ofReal_le_ofReal (paramDensity_cuspMap_cuspAngle_le T i (hKU hv))

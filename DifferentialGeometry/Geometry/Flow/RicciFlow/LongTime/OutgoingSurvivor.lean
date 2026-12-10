@@ -17,8 +17,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem old_scalar_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (z : E.old) :
+theorem old_scalar_eq {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (z : E.old) :
     metricScalarAt E.terminal.metric (E.oldTerminal z) =
       metricScalarAt E.outputMetric (E.oldOutput z) := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
@@ -27,15 +27,15 @@ theorem old_scalar_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
       (fun w : E.old => metricScalarAt E.outputMetric (E.oldOutput w))
       ((𝓡∂ 3).interior E.old) := by
     intro w hw
-    exact MetricCutCapEvent.RegularCrossing.scalar_eq E
+    exact EventData.MetricCutCapEvent.RegularCrossing.scalar_eq E
       (p := E.oldTerminal w) ⟨w, hw, (E.oldTerminal_eq w).symm, rfl⟩
   exact congrFun (Continuous.ext_on (ModelWithCorners.dense_interior (𝓡∂ 3))
     ((metricScalar_smooth E.terminal.metric).continuous.comp E.oldTerminal_isSmoothEmbedding.contMDiff.continuous)
     ((metricScalar_smooth E.outputMetric).continuous.comp E.oldOutput.continuous)
     heq) z
 
-theorem crossing_mem_interior_oldOutput {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) {x : E.incoming.terminalRegularOpen} {y : Q.Carrier}
+theorem crossing_mem_interior_oldOutput {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) {x : E.incoming.terminalRegularOpen} {y : Q.Carrier}
     (hcross : E.RegularCrossing x.val y) : y ∈ interior (range E.oldOutput) := by
   obtain ⟨F, _, _, _, hy, hFcross, _⟩ := hcross.exists_survivor_partialDiffeomorph E
   apply interior_maximal (t := F.target) ?_ F.open_target hy
@@ -44,7 +44,7 @@ theorem crossing_mem_interior_oldOutput {P Q : OrientedThreeStage.{u}} {a s : �
   exact ⟨z, hz.trans (F.right_inv hq)⟩
 
 theorem low_scalar_oldOutput_mem_interior
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
     (hδ : ∀ j, R.delta j ≤ 1 / 2)
     (hscale : ∀ j, L < (1 - 4323 * R.delta j) * (R.neck j).scale)
@@ -73,7 +73,7 @@ theorem low_scalar_oldOutput_mem_interior
   exact crossing_mem_interior_oldOutput E hcross
 
 theorem outgoing_low_scalar_subset_oldInterior
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
     (hδ : ∀ j, R.delta j ≤ 1 / 2)
     (hscale : ∀ j, L < (1 - 4323 * R.delta j) * (R.neck j).scale)
@@ -97,7 +97,7 @@ theorem outgoing_low_scalar_subset_oldInterior
   · exact absurd (interior_subset (crossing_mem_interior_oldOutput (H.event i) hcross)) (h hy)
 
 theorem outgoing_survivor_chart_of_nominal_threshold
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -106,13 +106,13 @@ theorem outgoing_survivor_chart_of_nominal_threshold
     (hscalar : ∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ K / r ^ 2)
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.target ∧ E x = y ∧
       (∀ q ∈ U, (H.event i).RegularCrossing (E.symm q).val q) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   have hsub := outgoing_low_scalar_subset_oldInterior R
     (fun j => (hδ j).trans (by norm_num))

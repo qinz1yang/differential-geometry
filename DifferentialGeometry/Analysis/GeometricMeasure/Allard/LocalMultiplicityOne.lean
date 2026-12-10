@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 section Translation
 
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 omit [FiniteDimensional ℝ E] in
-theorem Rectifiable.hasWeightedApproximateTangentSpaceAt_preimage_add_iff {n : ℕ} {M : Set E}
+theorem Allard.hasWeightedApproximateTangentSpaceAt_preimage_add_iff {n : ℕ} {M : Set E}
     {θ : E → ℝ} {x c : E} {P : Submodule ℝ E} :
     HasWeightedApproximateTangentSpaceAt n ((fun y => y + c) ⁻¹' M) (fun y => θ (y + c)) x P ↔
       HasWeightedApproximateTangentSpaceAt n M θ (x + c) P := by

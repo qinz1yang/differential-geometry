@@ -37,7 +37,7 @@ noncomputable def solidTorusCircleHomotopyEquiv
     T ≃ₕ S1 :=
   (Classical.choice hT).toHomotopyEquiv.trans
     ((Homeomorph.prodComm D2 S1).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex S1 (convex_closedBall _ _)
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex S1 (convex_closedBall _ _)
         ⟨0, Metric.mem_closedBall_self zero_le_one⟩))
 
 noncomputable def IsTopologicalSolidTorus.integralSingularHomologyOneEquivInt
@@ -79,7 +79,7 @@ theorem IsTopologicalSolidTorus.hurewiczOne_injective {S : Set E3}
 theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_hurewiczOne_injective
     {Y : Type u} [TopologicalSpace Y] {G T : Set Y} (hH : CarriesFirstHomologyOnto G T)
     (hG : IsPathConnected G) (hT : ∀ x : T, Function.Injective (hurewiczOne x)) :
-    CarriesFundamentalGroupOnto G T := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G T := by
   refine ⟨hH.1, fun hGT x γ => ?_⟩
   let i : C(G, T) := ⟨inclusion hGT, continuous_inclusion hGT⟩
   let _ : PathConnectedSpace G := isPathConnected_iff_pathConnectedSpace.mp hG
@@ -93,7 +93,7 @@ theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_hurewiczOne_inje
 theorem IsTopologicalSolidTorus.carriesFundamentalGroupOnto_of_carriesFirstHomologyOnto
     {Y : Type u} [TopologicalSpace Y] {G T : Set Y} (hT : IsTopologicalSolidTorus T)
     (hH : CarriesFirstHomologyOnto G T) (hG : IsPathConnected G) :
-    CarriesFundamentalGroupOnto G T :=
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G T :=
   hH.carriesFundamentalGroupOnto_of_hurewiczOne_injective hG
     fun x => (hT.hurewiczOne_bijective x).1
 

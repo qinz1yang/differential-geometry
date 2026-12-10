@@ -51,7 +51,7 @@ open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -111,7 +111,7 @@ theorem gradient_product_local (g : SmoothRiemannianMetric I M)
   filter_upwards [hf, hh] with y hfy hhy
   exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) (gradientFun_mul g hfy hhy)
 
-theorem parabolic_cutoff_pair_le (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+theorem parabolic_cutoff_pair_le (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε t : ℝ) (χ : ℝ → M → ℝ) (x : M)
     (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (huniq : UniqueDiffWithinAt ℝ (Icc 0 T) t)
@@ -186,21 +186,21 @@ theorem parabolic_cutoff_pair_le (G : MetricConnectionFamily (I := I) (M := M) �
   have hqP : parabolicOperatorWithDrift G T (fun _ _ => 0) q t x ≤ 2 * ε * φ t x := by
     have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
-    simp only [gradientAt] at hq
+    simp only [Family.gradientAt] at hq
     dsimp only [q]
     nlinarith only [hq, hp, hg0]
   have hUP : parabolicOperatorWithDrift G T (fun _ _ => 0) U t x ≤
       (φ t x ^ 2) * (-w + a * (u t x + 1)) + 18 * ε * φ t x * u t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPu (sq_nonneg (φ t x))
     have hp2 := mul_le_mul_of_nonneg_left hqP hu
-    simp only [gradientAt] at hqu
+    simp only [Family.gradientAt] at hqu
     dsimp only [U, q] at hqu ⊢
     nlinarith only [hqu, hp1, hp2, hcrossU]
   have hVP : parabolicOperatorWithDrift G T (fun _ _ => 0) V t x ≤
       -φ t x * u t x + b * φ t x + 5 * ε * v t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPv hφ.1
     have hp2 := mul_le_mul_of_nonneg_left F.parabolic_le hv
-    simp only [gradientAt] at hφv
+    simp only [Family.gradientAt] at hφv
     dsimp only [V]
     nlinarith only [hφv, hp1, hp2, hcrossV]
   have hεterm : ε * φ t x * u t x ≤ φ t x * u t x := by

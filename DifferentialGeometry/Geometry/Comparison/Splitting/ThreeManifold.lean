@@ -36,12 +36,12 @@ noncomputable section
 open Bundle WithLp
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 open DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -75,8 +75,8 @@ theorem exists_productChart_of_metricSplitting {N W : Type} [MetricSpace N] [Cha
         mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p ((1 : ℝ), (0 : E2)) ∈
           G.finiteMinimizingDirectionsTo
             {e.symm (WithLp.toLp 2 ((e (Θ p)).fst + ℓ, (e (Θ p)).snd))} (Θ p) := by
-  let _ := splittingFactorChartedSpace G hk hnorm e
-  let _ := splittingFactor_isManifold_one G hk hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace G hk hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one G hk hnorm e
   obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, hφ, hφs, -, ⟨ψ, hψ⟩, κ, hκ, hsecS, hR⟩ :=
     surfaceFactor_smoothCarrier_oriented_noncompact G hk hnorm hsec oN e
   obtain ⟨Θ, he, hpull, hvert⟩ :=
@@ -109,4 +109,4 @@ theorem exists_productChart_verticalField_of_metricSplitting {N W : Type} [Metri
   exact ⟨S, mS, cS, iS, ψ, Θ, he, fun p =>
     mfderiv_edgeCylinder_eq_verticalField G e Θ (fun p => hvert p ℓ hℓ) V hVdir p⟩
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Comparison.Splitting

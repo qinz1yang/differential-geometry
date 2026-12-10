@@ -17,8 +17,8 @@ open Set Filter
 
 open scoped ENNReal NNReal Topology
 
-namespace DifferentialGeometry
-namespace Cauchy
+namespace DifferentialGeometry.Topology.EMetricSpace.Cauchy
+
 
 private theorem exists_nnreal_mul_ofReal_lt {C : ℝ≥0} {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ENNReal.ofReal ((C : ℝ) * δ) < ε := by
@@ -89,7 +89,7 @@ theorem cauchySeq_comp_of_lipschitzOnWith {X : Type*} [PseudoEMetricSpace X]
   rw [Filter.map_map] at h
   exact h
 
-end Cauchy
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.EMetricSpace.Cauchy
 
 end

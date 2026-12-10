@@ -13,14 +13,14 @@ open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff ENNReal
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution
+
+
+
 
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 private local instance instMeasurableSpaceM
     {M : Type*} [TopologicalSpace M] : MeasurableSpace M := borel M
@@ -40,7 +40,7 @@ noncomputable def ΔGClassical
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
     {h : M → ℝ} (hh : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ h) :
     M → ℝ :=
-  divergenceGWithBoundary
+  Divergence.divergenceGWithBoundary
     (I := modelWithCornersEuclideanHalfSpace n) g
     (gradFunSection (M := M) (n := n) g hh)
 
@@ -49,7 +49,7 @@ noncomputable def ΔGClassical
     {h : M → ℝ} (hh : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ h)
     (x : M) :
     ΔGClassical (M := M) (n := n) g hh x =
-      divergenceGWithBoundary
+      Divergence.divergenceGWithBoundary
         (I := modelWithCornersEuclideanHalfSpace n) g
         (gradFunSection (M := M) (n := n) g hh) x := rfl
 
@@ -66,31 +66,31 @@ private local instance instMeasurableSpaceE : MeasurableSpace E := borel E
 private local instance instBorelSpaceE : @BorelSpace E _ (borel E) := ⟨rfl⟩
 
 private lemma integrable_divergence_g_with_boundary
-    [hI : HasSmoothBoundary E H I]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Integrable (divergenceGWithBoundary (I := I) g X)
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    Integrable (Divergence.divergenceGWithBoundary (I := I) g X)
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M with hρ_def
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
+  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := Integration.Measure.Riemannian.chartAtlasPOU I M with hρ_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   have hρsub : ρ.IsSubordinate (fun α : M => (chartAt H α).source) :=
-    chartAtlasPOU_isSubordinate I M
+    Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M
   have hsupp_each : ∀ α : M, tsupport ((ρ α : M → ℝ)) ⊆ (chartAt H α).source := by
     intro α; exact hρsub α
   have hsummand_cont : ∀ α : M,
-      Continuous (fun x : M => localDivergenceWithin (I := I) g α X x *
+      Continuous (fun x : M => Divergence.localDivergenceWithin (I := I) g α X x *
         (ρ α : M → ℝ) x) := by
     intro α
-    have hα_cont_on_source : ContinuousOn (localDivergenceWithin (I := I) g α X)
+    have hα_cont_on_source : ContinuousOn (Divergence.localDivergenceWithin (I := I) g α X)
         (chartAt H α).source :=
-      localDivergenceWithin_continuousOn (I := I) g α X
+      Divergence.localDivergenceWithin_continuousOn (I := I) g α X
     have hρα_cont : Continuous ((ρ α : M → ℝ)) := (ρ α).contMDiff.continuous
     rw [continuous_iff_continuousAt]
     intro x
     by_cases hx : x ∈ (chartAt H α).source
-    · have h_localDiv_at : ContinuousAt (localDivergenceWithin (I := I) g α X) x :=
+    · have h_localDiv_at : ContinuousAt (Divergence.localDivergenceWithin (I := I) g α X) x :=
         (hα_cont_on_source x hx).continuousAt
           ((chartAt H α).open_source.mem_nhds hx)
       exact h_localDiv_at.mul hρα_cont.continuousAt
@@ -98,20 +98,20 @@ private lemma integrable_divergence_g_with_boundary
         fun h => hx (hsupp_each α h)
       have h_open : IsOpen (tsupport ((ρ α : M → ℝ)))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
-      have hev : (fun y : M => localDivergenceWithin (I := I) g α X y *
+      have hev : (fun y : M => Divergence.localDivergenceWithin (I := I) g α X y *
             (ρ α : M → ℝ) y) =ᶠ[nhds x] (fun _ : M => (0 : ℝ)) := by
         filter_upwards [h_open.mem_nhds hx_nots] with y hy
         have hρy : (ρ α : M → ℝ) y = 0 := by
           by_contra hne
           exact hy (subset_tsupport _ hne)
-        change localDivergenceWithin (I := I) g α X y * (ρ α : M → ℝ) y = 0
+        change Divergence.localDivergenceWithin (I := I) g α X y * (ρ α : M → ℝ) y = 0
         rw [hρy, mul_zero]
       exact (continuousAt_const (y := (0 : ℝ))).congr hev.symm
   have hsumm_support : ∀ α : M,
-      tsupport (fun x : M => localDivergenceWithin (I := I) g α X x *
+      tsupport (fun x : M => Divergence.localDivergenceWithin (I := I) g α X x *
         (ρ α : M → ℝ) x) ⊆ (chartAt H α).source := by
     intro α
-    have htss : tsupport (fun x : M => localDivergenceWithin (I := I) g α X x *
+    have htss : tsupport (fun x : M => Divergence.localDivergenceWithin (I := I) g α X x *
           (ρ α : M → ℝ) x) ⊆ tsupport (ρ α : M → ℝ) := by
       apply closure_mono
       intro x hx
@@ -124,49 +124,49 @@ private lemma integrable_divergence_g_with_boundary
     exact htss.trans (hsupp_each α)
   have hloc_int : ∀ α : M,
       Integrable
-        (fun x : M => localDivergenceWithin (I := I) g α X x *
+        (fun x : M => Divergence.localDivergenceWithin (I := I) g α X x *
           (ρ α : M → ℝ) x) (chartLocalMeasure (I := I) g α) := by
     intro α
     have hsupp_compact : IsCompact (tsupport (fun x : M =>
-        localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x)) :=
+        Divergence.localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x)) :=
       .of_isClosed_subset isCompact_univ (isClosed_tsupport _) (Set.subset_univ _)
     have hμ_support : chartLocalMeasure (I := I) g α
         (tsupport (fun x : M =>
-          localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x)) < ⊤ :=
-      chartLocalMeasure_compact_lt_top (I := I) g α hsupp_compact (hsumm_support α)
-    obtain ⟨C, hC⟩ : ∃ C, ∀ x, ‖localDivergenceWithin (I := I) g α X x *
+          Divergence.localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x)) < ⊤ :=
+      Integration.Measure.Riemannian.chartLocalMeasure_compact_lt_top (I := I) g α hsupp_compact (hsumm_support α)
+    obtain ⟨C, hC⟩ : ∃ C, ∀ x, ‖Divergence.localDivergenceWithin (I := I) g α X x *
           (ρ α : M → ℝ) x‖ ≤ C := by
       have hCpt := (isCompact_univ (X := M)).image (hsummand_cont α).norm
       obtain ⟨C, hCmem⟩ := hCpt.bddAbove
       exact ⟨C, fun x => hCmem ⟨x, Set.mem_univ _, rfl⟩⟩
     have hbnd : ∀ᵐ x ∂(chartLocalMeasure (I := I) g α),
-        ENNReal.ofReal ‖localDivergenceWithin (I := I) g α X x *
+        ENNReal.ofReal ‖Divergence.localDivergenceWithin (I := I) g α X x *
             (ρ α : M → ℝ) x‖ ≤
           ENNReal.ofReal C *
-            (tsupport (fun y : M => localDivergenceWithin (I := I) g α X y *
+            (tsupport (fun y : M => Divergence.localDivergenceWithin (I := I) g α X y *
               (ρ α : M → ℝ) y)).indicator (fun _ => (1 : ℝ≥0∞)) x := by
       refine Filter.Eventually.of_forall (fun x => ?_)
       by_cases hx : x ∈ tsupport (fun y : M =>
-          localDivergenceWithin (I := I) g α X y * (ρ α : M → ℝ) y)
+          Divergence.localDivergenceWithin (I := I) g α X y * (ρ α : M → ℝ) y)
       · rw [Set.indicator_of_mem hx, mul_one]
         exact ENNReal.ofReal_le_ofReal (hC x)
       · rw [Set.indicator_of_notMem hx, mul_zero]
-        have hf_zero : localDivergenceWithin (I := I) g α X x *
+        have hf_zero : Divergence.localDivergenceWithin (I := I) g α X x *
             (ρ α : M → ℝ) x = 0 := by
           by_contra hne
           exact hx (subset_tsupport _ hne)
         rw [hf_zero]; simp
     refine ⟨(hsummand_cont α).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_norm]
-    calc ∫⁻ x, ENNReal.ofReal ‖localDivergenceWithin (I := I) g α X x *
+    calc ∫⁻ x, ENNReal.ofReal ‖Divergence.localDivergenceWithin (I := I) g α X x *
               (ρ α : M → ℝ) x‖ ∂(chartLocalMeasure (I := I) g α)
         ≤ ∫⁻ x, ENNReal.ofReal C *
-              (tsupport (fun y : M => localDivergenceWithin (I := I) g α X y *
+              (tsupport (fun y : M => Divergence.localDivergenceWithin (I := I) g α X y *
                 (ρ α : M → ℝ) y)).indicator (fun _ => (1 : ℝ≥0∞)) x
               ∂(chartLocalMeasure (I := I) g α) :=
           MeasureTheory.lintegral_mono_ae hbnd
       _ = ENNReal.ofReal C * chartLocalMeasure (I := I) g α
-            (tsupport (fun y : M => localDivergenceWithin (I := I) g α X y *
+            (tsupport (fun y : M => Divergence.localDivergenceWithin (I := I) g α X y *
               (ρ α : M → ℝ) y)) := by
             rw [MeasureTheory.lintegral_const_mul _ ((measurable_const).indicator
               (isClosed_tsupport _).measurableSet)]
@@ -174,9 +174,9 @@ private lemma integrable_divergence_g_with_boundary
             simp
       _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hμ_support
   have hae_eq : ∀ α : M,
-      (fun x : M => divergenceGWithBoundary (I := I) g X x * (ρ α : M → ℝ) x)
+      (fun x : M => Divergence.divergenceGWithBoundary (I := I) g X x * (ρ α : M → ℝ) x)
         =ᵐ[chartLocalMeasure (I := I) g α]
-      (fun x : M => localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x) := by
+      (fun x : M => Divergence.localDivergenceWithin (I := I) g α X x * (ρ α : M → ℝ) x) := by
     intro α
     have h_open : IsOpen (tsupport (ρ α : M → ℝ))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
@@ -191,9 +191,9 @@ private lemma integrable_divergence_g_with_boundary
     by_cases hx_chart : x ∈ (chartAt H α).source
     · by_cases hx_int : x ∈ I.interior M
       · exfalso; apply hx
-        have hd_eq : divergenceGWithBoundary (I := I) g X x =
-            localDivergenceWithin (I := I) g α X x :=
-          voss_weyl_divergence_with_boundary_formula (I := I) g α X hx_chart
+        have hd_eq : Divergence.divergenceGWithBoundary (I := I) g X x =
+            Divergence.localDivergenceWithin (I := I) g α X x :=
+          Divergence.voss_weyl_divergence_with_boundary_formula (I := I) g α X hx_chart
         rw [hd_eq]
       · refine ⟨hx_chart, ?_⟩
         rw [← I.compl_interior]
@@ -207,11 +207,11 @@ private lemma integrable_divergence_g_with_boundary
       rw [hρ_zero, mul_zero, mul_zero]
   have hglob_int : ∀ α : M,
       Integrable
-        (fun x : M => divergenceGWithBoundary (I := I) g X x *
+        (fun x : M => Divergence.divergenceGWithBoundary (I := I) g X x *
           (ρ α : M → ℝ) x) (chartLocalMeasure (I := I) g α) :=
     fun α => (hloc_int α).congr (hae_eq α).symm
   have hVol_eq :=
-    riemannianVolumeMeasure_eq_finset_sum (I := I) (M := M) g
+    Integration.Measure.Family.riemannianVolumeMeasure_eq_finset_sum (I := I) (M := M) g
   rw [hVol_eq]
   rw [integrable_finsetSum_measure]
   intro α _hα
@@ -225,14 +225,14 @@ private lemma integrable_divergence_g_with_boundary
   have hρα_nonneg : ∀ x : M, 0 ≤ (ρ α : M → ℝ) x :=
     fun x => ρ.nonneg α x
   have hsmul_eq : (fun x : M => (ENNReal.ofReal ((ρ α : M → ℝ) x)).toReal •
-              divergenceGWithBoundary (I := I) g X x)
-        = fun x : M => divergenceGWithBoundary (I := I) g X x *
+              Divergence.divergenceGWithBoundary (I := I) g X x)
+        = fun x : M => Divergence.divergenceGWithBoundary (I := I) g X x *
             (ρ α : M → ℝ) x := by
     funext x
     rw [ENNReal.toReal_ofReal (hρα_nonneg x), smul_eq_mul, mul_comm]
   refine (integrable_withDensity_iff_integrable_smul₀'
     hρα_aemeas hρα_lt_top
-    (g := fun x : M => divergenceGWithBoundary (I := I) g X x)).mpr ?_
+    (g := fun x : M => Divergence.divergenceGWithBoundary (I := I) g X x)).mpr ?_
   rw [hsmul_eq]
   exact hglob_int α
 
@@ -254,24 +254,24 @@ theorem green_first_eq_boundary_surface_integral
     ∫ x, g.inner x
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x)
-        ∂(riemannianVolumeMeasure
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure
           (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) +
       ∫ x, f x * ΔGClassical (M := M) (n := n) g hh x
-        ∂(riemannianVolumeMeasure
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure
           (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) =
       ∫ x : (modelWithCornersEuclideanHalfSpace n).boundary M,
         f x.val *
           g.inner x.val
-            (outwardNormal
+            (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal
                 (I := modelWithCornersEuclideanHalfSpace n) (M := M) g x :
               TangentSpace _ x.val)
             (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x.val)
-        ∂(surfaceMeasure
+        ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure
           (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
   classical
   have hμ_fin : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
+    Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) g
   let X : Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (modelWithCornersEuclideanHalfSpace n) : M → Type _)⟯ :=
@@ -294,7 +294,7 @@ theorem green_first_eq_boundary_surface_integral
       g.inner x
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x))
-      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
     obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ x : M,
         ‖g.inner x
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
@@ -308,10 +308,10 @@ theorem green_first_eq_boundary_surface_integral
   have hfΔ_cont : Continuous (fun x : M =>
       f x * ΔGClassical (M := M) (n := n) g hh x) :=
     hf.continuous.mul
-      (divergence_g_with_boundary_contMDiff (I := modelWithCornersEuclideanHalfSpace n) g X).continuous
+      (Divergence.divergence_g_with_boundary_contMDiff (I := modelWithCornersEuclideanHalfSpace n) g X).continuous
   have hfΔ_int : Integrable (fun x : M =>
       f x * ΔGClassical (M := M) (n := n) g hh x)
-      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
     obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ x : M,
         ‖f x * ΔGClassical (M := M) (n := n) g hh x‖ ≤ C := by
       have hCpt := (isCompact_univ (X := M)).image hfΔ_cont.norm
@@ -325,12 +325,12 @@ theorem green_first_eq_boundary_surface_integral
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x) +
         f x * ΔGClassical (M := M) (n := n) g hh x =
-      f x * divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x +
-        tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x := by
+      f x * Divergence.divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x +
+        DirectionalDerivative.tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x := by
     intro x
-    have hΔ : divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x =
+    have hΔ : Divergence.divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x =
         ΔGClassical (M := M) (n := n) g hh x := rfl
-    have hact : tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x =
+    have hact : DirectionalDerivative.tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x =
         g.inner x
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
           (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x) := by
@@ -346,15 +346,15 @@ theorem green_first_eq_boundary_surface_integral
             (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x) +
           f x * ΔGClassical (M := M) (n := n) g hh x) =
       (fun x : M =>
-        f x * divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x +
-          tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x) by
+        f x * Divergence.divergenceGWithBoundary (I := modelWithCornersEuclideanHalfSpace n) g X x +
+          DirectionalDerivative.tangentSectionAction (I := modelWithCornersEuclideanHalfSpace n) X f x) by
     funext x
     exact h_combined x]
   exact hStokes
 
 end GreenBoundaryIntegral
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution

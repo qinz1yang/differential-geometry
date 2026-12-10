@@ -18,7 +18,7 @@ open scoped ContDiff Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] uliftGroupoid
 
@@ -1074,7 +1074,7 @@ theorem injective_seamTorus_of_seamInjective [ConnectedSpace W.Carrier] (t₀ : 
   · exact G.injective_seamTorus_of_not_isSeparating j hs t₀ hl hr t
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem injective_torusInPrime_of_not_isSeparating (i : Fin T.pairing.count)
     (h : ¬ T.IsSeparating i) (t₀ : Torus)
@@ -1090,4 +1090,4 @@ end Closed
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

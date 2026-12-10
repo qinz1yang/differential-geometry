@@ -19,29 +19,29 @@ noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
 theorem sphereThreeStage_componentCarrier_simplyConnected
     (c : ConnectedComponents sphereThreeStage.Carrier) :
     SimplyConnectedSpace (sphereThreeStage.component c).Carrier := by
-  have hconn : ConnectedSpace (Sphere 3) := isConnected_iff_connectedSpace.mp
+  have hconn : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4))
       (by rw [← Module.finrank_eq_rank]; norm_num) 0 (by norm_num))
   exact @DifferentialGeometry.Topology.simplyConnectedSpace_componentCarrier_of_connected sphereThreeStage.Carrier _
     hconn (inferInstance : SimplyConnectedSpace
       DifferentialGeometry.Topology.SphereThree) c
 
-theorem exists_child_simplyConnected_witness (h : StandardNeckCutCapInputs) :
+theorem exists_child_simplyConnected_witness (h : StandardNeckCutCapInstance.StandardNeckCutCapInputs) :
     ∃ E : SmoothCutCapTransition sphereThreeStage sphereThreeStage sphereThreeStage
         (sphereThreeStage.sum sphereThreeStage),
       (∀ c : ConnectedComponents sphereThreeStage.Carrier,
         SimplyConnectedSpace (sphereThreeStage.component (E.childParent c)).Carrier) ∧
       (∀ c : ConnectedComponents sphereThreeStage.Carrier,
         SimplyConnectedSpace (sphereThreeStage.component c).Carrier) := by
-  obtain ⟨E⟩ := nonempty_smoothCutCapTransition_of_standardNeckInputs h
+  obtain ⟨E⟩ := StandardNeckCutCapInstance.nonempty_smoothCutCapTransition_of_standardNeckInputs h
   exact ⟨E, fun c => sphereThreeStage_componentCarrier_simplyConnected _,
     fun c => sphereThreeStage_componentCarrier_simplyConnected _⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

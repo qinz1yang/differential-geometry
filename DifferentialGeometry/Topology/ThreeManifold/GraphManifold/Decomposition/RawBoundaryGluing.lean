@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -169,7 +169,7 @@ theorem rawBoundaryRightDiffeomorph_positive :
   rw [rawBoundaryRightDiffeomorph_apply]
   exact C.withBoundarySumInr_positive D hC hD x
 
-variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
+variable {n : ℕ} (E1 : Geometrization.GraphPresentation.BoundaryTori C 1) (E2 : Geometrization.GraphPresentation.BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hrev : ReversesBoundaryOrientation (C.withBoundarySum D hC hD)
     (boundaryPortLeftCollar C D hC hD E1)
@@ -281,7 +281,7 @@ theorem exists_rawBoundaryTorusPresentation
     (Function.const (Fin n) (rawBoundaryRightIndex C D hC hD))
     (rawBoundaryPairing_left_owned C D hC hD E1 E2 f hrev)
     (rawBoundaryPairing_right_owned C D hC hD E1 E2 f hrev)
-    (TorusPairing.surgeryShrink_external_owned E hδ hδ1 DS
+    (Geometrization.GraphPresentation.TorusPairing.surgeryShrink_external_owned E hδ hδ1 DS
       (Function.const (Fin n) (rawBoundaryRightIndex C D hC hD))
       (rawBoundaryRemaining_owned C D hC hD E2))
   refine ⟨N, rfl, rawBoundaryQuotient_connected C D hC hD E1 E2 f hrev, T, δ, hδ, hδ1,
@@ -303,7 +303,7 @@ theorem exists_rawBoundaryTorusPresentation
   intro i p hp
   have h := T.marked_collar i p hp
   change P.quotientMap ((E.shrink hδ hδ1).collar i p) = T.external.collar i p at h
-  rw [BoundaryTori.shrink_collar_apply, boundaryPortRemaining_apply] at h
+  rw [Geometrization.GraphPresentation.BoundaryTori.shrink_collar_apply, boundaryPortRemaining_apply] at h
   exact h.symm
 
 include hC hD hrev in
@@ -311,14 +311,14 @@ set_option backward.isDefEq.respectTransparency false in
 theorem exists_rawBoundaryGluing
     (hbC : C.model.boundary C.Carrier = E1.image)
     (hbD : D.model.boundary D.Carrier = E2.image)
-    (GC : RawGraphPresentation C) (GD : RawGraphPresentation D) :
+    (GC : Geometrization.GraphPresentation.RawGraphPresentation C) (GD : Geometrization.GraphPresentation.RawGraphPresentation D) :
     ∃ N : CompactCarrier.{u}, N.kind = .withBoundary ∧ ConnectedSpace N.Carrier ∧
-      ∃ G : RawGraphPresentation N, G.externalCount = n ∧
+      ∃ G : Geometrization.GraphPresentation.RawGraphPresentation N, G.externalCount = n ∧
         ∃ j : Fin G.pairing.count, G.pairing.matching j = f := by
   obtain ⟨N, hN, hconn, T, δ, hδ, hδ1, hcut, hn, hc, hcomponents, hpairing,
     hexternal, hcount, hmatching, howners, hexowner, eC, eD, hposC, hposD, e, hsquare, hport⟩ :=
     exists_rawBoundaryTorusPresentation C D hC hD E1 E2 f hrev hbC hbD
-  have hR : ∀ i : Fin T.components.count, Nonempty (RawGraphPresentation (T.Component i)) := by
+  have hR : ∀ i : Fin T.components.count, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) := by
     intro i
     have hi : i.val < 2 := hc ▸ i.isLt
     have hcases : i = Fin.cast hc.symm 0 ∨ i = Fin.cast hc.symm 1 := by
@@ -328,7 +328,7 @@ theorem exists_rawBoundaryGluing
     rcases hcases with rfl | rfl
     · exact ⟨GC.transport eC hposC⟩
     · exact ⟨GD.transport eD hposD⟩
-  let R : ∀ i, RawGraphPresentation (T.Component i) := fun i => Classical.choice (hR i)
+  let R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i) := fun i => Classical.choice (hR i)
   obtain ⟨port, ψ, Φ, hΦ, ε, hε, hε1, hzero, hgerm, hfull, G, hG, edge,
     hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFaces T R
   let j : Fin T.pairing.count := ⟨0, by rw [hcount]; exact Nat.one_pos⟩

@@ -10,7 +10,7 @@ section
 
 open Set Metric
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.MetricSpace
 
 theorem ball_infDist_frontier_subset_of_isOpen
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,6 +32,6 @@ theorem ball_infDist_frontier_subset_of_isOpen
   have hmem : (⟨y, hy⟩ : V) ∈ (Subtype.val ⁻¹' U : Set V) := he ▸ mem_univ _
   exact hmem
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.MetricSpace
 
 end

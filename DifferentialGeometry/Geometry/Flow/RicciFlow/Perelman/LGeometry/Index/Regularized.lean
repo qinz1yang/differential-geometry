@@ -16,9 +16,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open MeasureTheory
 
 universe u uE uH
@@ -30,16 +29,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lRegularizedIndexIntegrand
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M)
     (Y W : ∀ s, TangentSpace I (alpha s)) (s : Real) : Real :=
   let t := T - s ^ 2
   let g := S.metric t
   let cov := S.connection t
-  let A := lVelocity (I := I) alpha s
+  let A := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let DY := covDerivAlong (I := I) g alpha Y s
   let DW := covDerivAlong (I := I) g alpha W s
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
@@ -58,7 +57,7 @@ noncomputable def lRegularizedIndexIntegrand
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_symm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M)
     (Y W : ∀ s, TangentSpace I (alpha s)) (s : Real) :
     lRegularizedIndexIntegrand S T alpha Y W s =
@@ -66,7 +65,7 @@ theorem lRegularizedIndexIntegrand_symm
   let t := T - s ^ 2
   let g := S.metric t
   let x := alpha s
-  let A := lVelocity (I := I) alpha s
+  let A := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let DY := covDerivAlong (I := I) g alpha Y s
   let DW := covDerivAlong (I := I) g alpha W s
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
@@ -101,15 +100,15 @@ theorem lRegularizedIndexIntegrand_symm
           (metricCov_smooth (I := I) g)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
           (vec2 (W s) (Y s)) := by
-    simpa only [g, t, SolutionFamily.connection] using
+    simpa only [g, t, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
       DifferentialGeometry.Geometry.Connection.hessSymm
         (I := I) (M := M) g (S.scalar t)
         (scalarSmoothOfSolution (I := I) S t) (Y s) (W s)
   have hdRic :
       dRic (vec3 A (Y s) (W s)) =
         dRic (vec3 A (W s) (Y s)) := by
-    simpa only [dRic, g, t, x, SolutionFamily.connection,
-      SolutionFamily.ricci, SolutionFamily.ricci, metricCov] using
+    simpa only [dRic, g, t, x, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricCov] using
       DifferentialGeometry.Geometry.Curvature.metricNablaSymm
         (I := I) (M := M) g x A (Y s) (W s)
   simp only [lRegularizedIndexIntegrand]
@@ -117,7 +116,7 @@ theorem lRegularizedIndexIntegrand_symm
   ring
 
 noncomputable def lRegularizedIndex
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     (a b : Real) : Real :=
   ∫ s in a..b, lRegularizedIndexIntegrand S T alpha Y W s
@@ -125,7 +124,7 @@ noncomputable def lRegularizedIndex
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem lRegularizedIndex_symm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     (a b : Real) :
     lRegularizedIndex S T alpha Y W a b = lRegularizedIndex S T alpha W Y a b := by
@@ -136,7 +135,7 @@ theorem lRegularizedIndex_symm
 omit [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_congr_of_eqOn
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M)
     (Y₁ W₁ Y₂ W₂ : ∀ s, TangentSpace I (alpha s))
     (a b : Real)
@@ -161,11 +160,11 @@ theorem lRegularizedIndex_congr_of_eqOn
   have hYval : Y₁ s = Y₂ s := hYev.self_of_nhds
   have hWval : W₁ s = W₂ s := hWev.self_of_nhds
   have hYcov :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.covDerivAlong_congr_of_eventuallyEq
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
       (I := I)
       (S.metric (T - s ^ 2)) alpha hYev
   have hWcov :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.covDerivAlong_congr_of_eventuallyEq
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
       (I := I)
       (S.metric (T - s ^ 2)) alpha hWev
   simp only [lRegularizedIndexIntegrand, hYval, hWval, hYcov, hWcov]
@@ -175,7 +174,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 omit [IsManifold I ∞ M] in
 private theorem tensor_slot_smul
-    {n : Nat} {x : M} (L : Tensor0SSpace n I x)
+    {n : Nat} {x : M} (L : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace n I x)
     (v : Fin n → TangentSpace I x) (i : Fin n)
     (c : Real) (z : TangentSpace I x) :
     L (Function.update v i (c • z)) =
@@ -185,7 +184,7 @@ private theorem tensor_slot_smul
 omit [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_squareReparametrization
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau))
     (s : Real) (hs : 0 < s)
@@ -203,7 +202,7 @@ theorem lRegularizedIndexIntegrand_squareReparametrization
   let Yb : ∀ r, TangentSpace I (alpha r) := fun r ↦ Y (r ^ 2)
   let Wb : ∀ r, TangentSpace I (alpha r) := fun r ↦ W (r ^ 2)
   let q := S.metric (T - tau)
-  let X := lVelocity (I := I) gamma tau
+  let X := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
   let DY := covDerivAlong (I := I) q gamma Y tau
   let DW := covDerivAlong (I := I) q gamma W tau
   let N := totalNabla0SFun (𝕜 := Real) (I := I)
@@ -224,19 +223,19 @@ theorem lRegularizedIndexIntegrand_squareReparametrization
     (covDerivAlong (I := I) q alpha Yb s)
     (covDerivAlong (I := I) q alpha Wb s)
   let Rreg : Real := Rm
-    (vec4 (Y tau) (lVelocity (I := I) alpha s)
-      (lVelocity (I := I) alpha s) (W tau))
+    (vec4 (Y tau) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (W tau))
   let Nreg0 : Real := N
-    (vec3 (lVelocity (I := I) alpha s) (Y tau) (W tau))
+    (vec3 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (Y tau) (W tau))
   let Nreg1 : Real := N
-    (vec3 (Y tau) (lVelocity (I := I) alpha s) (W tau))
+    (vec3 (Y tau) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (W tau))
   let Nreg2 : Real := N
-    (vec3 (W tau) (lVelocity (I := I) alpha s) (Y tau))
-  have hAs : lVelocity (I := I) alpha s = c • X := by
+    (vec3 (W tau) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (Y tau))
+  have hAs : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = c • X := by
     simpa only [alpha, c, X, tau] using
       lVelocity_squareReparametrization_of_pos (I := I) gamma s hs
   have hDY : covDerivAlong (I := I) q alpha Yb s = c • DY := by
-    have hcomp := covDerivAlong_comp (I := I) q gamma Y
+    have hcomp := ParallelTransport.Derivative.covDerivAlong_comp (I := I) q gamma Y
       (fun r : Real ↦ r ^ 2) s hgamma hY
         (differentiableAt_id.pow 2)
     have hsqderiv : deriv (fun r : Real ↦ r ^ 2) s = c := by
@@ -247,7 +246,7 @@ theorem lRegularizedIndexIntegrand_squareReparametrization
     change covDerivAlong (I := I) q alpha Yb s = c • DY
     exact hcomp
   have hDW : covDerivAlong (I := I) q alpha Wb s = c • DW := by
-    have hcomp := covDerivAlong_comp (I := I) q gamma W
+    have hcomp := ParallelTransport.Derivative.covDerivAlong_comp (I := I) q gamma W
       (fun r : Real ↦ r ^ 2) s hgamma hW
         (differentiableAt_id.pow 2)
     have hsqderiv : deriv (fun r : Real ↦ r ^ 2) s = c := by
@@ -366,7 +365,7 @@ theorem lRegularizedIndexIntegrand_squareReparametrization
 omit [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lIndex_squareReparametrization
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (tau1 tau2 : Real) (htau1 : 0 ≤ tau1) (htau2 : 0 ≤ tau2)
     (hgamma : ∀ s ∈ Set.uIcc (Real.sqrt tau1) (Real.sqrt tau2),
@@ -425,7 +424,7 @@ theorem lIndex_squareReparametrization
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_balance
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (s : Real) (ht : T - s ^ 2 ∈ D.regular)
@@ -433,7 +432,7 @@ theorem lRegularizedIndex_balance
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hY : DifferentiableAt Real
       (chartRepAt (I := I) alpha Y s) s)
     (hZ : DifferentiableAt Real
@@ -471,7 +470,7 @@ theorem lRegularizedIndex_balance
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_green
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
@@ -480,7 +479,7 @@ theorem lRegularizedIndex_green
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hY : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha Y s) s)
     (hZ : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
@@ -540,7 +539,7 @@ theorem lRegularizedIndex_green
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_eq_neg_half_integral_lRegularizedJacobiPair_of_boundary_eq_zero
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
@@ -549,7 +548,7 @@ theorem lRegularizedIndex_eq_neg_half_integral_lRegularizedJacobiPair_of_boundar
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hY : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha Y s) s)
     (hZ : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
@@ -576,7 +575,7 @@ theorem lRegularizedIndex_eq_neg_half_integral_lRegularizedJacobiPair_of_boundar
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y W : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
@@ -585,7 +584,7 @@ theorem lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : IsLRegularizedJacobi S T alpha Y (Set.uIcc a b))
     (hW : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha W s) s)

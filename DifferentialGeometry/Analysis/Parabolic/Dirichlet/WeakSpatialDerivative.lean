@@ -12,8 +12,8 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {n : ℕ} [NeZero n]
@@ -99,15 +99,15 @@ theorem exists_timeH1_mass_dual_of_chartPullback_weak_partial
       (fun x => H (t, x)) (z.toFun t) Ω)
     (v : ℝ → H1ComplDirichlet q)
     (hv : ∀ᵐ t ∂timeMeasure T,
-      (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+      (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
         Sobolev.Chart.chartPullback I_hs α (fun x => η x * H (t, x))) :
     ∃ w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T,
       ∀ᵐ t ∂timeMeasure T, ∀ y : H1ComplDirichlet q,
         w.toFun t y = inner ℝ (H1ComplDirichletToLp q (v t)) (H1ComplDirichletToLp q y) := by
-  let c : EuStd → ℝ := fun x => Laplacian.MetricExtension.densityOnEuclid q α x * η x
+  let c : EuStd → ℝ := fun x => Analysis.Elliptic.densityOnEuclid q α x * η x
   have hcs : tsupport c ⊆ Ω := tsupport_mul_subset_right.trans hηs
   have hc : ContDiff ℝ (⊤ : ℕ∞) c :=
-    (((Laplacian.MetricExtension.densityOnEuclid_contDiffOn q α).mono
+    (((Analysis.Elliptic.densityOnEuclid_contDiffOn q α).mono
       (subset_closure.trans (hΩs.trans (image_mono interior_subset)))).mul
         hη.contDiffOn).contDiff_of_tsupport_subset hΩ hcs
   obtain ⟨w, hw, _⟩ := exists_timeH1_weighted_weak_partial_dual q α hΩ hΩc hΩs
@@ -117,7 +117,7 @@ theorem exists_timeH1_mass_dual_of_chartPullback_weak_partial
   let P := hmem.toLp (fun x => H (t, x))
   have hP : (P : EuStd → ℝ) =ᵐ[volume.restrict Ω] fun x => H (t, x) := hmem.coeFn_toLp
   have hvP : (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := I_hs) (M := M) q]
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
         Sobolev.Chart.chartPullback I_hs α (fun x => η x * P x) := by
     apply hvt.trans
     apply Sobolev.Chart.chartPullback_ae_eq_of_ae_eq q α

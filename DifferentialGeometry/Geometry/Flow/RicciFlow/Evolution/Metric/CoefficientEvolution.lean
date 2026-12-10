@@ -12,10 +12,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Metric
 
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem ancient_metric_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun s => (S.metric s).inner x v w)
@@ -57,4 +57,4 @@ theorem ancient_metric_hasDerivWithinAt
       (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT (by linarith : b - 1 < b))
         fun s hs => (hint s hs.2).deriv).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Metric

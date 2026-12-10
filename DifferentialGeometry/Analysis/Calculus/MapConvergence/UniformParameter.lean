@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 open Filter Set
 open scoped _root_.Topology ContDiff
 variable {E F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -91,4 +91,4 @@ theorem uniform_spatial_jets_of_sequential_convergence [TopologicalSpace P]
       _ = ε := by ring
   exact (not_lt_of_ge hclose.le) (hbad (σ n))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

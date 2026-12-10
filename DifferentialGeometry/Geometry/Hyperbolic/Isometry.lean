@@ -44,7 +44,7 @@ open scoped Manifold ContDiff Bundle Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -54,8 +54,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H} [I.Bou
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_normalized_smooth_covering
     (g : SmoothRiemannianMetric I M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
     (κ : ℝ) (hκ : κ < 0)
@@ -96,11 +96,11 @@ private theorem exists_normalized_smooth_covering
   let e := normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
   let q : H3 → M := fun x => UniversalCover.proj (e x)
   have heq : (e : H3 → UniversalCover M) =
-      Riemannian.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i :=
+      DifferentialGeometry.Geometry.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i :=
     funext (normalizedUniversalCoverIsometryEquiv_apply g hg κ hκ x₀ hsec i)
   have he : IsLocalDiffeomorph 𝓘(ℝ, E3) I ∞ e := by
     rw [heq]
-    exact Riemannian.Exponential.isLocalDiffeomorph_hyperbolicComparison
+    exact DifferentialGeometry.Geometry.Exponential.isLocalDiffeomorph_hyperbolicComparison
       ĝ hĝ UniversalCover.basePoint (normalized_lifted_riemannOp g κ hκ hsec) i
   refine ⟨q, isCoveringMap_proj_normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i, ?_, ?_, ?_⟩
   · intro x
@@ -117,8 +117,8 @@ variable {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E3 H'} [J.
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem contMDiff_isometryEquiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g) (hh : DifferentialGeometry.RiemannianMetricComplete h)
@@ -179,8 +179,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local instance Isometry.instMeasurableSpace_differentialGeometry_2 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem measurePreserving_isometryEquiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g) (hh : DifferentialGeometry.RiemannianMetricComplete h)
@@ -197,7 +197,7 @@ theorem measurePreserving_isometryEquiv
     letI : PseudoMetricSpace N := h.toPseudoMetricSpace
     letI : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
     ∀ a : M ≃ᵢ N, MeasureTheory.MeasurePreserving a
-      (Integral.Measure.riemannianVolumeMeasure I M g) (Integral.Measure.riemannianVolumeMeasure J N h) := by
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J N h) := by
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace J N
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace

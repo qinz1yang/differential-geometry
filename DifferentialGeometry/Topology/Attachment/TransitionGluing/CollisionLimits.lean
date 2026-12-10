@@ -36,7 +36,7 @@ theorem ofTransitionMaps_eq_of_source_chart_collision_limit
     (hfar : ∀ i j, near i j = false →
       ∀ᶠ n in atTop, Disjoint ((c i n) '' (U : Set E)) ((c j n) '' (U : Set E)))
     {V : Set E} (hV : IsOpen V) (hUV : (U : Set E) ⊆ V)
-    (hconv : ∀ a, DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hconv : ∀ a, DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n z => (c a.1.2 n).symm (c a.1.1 n z)) (J a))
     (hcont : ∀ a, ContinuousOn (J a) V)
     {i j : ι} (φ : ℕ → ℕ) (hφ : StrictMono φ)
@@ -58,7 +58,7 @@ theorem ofTransitionMaps_eq_of_source_chart_collision_limit
   have hxK : Tendsto x atTop (nhdsWithin (z : E) K) :=
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hx
       (hx.eventually (mem_interior_iff_mem_nhds.mp hzK))
-  have hlim := (DifferentialGeometry.CheegerGromovCompactness.tendstoUniformlyOn_of_cPConvergence
+  have hlim := (DifferentialGeometry.Analysis.Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence
     (hseq K hK hKV 0)).tendsto_comp ((hcont ⟨(i,j),hij⟩ z (hUV z.property)).mono hKV) hxK
   have hevent : (fun n => (c j (φ n)).symm (c i (φ n) (x n))) =ᶠ[atTop] y := by
     filter_upwards [heq, hyU] with n hn hyn
@@ -110,14 +110,14 @@ theorem ofTransitionMaps_collision_limits_of_chart_convergence
     (hfar : ∀ i j, near i j = false →
       ∀ᶠ n in atTop, Disjoint ((c i n) '' (U : Set E)) ((c j n) '' (U : Set E)))
     {V : Set E} (hV : IsOpen V) (hUV : (U : Set E) ⊆ V)
-    (hconv : ∀ a, DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hconv : ∀ a, DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n z => (c a.1.2 n).symm (c a.1.1 n z)) (J a))
     (hcont : ∀ a, ContinuousOn (J a) V)
     [Nonempty U]
     (VQ : Opens (D).toGlueData.glued)
     (F : ∀ n, (D).toGlueData.glued → M n)
     (A : ι → ℕ → E → E)
-    (hA : ∀ i, DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hA : ∀ i, DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Subtype.val '' ((fun z : U => (D).toGlueData.ι i z) ⁻¹' (VQ : Set (D).toGlueData.glued)))
       (A i) id)
     (hcoords : ∀ i n (z : U), A i n z = (c i n).symm (F n ((D).toGlueData.ι i z)))
@@ -137,9 +137,9 @@ theorem ofTransitionMaps_collision_limits_of_chart_convergence
     ((D).ι_isOpenEmbedding i).toOpenPartialHomeomorph ((D).toGlueData.ι i)
   let ej : OpenPartialHomeomorph U (D).toGlueData.glued :=
     ((D).ι_isOpenEmbedding j).toOpenPartialHomeomorph ((D).toGlueData.ι j)
-  have hi := DifferentialGeometry.CheegerGromovCompactness.tendsto_source_chart_inverse_of_chart_convergence
+  have hi := DifferentialGeometry.Analysis.Calculus.MapConvergence.tendsto_source_chart_inverse_of_chart_convergence
     U ei rfl VQ (c i) F (A i) (hA i) (hcoords i) (himage i) ha hq φ hφ
-  have hj := DifferentialGeometry.CheegerGromovCompactness.tendsto_source_chart_inverse_of_chart_convergence
+  have hj := DifferentialGeometry.Analysis.Calculus.MapConvergence.tendsto_source_chart_inverse_of_chart_convergence
     U ej rfl VQ (c j) F (A j) (hA j) (hcoords j) (himage j) hb hr φ hφ
   apply ofTransitionMaps_eq_of_source_chart_collision_limit U near J hJ hrefl hsymm hself hinv htrans
     c hsource hfar hV hUV hconv hcont φ hφ

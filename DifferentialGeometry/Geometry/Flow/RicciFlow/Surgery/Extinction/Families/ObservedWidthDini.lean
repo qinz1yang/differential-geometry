@@ -12,151 +12,148 @@ open DifferentialGeometry.Analysis.Calculus
 
 open Set Filter
 open Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ENNReal Manifold ContDiff
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
-open Surgery.Topology CurveShortening
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
+open Surgery.Topology
 section CanonicalSlab
 
 universe v
-variable {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+variable {M : Type v} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     [ConnectedSpace M] [SimplyConnectedSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end CanonicalSlab
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {a b : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
 
-theorem history_component_initial_width (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem history_component_initial_width (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (c : ConnectedComponents (H.stage i.castSucc).Carrier)
     (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier) :
-    Width.componentWidth (H.stage i.castSucc)
+    DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
         ((H.event i).incoming.flow.metric (H.time i.castSucc)) c hSC =
-      Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC := by
+      DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC := by
   rw [H.event_initial]
 
-theorem history_incoming_component_dini (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem history_incoming_component_dini (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (c : ConnectedComponents (H.stage i.castSucc).Carrier)
     (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier) :
     ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ epsilon > 0,
       ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h < H.time i.succ →
-        (Width.componentWidth (H.stage i.castSucc)
+        (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
             ((H.event i).incoming.flow.metric (t + h)) c hSC -
-          Width.componentWidth (H.stage i.castSucc)
+          DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
             ((H.event i).incoming.flow.metric t) c hSC) / h ≤
-          -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
+          -2 * Real.pi - Extinction.Families.componentHalfScalar (H.stage i.castSucc)
             (H.event i).incoming.flow c t *
-            Width.componentWidth (H.stage i.castSucc)
+            DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
               ((H.event i).incoming.flow.metric t) c hSC + epsilon :=
-  (incoming_component_smooth_width (H.event i).incoming c hSC).2.1
+  (Extinction.Families.incoming_component_smooth_width (H.event i).incoming c hSC).2.1
 
-theorem rfs_smooth_width (H : ObservedHistory.{u}) :
+theorem rfs_smooth_width (H : EventData.ObservedHistory.{u}) :
     (∀ (i : Fin H.eventCount) (c : ConnectedComponents (H.stage i.castSucc).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier),
       let P := H.stage i.castSucc
       let G := (H.event i).incoming
-      ContinuousOn (fun t => Width.componentWidth P (G.flow.metric t) c hSC)
+      ContinuousOn (fun t => DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC)
           (Ico (H.time i.castSucc) (H.time i.succ)) ∧
         (∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ epsilon > 0,
           ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h < H.time i.succ →
-            (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
-              Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
-              -2 * Real.pi - componentHalfScalar P G.flow c t *
-                Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
+            (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+              -2 * Real.pi - Extinction.Families.componentHalfScalar P G.flow c t *
+                DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
         ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ v ∈ Ioo t (H.time i.succ),
-          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ∧
-            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ≤
-              Width.componentWidth P (G.flow.metric t) c hSC) ∧
+          0 < 2 * Real.pi * (∫ r in t..v, Extinction.Families.componentFactor P G.flow c t r) ∧
+            2 * Real.pi * (∫ r in t..v, Extinction.Families.componentFactor P G.flow c t r) ≤
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC) ∧
     (∀ (hfinal : H.time (Fin.last H.eventCount) < H.horizon)
       (c : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage (Fin.last H.eventCount)).component c).Carrier),
       let P := H.stage (Fin.last H.eventCount)
       let G := H.finalSlab hfinal
-      ContinuousOn (fun t => Width.componentWidth P (G.flow.metric t) c hSC)
+      ContinuousOn (fun t => DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC)
           (Icc (H.time (Fin.last H.eventCount)) H.horizon) ∧
         (∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ epsilon > 0,
           ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h ≤ H.horizon →
-            (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
-              Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
-              -2 * Real.pi - componentHalfScalar P G.flow c t *
-                Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
+            (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+              -2 * Real.pi - Extinction.Families.componentHalfScalar P G.flow c t *
+                DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
         ∀ t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon, ∀ v ∈ Ioc t H.horizon,
-          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ∧
-            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ≤
-              Width.componentWidth P (G.flow.metric t) c hSC) ∧
+          0 < 2 * Real.pi * (∫ r in t..v, Extinction.Families.componentFactor P G.flow c t r) ∧
+            2 * Real.pi * (∫ r in t..v, Extinction.Families.componentFactor P G.flow c t r) ≤
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth P (G.flow.metric t) c hSC) ∧
     (∀ (i : Fin H.eventCount) (c : ConnectedComponents (H.stage i.castSucc).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier),
-      Width.componentWidth (H.stage i.castSucc)
+      DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
           ((H.event i).incoming.flow.metric (H.time i.castSucc)) c hSC =
-        Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC) ∧
+        DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC) ∧
     ∀ (hfinal : H.time (Fin.last H.eventCount) < H.horizon)
       (c : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage (Fin.last H.eventCount)).component c).Carrier),
-      Width.componentWidth (H.stage (Fin.last H.eventCount))
+      DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
           ((H.finalSlab hfinal).flow.metric (H.time (Fin.last H.eventCount))) c hSC =
-        Width.componentWidth (H.stage (Fin.last H.eventCount))
+        DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
           (H.initialMetric (Fin.last H.eventCount)) c hSC := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i c hSC
-    exact incoming_component_smooth_width (H.event i).incoming c hSC
+    exact Extinction.Families.incoming_component_smooth_width (H.event i).incoming c hSC
   · intro hfinal c hSC
-    exact closed_component_smooth_width (H.finalSlab hfinal) c hSC
+    exact Extinction.Families.closed_component_smooth_width (H.finalSlab hfinal) c hSC
   · exact history_component_initial_width H
   · intro hfinal c hSC
     rw [H.final_initial]
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
 end
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
 
 universe u
 
-theorem historyWidth_eq_componentWidth_of_last_event (H : ObservedHistory.{u})
+theorem historyWidth_eq_componentWidth_of_last_event (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     (hfin : H.time (Fin.last H.eventCount) < H.horizon)
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (Fin.last H.eventCount) ≤ t.1) :
-    historyWidth H h0 terminal t =
-      componentWidth (H.stage (Fin.last H.eventCount))
+    Width.historyWidth H h0 terminal t =
+      DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
         ((H.finalSlab hfin).flow.metric t.1)
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount))
         (rfs_simply_connected_history H h0 (Fin.last H.eventCount) _) := by
-  change componentWidth (H.stage (historyStageAt H t))
-      (historyStageMetric H (historyStageAt H t) t.1)
-      ((finiteAncestorChain H terminal).component (historyStageAt H t))
-      (rfs_simply_connected_history H h0 (historyStageAt H t) _) = _
-  rw [DifferentialGeometry.RicciFlow.Extinction.Width.historyStageAt_of_mem H t ht]
-  simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
+  change DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Width.historyStageAt H t))
+      (Width.historyStageMetric H (Width.historyStageAt H t) t.1)
+      ((finiteAncestorChain H terminal).component (Width.historyStageAt H t))
+      (rfs_simply_connected_history H h0 (Width.historyStageAt H t) _) = _
+  rw [DifferentialGeometry.RicciFlow.Surgery.Extinction.Width.historyStageAt_of_mem H t ht]
+  simp only [Width.historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 universe u
 
-theorem componentHalfScalar_le_of_scalarLowerBound {H : ObservedHistory.{u}}
+theorem componentHalfScalar_le_of_scalarLowerBound {H : EventData.ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier} {c : ℝ}
     (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c)
     (t : Icc (0 : ℝ) H.horizon) (htE : t.1 ∉ H.eventTimes) :
     -3 / (4 * (t.1 + c)) ≤
-      componentHalfScalar (H.stage (historyStageAt H t))
+      Extinction.Families.componentHalfScalar (H.stage (historyStageAt H t))
         ⟨historyStageMetric H (historyStageAt H t)⟩
         ((finiteAncestorChain H terminal).component (historyStageAt H t)) t.1 := by
-  refine two_mul_le_componentHalfScalar (H.stage (historyStageAt H t))
+  refine Extinction.Families.two_mul_le_componentHalfScalar (H.stage (historyStageAt H t))
     ⟨historyStageMetric H (historyStageAt H t)⟩
     ((finiteAncestorChain H terminal).component (historyStageAt H t)) t.1
     (-3 / (4 * (t.1 + c))) ?_
@@ -169,12 +166,12 @@ theorem componentHalfScalar_le_of_scalarLowerBound {H : ObservedHistory.{u}}
   rw [harith]
   exact hx
 
-theorem componentHalfScalar_le_of_scalarLowerBound_incoming {H : ObservedHistory.{u}}
+theorem componentHalfScalar_le_of_scalarLowerBound_incoming {H : EventData.ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier} {c : ℝ}
     (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c) (i : Fin H.eventCount)
     {t : ℝ} (ht : t ∈ Ico (H.time i.castSucc) (H.time i.succ)) (htE : t ∉ H.eventTimes) :
     -3 / (4 * (t + c)) ≤
-      componentHalfScalar (H.stage i.castSucc) (H.event i).incoming.flow
+      Extinction.Families.componentHalfScalar (H.stage i.castSucc) (H.event i).incoming.flow
         ((finiteAncestorChain H terminal).component i.castSucc) t := by
   have htIcc : t ∈ Icc (0 : ℝ) H.horizon :=
     ⟨le_trans (le_of_eq H.time_zero.symm)
@@ -186,48 +183,49 @@ theorem componentHalfScalar_le_of_scalarLowerBound_incoming {H : ObservedHistory
     hc hscalar (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) htE
   rw [hstage] at h0
   refine h0.trans (le_of_eq ?_)
-  refine (componentHalfScalar_congr (H.stage i.castSucc)
+  refine (Extinction.Families.componentHalfScalar_congr (H.stage i.castSucc)
     ((finiteAncestorChain H terminal).component i.castSucc)
     (↑(⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon)) ?_).symm
   intro s
   simp only [historyStageMetric, Fin.lastCases_castSucc]
 
-theorem componentHalfScalar_le_of_scalarLowerBound_after_last_event {H : ObservedHistory.{u}}
+theorem componentHalfScalar_le_of_scalarLowerBound_after_last_event {H : EventData.ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier} {c : ℝ}
     (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c)
     (hfin : H.time (Fin.last H.eventCount) < H.horizon)
     {t : ℝ} (ht : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon)
     (htE : t ∉ H.eventTimes) :
     -3 / (4 * (t + c)) ≤
-      componentHalfScalar (H.stage (Fin.last H.eventCount)) (H.finalSlab hfin).flow
+      Extinction.Families.componentHalfScalar (H.stage (Fin.last H.eventCount)) (H.finalSlab hfin).flow
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)) t := by
   have htIcc : t ∈ Icc (0 : ℝ) H.horizon :=
     ⟨le_trans (le_of_eq H.time_zero.symm)
         (le_trans (H.time_strictMono.monotone (Fin.zero_le _)) ht.1),
       ht.2⟩
   have hstage : historyStageAt H (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) =
-      Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Extinction.Width.historyStageAt_of_mem H ⟨t, htIcc⟩ ht.1
+      Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Surgery.Extinction.Width.historyStageAt_of_mem H ⟨t, htIcc⟩ ht.1
   have h0 := componentHalfScalar_le_of_scalarLowerBound (H := H) (terminal := terminal) (c := c)
     hc hscalar (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) htE
   rw [hstage] at h0
   refine h0.trans (le_of_eq ?_)
-  refine (componentHalfScalar_congr (H.stage (Fin.last H.eventCount))
+  refine (Extinction.Families.componentHalfScalar_congr (H.stage (Fin.last H.eventCount))
     ((finiteAncestorChain H terminal).component (Fin.last H.eventCount))
     (↑(⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon)) ?_).symm
   intro s
   simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 universe u
 
 theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -238,13 +236,13 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
         (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier),
         ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ ε > 0, ∃ δ > 0,
           ∀ h ∈ Ioo (0 : ℝ) δ, t + h < H.time i.succ →
-            (componentWidth (H.stage i.castSucc)
+            (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
                 ((H.event i).incoming.flow.metric (t + h)) p hSC -
-              componentWidth (H.stage i.castSucc)
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
                 ((H.event i).incoming.flow.metric t) p hSC) / h ≤
               -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
                 (H.event i).incoming.flow p t *
-                componentWidth (H.stage i.castSucc)
+                DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
                   ((H.event i).incoming.flow.metric t) p hSC + ε)
     (hclosed : ∀ (hfin : H.time (Fin.last H.eventCount) < H.horizon)
         (p : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -252,13 +250,13 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
           ((H.stage (Fin.last H.eventCount)).component p).Carrier),
         ∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ ε > 0, ∃ δ > 0,
           ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ H.horizon →
-            (componentWidth (H.stage (Fin.last H.eventCount))
+            (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
                 ((H.finalSlab hfin).flow.metric (t + h)) p hSC -
-              componentWidth (H.stage (Fin.last H.eventCount))
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
                 ((H.finalSlab hfin).flow.metric t) p hSC) / h ≤
               -2 * Real.pi - componentHalfScalar (H.stage (Fin.last H.eventCount))
                 (H.finalSlab hfin).flow p t *
-                componentWidth (H.stage (Fin.last H.eventCount))
+                DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
                   ((H.finalSlab hfin).flow.metric t) p hSC + ε) :
     ∀ t ∈ Ico (0 : ℝ) H.horizon, t ∉ H.eventTimes →
       UpperRightDiniLE (observedHistoryWidthValue H h0 terminal) t
@@ -298,14 +296,14 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       have hm := historyStageAt_mem H T
       rw [hi] at hm
       simpa only [historyStageDomain, Fin.lastCases_castSucc] using hm
-    let W : ℝ → ℝ := fun s => componentWidth (H.stage i.castSucc)
+    let W : ℝ → ℝ := fun s => DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
       ((H.event i).incoming.flow.metric (horizonClamp H.horizon s))
       ((finiteAncestorChain H terminal).component i.castSucc)
       (rfs_simply_connected_history H h0 i.castSucc
         ((finiteAncestorChain H terminal).component i.castSucc))
     have hWt : 0 ≤ W t := by
       simp only [W]
-      exact componentWidth_nonneg _ _ _ _
+      exact DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth_nonneg _ _ _ _
     have hVW : observedHistoryWidthValue H h0 terminal =ᶠ[𝓝[>] t] W := by
       filter_upwards [hmem_ev, hstage_ev] with s hmem hs
       have hΦ : (⟨horizonClamp H.horizon s, horizonClamp_mem H.horizon_nonneg s⟩ :
@@ -364,14 +362,14 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       rw [hi] at hm
       simpa only [historyStageDomain, Fin.lastCases_last] using hm
     have hfin : H.time (Fin.last H.eventCount) < H.horizon := lt_of_le_of_lt hdomain.1 htm.2
-    let W : ℝ → ℝ := fun s => componentWidth (H.stage (Fin.last H.eventCount))
+    let W : ℝ → ℝ := fun s => DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
       ((H.finalSlab hfin).flow.metric (horizonClamp H.horizon s))
       ((finiteAncestorChain H terminal).component (Fin.last H.eventCount))
       (rfs_simply_connected_history H h0 (Fin.last H.eventCount)
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)))
     have hWt : 0 ≤ W t := by
       simp only [W]
-      exact componentWidth_nonneg _ _ _ _
+      exact DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth_nonneg _ _ _ _
     have hVW : observedHistoryWidthValue H h0 terminal =ᶠ[𝓝[>] t] W := by
       filter_upwards [hmem_ev, hstage_ev] with s hmem hs
       have hΦ : (⟨horizonClamp H.horizon s, horizonClamp_mem H.horizon_nonneg s⟩ :
@@ -430,7 +428,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
     exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound hc htm.1 hVW hVt hWt le_rfl hbound
 
 theorem observedHistoryWidthValue_upperRightDiniLE_of_historyIncoming
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -444,7 +442,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_historyIncoming
     (fun hfin p hSC => (closed_component_smooth_width (H.finalSlab hfin) p hSC).2.1)
 
 theorem observedComparisonRecord_of_historyWidth_of_scalarLowerBound
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -468,4 +466,4 @@ theorem observedComparisonRecord_of_historyWidth_of_scalarLowerBound
   observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial hcont hrcont hjump
     (observedHistoryWidthValue_upperRightDiniLE_of_historyIncoming H h0 terminal hc hscalar)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families

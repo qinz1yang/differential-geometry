@@ -10,24 +10,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionDischargeGradTendsto
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -237,7 +232,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k (-h) (F_n n) y := by
     intro n y
-    exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.fderiv_nirenbergTestFunction_apply
+    exact DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.fderiv_nirenbergTestFunction_apply
       (d := Module.finrank ℝ E) (j := j) hη (hu_seq_smooth n)
       k hh y
   set B : EuclN → ℝ := fun z =>
@@ -530,13 +525,13 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     exact pow_le_pow_left₀ (abs_nonneg _) (hM_η_bd x) 2
   have h_χu_lp : MemLp (fun x => χ x * D.uChart x) 2
       (volume : Measure EuclN) :=
-    SubstitutionDischargeSmoothApprox.cutoff_uChart_memLp_two_univ
+    ChartBilinearDischarge.cutoff_uChart_memLp_two_univ
       (I := I) (M := M) D hχ hχ_cs hχ_support_in
   have h_g_χu_lp : ∀ i,
       MemLp (fun x =>
         (fderiv ℝ χ x) (EuclideanSpace.single i 1) * D.uChart x +
         χ x * D.weakPartial i x) 2 (volume : Measure EuclN) := fun i =>
-    SubstitutionDischargeSmoothApprox.cutoff_uChart_partial_memLp_two_univ
+    ChartBilinearDischarge.cutoff_uChart_partial_memLp_two_univ
       (I := I) (M := M) D hχ hχ_cs hχ_support_in i
   have h_diff_uchart_aesm : ∀ n,
       AEStronglyMeasurable
@@ -613,7 +608,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
         (2 / ENNReal.ofReal |h|) *
           eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
             (volume : Measure EuclN) :=
-      SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_two_le k hh
+      ChartBilinearDischarge.eLpNorm_diffQuot_two_le k hh
     exact h_step1.trans
       (mul_le_mul_of_nonneg_left h_step2
         (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (2 * M_η * M_dη) from zero_le))
@@ -657,7 +652,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
             (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
               ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                 χ y * D.weakPartial j y)) 2 (volume : Measure EuclN) :=
-      SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_two_le k hh
+      ChartBilinearDischarge.eLpNorm_diffQuot_two_le k hh
     exact h_step1.trans
       (mul_le_mul_of_nonneg_left h_step2
         (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (M_η^2) from zero_le))
@@ -670,7 +665,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     intro n
     have h_neg_h_ne : -h ≠ 0 := neg_ne_zero.mpr hh
     have habs_neg_h : |(-h)| = |h| := by rw [abs_neg]
-    have := SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_two_le k h_neg_h_ne (F := F_n n - B)
+    have := ChartBilinearDischarge.eLpNorm_diffQuot_two_le k h_neg_h_ne (F := F_n n - B)
     rw [habs_neg_h] at this
     exact this
   have h_FB_bound : ∀ n,
@@ -848,7 +843,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     exact h_goal_eq n]
   exact h_restrict_tendsto
 
-end SubstitutionDischargeGradTendsto
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge

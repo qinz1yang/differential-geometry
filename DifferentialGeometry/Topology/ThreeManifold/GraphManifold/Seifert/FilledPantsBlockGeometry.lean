@@ -16,7 +16,7 @@ open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Standard
 
@@ -57,7 +57,7 @@ theorem twoCone_slope_pos (m : Fin (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g�
     change (0 : ℤ) < p₂
     exact_mod_cast (by omega : 0 < p₂)
 
-variable {W : CompactCarrier.{u}} (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
+variable {W : CompactCarrier.{u}} (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
   (hport : C.port = (finSumFinEquiv : Fin 1 ⊕ Fin 2 ≃ Fin 3))
 
 include hport in
@@ -72,14 +72,14 @@ theorem twoCone_port_ne_zero (m : Fin (twoConeData p₁ q₁ p₂ q₂ h₁ h₂
 include hport in
 theorem twoCone_tubeCentre_first :
     C.tubeCentre (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂) = ((3 / 2 : ℝ) : ℂ) := by
-  unfold SeifertBlockCharts.tubeCentre
+  unfold BlockCharts.SeifertBlockCharts.tubeCentre
   rw [hport]
   rfl
 
 include hport in
 theorem twoCone_tubeCentre_second :
     C.tubeCentre (twoConeSecond p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂) = ((-(3 / 2) : ℝ) : ℂ) := by
-  unfold SeifertBlockCharts.tubeCentre
+  unfold BlockCharts.SeifertBlockCharts.tubeCentre
   rw [hport]
   rfl
 
@@ -91,27 +91,27 @@ variable (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ) (h₁ : 2 ≤ p₁)
   (g₁ : Int.gcd (p₁ : ℤ) q₁ = 1) (g₂ : Int.gcd (p₂ : ℤ) q₂ = 1) (hne : ¬(p₁ = 2 ∧ p₂ = 2))
   {W : CompactCarrier.{u}}
 
-open TwoConeFold.Fold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
 
-theorem twoCone_angle_first (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
-    (TwoConeFold.shape p₁ p₂ h₁ h₂ hne).θ₁ * (chartNumbers C (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
+theorem twoCone_angle_first (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
+    (Seifert.shape p₁ p₂ h₁ h₂ hne).θ₁ * (chartNumbers C (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
       (twoConeSecond p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)).p₁ = Real.pi := by
   change Real.pi / p₁ * (p₁ : ℝ) = Real.pi
   exact div_mul_cancel₀ _ (by exact_mod_cast (by omega : p₁ ≠ 0))
 
-theorem twoCone_angle_second (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
-    (TwoConeFold.shape p₁ p₂ h₁ h₂ hne).θ₂ * (chartNumbers C (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
+theorem twoCone_angle_second (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
+    (Seifert.shape p₁ p₂ h₁ h₂ hne).θ₂ * (chartNumbers C (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
       (twoConeSecond p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)).p₂ = Real.pi := by
   change Real.pi / p₂ * (p₂ : ℝ) = Real.pi
   exact div_mul_cancel₀ _ (by exact_mod_cast (by omega : p₂ ≠ 0))
 
-def standardTwoConeGeometryOfPort (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
+def standardTwoConeGeometryOfPort (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
     (hport : C.port = (finSumFinEquiv : Fin 1 ⊕ Fin 2 ≃ Fin 3)) : W.InteriorGeometry ⊤ :=
   twoConeGeometryOfFold C (twoConeFirst p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
     (twoConeSecond p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂) rfl
     (twoCone_port_ne_zero p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ C hport)
     (twoCone_slope_pos p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
-    (ConeShape.twoConeFoldData (TwoConeFold.shape p₁ p₂ h₁ h₂ hne)
+    (ConeShape.twoConeFoldData (Seifert.shape p₁ p₂ h₁ h₂ hne)
       (twoCone_angle_first p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ hne C)
       (twoCone_angle_second p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ hne C))
     (twoCone_angle_first p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ hne C)
@@ -121,7 +121,7 @@ def standardTwoConeGeometryOfPort (C : SeifertBlockCharts W (twoConeData p₁ q�
     (twoCone_eq_first_or_second p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)
 
 theorem standardTwoConeGeometryOfPort_model
-    (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
+    (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂))
     (hport : C.port = (finSumFinEquiv : Fin 1 ⊕ Fin 2 ≃ Fin 3)) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
@@ -129,14 +129,14 @@ theorem standardTwoConeGeometryOfPort_model
       ThurstonModel.hyperbolicProduct :=
   rfl
 
-def standardTwoConeGeometry (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
+def standardTwoConeGeometry (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
     W.InteriorGeometry ⊤ :=
   standardTwoConeGeometryOfPort p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ hne
     (Classical.choose (exists_twoConePortCharts p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ C))
     (Classical.choose_spec (exists_twoConePortCharts p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ C)).1
 
 theorem standardTwoConeGeometry_model
-    (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
+    (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (standardTwoConeGeometry p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ hne C).model =
@@ -147,18 +147,18 @@ end Route
 
 section Block
 
-variable (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ) {W : CompactCarrier.{u}} {d : SeifertData}
+variable (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ) {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def twoConeGeometryOfCharts (C : SeifertBlockCharts W d) (hports : d.ports = 1)
+def twoConeGeometryOfCharts (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 1)
     (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) (hne : ¬(p₁ = 2 ∧ p₂ = 2)) :
     W.InteriorGeometry ⊤ :=
-  standardTwoConeGeometry p₁ q₁ p₂ q₂ (SeifertData.two_le_of_twoCone p₁ q₁ p₂ q₂ hcones).1
-    (SeifertData.two_le_of_twoCone p₁ q₁ p₂ q₂ hcones).2
-    (SeifertData.gcd_of_twoCone p₁ q₁ p₂ q₂ hcones).1
-    (SeifertData.gcd_of_twoCone p₁ q₁ p₂ q₂ hcones).2 hne
-    (SeifertData.eq_twoConeData p₁ q₁ p₂ q₂ hports hcones _ _ _ _ ▸ C)
+  standardTwoConeGeometry p₁ q₁ p₂ q₂ (Seifert.Data.SeifertData.two_le_of_twoCone p₁ q₁ p₂ q₂ hcones).1
+    (Seifert.Data.SeifertData.two_le_of_twoCone p₁ q₁ p₂ q₂ hcones).2
+    (Seifert.Data.SeifertData.gcd_of_twoCone p₁ q₁ p₂ q₂ hcones).1
+    (Seifert.Data.SeifertData.gcd_of_twoCone p₁ q₁ p₂ q₂ hcones).2 hne
+    (Seifert.Data.SeifertData.eq_twoConeData p₁ q₁ p₂ q₂ hports hcones _ _ _ _ ▸ C)
 
-theorem twoConeGeometryOfCharts_model (C : SeifertBlockCharts W d) (hports : d.ports = 1)
+theorem twoConeGeometryOfCharts_model (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 1)
     (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) (hne : ¬(p₁ = 2 ∧ p₂ = 2)) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
@@ -168,7 +168,7 @@ theorem twoConeGeometryOfCharts_model (C : SeifertBlockCharts W d) (hports : d.p
 
 end Block
 
-theorem twoConeBlock_interiorGeometry (W : CompactCarrier.{u}) (d : SeifertData)
+theorem twoConeBlock_interiorGeometry (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData)
     (B : SeifertBlock W d) (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ) (hports : d.ports = 1)
     (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) (hne : ¬(p₁ = 2 ∧ p₂ = 2)) :
     ∃ G : W.InteriorGeometry ⊤,
@@ -185,20 +185,20 @@ theorem filledPantsBlockGeometry : FilledPantsBlockGeometry.{u} :=
 
 section Charts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def SeifertData.secondConeOrder (d : SeifertData) : ℕ := (d.cones.getD 1 (0, 0)).1
+def Data.SeifertData.secondConeOrder (d : SeifertData) : ℕ := (d.cones.getD 1 (0, 0)).1
 
-def SeifertData.secondConeTwist (d : SeifertData) : ℤ := (d.cones.getD 1 (0, 0)).2
+def Data.SeifertData.secondConeTwist (d : SeifertData) : ℤ := (d.cones.getD 1 (0, 0)).2
 
-theorem SeifertData.oneCone_of_filledPants (hk : d.k = 3) (hport : 0 < d.ports)
+theorem Data.SeifertData.oneCone_of_filledPants (hk : d.k = 3) (hport : 0 < d.ports)
     (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) (h2 : d.ports = 2) :
     ∃ p : ℕ, ∃ q : ℤ, d.cones = [(p, q)] := by
   rcases d.filledPants_cases hk hport hχ hfill with ⟨-, p, q, hc, -⟩ | ⟨h1, -⟩
   · exact ⟨p, q, hc⟩
   · omega
 
-theorem SeifertData.twoCone_of_filledPants (hk : d.k = 3) (hport : 0 < d.ports)
+theorem Data.SeifertData.twoCone_of_filledPants (hk : d.k = 3) (hport : 0 < d.ports)
     (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) (h2 : d.ports ≠ 2) :
     d.ports = 1 ∧ d.cones = [(d.firstConeOrder, d.firstConeTwist),
       (d.secondConeOrder, d.secondConeTwist)] ∧
@@ -211,19 +211,19 @@ theorem SeifertData.twoCone_of_filledPants (hk : d.k = 3) (hport : 0 < d.ports)
     simp [SeifertData.firstConeOrder, SeifertData.firstConeTwist, SeifertData.secondConeOrder,
       SeifertData.secondConeTwist, hc]
 
-def filledInteriorGeometryOfCharts (C : SeifertBlockCharts W d) (hk : d.k = 3)
+def filledInteriorGeometryOfCharts (C : BlockCharts.SeifertBlockCharts W d) (hk : d.k = 3)
     (hport : 0 < d.ports) (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) :
     W.InteriorGeometry ⊤ :=
   if h2 : d.ports = 2 then
-    oneConeGeometryOfData C h2 (SeifertData.oneCone_of_filledPants hk hport hχ hfill h2)
+    oneConeGeometryOfData C h2 (Seifert.Data.SeifertData.oneCone_of_filledPants hk hport hχ hfill h2)
       fun p q hp hpq => oneConeBlock_interiorGeometry p q hp hpq
   else
     twoConeGeometryOfCharts d.firstConeOrder d.firstConeTwist d.secondConeOrder d.secondConeTwist C
-      (SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).1
-      (SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).2.1
-      (SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).2.2
+      (Seifert.Data.SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).1
+      (Seifert.Data.SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).2.1
+      (Seifert.Data.SeifertData.twoCone_of_filledPants hk hport hχ hfill h2).2.2
 
-theorem filledInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hk : d.k = 3)
+theorem filledInteriorGeometryOfCharts_model (C : BlockCharts.SeifertBlockCharts W d) (hk : d.k = 3)
     (hport : 0 < d.ports) (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
@@ -236,4 +236,4 @@ theorem filledInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hk : 
 
 end Charts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

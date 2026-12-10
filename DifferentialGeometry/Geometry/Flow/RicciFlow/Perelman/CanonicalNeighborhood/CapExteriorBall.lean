@@ -24,22 +24,21 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S D eps x t U) :
-    Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) :=
+    Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) :=
   (fun (_ : T2Space M) =>
     DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
-      (I := SphereModel) (J := Topology.Manifold.ThreeSpaceModel) (B := Sphere 2) (M := M)
+      (I := DifferentialGeometry.Geometry.Neck.SphereModel) (J := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B := Sphere 2) (M := M)
       cap.tubeMap 1 (fun z => cap.tube_domain ⟨mem_univ z, zero_le_one, le_rfl⟩)) inferInstance
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -71,14 +70,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
@@ -98,7 +96,7 @@ theorem LocalCap.complementary_region [PreconnectedSpace M] [CompactSpace M]
       IsConnected (closure Uᶜ) ∧ closure Uᶜ = (interior U)ᶜ ∧
       frontier Uᶜ = frontier U ∧ U ∪ closure Uᶜ = univ ∧ U ∩ closure Uᶜ = frontier U ∧
       range (fun z : Sphere 2 => cap.tubeMap (z, 1)) = frontier Uᶜ ∧
-      Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
+      Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   have hext := cap.isConnected_interior_and_compl.2
   refine ⟨hc.isOpen_compl, hext, isClosed_closure.isCompact, hext.closure,
@@ -130,15 +128,14 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.interior_closure_compl (cap : LocalCap S D eps x t U) :
@@ -163,7 +160,7 @@ theorem LocalCap.nonempty_smoothSideClosure_compl (cap : LocalCap S D eps x t U)
     simpa only [hK] using K.regular_closed
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   let e : Sphere 2 → M := fun z => cap.tubeMap (z, 1)
-  have he : Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ e := cap.outer_boundary_isSmoothEmbedding
+  have he : Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ e := cap.outer_boundary_isSmoothEmbedding
   have hrange : range e = frontier U := cap.range_outer_boundary_eq
   have hBclosure : closure Uᶜ = Uᶜ ∪ range e := by
     rw [hrange, ← frontier_compl U]
@@ -197,9 +194,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open KappaSolutions
 
 universe u
@@ -208,12 +204,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
-    {eps t : ℝ} {x : F.M} {U : Set F.M} (cap : LocalCap F.S ancientTimeInterval eps x t U)
-    (rp : SphereAntipodalQuotient → F.M)
-    (hrp : Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ rp) (hrpU : range rp ⊆ U) :
-    ∃ G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace F.M ∞,
+    {eps t : ℝ} {x : F.M} {U : Set F.M} (cap : LocalCap F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps x t U)
+    (rp : DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient → F.M)
+    (hrp : Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ rp) (hrpU : range rp ⊆ U) :
+    ∃ G : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace F.M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
       G '' Metric.ball (0 : ThreeSpace) 1 = Uᶜ ∧
       G '' Metric.closedBall (0 : ThreeSpace) 1 = closure Uᶜ ∧
@@ -283,7 +279,7 @@ theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slic
     · have hUimage : U = G '' Metric.closedBall (0 : ThreeSpace) 1 := by
         rw [← hBcl, hinside, hreg]
       apply False.elim
-      apply SphereAntipodalQuotient.not_range_subset_partialDiffeomorph_target rp hrp G
+      apply DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.not_range_subset_partialDiffeomorph_target rp hrp G
       apply hrpU.trans
       rw [hUimage]
       rintro y ⟨z, hz, rfl⟩

@@ -15,11 +15,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -78,7 +78,7 @@ theorem boundaryOriginal_chart_partial_isometry
       _ = (DifferentialGeometry.Manifold.interiorChart I ∞ p).symm (F y) := by rw [hxy]
       _ = (y : M) := hyleft
   obtain ⟨Φ, hsource, _htarget, hfun⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       hlocal hSopen hSnonempty hinj
   refine ⟨Φ, ?_, ?_, ?_⟩
   · exact hsource
@@ -111,7 +111,7 @@ theorem partialIsometry_inverse_inner_on_opens
     let U : Opens M₁ := ⟨Φ.source, Φ.open_source⟩
     let V : Opens M₂ := ⟨(Φ : M₁ → M₂) '' (U : Set M₁),
       DifferentialGeometry.image_opens_isOpen Φ (by intro x hx; exact hx)⟩
-    let Ψ : U ≃ₘ⟮I₁, 𝓘(ℝ, E₂)⟯ V := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
+    let Ψ : U ≃ₘ⟮I₁, 𝓘(ℝ, E₂)⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo
       Φ (by intro x hx; exact hx)
     ∀ y : V, ∀ v w : TangentSpace (𝓘(ℝ, E₂)) y,
       (h.restrictOpen V).inner y v w =
@@ -122,7 +122,7 @@ theorem partialIsometry_inverse_inner_on_opens
   have hU : (U : Set M₁) ⊆ Φ.source := fun _ hx => hx
   let V : Opens M₂ := ⟨(Φ : M₁ → M₂) '' (U : Set M₁),
     DifferentialGeometry.image_opens_isOpen Φ hU⟩
-  let Ψ : U ≃ₘ⟮I₁, 𝓘(ℝ, E₂)⟯ V := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU
+  let Ψ : U ≃ₘ⟮I₁, 𝓘(ℝ, E₂)⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   dsimp only
   intro y v w
   have hforward (x : U) (a b : TangentSpace I₁ x) :
@@ -131,10 +131,10 @@ theorem partialIsometry_inverse_inner_on_opens
         (g.restrictOpen U).inner x a b := by
     have hda : mfderiv I₁ 𝓘(ℝ, E₂) Ψ x a =
         mfderiv I₁ 𝓘(ℝ, E₂) Φ (x : M₁) a :=
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x a
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x a
     have hdb : mfderiv I₁ 𝓘(ℝ, E₂) Ψ x b =
         mfderiv I₁ 𝓘(ℝ, E₂) Φ (x : M₁) b :=
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x b
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x b
     change h.inner (Φ (x : M₁)) (mfderiv I₁ 𝓘(ℝ, E₂) Ψ x a)
       (mfderiv I₁ 𝓘(ℝ, E₂) Ψ x b) = g.inner (x : M₁) a b
     rw [hda, hdb]
@@ -142,7 +142,7 @@ theorem partialIsometry_inverse_inner_on_opens
   have hinv (q : TangentSpace (𝓘(ℝ, E₂)) y) :
       mfderiv I₁ 𝓘(ℝ, E₂) Ψ (Ψ.symm y)
           (mfderiv 𝓘(ℝ, E₂) I₁ (Ψ.symm : V → U) y q) = q :=
-    DifferentialGeometry.Diffeomorph.mfderiv_apply_mfderiv_symm_apply
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.mfderiv_apply_mfderiv_symm_apply
       (I := I₁) (E := E₂) (Φ := Ψ) y q
   have h := hforward (Ψ.symm y)
     (mfderiv 𝓘(ℝ, E₂) I₁ (Ψ.symm : V → U) y v)
@@ -181,7 +181,7 @@ theorem partialIsometry_preserves_parallel
   exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
     g h Φ hmet γ V ht hγ hV).mp hpar
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -190,10 +190,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   [FiniteDimensional ℝ E₁]
@@ -224,7 +224,7 @@ theorem partialIsometry_reflects_parallel
   exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
     g h Φ hmet γ V ht hγ hV).mpr hparallel
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -236,12 +236,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 open DifferentialGeometry.VectorField
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   [FiniteDimensional ℝ E₁]
@@ -293,7 +293,7 @@ theorem partialIsometry_pullback_parallel_bundle
       (fun s => (⟨γ s, V s⟩ : TangentBundle I₁ M₁)) t :=
     hT.congr_of_eventuallyEq hEq.symm
   have hV : DifferentiableAt ℝ (chartRepAt (I := I₁) γ V t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two hVbundle
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two hVbundle
   have hfieldEq : (fun s => mfderiv I₁ I₂ Φ (γ s) (V s)) =ᶠ[𝓝 t] W := by
     filter_upwards [hsourceNhd] with s hs
     have hinv := inverse_mfderiv_partialDiffeomorph Φ
@@ -308,7 +308,7 @@ theorem partialIsometry_pullback_parallel_bundle
   exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
     g h Φ hmet γ V hsource hγ hV).mpr (hparallel'.trans hparallel)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -320,11 +320,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -394,7 +393,7 @@ theorem originalCorner_extension_parallel_pullback
     δ W htarget hδ hW hparallel
   exact ⟨Φ, hsource, hmap, hmetric, hinv, hpull⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end

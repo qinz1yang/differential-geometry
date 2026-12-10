@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricSpace
+namespace DifferentialGeometry.Topology.CoarseGeometry.MetricSpace
 
 class GeodesicSpace (X : Type*) [MetricSpace X] : Prop where
   exists_geodesic : ∀ ⦃x y : X⦄, x ≠ y → ∃ γ : ℝ → X,
@@ -110,4 +110,4 @@ theorem exists_isQuasiIsometry_of_twoSided_uniformCoarseInverse {X : Type*}
   · exact isQuasiIsometry_of_upper_and_coarseInverse hK hE hu hv hleft
   · exact isQuasiIsometry_of_upper_and_coarseInverse hK hE' hv hu hright
 
-end DifferentialGeometry.MetricSpace
+end DifferentialGeometry.Topology.CoarseGeometry.MetricSpace

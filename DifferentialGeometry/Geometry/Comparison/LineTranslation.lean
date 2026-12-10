@@ -14,7 +14,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -145,7 +145,7 @@ theorem exists_calibrated_ray [ProperSpace X]
       ring
     exact tendsto_nhds_unique hlim ((tendsto_const_nhds.congr' (Filter.EventuallyEq.symm hevent)).mono_left hU)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -156,7 +156,7 @@ set_option autoImplicit false
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -234,7 +234,7 @@ theorem exists_calibrated_line [ProperSpace X]
         exact dist_neg_neg s t
   · simpa [ℓ] using hr0
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -244,7 +244,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -309,7 +309,7 @@ theorem calibrated_line_unique
   rw [hzero, dist_self] at h
   nlinarith [dist_nonneg (x := ℓ t) (y := k t)]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -317,7 +317,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 variable (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X} (hγ : Isometry γ)
@@ -383,4 +383,4 @@ theorem lineTranslation_apply_line (t s : ℝ) :
     (by simp only [lineTranslation_zero, add_zero])
   exact congrFun heq t
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

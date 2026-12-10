@@ -21,11 +21,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,8 +31,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -79,7 +77,7 @@ theorem isConnected_circleLevel_of_localCover
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = j := hc0
-  have hz : a ∈ normedBallOpens (F := ℝ²) 100 := mem_normedBallOpens_iff.mpr ha
+  have hz : a ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr ha
   have hf := (c.fibres ⟨a, hz⟩).2
   have him := hf.image Subtype.val continuous_subtype_val.continuousOn
   convert him using 1
@@ -117,7 +115,7 @@ theorem circle_gram_right_inverse
   have hβ0 : 0 ≤ β 2 := by
     let Aj := L.circleAdapted j hj
     let _ := Aj.instY
-    exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+    exact (@Approximation.KleinerLottApproximation.KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
       Aj.split).le
   let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hrj)
   have hnorm : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) :=
@@ -184,10 +182,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -195,10 +192,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -245,7 +242,7 @@ theorem circle_adjusted_contMDiff (j : S.CircleIdx) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ²) ∞
       (fun q : W.pieceInterior ⊤ => S.circleKappa j (C.toChain.stageMap 0 q.val)) :=
   ((S.circleKappa j).comp ((actualSlots S).stageProj 0)).contDiff.comp_contMDiff
-    ((C.stage_smooth 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
+    ((C.stage_smooth 3).comp (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
 theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx) {a : ℝ²} (ha : ‖a‖ < 4) :
@@ -321,10 +318,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open scoped ENNReal
 
@@ -333,10 +329,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem norm_kappa_lt_four_of_piece {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ : ℝ}

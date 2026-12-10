@@ -3,12 +3,13 @@ module
 public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
 
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
 public section
 
 namespace DifferentialGeometry.Topology.Morse
 
-open _root_.Manifold Set ManifoldCellAttachment
-open DifferentialGeometry.Analysis.ODE
+open _root_.Manifold Set DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 noncomputable section
@@ -18,16 +19,16 @@ private theorem morseFunction_value_at_morseChartPoint {m k : ℕ} (hk : k ≤ m
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f) : f data.p = c := by
   rw [← data.map_zero]
-  have hnorm := data.normalForm_on 0 (by simpa [CellAttachment.morseNorm] using (le_of_lt data.radius_pos))
+  have hnorm := data.normalForm_on 0 (by simpa [Attachment.ModelCell.morseNorm] using (le_of_lt data.radius_pos))
   rw [hnorm]
-  have hsplit := CellAttachment.morseNormalForm_split hk c (0 : MorseModel (m + 1))
+  have hsplit := Attachment.ModelCell.morseNormalForm_split hk c (0 : MorseModel (m + 1))
   rw [hsplit]
-  have hpos : CellAttachment.posPart hk (0 : MorseModel (m + 1)) = 0 := by
+  have hpos : Attachment.ModelCell.posPart hk (0 : MorseModel (m + 1)) = 0 := by
     ext j
-    simp [CellAttachment.posPart]
-  have hneg : CellAttachment.negPart hk (0 : MorseModel (m + 1)) = 0 := by
+    simp [Attachment.ModelCell.posPart]
+  have hneg : Attachment.ModelCell.negPart hk (0 : MorseModel (m + 1)) = 0 := by
     ext i
-    simp [CellAttachment.negPart]
+    simp [Attachment.ModelCell.negPart]
   rw [hpos, hneg]
   simp
 

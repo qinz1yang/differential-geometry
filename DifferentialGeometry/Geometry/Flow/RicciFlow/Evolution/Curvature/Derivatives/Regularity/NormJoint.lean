@@ -5,16 +5,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,26 +26,26 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 theorem towerNorm_joint
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega)) (k : Nat) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega)) (k : Nat) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M => nablaKRm04NormSqIntrinsic (I := I) S k p.1 p.2)
-      ((RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular ×ˢ
+      ((Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular ×ˢ
         (Set.univ : Set M)) := by
   classical
   intro p hp
   let x0 : M := p.2
   let frame := coordinateFrameAt (I := I) x0
-  let t : RealTimeInterval.RegularTime
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega) := ⟨p.1, hp.1⟩
+  let t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega) := ⟨p.1, hp.1⟩
   have hx : p.2 ∈ coordinateFrameSet (I := I) x0 := by
     simpa only [x0] using coordinateFrameAt_mem (I := I) p.2
   have hdomain :
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular ×ˢ
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular ×ˢ
           coordinateFrameSet (I := I) x0 ∈ nhds p :=
     prod_mem_nhds
-      ((RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular_isOpen.mem_nhds hp.1)
+      ((Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular_isOpen.mem_nhds hp.1)
       ((coordinateFrameSet_open (I := I) x0).mem_nhds hx)
   have hinv (i j : CoordinateIdx (𝕜 := Real) E) :
       ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
@@ -57,7 +56,7 @@ theorem towerNorm_joint
       ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
         (modelWithCornersSelf Real Real) ∞
         (fun q : Real × M => tensor0SComponent (I := I)
-          (nablaKRm04Field (I := I) S q.1 k q.2)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S q.1 k q.2)
           (fun i => frame i q.2) slots) p := by
     have hsmooth := coordTowerSmooth (I := I) hS x0 t p.2
       (self_mem_chartLeviCivitaGoodSet (I := I) p.2) k slots
@@ -79,10 +78,10 @@ theorem towerNorm_joint
             ∑ J0 : Fin (4 + k) -> CoordinateIdx (𝕜 := Real) E,
               (∏ a : Fin (4 + k), coordInv (I := I) S x0 q.1 q.2 (I0 a) (J0 a)) *
                 tensor0SComponent (I := I)
-                  (nablaKRm04Field (I := I) S q.1 k q.2)
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S q.1 k q.2)
                   (fun i => frame i q.2) I0 *
                 tensor0SComponent (I := I)
-                  (nablaKRm04Field (I := I) S q.1 k q.2)
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S q.1 k q.2)
                   (fun i => frame i q.2) J0) p := by
     refine ContMDiffAt.sum fun I0 _ => ContMDiffAt.sum fun J0 _ => ?_
     have hprod :
@@ -96,13 +95,13 @@ theorem towerNorm_joint
   refine (hcontract.congr_of_eventuallyEq ?_).contMDiffWithinAt
   filter_upwards [hdomain] with q hq
   let basis := coordinateFrameAtBasis (I := I) x0 hq.2
-  have hinvBasis : MetricInverseInBasis
+  have hinvBasis : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
       (I := I) (S.metric q.1) q.2 basis
       (fun i j => coordInv (I := I) S x0 q.1 q.2 i j) := by
-    simpa only [basis, coordInv, SolutionFamily.family] using
-      (gInvBasisAt (I := I) (S.metric q.1) x0 hq.2)
+    simpa only [basis, coordInv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
+      (MetricCompatibility.gInvBasisAt (I := I) (S.metric q.1) x0 hq.2)
   change normSq0S (I := I) (S.metric q.1) q.2 (4 + k)
-      (nablaKRm04Field (I := I) S q.1 k q.2) = _
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S q.1 k q.2) = _
   rw [normSq0S_eq_coord (I := I) (S.metric q.1) q.2 (4 + k)
     basis (fun i j => coordInv (I := I) S x0 q.1 q.2 i j) hinvBasis]
   simp only [coordInner0S, basis, coordinateFrameAt_basis_apply, frame]

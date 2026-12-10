@@ -22,8 +22,8 @@ theorem exists_isometric_diffeomorph_of_homotopyEquiv
     (hgcurvature : hasConstantSectionalCurvature g K)
     (hhcurvature : hasConstantSectionalCurvature h K)
     (hgcomplete : DifferentialGeometry.RiemannianMetricComplete g) (hhcomplete : DifferentialGeometry.RiemannianMetricComplete h)
-    (hgvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
-    (hhvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤)
+    (hgvolume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hhvolume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤)
     (u : ContinuousMap.HomotopyEquiv M N) :
     ∃ f : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N, ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       h.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p v) (mfderiv (𝓡 3) (𝓡 3) f p w) = g.inner p v w := by

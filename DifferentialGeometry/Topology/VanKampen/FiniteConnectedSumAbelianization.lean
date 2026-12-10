@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Algebra.Group
+namespace DifferentialGeometry.Topology.VanKampen.Group
 
 private def piFinSuccMulEquiv {n : ℕ} (β : Fin (n + 1) → Type u) [∀ i, Group (β i)] :
     β 0 × (∀ i : Fin n, β i.succ) ≃* (∀ i : Fin (n + 1), β i) where
@@ -35,7 +35,7 @@ theorem abelianizationCoprodIFinEquivPi (n : ℕ) :
   | zero =>
     intro G inst
     have hsub : Subsingleton (Monoid.CoprodI G) :=
-      (coprodI_subsingleton_iff G).mpr fun i => Fin.elim0 i
+      (DifferentialGeometry.Algebra.Group.coprodI_subsingleton_iff G).mpr fun i => Fin.elim0 i
     let : Unique (Monoid.CoprodI G) :=
       { default := 1, uniq := fun a => hsub.elim a 1 }
     let : Unique (∀ i : Fin 0, Group.Abelianization (G i)) :=
@@ -44,7 +44,7 @@ theorem abelianizationCoprodIFinEquivPi (n : ℕ) :
   | succ n ih =>
     intro G inst
     obtain ⟨e⟩ := @ih (fun i : Fin n => G i.succ) (fun i : Fin n => inst i.succ)
-    refine ⟨(MulEquiv.abelianizationCongr (coprodIFinConsEquivCoprod G)).trans
+    refine ⟨(MulEquiv.abelianizationCongr (ThreeManifold.ConnectedSum.Group.coprodIFinConsEquivCoprod G)).trans
       ((abelianizationCoprodEquivProd (G 0) (Monoid.CoprodI fun i : Fin n => G i.succ)).trans
         (((MulEquiv.refl (Group.Abelianization (G 0))).prodCongr e).trans
           (piFinSuccMulEquiv (fun i : Fin (n + 1) => Group.Abelianization (G i)))))⟩
@@ -72,7 +72,7 @@ theorem abelianizationCoprodIFinEquivPi_append (m n : ℕ) :
     (abelianizationCoprodIFinEquivPi (m + n) G).map fun e =>
       e.trans (piFinAppendMulEquiv m n fun i => Group.Abelianization (G i)).symm
 
-end DifferentialGeometry.Algebra.Group
+end DifferentialGeometry.Topology.VanKampen.Group
 
 namespace DifferentialGeometry.Topology
 
@@ -84,7 +84,7 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_freeProduct
       (∀ i : Fin L.length, Group.Abelianization (FundamentalGroup (L.get i).Carrier (x i)))) := by
   obtain ⟨e⟩ := fundamentalGroup_finiteConnectedSum_freeProduct L x y
   exact ⟨e.abelianizationCongr.trans
-    (DifferentialGeometry.Algebra.Group.abelianizationCoprodIFinEquivPi L.length
+    (DifferentialGeometry.Topology.VanKampen.Group.abelianizationCoprodIFinEquivPi L.length
       (fun i : Fin L.length => FundamentalGroup (L.get i).Carrier (x i))).some⟩
 
 end DifferentialGeometry.Topology

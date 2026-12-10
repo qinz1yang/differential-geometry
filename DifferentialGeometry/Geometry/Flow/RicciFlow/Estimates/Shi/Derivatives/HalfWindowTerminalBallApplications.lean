@@ -30,16 +30,16 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 theorem exists_half_window_curvDerivNorm_bound_on_ball {τ K ρ : ℝ} (hτ : 0 < τ) (hρ : 0 ≤ ρ) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
         [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
         (g : SmoothRiemannianMetric ThreeModel M) (W : Opens M)
         (h : ℝ → SmoothRiemannianMetric ThreeModel W) (y : M),
-        IsSolutionOn ({ metric := h } : SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
+        IsSolutionOn ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := W)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
         h 0 = g.restrictOpen W →
         (∀ s ∈ Icc (-τ) 0, ∀ x : W, curvDerivNormSq 0 (h s) x ≤ K ^ 2) →
         riemannianClosedBallOf g y (ρ + 1) ⊆ W →
@@ -49,7 +49,7 @@ theorem exists_half_window_curvDerivNorm_bound_on_ball {τ K ρ : ℝ} (hτ : 0 
   refine ⟨B, hB0, ?_⟩
   intro M _ _ _ _ _ g W h y hsol h0 hcurv hsub m s hs x hx
   let _ : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   have hcpt : IsCompact (riemannianClosedBallOf (h 0) x 1) := by
     rw [h0]
     exact isCompact_riemannianClosedBallOf_restrictOpen_of_subset g W x 1

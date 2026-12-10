@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure CanonicalCurvatureHypotheses (H : ℕ → ObservedHistory.{u}) where
+structure CanonicalCurvatureHypotheses (H : ℕ → EventData.ObservedHistory.{u}) where
   params : CutoffParameters
   records : ∀ n (i : Fin (H n).eventCount), GeometricCutoffRecord (H n) i params
   canonical_windows : ∀ n i b, ((records n i).static b).hasCanonicalWindow
@@ -41,7 +41,7 @@ structure CanonicalCurvatureHypotheses (H : ℕ → ObservedHistory.{u}) where
   C2_ge_one : 1 ≤ C2
   canonical : ∀ (n : ℕ) (t : Icc (0 : ℝ) (H n).horizon) (x : ((H n).stageAt t).Carrier),
     (params.neckRadius t ^ 2)⁻¹ < metricScalarAt ((H n).stageMetric ((H n).activeStage t) t) x →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage t) t) epsilon C1 C2 x,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage t) t) epsilon C1 C2 x,
       W.capTubeHasNeckChart epsilon
   Ctime : ℝ≥0
   time_derivative_event : ∀ n (j : Fin (H n).eventCount) (y : ((H n).stage j.castSucc).Carrier)
@@ -70,7 +70,7 @@ structure CanonicalCurvatureHypotheses (H : ℕ → ObservedHistory.{u}) where
       (H n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * params.neckRadius t
 
-structure NoncollapsedCanonicalHypotheses (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
+structure NoncollapsedCanonicalHypotheses (H : ℕ → EventData.ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n) where
   native : CanonicalCurvatureHypotheses H
   kappa : ℝ
@@ -86,12 +86,12 @@ structure NoncollapsedCanonicalHypotheses (H : ℕ → ObservedHistory.{u}) (t :
         (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
         (ϱ / Real.sqrt (R n)) →
       ENNReal.ofReal (kappa * ϱ ^ 3) ≤
-        ballVolume (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ
 
 namespace CanonicalCurvatureHypotheses
 
-variable {H : ℕ → ObservedHistory.{u}}
+variable {H : ℕ → EventData.ObservedHistory.{u}}
 
 def comp (N : CanonicalCurvatureHypotheses H) (ψ : ℕ → ℕ) :
     CanonicalCurvatureHypotheses (fun n => H (ψ n)) where
@@ -126,7 +126,7 @@ end CanonicalCurvatureHypotheses
 
 namespace NoncollapsedCanonicalHypotheses
 
-variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
+variable {H : ℕ → EventData.ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
 
 def weaken (d : NoncollapsedCanonicalHypotheses H t y R hR) {κ' : ℝ} (hκ' : 0 < κ') (hle : κ' ≤ d.kappa) :
@@ -153,7 +153,7 @@ theorem volume_ge_anti (d : NoncollapsedCanonicalHypotheses H t y R hR) {D D₀ 
         (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
         (ϱ / Real.sqrt (R n)) →
       ENNReal.ofReal (d.kappa * ϱ ^ 3) ≤
-        ballVolume (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ :=
   (d.volume_ge D L B (hD₀.trans_le hD) (hL₀.trans_le hL) (hB₀.trans_le hB)).mono
     fun n hn x hx v hvt hv tr ϱ hϱ0 hϱL hball =>
@@ -181,7 +181,7 @@ def ofTracedKappa (N : CanonicalCurvatureHypotheses H) {κ : ℝ} (hκ : 0 < κ)
         (H n).isParabolicallyRmControlledBall v
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') :
     NoncollapsedCanonicalHypotheses H t y R hR where
   native := N
@@ -195,8 +195,8 @@ def ofTracedKappa (N : CanonicalCurvatureHypotheses H) {κ : ℝ} (hκ : 0 < κ)
       rw [div_le_iff₀ hsR]
       linarith
     have h := hn x hx v hvt hv tr (ϱ / Real.sqrt (R n)) (div_pos hϱ0 hsR) hr hball
-    have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    have hconv := (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).2 h
+    have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+    have hconv := (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).2 h
     rwa [mul_div_cancel₀ _ hsR.ne'] at hconv
 
 end NoncollapsedCanonicalHypotheses

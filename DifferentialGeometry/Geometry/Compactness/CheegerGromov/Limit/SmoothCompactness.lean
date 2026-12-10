@@ -17,14 +17,14 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 universe u w
 
 theorem exists_uniform_complete_normal_charts_of_pointed_bounds (n K : ℕ) (hn : 2 ≤ n)
@@ -61,12 +61,12 @@ theorem exists_uniform_complete_normal_charts_of_pointed_bounds (n K : ℕ) (hn 
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) P.metric x v
     ENNReal.ofReal v ≤ riemannianVolumeMeasure _ P.M P.metric
       (riemannianBallOf P.metric P.basepoint r) →
     (∀ q : ℕ, q ≤ K → ∀ y ∈ riemannianBallOf P.metric P.basepoint (2 * S + r + 4),
-      curvDerivNorm q P.metric y ≤ A) →
+      CurvatureOperator.Derivatives.curvDerivNorm q P.metric y ≤ A) →
     p ∈ riemannianBallOf P.metric P.basepoint (S + 1) →
     ∀ Q : (EuclideanSpace ℝ (Fin n)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin n)), ∃ Φ : PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (EuclideanSpace ℝ (Fin n)) P.M ∞,
       Φ.source = Metric.ball (0 : (EuclideanSpace ℝ (Fin n))) (2 * a) ∧
@@ -90,10 +90,10 @@ theorem exists_uniform_complete_normal_charts_of_pointed_bounds (n K : ℕ) (hn 
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   dsimp only
-  obtain ⟨ι, hι, hi⟩ := DifferentialGeometry.CheegerGromovCompactness.uniform_injectivity_and_unit_ball_curvature
+  obtain ⟨ι, hι, hi⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.uniform_injectivity_and_unit_ball_curvature
     n K hn hr hv hS hA
   obtain ⟨a, C, ha, hC, hsmall, hcharts⟩ :=
-    exists_uniform_complete_normal_charts n K (by omega) hA hι
+    NormalCoordinates.exists_uniform_complete_normal_charts n K (by omega) hA hι
   refine ⟨a, C, ha, hC, hsmall.trans_le (min_le_left _ _), ?_⟩
   intro P hcomplete hconn p
   let _ : TopologicalSpace P.M := P.topology
@@ -154,12 +154,12 @@ theorem exists_uniform_complete_normal_charts_with_metric_laws (n K : ℕ) (hn :
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) P.metric x v
     ENNReal.ofReal v ≤ riemannianVolumeMeasure _ P.M P.metric
       (riemannianBallOf P.metric P.basepoint r) →
     (∀ q : ℕ, q ≤ K → ∀ y ∈ riemannianBallOf P.metric P.basepoint (2 * S + r + 4),
-      curvDerivNorm q P.metric y ≤ A) →
+      CurvatureOperator.Derivatives.curvDerivNorm q P.metric y ≤ A) →
     p ∈ riemannianBallOf P.metric P.basepoint (S + 1) →
     ∀ Q : (EuclideanSpace ℝ (Fin n)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin n)), ∃ Φ : PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (EuclideanSpace ℝ (Fin n)) P.M ∞,
       Φ.source = Metric.ball (0 : (EuclideanSpace ℝ (Fin n))) (2 * a) ∧
@@ -216,7 +216,7 @@ theorem exists_uniform_complete_normal_charts_with_metric_laws (n K : ℕ) (hn :
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (P.metric.inner x v v)) := by
     intro x v
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := 𝓘(ℝ, E)) P.metric x v
   intro hvol hcurv hp Q
   obtain ⟨Φ, hsource, htarget, hmap, hzero, hsmooth, hinverse, hbounds⟩ :=
@@ -228,7 +228,7 @@ theorem exists_uniform_complete_normal_charts_with_metric_laws (n K : ℕ) (hn :
       rw [hsource]
       exact hx
     exact hx'
-  have hgeom := radial_geometry_of_eqOn_intrinsicFramedExp P.metric hEnorm p Q
+  have hgeom := Exponential.Intrinsic.Framed.radial_geometry_of_eqOn_intrinsicFramedExp P.metric hEnorm p Q
     Φ.toOpenPartialHomeomorph hsrc' hmap
   have hdist (x y : Metric.closedBall (0 : E) (a / 8)) :
       edist (x : E) y ≤ 2 * edist (Φ x) (Φ y) ∧
@@ -296,15 +296,15 @@ theorem exists_uniform_pointed_limit_normal_charts_of_approximations
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ i, ∀ k : ℕ, k ≤ K → ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint (2 * S + r + 4),
-      curvDerivNorm k (P i).metric y ≤ A) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A) →
     ∀ (X : Type w) [MetricSpace X] [ProperSpace X] (p q : X) (R ε : ℕ → ℝ)
-      (F : ∀ i, PointedBallApprox (P i).basepoint p (R i) (ε i)),
+      (F : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (P i).basepoint p (R i) (ε i)),
       Tendsto R atTop atTop → Tendsto ε atTop (𝓝 0) → q ∈ ball p S →
     ∃ (z : ∀ i, (P i).M)
       (Φ : ∀ i, PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
@@ -474,15 +474,15 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∀ (X : Type w) [MetricSpace X] [ProperSpace X] (p : X) (R ε : ℕ → ℝ)
-      (F : ∀ i, PointedBallApprox (P i).basepoint p (R i) (ε i)),
+      (F : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (P i).basepoint p (R i) (ε i)),
       Tendsto R atTop atTop → Tendsto ε atTop (𝓝 0) →
     ∃ (q : Option (ℕ × ℕ) → X) (z : Option (ℕ × ℕ) → ∀ i, (P i).M)
       (Φ : Option (ℕ × ℕ) → ∀ i, PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
@@ -700,7 +700,7 @@ private theorem exists_limit_atlas_of_normal_chart_limits
     {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E (Y i)]
     [∀ i, IsManifold 𝓘(ℝ, E) ∞ (Y i)]
     (K : ℕ) (hK : 1 ≤ K) (p : X) (o : ∀ i, Y i) {R ε : ℕ → ℝ}
-    (F : ∀ i, PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
+    (F : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
     (g : ∀ i, DifferentialGeometry.SmoothRiemannianMetric 𝓘(ℝ, E) (Y i))
     (a C : ι → ℝ) (ha : ∀ j, 0 < a j)
     (Φ : ι → ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E (Y i) ∞) (z : ι → ∀ i, Y i)
@@ -730,11 +730,11 @@ private theorem exists_limit_atlas_of_normal_chart_limits
         (∀ u ∈ ball (0 : E) (a j), ∀ v : E,
           (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set E, IsCompact D → D ⊆ ball 0 (a j) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (g (σ i)) (Φ j (σ i))) (b j)) ∧
       (∀ j d, ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set E, IsCompact S → S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (σ i)).symm (Φ j (σ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (σ i)).symm (Φ j (σ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a d / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (σ i)).trans (Φ d (σ i)).symm).source ∧
@@ -812,16 +812,16 @@ theorem exists_smooth_riemannian_limit_of_approximations
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∀ (X : Type w) [MetricSpace X] [ProperSpace X],
     (∀ x y : X, Metric.intrinsicEDist x y = edist x y) →
-    ∀ (p : X) (R ε : ℕ → ℝ) (F : ∀ i, PointedBallApprox (P i).basepoint p (R i) (ε i)),
+    ∀ (p : X) (R ε : ℕ → ℝ) (F : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (P i).basepoint p (R i) (ε i)),
       Tendsto R atTop atTop → Tendsto ε atTop (𝓝 0) →
     ∃ (q : Option (ℕ × ℕ) → X) (z : Option (ℕ × ℕ) → ∀ i, (P i).M)
       (Φ : Option (ℕ × ℕ) → ∀ i, PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
@@ -899,13 +899,13 @@ theorem exists_smooth_riemannian_limit_of_approximations
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
           D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (P (τ i)).metric (Φ j (τ i))) (b j)) ∧
       (∀ j d : Option (ℕ × ℕ),
         ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
           S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
@@ -1000,7 +1000,7 @@ theorem exists_smooth_riemannian_limit_of_approximations
       hσB.tendsto_atTop.eventually ((hdata j).2.2.2.2.2.2.2.2.2.1),
       tendstoUniformly_comp_strictMono ((hdata j).2.2.2.2.2.2.2.2.2.2.1) hσB,
       (hdata j).2.2.2.2.2.2.2.2.2.2.2⟩, hb1, hb2, hb3, hb4, hman, ?_⟩
-  exact exists_unique_metric_of_normal_chart_limits (E := E) (X := X) (ι := Option (ℕ × ℕ))
+  exact DifferentialGeometry.Geometry.Metric.Convergence.exists_unique_metric_of_normal_chart_limits (E := E) (X := X) (ι := Option (ℕ × ℕ))
     (Y := fun i => (P (σA (σB i))).M) hX K p (fun i => (P (σA (σB i))).basepoint)
     (fun i => F (σA (σB i))) (hε.comp (hσA.comp hσB).tendsto_atTop)
     (fun i => (P (σA (σB i))).metric) (fun _ => ⟨fun _ _ => rfl⟩)
@@ -1015,5 +1015,5 @@ theorem exists_smooth_riemannian_limit_of_approximations
     (fun j => tendstoUniformly_comp_strictMono (hconvA j) hσB) ψ hψs hcover hψmap b
     (fun j => (hb1 j).1) (fun j => (hb1 j).2.2.2) hb3 hb4
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
 

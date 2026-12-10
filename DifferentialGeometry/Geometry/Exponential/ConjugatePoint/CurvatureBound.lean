@@ -16,7 +16,7 @@ open scoped ContDiff
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.ConjugatePoint
 
 section Normed
 
@@ -24,12 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-namespace Exponential
+section
 
-open AlongCurve CovariantDerivativeAlong Variation VolumeComparison
+open DifferentialGeometry.Geometry.Connection.ParallelTransport DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Connection.ParallelTransport DifferentialGeometry.Geometry.Exponential.Variation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem injective_mfderiv_expMap_of_curvature_upper_bound
     (g : SmoothRiemannianMetric I M) (p : M) (x : E)
     (hx : (show TangentSpace I p from x) ∈ expDomain (I := I) g p)
@@ -53,12 +53,12 @@ theorem injective_mfderiv_expMap_of_curvature_upper_bound
   let J : ∀ t, TangentSpace I (γ t) := radialJacobiField (I := I) g p x w
   let U : Set ℝ := {t | (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p}
   have hU : IsOpen U :=
-    (isOpen_expDomain (I := I) g p).preimage
+    (Smoothness.isOpen_expDomain (I := I) g p).preimage
       (continuous_id.smul (continuous_const : Continuous (fun _ : ℝ => x)))
   have hdom t (ht : t ∈ Icc (0 : ℝ) 1) := smul_mem_expDomain hx ht
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ U := by
     intro t ht
-    exact ((contMDiffAt_expMap (I := I) g p ht).comp t
+    exact ((Smoothness.contMDiffAt_expMap (I := I) g p ht).comp t
       (contMDiff_id.smul contMDiff_const).contMDiffAt).contMDiffWithinAt.of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hdiff t (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -66,7 +66,7 @@ theorem injective_mfderiv_expMap_of_curvature_upper_bound
     differentiableAt_chartRep_radialJacobiField (I := I) g p x w (hdom t ht)
   have hJ1 : J 1 = 0 :=
     (radialJacobiField_one (I := I) g p x w hx).trans hw
-  have hzero := jacobi_eq_zero_of_endpoints_eq_zero (I := I) g γ J
+  have hzero := Comparison.Variation.Jacobi.jacobi_eq_zero_of_endpoints_eq_zero (I := I) g γ J
     (a := 0) (b := 1) zero_le_one hU (fun t ht => hdom t ht) hγ hdiff
     (fun t ht => differentiableAt_chartRep_covDerivAlong_radialJacobiField
       (I := I) g p x w (hdom t ht))
@@ -84,19 +84,19 @@ theorem injective_mfderiv_expMap_of_curvature_upper_bound
     exact ((hdiff 0 h0).derivWithin (uniqueDiffOn_Icc zero_lt_one 0 h0)).symm.trans
       (hc.derivWithin (uniqueDiffOn_Icc zero_lt_one 0 h0))
   have hD : covDerivAlong (I := I) g γ J 0 = 0 := by
-    apply (covDerivAlong_eq_zero_iff (I := I) g γ J 0).mpr
+    apply (Derivative.covDerivAlong_eq_zero_iff (I := I) g γ J 0).mpr
     rw [chartCovDerivAlong_def, hderiv, hrep h0]
-    rw [ChartChristoffel.contraction_zero_right, add_zero]
+    rw [Connection.ParallelTransport.contraction_zero_right, add_zero]
   exact (covDerivAlong_radialJacobiField_zero (I := I) g p x w).symm.trans hD
 
-end Exponential
+end
 
-namespace VolumeComparison
+section
 
-open CovariantDerivativeAlong _root_.DifferentialGeometry.Geometry.Riemannian.Exponential Variation Curvature
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Exponential.Smoothness DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem radialJacobiField_ne_zero_of_curvature_bound
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E)
     {K R Vb : ℝ}
@@ -106,14 +106,14 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t)) ≤ Vb)
     (hRm : ∀ t ∈ Ioo (0 : ℝ) 1,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p x t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R)
     (hcoef : Real.sqrt (Module.finrank ℝ E) * R * Vb ^ 2 ≤ K)
     (hw : w ≠ 0)
     (hsmall : gronwallBound 0 (max K 1) K 1 < 1) :
-    radialJacobiField (I := I) g p x w 1 ≠ 0 := by
+    Variation.radialJacobiField (I := I) g p x w 1 ≠ 0 := by
   classical
   have hVb : 0 ≤ Vb :=
     (Real.sqrt_nonneg _).trans (hV (1 / 2) (by constructor <;> norm_num))
@@ -139,7 +139,7 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
     have hexp := contMDiffAt_expMap (I := I) g p (hdom t ht)
     exact (hexp.comp t hline).of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨F, hFdiff, hpar, hON⟩ :=
-    exists_parallel_orthonormal_frame_expMap_smul (I := I) g p x zero_le_one
+    Radial.exists_parallel_orthonormal_frame_expMap_smul (I := I) g p x zero_le_one
       (hdom 1 ⟨zero_le_one, le_rfl⟩)
   have hcard : ∀ t : ℝ, Fintype.card (Fin (Module.finrank ℝ E)) =
       Module.finrank ℝ (TangentSpace I (radialCurve (I := I) g p x t)) :=
@@ -147,21 +147,21 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
   have hreg : ∀ t ∈ Icc (0 : ℝ) 1,
       DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x w) t) t ∧
+            (Variation.radialJacobiField (I := I) g p x w) t) t ∧
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x)
             (fun u => covDerivAlong (I := I) g
               (radialCurve (I := I) g p x)
-              (radialJacobiField (I := I) g p x w) u) t) t := by
+              (Variation.radialJacobiField (I := I) g p x w) u) t) t := by
     intro t ht
-    exact ⟨differentiableAt_chartRep_radialJacobiField (I := I) g p x w (hdom t ht),
-      differentiableAt_chartRep_covDerivAlong_radialJacobiField
+    exact ⟨Variation.differentiableAt_chartRep_radialJacobiField (I := I) g p x w (hdom t ht),
+      Variation.differentiableAt_chartRep_covDerivAlong_radialJacobiField
         (I := I) g p x w (hdom t ht)⟩
   have hJac : ∀ t ∈ Ioo (0 : ℝ) 1,
-      IsJacobiAt (I := I) g (radialCurve (I := I) g p x)
-        (radialJacobiField (I := I) g p x w) t := by
+      Comparison.Variation.Jacobi.IsJacobiAt (I := I) g (radialCurve (I := I) g p x)
+        (Variation.radialJacobiField (I := I) g p x w) t := by
     intro t ht
-    exact isJacobiAt_radialJacobiField (I := I) g p x w (hdom t ⟨ht.1.le, ht.2.le⟩)
+    exact Variation.isJacobiAt_radialJacobiField (I := I) g p x w (hdom t ⟨ht.1.le, ht.2.le⟩)
   have hbasis : ∀ t : ℝ, t ∈ Ioo (0 : ℝ) 1 →
       ∃ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ
           (TangentSpace I (radialCurve (I := I) g p x t)),
@@ -169,11 +169,11 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
           g.inner (radialCurve (I := I) g p x t) (basis i) (basis j) =
             if i = j then (1 : ℝ) else 0 := by
     intro t _ht
-    exact DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g (radialCurve (I := I) g p x t)
   choose basis hBasisON using hbasis
   have hcurv := by
-    refine curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound (I := I) g p x w hK hVb basis
+    refine Comparison.Volume.Radial.curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound (I := I) g p x w hK hVb basis
       (fun t ht i j => hBasisON t ht i j) hV ?_
     intro t ht
     set C : ℝ :=
@@ -186,18 +186,18 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
       covDerivAlong (I := I) g (radialCurve (I := I) g p x)
         (fun s => covDerivAlong (I := I) g
           (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x w) s) 0 = 0 := by
-    apply d2_zero_of_jacobian0 (I := I) g p x w
-    exact isJacobiAt_radialJacobiField_zero (I := I) g p x w
-  have hODE := ode_Ico_of_Ioo_d2 (I := I) g p x w hJac hcurv hD2
+          (Variation.radialJacobiField (I := I) g p x w) s) 0 = 0 := by
+    apply Comparison.Volume.Radial.d2_zero_of_jacobian0 (I := I) g p x w
+    exact Variation.isJacobiAt_radialJacobiField_zero (I := I) g p x w
+  have hODE := Comparison.Volume.Radial.ode_Ico_of_Ioo_d2 (I := I) g p x w hJac hcurv hD2
   have hDJ0 : covDerivAlong (I := I) g
       (radialCurve (I := I) g p x)
-      (radialJacobiField (I := I) g p x w) 0 =
+      (Variation.radialJacobiField (I := I) g p x w) 0 =
         (show TangentSpace I (radialCurve (I := I) g p x 0) from w) := by
     change (covDerivAlong (I := I) g
       (radialCurve (I := I) g p x)
-      (radialJacobiField (I := I) g p x w) 0 : E) = w
-    exact covDerivAlong_radialJacobiField_zero (I := I) g p x w
+      (Variation.radialJacobiField (I := I) g p x w) 0 : E) = w
+    exact Variation.covDerivAlong_radialJacobiField_zero (I := I) g p x w
   have hs : 0 < Real.sqrt (g.inner p w w) :=
     Real.sqrt_pos.2 (g.pos p w hw)
   have hsmall' :
@@ -217,20 +217,20 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
   have hγ0 : radialCurve (I := I) g p x 0 = p := by
     simp only [radialCurve, zero_smul]
     exact expMap_zero (I := I) g p
-  apply covGronwall_ne_zero_at (I := I) g
+  apply Comparison.Variation.Covariant.covGronwall_ne_zero_at (I := I) g
     (radialCurve (I := I) g p x) hγ hcard F
-    (radialJacobiField (I := I) g p x w) hK zero_lt_one
+    (Variation.radialJacobiField (I := I) g p x w) hK zero_lt_one
     hpar hON hFdiff (fun t ht => (hreg t ht).1)
     (fun t ht => (hreg t ht).2) hODE
-    (radialJacobiField_zero (I := I) g p x w) hDJ0
+    (Variation.radialJacobiField_zero (I := I) g p x w) hDJ0
   rw [hγ0]
   exact hsmall'
 
-end VolumeComparison
+end
 
-namespace Exponential
 
-open VolumeComparison Variation
+
+open DifferentialGeometry.Geometry.Exponential.Variation DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 theorem injective_mfderiv_expMap_of_curvature_bound
     (g : SmoothRiemannianMetric I M) (p : M) (x : E)
@@ -241,7 +241,7 @@ theorem injective_mfderiv_expMap_of_curvature_bound
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t)) ≤ Vb)
     (hRm : ∀ t ∈ Ioo (0 : ℝ) 1,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p x t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R)
@@ -258,13 +258,13 @@ theorem injective_mfderiv_expMap_of_curvature_bound
     hV hRm hcoef hw hsmall
   exact hne ((radialJacobiField_one (I := I) g p x w hx).trans hzero)
 
-end Exponential
+
 
 end Normed
 
-namespace NormalCoordinates
 
-open VolumeComparison _root_.DifferentialGeometry.Geometry.Riemannian.Exponential Variation
+
+open DifferentialGeometry.Geometry.Exponential.Variation DifferentialGeometry.Geometry.Exponential.Smoothness DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Module.Finite ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -273,55 +273,55 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Module.Fi
 theorem injective_mfderiv_framedExpMap_of_curvature_bound
     (g : SmoothRiemannianMetric I M) (p : M) (z : E)
     {K R Vb : ℝ}
-    (hz : normalFrame (I := I) (E := E) g p z ∈ expDomain (I := I) g p)
+    (hz : NormalCoordinates.normalFrame (I := I) (E := E) g p z ∈ expDomain (I := I) g p)
     (hV : ∀ t ∈ Ioo (0 : ℝ) 1,
       Real.sqrt (g.inner
-        (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t)
+        (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t)
         (curveVelocity (I := I)
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z)) t)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z)) t)
         (curveVelocity (I := I)
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z)) t)) ≤ Vb)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z)) t)) ≤ Vb)
     (hRm : ∀ t ∈ Ioo (0 : ℝ) 1,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
-        (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t) 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
+        (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t))) ≤ R)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t))) ≤ R)
     (hcoef : Real.sqrt (Module.finrank ℝ E) * R * Vb ^ 2 ≤ K)
     (hsmall : gronwallBound 0 (max K 1) K 1 < 1) :
     Function.Injective
-      (mfderiv 𝓘(ℝ, E) I (framedExpMap (I := I) (E := E) g p) z) := by
+      (mfderiv 𝓘(ℝ, E) I (NormalCoordinates.framedExpMap (I := I) (E := E) g p) z) := by
   have hinj := injective_mfderiv_expMap_of_curvature_bound (I := I) g p
-    (normalFrame (I := I) (E := E) g p z) hz hV hRm hcoef hsmall
+    (NormalCoordinates.normalFrame (I := I) (E := E) g p z) hz hV hRm hcoef hsmall
   rw [mfderiv_framedExpMap (I := I) g p hz]
-  exact hinj.comp (normalFrame (I := I) (E := E) g p).injective
+  exact hinj.comp (NormalCoordinates.normalFrame (I := I) (E := E) g p).injective
 
 theorem isLocalDiffeomorphOn_framedExpMap_of_curvature_bound
     (g : SmoothRiemannianMetric I M) (p : M) {U : Set E}
     (hU : IsOpen U) {K R Vb : ℝ}
-    (hdom : ∀ z ∈ U, normalFrame (I := I) (E := E) g p z ∈ expDomain (I := I) g p)
+    (hdom : ∀ z ∈ U, NormalCoordinates.normalFrame (I := I) (E := E) g p z ∈ expDomain (I := I) g p)
     (hV : ∀ z ∈ U, ∀ t ∈ Ioo (0 : ℝ) 1,
       Real.sqrt (g.inner
-        (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t)
+        (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t)
         (curveVelocity (I := I)
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z)) t)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z)) t)
         (curveVelocity (I := I)
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z)) t)) ≤ Vb)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z)) t)) ≤ Vb)
     (hRm : ∀ z ∈ U, ∀ t ∈ Ioo (0 : ℝ) 1,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
-        (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t) 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
+        (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g
-          (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p z) t))) ≤ R)
+          (radialCurve (I := I) g p (NormalCoordinates.normalFrame (I := I) (E := E) g p z) t))) ≤ R)
     (hcoef : Real.sqrt (Module.finrank ℝ E) * R * Vb ^ 2 ≤ K)
     (hsmall : gronwallBound 0 (max K 1) K 1 < 1) :
     IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞
-      (framedExpMap (I := I) (E := E) g p) U := by
+      (NormalCoordinates.framedExpMap (I := I) (E := E) g p) U := by
   apply isLocalDiffeomorphOn_framedExpMap (I := I) g p hU hdom
   intro z hz
   exact injective_mfderiv_framedExpMap_of_curvature_bound (I := I) g p z (hdom z hz)
     (hV z hz) (hRm z hz) hcoef hsmall
 
-end NormalCoordinates
 
-end DifferentialGeometry.Geometry.Riemannian
+
+end DifferentialGeometry.Geometry.Exponential.ConjugatePoint

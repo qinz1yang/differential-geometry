@@ -13,18 +13,19 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem stageDerivative_at_of_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.stageDerivative_at_of_incoming (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG) {Ct : ℝ}
     (h : |derivWithin (fun s => (K.toHistory.event j).incoming.flow.scalar s zG) (Iic v) v| ≤
@@ -35,24 +36,24 @@ theorem stageDerivative_at_of_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.
   obtain rfl := eq_of_heq hz
   have hfun : ∀ t, metricScalarAt (K.toHistory.stageMetric j.castSucc t) z =
       (K.toHistory.event j).incoming.flow.scalar t z := fun t => by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     rfl
   simp only [hfun]
   exact h
 
-theorem hnotK_of_capWindowWitness_theta :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hnotK_of_capWindowWitness_theta :
     ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n) ∧ (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧
       (∀ n, 0 < δ₀ n) ∧
     ∀ {ε C1' C2' : ℝ} {Ctime' : ℝ≥0}, Ctime₀ ≤ Ctime' →
-    ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
+    ∀ {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
       (∀ n, (K n).time (j n).castSucc < t n) → (∀ n, t n < (K n).time (j n).succ) →
-    ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (p n)},
-      (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
-      (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)},
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -68,15 +69,15 @@ theorem hnotK_of_capWindowWitness_theta :
         t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ →
         1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale) →
     ∀ {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
-      {Kh : ℕ → ObservedHistory.{u}}, Kh = (fun n => (K n).toHistory) →
+      {Kh : ℕ → EventData.ObservedHistory.{u}}, Kh = (fun n => (K n).toHistory) →
     ∀ (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier),
       (∀ n, (σ n : ℝ) = t n) → (∀ n, HEq (y n) (yG n)) →
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       (∀ n, (∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹) →
@@ -84,13 +85,13 @@ theorem hnotK_of_capWindowWitness_theta :
           ε C1' C2' (y n), W.capTubeHasNeckChart ε) →
     ∀ n, ¬ ∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ctime₀, hC₀, hall⟩ := capWindow_trace_localDt.{u}
+  obtain ⟨Ctime₀, hC₀, hall⟩ := Surgery.Topology.RetainedCoreHistory.capWindow_trace_localDt.{u}
   refine ⟨Ctime₀, hC₀, fun C θ hθ => ?_⟩
   choose Cb hCb hD using fun n : ℕ => hall C (θ n) (hθ n)
   choose Rn m₀ hRn ζ δ₀ hζ hδ h4 using fun n : ℕ => hD n ((n : ℝ) + 1) (by positivity)
@@ -124,14 +125,14 @@ theorem hnotK_of_capWindowWitness_theta :
 
 end RetainedCoreHistory
 
-theorem inv_sq_neckRadius_le {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
+theorem inv_sq_neckRadius_le {q : Surgery.Topology.CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     {v t : ℝ} (hv : 0 ≤ v) (hvt : v ≤ t) :
     (q.neckRadius v ^ 2)⁻¹ ≤ (q.neckRadius t ^ 2)⁻¹ := by
   exact DifferentialGeometry.Analysis.Calculus.antitoneOn_inv_sq hanti
     (fun x hx => q.neckRadius_pos x hx) (mem_Ici.mpr hv) (mem_Ici.mpr (hv.trans hvt)) hvt
 
-theorem prefixDt_of_timeDerivativeSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
+theorem prefixDt_of_timeDerivativeSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {C : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     {t : ℝ} (hjt : (F.tower.history n).time j.castSucc < t)
@@ -161,20 +162,20 @@ theorem hnotK_of_ceilcap :
     ∃ (Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n, 0 < δ₀ n) ∧
     ∀ {ε C1' C2' : ℝ} {Ctime' : ℝ≥0}, Ctime₀ ≤ Ctime' →
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters},
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters},
       DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C →
       AntitoneOn q.neckRadius (Ici 0) →
     ∀ {j : ∀ n, Fin (F.tower.history n).eventCount} {t : ℕ → ℝ},
       (∀ n, (F.tower.history n).time (j n).castSucc < t n) →
       (∀ n, t n < (F.tower.history n).time (j n).succ) →
-    ∀ {T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    ∀ {T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
       {recordsK : ∀ n (i : Fin (F.tower.history n).eventCount),
         T₀ n ≤ (F.tower.history n).time i.succ →
-        GeometricCutoffRecord (F.tower.history n).toHistory i (p n)},
-      (∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i (p n)},
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
       0 < a₀ →
-      (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (F.tower.history n).eventCount), T₀ n ≤ (F.tower.history n).time i.succ →
@@ -194,9 +195,9 @@ theorem hnotK_of_ceilcap :
       (∀ n, (∃ (i : Fin (F.tower.history n).eventCount)
         (hi : T₀ n ≤ (F.tower.history n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (F.tower.history n).toHistory i.succ (j n).castSucc hl (yG n))
+        (A : Surgery.Topology.BackwardPointTrace (F.tower.history n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (F.tower.history n).time i.succ ≤
@@ -207,14 +208,14 @@ theorem hnotK_of_ceilcap :
     ∀ᶠ n in atTop, ¬ ∃ (i : Fin (F.tower.history n).eventCount)
         (hi : T₀ n ≤ (F.tower.history n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (F.tower.history n).toHistory i.succ (j n).castSucc hl (yG n))
+        (A : Surgery.Topology.BackwardPointTrace (F.tower.history n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (F.tower.history n).time i.succ ≤
             θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ctime₀, hC₀, hall⟩ := RetainedCoreHistory.capWindow_trace_localDt.{u}
+  obtain ⟨Ctime₀, hC₀, hall⟩ := Surgery.Topology.RetainedCoreHistory.capWindow_trace_localDt.{u}
   refine ⟨Ctime₀, hC₀, fun C θ₀ hθ₀ => ?_⟩
   obtain ⟨Cb, hCb, hD⟩ := hall C θ₀ hθ₀
   choose Rn m₀ hRn ζ δ₀ hζ hδ h4 using fun n : ℕ => hD ((n : ℝ) + 1) (by positivity)
@@ -280,8 +281,8 @@ theorem hnotK_of_ceilcap :
   exact (F.tower.history n).stageDerivative_at_of_incoming (j n) hact.symm (σ n) (y n) (yG n)
     (hyG n) hDt'
 
-theorem static_scale_gt_birth {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem static_scale_gt_birth {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2) :
     (2 * (p.delta (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ)) ^ 2)⁻¹ <
@@ -318,8 +319,8 @@ theorem static_scale_gt_birth {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   rw [h2]
   linarith
 
-theorem ceilcap_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem ceilcap_of_ratio {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     {Λ Cb ρt : ℝ} (hΛ : 0 < Λ) (hCb : 0 < Cb) (hρt : 0 < ρt)
@@ -351,8 +352,8 @@ theorem ceilcap_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     _ ≤ Cb * X⁻¹ := mul_le_mul_of_nonneg_left hinv hCb.le
     _ ≤ Cb * (R.static b).neck.scale := mul_le_mul_of_nonneg_left hS.le hCb.le
 
-theorem sepRho_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRho_of_ratio {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     {Λ ρt : ℝ} (n : ℕ) (hΛ : 0 < Λ) (hρt : 0 < ρt)
@@ -367,7 +368,7 @@ theorem sepRho_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   have h2 := mul_le_mul_of_nonneg_left h hn.le
   rwa [← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul] at h2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 section ScaleSeparationRecords
 
@@ -378,12 +379,13 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepRhoPlus_future {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRhoPlus_future {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     {σ N : ℝ} (hσ0 : 0 ≤ σ) (hσi : σ ≤ H.time i.succ) (hN : 1 ≤ N)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -445,10 +447,10 @@ theorem sepRhoPlus_future {H : ObservedHistory.{u}} {i : Fin H.eventCount}
       linarith
     exact h5.trans hS.le
 
-theorem hscaleK_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem hscaleK_of_sepRhoPlus {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
     {T₀ σ N : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) (hσ0 : 0 ≤ σ) (hN : 1 ≤ N)
     (hpast : ∀ i hi b, H.time i.succ ≤ σ →
       N * max N (p.neckRadius σ ^ 2)⁻¹ ≤ ((records i hi).static b).neck.scale)
@@ -465,7 +467,7 @@ theorem hscaleK_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameter
     exact sepRhoPlus_future (records i hi) b hanti hσ0 hlt.le hN (hΛδ i hi hlt)
       (hδ i hi hlt)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 

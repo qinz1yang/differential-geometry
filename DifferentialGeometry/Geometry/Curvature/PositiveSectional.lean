@@ -83,8 +83,8 @@ theorem positive_sectional_iff_quotient (g : SmoothRiemannianMetric I M) :
   · intro hg x v w hvw
     exact (div_pos_iff_of_pos_right (gram_determinant_pos g x v w hvw)).mp (hg x v w hvw)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem tangent_pair_linearIndependent_of_orthonormal (g : SmoothRiemannianMetric I M)
@@ -119,9 +119,9 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Riemannian in
+open DifferentialGeometry.Geometry.Comparison in
 theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type*} [TopologicalSpace H]
@@ -134,7 +134,7 @@ theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two
   obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty
     (metricScalar_smooth (I := I) h).continuous.continuousOn
   refine ⟨metricScalarAt (I := I) h xm / 2, half_pos (hpos xm), ?_⟩
-  refine (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_
+  refine (DimensionTwo.sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_
   have hx : metricScalarAt (I := I) h xm ≤ metricScalarAt (I := I) h x :=
     hxm (Set.mem_univ x)
   linarith

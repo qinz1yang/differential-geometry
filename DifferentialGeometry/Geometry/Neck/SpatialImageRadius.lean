@@ -11,7 +11,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -19,20 +18,19 @@ open Set
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
     (hbeta : 0 < beta) (hba : beta < alpha) :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        (gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x : M) (nk : SpatialNeck gm beta x),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        (gm : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x : M) (nk : SpatialNeck gm beta x),
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
+          riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             (scaleMetric (metricScalarAt gm x) nk.Q_pos gm) x (nk.map y) ≤ ENNReal.ofReal R := by
   let U : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, isOpen_univ.prod isOpen_Ioo⟩
@@ -63,12 +61,12 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
   intro M _ _ _ gm x nk y hy
   have hU : (U : Set Cylinder) ⊆ nk.map.source := nk.domain
   let f : U → M := fun z => nk.map (z : Cylinder)
-  have hf : IsLocalDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel ∞ f :=
+  have hf : IsLocalDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open U
       (fun z => ⟨nk.map, hU z.property, fun _ _ => rfl⟩)
   have hdf (z : U) (v : TangentSpace CylinderModel z) :
-      mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel f z v = mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map (z : Cylinder) v := by
-    have hmap : MDifferentiableAt CylinderModel Topology.Manifold.ThreeSpaceModel nk.map (z : Cylinder) :=
+      mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v = mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map (z : Cylinder) v := by
+    have hmap : MDifferentiableAt CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map (z : Cylinder) :=
       (nk.map.contMDiffOn_toFun.contMDiffAt
         (nk.map.open_source.mem_nhds (hU z.property))).mdifferentiableAt
         (by simp)
@@ -78,7 +76,7 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
     exact hh
   have hquad (z : U) (v : TangentSpace CylinderModel z) :
       (scaleMetric (metricScalarAt gm x) nk.Q_pos gm).inner (f z)
-        (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel f z v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel f z v) ≤ (1 + beta) * g.inner z v v := by
+        (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z v) ≤ (1 + beta) * g.inner z v v := by
     have hh := (nk.comparison.equivalence 0 (by norm_num) (z : Cylinder) z.property v).2
     rw [nk.comparison.pullback_eq 0 (z : Cylinder) z.property (fun _ => v)] at hh
     rw [hdf z v]

@@ -7,15 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -47,7 +45,7 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
     (hinv : MetricInverseInBasis (I := I) g x
       (coordinateFrameAtBasis (I := I) x0 hx) gInv)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame cov
+    Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x i j k =
       (1 / 2 : Real) *
@@ -74,8 +72,8 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
       (coordinateFrameSet_open (I := I) x0) hx a).mdifferentiableAt
         (by simp))
   have hcoeff :
-      christoffelSymbolInFrame cov frame hframe x i j k = basis.coord k A := by
-    unfold christoffelSymbolInFrame A
+      Connection.christoffelSymbolInFrame cov frame hframe x i j k = basis.coord k A := by
+    unfold Connection.christoffelSymbolInFrame A
     have hbasis :
         hframe.toBasisAt hx = basis := by
       ext a

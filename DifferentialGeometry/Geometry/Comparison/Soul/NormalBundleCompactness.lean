@@ -10,18 +10,17 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] in
 theorem tangentSquaredLength_contMDiff (g : SmoothRiemannianMetric I M) :
@@ -47,7 +46,7 @@ theorem exists_tangent_radius_subset_of_isOpen
   let f : ℝ × MetricUnitTangent g → TangentBundle I M :=
     fun z => ⟨z.2.base, z.1 • z.2.vec⟩
   have hf : Continuous f :=
-    Collapse.continuous_tangent_smul (continuous_subtype_val.comp continuous_snd) continuous_fst
+    Soul.continuous_tangent_smul (continuous_subtype_val.comp continuous_snd) continuous_fst
   have hprod : ({0} : Set ℝ) ×ˢ {u : MetricUnitTangent g | u.base ∈ K} ⊆ f ⁻¹' U := by
     rintro ⟨r, u⟩ ⟨hr, hu⟩
     have hr0 : r = 0 := Set.mem_singleton_iff.mp hr
@@ -114,7 +113,7 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 theorem normalLength_continuous
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
     Continuous (fun z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -127,7 +126,7 @@ theorem normalLength_continuous
 
 theorem exists_normal_radius_subset_of_isOpen
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hS : IsCompact S) (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hS : IsCompact S) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
@@ -160,7 +159,7 @@ theorem exists_normal_radius_subset_of_isOpen
 
 theorem tendsto_normal_zero_of_tendsto_length
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hS : IsCompact S) (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hS : IsCompact S) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) {α : Type*} {l : Filter α}
     (z : α → TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
       (normalBundleFiber (I := I) g S)) (p : S)
@@ -178,4 +177,4 @@ theorem tendsto_normal_zero_of_tendsto_length
 
 end NormalBundle
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

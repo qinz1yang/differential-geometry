@@ -63,11 +63,10 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace Topology Pointwise
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDouble.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDouble.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDouble.S3 := Metric.sphere (0 : CompactDouble.E4) 1
@@ -87,7 +86,7 @@ theorem compactDoubleCapChart_coe (north : DifferentialGeometry.Geometry.Neck.St
 
 def chartMetric (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) :
     SmoothRiemannianMetric (𝓡 3) (stereographicImage north) :=
-  Diffeomorph.pullbackMetricCross metric (compactDoubleCapChart north R).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross metric (compactDoubleCapChart north R).symm
 
 private theorem chartMetric_pullback (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) (x v w : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.E3) :
     (chartMetric north R).inner (compactDoubleCapChart north R x)
@@ -108,7 +107,7 @@ private theorem chartMetric_pullback (north : DifferentialGeometry.Geometry.Neck
       ((compactDoubleCapChart north R) x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x w) = w :=
     congrArg (fun A => A w) hd.symm
-  simp only [chartMetric, Diffeomorph.pullbackMetricCross_inner, hv, hw]
+  simp only [chartMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv, hw]
   rw [Diffeomorph.symm_apply_apply]
 
 def leftOpen (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3 :=
@@ -148,7 +147,7 @@ def leftMetric (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDo
   (chartMetric north R).restrictOpenOfSubset (left_subset north)
 
 def rightMetric (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) : SmoothRiemannianMetric (𝓡 3) (rightOpen north) :=
-  Diffeomorph.pullbackMetricCross (leftMetric north R) (antipodalBetween north)
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (leftMetric north R) (antipodalBetween north)
 
 private theorem cap_antipodal_overlap (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) (x : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.E3)
     (hx : max transitionEnd 2 ≤ ‖x‖) (hy : max transitionEnd 2 ≤ 2 * R - ‖x‖) :
@@ -410,7 +409,7 @@ private theorem wholeUnionChart_mfderiv (north : DifferentialGeometry.Geometry.N
 
 def compactDoubleMetric (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R) :
     SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3 :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.Geometry.Metric.glueMetric (leftOpen north) (rightOpen north)
       (leftMetric north R) (rightMetric north R) (metric_overlap north R hR))
     (wholeUnionChart north)
@@ -419,7 +418,7 @@ private theorem compactDoubleMetric_left (north : DifferentialGeometry.Geometry.
     (hR : max transitionEnd 2 + 2 ≤ R) (p : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (hp : p ∈ leftOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (leftMetric north R).inner ⟨p, hp⟩ v w := by
-  simp only [compactDoubleMetric, Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
+  simp only [compactDoubleMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_left (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 
@@ -427,7 +426,7 @@ private theorem compactDoubleMetric_right (north : DifferentialGeometry.Geometry
     (hR : max transitionEnd 2 + 2 ≤ R) (p : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (hp : p ∈ rightOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (rightMetric north R).inner ⟨p, hp⟩ v w := by
-  simp only [compactDoubleMetric, Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
+  simp only [compactDoubleMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_right (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 

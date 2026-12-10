@@ -5,15 +5,14 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData
+
 
 universe u uE uH
 
@@ -23,12 +22,12 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 omit [CompleteSpace E] in
-theorem NetLimitData.sigmaBall_nesting
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
+theorem sigmaBall_nesting
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) {α β : Nat}
     (hfreq : ∃ᶠ k in atTop, BInter hd D P L.lamInf α β (L.φ k))
     (k : Nat) (hk : BInter hd D P L.lamInf α β (L.φ k))
@@ -91,9 +90,9 @@ theorem NetLimitData.sigmaBall_nesting
     nlinarith [hscalePos]
   linarith
 
-theorem NetLimitData.pair_exp_maps
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
+theorem pair_exp_maps
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
     (α β : Fin (pb.A r))
     (hfreq : ∃ᶠ j in atTop, BInter hd D P L.lamInf (α : Nat) (β : Nat) (L.φ j))
@@ -117,7 +116,7 @@ theorem NetLimitData.pair_exp_maps
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       (1 / 2 : Real) ≤
-        Geometry.Riemannian.metricCoerciveConst
+        Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj (L.φ k)).metric y)
     (hgp :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
@@ -126,7 +125,7 @@ theorem NetLimitData.pair_exp_maps
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       (exponentialBallRadiusFactor hd D / 2) * L.lamInf (β : Nat) <
-        Geometry.Riemannian.metricCoerciveExpRadius
+        Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (L.φ k)).metric y) :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -136,10 +135,10 @@ theorem NetLimitData.pair_exp_maps
       (X.obj (L.φ k)).t2TangentBundle
     letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     Set.MapsTo
-      (fun z : E => Geometry.Riemannian.NormalCoordinates.expMapDiffeo
+      (fun z : E => DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo
         (I := I) (X.obj (L.φ k)).metric x z)
       (Metric.ball 0 (8 * L.lamInf (α : Nat)))
-      ((fun v : E => Geometry.Riemannian.Exponential.expMap
+      ((fun v : E => DifferentialGeometry.Geometry.Exponential.expMap
         (I := I) (X.obj (L.φ k)).metric y (show TangentSpace I y from v)) ''
           Metric.ball 0 (exponentialBallRadiusFactor hd D * L.lamInf (β : Nat))) := by
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
@@ -160,31 +159,31 @@ theorem NetLimitData.pair_exp_maps
     nlinarith
   have hsourceC2 :
       8 * L.lamInf (α : Nat) ≤
-        Geometry.Riemannian.expMapC2Radius
+        Exponential.GaussLemma.expMapC2Radius
           (I := I) (X.obj (L.φ k)).metric x := by
     calc
       8 * L.lamInf (α : Nat) ≤
           exponentialBallRadiusFactor hd D * L.lamInf (α : Nat) :=
         mul_le_mul_of_nonneg_right hfactor
           (hd.lambda_pos hD (L.rInf (α : Nat))).le
-      _ ≤ Geometry.Riemannian.expMapC2Radius
+      _ ≤ Exponential.GaussLemma.expMapC2Radius
             (I := I) (X.obj (L.φ k)).metric x := (hrad α x hx).2
-  have hsource := exp_sigma_maps (I := I) (X.obj (L.φ k))
+  have hsource := CheegerGromov.Pointed.Metric.exp_sigma_maps (I := I) (X.obj (L.φ k))
     (P (L.φ k)).ms (P (L.φ k)).realizes x hmetric hsourceC2
   have hnest := L.sigmaBall_nesting hd hD P hfreq k hk hx hy
   have hApos : 0 < exponentialBallRadiusFactor hd D * L.lamInf (β : Nat) :=
     mul_pos (exponential_ball_radius_factor_pos hd D) (hd.lambda_pos hD (L.rInf (β : Nat)))
   have hcoercPos :
-      0 < Geometry.Riemannian.metricCoerciveConst
+      0 < Exponential.GaussLemma.metricCoerciveConst
         (I := I) (X.obj (L.φ k)).metric y :=
-    Geometry.Riemannian.metricCoerciveConst_pos
+    Exponential.GaussLemma.metricCoerciveConst_pos
       (I := I) (X.obj (L.φ k)).metric y
   have hsqrtPos :
-      0 < Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+      0 < Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
         (I := I) (X.obj (L.φ k)).metric y) := Real.sqrt_pos.mpr hcoercPos
   have hsqrtHalf :
       Real.sqrt (1 / 2 : Real) ≤
-        Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+        Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj (L.φ k)).metric y) := Real.sqrt_le_sqrt hhalf
   have hhalfLt : (1 / 2 : Real) < Real.sqrt (1 / 2 : Real) := by
     have hsqrtSq := Real.sq_sqrt (by norm_num : (0 : Real) ≤ 1 / 2)
@@ -192,11 +191,11 @@ theorem NetLimitData.pair_exp_maps
     nlinarith
   have hhalfSqrt :
       (1 / 2 : Real) < Real.sqrt
-        (Geometry.Riemannian.metricCoerciveConst
+        (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj (L.φ k)).metric y) := hhalfLt.trans_le hsqrtHalf
   have hcoord :
       ((exponentialBallRadiusFactor hd D / 2) * L.lamInf (β : Nat)) /
-          Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+          Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
             (I := I) (X.obj (L.φ k)).metric y) <
         exponentialBallRadiusFactor hd D * L.lamInf (β : Nat) := by
     rw [div_lt_iff₀ hsqrtPos]
@@ -204,26 +203,26 @@ theorem NetLimitData.pair_exp_maps
       (exponentialBallRadiusFactor hd D / 2) * L.lamInf (β : Nat) =
           (exponentialBallRadiusFactor hd D * L.lamInf (β : Nat)) * (1 / 2 : Real) := by ring
       _ < (exponentialBallRadiusFactor hd D * L.lamInf (β : Nat)) *
-          Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+          Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
             (I := I) (X.obj (L.φ k)).metric y) :=
         mul_lt_mul_of_pos_left hhalfSqrt hApos
-  have htarget := properBall_to_exp (I := I) (X.obj (L.φ k))
+  have htarget := CheegerGromov.Pointed.Metric.properBall_to_exp (I := I) (X.obj (L.φ k))
     (P (L.φ k)).ms (P (L.φ k)).realizes
     (c := y) (R := (exponentialBallRadiusFactor hd D / 2) * L.lamInf (β : Nat))
     (σ := exponentialBallRadiusFactor hd D * L.lamInf (β : Nat)) hgp hcoord
   intro z hz
-  have hzC2 : ‖z‖ < Geometry.Riemannian.expMapC2Radius
+  have hzC2 : ‖z‖ < Exponential.GaussLemma.expMapC2Radius
       (I := I) (X.obj (L.φ k)).metric x := by
     have hz8 : ‖z‖ < 8 * L.lamInf (α : Nat) := by
       simpa only [Metric.mem_ball, dist_zero_right] using hz
     exact hz8.trans_le hsourceC2
-  have hzSource := Geometry.Riemannian.mem_expMapDiffeo_source_of_norm_lt_radius
+  have hzSource := Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius
     (I := I) (X.obj (L.φ k)).metric x hzC2
-  change Geometry.Riemannian.NormalCoordinates.expMapDiffeo
+  change DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo
     (I := I) (X.obj (L.φ k)).metric x z ∈ _
-  rw [Geometry.Riemannian.NormalCoordinates.expMapDiffeo_apply_eq
+  rw [DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo_apply_eq
     (I := I) (X.obj (L.φ k)).metric x hzSource]
   exact htarget (Metric.ball_subset_closedBall (hnest (hsource hz)))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData

@@ -9,11 +9,10 @@ public section
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -126,7 +125,7 @@ theorem metricCLMSection_jointContMDiffOn_prod
     (chartBasisVec_contMDiffOn (I := I.prod J) x₀) i j
 
 private theorem prod_frame_contMDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     {h : ℝ → SmoothRiemannianMetric J N}
     (hg : MetricFamilySmoothOn D g) (hh : MetricFamilySmoothOn D h)
     {Idx : Type}
@@ -202,7 +201,7 @@ private theorem prod_metricTensor_cont
 
 set_option backward.isDefEq.respectTransparency false in
 theorem MetricFamilySmoothOn.prod
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     {h : ℝ → SmoothRiemannianMetric J N}
     (hg : MetricFamilySmoothOn D g) (hh : MetricFamilySmoothOn D h) :
     MetricFamilySmoothOn D (fun t => (g t).prod (h t)) where
@@ -227,4 +226,4 @@ theorem MetricFamilySmoothOn.prod
     intro Idx _ frame u hframe i j
     exact prod_frame_contMDiffOn hg hh frame hframe i j
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

@@ -35,7 +35,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 open scoped TopologicalSpace.Opens
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -44,7 +45,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem backwardSurvivorTerminalMap_isLocalDiffeomorph
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    IsLocalDiffeomorph ThreeModel ThreeModel ∞
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (H.backwardSurvivorTerminalMap first last hle i hf hl) :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding first last hle i hf hl).contMDiff
@@ -55,37 +56,37 @@ theorem backwardSurvivorTerminalMap_isLocalDiffeomorph
 
 def backwardSurvivorSlabMetric
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) (t : ℝ) :
-    SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first last hle) :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first last hle) :=
   localPullMetric ((H.event i).terminal.extendedMetric t)
     (H.backwardSurvivorTerminalMap first last hle i hf hl)
     (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)
 
 @[simp] theorem backwardSurvivorSlabMetric_inner
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) (t : ℝ)
-    (x : H.backwardSurvivorDomain first last hle) (v w : TangentSpace ThreeModel x) :
+    (x : H.backwardSurvivorDomain first last hle) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (H.backwardSurvivorSlabMetric first last hle i hf hl t).inner x v w =
       ((H.event i).terminal.extendedMetric t).inner
         (H.backwardSurvivorTerminalMap first last hle i hf hl x)
-        (mfderiv ThreeModel ThreeModel
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorTerminalMap first last hle i hf hl) x v)
-        (mfderiv ThreeModel ThreeModel
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorTerminalMap first last hle i hf hl) x w) :=
   localPullMetric_inner _ _ _ _ _ _
 
 theorem backwardSurvivorSlabMetric_jointContMDiffOn
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × H.backwardSurvivorDomain first last hle =>
         (⟨q.2, (H.backwardSurvivorSlabMetric first last hle i hf hl q.1).inner q.2⟩ :
-          TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ]
-              TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ]
+              TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (Icc (H.time i.castSucc) (H.time i.succ) ×ˢ univ) := by
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     (H.backwardSurvivorSlabMetric first last hle i hf hl) _
   intro p j k
-  apply chartGramMatrix_joint_contMDiffOn_of_pullback (H.event i).terminal.extendedMetric _
+  apply DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback (H.event i).terminal.extendedMetric _
     ((H.event i).terminal.extendedMetric_jointContMDiffOn le_rfl (H.event i).incoming.lt)
     (H.backwardSurvivorSlabMetric first last hle i hf hl)
     (H.backwardSurvivorTerminalMap first last hle i hf hl)
@@ -96,20 +97,20 @@ theorem backwardSurvivorSlabMetric_jointContMDiffOn
 theorem backwardSurvivorSlabMetric_hasDerivAt
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
     {t : ℝ} (ht : t ∈ Ioo (H.time i.castSucc) (H.time i.succ))
-    (x : H.backwardSurvivorDomain first last hle) (v w : TangentSpace ThreeModel x) :
+    (x : H.backwardSurvivorDomain first last hle) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivAt (fun u => (H.backwardSurvivorSlabMetric first last hle i hf hl u).inner x v w)
       (-2 * ricciTensor (H.backwardSurvivorSlabMetric first last hle i hf hl t) x v w) t := by
   have hd := (H.event i).terminal.extendedMetric_hasDerivAt ht
     (H.backwardSurvivorTerminalMap first last hle i hf hl x)
-    (mfderiv ThreeModel ThreeModel (H.backwardSurvivorTerminalMap first last hle i hf hl) x v)
-    (mfderiv ThreeModel ThreeModel (H.backwardSurvivorTerminalMap first last hle i hf hl) x w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalMap first last hle i hf hl) x v)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalMap first last hle i hf hl) x w)
   dsimp only [backwardSurvivorSlabMetric]
   rw [ricciTensor_localPullMetric]
   simpa only [localPullMetric_inner] using hd
 
 def backwardSurvivorInitialMetric
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
-    SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first last hle) :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first last hle) :=
   localPullMetric (H.initialMetric j) (H.backwardSurvivorMap first last hle j hj hl)
     (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl)
 
@@ -138,11 +139,11 @@ theorem backwardSurvivorSlabMetric_initial
     SmoothRiemannianMetric.restrictOpen_inner, H.event_initial i]
   dsimp only [backwardSurvivorInitialMetric]
   rw [localPullMetric_inner]
-  have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
+  have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (H.backwardSurvivorTerminalMap first last hle i hf hl) x
-  change mfderiv ThreeModel ThreeModel
+  change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorMap first last hle i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) x =
-      mfderiv ThreeModel ThreeModel
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorTerminalMap first last hle i hf hl) x at hd
   rw [hd]
   rfl
@@ -155,17 +156,17 @@ theorem backwardSurvivorSlabMetric_terminal
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [H.backwardSurvivorSlabMetric_inner,
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
   exact (H.backwardSurvivorMap_metric_crossing first last hle i hf hl x v w).symm
 
 def backwardSurvivorClosedSlab
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first last hle) :=
   { metric := H.backwardSurvivorSlabMetric first last hle i hf hl }
 
 theorem backwardSurvivorClosedSlab_isSolutionOn
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    IsSolutionOn (H.backwardSurvivorClosedSlab first last hle i hf hl) (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
+    IsSolutionOn (H.backwardSurvivorClosedSlab first last hle i hf hl) (Analysis.TimeInterval.RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
   apply isSolutionOn_of_joint_metric _
     (uniqueDiffOn_Icc (H.time_strictMono i.castSucc_lt_succ))
     (H.backwardSurvivorSlabMetric first last hle i hf hl)
@@ -173,7 +174,7 @@ theorem backwardSurvivorClosedSlab_isSolutionOn
   intro t ht x v w
   exact (H.backwardSurvivorSlabMetric_hasDerivAt first last hle i hf hl ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -183,31 +184,32 @@ open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hlt : first < last)
 
 private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first last hlt.le) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorDomain first last hlt.le).isOpen)
 
 theorem exists_backwardSurvivor_isSolutionOn :
-    ∃ G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first last hlt.le),
+    ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first last hlt.le),
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
         ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
           G t = H.backwardSurvivorSlabMetric first last hlt.le i hf hl t) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last),
         G (H.time j) = H.backwardSurvivorInitialMetric first last hlt.le j hj hl) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-        (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
         (fun q : ℝ × H.backwardSurvivorDomain first last hlt.le =>
-          (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time last) ×ˢ univ) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hlt.le)) (RealTimeInterval.closed (H.time first) (H.time last)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first last hlt.le)) (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) (H.time last)
             (H.time_strictMono hlt).le) := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, last.val = first.val + n + 1 := by
     exact ⟨last.val - first.val - 1, by omega⟩
@@ -235,7 +237,7 @@ theorem exists_backwardSurvivor_isSolutionOn :
     change first.val + j.val < first.val + k.val
     exact Nat.add_lt_add_left hjk _
   let g (j : Fin (n + 1)) : ℝ →
-      SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first last hlt.le) :=
+      SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first last hlt.le) :=
     H.backwardSurvivorSlabMetric first last hlt.le (eventIndex j) (hfirst j) (hlast j)
   have hg (j : Fin (n + 1)) (t : ℝ) :
       g j t = H.backwardSurvivorSlabMetric first last hlt.le
@@ -245,7 +247,7 @@ theorem exists_backwardSurvivor_isSolutionOn :
       (eventIndex j) (hfirst j) (hlast j)
   have hpde (j : Fin (n + 1)) :
       ∀ t ∈ Ioo (H.time (stageIndex j.castSucc)) (H.time (stageIndex j.succ)),
-        ∀ x : H.backwardSurvivorDomain first last hlt.le, ∀ v w : TangentSpace ThreeModel x,
+        ∀ x : H.backwardSurvivorDomain first last hlt.le, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           HasDerivAt (fun s => (g j s).inner x v w)
             (-2 * ricciTensor (g j t) x v w) t := by
     intro t ht x v w
@@ -311,7 +313,7 @@ theorem exists_backwardSurvivor_isSolutionOn :
     · change Ioo _ _ ⊆ Ioo _ _
       simp only [hstart, hend, Set.Subset.rfl]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -323,7 +325,8 @@ open Set Manifold Bundle TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -340,7 +343,7 @@ def backwardSurvivorTerminalFace : Opens (H.backwardSurvivorDomain first i.castS
 
 private local instance : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorTerminalFace first i hle).isOpen)
 
 def backwardSurvivorTerminalFaceMap :
@@ -352,19 +355,19 @@ def backwardSurvivorTerminalFaceMap :
     (H.backwardSurvivorTerminalFaceMap first i hle x).val = x.val.val := rfl
 
 theorem backwardSurvivorTerminalFaceMap_contMDiff :
-    ContMDiff ThreeModel ThreeModel ∞ (H.backwardSurvivorTerminalFaceMap first i hle) := by
+    ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (H.backwardSurvivorTerminalFaceMap first i hle) := by
   apply (ContMDiff.subtypeVal_comp_iff (H.event i).incoming.terminalRegularOpen _).mp
-  change ContMDiff ThreeModel ThreeModel ∞
+  change ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
     (fun x : H.backwardSurvivorTerminalFace first i hle => x.val.val)
   exact contMDiff_subtype_val.comp contMDiff_subtype_val
 
 theorem backwardSurvivorTerminalFaceMap_mfderiv
     (x : H.backwardSurvivorTerminalFace first i hle) :
-    mfderiv ThreeModel ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x =
-      ContinuousLinearMap.id ℝ ThreeSpace := by
-  have h₁ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
+    mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x =
+      ContinuousLinearMap.id ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
+  have h₁ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (H.backwardSurvivorTerminalFaceMap first i hle) x
-  have h₂ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
+  have h₂ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (Subtype.val : H.backwardSurvivorTerminalFace first i hle →
       H.backwardSurvivorDomain first i.castSucc hle) x
   exact h₁.symm.trans (h₂.trans (DifferentialGeometry.mfderiv_subtype_val _ x))
@@ -377,7 +380,7 @@ theorem backwardSurvivorTerminalFaceMap_injective :
   exact congrArg (fun z : (H.event i).incoming.terminalRegularOpen => z.val) hxy
 
 theorem backwardSurvivorTerminalFaceMap_isLocalDiffeomorph :
-    IsLocalDiffeomorph ThreeModel ThreeModel ∞ (H.backwardSurvivorTerminalFaceMap first i hle) := by
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (H.backwardSurvivorTerminalFaceMap first i hle) := by
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (H.backwardSurvivorTerminalFaceMap_contMDiff first i hle) _ rfl
   intro x
@@ -385,14 +388,14 @@ theorem backwardSurvivorTerminalFaceMap_isLocalDiffeomorph :
   exact Function.injective_id
 
 def backwardSurvivorTerminalFaceMetric (t : ℝ) :
-    SmoothRiemannianMetric ThreeModel (H.backwardSurvivorTerminalFace first i hle) :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFace first i hle) :=
   localPullMetric ((H.event i).terminal.extendedMetric t)
     (H.backwardSurvivorTerminalFaceMap first i hle)
     (H.backwardSurvivorTerminalFaceMap_isLocalDiffeomorph first i hle)
 
 @[simp] theorem backwardSurvivorTerminalFaceMetric_inner
     (t : ℝ) (x : H.backwardSurvivorTerminalFace first i hle)
-    (v w : TangentSpace ThreeModel x) :
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (H.backwardSurvivorTerminalFaceMetric first i hle t).inner x v w =
       ((H.event i).terminal.extendedMetric t).inner
         (H.backwardSurvivorTerminalFaceMap first i hle x) v w := by
@@ -401,18 +404,18 @@ def backwardSurvivorTerminalFaceMetric (t : ℝ) :
   rfl
 
 theorem backwardSurvivorTerminalFaceMetric_jointContMDiffOn :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × H.backwardSurvivorTerminalFace first i hle =>
         (⟨q.2, (H.backwardSurvivorTerminalFaceMetric first i hle q.1).inner q.2⟩ :
-          TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ]
-              TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ]
+              TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (Icc (H.time i.castSucc) (H.time i.succ) ×ˢ univ) := by
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     (H.backwardSurvivorTerminalFaceMetric first i hle) _
   intro p j k
-  apply chartGramMatrix_joint_contMDiffOn_of_pullback (H.event i).terminal.extendedMetric _
+  apply DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback (H.event i).terminal.extendedMetric _
     ((H.event i).terminal.extendedMetric_jointContMDiffOn le_rfl (H.event i).incoming.lt)
     (H.backwardSurvivorTerminalFaceMetric first i hle)
     (H.backwardSurvivorTerminalFaceMap first i hle)
@@ -422,13 +425,13 @@ theorem backwardSurvivorTerminalFaceMetric_jointContMDiffOn :
 
 theorem backwardSurvivorTerminalFaceMetric_hasDerivAt
     {t : ℝ} (ht : t ∈ Ioo (H.time i.castSucc) (H.time i.succ))
-    (x : H.backwardSurvivorTerminalFace first i hle) (v w : TangentSpace ThreeModel x) :
+    (x : H.backwardSurvivorTerminalFace first i hle) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivAt (fun u => (H.backwardSurvivorTerminalFaceMetric first i hle u).inner x v w)
       (-2 * ricciTensor (H.backwardSurvivorTerminalFaceMetric first i hle t) x v w) t := by
   have hd := (H.event i).terminal.extendedMetric_hasDerivAt ht
     (H.backwardSurvivorTerminalFaceMap first i hle x)
-    (mfderiv ThreeModel ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x v)
-    (mfderiv ThreeModel ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x v)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFaceMap first i hle) x w)
   dsimp only [backwardSurvivorTerminalFaceMetric]
   rw [ricciTensor_localPullMetric]
   simpa only [localPullMetric_inner] using hd
@@ -471,14 +474,14 @@ theorem backwardSurvivorTerminalFaceMetric_terminal :
         (H.backwardSurvivorTerminalFaceMap first i hle)
         (H.backwardSurvivorTerminalFaceMap_isLocalDiffeomorph first i hle) := by
   rw [backwardSurvivorTerminalFaceMetric,
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
 
 def backwardSurvivorTerminalFaceClosedSlab :
-    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle) :=
   { metric := H.backwardSurvivorTerminalFaceMetric first i hle }
 
 theorem backwardSurvivorTerminalFaceClosedSlab_isSolutionOn :
-    IsSolutionOn (H.backwardSurvivorTerminalFaceClosedSlab first i hle) (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
+    IsSolutionOn (H.backwardSurvivorTerminalFaceClosedSlab first i hle) (Analysis.TimeInterval.RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
   apply isSolutionOn_of_joint_metric _
     (uniqueDiffOn_Icc (H.time_strictMono i.castSucc_lt_succ))
     (H.backwardSurvivorTerminalFaceMetric first i hle)
@@ -486,7 +489,7 @@ theorem backwardSurvivorTerminalFaceClosedSlab_isSolutionOn :
   intro t ht x v w
   exact (H.backwardSurvivorTerminalFaceMetric_hasDerivAt first i hle ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -496,7 +499,8 @@ open Set Manifold Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -505,13 +509,13 @@ variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
 open scoped TopologicalSpace.Opens
 private local instance : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorTerminalFace first i hle).isOpen)
 
 theorem mem_range_backwardSurvivorTerminalFaceMap_iff
     (x : (H.event i).incoming.terminalRegularOpen) :
     x ∈ range (H.backwardSurvivorTerminalFaceMap first i hle) ↔
-      Nonempty (BackwardPointTrace H first i.castSucc hle x.val) := by
+      Nonempty (Surgery.Topology.BackwardPointTrace H first i.castSucc hle x.val) := by
   constructor
   · rintro ⟨y, rfl⟩
     exact y.val.property
@@ -519,21 +523,21 @@ theorem mem_range_backwardSurvivorTerminalFaceMap_iff
     exact ⟨⟨⟨x.val, h⟩, x.property⟩, rfl⟩
 
 theorem exists_backwardSurvivorTerminal_isSolutionOn :
-    ∃ G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorTerminalFace first i hle),
+    ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFace first i hle),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
           G t = (H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
             (H.backwardSurvivorTerminalFace first i hle)) ∧
       (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
         G t = H.backwardSurvivorTerminalFaceMetric first i hle t) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-        (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
         (fun q : ℝ × H.backwardSurvivorTerminalFace first i hle =>
-          (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time i.succ) ×ˢ univ) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)) (RealTimeInterval.closed (H.time first) (H.time i.succ)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)) (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) (H.time i.succ)
             (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le))) := by
   rcases eq_or_lt_of_le hle with he | hlt
   · subst first
@@ -553,20 +557,20 @@ theorem exists_backwardSurvivorTerminal_isSolutionOn :
     let gR := H.backwardSurvivorTerminalFaceMetric first i hle
     have ha : H.time first < H.time i.castSucc := H.time_strictMono hlt
     have hb : H.time i.castSucc < H.time i.succ := H.time_strictMono i.castSucc_lt_succ
-    have hL : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-        (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    have hL : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
         (fun q : ℝ × W => (⟨q.2, (gL q.1).inner q.2⟩ :
-          TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-            (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+          TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time i.castSucc) ×ˢ univ) := by
-      apply metricCLMSection_jointContMDiffOn_of_chartGram_on gL _
+      apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on gL _
       intro p j k
-      apply chartGramMatrix_joint_contMDiffOn_of_pullback F _ hsm gL
+      apply DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback F _ hsm gL
         Subtype.val contMDiff_subtype_val
       intro t ht x v w
       simp only [gL, SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
     have hpdeL : ∀ t ∈ Ioo (H.time first) (H.time i.castSucc),
-        ∀ x : W, ∀ v w : TangentSpace ThreeModel x,
+        ∀ x : W, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           HasDerivAt (fun s => (gL s).inner x v w)
             (-2 * ricciTensor (gL t) x v w) t := by
       intro t ht x v w
@@ -601,7 +605,7 @@ theorem exists_backwardSurvivorTerminal_isSolutionOn :
         hL hR hpdeL hpdeR hmatch
     · exact isSolutionOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -609,7 +613,8 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last₁ last₂ : Fin (H.eventCount + 1))
@@ -622,8 +627,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem localPullMetric_backwardSurvivorSlabMetric_eq_of_initial_eq
     (F₁ : X → H.backwardSurvivorDomain first last₁ h₁)
     (F₂ : X → H.backwardSurvivorDomain first last₂ h₂)
-    (hF₁ : IsLocalDiffeomorph I ThreeModel ∞ F₁)
-    (hF₂ : IsLocalDiffeomorph I ThreeModel ∞ F₂)
+    (hF₁ : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F₁)
+    (hF₂ : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F₂)
     (hfirst : ∀ x, H.backwardSurvivorMap first last₁ h₁ first le_rfl h₁ (F₁ x) =
       H.backwardSurvivorMap first last₂ h₂ first le_rfl h₂ (F₂ x))
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
@@ -647,8 +652,8 @@ theorem localPullMetric_backwardSurvivorTerminalFaceMetric_eq_slab_of_initial_eq
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last₂)
     (F₁ : X → H.backwardSurvivorTerminalFace first i hf)
     (F₂ : X → H.backwardSurvivorDomain first last₂ h₂)
-    (hF₁ : IsLocalDiffeomorph I ThreeModel ∞ F₁)
-    (hF₂ : IsLocalDiffeomorph I ThreeModel ∞ F₂)
+    (hF₁ : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F₁)
+    (hF₂ : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F₂)
     (hfirst : ∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (F₁ x).val =
       H.backwardSurvivorMap first last₂ h₂ first le_rfl h₂ (F₂ x)) (t : ℝ) :
     localPullMetric (H.backwardSurvivorTerminalFaceMetric first i hf t) F₁ hF₁ =
@@ -667,7 +672,7 @@ theorem localPullMetric_backwardSurvivorTerminalFaceMetric_eq_slab_of_initial_eq
   · exact DifferentialGeometry.isLocalDiffeomorph_comp
       (H.backwardSurvivorTerminalFaceMap_isLocalDiffeomorph first i hf) hF₁
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 
 noncomputable section
@@ -675,7 +680,8 @@ noncomputable section
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) {first next last : Fin (H.eventCount + 1)}
@@ -701,6 +707,6 @@ theorem localPullMetric_backwardSurvivorSlabMetric_restrictFirst
   simp only [localPullMetric_inner, backwardSurvivorSlabMetric_inner]
   rw [heq]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

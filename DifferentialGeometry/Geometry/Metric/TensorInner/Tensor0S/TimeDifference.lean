@@ -10,7 +10,7 @@ public section
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -18,22 +18,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem sqrt_normSq0S_sub_le_of_hasDerivWithinAt
     (g : SmoothRiemannianMetric I M) (x : M) (q : ℕ)
-    (A B : ℝ → Tensor0SSpace q I x) {a b L : ℝ}
+    (A B : ℝ → TensorField.Tensor0SSpace q I x) {a b L : ℝ}
     (hderiv : ∀ t ∈ Icc a b, ∀ v : Fin q → TangentSpace I x,
       HasDerivWithinAt (fun r => A r v) (B t v) (Icc a b) t)
-    (hbound : ∀ t ∈ Icc a b, Real.sqrt (normSq0S g x q (B t)) ≤ L)
+    (hbound : ∀ t ∈ Icc a b, Real.sqrt (FiberMetric.normSq0S g x q (B t)) ≤ L)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    Real.sqrt (normSq0S g x q (A s - A t)) ≤ L * |s - t| := by
+    Real.sqrt (FiberMetric.normSq0S g x q (A s - A t)) ≤ L * |s - t| := by
   classical
-  obtain ⟨basis, horth⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g basis horth
-  let c := fun slots r => component0S basis (A r) slots
-  let c' := fun slots r => component0S basis (B r) slots
+  obtain ⟨basis, horth⟩ := Coordinates.exists_orthonormal_basis g x
+  have hinv := Coordinates.metricInverseInBasis_of_orthonormal g basis horth
+  let c := fun slots r => TensorField.Coordinates.component0S basis (A r) slots
+  let c' := fun slots r => TensorField.Coordinates.component0S basis (B r) slots
   have hc (slots) (r : ℝ) (hr : r ∈ Icc a b) :
       HasDerivWithinAt (c slots) (c' slots r) (Icc a b) r :=
     hderiv r hr (fun i => basis (slots i))
   have hb (r : ℝ) (hr : r ∈ Icc a b) : Real.sqrt (∑ slots, (c' slots r) ^ 2) ≤ L := by
-    rw [← normSq0S_identity_eq_sum_sq g x q basis hinv]
+    rw [← Coordinates.normSq0S_identity_eq_sum_sq g x q basis hinv]
     exact hbound r hr
   let e := PiLp.continuousLinearEquiv 2 ℝ
     (fun _ : (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) => ℝ)
@@ -66,7 +66,7 @@ theorem sqrt_normSq0S_sub_le_of_hasDerivWithinAt
     simp only [F, ← map_sub]
     rfl
   rw [hsub, hn, Real.norm_eq_abs] at hm
-  rw [normSq0S_identity_eq_sum_sq g x q basis hinv]
+  rw [Coordinates.normSq0S_identity_eq_sum_sq g x q basis hinv]
   exact hm
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S

@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Metric
 open scoped ContDiff Topology BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.Ehresmann
+namespace DifferentialGeometry.Topology.FiberBundle.BallTrivialization
 
 section Ball
 
@@ -26,4 +26,4 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 end Ball
 
-end DifferentialGeometry.Topology.Ehresmann
+end DifferentialGeometry.Topology.FiberBundle.BallTrivialization

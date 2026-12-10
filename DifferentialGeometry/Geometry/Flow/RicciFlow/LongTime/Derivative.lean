@@ -12,14 +12,14 @@ set_option autoImplicit false
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasEventualDerivativeBounds_of_thinEstimates {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasEventualDerivativeBounds_of_thinEstimates {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
@@ -28,7 +28,7 @@ theorem hasEventualDerivativeBounds_of_thinEstimates {P : OrientedThreeStage.{u}
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
           ENNReal.ofReal 10 →
-      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
+      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j C i) p →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
         curvatureDerivativeNorm (L.metric j C i) k q ≤ A * (r ^ (k + 2))⁻¹)
     (hT2 : ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
@@ -36,27 +36,27 @@ theorem hasEventualDerivativeBounds_of_thinEstimates {P : OrientedThreeStage.{u}
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
       ∃ p' : (slices j).stage.Carrier,
-        (curvatureRadius (L.metric j c i) p ≠ ⊤ →
+        (CurvatureRadius.curvatureRadius (L.metric j c i) p ≠ ⊤ →
           ∃ z ∈ connectedComponent p',
             ¬ SectionalBoundedBelowAt (slices j).normalizedMetric z 0) ∧
         ∀ r : ℝ, 0 < r → r ≤ 9 →
-          (ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
+          (ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
             ∀ q ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
           (∀ w : ℝ, 0 < w →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (slices j).normalizedMetric p' r) ∧
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric p' r) ∧
           (∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j c i) p r,
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =
                 curvatureDerivativeNorm (slices j).normalizedMetric k q'))
-    (hT3 : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
+    (hT3 : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
         ∀ p : ((L.decomposition j c).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b)
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r → r < b)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -64,7 +64,7 @@ theorem hasEventualDerivativeBounds_of_thinEstimates {P : OrientedThreeStage.{u}
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds := by

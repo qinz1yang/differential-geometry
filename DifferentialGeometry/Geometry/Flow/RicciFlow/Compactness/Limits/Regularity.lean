@@ -16,16 +16,14 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness
+namespace Limits
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 open _root_.Bundle
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow (SolutionFamily)
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open Filter _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -41,7 +39,7 @@ private theorem metricCLMSection_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -58,7 +56,7 @@ private theorem metricCLMSection_Ioo
     (contMDiff_fst.sub contMDiff_const).prodMk contMDiff_snd
   have hgram_sh : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) (b - a) ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
@@ -69,7 +67,7 @@ private theorem metricCLMSection_Ioo
       rintro ⟨s, m⟩ ⟨hs, hm⟩
       exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, hm⟩
     exact (hgram x₀ i j).comp haddC.contMDiffOn hmaps
-  have hsh := metricCLMSection_jointContMDiffOn_of_chartGram
+  have hsh := DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram
     (I := I) gsh (b - a) hgram_sh
   have hmaps2 : Set.MapsTo (fun p : ℝ × M => (p.1 - a, p.2))
       (Set.Ioo a b ×ˢ (Set.univ : Set M))
@@ -86,7 +84,7 @@ private theorem metricFrameComp_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Idx : Type*}
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
@@ -124,11 +122,11 @@ private theorem metricFrameComp_Ioo
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem metricCLMSection_regularity
-    (D : RealTimeInterval)
+    (D : Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (D.regular ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -140,7 +138,7 @@ private theorem metricCLMSection_regularity
   obtain ⟨a, b, ht, hwin⟩ := D.exists_Icc_regular hp.1
   have hgramIoo : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
         (Set.Ioo a b ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
@@ -154,11 +152,11 @@ private theorem metricCLMSection_regularity
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem metricFrameComp_regularity
-    (D : RealTimeInterval)
+    (D : Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (D.regular ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Idx : Type*}
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
@@ -197,31 +195,31 @@ private theorem metricFrameComp_regularity
 section OpenInterval
 
 variable [NeZero (Module.finrank Real E)]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 namespace FlowMetricConvergenceData
 
 variable [I.Boundaryless]
 
 omit [NeZero (Module.finrank Real E)] in
-theorem metric_cont
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.metric_cont
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.carrier)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
       (Set.Icc β ψ)
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x) := by
+      (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -229,9 +227,9 @@ theorem metric_cont
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
-  apply metricTensorContLim (I := I)
+  apply Compactness.CheegerGromov.Limit.Metric.metricTensorContLim (I := I)
     (gSeq := fun k t =>
-      gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
+      Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
     (gInf := co.gInf) (gRef := R) β ψ
   · intro K hK ε hε
     obtain ⟨k₀, hk₀⟩ := co.convergencePt K hK 0 ε hε
@@ -239,50 +237,50 @@ theorem metric_cont
     simpa only using hk₀ k hk t ht 0 le_rfl x hx
   · intro k x₀ i j
     exact
-      (gSeqExt_gram_cont (I := I) Φ R bf hsrc htgt
+      (Fields.gSeqExt_gram_cont (I := I) Φ R bf hsrc htgt
         (co.φ k) x₀ i j).mono (Set.prod_mono hwin Set.Subset.rfl)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gSeqJet_of_solution
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gSeqJet_of_solution
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {β ψ : Real} (k : Nat)
-    {D : RealTimeInterval}
-    (S : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      SolutionFamily (I := I) (M := SourceDomain (I := I) Φ k))
-    (hS : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : T2Space (SourceDomain (I := I) Φ k) :=
-          sourceDomT2 (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      SolutionFamily (I := I) (M := Foundations.SourceDomain (I := I) Φ k))
+    (hS : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : T2Space (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomT2 (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     (hreg : Set.Icc β ψ ⊆ D.regular)
-    (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : T2Space (SourceDomain (I := I) Φ k) :=
-          sourceDomT2 (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
+    (hmetric : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : T2Space (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomT2 (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+      ∀ (t : Real) (x : Foundations.SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
-        (sourceMetric (I := I) Φ k t).inner x v w =
+        (Fields.sourceMetric (I := I) Φ k t).inner x v w =
           (S.metric t).inner x v w)
     (r : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
@@ -299,8 +297,8 @@ theorem gSeqJet_of_solution
     ContinuousOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+            (Fields.gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -327,41 +325,41 @@ theorem gSeqJet_of_solution
     simpa only [x] using (extChartAt I x₀).right_inv hytarget
   have hxgrow : x ∈ bf.grow k := hCgrow ⟨y, hqy, rfl⟩
   have hxsource : x ∈ Φ.source k := bf.grow_subset k hxgrow
-  obtain ⟨σi, hσi⟩ := exists_section_eqOn_compact (I := I) x₀
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) isCompact_singleton
+  obtain ⟨σi, hσi⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.exists_section_eqOn_compact (I := I) x₀
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) isCompact_singleton
     (Set.singleton_subset_iff.mpr (by simpa only [extChartAt_source] using hxchart))
-  obtain ⟨σj, hσj⟩ := exists_section_eqOn_compact (I := I) x₀
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) isCompact_singleton
+  obtain ⟨σj, hσj⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.exists_section_eqOn_compact (I := I) x₀
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) isCompact_singleton
     (Set.singleton_subset_iff.mpr (by simpa only [extChartAt_source] using hxchart))
-  let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
-  let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
-  let : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-  let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  let : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceSigma : SigmaCompactSpace ↥(sourceOpen (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceT2 : T2Space ↥(sourceOpen (I := I) Φ k) :=
-    sourceDomT2 (I := I) Φ k
+  let : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomTop (I := I) Φ k
+  let : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomCharted (I := I) Φ k
+  let : T2Space (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomT2 (I := I) Φ k
+  let : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomSmooth (I := I) Φ k
+  let : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+    Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+  let sourceSigma : SigmaCompactSpace ↥(Foundations.sourceOpen (I := I) Φ k) :=
+    Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+  let sourceT2 : T2Space ↥(Foundations.sourceOpen (I := I) Φ k) :=
+    Foundations.sourceDomT2 (I := I) Φ k
   let Vi := @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection E inferInstance
     inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-    (sourceOpen (I := I) Φ k) σi
+    (Foundations.sourceOpen (I := I) Φ k) σi
   let Vj := @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection E inferInstance
     inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-    (sourceOpen (I := I) Φ k) σj
-  let : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
-    IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k)
+    (Foundations.sourceOpen (I := I) Φ k) σj
+  let : IsManifold I 1 (Foundations.SourceDomain (I := I) Φ k) :=
+    IsManifold.of_le (I := I) (M := Foundations.SourceDomain (I := I) Φ k)
       (n := (∞ : WithTop ℕ∞)) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold I 2 (SourceDomain (I := I) Φ k) :=
-    IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k)
+  let : IsManifold I 2 (Foundations.SourceDomain (I := I) Φ k) :=
+    IsManifold.of_le (I := I) (M := Foundations.SourceDomain (I := I) Φ k)
       (n := (∞ : WithTop ℕ∞)) (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
-    change IsManifold I ∞ (SourceDomain (I := I) Φ k)
+  let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (Foundations.SourceDomain (I := I) Φ k) := by
+    change IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k)
     infer_instance
   let V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : SourceDomain (I := I) Φ k → Type _) := ![Vi, Vj]
-  let xU : SourceDomain (I := I) Φ k := ⟨x, hxsource⟩
-  let core : E → SourceDomain (I := I) Φ k := fun z =>
+      (TangentSpace I : Foundations.SourceDomain (I := I) Φ k → Type _) := ![Vi, Vj]
+  let xU : Foundations.SourceDomain (I := I) Φ k := ⟨x, hxsource⟩
+  let core : E → Foundations.SourceDomain (I := I) Φ k := fun z =>
     if hz : (extChartAt I x₀).symm z ∈ Φ.source k then
       ⟨(extChartAt I x₀).symm z, hz⟩
     else xU
@@ -370,7 +368,7 @@ theorem gSeqJet_of_solution
     rwa [show (extChartAt I x₀).symm y = x by rfl] at h
   have hevSource : ∀ᶠ z in 𝓝 y, (extChartAt I x₀).symm z ∈ Φ.source k :=
     htend.eventually ((Φ.source_open k).mem_nhds hxsource)
-  have hcoreEq : (fun z : E => ((core z : SourceDomain (I := I) Φ k) : P.M)) =ᶠ[𝓝 y]
+  have hcoreEq : (fun z : E => ((core z : Foundations.SourceDomain (I := I) Φ k) : P.M)) =ᶠ[𝓝 y]
       (extChartAt I x₀).symm := by
     filter_upwards [hevSource] with z hz
     simp only [core, dite_eq_left hz]
@@ -379,7 +377,7 @@ theorem gSeqJet_of_solution
     (contMDiffOn_extChartAt_symm (I := I) (n := (∞ : WithTop ℕ∞)) x₀).contMDiffAt
       ((isOpen_extChartAt_target (I := I) x₀).mem_nhds hytarget)
   have hcoreVal : ContMDiffAt 𝓘(Real, E) I (∞ : WithTop ℕ∞)
-      (fun z : E => ((core z : SourceDomain (I := I) Φ k) : P.M)) y :=
+      (fun z : E => ((core z : Foundations.SourceDomain (I := I) Φ k) : P.M)) y :=
     hsymm.congr_of_eventuallyEq hcoreEq
   have hcore : ContMDiffAt 𝓘(Real, E) I (∞ : WithTop ℕ∞) core y := by
     rw [contMDiffAt_iff] at hcoreVal ⊢
@@ -391,7 +389,7 @@ theorem gSeqJet_of_solution
       (𝓘(Real, Real).prod I) (∞ : WithTop ℕ∞)
       (fun p : Real × E => (p.1, core p.2)) q := by
     exact contMDiffAt_fst.prodMk (hcore.comp q contMDiffAt_snd)
-  have hsrcSmooth := solutionMetricJointAt (I := I) (x := core y) S
+  have hsrcSmooth := Compactness.Metric.Solution.solutionMetricJointAt (I := I) (x := core y) S
     hS (D.regular_isOpen.mem_nhds (hreg hqt)) V
   have hlocalMD := hsrcSmooth.comp q hmap
   let G : Real × E → Real := fun p =>
@@ -401,7 +399,7 @@ theorem gSeqJet_of_solution
       𝓘(Real, Real) (∞ : WithTop ℕ∞) G q := by
     apply hlocalMD.congr_of_eventuallyEq
     filter_upwards [] with p
-    simp only [G, solutionMetricField, Tensor0SBundle.metricTensorField_apply,
+    simp only [G, Compactness.Metric.Solution.solutionMetricField, MetricCompatibility.Tensor.metricTensorField_apply,
       Function.comp_apply]
   have hlocal : ContDiffAt Real (∞ : WithTop ℕ∞) G q := by
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
@@ -409,24 +407,24 @@ theorem gSeqJet_of_solution
     exact hlocalMD'
   obtain ⟨W, hWopen, hgrowW, hWone⟩ := bf.chi_one k
   have hσi0 : ∀ᶠ z in 𝓝 x,
-      σi z = TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-        x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z :=
+      σi z = TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+        x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z :=
     hσi.filter_mono (nhds_le_nhdsSet (Set.mem_singleton x))
   have hσj0 : ∀ᶠ z in 𝓝 x,
-      σj z = TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-        x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) z :=
+      σj z = TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+        x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) z :=
     hσj.filter_mono (nhds_le_nhdsSet (Set.mem_singleton x))
   have hevY : ∀ᶠ z in 𝓝 y,
       z ∈ (extChartAt I x₀).target ∧
       (extChartAt I x₀).symm z ∈ Φ.source k ∧
       (extChartAt I x₀).symm z ∈ W ∧
       σi ((extChartAt I x₀).symm z) =
-        TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-          x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+        TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+          x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           ((extChartAt I x₀).symm z) ∧
       σj ((extChartAt I x₀).symm z) =
-        TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-          x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+        TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+          x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
           ((extChartAt I x₀).symm z) := by
     filter_upwards [
       (isOpen_extChartAt_target (I := I) x₀).mem_nhds hytarget,
@@ -434,31 +432,31 @@ theorem gSeqJet_of_solution
       htend.eventually hσi0, htend.eventually hσj0] with z hzt hzs hzW hzi hzj
     exact ⟨hzt, hzs, hzW, hzi, hzj⟩
   let F : Real × E → Real := fun p =>
-    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Fields.gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2
   have hFG : F =ᶠ[𝓝 q] G := by
     filter_upwards [(continuous_snd.tendsto q).eventually hevY] with p hp
     rcases hp with ⟨hpt, hps, hpW, hpi, hpj⟩
     set z : P.M := (extChartAt I x₀).symm p.2 with hz
-    have hcorez : core p.2 = (⟨z, hps⟩ : SourceDomain (I := I) Φ k) := by
+    have hcorez : core p.2 = (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) := by
       simp only [core, dite_eq_left hps, z]
-    have hViz : Vi (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σi z := by
+    have hViz : Vi (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σi z := by
       exact @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection_apply E
         inferInstance
         inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-        (sourceOpen (I := I) Φ k) σi ⟨z, hps⟩
-    have hVjz : Vj (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σj z := by
+        (Foundations.sourceOpen (I := I) Φ k) σi ⟨z, hps⟩
+    have hVjz : Vj (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σj z := by
       exact @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection_apply E
         inferInstance
         inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-        (sourceOpen (I := I) Φ k) σj ⟨z, hps⟩
-    have hV0 : V 0 (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σi z := by
+        (Foundations.sourceOpen (I := I) Φ k) σj ⟨z, hps⟩
+    have hV0 : V 0 (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σi z := by
       simpa only [V, Matrix.cons_val_zero] using hViz
-    have hV1 : V 1 (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σj z := by
+    have hV1 : V 1 (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σj z := by
       simpa only [V, Matrix.cons_val_one, Matrix.cons_val_zero] using hVjz
-    simp only [F, G, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [F, G, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hcorez]
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k p.1 z hps
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j z),
+    rw [Fields.gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k p.1 z hps
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j z),
       hWone z hpW, hV0, hV1]
     simp only [one_smul, sub_self, zero_smul, add_zero]
     rw [hpi, hpj]
@@ -470,12 +468,12 @@ theorem gSeqJet_of_solution
   simpa only [F] using hjet.continuousWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem gSeqJet_contOn
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gSeqJet_contOn
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
     (k r : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
@@ -492,13 +490,13 @@ private theorem gSeqJet_contOn
     ContinuousOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+            (Fields.gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) := by
-  apply gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
+  apply Fields.FlowMetricConvergenceData.gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
     (hsrc := hsrc) k
-    (sourceFlow (I := I) Φ k)
-    (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+    (Solutions.sourceFlow (I := I) Φ k)
+    (Solutions.isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
     hwin
   · intro t x v w
     rfl
@@ -506,14 +504,14 @@ private theorem gSeqJet_contOn
   · exact hCgrow
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramJets_of_stage
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramJets_of_stage
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hstage : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -525,8 +523,8 @@ theorem gramJets_of_stage
           ContinuousOn
             (fun p : Real × E =>
               iteratedFDeriv Real r
-                (chartGramOnE (I := I)
-                  (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1)
+                (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+                  (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1)
                   x₀ i j) p.2)
             (Set.Icc β ψ ×ˢ C)) :
     letI : TopologicalSpace P.M := P.topology
@@ -537,7 +535,7 @@ theorem gramJets_of_stage
       ContinuousOn
         (fun p : Real × E =>
           iteratedFDeriv Real r
-            (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
         (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -568,7 +566,7 @@ theorem gramJets_of_stage
     rw [← extChartAt_source_eq_chartAt_source (I := I)]
     exact (extChartAt I x₀).map_target (hCtgt hz)
   obtain ⟨Cjet, hCjet0, hjet⟩ :=
-    chartJet_sub_le (I := I) R x₀ hKc hKchart r
+    DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartJet_sub_le (I := I) R x₀ hKc hKchart r
   let A : Real := Cjet * ((r + 1 : Nat) : Real)
   have hA0 : 0 ≤ A := by
     dsimp only [A]
@@ -577,11 +575,11 @@ theorem gramJets_of_stage
   have htu : TendstoUniformlyOn
       (fun (k : Nat) (p : Real × E) =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+            (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
       atTop (Set.Icc β ψ ×ˢ C) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
@@ -599,8 +597,8 @@ theorem gramJets_of_stage
       (extChartAt I x₀).right_inv hzTarget
     have hsum :
         (∑ q ∈ Finset.range (r + 1),
-          metricDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+            (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
             (co.gInf t) R y) ≤ ((r + 1 : Nat) : Real) * δ := by
       calc
         _ ≤ ∑ _q ∈ Finset.range (r + 1), δ := by
@@ -611,24 +609,24 @@ theorem gramJets_of_stage
         _ = ((r + 1 : Nat) : Real) * δ := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     have hbound := hjet
-      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) y hyK i j
+      (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) y hyK i j
     rw [hright] at hbound
     calc
       dist
           (iteratedFDeriv Real r
-            (chartGramOnE (I := I) (co.gInf t) x₀ i j) z)
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf t) x₀ i j) z)
           (iteratedFDeriv Real r
-            (chartGramOnE (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z) =
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+              (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z) =
           ‖iteratedFDeriv Real r
-              (chartGramOnE (I := I)
-                (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z -
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+                (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z -
             iteratedFDeriv Real r
-              (chartGramOnE (I := I) (co.gInf t) x₀ i j) z‖ := by
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf t) x₀ i j) z‖ := by
             rw [dist_eq_norm, norm_sub_rev]
       _ ≤ Cjet * ∑ q ∈ Finset.range (r + 1),
-          metricDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+            (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
             (co.gInf t) R y := hbound
       _ ≤ Cjet * (((r + 1 : Nat) : Real) * δ) :=
         mul_le_mul_of_nonneg_left hsum hCjet0
@@ -642,14 +640,14 @@ theorem gramJets_of_stage
   have hkcont : ∀ᶠ k : Nat in atTop, ContinuousOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+            (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) :=
     hstage r x₀ i j C hCc hCtgt
   have hcOn : ContinuousOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) :=
     htu.continuousOn hkcont.frequently
   have hmem : Set.Icc β ψ ×ˢ C ∈
@@ -663,14 +661,14 @@ theorem gramJets_of_stage
     ⟨hp₀.1, interior_subset hCint⟩).mono_of_mem_nhdsWithin hmem
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramJets
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramJets
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -679,7 +677,7 @@ theorem gramJets
       ContinuousOn
         (fun p : Real × E =>
           iteratedFDeriv Real r
-            (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
         (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -696,7 +694,7 @@ theorem gramJets
     change IsManifold I ∞ P.M
     infer_instance
   classical
-  refine gramJets_of_stage (I := I) (Φ := Φ) (R := R) (bf := bf)
+  refine Fields.FlowMetricConvergenceData.gramJets_of_stage (I := I) (Φ := Φ) (R := R) (bf := bf)
     (hsrc := hsrc) co ?_
   intro r x₀ i j C hCc hCsub
   let K : Set P.M := (extChartAt I x₀).symm '' C
@@ -706,19 +704,19 @@ theorem gramJets
       ((continuousOn_extChartAt_symm (I := I) x₀).mono hCsub)
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover K hKc
   filter_upwards [Filter.eventually_ge_atTop kgrow] with k hk
-  apply gSeqJet_contOn (Φ := Φ) (R := R) (bf := bf) (hsrc := hsrc) (htgt := htgt)
+  apply Fields.FlowMetricConvergenceData.gSeqJet_contOn (Φ := Φ) (R := R) (bf := bf) (hsrc := hsrc) (htgt := htgt)
     hwin (co.φ k) r x₀ i j hCsub
   exact hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem gramPiJets
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramPiJets
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -727,7 +725,7 @@ private theorem gramPiJets
         ContinuousOn
           (fun p : Real × E =>
             iteratedFDeriv Real m
-              (chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
           (Set.Icc β ψ ×ˢ interior (extChartAt I z₀).target))
     (r : Nat) (x₀ : P.M) :
     letI : TopologicalSpace P.M := P.topology
@@ -766,19 +764,19 @@ private theorem gramPiJets
   have hentry (i j : Fin (Module.finrank Real E)) :
       ContinuousOn
         (fun p : Real × E => iteratedFDeriv Real r
-          (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
         (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) :=
     hjets r x₀ i j
   have hrows : ContinuousOn
       (fun p i => L₁ (fun j => iteratedFDeriv Real r
-        (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2))
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2))
       (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) := by
     refine continuousOn_pi.2 fun i => ?_
     exact L₁.continuous.comp_continuousOn
       (continuousOn_pi.2 fun j => hentry i j)
   have hmatrix : ContinuousOn
       (fun p => L₂ (fun i => L₁ (fun j => iteratedFDeriv Real r
-        (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)))
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)))
       (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) :=
     L₂.continuous.comp_continuousOn hrows
   refine hmatrix.congr fun p hp => ?_
@@ -786,38 +784,38 @@ private theorem gramPiJets
     exact_mod_cast le_top
   have hentryCD (i j : Fin (Module.finrank Real E)) :
       ContDiffAt Real (r : WithTop ℕ∞)
-        (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2 :=
-    ((chartGramOnE_contDiffOn (I := I) (co.gInf p.1) x₀ i j).contDiffAt
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2 :=
+    ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (co.gInf p.1) x₀ i j).contDiffAt
       ((isOpen_extChartAt_target (I := I) x₀).mem_nhds
         (interior_subset hp.2))).of_le hrTop
   have hrowCD (i : Fin (Module.finrank Real E)) :
       ContDiffAt Real (r : WithTop ℕ∞)
-        (fun z j => chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) p.2 :=
+        (fun z j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) p.2 :=
     contDiffAt_pi' fun j => hentryCD i j
   rw [show chartGramPi (I := I) (co.gInf p.1) x₀ =
-        (fun z i j => chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) from rfl,
+        (fun z i j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) from rfl,
       iteratedFDeriv_pi hrowCD le_rfl]
   simp only [L₁, L₂, ContinuousMultilinearMap.piₗᵢ_apply]
   change ContinuousMultilinearMap.pi
       (fun i => iteratedFDeriv Real r
-        (fun z j => chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) p.2) =
+        (fun z j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j z) p.2) =
     ContinuousMultilinearMap.pi
       (fun i => ContinuousMultilinearMap.pi (fun j =>
         iteratedFDeriv Real r
-          (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2))
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2))
   apply congrArg ContinuousMultilinearMap.pi
   funext i
   exact iteratedFDeriv_pi (fun j => hentryCD i j) le_rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem gramPiJet_contOn
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramPiJet_contOn
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -826,7 +824,7 @@ private theorem gramPiJet_contOn
         ContinuousOn
           (fun p : Real × E =>
             iteratedFDeriv Real m
-              (chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
           (Set.Icc β ψ ×ˢ interior (extChartAt I z₀).target))
     (r : Nat) (x₀ : P.M) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -844,18 +842,18 @@ private theorem gramPiJet_contOn
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
-  exact ((gramPiJets (I := I) (Φ := Φ) co hjets r x₀).comp
+  exact ((Fields.FlowMetricConvergenceData.gramPiJets (I := I) (Φ := Φ) co hjets r x₀).comp
     (continuousOn_id.prodMk continuousOn_const)
     (fun t ht => ⟨ht, hy⟩)).congr fun t _ => rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem gramJet_tendsto
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramJet_tendsto
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-    {β ψ : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
+    {β ψ : Real} (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -867,7 +865,7 @@ private theorem gramJet_tendsto
     TendstoUniformlyOn
       (fun k t => Analysis.jet2
         (chartGramPi (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)
+          (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)
       (fun t => Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)
       atTop (Set.Icc β ψ) := by
   let : TopologicalSpace P.M := P.topology
@@ -894,24 +892,24 @@ private theorem gramJet_tendsto
     exact hxsrc
   have hxy : extChartAt I x₀ x = y := by
     simpa only [x] using (extChartAt I x₀).right_inv hyt
-  obtain ⟨C, hC, hjet⟩ := chartJet2_sub_le (I := I) R x₀
+  obtain ⟨C, hC, hjet⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartJet2_sub_le (I := I) R x₀
     isCompact_singleton (Set.singleton_subset_iff.mpr hxchart)
   let A : Real := C * 3
   have hA : 0 ≤ A := mul_nonneg hC (by norm_num)
   have hden : 0 < A + 1 := by linarith
   let jetNorm : NormedAddCommGroup
-      (Analysis.MatJet E (Module.finrank Real E)) := inferInstance
+      (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) := inferInstance
   let jetSemi : SeminormedAddCommGroup
-      (Analysis.MatJet E (Module.finrank Real E)) :=
+      (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     @NormedAddCommGroup.toSeminormedAddCommGroup _ jetNorm
   let : SeminormedAddCommGroup
-      (Analysis.MatJet E (Module.finrank Real E)) := jetSemi
+      (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) := jetSemi
   let : SeminormedAddGroup
-      (Analysis.MatJet E (Module.finrank Real E)) :=
+      (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     @SeminormedAddCommGroup.toSeminormedAddGroup _ jetSemi
-  let : MetricSpace (Analysis.MatJet E (Module.finrank Real E)) :=
+  let : MetricSpace (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     jetNorm.toMetricSpace
-  let : PseudoMetricSpace (Analysis.MatJet E (Module.finrank Real E)) :=
+  let : PseudoMetricSpace (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     jetSemi.toPseudoMetricSpace
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
@@ -924,8 +922,8 @@ private theorem gramJet_tendsto
   intro t ht
   have hsum :
       (∑ q ∈ Finset.range 3,
-        metricDerivNorm (I := I) q
-          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+          (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
           (co.gInf t) R x) ≤ 3 * δ := by
     calc
       _ ≤ ∑ _q ∈ Finset.range 3, δ := by
@@ -937,7 +935,7 @@ private theorem gramJet_tendsto
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         norm_num
   have hbound := hjet
-    (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t)
+    (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t)
     x (Set.mem_singleton x)
   rw [hxy] at hbound
   calc
@@ -945,15 +943,15 @@ private theorem gramJet_tendsto
         (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)
         (Analysis.jet2
           (chartGramPi (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y) =
+            (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y) =
         ‖Analysis.jet2
             (chartGramPi (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y -
+              (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y -
           Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y‖ := by
             rw [dist_eq_norm, norm_sub_rev]
     _ ≤ C * ∑ q ∈ Finset.range 3,
-        metricDerivNorm (I := I) q
-          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+          (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
           (co.gInf t) R x := hbound
     _ ≤ C * (3 * δ) := mul_le_mul_of_nonneg_left hsum hC
     _ = A * δ := by simp only [A]; ring
@@ -963,14 +961,14 @@ private theorem gramJet_tendsto
       simpa only [δ] using div_mul_cancel₀ ε hden.ne'
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem gramRHS_tendsto
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramRHS_tendsto
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -979,7 +977,7 @@ private theorem gramRHS_tendsto
         ContinuousOn
           (fun p : Real × E =>
             iteratedFDeriv Real m
-              (chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) z₀ a b) p.2)
           (Set.Icc β ψ ×ˢ interior (extChartAt I z₀).target))
     (x₀ : P.M) (i j : Fin (Module.finrank Real E)) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -991,12 +989,12 @@ private theorem gramRHS_tendsto
     letI : IsManifold I ∞ P.M := P.smooth
     TendstoUniformlyOn
       (fun k t =>
-        (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+        (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
           (Analysis.jet2
             (chartGramPi (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)) i j)
+              (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)) i j)
       (fun t =>
-        (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+        (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
           (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)) i j)
       atTop (Set.Icc β ψ) := by
   let : TopologicalSpace P.M := P.topology
@@ -1029,35 +1027,35 @@ private theorem gramRHS_tendsto
         (chartGramPi (I := I) (co.gInf t) x₀) y)
       (Set.Icc β ψ) :=
     Analysis.jet2_contOn
-      (gramPiJet_contOn (I := I) (Φ := Φ) co hjets 0 x₀ hy)
-      (gramPiJet_contOn (I := I) (Φ := Φ) co hjets 1 x₀ hy)
-      (gramPiJet_contOn (I := I) (Φ := Φ) co hjets 2 x₀ hy)
-  let J : Nat → Real → Analysis.MatJet E (Module.finrank Real E) := fun k t =>
+      (Fields.FlowMetricConvergenceData.gramPiJet_contOn (I := I) (Φ := Φ) co hjets 0 x₀ hy)
+      (Fields.FlowMetricConvergenceData.gramPiJet_contOn (I := I) (Φ := Φ) co hjets 1 x₀ hy)
+      (Fields.FlowMetricConvergenceData.gramPiJet_contOn (I := I) (Φ := Φ) co hjets 2 x₀ hy)
+  let J : Nat → Real → Coordinates.MetricJet.MatJet E (Module.finrank Real E) := fun k t =>
     Analysis.jet2
       (chartGramPi (I := I)
-        (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y
-  let Jinf : Real → Analysis.MatJet E (Module.finrank Real E) := fun t =>
+        (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y
+  let Jinf : Real → Coordinates.MetricJet.MatJet E (Module.finrank Real E) := fun t =>
     Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y
-  let op : Analysis.MatJet E (Module.finrank Real E) → Real := fun p =>
-    (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) i j
+  let op : Coordinates.MetricJet.MatJet E (Module.finrank Real E) → Real := fun p =>
+    (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p) i j
   have hJ : TendstoUniformlyOn J Jinf atTop (Set.Icc β ψ) := by
-    simpa only [J, Jinf] using gramJet_tendsto (I := I) (Φ := Φ) co x₀ hy
+    simpa only [J, Jinf] using Fields.FlowMetricConvergenceData.gramJet_tendsto (I := I) (Φ := Φ) co x₀ hy
   have hJinf : ContinuousOn Jinf (Set.Icc β ψ) := by
     simpa only [Jinf] using hJcont
   have hop : ∀ p ∈ Jinf '' Set.Icc β ψ, ContinuousAt op p := by
     intro p hp
     rcases hp with ⟨t, ht, rfl⟩
     have hval : Matrix.of (Jinf t).1 =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
       ext a b
       rfl
     have hdet : (Matrix.of (Jinf t).1).det ≠ 0 := by
       rw [hval]
-      exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (co.gInf t) x₀ hxbase).ne'
-    have hΦ := Analysis.contDiffAt_jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hdet
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (co.gInf t) x₀ hxbase).ne'
+    have hΦ := Coordinates.MetricJet.contDiffAt_jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hdet
     change ContinuousAt
-      (fun p : Analysis.MatJet E (Module.finrank Real E) =>
-        Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p i j) (Jinf t)
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) =>
+        Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p i j) (Jinf t)
     exact (contDiffAt_pi.mp (contDiffAt_pi.mp hΦ i) j).continuousAt
   have hcomp : TendstoUniformlyOn (fun k t => op (J k t)) (fun t => op (Jinf t))
       atTop (Set.Icc β ψ) := by
@@ -1070,14 +1068,14 @@ private theorem gramRHS_tendsto
   simpa only [J, Jinf, op] using hcomp
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramPDE
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramPDE
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {t : Real} (ht : t ∈ Set.Icc β ψ) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -1088,8 +1086,8 @@ theorem gramPDE
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     HasDerivWithinAt
-      (fun s => chartGramOnE (I := I) (co.gInf s) x₀ i j y)
-      ((Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf s) x₀ i j y)
+      ((Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)) i j)
       (Set.Icc β ψ) t := by
   let : TopologicalSpace P.M := P.topology
@@ -1123,17 +1121,17 @@ theorem gramPDE
     rw [mem_chartLeviCivitaGoodSet_iff]
     exact ⟨hxsrc, hxbase, hxy ▸ hy⟩
   let f : Nat → Real → Real := fun k s =>
-    chartGramOnE (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) s) x₀ i j y
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+      (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) s) x₀ i j y
   let f' : Nat → Real → Real := fun k u =>
-    (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+    (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
       (Analysis.jet2
         (chartGramPi (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) u) x₀) y)) i j
+          (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) u) x₀) y)) i j
   let g : Real → Real := fun s =>
-    chartGramOnE (I := I) (co.gInf s) x₀ i j y
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf s) x₀ i j y
   let h : Real → Real := fun u =>
-    (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+    (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
       (Analysis.jet2 (chartGramPi (I := I) (co.gInf u) x₀) y)) i j
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   have hderiv : ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k →
@@ -1143,19 +1141,19 @@ theorem gramPDE
     intro k hk u hu
     have hxgrow : x ∈ bf.grow (co.φ k) :=
       hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k)) (Set.mem_singleton x)
-    have hmpde := gSeqExt_pde (I := I) Φ R bf hsrc htgt (co.φ k)
+    have hmpde := Fields.gSeqExt_pde (I := I) Φ R bf hsrc htgt (co.φ k)
       β ψ u hwin hu x hxgrow
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
     have hentry := chartGramEntryPDE_of_metricPDE (I := I)
-      (fun s => gSeqExt (I := I) Φ R bf hsrc (co.φ k) s)
+      (fun s => Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) s)
       x₀ hxgood hxy i j hmpde
     let gu : SmoothRiemannianMetric I P.M :=
-      gSeqExt (I := I) Φ R bf hsrc (co.φ k) u
+      Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) u
     have hStatic : ContDiffOn Real ∞ (chartGramPi (I := I) gu x₀)
         (interior (extChartAt I x₀).target) := by
       refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
-      exact (chartGramOnE_contDiffOn (I := I) gu x₀ a b).mono interior_subset
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) gu x₀ a b).mono interior_subset
     have hAt : ContDiffAt Real ∞ (chartGramPi (I := I) gu x₀) y :=
       hStatic.contDiffAt (isOpen_interior.mem_nhds hy)
     have hG : DifferentiableAt Real (chartGramPi (I := I) gu x₀) y :=
@@ -1174,20 +1172,20 @@ theorem gramPDE
       Filter.Tendsto (fun k => f k u) atTop (nhds (g u)) := by
     intro u hu
     have hconv : ∀ ε : Real, 0 < ε → ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k →
-        metricDerivNorm (I := I) 0
-          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0
+          (Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
           (co.gInf u) R x < ε := by
       intro ε hε
       obtain ⟨k₀, hk₀⟩ := co.convergencePt {x} isCompact_singleton 0 ε hε
       exact ⟨k₀, fun k hk => hk₀ k hk u hu 0 le_rfl x (Set.mem_singleton x)⟩
-    have hinner := metricInner_tendsto (I := I)
-      (fun k => gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
+    have hinner := DifferentialGeometry.Geometry.Metric.Convergence.metricInner_tendsto (I := I)
+      (fun k => Fields.gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
       (co.gInf u) R x hconv
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
-    simpa only [f, g, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, x] using hinner
-  have hRHS := gramRHS_tendsto (I := I) (Φ := Φ) co
-    (gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) x₀ i j hy
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
+    simpa only [f, g, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, x] using hinner
+  have hRHS := Fields.FlowMetricConvergenceData.gramRHS_tendsto (I := I) (Φ := Φ) co
+    (Fields.FlowMetricConvergenceData.gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) x₀ i j hy
   rw [Metric.tendstoUniformlyOn_iff] at hRHS
   have huniform : ∀ ε : Real, 0 < ε → ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k →
       ∀ u ∈ Set.Icc β ψ, |f' k u - h u| < ε := by
@@ -1204,7 +1202,7 @@ theorem gramPDE
   exact ⟨k₀, fun k hk u hu => by simpa only [Real.norm_eq_abs] using hk₀ k hk u hu⟩
 
 omit [CompleteSpace E] [NeZero (Module.finrank Real E)] in
-private theorem gramModel_to_mfld
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramModel_to_mfld
     (g : Real → letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -1214,14 +1212,14 @@ private theorem gramModel_to_mfld
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       ContDiffOn Real ∞
-        (fun p : Real × E => chartGramOnE (I := I) (g p.1) x₀ i j p.2)
+        (fun p : Real × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2)
         (Set.Ioo β ψ ×ˢ interior (extChartAt I x₀).target)) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
-      (fun p : Real × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : Real × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Set.Ioo β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -1248,20 +1246,20 @@ private theorem gramModel_to_mfld
       ((extChartAt I x₀).map_source hxsrc)⟩
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
       (fun p : Real × P.M =>
-        chartGramOnE (I := I) (g p.1) x₀ i j (extChartAt I x₀ p.2)) S :=
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j (extChartAt I x₀ p.2)) S :=
     hmodel.contMDiffOn.comp hf hmaps
   refine hcomp.congr ?_
   rintro ⟨t, x⟩ ⟨_, hx⟩
   have hxsrc : x ∈ (extChartAt I x₀).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
     simpa only [trivializationAt_baseSet_eq_chartAt_source] using hx
-  change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x₀ x i j =
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x₀
+  change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x₀ x i j =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x₀
       ((extChartAt I x₀).symm (extChartAt I x₀ x)) i j
   rw [(extChartAt I x₀).left_inv hxsrc]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem gramModel_to_mfld_Icc
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramModel_to_mfld_Icc
     (g : Real → letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -1271,14 +1269,14 @@ private theorem gramModel_to_mfld_Icc
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       ContDiffOn Real ∞
-        (fun p : Real × E => chartGramOnE (I := I) (g p.1) x₀ i j p.2)
+        (fun p : Real × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2)
         (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target)) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
-      (fun p : Real × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : Real × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -1305,28 +1303,28 @@ private theorem gramModel_to_mfld_Icc
       ((extChartAt I x₀).map_source hxsrc)⟩
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
       (fun p : Real × P.M =>
-        chartGramOnE (I := I) (g p.1) x₀ i j (extChartAt I x₀ p.2)) S :=
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j (extChartAt I x₀ p.2)) S :=
     hmodel.contMDiffOn.comp hf hmaps
   refine hcomp.congr ?_
   rintro ⟨t, x⟩ ⟨_, hx⟩
   have hxsrc : x ∈ (extChartAt I x₀).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
     simpa only [trivializationAt_baseSet_eq_chartAt_source] using hx
-  change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x₀ x i j =
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g t) x₀
+  change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x₀ x i j =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x₀
       ((extChartAt I x₀).symm (extChartAt I x₀ x)) i j
   rw [(extChartAt I x₀).left_inv hxsrc]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramPDE_regular
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramPDE_regular
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {t : Real} (ht : t ∈ X.D.regular) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -1337,8 +1335,8 @@ theorem gramPDE_regular
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     HasDerivAt
-      (fun s => chartGramOnE (I := I) (co.gInf s) x₀ i j y)
-      ((Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf s) x₀ i j y)
+      ((Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)) i j)
       t := by
   let : TopologicalSpace P.M := P.topology
@@ -1349,22 +1347,22 @@ theorem gramPDE_regular
   obtain ⟨a, b, htLocal, hwin⟩ := X.D.exists_Icc_regular ht
   have hsub : Set.Icc a b ⊆ Set.Icc β ψ :=
     hwin.trans (X.D.regular_subset.trans hcarrier)
-  have hpde := gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin
-    (FlowMetricConvergenceData.restrict (Φ := Φ) co hsub) x₀ i j
+  have hpde := Fields.FlowMetricConvergenceData.gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin
+    (Fields.FlowMetricConvergenceData.restrict (Φ := Φ) co hsub) x₀ i j
     (Set.Ioo_subset_Icc_self htLocal) hy
-  simpa only [FlowMetricConvergenceData.restrict] using
+  simpa only [Fields.FlowMetricConvergenceData.restrict] using
     hpde.hasDerivAt (Icc_mem_nhds_iff.mpr htLocal)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem metricPDE_regular
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.metricPDE_regular
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ X.D.regular) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1396,14 +1394,14 @@ theorem metricPDE_regular
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hxgood
   have hbasis (i j : Fin (Module.finrank Real E)) :
       HasDerivAt
-        (fun s => chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
         (-2 * chartRicciTensor (I := I) (co.gInf t) x i j (extChartAt I x x)) t := by
-    have hpde := gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x i j ht hy
+    have hpde := Fields.FlowMetricConvergenceData.gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x i j ht hy
     let gt : SmoothRiemannianMetric I P.M := co.gInf t
     have hStatic : ContDiffOn Real ∞ (chartGramPi (I := I) gt x)
         (interior (extChartAt I x).target) := by
       refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
-      exact (chartGramOnE_contDiffOn (I := I) gt x a b).mono interior_subset
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) gt x a b).mono interior_subset
     have hAt : ContDiffAt Real ∞ (chartGramPi (I := I) gt x) (extChartAt I x x) :=
       hStatic.contDiffAt (isOpen_interior.mem_nhds hy)
     have hG : DifferentiableAt Real (chartGramPi (I := I) gt x) (extChartAt I x x) :=
@@ -1421,21 +1419,21 @@ theorem metricPDE_regular
   exact metricPDE_of_gram (I := I) co.gInf x hbasis v w
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramSmooth
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramSmooth
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     ∀ (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+        (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Ioo β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -1477,8 +1475,8 @@ theorem gramSmooth
   let U : Set (Real × E) := J ×ˢ V
   let RHS : Real → E →
       (Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real) :=
-    fun t y => Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Analysis.jet2 (G t) y)
-  let Ω : Set (Analysis.MatJet E (Module.finrank Real E)) :=
+    fun t y => Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.jet2 (G t) y)
+  let Ω : Set (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     {p | (Matrix.of p.1).det ≠ 0}
   have hJ : IsOpen J := isOpen_Ioo
   have hV : IsOpen V := isOpen_interior
@@ -1486,7 +1484,7 @@ theorem gramSmooth
   have hGs : ∀ t ∈ J, ContDiffOn Real ∞ (G t) V := by
     intro t ht
     refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
-    exact (chartGramOnE_contDiffOn (I := I) (co.gInf t) x₀ a b).mono interior_subset
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (co.gInf t) x₀ a b).mono interior_subset
   have hG₁s : ∀ t ∈ J,
       ContDiffOn Real ∞ (fun y => fderiv Real (G t) y) V := by
     intro t ht y hy
@@ -1508,18 +1506,18 @@ theorem gramSmooth
     simpa only [Analysis.jet2] using
       (hGs t ht).prodMk ((hG₁s t ht).prodMk (hG₂s t ht))
   have hdet : Continuous
-      (fun p : Analysis.MatJet E (Module.finrank Real E) => (Matrix.of p.1).det) :=
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) => (Matrix.of p.1).det) :=
     (Analysis.contDiff_det_of_entries
-      (fun p : Analysis.MatJet E (Module.finrank Real E) => Matrix.of p.1)
-      (fun a b => Analysis.contDiff_jetVal a b)).continuous
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) => Matrix.of p.1)
+      (fun a b => Coordinates.MetricJet.contDiff_jetVal a b)).continuous
   have hΩ : IsOpen Ω := by
     simpa only [Ω, Set.mem_ofPred_eq] using
       (isOpen_ne_fun hdet (continuous_const : Continuous
-        (fun _ : Analysis.MatJet E (Module.finrank Real E) => (0 : Real))))
+        (fun _ : Coordinates.MetricJet.MatJet E (Module.finrank Real E) => (0 : Real))))
   have hΦ : ContDiffOn Real ∞
-      (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) Ω := by
+      (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) Ω := by
     intro p hp
-    exact (Analysis.contDiffAt_jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hp).contDiffWithinAt
+    exact (Coordinates.MetricJet.contDiffAt_jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hp).contDiffWithinAt
   have hJetMaps : Set.MapsTo
       (Function.uncurry (fun t y => Analysis.jet2 (G t) y)) (J ×ˢ V) Ω := by
     rintro ⟨t, y⟩ ⟨ht, hy⟩
@@ -1533,12 +1531,12 @@ theorem gramSmooth
         ← extChartAt_source_eq_chartAt_source (I := I)]
       exact hxsrc
     have hmat : Matrix.of (Analysis.jet2 (G t) y).1 =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
       ext a b
       simp only [Analysis.jet2, G, Matrix.of_apply, chartGramPi_apply,
-        chartGramOnE_def, hx]
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hx]
     rw [hmat]
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (co.gInf t) x₀ hxbase).ne'
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (co.gInf t) x₀ hxbase).ne'
   have hRhsSlices : ∀ t ∈ J, ContDiffOn Real ∞ (RHS t) V := by
     intro t ht
     have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω := by
@@ -1550,15 +1548,15 @@ theorem gramSmooth
       HasDerivAt (fun s => G s y) (RHS t y) t := by
     intro t ht y hy
     refine hasDerivAt_pi.mpr fun a => hasDerivAt_pi.mpr fun b => ?_
-    have hab := gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin co x₀ a b
+    have hab := Fields.FlowMetricConvergenceData.gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin co x₀ a b
       (t := t) (Set.Ioo_subset_Icc_self ht) (y := y) hy
     have hab' := hab.hasDerivAt (Icc_mem_nhds_iff.mpr ht)
     simpa only [G, RHS, chartGramPi_apply] using hab'
   have hbase : Analysis.SpaceJetDiff 0 G J V := by
     intro r
     apply contDiffOn_zero.2
-    exact (gramPiJets (I := I) (Φ := Φ) co
-      (gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) r x₀).mono
+    exact (Fields.FlowMetricConvergenceData.gramPiJets (I := I) (Φ := Φ) co
+      (Fields.FlowMetricConvergenceData.gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) r x₀).mono
       (Set.prod_mono Set.Ioo_subset_Icc_self Set.Subset.rfl)
   have hAll : ∀ q : Nat, Analysis.SpaceJetDiff q G J V := by
     intro q
@@ -1571,7 +1569,7 @@ theorem gramSmooth
         have hRhsQ : Analysis.SpaceJetDiff q RHS J V := by
           simpa only [RHS] using
             Analysis.spaceJet_comp
-              (Φ := Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
+              (Φ := Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E))
               (u := fun t y => Analysis.jet2 (G t) y)
               hJ hV hΩ hJetMaps hΦ hJetSlices hJetQ
         intro r
@@ -1615,15 +1613,15 @@ theorem gramSmooth
       (fun p : Real × E => (Function.uncurry G p) i j) U :=
     (contDiffOn_pi.mp hrow) j
   have hmodel : ContDiffOn Real ∞
-      (fun p : Real × E => chartGramOnE (I := I) (co.gInf p.1) x₀ i j p.2)
+      (fun p : Real × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j p.2)
       (Set.Ioo β ψ ×ˢ interior (extChartAt I x₀).target) := by
     refine hentry.congr fun p _ => ?_
     rcases p with ⟨t, y⟩
     rfl
-  exact gramModel_to_mfld (I := I) (g := co.gInf) x₀ i j hmodel
+  exact Fields.FlowMetricConvergenceData.gramModel_to_mfld (I := I) (g := co.gInf) x₀ i j hmodel
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem spaceJet_Icc_bootstrap
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.spaceJet_Icc_bootstrap
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
     {G RHS : Real → E → F} {β ψ : Real} {V : Set E}
     (hβψ : β < ψ) (hV : IsOpen V)
@@ -1674,17 +1672,17 @@ private theorem spaceJet_Icc_bootstrap
     rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramSmoothIcc
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramSmoothIcc
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hβψ : β < ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
     (hregular : Set.Ioo β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -1693,7 +1691,7 @@ theorem gramSmoothIcc
         ContinuousOn
           (fun p : Real × E =>
             iteratedFDeriv Real r
-              (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
           (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target)) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1702,7 +1700,7 @@ theorem gramSmoothIcc
     ∀ (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × P.M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Icc β ψ ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
@@ -1744,15 +1742,15 @@ theorem gramSmoothIcc
   let V : Set E := interior (extChartAt I x₀).target
   let U : Set (Real × E) := J ×ˢ V
   let RHS : Real → E → MatVal := fun t y =>
-    Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Analysis.jet2 (G t) y)
-  let Ω : Set (Analysis.MatJet E (Module.finrank Real E)) :=
+    Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.jet2 (G t) y)
+  let Ω : Set (Coordinates.MetricJet.MatJet E (Module.finrank Real E)) :=
     {p | (Matrix.of p.1).det ≠ 0}
   have hV : IsOpen V := isOpen_interior
   have hGs : ∀ t ∈ J, ContDiffOn Real ∞ (G t) V := by
     intro t _ht
     refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
     exact
-      (chartGramOnE_contDiffOn (I := I) (co.gInf t) x₀ a b).mono
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (co.gInf t) x₀ a b).mono
         interior_subset
   have hG₁s : ∀ t ∈ J,
       ContDiffOn Real ∞ (fun y => fderiv Real (G t) y) V := by
@@ -1776,21 +1774,21 @@ theorem gramSmoothIcc
     simpa only [Analysis.jet2] using
       (hGs t ht).prodMk ((hG₁s t ht).prodMk (hG₂s t ht))
   have hdet : Continuous
-      (fun p : Analysis.MatJet E (Module.finrank Real E) =>
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) =>
         (Matrix.of p.1).det) :=
     (Analysis.contDiff_det_of_entries
-      (fun p : Analysis.MatJet E (Module.finrank Real E) => Matrix.of p.1)
-      (fun a b => Analysis.contDiff_jetVal a b)).continuous
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) => Matrix.of p.1)
+      (fun a b => Coordinates.MetricJet.contDiff_jetVal a b)).continuous
   have hΩ : IsOpen Ω := by
     simpa only [Ω, Set.mem_ofPred_eq] using
       (isOpen_ne_fun hdet (continuous_const : Continuous
-        (fun _ : Analysis.MatJet E (Module.finrank Real E) => (0 : Real))))
+        (fun _ : Coordinates.MetricJet.MatJet E (Module.finrank Real E) => (0 : Real))))
   have hΦ : ContDiffOn Real ∞
-      (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) Ω := by
+      (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) Ω := by
     intro p hp
     exact
-      (Analysis.contDiffAt_jetRicciFlow
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hp).contDiffWithinAt
+      (Coordinates.MetricJet.contDiffAt_jetRicciFlow
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hp).contDiffWithinAt
   have hJetMaps : Set.MapsTo
       (Function.uncurry (fun t y => Analysis.jet2 (G t) y)) U Ω := by
     rintro ⟨t, y⟩ ⟨_ht, hy⟩
@@ -1805,13 +1803,13 @@ theorem gramSmoothIcc
         ← extChartAt_source_eq_chartAt_source (I := I)]
       exact hxsrc
     have hmat : Matrix.of (Analysis.jet2 (G t) y).1 =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf t) x₀ x := by
       ext a b
       simp only [Analysis.jet2, G, Matrix.of_apply, chartGramPi_apply,
-        chartGramOnE_def, hx]
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hx]
     rw [hmat]
     exact
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos
         (I := I) (co.gInf t) x₀ hxbase).ne'
   have hRhsSlices : ∀ t ∈ J, ContDiffOn Real ∞ (RHS t) V := by
     intro t ht
@@ -1824,11 +1822,11 @@ theorem gramSmoothIcc
     intro r
     apply contDiffOn_zero.2
     simpa only [J, V, G] using
-      gramPiJets (I := I) (Φ := Φ) co hjets r x₀
+      Fields.FlowMetricConvergenceData.gramPiJets (I := I) (Φ := Φ) co hjets r x₀
   have hRhsJets (q : Nat) (hq : Analysis.SpaceJetDiff q G J V) :
       Analysis.SpaceJetDiff q RHS J V := by
     exact Analysis.spaceJet_comp_Icc
-      (Φ := Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
+      (Φ := Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E))
       (u := fun t y => Analysis.jet2 (G t) y)
       hV hΩ hJetMaps hΦ hJetSlices (hq.jet2 hV hGs)
   have hRhs0 : Analysis.SpaceJetDiff 0 RHS J V := hRhsJets 0 hbase
@@ -1864,11 +1862,11 @@ theorem gramSmoothIcc
     apply Analysis.hasDerivIcc_of_int hβψ hGcont hRcont
     · intro s hs
       simpa only [G, RHS, chartGramPi_apply] using
-        gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x₀ a b
+        Fields.FlowMetricConvergenceData.gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x₀ a b
           (hregular hs) hy
     · exact ht
   have hGinf : ContDiffOn Real ∞ (Function.uncurry G) U :=
-    spaceJet_Icc_bootstrap hβψ hV hGs hRhsSlices hpde hbase hRhsJets
+    Fields.FlowMetricConvergenceData.spaceJet_Icc_bootstrap hβψ hV hGs hRhsSlices hpde hbase hRhsJets
   have hrow : ContDiffOn Real ∞
       (fun p : Real × E => (Function.uncurry G p) i) U :=
     (contDiffOn_pi.mp hGinf) i
@@ -1877,23 +1875,23 @@ theorem gramSmoothIcc
     (contDiffOn_pi.mp hrow) j
   have hmodel : ContDiffOn Real ∞
       (fun p : Real × E =>
-        chartGramOnE (I := I) (co.gInf p.1) x₀ i j p.2)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf p.1) x₀ i j p.2)
       (Set.Icc β ψ ×ˢ interior (extChartAt I x₀).target) := by
     refine hentry.congr fun p _ => ?_
     rcases p with ⟨t, y⟩
     rfl
-  exact gramModel_to_mfld_Icc (I := I) (g := co.gInf) x₀ i j hmodel
+  exact Fields.FlowMetricConvergenceData.gramModel_to_mfld_Icc (I := I) (g := co.gInf) x₀ i j hmodel
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramSmooth_regular
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramSmooth_regular
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -1901,7 +1899,7 @@ theorem gramSmooth_regular
     ∀ (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × P.M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (X.D.regular ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
@@ -1914,8 +1912,8 @@ theorem gramSmooth_regular
   have hsub : Set.Icc a b ⊆ Set.Icc β ψ :=
     hwin.trans (X.D.regular_subset.trans hcarrier)
   have hlocal :=
-    FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
-      (FlowMetricConvergenceData.restrict (Φ := Φ) co hsub)
+    Fields.FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
+      (Fields.FlowMetricConvergenceData.restrict (Φ := Φ) co hsub)
       x₀ i j p ⟨ht, hp.2⟩
   have hnhds :
       Set.Ioo a b ×ˢ
@@ -1926,21 +1924,21 @@ theorem gramSmooth_regular
   exact (hlocal.contMDiffAt hnhds).contMDiffWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem metricSmooth
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.metricSmooth
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier = Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    (co : Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    MetricFamilySmoothOn (I := I) (M := P.M) X.D
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := P.M) X.D
       ({ metric := co.gInf } :
         SolutionFamily (I := I) (M := P.M)).metric := by
   let : TopologicalSpace P.M := P.topology
@@ -1954,9 +1952,9 @@ theorem metricSmooth
   have hwin : Set.Icc β ψ ⊆ X.D.carrier := by
     simpa only [hcarrier] using
       (Set.Subset.rfl : Set.Icc β ψ ⊆ Set.Icc β ψ)
-  have hgram := FlowMetricConvergenceData.gramSmooth_regular (htgt := htgt) (I := I) (Φ := Φ) hcar_le co
-  have hcontWindow := FlowMetricConvergenceData.metric_cont (htgt := htgt) (I := I) (Φ := Φ) hwin co
-  have hcontTensor : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
+  have hgram := Fields.FlowMetricConvergenceData.gramSmooth_regular (htgt := htgt) (I := I) (Φ := Φ) hcar_le co
+  have hcontWindow := Fields.FlowMetricConvergenceData.metric_cont (htgt := htgt) (I := I) (Φ := Φ) hwin co
+  have hcontTensor : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
       X.D.carrier
       (fun t x => metricTensorField (I := I) (co.gInf t) x) := by
     simpa only [hcarrier] using hcontWindow
@@ -2012,31 +2010,31 @@ end FlowMetricConvergenceData
 namespace OpenMetricConvergenceData
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothMetric
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData.smoothMetric
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ}
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
+    (co : Fields.Open.OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (hgramWin : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-          (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
-          (Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
-              (RealTimeInterval.openWindowRight b t₀ n) ×ˢ
+          (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+          (Set.Ioo (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+              (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) ×ˢ
             (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    MetricFamilySmoothOn (I := I) (M := P.M)
-      (RealTimeInterval.openInterval a b t₀ ht₀)
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := P.M)
+      (Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
       ({ metric := co.gInf } :
         SolutionFamily (I := I) (M := P.M)).metric := by
   let : TopologicalSpace P.M := P.topology
@@ -2046,22 +2044,22 @@ theorem smoothMetric
   let : SigmaCompactSpace P.M := P.sigmaCompact
   have hgram : ∀ (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+        (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j p hp
-    obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ hp.1
-    have htn : p.1 ∈ Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
-        (RealTimeInterval.openWindowRight b t₀ n) := Icc_mem_nhds_iff.mp hn
+    obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ hp.1
+    have htn : p.1 ∈ Set.Ioo (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+        (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) := Icc_mem_nhds_iff.mp hn
     have hlocal := hgramWin n x₀ i j p ⟨htn, hp.2⟩
-    have hnhds : Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
-          (RealTimeInterval.openWindowRight b t₀ n) ×ˢ
+    have hnhds : Set.Ioo (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+          (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet ∈ 𝓝 p :=
       prod_mem_nhds (Ioo_mem_nhds htn.1 htn.2)
         ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hp.2)
     exact (hlocal.contMDiffAt hnhds).contMDiffWithinAt
-  have hcontTensor : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
+  have hcontTensor : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
       (Set.Ioo a b) (fun t x => metricTensorField (I := I) (co.gInf t) x) := by
-    apply metricTensorCont_of_chartGram (I := I) (K := Set.Ioo a b) co.gInf
+    apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := I) (K := Set.Ioo a b) co.gInf
     intro x₀ i j
     have hcomp := (hgram x₀ i j).continuousOn.comp
       (s := {q : {t : ℝ // t ∈ Set.Ioo a b} × P.M |
@@ -2115,22 +2113,22 @@ theorem smoothMetric
 variable [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gramSmooth
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData.gramSmooth
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
+    (co : Fields.Open.OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     ∀ (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+        (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -2138,51 +2136,51 @@ theorem gramSmooth
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro x₀ i j p hp
-  obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ hp.1
-  have htn : p.1 ∈ Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
-      (RealTimeInterval.openWindowRight b t₀ n) := Icc_mem_nhds_iff.mp hn
-  have hwin : RealTimeInterval.openWindow a b t₀ n ⊆ X.D.regular := by
+  obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ hp.1
+  have htn : p.1 ∈ Set.Ioo (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) := Icc_mem_nhds_iff.mp hn
+  have hwin : Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n ⊆ X.D.regular := by
     intro t ht
-    have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
-    simpa only [hD, RealTimeInterval.openInterval] using htOpen
-  have hlocal := FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
-    (OpenMetricConvergenceData.atWindow Φ co n) x₀ i j p ⟨htn, hp.2⟩
-  have hnhds : Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
-        (RealTimeInterval.openWindowRight b t₀ n) ×ˢ
+    have htOpen := Analysis.TimeInterval.RealTimeInterval.openWindow_subset ht₀ n ht
+    simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using htOpen
+  have hlocal := Fields.FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
+    (Fields.Open.OpenMetricConvergenceData.atWindow Φ co n) x₀ i j p ⟨htn, hp.2⟩
+  have hnhds : Set.Ioo (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+        (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) ×ˢ
       (trivializationAt E (TangentSpace I) x₀).baseSet ∈ 𝓝 p :=
     prod_mem_nhds (Ioo_mem_nhds htn.1 htn.2)
       ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hp.2)
   exact (hlocal.contMDiffAt hnhds).contMDiffWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothMetric_of_convergence
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData.smoothMetric_of_convergence
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    {bf : Fields.BumpFamily (I := I) Φ} {hsrc : Fields.SourceIsSigmaCompact Φ} (htgt : Fields.TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
+    (co : Fields.Open.OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    MetricFamilySmoothOn (I := I) (M := P.M)
-      (RealTimeInterval.openInterval a b t₀ ht₀)
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := P.M)
+      (Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
       ({ metric := co.gInf } :
         SolutionFamily (I := I) (M := P.M)).metric := by
-  apply OpenMetricConvergenceData.smoothMetric (Φ := Φ) ht₀ co
+  apply Fields.Open.OpenMetricConvergenceData.smoothMetric (Φ := Φ) ht₀ co
   intro n
-  apply FlowMetricConvergenceData.gramSmooth (htgt := htgt) (Φ := Φ) (co := OpenMetricConvergenceData.atWindow Φ co n)
+  apply Fields.FlowMetricConvergenceData.gramSmooth (htgt := htgt) (Φ := Φ) (co := Fields.Open.OpenMetricConvergenceData.atWindow Φ co n)
   intro t ht
-  have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
-  simpa only [hD, RealTimeInterval.openInterval] using htOpen
+  have htOpen := Analysis.TimeInterval.RealTimeInterval.openWindow_subset ht₀ n ht
+  simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using htOpen
 
 end OpenMetricConvergenceData
 
 end OpenInterval
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Limits
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness

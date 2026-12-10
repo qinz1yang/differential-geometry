@@ -16,12 +16,12 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold Function Module
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -176,9 +176,9 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
     TopologicalSpace.metrizableSpace_of_t3_secondCountable ZV
   let _ : MetricSpace ZV := TopologicalSpace.metrizableSpaceMetric ZV
   obtain ⟨s, A, -, -, ⟨f, -, -⟩, -⟩ :=
-    exists_smoothCarrier_metric_of_secondCountable (E := V) (X := ZV) (K := k + 1)
+    Compactness.CheegerGromov.Limit.SmoothCarrier.exists_smoothCarrier_metric_of_secondCountable (E := V) (X := ZV) (K := k + 1)
       (by omega) hV
-  let Φ : Diffeomorph 𝓘(ℝ, V) IZ (SmoothCarrier A) Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
+  let Φ : Diffeomorph 𝓘(ℝ, V) IZ (Compactness.CheegerGromov.Limit.SmoothCarrier A) Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
   have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by
     rw [← (by push_cast; rfl : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω))]
     exact le_add_left (by norm_num)
@@ -186,7 +186,7 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
   have hs0 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
   have hinj : ∀ x, Injective (mfderiv 𝓘(ℝ, V) IZ Φ.toHomeomorph x) := fun x =>
     (Φ.mfderivToContinuousLinearEquiv hs0 x).injective
-  refine ⟨(SmoothCarrier A : Type u), inferInstance, inferInstance, inferInstance, Φ.toHomeomorph,
+  refine ⟨(Compactness.CheegerGromov.Limit.SmoothCarrier A : Type u), inferInstance, inferInstance, inferInstance, Φ.toHomeomorph,
     Φ.contMDiff, Φ.symm.contMDiff, ?_, ?_, ?_⟩
   · exact bijective_splittingFrame_carrier (IS := 𝓘(ℝ, V)) g hk hnorm e bF σ Φ.toHomeomorph hφ hinj
   · exact ambientSplitSmoothOrientation I 𝓘(ℝ, V) bF σ (Subtype.val ∘ Φ.toHomeomorph)
@@ -253,9 +253,9 @@ theorem splittingCarrierFrame_eq_mfderiv_product
           ((u, mfderiv IS IZ φ s 0) : F × P)
     have e2 : ((u, mfderiv IS IZ φ s 0) : F × P) = ((u, 0) : F × P) :=
       Prod.ext rfl (map_zero (mfderiv IS IZ φ s))
-    rw [ambientSplitFrame_inl, e2, mfderiv_splittingProductDiffeomorph_fst g hr hnorm e]
+    rw [ambientSplitFrame_inl, e2, Approximation.mfderiv_splittingProductDiffeomorph_fst g hr hnorm e]
     exact congrArg (fun x => (splittingFrame g e x u : E))
-      (splittingProductDiffeomorph_zero g hr hnorm e (φ s)).symm
+      (Curvature.splittingProductDiffeomorph_zero g hr hnorm e (φ s)).symm
   · apply ContinuousLinearMap.ext
     intro v
     change ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
@@ -263,7 +263,7 @@ theorem splittingCarrierFrame_eq_mfderiv_product
           (((0 : F), mfderiv IS IZ φ s v) : F × P)
     exact (ambientSplitFrame_inr I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
       v).trans ((mfderiv_val_comp_carrier g hr hnorm e φ hφ s v).trans
-        (mfderiv_splittingProductDiffeomorph_zero g hr hnorm e (φ s)
+        (Curvature.mfderiv_splittingProductDiffeomorph_zero g hr hnorm e (φ s)
           (mfderiv IS IZ φ s v)).symm)
 
 def splittingCarrierOrientation
@@ -300,4 +300,4 @@ theorem splittingCarrierOrientation_eq_iff
         oM.val (φ s).val :=
   ambientSplitSmoothOrientation_eq_iff _ _
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

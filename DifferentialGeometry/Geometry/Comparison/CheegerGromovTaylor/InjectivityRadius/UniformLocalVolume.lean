@@ -8,13 +8,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
 
 open _root_.Bundle Set _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.InjectivityRadius
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -29,18 +29,18 @@ local instance uniformCGTBorelE : BorelSpace E := ⟨rfl⟩
 def cgtVolumeInjRadius (q R v : ℝ) : ℝ :=
   (R / 16) * v /
     (1 + ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere
-        Set.univ).toReal * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8) +
+        Set.univ).toReal * Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8) +
       ((volume : Measure E).toSphere Set.univ).toReal *
-        hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))
+        Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))
 
 variable {E}
 
 theorem cgtVolumeInjRadius_pos {q R v : ℝ} (hq : 0 ≤ q) (hR : 0 < R) (hv : 0 < v) :
     0 < cgtVolumeInjRadius E q R v := by
-  have hsmall : 0 ≤ hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8) :=
-    (hyperbolicRadialVolume_pos hq (by positivity)).le
-  have hlarge : 0 ≤ hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4) :=
-    (hyperbolicRadialVolume_pos hq (by positivity)).le
+  have hsmall : 0 ≤ Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8) :=
+    (Volume.Bishop.hyperbolicRadialVolume_pos hq (by positivity)).le
+  have hlarge : 0 ≤ Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4) :=
+    (Volume.Bishop.hyperbolicRadialVolume_pos hq (by positivity)).le
   unfold cgtVolumeInjRadius
   positivity
 
@@ -50,9 +50,9 @@ theorem ofReal_cgtVolumeInjRadius_le {q R v : ℝ} (hq : 0 ≤ q) (hR : 0 < R) :
     ENNReal.ofReal (cgtVolumeInjRadius E q R v) ≤
       ENNReal.ofReal (R / 16) * ENNReal.ofReal v /
         ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere
-            Set.univ * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)) +
+            Set.univ * ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)) +
           (volume : Measure E).toSphere Set.univ *
-            ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) := by
+            ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) := by
   let _ : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   have hfin : 0 < Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := by
@@ -63,12 +63,12 @@ theorem ofReal_cgtVolumeInjRadius_le {q R v : ℝ} (hq : 0 ≤ q) (hR : 0 < R) :
   let b : ℝ := ((volume : Measure (EuclideanSpace ℝ
     (Fin (Module.finrank ℝ E)))).toSphere Set.univ).toReal
   let p : ℝ := ((volume : Measure E).toSphere Set.univ).toReal
-  let m : ℝ := hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)
-  let l : ℝ := hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4)
+  let m : ℝ := Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)
+  let l : ℝ := Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4)
   have hb : 0 ≤ b := ENNReal.toReal_nonneg
   have hp : 0 ≤ p := ENNReal.toReal_nonneg
-  have hm : 0 ≤ m := (hyperbolicRadialVolume_pos hq (by positivity)).le
-  have hl : 0 ≤ l := (hyperbolicRadialVolume_pos hq (by positivity)).le
+  have hm : 0 ≤ m := (Volume.Bishop.hyperbolicRadialVolume_pos hq (by positivity)).le
+  have hl : 0 ≤ l := (Volume.Bishop.hyperbolicRadialVolume_pos hq (by positivity)).le
   have hbeq : (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere
       Set.univ = ENNReal.ofReal b :=
     (ENNReal.ofReal_toReal (measure_lt_top _ _).ne).symm
@@ -100,27 +100,27 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance uniformCGTScaleMeasurableE : MeasurableSpace E := borel E
 local instance uniformCGTScaleBorelE : BorelSpace E := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_local_volume_inj_radius_scale {ρ K : ℝ} (hρ : 0 < ρ) (hK : 0 < K) :
     ∃ R : ℝ, 0 < R ∧ R ≤ ρ ∧ R ≤ Real.pi / Real.sqrt K ∧
       ∀ [PseudoEMetricSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
         [IsRiemannianManifold I M] [CompleteSpace M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-        (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (q : ℝ), 0 ≤ q →
+        (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g) (q : ℝ), 0 ≤ q →
         RicciBoundedBelow (I := I) g (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) →
         ∀ (p : M) (v : ENNReal),
         (∀ y : M, riemannianEDist I p y < ENNReal.ofReal ρ →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
             (metricRm04At (I := I) g y)) ≤ K) →
         v ≤ riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I p y < ENNReal.ofReal (R / 8)} →
         ENNReal.ofReal (R / 16) * v /
           ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere Set.univ *
-              ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)) +
+              ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 8)) +
             (volume : Measure E).toSphere Set.univ *
-              ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) ≤
+              ENNReal.ofReal (Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) ≤
           intrinsicInjRadius (I := I) g hEnorm p := by
   obtain ⟨r, hr, hrρ, herror⟩ :=
     Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hρ hK.le
@@ -141,4 +141,4 @@ theorem exists_local_volume_inj_radius_scale {ρ K : ℝ} (hρ : 0 < ρ) (hK : 0
 
 end Scale
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius

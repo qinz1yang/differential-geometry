@@ -96,12 +96,12 @@ theorem CutFrame.clawBall_holes
     (Or.inl (left_mem_segment ℝ d c)) hwd'e hwde hchart (hVce hd hb hed₂)
   have hone : ∀ {u v w x : Ea}, u ∈ t → v ∈ t → w ∈ t → v ≠ w → x ∈ segment ℝ u v →
       x ∈ segment ℝ u w → x = u := fun hu hv hw hvw h h' =>
-    mem_singleton_iff.mp (SimplicialComplex.segment_inter_segment_subset_singleton ht hu hv hw hvw
+    mem_singleton_iff.mp (TetraClaws.segment_inter_segment_subset_singleton ht hu hv hw hvw
       ⟨h, h'⟩)
   have hab' : ea ≠ eb := by
     intro h
     have h1 : a ∈ segment ℝ b c := hseg heb₂ (by rw [← h]; exact hea₁)
-    exact Set.disjoint_left.mp (SimplicialComplex.disjoint_segment_segment ht ha hd hb hc hab hac
+    exact Set.disjoint_left.mp (TetraClaws.disjoint_segment_segment ht ha hd hb hc hab hac
       hbd.symm hcd.symm) (left_mem_segment ℝ a d) h1
   have hac' : ea ≠ ec := by
     intro h
@@ -122,7 +122,7 @@ theorem CutFrame.clawBall_holes
   have hcd' : ec ≠ ed := by
     intro h
     have h1 : c ∈ segment ℝ d b := hseg hed₂ (by rw [← h]; exact hec₁)
-    exact Set.disjoint_left.mp (SimplicialComplex.disjoint_segment_segment ht hc ha hd hb hcd
+    exact Set.disjoint_left.mp (TetraClaws.disjoint_segment_segment ht hc ha hd hb hcd
       hbc.symm had hab) (left_mem_segment ℝ c a) h1
   have hsubU := hcut.clawBall_inter_clawBall hf₁ ht htabcd hab hac had hbc hbd hcd hea heb hec hed
   refine ⟨?_, ?_, ?_, ?_, ?_⟩

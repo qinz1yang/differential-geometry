@@ -13,14 +13,14 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [TopologicalSpace M] in
@@ -90,31 +90,31 @@ theorem curveShorteningLocalExistence_of_finrank_eq_one [I.Boundaryless]
     rfl
 
 noncomputable def euclideanLineWindow (a b : ℝ) (hab : a < b) :
-    SmoothMetricWindow (I := 𝓘(ℝ, ℝ)) (M := ℝ) (RealTimeInterval.univ 0) a b where
+    SmoothMetricWindow (I := 𝓘(ℝ, ℝ)) (M := ℝ) (Analysis.TimeInterval.RealTimeInterval.univ 0) a b where
   family := ⟨fun _ => euclideanMetric (E := ℝ)⟩
-  smooth := metricFamilySmoothOn_stationary (euclideanMetric (E := ℝ)) (RealTimeInterval.univ 0)
+  smooth := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary (euclideanMetric (E := ℝ)) (Analysis.TimeInterval.RealTimeInterval.univ 0)
   lt := hab
   regular := fun _ _ => trivial
 
 theorem exists_curveShorteningLocalExistence :
-    ∃ B : SmoothMetricWindow (I := 𝓘(ℝ, ℝ)) (M := ℝ) (RealTimeInterval.univ 0) 0 1,
+    ∃ B : SmoothMetricWindow (I := 𝓘(ℝ, ℝ)) (M := ℝ) (Analysis.TimeInterval.RealTimeInterval.univ 0) 0 1,
       curveShorteningLocalExistence (I := 𝓘(ℝ, ℝ)) (M := ℝ) B :=
   ⟨euclideanLineWindow 0 1 zero_lt_one,
     curveShorteningLocalExistence_of_finrank_eq_one (by simp) _⟩
 
 noncomputable def roundCircleWindow (a b : ℝ) (hab : a < b) :
     SmoothMetricWindow (I := 𝓡 1) (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)
-      (RealTimeInterval.univ 0) a b :=
+      (Analysis.TimeInterval.RealTimeInterval.univ 0) a b :=
   letI : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) := ⟨by simp⟩
   { family := ⟨fun _ => DifferentialGeometry.Geometry.roundMetric
         (E := EuclideanSpace ℝ (Fin 2)) (n := 1)⟩
-    smooth := metricFamilySmoothOn_stationary _ _
+    smooth := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary _ _
     lt := hab
     regular := fun _ _ => trivial }
 
 theorem exists_curveShorteningLocalExistence_compact :
     ∃ B : SmoothMetricWindow (I := 𝓡 1)
-        (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) (RealTimeInterval.univ 0) 0 1,
+        (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) (Analysis.TimeInterval.RealTimeInterval.univ 0) 0 1,
       curveShorteningLocalExistence (I := 𝓡 1)
         (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) B :=
   ⟨roundCircleWindow 0 1 zero_lt_one,
@@ -129,4 +129,4 @@ theorem CurveShorteningSmoothSolution.of_finrank_eq_one [I.Boundaryless]
     curveShorteningLocalExistence_of_finrank_eq_one hE B t₀ ht₀ c₀
   exact ⟨τ, hτ, hb, c, hsol.smooth, hinit, hsol.equation⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -16,10 +16,9 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -43,15 +42,15 @@ private theorem metricNabla2Ric_nabla20SRealizesAt
       (metricRicci g) (metricNablaRic g) x ((metricNabla2Ric g) x) := by
   constructor
   · intro x X slots
-    exact (totalNabla0S_realizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    exact (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       2 (metricCov g) (metricRicci g)
-      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 (metricCov g) (metricCov_smooth (I := I) g) (metricRicci g)))
       X x slots
   · intro X slots
-    exact (totalNabla0S_realizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    exact (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       3 (metricCov g) (metricNablaRic g)
-      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         3 (metricCov g) (metricCov_smooth (I := I) g) (metricNablaRic g)))
       X x slots
 
@@ -88,12 +87,12 @@ noncomputable def hessianScalar (g : SmoothRiemannianMetric I M) (x : M) :
   hessianSec (I := I) (metricCov g) (metricCov_smooth (I := I) g)
     (fun y => metricTracePair0SAt (I := I) g
       ((metricRicci (I := I) (M := M) g) y))
-    (trace02_smooth (I := I) (M := M) g (metricRicci (I := I) (M := M) g)) x
+    (MetricTrace.trace02_smooth (I := I) (M := M) g (metricRicci (I := I) (M := M) g)) x
 
 noncomputable def ricciSquare (g : SmoothRiemannianMetric I M) (x : M) :
     Tensor02At (I := I) (M := M) x :=
   metricTraceFirstTwo0STensor (I := I) g
-    ((Tensor0SSpace.product
+    ((TensorField.Tensor0SSpace.product
       (metricRicci (I := I) (M := M) g x)
       (metricRicci (I := I) (M := M) g x)).domDomCongr ricciSquarePerm)
 
@@ -101,7 +100,7 @@ noncomputable def rmRicciContraction (g : SmoothRiemannianMetric I M) (x : M) :
     Tensor02At (I := I) (M := M) x :=
   metricTraceFirstTwo0STensor (I := I) g
     (metricTraceFirstTwo0STensor (I := I) g
-      ((Tensor0SSpace.product
+      ((TensorField.Tensor0SSpace.product
         (metricRm04 (I := I) (M := M) g x)
         (metricRicci (I := I) (M := M) g x)).domDomCongr curvatureRicciPerm))
 
@@ -111,13 +110,13 @@ noncomputable def rmRicciContraction (g : SmoothRiemannianMetric I M) (x : M) :
       hessianSec (I := I) (metricCov g) (metricCov_smooth (I := I) g)
         (fun y => metricTracePair0SAt (I := I) g
           ((metricRicci (I := I) (M := M) g) y))
-        (trace02_smooth (I := I) (M := M) g (metricRicci (I := I) (M := M) g)) x := rfl
+        (MetricTrace.trace02_smooth (I := I) (M := M) g (metricRicci (I := I) (M := M) g)) x := rfl
 
 @[simp] theorem ricciSquare_apply_def
     (g : SmoothRiemannianMetric I M) (x : M) :
     ricciSquare (I := I) (M := M) g x =
       metricTraceFirstTwo0STensor (I := I) g
-        ((Tensor0SSpace.product
+        ((TensorField.Tensor0SSpace.product
           (metricRicci (I := I) (M := M) g x)
           (metricRicci (I := I) (M := M) g x)).domDomCongr ricciSquarePerm) := rfl
 
@@ -126,7 +125,7 @@ noncomputable def rmRicciContraction (g : SmoothRiemannianMetric I M) (x : M) :
     rmRicciContraction (I := I) (M := M) g x =
       metricTraceFirstTwo0STensor (I := I) g
         (metricTraceFirstTwo0STensor (I := I) g
-          ((Tensor0SSpace.product
+          ((TensorField.Tensor0SSpace.product
             (metricRm04 (I := I) (M := M) g x)
             (metricRicci (I := I) (M := M) g x)).domDomCongr curvatureRicciPerm)) := rfl
 
@@ -142,13 +141,13 @@ private theorem ricciSquare_apply_orthonormal
         (metricRicciAt (I := I) (M := M) g x) a b := by
   classical
   let delta : Idx → Idx → ℝ := identityInvMetric (Idx := Idx)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis delta :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   rw [ricciSquare_apply_def, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis delta hinv]
   unfold metricTrace0S2InBasis ricciQuadraticAt raisedSecondCompAt
   simp only [delta, identityInvMetric, diagonalInvMetric]
-  simp only [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply]
+  simp only [TensorField.Tensor0SSpace.domDomCongr_apply, TensorField.Tensor0SSpace.product_apply]
   have hleft (i j : Idx) :
       ((fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 (basis a) (basis b))
         (ricciSquarePerm q)) ∘ Fin.castAdd 2) =
@@ -202,22 +201,22 @@ private theorem metricTraceFirstTwo_divPPerm_apply_orthonormal
       g.inner x (basis i) (basis j) = if i = j then 1 else 0)
     (A B : TangentSpace I x) :
     metricTraceFirstTwo0STensor (I := I) g
-        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr covariantFourTracePerm)
+        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr MetricTrace.covariantFourTracePerm)
         (vec2 A B) =
       ∑ i : Idx,
         metricNabla2Ric (I := I) (M := M) g x
           (vec4 (basis i) A B (basis i)) := by
   classical
   let delta : Idx → Idx → ℝ := identityInvMetric (Idx := Idx)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis delta :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   rw [metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis delta hinv]
   unfold metricTrace0S2InBasis
-  simp only [Tensor0SSpace.domDomCongr_apply]
+  simp only [TensorField.Tensor0SSpace.domDomCongr_apply]
   have hinput (i j : Idx) :
       (fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 A B)
-        (covariantFourTracePerm q)) = vec4 (basis i) A B (basis j) := by
+        (MetricTrace.covariantFourTracePerm q)) = vec4 (basis i) A B (basis j) := by
     funext q
     fin_cases q <;> rfl
   simp only [hinput, delta, identityInvMetric, diagonalInvMetric]
@@ -236,7 +235,7 @@ private theorem hessianTrace_eq_half_hessianScalar
       (1 / 2 : ℝ) * hessianScalar (I := I) (M := M) g x (vec2 A B) := by
   classical
   let delta : Idx → Idx → ℝ := identityInvMetric (Idx := Idx)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis delta :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have h := levi_civita_nabla_contracted_bianchi (I := I) (M := M) g basis delta hinv A B
   simpa [delta, identityInvMetric, diagonalInvMetric, hessianScalar,
@@ -290,7 +289,7 @@ private theorem rmRicciContraction_apply_orthonormal
         (metricRicciAt (I := I) (M := M) g x) a b := by
   classical
   let delta : Idx → Idx → ℝ := identityInvMetric (Idx := Idx)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis delta :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hOutput : Rm04OutputSkewAt ((metricRm04 (I := I) (M := M) g) x) :=
     rm04OutputSkewAt_of_leviCivita_realizes (I := I) g
@@ -317,7 +316,7 @@ private theorem rmRicciContraction_apply_orthonormal
         ∑ i : Idx, ∑ j : Idx,
           delta i j *
             metricTraceFirstTwo0STensor (I := I) g
-              ((Tensor0SSpace.product
+              ((TensorField.Tensor0SSpace.product
                 (metricRm04 (I := I) (M := M) g x)
                 (metricRicci (I := I) (M := M) g x)).domDomCongr curvatureRicciPerm)
               (metricTraceInput (I := I) (basis i) (basis j) (vec2 (basis a) (basis b))) := by
@@ -342,7 +341,7 @@ private theorem rmRicciContraction_apply_orthonormal
         refine Finset.sum_congr rfl fun k _ => ?_
         refine Finset.sum_congr rfl fun l _ => ?_
         congr 1
-        rw [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply,
+        rw [TensorField.Tensor0SSpace.domDomCongr_apply, TensorField.Tensor0SSpace.product_apply,
           metricRicci_apply, hleft i j k l, hright i j k l]
     _ = ∑ i : Idx, ∑ k : Idx,
         ((metricRm04 (I := I) (M := M) g) x)
@@ -401,7 +400,7 @@ private theorem curvatureAction_sum_eq_ricciSquare_sub_rmRicci
         rmRicciContraction (I := I) (M := M) g x (vec2 (basis a) (basis b)) := by
   classical
   let delta : Idx → Idx → ℝ := identityInvMetric (Idx := Idx)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis delta :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hInv : ∀ i j : Idx, delta i j = delta j i := by
     intro i j
@@ -485,25 +484,25 @@ private theorem curvatureAction_sum_eq_ricciSquare_sub_rmRicci
 theorem metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvatureRicci
     (g : SmoothRiemannianMetric I M) (x : M) :
     metricTraceFirstTwo0STensor (I := I) g
-        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr covariantFourTracePerm) =
+        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr MetricTrace.covariantFourTracePerm) =
       (1 / 2 : ℝ) • hessianScalar (I := I) (M := M) g x +
         ricciSquare (I := I) (M := M) g x -
         rmRicciContraction (I := I) (M := M) g x := by
   classical
   obtain ⟨basis, horth⟩ :=
     exists_orthonormal_basis (I := I) (M := M) g x
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   let a : Fin (Module.finrank ℝ (TangentSpace I x)) := slots 0
   let b : Fin (Module.finrank ℝ (TangentSpace I x)) := slots 1
   have hslots : (fun i : Fin 2 => basis (slots i)) = vec2 (basis a) (basis b) := by
     funext i
     fin_cases i <;> rfl
-  simp only [component0S_apply, hslots]
+  simp only [TensorField.Coordinates.component0S_apply, hslots]
   rw [metricTraceFirstTwo_divPPerm_apply_orthonormal (I := I) g x basis horth
     (basis a) (basis b)]
-  simp only [add_apply, Tensor0SSpace.sub_apply,
-    Tensor0SSpace.smul_apply, smul_eq_mul]
+  simp only [add_apply, TensorField.Tensor0SSpace.sub_apply,
+    TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
   have hRicci := metricRicciIdentityAt (I := I) (M := M) g x
   have hstep (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       metricNabla2Ric (I := I) (M := M) g x

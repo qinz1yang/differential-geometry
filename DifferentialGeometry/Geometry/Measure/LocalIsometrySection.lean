@@ -27,7 +27,7 @@ noncomputable section
 
 open Set Function MeasureTheory
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -65,7 +65,7 @@ theorem exists_measurable_subset_bijOn_volume_eq_of_local_isometry
     have hcover : p '' (V : Set X) ⊆ ⋃ x, T x := by
       rintro y ⟨x, hx, rfl⟩
       exact mem_iUnion.mpr ⟨x, x, ⟨(hΦ x).1, hx⟩, rfl⟩
-    obtain ⟨q, hq⟩ := (isSigmaCompact_of_isOpen J (hp.isOpenMap _ V.isOpen)).isLindelof.indexed_countable_subcover
+    obtain ⟨q, hq⟩ := (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J (hp.isOpenMap _ V.isOpen)).isLindelof.indexed_countable_subcover
       T hTopen hcover
     let U (n : ℕ) : Set Y := T (q n)
     let B : ℕ → Set Y := disjointed U

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology Manifold
+open DifferentialGeometry Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold

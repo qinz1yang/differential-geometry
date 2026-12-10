@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -18,17 +17,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,8 +27,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_circleChart_with_tests_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -47,7 +38,7 @@ theorem exists_circleChart_with_tests_at_scale :
         (j : X) (r : ℝ) (hr : 0 < r) {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ →
       (∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -56,7 +47,7 @@ theorem exists_circleChart_with_tests_at_scale :
         (F : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
           (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ j
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β),
-      (∀ y ∈ ball j (β⁻¹ * r), SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
+      (∀ y ∈ ball j (β⁻¹ * r), Comparison.SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
       ∃ c : (letI := mX.rescale r⁻¹ (inv_pos.mpr hr); CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
         (letI := mX.rescale r⁻¹ (inv_pos.mpr hr);
           c.center = j ∧ (∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → ζc x = 1) ∧
@@ -100,14 +91,14 @@ theorem exists_circleChart_with_tests_at_scale :
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff r⁻¹ (inv_pos.mpr hr)).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-  have hsecR : ∀ y ∈ ball j β⁻¹, SectionalBoundedBelowAt gR y (-β ^ 2) := by
+  have hsecR : ∀ y ∈ ball j β⁻¹, Comparison.SectionalBoundedBelowAt gR y (-β ^ 2) := by
     intro y hy
     have hy' : r⁻¹ * @dist X mX.toDist y j < β⁻¹ := hy
     have hyr : y ∈ @ball X mX.toPseudoMetricSpace j (β⁻¹ * r) := by
       change @dist X mX.toDist y j < β⁻¹ * r
       rw [inv_mul_lt_iff₀ hr] at hy'
       linarith
-    rw [SectionalBoundedBelowAt.scaleMetric_iff]
+    rw [Comparison.SectionalBoundedBelowAt.scaleMetric_iff]
     simpa only [neg_mul] using hsec1 y hyr
   obtain ⟨ch, hcen, h8, hlipγ, hadapt, htests⟩ := hK2 E3 E3 𝓘(ℝ, E3) X gR hnR Y j a C c
     (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp hσ hβ f F hsecR

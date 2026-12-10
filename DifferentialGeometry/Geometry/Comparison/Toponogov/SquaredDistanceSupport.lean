@@ -160,11 +160,11 @@ open DifferentialGeometry
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Comparison.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -292,12 +292,12 @@ theorem exists_squaredDistanceLowerSupport_of_positive
     have hcurve : energy r₀ = curveEnergy (I := I) g (fun t : ℝ => D.variation 0 t) 0 L := by
       simp only [energy, E, sub_self]
     rw [hcurve, curveEnergy_slice_eq_integral_speedSq]
-    have hInt : (∫ t in (0 : ℝ)..L, speedSq (I := I) g D.variation 0 t) =
+    have hInt : (∫ t in (0 : ℝ)..L, Curve.speedSq (I := I) g D.variation 0 t) =
         ∫ _t in (0 : ℝ)..L, (1 : ℝ) := by
       apply intervalIntegral.integral_congr
       intro t ht
       rw [Set.uIcc_of_le hL.le] at ht
-      simpa only [speedSq] using D.centralUnitSpeed t ht
+      simpa only [Curve.speedSq] using D.centralUnitSpeed t ht
     rw [hInt, intervalIntegral.integral_const]
     ring
   have hslice_smooth : ∀ σ : ℝ, ContMDiffOn 𝓘(ℝ, ℝ) I 1
@@ -314,7 +314,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
     have hc0 : (fun t : ℝ => D.variation (r - r₀) t) 0 = p := by
       change D.variation (r - r₀) 0 = p
       rw [D.fixedInitial (r - r₀), D.central 0, D.agrees 0 ⟨le_rfl, hL.le⟩, hγ0]
-    have hbound := riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g
+    have hbound := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g
       (γ := fun t : ℝ => D.variation (r - r₀) t) hL.le (hslice_smooth (r - r₀))
       (integrableOn_inner_mfderiv_self_of_contMDiffOn (I := I) g (hslice_smooth (r - r₀)))
     have hbound' : (riemannianEDistOf (I := I) g p (β r)).toReal ^ 2 ≤

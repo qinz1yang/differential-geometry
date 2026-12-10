@@ -118,12 +118,11 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped _root_.Manifold ContDiff
 
 theorem subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
     (x₀ : M) (hpd : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (he : Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
@@ -140,7 +139,7 @@ theorem subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology
     hsurj (localIntegralHomologyEquivInt (M := M) x₀)).mpr he
 
 theorem nonempty_integralHomology_linearEquiv_int_of_punctured_subsingleton
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     (x₀ : M) (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3))
     (hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3)) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) := by
@@ -154,7 +153,7 @@ theorem nonempty_integralHomology_linearEquiv_int_of_punctured_subsingleton
     hsurj (localIntegralHomologyEquivInt (M := M) x₀)).mp h₃
 
 theorem nonempty_integralHomology_linearEquiv_int_of_noncompactThreeManifoldTopHomologyVanishing
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
     [ConnectedSpace M] [T2Space M] (x₀ : M)
     (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u})
     (hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3)) :
@@ -164,9 +163,9 @@ theorem nonempty_integralHomology_linearEquiv_int_of_noncompactThreeManifoldTopH
       hv x₀) hsurj
 
 theorem exists_unique_fundamentalClass_of_noncompactPoincareDuality_of_infiniteCyclicTopHomology
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] [SimplyConnectedSpace M]
-    (o : TangentOrientationSection M) (x₀ : M) (htransport : ThreeManifold.localClassTransport o)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x₀ : M) (htransport : ThreeManifold.localClassTransport o)
     (hpd : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (he : Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,

@@ -48,7 +48,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +55,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -92,13 +91,13 @@ theorem gafStageDomain5_subset_plateau (P : LocalChartAtlas X g hmetric ρ hρ �
 
 theorem gafStageQ_zero_starProjection (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y := by
   classical
   rw [gafStageQ_starProjection]
   refine PiLp.ext fun t => ?_
   have ht : t ∈ gafStageTags P.toLocalChartFamily P.zero 0 := Finset.mem_univ t
-  simp only [blockRestrict_apply, ht, ↓reduceIte]
+  simp only [DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ht, ↓reduceIte]
 
 namespace StageChain
 
@@ -108,16 +107,16 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
 
 def circlePatch (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 0).zeroSet (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1
 
 def edgePatch (C : StageChain P Kj Ξ Γ S eg c cw) (j : P.edge.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 1).zeroSet (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily
     P.zero j)) (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
 
 def slimPatch (C : StageChain P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 2).zeroSet (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily
     P.zero j)) (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
 

@@ -53,30 +53,30 @@ private theorem cylinderDilation_apply {sigma : ℝ} (hsigma : 0 < sigma)
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     cylinderDilation hsigma x = (x.1, Real.sqrt sigma * x.2) := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 private theorem cylinderDilation_pullbackMetric {sigma : ℝ} (hsigma : 0 < sigma) :
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundThreeCylinderShrinkerMetric)
       (cylinderDilation hsigma) =
     (scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundTwoSphereShrinkerMetric).prod
       (euclideanMetric (E := ℝ)) := by
   let T := (LinearEquiv.smulOfNeZero ℝ ℝ (Real.sqrt sigma)
     (Real.sqrt_pos.mpr hsigma).ne').toContinuousLinearEquiv
-  have hline : Diffeomorph.pullbackMetricCross (euclideanMetric (E := ℝ)) T.toDiffeomorph =
+  have hline : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := ℝ)) T.toDiffeomorph =
       scaleMetric sigma hsigma (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, ContinuousLinearEquiv.coe_toDiffeomorph,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, ContinuousLinearEquiv.coe_toDiffeomorph,
       T.mfderiv_eq, scaleMetric_inner, euclideanMetric_inner, euclideanMetric_inner]
     change inner ℝ (Real.sqrt sigma • v) (Real.sqrt sigma • w) = sigma * inner ℝ v w
     rw [real_inner_smul_left, real_inner_smul_right]
     rw [← mul_assoc, ← sq, Real.sq_sqrt hsigma.le]
-  rw [Diffeomorph.pullbackMetricCross_scaleMetric,
+  rw [DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric,
     roundThreeCylinderShrinkerMetric, cylinderDilation,
-    Diffeomorph.pullbackMetricCross_prodCongr,
-    Diffeomorph.pullbackMetricCross_refl, hline]
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prodCongr,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl, hline]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   simp only [scaleMetric_inner, SmoothRiemannianMetric.prod_inner]
@@ -124,14 +124,14 @@ private theorem localPullMetric_comp_diffeomorph
     (g : SmoothRiemannianMetric I M) (cover : N → M)
     (hc : IsLocalDiffeomorph J I ∞ cover) (d : N ≃ₘ⟮J, J⟯ N) :
     localPullMetric g (cover ∘ d) (isLocalDiffeomorph_comp hc d.isLocalDiffeomorph) =
-      Diffeomorph.pullbackMetricCross (localPullMetric g cover hc) d := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (localPullMetric g cover hc) d := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hchain : mfderiv J I (cover ∘ d) x =
       (mfderiv J I cover (d x)).comp (mfderiv J J d x) :=
     mfderiv_comp x (hc.contMDiff.mdifferentiableAt (by simp))
       (d.contMDiff.mdifferentiableAt (by simp))
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     localPullMetric_inner, hchain]
   rfl
 
@@ -162,7 +162,7 @@ theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
   exact hcomp.trans ((congrArg
     (fun gCylinder : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ))
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) =>
-      Diffeomorph.pullbackMetricCross gCylinder (cylinderDilation hsigma)) hscale).trans
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gCylinder (cylinderDilation hsigma)) hscale).trans
     ((cylinderDilation_pullbackMetric hsigma).trans (congrArg
       (fun gSphere : SmoothRiemannianMetric (𝓡 2)
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) =>

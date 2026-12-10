@@ -67,19 +67,19 @@ theorem exists_map_on_equal_space_of_target_subset
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_skeletal_map_on_original_source
-    (K L P J : SimplicialComplex ℝ E) (href : simplicialRefines P K)
+    (K L P J : SimplicialComplex ℝ E) (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K)
     (hspace : P.space = K.space) (hJspace : J.space = L.space)
     (g : C(K.space, M)) (f : C(P.space, M))
     (X U : Set M) (H G : M ≃ₜ M) (C : Set E) (V : Finset E) (q : ℕ) {ε : ℝ}
     (hfix : ∀ x : P.space, x.val ∈ J.space → f x = g (Homeomorph.setCongr hspace x))
     (hnear : ∀ x : P.space, dist (f x) (g (Homeomorph.setCongr hspace x)) < ε)
     (hcover : X ∪ f '' (Subtype.val ⁻¹'
-      (C ∪ (convexHull ℝ (V : Set E) ∩ (skeleton P q).space))) ⊆ G '' (H '' U)) :
+      (C ∪ (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton P q).space))) ⊆ G '' (H '' U)) :
     ∃ g' : C(K.space, M),
       (∀ x : K.space, x.val ∈ L.space → g' x = g x) ∧
       (∀ x, dist (g' x) (g x) < ε) ∧
       X ∪ g' '' (Subtype.val ⁻¹'
-        (C ∪ (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) ⊆ G '' (H '' U) ∧
+        (C ∪ (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' (H '' U) ∧
       (∀ x : P.space, g' (Homeomorph.setCongr hspace x) = f x) := by
   classical
   apply exists_map_on_equal_space_of_target_subset K L P J hspace hJspace g f

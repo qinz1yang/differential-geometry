@@ -19,9 +19,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
  sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -30,7 +30,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation 
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {SD : σ.SplitData h}
@@ -97,14 +97,14 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
       ((S.G.symm.continuous.comp_continuousOn torusPD.toOpenPartialHomeomorph.continuousOn).mono
         (t := {q : ℂ × Circle | ‖q.1‖ < 3}) fun q (hq : ‖q.1‖ < 3) =>
         show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
         S.solMap_eq_fakeMap_of_mem hq'.1 hq'.2
     · rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [(S.V_shell hV).2]
   · rcases lt_trichotomy (sgnR t * σ.sideLevel h t q) 2 with hlt | heq | hgt
-    · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
+    · refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
         (by linarith) ?_)
       · exact eventuallyEq_of_mem ((σ.isOpen_fakeSet h t).mem_nhds ⟨h3, hlt⟩) fun q' hq' =>
           S.solMap_of_fake hq'.1 hq'.2.le
@@ -121,14 +121,14 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
       have hlev : 1 < |σ.sideLevel h t q| := by
         rw [← SplitCharts.abs_sgnR_mul t]
         exact lt_of_lt_of_le (by linarith) (le_abs_self _)
-      refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (isLocalDiffeomorphAt_coreMap_liftMap (hlin := hlin) (K := K) hqd hlev)
       exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hgt⟩) fun q' hq' =>
         S.solMap_of_real (hq'.2 : sgnR t * σ.sideLevel h t q' ∈ Ioi 2)
 
 theorem solMap_collar {q : ℂ × Circle} (h1 : 5 / 2 ≤ ‖q.1‖) (h3 : ‖q.1‖ ≤ 3) :
     S.solMap q = coreMap K (σ.hostMap SD (planarCollarFormula 3 (sidePort (σ.hostSide h) t)
-      (((q.2⁻¹ : Circle) : ℂ), collarDepth ‖q.1‖), σ.liftFib h SD hlin q)) := by
+      (((q.2⁻¹ : Circle) : ℂ), MoveSplitCappedSideModelFamily.collarDepth ‖q.1‖), σ.liftFib h SD hlin q)) := by
   have hlev := σ.three_lt_sideLevel_of_ge h t h1 h3
   rw [S.solMap_of_real (by linarith), SplitCharts.liftMap_of_gt _ t (by linarith)]
   unfold SplitCharts.liftH
@@ -141,7 +141,7 @@ end
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 section Cross
 
@@ -365,4 +365,4 @@ theorem solMap_cross (S : σ.SideCap h SD hlin K false) (S' : σ.SideCap h SD hl
 
 end
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

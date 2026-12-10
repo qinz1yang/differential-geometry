@@ -8,14 +8,14 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap
 
 universe u
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Basic
 variable {M : Type u} [TopologicalSpace M]

@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ} {B E J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -40,4 +40,4 @@ theorem continuous_section_of_compatibleOrientation (Z : VectorBundleCore ℝ B 
   exact (e.left_inv (show (⟨y, o y⟩ : (orientationCore Z hdim).TotalSpace) ∈ e.source from
     hU hy)).symm
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

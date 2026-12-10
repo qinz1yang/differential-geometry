@@ -27,14 +27,14 @@ theorem ae_differentiableAt_slices_of_locallyLipschitzOn
     (hW : IsOpen W) (haa : a < a') (hcc : c' < c)
     (hlip : LocallyLipschitzOn (Icc a c ×ˢ W) f) :
     ∀ᵐ z ∂(volume.restrict (Ioc a' c')).prod
-        ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).restrict W),
+        ((DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).restrict W),
       DifferentiableAt ℝ (fun t : ℝ => f (t, z.2)) z.1 ∧
       DifferentiableAt ℝ (fun y : E => f (z.1, y)) z.2 := by
   have hopen : LocallyLipschitzOn (Ioo a c ×ˢ W) f :=
     hlip.mono fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩
   have hdiff := hopen.ae_differentiableAt_of_isOpen
     (μ := (volume : Measure ℝ).prod
-      (DifferentialGeometry.Integral.Measure.modelHaar (E := E)))
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)))
     (isOpen_Ioo.prod hW)
   rw [Measure.prod_restrict]
   filter_upwards [ae_restrict_of_ae hdiff,

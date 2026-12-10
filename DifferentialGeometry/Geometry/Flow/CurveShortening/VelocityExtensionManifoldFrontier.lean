@@ -11,9 +11,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 section Manifold
 
@@ -46,15 +46,15 @@ variable {a b : ℝ}
 def LoopFamilyGlobalSmoothExtension (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E) : Prop :=
   ∃ γ' : ℝ → ContinuousFreeLoop E,
     (∀ t ∈ Icc a b, γ' t = γ t) ∧
-    ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ' q.1 (q.2 : Surgery.Topology.Circle)) ∧
-    (∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ' t z)) ∧
+    ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ' q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∧
+    (∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ' t z)) ∧
     ∀ q, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ') q)
 
 omit [FiniteDimensional ℝ E] in
 theorem loopFamilyGlobalSmoothExtension_of_globalSmooth
     {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
-    (hemb : ∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (hi : ∀ q, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) q)) :
     LoopFamilyGlobalSmoothExtension a b γ :=
   ⟨γ, fun _ _ => rfl, hγ, hemb, hi⟩
@@ -114,4 +114,4 @@ theorem loopFamilyVelocityExtension_modelSpace_of_globalSmoothExtension
 
 end ModelSpace
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

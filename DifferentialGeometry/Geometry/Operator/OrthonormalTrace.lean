@@ -7,8 +7,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
 

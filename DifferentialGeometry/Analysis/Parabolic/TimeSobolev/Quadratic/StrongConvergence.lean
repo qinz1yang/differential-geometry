@@ -89,11 +89,11 @@ theorem timeQuad_weak_euler
     (P : timeH1 X T → ℝ) (u : timeH1 X T) (F : timeL2 X T)
     (hP : HasFDerivAt P
       ((innerSL ℝ F).comp (timeH1.toTimeL2 X T)) u)
-    (hmin : IsLocalMinOn (timeQuadPot A hA C hC P) (sameTimeEnds u) u)
+    (hmin : IsLocalMinOn (timeQuadPot A hA C hC P) (Calculus.Variation.EulerLagrange.sameTimeEnds u) u)
     (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0) :
     2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
       inner ℝ F v.toFunL2 = 0 := by
-  exact DifferentialGeometry.Analysis.Calculus.Variations.weak_eulerLagrange_of_isLocalMin
+  exact DifferentialGeometry.Analysis.Calculus.Variation.weak_eulerLagrange_of_isLocalMin
     hT A hA C hC hself P u F hP hmin v hv0 hvT
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

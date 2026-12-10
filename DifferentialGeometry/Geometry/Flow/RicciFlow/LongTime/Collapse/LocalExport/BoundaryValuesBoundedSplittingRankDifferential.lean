@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueDifferentialEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 set_option autoImplicit false
@@ -13,23 +15,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem boundary_values_differential
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
@@ -84,8 +83,8 @@ theorem boundary_values_differential
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
           ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ ρ ∧
           (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
-          (∀ p, firstVolumeScale (g n) p w / 2 < ρ p ∧
-            ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+          (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 < ρ p ∧
+            ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
           (∀ r : ℝ, 0 < r →
@@ -104,7 +103,7 @@ theorem boundary_values_differential
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApproximation.KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -163,15 +162,15 @@ theorem boundary_values_differential
             (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
-          letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifold (W n)
+          letI := DifferentialGeometry.Geometry.Boundary.interiorCharted (W n)
+          haveI := DifferentialGeometry.Geometry.Boundary.interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧
             {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x} ⊆ O ∧
-            (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) ∧
+            (∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) ∧
             (∀ (x : (W n).pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-              (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+              (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
             ∃ F : LocalChartFamilyWithRankBoundOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
@@ -182,9 +181,9 @@ theorem boundary_values_differential
                 {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x},
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
-                scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
+                SplittingRankStrata.scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
-                  @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
+                  @SplittingRankStrata.scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
@@ -222,7 +221,7 @@ theorem boundary_values_differential
               letI := F.instMetricC
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
-                SectionalBoundedBelowAt (g n) y
+                Comparison.SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
@@ -419,7 +418,7 @@ theorem boundary_values_differential
   clear v2 v4 v5 v7
   let instM_BCG8 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
   have heq : ∀ x : (W n).pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-      ĝ.inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x := fun x hx =>
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x := fun x hx =>
     v6.2.2.1 x (v6.2.1 hx)
   have hU₁ : ∀ x ∈ {x : (W n).pieceInterior ⊤ |
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
@@ -454,4 +453,4 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 end ClauseConsumers
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

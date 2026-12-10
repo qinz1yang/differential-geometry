@@ -14,7 +14,7 @@ open Set
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-namespace PrefixCompatible
+
 
 theorem eq_of_le_of_le {α : Type*} {E : ℕ → ℝ} (hE : ∀ n, E n < E (n + 1))
     {L : ℕ → ℝ → α} (hpast : ∀ n t, t ≤ E n → L (n + 1) t = L n t)
@@ -25,7 +25,7 @@ theorem eq_of_le_of_le {α : Type*} {E : ℕ → ℝ} (hE : ∀ n, E n < E (n + 
   | succ k hmk ih =>
     exact (hpast k t (ht.trans (hmono hmk))).trans ih
 
-end PrefixCompatible
+
 
 theorem antitoneOn_diagonal
     {p : ℕ → ℝ → ℝ}

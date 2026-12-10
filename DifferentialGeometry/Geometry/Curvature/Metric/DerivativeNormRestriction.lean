@@ -10,8 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -46,14 +46,14 @@ theorem curvatureDerivativeNorm_restrictOpen
   have hRm : metricRm04 (g.restrictOpen U) = restrictOpen0S 4 (V := U) (metricRm04 g) := by
     apply DFunLike.ext
     intro y
-    apply tensor0SSpace_ext (I := I) 4 y
+    apply TensorField.tensor0SSpace_ext (I := I) 4 y
     intro slots
     change metricRm04 (g.restrictOpen U) y slots = metricRm04 g (y : M) slots
     simpa only [mfderiv_subtype_val_apply] using metricRm04_restrictOpen_eval g U y slots
   simp only [curvatureDerivativeNorm, tensor0SFiberNorm,
     iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov]
-  rw [hRm, Geometry.Tensor.iter_cov_restrict_open]
-  exact congrArg Real.sqrt (normSq0S_restrictOpen_apply g U (4 + k) x _)
+  rw [hRm, DifferentialGeometry.Geometry.Metric.Tensor.iter_cov_restrict_open]
+  exact congrArg Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply g U (4 + k) x _)
 
 theorem curvatureDerivativeNorm_of_isometricOnOpen [SigmaCompactSpace M]
     (g₁ : SmoothRiemannianMetric I M)
@@ -64,7 +64,7 @@ theorem curvatureDerivativeNorm_of_isometricOnOpen [SigmaCompactSpace M]
     (k : ℕ) {x : M} (hx : x ∈ S) :
     curvatureDerivativeNorm g₁ k x = curvatureDerivativeNorm h₁ k (Φ x) := by
   have : SigmaCompactSpace S := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I S.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I S.isOpen)
   have hf : IsLocalDiffeomorph I J ∞ (fun y : S => Φ y.val) :=
     isLocalDiffeomorph_restrict_open S (fun y => Φ.isLocalDiffeomorphAt I J ∞ (hSs y.2))
   have hinj : Function.Injective (fun y : S => Φ y.val) := fun a b hab =>

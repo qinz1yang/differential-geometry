@@ -14,13 +14,12 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Horosp
 noncomputable section
 
 open Set Filter MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryMeasure
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure
 
-open HyperbolicBoundary BoundaryTopology MobiusBoundary Horospherical
-open EuclideanBoundary GeodesicFlow LorentzGenerators
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open GeodesicFlow DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 variable {n m : ℕ}
 
@@ -67,7 +66,7 @@ theorem orbit_away_infty_ne_zero (ξ : BoundaryH (m + 1)) :
   apply IsOpen.measure_ne_zero
   · exact isClosed_singleton.isOpen_compl.preimage
       (continuous_id.smul continuous_const)
-  · obtain ⟨a, ha⟩ := CuspCharts.exists_normalizing_element ξ
+  · obtain ⟨a, ha⟩ := Cusps.exists_normalizing_element ξ
     refine ⟨inversion * a, ?_⟩
     change (inversion * a) • ξ ≠ ptInfty
     change a • ξ = ptInfty at ha
@@ -303,4 +302,4 @@ theorem haar_endpointPair_null_iff {U : Set (BoundaryH (m + 1) × BoundaryH (m +
     (measurableSet_eq_fun (measurable_measure_prodMk_left (ν := boundaryMeasure m) hU)
       (measurable_const (a := (0 : ENNReal))))).trans (measure_prod_null hU).symm)
 
-end DifferentialGeometry.BoundaryMeasure
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure

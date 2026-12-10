@@ -10,7 +10,6 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -23,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 theorem bilinForm_trace_sq_le_card_mul_frobenius_sq
     {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -71,15 +69,15 @@ omit [NeZero (Module.finrank ℝ E)] in
     frobeniusSqFun (I := I) (M := M) B x =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (B x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j))^2 := rfl
+          (B x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j))^2 := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma traceFun_def (B : pointwiseBilin (M := M) I) (x : M) :
     traceFun (I := I) (M := M) B x =
       ∑ i : Fin (Module.finrank ℝ E),
-        B x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) := rfl
+        B x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma frobeniusSqFun_nonneg (B : pointwiseBilin (M := M) I) (x : M) :
@@ -95,7 +93,7 @@ theorem traceFun_sq_le_dim_mul_frobeniusSqFun
       (Module.finrank ℝ E : ℝ) * frobeniusSqFun (I := I) (M := M) B x := by
   have h := bilinForm_trace_sq_le_dim_mul_frobenius_sq
     (V := TangentSpace I x) (B := B x)
-      (b := DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
+      (b := DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x)
   simp only [traceFun_def, frobeniusSqFun_def]
   exact h
 
@@ -114,8 +112,8 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma chartIteratedPartialDeriv_def
     (α : M) (f : M → ℝ) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartIteratedPartialDeriv (I := I) α f i j y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) y := rfl
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) y := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartHessianTensor_def
@@ -124,8 +122,8 @@ omit [NeZero (Module.finrank ℝ E)] in
     chartHessianTensor (I := I) g α f i j x =
       chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x) -
         ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k (extChartAt I α x) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := rfl
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartIteratedPartialDeriv_symm_of_contDiff
@@ -135,7 +133,7 @@ lemma chartIteratedPartialDeriv_symm_of_contDiff
     chartIteratedPartialDeriv (I := I) α f i j y =
       chartIteratedPartialDeriv (I := I) α f j i y := by
   classical
-  unfold chartIteratedPartialDeriv DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold chartIteratedPartialDeriv DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   have hsmooth_target : ContDiffOn ℝ ∞ (scalarOnE (I := I) α f)
       (extChartAt I α).target :=
     scalarOnE_contDiffOn (I := I) α hf
@@ -160,15 +158,15 @@ lemma chartIteratedPartialDeriv_symm_of_contDiff
     exact hcontDiff_at_fderiv.differentiableAt (by simp)
   have hkey : ∀ a b : Fin (Module.finrank ℝ E),
       fderiv ℝ
-          (fun z => fderiv ℝ (scalarOnE (I := I) α f) z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) b))
-          y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) =
+          (fun z => fderiv ℝ (scalarOnE (I := I) α f) z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) b))
+          y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a) =
         (fderiv ℝ (fderiv ℝ (scalarOnE (I := I) α f)) y
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) b) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) b) := by
     intro a b
     set L : (E →L[ℝ] ℝ) →L[ℝ] ℝ :=
-      ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) b)
+      ContinuousLinearMap.apply ℝ ℝ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) b)
     have hcomp_eq : (fun z : E =>
-          fderiv ℝ (scalarOnE (I := I) α f) z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) b)) =
+          fderiv ℝ (scalarOnE (I := I) α f) z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) b)) =
         L ∘ (fderiv ℝ (scalarOnE (I := I) α f)) := by
       funext z; rfl
     rw [hcomp_eq, fderiv_comp y L.differentiableAt hg_diff]
@@ -191,7 +189,7 @@ theorem chartHessianTensor_symm
   congr 1
   refine Finset.sum_congr rfl ?_
   intro k _
-  rw [chartChristoffel_symm (I := I) g α i j k]
+  rw [Connection.ChartBridge.chartChristoffel_symm (I := I) g α i j k]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartHessianTensor_symm_of_boundaryless [I.Boundaryless]
@@ -216,8 +214,8 @@ lemma hessFun_apply (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
     hessFun (I := I) g f x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) i *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) j *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) i *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) j *
             chartHessianTensor (I := I) g x f i j x := by
   rfl
 
@@ -227,8 +225,8 @@ theorem hessFun_smul (g : SmoothRiemannianMetric I M) (c : ℝ) (f : M → ℝ) 
     hessFun (I := I) g (c • f) = c • hessFun (I := I) g f := by
   classical
   have hpartial (i : Fin (Module.finrank ℝ E)) (u : E → ℝ) (y : E) :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (c • u) y = c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (c • u) y = c * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i u y := by
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := u) c) y]
     rfl
   have hchart (x : M) (i j : Fin (Module.finrank ℝ E)) :
@@ -239,8 +237,8 @@ theorem hessFun_smul (g : SmoothRiemannianMetric I M) (c : ℝ) (f : M → ℝ) 
     have hscalar : scalarOnE (I := I) x (c • f) =
         c • scalarOnE (I := I) x f := rfl
     rw [hscalar]
-    have hj : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (c • scalarOnE (I := I) x f) =
-        c • DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) := by
+    have hj : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (c • scalarOnE (I := I) x f) =
+        c • DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) x f) := by
       funext y
       exact hpartial j _ y
     rw [hj, hpartial]
@@ -306,18 +304,18 @@ lemma hessFun_basis_apply
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     hessFun (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
       chartHessianTensor (I := I) g x f i j x := by
   classical
   rw [hessFun_apply]
   conv_lhs => rw [show
       (∑ i' : Fin (Module.finrank ℝ E),
         ∑ j' : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) i' *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)) j' *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)) i' *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)) j' *
             chartHessianTensor (I := I) g x f i' j' x) =
       (∑ i' : Fin (Module.finrank ℝ E),
         ∑ j' : Fin (Module.finrank ℝ E),

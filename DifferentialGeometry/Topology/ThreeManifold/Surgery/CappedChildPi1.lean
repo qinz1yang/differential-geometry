@@ -23,7 +23,7 @@ noncomputable section
 
 open scoped ContinuousMap
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 namespace Topology
 
@@ -31,15 +31,15 @@ universe u v
 
 end Topology
 
-end DifferentialGeometry
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 def cappedChildHomotopyEquivalentCore (c : ConnectedComponents Q.Carrier) : Prop :=
   Nonempty (E.ChildCore c ≃ₕ Q.Carrier)
@@ -51,6 +51,6 @@ theorem childCore_simplyConnected_of_cappedChildHomotopyEquivalentCore
     SimplyConnectedSpace (E.ChildCore c) :=
   ContinuousMap.HomotopyEquiv.simplyConnectedSpace hcap.some
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
@@ -123,4 +123,4 @@ theorem model_height_lt_of_weak_edge {T : Set ℝ} {o : T}
     (lt_min hweakb hweaks) (by linarith only [hΔ, he]) (by linarith only [hΔ, he])
     (by linarith only [he]) (by linarith only [herr, he, hb, hs]) hz
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

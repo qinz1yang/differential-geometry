@@ -21,7 +21,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -74,4 +74,4 @@ theorem inner_mfderiv_radial_of_gradient_coordinate
   rw [hradial k hk t ht a]
   simp only [map_smul, smul_apply, smul_eq_mul, hpair]
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Coordinates

@@ -25,8 +25,8 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [PseudoMetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem local_chart_energy_le_of_memW01p_sub
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -264,8 +264,8 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [PseudoMetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -392,8 +392,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart_of_component_limit
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -443,7 +443,7 @@ theorem exists_local_chart_minimality_in_centered_chart_of_component_limit
   let eC : EMetricSpace C := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) C
   let : EMetricSpace C := eC
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   have hdist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=
     Metric.edistOf_restrictOpen_connCompOpen g (γ 0) x y

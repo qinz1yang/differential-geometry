@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Realization.Simpli
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
 
 
 open Set _root_.Topology _root_.Geometry
@@ -251,4 +251,4 @@ def simplicialPushoutHomeomorph (P : PreAbstractSimplicialComplex (ι ⊕ α))
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

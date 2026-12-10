@@ -58,14 +58,14 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def SeifertData.fillingOrder (d : SeifertData) (m : Fin d.fillingCount) : ℕ :=
+def Data.SeifertData.fillingOrder (d : SeifertData) (m : Fin d.fillingCount) : ℕ :=
   (d.fillingSlope m).1.natAbs
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
 variable (C : SeifertBlockCharts W d)
 
@@ -120,7 +120,7 @@ theorem isLocalDiffeomorphAt_tubeMap {m : Fin d.fillingCount} {y : ℂ × Circle
     isOpen_lt (continuous_norm.comp continuous_fst) continuous_const
   have hclamp : IsLocalDiffeomorphAt PlaneCircleModel W.model ∞
       (fun y => C.tube m (C.tubeClamp y)) y := by
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       ((C.tube m).isLocalDiffeomorphAt PlaneCircleModel W.model ∞ hsrc)
     filter_upwards [hopen.mem_nhds hy] with z hz
     rw [tubeClamp, ite_eq_left hz]
@@ -171,12 +171,12 @@ variable {m : Fin d.fillingCount} (hk : d.k = 3) (hj : (C.port (.inr m)).val ≠
 
 include hp in
 theorem fillingOrder_pos : 0 < d.fillingOrder m := by
-  unfold SeifertData.fillingOrder
+  unfold Seifert.Data.SeifertData.fillingOrder
   omega
 
 include hp in
 theorem fillingSlope_eq_fillingOrder : (d.fillingSlope m).1 = (d.fillingOrder m : ℤ) := by
-  unfold SeifertData.fillingOrder
+  unfold Seifert.Data.SeifertData.fillingOrder
   omega
 
 include hk hj in
@@ -213,7 +213,7 @@ theorem seamModel_eq_seamDir :
   have hrad : planarRadius (C.port (.inr m)) = 1 / 2 := by simp [planarRadius, hj]
   apply Prod.ext
   · simp only [seamModel, linearTorusMap, h00, h01, hrad, hj, ite_false, seamDir, seamFwd,
-      tubeCentre, SeifertData.fillingOrder]
+      tubeCentre, Seifert.Data.SeifertData.fillingOrder]
     rw [← Circle.coe_inv_eq_conj]
     simp only [mul_inv, ← zpow_neg, neg_neg]
     push_cast
@@ -438,7 +438,7 @@ theorem isLocalDiffeomorphAt_puncturedChart {y : ℂ × Circle} (hy : y ∈ C.pu
       (p := (d.fillingSlope m).1) (q := (d.fillingSlope m).2) (a := C.a m) (b := C.b m)
       (fillingOrder_pos (hp m)).ne' (C.bezout m) hne
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m) (C.norm_seamInv_lt_of_collar (hp m) hm)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds ⟨hm, hne⟩] with z hz
     exact C.puncturedChart_of_collar hk hj hp hz.1
 
@@ -546,6 +546,6 @@ theorem exists_puncturedChart_eq (x : W.pieceInterior ⊤) :
 
 end Punctured
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

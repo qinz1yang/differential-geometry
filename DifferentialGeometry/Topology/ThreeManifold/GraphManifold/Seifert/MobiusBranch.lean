@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem elementarizeOnSubCollar : ElementarizeOnSubCollar.{u} :=
   elementarizeOnSubCollar_of_mobiusPiece exists_syncedMobiusPiece
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

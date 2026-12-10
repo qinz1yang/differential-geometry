@@ -11,7 +11,8 @@ open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -22,19 +23,19 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 theorem exists_scale_threshold_neck_family_in_horns
     (hε : ε ≤ 1 / 8646) {δ : ℝ} (hεδ : ε ≤ δ) (hδ1 : δ < 1)
     (hfit : δ⁻¹ + 1 < ε⁻¹) (r : ∀ c, P.hornIndex c → ℝ) :
-    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : Sphere 2,
+    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ∃ (t δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-        (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+        (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
         (hδ : ∀ c e, δ₀ c e ≤ δ),
         ∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y, t c e) ∧
           (N c e).scale = Q ∧ δ₀ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e ∧
-          (∀ q : neckBuffer δ,
+          (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
             Q / 2 ≤ metricScalarAt D.terminal.metric (((N c e).monoDelta (hδ c e) hδ1).chart q)) ∧
-          ∃ Θ : neckBuffer δ → positiveHornDomain,
-            IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ ∧
-            (∀ q : neckBuffer δ,
+          ∃ Θ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → positiveHornDomain,
+            IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ Θ ∧
+            (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
               P.horn c e (Θ q).val = ((N c e).monoDelta (hδ c e) hδ1).chart q) ∧
-            (∀ q : neckBuffer δ, r c e < (Θ q).val.2) ∧
+            (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, r c e < (Θ q).val.2) ∧
             ∃ K : Set D.slab.terminalRegularOpen, IsCompact K ∧
               range ((N c e).monoDelta (hδ c e) hδ1).chart ⊆ K ∧
               K ⊆ P.horn c e '' (univ ×ˢ Ioi (r c e)) := by
@@ -82,12 +83,12 @@ theorem exists_scale_threshold_neck_family_in_horns
   refine ⟨ht, hcenter, hscale, hδε, hk, ?_,
     hC c e (N c e) hk2 (hδε.trans hε) hcenter' hCQ (hδ c e) hδ1 hfit₀⟩
   intro q
-  apply hscalar (Opens.inclusion (neckBuffer_le_of_le (N c e).delta_pos (hδ c e)) q)
+  apply hscalar (Opens.inclusion (DifferentialGeometry.Geometry.Neck.neckBuffer_le_of_le (N c e).delta_pos (hδ c e)) q)
   exact ⟨by change -(δ₀ c e)⁻¹ ≤ q.val.2; linarith [q.property.1],
     by change q.val.2 ≤ (δ₀ c e)⁻¹; linarith [q.property.2]⟩
 
 private theorem closure_chart_subset_horn
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k)
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     {r : ℝ} (hr : 0 ≤ r) (K : Set D.slab.terminalRegularOpen)
     (hK : IsCompact K) (hchart : range N.chart ⊆ K)
@@ -101,7 +102,7 @@ private theorem closure_chart_subset_horn
   exact ⟨⟨q,hr.trans hq.2.le⟩,rfl⟩
 
 private theorem scalar_lower_on_closure_chart
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k) (B : ℝ)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k) (B : ℝ)
     (hlower : ∀ q, B ≤ metricScalarAt D.terminal.metric (N.chart q)) :
     ∀ x ∈ closure (range N.chart), B ≤ metricScalarAt D.terminal.metric x := by
   intro x hx
@@ -113,9 +114,9 @@ private theorem scalar_lower_on_closure_chart
 theorem exists_scale_threshold_disjoint_neck_family_in_horns
     (hε : ε ≤ 1 / 8646) {δ : ℝ} (hεδ : ε ≤ δ) (hδ1 : δ < 1)
     (hfit : δ⁻¹ + 1 < ε⁻¹) (r : ∀ c, P.hornIndex c → ℝ) (L : ℝ) :
-    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : Sphere 2,
+    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ∃ (t δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-        (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+        (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
         (hδ : ∀ c e, δ₀ c e ≤ δ),
         (∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y, t c e) ∧
           (N c e).scale = Q ∧ δ₀ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e ∧
@@ -124,11 +125,11 @@ theorem exists_scale_threshold_disjoint_neck_family_in_horns
             Q / 2 ≤ metricScalarAt D.terminal.metric x) ∧
           Disjoint (closure (range ((N c e).monoDelta (hδ c e) hδ1).chart))
             {x | metricScalarAt D.terminal.metric x ≤ L} ∧
-          ∃ Θ : neckBuffer δ → positiveHornDomain,
-            IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ ∧
-            (∀ q : neckBuffer δ,
+          ∃ Θ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → positiveHornDomain,
+            IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ Θ ∧
+            (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
               P.horn c e (Θ q).val = ((N c e).monoDelta (hδ c e) hδ1).chart q) ∧
-            (∀ q : neckBuffer δ, r c e < (Θ q).val.2) ∧
+            (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, r c e < (Θ q).val.2) ∧
             closure (range ((N c e).monoDelta (hδ c e) hδ1).chart) ⊆
               P.horn c e '' (univ ×ˢ Ioi (r c e))) ∧
         Pairwise (fun ce ce' : (c : ConnectedComponents D.slab.terminalRegularOpen) × P.hornIndex c =>
@@ -136,7 +137,7 @@ theorem exists_scale_threshold_disjoint_neck_family_in_horns
             (closure (range ((N ce'.1 ce'.2).monoDelta (hδ ce'.1 ce'.2) hδ1).chart))) ∧
         ∀ x : D.slab.terminalRegularOpen, metricScalarAt D.terminal.metric x ≤ L →
           x.val ∈ interior ((⋃ c, ⋃ e : P.hornIndex c,
-            range (fun q : neckBuffer δ => (((N c e).monoDelta (hδ c e) hδ1).chart q).val))ᶜ) := by
+            range (fun q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ => (((N c e).monoDelta (hδ c e) hδ1).chart q).val))ᶜ) := by
   obtain ⟨C,hC,hfamily⟩ := P.exists_scale_threshold_neck_family_in_horns hε hεδ hδ1 hfit
     (fun c e => max (r c e) 0)
   refine ⟨max C (2 * L),lt_of_lt_of_le hC (le_max_left _ _),?_⟩
@@ -181,4 +182,4 @@ theorem exists_scale_threshold_disjoint_neck_family_in_horns
     rw [heq] at hlow
     exact (not_lt_of_ge hlow) hw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

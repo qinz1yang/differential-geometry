@@ -104,7 +104,7 @@ theorem exists_regular_level_collar [CompactSpace M] {f : M → ℝ}
         ∀ (hmem : c ∈ Icc (c - δ) (c + δ)) (x : f ⁻¹' {c}),
           (Φ (x, ⟨c, hmem⟩)).1 = x.1 := by
   have hclosed : IsClosed {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
-    simpa only [Set.compl_ofPred, not_not] using (MorseExistence.isOpen_regular hf).isClosed_compl
+    simpa only [Set.compl_ofPred, not_not] using (Morse.Strip.Foundations.isOpen_regular hf).isClosed_compl
   have hcritical : IsCompact (f '' {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
     hclosed.isCompact.image hf.continuous
   have hc : c ∉ f '' {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by

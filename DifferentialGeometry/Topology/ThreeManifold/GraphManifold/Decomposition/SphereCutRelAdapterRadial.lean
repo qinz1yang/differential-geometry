@@ -128,7 +128,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert Manifold
 open scoped Manifold ContDiff Topology
 
 universe u

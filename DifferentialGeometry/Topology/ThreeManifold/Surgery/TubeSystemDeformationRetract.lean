@@ -60,9 +60,9 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace TubeSystem
+
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -308,30 +308,30 @@ theorem compressCoord_one_le_neg_one (z : Icc (-2 : ℝ) 2) :
 theorem closure_tubeTime_pos :
     closure {z : TubeDomain | 0 < z.2.1} = {z : TubeDomain | 0 ≤ z.2.1} := by
   have hset : {z : TubeDomain | 0 < z.2.1} =
-      (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | 0 < t.1} := by
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | 0 < t.1} := by
     ext z
     simp
   have hset' : {z : TubeDomain | 0 ≤ z.2.1} =
-      (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | 0 ≤ t.1} := by
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | 0 ≤ t.1} := by
     ext z
     simp
   rw [hset, hset', closure_prod_eq, closure_univ]
-  exact congrArg (fun A => (univ : Set (Sphere 2)) ×ˢ A)
+  exact congrArg (fun A => (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ A)
     (closure_Ioi' (a := (⟨0, by norm_num, by norm_num⟩ : Icc (-2 : ℝ) 2))
       ⟨⟨1, by norm_num, by norm_num⟩, by change (0 : ℝ) < 1; norm_num⟩)
 
 theorem closure_tubeTime_neg :
     closure {z : TubeDomain | z.2.1 < 0} = {z : TubeDomain | z.2.1 ≤ 0} := by
   have hset : {z : TubeDomain | z.2.1 < 0} =
-      (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | t.1 < 0} := by
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | t.1 < 0} := by
     ext z
     simp
   have hset' : {z : TubeDomain | z.2.1 ≤ 0} =
-      (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | t.1 ≤ 0} := by
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | t.1 ≤ 0} := by
     ext z
     simp
   rw [hset, hset', closure_prod_eq, closure_univ]
-  exact congrArg (fun A => (univ : Set (Sphere 2)) ×ˢ A)
+  exact congrArg (fun A => (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ A)
     (closure_Iio' (a := (⟨0, by norm_num, by norm_num⟩ : Icc (-2 : ℝ) 2))
       ⟨⟨-1, by norm_num, by norm_num⟩, by change (-1 : ℝ) < 0; norm_num⟩)
 
@@ -404,12 +404,12 @@ theorem negativeTube_subset_tubeBot (a : T.Index) : T.negativeTube a ⊆ T.tubeB
   image_mono (by intro z hz; exact le_of_lt (show z.2.1 < 0 from hz))
 
 theorem isConnected_positiveTube (a : T.Index) : IsConnected (T.positiveTube a) := by
-  let f : Sphere 2 × Ioc (0 : ℝ) 2 → M := fun z =>
+  let f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ioc (0 : ℝ) 2 → M := fun z =>
     T.tube a (z.1, ⟨z.2.1, by
       exact ⟨by linarith [z.2.2.1], z.2.2.2⟩⟩)
   have hi : ConnectedSpace (Ioc (0 : ℝ) 2) :=
     isConnected_iff_connectedSpace.mp (isConnected_Ioc (by norm_num))
-  have hs : ConnectedSpace (Sphere 2) :=
+  have hs : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     isConnected_iff_connectedSpace.mp
       (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
         (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
@@ -427,12 +427,12 @@ theorem isConnected_positiveTube (a : T.Index) : IsConnected (T.positiveTube a) 
   exact isConnected_range hf
 
 theorem isConnected_negativeTube (a : T.Index) : IsConnected (T.negativeTube a) := by
-  let f : Sphere 2 × Ico (-2 : ℝ) 0 → M := fun z =>
+  let f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (-2 : ℝ) 0 → M := fun z =>
     T.tube a (z.1, ⟨z.2.1, by
       exact ⟨z.2.2.1, by linarith [z.2.2.2]⟩⟩)
   have hi : ConnectedSpace (Ico (-2 : ℝ) 0) :=
     isConnected_iff_connectedSpace.mp (isConnected_Ico (by norm_num))
-  have hs : ConnectedSpace (Sphere 2) :=
+  have hs : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     isConnected_iff_connectedSpace.mp
       (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
         (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
@@ -678,12 +678,12 @@ end Closed
 
 section Manifold
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem frontier_range_tube_subset {a : T.Index}
-    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     frontier (range (T.tube a)) ⊆ T.tube a '' {z : TubeDomain | z.2.1 = 2 ∨ z.2.1 = -2} := by
   intro y hy
   obtain ⟨z, rfl⟩ := (isCompact_range (T.tube a).continuous).isClosed.closure_subset hy.1
@@ -691,7 +691,7 @@ theorem frontier_range_tube_subset {a : T.Index}
     intro hzi
     have hopen : IsOpen (T.tube a '' ((𝓡 2).prod (𝓡∂ 1)).interior TubeDomain) :=
       DifferentialGeometry.Topology.Manifold.isOpen_image_interior_of_isImmersion
-        hsm.isImmersion (by simp [ThreeSpace, Module.finrank_prod])
+        hsm.isImmersion (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, Module.finrank_prod])
     have hzmem : T.tube a z ∈ T.tube a '' ((𝓡 2).prod (𝓡∂ 1)).interior TubeDomain :=
       Set.mem_image_of_mem _ hzi
     exact hy.2 (interior_maximal (image_subset_range _ _) hopen hzmem)
@@ -705,7 +705,7 @@ theorem frontier_range_tube_subset {a : T.Index}
         ⟨lt_of_le_of_ne z.2.2.1 (fun hc => h (Or.inr hc.symm)),
           lt_of_le_of_ne z.2.2.2 (fun hc => h (Or.inl hc))⟩⟩
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_eq_expandTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.puncturedCore)
     (ht : p.2 ∈ T.tubeTop a) : T.coreFun p = T.expandTubeFun a p := by
   classical
@@ -734,7 +734,7 @@ theorem coreFun_eq_expandTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.punc
       expandCoord_eq_self_of_one_le p.1 h1]
     exact (T.tube_tubeCoord a p.2 ha).symm
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_eq_compressTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.puncturedCore)
     (ht : p.2 ∈ T.tubeBot a) : T.coreFun p = T.compressTubeFun a p := by
   classical
@@ -763,9 +763,9 @@ theorem coreFun_eq_compressTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.pu
       compressCoord_eq_self_of_le_neg_one p.1 h1]
     exact (T.tube_tubeCoord a p.2 ha).symm
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_eq_self_of_mem_closure_compl
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     {p : I × M} (hp : p.2 ∈ closure {x : M | x ∉ ⋃ a, range (T.tube a)}) :
     T.coreFun p = p.2 := by
   classical
@@ -794,7 +794,7 @@ theorem coreFun_eq_self_of_mem_closure_compl
     exact T.coreFun_eq_self_of_not_mem hnotmem
   · exact T.coreFun_eq_self_of_not_mem_iUnion hx
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem mem_closure_compl_of_mem_closure_range_compl {u : ↥T.puncturedCore}
     (hu : u ∈ closure {v : ↥T.puncturedCore | (v : M) ∉ ⋃ a, range (T.tube a)}) :
     (u : M) ∈ closure {x : M | x ∉ ⋃ a, range (T.tube a)} := by
@@ -808,9 +808,9 @@ theorem mem_closure_compl_of_mem_closure_range_compl {u : ↥T.puncturedCore}
     (hO.preimage continuous_subtype_val) huO
   exact hcon ⟨(v : M), hvO, hvA⟩
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem continuousOn_coreFun_closure_compl
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     ContinuousOn (fun p : I × ↥T.puncturedCore => T.coreFun (p.1, (p.2 : M)))
       (univ ×ˢ closure {u : ↥T.puncturedCore | (u : M) ∉ ⋃ a, range (T.tube a)}) := by
   refine ((continuous_subtype_val.comp continuous_snd).continuousOn).congr ?_
@@ -818,7 +818,7 @@ theorem continuousOn_coreFun_closure_compl
   exact T.coreFun_eq_self_of_mem_closure_compl hsm
     (T.mem_closure_compl_of_mem_closure_range_compl hu)
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem continuousOn_coreFun_tubeTop (a : T.Index) :
     ContinuousOn (fun p : I × ↥T.puncturedCore => T.coreFun (p.1, (p.2 : M)))
       (univ ×ˢ {u : ↥T.puncturedCore | (u : M) ∈ T.tubeTop a}) := by
@@ -831,7 +831,7 @@ theorem continuousOn_coreFun_tubeTop (a : T.Index) :
   rintro ⟨s, u⟩ ⟨-, hu⟩
   exact T.coreFun_eq_expandTubeFun u.2 hu
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem continuousOn_coreFun_tubeBot (a : T.Index) :
     ContinuousOn (fun p : I × ↥T.puncturedCore => T.coreFun (p.1, (p.2 : M)))
       (univ ×ˢ {u : ↥T.puncturedCore | (u : M) ∈ T.tubeBot a}) := by
@@ -844,7 +844,7 @@ theorem continuousOn_coreFun_tubeBot (a : T.Index) :
   rintro ⟨s, u⟩ ⟨-, hu⟩
   exact T.coreFun_eq_compressTubeFun u.2 hu
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem iUnion_pieces_eq_univ :
     (⋃ a ∈ (Finset.univ : Finset T.Index),
         ((univ : Set I) ×ˢ (Subtype.val ⁻¹' T.tubeTop a : Set ↥T.puncturedCore) ∪
@@ -885,9 +885,9 @@ private theorem continuousOn_biUnion_isClosed_finset {ι X Y : Type*} [Topologic
         (ht a (Finset.mem_insert_self a s)) ?_
       exact (s.finite_toSet).isClosed_biUnion fun i hi => ht i (Finset.mem_insert_of_mem hi)
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem continuous_coreFun
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     Continuous fun p : I × ↥T.puncturedCore => T.coreFun (p.1, (p.2 : M)) := by
   classical
   have hclosed : ∀ a : T.Index, IsClosed
@@ -932,10 +932,10 @@ end Manifold
 
 section Assembly
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem core_subset_puncturedCore : T.core ⊆ T.puncturedCore := by
   intro x hx
   rw [T.mem_puncturedCore_iff]
@@ -944,7 +944,7 @@ theorem core_subset_puncturedCore : T.core ⊆ T.puncturedCore := by
   have hz0 : z.2.1 = 0 := (show z.2.1 = 0 from hz)
   exact hx (mem_iUnion.mpr ⟨a, z, ⟨by linarith [hz0], by linarith [hz0]⟩, hzx⟩)
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_mem_puncturedCore {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
     T.coreFun p ∈ T.puncturedCore := by
   classical
@@ -972,7 +972,7 @@ theorem coreFun_mem_puncturedCore {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
   · rw [T.coreFun_eq_self_of_not_mem fun a ha => h ⟨a, ha⟩]
     exact hp
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_mem_core {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
     T.coreFun ((1 : I), p.2) ∈ T.core := by
   classical
@@ -1007,12 +1007,12 @@ theorem coreFun_mem_core {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
     obtain ⟨a, ha⟩ := mem_iUnion.mp hcore
     exact h ⟨a, ha⟩
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_eq_self_of_mem_core {x : M} (hx : x ∈ T.core) (s : I) :
     T.coreFun (s, x) = x :=
   T.coreFun_eq_self_of_not_mem fun a ha => hx (mem_iUnion.mpr ⟨a, ha⟩)
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_zero (p : I × M) : T.coreFun ((0 : I), p.2) = p.2 := by
   classical
   by_cases h : ∃ a, p.2 ∈ T.removedBand a
@@ -1085,7 +1085,7 @@ theorem disjoint_middleSphere_tubeHalves (a : T.Index) :
     subst hwz'
     exact absurd hw (not_lt_of_ge (by rw [hz]))
 
-theorem puncturedCore_ne_univ (a : T.Index) (y : Sphere 2) :
+theorem puncturedCore_ne_univ (a : T.Index) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     T.puncturedCore ≠ univ := by
   intro h
   have hmem : T.tube a (y, (⟨0, by norm_num, by norm_num⟩ : Icc (-2 : ℝ) 2)) ∈
@@ -1256,7 +1256,7 @@ theorem not_pathConnectedSpace_of_subset_puncturedTube {a : T.Index}
 theorem not_pathConnectedSpace_puncturedTube (a : T.Index) :
     ¬ PathConnectedSpace ↥({u : ↥T.puncturedCore |
       (u : M) ∈ T.positiveTube a ∪ T.negativeTube a}) := by
-  have hy : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
+  have hy : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere, PiLp.norm_single]⟩
   let lp : Set.Icc (-2 : ℝ) 2 := ⟨1, by norm_num, by norm_num⟩
   let ln : Set.Icc (-2 : ℝ) 2 := ⟨-1, by norm_num, by norm_num⟩
   have hpos : T.tube a (hy, lp) ∈ T.positiveTube a := ⟨(hy, lp), by norm_num [lp], rfl⟩
@@ -1274,7 +1274,7 @@ theorem not_pathConnectedSpace_puncturedTube (a : T.Index) :
 theorem not_pathConnectedSpace_puncturedCollar (a : T.Index) {ε : ℝ} (hε : 0 < ε) :
     ¬ PathConnectedSpace ↥({u : ↥T.puncturedCore | (u : M) ∈ T.tube a ''
       {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε}}) := by
-  have hy : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
+  have hy : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere, PiLp.norm_single]⟩
   have hδpos : 0 < min (ε / 2) 1 := lt_min (by linarith) one_pos
   have hδlt : min (ε / 2) 1 < ε := lt_of_le_of_lt (min_le_left _ _) (by linarith)
   let lp : Set.Icc (-2 : ℝ) 2 := ⟨min (ε / 2) 1, by
@@ -1322,6 +1322,6 @@ theorem puncturedCore_eq_univ_of_isEmpty [IsEmpty T.Index] : T.puncturedCore = u
 
 end PuncturedCoreTubeAPI
 
-end TubeSystem
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

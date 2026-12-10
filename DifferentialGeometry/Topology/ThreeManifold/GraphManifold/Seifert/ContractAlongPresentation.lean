@@ -21,7 +21,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -769,7 +769,7 @@ theorem restrictAlongHalfCollar_disjoint
 def restrictAlongBoundaryToriDescended
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hext : ∀ i, T.externalPiece i ∉ S) :
-    BoundaryTori (T.restrictAlongCarrier S K hK hext)
+    Geometrization.GraphPresentation.BoundaryTori (T.restrictAlongCarrier S K hK hext)
       (Fintype.card (T.AlongBoundarySide S K)) where
   collar j := T.restrictAlongBoundaryCollar S K hK hext (T.alongBoundarySide S K j)
   source_eq j := T.restrictAlongHalfCollar_source S K hK (T.alongBoundarySide S K j)
@@ -972,7 +972,7 @@ def alongOldGeometry (hk : T.cutCarrier.kind = .withBoundary)
     change D.model.IsBoundaryPoint q ↔ _
     rw [recast_isBoundaryPoint_iff C .withBoundary hk]
     have hb := congrArg (fun A : Set C.Carrier => q ∈ A) (T.pieceBoundaryTori_image i)
-    dsimp only [BoundaryTori.image, BoundaryTori.torusMap] at hb
+    dsimp only [Geometrization.GraphPresentation.BoundaryTori.image, Geometrization.GraphPresentation.BoundaryTori.torusMap] at hb
     have he : (⋃ j, Set.range fun t =>
         recastPD C .withBoundary hk ((T.pieceBoundaryTori i).collar j) (t, halfZero)) =
         (T.pieceBoundaryTori i).image := by
@@ -1505,7 +1505,7 @@ theorem alongGeometryExternal_local (i : Fin T.externalCount) (t : Torus) :
       exact zero_mem_halfCollarSource t
     convert (T.external.collar i).isLocalDiffeomorphAt halfCollarModel W.model ∞ h0 using 1
     exact d.toPartialEquiv.left_inv hp
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (hinv.comp W.model W.Carrier hextlocal)
   filter_upwards [d.open_target.mem_nhds ht] with y hy
   have hsource : d.symm y ∈ halfCollarSource := (G.collar_source s.2) ▸ d.map_target hy
@@ -1707,4 +1707,4 @@ theorem contractAlong_eq_contract_of_all
 
 end ContractAlong
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

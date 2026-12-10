@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
+  DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 

@@ -24,8 +24,8 @@ lemma norm_fderiv_le_sum_partials
     (ψ : EuclN → ℝ) (y : EuclN) :
     ‖fderiv ℝ ψ y‖ ≤
       ∑ i : Fin d, ‖(fderiv ℝ ψ y) (EuclideanSpace.single i 1)‖ := by
-  rw [EuclideanMorrey.norm_fderiv_eq_norm_partials_local (d := d) y]
-  refine (EuclideanMorrey.euclidean_norm_le_sum_norms _).trans ?_
+  rw [Sobolev.Euclidean.Embedding.Morrey.norm_fderiv_eq_norm_partials_local (d := d) y]
+  refine (Sobolev.Euclidean.Embedding.Morrey.euclidean_norm_le_sum_norms _).trans ?_
   apply le_of_eq
   refine Finset.sum_congr rfl ?_
   intro i _

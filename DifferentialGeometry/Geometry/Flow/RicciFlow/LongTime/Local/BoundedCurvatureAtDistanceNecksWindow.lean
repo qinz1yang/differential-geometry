@@ -35,15 +35,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open OrientedThreeStage.IncomingSlab
+open Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -52,28 +53,28 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (c : ℕ → ℝ) (hc : ∀ i, c i < s i)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i, Perelman.PhiAlmostNonnegative
       ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow (Ico (a i) (s i) ∩ Ici (c i)) Phi)
-    {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
             metric := scaleMetric ((A i).flow.scalar (s i) (x i).val)
               (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hQlim : Tendsto (fun n => (A (f n)).flow.scalar (s (f n)) (x (f n)).val) atTop atTop) :
-    ∀ (z : Pl.M) (v w : TangentSpace ThreeModel z),
+    ∀ (z : Pl.M) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       0 ≤ metricRm04StandardAt Pl.metric z v w w v := by
   have hQpos : ∀ i, 0 < (A i).flow.scalar (s i) (x i).val := fun i => zero_lt_one.trans_le (hQ i)
-  apply sectional_nonnegative_of_pointed_admissible_pinching
+  apply DifferentialGeometry.Geometry.Compactness.CheegerGromov.sectional_nonnegative_of_pointed_admissible_pinching
     M hcanonical hPhi (fun i => (A i).flow.scalar (s i) (x i).val) hQpos hQlim
   intro i y
   have hp :=
@@ -91,4 +92,4 @@ theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
     DifferentialGeometry.Analysis.rescalePinchingFunction]
   simpa only [← mul_assoc, mul_inv_cancel₀ (hQpos i).ne', one_mul] using hp
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

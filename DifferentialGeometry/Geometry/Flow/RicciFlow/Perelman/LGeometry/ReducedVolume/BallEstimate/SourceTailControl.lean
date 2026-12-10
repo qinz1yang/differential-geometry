@@ -14,8 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open MeasureTheory
 
 universe u uE uH
@@ -26,16 +25,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] in
 theorem lReducedJacobian_source_le_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : TangentSpace I x} {sigma tau : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x) (htau : 0 < tau) (hlt : tau < sigma)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
@@ -52,10 +51,10 @@ theorem lReducedJacobian_source_le_of_bdd
     (lSourceDensity_pos S T x).le
   simpa only [mul_assoc, mul_left_comm, mul_comm] using hh
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_source_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S D T x tau) :
@@ -68,10 +67,10 @@ theorem lReducedJacobian_source_le
   exact D.regular_subset (lExpPosDom_regularity S T x Z
     ((mem_lMinDomain S T x Z sigma).mp hmin).1 ht)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_tail_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau R : Real) (htau : 0 < tau) :
     (∫⁻ Z : E in
         lInjDomain S D T x tau ∩

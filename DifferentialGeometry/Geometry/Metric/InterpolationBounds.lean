@@ -10,8 +10,8 @@ public section
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -20,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M] [Nonempty M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -112,15 +112,15 @@ theorem riemannianEDistOf_geodesicInterpolation
     have hnorm : Real.sqrt (g.inner x v v) = r := minimizingLog_norm g hg h
     have hup (u w : ℝ) (huw : u ≤ w) :
         riemannianEDistOf g (γ u) (γ w) ≤ ENNReal.ofReal (r * (w - u)) := by
-      have hle := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v huw
+      have hle := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v huw
       rw [hnorm] at hle
       exact hle
     have hlow (u w : ℝ) (hu : u ∈ Icc (0 : ℝ) 1) (hw : w ∈ Icc (0 : ℝ) 1) (huw : u ≤ w) :
         ENNReal.ofReal (r * (w - u)) ≤ riemannianEDistOf g (γ u) (γ w) := by
-      have hAu := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
+      have hAu := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
         (s := 0) (t := u) hu.1
       rw [intrinsicGeodesic_zero, hnorm, sub_zero] at hAu
-      have hBw := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
+      have hBw := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
         (s := w) (t := 1) hw.2
       rw [hgeo1, hnorm] at hBw
       have ht1 : riemannianEDistOf g x y ≤

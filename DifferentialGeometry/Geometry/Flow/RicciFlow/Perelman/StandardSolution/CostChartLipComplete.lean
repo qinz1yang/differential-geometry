@@ -13,9 +13,7 @@ set_option autoImplicit false
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval NNReal
@@ -28,12 +26,12 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 private theorem lCost_ramp_le_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x p : M) {b c : Real} (hc : 0 < c) (hcb : c < b)
     (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
     (W : TangentSpace I x) (hbdom : b ∈ lRegularizedDomain S D T x W)
@@ -107,7 +105,7 @@ private theorem lCost_ramp_le_of_bdd
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau : ℝ} (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) (U : Set M) (hU : IsOpen U)
     (hCosts : ∀ y : M, BddBelow {r : ℝ | ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧
@@ -406,11 +404,11 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
     linarith
   · simpa only [norm_sub_rev] using hrq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau A : ℝ} (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (K : Set M) (hK : IsCompact K) (U : Set M) (hU : IsOpen U)
@@ -475,7 +473,7 @@ theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
     (fun Z hZ hy => hacts Z hZ (hYU hy)) (fun Z hZ hy => hranges Z hZ (hYU hy))
 
 theorem lCost_chart_lip_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : Real) (htau : 0 < tau)

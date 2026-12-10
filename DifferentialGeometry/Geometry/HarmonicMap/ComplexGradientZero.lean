@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -54,9 +54,9 @@ theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
         simpa only [extChartAt_source] using hsrc)).injective
   have hseparate (v : E) (hv : ∀ k : Fin (Module.finrank ℝ E),
       chartCoordCLM E k v = 0) : v = 0 := by
-    apply (chartModelBasis E).equivFun.injective
+    apply (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.injective
     ext k
-    simpa only [← chartCoordCLM_apply, map_zero] using hv k
+    simpa only [← DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, map_zero] using hv k
   constructor
   · intro hzero
     have hparts (k : Fin (Module.finrank ℝ E)) :

@@ -7,8 +7,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Set
 open scoped ContDiff
@@ -52,13 +52,13 @@ theorem mapCInfConvergence_inv {U : Set E'} (hU : IsOpen U)
     (fun y hy => hlowinf y hy) (fun k y hy => hlow k y hy)
   exact hcomp
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -72,18 +72,17 @@ theorem MapCInfConvergenceOnCompacts.const_add {U : Set P}
   refine ⟨N, fun k hk j hj z hz => ?_⟩
   simpa only [mapDerivNorm, add_sub_add_left_eq_sub] using hN k hk j hj z hz
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 end
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 open Set
 open scoped ContDiff
-open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem MapCInfConvergenceOnCompacts.add_on_open {V : Set E}
+theorem add_on_open {V : Set E}
     {f g : ℕ → E → ℝ} {f₀ g₀ : E → ℝ} (hV : IsOpen V)
     (hf : MapCInfConvergenceOnCompacts V f f₀)
     (hg : MapCInfConvergenceOnCompacts V g g₀)
@@ -101,7 +100,7 @@ theorem MapCInfConvergenceOnCompacts.add_on_open {V : Set E}
     (fun _ => haddc) haddc (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
   exact hcomp
 
-theorem MapCInfConvergenceOnCompacts.sub_on_open {V : Set E}
+theorem sub_on_open {V : Set E}
     {f g : ℕ → E → ℝ} {f₀ g₀ : E → ℝ} (hV : IsOpen V)
     (hf : MapCInfConvergenceOnCompacts V f f₀)
     (hg : MapCInfConvergenceOnCompacts V g g₀)
@@ -119,7 +118,7 @@ theorem MapCInfConvergenceOnCompacts.sub_on_open {V : Set E}
     (fun _ => hsubc) hsubc (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
   exact hcomp
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section Quotient
 
@@ -130,8 +129,8 @@ noncomputable section
 open Set
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {ι : Type*} [Fintype ι]
@@ -179,8 +178,8 @@ theorem mapCInfConvergenceOnCompacts_div_sum {U : Set E} (hU : IsOpen U)
   refine hmul.congr hU (fun k z _ => ?_) (fun z _ => ?_) <;>
     simp only [div_eq_mul_inv]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 end Quotient
@@ -193,8 +192,8 @@ noncomputable section
 
 open Filter Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 theorem MapCPConvergenceOn.add_const {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E} {p : ℕ} {Φ : ℕ → E → F}
@@ -224,7 +223,7 @@ theorem MapCPConvergenceOn.add_const {E F : Type*} [NormedAddCommGroup E] [Norme
       Pi.zero_apply, add_zero]
     linarith
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 end
 end AddConst

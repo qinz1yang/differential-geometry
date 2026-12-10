@@ -19,24 +19,23 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Geometry.Operator.Tensor
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,28 +47,28 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def cometricRaiseSlot0FieldFun (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (S : SmoothCcTensor g₀ 0 (s + 2)) (x : M) : Tensor0SBundle.TensorRSSpace 1 (s + 1) I x :=
+    (S : SmoothCcTensor g₀ 0 (s + 2)) (x : M) : TensorField.TensorRSSpace 1 (s + 1) I x :=
   cometricRaiseSlot0Fib g₀ s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from S.toSection x)
-      (unitTensor (I := I) (M := M) x))
+      (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))
 
 noncomputable def cometricRaiseSlot0FieldSection (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g₀ 0 (s + 2)) :=
   letI : NormedAddCommGroup (TensorRSModel 1 (s + 1) ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedAddCommGroup 1 (s + 1)
+    TensorField.tensorRSModelNormedAddCommGroup 1 (s + 1)
   letI : NormedSpace ℝ (TensorRSModel 1 (s + 1) ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedSpace 1 (s + 1)
+    TensorField.tensorRSModelNormedSpace 1 (s + 1)
   letI : TopologicalSpace (TotalSpace (TensorRSModel 1 (s + 1) ℝ E)
       (fun y : M => TensorRSSpace 1 (s + 1) I y)) :=
-    Tensor0SBundle.tensorRSBundleTopology 1 (s + 1)
+    TensorField.tensorRSBundleTopology 1 (s + 1)
   letI : FiberBundle (TensorRSModel 1 (s + 1) ℝ E)
       (fun y : M => TensorRSSpace 1 (s + 1) I y) :=
-    Tensor0SBundle.tensorRSBundleFiber 1 (s + 1)
+    TensorField.tensorRSBundleFiber 1 (s + 1)
   (⟨cometricRaiseSlot0FieldFun (I := I) (M := M) g₀ s S,
-      cometricRaiseSlot0Fib_section_contMDiff (I := I) g₀ s
+      DifferentialGeometry.Geometry.Metric.Contraction.cometricRaiseSlot0Fib_section_contMDiff (I := I) g₀ s
         (fun x : M =>
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from S.toSection x)
-            (unitTensor (I := I) (M := M) x))
+            (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))
         (contMDiff_unitEvalSection (I := I) (M := M) g₀ (s + 2) S)⟩ :
     ContMDiffSection I (TensorRSModel 1 (s + 1) ℝ E) ∞ (fun y : M => TensorRSSpace 1 (s + 1) I y))
 
@@ -86,7 +85,7 @@ omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
     (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection x =
       cometricRaiseSlot0Fib g₀ s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from S.toSection x)
-          (unitTensor (I := I) (M := M) x)) := rfl
+          (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -94,18 +93,18 @@ lemma cometricRaiseSlot0Fib_clm_apply (g₀ : SmoothRiemannianMetric I M) (s : �
     (D : Tensor0SSpace (s + 2) I x) (om : Tensor0SSpace 1 I x) :
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         cometricRaiseSlot0Fib g₀ s x D) om =
-      Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (s + 1) x
+      TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) (s + 1) x
         (inverseMetricSharpFib (I := I) g₀ x om) D := by
   rfl
 
 noncomputable def koszulCovecCc (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 3 :=
   (1 / 2 : ℝ) •
-    (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2)
-          (ccTensor02SymmCovGrad3 (I := I) g₀ T)
-        + domDomCongrSection (I := I) g₀ (finRotate 3) (ccTensor02SymmCovGrad3 (I := I) g₀ T)
-        - domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
-          (ccTensor02SymmCovGrad3 (I := I) g₀ T))
+    (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2)
+          (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T)
+        + Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3) (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T)
+        - Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
+          (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -113,51 +112,51 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 lemma koszulCovecCc_unitModel (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (a b c : TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
+    Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
           tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
       (1 / 2 : ℝ) *
-        (unitModel (I := I) (M := M) g₀ 3 (ccTensor02SymmCovGrad3 (I := I) g₀ T) x
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x b,
               tangentSpaceModelContinuousLinearEquiv (I := I) x a,
               tangentSpaceModelContinuousLinearEquiv (I := I) x c]
-          + unitModel (I := I) (M := M) g₀ 3 (ccTensor02SymmCovGrad3 (I := I) g₀ T) x
+          + Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
               tangentSpaceModelContinuousLinearEquiv (I := I) x b,
               tangentSpaceModelContinuousLinearEquiv (I := I) x c]
-          - unitModel (I := I) (M := M) g₀ 3 (ccTensor02SymmCovGrad3 (I := I) g₀ T) x
+          - Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
               tangentSpaceModelContinuousLinearEquiv (I := I) x b,
               tangentSpaceModelContinuousLinearEquiv (I := I) x a]) := by
   classical
-  set W : SmoothCcTensor g₀ 0 3 := ccTensor02SymmCovGrad3 (I := I) g₀ T with hW
+  set W : SmoothCcTensor g₀ 0 3 := Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3 (I := I) g₀ T with hW
   have hperm : ∀ (σ : Equiv.Perm (Fin 3)) (m : Fin 3 → E),
-      unitModel (I := I) (M := M) g₀ 3 (domDomCongrSection (I := I) g₀ σ W) x m =
-        unitModel (I := I) (M := M) g₀ 3 W x (fun i => m (σ i)) := by
+      Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ σ W) x m =
+        Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 W x (fun i => m (σ i)) := by
     intro σ m
-    rw [domDomCongrSection_unitModel (I := I) g₀ σ W x,
+    rw [Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel (I := I) g₀ σ W x,
       ContinuousMultilinearMap.domDomCongr_apply]
-  have hlin : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
+  have hlin : Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
           tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
       (1 / 2 : ℝ) *
-        (unitModel (I := I) (M := M) g₀ 3 (domDomCongrSection (I := I) g₀
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
               (Equiv.swap (0 : Fin 3) 2) W) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
               tangentSpaceModelContinuousLinearEquiv (I := I) x a,
               tangentSpaceModelContinuousLinearEquiv (I := I) x b]
-          + unitModel (I := I) (M := M) g₀ 3 (domDomCongrSection (I := I) g₀ (finRotate 3) W) x
+          + Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3) W) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
               tangentSpaceModelContinuousLinearEquiv (I := I) x a,
               tangentSpaceModelContinuousLinearEquiv (I := I) x b]
-          - unitModel (I := I) (M := M) g₀ 3 (domDomCongrSection (I := I) g₀
+          - Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
               (Equiv.swap (1 : Fin 3) 2) W) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
               tangentSpaceModelContinuousLinearEquiv (I := I) x a,
               tangentSpaceModelContinuousLinearEquiv (I := I) x b]) := by
-    simp only [koszulCovecCc, unitModel, SmoothCcTensor.toSection_smul,
+    simp only [koszulCovecCc, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, SmoothCcTensor.toSection_smul,
       SmoothCcTensor.toSection_add,
       SmoothCcTensor.toSection_sub, ContMDiffSection.coe_smul, ContMDiffSection.coe_add,
       ContMDiffSection.coe_sub, Pi.smul_apply, Pi.add_apply, Pi.sub_apply,
@@ -231,9 +230,9 @@ theorem cometricRaiseSlot0Field_zero_sub
     cometricRaiseSlot0Field_toSection]
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Operator.Tensor
 
 end

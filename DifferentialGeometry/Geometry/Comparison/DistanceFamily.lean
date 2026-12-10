@@ -18,29 +18,28 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Exponential Variation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousAt_arcLength_intrinsicGeodesic
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    (g₀ : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g₀)
+    (g₀ : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g₀)
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {α β t : ℝ} (ht : t ∈ Ioo α β) (hJ : Icc α β ⊆ J)
     (x : M) (v₀ : TangentSpace I x) :
     ContinuousAt (fun p : ℝ × TangentSpace I x =>
@@ -60,22 +59,22 @@ private theorem continuousAt_arcLength_intrinsicGeodesic
     apply hc.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd).continuousOn
     intro p hp
     exact ⟨(Metric.closedBall_subset_ball (by linarith : ρ / 2 < ρ)) hp.1.2, hp.2⟩
-  have hlen := continuousOn_arcLength_of_continuous_tangentLift hK zero_le_one g hg
+  have hlen := Variation.continuousOn_arcLength_of_continuous_tangentLift hK zero_le_one g hg
     (fun p : ℝ × TangentSpace I x => p.1) hτ hτJ
     (fun p => intrinsicGeodesic (I := I) g₀ hEnorm x p.2) hγ
   have hKn : K ∈ nhds (t, v₀) :=
     prod_mem_nhds (Icc_mem_nhds ht.1 ht.2) (Metric.closedBall_mem_nhds _ (by linarith))
   exact hlen.continuousAt hKn
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem arcLength_intrinsicGeodesic
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (v : TangentSpace I x) :
     arcLength (I := I) g (intrinsicGeodesic (I := I) g hEnorm x v) 0 1 =
       Real.sqrt (g.inner x v v) := by
@@ -83,12 +82,12 @@ private theorem arcLength_intrinsicGeodesic
       ∫ _q in (0 : ℝ)..1, Real.sqrt (g.inner x v v) := by
     apply intervalIntegral.integral_congr
     intro q _hq
-    exact congrArg Real.sqrt (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x v q)
+    exact congrArg Real.sqrt (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x v q)
   rw [heq, intervalIntegral.integral_const]
   simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_continuous_distance_upper_support
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
@@ -96,17 +95,17 @@ private theorem exists_continuous_distance_upper_support
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {α β t : ℝ} (ht : t ∈ Ioo α β) (hJ : Icc α β ⊆ J)
-    (hEnorm : IsMetricNorm (I := I) (M := M) (g t))
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) (g t))
     (O x : M) (hfin : Manifold.riemannianEDist I O x ≠ ⊤) :
     ∃ F : ℝ × M → ℝ, ContinuousAt F (t, x) ∧
       F (t, x) = (Manifold.riemannianEDist I O x).toReal ∧
       ∀ᶠ p in nhds (t, x), riemannianEDistOf (I := I) (g p.1) O p.2 ≤ ENNReal.ofReal (F p) := by
-  obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top
+  obtain ⟨v, hvexp, hvnorm⟩ := Exponential.minExp_of_ne_top
     (I := I) (g t) hEnorm O x hfin
-  let B := standardDiagonalInverseBranch (I := I) (g t) hEnorm x
+  let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) (g t) hEnorm x
   let w : M → TangentSpace I x := fun y =>
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
       (B.fixedBasePartialDiffeomorph.symm y)
@@ -166,14 +165,14 @@ private theorem exists_continuous_distance_upper_support
     rw [← ENNReal.ofReal_add (hnn γ) (hnn (δ p.2))] at hbound
     exact hbound
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_riemannianEDistOf_upper_support_continuousAt_of_nonzero
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t : ℝ} (ht : J ∈ nhds t)
     (hcomplete : RiemannianMetricComplete (I := I) (g t))
     (O x : M) (hfin : riemannianEDistOf (I := I) (g t) O x ≠ ⊤) :
@@ -187,7 +186,7 @@ private theorem exists_riemannianEDistOf_upper_support_continuousAt_of_nonzero
     ⟨⟨(g t).inner, (g t).contMDiff.continuous, by intro y v w; rfl⟩⟩
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) (g t) := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) (g t) := by
     intro y w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
@@ -202,13 +201,13 @@ private theorem exists_riemannianEDistOf_upper_support_continuousAt_of_nonzero
     (show t ∈ Ioo (t - ε / 2) (t + ε / 2) from ⟨by linarith, by linarith⟩)
     hwin hEnorm O x hfin
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_upper_support_continuousAt
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t : ℝ} (ht : J ∈ nhds t)
     (hcomplete : RiemannianMetricComplete (I := I) (g t))
     (O x : M) (hfin : riemannianEDistOf (I := I) (g t) O x ≠ ⊤) :
@@ -239,15 +238,15 @@ theorem exists_riemannianEDistOf_upper_support_continuousAt
     exact exists_riemannianEDistOf_upper_support_continuousAt_of_nonzero
       g hg ht hcomplete O x hfin
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_compact_eventually_riemannianEDistOf_le_of_nonzero
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (hcomplete : RiemannianMetricComplete (I := I) (g t₀))
     (O : M) (r : ℝ) :
@@ -263,7 +262,7 @@ private theorem exists_compact_eventually_riemannianEDistOf_le_of_nonzero
     (I := I) (M := M) hcomplete O R
   have hc : (0 : ℝ) < (1 / 2 : ℝ) := by norm_num
   have hc1 : (1 / 2 : ℝ) ^ 2 < (1 : ℝ) := by norm_num
-  have hcomp := eventually_metric_comparison_on_compact
+  have hcomp := DifferentialGeometry.Geometry.Metric.Family.eventually_metric_comparison_on_compact
     (I := I) (M := M) g hg ht₀ hK hc1 (show (1 : ℝ) < 2 by norm_num)
   refine ⟨K, hK, ?_⟩
   filter_upwards [hcomp] with t ht
@@ -282,14 +281,14 @@ private theorem exists_compact_eventually_riemannianEDistOf_le_of_nonzero
   apply ENNReal.ofReal_le_ofReal
   exact ((div_lt_iff₀ hc).2 (by simpa only [mul_comm] using hreal)).le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_eventually_riemannianEDistOf_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (hcomplete : RiemannianMetricComplete (I := I) (g t₀))
     (O : M) (r : ℝ) :
@@ -313,13 +312,13 @@ theorem exists_compact_eventually_riemannianEDistOf_le
     exact exists_compact_eventually_riemannianEDistOf_le_of_nonzero
       g hg ht₀ hcomplete O r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_riemannianEDistOf_le_of_isCompact
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {K : Set ℝ} (hK : IsCompact K) (hKJ : K ⊆ J)
     (hcomplete : ∀ t ∈ K, RiemannianMetricComplete (I := I) (g t)) (O : M) (r : ℝ) :
     ∃ L : Set M, IsCompact L ∧ ∀ t ∈ K, ∀ x : M,
@@ -331,17 +330,17 @@ theorem exists_compact_riemannianEDistOf_le_of_isCompact
     (I := I) (M := M) g hg (hKJ ht) (hcomplete t ht) O r
   exact ⟨L, hL, hnear.filter_mono (nhdsWithin_mono t hKJ)⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_tensor_quadratic_bound_on_distance_ball
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℝ → (x : M) →
-      Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+      TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     {J : Set ℝ} (hJ : IsCompact J)
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J A)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J A)
     (hcomplete : ∀ t ∈ J, RiemannianMetricComplete (I := I) (g t))
     (O : M) (R : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ J, ∀ y : M,
@@ -352,17 +351,17 @@ theorem exists_uniform_tensor_quadratic_bound_on_distance_ball
     exists_compact_riemannianEDistOf_le_of_isCompact (I := I) (M := M)
       g hg hJ Set.Subset.rfl hcomplete O R
   obtain ⟨K, hK, hbound⟩ :=
-    exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
       g A hJ hL hg hA
   exact ⟨K, hK, fun t ht y hy v => hbound t ht y (hcover t ht y hy) v⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lowerSemicontinuousWithinAt_riemannianEDistOf
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (hcomplete : RiemannianMetricComplete (I := I) (g t₀)) (O x : M) :
     LowerSemicontinuousWithinAt (fun p : ℝ × M =>
@@ -393,7 +392,7 @@ theorem lowerSemicontinuousWithinAt_riemannianEDistOf
   obtain ⟨K, hK, hnearK⟩ := exists_compact_eventually_riemannianEDistOf_le
     (I := I) (M := M) g hg ht₀ hcomplete O R
   have hcover := hnearK.self_of_nhdsWithin ht₀
-  have hcomp := eventually_metric_comparison_on_compact
+  have hcomp := DifferentialGeometry.Geometry.Metric.Family.eventually_metric_comparison_on_compact
     (I := I) (M := M) g hg ht₀ hK hcSq (show (1 : ℝ) < 2 by norm_num)
   have hfst : Tendsto (fun p : ℝ × M => p.1) (nhdsWithin (t₀, x) (J ×ˢ univ))
       (nhdsWithin t₀ J) :=
@@ -420,13 +419,13 @@ theorem lowerSemicontinuousWithinAt_riemannianEDistOf
   have hle := hdist.trans (ENNReal.ofReal_le_ofReal hddiv)
   exact (not_lt_of_ge hle) hps
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuousAt_riemannianEDistOf
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t₀ : ℝ} (ht₀ : J ∈ nhds t₀)
     (hcomplete : RiemannianMetricComplete (I := I) (g t₀)) (O x : M) :
     ContinuousAt (fun p : ℝ × M => riemannianEDistOf (I := I) (g p.1) O p.2) (t₀, x) := by
@@ -454,13 +453,13 @@ theorem continuousAt_riemannianEDistOf
     filter_upwards [hupper, hnear] with p hp hpF
     exact hp.trans_lt hpF
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousOn_riemannianEDistOf_icc
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {a b : ℝ}
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Icc a b)
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Icc a b)
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (I := I) (g t)) (O : M) :
     ContinuousOn (fun p : ℝ × M => riemannianEDistOf (I := I) (g p.1) O p.2)
       (Icc a b ×ˢ univ) := by
@@ -471,9 +470,9 @@ private theorem continuousOn_riemannianEDistOf_icc
     have hφeq : ∀ t ∈ Icc a b, φ t = t := by
       intro t ht
       simp only [φ, Set.projIcc_of_mem hab ht]
-    have hgφ : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 univ
-        (fun t x => Tensor0SBundle.metricTensorField (I := I) (g (φ t)) x) :=
-      tensor0SFamilyContinuousOnSet.comp_time hg hφ (fun t _ => hφmem t)
+    have hgφ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 univ
+        (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g (φ t)) x) :=
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time hg hφ (fun t _ => hφmem t)
     have hext : Continuous (fun p : ℝ × M => riemannianEDistOf (I := I) (g (φ p.1)) O p.2) := by
       rw [continuous_iff_continuousAt]
       intro p
@@ -486,13 +485,13 @@ private theorem continuousOn_riemannianEDistOf_icc
   · simp only [Icc_eq_empty_of_lt (lt_of_not_ge hab), empty_prod]
     exact continuousOn_empty _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuousOn_riemannianEDistOf
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ} (hJ : J.OrdConnected)
-    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hcomplete : ∀ t ∈ J, RiemannianMetricComplete (I := I) (g t)) (O : M) :
     ContinuousOn (fun p : ℝ × M => riemannianEDistOf (I := I) (g p.1) O p.2)
       (J ×ˢ univ) := by
@@ -507,4 +506,4 @@ theorem continuousOn_riemannianEDistOf
   filter_upwards [hfst hnear] with q hq
   exact ⟨hq, mem_univ _⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

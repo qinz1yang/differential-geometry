@@ -11,15 +11,15 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
@@ -29,7 +29,7 @@ theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2)
     (hKcan : ∀ A : ℝ, 0 < A → ∃ Q T : ℝ, 1 ≤ Q ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
@@ -45,7 +45,7 @@ theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric q ≤ C₀ / ρ ^ 2 := by
   intro w hw Λ hΛ
   obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point Hp hZ1 w hw Λ hΛ
@@ -109,15 +109,15 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem hKcan_of_hKcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
@@ -180,7 +180,7 @@ theorem exists_metricScalarAt_le_div_sq_of_ballVolume_lower_bound_and_sectional_
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2)
     (hKcan : ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
@@ -197,7 +197,7 @@ theorem exists_metricScalarAt_le_div_sq_of_ballVolume_lower_bound_and_sectional_
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric q ≤ C₀ / ρ ^ 2 := by
   intro w hw Λ hΛ
   obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point Hp hZ1 w hw Λ hΛ

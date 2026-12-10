@@ -34,10 +34,10 @@ def openDiffeomorphOfForall {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 
   contMDiff_toFun := contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
 
-def CircleFibration.ofProductDiffeomorph {C : CompactCarrier.{u}}
-    {U : TopologicalSpace.Opens C.Carrier} (B : CompactSurface.{u})
-    (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model B.kind).prod (𝓡 1)⟯ B.Carrier × Circle) :
-    CircleFibration C U where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph {C : CompactCarrier.{u}}
+    {U : TopologicalSpace.Opens C.Carrier} (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1)⟯ B.Carrier × Circle) :
+    Geometrization.GraphPresentation.CircleFibration C U where
   base := B
   projection := ⟨fun x => (Φ x).1, continuous_fst.comp Φ.continuous⟩
   surjective b := ⟨Φ.symm (b, 1), by simp⟩
@@ -217,7 +217,7 @@ theorem cliffordHeight_solidTorusCollar_zero (t : Torus) :
   change seamClamp (-halfZero.val 0) = 0
   rw [show halfZero.val 0 = 0 from rfl, neg_zero, seamClamp_of_mem (by norm_num) (by norm_num)]
 
-def solidTorusBoundary : BoundaryTori solidTorusCarrier.{u} 1 where
+def solidTorusBoundary : Geometrization.GraphPresentation.BoundaryTori solidTorusCarrier.{u} 1 where
   collar _ := solidTorusCollar
   source_eq _ := rfl
   boundary_zero _ t := (solidTorus_isBoundaryPoint_iff _).mpr
@@ -259,7 +259,7 @@ instance : ChartedSpace (EuclideanHalfSpace 2) UnitDisc.{u} := uliftChartedSpace
 
 instance : IsManifold (𝓡∂ 2) ∞ UnitDisc.{u} := isManifold_ulift _ _
 
-def unitDiscSurface : CompactSurface.{u} where
+def unitDiscSurface : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .withBoundary
   Carrier := UnitDisc.{u}
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) UnitDisc.{u})
@@ -385,12 +385,12 @@ def solidTorusDiscCircle :
 
 def solidTorusTopDiffeomorph :
     (⊤ : TopologicalSpace.Opens solidTorusCarrier.{u}.Carrier) ≃ₘ⟮solidTorusCarrier.{u}.model,
-      (SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯
       unitDiscSurface.{u}.Carrier × Circle :=
   (openDiffeomorphOfForall (⊤ : TopologicalSpace.Opens solidTorusCarrier.{u}.Carrier)
     (fun _ => trivial)).trans solidTorusDiscCircle
 
-def solidTorusFibration : CircleFibration solidTorusCarrier.{u} ⊤ :=
-  CircleFibration.ofProductDiffeomorph unitDiscSurface solidTorusTopDiffeomorph
+def solidTorusFibration : Geometrization.GraphPresentation.CircleFibration solidTorusCarrier.{u} ⊤ :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph unitDiscSurface solidTorusTopDiffeomorph
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

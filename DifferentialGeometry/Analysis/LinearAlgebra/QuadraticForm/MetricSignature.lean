@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open InnerProductSpace
 open scoped BigOperators
-namespace DifferentialGeometry.QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 def rieszFlat (B : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
@@ -51,4 +51,4 @@ theorem sign_det_rieszFlat_comp (B : E →L[ℝ] E →L[ℝ] ℝ)
   rw [LinearMap.det_comp, _root_.sign_mul, SignType.coe_mul]
   simp [det_rieszFlat_pos B hB hpos]
 
-end DifferentialGeometry.QuadraticForm
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

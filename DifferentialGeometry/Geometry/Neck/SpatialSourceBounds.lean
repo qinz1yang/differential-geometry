@@ -16,22 +16,20 @@ namespace DifferentialGeometry.Geometry.Neck.SpatialNeck
 
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps δ : ℝ} {x : M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps δ : ℝ} {x : M}
 
 theorem scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (z : neckBuffer δ) :
     metricScalarAt g (nk.map z.val) ≤ (1 + 4323 * eps) * metricScalarAt g x := by
   obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
-  let C : Geometry.Neck.cylindricalChart Topology.Manifold.ThreeSpaceModel (M := M) :=
+  let C : Geometry.Neck.cylindricalChart DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (M := M) :=
     { domain := neckBuffer δ
       target := V
       chart := Φ
@@ -46,10 +44,10 @@ theorem scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
   have hclose : C.metricCloseOn g eps Set.univ := by
     intro y _ j hj
     change metricDerivNorm j
-      (Diffeomorph.pullbackMetricCross
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos (g.restrictOpen V)) Φ)
       _ _ y ≤ eps
-    rw [Diffeomorph.pullbackMetricCross_scaleMetric, ← roundCylinderMetric_eq_geometry]
+    rw [DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric, ← roundCylinderMetric_eq_geometry]
     exact hbound j (hj.trans hceil) y
   have hscalar := C.scalar_comparison_of_metricCloseOn g eps
     (by linarith [nk.eps_small]) hclose (Φ z : M)

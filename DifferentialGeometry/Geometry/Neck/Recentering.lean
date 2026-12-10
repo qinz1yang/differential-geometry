@@ -48,12 +48,11 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped ENNReal Manifold ContDiff
 universe u v w

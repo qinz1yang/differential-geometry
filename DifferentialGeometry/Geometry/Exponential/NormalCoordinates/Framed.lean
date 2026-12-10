@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,12 +15,11 @@ universe u uE uH
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -45,7 +43,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
 
 noncomputable def framedExpDiffeo (g : SmoothRiemannianMetric I M) (p : M) :
     PartialDiffeomorph (modelWithCornersSelf Real E) I E M 1 := by
-  let Φ := expMapDiffeo (I := I) g p
+  let Φ := Comparison.NormalCoordinates.expMapDiffeo (I := I) g p
   let L : E ≃L[Real] E :=
     (normalFrame (I := I) g p).trans
       (tangentSpaceModelContinuousLinearEquiv (I := I) p)
@@ -91,20 +89,20 @@ omit [NeZero (Module.finrank Real E)] in
     (framedExpDiffeo (I := I) g p).source =
       (fun z => tangentSpaceModelContinuousLinearEquiv (I := I) p
         (normalFrame (I := I) g p z)) ⁻¹'
-        (expMapDiffeo (I := I) g p).source := by
+        (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source := by
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 @[simp] theorem framedExp_target (g : SmoothRiemannianMetric I M) (p : M) :
     (framedExpDiffeo (I := I) g p).target =
-      (expMapDiffeo (I := I) g p).target := by
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).target := by
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 @[simp] theorem framedExp_apply (g : SmoothRiemannianMetric I M) (p : M)
     (z : E) :
     framedExpDiffeo (I := I) g p z =
-      expMapDiffeo (I := I) g p
+      Comparison.NormalCoordinates.expMapDiffeo (I := I) g p
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
           (normalFrame (I := I) g p z)) := by
   rfl
@@ -125,7 +123,7 @@ omit [NeZero (Module.finrank Real E)] in
     framedChartAt (I := I) g p q =
       (normalFrame (I := I) g p).symm
         ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm
-          (normalChartAt (I := I) g p q)) := by
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g p q)) := by
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
@@ -133,20 +131,20 @@ theorem zero_mem_framedExp_source (g : SmoothRiemannianMetric I M) (p : M) :
     (0 : E) ∈ (framedExpDiffeo (I := I) g p).source := by
   rw [framedExp_source]
   change tangentSpaceModelContinuousLinearEquiv (I := I) p
-      (normalFrame (I := I) g p 0) ∈ (expMapDiffeo (I := I) g p).source
+      (normalFrame (I := I) g p 0) ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source
   rw [map_zero, map_zero]
-  exact zero_mem_expMapDiffeo_source (I := I) g p
+  exact Comparison.NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedExp_zero (g : SmoothRiemannianMetric I M) (p : M) :
     framedExpDiffeo (I := I) g p (0 : E) = p := by
   rw [framedExp_apply, map_zero]
-  exact expMapDiffeo_zero (I := I) g p
+  exact Comparison.NormalCoordinates.expMapDiffeo_zero (I := I) g p
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedChart_centre (g : SmoothRiemannianMetric I M) (p : M) :
     framedChartAt (I := I) g p p = (0 : E) := by
-  rw [framedChart_apply, normalChartAt_centre]
+  rw [framedChart_apply, Comparison.NormalCoordinates.normalChartAt_centre]
   rw [map_zero, map_zero]
 
 noncomputable def framedTransition (g : SmoothRiemannianMetric I M) (p q : M) :
@@ -166,7 +164,7 @@ theorem framedExp_eq_expMap (g : SmoothRiemannianMetric I M) (p : M)
     framedExpDiffeo (I := I) g p z =
       framedExpMap (I := I) g p z := by
   rw [framedExpMap_apply, framedExp_apply]
-  rw [expMapDiffeo_apply_eq (I := I) g p (by
+  rw [Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p (by
     rw [framedExp_source] at hz
     exact hz)]
   exact congrArg (expMap (I := I) g p)
@@ -179,12 +177,12 @@ theorem mfderiv_framedExp (g : SmoothRiemannianMetric I M) (p : M)
     mfderiv (modelWithCornersSelf Real E) I
         (fun w : E => framedExpDiffeo (I := I) g p w) z =
       (mfderiv (modelWithCornersSelf Real E) I
-        (fun u : E => expMapDiffeo (I := I) g p u)
+        (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) g p u)
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
           (normalFrame (I := I) g p z))).comp
           ((tangentSpaceModelContinuousLinearEquiv (I := I) p).toContinuousLinearMap.comp
             (normalFrame (I := I) g p).toContinuousLinearMap) := by
-  let Φ := expMapDiffeo (I := I) g p
+  let Φ := Comparison.NormalCoordinates.expMapDiffeo (I := I) g p
   let L : E ≃L[Real] E :=
     (normalFrame (I := I) g p).trans
       (tangentSpaceModelContinuousLinearEquiv (I := I) p)
@@ -248,11 +246,11 @@ omit [NeZero (Module.finrank Real E)] in
   calc
     g.inner p
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun u : E => expMapDiffeo (I := I) g p u) 0
+          (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) g p u) 0
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
             (normalFrame (I := I) g p v)))
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun u : E => expMapDiffeo (I := I) g p u) 0
+          (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) g p u) 0
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
             (normalFrame (I := I) g p w))) =
       g.inner p (normalFrame (I := I) g p v)
@@ -260,15 +258,15 @@ omit [NeZero (Module.finrank Real E)] in
       by
         change g.inner p
             (mfderiv (modelWithCornersSelf Real E) I
-              (normalChartAt (I := I) g p).symm 0
+              (Comparison.NormalCoordinates.normalChartAt (I := I) g p).symm 0
               (tangentSpaceModelContinuousLinearEquiv (I := I) p
                 (normalFrame (I := I) g p v)))
             (mfderiv (modelWithCornersSelf Real E) I
-              (normalChartAt (I := I) g p).symm 0
+              (Comparison.NormalCoordinates.normalChartAt (I := I) g p).symm 0
               (tangentSpaceModelContinuousLinearEquiv (I := I) p
                 (normalFrame (I := I) g p w))) = _
         simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
-          normalChartAt_metric_pullback_at_origin (I := I) g p
+          Comparison.NormalCoordinates.normalChartAt_metric_pullback_at_origin (I := I) g p
             (tangentSpaceModelContinuousLinearEquiv (I := I) p
               (normalFrame (I := I) g p v))
             (tangentSpaceModelContinuousLinearEquiv (I := I) p
@@ -276,7 +274,7 @@ omit [NeZero (Module.finrank Real E)] in
     _ = Inner.inner Real v w := normalFrame_inner (I := I) g p v w
     _ = (innerSL Real : E →L[Real] E →L[Real] Real) v w := rfl
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

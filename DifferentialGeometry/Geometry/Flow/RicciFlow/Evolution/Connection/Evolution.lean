@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelVa
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -32,8 +31,8 @@ variable {u : Set M}
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelMetricVariationEquationInFrameOn_of_metricVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -49,7 +48,7 @@ theorem christoffelMetricVariationEquationInFrameOn_of_metricVariation
     (hmetric :
       MetricCovDerivDerivativeComponentsInFrameOnLocal
         (I := I) S D frame u metricCovDerivDt)
-    (hunique : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+    (hunique : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
       UniqueDiffWithinAt Real D.carrier (t : Real)) :
     ChristoffelMetricVariationEquationInFrameOn
       (I := I) S D gInv frame hframe metricCovDerivDt :=
@@ -63,8 +62,8 @@ theorem christoffelMetricVariationEquationInFrameOn_of_metricVariation
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem christoffelEvolution_of_inverseMetricDerivative
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -72,7 +71,7 @@ private theorem christoffelEvolution_of_inverseMetricDerivative
     (hu : IsOpen u)
     (metricCovDerivDt nablaRic :
       Real -> M -> Idx -> Idx -> Idx -> Real)
-    (hInvDeriv : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hInvDeriv : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M), x ∈ u -> forall a b : Idx,
       HasDerivWithinAt (fun s : Real => gInv s x a b)
         (gInvDt (t : Real) x a b) D.carrier (t : Real))
@@ -111,8 +110,8 @@ private theorem christoffelEvolution_of_inverseMetricDerivative
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolution_of_metricFrameTimeRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -137,8 +136,8 @@ theorem christoffelEvolution_of_metricFrameTimeRegularity
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaEvolutionLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -165,8 +164,8 @@ theorem gammaEvolutionLocal
 
 omit [SigmaCompactSpace M] in
 theorem christoffelEvolution_of_spacetimeSmoothMetric
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -194,8 +193,8 @@ theorem christoffelEvolution_of_spacetimeSmoothMetric
 
 omit [SigmaCompactSpace M] in
 theorem evolution_christoffel_inFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -209,14 +208,14 @@ theorem evolution_christoffel_inFrame
     (hnabla :
       NablaRicciComponentsByConnectionInFrameOn
         (I := I) S frame u nablaRic)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (hx : x ∈ u)
     (i j k : Idx) :
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (S.connection s) frame hframe x i j k)
-      (DifferentialGeometry.Tensor.Coordinates.ricciFlowChristoffelEvolutionRHSInFrame
+      (DifferentialGeometry.Geometry.Coordinates.Connection.ricciFlowChristoffelEvolutionRHSInFrame
         (nablaRicLastRaisedInFrame (M := M) gInv nablaRic)
         (nablaRicDirectionRaisedInFrame (M := M) gInv nablaRic)
         (t : Real) x i j k)
@@ -233,8 +232,8 @@ theorem evolution_christoffel_inFrame
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolution_of_ricciFlowMetricVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -253,7 +252,7 @@ theorem christoffelEvolution_of_ricciFlowMetricVariation
         (I := I) S D frame u metricCovDerivDt)
     (hmetricRicci :
       MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic)
-    (hunique : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+    (hunique : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
       UniqueDiffWithinAt Real D.carrier (t : Real)) :
     ChristoffelEvolutionEquationInFrameOn
       (I := I) S D gInv frame hframe nablaRic :=
@@ -265,8 +264,8 @@ theorem christoffelEvolution_of_ricciFlowMetricVariation
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolution_of_koszul
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)

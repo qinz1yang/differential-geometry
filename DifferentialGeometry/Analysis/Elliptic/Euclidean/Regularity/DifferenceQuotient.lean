@@ -16,7 +16,7 @@ noncomputable section
 open MeasureTheory Filter
 open DifferentialGeometry.Analysis.Sobolev
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -35,7 +35,7 @@ theorem integral_sq_nirenbergTestFunction_le
     {N : ℝ} (h_fderiv_η : ∀ x : E,
       |(fderiv ℝ η x) (EuclideanSpace.single k 1)| ≤ N)
     (h : ℝ) :
-    ∫ x, (nirenbergTestFunction k h η u x)^2 ∂(volume : Measure E) ≤
+    ∫ x, (Nirenberg.TestFunction.nirenbergTestFunction k h η u x)^2 ∂(volume : Measure E) ≤
       8 * N^2 *
         ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) +
       2 * ∫ x, (η x)^2 * (diffQuot k h g x)^2
@@ -45,7 +45,7 @@ theorem integral_sq_nirenbergTestFunction_le
   have hda : ∀ x : E,
       |(fderiv ℝ (fun y : E => (η y)^2) x) (EuclideanSpace.single k 1)| ≤ 2 * N := by
     intro x
-    rw [fderiv_cutoff_sq_apply hη, abs_mul, abs_mul,
+    rw [Nirenberg.TestFunction.fderiv_cutoff_sq_apply hη, abs_mul, abs_mul,
       abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     have hcutoff : 2 * |η x| ≤ 2 := by linarith [hη_bound x]
     exact mul_le_mul hcutoff (h_fderiv_η x) (abs_nonneg _) (by norm_num)
@@ -71,7 +71,7 @@ theorem integral_sq_nirenbergTestFunction_le
     (fun x => sq_nonneg (η x))
     (fun x => (sq_le_one_iff_abs_le_one (η x)).mpr (hη_bound x)) hN hda
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
 
 end
 
@@ -81,9 +81,9 @@ noncomputable section
 
 open MeasureTheory Set
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal BigOperators
 
 namespace DeGiorgi
@@ -247,7 +247,7 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
         2 * ∫ x, eta x ^ 2 * (diffQuot k h (g k) x) ^ 2
           ∂(volume : Measure E) := by
     intro h _ _
-    refine integral_sq_nirenbergTestFunction_le hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
+    refine DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.integral_sq_nirenbergTestFunction_le hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
       heta heta_cpt (fun x => ?_) (fun x => ?_) h
     · have hx := heta_range (Set.mem_range_self x)
       exact abs_le.mpr ⟨by linarith [hx.1], hx.2⟩

@@ -321,7 +321,7 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 def unitIntervalCollaredGluing : CollaredGluing (𝓡∂ 1) (Icc (0 : ℝ) 1) (Fin 1) := by
   classical

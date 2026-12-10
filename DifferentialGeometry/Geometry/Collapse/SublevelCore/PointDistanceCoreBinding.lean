@@ -60,10 +60,10 @@ theorem sublevel_eq_discCore_trans_symm
 
 end Generic
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -96,7 +96,7 @@ theorem point_distance_core_isotopy_discCore
     (V : (x : M) → TangentSpace I x)
     (hVB : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
     (hVdir : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 →
-      ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm p x, g.inner x (V x) w ≤ -(1 / 4))
+      ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p x, g.inner x (V x) w ≤ -(1 / 4))
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F Vb) M ∞) {c : ℝ} (hc : 0 < c)
     {u : M → ℝ} (hue : ∀ x, u x = c * ‖(e.symm x).2‖)
     {T₀ : ℝ} (hT₀pos : 0 < T₀) (hT₀ : {x | u x ≤ T₀} ⊆ Metric.ball p (1 / 2))
@@ -149,13 +149,13 @@ theorem point_distance_core_isotopy_discCore
 
 end Bundle
 
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 variable [ConnectedSpace M] [T2Space (TangentBundle I M)]
 
 theorem point_distance_core_normalFlow_discCore
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
-    {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (hScomp : IsCompact S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : Comparison.relBoundary I S = ∅) (hScomp : IsCompact S)
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯) (ϕ : Flow ℝ M) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     (hIntegral : ∀ q, IsMIntegralCurve (fun t => ϕ t q) V)
     (hVB : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
@@ -229,12 +229,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Topology.Morse
 
 theorem point_distance_core_unitDisc_diffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
-    {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (hScomp : IsCompact S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : Comparison.relBoundary I S = ∅) (hScomp : IsCompact S)
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯) (ϕ : Flow ℝ M) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     (hIntegral : ∀ q, IsMIntegralCurve (fun t => ϕ t q) V)
     (hVB : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
@@ -268,8 +268,8 @@ theorem point_distance_core_unitDisc_diffeomorph
                 𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
           {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ ρ} ∧
           let _ := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ))
-            (V := normalBundleFiber g S) (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
-          let _ := discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) ρ hρ
+            (V := normalBundleFiber g S) (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+          let _ := discCoreChartedSpace e' (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) ρ hρ
           Nonempty (Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
             (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
             {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -283,7 +283,7 @@ theorem point_distance_core_unitDisc_diffeomorph
   obtain ⟨-, -, -, -, -, -, e', -, hD⟩ := hiso ρ hρ
   have hρpos : 0 < ρ := (hℓ.trans_lt hℓT₀).trans hρ.1
   exact ⟨hρpos, e', hD,
-    ⟨unitDiscCoreDiffeomorph e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) ρ hρpos⟩⟩
+    ⟨unitDiscCoreDiffeomorph e' (DifferentialGeometry.Geometry.Comparison.Soul.normalBundle_totalSpace_finrank (I := I) S) ρ hρpos⟩⟩
 
 end
 

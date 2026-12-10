@@ -42,12 +42,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Bounds.Curvature
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -56,23 +56,23 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance LocalWindow.flowJetsTopology {D : RealTimeInterval}
+local instance flowJetsTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance flowJetsCharted {D : RealTimeInterval}
+private local instance flowJetsCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance flowJetsSmooth {D : RealTimeInterval}
+private local instance flowJetsSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance flowJetsC1 {D : RealTimeInterval}
+private local instance flowJetsC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance flowJetsC2 {D : RealTimeInterval}
+private local instance flowJetsC2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance LocalWindow.flowJetsT2 {D : RealTimeInterval}
+local instance flowJetsT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance flowJetsSigma {D : RealTimeInterval}
+private local instance flowJetsSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance flowJetsTangentT2 {D : RealTimeInterval}
+private local instance flowJetsTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
@@ -106,7 +106,7 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
           riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
   intro A hA T hT p
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨c, hcpos, hc⟩ := hlower (T + 1) (by linarith)
@@ -141,7 +141,7 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
       exact ht.2
     have hcompleteMinus : RiemannianMetricComplete (I := I)
         ((X.term i).S.metric (-(T + 1))) :=
-      ⟨MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-(T + 1)))
+      ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-(T + 1)))
         (hcomplete.complete_on i (-(T + 1)) hmem)⟩
     have hball : IsCompact {y : (X.term i).M |
         riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x y ≤
@@ -151,7 +151,7 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
     have hcurv : ∀ t ∈ Set.Icc (-(T + 1) : ℝ) 0, ∀ y : (X.term i).M,
         riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
+          CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
       intro t ht y hy
       change (X.term i).rmNormSq (I := I) t y ≤ K ^ 2
       rw [hRK] at hy
@@ -195,7 +195,7 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
     have hcenter : riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x x ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) :=
       (riemannianEDistOf_self (I := I) ((X.term i).S.metric (-(T + 1))) x).le.trans bot_le
-    have hb := shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
+    have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
       (X.term i).isSolution hdim (a := -(T + 1)) (b := 0) (K := K) (R := R)
       (by linarith) hKpos hRpos hcarrier hregular x hball hcurv p t
       ⟨by linarith [ht.1], ht.2⟩ x hcenter
@@ -241,15 +241,15 @@ theorem exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
           riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
   by_cases hE : Module.finrank ℝ E ≤ 1
   · intro A _hA T _hT p
     refine ⟨0, le_rfl, Filter.Eventually.of_forall fun i => ?_⟩
     intro _ _ _ t _ht x _hx
-    rw [curvDerivNorm_eq_zero_of_finrank_le_one (I := I)
+    rw [DimensionOne.curvDerivNorm_eq_zero_of_finrank_le_one (I := I)
       ((X.term i).S.metric t) hE p x]
   · exact curvDerivNorm_on_window_of_two_le_finrank X hD hcomplete (by omega) hlocal hlower
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Bounds.Curvature
 
 end

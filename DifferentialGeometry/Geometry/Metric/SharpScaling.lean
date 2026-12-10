@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Metric
 

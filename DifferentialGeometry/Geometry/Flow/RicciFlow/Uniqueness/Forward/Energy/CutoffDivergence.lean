@@ -9,15 +9,14 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffSq)
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Elliptic DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic
 open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -36,14 +35,14 @@ theorem forward_uniqueness_integral_cutoff_divergence_le
       (CovariantDerivative.riemannCurvature04At (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
         (metricCov_smooth (I := I) (g₂ t)) x) ≤ BP)
     (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₂ t) x) ≤ Background) :
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background) :
     let S := forwardUniquenessSfield (I := I) g₁ g₂ t
     let U := forwardUniquenessUflux (I := I) g₁ g₂ t
     let A := metricNabla0S (I := I) (g₁ t) S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
     let C_U := 32 * (Module.finrank ℝ E : ℝ) ^ 5 * B₂ +
       8 * (Module.finrank ℝ E : ℝ) ^ 10 * (BP * Background)
     let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
@@ -89,16 +88,16 @@ theorem forward_uniqueness_integral_corrected_cutoff_divergence_le
       (CovariantDerivative.riemannCurvature04At (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
         (metricCov_smooth (I := I) (g₂ t)) x) ≤ BP)
     (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₂ t) x) ≤ Background) :
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background) :
     let n : ℝ := Module.finrank ℝ E
     let S := forwardUniquenessSfield (I := I) g₁ g₂ t
     let U := forwardUniquenessUflux (I := I) g₁ g₂ t -
       forwardUniquenessReloweringFlux (I := I) g₁ g₂ t
     let A := metricNabla0S (I := I) (g₁ t) S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
     let C_U := 32 * n ^ 5 * B₂ + 8 * n ^ 10 * (BP * Background)
     let C_V := 4 * n ^ 15 * C ^ 7 * B₁ +
       (16 * n ^ 18 * C ^ 8 + 32 * n ^ 19 * C ^ 6) * B₀ * BH

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry
 open Curvature Operator Connection
 open DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+open DifferentialGeometry.Topology.Covering.UniversalCover
 variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -35,8 +35,8 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_rank_one
     (by simp [DifferentialGeometry.Topology.Morse.MorseModel])
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := I)
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   have hdim : Module.finrank Real (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
@@ -80,7 +80,7 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_rank_one
     rw [liftTangentSubbundle_fiber]
   · intro y
     have hprod := metricScalarAt_prod_flat P.metricN y (0 : Real)
-    have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+    have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
       (I := (𝓘(Real, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(Real, Real))
       (J := I) (g := liftedMetric (I := I) g) (Phi := P.F) (x := (y, 0))
     have heqscalar := congrArg

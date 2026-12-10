@@ -15,6 +15,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 set_option autoImplicit false
@@ -26,13 +28,13 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u v w
 
@@ -75,12 +77,12 @@ theorem exists_finite_model_exact_splitting
             TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) := ⟨G.toRiemannianMetric⟩
           IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N),
         ConnectedSpace N ∧
-        PointedGHConverges (fun i => p (φ i)) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => p (φ i)) q ∧
         (∀ i, q ∈ (j i).source ∧ j i q = p (φ i)) ∧
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin n))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -92,7 +94,7 @@ theorem exists_finite_model_exact_splitting
           0 ≤ G.sectionalCurvature x v w) ∧
         ∃ (W : Type) (m : MetricSpace W), letI := m
           ∃ (w : W), ProperSpace W ∧ CompleteSpace W ∧
-            PointedGHConverges (fun i => b (φ i)) w ∧
+            DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => b (φ i)) w ∧
             ∃ e : N ≃ᵢ WithLp 2 (F × W), e q = WithLp.toLp 2 (a, w) ∧
               (∀ C : Set N, Bornology.IsBounded C →
                 TendstoUniformlyOn (fun i x => ((Φ (φ i)).toFun (j i x)).fst)
@@ -102,9 +104,9 @@ theorem exists_finite_model_exact_splitting
                letI : RiemannianBundle (fun x : N =>
                    TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) := ⟨G.toRiemannianMetric⟩
                letI : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N := hRiem
-               letI := splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
+               letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
                  (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
-               letI := splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
+               letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
                  (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
                ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, F)
                  ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2) (fun x => (e x).fst) ∧
@@ -114,7 +116,7 @@ theorem exists_finite_model_exact_splitting
                (letI : RiemannianBundle (TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ
                      (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ) :
                    {x : N // (e x).fst = 0} → Type _) :=
-                 ⟨(inducedMetric (finiteOrderMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
+                 ⟨(DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric (finiteOrderMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
                    (finiteOrderMetricReindex_enorm K hK G) e).toRiemannianMetric⟩
                 IsRiemannianManifold 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
                    Module.finrank ℝ F) → ℝ) {x : N // (e x).fst = 0}) ∧
@@ -122,42 +124,42 @@ theorem exists_finite_model_exact_splitting
                (∀ (z : {x : N // (e x).fst = 0})
                  (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
                    Module.finrank ℝ F) → ℝ) z),
-                 0 ≤ (inducedMetric (finiteOrderMetricReindex K hK G)
+                 0 ≤ (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric (finiteOrderMetricReindex K hK G)
                    (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G)
                    e).sectionalCurvature z v w) ∧
                ContMDiff ((𝓘(ℝ, F)).prod 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
                    Module.finrank ℝ F) → ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
                  ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
-                 (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                 (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                    (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e) ∧
                ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
                  ((𝓘(ℝ, F)).prod 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
                    Module.finrank ℝ F) → ℝ))
                  ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
-                 (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                 (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                    (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e).symm ∧
                (∀ p : F × {x : N // (e x).fst = 0},
-                 splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                 DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                    (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e p =
                    e.symm (toLp 2 (p.1, (e p.2.val).snd))) ∧
                (∀ (p : F × {x : N // (e x).fst = 0})
                  (v w : TangentSpace ((𝓘(ℝ, F)).prod 𝓘(ℝ, Fin (Module.finrank ℝ
                    (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ)) p),
-                 G.inner (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                 G.inner (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                      (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e p)
                    (mfderiv ((𝓘(ℝ, F)).prod 𝓘(ℝ, Fin (Module.finrank ℝ
                        (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ))
                      𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-                     (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                     (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                        (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e)
                      p v)
                    (mfderiv ((𝓘(ℝ, F)).prod 𝓘(ℝ, Fin (Module.finrank ℝ
                        (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ))
                      𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-                     (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+                     (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
                        (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e)
                      p w) =
-                 inner ℝ v.1 w.1 + (inducedMetric (finiteOrderMetricReindex K hK G)
+                 inner ℝ v.1 w.1 + (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric (finiteOrderMetricReindex K hK G)
                    (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G)
                    e).inner p.2 v.2 w.2)) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
@@ -210,12 +212,12 @@ theorem finite_cheeger_gromov_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0
         (letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
           ⟨G.toRiemannianMetric⟩
          IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N) ∧
-        PointedGHConverges (fun i => p (φ i)) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => p (φ i)) q ∧
         (∀ i, q ∈ (j i).source ∧ j i q = p (φ i)) ∧
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin 3))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x).symm))
             (chartCoeff G x)) ∧
@@ -276,20 +278,20 @@ theorem exists_finite_model_line_splitting_factor
         letI : RiemannianBundle (fun x : N =>
           TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) := ⟨G.toRiemannianMetric⟩
         letI : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N := hRiem
-        letI := splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
+        letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
           (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
-        letI := splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
+        letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
           (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
         CompleteSpace {x : N // (e x).fst = 0} ∧
         (∀ (z : {x : N // (e x).fst = 0})
           (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
             Module.finrank ℝ ℝ) → ℝ) z),
-          0 ≤ (inducedMetric (finiteOrderMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
+          0 ≤ (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric (finiteOrderMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
             (finiteOrderMetricReindex_enorm K hK G) e).sectionalCurvature z v w) ∧
         ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
             Module.finrank ℝ ℝ) → ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
           ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
-          (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
+          (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
             (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e) := by
   obtain ⟨-, -, N, mN, cN, hMN, G, -, -, hprop, hRiem, -, -, -, -, -, -, -, -, W, m, -, -, -, -,
       e, -, -, -, -, -, hcZ, hsecZ, hΨ, -, -, -⟩ :=

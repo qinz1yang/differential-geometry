@@ -11,20 +11,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartH2NonSmooth
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -69,7 +66,7 @@ theorem exists_weak_second_partial_bound_by_geometric_constant
                   ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)) := by
   classical
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
-    uniform_diffQuot_weakPartial_bound_quantitative
+    ChartBilinear.UniformDiffQuotBoundFromDomain.uniform_diffQuot_weakPartial_bound_quantitative
       (I := I) (M := M) (E := E) (H := H) (g := g) (α := α)
       hη hη_support hη_range hN h_fderiv_eta hΩ' hΩ'_chart hΩ'_compact
       hη_in_Ω' hR₀_pos hh_support_in_Ω' hη_one_on_Ω'' hΩ''_open.measurableSet
@@ -90,7 +87,7 @@ theorem exists_weak_second_partial_bound_by_geometric_constant
       i k
   exact ⟨g_ik, hg_ik_memLp, hg_ik_partial, hg_ik_norm⟩
 
-end ChartH2NonSmooth
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk

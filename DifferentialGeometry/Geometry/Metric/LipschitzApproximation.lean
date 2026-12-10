@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff Manifold BigOperators
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {ι E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,4 +35,4 @@ theorem exists_contMDiff_approx_with_mvfderiv_bound_of_local
       obtain ⟨U, hU, hxU, hloc⟩ := hlocal x
       exact ⟨U, hU.mem_nhds hxU, hloc⟩) hε
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric

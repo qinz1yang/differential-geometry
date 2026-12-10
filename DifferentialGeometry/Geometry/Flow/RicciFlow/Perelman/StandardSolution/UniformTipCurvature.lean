@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
@@ -44,10 +44,10 @@ theorem exists_uniform_positive_standard_tip_ricci_bound
   have hL' : 0 ≤ L' := Finset.sum_nonneg (fun q _ => hL q)
   have hcp : MetricCPConvergenceOn {(0 : (EuclideanSpace ℝ (Fin 3)))} 2
       (fun i => (S (rho (σ i))).val.metric (t (rho (σ i))))
-      (Q.val.metric a) Geometry.Neck.StandardCap.metric := by
+      (Q.val.metric a) DifferentialGeometry.Geometry.Neck.metric := by
     apply metricCPConvergenceOn_of_uniform_approximation_of_lipschitz
       (G := fun i r => (S (rho (σ i))).val.metric r) (g := Q.val.metric)
-      Geometry.Neck.StandardCap.metric isCompact_singleton hL' ?_ ?_ (Eventually.of_forall fun i => ht (rho (σ i))) ha htime
+      DifferentialGeometry.Geometry.Neck.metric isCompact_singleton hL' ?_ ?_ (Eventually.of_forall fun i => ht (rho (σ i))) ha htime
     · intro ε hε
       obtain ⟨N, hN⟩ := hconv {0} isCompact_singleton 2 ε hε
       exact ⟨N, fun i hi r hr => hN (σ i) (hi.trans (hσ.id_le i)) r ⟨hr.1, hr.2.trans_lt hTT'⟩⟩
@@ -84,7 +84,7 @@ theorem exists_uniform_standard_tip_ricci_lower_bound_of_metric_close
       ∀ (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3))) (g : SmoothRiemannianMetric (𝓡 3) U)
         (x : U), x.val = 0 →
       (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g ((S.val.metric t).restrictOpen U)
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ ε) →
       ∀ v : TangentSpace (𝓡 3) x,
         c * g.inner x v v ≤ ricciTensor g x v v := by
   have hlt : ENNReal.ofReal θ < uniformStandardLifetime := by
@@ -107,7 +107,7 @@ theorem exists_uniform_standard_tip_ricci_lower_bound_of_metric_close
   have hsmall (j : ℕ) (hj : j ≤ 2) : metricDerivNorm j g G G x ≤ δ := by
     have hb := hreference U S t ht g G j hj x
     have hs : (∑ k ∈ Finset.range 3, metricDerivNorm k g G
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) x) ≤ 3 * ε := by
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x) ≤ 3 * ε := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, ε := Finset.sum_le_sum fun k hk =>
           hclose k (by have := Finset.mem_range.mp hk; omega)

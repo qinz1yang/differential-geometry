@@ -14,7 +14,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -117,12 +117,12 @@ theorem ProductFibredPiece.pantsInteriorGeometry_model (P : ProductFibredPiece T
 
 end Piece
 
-def pantsBlockInteriorGeometry {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+def pantsBlockInteriorGeometry {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
     (hk : d.k = 3) (h : PantsQuotientDiffeo) :
     B.presentation.cutCarrier.InteriorGeometry (B.presentation.components.piece (B.piece none)) :=
   B.product.pantsInteriorGeometry hk h
 
-theorem pantsBlockInteriorGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem pantsBlockInteriorGeometry_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (hk : d.k = 3) (h : PantsQuotientDiffeo) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace B.presentation.cutCarrier.model ∞
       (M := B.presentation.cutCarrier.pieceInterior
@@ -134,7 +134,7 @@ theorem pantsBlockInteriorGeometry_model {W : CompactCarrier.{u}} {d : SeifertDa
   rfl
 
 def FilledPantsBlockGeometry : Prop :=
-  ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d), d.k = 3 →
+  ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (B : SeifertBlock W d), d.k = 3 →
     0 < d.fillingCount → ∀ (hopen : 0 < d.ports) (hgood : ¬ d.IsSolidTorus), B.IsGoodBlock →
       d.openModelOf hopen hgood = .hyperbolicProduct →
         ∃ G : W.InteriorGeometry ⊤,
@@ -144,4 +144,4 @@ def FilledPantsBlockGeometry : Prop :=
             (M := W.pieceInterior ⊤)
           G.model = ThurstonModel.hyperbolicProduct
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -21,7 +21,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Slicing
 
 open Currents
 open CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 private theorem continuous_left_inverse :
     ∀ (n P : ℕ), ∃ Λ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin P)) → (EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin n)),

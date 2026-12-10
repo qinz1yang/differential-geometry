@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -39,7 +39,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
     (hR : Tendsto (fun n => (G n).flow.scalar (t n) (y n)) atTop atTop)
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (hW : ∀ n x, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, (G n).DerivativeBoundBefore Ctime (q n) (t n))
@@ -98,7 +98,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
     trivial
   let x : ∀ k, ((Asl k).restrictIncoming le_rfl (Asl k).lt le_rfl).terminalRegularOpen :=
     fun k => ⟨y (φ k), hU k (y (φ k))⟩
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces
     (fun k => H (φ k)) (fun k => t (φ k)) Asl (fun k => hG (φ k))
     (fun k => (hend (φ k)) ▸ ht (φ k)) Ctime Cgrad (fun k => q (φ k)) (fun k => hq (φ k))
@@ -143,7 +143,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
         have hle : Real.sqrt (8 * M) *
             (1 / Real.sqrt ((G (φ k)).flow.scalar (t (φ k)) (y (φ k))) +
               ∑ j ∈ Finset.range (N + 1), δ j) < Real.sqrt 8 * D (φ k) := by
-          have hDD' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+          have hDD' : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
               Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
               (1 / Real.sqrt ((G (φ k)).flow.scalar (t (φ k)) (y (φ k))) +
                 ∑ j ∈ Finset.range (N + 1), δ j) < Real.sqrt 8 * D (φ k) := hDD
@@ -424,7 +424,7 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     ?_⟩
   refine ((L n).isCompact_scalar_sublevel
     (Q * metricScalarAt (L n).metric (x n))).of_isClosed_subset
-    (isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (L n).metric
+    (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (L n).metric
       (x n)) continuous_const) fun w hw => hn w ?_
   exact lt_of_le_of_lt hw ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hlt)
 
@@ -458,7 +458,7 @@ theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange
         (H n).initialMetric (Fin.last (H n).eventCount))
       (L : ∀ n, (G n).TerminalLimitMetric) (hsing : ∀ n, (G n).SingularEndpoint)
       (parameters : ℕ → CutoffParameters) (εP Λ : ℕ → ℝ)
-      (P : ∀ n, TerminalCorePresentation
+      (P : ∀ n, Contract.TerminalCorePresentation
         { stage := (H n).stage (Fin.last (H n).eventCount)
           startTime := (H n).time (Fin.last (H n).eventCount)
           endTime := s n

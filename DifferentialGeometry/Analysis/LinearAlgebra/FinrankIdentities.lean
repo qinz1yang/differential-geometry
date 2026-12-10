@@ -91,7 +91,7 @@ theorem finrank_torus_line :
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 theorem not_forall_finrank_eq_of_finrank_ne_two :
     ¬ (∀ V W : Submodule ℝ (Fin 3 → ℝ),
@@ -111,4 +111,4 @@ theorem not_forall_finrank_eq_of_finrank_ne_two :
   rw [h0, h3] at hres
   norm_num at hres
 
-end DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+end DifferentialGeometry.Analysis.LinearAlgebra

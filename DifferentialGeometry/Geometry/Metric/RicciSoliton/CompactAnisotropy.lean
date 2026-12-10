@@ -15,10 +15,10 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open Curvature Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -62,7 +62,7 @@ theorem gradientRicciSoliton_ricciReactionDefectAt_eq_zero_of_compact_of_finrank
     have hact := tangentSectionAction_contMDiff (I := I) V U.contMDiff
     have heq : (fun y : M =>
         g.inner y (gradFun (I := I) g U y) (gradFun (I := I) g A y)) =
-        tangentSectionAction (I := I) V U := by
+        DirectionalDerivative.tangentSectionAction (I := I) V U := by
       funext y
       rw [tangentSectionAction_eq_inner_grad_g (I := I) g U V y]
       simp only [V, grad_g_apply]
@@ -73,7 +73,7 @@ theorem gradientRicciSoliton_ricciReactionDefectAt_eq_zero_of_compact_of_finrank
     exact ((U.contMDiff.continuous.mul hweighted.continuous).add hinner.continuous).mul
       (Real.continuous_exp.comp f.contMDiff.continuous.neg)
   have hkint : Integrable k μ := by
-    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hkcont (HasCompactSupport.of_compactSpace _)
   have hkformula (y : M) :
       k y =

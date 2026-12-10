@@ -14,12 +14,13 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_regularizedStage_Ioo)
 
 universe u
 
@@ -29,20 +30,20 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : 
 open Classical in
 variable (H) in
 private def pieceLagrangian (hle : first ≤ last) (T v : ℝ) (p : (H.stage last).Carrier)
-    (j : H.StageInterval first last) (Z : ThreeSpace) (r : ℝ) : ℝ :=
-  if hZ : (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p then
+    (j : H.StageInterval first last) (Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (r : ℝ) : ℝ :=
+  if hZ : (Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpDomain hle T v p then
     H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p ⟨Z, hZ⟩ j) r
   else 0
 
-private theorem pieceLagrangian_of_mem (j : H.StageInterval first last) {Z : ThreeSpace}
-    (hZ : (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p) (r : ℝ) :
+private theorem pieceLagrangian_of_mem (j : H.StageInterval first last) {Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hZ : (Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpDomain hle T v p) (r : ℝ) :
     H.pieceLagrangian hle T v p j Z r =
       H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p ⟨Z, hZ⟩ j) r := by
   unfold pieceLagrangian
   exact dite_eq_left hZ
 
-private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
-    (hZ₀ : (Z₀ : TangentSpace ThreeModel p) ∈ H.historyLExpOpenDomain hle T v p)
+private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hZ₀ : (Z₀ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpOpenDomain hle T v p)
     (j : H.StageInterval first last) {r : ℝ}
     (hr : r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :
     ContinuousAt (fun Z => H.pieceLagrangian hle T v p j Z r) Z₀ := by
@@ -63,10 +64,10 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
   have hopen : IsOpen (V ×ˢ K) := hV.prod hK
   have hG := continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one W.S W.solution T hV hK
     (hβ.of_le (by decide)) subset_rfl fun s hs => W.mem_carrier (Ioo_subset_Icc_self (hKW hs))
-  have hpair : ContinuousAt (fun Z : ThreeSpace => (Z, r)) Z₀ :=
+  have hpair : ContinuousAt (fun Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (Z, r)) Z₀ :=
     continuousAt_id.prodMk continuousAt_const
   have hGc : ContinuousAt (fun Z => lRegularizedLagrangian W.S T (fun s => β (Z, s)) r) Z₀ :=
-    ContinuousAt.comp (f := fun Z : ThreeSpace => (Z, r))
+    ContinuousAt.comp (f := fun Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (Z, r))
       ((hG (Z₀, r) ⟨hZ₀V, hrK⟩).continuousAt (hopen.mem_nhds ⟨hZ₀V, hrK⟩)) hpair
   refine hGc.congr ?_
   filter_upwards [hV.mem_nhds hZ₀V] with Z hZ
@@ -77,10 +78,10 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
     filter_upwards [hO.mem_nhds ⟨hrK, hr⟩] with s hs
     exact hrep Z hZ ⟨j.val, hjW⟩ s ⟨hs.1, mem_regularizedStage_Ioo W.nonneg (hKW hs.1)
       (mem_Ioo_of_mem_regularizedStage_Ioo hs.2)⟩
-  have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (fun s => β (Z, s)) r :=
+  have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun s => β (Z, s)) r :=
     ((((hβ (Z, r) ⟨hZ, hrK⟩).contMDiffAt (hopen.mem_nhds ⟨hZ, hrK⟩)).comp r
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by decide))
-  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageRegularizedLagrangian_congr_nhds
+  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageRegularizedLagrangian_congr_nhds
     j.val T hev, H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j.val W.S
     (W.f ⟨j.val, hjW⟩) (W.localDiffeomorph _) T hmd
     (W.metric ⟨j.val, hjW⟩ r (mem_regularizedStage_Ioo W.nonneg (hKW hrK) hIoo))]
@@ -92,9 +93,9 @@ private theorem neg_le_stageRegularizedLagrangian
     (hr : r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :
     -(2 * B * r ^ 2) ≤ H.stageRegularizedLagrangian j.val T β r := by
   have hsc := hfloor j.val _ (H.mapsTo_regularizedStage_Ioo T 0 v j.val hr) (β r)
-  have hkin : 0 ≤ (H.stageMetric j.val (T - r ^ 2)).inner (β r) (lVelocity (I := ThreeModel) β r)
-      (lVelocity (I := ThreeModel) β r) := by
-    by_cases h0 : lVelocity (I := ThreeModel) β r = 0
+  have hkin : 0 ≤ (H.stageMetric j.val (T - r ^ 2)).inner (β r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) β r)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) β r) := by
+    by_cases h0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) β r = 0
     · rw [h0]
       simp
     · exact ((H.stageMetric j.val _).pos _ _ h0).le
@@ -113,8 +114,8 @@ private theorem regularizedStage_le_of_mem_historyLExpDomain (hv : 0 < v)
 
 private theorem lowerSemicontinuousAt_integral_pieceLagrangian
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
-      -B ≤ metricScalarAt (H.stageMetric j t) x) (hv : 0 < v) {Z₀ : ThreeSpace}
-    (hZ₀ : (Z₀ : TangentSpace ThreeModel p) ∈ H.historyLExpOpenDomain hle T v p)
+      -B ≤ metricScalarAt (H.stageMetric j t) x) (hv : 0 < v) {Z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hZ₀ : (Z₀ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpOpenDomain hle T v p)
     (j : H.StageInterval first last) :
     LowerSemicontinuousAt (fun Z => ∫ r in Ioo (H.regularizedStageStart T 0 j.val)
       (H.regularizedStageEnd T v j.val), H.pieceLagrangian hle T v p j Z r) Z₀ := by
@@ -134,7 +135,7 @@ private theorem lowerSemicontinuousAt_integral_pieceLagrangian
     change Integrable ((fun _ : ℝ => (0 : ℝ)) ⊓ fun r : ℝ => -(2 * B * r ^ 2))
       (volume.restrict I)
     exact (integrable_const (0 : ℝ)).inf hneg
-  have hfint : ∀ Z : ThreeSpace,
+  have hfint : ∀ Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
       Integrable (H.pieceLagrangian hle T v p j Z) (volume.restrict I) := by
     intro Z
     by_cases hZ : Z ∈ H.historyLExpDomain hle T v p
@@ -147,7 +148,7 @@ private theorem lowerSemicontinuousAt_integral_pieceLagrangian
         simp only [pieceLagrangian, dite_eq_right hZ]
       rw [hzero]
       exact integrable_zero ℝ ℝ (volume.restrict I)
-  have hbound : ∀ Z : ThreeSpace, ∀ᵐ r ∂(volume.restrict I),
+  have hbound : ∀ Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ∀ᵐ r ∂(volume.restrict I),
       (0 : ℝ) ⊓ (-(2 * B * r ^ 2)) ≤ H.pieceLagrangian hle T v p j Z r := by
     intro Z
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
@@ -165,7 +166,7 @@ private theorem lowerSemicontinuousAt_integral_pieceLagrangian
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
     exact continuousAt_pieceLagrangian hv hZ₀ j hr
   exact MeasureTheory.lowerSemicontinuousAt_integral_of_continuousAt_of_integrable_le
-    (X := ThreeSpace) (x₀ := Z₀) (μ := volume) (s := I) hg hbound hfint hcont
+    (X := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (x₀ := Z₀) (μ := volume) (s := I) hg hbound hfint hcont
 
 private theorem historyLCurve_last_zero (Z : H.historyLExpDomain hle T v p) :
     H.historyLCurve hle T v p Z ⟨last, hle, le_rfl⟩ 0 = p := by
@@ -184,15 +185,15 @@ private theorem historyLCurve_last_zero (Z : H.historyLExpDomain hle T v p) :
 
 private theorem measurableSet_historyMinDomain_of_isOpen
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
-      -B ≤ metricScalarAt (H.stageMetric j t) x) (hv : 0 < v) {U : Set ThreeSpace}
+      -B ≤ metricScalarAt (H.stageMetric j t) x) (hv : 0 < v) {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hU : IsOpen U) (hKU : H.historyMinDomain hle T B v p ⊆ U)
-    (hUd : U ⊆ H.historyLExpDomain hle T v p) {f : ThreeSpace → (H.stage first).Carrier}
+    (hUd : U ⊆ H.historyLExpDomain hle T v p) {f : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → (H.stage first).Carrier}
     (hf : ContinuousOn f U)
     (hfeq : ∀ Z (hZ : Z ∈ H.historyLExpDomain hle T v p), f Z = H.historyLExp hle T v p ⟨Z, hZ⟩)
-    {L : ThreeSpace → ℝ} (hL : ∀ Z ∈ U, LowerSemicontinuousAt L Z)
+    {L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → ℝ} (hL : ∀ Z ∈ U, LowerSemicontinuousAt L Z)
     (hLeq : ∀ Z (hZ : Z ∈ H.historyLExpDomain hle T v p),
       L Z = H.historyLAction hle T v p ⟨Z, hZ⟩) :
-    @MeasurableSet ThreeSpace (borel ThreeSpace) (H.historyMinDomain hle T B v p) := by
+    @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (H.historyMinDomain hle T B v p) := by
   set c := H.regularizedCost first last hle T B 0 v p with hcdef
   have hchar : ∀ Z ∈ U, Z ∈ H.historyMinDomain hle T B v p ↔ ((L Z : ℝ) : WithTop ℝ) ≤ c (f Z) := by
     intro Z hZU
@@ -224,7 +225,7 @@ private theorem measurableSet_historyMinDomain_of_isOpen
         hAC, historyLCurve_last_zero Zd, le_antisymm hle' hcle, ?_⟩
       rw [hact]
       exact WithTop.coe_ne_top
-  set O : Set ThreeSpace := {Z | Z ∈ U ∧ c (f Z) < ((L Z : ℝ) : WithTop ℝ)} with hOdef
+  set O : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := {Z | Z ∈ U ∧ c (f Z) < ((L Z : ℝ) : WithTop ℝ)} with hOdef
   have hKeq : H.historyMinDomain hle T B v p = U \ O := by
     ext Z
     constructor
@@ -239,25 +240,25 @@ private theorem measurableSet_historyMinDomain_of_isOpen
       hU hf (upperSemicontinuous_regularizedCost (hle := hle) (p := p) hv hfloor)
       (fun Z hZ => (hL Z hZ).lowerSemicontinuousWithinAt U)
   rw [hKeq]
-  have hUm : @MeasurableSet ThreeSpace (borel ThreeSpace) U :=
+  have hUm : @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) U :=
     MeasurableSpace.measurableSet_generateFrom hU
-  have hOm : @MeasurableSet ThreeSpace (borel ThreeSpace) O :=
+  have hOm : @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) O :=
     MeasurableSpace.measurableSet_generateFrom hO
-  exact @MeasurableSet.diff ThreeSpace (borel ThreeSpace) U O hUm hOm
+  exact @MeasurableSet.diff DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) U O hUm hOm
 
 theorem measurableSet_historyMinDomain_of_mem_Ioo (hv : 0 < v)
     (hend : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x) :
-    @MeasurableSet ThreeSpace (borel ThreeSpace) (H.historyMinDomain hle T B v p) := by
+    @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (H.historyMinDomain hle T B v p) := by
   classical
   rcases (H.historyMinDomain hle T B v p).eq_empty_or_nonempty with he | ⟨Z₁, hZ₁⟩
   · rw [he]
-    exact @MeasurableSet.empty ThreeSpace (borel ThreeSpace)
+    exact @MeasurableSet.empty DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
   have hsubU := historyMinDomain_subset_historyLExpOpenDomain (hle := hle) (p := p) hv hend hfloor
   obtain ⟨f, hf, hfeq⟩ := exists_contMDiffOn_historyLExp (hle := hle) (p := p) hv
     (H.historyLExp hle T v p ⟨Z₁, historyMinDomain_subset_historyLExpDomain hZ₁⟩)
-  set L : ThreeSpace → ℝ := fun Z => ∑ j : H.StageInterval first last,
+  set L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → ℝ := fun Z => ∑ j : H.StageInterval first last,
     ∫ r in Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       H.pieceLagrangian hle T v p j Z r with hLdef
   have hLeq : ∀ Z (hZ : Z ∈ H.historyLExpDomain hle T v p),
@@ -276,14 +277,14 @@ theorem measurableSet_historyMinDomain (hv : 0 < v)
     (hT : T ∈ Ico (H.time last) (H.stageEndTime last))
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x) :
-    @MeasurableSet ThreeSpace (borel ThreeSpace) (H.historyMinDomain hle T B v p) := by
+    @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (H.historyMinDomain hle T B v p) := by
   rcases (H.historyMinDomain hle T B v p).eq_empty_or_nonempty with he | ⟨Z₁, hZ₁⟩
   · rw [he]
-    exact @MeasurableSet.empty ThreeSpace (borel ThreeSpace)
+    exact @MeasurableSet.empty DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
   obtain ⟨U, hU, hKU, hUd, ⟨f, hf, hfeq⟩, L, hL, hLeq⟩ :=
     exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hle) (p := p) hv hT
       hfloor (H.historyLExp hle T v p ⟨Z₁, historyMinDomain_subset_historyLExpDomain hZ₁⟩)
   exact measurableSet_historyMinDomain_of_isOpen hfloor hv hU hKU hUd hf.continuousOn hfeq
     (fun Z hZ => (hL.continuousAt (hU.mem_nhds hZ)).lowerSemicontinuousAt) hLeq
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

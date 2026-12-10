@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter Real Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem cradle_step_bounds {ℓ a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hlower : 2 * ℓ / 3 ≤ a + b) (hupper : a + b < ℓ) :
@@ -63,4 +63,4 @@ theorem tendsto_comparisonAngleNegCurvature_pi_of_cradle_recurrence
     rw [harec, hbrec, min_add_max]
     ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

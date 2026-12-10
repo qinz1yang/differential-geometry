@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
@@ -32,7 +32,7 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-variable (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+variable (D : Analysis.TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
   (Φ : PartialDiffeomorph (𝓡 (m + 1)) I
     (EuclideanSpace ℝ (Fin (m + 1))) M ∞)
   (c : EuclideanSpace ℝ (Fin (m + 1))) {r : ℝ} (hr : 0 < r)
@@ -65,4 +65,4 @@ theorem metricFamilySmoothOn_closedCellPullbackMetricFamily
     (closedCellChartMap Φ c r) (contMDiff_closedCellChartMap Φ c hr.le hsource)
     (fun _ _ _ _ => rfl)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

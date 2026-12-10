@@ -10,20 +10,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -85,9 +84,9 @@ theorem norm_dirichletCometricDifferenceFormComplOnIcc_le
     exact div_nonneg hdelta_nn (by linarith)
 
 theorem dirichletCometricDifferenceFormComplOnIcc_aestronglyMeasurable
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
     (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
@@ -98,7 +97,7 @@ theorem dirichletCometricDifferenceFormComplOnIcc_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t => dirichletCometricDifferenceFormComplOnIcc q G.metric
         hdelta_lt hdelta_nn hdelta t u v) (timeMeasure T) := by
-  apply AEStronglyMeasurable.clm_apply₂_of_denseRange
+  apply FunctionalAnalysis.clm_apply₂_of_denseRange
     (denseRange_smoothToH1ComplDirichlet q)
     (denseRange_smoothToH1ComplDirichlet q)
   intro u₀ v₀
@@ -118,7 +117,7 @@ noncomputable def dirichletCometricDifferenceLaplacianOnIcc
       metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta) :
     ℝ → DirichletHs q 1 →L[ℝ] DirichletHs q (-1) :=
-  fun t => dirichletBilinearFormToHs q
+  fun t => DirichletHs.dirichletBilinearFormToHs q
     (-dirichletCometricDifferenceFormComplOnIcc q g
       hdelta_lt hdelta_nn hdelta t)
 
@@ -154,7 +153,7 @@ theorem norm_dirichletCometricDifferenceLaplacianOnIcc_le
         hdelta_lt hdelta_nn hdelta t‖ ≤
         ‖-dirichletCometricDifferenceFormComplOnIcc q g
           hdelta_lt hdelta_nn hdelta t‖ :=
-      dirichletBilinearFormToHs_norm_le q
+      DirichletHs.dirichletBilinearFormToHs_norm_le q
         (-dirichletCometricDifferenceFormComplOnIcc q g
           hdelta_lt hdelta_nn hdelta t)
     _ = ‖dirichletCometricDifferenceFormComplOnIcc q g
@@ -164,9 +163,9 @@ theorem norm_dirichletCometricDifferenceLaplacianOnIcc_le
         hdelta_lt hdelta_nn hdelta t
 
 theorem dirichletCometricDifferenceLaplacianOnIcc_apply_aestronglyMeasurable
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
     (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
@@ -180,28 +179,28 @@ theorem dirichletCometricDifferenceLaplacianOnIcc_apply_aestronglyMeasurable
   let B := dirichletCometricDifferenceFormComplOnIcc q G.metric
     hdelta_lt hdelta_nn hdelta
   let F : ℝ → H1ComplDirichlet q →L[ℝ] ℝ :=
-    fun t => -(B t (dirichletHsOneEquivH1Compl q u))
+    fun t => -(B t (DirichletHs.dirichletHsOneEquivH1Compl q u))
   have hFapply (v : H1ComplDirichlet q) :
       AEStronglyMeasurable (fun t => F t v) (timeMeasure T) := by
     exact (dirichletCometricDifferenceFormComplOnIcc_aestronglyMeasurable
       hG q hreg hdelta_lt hdelta_nn hdelta
-      (dirichletHsOneEquivH1Compl q u) v).neg
+      (DirichletHs.dirichletHsOneEquivH1Compl q u) v).neg
   have hrep := dualRepresentative_aestronglyMeasurable_of_apply_aestronglyMeasurable
     F hFapply
   have hF : AEStronglyMeasurable F (timeMeasure T) := by
     have hdual := (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).continuous.comp_aestronglyMeasurable
       hrep
     simpa only [LinearIsometryEquiv.apply_symm_apply] using hdual
-  have hout := (dirichletHsNegOneEquivH1Dual q).symm.continuous.comp_aestronglyMeasurable hF
+  have hout := (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm.continuous.comp_aestronglyMeasurable hF
   change AEStronglyMeasurable
-    (fun t => (dirichletHsNegOneEquivH1Dual q).symm
-      (-(B t (dirichletHsOneEquivH1Compl q u)))) (timeMeasure T)
+    (fun t => (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm
+      (-(B t (DirichletHs.dirichletHsOneEquivH1Compl q u)))) (timeMeasure T)
   exact hout
 
 theorem exists_dirichletCometricDifferenceLaplacianOnIcc
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
     (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     (hG0 : G.metric 0 = q) (h0reg : (0 : ℝ) ∈ D.regular)
     {eta : ℝ} (heta : 0 < eta) :
@@ -211,7 +210,7 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
         (∀ u, AEStronglyMeasurable (fun t => A t u) (timeMeasure T)) ∧
         (∀ t, ‖A t‖ ≤ eta) ∧
         ∀ t ∈ Icc (0 : ℝ) T, ∀ (u : DirichletHs q 1) (v : SmoothScalarDirichlet q),
-          dirichletHsNegOneEquivH1Dual q (A t u) (smoothToH1ComplDirichlet q v) =
+          DirichletHs.dirichletHsNegOneEquivH1Dual q (A t u) (smoothToH1ComplDirichlet q v) =
             ∫ x, dirichletHsZeroEquivL2 q
                 (dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
               divergence (I := CometricDifferenceFamily.halfSpaceModel n) (leviCivitaConnection (I := CometricDifferenceFamily.halfSpaceModel n) q)
@@ -250,7 +249,7 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
       metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (G.metric t).inner x - q.inner x) delta := by
     intro t ht x v w
-    simpa only [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm, sub_apply] using
+    simpa only [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm, sub_apply] using
       hsmall t (by simpa only [zero_add] using ht) x v w
   let A : ℝ → DirichletHs q 1 →L[ℝ] DirichletHs q (-1) :=
     dirichletCometricDifferenceLaplacianOnIcc q G.metric

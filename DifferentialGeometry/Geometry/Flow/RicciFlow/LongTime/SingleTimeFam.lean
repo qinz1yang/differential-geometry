@@ -7,18 +7,16 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
@@ -26,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Single
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
@@ -141,12 +139,12 @@ theorem image_volume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡
       Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     {R : ℝ} (hRn : R ≤ δ⁻¹) (hδ : δ ≤ 1 / 4) :
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
         (postStage F.observation s).Carrier
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
         (φ '' riemannianClosedBallOf Hm.metric y R) ≤
       ENNReal.ofReal 2 *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) Hm.Carrier
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Hm.Carrier
           Hm.metric (riemannianClosedBallOf Hm.metric y R) := by
   classical
   let : MeasurableSpace Hm.Carrier := borel _
@@ -156,12 +154,12 @@ theorem image_volume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡
   let : MeasurableSpace U := borel _
   have : BorelSpace U := ⟨rfl⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   obtain ⟨hf, hinj⟩ := hf
   have hsub := closedBall_subset_buffer_single hδ0 y hy hRn
   have hAU : riemannianClosedBallOf Hm.metric y R ⊆ (U : Set _) := fun x hx => hU (hsub hx)
   have hAclosed : IsClosed (riemannianClosedBallOf Hm.metric y R) :=
-    isClosed_le (Geometry.Riemannian.continuous_riemannianEDist Hm.metric y) continuous_const
+    isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist Hm.metric y) continuous_const
   have hSclosed : IsClosed ((Subtype.val : U → _) ⁻¹' riemannianClosedBallOf Hm.metric y R) :=
     hAclosed.preimage continuous_subtype_val
   let f : U → (postStage F.observation s).Carrier := fun x => φ x
@@ -221,8 +219,8 @@ theorem ballVolume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3
       Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     (hδ : δ ≤ 1 / 4) {r : ℝ} (hr : 0 < r) (hr8 : r ^ 2 ≤ 8) :
-    ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ≤
-      ENNReal.ofReal 2 * ballVolume Hm.metric y 4 := by
+    DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ≤
+      ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume Hm.metric y 4 := by
   have hpos : 0 < 1 - δ := by linarith
   have hsq : 0 < Real.sqrt (1 - δ) := Real.sqrt_pos.mpr hpos
   have hn4 : 4 ≤ δ⁻¹ := by
@@ -245,7 +243,7 @@ theorem ballVolume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3
   have hclosed : riemannianClosedBallOf Hm.metric y R ⊆ riemannianBallOf Hm.metric y 4 := by
     intro x hx
     exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hR4)
-  unfold ballVolume
+  unfold DifferentialGeometry.Geometry.Measure.ballVolume
   calc _ ≤ _ := MeasureTheory.measure_mono hcap
     _ ≤ _ := hvol
     _ ≤ _ := mul_le_mul' le_rfl (MeasureTheory.measure_mono hclosed)
@@ -259,12 +257,12 @@ theorem thick_core_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ 
     (hδ : 0 < δ) (hacc1 : δ ≤ 1 / 10000)
     (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) :
     ∃ r : ℝ, 0 < r ∧
-      curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) =
+      CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) =
         ENNReal.ofReal r ∧ 1 ≤ r ∧ r ^ 2 ≤ 8 ∧
-      ENNReal.ofReal (2 / 3) * ballVolume Hm.metric y (1 / 2) ≤
-        ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ∧
-      ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ≤
-        ENNReal.ofReal 2 * ballVolume Hm.metric y 4 := by
+      ENNReal.ofReal (2 / 3) * DifferentialGeometry.Geometry.Measure.ballVolume Hm.metric y (1 / 2) ≤
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ∧
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ≤
+        ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume Hm.metric y 4 := by
   have hn : (10000 : ℝ) ≤ δ⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hδ]
     simpa using hacc1

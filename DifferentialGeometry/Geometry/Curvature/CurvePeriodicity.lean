@@ -17,24 +17,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem riemannianCurveCurvature_loop_add_period
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M)
     (hsm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (himm : ∀ x, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x 1 ≠ 0)
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x 1 ≠ 0)
     (y : ℝ) :
     riemannianCurveCurvature g
-        (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (y + 1) =
+        (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (y + 1) =
       riemannianCurveCurvature g
-        (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) y := by
+        (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) y := by
   have hφ : ContDiff ℝ ∞ (fun t : ℝ => t + 1) := contDiff_id.add contDiff_const
   have hpos : 0 < deriv (fun t : ℝ => t + 1) y := by simp
   have h := riemannianCurveCurvature_reparam_pos (g := g)
-    (γ := fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+    (γ := fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     hsm himm hφ hpos
-  have hcomp : (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∘
+  have hcomp : (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∘
       (fun t : ℝ => t + 1) =
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     funext s
     simp
   rw [hcomp] at h
@@ -42,13 +42,13 @@ theorem riemannianCurveCurvature_loop_add_period
 
 theorem riemannianCurveCurvature_loop_periodic
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M)
     (hsm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (himm : ∀ x, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x 1 ≠ 0) :
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x 1 ≠ 0) :
     Function.Periodic (fun y : ℝ => riemannianCurveCurvature g
-      (fun t : ℝ => γ (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) y) 1 :=
+      (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) y) 1 :=
   fun y => riemannianCurveCurvature_loop_add_period g γ hsm himm y
 
 end DifferentialGeometry.Geometry

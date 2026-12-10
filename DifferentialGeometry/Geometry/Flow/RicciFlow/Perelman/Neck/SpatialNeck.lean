@@ -20,18 +20,17 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
     (heps : 0 < eps) (hr : 0 ≤ r) (hfit : r < eps⁻¹) :
     ∃ B : ℝ, 0 < B ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Neck.SpatialNeck g eps p),
         ∀ x ∈ nk.map '' (univ ×ˢ Icc (-r) r),
           riemannianEDistOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p x ≤
             ENNReal.ofReal B := by
@@ -49,13 +48,13 @@ theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
   exact ⟨hz.1, by linarith only [hz.2.1, hrL], by linarith only [hz.2.2, hrL]⟩
 
 theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hintrinsic : ∀ x y : M, riemannianEDistOf g x y = ENNReal.ofReal (dist x y))
     {eps r delta : ℝ} (hr : 0 ≤ r) (hfit : r < eps⁻¹)
     (U : Set M) (endpoint : UniformSpace.Completion M) (hdelta : 0 < delta)
     (hcapture : {x : M | dist (x : UniformSpace.Completion M) endpoint < delta} ⊆ U)
-    (p : ℕ → M) (t : ℕ → ℝ) (neck : ∀ n, SpatialNeck g eps (p n))
+    (p : ℕ → M) (t : ℕ → ℝ) (neck : ∀ n, Neck.SpatialNeck g eps (p n))
     (ht : Tendsto t atTop (𝓝 0)) (htpos : ∀ n, 0 < t n)
     (hradial : ∀ n, dist (p n : UniformSpace.Completion M) endpoint = t n)
     (hscale : ∀ n, 1 ≤ metricScalarAt g (p n) * (t n)^2) :
@@ -89,7 +88,7 @@ theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
     nlinarith only [htri, hxbound]
   exact hbnd.trans_lt hn
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck
 end
 end
 
@@ -100,17 +99,16 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem NormalizedNeck.exists_buffered_long_neck_region
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric ThreeModel M} {δ₀ δ eps : ℝ} {k : ℕ}
+theorem exists_buffered_long_neck_region
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ₀ δ eps : ℝ} {k : ℕ}
     (N : NormalizedNeck g δ₀ k) (hδ : δ₀ ≤ δ) (hδ1 : δ < 1)
     (hprecision : δ₀ ≤ eps) (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (ha : 24 < a) (hpublic : δ⁻¹ + 1 ≤ a) (hfit : 4 * a < eps⁻¹) :
@@ -138,9 +136,9 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
   let U := nk.map '' (univ ×ˢ Icc (-a) a)
   have hU : IsCompact U := (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
     (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   have hUconn : IsConnected U := (isConnected_univ.prod (isConnected_Icc (by linarith only [ha0] : -a ≤ a))).image nk.map
     (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
   have hUexact : U = N.chart '' {z : neckBuffer δ₀ | -a ≤ z.val.2 ∧ z.val.2 ≤ a} := by
@@ -214,53 +212,51 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
   refine ⟨U,K,hUexact,hKexact,hU,hUconn,hK,hKconn,hUK,?_,hchartU,hinner,hUouter,hcball,hball,houter,hscalar⟩
   exact ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith only [ha0]⟩,nk.center_eq⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 end
 end
 
 section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {subseq : ℕ → ℕ}
   {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [T2Space N]
   [ConnectedSpace N]
 
 private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_lower_bound
-    (Phi : PointedRiemannianConvergenceMaps X L subseq) (C : MetricConvergenceData Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq) (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete L)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
-    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeModel⟯ L.M)
-    (hemetric : Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
+    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M)
+    (hemetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
     (z : L.M) {q : ℝ} (hq : 0 < q)
     (hneck : ∀ᶠ k in atTop, ∃ eps : ℝ, eps ≤ 1 / 1000 ∧
       Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z)))
@@ -277,7 +273,7 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
   have hLC : RiemannianMetricComplete L.metric := ⟨hcomplete⟩
   let KL : Set L.M := riemannianClosedBallOf L.metric z (2 * R)
   have hKL : IsCompact KL := hLC.closedEBall_isCompact z (2 * R)
-  have hconvLarge : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
+  have hconvLarge : Convergence.metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
       (riemannianClosedBallOf L.metric z (3 * R)) 0 := by
     intro ε hε
     obtain ⟨k, hk⟩ := C.converges _ (hLC.closedEBall_isCompact z (3 * R)) 0 ε hε
@@ -285,7 +281,7 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
     have hh := hk j hj
     rw [hcanonical j] at hh
     exact hh
-  have hcapture := pointed_metric_eventually_inverse_ball_capture z (r := R) (factor := 2)
+  have hcapture := Convergence.pointed_metric_eventually_inverse_ball_capture z (r := R) (factor := 2)
     hR.le (by norm_num) (by linarith : 2 * R < 3 * R)
     (hLC.closedEBall_isCompact z (3 * R)) hconvLarge
   obtain ⟨kcap, hcap⟩ := eventually_atTop.mp hcapture
@@ -309,7 +305,7 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
   have hηq : 720 * η < q / 16 := by
     have hh : η ≤ q / 23040 := min_le_right _ _
     linarith
-  obtain ⟨kclose, hclose⟩ := pointedMaps_eventually_fixedDomain_metric_close Phi C hcanonical e O
+  obtain ⟨kclose, hclose⟩ := Convergence.pointedMaps_eventually_fixedDomain_metric_close Phi C hcanonical e O
     B hB interior_subset A hA 2 η hη
   obtain ⟨k, hkneck, hkscalar, hkc, hkk⟩ :=
     (hneck.and (hscalar.and ((eventually_ge_atTop kcap).and (eventually_ge_atTop kclose)))).exists
@@ -357,28 +353,28 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
     (hηq.trans_le (div_le_div_of_nonneg_right hkscalar (by norm_num))) (by
       intro y hy m hm
       rw [hmetric, ← hemetric]
-      exact ((derivNorm_le_sup hA hm _ _ _ (hpreA y hy)).trans_lt hfclose).le)
+      exact ((Convergence.CovariantDerivative.derivNorm_le_sup hA hm _ _ _ (hpreA y hy)).trans_lt hfclose).le)
   exact ⟨ψ⟩
 
 theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_spatialNecks
-    (Phi : PointedRiemannianConvergenceMaps X L subseq) (C : MetricConvergenceData Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq) (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete L)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
-    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeModel⟯ L.M)
-    (hemetric : Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
+    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M)
+    (hemetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
     (z : L.M) (hz : 0 < metricScalarAt L.metric z)
     (hneck : ∀ᶠ k in atTop, ∃ eps : ℝ, eps ≤ 1 / 1000 ∧
       Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z))) :
     Nonempty (N ≃ₘ⟮J, (𝓡 2)⟯ Sphere 2) := by
   have hscalar : ∀ᶠ k in atTop,
       metricScalarAt L.metric z / 2 ≤ metricScalarAt (X.obj (subseq k)).metric (Phi.map k z) :=
-    ((pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical z).eventually
+    ((Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical z).eventually
       (Ioi_mem_nhds (show metricScalarAt L.metric z / 2 < metricScalarAt L.metric z by linarith))).mono
         (fun _ hi => hi.le)
   exact nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_lower_bound
     Phi C hcanonical hcomplete h hdim e hemetric z (by positivity) hneck hscalar
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck
 end
 end

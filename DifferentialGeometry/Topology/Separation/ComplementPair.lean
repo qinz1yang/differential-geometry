@@ -6,11 +6,11 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Separation
 
 open Set
 
-namespace ComplementPair
+
 
 variable {X : Type*} [TopologicalSpace X] {S C : Set X}
 
@@ -64,6 +64,6 @@ theorem eq_left_or_eq_right_of_isOpen_of_closure_subset
         exact hxCl (subset_closure hxC))
       hcover hinter
 
-end ComplementPair
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Separation

@@ -355,7 +355,7 @@ private theorem exists_restricted_sum_quotientMap
     exact ⟨he_cont, he_inj, he_surj⟩
   let q' : ↥(q ⁻¹' U)ᶜ → ↥(Uᶜ) := fun x => ⟨q x.val, x.2⟩
   have hq' : _root_.Topology.IsQuotientMap q' :=
-    DifferentialGeometry.Topology.IsQuotientMap.restrict_preimage_compl_of_isClosedMap hq hc hU
+    DifferentialGeometry.Quotient.Topology.IsQuotientMap.restrict_preimage_compl_of_isClosedMap hq hc hU
   let F : C(L ⊕ R, ↥(Uᶜ)) :=
     { toFun := fun s => q' (e s)
       continuous_toFun := hq'.continuous.comp he_cont }

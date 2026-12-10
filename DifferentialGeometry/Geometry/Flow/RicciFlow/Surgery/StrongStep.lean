@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem finalMetric_join {N J Kp : ObservedHistory.{u}} {a b c : ℝ} (hba : b = a + c)
+theorem finalMetric_join {N J Kp : EventData.ObservedHistory.{u}} {a b c : ℝ} (hba : b = a + c)
     (hJ : ∀ t : ℝ, HEq (J.stageMetric (Fin.last J.eventCount) (t + b))
       (N.stageMetric (Fin.last N.eventCount) t))
     (hK : ∀ t : ℝ, HEq (Kp.stageMetric (Fin.last Kp.eventCount) (t + a))

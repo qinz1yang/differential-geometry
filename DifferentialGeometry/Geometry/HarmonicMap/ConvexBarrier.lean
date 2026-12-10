@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter InnerProductSpace
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Operator
 open scoped Topology ContDiff Manifold
 
@@ -54,7 +54,7 @@ private theorem hessFun_eq_chart_fderiv
     simp [L, φ, y]
   have hΓ : fderiv ℝ φ y (chartChristoffelContraction g p v w y) =
       ∑ i, ∑ j, b.repr v i * b.repr w j *
-        ∑ k, chartChristoffel g p i j k y * partialDeriv k φ y := by
+        ∑ k, Connection.ChartBridge.Christoffel.chartChristoffel g p i j k y * partialDeriv k φ y := by
     simp only [chartChristoffelContraction, map_sum, map_smul, smul_eq_mul,
       Finset.sum_mul, chartCoord, partialDeriv]
     rw [Finset.sum_comm]
@@ -69,8 +69,8 @@ private theorem hessFun_eq_chart_fderiv
     dsimp [b]
     ring
   have hrepr (v : TangentSpace I p) :
-      (centeredChartTangentBasis (I := I) p).repr v = b.repr v := by
-    rw [centeredChartTangentBasis_repr, centeredChartTangentEquiv_apply,
+      (Coordinates.Frame.centeredChartTangentBasis (I := I) p).repr v = b.repr v := by
+    rw [Coordinates.Frame.centeredChartTangentBasis_repr, Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
   change hessFun g f p v w = L v w - fderiv ℝ φ y _
   rw [hessFun_apply, he v w, hΓ]

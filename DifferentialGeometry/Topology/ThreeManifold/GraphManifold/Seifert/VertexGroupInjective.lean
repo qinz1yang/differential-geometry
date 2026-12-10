@@ -13,7 +13,7 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Regions
 variable {M : Type u} [TopologicalSpace M]
@@ -426,7 +426,7 @@ theorem injective_pieceInterior_of_ports (hext : G.externalCount = 0)
     (G.injective_pieceInteriorToCutOpen hext i x)
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem injective_pieceInterior_of_ports_closed
     (hports : ∀ i, (T.pieceBoundaryTori i).incompressible) (i : Fin T.components.count)
@@ -438,4 +438,4 @@ end Closed
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

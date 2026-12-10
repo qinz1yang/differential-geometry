@@ -17,15 +17,15 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem ceil_le_time {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem ceil_le_time {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (B : BufferedPersistentCores F K) (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time) (j : ℕ) (hj : ⌈B.start⌉₊ ≤ j) :
     B.start ≤ (slices j).time :=
   ((Nat.le_ceil B.start).trans (by exact_mod_cast hj)).trans (htimes j).le
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-def transportDec {P' Q : OrientedThreeStage.{u}} (h : P' = Q)
+def transportDec {P' Q : EventData.OrientedThreeStage.{u}} (h : P' = Q)
     (G : ∀ C : ConnectedComponents P'.Carrier,
       TorusDecomposition (P'.toClosedOrientedManifold.component C)) :
     ∀ C : ConnectedComponents Q.Carrier, TorusDecomposition (Q.toClosedOrientedManifold.component C) :=
@@ -65,13 +65,13 @@ theorem realDec_eq {K : ℕ} (B : BufferedPersistentCores F (K + 4))
   simp only [hj, ↓reduceDIte]
 
 theorem sliceDecompReal {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
-    (D : TruncatedCutData cores t) (ht : cores.start ≤ t) (Q : OrientedThreeStage.{u})
+    (D : TruncatedCutData cores t) (ht : cores.start ≤ t) (Q : EventData.OrientedThreeStage.{u})
     (h : postStage F.observation t = Q)
     (dec : ∀ C : ConnectedComponents Q.Carrier, TorusDecomposition (Q.toClosedOrientedManifold.component C))
     (hdec : dec = transportDec h (sliceDec D ht)) :
     ∃ port : (Σ C, Fin (dec C).boundary.count) ≃ Σ i : Fin cores.count, Fin (D.truncation i).count,
       ∀ C (b : Fin (dec C).boundary.count) (x : Torus),
-        cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h)
+        cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h)
           (cores.map (port ⟨C, b⟩).1 t ht
             ((D.truncation (port ⟨C, b⟩).1).cuspMap (port ⟨C, b⟩).2 (x, halfZero))) =
           ((dec C).reconstructionAtlas.torusInPrime (dec C).reconstruction b x).val := by
@@ -102,7 +102,7 @@ theorem hdom_ofBuffered {K : ℕ} (B : BufferedPersistentCores F (K + 4))
 theorem realBlock_dichotomy {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData cores t) (ht : cores.start ≤ t)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier))
-    {Q : OrientedThreeStage.{u}} (h : postStage F.observation t = Q)
+    {Q : EventData.OrientedThreeStage.{u}} (h : postStage F.observation t = Q)
     (C : ConnectedComponents Q.Carrier)
     (dec : TorusDecomposition (Q.toClosedOrientedManifold.component C))
     (hdec : dec = transportDec h (sliceDec D ht) C) (i : Fin dec.components.count) :
@@ -110,7 +110,7 @@ theorem realBlock_dichotomy {K : ℕ} {cores : PersistentHyperbolicCores F K} {t
       Disjoint
         ((fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val : Q.Carrier)) ''
           (dec.carrier.pieceInterior (dec.components.piece i) : Set _))
-        ((fun x => cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h)
+        ((fun x => cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h)
             (cores.map c t ht ((D.truncation c).inclusion x))) ''
           ((D.truncation c).core.interior : Set _))) ∨
     ∃ c : Fin cores.count, Nonempty (Diffeomorph dec.carrier.model (D.truncation c).core.model
@@ -136,7 +136,7 @@ theorem realBlock_dichotomy {K : ℕ} {cores : PersistentHyperbolicCores F K} {t
       exact h1.symm.trans h2
   · exact Or.inr ⟨c, hd⟩
 
-theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_lateCutFamily {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
@@ -154,9 +154,9 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
     (thin : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
       Fin (realDec B base level two_le slices htimes hball j C).components.count → Prop)
     (hfin : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p,
-      curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
+      CurvatureRadius.curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
         (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
-    (halt : ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
+    (halt : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
         ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
           (∀ c : Fin B.count,
@@ -178,7 +178,7 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
             (¬ thin j C i ∧
               (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
                   ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
-                DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
+                DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow
                   (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
                     (realDec B base level two_le slices htimes hball j C) i) 0))) :
     Nonempty (LateCutFamily F K slices) := by

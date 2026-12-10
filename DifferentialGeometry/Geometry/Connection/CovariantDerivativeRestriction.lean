@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle TopologicalSpace
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -91,7 +91,7 @@ private theorem totalCovDerivTensor0S_model_eq {s : ℕ} (U : Opens M)
 private theorem totalCovDerivTensor0S_model_center {r : ℕ} (x : M)
     (B : Tensor0SSpace r I x) (c : Fin r → E) :
     tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x x B c = B c := by
-  rw [tensor0SModelAt_apply, TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H x)]
+  rw [FixedChart.tensor0SModelAt_apply, TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H x)]
   congr 1
   funext a
   exact (tangentBundleCore I M).coordChange_self (achart H x) x

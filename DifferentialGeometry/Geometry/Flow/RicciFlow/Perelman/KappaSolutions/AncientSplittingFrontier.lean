@@ -12,8 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.DimensionThree
   (flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time)
@@ -25,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientSplittingFrontierTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplittingFrontierCharted : ChartedSpace H F.M := F.charted
@@ -52,7 +52,7 @@ local instance ancientSplittingFrontierSemilocallySimplyConnected :
 def NullPlaneUniversalCoverSplitting : Prop :=
   ∀ (t₀ : ℝ), t₀ ≤ 0 →
     Module.finrank ℝ E = 3 →
-    (∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t)) →
+    (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t)) →
     (∀ t : ℝ, t ≤ 0 → PointedFlowNonnegativeCurvatureOperator (I := I) F t) →
     (∀ a b : ℝ, a < b → b ≤ 0 →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc a b, ∀ x : F.M,
@@ -64,7 +64,7 @@ def NullPlaneUniversalCoverSplitting : Prop :=
           (F.S.metric t₀).inner x₀ w₀ w₀ -
             ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2 →
       F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0 →
-      ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+      ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
         let _ : TopologicalSpace G.M := G.topology
         let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
         let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -84,7 +84,7 @@ def NullPlaneUniversalCoverSplitting : Prop :=
 
 theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplitting
     (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcomplete : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
       (F.S.metric t₀).inner x₀ v₀ v₀ *
@@ -100,7 +100,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplittin
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (hsplit : NullPlaneUniversalCoverSplitting (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -109,7 +109,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplittin
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
@@ -163,20 +163,20 @@ theorem nullPlane_slice_dichotomy_at_t₀
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
               (I := I) (F.S.metric t₀) x⟩) = 1) := by
   let _ : ConnectedSpace F.M := hconnected
-  have hreg : Set.Icc (t₀ - 1) t₀ ⊆ ancientTimeInterval.regular := by
+  have hreg : Set.Icc (t₀ - 1) t₀ ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
     intro r hr
-    simp only [ancientTimeInterval_regular, Set.mem_Iio]
+    simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio]
     linarith [hr.2, ht₀]
   have hvw : LinearIndependent ℝ ![v₀, w₀] :=
-    Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) (F.S.metric t₀) x₀ v₀ w₀
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def,
-          SolutionFamily.family] using hplane)
-  have hsec : Geometry.Riemannian.sectionalCurvature (I := I)
+      (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def,
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hplane)
+  have hsec : Riemann.SectionalCurvature.sectionalCurvature (I := I)
       (F.S.metric t₀) x₀ v₀ w₀ = 0 :=
-    Geometry.Riemannian.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
       (I := I) (F.S.metric t₀) x₀ v₀ w₀
-      (by simpa only [SolutionFamily.rm04, metricRm04_apply] using hnull)
+      (by simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hnull)
   have h := flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
     (S := F.S) F.isSolution hdim (s := t₀ - 1) (t := t₀) (by linarith) hreg
     (fun r hr => nullPlane_curvatureOperatorImageAt_finrank_cone_membership F hcurvature r
@@ -223,9 +223,9 @@ theorem nullPlane_curvatureOperatorImageAt_finrank_le_one_on_past
     · rw [hrank y]
   intro t ht x
   rcases lt_or_eq_of_le ht with hlt | rfl
-  · have hreg : Set.Icc t t₀ ⊆ ancientTimeInterval.regular := by
+  · have hreg : Set.Icc t t₀ ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
       intro r hr
-      simp only [ancientTimeInterval_regular, Set.mem_Iio]
+      simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio]
       linarith [hr.2, ht₀]
     have hmono := curvatureOperatorImageAt_finrank_le_at_later_time (S := F.S) F.isSolution hdim
       hlt hreg

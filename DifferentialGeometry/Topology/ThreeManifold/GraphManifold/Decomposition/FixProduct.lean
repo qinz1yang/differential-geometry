@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -41,15 +41,15 @@ theorem exists_productEndEquiv {W : CompactCarrier.{u}}
 
 variable {W : CompactCarrier.{u}}
 
-theorem rimProduct_of_handleCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
+theorem rimProduct_of_handleCount_eq_zero {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) (h : D.handleCount = 0) : D.RimProduct :=
   fun k => (Fin.cast h k).elim0
 
-def strongOfHandleCount {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+def strongOfHandleCount {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
     (h : D.handleCount = 0) : StrongCertificate W E :=
   ⟨D, rimProduct_of_handleCount_eq_zero D h⟩
 
-theorem strongOfHandleCount_val {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+theorem strongOfHandleCount_val {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
     (h : D.handleCount = 0) : (strongOfHandleCount D h).1 = D :=
   rfl
 

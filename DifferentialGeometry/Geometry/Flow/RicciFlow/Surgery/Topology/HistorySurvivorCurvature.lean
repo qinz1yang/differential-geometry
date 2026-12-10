@@ -10,14 +10,14 @@ public section
 noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
 include hle in
@@ -79,7 +79,7 @@ private theorem rmNorm_footprint_last
 
 private theorem rmNorm_footprint_of_closed_stage_bounds
     (K : Set (H.event i).incoming.terminalRegularOpen)
-    (G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorFootprintInterior first i hle K))
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorFootprintInterior first i hle K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
       ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
         G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
@@ -120,8 +120,8 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
-    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
+    (H : EventData.ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
     (K : Set (H.event i).incoming.terminalRegularOpen)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -139,7 +139,7 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
     {c : ℝ} (hc : H.time first ≤ c) (hcs : c ≤ H.time i.succ)
     (htime : 6 * C * (H.time i.succ - c) * Q ≤ 1) :
     range (H.backwardSurvivorFootprintMap first i hle K) = interior K ∧
-    ∃ G : ℝ → SmoothRiemannianMetric ThreeModel
+    ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorFootprintInterior first i hle K),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -153,7 +153,7 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
       IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (Analysis.TimeInterval.RealTimeInterval.closed c (H.time i.succ) hcs) ∧
       ∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4*Q) + Phi 0)) ^ 2 := by
@@ -179,16 +179,16 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
           hPhi hpinch j hf hl ⟨hu.1,hus⟩ (by linarith only [htime'])
         rw [(H.event j).terminal.extendedMetric_before hus,Geometry.Neck.rmNormSq_restrictOpen,hy]
         exact hh
-      · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+      · rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
         exact A.riemannNorm_terminal_le_of_terminal_scalar_le x hq hqQ hA (hscalar x hx)
           hPhi hpinch j hf hl y hy htime'
     exact (Real.sqrt_le_iff.mp hb).2
 
-theorem ObservedHistory.metricScalarAt_backwardSurvivorFootprint
-    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.metricScalarAt_backwardSurvivorFootprint
+    (H : EventData.ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
     (K : Set (H.event i).incoming.terminalRegularOpen)
-    (G : ℝ → SmoothRiemannianMetric ThreeModel
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorFootprintInterior first i hle K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
       (hl : j.succ ≤ i.castSucc), ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -205,9 +205,9 @@ theorem ObservedHistory.metricScalarAt_backwardSurvivorFootprint
       (H.backwardSurvivorMap first i.castSucc hle j.castSucc hf hl x.val.val) := by
   by_cases he : j = i
   · subst j
-    rw [hlast t ⟨ht.1, ht.2.le⟩, CheegerGromovCompactness.metricScalarAt_restrictOpen,
-      ObservedHistory.backwardSurvivorTerminalFaceMetric, metricScalarAt_localPull,
-      (H.event i).terminal.extendedMetric_before ht.2, CheegerGromovCompactness.metricScalarAt_restrictOpen,
+    rw [hlast t ⟨ht.1, ht.2.le⟩, RicciRestriction.metricScalarAt_restrictOpen,
+      EventData.ObservedHistory.backwardSurvivorTerminalFaceMetric, metricScalarAt_localPull,
+      (H.event i).terminal.extendedMetric_before ht.2, RicciRestriction.metricScalarAt_restrictOpen,
       H.backwardSurvivorMap_last]
     rfl
   · have hjnext : j.succ ≤ i.castSucc := by
@@ -216,9 +216,9 @@ theorem ObservedHistory.metricScalarAt_backwardSurvivorFootprint
       have hne : j.val ≠ i.val := fun h => he (Fin.ext h)
       omega
     rw [hslabs j hf hjnext t ⟨ht.1, ht.2.le⟩,
-      CheegerGromovCompactness.metricScalarAt_restrictOpen, CheegerGromovCompactness.metricScalarAt_restrictOpen,
-      ObservedHistory.backwardSurvivorSlabMetric, metricScalarAt_localPull,
-      (H.event j).terminal.extendedMetric_before ht.2, CheegerGromovCompactness.metricScalarAt_restrictOpen]
+      RicciRestriction.metricScalarAt_restrictOpen, RicciRestriction.metricScalarAt_restrictOpen,
+      EventData.ObservedHistory.backwardSurvivorSlabMetric, metricScalarAt_localPull,
+      (H.event j).terminal.extendedMetric_before ht.2, RicciRestriction.metricScalarAt_restrictOpen]
     rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,14 +15,14 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -105,7 +104,7 @@ theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : �
   intro Rad B _ _
   filter_upwards [hL.eventually_ge_atTop (max (max (4 * localPropagationRadius C2')
     (2 * (Rad + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2)) 1), hT₀ B,
-    hnat.eventually_ge_atTop 2, hnat.eventually_gt_atTop (StandardCap.transitionEnd + 10)]
+    hnat.eventually_ge_atTop 2, hnat.eventually_gt_atTop (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)]
     with n hLn hT₀n hn2 hnD
   intro x hx v hav hvs hBv hst hg tr
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
@@ -146,13 +145,13 @@ theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : �
     refine (hacc n).trans ?_
     rw [div_le_div_iff₀ (by linarith) (by norm_num)]
     linarith
-  have hDm : StandardCap.transitionEnd + 10 < (p n).modelRadius := hnD.trans_le (hrad n)
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
+  have hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p n).modelRadius := hnD.trans_le (hrad n)
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := LongTime.cstar_numerics
     (Qb := max (max (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x / R n) Cg) 1)
     (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef (by linarith)
     (by linarith)
-  exact Topology.ObservedHistory.stay_cstar_of_firstExit hC2 hCg (K n).toHistory (haT n) (hsmall n)
+  exact EventData.ObservedHistory.stay_cstar_of_firstExit hC2 hCg (K n).toHistory (haT n) (hsmall n)
     (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (L n) (hR n) (hgood n) hav hvs
     hσlast haL hRa' rfl rfl hg tr hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀'
     (fun e he => recordsK n e ((le_max_left _ _).trans he))
@@ -161,7 +160,7 @@ theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : �
     (fun e _ _ h3 h4 _ _ b => absurd (h4.trans (hst ▸ h3)) (not_le.mpr e.castSucc_lt_succ))
     hx (hdσ n) hnum v le_rfl hvs
 
-theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hderSelG_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -277,7 +276,7 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg
     exact hv.1
   exact (K n).deriv_of_stage (j n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgradG_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -340,8 +339,8 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
       Cg * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
       (t n - v) * max (Cg * R n) (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) x) ≤
         1 / (2 * max (Ctime' : ℝ) 1) →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt
@@ -396,10 +395,10 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window {H : ℕ → EventData.ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
-    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (H n))
+    (hWK : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr Aκ κ Tκ (H n))
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (H n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((H n).stageAt (Tn n)).Carrier)
@@ -409,7 +408,7 @@ theorem ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window 
     (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
-    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((H n).stageMetric
+    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric
       ((H n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
@@ -450,7 +449,7 @@ theorem ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window 
         (H n).isParabolicallyRmControlledBall v
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
   intro D T hD hT
   filter_upwards [hdistW D T hD hT, hwinF T hT, hgate, hL.eventually_ge_atTop 0] with
@@ -497,7 +496,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time j.castSucc < τ →
@@ -506,7 +505,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
   intro τ haτ hτt hjτ z hz hg zz hzz b hb hbρ hball
@@ -537,7 +536,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
   rw [hpt, ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -560,7 +559,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
           (tr.point ((K n).toHistory.activeStage v) le_rfl
             ((K n).toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume
+          DifferentialGeometry.Geometry.Measure.ballVolume
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
@@ -584,7 +583,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
         ∀ (b : ℝ), 0 < b → b ≤ ρnc n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b) := by
@@ -624,7 +623,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -633,7 +632,7 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRlim : Tendsto R atTop atTop)
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ} (hκ : 0 < κ) (hr : 0 < r)
-    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, LongTime.PickedBallKappaSeed.KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
@@ -642,7 +641,7 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
-    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
+    (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
@@ -697,7 +696,7 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
         ∀ (b : ℝ), 0 < b → b ≤ r / 200 →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b) := by
@@ -706,8 +705,8 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStageG hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
-      (parabolic_volume_lower_bound_of_fresh_kappa_seed_window hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+  · exact EventData.ObservedHistory.hnc_window_sameStageG hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
+      (EventData.ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

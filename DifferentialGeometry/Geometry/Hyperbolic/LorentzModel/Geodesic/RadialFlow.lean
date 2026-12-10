@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open Hyperbolic HyperbolicBoundary
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 
@@ -152,7 +152,7 @@ theorem radialFlowVec_future (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (
     simp only [radialFlowVec, lorB_add_right, lorB_smul_right, (axisFoot ξ η hne y).is_unit]
     rw [lorB_comm (axisFoot ξ η hne y).val, ho]
     simpa only [mul_neg_one, mul_zero, add_zero] using neg_neg_of_pos (radialScale_pos ξ η hne t y)
-  exact (HyperbolicAction.tc_pos_iff_tc_pos_of_lorB_neg
+  exact (LorentzModel.tc_pos_iff_tc_pos_of_lorB_neg
     (axisFoot ξ η hne y).is_unit (radialFlowVec_unit ξ η hne t y) hp).mp
       (axisFoot ξ η hne y).future
 
@@ -310,11 +310,11 @@ theorem log_sinh_dist_axisFoot_axisRadialFlow (ξ η : BoundaryH n) (hne : ξ �
   rw [sinh_dist_axisFoot_axisRadialFlow, Real.log_mul (Real.exp_ne_zero t)
     (Real.sinh_pos_iff.mpr hd).ne', Real.log_exp, add_comm]
 
-private theorem po_smul_linear_combination (m : ℕ) (g : ProjectiveOrthogonalGroup.PO (m + 1) 1)
+private theorem po_smul_linear_combination (m : ℕ) (g : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO (m + 1) 1)
     (x y z : HUpper (m + 1)) (a b : ℝ) (hz : z.val = a • x.val + b • y.val) :
-    ((HyperbolicAction.poMulAction (by omega : 1 ≤ m + 1)).smul g z).val =
-      a • ((HyperbolicAction.poMulAction (by omega : 1 ≤ m + 1)).smul g x).val +
-        b • ((HyperbolicAction.poMulAction (by omega : 1 ≤ m + 1)).smul g y).val := by
+    ((LorentzModel.poMulAction (by omega : 1 ≤ m + 1)).smul g z).val =
+      a • ((LorentzModel.poMulAction (by omega : 1 ≤ m + 1)).smul g x).val +
+        b • ((LorentzModel.poMulAction (by omega : 1 ≤ m + 1)).smul g y).val := by
   let J := Hyperboloid.hUpperIsometryEquiv (m + 1)
   let e := (Hyperboloid.projectiveOrthogonalGroupEquiv m).symm g
   have hraw : ((J z).time, (J z).space) =
@@ -328,7 +328,7 @@ private theorem po_smul_linear_combination (m : ℕ) (g : ProjectiveOrthogonalGr
   rw [map_add, map_smul, map_smul, Hyperboloid.lorentzExtension_apply,
     Hyperboloid.lorentzExtension_apply, Hyperboloid.lorentzExtension_apply] at hlin
   have hact (w : HUpper (m + 1)) : e (J w) =
-      J ((HyperbolicAction.poMulAction (by omega : 1 ≤ m + 1)).smul g w) :=
+      J ((LorentzModel.poMulAction (by omega : 1 ≤ m + 1)).smul g w) :=
     Hyperboloid.projectiveOrthogonalGroupEquiv_symm_apply m g w
   rw [hact z, hact x, hact y] at hlin
   funext i
@@ -348,19 +348,19 @@ private theorem radialFlow_decomposition (ξ η : BoundaryH n) (hne : ξ ≠ η)
   rw [planeProject_eq_radius_smul_foot ξ η hne y, smul_sub, smul_smul, sub_smul]
   abel
 
-theorem axisRadialFlow_smul (hn : 1 ≤ n) (g : ProjectiveOrthogonalGroup.PO n 1)
+theorem axisRadialFlow_smul (hn : 1 ≤ n) (g : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1)
     (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
       (poBoundaryMulAction hn).smul g η ∈ ({ξ, η} : Set (BoundaryH n))) (t : ℝ) (y : HUpper n) :
-    axisRadialFlow ξ η hne t ((HyperbolicAction.poMulAction hn).smul g y) =
-      (HyperbolicAction.poMulAction hn).smul g (axisRadialFlow ξ η hne t y) := by
+    axisRadialFlow ξ η hne t ((LorentzModel.poMulAction hn).smul g y) =
+      (LorentzModel.poMulAction hn).smul g (axisRadialFlow ξ η hne t y) := by
   cases n with
   | zero => omega
   | succ m =>
-      have hR : axisRadius ξ η ((HyperbolicAction.poMulAction hn).smul g y) = axisRadius ξ η y := by
+      have hR : axisRadius ξ η ((LorentzModel.poMulAction hn).smul g y) = axisRadius ξ η y := by
         rw [← cosh_dist_axisFoot ξ η hne, dist_axisFoot_smul hn g ξ η hne hpair,
           cosh_dist_axisFoot]
-      have hb : radialScale ξ η t ((HyperbolicAction.poMulAction hn).smul g y) =
+      have hb : radialScale ξ η t ((LorentzModel.poMulAction hn).smul g y) =
           radialScale ξ η t y := by rw [radialScale, hR]; rfl
       have hlin := po_smul_linear_combination m g y (axisFoot ξ η hne y)
         (axisRadialFlow ξ η hne t y) (Real.exp t)
@@ -373,7 +373,7 @@ theorem axisRadialFlow_smul (hn : 1 ≤ n) (g : ProjectiveOrthogonalGroup.PO n 1
 theorem axisRadialFlow_eq_normal_geod (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ)
     (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) :
     axisRadialFlow ξ η hne t y =
-      HyperbolicConvexity.geodFromTo (axisFoot ξ η hne y) y hy
+      Geodesic.geodFromTo (axisFoot ξ η hne y) y hy
         (dist (axisRadialFlow ξ η hne t y) (axisFoot ξ η hne y)) := by
   have hc : Real.cosh (dist (axisRadialFlow ξ η hne t y) (axisFoot ξ η hne y)) =
       radialScale ξ η t y := by
@@ -387,8 +387,8 @@ theorem axisRadialFlow_eq_normal_geod (ξ η : BoundaryH n) (hne : ξ ≠ η) (t
       Real.exp t • (y.val - planeProject ξ η y.val) =
       Real.cosh (dist (axisRadialFlow ξ η hne t y) (axisFoot ξ η hne y)) • (axisFoot ξ η hne y).val +
         Real.sinh (dist (axisRadialFlow ξ η hne t y) (axisFoot ξ η hne y)) •
-          HyperbolicConvexity.dirVec (axisFoot ξ η hne y) y
-  rw [hc, hs, HyperbolicConvexity.dirVec,
+          Geodesic.dirVec (axisFoot ξ η hne y) y
+  rw [hc, hs, Geodesic.dirVec,
     dist_comm y (axisFoot ξ η hne y), smul_smul]
   rw [show (Real.exp t * Real.sinh (dist (axisFoot ξ η hne y) y)) *
       (Real.sinh (dist (axisFoot ξ η hne y) y))⁻¹ = Real.exp t by
@@ -397,4 +397,4 @@ theorem axisRadialFlow_eq_normal_geod (ξ η : BoundaryH n) (hne : ξ ≠ η) (t
   rw [dist_comm (axisFoot ξ η hne y) y, cosh_dist_axisFoot,
     ← planeProject_eq_radius_smul_foot ξ η hne y]
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

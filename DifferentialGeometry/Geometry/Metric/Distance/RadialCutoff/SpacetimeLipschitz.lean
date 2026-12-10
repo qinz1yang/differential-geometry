@@ -9,7 +9,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 open scoped ContDiff
 
@@ -30,6 +30,6 @@ theorem locallyLipschitzOn_mul_radialDistanceCutoff_comp_extChartAt_symm
     (hη.prod_map (locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm g p α hR))
     (Set.mapsTo_univ _ _)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 end

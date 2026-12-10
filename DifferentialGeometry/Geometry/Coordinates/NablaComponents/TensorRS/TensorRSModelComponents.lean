@@ -4,15 +4,15 @@ public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
 public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -40,9 +40,9 @@ theorem tensorRSModelAt_coordComponentRSAt {r s : ℕ} (x₀ : M)
   let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) r s
   let : NormedSpace 𝕜 (Tensor0SModel r 𝕜 E) :=
-    Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) r
+    TensorField.tensor0SModelNormedSpace (𝕜 := 𝕜) (E := E) r
   unfold tensorRSModelAt
-  rw [coordComponentRSAt_apply, componentRSField_apply]
+  rw [coordComponentRSAt_apply, Coordinates.componentRSField_apply]
   have hx : x₀ ∈ (trivializationAt E (TangentSpace I : M -> Type _) x₀).baseSet := by
     exact mem_baseSet_trivializationAt E (TangentSpace I : M -> Type _) x₀
   rw [TensorRSSpace.trivializationAt_basis_coord
@@ -52,11 +52,11 @@ theorem tensorRSModelAt_coordComponentRSAt {r s : ℕ} (x₀ : M)
   · change Tensor0SSpace.constInChart (I := I) r x₀
         ((continuousMultilinearMapBasis
           (𝕜 := 𝕜) (F := E) (Module.finBasis 𝕜 E) r) upper) x₀ =
-      basisTensor0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) upper
+      Coordinates.basisTensor0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) upper
     have hxE : x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
       mem_baseSet_trivializationAt E (TangentSpace I) x₀
-    refine ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) (fun slots => ?_)
-    rw [basisTensor0S_component, component0S_apply,
+    refine Coordinates.ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) (fun slots => ?_)
+    rw [Coordinates.basisTensor0S_component, Coordinates.component0S_apply,
       Tensor0SSpace.constInChart_apply (I := I) r hxE]
     rw [coordinateFrameAt_toBasis_eq_finBasis (I := I) x₀]
     have hx_source : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
@@ -132,7 +132,7 @@ omit [IsManifold I 2 M] in
 theorem modelDeriv_eq_coordDerivRSAt {r s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x₀ : M)
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s) :
     ModelDerivEqCoordDerivRSAt (I := I) X x₀ (fun x => T x) := by
   classical
@@ -291,4 +291,4 @@ theorem modelDeriv_eq_coordDerivRSAt {r s : ℕ}
   rw [hS]
   rfl
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS

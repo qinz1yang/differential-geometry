@@ -16,11 +16,10 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -36,39 +35,39 @@ end LoopFamilyEmbeddedOffFinset
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
     [hCompact : CompactSpace M] [hNonempty : Nonempty M]
 variable [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_generic_curves_of_slicewiseEmbedding
     (B : RicciBackground (I := I) (M := M) D a b) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (hi : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) :
     ∃ approximants : ℕ → ℝ → ContinuousFreeLoop M,
-      (∀ j, (curveOfLoopFamily (approximants j)).SmoothOn (I := I) (Icc a b) ∧
-        (curveOfLoopFamily (approximants j)).ImmersedOn (I := I) (Icc a b) ∧
+      (∀ j, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).SmoothOn (I := I) (Icc a b) ∧
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).ImmersedOn (I := I) (Icc a b) ∧
         ∃ exceptional : Finset ℝ, ∀ t ∈ Icc a b,
           t ∉ exceptional → Topology.IsEmbedding (approximants j t)) ∧
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ m : ℕ, m ≤ 2 →
         ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
           ‖iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p -
             iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p‖ < ε) ∧
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-        |(curveOfLoopFamily (approximants j)).areaError B.family.metric (Icc a b) t -
-          (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t| < ε) ∧
+        |(DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily (approximants j)).areaError B.family.metric (Icc a b) t -
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t| < ε) ∧
       ((∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         (∀ j t, t ∈ Icc a b → IsContractibleLoop (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea B.family.metric (approximants j) t -
-            loopFamilyLeastArea B.family.metric γ t| < ε) := by
+          |DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric (approximants j) t -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t| < ε) := by
   refine ⟨fun _ => γ, ?_, ?_, ?_, ?_⟩
   · intro j
     exact ⟨hγ, hi, ⟨∅, fun t ht _ => hemb t ht⟩⟩
@@ -101,7 +100,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -115,11 +114,10 @@ noncomputable section
 
 open Set Filter Manifold
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

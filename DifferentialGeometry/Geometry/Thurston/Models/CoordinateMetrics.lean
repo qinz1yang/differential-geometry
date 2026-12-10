@@ -18,28 +18,28 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-abbrev CoordinateMetrics.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev Thurston.Models.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def coordinateCoframeForm (k : CoordinateModel) (p : ModelCoordinates) :
     Fin 3 → ModelCoordinates →L[ℝ] ℝ :=
   match k with
-  | .hyperbolic => ![Real.exp (-p 2) • CoordinateMetrics.coord 0, Real.exp (-p 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
-  | .hyperbolicProduct => ![Real.exp (-p 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
-  | .universalSL2 => ![Real.exp (-p 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1,
-      CoordinateMetrics.coord 2 + Real.exp (-p 1) • CoordinateMetrics.coord 0]
-  | .nil => ![CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2 - p 0 • CoordinateMetrics.coord 1]
-  | .sol => ![Real.exp (p 2) • CoordinateMetrics.coord 0, Real.exp (-p 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
+  | .hyperbolic => ![Real.exp (-p 2) • Thurston.Models.coord 0, Real.exp (-p 2) • Thurston.Models.coord 1, Thurston.Models.coord 2]
+  | .hyperbolicProduct => ![Real.exp (-p 1) • Thurston.Models.coord 0, Thurston.Models.coord 1, Thurston.Models.coord 2]
+  | .universalSL2 => ![Real.exp (-p 1) • Thurston.Models.coord 0, Thurston.Models.coord 1,
+      Thurston.Models.coord 2 + Real.exp (-p 1) • Thurston.Models.coord 0]
+  | .nil => ![Thurston.Models.coord 0, Thurston.Models.coord 1, Thurston.Models.coord 2 - p 0 • Thurston.Models.coord 1]
+  | .sol => ![Real.exp (p 2) • Thurston.Models.coord 0, Real.exp (-p 2) • Thurston.Models.coord 1, Thurston.Models.coord 2]
 
 @[simp] theorem coordinateCoframeForm_apply (k : CoordinateModel)
     (p v : ModelCoordinates) (i : Fin 3) :
     coordinateCoframeForm k p i v = coordinateCoframe k p v i := by
-  cases k <;> fin_cases i <;> simp [coordinateCoframeForm, coordinateCoframe, CoordinateMetrics.coord]
+  cases k <;> fin_cases i <;> simp [coordinateCoframeForm, coordinateCoframe, Thurston.Models.coord]
 
 theorem coordinateCoframeForm_contDiff (k : CoordinateModel) (i : Fin 3) :
     ContDiff ℝ ∞ (fun p : ModelCoordinates => coordinateCoframeForm k p i) := by
   have hc (j : Fin 3) : ContDiff ℝ ∞ (fun p : ModelCoordinates => p j) :=
-    (CoordinateMetrics.coord j).contDiff
+    (Thurston.Models.coord j).contDiff
   cases k <;> fin_cases i <;> dsimp [coordinateCoframeForm] <;> fun_prop
 
 def coordinateBilinear (k : CoordinateModel) (p : ModelCoordinates) :
@@ -189,19 +189,19 @@ def coordinateShiftLinear (k : CoordinateModel) (a b : ModelCoordinates) :
     ModelCoordinates →L[ℝ] ModelCoordinates :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (match k with
-      | .hyperbolic => ![Real.exp (b 2 - a 2) • CoordinateMetrics.coord 0,
-          Real.exp (b 2 - a 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
+      | .hyperbolic => ![Real.exp (b 2 - a 2) • Thurston.Models.coord 0,
+          Real.exp (b 2 - a 2) • Thurston.Models.coord 1, Thurston.Models.coord 2]
       | .hyperbolicProduct | .universalSL2 =>
-          ![Real.exp (b 1 - a 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
-      | .nil => ![CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2 + (b 0 - a 0) • CoordinateMetrics.coord 1]
-      | .sol => ![Real.exp (a 2 - b 2) • CoordinateMetrics.coord 0,
-          Real.exp (b 2 - a 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]))
+          ![Real.exp (b 1 - a 1) • Thurston.Models.coord 0, Thurston.Models.coord 1, Thurston.Models.coord 2]
+      | .nil => ![Thurston.Models.coord 0, Thurston.Models.coord 1, Thurston.Models.coord 2 + (b 0 - a 0) • Thurston.Models.coord 1]
+      | .sol => ![Real.exp (a 2 - b 2) • Thurston.Models.coord 0,
+          Real.exp (b 2 - a 2) • Thurston.Models.coord 1, Thurston.Models.coord 2]))
 
 theorem coordinateShiftLinear_inverse (k : CoordinateModel)
     (a b v : ModelCoordinates) :
     coordinateShiftLinear k b a (coordinateShiftLinear k a b v) = v := by
   cases k <;> ext i <;> fin_cases i <;>
-    simp [coordinateShiftLinear, CoordinateMetrics.coord, Real.exp_sub] <;> field_simp
+    simp [coordinateShiftLinear, Thurston.Models.coord, Real.exp_sub] <;> field_simp
   ring
 
 def coordinateShift (k : CoordinateModel) (a b x : ModelCoordinates) : ModelCoordinates :=
@@ -239,7 +239,7 @@ theorem coordinateShift_preserves_coframe (k : CoordinateModel)
     coordinateCoframe k (coordinateShift k a b x) (coordinateShiftLinear k a b v) =
       coordinateCoframe k x v := by
   cases k <;> ext i <;> fin_cases i <;>
-    simp [coordinateCoframe, coordinateShift, coordinateShiftLinear, CoordinateMetrics.coord,
+    simp [coordinateCoframe, coordinateShift, coordinateShiftLinear, Thurston.Models.coord,
       Real.exp_sub, Real.exp_add, Real.exp_neg] <;> field_simp
   ring
 

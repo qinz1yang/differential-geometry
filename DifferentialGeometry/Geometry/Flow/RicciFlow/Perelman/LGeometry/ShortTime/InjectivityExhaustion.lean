@@ -15,7 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bornology _root_.Bundle Filter Set _root_.Topology
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,10 +25,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem eventually_mem_lInjDomain
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z : TangentSpace I x) (hT : T ∈ D.regular) :
     ∀ᶠ tau in 𝓝[>] (0 : Real), Z ∈ lInjDomain (E := E) S D T x tau := by

@@ -13,8 +13,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -30,9 +29,9 @@ theorem metricScalarAt_nonnegative_of_ricci_nonnegative
   classical
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := I) g x hdimx
-  have hinvDelta : MetricInverseInBasis (I := I) g x B delta3 :=
+  have hinvDelta : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x B delta3 :=
     orthonormal_invBasis3 (I := I) g B hB
-  have hinv : MetricInverseInBasis (I := I) g x B (identityInvMetric (Idx := Fin 3)) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x B (identityInvMetric (Idx := Fin 3)) := by
     intro i j
     simpa [identityInvMetric, diagonalInvMetric, delta3] using hinvDelta i j
   have hscalar : metricScalarAt (I := I) (M := M) g x =

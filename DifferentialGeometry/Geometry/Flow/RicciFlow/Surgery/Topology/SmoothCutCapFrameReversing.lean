@@ -29,35 +29,35 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (standardNeckCapSum_false_apply)
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance (standardNeckCapSum_false_apply)
 
 attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
-theorem SmoothCutCapTransition.boundaryFrameReversing_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.boundaryFrameReversing_of_attaching_eq_refl
+    {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+    (hout : (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     X.boundaryFrameReversing :=
-  (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversing
+  (DifferentialGeometry.Topology.ThreeManifold.Surgery.boundaryFrameReversing_iff_attachingFrameReversing
     X hout).mpr
     (X.attachingFrameReversing_of_attaching_eq_refl h)
 
-theorem MetricCutCapEvent.hasCutCapCompletion_of_attaching_eq_refl
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.hasCutCapCompletion_of_attaching_eq_refl
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (h : ∀ b, E.transition.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition E.transition)
+    (hout : (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition E.transition)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     E.hasCutCapCompletion :=
   E.transition.nonempty_smoothCutCapCompletion_of_attaching_eq_refl h hout
 
 theorem RetainedCoreEvent.toMetricCutCapEvent_hasCutCapCompletion_of_attaching_eq_refl
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
     (h : ∀ b, E.transition.attaching b = Diffeomorph.refl (𝓡 2)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition E.transition)
+    (hout : (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition E.transition)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
     E.toMetricCutCapEvent.hasCutCapCompletion :=
   E.transition.nonempty_smoothCutCapCompletion_of_attaching_eq_refl h hout
@@ -68,7 +68,7 @@ theorem RetainedCoreHistory.boundaryFrameReversing_of_attaching_eq_refl
       (H.coreEvent i).transition.attaching b = Diffeomorph.refl (𝓡 2)
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
     (hout : ∀ i : Fin H.eventCount,
-      (SphericalTubeSystem.ofSmoothCutCapTransition (H.coreEvent i).transition)
+      (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition (H.coreEvent i).transition)
         |>.outwardNormalFirstIsStandardSphereOrientation) :
     ∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing :=
   fun i => (H.coreEvent i).transition.boundaryFrameReversing_of_attaching_eq_refl (h i) (hout i)

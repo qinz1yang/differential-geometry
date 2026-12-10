@@ -12,11 +12,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Metric Set
 open scoped ENNReal Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -32,17 +32,17 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentSpace I x)]
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) {R : Real} (hR : 0 < R) :
     ContinuousAt (fun r : Real =>
-      riemannianVolumeMeasure (I := I) (M := M) g
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I x y < ENNReal.ofReal r}) R := by
   classical
   let _ : Nontrivial E := Module.nontrivial_of_finrank_pos
@@ -50,9 +50,9 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
   let q : E → Real := fun v =>
     Real.sqrt (g.inner x (show TangentSpace I x from v)
       (show TangentSpace I x from v))
-  let S : Set E := SegmentInt (I := I) g hEnorm x
+  let S : Set E := Domain.SegmentInt (I := I) g hEnorm x
   let D : E → ENNReal := fun v =>
-    ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
+    ENNReal.ofReal (Polar.expJacobianDensity (I := I) g hEnorm x v)
   let μ : Measure E := (modelHaar (E := E)).withDensity (S.indicator D)
   have hq_cont : Continuous q := by
     have hquad := (continuous_gInner_self (I := I) g x).comp
@@ -67,7 +67,7 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
     rw [hfun] at hsqrt
     exact hsqrt
   have hS_meas : MeasurableSet S :=
-    measurableSet_segmentInt (I := I) g hEnorm x
+    Domain.measurableSet_segmentInt (I := I) g hEnorm x
   let L : E ≃L[Real] E := normalFrame (I := I) (E := E) g x
   let level : Set E := {v | q v = R}
   have hlevel_meas : MeasurableSet level :=
@@ -91,7 +91,7 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
       have hs := normalFrame_sqrt (I := I) g x w
       change q (L w) = ‖w‖ at hs
       exact hs.trans hnorm
-  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let b' : Module.Basis (Fin (Module.finrank Real E)) Real E :=
     b.map L.toLinearEquiv
   have hmap : Measure.map L (modelHaar (E := E)) = b'.addHaar := by
@@ -107,7 +107,7 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
       hlevel_map, smul_zero]
   have hmeasure (t : Real) (ht : 0 < t) :
       μ {v | q v < t} =
-        riemannianVolumeMeasure (I := I) (M := M) g
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | riemannianEDist I x y < ENNReal.ofReal t} := by
     have hset : MeasurableSet {v : E | q v < t} :=
       (isOpen_lt hq_cont continuous_const).measurableSet
@@ -125,19 +125,19 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
           simp [Set.indicator, hvS, hvt]
       _ = ∫⁻ v in S ∩ {v : E | q v < t}, D v ∂modelHaar (E := E) :=
         lintegral_indicator (hS_meas.inter hset) D
-      _ = riemannianVolumeMeasure (I := I) (M := M) g
+      _ = Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
             {y : M | riemannianEDist I x y < ENNReal.ofReal t} := by
-        have harea := segmentBall_area_eq (I := I) g hEnorm x ht
+        have harea := Polar.segmentBall_area_eq (I := I) g hEnorm x ht
         dsimp only [D, S, q]
         with_unfolding_all exact harea.symm
   have hfin : μ {v | q v < R + 1} ≠ ⊤ := by
     rw [hmeasure (R + 1) (by linarith)]
-    exact (segmentBall_vol_fin (I := I) g hEnorm x (R := R + 1)).ne
+    exact (Polar.segmentBall_vol_fin (I := I) g hEnorm x (R := R + 1)).ne
   have hnull : μ {v | q v = R} = 0 := by
     rw [withDensity_apply _ hlevel_meas]
     exact setLIntegral_measure_zero _ _ hlevel_zero
-  refine (continuousAt_measure_lt μ hq_cont.measurable hfin hnull).congr ?_
+  refine (Analysis.Integration.Measure.continuousAt_measure_lt μ hq_cont.measurable hfin hnull).congr ?_
   filter_upwards [Ioi_mem_nhds hR] with r hr
   exact hmeasure r hr
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball

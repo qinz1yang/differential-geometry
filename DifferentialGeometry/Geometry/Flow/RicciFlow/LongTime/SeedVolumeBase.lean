@@ -9,7 +9,6 @@ set_option autoImplicit false
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -17,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_seed_volume_base
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {r A Kb ε C1 C2 : ℝ}
     (hsmall : hasSmallParabolicCurvature H t p r)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r))
@@ -25,9 +24,9 @@ theorem exists_seed_volume_base
       metricScalarAt (H.stageMetric (H.activeStage t) t) x)
     (hcan : ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
       Kb * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
         W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 x,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 x,
       W.capTubeHasNeckChart ε ∧ p ∈ connectedComponent x ∧
         C2 * metricScalarAt (H.stageMetric (H.activeStage t) t) p <
           metricScalarAt (H.stageMetric (H.activeStage t) t) x := by

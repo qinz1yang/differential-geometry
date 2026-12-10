@@ -11,10 +11,9 @@ open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Metric
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -25,22 +24,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem sqrt_normSq0S_iterCov_metric_apply
     (R₀ R₁ : SmoothRiemannianMetric I M) (j : ℕ) (hj : 1 ≤ j) (x : M) :
-    Real.sqrt (normSq0S R₀ x (2 + j) (iterCov R₀ 2 (metricTensorField R₁) j x)) =
+    Real.sqrt (TensorInner.FiberMetric.normSq0S R₀ x (2 + j) (Convergence.CovariantDerivative.iterCov R₀ 2 (metricTensorField R₁) j x)) =
       metricDerivNorm j R₁ R₀ R₀ x := by
-  rw [metricDerivNorm_eq_sqrt_normSq_iterCov]
+  rw [Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
   obtain ⟨a, rfl⟩ : ∃ a, j = a + 1 := ⟨j - 1, by omega⟩
-  have h := iterCov_add (I := I) R₀ 2 (metricTensorField R₁ - metricTensorField R₀)
+  have h := Convergence.CovariantDerivative.iterCov_add (I := I) R₀ 2 (metricTensorField R₁ - metricTensorField R₀)
     (metricTensorField R₀) (a + 1)
-  rw [sub_add_cancel, iterCov_metric_zero, add_zero] at h
+  rw [sub_add_cancel, Convergence.CovariantDerivative.iterCov_metric_zero, add_zero] at h
   rw [h]
 
 theorem two_sided_le_of_metricDerivNorm_zero_le_half
     (g h : SmoothRiemannianMetric I M) (x : M)
     (hδ : metricDerivNorm 0 g h h x ≤ 1 / 2) (v : TangentSpace I x) :
     (1 / 2) * h.inner x v v ≤ g.inner x v v ∧ g.inner x v v ≤ 2 * h.inner x v v := by
-  have hn := abs_apply_le_sqrt_normSq_mul_prod h x 2
+  have hn := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod h x 2
     ((metricTensorField g - metricTensorField h) x) ![v, v]
-  rw [metricDerivNorm_eq_sqrt_normSq_iterCov] at hδ
+  rw [Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov] at hδ
   have hev : ((metricTensorField g - metricTensorField h) x) ![v, v] =
       g.inner x v v - h.inner x v v := by
     have e1 := metricTensorField_apply (I := I) g x ![v, v]
@@ -52,7 +51,7 @@ theorem two_sided_le_of_metricDerivNorm_zero_le_half
   rw [hev, Fin.prod_univ_two] at hn
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hn
   rw [Real.mul_self_sqrt hpos] at hn
-  have hn2 : Real.sqrt (normSq0S h x 2
+  have hn2 : Real.sqrt (TensorInner.FiberMetric.normSq0S h x 2
       ((metricTensorField g - metricTensorField h) x)) ≤ 1 / 2 := hδ
   have habs : |g.inner x v v - h.inner x v v| ≤ (1 / 2) * h.inner x v v :=
     hn.trans (mul_le_mul_of_nonneg_right hn2 hpos)
@@ -87,7 +86,7 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have hδpos : 0 < δ := lt_min (lt_min (by norm_num) (by positivity)) (by positivity)
   have hP1 : ∀ x : M, ∀ j ≤ m, metricDerivNorm j h g1 g1 x ≤ C * δ := by
     intro x j hj
-    rw [metricDerivNorm_eq_sqrt_normSq_iterCov]
+    rw [Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
     refine hcomp h g1 isOpen_univ (fun y _ v => by
       simpa only [one_div] using two_sided_le_of_metricDerivNorm_zero_le_half
         g1 h y ((h1 y 0 (Nat.zero_le _)).le.trans hδ2) v) ?_
@@ -96,11 +95,11 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
       rw [sqrt_normSq0S_iterCov_metric_apply h g1 i hi1 y]
       exact (h1 y i hi).le.trans hδ1
     · intro i hi
-      rw [← metricDerivNorm_eq_sqrt_normSq_iterCov, metricDerivNorm_symm]
+      rw [← Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov, Convergence.CovariantDerivative.metricDerivNorm_symm]
       exact (h1 x i hi).le
   have hX : ∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 k g1 x ≤ C * δ := by
     intro x j hj
-    rw [metricDerivNorm_eq_sqrt_normSq_iterCov]
+    rw [Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
     refine hcomp k g1 isOpen_univ (fun y _ v => by
       simpa only [one_div] using two_sided_le_of_metricDerivNorm_zero_le_half
         g1 k y ((h2 y 0 (Nat.zero_le _)).le.trans hδ2) v) ?_
@@ -109,11 +108,11 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
       rw [sqrt_normSq0S_iterCov_metric_apply k g1 i hi1 y]
       exact (h2 y i hi).le.trans hδ1
     · intro i hi
-      rw [← metricDerivNorm_eq_sqrt_normSq_iterCov]
+      rw [← Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
       exact (h2 x i hi).le
   have hY : ∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 k h x ≤ C * (C * δ) := by
     intro x j hj
-    rw [metricDerivNorm_eq_sqrt_normSq_iterCov]
+    rw [Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
     refine hcomp g1 h isOpen_univ (fun y _ v =>
       two_sided_le_rev_of_metricDerivNorm_zero_le_half g1 h y
         ((h1 y 0 (Nat.zero_le _)).le.trans hδ2) v) ?_
@@ -122,12 +121,12 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
       rw [sqrt_normSq0S_iterCov_metric_apply g1 h i hi1 y]
       exact (hP1 y i hi).trans hCδ
     · intro i hi
-      rw [← metricDerivNorm_eq_sqrt_normSq_iterCov]
+      rw [← Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov]
       exact hX x i hi
   intro x j hj
-  have htri := metricDerivNorm_triangle (I := I) j k g1 h h x
+  have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) j k g1 h h x
   have hs : metricDerivNorm j k g1 h x = metricDerivNorm j g1 k h x :=
-    metricDerivNorm_symm j _ _ _ x
+    Convergence.CovariantDerivative.metricDerivNorm_symm j _ _ _ x
   have hY' := hY x j hj
   have hh1 := h1 x j hj
   have hbound : C * (C * δ) + δ ≤ ε / 2 := by
@@ -147,13 +146,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 theorem metricDerivNorm_eq_tensor_norm
     (g h R : SmoothRiemannianMetric (𝓡 3) M) (j : ℕ) (x : M) :
-    metricDerivNorm j g h R x = Real.sqrt (normSq0S R x (2 + j)
-      (iterCov R 2 (metricTensorField g - metricTensorField h) j x)) := by
-  exact metricDerivNorm_eq_sqrt_normSq_iterCov g h R j x
+    metricDerivNorm j g h R x = Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + j)
+      (Convergence.CovariantDerivative.iterCov R 2 (metricTensorField g - metricTensorField h) j x)) := by
+  exact Convergence.CovariantDerivative.Norm.metricDerivNorm_eq_sqrt_normSq_iterCov g h R j x
 
 theorem sqrt_normSq0S_iterCov_metric
     (R₀ R₁ : SmoothRiemannianMetric (𝓡 3) M) (j : ℕ) (hj : 1 ≤ j) (x : M) :
-    Real.sqrt (normSq0S R₀ x (2 + j) (iterCov R₀ 2 (metricTensorField R₁) j x)) =
+    Real.sqrt (TensorInner.FiberMetric.normSq0S R₀ x (2 + j) (Convergence.CovariantDerivative.iterCov R₀ 2 (metricTensorField R₁) j x)) =
       metricDerivNorm j R₁ R₀ R₀ x := by
   exact sqrt_normSq0S_iterCov_metric_apply R₀ R₁ j hj x
 

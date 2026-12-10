@@ -8,13 +8,10 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions
 
 inductive CurvatureTensorKind
   | ricci
@@ -70,14 +67,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-def CurvatureTensorKind.field (kind : CurvatureTensorKind) (G : SolutionFamily (I := I) (M := M))
+def CurvatureTensorKind.field (kind : CurvatureTensorKind) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (m : ℕ) (t : ℝ) : Tensor0SField (I := I) (M := M) (n := ∞) (kind.arity + m) :=
   match kind with
   | .ricci => iterCov (G.metric t) 2 (G.ricci t) m
   | .riemann => iterCov (G.metric t) 4 (G.rm04 t) m
 
 omit [I.Boundaryless] in
-def CurvatureContraction.eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+def CurvatureContraction.eval (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (W : c.Field (I := I)) (A : CurvatureContraction) (x t : ℝ) : ℝ :=
   let Z := fun d => c.iteratedDs G.metric d (c.unitTangent G.metric) x t
   let ip := (G.metric t).inner (c.lift x t)
@@ -89,8 +86,8 @@ def CurvatureContraction.eval (c : CurveMap M) (G : SolutionFamily (I := I) (M :
       kind.field G m t (c.lift x t) (Function.update (fun i => Z (v i)) p (W x t))
 
 omit [I.Boundaryless] in
-def CurvatureContraction.evalExpansion (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+def CurvatureContraction.evalExpansion (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (W : c.Field (I := I)) (L : List (ℝ × CurvatureContraction)) (x t : ℝ) : ℝ :=
   (L.map fun z => z.1 * z.2.eval c G W x t).sum
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions

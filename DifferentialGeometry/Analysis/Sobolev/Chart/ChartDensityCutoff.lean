@@ -11,10 +11,9 @@ open scoped ENNReal ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis.Sobolev.Chart
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 theorem exists_contDiff_mul_density_eq_one
     {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {ρ : EuclideanSpace ℝ (Fin d) → ℝ}

@@ -10,7 +10,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 def fourPointSphericalComparison {X : Type*} [MetricSpace X] (Ω : Set X) : Prop :=
   ∀ p ∈ Ω, ∀ a ∈ Ω, ∀ b ∈ Ω, ∀ c ∈ Ω, a ≠ p → b ≠ p → c ≠ p →
@@ -27,7 +27,7 @@ theorem fourPointSphericalComparison.mono {X : Type*} [MetricSpace X]
   intro p hp a ha b hb c hc hpa hpb hpc hab hbc hca
   exact hΩ p (hV hp) a (hV ha) b (hV hb) c (hV hc) hpa hpb hpc hab hbc hca
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -36,7 +36,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Metric.EuclideanCone
 
@@ -85,4 +85,4 @@ theorem spherical_direction_comparison_of_local_fourPointComparison
   have hcone := tangentCone_fourPointComparison_zero_of_local_fourPointComparison hκ hΩ hcomp hq
   exact fun ξ => fourPointSphericalComparison_ball_of_cone_comparison hcone ξ
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

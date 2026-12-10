@@ -21,7 +21,7 @@ section ChartRiemannTensorRegularity
 open _root_.Bundle
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {H : Type*} [TopologicalSpace H]
@@ -34,7 +34,7 @@ theorem chartRiemannTensor_contDiffAt
     (hsmooth : ∀ x : M, ∀ i j : Fin (Module.finrank Real E),
       ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
         (modelWithCornersSelf Real Real) ∞
-        (fun p : Real × M => chartGramMatrix (I := I) (g p.1) x p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x p.2 i j)
         (Set.Ioo a b ×ˢ
           (trivializationAt E (TangentSpace I) x).baseSet))
     {t : Real} {y : E} (ht : t ∈ Set.Ioo a b)
@@ -76,20 +76,20 @@ theorem chartRiemannTensor_contDiffAt
     exact (extChartAt I x0).map_target (interior_subset hy)
   have hmat :
       Matrix.of (jet2 (G t) y).1 =
-        chartGramMatrix (I := I) (g t) x0 ((extChartAt I x0).symm y) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g t) x0 ((extChartAt I x0).symm y) := by
     ext r s
-    simp [G, jet2, chartGramPi, chartGramOnE_def]
+    simp [G, jet2, chartGramPi, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def]
   have hdet : (Matrix.of (jet2 (G t) y).1).det ≠ 0 := by
     rw [hmat]
-    exact ne_of_gt (chartGramMatrix_det_pos (I := I) (g t) x0 hx)
+    exact ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g t) x0 hx)
   have houter : ContDiffAt Real ∞
-      (fun p : MatJet E (Module.finrank Real E) =>
-        jetRiemann (chartModelBasis E) p i j k l)
+      (fun p : Coordinates.MetricJet.MatJet E (Module.finrank Real E) =>
+        Coordinates.MetricJet.jetRiemann (chartModelBasis E) p i j k l)
       (jet2 (G t) y) :=
-    contDiffAt_jetRiemann (chartModelBasis E) hdet i j k l
+    Coordinates.MetricJet.contDiffAt_jetRiemann (chartModelBasis E) hdet i j k l
   have hmodel : ContDiffAt Real ∞
       (fun q : Real × E =>
-        jetRiemann (chartModelBasis E) (jet2 (G q.1) q.2) i j k l)
+        Coordinates.MetricJet.jetRiemann (chartModelBasis E) (jet2 (G q.1) q.2) i j k l)
       (t, y) := by
     apply (houter.comp (t, y) hjet).congr_of_eventuallyEq
     · exact Filter.Eventually.of_forall fun _ => rfl
@@ -97,13 +97,13 @@ theorem chartRiemannTensor_contDiffAt
       (fun q : Real × E =>
         chartRiemannTensor (I := I) (g q.1) x0 i j k l q.2) =ᶠ[nhds (t, y)]
       (fun q : Real × E =>
-        jetRiemann (chartModelBasis E) (jet2 (G q.1) q.2) i j k l) := by
+        Coordinates.MetricJet.jetRiemann (chartModelBasis E) (jet2 (G q.1) q.2) i j k l) := by
     filter_upwards [hUnhd] with q hq
     have hStatic : ContDiffOn Real ∞
         (chartGramPi (I := I) (g q.1) x0)
         (interior (extChartAt I x0).target) := by
       refine contDiffOn_pi.mpr fun r => contDiffOn_pi.mpr fun s => ?_
-      exact (chartGramOnE_contDiffOn (I := I) (g q.1) x0 r s).mono
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (g q.1) x0 r s).mono
         interior_subset
     have hAt : ContDiffAt Real ∞
         (chartGramPi (I := I) (g q.1) x0) q.2 :=

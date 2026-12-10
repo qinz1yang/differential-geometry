@@ -6,8 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.GermInvariance
 public section
 
 open Bundle Manifold DifferentialGeometry Set Filter
-open DifferentialGeometry.Geometry.Riemannian
-open AlongCurve CovariantDerivativeAlong Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Geodesic.Naturality
 open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry

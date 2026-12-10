@@ -11,8 +11,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,8 +21,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def klRawBufferC {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     {p : X} {q : Y} {β : ℝ} (f : @KleinerLottApprox X Y iX iY p q β) (δ : ℝ) : Prop :=
@@ -37,7 +37,7 @@ theorem kl_raw_buffer {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     rw [le_inv_comm₀ (by norm_num) hβ]
     exact hβs.trans (by norm_num)
   have hR : (5000 : ℝ) + β ≤ β⁻¹ := by linarith
-  exact DifferentialGeometry.MetricGeometry.KleinerLottApprox.raw_buffer f hβδ hR
+  exact DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.raw_buffer f hβδ hR
 
 section Out
 

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryM
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 noncomputable section

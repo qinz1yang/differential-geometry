@@ -15,9 +15,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry
 
 open _root_.Bundle _root_.Manifold Set Filter
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,8 +26,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem sqrt_sub_le_distance_of_geodesic_upper_support
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     {u : M → ℝ} (hu : Continuous u) {C : ℝ} (hC : 0 ≤ C)
@@ -59,7 +59,7 @@ theorem sqrt_sub_le_distance_of_geodesic_upper_support
     fun z v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
   have hfin' : riemannianEDist I x y ≠ ⊤ := by
     simpa only [riemannianEDistOf] using hfin
-  obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top g hEnorm x y hfin'
+  obtain ⟨v, hvexp, hvnorm⟩ := Exponential.minExp_of_ne_top g hEnorm x y hfin'
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x v
   have hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma := intrinsicGeodesic_contMDiff g hEnorm x v
   let completeModel : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -76,7 +76,7 @@ theorem sqrt_sub_le_distance_of_geodesic_upper_support
   have hspeed (t : ℝ) : Real.sqrt (g.inner (gamma t) (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) (mfderiv 𝓘(ℝ, ℝ) I gamma t 1)) = (riemannianEDistOf g x y).toReal := by
     rw [show g.inner (gamma t) (mfderiv 𝓘(ℝ, ℝ) I gamma t 1)
         (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = g.inner x v v from
-      intrinsicGeodesic_speedSq_eq g hEnorm x v t]
+      Exponential.intrinsicGeodesic_speedSq_eq g hEnorm x v t]
     exact hvnorm
   have hbound := sqrt_le_of_deriv_upper_support
     (a := 0) (b := 1) (C := C * (riemannianEDistOf g x y).toReal)

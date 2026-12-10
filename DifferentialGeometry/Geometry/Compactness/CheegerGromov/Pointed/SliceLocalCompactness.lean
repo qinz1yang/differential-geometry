@@ -14,21 +14,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
 section Generic
 
-variable {LM : Type*} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
+variable {LM : Type*} [TopologicalSpace LM] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM]
   [IsManifold ThreeModel ∞ LM] [T2Space LM]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
 
 theorem isCompact_closedBall_of_le (gL : SmoothRiemannianMetric ThreeModel LM) {O : LM}
@@ -65,7 +65,7 @@ theorem exists_radius_of_compact (gL : SmoothRiemannianMetric ThreeModel LM) (x�
   rcases K.eq_empty_or_nonempty with hKe | hne
   · exact ⟨0, le_rfl, hρ, by simp [hKe]⟩
   have hc : Continuous (fun q => riemannianEDistOf gL x₀ q) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist gL x₀
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist gL x₀
   obtain ⟨xs, hxs, hmax⟩ := hK.exists_isMaxOn hne hc.continuousOn
   have hlt := hKρ xs hxs
   have hfin : riemannianEDistOf gL x₀ xs ≠ ⊤ := ne_top_of_lt hlt
@@ -120,7 +120,7 @@ private theorem nonneg_of_scaled_lower {s P : ℝ} (hP : 0 ≤ P)
   linarith only [h1, h2]
 
 theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
-    [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
+    [∀ n, ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
     [∀ n, T2Space (TangentBundle ThreeModel (M n))]
     (g : ∀ n, SmoothRiemannianMetric ThreeModel (M n)) (y : ∀ n, M n) (Q : ℕ → ℝ)
@@ -140,7 +140,7 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
     (hsec : ∀ r : ℝ, r < Rb → ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ w : M n,
       riemannianEDistOf (scaleMetric (Q n) (hQ n) (g n)) (y n) w < ENNReal.ofReal r →
         SectionalBoundedBelowAt (scaleMetric (Q n) (hQ n) (g n)) w (-ε)) :
-    ∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
+    ∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
       (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM) (_ : SigmaCompactSpace LM)
       (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
       ∃ (φ : ∀ k, LM → M (f k)) (src : ℕ → Set LM),
@@ -176,7 +176,7 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
         (∀ x : LM, SectionalBoundedBelowAt gL x 0) ∧
         (∀ r : ℝ, r < Rb → ∃ C : ℝ, ∀ x : LM,
           riemannianEDistOf gL x₀ x < ENNReal.ofReal r → metricScalarAt gL x ≤ C) := by
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  have : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
     { obj := fun n =>
         { M := M n
@@ -185,10 +185,10 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < Rb → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
-        ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
+        ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
           riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
-    simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvol
+    simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvol
   obtain ⟨f, hf, r, hr, hrlim, L, F, C, hdomain, hradial, hcompactL, hcapture, hbounds⟩ :=
     exists_pointed_convergence_with_uniform_metric_bounds_on_base_components X hRb hcompact
       hjets hvolX
@@ -254,7 +254,7 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
   · intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
     have h := (hk0 k hk).2 x hx
     change |metricScalarAt (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (F'.map k x) -
@@ -306,7 +306,7 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
     exact lt_of_le_of_lt key.2 hεr
   · intro x v w
     have hconv : ∀ K : Set L.M, IsCompact K →
-        metricSourceConvergesOn (I := ThreeModel) F'
+        Convergence.metricSourceConvergesOn (I := ThreeModel) F'
           (CanonicalMetricCompactness.canonicalSourceData F') K 2 := by
       intro K hK
       have hD : C.domain = fun n => CanonicalMetricCompactness.canonicalSourceData F' n :=
@@ -364,6 +364,6 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
     have := hCb x (le_of_lt hx)
     exact (le_abs_self _).trans (by simpa [Real.norm_eq_abs] using this)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

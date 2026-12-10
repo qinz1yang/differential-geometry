@@ -39,7 +39,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -75,10 +75,10 @@ theorem fixedPullback_inverse_eq (H : FiniteVolumeHyperbolicModel.{u})
     (e.symm (e x)) a b) e1 e2).trans ?_)
   have hv : mfderiv (𝓡 3) (𝓡 3) (e.symm : H.Carrier → H.Carrier) (e x)
       (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v) = v := by
-    exact Diffeomorph.mfderiv_symm_self e (x : H.Carrier) v
+    exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_symm_self e (x : H.Carrier) v
   have hw : mfderiv (𝓡 3) (𝓡 3) (e.symm : H.Carrier → H.Carrier) (e x)
       (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w) = w := by
-    exact Diffeomorph.mfderiv_symm_self e (x : H.Carrier) w
+    exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_symm_self e (x : H.Carrier) w
   rw [scaleMetric_inner, one_mul, SmoothRiemannianMetric.restrictOpen_inner]
   change H.metric.inner (e.symm (e x))
     (mfderiv (𝓡 3) (𝓡 3) (e.symm : H.Carrier → H.Carrier) (e x)
@@ -117,9 +117,9 @@ theorem ckErr_inverse (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier
           (H.metric.restrictOpen U) y = 0 := by
         unfold metricDerivNorm metricDiffCovDerivAt
         rw [sub_self]
-        have hz : DifferentialGeometry.Tensor0SBundle.normSq0S (I := 𝓡 3)
+        have hz : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3)
             (H.metric.restrictOpen U) y (r + 2) 0 = 0 :=
-          ((DifferentialGeometry.Tensor0SBundle.tensor0SMetricData (I := 𝓡 3)
+          ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := 𝓡 3)
             (H.metric.restrictOpen U) y (r + 2)).inner_self_eq_zero_iff 0).2 rfl
         rw [hz, Real.sqrt_zero]
       rw [h0]; exact hδ)
@@ -137,9 +137,9 @@ end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 

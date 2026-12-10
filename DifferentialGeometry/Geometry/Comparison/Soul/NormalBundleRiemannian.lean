@@ -10,9 +10,9 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -20,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
@@ -46,7 +46,7 @@ variable [IsRiemannianManifold I M] [CompleteSpace M]
   [T2Space (TangentBundle I M)]
 
 theorem normalBundle_isContMDiffRiemannianBundle (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) {S : Set M} (hconv : IsTotallyConvex (I := I) g S)
+    (hEnorm : IsMetricNorm (I := I) g) {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -62,4 +62,4 @@ theorem normalBundle_isContMDiffRiemannianBundle (g : SmoothRiemannianMetric I M
   refine ((tangentSquaredLength_contMDiff g).comp hinc).congr fun z => ?_
   exact normalBundleFiber_inner_eq hEnorm z.proj z.2 z.2
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

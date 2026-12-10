@@ -35,7 +35,7 @@ theorem exists_embedded_minimizing_sequence_bounds
       (∀ n, LipschitzWith (Ku n) (Φ ∘ diskExtension (u n))) ∧
       (∀ n, MapsTo (Φ ∘ diskExtension (u n))
         (Metric.closedBall (0 : ℂ) 1) (range Φ)) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τ n)) ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n)) ∧
       (∀ n θ, Φ (diskExtension (u n) (diskBoundary θ)) = Φ (γ (τ n θ))) ∧
       (∀ n, IntegrableOn (fun z => ‖fderiv ℝ (Φ ∘ diskExtension (u n)) z‖ ^ 2)
         (Metric.closedBall (0 : ℂ) 1)) ∧
@@ -70,7 +70,7 @@ theorem exists_embedded_minimizing_sequence_bounds
       riemannianEDistOf g (u n x) (u n y) ≤ (K : ℝ≥0∞) * edist x y := (hu n).2
   choose K hK using hLip
   have htrace (n : ℕ) : ∃ τ : C(loopCircle, loopCircle),
-      IsWeaklyMonotoneOnce τ ∧ diskTrace (u n) = γ.comp τ := (hu n).1
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧ diskTrace (u n) = γ.comp τ := (hu n).1
   choose τ hτ ht using htrace
   obtain ⟨C, _, hC⟩ := exists_integral_norm_fderiv_comp_diskExtension_sq_le g hΦ
   have hglobal (n : ℕ) : LipschitzWith (C * K n) (Φ ∘ diskExtension (u n)) :=

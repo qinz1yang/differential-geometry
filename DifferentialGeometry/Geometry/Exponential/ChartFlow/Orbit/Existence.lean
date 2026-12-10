@@ -5,27 +5,24 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSe
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section UnifiedPackaging
 
@@ -57,7 +54,7 @@ theorem exists_unified_chartFlow
           ((extChartAt I p p, (0 : E)) : E × E)) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ,
         IsMIntegralCurveOn (chartFlowOrbitLift (I := I) Φ p v)
-          (geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T) T)) := by
+          (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T) T)) := by
   classical
   set x₀ : E := extChartAt I p p with hx₀_def
   have hx₀_source : p ∈ (extChartAt I p).source :=
@@ -68,7 +65,7 @@ theorem exists_unified_chartFlow
     extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
   obtain ⟨b, r, ε, ρ_V4, T_V4, Φ, hr, hε, hρ_V4_pos, hT_V4_pos, hb_sub, hΦ_ILF,
     hΦ_cd_V4, hΦ_initial0⟩ :=
-    Geodesic.exists_chartPhase_contDiffOn_isLocalFlow_combined
+    Geodesic.Flow.exists_chartPhase_contDiffOn_isLocalFlow_combined
       (I := I) (g := g) (α := p) (x₀ := x₀) (v₀ := (0 : E)) hx₀_interior
   obtain ⟨ρ₀, T₀, hρ₀_pos, hT₀_pos, hρ₀_le_V4, hT₀_lt_V4, h_orbit_in⟩ :=
     exists_uniform_orbit_in_inner_ball
@@ -159,7 +156,7 @@ theorem exists_unified_chartFlow
     change ∀ᶠ s in 𝓝 (0 : ℝ),
       Φ (((extChartAt I p p, (0 : E)) : E × E), s) =
         ((extChartAt I p p, (0 : E)) : E × E)
-    exact chartFlow_zero_section_eventually_const (I := I) (g := g) (p := p)
+    exact Smoothness.AtZero.chartFlow_zero_section_eventually_const (I := I) (g := g) (p := p)
       (Φ := Φ) (b := b) (r := r) (ε := ε) hΦ_ILF hb_sub hr hε
   rcases Filter.eventually_iff_exists_mem.mp hconst_ev with ⟨U, hU_nhds, hU⟩
   rcases _root_.mem_nhds_iff.mp hU_nhds with ⟨V, hVU, hV_open, hV_mem_zero⟩
@@ -184,7 +181,7 @@ theorem exists_unified_chartFlow
     exact hU _ (hVU hs_in_V)
   have hF_int : ∀ v ∈ Metric.ball (0 : E) ρ,
       IsMIntegralCurveOn (chartFlowOrbitLift (I := I) Φ p v)
-        (geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T) T) := by
+        (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) (Set.Ioo (-T) T) := by
     intro v hv
     exact chartFlowOrbitLift_isMIntegralCurveOn_Ioo (I := I) g p v
       (hΦ_target v hv) (hΦ_phase v hv)
@@ -218,9 +215,9 @@ theorem exists_unified_chartFlow
 
 end UnifiedPackaging
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

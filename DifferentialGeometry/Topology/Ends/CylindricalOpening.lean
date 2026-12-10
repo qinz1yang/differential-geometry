@@ -216,7 +216,7 @@ private theorem exists_partialDiffeomorph_cylindricalCore
   have htRange (i : ι) : (Φ i).target ⊆ range (e i) := by
     rw [hΦt' i]
     exact image_subset_range _ _
-  obtain ⟨P, hPs, hPt, hP, _⟩ := DifferentialGeometry.PartialDiffeomorph.exists_disjoint_gluing Φ
+  obtain ⟨P, hPs, hPt, hP, _⟩ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_disjoint_gluing Φ
     (fun i j hij => (hdis hij).mono (hsRange i) (hsRange j))
     (fun i j hij => (hdis hij).mono (htRange i) (htRange j))
   let V := interior (cylindricalCore e (fun i => R i / 2))
@@ -256,7 +256,7 @@ private theorem exists_partialDiffeomorph_cylindricalCore
     have hχx : x ∈ (χ i).source := (show x ∈ (χ i).source ∧ _ from hΦs i ▸ hi).1
     exact (hP i hi).trans (hlocalfix i x hi (hheight i x hχx (interior_subset hV)))
   obtain ⟨Ψ, hΨs, hΨt, hΨP, hΨV, _, _⟩ :=
-    DifferentialGeometry.PartialDiffeomorph.exists_extension_by_identity P isOpen_interior hinter hfix
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_extension_by_identity P isOpen_interior hinter hfix
   have hcover := cylindrical_opening_cover e he hdis R hR
   have hs : Ψ.source = interior (cylindricalCore e R) := by
     rw [hΨs, hPs]

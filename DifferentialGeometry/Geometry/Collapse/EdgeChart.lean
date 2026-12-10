@@ -14,15 +14,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section EdgeChart
 
@@ -98,7 +98,7 @@ theorem exists_weak_edge_point_of_coarse_border_chart
     have h1 := (abs_le.mp (hQd a i ha200 hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
-    rw [DifferentialGeometry.Metric.WithLp.dist_toLp_zero_eq_abs] at h2
+    rw [DifferentialGeometry.Topology.MetricSpace.WithLp.dist_toLp_zero_eq_abs] at h2
     linarith only [h1, h2, hat]
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
@@ -168,7 +168,7 @@ theorem exists_weak_edge_point_of_coarse_border_chart
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
     have h3 := dist_triangle (WithLp.toLp 2 (t, (0 : ℝ))) (Q a) (Q q')
     have h4 : dist (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) = (Q q).snd := by
-      rw [htdef, DifferentialGeometry.Metric.WithLp.dist_toLp_fst_zero, abs_of_nonneg (hQnn q)]
+      rw [htdef, DifferentialGeometry.Topology.MetricSpace.WithLp.dist_toLp_fst_zero, abs_of_nonneg (hQnn q)]
     have h5 := (abs_le.mp (hQd a q' ha200 hq'200)).2
     rw [dist_comm a q'] at h5
     rw [dist_comm] at hat

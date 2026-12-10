@@ -13,9 +13,9 @@ noncomputable section
 open Bundle Set Filter Function Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -24,12 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
 private theorem isGeodesicOn_comp_add {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {s : Set ℝ}
-    (hγ : IsGeodesicOn g γ s) (b : ℝ) :
-    IsGeodesicOn g (fun t => γ (t + b)) {t | t + b ∈ s} := by
+    (hγ : Equation.IsGeodesicOn g γ s) (b : ℝ) :
+    Equation.IsGeodesicOn g (fun t => γ (t + b)) {t | t + b ∈ s} := by
   intro t ht
   obtain ⟨hcont, v, a, hv, hev, ha, hgeo⟩ := hγ (t + b) (by simpa using ht)
-  have hshift : chartLocalCurve (I := I) (fun u => γ (u + b)) t =
-      fun u => chartLocalCurve (I := I) γ (t + b) (u + b) := by
+  have hshift : Equation.chartLocalCurve (I := I) (fun u => γ (u + b)) t =
+      fun u => Equation.chartLocalCurve (I := I) γ (t + b) (u + b) := by
     funext u
     rfl
   refine ⟨ContinuousAt.comp (f := fun u => u + b) hcont
@@ -38,13 +38,13 @@ private theorem isGeodesicOn_comp_add {g : SmoothRiemannianMetric I M} {γ : ℝ
     exact hv.comp_add_const t b
   · rw [hshift]
     have hderiv : ∀ u,
-        deriv (fun u => chartLocalCurve (I := I) γ (t + b) (u + b)) u =
-          deriv (chartLocalCurve (I := I) γ (t + b)) (u + b) := by
+        deriv (fun u => Equation.chartLocalCurve (I := I) γ (t + b) (u + b)) u =
+          deriv (Equation.chartLocalCurve (I := I) γ (t + b)) (u + b) := by
       intro u
-      exact deriv_comp_add_const (chartLocalCurve (I := I) γ (t + b)) b u
+      exact deriv_comp_add_const (Equation.chartLocalCurve (I := I) γ (t + b)) b u
     have hev' : ∀ᶠ u in nhds t, HasDerivAt
-        (chartLocalCurve (I := I) γ (t + b))
-        (deriv (chartLocalCurve (I := I) γ (t + b)) (u + b)) (u + b) := by
+        (Equation.chartLocalCurve (I := I) γ (t + b))
+        (deriv (Equation.chartLocalCurve (I := I) γ (t + b)) (u + b)) (u + b) := by
       have hcont : Filter.Tendsto (fun u : ℝ => u + b) (nhds t) (nhds (t + b)) :=
         (continuous_add_const b).continuousAt
       exact hcont.eventually hev
@@ -53,18 +53,18 @@ private theorem isGeodesicOn_comp_add {g : SmoothRiemannianMetric I M} {γ : ℝ
     exact hu.comp_add_const u b
   · rw [hshift]
     have hd2 : (fun u => deriv
-        (fun u => chartLocalCurve (I := I) γ (t + b) (u + b)) u) =
-        fun u => deriv (chartLocalCurve (I := I) γ (t + b)) (u + b) := by
+        (fun u => Equation.chartLocalCurve (I := I) γ (t + b) (u + b)) u) =
+        fun u => deriv (Equation.chartLocalCurve (I := I) γ (t + b)) (u + b) := by
       funext u
-      exact deriv_comp_add_const (chartLocalCurve (I := I) γ (t + b)) b u
+      exact deriv_comp_add_const (Equation.chartLocalCurve (I := I) γ (t + b)) b u
     rw [hd2]
     exact ha.comp_add_const t b
   · exact hgeo
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)] in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem pathELength_eq_of_const_speed_Ioo
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     {γ : ℝ → M} {a b c : ℝ} (hc : 0 ≤ c)
@@ -81,12 +81,12 @@ theorem pathELength_eq_of_const_speed_Ioo
     _ = ENNReal.ofReal c * ENNReal.ofReal (b - a) := by rw [Real.volume_Ioo]
     _ = ENNReal.ofReal (c * (b - a)) := by rw [ENNReal.ofReal_mul hc]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius
     (g : SmoothRiemannianMetric I M) [CompleteSpace M]
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    {γ : ℝ → M} (hγ : IsGeodesicOn g γ (Ioo (0 : ℝ) 1))
+    {γ : ℝ → M} (hγ : Equation.IsGeodesicOn g γ (Ioo (0 : ℝ) 1))
     (hcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hloop : γ 0 = γ 1)
     {ι : ℝ} (hι : 0 < ι)
     (hinj : InjOn (fun v : TangentSpace I (γ (1 / 2)) => expMap g (γ (1 / 2)) v)
@@ -98,8 +98,8 @@ theorem eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius
   let _ : IsRiemannianManifold I M := ⟨fun a b => by
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
-  have hnorm : IsMetricNorm (I := I) (M := M) g :=
-    isMetricNorm_of_riemannianBundle (I := I) (M := M) g
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := I) (M := M) g
   have hdom : g.geodesicFlowDomain = univ :=
     g.geodesicFlowDomain_eq_univ_of_one_le (r := ⊤) le_top hnorm
   have hdomP : ∀ (P : TangentBundle I M) (τ : ℝ), (P, τ) ∈ g.geodesicFlowDomain := by
@@ -111,7 +111,7 @@ theorem eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius
     ⟨by linarith [hs.1], by linarith [hs.2]⟩
   set γ₁ : ℝ → M := fun s => γ (s + 1 / 2) with hγ₁_def
   set P : TangentBundle I M := velocityLift (I := I) γ₁ 0 with hP_def
-  have hγ₁geo : IsGeodesicOn g γ₁ J := by
+  have hγ₁geo : Equation.IsGeodesicOn g γ₁ J := by
     have hpre : {t : ℝ | t + 1 / 2 ∈ Ioo (0 : ℝ) 1} = J := by
       ext t
       change (t + 1 / 2 ∈ Ioo (0 : ℝ) 1) ↔ t ∈ Ioo (-(1 / 2) : ℝ) (1 / 2)
@@ -122,7 +122,7 @@ theorem eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius
   have hγ₁cont : ContinuousOn γ₁ J := by
     exact hcont.comp (continuousOn_id.add continuousOn_const)
       (fun s hs => Ioo_subset_Icc_self (hJ s hs))
-  have hic := isMIntegralCurveOn_velocityLift g isOpen_Ioo hγ₁geo hγ₁cont
+  have hic := Geodesic.Flow.isMIntegralCurveOn_velocityLift g isOpen_Ioo hγ₁geo hγ₁cont
   rw [← ContMDiffRiemannianMetric.geodesicSpray_eq_geodesicVectorField_fun g] at hic
   have h0J : (0 : ℝ) ∈ J := ⟨by norm_num, by norm_num⟩
   have heq : EqOn (g.geodesicFlow P) (velocityLift (I := I) γ₁) J :=
@@ -270,4 +270,4 @@ theorem eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius
       (by rw [closure_Ioo (by norm_num)])
   exact hconstIcc
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

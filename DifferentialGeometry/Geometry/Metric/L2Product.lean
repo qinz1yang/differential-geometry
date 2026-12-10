@@ -107,7 +107,7 @@ theorem properSpace_l2_product_factor [ProperSpace X]
 
 end IsometryEquiv
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 section Congr
 
@@ -208,4 +208,4 @@ theorem dist_toLp_le_add {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpa
   rw [← Real.sqrt_eq_rpow, Real.rpow_two, Real.rpow_two, Real.sqrt_le_left (by positivity)]
   nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

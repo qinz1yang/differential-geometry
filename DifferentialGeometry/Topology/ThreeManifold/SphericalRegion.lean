@@ -18,45 +18,45 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-structure SmoothSphericalRegion (P : OrientedThreeStage.{u}) where
+structure SmoothSphericalRegion (P : EventData.OrientedThreeStage.{u}) where
   region : Set P.Carrier
   compact : IsCompact region
   connected : IsConnected region
   [charts : ChartedSpace (EuclideanHalfSpace 3) region]
   [smooth : IsManifold (𝓡∂ 3) ∞ region]
-  induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : region → P.Carrier)
+  induced : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : region → P.Carrier)
   interior_connected : IsConnected ((Subtype.val : region → P.Carrier) '' (𝓡∂ 3).interior region)
   Boundary : Type
   [finiteBoundary : Fintype Boundary]
-  sphere : Boundary → C(Sphere 2, region)
-  sphere_smooth : ∀ b, IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => (sphere b y).1)
+  sphere : Boundary → C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, region)
+  sphere_smooth : ∀ b, IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (sphere b y).1)
   sphere_disjoint : Pairwise fun b c => Disjoint (Set.range (sphere b)) (Set.range (sphere c))
   boundary_eq : (𝓡∂ 3).boundary region = ⋃ b, Set.range (sphere b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.Topology.Handle (chartedSpaceOfHomeomorph isManifoldOfHomeomorph
   contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
   contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph)
 
-theorem exists_smoothSphericalRegion_of_manifoldWithBoundary {P : OrientedThreeStage.{u}}
+theorem exists_smoothSphericalRegion_of_manifoldWithBoundary {P : EventData.OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) (C : Set U)
     [ChartedSpace (EuclideanHalfSpace 3) C] [IsManifold (𝓡∂ 3) ∞ C]
     (hcompact : IsCompact C) (hconnected : IsConnected C)
     (hinduced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : C → U))
     (hinterior : IsConnected ((Subtype.val : C → U) '' (𝓡∂ 3).interior C))
-    {ι : Type u} [Finite ι] (sphere : ι → C(Sphere 2, C))
+    {ι : Type u} [Finite ι] (sphere : ι → C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, C))
     (hsmooth : ∀ i, IsSmoothEmbedding (𝓡 2) ThreeModel ∞
-      (fun y : Sphere 2 => (sphere i y).val))
+      (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (sphere i y).val))
     (hdisjoint : Pairwise fun i j => Disjoint (range (sphere i)) (range (sphere j)))
     (hboundary : (𝓡∂ 3).boundary C = ⋃ i, range (sphere i)) :
     ∃ (S : SmoothSphericalRegion P) (label : ι ≃ S.Boundary),
@@ -78,7 +78,7 @@ theorem exists_smoothSphericalRegion_of_manifoldWithBoundary {P : OrientedThreeS
     have hh : x.val = (D x).val.val := by simpa only [D.symm_apply_apply] using h
     exact hh.symm
   let label : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
-  let spheres : Fin (Fintype.card ι) → C(Sphere 2, R) := fun j =>
+  let spheres : Fin (Fintype.card ι) → C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R) := fun j =>
     ⟨fun z => D.symm (sphere (label.symm j) z),
       D.symm.contMDiff.continuous.comp (sphere (label.symm j)).continuous⟩
   have hind : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : R → P.Carrier) := by

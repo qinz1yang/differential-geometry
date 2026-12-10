@@ -19,24 +19,21 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Calculus.Manifold
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Sobolev
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,24 +51,24 @@ theorem exists_cometricDoubleTraceCoefficient_self_fibre_jetL2_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ Λ Γ : ℝ, 0 ≤ Λ ∧ 0 ≤ Γ ∧
       (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-          ((cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤ Λ ^ 2) ∧
+          ((SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤ Λ ^ 2) ∧
       (∑ i ∈ Finset.range (a + 1),
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2) ≤ Γ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i
+            (SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2) ≤ Γ ^ 2 := by
   obtain ⟨K, hK_nn, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
-    g₀ 4 2 (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)
+    g₀ 4 2 (SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)
   refine ⟨Real.sqrt K, Real.sqrt (∑ i ∈ Finset.range (a + 1),
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2),
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i
+        (SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2),
     Real.sqrt_nonneg _, Real.sqrt_nonneg _, ?_, ?_⟩
   · intro x
     rw [Real.sq_sqrt hK_nn]
     exact hK x
   · rw [Real.sq_sqrt (by positivity)]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 
 end

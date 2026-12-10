@@ -14,29 +14,31 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isParabolicallyRmControlledBall_of_isScaledSurvivorData)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (isParabolicallyRmControlledBall_of_isScaledSurvivorData)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq riemannianClosedBallOf_scaleMetric_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq riemannianClosedBallOf_scaleMetric_eq)
 
 universe u
 
 open scoped TopologicalSpace.Opens
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ : ℝ} (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
-    {g : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (ha : (a : ℝ) = t - θ / R)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
       (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hinj : ∀ j, Function.Injective (f j))
     (hc : ∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
         (hl : i.succ ≤ H.activeStage t), ∀ x : W,
@@ -49,13 +51,13 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
           (localPullMetric (H.stageMetric j.val ((t : ℝ) + s / R)) (f j) (hf j)))
     {κ ρnc : ℝ} (hκ : 0 ≤ κ)
     (hkappa : ∀ x : W, ∀ (v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t), a ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage t)
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage t)
         (H.activeStage_mono hvt) x.val,
       ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc →
         H.isParabolicallyRmControlledBall v
           (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v)
             (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r'')
     {σ r : ℝ} (hr : 0 < r) (hrρ : r ≤ ρnc * Real.sqrt R) (hwin : -θ ≤ σ - r ^ 2)
     (hσ : σ ≤ 0)
@@ -63,13 +65,13 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
     (hcurv : ∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (g σ) z r,
       r ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1) :
     ENNReal.ofReal (κ * r ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (g σ)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (g σ)
         (riemannianBallOf (g σ) z r) := by
   let _ : MeasurableSpace W := borel W
   have _ : BorelSpace W := ⟨rfl⟩
   have hsR := Real.sqrt_pos.mpr hR
   have hσθ : σ ∈ Icc (-θ) 0 := ⟨by nlinarith, hσ⟩
-  have hvI := ObservedHistory.mem_Icc_of_mem_window hR ha hσθ
+  have hvI := EventData.ObservedHistory.mem_Icc_of_mem_window hR ha hσθ
   let vI : Icc (0 : ℝ) H.horizon := ⟨(t : ℝ) + σ / R, a.2.1.trans hvI.1, hvI.2.trans t.2.2⟩
   have hav : a ≤ vI := hvI.1
   have hvt : vI ≤ t := hvI.2
@@ -81,12 +83,12 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
   have hr'0 : 0 < r' := div_pos hr hsR
   have hsr : Real.sqrt R * r' = r := by rw [hr']; field_simp
   have hcpt' : IsCompact (riemannianClosedBallOf (localPullMetric G (f j) (hf j)) z r') := by
-    rw [hgσ, ObservedHistory.riemannianClosedBallOf_scaleMetric_eq] at hcpt
+    rw [hgσ, EventData.ObservedHistory.riemannianClosedBallOf_scaleMetric_eq] at hcpt
     exact hcpt
   have hball' : riemannianBallOf (g σ) z r =
       riemannianBallOf (localPullMetric G (f j) (hf j)) z r' := by
-    rw [hgσ, ObservedHistory.riemannianBallOf_scaleMetric_eq]
-  let tr0 : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    rw [hgσ, EventData.ObservedHistory.riemannianBallOf_scaleMetric_eq]
+  let tr0 : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) z.val :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ z
       endpoint_eq := hlast z
@@ -94,13 +96,13 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
   let tr := tr0.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvt)
   have htrpt : tr.point (H.activeStage vI) le_rfl (H.activeStage_mono hvt) = f j z := rfl
   have hsmall : ∀ r'' ∈ Ioo 0 r', ENNReal.ofReal (κ * r'' ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (localPullMetric G (f j) (hf j))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (localPullMetric G (f j) (hf j))
         (riemannianBallOf (localPullMetric G (f j) (hf j)) z r') := by
     intro r'' hr''
     have himg := Geometry.Metric.image_riemannianBallOf_localPullMetric G (f j) (hf j) (hinj j) z
       hr''.1 hr''.2 hcpt'
     have hmeas : MeasurableSet (riemannianBallOf (localPullMetric G (f j) (hf j)) z r'') :=
-      (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ z)
+      (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ z)
         continuous_const).measurableSet
     have hveq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       (localPullMetric G (f j) (hf j)) G (f j) (hf j) (hinj j)
@@ -124,7 +126,7 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
         rw [himg]
         exact hx
       obtain ⟨w, hw, rfl⟩ := hx'
-      exact ObservedHistory.isParabolicallyRmControlledBall_of_isScaledSurvivorData H t hR a ha
+      exact EventData.ObservedHistory.isParabolicallyRmControlledBall_of_isScaledSurvivorData H t hR a ha
         f hf hc hp hr''.1
         hr''.2.le hwin hσ vI rfl hav hvt b hbv rfl w (fun s hs => hcurv s hs w (by
           rw [hball']
@@ -135,19 +137,19 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
     have hv := hkappa z vI hvt hav tr r'' hr''.1 hρ'' (by rw [htrpt]; exact hpc)
     rw [htrpt] at hv
     refine hv.trans ?_
-    change Integral.Measure.riemannianVolumeMeasure ThreeModel _ _
+    change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ _
       (riemannianBallOf (H.stageMetric (H.activeStage vI) vI) (f j z) r'') ≤ _
     rw [← hveq]
     exact MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hr''.2.le)
   have hlim : ENNReal.ofReal (κ * r' ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (localPullMetric G (f j) (hf j))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (localPullMetric G (f j) (hf j))
         (riemannianBallOf (localPullMetric G (f j) (hf j)) z r') := by
     have htend : Tendsto (fun x : ℝ => ENNReal.ofReal (κ * x ^ 3)) (𝓝[<] r')
         (𝓝 (ENNReal.ofReal (κ * r' ^ 3))) :=
       ((ENNReal.continuous_ofReal.comp (continuous_const.mul (continuous_pow 3))).tendsto
         r').mono_left nhdsWithin_le_nhds
     exact le_of_tendsto htend (Filter.mem_of_superset (Ioo_mem_nhdsLT hr'0) hsmall)
-  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   have hiff := (Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
     (localPullMetric G (f j) (hf j)) R hR z r' (ENNReal.ofReal κ)).2 (by
       rw [hfin, ← ENNReal.ofReal_pow hr'0.le, ← ENNReal.ofReal_mul hκ]
@@ -158,17 +160,17 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u}
 
 end ObservedHistory
 
-theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
+theorem hnc_of_traced_kappa (H : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)
     (τ c : ℕ → ℝ)
     (W : ∀ (_ : ℕ) (n : ℕ), Opens ((H n).stageAt (t n)).Carrier)
-    (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n))
+    (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n))
     (hdata : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∃ (a : Icc (0 : ℝ) (H n).horizon) (hat : a ≤ t n),
         (a : ℝ) = t n - τ k / lam n ∧
         ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
             W k n → ((H n).stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -186,13 +188,13 @@ theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
     {κ : ℝ} (hκ : 0 ≤ κ) (ρnc : ℕ → ℝ)
     (hkappa : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ x : W k n,
       ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - τ k / lam n ≤ v →
-      ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
         ((H n).activeStage_mono hvt) x.val,
       ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
         (H n).isParabolicallyRmControlledBall v
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') :
     ∀ k : ℕ, ∀ σ ∈ Icc (-c k) 0, ∀ᶠ n in atTop, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ ρnc n * Real.sqrt (lam n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -200,7 +202,7 @@ theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
       (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
         r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
           (riemannianBallOf (h k n σ) z r) := by
   intro k σ hσ
   filter_upwards [hdata k, hkappa k] with n hd hk
@@ -208,10 +210,10 @@ theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
   obtain ⟨a, hat, ha, f, hf, hinj, hcross, hlast, hp⟩ := hd
   have hwin : -τ k ≤ σ - r ^ 2 := (hwinI ⟨le_rfl, by nlinarith⟩).1
   have hσ0 : σ ≤ 0 := hσ.2
-  refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n)
+  refine EventData.ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n)
     (hlam n) a hat ha f hf hinj hcross hlast hp hκ ?_ hr hrρ hwin hσ0 z hcpt hcurv
   intro x v hvt hav tr r'' hr'' hρ hpc
   have hav' : (t n : ℝ) - τ k / lam n ≤ v := by rw [← ha]; exact hav
   exact hk x v hvt hav' tr r'' hr'' hρ hpc
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

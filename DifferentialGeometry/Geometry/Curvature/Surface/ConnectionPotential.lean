@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -56,7 +56,7 @@ theorem surfaceGramDet_pos [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E �
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) (y : E) :
     0 < surfaceGramDet b v₁ v₂ y :=
-  bilin_gram_pos_of_linearIndependent (hsymm y)
+  Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent (hsymm y)
     ((b y).isCoercive_of_posDef (hpos y)) hli
 
 theorem fderiv_eq_of_add_period (f : E → ℝ) {w : E} (hf : ∀ y, f (y + w) = f y)
@@ -134,4 +134,4 @@ theorem contDiff_surfaceConnectionQ [FiniteDimensional ℝ E] {b : E → E →L[
   exact ((contDiff_apply_apply hb1 v₁ v₁).mul (contDiff_fderiv_apply_apply hb v₂ v₂ v₁)).sub
     ((contDiff_apply_apply hb1 v₁ v₂).mul (contDiff_fderiv_apply_apply hb v₁ v₁ v₂))
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

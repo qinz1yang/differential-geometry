@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem setLIntegral_le_mul_measure_of_forall_le {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} {c : ℝ≥0∞}
@@ -30,4 +30,4 @@ theorem mul_measure_le_setLIntegral_of_forall_le {X : Type*} [MeasurableSpace X]
     c * μ s = ∫⁻ _x in s, c ∂μ := (setLIntegral_const s c).symm
     _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs hf
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

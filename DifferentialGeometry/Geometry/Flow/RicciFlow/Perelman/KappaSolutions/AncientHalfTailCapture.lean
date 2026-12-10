@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -19,8 +19,8 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+  {L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
 local instance flowTopology : TopologicalSpace F.M := F.topology
 local instance flowCharted : ChartedSpace H F.M := F.charted
@@ -39,7 +39,7 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (alpha : ℕ → ℝ → F.M) (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I 1 (alpha i))
     (p : F.M) {A D : ℝ} (hD : 0 ≤ D)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 (alpha i)
       (Ioo 0 (Real.sqrt (tau i))))
     (hcost : ∀ i, lRegularizedAction F.S 0 (alpha i) 0 (Real.sqrt (tau i)) =
       lCost F.S 0 p (alpha i (Real.sqrt (tau i))) (tau i))
@@ -51,7 +51,7 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete L) :
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete L) :
     IsCompact (riemannianClosedBallOf L.metric L.basepoint
       (2 * (D + Real.sqrt (2 * Real.exp (24 * A) * A)))) ∧
     ∃ k0 : ℕ, ∀ k, k0 ≤ k →
@@ -64,7 +64,7 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
           ((Phi.partialDiffeomorph k).symm (alpha (phi k) s)) = alpha (phi k) s := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   have hrho : 0 ≤ D + Real.sqrt (2 * Real.exp (24 * A) * A) :=
     add_nonneg hD (Real.sqrt_nonneg _)

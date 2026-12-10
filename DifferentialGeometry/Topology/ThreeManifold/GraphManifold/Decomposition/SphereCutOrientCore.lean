@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 def coreFold (x : X.Q.Carrier) : W.Carrier :=
@@ -102,7 +102,7 @@ theorem coreFold_oriented {y : X.C.Carrier} (hy : X.C.model.IsInteriorPoint y) :
 end SphereCutCapped
 
 theorem SphereCutCapped.boundary_eq_empty {W : CompactCarrier.{u}} {S : SphereSeam W}
-    {E : BoundaryTori W 0} (X : SphereCutCapped W S E) : W.model.boundary W.Carrier = ∅ := by
+    {E : Geometrization.GraphPresentation.BoundaryTori W 0} (X : SphereCutCapped W S E) : W.model.boundary W.Carrier = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro w hw
   obtain ⟨x, rfl⟩ := X.surjective w

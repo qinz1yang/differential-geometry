@@ -33,9 +33,8 @@ noncomputable section
 
 open Set Metric Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 export DifferentialGeometry (connectedSpace_of_aligned_metric)
@@ -60,7 +59,7 @@ theorem exists_rescaled_pointed_limit_dimH_le_two (hdim : Module.finrank ℝ E =
       SectionalBoundedBelowAt (g i) y (-((L i * ρ i) ^ 2)⁻¹))
     (hw : ∀ i, 0 < w i) (hwzero : Tendsto w atTop (𝓝 0)) (hr : ∀ i, 0 < r i)
     (hrρ : ∀ i, r i ≤ 2 * ρ i)
-    (hvol : ∀ i, ballVolume (g i) (p i) (r i) = ENNReal.ofReal (w i * r i ^ 3)) :
+    (hvol : ∀ i, DifferentialGeometry.Geometry.Measure.ballVolume (g i) (p i) (r i) = ENNReal.ofReal (w i * r i ^ 3)) :
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
@@ -77,7 +76,7 @@ theorem exists_rescaled_pointed_limit_dimH_le_two (hdim : Module.finrank ℝ E =
   let := m
   refine ⟨Y, m, q, φ, hφ, hcomplete, hproper, hconv, ?_, hcomp, hseg⟩
   by_contra hfail
-  obtain ⟨v, hv, hlower⟩ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_rescaled_ballVolume_lower_of_dimH_gt_two
+  obtain ⟨v, hv, hlower⟩ := DifferentialGeometry.Geometry.Comparison.Volume.eventually_rescaled_ballVolume_lower_of_dimH_gt_two
     (X := fun i => X (φ i)) (mX := fun i => mX (φ i)) hdim (fun i => g (φ i))
     (fun i => hmetric (φ i)) (fun i => p (φ i)) (fun i => hρ (φ i))
     (hL.comp hφ.tendsto_atTop) (fun i => hsec (φ i)) hconv (lt_of_not_ge hfail)

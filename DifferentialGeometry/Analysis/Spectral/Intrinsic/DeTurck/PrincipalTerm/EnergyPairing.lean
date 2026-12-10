@@ -9,9 +9,8 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.R
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
-  riemannianFiberNormSq riemannianFiberNormSq_nonneg tensorInnerPointwise
-  tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_smul_right)
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -21,7 +20,7 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -29,13 +28,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,19 +42,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance tensorRSModelSMul_local (r s : ℕ) :
-    SMul ℝ (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    SMul ℝ (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.mulAction.toSMul
 
 omit [BoundarylessManifold I M] in
 private theorem spectralPairing_tsum_eq_oneMinusConnLapIter_l2Inner
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (u₀ : SmoothCcTensor g₀ 0 2) (A : SmoothCcTensor g₀ 0 2) :
-    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
+    ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
         (I := I) (M := M) g₀ 0 2,
-        tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
           ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *
             (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) A).coeff i) =
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
         A.toFun := by
   classical
@@ -68,9 +65,9 @@ private theorem spectralPairing_tsum_eq_oneMinusConnLapIter_l2Inner
   refine tsum_congr (fun i => ?_)
   rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
   rw [tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀ h_compact u₀ i n]
-  have hweight : tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
-    unfold tensorSobolevWeight
+  have hweight : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
+      (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
+    unfold Tensor.SobolevScale.tensorSobolevWeight
     rw [Real.rpow_natCast]
   rw [hweight]
   ring
@@ -79,8 +76,8 @@ noncomputable def negGInvDiffSlotApplied
     (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (W : TensorRSSpace 0 (s + 1) I x) : TensorRSSpace 0 (s + 1) I x :=
   TensorRSSpace.ofCLM
-    ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
-        (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)).comp
+    ((SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+        (-DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)).comp
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -88,8 +85,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 omit [FiniteDimensional ℝ E] in
 private theorem slotInsertEndoFib_neg_left (s : ℕ) (k : Fin s) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) :
-    slotInsertEndoFib (I := I) (M := M) s k x (-Λ) =
-      - slotInsertEndoFib (I := I) (M := M) s k x Λ := by
+    SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x (-Λ) =
+      - SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x Λ := by
   rw [show (-Λ) = (-1 : ℝ) • Λ from by rw [neg_one_smul],
     slotInsertEndoFib_smul_left (I := I) (M := M) s k x (-1 : ℝ) Λ, neg_one_smul]
 
@@ -99,10 +96,10 @@ private theorem negGInvDiffSlotApplied_eq_neg
     (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (W : TensorRSSpace 0 (s + 1) I x) :
     negGInvDiffSlotApplied (I := I) g₀ g₁ s x W =
-      - gInvDiffSlotApplied (I := I) g₀ g₁ s x W := by
-  rw [negGInvDiffSlotApplied, gInvDiffSlotApplied,
+      - DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ s x W := by
+  rw [negGInvDiffSlotApplied, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied,
     slotInsertEndoFib_neg_left (I := I) (M := M) (s + 1) 0 x
-      (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x),
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x),
     ContinuousLinearMap.neg_comp]
   rfl
 
@@ -114,7 +111,7 @@ private theorem toModel_negGInvDiffSlotApplied_eq
     TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
         (negGInvDiffSlotApplied (I := I) g₀ g₁ s x W) =
       - TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-          (gInvDiffSlotApplied (I := I) g₀ g₁ s x W) := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ s x W) := by
   rw [negGInvDiffSlotApplied_eq_neg (I := I) g₀ g₁ s x W, TensorRSSpace.toModel_neg]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -133,17 +130,17 @@ private theorem tensorInnerPointwise_negGInvDiffSlot_le
       ≤ (δ / (1 - δ)) * tensorInnerPointwise (I := I) (M := M) g₀ 0 (s + 1) x
           (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) := by
   obtain ⟨e, bse, hbse, horth⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.exists_orthoFrame_basis_E
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.exists_orthoFrame_basis_E
       (I := I) (M := M) g₀ x
-  exact DifferentialGeometry.Analysis.Sobolev.TensorHilbert.tensorInnerPointwise_slotΛ_le
-    (I := I) (M := M) g₀ s x (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
-    (neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x)
-    (fun v => neg_metricComparisonDifferenceEndomorphism_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.tensorInnerPointwise_slotΛ_le
+    (I := I) (M := M) g₀ s x (-DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x)
+    (fun v => DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.neg_metricComparisonDifferenceEndomorphism_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
     W e bse hbse horth
 
 noncomputable def termPrincipalSlotPairing
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) (u₀ : SmoothCcTensor g₀ 0 2) : ℝ :=
-  tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
+  Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
     (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
       ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀).toSection x))
     (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
@@ -157,21 +154,21 @@ private theorem termPrincipalSlotPairing_eq_neg_inner
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) (u₀ : SmoothCcTensor g₀ 0 2) :
     termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ =
       - (⟪iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀,
-          operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
               (metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)⟫_ℝ : ℝ) := by
   classical
   set A : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=
     iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀ with hA_def
   set B : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=
-    operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
         (metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁)) A with hB_def
   have hBfun : ∀ x : M,
       B.toFun x =
         TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-          (gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) := fun x => rfl
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) := fun x => rfl
   rw [SmoothCcTensor.inner_def (I := I) (M := M) A B]
   rw [termPrincipalSlotPairing]
   have heq :
@@ -198,7 +195,7 @@ private theorem termPrincipalSlotPairing_eq_neg_inner
           (negGInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x))) := by
     funext x
     exact (neg_one_smul ℝ _).symm
-  rw [hsmul, tensorL2Inner_smul_right]
+  rw [hsmul, Integration.L2.Pairing.tensorL2Inner_smul_right]
   rw [neg_one_mul, neg_neg]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
@@ -207,11 +204,11 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private lemma termResidual_toModel_sum {s : ℕ} (b : M) {ι : Type*} (fs : Finset ι)
     (f : ι → Tensor0SSpace s I b) :
     Tensor0SSpace.toModel (∑ i ∈ fs, f i) = ∑ i ∈ fs, Tensor0SSpace.toModel (f i) :=
-  map_sum (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) s b) f fs
+  map_sum (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) s b) f fs
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma termResidual_model_slot0_linear {s : ℕ} {ι : Type*} (fs : Finset ι)
-    (T : Tensor0SBundle.Tensor0SModel (s + 1) ℝ E) (c : ι → ℝ) (f : ι → E)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SModel (s + 1) ℝ E) (c : ι → ℝ) (f : ι → E)
     (rest : Fin s → E) :
     T (Fin.cons (∑ j ∈ fs, c j • f j) rest) = ∑ j ∈ fs, c j * T (Fin.cons (f j) rest) := by
   have h : ∀ u : E, T (Fin.cons u rest) =
@@ -224,7 +221,7 @@ private lemma termResidual_model_slot0_linear {s : ℕ} {ι : Type*} (fs : Finse
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma termResidual_model_slot1_linear {s : ℕ} {ι : Type*} (fs : Finset ι)
-    (T : Tensor0SBundle.Tensor0SModel (s + 1 + 1) ℝ E) (a : E) (c : ι → ℝ) (f : ι → E)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SModel (s + 1 + 1) ℝ E) (a : E) (c : ι → ℝ) (f : ι → E)
     (rest : Fin s → E) :
     T (Fin.cons a (Fin.cons (∑ j ∈ fs, c j • f j) rest)) =
       ∑ j ∈ fs, c j * T (Fin.cons a (Fin.cons (f j) rest)) := by
@@ -244,7 +241,7 @@ private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetri
     (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     ((covDivergence (I := I) (M := M) g₀ s V).toSection b : TensorRSSpace 0 s I b) =
       ∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.contractCovariant 0 s b (smoothOrthoFrame (I := I) g₀ b i b)
+        DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (smoothOrthoFrame (I := I) g₀ b i b)
           (tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 1) V b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b))) := by
@@ -266,7 +263,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 lemma cometricDoubleTraceFib_toModel_eq_sum (g₀ : SmoothRiemannianMetric I M) (b : M)
     (W : Tensor0SSpace (2 + 2) I b) (m : Fin 2 → E) :
-    Tensor0SSpace.toModel (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b W) m =
+    Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₀ 2 b W) m =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel W
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
@@ -274,20 +271,20 @@ lemma cometricDoubleTraceFib_toModel_eq_sum (g₀ : SmoothRiemannianMetric I M) 
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b)) m)) := by
   classical
-  rw [DeTurck.cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ 2 b
+  rw [DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ 2 b
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) b) W]
   rw [termResidual_toModel_sum (I := I) (M := M) b Finset.univ
-    (fun i => Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 b
-      (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
+    (fun i => DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 b
+      (DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
         (smoothOrthoFrame (I := I) g₀ b i b))
       (smoothOrthoFrame (I := I) g₀ b i b))]
   rw [sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
-    (T := Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
+  rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    (T := DifferentialGeometry.Geometry.TensorField.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
       (smoothOrthoFrame (I := I) g₀ b i b))
     (v0 := smoothOrthoFrame (I := I) g₀ b i b) (vs := m)]
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M) (T := W)
+  rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M) (T := W)
     (v0 := smoothOrthoFrame (I := I) g₀ b i b)
     (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
       (smoothOrthoFrame (I := I) g₀ b i b)) m)]
@@ -295,16 +292,16 @@ lemma cometricDoubleTraceFib_toModel_eq_sum (g₀ : SmoothRiemannianMetric I M) 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric I M) (b : M)
-    (T : Tensor0SBundle.Tensor0SModel (2 + 1 + 1) ℝ E) (m : Fin 2 → E) :
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SModel (2 + 1 + 1) ℝ E) (m : Fin 2 → E) :
     (∑ i : Fin (Module.finrank ℝ E),
         T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
+              (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
                 (smoothOrthoFrame (I := I) g₀ b i b))) m))) =
       ∑ i : Fin (Module.finrank ℝ E),
         T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
+              (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
                 (smoothOrthoFrame (I := I) g₀ b i b)))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b)) m)) := by
@@ -312,12 +309,12 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
   set e : Fin (Module.finrank ℝ E) → TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g₀ b i b with he
   set Λ : TangentSpace I b →L[ℝ] TangentSpace I b :=
-    metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b with hΛ
+    DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b with hΛ
   have hadj : ∀ a c : TangentSpace I b, g₀.inner b (Λ a) c = g₀.inner b a (Λ c) :=
-    fun a c => metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ b a c
+    fun a c => DifferentialGeometry.Geometry.Metric.metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ b a c
   have hexp : ∀ v : TangentSpace I b,
       v = ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) • e j :=
-    fun v => orthoFrame_expansion_at_center (I := I) (M := M) g₀ b v
+    fun v => RicciDeTurck.Remainder.ResidualField.GridWindow.orthoFrame_expansion_at_center (I := I) (M := M) g₀ b v
   have hexpM : ∀ v : TangentSpace I b,
       tangentSpaceModelContinuousLinearEquiv (I := I) b v =
         ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) •
@@ -399,10 +396,10 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
     (i : Fin (Module.finrank ℝ E)) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-          Tensor0SBundle.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
             (tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
                 (covGrad (I := I) (M := M) g₀ 0 2 u₀)) b
               (tangentSpaceModelContinuousLinearEquiv (I := I) b
@@ -412,7 +409,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)
           (Fin.cons
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (((endoCovariantDerivative (I := I) (M := M) g₀)
+              (((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
                   (smoothOrthoFrame (I := I) g₀ b i b))
                 (smoothOrthoFrame (I := I) g₀ b i b))) m) +
@@ -423,30 +420,30 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
+              (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
                 (smoothOrthoFrame (I := I) g₀ b i b))) m)) := by
   classical
   set ei : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b with hei
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set Λf := metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛf
   rw [contractCovariant_toModel_apply (I := I) (M := M) 2 b ei _ D m]
-  have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b
+  have hderiv := OperatorField.Calculus.tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)
   rw [hderiv]
   rw [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     Tensor0SSpace.toModel_add, add_apply]
   congr 1
-  · rw [tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 2 Λf b
+  · rw [Tensor.CovGrad.OperatorField.Calculus.tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 2 Λf b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei),
       ContinuousLinearEquiv.symm_apply_apply]
     rw [slotInsertEndoFib_apply_eval (I := I) (M := M) (2 + 1) 0 b
-      ((endoCovariantDerivative (I := I) (M := M) g₀) Λf b ei)
+      ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀) Λf b ei)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from Du.toSection b) D)
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b ei) m)]
     rw [Fin.cons_zero, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply, Fin.update_cons_zero]
-  · rw [slotInsertEndoCc_toSection (I := I) (M := M) g₀ 2 Λf b]
+  · rw [Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection (I := I) (M := M) g₀ 2 Λf b]
     rw [slotInsertEndoFib_apply_eval (I := I) (M := M) (2 + 1) 0 b (Λf b)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
         tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1) Du b
@@ -464,36 +461,36 @@ private lemma termResidual_term_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I
     (u₀ : SmoothCcTensor g₀ 0 2) (b : M) (D : Tensor0SSpace 0 I b) (m : Fin 2 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-          (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b) D) m =
+          (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b) D) m =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 (2 + 1)
               (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toSection b) D)
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
+              (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ b
                 (smoothOrthoFrame (I := I) g₀ b i b)))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b)) m)) := by
   classical
-  rw [deTurckPrincipalCometricTerm,
-    deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slotInsertEndo (I := I) (M := M) g₀ g₁]
+  rw [Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm,
+    Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slotInsertEndo (I := I) (M := M) g₀ g₁]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (DifferentialGeometry.Analysis.Spectral.ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-            (DifferentialGeometry.Geometry.Connection.endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
+            (DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
           (iteratedCovGrad (I := I) g₀ 0 2 2 u₀)).toSection b) D) m =
     Tensor0SSpace.toModel
-      (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b
-        (slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b
+      (DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₀ 2 b
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ b)
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 4 I b from
             (iteratedCovGrad (I := I) g₀ 0 2 2 u₀).toSection b) D))) m from rfl]
   rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b
-    (slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b
+    (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ b)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 4 I b from
         (iteratedCovGrad (I := I) g₀ 0 2 2 u₀).toSection b) D)) m]
@@ -515,11 +512,11 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
     (u₀ : SmoothCcTensor g₀ 0 2) (b : M) (D : Tensor0SSpace 0 I b) (m : Fin 2 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-            (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+              (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
               (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toSection b) D) m =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -528,32 +525,32 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)
           (Fin.cons
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (((endoCovariantDerivative (I := I) (M := M) g₀)
+              (((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
                   (smoothOrthoFrame (I := I) g₀ b i b))
                 (smoothOrthoFrame (I := I) g₀ b i b))) m) := by
   classical
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-          (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toSection b) D) m =
     Tensor0SSpace.toModel
-      (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b
+      (DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₀ 2 b
         ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
           (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))) m from rfl]
   rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b
     ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
         (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)) m]
@@ -561,7 +558,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
   have hstep : Tensor0SSpace.toModel
       ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
         (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
           (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))
@@ -570,15 +567,15 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
           (smoothOrthoFrame (I := I) g₀ b i b)) m)) =
       Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
-          ((endoCovariantDerivative (I := I) (M := M) g₀)
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
+          ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
             (smoothOrthoFrame (I := I) g₀ b i b))
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
           (smoothOrthoFrame (I := I) g₀ b i b)) m) := by
-    have h := covGrad_slotInsertEndoCc_toSection_eq (I := I) (M := M) g₀ 2
+    have h := Tensor.CovGrad.OperatorField.Calculus.covGrad_slotInsertEndoCc_toSection_eq (I := I) (M := M) g₀ 2
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
         (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)
@@ -598,16 +595,16 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
       · rfl
     exact h.trans (congrArg (fun w : Fin (2 + 1) → E =>
       Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
-          ((endoCovariantDerivative (I := I) (M := M) g₀)
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
+          ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
             (smoothOrthoFrame (I := I) g₀ b i b))
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)) w) ht)
   rw [hstep]
   have happ : Tensor0SSpace.toModel
-      (slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
-        ((endoCovariantDerivative (I := I) (M := M) g₀)
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (2 + 1) 0 b
+        ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
           (smoothOrthoFrame (I := I) g₀ b i b))
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
@@ -621,7 +618,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
             (smoothOrthoFrame (I := I) g₀ b i b)) m) 0
           (tangentLinearMapToModel
-            ((endoCovariantDerivative (I := I) (M := M) g₀)
+            ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) b
               (smoothOrthoFrame (I := I) g₀ b i b))
             ((Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
@@ -641,15 +638,15 @@ omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     covDivergence (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)) =
-      deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ +
-        operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-          (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+      Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ +
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+            (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀) := by
   classical
@@ -663,45 +660,45 @@ theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M
   refine ContinuousMultilinearMap.ext fun m => ?_
   beta_reduce
   set P : SmoothCcTensor g₀ 0 (2 + 1) :=
-    operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       (covGrad (I := I) (M := M) g₀ 0 2 u₀) with hP
   set Garm : SmoothCcTensor g₀ 0 (2 + 0) :=
-    operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-      (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
         (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
       (covGrad (I := I) (M := M) g₀ 0 2 u₀) with hGarm
-  rw [show ((deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ + Garm).toSection b :
+  rw [show ((Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ + Garm).toSection b :
       TensorRSSpace 0 2 I b) =
-    ((deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b :
+    ((Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b :
       TensorRSSpace 0 2 I b) + (Garm.toSection b : TensorRSSpace 0 2 I b) from by
     rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [show ((((deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b :
+  rw [show ((((Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b :
         TensorRSSpace 0 2 I b) + (Garm.toSection b : TensorRSSpace 0 2 I b) :
         TensorRSSpace 0 2 I b)) D =
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-      (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b) D +
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toSection b) D +
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from Garm.toSection b) D from rfl]
   rw [Tensor0SSpace.toModel_add, add_apply]
   rw [termResidual_covDivergence_toSection (I := I) (M := M) g₀ 2 P b]
   rw [show ((∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
         (tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1) P b
           (tangentSpaceModelContinuousLinearEquiv (I := I) b
             (smoothOrthoFrame (I := I) g₀ b i b))) : TensorRSSpace 0 2 I b)) D =
     ∑ i : Fin (Module.finrank ℝ E),
       (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-        Tensor0SBundle.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
+        DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
           (tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1) P b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
               (smoothOrthoFrame (I := I) g₀ b i b)))) D from by
     exact sum_apply _ _ _]
   rw [termResidual_toModel_sum (I := I) (M := M) b Finset.univ
     (fun i => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-      Tensor0SBundle.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
         (tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1) P b
           (tangentSpaceModelContinuousLinearEquiv (I := I) b
             (smoothOrthoFrame (I := I) g₀ b i b)))) D)]
@@ -722,50 +719,50 @@ theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M
 
 def edgeTermCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
-  -(ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-    (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+  -(OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+    (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
     (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
 omit [BoundarylessManifold I M] in
 theorem deTurckTerm_residual_ibp_zero
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 0 u₀).toFun
-          (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
+          (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ 0 u₀ =
       (⟪iteratedCovGrad (I := I) g₀ 0 2 0 u₀,
-          operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (edgeTermCoeff (I := I) g₀ g₁)
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (edgeTermCoeff (I := I) g₀ g₁)
             (iteratedCovGrad (I := I) g₀ 0 2 1 u₀)⟫_ℝ : ℝ) := by
   classical
   intro u₀
   set G₀ : SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) with hG₀
   rw [edgeTermCoeff, ← hG₀]
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set P : SmoothCcTensor g₀ 0 (2 + 1) :=
-    operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       Du with hP
   rw [termPrincipalSlotPairing_eq_neg_inner (I := I) (M := M) g₀ g₁ 0 u₀, sub_neg_eq_add,
     oneMinusConnLapSmoothIter_zero]
   have hslot : (⟪iteratedCovGrad (I := I) g₀ 0 2 (0 + 1) u₀,
-      operatorFieldApply (I := I) (M := M) g₀ ((2 + 0) + 1) ((2 + 0) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + 0)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ ((2 + 0) + 1) ((2 + 0) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + 0)
           (metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (0 + 1) u₀)⟫_ℝ : ℝ) =
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1) Du.toFun P.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1) Du.toFun P.toFun := by
     rw [hDu, hP]
     exact SmoothCcTensor.inner_def (I := I) (M := M)
       (iteratedCovGrad (I := I) g₀ 0 2 (0 + 1) u₀)
-      (operatorFieldApply (I := I) (M := M) g₀ ((2 + 0) + 1) ((2 + 0) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + 0)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ ((2 + 0) + 1) ((2 + 0) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + 0)
           (metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (0 + 1) u₀))
   rw [hslot]
@@ -773,53 +770,53 @@ theorem deTurckTerm_residual_ibp_zero
     (I := I) (M := M) g₀ 2 u₀ P
   have hsplit := termResidual_covDivergence_split (I := I) (M := M) g₀ g₁ u₀
   have hfun : (covDivergence (I := I) (M := M) g₀ 2 P).toFun =
-      (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun +
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun +
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
     rw [hP, hDu, hG₀, hsplit, SmoothCcTensor.toFun_add]
   rw [hfun] at hgreen
-  rw [tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2 u₀.toFun
-    (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun
-    (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
-      (I := I) (M := M) u₀ (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
-      (I := I) (M := M) u₀ (operatorFieldApply (I := I) (M := M) g₀ (2 + 1)
+  rw [Integration.L2.Pairing.tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2 u₀.toFun
+    (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun
+    (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
+      (I := I) (M := M) u₀ (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
+    (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
+      (I := I) (M := M) u₀ (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1)
         (2 + 0) G₀ Du))] at hgreen
   have hrhs : (⟪iteratedCovGrad (I := I) g₀ 0 2 0 u₀,
-      operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (-G₀)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (-G₀)
         (iteratedCovGrad (I := I) g₀ 0 2 1 u₀)⟫_ℝ : ℝ) =
-      - tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 0) u₀.toFun
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 0) u₀.toFun
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
     have hinner := SmoothCcTensor.inner_def (I := I) (M := M)
       (iteratedCovGrad (I := I) g₀ 0 2 0 u₀)
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (-G₀)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (-G₀)
         (iteratedCovGrad (I := I) g₀ 0 2 1 u₀))
     rw [hinner]
     rw [show (iteratedCovGrad (I := I) g₀ 0 2 1 u₀ : SmoothCcTensor g₀ 0 (2 + 1)) = Du from rfl]
-    rw [operatorFieldApplication_neg_left (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du,
+    rw [OperatorField.Basic.Spectral.operatorFieldApplication_neg_left (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du,
       SmoothCcTensor.toFun_neg]
-    rw [show (-(operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun) =
-        (-1 : ℝ) • (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun from by
+    rw [show (-(OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun) =
+        (-1 : ℝ) • (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun from by
       funext x
       exact (neg_one_smul ℝ
-        ((operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun x)).symm]
-    rw [tensorL2Inner_smul_right]
+        ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun x)).symm]
+    rw [Integration.L2.Pairing.tensorL2Inner_smul_right]
     rw [show (iteratedCovGrad (I := I) g₀ 0 2 0 u₀).toFun = u₀.toFun from rfl]
     ring
   rw [hrhs]
   have hDuFun : Du.toFun = (covGrad (I := I) (M := M) g₀ 0 2 u₀).toFun := rfl
   rw [hDuFun]
-  have hY : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 0) u₀.toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 2 u₀.toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := rfl
+  have hY : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 0) u₀.toFun
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun =
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 u₀.toFun
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := rfl
   linarith only [hgreen, hY]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termJet_iteratedCovGrad_operatorFieldApplication_le (g₀ : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g₀ b c) :
     ∃ Cf : ℕ → ℝ, (∀ q, 0 ≤ Cf q) ∧ ∀ (q : ℕ) (W : SmoothCcTensor g₀ 0 b),
-      ‖iteratedCovGrad (I := I) g₀ 0 c q (operatorFieldApply (I := I) (M := M) g₀ b c Φ W)‖ ≤
+      ‖iteratedCovGrad (I := I) g₀ 0 c q (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ b c Φ W)‖ ≤
         Cf q * ∑ k ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 b k W‖ := by
   classical
   choose CC hCC_nn hCC using fun (q k : ℕ) =>
@@ -830,7 +827,7 @@ private theorem termJet_iteratedCovGrad_operatorFieldApplication_le (g₀ : Smoo
   rw [iteratedCovGrad_operatorFieldApply_eq (I := I) (M := M) g₀ b c Φ W q]
   refine le_trans (norm_sum_le _ _) ?_
   have hterm : ∀ k ∈ Finset.range (q + 1),
-      ‖ccOperatorFieldComp (I := I) (M := M) g₀ 0 (b + k) (c + q)
+      ‖OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (b + k) (c + q)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ b c Φ q k)
           (iteratedCovGrad (I := I) g₀ 0 b k W)‖ ≤
         CC q k * ∑ j ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 b j W‖ := by
@@ -865,7 +862,7 @@ private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric 
         (mul_nonneg (hC5_nn p) (Finset.sum_nonneg (fun b _ => hCf_nn b)))
     · set X : SmoothCcTensor g₀ 0 s := oneMinusConnLapSmoothIter (I := I) g₀ 0 s a v with hX_def
       have hsucc : oneMinusConnLapSmoothIter (I := I) g₀ 0 s (a + 1) v =
-          X - rawTensorConnLapSmooth (I := I) g₀ 0 s X := by
+          X - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 s X := by
         rw [oneMinusConnLapSmoothIter_succ]
         rfl
       rw [hsucc, iteratedCovGrad_sub (I := I) (M := M) g₀ 0 s p]
@@ -882,7 +879,7 @@ private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric 
       have h1 : ‖iteratedCovGrad (I := I) g₀ 0 s p X‖ ≤ Cf p * SFULL := by
         refine le_trans (hCf p v) ?_
         exact mul_le_mul_of_nonneg_left (hmono (by omega)) (hCf_nn p)
-      have h2 : ‖iteratedCovGrad (I := I) g₀ 0 s p (rawTensorConnLapSmooth (I := I) g₀ 0 s X)‖ ≤
+      have h2 : ‖iteratedCovGrad (I := I) g₀ 0 s p (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 s X)‖ ≤
           C5 p * ((∑ b ∈ Finset.range (p + 3), Cf b) * SFULL) := by
         refine le_trans (hC5 p X) ?_
         refine mul_le_mul_of_nonneg_left ?_ (hC5_nn p)
@@ -895,7 +892,7 @@ private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric 
         refine le_trans (Finset.sum_le_sum hb) ?_
         rw [← Finset.sum_mul]
       calc ‖iteratedCovGrad (I := I) g₀ 0 s p X‖ +
-            ‖iteratedCovGrad (I := I) g₀ 0 s p (rawTensorConnLapSmooth (I := I) g₀ 0 s X)‖
+            ‖iteratedCovGrad (I := I) g₀ 0 s p (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 s X)‖
           ≤ Cf p * SFULL + C5 p * ((∑ b ∈ Finset.range (p + 3), Cf b) * SFULL) :=
             add_le_add h1 h2
         _ = (Cf p + C5 p * ∑ b ∈ Finset.range (p + 3), Cf b) * SFULL := by ring
@@ -904,7 +901,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termJet_abs_pairing_le (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : SmoothCcTensor g₀ 0 s) :
-    |tensorL2Inner (I := I) (M := M) g₀ 0 s A.toFun B.toFun| ≤ ‖A‖ * ‖B‖ := by
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 s A.toFun B.toFun| ≤ ‖A‖ * ‖B‖ := by
   have h := SmoothCcTensor.inner_def (I := I) (M := M) A B
   rw [← h]
   exact abs_real_inner_le_norm A B
@@ -931,7 +928,7 @@ private theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s
     intro q
     have h0 : covGrad (I := I) (M := M) g₀ 0 s v = iteratedCovGrad (I := I) g₀ 0 s 1 v := rfl
     rw [h0, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 q v]
-    exact norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) v
+    exact CovariantJet.norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) v
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
   have h := Finset.sum_range_succ' (fun q => ‖iteratedCovGrad (I := I) g₀ 0 s q v‖) m
   have h0 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s 0 v‖ := norm_nonneg _
@@ -964,13 +961,13 @@ private theorem termJet_jetProduct_le (g₀ : SmoothRiemannianMetric I M) (n p q
 
 private theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 2
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-            (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+              (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
               (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
       C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -979,10 +976,10 @@ private theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetri
   set a : ℕ := n / 2 with ha_def
   set b : ℕ := n - n / 2 with hb_def
   set Gf : SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) with hGf_def
   obtain ⟨CfL, hCfL_nn, hCfL⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 b
   obtain ⟨CfR, hCfR_nn, hCfR⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 a
@@ -992,7 +989,7 @@ private theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetri
   · exact mul_nonneg (hCfL_nn 0)
       (mul_nonneg (hCfR_nn 0) (Finset.sum_nonneg (fun q _ => hCfG_nn q)))
   · set GT : SmoothCcTensor g₀ 0 (2 + 0) :=
-      operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf (covGrad (I := I)
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf (covGrad (I := I)
         (M := M) g₀ 0 2 u₀)
       with hGT_def
     have hsym := oneMinusConnLapSmoothIter_l2Inner_sym_split (I := I) (M := M) g₀ 0 2 a b u₀ GT
@@ -1054,9 +1051,9 @@ private theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetri
 omit [CompactSpace M] [BoundarylessManifold I M] in
 private theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : ℕ)
     (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ a X).toFun Y.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X).toFun
         (oneMinusConnLapSmoothIter (I := I) g 0 σ r Y).toFun := by
   have hsplit : oneMinusConnLapSmoothIter (I := I) g 0 σ a X =
@@ -1072,7 +1069,7 @@ private theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (�
 omit [CompactSpace M] [BoundarylessManifold I M] in
 private theorem termLadder_pairing_abs_le_transport (g : SmoothRiemannianMetric I M)
     (σ a r : ℕ) (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
-    |tensorL2Inner (I := I) (M := M) g 0 σ
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ a X).toFun Y.toFun| ≤
       ‖oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X‖ *
         ‖oneMinusConnLapSmoothIter (I := I) g 0 σ r Y‖ := by
@@ -1085,25 +1082,25 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_zero_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (0 : SmoothCcTensor g 0 σ).toFun Z.toFun = 0 := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (0 : SmoothCcTensor g 0 σ).toFun Z.toFun = 0 := by
   rw [SmoothCcTensor.toFun_zero]
-  exact tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_zero_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (0 : SmoothCcTensor g 0 σ).toFun = 0 := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (0 : SmoothCcTensor g 0 σ).toFun = 0 := by
   rw [SmoothCcTensor.toFun_zero]
-  exact tensorL2Inner_zero_right (I := I) (M := M) g 0 σ Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_zero_right (I := I) (M := M) g 0 σ Z.toFun
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_add_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (A B Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
   have hAB : A + B = A - (0 - B) := by abel
   rw [hAB, SmoothCcTensor.toFun_sub,
     tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g 0 σ A (0 - B) Z,
@@ -1116,9 +1113,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_add_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z A B : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
   have hAB : A + B = A - (0 - B) := by abel
   rw [hAB, SmoothCcTensor.toFun_sub,
     tensorL2Inner_sub_right_smoothCc (I := I) (M := M) g 0 σ Z A (0 - B),
@@ -1131,8 +1128,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_sum_left (g : SmoothRiemannianMetric I M) (σ c : ℕ)
     (f : ℕ → SmoothCcTensor g 0 σ) (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (∑ i ∈ Finset.range c, f i).toFun Z.toFun =
-      ∑ i ∈ Finset.range c, tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (∑ i ∈ Finset.range c, f i).toFun Z.toFun =
+      ∑ i ∈ Finset.range c, Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
   induction c with
   | zero =>
     rw [Finset.range_zero, Finset.sum_empty, Finset.sum_empty]
@@ -1198,7 +1195,7 @@ private theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRieman
     (Φ : SmoothCcTensor g₀ (2 + base) c) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c p
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + base) c Φ
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) c Φ
             (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ := termJet_iteratedCovGrad_operatorFieldApplication_le (I := I) (M := M) g₀ (2 + base) c Φ
@@ -1211,10 +1208,10 @@ private theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRieman
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termAsm_homTensorRSFieldApply_jet_window (g₀ : SmoothRiemannianMetric I M) (base c : ℕ)
-    (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) c I) :
+    (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (2 + base) c I) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c p
-          (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) c Q
+          (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) c Q
             (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨cq, hcq_nn, hcq⟩ :=
@@ -1228,12 +1225,12 @@ private theorem termAsm_homTensorRSFieldApply_jet_window (g₀ : SmoothRiemannia
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termAsm_operatorFieldApplication_homTensorRSFieldApply_jet_window (g₀ : SmoothRiemannianMetric I M)
-    (base b2 c2 : ℕ) (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) b2 I)
+    (base b2 c2 : ℕ) (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (2 + base) b2 I)
     (Φ : SmoothCcTensor g₀ b2 c2) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c2 p
-          (operatorFieldApply (I := I) (M := M) g₀ b2 c2 Φ
-            (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ b2 c2 Φ
+            (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
               (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ := termJet_iteratedCovGrad_operatorFieldApplication_le (I := I) (M := M) g₀ b2 c2 Φ
@@ -1242,13 +1239,13 @@ private theorem termAsm_operatorFieldApplication_homTensorRSFieldApply_jet_windo
   refine ⟨fun p => Cf p * ∑ e ∈ Finset.range (p + 1), cq e,
     fun p => mul_nonneg (hCf_nn p) (Finset.sum_nonneg fun e _ => hcq_nn e),
     fun u₀ p => ?_⟩
-  refine le_trans (hCf p (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+  refine le_trans (hCf p (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
     (iteratedCovGrad (I := I) g₀ 0 2 base u₀))) ?_
   rw [mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ (hCf_nn p)
   have hwin := termAsm_sum_window_le (p + 1) base cq
     (fun e => ‖iteratedCovGrad (I := I) g₀ 0 b2 e
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖)
     (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)
     hcq_nn (fun _ => norm_nonneg _) (fun e _ => hcq u₀ e)
@@ -1261,7 +1258,7 @@ private theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : Smoo
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 ((2 + base) + 1) p
           (covGrad (I := I) (M := M) g₀ 0 (2 + base)
-            (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
               (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ :=
@@ -1269,13 +1266,13 @@ private theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : Smoo
   refine ⟨fun p => Cf (1 + p), fun p => hCf_nn (1 + p), fun u₀ p => ?_⟩
   have hnc : ‖iteratedCovGrad (I := I) g₀ 0 ((2 + base) + 1) p
       (covGrad (I := I) (M := M) g₀ 0 (2 + base)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) (1 + p)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ :=
     iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (2 + base) 1 p
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))
   rw [hnc]
   refine le_trans (hCf (1 + p) (iteratedCovGrad (I := I) g₀ 0 2 base u₀)) ?_
@@ -1304,7 +1301,7 @@ private theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric 
         cX p * ∑ j ∈ Finset.range (p + dX + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
       (∀ p, ‖iteratedCovGrad (I := I) g₀ 0 σ p Y‖ ≤
         cY p * ∑ j ∈ Finset.range (p + dY + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
-      |tensorL2Inner (I := I) (M := M) g₀ 0 σ
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 σ
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 σ a X).toFun Y.toFun| ≤
         C * ((∑ j ∈ Finset.range (NA + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
           (∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
@@ -1370,20 +1367,20 @@ private theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
+    (F : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (A B : SmoothCcTensor g 0 (t + 2)) :
-    homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F (A - B) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
-        homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B := by
+    DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F (A - B) =
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
+        DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [show ((homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x) =
-    (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A).toSection x -
-      (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x from by
+  rw [show ((DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x) =
+    (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A).toSection x -
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x from by
     rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection]
+  rw [DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply_toSection, DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply_toSection, DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply_toSection]
   rw [show ((A - B).toSection x : TensorRSSpace 0 (t + 2) I x) =
       A.toSection x - B.toSection x from by
     rw [SmoothCcTensor.toSection_sub]; rfl]
@@ -1391,7 +1388,7 @@ theorem homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : �
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
+    (F : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)
       (a b : TangentSpace I x) (w : Fin t → TangentSpace I x),
       Tensor0SSpace.toModel
@@ -1403,17 +1400,17 @@ private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric 
           (Fin.cons b (Fin.cons a w)))
     (U : SmoothCcTensor g 0 (t + 2)) :
     oneMinusConnLapSmooth (I := I) g 0 (t + 2)
-        (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
         (oneMinusConnLapSmooth (I := I) g 0 (t + 2) U) := by
   unfold oneMinusConnLapSmooth
   rw [homTensorRSFieldApply_swap_rawConnLap_comm (I := I) (M := M) g t F hF U,
     homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
-      (rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
+    (F : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)
       (a b : TangentSpace I x) (w : Fin t → TangentSpace I x),
       Tensor0SSpace.toModel
@@ -1425,8 +1422,8 @@ private theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
           (Fin.cons b (Fin.cons a w)))
     (k : ℕ) (U : SmoothCcTensor g 0 (t + 2)) :
     oneMinusConnLapSmoothIter (I := I) g 0 (t + 2) k
-        (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
         (oneMinusConnLapSmoothIter (I := I) g 0 (t + 2) k U) := by
   induction k with
   | zero => simp only [oneMinusConnLapSmoothIter_zero]
@@ -1469,7 +1466,7 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
         cS p * ∑ j ∈ Finset.range (p + dS + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
       (∀ p, ‖iteratedCovGrad (I := I) g₀ 0 (σ + 1) p Z‖ ≤
         cZ p * ∑ j ∈ Finset.range (p + dZ + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g₀ σ
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 σ q S))).toFun Z.toFun| ≤
@@ -1624,11 +1621,11 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
           (mul_nonneg (Finset.sum_nonneg fun e _ => hCfI_nn e)
             (Finset.sum_nonneg fun b _ => hcZ_nn b)))),
       fun u₀ S Z hS hZ => ?_⟩
-    have h1 : tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
+    have h1 : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ σ
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 σ q S))).toFun Z.toFun =
-      tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (σ + 1)
         (pointwiseTensorCurv (I := I) (M := M) g₀ σ
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 σ q S)).toFun
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z).toFun := by
@@ -1660,29 +1657,29 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
         (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcS_nn p))
       exact termJet_jetSum_mono (I := I) (M := M) g₀ 2 (by omega) u₀
     have hRb : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ ((q - i - 1) / 2)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
             (covDivergence (I := I) (M := M) g₀ σ
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
           covDivergence (I := I) (M := M) g₀ σ
-            (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))‖ ≤
         (CR * ((∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1), KK c) *
           ((∑ e ∈ Finset.range (2 * ((q - i - 1) / 2) + 1 + 1), CfI e) *
             ∑ b ∈ Finset.range (2 * ((q - i - 1) / 2) + 1 + 1 + 2 * i), cZ b))) *
           ∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
-      refine le_trans (hCR (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+      refine le_trans (hCR (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
           (covDivergence (I := I) (M := M) g₀ σ
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
         covDivergence (I := I) (M := M) g₀ σ
-          (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))) ?_
       have h1' : ∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 σ c
-            (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
                 (covDivergence (I := I) (M := M) g₀ σ
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
               covDivergence (I := I) (M := M) g₀ σ
-                (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))‖ ≤
           (∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1), KK c) *
             ∑ e ∈ Finset.range (2 * ((q - i - 1) / 2) + 1 + 1),
@@ -1690,11 +1687,11 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
                 (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)‖ :=
         termAsm_sum_window_le (2 * ((q - i - 1) / 2) + 1) 1 KK
           (fun c => ‖iteratedCovGrad (I := I) g₀ 0 σ c
-            (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
                 (covDivergence (I := I) (M := M) g₀ σ
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
               covDivergence (I := I) (M := M) g₀ σ
-                (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))‖)
           (fun e => ‖iteratedCovGrad (I := I) g₀ 0 (σ + 1) e
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)‖)
@@ -1726,11 +1723,11 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
         termJet_jetSum_mono (I := I) (M := M) g₀ 2 (by omega) u₀
       calc CR * ∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 σ c
-              (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
                   (covDivergence (I := I) (M := M) g₀ σ
                     (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
                 covDivergence (I := I) (M := M) g₀ σ
-                  (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+                  (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
                     (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))‖
           ≤ CR * ((∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1), KK c) *
               ((∑ e ∈ Finset.range (2 * ((q - i - 1) / 2) + 1 + 1), CfI e) *
@@ -1754,19 +1751,19 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
             ring
     refine le_trans (termLadder_pairing_abs_le_transport (I := I) (M := M) g₀ σ q
       ((q - i - 1) / 2) (by omega) S
-      (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
           (covDivergence (I := I) (M := M) g₀ σ
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
         covDivergence (I := I) (M := M) g₀ σ
-          (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))) ?_
     calc ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ (q - (q - i - 1) / 2) S‖ *
           ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ ((q - i - 1) / 2)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 σ
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 σ
                 (covDivergence (I := I) (M := M) g₀ σ
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)) -
               covDivergence (I := I) (M := M) g₀ σ
-                (rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 (σ + 1)
                   (oneMinusConnLapSmoothIter (I := I) g₀ 0 (σ + 1) i Z)))‖
         ≤ ((CL * ∑ p ∈ Finset.range (2 * (q - (q - i - 1) / 2) + 1), cS p) *
             ∑ j ∈ Finset.range (NA + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -1785,18 +1782,18 @@ private theorem termComm_ptc_pairing_abs_le (g₀ : SmoothRiemannianMetric I M)
 
 private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric I M) (m k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun -
-        tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + (m + 1) + 1) k
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun| ≤
       C * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -1807,22 +1804,22 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
     exists_secondCovGrad_swap_ricciDefect_homField (I := I) (M := M) g₀ 0 (2 + m)
   obtain ⟨cWm, hcWm_nn, hcWm⟩ := termAsm_operatorFieldApplication_jet_window (I := I) (M := M) g₀ (m + 1)
     (2 + m + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
   obtain ⟨cDWm, hcDWm_nn, hcDWm⟩ := termAsm_covGrad_operatorFieldApplication_jet_window (I := I) (M := M) g₀ (m + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
   obtain ⟨cGY, hcGY_nn, hcGY⟩ := termAsm_operatorFieldApplication_jet_window (I := I) (M := M) g₀ (m + 1)
     (2 + m + 1 + 1)
     (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
   obtain ⟨cDD, hcDD_nn, hcDD⟩ :=
     termAsm_homTensorRSFieldApply_jet_window (I := I) (M := M) g₀ m ((2 + m) + 2) R
   obtain ⟨cD2Y, hcD2Y_nn, hcD2Y⟩ := termAsm_operatorFieldApplication_homTensorRSFieldApply_jet_window (I := I) (M := M) g₀ m
     ((2 + m) + 2) (2 + m + 1 + 1) R
-    (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
   obtain ⟨cWm', hcWm'_nn, hcWm'⟩ := termAsm_operatorFieldApplication_jet_window (I := I) (M := M) g₀ (m + 1 + 1)
     (2 + (m + 1) + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
   have hV1win : ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + m + 1) p
@@ -1866,13 +1863,13 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
     (2 + m + 1 + 1) k (k - k / 2) (m + 1 + 1) m (m + k + 2) (m + k + 1)
     (by omega) (by omega) (by omega) (fun _ => (1 : ℝ)) cD2Y (fun _ => zero_le_one) hcD2Y_nn
   have hGEx : ∃ CG : ℝ, 0 ≤ CG ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
             (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
             (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun| ≤
         CG * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -1885,26 +1882,26 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       have h := hCG u₀
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
           (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
         (hCVwin u₀) (fun p => hcGY u₀ p)
       rw [show m + k + 2 + 1 = m + k + 3 from by omega,
         show m + k + 1 + 1 = m + k + 2 from by omega] at h
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
+      rw [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
         (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)]
-      calc |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      calc |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
               (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
                 (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-            (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
               (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun|
           ≤ CG * ((∑ j ∈ Finset.range (m + k + 3),
@@ -1922,30 +1919,30 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       have h := hCG u₀
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
           (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
         (hCVwin u₀) (fun p => hcGY u₀ p)
       rw [show m + k + 1 + 1 = m + k + 2 from by omega,
         show m + k + 2 + 1 = m + k + 3 from by omega] at h
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
+      rw [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1 + 1)
         (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)]
       exact h
   obtain ⟨CG, hCG_nn, hCGb⟩ := hGEx
   have hCiEx : ∀ i : ℕ, ∃ Ci : ℝ, 0 ≤ Ci ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2, i < k →
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
                 (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-            (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun| ≤
         Ci * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -1958,21 +1955,21 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       refine ⟨Ci, hCi_nn, fun u₀ _ => ?_⟩
       have h := hCi u₀ (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))
         (hV1win u₀) (fun p => hcDWm u₀ p)
       rw [show m + k + 2 + 1 = m + k + 3 from by omega,
         show m + k + 1 + 1 = m + k + 2 from by omega] at h
-      calc |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      calc |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
                 (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
                   (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
             (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
                 (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun|
           ≤ Ci * ((∑ j ∈ Finset.range (m + k + 3),
@@ -1989,64 +1986,64 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
     add_nonneg (add_nonneg (add_nonneg (add_nonneg hCA_nn hCG_nn) hCD1_nn) hCD2_nn)
       (Finset.sum_nonneg fun i _ => hCi_nn i),
     fun u₀ => ?_⟩
-  have hDir : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+  have hDir : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun +
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun := by
     rw [oneMinusConnLapSmoothIter_succ]
     exact oneMinusConnLapSmooth_l2Inner_eq_add_covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-  have hsplit1 : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hsplit1 : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun +
     ∑ i ∈ Finset.range k,
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun := by
     rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g₀ (2 + m + 1) k
@@ -2054,168 +2051,168 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       termAsm_l2Inner_add_left (I := I) (M := M) g₀ (2 + m + 1 + 1),
       termAsm_l2Inner_sum_left (I := I) (M := M) g₀ (2 + m + 1 + 1) k]
   have hgradW : covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) =
-    ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
       (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀) +
-    ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) := by
-    rw [← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    rw [← OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)]
-    exact covGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    exact OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)
-  have hMainSplit : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hMainSplit : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
         (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun +
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun := by
     rw [hgradW, termAsm_l2Inner_add_right (I := I) (M := M) g₀ (2 + m + 1 + 1)]
   have hE2v : covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀) =
-    homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+    DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) +
-    homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+    DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
       (iteratedCovGrad (I := I) g₀ 0 2 m u₀) :=
     hE2 (iteratedCovGrad (I := I) g₀ 0 2 m u₀)
-  have hPsplit : ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+  have hPsplit : OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) =
-    ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))) +
-    ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀)) := by
     conv_lhs => rw [hE2v]
-    exact DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_add_right (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    exact DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_add_right (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀))
-  have hsplitP : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hsplitP : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun +
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun := by
     rw [hPsplit, termAsm_l2Inner_add_right (I := I) (M := M) g₀ (2 + m + 1 + 1)]
-  have hconj : ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+  have hconj : OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))) =
-    homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+    DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)) := by
-    rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    rw [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))]
     exact operatorFieldApplication_slotExtend_slotInsert_homTensorRSFieldApply_swap_conj (I := I) (M := M) g₀ (2 + m)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) F hF
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-  have hhop : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hhop : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := by
     rw [hconj]
@@ -2223,70 +2220,70 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀))).symm
-  have hσiter : homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+  have hσiter : DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))) =
     oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))) :=
     (termSwap_iterL_comm (I := I) (M := M) g₀ (2 + m) F hF k
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).symm
-  have hσsub : homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+  have hσsub : DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) =
     covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀) -
-    homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+    DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
       (iteratedCovGrad (I := I) g₀ 0 2 m u₀) :=
     eq_sub_of_add_eq hE2v.symm
   have hitersub : oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))) =
     oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) -
     oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀)) := by
     rw [hσsub]
     exact termLadder_iterL_sub (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) k
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀))
-  have hlast : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hlast : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)) -
         oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-          (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+          (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
             (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun -
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := by
     rw [SmoothCcTensor.toFun_sub]
@@ -2295,127 +2292,127 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀)))
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀))
-  have hbr : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hbr : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + (m + 1) + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := rfl
-  have hPσ : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hPσ : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 ((2 + m) + 2) ((2 + m) + 2) F
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + (m + 1) + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun -
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := by
     rw [hhop, hσiter, hitersub, hlast, hbr]
-  have hEq : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+  have hEq : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun -
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + (m + 1) + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + (m + 1) + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun +
     (∑ i ∈ Finset.range k,
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun) +
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1) (2 + m + 1 + 1)
         (covGrad (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun +
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun -
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := by
     linarith only [hDir, hsplit1, hMainSplit, hsplitP, hPσ]
   rw [hEq]
-  have hA2 : |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
+  have hA2 : |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)).toFun| ≤
       CA * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (m + k + 3), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
     have h := hCA u₀ (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
       (hV1win u₀) (fun p => hcWm u₀ p)
@@ -2423,68 +2420,68 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       show m + k + 1 + 1 = m + k + 2 from by omega] at h
     refine le_trans h (le_of_eq ?_)
     ring
-  have hD1b : |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hD1b : |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun| ≤
       CD1 * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (m + k + 3), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
     have h := hCD1 u₀
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀))
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + (m + 1) + 1) (2 + (m + 1) + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀))
       (fun p => hcDD u₀ p) (fun p => hcWm' u₀ p)
     rw [show m + k + 1 + 1 = m + k + 2 from by omega,
       show m + k + 2 + 1 = m + k + 3 from by omega] at h
     exact h
-  have hD2b : |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+  have hD2b : |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) k
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀))).toFun| ≤
       CD2 * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (m + k + 3), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
     have h := hCD2 u₀
       (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
-        (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
           (iteratedCovGrad (I := I) g₀ 0 2 m u₀)))
       (hCVwin u₀) (fun p => hcD2Y u₀ p)
     rw [show m + k + 2 + 1 = m + k + 3 from by omega,
       show m + k + 1 + 1 = m + k + 2 from by omega] at h
-    rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
-      (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+    rw [OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1 + 1) (2 + m + 1 + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀))]
     refine le_trans h (le_of_eq ?_)
     ring
   have hCsum : ∑ i ∈ Finset.range k,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun| ≤
       (∑ i ∈ Finset.range k, Ci i) *
@@ -2503,14 +2500,14 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
     by ring))
   refine le_trans (termAsm_abs_add4_sub_le _ _ _ _ _) ?_
   have hSabs : |∑ i ∈ Finset.range k,
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ (2 + m + 1)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) (k - 1 - i)
               (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)))).toFun
         (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun| ≤
       (∑ i ∈ Finset.range k, Ci i) *
@@ -2524,11 +2521,11 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
 private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairing_abs_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
           (covGrad (I := I) (M := M) g₀ 0 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun +
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀| ≤
@@ -2536,14 +2533,14 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
         (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
   classical
   obtain ⟨cW0, hcW0_nn, hcW0⟩ := termAsm_operatorFieldApplication_jet_window (I := I) (M := M) g₀ 1 (2 + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
   have hCbEx : ∀ i : ℕ, ∃ Cb : ℝ, 0 ≤ Cb ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2, i < n →
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g₀ 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (n - 1 - i) u₀))).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
         Cb * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -2563,8 +2560,8 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
           (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)
           (fun j _ => norm_nonneg _) (Finset.mem_range.mpr (by omega))
       have h := hCb u₀ u₀
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀))
         hSwin (fun p => hcW0 u₀ p)
@@ -2579,20 +2576,20 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
     add_nonneg (Finset.sum_nonneg fun i _ => hCb_nn i)
       (Finset.sum_nonneg fun μ _ => hCs_nn μ),
     fun u₀ => ?_⟩
-  set H : ℕ → ℝ := fun μ => tensorL2Inner (I := I) (M := M) g₀ 0 (2 + μ + 1)
+  set H : ℕ → ℝ := fun μ => Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + μ + 1)
     (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + μ + 1) (n - μ)
       (iteratedCovGrad (I := I) g₀ 0 2 (μ + 1) u₀)).toFun
-    (operatorFieldApply (I := I) (M := M) g₀ (2 + μ + 1) (2 + μ + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + μ)
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + μ + 1) (2 + μ + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + μ)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       (iteratedCovGrad (I := I) g₀ 0 2 (μ + 1) u₀)).toFun with hH
   have htele : ∑ μ ∈ Finset.range n, (H μ - H (μ + 1)) = H 0 - H n :=
     Finset.sum_range_sub' H n
-  have hH0 : H 0 = tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+  have hH0 : H 0 = Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) n
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun := by
     simp only [hH]
@@ -2604,47 +2601,47 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
       termPrincipalSlotPairing_eq_neg_inner (I := I) (M := M) g₀ g₁ n u₀,
       SmoothCcTensor.inner_def]
     rfl
-  have hbase : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+  have hbase : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
       (covGrad (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun =
-    tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) n
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun +
     ∑ i ∈ Finset.range n,
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (n - 1 - i) u₀))).toFun
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun := by
     rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g₀ 2 n u₀,
       termAsm_l2Inner_add_left (I := I) (M := M) g₀ (2 + 1),
       termAsm_l2Inner_sum_left (I := I) (M := M) g₀ (2 + 1) n]
-  have hgoal_eq : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+  have hgoal_eq : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
       (covGrad (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun +
       termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ =
     (∑ i ∈ Finset.range n,
-      tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (n - 1 - i) u₀))).toFun
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun) +
     ∑ μ ∈ Finset.range n, (H μ - H (μ + 1)) := by
@@ -2663,12 +2660,12 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
       show n - (μ + 1) = n - 1 - μ from by omega]
     exact h
   have hbaseb : ∀ i ∈ Finset.range n,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (n - 1 - i) u₀))).toFun
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
       Cb i * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -2683,9 +2680,9 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
 private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProduct
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
+          (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
       C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
@@ -2697,61 +2694,61 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
   refine ⟨C₁ + C₂, add_nonneg hC₁_nn hC₂_nn, fun u₀ => ?_⟩
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set G₀ : SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) with hG₀
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set P : SmoothCcTensor g₀ 0 (2 + 1) :=
-    operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       Du with hP
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
     (I := I) (M := M) g₀ 2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀) P
   have hsplit := termResidual_covDivergence_split (I := I) (M := M) g₀ g₁ u₀
   have hfun : (covDivergence (I := I) (M := M) g₀ 2 P).toFun =
-      (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun +
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun +
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := by
     rw [hP, hDu, hG₀, hsplit, SmoothCcTensor.toFun_add]
   rw [hfun] at hgreen
-  rw [tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2
+  rw [Integration.L2.Pairing.tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2
     (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-    (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun
-    (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+    (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun
+    (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)
-      (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
+    (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du))] at hgreen
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du))] at hgreen
   have h₁u := h₁ u₀
   have h₂u := h₂ u₀
   rw [← hDu] at h₂u
   rw [← hDu, ← hP] at h₁u
-  have habs1 : -(tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+  have habs1 : -(Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
       (covGrad (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)).toFun P.toFun +
       termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀) ≤
-      |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
         (covGrad (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀)).toFun P.toFun +
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀| := neg_le_abs _
-  have habs2 : -(tensorL2Inner (I := I) (M := M) g₀ 0 2
+  have habs2 : -(Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun) ≤
-      |tensorL2Inner (I := I) (M := M) g₀ 0 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun) ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun| := neg_le_abs _
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun| := neg_le_abs _
   linarith only [h₁u, h₂u, habs1, habs2, hgreen]
 
 theorem exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcToTensorHs_succ_add_lower
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ Clower : ℝ, 0 ≤ Clower ∧
       ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-        tensorL2Inner (I := I) (M := M) g₀ 0 2
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-            (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
+            (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
           termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
         (1 / 4 : ℝ) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
           Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
@@ -2779,9 +2776,9 @@ theorem exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcTo
       Jn + X := by
     rw [hJn_def, hX_def]
     exact Finset.sum_range_succ (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) (n + 1)
-  have hres_u : tensorL2Inner (I := I) (M := M) g₀ 0 2
+  have hres_u : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-        (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
+        (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
       termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
       C * Jn ^ 2 + C * (Jn * X) := by
     refine le_trans (hres u₀) ?_
@@ -2807,9 +2804,9 @@ private theorem exists_oneMinusConnLapIter_pairing_remainder
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ rem : SmoothCcTensor g₀ 0 2 → ℝ,
       (∀ (u₀ : SmoothCcTensor g₀ 0 2),
-        tensorL2Inner (I := I) (M := M) g₀ 0 2
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-            (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun =
+            (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun =
           termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ + rem u₀) ∧
       ∃ Clower : ℝ, 0 ≤ Clower ∧
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
@@ -2818,9 +2815,9 @@ private theorem exists_oneMinusConnLapIter_pairing_remainder
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
   refine ⟨fun u₀ =>
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
+          (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀,
     fun u₀ => by ring, ?_⟩
   obtain ⟨Clower, hClower_nn, hbound⟩ :=
@@ -2846,13 +2843,13 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
   set A : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=
     iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀ with hA_def
   set B : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=
-    operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ ((2 + n) + 1) ((2 + n) + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + n)
         (metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁)) A with hB_def
   have hBfun : ∀ x : M,
       B.toFun x =
         TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-          (gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) := by
     intro x
     rfl
   have hWS_int : Integrable
@@ -2860,8 +2857,8 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
         (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x))
         (TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
           (negGInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x))))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    have hcross := DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
+    have hcross := DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) (g := g₀) (r := 0) (s := (2 + n) + 1) A B
     have heq :
         (fun x => tensorInnerPointwise (I := I) (M := M) g₀ 0 ((2 + n) + 1) x
@@ -2874,9 +2871,9 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
       rw [hBfun x, SmoothCcTensor.toFun_apply,
         toModel_negGInvDiffSlotApplied_eq (I := I) g₀ g₁ (2 + n) x (A.toSection x),
         show (- TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-              (gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)))
             = (-1 : ℝ) • TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-              (gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) from
+              (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.gInvDiffSlotApplied (I := I) g₀ g₁ (2 + n) x (A.toSection x)) from
           (neg_one_smul ℝ _).symm,
         tensorInnerPointwise_smul_right]
       ring
@@ -2886,8 +2883,8 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
       (fun x => tensorInnerPointwise (I := I) (M := M) g₀ 0 ((2 + n) + 1) x
         (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x))
         (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x)))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
+    DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) (g := g₀) (r := 0) (s := (2 + n) + 1) A A
   have htool := DifferentialGeometry.Analysis.Sobolev.TensorHilbert.tensorL2Inner_slotΛ_le
     (I := I) (M := M) g₀ (2 + n) (κ := δ / (1 - δ))
@@ -2898,18 +2895,18 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
       (I := I) (M := M) g₀ g₁ h htie hδ_lt hδ_nn hδ (2 + n) x (A.toSection x))
     hWS_int hWW_int
   have hnorm :
-      tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
           (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x))
           (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x)) =
         ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)‖ ^ 2 := by
-    have hAA : tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1) A.toFun A.toFun =
+    have hAA : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1) A.toFun A.toFun =
         (⟪A, A⟫_ℝ : ℝ) := (SmoothCcTensor.inner_def (I := I) (M := M) A A).symm
     rw [show (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x)) = A.toFun from rfl,
       hAA, real_inner_self_eq_norm_sq, SmoothCcTensor.norm_toL2]
   have hslot :
       termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
         (δ / (1 - δ)) *
-          tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 ((2 + n) + 1)
             (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x))
             (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (A.toSection x)) := htool
   rw [hnorm] at hslot
@@ -2924,9 +2921,9 @@ private theorem oneMinusConnLapIter_l2Inner_deTurckPrincipalCometricTerm_le
       ∀ {δ : ℝ}, δ < 1 → 0 ≤ δ → metricCauchySchwarzBound (I := I) g₀ h δ →
       ∃ Clower : ℝ, 0 ≤ Clower ∧
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-          tensorL2Inner (I := I) (M := M) g₀ 0 2
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
               (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-              (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun ≤
+              (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun ≤
             (δ / (1 - δ) + 1 / 4) *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
@@ -2971,12 +2968,12 @@ theorem deTurckPrincipalCometricTerm_spectralPairing_tsum_le
       ∀ {δ : ℝ}, δ < 1 → 0 ≤ δ → metricCauchySchwarzBound (I := I) g₀ h δ →
       ∃ Clower : ℝ, 0 ≤ Clower ∧
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-          2 * ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
+          2 * ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
               (I := I) (M := M) g₀ 0 2,
-              tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
                 ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *
                   (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-                    (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)).coeff i) ≤
+                    (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)).coeff i) ≤
             2 * (δ / (1 - δ) + 1 / 4) *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
@@ -2987,7 +2984,7 @@ theorem deTurckPrincipalCometricTerm_spectralPairing_tsum_le
   refine ⟨2 * Clower, by positivity, fun u₀ => ?_⟩
   have hpair :=
     spectralPairing_tsum_eq_oneMinusConnLapIter_l2Inner (I := I) (M := M) g₀ n u₀
-      (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)
   rw [hpair]
   have hb := hbound u₀
   have hgoal :
@@ -3012,7 +3009,7 @@ theorem two_mul_inner_smoothCcToTensorHs_deTurckPrincipalCometricTerm_le
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
           2 * (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀)
                 (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-                  (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) ≤
+                  (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) ≤
             2 * (δ / (1 - δ) + 1 / 4) *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
@@ -3024,17 +3021,17 @@ theorem two_mul_inner_smoothCcToTensorHs_deTurckPrincipalCometricTerm_le
   have hinner :
       (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀)
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-            (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) =
-        ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
+            (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) =
+        ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2,
-            tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
               ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *
                 (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-                  (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)).coeff i) :=
-    TensorHs.inner_def (I := I) (M := M)
+                  (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)).coeff i) :=
+    Tensor.SobolevScale.TensorHs.inner_def (I := I) (M := M)
       (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀)
       (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-        (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
+        (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀))
   rw [hinner]
   exact hbound u₀
 
@@ -3049,7 +3046,7 @@ theorem two_mul_inner_smoothCcToTensorHs_deTurckPrincipalCometricTerm_lt_one
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
           2 * (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀)
                 (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
-                  (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) ≤
+                  (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) ≤
             2 * Cupper *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by

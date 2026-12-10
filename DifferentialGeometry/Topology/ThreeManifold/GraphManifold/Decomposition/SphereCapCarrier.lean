@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -29,7 +29,7 @@ def sphereCapCarrier : CompactCarrier.{u} := by
 
 theorem sphereCapCarrier_kind : B.sphereCapCarrier.kind = .withBoundary := rfl
 
-def sphereCapRetained : BoundaryTori B.sphereCapCarrier B.torusCount := by
+def sphereCapRetained : Geometrization.GraphPresentation.BoundaryTori B.sphereCapCarrier B.torusCount := by
   letI := B.sphereCapQuotientChartedSpace
   let hA := B.exists_sphereCapQuotientAtlas.choose_spec.2
   exact {

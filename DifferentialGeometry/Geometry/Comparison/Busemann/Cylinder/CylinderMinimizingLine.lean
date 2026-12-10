@@ -76,12 +76,12 @@ noncomputable section
 
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 section CompleteGeodesics
 
@@ -95,8 +95,8 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private def lineEval
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -104,8 +104,8 @@ private def lineEval
     (hEnorm : IsMetricNorm (I := I) g) (u : MetricUnitTangent g) (t : ℝ) : M :=
   intrinsicGeodesic g hEnorm (MetricUnitTangent.base u) (MetricUnitTangent.vec u) t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
@@ -131,8 +131,8 @@ private theorem line_scale_initial_continuous :
   filter_upwards [hbase] with w hw
   exact (e.linear ℝ hw).map_smul w.2 w.1.snd
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem line_eval_continuous
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -143,7 +143,7 @@ private theorem line_eval_continuous
   have hlaunch : Continuous (fun z : MetricUnitTangent g × ℝ ↦
       ((z.1.val, z.2) : TangentBundle I M × ℝ)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  have hexp := (intrinsicExp_smooth g hEnorm).continuous.comp
+  have hexp := (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp
     (line_scale_initial_continuous (I := I) (M := M) |>.comp hlaunch)
   apply hexp.congr
   intro z
@@ -152,8 +152,8 @@ private theorem line_eval_continuous
   exact intrinsicGeodesic_smul g hEnorm
     (MetricUnitTangent.base z.1) (MetricUnitTangent.vec z.1) z.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem line_eval_zero
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -163,8 +163,8 @@ private theorem line_eval_zero
     lineEval g hEnorm u 0 = MetricUnitTangent.base u :=
   intrinsicGeodesic_zero g hEnorm _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem line_eval_dist_le
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -173,15 +173,15 @@ private theorem line_eval_dist_le
     (hEnorm : IsMetricNorm (I := I) g) (u : MetricUnitTangent g)
     {s t : ℝ} (hst : s ≤ t) :
     dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) ≤ t - s := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm
     (MetricUnitTangent.base u) (MetricUnitTangent.vec u) hst
   rw [MetricUnitTangent.unit, Real.sqrt_one, one_mul] at h
   apply (ENNReal.ofReal_le_ofReal_iff (sub_nonneg.mpr hst)).mp
   rw [← edist_dist, IsRiemannianManifold.out (I := I)]
   exact h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem line_subsegment_minimizing
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -202,8 +202,8 @@ private theorem line_subsegment_minimizing
   rw [hend] at htri₁
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem line_unit_initial_between
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -214,7 +214,7 @@ private theorem line_unit_initial_between
   have hfinite : riemannianEDist I p q ≠ (⊤ : ENNReal) := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q
-  obtain ⟨v, hv, hlength⟩ := minExp_of_ne_top g hEnorm p q hfinite
+  obtain ⟨v, hv, hlength⟩ := Exponential.minExp_of_ne_top g hEnorm p q hfinite
   have hlength' : Real.sqrt (g.inner p v v) = dist p q := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
       ENNReal.toReal_ofReal dist_nonneg] at hlength
@@ -236,8 +236,8 @@ private theorem line_unit_initial_between
   rw [← intrinsicGeodesic_smul g hEnorm p w (dist p q), hrescale]
   exact hv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem line_height_bound
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -258,8 +258,8 @@ private theorem line_height_bound
   refine ⟨max B 0, le_max_right _ _, fun u hu t ht ↦ ?_⟩
   exact (hB ⟨(u, t), ⟨hu, ht⟩, rfl⟩).trans (le_max_left _ _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem line_centered_segment
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -301,12 +301,12 @@ private theorem line_centered_segment
   let w : MetricUnitTangent g :=
     ⟨(⟨lineEval g hEnorm v c,
        mfderiv 𝓘(ℝ, ℝ) I (lineEval g hEnorm v) c 1⟩ : TangentBundle I M),
-     (intrinsicGeodesic_speedSq_eq g hEnorm
+     (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm
        (MetricUnitTangent.base v) (MetricUnitTangent.vec v) c).trans
          (MetricUnitTangent.unit v)⟩
   have hwzero : f (MetricUnitTangent.base w) = 0 := hfc
   have hshift (s : ℝ) : lineEval g hEnorm w s = lineEval g hEnorm v (s + c) := by
-    exact congrFun (intrinsicGeodesic_continuation g hEnorm
+    exact congrFun (Exponential.intrinsicGeodesic_continuation g hEnorm
       (MetricUnitTangent.base v) (MetricUnitTangent.vec v) c).symm s
   have hleft : N < c := by
     by_contra hnot
@@ -355,8 +355,8 @@ abbrev CylinderMinimizingLine.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (
 abbrev CylinderMinimizingLine.Cyl3 := (CylinderMinimizingLine.Sphere3 × ℝ)
 abbrev CylinderMinimizingLine.ICyl3 := ((𝓡 2).prod 𝓘(ℝ))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_minimizing_line_on_cylinder
     (g : SmoothRiemannianMetric CylinderMinimizingLine.ICyl3 CylinderMinimizingLine.Cyl3)
     (hcomplete : RiemannianMetricComplete g) :
@@ -408,11 +408,11 @@ theorem exists_minimizing_line_on_cylinder
     intro t
     exact ⟨(Classical.choice (inferInstance : Nonempty CylinderMinimizingLine.Sphere3), t), rfl⟩
   obtain ⟨gamma, hsmooth, hgeo, hzero0, hline⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_minimizing_line_of_compact_level
+    DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.exists_minimizing_line_of_compact_level
       (I := CylinderMinimizingLine.ICyl3) (M := CylinderMinimizingLine.Cyl3) (E := EuclideanSpace ℝ (Fin 2) × ℝ)
       g hEnorm continuous_snd hsurj hzero
   exact ⟨gamma, hsmooth, hgeo, hzero0, hline⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end

@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveEnergy.IntegralCompariso
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -25,18 +25,18 @@ namespace DifferentialGeometry.RicciFlow
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-  PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth PointedFlowData.t2
-  PointedFlowData.sigmaCompact PointedFlowData.t2TangentBundle
-abbrev StandardScaledTerminalRay.E3 := EuclideanSpace ℝ (Fin 3)
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardScaledTerminalRay.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem exists_pointed_convergence_of_seq_eq
     (X Y : PointedRiemannianSeq (𝓡 3)) (h : X = Y)
     (L : PointedRiemannianManifold (𝓡 3)) (sigma : ℕ → ℕ)
-    (F : PointedRiemannianConvergenceMaps Y L sigma)
-    (C : PointedRiemannianConverges Y L sigma F)
+    (F : Convergence.PointedRiemannianConvergenceMaps Y L sigma)
+    (C : Convergence.PointedRiemannianConverges Y L sigma F)
     (hcanonical : ∀ n, C.metrics.domain n = CanonicalMetricCompactness.canonicalSourceData F n) :
-    ∃ F' : PointedRiemannianConvergenceMaps X L sigma,
-      ∃ C' : PointedRiemannianConverges X L sigma F',
+    ∃ F' : Convergence.PointedRiemannianConvergenceMaps X L sigma,
+      ∃ C' : Convergence.PointedRiemannianConverges X L sigma F',
         HEq F'.partialDiffeomorph F.partialDiffeomorph ∧
         ∀ n, C'.metrics.domain n = CanonicalMetricCompactness.canonicalSourceData F' n := by
   subst Y
@@ -44,7 +44,7 @@ private theorem exists_pointed_convergence_of_seq_eq
 
 theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → StandardScaledTerminalRay.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardScaledTerminalRay.E3)
     {rho : ℝ} (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -57,8 +57,8 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     let Z := X.atTime 0
     ∃ sigma : ℕ → ℕ, StrictMono sigma ∧
       ∃ L : PointedRiemannianManifold (𝓡 3), ∃ _ : PathConnectedSpace L.M,
-      ∃ maps : PointedRiemannianConvergenceMaps Z L sigma,
-      ∃ C : PointedRiemannianConverges Z L sigma maps,
+      ∃ maps : Convergence.PointedRiemannianConvergenceMaps Z L sigma,
+      ∃ C : Convergence.PointedRiemannianConverges Z L sigma maps,
         (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
         (∀ r : ℝ, 0 ≤ r → r < Real.sqrt B * rho →
           IsCompact (riemannianClosedBallOf L.metric L.basepoint r)) ∧
@@ -152,7 +152,7 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     exact mul_nonneg hB.le (hsec x v w)
   obtain ⟨gB, hgBdef, hgB, hgBbase, hblowB, qB, hqB⟩ :=
     L.exists_isometric_segment_scaleMetric hL B hB hrho g hg hgbase hscalarblow
-  let gammaB : ℕ → ℝ → StandardScaledTerminalRay.E3 := fun n t => gamma n (t / Real.sqrt B)
+  let gammaB : ℕ → ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardScaledTerminalRay.E3 := fun n t => gamma n (t / Real.sqrt B)
   let ell : ℕ → ℝ := fun n => (riemannianEDistOf ((S (f (phi n))).metric (time (f (phi n))))
     (point (f (phi n))) (y (f (phi n)))).toReal
   let ellB : ℕ → ℝ := fun n => Real.sqrt B * ell n
@@ -191,7 +191,7 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
   have hlimitB (t : Ico 0 (Real.sqrt B * rho)) : Tendsto
       (fun n => metricScalarAt ((Z.scaleMetric B hB).obj ((f ∘ phi) n)).metric (gammaB n t))
       atTop (𝓝 (metricScalarAt LB.metric (gB t))) :=
-    pointedScalar_tendsto_of_inverse_tendsto CB.metrics hcanonicalB
+    Convergence.pointedScalar_tendsto_of_inverse_tendsto CB.metrics hcanonicalB
       (fun n => gammaB n t) (hstayB t) (hconvB t)
   have hstayR (t : Ico 0 (Real.sqrt B * rho)) :
       ∀ᶠ n in atTop, gammaB n t ∈ mapsR.target n := by
@@ -237,16 +237,16 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardBoundedDistance.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardBoundedDistance.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_scalar_level_radius_escape_of_not_bounded
     {tau A B D : ℝ} (htau : 0 < tau) (hAB : A ≤ B) (hD : 0 ≤ D)
     (hnot : ¬ ∃ C : ℝ, ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : StandardBoundedDistance.E3,
+      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardBoundedDistance.E3,
         metricScalarAt (S.metric t) p ≤ A →
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D →
         metricScalarAt (S.metric t) y ≤ C) :
-    ∃ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (q y : ℕ → StandardBoundedDistance.E3) (rho : ℝ),
+    ∃ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (q y : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardBoundedDistance.E3) (rho : ℝ),
       0 < rho ∧
       (∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1) ∧
       (∀ i, metricScalarAt ((S i).metric (time i)) (q i) = B) ∧
@@ -257,7 +257,7 @@ theorem exists_standard_scalar_level_radius_escape_of_not_bounded
         atTop (𝓝 rho) ∧
       Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (y i)) atTop atTop := by
   classical
-  have hchoose (i : ℕ) : ∃ (S : PartialStandardSolution) (t : ℝ) (p y : StandardBoundedDistance.E3),
+  have hchoose (i : ℕ) : ∃ (S : PartialStandardSolution) (t : ℝ) (p y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardBoundedDistance.E3),
       t ∈ S.domain ∧ tau ≤ t ∧ t < 1 ∧ metricScalarAt (S.metric t) p ≤ A ∧
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D ∧
         (i : ℝ) < metricScalarAt (S.metric t) y := by
@@ -283,19 +283,19 @@ theorem exists_standard_scalar_level_radius_escape_of_not_bounded
     fun i => ⟨htime (ind i), hlate (ind i), htime1 (ind i)⟩,
     hq, hinner, hdisty, hblowy⟩
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤ D) :
     ∃ C : ℝ, ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → 3 / 4 ≤ t → t < 1 → ∀ p y : StandardBoundedDistance.E3,
+      t ∈ S.domain → 3 / 4 ≤ t → t < 1 → ∀ p y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardBoundedDistance.E3,
         metricScalarAt (S.metric t) p ≤ A →
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D →
         metricScalarAt (S.metric t) y ≤ C := by
@@ -336,7 +336,7 @@ theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤
     (fun _ => le_rfl) (fun _ => le_rfl) ?_ ?_ hconnected orientation hcomplete hsource
     (fun i => by
       change ParabolicallyKappaNoncollapsedBelowScale _ _
-        (modelNoncollapseFactor * standardModelKappa) _
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * standardModelKappa) _
       rw [modelNoncollapseFactor_mul_standardModelKappa]
       exact parabolicallyKappaNoncollapsedBelowScale_of_spatially (hnc i))
     hpinch hgood f L maps C.metrics hcanonical hL (Real.sqrt B * rho)
@@ -364,10 +364,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardTerminalBlowup.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardTerminalBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
-    terminalRegularRegion S.val.metric 0 1 = ⊥ := by
+    DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.val.metric 0 1 = ⊥ := by
   apply bot_unique
   intro p hp
   obtain ⟨U, hpU, a, ha, K, _hK, hbound⟩ := hp
@@ -397,7 +397,7 @@ theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
     have hrm := hbound p hpU (time n) ⟨hn.le, (htime n).2⟩
     have hsc := scalar_abs_le_rm (S.val.metric (time n)) p
     change |metricScalarAt (S.val.metric (time n)) p| ≤
-      (Module.finrank ℝ StandardTerminalBlowup.E3 : ℝ) ^ 2 * _ at hsc
+      (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardTerminalBlowup.E3 : ℝ) ^ 2 * _ at hsc
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hsc
     exact (le_abs_self _).trans (hsc.trans (mul_le_mul_of_nonneg_left hrm (by norm_num)))
   have hballs : ∀ r : ℝ, 0 < r → ∃ A : ℝ, ∀ᶠ n in atTop,
@@ -414,7 +414,7 @@ theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
   exact S.not_exists_complete_bounded_terminal_limit time p htime hlim ⟨P, hcanonical, A, hA⟩
 
 theorem exists_standard_scalar_lower_bound :
-    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (x : StandardTerminalBlowup.E3),
+    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.StandardTerminalBlowup.E3),
       ∀ t ∈ Ico (0 : ℝ) 1, c / (1 - t) ≤ metricScalarAt (S.val.metric t) x := by
   obtain ⟨c, hc, hb⟩ := exists_standard_scalar_lower_bound_at_nonregular_point
   refine ⟨c, hc, fun S x t ht => hb S.val S.one_le_lifetime x ?_ t ht⟩
@@ -428,21 +428,21 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.CurveEnergy
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardAction.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_unweighted_action_ge_log :
-    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3),
+    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (gamma : ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3),
       ∀ theta ∈ Ico (0 : ℝ) 1,
         ENNReal.ofReal (c * Real.log ((1 - theta)⁻¹)) ≤
           ∫⁻ t in Ioc (0 : ℝ) theta, ENNReal.ofReal
             (metricScalarAt (S.val.metric t) (gamma t) +
-              (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) := by
+              (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   obtain ⟨c, hc, hscalar⟩ := exists_standard_scalar_lower_bound
   refine ⟨c, hc, ?_⟩
   intro S gamma theta htheta
@@ -454,11 +454,11 @@ theorem standard_unweighted_action_ge_log :
     (le_add_of_nonneg_right (DifferentialGeometry.metric_inner_self_nonneg _ _ _))
 
 theorem exists_standard_full_duration_action_lower_bound (Lambda : ℝ) (hLambda : 0 < Lambda) :
-    ∃ theta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3),
+    ∃ theta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ ∀ (S : StandardSolution) (gamma : ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3),
       ENNReal.ofReal Lambda <
         ∫⁻ t in Ioc (0 : ℝ) theta, ENNReal.ofReal
           (metricScalarAt (S.val.metric t) (gamma t) +
-            (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) := by
+            (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   obtain ⟨c, hc, hbound⟩ := standard_unweighted_action_ge_log
   obtain ⟨theta, htheta, hlarge⟩ :=
     DifferentialGeometry.Analysis.exists_logarithmic_integral_lower_bound hc Lambda
@@ -466,17 +466,17 @@ theorem exists_standard_full_duration_action_lower_bound (Lambda : ℝ) (hLambda
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hLambda.le).mpr hlarge |>.trans_le
     (hbound S gamma theta ⟨htheta.1.le, htheta.2⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_standard_action_lower_bound_of_endpoint_separation
     {theta : ℝ} (htheta : theta ∈ Ioo (0 : ℝ) 1) (Lambda : ℝ) (hLambda : 0 < Lambda) :
-    ∃ r : ℝ, 0 < r ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
+    ∃ r : ℝ, 0 < r ∧ ∀ (S : StandardSolution) (gamma : ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3) (tau : ℝ),
       0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
-      ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) →
+      ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (gamma 0) (gamma tau) →
       ENNReal.ofReal Lambda <
         ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
           (metricScalarAt (S.val.metric t) (gamma t) +
-            (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) := by
+            (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   obtain ⟨hlife, K, hK, hcurv⟩ := uniformStandardLifetime_slab theta htheta.1.le
     (by rw [uniformStandardLifetime_eq_one]; exact ENNReal.ofReal_lt_one.mpr htheta.2)
   obtain ⟨C, hC, _, _, _, _, hmetric⟩ := standard_metric_bounds_on_shorter_windows theta K htheta.1.le hK
@@ -488,9 +488,9 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
   intro S gamma tau htau hle hgamma hsep
   obtain ⟨c, hc, hscalar⟩ := exists_standard_scalar_lower_bound
   have hlow := ofReal_mul_sq_div_le_lintegral_of_inner_le_of_endpoint_separation
-    Geometry.Neck.StandardCap.metric htau (inv_nonneg.mpr hCpos.le) hr.le hgamma
+    DifferentialGeometry.Geometry.Neck.metric htau (inv_nonneg.mpr hCpos.le) hr.le hgamma
     (fun t => metricScalarAt (S.val.metric t) (gamma t) +
-      (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) ?_ hsep
+      (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) ?_ hsep
   · rw [sub_zero] at hlow
     have hr2 : r ^ 2 = C * (Lambda + 1) := Real.sq_sqrt hrad.le
     have heq : C⁻¹ * r ^ 2 = Lambda + 1 := by rw [hr2]; field_simp
@@ -503,7 +503,7 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
   intro t ht
   have htTheta : t ∈ Icc 0 theta := ⟨ht.1.le, ht.2.trans hle⟩
   have hmet := ((hmetric S.val theta htheta.1.le le_rfl (hlife S) (hcurv S)).1
-    t htTheta).2 (gamma t) (mem_univ _) (lVelocity gamma t)
+    t htTheta).2 (gamma t) (mem_univ _) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)
   have hsc := hscalar S (gamma t) t ⟨ht.1.le, htTheta.2.trans_lt htheta.2⟩
   have hnonneg : 0 ≤ metricScalarAt (S.val.metric t) (gamma t) :=
     (div_nonneg hc.le (by linarith [htTheta.2, htheta.2])).trans hsc
@@ -512,14 +512,14 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
 theorem exists_standard_unweighted_action_lower_bound
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧
-      ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
+      ∀ (S : StandardSolution) (gamma : ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
         (tau = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau)) →
+          ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (gamma 0) (gamma tau)) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (S.val.metric t) (gamma t) +
-              (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) := by
+              (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   obtain ⟨theta, htheta, hlong⟩ := exists_standard_full_duration_action_lower_bound Lambda hLambda
   obtain ⟨r, hr, hfar⟩ := exists_standard_action_lower_bound_of_endpoint_separation htheta Lambda hLambda
   refine ⟨theta, r, htheta, hr, ?_⟩
@@ -531,15 +531,15 @@ theorem exists_standard_unweighted_action_lower_bound
 theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧
-      ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
+      ∀ (S : StandardSolution) (gamma : ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
-        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma 0) ≤ ENNReal.ofReal r →
+        riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (gamma 0) ≤ ENNReal.ofReal r →
         (tau = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma tau)) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (gamma tau)) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (S.val.metric t) (gamma t) +
-              (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) := by
+              (S.val.metric t).inner (gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   obtain ⟨theta, r, htheta, hr, hbound⟩ := exists_standard_unweighted_action_lower_bound Lambda hLambda
   refine ⟨theta, r, htheta, hr, ?_⟩
   intro S gamma tau htau hle hgamma hstart halt
@@ -553,11 +553,11 @@ theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
         rw [← ENNReal.ofReal_add hr.le hr.le]
         congr 1
         ring
-      _ ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma tau) := hfar
-      _ ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma 0) +
-          riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) :=
+      _ ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (gamma tau) := hfar
+      _ ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (gamma 0) +
+          riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (gamma 0) (gamma tau) :=
         riemannianEDistOf_triangle _ _ _ _
-      _ ≤ ENNReal.ofReal r + riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) :=
+      _ ≤ ENNReal.ofReal r + riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (gamma 0) (gamma tau) :=
         add_le_add hstart le_rfl
 
 end DifferentialGeometry.RicciFlow

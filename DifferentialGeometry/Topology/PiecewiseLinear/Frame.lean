@@ -24,7 +24,7 @@ theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [Topological
     (hTe : IsCombinatorialSolidTorus Te) (h₁T : S₁ ⊆ interior Te) (hT₂ : Te ⊆ interior S₂)
     (hshell : IsToroidalShell (closure (S₂ \ S₁)) (frontier S₁) (frontier S₂))
     (hspine : IsSpine S₁ Je) (hJe : Je ⊆ Te) :
-    CarriesFundamentalGroupOnto J T := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T := by
   exact (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
     hJT hJe Φ hΦ).mpr ⟨hJe, fun hsub b =>
       (spine_inclusion_fundamental_group_bijective S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2⟩
@@ -325,7 +325,7 @@ def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Fin
       Incident w.1 s.1) ∧
   (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
     interior (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
-  (∀ s : SimplexIndex 𝒦 3, CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
+  (∀ s : SimplexIndex 𝒦 3, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
     (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
   (∀ w : VertexIndex 𝒦 𝒦', cr w ∈ 𝒦.complex.faces) ∧
   (∀ w : VertexIndex 𝒦 𝒦',
@@ -527,9 +527,9 @@ def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M
       z ∈ connectedComponentIn (Bb e ∩ Cp (ends e).1) y₀) ∧
     ∃ y₀ ∈ Bb e \ Cp (ends e).1, ∀ z ∈ Bb e \ Cp (ends e).1, z ∉ Tn e →
       z ∈ connectedComponentIn (Bb e \ Cp (ends e).1) y₀) ∧
-  (∀ e, CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
-    CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
-    CarriesFundamentalGroupOnto (Ab₀ e) (Sn e)) ∧
+  (∀ e, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Sn e)) ∧
   (∀ w, ∀ x ∈ Cc w, Metric.ball (h x) (ε w) ⊆ interior (Q w)) ∧
   (∀ e, ∀ x ∈ Sn e, Metric.ball (h x) (ε (ends e).1 + ε (ends e).2) ⊆
     interior (Q (ends e).1) ∩ interior (Q (ends e).2)) ∧

@@ -20,11 +20,11 @@ universe u
 
 namespace ObservedHistory
 
-def HistoryStrongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.HistoryStrongNeck (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     Prop :=
   ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)),
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle)),
     H.time first ≤ t - 1 / 5 * (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -32,10 +32,10 @@ def HistoryStrongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s 
     (∀ τ ∈ Ico (H.time k) s,
       gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) ∧
     ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
       Nonempty (TruncatedNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) eps (1 / 5) z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) eps (1 / 5) z t)
 
 end ObservedHistory
 
@@ -46,8 +46,8 @@ variable (H : RetainedCoreHistory.{u})
 def StronglyCanonicalAt (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
     (t : ℝ) : Prop :=
-  ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
-    ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) → H.toHistory.HistoryStrongNeck k G ε₁ y t)
+  ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
+    ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → H.toHistory.HistoryStrongNeck k G ε₁ y t)
 
 def StronglyCanonicalBefore (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=

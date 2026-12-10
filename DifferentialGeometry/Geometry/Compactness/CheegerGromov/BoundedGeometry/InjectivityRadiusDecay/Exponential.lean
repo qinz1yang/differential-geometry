@@ -9,21 +9,20 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay
 
-open Bundle Set _root_.Manifold MeasureTheory Metric Filter
+
+open _root_.Bundle Set _root_.Manifold MeasureTheory _root_.Metric Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -48,10 +47,10 @@ theorem riemannianVolumeMeasure_ball_le_hyperbolic_of_ricciBoundedBelowOn
     (hEnorm : ∀ (y : M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     (x : M) {q R : ℝ} (hq : 0 ≤ q) (hR : 0 < R)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I x y < ENNReal.ofReal R}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2))) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I x y < ENNReal.ofReal R}
       ≤ ((MeasureTheory.volume : MeasureTheory.Measure
           (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere Set.univ)
@@ -68,10 +67,10 @@ theorem riemannianVolumeMeasure_ball_le_hyperbolic_of_ricciBoundedBelowOn
   have hc : @CompleteSpace M (EMetricSpace.ofRiemannianMetric I M).toUniformSpace := by
     rw [heq]
     infer_instance
-  have hproper := HopfRinow.properSpace_riemMetric (I := I) hc g hEnorm
+  have hproper := Comparison.HopfRinow.properSpace_riemMetric (I := I) hc g hEnorm
   have hcpt : @IsCompact M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
       (Metric.closedEBall x (ENNReal.ofReal R)) := by
-    let m : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    let m : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     have hm : m.toPseudoEMetricSpace = ‹PseudoEMetricSpace M› := by
       exact heq
     rw [← hm]
@@ -91,14 +90,14 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem bonnet_myers_ricciTensor_at_le
     (g : SmoothRiemannianMetric I M) {y : M} {Rm : ℝ} (v : TangentSpace I y)
-    (hRm : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    (hRm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
         (metricRm04At (I := I) (M := M) g y)) ≤ Rm) :
     -((Module.finrank ℝ E : ℝ) ^ 2 * Rm) * (g.inner y v v : ℝ) ≤
       ricciTensor (I := I) g y v v := by
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g y
-  let A : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g y
+  let A : ℝ := Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
     (metricRm04At (I := I) (M := M) g y))
   have hfinrank : Module.finrank ℝ (TangentSpace I y) = Module.finrank ℝ E := by
     have hy : y ∈ (trivializationAt E (TangentSpace I) y).baseSet := by
@@ -137,12 +136,12 @@ theorem bonnet_myers_ricciTensor_at_le
   simpa only [neg_mul] using (abs_le.mp habs).1
 
 theorem exists_exponential_injectivityRadius_lower_bound
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (base : BaseInjBound (I := I) X)
+    (base : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
     (A : ℝ) (hA : 0 < A)
     (K : ℝ) (hK : 0 ≤ K)
     (hrm : ∀ k : Nat,
@@ -153,7 +152,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
       letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
       ∀ y : (X.obj k).M,
         edist (X.obj k).basepoint y ≤ ENNReal.ofReal (2 * A + 3) →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj k).metric y 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X.obj k).metric y 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I)
             (M := (X.obj k).M) (X.obj k).metric y)) ≤ K)
     (hpull : ∀ k : Nat,
@@ -172,7 +171,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
         (X.obj k).riemBundle_cont (I := I)
       letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
       letI : IsRiemannianManifold I (X.obj k).M := ⟨fun _ _ => rfl⟩
       ∀ (x : (X.obj k).M)
         (hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
@@ -180,12 +179,12 @@ theorem exists_exponential_injectivityRadius_lower_bound
         (q R : ℝ), 0 ≤ q → 0 < R →
         (∀ z, z ∈ Metric.ball (0 : E) R → z ≠ 0 →
           ∀ t, t ∈ Set.Ioo (0 : ℝ) 1 →
-            ¬ IsConjVec (I := I) (X.obj k).metric hEnorm x
-              ((t • normalFrame (I := I) (X.obj k).metric x z : TangentSpace I x) : E)) →
-        ricciBoundedBelowOn (I := I) (X.obj k).metric
+            ¬ ConjugatePoint.IsConjVec (I := I) (X.obj k).metric hEnorm x
+              ((t • NormalCoordinates.normalFrame (I := I) (X.obj k).metric x z : TangentSpace I x) : E)) →
+        Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) (X.obj k).metric
           {y : (X.obj k).M | riemannianEDist I x y < ENNReal.ofReal R}
           (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) →
-        intrinsicPullVol (I := I) (X.obj k).metric hEnorm x R ≤
+        InjectivityRadius.intrinsicPullVol (I := I) (X.obj k).metric hEnorm x R ≤
           (MeasureTheory.volume : MeasureTheory.Measure E).toSphere Set.univ *
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R)) :
     ∃ a C : ℝ, 0 < a ∧ 0 ≤ C ∧
@@ -194,7 +193,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
         letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
         ∀ x : (X.obj k).M,
           edist (X.obj k).basepoint x ≤ ENNReal.ofReal A →
-            HasInjRadiusAt (I := I) (X.obj k) x
+            CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x
               (a * (min base.ρ 1) ^ Module.finrank ℝ E *
                 Real.exp (-C * (edist (X.obj k).basepoint x).toReal)) := by
   classical
@@ -247,7 +246,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
       div_le_div_of_nonneg_left Real.pi_pos.le hsqrtK' (by linarith only [hsqrtK'])
     linarith only [hs_pi, h2, h3]
   have h3m5s : 3 * (5 * s) / 4 ≤ 3 := by linarith only [h5s_le_three]
-  let dens : ℝ := Real.sqrt (((1 / 2 : ℝ) * modelCoeffMin (E := E) ^ 2) ^ n)
+  let dens : ℝ := Real.sqrt (((1 / 2 : ℝ) * Comparison.Volume.Intrinsic.modelCoeffMin (E := E) ^ 2) ^ n)
   let unitVol : ℝ := ((modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
   let lowerC : ℝ := dens * unitVol
   let shiftC : ℝ := 2 ^ n * Real.exp (q * (d : ℝ) * s)
@@ -261,7 +260,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
     dsimp only [dens]
     apply Real.sqrt_pos.mpr
     apply pow_pos
-    exact mul_pos (by norm_num) (sq_pos_of_pos (modelCoeffMin_pos (E := E)))
+    exact mul_pos (by norm_num) (sq_pos_of_pos (Comparison.Volume.Intrinsic.modelCoeffMin_pos (E := E)))
   have hunit : 0 < unitVol := by
     dsimp only [unitVol]
     exact ENNReal.toReal_pos
@@ -313,17 +312,17 @@ theorem exists_exponential_injectivityRadius_lower_bound
       (fun y : (X.obj k).M => TangentSpace I y) :=
     (X.obj k).riemBundle_cont (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   let : ConnectedSpace (X.obj k).M := hconn k
   let : IsRiemannianManifold I (X.obj k).M := ⟨fun _ _ => rfl⟩
   let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
     intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (X.obj k).metric y w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (X.obj k).metric y w
   have hRmBallOf : ∀ p : (X.obj k).M,
       edist (X.obj k).basepoint p ≤ ENNReal.ofReal A →
       ∀ y : (X.obj k).M, riemannianEDist I p y < ENNReal.ofReal 3 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj k).metric y 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X.obj k).metric y 4
           (metricRm04At (I := I) (M := (X.obj k).M) (X.obj k).metric y)) ≤ K' := by
     intro p hp y hy
     have hy' : edist p y < ENNReal.ofReal 3 := by
@@ -378,16 +377,16 @@ theorem exists_exponential_injectivityRadius_lower_bound
     intro z hz v
     exact hmetricOf (X.obj k).basepoint hbple z
       (_root_.Metric.ball_subset_ball hs_le_rCtrl hz) v
-  obtain ⟨baseChart⟩ := exists_intrinsic_ball_chart (I := I) (X.obj k).metric hEnorm
+  obtain ⟨baseChart⟩ := Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) (X.obj k).metric hEnorm
     (X.obj k).basepoint hlocalS hinjS
   let V0 : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
       {y : (X.obj k).M |
         riemannianEDist I (X.obj k).basepoint y < ENNReal.ofReal s}
   have hV0raw :
       ENNReal.ofReal dens * (modelHaar (E := E)) (Metric.ball (0 : E) s) ≤ V0 := by
-    simpa only [dens, V0, smallNormalBall] using
-      (intrinsicBall_vol_ge (I := I) (X.obj k).metric hEnorm (X.obj k).basepoint
+    simpa only [dens, V0, Comparison.Convexity.smallNormalBall] using
+      (Comparison.Volume.Intrinsic.intrinsicBall_vol_ge (I := I) (X.obj k).metric hEnorm (X.obj k).basepoint
         hs baseChart hmetricS)
   have hunitEq :
       (modelHaar (E := E)) (Metric.ball (0 : E) 1) = ENNReal.ofReal unitVol :=
@@ -405,7 +404,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
         ac_rfl
       _ = ENNReal.ofReal dens *
           (modelHaar (E := E)) (Metric.ball (0 : E) s) := by
-        rw [modelHaar_ball (E := E) hs]
+        rw [Comparison.Volume.Ball.modelHaar_ball (E := E) hs]
       _ ≤ V0 := hV0raw
   let D : ℝ := (edist (X.obj k).basepoint x).toReal
   have hD : 0 ≤ D := ENNReal.toReal_nonneg
@@ -417,15 +416,15 @@ theorem exists_exponential_injectivityRadius_lower_bound
     dsimp only [D]
     exact (ENNReal.ofReal_toReal hedistTop).symm
   let Vx : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
       {y : (X.obj k).M | riemannianEDist I x y < ENNReal.ofReal s}
   let VxR : ENNReal :=
-    riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.obj k).M) (X.obj k).metric
       {y : (X.obj k).M | riemannianEDist I x y < ENNReal.ofReal (D + s)}
   have hV0shift : V0 ≤ VxR :=
-    measure_mono (edistBall_shift (I := I) (a := (X.obj k).basepoint) (b := x)
+    measure_mono (Comparison.Volume.Segment.edistBall_shift (I := I) (a := (X.obj k).basepoint) (b := x)
       (t := D) (ρ := s) hdist.le hD hs.le)
-  have hRicAmb : ricciBoundedBelowOn (I := I) (X.obj k).metric
+  have hRicAmb : Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) (X.obj k).metric
       {y : (X.obj k).M |
         edist (X.obj k).basepoint y < ENNReal.ofReal (2 * A + 3)}
       (-(((n - 1 : ℕ) : ℝ) * q ^ 2)) := by
@@ -434,8 +433,8 @@ theorem exists_exponential_injectivityRadius_lower_bound
         rw [hn1]
         norm_num
       rw [hzero, neg_zero]
-      exact ricciBoundedBelowOn_of_global (I := I)
-        (ricci_dim1_bddBelow (by simpa only [n] using hn1) (X.obj k).metric)
+      exact Comparison.BonnetMyers.ricciBoundedBelowOn_of_global (I := I)
+        (Covering.ricci_dim1_bddBelow (by simpa only [n] using hn1) (X.obj k).metric)
     · have hn2 : 2 ≤ n := by omega
       intro y hy v
       have hric := bonnet_myers_ricciTensor_at_le (I := I) (X.obj k).metric v
@@ -464,11 +463,11 @@ theorem exists_exponential_injectivityRadius_lower_bound
           mul_le_mul_of_nonneg_right hkappa hinner
         _ ≤ ricciTensor (I := I) (X.obj k).metric y v v := hric
   have hRicMono : ∀ {r : ℝ}, 0 ≤ r → r ≤ A + 2 →
-      ricciBoundedBelowOn (I := I) (X.obj k).metric
+      Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) (X.obj k).metric
         {y : (X.obj k).M | riemannianEDist I x y < ENNReal.ofReal r}
         (-(((n - 1 : ℕ) : ℝ) * q ^ 2)) := by
     intro r hr0 hr
-    refine ricciBoundedBelowOn_mono ?_ hRicAmb
+    refine Comparison.BonnetMyers.ricciBoundedBelowOn_mono ?_ hRicAmb
     intro y hy
     simp only [Set.mem_ofPred_eq] at hy
     have hy' : edist x y < ENNReal.ofReal r := by
@@ -487,7 +486,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
   have hrel : VxR * ENNReal.ofReal (hyperbolicRadialVolume q d s) ≤
       ENNReal.ofReal (hyperbolicRadialVolume q d (D + s)) * Vx := by
     simpa only [VxR, Vx, d] using
-      (segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn (I := I)
+      (Comparison.Volume.segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn (I := I)
         (X.obj k).metric hEnorm x hq hs hsD
         (hRicMono (r := D + s) hDpos.le (by linarith only [hDleA, hs_le_one])))
   have hmodelShift : hyperbolicRadialVolume q d (D + s) ≤
@@ -540,7 +539,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
     calc
       hyperbolicRadialVolume q d s
           ≤ s ^ (d + 1) * Real.exp (q * (d : ℝ) * s) :=
-        hyperbolicRadialVolume_le d hq hs.le
+        Comparison.Volume.Segment.hyperbolicRadialVolume_le d hq hs.le
       _ = s ^ n * Real.exp (q * (d : ℝ) * s) := by rw [hdSucc]
       _ ≤ 2 ^ n * s ^ n * Real.exp (q * (d : ℝ) * (2 * s)) := by
         have h1 : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
@@ -582,11 +581,11 @@ theorem exists_exponential_injectivityRadius_lower_bound
         rw [hsphereBEq]
       _ ≤ ENNReal.ofReal sphereB * ENNReal.ofReal (upperC * s ^ n) :=
         mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hmodelOne) (by positivity)
-  let P : ENNReal := intrinsicPullVol (I := I) (X.obj k).metric hEnorm x (2 * s)
+  let P : ENNReal := InjectivityRadius.intrinsicPullVol (I := I) (X.obj k).metric hEnorm x (2 * s)
   have hno : ∀ z, z ∈ Metric.ball (0 : E) (2 * s) → z ≠ 0 →
       ∀ t, t ∈ Set.Ioo (0 : ℝ) 1 →
-        ¬ IsConjVec (I := I) (X.obj k).metric hEnorm x
-          ((t • normalFrame (I := I) (X.obj k).metric x z : TangentSpace I x) : E) := by
+        ¬ ConjugatePoint.IsConjVec (I := I) (X.obj k).metric hEnorm x
+          ((t • NormalCoordinates.normalFrame (I := I) (X.obj k).metric x z : TangentSpace I x) : E) := by
     intro z hz hz0 t ht
     have htz : t • z ∈ Metric.ball (0 : E) rCtrl := by
       rw [Metric.mem_ball, dist_zero_right] at hz ⊢
@@ -596,7 +595,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
         _ = ‖z‖ := one_mul _
         _ < 2 * s := hz
         _ ≤ rCtrl := htwo_s_le_rCtrl
-    have hraw := intrinsicFrame_not_conj (I := I) (X.obj k).metric hEnorm x (t • z)
+    have hraw := Intrinsic.Framed.intrinsicFrame_not_conj (I := I) (X.obj k).metric hEnorm x (t • z)
       (c := (1 / 2 : ℝ)) (by norm_num) (fun v => (hmetricOf x hx (t • z) htz v).1)
     simpa only [map_smul] using hraw
   have hPUpper : P ≤ ENNReal.ofReal sphereP * ENNReal.ofReal (upperC * s ^ n) := by
@@ -615,7 +614,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
         calc
           hyperbolicRadialVolume q d (2 * s) ≤
               (2 * s) ^ (d + 1) * Real.exp (q * (d : ℝ) * (2 * s)) :=
-            hyperbolicRadialVolume_le d hq (by linarith only [hs])
+            Comparison.Volume.Segment.hyperbolicRadialVolume_le d hq (by linarith only [hs])
           _ = 2 ^ n * s ^ n * Real.exp (q * (d : ℝ) * (2 * s)) := by
             rw [hdSucc, mul_pow]
           _ = upperC * s ^ n := by
@@ -636,18 +635,18 @@ theorem exists_exponential_injectivityRadius_lower_bound
     intro z
     exact hlocalOf x hx ⟨z.1, _root_.Metric.ball_subset_ball h5s_le_rCtrl z.2⟩
   have hRmFive : ∀ z : E, ‖z‖ < 3 * (5 * s) / 4 →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj k).metric
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X.obj k).metric
         (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z) 4
         (metricRm04At (I := I) (M := (X.obj k).M) (X.obj k).metric
           (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z))) ≤ K' := by
     intro z hz
-    exact intrinsicFrame_curvatureNorm_le_of_ball (I := I) (X.obj k).metric hEnorm x
+    exact InjectivityRadius.intrinsicFrame_curvatureNorm_le_of_ball (I := I) (X.obj k).metric hEnorm x
       (ρ := 3) (K := K') (hRmBallOf x hx) (by linarith only [hz, h3m5s])
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
-        intrinsicInjRadius (I := I) (X.obj k).metric hEnorm x := by
+        Comparison.InjectivityRadius.intrinsicInjRadius (I := I) (X.obj k).metric hEnorm x := by
     simpa only [Vx, P, two_mul] using
-      (intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) (K := K') (R := 5 * s)
+      (InjectivityRadius.intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) (K := K') (R := 5 * s)
         (r₀ := s) (s := s) (X.obj k).metric hEnorm x hK' h5s_pos h5s_pi hRmFive
         hlocalFive hs (by linarith only [hs]) (by linarith only [hs]))
   have hratio :
@@ -663,7 +662,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
     dsimp only [low, a]
     field_simp
   have hfinal : ENNReal.ofReal (a * Real.exp (-C * D)) ≤
-      intrinsicInjRadius (I := I) (X.obj k).metric hEnorm x := by
+      Comparison.InjectivityRadius.intrinsicInjRadius (I := I) (X.obj k).metric hEnorm x := by
     have h1 := hratio.trans hcgt
     rwa [hratioEq] at h1
   refine ⟨?_, ?_⟩
@@ -681,7 +680,7 @@ theorem exists_exponential_injectivityRadius_lower_bound
             (mul_le_mul_of_nonneg_left hpown ha.le) (Real.exp_pos _).le
         _ = a * Real.exp (-C * D) := by ring
     exact (ENNReal.ofReal_le_ofReal hle).trans (by
-      simpa only [D, PointedRiemannianManifold.intrinsicInjRadius] using hfinal)
+      simpa only [D, CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using hfinal)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay

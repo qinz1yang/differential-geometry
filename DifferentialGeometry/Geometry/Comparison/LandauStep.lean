@@ -15,9 +15,9 @@ open DifferentialGeometry.Analysis.Calculus
 set_option autoImplicit false
 
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.Geodesic
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison
@@ -29,7 +29,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_eval_parallel {s : ℕ} (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (γ : ℝ → M) (t : ℝ) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (V : Fin s → (r : ℝ) → TangentSpace I (γ r))
     (hV : ∀ a, DifferentiableAt ℝ (chartRepAt (I := I) γ (V a) t) t)
@@ -37,7 +37,7 @@ theorem hasDerivAt_eval_parallel {s : ℕ} (g : SmoothRiemannianMetric I M)
     HasDerivAt (fun r => A (γ r) (fun a => V a r))
       (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
         (γ t) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ)) (fun a => V a t))) t := by
-  have h := tensor_eval_deriv (I := I) g A γ V t hγ hV
+  have h := ParallelTransport.Derivative.tensor_eval_deriv (I := I) g A γ V t hγ hV
   have hz : ∀ a : Fin s, A (γ t) (Function.update (fun b => V b t) a
       (covDerivAlong (I := I) g γ (V a) t)) = 0 := by
     intro a
@@ -48,8 +48,8 @@ theorem hasDerivAt_eval_parallel {s : ℕ} (g : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
-    (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
+    (B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
     (hB : ∀ x, B x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
       (leviCivitaConnection (I := I) g) A x)
     (γ : ℝ → M) {ℓ α β : ℝ} (hℓ : 0 < ℓ)
@@ -72,11 +72,11 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
   have hmd : ∀ t ∈ Icc 0 ℓ, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t := fun t ht =>
     ((hγ t ht).mdifferentiableAt (by norm_num))
   have hWpar : ∀ t ∈ Icc 0 ℓ, covDerivAlong (I := I) g γ W t = 0 := fun t ht =>
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t (hγ t ht) (hgeo t ht)
+    ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t (hγ t ht) (hgeo t ht)
   have hX : ∀ a, ∀ t ∈ Icc 0 ℓ, DifferentiableAt ℝ (chartRepAt (I := I) γ (X a) t) t := by
     intro a t ht
     refine Fin.cases ?_ (fun b => ?_) a
-    · exact MFDerivAlongCurve.velocity_coord_diff (I := I) γ t (hγ t ht)
+    · exact ParallelTransport.Derivative.velocity_coord_diff (I := I) γ t (hγ t ht)
     · exact hV b t ht
   have hXpar : ∀ a, ∀ t ∈ Icc 0 ℓ, covDerivAlong (I := I) g γ (X a) t = 0 := by
     intro a t ht
@@ -105,7 +105,7 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
       (Icc 0 ℓ) t := by
     intro t ht
     rw [hfeq]
-    have h := tensor_eval_deriv (I := I) g B γ X t (hmd t ht) (fun a => hX a t ht)
+    have h := ParallelTransport.Derivative.tensor_eval_deriv (I := I) g B γ X t (hmd t ht) (fun a => hX a t ht)
     have hz : ∀ a : Fin (s + 1), B (γ t) (Function.update (fun b => X b t) a
         (covDerivAlong (I := I) g γ (X a) t)) = 0 := by
       intro a
@@ -122,14 +122,13 @@ end DifferentialGeometry.Geometry.Comparison
 end
 end
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Connection
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -152,9 +151,9 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem abs_eval_orthonormal_le (g : SmoothRiemannianMetric I M) (y : M) {s : ℕ}
     (P : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (hP : ∀ i j, g.inner y (P i) (P j) = if i = j then 1 else 0)
-    (A : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s y)
+    (A : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s y)
     (slots : Fin s → Fin (Module.finrank ℝ E)) :
-    |A (fun k => P (slots k))| ≤ Real.sqrt (normSq0S (I := I) g y s A) := by
+    |A (fun k => P (slots k))| ≤ Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y s A) := by
   classical
   have hli := DifferentialGeometry.Geometry.Comparison.linearIndependent_of_orthonormal g y P hP
   let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I y) :=
@@ -162,15 +161,15 @@ theorem abs_eval_orthonormal_le (g : SmoothRiemannianMetric I M) (y : M) {s : �
   have hb : ∀ i, b i = P i := fun i => by simp [b]
   have hON : ∀ i j, g.inner y (b i) (b j) = if i = j then 1 else 0 := fun i j => by
     rw [hb, hb]; exact hP i j
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g b hON
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g b hON
   have := DifferentialGeometry.Geometry.Curvature.abs_component0S_le_sqrt_normSq0S (I := I) g b hinv A slots
-  simpa [component0S, hb] using this
+  simpa [TensorField.Coordinates.component0S, hb] using this
 
 omit [SigmaCompactSpace M] in
 theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
-    (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (C : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 2))
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
+    (B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
+    (C : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 2))
     (hB : ∀ x, B x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
       (leviCivitaConnection (I := I) g) A x)
     (hC : ∀ x, C x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
@@ -187,19 +186,19 @@ theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRi
           (∀ i, covDerivAlong (I := I) g γ (P i) t = 0) ∧
           (∀ i j, g.inner (γ t) (P i t) (P j t) = if i = j then 1 else 0) ∧
           (mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ) = P a t))
-    (hα : ∀ y ∈ K', Real.sqrt (normSq0S (I := I) g y s (A y)) ≤ α)
-    (hβ : ∀ y ∈ K', Real.sqrt (normSq0S (I := I) g y (s + 2) (C y)) ≤ β) :
-    ∀ x ∈ K, normSq0S (I := I) g x (s + 1) (B x) ≤
+    (hα : ∀ y ∈ K', Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y s (A y)) ≤ α)
+    (hβ : ∀ y ∈ K', Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y (s + 2) (C y)) ≤ β) :
+    ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 1) (B x) ≤
       (Module.finrank ℝ E : ℝ) ^ (s + 1) * (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := by
   classical
   intro x hx
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g b hb
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x (s + 1) b hinv (B x)]
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g b hb
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x (s + 1) b hinv (B x)]
   have hentry : ∀ slots : Fin (s + 1) → Fin (Module.finrank ℝ E),
-      (component0S (I := I) b (B x) slots) ^ 2 ≤ (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := by
+      (TensorField.Coordinates.component0S (I := I) b (B x) slots) ^ 2 ≤ (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := by
     intro slots
-    have hM : |component0S (I := I) b (B x) slots| ≤ 4 * (Real.sqrt (α * β) + α / ℓ) := by
+    have hM : |TensorField.Coordinates.component0S (I := I) b (B x) slots| ≤ 4 * (Real.sqrt (α * β) + α / ℓ) := by
       obtain ⟨γ, hγ0, P, hP0, hPd⟩ := hgeo x hx (fun i => b i) (fun i j => hb i j) (slots 0)
       subst hγ0
       have hmem : (0 : ℝ) ∈ Icc 0 ℓ := ⟨le_rfl, hℓ.le⟩
@@ -207,11 +206,11 @@ theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRi
       let V : Fin s → (r : ℝ) → TangentSpace I (γ r) := fun k => P (slots k.succ)
       have hW : ∀ t ∈ Icc 0 ℓ, (mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ) = P a t := fun t ht =>
         (hPd t ht).2.2.2.2.2.2
-      have hcomp : component0S (I := I) b (B (γ 0)) slots =
+      have hcomp : TensorField.Coordinates.component0S (I := I) b (B (γ 0)) slots =
           totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
             (γ 0) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ 0) (1 : ℝ)) (fun k => V k 0)) := by
         rw [← hB]
-        unfold component0S
+        unfold TensorField.Coordinates.component0S
         congr 1
         funext k
         refine Fin.cases ?_ (fun j => ?_) k
@@ -236,7 +235,7 @@ theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRi
         rw [hW t ht, ← hC, hslots]
         exact (abs_eval_orthonormal_le g (γ t) (fun i => P i t) (hPd t ht).2.2.2.2.2.1
           (C (γ t)) _).trans (hβ (γ t) (hPd t ht).1)
-    calc _ = |component0S (I := I) b (B x) slots| ^ 2 := (sq_abs _).symm
+    calc _ = |TensorField.Coordinates.component0S (I := I) b (B x) slots| ^ 2 := (sq_abs _).symm
       _ ≤ _ := pow_le_pow_left₀ (abs_nonneg _) hM 2
   calc _ ≤ ∑ _slots : Fin (s + 1) → Fin (Module.finrank ℝ E),
         (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := Finset.sum_le_sum (fun slots _ => hentry slots)

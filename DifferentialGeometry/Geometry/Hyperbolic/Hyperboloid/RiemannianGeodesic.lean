@@ -86,24 +86,24 @@ theorem geodesicLine_unit_speed (x : Hyperboloid E) (v : ℝ × E)
 
 theorem isGeodesic_geodesicLine [FiniteDimensional ℝ E] (x : Hyperboloid E) (v : ℝ × E)
     (hv : lorentzForm E v v = 1) (ho : lorentzForm E (x.time, x.space) v = 0) :
-    Geometry.Riemannian.Geodesic.IsGeodesic (I := 𝓘(ℝ, E))
+    DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := 𝓘(ℝ, E))
       riemannianMetric (geodesicLine x v hv ho) := by
   intro t
   let c := geodesicLine x v hv ho
   let u : ℝ → E := fun s => Real.sinh s • x.space + Real.cosh s • v.2
-  have hchart : Geometry.Riemannian.Geodesic.chartLocalCurve (I := 𝓘(ℝ, E)) c t =
+  have hchart : DifferentialGeometry.Geometry.Geodesic.Equation.chartLocalCurve (I := 𝓘(ℝ, E)) c t =
       fun s => Real.cosh s • x.space + Real.sinh s • v.2 := by
     funext s
-    rw [Geometry.Riemannian.Geodesic.chartLocalCurve_def, extChartAt_coe,
+    rw [DifferentialGeometry.Geometry.Geodesic.Equation.chartLocalCurve_def, extChartAt_coe,
       chartAt_eq_spaceHomeomorph]
     rfl
   have hd (s : ℝ) : HasDerivAt
-      (Geometry.Riemannian.Geodesic.chartLocalCurve (I := 𝓘(ℝ, E)) c t) (u s) s := by
+      (DifferentialGeometry.Geometry.Geodesic.Equation.chartLocalCurve (I := 𝓘(ℝ, E)) c t) (u s) s := by
     rw [hchart]
     exact ((Real.hasDerivAt_cosh s).smul_const x.space).add
       ((Real.hasDerivAt_sinh s).smul_const v.2)
   have hderiv : deriv
-      (Geometry.Riemannian.Geodesic.chartLocalCurve (I := 𝓘(ℝ, E)) c t) = u :=
+      (DifferentialGeometry.Geometry.Geodesic.Equation.chartLocalCurve (I := 𝓘(ℝ, E)) c t) = u :=
     funext fun s => (hd s).deriv
   refine ⟨(contMDiff_geodesicLine (n := ∞) x v hv ho).continuous.continuousAt,
     u t, (c t).space, hd t, Filter.Eventually.of_forall (fun s => ?_), ?_, ?_⟩

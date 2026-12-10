@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -20,20 +20,20 @@ theorem metric_cp_convergence_on_vanishing_intervals_of_finite_ricci_bounds
     (U : Set M) (hU : IsOpen U) (R : SmoothRiemannianMetric I M)
     (N : ℕ) {Λ K : ℝ} (hΛ : 1 ≤ Λ) (hK : 0 ≤ K)
     (A : ℕ → ℝ) (hA : ∀ q, 1 ≤ q → q ≤ N → 0 ≤ A q)
-    (D : ℕ → RealTimeInterval) (age : ℕ → ℝ) (hage : ∀ n, 0 ≤ age n)
+    (D : ℕ → Analysis.TimeInterval.RealTimeInterval) (age : ℕ → ℝ) (hage : ∀ n, 0 ≤ age n)
     (hlim : Tendsto age atTop (𝓝 0))
     (hcarrier : ∀ n, Icc 0 (age n) ⊆ (D n).carrier)
     (hregular : ∀ n, Ioo 0 (age n) ⊆ (D n).regular)
-    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
     (hgram : ∀ n (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S n).metric p.1) x₀ p.2 i j)
         (Icc 0 (age n) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hequiv : ∀ n, MetricUniformEquivalentOn U R ((S n).metric 0) Λ)
+    (hequiv : ∀ n, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn U R ((S n).metric 0) Λ)
     (hjets : ∀ n q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-      metricCovDerivNorm q ((S n).metric 0) R x ≤ A q)
-    (hRic : ∀ n, MovingShiBoundOn U 0 (age n) (fun _ t => (S n).metric t) N K)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q ((S n).metric 0) R x ≤ A q)
+    (hRic : ∀ n, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U 0 (age n) (fun _ t => (S n).metric t) N K)
     {V : Set M} (hV : IsCompact V) (hVU : V ⊆ U)
     (hinit : MetricCPConvergenceOn V N (fun n => (S n).metric 0) R R) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc 0 (age n),
@@ -56,31 +56,31 @@ theorem metric_cp_convergence_on_vanishing_intervals_of_finite_ricci_bounds
     metricDerivNormSupOn V N ((S n).metric 0) R R
   have hsmall : bound < epsilon := by dsimp only [bound]; linarith
   have hle : metricDerivNormSupOn V N ((S n).metric t) R R ≤ max 0 bound := by
-    apply metricDerivNormSupOn_le_of_forall V N _ _ _ _ (le_max_left _ _) ?_
+    apply DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall V N _ _ _ _ (le_max_left _ _) ?_
     intro q hq x hx
-    exact ((metricDerivNorm_triangle q ((S n).metric t) ((S n).metric 0)
-      R R x).trans (add_le_add (derivNorm_le_sup hV hq _ _ _ hx)
-        (derivNorm_le_sup hV hq _ _ _ hx))).trans (le_max_right _ _)
+    exact ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle q ((S n).metric t) ((S n).metric 0)
+      R R x).trans (add_le_add (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hV hq _ _ _ hx)
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hV hq _ _ _ hx))).trans (le_max_right _ _)
   exact hle.trans_lt (max_lt hepsilon hsmall)
 
 theorem metric_cp_convergence_on_at_vanishing_time_of_finite_ricci_bounds
     (U : Set M) (hU : IsOpen U) (R : SmoothRiemannianMetric I M)
     (N : ℕ) {Λ K : ℝ} (hΛ : 1 ≤ Λ) (hK : 0 ≤ K)
     (A : ℕ → ℝ) (hA : ∀ q, 1 ≤ q → q ≤ N → 0 ≤ A q)
-    (D : ℕ → RealTimeInterval) (age : ℕ → ℝ) (hage : ∀ n, 0 ≤ age n)
+    (D : ℕ → Analysis.TimeInterval.RealTimeInterval) (age : ℕ → ℝ) (hage : ∀ n, 0 ≤ age n)
     (hlim : Tendsto age atTop (𝓝 0))
     (hcarrier : ∀ n, Icc 0 (age n) ⊆ (D n).carrier)
     (hregular : ∀ n, Ioo 0 (age n) ⊆ (D n).regular)
-    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
     (hgram : ∀ n (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S n).metric p.1) x₀ p.2 i j)
         (Icc 0 (age n) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hequiv : ∀ n, MetricUniformEquivalentOn U R ((S n).metric 0) Λ)
+    (hequiv : ∀ n, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn U R ((S n).metric 0) Λ)
     (hjets : ∀ n q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-      metricCovDerivNorm q ((S n).metric 0) R x ≤ A q)
-    (hRic : ∀ n, MovingShiBoundOn U 0 (age n) (fun _ t => (S n).metric t) N K)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q ((S n).metric 0) R x ≤ A q)
+    (hRic : ∀ n, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U 0 (age n) (fun _ t => (S n).metric t) N K)
     {V : Set M} (hV : IsCompact V) (hVU : V ⊆ U)
     (hinit : MetricCPConvergenceOn V N (fun n => (S n).metric 0) R R) :
     MetricCPConvergenceOn V N (fun n => (S n).metric (age n)) R R := by

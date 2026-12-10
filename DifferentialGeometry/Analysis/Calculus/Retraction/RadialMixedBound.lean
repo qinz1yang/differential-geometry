@@ -14,12 +14,11 @@ public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus
 noncomputable section
 
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.Calculus.Retraction
 
 section Normed
 
@@ -205,7 +204,7 @@ theorem radial_mixed_one
 
 end Hilbert
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.Calculus.Retraction
 
 end
 

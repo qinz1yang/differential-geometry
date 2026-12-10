@@ -8,24 +8,23 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.T
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -49,31 +48,31 @@ theorem chartRSTwistInv_sq_norm_le_const_mul_tensorInnerPointwise_on_compact
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ {b : M}, b ∈ K_M →
         ∀ X : TensorRSModel r s ℝ E,
-          ‖chartRSTwistInv (I := I) (M := M) α b r s X‖ ^ 2 ≤
+          ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s X‖ ^ 2 ≤
             K * tensorInnerPointwise (I := I) (M := M) g r s b X X := by
   classical
   obtain ⟨K, hK_nn, h_chart⟩ :=
-    chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
+    NormEstimates.chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
       (I := I) (M := M) (E := E) g r s α hK_M_compact hK_M_sub_baseSet
   refine ⟨K, hK_nn, ?_⟩
   intro b hb X
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     hK_M_sub_baseSet hb
   set T : TensorRSModel r s ℝ E :=
-    chartRSTwistInv (I := I) (M := M) α b r s X with hT_def
+    ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s X with hT_def
   have h_T : ‖T‖ ^ 2 ≤ K *
-      chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T :=
+      ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T :=
     h_chart b hb T
   have h_bridge :
-      chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T =
+      ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T =
         tensorInnerPointwise (I := I) (M := M) g r s b
-          (chartRSTwist (I := I) (M := M) α b r s T)
-          (chartRSTwist (I := I) (M := M) α b r s T) :=
-    chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+          (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
+          (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T) :=
+    ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
       (I := I) (M := M) g r s α hb_base T T
-  have h_round : chartRSTwist (I := I) (M := M) α b r s T = X := by
+  have h_round : ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T = X := by
     rw [hT_def]
-    exact chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb_base r s X
+    exact ChartTensor.InnerBounds.chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb_base r s X
   rw [h_bridge, h_round] at h_T
   exact h_T
 
@@ -87,54 +86,54 @@ theorem exists_sum_chartRSTwistInv_cov_sq_norm_le_const_mul_tensorCovDerivPointw
       ∀ (S : SmoothCcTensor g r s) {b : M},
         b ∈ K_M →
         ∑ i : Fin (Module.finrank ℝ E),
-            ‖chartRSTwistInv (I := I) (M := M) α b r s
+            ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                 (TensorRSSpace.toModel
-                  (tensorCovDerivAt (I := I) (M := M) g r s S b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 ≤
-          C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 ≤
+          C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
   classical
   obtain ⟨K, hK_nn, h_per⟩ :=
     chartRSTwistInv_sq_norm_le_const_mul_tensorInnerPointwise_on_compact
       (I := I) (M := M) g r s α hK_M_compact hK_M_sub_baseSet
   obtain ⟨C', hC'_nn, h_diag⟩ :=
-    exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_compact
+    ChartTensor.InnerBounds.exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_compact
       (I := I) (M := M) g r s α hK_M_compact hK_M_sub_baseSet
   refine ⟨K * C', mul_nonneg hK_nn hC'_nn, ?_⟩
   intro S b hb
   set cov : Fin (Module.finrank ℝ E) → TensorRSModel r s ℝ E := fun i =>
     TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s S b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) with hcov_def
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)) with hcov_def
   set D : ℝ :=
     ∑ i : Fin (Module.finrank ℝ E),
       tensorInnerPointwise (I := I) (M := M) g r s b (cov i) (cov i) with hD_def
-  have h_D_le : D ≤ C' * tensorCovDerivPointwiseInner
+  have h_D_le : D ≤ C' * Variational.tensorCovDerivPointwiseInner
       (I := I) (M := M) g r s S S b := by
     rw [hD_def]
     exact h_diag S hb
   have h_sum_le_KD :
       ∑ i : Fin (Module.finrank ℝ E),
-          ‖chartRSTwistInv (I := I) (M := M) α b r s (cov i)‖ ^ 2 ≤
+          ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s (cov i)‖ ^ 2 ≤
         K * D := by
     rw [hD_def, Finset.mul_sum]
     refine Finset.sum_le_sum ?_
     intro i _
     exact h_per hb (cov i)
   have h_KD_le : K * D ≤
-      K * (C' * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b) :=
+      K * (C' * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b) :=
     mul_le_mul_of_nonneg_left h_D_le hK_nn
   have h_assoc :
-      K * (C' * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b) =
+      K * (C' * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b) =
         (K * C') *
-          tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
+          Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
     ring
   calc ∑ i : Fin (Module.finrank ℝ E),
-        ‖chartRSTwistInv (I := I) (M := M) α b r s (cov i)‖ ^ 2
+        ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s (cov i)‖ ^ 2
       ≤ K * D := h_sum_le_KD
-    _ ≤ K * (C' * tensorCovDerivPointwiseInner
+    _ ≤ K * (C' * Variational.tensorCovDerivPointwiseInner
               (I := I) (M := M) g r s S S b) := h_KD_le
     _ = (K * C') *
-          tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := h_assoc
+          Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := h_assoc
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -144,12 +143,12 @@ theorem chartRSTwistInv_sq_norm_le_const_mul_tensorInnerPointwise_on_pouTsupport
       ∀ {b : M}, b ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) →
         ∀ X : TensorRSModel r s ℝ E,
-          ‖chartRSTwistInv (I := I) (M := M) α b r s X‖ ^ 2 ≤
+          ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s X‖ ^ 2 ≤
             K * tensorInnerPointwise (I := I) (M := M) g r s b X X :=
   chartRSTwistInv_sq_norm_le_const_mul_tensorInnerPointwise_on_compact
     (I := I) (M := M) g r s α
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_subset_baseSet (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem
@@ -160,44 +159,43 @@ theorem
         b ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) →
         ∑ i : Fin (Module.finrank ℝ E),
-            ‖chartRSTwistInv (I := I) (M := M) α b r s
+            ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s
                 (TensorRSSpace.toModel
-                  (tensorCovDerivAt (I := I) (M := M) g r s S b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 ≤
-          C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b :=
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))‖ ^ 2 ≤
+          C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b :=
   exists_sum_chartRSTwistInv_cov_sq_norm_le_const_mul_tensorCovDerivPointwiseInner_on_compact
     (I := I) (M := M) g r s α
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_subset_baseSet (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 end
 
 section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -244,13 +242,13 @@ theorem norm_sq_triv_christoffel_correction_le_const_mul_tensorInnerPointwise_on
   refine ⟨K, hK_nn, ?_⟩
   intro T X b hb
   rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M) r s α
-    (tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α hb)]
+    (UniformChartBounds.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α hb)]
   exact hK_le hb _
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 end
 

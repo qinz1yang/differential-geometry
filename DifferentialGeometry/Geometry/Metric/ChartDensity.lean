@@ -14,8 +14,7 @@ open scoped Manifold ContDiff Matrix.Norms.Elementwise Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 section
 
@@ -25,12 +24,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem continuousOn_chartDensity_of_continuousOn_chartGram
-    {D' : RealTimeInterval} (G : MetricConnectionFamilyOn (I := I) (M := M) D')
-    (x : M) {S : Set (ℝ × E)} (hG : ContinuousOn (chartGramOp G x) S) :
+    {D' : Analysis.TimeInterval.RealTimeInterval} (G : Family.MetricConnectionFamilyOn (I := I) (M := M) D')
+    (x : M) {S : Set (ℝ × E)} (hG : ContinuousOn (Operator.Family.Gram.chartGramOp G x) S) :
     ContinuousOn (fun z : ℝ × E =>
       chartDensity (G.metric z.1) x ((extChartAt I x).symm z.2)) S := by
   classical
-  let e := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let e := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let density : (E →L[ℝ] E) → ℝ := fun A =>
     Real.sqrt (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
       inner ℝ (A (e i)) (e j)).det
@@ -47,15 +46,15 @@ end
 section
 
 open _root_.Bundle Manifold MeasureTheory Set Filter DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped Manifold ContDiff ENNReal
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -71,7 +70,7 @@ theorem normalizedChart_compact_volume_lower [T2Space M] [CompactSpace M]
         (metricChartEuclideanEquiv g p).symm v))) :
     ENNReal.ofReal a * (volume : Measure
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) S ≤
-        riemannianVolumeMeasure (I := I) (M := M) g
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
           ((fun v => (extChartAt I p).symm (extChartAt I p p +
             (metricChartEuclideanEquiv g p).symm v)) '' S) := by
   let A := metricChartEuclideanEquiv g p
@@ -142,7 +141,7 @@ theorem exists_chart_control (g : SmoothRiemannianMetric I M) (p : M)
   have hdp : 0 < chartDensity g p p :=
     chartDensity_pos g p (mem_baseSet_trivializationAt E (TangentSpace I) p)
   have hdc : ContinuousAt (chartDensity g p) p :=
-    (chartDensity_continuousOn g p).continuousAt
+    (Analysis.Integration.Measure.Riemannian.chartDensity_continuousOn g p).continuousAt
       (show (trivializationAt E (TangentSpace I) p).baseSet ∈ 𝓝 p from
         chart_source_mem_nhds H p)
   have hdnear : ∀ᶠ x in 𝓝 p, a * chartDensity g p p < chartDensity g p x :=

@@ -16,17 +16,18 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem isOpen_traceTube (H : ObservedHistory.{u}) (first j : Fin (H.eventCount + 1))
     {U : Set (H.stage first).Carrier} (hU : IsOpen U) :
     IsOpen {x : (H.stage j).Carrier |
-      ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} := by
+      ∃ (hf : first ≤ j) (A : Surgery.Topology.BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} := by
   by_cases hf : first ≤ j
   · have hset : {x : (H.stage j).Carrier |
-        ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} =
+        ∃ (hf : first ≤ j) (A : Surgery.Topology.BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} =
         Subtype.val '' ((H.backwardSurvivorMap first j hf first le_rfl hf) ⁻¹' U) := by
       ext x
       constructor
@@ -42,7 +43,7 @@ theorem isOpen_traceTube (H : ObservedHistory.{u}) (first j : Fin (H.eventCount 
       (hU.preimage
         (H.backwardSurvivorMap_isSmoothEmbedding first j hf first le_rfl hf).contMDiff.continuous)
   · have hset : {x : (H.stage j).Carrier |
-        ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} =
+        ∃ (hf : first ≤ j) (A : Surgery.Topology.BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} =
         ∅ := by
       ext x
       exact ⟨fun ⟨hf', _⟩ => (hf hf').elim, fun h => h.elim⟩
@@ -52,20 +53,20 @@ theorem isOpen_traceTube (H : ObservedHistory.{u}) (first j : Fin (H.eventCount 
 theorem tube_of_tracewise (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     {U : Set (H.stage first).Carrier} (hU : IsOpen U) :
     let W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier := fun j =>
-      {x | ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U}
+      {x | ∃ (hf : first ≤ j) (A : Surgery.Topology.BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U}
     (∀ j, IsOpen (W j)) ∧
     (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
-      ∀ (x : (H.stage j).Carrier) (A : BackwardPointTrace H first j hf x),
+      ∀ (x : (H.stage j).Carrier) (A : Surgery.Topology.BackwardPointTrace H first j hf x),
         A.point first le_rfl hf ∈ U → x ∈ W j) ∧
     (∀ (j : Fin (H.eventCount + 1)) (x : (H.stage j).Carrier), x ∈ W j →
-      ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U) :=
+      ∃ (hf : first ≤ j) (A : Surgery.Topology.BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U) :=
   ⟨fun j => isOpen_traceTube H first j hU,
     fun _ hf _ _ A hA => ⟨hf, A, hA⟩, fun _ _ hx => hx⟩
 
 theorem dt_on_traceTube_of_tracewise (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) {U : Set (H.stage first).Carrier} {q₀ : ℝ} {C : ℝ≥0}
     (hDt : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, j.succ ≤ last →
-      ∀ (x : (H.stage j.castSucc).Carrier) (A : BackwardPointTrace H first j.castSucc hf x),
+      ∀ (x : (H.stage j.castSucc).Carrier) (A : Surgery.Topology.BackwardPointTrace H first j.castSucc hf x),
         A.point first le_rfl hf ∈ U →
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
         q₀ < (H.event j).incoming.flow.scalar t x →
@@ -74,7 +75,7 @@ theorem dt_on_traceTube_of_tracewise (H : ObservedHistory.{u})
     ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier,
         x ∈ {x : (H.stage j.castSucc).Carrier | ∃ (hf : first ≤ j.castSucc)
-          (A : BackwardPointTrace H first j.castSucc hf x), A.point first le_rfl hf ∈ U} →
+          (A : Surgery.Topology.BackwardPointTrace H first j.castSucc hf x), A.point first le_rfl hf ∈ U} →
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
         q₀ < (H.event j).incoming.flow.scalar t x →
         |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
@@ -83,7 +84,7 @@ theorem dt_on_traceTube_of_tracewise (H : ObservedHistory.{u})
   obtain ⟨hf, A, hA⟩ := hx
   exact hDt j hf hl x A hA
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -95,8 +96,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -104,7 +104,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem reg_restrict {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
+theorem reg_restrict {N : EventData.ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
     (hab : a ≤ b) (hbu : b ≤ u) {hau : a ≤ u} {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
     {r : ℝ} (h : Reg N hau X r) :
@@ -114,7 +114,7 @@ theorem reg_restrict {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
     ⟨K, fun v hbv hvu q hq => hK v (hab.trans hbv) hvu q hq⟩,
     fun i hf hl => hev i ((N.activeStage_mono hab).trans hf) hl⟩
 
-theorem reg_concat {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
+theorem reg_concat {N : EventData.ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
     (haa : ae ≤ a) (hau : a ≤ u) {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
     {Z : BackwardPointTrace N (N.activeStage ae) (N.activeStage a) (N.activeStage_mono haa)
@@ -144,7 +144,7 @@ theorem reg_concat {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
       exact hevX i hai hl
 
 theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
-    (hKLvol : ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
+    (hKLvol : ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
@@ -155,11 +155,11 @@ theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
             (Phi (metricScalarAt (H.stageMetric (H.activeStage v) v) x))) →
         0 < r0 → 0 < τ → τ ≤ τ' → (a : ℝ) = top - τ * r0 ^ 2 →
         Reg H hat X r0 →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4)) :
-    ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
+    ∀ (H : EventData.ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ v : Icc (0 : ℝ) H.horizon, v ≤ u → ∀ x,
         curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
@@ -169,15 +169,15 @@ theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
     ∀ (x : (H.stageAt u).Carrier) (r c : ℝ), 0 < r → 0 < c → r ^ 2 < u →
       (∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) x r,
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage u) u) q (-(r ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage u) u) x r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) x r →
       ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-        ballVolume (H.stageMetric (H.activeStage u) u) x (r / 4) →
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) x (r / 4) →
       (∀ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
           (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
           (0 < (a : ℝ) ∧ (a : ℝ) ∉ E) → (u : ℝ) - r ^ 2 ≤ a →
           Reg H hau X r →
           ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-            ballVolume (H.stageMetric (H.activeStage a) a)
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
               (X.point (H.activeStage a) le_rfl (H.activeStage_mono hau)) (r / 4) →
           ∃ (ae : Icc (0 : ℝ) H.horizon) (haa : ae ≤ a)
             (Z : BackwardPointTrace H (H.activeStage ae) (H.activeStage a)
@@ -214,7 +214,7 @@ theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
         (0 < (as : ℝ) ∧ (as : ℝ) ∉ E) ∧ (u : ℝ) - r ^ 2 ≤ as ∧
         (as : ℝ) ≤ u - (d - c / 2) * r ^ 2 ∧
         ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage as) as)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage as) as)
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
@@ -224,7 +224,7 @@ theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
         have hx : X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl = x := X.endpoint_eq
         refine ⟨a, le_rfl, hau, ⟨by linarith [hru], hu⟩, by linarith, by nlinarith, ?_⟩
         change ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4

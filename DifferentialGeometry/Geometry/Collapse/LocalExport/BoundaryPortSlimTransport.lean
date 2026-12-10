@@ -16,20 +16,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -62,14 +60,14 @@ theorem blockProjection_eq_blockRestrict_stageTags_two (x : W.pieceInterior ⊤)
     letI := S.family.instMetricC
     Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
       (slimOrZeroTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
-      (blockRestrict (S.stageTags 2) (S.interiorMapOn x) :
-        BlockSpace (fun _ : S.IntTag => ℝ²)) := by
+      (DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold Collapse.projectedGlobalMap
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
   exact DifferentialGeometry.Analysis.blockRestrict_congr _ _ (S.stageTags_two_eq_slimOrZeroTags) _
 
 def slimModelOf (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
-    ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
+    ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
@@ -110,10 +108,10 @@ theorem slimModelOf_own (u : ℝ) :
   simp [slimModelBlock]
 
 theorem slimModelOf_blockRestrict (u : ℝ) :
-    blockRestrict (S.stageTags 2) (S.slimModelOf a sgn c zsgn zc u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.slimModelOf a sgn c zsgn zc u) =
       S.slimModelOf a sgn c zsgn zc u := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · rcases t with j | j | j | k | bb
@@ -183,11 +181,11 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
             (letI := inducedMetricSpace S.completion.metric
              dist x i.1 < 1000000 * Δ * S.rho i.1) →
             |S.slimEta i.1 x| ≤ 8 * (100000 * Δ) →
-            ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+            ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
               S.slimModelOf i sgn c zsgn zc (S.slimEta i.1 x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-                  (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+                  (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
                 fderiv ℝ (S.slimModelOf i sgn c zsgn zc) (S.slimEta i.1 x)
                   (mvfderiv 𝓘(ℝ, E3) (S.slimEta i.1) x w)‖ ≤
                 eg * Real.sqrt ((S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
@@ -224,7 +222,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have h5 := hrest x hx' hη'
   have hfun : Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) =
-      (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) := by
+      (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) := by
     funext y
     exact S.blockProjection_eq_blockRestrict_stageTags_two y
   have heta : (P.slim.centre i.1 hi).coord = S.slimEta i.1 :=
@@ -235,7 +233,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   refine ⟨?_, ?_⟩
   · have hvalA : (S.rho i.1)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
         (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x =
-        (S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
+        (S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
       rw [hfun]
     have hvalB : fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc
         ((P.slim.centre i.1 hi).coord x) =
@@ -247,7 +245,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
           (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w =
         (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w :=
+          (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w :=
       congrArg (fun F => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) F x w) hfun
     have hGH : (fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc,
         (P.slim.centre i.1 hi).coord) =
@@ -259,7 +257,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         (mvfderiv 𝓘(ℝ, E3) ((P.slim.centre i.1 hi).coord) x w) =
         fderiv ℝ (S.slimModelOf i sgn c zsgn zc) (S.slimEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.slimEta i.1) x w) :=
-      congrArg (fun p : (ℝ → BlockSpace (fun _ : S.IntTag => ℝ²)) ×
+      congrArg (fun p : (ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ×
           (W.pieceInterior ⊤ → ℝ) =>
         fderiv ℝ p.1 (p.2 x) (mvfderiv 𝓘(ℝ, E3) p.2 x w)) hGH
     exact (congrArg

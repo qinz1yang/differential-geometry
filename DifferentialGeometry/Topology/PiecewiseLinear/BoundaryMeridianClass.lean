@@ -115,7 +115,7 @@ theorem IsPLHomeomorphInto.exists_meridian_class_of_marked_boundary_product
     {f : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
     (hf : IsPLHomeomorphOn f (J ×ˢ Q) (frontier C)) (x : J) (y : Q)
     {S : Set M} (hS : IsTopologicalSolidTorus S) (hCS : u '' C ⊆ S)
-    (hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {(y : EuclideanSpace ℝ (Fin 3))})) S) :
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {(y : EuclideanSpace ℝ (Fin 3))})) S) :
     ∃ F : C(J × Q, u '' C), (∀ z, (F z : M) = u (f (z.1, z.2))) ∧
       ∃ (l : FundamentalGroup J x) (m : FundamentalGroup Q y) (k : ℤ),
         (∀ a : FundamentalGroup J x, ∃ n : ℤ, l ^ n = a) ∧

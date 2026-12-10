@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -35,9 +35,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem scalarDifferential_eq_mfderiv_metricScalarAt
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
-    scalarDifferential (I := I) S t x v =
+    Evolution.Curvature.scalarDifferential (I := I) S t x v =
       (show ℝ from mfderiv I 𝓘(ℝ, ℝ)
         (fun y : M => metricScalarAt (I := I) (S.metric t) y) x v) :=
   rfl
@@ -49,7 +49,7 @@ section Flow
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance scaleComparisonTopology : TopologicalSpace F.M := F.topology
 local instance scaleComparisonCharted : ChartedSpace H F.M := F.charted
@@ -66,7 +66,7 @@ omit [I.Boundaryless] in
 def ScalarDifferentialBounds (η : ℝ) : Prop :=
   ∀ t ∈ D.carrier, ∀ x : F.M,
     (∀ v : TangentSpace I x,
-      |scalarDifferential (I := I) F.S t x v| ≤
+      |Evolution.Curvature.scalarDifferential (I := I) F.S t x v| ≤
         η * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
           Real.sqrt ((F.S.metric t).inner x v v)) ∧
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t ∧
@@ -152,11 +152,11 @@ open DifferentialGeometry.Analysis.Calculus
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -192,25 +192,25 @@ theorem one_le_scalarDifferentialConstant (C₀ C₁ C₂ : ℝ) :
 
 theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
     (h10 : UniversalMixedJetBound.{u} 1 0 C₁) (kappa : ℝ)
-    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-    (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F) {t : ℝ} (ht : t ≤ 0) (x : F.M)
-    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v| ≤
+    (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (hF : IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F) {t : ℝ} (ht : t ≤ 0) (x : F.M)
+    (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    |Evolution.Curvature.scalarDifferential (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S t x v| ≤
       9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
         Real.sqrt ((F.S.metric t).inner x v v) := by
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht x
-  have hbase := abs_scalarDifferential_le (I := Topology.Manifold.ThreeSpaceModel) F.S t x v
+  have hbase := abs_scalarDifferential_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S t x v
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hbase
-  have hjet : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 1 t x) =
-      mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x := rfl
+  have hjet : Real.sqrt (nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 1 t x) =
+      Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 1 0 t x := rfl
   rw [hjet] at hbase
-  have hbound : mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x ≤
+  have hbound : Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 1 0 t x ≤
       C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x)) := by
     have h := h10 kappa F hF t ht x
     rwa [rpow_mixedCurvatureWeight_one_zero hR] at h
   have hv : (0 : ℝ) ≤ Real.sqrt ((F.S.metric t).inner x v v) := Real.sqrt_nonneg _
-  calc |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v|
-      ≤ (3 : ℝ) ^ 2 * mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x *
+  calc |Evolution.Curvature.scalarDifferential (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S t x v|
+      ≤ (3 : ℝ) ^ 2 * Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 1 0 t x *
           Real.sqrt ((F.S.metric t).inner x v v) := hbase
     _ ≤ (3 : ℝ) ^ 2 * (C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x))) *
           Real.sqrt ((F.S.metric t).inner x v v) :=
@@ -221,65 +221,65 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
 
 theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
-    (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-    (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F) {t : ℝ} (ht : t < 0) (x : F.M) :
+    (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (hF : IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F) {t : ℝ} (ht : t < 0) (x : F.M) :
     |deriv (fun s : ℝ => F.S.scalar s x) t| ≤
       (729 * C₂ + 162 * C₀ ^ 2) * F.S.scalar t x ^ 2 := by
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht.le x
-  have htreg : t ∈ ancientTimeInterval.regular := by
-    simpa only [ancientTimeInterval_regular, Set.mem_Iio] using ht
-  have hnhds : ancientTimeInterval.carrier ∈ nhds t :=
-    ancientTimeInterval.regular_mem_nhds htreg
-  have hevol := scalar_curvature_evolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution ⟨t, htreg⟩ x
+  have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using ht
+  have hnhds : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier ∈ nhds t :=
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg
+  have hevol := scalar_curvature_evolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S F.isSolution ⟨t, htreg⟩ x
   have hderiv : deriv (fun s : ℝ => F.S.scalar s x) t =
-      laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
-        2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
+        2 * normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
     (hevol.hasDerivAt hnhds).deriv
-  have hlap0 := abs_laplacian_scalar_le_second_curvature (I := Topology.Manifold.ThreeSpaceModel) F.S t x
+  have hlap0 := Estimates.abs_laplacian_scalar_le_second_curvature (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S t x
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap0
-  have hjet2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 2 t x) =
-      mixedCurvatureNorm F.S ancientTimeInterval 2 0 t x := rfl
+  have hjet2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 2 t x) =
+      Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 2 0 t x := rfl
   rw [hjet2] at hlap0
-  have hm2 : mixedCurvatureNorm F.S ancientTimeInterval 2 0 t x ≤ C₂ * F.S.scalar t x ^ 2 := by
+  have hm2 : Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 2 0 t x ≤ C₂ * F.S.scalar t x ^ 2 := by
     have h := h20 kappa F hF t ht.le x
     rwa [rpow_mixedCurvatureWeight_two_zero] at h
-  have hlap : |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x| ≤
+  have hlap : |DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S) t (F.S.scalar t) x| ≤
       729 * (C₂ * F.S.scalar t x ^ 2) :=
     hlap0.trans (by
       simpa only [show (3 : ℝ) ^ 6 = 729 by norm_num] using
         mul_le_mul_of_nonneg_left hm2 (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 6))
-  have hric : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
+  have hric : normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
-        nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
-    ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) (F.S.metric t) x
+        nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 0 t x :=
+    ricciSq_le_riemannCurvature04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) (F.S.metric t) x
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hric
-  have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
-    normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _
-  have hsq0 : nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x =
-      mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x ^ 2 := by
-    have hid : mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x =
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x) := rfl
+  have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 0 t x :=
+    normSq0S_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) _ _ _ _
+  have hsq0 : nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 0 t x =
+      Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 0 t x ^ 2 := by
+    have hid : Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 0 t x =
+        Real.sqrt (nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 0 t x) := rfl
     rw [hid, Real.sq_sqrt hnn0]
-  have hm0 : mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x ≤ C₀ * F.S.scalar t x := by
+  have hm0 : Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 0 t x ≤ C₀ * F.S.scalar t x := by
     have h := h00 kappa F hF t ht.le x
     rwa [rpow_mixedCurvatureWeight_zero_zero] at h
-  have hm0nn : (0 : ℝ) ≤ mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x := Real.sqrt_nonneg _
-  have hricsq : nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x ≤
+  have hm0nn : (0 : ℝ) ≤ Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 0 t x := Real.sqrt_nonneg _
+  have hricsq : nablaKRm04NormSqIntrinsic (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S 0 t x ≤
       C₀ ^ 2 * F.S.scalar t x ^ 2 := by
     rw [hsq0, ← mul_pow]
     exact pow_le_pow_left₀ hm0nn hm0 2
-  have hricnn : (0 : ℝ) ≤ normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
-    normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _
-  have hric' : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
+  have hricnn : (0 : ℝ) ≤ normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
+    normSq0S_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) _ _ _ _
+  have hric' : normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
       81 * (C₀ ^ 2 * F.S.scalar t x ^ 2) := by
     simpa only [show (3 : ℝ) ^ 4 = 81 by norm_num] using
       hric.trans (mul_le_mul_of_nonneg_left hricsq
         (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 4))
   rw [hderiv]
-  calc |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
-          2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)|
-      ≤ |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x| +
-          |2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)| := abs_add_le _ _
+  calc |DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
+          2 * normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)|
+      ≤ |DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S) t (F.S.scalar t) x| +
+          |2 * normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)| := abs_add_le _ _
     _ ≤ 729 * (C₂ * F.S.scalar t x ^ 2) +
         2 * (81 * (C₀ ^ 2 * F.S.scalar t x ^ 2)) := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hricnn)]
@@ -289,8 +289,8 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
 theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
     (hB : 729 * C₂ + 162 * C₀ ^ 2 ≤ B) (hB0 : 0 ≤ B) (kappa : ℝ)
-    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-    (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F) (x : F.M) :
+    (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (hF : IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F) (x : F.M) :
     |derivWithin (fun s : ℝ => F.S.scalar s x) (Set.Iic 0) 0| ≤ B * F.S.scalar 0 x ^ 2 := by
   have hK : KLim kappa F := ancientKappaThree_toKLim F hF Topology.Manifold.finrank_threeSpace_eq_three
   have hcont : ContinuousOn (fun s : ℝ => F.S.scalar s x) (Set.Icc (-1 : ℝ) 0) := by
@@ -302,11 +302,11 @@ theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
   have hdiff : ∀ r ∈ Set.Ioo (-1 : ℝ) 0,
       DifferentiableAt ℝ (fun s : ℝ => F.S.scalar s x) r := by
     intro r hr
-    have hrreg : r ∈ ancientTimeInterval.regular := by
-      simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hr.2
-    exact (F.isSolution.scalarTime (K := ancientTimeInterval.carrier)
-      (ancientTimeInterval.regular_subset hrreg) (fun _ hs => hs) x).differentiableAt
-        (ancientTimeInterval.regular_mem_nhds hrreg)
+    have hrreg : r ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using hr.2
+    exact (F.isSolution.scalarTime (K := DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
+      (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hrreg) (fun _ hs => hs) x).differentiableAt
+        (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds hrreg)
   have hbound : ∀ r ∈ Set.Ioo (-1 : ℝ) 0,
       |deriv (fun s : ℝ => F.S.scalar s x) r| ≤ B * F.S.scalar 0 x ^ 2 := by
     intro r hr
@@ -325,8 +325,8 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)
     (h20 : UniversalMixedJetBound.{u} 2 0 C₂) :
     ∃ η : ℝ, 1 ≤ η ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
-        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ScalarDifferentialBounds F η := by
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F → ScalarDifferentialBounds F η := by
   refine ⟨scalarDifferentialConstant C₀ C₁ C₂, one_le_scalarDifferentialConstant C₀ C₁ C₂, ?_⟩
   set η : ℝ := scalarDifferentialConstant C₀ C₁ C₂ with hηdef
   have hη1 : 1 ≤ η := one_le_scalarDifferentialConstant C₀ C₁ C₂
@@ -335,7 +335,7 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
   have hηtime : 729 * C₂ + 162 * C₀ ^ 2 ≤ η := le_trans (le_max_right _ _) (le_max_right _ _)
   intro kappa F hF t htc x
   have ht : t ≤ 0 := by
-    simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using htc
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using htc
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht x
   refine ⟨?_, ?_, ?_⟩
   · intro v
@@ -343,7 +343,7 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
     have hnn : (0 : ℝ) ≤ F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
         Real.sqrt ((F.S.metric t).inner x v v) :=
       mul_nonneg (mul_nonneg hR.le (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
-    calc |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v|
+    calc |Evolution.Curvature.scalarDifferential (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S t x v|
         ≤ 9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
             Real.sqrt ((F.S.metric t).inner x v v) := hgrad
       _ = 9 * C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
@@ -355,10 +355,10 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
             Real.sqrt ((F.S.metric t).inner x v v) := by ring
   · exact (ancientKappaThree_toKLim F hF Topology.Manifold.finrank_threeSpace_eq_three).scalar_derivWithin_nonneg htc x
   · rcases lt_or_eq_of_le ht with htneg | rfl
-    · have htreg : t ∈ ancientTimeInterval.regular := by
-        simpa only [ancientTimeInterval_regular, Set.mem_Iio] using htneg
-      have hnhds : ancientTimeInterval.carrier ∈ nhds t :=
-        ancientTimeInterval.regular_mem_nhds htreg
+    · have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+        simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using htneg
+      have hnhds : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier ∈ nhds t :=
+        DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg
       rw [derivWithin_of_mem_nhds hnhds]
       have h1 := abs_deriv_scalar_le_of_universal h00 h20 kappa F hF htneg x
       have h2 : deriv (fun s : ℝ => F.S.scalar s x) t ≤
@@ -366,7 +366,7 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
       have h3 : (729 * C₂ + 162 * C₀ ^ 2) * F.S.scalar t x ^ 2 ≤ η * F.S.scalar t x ^ 2 :=
         mul_le_mul_of_nonneg_right hηtime (sq_nonneg _)
       linarith
-    · rw [ancientTimeInterval_carrier]
+    · rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
       exact le_trans (le_abs_self _)
         (abs_derivWithin_scalar_Iic_le_of_universal h00 h20 hηtime hη0 kappa F hF x)
 
@@ -374,9 +374,9 @@ theorem ancientKappa_scalar_scale_comparison_of_universal {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)
     (h20 : UniversalMixedJetBound.{u} 2 0 C₂) :
     ∃ η : ℝ, 1 ≤ η ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
-        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ (0 : ℝ),
-          (∀ x y : F.M, riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x y ≤
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F → ∀ t ≤ (0 : ℝ),
+          (∀ x y : F.M, riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) x y ≤
               ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x)) →
             4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
               F.S.scalar t y ≤ 4 * F.S.scalar t x) ∧

@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open KappaSolutions
 
 universe u
@@ -27,15 +27,15 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta0 r C : ℝ, 0 < delta0 ∧ 0 < r ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S D x t),
-        delta ≤ delta0 → TangentOrientationSection W.model.M →
+        delta ≤ delta0 → DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M →
         (∀ z : M, S.scalar t x ≤ C * S.scalar t z) ∨
         ∃ y : W.model.M, Nonempty (Neck.SpatialNeck (S.metric t) (2 * alpha) (W.embedding y)) ∧
           C⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
           S.scalar t (W.embedding y) ≤ C * S.scalar t x ∧
-          Real.sqrt (S.scalar t x) * Metric.metricDistance (S.metric t) x (W.embedding y) ≤ r := by
+          Real.sqrt (S.scalar t x) * Neck.metricDistance (S.metric t) x (W.embedding y) ≤ r := by
   let beta := Neck.neckModelTolerance alpha / 2
   have htol : Neck.neckModelTolerance alpha < alpha :=
     (Neck.neckModelTolerance_le_smallness alpha).trans_lt

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Contractible
 set_option autoImplicit false
 noncomputable section
 open Set ContinuousMap
-namespace DifferentialGeometry.HomotopyEquiv
+namespace DifferentialGeometry.Topology.Homotopy.HomotopyEquiv
 variable (X : Type*) [TopologicalSpace X]
   {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E}
@@ -32,4 +32,4 @@ theorem productConvex_apply (hs : Convex ℝ s) (c : s) (p : X × s) :
 theorem productConvex_symm_apply (hs : Convex ℝ s) (c : s) (x : X) :
     (productConvex X hs c).symm x = (x, c) := rfl
 
-end DifferentialGeometry.HomotopyEquiv
+end DifferentialGeometry.Topology.Homotopy.HomotopyEquiv

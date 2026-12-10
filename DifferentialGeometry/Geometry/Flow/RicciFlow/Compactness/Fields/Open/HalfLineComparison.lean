@@ -48,21 +48,21 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Foundations.PointedFlowData.topology Foundations.PointedFlowData.charted
+  Foundations.PointedFlowData.smooth Foundations.PointedFlowData.t2 Foundations.PointedFlowData.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 end
 
@@ -76,36 +76,36 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Foundations.PointedFlowData.topology Foundations.PointedFlowData.charted
+  Foundations.PointedFlowData.smooth Foundations.PointedFlowData.t2 Foundations.PointedFlowData.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
-    {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-    {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+theorem parabolicRescale_extension_converges
+    {X : Foundations.PointedFlowSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    {phi : ℕ → ℕ} (Phi : Foundations.PointedCGHMaps X P phi)
+    {R : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
     (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (c : ℕ → ℝ) (hc : ∀ i, 0 < c i) (hctop : Tendsto c atTop (𝓝 1))
     (T : ℝ) (hT : 0 < T) (K : Set P.M) (hK : IsCompact K) (order : ℕ) :
     ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop, ∀ s ∈ Icc (-T) 0,
-      metricDerivNormSupOn K order
+      Convergence.metricDerivNormSupOn K order
         (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)))
         (co.gInf s) R < eps := by
-  let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
-    ⟨by simp [Surgery.Topology.ThreeSpace]⟩
-  let L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
+  let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :=
+    ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
+  let L : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
   have hL : IsSolutionOn L ancientTimeInterval := by
     have hsol := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
     apply isSolutionOn_timeRestrict hsol
@@ -127,15 +127,15 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
     have hh : -2 * T * c i ≤ s := by nlinarith [hs.1]
     exact (mul_le_mul_of_nonneg_right (by linarith : -(n : ℝ) ≤ -2 * T) (hc i).le).trans hh
   have href := hreference s hs
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K order _ _ R
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall K order _ _ R
     (eps / 2) (by positivity) ?_) (by linarith)
   intro q hq x hx
-  have hseq : metricDerivNorm q (gSeqExt Phi R bf hsrc (co.φ i) (s / c i))
+  have hseq : Convergence.metricDerivNorm q (gSeqExt Phi R bf hsrc (co.φ i) (s / c i))
       (co.gInf (s / c i)) R x < eps / 8 :=
-    (derivNorm_le_sup hK hq _ _ _ hx).trans_lt (hN i hNi _ ht)
-  have hrefx : metricDerivNorm q (scaleMetric (c i) (hc i) (co.gInf (s / c i)))
-      (co.gInf s) R x < eps / 4 := (derivNorm_le_sup hK hq _ _ _ hx).trans_lt href
-  have hh := metricDerivNorm_triangle q
+    (Convergence.CovariantDerivative.derivNorm_le_sup hK hq _ _ _ hx).trans_lt (hN i hNi _ ht)
+  have hrefx : Convergence.metricDerivNorm q (scaleMetric (c i) (hc i) (co.gInf (s / c i)))
+      (co.gInf s) R x < eps / 4 := (Convergence.CovariantDerivative.derivNorm_le_sup hK hq _ _ _ hx).trans_lt href
+  have hh := Convergence.CovariantDerivative.metricDerivNorm_triangle q
     (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)))
     (scaleMetric (c i) (hc i) (co.gInf (s / c i))) (co.gInf s) R x
   rw [metricDerivNorm_scaleMetric_both_left] at hh
@@ -143,7 +143,7 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
   have hmul2 := mul_le_mul_of_nonneg_right hi2 (show 0 ≤ eps / 8 by positivity)
   linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 end
 
@@ -157,22 +157,21 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood
-open Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Foundations.PointedFlowData.topology Foundations.PointedFlowData.charted
+  Foundations.PointedFlowData.smooth Foundations.PointedFlowData.t2 Foundations.PointedFlowData.sigmaCompact
+  Foundations.PointedFlowData.t2TangentBundle
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
 end
 

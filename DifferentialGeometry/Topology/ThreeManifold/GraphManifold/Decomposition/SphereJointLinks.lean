@@ -13,14 +13,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereRows (T : LabelledCornerTubes sphereJunctions) :
-    Rows sphereW (BoundaryTori.empty sphereW) where
+    Rows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces

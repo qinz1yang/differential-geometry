@@ -12,21 +12,21 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem metricComparisonAngle_le_of_shortening_right
     {X : Type*} [MetricSpace X] {s : Set X} (hs : fourPointComparison 0 s)
     {p x y z : X} (hp : p ∈ s) (hx : x ∈ s) (hy : y ∈ s) (hz : z ∈ s)
     (hxp : x ≠ p) (hyp : y ≠ p) {t : ℝ} (ht : t ∈ Ioc 0 1)
     (hpz : dist p z = t * dist p y) (hzy : dist z y = (1 - t) * dist p y) :
-    metricComparisonAngle x p y ≤ metricComparisonAngle x p z := by
+    Toponogov.metricComparisonAngle x p y ≤ Toponogov.metricComparisonAngle x p z := by
   have htpos := ht.1
   have hA : 0 < dist p x := dist_pos.mpr hxp.symm
   have hB : 0 < dist p y := dist_pos.mpr hyp.symm
   have hq := quadratic_side_comparison_of_fourPointComparison hs hp hy hz hx
     ⟨ht.1.le, ht.2⟩ hpz hzy
   rw [dist_comm x p] at hq
-  unfold metricComparisonAngle comparisonAngle
+  unfold Toponogov.metricComparisonAngle Toponogov.comparisonAngle
   apply Real.arccos_le_arccos
   rw [hpz]
   apply (div_le_div_iff₀ (by positivity : 0 < 2 * dist p x * (t * dist p y))
@@ -42,12 +42,12 @@ theorem metricComparisonAngle_le_of_shortening_left
     {p x y z : X} (hp : p ∈ s) (hx : x ∈ s) (hy : y ∈ s) (hz : z ∈ s)
     (hxp : x ≠ p) (hyp : y ≠ p) {t : ℝ} (ht : t ∈ Ioc 0 1)
     (hpz : dist p z = t * dist p x) (hzx : dist z x = (1 - t) * dist p x) :
-    metricComparisonAngle x p y ≤ metricComparisonAngle z p y := by
+    Toponogov.metricComparisonAngle x p y ≤ Toponogov.metricComparisonAngle z p y := by
   have h := metricComparisonAngle_le_of_shortening_right hs hp hy hx hz hyp hxp ht hpz hzx
-  simpa only [metricComparisonAngle, comparisonAngle_comm (dist p y), dist_comm y x,
+  simpa only [Toponogov.metricComparisonAngle, Toponogov.comparisonAngle_comm (dist p y), dist_comm y x,
     dist_comm y z] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -55,7 +55,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngleNegCurvature_eq_one_sqrt_mul {κ : ℝ} (hκ : κ ≠ 0)
     (a b c : ℝ) :
@@ -84,7 +84,7 @@ theorem comparisonAngleNegCurvature_le_of_shortening_left
       (dist_pos.mp hL).symm hzq ht
       (by field_simp)
       (by rw [sub_mul, div_mul_cancel₀ _ hL.ne', one_mul]; linarith)
-    simpa only [comparisonAngleNegCurvature_zero, metricComparisonAngle] using h
+    simpa only [comparisonAngleNegCurvature_zero, Toponogov.metricComparisonAngle] using h
   have hs : 0 < sqrt κ := sqrt_pos.mpr (lt_of_le_of_ne hκ (Ne.symm hk))
   let d : X → X → ℝ := dist
   let m : MetricSpace X := inferInstance
@@ -122,4 +122,4 @@ theorem comparisonAngleNegCurvature_le_of_shortening_right
   simpa only [comparisonAngleNegCurvature_comm κ (dist q x),
     comparisonAngleNegCurvature_comm κ (dist q u), dist_comm x z, dist_comm u z] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

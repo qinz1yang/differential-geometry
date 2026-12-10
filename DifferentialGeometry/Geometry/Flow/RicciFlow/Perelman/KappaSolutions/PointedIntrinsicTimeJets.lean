@@ -21,9 +21,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open _root_.Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open _root_.Bundle _root_.Manifold DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -32,37 +31,37 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance bufferedMixedTopology {D : RealTimeInterval}
+local instance bufferedMixedTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance bufferedMixedCharted {D : RealTimeInterval}
+local instance bufferedMixedCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance bufferedMixedSmooth {D : RealTimeInterval}
+local instance bufferedMixedSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance bufferedMixedC1 {D : RealTimeInterval}
+local instance bufferedMixedC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance bufferedMixedC2 {D : RealTimeInterval}
+private local instance bufferedMixedC2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance bufferedMixedT2 {D : RealTimeInterval}
+local instance bufferedMixedT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance bufferedMixedSigma {D : RealTimeInterval}
+private local instance bufferedMixedSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem exists_normalized_klim_mixed_jet_bound
     (hdim : Module.finrank ℝ E = 3) (kappa A : ℝ) (hA : 0 ≤ A) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ t : ℝ, t ≤ 0 → ∀ y : F.M,
           riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤ ENNReal.ofReal A →
-          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
-          mixedCurvatureNorm F.S D p q t y ≤ C := by
+          DifferentiableWithinAt ℝ (fun s => Evolution.Curvature.mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+          Evolution.Curvature.mixedCurvatureNorm F.S D p q t y ≤ C := by
   classical
   obtain ⟨K, _, hspatial⟩ := exists_normalized_klim_spatial_jet_constants (I := I) hdim kappa
-  choose P hP using fun j : ℕ => exists_mixed_curvature_jet_polynomials 3 p j
+  choose P hP using fun j : ℕ => Evolution.Curvature.exists_mixed_curvature_jet_polynomials 3 p j
   let B : ℕ → ℝ := fun j => shiLocalUniformBound 3 j (K A) (Real.sqrt (K A)) * K A
-  refine ⟨1 + curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
+  refine ⟨1 + Evolution.Curvature.curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro D F hK hbase t ht y hy
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -71,9 +70,9 @@ theorem exists_normalized_klim_mixed_jet_bound
   have hON : ∀ i j, (F.S.metric t).inner y (basis i) (basis j) =
       if i = j then 1 else 0 := horth
   have hactual : DifferentiableWithinAt ℝ
-        (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S D p q t y) slots =
-        MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
+        (fun s => Evolution.Curvature.mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+      ∀ slots, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis (Evolution.Curvature.mixedCurvatureTensor F.S D p q t y) slots =
+        MvPolynomial.eval (Evolution.Curvature.curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
     rcases lt_or_eq_of_le ht with htneg | rfl
     · have htr : t ∈ D.regular := by simpa only [hK.regular_eq, Set.mem_Iio] using htneg
       obtain ⟨hdiff, hcomp⟩ := hP q F.S F.isSolution t htr y basis
@@ -81,12 +80,12 @@ theorem exists_normalized_klim_mixed_jet_bound
     · have hreg : Set.Ioo (-1 : ℝ) 0 ⊆ D.regular := by
         intro s hs
         simpa only [hK.regular_eq, Set.mem_Iio] using hs.2
-      exact mixedCurvature_polynomial_terminal_of_regular F.S F.isSolution p
+      exact Evolution.Curvature.mixedCurvature_polynomial_terminal_of_regular F.S F.isSolution p
         (by norm_num : (-1 : ℝ) < 0) hK.carrier_eq hreg P y basis
         (fun j s hs => hP j F.S F.isSolution s (hreg hs) y basis) q
   refine ⟨hactual.1, ?_⟩
-  have hbound := norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
-    (mixedCurvatureTensor F.S D p q t y) hactual.2 B
+  have hbound := Evolution.Curvature.norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
+    (Evolution.Curvature.mixedCurvatureTensor F.S D p q t y) hactual.2 B
     (fun j _ => hspatial D F hK hbase A hA t ht j y hy)
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
@@ -103,8 +102,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -113,29 +111,29 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance pointedBufferedTopology {D : RealTimeInterval}
+local instance pointedBufferedTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance pointedBufferedCharted {D : RealTimeInterval}
+local instance pointedBufferedCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance pointedBufferedSmooth {D : RealTimeInterval}
+local instance pointedBufferedSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance pointedBufferedC1 {D : RealTimeInterval}
+local instance pointedBufferedC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance pointedBufferedT2 {D : RealTimeInterval}
+local instance pointedBufferedT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance pointedBufferedSigma {D : RealTimeInterval}
+private local instance pointedBufferedSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance pointedBufferedTangentT2 {D : RealTimeInterval}
+private local instance pointedBufferedTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
 private local instance pointedBufferedMetricTopology
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
 private local instance pointedBufferedMetricCharted
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance pointedBufferedMetricSmooth
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 
 theorem exists_pointed_buffered_mixed_curvature_bounds
     (hdim : Module.finrank ℝ E = 3)
@@ -144,10 +142,10 @@ theorem exists_pointed_buffered_mixed_curvature_bounds
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (C : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
-    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hcanonical : ∀ i, C.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) 0) i)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (A : ℝ) (hA : 0 ≤ A) :
     ∃ B : ℕ → ℕ → ℝ, (∀ p q, 0 < B p q) ∧ ∃ N : ℕ, ∀ i ≥ N,
       riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A ⊆ Phi.source i ∧
@@ -156,21 +154,21 @@ theorem exists_pointed_buffered_mixed_curvature_bounds
           (X.term (phi i)).basepoint (Phi.map i x) ≤ ENNReal.ofReal (2 * A) ∧
         ∀ p q : ℕ, ∀ t : ℝ, t ≤ 0 →
           DifferentiableWithinAt ℝ
-            (fun s => mixedCurvatureTensor (X.term (phi i)).S X.D p q s (Phi.map i x)) (Iic 0) t ∧
-          mixedCurvatureNorm (X.term (phi i)).S X.D p q t (Phi.map i x) ≤ B p q := by
+            (fun s => Evolution.Curvature.mixedCurvatureTensor (X.term (phi i)).S X.D p q s (Phi.map i x)) (Iic 0) t ∧
+          Evolution.Curvature.mixedCurvatureNorm (X.term (phi i)).S X.D p q t (Phi.map i x) ≤ B p q := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   choose B hB hbound using
     fun p q : ℕ => exists_normalized_klim_mixed_jet_bound (I := I)
       hdim kappa (2 * A) (by positivity) p q
   have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
-    ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
   let K := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1)
   have hK : IsCompact K := hmetricComplete.closedEBall_isCompact L.basepoint (A + 1)
   have href (i : ℕ) : (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     rw [hcanonical i]
     rfl
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href K hK 1 zero_lt_one
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C href K hK 1 zero_lt_one
   refine ⟨B, hB, N, fun i hi => ?_⟩
   have hin : riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A ⊆ K :=
     fun x hx => hx.trans (ENNReal.ofReal_le_ofReal (by linarith))
@@ -228,7 +226,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -237,24 +235,24 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance fixedReferenceTopology {D : RealTimeInterval}
+local instance fixedReferenceTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance fixedReferenceCharted {D : RealTimeInterval}
+local instance fixedReferenceCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance fixedReferenceSmooth {D : RealTimeInterval}
+local instance fixedReferenceSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance fixedReferenceC1 {D : RealTimeInterval}
+private local instance fixedReferenceC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance fixedReferenceT2 {D : RealTimeInterval}
+private local instance fixedReferenceT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
 local instance fixedReferenceMetricTopology
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
 local instance fixedReferenceMetricCharted
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance fixedReferenceMetricSmooth
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 
 theorem exists_pointed_fixed_reference_equivalence
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -262,11 +260,11 @@ theorem exists_pointed_fixed_reference_equivalence
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     {a : ℝ} (ha : a ≤ 0) (K : Set L.M) (hK : IsCompact K)
-    (C0 : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
-    (hc0 : ∀ i, C0.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (C0 : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hc0 : ∀ i, C0.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) 0) i)
-    (Ca : MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
-    (hca : ∀ i, Ca.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (Ca : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
+    (hca : ∀ i, Ca.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) a) i) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
       ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
@@ -279,11 +277,11 @@ theorem exists_pointed_fixed_reference_equivalence
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hd := (hsource 0).dimension_ge_two
     omega⟩
-  obtain ⟨C, hC, hscalar⟩ := exists_pointed_scalar_bound_on_compact C0 hc0 K hK
+  obtain ⟨C, hC, hscalar⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_scalar_bound_on_compact C0 hc0 K hK
   have href (i : ℕ) : (Ca.domain i).referenceMetric = (Ca.domain i).limitMetric := by
     rw [hca i]
     rfl
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control Ca href K hK
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control Ca href K hK
     (1 / 2) (by norm_num)
   let H0 : ℝ := Real.exp (C * (-a))
   have hH0 : 0 < H0 := Real.exp_pos _
@@ -343,8 +341,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -353,34 +350,34 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance uniformCovTopology {D : RealTimeInterval}
+local instance uniformCovTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance uniformCovCharted {D : RealTimeInterval}
+local instance uniformCovCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance uniformCovSmooth {D : RealTimeInterval}
+local instance uniformCovSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance uniformCovC1 {D : RealTimeInterval}
+local instance uniformCovC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance uniformCovC2 {D : RealTimeInterval}
+private local instance uniformCovC2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance uniformCovT2 {D : RealTimeInterval}
+local instance uniformCovT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance uniformCovSigma {D : RealTimeInterval}
+private local instance uniformCovSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance uniformCovTangentT2 {D : RealTimeInterval}
+private local instance uniformCovTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
 local instance uniformCovMetricTopology
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
 local instance uniformCovMetricCharted
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance uniformCovMetricSmooth
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 private local instance uniformCovMetricT2
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space P.M := P.t2
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space P.M := P.t2
 
 theorem exists_pointed_uniform_positive_covariant_bound
     (hdim : Module.finrank ℝ E = 3)
@@ -389,7 +386,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
@@ -397,33 +394,33 @@ theorem exists_pointed_uniform_positive_covariant_bound
         (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     {a : ℝ} (ha : a < 0)
-    (C0 : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
-    (hc0 : ∀ i, C0.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (C0 : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hc0 : ∀ i, C0.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) 0) i)
-    (Ca : MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
-    (hca : ∀ i, Ca.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (Ca : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
+    (hca : ∀ i, Ca.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) a) i)
     (A : ℝ) (hA : 0 ≤ A) (p : ℕ) (hp : 1 ≤ p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Ico a 0,
       ∀ x ∈ riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A,
-        metricCovDerivNorm (I := I) p (G i t) (L.S.metric a) x ≤ C := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (G i t) (L.S.metric a) x ≤ C := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
-    ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
   let K := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A
   let Kbig := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1)
   have hK : IsCompact K := hmetricComplete.closedEBall_isCompact L.basepoint A
   have hKbig : IsCompact Kbig := hmetricComplete.closedEBall_isCompact L.basepoint (A + 1)
   have hdist : Continuous (fun x : L.M =>
       riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
       (I := I) (L.S.metric 0) L.basepoint
   let U : TopologicalSpace.Opens L.M :=
     ⟨riemannianBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1),
       isOpen_lt hdist continuous_const⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hKU : K ⊆ U := by
     intro x hx
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < A + 1)).mpr
@@ -465,8 +462,8 @@ theorem exists_pointed_uniform_positive_covariant_bound
   let KShi : ℝ := ∑ q ∈ Finset.range (p + 1), Cjet q
   have hKShi : 0 ≤ KShi := Finset.sum_nonneg fun q _ => hCjet q
   have hcurv (i q : ℕ) {t : ℝ} (ht : t ≤ 0) (x : L.M) (hx : x ∈ U) :
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x (2 + q)
-        (ricCovTower (I := I) (gSeq i t) (gSeq i t) q x)) ≤ Cjet q := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (gSeq i t) x (2 + q)
+        (Bounds.ricCovTower (I := I) (gSeq i t) (gSeq i t) q x)) ≤ Cjet q := by
     rw [@DifferentialGeometry.ricCovTower_normSq0S_localPullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (i + N0))).M
       (X.term (phi (i + N0))).topology (X.term (phi (i + N0))).charted
@@ -474,21 +471,21 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (X.term (phi (i + N0))).sigmaCompact (Phi.partialDiffeomorph (i + N0))
       U (hUmap i) (gSeq i t) ((X.term (phi (i + N0))).S.metric t)
       (hpair i t) q ⟨x, hx⟩]
-    have htrace := Real.sqrt_le_sqrt (ricTower_normSq_le
+    have htrace := Real.sqrt_le_sqrt (DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le
       (X.term (phi (i + N0))).S t q (Phi.map (i + N0) x))
     rw [Real.sqrt_mul (by positivity)] at htrace
     have hbound := ((hNb (i + N0) (hgate i).2.2.2).2 x (hUKbig hx)).2 q 0 t ht
     exact htrace.trans (mul_le_mul_of_nonneg_left hbound.2 (Real.sqrt_nonneg _))
-  have hflow (i : ℕ) : ∃ S : SolutionFamily (I := I) (M := U),
+  have hflow (i : ℕ) : ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U),
       IsSolutionOn S (X.D) ∧ ∀ t : ℝ, S.metric t = (gSeq i t).restrictOpen (I := I) U :=
-    @exists_local_solution_of_pullback E _ _ _ _ H _ I _
+    @Compactness.Solutions.exists_local_solution_of_pullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (i + N0))).M
       (X.term (phi (i + N0))).topology (X.term (phi (i + N0))).charted
       (X.term (phi (i + N0))).smooth (X.term (phi (i + N0))).t2
       (X.term (phi (i + N0))).sigmaCompact X.D (X.term (phi (i + N0))).S
       (X.term (phi (i + N0))).isSolution (Phi.partialDiffeomorph (i + N0)) U
       (hUmap i) (gSeq i) (hpair i)
-  obtain ⟨Cw, hCw⟩ := covOrder_Ico_tail (I := I) (K := K) (U := U)
+  obtain ⟨Cw, hCw⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_Ico_tail (I := I) (K := K) (U := U)
     (t0 := a) (omega := 0) (gSeq := gSeq) (gRef := L.S.metric a)
     hK U.isOpen hKU p Bm hBm KShi hKShi (fun _ => 1) (fun _ => zero_le_one)
     (-a) (fun _ => Bm)
@@ -506,7 +503,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
     (by
       intro psi hpsi q _hq _hqp i x hx t ht slots
       obtain ⟨S, hS, hmet⟩ := hflow i
-      apply metricCovDeriv_hasDerivAt_of_local_solution (gSeq i) (L.S.metric a)
+      apply Compactness.Metric.TimeContinuity.metricCovDeriv_hasDerivAt_of_local_solution (gSeq i) (L.S.metric a)
         U S hS hmet q (x := ⟨x, hx⟩) (slots := slots)
       rw [(hsource 0).regular_eq]
       exact ht.2.trans_lt hpsi.2)
@@ -536,9 +533,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -555,17 +551,17 @@ private theorem eventually_uniform_chart_jet_bound
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source) (r : ℕ)
     (hbdd : ∀ q : ℕ, q ≤ r → ∃ C : ℝ, ∀ᶠ i in atTop,
-      ∀ t ∈ J, ∀ z ∈ Kc, metricCovDerivNorm (I := I) q (G i t) gRef z ≤ C) :
+      ∀ t ∈ J, ∀ z ∈ Kc, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (G i t) gRef z ≤ C) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ J, ∀ y ∈ Kc,
       ∀ j k : Fin (Module.finrank ℝ E),
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G i t) x₀ j k)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G i t) x₀ j k)
           (extChartAt I x₀ y)‖ ≤ C := by
   classical
   choose C hC using fun q : Fin (r + 1) => hbdd q.val (by omega)
   obtain ⟨N, hN⟩ := eventually_atTop.1 (Filter.eventually_all.mpr hC)
   let F : {i : ℕ // N ≤ i} × {t : ℝ // t ∈ J} → SmoothRiemannianMetric I M :=
     fun z => G z.1.val z.2.val
-  obtain ⟨B, hB, hbound⟩ := chartGram_iter_le (I := I) gRef F x₀ hKc hKchart r
+  obtain ⟨B, hB, hbound⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartGram_iter_le (I := I) gRef F x₀ hKc hKchart r
     (by
       intro q hq
       refine ⟨C ⟨q, by omega⟩, ?_⟩
@@ -576,26 +572,26 @@ private theorem eventually_uniform_chart_jet_bound
   intro t ht y hy j k
   exact hbound (⟨i, hi⟩, ⟨t, ht⟩) y hy j k
 
-local instance chartJetTopology {D : RealTimeInterval}
+local instance chartJetTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance chartJetCharted {D : RealTimeInterval}
+local instance chartJetCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance chartJetSmooth {D : RealTimeInterval}
+local instance chartJetSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance chartJetC1 {D : RealTimeInterval}
+local instance chartJetC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance chartJetT2 {D : RealTimeInterval}
+private local instance chartJetT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance chartJetSigma {D : RealTimeInterval}
+private local instance chartJetSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
 local instance chartJetMetricTopology
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
 local instance chartJetMetricCharted
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance chartJetMetricSmooth
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 
 theorem exists_pointed_uniform_chart_jet_bound
     (hdim : Module.finrank ℝ E = 3)
@@ -604,7 +600,7 @@ theorem exists_pointed_uniform_chart_jet_bound
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
@@ -612,11 +608,11 @@ theorem exists_pointed_uniform_chart_jet_bound
         (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     {a : ℝ} (ha : a < 0)
-    (C0 : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
-    (hc0 : ∀ i, C0.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (C0 : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hc0 : ∀ i, C0.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) 0) i)
-    (Ca : MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
-    (hca : ∀ i, Ca.domain i = CanonicalMetricCompactness.canonicalSourceData
+    (Ca : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) a))
+    (hca : ∀ i, Ca.domain i = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) a) i)
     (A : ℝ) (hA : 0 ≤ A) (x₀ : L.M) {Kc : Set L.M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source)
@@ -624,12 +620,12 @@ theorem exists_pointed_uniform_chart_jet_bound
       (L.S.metric 0) L.basepoint A) (r : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a 0, ∀ y ∈ Kc,
       ∀ j k : Fin (Module.finrank ℝ E),
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G i t) x₀ j k)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G i t) x₀ j k)
           (extChartAt I x₀ y)‖ ≤ C := by
   classical
   have hregular : ∀ q : ℕ, q ≤ r → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ Ico a 0, ∀ z ∈ Kc,
-        metricCovDerivNorm (I := I) q (G i t) (L.S.metric a) z ≤ C := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (G i t) (L.S.metric a) z ≤ C := by
     intro q _hq
     rcases q.eq_zero_or_pos with rfl | hqpos
     · obtain ⟨B, hB, hEq⟩ := exists_pointed_fixed_reference_equivalence
@@ -638,14 +634,14 @@ theorem exists_pointed_uniform_chart_jet_bound
       filter_upwards [hEq, hG Kc hKc] with i hi hGi
       obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
       intro t ht z hz
-      have hmetricEq : MetricUniformEquivalentOn (I := I) Kc
+      have hmetricEq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Kc
           (L.S.metric a) (G i t) B := by
         refine ⟨hB, ?_⟩
         intro x hx v
         rw [hpair t x (hKU hx) v v]
         exact hi.2 t ⟨ht.1, ht.2.le⟩ x hx v
-      exact covNorm0_le (I := I) (G i t) (L.S.metric a) z hB
-        ((metricUniformEquivalentOn_symm hmetricEq).2 z hz)
+      exact DifferentialGeometry.Geometry.Metric.Convergence.covNorm0_le (I := I) (G i t) (L.S.metric a) z hB
+        ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm hmetricEq).2 z hz)
     · obtain ⟨C, _hC, hbdd⟩ := exists_pointed_uniform_positive_covariant_bound
         hdim Phi hsource hnormalized hcomplete G hG ha C0 hc0 Ca hca A hA q hqpos
       refine ⟨C, ?_⟩
@@ -655,9 +651,9 @@ theorem exists_pointed_uniform_chart_jet_bound
     G (L.S.metric a) (Ico a 0) x₀ hKc hKchart r hregular
   have hterminal : ∀ q : ℕ, q ≤ r → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ ({0} : Set ℝ), ∀ z ∈ Kc,
-        metricCovDerivNorm (I := I) q (G i t) (L.S.metric 0) z ≤ C := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (G i t) (L.S.metric 0) z ≤ C := by
     intro q hq
-    obtain ⟨Cself, hself⟩ := metricCovDerivNorm_bddOn (I := I)
+    obtain ⟨Cself, hself⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I)
       hKc q (L.S.metric 0) (L.S.metric 0)
     have hclose := Geometry.Metric.Convergence.eventually_pointed_extension_metric_close
       (Phi.atTime (L := L) 0) C0 hc0 (fun i => G i 0) Kc hKc
@@ -671,9 +667,9 @@ theorem exists_pointed_uniform_chart_jet_bound
     intro t ht z hz
     have ht0 : t = 0 := mem_singleton_iff.mp ht
     subst t
-    exact (covNorm_le_add (I := I) q (G i 0) (L.S.metric 0)
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) q (G i 0) (L.S.metric 0)
       (L.S.metric 0) z).trans (add_le_add (hself z hz)
-        ((derivNorm_le_sup (I := I) hKc hq (G i 0)
+        ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hKc hq (G i 0)
           (L.S.metric 0) (L.S.metric 0) hz).trans hi.le))
   obtain ⟨Bzero, _hBzero, hzero⟩ := eventually_uniform_chart_jet_bound
     G (L.S.metric 0) {0} x₀ hKc hKchart r hterminal
@@ -699,11 +695,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -712,26 +707,26 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance spatialUniformTopology {D : RealTimeInterval}
+local instance spatialUniformTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance spatialUniformCharted {D : RealTimeInterval}
+local instance spatialUniformCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance spatialUniformSmooth {D : RealTimeInterval}
+local instance spatialUniformSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance spatialUniformC1 {D : RealTimeInterval}
+local instance spatialUniformC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance spatialUniformT2 {D : RealTimeInterval}
+private local instance spatialUniformT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance spatialUniformSigma {D : RealTimeInterval}
+private local instance spatialUniformSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
 local instance spatialUniformMetricTopology
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
 local instance spatialUniformMetricCharted
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance spatialUniformMetricSmooth
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 
 variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}
@@ -745,8 +740,8 @@ variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
   {a : ℝ}
   (hconv : ∀ t ∈ Icc a 0,
-    ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-      ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+    ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+      ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
         (I := I) (Phi.atTime (L := L) t) k)
 
 include hsource hG hconv
@@ -784,7 +779,7 @@ theorem pointed_extension_inner_uniform_on_closed_time
   have huv := abs_le.mp (hquad (v + w))
   have hv := abs_le.mp (hquad v)
   have hw := abs_le.mp (hquad w)
-  rw [metric_add_self (G i t) x v w, metric_add_self (L.S.metric t) x v w] at huv
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.metric_add_self (G i t) x v w, DifferentialGeometry.Geometry.Metric.Convergence.metric_add_self (L.S.metric t) x v w] at huv
   have hbound : |(G i t).inner x v w - (L.S.metric t).inner x v w| ≤ δ * S := by
     rw [abs_le]
     dsimp only [S]
@@ -794,7 +789,7 @@ theorem pointed_extension_inner_uniform_on_closed_time
 theorem pointed_spatial_jets_uniform_on_closed_time
     (hdim : Module.finrank ℝ E = 3)
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (ha : a < 0) (A : ℝ) (hA : 0 ≤ A) (x₀ : L.M)
     (j k : Fin (Module.finrank ℝ E))
     {U : Set E} (hU : IsOpen U) (hchart : U ⊆ (extChartAt I x₀).target)
@@ -802,15 +797,15 @@ theorem pointed_spatial_jets_uniform_on_closed_time
       riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a 0, ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G i t) x₀ j k) y -
-        iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.S.metric t) x₀ j k) y‖ ≤ ε := by
+      ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G i t) x₀ j k) y -
+        iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.S.metric t) x₀ j k) y‖ ≤ ε := by
   obtain ⟨C0, hc0⟩ := hconv 0 ⟨ha.le, le_rfl⟩
   obtain ⟨Ca, hca⟩ := hconv a ⟨le_rfl, ha.le⟩
   apply uniform_spatial_jets_on_compact_time_of_local_bounds hU isCompact_Icc
-    (fun i t => chartGramOnE (I := I) (G i t) x₀ j k)
-    (fun t => chartGramOnE (I := I) (L.S.metric t) x₀ j k)
-    (fun i t _ => (chartGramOnE_contDiffOn (I := I) (G i t) x₀ j k).mono hchart)
-    (fun t _ => (chartGramOnE_contDiffOn (I := I) (L.S.metric t) x₀ j k).mono hchart)
+    (fun i t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G i t) x₀ j k)
+    (fun t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.S.metric t) x₀ j k)
+    (fun i t _ => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (G i t) x₀ j k).mono hchart)
+    (fun t _ => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (L.S.metric t) x₀ j k).mono hchart)
     ?_ ?_ ?_ hK hKU r
   · intro y _hy
     change ContinuousOn (fun t => (L.S.metric t).inner ((extChartAt I x₀).symm y)
@@ -858,12 +853,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -874,9 +867,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem pointed_time_jets_uniform_on_closed_time
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -885,7 +878,7 @@ theorem pointed_time_jets_uniform_on_closed_time
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {κ : ℝ} (hsource : ∀ i, KLim (I := I) κ (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
@@ -894,16 +887,16 @@ theorem pointed_time_jets_uniform_on_closed_time
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
-    (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.metric s))
+    (hBzero : ∀ n s, B n 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G n s))
+    (hCzero : ∀ s, C 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (L.S.metric s))
     (hB : ∀ n q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Iic 0) s)
     (hC : ∀ q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => C q t x) (C (q + 1) s x) (Iic 0) s)
     {a : ℝ} (ha : a < 0)
     (hconv : ∀ t ∈ Icc a 0,
-      ∃ D : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        ∀ k, D.domain k = CanonicalMetricCompactness.canonicalSourceData
+      ∃ D : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+        ∀ k, D.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k)
     (V : TopologicalSpace.Opens L.M) (hV : IsCompact (closure (V : Set L.M)))
     (p : V) (A : ℝ) (hA : 0 ≤ A)
@@ -922,7 +915,7 @@ theorem pointed_time_jets_uniform_on_closed_time
   classical
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.1 (hG (closure (V : Set L.M)) hV)
   let G' : ℕ → ℝ → SmoothRiemannianMetric I L.M := fun n => G (n + N₀)
   have hVsource (n : ℕ) : (V : Set L.M) ⊆ Phi.source (n + N₀) := by
@@ -934,9 +927,9 @@ theorem pointed_time_jets_uniform_on_closed_time
         (mfderiv I I (Phi.map (n + N₀)) x w) := by
     obtain ⟨W, _hW, hVW, _hWs, hp⟩ := hN₀ (n + N₀) (by omega)
     exact hp t x (hVW (subset_closure hx)) v w
-  have hflow (n : ℕ) : ∃ T : SolutionFamily (I := I) (M := V),
+  have hflow (n : ℕ) : ∃ T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V),
       IsSolutionOn T (X.D) ∧ ∀ t, T.metric t = (G' n t).restrictOpen (I := I) V :=
-    @exists_local_solution_of_pullback E _ _ _ _ H _ I _
+    @Compactness.Solutions.exists_local_solution_of_pullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (n + N₀))).M
       (X.term (phi (n + N₀))).topology (X.term (phi (n + N₀))).charted
       (X.term (phi (n + N₀))).smooth (X.term (phi (n + N₀))).t2
@@ -947,11 +940,11 @@ theorem pointed_time_jets_uniform_on_closed_time
   have hgram (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a 0, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) (G' n t) (p : L.M) i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.S.metric t) (p : L.M) i j) y‖ ≤ ε := by
+        ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G' n t) (p : L.M) i j) y -
+          iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.S.metric t) (p : L.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := pointed_spatial_jets_uniform_on_closed_time Phi hsource G hG hconv
       hdim hnormalized hcomplete ha A hA (p : L.M) i j hU
-      (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p)) hball hQ hQU m ε hε
+      (hUt.trans (DifferentialGeometry.Geometry.Metric.Coordinates.extChartAt_opens_target_subset V p)) hball hQ hQU m ε hε
     exact ⟨N, fun n hn t ht y hy => hN (n + N₀) (by omega) t ht y hy⟩
   intro ε hε
   obtain ⟨N, hN⟩ := local_extensions_uniform_mixed_coordinate_jets V T hT L.S L.isSolution
@@ -972,9 +965,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Frame DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -985,15 +978,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem pointed_time_jets_uniform_on_compact_closedWindow
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
-    {D₀ : RealTimeInterval} (L : SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
+    {D₀ : Analysis.TimeInterval.RealTimeInterval} (L : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -1005,8 +998,8 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
-    (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
+    (hBzero : ∀ n s, B n 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G n s))
+    (hCzero : ∀ s, C 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : P.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Icc c b) s)
     (hC : ∀ q s, s ∈ Icc c b → ∀ x : P.M,
@@ -1015,8 +1008,8 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
     (hgram : ∀ (p : P.M) (i j : Fin (Module.finrank ℝ E)), ∀ Q : Set E,
       IsCompact Q → Q ⊆ (extChartAt I p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G n t) p i j) y -
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
     (V : TopologicalSpace.Opens P.M) (hV : IsCompact (closure (V : Set P.M)))
     (p : V) {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
@@ -1030,7 +1023,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
             ((extChartAt I (p : P.M)).symm z))) y‖ ≤ ε := by
   classical
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.1 (hG (closure (V : Set P.M)) hV)
   let G' : ℕ → ℝ → SmoothRiemannianMetric I P.M := fun n => G (n + N₀)
   have hVsource (n : ℕ) : (V : Set P.M) ⊆ Phi.source (n + N₀) := by
@@ -1042,9 +1035,9 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
         (mfderiv I I (Phi.map (n + N₀)) x w) := by
     obtain ⟨W, _hW, hVW, _hWs, hp⟩ := hN₀ (n + N₀) (by omega)
     exact hp t x (hVW (subset_closure hx)) v w
-  have hflow (n : ℕ) : ∃ T : SolutionFamily (I := I) (M := V),
+  have hflow (n : ℕ) : ∃ T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V),
       IsSolutionOn T (X.D) ∧ ∀ t, T.metric t = (G' n t).restrictOpen (I := I) V :=
-    @exists_local_solution_of_pullback E _ _ _ _ H _ I _
+    @Compactness.Solutions.exists_local_solution_of_pullback E _ _ _ _ H _ I _
       P.M P.topology P.charted P.smooth P.t2 (X.term (phi (n + N₀))).M
       (X.term (phi (n + N₀))).topology (X.term (phi (n + N₀))).charted
       (X.term (phi (n + N₀))).smooth (X.term (phi (n + N₀))).t2
@@ -1055,10 +1048,10 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
   have hgram' (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) (G' n t) (p : P.M) i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.metric t) (p : P.M) i j) y‖ ≤ ε := by
+        ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G' n t) (p : P.M) i j) y -
+          iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.metric t) (p : P.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := hgram p i j Q hQ
-      (hQU.trans (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p))) m ε hε
+      (hQU.trans (hUt.trans (DifferentialGeometry.Geometry.Metric.Coordinates.extChartAt_opens_target_subset V p))) m ε hε
     exact ⟨N, fun n hn t ht y hy => hN (n + N₀) (by omega) t ht y hy⟩
   intro ε hε
   obtain ⟨N, hN⟩ := local_extensions_uniform_mixed_coordinate_jets_on_closedWindow V T hT L hL
@@ -1081,12 +1074,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -1098,9 +1089,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem pointed_error_jets_uniform_on_compacts
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -1109,7 +1100,7 @@ theorem pointed_error_jets_uniform_on_compacts
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
     {κ : ℝ} (hsource : ∀ i, KLim (I := I) κ (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) 0))
     (hconnected : ConnectedSpace L.M)
     (G : ℕ → ℝ → SmoothRiemannianMetric I L.M)
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
@@ -1119,36 +1110,36 @@ theorem pointed_error_jets_uniform_on_compacts
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
-    (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.metric s))
+    (hBzero : ∀ n s, B n 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G n s))
+    (hCzero : ∀ s, C 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (L.S.metric s))
     (hB : ∀ n q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Iic 0) s)
     (hC : ∀ q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => C q t x) (C (q + 1) s x) (Iic 0) s)
     {a : ℝ} (ha : a < 0)
     (hconv : ∀ t ∈ Icc a 0,
-      ∃ D : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        ∀ k, D.domain k = CanonicalMetricCompactness.canonicalSourceData
+      ∃ D : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+        ∀ k, D.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k)
     (K : Set L.M) (hK : IsCompact K) (r q : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a 0, ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
         (L.S.metric t) (L.S.metric t) x ≤ ε := by
   classical
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let : ConnectedSpace L.M := hconnected
   have hc : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
-    ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
   obtain ⟨V, hKV, hV, A, hA, hVA⟩ :=
     Geometry.Metric.exists_precompact_bounded_comparison_open (L.S.metric 0) hc L.basepoint hK
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
   apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKV
-    (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
+    (fun n t x => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) r (F n t)
       (L.S.metric t) (L.S.metric t) x) (Icc a 0)
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
-  have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p
+  have hUt := DifferentialGeometry.Geometry.Metric.Coordinates.extChartAt_opens_target_subset (I := I) V p
   have hball : ∀ y ∈ (extChartAt I p).target, (extChartAt I (p : L.M)).symm y ∈
       riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A := by
     intro y hy
@@ -1165,8 +1156,8 @@ theorem pointed_error_jets_uniform_on_compacts
       hcomplete G hG B C hBzero hCzero hB hC ha hconv V hV p A hA.le hU
       (fun _ hy => hy) hball hQ' hQ't m q slots ε hε
     refine ⟨N, fun n hn t ht y hy => ?_⟩
-    have hBc := tensor_field_chart_components_contDiffOn (B n q t) (p : L.M) hUt slots
-    have hCc := tensor_field_chart_components_contDiffOn (C q t) (p : L.M) hUt slots
+    have hBc := Tensor.tensor_field_chart_components_contDiffOn (B n q t) (p : L.M) hUt slots
+    have hCc := Tensor.tensor_field_chart_components_contDiffOn (C q t) (p : L.M) hUt slots
     have heq : (fun z => F n t ((extChartAt I (p : L.M)).symm z)
         (fun j => chartBasisVecFiber (I := I) (p : L.M) (slots j)
           ((extChartAt I (p : L.M)).symm z))) =
@@ -1198,12 +1189,12 @@ theorem exists_pointed_uniform_error_jets
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hlimit : KLim (I := I) κ L)
     (hconv : ∀ t : ℝ, t ≤ 0 →
-      ∃ D : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        ∀ k, D.domain k = CanonicalMetricCompactness.canonicalSourceData
+      ∃ D : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+        ∀ k, D.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k) :
     ∃ G : ℕ → ℝ → SmoothRiemannianMetric I L.M,
     ∃ J : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2,
-      (∀ i t, J i 0 t = metricTensorField (G i t) - metricTensorField (L.S.metric t)) ∧
+      (∀ i t, J i 0 t = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G i t) - DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (L.S.metric t)) ∧
       (∀ i q t, t ≤ 0 → ∀ x : L.M,
         HasDerivWithinAt (fun s => J i q s x) (J i (q + 1) t x) (Iic 0) t) ∧
       (∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
@@ -1213,13 +1204,13 @@ theorem exists_pointed_uniform_error_jets
               (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) ∧
       ∀ a : ℝ, a < 0 → ∀ K : Set L.M, IsCompact K → ∀ r q : ℕ,
         ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a 0, ∀ x ∈ K,
-          tensor02CovDerivNormWith (I := I) r (J i q t)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) r (J i q t)
             (L.S.metric t) (L.S.metric t) x ≤ ε := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨G, B, hBzero, hBderiv, hG⟩ :=
     exists_pointed_extension_time_jets Phi hlimit.carrier_eq hlimit.regular_eq
   obtain ⟨C, hCzero, hCderiv⟩ :=
-    exists_ancient_ordinary_metric_time_jets L.S L.isSolution hlimit.carrier_eq hlimit.regular_eq
+    Evolution.Metric.exists_ancient_ordinary_metric_time_jets L.S L.isSolution hlimit.carrier_eq hlimit.regular_eq
   let B' : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 := B
   let C' : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 := C
   let J : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 :=
@@ -1253,9 +1244,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Frame DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -1266,15 +1257,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem pointed_error_jets_uniform_on_compact_closedWindow
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
-    {D₀ : RealTimeInterval} (L : SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
+    {D₀ : Analysis.TimeInterval.RealTimeInterval} (L : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -1286,8 +1277,8 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
-    (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
+    (hBzero : ∀ n s, B n 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G n s))
+    (hCzero : ∀ s, C 0 s = DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : P.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Icc c b) s)
     (hC : ∀ q s, s ∈ Icc c b → ∀ x : P.M,
@@ -1296,11 +1287,11 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
     (hgram : ∀ (p : P.M) (i j : Fin (Module.finrank ℝ E)), ∀ Q : Set E,
       IsCompact Q → Q ⊆ (extChartAt I p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G n t) p i j) y -
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
     (K : Set P.M) (hK : IsCompact K) (r q : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
         (L.metric t) (L.metric t) x ≤ ε := by
   classical
   let : LocallyCompactSpace H := I.locallyCompactSpace
@@ -1311,11 +1302,11 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
   apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKW
-    (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
+    (fun n t x => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) r (F n t)
       (L.metric t) (L.metric t) x) J
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
-  have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p
+  have hUt := DifferentialGeometry.Geometry.Metric.Coordinates.extChartAt_opens_target_subset (I := I) V p
   have hcoord (slots : Fin 2 → Fin (Module.finrank ℝ E))
       (Q' : Set E) (hQ' : IsCompact Q') (hQ't : Q' ⊆ (extChartAt I p).target)
       (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
@@ -1327,8 +1318,8 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
       hac hcb hslab hregular hslab₀ hregular₀ G hG B C hBzero hCzero hB hC
       hJ hJb hgram V hWc p hU Subset.rfl hQ' hQ't m q slots ε hε
     refine ⟨N, fun n hn t ht y hy => ?_⟩
-    have hBc := tensor_field_chart_components_contDiffOn (B n q t) (p : P.M) hUt slots
-    have hCc := tensor_field_chart_components_contDiffOn (C q t) (p : P.M) hUt slots
+    have hBc := Tensor.tensor_field_chart_components_contDiffOn (B n q t) (p : P.M) hUt slots
+    have hCc := Tensor.tensor_field_chart_components_contDiffOn (C q t) (p : P.M) hUt slots
     have heq : (fun z => F n t ((extChartAt I (p : P.M)).symm z)
         (fun j => chartBasisVecFiber (I := I) (p : P.M) (slots j)
           ((extChartAt I (p : P.M)).symm z))) =

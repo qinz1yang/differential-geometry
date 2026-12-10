@@ -16,9 +16,9 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -37,7 +37,7 @@ noncomputable def boundaryInteriorAtlasMetric (g : SmoothRiemannianMetric I M) :
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
-  Diffeomorph.pullbackMetricCross (g.restrictOpen U) Φ.symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen U) Φ.symm
 
 theorem boundaryInteriorAtlasMetric_inner (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
@@ -72,7 +72,7 @@ theorem boundaryInteriorAtlasMetric_inner (g : SmoothRiemannianMetric I M) :
     mfderiv 𝓘(ℝ, E) I Φ.symm x v at hcompV
   change mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) x w =
     mfderiv 𝓘(ℝ, E) I Φ.symm x w at hcompW
-  have hpull := Diffeomorph.pullbackMetricCross_inner (g.restrictOpen U) Φ.symm x v w
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen U) Φ.symm x v w
   rw [SmoothRiemannianMetric.restrictOpen_inner] at hpull
   change (boundaryInteriorAtlasMetric g).inner x v w = _ at hpull
   exact hpull.trans (by
@@ -95,7 +95,7 @@ theorem boundaryInteriorAtlas_geodesicEquation (g : SmoothRiemannianMetric I M) 
   let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   intro γ t hγ hgeo
-  have hmapped := geoEq_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hgeo
+  have hmapped := Geodesic.Naturality.geoEq_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hgeo
   change HasGeodesicEquationAt (g.restrictOpen U) γ t at hmapped
   exact (boundaryOpen_geodesicEquation_iff (g := g) (U := U)
     (γ := γ) (t := t) (γ t).property).mp hmapped
@@ -140,7 +140,7 @@ theorem boundaryInteriorAtlas_geodesicFlow (g : SmoothRiemannianMetric I M) :
     (isOpen_maximalIntegralCurveInterval.mem_nhds ht)).hasGeodesicEquationAt
   exact boundaryInteriorAtlas_geodesicEquation g _ t hnew hgeo
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -151,7 +151,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -229,7 +229,7 @@ theorem boundaryInteriorFlow_original_speed (g : SmoothRiemannianMetric I M) :
   rw [hv]
   exact htime.symm.trans (hconserve.trans hinitial)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -242,13 +242,12 @@ noncomputable section
 
 open Bundle Filter Set
 open scoped ContDiff Manifold RealInnerProductSpace Topology
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 private theorem general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -270,7 +269,7 @@ private theorem general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
       R t = perpCurvOp (I := J) g γ F t)
     (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
     (Z : ℝ → EuclideanSpace ℝ ι) (hZ : ContDiff ℝ ∞ Z)
-    (hframe : 0 ≤ indexForm (I := J) g γ a 1
+    (hframe : 0 ≤ Variation.SecondVariation.indexForm (I := J) g γ a 1
       (perpFrameLift (I := J) F Z) (perpFrameLift (I := J) F Z)) :
     0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
       Z (deriv Z) Z (deriv Z) := by
@@ -313,7 +312,7 @@ theorem boundaryOriginal_actualSegment_index_nonneg
     (hgeo : IsGeodesicOn (I := J) g Γ (Icc 0 L))
     (hmin : ∀ η : ℝ → N, ContMDiffOn 𝓘(ℝ) J 1 η (Icc 0 L) →
       η 0 = Γ 0 → η L = Γ L →
-      arcLength (I := J) g Γ 0 L ≤ arcLength (I := J) g η 0 L)
+      Variation.Curve.arcLength (I := J) g Γ 0 L ≤ Variation.Curve.arcLength (I := J) g η 0 L)
     (hUnit : ∀ t ∈ Icc (0 : ℝ) L,
       g.inner (Γ t) (mfderiv 𝓘(ℝ) J Γ t 1) (mfderiv 𝓘(ℝ) J Γ t 1) = 1)
     (F : ι → ∀ t : ℝ, TangentSpace J (Γ t))
@@ -341,11 +340,11 @@ theorem boundaryOriginal_actualSegment_index_nonneg
       g.inner (Γ t) (V t) (mfderiv 𝓘(ℝ) J Γ t 1) = 0 :=
     perpLift_perp (I := J) g F Z t (mfderiv 𝓘(ℝ) J Γ t 1)
       (fun i => hFperp t ht i)
-  have hgeomIndex := indexForm_nonneg_of_minimising_geodesic (I := J) g Γ L V hL
+  have hgeomIndex := Variation.SecondVariation.indexForm_nonneg_of_minimising_geodesic (I := J) g Γ L V hL
     hVbundle hgeo hmin hUnit hVperp
       (perpLift_zero (I := J) F Z 0 hZ0)
       (perpLift_zero (I := J) F Z L hZL)
-  have hindexEq : indexForm (I := J) g Γ 0 L V V =
+  have hindexEq : Variation.SecondVariation.indexForm (I := J) g Γ 0 L V V =
       DifferentialGeometry.Analysis.ODE.indexForm
         (perpCurvOp (I := J) g Γ F) 0 L Z (deriv Z) Z (deriv Z) := by
     exact perpLift_indexForm (I := J) g Γ F Z Z 0 L
@@ -372,7 +371,7 @@ theorem boundaryOriginal_shifted_index_nonneg
     (hgeo : IsGeodesicOn (I := J) g Γ (Icc 0 (1 - a)))
     (hmin : ∀ η : ℝ → N, ContMDiffOn 𝓘(ℝ) J 1 η (Icc 0 (1 - a)) →
       η 0 = Γ 0 → η (1 - a) = Γ (1 - a) →
-      arcLength (I := J) g Γ 0 (1 - a) ≤ arcLength (I := J) g η 0 (1 - a))
+      Variation.Curve.arcLength (I := J) g Γ 0 (1 - a) ≤ Variation.Curve.arcLength (I := J) g η 0 (1 - a))
     (hUnit : ∀ t ∈ Icc (0 : ℝ) (1 - a),
       g.inner (Γ t) (mfderiv 𝓘(ℝ) J Γ t 1) (mfderiv 𝓘(ℝ) J Γ t 1) = 1)
     (hFbundle : ∀ i, ContMDiff 𝓘(ℝ, ℝ) J.tangent ∞
@@ -463,7 +462,7 @@ theorem boundaryOriginal_alive_noConj_of_index
     (hne : ∃ t ∈ Icc (0 : ℝ) 1, y t ≠ 0)
     (hactualIndex : ∀ a : ℝ, a ∈ Ioo (0 : ℝ) 1 →
       ∀ Z : ℝ → EuclideanSpace ℝ ι, ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
-      0 ≤ indexForm (I := J) g γ a 1
+      0 ≤ Variation.SecondVariation.indexForm (I := J) g γ a 1
         (perpFrameLift (I := J) F Z)
         (perpFrameLift (I := J) F Z)) : False := by
   have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
@@ -501,7 +500,7 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
         IsGeodesicOn (I := J) g Γ (Icc 0 (1 - a)) ∧
         (∀ η : ℝ → N, ContMDiffOn 𝓘(ℝ) J 1 η (Icc 0 (1 - a)) →
           η 0 = Γ 0 → η (1 - a) = Γ (1 - a) →
-          arcLength (I := J) g Γ 0 (1 - a) ≤ arcLength (I := J) g η 0 (1 - a)) ∧
+          Variation.Curve.arcLength (I := J) g Γ 0 (1 - a) ≤ Variation.Curve.arcLength (I := J) g η 0 (1 - a)) ∧
         (∀ t ∈ Icc (0 : ℝ) (1 - a),
           g.inner (Γ t) (mfderiv 𝓘(ℝ) J Γ t 1)
             (mfderiv 𝓘(ℝ) J Γ t 1) = 1) ∧
@@ -557,7 +556,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
       (∀ t, 0 < t → ∀ i j,
         k.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0) →
       (∀ t, 0 < t → ∀ i,
-        k.inner (γ t) (F i t) (curveVelocity (I := 𝓘(ℝ, E)) γ t) = 0) →
+        k.inner (γ t) (F i t) (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t) = 0) →
       (∀ t, 0 < t → R t = perpCurvOp (I := 𝓘(ℝ, E)) k γ F t) →
       ContinuousOn R (Icc (0 : ℝ) 1) →
       (∀ s, ∀ x x' : EuclideanSpace ℝ (Fin 2),
@@ -568,7 +567,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
       (∀ a : ℝ, a ∈ Ioo (0 : ℝ) 1 →
         ∀ Z : ℝ → EuclideanSpace ℝ (Fin 2), ContDiff ℝ ∞ Z →
           Z a = 0 → Z 1 = 0 →
-          0 ≤ indexForm (I := 𝓘(ℝ, E)) k γ a 1
+          0 ≤ Variation.SecondVariation.indexForm (I := 𝓘(ℝ, E)) k γ a 1
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)) → False := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
@@ -592,7 +591,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
   exact DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
     hsol hRcont hRsym hy hya hne hnonneg c hc hyc
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end

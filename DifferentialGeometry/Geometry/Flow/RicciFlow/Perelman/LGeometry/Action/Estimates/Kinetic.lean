@@ -17,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set MeasureTheory
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -28,12 +27,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_le
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b A C : Real) (hab : a ≤ b)
     (hpot : ∀ s ∈ Set.Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
@@ -67,7 +66,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_bound
     [CompactSpace M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b A : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier) :

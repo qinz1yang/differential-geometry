@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -21,7 +21,7 @@ private theorem ballChart_center_first :
   rw [ballMap_apply,hc]
   simp only [Prod.fst_zero, Prod.snd_zero, smul_zero, sub_zero]
   rw [sphereFirst_modelSphere 1 (by simp)]
-  simp [modelFirst, modelPlaneComplex]
+  simp [SolidTorus.modelFirst, SolidTorus.modelPlaneComplex]
 
 private theorem ballInverse_nonzero {z : loopCircleBase}
     (ht : loopCircleSection z ∈ loopBallChart.target) :

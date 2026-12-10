@@ -11,10 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +19,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -117,7 +114,7 @@ theorem weak_edge_alternative (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ 
     rwa [Real.coe_toNNReal _ hΛ]
   have hRsmall' : R * ((Real.toNNReal Λ : NNReal) : ℝ) ≤ 1 / 4 := by
     rwa [Real.coe_toNNReal _ hΛ]
-  rcases DifferentialGeometry.MetricGeometry.weak_edge_quotient_alternative L.edge.lipschitz_smoothing
+  rcases DifferentialGeometry.Geometry.Metric.weak_edge_quotient_alternative L.edge.lipschitz_smoothing
       L.lipschitz_scale hK L.edge.smoothing_nonneg hρ hR hΔR hsmall' hRsmall' hq hvq
       hnear with hlow | hhigh
   · left
@@ -145,7 +142,7 @@ theorem padded_edge_chart (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs 
     rwa [Real.coe_toNNReal _ hΛ]
   have hend' : ((Real.toNNReal Λ : NNReal) : ℝ) < s' / (100000000 * Δ ^ 2) := by
     rwa [Real.coe_toNNReal _ hΛ]
-  have hcb := @DifferentialGeometry.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
+  have hcb := @DifferentialGeometry.Geometry.Metric.Approximation.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
     Δ τ b' s' (Real.toNNReal Λ) ρ L.lipschitz_scale hρ F G hΔ hτ hτsmall hscale' hend'
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlen.le
   dsimp only at hcb

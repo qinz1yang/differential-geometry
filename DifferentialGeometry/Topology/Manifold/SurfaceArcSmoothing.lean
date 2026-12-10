@@ -112,7 +112,7 @@ theorem exists_smooth_arc_in_charts (h : M ≃ₜ N)
       (a.symm.isLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ (a.map_source hva)).comp
         𝓘(ℝ, Plane) N (g := fun w => b.symm (ψ w))
         (by simpa only [hav] using hψb)
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := fun y =>
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := fun y =>
       b.symm (ψ (a.symm y))) _ hlift
     have hTa : IsOpen (a '' T) :=
       a.toOpenPartialHomeomorph.isOpen_image_of_subset_source hT (hTR.trans hR)
@@ -129,7 +129,7 @@ theorem exists_smooth_arc_in_charts (h : M ≃ₜ N)
     rw [hframe v (hR (hTR hv))]
     exact hmaps v hv
   · intro x hx hlocalx
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hlocalx
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hlocalx
     filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hgout hy
 

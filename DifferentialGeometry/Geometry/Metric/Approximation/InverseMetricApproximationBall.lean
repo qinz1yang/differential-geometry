@@ -8,7 +8,7 @@ public section
 noncomputable section
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 universe u v
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -48,4 +48,4 @@ theorem inverse_mem_closedBall_of_metric_approximation
   rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
   exact hd.trans (mul_le_mul' le_rfl hy)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph

@@ -7,19 +7,21 @@ public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.CovariantScalarDerivative
 
+open DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.Operator.Family
+
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.DimensionTwo
 open DifferentialGeometry.Analysis.Parabolic
 open Set
 open scoped Manifold ContDiff
@@ -37,8 +39,8 @@ variable {Tm : ℝ} {hTm : 0 < Tm}
 
 omit [CompactSpace M] in
 private theorem rm_tower [CompleteSpace E] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (k : ℕ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (k : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ t ∈ Ioo 0 Tm, ∀ x, ∃ d : ℝ,
       HasDerivAt (fun s => nablaKRm04NormSqIntrinsic S k s x) d t ∧
       d ≤ laplacianAt (flowG S) t (nablaKRm04NormSqIntrinsic S k t) x +
@@ -126,7 +128,7 @@ private theorem tower_reaction_le {k : ℕ} (hk : 1 ≤ k) {τ c B : ℝ} (hτ :
       ring
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] in
-private theorem laplacianAt_affine_sq (S : SolutionFamily (I := I) (M := M))
+private theorem laplacianAt_affine_sq (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t a b : ℝ) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     laplacianAt (flowG S) t (fun y => (f y * a - b) ^ 2) x =
       2 * (f x * a - b) * (a * laplacianAt (flowG S) t f x) +
@@ -152,7 +154,7 @@ private theorem laplacianAt_affine_sq (S : SolutionFamily (I := I) (M := M))
     exact laplacianAt_smul (flowG S) t a hfd (gradientFun_mdiffAt ((flowG S).metric t) hf x)
   have hgrad : gradientAt (flowG S) t (fun y => f y * a - b) x =
       a • gradientFun g f x := by
-    apply SmoothRiemannianMetric.eq_of_inner_eq g
+    apply LeviCivita.Koszul.eq_of_inner_eq g
     intro ζ
     change g.inner x (gradientFun g (fun y => f y * a - b) x) ζ = _
     rw [inner_gradientFun, map_smul, smul_apply, inner_gradientFun,
@@ -175,14 +177,14 @@ private theorem laplacianAt_affine_sq (S : SolutionFamily (I := I) (M := M))
   ring
 
 private def dTower (Tm : ℝ)
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     ℕ → ℝ → M → ℝ
   | 0 => fun t x => (S.scalar t x * (2 * (Tm - t)) - 2) ^ 2
   | (q + 1) => fun t x => (2 * (Tm - t)) ^ (q + 3) * nablaKRm04NormSqIntrinsic S (q + 1) t x
 
 omit [CompactSpace M] in
 private theorem nablaKRm04NormSqIntrinsic_one_of_finrank_two (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic S 1 t x =
       (S.metric t).inner x (gradientFun (S.metric t) (S.scalar t) x)
         (gradientFun (S.metric t) (S.scalar t) x) := by
@@ -194,8 +196,8 @@ private theorem nablaKRm04NormSqIntrinsic_one_of_finrank_two (hdim : Module.finr
 
 omit [CompactSpace M] in
 private theorem dTower_joint {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (q : ℕ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (q : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => dTower Tm S q p.1 p.2)
       (Ioo 0 Tm ×ˢ univ) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -212,7 +214,7 @@ private theorem dTower_joint {Tm : ℝ} {hTm : 0 < Tm}
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem dTower_nonneg {Tm : ℝ}
-    (S : SolutionFamily (I := I) (M := M)) (q : ℕ) {t : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (q : ℕ) {t : ℝ}
     (ht : t < Tm) (x : M) : 0 ≤ dTower Tm S q t x := by
   cases q with
   | zero => exact sq_nonneg _
@@ -220,8 +222,8 @@ private theorem dTower_nonneg {Tm : ℝ}
     exact mul_nonneg (pow_nonneg (by linarith) _) (nablaKRm04NormSqIntrinsic_nonneg S _ t x)
 
 private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    {hTm : 0 < Tm} (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) :
+    {hTm : 0 < Tm} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ C : ℝ, ∀ t ∈ Ioo 0 Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower Tm S 0 s x) d t ∧
       d ≤ laplacianAt (flowG S) t (dTower Tm S 0 t) x +
         (-2 * dTower Tm S 1 t x + C * ∑ j ∈ Finset.range (0 + 1), dTower Tm S j t x) /
@@ -279,8 +281,8 @@ private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   nlinarith only [hkey]
 
 private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    {hTm : 0 < Tm} (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 Tm)
+    {hTm : 0 < Tm} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 Tm)
     (q : ℕ) :
     ∃ C : ℝ, ∀ t ∈ Ioo t₀ Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower Tm S (q + 1) s x) d t ∧
       d ≤ laplacianAt (flowG S) t (dTower Tm S (q + 1) t) x +
@@ -365,7 +367,7 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
 end Tower
 theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm))
     (hscal : ∀ x, 0 < S.scalar 0 x)
     (hrate : ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ)

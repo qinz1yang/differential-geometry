@@ -11,9 +11,9 @@ open Set DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem CarriesFundamentalGroupOnto.not_nullhomotopic_inclusion_in_solid_torus
+theorem _root_.DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto.not_nullhomotopic_inclusion_in_solid_torus
     {X : Type*} [TopologicalSpace X] {J S : Set X}
-    (hcarry : CarriesFundamentalGroupOnto J S) (hJ : J.Nonempty)
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J S) (hJ : J.Nonempty)
     (hS : IsTopologicalSolidTorus S) (hJS : J ⊆ S) :
     ¬ (⟨inclusion hJS, continuous_inclusion hJS⟩ : C(J, S)).Nullhomotopic := by
   intro hn
@@ -33,7 +33,7 @@ theorem IsPLHomeomorphInto.not_nullhomotopic_model_longitude_of_carrying_image
     {u : EuclideanSpace ℝ (Fin 3) → M} (hu : IsPLHomeomorphInto 3 u P)
     (hC : IsCombinatorialSolidTorus C) (hCP : C ⊆ P) (hJ : J.Nonempty) (hJC : J ⊆ C)
     (hS : IsTopologicalSolidTorus S) (hCS : u '' C ⊆ S)
-    (hcarry : CarriesFundamentalGroupOnto (u '' J) S) :
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' J) S) :
     ¬ (⟨inclusion hJC, continuous_inclusion hJC⟩ : C(J, C)).Nullhomotopic := by
   have huC := (hu.isPLOn.mono_of_isPolyhedron hC.isPolyhedron hCP).isPLHomeomorphInto_model
     hC.isPolyhedron.isCompact (hu.injOn.mono hCP)
@@ -55,8 +55,8 @@ theorem carriesFundamentalGroupOnto_prod_fiber_of_isPathConnected
     (hJ : IsCompact J) (hQ : IsPathConnected Q) {f : X × Y → Z}
     (hf : ContinuousOn f (J ×ˢ Q)) (hfS : MapsTo f (J ×ˢ Q) S)
     {q₀ : Y} (hq₀ : q₀ ∈ Q) (hinj : InjOn (fun x => f (x, q₀)) J)
-    (hgen : CarriesFundamentalGroupOnto (f '' (J ×ˢ {q₀})) S)
-    {q : Y} (hq : q ∈ Q) : CarriesFundamentalGroupOnto (f '' (J ×ˢ {q})) S := by
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (f '' (J ×ˢ {q₀})) S)
+    {q : Y} (hq : q ∈ Q) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (f '' (J ×ˢ {q})) S := by
   obtain ⟨γ, hγ⟩ := hQ.joinedIn q hq q₀ hq₀
   let F : X × ℝ → Z := fun p => f (p.1, γ (projIcc 0 1 zero_le_one p.2))
   have hF : ContinuousOn F (J ×ˢ Icc 0 1) := by
@@ -88,9 +88,9 @@ theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_all_product_fibers
     {f : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) →
       EuclideanSpace ℝ (Fin 3)} (hf : IsPLHomeomorphOn f (J ×ˢ Q) B)
     (hBS : u '' B ⊆ S) {q₀ : EuclideanSpace ℝ (Fin 3)} (hq₀ : q₀ ∈ Q)
-    (hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q₀})) S)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q₀})) S)
     {q : EuclideanSpace ℝ (Fin 3)} (hq : q ∈ Q) :
-    CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q})) S := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q})) S := by
   apply carriesFundamentalGroupOnto_prod_fiber_of_isPathConnected hJ.isPolyhedron.isCompact
     hQ.isPathConnected_one
     (hu.continuousOn.comp hf.isPiecewiseAffineOn.continuousOn
@@ -112,7 +112,7 @@ theorem IsPLHomeomorphInto.not_nullhomotopic_all_model_product_fibers
       EuclideanSpace ℝ (Fin 3)} (hf : IsPLHomeomorphOn f (J ×ˢ Q) (frontier C))
     (hS : IsTopologicalSolidTorus S) (hCS : u '' C ⊆ S)
     {q₀ : EuclideanSpace ℝ (Fin 3)} (hq₀ : q₀ ∈ Q)
-    (hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q₀})) S)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {q₀})) S)
     {q : EuclideanSpace ℝ (Fin 3)} (hq : q ∈ Q) :
     IsPLSphere 1 (f '' (J ×ˢ {q})) ∧ f '' (J ×ˢ {q}) ⊆ C ∧
       ∀ hLC : f '' (J ×ˢ {q}) ⊆ C,

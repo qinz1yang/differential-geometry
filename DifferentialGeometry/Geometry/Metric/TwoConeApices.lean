@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -102,5 +102,5 @@ theorem exists_line_through_two_apices (H : RadialConeData p) {q : X} (K : Radia
   ⟨H.twoApexLine K, H.twoApexLine_isometry K hpq, H.twoApexLine_zero K,
     H.twoApexLine_through K hpq⟩
 
-end RadialConeData
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.RadialConeData
